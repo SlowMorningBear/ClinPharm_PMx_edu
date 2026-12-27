@@ -256,5 +256,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C46-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于中枢神经系统小分子药物研发中反复出现的经典血脑屏障（BBB）vs 血-脑脊液屏障（BCSFB）解剖外排机制差异推导：对于 P-gp 主动外排底物（ER=4.2），脉络丛向脑脊液的外排方向与 BBB 相反或弱于 BBB，导致 CSF 浓度系统性高估真实脑间质液游离浓度（Kp,uu,brain）达 3–4 倍。",
+        "titleZh": "CSF 假象大坑（3.4 倍高估脑浓度）：Phase 1 转 Phase 2 前的人体脑 PET RO 决断",
+        "titleEn": "Breaking the 3.4-Fold CSF Overestimation Trap: Defending a Pre-Phase 2 Human PET RO Study",
+        "triggerContextZh": "CNS-502（靶受体 Ki = 5 nM，有效且耐受的目标脑受体占有率窗为 60%–85%）在 Phase 1 20 mg QD 下测得腰穿 CSF 浓度高达 30 nM（CSF/Cu,plasma = 0.85），医学总监据此套用 Hill 公式算出“86% 脑受体占有率”，要求立即砍掉耗时 4 个月、预算 250 万美元的 [11C]-PET 研究，直接把 20 mg QD 推入耗资 4,500 万美元的 Phase 2 概念验证试验。然而 NHP 脑微透析/PET 数据铁证如山：因 P-gp 主动外排（ER=4.2），真实脑间质液 Kp,uu,brain 仅 0.25，20 mg QD 在谷值时脑内真实游离浓度只有 ~3.8 nM（RO 仅 ~43%，彻底跌出 60% 有效窗）！",
+        "downstreamCascadeZh": "若盲信 CSF 浓度直接把 20 mg QD 推进 Phase 2，耗资 4,500 万美元和 2 年宝贵专利期的 PoC 试验将因“靶点占据根本未达标”而惨遭假阴性失败，错杀潜在重磅管线。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Clinical Operations",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "结合 NHP Kp,uu,brain（0.25）与 CSF/Cu,plasma（0.85）的机制外排比，定量模拟 20 mg vs 60 mg QD 下的人体真实脑内 RO 峰谷轨迹，并构建 4,500 万美元 Phase 2 假阴性概率 vs 250 万美元 PET 投入的决策树 ROI。",
+          "clinicalBurdenSavedZh": "以仅 14 例健康受试者的自适应人体 PET 研究精准锁定 60%–85% 目标 RO 剂量，直接避免在 Phase 2 开设 4–5 个盲猜剂量臂或重做失败的 PoC 试验。",
+          "residualRiskZh": "健康人脑 P-gp 表达水平与伴神经炎症/血脑屏障受损的 CNS 患者可能存在轻度差异，需结合 Phase 2 患者临床耐受性与药效进一步校验。"
+        },
+        "miniDecision": {
+          "promptZh": "在医学总监催促立刻跳过 PET 直推 20 mg QD 进入 Phase 2 的巨大时间压力下，临药团队应推进哪项决策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "采纳医学总监建议立即以 20 mg QD 启动 Phase 2，仅在试验中增加多时间点腰穿 CSF 采样复核中枢暴露",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "对于 P-gp 外排底物（ER=4.2），采再多腰穿 CSF 也只是重复测量高估 3.4 倍的错误替代指标，几乎必然导致 4,500 万美元 Phase 2 假阴性翻车。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 2 中心筹备期内并行完成 14 例自适应人体脑 PET RO 研究，实测人类 EC50 与 Kp,uu,brain 后锁量",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用 250 万美元零关键路径延误的并行投入（与 Phase 2 IRB/中心启动同步）直接测出人类活体脑受体占有率，将 Phase 2 剂量错判风险降至最低。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "跳过人体 PET 研究，直接按 NHP Kp,uu,brain=0.25 系数将 Phase 2 剂量人为放大 3.4 倍至 70 mg QD 启动入组",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "人类与 NHP 的脑毛细血管 P-gp 表达丰度存在 1.5–2 倍种属差异；未经人体 PET 确认就盲目上冲 70 mg 极易令脑内峰 RO 冲破 90% 触发严重中枢锥体外系/镇静不良事件。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用自适应单剂量人体 [11C]-PET 成像设计（基线扫描 + 给药后 Tmax 附近与 24 h 谷值双次扫描），跨 15、40、80 mg 三档动态调整剂量，拟合直接/延迟效应室血浆游离浓度–脑 RO Hill 模型（RO = ROmax · Cu^γ / (EC50,u^γ + Cu^γ)），精准输出使稳态谷值 RO ≥60% 且峰值 RO <85% 的每日剂量。",
+        "crossFunctionalAlignmentZh": "临床药理用“250 万并行投入保护 4,500 万 PoC 资产、且不增加总时间线”的清晰商业 ROI 卡片赢得管线治理委员会（PRC）与医学总监的全力背书。",
+        "referenceAnchor": "CNS BBB Kp,uu,brain vs CSF Efflux Divergence (Di et al., J Med Chem; Kalvass et al.) & PET RO Adaptive Design"
+      },
+      {
+        "issueId": "C46-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高 P-gp 外排 CNS 小分子的临床药理机制推导：当药物依赖 BBB 处 P-gp 主动外排维持 <85% 峰值 RO 安全上限时，与强效 P-gp 抑制剂（如奎尼丁、伊曲康唑、环孢素）合用可能在不显著改变外周血浆暴露的情况下，专门令脑内游离浓度（Kp,uu,brain）暴涨 2–4 倍，诱发意外中枢神经毒性。",
+        "titleZh": "BBB 局部 P-gp 抑制引发“脑内隐藏 DDI”：血浆暴露微变却引爆中枢过载毒性的定量拆解",
+        "titleEn": "Hidden BBB P-gp Perpetrator DDI: Brain Over-Occupancy Despite Modest Plasma AUC Changes",
+        "triggerContextZh": "人体 PET 研究证实 CNS-502 的人类真实 Kp,uu,brain 为 0.28（比 NHP 略高），团队据此精准锁定 50 mg QD（谷 RO 65%，峰 RO 82%）。然而 DMPK 与安全团队提出一个极易被传统血浆 DDI 掩盖的致命隐患：CNS-502 既是 CYP3A4 部分底物，更是中强 P-gp 底物（ER=4.2）。若老年 CNS 患者合用强效 P-gp 抑制剂（如奎尼丁或维拉帕米），即便外周血浆 AUC 仅上升 30%，BBB 处 P-gp 外排一旦被阻断，脑内 Kp,uu,brain 可能瞬间从 0.28 跃升至 0.65–0.85，把峰值 RO 猛推至 >93% 并诱发重度镇静、共济失调或癫痫！",
+        "downstreamCascadeZh": "若仅按常规血浆 DDI 标准（血浆 AUC 仅增 1.3 倍）在说明书中标注“与 P-gp 抑制剂合用无需调量”，上市后合用心血管/抗真菌 P-gp 抑制剂的老年患者将频发不明原因重度中枢不良事件。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "构建含人类脑微血管 P-gp 主动外排动力学的多室中枢 PBPK（CNS-PBPK）模型（以人体 PET 实测 Kp,uu,brain=0.28 锚定），量化临床游离浓度下常见 P-gp 抑制剂（伊曲康唑、奎尼丁、维拉帕米、环孢素）对 BBB 处 P-gp 的真实抑制率（[I]u / Ki,P-gp）及脑内峰值 RO 升幅。",
+          "clinicalBurdenSavedZh": "以 CNS-PBPK 筛选出仅具有临床意义 BBB 抑制潜力的极少数强效抑制剂（如环孢素/高剂量奎尼丁），避免开展昂贵且高风险的 PET+抑制剂多臂临床 DDI 研究（必要时仅做 1 项 6–8 例 PET 探针验证）。",
+          "residualRiskZh": "常见临床口服 P-gp 抑制剂在肠道浓度极高、但在体循环游离血浆浓度很低（多数 [I]u/Ki,P-gp <0.1），需严谨区分“肠道 P-gp 抑制（增高口服 F）”与“BBB P-gp 抑制（增高 Kp,uu,brain）”。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 P-gp 底物 CNS-502 潜在的 BBB 局部中枢 DDI 隐患，临床药理应如何精准评估并制定合并用药策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "用人体 PET 锚定 CNS-PBPK 区分肠道与 BBB 抑制比，对强效抑制剂做精准临床/PET 探针验证与标签分级管控",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "遵循 ICH M12 与国际转运体联盟（ITC）BBB P-gp DDI 共识：大多数临床口服 P-gp 抑制剂体循环游离浓度远不足以彻底关闭 BBB P-gp，通过 CNS-PBPK 量化外周吸收增益 vs 脑内渗透增益，既防漏检真风险又避免过度限制常用心血管药。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅开展常规外周血浆 PK DDI 研究，只要血浆 AUC 增幅 <1.5 倍便在说明书中放行全部 P-gp 抑制剂无需警示",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽视血脑屏障外排阻断可在血浆浓度变动有限时直接推高脑内受体占有率，对峰值 RO 窗口仅剩 82%→88% 狭窄余量的 CNS-502 存在中枢安全盲区。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为追求绝对中枢安全，在 Phase 2/3 及未来说明书中一刀切禁用全部弱、中、强效 P-gp 抑制剂及常见心血管药",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过度禁用常见心血管与合并用药会严重阻碍中老年 CNS 患者入组并极大削弱商业处方覆盖度，而多数弱/中效抑制剂在体循环游离浓度下根本不会抑制 BBB P-gp。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp/PK-Sim CNS-PBPK 模型中以实测人体 PET Kp,uu,brain=0.28 标定脑毛细血管 P-gp CL_efflux；计算主要临床 P-gp 抑制剂体循环稳态游离峰浓度 [I]u,max 与体外 MDCK-MDR1 Ki 的比值；若最大可行临床抑制剂（如环孢素或奎尼丁）预测脑内 RO 突破 88%，则设计 6–8 例健康人 PET 探针 DDI 子队列实证定标。",
+        "crossFunctionalAlignmentZh": "DMPK、临床药理与神经科医学团队联合制定 Phase 2/3 分级禁用/慎用合并用药清单，并在 EOP2 会议中向 FDA 呈现基于 ITC 准则的 CNS-PBPK 论证。",
+        "referenceAnchor": "ICH M12 Drug Interaction Studies (2024) & ITC White Paper on Clinical P-gp DDI at the BBB (Kalvass et al., CPT)"
+      },
+      {
+        "issueId": "C46-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于窄受体占有率窗（60%–85% RO）且半衰期仅 14 小时的口服 CNS 小分子常见峰谷波动困境推导：速释片（IR）每日一次往往伴随 3.5–4 倍血浆峰谷比（PTF），极易在谷值刚好达标 60% RO 时令峰值冲破 85% 耐受天花板。",
+        "titleZh": "14 小时半衰期遇上 60%–85% 窄 RO 窗：速释片（IR）BID vs 缓释片（ER）QD 制剂升级博弈",
+        "titleEn": "14h Half-Life Inside a Narrow 60–85% RO Window: IR BID vs Modified-Release (ER) QD Bridging",
+        "triggerContextZh": "Phase 2 中期分析揭示了棘手的峰谷权衡：CNS-502 50 mg IR QD 虽然 24 小时平均疗效达标，但 14 小时半衰期导致血浆峰谷比高达 3.8 倍——服药后 2–4 小时大脑峰值 RO 飙至 86%–89%，引发 24% 受试者出现显著日间嗜睡与头晕并导致 14% 提前退组；而减至 30 mg IR QD 虽耐受良好，谷值 RO 却跌至 51% 致使晚间症状反弹。CMC 提议开发亲水凝胶骨架缓释片（ER QD）将峰谷比压至 1.8 倍，但商业团队担忧“换剂型重做 Phase 3 会耽误 1 年上市”。",
+        "downstreamCascadeZh": "若勉强拿 50 mg IR QD 进 Phase 3，高达 14%–18% 的早期中枢不良反应退组率会严重稀释 ITT 疗效并令临床医生望而却步；而改为 IR BID 又会大幅降低精神/神经疾病患者的真实世界依从性。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "基于人体 PET 校验的血浆 Cu–脑 RO–镇静不良反应联合模型，定量预测 ER QD（压低 Cmax 32%、抬升 Ctrough 25%）将 24 小时 RO 全程锁死在 68%–80% 黄金窗内后，嗜睡退组率与疗效保留的同步改善。",
+          "clinicalBurdenSavedZh": "利用体外-体内相关性（IVIVC）+ 24 例健康人单/多剂 rBA 与食物效应研究（含防酒精倾泻测试）高效锁定 ER 原型，直接以 ER QD 启动 Phase 3 免除上市后再做昂贵的剂型二次切换。",
+          "residualRiskZh": "亲水骨架 ER 片剂在高脂餐下易出现“食物引发释放加速（Food-Induced Dose Dumping）”或胃排空延迟导致 Tmax 后移，须在禁食/高脂餐双条件下严格验证 Cmax 安全上限。"
+        },
+        "miniDecision": {
+          "promptZh": "在 Phase 2b 向 Phase 3 过渡的最后窗口期，如何破解 IR QD 峰谷比过大（嗜睡退组 14%）的两难困境？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "维持 50 mg IR QD 原剂型推进 Phase 3 不做改剂，仅在方案中改为睡前服药以期掩盖服药后 2–4 小时日间嗜睡",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "睡前服药虽可一定程度避开部分日间嗜睡，但夜间高达 88% 的峰值 RO 仍会引发老年人起夜跌倒/共济失调风险，且次日傍晚谷值 RO 依旧逼近 60% 下限。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将 Phase 3 方案改为 25 mg IR 每日两次（BID），计划等产品获批上市 3 年后再投资开发 ER QD 生命周期改良片",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "CNS 慢性病患者对 BID 依从性显著低于 QD，且竞品多为每日一次；先做 BID 不仅首轮商业竞争力严重受损，还可能因 Phase 3 漏服率高折损疗效。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "依托 PET RO 靶窗花 6 个月完成 ER QD 原型健康人 rBA、高脂餐食物效应及 IVIVC 桥接，直接以 ER QD 进 III 期",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "抓住 Phase 2b 末期唯一黄金窗口将 24 小时脑内 RO 稳锁在 68%–80% 最佳治疗窗，既把嗜睡退组砍半、提升 Phase 3 把握度，又一次拿下最具商业壁垒的每日一次 ER 剂型。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过 PET RO–安全模型反推 ER QD 目标血浆游离曲线（Cmax,ss 较 50 mg IR 降 28%–35%，Ctrough,ss 升 20%–30%，AUC0-24h 等效 ±15%）；开展 4 周期交叉健康人相对生物利用度研究（IR 50 mg 参考 vs 3 种不同体外释药 T80 的 ER 原型 + 高脂餐臂）建立 A 级 IVIVC 并完成体外 40% 乙醇抗倾泻验证。",
+        "crossFunctionalAlignmentZh": "CMC 制剂、临药、医学与商业团队共同锁定“用 6 个月 ER 桥接换取 Phase 3 退组率减半与全生命周期 QD 霸权”的跨部门路线图，并前置申请 FDA Type C 确认 ER 直接进入 Phase 3 无需重复做 PET。",
+        "referenceAnchor": "FDA Bioavailability Studies Submitted in NDAs/INDs Guidance (2022) & FDA Extended-Release IVIVC Guidance"
+      },
+      {
+        "issueId": "C46-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于口服 CNS 药物在 NDA 阶段普遍面临的老年人群（≥65 岁血脑屏障通透性与肝血流量变化）及中枢镇静药物特殊安全考量（如 FDA 2017 评估药物对驾驶能力影响指南）推导。",
+        "titleZh": "以 PET 锚定 PopPK–RO 模型划定老年亚组剂量与驾驶能力研究（Driving Study）触发边界",
+        "titleEn": "Using PET-Anchored PopPK-RO to Bound Geriatric Dosing & Dedicated Driving Study Triggers",
+        "triggerContextZh": "进入 Phase 3 筹备与 EOP2 讨论时，FDA 精神/神经科审评官依据 CNS 药物安全指南提出两项额外要求：（1）鉴于 ≥75 岁高龄患者 CYP3A4 清除率下降 ~25% 且可能伴 BBB 通透性轻度增加，是否需要给高龄人群单设半量规格？（2）鉴于 Phase 2 速释片曾观察到 24% 日间嗜睡，要求在 NDA 前开展一项耗资 450 万美元的专门模拟器/真车次日驾驶能力研究（Dedicated Driving Study）。",
+        "downstreamCascadeZh": "若缺乏定量证明 ER QD 压峰后次日残留中枢镇静风险已大幅下降的证据，专门驾驶能力研究不仅耗费 450 万美元，一旦结果阳性还会在 USPI 贴上严厉的“次日驾驶禁忌”警示，重创职场中青年患者接受度。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "利用 PopPK–RO–嗜睡/认知反应时（DSST）联合模型，模拟 ≥75 岁高龄人群在 ER QD 下的稳态 RO 分布，以及健康人与患者服药后不同时间点的认知/嗜睡风险以论证驾驶研究的设计或豁免依据。",
+          "clinicalBurdenSavedZh": "以 Phase 3 嵌入式老年宽泛入组 PopPK 论证老年免减量（或仅对 ≥75 岁伴中度肝损做精准减量），并用精简的早期认知药效电池（Cogstate/DSST）预判 ER QD 驾驶安全边界。",
+          "residualRiskZh": "若 ER QD 缓释平台导致夜间至次日清晨（8–12 h）的血浆浓度高于 IR 同时间点，即便峰值降低，次日清晨的残留镇静反而可能略升，必须实测次日 9 h 认知/驾驶指标不可想当然豁免。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 关于老年亚组暴露升高及专门驾驶能力研究的 EOP2 问询，临药团队应采取何种务实且严谨的回应策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "以 ER 压峰模型叠加 Phase 3 老年稀疏 PK 论证老年边界，并在 ER 多剂桥接嵌入次日 9h 认知测试分级协商驾驶研究",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "遵循 FDA 2017 药物驾驶能力评估分级指南（Tiered Approach）：既不盲目承担 450 万美元非必要真车试验，也不忽视 ER 剂型次日清晨平台暴露可能带来的残留效应，用实测客观认知数据科学定夺是否触发专门驾驶研究。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 ER 剂型将总嗜睡发生率减半为由，在缺乏次日清晨客观认知数据的情况下直接拒绝 FDA 驾驶能力评估要求",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "ER 剂型拉平曲线虽降了日间峰值，却抬高了次日清晨谷值暴露；缺乏客观认知数据强行拒绝极易在 NDA 审评期被 FDA 直接强加默认驾驶警示黑框或延迟批复。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "跳过早期客观认知筛查，直接同步启动独立的老年人专门 PK 临床试验与耗资 450 万美元真车高速公路驾驶研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "未充分利用 FDA 分级评估路径与 Phase 3 嵌入式老年 PopPK 杠杆，白白支出逾 600 万美元并拉长关键路径。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 ER 多剂健康人桥接试验中嵌入经 FDA 认可的次日给药后 9 h 与 14 h 数字化数字符号替换测试（DSST）与 Karolinska 嗜睡量表（KSS），同步匹配血浆游离浓度与预测脑 RO；在 Phase 3 中确保 ≥65 岁受试者占比 ≥25% 且采集至少 3 个时点稀疏 PK 以验证年龄对 CL 的实际影响。",
+        "crossFunctionalAlignmentZh": "临床药理、神经心理学评估专家与监管团队在 EOP2 会议中向 FDA 呈现分级评估数据路线图，提前锁定“若 ER 次日 9 h 客观认知测试较安慰剂无临床意义差异则豁免专门驾驶研究”的书面 Go/No-Go 协议。",
+        "referenceAnchor": "FDA Evaluating Drug Effects on the Ability to Operate a Motor Vehicle Guidance (Nov 2017) & ICH E7 Geriatrics"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何纠正腰穿 CSF 3.4 倍高估脑内浓度的外排偏差，并用人体 PET RO 锁定 60%–85% 稳态受体占有率窗？",
+        "clinicalBurdenReducedZh": "以 14 例、250 万美元并行人体 PET 研究保护 4,500 万美元 Phase 2 PoC 免于假阴性失败，并省去 Phase 2 多臂盲猜剂量探索。",
+        "dataInputsAndAssumptionsZh": "NHP 脑微透析/PET Kp,uu,brain（0.25）+ 人体自适应 [11C]-PET 脑动态扫描与血浆游离浓度；假设目标脑区配体结合无显著不可逆滞后。",
+        "ichM15CredibilityRiskZh": "高决策后果 COU：需验证 PET 参考组织模型（SRTM）无特异性结合偏移，并在 15–80 mg 跨度内充分覆盖 EC50 上下区间（30%–85% RO）。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "临床强效 P-gp 抑制剂是否会在外周血浆暴露变动不大的情况下阻断 BBB P-gp，引发脑内峰值 RO 越过 88% 毒性天花板？",
+        "clinicalBurdenReducedZh": "精准筛查具有真实 BBB 抑制风险的极少数体循环高游离浓度抑制剂，免除针对弱/中效 P-gp 抑制剂的繁杂临床 PET DDI 研究。",
+        "dataInputsAndAssumptionsZh": "人体 PET 实测 Kp,uu,brain（0.28）反演标定的脑血管 P-gp CL_efflux + 抑制剂体循环稳态 [I]u/Ki,P-gp 参数。",
+        "ichM15CredibilityRiskZh": "BBB 处局部内皮细胞内游离抑制剂浓度难以直接测量，对 [I]u/Ki >0.1 的边界抑制剂须预留 6–8 例人体 PET 探针验证兜底。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "ER 缓释片 QD 能否在空腹与进食状态下将 24 小时脑内 RO 稳控在 68%–80% 区间，且在 ≥75 岁高龄患者中免除强制减量？",
+        "clinicalBurdenReducedZh": "以 A 级 IVIVC 与单/多剂 rBA 直接桥接 ER 进入 Phase 3，免除重复开展 ER 人体 PET 研究与独立老年人专门 PK 试验。",
+        "dataInputsAndAssumptionsZh": "IR 与 ER 原型健康人交叉 PK + 高脂餐食物效应 + Phase 3 ≥65/75 岁嵌入式稀疏 PK。",
+        "ichM15CredibilityRiskZh": "需严谨检验 ER 剂型在极高脂餐下的 Cmax 跃升风险与胃肠通过时间变异，确保个体内外变异可控。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your Phase 2 trial used an immediate-release (IR) tablet with a 24% somnolence rate, yet you propose bridging directly to an extended-release (ER) QD tablet for Phase 3 without repeating a human PET occupancy study. Provide quantitative justification for ER dose equivalence and address whether next-morning residual sedation requires a dedicated driving study.",
+        "reviewerConcernZh": "FDA 需确认 ER 改变吸收速率后脑内 RO 曲线是否仍准确匹配血浆游离浓度预测，且关注 ER 抬高次日清晨谷浓度可能带来的隐匿次日驾驶安全风险。",
+        "rebuttalStrategyZh": "证明 CNS-502 在人体 PET 中呈现无明显迟滞的快速血脑平衡（Tmax 与谷值 RO 共用同一直接 Emax 曲线），故 ER 血浆游离浓度曲线可直接无偏映射脑内 68%–80% 稳态 RO；同步递交 ER 多剂健康人研究中次日 9 h 客观认知测试（DSST/KSS）与安慰剂无临床差异的实测数据，论证符合 FDA 2017 分级指南免除真车试验条件。",
+        "fallbackPlanZh": "若 ER 客观认知测试在次日 9 h 出现边界阳性信号（SDLP 等效偏移），立即启动 1 项精简交叉驾驶模拟器研究（以佐匹克隆为阳性对照）以在 NDA 审评前拿到清晰标签表述。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given that CNS-502 is a P-gp substrate (ER = 4.2) with a narrow upper tolerability boundary (peak RO <85%), justify your exclusion of dedicated clinical brain-penetration DDI studies with potent P-gp inhibitors and confirm how elderly patients on cardiovascular co-medications will be protected.",
+        "reviewerConcernZh": "EMA 对中枢窄治疗窗小分子与中老年常用心血管药物（如维拉帕米、胺碘酮、地高辛）的转运体 DDI 审查极细，警惕纯血浆数据掩盖中枢过载。",
+        "rebuttalStrategyZh": "递交经人体 PET 实测 Kp,uu,brain 锚定的 CNS-PBPK 报告，量化显示常用心血管药在临床血浆游离浓度下的 BBB [I]u/Ki,P-gp 均 <0.05（脑内 RO 增幅 <2%）；仅强效 CYP3A4/P-gp 双重抑制剂（伊曲康唑、环孢素）具潜在显著暴露叠加，已在临床血浆 DDI 中验证并在拟定 SmPC 中明确规避/减量。",
+        "fallbackPlanZh": "同意针对伊曲康唑或环孢素等强效双重抑制剂直接采取 SmPC 禁止合用条款，免除开展高风险人体中枢过载 DDI 试验。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Please clarify whether genetic polymorphisms in ABCB1 (P-gp) or CYP3A4/CYP3A5 between Japanese and Caucasian populations could alter brain Kp,uu,brain or peak CNS tolerability of your ER QD regimen.",
+        "reviewerConcernZh": "PMDA 高度关注东亚与西方在药代酶/转运体多态性及低体重背景下的中枢暴露与耐受性一致性。",
+        "rebuttalStrategyZh": "引用人群遗传药理学文献与 PopPK 亚组数据说明：ABCB1 常见多态性（C3435T 等）对血脑屏障临床级 P-gp 外排活性无显著改变，且 CYP3A5 贡献占比 <5%；ER 剂型在 50 kg 日本模拟患者中峰值 RO 仍稳居 82% 安全上限以下。",
+        "fallbackPlanZh": "在多剂 ER 健康人桥接试验中同步纳入 12 例日本健康受试者，直接对比日美受试者 ER 稳态 Cmax、AUC 及次日嗜睡/DSST 评分的一致性。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CNS-502-PET-103: Adaptive Human [11C]-PET Brain Receptor Occupancy & ER Dose-Anchor Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在 4 个月内（与 Phase 2 中心启动完全并行）精准测出人类活体脑内 CNS-502 表观 EC50,u 与真实 Kp,uu,brain，彻底纠偏 CSF 3.4 倍高估陷阱并锁定进入 Phase 2/3 的目标 60%–85% 稳态 RO 剂量窗。",
+      "designSummaryZh": "开放标签、单剂量、自适应剂量探索人体 [11C]-PET 神经影像研究：每例健康受试者接受 1 次基线 PET 扫描及单次口服 CNS-502 后 2 次动态 PET 扫描（分别瞄准 Tmax 附近 ~3 h 与谷值 24 h），利用贝叶斯 D-最优设计每完成 3–4 例即动态更新下一队列口服剂量。",
+      "cohortsAndSampleSizeZh": "总计 N=14 例健康成人男性/女性（18–55 岁，每档 3–4 例，预计覆盖 15 mg、40 mg、75 mg 及 1 档自适应微调剂量，另设 2 例备用替补），在 30%–88% 宽 RO 区间实现 EC50,u 估计精度 RSE <15%。",
+      "pkSamplingAndBioanalysisZh": "每次 PET 扫描全程同步采集动脉化静脉血测定总血浆浓度（LC-MS/MS，LLOQ 0.1 ng/mL）与个体实测血浆蛋白结合游离分数（fu，平衡透析法），同时在其中 4 例受试者中留取探索性腰穿 CSF 样本以实证验证人类 CSF vs 脑实质外排比。",
+      "goNoGoCriteriaZh": "Go 标准：（1）清晰拟合单调血浆游离浓度–脑 RO 曲线且无严重不可逆结合滞后；（2）存在安全耐受剂量区间（对应 ER/IR 方案）能使稳态 24 h 谷值 RO ≥60% 且峰值 RO ≤85%；若实测人类 Kp,uu,brain <0.08 导致达标剂量超出临床安全上限，则果断触发 No-Go 止损免烧 4,500 万美元 Phase 2。",
+      "timelineAndCostImpactZh": "执行周期仅 4 个月（依托已验证的 [11C]-PET 配体与专业神经影像中心），总预算约 250 万美元；与 Phase 2 筹备完全并行零延误，却为 4,500 万美元 PoC 试验扫除最大失败根源。"
+    }
+  }
 }

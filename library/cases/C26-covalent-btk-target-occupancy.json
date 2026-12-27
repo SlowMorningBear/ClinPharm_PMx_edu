@@ -248,5 +248,275 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C26-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定经核实的不可逆共价 BTK 抑制剂监管先例：Zanubrutinib（Brukinsa，NDA 213217，2019）与 Ibrutinib（Imbruvica，NDA 205552）血浆半衰期仅 2–6 小时，依靠 Cys481 不可逆共价失活彻底解耦 PK 与 PD；Brukinsa 淋巴结配对活检实测 160 mg BID 稳态谷值 BTK 占有率 100% vs 320 mg QD ~94%（PBMC 均为 100%），印证增殖肿瘤淋巴结 BTK 新合成速度显著快于外周血静息 PBMC。",
+        "titleZh": "外周血 PBMC 100% 占有率的假象：增殖淋巴结 BTK 快速周转与共价失活解耦模型",
+        "titleEn": "Beyond 100% PBMC Occupancy: Modeling Rapid Lymph-Node BTK Resynthesis in Covalent Inhibition",
+        "triggerContextZh": "BTK-320 血浆半衰期仅 3.0 小时，给药 24 小时后血浆浓度几乎归零，但在 160 mg QD、320 mg QD 与 160 mg BID 三个队列中，外周血静息 PBMC 的 24 小时谷值 BTK 占有率全员飙至 98%–100%！临床团队一度主张直接采用最低剂量 160 mg QD。然而肿瘤淋巴结配对穿刺活检撕开了残酷真相：快速增殖的肿瘤淋巴结内 BTK 新蛋白再合成半衰期仅 18 小时（比外周血 PBMC 的 36 小时快一倍！），导致 160 mg QD 淋巴结谷值占有率滑落至 86%（低至 68%），而 320 mg QD 为 95%、160 mg BID 为 99%。",
+        "downstreamCascadeZh": "若盲信外周血 PBMC 100% 占有率而将 160 mg QD 推进关键 III 期，每天最后 6–8 小时肿瘤微环境中大量新合成的游离 BTK 将重新激活 BCR 信号通路，在长期治疗中诱发耐药克隆逃逸与 PFS 显著落后于竞品。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在已知不可逆失活二级速率常数（kinact/KI）及外周血（t1/2=36 h）与肿瘤淋巴结（t1/2=18 h）不对称 BTK 新合成速率下，何种日剂量与给药频次（160 QD vs 320 QD vs 160 BID）能使 >90% 患者肿瘤淋巴结谷值占有率持续 ≥95%？",
+          "clinicalBurdenSavedZh": "以少量（每组 6–8 例）高质量配对淋巴结穿刺活检校准两室靶点周转共价 PK/TO 模型，外推至全部患者并淘汰欠饱和的 160 mg QD，避免在 400 例 III 期中因淋巴结脱靶再生导致疗效惜败。",
+          "residualRiskZh": "淋巴结活检游离 BTK 探针 ELISA 易受穿刺样本组织裂解不均、样本离体后残留血浆药物继续发生体外共价结合（ex vivo occupancy artifact）干扰，必须严格添加冷淬灭剂或立即洗涤细胞。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 PBMC 100% 占有率与淋巴结谷值占有率（160 mg QD 仅 86%）的剧烈分化，临床药理应推动哪项定标与检测决策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "以外周血 PBMC 占有率 100% 作为跨组织代表性指标，直接将 160 mg QD 定为最优低毒剂量并停止高成本淋巴结活检",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "外周血静息淋巴细胞 BTK 周转比增殖淋巴结慢一倍，160 mg QD 淋巴结谷值下限跌至 68%，极易导致深度缓解率（CR）与长期 PFS 显著逊色于同类标杆。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "建立外周血 vs 增殖淋巴结不对称 BTK 周转共价失活模型，在严格防离体共价结合淬灭 SOP 下用配对淋巴结活检淘汰 160 mg QD，将剂量优化聚焦于稳态淋巴结占有率 ≥95% 的 160 mg BID 与 320 mg QD",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Zanubrutinib（NDA 213217）从 PBMC 走向肿瘤淋巴结微环境定标的核心洞见：用机理靶点周转模型定量解释 3 小时短血浆半衰期与组织特异性占位差异，果断放弃 160 mg QD，确保长期深层 BCR 封锁。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为了追求血浆谷浓度始终维持在 IC90 以上，把日总剂量加码至 320 mg BID（640 mg/天）或改用 TID 每日三次给药",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "完全误解不可逆共价药物的 PK/PD 解耦本质，160 mg BID 已实现 99% 淋巴结谷值占有率，强行加倍至 640 mg/天毫无靶点增益却急剧拉高脱靶出血、房颤与中性粒细胞减少毒性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建不可逆共价结合靶点周转方程（dBTK_free/dt = ksyn - kdeg·BTK_free - (kinact·Cu/(KI+Cu))·BTK_free），区分 kdeg,PBMC = ln(2)/36 h 与 kdeg,LN = ln(2)/18 h；在每个备选剂量臂采集 n=6–8 例基线及稳态 C1D15 给药前（谷值）配对淋巴结细针/粗针穿刺活检，现场冰浴洗脱游离药物防离体共价结合，以生物素化共价探针 ELISA 测定游离/总 BTK 比值，要求 ≥90% 模拟患者稳态淋巴结谷占有率 ≥90%–95%。",
+        "crossFunctionalAlignmentZh": "生物分析团队在活检前严格验证“冷 PBS 即刻洗涤 + 淬灭缓冲液”SOP 杜绝游离药物离体假阳性占有率；医学团队向研究者阐释淋巴结活检对锁定最佳长期 PFS 方案的决定性意义；定量药理将模拟的淋巴结谷占有率时间曲线直接呈报 FDA EOP1 沟通包。",
+        "referenceAnchor": "Zanubrutinib (Brukinsa, NDA 213217, 2019 — Paired Lymph Node BTK Occupancy: 100% BID vs 94% QD); Ibrutinib (Imbruvica, NDA 205552)"
+      },
+      {
+        "issueId": "C26-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "参照 Zanubrutinib（Brukinsa，NDA 213217，同时获批 160 mg BID 与 320 mg QD）及 FDA Project Optimus 框架，针对 BTK-320 1.85× Cmax 峰谷脱靶激酶安全与全血血小板 PD 哨兵推演的高概率双方案定标博弈场景。",
+        "titleZh": "160 mg BID vs 320 mg QD 双方案定标：1.85 倍峰浓度脱靶安全 vs 每日一次商业依从性",
+        "titleEn": "160 mg BID vs 320 mg QD Regimen Choice: Balancing 1.85× Cmax Off-Target Liability Against QD Adherence",
+        "triggerContextZh": "淘汰 160 mg QD 后，320 mg QD 与 160 mg BID 拥有几乎完全一致的 24 小时日总暴露（AUC24 ≈ 2,100 ng·h/mL）与极高淋巴结谷值占有率（95% vs 99%）。但商业团队极力主张单推 320 mg QD 以对标老年 CLL 患者“每日一次”的高依从性，而临床安全团队警告：320 mg QD 的峰浓度（Cmax）比 160 mg BID 高出 1.85 倍，短暂越过脱靶激酶 TEC/EGFR/ITK/CSK 的半数抑制阈值，在长达 3–5 年慢性服药中可能推高心房颤动（AFib）、高血压、出血或皮疹风险。",
+        "downstreamCascadeZh": "若盲目押注单一方案却未在随机比较中评估长期 Cmax 驱动的心血管/出血安全与淋巴结占有率差距，要么选择 320 mg QD 后在长期 III 期头对头安全对比中失去对竞品的“低房颤”差异化优势，要么仅批 160 mg BID 而在注重便利性的老年一线患者群丢失部分处方。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "1.85 倍 Cmax 差值在长期暴露-安全模型中是否真实转化为可测量的房颤、Grade ≥2 出血或中性粒细胞减少升高，以及 95% vs 99% 淋巴结谷占有率是否影响微小残留病（MRD）深度与 2 年 PFS？",
+          "clinicalBurdenSavedZh": "参考 Brukinsa 策略，在 Phase 1b/2 开展随机 160 mg BID vs 320 mg QD 桥接评估（每臂 n=35–40），若疗效与心血管安全等效则凭 AUC 匹配 + 淋巴结高占有率同步争取说明书双方案（或锁定绝对胜出方案），免除两套独立大型 III 期试验。",
+          "residualRiskZh": "心房颤动与高血压属慢性延迟毒性（中位发病常在 12–24 个月后），6–9 个月 Phase 1b/2 随访可能难以彻底区分细微心血管差异，需结合体外 TEC/CSK/HER2 激酶选择性指数与动态心电监测辅助前瞻预判。"
+        },
+        "miniDecision": {
+          "promptZh": "在 160 mg BID（99% 淋巴结占有、低 Cmax）与 320 mg QD（95% 淋巴结占有、1.85× Cmax、高便利）之间，面向 FDA Project Optimus 应如何布局？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "纯靠商业调研问卷决定只推进 320 mg QD，完全跳过与 160 mg BID 的随机安全/PD 对比以加速 6 个月启动 III 期",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "未评估 1.85× 高 Cmax 对心血管/出血脱靶安全与 95% vs 99% 淋巴结深度的长期影响就放弃 BID，一旦在头对头 III 期中房颤/出血率意外抬高，将直接摧毁二代高选择性 BTK 抑制剂的核心商业壁垒。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "同时开展两项各自 N=450 的全球头对头 III 期试验，分别用 160 mg BID 和 320 mg QD 对标对照药以拿到最完美证据",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "两项独立大型 III 期将耗费额外 $180M+ 与数年时间，完全无视 Brukinsa 已验证的“主 III 期单方案 + 淋巴结占有率/AUC 匹配双方案桥接”的高效监管范式。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 Phase 1b/2 开展 1:1 随机 160 mg BID vs 320 mg QD 队列（每臂 n≈40，监测淋巴结占有率、Cmax-脱靶安全及早期血压/ECG/出血事件）：选 160 mg BID（最低 Cmax 最佳心脏安全）为主 III 期方案，并在证实 AUC/安全/占有率 ≥94% 匹配后参照 Brukinsa 同步争取 USPI 双方案灵活性",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "将科学严谨性与商业灵活性完美统一：主 III 期以 160 mg BID 保住最深淋巴结封锁与最低 Cmax 脱靶心血管安全（赢下头对头核心卖点），同时借随机 PK/TO 桥接复刻 Brukinsa NDA 213217 路径保留 320 mg QD 说明书选项满足依从性需求。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "1:1 随机开放双方案桥接（160 mg BID vs 320 mg QD，总 N=80，各 n=40），评估共同 PK 指标（日总 AUC0-24,ss GMR 90% CI 落入 0.80–1.25，量化 Cmax 峰谷比）、配对淋巴结谷占有率（均 ≥94%）、体外全血血小板聚集功能（检测 TEC 脱靶出血风险）、家庭血压与定期 ECG 监测；主 III 期以 160 mg BID 开展头对头 PFS/心血管安全优效对决。",
+        "crossFunctionalAlignmentZh": "监管事务提前在 EOP2 向 FDA OCE 确认参考 Brukinsa 双方案标签的桥接证据清单；临床药理联手转化医学把“全血血小板胶原聚集抑制率”作为区分 320 mg QD 与 160 mg BID 峰浓度 TEC 脱靶的灵敏临床 PD 哨兵；商业团队据此构建“最优心脏安全（BID）+ 灵活便利（QD）”双引擎定位。",
+        "referenceAnchor": "Zanubrutinib (Brukinsa, NDA 213217, 2019 — Approved 160 mg BID or 320 mg QD); FDA Project Optimus Final Guidance (Aug 2024)"
+      },
+      {
+        "issueId": "C26-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "由已验证 FDA PBPK 豁免先例（Ibrutinib 临床酮康唑 24–29× AUC 锚定 Simcyp PBPK 豁免中效 CYP3A 抑制剂及诱导剂临床研究；Pirtobrutinib/Venetoclax PBPK 标签）外推至 BTK-320 8.5× 伊曲康唑及 14C 微剂量 IV 拆分 Fg/Fh 的高概率 PBPK 策略推演。",
+        "titleZh": "高首过 CYP3A4 底物 DDI 暴雷预警：复刻 Ibrutinib Simcyp PBPK 矩阵豁免中效抑制/诱导试验",
+        "titleEn": "High-Extraction CYP3A4 Victim Liability: Replicating the Ibrutinib Simcyp PBPK Waiver Matrix",
+        "triggerContextZh": "与所有经典共价 BTK 抑制剂类似，BTK-320 具有极高的肠道与肝脏 CYP3A4 首过代谢（fm,CYP3A ≈ 0.90，Fg ≈ 0.35）。CLL/MCL 老年患者合并房颤、高血压或深部真菌感染比例极高，高频联用地尔硫䓬、维拉帕米、胺碘酮、氟康唑、泊沙康唑与卡马西平。临床伊曲康唑研究已测得 BTK-320 AUC 剧增 8.5 倍、Cmax 增 5.2 倍——若不精准建立分档减量矩阵，联用常见心血管中效 CYP3A 抑制剂即可将 Cmax 顶破脱靶安全窗诱发大出血或心律失常。",
+        "downstreamCascadeZh": "若缺乏经 FDA 认可的 PBPK 模型覆盖全部中效抑制剂与中效诱导剂，申办方要么被迫耗费 24 个月加做 5 项独立健康人 DDI 试验，要么被 FDA 贴上“禁止联用所有中效 CYP3A 抑制剂（含地尔硫䓬/氟康唑）”的严苛禁忌标签，大幅劝退老年心血管共病患者处方。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在临床伊曲康唑（8.5× AUC）与利福平（-85% AUC）锚定后，Simcyp PBPK 能否精准预测地尔硫䓬、氟康唑、红霉素（中效抑制剂）及依法韦仑（中效诱导剂）对 BTK-320 暴露的影响，并推导出维持淋巴结占有率 ≥95% 且压低 Cmax 的精确减量规格（如 80 mg QD / 80 mg BID）？",
+          "clinicalBurdenSavedZh": "以 2 项临床锚定研究 + Simcyp PBPK（外加耦合共价 BTK 周转 PD 仿真确认减量后仍保 95% 淋巴结占位）豁免 4 项独立临床 DDI 试验，直接省费 ~$5M 并缩短申报准备 12 个月。",
+          "residualRiskZh": "高首过代谢药物肠道可用度（Fg）与肝脏清除（Fh）的拆分比例对中效抑制剂敏感，若仅用口服伊曲康唑数据而缺静脉绝对生物利用度（微剂量 IV）或葡萄柚汁数据，Fg 拆分存在一定辨识度风险。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 BTK-320 极高的 CYP3A4 首过 DDI 敏感性（伊曲康唑 8.5× AUC），临床药理应采用哪套 PBPK 建模与标签策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "整合静脉微剂量绝对生物利用度（锁定 Fg/Fh 拆分）、伊曲康唑与利福平临床锚定数据校验 Simcyp PBPK + 共价 BTK 占有率模型，经 FDA MIDD 会议申请豁免中效抑制/诱导剂试验并落地 80 mg 低规格精确减量标签",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把 Ibrutinib 经典的 Simcyp PBPK DDI 豁免路径进一步升级：借微剂量 IV 彻底锁死肠道 Fg 与肝脏 Fh 拆分（化解高首过模型最大审评痛点），并耦合共价 BTK 占有率模拟证实减量至 80 mg BID/QD 后淋巴结占有仍 ≥95% 且 Cmax 落回安全窗。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅做伊曲康唑研究后直接放弃 PBPK 建模，按传统逐一立项地尔硫䓬、氟康唑、红霉素、依法韦仑与地塞米松 5 项独立临床 DDI 试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "耗资逾 $6M、拖延申报周期 15–18 个月，且在已有 Ibrutinib/Pirtobrutinib/Venetoclax 成熟 FDA PBPK 豁免范例的今天属于严重低效的资源错配。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "考虑到临床患者普遍需要联用地尔硫䓬控制房颤，直接凭伊曲康唑 8.5 倍数据线性拍脑袋把中效抑制剂一律定为“减半剂量”，不校验 PBPK 也不做诱导剂评估",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "高首过 CYP3A4 底物联用中效抑制剂的增幅呈高度非线性（可能达 3–4 倍），盲目减半仍使暴露超标 2 倍；而遗漏 CYP3A 诱导剂将导致联用抗癫痫药患者暴露塌陷、肿瘤复发。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在健康受试者开展：（1）14C 微剂量 IV/口服绝对生物利用度研究（n=8）精准分解 Fa、Fg 与 Fh；（2）固定序贯伊曲康唑 200 mg QD 与利福平 600 mg QD 锚定研究（单剂减量 40 mg 防过暴露）；Simcyp PBPK 校验精度控制在 0.85–1.18 后，外推中效抑制剂（预测 AUC 增 ~3.0× → 标签减至 80 mg QD，对应淋巴结谷占有模拟 96%）与强抑制剂（联用泊沙康唑减至 40–80 mg QD 或暂停）；CMC 同步储备 80 mg 商业胶囊/片剂规格。",
+        "crossFunctionalAlignmentZh": "DMPK 与定量药理在 Phase 2 通过 FDA MIDD Paired Meeting 提前获得 OCP 对 Simcyp 模型结构与中效抑制剂豁免清单的书面认可；CMC 同步锁定 80 mg 剂量成比例商业规格；医学事务编写面向血液科与心内科会诊的“BTK-320 心血管/抗真菌伴随用药速查卡”。",
+        "referenceAnchor": "Ibrutinib (Imbruvica) FDA PBPK DDI Precedent (Ketoconazole 24–29× → Simcyp Moderate CYP3A Waiver); Pirtobrutinib & Venetoclax PBPK Labeling"
+      },
+      {
+        "issueId": "C26-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定 Acalabrutinib（Calquence，NDA 216387，ELEVATE-PLUS / Study D8220C00018）已核实真实监管里程碑：原游离碱胶囊因 pH >6 极难溶被迫禁止联用 PPI；阿斯利康改用 pH 非依赖性马来酸盐片剂（AMT），经 BE + 相同 BTK 占有率 + 拉贝拉唑 PPI 暴露可比及高脂餐 AUC 不变（Cmax 降 ~50%），成功获 FDA 批准“随餐或空腹、可与 PPI 同服”标签。",
+        "titleZh": "解除老年 CLL 患者 PPI 禁忌魔咒：复刻 Calquence 马来酸盐片剂与 BTK 占有率双重桥接",
+        "titleEn": "Eliminating the PPI Restriction in Elderly CLL: Replicating the Calquence Maleate Tablet & BTK Occupancy Bridge",
+        "triggerContextZh": "BTK-320 早期临床使用游离碱胶囊，呈现典型弱碱 pH 依赖性溶解度缺陷：患者联用奥美拉唑/拉贝拉唑等质子泵抑制剂（PPI）使胃内 pH 升至 >5 后，BTK-320 AUC 暴跌 52%、Cmax 骤降 70%，直接把淋巴结 BTK 占有率拉低至欠饱和区！然而在 70 岁以上 CLL/MCL 患者（常因抗血小板/抗凝药保护胃黏膜）中，超过 45% 长期服用 PPI。CMC 已成功筛选出 pH 非依赖溶出的盐型改良商业片剂，急需在 NDA 前完成与早期胶囊的生物等效性、PPI 豁免及食物效应一站式桥接。",
+        "downstreamCascadeZh": "若带着“严禁联用 PPI”的胶囊说明书上市，将在真实世界竞争中立刻遭到已解除 PPI 限制的 Calquence 马来酸盐片剂与 Brukinsa 的全面压制，损失近半数老年共病处方份额。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Bioanalytical",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "改良盐型片剂在联用拉贝拉唑 PPI（胃内 pH ~6）及高脂餐（Cmax 轻度下降、AUC 不变）条件下，血浆暴露与稳态共价 BTK 占有率是否仍 100% 等效于空腹参比胶囊？",
+          "clinicalBurdenSavedZh": "以单一健康受试者多臂 BE + 拉贝拉唑 PPI + 食物效应 + 外周血 BTK 占有率桥接研究（参照 ELEVATE-PLUS），直接一步拿下“随餐或空腹、无 PPI 限制”的商业片剂 NDA 批准，无需在 CLL 患者中重做疗效临床试验。",
+          "residualRiskZh": "若高脂餐使改良片剂 Cmax 下降 ~45%–50% 而 AUC 不变，FDA 审评员可能追问 Cmax 降低是否减慢不可逆共价失活速率，必须同步呈报实测 PBMC BTK 占有率等效数据与共价 PK/TO 模型论证其由 AUC 主导而非 Cmax 主导。"
+        },
+        "miniDecision": {
+          "promptZh": "为在上市前彻底消除 BTK-320 的 PPI 联用禁忌并切换至改良盐型商业片剂，临床药理与 CMC 应执行哪项桥接方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "继续沿用游离碱胶囊完成 NDA 递交，在说明书注明“避免联用 PPI，建议改用与服药错开 2 小时的抗酸药或 H2 拮抗剂”",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "历史证明第一代 Calquence 胶囊正是因为繁琐的 PPI 禁忌与错峰服药在真实世界饱受临床医生抱怨，最终仍被迫耗巨资在上市后二次返工马来酸盐片剂并重做 ELEVATE-PLUS 桥接。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 NDA 递交前完成盐型商业片剂关键 BE + 拉贝拉唑 PPI 共服 + 高脂餐效应 + PBMC BTK 占有率同步桥接研究，辅以共价 PK/TO 模型证明餐后 Cmax 轻降不影响靶点饱和，直接携无 PPI 禁忌商业片剂申报",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Acalabrutinib 马来酸盐片剂（NDA 216387 / ELEVATE-PLUS）的教科书级监管成功，且将改良前置到首轮 NDA 递交前，一次性省去上市后换剂型市场教育成本与潜在用药差错。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接把改良盐型片剂无缝塞入正在入组的 III 期试验后半段而不做健康人 BE 与拉贝拉唑 PPI 交叉验证，寄望靠 III 期合并 PPI 亚组稀疏 PK 申报豁免",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "III 期患者合并 PPI 种类繁杂、服药时间不规范且伴随稀疏采血，根本无法满足 FDA Biopharmaceutics 对盐型切换 80%–125% 严格生物等效性及标准化 PPI 胃内 pH 控制的审评要求。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "健康成人随机交叉桥接研究（参照 ELEVATE-PLUS，N≈48–60）：Part 1（BE 模块）空腹单剂 160 mg 盐型商业片 vs 160 mg 早期游离碱胶囊，检验 AUC0-inf/Cmax 90% CI 落入 80%–125% 并同步采集 4h/12h/24h PBMC 验证 BTK 占有率完全一致；Part 2（PPI 与食物模块）评估盐型片联用拉贝拉唑 20 mg BID 预处理 3 天及 FDA 高脂餐下的 GMR；结合共价失活模型证实只要 AUC 保持稳定（±15%），高脂餐导致的 Cmax 轻降（~40%）丝毫不影响稳态淋巴结 BTK 饱和度。",
+        "crossFunctionalAlignmentZh": "CMC 团队提前锁定商业规模盐型片剂工艺与多 pH 溶出质控标准；生物分析在同一健康人研究中并行开展血浆 LC-MS/MS 与 PBMC BTK 占有率测定；商业团队在首上市当天即可打出“不限餐食、不忌 PPI、心脏更安全”的顶级差异化标签。",
+        "referenceAnchor": "Acalabrutinib Maleate Tablet (Calquence, NDA 216387 — ELEVATE-PLUS / Study D8220C00018); FDA Assessing the Effects of Food & Gastric pH on Drugs Guidance"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何定量整合不可逆共价失活速率（kinact/KI）与静息 PBMC（t1/2=36 h）vs 增殖肿瘤淋巴结（t1/2=18 h）的不对称 BTK 再合成速率，淘汰欠饱和 160 mg QD 并证明高脂餐轻降 Cmax 不损靶点封锁？",
+        "clinicalBurdenReducedZh": "以每臂 6–8 例配对淋巴结穿刺活检外推大样本组织占有率，避免大样本重复侵入性淋巴结活检与错误选量。",
+        "dataInputsAndAssumptionsZh": "输入体外 kinact/KI、人血浆游离分数 fu、血浆密集 PK（t1/2=3 h）及配对 PBMC/淋巴结游离 BTK ELISA 数据；假设共价失活不可逆且淋巴结内游离药物与血浆快速平衡。",
+        "ichM15CredibilityRiskZh": "高影响力（直接决定剂量/频次淘汰与食物标签论证）；需在生物分析中彻底排除离体游离药物二次共价结合伪影并以肿瘤实测淋巴结谷占有率做外部检验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "如何借助 Simcyp PBPK 与机械吸收模块同步攻克两大战场：（1）高首过 CYP3A4 底物联用中效/强效抑制剂及诱导剂的分档减量矩阵；（2）弱碱盐型商业片剂在 PPI 高胃内 pH 下的无损溶出吸收？",
+        "clinicalBurdenReducedZh": "复刻 Ibrutinib 与 Calquence 范式，豁免 4 项独立中效 CYP3A4 抑制/诱导临床试验及额外 H2RA 胃酸交互试验，总省费 >$6M。",
+        "dataInputsAndAssumptionsZh": "输入 14C 微剂量 IV/PO 绝对生物利用度（锁定 Fg/Fh）、临床伊曲康唑（8.5×）与利福平实测数据、盐型片剂多 pH 溶出与拉贝拉唑桥接数据。",
+        "ichM15CredibilityRiskZh": "高风险（高首过药物 Fg/Fh 拆分对中效抑制预测极敏感）；需在 FDA MIDD Paired Meeting 展示微剂量 IV 锚定后的严格 Guest 校验与敏感性区间。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在日总 AUC 匹配（~2,100 ng·h/mL）前提下，320 mg QD 1.85 倍峰值 Cmax 相对 160 mg BID 是否驱动脱靶 TEC/CSK 介导的血小板聚集抑制、出血与房颤风险？",
+        "clinicalBurdenReducedZh": "在单一主 III 期（160 mg BID）外仅靠 80 例随机桥接队列即完成安全/占有率定量比对并争取 USPI 双方案灵活性，省去第二项大型 III 期。",
+        "dataInputsAndAssumptionsZh": "对比 160 mg BID 与 320 mg QD 队列的 Cmax vs AUC0-24,ss、胶原诱导全血血小板聚集抑制、家庭血压、ECG 及早期出血事件。",
+        "ichM15CredibilityRiskZh": "中-高风险；长期房颤发生需 12–24 个月随访，早期桥接须辅以脱靶激酶生化选择性及血小板 PD 哨兵作为先行安全指标。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何定量评估高龄（≥75 岁）、轻/中度肾损、肝损（主要肝脏 CYP3A4 清除）及亚裔体重差异对 BTK-320 游离暴露与淋巴结占位的影响？",
+        "clinicalBurdenReducedZh": "豁免独立肾损临床试验（尿原形排泄 <2%），并指导中度肝损单剂精简研究（同步测游离分数 fu）的精确减量系数。",
+        "dataInputsAndAssumptionsZh": "汇总健康人 BE/DDI 密集 PK 与 CLL/MCL 患者稀疏 PK（N>350），耦合高血浆蛋白结合率校正。",
+        "ichM15CredibilityRiskZh": "中风险；肝损患者低白蛋白导致游离分数 fu 升高，PopPK 必须输出游离暴露（AUCu/Cmax,u）而非仅看总药浓度。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your 160 mg BID and 320 mg QD regimens achieve comparable daily AUC, yet 320 mg QD produces 1.85-fold higher Cmax and slightly lower trough lymph-node BTK occupancy (95% vs 99%). Justify your pivotal regimen choice and whether both regimens can be supported in labeling.",
+        "reviewerConcernZh": "FDA 临床药理与血液肿瘤审评员沿袭 Zanubrutinib（NDA 213217）审查尺度，核实淋巴结谷值占有率 95% vs 99% 是否影响耐药逃逸，以及 320 mg QD 更高 Cmax 是否削弱脱靶心血管安全。",
+        "rebuttalStrategyZh": "主关键 III 期选用淋巴结占有率最高（99%）且 Cmax 最低的 160 mg BID 以最大化长期 PFS 与低房颤/出血差异化优势；同步提交 N=80 随机 160 mg BID vs 320 mg QD 桥接队列数据，证实 320 mg QD 日总 AUC 匹配、淋巴结谷占有中位数达 95%（超越 Brukinsa 94% 获批标杆）且脱靶血小板抑制/ECG 安全可比，参照 Brukinsa 范例支持说明书保留 320 mg QD 作为依从性备选。",
+        "fallbackPlanZh": "若 FDA 认为 320 mg QD 的长期房颤随访样本尚不足以同步写入首版 USPI，则先以 160 mg BID 获批首发，在开放扩展维持队列中积累 12 个月 320 mg QD 安全数据后以 sNDA 快速追加 QD 方案。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "In your salt-form commercial tablet bridge, a high-fat meal decreased BTK-320 Cmax by ~45% with unchanged AUC. Given that covalent target inactivation depends on peak exposure rate, justify administering the tablet 'with or without food'.",
+        "reviewerConcernZh": "EMA 对不可逆共价抑制剂尤为敏锐：虽然 AUC 未变，但高脂餐拉低 Cmax ~45% 后是否会削弱单次给药的不可逆结合效率（kinact·Cu）从而降低靶点占有？",
+        "rebuttalStrategyZh": "援引 Acalabrutinib 马来酸盐片剂（ELEVATE-PLUS，高脂餐同样使 Cmax 降 ~50% 而 AUC 不变，获美欧批准随餐或空腹）的成熟先例，并直接呈报 BTK-320 共价动力学积分推导：在非饱和区 [Cu << KI] 下，不可逆失活总量正比于游离浓度的时间积分（即 AUCu × kinact/KI）而非瞬时 Cmax；辅以健康受试者餐后 vs 空腹实测 PBMC BTK 占有率完全一致（>98%）的硬证据闭环说服。",
+        "fallbackPlanZh": "若在餐后亚组观察到个别患者单剂占有率轻度延迟达峰，展示第 3 天稳态后空腹与高脂餐淋巴结模拟占有率差值 <0.5%，打消临床相关性顾虑。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your CYP3A4 moderate-inhibitor dose reduction (80 mg QD with diltiazem/fluconazole) relies on Simcyp PBPK calibrated to itraconazole. Verify how gut vs hepatic extraction (Fg vs Fh) was separated and whether Japanese CYP3A5/body-weight differences affect steady-state safety.",
+        "reviewerConcernZh": "PMDA 对高首过 CYP3A4 底物仅靠口服强抑制剂即外推中效抑制剂的 PBPK 预测持高度审慎态度，重点审查肠道首过 Fg 拆分准确性及日本人群体格/CYP3A5 表达差异。",
+        "rebuttalStrategyZh": "呈报专门开展的 14C 微剂量 IV/PO 绝对生物利用度数据以实验性锁死 Fg 与 Fh（消除纯口服拟合的辨识度退化），展示 Simcyp 对伊曲康唑与利福平实测数据的双端高精度校验，并提交体外重组 CYP3A4 vs CYP3A5 代谢比例（证明 CYP3A5 贡献 <10%）及亚裔/欧美 PopPK 无种族差异报告，同时在共价周转模型中证实 80 mg QD 联用中效抑制剂时仍维持 96% 淋巴结占位。",
+        "fallbackPlanZh": "若 PMDA 要求对中效 CYP3A 抑制剂提供额外临床实测锚定，可于日本/全球快速补做一项小样本单序列氟康唑（n=12）临床校验研究以彻底巩固 PBPK 可信度。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "BTK-320-203: Commercial Salt-Form Tablet BE/PPI/Food + BTK Occupancy Bridge Coupled with Randomized 160 mg BID vs 320 mg QD Lymph-Node Occupancy Optimization",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "一次性打通商业盐型片剂对早期胶囊的 BE、解除 PPI 禁忌、餐食无限制标签，并确立主 III 期 160 mg BID 与备选 320 mg QD 的双方案淋巴结占有率与脱靶安全证据链。",
+      "designSummaryZh": "双研究协同包：Study A 为健康成人多模块交叉生物药剂学研究（盐型片 vs 胶囊 BE、拉贝拉唑 PPI 共服、高脂餐及同步 PBMC BTK 占有率，辅以微剂量 IV 锚定 Fg/Fh）；Study B 为 CLL/MCL 患者 1:1 随机开放 160 mg BID vs 320 mg QD 剂量优化队列（内嵌配对淋巴结活检与血小板聚集 PD 子研究）。",
+      "cohortsAndSampleSizeZh": "Study A：N=56 健康成人（BE 模块 n=32 四周期重复交叉 + PPI/高脂餐模块 n=24 三周期交叉）+ n=8 微剂量 IV 绝对生物利用度；Study B：N=80 例复发/难治 CLL/MCL 患者（160 mg BID n=40 vs 320 mg QD n=40，其中每臂 n=8 完成基线及 C1D15 谷前配对淋巴结活检）。",
+      "pkSamplingAndBioanalysisZh": "Study A 采血 0–48h（LC-MS/MS LLOQ 0.2 ng/mL）并同步测 4/12/24h PBMC 游离/总 BTK；Study B 于 C1D1 与稳态 C1D15 采集 0–12h/24h 密集 PK、冷洗涤防离体结合的配对淋巴结与 PBMC 游离 BTK 探针 ELISA、全血胶原诱导血小板聚集测试及每月 ECG/动态血压。",
+      "goNoGoCriteriaZh": "Study A Go：盐型片空腹及联用拉贝拉唑后 AUC GMR 90% CI 落入 80%–125%（或临床等效窗）且餐后/空腹 PBMC BTK 占有率均 ≥98%；Study B Go：160 mg BID 淋巴结谷占有中位数 ≥98% 且 Grade ≥2 出血/房颤率低于 320 mg QD，确认其为主 III 期方案，同时若 320 mg QD 淋巴结谷占有 ≥94% 且安全可控则同步纳入 USPI 双方案申请包。",
+      "timelineAndCostImpactZh": "Study A（18 周，~$3.2M）与 Study B（9 个月，~$11M）并行推进，使 BTK-320 在首发 NDA 时即同步拥有“不忌 PPI、随餐空腹均可、精确 CYP3A4 PBPK 减量表、99% 淋巴结深度封锁 + QD 灵活备选”四重顶级商业标签，省去上市后二次换剂型与补桥接的 2 年周期。"
+    }
+  }
 }

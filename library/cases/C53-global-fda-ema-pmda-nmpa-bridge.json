@@ -256,5 +256,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C53-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实重大监管改革：日本 PMDA 于 2023 年 12 月 25 日发布 PSB/PED Notification No. 1225-2 改革通知，原则上取消加入全球 MRCT 前默认要求独立日本 Phase 1 试验的硬性门槛（尤其针对低种族敏感性、罕见/难治/儿科药物），但明确指出对于肿瘤药及缺乏日本安全数据的药物，仍需经 PMDA 科学咨询论证风险可控或采取 MRCT 内嵌入日本安全导入队列。",
+        "titleZh": "消除 12 个月“Japan Drug Lag”：援引 PMDA 2023 年 12 月新政以 6 例安全导入无缝接入全球 III 期",
+        "titleEn": "Eliminating 12-Month Japan Drug Lag via PMDA Dec 2023 Reform & Embedded 6-Patient Safety Lead-In",
+        "triggerContextZh": "GLB-520（IgG1 肿瘤单抗，400 mg Q3W 固定剂量，无 CYP/转运体代谢且 800 mg Q3W 2× 安全窗已验证）在 Phase 1/2 中未入组任何日本患者，即将启动全球 III 期 MRCT。传统日本子公司顾问警告：“必须先在日本单独做一项耗时 12 个月的完整日本 Phase 1 剂量递增（N=18），否则 PMDA 绝不放行日本进全球 III 期！”——可一旦晚进 12 个月，全球 III 期早就招满了，日本将彻底错失同步上市（惨遭 Japan Drug Lag）！",
+        "downstreamCascadeZh": "若盲从过时的旧经验单独跑 12 个月日本 Phase 1，不仅错过全球 MRCT 同步入组窗、被迫后期重做高昂的日本独立桥接试验，还会让日本商业上市落后美欧长达 2 年。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "依据 ICH E5 内在种族敏感性框架与全局 PopPK 模型，证明 IgG1 单抗仅经 FcRn 胞饮分解清除、无 CYP/转运体基因多态性，50 kg 日本患者在 400 mg Q3W 下的暴露仍远低于已验证安全的 800 mg Q3W 上限，充分满足 PMDA 2023 年 12 月新政豁免独立日本 Phase 1 的科学前提。",
+          "clinicalBurdenSavedZh": "免除 12 个月独立日本 Phase 1 剂量递增（节省 ~400 万美元），使日本仅延迟 ~6 周完成 6 例安全导入后即无缝融入全球 III 期 MRCT，实现美/欧/日同步递交。",
+          "residualRiskZh": "若日本前 6 例安全导入队列中偶发 2 例以上非预期 3–4 级输注反应或免疫毒性，仍可能触发 PMDA 要求暂缓日本大队列入组并深入排查。"
+        },
+        "miniDecision": {
+          "promptZh": "在 Phase 1/2 零日本受试者、全球 III 期即将启动的紧迫窗口下，如何最优对接日本 PMDA 消除 Japan Drug Lag？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按历史保守惯例先在日本启动耗时 12 个月的独立三剂量 Phase 1 递增研究，宁可错过全球 MRCT 同步入组窗",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "完全忽视 PMDA 2023 年 12 月 25 日里程碑式改革通知（PSB/PED 1225-2）赋予低种族敏感性单抗的政策红利，主动制造 18–24 个月日本上市延迟。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "借 PMDA 2023 年 12 月新政预约咨询，以低种族敏感性 + 800 mg 2× 安全窗申请豁免独立 I 期并嵌入 6 例日本导入队列",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准驾驭 PMDA 2023 年 12 月新政实操尺度：既用零 CYP/宽安全窗单抗机理免掉 12 个月独立 I 期，又用仅需 6–8 周的 6 例肿瘤安全/PK 哨兵导入满足 PMDA 对肿瘤新机制本土耐受性的底线关切。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "跳过 PMDA 科学咨询直接把日本中心拉入全球 III 期随机化，同时单方面在日本中心改用 300 mg 低剂量以表稳妥",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "未获 PMDA 同意单方面更改日本剂量既会直接遭 CTN 临床试验通知拦停，又会破坏 ICH E17 全球统一剂量 MRCT 池化效力。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PMDA 咨询包中提交 ICH E5 敏感性核查表 + PopPK 体重-暴露模拟（52 kg 日本中位体重对比 78 kg 欧美体重：AUC 仅高 ~24%，远低于 800 mg Q3W +100% 安全上限）；嵌入式日本安全导入队列入组 N=6 例晚期肿瘤患者（400 mg Q3W），评估首周期（21 天）DLT 及密集 PK（0–504 h），确认 DLT ≤1/6 且实测暴露落入全局模型 90% 预测带即刻无缝开放日本全量入组。",
+        "crossFunctionalAlignmentZh": "全球临药、日本监管事务与亚太临床运营提前 4 个月锁定 PMDA Consultation 排期，同步筹备日本 3 家顶级癌症中心 IRB，实现咨询获批后 2 周内启动 6 例导入。",
+        "referenceAnchor": "Japan PMDA Phase 1 Waiver Reform (PSB/PED Notification No. 1225-2, Dec 25, 2023) & ICH E17"
+      },
+      {
+        "issueId": "C53-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于跨国肿瘤 IgG1 单抗（CL ~ WT^0.55）以固定剂量进入中国 NMPA CDE 申报时，因中国患者平均体重（52–58 kg）显著低于欧美（78 kg）引发 +25%–30% 暴露升高，从而常遭 CDE 质询是否需要为中国低体重人群下调固定剂量或改回 mg/kg 的高频真实审评博弈推导。",
+        "titleZh": "中国 NMPA CDE 低体重暴露上浮 +28% 质询：以 800 mg 2× 平坦安全窗守住全球统一 400 mg 固定剂量",
+        "titleEn": "Defending Global Flat 400 mg Q3W at NMPA CDE Despite +28% Exposure in 45–55 kg Chinese Patients",
+        "triggerContextZh": "在中国 NMPA CDE 递交全球 III 期 MRCT IND 及后续 Pre-NDA 沟通中，审评官直指核心定量差异：GLB-520 采用固定 400 mg Q3W，但中国患者平均体重 54 kg（其中 30% 落入 45–55 kg 低体重带），远低于欧美 78 kg。基于 CL ~ WT^0.55 异速生长，45–55 kg 中国患者的稳态暴露比欧美均值高出 +28%！CDE 提出尖锐问询：“为何不把中国人群改为按体重 5 mg/kg 给药，或把低体重中国患者固定剂量下调至 300 mg Q3W？”",
+        "downstreamCascadeZh": "若被迫为中国单独设立 300 mg 特殊剂量或恢复 mg/kg，不仅会彻底打破 ICH E17 全球统一剂量池化与供应链单规格优势，还会增加医院配液操作误差与医保谈判复杂度。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "联立 PopPK（证实校正体重后中国 vs 非中国种族效应 = 0%）与平坦暴露-安全模型（覆盖 200–800 mg Q3W 实测数据），证明 45–55 kg 中国患者 +28% 暴露上浮（等效 ~510 mg 欧美暴露）仍深居 800 mg 已验证安全上限之内，且固定剂量相比 mg/kg 反而减少高体重/低体重两端的总暴露离散度。",
+          "clinicalBurdenSavedZh": "无需在中国另设 300 mg 降量桥接队列或独立 300 mg 商业包装规格，保住四局统一 400 mg Q3W 固定剂量与 ICH E17 一致性。",
+          "residualRiskZh": "极少数 <42 kg 恶病质极低体重中国患者暴露可能上浮至 +45%，需在全球安全数据库中重点排查 <45 kg 亚组（合并中美日韩低体重人群池化）的 3 级以上 AE 发生率。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 NMPA CDE 对 45–55 kg 中国患者暴露上浮 +28% 的合规质疑，团队应如何展开定量答辩？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "凭体重校正零种族差异 PopPK、800 mg 2× 平坦安全 E-R 及全球 <55 kg 池化安全数据，论证统一 400 mg Q3W 安全稳健",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用机理与多维度实证正面回应 CDE 关切：+28% 只是体重生理差异而非内在种族差异，且完全落在已验证平坦安全的 2×（800 mg）包络线内，同时减少临床按体重计算配液差错。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为尽快拿下 CDE 默示许可，立即同意在中国患者中单独改为 5 mg/kg 体重给药，而美、欧、日继续采用 400 mg 固定剂量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "按 5 mg/kg 给药会使 45–50 kg 中国患者实际只得到 225–250 mg（反比全球均值低 40%），既制造了人为的东西方暴露逆转，又彻底破坏 MRCT 全球方案一致性。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "向 CDE 审评官主张单抗分子量极大、体重对暴露几乎没有实际影响，刻意淡化 45–55 kg 亚组 +28% 的实测暴露上浮",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单抗 CL ~ WT^0.55 是公认的定量药理常识，淡化真实存在的 +28% 体重暴露差异会被 CDE 审评官视为不专业，正确做法是坦诚展示 +28% 并用 800 mg 平坦安全窗证明其无临床危害。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 CDE 沟通数据包中呈现：（1）固定 400 mg vs 5 mg/kg 在 40–120 kg 体重谱的曝光分布箱线图（证明 CL 指数 0.55 时固定剂量与 mg/kg 总体变异相当且免除配液算错）；（2）跨 200–800 mg Q3W 的 Grade ≥3 AE 逻辑回归 E-R 平坦曲线（斜率 p=0.68）；（3）全球池化 <55 kg（N=110，含中日韩与欧美瘦小女性）vs ≥55 kg 的安全性与疗效森林图。",
+        "crossFunctionalAlignmentZh": "全球临药与中国北京/上海临床药理分部协同起草中英双语《ICH E17 种族敏感性与低体重亚组安全论证报告》，确保向 NMPA、PMDA、EMA、FDA 四局呈报的暴露与安全数据口径 100% 统一。",
+        "referenceAnchor": "ICH E17 (2018), NMPA Clinical Pharmacology Technical Review Principles & Pembrolizumab/Nivolumab Flat-Dosing Precedents"
+      },
+      {
+        "issueId": "C53-ISS-3",
+        "stage": "Phase 1b / 2",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实法定监管错期与儿科法规：欧盟 EMA 要求在成人 Phase 1 PK 结束后即提交儿科研究计划（PIP，较 FDA 早 ~18 个月）；美国 FDA 依据 2020 年实施的《RACE for Children Act》（即使拥有孤儿药认定，凡针对与儿科癌症生长实质相关分子靶点的肿瘤药均强制提交 iPSP，且最迟须在 EOP2 会议后 60 天内提交、获批 Agreed iPSP 耗时最多 210 天）；ICH E11A（2024 终稿）与 Dupixent（BLA 761055）确立了体重分段固定剂量外推典范。",
+        "titleZh": "EMA PIP（Phase 1 后）vs FDA iPSP（EOP2+60 天）18 个月错期碰撞与 RACE 法案强制儿科外推",
+        "titleEn": "Synchronizing EMA PIP (Post-Ph1) & FDA RACE Act iPSP (EOP2+60d) via Unified ICH E11A Extrapolation",
+        "triggerContextZh": "正当团队全力筹备全球成人 III 期时，欧美监管日历迎面相撞：GLB-520 靶点被列入 FDA RACE for Children Act 相关分子靶点清单，即便拿到孤儿药资格也**丧失 PREA 豁免权**，强制要求递交 FDA iPSP（最迟 EOP2 后 60 天，审批走完需 210 天）；更棘手的是，欧盟 EMA 法规强制要求在成人 Phase 1 结束后就递交 PIP（比 FDA iPSP 早整整 18 个月）！若欧洲团队为了赶 PIP 截止日随便拍脑袋写了一个“按 mg/kg 的儿童剂量与 80 例独立儿科试验”，18 个月后 FDA 审评 iPSP 时就会出现欧美两套互相打架的儿科方案，导致企业被迫为美、欧各做一套儿科试验！",
+        "downstreamCascadeZh": "若未能在 Phase 1 末期提前搭建美欧统一儿科外推底座，不仅会导致 EMA PIP 与 FDA Agreed iPSP 要求南辕北辙、儿科研发成本翻倍，更可能因未在 BLA 递交前拿齐 Agreed iPSP 或 PIP Compliance Check 导致美/欧同步递交被直接 Refuse-to-File（RTF）！",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "基于成人 PopPK（CL ~ WT^0.55，V ~ WT^0.50）与 ICH E11A 儿科外推框架，前瞻性设计一套防错率高、美欧双局同时认可的体重分段固定剂量（如 15–<30 kg: 200 mg Q3W；≥30 kg: 400 mg Q3W）及精简开放标签儿科 PK/安全桥接方案。",
+          "clinicalBurdenSavedZh": "以一套统一的美/欧儿科外推与体重分段桥接方案（N≈25–30 儿科患者，且青少年 12–17 岁直接纳入成人 III 期）同时满足 EMA PIP 与 FDA RACE Act iPSP，避免美欧重复做两套儿科试验（节省 >2,000 万美元）。",
+          "residualRiskZh": "对 <12 岁且体重 <20 kg 的低龄儿科患者，若肿瘤靶点同时介导非线性 TMDD 清除，外推模型在低谷浓度边界需在儿科桥接首批 6 例实测 PK 后动态复核。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 EMA PIP（Phase 1 后）与 FDA RACE 法案 iPSP（EOP2+60 天）18 个月错期，如何统筹全球儿科临床药理策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "凭孤儿药资格直接向 FDA 申请 PREA 儿科研究全豁免，同时在欧盟按传统欧洲模板先行递交一份独立编制的 PIP",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "2020 年生效的 US RACE for Children Act 明确取消了目标清单内肿瘤药物的孤儿药 PREA 豁免权；强行申全豁免必遭 FDA PeRC 驳回，且美欧分头起草将酿成双套冲突儿科试验的灾难。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将 EMA PIP 主动推迟 18 个月递交，等待成人 EOP2 结束并拿齐 FDA Agreed iPSP 后再一并向欧洲提交儿科计划",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "严重逾期递交 EMA PIP 不仅违反欧盟儿科法规、面临 PDCO 严厉质疑与合规核查风险，还可能拖延未来欧盟 MAA 递交时间窗。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "Phase 1 末期即以统一 PopPK 体重分段与 ICH E11A 外推同步定稿 PIP 与前置版 iPSP，并把 12–17 岁纳入成人 III 期",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "行业顶级跨国药企最佳实践：用一套科学严谨的 ICH E11A 外推与体重分段方案贯通 EMA PIP、FDA RACE iPSP 及 FDA-EMA Pediatric Cluster 沟通，零冲突、低负担且杜绝 BLA/MAA RTF 风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PopPK 异速生长模拟中评估 2–17 岁（12–70 kg）儿科体重分段边界（如 12–<30 kg 200 mg Q3W vs ≥30 kg 400 mg Q3W），验证每档中位与第 5/95 百分位 AUC/Cmax 均落入成人 400 mg Q3W（及 800 mg 安全上限）包络区间内；在成人 Phase 3 开放 12–17 岁青少年同步入组，并在 <12 岁设立 N=24 开放标签 PK/安全外推桥接队列。",
+        "crossFunctionalAlignmentZh": "全球临药、儿科肿瘤学家、美欧监管团队建立“单一全球儿科档案（Single Global Pediatric Master Plan）”，在 EOP2 结束后 30 天内即提交 iPSP 留足 210 天法定审批缓冲。",
+        "referenceAnchor": "US RACE for Children Act / FDA iPSP Guidance (2020), ICH E11A (2024) & Dupixent BLA 761055 Weight-Tiered Paradigm"
+      },
+      {
+        "issueId": "C53-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于美/欧/日/中四大法域同步递交全球 MRCT BLA/MAA/JNDA/NDA 时，因生物样品跨境运输管制（如中国人类遗传资源 HGRAC 审批要求中国样本须在中国本土中心实验室检测）导致的“中国本地实验室 vs 全球中心实验室”跨实验室分析偏差风险推导。",
+        "titleZh": "全球四局同步递交的隐形雷区：中国本土化 HGRAC 生物分析实验室与全球中心实验室跨室一致性桥接",
+        "titleEn": "Global Four-Agency Filing Integrity: Cross-Lab PK/ADA Comparability Between China Local Lab & Global Central Lab",
+        "triggerContextZh": "GLB-520 全球 Phase 3 MRCT 覆盖美/欧/日/中 140 家中心：美、欧、日全部 PK 与 ADA 样本运往美国 Tier-1 中心实验室 A 统一检测，而受中国人类遗传资源出境合规要求，中国 180 例患者的 PK 与 ADA 样本全部在上海本地认证实验室 B 完成检测。就在四局同步锁库做全球 PopPK 池化分析时，定量药理惊觉中国亚组的实测药浓整体比体重匹配后的日韩患者高出 +14%！若直接放进模型，极易被误判为“中国人群清除率偏低的真种族差异”，从而推翻此前向 NMPA 承诺的“零种族差异”核心立论！",
+        "downstreamCascadeZh": "若未在锁库前通过严谨的跨实验室交叉验证拆穿 +14% 实为实验室 B 试剂批间与标准曲线偏移所致，全球 PopPK 报告将莫名多出一个“中国种族协变量”，同时触发 NMPA、PMDA 与 FDA 对种族敏感性与生物分析一致性的联合质询。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "结合两地实验室共享盲态质控品（Cross-Lab QC）与双实验室参考标准品比对数据，在 PopPK 模型中准确分离“实验室分析系统偏移（Lab B bias）”与“真实中国人群清除率差异”，还原零内在种族差异真相。",
+          "clinicalBurdenSavedZh": "避免因跨室系统偏差被误判为种族差异而遭 NMPA/FDA 要求重做中国桥接 PK 研究或补测全部 180 例中国样本。",
+          "residualRiskZh": "若实验室 B 不仅存在固定比例偏移且在 ADA 检测灵敏度/耐药性上与实验室 A 存在显著落差，则中、外免疫原性发生率无法直接池化合并报告，须分列呈现。"
+        },
+        "miniDecision": {
+          "promptZh": "在美/欧/日/中全球 MRCT 中因合规要求必须分设美国中心实验室 A 与中国本土实验室 B，最专业的跨室一致性质控与纠偏策略是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "美、中两家实验室各自独立配制标准品与独立验证，锁库后直接拼表建模并将 +14% 差异直接归因于中国种族效应",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "把纯分析实验室偏移误判为生物学种族差异，不仅会直接砸毁 ICH E17 无种族差异基石，还会在 ICH M10 跨室验证检查中被 FDA/NMPA 双重追责。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "统一两室同批标准品与关键试剂，按 ICH M10 执行盲态共享 QC 跨室交叉验证并在 PopPK 中剥离实验室与种族效应",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格遵循 ICH M10 多实验室交叉验证金标准：从源头将两室偏差压控在 ±10% 以内，若检出微小批间漂移则可通过精准交叉验证记录与 PopPK 实验室协变量敏感性分析彻底排除假性种族差异。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为彻底规避中美跨实验室分析偏差，在中国 180 例 MRCT 患者中取消全部 PK 与 ADA 采样，仅凭疗效终点申报 NMPA",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "中国 NMPA CDE 强制要求全球 MRCT 中包含充足的中国人群 PK 与免疫原性实测数据以验证东西方暴露一致性，零 PK 采样必遭发补拒批。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在首例中国受试者入组前完成实验室 A 与实验室 B 的 ICH M10 跨实验室交叉验证：使用同一批次参比标准品与关键抗独特型抗体试剂，在 5 个浓度水平（含 LLOQ 与 ULOQ 稀释样）开展双盲加标基质 QC 互测（要求两室均值偏差 ≤±15%、批间 CV ≤15%），并每季度互寄盲态监测 QC 追踪漂移；PopPK 建模中系统对比“含 Lab B 偏移校正”与“未校正”模型的中国亚组 CL 估计。",
+        "crossFunctionalAlignmentZh": "全球生物分析负责人、中国本地 CRO QA 与监管合规团队将跨室交叉验证报告同步纳入 FDA/EMA/PMDA/NMPA 四局 eCTD Module 5.3.1.4，确保四局联审无懈可击。",
+        "referenceAnchor": "ICH M10 Bioanalytical Method Validation Section 6 (Cross-Validation Across Laboratories, 2022)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "一套全球 PopPK 底座能否同时证明：（1）校正体重后美/欧/日/中零内在种族差异；（2）固定 400 mg Q3W 适合 45–55 kg 亚洲人群；（3）儿科体重分段外推精准匹配成人暴露？",
+        "clinicalBurdenReducedZh": "一石三鸟：免除 12 个月独立日本 Phase 1、免除中国降量桥接队列、免除美/欧重复两套儿科试验，实现四局同步申报。",
+        "dataInputsAndAssumptionsZh": "跨区域 Phase 1–3 密集与稀疏 PK（经跨室交叉验证消除 Lab 偏移）；异速生长 CL ~ WT^0.55、V ~ WT^0.50；假设 IgG1 FcRn 分解代谢无种族基因多态性差异。",
+        "ichM15CredibilityRiskZh": "高决策后果 COU：须按区域（美/欧/日/中）与极端低体重（<55 kg）分层输出 VPC，确保全球四局审评官独立审阅各自本国亚组均无残差偏移。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在 200–800 mg Q3W 跨度内，安全性（irAE/输注反应）与疗效（ORR/OS）是否足够平坦以完全包容 45–55 kg 东亚患者 +28% 的暴露上浮？",
+        "clinicalBurdenReducedZh": "有力支撑全球统一 400 mg 固定单规格包装，免除按区域拆设 300 mg 特殊剂量与供应链分叉。",
+        "dataInputsAndAssumptionsZh": "多剂量 Phase 1/2（200–800 mg）+ Phase 3 全人群暴露与安全/疗效数据（采用首周期暴露指标防单抗时变 CL 混杂）。",
+        "ichM15CredibilityRiskZh": "需确保 <55 kg 亚组池化安全分析具备足够事件数且未出现特异低体重不良事件聚集。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "按照 ICH E17 一致性原则，全球 MRCT 中日本与中国的样本量占比（如日 10%–12%、中 18%–20%）能否提供 >80% 概率满足区域疗效一致性阈值？",
+        "clinicalBurdenReducedZh": "精准优化美/欧/日/中四区入组配额，避免因亚太入组比例不足导致区域一致性失手而被迫补做本地试验。",
+        "dataInputsAndAssumptionsZh": "全球总体 OS HR=0.72 假设 + 区域间轻度异质性敏感性分析 + 各区中位体重与标准治疗背景。",
+        "ichM15CredibilityRiskZh": "中风险 COU：需提前在 PMDA 与 NMPA 咨询会上就区域一致性判据（如保留全球效应 ≥50%）达成书面谅解。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Because no Japanese subjects were enrolled in your Phase 1/2 program, justify under our December 2023 notification (PSB/PED 1225-2) why Japan can enter the global Phase 3 MRCT directly without a standalone Japanese Phase 1 dose-escalation study.",
+        "reviewerConcernZh": "PMDA 虽然出台了 Phase 1 豁免改革新政，但对肿瘤创新机制药物仍高度谨慎，必须确认非临床/临床宽安全窗与本土首例安全兜底机制。",
+        "rebuttalStrategyZh": "递交完整的 ICH E5 低种族敏感性论证（IgG1 经 FcRn 清除、无 CYP/转运体多态性）、800 mg Q3W（2× 临床暴露）已验证的宽安全窗 PopPK 模拟，并主动提出在 MRCT 启动初期嵌入 6 例日本患者 21 天安全与密集 PK 导入队列（DLT ≤1/6 即无缝全量入组）。",
+        "fallbackPlanZh": "若 PMDA 认为该肿瘤新靶点需更充分本土药代特征，同意将嵌入式日本安全导入样本量由 6 例微扩至 9 例（仍不设独立多剂量递增，仅增加 ~3 周时间），彻底保住全球 MRCT 同步入组窗。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Fixed 400 mg Q3W dosing results in ~28% higher exposure in 45–55 kg Chinese patients compared to Western patients. Provide quantitative safety evidence justifying why a reduced 300 mg dose or weight-based dosing is unnecessary for China, and confirm cross-laboratory comparability between the local Chinese bioanalytical lab and the global central lab.",
+        "reviewerConcernZh": "NMPA CDE 同时盯紧“低体重暴露上浮的真实安全性”与“中国本地实验室与全球中心实验室的 ICH M10 数据一致性”。",
+        "rebuttalStrategyZh": "展示全球 <55 kg 低体重池化队列（含中国与欧美低体重患者）的 3 级以上 AE 发生率与 ≥55 kg 队列完全一致，且 45–55 kg 暴露仍远低于 800 mg Q3W 安全包络线；同步提交美国实验室 A 与上海实验室 B 共享参比标准品与盲态 QC 的 ICH M10 跨室交叉验证报告（偏差 <±8%）。",
+        "fallbackPlanZh": "承诺在中国风险管理计划（RMP）中针对 <45 kg 极低体重患者提供首周期加强安全监测指引，并在上市后收集中国真实世界低体重亚组安全性数据。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your EMA PIP is submitted 18 months ahead of the FDA iPSP deadline under the US RACE Act. Confirm that your proposed weight-tiered pediatric dosing regimen and ICH E11A extrapolation plan align across both agencies so that European pediatric patients are not subjected to duplicative or inconsistent dosing studies.",
+        "reviewerConcernZh": "EMA PDCO 与 CHMP 极度重视避免不必要的儿科重复临床暴露，强烈鼓励申办方在美欧儿科集群框架下提交高度一致的体重分段与外推计划。",
+        "rebuttalStrategyZh": "呈现已提前定稿的“美欧统一全球儿科外推与体重分段主档案”（12–17 岁无缝纳入成人 III 期，<12 岁采用 12–<30 kg 200 mg Q3W / ≥30 kg 400 mg Q3W 的 24 例开放标签 PK/安全外推桥接），并明确已申请将该方案纳入 FDA–EMA Pediatric Cluster 联合讨论。",
+        "fallbackPlanZh": "若 EMA PDCO 在个别儿科年龄下限（如 2–<6 岁）要求额外药代采样点，同步在即将提交的 FDA iPSP 草案中保持完全一致的修订，维持跨大西洋单一儿科试验方案。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "GLB-520-MRCT-301: Four-Agency Synchronized Phase 3 MRCT with Embedded 6-Patient Japan Safety Lead-In, China HGRAC Cross-Lab Bridge & Adolescent Inclusion",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "以一套高度协同的全球 Phase 3 MRCT 临床药理架构，同步打通 FDA、EMA、PMDA、NMPA 四大监管机构，一举消除 12 个月 Japan Drug Lag、锁定全球统一 400 mg Q3W 固定剂量并同步推进 RACE Act / EMA PIP 儿科外推。",
+      "designSummaryZh": "全球多中心、随机、双盲 Phase 3 MRCT（140 家中心覆盖美/欧/日/中，400 mg Q3W 固定剂量 vs 标准治疗），内嵌三大临床药理模块：（1）日本首期 6 例开放标签安全/密集 PK 导入队列（21 天 DLT 核查通过后无缝转入双盲随机）；（2）12–17 岁青少年直接纳入全球 III 期同步入组；（3）中美双实验室 ICH M10 共享 QC 跨室一致性实时质控。",
+      "cohortsAndSampleSizeZh": "全球总样本量 N=660 例（欧美 65%、中国 20% [N≈132]、日本 12% [N≈80，含首期 6 例安全导入]、其他地区 3%）；另于全球 MRCT 内提取 120 例稀疏+半密集 PK 子队列（中美日欧各 ≥25 例）确保低体重（<55 kg）与各区域 CL 估计 RSE <15%。",
+      "pkSamplingAndBioanalysisZh": "日本 6 例导入队列及中国前 15 例患者在 C1 采集密集 PK（0、0.5、24、72、168、336、504 h），其余受试者在 C1/C2/C4/C8 采集谷/峰稀疏 PK；美国实验室 A（负责美欧日）与上海实验室 B（负责中国）共享同一批次参比标准品与捕获试剂，开库前及每季度执行 ICH M10 跨室盲态 QC 互测（偏差 ≤±15%）。",
+      "goNoGoCriteriaZh": "四局同步申报达标标准：（1）日本 6 例导入队列 DLT ≤1/6 且实测 AUC 落入全球 PopPK 90% 预测带，无缝放行日本大队列；（2）全球 PopPK 证实校正体重及跨室误差后，美/欧/日/中四区暴露几何均值比均在 80%–125% 且 <55 kg 亚组无额外安全信号；（3）中国与日本亚组 OS 疗效点估计均满足 ICH E17 区域一致性阈值（保留全球总效应 ≥50%）。",
+      "timelineAndCostImpactZh": "无缝嵌入主 Phase 3 仅新增跨室验证与 6 例日本导入成本约 160 万美元，较传统序贯独立做日本 Phase 1 + 中国降量桥接 + 双套儿科试验节省 >2,500 万美元研发费并提前 12–18 个月实现美/欧/日/中全球同步获批。"
+    }
+  }
 }

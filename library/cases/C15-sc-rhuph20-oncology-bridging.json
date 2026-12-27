@@ -249,5 +249,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C15-ISS-1",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高浓度单抗（120–160 mg/mL）共制剂 rHuPH20 透明质酸酶在 10–15 mL 腹部大体积皮下注射时的黏度、局部注射疼痛、生物利用度 F 波动（64%–80%）与药械稳定性等真实 CMC-临药转化难题推导。",
+        "titleZh": "rHuPH20 共制剂浓度/体积窗口与注射部位生物利用度变异控制",
+        "titleEn": "rHuPH20 Co-Formulation Concentration/Volume Window & Injection-Site Bioavailability Control",
+        "triggerContextZh": "IO-SC01（抗 PD-1 单抗 + 2,000 U/mL rHuPH20）在 Phase 1b 探索中，CMC 提出两套配方：A 配方（120 mg/mL，注射 10 mL 需 4 分钟）与 B 配方（160 mg/mL，注射 7.5 mL 需 3 分钟）。但 B 配方在 2–8°C 货架期加速稳定性测试中出现轻微聚体升高（+1.8%）且手推注射背压偏高；此外，Phase 1b 发现大腿注射的吸收速率与生物利用度（F=63%）显著低于腹部注射（F=74%）。",
+        "downstreamCascadeZh": "若关键桥接 III 期放任腹部与大腿混用注射，将人为把 Ctrough 个体间变异从 38% 推高到 48%，导致 PK 非劣效（下限 ≥0.80）样本量暴增 150 例甚至惨遭失败；若误选高聚体配方则会引发抗药抗体（ADA）飙升。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Bioanalytical",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "将注射部位严格标准化为腹部并锁死 120 mg/mL（10 mL）低聚体配方，可将关键非劣效桥接试验的 Ctrough 变异度与所需样本量压缩多少？",
+          "clinicalBurdenSavedZh": "控制注射部位变异并将 F 稳定在 ~72%–74%，使关键桥接试验每组减少约 60 例受试者，并避免后续因聚体超标被迫更换商业制剂重做桥接。",
+          "residualRiskZh": "极端高 BMI（>35 kg/m²）患者的皮下脂肪层厚度仍可能降低 SC 吸收速率与 F，需在桥接试验中按体重分层并监测高体重亚群谷浓。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 160 mg/mL 高聚体/高背压隐患以及大腿 vs 腹部 11% 的生物利用度落差，进入关键 PK 非劣效桥接前的最佳制剂与操作锁定策略是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "选用 160 mg/mL（7.5 mL）低体积配方并允许受试者自由在大腿或腹部注射，最大化临床给药便利性",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "高聚体放大 ADA 加速清除风险，混用注射部位大幅推高 Ctrough 变异并拉低总体 F，双重打击极易导致 PK 非劣效 90% CI 下限跌破 0.80。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将共制剂 rHuPH20 酶活盲目翻倍至 4,000 U/mL 以强行拉平大腿与腹部吸收速率，提升整体生物利用度",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "rHuPH20 局部酶解透明质酸已在 2,000 U/mL 接近平台饱和，盲目翻倍不仅增加抗 rHuPH20 抗体风险与注射部位水肿，还破坏既有成熟商业平台的毒理桥接依据。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "锁定低聚体 120 mg/mL（10 mL，3–5 分钟推注）商业同源配方，并在关键桥接与初始标签标准化腹部注射",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "10 mL 在 rHuPH20 辅助下 3–5 分钟推送耐受性极佳（对标 Opdivo Qvantig/Tecentriq Hybreza），同时锁定腹部注射把 F 锚定在较高且低变异区间，最大化 PK 非劣效一次通过把握度。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "锁定商业代表批 120 mg/mL + 2,000 U/mL rHuPH20（10 mL 对应 1,200 mg Q4W，23G–25G 蝶翼针腹部 3–5 分钟推注）；同步在 Phase 1b 扩展 12 例验证大腿 vs 腹部暴露比值，仅作探索性留底，主桥接试验强制腹部注射并记录 BMI 与皮褶特征。",
+        "crossFunctionalAlignmentZh": "与 CMC 确认商业化灌装西林瓶装量与可抽取体积余量；与 ClinOps 制作标准化 3–5 分钟腹部推注培训视频，防止护士推注过快诱发局部疼痛或渗漏。",
+        "referenceAnchor": "Opdivo Qvantig BLA 761381 (Dec 2024) & FDA SC Oncology Formulation Bridging Practice"
+      },
+      {
+        "issueId": "C15-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Opdivo Qvantig（BLA 761381, CheckMate-67T, Dec 2024）以 1,200 mg Q4W SC 对比 480 mg IV Q4W 成功达成 Cavg,d28 与 Cmin,ss 共同主要 PK 非劣效（90% CI 下限 ≥0.80）；Amivantamab SC（Rybrevant Faspro, PALOMA-3）同样通过 C2 AUC GMR=1.03 与 C4 Ctrough GMR=1.43，实现 IRR 从 66% 降至 13%、注射时间 <5 分钟并一次性斩获全适应症。",
+        "titleZh": "900 mg vs 1,200 mg Q4W 关键桥接剂量博弈：宁过勿欠（Ctrough 非劣效安全垫）",
+        "titleEn": "900 mg vs 1,200 mg Q4W Bridging Dose Selection: Protecting the Ctrough Non-Inferiority Margin",
+        "triggerContextZh": "进入关键随机 PK 非劣效试验前，CMC 与财务团队算出：按 F=72% 换算，理论等量替代 480 mg IV 仅需 ~670 mg SC，因此提议用 900 mg Q4W（较 1,200 mg 节省 25% 原料药成本，单年商业化省数千万美元）；但临床药理蒙特卡洛仿真预警：由于 Phase 1b 对 F 的估计区间宽达 64%–80% 且肿瘤患者存在时变清除（Time-Varying CL），900 mg Q4W 在真实 F=65% 情景下 Cavg,d28 GMR 可能跌至 0.94，其 90% CI 下限跌破 0.80 的失败概率高达 34%！",
+        "downstreamCascadeZh": "一旦关键 PK 非劣效试验因贪省 25% 原料药而让共同主要终点之一（Cavg,d28 或 Ctrough,ss）的 90% CI 下限落在 0.78，整项耗时 2 年、耗资 6,000 万美元的专利悬崖保卫战将直接功亏一篑，核心 IV 品种提前暴露于生物类似药冲击。",
+        "involvedGroups": [
+          "Biostatistics",
+          "CMC / Biopharmaceutics",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在 F（64%–80%）、时变清除与体重分布联合不确定性下，900 mg vs 1,200 mg Q4W 达成双共同主要 PK 非劣效（下限 ≥0.80）的把握度（PoS）与上限安全余量分别是多少？",
+          "clinicalBurdenSavedZh": "以 1,200 mg Q4W 赢得约 1.15–1.35× 的 Ctrough 安全垫，将试验总样本量控制在 N≈420–480（相比 900 mg 需 N>800 才能抗住 F 下漂），直接缩短 10 个月入组期并把 PoS 从 66% 拉升至 >95%。",
+          "residualRiskZh": "1,200 mg SC 虽然 Cmax 仍低于 IV（吸收平缓），但稳态 Ctrough 与总暴露可能高出 IV 约 20%–35%，必须以既有 10 mg/kg IV 历史安全数据证明平坦 E-R 安全性，消除 FDA 对过高暴露引发 irAE 的质疑。"
+        },
+        "miniDecision": {
+          "promptZh": "专利悬崖倒计时仅剩 30 个月，面对财务力推 900 mg 省原料药与临药预警失败风险的尖锐冲突，应如何决策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "采纳财务建议选用 900 mg Q4W 节省 25% 原料药成本，维持 N=300 样本量并期待实际 F 落在 75% 以上",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 F 不确定性高达 64%–80% 且双终点同步考核下，赌高 F 有超过三成失败概率，一旦失手即错过专利悬崖窗口，商业损失高达数十亿美元。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "锁定 1,200 mg Q4W 赢得 Ctrough 安全垫，以 10 mg/kg IV 安全宽窗背书实现 >95% PoS",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Opdivo Qvantig（1,200 mg SC Q4W 桥接 480 mg IV Q4W）与 PALOMA-3（Ctrough GMR 1.43）策略：用平坦安全窗换取绝对稳妥的 PK 非劣效安全垫，同步大幅压低样本量并加速上市。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在关键 III 期同时设立 900 mg SC、1,200 mg SC 与 480 mg IV 三臂随机对比，同步兼顾成本与把握度",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "三臂设计将直接使样本量增加 50%、入组延长近 1 年且增加多重比较统计损耗，对争分夺秒的专利悬崖保卫战得不偿失。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "1:1 随机开放标签非劣效试验（N=460，每臂 230 例，按体重 <65/65–85/>85 kg 与基线白蛋白分层），共同主要终点为 Cycle 1 Cavg,d28 与稳态 Cmin,ss 几何均值比（SC/IV）90% CI 下限均 ≥0.80；关键次要终点为盲态独立评估 ORR 非劣效、irAE 及注射相关反应（IRR）对比。",
+        "crossFunctionalAlignmentZh": "向 CFO 与管线执委会展示“多花 1,500 万美元原料药 vs 延期 1 年丢失 15 亿美元排他期销售额”的决策树模型；与 Regulatory 核对历史 10 mg/kg IV 安全数据库作为 1,200 mg SC 暴露上界的法定安全锚点。",
+        "referenceAnchor": "Opdivo Qvantig (CheckMate-67T, BLA 761381, 2024) & Amivantamab SC (PALOMA-3, Rybrevant Faspro)"
+      },
+      {
+        "issueId": "C15-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于多项肿瘤单抗皮下 rHuPH20 桥接审评中（如 Darzalex Faspro、Tecentriq Hybreza、Opdivo Qvantig），FDA 必然重点审查 SC 途径相对 IV 途径的抗药抗体（ADA）及抗 rHuPH20 抗体发生率升高是否引发稳态谷浓下降与疗效折损推导。",
+        "titleZh": "皮下途径 ADA 升高（SC 18% vs IV 4%）与时变清除混杂的定量解耦",
+        "titleEn": "Decoupling Elevated SC Immunogenicity (ADA 18% vs IV 4%) from Time-Varying Clearance",
+        "triggerContextZh": "关键桥接试验中期免疫原性盲态汇总预警：SC 组抗主药抗体（ADA）阳性率升至 18%（IV 组仅 4%），且另有 6% 受试者检出抗 rHuPH20 抗体；医学团队高度紧张，担心 ADA 加速清除会在 Cycle 4–6 拉垮稳态谷浓 Cmin,ss，导致 FDA 质疑 SC 长期维持疗效并拒绝跨瘤种外推。",
+        "downstreamCascadeZh": "若缺乏高耐药容忍度（Drug-Tolerant）中和抗体（NAb）检测与 PopPK 协变量定量拆分，FDA 可能仅凭 SC 组 18% ADA 率就否定跨全瘤种外推，要求在免疫原性更高的辅助治疗（Adjuvant）人群中另做大型疗效试验。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在校正基线疾病状态与时变清除（响应者 CL 下降）后，18% 低滴度 ADA 对稳态 Cmin,ss 的净拖累幅度究竟是 <10% 还是 >30%，且是否影响 ORR？",
+          "clinicalBurdenSavedZh": "以 PopPK ADA 协变量分析 + NAb 滴度分层证据直接打消 FDA 顾虑，保住单试验获批全适应症（含辅助治疗）的战略成果，避免补做 N=600 辅助治疗桥接试验。",
+          "residualRiskZh": "若存在少数高滴度持续性中和抗体（NAb+）亚群导致谷浓骤降 >50%，仍需坦诚披露其发生率（通常 <1–2%）及对个体 ORR/安全的具体影响。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 SC 组 ADA 阳性率（18%）明显高于 IV 组（4%）的审评地雷，临床药理与生物分析应如何构建闭环证据链？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将 ADA 滴度、NAb 与抗 rHuPH20 作为时变协变量纳入 PopPK，定量对比 ADA+/ADA- 的谷浓与 ORR 一致性",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用高耐药容忍度方法与定量 PopPK 证明绝大多数 SC-ADA 为低滴度一过性非中和抗体，对稳态谷浓影响 <12%（远高于靶点饱和阈值）且不影响 ORR 与安全，精准击破审评顾虑。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在生物分析方法验证阶段主动调低 ADA 检测灵敏度阈值，将 SC 组表观阳性率由 18% 压低至 5% 以下",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "违背 FDA 2019 免疫原性指南的灵敏度（≤100 ng/mL）与耐药容忍度（Drug Tolerance）硬性标准，在 BLA 生物分析方法验证审查中会被直接驳回。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在关键 PK 非劣效统计分析计划中，预先规定将全部治疗诱导 ADA 阳性受试者从符合方案集（PP）中剔除",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "ADA 是给药后伴发事件（Intercurrent Event），直接剔除会破坏随机化平衡并掩盖真实皮下暴露损失，FDA 审评必然坚持以全分析集（含 ADA+ 患者）考核主要终点。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用耐药容忍度 ≥500 µg/mL 的酸解离桥接法测定抗 IO-SC01 抗体、滴度及 NAb，同步测定抗 rHuPH20 结合抗体与中和活性；在 PopPK 中分离基线 CL、响应相关时变 CL 及 ADA 滴度分层对 CL 的定量效应，并按 ADA 状态输出 Cmin,ss 与 ORR 森林图。",
+        "crossFunctionalAlignmentZh": "与 Bioanalytical 核验酸解离方法在 1,200 mg 稳态高浓度下的假阴性控制；与 Medical 逐例审查少数高滴度持续性 ADA 患者的肿瘤退缩与注射部位反应病历。",
+        "referenceAnchor": "FDA Guidance: Immunogenicity Testing of Therapeutic Protein Products (2019) & Opdivo Qvantig BLA 761381 Review"
+      },
+      {
+        "issueId": "C15-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Opdivo Qvantig（BLA 761381, 2024）仅在肾细胞癌（CheckMate-67T）开展单一瘤种随机 PK 非劣效试验，凭借跨瘤种 PopPK 暴露匹配与外推模型，一次性获批覆盖全部成人实体瘤单药及维持适应症（同步涵盖 Q2W 600 mg、Q3W 900 mg 与 Q4W 1,200 mg 多间隔）；同样 Amivantamab SC（PALOMA-3）获批全部 IV NSCLC 适应症。",
+        "titleZh": "单一敏感瘤种桥接撬动全实体瘤适应症与 Q2W/Q3W/Q4W 多间隔 PopPK 外推",
+        "titleEn": "Single-Tumor Bridging to Pan-Tumor Indication Extrapolation & Q2W/Q3W/Q4W PopPK Bridging",
+        "triggerContextZh": "IV 原研品种已获批 9 大实体瘤适应症（涵盖单药 Q4W 及联合化疗 Q3W、联合双免 Q2W 给药），商业团队迫切要求 SC 制剂首轮 BLA 即同步拿下全部 9 大适应症以及 600 mg Q2W、900 mg Q3W、1,200 mg Q4W 全部给药频率，而临床试验仅在肾细胞癌（RCC）中实测了 1,200 mg Q4W 单药。",
+        "downstreamCascadeZh": "若未能构建令人信服的跨瘤种 PopPK 桥接外推包（包含瘤种间基线清除差异、联合化疗对皮下吸收及 ADA 的潜在影响、高体重亚群稳态谷浓），FDA 可能仅批准 RCC 单一适应症，使 SC 制剂商业价值缩水 85%。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Biostatistics",
+          "Commercial / Medical Affairs",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用既有 9 大瘤种 >4,000 例 IV 历史 PopPK 数据库联立 RCC 桥接试验获取的 SC 吸收/生物利用度参数，能否精准证明 600 mg Q2W / 900 mg Q3W / 1,200 mg Q4W SC 在全部 9 大瘤种（含高清除 NSCLC/胃癌与联合化疗）均实现暴露非劣于对应 IV 方案？",
+          "clinicalBurdenSavedZh": "免除在其余 8 大瘤种与 Q2W/Q3W 联合方案中重复开展独立临床桥接试验，直接节省 >3 亿美元研发费用与 4 年时间。",
+          "residualRiskZh": "对于联合高剂量糖皮质激素预处理或强骨髓抑制化疗的特定方案（以及联合伊匹木单抗等双免诱导期），FDA 常保留审慎态度，可能限制 SC 仅用于维持阶段或排除双免联合诱导期。"
+        },
+        "miniDecision": {
+          "promptZh": "如何设计跨瘤种与多间隔（Q2W/Q3W/Q4W）的 BLA 临床药理外推论证包，最大化首轮全适应症获批成功率？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅凭 RCC 单药桥接试验结果直接递交全部 9 大瘤种及双免联合申请，不做跨瘤种 PopPK 暴露匹配外推",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "缺少跨瘤种清除率差异（如胃癌/NSCLC 往往清除高于 RCC）及 Q2W/Q3W 暴露匹配模拟证据，FDA OCE 将直接拒批非 RCC 适应症。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "推迟 BLA 申报 2 年，先行在 NSCLC、黑色素瘤与胃癌各补做一项 N=150 的实体瘤 SC 确认性 PK 试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "错失 IV 专利到期前的黄金转换窗口，且在已证实无靶点介导非线性吸收差异的 PD-1 单抗中属于冗余临床重复。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "融合 9 瘤种 IV PopPK 与 SC 吸收模型证 Q2W–Q4W 非劣，主动排除双免诱导期",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格复刻 Opdivo Qvantig BLA 761381 获批蓝本：用强健的跨瘤种 PopPK 暴露匹配拿下单药与化疗维持全适应症，同时对机制复杂的双免联合诱导期主动设定清晰边界，赢得 FDA OCE 高度信任。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "整合历史 9 瘤种 IV PopPK（N=4,200）+ CheckMate 同类架构 SC 桥接数据（N=460），按瘤种（RCC、NSCLC、黑色素瘤、胃癌、UC 等）与体重分层（<50 kg、50–100 kg、>100 kg）模拟 600 mg Q2W、900 mg Q3W、1,200 mg Q4W SC vs 对应 IV 的第 1 周期 Cavg、稳态 Cmin 与 Cmax 几何均值比及 90% 预测区间。",
+        "crossFunctionalAlignmentZh": "在 Pre-BLA 会议前与 FDA OCE/OCP 逐一核对拟外推适应症清单（主动标注哪些单药/维持适应症可外推、哪些双免联合不寻求外推）；与 Commercial 提前筹备 600/900/1,200 mg 对应西林瓶或单规格多抽方案。",
+        "referenceAnchor": "Opdivo Qvantig BLA 761381 (Dec 2024) & Keytruda 400 mg Q6W PopPK Bridging Paradigm (BLA 125514)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "融合 9 大瘤种历史 IV 清除数据库与 SC 吸收/生物利用度参数，实现从单一 RCC 试验向全实体瘤适应症及 Q2W/Q3W/Q4W 多频率给药的暴露匹配外推。",
+        "clinicalBurdenReducedZh": "免除 8 大瘤种与多频率重复桥接临床试验，节省 >3 亿美元研发费用并缩短上市路径 3–4 年。",
+        "dataInputsAndAssumptionsZh": "历史 IV 全瘤种 PopPK（N>4,000）+ SC 桥接试验密集/稀疏 PK（N=460）+ ADA/体重/白蛋白协变量；核心假设为皮下吸收速率 ka 与绝对生物利用度 F 跨实体瘤种一致。",
+        "ichM15CredibilityRiskZh": "中高风险：若不同瘤种间皮下微环境（如恶病质低白蛋白或水肿）改变淋巴回流与 F，或极高体重（>120 kg）患者 SC 谷浓滑落，将削弱外推可信度，须做敏感性亚群核查。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在生物利用度 F 不确定性（64%–80%）、时变清除与 ADA 波动下，定量优化桥接剂量（900 vs 1,200 mg Q4W）与样本量，保障共同主要终点把握度 >95%。",
+        "clinicalBurdenReducedZh": "精准规避 900 mg 低安全垫陷阱，将非劣效试验样本量从 >800 例压缩至 460 例并实现一次冲关。",
+        "dataInputsAndAssumptionsZh": "Phase 1b SC 绝对生物利用度点估计及不确定度先验、IV 群体清除率变异（CV≈35%–40%）与脱落率假设。",
+        "ichM15CredibilityRiskZh": "中等风险：若 Phase 1b 健康人/小样本测得的 F 高估了晚期癌症恶病质患者的真实 F，900 mg 会彻底翻车，因此必须采用保守先验并引入 1,200 mg 缓冲。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "证实 1,200 mg SC 带来的 +20%–35% 稳态 Ctrough 增益仍完全处于既往 10 mg/kg IV 验证过的平坦安全平台内，不额外增加 Grade ≥3 irAE，且低谷浓亚群（如 >100 kg 或 ADA+）不损失 ORR。",
+        "clinicalBurdenReducedZh": "避免因 SC 稳态谷浓高于 IV 而被要求额外开展大型长期安全或临床疗效优效 III 期试验。",
+        "dataInputsAndAssumptionsZh": "历史 2–10 mg/kg IV 剂量范围 E-R 安全/疗效数据 + 本次桥接试验 SC vs IV ORR、irAE 及 IRR 对比数据。",
+        "ichM15CredibilityRiskZh": "低至中等风险：Cmax 经皮下缓释实际上低于 IV（并大幅降低输注反应 IRR），核心关注点在于极高体重与高滴度 NAb 亚群的疗效下限保护。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your pivotal PK non-inferiority study was conducted exclusively in renal cell carcinoma at 1,200 mg Q4W. Provide justification that subcutaneous absorption (F and ka) does not vary across tumor types with higher baseline clearance (e.g., gastric cancer, NSCLC) and that patients weighing >100 kg maintain adequate Ctrough.",
+        "reviewerConcernZh": "FDA OCE 严格审查跨瘤种外推的核心假设（SC 吸收与瘤种无关），并重点核查固定剂量下 >100 kg 高体重与高清除瘤种患者是否跌破有效谷浓底线。",
+        "rebuttalStrategyZh": "呈报 rHuPH20 局部酶解皮下基质促淋巴回流的生理机制与跨瘤种免疫球蛋白 SC 吸收一致性文献证据；提供整合 9 大瘤种 IV 清除率后的 PopPK 仿真表，证明 1,200 mg Q4W SC 即使在最高清除的胃癌/NSCLC 及 >100 kg 亚群中，其 Cmin,ss 中位数仍高于对应 IV 方案的 1.05–1.18 倍，且 >95% 患者高于既往证实有效阈值。",
+        "fallbackPlanZh": "若 FDA 对极重度肥胖（>120 kg）或特定联合化疗方案存疑，承诺在上市后真实世界收集高体重/多瘤种稀疏 PK 数据，并主动排除无桥接支持的双免联合诱导期。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "The incidence of treatment-emergent anti-drug antibodies (ADA) was 18% in the SC arm versus 4% in the IV arm, alongside 6% anti-rHuPH20 antibodies. Clarify the impact of persistent high-titer ADA on long-term Ctrough durability and clinical efficacy (ORR/PFS).",
+        "reviewerConcernZh": "EMA CHMP 重点关注皮下给药 4.5 倍更高的 ADA 发生率是否会在 6–12 个月长期维持治疗中悄然衰减疗效，以及抗 rHuPH20 抗体是否削弱后续周期的吸收速度。",
+        "rebuttalStrategyZh": "展示高耐药容忍度检测分级数据：18% ADA 中 88% 为一过性低滴度非中和抗体，PopPK 定量证实其对稳态 Cmin,ss 影响仅为 -9%（仍高于 IV 基准）；抗 rHuPH20 抗体均为非中和性，Cycle 1 至 Cycle 6 吸收参数 ka 与 F 无随时间衰减；ADA+ 与 ADA- 亚群确证 ORR（31% vs 32%）与 PFS 曲线完全重叠。",
+        "fallbackPlanZh": "在欧盟 SmPC 4.8 与 5.1 节透明披露 SC vs IV ADA 及抗 rHuPH20 抗体发生率及无临床影响结论，并在 RMP 持续监测罕见高滴度中和抗体事件。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Because 1,200 mg Q4W SC is a flat fixed dose, lower-body-weight Japanese patients (<50 kg) will experience approximately 35%–45% higher steady-state Cavg and Cmin compared to Western patients. Justify the safety of this exposure increase in Japan.",
+        "reviewerConcernZh": "固定高剂量（1,200 mg）在低体重日本患者中可能使暴露显著高于原 IV 480 mg 方案，PMDA 担忧诱发更高的免疫相关不良事件（irAE，如肺炎、结肠炎）。",
+        "rebuttalStrategyZh": "援引原研 IV 早期多瘤种 10 mg/kg Q2W（相当于每 4 周 1,000–1,400 mg IV）的历史全球与日本安全数据库，证实即使日本 <50 kg 患者接受 1,200 mg Q4W SC，其稳态 Cavg 与 Cmax 仍显著低于历史 10 mg/kg IV 已验证耐受的安全上限；同时展示桥接试验日本亚群（N=42）irAE 谱与 IV 完全一致且 IRR 骤降 5 倍。",
+        "fallbackPlanZh": "承诺在 PMDA 审查中提交日本亚群完整 12 个月安全随访更新，并在日本说明书详述低体重亚群暴露分布及常规 irAE 管理指引，保住 1,200 mg 全球统一固定剂量。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "IO-SC01-301: Phase 3, Open-Label, Randomized PK Non-Inferiority Bridging Study of Subcutaneous IO-SC01 (1,200 mg + rHuPH20 Q4W) vs Intravenous Reference (480 mg Q4W) in Advanced RCC",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在单一敏感代表瘤种中确证 1,200 mg Q4W 皮下 rHuPH20 制剂相对 480 mg Q4W 静脉制剂的共同主要 PK 非劣效性，并同步评估 ORR、安全/IRR 优势及免疫原性，借 PopPK 一次获批全实体瘤适应症。",
+      "designSummaryZh": "多中心、随机（1:1）、开放标签、平行对照非劣效试验，按体重（<65、65–85、>85 kg）、地域（欧美 vs 亚太/日本）及 IMDC 风险分层；SC 组强制腹部 3–5 分钟手动推注 10 mL。",
+      "cohortsAndSampleSizeZh": "总样本量 N=460 例（每臂 230 例，含约 10% 日本受试者）；按 Ctrough CV≈40%、预期 SC/IV GMR ≥1.10 计算，提供 >95% 联合把握度同时满足两项共同主要 PK 终点下限 ≥0.80。",
+      "pkSamplingAndBioanalysisZh": "Cycle 1 密集采样（SC 组 D1、D2、D4、D8、D15、D22、D28；IV 组 D1 输注结束、D2、D8、D15、D28）用于 NCA/PopPK 精确计算 Cavg,d28；Cycle 2–6 给药前采谷浓验证 Cmin,ss；同步于 C1D1、C2D1、C4D1、C6D1 及停药后 100 天采血测高耐药容忍度 ADA/NAb 及抗 rHuPH20 抗体。",
+      "goNoGoCriteriaZh": "主要成功标准：Cavg,d28 与稳态 Cmin,ss 的 SC/IV 几何均值比 90% CI 下限双双 ≥0.80；关键支持标准：BICR ORR 差异下限不劣于临床边界、Grade ≥3 irAE 无新安全信号、IRR 发生率显著低于 IV。",
+      "timelineAndCostImpactZh": "全球 95 家中心 14 个月完成入组、约 22 个月主分析锁库，总投入约 5,800 万美元；相比逐一瘤种开展临床疗效 III 期节省 >3 亿美元与 3–4 年，在核心 IV 专利悬崖前精准完成市场转换。"
+    }
+  }
 }

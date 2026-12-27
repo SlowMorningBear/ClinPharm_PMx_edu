@@ -248,5 +248,266 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C41-ISS-01",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Sotyktu（deucravacitinib，NDA 214958，2022 年 9 月 9 日获批，POETYK PSO-1/PSO-2 6 mg QD）真实 FDA 审批里程碑：在 2021 年 ORAL Surveillance 触发全 JAK 抑制剂类黑框警告（MACE、恶性肿瘤、血栓、死亡、严重感染）大升级的严峻背景下，依托变构 JH2 结合及临床游离浓度-全血细胞因子通路选择性窗口图谱，铁证 6 mg QD 强效覆盖 TYK2（IFNα/IL-23）且完全避开 JAK1/2/3 脱靶 IC50，成功赢得全球首个“免 JAK 类黑框警告”重磅标签！",
+        "titleZh": "6 mg vs 12 mg QD 生死抉择：以游离浓度-全血选择性窗死守“免 JAK 黑框警告”重磅标签",
+        "titleEn": "6 mg vs 12 mg QD Pivotal Choice: Defending a Boxed-Warning-Free Label via Unbound Whole-Blood Selectivity Mapping",
+        "triggerContextZh": "TYK-306 Phase 2b 斑块状银屑病读出后团队爆发激烈内战：商业部与皮肤医学总监看到 12 mg QD 的 PASI 75/90（69%/43%）比 6 mg QD（64%/38%）高出 5 个百分点，力主把 12 mg QD 推进 Phase 3 以在账面疗效上碾压竞品！但临床药理拉响最高级别警报：在 12 mg QD 下，全血 JAK1/2 峰值抑制率已窜升至 24%（合用 CYP3A 抑制剂更飙至 45%！），且实验室已惊现血红蛋白 -0.35 g/dL、LDL +9% 与带状疱疹 2.8% vs 0.8% 的经典 JAK1/2 脱靶指纹！",
+        "downstreamCascadeZh": "若被区区 +5% PASI 增益诱惑而强推 12 mg QD 进 Phase 3，一旦 FDA 在 NDA 审评中捕捉到 Hgb 下降、血脂升高、带状疱疹翻倍与 >20% JAK1/2 通路覆盖的叠加证据，TYK-306 将被直接打入“经典 JAK 抑制剂类黑框警告”队列，被迫退居生物制剂失败后的二线，峰值销售额将惨遭腰斩（损失超 20 亿美元）！",
+        "involvedGroups": [
+          "Commercial / Medical Affairs",
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在 6 mg QD vs 12 mg QD 稳态下，母药+活性代谢物 M1 全天 24 小时游离浓度曲线覆盖 TYK2（IFNα/IL-23 IC50/IC90）与 JAK1/2（IL-2/EPO/TPO IC50）的精确时间占比与安全倍数分别是多少？",
+          "clinicalBurdenSavedZh": "在 Phase 3 启动前果断毙掉触发 JAK 类黑框风险的 12 mg QD 臂，将全部 1,600 例关键 III 期资源聚焦于 6 mg QD（同时节省双剂量 III 期 >4,000 万美元支出）。",
+          "residualRiskZh": "若商业竞争中 6 mg QD 的 PASI 90（~38%）略低于新一代 IL-23 单抗，商业叙事须牢牢锚定“口服一日一次、免黑框警告、免频繁血常规/血脂监测”的差异化一线口服定位。"
+        },
+        "miniDecision": {
+          "promptZh": "面对商业部力推 12 mg QD（多 5% PASI 90 但已现 Hgb/LDL/带状疱疹 JAK1/2 脱靶指纹）与 6 mg QD（洁净选择性窗口、TYK2 >80% 抑制、JAK1/2 <8%）的重大战略分歧，临床药理应如何拍板？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "力推 12 mg QD 进 Phase 3 并在审评中以母药体外 >500× 选择性淡化实验室偏移",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 临床药理审评绝不只看体外生化母药比值，而必看临床游离浓度（含活性代谢物 M1）对全血通路的实际覆盖以及 Hgb/LDL/带状疱疹的临床表型指纹；强推 12 mg QD 几乎必招 JAK 类黑框警告，彻底摧毁一线口服商业蓝图。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "果断锁定 6 mg QD 进 Phase 3 以全血游离选择性图谱和洁净安全谱死守免黑框标签",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Sotyktu（NDA 214958）以 6 mg QD 拿下免黑框警告重磅标签的殿堂级决策：用全血游离浓度-通路抑制时间覆盖图谱与 12 mg 早期实验室脱靶铁证说服商业部放弃区区 5% PASI 幻想，换取价值数十亿美元的一线口服免黑框商业护城河。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "折中采用前 16 周 12 mg QD 冲刺高 PASI 随后第 16 周降回 6 mg QD 维持的混合方案",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "前 16 周 12 mg QD 暴露期间依然会完整暴露出 Hgb 下降、LDL 升高和带状疱疹风险激增（带状疱疹与实验室偏移在头 12–16 周即可显现），非但不能免除 FDA 黑框审评风险，反而把简洁的一日一片口服方案复杂化。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建母药 TYK-306 与活性代谢物 M1 的联立 PopPK-全血 PD 模型，绘制 6 mg QD 与 12 mg QD 稳态 24 h 总等效游离浓度叠加人全血 IFNα/IL-23（TYK2）、IL-2/IL-15（JAK1/3）及 GM-CSF/EPO（JAK2）IC50/IC90 覆盖图谱；量化展示 6 mg QD 下 TYK2 日均抑制 >80%、JAK1/2 峰值抑制 <8%（0 小时超 IC50），而 12 mg QD 在 CYP3A 抑制最坏情景下 JAK1/2 抑制跃升至 45% 并伴随显著 Hgb/LDL/带状疱疹暴露-安全斜率（p<0.01）。",
+        "crossFunctionalAlignmentZh": "在决定 Phase 3 投资的高管门控评审（Go/No-Go Committee）中，由临床药理牵头联合药物安全与商业准入部门做沙盘推演，直接量化“多 5% PASI 却背上 JAK 黑框警告导致净现值暴跌 >60%”的商业账，促成全票支持 6 mg QD。",
+        "referenceAnchor": "Deucravacitinib (Sotyktu) NDA 214958 (Sep 2022) Unbound Whole-Blood TYK2 vs JAK1/2/3 Selectivity Mapping & Boxed-Warning-Free Approval"
+      },
+      {
+        "issueId": "C41-ISS-02",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Sotyktu（deucravacitinib，NDA 214958，活性代谢物 BMT-153261 占全身总药理活性约 20%，FDA 审评要求在 DDI、肝损与选择性评估中必须合并计算母药+活性代谢物总有效暴露）以及 FDA MIST（2020 终稿）指南的真实审评标准。",
+        "titleZh": "活性代谢物 M1（占 28% AUC）的“隐形脱靶刺客”排查：总活性加权暴露与 MIST 毒理覆核",
+        "titleEn": "Active Metabolite M1 (28% AUC) Selectivity & MIST Audit: Activity-Weighted Total Unbound Exposure Modeling",
+        "triggerContextZh": "人类 [14C] 质量平衡与代谢物鉴定惊现关键隐患：活性代谢物 M1（经 CYP3A4/CES 代谢生成）不仅占人体循环总药物相关暴露的 28%（远超 FDA MIST 10% 强制毒理覆盖红线），而且 M1 对 JAK1/2 的选择性显著弱于母药（母药 >500×，而 M1 仅 ~45×）！更麻烦的是，此前大鼠 6 个月毒理试验中 M1 的生成比例极低（仅占 3%），未达到人体暴露覆盖！",
+        "downstreamCascadeZh": "若未将 M1 的游离浓度与更低的 JAK1/2 IC50 合并计入总选择性窗口，仅凭母药 >500× 选择性向 FDA 申辩免黑框将被审评官当场戳穿；同时 M1 突破 10% MIST 红线却缺乏足够非临床毒理覆盖，将直接触发 FDA 临床暂停或拒绝受理（RTF）！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "将母药与 M1 各自游离浓度按全血 TYK2 及 JAK1/2 效价加权求和后，在 6 mg QD 下（含 CYP3A 抑制/诱导与肝损导致 M1/母药比值偏移时），合并总活性是否仍守住 JAK1/2 脱靶安全线？",
+          "clinicalBurdenSavedZh": "通过母药-M1 联立 PBPK 精确量化各类内/外源因子对 M1/母药比值的动态影响，并精准指导仅需在合适种属（或直接 M1 给药）补齐最短周期的 MIST 毒理覆核，避免全面重做两物种长毒试验。",
+          "residualRiskZh": "CYP3A4 强抑制剂若同时阻断母药清除并压低 M1 生成（或反之阻断 M1 下游清除导致 M1 蓄积），母药与 M1 的净效应方向可能相反，须经临床探针 DDI 实测验证 PBPK。"
+        },
+        "miniDecision": {
+          "promptZh": "面对活性代谢物 M1 占人体总暴露 28%（>10% MIST 线）、选择性仅 45× 且大鼠长毒覆盖不足的双重雷区，临床药理与 DMPK/毒理应如何协同排雷？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅在申报中汇报母药 TYK-306 选择性与暴露并主张 M1 占比未过半无需纳入核心评估",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "28% 远高于 FDA MIST 10% 强制阈值，且 M1 是导致 12 mg QD 出现 JAK1/2 脱靶的核心元凶之一；隐匿或轻视活性代谢物将在 FDA 临床药理与毒理联合审评中引发灾难性 CRL。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "因大鼠毒理 M1 覆盖偏低即刻暂停全球临床两年回炉重新筛选零代谢物全新备选分子",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在 6 mg QD 下合并母药+M1 依然拥有极洁净的全血选择性窗（JAK1/2 峰值抑制 <8%）；仅因大鼠 M1 覆盖不足就砍掉已完成 Phase 2b 的领先资产属于重大战略浪费。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以母药+M1 效价加权游离总活性贯通全程建模并核查第二物种或补齐 M1 MIST 毒理",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格遵循 Sotyktu（合并母药+BMT-153261 总有效暴露）与 FDA MIST（2020）双指南标准：在 Phase 3 同步测定母药与 M1 游离暴露并加权验证 6 mg QD 全血 JAK1/2 抑制稳低于 10% 红线，同时尽早在非临床补足 M1 毒理覆盖，彻底拆解 MIST 与脱靶两颗定时炸弹。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "定义总等效游离浓度 C_eff,u,TYK2 = C_u,P + (IC50_P,TYK2/IC50_M1,TYK2)·C_u,M1 及脱靶总等效浓度 C_eff,u,JAK1/2 = C_u,P + (IC50_P,JAK1/2/IC50_M1,JAK1/2)·C_u,M1；在 Phase 2b/3 及全部临床药理研究（DDI/肝肾损）中采用经验证的母药+M1 联测 LC-MS/MS；核查大鼠与食蟹猴长毒中 M1 稳态 AUC 是否达人体 6 mg QD 水平，不足时即刻开展啮齿类直接给予 M1 的 3 个月毒理+遗传毒理 MIST 桥接。",
+        "crossFunctionalAlignmentZh": "临床药理、DMPK 代谢与毒理团队在 EOP2 前即完成 MIST 缺口盘点并同步通知 FDA 药理毒理审评官，避免在 NDA 审评末期才被发觉导致批准延期 12 个月。",
+        "referenceAnchor": "Deucravacitinib (Sotyktu) NDA 214958 Active Metabolite BMT-153261 Total Activity Review & FDA MIST Final Guidance (2020)"
+      },
+      {
+        "issueId": "C41-ISS-03",
+        "stage": "NDA / BLA Filing",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高选择性激酶抑制剂“最坏暴露情景压力测试（Worst-Case Exposure Stress Test）”的高概率 FDA 审评情景：即使标准剂量 6 mg QD 在正常人群中干净避开 JAK1/2 脱靶，FDA 仍必查合用强效 CYP3A4 抑制剂或中度肝损致暴露升高 ~2× 时，是否会突破 JAK1/2 溢出阈值！",
+        "titleZh": "最坏暴露情景压力测试：强效 CYP3A 抑制剂与中度肝损下的 JAK1/2 安全红线护卫战",
+        "titleEn": "Worst-Case Exposure Stress Test: Protecting the JAK1/2 Safety Margin Under Strong CYP3A Inhibitors & Hepatic Impairment",
+        "triggerContextZh": "临床 DDI 与器官功能不全研究出炉：合用强效 CYP3A 抑制剂（伊曲康唑）使 6 mg QD 下的母药+M1 总等效游离 AUC 升高 1.85 倍（中度肝损 Child-Pugh B 升高 1.75 倍、重度肝损 Child-Pugh C 升高 2.6 倍）。FDA 审评官紧追不舍：在 6 mg QD 叠加伊曲康唑或中度肝损（相当于 ~11 mg QD 暴露）时，会不会恰好跨过你们自己划定的 JAK1/2 溢出红线？是否需要强制减量至 3 mg QD 或禁用强效 CYP3A 抑制剂？",
+        "downstreamCascadeZh": "如果在 6 mg QD 下连合用中/强效 CYP3A 抑制剂都无法说明安全边界，商业化就需要额外开发 3 mg 半量片剂规格，且说明书 Section 7 写满限制条款将削弱“简洁免监测口服药”的商业光环。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在 6 mg QD 叠加中/强效 CYP3A4 抑制剂（伊曲康唑、氟康唑）与轻/中/重度肝损的模拟人群中，第 90 百分位患者全血 JAK1/2 抑制是否仍低于触发 Hgb/LDL 偏移的临床阈值？哪些极端场景（如重度肝损 Child-Pugh C）需要明确避免使用？",
+          "clinicalBurdenSavedZh": "以经伊曲康唑/利福平临床锚定的母药-M1 PBPK 矩阵免除中效 CYP3A 抑制剂及中效诱导剂单独临床 DDI 研究，并精准界定免调量与禁忌边界。",
+          "residualRiskZh": "中度肝损患者除 CYP3A 清除下降外还伴随白蛋白降低（fu 升高），必须以游离暴露（而非总暴露）评估真实 JAK1/2 溢出风险。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 6 mg QD 合用强效 CYP3A 抑制剂（1.85×）及重度肝损（2.6×）的暴露上升，如何通过 PBPK 与选择性窗建模制定既护住免黑框底线又最大化商业简洁度的 USPI Section 7/8.6 标签？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "用母药-M1 PBPK 划清边界：轻中度肝损/中效抑制剂免调量，强效抑制剂与重度肝损避免使用",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用清晰的定量阈值切割高风险与低风险情景：轻/中度肝损及绝大多数常规合用药（中效 CYP3A 抑制剂）无需调量保持极简处方体验；对极少数强效 CYP3A 抑制剂长期联用及重度肝损（2.6× 暴露已相当于 >15 mg QD，必触及 JAK1/2 脱靶红线）果断标明“Avoid Use”，既省去 3 mg 新规格 CMC 成本，又向 FDA 展现出捍卫无 JAK 脱靶安全窗的极致严谨。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "向 FDA 主张即便重度肝损暴露增至 2.6 倍仍维持 6 mg QD 给药且无需任何警示限制",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "12 mg QD 时临床试验已清晰检出 Hgb、LDL 与带状疱疹 JAK 脱靶信号，强行主张 2.6× 暴露（~16 mg QD）仍绝对安全属于自相矛盾，必将激怒 FDA 审评团并危及全适应症免黑框地位。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 USPI 中将全部轻/中/重度肝损与一切弱/中/强效 CYP3A 抑制剂一刀切列为禁忌症",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "银屑病患者合并脂肪肝（轻中度肝损）与常用心血管/抗真菌药比例极高，过度保守的一刀切禁忌将严重损伤一线处方广度。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp 中建立经伊曲康唑、利福平及肝损临床研究三重验证的母药+M1 联立 PBPK 模型，耦合全血 JAK1/2 抑制 Emax 曲线；模拟轻/中/重度肝损（含游离分数 fu 校正）及弱/中/强效 CYP3A 抑制剂下的 24 h JAK1/2 峰值/均值抑制分布，明确“平均 JAK1/2 抑制 <10% 且峰值 <15%”为免调量护栏（覆盖轻/中度肝损与弱/中效 CYP3A 抑制剂），超出护栏者（强效抑制剂与重度肝损）标注“避免使用”。",
+        "crossFunctionalAlignmentZh": "联合 CMC（免去 3 mg 规格验证与包装）、药物安全与法规事务团队，以“精准隔离极少数 2.6× 高暴露场景以保卫全体人群免黑框标签”为核心策略统一 FDA Pre-NDA 谈判口径。",
+        "referenceAnchor": "Derived Worst-Case Exposure Stress-Test PBPK Scenario Aligned with FDA PBPK Guidance (2018) & Sotyktu Section 8.6 Hepatic Labeling"
+      },
+      {
+        "issueId": "C41-ISS-04",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于口服小分子免疫药（如 Sotyktu 6 mg QD “with or without food” 及 acalabrutinib maleate tablet NDA 216387 消除 PPI 限制）商业化标签竞争力的核心生物药剂学桥接情景。",
+        "titleZh": "商业化膜衣片食物效应与 PPI 胃酸桥接：赢下“随餐或空腹、无 PPI 限制”一线口服标签",
+        "titleEn": "Commercial Tablet Food-Effect & PPI Gastric-pH Bridging to Win 'With or Without Food' Convenience Labeling",
+        "triggerContextZh": "Phase 2b 使用的临床开发胶囊在高脂餐下 Cmax 略降 22%、且在奥美拉唑（PPI）高胃 pH 条件下 AUC 下滑 26%（属于 BCS II 类弱碱微溶特征）。Phase 3 切换至商业化优化微粉化膜衣片（6 mg）后，商业部强烈要求拿到与竞品 Sotyktu 同等的“每日一次、随餐或空腹均可服用、无质子泵抑制剂（PPI）禁忌”洁净标签。",
+        "downstreamCascadeZh": "银屑病慢病患者中合并胃食管反流长期服用 PPI 者占比超 25%；若商业片未能通过 rBA、食物效应与 PPI 桥接证明无临床显著吸收下降，标签一旦背上“空腹服药”或“避免与 PPI 合用”，一线口服依从性与商业竞争力将大打折扣。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "通过商业化微粉化处方提升 pH 6.5 溶出速率后，生理吸收 PBPK（ADAM/ACAT）能否预测高脂餐（Cmax 略降但 AUC 等效）与拉贝拉唑/奥美拉唑 PPI 联用下 TYK2 日均抑制仍稳居 >80%？",
+          "clinicalBurdenSavedZh": "以 1 项集成型 4 周期交叉临床生物药剂学研究（商业片空腹 vs 胶囊空腹 vs 商业片高脂餐 vs 商业片+PPI）一次性打包解决全部 3 项 NDA 生物药剂学桥接要求，并辅以 PBPK 覆盖其他抑酸剂（H2RA/抗酸剂）免除额外临床研究。",
+          "residualRiskZh": "若商业片高脂餐下 Cmax 下降虽 >20%（例如 -28%）但 AUC 保持在 0.90–1.05 内，需依靠 E-R 证据向 FDA 证明疗效由 Cavg/AUC 而非瞬时 Cmax 驱动，方可免写随餐限制。"
+        },
+        "miniDecision": {
+          "promptZh": "为以最短周期、最低成本证明商业化 6 mg 微粉化片剂与 Phase 2 胶囊等效并赢下“随餐或空腹、无 PPI 限制”标签，应采用何种研究与建模组合？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "依次串行开展独立的 rBA、高低脂食物效应、奥美拉唑 PPI 与法莫替丁 H2RA 四项研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "串行开展 4 项独立 I 期健康人研究不仅耗时 14–18 个月、多耗资数百万美元，且法莫替丁 H2RA 在 PPI 阴性（最坏胃 pH 情景）成立后完全可由吸收 PBPK 豁免。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以单一 4 周期集成交叉研究同步打包 rBA/食物/PPI 并借 AUC 驱动与 PBPK 覆盖 H2RA",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "高度对标 Calquence（ELEVATE-PLUS，NDA 216387）与现代 FDA 食物/胃 pH 指南的精炼范式：单次集成研究 4 个月即同步拿下 rBA、食物效应与最严苛 PPI 桥接，再结合 AUC/Cavg 驱动疗效模型证明轻微 Cmax 下降不减效反利降脱靶风险，轻松赢得极简便利标签。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "省去商业片食物与抑酸剂桥接并直接将 Phase 2 胶囊的空腹与禁用 PPI 限制抄入标签",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "既未完成商业片对临床胶囊的法定 rBA 桥接（违反 NDA 审评要求），又白白葬送微粉化处方升级带来的巨大商业便利优势。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "开展 N=24 健康成人 4 周期 Williams 交叉研究（A: 6 mg 商业片空腹；B: 6 mg 临床胶囊空腹；C: 6 mg 商业片高脂餐；D: 6 mg 商业片 + 雷贝拉唑 20 mg BID 稳态），测定母药+M1 AUCinf/Cmax 几何均值比及 90% CI；确认商业片 AUC 相对胶囊、高脂餐及 PPI 的 GMR 90% CI 均落入 0.80–1.25（若高脂餐 Cmax 微降 ~15%–25%，以全血 TYK2 24 h 覆盖模型证实日均抑制变化 <2%），并借吸收 PBPK 豁免 H2RA/局部抗酸剂研究。",
+        "crossFunctionalAlignmentZh": "与 CMC 处方科学家提前完成商业片 pH 1.2/4.5/6.8 溶出曲线筛查确认 pH 独立释放，并同步将“无随餐与 PPI 限制”写入 Phase 3 给药方案（提升患者真实世界依从性并使 Phase 3 直接支撑 NDA 便利标签）。",
+        "referenceAnchor": "Derived Commercial Tablet Integrated rBA/FE/PPI Bridging Scenario Anchored to Acalabrutinib Maleate (NDA 216387) & FDA Food-Effect/Gastric-pH Guidance"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "在 6 mg QD vs 12 mg QD 稳态下，母药+活性代谢物 M1 游离浓度覆盖人全血 TYK2 vs JAK1/2/3 通路的精确时间窗口与安全倍数如何？",
+        "clinicalBurdenReducedZh": "提前淘汰会招致 JAK 类黑框警告的 12 mg QD 臂，将 Phase 3 精简为单剂量 6 mg QD 核心验证（节省 >4,000 万美元）并赢得免黑框重磅标签。",
+        "dataInputsAndAssumptionsZh": "母药与 M1 游离 PK、人全血细胞因子刺激试验（IFNα/IL-23/IL-2/EPO/TPO pSTAT IC50/IC90）及 Phase 2b PASI/Hgb/LDL/带状疱疹实测数据；假设全血通路抑制定量映射体内免疫与造血效应。",
+        "ichM15CredibilityRiskZh": "极高商业与监管影响（直接决定是否豁免黑框警告）：必须将活性代谢物 M1（低选择性 45×）完整纳入加权总游离活性，绝不可仅凭母药 >500× 选择性立论。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "合用弱/中/强效 CYP3A 抑制剂/诱导剂或合并轻/中/重度肝损导致母药与 M1 暴露偏移时，哪些场景守住了 JAK1/2 安全底线、哪些必须标注“避免使用”？",
+        "clinicalBurdenReducedZh": "以伊曲康唑/利福平/肝损临床锚定 PBPK 豁免中效抑制剂与中效诱导剂临床 DDI 研究，并免去开发 3 mg 半量片剂的 CMC 投入。",
+        "dataInputsAndAssumptionsZh": "母药-M1 联立生成与消除代谢途径（fm,CYP3A4、CES）、临床 DDI 与肝损游离 fu 数据；假设肝损伴随低白蛋白引起的 fu 升高同步反映在游离 JAK1/2 覆盖上。",
+        "ichM15CredibilityRiskZh": "中等至高风险：CYP3A 同时影响母药清除与 M1 生成/消除的双向路径复杂，须严格通过伊曲康唑与利福平实测母药+M1 比值校验模型。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "商业微粉化 6 mg 膜衣片在不同胃 pH（PPI/H2RA）与高脂餐下的溶出-吸收变化是否会影响 24 小时 TYK2 日均覆盖？",
+        "clinicalBurdenReducedZh": "以单一 4 周期集成交叉研究叠加吸收 PBPK 覆盖全部生物药剂学与抑酸剂标签声明，免除额外 2–3 项独立 I 期试验。",
+        "dataInputsAndAssumptionsZh": "多介质体外溶出曲线（pH 1.2/4.5/6.8）、4 周期临床 rBA/FE/PPI 实测数据与 AUC-TYK2 覆盖 Emax 曲线。",
+        "ichM15CredibilityRiskZh": "低至中等风险：若高脂餐 Cmax 降幅略大（>20%），需充分论证疗效由 AUC 而非瞬时 Cmax 驱动。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the class-wide JAK inhibitor Boxed Warning for MACE, malignancy, thrombosis, and serious infections, and noting that your active metabolite M1 accounts for 28% of systemic AUC with only ~45-fold TYK2 selectivity, justify why TYK-306 6 mg QD should be exempt from the JAK-class Boxed Warning.",
+        "reviewerConcernZh": "在 ORAL Surveillance 后的严苛监管背景下，FDA 免疫/皮肤部对任何沾边 JAK 家族的小分子都持有极高怀疑阈值，重点紧盯低选择性活性代谢物 M1 是否会诱发隐匿 JAK1/2 抑制。",
+        "rebuttalStrategyZh": "首先呈交合并母药+M1 效价加权的稳态 24 h 全血选择性覆盖图谱，定量铁证 6 mg QD 下即使计入 M1 贡献，全血 TYK2 日均抑制 >80% 而 JAK1/2/3 峰值抑制全程 <8%（0 小时触及 IC50）；其次展示 Phase 3（N>1,500，52 周随访）洁净的血液学（Hgb、淋巴细胞、血小板）、血脂（LDL）与带状疱疹（~0.8%，接近安慰剂）安全谱，与 Phase 2b 12 mg QD 组刻意作为“阳性脱靶对照”显现的 Hgb/LDL/带状疱疹偏移形成鲜明机制反差；最后展示强效 CYP3A 抑制剂与重度肝损“避免使用”标签护栏以杜绝极端高暴露越界。",
+        "fallbackPlanZh": "同意在 USPI Section 5（Warnings & Precautions）纳入针对潜在 JAK 相关免疫抑制风险（如结核筛查、病毒再激活与常规监测提示）的审慎警示措辞，以及承诺开展长期 5 年上市后开放扩展/真实世界安全登记追踪，以换取豁免 Section 1 顶部 Boxed Warning。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your rat 6-month toxicity study achieved only 3% exposure of the major human active metabolite M1 (28% of human drug-related AUC). Provide your ICH M3(R2)/MIST qualification package demonstrating adequate nonclinical safety coverage for M1.",
+        "reviewerConcernZh": "CHMP 非临床与临床药理审评官严审超 10% 人体主要活性代谢物在毒理种属中的充分暴露覆盖，防止遗漏代谢物特异性器官毒性或遗传毒性。",
+        "rebuttalStrategyZh": "提交完整的 ICH M3(R2)/FDA MIST 代谢物鉴定与毒理覆核包：呈现食蟹猴 9 个月长毒中 M1 的稳态游离 AUC 已覆盖人体 6 mg QD 暴露的 >3 倍，并补充直接给予 M1 的啮齿类 3 个月桥接毒理、体内外遗传毒理与胚胎-胎仔发育（EFD）安全评价数据，证实 M1 无额外脱靶或遗传毒性。",
+        "fallbackPlanZh": "若某项长期致癌性评估中啮齿类 M1 暴露仍偏低，同意在欧盟上市后以转基因小鼠（Tg.rasH2）直接 M1 给药或机制性评估完成补充覆核。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Evaluate whether lower body weight or CYP/CES genetic polymorphisms in Japanese patients increase the M1-to-parent ratio or total unbound exposure at 6 mg QD enough to narrow the JAK1/2 selectivity margin.",
+        "reviewerConcernZh": "PMDA 关注日本患者偏轻体重或酶多态性是否会抬高 6 mg QD 暴露（特别是选择性较弱的 M1 比例），导致带状疱疹（东亚人群本底发病率偏高）风险上升。",
+        "rebuttalStrategyZh": "利用日本 I 期密集 PK 及 Phase 3 日本亚组母药+M1 实测数据更新 PopPK 模型，证明校正体重后日本人群母药+M1 总等效游离暴露仅比欧美高 ~12%–15%，全血 JAK1/2 峰值抑制仍 <10%（远离 12 mg QD 的 24% 脱靶线），且 Phase 3 亚洲/日本亚组 Hgb、血脂与带状疱疹发生率与全球一致。",
+        "fallbackPlanZh": "在日本说明书注意事项中强调日本本底高发带状疱疹的临床留意提示（推荐治疗前评估重组带状疱疹疫苗接种），并纳入日本标准 PMS 追踪。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "TYK306-BIOPHARM-DDI: Integrated 4-Period Commercial Tablet rBA/Food-Effect/PPI Bridge & Parent-M1 Strong CYP3A Inhibitor Clinical Pharmacology Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "同步锁定商业化 6 mg 微粉化膜衣片“随餐或空腹、无 PPI 限制”标签，并精准测定强效 CYP3A 抑制剂对母药及低选择性活性代谢物 M1 总加权游离暴露与全血 TYK2/JAK1/2 通路抑制的实测影响，为 NDA 免黑框护栏提供直接人体铁证。",
+      "designSummaryZh": "两部分高集成 I 期临床药理研究：Part 1 为 N=24 健康成人 4 周期交叉设计（商业片空腹 vs 临床胶囊空腹 vs 商业片高脂餐 vs 商业片 + 雷贝拉唑稳态）；Part 2 为 N=18 健康成人固定序贯设计（单剂/多剂 6 mg 商业片单用 vs 合用伊曲康唑 200 mg QD），同步采集离体全血细胞因子刺激 PD（IFNα/IL-2/EPO pSTAT）。",
+      "cohortsAndSampleSizeZh": "Part 1（N=24，对母药+M1 AUCinf/Cmax 生物等效 90% CI 落入 0.80–1.25 具备 ≥90% 把握度）；Part 2（N=18，精确估算伊曲康唑对母药、M1 各自 AUCR 及全血 JAK1/2 峰值抑制的实际跃升幅度）。",
+      "pkSamplingAndBioanalysisZh": "每周期给药前及给药后 0.5–72 h 密集采血，以经 ICH M10 验证的母药+M1 联测 LC-MS/MS 及平衡透析测游离浓度；Part 2 于给药前、Tmax（2 h）及 12 h/24 h 采集肝素抗凝全血，实时行流式细胞术离体 IFNα（TYK2）、IL-2（JAK1/3）与 EPO（JAK2）pSTAT 磷酸化抑制测定。",
+      "goNoGoCriteriaZh": "Go 标准：（1）商业片 vs 胶囊、高脂餐及 PPI 的母药+M1 总等效 AUC GMR 90% CI 全部落入 0.80–1.25（稳拿“随餐或空腹、无 PPI 限制”）；（2）6 mg 单用时实测离体全血 TYK2 抑制 >80% 且 JAK1/2 峰值抑制 <8%；（3）合用伊曲康唑数据精准校准母药-M1 PBPK 模型（预测误差 <±20%），清晰划定中效抑制剂免调量与强效抑制剂“避免使用”界值。",
+      "timelineAndCostImpactZh": "双模块并行仅需 5–6 个月、成本约 280–350 万美元；一次性免除 3 项串行生物药剂学/抑酸剂及中效 DDI 临床研究，并用直接人体全血 PD 数据为免 JAK 黑框重磅标签铸就铁证。"
+    }
+  }
 }

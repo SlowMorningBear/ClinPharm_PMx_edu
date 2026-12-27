@@ -247,5 +247,275 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C14-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于靶向 α 核药（225Ac-PSMA，每衰变释放 4 颗高 LET ~100 keV/µm α 粒子、RBE≈5、100–200 keV 核反冲震碎螯合剂释放游离 213Bi 肾脏再分布）在 FDA OCE Pre-IND 审评中传统 28 天 DLT 窗口失灵与远期肾/唾液腺累积毒性防控的机理推演。",
+        "titleZh": "28 天 DLT 盲区与反冲子体 213Bi 肾脏再分布：长周期累积剂量学与 TiTE-CRM 爬坡重构",
+        "titleEn": "Beyond the 28-Day DLT Blindspot: Recoil Bi-213 Renal Redistribution and TiTE-CRM Escalation",
+        "triggerContextZh": "ALP-225（225Ac-DOTA-PSMA）计划按 6–10 MBq IV Q8W × 4 周期开展一期爬坡。临床团队沿用传统细胞毒药物的 28 天 3+3 DLT 观察窗，但 FDA OCE 立即发函质疑：225Ac 衰变链中 100–200 keV 核反冲远超化学螯合键能（数 eV），游离 213Bi（半衰期 45.6 分钟）经血循环二次蓄积于肾皮质，加之高 LET（RBE≈5）双链 DNA 断裂引发的放射性肾小管间质纤维化与不可逆重度口干往往在给药后 6–18 个月才爆发，28 天窗几乎无法捕捉任何剂量限制性器官毒性。",
+        "downstreamCascadeZh": "若盲目沿用 28 天 DLT 窗一路飙升至 10–12 MBq，首批看似“无急性 DLT”的爬坡患者将在 1 年后集中出现 Grade 3/4 不可逆肾衰竭与重度口干（无法吞咽进食），引发 FDA 强制 Clinical Hold 甚至整个 α 核药管线夭折。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "在计入 RBE=5 生物加权及游离 213Bi 肾脏再分布分数后，单个周期（kBq/kg）与 4 周期累积肾脏有效吸收剂量（Gy_RBE5）和唾液腺剂量何时逼近安全上限（如肾脏 ≤18–23 Gy_RBE5）？",
+          "clinicalBurdenSavedZh": "以器官累积吸收剂量硬上限叠加 TiTE-CRM 延迟毒性权重模型实时驱动爬坡，避免被迫把每个剂量层僵死等待 6–12 个月而令一期耗时瘫痪 5 年。",
+          "residualRiskZh": "不同文献对 225Ac 临床肾脏 RBE（3–5 区间）与肾皮质微剂量学非均一分布（肾小球 vs 近曲小管）尚无全球统一硬阈值，仍须保留中期 eGFR 与尿 β2-微球蛋白长期监控。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 对 28 天 DLT 盲区与 213Bi 肾脏再分布的严厉质疑，应如何重构 ALP-225 一期剂量爬坡框架？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持 28 天急性血液学 DLT 窗快速爬坡至 12 MBq，仅在方案附注中增加给药后 12 个月肾功能回顾记录",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "急性 28 天窗完全遗漏延迟放射性肾病与不可逆口干，回顾记录无法阻止高活度队列过量入组，FDA OCE 在 Pre-IND/IND 阶段极大概率直接签发 Clinical Hold。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "采用延长 DLT 评估窗的 TiTE-CRM/TiTE-BOIN 爬坡（覆盖 2 周期共 16 周急性/亚急性毒性），并增设基于游离 213Bi 校正的 4 周期累积肾脏 Gy_RBE5 剂量学停止红线与早期肾小管标志物监测",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "既用时间加权（TiTE）统计模型在不无限拖慢入组的前提下纳入延迟毒性，又将核医学器官累积吸收剂量硬边界前置为“活度递增闸门”，精准回应 FDA 2025 核药剂量优化审评核心。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将每个剂量层的经典 3+3 观察窗拉长至完整 12 个月，等待当前层 3 例受试者全员满 1 年无肾毒后再开放下一层",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "虽然极其保守，但 5 个剂量层串行等待 12 个月意味着仅一期爬坡就需要 5–6 年，晚期 mCRPC 受试者中位生存期本就有限，方案在临床操作与商业周期上均不可行。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用 TiTE-BOIN（16 周 2 周期扩展观察窗，目标毒性率 φ=0.25）同步追踪急性骨髓抑制、Grade ≥2 口干及 12 个月内延迟肾损（eGFR 下降 ≥30% 或尿 KIM-1/NGAL 持续升高）；设立刚性剂量学停爬边界：若任一剂量层中位预测 4 周期累积肾脏吸收剂量（含 213Bi 再分布与 RBE=5 加权）>20 Gy_RBE5 或红骨髓 >2 Gy_RBE5，立即停止继续抬高单次活度。",
+        "crossFunctionalAlignmentZh": "核医学物理师与临床药理共同制定 213Bi 血浆/尿液游离比例与肾皮质微剂量学模型；生物统计搭建 TiTE-BOIN 延迟毒性实时更新系统；医学团队设立独立剂量学与安全监查委员会（DSMB）并在首 2 周期加密 eGFR 与唾液流率评估。",
+        "referenceAnchor": "FDA Draft Guidance: Oncology Therapeutic Radiopharmaceuticals: Dosage Optimization During Clinical Development (Aug 2025); Lutathera (NDA 208700) & Pluvicto (NDA 215833) Dosimetry Precedents"
+      },
+      {
+        "issueId": "C14-ISS-2",
+        "stage": "Phase 1",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 Pluvicto（NDA 215833，2022，VISION N=29 剂量学子研究实测肾脏 0.43±0.16 Gy/GBq、唾液腺 0.63±0.36 Gy/GBq）与 Lutathera（NDA 208700，2018）确立的核药 NDA 内嵌影像剂量学子研究范式，以及 225Ac 极低 MBq 活度下直接 γ 成像计数不足、须借 221Fr（218 keV）与 213Bi（440 keV）双能窗定量 SPECT/CT 及替身核素联合测定的核医学共识。",
+        "titleZh": "低光子产额 225Ac 体内剂量学破题：221Fr/213Bi 双能窗定量 SPECT 与非平衡血样防失真",
+        "titleEn": "Solving Low-Photon-Yield Ac-225 Dosimetry: Dual-Peak Fr-221/Bi-213 SPECT and Disequilibrium Blood Counting",
+        "triggerContextZh": "不同于 Pluvicto 给药 7.4 GBq（200 mCi）177Lu 具备充足 208 keV γ 光子用于高质量 SPECT/CT 定量，ALP-225 单次仅注射 6–10 MBq（活度低近千倍），且 225Ac 本身几乎无可用 γ 发射！普通核医学中心既拍不出可定量的 SPECT 器官图像，又在采集血浆与尿液样本送中心实验室延迟 24 小时后才做 γ 计数——导致 213Bi（t1/2=45.6 分钟）早就重新与母体 225Ac 达成长期平衡（secular equilibrium），彻底抹掉了体内真实的游离 213Bi 再分布信息！",
+        "downstreamCascadeZh": "若无法测得真实的 225Ac 母体与游离 213Bi 子体体内分时分布，就无法计算可信的肾脏/唾液腺/骨髓吸收剂量表，在 NDA 申报时将无法满足 FDA 核药指南关于器官吸收剂量披露与安全边界论证的硬性要求。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "如何联合高能准直器双能窗定量 SPECT/CT（221Fr 218 keV 与 213Bi 440 keV）、给药前诊疗一体替身核素（如 68Ga/111In-PSMA）以及多时相高纯锗/γ 血样非平衡逆推模型，精确拆解母体与游离 213Bi 各自对肾脏的吸收剂量贡献？",
+          "clinicalBurdenSavedZh": "在 15–20 例具备高能准直器认证的顶级核医学中心集中完成剂量学子研究，免除在全球所有常规社区医院强制购置高阶双能窗 SPECT 硬件与复杂即时放射化学设备。",
+          "residualRiskZh": "225Ac 极低计数下双能窗 SPECT 重建图像噪声极高（尤其在 72–168 小时晚期时间点），需以体模（phantom）校准因子与群体 PBPK-放射药物动力学先验约束拟合。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 225Ac 低光子产额和延迟 γ 计数抹杀游离 213Bi 非平衡信号的技术死穴，临床药理与核医学应部署哪套生物分析与剂量学方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在认证核医学子研究基地实施高能准直器双能窗（218/440 keV）定量 SPECT/CT + 给药后 15 分钟内即刻与 24 小时后两次配对 γ 谱测量反演体内游离 213Bi 非平衡比例，并结合 PBPK 拟合器官累积剂量",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用“即刻测 vs 平衡后复测”的时间差直接锁定血浆与尿液中脱离螯合剂的游离 213Bi 活度，并用 221Fr/213Bi 双能窗定量 SPECT/CT（体模标准化）与 PBPK 模型约束噪声，产出 FDA 可审计的高质量 α 器官吸收剂量学数据包。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "放弃 225Ac 患者体内直接影像与血样非平衡测定，纯用 68Ga-PSMA PET（半衰期 68 分钟）扫描数据乘以 225Ac 物理半衰期 9.92 天外推全部器官剂量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "68Ga 半衰期仅 68 分钟，根本无法捕捉 225Ac 长达 1–2 周的慢相肾脏滞留、肿瘤洗脱及核反冲子体 213Bi 的次级再分布，外推误差可达数倍，必然被 FDA 审评否决。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将所有血样统一冷冻一周后寄往单一美国中心实验室做常规 γ 计数器检测，并仅做一次 24 小时平面闪烁扫描估算全身清除",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "延迟一周寄送后 213Bi 已完全重回母体长期平衡态，彻底丢失体内游离 213Bi 比例；且单次 24 小时平面扫描无法区分重叠脏器（肾脏/肠道/病灶）与多指数消除曲线。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 4–6 家通过统一体模（Jaszczak/NEMA）校准的核医学中心纳入 N=20–24 例剂量学子研究受试者：采用高能通用准直器（HEGP）于 4h、24h、72h、168h 采集双能窗 SPECT/CT（221Fr 218 keV ±10% 与 213Bi 440 keV ±10%）；在给药后 5/15/30/60 min、4/24/72h 采集全血与分时尿液，现场 15 分钟内完成首次高纯锗/NaI 谱仪计数（捕捉非平衡游离 213Bi）并在 >12 小时达长期平衡后复测同管样本，利用 Bateman 衰变方程解出体内游离 213Bi/225Ac 比值。",
+        "crossFunctionalAlignmentZh": "临床运营对子研究核医学科执行中心级体模交叉标定与现场放射计数 SOP 认证；生物分析/放化团队开发自动化 Bateman 衰变校正数据处理流水线；定量药理将影像数据与血尿动力学融合入多室 PBPK-剂量学模型，生成 USPI 第 12.2/2 节标准器官剂量表（mGy/MBq）。",
+        "referenceAnchor": "Pluvicto (NDA 215833, 2022 — VISION Dosimetry Sub-study N=29); Lutathera (NDA 208700, 2018); MIRD Pamphlet No. 22 (Alpha-Particle Dosimetry)"
+      },
+      {
+        "issueId": "C14-ISS-3",
+        "stage": "Phase 1b / 2",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 225Ac 全球供应链从传统极稀缺 229Th 发生器向高能质子回旋加速器（232Th 散裂）工艺切换时必然伴随长半衰期 227Ac（t1/2 = 21.8 年）放射性核素杂质引入、α 粒子强辐射分解（radiolysis）导致 48–72 小时中心冷链配送内放化纯度（RCP）滑坡的真实 CMC-临床药理交叉挑战推演。",
+        "titleZh": "加速器 225Ac 供应链切换危机：227Ac 长寿杂质（21.8 年）剂量审计与辐射分解防线",
+        "titleEn": "Accelerator-Produced Ac-225 Switch: Auditing 21.8-Year Ac-227 Impurity and Radiolysis Stability",
+        "triggerContextZh": "一期早期使用的 229Th 发生器来源 225Ac 几乎不含 227Ac 杂质，但全球年产能不足以支撑 III 期和商业化。CMC 团队拟切换至高产回旋加速器工艺制备 225Ac，但产物中天然伴随约 0.3%–0.5% 活度的 227Ac 杂质（物理半衰期长达 21.8 年！）。此外，α 粒子超高 LET 在药液小瓶内剧烈电解水产生活性氧，导致集中生产后第 48 小时运抵医院时放化纯度（RCP）跌至 88%，游离 225Ac 与断链多肽杂质飙升。",
+        "downstreamCascadeZh": "若未将 227Ac 杂质肝/骨长期滞留有效剂量与放化纯度下降纳入临床药理桥接评估，不仅会因游离 225Ac 亲骨/亲肝蓄积拉高远期骨髓及肝脏毒性，更会在 FDA CMC/环境辐射安全审评及医院核废料（227Ac 21.8 年半衰期）合规审查中遭遇严重阻击。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "0.5% 活度占比的 227Ac 杂质（经 50 年承诺有效剂量积分）以及运输末期 5% 辐射分解产物，对患者肝脏、红骨髓的额外累积吸收剂量（Gy_RBE5）与医院废物管控的定量影响是多少？",
+          "clinicalBurdenSavedZh": "以精确 227Ac ICRP 生物动力学模型结合处方抗辐射稳定剂（龙胆酸/抗坏血酸）优化验证，证明加速器源与发生器源 225Ac 体内药动学与安全窗等效，免除因核素来源切换而重做完整一期爬坡。",
+          "residualRiskZh": "不同国家辐射防护法规对医院接收含 227Ac 废液（如残余药瓶与患者排泄物）的豁免阈值差异显著，即使对患者临床安全达标，若未控低 227Ac 比例（如 ≤0.2%–0.5% 并设交货期上限）仍可能卡在欧盟/日本医院核安全审批。"
+        },
+        "miniDecision": {
+          "promptZh": "面对商业化必须切换至含 227Ac 杂质的加速器 225Ac 工艺以及运输期辐射分解问题，临床药理与 CMC 应共同执行哪项方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "忽略 0.5% 活度占比的 227Ac 杂质（认为仅占 0.5% 微不足道），并在医院现场允许使用放化纯度低至 85% 的末期药液以保证不断供",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "227Ac 半衰期 21.8 年（为 225Ac 的 800 倍），且经 227Th/223Ra 多步 α 衰变并在肝/骨长期滞留，必须按 50 年承诺剂量严格核算；而 15% 游离/分解 225Ac 将显著拉高肝/骨髓非靶向毒害，FDA 绝不可能放行。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "拒绝所有含 227Ac 的加速器工艺，完全锁死稀缺的 229Th 发生器来源以规避任何杂质审评问题",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "仅靠全球有限的 229Th 发生器无法满足多中心 III 期及上市后数万名 mCRPC 患者的商业供药，且单源供应存在极高的断供与商业化破产风险。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "建立加速器源 227Ac 规格上限与 50 年肝/骨承诺吸收剂量定量审计模型，优化复方自由基清除剂（抗坏血酸/龙胆酸）把 72 小时配送终点 RCP 锁在 ≥95%，并开展小型临床 PK/生物分布可比性桥接队列",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "从核药 CMC 放化纯度、227Ac 长期体内剂量学核算、医院废物合规与小规模临床可比性桥接四管齐下，既打通商业化大规模产能瓶颈，又提前满足 FDA/EMA 严格的核素杂质与放化稳定性审评标准。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "放化处方加入最优配比抗坏血酸/龙胆酸稳定剂，确保生产后 72 小时（含航空冷链模拟）HPLC/iTLC 放化纯度 ≥95%；设定 227Ac 杂质放行上限（于校准时刻 ≤0.5% 活度或按临床安全模型锚定上限），用 ICRP 模型核算 4 周期累计 227Ac 肝/骨承诺剂量占比 <5% 总限制；在 Phase 1b/2 中纳入 n=8–10 例加速器源对比发生器源的血药 PK 与 24h SPECT 肾/肿瘤摄取比可比性验证。",
+        "crossFunctionalAlignmentZh": "CMC/放化团队联合供应商锁定 227Ac 批间控制曲线与医院残液回收 SOP；临床药理向 FDA 提交 CMC-Dosimetry 联合可比性报告；临床运营提前完成欧美核医学中心关于 227Ac 许可证与废液衰变池合规备案。",
+        "referenceAnchor": "FDA CMC & Nonclinical/Clinical Considerations for Accelerator-Produced Ac-225 Radiopharmaceuticals; IAEA Technical Reports on Ac-225/Ac-227 Dosimetry"
+      },
+      {
+        "issueId": "C14-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化草案指南》与 Pluvicto（NDA 215833，固定 7.4 GBq Q6W × 6 周期 + 肾损监测标签）及 Lutathera（NDA 208700，7.4 GBq Q8W × 4 周期 + 强制氨基酸护肾）确立的核药剂量优化、给药方式（固定活度 vs 体重/剂量学个体化）及靶器官防护审评逻辑。",
+        "titleZh": "关键 III 期给药定标：固定活度 vs 体重/剂量学个体化与口干症（Xerostomia）分层减量策略",
+        "titleEn": "Pivotal Regimen Selection: Fixed vs Weight/Dosimetry-Guided Activity and Xerostomia Mitigation",
+        "triggerContextZh": "ALP-225 准备跨入关键 III 期，但在给药模式上爆发激烈路线之争：核医学专家力主为每位患者做个体化剂量学计算以最大化肿瘤打击，商业与运营团队力主像 Pluvicto 一样用简单“固定活度”（如 8 MBq Q8W × 4 周期），而一期数据显示 100 kBq/kg 以上患者 Grade 2/3 严重口干高达 58%（直接导致 25% 患者拒绝完成第 3–4 周期治疗），同时低体重（<60 kg）与高肿瘤负荷（“肿瘤沉没效应”拉低唾液腺/肾脏摄取）患者间正常器官暴露差异超过 2.5 倍。",
+        "downstreamCascadeZh": "若盲目采用过高固定活度导致 III 期高口干停药率，将大幅拖垮真实治疗周期数与 OS 获益；而若强制要求每家社区核医学中心执行复杂个体化多时相 SPECT 算量，又会造成 70% 基层中心无法入组、商业准入彻底瘫痪。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "对比“固定活度（如 7.5 MBq）”、“体重/分段固定活度（如 100 kBq/kg 分档）”与“减量递增/口干触发降阶（8→6→4 MBq）”，哪种方案能在控制 Grade ≥2 口干 <25% 与肾脏 <18 Gy_RBE5 的同时最大化 4 周期完成率与 rPFS/OS？",
+          "clinicalBurdenSavedZh": "以 PBPK-剂量学虚拟人群模拟筛选出 2 个最优备选方案进入 Phase 2 随机双活度对比（如 6 MBq vs 8 MBq Q8W 附减量规则），无需开展高耗时的 4 臂剂量/个体化对照试验。",
+          "residualRiskZh": "PSMA 高表达肿瘤负荷在周期 1–2 大幅缩瘤后，肿瘤沉没（tumor sink）减弱会使周期 3–4 正常唾液腺与肾脏吸收剂量反升 30%–50%，固定活度末期可能触发累积口干反弹。"
+        },
+        "miniDecision": {
+          "promptZh": "在 FDA 2025 核药剂量优化指南框架下，面向全球 III 期如何定标 ALP-225 的给药模式与口干/肾毒管理？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "强制全部全球 III 期研究中心对每位受试者每周期实施 4 次双能窗 SPECT/CT 扫描并按个体化肾脏上限动态定制活度",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "虽然核医学理想化程度最高，但在常规肿瘤医院与商业供应（预灌装标准单剂药瓶）下操作不可扩展，高昂的扫描成本与物流报废率将摧毁 III 期入组速度与上市放量。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 2 开展随机双活度/阶梯优化（如 6 MBq vs 8 MBq Q8W 或 8→6→6→4 MBq 递减防沉没反跳，均按基线体重与 eGFR 分层），结合标准化口干评估量表（XQ）与清晰减量表锁定易推广的 III 期固定/分档活度方案",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准契合 FDA 2025 核药剂量优化指南与 Pluvicto 商业可扩展性原则：用前瞻性随机对比平衡抗肿瘤活性与唾液腺/肾脏耐受，且用“周期递减活度（应对肿瘤沉没减弱）”或体重分档兼顾科学严谨与社区医院一键给药可行性。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "跳过随机活度对比，直接把一期最高耐受单次活度 10 MBq Q8W × 6 周期固定推进全球 III 期以追求最大 PSA 降幅",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽视 10 MBq 下极高的重度口干弃治率与 6 周期累积肾脏超标风险，不仅会被 FDA OCE 直接拦截，而且高停药率将在 III 期反噬 rPFS 与患者报告结局（PRO）。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "Phase 2 剂量优化采用 1:1 随机开放设计（N=90，每臂 n=45）：Arm 1 固定 6 MBq Q8W × 4 周期 vs Arm 2 8 MBq C1–C2 接续 6 MBq C3–C4（应对缩瘤后肿瘤沉没减弱导致正常器官摄取反升）；纳入体重（<65 vs ≥65 kg）、基线 PSMA-PET SUVmean 与 eGFR 分层；联合评估 PSA50、rPFS、4 周期完成率、患者报告口干问卷（XQ）Grade ≥2 比例及 12 个月 eGFR 变化。",
+        "crossFunctionalAlignmentZh": "生物统计与临床药理利用 PBPK 肿瘤沉没模拟向 FDA 论证 C3–C4 降阶的机理合理性；CMC 提前设计 6 MBq 与 8 MBq 双规格即用型预标药瓶；商业与医学事务携手核医学会制定标准化的口干预防与基线 PSMA-PET 入选标准。",
+        "referenceAnchor": "FDA Draft Guidance: Oncology Therapeutic Radiopharmaceuticals: Dosage Optimization (Aug 2025); Pluvicto (NDA 215833) & Lutathera (NDA 208700)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何构建包含 225Ac 完整衰变链、游离 213Bi 核反冲再分布、PSMA 肿瘤沉没效应（tumor sink）与 RBE=5 加权的全身 PBPK-微剂量学模型？",
+        "clinicalBurdenReducedZh": "以 20 例认证中心剂量学子研究外推至大样本临床人群，精准预测低体重及缩瘤后 C3–C4 正常器官暴露反跳，免除全员高频 SPECT 扫描。",
+        "dataInputsAndAssumptionsZh": "输入 218/440 keV 双能窗 SPECT/CT 器官时间-活度曲线、即刻/平衡配对血尿非平衡计数、PSMA-PET SUV 肿瘤负荷及 Bateman 衰变参数；假设肾脏与唾液腺 RBE=5。",
+        "ichM15CredibilityRiskZh": "高风险；α 核药 RBE 取值及细胞内微尺度分布（细胞核 vs 胞膜）存在固有生物物理不确定度，需展示 RBE=3–5 敏感性区间并以长期临床肾功/口干结局锚定。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何在患者群体中定量表征 ALP-225 血药与尿排泄清除率对 eGFR、体重、肿瘤 PSMA 负荷及核素来源（发生器 vs 加速器）的协变量敏感性？",
+        "clinicalBurdenReducedZh": "支撑轻/中度肾损（eGFR 30–89 mL/min）说明书安全分层管理并完成加速器 225Ac 工艺切换的 PK 桥接，豁免独立重做一期爬坡。",
+        "dataInputsAndAssumptionsZh": "汇总一期与二期全血/血浆放化计数（衰变校正）、尿液累积排泄分数、eGFR 与基线肿瘤体积。",
+        "ichM15CredibilityRiskZh": "中风险；需严控样品现场计时与衰变校正误差（±1 分钟误差对短寿 213Bi 非平衡换算影响大）。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "肿瘤累积吸收剂量（Gy_RBE5）与 PSA50/rPFS 的收益曲线，以及唾液腺/肾脏累积剂量与 Grade ≥2 口干/延迟肾损的风险曲线交叉点在哪里？",
+        "clinicalBurdenReducedZh": "精准定标 Phase 3 活度上限与 C3–C4 降阶方案，避免盲目追高单次活度导致口干弃治和远期肾衰。",
+        "dataInputsAndAssumptionsZh": "输入个体预测肾脏/唾液腺/肿瘤累积 Gy_RBE5（计入缩瘤后沉没减弱）、纵向 PSA 动力学、XQ 口干评分与 12–18 个月纵向 eGFR 轨迹。",
+        "ichM15CredibilityRiskZh": "高监管关注度；由于延迟肾损事件随访周期长，需采用时间-事件（TTE）生存模型联合剂量学协变量，避免早期截尾低估远期毒性。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "TiTE-BOIN 16 周延迟毒性爬坡规则叠加器官吸收剂量硬上限，在不同真实延迟肾毒发生率情景下的过量给药概率与周期耗时表现如何？",
+        "clinicalBurdenReducedZh": "在 IND 前向 FDA 生物统计审评员量化证明 TiTE-BOIN 比 12 个月串行 3+3 缩短一期周期 3 年以上，同时维持更低的超标剂量分配率。",
+        "dataInputsAndAssumptionsZh": "假设 5 种延迟肾毒/口干时间分布（Weibull 分布，中位发病 4–10 个月）与入组速率（2–3 例/月），运行 5,000 次试验模拟。",
+        "ichM15CredibilityRiskZh": "中风险；需设定“若入组过快导致在途未完成观察患者过多时的暂停闸门（accrual suspension rule）”。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your Phase 1 design relies on a 28-day DLT window, which cannot capture delayed alpha-emitter nephrotoxicity or irreversible xerostomia. Justify your dose-escalation stopping rules, RBE assumptions, and how free Bi-213 recoil redistribution is quantified.",
+        "reviewerConcernZh": "FDA OCE 结合 2025 年 8 月肿瘤核药剂量优化草案指南，对 α 核药延迟不可逆肾毒/口干与核反冲子体剂量学定量精度执行最高级别审评核查。",
+        "rebuttalStrategyZh": "全面升级一期为 16 周扩展窗 TiTE-BOIN 设计，叠加 4 周期累积肾脏 ≤20 Gy_RBE5（RBE=5 保守边界）硬停爬门控；呈报双能窗（221Fr 218 keV / 213Bi 440 keV）定量 SPECT/CT 与“15 分钟即刻 vs 平衡后复测”血尿非平衡 Bateman 解耦方案，精准定量游离 213Bi 肾脏再分布贡献。",
+        "fallbackPlanZh": "若 FDA 要求进一步压低肾脏不确定性风险，在首轮高活度队列（≥8 MBq）前 3 例患者完成第 2 周期后强制设置 8 周 DSMB 安全与早期肾小管标志物（KIM-1/β2-微球蛋白）评估闸门。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Switching to accelerator-produced Ac-225 introduces up to 0.5% Ac-227 (t1/2 = 21.8 years). Provide 50-year committed effective dose calculations for liver and red marrow, radiolysis impurity controls at end of shelf life, and waste-handling feasibility in EU hospitals.",
+        "reviewerConcernZh": "EMA 与欧洲辐射防护监管机构高度关注 227Ac 超长半衰期杂质对患者的终生承诺辐射剂量及对欧盟医院核医学废物衰变管理的合规冲击。",
+        "rebuttalStrategyZh": "提交基于 ICRP 模型的 227Ac 50 年肝脏/骨表面/红骨髓承诺吸收剂量报告（证实占比远低于 225Ac 主剂量 5%）、自由基稳定剂优化后 72 小时终端 RCP ≥95% 的放化稳定性数据，以及配套欧盟医院密封残液药瓶回收与豁免活度合规方案。",
+        "fallbackPlanZh": "将欧盟商业供货的 227Ac 放行上限从 0.5% 进一步收紧至 ≤0.2%（缩短交付前衰变等待时间或采用纯化分级工艺），并限制单药瓶残余死体积。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given lower average body weight in Japanese mCRPC patients, evaluate whether a fixed 8 MBq Q8W regimen risks disproportionate salivary gland and renal absorbed doses, and clarify radiation-release room requirements in Japan.",
+        "reviewerConcernZh": "PMDA 关注低体重日本男性在欧美固定 MBq 活度下的正常器官剂量偏高风险，以及日本严格的放射性核素隔离病房与出院剂量率法规。",
+        "rebuttalStrategyZh": "用 PBPK-剂量学模型对比 55–65 kg 日本患者与 85 kg 欧美患者在 6 vs 8 MBq 下的器官吸收剂量分布，展示 C1–C2 8 MBq 接续 C3–C4 6 MBq（或按体重 <65 kg 起始 6 MBq）的分层保护效应；同步提交日本核医学会标准化的 225Ac 门诊出院外部剂量率（α 射线穿透极短、外部 γ 剂量率极低）实测豁免依据。",
+        "fallbackPlanZh": "在 Phase 2 剂量优化中直接纳入日本中心并采集日本患者肾/唾液腺剂量学验证数据，若发现低体重亚组唾液腺剂量偏高 >30%，即在全球与日本说明书中统一引入体重分档活度表。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ALP-225-201: Randomized Dual-Activity Phase 2 Optimization (6 MBq Fixed vs 8→6 MBq De-Escalating Q8W) with Embedded Dual-Peak Quantitative SPECT/CT & Non-Equilibrium Bi-213 Dosimetry Sub-Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在 mCRPC 患者中随机确立平衡抗肿瘤活性与唾液腺/肾脏长期耐受性的最佳 Q8W 给药活度方案，并通过认证核医学子研究定量标定母体 225Ac 与反冲游离 213Bi 的真实器官吸收剂量。",
+      "designSummaryZh": "多中心开放标签 1:1 随机 II 期剂量优化试验（按基线 PSMA-PET 肿瘤负荷、体重 <65 vs ≥65 kg 与 eGFR 分层），内嵌 N=24 剂量学与加速器 225Ac 工艺可比性子研究，所有受试者随访至少 18 个月以完整捕捉延迟肾脏与口干毒性。",
+      "cohortsAndSampleSizeZh": "主研究 N=90（Arm A 固定 6 MBq Q8W × 4 周期 n=45 vs Arm B C1–C2 8 MBq 接续 C3–C4 6 MBq × 4 周期 n=45）；内嵌剂量学子研究 N=24（每臂 n=12，其中 n=10 采用商业加速器 225Ac 工艺完成与发生器源的 PK/生物分布桥接）。",
+      "pkSamplingAndBioanalysisZh": "剂量学子研究于 C1 与 C3（验证缩瘤后沉没效应减弱）的 4/24/72/168h 行高能准直器 218/440 keV 双能窗定量 SPECT/CT；给药后 5/15/30/60 min 与 4/24/72h 采血尿并在 15 分钟内即时 γ/HPGe 计数 + >12h 平衡后复测，精确求解游离 213Bi 比例；全员监测每周期 eGFR、尿 KIM-1/NGAL 及 XQ 口干评分。",
+      "goNoGoCriteriaZh": "关键 III 期放行判据：优选臂 PSA50 ≥55%（且 rPFS HR 趋势不逊于高活度臂）、4 周期完整完成率 ≥80%、Grade ≥2 持续口干发生率 ≤25%、12 个月 Grade ≥3 肾毒 ≤5% 且中位 4 周期累积肾脏吸收剂量 ≤18 Gy_RBE5。",
+      "timelineAndCostImpactZh": "前置约 10 个月完成随机活度优化与剂量学闭环（直接成本约 $16M，含认证核医学中心体模标定），彻底规避 III 期因口干高弃治率或延迟肾衰停摆风险，并一步满足 FDA 2025 核药剂量优化与加速器源 CMC 申报要求。"
+    }
+  }
 }

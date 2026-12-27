@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C37-ISS-01",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Vyvgart / Vyvgart Hytrulo（efgartigimod alfa-fcab，BLA 761195 IV 2021 年获批 / BLA 761304 SC+rHuPH20 2023 年 6 月获批）真实 FDA 监管里程碑：在 ADAPT-SC 桥接试验中，尽管 SC 1,008 mg 的血药 Cmax 显著低于 IV 10 mg/kg，FDA 认可机制型 PD 终点——“第 29 天血清总 IgG 较基线百分比降幅非劣效”（SC -66.4% vs IV -62.2%）直接替代重复长期临床疗效 III 期试验批准皮下剂型。",
+        "titleZh": "SC + rHuPH20 桥接破局：用第 29 天总 IgG 降幅 PD 非劣效替代传统 PK Cmax 等效",
+        "titleEn": "SC + rHuPH20 Bridging via Day-29 Total IgG PD Non-Inferiority Overriding 45% Lower SC Cmax",
+        "triggerContextZh": "FCR-902 已完成 IV 15 mg/kg 关键 gMG 疗效验证，现推出 1,000 mg + rHuPH20 固定剂量皮下制剂。前期 PK 显示 SC 生物利用度仅 ~52%、Cmax 比 IV 低 ~45%，按传统生物等效性（Cmax/AUC 80%–125%）必败无疑！但 QSP 模拟与前期 PD 揭示，1,000 mg SC QW×4 在第 29 天的总 IgG 谷底降幅高达 -66%，甚至略深于 IV 组（-64%）！",
+        "downstreamCascadeZh": "若盲目套用传统小分子或普通单抗 PK Cmax 等效标准，要么被迫把 SC 剂量暴力推高至 1,800 mg（导致大体积注射痛与低白蛋白风险），要么被迫重做耗时 2.5 年的 300 例 gMG 临床 MG-ADL 终点 III 期试验，错失皮下剂型市场先机。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "CMC / Biopharmaceutics"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "为何在 SC Cmax 降低 45% 的情况下，1,000 mg SC 仍能通过持续平稳的 FcRn 受体占位实现与 IV 15 mg/kg 非劣效的 Day-29 总 IgG 清除（-66% vs -64%）及同等 MG-ADL 改善？",
+          "clinicalBurdenSavedZh": "以 4 周短程随机开放标签 PD 非劣效桥接研究（N≈110，4–6 个月出核心数据）替代耗时 2.5 年的大型临床终点 III 期试验（节省 >6,000 万美元）。",
+          "residualRiskZh": "固定剂量 1,000 mg SC 在极端高体重（≥110–120 kg）gMG 患者中可能因 FcRn 靶点库更大而导致 IgG 降幅略浅，须重点验证高体重亚组非劣效边界。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 1,000 mg + rHuPH20 SC 的 Cmax 比 IV 低 45% 必然无法通过传统 PK 生物等效、但第 29 天总 IgG 降幅达 -66% 的特征，应向 FDA 提出哪项皮下桥接申报策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将皮下剂量暴力翻倍至 2,000 mg 硬凑血药 Cmax 进入 IV 15 mg/kg 等效区间",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FcRn 受体在 1,000 mg SC 持续暴露下已接近饱和，盲目翻倍至 2,000 mg 不仅严重突破单次皮下注射体积/局部耐受极限，还会加剧空间位阻导致的低白蛋白血症与 LDL 升高风险。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 QSP 确立持续占位机理并与 FDA 锁定 Day-29 总 IgG 降幅 PD 非劣效为桥接主终点",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Vyvgart Hytrulo（ADAPT-SC，BLA 761304）获 FDA 批准的黄金路径：利用 FcRn 拮抗剂独有的“高灵敏因果机制型生物标志物（总 IgG 清除 → 致病抗 AChR 抗体清除 → MG-ADL 缓解）”绕开失真的 Cmax 限制，仅需约 110 例 4 周随机研究即可拿下皮下 BLA。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "放弃机制型 PD 桥接沟通直接启动 320 例 26 周双盲安慰剂对照临床终点 III 期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "忽略已确立的 FDA 机制型 PD 桥接先例而重做双盲安慰剂 III 期，不仅白白多烧数千万美元并延误上市 2 年，还让重症肌无力患者承受不必要的安慰剂暴露。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建含 pH 6.0/7.4 双亲和力 FcRn 内体循环、重度 TMDD 与内源性 IgG 合成/溶酶体降解周转的 QSP 模型，证实 1,000 mg SC QW×4 因持续缓慢吸收维持高 FcRn 占位时间，Day-29 总 IgG 降幅均值为 -66%（vs IV -64%），并验证体重 ≥100 kg 亚组降幅仍稳定于 -58% 以上；设计 1:1 随机开放标签 PD 非劣效试验（N=110，非劣效界值 Δ=-10%，单侧 α=0.025，把握度 >90%）。",
+        "crossFunctionalAlignmentZh": "与监管事务及神经肌病临床专家在 FDA Type C 会议中呈交“总 IgG 降幅与抗 AChR 抗体/MG-ADL 响应高度线性相关”的既往 IV 试验 E-R 铁证，前置锁定 PD 非劣效界值与高体重亚组入组比例。",
+        "referenceAnchor": "Efgartigimod (Vyvgart Hytrulo) BLA 761304 (Jun 2023) ADAPT-SC Day-29 Total IgG PD Non-Inferiority Bridging Precedent"
+      },
+      {
+        "issueId": "C37-ISS-02",
+        "stage": "NDA / BLA Filing",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Vyvgart（BLA 761195，2021 年 12 月获批）USPI Section 7（Drug Interactions）真实监管先例：FDA 首次将“FcRn 机制型生物药-生物药 DDI”正式写入大分子说明书——FcRn 拮抗剂不仅清除致病自身抗体，还会无差别阻断一切含 IgG Fc 段治疗性单抗（如依库珠单抗、瑞利珠单抗、利妥昔单抗、IVIG）的 FcRn 再循环，导致伴随生物药半衰期暴跌与疗效丧失。",
+        "titleZh": "全新生物药-生物药 FcRn DDI 管控：阻断伴随 C5 单抗与 IVIG 清除加速灾难",
+        "titleEn": "Mechanistic Biologic-Biologic FcRn DDI: Managing Accelerated Clearance of Concomitant C5 mAbs & IVIG",
+        "triggerContextZh": "流行病学与入组筛查显示，约 20% 难治性全身型重症肌无力（gMG）患者在真实世界中存在与抗 C5 补体单抗（依库珠单抗/瑞利珠单抗）、IVIG 或利妥昔单抗交替/序贯甚至联合用药的场景。FDA 临床药理审评官在审评中直击要害：FCR-902 同时清除全部 IgG，若患者在 FCR-902 给药周期内联用依库珠单抗或抢救性输注 IVIG，伴随单抗半衰期与有效暴露会骤降多少？何时错峰序贯才安全？",
+        "downstreamCascadeZh": "若说明书未建立清晰的 FcRn 生物药 DDI 错峰给药窗与联用警示，真实世界重症肌无力危象患者一旦同周期叠加 IVIG 抢救或无缝联用 C5 单抗，昂贵的伴随单抗与 IVIG 将被迅速导入溶酶体降解失效，甚至诱发致命肌无力危象。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在竞争性 FcRn 结合 QSP 模型中，FCR-902 周期性给药期间合用瑞利珠单抗（YTE/Xtend 延寿单抗）、常规 IgG1 单抗或大剂量 IVIG 时，伴随药物 AUC 骤降比例是多少？末次给药后间隔几周再启动其他单抗才能规避 >20% 暴露损失？",
+          "clinicalBurdenSavedZh": "以机制型双抗体竞争 FcRn QSP 模拟直接量化联用风险与安全洗脱/错峰窗（如末次 FCR-902 后间隔 ≥2–4 周），免除在危重患者中开展高风险多组生物药-生物药临床 DDI 试验。",
+          "residualRiskZh": "大剂量 IVIG（2 g/kg）反过来也会短暂饱和 FcRn 并微幅加速 FCR-902 自身清除（双向竞争），须在模型中纳入双向结合竞争方程。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 要求精准评估并管控 FCR-902 与抗 C5 单抗、利妥昔单抗及 IVIG 的 FcRn 机制型生物药 DDI，临床药理应如何响应？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "主张大分子单抗不经 CYP 与转运体代谢故在 Section 7 免评免标伴随单抗 DDI",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "这是套用小分子 DDI 教条的致命误区；FcRn 拮抗剂的药理本质就是强效阻断所有含 Fc 段 IgG 的再循环保护，忽视该机制型生物药 DDI 会直接遭 FDA 强制退修标签。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在健康受试者中分别与 C5 单抗、利妥昔单抗及 IVIG 逐一开展 4 项临床 DDI 研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "让健康志愿者暴露于强效补体抑制剂（高脑膜炎球菌感染风险）或 B 细胞耗竭剂存在重大伦理隐患，且耗时 2 年以上完全无必要。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "用双向 FcRn 竞争 QSP 量化联用 AUC 骤降并在标签明确同周期回避与序贯错峰窗",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直接对标 Vyvgart BLA 761195 的监管标准并进一步升级定量指导：模型精确量化不同 Fc 亲和力伴随单抗的清除加速幅度（通常 AUC 降 40%–65%）以及末次 FCR-902 给药后 FcRn 功能恢复时间（约 2–4 周），为临床医生提供清晰可执行的序贯防雷指南且免做不伦理的临床 DDI。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 FcRn-IgG QSP 模型中增设外源治疗性单抗室（分别参数化常规 IgG1 如利妥昔单抗及 FcRn 延寿型 C5 单抗瑞利珠单抗）与大剂量 IVIG 脉冲输入，模拟同周联用、延迟 2 周、延迟 4 周序贯时伴随单抗的 AUC/Ctrough 损失比例，确认同周期联用使伴随单抗暴露骤降 >45% 而错峰 ≥4 周可将干扰压至 <15%，形成 USPI Section 7 与医学信息部定量应答依据。",
+        "crossFunctionalAlignmentZh": "联合神经免疫临床专家、医学事务与法规团队编制《FcRn 拮抗剂与伴随单抗/疫苗/IVIG 序贯用药临床问答》，并同步明确治疗周期内禁忌接种减毒活疫苗。",
+        "referenceAnchor": "Efgartigimod (Vyvgart) BLA 761195 (Dec 2021) USPI Section 7 Mechanistic FcRn Biologic-Biologic DDI Warning"
+      },
+      {
+        "issueId": "C37-ISS-03",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于全长抗 FcRn 单抗（如 batoclimab 等因全长 IgG 分子空间位阻干扰 FcRn 上相邻的白蛋白结合域，连续高频给药时诱发可逆性低白蛋白血症与代偿性 LDL-C 升高）与周期性/间歇给药（如 efgartigimod）差异的高概率 QSP 剂量方案决策情景。",
+        "titleZh": "周期性给药（QW×4）vs 持续 Q2W 的 QSP 权衡：破解白蛋白下降与 LDL 升高脱靶指纹",
+        "titleEn": "Cyclic QW×4 vs Continuous Q2W QSP Trade-Off: Mitigating Albumin Drop & LDL Elevation Spillover",
+        "triggerContextZh": "Phase 1b/2 剂量探索呈现鲜明分叉：持续给药组（Q2W）虽能把总 IgG 深度压低 -74%，但伴随血清白蛋白持续下降 -12% 与血浆 LDL-C 代偿性飙升 +18%（源于 FCR-902 全长 IgG 构象对 FcRn 白蛋白结合口袋产生空间位阻，且低白蛋白刺激肝脏代偿合成脂蛋白）；而周期性给药组（QW×4 周，按临床症状复发间歇重启）总 IgG 降幅达 -64% 且白蛋白 0% 下降、LDL 保持基线！",
+        "downstreamCascadeZh": "若盲目为多抢 10% 的 IgG 降幅而选择持续 Q2W 推进 Phase 3，长期低白蛋白血症、外周水肿与 +18% LDL 升高将在慢性需用药数十年的自免人群中引发 FDA 心血管安全质疑与重度感染风险，从而在商业竞争中完败于无白蛋白/血脂毒性的竞品。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用 IgG（周转 t1/2 ~21 天）与白蛋白（周转 t1/2 ~19 天，但空间位阻结合 IC50 更高）的清除动力学与恢复窗差异，周期性 QW×4（最小周期启动间隔 ≥50 天）能否既保住 MG-ADL 最大临床缓解又彻底阻断白蛋白/LDL 累积偏移？",
+          "clinicalBurdenSavedZh": "以 QSP 联合 CUI（临床效用指数）提前锁定周期性 QW×4 主方案，避免在大型 III 期多臂试验中浪费 150 例患者试错高毒性连续给药臂。",
+          "residualRiskZh": "部分极难治性 gMG 患者在周期性给药间歇第 6–8 周可能出现 IgG 回升伴轻微症状波动，需在 Phase 3 中建立基于 MG-ADL 客观阈值的个体化再治疗时机规则。"
+        },
+        "miniDecision": {
+          "promptZh": "面对持续 Q2W（IgG -74%，白蛋白 -12%，LDL +18%）与周期性 QW×4（IgG -64%，白蛋白 0%，LDL 0%）的 Phase 3 选型十字路口，应做出何种定量定夺？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "锁定周期性 QW×4 进 Phase 3 以保 MG-ADL 平台疗效并彻底规避白蛋白/LDL 毒性",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准捕捉到 FcRn 拮抗剂疗效-安全性的核心拐点：总 IgG 降低 60%–65% 已足够触发致病抗 AChR 抗体清除并进入临床缓解平台，而周期性给药提供的 4–8 周恢复窗既杜绝白蛋白与 LDL 持续恶化，又避免了长期深度低 IgG 引发的严重机会性感染，商业与监管获益-风险比全面占优。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为多抢 10% 总 IgG 降幅强推持续 Q2W 进 Phase 3 并靠常规联用他汀掩盖 LDL 升高",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "强行合用他汀不仅无法纠正根源性的低白蛋白血症（及由此引发的水肿与高蛋白结合合并用药游离浓度波动），更会在 FDA 审评中暴露显著劣于同类竞品的安全性短板，极易招致警示甚至心血管安全 PMR。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将持续 Q2W 剂量直接砍半至 IgG 降幅仅 -35% 以换取全程零白蛋白波动安全表现",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "IgG 降幅 <45%–50% 难以有效清除致病性自身抗体，极易导致 Phase 3 MG-ADL 较安慰剂达不到临床显著差异而全盘皆输。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立同步刻画 FcRn-IgG 结合（高亲和力）与 FcRn-白蛋白空间位阻干扰（较高阈值）及肝脏代偿性 LDL 升高的耦合 QSP 模型，叠加 Phase 2 IgG 降幅-MG-ADL Emax 响应曲线（EC50 ≈ -32% IgG，-62% 以上趋于平台）；计算综合临床效用指数（CUI），证实周期性 QW×4（最小再启动间隔 ≥50 天）综合净获益显著高于持续 Q2W，并确定个体化再启动 MG-ADL 触发标准。",
+        "crossFunctionalAlignmentZh": "向临床开发、药物警戒与商业部直观呈现“多降 10% IgG 仅换来 <0.4 分 MG-ADL 微幅增益，却付出白蛋白 -12% / LDL +18% 重大标签代价”的 CUI 敏感性曲面，一锤定音锁定周期性方案。",
+        "referenceAnchor": "Derived FcRn Albumin/LDL Steric-Interference Trade-Off Scenario Grounded in Full-Length Anti-FcRn mAb vs Cyclic Fc-Fragment Pharmacology"
+      },
+      {
+        "issueId": "C37-ISS-04",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于重度靶点介导清除（TMDD，由于 FcRn 遍布血管内皮细胞与单核巨噬细胞，抗 FcRn 单抗呈现剧烈非线性清除与极短低浓度半衰期）叠加固定剂量皮下给药在高体重患者中的高概率定量药理与生物分析衍生情景。",
+        "titleZh": "重度 FcRn TMDD 非线性清除与高体重（≥120 kg）患者固定皮下剂量覆盖防线",
+        "titleEn": "Heavy FcRn TMDD Nonlinearity & Fixed-Dose SC Coverage Defense in High-Weight (≥120 kg) Patients",
+        "triggerContextZh": "与常规 IgG1 单抗（t1/2 ~21 天）截然不同，FCR-902 因在 pH 6.0 与 pH 7.4 均高亲和力死锁血管内皮海量 FcRn 靶点，呈现剧烈的非线性靶点介导清除（TMDD），低浓度下表观半衰期骤缩至不足 2 天！在 ADAPT-SC 式固定剂量 1,000 mg SC 桥接中，审评官追问：对于体重 ≥120 kg 的肥胖 gMG 患者（血管内皮 FcRn 总量远超 70 kg 成人），固定 1,000 mg SC 会在给药后第 4 天就被 TMDD 吞噬殆尽导致 Day-29 IgG 降幅远逊于 IV 15 mg/kg 吗？同时生物分析报告样本在低浓度期大批落入 BLQ。",
+        "downstreamCascadeZh": "若未在 PopPK-TMDD 模型中采用 M3 似然法正确处理大量 BLQ 样本，并量化 ≥120 kg 高体重肥胖亚组的实际总 IgG 降幅，FDA 可能要求对 ≥120 kg 患者强设额外增补剂量或限制高体重人群使用固定 SC 剂型。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "采用 M3 似然法校正重度 TMDD 下大量 BLQ 消除尾段后，体重 110–140 kg 患者接受固定 1,000 mg SC QW×4 的 Day-29 总 IgG 降幅能否仍稳定落于 -55% 至 -62% 有效平台？",
+          "clinicalBurdenSavedZh": "避免为极高体重（≥120 kg）小众亚组另行开发 1,500 mg 大规格皮下剂型或单设高体重桥接临床试验。",
+          "residualRiskZh": "若忽视 BLQ 样本（直接剔除 M1 法），模型将系统性低估非线性 TMDD 清除率 Vmax，从而严重高估高体重患者在第 5–7 天的谷浓度与 IgG 持续抑制。"
+        },
+        "miniDecision": {
+          "promptZh": "面对重度 FcRn TMDD 导致大量稳态谷底 PK 落入 BLQ，且 FDA 质询 ≥120 kg 高体重患者接受固定 1,000 mg SC 是否会欠暴露的问题，最严谨的定量解法是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接剔除全部 BLQ 低谷浓记录以简化线性模型拟合并照搬 IV 封顶假设推演高体重",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "剔除重度 TMDD 下的 BLQ 数据（M1 偏倚）会严重扭曲非线性清除参数估计，直接导致 FDA 定量药理审评官退回模型并质疑全部分析的可信度。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 QSS-TMDD 联合 M3 似然法与超敏 LLOQ 建模并定向富集 ≥100 kg 校验 IgG 降幅",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "M3 删失似然法叠加高敏 LLOQ 可无偏还原重度 FcRn TMDD 非线性清除轨线，并把焦点从易受 BLQ 干扰的游离 PK 谷浓转向直接决定疗效的 Day-29 总 IgG 降幅 PD 指标，辅以高体重实测亚组校验，一举化解 FDA 对固定 SC 剂量高体重覆盖的全部疑虑。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "取消固定剂量预充皮下设计并改为全员按 14 mg/kg 现场抽吸多支注射器进行皮注",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "彻底摧毁了固定剂量预充皮下制剂（居家自我注射）的核心商业与患者便利优势，且大幅增加配液与大体积注射差错风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "将生物分析方法 LLOQ 由 0.5 µg/mL 压低至 0.05 µg/mL 以捕获 TMDD 拐点，并在 NONMEM 中以准稳态近似（QSS-TMDD）+ M3 似然法联立拟合 PK 与内源性总 IgG 数据（体重异速缩放作用于线性 CL、V1 及靶点总量 Rtot）；在 SC 桥接研究中确保 ≥100 kg 患者占比 ≥15%，输出 ≥100 kg 与 ≥120 kg 亚组 Day-29 IgG 降幅 VPC 验证图。",
+        "crossFunctionalAlignmentZh": "联合生物分析实验室与临床运营，确保首剂后 Day 1、2、4、7 精准捕捉 TMDD 骤降斜率，并与临床开发共同审视高体重亚组 MG-ADL 改善一致性以支撑全人群统一 1,000 mg 固定 SC 标签。",
+        "referenceAnchor": "Derived Heavy-TMDD M3-BLQ & High-Weight Fixed-SC Scenario Aligned with FDA PopPK Guidance (2022) & Anti-FcRn Pharmacology"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "在 SC Cmax 降低 45% 与重度 FcRn TMDD 下，1,000 mg SC QW×4 能否通过持续受体占位达成与 IV 15 mg/kg 非劣效的 Day-29 总 IgG 清除，且避免白蛋白/LDL 毒性？",
+        "clinicalBurdenReducedZh": "以 4 周短程 PD 非劣效研究（N≈110）替代耗时 2.5 年的大型临床终点 III 期试验，同时提前淘汰高毒性的持续 Q2W 臂。",
+        "dataInputsAndAssumptionsZh": "Phase 1/2 多剂量 PK、总 IgG、白蛋白、LDL 纵贯数据集 + pH 6.0/7.4 FcRn 亲和力体外常数；假设总 IgG 降幅与致病自身抗体清除及 MG-ADL 改善呈稳定因果链。",
+        "ichM15CredibilityRiskZh": "高影响力监管决策（决定 SC BLA 审批与剂量周期）：须重点验证高体重（≥100–120 kg）FcRn 靶点总量缩放及白蛋白空间位阻阈值的跨人群外推精度。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "FCR-902 与伴随含 Fc 段单抗（C5 单抗、利妥昔单抗）或 IVIG 同周期/序贯联用时的清除加速幅度及安全错峰间隔是多少？",
+        "clinicalBurdenReducedZh": "免除在重症肌无力或健康志愿者中开展高伦理风险的多组生物药-生物药临床 DDI 试验，直接支撑 USPI Section 7。",
+        "dataInputsAndAssumptionsZh": "FcRn 双向竞争结合方程 + 伴随单抗已发表人群 PK 与 FcRn 亲和力参数（含 YTE/Xtend 突变体）。",
+        "ichM15CredibilityRiskZh": "中等风险：不同伴随单抗在酸性内体中的解离动力学存在差异，须给出保守的 ≥2–4 周错峰安全边界。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何采用 QSS-TMDD + M3 似然法无偏处理重度非线性清除引发的大量 BLQ 样本，确保高体重患者暴露预测无偏倚？",
+        "clinicalBurdenReducedZh": "避免因错误剔除 BLQ 导致非线性参数失真及 FDA 退回模型返工。",
+        "dataInputsAndAssumptionsZh": "超敏 LLOQ（0.05 µg/mL）密集与稀疏 PK 数据库 + 体重/血清白蛋白/ADA 协变量。",
+        "ichM15CredibilityRiskZh": "中等风险：M3 似然估计计算耗时且易陷入局部极小值，须进行多初始值稳健性核查与 BLQ 比例 VPC 校验。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your proposed 1,000 mg SC + rHuPH20 regimen produces ~45% lower Cmax than IV 15 mg/kg. Justify using Day-29 percent reduction in total IgG as the sole primary bridging endpoint for BLA approval, and evaluate whether fixed 1,000 mg SC adequately suppresses IgG in patients weighing ≥120 kg.",
+        "reviewerConcernZh": "FDA 临床药理与神经部重点审核机制型 PD 终点（总 IgG 降幅）替代临床终点的充分性，以及固定 SC 剂量在极端高体重肥胖患者中的疗效兜底能力。",
+        "rebuttalStrategyZh": "首先呈现既往 IV Phase 3 完整 E-R 证据链，证明总 IgG 降幅与致病抗 AChR 抗体降幅及 MG-ADL 改善紧密同步且对标已获批 Vyvgart Hytrulo（ADAPT-SC）先例；其次提交 QSS-TMDD+M3 与 QSP 联立模型及 SC 桥接中 ≥100 kg 亚组实测数据，证实高体重患者 Day-29 总 IgG 降幅仍稳居 -58% 以上（平台有效区），且同步呈现 MG-ADL 临床响应一致性。",
+        "fallbackPlanZh": "若 ≥120 kg 实测样本量极少（<5 例），同意在 USPI Section 12.2/12.3 如实报告体重范围覆盖情况并承诺上市后收集高体重真实世界总 IgG 与临床响应数据。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given that ~20% of refractory gMG patients may transition to or from C5 inhibitors, rituximab, or rescue IVIG, provide quantitative SmPC Section 4.5 guidance on timing between FCR-902 and concomitant Fc-containing biologics.",
+        "reviewerConcernZh": "CHMP 审评官高度关注生物药-生物药 FcRn DDI 在欧洲真实世界难治性 gMG 序贯/抢救治疗中的可操作指引。",
+        "rebuttalStrategyZh": "递交双向 FcRn 竞争 QSP 模拟报告，清晰量化同周期联用可令伴随单抗 AUC 暴跌 45%–65%，而末次 FCR-902 给药后间隔 ≥2–4 周（待游离 FcRn 回收 >80%）再启动伴随单抗可将暴露损失压至 <15%，并将此定量结论转化为 SmPC 4.5 节清晰操作建议。",
+        "fallbackPlanZh": "在欧盟 RMP 医生教育材料中附带《FcRn 拮抗剂与常见神经免疫生物制剂序贯间隔速查表》。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Because Japanese gMG patients have lower median body weight (~56 kg), fixed 1,000 mg SC QW×4 yields higher per-kg exposure than in Western patients. Confirm whether higher exposure triggers albumin reduction, LDL elevation, or severe hypogammaglobulinemia infections in lightweight Japanese patients.",
+        "reviewerConcernZh": "PMDA 警惕固定 1,000 mg SC 在 45–55 kg 日本患者中单位体重剂量偏高，是否会重新触发持续给药组曾出现的白蛋白下降与 LDL 升高或感染风险。",
+        "rebuttalStrategyZh": "利用含白蛋白空间位阻项的 QSP 模型模拟 45–55 kg 日本患者接受周期性 1,000 mg SC QW×4 的暴露与白蛋白/LDL 曲线，证明即便单位体重剂量升至 ~20 mg/kg，因仅连续 4 周后即进入恢复间歇期，白蛋白降幅 <3%、总 IgG 谷底稳定在安全平台（~ -68% 且 8 周内可逆恢复），并结合桥接研究中日籍亚组实测安全/白蛋白数据佐证。",
+        "fallbackPlanZh": "同意在日本 PMS 上市后监测中重点追踪体重 <50 kg 患者的血清白蛋白、血脂与重度感染事件。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "FCR902-SC-PD-BRIDGE: Randomized, Open-Label, Active-Controlled Non-Inferiority Study Comparing Day-29 Total IgG Reduction of Fixed-Dose 1,000 mg SC + rHuPH20 vs IV 15 mg/kg in Adult gMG (ADAPT-SC Architecture)",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "前瞻性确证固定剂量 1,000 mg + rHuPH20 皮下制剂 QW×4 周期性给药在机制型 PD 终点（第 29 天总 IgG 较基线降幅）上非劣效于已验证 IV 15 mg/kg 方案，并验证高体重（≥100 kg）与低体重（<55 kg）亚组安全性与白蛋白/LDL 洁净度。",
+      "designSummaryZh": "多中心、1:1 随机、开放标签、平行组非劣效桥接研究（单周期 4 周给药 + 7 周无药随访，随后可转入长期 SC 开放扩展）；Arm A：FCR-902 1,000 mg + rHuPH20 SC QW×4（30–90 秒推注）；Arm B：FCR-902 15 mg/kg IV QW×4。",
+      "cohortsAndSampleSizeZh": "总样本量 N=110 例抗 AChR 抗体阳性 gMG 成人患者（每组 55 例，按基线体重 <60 / 60–99 / ≥100 kg 分层随机且定向保证 ≥100 kg 不少于 16 例、东亚/日本不少于 14 例）；针对 Day-29 总 IgG 降幅非劣效界值 Δ=-10%（SD≈12%，单侧 α=0.025）具备 >95% 把握度。",
+      "pkSamplingAndBioanalysisZh": "第 1 剂与第 4 剂密集/半密集 PK 采样（覆盖给药前、4 h、24 h、48 h、96 h、168 h，超敏 LLOQ 0.05 µg/mL 以刻画重度 TMDD 拐点）；每周同步测定血清总 IgG、抗 AChR 抗体、血清白蛋白、空腹血脂（LDL-C）及高耐受 ADA/抗 rHuPH20 抗体。",
+      "goNoGoCriteriaZh": "Go 标准：（1）SC vs IV 第 29 天总 IgG 百分比降幅组间差异 95% CI 下限 > -10%（达成 PD 非劣效）；（2）抗 AChR 抗体降幅与第 4 周 MG-ADL 应答率两组一致；（3）两组均无临床显著白蛋白下降（均值降幅 <5%）或 LDL 显著升高，SC 局部注射反应以 1–2 级为主。No-Go：PD 非劣效未达标或高体重组总 IgG 降幅均值 <50%。",
+      "timelineAndCostImpactZh": "仅需 9–11 个月即可读出主要 PD 非劣效核心结果，研发支出约 1,000–1,300 万美元；较重做 26 周双盲安慰剂 III 期节省 >20 个月与 >5,500 万美元，加速皮下自动注射商业化放量。"
+    }
+  }
 }

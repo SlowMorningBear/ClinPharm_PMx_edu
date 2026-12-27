@@ -255,5 +255,275 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C16-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定两大真实历史监管警示：2022 年 4 月 FDA PI3K 抑制剂类 ODAC 以 16–0（1 弃权）压倒性投票要求此后血液瘤 PI3K 药物必须基于随机数据与充分剂量优化（多个单臂高 ORR 药物在随机试验出现 OS 恶化，HR >1.0）；以及 Mobocertinib（Exkivity，NDA 215310，2021 年 9 月单臂加速批准 160 mg QD，因高 GI 毒性及 EXCLAIM-2 确证性 III 期 PFS 失败于 2023/2024 年撤市）。",
+        "titleZh": "阻击“单臂 MTD 抢跑”灾难：在 16–0 ODAC 与 Mobocertinib 撤市阴影下逆转 EOP2 危机",
+        "titleEn": "Halting the Single-Arm MTD Rush: Turning Around an EOP2 Crisis Post-PI3K ODAC (16–0) & Exkivity Withdrawal",
+        "triggerContextZh": "ONC-215（口服窄治疗窗靶向激酶抑制剂，MTD=160 mg QD）单臂 Phase 1b/2 拿到 36% ORR，董事会强压在 12 个月内借单臂加速批准抢跑竞品。然而 E-R 数据显示 120–160 mg 暴露范围内 ORR 完全平坦，160 mg 却伴随 42% 减量率、54% 中断率与 34% 晚发 Grade ≥3 感染/腹泻（高 AUC 四分位毒性 OR=2.9×）。FDA 在 EOP2 初步意见中直接点名 PI3K 16–0 ODAC 与 Mobocertinib 撤市先例，亮出红牌质疑单臂 MTD 策略。",
+        "downstreamCascadeZh": "若临床药理团队顺从商业压力硬闯单臂 160 mg 加速批准，极大概率重蹈 PI3K 抑制剂被 ODAC 封杀或 Mobocertinib 确证性 III 期因毒性致死/停药拖垮 PFS 与 OS 进而撤市的惨剧，令公司损失数亿美元研发投入与声誉。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "在剥离减量反向因果偏差后，120 mg QD（或间歇方案）能否保留 ≥95% 的 160 mg 抗肿瘤 ORR，同时将晚发 Grade ≥3 感染/腹泻及因 AE 停药率砍半，从而避免随机 III 期出现 OS 恶化风险？",
+          "clinicalBurdenSavedZh": "以 6–8 个月无缝随机双剂量/节拍优化替代盲目闯关单臂被拒后浪费 24 个月返工，并从根本上保护后续确证性 III 期 OS 终点不被毒性侵蚀。",
+          "residualRiskZh": "部分早期单臂 160 mg 患者在减量至 120 mg 后维持了缓解，但事后观察“减量后仍有效”存在不朽时间偏倚（immortal time bias），必须靠前瞻性随机分配 120 mg 起始剂量彻底验证。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 72 小时后的 FDA EOP2 正式会议以及董事会“死保 12 个月单臂抢跑”的指令，临床药理负责人应向决策层与 FDA 提交哪套突围方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持向 FDA 争取 160 mg QD 单臂加速批准，附带提交一份严格的感染预防抗生素指南与早停药监控 SOP 作为风险缓解承诺",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 2022 PI3K ODAC 与 Project Optimus 终稿明确表态“支持性对症止泻/抗菌药物不能替代源头减量优化”，强推 42% 减量率的 160 mg 单臂极可能在 EOP2 被直接否决或拖入致命 ODAC 听证会。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "彻底放弃加速批准路径，直接把 120 mg QD 推进耗时 4.5 年的传统 600 例 OS 终极 III 期随机试验，不再做任何前置剂量对比",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "虽然规避了 160 mg 高毒风险，但未经前瞻随机确认 120 mg 与 160 mg/间歇方案的疗效边界就贸然豪赌 4.5 年大 III 期，一旦 120 mg 对高负荷亚群欠暴露将血本无归，且错失合规的加速批准窗口。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "立即撤回 160 mg 单臂抢跑提案，在 EOP2 主动向 FDA 提出“随机剂量/节拍优化前端（120 mg QD vs 160 mg 间歇 vs 160 mg QD 精简评估）+ 同步启动确证性随机 III 期（含早期 OS 安全监测）”的无缝合规路径",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直面 PI3K ODAC 16–0 与 FDORA 2022 加速批准新法（递交时确证性试验须已启动），先通过短周期前瞻随机剔除高毒 MTD、锁定耐受且保效的 RP2D，并提前布局确证性随机试验中的 OS 安全边界（futility/detriment boundary），彻底化险为夷。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "前瞻性 1:1 随机剂量优化队列（N=80–90：120 mg QD 连续 vs 160 mg 间歇节拍，或与少量 160 mg QD 对照锚定），按基线感染风险与既往治疗线数分层；核心决策指标：确证 ORR、C3–C6 累计相对剂量强度（RDI）、晚发 Grade ≥3 腹泻/肺炎发生率、因 AE 永久停药率及模型校正 E-R 安全窗（AUCss vs Grade ≥3 毒性概率 <20%）。",
+        "crossFunctionalAlignmentZh": "临床药理联手注册与生物统计向董事会呈现 Mobocertinib 与 PI3K 撤市的真实财务清零账本，扭转高管短视抢跑冲动；与 FDA OCE 在 EOP2 达成无缝剂量优化 + 确证性随机 III 期并行时间表共识。",
+        "referenceAnchor": "FDA April 2022 PI3K Inhibitor ODAC (16–0 Vote); Mobocertinib (Exkivity, NDA 215310 — EXCLAIM-2 Failure & Withdrawal 2023/2024); FDA Project Optimus Final Guidance (Aug 2024)"
+      },
+      {
+        "issueId": "C16-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 Capivasertib（Truqap，400 mg BID 4 天给药 / 3 天停药间歇节拍，通过每周 3 天停药窗让外周 AKT2 胰岛素信号恢复以显著压低重度高血糖与腹泻，同时维持肿瘤内持续通路抑制）及间歇给药工程解决窄窗激酶抑制剂累积毒性的已核实监管实践。",
+        "titleZh": "间歇给药节拍工程（4d ON / 3d OFF）：解耦慢性免疫/肠道毒性与肿瘤持续杀伤",
+        "titleEn": "Intermittent Schedule Engineering (4d ON / 3d OFF): Decoupling Chronic GI/Infection Toxicity from Tumor Kill",
+        "triggerContextZh": "深度拆解 ONC-215 的 160 mg QD 毒理与时间-事件数据发现：前 2 周耐受性良好，但连续给药第 4–12 周肠道隐窝上皮再生受阻与调节性 T 细胞/中性粒细胞稳态失衡引发级联晚发 Grade ≥3 腹泻与机会性感染；而靶点通路下游蛋白（如 pS6/pAKT）在停药 48–72 小时内肿瘤凋亡级联依然延续。团队亟需验证：与其单纯一味降低每日剂量，引入类似 Capivasertib（Truqap）的“每周间歇给药节拍（如 160 mg 4 天服 / 3 天停或 5 天服 / 2 天停）”是否能给出更优的治疗指数？",
+        "downstreamCascadeZh": "若忽视给药节拍（Schedule）维度仅在连续每日给药框架内微调剂量，可能在 120 mg 仍无法彻底摆脱持续靶点抑制带来的肠上皮/免疫耗竭累积毒害，错失类似 Capivasertib 通过间歇节拍一举反转治疗窗的战略突破。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "半机理肠道上皮/免疫细胞周转模型耦合肿瘤凋亡动力学（TGI）能否定量预测 160 mg 4d ON / 3d OFF 对比 120 mg 连续 QD 在 12 周累计毒性、峰值通路抑制深度及净肿瘤缩瘤斜率（kg）上的优劣？",
+          "clinicalBurdenSavedZh": "以 QSP 节拍仿真在临床前与早期数据中直接筛选出最优单一间歇节拍（如 4/3 方案）与 120 mg 连续 QD 开展双臂随机对照，省去试错 5/2、14/7、21/7 等多个冗余探索队列。",
+          "residualRiskZh": "间歇停药 3 天对患者日常服药记忆提出更高要求（易错服/漏服），需配套星期日历泡罩包装并评估在快速增殖肿瘤亚型中 3 天窗口是否存在通路反弹。"
+        },
+        "miniDecision": {
+          "promptZh": "为验证 ONC-215 的间歇给药节拍是否比连续减量（120 mg QD）拥有更宽治疗窗，临床药理应如何推进节拍筛选？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "同时在临床开设 5/2、4/3、14/7、21/7 与 120 mg 连续共 5 个平行随机队列（每臂 n=30，总 N=150）以穷举全部节拍",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "五臂穷举式临床探索消耗 150 例患者与 18 个月入组时间，完全未发挥半机理 PK/PD 建模的筛选杠杆，在商业竞争与资源分配上严重失衡。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "整合临床前间歇给药动物模型、肠上皮/免疫修复周转 QSP 仿真与一期患者停药恢复实测动力学，锁定最优 4d ON / 3d OFF 间歇节拍，与 120 mg 连续 QD 进行 1:1 随机对比",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "复刻 Capivasertib（Truqap）以转化机理建模驱动间歇节拍设计的标杆路径：借模型把无限节拍空间收敛至最具生物合理性的单一优胜节拍，再通过双臂随机在人体中一锤定音。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接仅凭 QSP 数学仿真结论跳过临床节拍验证，把未经人体试用的 160 mg 4d ON / 3d OFF 方案直接写进关键 III 期方案",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "半机理 QSP 模型对人体肿瘤微环境通路反弹及免疫介导延迟结肠炎的预测存在显著不确定性（ICH M15 高风险情景），零人体数据直上 III 期既不科学也不会获 FDA 批准。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建双室组织修复-肿瘤杀伤耦合模型：依据一期患者因 AE 停药 3–7 天后的腹泻缓解与免疫指标回弹速率校准恢复半衰期（t1/2,rec ≈ 36–48 h），对比 160 mg 4d ON / 3d OFF（周总剂量 640 mg，保持高峰值肿瘤杀伤 + 72 h 黏膜修复窗）与 120 mg 连续 QD（周总剂量 840 mg，低峰持续暴露）；在随机双臂优化中嵌入第 4/8/12 周肠道炎症标志物（粪钙卫蛋白）与配对 p-target 抑制检测。",
+        "crossFunctionalAlignmentZh": "转化医学迅速补齐同源异种移植瘤 4/3 vs 连续给药的肿瘤再生与肠黏膜病理对比数据；CMC 提前设计防错漏的星期一至星期四色标泡罩包装（calendarized blister pack）；临床运营在电子日记（eDiary）嵌入给药日提醒提升真实依从性。",
+        "referenceAnchor": "Capivasertib (Truqap — 400 mg BID 4 days ON / 3 days OFF Intermittent Schedule); FDA Project Optimus Schedule Optimization Principles"
+      },
+      {
+        "issueId": "C16-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "结合窄治疗窗口服激酶抑制剂（如 Capivasertib 强/中效 CYP3A 抑制剂由 400 mg 减至 320 mg BID、Ibrutinib 强/中效 CYP3A 抑制剂经 Simcyp PBPK 分档减量）在真实世界因抗真菌预防药/合并用药引发暴露骤增而引爆致死感染或 QTc 风险的临床药理监管实践推演。",
+        "titleZh": "窄治疗窗 CYP3A4 受害者 DDI 与防感染抗真菌药冲突：PBPK 分档减量与 C-QTc 双重护栏",
+        "titleEn": "Narrow-TI CYP3A4 Victim DDI vs Antifungal Prophylaxis: PBPK Tiered Dose Reductions & C-QTc Guardrail",
+        "triggerContextZh": "ONC-215 存在一项极具讽刺意味的临床闭环危机：该药主要经 CYP3A4 清除（fm≈0.82），而为了预防其自身引发的机会性真菌感染（尤其类似 PI3K/激酶抑制剂高危人群），肿瘤医生常给患者预防性联用中效或强效 CYP3A4 抑制剂（氟康唑、泊沙康唑、伏立康唑）！若联用抗真菌药使 ONC-215 暴露翻升 2.5–4.5 倍，将直接把患者推入高 AUC 四分位致命毒性区与潜在 QTc 延长险境。",
+        "downstreamCascadeZh": "若说明书草率写成“绝对禁用所有强/中效 CYP3A4 抑制剂”，在发生肺部/真菌感染时医生将被迫长期停抗癌药导致肿瘤复发；而若缺乏经验证的精确分档减量表与 C-QTc 安全排除证据，盲目减量或不停药又会引爆致命药物过量毒性。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在强效（泊沙康唑/伊曲康唑）与中效（氟康唑/地尔硫䓬）CYP3A4 抑制剂及强/中效诱导剂联用下，精准下调至哪个市售片剂规格（如 160→80→40 mg）才能让稳态 AUC 与 Cmax 精准落回标准安全窗？",
+          "clinicalBurdenSavedZh": "以 1 项伊曲康唑与 1 项利福平/依法韦仑临床锚定试验校验 Simcyp PBPK，豁免泊沙康唑、氟康唑、红霉素、地尔硫䓬等 4 项额外临床 DDI 试验，并借助 Phase 1 密集时间匹配心电图 C-QTc 分析豁免独立健康人 TQT 试验（ICH E14 Q&A）。",
+          "residualRiskZh": "窄治疗窗药物对 PBPK 预测的 fm,CYP3A 轻微偏差（如 0.80 vs 0.90）高度敏感，联用强抑制剂时暴露增幅可在 4× 与 8× 间剧烈跳动，必须以实测人体伊曲康唑数据精确锁死 fm。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 ONC-215 窄治疗窗 CYP3A4 受害者 DDI 与真实世界抗真菌药联用刚需，应落地哪套临床药理与处方规格联动方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "开展伊曲康唑与强诱导剂锚定试验校验 Simcyp PBPK，同步联动 CMC 开发支持精确分档减量的低规格商业片剂（如 40 mg/80 mg），并用一期 2× 超治疗暴露配对 ECG 完成 C-QTc 建模豁免独立 TQT 试验",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "参照 Capivasertib 与 Ibrutinib 最佳实践：既借 PBPK 覆盖全部中效抑制剂（含氟康唑）精确减量计算，又提前让 CMC 备齐匹配减量阶梯的低剂量规格（避免医生只能掰片或强行停药），并借 ICH E14 C-QTc 同步排除高暴露心律失常风险。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅生产单一 120 mg 不可分割薄膜衣片并在说明书简单注明“禁止联用任何中效或强效 CYP3A4 抑制剂，使用抗真菌药期间须永久停药”",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单一高剂量规格导致临床医生既无法在出现普通 AE 时灵活微调减量，又无法在联用常见中效抑制剂（如氟康唑、维拉帕米）时按比例减量续治，严重削弱真实世界治疗持续时间。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "鉴于肿瘤患者不能停抗癌药，在尚无人体 DDI 锚定数据的情况下仅靠体外肝微粒体 fm 估算值向 FDA 提报联用泊沙康唑自动减半量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "窄治疗窗高 fm,CYP3A 药物联用强抑制剂往往增幅达 4–6 倍，未锚定即盲目减半（仍净增 2–3 倍暴露）将直接触发致命感染与心电图 QTc >500 ms 严重安全事故。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "健康受试者固定序贯伊曲康唑 200 mg QD 联用单剂低剂量 ONC-215（确保安全窗内精准标定 fm,CYP3A）与利福平/卡马西平诱导研究，校验 Simcyp 模型（预测/实测比值 0.8–1.25）后模拟氟康唑/泊沙康唑下的最优减量阶梯（如中效抑制剂减至 80 mg，强效抑制剂减至 40 mg 或避免）；一期/二期在 ≥2× 最高临床暴露水平采集三联中心阅片 Holter ECG 配对 PK 血样，按 Garnett 线性混合效应 C-QTc 模型证明 ΔΔQTcF 上限 <10 ms。",
+        "crossFunctionalAlignmentZh": "CMC 团队提前在 Phase 2 冻结 40 mg、80 mg、120 mg 剂量成比例商业片剂规格以支撑精确减量矩阵；临床药理通过 FDA MIDD 会议预先对齐 PBPK 豁免中效抑制剂清单与 ICH E14 C-QTc 替代 TQT 的充分性；医学团队在感染管理指南中明确列出安全可替换的非 CYP3A4 抑制类预防药物。",
+        "referenceAnchor": "Capivasertib (Truqap) & Ibrutinib (Imbruvica) PBPK CYP3A4 Dose-Adjustment Labeling; ICH E14/S7B Q&As (2022) C-QTc Waiver"
+      },
+      {
+        "issueId": "C16-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "结合美国 2022 年底 FDORA（Food and Drug Omnibus Reform Act）关于加速批准申报时确证性随机试验必须已启动（underway）的法定新规、FDA OCE 针对窄窗激酶抑制剂要求在确证性试验前瞻监测 OS 恶化风险（detriment boundary）以及患者报告结局（PRO-CTCAE）纳入审评总证据链的监管实践推演。",
+        "titleZh": "确证性 III 期防 OS 倒挂盾牌：FDORA 同步启动、OS 安全边界与 PRO-CTCAE 审评叙事",
+        "titleEn": "Confirming Survival Without OS Detriment: FDORA Underway Mandate, OS Safety Boundaries, and PRO-CTCAE",
+        "triggerContextZh": "完成剂量/节拍优化并锁定更优耐受的 RP2D 后，ONC-215 迈向 NDA 加速批准申报与全球确证性 III 期。受 2022 年 PI3K 类药物“PFS 延长但 OS 风险比 HR = 1.15–1.30 恶化”的惨痛教训影响，FDA OCE 与 EMA 审评员在预申报沟通中明确提出两点严苛要求：（1）递交加速批准时确证性随机 III 期必须已在北美/全球实质入组（FDORA 要求）；（2）必须用定量证据证明优化后的新方案不仅改善 PFS，且不会因延迟致死性感染或治疗耗竭造成早期 OS 恶化，并同步呈报纵向 PRO-CTCAE 患者耐受性证据。",
+        "downstreamCascadeZh": "若在确证性 III 期仍缺乏中期 OS 安全监测阈值（detriment futility rule）和 PRO 证据链，哪怕 PFS 统计显著，只要中期 OS HR 点估计 >1.05 且伴随治疗相关死亡失衡，FDA 与 EMA 仍会直接驳回常规批准甚至启动快速撤市程序。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在优化后的新剂量/节拍下（减量率由 42% 降至 <15%、因 AE 停药率 <8%），通过 TGI-PFS-OS 联合与竞争风险（肿瘤进展 vs 毒性相关死亡）仿真，确证性 III 期在不同样本量与中期分析切点下避免虚假 OS 恶化噪声的把握度有多高？",
+          "clinicalBurdenSavedZh": "以竞争风险仿真精准定标 III 期样本量与中期 OS 安全性信息分数（≥40% OS 事件），避免过早以极少 OS 事件（15% 成熟度）触发无谓的假阳性 OS 恶化警报或因样本不足在 OS 终点翻车。",
+          "residualRiskZh": "若对照组交叉换药（crossover）比例过高或后线挽救治疗在欧美与新兴市场极不均衡，仍可能稀释 OS 真实获益，需要在全球 MRCT 分层与地区分配中预先严控。"
+        },
+        "miniDecision": {
+          "promptZh": "面向 NDA 加速批准递交与确证性 III 期防 OS 翻车设计，临床药理与生物统计应共同敲定哪套监管防线？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "先单独递交单臂优化剂量数据冲刺加速批准，等获批拿到现金流后再慢节奏筹备确证性 III 期，且仅以 PFS 为终点不追踪 OS 中期安全",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "直接违反美国 FDORA 2022 加速批准法规（递交时确证性试验须已启动入组）与 FDA PI3K ODAC 后对 OS 安全性监控的底线，将遭遇 Refuse-to-File 或审评直接否决。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "把确证性 III 期样本量扩大至 1,200 例以追求 OS p<0.001 压倒性显著，同时取消加速批准递交计划",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过度膨胀的 1,200 例规模导致成本暴增数亿美元且在窄众靶点人群中极难完成入组，白白放弃了合规剂量优化后本可享有的加速批准早期患者可及性与商业收益。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在加速批准 NDA 递交前确保全球确证性随机 III 期（以 PFS 主终点 + 充分效能的关键次要终点 OS）已达 ≥30% 入组，内置基于竞争风险建模的中期 OS 恶化护栏、感染/停药归因监控及纵向 PRO-CTCAE 与 E-R 耐受性整合包",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "从法律合规（FDORA）、生存安全护栏（防 PI3K 式 OS 倒挂）、患者体验（PRO-CTCAE，FDA Project Patient Voice 高度赞赏）与定量药理 E-R 闭环四维度构建无可挑剔的注册防线。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "全球随机 III 期（1:1 对照标准疗法，N≈380–420）在 NDA 递交时已入组 ≥30%；设立 α 分配层级检验（BICR PFS 主终点 → OS 关键次要终点，针对 OS 具备 ≥80% 把握度检测 HR=0.73）；在 40% OS 事件时实施独立 DMC 安全性核查（若 OS HR >1.08 且伴随治疗相关死亡失衡即触发深入 E-R 毒性核查）；每周期采集核心 PRO-CTCAE（腹泻、乏力、感染症状）并与稳态暴露关联建模展示相对原 160 mg MTD 的耐受性跃升。",
+        "crossFunctionalAlignmentZh": "监管事务牵头与 FDA OCE 及 EMA Scientific Advice 同步对齐确证性 III 期方案与 FDORA 启动节点；生物统计与定量药理共同撰写面向 ODAC 风险预案的“剂量优化改善相对剂量强度与 OS 保护”专题白皮书；医学事务提前把 PRO-CTCAE 改善亮点转化为指南共识与支付方价值主张。",
+        "referenceAnchor": "FDORA (2022) Accelerated Approval Confirmatory Trial Mandate; FDA Project Patient Voice (PRO-CTCAE) & FDA April 2022 PI3K ODAC OS Assessment Standards"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "如何定量证明 120 mg 连续或 160 mg 间歇方案位于 ORR 饱和平台而显著远离 160 mg 连续方案高暴露四分位（OR=2.9×）的晚发感染/腹泻毒性悬崖？",
+        "clinicalBurdenReducedZh": "以短周期随机双臂优化直接化解 EOP2 红牌危机，规避单臂闯关被拒或上市后撤市灾难。",
+        "dataInputsAndAssumptionsZh": "采用预测基线无减量稳态 AUCss/Cmax（彻底消除减量引起的反向因果偏差）拟合 ORR 逻辑回归与晚发 Grade ≥3 腹泻/感染时间-事件（TTE）模型。",
+        "ichM15CredibilityRiskZh": "极高监管影响力；FDA OCE 审评员必然复核是否存在不朽时间偏倚与基线疾病负荷混杂。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "间歇给药（如 4d ON / 3d OFF）如何让肠道隐窝上皮与免疫细胞在 72 小时停药期内完成修复，同时保持肿瘤内促凋亡通路持续压制？",
+        "clinicalBurdenReducedZh": "将多达 4–5 种备选间歇节拍收敛为单一最优方案与 120 mg 连续 QD 做双臂随机对比，节省 ≥100 例探索受试者。",
+        "dataInputsAndAssumptionsZh": "输入临床前异种移植瘤间歇/连续 TGI、一期患者因 AE 停药期间腹泻缓解速率、靶点下游磷酸化生物标志物恢复半衰期及粪钙卫蛋白。",
+        "ichM15CredibilityRiskZh": "中-高风险；用于缩小临床试错范围而非完全替代人体临床验证，需在随机双臂中实测配对 PD 与耐受指标验证模型预测。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "在强/中效 CYP3A4 抑制剂（尤其是肿瘤科高频联用的泊沙康唑、氟康唑抗真菌药）与诱导剂存在下，如何精确换算至匹配市售低规格片剂以守住窄治疗窗？",
+        "clinicalBurdenReducedZh": "以 2 项锚定临床 DDI 研究（伊曲康唑 + 利福平）豁免 4 项以上中效抑制剂/诱导剂独立临床试验，并支撑安全联用抗真菌药的说明书减量表。",
+        "dataInputsAndAssumptionsZh": "输入体外 CYP3A4 fm（经人体伊曲康唑实测精确锁定）、P-gp 外排参数及患者稳态稀疏 PK。",
+        "ichM15CredibilityRiskZh": "高风险（窄治疗窗药物 DDI 误算直接危及生命）；须按 ICH M15 提交完整灵敏度边界（如 fm ±10%）并由 FDA MIDD 会议预先认可。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在竞争风险框架下（肿瘤死亡 vs 药物毒性诱发感染死亡），确证性 III 期需配置何种样本量与中期 OS 安全边界，才能既及时拦截真实 OS 恶化又避免小事件噪声误杀有效新药？",
+        "clinicalBurdenReducedZh": "科学锁定 III 期样本量与中期分析切点，防止因设计失当在确证性阶段重演 EXCLAIM-2 失败或 PI3K OS 倒挂。",
+        "dataInputsAndAssumptionsZh": "耦合 TGI-PFS-OS 预测轨迹、不同方案下的长期 RDI 与毒性停药率以及后线交叉换药假设进行 10,000 次蒙特卡洛模拟。",
+        "ichM15CredibilityRiskZh": "中风险；需向 FDA 生物统计审评员完整披露竞争风险死亡率假设与中期恶化截断线的 I/II 类错误权衡。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the 42% dose-reduction rate and 34% late Grade ≥3 GI/infection rate at 160 mg QD alongside a flat ORR curve across 120–160 mg, explain why your original single-arm MTD strategy would not repeat the OS detriment seen in the April 2022 PI3K ODAC and Exkivity withdrawal.",
+        "reviewerConcernZh": "FDA OCE 对高减量率单臂 MTD 肿瘤药已实行零容忍政策，核心关切是隐性慢性毒性在无对照单臂中看似“可控”，一旦进入随机 III 期就会以感染死亡和早期停药形式摧毁 OS。",
+        "rebuttalStrategyZh": "完全认同审评担忧并彻底放弃 160 mg 单臂抢跑：立即呈交前瞻性 1:1 随机剂量/节拍优化方案（120 mg 连续 QD vs 160 mg 4d ON / 3d OFF，N=80–90），展示基于无减量预测 AUC 的 E-R 毒性悬崖、QSP 间歇修复机理、PRO-CTCAE 收集计划，并承诺在 NDA 递交时同步启动含 OS 安全监测边界的全球确证性随机 III 期。",
+        "fallbackPlanZh": "若 FDA 要求在随机优化中保留一个精简的 160 mg 连续锚定臂以直接量化毒效对比，或进一步考察 80 mg QD 下限，可在无缝优化前端快速嵌入 15–20 例 80 mg 回填 PD 队列排除欠暴露后收敛至最优双臂。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "If you advance an intermittent 4-days-ON / 3-days-OFF schedule based on improved tolerability, provide assurance that the 3-day washout will not trigger rapid target rebound or clonal resistance in fast-proliferating tumors, and justify patient adherence in real-world practice.",
+        "reviewerConcernZh": "EMA CHMP 关注间歇停药期是否削弱持续无进展生存（DoR/PFS）以及复杂服药周期在老年肿瘤人群中引发误服过量的用药安全风险。",
+        "rebuttalStrategyZh": "呈报随机双臂中 160 mg 4/3 间歇方案对比 120 mg 连续 QD 的纵向肿瘤缩瘤动力学（TGI）、6 个月 DoR 与第 7 天停药末期配对生物标志物/ctDNA 未见反弹的实测证据；同步展示星期标色防错泡罩包装（calendarized blister pack）的人因工程（Human Factors）可用性验证数据，证明用药差错率 <1%。",
+        "fallbackPlanZh": "若随机双臂中 120 mg 连续 QD 的长期耐受性已达标（减量率 <15%、晚发 G≥3 毒性 <15%）且与 4/3 方案疗效持平，则优先选择服药最简单的 120 mg 连续 QD 进入 III 期。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "ONC-215 is a narrow-therapeutic-index CYP3A4 substrate with steep exposure-infection risk. Demonstrate that lower body weight in Japanese patients will not shift steady-state exposure into the upper toxic quartile, and justify your antifungal DDI dose-reduction table.",
+        "reviewerConcernZh": "PMDA 对窄治疗窗口服激酶抑制剂在低体重日本人群中的暴露左移（过暴露）及与常见抗真菌药/大环内酯类药物的 CYP3A4 DDI 安全极为敏感。",
+        "rebuttalStrategyZh": "用 PopPK 模拟展示 50 kg 日本患者在优化后 120 mg QD（或 4/3 节拍）下的中位稳态 AUC 远低于原 160 mg MTD 毒性阈值，并通过临床伊曲康唑锚定验证的 Simcyp PBPK 交付完整 40/80/120 mg 精确分档减量表，确保联用氟康唑等中效抑制剂时暴露严格维持在安全窗内。",
+        "fallbackPlanZh": "在随机剂量优化与确证性 III 期早期阶段纳入日本患者并实施密集 PK 核查，若日本亚组暴露高出欧美 >25% 且伴随毒性升高，则在说明书中纳入体重分层或针对性起始安全监测。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ONC-215-202: EOP2-Aligned Randomized Dose & Schedule Optimization (120 mg Continuous QD vs 160 mg 4d ON / 3d OFF) Linked to Confirmatory Phase 3 with OS Safety Guardrails",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "前瞻性随机确证比 160 mg 连续 MTD 更安全且保效的最优剂量/节拍，补齐 PRO-CTCAE 与 C-QTc/PBPK 安全护栏，为合规加速批准及全球确证性 III 期奠定无懈可击的临床药理基石。",
+      "designSummaryZh": "开放标签多中心 1:1 随机剂量/节拍优化研究（120 mg 连续 QD vs 160 mg 4 天服/3 天停，采用星期色标商业片剂包装），按基线感染风险与既往治疗线数分层；完成 6 个月中期整合评估锁定 RP2D 后，中选臂无缝推进注册扩展并同步启动全球确证性随机 III 期（1:1 对照标准疗法）。",
+      "cohortsAndSampleSizeZh": "优化阶段 N=90（每臂 n=45），同步附带健康受试者 DDI 锚定子研究（伊曲康唑 n=16 + 强诱导剂 n=16）；确证性全球 III 期 N=400（1:1 随机，在加速批准 NDA 递交时完成 ≥30% 入组以严格满足 FDORA 要求）。",
+      "pkSamplingAndBioanalysisZh": "优化阶段采集 C1D1、C1D15（4/3 臂增采 D4 末峰与 D7 谷前）与 C3D1 血浆 PK（LC-MS/MS LLOQ 0.5 ng/mL），于 C1D15 同步采集三联中心阅片 ECG 完善 Garnett C-QTc 模型，并追踪粪钙卫蛋白、免疫亚群、ctDNA 与每周期 PRO-CTCAE 评分。",
+      "goNoGoCriteriaZh": "RP2D 锁定判据：中选方案确证 ORR ≥34%、第 1–6 周期累计减量率 ≤15%、晚发 Grade ≥3 腹泻/感染 ≤15%、因 AE 永久停药率 ≤8% 且 PRO-CTCAE 胃肠负担显著优于历史 160 mg MTD；确证性 III 期中期 OS 安全性边界设定为 HR <1.08 且无治疗相关死亡失衡。",
+      "timelineAndCostImpactZh": "前置 7–8 个月优化阶段（约 $13M）虽略缓初始递交日期，但成功化解 EOP2 红牌与 ODAC 否决风险，且将确证性 III 期 OS 胜率由 ~45% 提升至 >75%，避免重演数亿美元撤市灾难。"
+    }
+  }
 }

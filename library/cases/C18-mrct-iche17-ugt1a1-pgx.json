@@ -255,5 +255,275 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C18-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Trodelvy（sacituzumab govitecan-hziy，BLA 761115，2020 年获批）在 FDA USPI Section 5/12.5 中披露 UGT1A1*28 纯合子重度中性粒细胞减少与发热性中性粒细胞减少显著升高；EMA SmPC 及亚洲区域标签进一步纳入东亚高发的 UGT1A1*6 等位基因风险警示。",
+        "titleZh": "东亚 UGT1A1*6 盲区引爆区域毒性失衡：MRCT 锁定前的全球基因型面板纠偏",
+        "titleEn": "Closing the East Asian UGT1A1*6 Genotyping Blind Spot Before Global Phase 3 MRCT Lock",
+        "triggerContextZh": "ADC-380 在欧美主导的 Phase 1/2 仅检测了高加索人常见的 UGT1A1*28 等位基因，却遗漏了东亚人群等位基因频率高达 15%–23% 的功能缺失变异 UGT1A1*6（Gly71Arg）。当中国与日本扩展队列入组 40 例后，东亚组 3–4 级中性粒细胞减少飙至 68%（欧美 48%）、发热性中性粒细胞减少达 14%（欧美 6%）。亚太医学负责人强烈要求“把东亚起始剂量永久下调至 7.5 mg/kg”，遭到全球统计团队与商业团队的坚决反对。",
+        "downstreamCascadeZh": "若在未测 *6 基因型前就仓促把东亚剂量降至 7.5 mg/kg，不仅会让占东亚大多数的 UGT1A1 野生型（*1/*1）患者暴露不足、拉低亚太区 PFS/OS 疗效，还会彻底破坏 ICH E17 全球 MRCT 同一剂量池化分析的统计学根基。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用 ADC 完整体 + 游离 SN-38 类载荷双分析物 PopPK 模型，将区域差异完全拆解为 UGT1A1 代谢表型（*1/*1 vs 杂合 vs 双等位弱代谢 *28/*28、*6/*6、*28/*6），检验校正基因型后东西方种族效应是否归零。",
+          "clinicalBurdenSavedZh": "避免在亚洲单独开展 80–120 例独立剂量探索桥接试验，保住全球统一 10 mg/kg D1/D8 Q21D MRCT 池化效力。",
+          "residualRiskZh": "东亚极少数双等位弱代谢（*6/*6 或 *28/*6，合计约 4%–6%）在 10 mg/kg 下仍面临更高 3–4 级骨髓抑制风险，需通过预防性 G-CSF 与早期减量规则闭环。"
+        },
+        "miniDecision": {
+          "promptZh": "在锁定全球 III 期 MRCT 方案前，面对东亚中性粒细胞减少明显高于欧美的失衡信号，临药团队应推进哪项方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "补测历史留样并前瞻性全球检测 UGT1A1*28/*6，维持 10 mg/kg 统一剂量并配标准化 G-CSF 支持",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用机理 PGx 替代粗放的“按大洲降剂量”：既保住全球野生型患者同等抗肿瘤暴露与 ICH E17 池化一致性，又精准识别欧美 *28/*28 与东亚 *6/*6、*28/*6 高危人群实施预防性保护。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 3 实行东西方双轨起始剂量（欧美 10 mg/kg vs 东亚 7.5 mg/kg）并分区域独立计算把握度",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "东亚约 65%–70% 患者为 UGT1A1 正常代谢型，一刀切降量会导致大量东亚患者疗效受损并令全球样本量膨胀 40% 以上，违背 ICH E17 核心原则。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在全局 Phase 3 入排标准中前瞻性排除全部 UGT1A1*28 和 *6 基因携带者，确保东西方安全性完全一致",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "杂合子加纯合子在欧美和东亚均占总人群 30%–50%，大面积排除不仅拖垮入组，更会导致上市说明书被迫附带强制伴随诊断（CDx）并丧失近半商业市场。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在双分析物 PopPK 模型中对游离载荷清除率 CL_payload 引入 UGT1A1 活性评分（Normal=1.0、Intermediate=0.78、Poor=0.58，合并 *28/*28、*6/*6、*28/*6）；联动半机理 Friberg 骨髓抑制模型，量化第 1 周期 ANC 谷值及初级预防 G-CSF（聚乙二醇化非格司亭）的 FN 降幅。",
+        "crossFunctionalAlignmentZh": "临药与生物统计、全球临床运营联合制定全区域一致的 G-CSF 预防触发标准与 D8 延迟给药规则，消除欧美与东亚研究中心支持治疗习惯差异（外在种族因素）。",
+        "referenceAnchor": "ICH E17 MRCT (2018) & Trodelvy (BLA 761115) USPI Sec 12.5 / EMA SmPC UGT1A1*6/*28"
+      },
+      {
+        "issueId": "C18-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 SN-38 类 Topo-I 载荷 ADC 的肝脏葡萄糖醛酸化代谢途径及 FDA 2024 ADC 临床药理指南推导：游离载荷依赖 UGT1A1 清除且伴随高比例胆道排泄，在肝功能不全与 UGT1A1 强效抑制剂（如阿扎那韦）合用场景下面临暴露与基因型双重叠加风险。",
+        "titleZh": "肝损伤与 UGT1A1 抑制剂双重叠加：多分析物 PBPK 界定安全红线",
+        "titleEn": "Hepatic Impairment & UGT1A1 Perpetrator DDI: Multi-Analyte PBPK Risk Stratification",
+        "triggerContextZh": "Phase 3 入组中期，FDA 在 IND 安全更新中询问：ADC-380 释放的游离 SN-38 类载荷既经 UGT1A1 代谢又经胆汁排泄，若一名肝转移致轻/中度肝损（总胆红素 1.5–3×ULN）患者同时合并 UGT1A1*28/*6 弱代谢基因型或强效 UGT1A1 抑制剂，其游离载荷暴露是否会出现 3–4 倍非线性暴涨并诱发致死性腹泻与败血症？",
+        "downstreamCascadeZh": "若未在 Phase 3 期间完成肝功能不全子队列的游离载荷密集 PK 采集及 PBPK 交互模拟，BLA 审评时极易被 FDA 强行在 USPI 加入“中度肝损禁用”或背负上市后专门肝损 PMR。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经临床基因型数据校验的游离载荷 UGT1A1 PBPK 模型，模拟强效 UGT1A1 抑制剂/诱导剂 DDI 以及 Child-Pugh A/B 肝损叠加 *28/*6 基因型后的游离载荷 AUC 增幅。",
+          "clinicalBurdenSavedZh": "以 Phase 3 嵌入式轻/中度肝损稀疏+半密集 PK 与机制 PBPK 豁免专门的健康人 UGT1A1 抑制剂/诱导剂临床 DDI 试验（ADC 细胞毒载荷伦理上不可给健康人使用）。",
+          "residualRiskZh": "ADC 在循环与肿瘤微环境中的连接子水解速率（deconjugation rate）对肝损时血浆游离载荷生成率的贡献仍需实测完整 ADC 与游离载荷双浓度锚定。"
+        },
+        "miniDecision": {
+          "promptZh": "如何科学评估细胞毒载荷 ADC-380 的 UGT1A1 DDI 与肝功能不全叠加风险？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "招募健康成年志愿者开展单次 ADC-380 联合强效 UGT1A1 抑制剂阿扎那韦的经典双周期交叉 DDI 研究",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "含 Topo-I 细胞毒载荷的 ADC 具有显著骨髓抑制与遗传毒性，禁止在健康志愿者中开展传统 DDI 试验，伦理审查无法通过。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在肿瘤 Phase 3 中仅依靠常规合并用药列表开展回顾性描述安全汇总，不做专门肝损队列或机理建模",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "常规肿瘤试验中同时服用强效 UGT1A1 抑制剂/诱导剂的患者极少，回顾性列表缺乏统计学与定量说服力，极易触发 FDA PMR 或过严的禁忌标签。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以 PGx 队列实测游离载荷 PK 校验 UGT1A1 PBPK 模拟 DDI，并在 Phase 3 嵌入轻/中度肝损双分析物 PK",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完全契合 FDA 2024 ADC 指南与 ICH M12：用 UGT1A1 基因型“天然实验”反推 fm,UGT1A1 校准 PBPK 替代不切实际的临床 DDI，同时用实测患者肝损双分析物数据精准锁定肝损标签。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采集完整 ADC（LBA 杂交法）与游离载荷（高敏 LC-MS/MS，LLOQ ≤0.1 ng/mL，采血管预加酯酶抑制剂防离体水解）双分析物浓度；用 *28/*28 与 *6/*6 实测 AUC 比值（1.6–1.8×）反演游离载荷 fm,UGT1A1，再通过 Simcyp PBPK 预测与强效 UGT1A1 抑制剂/诱导剂合用后的暴露倍数。",
+        "crossFunctionalAlignmentZh": "生物分析、DMPK 与临床开发提前在 Phase 3 采血 SOP 中强制加入冰浴防离体连接子断裂步骤，防止游离载荷假性偏高扭曲肝损与 DDI 结论。",
+        "referenceAnchor": "FDA Clinical Pharmacology Considerations for Antibody-Drug Conjugates Guidance (2024) & ICH M12 (2024)"
+      },
+      {
+        "issueId": "C18-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高 DAR（~7.5–8.0）可裂解连接子 ADC 从临床批向商业生产工艺放大时，DAR 分布微移与游离载荷残留控制对临床 PK/安全窗影响的典型 CMC–临药联动场景推导。",
+        "titleZh": "商业工艺放大期 DAR 均值偏移（7.6 → 8.1）与可裂解连接子稳定性的暴露桥接",
+        "titleEn": "Commercial Scale-Up DAR Drift (7.6 to 8.1) & Cleavable Linker Stability PK Bridging",
+        "triggerContextZh": "ADC-380 在 Phase 3 中期完成商业化偶联车间技术转移，CMC 释放检测发现商业 PPQ 批次的平均药物抗体比（DAR）由临床批的 7.6 漂移至 8.1（高 DAR8 组分占比增加 9%），且体外人血浆 72 小时游离载荷释放率上升 6%。临床药理团队立刻拉响警报：DAR 上浮 6.5% 叠加释放微增，可能使 UGT1A1 弱代谢患者的游离载荷峰值上冲约 12%–15%，触碰 3–4 级中性粒细胞减少与重度腹泻的陡峭 E-R 拐点。",
+        "downstreamCascadeZh": "若未在 Phase 3 结束前界定具有临床安全边界支撑的 DAR 放行规范区间（Specification），CMC 将被迫报废价值数千万美元的商业 PPQ 批次或面临 BLA CMC 可比性问询（CR 风险）。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "构建按 DAR 组分与去偶联速率参数化的多分析物 PopPK–Friberg 骨髓抑制模型，定量划定不引起 Grade 3–4 中性粒细胞减少增幅 >3% 的 DAR 安全放行窗。",
+          "clinicalBurdenSavedZh": "以基于临床多批次 DAR 实测数据的暴露-安全敏感性模拟支撑放行标准拓宽，免除耗资千万美元的商业批临床 PK 桥接试验。",
+          "residualRiskZh": "若商业批的高 DAR 组分伴随非特异性疏水清除加速（缩短完整 ADC 半衰期），仍需在 Phase 3 后期开放队列中抽样验证 15–20 例患者的实测双分析物 PK。"
+        },
+        "miniDecision": {
+          "promptZh": "面对商业 PPQ 批 DAR 由 7.6 漂移至 8.1 及体外释放微增，如何联手 CMC 科学界定临床可接受边界？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "鉴于 DAR 7.6 至 8.1 偏移仍在传统化学分析 ±10% 容差内，直接放行 PPQ 商业批且不做额外临床评估",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "对于高 DAR 可裂解连接子 ADC，游离载荷治疗窗极窄，忽略 DAR 上移对弱代谢亚组游离载荷 AUC 的放大效应极易在上市后爆发毒性聚集。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "用多分析物 PopPK–骨髓抑制模型划定安全 DAR 放行窗，并在延展队列用商业批做小样本实测 PK 确认",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "将 CMC 关键质量属性（CQA）与临床暴露-安全窗定量挂钩，既科学支撑合理的商业放行规范，又用低成本嵌入式患者实测 PK 彻底打消 FDA 对高 DAR 清除与游离载荷漂移的顾虑。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "立即报废全部已完成生产的商业 PPQ 批次并暂停 Phase 3，耗时 12 个月重新研发低 DAR 偶联新工艺",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在未量化 7.6 vs 8.1 的真实临床暴露偏移前仓促推倒重来，将造成巨大沉没成本和上市延误。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "整理 Phase 1–3 已使用各临床批次的实测 DAR（范围 7.3–7.9）与对应受试者完整 ADC/游离载荷 PK，将批次 DAR 与去偶联率作为协变量纳入 PopPK–ANC 模型；在 Phase 3 后期开放入组 20 例患者使用商业 PPQ 批，验证完整 ADC 与游离载荷 Cmax/AUC 落在历史模型 90% 预测区间内。",
+        "crossFunctionalAlignmentZh": "CMC、临药与质量保证（QA）共同签署“基于临床暴露窗的 DAR CQA 设定技术报告”（纳入 CTD Module 3.2.S.4.5 与 2.7.2），把工艺控制标准建立在严谨的临床药理量化边界之上。",
+        "referenceAnchor": "FDA Clinical Pharmacology Considerations for ADCs (2024) & ICH Q6B/Q8 CQA-Clinical Linkage"
+      },
+      {
+        "issueId": "C18-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 ICH E17（2018 年 FDA 终稿）多区域一致性原则与 Trodelvy 在美（FDA USPI 重点提示 *28/*28 但不强制给药前检测）与欧/亚（EMA SmPC 同步列明 *28 与 *6 风险警示）真实区域监管实践的综合提炼。",
+        "titleZh": "FDA vs PMDA/NMPA 同步申报：是否将 UGT1A1 基因检测写入强制伴随诊断（CDx）？",
+        "titleEn": "Global Filing Alignment: Mandatory Pre-Treatment UGT1A1 CDx vs Close Monitoring Label",
+        "triggerContextZh": "ADC-380 全球 Phase 3 MRCT 达到主要 OS 终点且东西方疗效 HR 高度一致（西方 0.71 vs 东亚 0.69）。然而在美/欧/日/中四局 Pre-BLA 沟通中，日本 PMDA 与中国 NMPA CDE 敏锐注意到东亚双等位弱代谢（*6/*6、*28/*6、*28/*28）患者 3–4 级 FN 高达 26%，提出探讨“是否在亚洲标签强制要求给药前检测 UGT1A1 并对弱代谢型起始减量至 7.5 mg/kg”；而 FDA 担忧起始减量缺乏随机疗效验证，更倾向“统一 10 mg/kg 起始 + 密切监测 + 首次出现 3–4 级毒性即按阶梯减量”。",
+        "downstreamCascadeZh": "若盲目在美欧接受强制 CDx 绑定，将因伴随诊断试剂盒同步审评（PMA）延迟 BLA 获批 6–12 个月；反之若忽视日/中审评官对 *6/*6 人群的安全关切，又可能引发亚太审评发补。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "利用 Phase 3 全球 PGx 数据评估：（1）预防性 G-CSF 与早期减量后双等位弱代谢者的真实 FN 降幅与相对剂量强度（RDI）；（2）起始减至 7.5 mg/kg 与统一 10 mg/kg 后按需减量两者的稳态暴露及 PFS/OS 模拟差异。",
+          "clinicalBurdenSavedZh": "以严谨的 MRCT 亚组 E-R 与安全性管理证据避免在美国/欧盟绑定强制 CDx 与开展额外弱代谢起始减量随机对照试验。",
+          "residualRiskZh": "东亚纯合弱代谢样本量（约 35–45 例）在独立 OS 检验上统计把握度有限，日/中监管可能仍要求在上市后风险管理计划中开展 UGT1A1*6/*28 安全性专项登记。"
+        },
+        "miniDecision": {
+          "promptZh": "在四局同步 BLA 审评谈判中，如何协调 FDA 与 PMDA/NMPA 对 UGT1A1 基因检测及起始剂量的不同监管偏好？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "递交 *28/*6 分层暴露-安全-疗效模型，争取全球统一 10 mg/kg + 强监测/G-CSF 及亚洲详列 *6 风险表",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "与 Trodelvy 全球标签演进逻辑高度契合：避免未经随机疗效验证的“一刀切降量”和延迟上市的强制 CDx，同时用透明完整的 *6/*28 量化表与主动 G-CSF 方案满足 PMDA/NMPA 对高危亚组的安全底线。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在全部递交国家统一隐去东亚 UGT1A1*6 分析结果、仅按西方先例披露 *28 亚组以降低四局审评复杂度",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "隐匿或不完整披露东亚高发且机制明确的 UGT1A1*6 风险数据将直接招致 PMDA/NMPA 严重质疑，甚至违反 ICH E17 透明评估内在种族因素的基本要求。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "全球主动延期 BLA 递交 12 个月，等待诊断合作伙伴完成 UGT1A1*28/*6 伴随诊断（CDx）PMA 同步获批",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "临床数据已证明通过严密血常规监测与 G-CSF 支持即可安全管理 UGT1A1 弱代谢人群，主动绑定 CDx 将造成严重患者获益延误与商业损失。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Module 2.7.2 与 5.3.5.3 中提供完整的 UGT1A1 表型（NM / IM / PM，明确合并 *28 与 *6）PK 暴露对比表、Grade 3–4 中性粒细胞减少/FN/腹泻发生率表（按是否接受初级预防 G-CSF 分层）以及 10 mg/kg 首次减量至 7.5 mg/kg 后的累积 RDI 与 PFS/OS 生存曲线。",
+        "crossFunctionalAlignmentZh": "全球监管、临药与亚太医学事务制定分区域“核心安全信息（CCDS）+ 区域 PGx 附录”策略，确保美/欧/日/中四大说明书数据同源且贴合本地临床实践（如日本普遍具备 UGT1A1*6/*28 医保检测试剂）。",
+        "referenceAnchor": "ICH E17 (2018), FDA Clinical PGx Guidance (2013) & Trodelvy USPI/EMA SmPC"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "校正 UGT1A1（*28 与 *6）代谢表型与体重后，东亚与欧美患者在完整 ADC 及游离载荷暴露上是否存在残余种族差异？",
+        "clinicalBurdenReducedZh": "免除在亚洲另行开展独立剂量探索桥接研究，保住 ICH E17 全球统一剂量 MRCT 池化效力。",
+        "dataInputsAndAssumptionsZh": "跨区域 Phase 1–3 双分析物（完整 ADC + 游离载荷）PK 与全量 UGT1A1*28/*6 基因型；假设连接子体外采血防裂解 SOP 执行一致。",
+        "ichM15CredibilityRiskZh": "高决策后果 COU：需验证低频双等位弱代谢（*6/*6、*28/*6）参数估计精度（RSE <25%）及残差无区域系统性偏移。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "与强效 UGT1A1 抑制剂/诱导剂合用或合并 Child-Pugh B 肝损时，游离 SN-38 类载荷的暴露放大倍数是多少？",
+        "clinicalBurdenReducedZh": "替代伦理上不可在健康人执行的细胞毒 ADC 临床 DDI 试验，精准界定 USPI Section 7/12.3 合并用药指引。",
+        "dataInputsAndAssumptionsZh": "以 UGT1A1 弱代谢基因型实测 AUC 比值（1.6–1.8×）反演校准游离载荷 fm,UGT1A1；假设肝损不显著改变完整 ADC 的非特异性 FcRn 清除。",
+        "ichM15CredibilityRiskZh": "UGT1A1 在肝与肠道均有表达且存在肠肝循环（β-葡萄糖醛酸酶水解），模型对重度腹泻局部肠道浓度的预测存在较高不确定性。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "结合 Friberg 骨髓抑制模型，在 UGT1A1 双等位弱代谢患者中加用初级预防 G-CSF 可将发热性中性粒细胞减少（FN）压低多少？",
+        "clinicalBurdenReducedZh": "无需专门开设 G-CSF 预防随机对照试验，直接量化支持治疗方案并写入 Phase 3 方案与上市标签。",
+        "dataInputsAndAssumptionsZh": "Phase 1/2 纵向中性粒细胞计数（ANC）、完整/游离载荷浓度及 G-CSF 合并用药记录；假设祖细胞增殖反馈指数 γ 在东西方人群一致。",
+        "ichM15CredibilityRiskZh": "真实世界 G-CSF 给药时机变异较大，模拟时须覆盖第 2 天 vs 第 9 天预防给药的敏感性区间。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "对于 UGT1A1 弱代谢患者，“10 mg/kg 起始 + 遇毒性减量至 7.5 mg/kg”对比“直接 7.5 mg/kg 起始”在临床净获益（PFS/OS vs FN）上孰优？",
+        "clinicalBurdenReducedZh": "支撑四局审评谈判中保留全球统一 10 mg/kg 起始方案，避免被迫补做基因型分层剂量优化 PMR。",
+        "dataInputsAndAssumptionsZh": "Phase 3 全人群时间-事件 PFS/OS 及按周期暴露指标（校正基线体能、肝转移与白蛋白混杂）。",
+        "ichM15CredibilityRiskZh": "剂量减量本身与早期毒性发生相关（时间依赖混杂），须采用边缘结构模型或首周期暴露指标防反向因果偏差。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the ~1.6–1.8-fold higher free payload exposure and doubled rate of febrile neutropenia in UGT1A1 poor metabolizers (*28/*28, *6/*6, *28/*6), justify why your proposed USPI recommends close monitoring rather than mandatory pre-treatment UGT1A1 genotyping and a reduced starting dose of 7.5 mg/kg.",
+        "reviewerConcernZh": "FDA 需权衡两难风险：若不强制减量，弱代谢患者首周期重度骨髓抑制风险高；但若仓促强制起始减量又缺乏随机疗效数据，可能导致抗肿瘤活性折损。",
+        "rebuttalStrategyZh": "展示 Phase 3 实证数据：在实施统一初级预防 G-CSF 及既定剂量暂停/减量规则后，UGT1A1 弱代谢组的致死性感染率与野生型持平，且首周期接受 10 mg/kg 起始后的相对剂量强度与中位 PFS 显著优于模拟的 7.5 mg/kg 直接起始曲线；同时承诺在 USPI Section 5 与 12.5 显著位置披露 *28 与 *6 的完整风险表。",
+        "fallbackPlanZh": "同意接受 FDA 上市后承诺（PMC）在真实世界登记或扩展队列中前瞻性评估“已知 UGT1A1 弱代谢患者预防性 G-CSF 联用 10 mg/kg vs 起始减量”的安全性与暴露对照数据。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "In East Asian populations, UGT1A1*6 is as clinically impactful as UGT1A1*28, and compound heterozygotes (*28/*6) carry equivalent risk to homozygotes. Please present Japan-specific PK and safety outcomes stratified by combined *28/*6 genotypes and clarify your risk-minimization guidance for Japanese oncologists.",
+        "reviewerConcernZh": "PMDA 高度警惕欧美申办方照搬仅含 *28 的西方标签，忽视日本患者中高频出现的 *6/*6 与 *28/*6 复合杂合风险。",
+        "rebuttalStrategyZh": "提交覆盖全体日本与东亚 MRCT 患者的 *28/*6 联合基因型分层 PK（游离载荷 AUC 比值）与 ANC/腹泻安全表，明确证明校正 *28/*6 后日本与欧美暴露及疗效 HR（0.69 vs 0.71）完全一致，并在日本附件（J-PI）中明确将 *6/*6 与 *28/*6 并列纳入高危监测与预防性 G-CSF 提示。",
+        "fallbackPlanZh": "在日本全病例上市后调查（PMS）中设立 UGT1A1*28/*6 基因型（临床常规已广泛开展伊立替康同款医保检测）专项安全随访模块，实时监测前 300 例日本患者 FN 发生率。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your global Phase 3 MRCT enrolled 18% Chinese patients using a fixed 10 mg/kg D1/D8 Q21D schedule. Demonstrate that the observed consistency in efficacy and higher hematologic toxicity in Chinese patients are fully explained by UGT1A1*6/*28 distribution and supportive-care practice rather than uncharacterized intrinsic ethnic sensitivity.",
+        "reviewerConcernZh": "NMPA CDE 按 ICH E17 重点核查中国亚组是否满足疗效一致性阈值，并确认较高的 3–4 级血液学毒性在中国临床实践下是否可控。",
+        "rebuttalStrategyZh": "利用全球双分析物 PopPK 模型展示：纳入 UGT1A1*6/*28 活性评分与体重后，“中国/东亚种族”协变量对完整 ADC 与游离载荷清除率影响 <4%（无统计学意义）；同时对比中国中心使用与未使用预防性 G-CSF 亚组的 FN 发生率，证实标准支持治疗可将中国亚组毒性拉回全球基线。",
+        "fallbackPlanZh": "承诺在中国风险管理计划（RMP）中配套肿瘤科医师 G-CSF 预防与腹泻早期洛哌丁胺干预教育手册，并在上市后收集中国真实世界 UGT1A1*6/*28 患者用药安全性数据。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ADC-380-PGX-305: Prospective Global MRCT UGT1A1*28/*6 Biomarker, Multi-Analyte PK & Hepatic Sub-Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在无需额外独立亚洲剂量探索试验的前提下，通过嵌套于全球 Phase 3 MRCT 的全员 UGT1A1*28/*6 基因分型、双分析物 PK 密集子队列及轻/中度肝损队列，彻底化解东西方毒性差异并同步满足 FDA/EMA/PMDA/NMPA 注册要求。",
+      "designSummaryZh": "全球 Phase 3 随机对照 MRCT（N=600，欧美 65% + 东亚 35%，10 mg/kg IV D1/D8 Q21D）全员强制入组前采集全血进行 UGT1A1*28/*6 中心基因分型（盲态回传用于分层评估），同步嵌入 90 例双分析物半密集 PK 子队列（含 30 例东亚、18 例轻/中度肝损患者）并全球统一初级预防 G-CSF 触发标准。",
+      "cohortsAndSampleSizeZh": "总 MRCT 样本量 N=600（东亚约 210 例，预期涵盖 ≥35 例全球双等位弱代谢 *28/*28、*6/*6、*28/*6）；PK 密集子队列 N=90（东亚 30 例、欧美 42 例、轻/中度肝转移肝损 18 例），保证 UGT1A1 弱代谢 CL_payload 估计 RSE <20%。",
+      "pkSamplingAndBioanalysisZh": "C1D1、C1D8 与 C3D1 采集完整 ADC（经验证 LBA，LLOQ 50 ng/mL）、总抗体与游离载荷（经验证 LC-MS/MS，LLOQ 0.05 ng/mL，采血全程使用预冷含酯酶抑制剂抗凝管 15 分钟内离心冻存）；同步采集全周期 D1/D8/D15 血常规（ANC）与 ADA/NAb 样本。",
+      "goNoGoCriteriaZh": "注册桥接达标标准：（1）校正 UGT1A1*28/*6 与体重后，东亚 vs 欧美完整 ADC 与游离载荷 AUC 几何均值比落入 80%–125%；（2）统一 G-CSF 支持下东亚与欧美 FN 发生率差值缩窄至 <4% 且无致死性毒性失衡；（3）东亚亚组 PFS/OS 风险比保留全球总效应 ≥50%（符合 ICH E17 一致性要求）。",
+      "timelineAndCostImpactZh": "无缝嵌入既定全球 Phase 3，不增加关键路径时长，仅新增基因分型与双分析物生物分析成本约 180 万美元；相比被 PMDA/NMPA 要求另行补做独立亚洲剂量优化桥接研究，节省 14–18 个月上市延迟与 >1,500 万美元投入。"
+    }
+  }
 }

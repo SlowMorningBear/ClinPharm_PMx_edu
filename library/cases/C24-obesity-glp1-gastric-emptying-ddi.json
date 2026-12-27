@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C24-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于减重双靶多肽（GLP-1/GIP）因早期胃排空急剧延迟导致严重恶心呕吐退出率飙升，从而催生“低剂量起始 + 每 ≥4 周缓慢递增滴定（Slow Titration）”以诱导胃动力快速耐受（Tachyphylaxis）的临床药理与 Phase 2 剂量滴定设计实务推导。",
+        "titleZh": "胃排空快速耐受（Tachyphylaxis）动力学定标：2 周快滴定 vs 4 周慢滴定的 GI 退出率博弈",
+        "titleEn": "Gastric Emptying Tachyphylaxis Calibration: 2-Week Fast vs 4-Week Slow Titration GI Dropout Trade-Off",
+        "triggerContextZh": "GLP-910 在 Phase 1b 4 周爬坡测试中，商业与医学团队希望抢占“最快减重起效”卖点，主张采用每 2 周递增一档的快滴定方案（2.5→5→10→15 mg，仅 6 周达顶量）；但胃排空对乙酰氨基酚（Acetaminophen）探针数据显示，首次给药及每次升阶后第 1 周胃排空延迟最剧烈（Tmax 推迟 3.5 h），需要满 3–4 周连续暴露才能衰减约 60%（快速耐受），2 周快滴定导致恶心/呕吐停药率从 4% 暴涨至 23%！",
+        "downstreamCascadeZh": "若为追求短期减重曲线而强推 2 周快滴定，Phase 3 将遭遇 >20% 的高 GI 退出率，在 FDA 强制要求的 Treatment Policy Estimand（含脱落者填补）下会直接把 72 周平均减重幅度拉低 4–5 个百分点，彻底输掉竞品头对头竞争。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用包含“胃动力耐受反馈室（Tolerance Compartment）”的半机理 PK/PD-GI 毒性模型，定量预测 2 周 vs 3 周 vs 4 周滴定间隔对 72 周累计呕吐退组率及 ITT 减重百分比的净影响。",
+          "clinicalBurdenSavedZh": "以模拟结果将 Phase 2 原本计划的 5 组滴定方案精简为 2 组关键对比（4 周慢滴定 vs 灵活 4 周平台），减少约 180 例 Phase 2 肥胖受试者及 8 个月时间。",
+          "residualRiskZh": "部分受试者对胃排空延迟的耐受形成较慢（>4 周），在 Phase 3 仍需允许因 GI 不耐受延迟 1–2 周升阶或单次回退一档维持。"
+        },
+        "miniDecision": {
+          "promptZh": "面对商业团队力推“2 周快滴定抢跑减重曲线”与 23% GI 退出率预警，临床药理应如何锁定 Phase 3 滴定架构？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持 2 周快滴定抢占前 12 周减重领先优势，同时在 Phase 3 方案中为全部受试者常规预防性联用止吐药",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "常规预防性止吐药无法写入慢病长期减重日常标签（且昂丹司琼存在 QTc/便秘风险），无法掩盖快滴定违背胃动力 4 周耐受生理规律的致命硬伤。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "不改变滴定节奏，而是直接将最高维持剂量从 15 mg 砍至 7.5 mg 以彻底压低早期恶心呕吐停药率",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "主动砍掉高剂量维持臂会使 72 周最大减重疗效落后于已上市 15 mg 竞品，直接丧失市场差异化核心竞争力。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "依据耐受 PK/PD 动力学锁定“每 ≥4 周递增 2.5 mg”慢滴定方案，并保留 5/10/15 mg 三档个体化维持量",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "顺应胃排空 4 周衰减 ~60% 的快速耐受生理节律（对标 Tirzepatide 每 ≥4 周递增 2.5 mg），将 GI 退出率压至 <6%，从而在 72 周 ITT Estimand 下实现最高净减重疗效。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立结合胃排空延迟耐受反馈室（k_tol ≈ 0.035 day^-1，耐受半衰期 ~20 天）的纵向体重-GI 呕吐联合模型，模拟 2.5→5→7.5→10→12.5→15 mg 每 4 周递增方案在 72 周内的累计停药率（目标 <7%）与体重降幅分布，并在 Phase 2 中以对乙酰氨基酚探针实测第 1 周、第 4 周与第 16 周胃排空衰减验证。",
+        "crossFunctionalAlignmentZh": "用 FDA Treatment Policy Estimand 下的 ITT 减重仿真结果说服 Commercial 放弃“前 8 周虚荣领先”，聚焦 72 周终局胜出；与 CMC 规划 6 档预充式自动注射笔（2.5–15 mg）产能。",
+        "referenceAnchor": "Tirzepatide (Mounjaro NDA 215866 / Zepbound NDA 217806) — ≥4-Week Titration Regimen"
+      },
+      {
+        "issueId": "C24-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Tirzepatide（Mounjaro NDA 215866, 2022 & Zepbound NDA 217806, 2023）尽管完全无 CYP/转运体酶抑诱导，却因强效延迟胃排空使单剂 5 mg 后复方口服避孕药（COC）Cmax 骤降 55%–66%（EE -59%, NGM -66%, NGMN -55%）、AUC 降 20%–23%、Tmax 推迟 2.5–4.5 h；FDA 最终批准在 USPI Section 7 划定“首次启药后 4 周及每次剂量递增后 4 周改用或加用屏障避孕”。",
+        "titleZh": "非 CYP 胃排空延迟引发口服避孕药 Cmax 暴跌 61%–65%：精准划定 4 周过渡保护窗",
+        "titleEn": "Non-CYP Gastric Emptying DDI (COC Cmax -61% to -65%): Anchoring the 4-Week Backup Contraception Window",
+        "triggerContextZh": "GLP-910 体外 CYP/UGT/转运体筛选全部清白，但 5 mg 首次暴露后的复方口服避孕药（COC）DDI 读出令项目组大跌眼镜：炔雌醇（EE）Cmax 暴跌 61%（AUC -21%）、诺孕酯（NGM）Cmax 暴跌 65%（AUC -22%）、Tmax 延迟 3.8 小时！肥胖症适应症中超半数为育龄期女性且减重本身会恢复排卵，Safety 团队恐慌呼吁“在 USPI 中永久禁止口服避孕药”，而 Commercial 警告永久禁避孕将毁掉年轻女性减重市场。",
+        "downstreamCascadeZh": "若盲目硬刚零警示将立即招致 FDA 严厉驳回；若被迫妥协为“整个多年治疗期永久禁止口服避孕药”，不仅极大劝退育龄肥胖患者，还违背了胃排空快速耐受的科学事实。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "耦合胃排空快速耐受曲线（4 周后胃排空延迟衰减 ~60%）与肠道吸收 PBPK 模型，定量预测稳定维持剂量第 4 周以后 COC 的 Cmax 与 AUC 恢复幅度，界定精确的“4 周过渡保护窗”？",
+          "clinicalBurdenSavedZh": "以对乙酰氨基酚纵向快速耐受数据 + 1 项 5 mg 峰值 COC DDI 临床研究联立胃肠 PBPK 模型，直接免除在 2.5/5/7.5/10/15 mg 五个剂量档位重复开展多达 5 项冗长避孕药临床试验（节省 >600 万美元）。",
+          "residualRiskZh": "孕激素（NGMN）AUC 即使在 4 周后仍有 ~10% 轻微下降，须在模型中核查其稳态谷浓是否仍安全高于排卵抑制阈值（LH 峰抑制浓度）。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 5 mg 后 COC Cmax 暴跌 61%–65% 与 Safety/Commercial 的剧烈拉锯，临床药理应如何向 FDA 提出科学且商业双赢的标签方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "结合 4 周胃排空快速耐受曲线与胃肠 PBPK，主动对标 Zepbound 锁定启药及每次升阶后 4 周屏障避孕窗口",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准命中 FDA 在 Zepbound NDA 217806 确立的黄金审评范式：既用客观动力学保护胃排空最剧烈的前 4 周与每次升阶窗口防止意外妊娠，又在稳定维持期解放口服避孕药，避免商业灾难与冗余试验。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "向 FDA 申辩口服避孕药药效主要取决于 AUC（仅降 21%–24%）而非 Cmax，强硬争取零避孕警示空白标签",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在已确立 Zepbound/Mounjaro 先例背景下，FDA 绝不会对 61%–65% Cmax 暴跌叠加 >20% AUC 下降（且针对育龄减重恢复排卵高危人群）放行零警示标签，硬刚只会引发审评延期。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为彻底规避审评争议并加快获批速度，主动在 USPI 中承诺 GLP-910 整个多年治疗期永久禁用口服避孕药",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过度保守且违背胃排空快速耐受机制，会人为放弃大量长期服用 COC 的育龄女性减重市场，平白落后于竞品 4 周过渡窗标签。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "整合单剂/稳态对乙酰氨基酚胃排空延迟纵向数据（第 1 周、第 4 周、第 8 周）校验胃排空速率常数（GET）随时间恢复方程，输入 GastroPlus ACAT 模型还原 5 mg 首次给药 COC 实测曲线（EE/NGM/NGMN Cmax 与 AUC 误差 <15%），再外推至 5/10/15 mg 升阶后第 1 周与稳定第 5 周的 COC 暴露恢复率。",
+        "crossFunctionalAlignmentZh": "与 Safety 及妇产科专家核对稳定维持第 5 周以后孕激素暴露高于抑制排卵阈值的边界；与 Commercial 共同设计患者用药启封卡（清晰标注每次换笔升阶后的 4 周屏障避孕提醒）。",
+        "referenceAnchor": "Mounjaro (NDA 215866) & Zepbound (NDA 217806) USPI Section 7 & 12.3 (4-Week Contraception Window)"
+      },
+      {
+        "issueId": "C24-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 FDA 对胃排空延迟类多肽（GLP-1/GIP/Amylin）DDI 审评实务：除口服避孕药外，审评官普遍关切合并服用窄治疗窗或依赖快速起效的口服药（华法林、地高辛、二甲双胍、阿托伐他汀、速效止痛药）是否需逐一开展临床 DDI，业界标准做法是用 BCS 分类 + 胃肠 PBPK 豁免绝大多数慢病合用药试验。",
+        "titleZh": "免除十余项慢病口服合用药 DDI 试验：BCS 分类 × 胃肠 PBPK 精准筛选矩阵",
+        "titleEn": "Waiving >10 Comedication DDI Trials via BCS Classification × GI Absorption PBPK Matrix",
+        "triggerContextZh": "肥胖与 2 型糖尿病患者平均合并 5–8 种口服慢病药。看到 COC Cmax 暴跌 65% 后，跨部门团队陷入恐慌，计划在 NDA 前逐一开展华法林、地高辛、二甲双胍、阿托伐他汀、赖诺普利、左甲状腺素、西格列汀等 8 项独立临床 DDI 试验，不仅预算暴增 850 万美元，还将把 NDA 递交推迟 14 个月。",
+        "downstreamCascadeZh": "盲目开展 8 项低价值胃排空 DDI 试验会严重耗尽临床药理预算并拖延上市；但若缺少机理化筛选框架向 FDA 解释为何高溶解/高渗透药物稳态 AUC 几乎不受胃排空延迟影响，NDA 审评期仍可能被发补。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "基于 BCS 分类、半衰期、吸收窗宽度与是否依赖峰浓度（Cmax）快速起效四大维度，胃肠吸收 PBPK 能否证明绝大多数慢病稳态口服药（如阿托伐他汀、赖诺普利、华法林）的 AUC 变动 <15%，仅需 1 项对乙酰氨基酚探针 + 1 项 COC 试验即可覆盖全部胃排空 DDI 评估？",
+          "clinicalBurdenSavedZh": "将 8 项冗余慢病合药临床试验削减为“1 项纵向对乙酰氨基酚探针 + 1 项 COC 研究 + 选做 1 项窄窗探针（如华法林/地高辛按需）”精简包，净省 ~620 万美元与 11 个月。",
+          "residualRiskZh": "对吸收严格局限于近端小肠窄吸收窗的药物或依赖 Cmax 迅速起效的急救口服药（如速效镇痛药、短效镇静剂），胃排空延迟仍具临床意义，必须在 USPI 保留通用延迟吸收警示。"
+        },
+        "miniDecision": {
+          "promptZh": "面对跨部门提出的 8 项慢病口服药独立 DDI 清单，如何在满足 FDA 审评要求的同时最大化减负？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "照单全收立刻启动全部 8 项独立慢病口服合用药临床 DDI 试验，确保 NDA 在胃排空审查中绝对零漏洞",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "胃排空延迟本质是减缓吸收速率（推迟 Tmax、拉低单剂 Cmax）而不显著改变多数高渗透药的稳态总吸收量 AUC，开展 8 项重复试验浪费 600 万美元且严重延误上市。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以对乙酰氨基酚+COC 锚定胃肠 PBPK，按 BCS 矩阵申请豁免慢病合药 DDI 并配通用警示",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直击生理吸收机理与 FDA 最新多肽胃排空 DDI 审评尺度：用 2 项核心探针数据校验 PBPK 证明稳态长半衰期慢病药（如他汀/ACEI/华法林）AUC 稳定，并辅以窄治疗窗合药监测警示，省钱省时且极具说服力。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以 GLP-910 属于纯蛋白水解代谢多肽大分子、零 CYP 酶抑诱导为由，连对乙酰氨基酚与 COC 试验一并免做",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "胃排空延迟是 GLP-1/GIP 激动剂确证的药理机制性 DDI，忽视非 CYP 生理吸收干扰申请全部免做必遭 FDA 拒绝受理或发补。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 GastroPlus/Simcyp 中以实测对乙酰氨基酚与 COC 曲线验证胃排空延迟函数，系统仿真代表性 BCS I–IV 及窄窗药物（华法林、地高辛、二甲双胍、阿托伐他汀、左甲状腺素）在 GLP-910 启动第 1 周及稳态第 5 周的 Cmax/AUC 比值；提交 FDA Type C/MIDD 预沟通会议确认免除其余 6 项临床研究。",
+        "crossFunctionalAlignmentZh": "向 Clinical 与 Regulatory 交付“胃排空延迟 DDI 机理白皮书”统一口径；与 Medical Writing 对齐 USPI Section 7 窄治疗窗合用药（如华法林监测 INR）通用警示语。",
+        "referenceAnchor": "FDA Final Guidance: Clinical Drug Interaction Studies (2020) / ICH M12 (2024) — Non-Metabolic GI Transit DDI & Tirzepatide NDA 215866 Review"
+      },
+      {
+        "issueId": "C24-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于近年 GLP-1/GIP 减重多肽在 NDA 审评与上市后高度敏感的“全麻/深度镇静围术期胃潴留反流误吸风险”以及体重暴降 20% 后引发的时变清除（暴露上升）与免疫原性评估衍生场景。",
+        "titleZh": "大幅减重 22% 后的暴露反升（体重协变量效应）与围术期胃排空滞留安全标签协同",
+        "titleEn": "22% Weight-Loss Exposure Rebound (Body-Weight Covariate) & Perioperative Gastric Retention Labeling",
+        "triggerContextZh": "Phase 3 72 周读出大获成功（15 mg 组平均减重 22.4%，部分受试者从 115 kg 降至 85 kg），但 NDA PopPK 审评筹备中暴露出两个微妙问题：1）由于多肽清除率与体重呈异速缩放（CL ∝ WT^0.75），体重骤降 22% 使患者第 72 周稳态暴露比基线高出 ~20%，FDA 可能质询是否引发晚期胆囊/胰腺安全风险；2）欧美麻醉学会及监管部门新近强化了 GLP-1 类药物围术期胃内容物滞留与误吸警示要求。",
+        "downstreamCascadeZh": "若未在 NDA PopPK 中定量拆分“基线体重差异”与“治疗期纵向体重下降（Time-Varying Weight）”对稳态暴露的动态影响，FDA 可能质疑长期高剂量维持安全边界，或在围术期停药指引上措手不及。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "采用时变体重协变量（Time-Varying WT）PopPK 模型，定量评估减重 22% 引起的第 72 周暴露上升是否完全落在已验证安全暴露区间内，且低基线 BMI（27–30 kg/m²）减重后是否无需强制降量？",
+          "clinicalBurdenSavedZh": "直接利用 Phase 3 纵向体重与稀疏 PK 数据闭环长期安全暴露论证，避免 FDA 要求开展低 BMI 维持期降量 PMR。",
+          "residualRiskZh": "部分受试者减重后快速胆石形成本质与“大幅减重速率本身”相关而非直接药物毒性，E-R 分析需区分暴露效应与减重速率混杂。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 72 周大幅减重 22% 带来的 20% 暴露反升及围术期胃排空滞留审评热点，NDA 提交包中最前瞻性的应对策略是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "PopPK 引入时变体重证晚期暴露安全且胆囊事件由减重速率驱动，并前瞻规范围术期胃潴留警示",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用时变体重 PopPK 精准化解“减重后过暴露”疑虑（保住 15 mg 维持剂量），同时前瞻性呼应 FDA 2024–2025 针对 GLP-1 类全麻误吸警示的统一标签更新趋势，大幅加快 NDA 审评沟通。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 PopPK 建模中坚持只纳入基线静态体重协变量，隐去大幅减重 22% 后第 72 周稳态暴露反升 20% 现象",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA DPM 审评员在肥胖症 PopPK 审查中必然核查残差随时间与纵向体重的漂移趋势，隐去时变体重会直接引发模型结构缺陷 IR。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "主动在 USPI 提议凡体重降幅超过 15% 的患者强制由 15 mg 降至 10 mg，以彻底抵消体重下降带来的暴露上升",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "肥胖症减重维持高度依赖持续足量暴露，缺乏临床证据下强制降量会导致平台期提前甚至体重反弹，严重削弱长期疗效标签。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建含纵向时变体重（CL_i(t) = θ_CL · (WT_i(t)/95)^0.78）的 PopPK 模型，输出基线 BMI 27–30 kg/m² 减重后第 72 周暴露分布与 15 mg 整体安全数据库重叠度，并在多因素 Logistic 模型中同步纳入第 72 周 AUC 与最大 12 周减重速率以解耦胆囊事件归因。",
+        "crossFunctionalAlignmentZh": "与 Safety/Labeling 参照 FDA 最新 GLP-1 类统一类标签（Class Labeling）起草围术期全麻肺误吸警示；与 Biostatistics 确认纵向体重插补方法在 PopPK 与疗效分析间保持一致。",
+        "referenceAnchor": "FDA Class Labeling Update on GLP-1 RAs & Pulmonary Aspiration During Anesthesia (2024) & Zepbound PopPK Review"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "融合胃排空延迟及其 4 周快速耐受曲线（Acetaminophen 校验）与肠道吸收模型，定量预测 COC 4 周后恢复度并豁免常规慢病口服药（他汀/ACEI/华法林）独立临床 DDI。",
+        "clinicalBurdenReducedZh": "免除 5 档升阶重复 COC 试验及 6 项以上常规慢病合用药临床 DDI 试验，累计节省 >1,000 万美元与 14 个月。",
+        "dataInputsAndAssumptionsZh": "纵向对乙酰氨基酚探针胃排空数据（W1/W4/W8）、5 mg 峰值 COC 实测曲线及目标合用药的 BCS/溶解/渗透参数。",
+        "ichM15CredibilityRiskZh": "中高风险：胃排空延迟的个体耐受速率差异大，且高脂餐与 GLP-1 胃动力抑制存在叠加，必须对窄窗药保留通用临床监测安全网。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "刻画胃动力耐受室与恶心/呕吐退出率及 72 周减重轨迹的耦合关系，优化 2.5→15 mg 每 ≥4 周递增滴定策略。",
+        "clinicalBurdenReducedZh": "将 Phase 2 滴定探索队列从 5 组压缩为 2 组，减少约 180 例受试者并防止 III 期因高 GI 脱落损毁 ITT 减重终点。",
+        "dataInputsAndAssumptionsZh": "Phase 1b/2 纵向体重曲线、周次呕吐分级事件及胃排空快速耐受半衰期参数。",
+        "ichM15CredibilityRiskZh": "中等风险：中枢下丘脑厌食信号与外周胃排空延缓均贡献恶心反应，模型需区分单剂峰浓刺激与稳态耐受衰减。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "引入时变体重协变量量化减重 22% 后的第 72 周暴露动态，评估肝肾损伤及高/低 BMI 亚群是否需要调量。",
+        "clinicalBurdenReducedZh": "结合多肽蛋白水解清除机制与稀疏采样，豁免复杂特殊人群降量 PMR 并守住 5/10/15 mg 固定维持剂量。",
+        "dataInputsAndAssumptionsZh": "Phase 1–3 密集与稀疏血浆多肽浓度、纵向随访体重、抗药抗体（ADA）状态及肝肾基线生化。",
+        "ichM15CredibilityRiskZh": "低至中等风险：蛋白水解代谢不受 CYP 影响，需重点排查高滴度中和抗体对极少数患者晚期清除率的扰动。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your COC DDI study was conducted only after a single 5 mg dose, showing 61%–65% Cmax reductions and 21%–24% AUC reductions. Justify why backup contraception is limited to 4 weeks after initiation and each dose escalation rather than throughout the entire treatment duration.",
+        "reviewerConcernZh": "FDA 审评官核查“4 周后胃排空恢复”是否足以使高维持剂量（10 mg / 15 mg）稳定期的口服避孕药恢复充分避孕效力，防止肥胖女性意外妊娠暴露胎儿风险。",
+        "rebuttalStrategyZh": "呈报纵向对乙酰氨基酚胃排空探针实测数据（证实稳定给药第 4 周胃排空延迟较第 1 周衰减 ~60%，且 15 mg 稳态第 16 周与第 4 周无额外恶化），联合经 5 mg 实测校验的胃肠 PBPK 模型证明稳定期第 5 周起 EE/NGMN AUC 恢复至基线的 88%–94% 且谷浓远高于排卵抑制阈值；主动对齐 Mounjaro/Zepbound USPI 4 周过渡窗标准。",
+        "fallbackPlanZh": "若 FDA 对 15 mg 最高维持剂量的稳态胃排空恢复数据要求更高实证度，同意在 Phase 3 肥胖女性子队列中嵌入稳定 15 mg 第 24 周的对乙酰氨基酚探针确认数据。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given the strong gastric emptying delay of GLP-910, why were dedicated clinical DDI studies not conducted for narrow therapeutic index oral drugs such as warfarin, digoxin, or levothyroxine?",
+        "reviewerConcernZh": "EMA CHMP 关注肥胖合并房颤/甲减患者服用华法林、地高辛或左甲状腺素时，胃排空延迟引发吸收速率波动对临床稳态控制（INR、TSH）的真实风险。",
+        "rebuttalStrategyZh": "呈报胃肠 PBPK 机理仿真结果：华法林（t1/2 ~40h）、地高辛（t1/2 ~36h）与左甲状腺素（t1/2 ~7d）均属长半衰期多剂量稳态药物，吸收速率减缓仅轻微平滑单日峰谷而使稳态 AUC 变动 <10%；同时在 SmPC Section 4.5 明确写入启动及每次升阶 GLP-910 期间对窄治疗窗口服合并用药强化临床/实验室指标监测（如华法林 INR）。",
+        "fallbackPlanZh": "若 EMA 坚持要求至少 1 项代表性窄窗口服探针实测确认，主动补充提交对乙酰氨基酚+华法林联合探针鸡尾酒子队列（N=18）数据作为 Variation 闭环。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Japanese obesity patients eligible for pharmacotherapy often have lower baseline body weight (e.g., 65–75 kg, BMI 27–35) compared to Western trial participants (~105 kg). Evaluate whether higher weight-normalized exposure in Japanese patients increases GI intolerance or requires a lower maximum maintenance dose.",
+        "reviewerConcernZh": "PMDA 关注日本较低基线体重人群在 15 mg 固定剂量下暴露高出欧美约 25%–30%，可能导致更高的重度呕吐、脱水或胆囊不良事件。",
+        "rebuttalStrategyZh": "展示 Phase 3 日本肥胖亚群（含基线体重 <70 kg 分层）与时变体重 PopPK 对比：每 4 周慢滴定策略同样有效诱导日本受试者胃动力耐受，15 mg 组 GI 停药率（5.8%）与欧美（5.4%）高度一致，且保留 5 mg 与 10 mg 两档完整维持规格供临床按个体耐受灵活定档。",
+        "fallbackPlanZh": "在日本说明书用法用量中突出强调“原则上以 10 mg 为常规维持目标，仅在耐受良好且需进一步减重时升至 15 mg”，兼顾安全与全规格准入。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "GLP-910-CP03: Open-Label, Longitudinal Gastric Emptying Tachyphylaxis (Acetaminophen) & Peak-Delay Combined Oral Contraceptive (COC) DDI Study in Healthy Women",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在单次及连续递增给药下同步量化 GLP-910 对复方口服避孕药（炔雌醇/诺孕酯）的最大抑制效应，并用第 1、4、8 周纵向对乙酰氨基酚探针实证胃排空快速耐受，定量锚定 4 周避孕过渡窗。",
+      "designSummaryZh": "开放标签、单序列纵向多周期研究：周期 1 基线单剂 COC + 对乙酰氨基酚 1,000 mg；随后启动 GLP-910 2.5 mg QW × 4 周 → 5 mg QW × 4 周；在 2.5 mg 第 1 周、第 4 周及 5 mg 第 1 周（峰值延迟）、第 4 周分别复测对乙酰氨基酚，并在 5 mg 首剂后 24h 复测 COC。",
+      "cohortsAndSampleSizeZh": "N=36 例健康育龄女性（18–45 岁，BMI 25–35 kg/m² 贴近真实人群）；按 EE/NGMN Cmax 个体内 CV≈22% 提供 >90% 把握度精确估算 GMR 90% CI 及对乙酰氨基酚 AUC0-5h/Tmax 衰减斜率。",
+      "pkSamplingAndBioanalysisZh": "对乙酰氨基酚采血 0–12h（密集前 4h 捕捉胃排空延迟：0.25、0.5、1、1.5、2、3、4、6、8、12 h）；COC 采血 0–168h 经高灵敏 LC-MS/MS 测 EE、NGM、NGMN（LLOQ ≤2 pg/mL）；同步采集 GLP-910 血浆浓度。",
+      "goNoGoCriteriaZh": "验证第 4 周对乙酰氨基酚早期吸收（AUC0-2h）与 Tmax 延迟较第 1 周恢复 ≥50%（证实快速耐受），且经该参数校准的 PBPK 预测稳态第 5 周 COC AUC GMR ≥0.85，则锁定“启药及每次升阶后 4 周屏障避孕”USPI 标签策略。",
+      "timelineAndCostImpactZh": "总研究周期 18 周、直接预算约 135 万美元；一次性产出 COC 峰值数据与 4 周耐受实证，免除跨 5 档剂量的重复避孕药及 6 项常规慢病合药 DDI 试验（净省 >800 万美元）。"
+    }
+  }
 }

@@ -255,5 +255,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C45-ISS-1",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于脂质纳米粒（LNP）药物重复静脉给药领域广泛证实的“慢脱落 C18 DSPE-PEG2000 诱发脾边缘区 B 细胞抗 PEG IgM 爆发与加速血液清除（ABC 效应）及补体激活相关假过敏（CARPA）”机理，结合快脱落 C14 DMG-PEG2000 处方优化策略推导。",
+        "titleZh": "二剂塌方危机：慢脱落 C18 DSPE-PEG 诱发 ABC/CARPA 与快脱落 C14 DMG-PEG 处方切换",
+        "titleEn": "Dose-2 Collapse from Anti-PEG ABC/CARPA: Switching Slow-Shedding C18 to Fast-Shedding C14 PEG-Lipid",
+        "triggerContextZh": "MRNA-310（Q2W 静脉重复给药）首剂将肝脏目标代谢酶表达推至正常水平并使毒性底物暴跌 78%，但第 2、3 针在 40% 患者中爆发高滴度抗 PEG IgM，触发经典 ABC 效应——LNP/mRNA AUC 暴跌 70%、翻译酶骤降 65%，并发生 3 例 2 级 CARPA 补体假过敏反应。临床总监主张“直接把剂量翻倍到 1.0 mg/kg 冲破抗体结合”；CMC 团队则警告换用快脱落 C14 DMG-PEG2000 脂质处方需要补做桥接，会拖慢项目 6 个月。",
+        "downstreamCascadeZh": "若盲目倍增含 C18 PEG 的原处方剂量，不仅无法逆转抗 PEG IgM 介导的巨噬细胞快速吞噬，反而会急剧推高补体 C3a/C5a 瀑布激活，极易在第 3–4 针引爆致命性 4 级过敏样休克（CARPA）并致项目夭折。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用含抗 PEG IgM 动态生成、补体激活速率与 LNP 清除加速（ABC）的机理 PK/PD 模型，证明高剂量原处方会呈非线性恶化 CARPA，而切换快脱落 C14 DMG-PEG（在血循环数分钟内脱落、暴露 ApoE 靶向肝细胞）可从根源将抗 PEG 诱发率压低 >70%。",
+          "clinicalBurdenSavedZh": "及时叫停危险的高剂量原处方递增队列，直接以短平快的 NHP 重复给药 ABC 筛查 + 12 例患者处方桥接队列锁定 C14 新处方。",
+          "residualRiskZh": "部分受试者基线即存在因日化品或既往 PEG 疫苗诱导的预存抗 PEG 抗体（Pre-existing anti-PEG IgG/IgM），即使换用 C14 DMG-PEG 仍需结合预给药方案与输注速率管控。"
+        },
+        "miniDecision": {
+          "promptZh": "面对第 2、3 针突发 40% 抗 PEG IgM、70% AUC 崩塌与 3 例 CARPA，跨部门团队应立即执行哪项决策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "维持现有 C18 DSPE-PEG 处方并将静脉剂量翻倍至 1.0 mg/kg，试图以过量纳米颗粒饱和循环抗 PEG IgM",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "过量慢脱落 PEG 纳米颗粒遇到高滴度抗 PEG IgM 会剧烈激活经典补体通路（C3a/C5a），不仅不能恢复肝细胞转染，还会大幅提高重度 CARPA 休克风险。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "不做处方脂质变更，改为每次 mRNA-LNP 输注前联合大剂量环磷酰胺清扫外周 B 细胞以阻断抗 PEG 抗体生成",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "针对需终身重复治疗的罕见代谢病儿童/成人长期使用细胞毒免疫抑制剂，其继发感染与远期致癌风险完全不可接受。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "叫停原处方增量，联手 CMC 切换快脱落 C14 DMG-PEG 脂质并配阶梯缓慢输注与短期抗组胺/激素预处理桥接",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直击 ABC 效应的物理化学根源：C14 短链 PEG 脂质入血后迅速解离，既显著减少脾脏 B 细胞持续识别诱发抗 PEG IgM，又加速 ApoE 吸附提升肝细胞靶向效率。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 NHP 连续 4 剂（Q2W/Q3W）重复给药桥接中，要求 C14 DMG-PEG2000 新处方在第 3–4 剂保持 LNP/mRNA AUC 留存率 ≥75%（vs 首剂）、抗 PEG IgM 阳性率 <10% 且补体 SC5b-9 升幅较 C18 下降 ≥70%；同步建立 LNP 粒径、PEG 摩尔比（1.5% 精细调优）与体内解离半衰期质控。",
+        "crossFunctionalAlignmentZh": "临药、CMC 制剂与监管事务向高管清晰量化“当下花 5 个月换处方换来 Phase 2/3 长期稳定疗效”vs“带病强推 C18 处方在 Phase 2 遭遇全面失活与临床暂停”的战略损益，达成共识。",
+        "referenceAnchor": "PEG-Lipid Shedding Kinetics (C14 DMG-PEG vs C18 DSPE-PEG) & FDA Immunogenicity Guidance (2019)"
+      },
+      {
+        "issueId": "C45-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实临床先例：Moderna 针对罕见代谢病丙酸血症的静脉重复给药双 mRNA-LNP 疗法 mRNA-3927（NCT05130437，2024 年 4 月发表于 Nature）在 Phase 1/2 剂量优化中系统比较了 Q3W（如 0.30 mg/kg Q3W）与 Q2W（如 0.30 / 0.45 / 0.60 mg/kg Q2W）给药频率，依托编码酶在肝细胞内的较长功能半衰期平衡代谢失代偿事件（MDE）预防与静脉输注安全性。",
+        "titleZh": "瞬时 mRNA 翻译 vs 11 天胞内长效酶动力学：Q2W 还是 Q3W/Q4W 给药间隔博弈",
+        "titleEn": "Transient mRNA PK vs 11-Day Translated Enzyme Kinetics: Optimizing Q2W vs Q3W/Q4W Intervals",
+        "triggerContextZh": "MRNA-310 换用 C14 DMG-PEG 新处方后，药代动力学显示 mRNA 与 LNP 在 24–36 小时内即完全降解，但肝脏翻译出的功能酶半衰期长达 11 天，毒性代谢底物在给药后 21–28 天仍维持 65%–75% 的低谷压制。商业团队和罕见病患者家庭强烈期盼每 4 周（Q4W）打一针；但儿科代谢科医师担忧第 4 周末酶活性回落会诱发急性代谢失代偿危象（MDE），坚持保守锁定 Q2W。",
+        "downstreamCascadeZh": "过密的 Q2W 静脉给药不仅放大累计 LNP 脂质肝负荷与抗 PEG 免疫唤醒概率（每次刺激间隔恰好落入 IgM 记忆增强窗口），还令需要终身住院/门诊输液的罕见病家庭承受沉重负担；而过疏的 Q4W 若在应激感染期谷值酶活性不足，则可能损失 MDE 预防效力。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "构建“LNP/mRNA 瞬时暴露（t1/2 ~5 h）→ 核糖体蛋白翻译速率 → 胞内功能酶（t1/2 ~11 天）→ 血浆毒性代谢底物清除 → MDE 发生率”多级联 PK/PD 模型，定量对比 Q2W、Q3W 与 Q4W 在应激状态下的底物谷值安全余量。",
+          "clinicalBurdenSavedZh": "以 Phase 1b/2 两个精准锚定间隔（如 0.45 mg/kg Q3W vs Q2W）的纵向底物与 MDE 建模替代多臂大型 Phase 3 间隔探索。",
+          "residualRiskZh": "肝脏内翻译出的功能酶浓度无法在患者体内常规活检测定，只能借由外周血毒性底物恢复动力学与 NHP 肝活检翻译系数间接锚定。"
+        },
+        "miniDecision": {
+          "promptZh": "结合编码酶 11 天半衰期与抗 PEG 免疫窗口特性，应如何推进 MRNA-310 的给药间隔优化？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "基于多级联翻译 PK/PD 模型在 Phase 1b/2 重点对比 Q3W 与 Q2W，锁定兼顾 >70% 底物压制与低免疫唤醒的方案",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "与 mRNA-3927 临床探索逻辑一致：充分利用 11 天长半衰期功能酶的时间缓冲优势，在压低累计 LNP 暴露与抗 PEG 刺激的同时守住代谢危象预防阈值。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "因 mRNA 血浆半衰期仅 5 小时，直接改为每周一次（QW）高频静脉输注以维持相对恒定的循环 mRNA 水平",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "完全误把瞬时 mRNA 载体 PK 当作药效驱动指标；QW 高频静脉输注 LNP 将急剧诱发抗 PEG 免疫、肝脂肪变性与补体毒性。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "无需额外获取第 21–28 天毒性代谢底物实测谷值，直接跳过 Phase 2 将最便捷的 Q4W 方案推进确证性 Phase 3",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "缺乏第 21–28 天毒性底物在感染/发热等代谢应激状态下的谷值实测数据，直接上 Q4W 存在关键 MDE 临床终点失手的重大风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在多级联 PK/PD 模型中采用经 NHP 肝活检标定的翻译效率常数 k_trans 与蛋白降解率 k_deg（ln(2)/11 day⁻¹），通过患者 Day 1、3、7、14、21、28 密集血浆毒性底物（如 2-甲基枸橼酸/丙酰肉碱或对应底物）拟合个人酶清除率；模拟不同给药间隔下全年时间平均底物降幅及突破阈值概率。",
+        "crossFunctionalAlignmentZh": "临药与罕见病医学专家、患者组织代表协同沟通：用直观的“28 天酶活性曲线 + 应激安全余量”证明 Q3W（或稳态后 Q4W）既保障安全又将年输液次数从 26 次降至 12–17 次。",
+        "referenceAnchor": "Moderna mRNA-3927 Phase 1/2 (NCT05130437, Nature Apr 2024) Q2W vs Q3W Optimization"
+      },
+      {
+        "issueId": "C45-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实历史反面教训与监管基准：Bococizumab（SPIRE III 期项目，NEJM 2017）证明在长期重复给药中，高滴度持续性抗药抗体（48% ADA / 29% NAb）会引发不可预测的 52 周疗效衰减并导致整个 III 期项目夭折；FDA 2019 免疫原性验证指南要求针对载体与表达产物建立独立、高耐药性、分型明确的免疫原性监测架构。",
+        "titleZh": "双重免疫原性防线：抗 PEG 载体抗体（IgM/IgG）与抗翻译酶中和抗体（NAb）解耦监测",
+        "titleEn": "Dual Immunogenicity Surveillance: Decoupling Anti-PEG (IgM/IgG) from Anti-Translated-Enzyme NAb",
+        "triggerContextZh": "进入 Phase 2/3 长期（52 周）重复给药，生物分析团队面临罕见且棘手的“双靶点免疫原性”难题：部分基因完全缺失型（Null-mutation / CRIM-negative）患者体内从未见过正常折叠的目标酶，MRNA-310 翻译出的完整外源酶虽位于肝细胞内，但随肝细胞自然更新释放入血仍可能诱发抗翻译酶抗体与 T 细胞免疫，与抗 PEG 载体抗体交织在一起。若第 6 个月出现毒性底物反弹，临床团队将完全分不清是“载体被抗 PEG 清除（ABC）”还是“翻译出的酶被中和或肝细胞遭 CTL 清除”。",
+        "downstreamCascadeZh": "若像早期单抗项目那样只建一套笼统检测法或漏掉基线预存抗 PEG 筛查，一旦 Phase 3 后期出现 Bococizumab 式的长期疗效衰减，将无从溯源定位根因，更无法制定精准的患者分层或免疫耐受诱导补救措施。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在双免疫原性 PopPK/PD 模型中分别引入时变抗 PEG IgM/IgG 滴度（作用于 LNP 清除率 CL_LNP）与抗翻译酶 ADA/NAb 滴度（作用于胞内功能酶表观消除率 k_deg），精准归因每一例疗效衰减患者的上游机制。",
+          "clinicalBurdenSavedZh": "避免因机制不明导致的盲目全队列停药或无效加量，直接支持精准亚组管理与 USPI Section 12.6 双重免疫原性透明标签。",
+          "residualRiskZh": "极高灵敏度抗 PEG 检测法极易受到检测板表面吐温-20（Tween-20，含 PEG 结构）洗涤缓冲液干扰，必须改用无 PEG 表面活性剂体系以防假阴性。"
+        },
+        "miniDecision": {
+          "promptZh": "在 MRNA-310 52 周关键临床试验中，应如何搭建能够区分 ABC 效应与抗表达蛋白中和的生物分析与建模监控体系？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅在受试者突发重度输注反应时补测总抗 PEG 抗体，因目标酶位于肝细胞内表达而省略抗翻译酶免疫原性监测",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "无症状的抗 PEG 抗体即可导致 70% 暴露丧失，而 CRIM 阴性患者的抗表达酶免疫/细胞免疫同样会破坏长期药效，被动漏测将重演 Bococizumab 后期才暴雷的惨剧。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "并行部署无 PEG 缓冲抗 PEG（IgM/IgG 滴度）与抗翻译酶 ADA/NAb（含 CRIM 状态）双轨监测并关联 PK/PD 建模",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美实现载体免疫与表达蛋白免疫的精准解耦：既可实时识别早期抗 PEG 导致的 LNP 清除加速，又能监测长期 CRIM 阴性亚组对翻译酶的体液/细胞免疫，完全符合 FDA 2019/2022 免疫原性指南。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 Phase 3 筛选阶段将基线检出任何低滴度预存抗 PEG 抗体的患者（约占 35%）全部永久排除在试验之外",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "超罕见代谢病全球患者极其有限，排除低滴度无功能影响的预存抗 PEG 人群不仅令入组停滞，还会导致上市标签附加难以落地的预存抗体筛查限制。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "检测体系一：无 Tween/无 PEG 缓冲体系 ECL 法定量抗 PEG IgM 与 IgG 滴度（区分低/中/高滴度与基线预存 vs 治疗诱导）；检测体系二：针对翻译目标酶的酸解离 ADA、功能性 NAb 及外周血酶特异 IFN-γ ELISpot（按患者基因型 CRIM+/CRIM- 分层）；采样覆盖基线、第 2、4、8、12、26、52 周给药前。",
+        "crossFunctionalAlignmentZh": "生物分析、免疫毒理、临药与临床开发建立月度双免疫原性盲态信号核查机制，一旦出现持续底物反弹立即触发 PK + 双免疫原性根因溯源流程。",
+        "referenceAnchor": "Bococizumab SPIRE (NEJM 2017) & FDA Immunogenicity Testing/Labeling Guidances (2019/2022)"
+      },
+      {
+        "issueId": "C45-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于遗传性代谢病通常在婴幼儿及儿童期高发致残的特点，结合 ICH E11A（2024 年终稿）儿科外推与 FDA iPSP / EMA PIP 协同框架推导：重复给药 mRNA-LNP 需在确保安全前提下尽早以异速生长与肝重发育模型外推至 1–12 岁患儿。",
+        "titleZh": "婴幼儿代谢危象急迫需求：ICH E11A 儿科肝重发育外推与低龄静脉 LNP 剂量桥接",
+        "titleEn": "Pediatric Extrapolation (ICH E11A): Liver-Weight Maturation Scaling for Repeat-Dose mRNA-LNP",
+        "triggerContextZh": "该罕见代谢病 70% 的致死性代谢失代偿危象发生在 1–12 岁儿童，FDA 儿科审查委员会（PeRC）与 EMA PDCO 均要求 MRNA-310 在首轮注册中覆盖低至 1 岁的儿科患者。但儿科 1–5 岁幼儿的肝脏重量占体重比例（~3.5%–4.2%）几乎是成人（~2.0%）的两倍！如果直接把成人 0.45 mg/kg 原样套用到 10 kg 幼儿，单位肝重得到的 LNP/mRNA 剂量反而只有成人的一半，导致最急需保护的幼儿代谢危象控制不佳。",
+        "downstreamCascadeZh": "若按传统成人 mg/kg 线性缩放直接入组幼儿，将低估幼儿肝脏相对大容积与高基础代谢率带来的酶周转需求，拖累儿科亚组临床终点；反之若盲目上调 mg/kg 剂量，又可能触发幼儿全身补体 IRR 风险。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "构建纳入儿童年龄-肝脏质量发育曲线（Liver Weight / Body Weight 比值随年龄变化）及内源性蛋白周转率的儿科 LNP-mRNA PBPK/PD 模型，精准标定 1–<6 岁、6–<12 岁与 ≥12 岁分档剂量。",
+          "clinicalBurdenSavedZh": "依据 ICH E11A 通过成人与青少年 PK/PD 数据外推儿科疗效，仅需小规模开放标签儿科 PK/PD/安全桥接队列（N≈16–20）即可同步拿下全年龄标签，免除独立儿科随机安慰剂试验。",
+          "residualRiskZh": "1–2 岁婴幼儿补体系统发育状态与抗 PEG 免疫应答强度与成人存在差异，首例低龄入组仍需采取年龄阶梯式（12–17 岁 → 6–11 岁 → 1–5 岁）哨兵安全导入。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 1–12 岁儿童相对肝重显著高于成人的生理差异，如何设计 MRNA-310 的儿科剂量外推与注册桥接策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按保守惯例将 1–5 岁幼儿起始剂量设为成人 mg/kg 的一半，并推迟全部儿科研究至成人获批上市 5 年后再启动",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "幼儿肝脏占体重比例远高于成人，半量 mg/kg 会导致幼儿单位肝重暴露不足成人的 30%，不仅疗效全失，也直接违背 EMA PIP 与 FDA 罕见儿科疾病的伦理与合规要求。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "全年龄段从 1 岁幼儿至成人无差别采用成人同等 mg/kg 剂量，且为减轻抽血负担免除儿科 PK 与底物密集采样",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "忽视儿童肝重/体重比发育曲线与酶周转差异，且缺乏实测儿科 PK/PD 确认数据，无法满足 ICH E11A 儿科暴露匹配验证要求。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "用儿童肝重发育 PBPK/PD 模型换算等效肝暴露剂量，以阶梯年龄哨兵 + 微采血 PK/底物桥接同步纳入首轮申报",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准融合儿科发育药理学与 ICH E11A 外推框架：确保低龄高危患儿获得与成人等效的肝脏功能酶水平，同时通过阶梯年龄哨兵严控补体与肝安全，加速全年龄同步获批。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在儿科 PBPK/PD 模型中锚定单位肝重剂量（mg/kg_liver）而非简单体重剂量（mg/kg_BW），计算各年龄段推荐起始剂量；采用微体积采血（干血斑/微量血浆 ≤1.5 mL/时间点）在 D1、D2、D7、D14、D21 采集 LNP 脂质与毒性底物，验证儿科与成人底物降幅几何均值比落入 80%–125%。",
+        "crossFunctionalAlignmentZh": "临药、儿科遗传代谢专家与监管团队在 EOP1 阶段即同步向 FDA（iPSP）与 EMA（PIP）提交一致的 ICH E11A 外推方案与阶梯年龄哨兵计划，消除跨大西洋儿科要求错期。",
+        "referenceAnchor": "ICH E11A Pediatric Extrapolation Final Guideline (2024) & FDA iPSP Guidance (2020)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何联动 LNP/mRNA 瞬时动力学、11 天功能酶翻译与毒性底物清除，精准锁定 C14 DMG-PEG 处方的最优给药间隔（Q2W vs Q3W/Q4W）？",
+        "clinicalBurdenReducedZh": "免除多臂大规模 Phase 3 间隔头对头试验，将年输液次数从 26 次优化至 12–17 次同时守住 MDE 预防阈值。",
+        "dataInputsAndAssumptionsZh": "0–48 h LNP/mRNA PK + Day 1–28 血浆毒性代谢底物纵向轨迹 + NHP 肝活检翻译/降解常数；假设肝细胞内目标酶降解为一级过程。",
+        "ichM15CredibilityRiskZh": "高风险 COU：肝内表达酶活性难以直接检测，需通过多周期底物谷值与临床 MDE 事件率对模型进行持续迭代校准。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何定量区分抗 PEG IgM/IgG 引起的 LNP 加速清除（ABC）与抗翻译酶 ADA/NAb 引起的下游药效衰减？",
+        "clinicalBurdenReducedZh": "替代试错性经验加量，实现单病例级别的精准免疫原性归因并直接支撑 USPI Section 12.6 双免疫原性标签。",
+        "dataInputsAndAssumptionsZh": "多周期 LNP 可电离脂质/mRNA PK + 无 PEG 缓冲液抗 PEG IgM/IgG 滴度 + 抗表达酶 ADA/NAb 及 CRIM 基因型。",
+        "ichM15CredibilityRiskZh": "抗 PEG 滴度与 LNP 清除加速之间存在强时变反馈回路，须采用联立 ODE/时变协变量模型防止静态协变量低估 ABC 峰值。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "在 1–12 岁相对肝重高达成人 1.8 倍的罕见代谢病患儿中，如何换算等效单位肝重剂量？",
+        "clinicalBurdenReducedZh": "依据 ICH E11A 仅需 N=16–20 开放标签儿科桥接队列替代独立随机安慰剂儿科试验。",
+        "dataInputsAndAssumptionsZh": "年龄依赖肝脏质量/体表面积生理数据库 + 成人/青少年 MRNA-310 PK/PD 参数；假设儿科 ApoE-LDLR 肝摄取效率与成人相当。",
+        "ichM15CredibilityRiskZh": "低龄幼儿（1–2 岁）免疫原性与肝酶代偿能力外推存在不确定性，须辅以阶梯年龄哨兵实测验证。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CBER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your Phase 1b cohort experienced a 70% drop in LNP AUC and CARPA events by Dose 2–3 due to anti-PEG IgM. Provide quantitative bridging evidence that switching from C18 DSPE-PEG to C14 DMG-PEG eliminates ABC across chronic repeat dosing beyond 12 weeks.",
+        "reviewerConcernZh": "FDA 担忧切换 C14 PEG 只是把抗 PEG 免疫爆发从第 2 针推迟到第 6–8 针，在需终身给药的代谢病中仍会出现迟发性疗效崩塌或补体休克。",
+        "rebuttalStrategyZh": "提交 NHP 连续 12 剂（6 个月）C14 vs C18 头对头重复给药 PK/补体/抗 PEG IgM/IgG 完整对比（C14 组 AUC 留存率 >85%、补体激活降低 >75%），叠加 Phase 1b 处方桥接队列中患者连续 6 剂（18 周）无 AUC 衰减与无 CARPA 复发的实测数据，以及双轨免疫原性 PopPK 模型。",
+        "fallbackPlanZh": "同意在 Phase 3 设置第 12 周与第 26 周独立的盲态 PK 与抗 PEG/抗酶免疫原性期中监控节点（DSMB 审阅），并前置写入高滴度抗 PEG 患者调整输注速率与强化预处理的应急 SOP。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "In your repeat-dose mRNA-LNP regimen, justify the selection of Q3W over Q2W dosing regarding prevention of acute metabolic decompensation events (MDEs), and clarify how CRIM-negative patients will be monitored for neutralizing immunity against the translated intracellular enzyme.",
+        "reviewerConcernZh": "EMA 重点审查给药间隔拉长后在儿童感染发热等高代谢应激窗口是否仍具足够保护力，以及基因完全缺失型患者的长期免疫逃逸/中和风险。",
+        "rebuttalStrategyZh": "展示经 Phase 1/2 实测底物曲线校验的 11 天胞内酶 PK/PD 模拟，证明 Q3W 谷值酶活性仍可维持毒性代谢底物压制 >72% 并对应 ≥65% 的年化 MDE 风险降幅；对 CRIM 阴性亚组承诺全员开展抗表达酶 ADA/NAb 与外周血 ELISpot 长期追踪，并披露目前无持续性 NAb 导致失效的证据。",
+        "fallbackPlanZh": "在协议与拟定 SmPC 中纳入弹性个体化调整选项：对极重度表型或频繁发生应激性 MDE 的个体，允许医师在监测底物与肝酶前提下由 Q3W 缩短至 Q2W。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Pre-existing anti-PEG antibodies vary across regions due to lifestyle and prior mRNA vaccine exposure. Please assess whether Japanese patients exhibit different baseline anti-PEG titers and confirm whether the premedication and infusion-rate schedule require regional adaptation.",
+        "reviewerConcernZh": "PMDA 关注区域人群预存抗 PEG 抗体基线分布差异对首剂 CARPA 及后续 ABC 效应的影响。",
+        "rebuttalStrategyZh": "汇总全球（含亚洲队列）基线预存抗 PEG IgM/IgG 滴度分布与首剂补体 C3a/C5b-9 及输注反应相关性分析，证实采用 C14 DMG-PEG 配合 2 小时阶梯缓慢输注与标准预处理后，低中滴度预存抗体不影响首剂安全与肝内表达。",
+        "fallbackPlanZh": "在日本参与全球关键试验的前 3 例患者实施住院 24 小时首剂补体与生命体征哨兵观察，平稳通过后无缝转为常规门诊输液流程。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "MRNA-310-BRG-102: C14 DMG-PEG Formulation Rescue, Q2W vs Q3W Interval Optimization & Dual-Immunogenicity Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在 9 个月内完成 C14 DMG-PEG2000 新处方消除抗 PEG ABC/CARPA 效应的人体实证验证，同步通过 11 天胞内酶动力学锁定进入 Phase 3 的最优给药间隔（Q3W vs Q2W）并校验双免疫原性检测体系。",
+      "designSummaryZh": "开放标签、多周期、队列递增与给药间隔对比桥接研究（含 2 小时阶梯缓慢输注与抗组胺+短期低剂量地塞米松预处理），涵盖由原 C18 处方出现 ABC 效应转入 C14 新处方的“救援队列”与初治“间隔优化队列”（Q3W vs Q2W），随访至少 6 个连续周期（18–24 周）。",
+      "cohortsAndSampleSizeZh": "总计 N=24 例罕见代谢病患者（≥6 岁，后阶梯下延至 1–5 岁 N=6）：队列 A（原 C18 ABC 阳性转入 C14 0.45 mg/kg Q3W，N=6）；队列 B（初治 C14 0.45 mg/kg Q3W，N=9）；队列 C（初治 C14 0.45 mg/kg Q2W，N=9）。",
+      "pkSamplingAndBioanalysisZh": "第 1、3、6 周期采集 0–48 h 密集血浆 LNP 可电离脂质（LC-MS/MS）与 mRNA（RT-qPCR）；各周期 D1/D3/D7/D14/D21 采集血浆毒性代谢底物；全程采用无 PEG 缓冲液 ECL 监测抗 PEG IgM/IgG 滴度、补体 C3a/SC5b-9 以及抗翻译酶 ADA/NAb 与 ELISpot。",
+      "goNoGoCriteriaZh": "Go 标准：（1）队列 B/C 第 3 与第 6 剂 LNP/mRNA AUC 较首剂留存率均值 ≥75% 且高滴度抗 PEG IgM 阳性率 <15%；（2）无 ≥3 级 CARPA 事件；（3）Q3W 组稳态谷值毒性底物降幅 ≥70%（与 Q2W 差值 <10%）且无药物相关 3 级肝酶升高。",
+      "timelineAndCostImpactZh": "总周期 9 个月（第 3 周期即开展中期 Go/No-Go 审阅，约第 4.5 个月定夺 Phase 3 间隔）、预算约 850 万美元；彻底排除 Phase 3 中途因 ABC/CARPA 暴雷夭折的致命风险。"
+    }
+  }
 }

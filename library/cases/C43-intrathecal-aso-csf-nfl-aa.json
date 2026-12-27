@@ -256,5 +256,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C43-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Spinraza（nusinersen，NDA 209531，2016 年获批；后经 DEVOTE 研究于 2024–2025 年获批 50 mg/28 mg 高剂量方案）确立了鞘内 ASO 极长 CSF 半衰期（135–177 天）及新生儿至成人全年龄 12 mg (5 mL) 固定剂量范式；Qalsody（tofersen，NDA 215887，2023 年获批）采用 100 mg (15 mL) 推注前抽除 ~10 mL CSF 的精准容积平衡操作。",
+        "titleZh": "全年龄/全体重 100 mg 固定鞘内剂量 vs 按体重缩放及 CSF 置换容积工程",
+        "titleEn": "Flat 100 mg Intrathecal Dosing Across Body Weights & CSF Volume Replacement Engineering",
+        "triggerContextZh": "NEURO-108 进入 Phase 2b 准备覆盖体重跨度 42–115 kg 的成年及青少年患者，临床开发与儿科顾问爆发分歧：儿科团队按全身单抗惯性要求“低体重患者减半至 50 mg 以防脊髓局部中毒”；而神经外科专家担忧 15 mL 推注容积不预先抽除等量 CSF 会诱发急性颅内压飙升与剧烈腰穿后头痛。定量药理必须拿出脑脊液生理容积依据定夺。",
+        "downstreamCascadeZh": "若按体重给低体重患者盲目减半，由于人类 2 岁以上中枢 CSF 总容积（~130–150 mL）与体重几乎无关，减量将直接导致脊髓与脑皮层 ASO 组织浓度腰斩、靶蛋白敲降不足；反之若推注容积与 CSF 抽除操作不标准化，会显著放大神经根炎与颅内高压不良事件。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Clinical Operations",
+          "CMC / Biopharmaceutics"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用基于 NHP 脊髓/皮层组织解剖分布的鞘内多室生理 PK（IT-PBPK）模型，验证体重对脑脊液分布容积（V_CSF）与组织暴露的影响，并评估 15 mL 推注容积对头端（rostral）脑皮层弥散效率的增益。",
+          "clinicalBurdenSavedZh": "免除在青少年与低体重成人中开展多档体重缩放剂量探索队列，锁定全球统一 100 mg (15 mL) 预充单剂量规格。",
+          "residualRiskZh": "极少数伴严重脊柱侧弯或椎管狭窄的患者存在局部 CSF 流动受阻，导致腰段局部高浓度滞留及无菌性脑膜炎风险升高。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 42–115 kg 跨体重区间鞘内注射 NEURO-108，团队应如何锁定给药剂量与腰穿置换 SOP？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按 1.5 mg/kg 体重精准床旁配液注射，同时为降低穿刺感染风险取消鞘内推注前的 10 mL CSF 抽除步骤",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "脑脊液容积不随成人/青少年体重线性放大，按 mg/kg 会导致低体重患者脑内暴露不足、高体重患者局部脊髓过载；省略 CSF 抽除直接推注 15 mL 更会诱发急性颅内压增高。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "全人群采用 100 mg (15 mL) 固定鞘内剂量，强制推注前抽除 ~10 mL CSF 并匀速给药，辅以谷浓监测",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格基于 CSF 生理容积恒定规律及 Qalsody/Spinraza 获批范式：固定 100 mg 保证各体重患者脊髓与皮层靶点暴露一致，15 mL 体积利于药物沿神经轴向头端弥散，先抽 ~10 mL CSF 则有效维持鞘内压力平衡。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将制剂高度浓缩至 2 mL 小体积高渗原液推注，以期直接跳过 CSF 置换操作并简化临床腰穿流程",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过小的推注容积与过高局部渗透压会导致 ASO 局限滞留于腰骶段马尾神经附近，既显著降低向颈髓与大脑皮层的头端分布，又大幅推高腰段神经根炎风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 IT-PBPK 与 PopPK 模型中检验体重（WT）与年龄对 V_CSF 及 CSF 清除率的影响（预期幂指数接近 0）；所有腰穿给药前抽取 10 mL CSF（同时留作 PK、靶蛋白、总蛋白与细胞计数检测，一举两得免额外穿刺），随后 1–3 分钟推注 100 mg/15 mL 等渗人工脑脊液缓冲制剂。",
+        "crossFunctionalAlignmentZh": "临药、CMC 与临床运营共同编撰《鞘内腰穿给药与 CSF 样本采集标准图解手册》，对全部研究中心的神经科医师与介入放射科开展实操认证，杜绝给药速度过快与抽液不足。",
+        "referenceAnchor": "Spinraza NDA 209531 (2016) / High-Dose DEVOTE & Qalsody NDA 215887 (2023) USPI Sec 2"
+      },
+      {
+        "issueId": "C43-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于鞘内 ASO 超长 CSF 消除半衰期（约 95 天）与腰穿后 CSF 细胞/蛋白一过性升高所带来的独特临床运营与安全性权衡推导：降低给药频次（如改为 Q3M/Q4M）虽然减轻患者腰穿痛苦，却可能牺牲快速靶点敲降速度。",
+        "titleZh": "负荷期 Q14D × 3 冲刺 vs Q28D/Q90D 维持平衡：克服 95 天 CSF 半衰期的达稳延迟与脊髓炎预警",
+        "titleEn": "Loading (Q14D×3) vs Maintenance Interval Optimization: Balancing Tissue Steady-State & Myelitis",
+        "triggerContextZh": "临床运营看到 NEURO-108 的 CSF 终末半衰期长达 95 天，力主“取消前 3 次 Q14D 密集负荷腰穿，直接从 Day 1 起就按每 3 个月（Q3M）打一针，患者依从性会好得多”。然而神经免疫安全监测小组却提出相反担忧：Q14D 密集负荷在第 4–12 周使部分患者 CSF 白细胞升至 35–80/µL、蛋白升至 95 mg/dL，甚至出现 2 例可逆性脊髓炎/神经根炎。",
+        "downstreamCascadeZh": "若取消负荷直接 Q3M，脊髓组织需长达 12–16 个月才逼近稳态，对于中位生存期仅 2–4 年的快速进展型神经退行性疾病等于白白错失黄金救治窗；反之若维持期仍过于频繁导致 CSF 局部累积过高，神经炎症事件会威胁获益-风险比。",
+        "involvedGroups": [
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用 CSF–脊髓组织–靶蛋白–血浆 NfL 级联 PK/PD 模型，对比“Q14D×3 负荷 → Q28D 维持”与“无负荷 Q3M”达到 40% CSF 靶蛋白降幅及 50% NfL 降幅所需时间（月）及对应的 CSF 峰/谷浓度。",
+          "clinicalBurdenSavedZh": "以定量模型模拟精准锁定负荷针数与维持间隔，避免在罕见神经病患者中浪费稀缺受试者开设 3 个不同频率的长期头对头队列。",
+          "residualRiskZh": "CSF 细胞增多与脊髓炎属于低频免疫介导/局部浓度叠加事件，尚无精准的单一 CSF 浓度截断阈值能 100% 预测个体发病。"
+        },
+        "miniDecision": {
+          "promptZh": "在快速达效需求与腰穿负担、CSF 神经炎症安全之间，最稳健的负荷与维持给药设计是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "鉴于 CSF 半衰期长达 95 天，直接取消前 3 次 Q14D 负荷腰穿并以 Q3M 维持起步以最大限度压低 CSF 蛋白",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 95 天 CSF 终末半衰期下取消负荷会使有效组织浓度延迟逾半年才达标，在 28–52 周关键临床读出期内几乎注定错过 NfL 拐点与临床功能获益。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将单次负荷剂量翻倍至 200 mg 并加密为 Q7D × 4 冲击给药，力争在 4 周内将靶蛋白敲降推升至 80%",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过高的局部 CSF 峰浓度会大幅推升脊髓炎、视乳头水肿与重度脑膜炎风险，极易触发 FDA 临床暂停（Clinical Hold）。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "保留 Q14D×3 负荷 + Q28D 维持并配 CSF 安全红线/MRI 干预路径，延展期再探索 Q8W/Q12W 降频",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "兼顾快速起效（4–6 周切入靶蛋白敲降平台）与安全可控：用标准化负荷后稳健维持赢得关键试验读出，同时在长期稳态后通过 PK/NfL 监测科学验证是否可降频减负。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建三室鞘内 PK（腰段 CSF、头端 CSF、脊髓/脑实质慢平衡室）联动靶蛋白间接抑制（t1/2,protein ≈ 14 天）与下游血浆 NfL 衰减模型（t1/2,NfL ≈ 4–6 周）；设立前瞻性 CSF 安全监测红线（出现新发感觉/运动神经根症状即行增强脊髓 MRI 并酌情启用短期糖皮质激素与暂停给药）。",
+        "crossFunctionalAlignmentZh": "临药与医学、临床运营共同建立“腰穿前 CSF 常规检查即刻审阅流程”和集中神经影像安全裁决委员会，确保罕见神经炎症病例得到及时规范处理且不误停稳定获益患者。",
+        "referenceAnchor": "Qalsody (tofersen, NDA 215887) VALOR Schedule & USPI Section 5.1 Myelitis/Radiculitis"
+      },
+      {
+        "issueId": "C43-ISS-3",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管里程碑：FDA 于 2023 年 4 月 25 日在 VALOR 28 周临床主终点未达标（p>0.05）的情况下，依据血浆 NfL 较安慰剂相对降幅 ~60% 及四级因果链证据授予 Qalsody（tofersen，NDA 215887）加速批准，确证性 PMR 为症状前携带者 III 期 ATLAS 研究；EMA CHMP 亦于 2024 年 2 月给予特殊情况下上市许可（MA under exceptional circumstances）积极意见。",
+        "titleZh": "28 周功能量表未达标（p=0.19）下的血浆 NfL 加速批准（AA）攻坚与确证性 PMR 谈判",
+        "titleEn": "Accelerated Approval via Plasma NfL Despite p=0.19 Functional Endpoint & Confirmatory PMR",
+        "triggerContextZh": "NEURO-108 Phase 2b 在 28 周主终点临床功能量表仅呈现数值趋势（p=0.19），但 CSF 靶蛋白大降 42%、血浆 NfL 较安慰剂狂降 62%，且 52 周开放标签延展（早治疗 vs 延迟启动组）功能评分持续拉开显著差距。高管迫切希望立即以血浆 NfL 冲击 FDA 加速批准，但外部顾问警告“在 FDA 2023 年加速批准改革法案（FDORA）生效后，未启动确证性试验前递交 NDA 极易被直接拒收或 AdComm 投票否决”。",
+        "downstreamCascadeZh": "若缺乏严谨的“PK → CSF 靶蛋白 → 血浆 NfL → 52 周临床功能”四级定量因果链模型及已启动入组的确证性试验，PCNS 咨询委员会（AdComm）极易将 28 周 p=0.19 判定为临床无效，导致整个项目折戟。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "定量验证：为何靶蛋白下降需 12–16 周才充分转化为轴突损伤停止（NfL 暴跌），而神经功能评分的组间分离滞后至 36–52 周才充分显现，并证明个体 NfL 降幅可稳健预测 52 周功能保留与生存获益。",
+          "clinicalBurdenSavedZh": "以经定量因果链锚定的血浆 NfL 作为“合理可能预测临床获益”的替代终点提前 2–3 年获批上市，同时避免在已证实巨大生物标志物获益的致命罕见病中重复安慰剂对照症状期试验。",
+          "residualRiskZh": "FDORA 赋予 FDA 强制要求“获批时确证性试验已在进行中”的权力；若确证性试验未能如期兑现临床获益，面临快速撤市（withdrawal）风险。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 28 周功能量表 p=0.19 但血浆 NfL 降幅达 62% 的极具张力数据，如何构建可通关 FDA AdComm 与 EMA 的注册包？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "交付四级 PK–CSF–NfL–52 周功能联合因果模型，同步启动症状前确证性试验（类 ATLAS）冲刺加速批准",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Qalsody（NDA 215887）成功路径并契合 FDORA 新规：以严谨定量药理阐明 28 周滞后机理，用 52 周早/晚启动对比叠加已入组确证性 PMR 赢得 FDA 加速批准与 EMA 特殊批准。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅提交 28 周血浆 NfL 统计学 p 值申报加速批准，承诺等 NDA 获批并产生销售回款后再启动确证性试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "违背 FDORA 对加速批准确证性试验“批准前已启动（underway）”的硬性监管预期，且缺乏定量因果链支撑的单一生物标志物极难过关 PCNS AdComm。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将 28 周功能量表 p=0.19 判定为临床失败，主动放弃加速批准并重启一项 78 周症状期安慰剂对照 III 期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在致命遗传罕见病中，面对 62% 的 NfL 降幅与 52 周延迟启动组功能差距，要求症状期患者再接受 1.5 年纯安慰剂既面临严峻伦理与入组阻力，又白白推迟患者获益 3 年。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立序贯/联合非线性混合效应模型：（1）CSF 暴露 → 靶蛋白降幅（IC50）；（2）靶蛋白降幅 → 血浆 NfL 衰减速率（Emax 模型，SimOA 超敏检测经全面分析验证）；（3）动态 NfL(t) → 功能量表斜率改变（纵向混合效应模型）与无呼吸机生存 TTE 模型，输出基线 NfL 校正的 52 周早启 vs 延启模拟对比。",
+        "crossFunctionalAlignmentZh": "临药、统计、生物分析（NfL SimOA 检测全面验证报告）与监管事务在 Pre-NDA 会议前完成 AdComm 模拟答辩，确保向 FDA 与 EMA 同步提交一致的生物标志物因果链证据。",
+        "referenceAnchor": "Qalsody (tofersen) FDA NDA 215887 Accelerated Approval (Apr 2023) & EMA CHMP Positive Opinion (Feb 2024)"
+      },
+      {
+        "issueId": "C43-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于鞘内 2'-MOE Gapmer ASO（如 nusinersen/tofersen）极低全身暴露特征与 FDA 2024 寡核苷酸指南推导：鞘内 100 mg 给药后经蛛网膜颗粒缓慢渗入血浆，血浆 Cmax 极低但半衰期长达 48 天，需科学划定全身肾毒性/血小板监测与 DDI/TQT 豁免边界。",
+        "titleZh": "鞘内渗漏至全身血浆的 48 天长半衰期评估：TQT/DDI 豁免与肾脏/血小板安全监测边界",
+        "titleEn": "Systemic Spillover (Plasma t1/2 ~48d): Justifying TQT/DDI Waivers While Bounding Renal/Platelet Safety",
+        "triggerContextZh": "虽然 NEURO-108 是局部鞘内注射，但 Phase 2b 血浆密集采样显示给药后 3 小时即在血浆检出药物，且血浆终末半衰期长达 48 天（源源不断由 CNS 组织回流血浆并经肾脏慢速排泄）。外部毒理顾问担忧“2'-MOE ASO 类别存在肾小管蓄积、凝血时间延长及血小板减少风险”，而项目经理则急切询问能否彻底豁免全身 DDI、TQT 与肾损/肝损专门研究。",
+        "downstreamCascadeZh": "若盲目以“局部鞘内给药”为由忽略血浆回流监测，将遗漏 2'-MOE ASO 类别的肾蛋白尿与血小板安全警告（如 Spinraza USPI Section 5 强制要求每次给药前查尿蛋白、血小板及凝血）；反之若按全身小分子去补做全套 DDI/TQT/肾损试验，又将造成巨大资源浪费。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用 CSF–血浆双室 PopPK 模型量化鞘内给药后的全身最大暴露（对比静脉给药 ASO 的毒性阈值安全边际），支持豁免 CYP DDI、独立 TQT 及专门肝损研究。",
+          "clinicalBurdenSavedZh": "豁免独立 TQT、临床 CYP DDI 及专门肝/肾损伤试验（合计节省 >550 万美元），仅保留临床常规安全监测与 Phase 3 稀疏血浆 PK。",
+          "residualRiskZh": "抗 ASO 抗药抗体（ADA）偶尔在血浆或 CSF 中检出，虽通常不中和小核酸杂交活性，但可能改变血浆表观表征或关联局部炎症反应，需在稳态期持续监测。"
+        },
+        "miniDecision": {
+          "promptZh": "如何依据 FDA 2024 寡核苷酸指南，科学处置 NEURO-108 鞘内给药后血浆长半衰期（48 天）引发的全身安全与临床药理豁免争议？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "鉴于血浆终末半衰期长达 48 天，安排全套独立健康人 TQT、临床 CYP3A4 DDI 及专门轻/中/重度肾损研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "鞘内 100 mg 的绝对全身血浆 Cmax 极低，且核酸酶代谢不走 CYP、多聚阴离子不阻滞 hERG；对致命罕见神经病鞘内药物开展健康人 TQT/肾损试验既无科学必要亦难以操作。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 CSF–血浆双室模型论证低全身暴露豁免 TQT/DDI/器官损研究，同时前置每次给药前血小板、凝血及尿蛋白监测",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准对标 Spinraza/Qalsody 监管先例与 FDA 2024 寡核苷酸指南：果断豁免无价值的传统小分子全身临药试验，同时对 2'-MOE ASO 类别特异的肾与凝血/血小板安全风险给予充分主动管控。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "主张鞘内局部给药无需关注全身分布，在 Phase 3 中取消血浆 PK 采样以及常规肾蛋白尿和凝血实验室核查",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽视 2'-MOE ASO 从 CSF 回流至肾脏皮质蓄积的类别毒性特征，将直接遭到 FDA 临床与药理毒理审评官的强烈反对并可能引发标签警告升级。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立同时拟合腰段 CSF（t1/2 ≈ 95 天）与血浆（Tmax ~3 h，t1/2 ≈ 48 天）的 PopPK 模型，计算全身血浆 Cmax 与 NHP 肾小管/血小板 NOAEL 暴露的安全倍数（目标 ≥10×）；在关键试验中规定每次鞘内注射前核查血小板、PT/aPTT 及定量尿蛋白，并在血浆与 CSF 同步验证抗 ASO ADA 检测法。",
+        "crossFunctionalAlignmentZh": "临药、非临床毒理与药物警戒（PV）协同编制《全身暴露安全边际与临药豁免论证专章》，在 EOP2 会议中一次性锁定 FDA 对“免除专门 TQT/DDI/肝肾损试验 + 保留类别安全实验室监测”的书面共识。",
+        "referenceAnchor": "FDA Oligonucleotide Clinical Pharmacology Guidance (Jun 2024) & Spinraza USPI Sec 5.1/5.2"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何打通“鞘内 CSF 浓度 → 脊髓靶蛋白敲降 → 血浆 NfL 暴跌 → 52 周临床功能斜率改善”四级定量因果链，以支撑 28 周加速批准？",
+        "clinicalBurdenReducedZh": "使项目得以凭借血浆 NfL 替代终点提前 2–3 年递交 AA，避免被迫重做 78 周安慰剂对照症状期试验。",
+        "dataInputsAndAssumptionsZh": "Phase 1/2b 纵向 CSF 药浓、CSF 靶蛋白、血浆 SimOA NfL 及 28/52 周功能量表；假设 NfL 下降直接反映运动神经元轴突退变减缓且滞后周期稳定。",
+        "ichM15CredibilityRiskZh": "极高决策后果 COU：需对 NfL 测量分析验证、基线 NfL 预后混杂校正及 28→52 周早/晚启动外推预测区间进行严苛的内部与外部敏感性核验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "100 mg (15 mL) 固定鞘内剂量在 42–115 kg 全体重区间及 Q14D×3 负荷 + Q28D 维持方案下的 CSF 与血浆暴露分布是否一致？",
+        "clinicalBurdenReducedZh": "免除按体重分组剂量探索，并量化低全身回流暴露以豁免独立 TQT、临床 CYP DDI 及专门肝肾损伤研究。",
+        "dataInputsAndAssumptionsZh": "腰穿前 CSF 谷浓（给药前 10 mL 抽液）及 0–48 h 血浆密集 + 长期稀疏 PK；假设腰段 CSF 与脊髓靶组织平衡动力学在全成人/青少年一致。",
+        "ichM15CredibilityRiskZh": "腰穿无法采集给药后高频 CSF 峰浓，CSF 初期分布与峰浓参数须借助非人灵长类（NHP）多部位 CSF/组织数据作贝叶斯先验约束。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "症状前基因携带者确证性 PMR 试验（类 ATLAS 设计）应如何设定血浆 NfL 触发随机化阈值、样本量与随访时长？",
+        "clinicalBurdenReducedZh": "精准富集即将临床发病的症状前携带者，将确证性试验样本量压缩至可行的 ~100–150 例规模并大幅提升把握度。",
+        "dataInputsAndAssumptionsZh": "自然史队列纵向血浆 NfL 上升轨迹与临床表型转化时间（phenoconversion）联合模型 + NEURO-108 干预下 NfL 抑制效应。",
+        "ichM15CredibilityRiskZh": "自然史队列中不同突变亚型（快进展 vs 慢进展）的 NfL 爆发窗差异极大，须按突变类型分层模拟防富集偏倚。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your Phase 2b trial did not achieve statistical significance on the primary 28-week functional endpoint (p=0.19). Provide rigorous mechanistic and quantitative justification that the 62% relative reduction in plasma NfL is reasonably likely to predict clinical benefit, and confirm the enrollment status of your confirmatory trial.",
+        "reviewerConcernZh": "FDA 神经科与统计审评官高度警惕“替代终点假阳性”，既要确认 NfL 处于疾病核心因果路径而非旁观者现象，又必须按 FDORA 核查确证性试验是否已实质性启动。",
+        "rebuttalStrategyZh": "递交四级定量模型与多维一致性证据：（1）血浆 NfL 降幅与 CSF 靶蛋白抑制呈明确单调暴露-效应关系；（2）基线校正后，早期启动组较延迟启动组在 52 周功能量表与生存/呼吸机指标上呈现跨终点一致分离；（3）提交 SimOA NfL 检测法全套分析验证报告及症状前确证性 PMR 试验已完成 IND 放行与首批中心启动的证明文件。",
+        "fallbackPlanZh": "若 FDA 要求强化长期获益证据，主动补充递交 78 周开放标签延展期全量数据与匹配自然史外部对照（按基线 NfL 与突变快慢分层）作为协同支持，并接受加速批准后年度进展核查条款。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Considering the 28-week randomized primary endpoint was missed and myelitis/radiculitis events were observed in the active arm, discuss whether Marketing Authorization under Exceptional Circumstances is justified and how CSF neuroinflammation will be mitigated in routine European clinical practice.",
+        "reviewerConcernZh": "EMA 没有美国式的纯替代终点加速批准机制，但可在超罕见严重疾病中采用“特殊情况下上市许可（MA under exceptional circumstances）”或“附条件许可（CMA）”，前提是获益-风险总体为正且神经炎症风险可控。",
+        "rebuttalStrategyZh": "以 52 周早启 vs 延启全量功能与呼吸机生存趋势结合 62% 血浆 NfL 暴跌证明临床获益的生物学真实性；针对脊髓炎/神经根炎，证实所有病例经及时 MRI 诊断与短期糖皮质激素干预均得到控制或缓解，并提供清晰的欧洲神经科安全监测指南。",
+        "fallbackPlanZh": "与 EMA 协商采用“特殊情况下上市许可”，承诺建立覆盖全欧洲用药患者的长期前瞻性观察性登记库（PASS/PAES）持续收集功能结局、NfL 与长期 CSF 安全性数据。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Only 5 Japanese patients were enrolled in your global Phase 2b study. Please justify why the fixed 100 mg (15 mL) intrathecal dose and CSF volume withdrawal procedure are safe and effective in smaller-stature Japanese patients without conducting a separate Japanese dose-finding study.",
+        "reviewerConcernZh": "PMDA 担忧日本患者身高体型偏小，固定 15 mL 鞘内推注容积与 100 mg 剂量是否增加腰穿后头痛、颅内压升高或马尾神经刺激风险。",
+        "rebuttalStrategyZh": "引用解剖学 MRI 影像测量与 PopPK 协变量分析证实：成人 CSF 容积与身高/体重相关性极弱，5 例日本受试者 CSF 谷浓、靶蛋白降幅（−44%）及血浆 NfL 降幅（−60%）与全球人群高度一致，且无严重颅内高压事件。",
+        "fallbackPlanZh": "承诺将日本患者纳入全球确证性 PMR 试验并在日本上市初期执行全病例上市后监测（All-Case PMS），重点跟踪腰穿容积耐受性与 CSF 蛋白/细胞变化。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "NEURO-108-CONF-301: Biomarker-Triggered Presymptomatic Confirmatory Phase 3 & Maintenance Interval Optimization Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "作为支撑 FDA 加速批准的法定确证性 PMR 研究（参照 Qalsody ATLAS 范式），在血浆 NfL 升高触发的症状前致病基因携带者中确证早期鞘内 NEURO-108 干预延缓临床发病的决定性获益，并嵌套评估长期稳态后的给药间隔优化。",
+      "designSummaryZh": "两阶段、随机、双盲、假手术（sham-procedure）对照确证性设计：Part A 自然史前瞻性监测致病突变携带者的血浆 NfL（每月检测）；一旦盲态中心实验室确认血浆 NfL 较基线升高超过预设阈值（如 ≥30 pg/mL 且较个人基线升高 ≥10 pg/mL），立即 1:1 随机进入 Part B 双盲干预（NEURO-108 100 mg IT Q14D×3 负荷 → Q28D 维持 vs 假腰穿对照），主要终点为 12 个月内临床明确发病比例与至发病时间。",
+      "cohortsAndSampleSizeZh": "Part A 筛选入组 ~150 例无症状高外显率致病突变携带者；预计约 60–70 例在 24 个月内触发 NfL 阈值进入 Part B 随机双盲对照（1:1，每组 30–35 例，对临床发病风险降低 ≥65% 提供 >85% 统计把握度）；同步纳入症状期长期延展队列 N=40 探索 12 个月后 Q28D vs Q56D 稳态维持桥接。",
+      "pkSamplingAndBioanalysisZh": "每次给药前抽取 10 mL CSF 用于超敏杂交 ELISA 药物浓度（LLOQ 0.5 ng/mL）、靶蛋白定量、白细胞/总蛋白监测及抗 ASO ADA 检测；每月采集外周血采用经验证 SimOA 平台测定血浆 NfL（批间 CV <8%）；Part B 首剂与第 4 剂同步采血追踪 0–24 h 血浆回流 PK。",
+      "goNoGoCriteriaZh": "确证转正标准：Part B 中 NEURO-108 组 12 个月临床发病率较假手术对照组呈现统计学显著下降（双侧 p<0.05）且伴随血浆 NfL 持续压制 ≥50%；长期降频维持队列 Go 标准为 Q56D 组第 24 个月血浆 NfL 维持在基线水平波动 <15% 且无靶蛋白反弹。",
+      "timelineAndCostImpactZh": "在加速批准 NDA 递交前完成首批 15 家国际中心启动与首例入组（满足 FDORA 法定门槛），总执行周期约 3.5–4 年、预算约 4,800 万美元；精准 NfL 富集相比无富集症状前研究减少 >60% 样本量并提前 2 年锁定完全批准转正。"
+    }
+  }
 }

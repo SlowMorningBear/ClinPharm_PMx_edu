@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C21-ISS-01",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Cabenuva（cabotegravir/rilpivirine IM，NDA 212888，2021/2022 年获批 Q1M/Q2M）与 Sunlenca（lenacapavir SC，NDA 215973，2022 年 12 月获批 Q6M）真实 FDA 审批与 USPI 标签先例：针对翻转动力学漫长亚治疗耐药长尾（数月至 1 年），FDA 高度依赖 PopPK 模拟确立 ±7 天错针宽容窗、超期漏针口服桥接与重新负荷算法。",
+        "titleZh": "翻转动力学耐药长尾（PK Tail）建模：定标 ±7 天给药窗、漏针口服桥接与停药转轨规则",
+        "titleEn": "Flip-Flop PK Resistance Tail Modeling: Defining ±7-Day Window, Oral Bridging & Discontinuation Algorithms",
+        "triggerContextZh": "LAI-600（600 mg IM Q8W，储库吸收半衰期 42 天 vs 系统消除半衰期 2 天）进入 NDA 审评，FDA 抗病毒部指出：一旦患者漏针或停药，血药浓度将长达 4–9 个月滞留于耐药选择窗口（166–664 ng/mL，即 1× 至 4× PA-IC90）。审评官要求用定量模拟精确回答：最多允许晚打几天？计划延误 2 个月如何用 30 mg QD 口服片桥接？未计划漏针超过多久必须重新给予双倍负荷注射？",
+        "downstreamCascadeZh": "若 USPI Section 2 的漏针管理算法存在漏洞或缺乏严谨 PopPK 暴露支撑，现实世界中 HIV 患者漏针将迅速诱发耐药突变株（如整合酶/衣壳耐药），不仅摧毁药物临床口碑，还可能招致 FDA 强制要求加设 REMS 风险管控计划。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在不同延迟天数（+7、+14、+28、+56 天）下，第 5 百分位患者谷浓度何时跌破 4× PA-IC90（664 ng/mL），以及启用 30 mg QD 口服桥接或重新负荷注射的精确临界天数是哪一天？",
+          "clinicalBurdenSavedZh": "彻底免除在伦理上绝对禁止开展的“故意让 HIV 患者停针/漏针以测试耐药爆发时间”的临床试验，100% 通过 PopPK 模拟赢得完整 USPI Section 2 漏针决策表。",
+          "residualRiskZh": "部分高清除率或高 BMI 吸收极慢患者处于第 5 百分位下尾端，其实际耐药宽容窗口比典型患者更窄，须采用第 5 百分位（而非中位数）保守定标。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 要求为 LAI-600 制定完整漏针与停药转轨算法，而临床试验中绝大多数受试者均按期注射缺乏长期漏针实测数据时，应采用何种定量策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按群体中位数暴露模拟设定 ±21 天宽松错针窗以最大化门诊预约的灵活性",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "抗逆转录病毒治疗必须按暴露分布低尾端（第 5 百分位）兜底而非按中位数定标；±21 天窗口会让 15%–25% 低谷浓患者跌入 166–664 ng/mL 耐药选择区，大幅推高病毒学反弹与耐药突变风险。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "规定只要超期晚打超过 1 天即须住院重新启动完整口服导入与双倍负荷注射",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过度严苛且背离 42 天长吸收半衰期翻转动力学的真实缓释缓冲特性，会导致门诊预约频繁崩溃、医疗负担暴增并迫使患者退回每日口服方案。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "按第 5 百分位保守定标 ±7 天给药窗、口服 30 mg 桥接与超 1 月再负荷算法",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格遵循 Cabenuva（NDA 212888）与抗病毒 FDA 监管金标准：以第 5 百分位谷浓不低于 4× PA-IC90（664 ng/mL）为铁律，既保留 ±7 天人性化临床操作窗，又通过口服 30 mg QD 桥接和 1 个月重新负荷界值彻底封堵耐药长尾缺口。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "基于 N=1,200 翻转动力学 PopPK 模型（ka 含 BMI 与性别协变量，伴显著储库 IIV）对 5,000 例虚拟患者（含 BMI ≥30 亚组）模拟晚针 7、14、21、28、56 天及停针后 52 周的浓度轨线，精准定位第 5 百分位 Ctrough 跌破 664 ng/mL 的临界天数，并验证 30 mg QD 口服桥接及延迟 >1 个月重新注射负荷（600 mg 第 0、4 周）可在 48 小时内迅速把暴露拉回保护线以上。",
+        "crossFunctionalAlignmentZh": "与临床开发、医学事务及标签团队将 PopPK 模拟结果转化为一页式临床决策树（计划延误 vs 意外漏针 vs 永久停药），并提前通过 FDA Type C 会议确认第 5 百分位保守标准与耐药监测要求。",
+        "referenceAnchor": "Cabenuva (NDA 212888, 2021/2022) & Sunlenca (NDA 215973, 2022) FDA PopPK-Driven Missed-Dose & Oral Bridging USPI Algorithms"
+      },
+      {
+        "issueId": "C21-ISS-02",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Cabenuva（NDA 212888）Phase 3（FLAIR/ATLAS/ATLAS-2M）真实临床药理重大发现：高 BMI（≥30 kg/m²）与女性患者臀肌皮下脂肪较厚，常规 1.5 英寸针头易将混悬液误注入血供贫乏的皮下脂肪而非臀中肌深层，导致吸收速率 ka 下降 ~40%–45%、首剂后早期谷浓偏低并显著增加早期病毒学失败风险，最终促使 FDA USPI 明确推荐高 BMI 患者改用 2 英寸加长针头。",
+        "titleZh": "高 BMI 与女性臀肌吸收减速危机：2 英寸针头规范与首剂负荷双保险防早期失败",
+        "titleEn": "High-BMI & Female Absorption Slowdown: 2-Inch Needle Guidance & Loading Strategy Against Early Failure",
+        "triggerContextZh": "Phase 3 期中 PK-病毒学失败复盘惊现聚集性信号：确诊的 9 例早期病毒学失败（第 8–24 周）中，有 7 例为 BMI ≥30 kg/m² 的女性患者！PopPK 协变量分析证实：BMI ≥30 kg/m² 与女性使储库吸收速率常数 ka 下降约 40%–45%，导致第 1–2 针后血药浓度爬升极慢，第 8 周谷浓度落入 1×–3× PA-IC90 危险区。",
+        "downstreamCascadeZh": "在欧美 HIV 患者中 BMI ≥30 kg/m² 占比超过 30%；若不能从给药技术（针头长度）与负荷方案双管齐下修复高 BMI 早期低谷浓，FDA 极可能在高 BMI 人群加上“不推荐使用”或黑框警告，重创核心市场。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在 BMI ≥30 kg/m² 患者中，改用 2 英寸（51 mm）加长肌注针头确保深部臀肌注射，配合第 0、4 周双负荷注射（或 4 周口服导入），能否将第 8 周第 5 百分位 Ctrough 稳定推升至 ≥664 ng/mL？",
+          "clinicalBurdenSavedZh": "通过 PopPK 模拟叠加 Phase 3 修正方案后采用 2 英寸针头患者的实测 PK 子集对比，免除专为肥胖人群重做大型 III 期随机试验。",
+          "residualRiskZh": "即使换用 2 英寸针头，极重度肥胖（BMI >40 kg/m²）臀部皮脂厚度仍可能超过 50 mm，需在操作规范中明确腹臀肌（Ventrogluteal）优先注射位点。"
+        },
+        "miniDecision": {
+          "promptZh": "发现 Phase 3 早期病毒学失败高度聚集于 BMI ≥30 kg/m² 女性且源于 ka 下降 40%–45%，临床药理应立即主导哪项组合干预？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "高 BMI 规范 2 英寸腹臀肌针头联合第 0/4 周双负荷并以更新 PopPK 实测确证",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直击“皮下脂肪误注致早期吸收过慢”的物理与药代根因：2 英寸针头+腹臀肌位点显著改善肌内储库血供并恢复 ka，叠加第 0、4 周双负荷快速拉升初期血浓，与 Cabenuva NDA 212888 的成功监管路径完全一致。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "对 BMI ≥30 kg/m² 患者将维持剂量翻倍至 1,200 mg 单针肌注以补偿吸收偏慢",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "高 BMI 仅减慢吸收速率 ka 而不增加系统总清除率，稳态总暴露（AUC）本身并未降低；翻倍至 1,200 mg 会导致稳态后期剧烈蓄积毒性，且单次 6 mL 肌注远超人体 3 mL 单侧耐受极限。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 NDA 说明书适应症项下直接将 BMI ≥30 kg/m² 肥胖人群列为绝对使用禁忌",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "将占欧美 HIV 人群三分之一以上的肥胖患者一刀切排除在标签之外属于商业自杀，且完全忽视了通过加长针头与负荷即可轻松解决的工程事实。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PopPK 模型中引入“针头长度（2 英寸 vs 1.5 英寸）× BMI 交互项”对 ka 的修正效应，模拟 BMI 30–40 kg/m² 女性接受“第 0、4 周 600 mg 负荷 + 2 英寸腹臀肌针头”后的第 4、8、16、48 周第 5 百分位 Ctrough，证实早期低谷浓缺陷被完全消除且稳态第 48 周 Cmax 无蓄积过冲；在 Phase 3 扩展队列收集 ≥40 例改用 2 英寸针头的高 BMI 患者实测 PK 进行验证。",
+        "crossFunctionalAlignmentZh": "与器械包装团队立即在商业化给药盒中预配 1.5 英寸与 2 英寸双规格针头（或明确药房配发指令），联合临床运营对全部研究中心护士重新开展腹臀肌 Z-track 注射认证培训。",
+        "referenceAnchor": "Cabenuva (NDA 212888) High-BMI Absorption Slowdown PopPK Analysis & 2-Inch Needle USPI Recommendation"
+      },
+      {
+        "issueId": "C21-ISS-03",
+        "stage": "Phase 1b / 2",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于水相纳米晶体混悬长效注射剂（LAI Nano-Suspension）工艺放大中的核心生物药剂学规律衍生的情景：湿法研磨放大导致的粒径分布（PSD，D50/D90）微小漂移会通过 Noyes-Whitney 溶出方程直接改变体内翻转吸收速率 ka 与给药周期谷浓度。",
+        "titleZh": "纳米混悬液放大粒径（PSD）漂移危机：以 IVIVC 与 PopPK 敏感性锁定商业研磨规格",
+        "titleEn": "Nano-Suspension Milling Scale-Up PSD Drift: Setting Commercial Particle-Size Specs via IVIVC & PopPK",
+        "triggerContextZh": "从 Phase 2 小试湿法研磨放大至 Phase 3 商业化大罐研磨后，CMC 报告纳米晶中位粒径 D50 从 210 nm 轻微飘移至 265 nm（+26%）、D90 从 420 nm 增至 590 nm。CMC 工艺经理认为仅差几十纳米且含量纯度 100% 合格，主张直接放行投入 Phase 3。",
+        "downstreamCascadeZh": "在翻转动力学主导的纳米混悬注射剂中，粒子比表面积缩小 25% 可使储库溶出速率 ka 下降 ~20%–30%：一方面拉低首剂与第 8 周谷浓度诱发早期失败，另一方面延长末期滞留长尾；一旦未经桥接即用于 Phase 3，商业批与临床批将产生系统性 PK 偏移甚至导致上市后批间疗效波动。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "多大的粒径偏移上限（如 D50 180–240 nm、D90 ≤480 nm）仍可使人体第 8 周 Ctrough 与稳态 AUC 的几何均值比落入 0.80–1.25 生物等效安全区内？",
+          "clinicalBurdenSavedZh": "以机制型肌注溶出 PBPK + 临床安全空间（Safe Space）定标商业研磨 PSD 放行限度，免除针对每次轻微工艺微调重做耗时 1 年的翻转长尾人体 BE 试验。",
+          "residualRiskZh": "肌内纳米晶还存在局部巨噬细胞吞噬与纤维包裹效应，体外溶出不能 100% 替代体内释放，至少须以 1 项涵盖粒径高低限批次的人体（或食蟹猴桥接）PK 验证锚定 IVIVC。"
+        },
+        "miniDecision": {
+          "promptZh": "面对商业化研磨批粒径 D50 增大 26%（210→265 nm）、CMC 希望直接放行进 Phase 3 的时间压力，临床药理应如何定夺？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "认可商业批含量纯度 100% 合格并直接放行 265 nm 粒径批次投入 Phase 3 试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "LAI 纳米混悬液的体内暴露曲线完全由局部溶出速率 ka 主导；未经验证即接受 +26% 粒径漂移相当于改变了核心缓释引擎，极易导致 Phase 3 早期低暴露失败及 FDA 对商业工艺一致性的严厉质疑。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以肌注溶出 PBPK 界定临床安全空间回调 210 nm 并用上下限桥接锁定 PSD 规格",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "将临床药理暴露底线（第 8 周 Ctrough 不跌破 664 ng/mL、AUC/Cmax 满足 80%–125%）反向映射为 CMC 粒径 D50/D90 与体外加速溶出放行限度，既阻止带病批次污染 Phase 3，又构建了 FDA 高度认可的临床相关性规格（Clinically Relevant Specifications, CRS）。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "因湿法研磨放大出现粒径漂移而暂停临床研发两年改做传统油溶液长效制剂",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "水相纳米晶混悬是实现 600 mg/Q8W 高载药与 42 天翻转半衰期的成熟技术，仅因研磨参数未回调便推翻平台重做剂型会造成巨大进度与资金损失。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建耦合 Noyes-Whitney 粒径溶出项（ka ∝ 1/D50^α）与翻转 PopPK 的肌注 PBPK 模型，进行多批次粒径（D50=150、210、265、320 nm）临床安全空间模拟，确立 D50 商业放行窗口（如 180–240 nm，D90 ≤480 nm）确保稳态 Cmax/Ctrough 波动 <±15%；配套开展 2 批次（目标批 vs 上限批）N=24 平行组人体 16 周相对生物利用度桥接验证 IVIVC 映射精度。",
+        "crossFunctionalAlignmentZh": "与 CMC 工艺工程团队联合建立“湿法研磨终点在线粒径监测 + 加速体外溶出度”双放行标准，并在 End-of-Phase 2 CMC/ClinPharm 联合简报中向 FDA 呈现临床相关性规格（CRS）数据包。",
+        "referenceAnchor": "Derived LAI Nano-Suspension CRS Scenario Grounded in FDA Long-Acting Injectable Bioequivalence & IVIVC Principles"
+      },
+      {
+        "issueId": "C21-ISS-04",
+        "stage": "NDA / BLA Filing",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 Sunlenca（NDA 215973，USPI 警示末次皮下注射后长达 9 个月内仍存 CYP3A DDI 风险）及 Cabenuva（禁用利福平等强效酶诱导剂）真实抗逆转录病毒长效制剂药理机制的高概率衍生情景：停针后长达数月的残余储库暴露带来极易被临床忽视的“延时双向 DDI 风险”。",
+        "titleZh": "停针后 6–9 个月“延时 DDI”隐患：强效诱导剂（利福平）与敏感底物长尾 PBPK 管控",
+        "titleEn": "Delayed Post-Discontinuation DDI Liability (6–9 Months): PBPK Management of Rifampin & Sensitive Substrates",
+        "triggerContextZh": "LAI-600 本身经 CYP3A4/UGT1A1 消除（强效诱导剂如抗结核药利福平可使口服 AUC 暴跌 65%），且同时为中度 CYP3A4 抑制剂。在 NDA 撰写阶段，安全与临床团队意识到两个棘手场景：（1）接受 Q8W 肌注的患者若突发结核病需用利福平，即使立刻停针，储库还在持续释放，暴露骤降如何处理？（2）停针 5 个月后患者启动狭窄治疗窗 CYP3A 底物（如他克莫司或直接口服抗凝药），体内残余 LAI-600 是否仍会触发临床显著 DDI？",
+        "downstreamCascadeZh": "若说明书仅按普通口服药逻辑写“合用期间注意 DDI”，而遗漏停针后长达数月的长尾残留 DDI 时间窗，上市后将爆发隐匿的器官移植排异/抗凝大出血或结核合并 HIV 治疗失败事件，招致 FDA 上市后安全警示更新。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "将临床口服利福平/咪达唑仑 DDI 锚定进 LAI 肌注储库 PBPK 模型后，末次注射后究竟经过几个月，强效诱导剂或中度 CYP3A 抑制的临床显著 DDI 风险才会降至安全阈值以下？",
+          "clinicalBurdenSavedZh": "彻底免除在长效肌注长尾期（第 3、6、9 个月）多次召回受试者反复服用咪达唑仑/利福平探针的冗长 DDI 临床试验。",
+          "residualRiskZh": "若 LAI-600 在体内存在长半衰期活性/抑制性代谢物，单靠母药浓度模拟可能低估尾期抑制时长，须先经质量平衡与 MIST 数据排除代谢物抑制贡献。"
+        },
+        "miniDecision": {
+          "promptZh": "如何以最高效率、高可信度量化 LAI-600 在肌注维持期及停针 1 年长尾期内的利福平受害 DDI 与中度 CYP3A 抑制施害 DDI，并写入 USPI Section 7？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "以短半衰期口服 DDI 校准 PBPK 并耦合 IM 翻转模型划定停针后延时 DDI 月数",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用短半衰期口服片高效、安全地测定真实体内酶诱导敏感度（fm）与 CYP3A 抑制 Ki（2 周即可完成洗脱），再通过肌注翻转储库 PBPK 模型精准投射至长达 1 年的肌注长尾期，明确界定“禁与强效诱导剂同用”及“末次注射后 X 个月内启动敏感 CYP3A 底物须监测/减量”的精准标签窗口，高度对标 Sunlenca PBPK 实践。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在健康受试者单次肌注后历时一年于第 1/3/6/9 月反复联用探针做实测 DDI",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "健康志愿者暴露于 1 年长尾抗病毒药合并反复利福平诱导不仅伦理负担重、脱落率极高，而且耗时超 18 个月严重延误 NDA 递交，完全违背 MIDD 减负理念。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "认为肌注绕开肠道首过效应故无需评估 CYP3A 诱导与抑制交互作用直接免标",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "尽管肌注绕过了首过效应，但肝脏 CYP3A4 清除仍受利福平强诱导（显著加速系统消除、拉低稳态谷浓触发 HIV 耐药），且系统残余浓度仍可持续抑制肝脏 CYP3A4 代谢伴随药物，零评估必遭 FDA 发回补做。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "先开展 2 项口服 30 mg 片临床 DDI 研究（利福平 600 mg QD 评估受害 fm；咪达唑仑评估施害 CYP3A 抑制 AUCR）校准 Simcyp PBPK 模型；随后将肌注翻转储库释放曲线接入模型，模拟末次 600 mg IM 后第 1、3、6、9、12 个月合用敏感 CYP3A 底物的 AUCR 动态衰减轨迹，以 AUCR 降至 <1.25 的精确月数（如第 6–9 个月）锁定 USPI Section 7 延时警示期。",
+        "crossFunctionalAlignmentZh": "与 DMPK、药物警戒及 HIV 临床专家共同制定“合并结核需用利福平时如何切换全效口服抗病毒方案”的床旁转轨指引，在 NDA 临床药理综述（Module 2.7.2）中完整呈现口服-肌注 PBPK 桥接验证包。",
+        "referenceAnchor": "Derived LAI Tail DDI PBPK Strategy Anchored to Sunlenca (NDA 215973, 9-Month Post-Dose CYP3A Warning) & FDA PBPK Guidance (2018)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "在翻转动力学（t1/2,abs=42 天）及 BMI/性别协变量影响下，错针宽容窗、口服桥接临界天数与停针耐药长尾持续多久？",
+        "clinicalBurdenReducedZh": "完全免除伦理不可行的 HIV 漏针/停针试验，直接生成完整 USPI Section 2 给药窗与重新负荷决策树。",
+        "dataInputsAndAssumptionsZh": "Phase 1/2/3 口服与肌注密集+稀疏 PK 数据库（含高 BMI 与 2 英寸针头子集）；假设储库释放呈一级（或双相）翻转吸收，第 5 百分位 4× PA-IC90（664 ng/mL）为最低抗病毒保护门槛。",
+        "ichM15CredibilityRiskZh": "高影响力监管决策：高 BMI 亚组吸收尾部变异大且早期样本稀疏，必须重点核查残余浓度第 5 百分位 VPC 拟合精度及高 BMI 针长协变量稳定性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "口服临床 DDI 实测参数外推至 600 mg IM 储库后，末次注射后多少个月内仍存在临床显著 CYP3A 施害/诱导受害 DDI？",
+        "clinicalBurdenReducedZh": "免除历时 >1 年的肌注长尾期多次探针临床 DDI 试验，精准划定 USPI Section 7 延时 DDI 警示月数。",
+        "dataInputsAndAssumptionsZh": "口服 30 mg 片利福平/咪达唑仑临床 DDI 校验参数 + IM 翻转释放输入函数；假设系统清除酶表型在口服与肌注间无差异，仅首过肠道暴露不同。",
+        "ichM15CredibilityRiskZh": "中等风险：需先排除长半衰期活性/抑制性代谢物在长尾期的蓄积贡献，并对储库输入速率变异进行敏感性检验。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "商业研磨批次粒径（D50/D90）漂移上限与高 BMI 2 英寸针头切换后，早期病毒学失败率能否压回 <1%？",
+        "clinicalBurdenReducedZh": "建立临床相关性粒径规格（CRS）安全空间，避免因轻微工艺微调重复开展耗时 1 年的 LAI 生物等效性试验。",
+        "dataInputsAndAssumptionsZh": "肌注溶出-粒径映射关系 + 第 8 周谷浓度-病毒学失败逻辑回归模型。",
+        "ichM15CredibilityRiskZh": "中等至高风险：体外溶出难以完全模拟注射部位巨噬细胞吞噬与局部纤维化反应，需以覆盖高低粒径限的 1 项人体桥接队列锚定校准。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your Phase 3 interim analysis showed clustering of early virologic failures in female patients with BMI ≥30 kg/m² due to a 40%–45% reduction in ka. Provide quantitative justification that switching to a 2-inch needle with Week 0/4 loading adequately restores early trough exposure above 4× PA-IC90, and justify your proposed ±7-day dosing window.",
+        "reviewerConcernZh": "FDA 抗病毒部高度警惕肥胖/女性早期吸收过慢引发的不可逆耐药突变，严审针头加长措施是否真能兜住第 5 百分位谷浓。",
+        "rebuttalStrategyZh": "呈交纳入针头长度与腹臀肌位点协变量的更新版 PopPK 模型及 ≥40 例改用 2 英寸针头高 BMI 患者的实测第 4/8 周谷浓数据，证明第 5 百分位 Ctrough 稳居 664 ng/mL 以上且早期失败归零；同步展示 5,000 例蒙特卡洛模拟验证 ±7 天给药窗内第 5 百分位谷浓跌幅 <8%，远高于耐药窗口上限。",
+        "fallbackPlanZh": "同意在 USPI Section 2 醒目加粗高 BMI ≥30 kg/m² 必须使用 2 英寸加长针头及腹臀肌优先指引，并保留 4 周 30 mg QD 可选口服导入路径供临床对高风险患者加强保障。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given the 42-day apparent absorption half-life, residual concentrations remain quantifiable for 9–12 months after the last injection. Justify how your SmPC addresses delayed CYP3A perpetrator interactions and tuberculosis co-infection requiring rifampicin during this prolonged washout tail.",
+        "reviewerConcernZh": "CHMP 审评官关注停针数月后真实世界临床医生忘记患者曾打过长效针，合用强诱导剂或狭窄治疗窗 CYP3A 底物酿成严重安全事件。",
+        "rebuttalStrategyZh": "提交基于口服 DDI 校准的肌注长尾 PBPK 衰减曲线，精确量化末次注射后第 1–9 个月敏感 CYP3A 底物的 AUCR 动态变化，在 SmPC Section 4.5 明确写入“末次注射后 6 个月（或 9 个月）内启动敏感 CYP3A 底物须强化临床监测/调量”，并给出突发结核需用利福平时即刻切换无交互全效口服 ART 的明确转轨表。",
+        "fallbackPlanZh": "配合上市后患者安全警示卡（Patient Alert Card），提示所有接诊医生核查患者近 9 个月内的 LAI-600 注射记录。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your commercial-scale nano-suspension milling batch exhibited a 26% increase in median particle size (D50). Demonstrate via clinical bridging or validated IVIVC that commercial lots will maintain bioequivalent trough coverage and resistance protection.",
+        "reviewerConcernZh": "CDE 药学与临床药理联合审评高度重视长效复杂注射剂放大后的粒径分布偏移对释放速率与稳态谷浓的影响。",
+        "rebuttalStrategyZh": "汇报工艺参数回调后商业 PPQ 批次已稳定回归 D50 205–220 nm 目标带，并提交结合粒径上下限实测人体 PK 桥接验证的肌注溶出 PBPK 安全空间，将商业放行标准严格锁定在 D50 180–240 nm 与对应体外加速溶出限度内。",
+        "fallbackPlanZh": "承诺在上市前工艺变更或生产场地转移时，严格执行体内-体外相关性（IVIVC）溶出曲线 f2>50 比对，超出安全空间时主动补做人体 PK 桥接。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "LAI600-BMI-PSD-BRIDGE: Open-Label Parallel PK Bridging Study Evaluating 2-Inch Ventrogluteal Needle in BMI ≥30 kg/m² Adults and Commercial Nano-Suspension PSD Upper-Limit Lot",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "同步完成两大高危桥接：（1）确证 2 英寸加长腹臀肌针头在 BMI ≥30 kg/m² 人群中恢复早期吸收速率 ka 并守住第 8 周 4× PA-IC90 谷浓；（2）验证商业化研磨粒径上限批与临床参照批的相对生物利用度等效性（锚定 CRS 安全空间）。",
+      "designSummaryZh": "多中心、开放标签、三臂平行组 PK 桥接研究（鉴于 42 天翻转半衰期无法采用交叉设计）：Arm 1（高 BMI ≥30 kg/m² 2 英寸针头，参照批，第 0、4 周负荷）；Arm 2（常规 BMI <30 kg/m² 1.5 英寸针头，参照批）；Arm 3（常规 BMI <30 kg/m² 1.5 英寸针头，商业研磨 PSD 上限批 D50≈240 nm）。",
+      "cohortsAndSampleSizeZh": "总样本量 N=96 例健康成人（或病毒学抑制 HIV 成人按臂均分各 N=32，女性占比 ≥50%）；Arm 1 重点评估第 4/8 周谷浓恢复度（对比历史 1.5 英寸高 BMI 数据），Arm 3 vs Arm 2 确保 AUC0-56d 与 Cmax GMR 90% CI 落入 0.80–1.25 具备 ≥85% 把握度。",
+      "pkSamplingAndBioanalysisZh": "首剂后 0、4、8、24 h 及 Day 3、7、14、21、28（第 2 针前）、35、42、56、84、112、168 采血，精确捕获早期吸收爬升斜率（ka）、第 8 周谷浓及末期翻转消除相。采用经 ICH M10 验证的高灵敏 LC-MS/MS 法（LLOQ 1.0 ng/mL，远低于 PA-IC90 166 ng/mL）。",
+      "goNoGoCriteriaZh": "Go 标准：（1）高 BMI 2 英寸针头组第 8 周几何平均 Ctrough 较历史 1.5 英寸高 BMI 提升 ≥35%，且 >95% 受试者 ≥664 ng/mL；（2）商业 PSD 上限批 vs 参照批 AUC0-56d、Cmax 与 Day-56 Ctrough GMR 90% CI 均落入 0.80–1.25；（3）注射部位反应以 1–2 级为主且无脓肿/坏死。No-Go：高 BMI 组仍有 >10% 跌破 664 ng/mL（须强制 4 周口服导入或调整负荷间隔）或 PSD 上限批不满足等效（须进一步收窄 CMC 研磨 D50 限度）。",
+      "timelineAndCostImpactZh": "10–12 个月完成核心 16 周桥接读出，成本约 450–600 万美元；一次性扫清高 BMI 标签隐患与商业工艺放大 CMC 审评障碍，免除重做数千万美元的肥胖人群 III 期试验。"
+    }
+  }
 }

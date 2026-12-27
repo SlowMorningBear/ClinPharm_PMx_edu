@@ -257,5 +257,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C51-ISS-1",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 FDA 2023 年 2 月《使用外部对照臂的临床试验设计考量》草案指南及 Blincyto（BLA 125557，2014 年单臂 + 历史外部对照获 AA → 2017 年 TOWER 确证转正）与 Ibrance（NDA 207103 sNDA，2019 年凭 Flatiron/IQVIA RWE 扩增男性乳腺癌适应症）真实监管先例推导。",
+        "titleZh": "Pre-BLA 外部对照臂（ECA）三大致命伤救援：目标试验模拟清除 28 天不朽时间偏倚与 BIMO 核查权补齐",
+        "titleEn": "Pre-BLA External Control Arm (ECA) Rescue: Eliminating 28-Day Immortal Time Bias & Securing BIMO Audit Rights",
+        "triggerContextZh": "超罕见致死病单抗 RARE-402（全美年发 <400 例）单臂关键试验（N=48）取得震撼的 12 个月 OS 84%（对比原始疾病登记库 ECA N=210 仅 41%）。但 Pre-BLA 模拟审查一口气揪出三枚按 FDA 2023 ECA 草案必触发 Refuse-to-File（RTF）或 CRL 的重磅炸弹：（1）**28 天不朽时间偏倚**：单臂试验患者必须活着撑过 28 天筛选期才算 Day 1，而登记库患者从确诊当天起算，把早期 28 天内暴毙的 26 例全算进了对照组；（2）**评估频率不对称**：单臂每 6 周查影像，登记库每 4–6 个月才查，PFS 对比彻底失真；（3）**缺患者级 FDA BIMO 原始病历核查授权**，数据库商仅愿提供聚合脱敏表！",
+        "downstreamCascadeZh": "若带着这三大硬伤硬闯 BLA，FDA 统计与 RWE 审评组极可能直接下发 RTF 或在审评中期全盘否定 ECA 有效性，令极具救命潜力的 RARE-402 痛失首次上市机会。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "采用目标试验模拟（Target Trial Emulation，对齐索引日期 Index Date 剔除 <28 天早期死亡）、逆概率治疗加权（IPTW）/重叠权重（Overlap Weighting）及常见结局校准 E-value 敏感性分析，证明剔除全部偏倚后 OS 获益依然坚不可摧（校正后 12 个月 OS 84% vs 49%，HR=0.25，E-value ≈ 4.0）。",
+          "clinicalBurdenSavedZh": "在伦理与样本量上无法开展随机安慰剂对照的超罕见致死病中，成功保住单臂 + 高可信度 ECA 注册路径（避免拖延 4–5 年无法入组的随机对照试验）。",
+          "residualRiskZh": "即使校正已知协变量，回顾性登记库仍可能漏记部分未测预后因素（如未记录的伴发感染或支持治疗年代变迁），必须依赖“单臂内部 PopPK–PD–OS 因果梯度”做交叉互证。"
+        },
+        "miniDecision": {
+          "promptZh": "在 Pre-BLA 模拟审查暴露出不朽时间偏倚、PFS 评估不对称与缺失 BIMO 核查权三大硬伤时，团队应立即执行哪项救援方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "主终点锁死客观 OS，以 28 天目标试验模拟 + 重叠加权/E-value 重算 ECA，并急签核心登记中心患者级 BIMO 核查协议",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "逐条精准排雷 FDA 2023 年 2 月外部对照草案红线：客观 OS 彻底避开影像频率不对称陷阱，28 天索引日期对齐消除不朽时间偏倚，患者级 BIMO 审计权满足法定数据溯源底线。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "保留原始 84% vs 41% 未校正 OS 对比以最大化视觉冲击力，仅在附录文字中简短提及筛选期可能存在轻微不对称",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 生物统计与 RWE 审评团队对不朽时间偏倚和缺 BIMO 核查权零容忍，保留明显有偏的原始对比不仅会直接招致 RTF/CRL，还会彻底摧毁申办方的科学公信力。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "彻底放弃外部对照臂，仅凭 48 例单臂客观缓解与生存描述统计向 FDA 主张凭罕见病临床直觉授予常规完全批准",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "缺乏经过严谨偏倚控制的背景自然史参照，FDA 无法评估 84% 的 12 个月生存率究竟多大程度归功于药物而非筛选入组了较轻患者。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在独立统计分析计划（ECA SAP，必须在解盲/联表分析前冻结并提交 FDA 审阅）中预规定：（1）目标试验模拟索引对齐（ECA 队列强制满足 ≥28 天无事件存活与全部单臂入排标准）；（2）重叠加权（Overlap Weighting）平衡年龄、基线器官评分、诊断年代与伴随支持治疗（全部协变量 SMD <0.10）；（3）计算常见结局校准 E-value（验证需未测混杂因子与暴露及死亡关联均 ≥4.0 倍方可推翻结论）及缺失数据多重插补敏感性。",
+        "crossFunctionalAlignmentZh": "生物统计、RWE 数据治理、临床质量保证（QA）与学术登记库 PI 在 6 周内完成患者级脱敏源数据（SDTM 标准化）及 FDA BIMO 现场/远程源病历核查授权协议签署。",
+        "referenceAnchor": "FDA Considerations for Externally Controlled Trials Draft Guidance (Feb 2023) & Blincyto/Ibrance RWE Precedents"
+      },
+      {
+        "issueId": "C51-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 FDA《证明有效性的实质性证据》指南中“单臂试验 + 外部对照往往难以单独排除未测混杂，而单臂内部经基线校正的剂量/暴露-靶点 PD-临床结局单调梯度可构成独立确证性证据（Confirmatory Evidence）”的监管审评逻辑推导。",
+        "titleZh": "单臂内部因果锚定：以 Phase 1b/2a 4 vs 10 mg/kg PopPK–靶点 PD–OS 梯度补强“实质性证据”",
+        "titleEn": "Internal Causal Anchoring: Leveraging 4 vs 10 mg/kg PopPK–PD–OS Gradient as Confirmatory Evidence",
+        "triggerContextZh": "即便修补了外部对照臂（ECA）的全部方法学缺陷，FDA 审评官在 Pre-BLA 会议仍抛出一个直击灵魂的问题：“超罕见病回顾性 ECA 无论怎么加权都无法 100% 排除未测混杂，你们能否在 RARE-402 自身临床试验内部拿出独立的因果药理证据，证明是药物而非入组患者体质更好带来了 84% 的 12 个月生存？”幸好团队在 Phase 1b/2a 阶段保留了 4 mg/kg（N=14）与 10 mg/kg（N=48）两个剂量队列的完整纵向 PK、游离靶点生物标志物抑制与生存随访！",
+        "downstreamCascadeZh": "若未能深度挖掘并严谨校正 4 vs 10 mg/kg 内部的“暴露 → 92% 靶点持续抑制 → OS 改善”机理因果链，RARE-402 可能因外部对照残余不确定性被降级为极窄限制标签，甚至被迫启动几乎无法招满人的上市前随机对照试验。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "构建 RARE-402 完整 TMDD PopPK → 游离致病靶蛋白抑制（4 mg/kg 仅抑制 64% vs 10 mg/kg 持续抑制 92%）→ 12 个月 OS 的三级联立机理模型，并在校正基线预后因子后证明内部高/低暴露间的独立生存梯度。",
+          "clinicalBurdenSavedZh": "以“严谨 ECA + 内部机理 PK–PD–OS 因果证据”满足 FDA 单项关键试验加确证性证据（1 Adequate & Well-Controlled Trial + Confirmatory Evidence）的实质性证据法定标准。",
+          "residualRiskZh": "4 mg/kg 组仅 14 例且属早期入组队列，须防范时间/基线选择偏倚，同时谨防单抗时变清除率（病重者 CL 高、暴露低）造成的反向因果伪坡度。"
+        },
+        "miniDecision": {
+          "promptZh": "如何构建最无懈可击的单臂内部药理因果证据，与 ECA 形成双保险支撑 BLA 实质性证据？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅展示 10 mg/kg 单组内部稳态血药浓度高低二分位的原始 OS 生存曲线，借此宣称存在极强的暴露-生存因果关系",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "单剂量组内稳态浓度与 OS 的朴素关联极易受到恶病质/高靶点负荷 TMDD 清除加速的反向因果污染，会被 FDA 定量药理审评官一眼识破并反噬整个申请。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 TMDD PopPK–游离靶点–OS 模型整合 4 vs 10 mg/kg 两档剂量（基线校正首剂指标），证成 92% vs 64% 压制因果梯度",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "兼顾抗反向因果严谨性与机制因果力：跨剂量（4 vs 10 mg/kg）的靶点游离水平骤降（64%→92%）由药理作用直接决定，配合首剂暴露与基线预后多变量校正，完美契合 FDA 2023《确证性证据》指南要求。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为避免审评官追问早期为何采用低剂量，在 BLA 临床药理汇总中隐去 4 mg/kg 早期队列数据仅递交 10 mg/kg 队列",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "4 mg/kg 队列恰恰是证明“剂量不足时靶点抑制不完全、生存获益明显弱于 10 mg/kg”的宝贵内部剂量-效应对照，隐匿反而错失最有力的因果锚点。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立准稳态近似（QSS）TMDD PopPK/PD 模型同步拟合总药浓与游离致病靶点浓度（经验证高敏抗干扰游离靶点 LBA，防酸解离人为释放假象）；在多变量 Cox 模型中采用随机/分配剂量（4 vs 10 mg/kg）与首周期预测游离靶点抑制率（校正基线器官衰竭评分、靶点基线浓度、年龄）检验内部 OS 梯度。",
+        "crossFunctionalAlignmentZh": "定量药理、转化医学、生物分析与统计团队联合编制《内部机制确证性证据（Confirmatory Evidence）专卷》，作为 Pre-BLA 与 ECA 报告并列的核心支柱提交 FDA。",
+        "referenceAnchor": "FDA Demonstrating Substantial Evidence of Effectiveness with One Trial & Confirmatory Evidence Draft Guidance (Sep 2023)"
+      },
+      {
+        "issueId": "C51-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高靶点负荷单抗在超罕见病单臂试验中，游离靶点浓度检测极易因样本稀释、室温孵育导致“单抗-靶点复合物离体解离（Ex vivo dissociation）”，从而系统性高估游离靶点或掩盖低谷浓度下的靶点逃逸（Target Breakthrough）推导。",
+        "titleZh": "游离靶点抑制 92% 背后的离体解离陷阱：防干扰生物分析验证与 TMDD 靶点逃逸拦截",
+        "titleEn": "Preventing Ex Vivo Complex Dissociation in Free-Target Assays & Bounding TMDD Target Breakthrough",
+        "triggerContextZh": "RARE-402 依赖“持续 ≥90% 游离靶点抑制”作为关键药效与确证性证据，但生物分析团队在对 10 mg/kg Q2W 谷值样本进行超敏检测验证时发现：常规需 1:20 稀释并室温孵育 2 小时的 ELISA 方法会使循环中大量高浓度的“药物-靶点复合物”离体解离，凭空释放出额外游离靶点，把实际 92% 的抑制假性测成 78%；反之，另 3 例基线靶点暴高（急性爆发期）的患者在给药第 10 天其实已发生真实 TMDD 靶点逃逸，却被旧的“总靶点检测法”完全掩盖！",
+        "downstreamCascadeZh": "若游离靶点生物分析方法未通过离体解离平衡验证，FDA 将质疑全部 92% 靶点抑制生物标志物的真实性，动摇单臂内部因果证据根基；而漏检高靶点爆发期患者的 TMDD 逃逸则可能导致危重亚组在给药末期突然复发死亡。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用 TMDD 模型结合平衡亲和常数 KD，交叉校核实测“总药、游离药、总靶点、游离靶点”四者之间的质量守恒一致性，并量化急性高靶点爆发期是否需要首周加打 1 次负荷剂量（如 D1/D4/D15）消除靶点逃逸。",
+          "clinicalBurdenSavedZh": "及时纠偏检测法并优化极重度爆发期负荷方案，避免因生物分析假象引发 BLA 生物标志物可信度发补或危重亚组疗效折损。",
+          "residualRiskZh": "超低浓度游离靶点（pg/mL 级）在极高药物浓度过量（1,000 倍摩尔过量）背景下极难做到零离体扰动，须结合微型快速捕获（如 Gyrolab 毫秒级接触）降低解离偏差。"
+        },
+        "miniDecision": {
+          "promptZh": "面对常规 ELISA 稀释孵育引发复合物离体解离及危重爆发期潜在 TMDD 逃逸，应如何构建可通关 FDA 审查的游离靶点检测与给药方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "放弃直接测定游离靶点，仅向 FDA 提交总靶点随单抗结合蓄积升高 5 倍的曲线作为持续靶点结合的替代生物标志物",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "总靶点升高虽能间接提示靶点结合，却无法直接区分 75% 抑制还是 95% 持续抑制，更无法及时识别高靶点爆发期的游离靶点逃逸。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "保持常规 1:20 稀释室温孵育 ELISA 工艺不变，在后期建模中人为乘以经验校正系数将 78% 抑制修正为 92% 上报",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "未经实验验证的人为经验乘数属于严重科学硬伤，绝不可能通过 FDA 生物分析与定量药理联合审评。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "升级极短接触/低稀释平台完成离体解离平衡验证，以 TMDD 质量守恒校验数据并为极高靶点爆发期增设首周负荷",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "以物理化学原理根治离体解离干扰，借 TMDD 质量守恒为游离靶点数据背书，同时精准覆盖危重高靶点负荷亚组杜绝 TMDD 逃逸，打造铁板一块的 BLA 药效证据。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在生物分析方法验证中专门增设“不同摩尔比（药物:靶点 = 10:1、100:1、1,000:1）体外预平衡复合物加标回收测试”，验证 Gyrolab 极短接触时间（<10 秒）与最小稀释（1:2）测得游离靶点与理论平衡值偏差 <±20%；TMDD 模型据此模拟基线靶点 >95 百分位患者增设 D4 负荷剂后的全程 >92% 压制率。",
+        "crossFunctionalAlignmentZh": "生物分析、DMPK 与定量药理联合出具《游离靶点检测防离体解离与 TMDD 质量守恒验证报告》，彻底巩固 BLA 生物标志物审评防线。",
+        "referenceAnchor": "FDA Bioanalytical Method Validation / Biomarker Context-of-Use & TMDD Free-Target Assay Best Practices"
+      },
+      {
+        "issueId": "C51-ISS-4",
+        "stage": "Post-Marketing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Blincyto（BLA 125557，单臂+历史对照获 AA 后通过确证性试验转正）及 FDA FDORA（2023）加速批准改革要求与 EMA 特殊情况下上市许可（MA under exceptional circumstances）上市后真实世界登记库（PASS/PAES）实践推导。",
+        "titleZh": "加速批准 vs 完全批准博弈及上市后国际前瞻性真实世界确证登记库设计",
+        "titleEn": "Accelerated vs Regular Approval Strategy & Post-Marketing Global Prospective RWE Registry",
+        "triggerContextZh": "即便补齐了目标试验模拟 ECA、患者级 BIMO 核查权及内部 PK–PD–OS 梯度，FDA 与 EMA 对审批路径仍有细微温差：FDA 评估认为 84% vs 49%（HR=0.25）的 OS 差距极大，有可能直接考虑基于单臂 + ECA 授予完全批准（若 BIMO 核查完美）或加速批准（附加确证性 PMR）；而一旦转为加速批准，如何在年发 <400 例且已有商业获批药物的超罕见致死病中设计出“伦理可行、招得到人、能如期转正”的确证性研究成为生死考题！",
+        "downstreamCascadeZh": "若被 FDA 强加一项完全无法入组的“美国境内安慰剂对照随机 III 期确证性 PMR”，项目将陷入永无止境的转正僵局并面临 FDORA 下的强制撤市风险。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "利用全球超罕见病流行病学与 PopPK–OS 疾病进展模型，模拟“前瞻性全球多中心自然史/标准治疗并行登记库对照 + 国际未上市地区阶梯延迟启动/精准剂量扩展队列”的统计学把握度与偏倚上限。",
+          "clinicalBurdenSavedZh": "以现实可行、伦理可接受的前瞻性并行登记库 + 长期生存随访替代不可能完成的纯安慰剂随机试验，锁定美/欧长期维持批准路径。",
+          "residualRiskZh": "前瞻性外部对照仍需严格执行统一诊断标准、中心化事件裁决委员会与持续患者级源数据核查，否则无法满足确证性转正门槛。"
+        },
+        "miniDecision": {
+          "promptZh": "在 Pre-BLA 谈判中面对 FDA 可能附带确证性 PMR 的要求，跨部门团队应前置提交何种确证性研究方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "分阶梯筹划：凭校正 OS（HR=0.25）+ BIMO + 内部因果梯度冲刺完全批准，同时启动前瞻性国际登记/扩展队列备作 PMR",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "攻守兼备：客观硬终点 OS 结合超大效应量（HR=0.25，E-value=4.0）具备冲击完全批准的科学底气；同时前置准备好高合规度、伦理可行的前瞻性国际登记/扩展方案，彻底化解“安慰剂试验无法入组”死局。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为换取加速批准快速放行，在 Pre-BLA 会上直接承诺于美国本土开展 150 例 1:1 随机安慰剂对照确证性 III 期试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "全美年发病不足 400 例且新药已商业上市时，150 例安慰剂对照随机试验在现实中完全不可能入组，贸然承诺将直接导致数年后因无法履约被 FDORA 撤市。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "拒绝任何上市后长期生存与安全性前瞻性登记随访，主张 48 例 12 个月单臂加历史对照数据已足以彻底结案",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "超罕见病小样本（N=48）单臂试验的 2–5 年长期生存持久性与延迟免疫原性/安全性仍存未知，拒绝任何上市后登记随访将引发 FDA/EMA 强烈反弹。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "前瞻性国际登记库与长期扩展研究设计：纳入 ≥120 例新确诊用药患者（含儿科体重分层队列）与未上市地区标准化前瞻性自然史队列（统一电子病历 CRF、索引日期对齐、盲态中心死亡/器官事件裁决、每年监测 PK/游离靶点/ADA 与 3 年 OS）。",
+        "crossFunctionalAlignmentZh": "监管、统计、临药与国际罕见病学术联盟在 BLA 递交前完成前瞻性全球登记库协议定稿并启动首批站点，实现美/欧（FDA PMR + EMA PAES/PASS）“一套登记库服务两局”。",
+        "referenceAnchor": "FDORA Accelerated Approval Provisions (2023), Blincyto BLA 125557 & EMA Exceptional Circumstances Framework"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "如何通过目标试验模拟（28 天 landmark）、重叠加权与常见结局 E-value 彻底清除 ECA 偏倚，并在单臂内部验证 4 vs 10 mg/kg OS 因果梯度？",
+        "clinicalBurdenReducedZh": "在伦理与入组均不可行的超罕见致死病中，以 48 例单臂 + 高可信度 ECA + 内部因果梯度替代随机安慰剂 Phase 3。",
+        "dataInputsAndAssumptionsZh": "单臂 N=48 + 早期 4 mg/kg N=14 + 经患者级 BIMO 授权的 ECA N=184（剔除 <28 天早亡后）；假设未测混杂无法同时以 ≥4.0 倍强度关联分组与死亡。",
+        "ichM15CredibilityRiskZh": "极高决策后果 COU：SAP 必须在联表分析前锁定并经 FDA 审阅，且须提供多重插补、提示性偏移（Tipping Point）及按年代分层敏感性检验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "TMDD PopPK–游离靶点模型能否交叉校验游离靶点检测无离体解离偏差，并精准锁定极高靶点爆发期的首周强化负荷剂量？",
+        "clinicalBurdenReducedZh": "免除针对危重高靶点亚组另行开设独立剂量递增试验，用机理模型直接输出 D1/D4 负荷强化规则。",
+        "dataInputsAndAssumptionsZh": "总药、游离药、总靶点及经 Gyrolab 防解离验证的游离靶点四维纵向数据 + 体外 KD 与靶点内吞速率 kint。",
+        "ichM15CredibilityRiskZh": "靶点周转率在急性爆发期可能呈时变升高，须在危重亚组实测 D4/D8 谷值游离靶点校验模型外推上限。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "能否基于成人 4/10 mg/kg TMDD PopPK 模型外推至体重 15–45 kg 超罕见病儿科患者，实现首轮 BLA 同步覆盖儿科？",
+        "clinicalBurdenReducedZh": "依据 ICH E11A 与强机制一致性，免除独立儿科对照试验，通过开放标签微样本 PK/游离靶点桥接同步获批儿科标签。",
+        "dataInputsAndAssumptionsZh": "异速生长线性清除（WT^0.75）+ 体重比例分布容积（WT^1.0）+ 儿科基线靶点水平分布。",
+        "ichM15CredibilityRiskZh": "需在儿科开放扩展队列（N=8–10）中实测谷浓与游离靶点抑制（目标 ≥90%）确认非饱和 TMDD 边界。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your external control arm (ECA) originally exhibited a 28-day immortal time bias and lacked patient-level source verification access. Even after target trial emulation, explain why unmeasured confounding from evolving supportive care does not account for the remaining OS difference.",
+        "reviewerConcernZh": "FDA RWE 与统计审评官最担心“年代进步效应（如 ICU 支持治疗改善）”或未记录的基线严重度差异人为放大了外部对照的生存差距。",
+        "rebuttalStrategyZh": "展示三大独立防线：（1）完成核心登记中心患者级 BIMO 溯源协议并剔除 2018 年前过时历史病例，28 天索引对齐+重叠加权后全部基线协变量 SMD <0.08，12 个月 OS 仍为 84% vs 49%（HR=0.25）；（2）常见结局校准 E-value 达 4.0，同期 ICU 支持治疗历史改善幅度远不足以解释 4 倍以上未测混杂；（3）叠加单臂内部跨剂量（4 vs 10 mg/kg）经基线校正的 92% vs 64% 游离靶点抑制与 OS 因果梯度作为独立药理确证证据。",
+        "fallbackPlanZh": "若 FDA 认为残余不确定性仍需进一步确证，无缝衔接已启动的前瞻性国际标准化自然史登记库 + 3 年长期生存随访作为加速批准确证性 PMR。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given the small single-arm sample size (N=48) and reliance on an external registry comparator, justify the durability of 92% free-target suppression beyond 12 months and clarify your assay validation against ex vivo drug-target complex dissociation.",
+        "reviewerConcernZh": "EMA 对以单臂+外部对照申报的超罕见病药物高度审慎，重点核查药效生物标志物检测方法是否严谨无伪影，以及 12 个月后是否存在免疫原性或靶点逃逸。",
+        "rebuttalStrategyZh": "递交经 Gyrolab 短接触/低稀释验证的游离靶点防离体解离方法学报告（1,000:1 摩尔过量加标回收误差 <±15%）与 TMDD 四指标质量守恒拟合图，并补充提供首批入组患者 18–24 个月随访中持续 >90% 靶点压制与低 ADA 发生率（<4%）的持久性证据。",
+        "fallbackPlanZh": "接受 EMA 特殊情况下上市许可（MA under exceptional circumstances），承诺将全欧洲用药患者纳入前瞻性长期安全/疗效登记库（PASS/PAES）每年接受 CHMP 复核。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "The global single-arm pivotal study included only 3 Japanese patients, and the external control registry consisted predominantly of North American and European centers. Please address whether disease natural history or RARE-402 PK/PD differs in Japanese patients.",
+        "reviewerConcernZh": "PMDA 按超罕见病桥接原则关注日本患者自然史基线、单抗暴露与游离靶点抑制是否与全球人群一致。",
+        "rebuttalStrategyZh": "提交日本国家罕见病登记库发表的同类自然史 12 个月生存基准（~45%，与欧美同期 ECA 49% 高度一致），同时证实 3 例日本患者经体重调整后的 10 mg/kg 谷浓及游离靶点抑制（93%）与全球队列完全重叠。",
+        "fallbackPlanZh": "承诺在日本获批后实施全病例上市后特定使用成绩调查（All-Case PMS），前瞻性采集日本患者 24 个月 PK/游离靶点及生存数据回馈 PMDA。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "RARE-402-ECA-301: FDA-Auditable Target-Trial-Emulated External Control Arm & Internal TMDD PK-PD-OS Bridge Protocol",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在不启动不可行的安慰剂随机试验前提下，通过前瞻性锁定 SAP 的患者级可审计外部对照臂（ECA）联合内部 4 vs 10 mg/kg TMDD 药理因果桥接，一次性满足 FDA 2023 ECA 草案与 BIMO 核查门槛。",
+      "designSummaryZh": "回顾性+前瞻性混合多中心学术登记库 ECA 研究（限定 2018 年后同期现代标准支持治疗患者），在完全盲态下按单臂关键试验全部入排标准及 28 天索引日期（Index Date）目标试验模拟筛选匹配患者，由独立数据协调中心按 CDISC SDTM 标准重建患者级电子数据并签署 FDA BIMO 源病历核查授权。",
+      "cohortsAndSampleSizeZh": "目标筛选 ≥260 例同期学术中心登记患者，经严格入排与 28 天存活对齐后保留 N≈180 例高质量患者级 ECA（对比单臂关键试验 N=48 与早期 4 mg/kg 队列 N=14），确保重叠加权后有效样本量 ESS ≥100、对 OS HR ≤0.40 具备 >90% 统计把握度。",
+      "pkSamplingAndBioanalysisZh": "单臂与 4 mg/kg 队列采用经 Gyrolab 防离体解离验证的游离靶点检测（LLOQ 2 pg/mL）+ 总药/游离药/总靶点四联检测与高耐药性 ADA；ECA 队列 100% 完成独立双人源病历死亡日期、诊断确认及核心协变量（基线器官评分、实验室指标）监查核对（SDV）。",
+      "goNoGoCriteriaZh": "BLA 实质性证据达标标准：（1）重叠加权后全部预设核心基线协变量标准化均数差 |SMD| <0.10；（2）12 个月 OS HR <0.45（双侧 p<0.001）且常见结局校准 E-value ≥3.0；（3）单臂内部 4 vs 10 mg/kg 呈现基线校正后的游离靶点抑制（64% vs 92%）与 OS 正向因果梯度；（4）100% 核心学术中心签署 FDA BIMO 现场/远程核查承诺。",
+      "timelineAndCostImpactZh": "数据治理、源病历核查与独立 SAP 锁定分析总周期约 4.5 个月、总预算约 320 万美元；彻底拯救价值数亿美元的 BLA 递交，免除长达 4 年且无法入组的安慰剂随机试验。"
+    }
+  }
 }

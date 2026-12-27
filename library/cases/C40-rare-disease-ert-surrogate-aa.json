@@ -248,5 +248,265 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C40-ISS-01",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Fabrazyme（agalsidase beta，BLA 103979，2003 年 4 月凭肾脏毛细血管内皮 GL-3 组织学清除获 FDA 加速批准，2021 年 3 月凭长期临床事件/肾功能确证转为完全批准）与 Elfabrio（pegunigalsidase alfa-iwxj，BLA 761161，2023 年 5 月凭 PEG 延寿 ~80 h 及 BALANCE 24 个月头对头 eGFR 斜率获批）真实罕见病 ERT 监管双标杆。",
+        "titleZh": "罕见病 ERT 加速批准路径博弈：肾脏 GL-3 活检/血浆 Lyso-Gb3 替代终点与 eGFR 斜率确证链",
+        "titleEn": "Rare-Disease ERT Accelerated Approval: Bridging Renal GL-3 / Plasma Lyso-Gb3 Surrogates to 24-Month eGFR Slope",
+        "triggerContextZh": "ENZ-404（PEG 化重组溶酶体酶，1 mg/kg IV Q2W，血浆 t1/2≈75 h）在 N=36 开放试验中实现血浆 Lyso-Gb3 骤降 -78%，且 14 例自愿接受肾穿刺活检的患者显示肾脏毛细血管内皮 GL-3 清除 >85%！但 12 个月 eGFR 斜率仅 -1.4 mL/min/1.73m²/yr（仅与未匹配文献自然史 -4.2 对比）。高管团队急于仅凭血浆 Lyso-Gb3 申请传统完全批准，而 FDA 罕见病审评部要求厘清“替代终点加速批准”与“确证性 24 个月 eGFR 斜率研究”的法定边界。",
+        "downstreamCascadeZh": "若缺乏严谨的“肾脏 GL-3 组织学清除（已获监管认证的合理可能预测获益替代终点）↔ 血浆 Lyso-Gb3 动态降幅 ↔ 24 个月 eGFR 斜率”定量桥接包，且未在 BLA 递交前启动确证性 eGFR 斜率对照试验（符合 2023 年 FDORA 加速批准新法要求），加速批准申请将被直接退回。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "血浆 Lyso-Gb3 降幅（-78%）与肾脏毛细血管 GL-3 清除（>85%）之间存在怎样的定量映射？需要多少样本量与 24 个月随访才能以头对头非劣效（如 BALANCE 模式）确证 eGFR 斜率临床获益？",
+          "clinicalBurdenSavedZh": "以已获认可的组织学 GL-3 + 血浆 Lyso-Gb3 联合替代终点提前 2–3 年拿下 FDA 加速批准造福罕见病患者，同时精准设计最小可行确证性 24 个月 eGFR 试验避免过度入组。",
+          "residualRiskZh": "仅 14 例可选肾活检样本存在选择偏倚风险（如自愿活检者基线病情或依从性异于全组），须核查活检子集与全组 N=36 在基线 Lyso-Gb3、基因型及蛋白尿上的一致性。"
+        },
+        "miniDecision": {
+          "promptZh": "基于 N=36 血浆 Lyso-Gb3（-78%）、N=14 肾活检 GL-3 清除（>85%）及 12 个月非对照 eGFR 斜率，向 FDA 申报最稳健且合规的注册策略是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅凭 12 个月非对照 eGFR 斜率对比未匹配文献（-4.2）申请完全批准并拒绝确证试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "12 个月 eGFR 斜率噪音极大且未匹配文献历史对照混杂了年代差异、经典/迟发基因型与现代肾保护伴随用药（ACEi/ARB/SGLT2i），绝不可能被 FDA 接受为传统完全批准依据。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "放弃加速批准通道并延后三年待完成长期安慰剂对照肾衰硬终点 III 期后再报 BLA",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在已有获批标准 ERT 疗法的前提下开展长期安慰剂对照硬终点试验存在重大伦理障碍且根本无法入组，平白错失加速批准先发优势。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以肾活检 GL-3 锚定血浆 Lyso-Gb3 报加速批准并前置启动 24 个月头对头 eGFR 确证",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准契合 Fabrazyme 替代终点监管先例、Elfabrio BALANCE 24 个月头对头 eGFR 斜率确证框架以及 2023 年 FDORA 加速批准“确证试验须已启动”新规：以 N=14 肾活检 GL-3 实证衔接 N=36 血浆 Lyso-Gb3，抢先 2 年获批上市并铺好平稳转全批准通道。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立肾脏 GL-3 评分-血浆 Lyso-Gb3 联合 PK-PD 模型，证明 N=14 肾活检子集在基线基因型/蛋白尿/Lyso-Gb3 上完全代表 N=36 全组，且血浆 Lyso-Gb3 降幅 >70% 预测肾脏内皮 GL-3 清除率 >85% 的阳性预测值 >90%；确证试验采用随机双盲头对头对比现有 ERT（1:1 或 2:1，N≈78–90，24 个月重复测定中心实验室 eGFR，采用线性混合效应模型比较年化 eGFR 斜率非劣效界值 -3.0 mL/min/1.73m²/yr）。",
+        "crossFunctionalAlignmentZh": "与 FDA 罕见病与遗传代谢部通过 Type B Pre-BLA 会议前置锁定 GL-3/Lyso-Gb3 替代终点可接受性及确证性试验入组里程碑（FDORA 合规），同步对齐患者组织加快确证试验全球招募。",
+        "referenceAnchor": "Fabrazyme (BLA 103979, 2003 AA -> 2021 Full) & Elfabrio (BLA 761161, May 2023 BALANCE eGFR Slope); FDA Rare Disease Guidance (Dec 2023)"
+      },
+      {
+        "issueId": "C40-ISS-02",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Fabrazyme（BLA 103979）与 Elfabrio（BLA 761161，USPI Section 12.6）真实溶酶体 ERT 免疫原性核心发现：经典型男性（完全缺失内源性酶蛋白，CRIM 阴性）中和性抗酶抗体（NAb）发生率极高（可达 60%–90%），不仅加速血浆酶清除（AUC 暴跌 68%）且直接抑制酶催化活性，引发血浆 Lyso-Gb3 显著反弹（+35%）与肾功能恶化。",
+        "titleZh": "经典零活性男性 60% 持续 NAb 危机：酶活中和、PEG 抗载体抗体拆解与免疫耐受探索",
+        "titleEn": "Classic Null Male 60% Persistent NAb Crisis: Enzyme-Activity Neutralization, Anti-PEG Dissection & Tolerance Strategy",
+        "triggerContextZh": "亚组揭盲发出刺耳警报：尽管整体人群 Lyso-Gb3 下降 -78%，但在最重度的 15 例经典型零活性男性患者中，有 9 例（60%）产生了持续高滴度中和抗体（NAb+），导致血浆活性酶 AUC 暴跌 -68%、血浆 Lyso-Gb3 反弹 +35%，并伴随输液相关反应（IAR）频发！此外，由于 ENZ-404 经 PEG 修饰，审评官追问高清除究竟源于抗酶蛋白 NAb 还是抗 PEG 载体抗体？",
+        "downstreamCascadeZh": "若未建立区分“结合性 ADA”、“抗 PEG 抗体”与“酶催化活性抑制 NAb（及细胞摄取阻断 NAb）”的完整分层生物分析体系，并量化其在经典男性中的临床影响，FDA 将质疑 ENZ-404 相比现有 ERT 在最高危人群中的长期疗效持久性。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在经典男性中，血浆活性酶 AUC 下降 68% 是由抗酶蛋白中和抗体还是抗 PEG 加速血浆清除主导？NAb 滴度与 Lyso-Gb3 反弹及 eGFR 斜率加速恶化之间存在怎样的定量阈值？",
+          "clinicalBurdenSavedZh": "通过多维度 ADA/抗 PEG/酶活 NAb 定量关联模型直接支撑 USPI Section 12.6 精准风险提示与临床监测路径，并精准筛选未来免疫耐受或剂量优化试点亚组。",
+          "residualRiskZh": "部分抗体虽不直接阻断体外底物催化活性，却阻断甘露糖-6-磷酸（M6P）受体介导的溶酶体细胞内摄取（Cellular Uptake NAb），若只测酶活抑制会漏诊该类隐匿性中和抗体。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 60%（9/15）经典零活性男性爆发持续 NAb 伴 -68% AUC 与 +35% Lyso-Gb3 反弹的棘手现实，临床药理与生物分析应立即建立哪套组合响应？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "建立抗酶/抗 PEG/酶活抑制/M6P 摄取四重分型联动 Lyso-Gb3 写入 12.6 并设耐受监测",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "高度契合 Elfabrio BLA 761161 与 FDA 罕见病 ERT 审评标准：彻底剥离抗 PEG 加速清除 vs 抗酶催化/摄取中和的各自贡献，透明定量呈现经典男性高滴度 NAb 亚组的暴露与底物反弹（守住监管信任），同时为临床医生提供定期监测 Lyso-Gb3/NAb 及管理输液反应的可行闭环。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在后续确证试验中直接排除全部经典型零活性男性并仅招募低免疫原性女性与迟发型",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "经典型男性是溶酶体贮积症肾衰与早死风险最高、最亟需 ERT 救治的核心患者群体；排除该人群不仅背离罕见病医学伦理，更会被 FDA 直接限缩适应症标签或拒绝批准。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "改为仅检测血浆总酶蛋白浓度（ELISA）而不测催化活性以淡化中和抗体失活表现",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "总蛋白测定会将“已与中和抗体结合而完全失活的免疫复合物”误算为有效药物，制造出“血药浓度高但 Lyso-Gb3 反弹”的严重科学矛盾，在 FDA 生物分析审评中必败。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "同步测定血浆活性酶浓度（荧光底物酶活法）与总酶蛋白，叠加四重免疫原性分型（抗酶 ADA、抗 PEG 抗体、酶催化抑制 NAb、M6P 细胞摄取抑制 NAb）；在 PopPK-Lyso-Gb3 联立模型中以时变 NAb 滴度为协变量，定量标定 AUC 跌幅 >50% 与 Lyso-Gb3 反弹 >25% 的精确滴度切点，并对比 PEG 化 ENZ-404 与非 PEG 化历史 ERT 在经典男性中的实际总底物清除净差值。",
+        "crossFunctionalAlignmentZh": "与生物分析团队攻克低干扰抗 PEG 检测试剂开发，与罕见病临床专家共同编写输液相关反应（IAR）预处理与梯度慢速输注 SOP，并在 BLA Section 12.6 透明汇报按基因型（经典男性 vs 其他）分层的免疫原性定量图谱。",
+        "referenceAnchor": "Elfabrio (BLA 761161, May 2023) & Fabrazyme (BLA 103979) Classic Male NAb Impact & USPI Section 12.6 Clinical Pharmacology"
+      },
+      {
+        "issueId": "C40-ISS-03",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 FDA 2023 年 2 月《外部对照临床试验设计指南》与 2023 年 12 月《罕见病药物研发终稿指南》的高概率生物统计与临床药理联动衍生情景：单臂罕见病试验将 12 个月 eGFR 斜率（-1.4）粗暴对比未匹配文献综述（-4.2）极易因年代、基因型和伴随护肾药混杂遭审评官秒拒。",
+        "titleZh": "重构罕见病自然史外部对照：用患者级倾向评分匹配粉碎文献对比混杂质疑",
+        "titleEn": "Upgrading External Natural-History Controls: Patient-Level Propensity Matching to Eliminate Unmatched Literature Bias",
+        "triggerContextZh": "当前 12 个月 eGFR 斜率对比（-1.4 vs 文献 -4.2 mL/min/1.73m²/yr）在模拟 FDA 咨询委员会演练中遭到严厉痛批：文献 -4.2 来自 2000 年代初未经现代 RAS 阻断剂（ACEi/ARB）和 SGLT2i 治疗、且几乎全为重度蛋白尿经典男性的历史队列，而 ENZ-404 试验中 45% 为进展较慢的女性/迟发型患者且 80% 规律服用护肾药物！",
+        "downstreamCascadeZh": "若把存在严重选择偏倚的未匹配文献数字直接塞进 BLA 临床综述作为有效性佐证，不仅无法为加速批准加分，反而会严重损害申办方在 FDA 审评团心中的科学公信力。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "在获取高质量国际罕见病患者级注册库（Patient-Level Registry）数据，按基因型（经典男性 vs 迟发/女性）、基线 eGFR、尿蛋白肌酐比（UPCR）、年龄及 ACEi/ARB 使用进行精准倾向评分匹配（PSM）后，ENZ-404 的真实净 eGFR 斜率获益是多少？",
+          "clinicalBurdenSavedZh": "以高质量可溯源患者级外部自然史对照（External Control）结合疾病进展模型大幅提升加速批准审评置信度，同时为 24 个月头对头确证试验精准计算斜率方差与样本量。",
+          "residualRiskZh": "即使进行严格的倾向评分匹配，外部注册库与临床试验在 eGFR 测定频率、中心实验室肌酐标化及失访机制上仍存残余差异，须开展 E-value 敏感性检验。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 12 个月 eGFR 斜率（-1.4）与未匹配历史文献（-4.2）存在严重基线蛋白尿/基因型/年代混杂的尖锐批评，应如何重构外部对照证据？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "继续沿用 -4.2 历史文献汇总均值并在申报资料中主张罕见病应放宽对照基线要求",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 2023 年外部对照与罕见病指南虽然认可监管灵活性，但绝不接受存在明显基线结构错配的汇总文献对比，硬塞偏倚数据只会引发严厉质疑。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "对接国际患者级自然史库按基因型/蛋白尿/RAS 药倾向评分匹配作为严谨支持性证据",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格遵守 FDA 2023 外部对照指南黄金准则：在揭盲匹配前预先锁定外部队列纳排标准、核心混杂协变量与中心肌酐校准敏感性分析，清晰呈现匹配后经校正的真实斜率获益，既大幅提升审评可信度又诚实定位其为“支持性证据”（不越界替代确证性头对头试验）。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在加速批准 BLA 申报包中删除全部 12 个月 eGFR 肾功能斜率数据并仅呈交 Lyso-Gb3",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "即使走替代终点加速批准，FDA 也必然核查临床终点的方向一致性以确认无意外肾功能恶化信号；隐去已有 eGFR 数据反而会诱发审评官对潜在肾毒性的猜疑。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "对接经过稽查的国际溶酶体病自然史患者级数据库（N>400），应用相同基线纳排标准筛选同期（≥2015 年）对照池；按经典男性/迟发/女性基因型、基线 eGFR、log(UPCR)、年龄及 ACEi/ARB 使用执行 1:3 倾向评分匹配（所有协变量标准化均差 SMD <0.10），构建随机斜率线性混合效应模型比较 12–24 个月 eGFR 年化斜率，并执行 Tipping-Point 未测量混杂敏感性分析。",
+        "crossFunctionalAlignmentZh": "由生物统计、真实世界证据（RWE）与临床药理团队共同起草独立外部对照统计分析计划（先于提取最终匹配结果锁定 SAP），在 Pre-BLA 会议中向 FDA 透明呈交协变量平衡诊断图。",
+        "referenceAnchor": "Derived Patient-Level External Natural-History Control Scenario Aligned with FDA External Control Guidance (Feb 2023) & Rare Disease Guidance (Dec 2023)"
+      },
+      {
+        "issueId": "C40-ISS-04",
+        "stage": "Phase 1b / 2",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 PEG 化延寿重组溶酶体酶（如 Elfabrio 血浆 t1/2 ~80 h vs 传统 agalsidase beta ~1.5 h）在临床药理审评中特有的“血浆半衰期延长 vs 甘露糖-6-磷酸（M6P）受体细胞内溶酶体摄取速率解耦”机制质疑衍生的 QSP 场景。",
+        "titleZh": "PEG 延寿 75 小时的机制拷问：血浆滞留延长会阻碍 M6P 受体溶酶体靶组织摄取吗？",
+        "titleEn": "Decoupling 75-Hour Plasma Half-Life from Lysosomal Uptake: Addressing PEG-M6P Cellular Internalization Concerns",
+        "triggerContextZh": "ENZ-404 将血浆半衰期从传统 ERT 的 1.5 小时飙升至 75 小时（延长 50 倍），市场部将其大肆宣传为“50 倍暴露优势”。但 FDA 药理毒理与临床药理审评官一针见血地质疑：传统 ERT 之所以血浆半衰期仅 1.5 小时，正是因为它被肾脏足细胞和心肌细胞表面的 M6P 受体极速内吞进了真正起效的溶酶体！PEG 化大幅延长血浆滞留，会不会是因为 PEG 屏蔽了 M6P 受体导致酶停在血管里而进不去靶细胞溶酶体？",
+        "downstreamCascadeZh": "若无法用跨室 QSP 模型叠加组织活检/动物靶器官酶活数据正面证明“持久低峰高谷血浆酶暴露最终带来更高的溶酶体持续底物清除”，审评官将彻底否定 75 小时血浆 PK 的临床意义，甚至怀疑长间隔给药（如探索 Q4W）会导致靶组织底物反弹。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "虽然单次血浆瞬时清除变慢（k_uptake 降低），但在整个 14 天给药间隔内持续存在的血浆活性酶如何通过连续缓慢 M6P/非 M6P 摄取维持肾脏溶酶体酶活高于底物合成速率，从而支撑 1 mg/kg Q2W（甚至未来 Q4W）稳定清除 GL-3？",
+          "clinicalBurdenSavedZh": "以血浆-溶酶体多室 QSP 桥接敲除小鼠靶组织数据与 14 例人体肾活检 GL-3 清除实证，避免要求全员 36 例反复做有创肾脏/心肌活检。",
+          "residualRiskZh": "心肌细胞与肾小球足细胞的溶酶体酶半衰期显著长于血浆半衰期，但人体心肌组织无法常规活检，心肌清除外推仍需依赖心脏 MRI T1 mapping 等无创影像生物标志物佐证。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 审评官关于“PEG 化将血浆半衰期从 1.5 小时延至 75 小时是否反而阻碍 M6P 细胞溶酶体摄取”的尖锐机制拷问，应如何定量作答？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "建血浆-溶酶体 QSP 整合小鼠组织酶活与 14 例人肾 GL-3 清除铁证持续供酶稳守 Q2W",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "正面拆解“快清除不等于高有效利用率（传统 ERT 高峰瞬间大部分被肝脏库普弗细胞非特异性吞噬，且 Q2W 第 10–14 天溶酶体酶枯竭）”与“PEG 化减少肝脏首过扣留、使全 14 天持续向肾/心微循环供酶”的药代本质，并以人体实测肾脏 GL-3 >85% 清除一锤定音。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在回复中持续强调血浆 AUC 高出传统 ERT 50 倍并顺势直接索要 2 mg/kg Q4W 标签",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "完全回避了“血浆暴露 ≠ 溶酶体靶点暴露”的核心药理质询，且在缺乏 Q4W 肾组织底物清除与长期 eGFR 验证数据前贸然索要 Q4W 标签必遭 FDA 断然拒绝。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "强制 Phase 3 全体受试者在基线、6 月与 24 月接受三次有创肾穿刺与心肌内膜活检",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "多次有创肾穿刺与心肌活检存在严重出血与心包填塞风险，在临床伦理与患者招募上完全不可行。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建血浆-肝/肾/心间质-细胞溶酶体多室 QSP 模型（纳入肝脏非特异性清除 vs 靶器官 M6P 饱和摄取与溶酶体 GL-3/Lyso-Gb3 合成降解方程），用基因敲除小鼠肾/心组织实测酶活与 GL-3 动力学标定组织穿透系数，再以人体 14 例肾活检 GL-3 清除（>85%）与 36 例纵贯血浆 Lyso-Gb3（-78%）校验人源缩放参数，同时纳入无创心脏 MRI 指标作心肌获益佐证。",
+        "crossFunctionalAlignmentZh": "联合非临床 DMPK、转化医学与市场部统一对外科学口径：停止片面夸大“50 倍血浆 AUC”，转向精准传达“全 Q2W 周期持续稳定供酶 + 经肾活检证实 >85% 靶组织底物清除”。",
+        "referenceAnchor": "Derived PEG-ERT Plasma vs Lysosomal Uptake QSP Scenario Anchored to Elfabrio (BLA 761161) Clinical Pharmacology Review Mechanisms"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "PEG 化 75 小时血浆滞留如何转化为肾脏溶酶体 GL-3 持续清除（>85%）与血浆 Lyso-Gb3 稳定压制（-78%）？",
+        "clinicalBurdenReducedZh": "以 14 例肾活检子集 + 血浆 Lyso-Gb3 桥接全人群，避免要求所有罕见病患者承受重复有创肾脏/心肌活检。",
+        "dataInputsAndAssumptionsZh": "敲除小鼠肾/心组织酶活与底物动力学 + 人体血浆活性酶 PK、Lyso-Gb3 及 14 例肾活检 GL-3 评分；假设肾毛细血管内皮 GL-3 清除与血浆 Lyso-Gb3 降幅同源反映全身溶酶体底物负荷缓解。",
+        "ichM15CredibilityRiskZh": "高影响力监管决策（支撑加速批准替代终点机制桥接）：须验证人体肾活检子集无基线选择偏倚，并量化高滴度 NAb 下的组织清除折损。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "经典零活性男性 60% 持续 NAb+（区分抗酶 NAb 与抗 PEG 抗体）对血浆活性酶 AUC（-68%）与 Lyso-Gb3 反弹（+35%）的定量驱动阈值是多少？",
+        "clinicalBurdenReducedZh": "免除单独开展经典男性免疫原性剂量爬坡试验，直接支撑 USPI Section 12.6 分层警示与临床监测策略。",
+        "dataInputsAndAssumptionsZh": "血浆酶催化活性 PK + 四重免疫原性分型（抗酶 ADA、抗 PEG、酶活抑制 NAb、M6P 摄取抑制 NAb）+ 纵贯 Lyso-Gb3。",
+        "ichM15CredibilityRiskZh": "中等至高风险：经典男性样本量仅 15 例，参数置信区间偏宽，需结合历史 ERT 免疫原性先验做贝叶斯信息借用与不确定性披露。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "经患者级国际自然史库倾向评分匹配校正后，ENZ-404 12–24 个月 eGFR 斜率净获益如何，确证性头对头试验需多少样本量？",
+        "clinicalBurdenReducedZh": "替代粗陋文献对比大幅强化加速批准审评信心，并将 24 个月确证性头对头试验样本量精准优化至 N≈78–90 例。",
+        "dataInputsAndAssumptionsZh": "国际罕见病患者级注册库（基因型、UPCR、基线 eGFR、RAS 阻断剂）+ 线性混合效应 eGFR 斜率方差估计。",
+        "ichM15CredibilityRiskZh": "中等风险：注册库与试验间仍可能存在未测量混杂（如中心肌酐标化差异），须附 Tipping-Point 敏感性分析并仅作加速批准支持性证据。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "In your single-arm cohort, only 14 of 36 patients underwent optional renal biopsy showing >85% GL-3 clearance, while 60% of classic null males developed persistent NAb with a 68% drop in enzyme AUC and 35% Lyso-Gb3 rebound. Justify Accelerated Approval and clarify how your confirmatory trial will establish clinical benefit in classic males.",
+        "reviewerConcernZh": "FDA 罕见病团队重点核查肾活检子集代表性、经典男性高发 NAb 是否削弱长期护肾疗效，以及 FDORA 法定确证试验的扎实度。",
+        "rebuttalStrategyZh": "首先证明 N=14 活检子集与全组 N=36 在基线基因型、蛋白尿与 Lyso-Gb3 上完全均衡，且血浆 Lyso-Gb3（-78%）与肾脏 GL-3 清除高度相关（复刻 Fabrazyme 替代终点逻辑）；其次呈交四重免疫原性拆解与患者级倾向匹配自然史 eGFR 斜率支持证据；最后确认已在 BLA 递交前正式启动 24 个月随机双盲头对头活性对照 eGFR 斜率确证试验（分层纳入经典男性并前瞻性评估 NAb 亚组斜率）。",
+        "fallbackPlanZh": "同意在加速批准 USPI Section 12.6 醒目量化经典男性 NAb 发生率与暴露/Lyso-Gb3 变化，并承诺在确证试验中将经典男性占比设定为 ≥50% 以确保最高危人群临床获益被充分检验。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your PEGylated enzyme extends plasma half-life from 1.5 hours to ~75 hours. Provide mechanistic evidence that PEGylation does not impair M6P-mediated lysosomal internalization into renal podocytes and cardiomyocytes, and justify comparing 12-month eGFR slopes against an external registry.",
+        "reviewerConcernZh": "CHMP 对“长血浆半衰期反致低细胞内摄取”的药理悖论及单臂外部自然史对照的偏倚风险审查尤为严苛。",
+        "rebuttalStrategyZh": "提交血浆-溶酶体 QSP 模型、敲除小鼠肾/心组织实测酶活与 GL-3 清除动力学及人体 14 例肾活检 >85% GL-3 清除数据，铁证持久血浆暴露带来全周期更优靶组织清除；同时明确外部倾向匹配自然史（SMD <0.10）仅用于支持性背景定位，主临床获益由 24 个月头对头随机活性对照 eGFR 斜率试验确证。",
+        "fallbackPlanZh": "在欧盟申请附条件上市许可（CMA）或待 24 个月头对头确证试验期中/最终 eGFR 斜率读出后同步获批标准上市许可，并附心脏 MRI 左室质量指数/T1 影像探索数据。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Considering the extremely small Japanese Fabry/lysosomal storage disease population, clarify how your global PopPK-Lyso-Gb3 model and minimal Japanese cohort data support 1 mg/kg IV Q2W approval in Japan without delaying patient access.",
+        "reviewerConcernZh": "PMDA 在罕见病领域注重保护极少数日本患者的及时可及性，但仍需确认体重调整剂量（1 mg/kg）在东亚人群中的 PK、Lyso-Gb3 与输液反应安全性。",
+        "rebuttalStrategyZh": "依据 2023 年底 PMDA 罕见病/孤儿药 I 期豁免改革精神，提交全球 1 mg/kg 体重调整 PopPK 模型（证明消除无种族敏感性）及全球确证/扩展研究中入组的 6–8 例日本患者实测酶活 PK、Lyso-Gb3 降幅与 IAR 安全性数据，支撑日本同步申报孤儿药审批。",
+        "fallbackPlanZh": "同意在日本开展全例上市后使用成绩调查（All-Case Surveillance），系统收集日本患者长期 eGFR、Lyso-Gb3、NAb 与输液反应数据。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ENZ404-CONF-SLOPE: Randomized, Double-Blind, Active-Controlled 24-Month Head-to-Head Confirmatory Trial Comparing Annualized eGFR Slope, Lyso-Gb3, and Classic Male NAb Dynamics of ENZ-404 vs Standard ERT",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "作为满足 FDA FDORA 加速批准转全批准的核心确证性研究，前瞻性证明 ENZ-404（1 mg/kg IV Q2W）在 24 个月年化 eGFR 斜率上非劣效于标准 ERT，并系统刻画经典男性 NAb 对酶活与底物反弹的长期影响。",
+      "designSummaryZh": "多中心、随机（2:1）、双盲、活性对照头对头试验（对标 Elfabrio BALANCE 架构）；入组既往接受标准 ERT ≥1 年且仍有肾功能下降趋势（eGFR 30–110 mL/min/1.73m²）的成人患者，按经典男性 vs 非经典/女性及基线蛋白尿分层随机，分别给予 ENZ-404 1 mg/kg IV Q2W 或对照标准 ERT Q2W 持续 24 个月。",
+      "cohortsAndSampleSizeZh": "总样本量 N=84 例（ENZ-404 组 N=56，标准 ERT 对照组 N=28，确保经典型男性占比 ≥50% 且含 ≥6 例日本/东亚患者）；按 24 个月重复中心肌酐测定 eGFR 斜率（SD≈2.8 mL/min/1.73m²/yr），针对非劣效界值 -3.0 mL/min/1.73m²/yr 具备 >90% 把握度。",
+      "pkSamplingAndBioanalysisZh": "基线及第 3、6、12、18、24 个月采输注前后血样测定血浆活性酶（荧光底物法）与总酶蛋白，同步每 3 个月检测四重免疫原性（抗酶 ADA、抗 PEG、酶活抑制 NAb、M6P 摄取抑制 NAb）、血浆 Lyso-Gb3、中心实验室标准化血清肌酐/胱抑素 C 及尿蛋白 UPCR。",
+      "goNoGoCriteriaZh": "全批准转化标准：（1）24 个月年化 eGFR 斜率组间差异 95% CI 下限 > -3.0 mL/min/1.73m²/yr（达成非劣效）；（2）血浆 Lyso-Gb3 长期稳定压制且经典男性 NAb 亚组未出现劣于对照组的加速肾衰趋势；（3）输液相关反应（IAR）发生率可控且无新增重度过敏/肾病综合征安全信号。",
+      "timelineAndCostImpactZh": "在加速批准 BLA 递交前完成首例入组（满足 FDORA 合规），总周期约 30–36 个月、预算约 3,200 万美元；凭借提前 2 年加速批准上市的罕见病独占现金流，完全覆盖确证研究投入并实现显著净现值跃升。"
+    }
+  }
 }

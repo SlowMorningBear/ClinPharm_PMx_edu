@@ -250,5 +250,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C44-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实行业与监管先例：Intellia 肝靶向体内 CRISPR 疗法 nexiguran ziclumeran（nex-z / NTLA-2001）在 Phase 1 发现 0.3 mg/kg 与 1.0 mg/kg 均实现 ~90% 持久 TTR 敲降后，基于成人肝脏质量亚线性异速生长规律果断从 mg/kg 切换为 55 mg 单次固定静脉剂量进入全球 Phase 3（MAGNITUDE，NCT06128629 及 MAGNITUDE-2，NCT06672237）。",
+        "titleZh": "mg/kg 超高体重脂质过载危机：以肝脏亚线性异速生长锁定 55 mg 单次固定剂量",
+        "titleEn": "Overcoming High-Weight LNP Lipid Overload via Sub-Linear Liver Allometry to a Flat 55 mg Dose",
+        "triggerContextZh": "EDIT-201 在 Phase 1 剂量递增（0.1、0.3、0.7、1.0 mg/kg）中显示：0.3 mg/kg 以上血清致病蛋白敲降已达 −89% 至 −92% 的不可逆永久平台期，继续增至 1.0 mg/kg 零额外获益。然而 1.0 mg/kg 及 >100 kg 肥胖患者按 mg/kg 给药时，总 LNP 阳离子脂质负荷骤增，触发 3 倍以上的补体激活输液反应（IRR）与一过性 3 级 ALT/AST 升高。临床团队担忧“改成 55 mg 固定剂量会让 110 kg 患者等效剂量降到 0.5 mg/kg 以下、万一编辑不彻底这辈子都没法再补打”。",
+        "downstreamCascadeZh": "若盲目沿用 mg/kg 推进 1,200 例 Phase 3，肥胖与心血管伴发人群（平均体重 85–105 kg）将承受严重的 LNP 急性肝毒与补体输注毒性风险，甚至面临 FDA 临床暂停（Clinical Hold）。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用人类肝脏重量异速生长方程（Liver Weight ∝ WT^0.55）与肝细胞编辑饱和 Emax 模型，量化 55 mg 固定剂量在 45–130 kg 全体重区间内的单位肝组织 LNP/mRNA 浓度、靶蛋白敲降分布（预测 ≥88%）及高体重组总脂质负荷降幅。",
+          "clinicalBurdenSavedZh": "避免在 Phase 2 开设多档体重分层固定剂量探索队列，直接通过 I 期扩增验证 cohort（N=15–20）平滑过渡至 55 mg 固定剂量 Phase 3。",
+          "residualRiskZh": "极端低体重（<48 kg）患者接受 55 mg 固定剂量等效于 ~1.15 mg/kg，需在预给药方案与早期肝酶监测中核实单位肝重脂质安全上限。"
+        },
+        "miniDecision": {
+          "promptZh": "在单次永久基因编辑不可轻易补打的高压背景下，团队应如何向 FDA CBER 论证并锁定进入 Phase 3 的给药方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "以肝脏 WT^0.55 异速生长与编辑饱和模型锁定 55 mg 固定剂量，并在延展队列涵盖极端体重验证桥接",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "高度契合 nex-z（NTLA-2001）MAGNITUDE 全球 III 期范式：在 45–130 kg 体重全谱上均牢牢处于 ~90% 不可逆敲降饱和平台，同时大幅削减 >90 kg 患者的总 LNP 脂质负荷与肝酶/补体毒性，且极简单瓶配液显著降低临床配药差错。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "继续坚持 1.0 mg/kg 体重给药以确保 120 kg 患者达到最高编辑率，仅通过将静脉输注延长至 6 小时缓毒",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "延长输注虽可略降峰浓度，但 120 mg 总 LNP 脂质负荷仍完全进入肝脏 Kupffer 细胞与肝实质，无法消除剂量依赖性肝细胞转氨酶暴涨与补体风险，且疗效毫无额外收益。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将所有患者首剂降至 0.3 mg/kg 体重给药，对第 3 个月靶蛋白敲降未达 80% 者再安排第二次补打静脉输注",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "首次给药后部分患者会产生抗 SpCas9 抗体/T 细胞反应及抗 PEG 抗体，重复给药既面临严重的免疫原性清除与肝损伤放大风险，又背离单次功能性治愈的核心价值。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立“血浆可电离脂质/Cas9 mRNA/sgRNA 三组分快速清除（t1/2 ~4–6 h）→ 肝脏 ApoE-LDLR 饱和摄取（归一化至估计肝重 = 1.07 × (WT/70)^0.55 kg）→ 不可逆基因编辑比例（Emax Hill 曲线）→ 血清致病蛋白长期稳态”机理模型；要求 55 mg 固定剂量在 120 kg 模拟患者第 5 百分位敲降仍 ≥80%。",
+        "crossFunctionalAlignmentZh": "临药、CMC（55 mg 固定单瓶灌装免除床旁按体重抽液浪费）与医学团队在 EOP1/Type B 会议向 FDA CBER 联合呈现 55 mg 固定剂量的药代/安全/操作三重优势。",
+        "referenceAnchor": "nexiguran ziclumeran (NTLA-2001) Phase 3 MAGNITUDE 55 mg Flat Dose (NCT06128629)"
+      },
+      {
+        "issueId": "C44-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实历史事件：2025 年底 FDA 因临床试验中出现 1 例 4 级肝转氨酶伴胆红素升高事件，对 Intellia 的体内 CRISPR 疗法 nex-z（MAGNITUDE / MAGNITUDE-2）下达临时临床暂停（Clinical Hold）；随后申办方通过强化肝安全监测频率、建立短期糖皮质激素干预指引及优化基线肝脏排除标准成功解除暂停。",
+        "titleZh": "体内 LNP-CRISPR 迟发性 4 级肝酶/胆红素升高与临床暂停（Clinical Hold）应急救援",
+        "titleEn": "Delayed Grade 4 Transaminase/Bilirubin Elevation & FDA Clinical Hold Mitigation Protocol",
+        "triggerContextZh": "Phase 3 入组至第 220 例时，一名合并隐匿性代谢相关脂肪性肝病（MASLD）与轻度肝纤维化的 68 岁受试者在单次输注 EDIT-201 后第 18 天突发 4 级 ALT（22×ULN）伴总胆红素升至 2.8×ULN（触及 Hy's Law 警戒线）。FDA CBER 48 小时内下发紧急临床暂停，要求查明是 LNP 脂质急性毒、Cas9 蛋白短暂表达触发的 T 细胞杀伤还是基础肝病易感性所致，并提交系统性风险缓解方案方可重启入组。",
+        "downstreamCascadeZh": "若无法快速区分“可电离脂质 48 小时一过性刺激”与“第 2–4 周迟发性免疫介导肝细胞损伤”，并在临床协议中落地精准的基线筛查与早期糖皮质激素拦截方案，临床暂停可能拖延 6–12 个月并引发竞争对手反超。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "联合分析 220 例已给药受试者的 LNP 脂质 AUC、基线肝脏弹性/FIB-4 评分、给药后第 7–28 天抗 SpCas9 IFN-γ ELISpot 反应与 ALT 峰值轨迹，识别迟发性 3–4 级肝损伤的定量危险因子。",
+          "clinicalBurdenSavedZh": "精准定位高危基线排除阈值与第 7–28 天肝酶监测+短程激素干预窗，在不降低核心目标人群 55 mg 有效剂量的前提下快速解除 Clinical Hold。",
+          "residualRiskZh": "由于 LNP 在 48 小时即清零、编辑不可逆，个体特异质免疫应答的预测 PPV 仍有限，必须依赖高频率早期肝功能实验室拦截。"
+        },
+        "miniDecision": {
+          "promptZh": "面对单次 LNP-CRISPR 输注后第 18 天突发触及 Hy's Law 的 4 级肝损伤及 FDA 临床暂停，最有效的科学解禁策略是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将第 18 天 4 级肝酶与胆红素升高归咎于患者合并用药，维持原方案与监测频率不变向 CBER 申诉立即解禁",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "触及 Hy's Law 的严重肝损伤是监管最高级别红灯，缺乏机理排查与方案级风险缓解升级的申诉必遭 CBER 驳回并延长暂停周期。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "交付暴露/抗 Cas9 免疫溯源分析，升级基线肝纤维化排除标准、加密前 6 周肝功监测及 ALT >3×ULN 激素干预",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "与 nex-z 成功解除 FDA 临床暂停的真实监管范式高度一致：从源头排除失代偿/显著纤维化肝脏脆弱人群，并在第 2–4 周免疫介导窗口期以主动监测与短程激素实现早发现、早逆转，保住 55 mg 有效剂量。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "主动将 Phase 3 剂量腰斩至 25 mg 以降低肝负荷，同时要求所有受试者给药后预防性连服 6 个月免疫抑制剂",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "25 mg 跌破 ~90% 饱和敲降平台将导致不可逆的永久疗效折损；长达 6 个月的大剂量免疫抑制在老年心肌病/罕见病患者中会带来严重的感染与代谢毒副作用。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立时间分辨肝酶安全数据库：梳理 D1–D56 全部 ALT/AST/TBL/ALP、补体 C3a/C5b-9、血浆可电离脂质 AUC0-48h、外周血抗 SpCas9 抗体与 T 细胞 ELISpot；修订方案排除 FIB-4 >3.25 或基线 ALT >1.5×ULN 者，前 6 周每周 2 次查肝功，ALT >3×ULN 启动短期泼尼松龙梯度减量方案。",
+        "crossFunctionalAlignmentZh": "医学、药物警戒、临药、生物分析与外部独立肝病专家组（DILI Adjudication Committee）在 30 天内联合提交 Complete Response to Clinical Hold，高效重启全球中心入组。",
+        "referenceAnchor": "Intellia nex-z (NTLA-2001) MAGNITUDE FDA Clinical Hold & Lift (2025–2026)"
+      },
+      {
+        "issueId": "C44-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 LNP-mRNA/sgRNA 复杂纳米制剂从早期临床微流控产线切换至商业放大产线时，粒径（Z-average）、多分散系数（PDI）、包封率（EE%）及 mRNA 完整度波动对体内肝靶向效率影响的典型 CMC 桥接难题推导。",
+        "titleZh": "商业 LNP 微流控产线放大：粒径偏移与 mRNA 完整度差异的体内编辑效价桥接",
+        "titleEn": "Commercial LNP Microfluidics Scale-Up: Particle Size, Encapsulation & Editing Potency Bridging",
+        "triggerContextZh": "EDIT-201 准备锁定 BLA 商业化 LNP 工艺（采用冷冻液态制剂替代早期冷冻干燥/超低温小批），CMC 检出商业放大批的 LNP 平均粒径由 72 nm 增至 84 nm、Cas9 mRNA 完整度从 88% 降至 81%（仍高于 75% 拟定标准）。FDA CBER CMC 审评官在 Type B 会议指出：LNP 粒径变化会影响肝血窦窗孔（fenestrae，~100–150 nm）穿透及 ApoE 蛋白冠吸附，要求证明商业批与临床批在人体内具有等效的肝编辑效价而非仅靠体外理化指标。",
+        "downstreamCascadeZh": "若商业批在肝细胞转染效率上比临床批低 20%，虽然 55 mg 处于饱和平台边缘，却可能在 >100 kg 患者中出现敲降比例跌破 80%，导致 BLA 审评阶段被要求补做商业批临床可比性队列。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用经原代人肝细胞效价（ED50）与转基因鼠肝内编辑率校准的 PK-PD 桥接模型，定量评估粒径 72→84 nm 与 mRNA 完整度 88%→81% 对人体 55 mg 稳态靶蛋白敲降（−89% vs 预测值）的实际偏移幅度。",
+          "clinicalBurdenSavedZh": "以“体外原代人肝细胞编辑效价 + 转基因动物头对头 PK/PD 可比性 + Phase 3 后期开放队列小样本商业批验证（N=15）”替代重做大规模随机商业批桥接试验。",
+          "residualRiskZh": "若 LNP 冻融循环或不同商业脂质供应商批次引发表面电荷（pKa）偏移，体外细胞模型可能低估体内巨噬细胞（Kupffer cell）非特异性截留。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 CBER 对商业放大 LNP 批次粒径与 mRNA 完整度微偏的质询，如何设计最高效的可比性桥接方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅递交商业批体外理化放行证书并主张 84 nm 仍小于 100 nm 肝血窦窗孔，拒绝提供任何体内效价可比性证据",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "CBER 对 LNP 复杂纳米制剂的工艺变更审评极度严格，缺乏体内功能效价（靶蛋白敲降）与人体桥接确认极易导致 BLA CMC 发补或延迟。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "立即暂停全球 Phase 3 入组，另行独立开展一项 100 例商业放大批对比临床批的随机双盲临床等效性研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单次永久基因编辑受试者资源极度稀缺且伦理上无法做交叉 BE，单开 100 例随机临床等效试验耗时逾 2 年且完全无必要。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "执行原代人肝细胞与动物头对头效价可比性，并在 Phase 3 后期开放导入商业批于 15–20 例实测 PK/PD 确认",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格遵循 ICH Q5E 可比性层级逻辑：先用非临床正交效价证明编辑活性一致，再在关键临床后期用极低成本的小样本患者实测数据完成人体“最后一公里”桥接闭环。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "商业批 vs 临床批头对头评估：（1）理化全检（粒径、PDI <0.15、EE% >90%、表观 pKa、离子脂质纯度）；（2）多供体原代人肝细胞靶基因 indel 编辑 EC50 比值（0.80–1.25）；（3）Phase 3 后期 20 例接受商业批患者的 48 h 血浆可电离脂质/Cas9 mRNA AUC 及 Day 28 血清靶蛋白敲降落入临床批模型 90% 预测区间。",
+        "crossFunctionalAlignmentZh": "CMC 制剂工程、分析开发、DMPK 与临床药理建立 LNP 关键质量属性-体内效价映射矩阵，确保在 BLA Module 3.2.P.2 中一次性向 CBER 讲清工艺放行边界。",
+        "referenceAnchor": "FDA CBER Human Genome Editing Products Final Guidance (Jan 2024) & ICH Q5E Comparability"
+      },
+      {
+        "issueId": "C44-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例与指南：FDA CBER 2024 年 1 月《人基因组编辑产品最终指南》及 Casgevy（BLA 125787，2023 年 12 月获批）审评中，CBER 与 CTGTAC 重点审查了脱靶分析是否覆盖多族裔高频遗传 SNP 变异、生殖系整合排查以及强制性的 15 年上市后长期随访（LTFU）登记要求。",
+        "titleZh": "多族裔 SNP 脱靶盲区、生殖系清除与 15 年 LTFU：CBER BLA 审评的终极防线",
+        "titleEn": "Multi-Ancestry SNP Off-Target Assessment, Germline Biodistribution & 15-Year LTFU Mandate",
+        "triggerContextZh": "Pre-BLA 审评准备会上，CBER 审评团队针对 EDIT-201 提出三大基因编辑特异核心质询：（1）你们的体外脱靶检测（CHANGE-seq / GUIDE-seq）仅基于欧洲参考基因组（GRCh38），未覆盖非洲裔与东亚裔高频单核苷酸多态性（SNP）是否会产生新脱靶位点？（2）请定量证明单次静脉 LNP 给药后卵巢/睾丸的生物分布及避孕窗口期依据；（3）如何确保全球 15 年长期随访（LTFU）不出现高比例失访并持续监控编辑持久性与肝细胞克隆异常？",
+        "downstreamCascadeZh": "若多族裔基因组 SNP 脱靶补测缺失，可能在 CTGTAC 专家委员会上遭遇严厉质疑甚至触发 BLA 审评延期；避孕窗口缺乏精液/组织清除 PK 支撑则会导致严苛的长期生殖警示标签。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "结合血浆与 NHP 性腺/肝外组织可电离脂质及 Cas9 mRNA 清除半衰期（<6 h，7 天全组织 BLQ）量化安全避孕窗口，并构建长期靶蛋白水平与肝再生稀释效应的 15 年持久性预测模型。",
+          "clinicalBurdenSavedZh": "以 NHP 生殖系高敏 ddPCR 零编辑验证 + 临床血浆 48 h 彻底清零证据豁免漫长的临床精液/卵泡活检取样，同时用低负担年度远程血液采样保障 15 年 LTFU 留存率。",
+          "residualRiskZh": "即便 48 小时 LNP 清零，若未来数十年内肝脏发生严重病毒性肝炎或肝切除诱导大规模肝细胞再生，未编辑肝祖细胞是否会稀释已编辑细胞比例仍需通过 15 年 LTFU 实证。"
+        },
+        "miniDecision": {
+          "promptZh": "在 CBER Pre-BLA 冲刺期，应如何系统回应多族裔 SNP 脱靶、生殖系避孕窗与 15 年 LTFU 三大合规防线？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "补做多族裔 SNP 脱靶预测与多种族肝细胞实测验证，以组织清除 PK 定标避孕期并搭建轻量化 15 年 LTFU 登记库",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完全对标 FDA CBER 2024 基因组编辑终稿指南与 Casgevy 获批模板：彻底补齐非欧裔 SNP 脱靶盲区，以严谨载体清除动力学设定合理避孕期，并用患者友好型 LTFU 架构满足 15 年法定 PMR。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "主张欧美白人占临床人群 85%，仅提交 GRCh38 欧洲参考基因组脱靶数据并申请将上市后 LTFU 缩短至 3 年",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽略非欧裔 SNP 变异常被 CTGTAC 视为重大科学缺陷，且 FDA CBER 2024 指南明确将不可逆基因组编辑的 LTFU 法定期限锚定为 15 年，强行要求缩至 3 年必遭驳回。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "要求所有拟用药患者在给药前必须自费完成全基因组测序（WGS）个体化脱靶排查，并强制男女患者终身禁育",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "个体化 WGS 在商业临床完全不具可行性且无必要；Cas9 mRNA/LNP 48 小时即彻底降解且无生殖系编辑证据，过度严苛的终身避孕限制缺乏药代动力学依据。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "整合 gnomAD / 1000 Genomes（非洲裔、东亚裔、拉丁裔、欧裔等位基因频率 ≥1%）执行全基因组脱靶位点重筛，并对前 50 个候选位点在 ≥4 族裔原代人肝细胞中执行超深靶向扩增子测序（深度 >50,000×，检出限 <0.1%）；LTFU 设计为前 5 年每 6 个月、第 6–15 年每年 1 次的中心血液靶蛋白 + 肝功能 + 恶性肿瘤/克隆异常随访。",
+        "crossFunctionalAlignmentZh": "基因组学转化团队、非临床毒理、临床药理与患者倡导/医学事务联合制定“零额外有创活检”的 15 年 LTFU 患者留存激励方案，并提前获 CBER 书面背书。",
+        "referenceAnchor": "FDA CBER Human Genome Editing Guidance (Jan 2024) & Casgevy BLA 125787 (Dec 2023)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何以成人肝脏质量亚线性异速生长（WT^0.55）与编辑饱和曲线，论证 55 mg 单次固定剂量优于 mg/kg？",
+        "clinicalBurdenReducedZh": "免除多档体重分层固定剂量探索试验，直接推进单瓶 55 mg 全球 Phase 3 并大幅降低肥胖患者脂质肝毒。",
+        "dataInputsAndAssumptionsZh": "Phase 1 0.1–1.0 mg/kg 血浆 LNP/Cas9 mRNA PK（0–48 h）与 18 个月血清靶蛋白敲降曲线；假设 ApoE 介导肝细胞摄取速率按肝重缩放。",
+        "ichM15CredibilityRiskZh": "高决策后果 COU（单次不可逆给药）：需用 Phase 1 延展期极低体重（<55 kg）与极高体重（>100 kg）实测 55 mg 数据做外部校验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "LNP 可电离脂质、PEG 脂质与 Cas9 mRNA/sgRNA 48 小时清零动力学是否存在肾损/肝损蓄积或与常见心血管合并用药的 DDI 风险？",
+        "clinicalBurdenReducedZh": "依据瞬间脂质/核酸清除特征及体外代谢数据豁免传统 CYP DDI 与独立 TQT 试验，聚焦肝纤维化脆弱人群安全性边界。",
+        "dataInputsAndAssumptionsZh": "三组分（可电离脂质、Cas9 mRNA、sgRNA）0–72 h 密集 LC-MS/MS 与 RT-qPCR 浓度；假设可电离脂质经酯酶快速水解清除。",
+        "ichM15CredibilityRiskZh": "可电离脂质主要代谢物半衰期可能长于母药，须同时监测主酯解代谢物消除轨迹以防漏算肾损蓄积。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "单位肝重 LNP 脂质负荷与抗 Cas9 T 细胞应答如何定量预测第 1–4 周 3–4 级转氨酶升高及补体 IRR？",
+        "clinicalBurdenReducedZh": "支撑快速解除 FDA 临床暂停并精准界定基线 FIB-4 排除门槛及早期短程激素干预窗。",
+        "dataInputsAndAssumptionsZh": "全部给药受试者基线肝弹性/ALT、血浆脂质 Cmax/AUC、抗 Cas9 ELISpot 及纵向 ALT/胆红素轨迹。",
+        "ichM15CredibilityRiskZh": "重度肝损伤事件发生率极低（<1%–2%），Logistic/TTE 模型存在稀有事件稀疏偏差，需采用惩罚似然（Firth）回归并保持保守安全红线。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CBER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Because in vivo CRISPR editing is permanent and cannot be reversed or easily redosed, justify that your flat 55 mg dose achieves ≥85% target knockdown in obese patients (>110 kg) without exposing low-weight patients (<55 kg) to disproportionate LNP-mediated hepatotoxicity.",
+        "reviewerConcernZh": "CBER 高度重视固定单次不可逆给药在极端体重两端的“双侧风险”：太重怕终生编辑不充分，太轻怕急性肝毒/补体风暴。",
+        "rebuttalStrategyZh": "展示经 Phase 1 实测数据锚定的肝脏 WT^0.55 亚线性模型：120 kg 患者肝脏仅比 70 kg 大 ~34%（而非 71%），55 mg 对应的单位肝重暴露仍处于 0.55–0.65 mg/kg 等效饱和平台（预测敲降 89%，95% PI 83%–94%）；同时展示延展队列中 <55 kg 患者的实测肝酶与补体指标全部处于 0.7–1.0 mg/kg 已验证安全包络线内。",
+        "fallbackPlanZh": "同意在 Phase 3 设置独立 DSMB 针对 <50 kg 与 >110 kg 极端体重前 15 例患者的盲态安全与 Day 28 靶蛋白敲降期中审视，必要时增设极低体重（<45 kg）下调保护条款。"
+      },
+      {
+        "agency": "FDA CBER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Following the observed Grade 4 transaminase/bilirubin elevation event at Day 18 post-infusion, explain the mechanistic root cause and demonstrate how your amended liver monitoring and corticosteroid protocol ensures patient safety across 1,200 Phase 3 participants.",
+        "reviewerConcernZh": "CBER 必须排除不可控的 LNP 急性肝坏死或持续性自身免疫肝损伤风险，并确认临床中心具备在发展至肝衰竭前精准拦截的操作能力。",
+        "rebuttalStrategyZh": "递交病例的完整时间轴溯源：第 48 小时 LNP 与 Cas9 mRNA 已清零，第 18 天峰值为合并基础肝纤维化背景下的短暂免疫清除反应，经短程泼尼松龙干预后肝功完全恢复正常；提供升级版方案（排除显著肝纤维化、前 6 周每周 2 次肝功检测、ALT >3×ULN 强制触发激素治疗与肝病专科会诊）。",
+        "fallbackPlanZh": "接受 CBER 在重启入组后前 50 例患者设置强制 28 天安全观察期（staggered safety review）并按季度向 CBER 提交 DILI 裁决委员会汇总报告。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Provide evidence that commercial-scale LNP manufacturing lots with slightly larger particle size (84 nm vs 72 nm) maintain equivalent hepatic editing efficiency and immunogenicity profile, and detail your European 15-year long-term follow-up (LTFU) operational plan.",
+        "reviewerConcernZh": "EMA CAT（先进治疗委员会）与 CHMP 对基因治疗商业工艺可比性及跨欧盟多国 15 年长期安全性追踪的落地可行性审查极严。",
+        "rebuttalStrategyZh": "提交商业批与临床批的原代人肝细胞编辑效价比值（0.96）、转基因动物头对头敲降数据（91% vs 90%）及 Phase 3 后期 20 例商业批患者实测 PK/PD 桥接一致性；同步呈现与欧洲罕见病参考网络（ERN）共建的 15 年轻量化年检安全登记框架。",
+        "fallbackPlanZh": "将商业批前 3 个上市放行批次的实测患者靶蛋白敲降与安全性纳入欧盟 PASS 首批年度审评义务，彻底消除 CAT 对工艺漂移的残余顾虑。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "EDIT-201-BRG-202: Flat 55 mg Extreme-Weight, Commercial LNP Comparability & Early Liver-Safety Bridging Cohort",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在全面铺开 1,200 例 Phase 3 前，用 6 个月快速完成 55 mg 单次固定剂量在极端体重人群（<55 kg 与 >100 kg）及商业 LNP 工艺批中的人体 PK、靶蛋白持久敲降与强化肝安全监测桥接验证。",
+      "designSummaryZh": "开放标签、单臂多队列扩展桥接研究（嵌入 Phase 1/2 延展期）：所有受试者接受标准化抗组胺+短期地塞米松预处理后，经 2 小时静脉输注单次 55 mg 固定剂量 EDIT-201（使用商业放大 LNP 产线批次），按体重分为三层并执行升级版前 6 周每周 2 次肝功监测与免疫学采样。",
+      "cohortsAndSampleSizeZh": "总计 N=30 例：低体重组（45–<60 kg，N=8）、标准体重组（60–100 kg，N=12）、高体重组（>100 kg，最高至 135 kg，N=10），所有受试者均要求基线 FIB-4 <3.25 且 ALT ≤1.5×ULN。",
+      "pkSamplingAndBioanalysisZh": "0–72 h 密集采血（给药前、输注中、输注结束及 0.5、1、2、4、8、12、24、48、72 h）测定血浆可电离脂质及主酯解代谢物（LC-MS/MS）、Cas9 mRNA 与 sgRNA（经验证 RT-qPCR）；Day 1、7、14、28、90、180 测血清靶蛋白及补体 C3a/C5b-9、抗 SpCas9 抗体与 T 细胞 IFN-γ ELISpot。",
+      "goNoGoCriteriaZh": "Go 标准：（1）高体重组（>100 kg）Day 28 血清靶蛋白中位敲降 ≥85%（个体最小值 ≥75%）且 Day 180 零反弹；（2）低体重组（<60 kg）无 ≥3 级不可逆转氨酶升高或补体 IRR；（3）商业批 PK/PD 参数 90% CI 落入临床批异速生长模型预测包络内。",
+      "timelineAndCostImpactZh": "与全球 Phase 3 中心启动筹备并行推进，总周期仅 6 个月（Day 28 即可读取主桥接终点）、预算约 520 万美元；彻底规避 Phase 3 商业批返工、肥胖人群减效或低体重肝毒暂停等逾亿美元风险。"
+    }
+  }
 }

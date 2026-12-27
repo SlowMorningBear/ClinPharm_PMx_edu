@@ -256,5 +256,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C17-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Adagrasib（Krazati, NDA 216340）在 KRYSTAL-1 早期使用胶囊，后续无缝切换为 200 mg IR 商业片（空腹 rBA ~94%），凭借 rBA 交叉研究 + PopPK 剂型协变量完成桥接；同时对比 Zytiga（NDA 202379，高脂餐 10–17× 强制空腹）与 Venclexta（NDA 208573，低脂 3.0–3.4× / 高脂 5.1–5.3× 强制随餐）两大食物效应监管标杆。",
+        "titleZh": "FFP 胶囊断供紧急切换商业片（1.35× rBA 漂移 + 3.8× 食物效应）的剂量与饮食重锁定",
+        "titleEn": "Emergency FFP Capsule-to-Commercial Tablet Switch (1.35× rBA Shift & 3.8× Food Effect) Re-Lock",
+        "triggerContextZh": "CMC 突然宣布 Phase 1/2 在用的粉装胶囊（FFP，400 mg QD）因手工灌装产能耗尽将在 10 周内彻底断供，在研 Phase 2 队列与即将启幕的 Phase 3 必须立刻切换商业片；但预试验显示商业片空腹相对 FFP 的 rBA 已跳升至 1.35×（Cmax 1.48×，绝非生物等效），且商业片随低脂餐与高脂餐分别使暴露飙升至 FFP 空腹的 3.24× 与 5.13×（高脂餐直接撞穿 4.5× 安全红线！）。",
+        "downstreamCascadeZh": "若盲目 1:1 等量（400 mg）直接换片并继续空腹，商业片空腹 1.35× 仍低于疗效底线（1.8× FFP）且一旦患者偷吃早餐暴露立刻爆表至 5.13× 诱发重度肝/血液毒性；若强行按 Zytiga 严格空腹 2h+1h，既丢失药代吸收红利又令患者长期依从性大打折扣。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "若将商业片剂量微调至 300 mg QD 并改为“强制随餐服用”（参照 Venclexta 范式），低脂餐（2.43× FFP）与高脂餐（3.85× FFP）的群体暴露分布能否同时稳稳锁在 1.8×–4.5× 治疗窗内？",
+          "clinicalBurdenSavedZh": "避免耗资 600 万美元和 14 个月重新开发“无食物效应”的全新纳米/ASD 处方，同时通过剂型协变量 PopPK 桥接保住在研 Phase 2 全部历史疗效数据不作废。",
+          "residualRiskZh": "部分肿瘤患者因化疗恶心呕吐难以保证每日按时进餐，空腹漏餐会导致 300 mg 商业片暴露跌至 1.01× FFP（低于 1.8× 底线），需在患者教育与用药日记中严格管控。"
+        },
+        "miniDecision": {
+          "promptZh": "距 FFP 胶囊断供仅剩 10 周，面对商业片 1.35× rBA 漂移与高脂餐 5.13× 爆表，最稳健的临床药理切换方案是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将商业片微调为 300 mg QD 强制随餐（锁进 2.43×–3.85× 窗内），同步启动 4 周期 rBA/食物效应桥接",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "参照 Venclexta 主动拥抱正向食物效应：300 mg 随餐将低脂（2.43×）与高脂（3.85×）双双拉进 1.8×–4.5× 安全有效窗，既压低药片负荷与原料药成本，又彻底化解高脂餐突破 4.5× 的安全隐患。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "维持 400 mg 商业片原剂量不变，在方案与 USPI 照搬 Zytiga 严格规定餐前 2 小时及餐后 1 小时禁止进食",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "400 mg 商业片空腹仅达 1.35× FFP（低于 1.8× 疗效下限），强制空腹反而错失最佳抗肿瘤暴露，且只要患者偶尔违规随高脂餐服药就会飙升至 5.13× 诱发严重毒性。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "立即暂停所有在研 Phase 2 患者给药 12 个月，等待 CMC 重新研发与 FFP 胶囊 100% 生物等效的改良片剂",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "中断晚期癌症患者有效治疗违背医学伦理并导致大规模脱落，12 个月停摆还将使竞争对手抢先获批，完全不必要地放大了本可通过剂量+饮食精准化解的问题。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过 150 mg 商业片（2 片即 300 mg QD）切换在研队列，同步在健康成人开展 4 周期交叉 rBA + 食物效应试验（N=28：FFP 400 mg 空腹、商业片 300 mg 空腹、商业片 300 mg 低脂餐、商业片 300 mg 高脂餐），并在切换后前 2 周期于 Phase 2 患者加采稀疏 PK 核对患者与健康人食物效应一致性。",
+        "crossFunctionalAlignmentZh": "紧急协调 CMC 在 8 周内完成 150 mg 与 100 mg 商业片包装放行（匹配 300 mg 起始及 200 mg 减量）；向 FDA 提交 Protocol Amendment 与 CMC Bridging Briefing 包提前说明换型与剂量微调依据。",
+        "referenceAnchor": "Venclexta NDA 208573 (Leveraged Food Effect) & Adagrasib NDA 216340 (Capsule-to-Tablet Bridging)"
+      },
+      {
+        "issueId": "C17-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 FDA Project Optimus（2024 年 8 月终稿）下，当口服肿瘤药在 Phase 2 中期发生剂型切换（FFP→商业片）且剂量同步微调时，FDA OCE 常规质疑“历史 FFP 数据与新商业片随餐数据能否池化以及 200 mg vs 300 mg 随餐哪个是最优剂量”的实战审评逻辑推导。",
+        "titleZh": "换型后 FDA Project Optimus 随机双剂量核查：200 mg vs 300 mg 商业片随餐优劣之争",
+        "titleEn": "Post-Switch Project Optimus Check: 200 mg vs 300 mg Commercial Tablet With-Food Optimization",
+        "triggerContextZh": "提交商业片 300 mg 随餐方案修订后，FDA OCE 回复称：300 mg 随低脂/高脂餐的实际稳态暴露（2.43×–3.85× FFP）已显著高于早期 FFP 400 mg 空腹历史对照，要求论证为何不把更低剂量 200 mg 随餐（低脂 1.62× / 高脂 2.57× FFP）纳入随机对比以减少皮疹与腹泻毒性。",
+        "downstreamCascadeZh": "若缺乏 200 mg vs 300 mg 随餐的随机暴露-效应数据而强推 300 mg，FDA 可能在 EOP2 阻拦 III 期启动；但若盲目退守 200 mg 随餐，低脂早餐患者暴露将跌破 1.8× 疗效地板（1.62×），造成 III 期 PFS 失效。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "利用既有 FFP 200–600 mg 剂量递增暴露与肿瘤退缩/腹泻 E-R 曲线，结合 200 mg vs 300 mg 随餐的虚拟群体饮食波动分布，定量比较两档剂量的达标概率与毒性负担。",
+          "clinicalBurdenSavedZh": "采用嵌合 Phase 2 随机扩展队列（200 mg vs 300 mg 随餐，N=35/组）结合 PopPK 饮食协变量模型，在 7 个月内闭环 Project Optimus 要求，避免额外单开大型随机试验。",
+          "residualRiskZh": "真实世界门诊肿瘤患者的餐食脂肪含量（100–900 kcal）波动远大于健康人 FDA 标准餐，模型须纳入宽脂肪分布方差以免低估暴露极值。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA OCE 要求评估 200 mg 随餐作为商业片更低优化剂量的反馈，最务实高效的回应策略是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "拒绝评估 200 mg 随餐，仅呈报健康人 rBA 均值换算表回复 FDA 坚持 300 mg 随餐是唯一有效商业剂量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "违背 FDA 2024 Project Optimus 对多剂量临床探索的核心精神，且健康人餐后吸收不能完全替代肿瘤患者的真实耐受性与 RDI 表现，极易遭遇 EOP2 驳回。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "顺应 FDA 关切直接将 III 期起始剂量下调为 200 mg 随餐，取消双剂量随机对比以尽快开启注册临床",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "200 mg 随低脂餐平均暴露（1.62×）已低于 1.8× 疗效下限，未经临床验证直接降量极可能把一款重磅药做成 III 期阴性结果。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "Phase 2 增设 1:1 随机随餐队列（200 vs 300 mg，N=35/组）记录餐型与 PK 锁 300 mg",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "以极小时间代价（6–7 个月）正面完成 FDA 期待的随机双剂量评估，同时在真实肿瘤患者中证实 200 mg 随低脂餐暴露不足而 300 mg 随餐在低/高脂全饮食谱下耐受与疗效双优。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "1:1 随机开放队列（N=35/组，商业片 200 mg vs 300 mg QD 随餐），患者在 PK 采样日（C1D1、C1D15、C2D1）通过电子日记勾选轻食/标准/高脂三档餐型；E-R 模型同步对比两组确证 ORR、≥Grade 2 腹泻/皮疹停药率及达到 ≥1.8× FFP 暴露的群体比例。",
+        "crossFunctionalAlignmentZh": "与 Biostats 协商采用贝叶斯估计精度决策标准（非 80% 优效假设）；与 MD 制定标准预防性止泻与皮疹护理方案，确保 300 mg 组维持 >90% 相对剂量强度。",
+        "referenceAnchor": "FDA Project Optimus Final Guidance (Aug 2024) & Adagrasib KRYSTAL-1 Dose Review (NDA 216340)"
+      },
+      {
+        "issueId": "C17-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于弱碱性 BCS II 类激酶抑制剂在改为“随餐服用”后，极易产生“食物胆汁盐微胶束增溶”与“抑酸剂（PPI）胃 pH 升高析出”双重交互作用，以及 FDA 2023 ARA 指南要求验证随餐条件下 PPI 残余效应的生物药剂学规律推导。",
+        "titleZh": "弱碱 BCS II 商业片“随餐 × PPI”交互效应核查与胃肠 PBBM 生物药剂学闭环",
+        "titleEn": "Weak-Base BCS II Commercial Tablet 'With-Food × PPI' Interaction & PBBM Biopharmaceutics Closure",
+        "triggerContextZh": "ORL-520 为弱碱性 BCS II 类分子，临床药理团队刚通过“300 mg 商业片随餐”解决食物效应，却在 Phase 3 启动前接到预警：体外两相溶出（pH 1.2→6.5）显示其在中性 pH 溶解度骤降 40 倍；虽然随餐胆汁盐能部分增溶，但若晚期癌症患者同时长期服用奥美拉唑/雷贝拉唑（PPI 使用率 >50%），随餐状态下奥美拉唑究竟会让商业片暴露再跌 10% 还是跌 50% 仍是未知数。",
+        "downstreamCascadeZh": "若未在 Phase 3 前摸清“商业片随餐 + PPI”的真实残余影响，一旦 III 期放开 PPI 导致半数患者暴露折半将直接稀释主终点 PFS 统计学显著性；反之若盲目禁用 PPI 则严重拖垮肿瘤患者入组与真实世界商业接受度。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经 FFP/商业片空腹及低/高脂餐数据校准的胃肠吸收 PBBM 模型，预测“随餐 + 稳态 PPI”场景下胆汁盐胶束能否抵消高胃 pH 引发的沉淀损失？",
+          "clinicalBurdenSavedZh": "以 1 项精简健康人交叉队列（商业片 300 mg 随低脂餐 ± 雷贝拉唑，N=20）验证 PBBM 预测，免除在多档高脂/空腹/H2RA 组合下开展多达 6 臂的冗余 ARA 试验。",
+          "residualRiskZh": "部分老年癌症患者存在萎缩性胃炎或胃切除史，真实胃酸分泌与胆汁盐浓度低于健康志愿者，需在 Phase 3 稀疏 PK 中把 PPI 合用作为协变量二次核验。"
+        },
+        "miniDecision": {
+          "promptZh": "在已锁定 300 mg 商业片随餐的前提下，如何最高效地化解弱碱 BCS II 药物的 PPI 潜在暴露风险？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "假定随餐胆汁盐增溶已完全消除胃 pH 影响，直接申请豁免 PPI 临床评估并在 III 期全面放开 PPI 合用",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "弱碱分子在 pH >5 时溶解度骤降 40 倍属于强 ARA 风险信号，未经人体随餐+PPI 实测校验即全面放开，一旦存在 -40% 暴露损失将摧毁 III 期 PFS。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "立即开展“商业片 300 mg 随低脂餐 ± 雷贝拉唑”精准交叉压力测试（N=20），同步于 III 期稀疏 PK 复核",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用最严苛的“低脂餐+稳态 PPI”作为压力测试情景（仅需 10 周、N=20）：若 AUC 降幅 <20% 即可堂堂正正放开全部 PPI；若降幅显著则提前切换 H2RA 错峰策略或酸化辅料微调，完美契合 FDA 2023 ARA 指南。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 III 期方案中一刀切全面禁止所有 PPI、H2RA 与抗酸药入组，待 NDA 获批后再以 PMR 补做 ARA 试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "超过半数接受化疗或激素止吐的晚期癌症患者依赖抑酸药，全面禁用将使 III 期筛选失败率暴增且最终说明书被迫携带严苛 PPI 限制。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "健康成人 2 周期固定序贯交叉（N=20）：Period 1 单剂商业片 300 mg 随标准低脂餐；Period 2 雷贝拉唑 20 mg QD 连续 5 天后于 Day 5 随相同低脂餐合用商业片 300 mg；检验 AUC0-inf 与 Cmax GMR 90% CI 是否落在无临床意义界值（0.75–1.25）。",
+        "crossFunctionalAlignmentZh": "与 Biopharmaceutics 同步测定 FeSSIF（模拟餐后肠液）在 pH 5.0 与 pH 6.8 下的溶出度以输入 PBBM；与 ClinOps 规定 III 期电子病历精确记录合用 PPI 的品种与服药时间。",
+        "referenceAnchor": "FDA Final Guidance: Evaluation of Gastric pH-Dependent Drug Interactions With Acid-Reducing Agents (2023)"
+      },
+      {
+        "issueId": "C17-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 NDA 申报阶段商业化放大生产（商业批量 10× 扩大、辅料粒径波动或片剂压片硬度变更）引发溶出曲线微漂移，临床药理与生物药剂学联手用 PBBM 溶出安全空间（Safe Space）豁免额外商业批 BE 试验的典型监管实践推导。",
+        "titleZh": "商业化放大批溶出漂移与 PBBM 临床相关溶出标准（CRDS）生物豁免",
+        "titleEn": "Commercial Scale-Up Dissolution Drift & PBBM Clinically Relevant Dissolution Spec (CRDS) Biowaiver",
+        "triggerContextZh": "Phase 3 锁库前 6 个月，商业化工厂完成 10× 规模工艺验证批（PPQ）生产，由于原料药微粉化批次 D90 粒径从 12 µm 略增至 19 µm，导致质控介质（pH 4.5 + 0.5% SDS）下 30 分钟溶出度从 88% 降至 76%，与 Phase 3 临床批的溶出相似因子 f2 = 46（略低于 50）。CMC 忧心 FDA 质量审评将强令对 PPQ 批重做一次耗时 6 个月的体内 BE 试验，直接耽误 NDA 递交。",
+        "downstreamCascadeZh": "若重做商业放大批 BE 试验且未及时提交 PBBM 溶出安全空间论证，不仅推迟 NDA 申报半年，还会使未来商业化生产被锁死在极窄的原料药粒径与 QC 溶出内控范围，造成高昂的批报废风险。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Preclinical / DMPK / Tox",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在“随餐服用”的胆汁盐增溶真实生理环境下，D90 粒径从 12 µm 增至 19 µm（以及 30 min 溶出 76% vs 88%）对人体餐后 Cmax 与 AUC 的真实影响是否完全落在 90%–105% 的虚拟 BE 安全空间内？",
+          "clinicalBurdenSavedZh": "以经前期 FFP/商业片多档空腹与餐后实测数据双重验证的 PBBM 模型论证虚拟 BE，成功豁免 PPQ 商业放大批人体 BE 试验，省下 110 万美元并守住 NDA 准点递交。",
+          "residualRiskZh": "若缺乏“刻意慢溶出边缘批（Variant Batch）”的人体实测数据界定安全空间下边界，FDA Biopharmaceutics 审评员可能质疑 PBBM 对慢溶出批次的外推敏感度。"
+        },
+        "miniDecision": {
+          "promptZh": "面对商业 PPQ 放大批 QC 溶出 f2 = 46 的突发状况，临药与 CMC 应如何联手避免 NDA 延期 6 个月？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "销毁三批高成本 PPQ 验证批，强行将原料药重新微粉化研磨至 D90 <10 µm 并重跑 6 个月加速稳定性试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "重新研磨重做 PPQ 与 6 个月加速稳定性将直接把 NDA 推迟至少 9 个月，且未来商业化仍会被过窄的粒径标准长期绑架。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "补测模拟餐后 FeSSIF 溶出（证餐后相似）并叠加经校验的 PBBM 虚拟 BE 报告，向 FDA 申请安全空间豁免",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准切中 ORL-520“强制随餐”的临床服用场景：证明非生理 QC 介质中的 f2=46 过度放大了粒径差异，而在模拟餐后 FeSSIF 介质与经验证的 PBBM 虚拟 BE 中 PPQ 批与临床批 GMR 均在 0.94–1.02，一举拿下生物豁免与宽裕 CRDS。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将现有 QC 溶出介质中的表面活性剂 SDS 由 0.5% 调高至 2.0%，拉平两条曲线使 f2 >60 后照常申报",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "为了凑 f2 >50 而人为丧失溶出方法区分力（Over-discriminating → Non-discriminating）是 FDA OND/OBP 质量审评的绝对红线，必遭严重缺陷质询。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 GastroPlus/Simcyp 中以 FFP 胶囊（极慢/差异溶出）与商业片（空腹/低脂/高脂）4 臂人体 PK 完成 PBBM 机制校验（预测误差 <12%），输入 D90 10/19/25 µm 三档粒径与 FeSSIF 溶出曲线执行 N=28 虚拟交叉 BE 试验（10 次重复均满足 GMR 0.90–1.11，90% CI 全落 0.80–1.25），据此确立 D90 ≤22 µm 的临床相关溶出安全空间。",
+        "crossFunctionalAlignmentZh": "在 Pre-NDA CMC/Biopharmaceutics 会议提前呈交 PBBM 验证包（遵循 FDA 2023 PBBM 草案格式）锁定审评认可；与 QA 同步更新商业化片剂溶出放行标准。",
+        "referenceAnchor": "FDA Draft Guidance: The Use of Physiologically Based Pharmacokinetic Analyses — Biopharmaceutics Applications (PBBM, 2020/2023)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "定量模拟 FFP→商业片 rBA 漂移、低/高脂餐胆汁盐增溶、随餐+PPI 交互以及商业化 PPQ 放大批粒径溶出安全空间（PBBM）。",
+        "clinicalBurdenReducedZh": "免除多档冗余餐型/ARA 试错试验及 PPQ 商业放大批重复 BE 试验，净省约 350 万美元与 12 个月。",
+        "dataInputsAndAssumptionsZh": "原料药 pKa 溶解度曲线、FaSSIF/FeSSIF 生物相关溶出、原料药 PSD（D10/D50/D90）及 4 周期交叉人体 PK 校验数据。",
+        "ichM15CredibilityRiskZh": "中高风险：BCS II 弱碱药体内胶束增溶与过饱和沉淀动力学参数敏感度高，必须用健康人实测低脂/高脂及低脂+PPI 数据完成双向锚定验证。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "引入剂型（FFP vs 商业片）与饮食状态（空腹/低脂/高脂）及合用 PPI 协变量，无缝池化换型前后全部 Phase 1/2/3 患者数据并校正真实世界暴露。",
+        "clinicalBurdenReducedZh": "保住在研 Phase 2 历史 FFP 患者全部疗效/安全数据可用于 NDA 综合 E-R 分析，无需因换型废弃队列重招。",
+        "dataInputsAndAssumptionsZh": "健康人密集交叉 rBA/FE 数据（锁定相对 F 与 ka 差异）+ 肿瘤患者换型前后稀疏 PK 与简化饮食日志。",
+        "ichM15CredibilityRiskZh": "中等风险：肿瘤患者自主填报的饮食日志存在回忆偏倚，需在模型中合理估计饮食相关的个体内变异（IOV）而非假设完全确定。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "界定 1.8× FFP 疗效下限与 4.5× FFP 安全天花板，对比 200 mg vs 300 mg 商业片随餐在真实饮食脂肪分布下的净临床获益，闭环 Project Optimus。",
+        "clinicalBurdenReducedZh": "仅用每组 N=35 的 Phase 2 随机扩展队列即可锁定 300 mg 随餐最佳剂量，避免 III 期双剂量平行推进。",
+        "dataInputsAndAssumptionsZh": "FFP 200–600 mg 剂量递增历史 ORR/毒性数据 + 200 vs 300 mg 商业片随餐随机队列的暴露、RDI 与毒性事件。",
+        "ichM15CredibilityRiskZh": "中等风险：换型后中位随访期短于早期 FFP 队列（参照 Adagrasib 审评教训），必须保持随机队列同步随访成熟度以防时间偏倚。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Following the switch from the Phase 1/2 FFP capsule (400 mg fasted) to the commercial tablet (300 mg with food), the fed exposure spans 2.43× (low-fat) to 3.85× (high-fat) relative to fasted FFP. Justify that 300 mg with food does not over-expose patients on high-fat diets and why 200 mg with food was not selected.",
+        "reviewerConcernZh": "FDA OCE 关注换型加随餐后高脂饮食患者的暴露逼近 4.5× 安全上限，质疑是否应选更保守的 200 mg 随餐。",
+        "rebuttalStrategyZh": "呈报 Phase 2 随机双剂量（200 vs 300 mg 随餐，N=35/组）完整成熟数据及真实餐食脂肪分布仿真：200 mg 随轻食早餐有 41% 患者跌破 1.8× 有效暴露阈值且 ORR 明显下滑（36% vs 54%）；而 300 mg 随餐在低/中/高脂全餐谱中 93% 患者落入 1.8×–4.5× 安全有效窗，Grade ≥3 毒性停药率 <8% 且可通过 200 mg 减量规格无缝管理。",
+        "fallbackPlanZh": "在 USPI Section 2 明确 300 mg QD 随正常餐食服用（避免极端高脂暴食），并配套提供 200 mg 与 100 mg 商业片规格用于个体耐受性减量。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your commercial PPQ tablet batches failed the f2 ≥50 criterion (f2 = 46) against Phase 3 clinical supplies in QC dissolution media. Provide mechanistic PBBM validation justifying a biowaiver without an in vivo bioequivalence study.",
+        "reviewerConcernZh": "EMA 对基于 PBBM 突破 f2 <50 申请商业放大批生物豁免的审评极为严格，重点核查模型是否具备真实区分慢溶出批次的预测敏感度。",
+        "rebuttalStrategyZh": "提交双层证据：1）证明 QC 介质（pH 4.5+0.5% SDS）对原料药粒径过度敏感，而在模拟法定给药状态（餐后）的 FeSSIF 介质中 PPQ 批与临床批溶出曲线几乎重叠（f2 = 74）；2）呈报经 FFP 与商业片 4 臂临床 PK 双向校验的 PBBM 模型及虚拟 BE 仿真（10/10 模拟均通过 80–125%），验证 D90 ≤22 µm 处于稳健溶出安全空间内。",
+        "fallbackPlanZh": "若 EMA 仍要求进一步限制放行标准，同意将欧盟商业化放行标准暂时收紧至原料药 D90 ≤18 µm，换取免做体内 BE 试验如期获批。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Japanese meals typically have lower total caloric and fat content than the FDA high-fat breakfast. Confirm whether 300 mg with a typical Japanese meal achieves adequate therapeutic exposure and whether PPI coadministration in Japanese patients compromises efficacy.",
+        "reviewerConcernZh": "PMDA 关注日本传统低脂清淡饮食（~400 kcal, 15% 脂肪）是否使随餐增溶效果打折，进而叠加 PPI 后跌破疗效地板。",
+        "rebuttalStrategyZh": "展示标准低脂餐（~400 kcal, 20% 脂肪）及低脂餐+雷贝拉唑交叉研究数据（AUC 维持在 2.25×–2.43× FFP，高于 1.8× 疗效地板），并附加 Phase 3 日本患者稀疏 PK 实测对比，证实日本患者在日常本土饮食下的稳态暴露与欧美高度一致。",
+        "fallbackPlanZh": "在日本患者用药指导中明确建议随正餐（早餐或晚餐，不限高脂但避免仅饮水空腹）服用，确保日本真实世界稳定吸收。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ORL-520-CP04: Open-Label, 4-Period Crossover Definitive rBA, Food-Effect (Low-Fat vs High-Fat) & Rabeprazole ARA Study of Commercial Tablet vs Phase 1/2 FFP Capsule",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "一次性桥接 FFP 400 mg 空腹与商业片 300 mg 空腹/低脂餐/高脂餐的精确相对生物利用度，并在第 5 附加序贯周期压力测试低脂餐+稳态雷贝拉唑对暴露的残余影响。",
+      "designSummaryZh": "单中心、开放标签、4 周期随机交叉（Williams 设计）+ 嵌套第 5 固定周期（雷贝拉唑 20 mg QD × 5d + 商业片 300 mg 随低脂餐），每周期洗脱期 7 天。",
+      "cohortsAndSampleSizeZh": "N=28 例健康成人（预计 ≥24 例完成全部 5 周期）；按个体内 CV≈24% 计算，提供 >90% 把握度精确估算商业片 300 mg 低脂/高脂餐相对 FFP 400 mg 空腹的 GMR（90% CI 宽度 ≤±14%）。",
+      "pkSamplingAndBioanalysisZh": "每周期给药前及给药后 0.5、1、1.5、2、3、4、6、8、10、12、16、24、36、48、72 h 采血，经验证 LC-MS/MS 测定 ORL-520 血浆浓度（LLOQ 1.0 ng/mL）；同步测定给药前血清胃泌素或胃内 pH 确认第 5 周期雷贝拉唑抑酸充分。",
+      "goNoGoCriteriaZh": "Go：商业片 300 mg 低脂餐 AUC GMR 相对 FFP 400 mg 空腹 ≥2.0×、高脂餐 ≤4.1×（稳居 1.8×–4.5× 窗内），且低脂餐+雷贝拉唑相对低脂餐单药 GMR ≥0.80；若低脂餐+雷贝拉唑 GMR <0.75，则触发 III 期 PPI 替代为 H2RA 错峰策略。",
+      "timelineAndCostImpactZh": "14 周内完成全部临床与分析交付，总预算约 85 万美元；将原本分散的 3 项独立研究（rBA、食物效应、ARA）高效合一，节省 8 个月时间与 >150 万美元并无缝护航 Phase 3 换型。"
+    }
+  }
 }

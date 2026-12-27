@@ -247,5 +247,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C33-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Abemaciclib（Verzenio, NDA 208716, 2017）与 Dolutegravir（Tivicay, NDA 204790, 2013）均因强效抑制肾小管 OCT2/MATE1 肌酐分泌通道导致首周期血肌酐可逆性升高（Verzenio +15%–40%、Tivicay +10%–14%），而外源性碘海醇 mGFR 与血清胱抑素 C（Cystatin C）均无真实肾功损伤，最终写入 USPI Section 12.2 且免除肾毒性黑框或误减量。",
+        "titleZh": "Cycle 1 血肌酐飙升 25%–38% 紧急 DSMB 危机：用胱抑素 C 与肾小管损伤标志物保住 150 mg BID",
+        "titleEn": "Cycle 1 SCr Spike (+25–38%) DSMB Hold Crisis: Defending 150 mg BID with Cystatin C & Tubular Markers",
+        "triggerContextZh": "ONC-318（150 mg BID 口服靶向激酶抑制剂，>90% CYP3A4 肝消除、<3% 肾排泄）在 Phase 1b 首个 28 天周期内，82% 患者出现血肌酐（SCr）升高 25%–38%（按 CTCAE v5.0 触发 Grade 1–2 急性肾损伤报警），但血尿素氮（BUN）、尿常规与尿蛋白完全正常，且停药 5 天后肌酐悉数回落基线。DSMB 仍发出紧急通牒，拟强制全员自动减量至 100 mg BID——这将使靶点占据率与预期 PFS 暴跌 >35%！",
+        "downstreamCascadeZh": "若盲从 DSMB 按传统 CTCAE 血肌酐标准自动下调至 100 mg BID，将把最具临床活性的核心剂量误杀在摇篮中，导致 Phase 2/3 疗效远逊于竞品，且给产品永久贴上“肾毒性激酶抑制剂”的错误标签。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用游离血浆浓度（Cu,max = 0.45 µM）对比体外 OCT2（IC50 = 0.18 µM）与 MATE1/2-K（IC50 = 0.09 µM）抑制曲线（Imax,u/IC50 = 2.5–5.0），能否定量还原血肌酐的 25%–38% 平台式可逆升高并证明其完全源于阻断肌酐约 20%–30% 的主动肾小管分泌而非真实 GFR 下降？",
+          "clinicalBurdenSavedZh": "以机制模型 + 临床前 28 天/13 周大鼠与犬毒理肾脏零病理损伤证据 + 即刻方案修订（改用 Cystatin C eGFR 替代 SCr 指导毒性分级），在 7 天内说服 DSMB 撤回 100 mg 减量令，挽救核心 150 mg BID 剂量与全年研发进度。",
+          "residualRiskZh": "部分老年肿瘤患者在脱水、感染或合用肾毒化疗时仍可能发生真实急性肾损伤（True AKI），因此不能完全忽略肾功监测，必须建立“Cystatin C + BUN + 尿 NGAL/KIM-1”替代真肾毒识别防火墙。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 DSMB 因 82% 患者出现 Grade 1–2 SCr 升高而拟强制降量至 100 mg BID 的紧急危机，临床药理应如何第一时间扭转乾坤？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "顺从 DSMB 建议全员即刻降量至 100 mg BID，寄望低剂量下肌酐回落且肿瘤疗效不至于出现大幅度滑坡",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "100 mg BID 对应游离浓度仍超 MATE1 IC50（0.09 µM）依然会引起 SCr 轻度升高，却白白损失 >35% 靶点抑制与 PFS 核心竞争力，属于最糟糕的“双输”妥协。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "向 DSMB 书面申请取消方案中全部常规血肌酐实验室检测项，改为仅由研究者依据临床症状判定是否停药",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "直接砍掉肾功监测会引发 DSMB 与 FDA 强烈反弹，因为临床医生仍需可靠手段识别并发的真实脱水/肾前性或药物性真 AKI。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "72h 内呈交 OCT2/MATE1 动力学与零肾病理毒理，改用 Cystatin C 判真肾毒保 150 mg",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Verzenio（abemaciclib）与 Tivicay（dolutegravir）黄金破局套路：既有体外 Imax,u/IC50=2.5–5.0 机理与毒理清白背书，又提供独立于肾小管分泌的 Cystatin C 客观真 GFR 监控防火墙，既令 DSMB 彻底安心又守住核心疗效剂量。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立肾小球滤过（GFR ≈ 80% 肌酐清除）+ OCT2/MATE1 主动分泌（~20%–30% 肌酐清除）双通路肌酐周转模型（CL_Cr = GFR + CL_sec/(1 + Cu/IC50)），精准拟合 C1D1–D28 肌酐升幅（+25%–38%）及停药 5 天回落曲线；在 Phase 1b/2 方案修订中强制同步检测血清 Cystatin C（计算 CKD-EPI eGFRcys）、BUN 及尿液肾小管损伤生物标志物（KIM-1、NGAL、β2-微球蛋白）。",
+        "crossFunctionalAlignmentZh": "与 Clinical Safety 联合起草 DSMB 紧急听证会演示包并邀请肾内科外部顾问背书；向 ClinOps 紧急部署中心实验室 Cystatin C 48 小时快报通道，防止分中心研究者误按当地医院 SCr 报告擅自减量。",
+        "referenceAnchor": "Verzenio NDA 208716 (Abemaciclib USPI Sec 12.2) & Tivicay NDA 204790 (Dolutegravir OCT2/MATE1 Precedent)"
+      },
+      {
+        "issueId": "C33-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Tivicay（Dolutegravir, NDA 204790, 2013）在用碘海醇 mGFR 证明无真实肾毒性的同时，临床 DDI 试验证实其通过强抑 OCT2/MATE1 使二甲双胍（Metformin）AUC 升高 ~79%（50 mg QD），FDA 要求 USPI Section 7 明确合用二甲双胍须限制剂量（≤1,000 mg/日）且严禁合用窄窗 OCT2 底物多非利特（Dofetilide）；Verzenio 亦在临床中证实类似机制。",
+        "titleZh": "二合一临床药理定锤战：碘海醇真实 mGFR 铁证 + 二甲双胍 OCT2/MATE1 DDI 同步闭环",
+        "titleEn": "2-in-1 Clinical Pharmacology Study: Gold-Standard Iohexol mGFR Proof + Metformin OCT2/MATE1 DDI",
+        "triggerContextZh": "虽然 Cystatin C 成功安抚了 DSMB 并护航 Phase 2 顺利入组，但 FDA OCP 在 EOP2 预沟通中明确指出：单靠患者队列的 Cystatin C 尚不足以在 USPI 中彻底豁免肾毒性警告，必须提供外源性金标准实测 GFR（如碘海醇 Iohexol 血浆清除率）；同时因 ONC-318 对 OCT2/MATE1 抑制极强（Imax,u/IC50 达 2.5–5.0），FDA 要求必须定量评估其对临床经典 OCT2/MATE1 底物二甲双胍（Metformin）的临床 DDI 效应（防乳酸酸中毒风险）。",
+        "downstreamCascadeZh": "若拆开做 1 项碘海醇 mGFR 专研和 1 项二甲双胍 DDI 专研，不仅费用翻倍、额外占用 9 个月研发时间，更错过把“肌酐升高、碘海醇不变、二甲双胍升高”三大互为印证的药理现象在同一批健康人身上完美同框呈现的绝佳契机。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用同一受试者稳态下测得的“碘海醇 mGFR 不变 + SCr 升高 30% + 二甲双胍肾清除率 CLr 下降幅度”，能否精准校准肾小管 OCT2/MATE1 体内 Ki,u 并预测其余 OCT2/MATE1 底物（多非利特、西咪替丁、普鲁卡因胺）的 DDI 标签分级？",
+          "clinicalBurdenSavedZh": "将碘海醇 mGFR 与二甲双胍 DDI 完美合二为一为 1 项 14 天健康人单序列交叉试验（N=24），节省 ~110 万美元与 6 个月，并一次性交付 USPI Section 7 与 Section 12.2 全部核心证据。",
+          "residualRiskZh": "部分老年癌症患者同时存在二甲双胍胃肠道耐受性与轻度肾损，健康人中测得的二甲双胍 AUC 增幅（预期 1.6×–2.0×）在轻中度肾损糖尿病肿瘤患者中需更保守地限制二甲双胍日剂量。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 要求补齐外源性 mGFR 铁证与 OCT2/MATE1 临床 DDI（二甲双胍）的双重任务，最优的临床药理试验设计策略是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅在健康人开展独立碘海醇 mGFR 试验，以癌症人群合用二甲双胍比例有限为由申请豁免二甲双胍 DDI 评价",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "Imax,u/IC50 达 2.5–5.0 远超 ICH M12（≥0.1 OCT2 / ≥0.02 MATE1）红线，且肿瘤人群 2 型糖尿病患病率高达 20%，豁免二甲双胍临床 DDI 必遭 FDA 驳回。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "开展 1 项健康人单序列交叉“碘海醇 mGFR + 二甲双胍 DDI + 胱抑素 C”二合一联测研究（N=24）同步闭环",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用单次试验在同批受试者身上同时捕捉“SCr 升 +32% / 24h 尿肌酐清除率降 -25% / 二甲双胍 AUC 升 ~1.7×”与“碘海醇 mGFR 及 Cystatin C 纹丝不动（GMR 0.98–1.02）”的教科书级机制同框铁证，省钱省时且无可辩驳。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将两项研究拆分为独立临床试验先后执行，且把外源性碘海醇 mGFR 试验放在晚期肿瘤患者中开展以贴近目标",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在晚期肿瘤患者中开展多周期外源性碘海醇频繁采血与二甲双胍交叉给药入组极慢、合并用药与脱水混杂严重，既多花百万美元又降低测量精度。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "健康成人单序列 2 周期研究（N=24）：Period 1 基线同日静脉注射碘海醇 5 mL（Omnipaque 300）测 2/3/4/5/6h 血浆清除率（mGFR）、单剂口服二甲双胍 500 mg（0–36h 血/尿 PK 测 CLr）及 24h 尿肌酐+SCr+Cystatin C；Period 2 ONC-318 150 mg BID 连服 7 天达稳态后于 D7 重复全套四维测定，对比碘海醇 mGFR 90% CI（目标 0.85–1.15）与二甲双胍 AUC/CLr 比值。",
+        "crossFunctionalAlignmentZh": "与 Bioanalytical 同步建立碘海醇（LC-MS/MS）、二甲双胍（血+尿）及血清 Cystatin C 四套经验证分析方法；与 Regulatory 在 EOP2 会议预先锁定碘海醇等效窗口（0.85–1.15）及免除肾毒警告的判定标准。",
+        "referenceAnchor": "Verzenio NDA 208716 (Iohexol mGFR & Metformin Study) & ICH M12 (2024) OCT2/MATE1 Transporter DDI"
+      },
+      {
+        "issueId": "C33-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于肿瘤靶向药在进入关键 Phase 3 时常因“联用经肾排泄细胞毒化疗药物（如顺铂、卡铂、培美曲塞）需依赖 Cockcroft-Gault 肌酐公式计算化疗剂量”而引发的严重临床实操陷阱推导——假性血肌酐升高会导致分中心药师错误按 Calvert 公式大幅下调卡铂剂量！",
+        "titleZh": "Phase 3 联合卡铂/培美曲塞隐藏陷阱：假性 SCr 升高导致 Calvert 公式误减化疗剂量",
+        "titleEn": "Phase 3 Combo Pitfall: Pseudo-Elevated SCr Causing Accidental Carboplatin Dose Cuts via Calvert Formula",
+        "triggerContextZh": "ONC-318 计划在 Phase 3 中与含铂化疗（卡铂/培美曲塞）联合推进一线治疗。临床药理团队审查 Phase 3 方案草案时猛然发现一个致命实操陷阱：全球 150 家肿瘤中心常规使用基于血肌酐（SCr）的 Cockcroft-Gault 公式估算 GFR 并代入 Calvert 公式计算卡铂剂量（Dose = AUC × (GFR + 25)）以及判定培美曲塞禁用红线（CLcr <45 mL/min）！由于 ONC-318 使 82% 患者 SCr 虚高 30%，Cycle 2 起全试验组患者的表观 CLcr 将被人为压低 25%–30%，导致分中心药师自动给试验组少打 20% 卡铂甚至停用培美曲塞，直接人为制造出“试验组化疗剂量低于对照组”的致命偏倚！",
+        "downstreamCascadeZh": "若未在 Phase 3 锁稿前封堵“基于 SCr 的化疗剂量误减”暗雷，试验组患者将系统性接受欠量铂类化疗，不仅会无端输掉原本稳赢的 PFS/OS 优效终点，还会使临床安全与疗效数据彻底失真。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Clinical Operations",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "若分中心药师按虚高 30% 的 SCr 计算卡铂剂量，将使试验组中位卡铂实际 AUC 从目标 5.0 跌至 3.9（损失 22% 化疗强度），而改用基线 eGFRcys 或治疗中 Cystatin C 计算可完全消除两臂化疗剂量不平衡？",
+          "clinicalBurdenSavedZh": "在 Phase 3 启动前从源头修正化疗算量规则与电子病例拦截提示，挽救整个耗资 1.5 亿美元的全球 III 期优效试验免于因方案设计失误而翻车。",
+          "residualRiskZh": "部分基层医院药房缺乏即时血清 Cystatin C 检测能力，需要明确规定在缺少即时 eGFRcys 时的替代实操流程（如核查中心实验室快报或结合基线 GFR 与稳定 BUN/尿量综合判定）。"
+        },
+        "miniDecision": {
+          "promptZh": "发现 ONC-318 假性肌酐升高将通过 Cockcroft-Gault/Calvert 公式导致 Phase 3 试验组卡铂与培美曲塞系统性误减量，应如何在方案锁稿前彻底根治？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "方案与药房手册强制规定卡铂 Calvert 算量及培美曲塞准入一律采用 Cystatin C eGFR 并嵌 EDC 防错弹窗",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准命中肿瘤联用临床实操要害：彻底切断“假性 SCr → 虚假低 CLcr → 试验组化疗欠量”的偏倚链条，同时保持对真实肾损伤（eGFRcys 真实下降）的严谨保护。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为彻底规避肌酐干扰，规定 Phase 3 全程所有周期的卡铂算量永远冻死沿用入组前基线肌酐，后续不再复评肾功",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "顺铂/卡铂与培美曲塞自身具有真实肾毒性，全程冻死基线肌酐不动态监测真实 GFR 将导致并发真 AKI 患者发生致命性铂类/培美曲塞过量中毒。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "维持各分中心常规 Cockcroft-Gault 算量流程不变，仅在最终统计分析时将实际化疗相对剂量强度作事后校正",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "治疗后化疗减量属于由试验药诱发的伴发偏倚，事后统计校正既无法被 FDA/EMA 接受为主要 PFS/OS 分析，更无法挽回患者真实损失的肿瘤杀伤疗效。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Phase 3 方案与药房操作手册中明文规定：每周期化疗前 72 小时检测中心/本地血清 Cystatin C（采用 CKD-EPI 2021 Cystatin C 方程估算 eGFRcys）作为 Calvert 卡铂算量与培美曲塞 ≥45 mL/min 门槛的法定依据；同步对试验组与对照组的各周期中位卡铂实际递送剂量（mg 与 RDI）进行盲态期中质量监控（要求组间差 <3%）。",
+        "crossFunctionalAlignmentZh": "提前对全球 150 家中心肿瘤临床药师开展专项视频培训并下发“请勿仅凭 SCr 误减卡铂”醒目处方警示贴；与 Biostats 确认两臂化疗相对剂量强度平衡监测指标。",
+        "referenceAnchor": "CKD-EPI Cystatin C Equation & Oncology Clinical Pharmacology Best Practice for OCT2/MATE1 Inhibitors + Platinum Combos"
+      },
+      {
+        "issueId": "C33-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高肝清除（>90% CYP3A4、<3% 肾排泄）且兼具强效 OCT2/MATE1 抑制剂的肿瘤药在 NDA 申报时，既要争取清洁的 USPI Section 12.2 假性肌酐阐释、又要处理好极窄治疗窗 OCT2 底物（如多非利特、普鲁卡因胺）禁忌及中重度肝损/CYP3A4 DDI 标签协同的综合谈判场景推导。",
+        "titleZh": "NDA 清洁肾脏安全标签谈判与窄窗 OCT2 底物（多非利特/二甲双胍）精准分级书写",
+        "titleEn": "NDA Clean Renal Safety Labeling Negotiation & Narrow-TI OCT2 Substrate (Dofetilide/Metformin) Tiering",
+        "triggerContextZh": "NDA 审评进入标签谈判阶段，尽管碘海醇 mGFR（GMR = 0.99，90% CI 0.93–1.05）铁证 ONC-318 无真实肾毒性，但 FDA 肿瘤安全审评员仍习惯性在初稿 USPI Section 5（Warnings and Precautions）中塞入了一条“急性肾损伤警告（基于临床试验中 82% 血肌酐升高）”；同时临床药理审评员要求在 Section 7 明确合用二甲双胍（实测 AUC +74%）与抗心律失常药多非利特（Dofetilide，经 OCT2 排泄且易致尖端扭转型室速）的严格管控。",
+        "downstreamCascadeZh": "若让“肾毒性警告”误入 USPI Section 5，将造成临床医生持续误解并频繁自行减量至 100 mg BID，严重毁损真实世界疗效与商业口碑；反之若对窄窗多非利特轻描淡写，则可能招致致死性心律失常黑框事故。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经二甲双胍临床实测（+74%）校准的肾小管 OCT2/MATE1 PBPK 模型，量化多非利特（强 OCT2 依赖）及临床常用非 OCT2 抗心律失常/降糖替代药的暴露增幅，支撑 Section 5 移除肾毒警告与 Section 7 精准分级？",
+          "clinicalBurdenSavedZh": "以实测碘海醇 + 二甲双胍 + 肾小管 PBPK 闭环证据成功将“血肌酐升高”从 Section 5 移出至 Section 6/12.2 机制阐释（复刻 Verzenio 清洁标签），避免开展上市后肾脏安全大型观察性 PMR。",
+          "residualRiskZh": "若临床试验中存在极少数真实脱水/感染并发的 Grade 3 肾衰病例，必须逐例提交医学叙事（Narrative）证明其伴有显著 BUN/Cystatin C 同步飙升且由并发病因驱动，而非 ONC-318 直接肾小管坏死。"
+        },
+        "miniDecision": {
+          "promptZh": "在 FDA USPI 标签红线谈判中，面对审评员将 82% SCr 升高写入 Section 5 肾毒警告及追问多非利特 DDI，最专业的谈判策略是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "凭碘海醇 mGFR 将假性肌酐移出 Section 5（留 6/12.2），同步在 Sec 7 严控多非利特",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "有理有据、有守有让：在真假肾毒的科学本质上寸步不让，以 Verzenio/Tivicay 先例与碘海醇铁证夺回清洁 Section 5 标签；在真正的 OCT2 临床 DDI 风险（多非利特 QTc 风险与二甲双胍 +74%）上主动采取最高安全标准，赢得 FDA 审评团队全面认可。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为求尽快获批全盘接受在 USPI Section 5 写入急性肾损伤警告，同时向审评员争取在 Section 7 淡化多非利特风险",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "完全本末倒置：把假毒性放大成 Section 5 警告会摧毁商业价值并诱导临床误减量，而放任多非利特/二甲双胍真 DDI 风险则埋下致死心律失常与乳酸酸中毒隐患。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "要求在 USPI 中彻底删除一切关于血肌酐升高的实验室数据披露，连 Section 6 与 Section 12.2 亦不作任何提及",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "既绝对不可能通过 FDA 审核，而且若不在 Section 12.2 透明科普 OCT2/MATE1 机制与替代肾功指标，上市后基层医生看到患者肌酐升高 35% 仍会惊慌停药。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "准备 USPI 标签对比谈判矩阵：逐列对照 Verzenio（NDA 208716）与 Tivicay（NDA 204790）已批准 USPI Section 6/7/12.2 原文，附上碘海醇 mGFR（GMR 0.99）、Cystatin C（GMR 1.01）、尿 NGAL/KIM-1 阴性汇总表及 PBPK 预测多非利特（AUCR ~2.3× → 避免合用）与二甲双胍（实测 +74% → 监测血糖/乳酸，最高限 1,000 mg/d）管理表。",
+        "crossFunctionalAlignmentZh": "联合 Medical Affairs 规划上市首日肿瘤科与药剂科科普工具（“如何区分 ONC-318 假性肌酐升高与真实肾损伤”一页纸指南）；与 Global Regulatory 同步向 EMA/PMDA 推广一致清洁标签框架。",
+        "referenceAnchor": "Verzenio NDA 208716 USPI Sections 6, 7 & 12.2 & Tivicay NDA 204790 Dofetilide/Metformin Labeling"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "建立“肾小球滤过 + OCT2/MATE1 主动分泌”双通路血肌酐周转模型，定量还原 150 mg BID 下 SCr 平台式上升 25%–38% 及停药 5 天可逆曲线，迅速解围 DSMB。",
+        "clinicalBurdenReducedZh": "在 72 小时内保住 150 mg BID 核心剂量免遭 DSMB 误减量，避免 Phase 2/3 因欠量失败或重做剂量递增。",
+        "dataInputsAndAssumptionsZh": "ONC-318 游离血浆暴露、体外 OCT2（IC50=0.18 µM）/MATE1（0.09 µM）抑制曲线、肌酐内源生成率及 ~25% 肾小管分泌基线占比。",
+        "ichM15CredibilityRiskZh": "低至中等风险：肌酐主动分泌占比随慢性肾病分期略有变化，模型用于机制阐释与 DSMB 沟通，终局监管认证需由实测碘海醇 mGFR 闭环。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "以实测二甲双胍（AUC +74%, CLr -42%）校准肾小管 OCT2/MATE1 体内 Ki,u，外推预测多非利特、普鲁卡因胺、西咪替丁等其他肾阳离子底物的 DDI 幅度并撰写 USPI Section 7。",
+        "clinicalBurdenReducedZh": "免除针对多非利特等高风险窄窗抗心律失常药开展伦理受限的人体过量临床 DDI 试验，节省 ~120 万美元。",
+        "dataInputsAndAssumptionsZh": "二甲双胍血/尿实测 CLr 降幅、ONC-318 肾脏游离浓度与体外 OCT2/MATE1/2-K 抑制常数。",
+        "ichM15CredibilityRiskZh": "中等风险：MATE1 位于肾小管顶膜面临尿液浓缩微环境，细胞内与顶膜局部游离浓度难以直接测定，依赖二甲双胍实测 CLr 反演校验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "量化 Phase 3 联用卡铂/培美曲塞时“误用 SCr 计算 Calvert 剂量”造成的 22% 化疗剂量偏倚，论证强制改用 eGFRcys 算量对保全 PFS/OS 统计把握度的决定性价值。",
+        "clinicalBurdenReducedZh": "预防耗资 1.5 亿美元的全球 III 期优效试验因隐蔽化疗减量偏倚功亏一篑。",
+        "dataInputsAndAssumptionsZh": "群体基线 GFR 分布、ONC-318 诱发 SCr +30% 分布、Calvert 公式及卡铂暴露-疗效历史关系。",
+        "ichM15CredibilityRiskZh": "低风险：代数关系透明明确，极易说服临床团队与肿瘤药学委员会采纳 eGFRcys 算量规范。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Because 82% of patients in Phase 1b–3 experienced ≥25% serum creatinine elevations during Cycle 1, justify removing renal toxicity from USPI Section 5 (Warnings and Precautions) and clarify how community oncologists will detect true drug- or dehydration-induced AKI.",
+        "reviewerConcernZh": "FDA 临床安全审评官警惕基层肿瘤科医生在缺乏警示下把真正的脱水/顺铂肾衰也当成“无害假性肌酐升高”而延误抢救。",
+        "rebuttalStrategyZh": "递交四重铁证：1）健康人外源性碘海醇 mGFR GMR = 0.99（90% CI 0.93–1.05）证实真实 GFR 零下降；2）患者队列血清 Cystatin C 与尿 KIM-1/NGAL 均无异常；3）停药 5 天 SCr 100% 恢复基线；4）主动参照 Verzenio（NDA 208716）在 USPI Section 6 与 Section 12.2 醒目阐释 OCT2/MATE1 机制并给出明确临床指引——“若疑有真实肾功能恶化，应采用非肌酐依赖指标（如血清胱抑素 C、BUN 或实测 GFR）评估，切勿仅凭孤立性轻中度肌酐升高盲目减量”。",
+        "fallbackPlanZh": "同意在 Section 6.1 表格下方加注粗体脚注指导替代肾功评估，并向社区肿瘤医生发布上市医疗教育卡，坚决守住 Section 5 不挂肾毒性警告。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your healthy volunteer study showed a 74% increase in metformin AUC with ONC-318 150 mg BID. Specify the concrete SmPC dose management rules for diabetic oncology patients taking metformin (especially those with mild/moderate CKD) and for narrow-TI OCT2 substrates like dofetilide.",
+        "reviewerConcernZh": "EMA CHMP 关注糖尿病肿瘤患者高龄合并轻中度肾损时，二甲双胍暴露再升 74% 可能叠加诱发致死性乳酸酸中毒。",
+        "rebuttalStrategyZh": "给出清晰的 SmPC Section 4.5 分级管理：对多非利特等极窄窗 OCT2 底物明确列为禁忌/避免合用；对二甲双胍参照 Tivicay 成熟范式规定启动或停用 ONC-318 时加强血糖与肾功/乳酸监测，合用期间将二甲双胍上限设为 1,000 mg/日（若患者本身合并轻中度肾损 eGFRcys 30–59 则优先评估降糖替代方案）。",
+        "fallbackPlanZh": "在欧盟 RMP 中将“合并二甲双胍的乳酸酸中毒”列为常规药物警戒追踪项，无需追加额外临床试验。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "In Japan, serum Cystatin C testing is subject to reimbursement frequency limits (typically once every 3 months) under national health insurance. How can Japanese clinicians safely monitor renal function and dose concomitant carboplatin in routine practice?",
+        "reviewerConcernZh": "PMDA 非常务实地指出日本医保对血清胱抑素 C 报销频次受限（常规 3 个月一次），若标签强绑每周期测胱抑素 C 在日本临床恐难落地。",
+        "rebuttalStrategyZh": "提出贴合日本临床医疗体系的务实分层监测方案：在启用 ONC-318 前建立基线 SCr 与 Cystatin C，周期 1 出现预期内的稳定平台升幅（≤+40% 且 BUN/尿检正常）时无需反复每周期加测 Cystatin C；仅当 SCr 在新平台基础上进一步飙升、伴 BUN 升高或需调整肾排泄联用化疗时触发 Cystatin C 或核素 GFR 复核。",
+        "fallbackPlanZh": "联合日本临床肿瘤学会专家制定本土化肾功监测实践共识并写入日本 RMP 医疗从业者指南，确保安全与医保报销兼顾。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ONC-318-CP05: Open-Label, Fixed-Sequence, 2-Period Healthy Volunteer Study Co-Evaluating Gold-Standard Iohexol mGFR, Serum Cystatin C, Creatinine Clearance & Metformin OCT2/MATE1 DDI",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在同一队列受试者中一次性铁证 ONC-318 150 mg BID 稳态下真实肾小球滤过率（碘海醇 mGFR）与胱抑素 C 纹丝不动，同时精准定量对二甲双胍的 OCT2/MATE1 临床 DDI 增幅。",
+      "designSummaryZh": "单中心、开放标签、单序列两周期交叉研究：Period 1 基线同日接受单次 IV 碘海醇 5 mL + 单次口服二甲双胍 500 mg；Period 2 连续口服 ONC-318 150 mg BID 7 天达稳态后，于 Day 7 重复 IV 碘海醇 + 二甲双胍给药，随后追踪停药后 5 天 SCr 恢复。",
+      "cohortsAndSampleSizeZh": "N=24 例健康成人（预计 ≥22 例完成）；按碘海醇 mGFR 个体内 CV≈8% 提供 >95% 把握度证明 GMR 90% CI 稳落 0.85–1.15，且按二甲双胍 AUC CV≈18% 提供 >90% 精度定标 DDI 增幅。",
+      "pkSamplingAndBioanalysisZh": "碘海醇于 2、3、4、5、6 h 采血经 LC-MS/MS 测血浆清除率计算 mGFR；二甲双胍于 0–36h 采血及 0–24h 留尿测 AUC 与肾清除率 CLr；同步测 SCr、24h 尿肌酐清除率、血清 Cystatin C、BUN 及尿 NGAL/KIM-1。",
+      "goNoGoCriteriaZh": "碘海醇 mGFR GMR 90% CI 落于 0.85–1.15 且 Cystatin C/NGAL/KIM-1 无变化（同时 SCr 复现 +25%–35% 可逆升高），则彻底铁证假性肾毒并锁定清洁 USPI Section 12.2；依实测二甲双胍 AUCR 直接确定 Section 7 二甲双胍剂量上限。",
+      "timelineAndCostImpactZh": "10 周内完成入组与全部报告交付，总预算约 92 万美元；二合一架构省去拆分两项研究耗费的 ~110 万美元与 6 个月，并直接保住 150 mg BID 核心疗效剂量与清洁肾脏标签。"
+    }
+  }
 }

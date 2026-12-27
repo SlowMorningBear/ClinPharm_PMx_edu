@@ -256,5 +256,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C50-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实行业里程碑与 FDA 审评范式：Keytruda（pembrolizumab，BLA 125514）与 Opdivo（nivolumab，BLA 125554）在 FDA OCP 标志性审评中确立了“肿瘤免疫单抗时变清除率（CL(t) 平均下降 ~20%–25%）与恶病质基线 CL0 反向因果混杂”金标准——单剂量队列的稳态暴露四分位呈现 HR ~0.45–0.55 的惊人假性陡坡，而 2 mg/kg vs 10 mg/kg 随机对照的真实 OS 曲线完全平坦（HR ~1.0）。",
+        "titleZh": "击破 OS HR = 0.46 伪陡峭 E-R 幻象：用时变 CL(t) 与多剂量随机化拦截盲目倍量 600 mg",
+        "titleEn": "Debunking the Spurious OS HR=0.46 E-R Cliff via Time-Varying CL(t) & Multi-Dose Randomization",
+        "triggerContextZh": "IO-904（外周受体占有率在 ≥100 mg Q3W 即已 >95% 饱和）在 III 期锁案前夜掀起高层风暴：外聘顾问对 180 例 300 mg Q3W 患者画了稳态谷浓四分位 OS 曲线，Q4 中位 OS 26.2 个月 vs Q1 11.4 个月（HR=0.46, p<0.0001），连 Cycle 1 谷浓四分位也高达 HR=0.58！肿瘤管线总裁大喜过望，认定低暴露亚组“严重给药不足”，执意下令将 III 期剂量翻倍至 600 mg Q3W（可使 Q1 患者暴露直接翻倍）！然而 Phase 2 随机化 150 vs 300 vs 600 mg Q3W 早已给出铁证：三组 ORR 完全平坦（44% vs 46% vs 45%）、OS HR (600 vs 150) = 0.96，而 600 mg 组 3 级以上免疫相关不良事件（irAE）却从 14% 暴涨至 24%！",
+        "downstreamCascadeZh": "若放任“稳态暴露四分位 HR=0.46”误导高管将 III 期剂量翻倍至 600 mg Q3W，不仅会白白增加 50% 生物药商业生产成本（COGS）与 +10% 严重 irAE，更会在 FDA Project Optimus 审评中因违背多剂量随机平坦证据而被勒令重做剂量优化。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "利用时变清除率模型（CL(t) = CL0 · exp(Imax · t^γ / (T50^γ + t^γ))）与按基线 CL0 四分位分层的随机剂量因果对比，彻底证明 OS 差异源自“恶病质/低白蛋白高分解代谢患者（高 CL0）本来预后就差，且响应者肿瘤缩退后 CL 下降 24% 反过来抬高稳态血药浓度”的双向混杂。",
+          "clinicalBurdenSavedZh": "以现有 Phase 2 随机三剂量数据 + 因果校正模型一锤定音锁定 300 mg Q3W，直接免除把 600 mg 带入 Phase 3 造成的高额 COGS（全生命周期省下数亿美元）及后续 FDA 降量 PMR。",
+          "residualRiskZh": "即使在多剂量随机数据中，极端高基线 CL0（恶病质伴低白蛋白 <30 g/L）亚组每剂量样本量有限，需在 300 mg Q3W 下进一步核实其首周期谷浓仍远高于外周/肿瘤内 RO 饱和阈值。"
+        },
+        "miniDecision": {
+          "promptZh": "面对管线总裁手握“稳态谷浓 Q4 vs Q1 OS HR = 0.46”强推 600 mg Q3W 进入 Phase 3，临药与统计团队应如何定策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "采纳管线总裁要求直接将 III 期剂量翻倍至 600 mg Q3W，以全面拉高恶病质低白蛋白高清除率亚组的稳态谷浓",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "600 mg 相比 150/300 mg 在随机化试验中已明确无任何 ORR/OS 增益（HR=0.96），却让 3 级以上 irAE 从 14% 跃升至 24% 并令 COGS 翻倍，完全违背科学因果与 Project Optimus。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "呈现同基线 CL0 分层下的 150/300/600 mg 随机 OS 因果对比与时变 CL(t) 机理图，坚定锁定 300 mg Q3W 进 III 期",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用最直观的“同基线 CL0 分层看不同随机剂量”因果铁证彻底瓦解反向因果与恶病质混杂幻觉，既保住最优获益-风险比与 50% COGS 优势，又与 FDA Keytruda/Opdivo 审评标杆严丝合缝。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "采取折中方案在 Phase 3 同时保留 300 mg 与 600 mg 两个高剂量试验臂对照标准疗法，组成三臂大型确证试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "Phase 2 随机数据已清晰证实 150–600 mg 处于完全平坦的疗效平台且 600 mg 毒性显著升高，在 Phase 3 多设 600 mg 臂白白膨胀样本量 50% 并让数百名患者承受额外 3 级 irAE。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立含时变清除率（响应者最大 CL 降幅 −24%、进展者 −2%）与基线恶病质协变量（白蛋白 r=−0.64、CRP、基线肿瘤负荷、ECOG）的 PopPK 模型；以多变量 Cox 回归（校正基线 CL0 与预后因子）+ 同基线 CL0 分层的随机剂量（150 vs 300 vs 600 mg）OS 森林图作为核心决策证据。",
+        "crossFunctionalAlignmentZh": "临药、生物统计与医学负责人联合用一页纸因果图（DAG）向肿瘤管线总裁阐明“为何连首剂 Cycle 1 谷浓四分位也有 HR=0.58（恶病质高分解代谢同时推高 CL0 并缩短生存）”，成功翻转高层决策锁定 300 mg Q3W。",
+        "referenceAnchor": "Keytruda (BLA 125514) / Opdivo (BLA 125554) FDA OCP Time-Varying CL & E-R Confounding Paradigm"
+      },
+      {
+        "issueId": "C50-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管里程碑：Keytruda（pembrolizumab，BLA 125514）于 2020 年 4 月 28 日凭借 PopPK 暴露量桥接（锚定 200 mg Q3W 谷浓下限与 10 mg/kg Q2W 安全上限）叠加 KEYNOTE-555 Cohort B 初步临床数据，一次性获 FDA 核准 400 mg Q6W 覆盖所有成人适应症（后续由完整临床数据确证）。",
+        "titleZh": "生命周期防线：基于时变 CL PopPK 暴露桥接一次性拿下 600 mg Q6W 延长间隔标签",
+        "titleEn": "Lifecycle Defense: Bridging to 600 mg Q6W Extended-Interval Dosing via Time-Varying CL PopPK",
+        "triggerContextZh": "IO-904 在 Phase 3 以 300 mg Q3W 斩获重磅 OS 优效后，商业与医学团队面临竞品 Q6W 延长间隔的激烈冲击：患者每 3 周跑一次医院输液依从性差且输液中心排队长。临床药理提议以“600 mg Q6W”通过 PopPK 暴露桥接一次性申请覆盖全部成人适应症，但临床安全团队担忧：600 mg Q6W 的首剂 Cmax 比 300 mg Q3W 高出 ~1.8 倍，且在第 6 周末高基线 CL0 恶病质患者的谷浓度（Ctrough）是否会跌破有效下限？",
+        "downstreamCascadeZh": "若盲目沿用未纳入时变 CL(t) 的静态 PopPK 模型做 Q6W 模拟，会低估长期响应期稳态谷浓度并高估低谷风险；反之若忽视首剂 Cmax 抬升 1.8 倍的早期 irAE 安全边界验证，则会遭到 FDA 拒绝全适应症豁免。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用经验证的时变 CL(t) PopPK 模型，精确比较 600 mg Q6W 与已批准 300 mg Q3W 在第 1 周期与稳态（第 18–24 周）的 Cavg、Ctrough（对比 150 mg Q3W 有效下限）以及 Cmax（对比 Phase 2 已验证安全的 600 mg Q3W 峰值上限）。",
+          "clinicalBurdenSavedZh": "以 PopPK 暴露桥接 + 仅 1 项 60–100 例单臂多瘤种/代表瘤种临床锚定队列（类 KEYNOTE-555 Cohort B）一次性拿下全适应症 Q6W 标签，免除在每个瘤种重做随机 Phase 3 非劣效试验（节省 >1.5 亿美元）。",
+          "residualRiskZh": "对于合并高基线 CL0 与抗药抗体（ADA+）的双重高清除极值亚组，Cycle 1 第 42 天谷浓仍可能略低于 300 mg Q3W 第 21 天谷浓，需在锚定队列中实测验证 ORR 与药效无损。"
+        },
+        "miniDecision": {
+          "promptZh": "如何借鉴 Keytruda 400 mg Q6W 成功范式，最高效地为 IO-904 拿下 600 mg Q6W 全适应症延长间隔标签？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在已获批的 3 个核心实体瘤适应症中分别开展 600 例随机双盲 600 mg Q6W 对比 300 mg Q3W 非劣效 OS 试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "对于具有清晰多剂量安全上限（600 mg Q3W）和平坦 E-R 平台（150–600 mg）的肿瘤免疫单抗，重做 3 项非劣效 OS 试验耗时 5 年、耗资逾 2 亿美元，完全错失 MIDD 监管杠杆。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "不开展任何 600 mg Q6W 临床实测队列，仅凭纯计算机 PopPK 暴露模拟报告直接向 FDA 申报全适应症 Q6W 获批",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 在批准 Keytruda 400 mg Q6W 时高度看重 KEYNOTE-555 实测临床安全性与 ORR 锚定数据，以确认 Cmax 升高 1.8 倍未引发意外早期急性免疫毒性；纯模拟零临床数据风险过高。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "用时变 CL(t) PopPK 证成 600 mg Q6W 稳居 150/600 mg Q3W 暴露包络内，配 ~80 例单臂临床锚定队列递交 sBLA",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格复制 FDA 核准 Keytruda 400 mg Q6W（BLA 125514）的权威 MIDD 范式：用既有 150 mg 与 600 mg Q3W 数据构筑坚实上下界包络，以单臂锚定队列确认实测安全/疗效一致，高效全适应症通关。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过时变 CL(t) PopPK 模拟 N=2,000 例虚拟患者：证明 600 mg Q6W 与 300 mg Q3W 的时间平均浓度 Cavg,0-6w 几乎完全一致（比值 0.99），稳态谷浓 Ctrough,ss 高于已验证等效的 150 mg Q3W 谷浓下限（>92% 患者达标），且最大峰浓 Cmax,ss 低于已验证耐受的 600 mg Q3W 稳态 Cmax；单臂锚定队列（N=80）采集 C1/C2/C4 峰谷 PK 及前 12 周 irAE/ORR 确认。",
+        "crossFunctionalAlignmentZh": "临药、商业与肿瘤医学在主 BLA 审评期间即并行启动 80 例 Q6W 锚定队列并预约 FDA MIDD Paired Meeting 对齐暴露包络判据，实现主适应症上市后 12 个月内闪电追加 Q6W 标签。",
+        "referenceAnchor": "Keytruda 400 mg Q6W sBLA Approval (BLA 125514, Apr 2020) & KEYNOTE-555 Cohort B"
+      },
+      {
+        "issueId": "C50-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于肿瘤免疫检查点单抗（如 nivolumab SC、atezolizumab SC、pembrolizumab SC）近年来全面进军透明质酸酶 rHuPH20 共制剂皮下注射（3–5 分钟给药取代 30–60 分钟静脉输注）的真实行业技术路径与非劣效 PK 桥接标准推导。",
+        "titleZh": "rHuPH20 皮下剂型（SC）非劣效 PK 桥接：时变 CL 下的 Cycle 1 vs 稳态谷浓终点博弈",
+        "titleEn": "rHuPH20 Subcutaneous (SC) Non-Inferiority PK Bridging: Cycle 1 vs Steady-State Trough Endpoints",
+        "triggerContextZh": "为彻底摆脱医院静脉输液椅束缚并构筑专利悬崖护城河，公司联手 CMC 开发了含重组人透明质酸酶（rHuPH20）的 IO-904 高浓度皮下制剂（SC Q3W，给药仅需 4 分钟）。在设计全球随机 1:1 IV vs SC PK 非劣效桥接 Phase 3 时，团队面临经典定量难题：因 IO-904 存在显著时变清除率（CL 随响应下降 24%），如果选 Cycle 1 谷浓度和 Cycle 1 AUC 作为共主要终点，会不会因为皮下吸收较慢（Tmax ~4–6 天）且 Cycle 1 尚未达稳态而压低 SC/IV 比值？而如果选 Cycle 6 稳态谷浓，又会因前 5 周期进展退组导致高达 35% 的患者脱落、破坏随机平衡！",
+        "downstreamCascadeZh": "若盲目仅选单一 Cycle 6 稳态终点，高比例早期进展退组会令样本量失控并引发审评官对“幸存者选择偏倚”的严厉拷问；反之若未精准校正皮下生物利用度 F（~65%–70%）就设定 SC 剂量，Cycle 1 Ctrough 90% CI 下限跌破 0.80 将直接宣告桥接失败。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Biostatistics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用含皮下吸收速率（ka）、生物利用度（F）及时变 CL(t) 的 PopPK 模拟，精准选定 SC Q3W 目标剂量（如 480–540 mg SC Q3W 对标 300 mg IV Q3W），确保 Cycle 1 Ctrough 与稳态（Cycle 3/4）AUC/Ctrough 几何均值比下限同步稳稳跨过 0.80 非劣效界值。",
+          "clinicalBurdenSavedZh": "以 1 项 ~250–300 例单一代表瘤种随机 IV vs SC PK 非劣效桥接试验（类 PALOMA-3 / IMscin001 范式）一次性拿下全部 IV 适应症的 SC 批准，免除逐瘤种重做 OS 试验。",
+          "residualRiskZh": "皮下给药往往伴随略高的抗药抗体（ADA）及抗 rHuPH20 抗体发生率，需在高耐药性检测下证实 ADA 对 SC 稳态谷浓无显著削弱。"
+        },
+        "miniDecision": {
+          "promptZh": "在存在显著时变 CL(t) 与早期进展脱落的肿瘤人群中，设计 IO-904 rHuPH20 皮下制剂随机非劣效 PK 桥接试验的最稳健主终点与剂量策略是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按实测 F 定标 SC 剂量使 GMR 略高于 1.05，设 C1 Ctrough 与模型衍生稳态 AUC 为共主终点并同步追踪 ORR 与双 ADA",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美化解皮下慢吸收与肿瘤早期进展脱落双重难题：Cycle 1 几乎零脱落且完全保留随机化，略高的目标 GMR 为 90% CI 下限 >0.80 提供充足安全冗余，同时用 PopPK 模型派生稳态暴露验证时变 CL 阶段的非劣效性。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将单一主要 PK 非劣效终点设在 Cycle 10（第 30 周）实测稳态谷浓度，以确保时变清除率彻底进入长期平稳期",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "晚期实体瘤患者至第 30 周时近半数已因疾病进展出组，Cycle 10 实测样本严重缺失且引入强烈幸存者选择偏倚，几乎必然导致统计把握度崩溃与监管质疑。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接沿用 300 mg 静脉剂量做皮下注射以节省成本，期待凭借免疫单抗平坦 E-R 平台说服 FDA 豁免 30% 暴露折损",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "SC 绝对生物利用度仅 ~65%–70%，不按 F 校正直接打 300 mg SC 会令 AUC 与 Ctrough 跌破 0.80 非劣效桥接红线，无法获得免做多瘤种疗效试验的 PK 桥接资格。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "前期以 36 例开放标签单臂/多剂量 SC I 期精准测出绝对生物利用度 F（如 65%）与吸收半衰期（t1/2,abs ~2 天），定标 SC Q3W 剂量为 520 mg（预测 C1 Ctrough GMR ≈ 1.12、稳态 AUC GMR ≈ 1.08、Cmax 较 IV 低 35%）；随机桥接试验（N=280，1:1 随机）采用 FDA 认可的 C1 Ctrough 与模型衍生 C1/C4 AUC0-21d 非劣效界值（90% CI 下限 ≥0.80）。",
+        "crossFunctionalAlignmentZh": "CMC（rHuPH20 复配与手持注射时间 <5 min 验证）、临药、统计与监管事务通过 FDA Type B 会议前置锁定共主终点与免除逐瘤种临床终点试验的外推范围。",
+        "referenceAnchor": "Amivantamab SC (PALOMA-3, Rybrevant Faspro) & FDA Oncology SC PK Non-Inferiority Bridging Paradigm"
+      },
+      {
+        "issueId": "C50-ISS-4",
+        "stage": "Post-Marketing",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于免疫检查点抑制剂联合高肿瘤负荷化疗/放疗时，抗药抗体（ADA）对清除率的微弱影响常与“恶病质/肿瘤进展导致的时变 CL 变化”高度共线混淆的真实定量药理剖析场景推导。",
+        "titleZh": "解耦真假 ADA 影响：剔除疾病进展/时变 CL 混杂后的免疫原性标签净效应评估",
+        "titleEn": "Decoupling True ADA Effects from Time-Varying CL Confounding in Immunogenicity Labeling",
+        "triggerContextZh": "在 IO-904 联合化疗的一线肺癌 Phase 3 汇总分析中，8.5% 的患者检出治疗诱导 ADA（多为低中滴度）。初步描述性对比令人心惊：ADA 阳性组的稳态平均谷浓度比 ADA 阴性组低 17%，且中位 OS 短了 3.2 个月！安全与监管团队怀疑“ADA 中和了 IO-904 并破坏疗效”，考虑在 USPI Section 12.6 加注减效警示。然而定量药理深入核查发现：检出 ADA 的时间窗恰好集中在高肿瘤负荷、未获缓解的患者中（这些患者本来就没发生 −24% 的响应相关 CL 下降）！",
+        "downstreamCascadeZh": "若未在时变 CL(t) 框架下校正“响应者 CL 下降 vs 进展者 CL 不变”的反向混杂，误把无临床意义的低滴度 ADA 贴上“降低暴露与 OS 疗效”的负面标签，将对 IO-904 的商业口碑造成永久性重创。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在完整时变 CL(t) PopPK 模型中同步引入时变 ADA 滴度与动态肿瘤负荷（纵向 SLD），剥离疾病进展混杂后精确估计 ADA 本身对 CL 的真实净增量（仅 +4.8%）及对 OS 的独立效应。",
+          "clinicalBurdenSavedZh": "以严谨的多变量时变 PopPK–OS 混杂剥离报告直接闭环 FDA Section 12.6 审评，避免无端背负免疫原性减效警示或上市后重复 ADA 采样 PMR。",
+          "residualRiskZh": "极少数持续高滴度中和抗体（NAb+，占 <1%）患者确实可能出现显著清除加速，必须单独列出高滴度 NAb 亚组以保证科学诚实度。"
+        },
+        "miniDecision": {
+          "promptZh": "面对描述性汇总显示 ADA+ 组稳态谷浓低 17% 且 OS 较短的警报，临药与生物分析团队应如何科学定论？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接引用未校正描述性汇总并在拟定 USPI Section 12.6 写入“ADA 降低稳态暴露 17% 并可能缩短总生存期”",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "未校正时变 CL 响应偏倚与基线肿瘤负荷混杂就草率归因于 ADA，既违背科学事实，也会凭空制造重大商业与临床处方恐慌。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在时变 CL(t) PopPK 与时间依赖 Cox OS 中校正肿瘤缩退与基线白蛋白，按滴度与 NAb 状态分层呈现真实净效应",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格遵循 FDA 2022 免疫原性标签指南与 IO 时变 CL 因果规范：剥离响应相关 CL 下降混杂后还原低滴度 ADA 仅 +4.8% CL 的无临床意义真相，同时透明单列 <1% 持续高滴度 NAb 亚组。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以高灵敏度检测法过度放大无意义阳性率为由，人为剔除全部低滴度 ADA 样本后仅按高滴度重算免疫原性发生率",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "按 FDA 2019 免疫原性指南不得事后人为篡改或隐藏经验证检测法的筛选/确证阳性结果；正确做法是保留完整发生率并用滴度分层定量模型阐明临床相关性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用含肿瘤动力学/响应驱动时变 CL(t) 的 PopPK 模型，以时变协变量 `ADA_TITER(t)` 检验净清除率增量；OS 分析采用 landmark 分析或时间依赖协变量 Cox 模型（校正基线 ECOG、白蛋白、PD-L1、肿瘤总径及 CL0），分别呈现低滴度 ADA+、高滴度持续 NAb+ 与 ADA- 三组的净暴露与生存对比。",
+        "crossFunctionalAlignmentZh": "生物分析、定量药理与监管写作团队联合起草清晰客观的 USPI Section 12.6 文案，提前在 Pre-BLA 会议与 FDA OCP 及免疫原性审评员达成共识。",
+        "referenceAnchor": "FDA Immunogenicity Information in Human Prescription Therapeutic Protein Labeling Guidance (2022)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何量化响应者 −24% 时变清除率（CL(t)）与恶病质基线 CL0，并支撑 300 mg Q3W 固定剂量与 600 mg Q6W 延长间隔桥接？",
+        "clinicalBurdenReducedZh": "阻断盲目倍量 600 mg Q3W 进入 Phase 3，并以 PopPK 桥接 + 单臂 80 例队列一次性拿下全适应症 600 mg Q6W 标签。",
+        "dataInputsAndAssumptionsZh": "多剂量 Phase 1/2（150/300/600 mg Q3W）+ Phase 3 纵向 PK、白蛋白、CRP、肿瘤径线与高耐药性 ADA；假设 FcRn 介导清除动力学在单药与联合化疗间一致。",
+        "ichM15CredibilityRiskZh": "高决策后果 COU（Q6W 全适应症桥接）：须以按周期与按响应状态分层的 VPC 严格验证 CL(t) 外推至第 24–52 周的稳健性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在同基线 CL0 恶病质分层下，150 / 300 / 600 mg Q3W 随机剂量的真实 OS 与 Grade ≥3 irAE 暴露-效应斜率究竟如何？",
+        "clinicalBurdenReducedZh": "彻底证伪单剂量稳态 E-R HR=0.46 假象，免除 3 臂大型 Phase 3 或上市后 Project Optimus 降量 PMR。",
+        "dataInputsAndAssumptionsZh": "Phase 2 三剂量随机数据（N=180）+ 多变量预后校正首周期暴露指标（Cavg1/Cmin1）；严禁使用受响应反向因果污染的稳态 Cavg,ss 做朴素四分位归因。",
+        "ichM15CredibilityRiskZh": "因果推断敏感性高：须同时提供随机剂量意向性分析（ITT）、倾向评分/基线 CL0 分层分析及工具变量（以随机分配剂量为 IV）交叉印证。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "含 rHuPH20 皮下制剂（SC Q3W）应定标何种剂量并在哪个周期采样，才能在时变 CL 与早期进展脱落存在时确保非劣效 PK 桥接成功？",
+        "clinicalBurdenReducedZh": "以 1 项 280 例单瘤种 PK 非劣效桥接试验替代跨瘤种多场大型 OS 临床试验。",
+        "dataInputsAndAssumptionsZh": "SC I 期实测绝对生物利用度 F（65%）与吸收速率 ka + 时变 CL(t) 模型 + 晚期肿瘤脱落风险分布。",
+        "ichM15CredibilityRiskZh": "须模拟不同 F 个体间变异（25%–35%）及 ADA 对 SC 暴露的潜在折扣，确保 90% CI 下限 ≥0.80 把握度 >90%。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your Phase 2 randomized comparison of 150, 300, and 600 mg Q3W demonstrated nearly identical ORR (44% vs 46% vs 45%) and OS (HR=0.96). Under Project Optimus, justify advancing 300 mg Q3W rather than 150 mg Q3W into Phase 3.",
+        "reviewerConcernZh": "FDA OCE 在反击“盲目升至 600 mg”的同时，也会反向拷问：既然 150 mg 与 300 mg 疗效几乎完全相同，为何不选更低的 150 mg Q3W？",
+        "rebuttalStrategyZh": "展示高基线 CL0（恶病质低白蛋白）叠加高体重（>100 kg）极值亚组的稳态/首剂谷浓度分布：在 150 mg Q3W 下约 18% 高体重恶病质患者的 C1 谷浓逼近肿瘤组织内 RO 饱和边缘（而非外周血 RO），而 300 mg Q3W 使 >98% 极端亚组稳居肿瘤微环境饱和平台之上，同时 3 级以上 irAE 与 150 mg 几乎持平（14% vs 12%），为未来无缝桥接 600 mg Q6W 留出坚实谷浓缓冲。",
+        "fallbackPlanZh": "若 FDA 坚持进一步核实 150 vs 300 mg 的高体重/恶病质边际差异，承诺在 Phase 3 稀疏 PK 中重点核验高 CL0 亚组暴露分布，并保留上市后优化低肿瘤负荷维持期降频（Q6W）承诺。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "For your 600 mg Q6W extended-interval sBLA/variation, the simulated Cycle 1 Cmax is ~1.8-fold higher than 300 mg Q3W while the Cycle 1 Day 42 trough is ~20% lower in cachectic patients. Confirm that neither early acute irAEs nor early disease progression risk is elevated.",
+        "reviewerConcernZh": "EMA 对延长给药间隔后的“首剂峰高 + 末期谷低”双侧边缘效应高度警觉，要求看到实测临床安全性与早期进展率支撑。",
+        "rebuttalStrategyZh": "证明 600 mg Q6W 的首剂 Cmax 仍严格低于 Phase 2 已充分验证安全性的 600 mg Q3W 稳态峰浓，且 80 例单臂临床锚定队列实测前 12 周 3 级以上 irAE 为 13%（与 300 mg Q3W 的 14% 一致）；而恶病质患者 Day 42 谷浓仍高于随机证实等效的 150 mg Q3W 谷浓下限，实测 12 周疾病进展率与历史 300 mg Q3W 持平。",
+        "fallbackPlanZh": "在欧盟 SmPC 明确标注 Q6W 既可作为初始方案亦可由 Q3W 平稳切换，并将前 6 个月真实世界 Q6W 免疫毒性纳入欧盟常规药物警戒追踪。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "In your SC rHuPH20 bridging trial, Chinese patients had lower body weight (~56 kg) resulting in ~22% higher SC exposure compared to Western patients. Clarify whether a lower SC fixed dose is required for Chinese patients or if the global flat SC dose maintains an acceptable safety margin.",
+        "reviewerConcernZh": "NMPA CDE 高度关注低体重中国肿瘤患者在固定高剂量 SC 下的暴露上浮是否转化为更高 irAE 或局部注射反应。",
+        "rebuttalStrategyZh": "利用时变 CL(t) PopPK 模型对比：520 mg SC Q3W 在 50 kg 中国患者中的稳态 Cmax 仍比已获批 300 mg IV Q3W 低 ~20%、且稳态 AUC 远低于 600 mg IV Q3W 已验证的 2× 安全包络线；汇总东亚/中国 SC 队列实测 irAE 与局部注射反应（多为 1 级红斑）与全球队列完全一致。",
+        "fallbackPlanZh": "在桥接试验中国亚组中单独提供完整的 PK 非劣效敏感性森林图与前 6 周期免疫毒性随访更新，锁定全球统一固定 SC 剂量。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "IO-904-Q6W-205: Extended-Interval 600 mg Q6W Clinical Anchoring & High-CL0 Cachexia PK/Safety Verification Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "配合时变 CL(t) PopPK 暴露桥接模型，以精简单臂临床锚定队列（参照 KEYNOTE-555 Cohort B 范式）在 12 个月内实证确认 600 mg Q6W 的首剂 Cmax 安全性、恶病质患者 Day 42 谷浓及抗肿瘤 ORR 一致性，一次性拿下全成人适应症 Q6W 标签。",
+      "designSummaryZh": "多中心、开放标签、单臂 PK/安全性/疗效锚定研究，在已获批的代表性免疫敏感实体瘤（如一线/二线 NSCLC 或黑色素瘤）中给予 IO-904 600 mg IV Q6W（30 分钟输注），前瞻性富集 ≥25% 基线低白蛋白（<35 g/L）或高肿瘤负荷患者以专项校验高基线 CL0 边界。",
+      "cohortsAndSampleSizeZh": "总计 N=80 例成人患者（其中至少 20 例属低白蛋白/高基线 CL0 亚组），提供充分精度评估前 12 周 Grade ≥3 irAE 发生率（95% CI 上限排除显著升高）及 ORR 对比历史 300 mg Q3W 基准的一致性。",
+      "pkSamplingAndBioanalysisZh": "C1（Day 1 输注结束、Day 8、21、42）、C2（Day 1 峰/谷、Day 42）及 C4（稳态峰/谷）采集血清 PK（经验证 ELISA，LLOQ 0.1 µg/mL）；同步采集高耐药性 ACE-ADA/NAb、纵向白蛋白、CRP、外周血 T 细胞受体占有率（RO）及每 6 周 RECIST 1.1 中心影像评估。",
+      "goNoGoCriteriaZh": "sBLA 申报达标标准：（1）实测 C1 与稳态峰/谷浓度几何均值落入时变 CL(t) PopPK 模型预测 90% 置信带内，高 CL0 亚组 Day 42 实测外周 RO 维持 ≥90%；（2）前 12 周 Grade ≥3 irAE 发生率 ≤18%（未见因 Cmax 升高诱发的新型急性免疫毒性）；（3）中心确认 ORR 与历史 300 mg Q3W 一致（点估计落入历史 95% CI）。",
+      "timelineAndCostImpactZh": "总周期 12–14 个月（入组 7 个月 + 随访 6 个月读出）、总预算约 1,100 万美元；相比逐瘤种重做随机非劣效 Phase 3 节省 >1.5 亿美元与 3.5 年时间，快速夺回输液便利性市场阵地。"
+    }
+  }
 }

@@ -269,5 +269,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C04-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "依据 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化指南草案》与 177Lu 核药临床药理实践，推导 FIH 阶段冷配体质量（Peptide Mass）与比活度波动对肿瘤/正常器官摄取饱和（Sink Effect）的早期定标难题。",
+        "titleZh": "FIH 比活度波动与冷配体质量（Cold Mass）对肿瘤/肾脏剂量学比值的影响",
+        "titleEn": "FIH Specific Activity & Cold Peptide Mass Optimization for Tumor-to-Kidney Absorbed Dose Ratio",
+        "triggerContextZh": "RAD-177 准备从临床前跨入 FIH 剂量递增时，放射化学 CMC 团队反馈不同批次的 177Lu 核素生产商导致比活度波动达 3 倍，使得每剂 7.4 GBq 所含的冷多肽质量在 40 µg 到 120 µg 之间漂移；临床前荷瘤鼠与 PET 显像提示，过低冷质量会增加唾液腺与肾脏受体非特异滞留，而过高冷质量又可能竞争性饱和低表达转移灶的靶点摄取。",
+        "downstreamCascadeZh": "若未在 FIH 早期锁定冷多肽质量规格区间，后续多周期临床试验中肿瘤吸收剂量（Gy/GBq）将出现剧烈批间变异，不仅稀释 PFS 疗效，还会造成肾脏吸收剂量估算失真与 CMC 放行标准返工。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "在何种冷配体质量窗口（µg/dose）下可最大化“肿瘤/肾脏”吸收剂量比值且容忍商业化 177Lu 衰变运输期（72–120 小时）的比活度下降？",
+          "clinicalBurdenSavedZh": "借由人体 PBPK-剂量学模型整合少量治疗前 68Ga-PET 示踪扫描，将原本需 4 档冷质量队列缩减至 2 档验证队列，减少约 18 例受试者辐射暴露与 5 个月 FIH 工期。",
+          "residualRiskZh": "PET 示踪剂（短物理半衰期）仅能反映早期分布（0–3 h），无法直接观测 177Lu 在肾皮质长达数天的慢速清除相，仍需 177Lu 治疗后 SPECT/CT 校验。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 177Lu 跨洲物流衰变导致的比活度波动，临床药理应如何联手放化 CMC 锁定冷多肽质量规格？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "用靶点饱和 PBPK-剂量学仿真划定 50–100 µg 冷质量窗，并于 FIH 双档队列以 SPECT/CT 实测校验",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "将放射药剂学冷质量与器官吸收剂量定量挂钩，在满足 5 天商业货架期衰变容忍度的同时确保肿瘤摄取不饱和且肾脏/唾液腺剂量稳定。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "强制放化 CMC 将商业化比活度锁死在 <25 µg 极低冷质量并取消货架期衰变窗口，避免靶点饱和",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "极窄货架期（<24 小时）将导致全球核药冷链配送崩溃、批废率飙升，且过低冷质量反而可能推高唾液腺与肾脏正常组织摄取。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "放行标准仅控制单针放射性活度（7.4 GBq）而完全不对冷多肽质量设限，最大化核素物流货架期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "跨批次冷质量失控会造成受体占有率与时间积分活度系数（TIAC）大幅漂移，在 NDA CMC-临药联审中必然遭到 FDA 质询。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 FIH 前置 2 个比活度桥接队列（N=6/组，50 µg vs 100 µg 总配体，均给药 7.4 GBq），在 2h、24h、48h、168h 行定量 SPECT/CT 计算肾脏、唾液腺与病灶 Gy/GBq，设定目标为两组肾脏吸收剂量差异 <15% 且肿瘤/肾脏剂量比无显著下降。",
+        "crossFunctionalAlignmentZh": "与放化 CMC 共同定义“生产日起 120 小时有效期内的最大允许总多肽质量”写入 CMC 放行标准；与核医学物理师统一 SPECT/CT 衰减校正与死时间校准标准。",
+        "referenceAnchor": "FDA Draft Guidance: Oncology Therapeutic Radiopharmaceuticals Dosage Optimization (Aug 2025)"
+      },
+      {
+        "issueId": "C04-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Pluvicto（177Lu-vipivotide tetraxetan, NDA 215833, 2022）通过主 III 期（VISION）固定活度 7.4 GBq Q6W × 6 周期 + 内嵌 N=29 定量 SPECT/CT 剂量学子研究获批，测得肾脏 0.43 ± 0.16 Gy/GBq（累计 19 Gy）、红骨髓 0.035 Gy/GBq（累计 1.5 Gy）并完整载入 USPI Section 2.6，随后 FDA 于 2025 年 8 月发布肿瘤 RPT 剂量优化草案。",
+        "titleZh": "固定活度（7.4 GBq × 6 周期）vs 患者个体化剂量学指导给药的 FDA 谈判",
+        "titleEn": "Fixed Activity (7.4 GBq × 6) vs Patient-Individualized Dosimetry-Guided Dosing Negotiation",
+        "triggerContextZh": "FDA 审评团队在 EOP2 会议中引用 2025 年 RPT 剂量优化草案，质疑固定给药 7.4 GBq Q6W × 6 周期（总 44.4 GBq）是否对低肾清除患者过度照射（突破 23 Gy），同时对高清除患者欠量（仅达 12 Gy）；部分学术核医学顾问呼吁在 III 期全面改为“每例患者第 1 周期扫完 SPECT 后按肾脏 23 Gy 上限个体化定制后续 GBq”。",
+        "downstreamCascadeZh": "若 III 期全面改为个体化定制活度，不仅全球 120 家社区肿瘤中心缺乏统一校准的定量 SPECT/CT 硬件，放药工厂也无法按单定制千人千面的即时衰变针剂，将直接摧毁商业化可行性与 III 期按时交付。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Operations",
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "利用 N=30 定量剂量学子研究建立的群体器官剂量分布模型，能否量化固定 7.4 GBq 方案下超过 23 Gy/28 Gy BED 阈值的真实患者比例并支持分层监测？",
+          "clinicalBurdenSavedZh": "以 6–8 家认证核医学中心完成的 N=30 剂量学子研究替代全员 N=600 个体化扫描，节省 >1,200 万美元影像与核素定制成本并缩短 18 个月入组期。",
+          "residualRiskZh": "部分老年患者肾脏累积剂量可能处于 23–28 Gy 区间，需用低剂量率生物有效剂量（BED）放射生物学模型及 2–5 年长期肾功随访打消 FDA 对延迟性放射性肾病的顾虑。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 对固定活度过度/欠量照射的关切与全员个体化核素生产的现实困境，最稳妥的 III 期设计方案是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在 III 期全部 120 家中心推行首周期 SPECT/CT 后个体化定制 4–12 GBq 活度，精准贴合 23 Gy 上限",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "社区核医学中心定量 SPECT/CT 跨机误差可达 25%–40%，且放射性同位素按患者定制生产会导致极高断药与退针率，难以落地商业化。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "维持 7.4 GBq 固定活度主干，内嵌 N=30 标准化 SPECT/CT 剂量学子研究及双时点简化群体外推",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "复刻 Pluvicto VISION 子研究（N=29）成功范式，同时结合低剂量率 BED 建模与中度肾损亚群剂量学采样，满足 FDA 2025 草案对正常器官剂量表征与剂量合理性的双重要求。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将总疗程由 6 周期主动缩减至 4 周期（29.6 GBq）以彻底远离 23 Gy 红线，同时免除剂量学子研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "直接削减 33% 累计肿瘤辐射剂量将严重损害总生存期（OS）竞争力，且缺少人体器官吸收剂量表无法满足 NDA USPI Section 2.6 法定披露要求。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 6 家经 phantom 交叉校准的核医学中心纳入 N=30 例（强制包含 ≥10 例中度肾损 CLcr 30–59 mL/min），周期 1 于 4h、24h、72h、168h 采集多床位定量 SPECT/CT 及 8 点血/尿放射性活度，采用 OLINDA/EXM 2.2 计算器官 Gy/GBq 及低剂量率 BED（α/β=2.6 Gy 肾脏）。",
+        "crossFunctionalAlignmentZh": "向 FDA 提交“标准固定活度 + 核心高质量剂量学子研究 + 简化 48h 单点外推验证”白皮书；与放药供应链锁定标准 7.4 GBq 单剂量西林瓶规格。",
+        "referenceAnchor": "Pluvicto NDA 215833 (VISION Dosimetry Sub-study N=29, USPI Sec 2.6) & FDA RPT Draft Guidance (2025)"
+      },
+      {
+        "issueId": "C04-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Pluvicto（NDA 215833）USPI Section 8.6 明确轻至中度肾损（CLcr 30–89 mL/min）无需调整起始 7.4 GBq 剂量但中度肾损需密切监测毒性，重度肾损（CLcr 15–29）与 ESRD 尚未确立 PK 与剂量学；结合 ~80% 经肾排泄 177Lu 核药在老年 mCRPC 群体（30% 中度肾损）中的剂量学规律。",
+        "titleZh": "80% 肾排泄核药的中度/重度肾损分层策略与延迟性肾毒（18–24 个月）监控",
+        "titleEn": "Renal Impairment Stratification & Late Radiation Nephropathy (18–24 Month) Mitigation",
+        "triggerContextZh": "RAD-177 约 80% 经肾排泄，正常肾功能生物清除半衰期约 42 h（有效半衰期 33.2 h）；一旦患者处于中度肾损（CLcr 30–59 mL/min），肾脏生物半衰期延长至 ~70 h，使 6 周期累计肾脏吸收剂量从 19 Gy 升至 ~26–28 Gy。DSMB 与临床团队分歧巨大：一方主张排除全部 CLcr <50 患者，另一方担忧排除 30% 老年 mCRPC 目标患者将导致商业标签残缺。",
+        "downstreamCascadeZh": "若盲目排除 CLcr <50 mL/min，USPI 将在 30% 真实世界高龄患者中被贴上“未经研究/不建议使用”限制；但若对重度肾损（CLcr <30）缺乏独立前置剂量学评估而混入 III 期，则可能在 1–2 年后集中暴发不可逆的放射性肾衰竭与 3–4 级骨髓抑制。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "eGFR/CLcr 下降如何定量改变 177Lu 的有效半衰期（t1/2,eff）、肾脏累积吸收剂量及红骨髓 2 Gy 血基安全边界？",
+          "clinicalBurdenSavedZh": "通过 PopPK-剂量学联立模型与 III 期中度肾损分层子队列，豁免独立的轻/中度肾损专研试验；仅针对重度肾损（CLcr 15–29）设计 N=12 减量探索队列以预防盲目 PMR。",
+          "residualRiskZh": "物理半衰期（159.5 h）构成有效半衰期的天然天花板，但肾小管重吸收比例在慢性肾病患者中存在较大个体变异，必须以实测尿液/影像 TIAC 校核。"
+        },
+        "miniDecision": {
+          "promptZh": "如何同时满足 mCRPC 老年中度肾损人群的临床可及性与 FDA 对延迟放射性肾毒的严苛安全红线？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将 III 期纳入标准收紧至 CLcr ≥60 mL/min 彻底排除肾损患者，避免老年延迟性放射性肾病风险",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "丢失三成老年核心患者群体，不仅严重拖慢入组，还会迫使 FDA 在 USPI 中对中度肾损标注缺失数据并追加高难度上市后 PMR。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "对全部 CLcr <60 mL/min 患者在 III 期一律实施 50% 起始减量（3.7 GBq），简化临床肾损分层管理",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "中度肾损患者肿瘤摄取并未翻倍，一刀切腰斩活度将导致 30% 人群肿瘤吸收剂量不足、直接拉低 III 期全人群 OS 统计学把握度。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "放开 CLcr 30–59 全量 7.4 GBq 入组并嵌剂量学与周期减量规则，CLcr <30 单独探索",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "利用低剂量率 RLT 肾脏 BED 耐受阈值（~28–40 Gy）高于外照射 23 Gy 的放射生物学依据，在严格监测下护航中度肾损全量入组，同时将重度肾损安全隔离评估。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "按基线 Cockcroft-Gault CLcr（30–59 vs ≥60 mL/min）分层随机；设定毒性调量规则（若治疗期 eGFR 较基线持续下降 ≥40% 或 Grade ≥3 血小板减少，下周期减量 20% 至 5.9 GBq）；长期安全随访延伸至末次给药后 24 个月监测慢性肾病进展；另设独立队列（N=12）评估 CLcr 15–29 mL/min 起始 5.5 GBq 的单周期剂量学。",
+        "crossFunctionalAlignmentZh": "向 DSMB 呈交外照射（2 Gy/fraction）与 177Lu 低剂量率（<0.1 Gy/h）肾脏 BED 换算白皮书；与肾内科顾问共拟 eGFR 与蛋白尿早期预警标准。",
+        "referenceAnchor": "Pluvicto NDA 215833 USPI Section 8.6 & FDA Renal Impairment Final Guidance (2024)"
+      },
+      {
+        "issueId": "C04-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 177Lu 核药多中心临床试验中普遍存在的跨品牌 SPECT/CT 定量定标差异、放射性血样衰减校正时间窗及核医学合规审计（FDA BIMO）高频缺陷推导。",
+        "titleZh": "多中心核医学定量 SPECT/CT 跨平台校准与放射性血样衰变质控审计",
+        "titleEn": "Multi-Center Quantitative SPECT/CT Cross-Calibration & Radiometric Blood Decay QC Audit",
+        "triggerContextZh": "NDA 锁库前 4 个月进行内部数据核查时，临床药理发现剂量学子研究中某欧洲分中心使用的 SPECT/CT 重建算法未开启散射校正（Scatter Correction），导致该中心 7 例受试者的肾脏吸收剂量系统性偏高 28%；此外 3 个中心记录的血样采集时间与伽马计数器测样时间存在时区/夏令时偏差，造成回推至 t=0 的血基红骨髓剂量出现异常离群值。",
+        "downstreamCascadeZh": "若带着未校正的跨机系统误差提交 NDA Module 5 剂量学报告，FDA 核医学审评员在复核原始 DICOM 与计数日志时将立即质疑全部 30 例器官吸收剂量表的可信度，可能触发 120 天大修延迟（Major Amendment）。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "Dosimetry / Multi-Analyte",
+          "questionAnsweredZh": "利用中心实验室统一原始投影数据（Raw Sinogram）重重建及标准化时间衰减校正，能否挽救全部 7 例受试者数据并消除中心间偏差？",
+          "clinicalBurdenSavedZh": "通过中心化 DICOM 原始投影重算与审计追踪修正，避免重新招募 10 例患者重复剂量学子研究，保住原定 PDUFA 申报节点（节省 9 个月）。",
+          "residualRiskZh": "若原始投影文件未妥善归档仅存重建后图像，则需剔除异常中心或引入中心随机效应敏感性分析，削弱小样本剂量学精确度。"
+        },
+        "miniDecision": {
+          "promptZh": "面对锁库前曝出的分中心 SPECT 散射校正缺失与放射性血样时间戳错位，临床药理应如何应急处置？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "由中心实验室对原始 DICOM 投影执行统一散射/衰减重重建，并按 UTC 原始日志重算血样衰变曲线",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "依托原始物理投影数据与经审计的采血/测样 UTC 原始记录实施可追溯中心化重算，辅以 Phantom 校准证书与 CAPA 报告，彻底消除跨中心系统偏差且完全经得起 FDA BIMO 核查。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "依据模体测试偏差直接在 OLINDA 结果中对该中心肾脏剂量乘以 0.78 经验修正系数，确保按期锁库",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "无物理重建依据的人工经验乘系数属于严重数据篡改/不合规风险，一旦 FDA 调阅源图像与审计轨迹将直接导致审评崩盘。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在最终剂量学分析中静默剔除该异常分中心的 7 例受试者，仅用其余 23 例高质样本递交 NDA 报告",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "未经透明敏感性披露即剔除近四分之一剂量学样本，不仅降低中度肾损亚群代表性，更会引发 FDA 对选择性剔除高剂量离群值的强烈怀疑。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "核查全部 6 家中心 177Lu NEMA IEC 模体（Phantom）校准因子（要求恢复系数误差 <10%）；对原始投影文件执行统一 3D-OSEM 迭代重建（含 CT 衰减校正、三能窗散射校正及部分容积校正）；所有伽马计数日志统一转换为 UTC 秒级时间戳重新计算衰变校正活度并出具双人核对审计轨迹。",
+        "crossFunctionalAlignmentZh": "联合 Imaging CRO 与核医学 QA 出具正式 CAPA 与重重建验证报告；在 NDA Module 2.7.2 与 Module 5 中透明呈现原始值与中心化重建值的比对敏感性分析表。",
+        "referenceAnchor": "MIRD Pamphlet No. 23/26 (Quantitative SPECT Dosimetry) & FDA BIMO Data Integrity Standards"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "整合受体结合亲和力、冷配体质量、靶点内吞速率及肾小管重吸收机制，预测不同比活度与肿瘤负荷下的肿瘤/正常器官吸收剂量比值。",
+        "clinicalBurdenReducedZh": "在 FIH 阶段将冷质量与剂量递增队列从 6 档压缩至 3 档，减少无效辐射队列并指导商业货架期比活度上下限。",
+        "dataInputsAndAssumptionsZh": "临床前荷瘤鼠生物分布、68Ga-PET 早期动态显像、受体密度 Bmax 及 177Lu 物理衰变常数（λ_phys = 0.004345 h^-1）。",
+        "ichM15CredibilityRiskZh": "高风险：不同转移灶间受体异质性与冷配体阻断的非线性饱和效应难以仅凭动物外推，必须用人类 FIH SPECT/CT 实测数据校正。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "利用血液放射性活度与器官时间积分活度系数（TIAC）构建群体肾脏/红骨髓剂量学模型，定量评估 CLcr、体重与肿瘤负荷（Sink Effect）对吸收剂量的协变量效应。",
+        "clinicalBurdenReducedZh": "支撑以 N=30 剂量学子研究替代 III 期全员多时点 SPECT/CT，并豁免独立轻/中度肾损专研试验。",
+        "dataInputsAndAssumptionsZh": "N=30 多时点（4/24/72/168h）定量 SPECT/CT 器官活度曲线 + 全队列稀疏血样放射性计数；假设 6 周期内正常器官生物半衰期无显著累积恶化。",
+        "ichM15CredibilityRiskZh": "中等风险：若晚期多周期出现亚临床肾小管损伤导致后续周期生物半衰期延长，仅凭 Cycle 1 剂量学外推 6 周期累计剂量将产生低估，需在 Cycle 4 抽检复测。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "联合肿瘤吸收剂量（Gy）、血液红骨髓剂量（Gy）与低剂量率肾脏 BED，定量权衡 7.4 GBq × 6 周期固定方案与肾损减量方案的长期净获益。",
+        "clinicalBurdenReducedZh": "免除在 III 期设立多档固定活度平行优效对照臂，缩短注册路径 18 个月以上。",
+        "dataInputsAndAssumptionsZh": "病灶平均吸收剂量、PSA50/rPFS/OS 结局、血小板最低值及 24 个月纵向 eGFR 轨迹；采用线性-二次模型（α/β=2.6 Gy）换算肾脏 BED。",
+        "ichM15CredibilityRiskZh": "中高风险：肿瘤体积高负荷患者同时存在高病灶滞留（高红骨髓交叉照射）与高基线死亡风险，需严控基线预后混杂偏倚。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your kidney dosimetry sub-study shows a mean cumulative absorbed dose of 19 Gy in normal renal function, projecting 26–28 Gy in moderate renal impairment (CLcr 30–59 mL/min) over 6 cycles. Since this exceeds the historical 23 Gy external beam radiation limit, justify why starting dose reduction is not required for moderate renal impairment.",
+        "reviewerConcernZh": "FDA 核医学与临床药理审评团队警惕 26–28 Gy 突破经典 23 Gy 外照射阈值后，会在生存期较长的早线患者中诱发延迟性 3–4 级放射性肾病。",
+        "rebuttalStrategyZh": "呈报放射生物学 BED 换算分析：177Lu 属于极低剂量率连续照射（<0.1 Gy/h），细胞亚致死损伤修复充分，其 28 Gy 物理吸收剂量对应的肾脏 BED（~29 Gy）远低于外照射 23 Gy（分次 2 Gy）所对应的 BED（~40.7 Gy）；同时结合 Pluvicto NDA 215833 USPI Section 8.6 先例，提交 N=10 中度肾损剂量学实测数据及严格周期前 eGFR/血小板监测减量机制。",
+        "fallbackPlanZh": "同意将上市后延迟性肾毒性随访（≥3–5 年）纳入 PMR，并在 USPI Section 8.6 醒目警示中度肾损需强化肾功能与骨髓毒性监测，但守住 7.4 GBq 起始剂量不盲目减量。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "In alignment with EURATOM Basic Safety Standards Directive (2013/59/Euratom), which mandates individualized optimization of radiotherapeutic exposure, please justify why RAD-177 is proposed strictly as a fixed 7.4 GBq regimen without mandatory patient-level dosimetry verification.",
+        "reviewerConcernZh": "欧盟 EURATOM 法规对治疗性辐射个体化最优化要求远严于美国，EMA 重点质询固定活度是否忽略了高风险离群患者的个体剂量学保护。",
+        "rebuttalStrategyZh": "阐明核医学临床操作现实与标准化剂量学子研究证明的群体安全余量（95% 患者红骨髓 <2 Gy、肾脏 BED <35 Gy），并提供经验证的“48 小时单时点 SPECT/CT 简化剂量估算工具”供欧盟核医学科按 EURATOM 本地法规自愿实施验证，无需强制更改标准商业化针剂规格。",
+        "fallbackPlanZh": "在欧盟 SmPC 4.2 节与教育材料中提供基于单时点成像估算个体肾脏吸收剂量的参考算法及 20% 减量（5.9 GBq）操作指引，满足 EURATOM 合规框架。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Japanese patients generally have lower body weight and smaller organ volumes (kidney and salivary glands) compared to Western patients. Please evaluate whether a fixed 7.4 GBq dose results in disproportionately higher organ absorbed doses (Gy/GBq) in Japanese patients.",
+        "reviewerConcernZh": "固定放射性活度（非按体重给药）在体重和肾脏体积更小的日本患者中，S-factor（每单位衰变释放的能量除以器官质量）必然升高，可能推高器官吸收剂量与血液学毒性。",
+        "rebuttalStrategyZh": "利用基于日本参考人器官质量校正的 OLINDA 剂量学仿真叠加日本桥接队列（N=8）实测 SPECT/CT 数据，量化肾脏吸收剂量增幅（约 +12%–15%，6 周期平均 ~21.5 Gy）仍安全低于 BED 阈值，红骨髓剂量增幅可控且未导致 Grade ≥3 血液学毒性显著升高。",
+        "fallbackPlanZh": "若日本桥接队列显示低体重（<50 kg）伴中度肾损患者红骨髓剂量逼近 2 Gy，提议在 PMDA 标签中对该极瘦小亚群设置更严密的周期前全血细胞计数监测或 5 周期评估节点。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "RAD-177-DOS01: Nested Multi-Center Quantitative SPECT/CT Dosimetry & Renal Impairment Sub-study Within Pivotal Phase 3 mCRPC Trial",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在 7.4 GBq Q6W 固定活度方案下精确量化正常肾功与中度肾损（CLcr 30–59 mL/min）患者的关键正常器官（肾脏、红骨髓、唾液腺、泪腺）吸收剂量（Gy/GBq），并验证 Cycle 4 器官清除稳定性与 48h 单时点简化剂量估算精度。",
+      "designSummaryZh": "内嵌于全球 III 期试验的开放标签前瞻性剂量学子研究，精选 6 家经模体交叉校准的欧美及日本核医学中心，在 Cycle 1 完成全序列 4 时点定量 SPECT/CT 与 8 时点血/尿活度采集，并在 Cycle 4 增加 2 时点核查多周期清除漂移。",
+      "cohortsAndSampleSizeZh": "总样本量 N=32 例可评价受试者：正常/轻度肾损（CLcr ≥60 mL/min）N=20 例，中度肾损（CLcr 30–59 mL/min）强制配额 N=12 例（确保跨肾功能梯度的 TIAC 回归精度）。",
+      "pkSamplingAndBioanalysisZh": "Cycle 1 于给药后 2–4h、24h、72h、168h 行多床位定量 SPECT/CT（3D-OSEM 衰减+散射校正）；同步于 0.5h、2h、4h、24h、48h、72h、120h、168h 采血及 0–48h 分段留尿行校准伽马计数测定放射性活度，LC-MS/MS 辅助测定完整配体稳定性。",
+      "goNoGoCriteriaZh": "全人群平均红骨髓累积剂量 ≤2.0 Gy、中度肾损组平均肾脏 6 周期累积 BED ≤35 Gy 且 Cycle 4/Cycle 1 肾脏滞留比值 <1.15，则确认 7.4 GBq Q6W 全人群（含 CLcr 30–59）方案放行；48h 单时点模型对肾脏 TIAC 预测误差 ≤15% 作为简化工具验证标准。",
+      "timelineAndCostImpactZh": "与主 III 期同步启动、12 个月内完成子研究数据锁定，单列核医学影像与中心重建成本约 220 万美元；相比全员个体化剂量学方案节省 >1,200 万美元与 18 个月，且完整满足 FDA USPI Section 2.6 与 EMA 剂量学审评门槛。"
+    }
+  }
 }

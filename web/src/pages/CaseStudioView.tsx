@@ -24,6 +24,13 @@ import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { MathFormula } from '@web/components/MathFormula';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
+import {
+  MiddStrategyMatrixPanel,
+  MultiIssueDecisionWorkbench,
+  ProgramCascadeMap,
+  RegulatoryPushbackQAPanel,
+  StudyDesignBlueprintPanel,
+} from '@web/components/ProgramDossierPanels';
 
 interface CaseStudioViewProps {
   caseId: string;
@@ -34,11 +41,11 @@ interface CaseStudioViewProps {
 }
 
 const ACTS = [
-  { num: 1, label: 'Act 1 · 职场触发', icon: Mail },
-  { num: 2, label: 'Act 2 · 跨部门决策', icon: Users },
-  { num: 3, label: 'Act 3 · 定量模拟 & 代码', icon: FlaskConical },
-  { num: 4, label: 'Act 4 · FDA 监管博弈', icon: Scale },
-  { num: 5, label: 'Act 5 · 实战剧本模板', icon: MessageSquare },
+  { num: 1, label: 'Act 1 · 触发 & 问题链', icon: Mail },
+  { num: 2, label: 'Act 2 · 多议题决策', icon: Users },
+  { num: 3, label: 'Act 3 · 模拟 & MIDD', icon: FlaskConical },
+  { num: 4, label: 'Act 4 · FDA 攻防', icon: Scale },
+  { num: 5, label: 'Act 5 · 蓝图 & 模板', icon: MessageSquare },
 ] as const;
 
 export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
@@ -59,6 +66,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [decisionLocked, setDecisionLocked] = useState<boolean>(false);
   const [showBlindSpotsEarly, setShowBlindSpotsEarly] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [activeIssueId, setActiveIssueId] = useState<string>('');
+  const [issueSelections, setIssueSelections] = useState<Record<string, string>>({});
+  const [issueLocked, setIssueLocked] = useState<Record<string, boolean>>({});
 
   // Reset interactive state when switching cases
   const switchCase = (newId: string) => {
@@ -68,7 +78,21 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     setSelectedOptionId(null);
     setDecisionLocked(false);
     setShowBlindSpotsEarly(false);
+    setActiveIssueId('');
+    setIssueSelections({});
+    setIssueLocked({});
   };
+
+  const dossier = item.programDossier;
+  const effectiveIssueId =
+    activeIssueId && dossier?.lifecycleIssues.some((i) => i.issueId === activeIssueId)
+      ? activeIssueId
+      : dossier?.lifecycleIssues[0]?.issueId ?? '';
+
+  const totalDecisionPoints = 1 + (dossier?.lifecycleIssues.length ?? 0);
+  const completedDecisionPoints =
+    (decisionLocked ? 1 : 0) +
+    (dossier?.lifecycleIssues.filter((i) => issueLocked[i.issueId]).length ?? 0);
 
   const relatedPrecedents = useMemo(
     () => PRECEDENTS.filter((p) => item.act4Resolution.relatedPrecedentIds.includes(p.id)),
@@ -173,9 +197,21 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.subtitleZh}</p>
 
         {/* Disclaimer strip separating illustrative scenario vs verified precedents */}
-        <div className="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 ring-1 ring-slate-200/80">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-pharma-600" />
-          <span>{item.scenarioDisclaimerZh}</span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 ring-1 ring-slate-200/80">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-pharma-600" />
+            <span>{item.scenarioDisclaimerZh}</span>
+          </div>
+          {dossier && (
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+              <span className="rounded-md bg-pharma-100 px-2 py-0.5 text-pharma-800">
+                全周期档案：1 核心 + {dossier.lifecycleIssues.length} 级联议题
+              </span>
+              <span className="rounded-md bg-white px-2 py-0.5 text-slate-700 ring-1 ring-slate-200">
+                决策进度：{completedDecisionPoints} / {totalDecisionPoints}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* 5-Act Stepper */}
@@ -200,9 +236,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         </div>
       </div>
 
-      {/* ACT 1: THE TRIGGER */}
+      {/* ACT 1: THE TRIGGER + FULL-LIFECYCLE CASCADE MAP */}
       {act === 1 && (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-900 px-5 py-3 text-white">
@@ -282,6 +319,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               </ul>
             </div>
           </div>
+          </div>
+
+          {dossier && (
+            <ProgramCascadeMap
+              dossier={dossier}
+              onJumpToIssueDecision={(issId) => {
+                setActiveIssueId(issId);
+                setAct(2);
+              }}
+            />
+          )}
         </div>
       )}
 
@@ -470,6 +518,22 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               </div>
             )}
           </div>
+
+          {dossier && (
+            <MultiIssueDecisionWorkbench
+              dossier={dossier}
+              activeIssueId={effectiveIssueId}
+              onSelectIssue={(issId) => setActiveIssueId(issId)}
+              selections={issueSelections}
+              locked={issueLocked}
+              onChooseOption={(issId, optId) =>
+                setIssueSelections((prev) => ({ ...prev, [issId]: optId }))
+              }
+              onLockIssue={(issId) =>
+                setIssueLocked((prev) => ({ ...prev, [issId]: true }))
+              }
+            />
+          )}
         </div>
       )}
 
@@ -510,6 +574,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               </div>
             ))}
           </div>
+
+          {dossier && <MiddStrategyMatrixPanel dossier={dossier} />}
 
           {/* Mathematical Formulas (KaTeX) */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -611,6 +677,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             </div>
           </div>
 
+          {dossier && <RegulatoryPushbackQAPanel dossier={dossier} />}
+
           {/* Linked Verified FDA Precedents */}
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
@@ -695,9 +763,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         </div>
       )}
 
-      {/* ACT 5: CROSS-FUNCTIONAL PLAYBOOK & WORKPLACE TEMPLATE */}
+      {/* ACT 5: CROSS-FUNCTIONAL PLAYBOOK, STUDY BLUEPRINT & WORKPLACE TEMPLATE */}
       {act === 5 && (
         <div className="space-y-6">
+          {dossier && <StudyDesignBlueprintPanel dossier={dossier} />}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">
               跨部门沟通与谈判实战话术（How to Talk to Functional Partners）

@@ -193,6 +193,117 @@ export const CodeSnippetSchema = z.object({
   code: z.string().min(20),
 });
 
+export const IssueProvenanceSchema = z.enum([
+  'VERIFIED_REAL_WORLD_EVENT',
+  'HIGH_PROBABILITY_DERIVED_SCENARIO',
+]);
+export type IssueProvenance = z.infer<typeof IssueProvenanceSchema>;
+
+export const ProgramIssueCategorySchema = z.enum([
+  'FIH_PK_TARGET',
+  'FORMULATION_CMC_BRIDGE',
+  'FDA_DOSE_BACKFILL',
+  'MIDD_MODEL_WAIVER',
+  'CLINOPS_BIOANALYTICAL',
+  'DDI_ORGAN_SAFETY',
+  'GLOBAL_FILING_LABEL',
+]);
+export type ProgramIssueCategory = z.infer<typeof ProgramIssueCategorySchema>;
+
+export const MiniDecisionOptionSchema = z.object({
+  id: z.enum(['OPT_A', 'OPT_B', 'OPT_C']),
+  label: z.string().min(6),
+  verdict: z.enum(['OPTIMAL', 'SUBOPTIMAL', 'HIGH_RISK']),
+  rationaleZh: z.string().min(20),
+});
+export type MiniDecisionOption = z.infer<typeof MiniDecisionOptionSchema>;
+
+export const ProgramIssueSchema = z.object({
+  issueId: z.string().min(3),
+  stage: DevelopmentPhaseSchema,
+  category: ProgramIssueCategorySchema,
+  provenanceTag: IssueProvenanceSchema,
+  provenanceBasisZh: z.string().min(15),
+  titleZh: z.string().min(6),
+  titleEn: z.string().min(6),
+  triggerContextZh: z.string().min(40),
+  downstreamCascadeZh: z.string().min(30),
+  involvedGroups: z.array(FunctionalGroupSchema).min(2),
+  modelingLeverage: z.object({
+    modelType: z.enum([
+      'PopPK',
+      'PBPK',
+      'QSP / PK-PD',
+      'E-R / TGI-OS',
+      'Clinical Trial Simulation',
+      'Dosimetry / Multi-Analyte',
+    ]),
+    questionAnsweredZh: z.string().min(15),
+    clinicalBurdenSavedZh: z.string().min(15),
+    residualRiskZh: z.string().min(15),
+  }),
+  miniDecision: z.object({
+    promptZh: z.string().min(15),
+    options: z.array(MiniDecisionOptionSchema).length(3),
+  }),
+  quantitativeDesignSpecZh: z.string().min(25),
+  crossFunctionalAlignmentZh: z.string().min(25),
+  referenceAnchor: z.string().min(6),
+});
+export type ProgramIssue = z.infer<typeof ProgramIssueSchema>;
+
+export const MiddStrategyItemSchema = z.object({
+  pillar: z.enum([
+    'PopPK',
+    'PBPK',
+    'QSP / Mechanistic PK-PD',
+    'E-R / Survival / CUI',
+    'Clinical Trial Simulation',
+  ]),
+  decisionQuestionZh: z.string().min(12),
+  clinicalBurdenReducedZh: z.string().min(12),
+  dataInputsAndAssumptionsZh: z.string().min(12),
+  ichM15CredibilityRiskZh: z.string().min(12),
+  provenanceTag: IssueProvenanceSchema,
+});
+export type MiddStrategyItem = z.infer<typeof MiddStrategyItemSchema>;
+
+export const RegulatoryPushbackQASchema = z.object({
+  agency: z.enum([
+    'FDA CDER / OCE',
+    'FDA CBER',
+    'EMA CHMP',
+    'PMDA (Japan)',
+    'NMPA (China)',
+  ]),
+  provenanceTag: IssueProvenanceSchema,
+  questionEn: z.string().min(20),
+  reviewerConcernZh: z.string().min(15),
+  rebuttalStrategyZh: z.string().min(20),
+  fallbackPlanZh: z.string().min(15),
+});
+export type RegulatoryPushbackQA = z.infer<typeof RegulatoryPushbackQASchema>;
+
+export const StudyDesignBlueprintSchema = z.object({
+  studyTitle: z.string().min(8),
+  provenanceTag: IssueProvenanceSchema,
+  objectiveZh: z.string().min(15),
+  designSummaryZh: z.string().min(20),
+  cohortsAndSampleSizeZh: z.string().min(15),
+  pkSamplingAndBioanalysisZh: z.string().min(15),
+  goNoGoCriteriaZh: z.string().min(15),
+  timelineAndCostImpactZh: z.string().min(15),
+});
+export type StudyDesignBlueprint = z.infer<typeof StudyDesignBlueprintSchema>;
+
+export const ProgramDossierSchema = z.object({
+  lifecycleIssues: z.array(ProgramIssueSchema).min(4).max(6),
+  middStrategyMatrix: z.array(MiddStrategyItemSchema).min(3).max(5),
+  regulatoryPushbackQA: z.array(RegulatoryPushbackQASchema).min(3).max(5),
+  studyDesignBlueprint: StudyDesignBlueprintSchema,
+});
+export type ProgramDossier = z.infer<typeof ProgramDossierSchema>;
+
 export const CaseModuleSchema = z.object({
   id: z.string().regex(/^C\d{2}$/),
   order: z.number().int().min(1),
@@ -292,6 +403,9 @@ export const CaseModuleSchema = z.object({
       usageNotesZh: z.string(),
     }),
   }),
+
+  // Required full-lifecycle multi-problem program dossier across all 54 cases
+  programDossier: ProgramDossierSchema,
 
   citations: z.array(CitationSchema).min(2),
   verificationStatus: VerificationStatusSchema,

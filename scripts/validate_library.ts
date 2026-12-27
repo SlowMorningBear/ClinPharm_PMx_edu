@@ -105,6 +105,18 @@ function main() {
     if (!allowDraft && !ledgerItemIds.has(c.id)) {
       errors.push(`Case ${c.id} has no audit entry in verification_ledger.json`);
     }
+    const spoilerRe = /(最优解|推荐方案|最佳方案|正确答案|（推荐）|\(推荐\)|（最优）|\(最优\)|错误方案|灾难性)/;
+    for (const iss of c.programDossier.lifecycleIssues) {
+      const optimals = iss.miniDecision.options.filter((o) => o.verdict === 'OPTIMAL');
+      if (optimals.length !== 1) {
+        errors.push(`Case ${c.id} issue ${iss.issueId} must have exactly 1 OPTIMAL option (found ${optimals.length})`);
+      }
+      for (const opt of iss.miniDecision.options) {
+        if (spoilerRe.test(opt.label)) {
+          errors.push(`Case ${c.id} issue ${iss.issueId} option ${opt.id} contains a label spoiler`);
+        }
+      }
+    }
   }
 
   for (const pb of playbooks) {

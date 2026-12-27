@@ -249,5 +249,266 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C22-ISS-01",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Beyfortus（nirsevimab-alip，BLA 761328，2023 年 7 月 17 日获 FDA 批准）真实监管先例：依靠 YTE 三点突变（M252Y/S254T/T256E）将半衰期延至约 71 天，结合新生儿异速生长+发育成熟度 PopPK 建立 <5 kg 给 50 mg / ≥5 kg 给 100 mg 双档预充针方案，并通过暴露量匹配外推至高危先天性心脏病/慢性肺病婴儿（MEDLEY）及第 2 流行季 200 mg 方案。",
+        "titleZh": "生后 150 天体重翻倍下的 5 kg 预充针分界定标与高危儿科暴露外推",
+        "titleEn": "5-kg Pre-Filled Syringe Cutoff Under Rapid Neonatal Growth & High-Risk Infant Exposure Extrapolation",
+        "triggerContextZh": "RSV-880（YTE 修饰 IgG1κ，t1/2≈71 天）拟以单次肌注覆盖整个 5 个月（150 天）RSV 流行季。新生儿出生后 150 天内体重可由 3.2 kg 猛增至 7.5 kg（体积稀释效应显著），临床团队担心 4.7–4.9 kg 婴儿接种 50 mg 针后到第 150 天谷浓度是否会跌穿 6.8 µg/mL（EC90）保护阈值，同时希望免除在高危先心病/早产慢性肺病儿中重做安慰剂对照 III 期试验。",
+        "downstreamCascadeZh": "若未将时间依存体重生长曲线（Time-Varying Weight Growth）与婴幼儿 FcRn/清除成熟度纳入 PopPK，4.5–4.9 kg 临界婴儿极易在流行季末暴露不足而发生重症毛细支气管炎住院；反之若盲目对 <5 kg 婴儿全给 100 mg（1.0 mL），新生儿大腿前外侧肌容积耐受与安全窗将受 FDA 质疑。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "CMC / Biopharmaceutics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在纳入生后 150 天连续体重翻倍稀释效应与胎龄/日龄成熟度后，<5 kg（50 mg）与 ≥5 kg（100 mg）两档预充针能否让 >90% 健康与高危婴儿同时满足 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL？",
+          "clinicalBurdenSavedZh": "依据 ICH E11A 暴露量外推原则，直接以 PK 匹配获批高危先心病/慢性肺病婴儿及第 2 流行季（200 mg）适应症，免除伦理受限的安慰剂对照大型临床终点试验。",
+          "residualRiskZh": "极早产儿（胎龄 <29 周）与体重恰好落于 4.8–4.99 kg 且生后猛涨的婴儿处于保护暴露下尾端，需在实测临床 PK 队列中定向核查 Day-150 谷浓。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 4.5–4.99 kg 临界新生儿生后快速增重稀释与高危儿科（CHD/CLD）获批路径的双重挑战，应采用哪项定量定标方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "放弃固定剂量预充针并要求产房与儿科门诊按 15 mg/kg 现场抽吸精确配液",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "新生儿免疫预防面向数百万健康新生儿的大规模门诊/产房接种场景，现场 mg/kg 抽吸配液会大幅推高十倍剂量差错风险并严重制约公共卫生可及性。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "用动态生长成熟度 PopPK 锁定 5 kg 双档预充针并以 AUC 靶标外推高危儿",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完全对标 Beyfortus（BLA 761328）经 FDA 全票通过的临床药理架构：动态生长模型精确计入生后 150 天体重增长对分布容积与清除率的连续推升，证明 5 kg 单一分界即可让健康、早产及高危婴儿均达成 >90% 目标暴露覆盖，无需重复安慰剂对照终点试验。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将 50 mg 与 100 mg 改为流行季内每月肌注一针以彻底回避生后生长稀释效应",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "每月注射彻底浪费了 YTE 工程 71 天超长半衰期的核心临床价值，既造成巨大药物过量蓄积风险又退回老一代帕利珠单抗的低依从困境。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PopPK 模型中耦合 WHO 新生儿纵向生长曲线 WT(t) 及经后月龄（PMA）清除成熟度 Hill 函数，对 10,000 例虚拟婴儿（覆盖早产儿、4.5–5.0 kg 边界儿及 CHD/CLD 高危儿）模拟单针肌注后 150 天暴露，验证 AUCbaseline >12.8 mg·day/mL 及 Day-150 Ctrough >6.8 µg/mL 达标率均 >90%；第 2 流行季（≤24 月龄高危儿）模拟单次 200 mg IM 匹配同一暴露靶标。",
+        "crossFunctionalAlignmentZh": "与儿科临床、生物统计及 FDA 抗病毒/儿科团队在 EOP2 会议前即敲定以 AUCbaseline >12.8 mg·day/mL 作为高危儿科暴露桥接主要终点，确保 MEDLEY 式高危开放对照研究一次性支撑全人群获批。",
+        "referenceAnchor": "Nirsevimab (Beyfortus) BLA 761328 (Jul 2023) YTE Dynamic Growth PopPK & High-Risk Exposure Extrapolation Precedent"
+      },
+      {
+        "issueId": "C22-ISS-02",
+        "stage": "NDA / BLA Filing",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Beyfortus（nirsevimab-alip，BLA 761328，2023 年 7 月）USPI Section 2 真实监管里程碑：FDA 审评并核准了完全由 PopPK 模拟定量支撑的心脏体外循环（CPB）术后追加给药规则（因 CPB 急剧丢失 ~50% 血清单抗：距首针 ≤90 天者按当前体重追加 50/100 mg，>90 天者追加 50 mg）。",
+        "titleZh": "先心病婴儿体外循环（CPB）术后 50% 药物急性丢失的 PopPK 补种算法定标",
+        "titleEn": "Cardiopulmonary Bypass (CPB) ~50% Acute Depletion: PopPK-Driven Supplemental Dosing Algorithm",
+        "triggerContextZh": "在高危先心病婴儿亚组 PK 监测中证实，经历心脏体外循环（CPB）手术的患儿因血液稀释、管路吸附及术中失血置换，术后血清 RSV-880 浓度瞬间暴跌约 50%。由于接受 CPB 手术的试验患儿寥寥无几（仅个位数），FDA 要求申办方依托 PopPK 模型给出精确、防错的术后追加补种（Additional Dose）标签指令。",
+        "downstreamCascadeZh": "若未在说明书中明确 CPB 术后补种剂量与时间窗口，刚刚经历开胸心脏手术的最脆弱 RSV 高危婴儿将在流行季后半程彻底失去中和抗体保护，引发极高病死率的术后 RSV 重症肺炎。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在首次接种后不同时间点（如第 15、45、90、120 天）发生 50% 血清药物急性丢失时，分别追加 50 mg 还是 100 mg 才能既补回剩余流行季保护又避免峰值过冲？",
+          "clinicalBurdenSavedZh": "免除在极罕见且病情极危重的新生儿开胸 CPB 手术人群中开展多剂量随机补种临床试验。",
+          "residualRiskZh": "若部分婴儿单季内接受二次 CPB 手术或术后伴随大量乳糜胸引流蛋白丢失，单次标准补种可能仍偏低，需在标签中提示术后临床监测。"
+        },
+        "miniDecision": {
+          "promptZh": "针对在 RSV 流行季内接受体外循环（CPB）导致血清单抗骤降 ~50% 的先心病婴儿，应向 FDA 提交哪套补种算法写入 USPI Section 2？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "无论距首针经过多少天，先心病 CPB 术后一律按第 2 流行季规格追加 200 mg",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "对于体重 <5 kg 的先心病新生儿，术后短期内追加 200 mg（两针 1.0 mL 肌注）不仅使峰值浓度暴涨至安全窗上限以上，还给脆弱心衰婴儿带来不必要的多针注射负担。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "因 CPB 实测患儿不足十例，在说明书仅标注血浓下降且暂不提供术后补种方案",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "回避定量指引等于把最易因 RSV 死亡的先心病术后患儿置于真空状态，不符合 FDA 儿科安全与 MIDD 解决罕见临床情境的监管期待。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以 PopPK 模拟 50% 清除确立 ≤90 天全量补种与 >90 天减半补 50 mg 分层算法",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精确量化了“首针后早期发生 CPB（剩余流行季长、仍需全量补齐）”与“90 天后晚期发生 CPB（距流行季结束仅剩 ≤60 天，减半补 50 mg 即可覆盖至第 150 天）”的暴露动力学平衡，完全对标 Beyfortus USPI 获批算法。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在动态生长 PopPK 模型中引入瞬时一阶/比例室清除脉冲（中央室药量于手术当日瞬时衰减 50%，并经实测 CPB 术前术后配对样本校准），对手术发生于 Day 14、30、60、90、110、130 等网格场景各模拟 2,000 例患儿，验证术后稳定后立即补种该分层方案可使 Day-150 Ctrough >6.8 µg/mL 达标率恢复至 >90% 且 Cmax 不超过初始参考第 95 百分位。",
+        "crossFunctionalAlignmentZh": "联合小儿心脏外科专家、临床药理与法规标签团队，将补种规则简化为“≤90 天 vs >90 天”双行极简查表，确保重症监护儿科医生术后病情平稳即可零差错执行。",
+        "referenceAnchor": "Nirsevimab (Beyfortus) BLA 761328 USPI Section 2.2 Cardiopulmonary Bypass Supplemental Dosing Algorithm (2023)"
+      },
+      {
+        "issueId": "C22-ISS-03",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 YTE 三点 Fc 工程突变单抗（如 nirsevimab、tixagevimab/cilgavimab）在临床开发中的核心免疫原性风险机理衍生的情景：Fc 区突变可能引入新表位，且高药物浓度的 71 天超长半衰期使早期低耐受 ADA 检测易失灵，迟发抗 YTE 抗体往往在第 151–361 天才显现并对第 2 流行季再给药构成威胁。",
+        "titleZh": "YTE 工程突变迟发免疫原性（Day 151–361）监控与第 2 季再接种暴露防线",
+        "titleEn": "Late Anti-YTE Immunogenicity (Days 151–361) Surveillance & Season-2 Re-Dosing Protection",
+        "triggerContextZh": "生物分析团队反馈：RSV-880 首季第 31 天和第 91 天血药浓度高达 40–100 µg/mL，常规 ADA 检测无法检出抗体；而在第 151 天至第 361 天洗脱后期，约 6% 婴儿检出针对 YTE Fc 突变域的迟发 ADA，其中半数同时呈高滴度！临床团队忧虑：高危儿在第 2 流行季再次接种 200 mg 时，预存抗 YTE 抗体是否会瞬间加速清除并诱发超敏反应？",
+        "downstreamCascadeZh": "若未将随访延伸至第 361 天并精准区分“抗 YTE 突变表位 ADA”与“抗 Fab 中和 ADA”，FDA 将在第 2 季 200 mg 再接种适应症审评中因免疫原性安全与 PK 衰减不确定性而拒绝批准第 2 季标签。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "第 151–361 天检出的迟发抗 YTE ADA 对第 1 季末（Day 150）保护谷浓及第 2 季再接种 200 mg 后的清除率（CL）究竟有多大定量影响？",
+          "clinicalBurdenSavedZh": "以表位拆分分析 + 第 2 季再接种高危儿实测 PK/ADA 桥接模型直接论证再给药安全性，免除大规模第 2 季随机疗效试验。",
+          "residualRiskZh": "若迟发高滴度抗 YTE 抗体在第 2 季引发记忆 B 细胞快速二次应答（Anamnestic Response），第 2 季早期清除加速幅度可能大于第 1 季末，需第 2 季第 31/150 天实测 PK 监控。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 YTE 修饰单抗在 Day 151–361 洗脱后期出现 6% 迟发抗 YTE 抗体、威胁第 2 季 200 mg 再接种获批的局面，应如何应对？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "升级高耐受抗 YTE 表位分型法延随访至 Day 361 并以第 2 季实测 PK 定量评估",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用药物耐受 ≥100 µg/mL 方法扫除首季高浓度遮蔽，并通过 YTE 表位拆分证明多数迟发抗 YTE 仅在 Day 150 之后低浓度期才出现（不损首季 150 天核心保护），再依托第 2 季实测再接种 PK/安全性数据铁证 200 mg 仍维持目标暴露与良好耐受。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将全部临床试验 ADA 采样截止于第 150 天保护季末以避免检出洗脱期迟发抗体",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 2019 免疫原性指南明确规定长半衰期生物药必须将 ADA 采样延续至药物基本洗脱（约 4–5 个半衰期，即 YTE 单抗需至 Day 361）；人为截断随访将被直接判定为数据不完整并拒批。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "强制高危婴儿在第 2 流行季接种前先抽血筛查抗 YTE 抗体且阳性者一律禁打",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在尚未证实抗 YTE 抗体必然导致临床失败或严重超敏前强设伴随诊断门槛，将带来巨大 CDx 研发成本并阻碍高危儿及时获得第 2 季免疫保护。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立药物耐受 ≥100 µg/mL 的酸解离 ECL ADA 法（叠加野生型 IgG1 vs YTE-IgG1 竞争表位分型及抗 RSV 中和 NAb 法）；监测第 1 季 Day 1、31、151、361 及第 2 季再接种 Day 1、31、151 血样；在 PopPK 中引入“抗 YTE ADA 状态（阴性/低滴度/高滴度）”对 CL 的时变协变量，确认 Day 1–150 AUC 跌幅 <15% 且第 2 季 200 mg 再接种高滴度亚组 Day-150 Ctrough 仍高于保护阈值。",
+        "crossFunctionalAlignmentZh": "与生物分析提前锁定 YTE 专项表位确认试剂，联合 ClinOps 做好长达 1 年的婴幼儿远程回访留存管理（如社区采血上门服务降低 Day 361 脱落率），在 BLA Section 12.6 中透明量化抗 YTE 动力学。",
+        "referenceAnchor": "Derived YTE Fc-Engineering Immunogenicity Scenario Aligned with FDA 2019 Immunogenicity Guidance & Nirsevimab Day-361 Follow-Up"
+      },
+      {
+        "issueId": "C22-ISS-04",
+        "stage": "NDA / BLA Filing",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于新生儿/婴儿双规格预充针（0.5 mL 50 mg 紫色柱塞 vs 1.0 mL 100 mg 浅蓝色柱塞）在产房与儿科门诊大规模接种中防范给药差错（误将 100 mg 给 <5 kg 新生儿，或误用成人疫苗）的高概率 CMC/器械与临床药理联动情景。",
+        "titleZh": "新生儿双规格预充针防错工程与超量误注安全窗定量兜底",
+        "titleEn": "Dual-Strength Infant Pre-Filled Syringe Error-Proofing & Accidental 2× Overdose Safety Margin",
+        "triggerContextZh": "BLA 审评期间，FDA DMEPA（用药差错预防部）提出极端高发隐患：在繁忙的产科病房和儿科疫苗门诊，护士可能误将 100 mg（1.0 mL）预充针注射给体重仅 2.8 kg 的新生儿（2 倍过量），或误将 50 mg 给 7 kg 婴儿（欠量一半）。DMEPA 与临床药理共同要求提供 CMC 防错包装设计与两类差错的暴露-安全/疗效影响定量评估。",
+        "downstreamCascadeZh": "若缺乏醒目的色标防错装置与过量/欠量补救指引，上市初期一旦爆发多起新生儿误注 100 mg 或误给成人 RSV 疫苗的医疗差错，FDA 将发布公共安全通告甚至强制暂停分销整改包装。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "若 2.8 kg 新生儿被误注 100 mg（~35 mg/kg），其峰值与总暴露距离幼龄食蟹猴毒理 NOAEL 安全边界还有几倍？若 7 kg 婴儿误注 50 mg，第 150 天保护效力是否塌陷、何时需补打第二针 50 mg？",
+          "clinicalBurdenSavedZh": "以 PopPK 过量/欠量情景模拟替代人体安全探索，直接支撑药物警戒应急问答与 USPI Section 10（Overdosage）表述。",
+          "residualRiskZh": "极端低出生体重早产儿（<2.0 kg）大腿肌容积微小，误注 1.0 mL 除系统暴露翻倍外还存在局部肌室压力与注射痛机械风险，故物理防错仍居首位。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA DMEPA 对 50 mg（0.5 mL）与 100 mg（1.0 mL）婴儿预充针混用差错的严厉问询，跨部门最完整的破局方案是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅在药品纸盒背面用常规小号字体标注体重分界并完全依赖医院护士常规培训",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA DMEPA 明确将“依赖人员细心阅读小字”评定为最弱层级防错措施，无法通过人因工程确认审评（HF Validation）并将直接拖延 BLA 获批。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "取消 50 mg 规格仅上市 100 mg 预充针并指导护士目测挤掉一半药液给新生儿",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在无精准刻度预充针上“靠目测挤掉一半药液”本身就是灾难性的剂量差错源与微生物污染源，会被 CMC 与 DMEPA 瞬间否决。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "升级高对比度色标柱塞经人因验证防错，并用 PopPK 量化 2× 误注安全与补救窗",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "软硬兼施：前端通过色标柱塞、独立包装、条码扫描联动与人因工程把误用率压到最低；后端由临床药理与毒理明确 2× 误注仍远低于 NOAEL（>5–10 倍安全窗，仅需常规观察）及误给 50 mg 欠量时的明确补种策略，一次性消除 DMEPA 与临床担忧。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过 PopPK 模拟 2.5 kg 新生儿误注 100 mg 的 Cmax/AUC0-150d 并对比幼龄动物毒理 NOAEL 暴露（确认安全倍数 ≥5×）；同步模拟 7–9 kg 婴儿误注 50 mg 的 Day-150 Ctrough（若跌破 6.8 µg/mL 比例 >40%，明确应尽快补打一针 50 mg 至总计 100 mg）；联合器械团队完成 N≥30 产科/儿科护士高干扰情境人因验证测试（关键任务失误率 0%）。",
+        "crossFunctionalAlignmentZh": "临床药理、CMC 包装工程、药物警戒（MedInfo 热线应急脚本）与法规事务协同回复 DMEPA，提前在上市前培训中强调“绝不与成人 RSV 疫苗混放冷链柜”。",
+        "referenceAnchor": "Derived Dual-Strength Infant PFS Human-Factors & Overdose Margin Scenario Anchored to FDA DMEPA Biologic Error-Prevention Practice"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "在生后 150 天体重翻倍与发育成熟度动态变化下，<5 kg 50 mg / ≥5 kg 100 mg 预充针及 CPB 术后补种算法能否全季保底保护？",
+        "clinicalBurdenReducedZh": "依据 ICH E11A 实现高危 CHD/CLD 婴儿与第 2 流行季 200 mg 暴露外推，同时完全免除高危 CPB 术后随机补种试验。",
+        "dataInputsAndAssumptionsZh": "健康早产/足月婴儿密集+稀疏 PK 数据库 + WHO 婴儿生长曲线 + CPB 术前术后配对实测值；假设 RSV 中和机制与有效暴露阈值（AUCbaseline >12.8 mg·day/mL）在健康与高危儿间一致。",
+        "ichM15CredibilityRiskZh": "高影响力监管决策（直接写入 USPI 剂量与补种表）：需严密验证 4.5–5.0 kg 切点与极早产儿（<29 周）尾部预测覆盖率及 CPB 50% 清除假设变异范围。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "AUCbaseline >12.8 mg·day/mL 与 Day-150 Ctrough >6.8 µg/mL 是否精确锚定 150 天内 RSV 下呼吸道感染就诊率下降 ≥75%？",
+        "clinicalBurdenReducedZh": "确立单一清晰的定量桥接靶标，支撑跨人群与第 2 流行季免安慰剂对照获批。",
+        "dataInputsAndAssumptionsZh": "Phase 2b/3 随机安慰剂对照 RSV 就诊终点与个体预测 AUCbaseline/Ctrough；假设流行季内病毒暴露风险随时间均匀分布且毒株预融合 F 蛋白保守。",
+        "ichM15CredibilityRiskZh": "中等风险：若某流行季延迟爆发（如延迟至接种后第 150–180 天），季末谷浓衰减可能削弱保护，需敏感性评估超期覆盖时长。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "Day 151–361 迟发抗 YTE ADA 及意外 2× 过量 / 0.5× 欠量差错对人群安全性与第 2 季再接种暴露的边际影响有多大？",
+        "clinicalBurdenReducedZh": "免除额外第 2 季大型疗效验证与人体过量探索，精准支撑 USPI Section 10 与 Section 12.6。",
+        "dataInputsAndAssumptionsZh": "酸解离高耐受 ADA/抗 YTE 表位滴度数据集 + 幼龄动物毒理 NOAEL 安全边界。",
+        "ichM15CredibilityRiskZh": "中等风险：第 2 季二次免疫记忆应答幅度样本量有限，需通过上市后药物警戒继续监测。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Infants weighing 4.8–4.99 kg at dosing receive 50 mg and rapidly gain weight over the next 150 days. Demonstrate that their Day-150 trough concentrations remain above the protective EC90 (6.8 µg/mL), and provide mechanistic justification for your proposed cardiopulmonary bypass (CPB) supplemental dosing cutoff at 90 days.",
+        "reviewerConcernZh": "FDA 审评官紧盯 5 kg 下边界快速增重婴儿季末失保护风险，并严格核查 CPB 术后以 90 天为界减半补种的暴露依据。",
+        "rebuttalStrategyZh": "展示耦合 WHO 动态体重生长曲线的精细分箱（4.5–4.99 kg 专箱）PopPK 模拟，证实 >90% 边界婴儿同时满足 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL，并与 Phase 3 实测 4.5–5.0 kg 婴儿零突破重症数据交叉印证；对 CPB 展示 50% 清除模拟曲线，证明 ≤90 天全量补种与 >90 天半量（50 mg）补种恰好使剩余流行季暴露完整回落至目标窗内且无峰值过冲。",
+        "fallbackPlanZh": "同意在上市后多中心监测注册研究中重点追踪出生体重 4.5–5.0 kg 及接受 CPB 术后补种婴儿的真实世界 RSV 住院率与病毒逃逸突变监测。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Late-emerging anti-YTE ADA was detected in ~6% of infants between Days 151 and 361. Address whether anamnestic anti-YTE responses could accelerate clearance or trigger hypersensitivity reactions upon Season-2 re-dosing with 200 mg in high-risk children.",
+        "reviewerConcernZh": "CHMP 对 Fc 工程突变引入的新免疫原性表位及第 2 季重复接种后的记忆抗体加速清除高度警惕。",
+        "rebuttalStrategyZh": "提交高药物耐受法 + YTE 表位竞争分型结果及第 2 季高危再接种队列（含首季 ADA+ 患儿）的实测 PK/安全性数据，证明抗 YTE 抗体主要在首季末低浓度期出现（不影响首季 150 天保护），且第 2 季接种 200 mg 后整体暴露稳居有效靶标上方、无过敏性休克或 III 型免疫复合物反应。",
+        "fallbackPlanZh": "在欧盟 SmPC 4.8/5.1 节详列 Day 151–361 抗 YTE 发生率与第 2 季 PK 数据，并在 RMP 中将第 2 季再接种超敏反应列为重点追踪风险。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given differences in RSV seasonal patterns across Japan (including non-winter subtropical peaks) and smaller infant birth weights, clarify whether the 5 kg cutoff and single-dose 150-day protection window remain optimal for Japanese infants.",
+        "reviewerConcernZh": "PMDA 关注日本婴幼儿平均出生体重略低且部分地区 RSV 流行季拉长至 6 个月以上，担忧单针保护时长与暴露匹配度。",
+        "rebuttalStrategyZh": "基于日本厚生劳动省婴幼儿生长发育曲线运行日本专项 PopPK 模拟，证明 <5 kg 50 mg / ≥5 kg 100 mg 使日本婴儿暴露完全落入全球保护窗且无过高 Cmax 安全风险；同时模拟至 Day 180 展示中和抗体仍维持显著临床保护趋势，并辅以日本入组婴儿实测 PK 数据。",
+        "fallbackPlanZh": "在日文说明书中灵活表述“于当地 RSV 流行季开始前或季内出生即接种”，以适配日本各都道府县流行季节差异。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "RSV880-HIGHRISK-PK: Open-Label, Multi-Center PK, Safety, and Immunogenicity Exposure-Bridging Study in High-Risk Infants (CHD/CLD/Extreme Preterm) Across Season 1 (Including CPB Sub-Cohort) and Season 2",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在未纳入大型健康儿 III 期的极高危婴儿（先心病 CHD、慢性肺病 CLD、极早产儿）中确证第 1 季（<5 kg 50 mg / ≥5 kg 100 mg + CPB 补种）与第 2 季（200 mg）的暴露量匹配（AUCbaseline >12.8 mg·day/mL）及抗 YTE 免疫原性安全。",
+      "designSummaryZh": "多中心、开放标签、活性对照/暴露桥接研究（对标 MEDLEY 架构）；高危婴儿于第 1 季接受单次 RSV-880 IM（若经历 CPB 手术则按 ≤90 天/>90 天规则追加补种），并于第 2 流行季前接受 200 mg IM（2×100 mg）再接种并随访至第 2 季 Day 361。",
+      "cohortsAndSampleSizeZh": "总样本量 N=300 例高危婴儿（CHD 队列 N=120 含预计 ≥15 例 CPB 手术患儿；CLD/极早产队列 N=180），其中 ≥150 例进入第 2 季 200 mg 再接种随访；样本量确保各高危亚组 AUCbaseline 几何均值 90% CI 完整落入健康婴儿基准的 80%–125% 内。",
+      "pkSamplingAndBioanalysisZh": "采用微体积交错稀疏采血（单次 ≤0.6 mL 血清）：第 1 季 Day 1（给药前）、Day 14/31（峰窗）、Day 91、Day 151（季末保护谷浓）及 Day 361（洗脱期抗 YTE 监测）；CPB 患儿额外加采术前 24 h、术后 24 h 及补种后 Day 14/151 配对血样；第 2 季 Day 1、31、151 采样。ICH M10 验证超微量配体法（LLOQ 0.5 µg/mL）+ 高药物耐受（≥100 µg/mL）抗 YTE 表位分型 ECL 法。",
+      "goNoGoCriteriaZh": "Go 标准：（1）高危 CHD/CLD 第 1 季及第 2 季 >85%–90% 婴儿达成 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL；（2）CPB 术后补种患儿实测谷浓完整恢复至目标窗；（3）第 2 季再接种抗 YTE ADA 未引发显著暴露崩塌（CL 增幅 <30%）及严重超敏事件。No-Go：高危亚组目标暴露达标率 <75% 或第 2 季出现记忆性高滴度 ADA 导致暴露塌陷。",
+      "timelineAndCostImpactZh": "18–24 个月完成双季核心 PK/安全桥接，成本约 2,200 万美元；免除在极高危先心病婴儿中开展高伦理争议的安慰剂对照千人 III 期试验（节省 >8,000 万美元与 3 年时间）。"
+    }
+  }
 }

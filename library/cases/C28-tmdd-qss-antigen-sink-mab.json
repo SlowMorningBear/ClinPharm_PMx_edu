@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C28-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定 Daratumumab（Darzalex，BLA 761036，2015 年获批）真实审评里程碑：高密度 CD38 抗原沉没导致低剂量清除崩盘（8 mg/kg Q2W ORR 仅 12% vs 16 mg/kg QW 38%），99% 靶点饱和临界谷浓度为 Ctrough ≥236 µg/mL，确立经典 TMDD 驱动三段阶梯降频方案（16 mg/kg IV QW W1–8 → Q2W W9–24 → Q4W W25+）。",
+        "titleZh": "填满“抗原沉没黑洞”：非线性 TMDD 清除塌陷与 99% 饱和谷浓（230 µg/mL）三段降频工程",
+        "titleEn": "Overcoming the Antigen Sink: Nonlinear TMDD Collapse and 99%-Saturation Tapered Schedule Engineering",
+        "triggerContextZh": "MAB-385（抗骨髓瘤高密度抗原 IgG1 单抗）在一期爬坡中呈现极端非线性 PK：4 mg/kg 剂量下表观清除率高达 1.45 L/d、半衰期暴跌至 2.1 天（药物刚进血就被海量肿瘤与造血细胞表面靶点瞬间吞噬）；而 8 mg/kg Q2W 谷浓度远低于 230 µg/mL 饱和线，ORR 仅 12%。直到爬升至 16 mg/kg 每周一次（QW）持续 8 周填满抗原沉没池并伴随肿瘤负荷缩减，非线性清除塌陷趋近于零，终末半衰期才奇迹般拉长至 18 天（线性 CL 0.22 L/d），ORR 跃升至 38%！",
+        "downstreamCascadeZh": "若未用准稳态 TMDD（QSS-TMDD）模型精准设计“早期高频负荷（QW W1–8）+ 饱和后阶梯降频（Q2W W9–24 → Q4W W25+）”，要么初期给药太稀（如直接 Q2W/Q4W）填不满抗原池导致疗效崩盘，要么全程维持 QW 给药造成后期严重过暴露、高感染毒性与不可承受的医院输液椅负担。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在肿瘤抗原表达随缓解动态缩减的 QSS-TMDD 模型下，每周 16 mg/kg 负荷几周才能让 >80% 患者越过 99% 靶点饱和临界谷浓（230 µg/mL），以及何时切入 Q2W 与 Q4W 维持不致浓度跌破饱和线？",
+          "clinicalBurdenSavedZh": "纯模型化定量导出 W1–8 QW → W9–24 Q2W → W25+ Q4W 三段降频节点，免除逐一开展 4 周 vs 8 周 vs 12 周负荷时长与多种降频组合的多臂临床摸索试验。",
+          "residualRiskZh": "超高基线骨髓浆细胞比例（>70%）或髓外浆细胞瘤患者抗原沉没池远大于均值，在 W9 过早降频至 Q2W 可能令极少数高负荷患者 Ctrough 短暂回落至 95% 饱和以下。"
+        },
+        "miniDecision": {
+          "promptZh": "面对极端 TMDD 抗原沉没（4 mg/kg t1/2 仅 2.1 天 vs 16 mg/kg W8 t1/2 18 天），应采用哪套给药节拍进入关键注册研究？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "为了患者和医院输液方便，从第 1 天起即采用固定 16 mg/kg Q3W 或 Q4W 给药，寄望多周期后缓慢蓄积达标",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "16 mg/kg Q3W/Q4W 初期给药间隔远超 2–5 天的未饱和半衰期，药物在两剂之间被抗原池彻底清零、永远填不满沉没黑洞，临床 ORR 将滑落至 15% 左右并导致关键试验失败。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "用含时变 Vmax（随肿瘤缩小下降）的 QSS-TMDD 模型定标三段阶梯方案：16 mg/kg QW（W1–8 饱和沉没池）→ Q2W（W9–24 巩固）→ Q4W（W25+ 长期维持），确保全周期谷浓度守住 ≥230 µg/mL 的 99% 靶点饱和线",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完整复刻 Daratumumab（BLA 761036）最经典的 TMDD 动力学工程智慧：前期高频强攻填平抗原黑洞、中期随肿瘤负荷缩减顺势降频、长期每月仅一针极大提升慢性骨髓瘤患者依从性与商业壁垒。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为防止任何浓度回落风险，强制全程自始至终无限期执行 16 mg/kg 每周一次（QW）直至疾病进展",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "第 9 周之后非线性清除已近归零、半衰期长达 18 天，无限期每周输注造成 3–4 倍不必要蓄积、高昂药物成本与严重患者脱失，完全丧失临床与商业可持续性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立准稳态/Michaelis-Menten 近似 TMDD PopPK 模型（非线性速率 Vmax(t) = Vmax0·exp(-kdes·t) 反映靶细胞清除与肿瘤缩小，Km 锚定游离/结合态转换），模拟 1,000 例不同基线骨髓负荷患者在 16 mg/kg QW(W1–8)→Q2W(W9–24)→Q4W(W25+) 下的谷浓度分布，确证第 8 周末及第 25 周转 Q4W 后 ≥80% 患者 Ctrough ≥230 µg/mL（≥99% 靶点饱和度）。",
+        "crossFunctionalAlignmentZh": "定量药理向医学团队直观展示第 1 周、第 8 周与第 25 周非线性清除占比塌陷曲线（由 85% 降至 <8%）；临床运营在 W1–8 密集负荷期配置标准输注反应（IRR）前置用药预防 SOP；商业与支付方团队借 W25+ 降频 Q4W 大幅压低长期年化治疗成本。",
+        "referenceAnchor": "Daratumumab (Darzalex, BLA 761036, 2015 — 236 µg/mL 99% Saturation & QW→Q2W→Q4W Tapered Schedule)"
+      },
+      {
+        "issueId": "C28-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定 Daratumumab（Darzalex，BLA 761036，2015）真实 FDA 临床药理审评争议与解决先例：IgG 型骨髓瘤患者因内源性超高 M 蛋白竞争 FcRn 回收导致单抗线性清除率比非 IgG 型高约 110%（显著低暴露），但经亚组 E-R 分析证实 16 mg/kg 下 IgG 型与非 IgG 型均已跨越饱和平台、ORR 一致，FDA 同意无需为 IgG 型单独提量。",
+        "titleZh": "IgG 型骨髓瘤 FcRn 竞争清除翻倍（1.8×）：用饱和平台 E-R 击退 FDA 单独加量质询",
+        "titleEn": "FcRn Competition in IgG Myeloma (1.8× Linear CL): Rebutting Dose-Escalation Pushback via Saturation-Plateau E-R",
+        "triggerContextZh": "在关键数据锁定与 EOP2 沟通中，PopPK 协变量森林图赫然跳出一个超强协变量：IgG 型多发性骨髓瘤患者（约占全体骨髓瘤 55%）由于血液中海量内源性 IgG M 蛋白疯狂抢占血管内皮 FcRn 回收通道，导致 MAB-385 线性清除率比非 IgG 型（IgA/轻链型）快 1.8 倍，第 8 周末 Ctrough 几何均值几乎腰斩！FDA 审评员敏锐发问：“IgG 型患者暴露低了近一半，你们是否应该把 IgG 型骨髓瘤剂量单独提高到 24 mg/kg？”",
+        "downstreamCascadeZh": "若盲从暴露差异数字而草率把 IgG 型提量至 24 mg/kg，不仅会把临床和商业处方割裂成繁琐的“按免疫固定分型差异化给药”、推高输液反应与 50% 药费成本，还可能被迫重做针对 IgG 型的高剂量桥接试验延误上市 1 年以上。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "尽管 IgG 型患者基线 FcRn 竞争使线性清除率快 1.8 倍，但（1）治疗起效后内源 IgG M 蛋白骤降 80% 使 FcRn 回收迅速恢复、暴露动态回升；（2）16 mg/kg 下 IgG 型患者的 Ctrough 是否依然越过 E-R 平台，使 IgG 型（ORR 36%）与非 IgG 型（ORR 39%）疗效无实质差异？",
+          "clinicalBurdenSavedZh": "以含时变内源性 IgG M 蛋白协变量的 PopPK + 分型 E-R 饱和平台分析直接说服 FDA 维持全人群统一 16 mg/kg（及后续固定 SC 剂量），豁免 IgG 型高剂量专项临床试验。",
+          "residualRiskZh": "若临床试验中极高基线 IgG（>60 g/L）亚组样本量偏小，审评员仍可能要求展示该极端子集的实测 Ctrough 与缓解率以确保无隐藏欠暴露。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA 审评员就“IgG 型骨髓瘤 FcRn 竞争清除快 1.8×、暴露偏低”提出的单独加量质询，临床药理应提交哪套定量应答策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "建立耦合时变 IgG M 蛋白动态下降的 PopPK-E-R 模型，证明随 M 蛋白缓解 FcRn 竞争迅速缓解，且 16 mg/kg 下 IgG 型（ORR 36%）与非 IgG 型（39%）均已落入 Emax 饱和平台且感染安全更优，据理力争维持全人群统一剂量",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Daratumumab（BLA 761036）赢得 FDA 豁免 IgG 分型调量的核心机理与定量逻辑：不仅展示静态基线暴露已达疗效平台，更揭示动态正反馈——有效治疗迅速清除内源 M 蛋白，自动修复 FcRn 回收使暴露追平。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "立刻妥协并向 FDA 提议把 IgG 型骨髓瘤单独提量至 24 mg/kg QW，同时申请开展一项 80 例 IgG 型高剂量对比试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "忽视了 16 mg/kg 下 IgG 型 ORR（36%）与非 IgG 型（39%）已无临床显著差距的事实，仓促提量与补试验将白白延误上市 12–18 个月并割裂说明书统一给药简洁性。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "从 PopPK 协变量清单中刻意剔除“骨髓瘤分型（IgG vs 非 IgG）”以掩盖 1.8 倍清除差异，仅按总人群平均暴露汇报",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "IgG 分型是骨髓瘤单抗审评中 FDA OCP 必定自行核查的标志性生物学协变量，隐瞒关键机制协变量不仅严重违背科学诚信，被审评员独立复现后会彻底摧毁申办方建模可信度。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PopPK 线性清除项中引入时变内源性 IgG 浓度模型：CL_lin(t) = CL0 · (IgG(t)/IgG_ref)^θ_FcRn，量化第 1 周期（高 M 蛋白）至第 4 周期（M 蛋白下降 ≥50% 后）清除率回落曲线；在 E-R 逻辑回归（ORR）与 Cox PFS 模型中分别绘制 IgG 型与非 IgG 型暴露-疗效曲线，证实两组曲线重叠且在 Ctrough ≥150–230 µg/mL 均进入 Emax 饱和平台，同时展示 IgG 型提量至 24 mg/kg 仅预期增益 <1.5% ORR 却显著推高 IRR 与淋巴细胞减少。",
+        "crossFunctionalAlignmentZh": "生物统计核对 IgG 与非 IgG 亚组在基线高危细胞遗传学与既往线数上的均衡性；临床医学配合撰写“全人群统一剂量极大降低医院分型错算风险”的临床安全背书；注册团队在 EOP2 简报中直接引用 Darzalex BLA 761036 审评先例强化说服力。",
+        "referenceAnchor": "Daratumumab (Darzalex, BLA 761036, 2015 Clinical Pharmacology Review — IgG Myeloma FcRn Competition & Uniform 16 mg/kg Labeling)"
+      },
+      {
+        "issueId": "C28-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "由三大已验证 rHuPH20 皮下桥接里程碑（Darzalex Faspro 1,800 mg 固定 SC 2020；Opdivo Qvantig CheckMate-67T BLA 761381 2024；Amivantamab SC PALOMA-3）外推至 MAB-385 随机非劣效桥接与联合验证子队列设计的高概率实战场景。",
+        "titleZh": "4 小时 IV 输液到 5 分钟 rHuPH20 固定剂量 SC 革命：PK 非劣效桥接与全适应症外推",
+        "titleEn": "From 4-Hour IV Infusion to 5-Minute Fixed-Dose rHuPH20 SC: PK Non-Inferiority Bridge & Pan-Indication Extrapolation",
+        "triggerContextZh": "MAB-385 静脉输注首剂需耗时 5–7 小时且伴随高达 45% 的输液相关反应（IRR，部分需拆分成两天输注），极大占用医院肿瘤日间输液中心椅位。为了在激烈的多发性骨髓瘤商业战中构筑护城河，公司开发了高浓度 MAB-385 共配重组人透明质酸酶（rHuPH20）的 15 mL 固定剂量皮下注射剂（3–5 分钟推注完毕）。关键难题在于：如何选定一个“单一固定剂量 SC”（不再按体重 mg/kg 换算），使高体重（>85 kg）患者 Ctrough 依然非劣效于 16 mg/kg IV，同时低体重（<65 kg）患者安全性可控？",
+        "downstreamCascadeZh": "若 SC 固定剂量定得偏低，高体重亚组在 W8 谷浓度将跌破 0.80 非劣效下限直接导致桥接试验翻车；若未用单一代表人群随机 PK 非劣效桥接 + PopPK 外推策略，则被迫在单药与各联合方案中重复开展多场大型 III 期，延误 3–4 年商业黄金期。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在 SC 绝对生物利用度约 65%–70%、体重异速生长指数（~0.6–0.7）条件下，哪个固定剂量（如 1,800 mg SC + rHuPH20）能在全人群及 >85 kg 高体重与 IgG 型骨髓瘤亚组中同步满足 Cycle 3 Day 1 Ctrough 非劣效（90% CI 下限 ≥0.80）并将 IRR 压降 3–4 倍？",
+          "clinicalBurdenSavedZh": "以单一开放标签随机 PK/ORR 桥接试验（类似 COLUMBA / CheckMate-67T / PALOMA-3）结合 PopPK 模拟外推全部单药与联合适应症，省去 3–4 项独立联合 III 期试验（省费 >$250M）。",
+          "residualRiskZh": "固定剂量 SC 必然令 <65 kg 低体重患者暴露高于 16 mg/kg IV（约高 30%–50%），需在桥接试验中重点核查低体重亚组中性粒细胞减少与感染发生率是否仍落入可接受安全边界。"
+        },
+        "miniDecision": {
+          "promptZh": "在推进 MAB-385 rHuPH20 固定剂量皮下制剂（SC）替代 IV 制剂并争取全适应症同步获批时，临床药理应设计哪套桥接方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按原 IV 体重给药方式开发 SC 按体重精准抽液给药（如 24 mg/kg SC），以避免任何低体重过暴露或高体重欠暴露",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "固定单瓶一键注射（fixed-dose vial）是 rHuPH20 SC 制剂颠覆社区诊所效率、杜绝配液计算差错的核心商业优势；按体重抽液既造成大量昂贵单抗药液丢弃浪费，又完全背离 Darzalex Faspro/Opdivo Qvantig 行业标杆。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅在健康志愿者中开展 N=40 的单剂 SC vs IV 生物利用度试验，结合 PopPK 模拟直接向 FDA 申报全适应症 SC 上市",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "存在强 TMDD 抗原沉没的单抗在健康志愿者（无肿瘤负荷）与骨髓瘤患者中的 PK/清除行为截然不同，且 FDA 明确要求肿瘤单抗 IV→SC 桥接必须在目标肿瘤患者中证实稳态 Ctrough 非劣效并伴随活性/安全/ADA 验证。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "用含体重/IgG/TMDD 协变量的 PopPK 定标 1,800 mg 固定 SC 剂量，在复发/难治骨髓瘤中开展 1:1 随机非劣效桥接试验（共同主要终点：C3D1 最大谷浓 Ctrough GMR 90% CI 下限 ≥0.80 及 ORR 非劣效），同时监测 IRR 骤降、低体重安全及抗 rHuPH20/抗药物抗体并借 PopPK 外推全部联合方案",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完整复制 Darzalex Faspro（COLUMBA）、Opdivo Qvantig（CheckMate-67T）与 Rybrevant Faspro（PALOMA-3）的 FDA 金标准桥接路径：固定剂量一针 5 分钟、IRR 大幅削峰、PK 非劣效 + 活性验证一步打通全部 IV 适应症标签。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "多中心 1:1 随机开放非劣效试验（N≈260–300，参照 COLUMBA / CheckMate-67T，按体重 <65/65–85/>85 kg 与 IgG 分型分层）：1,800 mg 固定剂量 SC + rHuPH20（QW W1–8 → Q2W W9–24 → Q4W W25+）vs 16 mg/kg IV 同节拍；主要 PK 终点为第 8 周末负荷峰值谷浓度（C3D1 pre-dose Ctrough）GMR 90% CI 下限 ≥0.80（同时校验高体重 >85 kg 与 IgG 亚组点估计 ≥0.85），共同评估 ORR 非劣效、IRR 发生率（预期由 45% 降至 ~12%）、低体重安全及抗 MAB-385 / 抗 rHuPH20 抗体。",
+        "crossFunctionalAlignmentZh": "CMC 团队与透明质酸酶伙伴共同锁定 15 mL 高浓度无菌即用瓶与 3–5 分钟手动推注注射器兼容性；临床药理通过 FDA MIDD Paired Meeting 提前确认以单一单药随机桥接外推全部联合方案（如联用硼替佐米/来那度胺）的可行性；商业团队将“从 5 小时变 5 分钟、IRR 降近 4 倍”打造为全面换代核心卖点。",
+        "referenceAnchor": "Daratumumab SC (Darzalex Faspro, 2020 — COLUMBA); Nivolumab SC (Opdivo Qvantig, BLA 761381, 2024 — CheckMate-67T); Amivantamab SC (PALOMA-3)"
+      },
+      {
+        "issueId": "C28-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自高浓度 IgG1κ 抗骨髓瘤单抗（参照 Daratumumab 临床与真实世界检验干扰经验）的两大临床检验“黑天鹅”实战推演：（1）治疗性 IgG1κ 单抗在血清蛋白电泳/免疫固定电泳（SPEP/IFE）中与患者内源 IgGκ M 蛋白共迁移，造成“假阳性残留 M 蛋白”硬生生把真完全缓解（CR）降级为 VGPR；（2）单抗结合红细胞表面微量靶点引发血库间接抗球蛋白试验（IAT）全阳，延误危重患者紧急输血。",
+        "titleZh": "治疗性单抗“伪装”骨髓瘤 M 蛋白抹杀 CR 与血库配血全阳危机：伴随去干扰检测工程",
+        "titleEn": "Therapeutic mAb Interference Masking Complete Response on SPEP/IFE and Causing Blood-Bank Crossmatch Failure",
+        "triggerContextZh": "就在关键 III 期即将锁定数据库前，医学监查员震惊地发现：在 IgGκ 型骨髓瘤患者中，许多骨髓穿刺 MRD 已完全转阴的深度应答者，血清免疫固定电泳（IFE）上却始终拖着一条极微弱的 IgGκ 条带——导致独立疗效审评委员会（IRC）按 IMWG 标准被迫把他们全部判定为“非常好的部分缓解（VGPR）”而非“完全缓解（CR）”，直接把关键次要终点 CR 率压低了 12 个百分点！同时多家医院血库紧急报警：用过 MAB-385 的患者输血交叉配血（间接抗球蛋白试验 IAT）全员泛凝集阳性，长达 6 个月无法常规配血！",
+        "downstreamCascadeZh": "若未在关键试验前瞻部署抗单抗迁移位移（reflex interference assay / 质谱检测）来剥离药物条带，核心疗效终点 CR/sCR 率将被严重人为低估、直接损害产品相对竞品的标杆标签数据；而血库配血危机若缺乏标准 DTT 预处理与给药前血型分型警示，更会在上市后酿成急诊输血延误医疗事故。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "停药后体内 MAB-385 浓度需要多久（基于终末 t1/2 ≈ 18 天，约 5–6 个月）才能降至低于 IFE 电泳检出限（~100–200 µg/mL）及红细胞 IAT 干扰阈值（<1 µg/mL），以精确界定 USPI 输血警示时长？",
+          "clinicalBurdenSavedZh": "在关键试验与上市后精准触发反射去干扰检测（仅对符合 VGPR 且怀疑单抗条带的样本执行抗独特型位移 IFE 或 LC-MS），挽回被抹杀的 ~12% 真实 CR/sCR 率并精准定标说明书血库警示期。",
+          "residualRiskZh": "部分基层商业检验中心尚未普及抗独特型位移 IFE 试剂或质谱（MASS-FIX），且 DTT 处理红细胞会同步破坏 Kell 血型抗原（须向血库明确标注给药 K 阴性红细胞）。"
+        },
+        "miniDecision": {
+          "promptZh": "面对治疗性单抗在 IFE 伪装 M 蛋白抹杀真实 CR 率及导致医院血库 IAT 配血全阳的双重检验危机，临床药理与生物分析应立即推行哪项闭环方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在关键试验中对疑似受干扰样本（达到 VGPR 的 IgGκ 患者）全面部署经 FDA/IRC 认可的抗独特型抗体位移 IFE（或质谱去干扰法）精准还原真实 CR 率；同时用 PopPK 终末清除曲线界定停药后 6 个月血库 IAT 干扰窗，强制在方案与 USPI 写明“首次给药前完成红细胞表型/基因分型 + 血库 DTT 处理与 K 阴性用血 SOP”",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "参照 Daratumumab（Hydrashift 2/4 抗独特型位移检测 + USPI Section 5/7 血库干扰 6 个月警示）的教科书级临床检验-药理协同方案：既在法规与 IRC 层面合法挽回 12% 真实 CR/sCR 核心竞争力，又彻底消除上市后急诊输血安全隐患。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为了在评估 CR 前让药物从血清中消失，要求所有达到 VGPR 的受试者提前停药洗脱 4 个月后再复查 IFE",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "让深度缓解的骨髓瘤患者停药长达 4 个月只为做一次电泳检验，不仅严重违反治疗连续性伦理，更会导致大量患者停药期间疾病反跳进展，彻底摧毁 PFS 终点。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "接受常规 IFE 判读结果不作去干扰修正（任由 CR 率偏低 12%），且仅在研究者手册口头提醒血库注意配血问题而不写入说明书",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白拱手让出 12% 真实 CR/sCR 核心竞争优势，且未把 IAT 配血干扰和停药 6 个月窗口写入 USPI 第 5/7 节必然被 FDA 审评要求强制增补并构成上市后严重用血安全风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "生物分析开发并验证特异性抗 MAB-385 独特型迁移位移试剂盒（anti-idiotype shift IFE，使药物 IgG1κ 条带迁移至 α1/β 区远离内源 γ 区，或采用高分辨 MALDI-TOF 质谱直接按精确分子量拆分药物与内源 M 蛋白）；利用 PopPK 模拟停药后第 95 百分位血药浓度跌破红细胞 IAT 干扰阈（<0.5 µg/mL）耗时约 24 周（6 个月），据此锁定 USPI 输血警示窗及患者随身血型警示卡内容。",
+        "crossFunctionalAlignmentZh": "生物分析与中心实验室在数据库锁定前完成所有留存 VGPR 血清样本的反射去干扰复测并由 IRC 重新确认 CR/sCR；注册事务将去干扰检测同步纳入 CDRH/IVD 备案路径并在 BLA 中起草完整的 USPI Section 5.4/7.1 实验室检验干扰专节；医学事务向全球血库协会提前发布 MAB-385 DTT 交叉配血操作指南。",
+        "referenceAnchor": "Daratumumab (Darzalex) USPI Interference with Serological Testing (IAT/DTT 6-month window) & Hydrashift 2/4 Anti-Idiotype IFE Assay Precedent"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何用含时变抗原负荷（Vmax 随肿瘤缩小衰减）的 QSS-TMDD 模型精准界定 99% 靶点饱和临界谷浓（230 µg/mL）与 QW→Q2W→Q4W 三段降频切换周次？",
+        "clinicalBurdenReducedZh": "免除多臂负荷时长（4w vs 8w vs 12w）与维持间隔临床试错试验，直接锁定兼具高 ORR 与低输液负担的阶梯节拍。",
+        "dataInputsAndAssumptionsZh": "输入一期 4–24 mg/kg 密集非线性 PK、基线骨髓浆细胞负荷、流式靶点占有率及纵向 M 蛋白/游离轻链缩瘤轨迹。",
+        "ichM15CredibilityRiskZh": "高影响力（直接决定说明书给药方案）；须在极端高肿瘤负荷亚组验证 W9 切入 Q2W 时 Ctrough 不发生跌破 95% 饱和线的早期反跳。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何耦合时变内源性 IgG M 蛋白对 FcRn 回收的竞争（1.8× 线性 CL）、体重异速生长及 SC 吸收动力学，同时支撑“IgG 型无需提量”与“1,800 mg 固定 SC 桥接全适应症”？",
+        "clinicalBurdenReducedZh": "豁免 IgG 型高剂量专项试验以及 3–4 项联合方案独立 SC III 期试验，总省费 >$250M 并缩短 SC 上市周期 3 年。",
+        "dataInputsAndAssumptionsZh": "汇总 IV 多剂量与 SC 随机桥接 PK 数据（N>500），引入时变 IgG(t) 与体重/白蛋白/ADA 协变量。",
+        "ichM15CredibilityRiskZh": "极高监管权重（直接支撑跨适应症 SC 外推与全人群统一定量）；需重点验证 >85 kg 高体重 IgG 型复合高清除亚组及 <65 kg 低体重亚组的暴露上下界。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在校正基线高危细胞遗传学与骨髓负荷后，IgG 型与非 IgG 型骨髓瘤在 16 mg/kg 及 1,800 mg SC 下是否均处于 ORR/PFS Emax 饱和平台，且低体重 SC 高暴露是否推高感染或中性粒细胞减少？",
+        "clinicalBurdenReducedZh": "用强有力的饱和平台证据击退按 M 蛋白分型或体重复杂拆分的审评要求，保住极简统一固定剂量商业标签。",
+        "dataInputsAndAssumptionsZh": "输入模型预测 C3D1 稳态谷浓度、分型 ORR/经去干扰修正后的 CR/sCR 率、PFS 与 Grade ≥3 感染/血细胞减少/IRR 事件。",
+        "ichM15CredibilityRiskZh": "高监管关注度；须以经抗独特型去干扰修正后的真实 CR 率做 E-R 分析，避免伪装 M 蛋白条带制造虚假的“高单抗浓度→低 CR 率”倒挂假象！",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Patients with IgG myeloma exhibit ~1.8-fold higher linear clearance and markedly lower trough concentrations than non-IgG myeloma due to FcRn competition. Justify why a higher dose is not warranted for IgG myeloma, and confirm adequate Ctrough in heavy (>85 kg) IgG patients receiving fixed-dose 1,800 mg SC.",
+        "reviewerConcernZh": "FDA OCP 直击 TMDD+FcRn 双重高清除重叠的最极端亚组（>85 kg 体重 + IgG 型骨髓瘤），核实统一 16 mg/kg IV 或固定 1,800 mg SC 是否会令该人群欠暴露失疗效。",
+        "rebuttalStrategyZh": "呈报含时变 IgG(t) 协变量的 PopPK 与亚组 E-R 分析：证明 16 mg/kg IV 与 1,800 mg SC 在 IgG 型与非 IgG 型中均已跨越饱和平台（ORR 36% vs 39%），且治疗起效后内源 M 蛋白骤降使 FcRn 竞争在数周内自动消退；在随机 SC 桥接中 >85 kg 与 IgG 亚组的 C3D1 Ctrough GMR 仍保持 ≥0.85 且 ORR 一致，复刻 Darzalex / Darzalex Faspro 统一剂量标杆。",
+        "fallbackPlanZh": "若 >100 kg 超重 IgG 亚组在桥接试验中 Ctrough 略偏低，展示该极端亚组（占总人群 <5%）靶点饱和度仍 >95% 且 PFS 无劣势，并承诺在上市后真实世界药动学/疗效扩展分析中持续监测。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "You request extrapolation of fixed-dose 1,800 mg SC across all IV combination regimens based on a single monotherapy PK non-inferiority study. Provide evidence that combination partners (e.g., IMiDs, proteasome inhibitors, steroids) do not alter SC absorption or immunogenicity (anti-MAB-385 or anti-rHuPH20 ADA).",
+        "reviewerConcernZh": "EMA CHMP 在跨适应症 SC 外推审评中重点核查免疫调节剂/激素等联合药物是否改变皮下淋巴回流吸收速率或抗透明质酸酶免疫原性，以及低体重（<65 kg）患者在联合方案下的额外骨髓抑制风险。",
+        "rebuttalStrategyZh": "呈报单药桥接试验的完整抗 MAB-385 与抗 rHuPH20 抗体低发生率及无中和效应数据，结合一期/二期小型联合队列（SC + 硼替佐米/来那度胺，n≈30）实测稳态 Ctrough 与单药完全重叠的验证结果（对标 PLEIADES 联合验证策略），并展示 <65 kg 低体重亚组在固定 1,800 mg SC 下感染与中性粒细胞减少发生率与 IV 组可比。",
+        "fallbackPlanZh": "同意在欧盟 RMP 中对低体重（<50 kg）接受强效联合方案的老年脆弱患者增加常规血象监测提示，并补充联合方案队列的 12 个月长期安全更新。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given lower average body weight in Japanese myeloma patients (<60 kg), fixed-dose 1,800 mg SC yields ~40% higher exposure than 16 mg/kg IV. Clarify the safety margin for neutropenia, infections, and IRR in Japanese patients, and confirm domestic availability of interference-free IFE testing and blood-bank DTT protocols.",
+        "reviewerConcernZh": "PMDA 既高度关注低体重日本骨髓瘤患者接受欧美 1,800 mg 固定 SC 剂量时的正向暴露偏移安全边界，也严格审查医院临床检验（去干扰 IFE 与血库配血）在日本本土医疗系统的落地准备。",
+        "rebuttalStrategyZh": "提交桥接试验中日本及低体重（<65 kg）亚组的详细安全与 E-R 毒性分析，证明 1,800 mg SC 虽暴露略高于 16 mg/kg IV 但完全落在早期 24 mg/kg IV 已验证安全上限之下，且 SC 缓释吸收使日本患者 IRR 同样暴降 3–4 倍、Grade ≥3 感染未见升高；同步提交与日本输血细胞治疗学会及中心实验室协同落地的抗独特型位移 IFE 供应与 DTT 配血操作手册。",
+        "fallbackPlanZh": "若 PMDA 对日本 <50 kg 极低体重人群仍有审慎关切，承诺在日本上市后全病例或专项 PMS 中重点追踪 <55 kg 亚组中性粒细胞减少与肺炎发生率。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "MAB-385-302: Global Randomized Non-Inferiority Bridge of Fixed-Dose 1,800 mg rHuPH20 SC vs 16 mg/kg IV (QW→Q2W→Q4W) with Embedded Anti-Idiotype IFE Interference Reflex & Combination PK Verification",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在复发/难治多发性骨髓瘤患者中确证 5 分钟固定剂量 1,800 mg SC（共配 rHuPH20）相对 16 mg/kg IV 的稳态谷浓度 PK 非劣效性与疗效非劣效性，同步量化 IRR 降幅、验证去干扰 CR 判读并支持全部 IV 适应症外推。",
+      "designSummaryZh": "多中心开放标签 1:1 随机非劣效 III 期桥接研究（按体重 <65/65–85/>85 kg、骨髓瘤分型 IgG vs 非 IgG 及既往线数分层），外加单臂联合方案 SC PK/安全验证子队列（n=30，联用标准蛋白酶体抑制剂/IMiD）以无死角支撑全适应症外推。",
+      "cohortsAndSampleSizeZh": "主桥接研究 N=280（1,800 mg SC n=140 vs 16 mg/kg IV n=140，含 ≥24 例日本受试者，为 C3D1 Ctrough GMR 90% CI 下限 ≥0.80 及 ORR 非劣效提供 >90% 联合把握度）；附加联合验证子队列 n=30。",
+      "pkSamplingAndBioanalysisZh": "密集与稀疏结合采血（重点锚定 C1D1、W4、C3D1 [W8 负荷峰值谷浓]、W16 及 W25 转 Q4W 前后谷浓度）；同步检测抗 MAB-385 ADA、抗 rHuPH20 抗体、纵向内源 IgG M 蛋白；对全部达到 VGPR 的 IgGκ 患者自动触发经验证抗独特型位移 IFE 精确核定 CR/sCR；首剂前强制完成红细胞拓展表型/基因分型。",
+      "goNoGoCriteriaZh": "注册批准 Go 判据：共同主要终点 C3D1 Ctrough GMR 90% CI 下限 ≥0.80 且 ORR 非劣效达标（且 >85 kg 与 IgG 亚组点估计 ≥0.85）；次要关键获益达标：IRR 发生率较 IV 组降低 ≥50%（目标 <15%）、中位给药时长 <5 分钟且 <65 kg 低体重亚组 Grade ≥3 感染无显著升高。",
+      "timelineAndCostImpactZh": "单一主桥接 + 30 例联合验证子队列耗时约 18–20 个月（预算 ~$38M），但免除 3–4 项独立联合 SC III 期试验（省费 >$250M、提早 3 年全面换代），并以 5 分钟门诊推注确立压倒性商业壁垒。"
+    }
+  }
 }

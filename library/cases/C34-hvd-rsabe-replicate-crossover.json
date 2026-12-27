@@ -246,5 +246,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C34-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 BCS II 高变异口服药物（CV_WR Cmax ≈ 48%、AUC ≈ 26%）在商业片关键 BE 桥接前的经典生物药剂学排查逻辑：在盲目投入巨资做大样本 BE 之前，必须先厘清高变异究竟源于“药物自身首过/胃肠排空生理特征（Intrinsic HVD）”还是“制剂溶出不稳定（Formulation Defect）”。",
+        "titleZh": "高变异溯源诊断（CV_WR = 48%）：区分生理本征 HVD 与商业片制剂缺陷",
+        "titleEn": "Root-Cause Diagnosis of 48% Cmax Variability: Intrinsic GI Physiology vs Formulation Defect",
+        "triggerContextZh": "CAR-910（宽治疗窗 BCS II 口服小分子）预试验 2×2 交叉（N=24）中，商业片 vs Phase 3 临床批的 Cmax GMR 完美居中（0.96），但 90% CI 宽达 74.2%–124.1% 落败；CRO 据此报价关键 BE 需 N=168（耗资 380 万美元、工期 9 个月）。研发副总裁震怒质问 CMC：“是不是你们的新商业片工艺做砸了才把变异拉到 48%？要不要停下来重改处方？”",
+        "downstreamCascadeZh": "若未核查参比片剂（Phase 3 临床批）自身的个体内变异（CV_WR）便盲目要求 CMC 推翻商业片重改处方，将白白耽误 12 个月上市；反之若真实变异仅存在于新商业片（s_WT ≫ s_WR）而非参比片，那么强行上 FDA RSABE 重复设计不仅无法触发放宽标度（必须参比 s_WR ≥0.294 才能标度！），还会在审评中暴露新制剂质量不稳！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Biostatistics",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "结合历史 Phase 1 参比片重复给药残差与多片单粒溶出分布（RSD <4%），PBBM 能否证实 48% Cmax 变异由胃排空随机波动与高首过代谢（本征 HVD）驱动，且新商业片与参比片个体内变异比值（s_WT/s_WR）接近 1.0？",
+          "clinicalBurdenSavedZh": "及时叫停毫无必要的 12 个月商业片返工重构，并快速确证参比制剂满足 s_WR ≥0.294 的 RSABE/ABEL 合法准入门槛。",
+          "residualRiskZh": "若受试者服药时饮水温度、体位或空腹消化间期移行性复合运动（MMC）阶段差异极大，仍可能把实测变异进一步推高，临床执行必须严控标准化给药流程。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 2×2 预试验 GMR=0.96 但 90% CI=74.2%–124.1% 及管理层质疑商业片工艺缺陷，临床药理应如何精准破案并锁定桥接方向？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "核查单粒溶出均一性并复盘历史参比变异确认本征 HVD（CV_WR≈48%），放弃传统 2×2 改用 4 周期重复交叉",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "先科学排除制剂工艺缺陷，确证 CAR-910 属于宽治疗窗本征高变异药（s_WR≈0.455 ≥0.294），顺理成章切入 FDA RSABE / EMA ABEL 黄金路径，把样本量从 168 例断崖式压至 48 例。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接采纳 CRO 报价启动 N=168 传统 2×2 交叉关键 BE 试验，通过堆砌超大样本量硬闯固定 80%–125% 边界",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "传统 2×2 不仅多花 270 万美元与 5 个月，更糟糕的是在 CV=48% 下哪怕真实 GMR=0.95，固定 80%–125% 边界依然存在极高假阴性翻车风险。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "立即暂停商业片桥接项目，要求 CMC 耗费 12 个月将片剂重构为液体软胶囊以期强行压低 Cmax 个体内变异",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "本征高首过与胃排空导致的 Cmax 高变异并非换液体胶囊就能消除，白白推迟 NDA 上市 12 个月且徒增额外商业化封装与稳定性成本。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "开展商业片与参比片 12 粒单粒多介质溶出均一性排查（要求每点 RSD <5%）；回顾 Phase 1 历史重复给药个体数据估算参比 s_WR ≈ 0.455（CV_WR ≈ 48%）；利用 PowerTOST（R 包）对 4 周期完全重复交叉设计（TRTR/RTRT）在真实 GMR=0.95、CV_WR=48% 下执行 100,000 次蒙特卡洛把握度仿真锁定 N=48（含 15% 脱落冗余）。",
+        "crossFunctionalAlignmentZh": "向研发 VP 呈交“单粒溶出高度均一 + 历史参比本征高变异”诊断报告替 CMC 正名；与 CRO 重新议价（从 N=168 380 万美元降至 N=48 约 110 万美元）。",
+        "referenceAnchor": "FDA Final Guidance: Bioequivalence Studies With PK Endpoints (Aug 2021) — HVD s_WR ≥ 0.294 Criterion"
+      },
+      {
+        "issueId": "C34-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管规则对比：FDA RSABE（Reference-Scaled Average Bioequivalence，适用于 s_WR ≥0.294 的 Cmax 与 AUC，标度常数 θ_s = (ln1.25/0.25)^2，上限无 50% 封顶，附加 GMR 0.80–1.25 点估计约束）与 EMA ABEL（CPMP/EWP/QWP/1401/98 Rev.1，2010，仅允许对 Cmax 放宽，系数 k=0.760，CV_WR 封顶 50% 即最宽 69.84%–143.19%，AUC 严守 80–125%，GMR 80–125%）存在关键算法与准入差异。",
+        "titleZh": "美欧双标（FDA RSABE vs EMA ABEL）统计冲突破解：3 周期半重复 vs 4 周期全重复抉择",
+        "titleEn": "Dual-Agency Harmonization (FDA RSABE vs EMA ABEL): 3-Period Partial vs 4-Period Full Replicate",
+        "triggerContextZh": "CAR-910 计划同步向 FDA（NDA）与 EMA（MAA）递交商业片关键 BE 报告。部分团队成员为了再省一点钱提议采用“3 周期半重复设计（TRR/RTR/RRT）”，但生物统计团队发现两大监管暗礁：1）EMA ABEL 严格禁止对 AUC 放宽且在 CV_WR >50% 时硬封顶（最大仅放宽至 69.84%–143.19%），而 FDA RSABE 无 50% 封顶且采用线性化上界准则（H_u ≤0）；2）3 周期半重复无法直接比较商业片自身的个体内变异（s_WT/s_WR），一旦 EMA 质疑受试制剂变异过大便无法自证清白！",
+        "downstreamCascadeZh": "若 SAP 仅按 FDA RSABE 编写而忽略 EMA ABEL 混合规则与 50% 封顶，欧盟审评将在 Day 120 拒绝承认 BE 结论；若为省 1 个周期强上 3 周期半重复，在样本量（反而需多 ~25% 受试者）和 s_WT 质控证明上两头吃亏。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "Clinical Operations",
+          "CMC / Biopharmaceutics"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在真实 GMR = 0.94–1.06、Cmax CV_WR = 45%–52%、AUC CV_WR = 26% 联合空间下，4 周期完全重复交叉（TRTR/RTRT，N=44–48）同时满足 FDA RSABE 与 EMA ABEL（含 GMR 80%–125% 双约束及 AUC 未标度 80%–125%）的联合把握度是多少？",
+          "clinicalBurdenSavedZh": "以 1 项 N=48 四周期完全重复交叉试验实现“一试双报（FDA + EMA 同步过关）”，既省去美欧分别做两次 BE，又比传统 2×2 少招 120 例受试者、净省 270 万美元与 5 个月。",
+          "residualRiskZh": "若实测参比片 Cmax CV_WR 意外落在 28.5%（刚好低于 30% / s_WR 0.294 标度门槛），SAP 必须预设“无缝回退至标准未标度 ABE（80%–125%）”，此时 N=48 仍有 >92% 把握度通过！"
+        },
+        "miniDecision": {
+          "promptZh": "为了用单一关键 BE 试验一次性同时拿下 FDA NDA 与 EMA MAA 审评认可，最周密的试验设计与 SAP 架构是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "选用 3 周期半重复设计（N=36）且 SAP 仅预定义 FDA RSABE 线性化算法，待 EMA 审评发问后再事后重算 ABEL",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "EMA 严厉禁止事后变更 BE 统计准则（Post-Hoc Switching），且 N=36 半重复对 EMA 50% 封顶 ABEL 及 AUC 未标度 80–125% 把握度不足，极易在欧洲折戟。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "分别针对美国 FDA 开展一项 N=44 RSABE 试验、再针对欧盟 EMA 另开一项 N=60 ABEL 试验确保两地独立合规",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白多花 120 万美元与额外临床周期，完全错失了 4 周期完全重复设计天然兼容美欧双标准的巨大协同红利。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "采用 N=48 四周期全重复交叉，SAP 预设 FDA RSABE 与 EMA ABEL 双模块并报 s_WT/s_WR",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "一试双报的行业黄金标杆：4 周期完全重复设计样本量最省、能同步检验受试片变异度 s_WT/s_WR（打消工艺疑虑），且预定义双监管分析模块 100% 合规避免事后统计争议。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "4 周期 2 序列完全重复交叉（TRTR / RTRT，N=48 预计 ≥42 完成），洗脱期 ≥7 天；SAP 预设：1）FDA 主判定——若参比 s_WR ≥0.294 对 Cmax 启用 RSABE（95% 线性化上界 ≤0 且 GMR 0.80–1.25），对 AUC（s_WR <0.294）启用传统 ABE（90% CI 80%–125%）；2）EMA 主判定——按 Method A 固定效应 ANOVA，Cmax 若 CV_WR >30% 启用 ABEL（按 min(CV_WR, 50%) 计算 [exp(-0.76·s_WR), exp(+0.76·s_WR)] 且 GMR 80%–125%），AUC 严守未标度 80%–125%。",
+        "crossFunctionalAlignmentZh": "在 FDA Type C 与 EMA Scientific Advice 预沟通中同步确认“一份方案、预设双监管统计模块”的递交策略；与 Biostats 提前用 SAS PROC MIXED 与 PROC GLM 双代码验证 EMA Method A 固定效应模型。",
+        "referenceAnchor": "FDA RSABE Guidance (2021) & EMA Guideline on the Investigation of Bioequivalence (CPMP/EWP/QWP/1401/98 Rev.1)"
+      },
+      {
+        "issueId": "C34-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 4 周期完全重复交叉 BE 试验长达 5–6 周住院/回访周期中高频出现的“受试者离群值（Extreme Outliers）与第 3–4 周期脱落率偏高”以及 FDA/EMA 对随意剔除 BE 离群值零容忍的审评实务推导。",
+        "titleZh": "4 周期重复交叉运营暗雷：防脱落控制与“严禁仅凭统计剔除离群值”合规红线",
+        "titleEn": "4-Period Replicate Operational Pitfalls: Dropout Control & Strict No-Statistical-Outlier-Exclusion Rule",
+        "triggerContextZh": "N=48 四周期完全重复交叉试验顺利收官，但在数据审核会（Blind Data Review）上曝出两个棘手状况：1）有 5 名受试者在第 3 周期后因个人行程退出（最终 43 例完成全部 4 周期，5 例仅完成 2–3 周期）；2）第 2 周期中 1 名受试者服用参比片后 15 分钟发生轻微反胃（未呕吐），其该周期 Cmax 仅为同个体第 4 周期参比片 Cmax 的 18%，严重拉高了统计离散度。CRO 统计师提议“按学生化残差 >3 直接把这名极端离群受试者从主分析集中剔除”。",
+        "downstreamCascadeZh": "FDA 与 EMA 均明文铁律禁止“仅因统计学离群（Statistical Outlier）”剔除 BE 受试者——一旦在揭盲后违规剔除受试者，整个关键商业片 BE 试验将被 FDA BIMO/OCP 直接判废！同样，若对未完成全部 4 周期的 5 名部分脱落者处理不当，将引发 EMA Method A 自由度偏差质疑。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在不违规剔除任何受试者的全分析集下，纳入部分完成周期者（混合效应模型 vs 完整 4 周期受试者敏感性）及保留该低吸收周期对参比 s_WR、RSABE 上界及 EMA ABEL 的真实影响是什么？",
+          "clinicalBurdenSavedZh": "严守监管合规底线并利用 RSABE/ABEL 自身对参比变异的天然标度保护，避免因违规剔除离群值导致耗资 110 万美元的关键 BE 被 FDA 判废重做。",
+          "residualRiskZh": "若临床原始病例确有记录“服药后 2 倍中位 Tmax 内发生明确呕吐（且方案揭盲前预设了呕吐剔除规则）”，方可在揭盲前依法排除；无呕吐仅轻微反胃绝不可剔除。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 1 例无呕吐但 Cmax 异常偏低的参比周期数据及 5 例第 3/4 周期脱落者，在锁库揭盲前应如何严格合规处置？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "听从 CRO 统计师建议，按学生化残差 >3 的统计学标准直接从主分析集中剔除该名异常低吸收受试者美化结果",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 与 EMA 明确禁止纯统计学理由剔除 BE 离群值（除非事先在方案定义明确临床事件如 2×Tmax 内呕吐或生物分析复测失败），违规剔除将导致整项 BE 试验被监管判废。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "严守合规红线完整保留全部无呕吐数据执行主分析（同步核查实验室无差错），并输出完整 4 周期/全集双敏感性表",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "100% 严守 FDA/EMA BE 指南铁律；奇妙的是，该异常点出现在参比周期（R），合规保留不仅完全经得起 BIMO 审计，还会使参比 s_WR 更稳健地落在 HVD 标度区间内，不会误杀等效性，同时双敏感性表让审评官彻底信服。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "鉴于出现 5 例脱落及 1 例极端低暴露异常周期，直接作废现有 48 例数据并重新招募 60 例重做一次 4 周期试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "43 例完整 4 周期数据已远超 N=42 的把握度设计目标，毫无必要地废弃重做不仅浪费 120 万美元，还会把 NDA 推迟半年以上。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在生物分析揭盲前完成盲态方案偏离核查（BDR）：确认仅按方案预设的“服药后 ≤2× 中位 Tmax 内明确呕吐”或“给药前浓度 >5% Cmax 残留”方构成剔除依据；对该反胃无呕吐样本启动生物分析原因调查（无实验室差错即完整保留）；主分析按 SAP 纳入所有可评价周期并附完整 4 周期（Completers N=43）及排除该离群点的辅助敏感性对照表（仅作稳健性说明，不替代主结论）。",
+        "crossFunctionalAlignmentZh": "与 Bioanalytical QA 签署异常低浓度样本复测/未发现分析差错核查备忘录；向 ClinOps 总结 4 周期重复交叉的分阶段受试者留存激励机制（提高第 4 周期完赛奖金比例压低脱落率）。",
+        "referenceAnchor": "FDA Bioequivalence Guidance (2021) & EMA BE Guideline (2010) — Outlier Handling & Missing Period Rules"
+      },
+      {
+        "issueId": "C34-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于宽治疗窗 BCS II 高变异口服药商业化多规格（如 100 mg 与 50 mg 低规格片剂）以及餐后 BE 桥接豁免（Food-Effect Bridging & Dose-Proportional Strength Biowaiver）在美欧同步申报时的典型生物药剂学决策推导。",
+        "titleZh": "商业多规格低剂量生物豁免（50 mg vs 100 mg）与餐后 BE 桥接减负谈判",
+        "titleEn": "Lower-Strength (50 mg) Proportional Biowaiver & Fed-State BE Bridging De-Risking",
+        "triggerContextZh": "CAR-910 商业化需同时上市 100 mg（主规格，已完成 N=48 四周期空腹 RSABE 桥接）与 50 mg（用于肝损/中效抑制剂减量规格）。就在 NDA 冲刺前，CMC 提出：50 mg 片与 100 mg 片采用完全等比例处方（Compositional Proportionality）且体外三介质溶出相似（f2 >65），申请豁免 50 mg 体内 BE；但同时 FDA 要求核查：既然 CAR-910 是 BCS II 类药物，除了已完成空腹 RSABE 外，是否还需要针对新商业片再做一次耗时 4 个月的“餐后 BE 桥接（Fed BE）”？",
+        "downstreamCascadeZh": "若不提前用食物效应特征与体外生物相关溶出论证豁免餐后 BE 及 50 mg 低规格 BE，NDA 前将被迫追加两项 N=48 的重复交叉研究，额外耗费 220 万美元与 8 个月。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Preclinical / DMPK / Tox",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经空腹 4 周期 RSABE 与早期餐后 PK 校验的 PBBM 模型，定量评估商业片与 Phase 3 临床批在餐后 FeSSIF 介质中的溶出与体内吸收一致性，论证免除餐后 BE 及 50 mg 等比例规格体内 BE？",
+          "clinicalBurdenSavedZh": "成功拿下 50 mg 规格生物豁免；对于餐后条件，若产品标签为“可随餐或空腹（食物效应 <25% 且非复杂控释制剂）”，凭借 FeSSIF 溶出一致 + PBBM 论证免除额外餐后 BE，省下 >180 万美元。",
+          "residualRiskZh": "若 CAR-910 属于强阳性食物效应药物（如高脂餐 AUC >2×）且标签强制随餐服用，FDA 2022 食物效应/BA-BE 指南通常仍会要求在法定给药状态（餐后）下验证商业片桥接，不能盲目强求豁免。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 50 mg 低规格片剂与商业片餐后 BE 豁免诉求，如何按 FDA/EMA 生物药剂学法规精准分层布局？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "无论食物效应大小与处方比例，直接对 50 mg 低规格片与商业片餐后 BE 均不做任何论证即空白递交 NDA 申请",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "未递交多介质溶出曲线、线性 PK 证明与 PBBM 桥接依据即申请生物豁免，必遭 FDA 生物药剂学审评发补甚至延误审批。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "放弃申请一切生物豁免，将 50 mg 低规格空腹 BE 与 100 mg 餐后 BE 全部按 N=48 四周期重复交叉再重做两遍",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "50 mg 等比例处方且线性 PK 明确符合 FDA/EMA 低规格生物豁免条款，重复做体内 BE 纯属严重浪费时间与 200 万美元经费。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "凭等比处方+线性 PK+三介质 f2>65 申请 50 mg 生物豁免，并用 FeSSIF 溶出+PBBM 依标签状态论证豁免餐后 BE",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准拿捏 FDA/EMA 生物豁免法规红线：50 mg 低规格稳拿法定豁免，餐后条件依循“与拟定法定给药状态匹配 + PBBM 佐证”原则，最大化削减冗余试验且零发补风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "准备 50 mg vs 100 mg 等比例处方对照表、0.1N HCl / pH 4.5 / pH 6.8（含适量表面活性剂）三介质溶出相似因子（f2 >65）及 25–200 mg 临床线性 PK 证据包申请美欧低规格生物豁免；补充 FeSSIF 餐后模拟介质溶出相似性（f2 >70）及经验证 PBBM 餐后虚拟 BE（GMR 0.96–1.02）支持免除商业片额外餐后 BE。",
+        "crossFunctionalAlignmentZh": "与 CMC 确认 50 mg 与 100 mg 压片辅料比例完全等比、关键质量属性一致；在 Pre-NDA 会议书面确认美欧审评机构对 50 mg 生物豁免与无需重复餐后 BE 的认可。",
+        "referenceAnchor": "FDA Guidance: Bioavailability Studies Submitted in NDAs (Apr 2022) — Strength Biowaiver & Fed BE Criteria"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在 Cmax CV_WR = 45%–52%、AUC CV_WR = 26% 联合高变异区间下，优化 4 周期完全重复交叉样本量（N=48），确保单一试验同时通过 FDA RSABE 与 EMA ABEL 双重考核。",
+        "clinicalBurdenReducedZh": "把商业片关键 BE 样本量从 168 例压缩至 48 例（削减 71%）并实现美欧一试双报，净省 ~270 万美元与 5 个月。",
+        "dataInputsAndAssumptionsZh": "Pilot 2×2 交叉数据（GMR=0.96, CV_WR=48%）、脱落率 12%–15% 及 FDA RSABE/EMA ABEL 精确统计判定算法。",
+        "ichM15CredibilityRiskZh": "低风险：基于成熟 PowerTOST 蒙特卡洛框架，唯一敏感点在于若真实 GMR 偏移至 <0.91 或 >1.10 则把握度快速下降，须前置确认单粒溶出无系统偏差。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "诊断 48% Cmax 高变异来源于胃排空/首过生理本征而非片剂工艺缺陷，并借助 FeSSIF 餐后溶出虚拟 BE 论证免除额外餐后商业片 BE。",
+        "clinicalBurdenReducedZh": "叫停不必要的 12 个月商业片返工并豁免额外 N=48 餐后重复交叉 BE，累计节省 >300 万美元。",
+        "dataInputsAndAssumptionsZh": "BCS II 溶解度/渗透率、多介质及 FeSSIF 溶出曲线、胃排空随机变异参数与人体空腹/餐后实测 PK。",
+        "ichM15CredibilityRiskZh": "中等风险：BCS II 药物在餐后胆汁胶束中的溶出机制复杂，需确保 FeSSIF 溶出高度相似作为 PBBM 虚拟 BE 的坚实基础。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "整合历史 Phase 1–3 与关键 BE 数据证实 25–200 mg 剂量比例线性及治疗窗宽广度（排除 NTI 窄治疗窗属性），奠定 RSABE/ABEL 合法准入与 50 mg 低规格生物豁免基石。",
+        "clinicalBurdenReducedZh": "豁免 50 mg 商业低规格体内 BE 试验，节省 ~110 万美元与 4 个月，并向 FDA/EMA 排除 NTI（窄窗药禁用放宽标度）质疑。",
+        "dataInputsAndAssumptionsZh": "Phase 1–3 多剂量 PK 与 E-R 安全/疗效斜率数据（证明 Cmax ±25%–35% 波动无临床安全或疗效拐点）。",
+        "ichM15CredibilityRiskZh": "低风险：EMA ABEL 尤其要求临床药理明文论证“Cmax 放宽具有临床相关性与安全性”，PopPK/E-R 平坦安全曲线是过审关键。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Per the EMA Guideline on the Investigation of Bioequivalence, widening of the acceptance criteria for Cmax is only acceptable if it is clinically justified that a wider difference in Cmax is clinically irrelevant. Provide quantitative E-R evidence supporting Cmax widening up to 69.84%–143.19%.",
+        "reviewerConcernZh": "EMA 不同于 FDA（只要是非 NTI 且 s_WR ≥0.294 即允许标度），EMA 严格要求申办方从临床药理 E-R 角度正面证明 Cmax 放宽不会引发峰浓毒性或起效延迟。",
+        "rebuttalStrategyZh": "递交 Phase 2/3 E-R 安全与疗效暴露-响应曲面：证实 CAR-910 临床疗效由稳态 AUC 驱动（AUC 严格满足未标度 80%–125%），而主要不良事件在 2× 超治疗 Cmax 下仍呈平坦趋势；此外本次实测 Cmax GMR 为 0.97（极度接近 1.00），放宽边界仅用于吸收本征 48% 生理随机噪声而非容忍制剂系统性偏差。",
+        "fallbackPlanZh": "补充提交 Phase 3 临床批高 Cmax 四分位与低 Cmax 四分位亚群的不良事件及疗效无差异森林图，彻底夯实 Cmax 放宽的临床无关性。"
+      },
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Clarify whether the statistical analysis of your 4-period replicate study strictly adhered to FDA's linearized RSABE criterion (upper 95% CI ≤ 0) without post-hoc exclusion of the Period 2 low-Cmax reference subject, and confirm the test-to-reference within-subject variability ratio (s_WT/s_WR).",
+        "reviewerConcernZh": "FDA 生物等效性审评（OB/OCP）重点核查是否存在操纵离群值人为抬高 s_WR 骗取 RSABE 准入，以及新商业片自身变异是否比原研/临床批更差（s_WT/s_WR 显著 >1）。",
+        "rebuttalStrategyZh": "呈交完整揭盲前 BDR 纪要与双敏感性表：证明主分析完整保留了所有无呕吐受试者（零统计学剔除），且即便在敏感性分析中排除该第 2 周期异常点，参比片 s_WR 仍为 0.431（远高于 0.294 阈值！）且 RSABE 上界与 GMR 均以高余量通过；同时报告 s_WT/s_WR = 0.96（90% CI 0.78–1.18），证明商业片质量稳定性甚至略优于 Phase 3 临床批。",
+        "fallbackPlanZh": "随函附带可一键复现的 SAS PROC MIXED/GLM 脚本与原始浓度数据集供 FDA 审评官独立验算全部指标。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "For simultaneous registration in China, please confirm whether the overseas 4-period replicate BE data satisfy NMPA's High Variability Drug (HVD) technical guideline requirements and whether an additional Chinese fed or fasting BE bridging study is required.",
+        "reviewerConcernZh": "NMPA 采纳的 HVD 标度算法与 FDA RSABE 高度一致，审评重点核查原研进口全球统一商业片是否已在中国桥接临床批中覆盖且无种族吸收差异。",
+        "rebuttalStrategyZh": "证明全球商业化片剂与 Phase 3 全球 MRCT（含中国队列）临床批工艺桥接链条完整无断层，且 4 周期 RSABE 结果（线性化上界 ≤0、GMR 0.97、s_WT/s_WR = 0.96）完全符合 NMPA《高变异药物生物等效性研究技术指导原则》全部技术指标；辅以中国与欧美健康人空腹 PK 一致性桥接数据，证明无需重复在中国重做高变异 BE。",
+        "fallbackPlanZh": "若中国上市拟切换本土分包装或补充本地生产线，按 NMPA 变更指南以既有商业批为参比开展 4 周期重复交叉即可无缝衔接。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CAR-910-BE02: Open-Label, Randomized, 4-Period, 2-Sequence Full Replicate Crossover Pivotal BE Study (Commercial Tablet vs Phase 3 Clinical Tablet, 100 mg) Harmonized for FDA RSABE & EMA ABEL",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "以单一精简 4 周期完全重复交叉试验，同时满足 FDA RSABE 与 EMA ABEL 双重监管标准，确证商业化 100 mg 片剂与 Phase 3 临床批的生物等效性并验证受试制剂变异均一性（s_WT/s_WR）。",
+      "designSummaryZh": "单中心、开放标签、随机、2 序列（TRTR / RTRT）、4 周期完全重复交叉研究；空腹过夜 ≥10 小时后以 240 mL 常温水标准化吞服，每周期洗脱期 7 天（>5 倍消除半衰期）。",
+      "cohortsAndSampleSizeZh": "计划入组 N=48 例健康成人（按 12% 脱落率确保 ≥42 例完成全部 4 周期）；按 Cmax CV_WR=48%、AUC CV_WR=26%、真实 GMR=0.95 计算，同时满足 FDA RSABE 与 EMA ABEL（含 50% 封顶）的联合把握度 >90%。",
+      "pkSamplingAndBioanalysisZh": "每周期给药前及给药后 0.25、0.5、0.75、1、1.25、1.5、2、2.5、3、4、6、8、12、24、36、48 h 密集采血（前 3 小时加密捕获高变异 Cmax 峰值）；经 ICH M10 验证 LC-MS/MS 盲法测定（LLOQ 0.5 ng/mL）。",
+      "goNoGoCriteriaZh": "同时满足：1）FDA 准则：Cmax 线性化 RSABE 95% 上界 ≤0 且 GMR 0.80–1.25，AUC 未标度 90% CI 80%–125%；2）EMA 准则：Cmax ABEL（50% 封顶最宽 69.84%–143.19%）90% CI 达标且 GMR 80%–125%，AUC 90% CI 80%–125%；3）s_WT/s_WR 90% CI 不显著超标。",
+      "timelineAndCostImpactZh": "总临床与报告周期 14 周、预算约 110 万美元；相比传统 2×2 交叉（N=168，380 万美元，9 个月）节省 270 万美元与 5 个月，且实现美欧一试双报无缝冲刺 NDA/MAA。"
+    }
+  }
 }

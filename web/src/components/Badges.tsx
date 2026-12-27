@@ -1,6 +1,30 @@
 import React from 'react';
-import { ShieldCheck, FlaskConical, BookOpen } from 'lucide-react';
-import type { VerificationStatus, ProvenanceTag } from '@library/schema/schemas';
+import { ShieldCheck, FlaskConical, BookOpen, Sparkles } from 'lucide-react';
+import type {
+  VerificationStatus,
+  ProvenanceTag,
+  IssueProvenance,
+} from '@library/schema/schemas';
+
+export const IssueProvenanceBadge: React.FC<{
+  tag: IssueProvenance;
+  compact?: boolean;
+}> = ({ tag, compact = false }) => {
+  if (tag === 'VERIFIED_REAL_WORLD_EVENT') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-600/25">
+        <ShieldCheck className="h-3 w-3 shrink-0" />
+        {compact ? '真实已发生' : '真实已发生先例 · Verified'}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/25">
+      <Sparkles className="h-3 w-3 shrink-0" />
+      {compact ? '高概率推演' : '高概率可能发生场景 · Derived'}
+    </span>
+  );
+};
 
 export const VerificationBadge: React.FC<{
   status: VerificationStatus;

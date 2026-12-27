@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C32-ISS-1",
+        "stage": "Phase 1",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：ICH M12（2024 年 5 月终稿）正式将血浆内源性粪卟啉-I（CP-I）确立为 OATP1B1/1B3 临床抑制去风险的核心生物标志物（AUCR/CmaxR <1.25 排除显著 OATP1B 抑制）；但 FDA 与 ICH M12 同时严格强调 CP-I 对光极度敏感、存在内源性基线与饮食/昼夜节律波动，必须使用经验证的高灵敏 LC-MS/MS 方法并执行严格避光与时间匹配基线校正。",
+        "titleZh": "FIH 内源性 CP-I 生物分析避光防降解与时间匹配基线（Time-Matched Baseline）验证",
+        "titleEn": "FIH Endogenous CP-I Light-Protection Validation & Time-Matched Baseline Qualification",
+        "triggerContextZh": "MET-605（心代谢口服小分子，>65% 目标患者合并他汀）在体外出现 OATP1B1 R=3.2、OATP1B3 R=2.0 强红线信号。临床药理巧妙地在 Phase 1 MAD（100 mg 与 300 mg QD）中低成本嵌入了血浆 CP-I 采样，测得 CP-I AUCR 分别为 1.12 与 1.18（<1.25 阴性阈值！）。但内部 QA 审计发现：早期 300 mg 队列仅采了 Day 1 给药前单点基线而未做 Day -1 24 小时时间匹配基线，且部分采血管未包锡箔纸避光，可能因卟啉光解人为压低了 CP-I 真实增幅！",
+        "downstreamCascadeZh": "若监管机构发现 CP-I 采样未做严格避光稳定性验证与替代基质/同位素内标校正，整份极具价值的 Phase 1 CP-I 阴性数据将被判作废，导致 Phase 2 被迫全面禁用辛伐他汀/匹伐他汀/瑞舒伐他汀，丧失 65% 心代谢受试者入组池。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Preclinical / DMPK / Tox",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经验证的 CP-I 动力学模型与避光复测数据，能否定量评估 MET-605 在临床 100 mg 与 3× 超治疗剂量（300 mg）下的体内 OATP1B1/1B3 真实 Ki,u 并界定安全边界？",
+          "clinicalBurdenSavedZh": "以 1 次低成本扩展队列合规 CP-I 确认（嵌入既有 Phase 1b 仅增费 15 万美元）彻底排除 OATP1B 假阳性，解救 Phase 2 非 BCRP 他汀（如普伐他汀、匹伐他汀、辛伐他汀）入组，避免入组延迟 10 个月。",
+          "residualRiskZh": "即使 CP-I 100% 证实无肝 OATP1B 抑制，也绝不能用来排除同时伴随的肠道 BCRP 强抑制风险（Igut/IC50 = 48）。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 QA 曝光的早期 CP-I 样本缺乏避光保护与 24h 时间匹配基线缺陷，临床药理应如何抢救 CP-I 监管证据效力？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "忽略早期采样避光与基线匹配瑕疵，直接将 1.12/1.18 原始读数包装递交 FDA 申请免除全部他汀 DDI 试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "CP-I 遇光迅速降解是 FDA 生物分析审评官熟知的高频稽查点，且未排除 BCRP 暗雷即申请免除全部他汀 DDI 必遭严厉驳回。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "补齐琥珀避光管 CP-I 全验证与 Day -1 24h 时间匹配基线复核夯实 OATP1B 阴性，同步单列 BCRP 临床评价",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完全对标 ICH M12（2024）对内源性生物标志物方法学验证与基线控制的硬标准，既彻底夯实 OATP1B 阴性铁证，又清醒隔离肠道 BCRP 独立风险。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "彻底放弃使用内源性 CP-I 生物标志物，退回传统老路分别开展匹伐他汀、普伐他汀与瑞舒伐他汀三项独立试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "重复开展三项他汀试验耗资超 350 万美元并浪费 1 年时间，白白丢弃了 ICH M12（2024）赋予 CP-I 去风险的核心效率红利。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "执行符合 FDA/ICH M10 生物分析指南的 CP-I LC-MS/MS 全验证（15N4-CP-I 稳定同位素内标、脱脂血浆替代基质平行性、全程黄光/琥珀管避光处理下 4h 室温及 3 次冻融稳定性偏差 <10%）；采集 Day -1（基线）与稳态 Day 10 的 0–24h 8 点时间匹配曲线计算校正后 CP-I AUCR 与 CmaxR。",
+        "crossFunctionalAlignmentZh": "与 Bioanalytical 联合签署 CP-I 方法学验证报告与避光采血盒发放 SOP；向 ClinOps 下发含避光离心套管的标准中心实验室工具包。",
+        "referenceAnchor": "ICH M12 Drug Interaction Studies Final (May 2024) — Endogenous Biomarkers (CP-I) for OATP1B"
+      },
+      {
+        "issueId": "C32-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Crestor（Rosuvastatin, NDA 021366）是经典的 OATP1B1 + 肠道 BCRP 双重底物（环孢素双抑使其 AUC 飙升 7×、Cmax 飙升 11×），而 CP-I 仅反映肝 OATP1B1/1B3 而不反映肠道 BCRP！ICH M12（2024）与 FDA 审评反复警示：当 Igut/IC50 ≥10（本案高达 48）时，即便 CP-I 呈阴性（1.12×），绝不可豁免瑞舒伐他汀或柳氮磺吡啶肠道 BCRP 临床 DDI 试验。",
+        "titleZh": "识破肠道 BCRP 暗雷（Igut/IC50 = 48）：为何 CP-I 阴性绝不能豁免瑞舒伐他汀 DDI？",
+        "titleEn": "Unmasking the Intestinal BCRP Trap (Igut/IC50 = 48): Why Negative CP-I Cannot Waive Rosuvastatin DDI",
+        "triggerContextZh": "管理层看到合规复测的 CP-I AUCR 依然稳稳停在 1.12（100 mg）与 1.18（300 mg），欢呼雀跃，要求临床药理立即援引 ICH M12 豁免瑞舒伐他汀临床 DDI 试验，并在 Phase 2 全面放开所有他汀（包括瑞舒伐他汀 20–40 mg）不限剂量入组。但 DMPK 报告第 18 页角落躺着一个致命数字：MET-605 体外 BCRP IC50 = 1.8 µM，按 100 mg 口服计算肠道 Igut/IC50 高达 48（远超 ICH M12 ≥10 阈值！）。",
+        "downstreamCascadeZh": "瑞舒伐他汀在肠道高度依赖 BCRP 外排限制吸收（FG,BCRP 贡献约 2–3 倍暴露压制）。若仅凭 CP-I 阴性就豁免瑞舒伐他汀试验并放任高剂量瑞舒伐他汀入组，一旦 MET-605 强抑肠道 BCRP 使瑞舒伐他汀 AUC 飙升 2.5–3.5 倍，Phase 2/3 将爆发严重横纹肌溶解症（Rhabdomyolysis）与肌酸激酶（CK）飙升！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在已由 CP-I 锁定“肝脏 OATP1B 抑制接近零”的前提下，单独肠道 BCRP 强抑制（Igut/IC50 = 48）会将瑞舒伐他汀与非 BCRP 他汀（如匹伐他汀/普伐他汀）的暴露分别推高多少倍？",
+          "clinicalBurdenSavedZh": "立即放行 Phase 2 全部非 BCRP 他汀（阿托伐他汀低中量、匹伐他汀、普伐他汀、辛伐他汀，占他汀人群 >65%）保住入组速度，同时集中火力只开展 1 项精准瑞舒伐他汀+CP-I 联合基因分型临床试验，一箭双雕。",
+          "residualRiskZh": "瑞舒伐他汀的 BCRP 敏感度在携带 ABCG2 c.421C>A（Q141K）功能缺失突变的受试者（东亚人高达 30%–35%）中会被显著钝化，若临床 DDI 试验不控制基因型会低估野生型人群的真实增幅。"
+        },
+        "miniDecision": {
+          "promptZh": "面对管理层力主凭 CP-I = 1.12 豁免瑞舒伐他汀 DDI 的压力与 Igut/IC50 = 48 的 BCRP 红线，临床药理应如何拍板？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "否决豁免：先凭 CP-I 放开非 BCRP 他汀，暂限瑞舒伐他汀 ≤10 mg 并做基因分型 DDI",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准分离两大转运体通路：既兑现了 CP-I 对 OATP1B 的去风险价值（快速释放 Phase 2 多数他汀患者），又严守 ICH M12 对高肠道 BCRP（Igut/IC50=48）的科学底线，用 1 项双效研究同时定标 BCRP 效应与 OATP1B 无影响。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "顺从管理层凭 CP-I=1.12 豁免瑞舒伐他汀试验，全面放开 Phase 2 瑞舒伐他汀 40 mg 自由合用并仅靠问卷监测",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "CP-I 不是 BCRP 底物，Igut/IC50=48 意味着极高概率存在 2–3 倍瑞舒伐他汀暴露跃升，在 40 mg 顶量下极易诱发致死性横纹肌溶解且 NDA 必被 FDA 发补。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为彻底规避一切他汀肌病风险，在 Phase 2/3 中全面禁用所有他汀类药物并准备在未来 USPI 挂上全他汀禁忌",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在超过 65% 目标心代谢患者长期服用他汀的现实下，全禁他汀等于自杀式放弃商业前景，且完全辜负了 CP-I 阴性（无 OATP1B 抑制）的极佳分子特性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在健康人开展单序列交叉瑞舒伐他汀 10 mg DDI 试验（N=20，排除 ABCG2 c.421C>A 与 SLCO1B1 c.521T>C 纯合突变者以最大化检测灵敏度），同步采样测定瑞舒伐他汀 PK 与合规避光 CP-I 曲线；若瑞舒伐他汀 AUCR = 2.1× 而 CP-I AUCR = 1.11×，则铁证纯肠道 BCRP 机制并精准定标瑞舒伐他汀上限 10–20 mg QD、其余非 BCRP 他汀全免限制。",
+        "crossFunctionalAlignmentZh": "用一张“OATP1B vs BCRP 双转运体底物分流图”向 CEO 与医学团队清晰展示为何必须做瑞舒伐他汀但可立刻解禁其他他汀；与 ClinOps 迅速放宽 Phase 2 他汀入选条款。",
+        "referenceAnchor": "Crestor NDA 021366 (OATP1B1/BCRP Probe) & ICH M12 (2024) Transporter Biomarker Scope"
+      },
+      {
+        "issueId": "C32-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高肠道 BCRP 抑制剂（Igut/IC50=48）若被确证使瑞舒伐他汀 AUC 上升 ~2.2 倍后，临床药理与制剂团队常通过“早晚错峰服药（如 MET-605 早餐服、瑞舒伐他汀睡前服，间隔 ≥10–12 小时）”利用肠道高腔内浓度快速排空特性大幅削弱 BCRP 抑制效应的生物药剂学实战推导。",
+        "titleZh": "肠道 BCRP 瞬时峰抑破解术：错峰给药（Staggered Dosing）缓解瑞舒伐他汀 2.2× 增幅",
+        "titleEn": "Overcoming Intestinal BCRP Peak Inhibition: Staggered Dosing to Attenuate Rosuvastatin 2.2× Spike",
+        "triggerContextZh": "瑞舒伐他汀临床 DDI 结果出炉：与 MET-605 100 mg 同时吞服时，瑞舒伐他汀 Cmax 上升 2.6×、AUC 上升 2.1×（同步 CP-I 仅 1.11×，铁证为纯肠道局部 BCRP 抑制！）。Commercial 团队忧心瑞舒伐他汀在心代谢患者中市占率极高，若 USPI 被迫将瑞舒伐他汀限死在 10 mg QD，会削弱产品相对竞品的处方便利性；而临床药理敏锐注意到 MET-605 吸收极快（Tmax = 1.5 h），4 小时后肠腔药物浓度即跌破 BCRP IC50！",
+        "downstreamCascadeZh": "若未探索错峰给药即仓促接受瑞舒伐他汀严格限额标签，将损失高危冠心病强化降脂人群（需瑞舒伐他汀 20–40 mg）的联合处方份额；反之若能在极小试验中证实间隔 4–10 小时即可将瑞舒伐他汀 AUCR 压回 <1.25，便可拿下近乎无限制的清洁标签！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用 Simcyp 肠道多房室（ADAM）模型模拟 MET-605 吞服后 0h、2h、4h、8h 肠腔游离浓度衰减轨迹，精确预测间隔几小时服用瑞舒伐他汀即可使肠道 BCRP 抑制率从 80% 骤降至 <15%？",
+          "clinicalBurdenSavedZh": "以 PBPK 精准锁定单一最优错峰间隔（如间隔 ≥4 小时或晚间服他汀），直接嵌套进原瑞舒伐他汀研究的第 3 扩展周期（仅增费 22 万美元），避免后期另起炉灶重开大型试验。",
+          "residualRiskZh": "若 MET-605 存在显著胆汁排泄-肠肝循环，晚期再次进入肠腔的原药或代谢物仍可能造成延迟 BCRP 抑制，需用实测错峰周期验证排除。"
+        },
+        "miniDecision": {
+          "promptZh": "证实同时服药导致纯肠道 BCRP 介导的瑞舒伐他汀 2.1× 增幅后，如何通过临床药理智慧夺回高剂量瑞舒伐他汀的联合处方权？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接接受 USPI 将瑞舒伐他汀永久锁死在 10 mg 剂量上限，放弃任何早晚错峰服药的临床药理探索",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白放弃了肠道局部可逆 BCRP 抑制最经典的生理破解工具（错峰给药），使需要 20–40 mg 强化降脂的心血管高危患者被迫换药。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅凭肠道 ADAM-PBPK 模拟曲线向 FDA 申请在说明书写入“间隔 4 小时可合用 40 mg 瑞舒伐他汀”，不做人体实测",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA OCP 对仅靠 PBPK 论证肠道转运体错峰给药消除 DDI 的接受度极低（肠腔排空与胆汁再分泌高度变异性大），必须提供小样本人体实测周期闭环。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "用 ADAM-PBPK 锁定 ≥4 小时最优错峰间隔，在原研究追加第 3 错峰周期实测验证 AUCR <1.25 夺回高剂量标签",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "以极低增量成本（~22 万美元、4 周）将“早晚分服”这一心血管患者天然服药习惯转化为经临床实测的清洁 USPI 标签，既免限瑞舒伐他汀高剂量又确保绝对安全。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在瑞舒伐他汀 DDI 试验中预设第 3 周期（Period 3：早 8:00 服 MET-605 100 mg，晚 8:00 或 4 小时后服瑞舒伐他汀 10 mg，N=18）；若 Period 3 vs Period 1 的瑞舒伐他汀 AUC 与 Cmax GMR 90% CI 落在 0.80–1.25（或点估计 ≤1.25），即证实肠道 BCRP 抑制完全消除。",
+        "crossFunctionalAlignmentZh": "与 Commercial 核对心代谢患者“早晨服基础代谢药 + 晚间服他汀”的真实世界依从性，将错峰策略打造为差异化临床亮点；与 Regulatory 提前起草 USPI Section 7 双路径方案（错峰免限 vs 同服限 10 mg）。",
+        "referenceAnchor": "ICH M12 (2024) — Staggered Dosing Mitigation for Reversible Intestinal Transporter Inhibition"
+      },
+      {
+        "issueId": "C32-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Crestor（NDA 021366）USPI 明确载明亚裔受试者瑞舒伐他汀暴露约为白种人的 2 倍（主要由东亚人群高频携带的 ABCG2 c.421C>A BCRP 突变及部分 SLCO1B1 多态性驱动），因此东亚及日本 PMDA 对涉及 BCRP/OATP1B 转运体抑制的心代谢新药在合并他汀时的种族敏感性审查尤为严苛。",
+        "titleZh": "东亚 ABCG2 c.421C>A 与 SLCO1B1 多态性种族敏感性解析及 PMDA/NMPA 同步过审",
+        "titleEn": "East Asian ABCG2 c.421C>A & SLCO1B1 Polymorphism Sensitivity for PMDA/NMPA Submissions",
+        "triggerContextZh": "全球同步向 FDA、EMA、PMDA 与 NMPA 递交申报时，PMDA 与 NMPA 审评专家高度关注：东亚人群中 ABCG2 c.421C>A（降低 BCRP 活性）等位基因频率高达 30%–35%（白种人仅 ~10%），且亚裔瑞舒伐他汀基线暴露本已是欧美人的 2 倍！审评官质询：MET-605 在亚裔人群中是否会叠加种族高暴露导致更严峻的他汀肌病风险，或者是否必须在中日重新开展本土亚裔瑞舒伐他汀临床 DDI 试验？",
+        "downstreamCascadeZh": "若未能从基因型-抑制饱和机理上清晰阐明“ABCG2 突变携带者由于基线 BCRP 活性已低、反而是受 BCRP 抑制剂增幅更小（Phenoconversion 上限封顶）”，中日监管机构可能要求补做本土他汀 DDI 试验，延误亚洲市场准入 12–18 个月。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Preclinical / DMPK / Tox",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用含 ABCG2（CC/CA/AA）与 SLCO1B1（TT/TC/CC）基因型频率的东亚/日本族群 PBPK 模型，定量比较东亚 vs 白种人在“同时服药”与“错峰 ≥4h 服药”下瑞舒伐他汀的绝对暴露分布与肌病安全边界？",
+          "clinicalBurdenSavedZh": "以基因型分层的族群 PBPK 仿真 + 全球 DDI 基因分型子分析（含东亚健康人）豁免中日重复开展瑞舒伐他汀临床 DDI 试验，节省 14 个月与 150 万美元。",
+          "residualRiskZh": "尽管 ABCG2 突变者的相对 DDI 增幅倍数较低（如 1.3× vs 野生型 2.1×），但其绝对瑞舒伐他汀血浆浓度起点更高，因此仍必须严格强调在亚洲人群中遵守错峰服药与本土他汀起始剂量上限。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 PMDA/NMPA 关于东亚人群 ABCG2 多态性与 2 倍瑞舒伐他汀基线暴露的深度质疑，如何一举打消顾虑并豁免亚洲重复 DDI 试验？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "辩称 MET-605 自身 PK 无东西方种族差异，因此合并他汀亦不存在亚洲特殊性，拒绝提供转运体基因型分析",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "混淆了“施害药 PK 种族差异”与“受害药（瑞舒伐他汀）转运体多态性差异”，在 PMDA/NMPA 审评中必然被判定缺乏对东亚他汀安全的基本认知而强令补做试验。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为求中日快速过审，主动撤回亚洲市场错峰免限声明，直接在日本与中国说明书中全面禁止合用瑞舒伐他汀",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "瑞舒伐他汀是中日两国使用最广泛的降脂基石药物之一，盲目禁用将重创 MET-605 在亚洲心代谢市场的商业根基。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "呈交 ABCG2/SLCO1B1 东亚族群 PBPK 与错峰 ≥4h 实测，证实错峰清零增幅豁免重做",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用精准的基因型 PBPK 机理（同时展示相对增幅封顶与绝对暴露分布）叠加错峰 ≥4h 零肠道交互铁证，圆满回答 PMDA/NMPA 核心安全关切并免除重复本土试验。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp 中分别模拟白种人（ABCG2 421A 频率 10%）与东亚/日本人（32%）在瑞舒伐他汀 5/10/20 mg 下的绝对 AUC 分布（同时服 vs 错峰 ≥4h），确认错峰后所有基因型组合（含 CA/AA 与 TC/CC）的绝对瑞舒伐他汀暴露均较单药变动 <12%，未超越亚裔瑞舒伐他汀单药既定安全窗。",
+        "crossFunctionalAlignmentZh": "联合 Japan/China Regulatory 在 Pre-Submission 咨询中提前呈交东亚基因型 PBPK 技术报告；与亚洲医学事务同步明确“推荐早晚错峰服药”的清晰临床指引。",
+        "referenceAnchor": "Crestor NDA 021366 Asian PK Labeling (2× Exposure) & ICH E5 / M12 Ethnic Transporter Sensitivity"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "定量解耦 CP-I（肝 OATP1B 阴性）与瑞舒伐他汀（肠道 BCRP 强抑）双通路机制，优化错峰给药间隔（≥4h），并外推东亚 ABCG2/SLCO1B1 基因型人群以豁免亚洲重复试验。",
+        "clinicalBurdenReducedZh": "免除匹伐他汀/普伐他汀/辛伐他汀等非 BCRP 他汀临床试验及中日重复本土瑞舒伐他汀试验，累计节省 ~450 万美元与 15 个月。",
+        "dataInputsAndAssumptionsZh": "经验证避光 CP-I 曲线、MET-605 体外 BCRP IC50=1.8 µM、肠道 ADAM 排空动力学、实测同时 vs 错峰瑞舒伐他汀数据及东亚基因型频率。",
+        "ichM15CredibilityRiskZh": "中高风险：肠道 BCRP 在位表达量与体外膜囊泡 IC50 间存在显著缩放因子（Scaling Factor）不确定性，必须依赖临床实测同时/错峰数据反演校准。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "在 Phase 2/3 宽入组患者中整合合并他汀类药物、体重及肝肾协变量，核查真实世界长期联用他汀患者有无 CK 升高或肝酶异常的暴露相关性。",
+        "clinicalBurdenReducedZh": "依托 Phase 3 大样本安全监测与稀疏 PK 佐证非 BCRP 他汀免调量与瑞舒伐他汀错峰方案的长期安全性。",
+        "dataInputsAndAssumptionsZh": "Phase 2/3 N>1,200 稀疏 PK、合并他汀清单/服药时间记录及纵向血清肌酸激酶（CK）/肌痛不良事件。",
+        "ichM15CredibilityRiskZh": "低风险：需严格记录 Phase 3 患者实际服药间隔以验证错峰指令在真实世界中的可执行性。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "建立内源性 CP-I 生成-肝摄取-胆汁排泄房室动力学模型，精准反演 MET-605 在 100/300 mg 下的体内 OATP1B1/1B3 真实 Ki,u 置信下限，为 ICH M12 豁免提供定量置信度。",
+        "clinicalBurdenReducedZh": "用单次 Phase 1 嵌入采样取代专门的健康人匹伐他汀临床 DDI 研究（节省 ~90 万美元与 6 个月）。",
+        "dataInputsAndAssumptionsZh": "时间匹配 Day -1 基线与稳态 Day 10 避光 CP-I 24h 曲线、MET-605 游离门静脉预测浓度及 CP-I 内源合成速率。",
+        "ichM15CredibilityRiskZh": "中等风险：若受试者存在隐匿高胆红素血症（Gilbert 综合征）或溶血会干扰 CP-I 基线合成，入组须排除 UGT1A1/胆红素异常者。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your Phase 1 MAD endogenous CP-I AUCR was 1.12 at 100 mg and 1.18 at 300 mg, yet your in vitro OATP1B1 R value was 3.2 and intestinal BCRP Igut/IC50 was 48. Explain how you isolated BCRP from OATP1B effects and justify not conducting a separate pitavastatin (selective OATP1B) DDI trial.",
+        "reviewerConcernZh": "FDA 临床药理审评组核查 CP-I 数据是否严格符合 ICH M12 方法学验证标准，以及瑞舒伐他汀 2.1× 增幅中究竟有多少来自 BCRP、有多少来自残余 OATP1B 抑制。",
+        "rebuttalStrategyZh": "呈报三重合环实证：1）全套避光验证+时间匹配基线 CP-I 在 100 mg 与 3× 超治疗 300 mg 下 AUCR 均 <1.20，且在瑞舒伐他汀研究同步测得的 CP-I 仍为 1.11；2）瑞舒伐他汀在间隔 ≥4 小时错峰后 AUCR 从 2.1× 骤降至 1.09×（若存在显著肝 OATP1B 抑制，体循环 MET-605 浓度的存在绝不会因 4 小时错峰即让 DDI 归零！）；两项正交证据铁证纯肠道 BCRP 机制，依法完全豁免独立匹伐他汀试验。",
+        "fallbackPlanZh": "若 FDA 要求进一步说明 300 mg 超治疗剂量下的理论 OATP1B 边界，提交 CP-I 房室模型估算的体内 Ki,u 95% 下限预测所有非 BCRP OATP1B 他汀 AUCR 均 <1.25。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "You propose staggered dosing (≥4 hours apart) in SmPC Section 4.5 to allow full-dose rosuvastatin coadministration. What clinical risk occurs if a real-world patient inadvertently takes both tablets simultaneously every morning?",
+        "reviewerConcernZh": "EMA CHMP 非常关注错峰指令在老年慢病群体中的依从性失效（Real-World Non-Adherence）后果，评估万一同时吞服是否直接引发灾难性肌病。",
+        "rebuttalStrategyZh": "明确区分安全边界：即便患者偶发或持续同时吞服，瑞舒伐他汀 2.1× 暴露增幅远低于环孢素禁忌场景（7×–11×），对于常规 5–10 mg 瑞舒伐他汀仍处于广泛耐受范围；因此在 SmPC 4.5 节给出清晰的双轨指引：首选间隔 ≥4 小时（如早服 MET-605、晚服瑞舒伐他汀）可不限剂量；若必须同时服用则将瑞舒伐他汀上限控制在 10 mg QD，确保万无一失。",
+        "fallbackPlanZh": "在欧盟患者包装说明书（PIL）中以醒目图标标注“若正在服用瑞舒伐他汀，请至少间隔 4 小时或改于晚间服用”，降低用药差错。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Because rosuvastatin exposure is approximately 2-fold higher in Asian patients due to ABCG2 c.421C>A polymorphism, please justify why a dedicated Japanese rosuvastatin DDI study is unnecessary.",
+        "reviewerConcernZh": "PMDA 关注日本患者本身更高的瑞舒伐他汀基线暴露是否会与 MET-605 的 BCRP 抑制产生不可接受的叠加风险。",
+        "rebuttalStrategyZh": "递交含 ABCG2/SLCO1B1 基因型的东亚 PBPK 仿真及错峰实测数据：阐明 ABCG2 突变者基线肠道 BCRP 活性已低，同时服药时的相对增幅（1.35×）反低于野生型（2.1×），且采取早晚错峰 ≥4 小时后所有基因型（CC/CA/AA）的暴露增幅均 <12%，叠加日本本土本已更低的瑞舒伐他汀常用剂量（2.5–10 mg），彻底消除叠加毒性风险。",
+        "fallbackPlanZh": "承诺在日本说明书明确建议瑞舒伐他汀与 MET-605 至少间隔 4 小时服用，且对合并高剂量他汀患者常规关注肌肉症状。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "MET-605-CP04: Open-Label, 3-Period Fixed-Sequence Rosuvastatin (10 mg) Simultaneous vs Staggered (≥4 h) DDI Study with Integrated Light-Protected CP-I & ABCG2/SLCO1B1 Genotyping",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "一次性定量测定 MET-605 对瑞舒伐他汀的同时服药效应、检验 ≥4 小时错峰服药对肠道 BCRP 抑制的消除效果，并同步采集全验证避光 CP-I 铁证无显著肝 OATP1B 抑制。",
+      "designSummaryZh": "单中心、开放标签、3 周期固定序贯研究：Period 1 单剂瑞舒伐他汀 10 mg（+ Day -1 24h CP-I 时间匹配基线）；Period 2 MET-605 100 mg QD × 7d 稳态于 D7 同时合用瑞舒伐他汀 10 mg；Period 3 继续 MET-605 100 mg QD 于 D10 间隔 4 小时后给予瑞舒伐他汀 10 mg。",
+      "cohortsAndSampleSizeZh": "N=20 例健康成人（入组前筛查基因型，排除 ABCG2 421AA 与 SLCO1B1 521CC 纯合突变者以保证敏感度，允许纳入约 30% 亚裔受试者考察基因型一致性）；提供 >90% 把握度评估同时与错峰 GMR。",
+      "pkSamplingAndBioanalysisZh": "每周期 0–72h 密集采样测瑞舒伐他汀（LC-MS/MS，LLOQ 0.05 ng/mL）；Period 1 基线与 Period 2 稳态同步全程琥珀管避光采集 0–24h 血浆测 CP-I（15N4 内标验证法）及 MET-605 浓度。",
+      "goNoGoCriteriaZh": "同时验证三项结论：1）CP-I AUCR <1.25 确认豁免独立匹伐他汀试验；2）Period 2 瑞舒伐他汀 AUCR 定标同时服药上限（≤10 mg）；3）Period 3 错峰 4h 瑞舒伐他汀 AUCR ≤1.25 锁定“错峰 ≥4h 免限瑞舒伐他汀剂量”高价值标签。",
+      "timelineAndCostImpactZh": "11 周内完成结题，总预算约 88 万美元；一举替代匹伐他汀、普伐他汀、独立错峰及亚洲重复试验共 4 项临床研究，净节省 >380 万美元并直接解放 65% 心代谢他汀处方人群。"
+    }
+  }
 }

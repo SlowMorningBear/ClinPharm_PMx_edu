@@ -248,5 +248,275 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C30-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定经核实的肿瘤“间歇给药假期（Drug Holiday）”工程双标杆：Ribociclib（Kisqali，NDA 209092，2017）针对长半衰期蓄积引发的可逆性中性粒细胞减少与 QTcF 延长设计 21 天给药 / 7 天停药（21/7）周期；Sunitinib（Sutent，NDA 021938）在 GIST/RCC 采用 4 周服 / 2 周停（4/2）而在 pNET 采用 37.5 mg 连续给药以匹配不同瘤种增殖速率。",
+        "titleZh": "42 小时超长半衰期 3× 蓄积解耦：21 天给药 / 7 天停药工程平衡骨髓抑制与缓慢肿瘤再生",
+        "titleEn": "Engineering the 21d ON / 7d OFF Drug Holiday: Decoupling 3× Accumulation Myelosuppression from Slow Tumor Regrowth",
+        "triggerContextZh": "CYC-600（口服可逆 G1 细胞周期抑制剂）血浆半衰期长达 42 小时，连续每日服药至第 14 天出现约 3 倍稳态蓄积。一期探索连续每日给药（28/28）时，第 3 周起中性粒细胞持续深谷暴发 62% Grade 3/4 骨髓抑制且稳态 QTcF 延长叠加，被迫频繁非计划中断；然而机理动力学分析发现两项绝妙的时间尺度解耦：（1）CYC-600 对骨髓造血祖细胞仅造成可逆性细胞停滞（Friberg MTT ≈ 4.5 天），停药 7 天（约 4 个血浆半衰期，浓度洗脱 >93%）即可令 ANC 迅速弹回安全基线且 QTcF 彻底归零；（2）激素驱动型肿瘤再生速率极慢（kg ≈ 0.015/wk），7 天假期内肿瘤体积反弹不足 2%！",
+        "downstreamCascadeZh": "若固守连续给药（28/28）强行压低每日剂量以迁就骨髓抑制，不仅会使肿瘤内细胞周期阻滞深度不足，而且长期 QTcF 蓄积警报会迫使大批患者中途退出；反之，若盲目在快速增殖侵袭肿瘤照搬 7 天停药，则可能重演部分肾癌在 Sutent 2 周停药期出现肿瘤快速反跳的教训。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "耦合 42h 半衰期 PK、Friberg 骨髓抑制模型（MTT=4.5d）、线性 C-QTcF（+18 ms/1,000 ng/mL）与肿瘤生长模型（kg=0.015/wk），21/7、14/7 与连续低剂量方案在 6 周期累计 Grade 4 中性粒细胞减少、峰值 ΔQTcF 及净缩瘤深度上如何量化对比？",
+          "clinicalBurdenSavedZh": "以半机理 Friberg-TGI-QTc 联合仿真在 Phase 1 直接淘汰连续 28/28 方案并锁死 21/7 最佳间歇节拍，省去 2–3 个高毒/无效节拍探索队列（约 40–60 例患者与 8 个月时间）。",
+          "residualRiskZh": "不同患者基线 ANC 偏低或既往密集化疗损伤骨髓储备时，Friberg 反馈参数（γ）减弱，7 天假期可能仍不足以令 ANC 在第 29 天恢复至 ≥1.5×10^9/L，需要在方案中内置清晰减量阶梯。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 42h 长半衰期 3× 蓄积导致的连续给药严重骨髓抑制与 QTcF 叠加，同时靶肿瘤再生极慢（kg=0.015/wk），临床药理应主导哪项节拍定标？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "以 Friberg 骨髓周转 + C-QTcF + 慢速肿瘤再生 TGI 联合模型定标 21 天给药 / 7 天停药（21/7）周期，利用 7 天 4× 半衰期洗脱窗口同步完成骨髓 ANC 回弹与 QTcF 归零，同时保持 <2% 肿瘤微反弹",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Ribociclib（Kisqali，NDA 209092）节拍工程精髓：利用造血系统 4.5 天快速可逆恢复与激素依赖肿瘤极慢再生之间的巨大时间尺度差，把药物假期转化为同时拉宽血液学与心脏双安全窗的工程利器。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "坚持 28 天不间断连续给药并把每日剂量砍低 60%，以确保全月绝不出现任何一天停药窗口",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "连续给药叠加 3× 蓄积迫使每日剂量大幅下调，令峰谷浓度均难跨越强效 G1/S 期 Rb 磷酸化深度封锁阈值，且缺乏定期 QTc 洗脱窗，牺牲疗效却未彻底解除累积疲劳。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为了绝对消除骨髓抑制，直接将给药周期压缩为 7 天给药 / 21 天停药（每 28 天仅服药 1 周）推进关键试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "42h 半衰期下前 7 天甚至尚未完全达到稳态蓄积即告停药，长达 3 周的无药空白期会使肿瘤细胞周期彻底解除阻滞并诱发耐药增殖，导致关键试验疗效溃败。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建三模块耦合 PK-PD 仿真系统：（1）PopPK（t1/2=42 h，D14 稳态蓄积 ~3.0×，停药 7 天血药浓度降至稳态峰值 <7%）；（2）Friberg 骨髓模型（MTT=4.5 d，细胞停滞 Emax 作用而非凋亡杀伤，模拟 D21 谷值 ANC 与 D28 恢复率 >88%）；（3）慢速 TGI 模型（kg=0.015/wk，7 天停药瘤体回弹 <1.8%）；在一期 21/7 队列加密监测 C1D1、C1D14、C1D21 及 C2D1（停药第 7 天末）ANC、PK 与心电图验证模型预测。",
+        "crossFunctionalAlignmentZh": "定量药理向医学团队直观展示第 21 天停药后第 28 天 ANC 回升与 QTcF 回落的双曲线叠图，打消临床对“停药 7 天肿瘤疯长”的顾虑；临床运营要求第 1–2 周期 D14 与 D28 强制复查血常规与 ECG；CMC 同步启动 21 天给药日历泡罩包装设计。",
+        "referenceAnchor": "Ribociclib (Kisqali, NDA 209092, 2017 — 21d ON / 7d OFF Schedule); Sunitinib (Sutent, NDA 021938 — 4w ON / 2w OFF vs Continuous Schedule)"
+      },
+      {
+        "issueId": "C30-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "由 Ribociclib（Kisqali，NDA 209092）USPI 强制基线 QTcF <450 ms、C1D14 ECG 与中重度肝损/强 CYP3A4 抑制剂减量先例，推演至 CYC-600 特定 +18 ms/1,000 ng/mL 斜率与 3× 蓄积 C-QTc/PBPK 双重护栏方案的高概率实战场景。",
+        "titleZh": "第 14 天 3× 蓄积峰值 QTcF 延长护栏：C-QTc 建模、C1D14 ECG 监测与强 CYP3A4/肝损防爆表",
+        "titleEn": "Day-14 Steady-State QTcF Prolongation Guardrail: C-QTc Modeling, Synchronized ECGs, and CYP3A4/Hepatic Reductions",
+        "triggerContextZh": "CYC-600 呈现陡峭的线性浓度-QTcF 关系（斜率 +18 ms per 1,000 ng/mL）。在 600 mg QD 21/7 方案下，单剂第 1 天 Cmax 仅约 600 ng/mL（ΔQTcF ≈ +11 ms，看似风平浪静），但连服至第 14 天达 3× 稳态蓄积时 Cmax 攀升至 ~1,800 ng/mL，平均 ΔQTcF 逼近 +22–28 ms！若患者合并中度肝损或误服强效 CYP3A4 抑制剂（如克拉霉素、伊曲康唑），稳态 Cmax 可冲破 3,500 ng/mL，直接将 QTcF 推越 500 ms 尖端扭转型室速（TdP）致死警戒线。",
+        "downstreamCascadeZh": "若误用第 1 天单剂 ECG 评估心脏风险而漏掉第 14 天稳态蓄积峰值，或在说明书中未严格设定基线 QTcF <450 ms、电解质纠偏、CYP3A4 抑制剂/肝损强制减量及联用已知延长 QT 药物禁用条款，将直接触发 FDA 心脏安全审评组（IRT-QT）强烈反对甚至黑框警示。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在 CYP3A4 强/中效抑制剂及 Child-Pugh B/C 中重度肝损下，精确下调至何种商业剂量规格（如 600→400→200 mg）才能将第 14 天稳态 Cmax 与预测 ΔQTcF 上限稳妥压回安全边界内？",
+          "clinicalBurdenSavedZh": "以高质量稳态多剂量 C-QTc 混合效应模型（覆盖 >2× 暴露窗）豁免独立健康人 TQT 试验（遵循 ICH E14 肿瘤药规则），并以 PBPK 锚定强抑制剂研究豁免中效 CYP3A4 抑制剂独立 DDI 试验。",
+          "residualRiskZh": "部分老年肿瘤患者合并低钾/低镁血症或隐匿性电解质波动会协同放大 hERG 阻滞引发的 QTcF 延长，纯血药浓度 C-QTc 模型无法单靠浓度预测低钾引发的非线性心律失常风险，必须配合刚性电解质监测。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 CYC-600 第 14 天 3× 稳态蓄积引发的陡峭 C-QTcF 延长（+18 ms/1,000 ng/mL）及肝损/CYP3A4 放大风险，应落地哪套心脏安全与 DDI 闭环策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅在 C1D1 首剂后采集 24 小时心电图证明平均 ΔQTcF <12 ms，宣称无临床显著 QT 风险并取消稳态 ECG 监测与肝损减量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "42h 长半衰期药物在 C1D1 仅达稳态暴露的三分之一，刻意回避 C1D14 稳态峰值的 QT 评估将被 FDA IRT-QT 审评团队直接驳回，且在真实世界极易酿成致死性尖端扭转型室速事故。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为彻底避免任何 QT 审评争议，强行要求所有受试者每周期 21 天每天做一次 12 导联中心阅片心电图，并在方案中永久禁止所有曾有心血管病史的患者入组",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "每日强制做心电图在 18–36 个月长期口服治疗中完全不具现实可操作性，且过度排除老年常见轻度心血管共病患者会导致试验人群严重失真、上市后标签极度受限。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 C1D14 稳态峰与 C2D1 洗脱谷精准采集三联中心阅片配对 PK-ECG 完善线性 C-QTcF 模型（替代独立 TQT），同步在方案与 USPI 确立“基线 QTcF <450 ms + C1D14/C2D1 关键节点 ECG 与电解质核查 + 基于 PBPK 与肝损研究的强 CYP3A4 抑制剂/中重度肝损 400→200 mg 阶梯减量表”",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Ribociclib（Kisqali，NDA 209092）久经检验的 FDA 心脏安全与代谢管理金标准：紧盯第 14 天稳态峰值精准控险，用清晰减量矩阵消除肝损与 CYP3A4 抑制剂过暴露爆表，既护住患者安全又保持商业高度可执行性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Phase 1/2 中于 C1D1、C1D14（稳态 Cmax 峰前/峰后 1/2/4/6/8h）及 C2D1（7 天洗脱谷）采集时间匹配三联 12 导联中心阅片 ECG 与血浆 PK，拟合 Garnett 线性混合效应 C-QTcF 模型并精确验证停药 7 天后 QTcF 完全可逆归零；同步开展单剂伊曲康唑锚定 DDI 与精简中/重度肝损（Child-Pugh B/C）游离 PK 研究校验 Simcyp PBPK，导出强效 CYP3A4 抑制剂与中/重度肝损强制起始减量方案（如转移瘤 600→400 mg，联用强抑制剂时 400→200 mg）及严禁联用强延长 QT 药物清单。",
+        "crossFunctionalAlignmentZh": "临床药理联手心脏安全专家在 EOP2 向 FDA IRT-QT 预提交 C-QTc 分析计划与稳态监控节奏；临床运营在站点配置一键校准数字心电图机与血钾/镁/钙快速复核单；医学团队明确 QTcF >480 ms 暂停→恢复后降档、>500 ms 永久减量/停药的分级处置算法。",
+        "referenceAnchor": "Ribociclib (Kisqali, NDA 209092 — USPI Section 2/5/12.2 C1D14 ECG, Baseline QTcF <450 ms & CYP3A4/Hepatic Dose Reductions); ICH E14/S7B Q&As"
+      },
+      {
+        "issueId": "C30-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "严格锚定 Ribociclib（Kisqali，NDA 209092）2024 年凭借 NATALEE III 期获批早期乳腺癌辅助治疗的历史性适应症分层定标里程碑：转移性乳腺癌沿用 600 mg QD 21/7（高负荷强效控制），而早期治愈性辅助治疗主动降档至 400 mg QD 21/7（持续 3 年），将 QTcF >500 ms 降至 ~0.3% 并显著压低中性粒细胞减少与停药率，成为按疾病阶段差异化优化剂量的行业巅峰先例。",
+        "titleZh": "转移瘤 600 mg vs 早期辅助 400 mg 分层定标：复刻 Kisqali NATALEE 策略赢下 36 个月治愈性依从战",
+        "titleEn": "Indication-Differentiated Dosing (600 mg Metastatic vs 400 mg Adjuvant): Replicating the Kisqali NATALEE Paradigm",
+        "triggerContextZh": "CYC-600 在晚期转移瘤（中位治疗约 18 个月）凭 600 mg QD 21/7 大获成功，公司正挥师进军市场规模大 3 倍的早期根治性术后辅助治疗（连续治疗长达 36 个月）。然而在转移瘤 III 期中，600 mg 21/7 仍有 48% 患者因中性粒细胞减少或 QTcF/ALT 升高被迫减量至 400 mg——E-R 事后分析惊人地发现，减量至 400 mg 亚组的 PFS 与维持 600 mg 组几乎完全一致！但在无肉眼可见肿瘤负荷的早期治愈性人群中，若强搬 600 mg 方案，高减量率、反复抽血查 ECG 与乏力将在第 1 年内劝退 30% 以上无症状患者提前弃治。",
+        "downstreamCascadeZh": "若惯性照搬 600 mg QD 进军 36 个月早期辅助 III 期，极高的非复发毒性停药率将直接拖垮无浸润性疾病生存期（iDFS）的 ITT 效应量（重演同类药物在早期辅助试验因高停药率折戟的惨痛教训）；而盲目不经暴露-疗效论证直接乱降剂量又可能招致 FDA 质疑早期辅助疗效不足。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "在校正不朽时间偏倚（用纵向时变剂量强度模型）与转移瘤 vs 早期微小残留病灶（MRD）生物负荷差异后，400 mg QD 21/7 相对 600 mg QD 21/7 能否保持同等的细胞周期阻滞抗复发效力，同时将 QTcF >500 ms 压至 <0.5%、Grade 3/4 中性粒细胞减少砍降近半并把 3 年治疗完成率提升 20%？",
+          "clinicalBurdenSavedZh": "借助转移瘤大型多剂量/减量池的纵向 PK-PD-PFS 模型直接定量支撑早期辅助 III 期采用 400 mg QD 21/7（参考 NATALEE 设计），免除在早期辅助人群耗费 5 年做 400 vs 600 mg 双剂量随机 iDFS 对比。",
+          "residualRiskZh": "转移瘤中“减量至 400 mg 仍维持高 PFS”容易受到不朽时间偏倚与良好耐受预后混杂，必须在定量汇报中采用基于模型的边缘结构/时间依赖暴露分析和早期术前窗（window-of-opportunity）Ki-67 增殖抑制配对活检提供无偏硬证据。"
+        },
+        "miniDecision": {
+          "promptZh": "在把 CYC-600 从晚期转移瘤（600 mg 21/7）拓展至长达 36 个月的早期根治性辅助 III 期时，临床药理应主导哪套剂量定标与论证路径？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "为防止任何“减量损效”质疑，坚持把 600 mg QD 21/7 原封不动直接推入 5,000 例早期辅助 III 期试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "无症状早期术后患者对 600 mg 高中性粒细胞减少、反复 ECG 监测与乏力的容忍度远低于晚期患者，36 个月高弃治率极易拖垮 ITT 人群 iDFS 优效性，重演竞品早期辅助翻车悲剧。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "整合转移瘤时变剂量强度 E-R 模型、Friberg/C-QTc 安全收益仿真与新辅助短窗（2–4 周）Ki-67 抑制 400 vs 600 mg 生物标志物等效证据，在 FDA EOP2 赢得认可后直接以 400 mg QD 21/7（36 个月）启动早期辅助 III 期",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Ribociclib NATALEE（2024 获批 400 mg 21/7 × 3 年，QTcF >500 ms 降至 ~0.3%）的巅峰战略：用短周期术前窗 Ki-67 PD 等效彻底打消“400 mg 欠效”担忧，用大幅跃升的心脏/骨髓安全与 36 个月依从性赢下百亿级辅助市场。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在早期辅助人群中先开展一项耗时 5 年、N=1,800 的 400 mg vs 600 mg 随机 iDFS 头对头 II 期剂量优化试验，读出后再启动正式 III 期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "早期辅助终点 iDFS 成熟周期长达 4–5 年，前置 5 年随机剂量优化后再开 III 期意味着耗时近 10 年，专利悬崖到期前根本无法上市。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建三轨定量支撑包：（1）基于转移瘤 III 期数据库采用时间依赖暴露 Cox 模型（校正不朽时间偏倚）证明 400 mg 对应 AUC 与 600 mg 处于同一 PFS 平台；（2）开展短周期（14–21 天）术前窗（window-of-opportunity，N≈60 随机 400 vs 600 mg）肿瘤活检证实两组核心细胞周期 PD 终点 Ki-67 下降与完全细胞周期停滞率（CCCA）完全等效；（3）用 C-QTc 与 Friberg 模拟展示 400 mg 使稳态 Cmax 降 33%、预测 QTcF >500 ms 由 ~1.5% 降至 ~0.3%、Grade 3/4 中性粒细胞减少降幅 >15 个百分点，全面托举 36 个月辅助依从性。",
+        "crossFunctionalAlignmentZh": "转化医学迅速推进 6 个月即可读出的短窗术前 Ki-67 等效性研究；注册事务携完整 MIDD 定量论证包在 EOP2 争取 FDA OCE 对早期辅助直接采用 400 mg 21/7 起始剂量的支持；商业团队清晰区隔“晚期 600 mg 强效起始 vs 早期 400 mg 安心三年伴随”双产品规格包装（3 片/日 vs 2 片/日）。",
+        "referenceAnchor": "Ribociclib (Kisqali, NDA 209092 — NATALEE 2024 Early Breast Cancer 400 mg 21/7 × 3 yr vs Metastatic 600 mg 21/7)"
+      },
+      {
+        "issueId": "C30-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "结合口服细胞周期抑制剂（如 Kisqali 严禁联用他莫昔芬因叠加 QTcF 延长、仅与芳香化酶抑制剂/氟维司群联用）及 21/7 间歇多片装在长达 36 个月居家治疗中通过协同联用排除、日历防错药板与食物/PPI 自由化提升商业依从性的真实生命周期临床药理实践推演。",
+        "titleZh": "内分泌联用伙伴 QT 协同排雷（禁用他莫昔芬）与 36 个月 21/7 居家依从工程",
+        "titleEn": "Endocrine Partner QTc Synergy Exclusion (Tamoxifen Ban) and 36-Month 21/7 Home-Adherence Engineering",
+        "triggerContextZh": "CYC-600 在转移瘤和早期辅助阶段均需长期联合内分泌治疗药物。然而临床药理对联用伙伴筛选中拉响警报：常见选择性雌激素受体调节剂他莫昔芬（tamoxifen）本身既具有轻度 QTc 延长效应，又与 CYC-600 共享部分 CYP3A4/CYP2D6 代谢交互；早期合并队列分析发现 CYC-600 + 他莫昔芬组的 QTcF 较基线升高 >60 ms 的比例竟是联合非甾体芳香化酶抑制剂（来曲唑/阿那曲唑）组的 2.5 倍！此外，早期患者需居家自我执行 39 个循环的“连吃 21 天、停 7 天”，普通瓶装片剂导致超过 18% 患者忘记停药（连续误服触发重度骨髓抑制/QTc 暴雷）或漏算重启日。",
+        "downstreamCascadeZh": "若未在关键 III 期明确剔除他莫昔芬作为联用伙伴，高发的叠加 QTcF >500 ms 事件将直接拖累整个早期辅助审评安全性；而忽视 21/7 居家防错包装与食物/PPI 兼容性，则会令真实世界 36 个月坚持率大幅滑坡并引发非计划过量事故。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "联合芳香化酶抑制剂（来曲唑/阿那曲唑）或氟维司群时是否存在双向 PK 交互或 QTc 叠加斜率？以及口服 CYC-600 在高脂餐、PPI 胃内高 pH 与 21/7 漏服/误连续服用情景下的暴露安全弹性边界如何？",
+          "clinicalBurdenSavedZh": "以 PopPK 嵌套联用伙伴协变量分析确认来曲唑/阿那曲唑/氟维司群零临床显著 DDI，免除逐一开展独立健康人内分泌联用 DDI 试验，并前瞻排除他莫昔芬保护 III 期心脏安全。",
+          "residualRiskZh": "部分绝经前早期患者必须配合 GnRH 激动剂（如戈舍瑞林）实现卵巢功能抑制才能使用芳香化酶抑制剂，需确保 GnRH 激动剂引起的激素剥夺本身不叠加额外心脏复极风险。"
+        },
+        "miniDecision": {
+          "promptZh": "在定稿早期辅助 36 个月 III 期方案与商业化剂型包装时，针对内分泌联用 QT 协同隐患与 21/7 居家误服风险，应落地哪项组合策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "允许早期辅助 III 期研究者自由选用他莫昔芬或芳香化酶抑制剂联用，并采用最廉价的 90 片大塑料瓶包装以压低商业包装成本",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "他莫昔芬叠加 QTcF 延长将把早期辅助安全优势（0.3% QTcF >500 ms）彻底毁掉；大瓶散装在 21/7 间歇周期中极易引发老年患者忘记停药连服 28–35 天，直接诱发致死性中性粒细胞减少与心律失常。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "继续允许联用他莫昔芬，但要求联用他莫昔芬的患者把 CYC-600 进一步减量至 200 mg 并每月做一次 ECG",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "将剂量砍至 200 mg 缺乏辅助防复发疗效支持，且在芳香化酶抑制剂 + 卵巢抑制已完全可替代他莫昔芬的前提下徒增方案与说明书复杂度。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 III 期与说明书中明确限定联用无 QT 协同风险的芳香化酶抑制剂/氟维司群（明确注明不建议联用他莫昔芬），同步开发 21 天日历标色泡罩包装（分 600 mg 3 片/日与 400 mg 2 片/日独立盒装，含 7 天明确空窗提示）并完成无食物/PPI 限制验证",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把临床药理、人因工程包装与商业依从性打通成铁板一块：彻底隔离他莫昔芬 QT 协同炸弹，借日历泡罩天然防呆杜绝 21/7 误连服，并以“随餐空腹及 PPI 均无限制”最大化 36 个月真实世界坚持率。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Phase 2/3 PopPK 中验证 CYC-600 联用来曲唑、阿那曲唑、氟维司群时双向暴露变化 <10% 且 C-QTcF 斜率无叠加偏移；同步开展健康受试者高脂餐与胃酸抑制剂（PPI）交叉评估证实 AUC/Cmax 变化 <15%（支撑随餐或空腹自由口服）；CMC 按人因工程（Human Factors）标准推出 600 mg（21 日 × 3×200 mg 泡罩卡）与 400 mg（21 日 × 2×200 mg 泡罩卡）独立防呆日历盒，并模拟偶发漏服 1–2 天或误连服 2 天时的安全补救指引写入 USPI 第 2 节。",
+        "crossFunctionalAlignmentZh": "CMC 与商业包装团队联合开展 FDA 人因工程（HFE）可用性测试，验证患者从 600 mg 减量至 400 mg 或执行 21/7 停药周的零差错率；医学团队在早期辅助方案中统一采用非甾体芳香化酶抑制剂（绝经前联用 GnRH 激动剂）；注册事务在 USPI 第 5/7 节清晰写明避免联用他莫昔芬的定量 QT 依据。",
+        "referenceAnchor": "Ribociclib (Kisqali, NDA 209092 — Avoid Concomitant Tamoxifen due to QTcF Synergy & 21-Day Blister Dose Packs); FDA Human Factors Engineering Guidance"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何耦合 42h 半衰期 3× 蓄积、Friberg 可逆骨髓停滞（MTT=4.5d）、线性 C-QTcF（+18 ms/1,000 ng/mL）与慢速肿瘤再生（kg=0.015/wk），锁定 21 天服 / 7 天停最佳假期并量化 7 天洗脱安全性？",
+        "clinicalBurdenReducedZh": "提前淘汰高毒连续 28/28 方案与低效短服方案，省去 2–3 组探索队列（40–60 例受试者与 8 个月时间）。",
+        "dataInputsAndAssumptionsZh": "输入一期多剂量密集 PK、C1D1/D14/D21/D28 纵向 ANC 与 ECG、临床前/临床激素驱动肿瘤生长斜率 kg。",
+        "ichM15CredibilityRiskZh": "高影响力（直接塑造核心给药节拍）；需在多周期实测中验证第 28 天 ANC 恢复比例（>85%）及重度化疗经治骨髓储备不足亚组的反馈衰减。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "在强/中效 CYP3A4 抑制剂、诱导剂及中/重度肝损条件下，如何精准换算至 400 mg/200 mg 商业阶梯规格以守住 C1D14 稳态 QTcF 安全红线？",
+        "clinicalBurdenReducedZh": "以单一强效抑制剂（伊曲康唑）与强诱导剂临床锚定试验豁免全部中效 CYP3A4 抑制/诱导剂独立临床研究，并支撑精确减量表。",
+        "dataInputsAndAssumptionsZh": "输入 CYP3A4 fm、时间依赖性抑制参数（如存在）、伊曲康唑实测值及 Child-Pugh B/C 游离分数与暴露变化。",
+        "ichM15CredibilityRiskZh": "极高安全权重（过暴露直接触碰 QTcF >500 ms 室速风险）；需按 ICH M15 呈报严格校验残差及最坏情景第 95 百分位 ΔQTcF 预测上限。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在校正不朽时间偏倚并结合术前短窗 Ki-67 抑制 PD 等效性后，400 mg 21/7 相对 600 mg 21/7 在早期辅助 36 个月治疗中能否实现同等防复发效力与压倒性心脏/骨髓耐受优势？",
+        "clinicalBurdenReducedZh": "免除在早期辅助人群耗费 5 年开展 1,800 例 400 vs 600 mg 双剂量 iDFS 对比试验，直接以 400 mg 21/7 冲刺全球辅助 III 期（对标 NATALEE）。",
+        "dataInputsAndAssumptionsZh": "输入转移瘤 III 期纵向减量/时间依赖暴露 PFS 数据、术前窗 400 vs 600 mg 配对 Ki-67 活检及 C-QTcF / 中性粒细胞减少发生率。",
+        "ichM15CredibilityRiskZh": "极高监管与商业影响力；FDA 审评员必然严格审查转移瘤减量亚组的不朽时间偏倚校正方法，必须有前瞻随机术前窗 Ki-67 PD 数据作为独立无偏锚点。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何定量排除内分泌联用伙伴（来曲唑/阿那曲唑/氟维司群）的双向 PK 交互、评估食物/PPI 自由化及高龄/肾损对 36 个月长期暴露的影响？",
+        "clinicalBurdenReducedZh": "免除多项独立内分泌联用 DDI 临床试验及独立轻/中度肾损试验，支撑“随餐空腹及 PPI 无限制”友好标签。",
+        "dataInputsAndAssumptionsZh": "汇总健康人食物/PPI 交叉研究与转移瘤/辅助大样本稀疏 PK（N>600），检测联用内分泌药物协变量效应。",
+        "ichM15CredibilityRiskZh": "中风险；需重点核查联用他莫昔芬亚组的独立 C-QTc 交互截距/斜率偏移，为禁止联用提供定量依据。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "You propose advancing 400 mg QD (21/7 for 36 months) in early adjuvant disease based largely on dose-reduced patients in the metastatic 600 mg trial. Address immortal-time bias in your E-R analysis and justify why a randomized 400 vs 600 mg adjuvant dose-optimization arm is not needed.",
+        "reviewerConcernZh": "FDA OCE 与定量药理审评团队高度警惕单纯借转移瘤“减量后仍有效”回顾数据外推早期辅助降量（因存活越久越容易发生减量导致不朽时间偏倚），担心 400 mg 在治愈性人群中疗效打折。",
+        "rebuttalStrategyZh": "呈报三重无偏证据闭环：（1）采用时间依赖剂量强度 Cox 模型与边缘结构模型彻底消除不朽时间偏倚，证实 400 mg 暴露已处 PFS 平台；（2）呈交前瞻性随机术前短窗（21 天，N=60）400 vs 600 mg 配对肿瘤活检数据，证明核心细胞周期 PD 终点 Ki-67 降幅与完全细胞周期停滞率（CCCA）高度一致；（3）援引 Kisqali NATALEE（400 mg 21/7 × 3 年，QTcF >500 ms 压至 ~0.3%）成功先例，量化证明 400 mg 在 36 个月无症状人群中极大压低心脏与骨髓弃治率，净 ITT 获益显著占优。",
+        "fallbackPlanZh": "若 FDA 要求进一步确保高危淋巴结阳性亚群不欠暴露，在早期辅助 III 期前 100 例中嵌入动态 ctDNA 清除率监测与早期耐受性/依从性 DMC 核查。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the steep C-QTcF slope (+18 ms per 1,000 ng/mL) and 3-fold steady-state accumulation by Day 14, justify your ECG monitoring schedule, hepatic impairment dose reductions, and exclusion of tamoxifen as an endocrine partner.",
+        "reviewerConcernZh": "EMA CHMP 对长期口服（长达 3 年）伴随明确 QTc 延长潜质的抗肿瘤药执行严苛心脏风险管理审查，确保监控节点精准覆盖稳态峰值且居家使用无致命隐患。",
+        "rebuttalStrategyZh": "递交覆盖 2× 超治疗暴露范围的 C1D14 稳态三联中心阅片 C-QTcF 模型及 C2D1 停药 7 天彻底可逆回落证据，证明在基线 QTcF <450 ms、C1D14 与 C2D1 关键节点查 ECG/电解质以及 400 mg 辅助剂量下 QTcF >500 ms 仅 ~0.3%；提供精简肝损与 PBPK 支撑的 Child-Pugh B/C 减量阶梯，并展示他莫昔芬联用导致 ΔQTcF >60 ms 翻升 2.5 倍的数据，明确在 SmPC 写明仅与芳香化酶抑制剂/氟维司群联用。",
+        "fallbackPlanZh": "同意在欧盟 RMP 医护人员教育材料（DHPC/指引卡）中突出 C1D14 ECG 与血钾/镁核查清单及禁用强 CYP3A4 抑制剂/他莫昔芬速查表。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Clarify whether lower body weight in Chinese female patients elevates Day-14 steady-state Cmax and QTcF prolongation at 600 mg (metastatic) or 400 mg (adjuvant), and how 21/7 medication errors (continuing dosing beyond Day 21) are prevented.",
+        "reviewerConcernZh": "NMPA CDE 关注中国女性较低体重下 3× 稳态蓄积是否导致更高的 QTcF 延长与骨髓抑制，以及 21 天服 / 7 天停复杂节拍在基层随访中误连续服药的风险。",
+        "rebuttalStrategyZh": "提交含中国/亚裔大样本的 PopPK-QTc 亚组分析，证实 CYC-600 口服清除率与体重相关性较弱（50 kg 中国女性稳态 Cmax 仅比 70 kg 欧美女性高 ~12%，完全落在安全边界内），且 400 mg 辅助剂量与中国人群中性粒细胞耐受性极佳；同时展示独立分规格的 21 天中文标色日历防呆泡罩盒（第 21 天末印有醒目“停药 7 天”警示页）人因可用性验证数据。",
+        "fallbackPlanZh": "在中国说明书中强化第 1–2 周期 D14 血常规与心电图随访提示，并配套数字化患者微信随访打卡小程序自动推送第 21 天停药与第 29 天重启提醒。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CYC-600-303 (Adjuvant Bridge Package): Pre-Operative 21-Day Ki-67 PD Equivalence Window (400 vs 600 mg) Supporting 36-Month 400 mg 21/7 Early Adjuvant Phase 3 with C1D14 ECG & Calendarized Blister Packs",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "借短周期术前窗随机试验无偏验证 400 mg 与 600 mg 相同的肿瘤细胞周期阻滞 PD 效力，并支撑在早期辅助 III 期采用 400 mg QD 21/7 × 36 个月（联合非甾体芳香化酶抑制剂、排除他莫昔芬）最大化治愈性依从与心脏安全。",
+      "designSummaryZh": "两阶段衔接策略：Part 1（短窗 PD 桥接，6 个月读出）在新诊断早期拟手术患者中 1:1 随机给予 21 天 400 mg vs 600 mg QD（联用芳香化酶抑制剂），比较术前活检与手术标本 Ki-67 抑制；Part 2（全球早期辅助 III 期）1:1 随机比较 400 mg QD 21/7（36 个月，采用防呆 21 日日历泡罩）+ 芳香化酶抑制剂 vs 单用芳香化酶抑制剂。",
+      "cohortsAndSampleSizeZh": "Part 1（术前窗 PD）：N=64（400 mg n=32 vs 600 mg n=32，提供 >85% 把握度验证两组完全细胞周期停滞率 CCCA 与对数 Ki-67 降幅等效）；Part 2（辅助 III 期）：N=4,200（1:1 随机，含 ≥500 例东亚/中国受试者，主终点 iDFS）。",
+      "pkSamplingAndBioanalysisZh": "Part 1 采集基线及 D14/D21 血浆 PK（LC-MS/MS LLOQ 1 ng/mL）、三联中心阅片 ECG（核验 400 mg 较 600 mg ΔQTcF 降幅 ≥30%）及配对肿瘤 IHC Ki-67/pRb；Part 2 在 C1D1、C1D14、C2D1 标准化采集心电图与血钾/镁及血常规，并嵌套 N=400 稀疏 PK/ctDNA 子研究监控长期依从与微小残留清除。",
+      "goNoGoCriteriaZh": "Part 1 放行 400 mg 进辅助 III 期 Go 判据：400 mg 与 600 mg 组 Ki-67 几何均值降幅差值 <10%（CCCA 等效）、同时 400 mg 组 C1D14 平均 ΔQTcF 较 600 mg 显著降低且 Grade ≥3 中性粒细胞减少降低 ≥15 个百分点；Part 2 确证 iDFS 统计显著优效且 QTcF >500 ms ≤0.5%、36 个月依从完成率 ≥75%。",
+      "timelineAndCostImpactZh": "Part 1 仅耗时 6–7 个月与约 $3.5M 即拿到无偏肿瘤组织 PD 等效硬证据，直接免除耗时 5 年、斥资 $150M+ 的早期辅助双剂量随机 iDFS 试验，同时将 36 个月辅助 III 期胜率推升至行业顶尖水准。"
+    }
+  }
 }

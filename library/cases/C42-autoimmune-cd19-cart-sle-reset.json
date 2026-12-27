@@ -247,5 +247,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C42-ISS-01",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Müller & Schett 等发表于 NEJM（2024 年 2 月，15 例难治性自免患者含 8 例 SLE 全部达成无药 DORIS 缓解，中位 B 细胞重建 ~112 天且低级别/无重度 CRS/ICANS）里程碑临床发现，结合 Tisagenlecleucel（Kymriah，BLA 125646）确立的 qPCR 细胞动力学（CK）与抗原负荷驱动扩增定量框架。",
+        "titleZh": "自免 vs 肿瘤 CAR-T 细胞动力学范式翻转：低剂量瞬时扩增即达深层免疫重置，严防盲目爬高",
+        "titleEn": "Autoimmune vs Oncology CAR-T Cellular Kinetics Paradigm Flip: Achieving Deep Immune Reset at Low Dose Without Over-Escalation",
+        "triggerContextZh": "CAR-SLE1 队列 1（1.0 × 10^6 cells/kg，减低强度 Flu/Cy 清淋）在 6 例难治性狼疮肾炎患者中取得惊艳结果：Day 9–12 温和达峰（Cmax 18,500 copies/µg），3 个月内外周血即转阴（BLQ），0% Grade ≥2 CRS/ICANS；淋巴结穿刺证实 >98% 组织 B 细胞深度清零，Day 110 重建出 >90% 幼稚（Naive IgD+CD27-）B 细胞，5/6 达成完全停药 DORIS 缓解！但出身肿瘤 CAR-T 背景的高管质疑“3 个月 CAR-T 就查不到了是不是持久性不够”，主张继续爬坡至 3.0 × 10^6 甚至 5.0 × 10^6 cells/kg！",
+        "downstreamCascadeZh": "在肿瘤 ALL/DLBCL 中需要 CAR-T 长期持久存在以防微小残留肿瘤复发；但在年轻非致死性自身免疫病 SLE 中，永久性 B 细胞缺失意味着终身重度低丙种球蛋白血症与致命感染！若盲目爬高剂量追求“长期持久性”，反而会摧毁 SLE“短暂深度清零→幼稚 B 细胞健康重建（免疫重置）”的核心治疗魔力并把 0% 重度 CRS/ICANS 推向不可接受的毒性深渊。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Biostatistics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在低 CD19 抗原负荷的 SLE 患者中，为何 1.0 × 10^6 cells/kg 的温和峰值扩增（18,500 copies/µg）与 3 个月自动收缩已足以清空淋巴结/肾脏致病自身反应性记忆 B 细胞，并让健康幼稚 B 细胞于 Day ~110 顺利接管？",
+          "clinicalBurdenSavedZh": "以细胞动力学-组织 B 细胞清零-幼稚重建 QSP 模型及时叫停无谓的 3×–5× 高剂量爬坡队列，避免让年轻 SLE 患者承受重度 CRS/ICANS 与持久 B 细胞再生障碍风险。",
+          "residualRiskZh": "唯一 1 例未达 DORIS 缓解的患者需排查是否因外周/组织早期扩增不足（Cmax 过低）还是由不表达 CD19 的长寿命骨髓浆细胞（CD19-BCMA+）持续分泌抗 dsDNA 抗体所致。"
+        },
+        "miniDecision": {
+          "promptZh": "面对肿瘤背景高管因“第 3 个月 CAR-T 转阴（BLQ）”而强烈要求继续爬坡至 3.0–5.0 × 10^6 cells/kg 的意见，临床药理应如何用自免细胞动力学规律力挽狂澜？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "沿用肿瘤 CAR-T 持久性思维继续爬坡至 3–5 × 10^6 cells/kg 力争外周存留超一年",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在自免疾病中强求 CAR-T 长期持续存在会阻碍健康幼稚 B 细胞重建、诱发长期低丙种球蛋白血症与致命机会性感染，并显著推高年轻非肿瘤患者绝对不可接受的 Grade ≥3 CRS/ICANS 风险。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "立即终止后续剂量探索并直接凭队列 1 仅有的 6 例随访数据向 CBER 递交加速 BLA",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "6 例单臂探索数据远不足以支撑 CBER 细胞疗法 BLA 所需的安全性、生产工艺一致性及至少 12–24 个月无药缓解持久性审查，过早申报只会被拒收。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以自免免疫重置 QSP 铁证锁定 1.0 × 10^6 核心扩展剂量（至多向下探 0.5 × 10^6）",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直击自免与肿瘤 CAR-T 的本质药理差异：自免追求的是“一过性深度清除致病记忆 B 细胞 → CAR-T 自动退场 → 幼稚 IgD+CD27- B 细胞重建与免疫重置”；锁定 1.0 × 10^6 cells/kg（及探索更低安全有效边界 0.5 × 10^6）既最大化安全窗，又精准契合 FDA CBER 与 Müller NEJM 2024 临床范式。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建整合外周血 qPCR/流式 CAR-T 扩增收缩（Cmax、AUC0-28d、T_BLQ）、淋巴结/外周 B 细胞耗竭与幼稚 IgD+CD27- 重建时间及抗 dsDNA/补体 C3-C4 恢复的机制型 CK-PD 模型；同步解析 1/6 未完全缓解病例的浆细胞表型与 CAR-T AUC0-28d，确认 1.0 × 10^6 cells/kg 处于“深度组织清零平台 + 零重度 CRS/ICANS”黄金甜蜜点，在 Phase 1b/2 仅对比 0.5 vs 1.0 × 10^6 cells/kg（若探索减量）而非盲目上爬。",
+        "crossFunctionalAlignmentZh": "联合风湿免疫 KOL、临床药理与转化医学团队为管理层做专项科学对齐，以“自免免疫重置 ≠ 肿瘤永久清扫”重塑临床终点与剂量选择标准，并在 FDA CBER INTERACT / EOP1 会议中获准锁定低剂量推进。",
+        "referenceAnchor": "Müller et al., NEJM Feb 2024 (15-Patient Autoimmune CD19 CAR-T Series) & Tisagenlecleucel (BLA 125646) Cellular Kinetics Framework"
+      },
+      {
+        "issueId": "C42-ISS-02",
+        "stage": "Phase 1b / 2",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 FDA CBER 2024 年 1 月《CAR-T 细胞产品研发终稿指南》、基因治疗 15 年长期随访（LTFU）指南及 2024–2025 年自体 CD19/BCMA CAR-T 监管动态（包括慢病毒整合型载体继发 T 细胞恶性肿瘤类黑框警告监测、RCL 检测、以及 2025 年 6 月 FDA 取消既有肿瘤 CAR-T REMS 但继续严格保留黑框警告与 15 年 LTFU 要求）。",
+        "titleZh": "年轻育龄 SLE 患者的 CBER 15 年 LTFU 与整合型载体继发肿瘤风险获益-风险答辩",
+        "titleEn": "CBER 15-Year LTFU, RCL & Secondary T-Cell Malignancy Risk Mitigation in Young Childbearing-Age SLE Patients",
+        "triggerContextZh": "不同于中位年龄 65 岁、预期生存不足 1 年的晚期复发淋巴瘤患者，SLE 患者绝大多数为 20–40 岁的年轻女性，预期自然寿命超过 40–50 年！FDA CBER 在 IND/EOP1 审查中发出极高规格质询：慢病毒整合型载体存在插入致癌与继发 T 细胞恶性肿瘤风险（FDA 2024 年已对全部获批 CAR-T 加注此类黑框警告），加之 15 年 LTFU 与清淋环磷酰胺对卵巢生育力的潜在损伤，申办方如何证明在非致死性自免人群中长期获益显著压倒终身风险？",
+        "downstreamCascadeZh": "若未将入组人群精准锁定在“多线标准免疫抑制剂及生物制剂难治且存在器官威胁（如活跃 III/IV 型狼疮肾炎）”的重度高危 SLE，且未配套严密的载体拷贝数（VCN ≤5 copies/cell）控制、整合位点分析（ISA）、生育力保护与可执行 15 年 LTFU 架构，CBER 将直接拒绝关键注册设计甚至叫停临床推进。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "CMC / Biopharmaceutics",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "相比传统终生大剂量糖皮质激素+环磷酰胺/MMF（累积显著肾衰、致命感染与继发肿瘤风险），一次性 CAR-SLE1 免疫重置在难治性狼疮肾炎中的 10–15 年器官保存与安全性净获益-风险比如何量化？",
+          "clinicalBurdenSavedZh": "构建标准化多产品共享 15 年 LTFU 注册平台（前 5 年年检 + 后 10 年远程/电子随访），大幅压缩单产品 15 年随访运维成本并提升年轻患者长期留存率。",
+          "residualRiskZh": "即使外周血 CAR-T 在第 3 个月降至 BLQ，极微量整合型记忆细胞仍可能长期潜伏，任何远期 T 细胞克隆异常都必须触发强制 CAR 转基因与整合位点测序（ISA）溯源。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 FDA CBER 针对年轻育龄 SLE 患者慢病毒整合型 CAR-T 长期安全（继发 T 细胞肿瘤、RCL、生育力与 15 年 LTFU）的严苛获益-风险质询，最稳健的监管与临床布局是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "锚定多线难治器官威胁重度 SLE，严控 VCN/RCL 并落地 15 年混合 LTFU 与生育保护",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "正面迎合 FDA CBER 2024 终稿指南与 LTFU 核心关切：先以“多线难治性狼疮肾炎极高终末期肾病/死亡率及长期高剂量激素毒性”夯实压倒性获益-风险基础，再从源头 CMC 严控 VCN 与克隆多样性，配套务实高效的 15 年 LTFU（含异常克隆 ISA 测序与避孕/生育力咨询），赢得 CBER 监管绿灯。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以第 3 个月外周血 CAR-T 已转阴（BLQ）为由向 CBER 申请将 15 年 LTFU 压缩至 2 年",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA CBER 明确规定所有整合型慢病毒载体产品无论外周血是否迅速 BLQ，均强制要求长达 15 年的 LTFU 监测（不能以短暂外周 BLQ 豁免）；讨价还价缩短 LTFU 只会被 CBER 秒拒并质疑合规意识。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在首项关键注册试验中直接纳入轻度皮疹初治 SLE 患者以最大化上市后潜在目标市场",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "轻度 SLE 可通过羟氯喹等极安全廉价药物良好控制，在尚未确立长期 CAR-T 安全性前即向轻症一线扩张，在 CBER 获益-风险审查中绝对无法过关。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "CMC 放行严格锁定平均载体拷贝数 VCN ≤3–5 copies/transduced cell、复制型慢病毒（RCL）阴性及供体产物无显著单克隆扩增信号；临床实施 15 年 LTFU 协议（第 1–5 年每年查体、血常规、免疫球蛋白及必要时 qPCR/RCL；第 6–15 年每年远程健康问卷+恶性肿瘤/新发自免/妊娠结局追踪；若检出 CAR+ 持久 >1% 或任一 T 细胞肿瘤即刻触发病毒整合位点分析 ISA）；同步在清淋前提供生殖医学卵子/卵巢保护咨询。",
+        "crossFunctionalAlignmentZh": "临床药理、药物警戒、CMC 载体团队与 CBER 法规专员联合起草《自免 CAR-T 长期获益-风险白皮书》，并复用行业 CIBMTR 等标准化细胞治疗登记网络高效落地 15 年 LTFU。",
+        "referenceAnchor": "FDA CBER Final Guidance for CAR-T Products (Jan 2024), Gene Therapy LTFU Guidance (2020) & Tisagenlecleucel (BLA 125646) / 2025 REMS Evolution"
+      },
+      {
+        "issueId": "C42-ISS-03",
+        "stage": "Phase 1",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于重度狼疮肾炎（Lupus Nephritis）患者普遍合并中度肾功能不全（eGFR 35–55 mL/min），而清淋方案中氟达拉滨活性代谢物 F-ara-A 高度依赖肾脏排泄、肾损时极易蓄积引发致死性神经毒性（Fludarabine Neurotoxicity）的真实临床药理衍生情景。",
+        "titleZh": "狼疮肾炎肾功能不全的清淋（Flu/Cy）药代危机：防氟达拉滨 F-ara-A 神经毒性蓄积与 IL-7/15 扩增保卫战",
+        "titleEn": "Flu/Cy Lymphodepletion PK in Lupus Nephritis Renal Impairment: Avoiding F-ara-A Neurotoxicity While Preserving IL-7/15 Surge",
+        "triggerContextZh": "Phase 1b 拟扩大入组活动性 III/IV 型狼疮肾炎（LN）患者，其中近半数基线 eGFR 处于 35–55 mL/min/1.73m²！肿瘤传统清淋方案采用固定体表面积氟达拉滨（Flu 25–30 mg/m² ×3 天）+ 环磷酰胺（Cy 300 mg/m² ×3 天）。临床药理敏锐预警：氟达拉滨活性代谢物 F-ara-A 约 60% 经肾原形排泄，在 eGFR 40 mL/min 的狼疮肾炎患者中常规剂量将使 F-ara-A 暴露飙升 >2 倍，诱发不可逆迟发性白质脑病/失明与重度持久骨髓抑制！但过度减量又怕清淋不彻底、IL-7/IL-15 稳态细胞因子激发不足导致 CAR-SLE1 无法扩增。",
+        "downstreamCascadeZh": "若照搬肿瘤常规 Flu/Cy 剂量而不做基于 eGFR/PopPK 的精准减量（或替用苯达莫司汀），狼疮肾炎队列可能发生致死性氟达拉滨神经毒性与重度中性粒细胞缺乏感染，直接导致 FDA 临床暂停（Clinical Hold）；反之若盲目取消清淋，CAR-SLE1 扩增失败将使 DORIS 缓解率暴跌。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "依托成熟氟达拉滨 F-ara-A 肾功能 PopPK 模型，对 eGFR 30–59 mL/min 的狼疮肾炎患者如何按 CrCl/eGFR 精准下调 Flu 剂量（或切换无肾蓄积清淋），以将累积 F-ara-A AUC 锚定在最佳靶窗（约 15–20 mg·h/L），既杜绝神经毒性又激发足量 IL-7/IL-15 峰？",
+          "clinicalBurdenSavedZh": "以 F-ara-A PopPK 精准目标暴露定标替代在脆弱肾炎患者中试错性做清淋剂量爬坡，并直接解锁占总 SLE 需求近半数的中度肾损狼疮肾炎人群入组。",
+          "residualRiskZh": "狼疮肾炎患者常伴严重蛋白尿与低白蛋白，且肾功能在清淋水化期间可能急性波动，须严密监测清淋前 48 小时与清淋期间每日肌酐及血浆 IL-7/IL-15 水平。"
+        },
+        "miniDecision": {
+          "promptZh": "为安全纳入基线 eGFR 35–55 mL/min 的活动性狼疮肾炎患者并保障 CAR-SLE1 充分扩增，对 Flu/Cy 清淋方案最科学的临床药理处置是什么？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在关键试验中直接排除所有 eGFR <60 mL/min 患者并仅招募肾功能完全正常的 SLE",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "肾脏受累（活动性狼疮肾炎）正是难治性 SLE 致死致残率最高、最能撑起 CAR-T 获益-风险比的核心目标人群；排除 eGFR 35–59 mL/min 等于自废最核心适应症。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 F-ara-A PopPK 确立 eGFR 分层减量清淋锚定安全 AUC 并实测 IL-7/15 校验扩增",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用经过血液移植/CAR-T 大量临床验证的 F-ara-A 目标 AUC PopPK 精准匹配肾功能（既把严重神经毒性风险压回零，又确保淋巴细胞清除与内源性 IL-7/IL-15 稳态激发驱动 CAR-SLE1 达峰清零），同步在 Phase 1b 采集 F-ara-A PK 与 IL-7/15 数据闭环验证。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "彻底取消氟达拉滨与环磷酰胺清淋预处理并直接把 CAR-SLE1 裸输注给狼疮肾炎患者",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "无清淋预处理时内源性淋巴细胞占据细胞因子生态位（缺乏 IL-7/IL-15 激发），自体 CAR-T 体内扩增常萎缩 >10 倍，无法清除深层淋巴结与肾间质致病 B 细胞，几乎必然导致疗效失败。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "应用已验证的 F-ara-A 群体药代模型（CL 强烈依赖 CrCl 与体表面积），按基线 eGFR 分档定标清淋剂量：eGFR ≥60 mL/min 给减低强度 Flu 25 mg/m² ×3 d + Cy 300 mg/m² ×3 d；eGFR 45–59 给 Flu 20 mg/m² ×3 d；eGFR 30–44 给 Flu 15 mg/m² ×3 d（使各档累积 F-ara-A AUC 均精准落入 14–20 mg·h/L 安全有效窗，远低于 >25 mg·h/L 神经毒性警戒线）；在 Phase 1b 实测 F-ara-A 3 点稀疏 PK、Day 0 淋巴细胞绝对值、IL-7/IL-15 峰值及 CAR-SLE1 Cmax/AUC0-28d 校验扩增无损。",
+        "crossFunctionalAlignmentZh": "联合肾内科、风湿科与血液科细胞治疗中心制定《狼疮肾炎清淋水化与神经学每日筛查 SOP》，并在 FDA CBER 方案修订中以 F-ara-A PopPK 模拟图谱顺利获批将入组 eGFR 下限放宽至 30 mL/min。",
+        "referenceAnchor": "Derived Lupus Nephritis Flu/Cy Lymphodepletion F-ara-A PopPK Scenario Grounded in CAR-T Fludarabine Target-AUC Literature"
+      },
+      {
+        "issueId": "C42-ISS-04",
+        "stage": "Phase 1b / 2",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于学术中心点对点新鲜制备（Fresh Point-of-Care Manufacturing）向跨国多中心商业化集中冻存制备（Centralized Cryopreserved Manufacturing）转化过程中，自免 CAR-T 特有的免疫抑制剂洗脱反跳（MMF/他克莫司停药窗）、单采 T 细胞适应度与冻存产物细胞动力学桥接衍生情景。",
+        "titleZh": "从学术新鲜制备转轨商业化集中冻存工艺：洗脱期狼疮反跳防控与冻存产物 CK 可比性桥接",
+        "titleEn": "Transitioning Academic Fresh to Commercial Cryopreserved Manufacturing: Washout Flare Control & CK Comparability",
+        "triggerContextZh": "Phase 1 的 6 例数据来自医院床旁 12 天新鲜制备（Fresh），但全球多中心 Phase 2 必须切换至商业化中心工厂冻存工艺（Cryopreserved，静脉到静脉周转时间 Vein-to-Vein 延长至 28–35 天）。两大实操危机同步爆发：（1）SLE 患者单采前必须洗脱吗替麦考酚酯（MMF）、他克莫司和环磷酰胺（否则采出的 T 细胞扩增失活），但停药等 35 天制造周期极易诱发急性狼疮肾炎危象；（2）CMC 冻存工艺微调是否会降低复苏后 CD4/CD8 记忆表型比例，进而削弱体内扩增 Cmax 与组织 B 细胞清零深度？",
+        "downstreamCascadeZh": "若未设计出“单采前精准 T 细胞友好洗脱 + 单采后桥接控病（如低剂量激素/羟氯喹不影响回输）+ 冻存产物细胞动力学（CK）与效价可比性桥接”一体化方案，多中心 Phase 2 将面临高达 20% 制造失败率或因洗脱反跳脱落，且 FDA CBER 将判定 Phase 1 与商业冻存工艺不可比而拒收前期数据！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "商业化集中冻存工艺制备的 CAR-SLE1 在人体内的扩增达峰（Tmax、Cmax、AUC0-28d）、B 细胞清零深度及幼稚重建时间是否与 Phase 1 新鲜工艺高度可比？T 细胞初始干性记忆表型（Tscm/Tcm）比例与体内 Cmax 的定量关系如何？",
+          "clinicalBurdenSavedZh": "以分析表征可比性 + Phase 2 首批 N=12 商业冻存工艺导入安全/CK 桥接队列无缝衔接全球关键入组，免除从零重做完整 Phase 1 剂量爬坡。",
+          "residualRiskZh": "重度 SLE 患者长期暴露于多种 T 细胞抑制剂，其自体单采起始原料（Starting Material）天然存在高度异质性，冻存工艺必须对低起始淋巴细胞计数患者验证生产成功率。"
+        },
+        "miniDecision": {
+          "promptZh": "在由医院新鲜制备转向商业化集中冻存制备（周转 30 天）的关键过渡期，临床药理、CMC 与临床运营应如何协同确保工艺可比性与患者安全？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "单采前全程维持足量他克莫司与 MMF 并寄望体外高浓度 IL-2 强行逆转 T 细胞抑制",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "钙调磷酸酶抑制剂（他克莫司）与抗增殖药（MMF）深度阻断 T 细胞激活与增殖，不洗脱直接单采会导致极高的体外制造失败率、极低转导效率与回输后体内扩增哑火。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "放弃中心商业化冻存工厂并承诺在美国 50 家医院全部自建 GMP 车间开展新鲜制备",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在数十家医院分散建设并维持 FDA BLA 级 GMP 车间不仅资金与质控合规成本天文数字，且完全无法通过商业化批间一致性审评。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "据半衰期制定单采前短洗脱与单采后温和桥接并以首批 12 例冻存导入校验 CK 可比性",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用精准临床药理半衰期思维解决“单采前既保 T 细胞活力又不让狼疮暴发”的两难（短半衰期药精准短停，单采一结束立即重启温和桥接度过 30 天等待期），再通过 CMC Tscm/Tcm 记忆表型、VCN/体外杀伤效价对比叠加首批 12 例体内 CK（Cmax/AUC0-28d）可比性导入无缝通过 CBER 审评。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "基于伴随药消除半衰期制定精准单采前洗脱表（他克莫司/MMF 停 7–10 天，环磷酰胺停 ≥4 周，允许羟氯喹及 ≤10 mg/d 泼尼松维持；单采完成 24 h 后即允许恢复温和控病至清淋前 7 天）；CMC 对比至少 3 批商业冻存 vs 学术新鲜产物的复苏活率（>80%）、VCN、CD4/CD8 及 Tscm/Tcm 比例、IFN-γ 释放效价；在 Phase 2 首批 N=12 患者校验体内 Cmax/AUC0-28d 几何均值比及 Day 28/110 外周 B 细胞清零与重建轨线一致性。",
+        "crossFunctionalAlignmentZh": "在 CBER Type B CMC/临床联合会议前打通 CMC 制造、风湿临床及冷链运营，同步验证超短 3–5 天快速制造工艺储备以持续压缩 Vein-to-Vein 等待窗。",
+        "referenceAnchor": "Derived Autoimmune CAR-T Commercial Cryopreservation & Immunosuppressant Washout Comparability Scenario Aligned with FDA CBER 2024 CAR-T Guidance"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "低抗原负荷 SLE 中 1.0 × 10^6 cells/kg 的短暂扩张（3 个月 BLQ）如何实现 >98% 组织 B 细胞清零与 Day ~110 幼稚 B 细胞免疫重置？",
+        "clinicalBurdenReducedZh": "及时叫停危险的高剂量（3–5 × 10^6）爬坡队列，避免非必要的毒性风险并指导 0.5–1.0 × 10^6 低剂量窗定标。",
+        "dataInputsAndAssumptionsZh": "外周血 qPCR/流式 CAR-T 细胞动力学、淋巴结活检与外周 B 细胞亚群（记忆 vs 幼稚 IgD+CD27-）、抗 dsDNA/补体及 DORIS 缓解纵贯数据；假设致病克隆主要位于 CD19+ 记忆/浆母细胞库。",
+        "ichM15CredibilityRiskZh": "高影响力机制决策：约 10%–15% 狼疮患者可能由长寿命 CD19- 骨髓浆细胞主导自身抗体分泌，模型须纳入该无应答亚群识别因子。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "在基线 eGFR 30–59 mL/min 的狼疮肾炎患者中，氟达拉滨 F-ara-A 应如何按肾功能分层减量以兼顾零神经毒性与足量 IL-7/IL-15 激发？",
+        "clinicalBurdenReducedZh": "免除在脆弱肾炎患者中试错性开展清淋剂量爬坡，安全解锁占核心需求近半数的中度肾损狼疮肾炎患者入组。",
+        "dataInputsAndAssumptionsZh": "已发表并经验证的 F-ara-A 肾功能 PopPK 模型 + Phase 1b 实测 F-ara-A 稀疏 PK、淋巴细胞谷底与 IL-7/IL-15 峰值。",
+        "ichM15CredibilityRiskZh": "中等至高安全风险：急性狼疮肾炎伴随蛋白尿与肾功能日间波动，需辅以清淋期间严密肌酐复核与神经学监测兜底。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "由学术新鲜工艺转轨商业化集中冻存工艺后，CAR-SLE1 体内细胞动力学（Cmax、AUC0-28d、Tmax）与 B 细胞耗竭-重建轨线是否保持高度可比？",
+        "clinicalBurdenReducedZh": "以 CMC 正交表征叠加首批 N=12 商业冻存导入 CK 桥接队列无缝衔接 Phase 2 关键注册，免除重做完整 Phase 1。",
+        "dataInputsAndAssumptionsZh": "商业冻存 vs 新鲜产物 Tscm/Tcm 表型、VCN、体外效价及人体 qPCR/流式细胞动力学实测数据。",
+        "ichM15CredibilityRiskZh": "高监管关注度（CBER 工艺可比性审查核心）：自体起始原料受既往免疫抑制史影响变异大，须控制单采洗脱规程一致性后再做桥接比对。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CBER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Unlike relapsed/refractory hematologic malignancies, SLE affects young childbearing-age women with decades of life expectancy. Given the integrating lentiviral vector's secondary T-cell malignancy risk and Flu/Cy gonadotoxicity, justify the benefit-risk profile and specify your 15-year LTFU, RCL, and VCN risk-mitigation framework.",
+        "reviewerConcernZh": "FDA CBER 对将整合型慢病毒 CAR-T 跨界应用于非致死性年轻育龄自身免疫病极其审慎，核心聚焦远期插入致癌、生育力损伤与 15 年 LTFU 落地可行性。",
+        "rebuttalStrategyZh": "首先将注册人群严格限定为多线标准疗法及生物制剂难治、伴活跃器官威胁（如 III/IV 型狼疮肾炎）的高危患者，量化呈现其传统方案下极高的肾衰率与长期高剂量激素/环磷酰胺累积致癌及致命感染风险；其次展示减低强度清淋（Cy 总量仅传统冲击疗法的几分之一）、0% ≥2 级 CRS/ICANS 以及 5/6 无药 DORIS 缓解带来的压倒性净获益；最后提交严苛 CMC 放行标准（VCN ≤3–5、RCL 阴性、克隆多样性核查）、全流程生育力保护与对接 CIBMTR 登记网的 15 年 LTFU 含异常克隆 ISA 测序闭环。",
+        "fallbackPlanZh": "同意接受 CBER 要求的类黑框警示（继发 T 细胞恶性肿瘤与 CRS/ICANS 常规监测）及上市后前瞻性 15 年登记队列追踪长期无药缓解持久性、疫苗应答恢复及妊娠/子代安全性。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your Phase 1 data used fresh academic point-of-care product whereas your pivotal trial switches to centralized cryopreserved commercial manufacturing with a ~30-day vein-to-vein turnaround. Demonstrate analytical and clinical cellular kinetics comparability, and justify your immunosuppressant washout strategy to prevent lupus flares prior to infusion.",
+        "reviewerConcernZh": "EMA CAT（先进疗法委员会）与 CHMP 严审细胞疗法商业工艺变更后的体内扩增可比性及长达 1 个月等待期的重症狼疮反跳风险。",
+        "rebuttalStrategyZh": "提交 3 批以上冻存 vs 新鲜产物的全面 CMC 可比性数据（复苏活率、VCN、Tscm/Tcm 表型与靶细胞杀伤效价高度一致），并在 Phase 2 设首批 N=12 商业冻存工艺导入队列，定量比对体内 Cmax/AUC0-28d 与外周 B 细胞清零/Day 110 幼稚重建曲线；同时递交基于半衰期制定的精细化单采前洗脱（停 7–10 天）与单采后温和桥接控病规程，确保 30 天制造窗零重症反跳脱落。",
+        "fallbackPlanZh": "若首批 12 例商业冻存队列扩增 Cmax 较新鲜批偏低 >30% 且影响 B 细胞清零深度，预设方案允许依据体内 CK 桥接微调目标细胞剂量（例如上调至 1.5 × 10^6 cells/kg）或优化复苏培养基。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Activity-threatening lupus nephritis patients often present with eGFR 30–59 mL/min. Justify your reduced-intensity fludarabine dosing adjustment to prevent F-ara-A neurotoxicity while maintaining sufficient lymphodepletion and homeostatic cytokine (IL-7/IL-15) induction for CAR-T expansion.",
+        "reviewerConcernZh": "CDE 临床药理与细胞治疗审评高度重视中国高发的狼疮肾炎肾损人群接受氟达拉滨清淋时的蓄积神经毒性及清淋减量后的扩增保障。",
+        "rebuttalStrategyZh": "提交基于成熟 F-ara-A 肾功能 PopPK 模型的 eGFR 三档精准减量模拟（确保 eGFR 30–59 mL/min 累积 F-ara-A AUC 严密锚定在 14–20 mg·h/L 最佳安全有效窗，杜绝 >25 mg·h/L 神经毒性），并配套 Phase 1b/2 实测 F-ara-A PK、淋巴细胞谷底、IL-7/IL-15 峰值与 CAR-SLE1 体内扩增 Cmax 闭环验证数据。",
+        "fallbackPlanZh": "针对 eGFR 30–40 mL/min 极端肾损边缘患者，在方案中预留无肾蓄积清淋替代选项（如苯达莫司汀单药清淋队列）作为安全兜底。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CARSLE1-RESET-P2: Phase 1b/2 Seamless Commercial Cryopreserved Comparability Run-In & Pivotal Single-Arm Efficacy/Cellular Kinetics Study in Refractory SLE / Lupus Nephritis With eGFR-Stratified Lymphodepletion",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "先行验证商业化集中冻存工艺（含 eGFR 分层减低强度 Flu/Cy 清淋与精细单采洗脱规程）的体内细胞动力学可比性与安全性，再无缝转入关键单臂队列确证 12–24 个月无药 DORIS 缓解与免疫重置持久性。",
+      "designSummaryZh": "多中心、开放标签、两阶段无缝设计：Part A（商业工艺与肾损清淋导入，N=12，含 ≥6 例 eGFR 30–59 mL/min 狼疮肾炎患者）校验冻存产物 Cmax/AUC0-28d、F-ara-A 暴露及 0% 重度 CRS/ICANS；通过 DSMB 门控后无缝进入 Part B（关键注册扩展，N=48，单次输注 1.0 × 10^6 CAR+ viable T cells/kg），全员转入 15 年 LTFU 追踪。",
+      "cohortsAndSampleSizeZh": "总样本量 N=60 例多线难治性重度 SLE/狼疮肾炎成人患者（Part A N=12 + Part B N=48，确保狼疮肾炎占比 ≥60% 且涵盖 eGFR 30–59 mL/min 亚组）；假设历史标准挽救疗法无药 DORIS 缓解率 ≤15%，N=60 对确证 12 个月无药 DORIS 缓解率 ≥55%（95% CI 下限 >35%）具备 >95% 把握度。",
+      "pkSamplingAndBioanalysisZh": "CAR-SLE1 输注后 Day 0、1、3、5、7、10、14、21、28、Month 2、3、6、9、12、18、24 采外周血行经验证 qPCR（copies/µg gDNA）与多色流式（CAR+ CD4/CD8 及记忆/幼稚 B 细胞 IgD+CD27-）；Part A 同步于清淋期间采 3 点血测 F-ara-A LC-MS/MS 暴露及 Day 0/3/7/10 血清 IL-7/IL-15、IL-6、IFN-γ 细胞因子谱；按 CBER 规范监测抗 CAR 免疫原性与 RCL。",
+      "goNoGoCriteriaZh": "Part A→Part B Go 标准：（1）商业冻存产物中位 Cmax 落入新鲜批基准（~18,500 copies/µg）的 0.65–1.50 倍内且外周 B 细胞清零达 >99%、Day ~90–140 启动幼稚 B 细胞重建；（2）eGFR 分层清淋 F-ara-A 实测 AUC 落于 12–22 mg·h/L、0% 氟达拉滨神经毒性与 Grade ≥3 CRS/ICANS <10%；（3）单采制造成功率 ≥90%。关键成功标准：12 个月停用全部免疫抑制剂（含激素）的 DORIS 缓解率 ≥55% 且肾脏蛋白尿 UPCR 显著下降。",
+      "timelineAndCostImpactZh": "无缝导入设计将商业工艺桥接与关键注册压缩至 24–28 个月完成 12 个月主要终点读出（预算约 3,800–4,500 万美元），避免单设重复 Phase 1 延误 18 个月，并同步奠定 15 年 LTFU 长期合规架构。"
+    }
+  }
 }

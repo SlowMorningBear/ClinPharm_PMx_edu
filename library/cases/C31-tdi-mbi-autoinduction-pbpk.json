@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C31-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于同时具备 CYP3A4 机制性时间依赖抑制（MBI：kinact=2.7 h^-1, KI,u=0.35 µM）与 PXR 强诱导（Emax=12-fold）的双属性口服抗感染小分子在 Phase 1 MAD 出现“先升后降非单调蓄积（Day 4 2.8× → Day 14 1.4×）”的典型动力学悖论推导。",
+        "titleZh": "Phase 1 MAD 非单调蓄积谜团（Day 4 飙至 2.8× → Day 14 回落至 1.4×）：MBI 与自诱导拔河解耦",
+        "titleEn": "Phase 1 MAD Non-Monotonic Accumulation (2.8× Day 4 → 1.4× Day 14): MBI vs Auto-Induction Tug-of-War",
+        "triggerContextZh": "VIR-842（300 mg BID，fm,CYP3A4≈0.80，单剂 t1/2≈6 h）单剂递增线性良好，但在 14 天 MAD 中出现让临床团队彻底困惑的“驼峰曲线”：第 4 天 AUC 竟比第 1 天暴涨 2.8 倍（引发 3 例可逆性 ALT 升高至 3.5× ULN），随后在未减量下第 14 天 AUC 又神秘回落至 1.4 倍，同时血浆内源性 4β-羟基胆固醇（4β-OHC）在第 14 天升高 2.1 倍。项目高层一度怀疑生物分析出错或制剂吸收崩塌，要求紧急暂停研发。",
+        "downstreamCascadeZh": "若误判为生物分析漂移或非线性吸收而停掉项目，将错杀极具潜力的抗病毒分子；反之若忽视 Day 4 瞬时 2.8× 暴露高峰直接以 300 mg BID 冲入 Phase 2，可能在首周引发大面积肝酶升高或 QTc 越界安全事故。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用动态肝脏/肠道双酶池 PBPK 模型，定量还原“前 4 天快速不可逆 MBI 主导（酶量骤降）→ 第 5–14 天 PXR 转录自诱导追赶（酶新生速率翻倍）”的完整时程，并设计“首周负荷低剂量或阶梯导入”削平 Day 4 毒性尖峰？",
+          "clinicalBurdenSavedZh": "以 MAD 实测 + 内源性 4β-OHC 校准动态 PBPK，仅需增加 1 个 7 天阶梯导入验证队列（150 mg BID D1–3 → 300 mg BID，N=12）即可完美削平 Day 4 暴露尖峰，免除推倒重做全套 MAD。",
+          "residualRiskZh": "由于 MBI 灭活与 PXR 诱导均作用于同一 CYP3A4 蛋白池，不同供体体外肝细胞 Emax 差异高达 5 倍，必须依赖实测 Day 1/4/7/14 多时点 PK 曲线进行 Middle-Out 反演校准。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 MAD 第 4 天暴露飙升 2.8× 后又在第 14 天回落至 1.4× 的异常驼峰及早期 ALT 波动，临床药理应如何破案并优化给药方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "建肝/肠动态 MBI-自诱导 PBPK 还原 Day 1→4→14 驼峰，并以 3 天 150 mg 导入削平尖峰",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用机理 ODE 动力学彻底消除团队对数据造假/制剂不稳的恐慌：前 4 天快速灭活先占优、随后慢速转录自诱导反追，通过短期阶梯导入（如 150→300 mg BID）可把 Day 4 尖峰从 2.8× 压回稳态 1.5× 以内，彻底消除早期 ALT 毒性。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为彻底规避第 4 天暴露尖峰及早期 ALT 升高风险，直接将全疗程目标剂量永久腰斩至 150 mg BID",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "永久减半虽压低了 Day 4 峰值，但到了第 14 天自诱导完全建立后稳态暴露将腰斩，导致抗病毒谷浓跌破有效阈值、引发临床耐药失败。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "沿用经典静态方程仅按第 14 天蓄积比 1.4× 线性外推，将第 4 天 2.8× 暴露飙升视作偶发离群值忽略",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "静态线性模型完全无法捕捉时间依赖性酶池非稳态动态，忽略 Day 4 瞬时 2.8× 暴露高峰将在 Phase 2 放大早期 DLT 与肝损停药风险，并在 Pre-IND/EOP1 被 FDA OCP 严厉质疑。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp 中联立肠道/肝脏 CYP3A4 动态酶量微分方程（dE/dt = kdeg·E0·(1 + Emax·Cu/(EC50+Cu)) - (kdeg + kinact·Cu/(KI+Cu))·E），利用 MAD Day 1、Day 4、Day 7、Day 14 密集 PK 与 4β-OHC 轨迹拟合校准 Ind_max，仿真并验证 150 mg BID D1–3 → 300 mg BID D4–14 导入方案将全疗程峰值 AUC 锁定在 1.3×–1.6× Day 1。",
+        "crossFunctionalAlignmentZh": "向高管与 DMPK 展示动态酶池动画曲线，立刻解除项目暂停警报；与 Bioanalytical 确认同步留样测定血浆 4β-OHC 及 6β-羟基皮质醇作为体内 CYP3A 净诱导客观标尺。",
+        "referenceAnchor": "ICH M12 Drug Interaction Studies (2024) — Complex Time-Dependent Inhibition & Auto-Induction Modeling"
+      },
+      {
+        "issueId": "C31-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Lorlatinib 与 Adagrasib（Krazati, NDA 216340）均为经典的“CYP3A4 底物 + 强效 TDI/自诱导复合机制”小分子；FDA 审评高度认可通过动态 PBPK 阐明其非平稳 fm,CYP3A4 演化规律及临床稳态下强效 CYP3A 抑制剂/诱导剂净 DDI 反转效应。",
+        "titleZh": "施害药窗口反转陷阱：咪达唑仑在 Day 2 净抑制 vs Day 14 净诱导的多时间点临床锚定",
+        "titleEn": "Perpetrator Direction Reversal: Multi-Timepoint Midazolam Study Capturing Day 2 Net Inhibition vs Day 14 Net Induction",
+        "triggerContextZh": "规划 VIR-842 作为施害药的临床 DDI 试验时，CRO 提交了标准模板方案：仅在 VIR-842 连续给药第 14 天合并一剂口服咪达唑仑。但动态 PBPK 发出严重警报：在给药第 2–4 天（MBI 占绝对优势），VIR-842 使咪达唑仑 AUC 飙升 3.2 倍（中/强效抑制）；而到了第 14 天（PXR 诱导反超肝脏 CYP3A，但肠道首过仍受高肠腔浓度 MBI 压制），净效应竟反转为 AUC 仅 0.72×（或微弱变化）！如果只测第 14 天，会完全掩盖首周剧烈的强效抑制风险。",
+        "downstreamCascadeZh": "若按 CRO 常规模板只测第 14 天，说明书将错误宣称“对 CYP3A 底物无显著抑制或仅轻度诱导”，结果真实世界患者在启药前 5 天合并他汀、镇静药或抗凝药时将惨遭 3 倍暴露暴击！FDA OCP 在审评复合 MBI+诱导药物时必查早期与稳态双时间点。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Operations",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用“基线 + Day 2 + Day 14 + 停药后 Day 18 洗脱恢复期”四时间点序贯咪达唑仑实测数据，能否唯一识别肝/肠两套 MBI 与 PXR 诱导参数，从而精确预测任意合并用药在启药全程及停药后的暴露曲线？",
+          "clinicalBurdenSavedZh": "以 1 项精巧设计的 4 时间点序贯试验（N=18）同时锁定急性抑制、稳态平衡及停药后诱导拖尾三大机制参数，省去拆分为 3 项独立 DDI 试验（节省 180 万美元与 10 个月）。",
+          "residualRiskZh": "停药后由于 MBI 迅速解除而 PXR 诱导的 mRNA/酶量消退稍慢，Day 17–20 可能出现短暂的“反跳性净诱导窗（Rebound Induction）”，若未加测停药洗脱点将漏掉停药后伴随药物失效风险。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 MBI 与自诱导引发的“时间窗口依赖性 DDI 方向反转”，如何设计最经得起 FDA OCP 审评考验的临床探针研究？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "采纳 CRO 常规单时间点标准模板，仅在连续给药第 14 天稳态合并单剂咪达唑仑以压缩临床费用与周期",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "单测 Day 14 会发生“抑制与诱导相互抵消”的假阴性幻觉，彻底漏掉 Day 2–4 超过 3 倍的急性抑制危险窗与停药期反跳诱导窗，必遭 FDA 要求重做。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "开展 18 天四时点序贯咪达唑仑研究（基线/D2/D14/D18）校准动态 PBPK 捕获反转与反跳",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用单队列受试者自身对照在 3 周内一次性捕获抑制峰值（Day 2）、稳态平衡（Day 14）与停药反跳（Day 18），使动态 PBPK 参数高度可辨识，完美满足 ICH M12（2024）复合机制 DDI 金标准。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "放弃临床咪达唑仑试验，完全依据体外静态公式 R2/R3 按最坏情形在说明书中一刀切禁用全部 CYP3A4 底物",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "静态公式 R2 与 R3 各自独立计算、无法预测净方向，按最坏情形一刀切禁用全部 CYP3A4 合并用药将严重摧毁抗感染药物的临床实用性与市场份额。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "单序列交叉健康志愿者研究（N=18）：Day -1 口服咪达唑仑 2 mg（基线）；Day 1–14 连续口服 VIR-842 300 mg BID；于 Day 2（急性 MBI 峰）、Day 14（稳态 MBI+诱导平衡）及停药后 Day 18（停药反跳窗口）分别复测口服咪达唑仑 2 mg PK，同步测定各日 4β-OHC 与 VIR-842 谷浓。",
+        "crossFunctionalAlignmentZh": "提前在 FDA Type C / MIDD 会议递交 4 时间点设计及动态 PBPK 校准方案获取审评认可；与 ClinOps 严控第 18 天停药后回访依从性防止脱失。",
+        "referenceAnchor": "Lorlatinib & Adagrasib (NDA 216340) FDA PBPK DDI Reviews & ICH M12 (2024) Dynamic Modeling"
+      },
+      {
+        "issueId": "C31-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Adagrasib（NDA 216340）与 Lorlatinib 均证实，当药物自身是强效 CYP3A4 TDI/自抑制剂时，其自身稳态 fm,CYP3A4 会在连续给药后被自身“自抑锁死”从而大幅钝化外来强效 CYP3A 抑制剂（如伊曲康唑）在稳态下的 victim DDI 增幅，且 FDA 接受经临床单剂/多剂锚定的 PBPK 预测稳态 victim DDI。",
+        "titleZh": "非平稳受害药（Victim）DDI 悖论：单剂 vs 稳态合用伊曲康唑与利福平的 PBPK 豁免谈判",
+        "titleEn": "Non-Stationary Victim DDI Paradox: Single-Dose vs Steady-State Itraconazole/Rifampin PBPK Waiver",
+        "triggerContextZh": "作为 CYP3A4 底物（单剂 fm,CYP3A4=0.80），VIR-842 在单剂量合用伊曲康唑时 AUC 飙升 4.6 倍；但动态 PBPK 预测在 VIR-842 连续给药稳态下（由于自身已重度 MBI 抑酶叠加诱导后平衡），外来强效 CYP3A 抑制剂对 VIR-842 稳态 AUC 的增幅可能远小于单剂（仅 1.8–2.2×），而强效诱导剂利福平（叠加自身 PXR 诱导饱和）的降幅也非单剂可线性外推！如何设计最少量的受害药临床 DDI 才能拿下精准减量标签而非被锁死在单剂 4.6× 的过度禁忌？",
+        "downstreamCascadeZh": "若仅按单剂伊曲康唑 4.6× 结果撰写 USPI，将被迫严禁所有强/中效 CYP3A4 抑制剂；但若在稳态下未经临床实测锚定就单凭 PBPK 宣称“稳态仅增 1.8× 可免禁忌”，FDA OCP 将因非平稳 fm,CYP3A4 高风险而拒不买账。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "结合单剂伊曲康唑实测与稳态自身非单调轨迹，外加 1 项稳态低剂量/治疗剂量伊曲康唑锚定数据，动态 PBPK 能否精准预测中效抑制剂（氟康唑/红霉素）与中效诱导剂（依非韦伦）在稳态下的真实受害增减幅？",
+          "clinicalBurdenSavedZh": "以“稳态伊曲康唑（非单剂！）+ 稳态利福平”2 项贴近临床真实情景的受害药研究替代 5 项单剂+多剂混合试验，既免除中效抑制/诱导临床研究，又成功将强效抑制剂从“绝对禁用”救回“安全减量（如 150 mg BID）”。",
+          "residualRiskZh": "多剂量联合强效 CYP3A 抑制剂时必须密切监控前 4 天暴露尖峰，防止外来抑制剂+自身 MBI 双重叠加推高肝酶。"
+        },
+        "miniDecision": {
+          "promptZh": "对于兼具自身 MBI 与自诱导的 CYP3A4 底物，如何设计受害药（Victim）临床 DDI 研究才能既省钱又拿下最精准的稳态标签？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅做单剂 VIR-842 + 伊曲康唑研究（4.6×），直接按最坏情形写入 USPI 禁用全部强/中效 CYP3A4 抑制剂",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单剂设计严重高估了稳态自抑状态下的真实受害增幅，平白牺牲了抗感染患者合并抗真菌药/心血管药的临床可及性。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "免做全部强效抑制剂临床试验，仅凭单剂线性模型与体外参数向 FDA 申辩稳态自抑状态下无需调整剂量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 fm,CYP3A4 = 0.80 的高风险敏感底物上完全不做强效抑制剂临床实测，违背 ICH M12 基本原则，必遭 FDA 退审发补。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "开展“多剂稳态+伊曲康唑”与“稳态+利福平”双锚定研究校准动态 PBPK，保住减量标签并豁免中效试验",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准契合非平稳 fm,CYP3A4 药物的监管科学精髓：直接测得真实稳态下的受害增幅（~1.9×）以保住“减量可用”而非“一刀切禁忌”，并用经双锚定校验的 PBPK 合法豁免中效抑制/诱导试验。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在健康人开展多剂量稳态受害药研究（N=16，采用 150 mg BID 安全探查剂量达 14 天稳态后叠加伊曲康唑 200 mg QD × 7 天，避免首周尖峰过载），将实测稳态 AUCR 与动态 PBPK 预测校验（目标误差 <20%），随后用该校验模型仿真 300 mg BID 合并氟康唑/地尔硫卓/依非韦伦/卡马西平。",
+        "crossFunctionalAlignmentZh": "在 FDA MIDD Paired Meeting 第一轮提交稳态 150 mg 安全锚定试验方案与 ICH M15  Credibility 矩阵，提前锁死 PBPK 用于中效抑制/诱导外推的接受门槛。",
+        "referenceAnchor": "Adagrasib NDA 216340 (Auto-Inhibition Victim DDI PBPK) & FDA MIDD Paired Meeting Program"
+      },
+      {
+        "issueId": "C31-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 ICH M15（2026）对高影响度 PBPK 监管决策（替代多项临床 DDI 试验并直接指导说明书剂量）提出严格模型验证、参数敏感性审计及非 CYP 交叉诱导（如 CYP2C9/2C19/P-gp PXR 共诱导）核查要求推导。",
+        "titleZh": "PXR 共诱导连带暗雷（CYP2C9/2C19 与 P-gp）与 ICH M15 高可信度 PBPK 审评打包",
+        "titleEn": "PXR Co-Induction Cascade (CYP2C9/2C19 & P-gp) & ICH M15 High-Credibility PBPK Filing Package",
+        "triggerContextZh": "NDA 申报前 8 个月进行 ICH M15 内部红队模拟审查时，资深顾问指出一个致命盲区：VIR-842 强效激活核受体 PXR（Emax=12-fold），在 CYP3A4 上虽被自身 MBI 部分抵消，但在 CYP2C9、CYP2C19 及肠道 P-gp 上 VIR-842 没有任何 MBI 抑制！这意味着在连续给药 14 天后，VIR-842 可能成为“纯强/中效 CYP2C9/2C19 与 P-gp 诱导剂”，导致合用的华法林（S-华法林）、奥美拉唑或达比加群暴露骤降 40%–60%！",
+        "downstreamCascadeZh": "若直到 NDA 审评第 6 个月才被 FDA OCP 揪出“PXR 共诱导未抵消 CYP2C9/2C19”漏洞，将立刻被要求补做华法林/奥美拉唑鸡尾酒临床 DDI 试验，直接导致 CRL 或高限制性上市后 PMR。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用体外人肝细胞 CYP2C9/2C19 mRNA 诱导斜率及肠道 P-gp 诱导数据，联立经 CYP3A4 校准的细胞内游离浓度与 PXR 激活模型，能否精准界定对 S-华法林/奥美拉唑的净诱导幅度并决定是否需 1 项精简鸡尾酒探针试验？",
+          "clinicalBurdenSavedZh": "前置发现 PXR 共诱导盲区，通过 1 项精简 2 合 1 稳态鸡尾酒试验（S-华法林 + 奥美拉唑，N=16）彻底闭环全部核受体共诱导通路，避免 NDA 发补延误 12 个月。",
+          "residualRiskZh": "CYP2C9/2C19 的体外诱导倍数到体内外推（IVIVE）精度目前显著低于 CYP3A4，单靠 PBPK 豁免强 PXR 激活剂的 CYP2C 临床验证在 FDA/EMA 审评中成功率低，实测校验最为稳妥。"
+        },
+        "miniDecision": {
+          "promptZh": "距 NDA 仅 8 个月发现“CYP3A4 有 MBI 抵消但 CYP2C9/2C19/P-gp 无 MBI 抵消”的 PXR 共诱导暗雷，最果断的抢救决策是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按原计划递交 NDA 不提 CYP2C9/2C19 通路，赌 FDA 审评团队仅聚焦 CYP3A4 而不深挖 PXR 共诱导风险",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "ICH M12（2024）明确规定强 PXR 诱导剂（尤其在 CYP3A4 同时存在抑制掩盖诱导时）必须独立评估 CYP2C8/2C9/2C19 诱导风险，硬闯必遭 FDA 重大缺陷质询。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "即刻开展 14 天稳态精简三合一鸡尾酒 DDI（奥美拉唑+华法林+达比加群，N=16）并补齐 ICH M15 审计包",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "主动按 ICH M12（2024）针对“MBI 掩盖 PXR 诱导”的核心条款快速用单次鸡尾酒试验一次性查清 CYP2C19、CYP2C9 与 P-gp 真实净诱导幅度，赶在 NDA 递交前彻底封堵唯一审评漏洞。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "不做任何临床鸡尾酒探针验证，直接在 USPI 草案中一刀切禁用全部 CYP2C9、CYP2C19 与 P-gp 临床底物",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "盲目禁用大量临床基础药（PPI、抗凝药、降糖药、氯吡格雷等）不仅严重毁损临床处方价值，且 FDA 仍可能要求定量明确诱导程度以指导停药洗脱。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "14 天稳态三合一精简探针鸡尾酒研究（N=16：华法林 5 mg + 奥美拉唑 20 mg + 达比加群酯 75 mg，Day -1 基线 vs VIR-842 300 mg BID Day 14 稳态），同步递交符合 ICH M15 规范的 PBPK 可信度档案（含局部敏感性分析、参数不确定性传播及全套 Simcyp 工作空间 `.wksz` 文件）。",
+        "crossFunctionalAlignmentZh": "与 ClinOps 紧急开启 1 家高效率健康人一期中心（16 周交付最终表）；与 Regulatory 同步完善 USPI Section 7“CYP3A4 窗口依赖变化 + CYP2C9/2C19 净诱导”分层清单。",
+        "referenceAnchor": "ICH M12 (2024, Section 3.2.2 Induction Masked by Inhibition) & ICH M15 MIDD Credibility Framework (2026)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "联立肝脏与肠道双酶池动态 MBI + PXR 自诱导方程，还原 Day 1→4→14 非单调蓄积、Day 2 vs Day 14 施害反转、及稳态受害药（强/中效抑制与诱导）全矩阵预测。",
+        "clinicalBurdenReducedZh": "以 3 项高度锚定的临床研究（4 时点咪达唑仑、稳态伊曲康唑、稳态利福平）替代传统 >8 项孤立 DDI 试验，净省 ~600 万美元与 16 个月。",
+        "dataInputsAndAssumptionsZh": "kinact=2.7 h^-1、KI,u=0.35 µM、肝细胞 PXR Emax=12-fold、4β-OHC 纵向实测及多时间点实测血浆浓度曲线。",
+        "ichM15CredibilityRiskZh": "高风险：MBI 与诱导同时改变同一酶池属于最高复杂度动态 PBPK，局部参数高度共线性，必须依赖多时间点（Day 2/4/14/18）临床实测数据打破参数不可辨识性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "结合 Day 1–4 阶梯导入方案与病毒动力学模型，证明前 3 天 150 mg BID 导入在消除 Day 4 暴露尖峰（ALT 风险）的同时不延缓早期病毒载量清除速度。",
+        "clinicalBurdenReducedZh": "免除在 Phase 2 设立多档导入/维持复杂析因设计臂，快速锁定单一最优临床方案推进 III 期。",
+        "dataInputsAndAssumptionsZh": "体外抗病毒 EC90、动态 PBPK 预测的每日游离暴露曲线及 MAD 早期 ALT 升高暴露-安全阈值。",
+        "ichM15CredibilityRiskZh": "中等风险：需核实前 3 天低剂量导入期间高基线病毒载量患者是否出现早期耐药突变风险。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "纳入时间依赖清除方程（经验指数演化函数）整合 Phase 2/3 患者稀疏采样，验证动态 PBPK 预测的稳态暴露在真实感染人群、肝损及不同种族中的稳健性。",
+        "clinicalBurdenReducedZh": "以真实患者稀疏 PK 反向核验健康人动态 PBPK 结论，避免在患者群体重复开展多周期 DDI 研究。",
+        "dataInputsAndAssumptionsZh": "Phase 1 MAD 密集数据 + Phase 2/3 患者 Day 2、Day 7、Day 14 关键节点稀疏采血。",
+        "ichM15CredibilityRiskZh": "中等风险：感染急性期炎症因子（IL-6）本身会短暂下调 CYP3A4，可能与药物自身 MBI 叠加，需在患者稀疏 PK 中监测 CRP/IL-6 协变量。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your dynamic PBPK model uses simultaneous CYP3A4 MBI and PXR auto-induction to predict moderate CYP3A4 inhibitor/inducer victim DDIs at steady state. Because kinact/KI and Emax/EC50 parameters are mathematically collinear at a single timepoint, justify the identifiability and ICH M15 credibility of your model.",
+        "reviewerConcernZh": "FDA OCP PBPK 审评组深知“抑制与诱导共线性”隐患：单凭稳态一个点的拟合可以凑出无数套错误参数组合，一旦外推至其他抑制剂/诱导剂就会彻底失准。",
+        "rebuttalStrategyZh": "展示四重正交约束如何彻底打破参数共线性：1）Day 2 实测咪达唑仑曲线（诱导尚未启动）唯一锚定 MBI 灭活强度；2）Day 14 咪达唑仑 + 4β-OHC（+2.1×）与 CYP2C9/2C19 鸡尾酒实测独立锚定体内 PXR 诱导强度；3）Day 18 停药反跳点校验酶新生周转速率 kdeg；4）多剂量稳态伊曲康唑与利福平实测作为独立外部验证集（预测/实测比值均在 0.85–1.18），并完整交付可执行 Simcyp 工作空间与局部敏感性矩阵。",
+        "fallbackPlanZh": "若 FDA 对某一特定中效诱导剂（如依非韦伦）的预测置信区间偏宽，同意对该档位采用更保守标签建议（避免合用）而非延误审评补做临床试验。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given that net CYP3A4 perpetrator effects shift from moderate/strong inhibition on Day 2 to weak net change on Day 14, and then potential rebound induction after cessation, how will clinicians safely manage concomitant CYP3A4 substrates in real-world practice?",
+        "reviewerConcernZh": "EMA 极其注重 SmPC 的临床可操作性，担忧“先抑制、后抵消、停药再诱导”的过山车效应让一线医生无所适从，极易引发用药事故。",
+        "rebuttalStrategyZh": "阐明“时间包络最坏原则（Worst-Case Envelope）”简化标签策略：对极窄治疗窗 CYP3A4 底物（如他克莫司、辛伐他汀、三唑仑）直接按 Day 2 峰值抑制风险列为禁忌或暂避，避免让临床医生去猜第几天该调多少量；对需长期合用的中等敏感底物给出清晰的启药首周与停药后 1 周监测窗口，化繁为简。",
+        "fallbackPlanZh": "在欧盟 SmPC 4.5 节附上一张直观的“DDI 时间风险阶段表”（首周抑制期 vs 稳态平衡期 vs 停药洗脱期），配合教育材料指导临床药师。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Because VIR-842 relies heavily on CYP3A4/3A5 and activates PXR, please evaluate whether differences in CYP3A5*3 allele frequency and liver volume in Chinese patients alter the Day 4 MBI peak exposure or require modification of the 3-day step-up lead-in regimen.",
+        "reviewerConcernZh": "NMPA 关注中国人群体型偏小且 CYP3A5 表达频率显著高于白种人，核查首周阶梯导入方案在中国患者中是否同样能把 Day 4 暴露峰安全压在肝酶阈值之下。",
+        "rebuttalStrategyZh": "提交中国 Simcyp 族群虚拟仿真叠加中国桥接 MAD 队列（含 Day 4 与 Day 14 密集采样）实测数据：证实 150 mg BID D1–3 → 300 mg BID 阶梯方案在中国患者中 Day 4 Cmax 与 AUC 仅较欧美高 ~11%，完全低于肝酶安全红线且 Day 14 稳态谷浓一致。",
+        "fallbackPlanZh": "在中国 III 期入组前 30 例患者中增设第 4 天与第 14 天肝酶及稀疏 PK 哨点核查，确认无需调整中国人群导入剂量。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "VIR-842-CP03: Open-Label, Single-Sequence, 4-Timepoint Oral Midazolam Dynamic DDI Study (Baseline, Day 2, Day 14, & Washout Day 18) with Endogenous 4β-OHC Biomarker Profiling",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在单一队列自身对照下完整捕捉 VIR-842 对 CYP3A4 的急性 MBI 抑制峰（Day 2）、稳态抑制/诱导平衡（Day 14）及停药后诱导反跳（Day 18），为动态肝/肠双酶池 PBPK 提供不可替代的正交校准数据。",
+      "designSummaryZh": "单中心、开放标签、固定序贯研究：Day -1 给药前单剂口服咪达唑仑 2 mg；Day 1–3 口服 VIR-842 150 mg BID 导入、Day 4–14 维持 300 mg BID；于 Day 2、Day 14 与停药后 Day 18 复测单剂口服咪达唑仑 2 mg。",
+      "cohortsAndSampleSizeZh": "N=18 例健康成人（预计 ≥16 例完成全部 4 周期）；按咪达唑仑个体内 CV≈20% 提供 >90% 把握度将每一时间点 AUCR 90% CI 精确锁定在 ±15% 以内。",
+      "pkSamplingAndBioanalysisZh": "各探针日于 0、0.25、0.5、1、1.5、2、3、4、6、8、12、24 h 采血测咪达唑仑及其 1'-羟基代谢物（LC-MS/MS）；Day 1、2、4、7、14、18 同步测定 VIR-842 血浆浓度及内源性 4β-OHC/胆固醇比值。",
+      "goNoGoCriteriaZh": "完成动态 PBPK 拟合使 Day 2、Day 14、Day 18 咪达唑仑 AUCR 及 VIR-842 自身 Day 4/14 暴露预测误差均 ≤20%，确立可信模型用于 ICH M12/M15 监管提交；同时确认 3 天 150 mg 导入下无 Grade ≥2 ALT 升高。",
+      "timelineAndCostImpactZh": "12 周完成全部入组与生物分析，预算约 95 万美元；相比拆分开展急性/稳态/洗脱多项 DDI 试验节省 180 万美元与 10 个月，并彻底破解静态公式失效死局。"
+    }
+  }
 }

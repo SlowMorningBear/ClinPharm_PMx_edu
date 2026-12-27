@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C36-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Eylea HD（aflibercept 8 mg, BLA 761355, Aug 2023）以 4 倍摩尔剂量（8 mg vs 2 mg，浓缩于 70 µL）将眼内抗 VEGF 抑制延长 ~2 个眼内半衰期从而达成 Q12W–Q16W 非劣效；Vabysmo（faricimab 6 mg, BLA 761235, Jan 2022）则通过 FcRn-null 工程改造加速体循环清除，实现眼内 t1/2 ~7.5 天持久覆盖与极低全身暴露。",
+        "titleZh": "破解“血浆第 4 周 BLQ”认知误区：用房水锚定眼内 PK/PD 模型定标 10 mg Q16W 持久性",
+        "titleEn": "Solving the 'Week 4 Plasma BLQ' Paradox: Aqueous-Anchored Ocular PK/PD Model for 10 mg Q16W Durability",
+        "triggerContextZh": "RET-800（145 kDa 抗 VEGF/补体眼科双抗，专门经 FcRn-null 突变以加速全身清除）在 Phase 1/2 中将玻璃体腔单次剂量从 2.5 mg 提升 4 倍至 10 mg（浓缩于 70 µL 注射体积）。但 EOP2 内部评审时，临床与投资团队看到“10 mg 注射后第 28 天（第 4 周）血清游离浓度已全部跌破定量下限 BLQ”大惊失色，质疑 10 mg 根本撑不到 Q16W（112 天）维持间隔，呼吁退回保守的 Q8W 给药！",
+        "downstreamCascadeZh": "若把“FcRn-null 刻意制造的全身快速清除（安全优势）”误读为“眼内药物已经耗尽”而仓促放弃 Q16W 维持标签，RET-800 将彻底丧失相对 Eylea HD 与 Vabysmo 的核心临床差异化（减少患者反复扎眼痛苦），商业净现值直接腰斩。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "基于玻璃体-房水-血浆三房室机理模型（玻璃体 t1/2 ≈ 8.5 天翻转型转出，而全身因 FcRn-null 消除 t1/2 <2 天），10 mg（4× 摩尔剂量）相比 2.5 mg 在眼内靶组织究竟多赢得了几个眼内半衰期的有效覆盖（10 mg 第 16 周眼内游离浓度是否仍高于游离 VEGF/补体抑制 IC90）？",
+          "clinicalBurdenSavedZh": "以少量自愿白内障/眼内液采集子队列（N=20 房水采样测定药物浓度与游离 VEGF 压制时长）锚定眼内 QSP 模型，无需开展长达 2 年的多达 5 组固定间隔（Q8W/Q10W/Q12W/Q14W/Q16W）庞大 Phase 2 试错试验，节省 >2,000 万美元。",
+          "residualRiskZh": "部分高度玻璃体液化或曾行玻璃体切除术（Vitrectomized Eye）的患者眼内清除速度会加快 40%–60%，其真实持久性显著短于平均水平，必须依靠 Phase 3 个体化 OCT 积液动态调距算法托底。"
+        },
+        "miniDecision": {
+          "promptZh": "面对团队因“第 4 周血浆全线 BLQ”恐慌拟放弃 Q16W 维持间隔，临床药理应如何一锤定音保住 Q16W 核心定位？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "顺从临床团队直觉将 Phase 3 维持间隔全面退守至保守的固定 Q8W，彻底放弃 Q12W/Q16W 持久性商业差异化",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 Eylea HD 与 Vabysmo 均已拿下 Q16W 标签的市场环境下，退回 Q8W 意味着产品未上市即遭淘汰，且完全误读了 FcRn-null 局部-全身解耦的底层药理。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "强行将单次玻璃体给药剂量翻倍至 20 mg（注射体积扩至 140 µL），试图强推第 16 周血浆浓度维持在 LLOQ 以上",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单次玻璃体注射 140 µL 会引发极其危险的急性眼压（IOP）飙升与视网膜中央动脉阻塞风险，且高浓度蛋白黏度突破 30G 细针推注极限。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以房水浓度与游离 VEGF 压制锚定眼内房室模型，证实血浆 BLQ 系 FcRn-null 安全优势并推进 10 mg Q8W–Q16W",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用玻璃体（t1/2≈8.5 天，10 mg 在第 112 天眼内浓度仍高于 IC90）与血浆（FcRn-null 快速清除保系统安全）的解耦模型彻底澄清误解，精准复刻 Eylea HD/Vabysmo 的 Q16W 成功路径。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Phase 2 嵌入房水采样亚组（N=24，于给药后第 4、8、12、16 周随机分配单一时点采集 50 µL 房水），同步测定房水游离 RET-800（高灵敏 LBA，LLOQ 1 ng/mL）与游离 VEGF-A/补体靶点压制率；以玻璃体→房水→体循环联立房室模型验证 10 mg 在第 16 周（112 天）仍有 >70% 患者房水游离药浓度高于靶点抑制阈值，并采用 OCT 视网膜积液/BCVA 驱动的个体化 Q8W–Q16W 延展算法进入 Phase 3。",
+        "crossFunctionalAlignmentZh": "用一张“眼内高浓度滞留 vs 血浆极速清零”双曲线对比图说服临床团队与董事会坚守 Q16W 赛道；与眼科权威顾问对齐 Phase 3 负荷后个体化间隔延长/缩短的 OCT 解剖学判定门槛。",
+        "referenceAnchor": "Eylea HD (BLA 761355, Aug 2023) & Vabysmo (BLA 761235, Jan 2022) — Ocular Durability & FcRn-Null Engineering"
+      },
+      {
+        "issueId": "C36-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高浓度眼科玻璃体注射制剂（143 mg/mL，仅 70 µL 微量给药）从 Phase 3 西林瓶（Vial）切换为商业化预充式注射器（PFS，如硅油润滑与低死腔精确刻度控制）时，因高黏度、微量 ±10 µL 推注误差导致实际入眼剂量漂移 15% 以及无硅油微粒引发眼内炎/玻璃体漂浮物等真实药械桥接难题推导。",
+        "titleZh": "70 µL 高浓度玻璃体注射药械桥接：西林瓶转预充式注射器（PFS）的微剂量精度与眼压安全",
+        "titleEn": "70 µL High-Concentration IVT Vial-to-PFS Device Bridging: Micro-Volume Accuracy & IOP Safety",
+        "triggerContextZh": "RET-800（10 mg/70 µL ≈ 143 mg/mL 高黏度溶液）在 Phase 3 使用传统西林瓶+抽吸针，但商业化必须在上市首日提供预充式注射器（PFS）以降低眼内炎污染风险并匹配竞品操作习惯。然而 CMC 评估发现：143 mg/mL 溶液黏度达 18 cP，且 70 µL 微体积中只要活塞定位偏差 0.5 mm 就会造成 ±12% 的实际入眼剂量波动，同时常规硅油涂层 PFS 在高蛋白浓度下出现了微米级硅油滴聚集（有引发眼科无菌性眼内炎/飘浮物风险）！监管团队担忧 FDA 可能要求针对商业 PFS 重做一项 N=300 的临床疗效桥接试验。",
+        "downstreamCascadeZh": "若因硅油微粒或微量交付精度超标被迫重做临床疗效 PFS 桥接，将耗资 >2,500 万美元并把核心眼科大品种推迟 2 年；若带硅油微粒草率上市，则可能重演同类竞品因无菌性眼内炎（IOI）暴雷而惨遭黑框或退市的覆辙。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用眼内房室 PK/PD 模型定量评估 ±8% 交付体积容差对 16 周持久性维持率与眼压（IOP）峰值的真实影响，配合 FDA 局部复杂制剂“证据权重（Weight-of-Evidence）”体外精准递送验证，能否彻底豁免大型 PFS 临床疗效试验？",
+          "clinicalBurdenSavedZh": "以“无硅油（Silicone-Free）PFS + 体外微体积重量法交付精度验证（±5%）+ 人因工程（HFE）+ 精简 30 例安全/眼压验证队列”豁免 N=300 大型临床疗效桥接试验，节省 ~2,200 万美元与 18 个月。",
+          "residualRiskZh": "高浓度玻璃体注射（70 µL 相比传统 50 µL 增容 40%）后 15 分钟内存在一过性高眼压（IOP >30 mmHg）风险，必须通过精准限位活塞杜绝超量推注（>80 µL）并在临床严格监控注射后 30 分钟眼压与视神经灌注。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 143 mg/mL 高浓度西林瓶转商业 PFS 的微体积误差与硅油微粒隐患，如何在不延迟上市 2 年的前提下拿下一流的药械桥接审评认可？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "切换无硅油限位 PFS，凭 ±5% 重量法交付+微粒+HFE+30 例安全确认豁免大型临床桥接",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准契合 FDA 对眼科 PFS 变更的证据权重（Weight-of-Evidence）监管路径：从根源用无硅油低摩擦 PFS 消除眼内炎隐患，用精密物理交付精度与人因工程证明与西林瓶等效，成功豁免昂贵临床桥接。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "沿用低成本常规硅油涂布 PFS 且不做工艺微粒改进，优先确保按期上市，待上市后若见眼内炎信号再发函整改",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "高浓度双抗在硅油界面极易形成免疫原性蛋白-硅油复合物诱发重度眼内炎与视网膜血管炎（失明风险），会直接触发 FDA CMC 拒批或上市后灾难性安全撤市。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "彻底放弃商业化预充式注射器（PFS）开发，上市后全球市场永久仅供应传统西林瓶配手工抽吸过滤针包装",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "眼科医生出于降低眼内感染与缩短诊室周转时间的强需求已全面转向 PFS，仅提供西林瓶将在商业竞争中处于严重劣势。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用无硅油环烯烃聚合物（COP）低死腔 PFS + 30G 薄壁短针：1）体外重量法验证 3 批 × 30 支在 2–8°C 货架期终点交付体积均落在 70 ± 3.5 µL（±5%）；2）微流成像（MFI）证实亚可见微粒远低于 USP <789> 眼科严苛限值；3）眼内 PK/PD 仿真证实 ±5% 体积波动仅改变 Q16W 覆盖时间 <0.6 天（无临床意义）；4）完成 30 名眼科医师人因工程验证及 30 例患者单剂 PFS 眼压/前房炎症安全确认。",
+        "crossFunctionalAlignmentZh": "提前召开 FDA Type C 药械组合（Combination Product）会议锁定“体外交付 + HFE + 30 例安全确认豁免大型临床桥接”书面共识；与 Device Engineering 同步锁定无硅油 PFS 供应商产能。",
+        "referenceAnchor": "FDA Guidance: Bridging for Drug-Device and Biologic-Device Combination Products (2019) & USP <789> Ophthalmic Particulates"
+      },
+      {
+        "issueId": "C36-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高浓度眼科玻璃体双抗（尤其抗 VEGF + 补体/Ang-2）在长期 Q16W 给药过程中，眼内局部免疫原性（ADA）与眼内炎症（IOI）/视网膜血管炎之间的高危相关性，以及血浆极低浓度下局部与全身 ADA 同步精准检测的实战难题推导。",
+        "titleZh": "全身极低暴露下的全身安全性（抗 VEGF 血栓）验证与眼内炎症（IOI）/ADA 风险解耦",
+        "titleEn": "Systemic Anti-VEGF Safety Verification & Ocular Inflammation (IOI) / ADA Decoupling Under Ultra-Low Systemic PK",
+        "triggerContextZh": "尽管 FcRn-null 工程将 RET-800 的血清游离 Cmax 压低至仅 80 ng/mL 且第 28 天归零，FDA 眼科与临床药理审评团队仍高度警惕两大核心问题：1）高 4 倍摩尔剂量（10 mg 双眼同步注射时总入眼 20 mg）是否会在注射后 1–7 天瞬时压低全身血浆游离 VEGF，诱发老年 nAMD/DME 患者的动脉血栓事件（APTC：卒中、心梗）？2）Phase 2 10 mg 组出现 2.8% 轻中度眼内炎症（IOI），是否与治疗诱导抗药抗体（ADA）升高相关？",
+        "downstreamCascadeZh": "若未用高灵敏（pg/mL 级）血浆游离 VEGF 药效动力学曲线证明 10 mg（含双眼同步给药场景）对全身循环 VEGF 几乎无扰动，FDA 可能限制禁止双眼同日给药或挂上严格心血管警示；若忽视 ADA 与 IOI 的关联排查，更可能在 Phase 3 埋下严重视网膜血管炎雷区。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用全身游离抗体浓度（Cmax ~80 ng/mL，双眼 ~160 ng/mL）与血浆内源性游离 VEGF-A（~20–50 pg/mL）结合动力学模型，定量验证 10 mg 单眼及双眼给药是否导致全身游离 VEGF 降幅 <20% 且 7 天内完全恢复？",
+          "clinicalBurdenSavedZh": "以 Phase 2/3 内嵌高灵敏血浆游离 VEGF 采样（N=40）+ FcRn-null 全身清除仿真，免除独立大型心血管结局安全试验（CVOT）PMR。",
+          "residualRiskZh": "眼内局部产生或浓缩的 ADA 有时在血浆中滴度极低甚至阴性，必须在发生 IOI 的受试者中即刻同步采集血清与前房液（若临床行穿刺）进行高灵敏 ADA 溯源。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 10 mg 高剂量（含双眼给药）全身血栓担忧与 2.8% 眼内炎症（IOI）信号，在 Phase 3 临床药理与生物分析包中应如何构建无懈可击的安全证据链？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "既然第 28 天血浆浓度已全线跌破 BLQ，直接省去 Phase 3 全部全身 PK、血浆游离 VEGF 与 ADA 采血以压缩预算",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA BLA 审评强制要求眼科生物药提供详尽全身暴露（Cmax/AUC）、全身游离 VEGF 扰动及免疫原性-IOI 关联数据，省去采血将直接导致拒绝受理或发补。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 3 子队列密集采集 D1–D14 早窗口高灵敏全身 PK/游离 VEGF（含双眼场景），并对全员开展 ADA-IOI 溯源",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准捕捉 FcRn-null 药物最关键的早窗口全身暴露（D1–D14，而非只采第 28 天 BLQ 点！）证明对系统 VEGF 扰动微乎其微，同时用完整 ADA-IOI 关联分析回应 FDA 眼科最严苛的局部安全红线。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "未查明轻度 IOI 根因即主动将给药剂量由 10 mg 减半回 5 mg，以牺牲 Q16W 持久性为代价祈求消除眼内炎症",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "未先查明 2.8% 轻度 IOI 是否与工艺杂质/硅油或低滴度 ADA 相关即自废武功砍掉一半剂量，直接损失 ~1 个眼内半衰期并毁掉 Q16W 核心竞争力。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "Phase 3 全身 PK/PD 子队列（N=45，含双眼同日治疗亚组）于基线、给药后 24h、72h、Day 7、Day 14、Day 28 采血测高灵敏血清游离 RET-800（LLOQ 0.2 ng/mL）与血浆游离 VEGF-A（验证系统压制 <20% 且 D7 复原）；全员于基线、W12、W24、W52、W100 及任何 IOI 发生当日测高灵敏 ADA/NAb，定量对比 ADA+ vs ADA- 的 IOI 发生率与视力变化。",
+        "crossFunctionalAlignmentZh": "与 Bioanalytical 特别提醒血浆游离 VEGF 采集必须使用含抗血小板活化剂（CTAD 管）防止采血过程中血小板脱颗粒释放假性高 VEGF 干扰；与独立眼内炎裁定委员会建立 48 小时病例复核通道。",
+        "referenceAnchor": "Vabysmo BLA 761235 & Eylea HD BLA 761355 FDA Clinical Pharmacology & Immunogenicity Reviews"
+      },
+      {
+        "issueId": "C36-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高摩尔剂量眼科抗 VEGF 双抗在 NDA/BLA 申报时，跨适应症（从湿性老年黄斑变性 nAMD 外推至糖尿病黄斑水肿 DME 与视网膜静脉阻塞 RVO）及特殊人群（重度肾损/老年高龄）免除冗余 PK 专研试验的局部生物药监管审评规律推导。",
+        "titleZh": "局部作用生物药跨适应症（nAMD → DME/RVO）与肝肾损伤特殊人群专研全面豁免策略",
+        "titleEn": "Cross-Indication (nAMD → DME/RVO) Extrapolation & Hepatic/Renal Impairment Study Waivers",
+        "triggerContextZh": "RET-800 已完成两项大型 nAMD III 期试验并准备启动 DME（糖尿病黄斑水肿）与 RVO（视网膜静脉阻塞）全球同步申报。此时项目内部出现两个审评疑问：1）DME 患者合并慢性肾病比例极高（>40%），是否需要开展独立肾损/肝损 PK 专研？2）由于玻璃体体积与房水动力学在成人不同眼底病间高度保守，能否用 nAMD 眼内模型 + 稀疏全身 PK 支撑 DME 与 RVO 同样采用 10 mg Q8W–Q16W 方案并免除在 RVO 中重复开展高成本房水采样？",
+        "downstreamCascadeZh": "若缺乏严谨的局部生物药特殊人群豁免与跨眼底病眼内 PK/PD 桥接论证，可能被迫开展毫无科学意义的肾损/肝损专研试验或在每项眼底适应症中重复昂贵且具侵入性的房水穿刺采样。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用 nAMD 与 DME 合并患者（覆盖轻/中/重度肾损）的稀疏全身 PK 与眼内 OCT 解剖响应模型，能否证明 145 kDa 大分子玻璃体清除与系统蛋白水解完全独立于肝肾功能，且眼内清除率跨 nAMD/DME/RVO 一致？",
+          "clinicalBurdenSavedZh": "全面豁免独立肾损、肝损、CYP DDI 与 QT（TQT）四项传统全身临床药理专研试验，并免除在 RVO 中重复有创房水穿刺采样，累计节省 >550 万美元。",
+          "residualRiskZh": "DME 患者往往血-视网膜屏障（BRB）破坏更重且基线眼内 VEGF 负荷显著高于 nAMD，虽然眼内清除半衰期一致，但负荷期可能需要 4 针（vs nAMD 3 针）才能彻底干燥积液，需用靶点负荷 QSP 仿真精准校核负荷针数。"
+        },
+        "miniDecision": {
+          "promptZh": "在 BLA 申报及多眼底适应症（nAMD/DME/RVO）拓展规划中，临床药理应如何精准豁免冗余研究同时把控疾病特异负荷期差异？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "凭 145 kDa 大分子代谢与极低全身暴露+稀疏 PopPK 全面豁免肝肾损/DDI/TQT，并按靶点负荷区分 nAMD 3 针与 DME 4 针",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准拿捏局部大分子临床药理豁免规则（完全对标 Eylea HD/Vabysmo BLA 审评先例），同时敏锐识别 DME 更高眼内 VEGF/炎症负荷对初始负荷针数的细微需求，避免盲目照搬 3 针负荷导致 DME 早期干涸率不足。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "严格照搬小分子 NDA 清单，在 BLA 递交前逐一补做独立肾损专研、肝损专研、CYP3A4 DDI 及莫西沙星 TQT 试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "对 145 kDa 局部玻璃体大分子（体循环浓度仅 ng/mL 级、无肾小球滤过、无 CYP 代谢、无 hERG 通道结合）开展全套小分子专研纯属严重资源浪费与认知错位。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "忽略 nAMD 与 DME 血-视网膜屏障及靶点负荷差异，直接凭 nAMD 临床视力结果向 FDA 申请免做 DME III 期疗效试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 眼科审评虽然接受房水 PK 外推与特殊人群豁免，但绝不接受跨不同眼底病理机制（nAMD vs DME）免做核心视力（BCVA）临床疗效试验。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 BLA Module 2.7.2 递交整合 nAMD/DME 稀疏全身 PK 的 PopPK 报告，展示 eGFR 15–120 mL/min、轻中度肝功异常与年龄（50–95 岁）对全身暴露无临床显著影响，附具大分子豁免 CYP DDI 与 TQT 的法定依据；同步提交眼内靶点-药物结合 QSP 对比仿真，支撑 nAMD Q4W×3 负荷与 DME Q4W×4 负荷后均可延展至 Q8W–Q16W。",
+        "crossFunctionalAlignmentZh": "与 Regulatory 在 Pre-BLA 会议书面锁定免除全部肝肾损/DDI/TQT 临床专研；与 Medical Writing 参照 Eylea HD/Vabysmo 精炼撰写 USPI Section 8.6/8.7/12.3。",
+        "referenceAnchor": "Eylea HD (BLA 761355) & Vabysmo (BLA 761235) USPI Sections 2, 8 & 12.3"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "建立玻璃体-房水-血浆三房室 + VEGF/补体靶点结合模型，破解第 4 周血浆 BLQ 悖论、定标 10 mg Q16W 持久性、校验 ±5% PFS 交付容差并区分 nAMD/DME 负荷针数。",
+        "clinicalBurdenReducedZh": "免除多达 5 组固定间隔 Phase 2 试错臂及独立大型 PFS 临床疗效桥接试验，累计节省 >4,000 万美元与 2 年研发周期。",
+        "dataInputsAndAssumptionsZh": "玻璃体体积（~4 mL）、房水采样实测浓度与游离 VEGF 压制时长（W4/W8/W12/W16）、FcRn-null 体循环清除率及靶点合成周转参数。",
+        "ichM15CredibilityRiskZh": "中高风险：无法在人类直接反复穿刺玻璃体，房水浓度作为玻璃体替代窗口假设后房-前房分配比稳定，需在猴玻璃体/房水同步解剖数据中先验验证该比例系数。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "刻画 10 mg 玻璃体注射后向血浆的翻转型（Flip-Flop）转出特征，证实 eGFR、年龄、体重及轻中度肝损无临床意义影响，全面豁免传统肝肾损/DDI/TQT 临床专研。",
+        "clinicalBurdenReducedZh": "豁免 4 项全身临床药理专研试验（肾损、肝损、DDI、TQT），直接节省 >550 万美元。",
+        "dataInputsAndAssumptionsZh": "Phase 1–3 D1–D28 早期高灵敏血清游离 RET-800 浓度（LLOQ 0.2 ng/mL）、ADA 状态及基线器官功能协变量。",
+        "ichM15CredibilityRiskZh": "中等风险：第 28 天后血浆样本高比例落入 BLQ，必须采用 M3 似然法处理 BLQ 并在 D1–D14 加密采样以防严重低估或扭曲消除斜率。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "模拟 Phase 3 中基于 OCT 视网膜积液与视力变化的个体化 Q8W→Q12W→Q16W 动态延展算法，预测第 52 周稳态维持在 Q16W 的患者比例（目标 ≥45%–55%）及非劣效把握度。",
+        "clinicalBurdenReducedZh": "精准优化 Phase 3 动态调距规则（Treat-and-Extend 决策树），避免过早拉长间隔造成复发或过严标准压低 Q16W 获批比例。",
+        "dataInputsAndAssumptionsZh": "眼内 PK/PD 积液复发时间分布模型、Phase 2 纵向中心视网膜厚度（CST）与最佳矫正视力（BCVA）轨迹。",
+        "ichM15CredibilityRiskZh": "中等风险：不同患者脉络膜新生血管病灶活性异质性极大，仿真须引入宽个体间持久性随机效应以贴近真实世界分布。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Serum free RET-800 falls below LLOQ by Week 4 after a 10 mg intravitreal injection. Provide direct mechanistic and ocular biomarker justification supporting Q16W maintenance dosing and confirm that bilateral same-day 10 mg administration does not cause clinically meaningful systemic VEGF suppression.",
+        "reviewerConcernZh": "FDA 临床药理审评官核查两点核心：Q16W 持久性是否具备真实的眼内药理依据（而非靠频繁补救针），以及高摩尔剂量（尤其双眼合计 20 mg）有无系统抗 VEGF 血栓风险。",
+        "rebuttalStrategyZh": "呈报双面实证：1）房水采样亚组（N=24）直接测得第 12–16 周眼内游离 RET-800 仍稳居靶点抑制 IC90 以上且房水游离 VEGF 持续深度压制 >85%，辅以玻璃体-房水房室模型阐明血浆第 4 周 BLQ 正是 FcRn-null 工程加速体循环清除的预期结果；2）全身早窗口（D1–D14）高灵敏 CTAD 血浆检测证实即使双眼同日注射 20 mg，系统游离 VEGF 瞬时降幅 <16% 且第 7 天恢复基线，APTC 动脉血栓率与对照组完全持平。",
+        "fallbackPlanZh": "在 USPI Section 12.3 详述玻璃体翻转型消除半衰期、FcRn-null 极低全身蓄积与房水持久性数据，并明确个体化 Q8W–Q16W 须以临床 OCT 解剖评估动态调整。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "You intend to launch commercially in a silicone-free pre-filled syringe (PFS) delivering 70 µL (143 mg/mL) whereas pivotal Phase 3 trials used vials. Justify waiving a dedicated clinical efficacy/safety bridging study for the PFS presentation.",
+        "reviewerConcernZh": "EMA 对高浓度大体积（70 µL）玻璃体注射由西林瓶改 PFS 极度关注交付体积精确度、无菌微粒（眼内炎风险）以及 70 µL 推注对急性眼压（IOP）的影响。",
+        "rebuttalStrategyZh": "提交完整的药械桥接证据权重包：1）无硅油 COP PFS 彻底消除了硅油微粒诱导 IOI 隐患，亚可见微粒满足 USP <789> 与 Ph. Eur. 严苛标准；2）体外重量法证实 70 ± 3.5 µL（±5%）交付精度优于手工抽吸西林瓶，眼内 PK/PD 仿真证实 ±5% 波动对 Q16W 覆盖影响 <0.6 天；3）30 名眼科医师人因工程（HFE）与 30 例患者 PFS 注射后 30 分钟眼压/前房炎症验证安全无异常。",
+        "fallbackPlanZh": "若 EMA 仍要求进一步验证商业 PFS 在真实世界中的长期眼内炎发生率，承诺将其纳入欧盟上市后安全性研究（PASS）常规追踪而不延误首轮 PFS 获批。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Polypoidal choroidal vasculopathy (PCV) accounts for a high proportion of nAMD in Japanese patients, and Japanese eyes typically have slightly shorter axial lengths/vitreous volumes. Please evaluate whether 10 mg in 70 µL poses a higher transient IOP elevation risk or differing Q16W durability in Japanese patients.",
+        "reviewerConcernZh": "PMDA 结合日本眼科人群特色指出两大关切：日本 nAMD 中息肉状脉络膜血管病变（PCV）占比高（~40%–50%），且较短眼轴/略小玻璃体腔注射 70 µL 会否引起更高一过性眼压飙升？",
+        "rebuttalStrategyZh": "展示全球 III 期日本亚群（含 PCV 患者分层，N=68）数据：注射 70 µL 后 30 分钟一过性 IOP >30 mmHg 发生率在日本与欧美患者间无差异（均 <4% 且无需前房穿刺即自行回落）；在 PCV 亚群中 10 mg 展现出极佳息肉消退率，第 52 周达 Q12W–Q16W 维持比例高达 78%。",
+        "fallbackPlanZh": "在日本说明书使用注意中重申注射后常规检查视神经乳头灌注与眼压的标准眼科操作规范，维持全球一致 10 mg/70 µL 规格。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "RET-800-OCU02: Nested Aqueous Humor PK/PD Durability & Early-Window Systemic Free-VEGF Safety Sub-study Within Phase 2/3 nAMD Trials",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在人类眼内直接测定 10 mg 注射后第 4–16 周房水游离 RET-800 与游离 VEGF-A 压制轨迹以锚定 Q16W 眼内模型，同时在 D1–D14 早窗口验证 FcRn-null 工程的全身游离 VEGF 零显著扰动。",
+      "designSummaryZh": "内嵌于核心 Phase 2/3 试验的前瞻性多中心转化子研究，包含两大独立模块：模块 A（房水采样亚组，随机分配单一时点微量前房穿刺）与模块 B（早窗口全身高灵敏 PK/VEGF 及双眼给药亚组）。",
+      "cohortsAndSampleSizeZh": "模块 A：N=24 例受试者（每时间点 W4/W8/W12/W16 各 6 例，单眼仅穿刺 1 次最大化伦理安全性）；模块 B：N=45 例（含 ≥15 例双眼同步治疗受试者）。",
+      "pkSamplingAndBioanalysisZh": "模块 A 采集 50 µL 房水行超灵敏 LBA 测游离 RET-800（LLOQ 1 ng/mL）与游离 VEGF-A/补体 C3a；模块 B 于基线及给药后 24h、72h、D7、D14、D28 用 CTAD 防血小板活化管采血测血清游离 RET-800（LLOQ 0.2 ng/mL）、血浆游离 VEGF-A 及高耐药容忍度 ADA。",
+      "goNoGoCriteriaZh": "第 16 周房水游离 RET-800 几何均值高于眼内抑制 IC90 且游离 VEGF 抑制率 ≥80%，同时全身早窗口血浆游离 VEGF 最大降幅 <20%（D7 复原），即全面放行 Q8W–Q16W Phase 3 与清洁全身安全标签。",
+      "timelineAndCostImpactZh": "随主试验同步推进在 12 个月内完成子研究锁定，增量成本仅 115 万美元；一举替代耗资 >2,000 万美元的多组固定间隔 Phase 2 试错研究与上市后全身心血管安全 PMR。"
+    }
+  }
 }

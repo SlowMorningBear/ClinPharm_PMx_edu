@@ -258,5 +258,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C48-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Rybelsus（口服司美格鲁肽 + 300 mg SNAC, NDA 213051, Sep 2019）绝对生物利用度仅 ~0.4%–1% 且单剂日间变异极高，凭借长达 ~1 周（~168 h）消除半衰期的 4–5 周稳态蓄积平抑机制成功把极高单剂变异转化为平稳稳态暴露，并在 USPI Section 2.1 确立了“空腹 + ≤4 oz (120 mL) 清水 + 餐前等待 ≥30 分钟”法定服药条件。",
+        "titleZh": "捍卫 0.7% 超低 F 管线存亡：155 h 长半衰期稳态方差衰减仿真与饮水/禁食多维矩阵锁定",
+        "titleEn": "Defending 0.7% Ultra-Low F Viability: 155 h Half-Life Variance Damping & Water/Fasting Matrix Lock",
+        "triggerContextZh": "PEP-801（4.3 kDa 酰化 GLP-1/GIP 口服多肽 + 300 mg SNAC 促渗片）Phase 1b 生物药剂学读出引发董事会地震：绝对口服生物利用度仅 0.7%，单剂个体内日间变异（WSV）高达 78%；更吓人的是，喝 240 mL 水暴露腰斩 45%，服药后只等 15 分钟进食暴露跌 38%，餐后服药直接归零（-92%）！多位资深小分子背景高管直言“F<1% 且 CV=78% 根本不可成药，建议立刻砍掉管线止损”。",
+        "downstreamCascadeZh": "若临床药理不能用定量方差衰减方程说服董事会“155 小时超长半衰期会通过 20–30 天连续日服把 78% 单剂吸收噪声奇迹般平滑至 <20% 稳态波动”，公司将亲手错杀一款价值百亿美元的口服减重/降糖超级重磅炸弹！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "当消除半衰期长达 155 小时（蓄积比 ~10×，每日新吸收仅占稳态体内总药量的 ~10%），单剂 78% 的剧烈日间吸收随机噪声（以及每周偶发 1 次漏服或未等满 30 分钟）在稳态下被平抑至多少？",
+          "clinicalBurdenSavedZh": "以稳态随机吸收方差衰减仿真（证明稳态日内/周间波动 <18%）一举挽救百亿管线免遭误杀，并将原本庞大的“饮水量 × 等待时间 × 食物”析因临床矩阵精准压缩为 1 项核心多臂交叉试验。",
+          "residualRiskZh": "尽管半衰期能完美平抑“随机日间噪声”，却绝对无法纠正“系统性每天违规（如每天餐后服药导致均值归零 -92%）”，因此必须在 USPI 强制确立清晰的晨起空腹服药指令。"
+        },
+        "miniDecision": {
+          "promptZh": "面对董事会以“F=0.7%、单剂 CV=78%、喝水腰斩 45%”为由拟终止 PEP-801 管线的生死抉择，临床药理应如何逆转战局？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "呈交 155 h 长半衰期稳态方差衰减仿真（78%→18%）并锁“空腹+≤120 mL 清水+等 ≥30 min”规程，力保管线推进",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用严密的数学药理（稳态 CV ≈ CV_single / √(2·t1/2 / (τ·ln2))）彻底击碎传统短半衰期小分子偏见：单日仅贡献稳态总药库的 10%，偶然波动近乎无感；同时精准锁死胃部 SNAC 微环境局部高浓度窗口（≤120 mL 清水、空腹 ≥30 min），直通百亿市场。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "赞同终止 PEP-801 管线及时止损，坚持认为口服多肽必须先通过全新机制把绝对生物利用度做到 >15% 方可进临床",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "4.3 kDa 口服多肽在胃肠道跨越蛋白酶降解与黏膜屏障的物理天花板决定了现阶段 F 仅 ~0.5%–2%，盲目苛求 >15% 将导致公司彻底缺席已由 Rybelsus 商业验证成功的口服多肽赛道。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "建议将每片促渗剂 SNAC 处方量由 300 mg 暴力翻倍至 900 mg，试图靠海量促渗剂强行抵消喝 240 mL 水的稀释损失",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单日吞服 900 mg SNAC 不仅使片重暴涨至难以吞咽的巨片、引发严重胃黏膜刺激与恶心，更超出了既有 300 mg SNAC 长期人体与毒理安全边界。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建含高个体内日间吸收变异（IOV_F = 78%）与偶发违规事件（如每周随机 1 天喝 240 mL 水或仅等 15 分钟）的 PopPK 稳态仿真（t1/2 = 155 h，QD 给药 12 周），量化稳态谷浓个体波动 CV ≤18% 且 HbA1c/体重疗效几乎零受损；在 Phase 2 严格统一“晨起空腹 + ≤4 oz (120 mL) 清水 + 餐前等 ≥30 分钟 + 不可掰碎”执行 SOP 并通过电子药盒追踪依从性。",
+        "crossFunctionalAlignmentZh": "向董事会与 Commercial 展示 Rybelsus（F ~0.4%–1%）成为数十亿美元重磅药的真实先例与稳态平稳曲线动画，彻底统一高管信心；与 Clinical Operations 制作极简图解患者晨起服药卡。",
+        "referenceAnchor": "Rybelsus (Oral Semaglutide, NDA 213051, Sep 2019) — F≈0.4–1%, 168 h t1/2 & USPI Sec 2.1"
+      },
+      {
+        "issueId": "C48-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Rybelsus（NDA 213051）临床 DDI 证实，SNAC 在胃部局部升高 pH 并瞬时改变胃黏膜通透性叠加多肽延迟胃排空，使晨起空腹合用的左甲状腺素（Levothyroxine）总暴露 AUC 升高 ~33%（FDA 在 USPI Section 7 要求监测甲状腺功能 TSH），同时须评估 SNAC 代谢物在肾损/肝损中的蓄积安全与对奥美拉唑（PPI）的影响。",
+        "titleZh": "SNAC 局部胃促渗“连带 DDI”排雷：左甲状腺素 +33% 增幅、晨起多片同服陷阱与抑酸剂核查",
+        "titleEn": "SNAC Local Permeation Bystander DDI: Levothyroxine (+33%), Multi-Tablet Co-Dosing & PPI Assessment",
+        "triggerContextZh": "PEP-801 进入 Phase 3 与 NDA 规划期，虽然多肽本身无任何 CYP 酶抑诱导，但每片所含 300 mg SNAC 会在胃黏膜微区瞬间中和胃酸并打开细胞膜流动性，引发三项独有的“促渗剂连带临床药理风险”：1）大量慢病患者同样习惯在晨起空腹吞服左甲状腺素（窄窗药，暴露 +33% 即可扰乱 TSH/诱发房颤）；2）若患者为了凑高剂量一次同时吞服两片低规格片（摄入 600 mg SNAC），吸收不仅不是 2 倍反而会因 SNAC 微环境改变发生严重非线性偏离；3）合用奥美拉唑（PPI）或胃炎黏膜病变会否干扰 SNAC 促渗机制？",
+        "downstreamCascadeZh": "若忽视 SNAC 独有的胃局部促渗 DDI 与“严禁两片低规格叠加替代一片高规格”铁律，不仅会在 NDA 审评中因左甲状腺素/PPI/SNAC 毒理数据不全被发补，上市后更可能因医生误开“2 片 7 mg 替代 1 片 14 mg”导致 SNAC 翻倍与暴露严重漂移！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用胃局部微环境溶出-促渗模型结合临床探针，定量厘清 SNAC（300 mg 恒定处方量）对左甲状腺素、奥美拉唑及窄窗酸/碱合用药的局部通透增强边界，并证明所有商业规格均锁定“恒定 300 mg SNAC 单片服用”的生物药剂学铁律？",
+          "clinicalBurdenSavedZh": "精准锁定核心 3 项胃部 SNAC 特异临床试验（左甲状腺素、奥美拉唑、标准代表性口服药如二甲双胍/华法林/地高辛精简鸡尾酒），免除所有无关的 CYP 探针 DDI 试验，节省 >350 万美元。",
+          "residualRiskZh": "部分老年患者合并慢性萎缩性胃炎、幽门螺杆菌感染或胃轻瘫，需在 Phase 3 稀疏 PK 中专门分析上消化道疾病亚群的稳态暴露是否出现系统性下降。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 300 mg SNAC 引发的左甲状腺素暴露 +33%、抑酸剂交互及“多片低规格不可叠加”特性，Phase 3 与 NDA 临床药理应如何精准闭环？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将 PEP-801 视同普通皮下注射多肽豁免全部口服合药 DDI（含左甲状腺素），并允许患者用 2 片低规格叠加凑高剂量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "完全忽略 300 mg SNAC 的胃部局部促渗“搭便车（Bystander）”效应与 SNAC/API 比例失衡风险，在 Rybelsus NDA 213051 已立规矩的前提下必遭 FDA 严厉发补。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "开展左甲状腺素/奥美拉唑等 SNAC DDI，全规格锁定 300 mg SNAC 单片并明确错峰 30 min",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "全面对标 Rybelsus 监管黄金标准：精准测试高风险晨起空腹药（左甲状腺素）与抑酸剂（奥美拉唑），用“餐前等 ≥30 分钟再服其他口服药”从物理时间上错开 SNAC 局部促渗窗口，同时以恒定 300 mg SNAC 单片铁律杜绝剂量换算差错。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为彻底规避 SNAC 局部胃促渗引发的任何合药波动，在 USPI 中一刀切禁止所有服用左甲状腺素、PPI 与二甲双胍者使用",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "二甲双胍、PPI 与左甲状腺素在 2 型糖尿病/肥胖人群中合并率极高，盲目禁忌将砍掉过半商业市场，完全没有必要。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "开展 3 项精简健康人研究：1）PEP-801 稳态合并单剂左甲状腺素 600 µg（N=36，对比同时服 vs 间隔 30 分钟服，测总 T4 基线校正 AUC0-48h）；2）合并奥美拉唑 40 mg QD × 5d（N=32，测 PEP-801 与 SNAC PK）；3）合用二甲双胍/华法林/地高辛精简评估；全规格片剂（如 3/7/14 mg）固定每片含 300 mg SNAC 且开展 2×7 mg vs 1×14 mg 对比证实不可互换，明确写入 USPI Section 2.1。",
+        "crossFunctionalAlignmentZh": "与 CMC 确认所有规格片剂统一固定 300 mg SNAC 处方并在包装盒醒目印制“每次仅服一片，不可用两片低规格替代”；与内分泌专家对齐晨起左甲状腺素与 PEP-801 的错峰服药及 TSH 复查指引。",
+        "referenceAnchor": "Rybelsus NDA 213051 USPI Sections 2.1, 7 & 12.3 (Levothyroxine +33% AUC & Single-Tablet SNAC Rule)"
+      },
+      {
+        "issueId": "C48-ISS-3",
+        "stage": "Post-Marketing",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Rybelsus 第二代优化处方（Formulation R2, 2024–2025 获批）通过改进片剂崩解与 SNAC 微环境释放使绝对口服生物利用度近乎翻倍（~0.4–1% → ~1–2%），以全新 1.5 mg、4 mg、9 mg 规格实现稳态生物等效于原一代 R1 的 3 mg、7 mg、14 mg 规格，由此引发了严苛的“稳态多剂量 BE 桥接 + 严防毫克对毫克误换（Medication Error）”人因与监管工程。",
+        "titleZh": "二代高吸收处方（R2，F 翻倍至 1.5%）升级桥接：半量新规格稳态 BE 与防误服人因工程",
+        "titleEn": "Next-Gen Formulation R2 (2× Bioavailability) Bridging: Half-Strength Steady-State BE & Medication-Error Prevention",
+        "triggerContextZh": "PEP-801 一代处方（R1：3/7/14 mg，F=0.7%）虽然成功获批，但因超低生物利用度消耗了海量昂贵固相合成多肽原料药（API 产能成为全球放量最大瓶颈！）。CMC 团队历时 2 年攻关成功研发出二代微环境优化处方 R2，将绝对生物利用度一举翻倍至 ~1.4%，使得“1.5 mg / 4 mg / 9 mg R2”即可达到与“3 mg / 7 mg / 14 mg R1”完全相同的稳态暴露，可将全球多肽 API 产能瞬间释放 2 倍！但如何做生物等效性桥接（单剂 CV=78% 做常规 BE 需 N>300！）以及如何应对 FDA 对两代不同毫克规格并行过渡期极高用药差错（Medication Error）的严厉质疑？",
+        "downstreamCascadeZh": "若用单剂常规交叉 BE 桥接 R2 vs R1，78% 的单剂个体内变异将直接把试验推向灾难性失败或 N>350 的天文预算；而若忽略过渡期药房/患者误把 9 mg R2 当作 7 mg R1 或用 14 mg R1 混换 9 mg R2 的人因安全，FDA DMEPA（用药差错预防部）将直接否决 R2 上市！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "利用 155 h 半衰期稳态方差衰减特性，将 R2（9 mg）vs R1（14 mg）的桥接改为“多剂量稳态平行/重复设计”可将表观 PK 变异从 78% 骤降至 ~25%，把关键 BE 样本量压缩多少？",
+          "clinicalBurdenSavedZh": "以多剂量稳态 PK BE 桥接设计（直接利用稳态低变异特性），彻底豁免针对 R2 重做耗时 3 年、耗资 1.5 亿美元的 Phase 3 临床疗效试验，将多肽原料药产能翻倍提前 2.5 年兑现！",
+          "residualRiskZh": "多剂量稳态交叉洗脱期因 t1/2 = 155 h 需长达 6 周洗脱，因此常采用稳态平行分组或长洗脱两周期设计，必须精确平衡平行组个体间变异与长周期脱落率。"
+        },
+        "miniDecision": {
+          "promptZh": "为了将多肽产能翻倍的二代 R2 处方（1.5/4/9 mg 等效于一代 3/7/14 mg）最快、最稳地送上市场并过关 FDA 审评，最顶级的临床药理与监管统筹方案是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按传统小分子速释片套路开展单剂量 2×2 交叉空腹 BE 试验（N=40），直接头对头对比 9 mg R2 与 14 mg R1 暴露",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在单剂个体内 CV = 78% 的极端高变异下，N=40 单剂 2×2 交叉的把握度几乎为零（<10%），注定惨败；且未能利用稳态蓄积平抑变异的天然优势。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "放弃以 PK 桥接实现快速上市，直接启动一项为期 26 周、N=800 的 2 型糖尿病 HbA1c 非劣效 III 期临床注册 R2",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "耗资数千万美元并延误 API 产能释放 2 年以上；参照 Rybelsus R2（2024–2025）成功先例，稳态 PK 生物等效性桥接本身即可充分免除重做大型临床疗效试验。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "借稳态方差衰减开展多剂量稳态 BE（9 mg R2 vs 14 mg R1），联手 DMEPA 严防误换",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Rybelsus R2（1.5/4/9 mg 稳态 BE 桥接 3/7/14 mg R1）行业里程碑战略：借稳态低变异高效免除 III 期重做，并前置封堵 FDA DMEPA 最警惕的“非毫克对毫克互换”用药差错红线。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用开放标签、多剂量稳态平行组（或 5 周洗脱 2 周期）BE 桥接（总 N≈160–190，4 周滴定至稳态 9 mg R2 vs 14 mg R1，第 10 周密集采血 0–24h 评估 AUC0-24,ss 与 Cmax,ss 的 90% CI 落在 80%–125%）；同步执行 FDA DMEPA 模拟药房/患者换药人因工程测试（验证 1.5/4/9 mg 与 3/7/14 mg 零混换误服率 >98%）。",
+        "crossFunctionalAlignmentZh": "提前与 FDA OCP 与 DMEPA 召开联合 Type B 会议锁定稳态 BE 终点与双代过渡期包装差异化方案；与 Global Supply Chain 规划 6 个月内完成 R1 向 R2 市场有序切换避免双规格长期并存。",
+        "referenceAnchor": "Rybelsus Formulation R2 Approval (1.5 / 4 / 9 mg Bioequivalent to 3 / 7 / 14 mg R1, 2024–2025)"
+      },
+      {
+        "issueId": "C48-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于含 300 mg 新型口服促渗剂（SNAC，属非传统药用辅料/Novel Excipient）口服多肽在 FDA、EMA 与 PMDA 全球同步申报时，审评机构对“促渗剂 SNAC 自身及其主要葡萄糖醛酸/羟基代谢物在重度肾损与中重度肝损中的蓄积安全性”高频重点审查的真实药理特点推导。",
+        "titleZh": "超越主药看辅料：300 mg 促渗剂 SNAC 代谢物在重度肝肾损伤中的蓄积安全与全球申报闭环",
+        "titleEn": "Beyond the API: 300 mg SNAC Excipient Metabolite Accumulation in Severe Renal/Hepatic Impairment",
+        "triggerContextZh": "NDA 审评筹备中，团队已自信确认 4.3 kDa 多肽主药经全身蛋白水解代谢、肝肾损伤对主药 PK 毫无影响；但毒理与 DMPK 团队在 Pre-NDA 审计时突然拉响警报：每片伴随的 300 mg SNAC 属于高剂量小分子新型促渗剂，经肝脏葡萄糖醛酸化与 β-氧化代谢后主要经肾脏排泄！在重度肾损（eGFR <30 mL/min）与中重度肝损（Child-Pugh B/C）患者中，虽然多肽主药暴露未变，但 SNAC 及其极性代谢物的稳态 AUC 却可能飙升 3–5 倍！",
+        "downstreamCascadeZh": "若在肝肾损专研试验的生物分析计划中只测了多肽主药浓度而漏测 300 mg SNAC 原形及其主要人体循环代谢物，FDA 非临床/临药联合审评将直接质疑“每日 300 mg SNAC 在重度肾损长期连服数年的毒理安全窗”，可能被迫在重度肾损/肝损挂上禁用警示或触发上市后补测 PMR。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "利用肝肾损专研与 Phase 3 稀疏采样中同步测得的 SNAC 原形及主要代谢物暴露，对比慢性大鼠/猴毒理 NOAEL 暴露边界（安全倍数 >10×？），能否证明即使重度肾损/肝损 SNAC 代谢物升高 3–4 倍仍处于极宽安全余量内，从而保住全肾/肝功能免调量标签？",
+          "clinicalBurdenSavedZh": "在既有肝肾损专研采血样中“一血两测”（同步定量多肽主药 + SNAC 及其主要代谢物），仅增加约 18 万美元生物分析费用即彻底封堵新型辅料毒理审评漏洞，免除重做高成本重度肾损长期安全研究。",
+          "residualRiskZh": "对于终末期肾病血液透析（ESRD）患者，SNAC 极性代谢物在透析间隙可能出现多周缓慢蓄积，若缺少透析清除实测数据，USPI 通常需诚实标注 ESRD 经验有限。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 300 mg 促渗剂 SNAC 代谢物在重度肾损与肝损中可能蓄积 3–5 倍的 NDA 隐藏审查点，临床药理应如何完美闭环？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持 300 mg SNAC 属于非活性药用辅料，在肝肾损专研试验中拒测 SNAC 及代谢物，仅向监管递交多肽主药 PK 数据",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "高剂量口服渗透促进剂（300 mg/日长期服用）受 FDA 新型辅料（Novel Excipient）同等严苛安全审评，漏测肝肾损中 SNAC 及其代谢物必遭审评发补。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在肝肾损专研中一血双测多肽与 SNAC 原形/主要代谢物，锚定慢性毒理 NOAEL 高安全倍数拿下全肝肾功能免调量标签",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "展现顶级大药企对“多肽 + 促渗剂”复合体系的全局掌控力：用“一血双测”低成本实测 SNAC 代谢物暴露并挂钩慢性毒理高安全倍数（参照 Rybelsus NDA 213051 审评路径），一举拿下轻/中/重度肾损与肝损均无需调量的顶级清洁标签。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为规避高剂量 SNAC 代谢物在重度器官损伤中的毒理审评，主动在 USPI 中规定全部中重度肾损与肝损患者禁止使用",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "2 型糖尿病与肥胖症患者中合并 CKD（eGFR <60）与脂肪肝的比例极高，主动放弃该人群将造成数十亿美元市场损失。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在单剂/多剂肾损（正常、轻、中、重及 ESRD，N=8/组）与肝损（Child-Pugh A/B/C，N=8/组）专研中，采用经验证双分析管线同步定量 PEP-801 多肽（LC-MS/MS）及 SNAC 原形与主要人体循环代谢物（SNAC-glucuronide 等）；计算重度肾损/Child-Pugh C 中 SNAC 代谢物稳态 AUC 与 26 周大鼠 / 39 周猴毒理 NOAEL 暴露的安全倍数（目标 ≥5×–10×）。",
+        "crossFunctionalAlignmentZh": "与 Nonclinical Tox 联合核对慢性动物毒理中 SNAC 代谢物覆盖度（满足 FDA MIST 代谢物安全验证指南）；与 Regulatory 在 Module 2.7.2 单列“SNAC 促渗剂临床药理与特殊人群安全专节”助力 FDA/EMA/PMDA 快速审结。",
+        "referenceAnchor": "Rybelsus NDA 213051 FDA Clinical Pharmacology Review (SNAC & Metabolite Exposure in Renal/Hepatic Impairment)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "量化 155 h 长半衰期对单剂 78% 日间吸收高变异及偶发饮水/进食偏差的稳态方差衰减效应，并整合多肽与 SNAC 代谢物在肝肾损伤与消化道共病中的暴露特征。",
+        "clinicalBurdenReducedZh": "挽救 0.7% 超低生物利用度管线免遭误杀，并支撑肝肾损全谱免调量标签，免除高风险重度肾损长期安全 PMR。",
+        "dataInputsAndAssumptionsZh": "Phase 1b 饮水/禁食多维矩阵密集 PK、Phase 2/3 N>1,500 稀疏 PK、电子服药依从性时间戳及 SNAC 代谢物肝肾损实测数据。",
+        "ichM15CredibilityRiskZh": "中等风险：高个体内日间变异（IOV=78%）与系统性违规（连续多日餐后服药）在稀疏采样下易混淆，模型必须显式分离随机 IOV 与系统协变量效应。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "利用稳态方差衰减机制设计二代高吸收处方 R2（1.5/4/9 mg）对比一代 R1（3/7/14 mg）的多剂量稳态 BE 桥接样本量，免除重做大型临床疗效 III 期。",
+        "clinicalBurdenReducedZh": "以 N≈160–190 多剂量稳态 PK 桥接直接替代耗时 3 年、耗资 1.5 亿美元的 Phase 3 临床非劣效试验，提前 2.5 年释放 2 倍多肽 API 产能。",
+        "dataInputsAndAssumptionsZh": "R1 稳态变异参数（CV≈24%–28%）、R2 早期 Pilot rBA 点估计（~2.0× R1）及 4 周滴定+6 周维持稳态时间进程。",
+        "ichM15CredibilityRiskZh": "中高风险：若 R2 在不同剂量强度间存在非线性 SNAC/多肽吸收比例偏移，仅测顶量（9 vs 14 mg）可能不足以自动外推 1.5 vs 3 mg，须提前与 FDA 对齐多规格稳态桥接范围。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "刻画胃部局部片剂崩解、300 mg SNAC 局部 pH 缓冲与短暂黏膜促渗时间窗（0–30 min），指导左甲状腺素错峰间隔与筛选真正需要临床验证的胃部合用药 DDI。",
+        "clinicalBurdenReducedZh": "免除全部无关 CYP 酶/转运体临床 DDI，仅聚焦左甲状腺素、奥美拉唑与精简窄窗探针共 3 项精准试验，节省 >350 万美元。",
+        "dataInputsAndAssumptionsZh": "胃液稀释体积（120 vs 240 mL）、SNAC 局部溶出扩散动力学、胃排空速率及左甲状腺素实测 +33% 校准数据。",
+        "ichM15CredibilityRiskZh": "高风险：SNAC 胃黏膜局部瞬时促渗属于非经典主动机制，体外-体内定量外推尚不成熟，仅作机制辅助与试验设计指导，关键标签声明必须依赖临床实测锚定。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the ultra-low absolute bioavailability (0.7%), 78% single-dose intra-subject variability, and 92% exposure loss in the fed state, justify that real-world patients with imperfect adherence to the '≤120 mL water and ≥30 min post-dose fast' rule will maintain consistent therapeutic efficacy.",
+        "reviewerConcernZh": "FDA 临床药理与内分泌审评官高度担忧真实世界患者难以天天严守严苛的晨起饮水与空腹等待规定，导致大量患者出现“零吸收治疗失败”。",
+        "rebuttalStrategyZh": "呈报双重硬证据：1）155 小时超长半衰期稳态仿真证明，偶发 1–2 天/周饮水超量（240 mL）或仅等 15 分钟仅令稳态暴露轻微波动 <10%–12%，对 HbA1c 与体重控制毫无临床损失；2）Phase 3 真实世界门诊队列（N>1,500，无强制住院监督）仅凭标准患者用药指导即取得了与注射竞品媲美的 HbA1c/减重疗效与可控个体暴露分布；同步将清晰精确的服药规程写入 USPI Section 2.1（对标 Rybelsus）。",
+        "fallbackPlanZh": "配合 FDA 要求在用药指南（Medication Guide）首页以醒目图文三步法标注“空腹 + ≤4 oz 清水 + 等 30 分钟”，并承诺监测上市后真实世界依从性。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "For your next-generation Formulation R2 (1.5, 4, and 9 mg) claiming bioequivalence to Formulation R1 (3, 7, and 14 mg), address the severe risk of medication errors during transition if prescribers or patients mistakenly switch mg-for-mg between formulations.",
+        "reviewerConcernZh": "EMA PRAC/CHMP 与 FDA DMEPA 均将 R1→R2 不同毫克数等效转换视为最高级别用药差错隐患（若患者误把 9 mg R2 当 7 mg 连服两片，将遭遇双倍暴露与剧烈呕吐/脱水）。",
+        "rebuttalStrategyZh": "提交全面风险最小化方案（RMP）：1）1.5/4/9 mg 新规格与原 3/7/14 mg 在包装盒主色调、片剂形状与压印字样上做彻底视觉区隔；2）在 SmPC Section 2/4.2 醒目加框列出“一对一换算对照表（3→1.5、7→4、14→9 mg）”并严禁混用；3）发布致医生与药师直接沟通函（DHPC）并执行 6 个月内原 R1 规格主动有序退市计划，消除双处方长期并存。",
+        "fallbackPlanZh": "在欧盟上市后 6 个月与 12 个月开展专项处方/药房换药差错率监测调查（PASS），确证风险控制措施有效。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Because each tablet delivers 300 mg of the novel permeation enhancer SNAC daily for chronic use, evaluate whether Japanese patients with lower body weight and severe renal impairment experience unsafe accumulation of SNAC or its circulating metabolites.",
+        "reviewerConcernZh": "PMDA 对长期慢病每日摄入 300 mg 新型辅料在低体重老年慢性肾病患者中的长期代谢蓄积安全性审查极其细致。",
+        "rebuttalStrategyZh": "呈报肾损与肝损专研中同步测定的 SNAC 原形及主要人体代谢物完整 PK 数据，并结合低体重日本受试者暴露外推：证实即使在重度肾损（eGFR 15–29）叠加 45 kg 低体重场景下，SNAC 及其主要极性代谢物的稳态暴露仍低于 26 周/39 周动物慢性毒理 NOAEL 安全边界 8 倍以上，且未引起肾功能恶化或胃黏膜毒性信号。",
+        "fallbackPlanZh": "在日本说明书特殊人群章节如实披露重度肾损及透析患者的 SNAC 代谢物暴露数据，并对终末期透析患者标注审慎使用指引。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "PEP-801-CP09: Open-Label, Parallel-Group Multi-Dose Steady-State PK Bioequivalence Bridging Study of Next-Gen Formulation R2 (9 mg) vs Approved Formulation R1 (14 mg) in Healthy/Overweight Adults",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "借 155 小时超长半衰期稳态方差衰减效应（将 78% 单剂变异压低至 ~25%），以多剂量稳态 PK 生物等效性（80%–125%）一举完成二代高吸收处方 R2（1.5/4/9 mg）对一代 R1（3/7/14 mg）的注册桥接，彻底免除重做大型临床疗效 III 期。",
+      "designSummaryZh": "多中心、开放标签、随机（1:1）、多剂量平行分组稳态 BE 研究：采用标准 4 周缓慢滴定（R2: 1.5→4→9 mg QD；R1: 3→7→14 mg QD，每 4 周升阶）并在顶量维持 6 周达完全稳态（总疗程 14 周），严格执行“晨起空腹 + ≤120 mL 清水 + 等 ≥30 分钟”标准给药。",
+      "cohortsAndSampleSizeZh": "总样本量 N=180 例健康/超重成人（每组 90 例，按性别与 BMI 分层，确保每组 ≥80 例完成第 14 周稳态评估）；按稳态平行组个体间 CV≈26%、预期 GMR=0.98–1.02 计算，提供 >90% 把握度使 AUC0-24,ss 与 Cmax,ss 90% CI 稳落 80%–125%。",
+      "pkSamplingAndBioanalysisZh": "第 14 周最后 24 小时密集采样（给药前及给药后 0.5、1、1.5、2、3、4、6、8、12、16、24 h，同步追踪第 12–14 周连续 3 周谷浓确证已达平台稳态）；经验证 LC-MS/MS 盲法同步测定 PEP-801 多肽与 SNAC 原形/代谢物浓度。",
+      "goNoGoCriteriaZh": "主要终点：9 mg R2 vs 14 mg R1 稳态 AUC0-24,ss 与 Cmax,ss 几何均值比（GMR）的 90% CI 全部落于 80.00%–125.00%；次要支持：GI 恶心/呕吐耐受性谱高度一致，且 SNAC 暴露无新增安全信号。",
+      "timelineAndCostImpactZh": "总研究工期约 9 个月、预算约 420 万美元；相比重做耗时 3 年、耗资 1.5 亿美元的 Phase 3 临床非劣效试验净节省 >1.45 亿美元并提前 2.5 年将全球多肽原料药产能翻倍。"
+    }
+  }
 }

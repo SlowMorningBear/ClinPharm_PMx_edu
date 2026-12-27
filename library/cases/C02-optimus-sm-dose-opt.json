@@ -270,5 +270,275 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C02-ISS-1",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "由两项已验证先例（Adagrasib KRYSTAL-1 NDA 216340 胶囊转 200 mg 商业片 ~94% rBA；Acalabrutinib NDA 216387 ELEVATE-PLUS 马来酸盐片消除弱碱 pH 依赖并解除 PPI 禁忌）外推至 ORX-812 游离碱胶囊转 240 mg 盐型商业片及四周期交叉桥接的高概率临床药理场景。",
+        "titleZh": "BCS II/IV 弱碱胶囊转商业片剂：pH 依赖性吸收饱和、PPI 禁忌与食物效应桥接",
+        "titleEn": "BCS II/IV Weak-Base Capsule-to-Tablet Switch: Solving pH-Dependent Saturation and PPI Restrictions",
+        "triggerContextZh": "ORX-812 早期一期使用 120 mg 游离碱硬胶囊，960 mg QD 需一次吞服 8 粒胶囊且 AUCss 从 240 mg（60 µg·h/mL）到 960 mg（83 µg·h/mL）仅增 1.38 倍，呈现严重溶解度受限平台；更棘手的是，近 40% 晚期肿瘤患者日常联用质子泵抑制剂（PPI），游离碱在胃液 pH >5 时析出导致暴露暴跌 >60%。CMC 已开发 240 mg 盐型改良商业片剂，急需在注册前完成生物利用度桥接。",
+        "downstreamCascadeZh": "若带着未改良的游离碱胶囊进入关键试验，说明书将被迫写入“严格禁用 PPI”并承受每日 8 粒高药丸负担（类似早期 Sotorasib 8×120 mg 片剂困境），严重打击真实世界依从性与暴露稳定性。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "机械吸收 PBPK（ACAT/ADAM）能否定量解析胃内 pH、胆盐微胶束增溶与盐型片剂溶出速率对 240–960 mg 非线性饱和及高/低脂餐暴露的影响？",
+          "clinicalBurdenSavedZh": "以单一健康志愿者四周期交叉 rBA/食物/拉贝拉唑 PPI 试验验证 PBPK，支持直接在 Phase 1b/2 切换商业片剂，省去在肿瘤患者中重复全套剂量爬坡与单独 H2 受体拮抗剂临床 DDI 试验。",
+          "residualRiskZh": "若商业片剂因溶出显著提升而使 480 mg 暴露接近原胶囊 960 mg，需警惕片剂切换后在患者体内诱发超预期胃肠道与肝酶峰毒性。"
+        },
+        "miniDecision": {
+          "promptZh": "在启动 Phase 1b/2 随机双剂量优化前，面对游离碱胶囊转 240 mg 商业盐型片剂及 PPI 干扰问题，应如何安排桥接策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "继续用早期胶囊跑完注册试验以节省 4 个月，待 NDA 获批后再做片剂 BE 补充申请",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "早期胶囊不仅面临 8 粒/日高负荷与 PPI 暴露断崖导致疗效方差扩大，且若注册后改盐型片剂在患者中出现显著生物利用度变化，将触发复杂临床桥接甚至重做剂量优化。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 1b 启动前完成健康受试者 rBA + 食物效应 + 拉贝拉唑 PPI 四臂交叉研究并校验机械吸收 PBPK，携商业盐型片剂直接进入随机双剂量优化",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "参照 Acalabrutinib 马来酸盐片剂与 Adagrasib 商业片剂成功路径，前置 12 周小样本健康受试者交叉研究即可一次性解决药丸负担、PPI 联用标签与餐食指引，确保关键剂量优化全程使用最终商业剂型。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "仅凭体外 USP II 溶出曲线 f2 相似因子直接切换至商业片剂，在肿瘤患者 Phase 1b 中靠稀疏 PK 回溯比较",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "对于 BCS Class II/IV 难溶弱碱，常规体外溶出曲线难以预测体内胃排空、肠道沉淀再溶出与 PPI 升 pH 效应，缺少人体 rBA 锚定极易在 FDA Biopharmaceutics 审评中遭驳回。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 N=28–32 名健康受试者中开展单中心随机四周期交叉试验（洗脱期 ≥7 天）：A 组（480 mg 早期胶囊空腹）、B 组（480 mg 商业片空腹）、C 组（480 mg 商业片+高脂餐）、D 组（480 mg 商业片+拉贝拉唑 20 mg BID 预处理 5 天）；检测 AUC0-inf/Cmax GMR 及 90% CI，并以实测数据校准 GastroPlus/Simcyp 机械吸收模型外推低脂餐与 240/960 mg 非线性曲线。",
+        "crossFunctionalAlignmentZh": "CMC 团队同步提供 240 mg 商业片剂临床批量放行与多介质（pH 1.2/4.5/6.8 + FaSSIF/FeSSIF）溶出曲线；临床药理将 rBA 系数实时换算入 Phase 1b 方案剂量；商业团队借“每日仅 2 片、可随餐或空腹、兼容 PPI”形成对标竞品的差异化标签卖点。",
+        "referenceAnchor": "Adagrasib (Krazati, NDA 216340 — KRYSTAL-1 Capsule-to-Tablet Bridge); Acalabrutinib Maleate Tablet (Calquence, NDA 216387 — ELEVATE-PLUS)"
+      },
+      {
+        "issueId": "C02-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接依据 FDA 2024 年 8 月《肿瘤药物剂量优化终稿指南》（Project Optimus）及 Sotorasib（Lumakras，NDA 214665，CodeBreaK 201 960 mg vs 240 mg PMR）和 Adagrasib（FDA 批评 CRC 联合队列 400 mg BID 缺乏前瞻随机与随访不足）的已核实审评事实。",
+        "titleZh": "破解“960 mg 假象平台”：一期回填队列与估计精度随机双剂量（480 vs 960 mg）设计",
+        "titleEn": "Dismantling the 960 mg Plateau Illusion: Phase 1 Backfill and Randomized 480 vs 960 mg Optimization",
+        "triggerContextZh": "ORX-812 960 mg QD 相比 480 mg QD 暴露仅增加 12%（83 vs 74 µg·h/mL），小样本 ORR 同为 42%，但第 3 周期后 960 mg 组因慢性 GI/LFT 毒性减量率高达 38%（vs 480 mg 组 12%）。CEO 因竞品领先 9 个月强压直接推 960 mg 单臂抢加速批准，但 FDA EOP1 初步意见已明确质疑 960 mg 未经优化，要求补充随机对比证据。",
+        "downstreamCascadeZh": "若重演 Sotorasib 强推高剂量上市的旧路，不仅在当前 Project Optimus 终稿执行尺度下极大概率在 BLA 阶段遭 Refuse-to-File 或 Complete Response，而且 960 mg 高减量率将在确证性 III 期 PFS/OS 中反噬长期相对剂量强度（RDI）。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "采用 BF-BOIN-ET 回填结合 1:1 随机双剂量（480 vs 960 mg QD，每组 n=35–40）时，选出真实最优治疗窗剂量的概率及对整体上市时间线的净影响如何？",
+          "clinicalBurdenSavedZh": "用无缝 II/III 期随机剂量优化（中选剂量臂数据计入关键疗效池）把额外时间开销压缩至 ~4–6 个月，规避上市后耗时 3 年、斥资 $40M+ 的 CodeBreaK 201 式 PMR。",
+          "residualRiskZh": "若 480 mg 组因基线肝转移比例偏高出现偶发 ORR 低于 960 mg 组 5%–8%，小样本非优效检验可能引发内部管理层与审评员对“是否牺牲疗效”的争执，需预先定义 E-R 与长期耐受性整合判据。"
+        },
+        "miniDecision": {
+          "promptZh": "距离 FDA EOP1 正式会议仅 48 小时，面对高管催促抢跑与 FDA 剂量优化质疑，应提交哪项开发方案重构？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持 960 mg QD 进入单臂注册试验，但把方案中的不良反应减量阶梯写得更宽松（首月即允许降至 480 mg）",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA OCE 反复强调“靠频繁减量兜底”恰恰证明起始剂量过高，不能替代前瞻性随机比较低剂量起点，且高早期毒性会损害患者生活质量与治疗持续时间。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "启动 240 mg、480 mg、960 mg 三臂各 n=120 的正式 80% 检验效能非劣效 II 期试验，完成后再另启 III 期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "FDA 2024 年 Project Optimus 终稿指南明确说明剂量优化试验无需做正式统计优效/非劣效检验；360 例独立 II 期会白白耽误 24 个月以上，令项目彻底丧失商业先发窗口。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "利用现有 240/480 mg 回填 PK/PD 数据淘汰低效 240 mg，在无缝注册队列前端嵌入 1:1 随机 480 vs 960 mg QD（每组 n=40），按基线分层并综合评估 ORR、C3+ RDI、G≥3 毒性及 E-R 平台",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准契合 FDA 2024 年 8 月 Project Optimus 终稿精神：用已清除剂量的回填信号聚焦双剂量，用估计精度随机消除混杂，中选臂无缝计入加速批准关键池，时间损失可控且彻底封堵审评否决风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "无缝 Phase 1b/2 剂量优化模块：1:1 随机入组 480 mg QD（2×240 mg 商业片）vs 960 mg QD（4×240 mg 商业片），每臂 n=40（总 N=80），按 ECOG 与肝转移分层；至少随访 6 个月评估确证 ORR、第 3–6 周期累计减量/中断率、PRO-CTCAE 胃肠耐受评分及 PopPK 预测暴露-反应曲线，中选臂继续扩至 N=120 完成加速批准主要分析。",
+        "crossFunctionalAlignmentZh": "生物统计与临床药理在 EOP1 会议前完成 5 种真实 E-R 情景下的 CTS 模拟并向 CEO 量化对比“前置 5 个月随机优化 vs BLA 遭拒延误 24 个月”的期望净现值（eNPV）；临床运营将 30 家中心同步激活以在 7 个月内完成 80 例随机入组。",
+        "referenceAnchor": "FDA Project Optimus Final Guidance (Aug 2024); Sotorasib (Lumakras, NDA 214665 — CodeBreaK 201); Adagrasib (Krazati, NDA 216340)"
+      },
+      {
+        "issueId": "C02-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于口服共价激酶抑制剂（如 Adagrasib CYP3A4 底物兼强时间依赖性自抑制、Ibrutinib/Lorlatinib/Venetoclax 借 Simcyp PBPK 豁免中效抑制剂与诱导剂 DDI 临床试验）的成熟监管机制推演。",
+        "titleZh": "CYP3A4 底物兼时间依赖性自抑制（TDI）：单剂与稳态非平稳 fm,CYP3A 的 PBPK 豁免战",
+        "titleEn": "CYP3A4 Substrate with Time-Dependent Auto-Inhibition: PBPK Waiver for Non-Stationary Victim DDI",
+        "triggerContextZh": "体外人肝微粒体数据显示 ORX-812 主要由 CYP3A4 代谢（fm≈0.85），但同时对 CYP3A4 具有强时间依赖性不可逆抑制（kinact/KI 较高），导致患者连服 14 天稳态后 CYP3A4 被自身强烈自抑制。若仅在健康受试者做单剂伊曲康唑联用试验，可能测出高达 6 倍的虚假 AUC 升高，从而在说明书中被强行写上“禁用所有强/中效 CYP3A4 抑制剂”，严重限制肿瘤患者联用抗真菌药与心血管药。",
+        "downstreamCascadeZh": "若未用机理 PBPK 澄清单剂 vs 稳态自抑制差异并开展 FDA MIDD 审评对齐，要么被迫斥资数百万美元加做 4–5 个稳态患者 DDI 试验，要么承受过于严苛的禁用标签导致临床处方大幅流失。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在 ORX-812 稳态自抑制 CYP3A4 后，联用强效抑制剂（伊曲康唑）、中效抑制剂（地尔硫䓬/氟康唑）及强/中效诱导剂（利福平/依法韦仑）对稳态暴露的实际倍数变化分别是多少？",
+          "clinicalBurdenSavedZh": "仅需 1 项稳态或单剂锚定临床 DDI 研究（伊曲康唑）+ 1 项强诱导剂或敏感探针底物（咪达唑仑）研究校验 Simcyp PBPK，豁免中效抑制剂、中效诱导剂及额外 CYP3A 探针等 3–4 项独立 DDI 临床试验（省费 ~$4M–$6M）。",
+          "residualRiskZh": "肠道与肝脏 CYP3A4 降解周转速率常数（kdeg,gut vs kdeg,liv）的不确定性会影响自抑制恢复幅度预测，FDA PBPK 审评团队必然要求提供稳态患者 PK 蓄积比（Racc）与内源性 4β-羟基胆固醇实测验证。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 ORX-812 的 CYP3A4 底物兼强 TDI 自抑制特性，应制定哪套临床 DDI 与 PBPK 组合路径？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "开展临床伊曲康唑（单剂锚定）与稳态咪达唑仑鸡尾酒研究校验 Simcyp TDI-PBPK，结合稳态患者蓄积比验证非平稳 fm,CYP3A，经 FDA MIDD 会议申请豁免中效抑制/诱导剂临床试验并制定分档减量标签",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完整复刻 Adagrasib 与 Lorlatinib 的高阶 PBPK 监管策略：单剂伊曲康唑精确标定非自抑制态 fm,CYP3A，稳态咪达唑仑及患者蓄积比精准锁定体内 CYP3A4 自抑制强度，使 PBPK 可信预测稳态下中效抑制剂增幅大幅钝化，赢得宽松且安全的剂量调整标签。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅做单剂健康人伊曲康唑与利福平研究，直接按单剂实测 6 倍增幅在说明书中一刀切写明“禁用所有强效与中效 CYP3A4 抑制剂/诱导剂”",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "虽然短期最省事，但忽视了稳态自抑制对受害者 DDI 的显著缓冲效应，使说明书出现过度保守的临床禁忌，损害晚期癌症患者合并用药可行性与商业竞争力。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "完全不做任何人体临床 DDI 试验，纯靠体外肝细胞 kinact/KI 参数搭建 Simcyp 模型直接向 FDA 申报全部 DDI 标签声明",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "根据 FDA PBPK 指南与 ICH M15 高风险建模规范，涉及复杂 TDI 自抑制的非平稳 DDI 绝不可能无临床锚定直接获批，缺少人体实测验证的纯底向上 PBPK 将被 FDA 审评团队直接否决并签发 PMR。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "Simcyp PBPK 校验数据集包含：（1）健康受试者单剂 ORX-812 ± 伊曲康唑 200 mg QD 确定基线 fm,CYP3A；（2）肿瘤患者稳态 ORX-812（480 mg QD 第 15 天）联用口服微剂量咪达唑仑（2 mg）定量体内 CYP3A4 自抑制程度并实测稳态蓄积比 Racc 与血浆 4β-羟基胆固醇变化；（3）模型预测值与观测值比值严格落在 Guest/0.8–1.25 严格校验窗口内，外推强/中效 CYP3A4 抑制与诱导矩阵。",
+        "crossFunctionalAlignmentZh": "DMPK 与定量药理团队在 Phase 2 期间即通过 FDA MIDD Paired Meeting 提前与 CDER OCP PBPK 审评组对齐校验标准；临床团队在关键试验中放宽对弱/中效抑制剂入组限制以采集真实世界稀疏 PK 佐证；法务/注册团队提前起草第 7 节（Drug Interactions）分档减量表述（如联用强效抑制剂时由 480 mg 降至 240 mg QD）。",
+        "referenceAnchor": "Adagrasib (Krazati, NDA 216340) & Ibrutinib / Lorlatinib FDA PBPK DDI Precedents; FDA MIDD Paired Meeting Program (PDUFA VII)"
+      },
+      {
+        "issueId": "C02-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定两项已验证全球监管政策：日本 PMDA 2023 年 12 月 25 日通知（PSB/PED Notification No. 1225-2）改革全球 MRCT 前默认日本一期要求（肿瘤与窄窗药仍需风险评估/哨兵队列），以及 FDA 2024 年肾功能不全终稿指南与肝功能不全草案允许基于 Phase 2/3 宽泛入组与 PopPK 豁免轻/中度独立器官损伤试验。",
+        "titleZh": "全球同步递交破局：日本 PMDA 一期豁免谈判与 PopPK 豁免轻中度肝肾损独立试验",
+        "titleEn": "Global Filing Acceleration: Navigating PMDA Phase 1 Reform and PopPK Organ-Impairment Waivers",
+        "triggerContextZh": "随着 ORX-812 关键 III 期 MRCT 启动全球多中心入组，日本子公司急问是否必须先耗时 10 个月完成独立日本健康人/患者一期研究才能加入全球 III 期；同时 NDA 申报清单中仍列着 2 项独立肾损与肝损专项临床试验（总预算 $6.5M、耗时 18 个月），临床药理需在 NDA 申报前最大化利用全球监管红利削减冗余研究。",
+        "downstreamCascadeZh": "若盲目启动传统独立日本一期将使日本错失全球 MRCT 同步入组窗口、滞后上市 2 年；而在 III 期排除轻/中度肝肾损患者则会丧失 PopPK 协变量数据支撑，最终在 NDA 审评时被迫补做昂贵的独立器官损伤试验或领到“缺乏数据”限制性标签。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "ORX-812 尿液原形排泄 <5% 时，Phase 2/3 汇总 PopPK 能否以充分统计把握度排除轻/中度肾损及轻度肝损对游离暴露的临床显著影响，并评估亚裔/非亚裔 PK 种族敏感性？",
+          "clinicalBurdenSavedZh": "豁免独立日本前期一期试验（改为 MRCT 内嵌 6 例日本安全导入）及独立轻/中度肾损试验，总计节省约 $4.5M 成本并将日本 NDA 递交时间提前约 12–15 个月。",
+          "residualRiskZh": "ORX-812 主要经肝脏 CYP3A4 清除（>80%），轻度肝损可借 PopPK 覆盖，但中/重度肝损（Child-Pugh B/C）因肿瘤 III 期几乎无入组，仍须规划针对性缩减设计（reduced design）独立肝损研究以免触发 NDA 审评 PMR。"
+        },
+        "miniDecision": {
+          "promptZh": "面向美、欧、日同步 NDA 申报，临床药理应如何整合 PMDA 新政与 FDA 器官损伤指南来精简临床试验包？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按传统保守路线先在日本完成独立单/多剂量一期爬坡，同时立项完整版（轻/中/重度全分层）独立肾损与肝损研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "对于尿排泄 <5% 的小分子药物，开展完整轻/中度独立肾损研究属于典型资源浪费，且独立日本一期将使日本患者直接错过全球 III 期主入组窗，造成严重商业延迟。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "援引 PMDA 2023 年底通知完全取消任何日本安全导入，同时向 FDA 申请以体外代谢数据豁免全部肾损与中/重度肝损研究",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "PMDA 新政对肿瘤与窄治疗窗口服 TKI 仍强调风险分级与日本安全评估，零数据直进随机可能被 PMDA 咨询否决；且肝脏消除占比 >80% 的药物无法免除中/重度肝损临床评估（FDA 肝损指南仅在肝消除 <30% 时倾向豁免）。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 PMDA 面对面咨询中基于 ICH E5 低种族敏感性证据以 MRCT 内嵌 6 例日本安全导入替代独立一期；在 III 期放开轻/中度肾损与轻度肝损入组以 PopPK 豁免对应专项研究，仅针对中/重度肝损开展单剂精简分期研究（Child-Pugh B/C + 游离分数测定）",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准拿捏 PMDA 2023 年底通知与 FDA 2024 肾损/肝损指南的科学边界：既省掉冗余的独立日本一期与轻/中度肾损试验，又主动补齐肝脏主清除药物不可或缺的中/重度肝损游离暴露证据，实现美欧日同步高质量获批。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "PopPK 器官损伤分析池覆盖 ≥80 例轻度肾损、≥30 例中度肾损与 ≥50 例轻度肝损（NCI-ODWG 分级）患者，展示 90% 预测区间完全落在 0.70–1.43 无临床意义边界内；独立精简肝损研究纳入中度肝损（Child-Pugh B，n=8）与匹配健康对照（n=8），测定总药与平衡透析游离分数（fu）及稳态 PBPK 校正系数；日本部分在 MRCT 首批入组 6 例日本患者完成 1 周期安全及密集 PK 评估后即全面放开入组。",
+        "crossFunctionalAlignmentZh": "监管事务牵头与 PMDA（Pre-CTN 咨询）及 FDA（EOP2）同步确认方案；临床运营放宽 III 期 eGFR（≥30 mL/min）与轻度胆红素/AST 门槛并在所有中心标准化密集/稀疏采血时间记录；生物分析配备高灵敏游离药物测定以防止肝损低白蛋白血症误判暴露变化。",
+        "referenceAnchor": "PMDA Notification PSB/PED No. 1225-2 (Dec 25, 2023); FDA Renal Impairment Final Guidance (2024) & Hepatic Impairment Draft Guidance"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "如何同时量化弱碱盐型片剂的胃内 pH/PPI/食物吸收机制，以及 CYP3A4 底物兼强 TDI 自抑制在稳态下的真实受害者 DDI 矩阵？",
+        "clinicalBurdenReducedZh": "以 1 项 rBA/PPI/食物交叉试验与 1–2 项锚定临床 DDI 试验替代 5 项以上独立临床研究（中效抑制/诱导剂、H2RA、多餐型食物研究）。",
+        "dataInputsAndAssumptionsZh": "输入多 pH 溶解度、FaSSIF/FeSSIF 溶出、Caco-2 渗透率、肝微粒体 CYP3A4 fm 与 kinact/KI、稳态咪达唑仑及患者 Racc；假设肠道 CYP3A4 kdeg 为 24 h。",
+        "ichM15CredibilityRiskZh": "高影响力（直接决定 USPI 第 7 节剂量调整与第 2 节伴随用药限制），需按 ICH M15 在 FDA MIDD 会议预先对齐灵敏度分析与 Guest 校验标准。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何定量表征非线性生物利用度（F 随剂量下降）、轻/中度肾损及轻度肝损协变量效应、以及亚裔/欧美种族 PK 差异？",
+        "clinicalBurdenReducedZh": "免除独立轻/中度肾损与轻度肝损临床试验，支持 PMDA 豁免独立日本一期，并为关键 III 期外推至特殊人群提供定量依据。",
+        "dataInputsAndAssumptionsZh": "汇总 FIH 密集 PK、健康人 rBA 与 Phase 1b/2/3 肿瘤患者稀疏 PK（N>400），纳入剂量依赖性 Fmax/ED50 饱和项及 eGFR/NCI-ODWG/种族/体重协变量。",
+        "ichM15CredibilityRiskZh": "中-高风险；需重点检查中度肾损与日本亚组样本量分布及缩减（shrinkage <25%），避免稀疏采样下高估无差异结论。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在 480 mg vs 960 mg QD 随机对比中，稳态暴露是否已处于 ORR 平台而处于 C3+ 累积 GI/LFT 毒性的陡峭上升段？",
+        "clinicalBurdenReducedZh": "赋能 Project Optimus 剂量抉择，把剂量定标锁定在 480 mg QD，避免 960 mg 在 III 期因 38% 减量率拖垮无进展生存获益。",
+        "dataInputsAndAssumptionsZh": "采用模型预测首周期稳态 AUCss（规避减量后的反向因果偏差）分别拟合逻辑回归（ORR、G≥3 毒性）与时间至首次减量/停药（TTE）模型。",
+        "ichM15CredibilityRiskZh": "高风险；若暴露区间因非线性饱和高度重叠，须结合纵向剂量-时间-毒性模型展示局部肠道未吸收药物（剂量驱动而非血浆 AUC 驱动）对腹泻的独立贡献。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在商业竞品领先 9 个月压力下，无缝 Phase 1b/2 随机双剂量（N=80）如何平衡选型准确率与加速批准时间线？",
+        "clinicalBurdenReducedZh": "向高管与 FDA 量化证明无缝设计比“先抢跑后被拒/领 PMR”净缩短关键路径 12–18 个月并降低约 $40M 预期成本。",
+        "dataInputsAndAssumptionsZh": "模拟多种真实 ORR 差值（0% 至 -8%）与 C3+ 减量率差值（20%–30%），耦合中选臂数据无缝并入最终单臂关键池的统计操作特征。",
+        "ichM15CredibilityRiskZh": "中风险；需与 FDA 生物统计审评员确认无缝合并队列时的名义 I 类错误率与置信区间校正方式。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your Phase 1 data show only a 12% increase in AUCss from 480 mg to 960 mg QD with identical ORR (42%) but a 3-fold higher dose-reduction rate at 960 mg. Why are you proposing to advance 960 mg instead of conducting a randomized comparison with 480 mg under Project Optimus?",
+        "reviewerConcernZh": "FDA OCE 明确担忧申办方延续 MTD 惯性，将高消化道负担且无额外暴露/疗效增益的 960 mg 推入注册试验，重演 Sotorasib 与早期激酶抑制剂的高撤量与上市后 PMR 教训。",
+        "rebuttalStrategyZh": "完全接受 FDA 剂量优化意见，主动撤回 960 mg 单臂提议，转而提交 480 mg vs 960 mg QD（每臂 n=40）无缝随机剂量优化方案（携 240 mg 商业片剂），展示 E-R 平台证据、局部肠道高浓度诱发腹泻的机理分析以及合并中选臂的注册路径。",
+        "fallbackPlanZh": "若 FDA 认为 240 mg 组 n=6 数据尚不足以彻底排除更低有效剂量，则在正式随机前先通过 10–12 例快速回填队列验证 240 mg 暴露是否显著跌破靶点抑制 IC90，或升级为 240/480/960 mg 自适应三臂剔除设计。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Although PMDA Notification No. 1225-2 allows waiving a standalone Japanese Phase 1 study under certain conditions, ORX-812 exhibits nonlinear absorption and Grade ≥3 LFT elevations. Justify how Japanese patient safety will be safeguarded upon entering the global pivotal trial.",
+        "reviewerConcernZh": "PMDA 对伴随非线性吸收与肝酶升高（Grade ≥3 LFT）的口服肿瘤靶向药高度审慎，关注日本患者低体重及 CYP3A/转运体分布差异是否放大肝毒性风险。",
+        "rebuttalStrategyZh": "递交 ICH E5 种族敏感性定量分析（CYP3A4 占主导无强遗传多态性差异、已消除游离碱 pH 吸收波动），并主动在 MRCT 方案中嵌入 6 例日本患者安全导入（safety run-in，完成 1 周期完整安全与密集 PK 核查后再向全国中心放开随机），兼顾安全与同步入组。",
+        "fallbackPlanZh": "若 PMDA 坚持要求独立剂量评估，则在 Phase 1b 随机双剂量优化阶段即纳入日本中心（每剂量臂各 6 例日本受试者），从而在 III 期启动前完全满足日本 PK/安全性前置要求。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Your PBPK model predicts only a 1.8-fold steady-state AUC increase with moderate CYP3A4 inhibitors due to time-dependent auto-inhibition, whereas single-dose itraconazole increased AUC 5.5-fold. Provide clinical verification of hepatic and intestinal CYP3A4 auto-inhibition at steady state.",
+        "reviewerConcernZh": "EMA 药动学工作组（PKWP）对自抑制 PBPK 预测的“DDI 钝化效应”极为严格，担心若模型高估自抑制程度，患者实际联用中效 CYP3A4 抑制剂时暴露仍大幅攀升导致严重肝毒。",
+        "rebuttalStrategyZh": "提交肿瘤患者稳态 ORX-812（第 15 天）联用口服咪达唑仑探针的实测 AUC 升高倍数、血浆 4β-羟基胆固醇下降曲线及多剂量稳态蓄积比（Racc）与 PBPK 拟合残差，证实模型对肠道与肝脏 CYP3A4 失活程度均有强临床实测锚定。",
+        "fallbackPlanZh": "同意在欧盟 SmPC 初始版本中对中效 CYP3A4 抑制剂标明“联用时密切监测 LFT 并在出现 Grade 2 肝酶升高时减量至 240 mg QD”，同时利用 III 期合并用药人群稀疏 PK 在上市后 12 个月内完成最终验证更新。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ORX-812-201: Integrated Commercial-Tablet rBA/PPI Lead-In Followed by Seamless Phase 1b/2 Randomized 480 mg vs 960 mg QD Dose Optimization",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "先行确证 240 mg 盐型商业片剂相对早期胶囊的生物利用度及抗 PPI/食物效应稳健性，随后在目标晚期肿瘤患者中通过随机双剂量对比锁定最佳 RP2D 并无缝衔接加速批准疗效扩展。",
+      "designSummaryZh": "两模块序贯无缝衔接：Module 1 为健康受试者随机四周期交叉 rBA/食物/拉贝拉唑 PPI 桥接；Module 2 为全球多中心开放标签 1:1 随机双剂量优化（480 mg vs 960 mg QD，含 6 例日本安全导入），中选臂经独立数据监查委员会（iDMC）确认后直接扩展至关键注册样本量。",
+      "cohortsAndSampleSizeZh": "Module 1：N=32 健康成人（4 周期交叉）；Module 2 Part 1：N=80 患者（480 mg n=40 vs 960 mg n=40，按 ECOG 与肝转移分层）；Module 2 Part 2：中选剂量臂追加 n=80（合计该臂 N=120 用于主要盲态独立审评 ORR 分析）。",
+      "pkSamplingAndBioanalysisZh": "Module 1 采集 0–72h 密集血浆 PK（14 个时间点，LC-MS/MS LLOQ 1 ng/mL）；Module 2 在 C1D1 与稳态 C1D15 采集密集/半密集 PK（给药前、1/2/4/6/8/24h）及 C2–C6 谷浓度，并在 n=16 亚组于 C1D15 联用 2 mg 咪达唑仑验证 CYP3A4 自抑制强度。",
+      "goNoGoCriteriaZh": "Module 1 Go：商业片 480 mg 空腹及联用拉贝拉唑后 AUC 落入预期目标窗（较参考胶囊 0.80–1.25 或经比例换算后变异度 CV <35%）；Module 2 选型 Go：480 mg 组确证 ORR 与 960 mg 组差异 ≥-5% 且 C3+ 累计减量/中断率降低 ≥15 个百分点则直接锁定 480 mg QD 进入关键扩展。",
+      "timelineAndCostImpactZh": "Module 1 耗时 14 周（约 $1.8M），Module 2 双剂量随机增加前置时间约 5 个月（约 $12M），但消除 PPI 禁忌、规避上市后 $40M+ 随机剂量 PMR 并使日本同步并入全球 III 期，整体 NPV 提升显著。"
+    }
+  }
 }

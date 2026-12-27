@@ -1,7 +1,7 @@
 # PMx_edu — US Pharma Clinical Pharmacology & Pharmacometrics Interactive Studio
 
-[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(150%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
-[![Curriculum](https://img.shields.io/badge/Cases-54%20Flagship%20Modules%20(8%20Tracks)-006ec7)](#完整课程体系-54-flagship-modules--8-tracks)
+[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(151%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
+[![Curriculum](https://img.shields.io/badge/Dossiers-54%20Programs%20%C2%B7%20216%20Issues-006ec7)](#全生命周期项目档案工作台-54-programs--216-cascading-issues)
 [![War Room](https://img.shields.io/badge/War%20Room%20v2-9%20Archetypes%20%C3%97%208%20Stages-f59e0b)](#开放式新药研发定量模拟盘-v2-campaign-war-room)
 [![Simulators](https://img.shields.io/badge/Simulators-24%20Cross--Verified-6366f1)](#交互式定量引擎库-24-cross-verified-simulators)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
@@ -64,12 +64,15 @@ npm run verify:all
 
 ---
 
-## Principal 级盲审决策严谨度 (Zero-Spoiler Decision Rigor)
+## 全生命周期项目档案工作台 (54 Programs · 216 Cascading Issues)
 
-全部 **54 套案例（`C01`–`C54`）** 的 Act 2 决策沙盘均已升级至美国大药企 Director/VP 级真实会议标准：
-- **彻底消除“全选 C”偏倚**：54 套案例的最优解精确均衡分布于 **`OPT_A: 14`、`OPT_B: 14`、`OPT_C: 13`、`OPT_D: 13`**。
-- **零剧透与等长干扰项**：清除全部 `(最优解)`/`(推荐)` 等泄题标签，每个案例均提供 4 个表面合理、代表不同部门立场的专业竞争方案。
-- **盲审锁提交机制（Lock-to-Reveal）**：案例工作室与模拟盘均强制先锁定个人判断，再揭晓各方盲区点评、审评结论与量化模型证据。
+全部 **54 套旗舰项目（`C01`–`C54`）** 均已升级为深度**全生命周期项目档案工作台（Program Dossier Workbench）**，彻底打破单一固定题目局限，在每一幕全面还原美国药企临床药理与定量药理学家真实面临的连锁难题：
+
+- **Act 1 · 全生命周期级联问题图谱**：除主职场危机外，每个项目均内嵌 **4 项上下游级联真实/高概率议题**（总计 **216 项**：涵盖 FIH PK 靶标、制剂转换与 CMC rBA/PPI/食物桥接、FDA 剂量质疑与 Phase 1 Backfill/协议修改、PopPK/PBPK/QSP 建模减免临床试验、ClinOps/生物分析/全球 MRCT 突发事件），并严格标注 **`真实已发生先例 (VERIFIED_REAL_WORLD_EVENT, 100 项)`** 与 **`高概率可能发生场景 (HIGH_PROBABILITY_DERIVED_SCENARIO, 116 项)`**，绝不混淆真实历史事实与合理推演！
+- **Act 2 · 多议题盲审决策沙盘**：总计 **270 轮零剧透盲审拍板**（54 轮主危机 4 选 1 + 216 轮延伸级联议题 3 选 1），全部强制先锁定决策再揭晓评审；主决策最优解精确均衡于 **`A:14 / B:14 / C:13 / D:13`**，延伸微决策精确均衡于 **`A:72 / B:73 / C:71`**，全库 864 个选项 **0 剧透标签**。
+- **Act 3 · 交互式模拟器 + 全周期 MIDD 建模战略矩阵**：总计 **174 条 PopPK / PBPK / QSP / E-R / CTS 战略条文**，清晰列出每类模型回答的监管问题、减免/简化的临床试验负担与 ICH M15 可信度风险。
+- **Act 4 · 真实先例库 + 多机构监管攻防剧本**：总计 **162 组 FDA / EMA / PMDA / NMPA 高频质疑 Q&A**，拆解审评官潜在顾虑、硬核定量反驳策略与保底折中方案。
+- **Act 5 · 可执行临床方案/Backfill 蓝图 + 跨部门话术与模板**：每个项目配备 **1 份可直接复制的临床研究/协议修订蓝图（54 份）**，详列队列、样本量、PK/PD 采血方案、生物分析、Go/No-Go 标准与关键路径周期。
 
 ---
 

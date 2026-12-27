@@ -247,5 +247,266 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C19-ISS-01",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Cefiderocol（Fetroja，NDA 209445，2019 年 11 月 cUTI 获批、2020 年 9 月拓展 HABP/VABP）真实 FDA 临床药理审批先例：FDA 采纳 PopPK/蒙特卡洛 PTA 模拟，在 USPI 中首创针对肾功能亢进（ARC，CrCl ≥120 mL/min）患者采用 2 g IV Q6H（3 小时延长输注）加频增效方案，打破“肾功能只减不加”的传统标签定式。",
+        "titleZh": "ICU 肾功能亢进（ARC）疗效折损突围：3 小时延长输注联合 Q6H 加频捍卫 PTA ≥90%",
+        "titleEn": "Overcoming ICU Augmented Renal Clearance (ARC): 3-Hour Extended Infusion + Q6H Intensification for ≥90% PTA",
+        "triggerContextZh": "ABX-702（85% 原形肾滤过，fu=0.85）在 Phase 2b 医院获得性肺炎试验中采用 2 g Q8H（0.5 小时短输注），正常肾功能组临床治愈率达 74%，但 ICU 肾功能亢进（ARC，CrCl ≥130 mL/min）亚组骤降至 52%。重症医学总监主张直接把单次剂量翻倍至 4 g Q8H，而安全委员会警告 Cmax >250 mg/L 将触发 β-内酰胺类神经毒性与癫痫发作。",
+        "downstreamCascadeZh": "若 Phase 3 仍沿用 0.5 小时短输注 Q8H，ICU 脓毒症/创伤高发 ARC 人群的临床失败将拖垮全因死亡率非劣效终点；反之若盲目将单次剂量推高至 4 g Q8H（0.5 h），峰值暴涨将诱发 ICU 难以察觉的非惊厥性癫痫持续状态并招致安全叫停。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Regulatory Affairs / FDA",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在 CrCl ≥120–130 mL/min 的 ARC 患者中，2 g Q6H（3 小时延长输注）能否在目标折点 MIC=8 mg/L 下实现 ≥75% fT>MIC 的 PTA ≥90%，同时将 Cmax 稳压在 250 mg/L 安全红线之下？",
+          "clinicalBurdenSavedZh": "以 PopPK 蒙特卡洛 PTA 模拟一次性锁定 Phase 3 肾功能分层方案（含 ARC 升频），避免另行开展独立 ARC 多剂量临床探索试验。",
+          "residualRiskZh": "ICU 患者肾功能逐日剧烈波动（例如创伤后第 3 天 ARC、第 7 天转 AKI），若未在方案中内置基于每日估算 CrCl 的动态调量规则，患者可能滞留在 Q6H 导致蓄积。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 Phase 2b ICU ARC 亚组治愈率跌至 52% 与 Cmax >250 mg/L 癫痫天花板的双重夹击，Phase 3 应锁定哪套给药重构方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "全谱改用 3 小时延长输注并对 CrCl ≥120 mL/min 升频至 2 g Q6H 捍卫 PTA",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完全契合时间依赖性 β-内酰胺药理规律与 Fetroja NDA 209445 获批范式：3 小时延长输注削平峰谷波动（把 Cmax 压低约 35%–45%，远低于 250 mg/L 癫痫上限），同时 Q6H 缩短间隔直接抵消 ARC 高滤过清除，使 MIC=8 mg/L 的 PTA 由不足 55% 跃升至 >92% 且日暴露落入正常肾功能已验证安全窗内。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "维持 0.5 小时常规快速输注并将 ARC 患者单次剂量直接翻倍至 4 g IV Q8H",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "4 g 0.5 小时短输注会将峰值浓度推高至 >300 mg/L，严重击穿中枢神经毒性与癫痫红线，同时由于半衰期极短，给药末期谷浓度仍无法稳定覆盖 MIC=8 mg/L。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 Phase 3 入排标准中直接排除 CrCl ≥120 mL/min 患者以保总体治愈率",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "ICU 创伤、烧伤与早期脓毒症年轻患者中 ARC 占比高达 20%–40%；排除核心重症人群不仅严重拖慢 Phase 3 入组，还将导致上市标签缺失关键 ICU 人群并遭 FDA 质询外推合理性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "基于 Phase 1/2 合并 PopPK 模型（CrCl 为 CL 最强幂函数协变量，V1/V2 随 ICU 液体复苏膨胀）对每档肾功能（含 CrCl 120–160、160–220 mL/min 极端 ARC）生成 5,000 例虚拟 ICU 患者；确认 2 g Q6H（3 h 输注）在 MIC=8 mg/L 下 ≥75% fT>MIC 的 PTA ≥90%，且第 95 百分位 Cmax <160 mg/L、日稳态 AUC 与正常 CrCl 2 g Q8H 区间重叠。",
+        "crossFunctionalAlignmentZh": "联合重症临床与药物警戒在 Phase 3 方案中写入“每 48 小时复核 Cockcroft-Gault CrCl（及必要时 8 小时留尿实测 CrCl）动态升降频规程”，既防 ARC 欠暴露又防转入 AKI 后的药物蓄积。",
+        "referenceAnchor": "Cefiderocol (Fetroja) NDA 209445 (2019 cUTI / 2020 HABP/VABP) USPI ARC 2 g Q6H 3-Hour Extended Infusion Precedent"
+      },
+      {
+        "issueId": "C19-ISS-02",
+        "stage": "NDA / BLA Filing",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 Cefiderocol（Fetroja，NDA 209445）及现代 FDA 抗感染肾损/CRRT 标签审批实践：在完成标准 I 期肾功能不全研究后，FDA 接受基于 PopPK + 体外/机械滤过清除方程的蒙特卡洛模拟直接为连续性肾脏替代治疗（CRRT：CVVH、CVVHD、CVVHDF）制定按超滤/透析流速分层的 USPI 剂量表，无需对每种 CRRT 模式重做独立临床试验。",
+        "titleZh": "全谱肾功能分层与 ICU 连续性肾脏替代治疗（CRRT）模型驱动标签定标",
+        "titleEn": "Full Renal-Spectrum & CRRT Effluent-Rate Dosing Table Driven by PopPK/PTA Simulation",
+        "triggerContextZh": "HABP/VABP 患者中常合并急性肾损伤需接受 CRRT（CVVH/CVVHD/CVVHDF），但 Phase 3 仅能收到寥寥数例 CRRT 患者。法规团队警告：如果说明书缺失 CRRT 与重度肾损分层指引，ICU 药师将拒绝把 ABX-702 纳入医院抢救目录。",
+        "downstreamCascadeZh": "若因缺乏临床数据对 CRRT 一律标注“尚无推荐剂量”，医院抗感染管理委员会（AMS）将直接转用竞品；反之若粗略套用间歇血透（IHD）减量方案给高流速 CRRT 患者，极易造成严重欠暴露与耐药菌突破。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "结合实测体外血滤筛系数（Sc/Sd≈fu=0.85）与不同 CRRT 废液流速（1–4 L/h），各模式下的精确 Q12H/Q8H（3 h 输注）剂量应如何分层以确保 PTA ≥90% 且不蓄积？",
+          "clinicalBurdenSavedZh": "免除针对 CVVH、CVVHD、CVVHDF 及不同流速开展 3–4 项极难入组的重症 CRRT 专设临床试验。",
+          "residualRiskZh": "部分 CRRT 患者尚存残余内源性肾功能（Residual Renal Function），若仅按废液流速估算可能低估总清除率，须在标签中提示评估残余尿量。"
+        },
+        "miniDecision": {
+          "promptZh": "在 Phase 3 仅入组 6 例 CRRT 患者的前提下，如何高效、合规地将全谱肾功能及 CRRT 分层剂量写入 NDA 说明书？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接照搬间歇血液透析的最低减量方案套用于全部 ICU 连续性肾脏替代患者",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "现代 ICU CRRT 废液流速常达 2–3 L/h，对于游离分数高达 0.85 的小分子 β-内酰胺清除效率极高（相当于 CrCl 35–50 mL/min），套用 IHD 极低剂量会导致致命性欠暴露。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "整合肾损 PK、体外筛系数与实测 CRRT 样本构建 PopPK 按废液流速分层定标",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精确遵循 FDA 抗感染药审评与 Fetroja CRRT 标签范式：将游离滤过机理（CL_CRRT = Q_effluent × Sc × 稀释校正因子）耦合进肾损 PopPK 模型，并用 6 例临床实测值校验无系统偏差，即可获 FDA 批准写入按废液流速分层的精准 CRRT 目标方案。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在首版 NDA 说明书中放弃 CRRT 剂量指引并延至上市后再做多模式专设研究",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "ICU 重症肺炎合并 CRRT 是耐药革兰阴性菌最高危场景，首版标签缺失 CRRT 指引将严重削弱医院进药准入与上市初期处方渗透。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PopPK 模型中以线性肾脏滤过清除（CL_R = θ_R·CrCl）+ 非肾清除（15%）建模，对 CRRT 叠加体外验证的 CL_CRRT = Q_eff × fu（Sc≈0.85），按 Q_eff ≤2 L/h、2.1–3 L/h、3.1–4 L/h 及 ≥4.1 L/h 四档进行 5,000 例蒙特卡洛模拟，确定每档在 MIC=8 mg/L 下 PTA ≥90% 且稳态 AUC 与正常肾功能匹配的 3 小时延长输注方案，并用 Phase 3 实测 CRRT 样本验证预测误差 <20%。",
+        "crossFunctionalAlignmentZh": "与体外 DMPK 团队补齐聚砜/AN69 常用滤膜吸附与筛系数实验，联合医院抗感染药师顾问团将 CRRT 表格简化为“按床旁废液流速一眼查表”的防错设计，在 Pre-NDA 会中与 FDA 抗感染审评部提前对齐。",
+        "referenceAnchor": "Cefiderocol (Fetroja) NDA 209445 CRRT Effluent-Rate PopPK Labeling & FDA Renal Impairment Final Guidance (2024)"
+      },
+      {
+        "issueId": "C19-ISS-03",
+        "stage": "Phase 1b / 2",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 FDA 医院获得性/呼吸机相关性细菌性肺炎（HABP/VABP）抗菌药研发指南及支气管肺泡灌洗（BAL）上皮衬液（ELF）穿透率临床药理实战的高概率衍生情景。",
+        "titleZh": "肺部感染靶部位穿透率（ELF）确证与 ICU 低白蛋白游离浓度测定陷阱",
+        "titleEn": "Bronchoscopic ELF Penetration Confirmation & Unbound Fraction Measurement Trap in Hypoalbuminemic Sepsis",
+        "triggerContextZh": "尽管血浆游离 %fT>MIC 模拟达标，FDA 抗感染临床药理审评官在 EOP2 会议中明确指出：HABP/VABP 的感染灶在肺泡上皮衬液（ELF），要求证明 ABX-702 在人肺部的 ELF 穿透比（AUC_ELF / AUC_f,plasma）并核实低白蛋白脓毒症患者的实际游离分数（fu）是否偏离健康志愿者 0.85。",
+        "downstreamCascadeZh": "若缺少人体肺部 ELF 穿透实测数据，一旦 Phase 3 肺炎临床治愈率与血浆 PTA 预测出现轻微脱节，FDA 将直接把药敏折点（Breakpoint）从 8 mg/L 砍半至 4 mg/L，大幅萎缩可覆盖的碳青霉烯耐药铜绿假单胞菌（CRPA）市场。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "建立血浆-肺 ELF 双室联立 PopPK 模型后，2 g Q8H / ARC Q6H（3 h 输注）在肺泡衬液中的 %T>MIC（8 mg/L）能否同样维持 PTA ≥90%？",
+          "clinicalBurdenSavedZh": "以 24 例单次支气管镜 BAL 密集交错研究（每例仅做 1 次镜检）精准标定 ELF 穿透率，避免在危重肺炎患者中重复侵入性多次肺泡灌洗。",
+          "residualRiskZh": "BAL 稀释校正依赖尿素比值（Urea_plasma / Urea_BAL），若灌洗操作停留时间过长引起尿素由血浆反向弥散进入灌洗液，将系统性低估真实 ELF 药物浓度。"
+        },
+        "miniDecision": {
+          "promptZh": "为在 EOP2 至 NDA 期间高可信度证明肺部 ELF 暴露覆盖 MIC=8 mg/L 且消除低白蛋白游离浓度质疑，应采用哪项研究与分析方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅递交中性粒细胞减少小鼠肺感染模型数据并以伦理为由拒绝人体 ELF 研究",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 针对 HABP/VABP 新型抗菌药几乎将人体 BAL ELF 研究视为标配支撑证据；完全缺乏人体肺部穿透数据将导致 FDA 在折点设定（8 mg/L vs 4 mg/L）上采取最保守削减立场。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "采用单人单次交错支气管镜 BAL 标定人肺 ELF 穿透并配超滤实测脓毒症 fu",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "将 24–30 例受试者分配至 4–5 个关键稳态时间点（每人仅行 1 次标准化快速 BAL，严控尿素回渗偏差），结合已验证超滤法实测脓毒症患者游离分数，构建血浆-ELF 联立 PopPK 模型即可铁证肺部靶点 %T>MIC 达标并成功捍卫 8 mg/L 药敏折点。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "强制 Phase 3 全部机械通气肺炎患者于第 3 与第 7 天接受两次研究性肺灌洗",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "危重机械通气患者接受非临床必需的重复侵入性支气管镜存在显著低氧血症与血流动力学风险，不仅难过伦理审查，也会严重拖垮 Phase 3 入组进度。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "健康成人 N=24（4 个稳态时间点各 N=6：3 h 输注结束、4.5 h、6 h、8 h 谷底）+ 机械通气肺炎患者 N=12（借常规诊疗镜检同步采集 BAL 与配对动脉血），严格限定灌洗总耗时 <2 分钟以防尿素外渗；联立血浆-ELF PopPK 模型计算 AUC_ELF/AUC_f,plasma 穿透比及 ELF 腔室 %T>MIC（8 mg/L）PTA；同步在 Phase 3 抽取 N=60 低白蛋白（<2.5 g/dL）血样经温度可控超滤（37°C, pH 7.4）验证实测 fu。",
+        "crossFunctionalAlignmentZh": "与呼吸/ICU 临床专家共同制定标准化 BAL 采液与冰浴离心 SOP，由生物分析提前完成 BAL 液微浓度 LC-MS/MS 及微量尿素检测双重验证，确保零样本作废。",
+        "referenceAnchor": "Derived HABP/VABP ELF Penetration Scenario Aligned with FDA HABP/VABP Guidance & Cefiderocol/Meropenem ELF Clinical Pharmacology Precedents"
+      },
+      {
+        "issueId": "C19-ISS-04",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于重症 ICU 延长静脉输注（3 小时 Q6H = 每日占用中心静脉通路 12 小时）在临床运营与药剂学中的真实高频痛点衍生的跨部门情景：复溶室温稳定性、Y 型管配伍禁忌与护士依从性。",
+        "titleZh": "ICU 每日 12 小时延长输注的通路争夺战：复溶稳定性与 Y 型管配伍 CMC 攻坚",
+        "titleEn": "ICU Vascular Access Crunch Under 12 h/Day Extended Infusion: Stability & Y-Site Compatibility Engineering",
+        "triggerContextZh": "方案确定 ARC 患者采用 2 g Q6H（每次 3 小时延长输注，每日占管 12 小时）后，ICU 护理团队与 ClinOps 强烈反弹：危重休克患者同时需要去甲肾上腺素、镇静剂、肠外营养与抗真菌药，静脉通路极度紧张；更糟糕的是，CMC 现有冻干粉针复溶后在 25°C 输液袋中仅验证了 2 小时化学稳定性，无法支撑 3 小时室温输注！",
+        "downstreamCascadeZh": "若无法把复溶室温稳定性延长至 ≥4–6 小时并完成核心 ICU 血管活性药的 Y 型管（Y-site）配伍验证，ICU 护士将被迫私自调快滴速在 1 小时内输完，导致延长输注方案形同虚设、PTA 重新暴跌并触发 Cmax 神经毒性。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "若将输注时长从 3 小时妥协缩短至 2 小时，或采用“0.5 小时负荷 + 2.5 小时维持”，MIC=8 mg/L 的 ARC PTA 会损失多少？临床可容忍的最短输注底线是多少？",
+          "clinicalBurdenSavedZh": "以精确的输注时长敏感性 PTA 曲线锁定“必须守住 3 小时（或验证 ≥2.5 小时）”的硬门槛，倒逼 CMC 有目标地完成复溶缓冲体系优化与 Y-site 配伍清单。",
+          "residualRiskZh": "若个别强碱性 ICU 药物（如阿昔洛韦或碳酸氢钠）仍存在物理沉淀配伍禁忌，必须在输液手册中明确独立冲管指引。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 CMC 复溶室温稳定性仅 2 小时及 ICU 护士抱怨 3 小时 Q6H 占管太久的双重危机，临床药理应如何协同破局？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "妥协允许 ICU 护士根据床旁管路紧张程度自由选择 1 小时或 3 小时完成输注",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "1 小时输注会使 ARC 患者在 MIC=8 mg/L 的 %fT>MIC 骤降超过 18–22 个百分点，导致 PTA 跌破 75% 有效底线，同时将 Cmax 推近神经毒性上限，彻底毁掉 Phase 3 临床药理根基。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以 PTA 敏感性锁定 3 小时底线并协同 CMC 延展 6 小时稳定性与 ICU Y-site 配伍",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "临床药理以定量 PTA 损失图谱统一跨部门共识，驱动 CMC 通过 0.9% NaCl / 5% 葡萄糖浓度优化与缓冲稳定化将使用中稳定性提至 ≥6 小时，同时交付去甲肾上腺素/镇静/抗真菌药等高频 Y-site 配伍数据，在不额外抢占中心静脉管腔的前提下确保 ICU 100% 依从 3 小时延长输注。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "强制所有入组 ICU 重症患者额外置入一条专用中心静脉导管单独输注本品",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "为研究用药强制增加有创中心静脉置管会带来气胸、导管相关血流感染（CLABSI）与出血等额外严重并发症，绝无可能通过伦理审核。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "执行输注时长（0.5、1、2、3、4 小时）× CrCl 网格蒙特卡洛 PTA 敏感性分析，证明在 CrCl 150 mL/min、MIC=8 mg/L 时：1 h 输注 PTA=71%、2 h PTA=84%、3 h PTA=93%，定量确立 3 小时不可退让；同步设定 CMC 使用中（In-use）稳定性目标为 25°C 下 ≥6 小时（降解杂质 <1.0%）并覆盖 ≥25 种 ICU 常用注射剂 Y-site 物理化学配伍。",
+        "crossFunctionalAlignmentZh": "临床药理、CMC 制剂、临床运营与 ICU 护理顾问共同编制《ICU 延长输注床旁操作卡》并嵌入电子输液泵预设程序，确保 Phase 3 实际输注时长偏差控制在 3.0 ± 0.25 小时内。",
+        "referenceAnchor": "Derived ICU Extended-Infusion CMC & Nursing Workflow Scenario Grounded in Beta-Lactam PK/PD Clinical Implementation"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "跨全谱肾功能（AKI/CKD、正常、ARC CrCl ≥120 mL/min 及 CRRT）如何精准分层剂量以统一稳态暴露？",
+        "clinicalBurdenReducedZh": "直接支撑 USPI 全谱肾功能与 CRRT 废液流速剂量表，免除开展多项独立 ARC 与 CRRT 专设临床试验。",
+        "dataInputsAndAssumptionsZh": "Phase 1 健康/肾损/IHD 密集 PK + Phase 2b/3 ICU 稀疏 PK + 体外 CRRT 筛系数（Sc≈0.85）；假设肾小球滤过清除与 CrCl 呈稳定函数关系且 ICU 分布容积膨胀可由危重度协变量捕获。",
+        "ichM15CredibilityRiskZh": "高影响力监管决策（直接写入说明书剂量表）：须重点防范 Cockcroft-Gault 估算 CrCl 在极端肥胖或高龄 ICU 患者中的偏差，并验证极端 ARC（CrCl >180 mL/min）预测外推可靠性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "联合血浆-肺 ELF 双室模型与动物 1-log10 CFU 杀菌靶值（≥75% fT>MIC），3 小时延长输注能否在 MIC=8 mg/L 折点实现 ≥90% 群体达标概率？",
+        "clinicalBurdenReducedZh": "免除在耐药菌（MIC=4–8 mg/L）稀缺人群中强行富集数百例患者，为 FDA/CLSI 确立 8 mg/L 药敏折点提供核心定量支柱。",
+        "dataInputsAndAssumptionsZh": "中性粒细胞减少小鼠肺感染模型 PK-PD 靶值、人体 BAL 肺泡上皮衬液穿透比及脓毒症游离分数实测值；假设小鼠与人类肺部杀菌靶值一致。",
+        "ichM15CredibilityRiskZh": "中等至高风险：BAL 尿素校正误差或危重肺炎局部炎症导致的 ELF 穿透变异可能放大折点边界不确定性，需纳入 IIV 蒙特卡洛抽样。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "Phase 3 输注时长偏差（2 h vs 3 h）及动态肾功能波动（ARC 转 AKI）对 Cmax 癫痫安全率与疗效非劣效把握度的净影响几何？",
+        "clinicalBurdenReducedZh": "提前量化床旁依从性红线并优化 Phase 3 肾功能复查频率（每 48 小时），避免因操作漂移拖累关键试验读出。",
+        "dataInputsAndAssumptionsZh": "ICU 肾功能纵向转移概率矩阵、PopPK 协变量与神经毒性 Cmax >250 mg/L 安全阈值。",
+        "ichM15CredibilityRiskZh": "中等风险：神经毒性阈值的个体敏感性受合并脑损伤或癫痫病史影响，临床方案仍须配备严密神经学监测。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your proposed regimen increases total daily dose to 8 g/day (2 g Q6H, 3-hour infusion) in patients with CrCl ≥120 mL/min. Demonstrate that systemic exposure (AUC and Cmax) in ARC patients receiving 2 g Q6H remains within the safety margin established at 2 g Q8H in normal renal function, and justify the 8 mg/L susceptibility breakpoint.",
+        "reviewerConcernZh": "FDA 抗感染团队严格审查日总量增至 8 g 是否引发 Cmax 癫痫或蓄积毒性，并核查 8 mg/L 高药敏折点是否被肺部 ELF 与临床治愈率共同支持。",
+        "rebuttalStrategyZh": "展示蒙特卡洛模拟结果：在 CrCl ≥120 mL/min 下，2 g Q6H（3 h 输注）的稳态日 AUC 中位数与正常肾功能（CrCl 90 mL/min）2 g Q8H 几乎完全重合，且因 3 小时延长输注 Cmax 较既往 0.5 h 输注反而降低 40%（第 95 百分位 <160 mg/L，远低于 250 mg/L 阈值）；同时呈交血浆与肺 ELF 双室 PTA（MIC=8 mg/L 均 >90%）及 Phase 3 高 MIC 亚组临床治愈率。",
+        "fallbackPlanZh": "若 Phase 3 中 MIC=8 mg/L 实测临床分离株例数极少（如 <10 例），同意将初始药敏折点设为 Susceptible ≤4 mg/L、Intermediate = 8 mg/L（仅限 3 小时延长输注/ARC Q6H 覆盖），待上市后耐药监测数据补齐后再申请上调。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Please clarify how clinicians in routine ICU practice should identify Augmented Renal Clearance (e.g., Cockcroft-Gault vs CKD-EPI vs measured urinary CrCl) and manage transitions when an ARC patient acutely develops AKI during therapy.",
+        "reviewerConcernZh": "EUCAST/EMA 极其重视床旁估算肾功能公式的实操误差及 ARC 迅速转为急性肾衰时未及时降频引发的药物蓄积风险。",
+        "rebuttalStrategyZh": "提供基于 Phase 3 数据的 Cockcroft-Gault 与 8 小时留尿实测 CrCl 一致性分析，证明以 CG CrCl ≥120 mL/min 作为触发界值具有最佳敏感性与安全性平衡；在 SmPC 中明确要求重症患者至少每 48 小时重评肾功能，一旦 CrCl 跌破 120 mL/min 即刻切回 Q8H。",
+        "fallbackPlanZh": "在欧盟 SmPC 4.2 节中补充提示“对极端体重或肌少症 ICU 患者优先参考实测肌酐清除率”，并附清晰阶梯调量流程图。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Japanese ICU patients tend to have lower body weight and lower baseline CrCl than Western cohorts. Provide Japanese-specific PTA and Cmax safety simulations for both 2 g Q8H and 2 g Q6H extended infusion regimens.",
+        "reviewerConcernZh": "PMDA 担心日本偏轻体重患者采用 2 g 固定剂量（尤其是 Q6H 日 8 g）时分布容积偏小导致 Cmax 明显升高及中枢神经不良反应增加。",
+        "rebuttalStrategyZh": "利用日本 I 期密集 PK 及东亚 Phase 3 稀疏 PK 更新 PopPK 体重与种族协变量，模拟 50 kg 日本 ARC 患者在 2 g Q6H（3 h 输注）下的 Cmax 第 95 百分位（~185 mg/L，仍显著低于 250 mg/L 神经毒性阈值），证实无需为日本人群下调单次剂量即可保住耐药菌 PTA ≥90%。",
+        "fallbackPlanZh": "同意在日本上市后特定使用成绩调查中重点追踪体重 <50 kg 且接受 2 g Q6H 患者的神经系统不良事件与肾功能动态变化。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ABX702-ELF-ARC: Open-Label Bronchoscopic Lung Penetration (ELF) and ICU ARC PK/Safety Bridging Sub-Study Embedded Within Pivotal HABP/VABP Program",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "前瞻性确证 ABX-702 3 小时延长输注在人肺泡上皮衬液（ELF）中的穿透比及游离分数稳定性，并验证 CrCl ≥120 mL/min ICU ARC 患者接受 2 g Q6H（3 h 输注）的实测暴露与神经安全性。",
+      "designSummaryZh": "两部分集成设计：Part A 为健康成人单人单次时间点交错支气管镜 BAL ELF 穿透研究（2 g Q8H 3 h 输注达稳态后采样）；Part B 为嵌入 Phase 3 HABP/VABP 的 ICU ARC（CrCl ≥120 mL/min，给予 2 g Q6H 3 h 输注）与 CRRT 密集 PK/游离浓度验证子队列。",
+      "cohortsAndSampleSizeZh": "Part A：N=24 健康成人（4 个稳态时间点各 N=6）；Part B：Phase 3 内部定向纳入 ≥30 例 ARC（CrCl ≥120 mL/min）及 ≥8 例 CRRT 重症肺炎患者，确保 ELF 穿透比估计精度（CV <20%）及 ARC 稳态暴露与正常肾功能等效性验证。",
+      "pkSamplingAndBioanalysisZh": "Part A：稳态第 4 剂后 3 h、4.5 h、6 h、8 h 配对采集血浆与单次快速 BAL 液（同步测尿素校正稀释度）；Part B：Day 3 稳态采 4 点血浆（给药前、1.5 h、3 h 输注末、5 h）加超滤游离浓度测定。采用 ICH M10 验证 LC-MS/MS 法，稳定化采血管防止 β-内酰胺环体外水解。",
+      "goNoGoCriteriaZh": "Go 标准：（1）人体肺 ELF 穿透比 ≥0.25 且 ELF 腔室 MIC=8 mg/L 的 PTA ≥90%；（2）ARC 患者 2 g Q6H 实测稳态 AUC 位于正常肾功能 2 g Q8H 的 0.80–1.25 内，且实测 Cmax 全部 <220 mg/L、无药物相关惊厥事件；（3）ARC 亚组临床治愈率恢复至 ≥70%。No-Go：ELF 穿透比 <0.15 或 ARC 组出现 >2% 药物相关神经毒性。",
+      "timelineAndCostImpactZh": "Part A 独立开展仅需 5–6 个月、费用约 180 万美元；Part B 无缝嵌入 Phase 3 几乎不增加总周期，却直接锁定 8 mg/L 折点与 ARC 升频重磅标签，商业净现值（NPV）增益超 1.5 亿美元。"
+    }
+  }
 }

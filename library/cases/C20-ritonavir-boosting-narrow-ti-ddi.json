@@ -248,5 +248,267 @@
     }
   ],
   "verificationStatus": "VERIFIED",
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C20-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于急性口服抗病毒蛋白酶抑制剂（对标 Paxlovid）在 FIH 阶段通过 100 mg 利托那韦阻断 CYP3A4 首过及全身清除、将主药游离谷浓推升至 >4× EC90 的早期增效剂量比优化实务推导。",
+        "titleZh": "FIH 增效剂量配比博弈：50 mg vs 100 mg 利托那韦能否减轻 DDI 惩罚同时保住 4× EC90 谷浓？",
+        "titleEn": "FIH Boosting Ratio Trade-Off: 50 mg vs 100 mg Ritonavir for ≥4× EC90 Target & DDI Attenuation",
+        "triggerContextZh": "在 FIH 早期，临床团队寄希望于用“低剂量 50 mg 利托那韦 BID”替代标准 100 mg BID，试图减轻强效 CYP3A4 抑制对合并用药的冲击并改善胃肠道苦味耐受性；但临床前与 MAD 初步数据显示，50 mg 利托那韦对肠道/肝脏 CYP3A4 的灭活饱和度存在显著个体变异，导致高体重大体重或 CYP3A5 快代谢患者中 VIR-304 游离谷浓跌破 4× EC90（抗病毒耐药防线），而 50 mg 依然属于强效 CYP3A4 抑制剂（咪达唑仑 AUC 仍飙升 >8 倍）！",
+        "downstreamCascadeZh": "若盲目采用 50 mg 利托那韦，既无法摆脱 FDA 对强效 CYP3A4 抑制剂的黑框 DDI 警示，又牺牲了病毒载量压制谷浓覆盖度与已商业化的现成 100 mg 利托那韦共包装供应链，落得两头落空。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "50 mg vs 100 mg 利托那韦 BID 对肝脏与肠道 CYP3A4 酶池的灭活百分率曲线，以及在何种最低利托那韦剂量下可使 >95% 感染者稳态游离 Ctrough ≥4× EC90？",
+          "clinicalBurdenSavedZh": "通过动态 TDI-PBPK 仿真快速否决 50 mg 伪减负方案并锁定 300/100 mg BID 国际成熟共包装规格，免除开发非标准 50 mg 利托那韦专属剂型（节省 12 个月 CMC 周期）。",
+          "residualRiskZh": "100 mg 利托那韦 BID 会彻底锁死 CYP3A4（>95% 灭活），必然要求下游全生命周期构建最高等级的伴随用药风险管理体系。"
+        },
+        "miniDecision": {
+          "promptZh": "面对临床团队呼吁改用 50 mg 利托那韦以期绕过强效 DDI 警示的提议，临床药理如何基于 TDI 机理定锤？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "采用 50 mg 利托那韦 BID 并委托 CMC 研发专属 50 mg 利托那韦片，力争将 DDI 警示降级为中效抑制剂",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "利托那韦对 CYP3A4 具有极强不可逆灭活活性（KI = 0.05 µM），50 mg BID 仍使敏感 CYP3A 底物暴露暴涨 >8×（依然触发强效抑制剂与黑框警示），却额外损失谷浓覆盖与 12 个月 CMC 进度。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "借 TDI-PBPK 证 50 mg 仍属强抑且危及 4× EC90 达标，果断锁定标准 300 mg + 100 mg RTV BID 共包装",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直击不可逆 TDI 动力学本质：直接采用成熟 100 mg 利托那韦确保 >96% 患者稳态谷浓高于 4× EC90 病毒抑制阈值，把研发重心集中于打造清晰可落地的分级 DDI 管理清单与泡罩包装。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "彻底放弃利托那韦 PK 增效路径，改为每 6 小时口服 900 mg 单药 VIR-304（QID）以完全摆脱 CYP3A4 DDI",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "无增效下 fm,CYP3A4=85% 导致首过清除极高、谷浓难以维持且每日 3,600 mg 巨量片剂负荷引发严重胃肠道毒性与极差门诊依从性。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 FIH MAD 中以 300/100 mg BID × 5d（N=12）对比 300/50 mg BID × 5d（N=12），评估 Day 5 游离 Ctrough ≥4× EC90 达标率（目标 ≥95%）及 CYP3A4 酶活性标志物（4β-OHC 或微量咪达唑仑），并以 Simcyp TDI-PBPK 验证不同体重与 CYP3A5 基因型下的谷浓分布。",
+        "crossFunctionalAlignmentZh": "与 CMC 确认直接采购/共包装已获批标准 100 mg 利托那韦片，缩短商业化上市准备期 12 个月；提前向 Regulatory 与 Medical Affairs 预警高风险 DDI 管理工程。",
+        "referenceAnchor": "Paxlovid NDA 217188 (Nirmatrelvir 300 mg + Ritonavir 100 mg BID, FDA Approval May 2023)"
+      },
+      {
+        "issueId": "C20-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Paxlovid（NDA 217188, EUA 2021 / Full NDA May 2023）因门诊高危老年患者合并他克莫司、抗凝药、他汀及抗心律失常药引发严重中毒事件，FDA 在 USPI 设立醒目的 Boxed Warning（Significant Drug Interactions），且基于利托那韦不可逆 CYP3A4 TDI 需 3–5 天新生酶恢复的动力学制定了停药后延迟重启伴随药物指引。",
+        "titleZh": "停药 48 小时后仍爆他克莫司中毒（28 ng/mL）：TDI 酶周转延迟 3–5 天与黑框分级矩阵",
+        "titleEn": "Post-Stop Tacrolimus Toxicity (28 ng/mL at 48h): 3–5 Day CYP3A4 Turnover Lag & Boxed DDI Matrix",
+        "triggerContextZh": "Phase 3 刚放开高危免疫抑制与老年共病患者入组，一家移植中心便上报严重不良事件（SAE）：患者在 5 天 VIR-304/RTV 疗程期间暂停了他克莫司，但在服完最后一剂利托那韦 24 小时后（按利托那韦血浆 t1/2=4h 推算以为已清除）即恢复常规剂量他克莫司，结果停药 48 小时后他克莫司谷浓飙升至 28 ng/mL 并诱发急性肾损伤与神经毒性！DSMB 震怒并威胁暂停高危人群入组。",
+        "downstreamCascadeZh": "若临床医生与药师按“血浆半衰期 4 小时”而非“CYP3A4 蛋白新生半衰期（kdeg ≈ 0.019 h^-1，完全恢复需 3–5 天）”理解利托那韦停药窗口，上市后门诊场景必将酿成大量致命性他克莫司/抗凝药/胺碘酮过量事故，引发 FDA 严厉撤市或极度受限 REMS。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "停用 5 天利托那韦 100 mg BID 后，肝脏与肠道 CYP3A4 活性在第 1、2、3、5 天分别恢复至基线的百分之多少，他克莫司与直接口服抗凝药（DOACs）的安全重启时间窗与减量倍数各是多少？",
+          "clinicalBurdenSavedZh": "以动态酶周转 TDI-PBPK 模型一次性覆盖 >100 种临床高频伴随药物的“停药-减量-延迟重启”时间轴，避免针对每类窄治疗窗药物逐一开展高风险人体过量试验。",
+          "residualRiskZh": "不同器官移植患者个体 CYP3A4 合成速率（kdeg）存在 2 倍变异，因此他克莫司/环孢素必须结合治疗药物监测（TDM）动态滴定，而不能仅凭固定天数盲目重启全量。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 DSMB 因停药 48 小时他克莫司中毒要求全面叫停高危患者入组的危机，临床药理应如何 48 小时内破局并构建监管级防线？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "向 DSMB 解释他克莫司中毒属分中心医生失误的孤立事件，维持现有方案不变仅通告各中心加强警惕",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽视不可逆 TDI 酶再生滞后 3–5 天的核心药理机制必然导致更多中心重蹈覆辙，DSMB 与 FDA 会直接下达临床暂停（Clinical Hold）。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 3 方案中彻底排除全部合并他汀、抗凝药、钙拮抗剂与免疫抑制剂的老年共病患者以保零 SAE",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "老年多病共存人群正是抗病毒药预防住院/死亡的核心获益群体，排除他们既会导致主要终点事件率暴跌（统计把握度失败），也会使上市标签被大幅阉割。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "紧急呈交 TDI-PBPK 3–5 天酶恢复曲线，发布红黄绿三级伴随用药暂停/延迟重启/TDM 清单护航高危入组",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用机理模型直观向 DSMB 揭示“血浆已清但酶仍死”的动力学本质，立即建立对标 Paxlovid USPI 的红（绝对禁忌如胺碘酮/辛伐他汀/氯吡格雷）、黄（暂停并在末剂后延后 3 天或经 TDM 滴定重启如他克莫司/阿哌沙班）、绿三色管理矩阵，既保安全又保住高危人群入组。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp 中采用肝脏 CYP3A4 kdeg = 0.0193 h^-1（t1/2,deg ≈ 36h）、肠道 kdeg = 0.0288 h^-1（t1/2,deg ≈ 24h）模拟 5 天利托那韦停药后 0–168h 酶活性恢复曲线（显示 24h 仅恢复 ~20%、48h 仅 ~45%、72h ~65%、120h >85%），据此输出他克莫司、阿哌沙班、辛伐他汀及氯吡格雷（前药激活阻断）的定量管理表并嵌入中心电子处方拦截弹窗。",
+        "crossFunctionalAlignmentZh": "与 Clinical Safety 和移植科专家连夜制定他克莫司“疗程期间暂停 + 疗程结束 48–72h 查谷浓后按 TDM 逐步重启”操作卡；与 Medical Affairs 同步开发上市后临床药师 DDI 在线核查工具。",
+        "referenceAnchor": "Paxlovid NDA 217188 Boxed Warning & FDA Paxlovid Patient Eligibility Screening Checklist for Prescribers"
+      },
+      {
+        "issueId": "C20-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "真实监管先例：Paxlovid（NDA 217188）在利托那韦阻断 CYP3A4 后主药清除转向肾排泄，FDA 2023 首批准即设立正常肾功（300/100 mg BID）与中度肾损（150/100 mg BID）两套独立彩色泡罩包装（单减主药、保留完整 100 mg 利托那韦），并于 2024–2025 年进一步增补重度肾损（eGFR <30：Day 1 300/100 mg QD → Days 2–5 150/100 mg QD）专用泡罩包装。",
+        "titleZh": "增效后肾清除转向（fe 从 12% 跳至 >75%）：单减主药泡罩包装与重度肾损阶梯设计",
+        "titleEn": "Boosted Renal Clearance Shift (fe 12% → >75%): Master-Drug-Only Dose Reduction & Severe RI Blister Packs",
+        "triggerContextZh": "Phase 3 同步曝出的第二项危机是：中度肾损（eGFR 30–59 mL/min）亚群中 VIR-304 稳态 AUC 暴增 2.1 倍！临床团队大惑不解：前期单药研究显示 VIR-304 肾排泄 fe 只有 12%，为何合用利托那韦后肾损暴露却翻倍？此外，有运营人员提议图省事“让中度肾损患者改服 300/100 mg 每日一次（QD）或把主药和利托那韦一起减半（150/50 mg BID）”。",
+        "downstreamCascadeZh": "若改为 300/100 mg QD，会令 Cmax 暴涨且 24 小时谷浓跌破 4× EC90 诱发病毒反弹；若把利托那韦同步减半或缺少防差错专用肾损泡罩，门诊高龄肾损患者极易错吞全量，导致暴露翻倍或增效失效。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "当利托那韦阻断 85% CYP3A4 代谢通路使 VIR-304 肾排泄占比被动跃升至 >75% 时，中度肾损（eGFR 30–59）与重度肾损（eGFR <30）分别需要何种主药/利托那韦组合才能精准匹配正常肾功的 AUC 与 Ctrough？",
+          "clinicalBurdenSavedZh": "借 PopPK 精确推导中度（150/100 mg BID）与重度肾损（D1 300/100 mg → D2–5 150/100 mg QD）方案，仅需开展 1 项精简肾损桥接确认研究即可拿下全肾功能谱标签，避免上市后长期遗留重度肾损空白。",
+          "residualRiskZh": "重度肾损（eGFR <30）患者在连续 5 天服药后仍存在轻度蓄积，必须通过实测多剂量 PK 核实第 5 天 Cmax 与 Ctrough 安全窗。"
+        },
+        "miniDecision": {
+          "promptZh": "面对中度肾损暴露翻倍（2.1×），在临床调量与商业化防差错包装设计上最科学的破局决策是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "单减主药并锁死 100 mg RTV，为中度肾损设 150/100 mg BID 专用泡罩并规划重度方案",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准解耦“增效开关（利托那韦纯肝代谢、不随肾损蓄积，必须维持 100 mg 保全增效）”与“主药肾清除（减半至 150 mg 精准拉平 2.1× 暴露）”，配套专用防错泡罩完美对标 Paxlovid FDA 监管标杆。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "让中度肾损患者共用正常肾功包装，由药师口头嘱咐改为 300/100 mg 每日一次（QD）服用以简化商业 SKU",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "300/100 mg QD 会产生过高峰浓度且第 24 小时前谷浓与增效强度下滑，既增毒又易诱发抗病毒耐药，且门诊共用包装的用药差错率极高。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将主药与利托那韦等比例双双减半至 150/50 mg BID，以维持与正常肾功完全一致的 3:1 固定配比关系",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "利托那韦本身几乎完全经肝脏清除（肾损不增暴露），减至 50 mg 反而造成增效不充分、个体变异飙升，且需要重新开发 50 mg 利托那韦片剂。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "利用 PopPK 仿真验证：eGFR ≥60 给 300/100 mg BID；eGFR 30–59 给 150/100 mg BID（稳态 AUC 比正常组 1.04×、Ctrough 达标率 97%）；eGFR <30 给 D1 300/100 mg 一次负荷后 D2–5 150/100 mg QD（同步匹配 AUC 与避免 D5 过度蓄积）；委托人因工程（Human Factors）团队验证红/蓝双色独立肾损泡罩零误服率。",
+        "crossFunctionalAlignmentZh": "紧急协调 CMC 规划 150 mg 单片规格（全量 2 片 150 mg + 1 片 100 mg RTV；中度肾损 1 片 150 mg + 1 片 100 mg RTV），实现同一原料片剂共用生产线的极简商业化泡罩方案！",
+        "referenceAnchor": "Paxlovid NDA 217188 (2023 Moderate RI Blister Pack & 2024–2025 Severe RI eGFR <30 Regimen Update)"
+      },
+      {
+        "issueId": "C20-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于急性口服抗病毒药在全球应急/优先审评中，针对“利托那韦不仅强抑 CYP3A4，还兼具 P-gp 抑制、CYP2D6 弱抑及 CYP2C9/2C19/UGT 诱导双重属性”以及妊娠/哺乳期与重度肝损标签在 FDA/EMA/PMDA 间常见审评追问推导。",
+        "titleZh": "多通路隐蔽 DDI（P-gp 抑制 + 氯吡格雷激活阻断）校验与全球快通道标签同步",
+        "titleEn": "Multi-Pathway Hidden DDI (P-gp & Clopidogrel Prodrug Block) Verification & Global Label Sync",
+        "triggerContextZh": "NDA 滚动递交前夕，临床药理团队进行全通路审计时发现两大易被忽略的“非典型 CYP3A4 暗雷”：1）利托那韦在 5 天短期内是强效肠道 P-gp 抑制剂，会显著推高地高辛与达比加群暴露；2）利托那韦强烈阻断 CYP3A4 对前药氯吡格雷（Clopidogrel）向活性硫醇代谢物的转化，冠心病支架植入患者合用 5 天可能导致支架内急性血栓！",
+        "downstreamCascadeZh": "若 USPI 仅聚焦“底物浓度升高型”毒性 DDI 而遗漏氯吡格雷“疗效丧失型”前药激活阻断及 P-gp 窄窗抗凝药达比加群，不仅会在 FDA OCP 审评中遭到重大补问，更可能在上市后引发致命心梗与出血医疗诉讼。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Commercial / Medical Affairs",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经临床咪达唑仑与达比加群（P-gp 探针）双校准的利托那韦 PBPK 模型，能否准确量化 5 天疗程下 P-gp 底物暴露增幅与氯吡格雷活性代谢物降幅，支持全球统一说明书分级？",
+          "clinicalBurdenSavedZh": "仅需开展 2 项精简健康人探针 DDI（咪达唑仑 + 达比加群酯），结合既有成熟利托那韦文献库与 PBPK 模型直接完成超百种伴随药物 USPI/SmPC 分级撰写。",
+          "residualRiskZh": "5 天短期利托那韦的 CYP2C9/2C19 轻度诱导效应（如对华法林 INR 双向先抑后诱波动）模型预测不确定度较大，必须通过明确 INR 临床监测指令兜底。"
+        },
+        "miniDecision": {
+          "promptZh": "在滚动 NDA 递交前夕，针对肠道 P-gp 抑制与氯吡格雷前药失活两大隐蔽 DDI 信号，最完整的临床药理与标签闭环方案是？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "鉴于疗程仅 5 天不会诱发支架血栓，USPI 仅列 CYP3A4 浓度升高型毒性清单，不单列氯吡格雷与达比加群",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "冠心病支架患者即使仅停效 3–5 天抗血小板保护即可发生致命亚急性支架血栓，遗漏该风险属于重大临床安全失职，FDA 审评必将强行补加。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "推迟滚动 NDA 递交 12 个月，分别开展氯吡格雷、普拉格雷、替格瑞洛、阿哌沙班与达比加群 5 项临床试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "利托那韦本身已有二十余年详尽的人类临床 DDI 数据库（如已知替格瑞洛属 CYP3A4 禁忌、普拉格雷不受阻断可替代），重复开展 5 项试验将白白延误救命抗病毒药上市。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "开展达比加群酯+咪达唑仑双探针校验，结合利托那韦实证与 PBPK 精细分级抗栓抗凝",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "既用极精简的 2 项临床探针校验 VIR-304 本身有无叠加 P-gp/CYP 抑制，又充分借力利托那韦二十年人类实证与 PBPK，一次性写出无懈可击的心血管抗栓/抗凝双路径分级标签。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "开展 1 项健康人固定序贯双探针研究（N=18，VIR-304/RTV 300/100 mg BID 稳态 D5 联合达比加群酯 75 mg 评估 P-gp、及另一队列联合咪达唑仑 2 mg）；整合 PBPK 撰写涵盖 CYP3A4、P-gp 及前药激活阻断（氯吡格雷 vs 普拉格雷替代路径）的完整 USPI Section 7 表格。",
+        "crossFunctionalAlignmentZh": "联合心内科权威顾问与 Regulatory 制定“抗凝/抗血小板/免疫抑制”一页纸临床处方速查表，同步对接 FDA、EMA、PMDA 三大机构实现核心黑框与分级管理全球一致。",
+        "referenceAnchor": "Paxlovid NDA 217188 USPI Section 7 (Table 1: Established and Other Potentially Significant Drug Interactions)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "刻画利托那韦对肝脏/肠道 CYP3A4 不可逆灭活及停药后 3–5 天新生酶恢复动力学，量化 >100 种伴随药物（他克莫司、DOACs、他汀、氯吡格雷）的停药与延迟重启窗口。",
+        "clinicalBurdenReducedZh": "以 2 项临床探针试验（咪达唑仑 + 达比加群酯）校准动态 TDI-PBPK 模型，豁免超百种伴随药物单独临床 DDI 研究，节省 >2,500 万美元。",
+        "dataInputsAndAssumptionsZh": "利托那韦 kinact=0.45/min、KI=0.05 µM、肝脏/肠道 CYP3A4 周转速率 kdeg、VIR-304 自身转运体参数及历史利托那韦人类 DDI 验证库。",
+        "ichM15CredibilityRiskZh": "中高风险：个体间肝脏 CYP3A4 蛋白新生半衰期（24–72 h）变异显著，且 5 天短期诱导与抑制叠加预测难度高，对极窄窗药（他克莫司/华法林）必须叠加 TDM/INR 监测兜底。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "定量解析 CYP3A4 被阻断后 VIR-304 肾清除占比从 12% 跃升至 >75% 的清除转向规律，精准定标中度（150/100 mg BID）与重度肾损（负荷+QD）专用方案。",
+        "clinicalBurdenReducedZh": "精准锁定与正常肾功完全匹配的分层剂量与 150 mg 单片通用泡罩架构，避免多档盲目试错临床研究。",
+        "dataInputsAndAssumptionsZh": "单药与增效状态 PK 数据、Phase 2/3 不同 eGFR 亚群稀疏 PK 与专用肾损桥接密集采样数据。",
+        "ichM15CredibilityRiskZh": "低至中等风险：在 eGFR <30 mL/min 或透析人群中需额外核验非肾残余清除与透析清除率，须以独立小样本实测确认。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "建立游离血浆浓度-病毒动力学（Viral Dynamics）模型，证实 300/100 mg BID（及肾损调整方案）持续维持 >95% 感染者游离 Ctrough ≥4× EC90 以防病毒学反弹与耐药突变。",
+        "clinicalBurdenReducedZh": "无需在 Phase 2 开展多达 4–5 档的剂量-病毒载量探索臂，快速锁定 5 天固定疗程并加速应急/优先审评。",
+        "dataInputsAndAssumptionsZh": "体外蛋白结合校正 EC90、Phase 2 纵向鼻咽拭子病毒载量下降斜率与游离谷浓覆盖时长。",
+        "ichM15CredibilityRiskZh": "中等风险：不同病毒变异株对蛋白酶抑制剂 EC90 的漂移可能改变目标谷浓倍数，需保留 4×–5× EC90 安全余量。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the severe tacrolimus toxicity event occurring 48 hours after completion of the 5-day VIR-304/ritonavir regimen, justify how prescribers in busy outpatient settings will reliably manage post-treatment CYP3A4 enzyme recovery and avoid life-threatening drug interactions.",
+        "reviewerConcernZh": "FDA 临床药理与药物警戒审评官高度担忧门诊医生按利托那韦 4 小时血浆半衰期误判洗脱时间，导致上市后大规模可预防的窄窗药物中毒。",
+        "rebuttalStrategyZh": "主动提议在 USPI 设立醒目 Boxed Warning（对标 Paxlovid NDA 217188），在 Section 7 明确标注“停用最后一剂后 CYP3A4 强效抑制仍持续 3–5 天”；针对他克莫司/环孢素给出基于 TDI-PBPK 的“疗程期暂停 + 末剂后 ≥48–72h 凭 TDM 逐步重启”明确操作算法，并配套上线免费电子处方 DDI 核查工具与药师核对清单。",
+        "fallbackPlanZh": "若 FDA 要求进一步强化门诊风险控制，承诺开展上市后药物利用与处方依从性评估（DUS）并向零售药房强制推送电子 DDI 拦截警报更新。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your moderate renal impairment blister pack reduces VIR-304 to 150 mg BID while maintaining ritonavir at 100 mg BID. Clarify why ritonavir is not reduced, and address the dosing gap for patients with severe renal impairment (eGFR <30 mL/min) who are at highest risk of hospitalization.",
+        "reviewerConcernZh": "EMA 核查“单减主药、保留利托那韦”的药理合理性，并质疑为何不从首轮上市就覆盖住院死亡风险最高的重度慢性肾病（CKD Stage 4–5）人群。",
+        "rebuttalStrategyZh": "提供药理机制与实测数据：利托那韦几乎 100% 经肝代谢，肾损不增加其暴露，维持 100 mg BID 是保住 CYP3A4 完全增效的必要条件，而主药减半至 150 mg 恰好抵消 fe>75% 导致的 2.1× 肾损蓄积；同时呈交基于 PopPK 设计的重度肾损专用方案（D1 300/100 mg QD → D2–5 150/100 mg QD）及正在加速入组的重度肾损桥接研究时间表。",
+        "fallbackPlanZh": "若首轮 MAA 审评结束前重度肾损实测数据尚未锁定，先在初始 SmPC 明确覆盖 eGFR ≥30 mL/min 并以 Variation 承诺在获批后 12 个月内增补重度肾损专用方案与包装。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Considering the high prevalence of elderly Japanese patients taking calcium channel blockers (e.g., amlodipine, nifedipine), statins, and DOACs, how do you validate that the 5-day DDI management matrix adequately accounts for lower body weight and CYP3A5 polymorphism in Japan?",
+        "reviewerConcernZh": "PMDA 关注日本老龄化社会极高的钙拮抗剂与抗凝药合用率，审查低体重日本老人在 5 天短程强抑下是否发生严重低血压或出血。",
+        "rebuttalStrategyZh": "提交含日本人群生理特征与 CYP3A5 基因型分布的 Simcyp TDI-PBPK 仿真：证实 100 mg 利托那韦 BID 对 CYP3A4/3A5 均达近完全饱和抑制，种族差异极小；并针对日本高频用药（硝苯地平、氨氯地平、艾多沙班、阿哌沙班）制定本土化日文处方速查指南与暂停/减半指引。",
+        "fallbackPlanZh": "配合日本厚生劳动省与药学会开展上市初期医疗机构药师强制核查登记（RMP 重点风险最小化活动），确保高龄合并用药安全。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "VIR-304-CP06: Open-Label, Parallel-Group Multi-Dose PK & Safety Bridging Study of Dose-Adjusted VIR-304/Ritonavir in Moderate (eGFR 30–59) and Severe (eGFR <30 mL/min) Renal Impairment",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在连续 5 天多剂量稳态给药下实测验证中度肾损（150/100 mg BID）与重度肾损（D1 300/100 mg QD → D2–5 150/100 mg QD）能否精准匹配正常肾功（300/100 mg BID）的稳态 AUC 与游离 Ctrough ≥4× EC90。",
+      "designSummaryZh": "开放标签、平行分组、连续 5 天给药临床药理桥接研究，比较 3 组肾功能分层受试者的第 1 天与第 5 天稳态暴露及尿液原形排泄。",
+      "cohortsAndSampleSizeZh": "共 3 组，总样本量 N=30 例（正常肾功 eGFR ≥90 N=10、中度肾损 eGFR 30–59 N=10、非透析重度肾损 eGFR 15–29 N=10），年龄、性别与 BMI 频数匹配。",
+      "pkSamplingAndBioanalysisZh": "Day 1 与 Day 5 密集采样（0、0.5、1、2、3、4、6、8、12 h，重度组延至 24/48/72 h 捕获末相消除），Day 2–4 采早谷浓；LC-MS/MS 同步测定 VIR-304 总/游离浓度与利托那韦血浆浓度，并留取 Day 5 0–12h 尿液核验增效后 fe。",
+      "goNoGoCriteriaZh": "中度与重度肾损调量组的 Day 5 VIR-304 日暴露 AUC0-24 与正常组比值（GMR）落在 0.80–1.35，且 ≥90% 受试者每日游离 Ctrough ≥4× EC90、无新安全信号，则直接锁定两套专用肾损泡罩方案写入 USPI。",
+      "timelineAndCostImpactZh": "在 4 家专业肾病一期中心 6 个月内完成结题，预算约 175 万美元；一次性闭环中度与重度肾损全标签（避免上市后多年才补齐重度肾损的滞后代价）。"
+    }
+  }
 }

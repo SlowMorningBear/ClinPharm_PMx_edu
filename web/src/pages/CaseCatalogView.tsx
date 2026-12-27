@@ -349,6 +349,11 @@ const CatalogCaseCard: React.FC<{
         <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
           {item.therapeuticArea}
         </span>
+        {item.programDossier && (
+          <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-200/70">
+            +{item.programDossier.lifecycleIssues.length} 全周期议题
+          </span>
+        )}
       </div>
     </div>
 
