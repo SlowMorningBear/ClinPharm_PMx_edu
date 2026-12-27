@@ -39,6 +39,7 @@ import {
 import {
   ARCHETYPE_CATALOG,
   computeCampaignScorecard,
+  deriveEvidenceState,
   evaluateStage1Fih,
   evaluateStage2SadMad,
   evaluateStage3PopPkLab,
@@ -61,6 +62,7 @@ import {
   type PopPkModelSpec,
   type Stage1Decisions,
   type Stage1Outcome,
+  type Stage2BackfillChoice,
   type Stage2SadMadOutcome,
   type Stage3PopPkOutcome,
   type Stage4Decisions,
@@ -123,6 +125,7 @@ export const CampaignSimulatorView: React.FC = () => {
     samplingStrategy: 'D_OPTIMAL_BALANCED',
   });
   const [s2Choice, setS2Choice] = useState<'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS'>('OPTIMAL');
+  const [s2Backfill, setS2Backfill] = useState<Stage2BackfillChoice>('BACKFILL_LOWER_DOSES_PD');
   const [s3Spec, setS3Spec] = useState<PopPkModelSpec>(EMPTY_POPPK_SPEC);
   const [s4Dec, setS4Dec] = useState<Stage4Decisions>({
     cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
@@ -156,13 +159,30 @@ export const CampaignSimulatorView: React.FC = () => {
   const [s6Out, setS6Out] = useState<Stage6Outcome | null>(null);
   const [s7Out, setS7Out] = useState<Stage7Outcome | null>(null);
 
-  // Live previews
-  const liveS3 = useMemo(() => evaluateStage3PopPkLab(asset, s3Spec), [asset, s3Spec]);
+  // Live cross-stage compounding evidence state (Stage 1 -> 8)
+  const evidenceState = useMemo(
+    () =>
+      deriveEvidenceState({
+        asset,
+        stage1: s1Out,
+        stage2: s2Out,
+        stage3: s3Out,
+        stage4: s4Out,
+        stage5: s5Out,
+        stage6: s6Out,
+      }),
+    [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out]
+  );
+
+  // Live previews coupled to upstream evidence!
+  const liveS3 = useMemo(
+    () => evaluateStage3PopPkLab(asset, s3Spec, { stage1: s1Out, stage2: s2Out }),
+    [asset, s3Spec, s1Out, s2Out]
+  );
   const liveS4 = useMemo(() => evaluateStage4Crises(asset, s4Dec), [asset, s4Dec]);
-  const residualBias = s4Out ? s4Out.residualExposureBiasPct : 0;
   const stage5Arms = useMemo(
-    () => simulateStage5DoseArms(asset, residualBias),
-    [asset, residualBias]
+    () => simulateStage5DoseArms(asset, evidenceState),
+    [asset, evidenceState]
   );
 
   const stage2Shock = useMemo(() => getStage2ShockInfo(asset), [asset]);
@@ -175,12 +195,15 @@ export const CampaignSimulatorView: React.FC = () => {
     if (!s5Out || !s6Out) return [];
     return generateStage7FdaIrs({
       asset,
+      stage1: s1Out,
+      stage2: s2Out,
       stage3: s3Out,
       stage4: s4Out,
       stage5: s5Out,
       stage6: s6Out,
+      evidence: evidenceState,
     });
-  }, [asset, s3Out, s4Out, s5Out, s6Out]);
+  }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, evidenceState]);
 
   // Live KPI HUD
   const hud = useMemo(() => {
@@ -329,7 +352,7 @@ export const CampaignSimulatorView: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30">
               <Gamepad2 className="h-3.5 w-3.5" />
-              War Room Engine v2 · 9 大竞品原型 · 8 阶段全链路深度定量模拟盘
+              War Room Engine v3 · 9 大原型 × 8 阶段 · 全链路因果叠加推理内核
             </div>
             <h1 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
@@ -368,6 +391,31 @@ export const CampaignSimulatorView: React.FC = () => {
           <HudStat icon={Users} label="跨部门协作信任" value={`${hud.opsTrust}/100`} tone={hud.opsTrust >= 70 ? 'emerald' : 'amber'} />
           <HudStat icon={FlaskConical} label="PopPK 模型可信度" value={`${hud.modelCred}/100`} tone={hud.modelCred >= 70 ? 'emerald' : hud.modelCred >= 50 ? 'amber' : 'rose'} />
         </div>
+
+        {/* Cross-Stage Compounding Evidence Strip */}
+        {step !== 'SETUP' && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-[11px] ring-1 ring-white/10">
+            <span className="font-bold text-amber-300">实时因果证据链状态：</span>
+            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
+              ICH M15 分级：{evidenceState.middCredibilityTier}
+            </span>
+            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
+              有符号暴露偏倚：{evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
+              {evidenceState.signedExposureBiasPct}%
+            </span>
+            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
+              综合 E-R 不确定度 ω：{evidenceState.effectiveUncertaintyOmegaPct}%
+            </span>
+            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
+              Backfill 证据：{evidenceState.backfillEvidenceStrength}
+            </span>
+            {evidenceState.activeDeficiencies.length > 0 && (
+              <span className="rounded bg-rose-500/30 px-2 py-0.5 font-bold text-rose-200 ring-1 ring-rose-400/40">
+                携带上游隐患：{evidenceState.activeDeficiencies.length} 项
+              </span>
+            )}
+          </div>
+        )}
 
         {/* 9-Step Progress Strip */}
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -709,20 +757,43 @@ export const CampaignSimulatorView: React.FC = () => {
               {stage2Shock.alertZh}
             </p>
             <DecisionGroup
-              title="选择你的临床药理处置方案（选项顺序已随机打乱）"
+              title="1. 早研突发部门事件处置（选项顺序已随机打乱）"
               shuffleKey={seed + 201}
               value={s2Choice}
               onChange={(v) => setS2Choice(v as 'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS')}
               options={stage2Shock.options}
             />
+            <DecisionGroup
+              title="2. Phase 1 Backfill 队列与转化 PD 生物标志物策略（FDA 2024 Project Optimus）"
+              shuffleKey={seed + 202}
+              value={s2Backfill}
+              onChange={(v) => setS2Backfill(v as Stage2BackfillChoice)}
+              options={[
+                {
+                  id: 'BACKFILL_LOWER_DOSES_PD',
+                  label: '在已通过安全门的低/中剂量同步开启 Backfill（n=10–12 + 配对靶点占有率/PD 活检）',
+                  desc: '在剂量继续上爬同时充实低暴露区 ORR 与 PD 曲线，需额外 1.5 月与 $1.4M。',
+                },
+                {
+                  id: 'NO_BACKFILL_FAST_MTD',
+                  label: '暂不开启低剂量 Backfill，集中全中心资源最快速度爬坡锁定 MTD 进入扩展期',
+                  desc: '避免低剂量患者竞争入组拖慢爬坡进度，把样本量全部留到 II 期单臂扩展队列。',
+                },
+                {
+                  id: 'OVER_SIZED_EXPANSION',
+                  label: '按研究者偏好在 3 个剂量各非随机扩招 n=30 例大型 Phase 1 队列收集大样本数据',
+                  desc: '无需随机化流程即可积累 90 例数据，耗时约 5 个月、投入约 $4.5M。',
+                },
+              ]}
+            />
             <button
               onClick={() => {
-                setS2Out(evaluateStage2SadMad(asset, s2Choice));
+                setS2Out(evaluateStage2SadMad(asset, s2Choice, s2Backfill));
                 setStep('STAGE_3');
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
             >
-              提交处置方案并进入 Stage 3：3 队列 PopPK 协变量建模工坊 <ArrowRight className="h-4 w-4" />
+              提交 Stage 2 双项决策并进入 Stage 3：3 队列 PopPK 协变量工坊 <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -1037,7 +1108,10 @@ export const CampaignSimulatorView: React.FC = () => {
               <h2 className="text-sm font-bold text-slate-900">
                 5A. 虚拟 Phase 2b 四方案 E-R 疗效、累积毒性与 III 期 PTRS 成功率预测
               </h2>
-              <span className="text-[11px] text-slate-500">含前序残余暴露偏差 {residualBias}%</span>
+              <span className="text-[11px] text-slate-500">
+                前序叠加有符号暴露偏倚 {evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
+                {evidenceState.signedExposureBiasPct}% · 综合 ω={evidenceState.effectiveUncertaintyOmegaPct}% · Backfill={evidenceState.backfillEvidenceStrength}
+              </span>
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -1106,7 +1180,7 @@ export const CampaignSimulatorView: React.FC = () => {
             />
             <button
               onClick={() => {
-                setS5Out(evaluateStage5Optimus(asset, s5Dec, residualBias));
+                setS5Out(evaluateStage5Optimus(asset, s5Dec, evidenceState));
                 setStep('STAGE_6');
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
@@ -1209,7 +1283,7 @@ export const CampaignSimulatorView: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => {
-                  setS6Out(evaluateStage6ClinPharm(asset, s6Dec));
+                  setS6Out(evaluateStage6ClinPharm(asset, s6Dec, evidenceState));
                   setStep('STAGE_7');
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
@@ -1263,7 +1337,7 @@ export const CampaignSimulatorView: React.FC = () => {
           <div className="flex justify-end">
             <button
               onClick={() => {
-                setS7Out(evaluateStage7FdaIrs(s7Resp));
+                setS7Out(evaluateStage7FdaIrs(s7Resp, stage7Irs));
                 setStep('STAGE_8');
               }}
               className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
@@ -1355,8 +1429,50 @@ export const CampaignSimulatorView: React.FC = () => {
                 </div>
               ))}
               {s7Out && (
-                <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700">
-                  <strong>Stage 7 48h IR 谈判总评：</strong> {s7Out.summaryZh}
+                <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700 space-y-2">
+                  <div>
+                    <strong>Stage 7 48h IR 谈判总评：</strong> {s7Out.summaryZh}
+                  </div>
+                  {s7Out.irAudits.map((aud) => (
+                    <div
+                      key={aud.id}
+                      className={`rounded-lg px-2.5 py-1.5 text-[11px] ${
+                        aud.status === 'WON_QUANT'
+                          ? 'bg-emerald-50 text-emerald-900'
+                          : aud.status === 'CONCEDED_PMR'
+                          ? 'bg-amber-50 text-amber-900'
+                          : 'bg-rose-50 text-rose-900'
+                      }`}
+                    >
+                      <span className="font-mono font-bold">[{aud.id}]</span> {aud.noteZh}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Cross-Stage Causal Inference Audit Trace */}
+              {finalScorecard.evidenceState.causalChainTrace.length > 0 && (
+                <div className="rounded-xl border border-pharma-200 bg-pharma-50/40 p-3.5 space-y-2">
+                  <div className="text-xs font-bold text-pharma-950">
+                    全周期证据叠加与因果推理链复盘（Stage 1 → Stage 8）
+                  </div>
+                  {finalScorecard.evidenceState.causalChainTrace.map((tr, idx) => (
+                    <div
+                      key={idx}
+                      className={`rounded-lg border p-2.5 text-[11px] leading-relaxed ${
+                        tr.severity === 'POSITIVE'
+                          ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950'
+                          : tr.severity === 'WARNING'
+                          ? 'border-amber-200 bg-amber-50/70 text-amber-950'
+                          : 'border-rose-200 bg-rose-50/70 text-rose-950'
+                      }`}
+                    >
+                      <div className="font-bold">
+                        {tr.stage}：{tr.eventZh}
+                      </div>
+                      <div className="mt-0.5 opacity-90">↳ 下游传导效应：{tr.downstreamImpactZh}</div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

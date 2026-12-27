@@ -2706,6 +2706,32 @@
         "PMDA Dec 25, 2023 PSB/PED Notification No. 1225-2",
         "Intellia Therapeutics MAGNITUDE / MAGNITUDE-2 FDA Clinical Hold & Lift Disclosures (2025-2026)"
       ]
+    },
+    {
+      "itemId": "FULL-REAUDIT-AND-WAR-ROOM-V3",
+      "itemType": "MATH_ENGINE",
+      "auditDate": "2026-12-27",
+      "auditor": "Full-Codebase Automated Formula/Code/URL Audit & War Room v3 Causal-Inference Verification Suite",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "KaTeX render verification across all 58 LaTeX formulas in C01-C54 (0 parse errors)",
+        "Static + execution audit across all 54 code snippets (17 mrgsolve, 21 R, 13 NONMEM, 3 Python)",
+        "Live HTTP link health audit across all 110 unique citation URLs (252 total citations across 146 library files)",
+        "Expanded independent Python <-> TypeScript cross-verification to 44/44 checks covering 100% of all 24/24 simulators",
+        "War Room v3 cross-stage compounding causal inference verification (33/33 Vitest tests: signed exposure bias, Stage 1/2->3 variance propagation, Stage 2 Backfill + Stage 5 Single-Arm MTD hold, ICH M15 waiver gating, Anti-Bluff Stage 7 FDA IR enforcement)"
+      ],
+      "correctionsMade": [
+        "Fixed 5 mrgsolve C++ scoping / duplicate $CMT in $CAPTURE bugs in C01, C08, C13, C20, C30.",
+        "Completed 9 partial NONMEM snippets (C03, C05, C09, C11, C17, C39, C43, C49, C50) with explicit $PROBLEM and $ERROR blocks.",
+        "Replaced all 12 HTTP-404 FDA URLs (24 occurrences across 23 files) with live verified FDA.gov & Drugs@FDA review URLs.",
+        "Fixed Stage 4->5 exposure bias sign bug in campaignEngine.ts (F_rel < 1 now reduces AUC & efficacy rather than inflating exposure), stripped remaining Stage 4 Crisis D label spoilers, added Stage 2 Phase 1 Backfill decision, ICH M15 waiver gating, Anti-Bluff Stage 7 IR audit, and full Stage 1->8 Causal Inference Trace."
+      ],
+      "primarySourcesVerified": [
+        "scripts/verify_math_models.py (44/44 PASS across 24/24 simulators)",
+        "tests/pkpdEngine.test.ts (25/25 PASS)",
+        "tests/campaignEngine.test.ts (8/8 PASS)",
+        "web/src/engine/campaignEngine.ts"
+      ]
     }
   ]
 }

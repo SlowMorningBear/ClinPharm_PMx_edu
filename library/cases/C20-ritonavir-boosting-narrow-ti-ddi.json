@@ -162,7 +162,7 @@
         "language": "mrgsolve (R)",
         "title": "利托那韦 CYP3A4 不可逆失活与停药后 5 天恢复动力学模拟（mrgsolve）",
         "purposeZh": "用于模拟 5 天利托那韦 BID 给药及停药后第 6–12 天肝脏 CYP3A4 酶活性恢复曲线，确定窄窗合药安全重启日期。",
-        "code": "$PARAM KA = 1.2, KEL = 0.173, VF = 40.0, FU = 0.02, MW = 720.9, KINACT = 27.0, KI = 0.05, KDEG = 0.024\n$CMT GUT CENT ENZ\n$MAIN\nENZ_0 = 1.0;\n$ODE\ndouble IU_ODE = (CENT / VF) * (1000.0 / MW) * FU; // Ritonavir unbound uM\ndouble KINH   = (KINACT * IU_ODE) / (KI + IU_ODE);\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - KEL * CENT;\ndxdt_ENZ  =  KDEG * (1.0 - ENZ) - KINH * ENZ;\n$TABLE\ndouble IU_UM    = (CENT / VF) * (1000.0 / MW) * FU;\ndouble AUCR_TAC = 1.0 / (0.95 * ENZ + 0.05); // Victim fm,3A4 = 0.95 (e.g. tacrolimus)\n$CAPTURE IU_UM ENZ AUCR_TAC"
+        "code": "$PARAM KA = 1.2, KEL = 0.173, VF = 40.0, FU = 0.02, MW = 720.9, KINACT = 27.0, KI = 0.05, KDEG = 0.024\n$CMT GUT CENT ENZ\n$MAIN\nENZ_0 = 1.0;\n$ODE\ndouble IU_ODE = (CENT / VF) * (1000.0 / MW) * FU; // Ritonavir unbound uM\ndouble KINH   = (KINACT * IU_ODE) / (KI + IU_ODE);\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - KEL * CENT;\ndxdt_ENZ  =  KDEG * (1.0 - ENZ) - KINH * ENZ;\n$TABLE\ndouble IU_UM    = (CENT / VF) * (1000.0 / MW) * FU;\ndouble AUCR_TAC = 1.0 / (0.95 * ENZ + 0.05); // Victim fm,3A4 = 0.95 (e.g. tacrolimus)\n$CAPTURE IU_UM AUCR_TAC"
       }
     ]
   },

@@ -167,7 +167,7 @@
         "language": "NONMEM",
         "title": "含时间依赖清除率（Time-Varying CL）的单抗 PopPK 模型（$PK 片段）",
         "purposeZh": "在 FDA BLA/sBLA 申报中定量刻画单抗清除率随治疗时间及疾病状态改善的衰减，避免伪暴露-生存相关性。",
-        "code": "$SUBROUTINES ADVAN3 TRANS4\n; Note: ADVAN3 updates TIME piecewise at event records; use ADVAN13/$DES for continuous TVCL\n$PK\n  ; Allometric body weight scaling + Baseline Albumin effect\n  TVCL0 = THETA(1) * (WT/75)**THETA(5) * (ALB/4.0)**THETA(6)\n  ; Time-varying clearance (Hill sigmoid decline over treatment time, IMAX < 0)\n  IMAX  = THETA(7) + ETA(4)\n  T50   = THETA(8)\n  GAM   = THETA(9)\n  TSAFE = TIME + 1E-6 ; Guard TIME = 0 for non-integer GAM\n  TVCL  = TVCL0 * EXP(IMAX * (TSAFE**GAM) / (T50**GAM + TSAFE**GAM))\n  CL    = TVCL * EXP(ETA(1))\n  V1    = THETA(2) * (WT/75)**THETA(10) * EXP(ETA(2))\n  Q     = THETA(3) * (WT/75)**THETA(5)\n  V2    = THETA(4) * (WT/75)**THETA(10) * EXP(ETA(3))"
+        "code": "$PROBLEM mAb Time-Varying Clearance PopPK Model (ADVAN3)\n$SUBROUTINES ADVAN3 TRANS4\n; Note: ADVAN3 updates TIME piecewise at event records; use ADVAN13/$DES for continuous TVCL\n$PK\n  ; Allometric body weight scaling + Baseline Albumin effect\n  TVCL0 = THETA(1) * (WT/75)**THETA(5) * (ALB/4.0)**THETA(6)\n  ; Time-varying clearance (Hill sigmoid decline over treatment time, IMAX < 0)\n  IMAX  = THETA(7) + ETA(4)\n  T50   = THETA(8)\n  GAM   = THETA(9)\n  TSAFE = TIME + 1E-6 ; Guard TIME = 0 for non-integer GAM\n  TVCL  = TVCL0 * EXP(IMAX * (TSAFE**GAM) / (T50**GAM + TSAFE**GAM))\n  CL    = TVCL * EXP(ETA(1))\n  V1    = THETA(2) * (WT/75)**THETA(10) * EXP(ETA(2))\n  Q     = THETA(3) * (WT/75)**THETA(5)\n  V2    = THETA(4) * (WT/75)**THETA(10) * EXP(ETA(3))\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ]
   },

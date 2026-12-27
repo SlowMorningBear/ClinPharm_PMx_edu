@@ -180,7 +180,7 @@
         "language": "mrgsolve (R)",
         "title": "TCE Step-Up Dosing PK + 细胞因子脱敏池 (mrgsolve 模型骨架)",
         "purposeZh": "用于 Pre-IND 阶段模拟不同 Step-Up 剂量（如 1→10 mg vs 0.5→3→10 mg）对首周期 IL-6 峰值及 T 细胞脱敏动力学的影响。",
-        "code": "$PARAM CL = 0.62, V = 4.5, EC50 = 1.8, HILL = 1.4, KDEP = 2.4, KREC = 0.08, KPROD = 4200, KEL_IL6 = 4.16, BASE_IL6 = 5.0\n$CMT CENT POOL IL6\n$MAIN\nPOOL_0 = 1.0;\nIL6_0  = BASE_IL6;\n$ODE\ndouble CONC  = (CENT / V) * (1000.0 / 150.0); // mg/L -> nM for 150 kDa\ndouble DRIVE = pow(CONC, HILL) / (pow(EC50, HILL) + pow(CONC, HILL));\ndxdt_CENT = -(CL / V) * CENT;\ndxdt_POOL = -KDEP * DRIVE * POOL + KREC * (1.0 - POOL);\ndxdt_IL6  =  KPROD * DRIVE * POOL - KEL_IL6 * (IL6 - BASE_IL6);\n$CAPTURE CONC POOL IL6"
+        "code": "$PARAM CL = 0.62, V = 4.5, EC50 = 1.8, HILL = 1.4, KDEP = 2.4, KREC = 0.08, KPROD = 4200, KEL_IL6 = 4.16, BASE_IL6 = 5.0\n$CMT CENT POOL IL6\n$MAIN\nPOOL_0 = 1.0;\nIL6_0  = BASE_IL6;\n$ODE\ndouble conc_ode = (CENT / V) * (1000.0 / 150.0); // mg/L -> nM for 150 kDa\ndouble DRIVE    = pow(conc_ode, HILL) / (pow(EC50, HILL) + pow(conc_ode, HILL));\ndxdt_CENT = -(CL / V) * CENT;\ndxdt_POOL = -KDEP * DRIVE * POOL + KREC * (1.0 - POOL);\ndxdt_IL6  =  KPROD * DRIVE * POOL - KEL_IL6 * (IL6 - BASE_IL6);\n$TABLE\ndouble CONC = (CENT / V) * (1000.0 / 150.0);\n$CAPTURE CONC"
       }
     ]
   },
@@ -252,7 +252,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA",
       "year": 2021,
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bispecific-antibody-development-programs"
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bispecific-antibody-development-programs-guidance-industry"
     },
     {
       "id": "CIT-C01-2",

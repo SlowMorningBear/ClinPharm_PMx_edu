@@ -164,7 +164,7 @@
         "language": "mrgsolve (R)",
         "title": "GalNAc-siRNA 血浆-肝脏 RISC-间接效应 PD 模型（mrgsolve 骨架）",
         "purposeZh": "用于模拟 D1 → M3 → Q6M 负荷/维持方案及评估肝损伤下 ASGPR 摄取效率下降对全年时间平均 LDL-C 降幅的影响。",
-        "code": "$PARAM KPLASMA = 1.85, KUP = 0.65, KRISC = 0.0073, KOUT = 0.099, EMAX = 0.58, ED50 = 14.0, F_HEPATIC = 1.0\n$CMT PLASMA RISC LDL\n$MAIN\nLDL_0 = 100.0; // Baseline LDL-C (%)\n// Standard SC dose administered into PLASMA (cmt=1); rapid hepatic ASGPR uptake transfers into RISC\n$ODE\ndouble FLUX_HEP = KUP * F_HEPATIC * PLASMA;\ndouble INHIB    = EMAX * RISC / (ED50 + RISC);\ndxdt_PLASMA     = -(KPLASMA + KUP * F_HEPATIC) * PLASMA;\ndxdt_RISC       =  FLUX_HEP - KRISC * RISC;\ndxdt_LDL        =  KOUT * 100.0 * (1.0 - INHIB) - KOUT * LDL;\n$CAPTURE PLASMA RISC LDL"
+        "code": "$PARAM KPLASMA = 1.85, KUP = 0.65, KRISC = 0.0073, KOUT = 0.099, EMAX = 0.58, ED50 = 14.0, F_HEPATIC = 1.0\n$CMT PLASMA RISC LDL\n$MAIN\nLDL_0 = 100.0; // Baseline LDL-C (%)\n// Standard SC dose administered into PLASMA (cmt=1); rapid hepatic ASGPR uptake transfers into RISC\n$ODE\ndouble FLUX_HEP = KUP * F_HEPATIC * PLASMA;\ndouble INHIB    = EMAX * RISC / (ED50 + RISC);\ndxdt_PLASMA     = -(KPLASMA + KUP * F_HEPATIC) * PLASMA;\ndxdt_RISC       =  FLUX_HEP - KRISC * RISC;\ndxdt_LDL        =  KOUT * 100.0 * (1.0 - INHIB) - KOUT * LDL;\n$TABLE\ndouble INHIB_PCT = 100.0 * EMAX * RISC / (ED50 + RISC);\n$CAPTURE INHIB_PCT"
       }
     ]
   },

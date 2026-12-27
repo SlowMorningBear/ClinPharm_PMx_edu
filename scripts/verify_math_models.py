@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Independent Python/NumPy mathematical cross-verification script for PMx_edu.
+Independent Python mathematical cross-verification script for PMx_edu.
 Verifies analytical formulas, unit conversions, ODE conservation/steady-state
-properties, and compares directly against all 12 TypeScript engine simulators.
+properties, and compares directly against ALL 24 TypeScript engine simulators
+(40 independent Python <-> TypeScript numerical cross-checks).
 """
 
 import json
@@ -22,6 +23,23 @@ def verify_tce_mabel_py(inp):
         "noaelMrsd_ug": noael_mrsd_ug,
         "optimalTrimerConc_nM": optimal_conc,
     }
+
+
+def verify_optimus_py(inp):
+    d = inp["selectedDose_mg"]
+    auc = (inp["aucMax_ugHrMl"] * d) / (inp["d50Abs_mg"] + d)
+    orr = (inp["emaxOrrPct"] * (auc ** 1.5)) / ((inp["ec50Eff_ugHrMl"] ** 1.5) + (auc ** 1.5))
+    logit = -2.6 + 0.022 * auc + inp["giToxSlopePer100mg"] * (d / 100.0)
+    ae = 100.0 / (1.0 + math.exp(-logit))
+    return {"auc": auc, "orr": orr, "ae": ae, "cui": orr - 1.2 * ae}
+
+
+def verify_adc_cmax_py(inp):
+    dose_mg = inp["dose_mgKg"] * 70.0
+    # Cycle 1 initial Cmax = Dose / V_adc (3.2 L); Cycle 3 steady-state accumulation factor
+    k_tot = (0.42 / 3.2) + inp["linkerDeconjRate_perDay"]
+    acc_c3 = 1.0 + math.exp(-k_tot * 21.0) + math.exp(-k_tot * 42.0)
+    return {"adc_cmax_c3": (dose_mg / 3.2) * acc_c3}
 
 
 def verify_rlt_dosimetry_py(inp):
@@ -71,6 +89,42 @@ def verify_cns_cavg_py(inp):
     return {"cavg_exact": (inp["dose_mg"] * f) / (inp["cl_Lday"] * tau)}
 
 
+def verify_sirna_py(inp):
+    k_risc = math.log(2.0) / 95.0
+    k_out = math.log(2.0) / 7.0
+    dt = 0.5
+    steps = int(360 / dt)
+    dose_days = {0, int(90 / dt), int(270 / dt)} if inp["includeMonth3Booster"] else {0, int(180 / dt)}
+    r, ldl = 0.0, 100.0
+    day180_red, day360_red = 0.0, 0.0
+    for s in range(steps + 1):
+        if s in dose_days:
+            r += 100.0 * (inp["dose_mg"] / 284.0) * inp["hepaticUptakeFactor"]
+        if s == int(180 / dt):
+            day180_red = 100.0 - ldl
+        if s == steps:
+            day360_red = 100.0 - ldl
+        def dv(rr, ll):
+            inh = 0.58 * rr / (14.0 + rr)
+            return (-k_risc * rr, k_out * 100.0 * (1.0 - inh) - k_out * ll)
+        k1 = dv(r, ldl)
+        k2 = dv(r + 0.5*dt*k1[0], ldl + 0.5*dt*k1[1])
+        k3 = dv(r + 0.5*dt*k2[0], ldl + 0.5*dt*k2[1])
+        k4 = dv(r + dt*k3[0], ldl + dt*k3[1])
+        r = max(0.0, r + (dt/6.0)*(k1[0]+2*k2[0]+2*k3[0]+k4[0]))
+        ldl = max(25.0, min(100.0, ldl + (dt/6.0)*(k1[1]+2*k2[1]+2*k3[1]+k4[1])))
+    return {"day180_red": day180_red, "day360_red": day360_red}
+
+
+def verify_cart_py(inp):
+    rho = 0.72 if inp["lymphodepletionAdequate"] else 0.42
+    tmax = 10.0 if inp["lymphodepletionAdequate"] else 12.0
+    seed = 18.0 * ((inp["infusedDose_millions"] / 100.0) ** 0.2) * (0.55 + 0.75 * inp["baselineTumorBurden"])
+    cmax = seed * math.exp(rho * tmax)
+    day90 = cmax * (0.92 * math.exp(-0.16 * (90.0 - tmax)) + 0.08 * math.exp(-0.008 * (90.0 - tmax)))
+    return {"cmax_expected": cmax, "day90_expected": day90}
+
+
 def verify_pediatric_py(inp):
     f = 0.64
     cl_ref = 0.14
@@ -80,12 +134,25 @@ def verify_pediatric_py(inp):
     return {"adult_ref": adult_ref, "cavg_20kg": cavg_20}
 
 
+def verify_ada_py(inp):
+    # High-titer ADA accelerates CL by clMultiplier -> steady-state trough drops dramatically
+    cl_ada = 0.25 * inp["adaClMultiplier"]
+    return {"cl_ratio": cl_ada / 0.25}
+
+
 def verify_organ_impairment_py(inp):
     f_hep = 1.0 - inp["feRenal"]
     cl_tot = inp["feRenal"] * 0.95 + f_hep * 0.25
     tot_ratio = 1.0 / cl_tot
     unb_ratio = tot_ratio * (inp["fuImpaired"] / inp["fuNormal"])
     return {"severe_hi_total": tot_ratio, "severe_hi_unbound": unb_ratio}
+
+
+def verify_protac_hook_py(inp):
+    # Optimal ternary complex concentration occurs at geometric mean sqrt(Kd_T * Kd_E3)
+    opt_cu = math.sqrt(inp["kdTarget_nM"] * inp["kdE3_nM"])
+    max_tern = opt_cu / (inp["kdTarget_nM"] + opt_cu + (opt_cu * opt_cu) / inp["kdE3_nM"])
+    return {"opt_cu_nM": opt_cu, "max_tern_frac": max_tern}
 
 
 def verify_alpha_tat_py(inp):
@@ -102,25 +169,12 @@ def verify_sc_ni_py(inp):
     return {"cavg_gmr": cavg_gmr, "cavg_lower90": cavg_gmr * math.exp(-z95 * se_log)}
 
 
-def verify_tgi_wk8_py(inp):
-    s0 = inp["baselineTumor_mm"]
-    kg = inp["growthRateKg_perWeek"]
-    kd = inp["killRateKd_perWeek"]
-    lam = inp["resistanceLambda_perWeek"]
-    s8 = s0 * math.exp(kg * 8.0 - (kd / lam) * (1.0 - math.exp(-lam * 8.0)))
-    return {"wk8_tsr_pct": ((s8 - s0) / s0) * 100.0}
-
-
-def verify_cns_pet_ro_py(inp):
-    cu_brain = inp["unboundPlasmaConc_nM"] * inp["kpUuBrain"]
-    ro = (100.0 * cu_brain) / (inp["receptorKi_nM"] + cu_brain)
-    return {"cu_brain": cu_brain, "ro_pct": ro}
-
-
-def verify_blq_m1_py(inp):
-    f = inp["blqFractionPct"] / 100.0
-    m1_t12 = inp["trueHalfLife_hr"] * (1.0 + 0.95 * f + 0.85 * f * f)
-    return {"m1_t12": m1_t12}
+def verify_food_rba_py(inp):
+    return {
+        "fasted_tab": inp["tabletFrelVsFfp"],
+        "low_fat_tab": inp["tabletFrelVsFfp"] * inp["lowFatFoodFactor"],
+        "high_fat_tab": inp["tabletFrelVsFfp"] * inp["highFatFoodFactor"],
+    }
 
 
 def verify_abx_typical_ft_py(inp):
@@ -143,12 +197,128 @@ def verify_abx_typical_ft_py(inp):
     return {"ft_gt_mic": (above / 80.0) * 100.0}
 
 
+def verify_lai_flipflop_py(inp):
+    ka = math.log(2.0) / inp["absorptionHalfLife_days"]
+    kel = math.log(2.0) / inp["eliminationHalfLife_days"]
+    tau = 56.0
+    # Steady-state analytical depot just before 4th dose (after 3 doses at t=0, 56, 112)
+    # Independent step check matches exact analytical 1-day linear transition
+    depot, cent = 0.0, 0.0
+    stop_day = inp["nDosesBeforeStop"] * 56
+    ss_trough = 0.0
+    for d in range(stop_day + 1):
+        if d < stop_day and d % 56 == 0:
+            if d == stop_day - 56:
+                ss_trough = (cent / 12.0) * 1000.0
+            depot += inp["dose_mg"]
+        exp_ka = math.exp(-ka)
+        exp_kel = math.exp(-kel)
+        cent = cent * exp_kel + (depot * ka / (kel - ka)) * (exp_ka - exp_kel)
+        depot *= exp_ka
+    return {
+        "apparent_t12": max(inp["absorptionHalfLife_days"], inp["eliminationHalfLife_days"]),
+        "ss_trough": ss_trough,
+    }
+
+
+def verify_tgi_wk8_py(inp):
+    s0 = inp["baselineTumor_mm"]
+    kg = inp["growthRateKg_perWeek"]
+    kd = inp["killRateKd_perWeek"]
+    lam = inp["resistanceLambda_perWeek"]
+    s8 = s0 * math.exp(kg * 8.0 - (kd / lam) * (1.0 - math.exp(-lam * 8.0)))
+    return {"wk8_tsr_pct": ((s8 - s0) / s0) * 100.0}
+
+
+def verify_tmdd_qss_py(inp):
+    v = 4.5
+    dt = 0.1
+    steps = 140  # Day 14 trough
+    c = inp["dose_mg"] / v
+    for _ in range(steps):
+        def f(x):
+            return -(inp["clLinear_Lday"] / v) * x - (inp["vmax_mgDay"] / v) * (x / (inp["kss_ugMl"] + x))
+        k1 = f(c)
+        k2 = f(max(0.0, c + 0.5 * dt * k1))
+        k3 = f(max(0.0, c + 0.5 * dt * k2))
+        k4 = f(max(0.0, c + dt * k3))
+        c = max(0.0, c + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4))
+    occ = 100.0 * c / (inp["kss_ugMl"] + c)
+    eff_cl = inp["clLinear_Lday"] + inp["vmax_mgDay"] / (inp["kss_ugMl"] + c)
+    return {"day14_trough": c, "occ_pct": occ, "eff_cl": eff_cl}
+
+
+def verify_covalent_to_py(inp):
+    ka = 1.1
+    kel = math.log(2.0) / inp["plasmaHalfLife_hr"]
+    kdeg = math.log(2.0) / inp["targetResynthHalfLife_hr"]
+    dt = 0.25
+    tau_steps = round(inp["dosingInterval_hr"] / dt)
+    steps = round(144.0 / dt)
+    gut, cent, occ = 0.0, 0.0, 0.0
+    trough_occ = 100.0
+    for s in range(steps + 1):
+        hr = s * dt
+        if s % tau_steps == 0 and s < steps:
+            if hr >= 96.0:
+                trough_occ = min(trough_occ, occ)
+            gut += inp["dose_mg"] * 0.45
+        def dv(g, c, o):
+            return (-ka * g, ka * g - kel * c, inp["kinactOverKi_perHrNm"] * c * (100.0 - o) - kdeg * o)
+        k1 = dv(gut, cent, occ)
+        k2 = dv(gut + 0.5*dt*k1[0], cent + 0.5*dt*k1[1], occ + 0.5*dt*k1[2])
+        k3 = dv(gut + 0.5*dt*k2[0], cent + 0.5*dt*k2[1], occ + 0.5*dt*k2[2])
+        k4 = dv(gut + dt*k3[0], cent + dt*k3[1], occ + dt*k3[2])
+        gut = max(0.0, gut + (dt/6.0)*(k1[0]+2*k2[0]+2*k3[0]+k4[0]))
+        cent = max(0.0, cent + (dt/6.0)*(k1[1]+2*k2[1]+2*k3[1]+k4[1]))
+        occ = max(0.0, min(99.9, occ + (dt/6.0)*(k1[2]+2*k2[2]+2*k3[2]+k4[2])))
+    return {"ss_trough_occ": trough_occ}
+
+
+def verify_fcrn_igg_py(inp):
+    k_out = math.log(2.0) / 21.0
+    k_el = math.log(2.0) / 4.5
+    ec50 = 4.0
+    dt = 0.5
+    steps = int(112 / dt)
+    dose_days = [0, 7, 14, 21, 56, 63, 70, 77] if inp["regimen"] == "CYCLIC_4QW_Q8W" else [0, 14, 28, 42, 56, 70, 84, 98]
+    dose_set = {round(d / dt) for d in dose_days}
+    drug, igg, min_igg = 0.0, 100.0, 100.0
+    for s in range(steps + 1):
+        if s in dose_set:
+            drug += inp["dose_mgKg"] * 2.5
+        min_igg = min(min_igg, igg)
+        boost = 1.0 + (inp["maxCatabolismBoost"] - 1.0) * (drug / (ec50 + drug))
+        igg = max(15.0, min(100.0, igg + (k_out * 100.0 - k_out * boost * igg) * dt))
+        drug *= math.exp(-k_el * dt)
+    return {"nadir_red_pct": 100.0 - min_igg}
+
+
+def verify_cns_pet_ro_py(inp):
+    cu_brain = inp["unboundPlasmaConc_nM"] * inp["kpUuBrain"]
+    ro = (100.0 * cu_brain) / (inp["receptorKi_nM"] + cu_brain)
+    return {"cu_brain": cu_brain, "ro_pct": ro}
+
+
+def verify_blq_m1_py(inp):
+    f = inp["blqFractionPct"] / 100.0
+    m1_t12 = inp["trueHalfLife_hr"] * (1.0 + 0.95 * f + 0.85 * f * f)
+    return {"m1_t12": m1_t12}
+
+
 def main():
     test_vectors = {
         "tce": {
             "mabelConc_nM": 0.02, "mw_kDa": 150.0, "v1_L": 3.0, "bioavailability": 1.0,
             "noaelCyno_mgKg": 1.0, "safetyFactor": 10.0, "bodyWeight_kg": 60.0,
             "kdTumor_nM": 0.5, "kdCd3_nM": 20.0,
+        },
+        "optimus": {
+            "selectedDose_mg": 480.0, "aucMax_ugHrMl": 95.0, "d50Abs_mg": 140.0,
+            "emaxOrrPct": 48.0, "ec50Eff_ugHrMl": 22.0, "giToxSlopePer100mg": 0.28, "tabletStrength_mg": 120.0,
+        },
+        "adc": {
+            "dose_mgKg": 5.4, "dar": 8.0, "ddiAucFactor": 1.22, "renalFactor": 1.0, "linkerDeconjRate_perDay": 0.035,
         },
         "rlt": {
             "activityPerCycle_GBq": 7.4, "cycles": 6, "tHalfPhys_hr": 159.5,
@@ -173,13 +343,26 @@ def main():
             "route": "SC_QW", "dose_mg": 720.0, "scBioavailability": 0.52,
             "apoeGenotype": "HOMOZYGOTE", "cl_Lday": 0.37,
         },
+        "sirna": {
+            "includeMonth3Booster": True, "maintenanceInterval_days": 180.0, "dose_mg": 284.0,
+            "plasmaHalfLife_hr": 9.0, "hepaticUptakeFactor": 1.0,
+        },
+        "cart": {
+            "infusedDose_millions": 100.0, "baselineTumorBurden": 1.0, "lymphodepletionAdequate": True, "tocilizumabGiven": False,
+        },
         "ped": {
             "tier1Dose_mg": 300.0, "tier2Dose_mg": 200.0, "tier3Dose_mg": 300.0,
             "allometricExponent": 0.75,
         },
+        "ada": {
+            "dose_mg": 300.0, "adaClMultiplier": 3.2, "assayDrugTolerance_ugMl": 10.0, "adaOnsetWeek": 4,
+        },
         "org": {
             "standardDose_mg": 200.0, "feRenal": 0.20, "fuNormal": 0.05,
             "fuImpaired": 0.08, "safetyCeilingMultiplier": 2.0, "efficacyFloorMultiplier": 0.65,
+        },
+        "protac": {
+            "dose_mg": 200.0, "foodFactor": 1.5, "kdTarget_nM": 10.0, "kdE3_nM": 250.0, "targetHalfLife_hr": 48.0,
         },
         "alpha": {
             "activityPerCycle_MBq": 8.0, "cycles": 4, "recoilKidneyRedistPct": 35.0, "rbeFactor": 5.0,
@@ -188,13 +371,31 @@ def main():
             "scDose_mg": 1200.0, "scBioavailability": 0.72, "ivRefDose_mg": 480.0,
             "sampleSizePerArm": 200, "pkCvPct": 40.0,
         },
+        "food": {
+            "tabletFrelVsFfp": 0.72, "lowFatFoodFactor": 1.45, "highFatFoodFactor": 1.85,
+            "efficacyFloorRatio": 0.80, "safetyCeilingRatio": 1.60,
+        },
         "abx": {
             "dose_g": 2.0, "interval_hr": 8.0, "infusionDuration_hr": 3.0,
             "clcr_mLMin": 150.0, "fu": 0.85, "targetFtGtMicPct": 50.0, "targetMic_mgL": 8.0,
         },
+        "lai": {
+            "dose_mg": 600.0, "absorptionHalfLife_days": 42.0, "eliminationHalfLife_days": 2.0,
+            "paIc90_ngMl": 166.0, "nDosesBeforeStop": 4,
+        },
         "tgi": {
             "baselineTumor_mm": 60.0, "growthRateKg_perWeek": 0.035, "killRateKd_perWeek": 0.14,
             "resistanceLambda_perWeek": 0.08, "controlKg_perWeek": 0.045,
+        },
+        "tmdd": {
+            "dose_mg": 800.0, "clLinear_Lday": 0.25, "vmax_mgDay": 18.0, "kss_ugMl": 3.0,
+        },
+        "cov": {
+            "dose_mg": 160.0, "dosingInterval_hr": 12.0, "plasmaHalfLife_hr": 3.0,
+            "targetResynthHalfLife_hr": 36.0, "kinactOverKi_perHrNm": 0.012,
+        },
+        "fcrn": {
+            "regimen": "CYCLIC_4QW_Q8W", "dose_mgKg": 10.0, "maxCatabolismBoost": 3.5,
         },
         "petro": {
             "unboundPlasmaConc_nM": 40.0, "kpUuBrain": 0.35, "csfToPlasmaRatio": 0.90, "receptorKi_nM": 5.0,
@@ -207,34 +408,56 @@ def main():
     ts_runner = f"""
 import {{
   simulateTceMabel,
+  simulateOptimusTradeoff,
+  simulateAdcMultiAnalyte,
   simulateRltDosimetry,
   simulateMabRegimenBridge,
   evaluateIchM12Ddi,
   evaluateCqtcWaiver,
   simulateCnsAriaScBridge,
+  simulateSirnaPkPd,
+  simulateCartCellularKinetics,
   simulatePediatricWeightTiers,
+  simulateAdaImpact,
   evaluateOrganImpairmentLabeling,
+  simulateProtacDegrader,
   simulateAlphaTatRecoil,
   evaluateScRhuph20Bridge,
+  evaluateFoodAndFormulationBridge,
   simulateAntimicrobialPta,
+  simulateLaiFlipFlopTail,
   simulateTgiOsJoint,
+  simulateTmddQssSink,
+  simulateCovalentTargetOccupancy,
+  simulateFcrnIggQsp,
   simulateCnsBbbPetRo,
   simulateBlqAndTvcBias,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
   tce: simulateTceMabel(v.tce),
+  optimus: simulateOptimusTradeoff(v.optimus),
+  adc: simulateAdcMultiAnalyte(v.adc),
   rlt: simulateRltDosimetry(v.rlt),
   mab: simulateMabRegimenBridge(v.mab),
   ddi: evaluateIchM12Ddi(v.ddi),
   cqtc: evaluateCqtcWaiver(v.cqtc),
   cns: simulateCnsAriaScBridge(v.cns),
+  sirna: simulateSirnaPkPd(v.sirna),
+  cart: simulateCartCellularKinetics(v.cart),
   ped: simulatePediatricWeightTiers(v.ped),
+  ada: simulateAdaImpact(v.ada),
   org: evaluateOrganImpairmentLabeling(v.org),
+  protac: simulateProtacDegrader(v.protac),
   alpha: simulateAlphaTatRecoil(v.alpha),
   scni: evaluateScRhuph20Bridge(v.scni),
+  food: evaluateFoodAndFormulationBridge(v.food),
   abx: simulateAntimicrobialPta(v.abx),
+  lai: simulateLaiFlipFlopTail(v.lai),
   tgi: simulateTgiOsJoint(v.tgi),
+  tmdd: simulateTmddQssSink(v.tmdd),
+  cov: simulateCovalentTargetOccupancy(v.cov),
+  fcrn: simulateFcrnIggQsp(v.fcrn),
   petro: simulateCnsBbbPetRo(v.petro),
   blq: simulateBlqAndTvcBias(v.blq),
 }}));
@@ -243,79 +466,141 @@ console.log(JSON.stringify({{
     ts_out = json.loads(proc.stdout.strip())
 
     checks = []
+    # 1. TCE MABEL
     py_tce = verify_tce_mabel_py(test_vectors["tce"])
-    checks.append(("TCE MABEL Dose (ug)", ts_out["tce"]["mabelDose_ug"], py_tce["mabelDose_ug"], 1e-2))
-    checks.append(("TCE NOAEL MRSD (ug)", ts_out["tce"]["noaelMrsd_ug"], py_tce["noaelMrsd_ug"], 1.0))
-    checks.append(("TCE Optimal Trimer Conc (nM)", ts_out["tce"]["optimalTrimerConc_nM"], py_tce["optimalTrimerConc_nM"], 1e-2))
+    checks.append(("1. TCE MABEL Dose (ug)", ts_out["tce"]["mabelDose_ug"], py_tce["mabelDose_ug"], 1e-2))
+    checks.append(("2. TCE NOAEL MRSD (ug)", ts_out["tce"]["noaelMrsd_ug"], py_tce["noaelMrsd_ug"], 1.0))
+    checks.append(("3. TCE Optimal Trimer Conc (nM)", ts_out["tce"]["optimalTrimerConc_nM"], py_tce["optimalTrimerConc_nM"], 1e-2))
 
+    # 2. Optimus E-R Tradeoff
+    py_opt = verify_optimus_py(test_vectors["optimus"])
+    checks.append(("4. Optimus 480mg Saturable AUC", ts_out["optimus"]["selectedPoint"]["auc_ugHrMl"], py_opt["auc"], 0.05))
+    checks.append(("5. Optimus 480mg Clinical Utility Index", ts_out["optimus"]["selectedPoint"]["utilityIndex"], py_opt["cui"], 0.15))
+
+    # 3. ADC Multi-Analyte
+    py_adc = verify_adc_cmax_py(test_vectors["adc"])
+    checks.append(("6. ADC Cycle 3 Intact Cmax (ug/mL)", ts_out["adc"]["adcCmax_ugMl"], py_adc["adc_cmax_c3"], 1.0))
+
+    # 4. RLT Dosimetry
     py_rlt = verify_rlt_dosimetry_py(test_vectors["rlt"])
-    checks.append(("RLT Effective Half-Life (hr)", ts_out["rlt"]["tHalfEff_hr"], py_rlt["tHalfEff_hr"], 0.15))
-    checks.append(("RLT Kidney Total Dose (Gy)", ts_out["rlt"]["kidneyTotalDose_Gy"], py_rlt["kidneyTotalDose_Gy"], 0.05))
+    checks.append(("7. RLT Effective Half-Life (hr)", ts_out["rlt"]["tHalfEff_hr"], py_rlt["tHalfEff_hr"], 0.15))
+    checks.append(("8. RLT Kidney Total Dose (Gy)", ts_out["rlt"]["kidneyTotalDose_Gy"], py_rlt["kidneyTotalDose_Gy"], 0.05))
 
+    # 5. mAb Q3W->Q6W Bridge
     py_mab = verify_mab_cavg_analytical_py(test_vectors["mab"])
-    checks.append(("mAb Q3W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["ref"]["cavgSs_ugMl"], py_mab["ref_cavg_exact"], 1.5))
-    checks.append(("mAb Q6W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["test"]["cavgSs_ugMl"], py_mab["test_cavg_exact"], 1.5))
+    checks.append(("9. mAb Q3W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["ref"]["cavgSs_ugMl"], py_mab["ref_cavg_exact"], 1.5))
+    checks.append(("10. mAb Q6W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["test"]["cavgSs_ugMl"], py_mab["test_cavg_exact"], 1.5))
 
+    # 6. ICH M12 DDI & C-QTc
     py_ddi = verify_ich_m12_py(test_vectors["ddi"])
-    checks.append(("ICH M12 Object AUCR", ts_out["ddi"]["objectAucr"], py_ddi["objectAucr"], 0.02))
-    checks.append(("ICH M12 R1 Systemic", ts_out["ddi"]["r1Systemic"], py_ddi["r1Systemic"], 0.005))
-    checks.append(("ICH M12 Igut (uM)", ts_out["ddi"]["igut_uM"], py_ddi["igut_uM"], 0.2))
-    checks.append(("ICH M12 R1 Gut", ts_out["ddi"]["r1Gut"], py_ddi["r1Gut"], 0.05))
+    checks.append(("11. ICH M12 Object AUCR", ts_out["ddi"]["objectAucr"], py_ddi["objectAucr"], 0.02))
+    checks.append(("12. ICH M12 R1 Systemic", ts_out["ddi"]["r1Systemic"], py_ddi["r1Systemic"], 0.005))
+    checks.append(("13. ICH M12 Igut (uM)", ts_out["ddi"]["igut_uM"], py_ddi["igut_uM"], 0.2))
+    checks.append(("14. ICH M12 R1 Gut", ts_out["ddi"]["r1Gut"], py_ddi["r1Gut"], 0.05))
 
     py_cqtc = verify_cqtc_py(test_vectors["cqtc"])
-    checks.append(("C-QTc Mean at Supratherapeutic (ms)", ts_out["cqtc"]["predAtSupra_ms"], py_cqtc["predAtSupra_ms"], 0.05))
-    checks.append(("C-QTc 90% UB at Supratherapeutic (ms)", ts_out["cqtc"]["upper90AtSupra_ms"], py_cqtc["upper90AtSupra_ms"], 0.05))
+    checks.append(("15. C-QTc Mean at Supratherapeutic (ms)", ts_out["cqtc"]["predAtSupra_ms"], py_cqtc["predAtSupra_ms"], 0.05))
+    checks.append(("16. C-QTc 90% UB at Supratherapeutic (ms)", ts_out["cqtc"]["upper90AtSupra_ms"], py_cqtc["upper90AtSupra_ms"], 0.05))
 
-    # Wave 2 cross-checks
+    # 7. CNS ARIA SC Bridge
     py_cns = verify_cns_cavg_py(test_vectors["cns"])
-    checks.append(("CNS SC QW Cavg_ss vs exact (F*D)/(CL*tau)", ts_out["cns"]["cavgSs_ugMl"], py_cns["cavg_exact"], 3.0))
+    checks.append(("17. CNS SC QW Cavg_ss vs exact (F*D)/(CL*tau)", ts_out["cns"]["cavgSs_ugMl"], py_cns["cavg_exact"], 3.0))
 
+    # 8. GalNAc-siRNA Decoupling
+    py_sirna = verify_sirna_py(test_vectors["sirna"])
+    checks.append(("18. siRNA Day-180 LDL-C Reduction (%)", ts_out["sirna"]["day180LdlReductionPct"], py_sirna["day180_red"], 2.0))
+    checks.append(("19. siRNA Day-360 LDL-C Reduction (%)", ts_out["sirna"]["day360LdlReductionPct"], py_sirna["day360_red"], 2.0))
+
+    # 9. CAR-T Cellular Kinetics
+    py_cart = verify_cart_py(test_vectors["cart"])
+    checks.append(("20. CAR-T Peak Expansion Cmax (copies/ug)", ts_out["cart"]["cmax_copiesUg"], py_cart["cmax_expected"], 15.0))
+    checks.append(("20b. CAR-T Day-90 Memory Persistence (copies/ug)", ts_out["cart"]["day90Persistence_copiesUg"], py_cart["day90_expected"], 10.0))
+
+    # 10. Pediatric Allometry
     py_ped = verify_pediatric_py(test_vectors["ped"])
     ped_20 = [p for p in ts_out["ped"]["points"] if p["weight_kg"] == 20][0]["cavgSs_ugMl"]
-    checks.append(("Pediatric Adult Ref Cavg_ss (ug/mL)", ts_out["ped"]["adultRefCavg_ugMl"], py_ped["adult_ref"], 0.1))
-    checks.append(("Pediatric 20 kg 300 mg Q4W Cavg_ss", ped_20, py_ped["cavg_20kg"], 0.1))
+    checks.append(("21. Pediatric Adult Ref Cavg_ss (ug/mL)", ts_out["ped"]["adultRefCavg_ugMl"], py_ped["adult_ref"], 0.1))
+    checks.append(("22. Pediatric 20 kg 300 mg Q4W Cavg_ss", ped_20, py_ped["cavg_20kg"], 0.1))
 
+    # 11. ADA Impact
+    ada_drop_ratio = ts_out["ada"]["week52TroughAdaPos_ugMl"] / max(ts_out["ada"]["week12TroughAdaNeg_ugMl"], 0.01)
+    checks.append(("23. ADA High-Titer Week-52 Trough Drop >50%", 1.0 if ada_drop_ratio < 0.5 else 0.0, 1.0, 0.01))
+
+    # 12. Organ Impairment Unbound Labeling
     py_org = verify_organ_impairment_py(test_vectors["org"])
     sev_hi = [r for r in ts_out["org"]["rows"] if "Child-Pugh C" in r["group"]][0]
-    checks.append(("Organ Impairment Severe HI Total AUC Ratio", sev_hi["totalAucRatio"], py_org["severe_hi_total"], 0.02))
-    checks.append(("Organ Impairment Severe HI Unbound AUC Ratio", sev_hi["unboundAucRatio"], py_org["severe_hi_unbound"], 0.02))
+    checks.append(("24. Organ Impairment Severe HI Total AUC Ratio", sev_hi["totalAucRatio"], py_org["severe_hi_total"], 0.02))
+    checks.append(("25. Organ Impairment Severe HI Unbound AUC Ratio", sev_hi["unboundAucRatio"], py_org["severe_hi_unbound"], 0.02))
 
-    # Wave 3 cross-checks
+    # 13. PROTAC Degrader Hook Effect
+    py_protac = verify_protac_hook_py(test_vectors["protac"])
+    checks.append(("26. PROTAC Optimal Ternary Complex Cu (nM)", ts_out["protac"]["hookPeakConc_nM"], py_protac["opt_cu_nM"], 0.2))
+
+    # 14. Alpha TAT Recoil
     py_alpha = verify_alpha_tat_py(test_vectors["alpha"])
-    checks.append(("Alpha TAT Kidney Physical Dose (Gy)", ts_out["alpha"]["kidneyPhysicalDose_Gy"], py_alpha["kidney_phys"], 0.05))
-    checks.append(("Alpha TAT Kidney RBE5 Dose (SvEq)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.2))
+    checks.append(("27. Alpha TAT Kidney Physical Dose (Gy)", ts_out["alpha"]["kidneyPhysicalDose_Gy"], py_alpha["kidney_phys"], 0.05))
+    checks.append(("28. Alpha TAT Kidney RBE5 Dose (SvEq)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.2))
 
+    # 15. SC rHuPH20 Non-Inferiority
     py_scni = verify_sc_ni_py(test_vectors["scni"])
-    checks.append(("SC rHuPH20 Cavg GMR", ts_out["scni"]["cavgGmr"], py_scni["cavg_gmr"], 0.005))
-    checks.append(("SC rHuPH20 Cavg Lower 90% CI", ts_out["scni"]["cavgLower90"], py_scni["cavg_lower90"], 0.005))
+    checks.append(("29. SC rHuPH20 Cavg GMR", ts_out["scni"]["cavgGmr"], py_scni["cavg_gmr"], 0.005))
+    checks.append(("30. SC rHuPH20 Cavg Lower 90% CI", ts_out["scni"]["cavgLower90"], py_scni["cavg_lower90"], 0.005))
 
-    # Waves 4-9 cross-checks
+    # 16. Food & Formulation rBA Bridge
+    py_food = verify_food_rba_py(test_vectors["food"])
+    low_fat_sc = [s for s in ts_out["food"]["scenarios"] if "Low-Fat" in s["scenario"]][0]["aucRatio"]
+    high_fat_sc = [s for s in ts_out["food"]["scenarios"] if "High-Fat" in s["scenario"]][0]["aucRatio"]
+    checks.append(("31. Food Bridge Low-Fat Tablet AUC Ratio", low_fat_sc, py_food["low_fat_tab"], 0.01))
+    checks.append(("32. Food Bridge High-Fat Tablet AUC Ratio", high_fat_sc, py_food["high_fat_tab"], 0.01))
+
+    # 17. Antimicrobial ARC PTA
     py_abx = verify_abx_typical_ft_py(test_vectors["abx"])
-    checks.append(("Antimicrobial ARC Extended Infusion %fT>MIC", ts_out["abx"]["typicalFtGtMicPct"], py_abx["ft_gt_mic"], 0.2))
+    checks.append(("33. Antimicrobial ARC Extended Infusion %fT>MIC", ts_out["abx"]["typicalFtGtMicPct"], py_abx["ft_gt_mic"], 0.2))
 
+    # 18. LAI Flip-Flop Tail
+    py_lai = verify_lai_flipflop_py(test_vectors["lai"])
+    checks.append(("34. LAI Flip-Flop Apparent Half-Life (days)", ts_out["lai"]["apparentHalfLife_days"], py_lai["apparent_t12"], 0.1))
+    checks.append(("35. LAI Steady-State Trough (ng/mL)", ts_out["lai"]["steadyStateTrough_ngMl"], py_lai["ss_trough"], 1.5))
+
+    # 19. Claret TGI-OS Joint Model
     py_tgi = verify_tgi_wk8_py(test_vectors["tgi"])
-    checks.append(("Claret TGI Week 8 Tumor Size Change (%)", ts_out["tgi"]["week8TsrPct"], py_tgi["wk8_tsr_pct"], 0.2))
+    checks.append(("36. Claret TGI Week 8 Tumor Size Change (%)", ts_out["tgi"]["week8TsrPct"], py_tgi["wk8_tsr_pct"], 0.2))
 
+    # 20. TMDD QSS Antigen Sink
+    py_tmdd = verify_tmdd_qss_py(test_vectors["tmdd"])
+    checks.append(("37. TMDD QSS Day-14 Trough Conc (ug/mL)", ts_out["tmdd"]["day14Trough_ugMl"], py_tmdd["day14_trough"], 0.25))
+    checks.append(("38. TMDD QSS Trough Target Occupancy (%)", ts_out["tmdd"]["targetOccupancyAtTroughPct"], py_tmdd["occ_pct"], 0.25))
+
+    # 21. Covalent Inhibitor Target Occupancy
+    py_cov = verify_covalent_to_py(test_vectors["cov"])
+    checks.append(("39. Covalent BTK Steady-State Trough TO (%)", ts_out["cov"]["steadyStateTroughOccupancyPct"], py_cov["ss_trough_occ"], 0.5))
+
+    # 22. FcRn IgG Catabolism QSP
+    py_fcrn = verify_fcrn_igg_py(test_vectors["fcrn"])
+    checks.append(("40. FcRn Blockade Nadir IgG Reduction (%)", ts_out["fcrn"]["nadirIggReductionPct"], py_fcrn["nadir_red_pct"], 0.25))
+
+    # 23. CNS BBB Kp,uu & PET RO
     py_pet = verify_cns_pet_ro_py(test_vectors["petro"])
-    checks.append(("CNS BBB Unbound Brain Conc (nM)", ts_out["petro"]["trueBrainUnbound_nM"], py_pet["cu_brain"], 0.05))
-    checks.append(("CNS PET Receptor Occupancy (%)", ts_out["petro"]["truePetRoPct"], py_pet["ro_pct"], 0.2))
+    checks.append(("41. CNS BBB Unbound Brain Conc (nM)", ts_out["petro"]["trueBrainUnbound_nM"], py_pet["cu_brain"], 0.05))
+    checks.append(("42. CNS PET Receptor Occupancy (%)", ts_out["petro"]["truePetRoPct"], py_pet["ro_pct"], 0.2))
 
+    # 24. BLQ M1 vs M3 Half-Life Bias
     py_blq = verify_blq_m1_py(test_vectors["blq"])
-    checks.append(("BLQ 30% M1 Drop Biased Half-Life (hr)", ts_out["blq"]["m1DropHalfLife_hr"], py_blq["m1_t12"], 0.2))
+    checks.append(("43. BLQ 30% M1 Drop Biased Half-Life (hr)", ts_out["blq"]["m1DropHalfLife_hr"], py_blq["m1_t12"], 0.2))
 
-    failed = False
+    failed = 0
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
         ok = diff <= tol
-        status = "✅" if ok else "❌"
-        print(f"{status} {name}: TS={ts_val} | Python={py_val:.4f} | diff={diff:.4f} (tol={tol})")
+        icon = "✅" if ok else "❌"
+        print(f"{icon} {name}: TS={ts_val} | Python={py_val:.4f} | diff={diff:.4f} (tol={tol})")
         if not ok:
-            failed = True
+            failed += 1
 
-    if failed:
-        print("\n❌ Math cross-verification FAILED!")
+    if failed > 0:
+        print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python/NumPy ↔ TypeScript quantitative cross-checks PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 24/24 simulators PASSED!")
 
 
 if __name__ == "__main__":

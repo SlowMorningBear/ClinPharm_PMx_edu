@@ -163,7 +163,7 @@
         "language": "NONMEM",
         "title": "PopPK 剂型（FFP vs 商业片）+ 餐态（空腹/低脂/高脂）桥接控制流",
         "purposeZh": "在混合 FFP 胶囊与商业片的跨期临床数据库中，精确分离剂型 F_rel、吸收速率变化与食物效应。",
-        "code": "$SUBROUTINES ADVAN2 TRANS2\n$PK\n; FORM: 0 = FFP Capsule, 1 = Commercial Tablet\n; FOOD: 0 = Fasted, 1 = Low-Fat Meal, 2 = High-Fat Meal\nTVCL = THETA(1)\nTVV  = THETA(2)\nTVKA = THETA(3)\nIF (FORM.EQ.1) TVKA = THETA(3) * THETA(7)\n\nF_FORM = 1.0\nIF (FORM.EQ.1) F_FORM = THETA(4) ; Relative BA Tablet/FFP (~1.35)\nF_FOOD = 1.0\nIF (FOOD.EQ.1) F_FOOD = THETA(5) ; Low-Fat multiplier (~2.4)\nIF (FOOD.EQ.2) F_FOOD = THETA(6) ; High-Fat multiplier (~3.8)\n\nCL = TVCL * EXP(ETA(1))\nV  = TVV  * EXP(ETA(2))\nKA = TVKA * EXP(ETA(3))\nF1 = F_FORM * F_FOOD\nS2 = V"
+        "code": "$PROBLEM Pooled FFP vs Commercial Tablet & Food-Effect PopPK Model\n$SUBROUTINES ADVAN2 TRANS2\n$PK\n; FORM: 0 = FFP Capsule, 1 = Commercial Tablet\n; FOOD: 0 = Fasted, 1 = Low-Fat Meal, 2 = High-Fat Meal\nTVCL = THETA(1)\nTVV  = THETA(2)\nTVKA = THETA(3)\nIF (FORM.EQ.1) TVKA = THETA(3) * THETA(7)\n\nF_FORM = 1.0\nIF (FORM.EQ.1) F_FORM = THETA(4) ; Relative BA Tablet/FFP (~1.35)\nF_FOOD = 1.0\nIF (FOOD.EQ.1) F_FOOD = THETA(5) ; Low-Fat multiplier (~2.4)\nIF (FOOD.EQ.2) F_FOOD = THETA(6) ; High-Fat multiplier (~3.8)\n\nCL = TVCL * EXP(ETA(1))\nV  = TVV  * EXP(ETA(2))\nKA = TVKA * EXP(ETA(3))\nF1 = F_FORM * F_FOOD\nS2 = V\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ]
   },

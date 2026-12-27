@@ -175,7 +175,7 @@ export const App: React.FC = () => {
             </span>
           </div>
           <span className="font-mono text-[11px] text-slate-400">
-            Waves 1–9 Complete ({CASES.length} Cases · 24 Simulators · War Room v2 · {GUIDANCES.length} Guidances)
+            Waves 1–9 Complete ({CASES.length} Cases · 24 Simulators · War Room v3 · {GUIDANCES.length} Guidances)
           </span>
         </div>
       </footer>

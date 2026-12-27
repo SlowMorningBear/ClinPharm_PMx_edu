@@ -167,7 +167,7 @@
         "language": "NONMEM",
         "title": "ADC 联合完整抗体 + 游离载荷同步 PopPK 模型（$DES 核心片段）",
         "purposeZh": "在 BLA 申报中同时拟合完整 ADC（µg/mL）与游离载荷（ng/mL），定量评估肾/肝损伤及 DDI 协变量对载荷清除率 CL_PAY 的影响。",
-        "code": "$SUBROUTINES ADVAN13 TOL=6\n$MODEL COMP=(ADC) COMP=(PERIPH) COMP=(PAYLOAD)\n$PK\n  CL_ADC  = THETA(1) * (WT/70)**THETA(6) * EXP(ETA(1))\n  V1_ADC  = THETA(2) * (WT/70)**THETA(7) * EXP(ETA(2))\n  KDEC    = THETA(3) * EXP(ETA(3))\n  Q_ADC   = THETA(10)\n  V2_ADC  = THETA(11)\n  K12     = Q_ADC / V1_ADC\n  K21     = Q_ADC / V2_ADC\n  ; Payload clearance modulated by CYP3A4 inhibitor (DDIFLG) & Moderate Renal Impairment (MODRI)\n  CL_PAY  = THETA(4) * (1 + THETA(8)*DDIFLG) * (1 + THETA(9)*MODRI) * EXP(ETA(4))\n  V_PAY   = THETA(5)\n  RATIO   = 8.0 * (493.5 / 150000.0) ; DAR=8 mass conversion\n$DES\n  DADT(1) = -(CL_ADC/V1_ADC + KDEC)*A(1) - K12*A(1) + K21*A(2)\n  DADT(2) =  K12*A(1) - K21*A(2)\n  DADT(3) =  RATIO*(KDEC + 0.35*CL_ADC/V1_ADC)*A(1) - (CL_PAY/V_PAY)*A(3)"
+        "code": "$PROBLEM ADC Intact + Free Payload Joint PopPK Model (ADVAN13)\n$SUBROUTINES ADVAN13 TOL=6\n$MODEL COMP=(ADC) COMP=(PERIPH) COMP=(PAYLOAD)\n$PK\n  CL_ADC  = THETA(1) * (WT/70)**THETA(6) * EXP(ETA(1))\n  V1_ADC  = THETA(2) * (WT/70)**THETA(7) * EXP(ETA(2))\n  KDEC    = THETA(3) * EXP(ETA(3))\n  Q_ADC   = THETA(10)\n  V2_ADC  = THETA(11)\n  K12     = Q_ADC / V1_ADC\n  K21     = Q_ADC / V2_ADC\n  ; Payload clearance modulated by CYP3A4 inhibitor (DDIFLG) & Moderate Renal Impairment (MODRI)\n  CL_PAY  = THETA(4) * (1 + THETA(8)*DDIFLG) * (1 + THETA(9)*MODRI) * EXP(ETA(4))\n  V_PAY   = THETA(5)\n  RATIO   = 8.0 * (493.5 / 150000.0) ; DAR=8 mass conversion\n$DES\n  DADT(1) = -(CL_ADC/V1_ADC + KDEC)*A(1) - K12*A(1) + K21*A(2)\n  DADT(2) =  K12*A(1) - K21*A(2)\n  DADT(3) =  RATIO*(KDEC + 0.35*CL_ADC/V1_ADC)*A(1) - (CL_PAY/V_PAY)*A(3)\n$ERROR\n  IF (DVID.EQ.1) IPRED = A(1) / V1_ADC\n  IF (DVID.EQ.2) IPRED = A(3) / V_PAY\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ]
   },
@@ -238,7 +238,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA",
       "year": 2024,
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-antibody-drug-conjugates"
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-antibody-drug-conjugates-guidance-industry"
     },
     {
       "id": "CIT-C03-2",
@@ -246,7 +246,7 @@
       "sourceType": "FDA_REVIEW",
       "publisher": "U.S. FDA Drugs@FDA",
       "year": 2019,
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761139Orig1s000ClinPharmR.pdf"
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761139Orig1s000MultidisciplineR.pdf"
     }
   ],
   "verificationStatus": "VERIFIED",

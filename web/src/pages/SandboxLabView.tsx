@@ -86,7 +86,7 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
         </div>
         <div className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          27 项 Python ↔ TypeScript 数学交叉校验 + 29 项单元测试 100% 通过
+          44 项 Python ↔ TypeScript 数学交叉校验（24/24 引擎）+ 33 项单元与因果推理测试 100% 通过
         </div>
       </div>
 

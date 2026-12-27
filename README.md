@@ -1,8 +1,8 @@
 # PMx_edu — US Pharma Clinical Pharmacology & Pharmacometrics Interactive Studio
 
-[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(151%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
+[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(152%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
 [![Curriculum](https://img.shields.io/badge/Dossiers-54%20Programs%20%C2%B7%20216%20Issues-006ec7)](#全生命周期项目档案工作台-54-programs--216-cascading-issues)
-[![War Room](https://img.shields.io/badge/War%20Room%20v2-9%20Archetypes%20%C3%97%208%20Stages-f59e0b)](#开放式新药研发定量模拟盘-v2-campaign-war-room)
+[![War Room](https://img.shields.io/badge/War%20Room%20v3-Compounding%20Causal%20Engine-f59e0b)](#开放式新药研发定量模拟盘-v3-campaign-war-room)
 [![Simulators](https://img.shields.io/badge/Simulators-24%20Cross--Verified-6366f1)](#交互式定量引擎库-24-cross-verified-simulators)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
 
@@ -32,15 +32,21 @@ npm run dev
 ### 全链路四重校验命令
 
 ```bash
-# 运行全部校验：Zod Schema & 146 份知识库文件引用校验 + 27 项 Python/TS 数学交叉校验 + 29 项 Vitest 单元测试 + TypeScript + Vite 构建
+# 运行全部校验：Zod Schema & 146 份知识库文件引用校验 + 44 项 Python/TS 数学交叉校验（覆盖全部 24/24 模拟器）+ 33 项 Vitest 单元与因果推理测试 + TypeScript + Vite 构建
 npm run verify:all
 ```
 
 ---
 
-## 开放式新药研发定量模拟盘 v2 (Campaign War Room)
+## 开放式新药研发定量模拟盘 v3 (Campaign War Room)
 
-全新升级的 **Campaign War Room v2** 支持 **9 大市场重磅药竞品原型（覆盖全部 7 种药物模态与非肿瘤领域）× 8 大全生命周期研发阶段**，提供 **Standard** 与 **Principal Hardcore** 两种难度，全程采用**零剧透盲审锁提交（Blind Commit-to-Reveal）**与种子级随机选项排序：
+全新升级的 **Campaign War Room v3（因果叠加定量引擎）** 支持 **9 大市场重磅药竞品原型 × 8 大全生命周期研发阶段**，全面打通 **Stage 1 → Stage 8 跨阶段数学因果叠加状态（`CampaignEvidenceState`）**，确保每一步证据缺口与决策都会在下游产生真实、可验证的定量后果：
+
+- **全链路因果叠加与反盲辩校验（已通过 8 项 Vitest 因果推理定理测试）**：
+  - **有符号暴露偏倚传导**：Stage 4 盲换低生物利用度商业片（$F_{\text{rel}}<1$）产生负偏倚直接拉低 Stage 5 真实 AUC 与疗效；高生物利用度偏倚则推高 3 级毒性。
+  - **Phase 1 Backfill × Project Optimus 联动**：Stage 2 新增 **Phase 1 Backfill 与转化 PD 活检策略**；若跳过 Backfill 且 Stage 5 仍强推单臂 MTD，将叠加触发 **FDA EOP2 强制补做延迟（+7 月 / +$5.5M）**。
+  - **ICH M15 模型可信度门控豁免**：仅当 Stage 1–4 采样、早研质控、双队列 PopPK 与 Actual Time 全面达标（`ICH_M15_HIGH`）时，Stage 6 才可获 FDA MIDD Paired Meeting 试验减负绿灯；上游模型存疑时，C-QTc/PopPK 肾损豁免将被 FDA OCP 当场否决并追加 PMR。
+  - **Stage 7 48h FDA IR 反空手套白狼校验（Anti-Bluff）**：动态追踪上游全部 6 阶段缺口；若上游缺实证却强行用纯模型硬辩，将被 FDA 识破驳回并重罚 PMR/CRL；终审 Stage 8 完整呈现 **Stage 1→8 因果推理复盘链**。
 
 - **9 大药物竞品原型**：
   1. `ORAL_KINASE` 口服激酶抑制剂（对标 Osimertinib / Sotorasib）

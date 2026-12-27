@@ -165,7 +165,7 @@
         "language": "NONMEM",
         "title": "CAR-T 分段扩增-收缩-持久群体细胞动力学（PopCK）模型（$PRED 片段）",
         "purposeZh": "用于定量评估基线肿瘤负荷、清淋方案与托珠单抗对 CAR-T Cmax、AUC0-28d 及记忆持久期的影响（Stein et al. 经典结构）。",
-        "code": "$PRED\n  ; Stein et al. Cmax parameterization (numerically stable vs estimating C0 directly)\n  ; Parameters: Tmax (days), expansion rate rho, peak Cmax (copies/ug), contraction alpha, persistence beta\n  TMAX  = THETA(1) * EXP(ETA(1))\n  RHO   = THETA(2) * (1 + THETA(6)*LD_ADEQ) * EXP(ETA(2))\n  CMAX  = THETA(3) * ((TUMOR_BURDEN / MED_TB)**THETA(7)) * EXP(ETA(3))\n  ALPHA = THETA(4) * EXP(ETA(4))\n  BETA  = THETA(5) * EXP(ETA(5))\n  FMEM  = 0.08\n  IF (TIME.LE.TMAX) THEN\n    IPRED = CMAX * EXP(-RHO * (TMAX - TIME))\n  ELSE\n    DT    = TIME - TMAX\n    IPRED = CMAX * ((1.0 - FMEM)*EXP(-ALPHA*DT) + FMEM*EXP(-BETA*DT))\n  ENDIF\n  Y = IPRED * EXP(EPS(1)) ; Log-normal / proportional residual error under FOCE"
+        "code": "$PROBLEM CAR-T Piecewise Expansion-Contraction-Persistence PopCK Model\n$PRED\n  ; Stein et al. Cmax parameterization (numerically stable vs estimating C0 directly)\n  ; Parameters: Tmax (days), expansion rate rho, peak Cmax (copies/ug), contraction alpha, persistence beta\n  TMAX  = THETA(1) * EXP(ETA(1))\n  RHO   = THETA(2) * (1 + THETA(6)*LD_ADEQ) * EXP(ETA(2))\n  CMAX  = THETA(3) * ((TUMOR_BURDEN / MED_TB)**THETA(7)) * EXP(ETA(3))\n  ALPHA = THETA(4) * EXP(ETA(4))\n  BETA  = THETA(5) * EXP(ETA(5))\n  FMEM  = 0.08\n  IF (TIME.LE.TMAX) THEN\n    IPRED = CMAX * EXP(-RHO * (TMAX - TIME))\n  ELSE\n    DT    = TIME - TMAX\n    IPRED = CMAX * ((1.0 - FMEM)*EXP(-ALPHA*DT) + FMEM*EXP(-BETA*DT))\n  ENDIF\n  Y = IPRED * EXP(EPS(1)) ; Log-normal / proportional residual error under FOCE"
       }
     ]
   },
