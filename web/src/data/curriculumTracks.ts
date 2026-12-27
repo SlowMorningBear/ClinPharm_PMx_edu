@@ -1,4 +1,12 @@
-export type TrackId = 'TRACK_FIH' | 'TRACK_DOSE' | 'TRACK_SAFETY' | 'TRACK_GLOBAL';
+export type TrackId =
+  | 'TRACK_FIH'
+  | 'TRACK_ONC_OPT'
+  | 'TRACK_BIOPHARM'
+  | 'TRACK_DDI_SAFETY'
+  | 'TRACK_IMMUNO_RARE'
+  | 'TRACK_INFECTIOUS_SP'
+  | 'TRACK_CNS_NEXTGEN'
+  | 'TRACK_PMX_GOV';
 
 export interface CurriculumTrack {
   id: TrackId;
@@ -13,43 +21,83 @@ export interface CurriculumTrack {
 export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   {
     id: 'TRACK_FIH',
-    shortTitleZh: 'Track 1 · FIH 与前沿新模态',
-    titleZh: 'FIH 转化、早研破冰与前沿新模态',
-    titleEn: 'FIH Translation & Frontier Modalities (TCE / CAR-T / PROTAC / α-TAT)',
+    shortTitleZh: 'Track 1 · FIH 与前沿机制',
+    titleZh: 'FIH 转化、早研破冰与前沿靶点机制',
+    titleEn: 'FIH Translation, MABEL, Covalent, TMDD, PROTAC & α-TAT',
     descriptionZh:
-      '攻克双抗 MABEL 与 Step-Up 削峰、CAR-T/AAV 活细胞与病毒载体药理、PROTAC 催化钩状效应及 MIST 裂解代谢物、Ac-225 高 LET α 核药反冲子体剂量学。',
+      '攻克双抗 MABEL/SUD、CAR-T/AAV 动力学、PROTAC 钩状效应与 MIST、Ac-225 反冲剂量学、共价抑制剂靶点占有率解耦及 TMDD 抗原沉没。',
     badgeColor: 'bg-sky-100 text-sky-800 ring-sky-200',
-    caseIds: ['C01', 'C09', 'C13', 'C14'],
+    caseIds: ['C01', 'C09', 'C13', 'C14', 'C26', 'C28'],
   },
   {
-    id: 'TRACK_DOSE',
-    shortTitleZh: 'Track 2 · 剂量优化与剂型桥接',
-    titleZh: 'Project Optimus 剂量优化、制剂 rBA 与生物药皮下桥接',
-    titleEn: 'Dose Optimization, Food/rBA Bridging & Biologics Lifecycle',
+    id: 'TRACK_ONC_OPT',
+    shortTitleZh: 'Track 2 · 肿瘤剂量与联合',
+    titleZh: 'Project Optimus 剂量优化、TGI-OS 与联合/间歇策略',
+    titleEn: 'Optimus Dose Optimization, ODAC, TGI-OS, Combo & Intermittent',
     descriptionZh:
-      '系统掌握 Project Optimus 吸收饱和与 ODAC 撤市警示、CMC 停产 FFP 换商业片与食物效应（Zytiga vs Venclexta）、ICH M15 单抗改频与 rHuPH20 大体积皮下桥接。',
+      '精通吸收饱和与无缝双剂量优化、PI3K ODAC 撤市警示、Claret/Bruno TGI-OS 联合建模、肿瘤联合贡献拆分、ADC 旁观者效应与间歇药物假期。',
     badgeColor: 'bg-emerald-100 text-emerald-800 ring-emerald-200',
-    caseIds: ['C02', 'C05', 'C15', 'C16', 'C17'],
+    caseIds: ['C02', 'C16', 'C25', 'C27', 'C29', 'C30'],
   },
   {
-    id: 'TRACK_SAFETY',
-    shortTitleZh: 'Track 3 · 安全窗、DDI、QTc 与免疫原性',
-    titleZh: '多模态安全窗、DDI、QTc、CNS 与免疫原性危机',
-    titleEn: 'Safety Windows, ICH M12 DDI, C-QTc, CNS ARIA, siRNA & ADA',
+    id: 'TRACK_BIOPHARM',
+    shortTitleZh: 'Track 3 · 制剂、食物与桥接',
+    titleZh: '生物药剂学、食物/rBA、RSABE 与复杂剂型桥接',
+    titleEn: 'Food Effect, FFP→Tablet rBA, RSABE, IVIVC, SNAC & rHuPH20 SC',
     descriptionZh:
-      '覆盖 ADC 三分析物 ILD 管控、Lu-177 肾损剂量学、ICH M12 DDI 与 C-QTc 豁免 TQT、CNS 单抗 APOE ε4 ARIA-E 风险、GalNAc-siRNA 长效解耦及 III 期高滴度 NAb 危机。',
+      '掌握 rHuPH20 大体积皮下桥接、CMC 停产换商业片与食物效应、GLP-1 胃排空延迟、高变异药 RSABE、Level A IVIVC 安全空间、眼科/吸入与 SNAC 环肽。',
     badgeColor: 'bg-amber-100 text-amber-800 ring-amber-200',
-    caseIds: ['C03', 'C04', 'C06', 'C07', 'C08', 'C11'],
+    caseIds: ['C15', 'C17', 'C24', 'C34', 'C35', 'C36', 'C48'],
   },
   {
-    id: 'TRACK_GLOBAL',
-    shortTitleZh: 'Track 4 · 儿科、全球 MRCT 与 NDA 审评',
-    titleZh: 'ICH E11A 儿科外推、全球 MRCT/PGx 与 NDA 审评作战',
-    titleEn: 'Pediatric Extrapolation, Global MRCT/UGT1A1 & NDA Filing War Room',
+    id: 'TRACK_DDI_SAFETY',
+    shortTitleZh: 'Track 4 · DDI、QTc 与器官损',
+    titleZh: 'ICH M12 DDI/转运体、PBPK、C-QTc 与肝肾损标签',
+    titleEn: 'ICH M12, TDI/PBPK, CP-I, OCT2 Pseudo-Nephrotox, QTc & Organ Label',
     descriptionZh:
-      '聚焦后期注册与全球同步申报：儿科异速缩放体重分段、肝肾损伤游离暴露（fu）与 USPI 标签撰拟，以及 ICH E17 全球 MRCT 与 UGT1A1*28/*6 药物基因组学分层策略。',
+      '系统覆盖 ADC 三分析物、Lu-177 肾损剂量学、C-QTc 豁免 TQT、游离暴露肝肾损调量、Ritonavir 强抑、TDI/自诱导 PBPK、CP-I 生物标志物与假性肌酐升高。',
+    badgeColor: 'bg-rose-100 text-rose-800 ring-rose-200',
+    caseIds: ['C03', 'C04', 'C06', 'C12', 'C20', 'C31', 'C32', 'C33'],
+  },
+  {
+    id: 'TRACK_IMMUNO_RARE',
+    shortTitleZh: 'Track 5 · 自免、生物药与罕见病',
+    titleZh: '自免单抗、FcRn、生物类似药、IBD 与罕见病 ERT',
+    titleEn: 'Autoimmune Biologics, ADA/NAb, FcRn QSP, Biosimilar, TYK2 & ERT',
+    descriptionZh:
+      '涵盖 ICH M15 单抗改频、Phase 3 高滴度 NAb 危机、FcRn 拮抗剂 IgG QSP、351(k) 生物类似药 3 臂桥接、IBD 粪便漏药、ERT 替代终点、TYK2 选择窗与自免 CAR-T。',
+    badgeColor: 'bg-violet-100 text-violet-800 ring-violet-200',
+    caseIds: ['C05', 'C11', 'C37', 'C38', 'C39', 'C40', 'C41', 'C42'],
+  },
+  {
+    id: 'TRACK_INFECTIOUS_SP',
+    shortTitleZh: 'Track 6 · 抗感染与特殊人群',
+    titleZh: '抗感染 PTA、长效注射剂（LAI）与儿科/妊娠人群',
+    titleEn: 'Antimicrobial PTA/ARC, LAI Flip-Flop, Infant YTE, Pediatric & PLLR',
+    descriptionZh:
+      '实战重症 ICU 肾亢进蒙特卡洛 PTA、长效 HIV 注射剂 Flip-Flop 耐药长尾、婴幼儿 YTE 单抗全季保护、ICH E11A 儿科分段外推及妊娠/哺乳期 PLLR PBPK。',
+    badgeColor: 'bg-teal-100 text-teal-800 ring-teal-200',
+    caseIds: ['C10', 'C19', 'C21', 'C22', 'C23'],
+  },
+  {
+    id: 'TRACK_CNS_NEXTGEN',
+    shortTitleZh: 'Track 7 · CNS、核酸与基因编辑',
+    titleZh: 'CNS 血脑屏障、鞘内 ASO、siRNA、mRNA 与体内 CRISPR',
+    titleEn: 'CNS ARIA/BBB PET RO, IT-ASO NfL, siRNA, mRNA-LNP, CRISPR & REMS',
+    descriptionZh:
+      '覆盖抗 Aβ 单抗 ARIA-E、GalNAc-siRNA 长效解耦、鞘内 ASO 与 NfL 替代终点、体内 CRISPR LNP 敲除、mRNA 抗 PEG ABC 现象、BBB Kp,uu PET RO 与 Mavacamten REMS。',
     badgeColor: 'bg-indigo-100 text-indigo-800 ring-indigo-200',
-    caseIds: ['C10', 'C12', 'C18'],
+    caseIds: ['C07', 'C08', 'C43', 'C44', 'C45', 'C46', 'C47'],
+  },
+  {
+    id: 'TRACK_PMX_GOV',
+    shortTitleZh: 'Track 8 · Principal PMx 与全球治理',
+    titleZh: 'Principal 级 PMx 方法学、RWE、AI/ML 与全球同步申报',
+    titleEn: 'Beal M3 BLQ, Time-Varying CL, MRCT/PGx, RWE, AI/ML & Form 483',
+    descriptionZh:
+      '直击顶级药理学家核心工艺：ICH E17 MRCT 与 UGT1A1、高 BLQ M3 似然法、免疫治疗时变 CL 反向因果混杂、RWE 外部对照、AI/SciML 可信度、美欧日中统筹及 483 核查挽救。',
+    badgeColor: 'bg-slate-200 text-slate-900 ring-slate-300',
+    caseIds: ['C18', 'C49', 'C50', 'C51', 'C52', 'C53', 'C54'],
   },
 ];
 

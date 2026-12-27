@@ -1,0 +1,260 @@
+{
+  "id": "C52",
+  "order": 52,
+  "wave": 9,
+  "titleZh": "AI/ML 与科学机器学习（SciML）监管可信度实战：按 FDA 2025 AI 草案与 ICH M15 破解黑盒外推与数据泄露",
+  "titleEn": "AI/ML & SciML Regulatory Credibility: Applying FDA 2025 AI Draft Guidance & ICH M15 to Prevent Data Leakage and Black-Box Extrapolation",
+  "subtitleZh": "数据科学团队用 XGBoost + 深度神经网络在肿瘤小分子（AIX-309）I/II 期数据上跑出“交叉验证 R² = 0.96”的个体 PK/毒性预测模型，提议直接据此替代肝损伤与未测试 Q12H 方案临床试验——但定量药理复核发现严重受试者级数据泄露且外推预测出现负浓度！如何按 FDA 2025 AI 七步框架打造合规 SciML/混合 NLME 模型？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 24,
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Biostatistics",
+    "Regulatory Affairs / FDA",
+    "Clinical Development (MD)",
+    "Preclinical / DMPK / Tox"
+  ],
+  "tags": [
+    "FDA 2025 AI Guidance",
+    "ICH M15 MIDD Credibility",
+    "Scientific Machine Learning (SciML)",
+    "Context of Use (COU)",
+    "Data Leakage Prevention",
+    "Hybrid ML-NLME"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的肿瘤小分子项目 AIX-309 及内部 AI/ML 替代临床试验申报争论为综合美国药企数据科学与定量药理融合前沿挑战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2025 年 1 月《人工智能支持药物与生物制品监管决策考量草案指南》（七步基于风险的可信度评估框架）、ICH M15 MIDD 原则及 FDA 2022 PopPK / 2018 PBPK 指南均为已验证真实监管事实。",
+  "learningObjectivesZh": [
+    "精通 FDA 2025 年 1 月 AI 监管决策草案指南的七步基于风险的可信度评估框架（Question of Interest → COU → Model Risk = Influence × Consequence → Credibility Plan → Execution → Documentation → Lifecycle Drift Management）。",
+    "精准识别药代/药效机器学习中三大高频致命陷阱：观测级切分导致的受试者数据泄露（subject-level data leakage）、纯数据驱动黑盒违背质量守恒导致的跨剂量/跨人群外推崩塌，以及亚组校准失真。",
+    "掌握“混合科学机器学习（Hybrid SciML / ML-assisted NLME）”最佳实践：将 AI/ML 用于高维多组学/电子病历协变量发现与低/中风险富集，而将机理房室 ODE/PBPK 锁定在质量守恒与外推骨架中，实现高可解释性监管过审。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Enterprise AI & Digital Sciences Group — AIX-309 (Oral Oncology Targeted Therapy)",
+    "recipient": "Clinical Pharmacology VP, Pharmacometrics Lead, Biostatistics VP, Regulatory Affairs",
+    "subject": "AIX-309 NDA Acceleration Pitch: Our Deep-Learning PK/Toxicity Model Hit CV R² = 0.96 — Proposal to Waive Hepatic Impairment Study & Support Untested Q12H Label Dose!",
+    "timestamp": "Tue 03:00 PM EST • Cross-Functional MIDD / AI Governance Review",
+    "urgencyTag": "FDA AI Credibility Gate",
+    "bodyEn": "AI Innovation Proposal — AIX-309 (Oral CYP3A4-Metabolized Kinase Inhibitor, Phase 2b/3 Ongoing):\n\n1. The Pitch: Our AI team trained a Gradient-Boosted Tree (XGBoost) + Neural Network on 4,800 PK/safety records from 240 Phase 1/2 patients (120 clinical, lab, and genomic features) and reported 5-fold cross-validation R² = 0.96 for plasma concentrations and AUROC = 0.94 for Grade 3+ hepatotoxicity!\n2. High-Risk Regulatory Claims Proposed: Based on this model, the AI lead proposes submitting a Type C MIDD/AI package to FDA requesting: (a) a full waiver of the dedicated Child-Pugh B/C hepatic impairment study (only 4 moderate-impairment patients exist in training data!), and (b) approval of an untested 150 mg Q12H split-dosing regimen to cut Cmax-driven toxicity.\n3. Pharmacometrics Technical Audit Findings: Upon inspecting the Python notebook, Pharmacometrics uncovered two critical flaws: (i) the 5-fold CV split rows randomly across timepoints instead of by Subject ID/Study ID — meaning the SAME patient's 2h and 6h concentrations sat in training while their 4h concentration sat in test (massive data leakage!); and (ii) when extrapolating to the untested Q12H schedule or Child-Pugh C liver dysfunction, the unconstrained black-box neural network predicted negative trough concentrations at 48h and non-monotonic exposure-bilirubin curves!",
+    "walkthroughZh": "企业级 AI 团队在肿瘤小分子（AIX-309）NDA 冲刺会上抛出惊艳全场的汇报：用 XGBoost + 深度神经网络在 240 例患者、120 项多维特征上训练出“五折交叉验证 R² = 0.96、毒性 AUROC = 0.94”的预测模型，提议直接申报 FDA 豁免专门肝损伤研究并外推未测试的 150 mg Q12H 拆分方案！然而定量药理一翻代码顿时惊出一身冷汗：第一，交叉验证竟是按观测行随机切分而非按受试者 ID/研究 ID 切分（同一病人的 2h 与 6h 在训练集、4h 在测试集——严重数据泄露！）；第二，训练集里中度肝损病人只有 4 例，纯黑盒模型跨出训练边界外推 Q12H 或重度肝损时竟预测出负浓度与反直觉非单调曲线！",
+    "assetProfile": [
+      {
+        "label": "Asset & Metabolism",
+        "value": "AIX-309 • Oral CYP3A4-Cleared Kinase Inhibitor (hepatic clearance ~85%) | Cmax-driven Grade 3+ transaminitis"
+      },
+      {
+        "label": "Proposed High-Risk COU",
+        "value": "Waive dedicated Child-Pugh B/C hepatic study + bridge untested 150 mg Q12H regimen (High Model Influence × High Decision Consequence)"
+      },
+      {
+        "label": "Audit Findings",
+        "value": "Row-level CV data leakage (subject-level external R² collapses from 0.96 → 0.58) | Unconstrained ML predicts negative troughs out-of-distribution"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "FDA Jan 2025 AI Regulatory Decision-Making Draft Guidance (7-Step Risk-Based Credibility) + ICH M15 MIDD + FDA 2026 Hepatic Guidance"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对高管热情追捧的“R² = 0.96 AI 模型”却暗藏数据泄露与外推失控的棘手局面，定量药理应如何依据 FDA 2025 AI 草案与 ICH M15 既守住监管红线又真正发挥 AI/SciML 价值？",
+    "stakeholders": [
+      {
+        "group": "Biostatistics",
+        "personaTitle": "VP, Data Science & AI Governance",
+        "quoteEn": "Ouch — row-level CV leakage on longitudinal PK data is an instant red flag! If we fix the split to strict Subject-ID and Study-ID external validation, XGBoost is still awesome at screening 120 baseline lab/genomic features to rank top toxicity predictors — just don't ask a pure tree model to extrapolate outside its training support!",
+        "subtextZh": "数据科学负责人诚恳承认行级切分漏洞，并精准界定了纯 ML 的真正强项（高维特征发现与相关性筛选）与天然短板（外推与质量守恒）。",
+        "validConcernZh": "严禁让树模型或无约束黑盒神经网脱离训练样本分布去外推重度肝损伤（训练样本仅 4 例）或全新给药频次。",
+        "blindSpotZh": "需要与定量药理协作，将 ML 筛出的高维特征转化为机理 PopPK/PBPK 或混合科学机器学习（SciML）中的生理/药理协变量。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Senior Director, Quantitative Regulatory Policy",
+        "quoteEn": "Under FDA's January 2025 AI Draft Guidance, waiving a hepatic impairment study or approving an untested Q12H regimen is a MAXIMUM-RISK Context of Use (High Influence × High Consequence). FDA will demand a formal 7-step Credibility Assessment Plan, zero data leakage, external study validation, and mechanistic plausibility!",
+        "subtextZh": "注册政策专家对照 FDA 2025 AI 草案矩阵点明：直接替代肝损伤研究或核准未测试剂量属于最高风险 COU，任何黑盒捷径都会被当场击毙。",
+        "validConcernZh": "高风险 COU 必须依赖经验证的机理模型（PopPK / PBPK）与必要临床数据，而 AI/ML 应定位于中/低风险辅助 COU（如高维协变量探索、患者安全性分层预警）。",
+        "blindSpotZh": "如果全盘否定 AI 而不给出合规的混合 SciML 路线图，可能错失用 AI 加速高维毒性特征识别和数字化病例质控的战略红利。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director, PBPK & Organ Impairment",
+        "quoteEn": "For an 85% CYP3A4-cleared drug with only 4 moderate hepatic patients, NO black-box ML model can waive a hepatic study! A validated bottom-up CYP3A4 PBPK model (per FDA 2018 PBPK & 2026 Hepatic guidance) paired with a lean Child-Pugh B cohort is the ONLY mechanistically sound way to bridge liver dysfunction.",
+        "subtextZh": "PBPK 负责人指出机理生理模型在跨人群外推（尤其是肝血流、白蛋白、CYP3A4 丰度按 Child-Pugh 分级变化）中的不可替代性。",
+        "validConcernZh": "生理机制守恒是跨器官损伤外推的唯一物理基石。",
+        "blindSpotZh": "需与定量药理协同把 Q12H 拆分方案桥接（由机理 PopPK 完成）和肝损伤桥接（由 PBPK + 精简肝损队列完成）统一纳入 ICH M15/FDA AI 可信度框架。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：修复交叉验证为严格按受试者 ID 分层切分并对神经网络输出施加 ReLU 非负约束（杜绝负浓度），继续以该纯深度学习模型向 FDA 申请豁免肝损伤研究与桥接 Q12H",
+        "summaryZh": "迅速修补代码层面的数据泄露与负浓度漏洞，保留深度学习端到端预测框架冲刺高风险监管豁免。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "仅加 ReLU 非负约束和修复 CV 切分，完全无法解决训练集中仅 4 例肝损患者导致的分布外（OOD）外推盲区；在 FDA 2025 AI 草案的高风险 COU 下，缺乏独立外部研究验证与质量守恒生理边界的纯黑盒必然被拒。",
+        "scientificCritiqueZh": "忽略了统计机器学习的根本数学局限：无质量守恒/微分方程结构约束的纯数据驱动模型无法对未观测生理状态（Child-Pugh B/C）或未观测给药频次（Q12H）进行可靠因果外推。",
+        "crossFunctionalImpactZh": "在 FDA Type C 会议遭全面驳回，不仅浪费宝贵审评窗口，还延误必要肝损伤临床研究启动。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：全面叫停并弃用 AI/ML 模型在 AIX-309 项目中的一切应用，全部退回传统单变量逐步回归（SCM）PopPK 与完整三组（轻/中/重度）独立肝损伤及 Q12H 临床试验",
+        "summaryZh": "出于对 FDA AI 审评不确定性的保守规避，彻底放弃机器学习工具并执行最传统的全套临床研究。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽符合传统合规底线，但未充分利用 FDA 2025 AI 草案与 ICH M15 鼓励的“按风险分级合理使用 AI/MIDD”政策，过度开展冗余临床试验（如在已有充分 PopPK 支撑下重做 Q12H 完整疗效试验）。",
+        "scientificCritiqueZh": "放弃了 ML/SHAP 在 120 维基线多组学/临床特征中高效筛查非线性交互毒性因子（避免传统 SCM 多重检验漏检）的独特科学优势。",
+        "crossFunctionalImpactZh": "浪费数百万美元与 12–18 个月临床时间，且错失在组织内建立规范 SciML 监管能力的历史契机。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：按 FDA 2025 AI 草案与 ICH M15 实施风险分级混合 SciML——去泄露 ML/SHAP 负责高维特征发现，机理 PopPK 与 PBPK+精简肝损队列承担高风险桥接",
+        "summaryZh": "清晰拆分不同决策的风险等级与使用情景（COU），让去泄露 ML 干最擅长的特征发现与风险预警，让质量守恒机理 PopPK/PBPK 扛起未测试 Q12H 与肝损伤外推的高风险重担。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完美落实 FDA 2025 年 1 月 AI 监管决策草案（风险分级 COU + 严格外部验证 + 防漂移）、ICH M15 MIDD 原则、FDA 2018 PBPK 及 2026 肝损伤指南，可直接通过 FDA MIDD/Type C 联席会议达成共识。",
+        "scientificCritiqueZh": "代表现代定量药理最高水准的“Hybrid SciML”范式：ML 拓展高维假设生成（经 SHAP 可解释性与 Study-level 外部验证把关），ODE/PBPK 守住质量守恒与生理外推底线。",
+        "crossFunctionalImpactZh": "既用精简肝损队列 + PBPK 和机理 PopPK Q12H 桥接省下大笔临床成本，又保护团队免于黑盒翻车，树立企业合规 AI 标杆。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：用合成数据增强（SMOTE / GAN）基于现有 4 例中度肝损患者生成 200 例虚拟肝损样本补足训练集，再用集成深度学习模型重新申请肝损伤研究豁免",
+        "summaryZh": "通过生成式过采样技术解决训练集中肝损伤样本极度不平衡问题，提升跨人群验证指标。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "基于 4 例真实患者用 SMOTE/GAN 伪造 200 例样本在 FDA 2025 AI 草案下属于严重的训练数据代表性缺陷与隐性过拟合，根本无法通过监管真实性及独立外部验证审查。",
+        "scientificCritiqueZh": "生成算法无法凭空创造 4 例样本之外未观测到的重度肝硬化门体分流、低白蛋白游离分数上升与 CYP3A4 活性骤降生理规律，只会循环放大 4 例个体的抽样偏差。",
+        "crossFunctionalImpactZh": "若据此豁免真实肝损临床评价，上市后极易导致肝功能不全肿瘤患者严重肝衰竭或致命蓄积毒性。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "blq_m3_tvc_bias",
+    "simulatorTitleZh": "模型偏差诊断（过拟合/数据泄露失真 vs 机理无偏校正）量化对比模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：对比未经机理校正的偏差估计 vs 严格似然/机理模型对真实参数的无偏还原",
+        "instructionZh": "调整左侧参数模拟高偏差场景（如高缺失/强混杂），对比红柱/红卡（朴素错误假设下的严重参数或生存偏离）与绿柱/绿卡（严格机理/无偏方法还原的真值），直观体会“训练集漂亮指标”与“分布外真实偏差”的天壤之别。",
+        "takeawayZh": "高风险监管决策绝不能迷信单一内部拟合 R²；必须像 FDA 2025 AI 草案要求的那样，按独立外部研究验证与机理守恒检验模型是否真正无偏。"
+      },
+      {
+        "title": "实验 2：验证降低混淆与数据缺陷后模型可信度的显著提升",
+        "instructionZh": "将左侧误差与混杂滑块逐步调至低位（对应清理数据泄露、补齐精简肝损代表性队列并引入机理约束），观察预测偏差迅速收敛至可接受监管边界内。",
+        "takeawayZh": "只有高质量代表性数据（fit-for-purpose data）叠加机理约束骨架，才能在高风险 COU 下通过 FDA 7 步可信度评估。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "FDA 2025 AI 风险分级函数与混合科学机器学习（Hybrid SciML-ODE）约束方程",
+        "latex": "\\text{Model Risk} = f\\!\\left(\\text{Model Influence},\\; \\text{Decision Consequence}\\right), \\quad \\frac{dC}{dt} = \\frac{k_a A_g}{V} - \\frac{\\text{CL}_{\\text{pop}} \\cdot \\exp\\!\\big(g_{\\text{ML}}(\\mathbf{X}_i;\\,\\phi)\\big)}{V}\\,C",
+        "variablesZh": [
+          "\\text{Model Risk}：由模型对监管决策的权重（Model Influence）与误判后果（Decision Consequence）共同界定，决定验证强度",
+          "g_{\\text{ML}}(\\mathbf{X}_i;\\,\\phi)：经严格受试者/研究级外部验证与正则化约束的 ML/SHAP 协变量模块（自动捕捉高维基线特征非线性交互，输出严格经 \\exp(\\cdot) 保证正定清除率）",
+          "\\frac{dC}{dt}：底层质量守恒药代微分方程（确保无论外推至 Q12H 还是不同剂量，血药浓度永远满足物理守恒与非负单调性）"
+        ],
+        "interpretationZh": "Hybrid SciML 把机器学习限制在“正定参数协变量映射”内，而把给药动力学和剂量外推牢牢锁在物理守恒 ODE/PBPK 中——既有 AI 的高维发现力，又具备 FDA 认可的机理外推可信度！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "Python",
+        "title": "防数据泄露的受试者/研究级分层验证 + Hybrid SciML 协变量筛选（Python）",
+        "purposeZh": "纠正行级随机切分泄露错误，按 GroupKFold(SUBJID) 与跨研究外部留出法（Leave-One-Study-Out）评估 ML 协变量模块真实泛化能力，输出符合 FDA 2025 AI 草案的可信度指标。",
+        "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.metrics import r2_score, mean_absolute_error\nfrom sklearn.ensemble import HistGradientBoostingRegressor\n\n# CORRECT: Group by SUBJID (never split same subject's timepoints across train/test!)\n# Even stricter for FDA 2025 AI Credibility: hold out an entire independent clinical study.\ntrain_df = df[df['STUDYID'].isin(['PH1_SAD', 'PH1B_MAD'])].copy()\next_df   = df[df['STUDYID'] == 'PH2_EXP'].copy()  # True external study validation\n\nfeatures = ['WT', 'ALB', 'BILI', 'AST', 'ALT', 'EGFR', 'AGE', 'GENOMIC_SCORE']\ntarget   = 'LOG_CL_EBE'  # Target individual PopPK clearance (ODE preserves mass balance!)\n\ngkf = GroupKFold(n_splits=5)\noof_pred = np.zeros(len(train_df))\n\nfor tr_idx, va_idx in gkf.split(train_df, groups=train_df['SUBJID']):\n    model = HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, l2_regularization=2.0)\n    model.fit(train_df.iloc[tr_idx][features], train_df.iloc[tr_idx][target])\n    oof_pred[va_idx] = model.predict(train_df.iloc[va_idx][features])\n\n# Refit on full training studies and evaluate on held-out independent study\nfinal_ml = HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, l2_regularization=2.0)\nfinal_ml.fit(train_df[features], train_df[target])\next_pred = final_ml.predict(ext_df[features])\n\nprint(f'Leak-Free Subject-Level CV R2:  {r2_score(train_df[target], oof_pred):.3f}')\nprint(f'Independent Study External R2:  {r2_score(ext_df[target], ext_pred):.3f}')\nprint(f'Independent Study External MAE: {mean_absolute_error(ext_df[target], ext_pred):.3f}')"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理与数据科学团队依循 FDA 2025 年 1 月 AI 监管决策草案七步框架与 ICH M15 原则，迅速纠偏受试者级数据泄露，构建“低/中风险 COU 用去泄露 ML/SHAP 筛选高维毒性因子 + 高风险 COU 用质量守恒 PopPK 桥接 Q12H 与 CYP3A4 PBPK + 精简肝损队列外推肝功能不全”的混合 SciML 架构，成功通过 FDA MIDD/AI 联席沟通。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 严格界定各任务 COU 与风险等级（FDA 2025 AI 七步框架第 1–3 步）",
+        "detailZh": "将 120 维基线毒性预测/特征发现界定为中/低风险辅助 COU（由去泄露 ML/SHAP 承担）；将未测试 Q12H 剂量桥接与 Child-Pugh B/C 肝损伤外推界定为高风险 COU，交由质量守恒机理 PopPK 与 CYP3A4 PBPK 承担。",
+        "deliverable": "FDA 2025 AI Risk-Based Credibility Assessment Plan (Steps 1–4)"
+      },
+      {
+        "stepTitle": "2. 实施防泄露验证与 Hybrid SciML 机理封装",
+        "detailZh": "全面废弃行级随机切分，采用 Subject-level GroupKFold 与独立跨研究外部验证（External Study Holdout），并将 ML 筛出的关键基线毒性因子正式纳入可解释 NLME 暴露-毒性模型，同时制定上市后漂移监测（drift monitoring）与版本冻结方案。",
+        "deliverable": "Leak-Free External Validation, SHAP Explainability & Hybrid SciML Report"
+      },
+      {
+        "stepTitle": "3. 推进机理 PopPK Q12H 桥接与 PBPK + 精简肝损研究（FDA 2018/2026 指南）",
+        "detailZh": "以验证后 PopPK 模拟 150 mg Q12H 的 Cmax 降幅与谷浓维持能力；以底部向上 CYP3A4 PBPK 配合精简 Child-Pugh B 肝损伤临床队列科学外推 Child-Pugh C 标签，避免因 4 例训练数据黑盒豁免酿成安全隐患。",
+        "deliverable": "Type C MIDD/PBPK Briefing for Q12H Bridging & Lean Hepatic Impairment Plan"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 于 2025 年 1 月发布的《AI 支持药物与生物制品监管决策草案指南》向业界释放了非常清晰且务实的信号：FDA 绝不排斥 AI/ML，甚至鼓励用于生物标志物发现、临床试验富集与混合建模，但绝不允许用缺乏物理外推边界和受试者隔离验证的“黑盒高 R²”替代高风险临床药理决策。将 FDA 2025 AI 七步可信度框架与 ICH M15 MIDD 证据矩阵无缝对接，是当前在 FDA 审评中成功落地 AI/SciML 的唯一通行证。",
+    "relatedPrecedentIds": [
+      "P06-PEMBROLIZUMAB-Q6W",
+      "P01-SOTORASIB"
+    ],
+    "relatedGuidanceIds": [
+      "G41-FDA-AI-REGULATORY-2025",
+      "G05-ICH-M15-2026",
+      "G12-FDA-POPPK-2022",
+      "G23-FDA-PBPK-2018",
+      "G16-FDA-HEPATIC-2026"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "与数据科学团队建立“去泄露验证 + Hybrid SciML”强强联合而非零和对立",
+        "whatToSayEn": "Your ML/SHAP pipeline is far faster than traditional stepwise covariate modeling at screening 120 baseline features for hepatotoxicity! If we enforce strict Subject-ID and Study-ID external validation and embed those top ML features inside a mass-balanced PopPK/PBPK backbone, we satisfy FDA's January 2025 AI Credibility Guidance cleanly.",
+        "whyItWorksZh": "充分肯定 AI 团队在高维特征工程的独特价值，把潜在地盘冲突转化为高水准混合 SciML 协同。",
+        "pitfallToAvoidZh": "千万别只看总体外部 R²，务必按亚组（性别、种族、肝肾功能、极端体重）检查校准曲线（calibration slope）与预测区间覆盖率。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用“负浓度预测与仅 4 例肝损样本”直观解释为何肝损伤与 Q12H 必须走机理 PBPK/PopPK",
+        "whatToSayEn": "A pure black-box model trained on only 4 hepatic-impairment patients cannot safely predict Child-Pugh C liver failure — it literally predicted negative drug concentrations when extrapolating! Pairing our mechanistic CYP3A4 PBPK model with a lean Child-Pugh B cohort and PopPK Q12H simulation gets us the fastest, safest FDA approval.",
+        "whyItWorksZh": "“预测出负浓度”这一具象事实胜过千言万语，立刻让管理层回归严谨机理路径。",
+        "pitfallToAvoidZh": "确保 Q12H 拆分方案不仅评估 Cmax 降低对肝酶的保护，也要检验每日总 AUC 或谷浓度是否保持疗效不劣效。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "用 FDA 2025 AI 七步框架结构化撰写 Type C 简报，提前与 FDA 对齐第 1–4 步计划书",
+        "whatToSayEn": "We mapped each AIX-309 model directly onto FDA's January 2025 AI Risk-Based Credibility Matrix: ML/SHAP serves a low-to-moderate risk COU (covariate discovery & safety stratification with external study validation), while high-risk labeling decisions (Q12H dosing & hepatic impairment) rest on mass-balanced PopPK and verified CYP3A4 PBPK.",
+        "whyItWorksZh": "精准使用 FDA 2025 草案官方术语（Question of Interest, COU, Model Influence, Decision Consequence），极大加速监管审评共识。",
+        "pitfallToAvoidZh": "别忘了按指南第 7 步在提交文件中明确模型代码冻结、版本控制与上市后数据漂移（drift）生命周期维护计划。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA Type C MIDD/AI Briefing — 7-Step Risk-Based Credibility Plan (Hybrid SciML & PBPK)",
+      "templateType": "FDA 2025 AI Credibility Assessment Plan Excerpt",
+      "contentEn": "AI/ML Credibility Assessment Summary (Aligned with FDA Jan 2025 AI Draft Guidance & ICH M15):\n1. Question of Interest & Context of Use (COU):\n   - COU-A (Moderate Risk — ML/SHAP): Identify baseline multi-omic/clinical predictors of Grade 3+ transaminitis to inform risk monitoring (auxiliary to clinical/PopPK safety analysis; NOT used for trial waiver).\n   - COU-B (High Risk — Mechanistic PopPK & CYP3A4 PBPK): Support untested 150 mg Q12H split-dosing regimen and extrapolate Child-Pugh C exposure from a lean Child-Pugh B cohort.\n2. Data Integrity & Leak-Free Validation (COU-A): Strict Subject-ID GroupKFold CV plus independent Leave-One-Study-Out external validation (zero patient overlap across splits), subgroup calibration checks, and SHAP explainability.\n3. Lifecycle Maintenance: Frozen feature engineering pipeline, versioned model artifacts, and pre-defined performance drift thresholds across Phase 3 readouts.",
+      "usageNotesZh": "适用于将 AI/ML 或混合 SciML 引入 FDA Type C / EOP2 / NDA 监管决策时的七步可信度计划标准模板。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C52-1",
+      "title": "FDA Draft Guidance: Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER / CDRH / OCE",
+      "year": 2025,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological"
+    },
+    {
+      "id": "CIT-C52-2",
+      "title": "ICH M15 General Principles for Model-Informed Drug Development (MIDD)",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "ICH / U.S. FDA",
+      "year": 2026,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents"
+    },
+    {
+      "id": "CIT-C52-3",
+      "title": "FDA Final Guidance: Physiologically Based Pharmacokinetic Analyses — Format and Content",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2018,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/physiologically-based-pharmacokinetic-analyses-format-and-content-guidance-industry"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

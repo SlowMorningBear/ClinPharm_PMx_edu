@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { CaseModule } from '@library/schema/schemas';
 import { CASES, GUIDANCES, PRECEDENTS } from '@web/data/libraryBundle';
+import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { MathFormula } from '@web/components/MathFormula';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
@@ -55,6 +56,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [act, setAct] = useState<number>(1);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [decisionLocked, setDecisionLocked] = useState<boolean>(false);
+  const [showBlindSpotsEarly, setShowBlindSpotsEarly] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Reset interactive state when switching cases
@@ -63,6 +66,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     setAct(1);
     setSelectedStakeholderIdx(0);
     setSelectedOptionId(null);
+    setDecisionLocked(false);
+    setShowBlindSpotsEarly(false);
   };
 
   const relatedPrecedents = useMemo(
@@ -95,23 +100,47 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           返回分类案例库
         </button>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {CASES.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => switchCase(c.id)}
-              className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold transition ${
-                c.id === item.id
-                  ? 'bg-pharma-700 text-white shadow-sm'
-                  : completedCaseIds.includes(c.id)
-                  ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100'
-                  : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
-              }`}
-              title={c.titleZh}
-            >
-              {c.id}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={item.id}
+            onChange={(e) => switchCase(e.target.value)}
+            aria-label="快速切换案例"
+            className="max-w-xs sm:max-w-md rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm outline-none focus:border-pharma-500"
+          >
+            {CURRICULUM_TRACKS.map((track) => {
+              const trackCases = CASES.filter((c) => track.caseIds.includes(c.id));
+              if (trackCases.length === 0) return null;
+              return (
+                <optgroup key={track.id} label={track.shortTitleZh}>
+                  {trackCases.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {completedCaseIds.includes(c.id) ? '✓ ' : ''}
+                      {c.id} · {c.titleZh.slice(0, 34)}
+                    </option>
+                  ))}
+                </optgroup>
+              );
+            })}
+          </select>
+
+          <div className="hidden lg:flex items-center gap-1">
+            {CASES.filter((c) => getTrackForCase(item.id).caseIds.includes(c.id)).map((c) => (
+              <button
+                key={c.id}
+                onClick={() => switchCase(c.id)}
+                className={`rounded-md px-2 py-1 font-mono text-[11px] font-bold transition ${
+                  c.id === item.id
+                    ? 'bg-pharma-700 text-white shadow-sm'
+                    : completedCaseIds.includes(c.id)
+                    ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+                    : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
+                }`}
+                title={c.titleZh}
+              >
+                {c.id}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -264,12 +293,20 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  第一步：跨部门听证室（点击切换不同职能部门的真实立场与盲区）
+                  第一步：跨部门听证室（阅读各方原始发言与立场上报）
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  在拍板前，听懂 Biostatistics、ClinOps、MD、Preclinical、CMC 与 Regulatory 背后的 KPI 与顾虑。
+                  默认开启<strong>盲审实战模式</strong>：提交最终拍板前隐藏各方“潜台词与专业盲区”，还原真实会议现场。
                 </p>
               </div>
+              {!decisionLocked && (
+                <button
+                  onClick={() => setShowBlindSpotsEarly((v) => !v)}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100"
+                >
+                  {showBlindSpotsEarly ? '隐藏盲区提示' : '临时查看部门盲区提示'}
+                </button>
+              )}
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -298,20 +335,28 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   <blockquote className="mt-2 border-l-4 border-pharma-400 bg-white p-3.5 text-sm italic leading-relaxed text-slate-800">
                     "{st.quoteEn}"
                   </blockquote>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-700">
-                    <strong>潜台词解析：</strong>
-                    {st.subtextZh}
-                  </p>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-xs text-emerald-900">
-                      <div className="font-bold">合理关切 (Valid Concern)</div>
-                      <p className="mt-1 leading-relaxed">{st.validConcernZh}</p>
-                    </div>
-                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-                      <div className="font-bold">专业盲区 (Blind Spot)</div>
-                      <p className="mt-1 leading-relaxed">{st.blindSpotZh}</p>
-                    </div>
-                  </div>
+                  {(decisionLocked || showBlindSpotsEarly) ? (
+                    <>
+                      <p className="mt-3 text-xs leading-relaxed text-slate-700">
+                        <strong>潜台词解析：</strong>
+                        {st.subtextZh}
+                      </p>
+                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-xs text-emerald-900">
+                          <div className="font-bold">合理关切 (Valid Concern)</div>
+                          <p className="mt-1 leading-relaxed">{st.validConcernZh}</p>
+                        </div>
+                        <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
+                          <div className="font-bold">专业盲区 (Blind Spot)</div>
+                          <p className="mt-1 leading-relaxed">{st.blindSpotZh}</p>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="mt-2.5 text-[11px] text-slate-500">
+                      🔒 潜台词与专业盲区解析将在你提交战略决策后自动解锁（可点击右上角手动提前查阅）。
+                    </p>
+                  )}
                 </div>
               );
             })()}
@@ -325,6 +370,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <div className="mt-4 grid gap-3">
               {item.act2Decision.options.map((opt) => {
                 const chosen = selectedOptionId === opt.id;
+                const cleanLabel = opt.label.replace(/[（(]最优解[）)]/g, '').trim();
                 const verdictStyle =
                   opt.verdict === 'OPTIMAL'
                     ? 'border-emerald-400 bg-emerald-50/50'
@@ -336,14 +382,20 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     key={opt.id}
                     onClick={() => setSelectedOptionId(opt.id)}
                     className={`rounded-xl border p-4 text-left transition ${
-                      chosen
-                        ? `${verdictStyle} ring-2 ring-offset-1 ring-pharma-500/30`
+                      decisionLocked
+                        ? chosen
+                          ? `${verdictStyle} ring-2 ring-offset-1 ring-pharma-500/30`
+                          : opt.verdict === 'OPTIMAL'
+                          ? 'border-emerald-300 bg-emerald-50/30'
+                          : 'border-slate-200 bg-white opacity-85 hover:opacity-100'
+                        : chosen
+                        ? 'border-pharma-600 bg-pharma-50/80 ring-2 ring-pharma-500/25'
                         : 'border-slate-200 bg-white hover:border-pharma-300 hover:bg-slate-50/70'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-slate-900">{opt.label}</span>
-                      {chosen && (
+                      <span className="text-sm font-bold text-slate-900">{cleanLabel}</span>
+                      {decisionLocked && (
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                             opt.verdict === 'OPTIMAL'
@@ -353,9 +405,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                               : 'bg-rose-600 text-white'
                           }`}
                         >
-                          {opt.verdict === 'OPTIMAL' && '✓ 行业最佳实践 (OPTIMAL)'}
-                          {opt.verdict === 'SUBOPTIMAL' && '△ 次优方案 (SUBOPTIMAL)'}
-                          {opt.verdict === 'HIGH_RISK' && '✕ 高监管/安全风险 (HIGH RISK)'}
+                          {opt.verdict === 'OPTIMAL' && '✓ 行业最优解 (OPTIMAL)'}
+                          {opt.verdict === 'SUBOPTIMAL' && '△ 似是而非 / 次优 (SUBOPTIMAL)'}
+                          {opt.verdict === 'HIGH_RISK' && '✕ 高监管/科学风险 (HIGH RISK)'}
                         </span>
                       )}
                     </div>
@@ -365,15 +417,41 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               })}
             </div>
 
-            {selectedOption && (
+            {!decisionLocked && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5 border border-slate-200">
+                <span className="text-xs text-slate-600">
+                  {selectedOption
+                    ? `已暂选「${selectedOption.label.replace(/[（(]最优解[）)]/g, '').slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`
+                    : '请先审慎阅读全部 4 个备选方案并点选你的战略决策（点击前不会剧透对错）。'}
+                </span>
+                <button
+                  disabled={!selectedOption}
+                  onClick={() => setDecisionLocked(true)}
+                  className={`rounded-xl px-5 py-2.5 text-xs font-bold transition ${
+                    selectedOption
+                      ? 'bg-pharma-700 text-white shadow-sm hover:bg-pharma-800'
+                      : 'cursor-not-allowed bg-slate-200 text-slate-400'
+                  }`}
+                >
+                  🔒 确认提交决策并揭晓评审
+                </button>
+              </div>
+            )}
+
+            {decisionLocked && selectedOption && (
               <div className="mt-5 rounded-xl border border-slate-200 bg-slate-900 p-5 text-slate-100">
-                <div className="flex items-center gap-2 text-sm font-bold text-white">
-                  {selectedOption.verdict === 'OPTIMAL' ? (
-                    <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-                  ) : (
-                    <AlertTriangle className="h-5 w-5 text-amber-400" />
-                  )}
-                  深度评估复盘：{selectedOption.label}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-sm font-bold text-white">
+                    {selectedOption.verdict === 'OPTIMAL' ? (
+                      <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                    ) : (
+                      <AlertTriangle className="h-5 w-5 text-amber-400" />
+                    )}
+                    深度评估复盘：{selectedOption.label.replace(/[（(]最优解[）)]/g, '').trim()}
+                  </div>
+                  <span className="text-[11px] text-slate-400">
+                    提示：点击上方任意其他方案即可逐一对比为什么其余备选暗藏陷阱
+                  </span>
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3 text-xs leading-relaxed">
                   <div className="rounded-lg bg-white/10 p-3">

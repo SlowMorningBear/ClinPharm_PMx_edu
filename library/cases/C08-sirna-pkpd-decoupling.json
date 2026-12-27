@@ -71,30 +71,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：保留 $14M 小分子全套方案 — “多做总比少做安全”",
-        "summaryZh": "照单全收外包顾问方案，继续执行独立 TQT、4 个 CYP DDI 和第 3/6 个月血浆采血，跳过肝损研究。",
+        "label": "方案 A：保留独立 TQT 与 4 项临床 CYP/P-gp DDI 试验对冲新模态审评风险，并以超敏第 3/6 月血浆 PK 及 Phase 3 肝酶协变量覆盖肝损评估",
+        "summaryZh": "鉴于寡核苷酸属前沿模态，采取最高监管稳健度保留 $3.5M 独立莫西沙星 TQT 与全套 CYP/转运体临床 DDI 包；要求生物分析将 LLOQ 压低至超敏级以捕捉第 3/6 个月血浆谷浓，同时在 Phase 3 中利用基线 ALT/AST 协变量分析替代独立肝损伤临床试验以控制总体新增成本。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "一边花 630 万美元做 FDA 2024 指南明确可豁免的无效试验，一边却漏掉 FDA 真正必审的肝功能不全评估（ASGPR 下降对 PD 的影响）！",
-        "scientificCritiqueZh": "第 3/6 个月血浆 PK 全部低于检测下限（BLQ），毫无科学价值。",
-        "crossFunctionalImpactZh": "CFO 砍预算时团队威信扫地，ClinOps 在 III 期白白抽废血。"
+        "regulatoryRiskZh": "资源配置严重错位：一边花 630 万美元执行 FDA 2024 年 6 月寡核苷酸终稿指南明确可豁免的无效试验，一边却缺漏 FDA 必审的 Child-Pugh 肝损伤评估（Phase 3 常规基线肝酶无法代表肝硬化 ASGPR 受体下降）。",
+        "scientificCritiqueZh": "GalNAc-siRNA 经肝细胞 ASGPR 快速摄取，给药 48 小时后血浆即彻底清零，即使升级超敏方法在第 3/6 个月仍将返回接近 100% BLQ，毫无定量建模价值。",
+        "crossFunctionalImpactZh": "CFO 预算审查极难过关，ClinOps 在 III 期白白抽取大量无效血样，且 NDA 审评期仍会因缺乏肝损数据遭遇补件或 PMR。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：砍掉所有临床药理研究 — 宣称 siRNA 无 DDI、无 QTc、无肝肾损影响",
-        "summaryZh": "走向另一极端，把所有特殊人群与安全性评估全部砍光。",
+        "label": "方案 B：基于血浆快清除与肝脏长效解耦机制，同步申请豁免 TQT、全部临床 DDI 及独立肝/肾损伤研究，仅以 Phase 3 群体 PD 模型支撑全部标签",
+        "summaryZh": "援引 SIR-901 经核酸酶降解、无 hERG 通道入胞风险且 48 小时血浆清零的分子特征，向 FDA 一次性申请豁免 TQT、CYP DDI 以及全部专用肝/肾功能不全试验，将 CPDP 预算极限压缩至 <$3M，仅依托 Phase 3 大样本纵向 LDL-C 数据与轻度肝肾损亚组完成 NDA 申报。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "违反 FDA 2024 寡核苷酸终稿指南对肾损伤（血浆暴露升高安全性）、肝损伤（靶器官摄取与 PD 影响）、免疫原性及非临床+临床 ECG 整合评估的明确要求。",
-        "scientificCritiqueZh": "忽视了中重度肾损下血浆暴露可升高 2–3 倍以及肝硬化下 ASGPR 下降缩短药效持续期的真实机制。",
-        "crossFunctionalImpactZh": "NDA 审评阶段会被迫在 Section 8.6/8.7 挂上大片空白或收到上市后 PMR。"
+        "regulatoryRiskZh": "过度豁免违反 FDA 2024 寡核苷酸终稿指南的明确底线——指南强调肾损伤可导致血浆暴露显著抬升（安全风险）、肝损伤可降低 ASGPR 介导的靶器官摄取并改变长期 PD，均须开展专用评估。",
+        "scientificCritiqueZh": "Phase 3 试验通常排除中重度肝硬化（Child-Pugh B/C）与重度肾损患者，仅靠轻度亚组群体 PD 无法回答中重度器官损伤下的血浆暴露安全性与 6 个月药效持久性。",
+        "crossFunctionalImpactZh": "短期看似帮 CFO 省钱最多，实则在 NDA 审评时必然导致 Section 8.6/8.7 出现大片空白警告或被迫接受高昂上市后 PMR。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：全面对齐 FDA 2024 寡核苷酸指南 — 豁免独立 TQT 与传统 CYP DDI、取消无效晚期血浆 PK，将预算聚焦于肝/肾损伤 PK-PD 研究与 D1→M3→Q6M 间接效应建模",
-        "summaryZh": "（1）依据 FDA 2024 终稿 + 体外阴性 CYP/转运体 + 无细胞因子诱导证据，在 EOP2 正式申请豁免 4 个传统 CYP 临床 DDI 试验与独立 TQT（改用非临床遥测 + Phase 1/2 临床 ECG 整合评估），直接省下 >$6M；（2）Phase 3 取消无效的 3/6 月血浆 PK，改为 0–24h 精简子队列 PK + 纵向靶标蛋白/LDL-C PD 监测；（3）补齐专用肾损与肝损 PK+PD 研究（同步评估血浆暴露与 90–180 天药效持久性）及 ADA/免疫原性评估。",
+        "label": "方案 C：依据寡核苷酸指南豁免独立 TQT 与 CYP DDI，但鉴于 9 小时血浆半衰期将维持频次加密至 Q1M，并开展 0–48 小时纯血浆 PK 肝/肾损伤研究",
+        "summaryZh": "精准引用 FDA 2024 终稿指南砍掉 $6.3M 的 TQT 与 4 项 CYP DDI 试验；为消除临床与审评官对 9 小时短半衰期支撑半年给药持久性的疑虑，将 III 期维持给药稳妥加密至每月皮下注射一次（Q1M），并按常规小分子标准开展 0–48 小时血浆 PK 肝/肾损伤桥接研究。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "DDI 与 TQT 豁免方向正确，但仅测 0–48 小时血浆 PK 的肝损伤试验无法满足 FDA 2024 寡核苷酸指南对“同步评估肝损伤下靶器官药效持久性”的核心要求。",
+        "scientificCritiqueZh": "未运用细胞内 RISC 间接效应（Indirect Response）模型驾驭 PK/PD 解耦，因血浆半衰期短而放弃 Q6M 改打 Q1M 属于典型的小分子思维惯性；且肝损下 48 小时血浆暴露变化根本不能反映 60–90 天后 LDL-C 降幅是否回弹。",
+        "crossFunctionalImpactZh": "主动放弃半年一针（Q6M）的突破性商业壁垒，退回每月一针后在面对已上市 PCSK9 单抗与 Inclisiran 时将彻底丧失市场差异化优势。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：依 FDA 2024 寡核苷酸指南豁免 TQT 与传统 CYP DDI、砍掉晚期血浆 PK，聚焦肝/肾损“PK + 90 天 PD”研究与 D1→M3→Q6M 建模",
+        "summaryZh": "凭体外阴性 CYP/转运体、无细胞因子诱导及遥测+Phase 1/2 ECG 证据，在 EOP2 申请豁免 4 项临床 DDI 与独立 TQT（省 >$6M）；取消 Phase 3 第 3/6 月血浆采血，改采 0–24h 子队列 PK 与纵向 LDL-C/ADA；补齐覆盖 0–48h PK 与 90 天药效持久性的专用肝/肾损研究，并用 RISC 间接效应模型锁定 D1→M3→Q6M 方案。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 精准命中 FDA 2024 年 6 月寡核苷酸指南及 Inclisiran (Leqvio, NDA 214012) 获批范式。",
-        "scientificCritiqueZh": "把每一分研发资金都花在刀刃上：用肝脏 RISC 间接效应模型定量论证 Day 1 → Month 3 加强针 + Q6M 维持方案，并精准回答肝/肾损伤下暴露与药效的分离表现。",
-        "crossFunctionalImpactZh": "帮 CFO 净省 ~$5.5M 预算，同时彻底消除 NDA 特殊人群标签漏洞！"
+        "regulatoryRiskZh": "100% 精准命中 FDA 2024 年 6 月寡核苷酸临床药理终稿指南及 Inclisiran (Leqvio, NDA 214012) 成功获批范式。",
+        "scientificCritiqueZh": "把每一分研发资金精准投入关键科学问题：用肝脏 RISC 间接效应模型定量论证第 3 个月加强针与 Q6M 维持的机理必然性，并同步分离刻画肝/肾损伤对血浆暴露与长期 PD 的不同影响。",
+        "crossFunctionalImpactZh": "帮 CFO 净省约 $5.5M 预算并精简 III 期采血负担，同时彻底消除 NDA 特殊人群标签漏洞、守住 Q6M 核心商业王牌。"
       }
     ]
   },

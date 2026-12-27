@@ -1,0 +1,58 @@
+{
+  "id": "G30-FDA-ER-2003",
+  "code": "FDA Exposure-Response (2003)",
+  "titleEn": "Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications",
+  "titleZh": "暴露-效应（E-R）关系研究设计、数据分析与监管应用终稿指南",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2003-04",
+  "phases": [
+    "Phase 1",
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC",
+    "BsAb / TCE",
+    "Oligonucleotide"
+  ],
+  "summaryZh": "FDA 于 2003 年 4/5 月发布的定量临床药理奠基性终稿指南（与 ICH E4 紧密互补），正式确立了“暴露-效应（Exposure-Response, E-R）”模型作为支持确证性疗效证据、剂量/给药间隔优化、人群外推（含儿科及新剂型/新给药方案桥接）与说明书撰写的法定监管工具。该指南构建了现代 MIDD 与 Project Optimus 的方法论源头，强调前瞻性设计多剂量范围、识别因果混杂、同步建模有效性与安全性治疗窗。",
+  "keyThresholds": [
+    {
+      "metric": "暴露指标与药理机制匹配原则",
+      "threshold": "依据靶点/毒性机制选择 Cmax（急性 C-QTc/输注反应）、Cavg/AUC（总体抑瘤/代谢效应）或 Ctrough（抗感染/靶点持续饱和）",
+      "implicationZh": "在多周期肿瘤或免疫药物中，应优先使用**首周期/早期固定时间窗暴露（如 C1 AUC/Cavg）**，警惕后期因减量、停药或恶病质清除率漂移引入反向因果偏倚。"
+    },
+    {
+      "metric": "确证性疗效与剂量外推监管应用",
+      "threshold": "正向且单调的 E-R 关系可作为“单关键临床试验证据 + 确证性证据（Confirmatory Evidence）”或支持未经临床直接测试的替代给药方案（如 Q6W、体重分层）",
+      "implicationZh": "若仅测试单一高剂量且缺乏低暴露区数据，E-R 曲线平坦常无法区分“真正达平台”还是“剂量过高掩盖梯度”，难以通过现代 FDA 剂量优化审查。"
+    },
+    {
+      "metric": "混杂因子校正（Confounder Adjustment）",
+      "threshold": "必须在多变量 E-R 回归/生存分析中校正基线疾病严重度、白蛋白、肿瘤负荷、基线清除率与 ECOG 评分等预后变量",
+      "implicationZh": "免疫单抗/ADC 单剂量组中常见“高暴露组 OS 显著长于低暴露组”的假象，往往源于恶病质患者清除率高且预后差，未经基线协变量校正极易误导提量决策。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "在单一剂量 III 期试验中直接按全疗程平均浓度分四分位画 Kaplan-Meier OS 曲线，未校正基线清除率混杂和剂量调整导致的时间依赖偏倚，误判“剂量不够高”。",
+    "只对疗效终点做 E-R 而未同步对关键不良反应（如 3 级以上中性粒细胞减少、ILD、肝酶升高、QTc 延长）建立 E-R 安全曲线，无法向 FDA 论证获益-风险最优平衡点。",
+    "报告中缺乏可重现的建模分析计划（MAP）、诊断图（VPC/GOF）及敏感性分析，导致 FDA 审评官不得不重新编写代码核验并触发审评周期延迟。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G30-1",
+      "title": "Guidance for Industry: Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER",
+      "year": 2003,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

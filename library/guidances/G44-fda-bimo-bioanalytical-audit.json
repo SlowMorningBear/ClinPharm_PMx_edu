@@ -1,0 +1,66 @@
+{
+  "id": "G44-FDA-BIMO-BIOANALYTICAL",
+  "code": "ICH M10 (2022) & FDA OSIS/BIMO Audit",
+  "titleEn": "ICH M10 Bioanalytical Method Validation and Study Sample Analysis & FDA OSIS/BIMO Data Integrity Inspection Framework",
+  "titleZh": "ICH M10 生物分析方法验证与 FDA OSIS/BIMO 现场核查及数据完整性影响评估框架",
+  "agency": "ICH / FDA",
+  "status": "Final",
+  "effectiveDate": "2022-11",
+  "phases": [
+    "Phase 1",
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC",
+    "BsAb / TCE",
+    "Oligonucleotide",
+    "Cell & Gene Therapy"
+  ],
+  "summaryZh": "FDA 于 2022 年 11 月正式采纳实施 ICH M10《生物分析方法验证与研究样品分析》终稿指南，与 FDA CDER 研究完整性与监督办公室（OSIS）主导的 BIMO（生物研究监测）现场核查体系共同构成 NDA/BLA 上市审评阶段 PK/ADA 数据真实性的最高防线。框架核心涵盖色谱法（LC-MS/MS）与配体结合法（LBA）方法学验证标准、实测样本再分析（ISR）法定抽检比例与通过门槛、色谱峰手动积分审计追踪（21 CFR Part 11 / ALCOA+），以及一旦发生 FDA Form 483 核查缺陷时，临床药理团队必须执行的“受影响批次隔离—敏感性影响分析（Sensitivity Impact Assessment）—标签结论稳健性证明”全链条救援机制。",
+  "keyThresholds": [
+    {
+      "metric": "实测样本再分析（ISR）抽检量与通过标准（ICH M10 第 5 节）",
+      "threshold": "总样本量 ≤1,000 时抽检 ≥10%；>1,000 时前 1,000 份抽 10% + 超出部分抽 5%；重复值与均值偏差在 ±20%（色谱法）或 ±30%（LBA）内的比例须 ≥67%",
+      "implicationZh": "ISR 绝不能用原始测定同一天复测，且 ISR 数值严禁覆盖原始测定值；若 ISR 失败率超标却未按 SOP 展开根因调查，是 OSIS 开具 Form 483 的头号高频项。"
+    },
+    {
+      "metric": "色谱积分审计追踪与重测（Re-assay）合规红线",
+      "threshold": "禁止无 SOP 依据的手动重积分（manual re-integration）或“挑选合格值（sample hunting）”；必须完整保留所有失败分析批与内标响应日志",
+      "implicationZh": "OSIS 核查员会直接调取仪器原始电子文件（.raw/.wiff）及审计日志；隐匿失败运行或未锁权限的共享管理员账号可能直接触发整个中心/CRO 数据作废（如历史 Cetero/Semler 事件）。"
+    },
+    {
+      "metric": "Form 483 发生后的临床药理敏感性影响评估（Impact Assessment）",
+      "threshold": "对比“全量数据” vs “剔除受影响分析批/受影响研究”后的 NCA、BE 90% CI、PopPK 参数与 E-R 结论，证明关键说明书决策不变",
+      "implicationZh": "即使发生局部生物分析缺陷，只要未涉及系统性造假且临床药理能用严格敏感性重算与独立复测证明暴露比值、DDI/食物效应及剂量推荐稳健不变，仍可避免完整回应函（CRL）。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "在 NDA 审评第 6–8 个月突发外包 CRO 收到 OSIS Form 483 时，团队恐慌性地直接向 FDA 承诺“重做全部临床研究”或相反地试图轻描淡写掩盖问题，未在 72 小时内定量划定受影响分析批边界并开展 PopPK/NCA 敏感性影响测算。",
+    "使用未冻结的手动积分规则修正低浓度或接近 LLOQ 的拖尾峰，导致终末消除相 AUC 与半衰期产生系统性偏移，在 BIMO 核查中触发全面数据完整性危机。",
+    "忽略实测样本中代谢物（如酰基葡萄糖醛酸苷或 N-氧化物）在冻融或提取过程中的逆向转化（back-conversion），仅靠加标质控（QC）通过验证而未及早发现 ISR 系统性偏高。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G44-1",
+      "title": "M10 Bioanalytical Method Validation and Study Sample Analysis: Guidance for Industry",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "ICH / U.S. FDA",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m10-bioanalytical-method-validation-and-study-sample-analysis"
+    },
+    {
+      "id": "CIT-G44-2",
+      "title": "FDA Bioresearch Monitoring (BIMO) Program & Office of Study Integrity and Surveillance (OSIS) Bioanalytical Inspections",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER OSIS",
+      "year": 2022,
+      "url": "https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/office-study-integrity-and-surveillance-osis"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

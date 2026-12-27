@@ -1,0 +1,251 @@
+{
+  "id": "C25",
+  "order": 25,
+  "wave": 5,
+  "titleZh": "肿瘤 TGI-OS 联合建模实战：如何从 8 周缩瘤轨迹（TSR/kg）预测 III 期总生存风险比与 Go/No-Go 决策",
+  "titleEn": "Oncology TGI-OS Joint Modeling: Predicting Phase 3 Overall Survival HR from Early Tumor Growth Inhibition Dynamics",
+  "subtitleZh": "抗实体瘤新机制单抗在随机 II 期中 ORR 仅比标准疗法高 6%（不具显著性），但肿瘤生长抑制（kg）斜率明显放缓——高管要求在 18 个月 OS 成熟前拍板是否豪赌 2 亿美元 III 期，如何用 Claret/Bruno TGI-OS 联合模型给出严谨 Go/No-Go？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 26,
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "mAb",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Biostatistics",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Commercial / Medical Affairs"
+  ],
+  "tags": [
+    "TGI-OS Joint Modeling",
+    "Claret / Bruno Model",
+    "Tumor Growth Rate kg",
+    "Phase 3 Go/No-Go",
+    "Surrogate Endpoint",
+    "MIDD"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的免疫调节单抗 ONC-415 及随机 II 期提前 Go/No-Go 投资决策为综合美国大型药企肿瘤定量药理（如 Roche/Genentech TGI-OS 平台）实践构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2003 暴露-效应终稿指南、ICH M15 (2026) 指南、FDA 2023 加速批准指南及 Claret/Bruno TGI-OS 联合建模方法论（以肿瘤再生长速率 kg 预测 III 期 OS HR）均为已验证学术与监管事实。",
+  "learningObjectivesZh": [
+    "理解为何实体瘤免疫治疗中传统二分类 RECIST ORR 常低估真实总生存（OS）获益，而连续纵向肿瘤负荷动态（特别是净生长速率 log(kg) 与第 8 周缩瘤率 TSR）拥有显著更高的 OS 预测效能。",
+    "掌握 Claret/Bruno 肿瘤生长抑制（TGI）与参数化/联合生存模型（TGI-OS Joint Model）的数学耦合及常见陷阱（如二阶段法引入的测量误差/不朽时间偏倚 Immortal Time Bias）。",
+    "学会在随机 II 期中期（OS 成熟度仅 25%）通过历史对照校准与外部验证（Posterior Predictive Check）评估 III 期 OS 风险比（HR）后验分布与成功概率（PoS），精准防范“盲目乐观扩研”或“错杀潜在重磅免疫药”。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Oncology Portfolio Investment Committee (PIC) — Asset ONC-415 (2L NSCLC mAb)",
+    "recipient": "Head of Pharmacometrics, VP Oncology Clinical Development, Head of Oncology Biostatistics",
+    "subject": "ONC-415 Randomized Phase 2 Interim (N=120): ORR +6% (NS), PFS HR 0.86, Only 28% OS Events — Can TGI-OS Joint Modeling De-Risk a $220M Phase 3 Go Decision?",
+    "timestamp": "Wed 3:00 PM EST • Portfolio Go/No-Go Gate",
+    "urgencyTag": "Phase 3 $220M Go/No-Go Gate",
+    "bodyEn": "Portfolio Investment Committee (PIC) Briefing — ONC-415 + Docetaxel vs Docetaxel in 2L NSCLC (N=120, 1:1):\n\nAt the Week-24 interim readout (OS maturity only 28%; median follow-up 7.5 months):\n- Confirmed ORR: 24% (ONC-415) vs 18% (Control) [Δ +6%, p = 0.41]\n- Median PFS: 4.9 vs 4.2 months [HR = 0.86, 95% CI: 0.58–1.28]\n- Immature OS: HR = 0.79 (only 34 deaths; 95% CI: 0.40–1.55 — completely uninformative)\n\nHOWEVER, longitudinal CT tumor sum-of-longest-diameters (SLD) scans through Week 24 show a striking divergence in post-nadir tumor regrowth kinetics: estimated median tumor growth rate kg is 0.028/week on ONC-415 vs 0.049/week on Control (a ~43% slowing of tumor regrowth, even in RECIST Stable Disease patients!).\n\nCompetitor Y starts its Phase 3 next quarter. Waiting 12 more months for mature Phase 2 OS forfeits first-to-market advantage, yet launching a $220M Phase 3 on NS ORR/PFS risks a catastrophic late-stage failure. PIC asks Clinical Pharmacology & Biostatistics for a formal quantitative recommendation within 10 days.",
+    "walkthroughZh": "二线非小细胞肺癌（2L NSCLC）新机制免疫单抗 ONC-415 在 120 例随机 II 期中期读出令人纠结的数据：ORR 仅提升 6%（p=0.41）、PFS HR = 0.86 不显著、OS 仅成熟 28%（34 例死亡，置信区间宽到毫无意义）。按照传统 RECIST 逻辑似乎应该立即叫停或苦等 12 个月；但纵向 CT 瘤体直径扫描揭示了惊人线索——即便在未达 PR 的疾病稳定（SD）患者中，试验组的肿瘤再生长速率 **kg 竟然比对照组足足放缓了 43%**（0.028 vs 0.049 /周）！竞品下季度就要开 III 期，此刻是否动用 TGI-OS 联合模型押注 2.2 亿美元提前启动 III 期，成为药企投资委员会最硬核的定量生死抉择。",
+    "assetProfile": [
+      {
+        "label": "Asset & Trial",
+        "value": "ONC-415 (Immuno-Oncology mAb) + Docetaxel vs Docetaxel in 2L NSCLC | Phase 2 N=120 (1:1)"
+      },
+      {
+        "label": "Interim Conventional Readout",
+        "value": "ORR 24% vs 18% (p=0.41) | PFS HR 0.86 (0.58–1.28) | OS HR 0.79 (34 events, 28% maturity)"
+      },
+      {
+        "label": "Longitudinal Tumor Kinetics",
+        "value": "Median regrowth rate kg: 0.028/wk (ONC-415) vs 0.049/wk (Control, -43%) | Week-8 TSR: -16% vs -7%"
+      },
+      {
+        "label": "Historical Calibration Base",
+        "value": "Internal + Literature 2L NSCLC TGI-OS database across 8 prior IO/chemo Phase 3 trials (>3,500 patients)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对不显著的传统 ORR/PFS、尚未成熟的 28% OS 以及大幅放缓 43% 的肿瘤生长斜率 kg，临床药理与统计团队应向投资委员会提出哪一项定量决策方案？",
+    "stakeholders": [
+      {
+        "group": "Biostatistics",
+        "personaTitle": "VP, Oncology Biostatistics",
+        "quoteEn": "Careful! If you plug empirical Bayes estimates of individual kg into a naive Cox OS model, shrinkage and immortal-time bias (patients who die early don't have late CT scans!) can fabricate a fake OS HR of 0.65!",
+        "subtextZh": "统计 VP 犀利点出传统二阶段（Two-Stage）TGI-OS 建模中最隐蔽的方法学陷阱：信息性删失（早期死亡患者缺少后续 CT）与后验收缩偏倚。",
+        "validConcernZh": "任何缺乏联合似然（Joint Likelihood）或竞争风险校正、且未经历史 III 期留一法交叉验证（LOOCV）的 TGI-OS 预测都可能严重高估 III 期成功概率。",
+        "blindSpotZh": "若因此彻底拒绝使用纵向 TGI 信息、死等 12 个月成熟 OS，也可能因过分保守而错失免疫治疗特有的延迟分离（Delayed Separation）窗口。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "SVP, Oncology Development",
+        "quoteEn": "Remember atezolizumab and nivolumab in 2L NSCLC—modest ORR gains translated into huge OS wins because IO slows tumor growth rate long-term! If our TGI-OS model predicts OS HR 0.72, let's trigger full Phase 3 enrollment immediately!",
+        "subtextZh": "临床高管援引经典 PD-1/PD-L1 历史先例，渴望立刻把 kg 放缓转化为全速启动 700 例 III 期试验的通行证。",
+        "validConcernZh": "免疫疗法确实屡见“PFS/ORR 平淡但 OS 显著获益”的延迟效应，纵向瘤体增长率 kg 捕捉的正是这种持续免疫制动。",
+        "blindSpotZh": "单靠 120 例 Phase 2 内部估算的 kg 不确定性依然很大（且未验证在非 PD-1 新机制靶点中 log(kg)→OS 的映射斜率是否与历史 IO 完全一致！），一步砸入全量 700 例风险极高。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Senior Director, Oncology Regulatory",
+        "quoteEn": "Just to be crystal clear: FDA OCE will welcome TGI-OS modeling for our internal Phase 3 design, dose selection, and FDA MIDD paired meetings—but FDA will NEVER grant accelerated approval based on modeled kg alone!",
+        "subtextZh": "注册负责人明确划清“内部决策/MIDD 沟通工具”与“法定注册替代终点”的红线。",
+        "validConcernZh": "Phase 3 仍必须以总生存期（OS）作为确证性主要终点，不可把模型预测当成上市审评替代终点。",
+        "blindSpotZh": "借助 FDA MIDD 配对会议（Paired Meeting Program），早期递交 TGI-OS 模型有助于高效协商无缝 II/III 期适应性设计及剂量选择方案。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：以二阶段法（Two-Stage）将 Phase 2 个体 EBE kg 代入历史 NSCLC 免疫药 Cox OS 模型，预测 OS HR ≤ 0.73 后立即全额批准启动 700 例传统 III 期试验",
+        "summaryZh": "利用既有 NSCLC 历史数据库迅速拟合二阶段 TGI-OS 映射并立即启动全规模 III 期抢占市场先发窗口，同时同步推进商业化生产准备。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "虽不直接违反监管规定，但二阶段 EBE 映射忽略了早期死亡信息性删失与新机制外推不确定性，易将真实 OS HR 高估 0.08–0.12，导致 2.2 亿美元 III 期高概率折戟。",
+        "scientificCritiqueZh": "二阶段法把带有误差和收缩（Shrinkage）的个案估计值当真值代入生存方程，且在仅 28% OS 成熟度、120 例小样本下未将新机制（非 PD-1）斜率迁移不确定性纳入后验预测区间。",
+        "crossFunctionalImpactZh": "一旦 III 期中期 futility 失败，将造成公司级现金流与管线信誉重创。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采用防偏倚联合似然（Joint TGI-OS）模型并结合历史 2L NSCLC 外部留一法校准，以“预测 OS HR 后验分布 + 分阶段无缝风险门控（Phase 2/3 适应性启动）”决策",
+        "summaryZh": "构建同时拟合纵向 SLD 与早期死亡删失的 Joint TGI-OS 模型，利用 8 项历史 2L NSCLC 试验开展留一法校准（纳入机制外推方差与样本量不确定性）计算 III 期 OS 成功概率（PoS）；若预测 OS HR 95% 预测区间上界可控，则批准“有限资本启动 Phase 3 筹备 + 设定 Phase 2 OS 达 55% 成熟度（约 5 个月后）的前置无偏校验门控”再全面放开 700 例入组。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "严格契合 ICH M15 (2026) 可信度框架（Credibility Assessment）与 FDA MIDD 审评理念：诚实量化模型不确定性、消除二阶段偏倚，同时保留 OS 作为 III 期确证性金标准终点。",
+        "scientificCritiqueZh": "联合似然模型彻底校正了早期退组/死亡导致的信息性删失与不朽时间偏倚；通过历史留一法外部校准并计入跨机制外推方差，将“模型辅助提速”与“短周期 OS 实证复核门控”精准耦合，兼顾竞品时间窗与资本风控。",
+        "crossFunctionalImpactZh": "比死等 12 个月抢回 6–7 个月先发时间，却将 2.2 亿美元前期风险敞口压缩至不足 15%，赢得统计、临床与投资委员会全票认可。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：以 TGI 肿瘤生长斜率 kg 放缓 43% 作为替代生物标志物向 FDA 申请突破性疗法认定（BTD）及基于 Week-24 kg 的加速批准路径",
+        "summaryZh": "主张传统 RECIST ORR 无法反映免疫制动机制，向 FDA 肿瘤卓越中心（OCE）递交 TGI-OS 联合模型包，请求以纵向 kg 指标替代 ORR/PFS 作为加速批准（AA）主要终点。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "FDA OCE 明确要求加速批准替代终点必须为临床公认的经验证终点（如高缓解率且持久的 ORR/DoR，或特定瘤种 PFS/MRD）；迄今 FDA 从未接受纯模型估算的纵向 kg 单独作为加速批准注册终点。",
+        "scientificCritiqueZh": "混淆了“内部投资决策/MIDD 试验设计工具（Context of Use: Internal Decision / Trial Design）”与“确证性临床替代终点（Surrogate Endpoint Validation）”的监管证据等级差异。",
+        "crossFunctionalImpactZh": "与 FDA 的无效终点博弈将浪费 6–9 个月宝贵沟通周期，反而坐失先机。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：因 RECIST ORR（+6%, p=0.41）与 PFS（HR 0.86）均未达统计学显著，直接依据传统 II 期标准叫停项目或完全冻结一切 III 期筹备直至 18 个月 OS 终期成熟",
+        "summaryZh": "拒绝采纳尚未经本靶点验证的 TGI-OS 模型外推，坚持仅在 Phase 2 最终 OS 达到 p < 0.05 后再决定是否立项启动 III 期临床与 CMC 商业化放大。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "监管合规零风险，但违背了现代化定量药理（MIDD）以早期连续药效动力学加速有效新药惠及患者的研发使命。",
+        "scientificCritiqueZh": "120 例 Phase 2 对 OS 本就缺乏统计学检验效能（需 >400 例才能检验 HR 0.75），死等 120 例小样本 OS 达 p < 0.05 犯了极高的假阴性（II 类错误）错误，容易亲手扼杀类似免疫治疗的延迟获益重磅药。",
+        "crossFunctionalImpactZh": "拱手将 12–18 个月先发优势让给竞品，即便最终 OS 阳性也沦为落后跟跑者。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "tgi_os_joint",
+    "simulatorTitleZh": "Claret / Bruno 肿瘤生长抑制（TGI）与 III 期总生存风险比（OS HR）联合预测模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：复现 ONC-415 悖论——温和缩瘤（TSR）却因慢生长斜率 kg 赢下显著 OS HR",
+        "instructionZh": "保持「对照组生长速率 kg,ctrl = 0.048 /wk」，将「治疗组净生长速率 kg」从 0.048 /wk 调降至 0.028 /wk（模拟 -43% 再生长放缓），并将「治疗组肿瘤杀伤速率 kd」保持在温和水平（0.08–0.10 /wk）。观察 Week 8 缩瘤幅度并不惊艳，但「预测 III 期 OS HR」大幅下探至 ≤0.75！",
+        "takeawayZh": "在免疫治疗与非细胞毒靶向药中，决定长期总生存（OS）的最强驱动变量往往不是第 8 周那一下初始缩瘤深度（kd/ORR），而是持续压低肿瘤指数再生长斜率（kg）！"
+      },
+      {
+        "title": "实验 2：检验耐药衰减速率 λ 飙升如何摧毁早期 ORR 幻觉",
+        "instructionZh": "将「治疗组肿瘤杀伤速率 kd」拉高至 0.24 /wk（制造惊艳的 Week 8 缩瘤深度），同时把「耐药衰减速率 λ」拉高至 0.18 /wk 且「治疗组净生长速率 kg」设为 0.044 /wk。观察肿瘤在短期深缩后迅速反跳，最终预测 OS HR 惨淡恶化！",
+        "takeawayZh": "这正是许多高 ORR 短期缩瘤但快速耐药的化疗/单靶点药在 III 期 OS 惨败的数学写照——TGI 动力学一眼就能看穿“昙花一现的 ORR”与“细水长流的 OS”之别！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Claret / Bruno 肿瘤生长抑制（TGI）与参数化总生存风险（TGI-OS Joint）方程",
+        "latex": "\\frac{dY}{dt} = k_g \\cdot Y(t) - k_d \\cdot e^{-\\lambda t} \\cdot Y(t), \\qquad h_i(t) = h_0(t)\\cdot \\exp\\!\\Big(\\beta_{kg}\\log(k_{g,i}) + \\beta_{\\text{base}}Y_{0,i} + \\beta_{\\text{cov}}^{\\top} X_i\\Big)",
+        "variablesZh": [
+          "Y(t)：纵向 CT 测得靶病灶最长径之和（SLD，mm）",
+          "k_g：治疗后肿瘤净再生长速率（/week）——在多项跨瘤种大型 TGI-OS 荟萃分析中为最稳健的 OS 预测因子",
+          "k_d \\cdot e^{-\\lambda t}：随耐药演化速率 \\lambda 衰减的药物杀伤率；h_i(t) 为同步联合似然估计的个体瞬时死亡风险函数"
+        ],
+        "interpretationZh": "采用共享随机效应（Shared Random Effects）联合似然同时拟合纵向 SLD 与生存时间，可消除二阶段法由早期死亡退组引发的信息性删失与不朽时间偏倚。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "Claret TGI + Weibull OS 联合似然模型（NONMEM ADVAN13 / $PRED 联合事件）",
+        "purposeZh": "用于同步联合拟合纵向 SLD 肿瘤生长动态与患者总生存风险（OS Hazard），避免二阶段信息性删失偏倚。",
+        "code": "$PROBLEM ONC-415 Joint TGI-OS Model (Claret TGI + Weibull OS Hazard)\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL COMP=(TUMOR) COMP=(CUMHAZ)\n$PK\n  Y0   = THETA(1) * EXP(ETA(1))       ; Baseline SLD (mm)\n  KG   = THETA(2) * (1 - THETA(6)*TRT) * EXP(ETA(2)) ; Net regrowth (/wk)\n  KD   = THETA(3) * EXP(ETA(3))       ; Drug kill rate (/wk)\n  LAM  = THETA(4) * EXP(ETA(4))       ; Resistance decay (/wk)\n  H0   = THETA(5)                     ; Baseline hazard scale\n  SHP  = THETA(7)                     ; Weibull shape\n  BKG  = THETA(8)                     ; Effect of log(KG) on OS hazard\n  A_0(1) = Y0\n  A_0(2) = 0\n$DES\n  DADT(1) = KG * A(1) - KD * EXP(-LAM * T) * A(1)\n  HAZ     = H0 * SHP * ((T + 1E-6)**(SHP - 1)) * EXP(BKG * LOG(KG / 0.04))\n  DADT(2) = HAZ\n$ERROR\n  IF (DVID.EQ.1) THEN ; Continuous Longitudinal Tumor SLD observation\n    F_FLAG = 0\n    IPRED  = A(1)\n    Y      = IPRED * (1 + EPS(1)) + EPS(2)\n  ENDIF\n  IF (DVID.EQ.2) THEN ; Time-to-Event Survival Likelihood (FLAG=1 event)\n    F_FLAG = 1\n    SURV   = EXP(-A(2))\n    IF (FLAG.EQ.0) Y = SURV\n    IF (FLAG.EQ.1) Y = SURV * H0 * SHP * ((TIME + 1E-6)**(SHP - 1)) * EXP(BKG * LOG(KG / 0.04))\n  ENDIF\n$ESTIMATION METHOD=COND LAPLACIAN NUMERICAL SLOW"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理与统计团队采用无偏 Joint TGI-OS 联合似然模型，结合 8 项历史 2L NSCLC 试验的留一法外部校准（明确计入跨机制迁移方差），成功说服投资委员会否决“盲目全速豪赌”与“消极冻结”两个极端，转而采取“有限资金抢跑 III 期筹备 + Phase 2 55% OS 成熟度前瞻复核门控”的最高效风控方案。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 构建共享随机效应 Joint TGI-OS 模型根除二阶段偏倚",
+        "detailZh": "联合拟合所有 120 例受试者的纵向 CT 瘤径与前 34 例死亡/删失事件，并纳入基线肿瘤负荷、ECOG、肝转移与白蛋白协变量，杜绝早期死亡退组夸大 kg 差异。",
+        "deliverable": "Joint TGI-OS Longitudinal & Survival Modeling Report"
+      },
+      {
+        "stepTitle": "2. 基于 8 项历史 2L NSCLC 试验开展留一法校准与机制不确定性定量",
+        "detailZh": "在历史免疫与化疗数据库上进行 Leave-One-Trial-Out 交叉验证（核验实测 vs 预测 OS HR 的 95% 预测覆盖率），并额外叠加跨机制外推方差计算 III 期 OS HR 后验预测分布及 PoS。",
+        "deliverable": "External LOOCV Calibration & Phase 3 OS PoS Assessment"
+      },
+      {
+        "stepTitle": "3. 落地分阶段适应性筹备门控并预约 FDA MIDD 配对会议",
+        "detailZh": "批准动用 ~15% 启动资金提前开展 III 期中心筛选与临床供药生产，待 5 个月后 Phase 2 OS 达 55% 成熟度触发预设无偏检验后再全面放开 700 例入组；同步通过 FDA MIDD 配对会议对齐 III 期样本量与剂量优化方案。",
+        "deliverable": "PIC Stage-Gated Investment Memo & FDA MIDD Paired Meeting Briefing"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 肿瘤卓越中心（OCE）与定量药理部（DPM）在 ICH M15 (2026) 与 FDA MIDD 试点框架下高度认可 TGI-OS 联合建模用于**内部 Go/No-Go 决策、剂量选择（Project Optimus）及 III 期适应性试验优化**（如罗氏/基因泰克多次在肺癌/乳腺癌免疫治疗中通过 MIDD 展示 TGI-OS 支撑）。但监管边界极其分明：TGI-OS 属于支撑试验设计与剂量的定量工具，绝不可试图绕过确证性 OS/PFS 临床终点直接申请上市批准。",
+    "relatedPrecedentIds": [
+      "P06-PEMBROLIZUMAB-Q6W",
+      "P16-PI3K-ODAC-MOBOCERTINIB"
+    ],
+    "relatedGuidanceIds": [
+      "G05-ICH-M15-2026",
+      "G30-FDA-ER-2003",
+      "G03-FDA-OPTIMUS-2024",
+      "G10-FDA-ARA-2023"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "主动采纳联合似然（Joint Likelihood）与外部留一法校准，把统计团队从质疑者变成联合署名盟友",
+        "whatToSayEn": "You're spot-on that two-stage EBE plug-in models suffer from shrinkage and informative dropout bias. That's why we're running a full shared-random-effects Joint TGI-OS likelihood calibrated via Leave-One-Trial-Out cross-validation across 8 historical 2L NSCLC trials—and propagating mechanism-extrapolation uncertainty directly into our Phase 3 PoS.",
+        "whyItWorksZh": "精准接住统计团队最专业的方法学关切，建立“定量药理 + 生物统计”联合背书的最高公信力。",
+        "pitfallToAvoidZh": "切忌在汇报中只给一个点估计（如“预测 OS HR = 0.72”），必须同时展示含参数与跨机制不确定性的 90% 预测区间（如 0.58–0.89）。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用“先跑筹备、5 个月校验放行”化解高管焦虑，既抢到竞品时间窗又保住资本底线",
+        "whatToSayEn": "Our Joint TGI-OS model confirms the 43% kg slowing translates to an encouraging posterior median OS HR of ~0.75—too promising to kill on noisy ORR, yet too uncertain at 28% maturity to commit $220M blindly. Stage-gating Phase 3 site startup now while holding full enrollment until 55% Phase 2 OS maturity saves 6+ months against Competitor Y at under 15% capital risk.",
+        "whyItWorksZh": "把晦涩的贝叶斯后验预测直接翻译成高管最关心的资本风险敞口与抢跑月数。",
+        "pitfallToAvoidZh": "不要把免疫检查点抑制剂（PD-1）的历史 TGI-OS 映射关系不加折扣地直接等同于全新机制免疫调节剂。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "明确定义 ICH M15 应用场景（Context of Use），借 FDA MIDD 配对会议打通无缝 III 期设计",
+        "whatToSayEn": "We are positioning our Joint TGI-OS framework strictly under ICH M15 for Phase 3 trial design, stratification, and dose justification—never as a surrogate approval endpoint—making it an ideal candidate for FDA's MIDD Paired Meeting Program prior to EOP2.",
+        "whyItWorksZh": "精准符合 FDA 审评边界，极大提升 MIDD 会议获批与审评互动质量。",
+        "pitfallToAvoidZh": "切忌在任何 FDA 文件中暗示用 kg 替代 OS 作为注册主终点，以免触发审评反感。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Portfolio Investment Committee (PIC) Decision Memo — Joint TGI-OS Phase 3 Stage-Gated Go",
+      "templateType": "Executive Go/No-Go Quantitative Decision Brief",
+      "contentEn": "Executive Quantitative Recommendation — ONC-415 (2L NSCLC Phase 3 Stage-Gated Investment):\n1. Modeling Framework (Bias-Controlled): A shared-random-effects Joint TGI-OS model (jointly modeling longitudinal SLD and early mortality censoring) was calibrated across 8 historical 2L NSCLC trials (LOOCV verified) with explicit mechanism-extrapolation variance.\n2. Predicted Phase 3 OS Risk-Return: Driven by a 43% reduction in tumor regrowth rate kg (0.028 vs 0.049/wk), predicted Phase 3 OS HR posterior median is 0.75 (90% Prediction Interval: 0.61–0.91; Probability of Technical Success [OS HR ≤ 0.80] = 68%).\n3. Recommended Action: Approve Stage-Gate Phase 3 startup (~$28M for site activation & CMC readiness) immediately to preserve first-to-market timeline, with full 700-patient enrollment gated on confirming directional OS separation (HR ≤ 0.82) at 55% Phase 2 OS maturity (~5 months).",
+      "usageNotesZh": "适用于大型药企肿瘤管线在 II 期 OS 尚未成熟时向高管委员会汇报 TGI-OS 联合模型决策的标准高管备忘录。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C25-1",
+      "title": "FDA Final Guidance: Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER",
+      "year": 2003,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications"
+    },
+    {
+      "id": "CIT-C25-2",
+      "title": "Bruno R, Bottino D, de Alwis DP, et al. Progress and Opportunities to Advance Clinical Cancer Therapeutics Using Tumor Dynamic Models. Clin Cancer Res.",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "AACR / Clinical Cancer Research",
+      "year": 2020,
+      "url": "https://aacrjournals.org/clincancerres/article/26/8/1787/82604/Progress-and-Opportunities-to-Advance-Clinical"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

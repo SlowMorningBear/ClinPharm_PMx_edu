@@ -1,0 +1,252 @@
+{
+  "id": "C32",
+  "order": 32,
+  "wave": 6,
+  "titleZh": "OATP1B1/1B3 肝摄取转运体 DDI 与粪卟啉-I（CP-I）内源性生物标志物去风险实战",
+  "titleEn": "OATP1B1/1B3 Hepatic Transporter DDI & Coproporphyrin-I (CP-I) Endogenous Biomarker De-Risking",
+  "subtitleZh": "心血管代谢新药体外 OATP1B1 R 值高达 3.2 触发 ICH M12 红线，但 Phase 1 MAD 血浆内源性 CP-I 仅微升 1.12 倍——可以直接豁免瑞舒伐他汀临床 DDI 吗？小心隐藏的肠道 BCRP 暗雷！",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 22,
+  "phases": [
+    "Phase 1",
+    "Phase 1b / 2",
+    "NDA / BLA Filing"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Cardiometabolic",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Bioanalytical",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "OATP1B1 / OATP1B3",
+    "Coproporphyrin-I (CP-I)",
+    "Rosuvastatin",
+    "BCRP Blind Spot",
+    "ICH M12",
+    "Endogenous Biomarker"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的心血管代谢小分子药物 MET-605 及其 Phase 1 CP-I/BCRP 冲突为综合美国药企心血管代谢新药研发实景构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Crestor（rosuvastatin, NDA 021366，环孢素使 AUC 升高 7 倍）与 ICH M12 (2024) 关于内源性生物标志物 CP-I 评价 OATP1B 及 BCRP 独立评估要求均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "理解为何体外静态 R-value（1 + fu,p × Iin,max / Ki ≥ 1.1）对 OATP1B1/1B3 抑制常呈现高假阳性率，以及如何借力 FIH 阶段的血浆粪卟啉-I（CP-I）实现低成本体内去风险。",
+    "精准识别 CP-I 生物标志物的致命盲区：CP-I 仅高度特异于肝摄取转运体 OATP1B1/1B3，完全不反映肠道外排转运体 BCRP！若新药同时强效抑制 BCRP，单靠 CP-I 阴性无法排除瑞舒伐他汀暴露暴增风险。",
+    "掌握 ICH M12 (2024) 框架下 CP-I 定量建模、SLCO1B1 基因型分层与临床他汀探针（瑞舒伐他汀 vs 匹伐他汀）精准选择的组合决策策略。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Phase 1 MAD Clinical Pharmacology & Biopharmaceutics Review — MET-605 (Cardiometabolic Oral Small Molecule)",
+    "recipient": "Clinical Pharmacology Lead, DMPK Director, Bioanalytical Lead, Cardiometabolic Program Head",
+    "subject": "MET-605 Phase 1 MAD CP-I Readout (1.12×) vs. High In Vitro OATP1B1 (R=3.2) & BCRP (Igut/IC50=48): Can we waive the Rosuvastatin DDI study?",
+    "timestamp": "Wed 02:30 PM EST • EOP1 DDI Package Review",
+    "urgencyTag": "Transporter DDI Trap",
+    "bodyEn": "GDT Decision Slide — MET-605 (100 mg QD Oral Cardiometabolic Drug; >65% of Phase 2/3 target patients take statins!):\n\n1. In Vitro Transporter Screen (ICH M12):\n   - OATP1B1 IC50 = 0.40 µM (with 30-min pre-incubation) → R-value = 3.2 (cutoff ≥ 1.1: POSITIVE!)\n   - OATP1B3 IC50 = 0.85 µM → R-value = 2.0 (POSITIVE!)\n   - BCRP IC50 = 1.8 µM → Igut / IC50 = 48 (cutoff ≥ 10: STRONGLY POSITIVE!)\n\n2. Phase 1 MAD Exploratory Biomarker (100 mg & 300 mg QD, Day 14):\n   - Plasma Coproporphyrin-I (CP-I) AUC0-24 ratio = 1.12 (90% CI: 1.04–1.21) at 100 mg QD, and 1.18 at 300 mg QD (<1.25 threshold!).\n\n3. Program Head's Proposal: 'Awesome! CP-I is below 1.25 even at 3× clinical dose! Under ICH M12, let's waive the rosuvastatin clinical DDI study, save $900k and 4 months, and allow unrestricted statin co-administration in Phase 2!'",
+    "walkthroughZh": "心血管代谢新药 MET-605 的目标患者群超过 65% 长期服用他汀，却在体外转运体筛选中双双撞线：OATP1B1 R 值达 3.2，肠道 BCRP 的 Igut/IC50 更飙升至 48！令人欣喜的是，临药团队前瞻性在 Phase 1 MAD（乃至 3 倍超治疗剂量 300 mg）加测了血浆内源性 OATP1B 探针粪卟啉-I（CP-I），发现比值仅 1.12–1.18（低于 1.25 阈值）。项目总负责人欢呼着要把瑞舒伐他汀临床 DDI 试验彻底砍掉并放开 Phase 2 全他汀合用——然而这里藏着一个极其经典的临床药理暗雷：CP-I 压根不管 BCRP！一旦 MET-605 在肠道把 BCRP 堵死，患者吃瑞舒伐他汀照样可能暴露翻倍甚至爆发横纹肌溶解！",
+    "assetProfile": [
+      {
+        "label": "Asset & Patient Co-Meds",
+        "value": "MET-605 • Oral Cardiometabolic Small Molecule (100 mg QD); >65% target patients on statins"
+      },
+      {
+        "label": "In Vitro OATP1B1/1B3",
+        "value": "OATP1B1 R = 3.2, OATP1B3 R = 2.0 (classic high false-positive static screen)"
+      },
+      {
+        "label": "In Vitro Intestinal BCRP",
+        "value": "BCRP IC50 = 1.8 µM → Igut/IC50 = 48 (far above ICH M12 ≥10 threshold!)"
+      },
+      {
+        "label": "Phase 1 MAD Plasma CP-I",
+        "value": "CP-I AUCR = 1.12 at 100 mg QD and 1.18 at 300 mg QD (rules out significant OATP1B inhibition)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "血浆 CP-I 强力排除了临床显著 OATP1B1/1B3 抑制（<1.25×），但体外肠道 BCRP Igut/IC50 高达 48——临药负责人是否应支持直接豁免瑞舒伐他汀 DDI 并在 Phase 2 无限制放开他汀合用？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director, DMPK & Transporter Biology",
+        "quoteEn": "Hold on! CP-I is an AMAZING biomarker for hepatic OATP1B1/1B3, which tells us our in vitro OATP1B1 pre-incubation IC50 was a false positive. BUT CP-I is NOT a sensitive BCRP substrate! With Igut/IC50 = 48, MET-605 can still double oral rosuvastatin bioavailability purely by blocking gut BCRP efflux!",
+        "subtextZh": "DMPK 一针见血指出 CP-I 对 OATP1B1/1B3 高度特异但对 BCRP“失明”的机理真相。",
+        "validConcernZh": "瑞舒伐他汀是 OATP1B1 + BCRP 双底物；单纯 BCRP 强抑制即可使其 AUC 上升 ~2 倍，绝不能单凭 CP-I 阴性就豁免 BCRP 临床评估。",
+        "blindSpotZh": "尚未给临床团队区分哪些他汀主要走 OATP1B1（如匹伐他汀、普伐他汀）而哪些重度依赖 BCRP（如瑞舒伐他汀、柳氮磺吡啶），从而在 Phase 2 精准分级管理。"
+      },
+      {
+        "group": "Bioanalytical",
+        "personaTitle": "Associate Director, Regulated Bioanalysis",
+        "quoteEn": "Wait — before we even submit our Phase 1 CP-I data to FDA, remember those samples were analyzed using an exploratory research-grade LC-MS/MS assay without full parallel-curve validation, light-protection SOP verification, or SLCO1B1 genotyping!",
+        "subtextZh": "生物分析团队敲响警钟：CP-I 具光敏性且为内源性基质，未按监管标准验证的探索数据易被 FDA 质疑。",
+        "validConcernZh": "用于监管去风险的 CP-I 测定必须具备严格避光处理、平行度（Parallelism）验证、基线昼夜波动校正及充分方法学验证。",
+        "blindSpotZh": "可以在下一次临床药理研究（或经验证的重测冻存避光样本）中补齐监管级验证。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Senior Medical Director, Cardiometabolic",
+        "quoteEn": "If we ban ALL statins in Phase 2, enrollment will grind to a halt for 18 months! Give me a scientifically safe rule so cardiologists can keep patients on statins while we run whatever confirmatory DDI study is truly needed.",
+        "subtextZh": "医学总监迫切需要可执行的 Phase 2 他汀合用策略，而不是一刀切禁止所有他汀。",
+        "validConcernZh": "超过 65% 目标人群服用他汀，不合理的全他汀禁用会彻底扼杀 Phase 2 入组速度与真实世界代表性。",
+        "blindSpotZh": "需要明白“纯 OATP1B 底物他汀已由 CP-I 去风险，仅需对 BCRP 敏感底物瑞舒伐他汀采取剂量封顶或临时限制”这一精准分化方案。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：依据 3× 超治疗剂量（300 mg QD）下血浆 CP-I AUCR 仅 1.18（<1.25 阈值），在 ICH M12 框架下直接申请豁免临床瑞舒伐他汀 DDI 试验，并在 Phase 2 放开全部背景他汀常规剂量",
+        "summaryZh": "依托 300 mg 超治疗剂量的阴性血浆 CP-I 内源性生物标志物直接排除他汀转运体相互作用风险，省下 90 万美元并彻底扫除 Phase 2 入组障碍。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "致命的转运体盲区！血浆 CP-I 仅反映肝脏 OATP1B1/1B3 摄取，完全不反映肠道 BCRP 外排；面对 Igut/IC50 = 48 的强效肠道 BCRP 信号，ICH M12 (2024) 明确要求独立评估 BCRP，若放任 40 mg 瑞舒伐他汀暴露翻倍引发肌溶，FDA 不仅拒收豁免还可能触发临床安全警示！",
+        "scientificCritiqueZh": "混淆了肝摄取 OATP1B 与肠外排 BCRP 的独立药理机制，且未将探索性 CP-I 生物分析升级至监管级避光/平行度验证标准。",
+        "crossFunctionalImpactZh": "将 Phase 2 高剂量瑞舒伐他汀受试者置于可预防的肌肉毒性风险中，且 NDA 审评必被要求补做 BCRP 探针试验。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：仅凭体外 OATP1B1（R=3.2）与 BCRP（Igut/IC50=48）双阳性结果，在 Phase 2 全面禁止合并使用任何他汀，推迟 6 个月先后开展匹伐他汀（纯 OATP1B）与柳氮磺吡啶（BCRP）两项独立临床 DDI 试验",
+        "summaryZh": "不采信探索性 CP-I 数据，严格遵循最经典分转运体探针路径分别完成纯 OATP1B 探针与纯 BCRP 探针两项独立研究，期间在 Phase 2 统一停用背景他汀以确保绝对安全。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "合规但商业与效率严重受损：完全浪费了 ICH M12 认可的 CP-I 早期 OATP1B 去风险价值（已大幅排除强/中效 OATP1B 抑制），分拆两项独立临床试验多花近百万美元，且 Phase 2 全面禁止他汀将导致心血管受试者招募停滞 12–18 个月！",
+        "scientificCritiqueZh": "忽视了将“10 mg 瑞舒伐他汀探针 + 监管验证级 CP-I 同步监测”整合于单次试验即可一次解耦肝 OATP1B 与肠 BCRP 两大转运体的现代设计优势。",
+        "crossFunctionalImpactZh": "严重拖垮 Phase 2 入组速度并拉大与竞品的上市差距。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：在 Phase 2 放开非 BCRP 他汀并限制瑞舒伐他汀 ≤10 mg，但改用柳氮磺吡啶（Sulfasalazine）替代瑞舒伐他汀作为单次临床 BCRP 探针，并直接提交现有 Phase 1 探索性 CP-I 数据排除 OATP1B",
+        "summaryZh": "利用 Phase 1 既有 CP-I 覆盖 OATP1B，另选更具 BCRP 特异性的柳氮磺吡啶完成单一 BCRP 临床试验，同时放行 Phase 2 大多数他汀入组。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "存在两大隐蔽审评风险：（1）现有 Phase 1 CP-I 采用的是未经避光与平行度完整验证的科研级 LC-MS/MS 方法，直接用于支持 NDA 豁免 OATP1B 临床试验极易遭 FDA 生物分析审查驳回；（2）柳氮磺吡啶生物利用度极低且变异性高达 60%–80%（受 NAT2 基因型与结肠菌群剧烈干扰），远不如 10 mg 瑞舒伐他汀临床相关性强（直接回答心血管患者最常合用的他汀剂量上限）！",
+        "scientificCritiqueZh": "放弃了既能直接定标临床他汀 USPI 剂量上限、又可借嵌入合规验证 CP-I 同步确认 OATP1B 阴性的瑞舒伐他汀黄金探针。",
+        "crossFunctionalImpactZh": "柳氮磺吡啶高变异可能需要更大样本量，且仍需在 NDA 面临“如何将柳氮磺吡啶倍数换算为瑞舒伐他汀限剂”的额外 PBPK 争议。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：凭阴性 CP-I 在 Phase 2 分层放开非 BCRP 敏感他汀，并行开展 10 mg 瑞舒伐他汀交叉 DDI 嵌入验证型 CP-I 解耦 BCRP 与 OATP1B",
+        "summaryZh": "通过分层合并用药规则立刻保障 >85% 他汀患者顺畅入组 Phase 2，同步以单次“瑞舒伐他汀 + 监管验证级 CP-I + 基因分型”临床试验精准分离肠道 BCRP 真实效应与肝脏 OATP1B 阴性铁证。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "精准契合 ICH M12 (2024) 终稿关于内源性生物标志物 CP-I 合规验证与肠道 BCRP 独立评价的全部审评要求，以单次试验一次性闭环 NDA 全部他汀标签依据。",
+        "scientificCritiqueZh": "在同一队列中同步观测“瑞舒伐他汀 AUCR 变化”与“验证级 CP-I 保持 <1.25×”，以最优雅的临床试验设计实现体内肠道 BCRP 与肝脏 OATP1B1/1B3 的完全机制解耦，并兼顾 SLCO1B1/ABCG2 基因型混杂控制。",
+        "crossFunctionalImpactZh": "既不拖慢 Phase 2 入组半天，又以最低试验数量守住临床肌毒安全并直接获得精准瑞舒伐他汀 USPI 标签。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "ddi_cqtc_lab",
+    "simulatorTitleZh": "OATP1B1 与肠道 BCRP 双机制转运体 DDI 暴露倍增与安全边界模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：量化“纯肠道 BCRP 抑制（CP-I 阴性）”与“OATP1B1 + BCRP 双重强抑制（如环孢素）”的暴露量级差异",
+        "instructionZh": "先将抑制倍数调至 1.8–2.2×（模拟单纯肠道 BCRP 外排阻断使瑞舒伐他汀口服吸收率 Fg 翻倍，而肝 OATP1B1 清除不变），观察稳态暴露变化；再将抑制倍数拉高至 7.0×（模拟环孢素对 OATP1B1 + BCRP 双重打击），直观对比两者跨过肌毒/安全线的巨大差距。",
+        "takeawayZh": "CP-I 阴性帮我们排除了 7 倍暴涨的灾难性 OATP1B1 抑制，但单凭 BCRP 仍可推高暴露 ~2 倍，必须通过瑞舒伐他汀临床探针精准测定是否需要限剂（如封顶 10–20 mg）！"
+      },
+      {
+        "title": "实验 2：模拟 SLCO1B1 弱功能基因型（或亚裔族群 2× 基线暴露）叠加转运体抑制的复合风险",
+        "instructionZh": "将受害底物基线暴露调高 2 倍（模拟亚裔人群或 SLCO1B1 c.521CC / ABCG2 c.421AA 携带者），再叠加 2 倍 BCRP 抑制，观察最终暴露是否越过高危安全警戒线。",
+        "takeawayZh": "在心血管全球多中心试验中，转运体 DDI 必须与遗传多态性（SLCO1B1/ABCG2）及族群暴露差异联动考量，这也是 Crestor USPI 专设亚裔 5 mg 起始剂量的深层原因。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "肝摄取 OATP1B1 静态 R-value 与内源性 CP-I 动态反推公式",
+        "latex": "R = 1 + \\frac{f_{u,p}\\cdot I_{\\text{in,max}}}{K_{i,\\text{OATP1B1}}}, \\qquad \\text{AUCR}_{\\text{CP-I}} = \\frac{1}{\\frac{f_{\\text{OATP1B}}}{1 + C_{u,\\text{inlet}}/K_{i,u,\\text{in vivo}}} + (1 - f_{\\text{OATP1B}})}",
+        "variablesZh": [
+          "R \\ge 1.1：ICH M12 触发 OATP1B1/1B3 临床评估的静态阈值（受体外结合/预孵育影响假阳性高）",
+          "f_{\\text{OATP1B}} \\approx 0.85：血浆内源性 CP-I 经肝脏 OATP1B1/1B3 摄取清除的比例（几乎不受 BCRP/CYP 影响）",
+          "\\text{AUCR}_{\\text{CP-I}} < 1.25：支持排除临床显著 OATP1B1/1B3 抑制的体内去风险判据"
+        ],
+        "interpretationZh": "因为内源性 CP-I 几乎专一性依赖肝 OATP1B1/1B3 摄取（f_OATP1B ≈ 0.85）且直接由体内生成无需经肠道吸收，其 AUCR 对肝 OATP1B 抑制极度敏感，却对肠道 BCRP 外排完全免疫；因此当体外同时报 OATP1B 与 BCRP 阳性时，必须用 CP-I + 瑞舒伐他汀联合解耦。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "血浆 CP-I 基线校正 AUCR 与体内 Ki,u 反推评估脚本（R）",
+        "purposeZh": "对 Phase 1 MAD 采集的 0–24h 血浆 CP-I 数据计算基线校正后 AUCR 90% CI，并结合药物入口游离浓度估计体内 OATP1B1 Ki,u 下限。",
+        "code": "library(dplyr)\n\n# Simulated individual CP-I AUC0-24 (ng*h/mL) at Day -1 (Baseline) vs Day 14 (100 mg QD)\ncpi_df <- tibble(\n  subj = 1:12,\n  auc_base = c(14.2, 16.8, 12.9, 18.1, 15.0, 13.7, 17.4, 14.9, 16.1, 13.5, 15.8, 14.6),\n  auc_d14  = c(15.6, 19.1, 14.2, 20.5, 16.8, 15.1, 19.8, 16.5, 18.2, 15.0, 17.9, 16.2)\n) %>% mutate(log_ratio = log(auc_d14 / auc_base))\n\ntt <- t.test(cpi_df$log_ratio, conf.level = 0.90)\ngmr <- exp(mean(cpi_df$log_ratio))\nci90 <- exp(tt$conf.int)\n\n# Back-calculate minimum in vivo OATP1B Ki,u assuming f_OATP1B = 0.85 and Cu,inlet = 0.25 uM\nf_oatp <- 0.85; cu_inlet <- 0.25\nkiu_lower <- cu_inlet / ((f_oatp / (1 / ci90[2] - (1 - f_oatp))) - 1)\ncat(sprintf(\"CP-I AUCR GMR = %.2f (90%% CI: %.2f - %.2f) | In vivo Ki,u lower bound = %.2f uM\\n\",\n            gmr, ci90[1], ci90[2], kiu_lower))"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "ICH M12 (2024) 正式赋予血浆内源性粪卟啉-I（CP-I）在 OATP1B1/1B3 临床去风险中的核心地位，但临床药理负责人必须保持清醒的机制洞察：CP-I 能高效排除肝脏 OATP1B 假阳性（解救 Phase 2 非 BCRP 他汀入组），却绝不能替代对高 Igut/IC50 肠道 BCRP 的独立临床评价。通过同步在单次瑞舒伐他汀临床试验中嵌入经合规验证的 CP-I 采样与 SLCO1B1/ABCG2 基因分型，可一次性精准解耦两种转运体并赢得最友好的他汀标签。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 升级 CP-I 生物分析至监管验证级并完成基因型分层",
+        "detailZh": "确保 CP-I LC-MS/MS 方法完成避光稳定性、内源性替代基质平行度验证，并与基线昼夜曲线校正及 SLCO1B1/ABCG2 基因分型联动，满足 FDA 生物分析与 ICH M12 审查标准。",
+        "deliverable": "Validated Endogenous CP-I Bioanalytical Method & Genotype SOP"
+      },
+      {
+        "stepTitle": "2. 制定差异化 Phase 2 他汀合用规则以保障入组",
+        "detailZh": "基于 3× 超治疗剂量 CP-I <1.25× 的安全垫，允许 Phase 2 受试者继续服用非 BCRP 敏感他汀（如匹伐他汀、阿托伐他汀常规剂量），同时在 BCRP 临床试验读出前将瑞舒伐他汀临时上限设为 10 mg QD。",
+        "deliverable": "Phase 2 Protocol Concomitant Statin Risk-Stratification Table"
+      },
+      {
+        "stepTitle": "3. 开展“瑞舒伐他汀 + 同步验证 CP-I”单次临床探针试验闭环 BCRP",
+        "detailZh": "在健康受试者中开展 10 mg 瑞舒伐他汀单剂量交叉 DDI 研究（同步测定 CP-I），利用“瑞舒伐他汀 AUCR vs CP-I 不变”直接分离肠道 BCRP 贡献并确定 NDA 最终瑞舒伐他汀剂量上限。",
+        "deliverable": "Rosuvastatin + Validated CP-I Integrated Transporter DDI Report"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "参照 Crestor（rosuvastatin, NDA 021366，环孢素使 AUC 暴增 7 倍、Cmax 暴增 11 倍）以及 ICH M12（2024 年定稿）最新监管趋势：FDA 临床药理审评官已高度欢迎在 FIH 阶段采集 CP-I 作为 OATP1B1/1B3 体内去风险和 PBPK 校准工具；但审评实践中反复强调两条铁律：（1）CP-I 阴性不能自动豁免肠道 BCRP 评估；（2）拟用于豁免临床研究的 CP-I 生物分析必须达到充分方法学验证（不可拿未验证的探索数据直接申请豁免）。",
+    "relatedPrecedentIds": [
+      "P28-ROSUVASTATIN-CPI-OATP",
+      "P15-VENETOCLAX-VENCLEXTA"
+    ],
+    "relatedGuidanceIds": [
+      "G04-ICH-M12-2024",
+      "G23-FDA-PBPK-2018",
+      "G25-FDA-PGX-2013",
+      "G17-FDA-LABELING-2016"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "避免 Phase 2 一刀切禁他汀，又守住高剂量瑞舒伐他汀的肌肉安全底线",
+        "whatToSayEn": "Good news: our supratherapeutic CP-I ratio of 1.18 rules out strong hepatic OATP1B inhibition, so we do NOT need to ban statins in Phase 2! The only remaining risk is gut BCRP (Igut/IC50 = 48), which specifically impacts rosuvastatin — so we can keep >85% of statin patients enrolled seamlessly and simply cap rosuvastatin at 10 mg QD until our quick single-study readout finishes.",
+        "whyItWorksZh": "既解决了医生最焦虑的入组危机，又以精准机制保护了高危瑞舒伐他汀受试者。",
+        "pitfallToAvoidZh": "不要笼统地说“有转运体 DDI 所以禁他汀”，而要把 OATP1B 底物与 BCRP 敏感底物精准切分。"
+      },
+      {
+        "group": "Bioanalytical",
+        "objectiveZh": "提前锁定 CP-I 监管级方法学验证（避光 + 平行度 + 替代基质），避免申报返工",
+        "whatToSayEn": "Because we plan to submit our CP-I dataset to FDA under ICH M12 alongside the rosuvastatin probe study to decouple hepatic OATP1B from gut BCRP, let's upgrade the CP-I LC-MS/MS assay now with amber-tube light protection, parallelism testing, and pre-dose diurnal baseline controls.",
+        "whyItWorksZh": "把生物分析团队提前纳入监管申报规划，防止辛辛苦苦采的临床血样因光降解或缺乏平行度验证而被 FDA 拒收。",
+        "pitfallToAvoidZh": "切勿拿非 GLP 探索性科研数据直接作为豁免临床 DDI 的唯一法定证据。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "展示对 ICH M12 (2024) 精确条款的掌控，用单次复合试验一次闭环两大转运体",
+        "whatToSayEn": "Rather than requesting a risky blanket waiver based solely on CP-I when BCRP Igut/IC50 is 48, we will run a single rosuvastatin 10 mg DDI study with embedded validated CP-I monitoring. This cleanly separates gut BCRP from hepatic OATP1B in one shot and aligns 100% with ICH M12.",
+        "whyItWorksZh": "方案无懈可击，既省去了单独做匹伐他汀试验的开销，又绝不会在 NDA 审评时被 FDA 挑出 BCRP 漏洞。",
+        "pitfallToAvoidZh": "确保受试者筛查或事后分析涵盖 SLCO1B1 c.521T>C 与 ABCG2 c.421C>A 基因型，以免偶发纯合突变扭曲 DDI 点估计。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Phase 2 Protocol & EOP1 Strategy — Decoupling OATP1B (CP-I) vs. Intestinal BCRP (Rosuvastatin)",
+      "templateType": "Clinical Pharmacology Transporter DDI Strategy Memo",
+      "contentEn": "Transporter DDI Risk Stratification & Clinical Plan (MET-605, ICH M12 Compliant):\n1. Hepatic OATP1B1/1B3 De-Risking: Despite static in vitro R-values >1.1, Phase 1 MAD plasma Coproporphyrin-I (CP-I) AUCR remained <1.25 at both clinical (100 mg QD: 1.12) and supratherapeutic (300 mg QD: 1.18) exposures, excluding clinically meaningful OATP1B1/1B3 inhibition.\n2. Intestinal BCRP Assessment: Because CP-I is insensitive to BCRP and MET-605 exhibits Igut/IC50 = 48 for BCRP, a dedicated single-dose rosuvastatin (10 mg) DDI study with embedded regulatory-validated CP-I profiling and SLCO1B1/ABCG2 genotyping will be conducted in parallel with Phase 2 initiation.\n3. Interim Phase 2 Concomitant Statin Guidance: Non-BCRP-dependent statins are permitted at standard doses; rosuvastatin is capped at ≤10 mg QD pending clinical DDI readout.",
+      "usageNotesZh": "适用于体外同时呈 OATP1B 与 BCRP 阳性的口服心血管代谢/肿瘤新药 EOP1 及 Phase 2 方案撰写。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C32-1",
+      "title": "ICH M12 Final Guideline: Drug Interaction Studies (Endogenous Biomarkers & BCRP/OATP1B Evaluation)",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "ICH / U.S. FDA",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+    },
+    {
+      "id": "CIT-C32-2",
+      "title": "FDA USPI for Crestor (rosuvastatin calcium), NDA 021366 — Clinical Pharmacology & Transporter DDI",
+      "sourceType": "USPI_LABEL",
+      "publisher": "U.S. FDA CDER",
+      "year": 2003,
+      "identifier": "NDA 021366",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2003/21-366_Crestor.cfm"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

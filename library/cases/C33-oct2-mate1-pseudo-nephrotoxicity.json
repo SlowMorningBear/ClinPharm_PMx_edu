@@ -1,0 +1,251 @@
+{
+  "id": "C33",
+  "order": 33,
+  "wave": 6,
+  "titleZh": "OCT2/MATE1“假性肾毒性”排雷战：碘海醇 mGFR 与胱抑素 C 如何保住核心剂量并改写 USPI？",
+  "titleEn": "OCT2/MATE1 Pseudo-Nephrotoxicity: Using Iohexol mGFR & Cystatin C to Rescue Dose Intensity & USPI",
+  "subtitleZh": "靶向激酶抑制剂在 Phase 1b 首个 28 天周期内 82% 患者血肌酐飙升 25%–38%，DSMB 警告触发 2 级肾毒自动减量——如何铁证“仅抑制肾小管分泌而无真实 GFR 下降”并防止误杀核心疗效剂量？",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 22,
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Clinical Development (MD)",
+    "Preclinical / DMPK / Tox",
+    "Regulatory Affairs / FDA",
+    "Biostatistics"
+  ],
+  "tags": [
+    "OCT2 / MATE1",
+    "Pseudo-Nephrotoxicity",
+    "Serum Creatinine",
+    "Iohexol mGFR",
+    "Cystatin C",
+    "Metformin DDI"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的口服肿瘤激酶抑制剂 ONC-318 及其 DSMB 紧急邮件为综合美国肿瘤药企 OCT2/MATE1 抑制剂临床研发常见危机构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Verzenio（abemaciclib, NDA 208716，首周期肌酐升高 15%–40%、碘海醇 mGFR 与胱抑素 C 不变）及 Tivicay（dolutegravir, NDA 204790）均为已验证 FDA 真实先例。",
+  "learningObjectivesZh": [
+    "掌握内源性肌酐经肾小球滤过（~80%–85%）叠加肾小管基底膜 OCT2 与顶膜 MATE1/MATE2-K 主动分泌（~15%–20%）的双通路排泄生理机制。",
+    "识别 OCT2/MATE1 强抑制剂导致的“假性急性肾损伤（Pseudo-AKI）”临床特征（给药数日内可逆性升高 15%–40%、停药迅速恢复、无蛋白尿或 BUN/胱抑素 C 升高），防止 DSMB 误触发不必要的停药或剂量下调。",
+    "学会设计外源性碘海醇（Iohexol）清除率 + 血清胱抑素 C（Cystatin C）专用临床药理机制研究，并同步闭环二甲双胍（Metformin）OCT2/MATE1 DDI 与 FDA 2024 肾损指南要求。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Chair, Independent Data Safety Monitoring Board (DSMB) — ONC-318 Phase 1b/2 Oncology Trial",
+    "recipient": "Oncology Clinical Lead, Clinical Pharmacology Lead, Safety VP",
+    "subject": "SAFETY ALERT — ONC-318 150 mg BID: 82% incidence of serum creatinine elevation (+25% to +38%, Grade 1–2 AKI) in Cycle 1; DSMB recommends immediate dose reduction to 100 mg BID!",
+    "timestamp": "Thu 04:45 PM EST • Cycle 1 Safety Review",
+    "urgencyTag": "DSMB Dose-Cut Crisis",
+    "bodyEn": "Dear ONC-318 Clinical Team,\n\nDuring today's Cycle 1 safety review of ONC-318 (150 mg orally BID, CDK/kinase inhibitor, >90% hepatic CYP3A4 clearance, <3% renal excretion):\n\n- 28 of 34 patients (82%) experienced a rapid 25% to 38% rise in serum creatinine (SCr) within Days 7–21, dropping CKD-EPI creatinine-based eGFR from ~85 to ~60 mL/min/1.73m².\n- 9 patients met CTCAE Grade 2 creatinine criteria (>1.5× baseline) and investigators automatically held or reduced ONC-318 to 100 mg BID — threatening tumor target coverage!\n- Interestingly, urinalysis is completely bland (no proteinuria/casts), BUN is unchanged, and SCr returned to baseline within 5 days whenever drug was held.\n\nIn vitro DMPK data just arrived showing ONC-318 potently inhibits OCT2 (IC50 = 0.18 µM) and MATE1/MATE2-K (IC50 = 0.09 µM) at clinical unbound Cmax (~0.45 µM). DSMB wants an emergency response within 72 hours before halting 150 mg BID enrollment!",
+    "walkthroughZh": "口服靶向抗肿瘤药 ONC-318（150 mg BID，主要经肝代谢，肾排泄 <3%）在 Phase 1b/2 第一个周期拉响红色警报：82% 受试者血肌酐暴涨 25%–38%，大量研究者按 CTCAE 2 级肌酐标准自动停药或砍剂量到 100 mg BID，DSMB 更是发来最后通牒准备叫停 150 mg BID 核心有效剂量！但细看化验单却破绽百出：尿检完全正常、尿素氮 BUN 纹丝不动、一停药 5 天肌酐立马回落——叠加刚出炉的体外强效 OCT2/MATE1 抑制数据，这正是临床药理史上最经典的“假性肾毒性（Pseudo-Nephrotoxicity）”！",
+    "assetProfile": [
+      {
+        "label": "Asset & Elimination",
+        "value": "ONC-318 • Oral Targeted Kinase Inhibitor, 150 mg BID (>90% hepatic CYP3A4; <3% renal excretion)"
+      },
+      {
+        "label": "Renal Transporter Inhibition",
+        "value": "OCT2 IC50 = 0.18 µM | MATE1/2-K IC50 = 0.09 µM vs Clinical Cu,max = 0.45 µM (Imax,u/IC50 = 2.5–5.0)"
+      },
+      {
+        "label": "Cycle 1 Lab Paradox",
+        "value": "SCr +25%–38% in 82% patients (reversible in 5 d), while BUN, urinalysis & tubular markers normal"
+      },
+      {
+        "label": "Clinical Stakes",
+        "value": "Automatic CTCAE SCr dose cuts to 100 mg BID risk losing >35% target engagement & PFS efficacy"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "DSMB 要求 72 小时内回复是否将核心剂量从 150 mg BID 强制下调至 100 mg BID——临床药理团队应拿出怎样的机制证据与临床行动组合来力挽狂澜？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Senior Medical Director, Oncology",
+        "quoteEn": "If we cut from 150 mg BID to 100 mg BID just because of a lab artifact, we will underdose our pivotal Phase 3 and lose to standard of care! Yet investigators won't stop holding drug unless we rewrite the protocol's renal monitoring rules with a credible non-creatinine marker!",
+        "subtextZh": "医学总监渴望保住 150 mg BID 疗效剂量，但需要给一线研究者一套清晰安全、防漏诊真性肾衰的替代监测工具。",
+        "validConcernZh": "必须在方案中立即引入血清胱抑素 C（Cystatin C）与 BUN 作为肾功能判定依据，区分良性肌酐升高与偶发真实 AKI。",
+        "blindSpotZh": "单凭 Cystatin C 虽能解燃眉之急，但要彻底说服 FDA 豁免 USPI 肾毒性警告，最好配套开展 1 项小样本外源性金标准碘海醇（Iohexol）mGFR 临床药理研究。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director, DMPK & Toxicology",
+        "quoteEn": "Our 13-week GLP rat and dog tox studies showed ZERO renal tubular histopathology even at 5× clinical exposure! Plus, with Cu,max/IC50 = 5 for MATE1, don't forget this ALSO means ONC-318 will cause a real DDI with metformin and dofetilide!",
+        "subtextZh": "毒理与 DMPK 给出双份关键情报：动物组织学零肾毒，但强效 OCT2/MATE1 抑制必然引发二甲双胍/多非利特真实临床 DDI！",
+        "validConcernZh": "绝不能只顾着证明肌酐是假性升高而忘了同步管理合并二甲双胍（糖尿病肿瘤患者极常见）或多非利特（致命尖端扭转室速风险）的临床 DDI。",
+        "blindSpotZh": "需协助临床药理估算 OCT2/MATE1 抑制导致肌酐分泌阻断的理论上限（约 20%–35% SCr 涨幅），用以界定“何时超出假性范围需警惕真性 AKI”。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "VP, Oncology Regulatory Affairs",
+        "quoteEn": "FDA Oncology and OCP know the Verzenio (abemaciclib) and Tivicay (dolutegravir) precedents by heart! If we bring iohexol mGFR + cystatin C data plus a clean metformin DDI study, FDA will let us write protective Section 12.2 wording instead of a nephrotoxicity warning!",
+        "subtextZh": "法规部直接对标 FDA 历史标杆，指明通往“零肾毒警告标签”的最短路径。",
+        "validConcernZh": "必须区分两个监管交付件：（1）证明真实 GFR 无下降（碘海醇 + 胱抑素 C）；（2）评估真实肾损患者使用 ONC-318 的 PK 影响（符合 FDA 2024 肾损指南，尽管肾排泄 <3% 仍可借 PopPK 评估轻中度肾损）。",
+        "blindSpotZh": "提醒团队：千万不要在未排除真实肾损前盲目忽略所有肌酐翻倍（>2× 基线）的患者。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：72 小时内向 DSMB 递交 OCT2/MATE1 机制包维持 150 mg BID + 紧急修订方案以血清胱抑素 C（eGFR_cys）与 BUN 替代孤立 SCr 判定停药 + 启动 1 项健康人“碘海醇 mGFR + 胱抑素 C + 二甲双胍 DDI”联合临床药理研究",
+        "summaryZh": "整合 GLP 零肾毒组织学与体外 OCT2/MATE1 抑制参数说服 DSMB 保留 150 mg BID，立刻以胱抑素 C/BUN 建立真性 AKI 防线并禁止窄窗阳离子药多非利特，同时用单次二合一健康人试验一次性铁证真实 GFR 无损并定标二甲双胍 DDI。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 复刻 Verzenio（abemaciclib, NDA 208716）与 Tivicay（dolutegravir, NDA 204790）的 FDA 审评制胜先例，同时精准满足 ICH M12 (2024) OCT2/MATE1 DDI 与 FDA 2024 肾损指南要求。",
+        "scientificCritiqueZh": "以外源性金标准碘海醇 mGFR 与胱抑素 C 铁证真实肾小球滤过率无损，并将机制验证与二甲双胍 DDI 巧妙整合于同一健康人试验中，兼顾最高科学严谨度与资源效率。",
+        "crossFunctionalImpactZh": "迅速稳定 DSMB 与研究者信心、捍卫 150 mg BID 核心疗效剂量强度，并为 NDA 赢得免除肾毒性警告的 USPI 12.2 节保护文案。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采纳 DSMB 建议先将全队列降至 100 mg BID 并在方案中保留原有血肌酐 CTCAE 2 级停药规则，同时启动一项在肿瘤患者中采集 24 小时肌酐清除率（24h Urine CrCl）的亚组研究",
+        "summaryZh": "先按 DSMB 审慎建议下调剂量至 100 mg BID 以快速解除安全暂停风险，并通过收集患者 24 小时尿肌酐清除率验证肾功能。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "双重药理误判：（1）即便降至 100 mg BID（Cu,max ≈ 0.30 µM），仍超 MATE1 IC50（0.09 µM）三倍以上，血肌酐照样升高 20%–30% 并继续触发 CTCAE 停药，白白牺牲 33% 抗肿瘤目标覆盖；（2）24 小时尿肌酐清除率（CrCl）同样依赖肾小管肌酐主动分泌！抑制 OCT2/MATE1 会让尿 CrCl 与血 eGFR 一起同步假性下降，完全无法证明真实 GFR 无损！",
+        "scientificCritiqueZh": "误把同样受肌酐分泌干扰的 24 小时尿 CrCl 当成了不依赖肌酐的真 GFR 金标准（碘海醇/菊粉/胱抑素 C）。",
+        "crossFunctionalImpactZh": "既未解决 DSMB 疑虑，又严重削弱关键肿瘤试验的剂量强度与 PFS 胜算。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：向 DSMB 提交 GLP 动物零肾毒报告与文献先例申请直接将 1–2 级血肌酐升高豁免于停药规则之外，仅在方案中加测胱抑素 C，但免除健康人碘海醇 mGFR 与二甲双胍临床 DDI 试验（拟借 PBPK 预测 DDI）",
+        "summaryZh": "在肿瘤患者队列中靠胱抑素 C 替代肌酐监测以保住 150 mg BID，并用 PBPK 模型替代专门的碘海醇 mGFR 与二甲双胍健康人临床药理试验以压缩预算。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "半吊子策略在 NDA 审评存在明显短板：（1）胱抑素 C 在肿瘤患者中易受高细胞周转、皮质激素及甲状腺功能干扰，FDA 在 Verzenio 等审评中高度看重外源性碘海醇清除率这一“零内源干扰”的 mGFR 金标准来支撑豁免肾毒警告；（2）Cu,max/IC50 = 5 的强效 MATE1/OCT2 抑制在 ICH M12 下属高置信度临床 DDI 信号，目前纯 PBPK 预测 OCT2/MATE1 肾小管分泌 DDI 尚未被 FDA 普遍认可用于替代临床二甲双胍试验！",
+        "scientificCritiqueZh": "错失了仅用 1 项 20 例健康人试验同时斩获“碘海醇 mGFR 金标准 + 二甲双胍实测 DDI”的超高性价比机会。",
+        "crossFunctionalImpactZh": "在 NDA 审评中极易收到补做二甲双胍 DDI 或附加肾脏监测警告的发补要求。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：暂停 Phase 1b/2 入组 4 个月，优先按 FDA 2024 肾损指南完成一项轻/中/重度慢性肾脏病（CKD）专病受试者的肾功能不全 PK 试验，以证明肾损不影响 ONC-318 自身暴露",
+        "summaryZh": "立即暂停肿瘤入组，优先开展标准分期慢性肾脏病受试者的药物代谢动力学研究，从器官功能不全维度向 DSMB 论证肾脏安全性。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "典型的“答非所问（Wrong Question）”：肾损 PK 试验（FDA 2024 肾损指南）回答的是“肾功能差的患者体内药物暴露会不会升高”（由于 ONC-318 肾排泄 <3%，轻中度肾损大概率不影响 PK），而 DSMB 追问的是“药物会不会损伤健康肾脏的真实 GFR”！两者方向完全相反！",
+        "scientificCritiqueZh": "混淆了“肾损伤对药物 PK 的影响（Renal Impairment PK）”与“药物对肾小管肌酐转运体的药效/安全影响（OCT2/MATE1 Pseudo-AKI）”。",
+        "crossFunctionalImpactZh": "无谓叫停肿瘤入组 4–6 个月，耗费巨资却丝毫没有回应 DSMB 关于 150 mg BID 是否伤肾的核心质询。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "organ_impairment_label",
+    "simulatorTitleZh": "OCT2/MATE1 肌酐分泌阻断（假性 eGFR 下降）vs 真实肾功能受损暴露模拟对比",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：对比低肾排泄药物（fe < 5%）在“假性 eGFR 降至 60”与“真实中度肾损”下的真实暴露变化",
+        "instructionZh": "在模拟器中设定药物经肾脏原形排泄比例极低（fe ≈ 0.03，主要经肝 CYP3A4 清除），观察即便 eGFR 从 90 降至 60 甚至 45 mL/min，系统暴露（AUC）变化微乎其微——与仅凭血肌酐误减剂量的危害形成鲜明对照！",
+        "takeawayZh": "对于主要经肝脏清除的小分子抗肿瘤药，不仅血肌酐升高本身是 OCT2/MATE1 假象，即便存在轻中度真实肾损也无需减量；盲目按 SCr 降剂量纯属双重失误！"
+      },
+      {
+        "title": "实验 2：模拟高肾排泄合并用药（如二甲双胍 fe ≈ 1.0 且高度依赖 OCT2/MATE1 分泌）的真实 DDI 暴露风险",
+        "instructionZh": "将模拟器切至高肾排泄药物特征（fe ≈ 0.90–1.0），观察当肾小管主动分泌清除被抑制 50%–60% 时，受害药物系统 AUC 的真实大幅爬升。",
+        "takeawayZh": "肌酐升高虽为“假性肾毒”，但它却是体内强效 OCT2/MATE1 抑制的“真实活体警报”——提示必须高度防范二甲双胍（乳酸性酸中毒）与多非利特（心律失常）的真实 DDI！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "内源性肌酐总肾清除率（滤过 + 主动分泌）与 OCT2/MATE1 抑制后的稳态血肌酐升幅",
+        "latex": "CL_{\\text{Cr}} = \\text{GFR} + \\frac{CL_{\\text{sec},0}}{1 + C_u / K_{i,\\text{OCT2/MATE1}}}, \\qquad \\frac{\\text{SCr}_{\\text{on-drug}}}{\\text{SCr}_{\\text{baseline}}} = \\frac{\\text{GFR} + CL_{\\text{sec},0}}{\\text{GFR} + CL_{\\text{sec,inhibited}}}",
+        "variablesZh": [
+          "\\text{GFR}：真实肾小球滤过率（不受 OCT2/MATE1 抑制影响，由碘海醇清除率或胱抑素 C 准确测定）",
+          "CL_{\\text{sec},0}：基线肾小管 OCT2/MATE1 主动分泌肌酐清除率（在肾功正常者中约占总 CL_Cr 的 15%–25%）",
+          "\\text{SCr}_{\\text{on-drug}} / \\text{SCr}_{\\text{baseline}}：当主动分泌被完全阻断且肌酐生成速率不变时，血肌酐稳态比值上限约 1.18–1.35×（对应 +18%–35% 良性升幅）"
+        ],
+        "interpretationZh": "因为肌酐约 20% 靠主动分泌排泄，即使真实 GFR 纹丝不动，完全阻断 OCT2/MATE1 也会令稳态血肌酐自动抬升 ~25%–35%（并因血肌酐半衰期约 4–8 小时在给药 2–4 天达新稳态，停药数日内完全恢复）；若患者血肌酐涨幅超过 50%–100% 且伴随胱抑素 C 升高，则提示叠加了真实 AKI！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "OCT2/MATE1 肌酐分泌抑制 vs 碘海醇 mGFR 定量解耦模型（R）",
+        "purposeZh": "根据临床实测血浆游离浓度与 OCT2/MATE1 IC50，预测不同基线 GFR 下良性肌酐最大涨幅，辅助制定临床方案“真/假 AKI”警戒线。",
+        "code": "# Predict benign SCr fold-increase from OCT2/MATE1 tubular secretion inhibition\npredict_pseudo_scr <- function(gfr = 90, f_sec = 0.22, cu_uM = 0.45, ki_uM = 0.09) {\n  cl_cr_base <- gfr / (1 - f_sec)\n  cl_sec0    <- cl_cr_base - gfr\n  cl_sec_inh <- cl_sec0 / (1 + cu_uM / ki_uM)\n  cl_cr_drug <- gfr + cl_sec_inh\n  scr_ratio  <- cl_cr_base / cl_cr_drug\n  egfr_fake  <- gfr * (1 / scr_ratio)^1.20 # approx CKD-EPI SCr power drop\n  data.frame(True_mGFR = gfr, Benign_SCr_Ratio = round(scr_ratio, 3),\n             Apparent_SCr_eGFR = round(egfr_fake, 1))\n}\n\n# Evaluate at 150 mg BID (Cu = 0.45 uM) vs 100 mg BID (Cu = 0.30 uM)\nrbind(\n  cbind(Dose = \"150 mg BID\", predict_pseudo_scr(cu_uM = 0.45)),\n  cbind(Dose = \"100 mg BID\", predict_pseudo_scr(cu_uM = 0.30))\n)"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "血肌酐升高绝非真实肾损伤的同义词。通过第一时间整合毒理组织学、体外 OCT2/MATE1 抑制参数与临床可逆性特征安抚 DSMB，修订方案改用胱抑素 C 护航 150 mg BID 核心剂量，并开展“碘海醇 mGFR + 二甲双胍 DDI”二合一健康人临床药理研究，团队可完美复刻 Verzenio（abemaciclib）与 Tivicay（dolutegravir）的监管胜局，为产品赢得清白的 USPI 肾脏安全标签。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 72 小时紧急回复 DSMB 并修订方案肾功监测标准",
+        "detailZh": "向 DSMB 递交 OCT2/MATE1 假性肌酐升高机理简报（对标 Verzenio/Tivicay），立即在 Phase 1b/2 方案中增加血清胱抑素 C（eGFR_cys）和 BUN 同步检测：只要胱抑素 C 与尿检正常，孤立性 1–2 级血肌酐升高不触发停药或减量。",
+        "deliverable": "DSMB Mechanistic Briefing & Protocol Amendment (Cystatin C Algorithm)"
+      },
+      {
+        "stepTitle": "2. 开展“碘海醇 mGFR + 胱抑素 C + 二甲双胍 DDI”联合临床药理研究",
+        "detailZh": "在 20–24 例健康受试者中对比基线与 ONC-318 150 mg BID 稳态下的静脉碘海醇血浆清除率（真 GFR 金标准）、血清胱抑素 C、血肌酐及口服二甲双胍 500 mg PK，单次试验一举解决“无真实肾毒证明”与“OCT2/MATE1 临床 DDI 定标”两大 NDA 核心问题。",
+        "deliverable": "Iohexol mGFR & Metformin Clinical Pharmacology Study Report"
+      },
+      {
+        "stepTitle": "3. 锁定 USPI 第 12.2 节保护性机制说明与第 7 节精准 DDI 指导",
+        "detailZh": "在 NDA 中引用碘海醇 mGFR 90% CI 落在 80%–125% 的铁证，争取免除 Warnings & Precautions 中的肾毒性条款，并在 USPI 12.2 节写明“建议采用非肌酐依赖指标（BUN/胱抑素 C）评估疑似肾损”，同时在第 7 节规范二甲双胍/多非利特合用管理。",
+        "deliverable": "NDA Section 12.2 Pseudo-Creatinine & Section 7 OCT2/MATE1 Labeling Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "Verzenio（abemaciclib, NDA 208716，2017 年获批）与 Tivicay（dolutegravir, NDA 204790，2013 年获批）已成为 FDA 审评 OCT2/MATE1 抑制剂的教科书先例：Verzenio 在几乎全部患者中引起首周期 15%–40% 可逆性肌酐升高，正是因为礼来前瞻性拿出了碘海醇清除率与胱抑素 C 零变化的临床铁证，FDA 不仅未将其列为肾毒警告，还在 USPI 明确教育肿瘤科医生改用胱抑素 C 评估肾功以保护 150 mg BID 疗效剂量；与此同时，FDA 在 ICH M12 审评中必定同步追问二甲双胍及窄窗阳离子药物的 DDI 风险，二合一临床药理研究是最讨审评官欢心的满分答卷。",
+    "relatedPrecedentIds": [
+      "P27-ABEMACICLIB-OCT2"
+    ],
+    "relatedGuidanceIds": [
+      "G04-ICH-M12-2024",
+      "G11-FDA-RENAL-2024",
+      "G17-FDA-LABELING-2016",
+      "G03-FDA-OPTIMUS-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用定量模拟向医学总监和 DSMB 证明“减量到 100 mg 根本消不掉肌酐升高，只会白丢疗效”",
+        "whatToSayEn": "Even if we cut the dose to 100 mg BID, unbound Cmax (~0.30 µM) is still >3× our MATE1 IC50 (0.09 µM) — so serum creatinine will still rise ~22% while we sacrifice 33% of tumor coverage! Just like Verzenio (abemaciclib), adding Cystatin C and BUN to the protocol immediately protects real patient safety while preserving 150 mg BID.",
+        "whyItWorksZh": "一语道破“减量既治不了肌酐假象又毁掉疗效”的致命真相，医生与 DSMB 瞬间豁然开朗。",
+        "pitfallToAvoidZh": "切勿宣称“绝对不会发生肾损伤”——务必配套设立胱抑素 C 升高或 SCr >2× 基线的真实 AKI 兜底拦截规则。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "把 GLP 无肾毒证据与二甲双胍/多非利特真实 DDI 预警打包进同一个健康人试验",
+        "whatToSayEn": "Our benign SCr rise is actually an in vivo readout confirming potent clinical OCT2/MATE1 inhibition. Let's combine iohexol mGFR, Cystatin C, and a 500 mg metformin probe arm into a single 20-subject clinical pharmacology study so we simultaneously clear renal safety and quantify the metformin DDI under ICH M12.",
+        "whyItWorksZh": "用最省钱高效的二合一设计把 DMPK 最关心的转运体 DDI 与安全部门最关心的 mGFR 一次解决。",
+        "pitfallToAvoidZh": "注意多非利特（Dofetilide）等经 OCT2/MATE1 排泄的窄治疗窗抗心律失常药应在方案中立即列为禁用合用药，勿做人体强行联用。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "对标 Verzenio 与 Tivicay 精确 USPI 文案，主动规划 FDA 2024 肾损评估包",
+        "whatToSayEn": "We have two gold-standard FDA precedents — Verzenio (NDA 208716) and Tivicay (NDA 204790) — where iohexol clearance + Cystatin C secured protective USPI Section 12.2 language without a nephrotoxicity warning. Let's align with FDA at EOP2 on this joint iohexol/metformin study plus PopPK evaluation of mild/moderate renal impairment.",
+        "whyItWorksZh": "拿 FDA 自己批过的权威先例说话，法规沟通阻力最小、通过率最高。",
+        "pitfallToAvoidZh": "不要把“不引起真性肾毒”和“免做肾损 PK 评估”混为一谈；仍需按 FDA 2024 肾损指南通过 PopPK 或缩减肾损研究确认重度肾损对母药/代谢物暴露的影响。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "DSMB Emergency Response & Protocol Amendment — OCT2/MATE1 Pseudo-Creatinine Management",
+      "templateType": "DSMB Mechanistic Safety Response Memo",
+      "contentEn": "Executive Summary — ONC-318 Cycle 1 Serum Creatinine Elevation (OCT2/MATE1 Mechanism):\n1. Mechanistic Basis: ONC-318 is a potent inhibitor of renal tubular creatinine transporters OCT2 (IC50 = 0.18 µM) and MATE1/MATE2-K (IC50 = 0.09 µM) at clinical unbound exposures (Cu,max = 0.45 µM), while exhibiting zero renal histopathology in 13-week GLP rat/dog toxicology studies up to 5× clinical exposure.\n2. Clinical Consistency with Benign Secretion Blockade: Observed Cycle 1 SCr increases (+25% to +38%) are fully reversible within 5 days of interruption, accompanied by normal BUN and bland urinalysis — matching FDA precedents for abemaciclib (Verzenio) and dolutegravir (Tivicay).\n3. Immediate Risk Mitigation & Confirmatory Study: Sponsor requests maintaining 150 mg BID under an urgent protocol amendment mandating Cystatin C (eGFR_cys) and BUN monitoring for any SCr elevation >1.5× baseline, alongside a dedicated healthy-volunteer iohexol mGFR + metformin DDI study.",
+      "usageNotesZh": "适用于遭遇 OCT2/MATE1 假性血肌酐升高危机的肿瘤/抗感染/免疫新药 DSMB 紧急回复与方案修订。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C33-1",
+      "title": "FDA Multi-Discipline Review & USPI for Verzenio (abemaciclib), NDA 208716 — OCT2/MATE1 Creatinine & Iohexol mGFR",
+      "sourceType": "USPI_LABEL",
+      "publisher": "U.S. FDA CDER",
+      "year": 2017,
+      "identifier": "NDA 208716",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2017/208716Orig1s000TOC.cfm"
+    },
+    {
+      "id": "CIT-C33-2",
+      "title": "FDA Final Guidance: Pharmacokinetics in Patients with Impaired Renal Function — Study Design, Data Analysis, and Impact on Dosing",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-patients-impaired-renal-function-study-design-data-analysis-and-impact-dosing-and"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

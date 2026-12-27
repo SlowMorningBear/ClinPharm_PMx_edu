@@ -1,0 +1,262 @@
+{
+  "id": "C47",
+  "order": 47,
+  "wave": 8,
+  "titleZh": "窄治疗窗心肌肌球蛋白抑制剂实战：CYP2C19 弱代谢慢蓄积、免 TDM 超声滴定模拟与 REMS 黑框博弈",
+  "titleEn": "Narrow-TI Cardiac Myosin Inhibitor: CYP2C19 PM Slow Accumulation, Echo-Only Titration Modeling & REMS Risk Mitigation",
+  "subtitleZh": "梗阻性肥厚型心肌病口服新药（MYO-612）75% 经 CYP2C19 代谢，弱代谢型（PM）AUC 暴涨 3.4 倍且半衰期延至 23 天！III 期依赖血药浓度 TDM 滴定，商业团队哀嚎 TDM 无法落地，FDA 却因 LVEF <50% 延迟心衰风险步步紧逼——如何用 PopPK/PD 虚拟试验打造纯超声滴定 + REMS 算法？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 25,
+  "phases": [
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Cardiometabolic",
+  "functionalGroups": [
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Commercial / Medical Affairs",
+    "Preclinical / DMPK / Tox"
+  ],
+  "tags": [
+    "CYP2C19 Pharmacogenomics",
+    "Narrow Therapeutic Index",
+    "LVEF Systolic Dysfunction",
+    "REMS Titration Algorithm",
+    "Clinical Trial Simulation",
+    "Long Half-Life Accumulation"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的心血管肌球蛋白抑制剂 MYO-612 与 NDA 审评期 IR 博弈为综合美国心血管创新药审评经典挑战设计的教学情景（Illustrative Composite Scenario）；Act 4 所引 Camzyos（mavacamten, NDA 214998, 2022.04.28 获批，CYP2C19 fm ~74%，PM AUC +241%/~3.4×，半衰期 6–9 天 vs 23 天，LVEF <55% 禁启 / <50% 停药及 Camzyos REMS）与 FDA PGx/ICH M12 指南均为已验证真实监管事实。",
+  "learningObjectivesZh": [
+    "深入理解“高 fm,CYP2C19（~74%）+ 长半衰期（NM 7 天 vs PM 23 天）+ 窄治疗窗”三重叠加导致的延迟性稳态蓄积毒性机理（前 4–8 周远未达稳态，心衰风险往往在数月后爆发）。",
+    "掌握如何运用 PopPK–LVOT 梯度–LVEF 联合暴露-效应与大规模临床试验模拟（CTS），将在 III 期依赖中心实验室 TDM 的复杂方案安全转化为社区心内科可执行的“纯超声心动图滴定算法”。",
+    "平衡美国 FDA（纯超声表型滴定 + 严格 REMS + 禁用中/强效 CYP2C19/3A4 抑制剂）与欧盟 EMA（强制给药前 CYP2C19 基因检测分型起始）之间的跨区域药物基因组监管差异。"
+  ],
+  "act1Trigger": {
+    "artifactType": "FDA_IR",
+    "sender": "U.S. FDA CDER — Division of Cardiology and Nephrology & Office of Clinical Pharmacology (OCP)",
+    "recipient": "Sponsor Clinical Pharmacology, Pharmacometrics, Cardiology Medical & Regulatory Affairs (MYO-612 NDA)",
+    "subject": "NDA Mid-Cycle Information Request: Elimination of Therapeutic Drug Monitoring (TDM), CYP2C19 Poor Metabolizer Delayed LVEF <50% Risk & Proposed REMS Titration",
+    "timestamp": "Fri 03:45 PM EST • NDA Month 6 Mid-Cycle IR (14-Day Response)",
+    "urgencyTag": "NDA REMS & Label Crisis",
+    "bodyEn": "FDA Clinical Pharmacology & Cardiology Mid-Cycle IR — MYO-612 (Oral Cardiac Myosin Inhibitor for oHCM):\n\n1. Removal of PK/TDM Monitoring: Your pivotal Phase 3 trial titrated MYO-612 (2.5–15 mg QD) using BOTH plasma concentration (TDM target 350–700 ng/mL) and echocardiographic Valsalva LVOT gradient / LVEF. Your proposed USPI eliminates plasma TDM completely and relies solely on echocardiography.\n2. CYP2C19 PM Slow Accumulation Hazard: MYO-612 is ~74% metabolized by CYP2C19. In CYP2C19 poor metabolizers (PMs), AUCinf increases ~3.4-fold (+241%) and terminal t1/2 prolongs from ~7 days (NM) to ~23 days (reaching steady state only after 3.5–4 months!). Starting ungenotyped PMs at 5 mg QD without PK monitoring raises grave concern for delayed systolic heart failure (LVEF <50%) after Week 12.\n3. Agency Request: Provide quantitative PopPK/PD clinical trial simulations across 10,000 virtual patients (stratified by CYP2C19 phenotype and concomitant moderate/strong CYP2C19/3A4 inhibitors) proving that your echo-only titration algorithm (with LVEF <55% initiation gate and <50% interruption rule) achieves non-inferior safety to TDM-guided dosing — otherwise we will require mandatory pre-treatment CYP2C19 genotyping or commercial plasma TDM.",
+    "walkthroughZh": "梗阻性肥厚型心肌病重磅口服小分子（MYO-612）在 NDA 第 6 个月收到 FDA 心血管部与临床药理部（OCP）的致命期中 IR！核心矛盾直戳要害：III 期临床是用“血药浓度 TDM + 超声心动图”双轨滴定做出来的，但拟定美国说明书想彻底拿掉 TDM；而该药 74% 走 CYP2C19，弱代谢型（PM）AUC 暴涨 3.4 倍且半衰期长达 23 天（要吃 3.5–4 个月才达稳态）！FDA 发出最后通牒：14 天内交出覆盖各 CYP2C19 基因型与 DDI 抑制剂的万人 PopPK/PD 临床试验模拟，证明纯超声滴定 + REMS 算法能和 TDM 一样安全控住延迟性 LVEF <50% 心衰，否则强制商业化抽血 TDM 或入组前基因检测！",
+    "assetProfile": [
+      {
+        "label": "Mechanism & TI",
+        "value": "MYO-612 • Reversible Allosteric Cardiac Myosin Inhibitor | Target: reduce Valsalva LVOT <30 mmHg while keeping LVEF ≥50%"
+      },
+      {
+        "label": "CYP2C19 PGx Profile",
+        "value": "fm,CYP2C19 ≈ 74%, fm,CYP3A4 ≈ 18% | PM AUCinf +241% (~3.4×), Cmax +47%, t1/2 ~23 days (vs 6–9 days in NM)"
+      },
+      {
+        "label": "Dose Strengths",
+        "value": "2.5 mg, 5 mg (start), 10 mg, 15 mg PO QD capsules (no initiation if LVEF <55%; interrupt if LVEF <50%)"
+      },
+      {
+        "label": "Commercial Reality",
+        "value": "Commercial LC-MS/MS plasma TDM is operationally prohibitive in US community cardiology clinics"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 FDA 14 天期中 IR 质询：如何在不陷入商业化 TDM 泥潭的前提下，科学防住 CYP2C19 PM 长达 23 天半衰期导致的延迟性 LVEF <50% 收缩性心衰风险？",
+    "stakeholders": [
+      {
+        "group": "Commercial / Medical Affairs",
+        "personaTitle": "VP, Cardiovascular Commercial Launch",
+        "quoteEn": "Cardiologists already do serial echocardiograms for every oHCM patient — an echo-guided REMS is completely workable! But mandatory central-lab plasma TDM before every refill would kill 70% of prescribing adoption overnight!",
+        "subtextZh": "商业团队明确划出商业生命线：超声随访是心内科日常标配，但商业 TDM 会彻底拖垮处方落地。",
+        "validConcernZh": "只要超声心动图本身就是药效（LVOT 压差）和毒性（LVEF）最直接的生理终点，就能绕开滞后的血药 TDM。",
+        "blindSpotZh": "忽视了若不在说明书中严管 CYP2C19/CYP3A4 抑制剂（如常见 OTC 奥美拉唑！）及设定严格的早期/稳态超声节点（Weeks 4, 8, 12 及每 12 周），PM 患者极易在不知情下掉入心衰深渊。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Senior Medical Director, Cardiology",
+        "quoteEn": "Look at the physiology: LVEF drops progressively in proportion to plasma concentration — it doesn't collapse overnight! If we mandate echo at Weeks 4, 8, and 12 (with immediate down-titration to 2.5 mg if LVOT <20 mmHg at Week 4/8 and strict hold if LVEF <50%), we catch PM over-accumulation EARLY!",
+        "subtextZh": "心血管医学总监指出超声下调触发器（LVOT <20 mmHg 即提前降阶至 2.5 mg）本身就是极灵敏的“功能性生物传感器”。",
+        "validConcernZh": "用早期超声 LVOT 过度压低作为“抢跑降量预警”，可在 LVEF 跌破 50% 之前就自动拦截高暴露弱代谢患者。",
+        "blindSpotZh": "必须用定量药理联合模型精确验证：在第 4、8、12 周及每 12 周监测下，PM 患者出现 LVEF <50% 甚至 <40% 的确切概率是多少，且须评估停药后 23 天超长洗脱期的心功能恢复速度。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director, Clinical DDI & Pharmacogenomics",
+        "quoteEn": "Don't forget phenoconversion! Even a CYP2C19 normal metabolizer taking OTC omeprazole (moderate CYP2C19 inhibitor) or fluconazole becomes a functional poor metabolizer! Our REMS and Section 4/7 MUST contraindicate moderate-to-strong CYP2C19 inhibitors and strong CYP3A4 inhibitors!",
+        "subtextZh": "DMPK/PGx 专家点出最隐蔽的“表型转化（Phenoconversion）”暗雷：OTC 奥美拉唑就能把正常人变成弱代谢者！",
+        "validConcernZh": "药房发药前通过 REMS 强制核查伴随用药清单（尤其 PPI、抗真菌药、大环内酯类），是堵住 DDI 诱发心衰的决定性闸门。",
+        "blindSpotZh": "对于合用弱效 CYP2C19 抑制剂或中效 CYP3A4 抑制剂患者，须通过 PBPK 给出清晰起始/减量方案（例如降一档剂量或从 2.5 mg 起始并加测 4 周后超声）。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接以 Phase 3 全队列低 LVEF <50% 发生率回复 FDA，主张将超声随访简化为基线、第 12 周及每 6 个月一次，并在 Section 7 对 CYP2C19 抑制剂仅作“慎用警告”而非 REMS 强制拦截",
+        "summaryZh": "依托 III 期总体良好耐受数据争取最轻量化的社区心内科标签，尽量减轻医生与药房的 REMS 运营摩擦。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "几乎必然触发 FDA 完整回应函（CRL）或被强加商业化 TDM 要求！在 CYP2C19 PM 半衰期 23 天（达稳态需 3.5–4 个月）叠加 OTC 奥美拉唑表型转化风险下，缺乏早期 W4/W8 超声抓手与 REMS 药房 DDI 拦截无法令 FDA 心血管部安心。",
+        "scientificCritiqueZh": "忽视了 III 期之所以安全正得益于严密 TDM + 频繁超声双重护航，抽掉 TDM 后若不同步强化早期超声触发与 DDI 拦截将直接暴露 PM 延迟心衰死角。",
+        "crossFunctionalImpactZh": "导致首创新药推迟上市 1–2 年或上市后爆发严重心衰黑天鹅事件。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：顺应 FDA 审评顾虑，在 USPI 与 REMS 中保留 III 期原版“中心实验室 LC-MS/MS 血药浓度 TDM + 超声心动图”双轨滴定方案，确保首轮按期获批",
+        "summaryZh": "完全复制 III 期已验证方案做到零桥梁风险，优先确保 PDUFA 顺利过关。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽能减少期中审评博弈，但并未发挥 FDA MIDD / ICH M15 鼓励通过高质量临床试验模拟简化临床监测路径的政策红利，且现实医疗中血药送检周期滞后（5–7 天出结果）未必比即时床旁超声更安全。",
+        "scientificCritiqueZh": "忽视了超声心动图 Valsalva LVOT 梯度与 LVEF 本身即是比血药浓度更贴近心肌药效与毒性的直接 PD 传感器。",
+        "crossFunctionalImpactZh": "强制商业血药 TDM 将重创美国社区心内科处方意愿，预计导致商业销售峰值缩水一半以上。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：统一把全美初始起始剂量从 5 mg QD 全面砍半降至 2.5 mg QD，并取消早期 W4/W8 超声提前降阶规则，依靠超低起步剂量自然兜底 CYP2C19 PM 安全风险",
+        "summaryZh": "以“人人按 PM 安全剂量起步”的保守一刀切策略回避基因型分层与复杂算法，简化处方门槛。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "因 95%+ 欧美患者为非弱代谢型（NM/RM/UM），全体从 2.5 mg 起步且无快速滴定机制将使绝大多数患者在前 3–6 个月长期处于亚治疗暴露、症状毫无改善，且 2.5 mg 在合用强效 CYP2C19/3A4 抑制剂时对 PM 仍可能发生超量蓄积，无法替代 REMS 拦截。",
+        "scientificCritiqueZh": "为了极少数 2–5% 高加索 PM 牺牲 95% 主体人群的早期临床起效速度，背离个体化精准滴定逻辑。",
+        "crossFunctionalImpactZh": "真实世界患者因前数月症状无改善导致极高早期停药率，严重损害临床口碑与续方率。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：递交覆盖 CYP2C19 基因型与 DDI 的万人 PopPK–LVOT–LVEF 仿真，以 5 mg 起始配合 W4/W8 LVOT <20 mmHg 提前降阶与 REMS 药房拦截替代美国商业 TDM",
+        "summaryZh": "以万人虚拟群体仿真用早期超声 LVOT 压差作为自动 PD 捕网拦截 CYP2C19 PM 慢蓄积，换取免除美国商业化 TDM，并以严格 REMS 药房拦截堵死表型转化 DDI 漏洞。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "精准复刻 Camzyos（mavacamten, NDA 214998）2022 年获批黄金路径，完美契合 FDA MIDD / ICH M15 仿真桥接、ICH M12 DDI 与全球 FDA/EMA PGx 双轨合规逻辑。",
+        "scientificCritiqueZh": "借助“W4/W8 LVOT <20 mmHg 提前降阶至 2.5 mg”机制在 23 天半衰期达稳态前自动卸载 PM 过量暴露，兼顾 95% 患者快速起效与 PM 安全兜底。",
+        "crossFunctionalImpactZh": "既彻底守住心衰安全底线，又成功免除致命的商业化血药 TDM，保障美国社区心内科高速商业放量。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "covalent_to_turnover",
+    "simulatorTitleZh": "长半衰期慢蓄积与靶点/心肌收缩压制稳态动力学模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：对比正常代谢（快清除）vs CYP2C19 弱代谢（长半衰期慢蓄积）的稳态压制深度",
+        "instructionZh": "先在较短血浆半衰期与中等剂量下观察稳态谷值靶点压制水平；随后将血浆半衰期调高至最大值（模拟 CYP2C19 PM 清除率暴跌导致半衰期延长 3 倍以上），观察血浆谷浓度持续爬坡、靶点/心肌肌球蛋白占有率飙升逼近 95%–100% 过度抑制红线！",
+        "takeawayZh": "弱代谢型清除率骤降导致药物在每日给药下数周至数月持续蓄积，如无提前降阶触发器，心肌收缩力（LVEF）必然在延迟阶段跌破 50% 安全线。"
+      },
+      {
+        "title": "实验 2：模拟早期降阶至 2.5 mg（减半剂量）如何将高暴露患者拉回安全治疗窗",
+        "instructionZh": "保持长半衰期（模拟 PM 患者），将每日剂量直接砍半（模拟第 4 周发现 LVOT <20 mmHg 后由 5 mg 提前下调至 2.5 mg），观察稳态占有率回落至温和有效区间，避免过度收缩抑制。",
+        "takeawayZh": "这正是 Camzyos 纯超声滴定算法最精妙的设计：无需等血药浓度报告，凭第 4/8 周超声 LVOT 压差提前降阶即可自动“卸载”CYP2C19 PM 的慢蓄积风险。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "CYP2C19 基因型蓄积比（Rac）与心肌 LVEF 暴露-效应联合方程",
+        "latex": "R_{\\text{ac},g} = \\frac{1}{1 - e^{-\\frac{\\ln 2}{t_{1/2,g}}\\cdot \\tau}}, \\quad \\text{LVEF}(t) = \\text{LVEF}_0 - \\frac{E_{\\max,\\text{LVEF}}\\cdot C_p(t)^{\\gamma}}{EC_{50,\\text{LVEF}}^{\\gamma} + C_p(t)^{\\gamma}}",
+        "variablesZh": [
+          "t_{1/2,g}：基因型依赖终末半衰期（NM ≈ 7 天 → R_{ac} ≈ 10.6；PM ≈ 23 天 → R_{ac} ≈ 33.7，达 90% 稳态需 ~76 天！）",
+          "C_p(t)：血浆药物浓度（PM 在相同 5 mg QD 下稳态浓度达 NM 的 ~3.4 倍，且停药洗脱同样极慢）",
+          "\\text{LVEF}(t)：左心室射血分数（基线通常 65–70%，血浆浓度持续超过 ~1,000 ng/mL 时 LVEF <50% 概率陡升）"
+        ],
+        "interpretationZh": "高达 33.7 倍的稳态蓄积因子解释了为何前 4 周看似平安无事的 PM 患者可能在 12–16 周爆发心衰，必须靠早期 LVOT <20 mmHg 预警降阶 + 持续超声 REMS 严防死守。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "mrgsolve (R)",
+        "title": "Mavacamten 类药物 CYP2C19 基因型蓄积与超声 LVOT/LVEF 滴定仿真模型（mrgsolve）",
+        "purposeZh": "用于比较 NM vs PM 患者在 5 mg QD 起始及第 4/8 周 LVOT <20 mmHg 提前降阶至 2.5 mg 下的 LVEF 轨迹与心衰风险。",
+        "code": "$PARAM KA = 1.2, V_F = 180.0, CL_NM = 0.65, CYP_PM = 0, LVOT0 = 75.0, LVEF0 = 68.0, EC50_LVOT = 280.0, EC50_LVEF = 1150.0\n$CMT GUT CENT\n$MAIN\n// CYP2C19 PM reduces CL by ~71% (AUC ~3.4x, t1/2 ~23 days vs ~7 days)\ndouble CL = CL_NM * (CYP_PM > 0.5 ? 0.29 : 1.0);\n$ODE\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - (CL / V_F) * CENT;\n$TABLE\ndouble CP_NGML = (CENT / V_F) * 1000.0;\ndouble LVOT = LVOT0 * (1.0 - 0.85 * pow(CP_NGML, 1.4) / (pow(EC50_LVOT, 1.4) + pow(CP_NGML, 1.4)));\ndouble LVEF = LVEF0 - 30.0 * pow(CP_NGML, 2.0) / (pow(EC50_LVEF, 2.0) + pow(CP_NGML, 2.0));\n$CAPTURE CP_NGML LVOT LVEF"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理与定量药理团队在 14 天内交付覆盖 CYP2C19 全基因型与 DDI 表型转化的万人 PopPK–LVOT–LVEF 联合临床试验模拟，成功说服 FDA 免除商业化血药 TDM，以“纯超声心动图早降阶滴定 + 收缩性心衰黑框警告 + Camzyos 模式 REMS 药房拦截”如期获批，并同步规划好欧盟 EMA 基因分型起始双轨标签。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 交付万人虚拟群体临床试验模拟（纯超声算法 vs III 期 TDM 算法）",
+        "detailZh": "分层模拟 CYP2C19 UM/NM/IM/PM 及不同基线 LVEF/LVOT 人群 104 周轨迹，证明纳入“W4/W8 LVOT <20 mmHg 提前降至 2.5 mg + LVEF <50% 立即停药”的纯超声算法可将 PM 亚组 LVEF <50% 及 <40% 风险控制在等效于 TDM 的低位。",
+        "deliverable": "PopPK–LVOT–LVEF Virtual Clinical Trial Simulation Report (FDA IR Response)"
+      },
+      {
+        "stepTitle": "2. 锁定 REMS 药房拦截矩阵与 CYP2C19/3A4 DDI 剂量调整表",
+        "detailZh": "借助经验证的 PBPK 模型完成中/强效 CYP2C19 抑制剂、强效 CYP3A4 抑制剂及弱/中效合用药定量预测，将高危抑制剂列入 USPI Section 4 禁忌并嵌入 REMS 发药前强制核验。",
+        "deliverable": "PBPK DDI Matrix & REMS Prescriber/Pharmacy Verification Protocol"
+      },
+      {
+        "stepTitle": "3. 统筹全球监管差异：FDA 纯超声 REMS vs EMA 基因分型起始",
+        "detailZh": "提前准备面向欧盟 EMA 的 CYP2C19 基因检测分型起始方案（PM 2.5 mg 起始、最高 5 mg），避免因欧美对强制 PGx 标签的监管文化差异延误全球上市。",
+        "deliverable": "Global FDA vs EMA PGx Labeling Harmonization Strategy"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "Camzyos（mavacamten, NDA 214998，2022 年 4 月 28 日获批）堪称现代 FDA MIDD 临床试验模拟的巅峰之作：虽然关键 III 期 EXPLORER-HCM 使用了血药浓度监测，且 CYP2C19 PM 暴露暴涨 241%（半衰期长达 23 天），但申办方与 FDA 审评团队经多轮密集 PopPK/PD 仿真互动（甚至延长审评周期细抠 REMS 细节），最终在无需商业化 TDM 和美国初始标签无需强制基因检测的前提下批准上市，换取的是极严密的超声随访频次、LVEF <55%/<50% 刚性门槛与 REMS 药房 DDI 拦截体系。",
+    "relatedPrecedentIds": [
+      "P37-MAVACAMTEN-CAMZYOS",
+      "P17-TRODELVY-UGT1A1"
+    ],
+    "relatedGuidanceIds": [
+      "G25-FDA-PGX-2013",
+      "G04-ICH-M12-2024",
+      "G05-ICH-M15-2026",
+      "G12-FDA-POPPK-2022",
+      "G23-FDA-PBPK-2018",
+      "G17-FDA-LABELING-2016"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "用万人 PopPK–LVOT–LVEF 联合模拟回答 FDA 期中 IR，守住免 TDM 商业底线",
+        "whatToSayEn": "Our 10,000-patient virtual trial simulation stratified by CYP2C19 phenotype proves that the early Week 4/8 LVOT <20 mmHg down-titration rule acts as an automatic pharmacodynamic catch-net for CYP2C19 poor metabolizers — achieving non-inferior LVEF <50% protection compared to Phase 3 TDM without imposing unworkable commercial plasma monitoring.",
+        "whyItWorksZh": "把机械的剂量表升华为“动态 PD 生物反馈捕获 PM 慢蓄积”的机理叙事，正中 FDA OCP 审评官下怀。",
+        "pitfallToAvoidZh": "模拟报告必须同时报告 LVEF <50% 与更严重的 LVEF <40% 发生率、洗脱恢复时间以及假定 10% 漏查超声时的鲁棒性敏感性分析。"
+      },
+      {
+        "group": "Commercial / Medical Affairs",
+        "objectiveZh": "让商业团队坚定支持严格 REMS 与 OTC 奥美拉唑 DDI 药房核查，换取免 TDM 胜利",
+        "whatToSayEn": "Accepting a structured echo + drug-interaction check in our REMS (catching OTC omeprazole and strong CYP inhibitors before dispensing) is the exact regulatory trade-off that eliminates commercial TDM and keeps cardiology adoption high while protecting patients from preventable heart failure.",
+        "whyItWorksZh": "讲清 REMS 严格度与免 TDM 之间的直接交易关系，消除商业团队对 REMS 摩擦的抵触。",
+        "pitfallToAvoidZh": "务必在 REMS 教育材料中醒目提醒患者不得自行在药店购买 OTC 奥美拉唑/埃索美拉唑等 CYP2C19 抑制剂。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "固化 2.5 mg 最低档两次 LVEF <50% 永久停药与 4–6 周洗脱重启规则",
+        "whatToSayEn": "Because CYP2C19 PMs have a ~23-day elimination half-life, interrupting for only 1 week when LVEF drops <50% isn't enough for washout. Our simulation supports a 4-week interruption with repeat echo confirmation (LVEF ≥50%) before resuming at the next lower dose, and permanent discontinuation if LVEF <50% occurs twice at 2.5 mg.",
+        "whyItWorksZh": "停药洗脱时长直接锚定 23 天半衰期动力学，确保临床规则经得起心内科专家推敲。",
+        "pitfallToAvoidZh": "不可忽视肾/肝损伤或合并 β-受体阻滞剂/钙通道阻滞剂（维拉帕米/地尔硫卓为中效 CYP3A4 抑制剂且叠加负性肌力！）的双重叠加风险。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA Mid-Cycle IR Response — Echo-Only Titration CTS & CYP2C19 PM Risk Mitigation",
+      "templateType": "FDA NDA Clinical Pharmacology IR Response Excerpt",
+      "contentEn": "Response to Clinical Pharmacology & Cardiology Mid-Cycle IR (Echo-Only Titration vs TDM):\n1. Population PK/PD Virtual Trial Simulation (N=10,000): Using the validated PopPK–Valsalva LVOT–LVEF model incorporating CYP2C19 phenotype frequencies (including 2–5% Caucasian and ~15% East Asian PMs, t1/2 ~23 days), Sponsor compared the Phase 3 TDM+Echo scheme against the proposed USPI Echo-Only algorithm (start 5 mg QD; down-titrate to 2.5 mg if Week 4/8 Valsalva LVOT <20 mmHg; interrupt 4 weeks if LVEF <50%; routine echo at Weeks 4, 8, 12 and Q12W). Simulated incidence of LVEF <50% and <40% in ungenotyped CYP2C19 PMs under the Echo-Only algorithm was non-inferior to TDM-guided titration.\n2. Phenoconversion & REMS Controls: To prevent drug-induced phenoconversion, moderate-to-strong CYP2C19 inhibitors (including OTC omeprazole) and strong CYP3A4 inhibitors are contraindicated in Section 4 and enforced via mandatory REMS pharmacy DDI screening prior to each dispense.",
+      "usageNotesZh": "适用于窄治疗窗心血管/多态性代谢小分子在 NDA 期中 IR 回应免 TDM 滴定算法与 REMS 架构设计的标准应答模板。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C47-1",
+      "title": "CAMZYOS (mavacamten) — FDA Approved USPI & Multi-Discipline Review (NDA 214998)",
+      "sourceType": "USPI_LABEL",
+      "publisher": "U.S. FDA / Bristol Myers Squibb",
+      "year": 2022,
+      "identifier": "NDA 214998",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/214998s000lbl.pdf"
+    },
+    {
+      "id": "CIT-C47-2",
+      "title": "FDA Final Guidance: Clinical Pharmacogenomics — Premarket Evaluation in Early-Phase Clinical Studies and Recommendations for Labeling",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2013,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacogenomics-premarket-evaluation-early-phase-clinical-studies-and-recommendations"
+    },
+    {
+      "id": "CIT-C47-3",
+      "title": "ICH M12 Drug Interaction Studies — FDA Final Guidance",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "ICH / U.S. FDA",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

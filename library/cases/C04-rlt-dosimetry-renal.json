@@ -100,30 +100,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：全面迎合站点 — 取消 SPECT/CT 剂量学子研究，直接固定 7.4 GBq 入组所有患者（含重度肾损）",
-        "summaryZh": "为最快推进入组，删掉影像剂量学且不设肾功能限制。",
+        "label": "方案 A：以全血与 72 小时尿液放射性计数（血基剂量学）替代定量 SPECT/CT 扫描，并以 7.4 GBq 固定活度纳入含中重度肾损患者",
+        "summaryZh": "参照常规非核药 PK 采样逻辑，通过采集密集全血与分时段尿液放射性活度并结合房室动力学模型推算全身与肾脏滞留积分，全面免除引发站点抵制的 500 次 SPECT/CT 扫描；同时维持标准 7.4 GBq 广泛纳入各级别肾损患者，最大化加快 III 期入组速度。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "必然遭 FDA EOP2 强烈否决！NDA 核药申报必须提供经认证软件（如 OLINDA/MIRD）计算的人体关键器官吸收剂量表（写入 USPI Section 2.6），且在毫无剂量学保护下纳入重度肾损（<30 mL/min）面临严重伦理与延迟性肾衰风险。",
-        "scientificCritiqueZh": "无法量化肾脏、红骨髓、唾液腺暴露，也无法向 FDA 解释血细胞减少与肾毒性的剂量-效应关系。",
-        "crossFunctionalImpactZh": "EOP2 被迫返工补方案，反而拖延整个上市时间线。"
+        "regulatoryRiskZh": "必然在 EOP2 遭 FDA 否决！核药 NDA 强制要求经影像定量与认证软件（如 OLINDA/MIRD）实测的人体器官吸收剂量表写入 USPI Section 2.6，且在无器官剂量学护栏下直接以 7.4 GBq × 6 周期纳入重度肾损（CLcr <30）面临极高安全伦理红线。",
+        "scientificCritiqueZh": "血基法在特定条件下仅可用于估算红骨髓剂量，完全无法量化存在肾小管特异性重吸收的肾皮质与唾液腺器官摄取；重度肾损下生物半衰期大幅延长，累积肾脏吸收剂量可飙升至 >35–40 Gy。",
+        "crossFunctionalImpactZh": "EOP2 方案将被打回返工，若盲目推进还将引发不可逆的延迟性放射性肾衰竭事件。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：机械套用 EBRT 23 Gy 红线 — 维持 100 例 5 点扫描 + 严格排除所有 CLcr < 60 mL/min 患者",
-        "summaryZh": "死守外照射 23 Gy 肾脏上限，一刀切排除所有中度肾损并坚持大规模剂量学扫描。",
+        "label": "方案 B：严格执行 23 Gy 外照射肾脏耐受红线，排除全部 CLcr < 60 mL/min 患者并维持 100 例 5 时间点定量 SPECT/CT 扫描",
+        "summaryZh": "为彻底杜绝 6–18 个月延迟性放射性肾病风险并确保器官吸收剂量参数达到最高统计精度，坚持 100 例完整 5 时间点（4h–168h）定量 SPECT/CT 剂量学子研究，同时在入排标准中严格限定仅纳入 CLcr ≥ 60 mL/min 患者，将中度肾损评估留待上市后专用 PMR 研究补充。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "安全性虽无大碍，但 FDA 2024 肾损指南与 2025 RPT 草案均鼓励在有定量监测保护下纳入中度肾损以避免上市后标签空白。",
-        "scientificCritiqueZh": "机械将 EBRT 23 Gy 等同于 RPT 缺乏放射生物学依据；100 例密集扫描属于严重的统计与资源浪费。",
-        "crossFunctionalImpactZh": "站点拒绝合作、入组延误 8 个月、上市后痛失 30% 中度肾损患者市场。"
+        "regulatoryRiskZh": "安全性虽无硬伤，但 FDA 2024 肾损终稿与 2025 RPT 剂量优化草案均明确鼓励在定量监测保护下前瞻性纳入中度肾损，避免上市后在 Section 8.6 留下大片空白。",
+        "scientificCritiqueZh": "将高剂量率外照射放疗（EBRT）23 Gy 阈值机械等同于低剂量率连续衰变内照射（RPT）缺乏放射生物学依据；且 100 例 5 点扫描（500 次）对比 Pluvicto N=29 先例属于严重过度设计。",
+        "crossFunctionalImpactZh": "核医学科机时瓶颈导致站点拒绝合作、III 期入组延误 8 个月，且上市后痛失约 30% 中度肾损老年 mCRPC 核心市场。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：精简高质剂量学子研究（n≈30，含中度肾损富集 + 优化 3–4 点采样）+ 纳入中度肾损（CLcr ≥ 30–59）配合延迟肾毒随访与活度护栏",
-        "summaryZh": "（1）将剂量学子研究精简至 30 例高能力核医学中心（参照 Pluvicto VISION N=29 先例，且利用 PopPK/最优采样设计把 5 点精简至 3–4 点 SPECT/CT + 血/尿样），并专门富集 8–10 例中度肾损（CLcr 30–59 mL/min）；（2）在 EOP2 援引 FDA 2025 RPT 指南论证 RPT 低剂量率 BED 低于 EBRT，保留 CLcr ≥ 30 mL/min 入组（排除重度 <30），内置基于 Cycle 1 肾脏剂量学与动态 eGFR 下降的周期上限/活度下调护栏及 18 个月延迟肾毒随访。",
+        "label": "方案 C：采用单时间点（24 小时）简化 SPECT/CT 扫描 60 例患者，并对全部中度肾损患者预先按肾功能比例统一将活度下调 35%",
+        "summaryZh": "为平衡核医学扫描机时与 23 Gy 肾脏安全边界，利用群体先验有效半衰期将影像方案简化为单一 24 小时 SPECT/CT 以降低老年患者返院负担；同时在入组时即对全部 CLcr 30–59 mL/min 患者预先将起始活度下调至 4.8 GBq/周期，使理论累积肾脏吸收剂量严格控制在 23 Gy 以内。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "单时间点（尤其 24h 偏早节点）在未经多时间点子队列校准前难以独立通过 FDA Section 2.6 审评，且缺乏确证证据支持对所有中度肾损患者一律减量 35%。",
+        "scientificCritiqueZh": "单时间点扫描无法直接测定中度肾损个体延长后的真实有效半衰期 T_eff；更关键的是，套用 EBRT 23 Gy 预先砍掉 35% 给药活度会同步令肿瘤灶辐射吸收剂量骤降 35%，在低剂量率 BED 实际可耐受的情况下造成严重疗效折损。",
+        "crossFunctionalImpactZh": "虽然缓解了单次返院频次，但中度肾损亚组可能因系统性给药不足拉低 III 期整体生存获益（OS/rPFS）读数。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：将剂量学子研究精简至 30 例（富集 8–10 例中度肾损，4 点 SPECT/CT），保留 CLcr ≥ 30 入组并内置肾毒随访护栏",
+        "summaryZh": "对标 Pluvicto VISION（N=29）先例，在 6–8 家校准核医学中心入组 30 例（含 8–10 例中度肾损）行 4 时间点 SPECT/CT 与血尿采样（扫描量降 >75%）；援引 FDA 2025 RPT 草案论证低剂量率 BED 低于 EBRT，保留 CLcr ≥ 30 mL/min 入组并内置动态 eGFR 触发 20% 减量护栏与 18 个月延迟肾毒随访。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "精准对齐 FDA 2025 RPT 剂量优化草案、FDA 2024 肾损终稿与 Pluvicto NDA 215833 成功审评先例，EOP2 通过率极高。",
-        "scientificCritiqueZh": "既用 ~30 例高质量多时间点数据精准拟合有效半衰期与 OLINDA 吸收剂量，又前瞻性获取了中度肾损的真实肾脏 Gy/GBq 数据，为干净的 USPI Section 2.6 与 8.6 奠定铁证。",
-        "crossFunctionalImpactZh": "扫描总量从 500 次暴降至 ~100–120 次，ClinOps 与核医学科喜出望外；同时保住了 30% 中度肾损患者入组速度与商业市场！"
+        "regulatoryRiskZh": "精准对齐 FDA 2025 RPT 剂量优化草案、FDA 2024 肾损终稿与 Pluvicto NDA 215833 成功审评先例，EOP2 一次通过率极高。",
+        "scientificCritiqueZh": "既用约 30 例高质量多时间点数据精准拟合有效半衰期与 OLINDA 器官吸收剂量，又前瞻性获取了中度肾损的真实肾脏 Gy/GBq 与长期肾脏耐受证据，为干净的 USPI Section 2.6 与 8.6 奠定铁证。",
+        "crossFunctionalImpactZh": "扫描总量从 500 次暴降至约 120 次，彻底解除核医学科机时瓶颈，同时保住了 30% 中度肾损患者入组进度与商业市场。"
       }
     ]
   },

@@ -1,0 +1,252 @@
+{
+  "id": "C28",
+  "order": 28,
+  "wave": 5,
+  "titleZh": "高表达靶点单抗 TMDD 抗原沉没（Antigen Sink）实战：非线性清除塌陷、99% 靶饱和谷浓与阶梯降频节拍",
+  "titleEn": "TMDD QSS & Antigen Sink Monoclonal Antibody: Nonlinear Clearance Collapse, Target Saturation & Tapered Dosing Schedule",
+  "subtitleZh": "靶向骨髓瘤高丰度膜抗原的新一代单抗在 4 mg/kg 半衰期仅 2 天、8 mg/kg 谷浓迅速塌陷且疗效惨淡——如何用准稳态（QSS）TMDD 模型破解庞大“抗原沉没池”，设计“前期高频饱和 → 后期 Q4W 维持”的黄金阶梯方案？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 25,
+  "phases": [
+    "Phase 1",
+    "Phase 1b / 2",
+    "Phase 2b / 3"
+  ],
+  "modality": "mAb",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Bioanalytical",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "TMDD",
+    "QSS Approximation",
+    "Antigen Sink",
+    "Nonlinear Clearance",
+    "Tapered Schedule",
+    "Target Saturation"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的抗骨髓瘤膜抗原单抗 MAB-385 及 Phase 1/2 抗原沉没非线性清除危机为综合美国药企高表达靶点肿瘤单抗研发经验构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2022 PopPK 终稿指南、FDA 2003 E-R 指南及 Darzalex (daratumumab, BLA 761036) CD38 抗原沉没、Ctrough ≥ 236 μg/mL（~99% 靶饱和）与 16 mg/kg QW→Q2W→Q4W 阶梯降频方案均为已验证真实监管事实。",
+  "learningObjectivesZh": [
+    "彻底理解靶点介导药物处置（TMDD）与准稳态近似（QSS / Michaelis-Menten）机理：识别高表达膜抗原（如 CD38、CD47、EGFR）在低浓度区引发的“非线性加速清除（抗原沉没）”特征。",
+    "破除“用早期低剂量单次半衰期决定维持给药间隔”的致命误区，掌握随着剂量爬升饱和靶池及肿瘤负荷清空（时变 Vmax 下降），抗体清除率逐步回归慢速线性 IgG1 本底的规律。",
+    "学会用时变 TMDD-QSS 模型设计“诱导期高频强攻填平抗原沉没池（QW）→ 靶池清空后阶梯降频至 Q2W / Q4W 维持”的高效给药节拍，并准确处理内源性高 IgG 竞争 FcRn 导致的清除加速亚组。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Phase 1 Dose-Escalation Safety & PK Review — Hematology Biologics (MAB-385)",
+    "recipient": "Clinical Pharmacology Lead, Hematology Medical Director, Commercial Strategy, Bioanalytical Lead",
+    "subject": "MAB-385 FIH Nonlinear PK Mystery: Apparent t1/2 Jumps from 2.1 Days (4 mg/kg) to 14 Days (16 mg/kg) — Can We Dose Q4W From Day 1, Or Why Did 8 mg/kg Q2W Fail?",
+    "timestamp": "Wed 10:15 AM EST • Phase 1b Expansion Gate",
+    "urgencyTag": "TMDD Antigen Sink Crisis",
+    "bodyEn": "FIH Pharmacokinetics & Clinical Activity Summary — MAB-385 (Anti-Myeloma Surface Antigen IgG1 mAb):\n\n1. Extreme Nonlinear Clearance Across Doses (Single-Dose IV):\n   • 4 mg/kg: Apparent t1/2 = 2.1 days, CL = 1.45 L/day (AUC far below dose-proportional!)\n   • 8 mg/kg Q2W: Day-14 Ctrough collapses to ~18 μg/mL (~65% target occupancy); clinical ORR = only 12%!\n   • 16 mg/kg QW: By Week 8, Ctrough climbs to ~245 μg/mL (>98% target saturation!), apparent t1/2 lengthens to ~14–18 days as tumor burden declines, and ORR surges to 38%!\n\n2. Internal Debate Before Phase 2/3:\n   • Commercial Lead asks: 'Since Week-8 half-life reaches 18 days at 16 mg/kg, let's just dose 16 mg/kg Q4W from Cycle 1 Day 1 to beat weekly IV competitor infusion burden!'\n   • Clinical Lead asks: 'Conversely, in IgG-type myeloma patients (high endogenous M-protein competing for FcRn), linear CL is ~80% faster and Ctrough is ~40% lower! Do we need to escalate to 24 mg/kg QW forever for IgG myeloma?'\n\n3. Bioanalytical Note: Our LBA assay measures FREE serum MAB-385, and total soluble/cell-bound target drops >75% in responding patients by Week 12.",
+    "walkthroughZh": "靶向骨髓瘤高丰度膜抗原的单抗 MAB-385 在 FIH 爬坡中展现出教科书级 TMDD“抗原沉没（Antigen Sink）”奇观：4 mg/kg 下半衰期短到像小分子（仅 2.1 天），8 mg/kg Q2W 谷浓跌穿 18 μg/mL、ORR 仅 12%；直到 16 mg/kg 每周强攻 8 周，谷浓一举跃过 245 μg/mL 填满庞大抗原池，随着肿瘤负荷萎缩、表观半衰期神奇地拉长到 14–18 天，ORR 飙升至 38%！此时内部爆发两大争论：（1）商业总监看中第 8 周 18 天长半衰期，要求从第 1 天就直接给 16 mg/kg Q4W 抢占输液便利性；（2）临床总监发现 IgG 型骨髓瘤因内源超高 M 蛋白竞争 FcRn 导致清除快 80%、谷浓低 40%，担心必须对 IgG 亚组永久加码至 24 mg/kg 每周一次！",
+    "assetProfile": [
+      {
+        "label": "Asset & Target Sink",
+        "value": "MAB-385 • Human IgG1 mAb against high-density myeloma/hematopoietic antigen (huge baseline antigen sink)"
+      },
+      {
+        "label": "TMDD PK Behavior",
+        "value": "4 mg/kg CL = 1.45 L/d (t1/2 2.1d) → 16 mg/kg W8 CL → ~0.22 L/d (t1/2 ~18d) as Vmax saturates & tumor shrinks"
+      },
+      {
+        "label": "Target Saturation Benchmark",
+        "value": "99% target saturation requires Ctrough ≥ 230 μg/mL | ORR: 12% (8 mg/kg Q2W) vs 38% (16 mg/kg QW)"
+      },
+      {
+        "label": "IgG Myeloma Covariate",
+        "value": "High endogenous IgG M-protein competes for FcRn recycling → ~1.8× faster linear CL (lower Ctrough, yet ORR ~36% vs 39%)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对基线庞大抗原沉没、治疗后时变清除衰减以及 IgG 型骨髓瘤 FcRn 竞争加快清除三大特征，临药应制定何种 II/III 期给药节拍与亚组策略？",
+    "stakeholders": [
+      {
+        "group": "Commercial / Medical Affairs",
+        "personaTitle": "VP, Hematology Commercial",
+        "quoteEn": "Weekly IV infusions for months are brutal on myeloma patients and infusion centers! If our steady-state half-life is 18 days, starting at 16 mg/kg Q4W from Day 1—or using a single 24 mg/kg Day-1 loading dose followed immediately by Q4W—would crush competitors on convenience!",
+        "subtextZh": "商业 VP 迫切想从第 1 周期就直接跨入 Q4W 省去前 8 周的高频每周输注。",
+        "validConcernZh": "长期维持期每周跑输液室确实极大损害依从性与医院椅子周转率，最终必须过渡到 Q4W 维持（乃至未来 rHuPH20 皮下给药）。",
+        "blindSpotZh": "在基线肿瘤负荷最重、抗原沉没 Vmax 最大的前 8 周，单靠 Q4W（甚至单次 24 mg/kg 负荷）根本扛不住每天数十毫克的靶点内化消耗，第 14 天血浓就会跌回非饱和泥潭、直接毁掉诱导缓解率！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Senior Medical Director, Multiple Myeloma",
+        "quoteEn": "I'm worried about two things: first, cutting frequency from QW to Q4W too early might cause rapid relapse; second, IgG-type myeloma patients have 40% lower trough concentrations—shouldn't we raise their dose to 24 mg/kg to match non-IgG patients?",
+        "subtextZh": "临床总监对后期降频心存顾虑，且按直觉想为低暴露的 IgG 型骨髓瘤单独提量至 24 mg/kg。",
+        "validConcernZh": "绝不能在抗原池尚未饱和、肿瘤尚未深缩前贸然降频，必须用定量谷浓阈值守护疗效。",
+        "blindSpotZh": "当 16 mg/kg QW→Q2W→Q4W 在 IgG 型亚组中的谷浓度已经跨越 90%–99% 靶点饱和平台、且实测 ORR（36% vs 39%）并无临床差异时，单纯为了“拉平 PK 数字”盲目把 IgG 亚组加到 24 mg/kg 只会徒增输液反应、血液毒性与高昂药费！"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director, Mechanistic Biologics Modeling",
+        "quoteEn": "Our time-varying TMDD-QSS model shows nonlinear target clearance decays by >80% between Week 1 and Week 24 as myeloma cells are depleted! That mathematically proves a 3-stage tapered regimen (16 mg/kg QW W1–8 → Q2W W9–24 → Q4W W25+) holds Ctrough > 230 μg/mL throughout while cutting annual clinic visits by >50%!",
+        "subtextZh": "机理建模总监用时变 TMDD-QSS 方程精准找到了诱导期与维持期的黄金切换节点。",
+        "validConcernZh": "必须向模型注入真实的靶点周转衰减（kdec）与游离/总药物 LBA 测定特征，确保降频切换点留足个体间变异缓冲。",
+        "blindSpotZh": "需要同步核查复发进展期患者（肿瘤负荷回升导致抗原沉没重新增大）是否出现谷浓二次下滑。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接采用单次 24 mg/kg IV 负荷后自第 1 周期即切入 16 mg/kg Q4W 方案，借高负荷剂量一步跨过早期抗原沉没并抢占 Q4W 商业便利性",
+        "summaryZh": "利用第 1 天高负荷剂量迅速填满初始靶池，省去 8 周每周输液流程，全疗程统一执行 Q4W 维持以最大化患者便利性与输液中心采纳度。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "单次 24 mg/kg 输注不仅显著推高首次输注相关反应（IRR）与细胞因子风暴风险，而且在基线肿瘤负荷尚未清空的前 4–8 周，高 Vmax 持续内化清除会在第 15–28 天迅速耗尽药物，导致诱导期谷浓崩盘、关键试验 ORR 惨跌。",
+        "scientificCritiqueZh": "混淆了“瞬时占据现有靶点”与“对抗高负荷肿瘤持续新合成抗原池（高 Vmax）”的区别：单次大脉冲无法替代诱导期持续补给来压垮持续再生的抗原沉没。",
+        "crossFunctionalImpactZh": "为了表面输液便利而牺牲最关键的诱导缓解深度，危及整个 III 期主终点。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：全疗程坚持 16 mg/kg 每周一次（QW）持续给药直至进展，同时针对 IgG 型骨髓瘤亚组强制上调至 24 mg/kg QW 以彻底拉平暴露差异",
+        "summaryZh": "以最高安全冗余防止任何降频引发的复发风险，并依据 PK 协变量分析将清除率高 80% 的 IgG 骨髓瘤患者升级至 24 mg/kg 以实现各亚型暴露完全一致。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "忽视肿瘤清空后非线性清除大幅衰减的药理事实与 E-R 平台特征，违背 Project Optimus“兼顾长期耐受与患者负担”的剂量优化原则，且针对已处疗效平台区的 IgG 亚组无端提量缺乏临床获益证据。",
+        "scientificCritiqueZh": "把“统计显著的 PK 协变量（IgG 型 CL 偏高）”机械等同于“必须调整剂量”，未结合 E-R 饱和曲线（ORR 36% vs 39% 位于平坦平台）评估临床相关性。",
+        "crossFunctionalImpactZh": "长年每周一次 4–6 小时静脉输液导致极高的后期脱落率与天价治疗成本，商业竞争力全面落后于阶梯降频竞品。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：改用固定 8 mg/kg 每周一次（QW）方案替代 16 mg/kg，借高频给药弥补单次低剂量以降低药费与输注反应",
+        "summaryZh": "认为 8 mg/kg Q2W 失败仅是因为两周间隔过长，通过将 8 mg/kg 加密至每周一次来平滑谷浓度、同时把单次抗体用量减半。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "在 8 mg/kg 下日均给药速率仍难以压倒高肿瘤负荷患者的基线 TMDD 最大清除容量（Vmax），导致高负荷及 IgG 型患者稳态谷浓度长期徘徊在 230 μg/mL 临界线下方，疗效存在显著缩水风险。",
+        "scientificCritiqueZh": "在非线性 Michaelis-Menten / TMDD 系统中，若给药速率（Dose/τ）未充分超越 Vmax，系统便处于“亚饱和耗竭态”，无法触发半衰期向线性慢清除跃迁的相变！",
+        "crossFunctionalImpactZh": "看似省药实则陷入亚饱和低效泥潭，重蹈早年 Darzalex 8 mg/kg 疗效显著劣于 16 mg/kg 的覆辙。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：基于时变 TMDD-QSS 模型确立三段阶梯降频方案（16 mg/kg QW W1–8 → Q2W W9–24 → Q4W W25+），且全亚型统一 16 mg/kg 不对 IgG 亚组提量",
+        "summaryZh": "构建含并行线性清除与时变指数衰减非线性靶清除的 TMDD-QSS PopPK 模型，论证诱导期前 8 周高频 16 mg/kg QW 迅速填平抗原池并驱动 Ctrough 跃过 230 μg/mL（~99% 饱和），随后随肿瘤负荷萎缩、非线性清除趋近归零平滑切换至 Q2W（W9–24）及 Q4W（W25+）维持；同时以 E-R 饱和平台数据证明 IgG 型骨髓瘤在 16 mg/kg 下已达一致 ORR（36% vs 39%），无需差异化提量，并顺势以 230 μg/mL Ctrough 锚定未来固定剂量皮下（SC）桥接基准。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完美复刻 FDA 批准的 Darzalex (daratumumab, BLA 761036) 经典 TMDD 审评范式，同时符合 FDA 2022 PopPK、2003 E-R 与 2024 Project Optimus 全套监管标准。",
+        "scientificCritiqueZh": "精准驾驭非线性清除相变（超越 Vmax）与时变抗原池清空动力学，且严守“PK 协变量差异须经 E-R 平台检验决定是否调量”的临床药理铁律。",
+        "crossFunctionalImpactZh": "既在诱导期打满 38%+ 深度缓解，又在维持期把患者年输液次数砍半以上，并为后续 rHuPH20 固定剂量 SC 升级埋下完美伏笔。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "tmdd_qss_sink",
+    "simulatorTitleZh": "单抗 TMDD 准稳态（QSS）抗原沉没非线性清除与靶点饱和模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：亲眼目睹低剂量下的“抗原沉没塌陷”vs 高剂量饱和后的线性化相变",
+        "instructionZh": "保持「抗原沉没容量 Vmax = 18 mg/d」与「Kss = 3.0 μg/mL」，先将「IV Q2W 剂量」调低至 80–120 mg，观察红线（含 TMDD 沉没）比灰虚线（纯线性对照）急剧提前塌陷、Day 14 谷浓度与靶点占有率跌至谷底！再把剂量逐步拉高至 600–960 mg，观察红线与灰线趋于平行、谷值靶点占有率跃升至 >90%–99%！",
+        "takeawayZh": "只有当给药量彻底压倒抗原沉没池（C >> Kss）时，表观总清除率才会从暴走的高非线性清除回落至慢速线性 IgG1 本底！"
+      },
+      {
+        "title": "实验 2：模拟治疗有效后肿瘤负荷萎缩（Vmax 下降）如何解锁 Q4W 降频维持",
+        "instructionZh": "保持中高剂量，将「抗原沉没容量 Vmax」从高基线 32 mg/d 逐步下调至 4 mg/d（模拟经过 8–24 周诱导治疗肿瘤负荷清除 >80%），观察谷值表观总清除率大幅下降、Day 14 谷浓度显著回升！",
+        "takeawayZh": "正是因为随着深层缓解抗原沉没（Vmax）大幅萎缩，维持期才得以从 QW 安全过渡到 Q2W 再到 Q4W 而丝毫不失 99% 靶点饱和度！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "时变靶点介导药物处置（Time-Varying TMDD / Michaelis-Menten 近似）清除方程",
+        "latex": "\\text{CL}_{\\text{tot}}(C, t) = \\text{CL}_{\\text{lin}} + \\frac{V_{\\max,0}\\cdot e^{-k_{\\text{dec}} \\cdot t}}{K_{ss} + C(t)}, \\qquad \\text{TO}(t) = \\frac{C(t)}{K_{ss} + C(t)} \\times 100\\%",
+        "variablesZh": [
+          "\\text{CL}_{\\text{lin}}：非特异性 FcRn 保护下的 IgG1 线性本底清除率（在 IgG 型骨髓瘤中因内源 M 蛋白竞争 FcRn 而增大）",
+          "V_{\\max,0}\\cdot e^{-k_{\\text{dec}} t}：随肿瘤细胞清除呈指数衰减的靶点介导最大清除容量（抗原沉没池大小）",
+          "K_{ss} = K_D + k_{\\text{int}} / k_{\\text{on}}：准稳态常数；当 C_{\\text{trough}} \\gg K_{ss}（如 Darzalex 236 μg/mL）时，靶点占有率趋近 99%"
+        ],
+        "interpretationZh": "当 t=0（高负荷基线）且剂量过低时，非线性项主导清除使表观 t1/2 骤缩至 2 天；经过 8 周高频强攻使 C >> Kss 且 e^{-k_{dec}t} 骤降后，清除率完全由慢速 CLlin 主导，自然支撑 Q4W 维持！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "含时变抗原沉没衰减与 IgG 型骨髓瘤 FcRn 协变量的 TMDD-MM PopPK 控制流（NONMEM）",
+        "purposeZh": "用于拟合骨髓瘤抗膜抗原单抗的非线性与时变清除，并模拟 QW → Q2W → Q4W 阶梯降频方案的谷浓度与靶饱和度。",
+        "code": "$PROBLEM MAB-385 Time-Varying TMDD-MM PopPK in Multiple Myeloma\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL COMP=(CENT) COMP=(PERIPH)\n$PK\n  ; IgG myeloma competes for FcRn -> higher linear CL\n  IGG_EFF = 1 + THETA(7)*IGG_TYPE\n  CL   = THETA(1) * ((WT/70)**0.75) * IGG_EFF * EXP(ETA(1))\n  V1   = THETA(2) * (WT/70) * EXP(ETA(2))\n  Q    = THETA(3)\n  V2   = THETA(4)\n  VM0  = THETA(5) * EXP(ETA(3)) ; Baseline antigen sink Vmax (mg/day)\n  KDEC = THETA(6) * EXP(ETA(4)) ; Tumor-burden target decay rate (/day)\n  KSS  = THETA(8)               ; Quasi-steady-state constant (ug/mL)\n  S1   = V1\n$DES\n  CONC    = A(1) / V1\n  VMAX_T  = VM0 * EXP(-KDEC * T)\n  CL_NL   = VMAX_T / (KSS + CONC)\n  DADT(1) = -((CL + CL_NL)/V1)*A(1) - (Q/V1)*A(1) + (Q/V2)*A(2)\n  DADT(2) =  (Q/V1)*A(1) - (Q/V2)*A(2)\n$ERROR\n  IPRED = F\n  TO    = IPRED / (KSS + IPRED) * 100\n  Y     = IPRED * (1 + EPS(1)) + EPS(2)"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理团队构建了含时变抗原池衰减与 IgG 型 FcRn 协变量的 TMDD-QSS 模型，成功淘汰危险的“首日直推 Q4W”与冗余的“永久 QW + IgG 提量”，以“16 mg/kg QW(W1–8) → Q2W(W9–24) → Q4W(W25+) 全亚型统一方案”精准命中 99% 靶点饱和与长期维持便利的黄金交汇点。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 构建时变 TMDD-QSS 模型精准确立 99% 饱和谷浓阈值（≥230 μg/mL）",
+        "detailZh": "联合拟合 4/8/16 mg/kg 游离抗体浓度与总靶点下降轨迹，定量展示非线性清除在诱导期前 8 周如何随高负荷清空而衰减 >80%，用硬核模拟说服商业与临床统一支持三段阶梯降频。",
+        "deliverable": "Time-Varying TMDD-QSS PopPK & Schedule Tapering Simulation Report"
+      },
+      {
+        "stepTitle": "2. 用暴露-ORR 平台分析定调 IgG 型骨髓瘤无需单独加量",
+        "detailZh": "明确向 FDA 呈现 IgG 型骨髓瘤因内源 M 蛋白竞争 FcRn 导致线性清除快 1.8×、暴露偏低 ~40% 的机制，同时以 E-R 平台证实 16 mg/kg 在 IgG 与非 IgG 亚组 ORR 一致（36% vs 39%），避免无意义的亚组复杂化标签。",
+        "deliverable": "Myeloma Subtype (IgG vs Non-IgG) Exposure-Response Bridging Analysis"
+      },
+      {
+        "stepTitle": "3. 预先锚定未来皮下（SC rHuPH20）固定剂量桥接的谷浓金标准",
+        "detailZh": "将第 8 周末（第 3 周期第 1 天给药前）最大谷浓度 Ctrough（≥230 μg/mL）设为后续固定剂量 rHuPH20 皮下制剂的非劣效桥接终点，提前为产品生命周期管理铺平快车道。",
+        "deliverable": "Lifecycle IV-to-SC Fixed-Dose Ctrough Bridging Strategy Blueprint"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照经典历史先例 **Darzalex (daratumumab, BLA 761036, 2015)**：FDA 临床药理审评团队对 TMDD 单抗的三大必考题正是：（1）低剂量非线性耗竭下如何确证目标剂量真正饱和抗原沉没（Ctrough ≥ 236 μg/mL 对应 99% CD38 饱和）；（2）随肿瘤缓解时变清除下降后，降频切换点（QW→Q2W→Q4W）是否经过第 5/50 百分位模拟检验；（3）IgG 型骨髓瘤因 FcRn 竞争清除偏快是否真需要单独提量。用时变 TMDD-QSS + E-R 平台一次答全这三问，即可赢得教科书级顺利获批。",
+    "relatedPrecedentIds": [
+      "P25-DARATUMUMAB-TMDD-SINK",
+      "P13-OPDIVO-QVANTIG-SC"
+    ],
+    "relatedGuidanceIds": [
+      "G12-FDA-POPPK-2022",
+      "G30-FDA-ER-2003",
+      "G05-ICH-M15-2026",
+      "G03-FDA-OPTIMUS-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Commercial / Medical Affairs",
+        "objectiveZh": "既用数据否决“第 1 天就 Q4W”的疗效自杀提议，又把“W25 起全面 Q4W + 后续 SC 固定剂量”商业蓝图交付给对方",
+        "whatToSayEn": "That 18-day half-life ONLY emerges AFTER 8 weeks of weekly dosing saturates and clears the massive myeloma antigen sink—starting Q4W on Day 1 would crash Day-14 troughs and tank our induction ORR! A tapered schedule (QW W1–8 → Q2W W9–24 → Q4W W25+) protects 38%+ induction efficacy while delivering Q4W convenience throughout long-term maintenance—and locks in our Ctrough target for a future 5-minute SC rHuPH20 formulation.",
+        "whyItWorksZh": "保护了诱导疗效红线，又用长期 Q4W 和未来皮下固定剂量的宏大商业前景让商业 VP 满心欢喜。",
+        "pitfallToAvoidZh": "千万别说“因为半衰期短所以不能 Q4W”，必须准确区分“诱导期高负荷 TMDD 阶段”与“缓解后线性化维持阶段”。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用 E-R 平台打消对 IgG 型骨髓瘤低谷浓的过度焦虑，避免无益提量至 24 mg/kg",
+        "whatToSayEn": "Yes, IgG myeloma patients clear MAB-385 ~80% faster because excess endogenous IgG M-protein competes for FcRn recycling—just like FDA observed with Darzalex. Crucially, our E-R curve confirms that at 16 mg/kg, IgG patients already sit on the efficacy plateau (36% vs 39% ORR), so escalating them to 24 mg/kg would add infusion toxicity and drug cost without improving clinical outcomes.",
+        "whyItWorksZh": "把机制（FcRn 竞争）与实证（ORR 一致）双双摆上桌面，医生瞬间信服无需按 M 蛋白分型加量。",
+        "pitfallToAvoidZh": "务必在 III 期中持续分层监测高基线骨髓瘤负荷 + IgG 型双叠加亚组的 PFS/MRD，确保极高负荷个体亦未跌破饱和阈值。"
+      },
+      {
+        "group": "Bioanalytical",
+        "objectiveZh": "明确 LBA 测定的是游离药物还是总药物，防止 TMDD 模型拟合失真",
+        "whatToSayEn": "In TMDD modeling, knowing whether our LBA captures strictly FREE MAB-385 or partially captures soluble target-bound complex makes a huge difference in estimating Kss and target saturation. Let's document ligand-interference tolerance across high soluble-antigen concentrations right in our ICH M10 validation report.",
+        "whyItWorksZh": "提前排查可溶性游离抗原（Shed Antigen）对 LBA 的干扰，守住模型底层数据真实性。",
+        "pitfallToAvoidZh": "不可在未核实可溶性靶标脱落浓度的情况下直接把总 LBA 读数当成游离活性浓度代入 TMDD 方程。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA EOP1/EOP2 Briefing — Time-Varying TMDD-QSS Tapered Regimen & IgG Myeloma E-R Justification",
+      "templateType": "FDA Clinical Pharmacology Dose & Schedule Justification",
+      "contentEn": "Clinical Pharmacology Justification — MAB-385 Tapered Schedule (16 mg/kg QW → Q2W → Q4W):\n1. Overcoming Baseline Antigen Sink: Population PK modeling incorporating parallel linear and time-varying nonlinear (TMDD/MM) clearance demonstrates that ≤8 mg/kg fails to saturate baseline myeloma target expression (Ctrough ~18 μg/mL; ORR 12%). Initiating at 16 mg/kg QW for 8 weeks drives Ctrough above the ≥230 μg/mL (~99% target saturation) threshold.\n2. Time-Varying Tapering Rationale: As tumor burden declines during induction, nonlinear target-mediated clearance decays by >80%, shifting total clearance to slow linear IgG1 elimination (t1/2 ~18 days) and enabling safe tapering to Q2W (Weeks 9–24) and Q4W (Week 25+) while maintaining ≥99% target saturation.\n3. Uniform Dosing Across Myeloma Subtypes: Although IgG-type myeloma exhibits ~1.8-fold higher linear clearance due to FcRn competition, E-R analyses confirm consistent plateau efficacy at 16 mg/kg across IgG and non-IgG subtypes, supporting uniform dosing without subtype adjustment.",
+      "usageNotesZh": "适用于高表达膜靶点肿瘤单抗（CD38、CD47、EGFR、HER3 等）在 FDA EOP1/EOP2 论证 TMDD 阶梯降频方案的金牌模板。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C28-1",
+      "title": "FDA Clinical Pharmacology Review: Darzalex (daratumumab), BLA 761036",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA CDER",
+      "year": 2015,
+      "identifier": "BLA 761036",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/761036Orig1s000ClinPharmR.pdf"
+    },
+    {
+      "id": "CIT-C28-2",
+      "title": "FDA Final Guidance: Population Pharmacokinetics",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/population-pharmacokinetics"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

@@ -261,6 +261,9 @@ export const CampaignSimulatorView: React.FC = () => {
     });
   }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, hud]);
 
+  const [s3Locked, setS3Locked] = useState<boolean>(false);
+  const [s4Locked, setS4Locked] = useState<boolean>(false);
+
   const resetProgress = () => {
     setS1Out(null);
     setS2Out(null);
@@ -270,6 +273,8 @@ export const CampaignSimulatorView: React.FC = () => {
     setS6Out(null);
     setS7Out(null);
     setS3Spec(EMPTY_POPPK_SPEC);
+    setS3Locked(false);
+    setS4Locked(false);
   };
 
   const startCampaign = () => {
@@ -613,32 +618,35 @@ export const CampaignSimulatorView: React.FC = () => {
             <h2 className="text-sm font-bold text-slate-900">1C. IND / FIH 临床药理决策台</h2>
             <DecisionGroup
               title={`FIH 起始剂量（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
+              shuffleKey={seed + 101}
               value={s1Dec.startingDoseStrategy}
               onChange={(v) => setS1Dec((p) => ({ ...p, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] }))}
               options={[
-                { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起步 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: 'CD3 双抗必选，规避食蟹猴亲和力低估盲区。' },
-                { id: 'ALLOMETRIC_BALANCED', label: `异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '小分子/ADC/常规单抗黄金平衡路径。' },
-                { id: 'AGGRESSIVE_HNSTD', label: `激进 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '省队列但早期 DLT/Hold 风险高。' },
+                { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: '以体外人源靶细胞 EC20/受体占有率推算，极低起始暴露、可能需要更多低剂量队列。' },
+                { id: 'ALLOMETRIC_BALANCED', label: `多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '基于 GLP 最敏感种属 NOAEL 除以 10 倍安全系数并结合异速 CL 预测。' },
+                { id: 'AGGRESSIVE_HNSTD', label: `ICH S9 肿瘤 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '直接按 ICH S9 1/6 HNSTD 或 1/10 STD10 起步，最大化减少亚治疗暴露队列。' },
               ]}
             />
             <DecisionGroup
               title="剂量递增设计"
+              shuffleKey={seed + 102}
               value={s1Dec.escalationDesign}
               onChange={(v) => setS1Dec((p) => ({ ...p, escalationDesign: v as Stage1Decisions['escalationDesign'] }))}
               options={[
-                { id: 'ATD_TO_BOIN', label: 'ATD → BOIN 贝叶斯递增', desc: '提速 ~2 个月且定位精准。' },
-                { id: 'STEP_UP_PRIMING', label: 'Cycle 1 阶梯脱敏递增 (Step-Up)', desc: 'CD3 TCE 削峰抗 CRS 核心利器。' },
-                { id: 'TRADITIONAL_3_PLUS_3', label: '传统 3+3 规则', desc: '保守但耗时偏长。' },
+                { id: 'ATD_TO_BOIN', label: '加速滴定（ATD）→ BOIN 贝叶斯递增', desc: '早期单人快速爬坡，触发 2 级毒性后转入贝叶斯最优区间（BOIN）控靶。' },
+                { id: 'STEP_UP_PRIMING', label: 'Cycle 1 阶梯脱敏递增 (Step-Up Priming)', desc: '在周期 1 引入 1–2 次低剂量诱导预激后再跃升至目标维持剂量。' },
+                { id: 'TRADITIONAL_3_PLUS_3', label: '经典 3+3 规则递增', desc: '行业传统标准、无需实时统计模型更新、中心研究者最熟悉。' },
               ]}
             />
             <DecisionGroup
               title="Phase 1 PK 采样策略"
+              shuffleKey={seed + 103}
               value={s1Dec.samplingStrategy}
               onChange={(v) => setS1Dec((p) => ({ ...p, samplingStrategy: v as Stage1Decisions['samplingStrategy'] }))}
               options={[
-                { id: 'D_OPTIMAL_BALANCED', label: 'D-Optimal 混合采样（推荐）', desc: 'CL RSE 10.2%，兼顾站点执行。' },
-                { id: 'STRICT_INTENSIVE', label: '全员 12 点密集采样', desc: '精度最高（7.4%），但站点负担重。' },
-                { id: 'SPARSE_MINIMAL', label: '极简 3 点稀疏采样', desc: 'CL RSE 29%，损害模型识别力。' },
+                { id: 'D_OPTIMAL_BALANCED', label: 'D-Optimal 混合采样（密集子队列 + 稀疏扩展）', desc: '仅在首剂与稳态采集 6 个关键信息点，平衡参数可识别度与站点负荷。' },
+                { id: 'STRICT_INTENSIVE', label: '全员 12 点严格密集采样', desc: '完整刻画每位受试者吸收与消除相，便于非房室分析（NCA）直接出值。' },
+                { id: 'SPARSE_MINIMAL', label: '极简 3 点稀疏采样（谷+峰+随机）', desc: '最大限度减轻患者采血负担与 CRO 生物分析费用，加快入组速度。' },
               ]}
             />
             <button
@@ -701,7 +709,8 @@ export const CampaignSimulatorView: React.FC = () => {
               {stage2Shock.alertZh}
             </p>
             <DecisionGroup
-              title="选择你的临床药理处置方案"
+              title="选择你的临床药理处置方案（选项顺序已随机打乱）"
+              shuffleKey={seed + 201}
               value={s2Choice}
               onChange={(v) => setS2Choice(v as 'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS')}
               options={stage2Shock.options}
@@ -774,13 +783,9 @@ export const CampaignSimulatorView: React.FC = () => {
                       {asset.cohortClues.map((clue) => (
                         <tr key={clue.metric}>
                           <td className="px-2 py-1.5 font-semibold text-slate-800">{clue.metric}</td>
-                          <td className="px-2 py-1.5 text-slate-500">{clue.cohortA}</td>
-                          <td className={`px-2 py-1.5 ${clue.flaggedB ? 'bg-amber-50 font-bold text-amber-900' : 'text-slate-600'}`}>
-                            {clue.cohortB}
-                          </td>
-                          <td className={`px-2 py-1.5 ${clue.flaggedC ? 'bg-rose-50 font-bold text-rose-900' : 'text-slate-600'}`}>
-                            {clue.cohortC}
-                          </td>
+                          <td className="px-2 py-1.5 text-slate-600">{clue.cohortA}</td>
+                          <td className="px-2 py-1.5 text-slate-700">{clue.cohortB}</td>
+                          <td className="px-2 py-1.5 text-slate-700">{clue.cohortC}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -822,15 +827,21 @@ export const CampaignSimulatorView: React.FC = () => {
                   ))}
                 </div>
 
-                <div
-                  className={`rounded-xl border p-3 text-xs leading-relaxed ${
-                    liveS3.foundCohortB && liveS3.foundCohortC && !liveS3.overParameterized
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                      : 'border-amber-200 bg-amber-50 text-amber-900'
-                  }`}
-                >
-                  {liveS3.summaryZh}
-                </div>
+                {s3Locked ? (
+                  <div
+                    className={`rounded-xl border p-3 text-xs leading-relaxed ${
+                      liveS3.foundCohortB && liveS3.foundCohortC && !liveS3.overParameterized
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                        : 'border-amber-200 bg-amber-50 text-amber-900'
+                    }`}
+                  >
+                    <strong>模型锁定评审回执：</strong> {liveS3.summaryZh}
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
+                    🔬 <strong>盲审建模提示：</strong>请自行对照上方元数据表（含无关干扰项！）与右侧 CWRES / VPC / ΔOFV 数值迭代筛选协变量。确认残差收敛且无多余冗余参数后点击“锁定最终 PopPK 模型”！
+                  </div>
+                )}
               </div>
 
               {/* Right: Live CWRES (3 Cohorts) + VPC Percentile Ribbon Chart */}
@@ -882,16 +893,25 @@ export const CampaignSimulatorView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-end">
-              <button
-                onClick={() => {
-                  setS3Out(liveS3);
-                  setStep('STAGE_4');
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
-              >
-                锁定 PopPK 最终模型，进入 Stage 4：跨部门三联突发危机 <ArrowRight className="h-4 w-4" />
-              </button>
+            <div className="flex justify-end gap-2">
+              {!s3Locked ? (
+                <button
+                  onClick={() => {
+                    setS3Out(liveS3);
+                    setS3Locked(true);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
+                >
+                  🔒 锁定最终 PopPK 模型并查看 OCP 诊断评分
+                </button>
+              ) : (
+                <button
+                  onClick={() => setStep('STAGE_4')}
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold text-white hover:bg-slate-800"
+                >
+                  进入 Stage 4：跨部门三联突发危机 <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -913,17 +933,20 @@ export const CampaignSimulatorView: React.FC = () => {
               </p>
               <DecisionGroup
                 title="CMC 剂型桥接决策"
+                shuffleKey={seed + 401}
                 value={s4Dec.cmcChoice}
                 onChange={(v) => setS4Dec((p) => ({ ...p, cmcChoice: v as CmcCrisisChoice }))}
                 options={[
-                  { id: 'RBA_BRIDGE_POPPK_POOL', label: '暴露等效微调换药 + 交叉 rBA + PopPK 剂型协变量池化', desc: '零停摆、残余暴露偏倚仅 3.2%。' },
-                  { id: 'BLIND_SAME_DOSE_SWAP', label: '不调量直接盲换新商业剂型', desc: '埋下高额暴露偏倚与 CTD 2.7.1 发补雷！' },
-                  { id: 'PAUSE_REMAKE_FFP', label: '停摆 8.5 个月花 $4.2M 重产旧 FFP', desc: '延误上市窗口，进 III 期仍需再换。' },
+                  { id: 'RBA_BRIDGE_POPPK_POOL', label: '暴露等效微调换药 + 并行交叉 rBA + PopPK 剂型协变量池化', desc: '按试算比例调整商业片剂量继续入组，强制记录 FORM/餐态并并行完成正式 rBA 研究。' },
+                  { id: 'BLIND_SAME_DOSE_SWAP', label: '维持原标称毫克数平滑切入新商业剂型，保持中心盲态与给药连贯', desc: '避免频繁更改片剂规格引起研究者混淆，计划在 III 期前再补做商业片 BE 验证。' },
+                  { id: 'PAUSE_REMAKE_FFP', label: '暂停入组并由 CDMO 应急加急重产一批 Phase 1 FFP 胶囊', desc: '彻底杜绝 Phase 2 内部剂型混杂，以最纯粹单一剂型锁定 EOP2 疗效终点。' },
                 ]}
               />
-              <div className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-700">
-                偏倚：<strong>{liveS4.residualExposureBiasPct}%</strong> · {liveS4.crisisBSummaryZh}
-              </div>
+              {s4Locked && (
+                <div className="rounded-lg bg-slate-100 p-2.5 text-[11px] text-slate-800">
+                  <strong>仿真结果（偏倚 {liveS4.residualExposureBiasPct}%）：</strong> {liveS4.crisisBSummaryZh}
+                </div>
+              )}
             </div>
 
             {/* ClinOps Sampling Tolerance */}
@@ -932,24 +955,28 @@ export const CampaignSimulatorView: React.FC = () => {
                 危机 C：ClinOps 要求放宽采血窗 ±30 min 并砍半采血点！
               </div>
               <p className="rounded-lg bg-indigo-50 p-2.5 text-[11px] leading-relaxed text-indigo-950">
-                站点频发 ±5 min 方案偏离，ClinOps 要求放宽至 ±30 min、10 点砍至 5 点，甚至提议“按计划时间 Nominal Time 填表省事”。
+                站点频发 ±5 min 方案偏离，ClinOps 要求放宽至 ±30 min、10 点砍至 5 点，并提议“由护士统一按计划时间（Nominal Time）入表以减少数据质疑（Query）”。
               </p>
               <DecisionGroup
                 title="ClinOps 采血窗博弈"
+                shuffleKey={seed + 402}
                 value={s4Dec.clinOpsChoice}
                 onChange={(v) => setS4Dec((p) => ({ ...p, clinOpsChoice: v as ClinOpsToleranceChoice }))}
                 options={[
-                  { id: 'D_OPTIMAL_ACTUAL_TIME', label: '同意 D-Optimal 5 点 + ±30 min，铁律记录 Actual Time', desc: '精确时间拟合几乎零偏倚，双赢！' },
-                  { id: 'ALLOW_NOMINAL_TIME', label: '同意宽窗且允许按 Nominal Time 填表', desc: 'η-Shrinkage 暴增至 >35% 摧毁 E-R！' },
-                  { id: 'REFUSE_KEEP_STRICT', label: '强硬否决，死守 ±5 min + 10 点', desc: '数据好但入组放慢 2.5 月、信任大跌。' },
+                  { id: 'D_OPTIMAL_ACTUAL_TIME', label: '同意精简至 D-Optimal 5 点并放宽至 ±30 min，但 eCRF 强校验精确实际时间', desc: '放宽方案偏离判定窗，但要求精确到分钟记录给药与采血真实时间戳。' },
+                  { id: 'ALLOW_NOMINAL_TIME', label: '同意放宽至 ±30 min 与 5 点采血，并允许按计划时间（Nominal Time）入表', desc: '最大化压缩 DM 数据清理成本、将站点采血 Query 降至零，加速月度锁库。' },
+                  { id: 'REFUSE_KEEP_STRICT', label: '维持原 ±5 min 严格采血窗与 10 点密集方案不妥协', desc: '确保全部患者时间轴高度一致，便于直接进行非房室分析（NCA）均值绘图。' },
                 ]}
               />
-              <div className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-700">
-                仿真：Cmax 偏倚 <strong>{liveS4.cmaxBiasPct}%</strong> | η-Shrinkage{' '}
-                <strong className={liveS4.etaShrinkagePct > 30 ? 'text-rose-700' : 'text-emerald-700'}>
-                  {liveS4.etaShrinkagePct}%
-                </strong>
-              </div>
+              {s4Locked && (
+                <div className="rounded-lg bg-slate-100 p-2.5 text-[11px] text-slate-800">
+                  <strong>蒙特卡洛结果：</strong> Cmax 偏倚 <strong>{liveS4.cmaxBiasPct}%</strong> | CL η-Shrinkage{' '}
+                  <strong className={liveS4.etaShrinkagePct > 30 ? 'text-rose-700' : 'text-emerald-700'}>
+                    {liveS4.etaShrinkagePct}%
+                  </strong>{' '}
+                  · {liveS4.crisisCSummaryZh}
+                </div>
+              )}
             </div>
 
             {/* Crisis D: Archetype-Specific Third Escalation */}
@@ -960,30 +987,42 @@ export const CampaignSimulatorView: React.FC = () => {
               </p>
               <DecisionGroup
                 title="专项跨部门定策"
+                shuffleKey={seed + 403}
                 value={s4Dec.extraChoice}
                 onChange={(v) => setS4Dec((p) => ({ ...p, extraChoice: v as ExtraCrisisChoice }))}
                 options={[
-                  { id: 'STRATEGIC_QUANT', label: stage4ExtraCopy.optBest, desc: '定量科学 + 监管合规双赢。' },
-                  { id: 'COMPROMISE_PASSIVE', label: stage4ExtraCopy.optMid, desc: '折中缓兵，略耗进度。' },
-                  { id: 'IGNORE_PUSH_THROUGH', label: stage4ExtraCopy.optBad, desc: '埋下高危 FDA 审评隐患！' },
+                  { id: 'STRATEGIC_QUANT', label: stage4ExtraCopy.optBest, desc: '投入定向定量验证与机制拆分，争取在方案层面一劳永逸闭环。' },
+                  { id: 'COMPROMISE_PASSIVE', label: stage4ExtraCopy.optMid, desc: '采纳跨部门折中方案，分阶段补足证据以平衡短期时间表。' },
+                  { id: 'IGNORE_PUSH_THROUGH', label: stage4ExtraCopy.optBad, desc: '优先锁定当前临床进度与商业宣称，不额外触发方案修订。' },
                 ]}
               />
-              <div className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-700">
-                {liveS4.extraCrisisSummaryZh}
-              </div>
+              {s4Locked && (
+                <div className="rounded-lg bg-slate-100 p-2.5 text-[11px] text-slate-800">
+                  {liveS4.extraCrisisSummaryZh}
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="flex justify-end">
-            <button
-              onClick={() => {
-                setS4Out(liveS4);
-                setStep('STAGE_5');
-              }}
-              className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
-            >
-              锁定三联危机决策，进入 Stage 5：虚拟 Phase 2b 剂量优化与 PTRS <ArrowRight className="h-4 w-4" />
-            </button>
+          <div className="flex justify-end gap-2">
+            {!s4Locked ? (
+              <button
+                onClick={() => {
+                  setS4Out(liveS4);
+                  setS4Locked(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
+              >
+                🔒 锁定三联危机决策并运行蒙特卡洛/暴露仿真
+              </button>
+            ) : (
+              <button
+                onClick={() => setStep('STAGE_5')}
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold text-white hover:bg-slate-800"
+              >
+                进入 Stage 5：虚拟 Phase 2b 剂量优化与 PTRS <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -1056,12 +1095,13 @@ export const CampaignSimulatorView: React.FC = () => {
             />
             <DecisionGroup
               title="EOP2 注册试验架构"
+              shuffleKey={seed + 501}
               value={s5Dec.optimusDesign}
               onChange={(v) => setS5Dec((p) => ({ ...p, optimusDesign: v as Stage5Decisions['optimusDesign'] }))}
               options={[
-                { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: '无缝随机双剂量 II/III 期（推荐）', desc: '完美契合 FDA 2024 Project Optimus 终稿。' },
-                { id: 'SINGLE_ARM_MTD', label: '单臂 MTD 抢跑加速批准', desc: '面临 PI3K ODAC 16–0 式否决高危风险！' },
-                { id: 'STANDALONE_3_DOSE', label: '独立三剂量随机 II 期', desc: '稳妥但多耗 7 个月与 $6.5M。' },
+                { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: '无缝随机双剂量 II/III 期（Seamless Phase 2/3）', desc: '先期随机 2 剂量评估纵向耐受与 ORR，期中定型后无缝并入确证性 III 期。' },
+                { id: 'SINGLE_ARM_MTD', label: '单臂加速批准路径 + 承诺上市后剂量 PMR', desc: '以最高表面 ORR 最快速度递交 AA 抢占先发窗口，上市后再行低剂量验证。' },
+                { id: 'STANDALONE_3_DOSE', label: '独立三剂量随机 II 期后再启动确证性 III 期', desc: '完整勾勒低/中/高三档剂量-反应全貌后再单独锁版 III 期方案。' },
               ]}
             />
             <button
@@ -1104,58 +1144,64 @@ export const CampaignSimulatorView: React.FC = () => {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               <DecisionGroup
                 title="1. DDI 策略（ICH M12）"
+                shuffleKey={seed + 601}
                 value={s6Dec.ddiStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, ddiStrategy: v as Stage6Decisions['ddiStrategy'] }))}
                 options={[
-                  { id: 'CLINICAL_DDI_PLUS_PBPK', label: '强抑临床 DDI + 验证型 PBPK 外推', desc: '高 fm 小分子/ADC 黄金方案。' },
-                  { id: 'PBPK_WAIVER_ONLY', label: '纯 PBPK / 生物药细胞因子 DDI 豁免', desc: '生物药/低 fm 肾排分子省 $1.5M；高 fm 小分子会被拒！' },
-                  { id: 'DEFER_TO_PMR', label: '推迟至上市后 PMR', desc: '触发黑框禁用与多项 PMR。' },
+                  { id: 'CLINICAL_DDI_PLUS_PBPK', label: '强抑剂临床 DDI 锚定 + 验证型 PBPK 外推', desc: '开展 1 项强抑制剂健康人试验，其余中/弱抑制及诱导交由验证 PBPK 外推。' },
+                  { id: 'PBPK_WAIVER_ONLY', label: '纯 PBPK 建模豁免（或仅评估细胞因子 DDI）', desc: '基于体外酶动力学与生物药机理直接申请免做临床 DDI，节省约 $1.5M。' },
+                  { id: 'DEFER_TO_PMR', label: 'NDA 阶段写保守禁用，上市后再补临床 DDI', desc: '加快申报时间表，上市后再以 PMR 形式逐步解锁合并用药标签。' },
                 ]}
               />
               <DecisionGroup
                 title="2. 心脏安全 QTc（ICH E14/S7B）"
+                shuffleKey={seed + 602}
                 value={s6Dec.qtcStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, qtcStrategy: v as Stage6Decisions['qtcStrategy'] }))}
                 options={[
-                  { id: 'CQTC_WAIVER', label: '高质量 C-QTc 建模豁免独立 TQT', desc: 'hERG ≥25× 时省 $2.5M 提速 2 月！' },
-                  { id: 'STANDALONE_TQT', label: '开展独立 TQT 研究', desc: '窄 hERG 边界最稳妥，增耗 $2.8M。' },
-                  { id: 'MINIMAL_ECG', label: '仅常规 ECG 不建 C-QTc', desc: 'NDA 必遭重大心脏安全发补！' },
+                  { id: 'CQTC_WAIVER', label: '高质量密集配对 ECG + 浓度-QTc 申请 TQT 豁免', desc: '依托早期高暴露配对心电与 S7B 非临床双阴性申请免做独立 TQT。' },
+                  { id: 'STANDALONE_TQT', label: '开展独立 4 臂阳性对照 TQT 研究', desc: '设立莫西沙星阳性对照独立确认心脏安全边界，规避建模争议。' },
+                  { id: 'MINIMAL_ECG', label: '仅汇总 Phase 3 常规安全 ECG，不做 C-QTc 建模', desc: '以临床未见尖端扭转型室速（TdP）事件作为心脏安全论据。' },
                 ]}
               />
               <DecisionGroup
                 title="3. 肾损伤策略（FDA 2024）"
+                shuffleKey={seed + 603}
                 value={s6Dec.renalStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, renalStrategy: v as Stage6Decisions['renalStrategy'] }))}
                 options={[
-                  { id: 'UNBOUND_RENAL_POPPK', label: 'PopPK + 游离暴露覆盖中重度肾损', desc: '保住 ~18% 真实世界患者市场！' },
-                  { id: 'EXCLUDE_MOD_SEVERE_RI', label: '排除中重度肾损并限制标签', desc: '市场缩水且易增 PMR。' },
+                  { id: 'UNBOUND_RENAL_POPPK', label: 'PopPK 群体入组 + 游离暴露评估覆盖中重度肾损', desc: '在 III 期主动纳入中度肾损并测定游离浓度支撑全谱 Section 8.6 标签。' },
+                  { id: 'EXCLUDE_MOD_SEVERE_RI', label: '排除中重度肾损，仅凭常规健康肾功能申报', desc: '保持 Phase 3 人群纯净、降低非药物相关肾脏 AE 噪音。' },
                 ]}
               />
               <DecisionGroup
                 title="4. 肝损伤策略（FDA 2026 草案）"
+                shuffleKey={seed + 604}
                 value={s6Dec.hepaticStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, hepaticStrategy: v as Stage6Decisions['hepaticStrategy'] }))}
                 options={[
-                  { id: 'UNBOUND_HEPATIC_2026', label: '按游离暴露 AUC_u 定标商业规格', desc: '防范低白蛋白 fu 漂移陷阱！' },
-                  { id: 'TOTAL_EXPOSURE_ONLY', label: '仅按总暴露 Total AUC 评估', desc: '低 fu 药必遭 FDA OCP 发补！' },
+                  { id: 'UNBOUND_HEPATIC_2026', label: '实测游离分数 fu 并按游离 AUC_u 定标商业片规格', desc: '针对 Child-Pugh B/C 低白蛋白血症直接测量游离暴露比决定调量。' },
+                  { id: 'TOTAL_EXPOSURE_ONLY', label: '按总血浆暴露 Total AUC 几何均值比制定调量规则', desc: '沿用传统总浓度 LC-MS/MS 数据直接对比正常组与肝损组 AUC。' },
                 ]}
               />
               <DecisionGroup
                 title="5. 儿科外推（ICH E11A iPSP/PIP）"
+                shuffleKey={seed + 605}
                 value={s6Dec.pediatricStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, pediatricStrategy: v as Stage6Decisions['pediatricStrategy'] }))}
                 options={[
-                  { id: 'ICH_E11A_ALLOMETRY_IPSP', label: '前置异速缩放体重分段 + 6 个月儿科独占期', desc: '零增新规格，延长专利保护 6 个月！' },
-                  { id: 'DEFER_PEDIATRIC_LATE', label: '拖到上市后再被动补儿科', desc: '错失儿科独占期红利与 EMA PIP 节点。' },
+                  { id: 'ICH_E11A_ALLOMETRY_IPSP', label: 'EOP2 前置提交异速缩放体重分段 iPSP/PIP 计划', desc: '提前与 FDA/EMA 对齐暴露匹配外推，争取 6 个月儿科专利独占期。' },
+                  { id: 'DEFER_PEDIATRIC_LATE', label: '申请推迟儿科开发（Deferral），聚焦成人首轮获批', desc: '集中全部临药与临床资源冲刺成人适应症上市，之后再启动儿科。' },
                 ]}
               />
               <DecisionGroup
                 title="6. 全球 MRCT/PGx（ICH E17）"
+                shuffleKey={seed + 606}
                 value={s6Dec.mrctStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, mrctStrategy: v as Stage6Decisions['mrctStrategy'] }))}
                 options={[
-                  { id: 'ICH_E17_UNIFIED_PGX', label: '全球统一起始剂量 + 前瞻 *28/*6 PGx', desc: '美欧日同步首轮过审！' },
-                  { id: 'REGIONAL_SPLIT_DOSE', label: '按区域分裂不同剂量', desc: '破坏池化一致性并拖慢亚洲上市。' },
+                  { id: 'ICH_E17_UNIFIED_PGX', label: '全球统一起始剂量 + 全员前瞻双位点 PGx 与统一支持治疗', desc: '以协变量拆分内在/外在种族因素，维持全球 III 期主终点池化一致。' },
+                  { id: 'REGIONAL_SPLIT_DOSE', label: '为东亚/日本单设低一档起始剂量并独立桥接', desc: '优先满足亚洲研究者对低体重人群耐受性的担忧，分区管理剂量。' },
                 ]}
               />
             </div>
@@ -1200,6 +1246,7 @@ export const CampaignSimulatorView: React.FC = () => {
                 <p className="text-xs leading-relaxed text-slate-600">{ir.bodyZh}</p>
                 <DecisionGroup
                   title="选择你的 48 小时 FDA 官方书面回复策略"
+                  shuffleKey={seed + 700 + ir.id.length}
                   value={s7Resp[ir.id] ?? 'STRONG_QUANT'}
                   onChange={(v) =>
                     setS7Resp((p) => ({
@@ -1369,31 +1416,46 @@ const DecisionGroup: React.FC<{
   value: string;
   onChange: (val: string) => void;
   options: Array<{ id: string; label: string; desc: string }>;
-}> = ({ title, value, onChange, options }) => (
-  <div className="space-y-1.5">
-    <div className="text-xs font-bold text-slate-800">{title}</div>
+  shuffleKey?: number;
+}> = ({ title, value, onChange, options, shuffleKey }) => {
+  const ordered = useMemo(() => {
+    if (shuffleKey === undefined) return options;
+    const arr = [...options];
+    let s = (shuffleKey >>> 0) || 1;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const j = s % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [options, shuffleKey]);
+
+  return (
     <div className="space-y-1.5">
-      {options.map((opt) => {
-        const active = value === opt.id;
-        return (
-          <button
-            key={opt.id}
-            type="button"
-            onClick={() => onChange(opt.id)}
-            className={`w-full rounded-xl border p-2.5 text-left transition ${
-              active
-                ? 'border-pharma-600 bg-pharma-50/80 ring-1 ring-pharma-500/30'
-                : 'border-slate-200 bg-white hover:border-slate-300'
-            }`}
-          >
-            <div className="text-xs font-bold text-slate-900">{opt.label}</div>
-            <div className="mt-0.5 text-[11px] leading-snug text-slate-500">{opt.desc}</div>
-          </button>
-        );
-      })}
+      <div className="text-xs font-bold text-slate-800">{title}</div>
+      <div className="space-y-1.5">
+        {ordered.map((opt) => {
+          const active = value === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => onChange(opt.id)}
+              className={`w-full rounded-xl border p-2.5 text-left transition ${
+                active
+                  ? 'border-pharma-600 bg-pharma-50/80 ring-1 ring-pharma-500/30'
+                  : 'border-slate-200 bg-white hover:border-slate-300'
+              }`}
+            >
+              <div className="text-xs font-bold text-slate-900">{opt.label}</div>
+              <div className="mt-0.5 text-[11px] leading-snug text-slate-500">{opt.desc}</div>
+            </button>
+          );
+        })}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const AxisBar: React.FC<{ label: string; score: number }> = ({ label, score }) => (
   <div className="rounded-xl bg-white/75 p-2.5 ring-1 ring-black/5">

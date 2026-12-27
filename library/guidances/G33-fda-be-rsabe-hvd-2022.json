@@ -1,0 +1,59 @@
+{
+  "id": "G33-FDA-RSABE-HVD",
+  "code": "FDA PK BE & RSABE (2026 Final)",
+  "titleEn": "Statistical Approaches to Establishing Bioequivalence (May 2026 Final) & Bioequivalence Studies With PK Endpoints for ANDAs (May 2026 Final)",
+  "titleZh": "FDA 生物等效性统计学方法（2026 年 5 月终稿）及高变异药物参考标度平均生物等效性（RSABE）终稿指南",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2026-05",
+  "phases": [
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modalities": [
+    "Small Molecule"
+  ],
+  "summaryZh": "FDA CDER 于 2026 年 5 月同步定稿了《Statistical Approaches to Establishing Bioequivalence》与《Bioequivalence Studies With Pharmacokinetic Endpoints for Drugs Submitted Under an ANDA》（取代 2021/2022 草案），将全部高变异药物（HVD，参比制剂个体内变异 CV_WR ≥ 30%）参考标度平均生物等效性（RSABE）、窄治疗指数（NTI）药物收窄标度、PBE 与 IBE 统计方法集中规范于 2026 统计方法终稿中，允许采用 3 周期部分重复（RTR/TRR/RRT）或 4 周期完全重复交叉设计（TRTR/RTRT）以合理样本量完成审评。",
+  "keyThresholds": [
+    {
+      "metric": "高变异药物（HVD）触发标度阈值",
+      "threshold": "参比制剂个体内对数标准差 s_WR ≥ 0.294（对应 CV_WR ≥ 30%）",
+      "implicationZh": "仅当临床研究实测 s_WR ≥ 0.294 时才可启用 RSABE 放宽界值；若 s_WR < 0.294 则必须退回常规 80.00%–125.00% 非标度平均生物等效性（ABE）。"
+    },
+    {
+      "metric": "FDA 线性化 RSABE 判据与点估计双约束",
+      "threshold": "(μ_T - μ_R)^2 - θ_s·s_WR^2 的 95% 置信上限 ≤ 0（θ_s = [ln(1.25)/0.25]^2 ≈ 0.7967），且 GMR 点估计严格落在 80.00%–125.00%",
+      "implicationZh": "相比 EMA ABEL 在 CV_WR=50% 处封顶（69.84%–143.19%），FDA RSABE 不封顶标度但强制 GMR 点估计不得越过 80%–125%，且严禁用于 NTI 药物。"
+    },
+    {
+      "metric": "重复交叉设计类型选择",
+      "threshold": "3 周期部分重复（最小化周期数，仅估算 s_WR）vs 4 周期完全重复（同时评估 s_WT / s_WR 变异比）",
+      "implicationZh": "若同时申报 FDA 与 EMA 或涉及潜在 NTI 争议，优选 4 周期完全重复设计（TRTR/RTRT）以一举满足多监管机构要求。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "在 CV_WR 高达 45%–55% 的 HVD 上盲目采用常规 2×2 非重复交叉设计，导致所需样本量暴涨至 120–180 例仍频繁因随机波动失败。",
+    "仅检验 95% 线性化上限 ≤ 0 而忽略 GMR 点估计约束（如 GMR = 78.5%），或误将窄治疗指数药物（如华法林、左甲状腺素、他克莫司）按 HVD 放宽标准申报。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G33-1",
+      "title": "Statistical Approaches to Establishing Bioequivalence — Final Guidance for Industry (May 2026) & Bioequivalence Studies With PK Endpoints for Drugs Submitted Under an ANDA — Final Guidance (May 2026)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2026,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-approaches-establishing-bioequivalence"
+    },
+    {
+      "id": "CIT-G33-2",
+      "title": "FDA Product-Specific Guidance for Progesterone (Reference-Scaled Average Bioequivalence Statistical Methodology)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER OGD",
+      "year": 2022,
+      "url": "https://www.fda.gov/drugs/guidances-drugs/product-specific-guidances-generic-drug-development"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

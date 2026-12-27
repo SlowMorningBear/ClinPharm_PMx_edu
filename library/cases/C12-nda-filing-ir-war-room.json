@@ -71,30 +71,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：硬辩总暴露 — 坚持总 AUC 仅 2.56×，要求保留 Child-Pugh C 100 mg QD 与 Child-Pugh B 150 mg QD（让患者自己掰开药片）",
-        "summaryZh": "拒不承认游离暴露问题和商业规格脱节，与 FDA OCP 强硬对抗。",
+        "label": "方案 A：以肝损临床耐受性为主线技术申辩，坚持按总暴露（2.56×）保留 Child-Pugh C 100 mg QD，并对 Child-Pugh B 改用 200 mg / 100 mg 隔日交替实现日均 150 mg，同时申请延后 14 天补交代码",
+        "summaryZh": "结合单次给药肝损研究的良好急性耐受表现，论证 100 mg QD 在 Child-Pugh C 中接近 2.0× 安全边界尚属可接受；针对无 150 mg 商业片剂的问题，提出在 USPI 中采用 200 mg 与 100 mg 隔日交替的等效日均 150 mg 方案，并向 DPM 申请两周宽限期以完整整理外部协变量脚本。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "必然惨败！FDA 2026 新版肝损草案与经典药理铁律均明确要求高蛋白结合药物以游离暴露定标；且非刻痕膜衣片严禁在 USPI 中让患者自行掰片，极易触发审评僵局或 CRL！",
-        "scientificCritiqueZh": "游离暴露才是决定靶点与脱靶毒性的真实药理活性浓度，4.1× AUCu 下 100 mg 仍超安全红线。",
-        "crossFunctionalImpactZh": "激怒 FDA 审评团队，拖延批准日。"
+        "regulatoryRiskZh": "正面违背 FDA 2026 肝损草案及高蛋白结合药物（95% 结合）必须以游离暴露（AUCu）定标的硬性原则；且 Child-Pugh C 在 100 mg 下仍超 2.0× 红线，叠加拖延 Module 5.3.3.5 代码交付，极易引发多轮 IR 僵局甚至 Late-Cycle Meeting 负面结论。",
+        "scientificCritiqueZh": "对于高蛋白结合药物，低白蛋白血症导致的游离分数跃升（0.05→0.08）直接决定组织靶点与脱靶毒性；此外，在 Child-Pugh B（AUCu 2.17×）上强推隔日交替 150 mg（AUCu 1.63×）远不如直接用 100 mg QD（1.09×）精准且极易引发患者服药混乱。",
+        "crossFunctionalImpactZh": "消耗与 FDA 审评团队的互信，增加审评延期及上市后附加 PMR 的风险。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：承诺向 CMC 紧急补报 50 mg 规格（触发 Major Amendment 延期 3 个月），但不立即修补 Module 5.3.3.5 代码",
-        "summaryZh": "为了保留 <1% 市场的 Child-Pugh C 人群而牺牲全部市场 3 个月上市窗口，同时拖延代码复现交付。",
+        "label": "方案 B：向 CMC 紧急提交新增 50 mg 与 150 mg 商业片剂规格的 Major Amendment 承诺，以保留 Child-Pugh B（150 mg）与 Child-Pugh C（50 mg，AUCu 1.03×）全人群标签，并随 48 小时回复补齐代码",
+        "summaryZh": "在 48 小时内迅速交付可运行的 Module 5.3.3.5 NONMEM 代码包，同时尊重 FDA 对游离暴露的科学评估，主动向 CMC 申请补充开发 50 mg 与 150 mg 商业规格，力争将 Child-Pugh C 游离暴露精准拉回 1.03× 并完整覆盖所有肝损亚组。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "触发 3 个月 Major Amendment 延期，且拖延 Module 5.3.3.5 复现代码会让 DPM 审评无法结案。",
-        "scientificCritiqueZh": "对 <1% 的 Child-Pugh C 终末期肝硬化人群强推新规格毫无临床与商业性价比。",
-        "crossFunctionalImpactZh": "公司损失数亿美元首季度销售收入，董事会震怒。"
+        "regulatoryRiskZh": "在 NDA 审评第 6 个月新增未报批的商业片剂规格将直接触发 FDA 3 个月 Major Amendment 时钟延长（若缺乏稳定性与溶出桥接数据甚至面临 CMC 发补或 CRL）。",
+        "scientificCritiqueZh": "虽解决了 Child-Pugh C 游离暴露计算（4.10 × 0.25 = 1.03×），但忽略了 Child-Pugh B 现有 100 mg 片剂即已给出更优的 1.09× 匹配（优于 150 mg 的 1.63×），完全无需为 <1% 终末期肝硬化人群强上新规格。",
+        "crossFunctionalImpactZh": "为极窄的 <1% 亚群牺牲全市场至少 3 个月 PDUFA 首发窗口，造成数亿美元首季销售额损失。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：48 小时黄金 BLUF 三连击 — 承认游离暴露规律将 Child-Pugh C 改为 Avoid Use、将 Child-Pugh B 精准定为现成商业片 100 mg QD（AUCu = 1.09×），并交付零硬编码可一键复现的 Module 5.3.3.5 代码包",
-        "summaryZh": "（1）IR #1：开篇 BLUF 同意 FDA 对游离暴露（4.1×）的精准评估，在 USPI Section 2 & 8.7 主动修订为“Avoid use in severe hepatic impairment (Child-Pugh C)”，并在 Section 12.3 同步披露总与游离暴露比（均值及 CV%）；（2）IR #2：针对 Child-Pugh B（AUCu 2.17×），证明使用现有商业 100 mg QD 片剂可将游离暴露精准回调至 1.09×（完美居中于 0.65×–2.0× 治疗窗），零 CMC 变更；（3）IR #3：12 小时内打包相对路径、零外部依赖的完整 NONMEM `.ctl` + `.xpt` + `define.xml` + 复现校验日志上传 eCTD Module 5.3.3.5，完美守住 PDUFA 按期获批日！",
+        "label": "方案 C：依托现有 100 mg 商业片将 Child-Pugh B 定为 100 mg QD、将 Child-Pugh C 调整为 100 mg QOD（隔日一次，等效日均 50 mg），并在 48 小时内补交 NONMEM 控制流与汇总校验日志",
+        "summaryZh": "全面回避新增商业规格与 Avoid Use 标签缩水：利用现有 100 mg 膜衣片，对中度肝损给予 100 mg QD（AUCu 1.09×）、对重度肝损给予 100 mg 隔日一次（平均 AUCu 1.03×），同时立即补传 NONMEM `.ctl` 文本及内部运行输出日志以加快 DPM 复核。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "FDA OCP 极少在缺乏多剂量临床 PK/PD 实测数据的情况下批准日服小分子在重度肝硬化中采用未经验证的 QOD 隔日给药方案（通常更倾向明确写 Avoid use）；且仅补交控制流与日志、未打包独立可一键运行的 `.xpt` 与 `define.xml`，无法满足 FDA 2022 PopPK eCTD 可复现规范。",
+        "scientificCritiqueZh": "重度肝损患者在 100 mg QOD 下仍承受单次峰浓度暴露波动及更高的漏服/错服依从性风险，且缺乏自包含沙盒数据集使审评官无法独立重现 Table 8。",
+        "crossFunctionalImpactZh": "大概率招致第二轮 FDA IR 追问，拖累审评节奏并错失一次结案良机。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：48 小时 BLUF 闭环 — 依游离暴露将 Child-Pugh C 改为 Avoid Use、Child-Pugh B 定为现有 100 mg QD（AUCu 1.09×），并沙盒验完补交完整 Module 5.3.3.5",
+        "summaryZh": "开篇 BLUF 认同游离暴露评估：USPI Sec 2/8.7 将 Child-Pugh C 修订为 Avoid Use 并在 Sec 12.3 同步披露总与游离比；Child-Pugh B 锁定现成 100 mg QD 商业片使 AUCu 归位 1.09×（零 CMC 变更）；12 小时内以相对路径打包完整 `.ctl` + `.xpt` + `define.xml` 沙盒复现后上传。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2026 肝损草案、FDA 2016 Section 12 终稿与 FDA 2022 PopPK eCTD 交付规范，极大概率在收到回复后直接通过临床药理审批无任何 PMR！",
-        "scientificCritiqueZh": "用游离暴露（AUCu）精准把中度肝损 100 mg 锚定在 1.09×（比原先错算的 150 mg 反而更科学安全），并用实操复现测试封死 DPM 任何疑虑。",
-        "crossFunctionalImpactZh": "免去 3 个月 Major Amendment 延期，省下数亿美元上市先发价值，成为临床药理 Filing Lead 的巅峰收官之作！"
+        "regulatoryRiskZh": "100% 契合 FDA 2026 肝损草案、FDA 2016 Section 12 终稿与 FDA 2022 PopPK eCTD 交付标准，极大概率一次结清全部三条 IR 且免除上市后肝损 PMR，稳守 PDUFA 按期获批日。",
+        "scientificCritiqueZh": "以游离暴露（AUCu）为核心标尺，既保护了 <1% 重度肝损患者免受 4.1× 活性暴露毒性，又把中度肝损 100 mg 精准锚定在 1.09×（居 0.65×–2.0× 治疗窗正中），并用端到端沙盒复现消除 DPM 全部疑虑。",
+        "crossFunctionalImpactZh": "彻底规避 3 个月 Major Amendment 延期与数亿美元先发价值损失，实现临药、CMC、医学与注册的无缝收官。"
       }
     ]
   },

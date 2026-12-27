@@ -873,66 +873,83 @@ export function generateCampaignAsset(
   const mean = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / Math.max(arr.length, 1);
 
   const isFlagged = (cause: CohortConfounderCause, target: CohortConfounderCause) => cause === target;
+  // Include realistic subtle red-herring rows (e.g., minor age/sex differences) and NO visual cheat ⚠️ flags!
   const cohortClues: CohortDiagnosticClue[] = [
+    {
+      metric: '受试者人口学基线（Age / Sex）',
+      cohortA: 'Median 61 yr (52% Male)',
+      cohortB: 'Median 64 yr (47% Male)',
+      cohortC: 'Median 59 yr (55% Male)',
+      flaggedB: false,
+      flaggedC: false,
+    },
     {
       metric: '剂型 / 工艺批次 (Formulation / Process)',
       cohortA: 'Phase 1 FFP / Process A (#01)',
       cohortB: isFlagged(cohortBConfounder, 'FORMULATION_SHIFT')
-        ? '⚠️ Commercial Tablet / SC / Process B (#C04)'
+        ? 'Commercial Tablet / SC / Process B (#C04)'
         : 'Phase 1 FFP / Process A (#02)',
       cohortC: isFlagged(cohortCConfounder, 'FORMULATION_SHIFT')
-        ? '⚠️ Commercial Batch (#C05)'
+        ? 'Commercial Batch (#C05)'
         : 'Phase 1 FFP / Process A (#03)',
       flaggedB: isFlagged(cohortBConfounder, 'FORMULATION_SHIFT'),
       flaggedC: isFlagged(cohortCConfounder, 'FORMULATION_SHIFT'),
     },
     {
       metric: '进餐状态 (Fed vs Fasted eCRF)',
-      cohortA: '100% Fasted',
+      cohortA: '98% Fasted (overnight ≥8h)',
       cohortB: isFlagged(cohortBConfounder, 'FOOD_EFFECT_FED')
-        ? '⚠️ 85% 餐后 30 min 给药！'
-        : '95% Fasted',
+        ? '85% Dosed 30 min post-meal (Standard Breakfast)'
+        : '95% Fasted (overnight ≥8h)',
       cohortC: isFlagged(cohortCConfounder, 'FOOD_EFFECT_FED')
-        ? '⚠️ 80% 随高脂早餐给药！'
-        : '96% Fasted',
+        ? '80% Dosed with High-Fat Meal'
+        : '94% Fasted (overnight ≥8h)',
       flaggedB: isFlagged(cohortBConfounder, 'FOOD_EFFECT_FED'),
       flaggedC: isFlagged(cohortCConfounder, 'FOOD_EFFECT_FED'),
     },
     {
       metric: '代谢抑制 / UGT1A1 PGx / 高滴度 ADA',
-      cohortA: 'CYP Inh 0% | PGx PM 4% | ADA+ 3%',
+      cohortA: 'CYP Inh 2% | PGx PM 4% | ADA+ 3%',
       cohortB: isFlagged(cohortBConfounder, 'METABOLIC_OR_ADA_CL_SHIFT')
-        ? '⚠️ 60% CYP3A/UGT PM 或高滴度 ADA+！'
+        ? '60% Concomitant CYP3A/UGT PM or High-Titer ADA+'
         : 'CYP Inh 4% | PGx PM 5% | ADA+ 4%',
       cohortC: isFlagged(cohortCConfounder, 'METABOLIC_OR_ADA_CL_SHIFT')
-        ? '⚠️ 65% CYP3A/UGT PM 或高滴度 ADA+！'
+        ? '65% Concomitant CYP3A/UGT PM or High-Titer ADA+'
         : 'CYP Inh 3% | PGx PM 5% | ADA+ 5%',
       flaggedB: isFlagged(cohortBConfounder, 'METABOLIC_OR_ADA_CL_SHIFT'),
       flaggedC: isFlagged(cohortCConfounder, 'METABOLIC_OR_ADA_CL_SHIFT'),
     },
     {
       metric: '体重 / 肾功能 (BW / eGFR / ARC)',
-      cohortA: 'BW 74 kg | eGFR 92 mL/min',
+      cohortA: 'Median BW 74 kg | eGFR 92 mL/min',
       cohortB: isFlagged(cohortBConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT')
-        ? '⚠️ ICU ARC (eGFR >140) 或显著肾功能偏移！'
-        : 'BW 73 kg | eGFR 90 mL/min',
+        ? 'Median BW 75 kg | eGFR 146 mL/min (ICU ARC)'
+        : 'Median BW 73 kg | eGFR 90 mL/min',
       cohortC: isFlagged(cohortCConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT')
-        ? '⚠️ 中位体重 54 kg / 中度肾损 (eGFR 42)！'
-        : 'BW 72 kg | eGFR 88 mL/min',
+        ? 'Median BW 54 kg | eGFR 42 mL/min (Mod RI)'
+        : 'Median BW 71 kg | eGFR 87 mL/min',
       flaggedB: isFlagged(cohortBConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT'),
       flaggedC: isFlagged(cohortCConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT'),
     },
     {
-      metric: '生物分析实验室 (Bioanalytical CRO / ISR)',
-      cohortA: 'US Central Lab (ISR 96%, Bias +1%)',
+      metric: '生物分析实验室与质控 (Bioanalytical CRO)',
+      cohortA: 'US Central Lab (ISR 96%, Bias +1.1%)',
       cohortB: isFlagged(cohortBConfounder, 'BIOANALYTICAL_ASSAY_DRIFT')
-        ? '⚠️ 新区域 CRO 实验室（未交叉验证，ISR 待定！）'
-        : 'US Central Lab (ISR 94%, Bias -1%)',
+        ? 'Regional CRO Lab B (Cross-Val Pending, ISR N/A)'
+        : 'US Central Lab (ISR 94%, Bias -1.3%)',
       cohortC: isFlagged(cohortCConfounder, 'BIOANALYTICAL_ASSAY_DRIFT')
-        ? '⚠️ 区域分包实验室（QC 飘移 +35%！）'
-        : 'US Central Lab (ISR 95%, Bias +2%)',
+        ? 'Regional Subcontract Lab C (QC Drift +32%)'
+        : 'US Central Lab (ISR 95%, Bias +1.8%)',
       flaggedB: isFlagged(cohortBConfounder, 'BIOANALYTICAL_ASSAY_DRIFT'),
       flaggedC: isFlagged(cohortCConfounder, 'BIOANALYTICAL_ASSAY_DRIFT'),
+    },
+    {
+      metric: '基线 ECOG / 既往线数 (Clinical Baseline)',
+      cohortA: 'ECOG 0: 45% | Median 2 prior lines',
+      cohortB: 'ECOG 0: 40% | Median 2 prior lines',
+      cohortC: 'ECOG 0: 48% | Median 3 prior lines',
+      flaggedB: false,
+      flaggedC: false,
     },
   ];
 
@@ -1123,9 +1140,9 @@ export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
         department: 'DMPK / Toxicology',
         alertZh: 'Phase 1 MAD 血浆代谢物鉴定检出接头断裂产生的 E3 配体片段占人体总药物相关暴露 14%（大鼠仅 1.8%），瞬间触及 FDA 2020 MIST 指南 >10% 红线！',
         options: [
-          { id: 'OPTIMAL', label: '立即测定犬/猴非啮齿类 GLP 留样稳态覆盖度 + 体外新底物蛋白组学筛查，提前 EOP1 对齐 FDA', desc: '严格按 FDA 2020 MIST 规则办事，零浪费且提前拆雷。' },
-          { id: 'SUBOPTIMAL', label: '立刻停摆项目 12 个月，从头重做分子化学结构', desc: '未核查非啮齿类毒理覆盖即盲目自杀，错失领先窗口。' },
-          { id: 'RECKLESS', label: '忽略大鼠差异，等 III 期结束后 NDA 前再补测代谢物', desc: 'NDA 直接遭遇重大 MIST 毒理发补/CRL 风险！' },
+          { id: 'OPTIMAL', label: '核查犬/猴非啮齿类 GLP 留样稳态覆盖 + 体外新底物蛋白组学筛查，提前 EOP1 对齐', desc: '依据 ICH M3(R2)/FDA MIST 原则先验证现有非啮齿类毒理种属覆盖度，再决定是否补做独立代谢物毒理。' },
+          { id: 'SUBOPTIMAL', label: '先基于大鼠 <2% 暴露立即暂停入组，启动 6–9 个月独立合成代谢物 GLP 毒理桥接', desc: '彻底规避监管质询，不依赖非啮齿类留样验证，优先建立该代谢物的独立动物 NOAEL。' },
+          { id: 'RECKLESS', label: '归类为晚期肿瘤 ICH S9 豁免范畴，将代谢物定量与毒理评估并入 Phase 3 hADME 阶段', desc: '保持 Phase 1b/2 零中断推进，待 III 期放射性质量平衡研究确认最终占比后再递交。' },
         ],
       };
     case 'BIOANALYTICAL_ISR_FAIL':
@@ -1135,9 +1152,9 @@ export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
         department: 'Bioanalytical / QA',
         alertZh: 'ICH M10 要求至少 67% 复测样本偏差在 ±20% 内，但新 CRO 报告 ISR 仅 54% 通过，疑似葡糖醛酸结合代谢物在冻融过程反向水解为原型药！',
         options: [
-          { id: 'OPTIMAL', label: '立刻启动根因调查（酸化稳定剂 + 冰浴前处理）并按 ICH M10 重新验证方法及复测留样', desc: '彻底根除原型药假性虚高，保住全部 PopPK 数据库完整性。' },
-          { id: 'SUBOPTIMAL', label: '仅剔除 46% 失败样本，保留其余样本直接建模', desc: '选择性删数严重违反 ICH M10，FDA 现场核查（BIMO）必给 Form 483！' },
-          { id: 'RECKLESS', label: '将 ISR 推迟到 Phase 2 再做，暂不汇报给团队', desc: '掩盖系统测定误差将导致后续剂量定型彻底失真！' },
+          { id: 'OPTIMAL', label: '立刻启动根因排查（酸化稳定剂 + 冰浴前处理）并按 ICH M10 重新验证方法与复测留样', desc: '定位酰基葡糖醛酸反向水解机制，建立经重新验证的生物分析方法并复测关键样本。' },
+          { id: 'SUBOPTIMAL', label: '对 46% 偏差超限样本实施离群值标记并剔除，以通过的 54% 样本维持原计划锁库', desc: '保证 EOP1 里程碑不延误，并在方法学报告中附注偏差样本的统计学敏感性说明。' },
+          { id: 'RECKLESS', label: '在 PopPK 中引入“复测批次比例残差项”吸收差异，待 Phase 2 再切换新 CRO', desc: '借助混合效应模型残差方差项消化分析波动，保持 Phase 1 队列进度连续性。' },
         ],
       };
     case 'PPI_GASTRIC_PH_CRASH':
@@ -1147,9 +1164,9 @@ export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
         department: 'CMC / Biopharmaceutics',
         alertZh: 'Phase 1 探索队列显示肿瘤患者高发联用 PPI（奥美拉唑）后，pH 6.8 溶解度塌方导致 AUC 下降 68%（Cmax 降 75%）！',
         options: [
-          { id: 'OPTIMAL', label: '按 FDA 2023 ARA 指南立即开展“错开给药 / 酸性饮料 / H2RA 替代”缓解队列 + 联动 CMC 升级 SDD 盐型', desc: '在 Phase 2 前解决 PPI 致命短板，保住 40% 肿瘤患者商业市场！' },
-          { id: 'SUBOPTIMAL', label: '直接规定整个 Phase 2/3 与未来标签终身禁用一切抑酸药（PPI/H2RA）', desc: '临床入组极难且真实世界大量患者漏服导致疗效失败。' },
-          { id: 'RECKLESS', label: '不干预 PPI 联用也不在 eCRF 记录胃药使用情况', desc: '真实暴露暴跌混杂进 Phase 2 疗效数据，直接拖垮 ORR/PFS！' },
+          { id: 'OPTIMAL', label: '按 FDA 2023 ARA 指南启动“错开给药 / 酸性饮料 / H2RA 替代”缓解队列 + 联动 CMC 评估 SDD 剂型', desc: '探索可落地的临床缓解策略并与 CMC 同步评估 pH 非依赖增溶技术。' },
+          { id: 'SUBOPTIMAL', label: '在 Phase 2/3 方案与未来标签中明文禁用一切 PPI/H2RA 抑酸剂，彻底隔离混杂因素', desc: '从源头确保胃内低 pH 环境与高吸收一致性，免去额外 ARA 缓解队列经费。' },
+          { id: 'RECKLESS', label: '放开患者自由联用 PPI，依靠 Phase 2/3 群体 PK 中将 PPI 设为协变量事后校正', desc: '降低临床入组门槛，计划在 NDA 阶段用群体模型说明胃药影响。' },
         ],
       };
     case 'EARLY_HIGH_TITER_ADA':
@@ -1159,9 +1176,9 @@ export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
         department: 'Bioanalytical / Immunology',
         alertZh: '第 8 周检出 42% 患者出现抗药抗体，其中 1/3 为高滴度并伴随谷浓度骤降 65%，且高剂量组疑似因药物耐受不足出现假阴性！',
         options: [
-          { id: 'OPTIMAL', label: '升级酸解离高药物耐受性 ADA + NAb 确证法，并将滴度分层作为时变协变量纳入 PopPK', desc: '精准区分一过性低滴度 vs 致清除加速的持久 NAb，为 Phase 2 保驾护航！' },
-          { id: 'SUBOPTIMAL', label: '维持现有低耐受试剂盒，仅把“二元 ADA 阳性/阴性”写进报告', desc: '高剂量组假阴性将制造“高剂量免疫原性更低”的荒谬错觉。' },
-          { id: 'RECKLESS', label: '认为早期样本少无需理会，直接忽略 ADA 影响推进 Phase 2', desc: '埋下类似 bococizumab SPIRE 后期疗效崩盘的灭顶隐患！' },
+          { id: 'OPTIMAL', label: '升级酸解离高药物耐受性 ADA + NAb 确证法，并将滴度分层作为时变协变量纳入 PopPK', desc: '投入 6 周方法学升级以区分一过性低滴度 vs 持久中和性抗体对清除率的真实影响。' },
+          { id: 'SUBOPTIMAL', label: '维持现有已验证试剂盒以保证历史数据可比性，在统计分析中按二元 ADA 阳性/阴性分层', desc: '避免中途更换分析平台引入跨批次桥接负担，直接按常规二元标签汇报。' },
+          { id: 'RECKLESS', label: '将 Phase 2 起始剂量上调 50% 以“压过”免疫清除，暂不改造生物分析方法', desc: '通过提高给药剂量诱导免疫耐受并维持血浆谷浓度在有效阈值之上。' },
         ],
       };
     case 'EX_VIVO_LINKER_DRIFT':
@@ -1171,9 +1188,9 @@ export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
         department: 'Bioanalytical / ClinOps',
         alertZh: '部分医院未按要求冰浴离心，ADC 偶联接头在全血中发生 ex-vivo 降解，导致游离载荷实测浓度虚高 2.4 倍，误导安全团队以为已触及骨髓毒性红线！',
         options: [
-          { id: 'OPTIMAL', label: '立即下发全中心低温采血 + 稳定剂 SOP，验证 ex-vivo 稳定性并在 PopPK 中剔除违例样本', desc: '迅速还原真实游离载荷暴露，防止错误提前终止爬坡！' },
-          { id: 'SUBOPTIMAL', label: '直接按虚高的游离载荷浓度立刻停止剂量爬坡', desc: '把分析伪影当真实毒性，白白把有效剂量压死在亚治疗区！' },
-          { id: 'RECKLESS', label: '停止检测游离载荷，今后只测 Total Antibody', desc: '严重违反 FDA 2024 ADC 临床药理指南对三分析物的刚性要求！' },
+          { id: 'OPTIMAL', label: '下发全中心冰浴离心 + 稳定剂 SOP，验证 ex-vivo 断链动力学并在 PopPK 中隔离违例批次', desc: '从采血前处理源头止损，并基于受控稳态样本重算真实游离载荷暴露窗。' },
+          { id: 'SUBOPTIMAL', label: '尊重实测游离载荷数据，立即提前封顶当前剂量为 MTD 并转入 Phase 2', desc: '遵循安全第一保守原则，宁可基于高估的游离载荷锁定较低剂量以确保零骨髓毒性。' },
+          { id: 'RECKLESS', label: '停测易受干扰的游离载荷，后续队列仅以稳定的 Total Antibody 作为核心 PK/E-R 指标', desc: '大幅简化中心采血操作并降低 CRO 分析成本，聚焦抗体总浓度曲线。' },
         ],
       };
     case 'ICU_ARC_UNDEREXPOSURE':
@@ -1183,9 +1200,9 @@ export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
         department: 'Infectious Disease MD / ClinPharm',
         alertZh: '早期危重症感染队列中 30% 年轻创伤/脓毒症患者存在肾功能亢进（ARC），标准 30 分钟快速静滴导致游离浓度掉出 MIC，临床治愈率骤降！',
         options: [
-          { id: 'OPTIMAL', label: '基于蒙特卡洛 PTA 模拟将标准输注改为“3 小时延长输注（Extended Infusion）”，无需加量即把 ARC 患者 PTA 拉回 >94%！', desc: '时间依赖性抗菌药 PK/PD 教科书级绝杀，零增毒且完美覆盖 ICU 危重群！' },
-          { id: 'SUBOPTIMAL', label: '将所有患者剂量无差别翻倍（4 g Q8H）', desc: '正常及肾损患者暴露过高，引发严重神经毒性/癫痫发作！' },
-          { id: 'RECKLESS', label: '把所有 ARC 患者从 III 期试验中剔除', desc: '重症 ICU 最核心人群被踢出标签，商业与临床价值大打折扣！' },
+          { id: 'OPTIMAL', label: '维持原日剂量不变，基于 PTA 模型将 30 分钟静滴改为“3 小时延长输注（Extended Infusion）”', desc: '拉平峰谷波动以最大化游离浓度高于 MIC 的时间占比（%fT>MIC）。' },
+          { id: 'SUBOPTIMAL', label: '维持 30 分钟快速静滴方便 ICU 输液通道，但将所有 ICU 患者剂量翻倍至 4 g Q8H', desc: '以更高 Cmax 与总暴露直接拉高全人群谷值覆盖，避免占用危重患者输液泵 3 小时。' },
+          { id: 'RECKLESS', label: '在 Phase 3 入排标准中排除 CLcr > 130 mL/min 的 ARC 人群，聚焦常规肾功能患者', desc: '收窄人群异质性以保护 III 期主要临床治愈率终点的统计把握度。' },
         ],
       };
   }
@@ -1945,18 +1962,18 @@ export function generateStage7FdaIrs(params: {
     options: [
       {
         id: 'STRONG_QUANT',
-        label: '连夜运行 1,000 次全协变量蒙特卡洛仿真 + Bootstrap/VPC 敏感性分析，证明极端亚组暴露仍稳居安全有效窗内',
-        desc: '硬核定量回应，直接打消 OCP 审评顾虑！',
+        label: '连夜运行 1,000 次全协变量蒙特卡洛仿真 + Bootstrap/VPC 敏感性分析，给出极端体重亚组谷浓分布置信区间',
+        desc: '以全协变量外推与非线性不确定性区间直接量化极端亚组暴露边界，不修改当前核心方案。',
       },
       {
         id: 'CONCEDE_PMR',
-        label: '承认当前数据存在不确定性，主动提出上市后真实世界稀疏 PK 收集 PMR 换取首轮过关',
-        desc: '稳妥保住获批日期，但增加一项上市后 PMR。',
+        label: '主动提议在 USPI 注明高体重亚组监测提示，并承接一项上市后真实世界稀疏 PK 验证 PMR',
+        desc: '以透明的上市后补强承诺换取审评团队快速收口，降低 PDUFA 延期风险。',
       },
       {
         id: 'WEAK_DEFENSE',
-        label: '仅文字重申“历史文献显示影响不大”，不附任何定量仿真图表',
-        desc: 'FDA OCP 最反感空洞文字辩解，直接扣分并可能触发 CRL！',
+        label: '引用 III 期原始实测均值表（未调整协变量）与同类竞品已获批标签先例，说明平剂量无需进一步仿真',
+        desc: '聚焦已有临床实测人群总体疗效一致性，避免在审评末期引入新模型版本引发二次质询。',
       },
     ],
   });
@@ -1976,17 +1993,17 @@ export function generateStage7FdaIrs(params: {
       {
         id: 'STRONG_QUANT',
         label: '呈递减量患者纵向暴露-疗效维持分析（RDI + E-R 平台证明减量后仍覆盖 EC80），锁定清晰阶梯减量标签',
-        desc: '以定量 E-R 证据直接定稿 USPI Section 2，避免冗长 PMR！',
+        desc: '利用已观测减量亚组的纵向时间依赖 E-R 数据证明减量不损核心疗效，支撑 Section 2.3 定稿。',
       },
       {
         id: 'CONCEDE_PMR',
-        label: '同意接受 FDA 提出的上市后随机低剂量对比 PMR，换取当前剂量按期获批',
-        desc: '对标 Sotorasib CodeBreaK 200 折中策略，保首轮上市但背负 PMR。',
+        label: '接受 FDA 提议的上市后随机低剂量对比 PMR，以保住当前起始剂量按 PDUFA 如期上市',
+        desc: '参照同类肿瘤加速审批先例，将随机低剂量确证安排在获批后并行推进。',
       },
       {
         id: 'WEAK_DEFENSE',
-        label: '强硬拒绝任何剂量调整说明与 PMR 谈判',
-        desc: '激化审评矛盾，极易招致 CRL 拒批！',
+        label: '重申 III 期总生存/主终点已达统计学显著（p<0.001），提议由临床医师按个体耐受自主裁量减量',
+        desc: '强调随机对照 III 期总体获益已充分证实，反对在标签中固化刻板的暴露阈值限制。',
       },
     ],
   });
@@ -2000,18 +2017,18 @@ export function generateStage7FdaIrs(params: {
     options: [
       {
         id: 'STRONG_QUANT',
-        label: '祭出游离暴露（AUC_u）森林图 + 商业片剂规格匹配模拟，成功将“禁用”改写为“减量一档可安全使用”！',
-        desc: '顶级美国药企临药标审神操作：既保 FDA 安全红线又挽回数亿美元峰值销售！',
+        label: '递交游离暴露（AUC_u）森林图 + 商业片剂规格匹配模拟，谈判将“禁用”改写为“减量一档可安全使用”',
+        desc: '展示减量后游离暴露 90% CI 完全落于 III 期已验证安全有效窗内，争取量化调量标签。',
       },
       {
         id: 'CONCEDE_PMR',
-        label: '全盘接受 FDA 保守“禁用”措辞，以确保提前 1 周拿到批准函',
-        desc: '零审评风险，但商业标签竞争力受损。',
+        label: '接受 FDA 首轮批注的保守“禁用”措辞，确保标审零往复提前锁定批准函',
+        desc: '优先保证商业按期首日上市，后续再通过 sNDA 补充研究逐步放宽限制。',
       },
       {
         id: 'WEAK_DEFENSE',
-        label: '坚持要求写“完全无需调量”却拿不出游离暴露安全上限证据',
-        desc: '被 FDA 直接驳回并降低监管互信。',
+        label: '基于总暴露（Total AUC）均值升高 <2 倍的传统经验，要求直接写明“中度肝肾损无需调整剂量”',
+        desc: '争取最简洁无限制标签以方便一线处方，引用历史总血浆暴露倍数组间对比作为依据。',
       },
     ],
   });

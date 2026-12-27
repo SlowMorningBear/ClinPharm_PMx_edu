@@ -1,0 +1,61 @@
+{
+  "id": "G41-FDA-AI-REGULATORY-2025",
+  "code": "FDA AI Regulatory Decision-Making (2025 Draft)",
+  "titleEn": "Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products",
+  "titleZh": "人工智能支持药物与生物制品监管决策考量草案指南（FDA 2025）",
+  "agency": "FDA",
+  "status": "Draft",
+  "effectiveDate": "2025-01",
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1",
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC",
+    "BsAb / TCE",
+    "Radiopharmaceutical",
+    "Oligonucleotide",
+    "Cell & Gene Therapy"
+  ],
+  "summaryZh": "FDA 于 2025 年 1 月发布的里程碑级跨中心（CDER/CBER/CDRH/CVM/OCP/OCE）草案指南，首次系统建立将人工智能/机器学习（AI/ML，包括科学机器学习 SciML、神经微分方程 Neural ODE、数字化病理/影像评分及临床药理暴露预测模型）用于支持药品安全性、有效性或质量监管决策的七步基于风险的可信度评估框架（Risk-Based Credibility Assessment Framework）。该框架与 ICH M15 MIDD 原则高度呼应，核心逻辑是先界定待解答问题（Question of Interest）与使用情景（Context of Use, COU），再按“模型影响力 × 决策后果”评估风险等级，并据此确定验证证据深度、数据漂移监控与全生命周期维护计划。",
+  "keyThresholds": [
+    {
+      "metric": "风险分级矩阵（Model Risk = Model Influence × Decision Consequence）",
+      "threshold": "按模型在监管决策中的权重（低/中/高）与误判对患者安全/疗效的后果（低/中/高）划分风险等级，决定可信度验证强度",
+      "implicationZh": "仅用于内部早期靶点发现或运营效率的 AI 不属本指南范围；一旦直接用于替代临床试验、筛选患者入组或决定说明书剂量（高风险 COU），须提交完整的独立外部验证、不确定度量化与机制可解释性证据。"
+    },
+    {
+      "metric": "七步可信度评估流程（Credibility Assessment Plan）",
+      "threshold": "1) 问题定义 → 2) COU 界定 → 3) 风险评估 → 4) 制定可信度评估计划 → 5) 执行测试与外部验证 → 6) 记录偏差与结果报告 → 7) 判定 COU 充分性与上市后生命周期维护",
+      "implicationZh": "申办方应尽早通过 MIDD 联席会议、Type C 或 EOP2 会议向 FDA 提交第 1–4 步计划书，避免到 NDA 提交时因训练集泄露（data leakage）或缺乏独立验证集被全盘否定。"
+    },
+    {
+      "metric": "数据代表性、防过拟合与全生命周期漂移管理",
+      "threshold": "必须证明训练/验证/测试集严格隔离、覆盖目标患者人口学与临床特征，并建立防止性能退化（model drift）的维护方案",
+      "implicationZh": "在定量药理中采用 ML/SciML 进行协变量筛选、虚拟孪生或 PK/PD 预测时，若无法经受跨研究外部验证（external validation）或缺乏生理约束外推能力，监管机构将拒绝接受其替代传统 PopPK/PBPK。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "将纯黑盒机器学习（如未受质量守恒与药理机制约束的 XGBoost/深度网络）直接用于未测试给药方案（如跨剂量外推或儿科外推），因缺乏外推物理边界而产生违背药代动力学常识的负浓度或非单调预测。",
+    "在患者纵向数据交叉验证时按观测点随机切分而非按受试者（subject-level）或按临床研究（study-level）分层切分，造成严重的数据泄露与虚高的 R²/AUC 指标。",
+    "仅呈现模型整体预测精度，未报告关键亚组（如肝肾损伤、极端体重或不同人种）的校准误差与预测区间覆盖率，无法支撑 FDA 说明书亚组剂量决策。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G41-1",
+      "title": "Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products: Draft Guidance for Industry",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER / CDRH / OCE",
+      "year": 2025,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

@@ -73,30 +73,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：妥协折中 — 采纳 500 µg 起步，待观察到 ≥2 级 CRS 再通过方案修订引入 Step-Up",
-        "summaryZh": "顺应 VP Clinical 要求，用 500 µg 起始（约为 NOAEL MRSD 的 1/4），省去首周期 Step-Up 复杂设计。",
-        "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "极高 Clinical Hold 风险！500 µg 对应的血浆 Cmax 约 1.11 nM，已超过体外人 PBMC 细胞因子释放 EC50（0.25 nM）4 倍以上，违反 ICH S9 Q&A 与 FDA BsAb 指南关于免疫激活双抗须按 MABEL 起始的硬性要求。",
-        "scientificCritiqueZh": "食蟹猴无肿瘤靶点且 CD3 亲和力低 9 倍，500 µg 在人体内会瞬间引发高密度三聚体形成与严重 CRS。",
-        "crossFunctionalImpactZh": "看似讨好了临床与运营，实则把整个项目推向 FDA Clinical Hold 或严重患者安全事故。"
-      },
-      {
-        "id": "OPT_B",
-        "label": "方案 B：教条保守 — 坚守 9 µg 起步 + 所有队列严格 3+3 爬坡 + 从队列 1 起全员强制住院 48h",
-        "summaryZh": "完全按 MABEL EC10（9 µg）起跳，每个剂量组按传统 3+3 逐级倍增，且所有队列强制住院。",
-        "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "IND 安全性过关，几乎不会 Clinical Hold。",
-        "scientificCritiqueZh": "科学上安全，但忽视了在极低亚治疗暴露区间使用单受试者加速滴定（ATD）的行业成熟实践。",
-        "crossFunctionalImpactZh": "确实会导致 30+ 例晚期患者在无效剂量浪费宝贵治疗窗口，入组停滞、ClinOps 成本失控，临床团队将对临药部门失去信任。"
-      },
-      {
-        "id": "OPT_C",
-        "label": "方案 C（最优解）：MABEL 9 µg 安全起步 + 单受试者加速滴定（ATD）+ 预埋触发式 Step-Up Dosing",
-        "summaryZh": "坚持 9 µg MABEL 起始守住 FDA 底线；但前 4–5 个极低剂量队列采用 1 例/组加速滴定（ATD，按半对数/3倍递增）快速穿越亚治疗区；同时在方案中预埋“一旦出现 ≥G2 CRS 或预设 IL-6/暴露阈值即无缝切换为 BOIN + Step-Up Dosing（经 QSP 模拟预优化）”的适应性条款，无需停招修方案！",
+        "label": "方案 A：以人源 PBMC MABEL（9 µg）安全起步，耦合单受试者加速滴定（ATD）与方案预埋触发式 Step-Up Dosing",
+        "summaryZh": "锚定人源 PBMC 细胞因子释放 EC10（0.02 nM）确立 9 µg 起始剂量，并在前 4–5 个亚治疗队列采用单受试者半对数（约 3 倍）加速滴定快速穿越无效区；早期微剂量不强制 48 小时住院，同时在方案中预埋基于 QSP 模拟的 BOIN 切换与 Step-Up Dosing 触发条款，避免中途停招修方案。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完全契合 FDA BsAb (2021) 与 ICH S9 Q&A 监管预期，Pre-IND 会议即可一次性锁定 IND 放行路径。",
         "scientificCritiqueZh": "用 9 µg 规避食蟹猴跨物种亲和力与靶点缺失盲区；用 ATD 将前 5 个安全队列从 15–30 例压减至仅 5 例患者；用预埋 QSP 指导的 Step-Up 规则避免后期反复等待 IRB 方案修订。",
-        "crossFunctionalImpactZh": "同时解决了 Clinical Director 的时间线焦虑、ClinOps 的早期住院成本压力（仅在进入活性/Step-Up 队列后启用住院监测）与 Regulatory 的 Hold 风险！"
+        "crossFunctionalImpactZh": "同时解决了 Clinical Director 的时间线焦虑、ClinOps 的早期住院成本压力（仅在进入活性/Step-Up 队列后启用住院监测）与 Regulatory 的 Hold 风险。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采用跨物种亲和力校正后的 1/6 HNSTD（215 µg）起步，联合高剂量地塞米松与预防性托珠单抗替代首周期阶梯给药",
+        "summaryZh": "在食蟹猴 GLP 毒理 1/6 HNSTD 换算基础上引入人猴 CD3 亲和力 9 倍差异校正因子推算 215 µg 起始剂量，同步在首剂前给予地塞米松与预防性 IL-6R 拮抗剂削平急性细胞因子峰值，从而跳过多级微剂量爬坡并在常规 3+3 递增下更快抵达 10 mg 预计有效剂量区。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "极高 Clinical Hold 风险！215 µg 对应的血浆 Cmax 约 0.48 nM，已超过体外人 PBMC 细胞因子释放 EC50（0.25 nM）近 2 倍；且 FDA 明确不接受用预防性抗 IL-6 药物来掩盖高于 MABEL 安全阈值的 FIH 起始剂量。",
+        "scientificCritiqueZh": "仅校正 CD3 亲和力 9 倍差异仍遗漏了最致命的跨物种盲区——健康食蟹猴体内缺乏 DLL3 阳性肿瘤细胞，无法形成高密度三聚体免疫突触，导致猴毒理严重低估人体 CRS 放大效应。",
+        "crossFunctionalImpactZh": "看似兼具定量校正与时间线优势，实则一旦触发 Pre-IND 否决或首例重度 CRS 将导致 IND Clinical Hold 停摆 6–12 个月。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：坚守 9 µg MABEL 起步配合全队列标准 3+3（每级 2 倍）递增，并自队列 1 起统一执行 48 小时住院监测与固定双阶梯给药",
+        "summaryZh": "为在 Pre-IND 阶段提供最高安全冗余并完整刻画全暴露区间的细胞因子动力学基线，坚持 9 µg 起始后全程采用成熟稳健的标准 3+3 经典爬坡设计（每队列 3–6 例、2 倍步长），同时从队列 1 即统一标准化实施 48 小时住院留观、12 点密集 PK/IL-6 采血与固定阶梯方案。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "IND 安全性审查过关，几乎不会引发 Clinical Hold，但审评官亦认可亚药理区采用 ATD 以减少晚期肿瘤患者暴露于无效剂量的伦理负担。",
+        "scientificCritiqueZh": "科学上安全但严重过度保守：在远低于药理活性阈值的 9–100 µg 区间执行 3+3 与 48 小时住院无法产出有意义的 CRS 信号，反而稀释了有效暴露区的样本资源。",
+        "crossFunctionalImpactZh": "会导致 30+ 例晚期患者在无效剂量消耗宝贵治疗窗口，站点因高昂住院床位费抵触入组，系列融资里程碑将面临超过 12 个月延误。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：依据外周 T 细胞 CD3 受体占领率（5%–10% RO）设定 450 µg 起始剂量，待观察到 ≥2 级 CRS 后通过方案修订切换为 Step-Up",
+        "summaryZh": "沿用经典单抗 FIH 受体占领范式，基于人源 CD3 解离常数（Kd = 20 nM）计算 5% 靶点占领浓度（约 1.0 nM）折算 450 µg 直接起步，将爬坡队列大幅压缩至 4–5 组以保障入组效率；待临床实测到真实人体 IL-6 动力学与 ≥2 级 CRS 信号后，再通过方案修订引入精准阶梯给药。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "必然触发 FDA Clinical Hold！Saber et al.（FDA 2017）的官方回顾已明确警示，将经典单抗 5%–10% 受体占领法套用于 CD3 双抗是导致早期双抗严重毒性的典型监管红线。",
+        "scientificCritiqueZh": "CD3 双抗具有极强的催化型免疫突触放大效应，在 CD3 占领率不足 0.1%（0.02 nM）时即可触发细胞因子释放；450 µg 对应 1.0 nM 峰浓，已超人 PBMC EC50 达 4 倍，极易引发首剂致死性 CRS。",
+        "crossFunctionalImpactZh": "在未预埋 Step-Up 规则下等待临床出现毒性再走 IRB 方案修订，不仅把首批患者置于极高风险，也会造成数月入组暂停。"
       }
     ]
   },

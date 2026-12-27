@@ -71,30 +71,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：直接用 300 mg Q2W 成人固定剂量覆盖全年龄段儿童",
-        "summaryZh": "图最简单，不做体重分段，所有 15–90 kg 儿童一律给 300 mg Q2W。",
-        "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "必然遭 FDA 儿科审查委员会（PeRC）否决！15–20 kg 儿童由于单抗清除率按 (WT/75)^0.75 仅为成人的 30–37%，给 300 mg Q2W 将导致暴露飙升 2.7–3.3 倍，远超成人安全上限！",
-        "scientificCritiqueZh": "完全忽视异速缩放规律对低体重儿童暴露的放大效应。",
-        "crossFunctionalImpactZh": "iPSP 被直接退回修改，危及后续 BLA 审评。"
+        "label": "方案 A：基于 ICH E11A 儿科外推，仅用现有 200/300 mg 预充笔构建统一 Q2W 两段阶梯（<40 kg 用 200 mg Q2W；≥40 kg 用 300 mg Q2W）+ 精简 PK/安全桥接",
+        "summaryZh": "为兼顾零新增器械成本与家庭用药极简防错（避免混用 Q4W 与 Q2W 频次），全年龄段保持与成人一致的 Q2W 给药节拍，以 40 kg 为界切换 200 mg 与 300 mg 现有商业预充笔，并在 iPSP 中依托 ICH E11A 提议单臂精简 PK/安全确认研究（含 52 周扩展随访）。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "极易在低体重边界遭 FDA PeRC 退回修改！按单抗异速缩放（CL ∝ [WT/75]^0.75），15–20 kg 儿童清除率仅为成人的 30%–37%，若继续给予 200 mg Q2W，其稳态 Cavg 将高达 177–220 µg/mL，直接冲破成人第 95 百分位上限（171 µg/mL）。",
+        "scientificCritiqueZh": "仅通过剂量规格（300→200 mg，仅降 33%）无法抵消 15–<30 kg 体重骤降带来的清除率折半，必须通过延长给药间隔（Q2W→Q4W）实现等效 50% 单位时间给药量折减。",
+        "crossFunctionalImpactZh": "虽短期迎合了“单一 Q2W 频次”的直觉便利，但会被 FDA 要求补充低体重减量规格或重算分层方案，耽误 iPSP Agreed 节点。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：放弃外推，砸 1,800 万建西林瓶产线并做 500 例 mg/kg 双盲安慰剂 III 期",
-        "summaryZh": "放弃 ICH E11A 外推与预充笔优势，全面重做独立大型儿科 III 期。",
-        "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽合规，但违背 ICH E11A 与儿科伦理“尽可能减少儿童不必要临床试验与安慰剂暴露”的核心精神。",
-        "scientificCritiqueZh": "对于病理机制与成人高度一致的 2 型炎症疾病，完全没有必要舍弃成熟的暴露量匹配桥接路径。",
-        "crossFunctionalImpactZh": "多花数千万美元、儿科上市推迟 3 年，且家庭 mg/kg 抽液极易出错。"
+        "label": "方案 B：基于 ICH E11A 外推，用现有 200/300 mg 笔设三段阶梯（15–<30 kg: 300 Q4W；30–<60 kg: 200 Q2W；≥60 kg: 300 Q2W）+ 精简桥接",
+        "summaryZh": "用 PopPK 异速缩放（CL ∝ [WT/75]^0.75）通过“规格 + 频次”双维调控使 15–90 kg 稳态 Cavg 全面落入成人 54–171 µg/mL 目标窗；在 iPSP 中按 ICH E11A 提议精简 PK/PD 与 52 周长期安全确认研究，零新增器械规格直接省下 $18M CMC 成本。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "精准对标 Dupixent (BLA 761055) 6–17 岁获批方案并严格契合 ICH E11A（2024 年 12 月 FDA 终稿）“疾病与 E-R 相似性驱动暴露匹配”的核心审评标准，极易首轮达成 iPSP Agreed。",
+        "scientificCritiqueZh": "以 300 mg Q4W 化解 15–<30 kg 低体重暴露飙升，同时以 200 mg Q2W 承接 30–<60 kg 中间过渡带，在零额外制剂开发的约束下最小化分段边界的锯齿跳变。",
+        "crossFunctionalImpactZh": "同步满足 CMC（免建西林瓶产线省 $18M）、儿科临床（大幅削减儿童安慰剂暴露与家庭算量差错）及 FDA PeRC 的伦理与科学双重要求。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：基于 ICH E11A 儿科外推 + 仅用现有 200/300 mg 预充笔构建三段体重阶梯（15–<30 kg: 300 mg Q4W；30–<60 kg: 200 mg Q2W；≥60 kg: 300 mg Q2W）",
-        "summaryZh": "运用 PopPK 异速缩放模型（CL ∝ (WT/75)^0.75）证明上述三段体重阶梯使 15–90 kg 全区间儿科稳态 Cavg 100% 落入成人 300 mg Q2W 的 5th–95th 百分位窗内；在 iPSP 中按 ICH E11A 提议精简 PK/安全/探索疗效桥接研究（含 52 周长期安全扩展），零新增器械规格直接省下 $18M CMC 成本！",
-        "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完美复刻 Dupixent (BLA 761055) 6–17 岁获批方案并严格对齐 ICH E11A（2024 年 12 月 FDA 终稿）。",
-        "scientificCritiqueZh": "用“调节频次（Q4W vs Q2W）+ 两种既有规格（200 vs 300 mg）”的数学巧思，实现了零额外制剂开发的全人群精准暴露匹配！",
-        "crossFunctionalImpactZh": "同时赢得 CMC（省 $18M）、儿科医生（少安慰剂、防给药差错）与 FDA PeRC（伦理高效）三方盛赞！"
+        "label": "方案 C：≥30 kg 统一沿用成人 300 mg Q2W，15–<30 kg 改由门诊按 4 mg/kg Q2W 现场分装给药，并在 iPSP 中申请以 16 周纯 PK 暴露匹配研究豁免 52 周长期儿科安全随访",
+        "summaryZh": "以“高体重段与成人无缝衔接 + 低体重段按 mg/kg 精确滴定”兼顾给药精度与免建商业西林瓶产线，同时援引 ICH E11A 完全外推概念，提议仅靠 16 周稀疏 PK 桥接验证暴露一致性即可直接支撑 6–17 岁 sBLA 获批。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "三重监管硬伤：（1）30–<40 kg 儿童直接用 300 mg Q2W 仍会逼近或突破 171 µg/mL 上限；（2）预充注射笔现场二次分装严重违背 FDA 器械人因工程与无菌给药规范；（3）即便 ICH E11A 支持疗效外推，FDA PeRC 仍强制要求慢性自免儿科药提供 52 周长期安全性、生长发育及疫苗应答数据，纯 16 周 PK 研究必遭否决。",
+        "scientificCritiqueZh": "误将 ICH E11A 的“疗效外推（Efficacy Extrapolation）”混同为“安全性豁免”，忽略了儿童生长发育与免疫系统成熟期的特有安全验证需求。",
+        "crossFunctionalImpactZh": "iPSP 被直接驳回重报，且临床中心现场分装方案难以通过医院药房与商业化上市审评。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：在 iPSP 中立项定制儿科 mg/kg 西林瓶剂型并开展 500 例双盲安慰剂对照 III 期疗效试验，同步申请 6–11 岁延后递交（Deferral）以规避外推审评不确定性",
+        "summaryZh": "采取最保守的独立确证策略：保留传统随机双盲安慰剂对照金标准以消除任何关于成人-儿童 E-R 相似性的潜在争议，投入 $18M 开发专用儿科西林瓶实现按体重连续精确给药，待青少年数据读出后再推进低龄段。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽然法规层面可行，但背离 ICH E11A（2024）“在疾病与治疗响应高度相似时应避免让儿童承受不必要安慰剂对照与重复大型试验”的现代伦理与监管导向，FDA PeRC 反而会质询为何不采用暴露匹配外推。",
+        "scientificCritiqueZh": "对于 IL-4/IL-13 驱动机制与生物标志物（TARC/IgE）响应在成人与儿童中高度一致的 2 型炎症疾病，舍弃 PopPK 暴露外推而重跑 500 例 RCT 属于典型的过度临床冗余。",
+        "crossFunctionalImpactZh": "额外增加数千万美元临床与 $18M CMC 资本开支，儿科适应症上市延后 2–3 年，且家庭 mg/kg 抽液操作大幅推高真实世界用药差错率。"
       }
     ]
   },

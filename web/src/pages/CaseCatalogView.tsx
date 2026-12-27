@@ -137,20 +137,20 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pharma-700">
               <FolderKanban className="h-4 w-4" />
-              Structured Case Curriculum Catalog · 全 18 课分类课程库
+              Structured Case Curriculum Catalog · 全 {CASES.length} 课分类课程库
             </div>
             <h1 className="mt-1 text-xl font-bold text-slate-900">
-              分类实战案例目录（按专题路线 / 研发阶段 / 药物模态 / 治疗领域自由切换）
+              分类实战案例目录（按 8 大专题路线 / 6 研发阶段 / 7 药物模态 / 治疗领域自由切换）
             </h1>
             <p className="mt-0.5 text-xs text-slate-500">
-              全部 18 个旗舰案例已通过独立事实核查官审查（VERIFIED），涵盖小分子、PROTAC、单抗、ADC、CD3 双抗、β/α 核药、siRNA 及 CAR-T/AAV 全部 7 大模态。
+              全部 {CASES.length} 个旗舰案例均通过独立事实核查官审查（VERIFIED），覆盖小分子、PROTAC、共价抑制剂、环肽、单抗、FcRn、生物类似药、ADC、CD3 双抗、β/α 核药、siRNA、鞘内 ASO、mRNA-LNP、CRISPR 与 CAR-T/AAV。
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1">
             {(
               [
-                { id: 'TRACK', label: '按 4 大专题路线' },
+                { id: 'TRACK', label: '按 8 大专题路线' },
                 { id: 'PHASE', label: '按 6 研发阶段' },
                 { id: 'MODALITY', label: '按 7 药物模态' },
                 { id: 'TA', label: '按治疗领域' },
@@ -190,7 +190,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               onChange={(e) => setSelectedTrack(e.target.value as TrackId | 'ALL')}
               className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 outline-none focus:border-pharma-500"
             >
-              <option value="ALL">全部专题路线 (4)</option>
+              <option value="ALL">全部专题路线 ({CURRICULUM_TRACKS.length})</option>
               {CURRICULUM_TRACKS.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.shortTitleZh}
@@ -316,9 +316,9 @@ const CatalogCaseCard: React.FC<{
             {item.id}
           </span>
           <ModalityPill modality={item.modality} />
-          {item.wave === 3 && (
+          {item.wave >= 4 && (
             <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
-              NEW W3
+              W{item.wave}
             </span>
           )}
         </div>

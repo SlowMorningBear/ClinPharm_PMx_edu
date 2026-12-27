@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { DevelopmentPhase } from '@library/schema/schemas';
+import { CASES, GUIDANCES, VERIFICATION_LEDGER } from './data/libraryBundle';
 import type { TrackId } from './data/curriculumTracks';
 import { LifecycleMapView } from './pages/LifecycleMapView';
 import { CaseCatalogView } from './pages/CaseCatalogView';
@@ -101,7 +102,7 @@ export const App: React.FC = () => {
               active={tab === 'catalog'}
               onClick={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
               icon={FolderKanban}
-              label="分类案例库 (18)"
+              label={`分类案例库 (${CASES.length})`}
             />
             <NavButton
               active={tab === 'campaign'}
@@ -170,11 +171,11 @@ export const App: React.FC = () => {
           <div className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             <span>
-              PMx_edu — 本地权威知识库驱动 · 70 项独立核查记录保障（仅供临床药理教学与培训）
+              PMx_edu — 本地权威知识库驱动 · {VERIFICATION_LEDGER.entries.length} 项独立核查记录保障（仅供临床药理教学与培训）
             </span>
           </div>
           <span className="font-mono text-[11px] text-slate-400">
-            Wave 1–3 Complete (18 Cases · 16 Simulators · Quantitative Campaign War Room · 26 Guidances)
+            Waves 1–9 Complete ({CASES.length} Cases · 24 Simulators · War Room v2 · {GUIDANCES.length} Guidances)
           </span>
         </div>
       </footer>

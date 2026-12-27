@@ -5,7 +5,7 @@ import { CASES } from '@web/data/libraryBundle';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import { ModalityPill } from '@web/components/Badges';
 
-type SimCategory = 'ALL' | 'FIH_NOVEL' | 'DOSE_BRIDGE' | 'SAFETY_LABEL';
+type SimCategory = 'ALL' | 'FIH_NOVEL' | 'ONC_DOSE' | 'BRIDGE_BIOPHARM' | 'SAFETY_IMMUNO' | 'CNS_ID_CRAFT';
 
 const SIM_CARDS: Array<{
   type: SimulatorType;
@@ -15,148 +15,51 @@ const SIM_CARDS: Array<{
   modality: string;
   descZh: string;
 }> = [
-  {
-    type: 'tce_mabel_sud',
-    caseId: 'C01',
-    category: 'FIH_NOVEL',
-    titleZh: 'CD3 双抗 MABEL/NOAEL & Step-Up IL-6 削峰',
-    modality: 'BsAb / TCE',
-    descZh: '对比食蟹猴 NOAEL 与体外人源 MABEL 起始剂量，演练三聚体钩状效应与 Cycle 1 阶梯脱敏削峰。',
-  },
-  {
-    type: 'protac_degrader_pkpd',
-    caseId: 'C13',
-    category: 'FIH_NOVEL',
-    titleZh: 'PROTAC 催化三元钩状效应与靶蛋白周转 PK/PD',
-    modality: 'Small Molecule',
-    descZh: '模拟 7 天 QD 口服 PROTAC 高浓度自抑制钩状区与慢靶蛋白再合成（T1/2,syn）解耦动力学。',
-  },
-  {
-    type: 'alpha_tat_recoil',
-    caseId: 'C14',
-    category: 'FIH_NOVEL',
-    titleZh: 'Ac-225 靶向 α 核药 RBE=5 与反冲子体肾脏剂量学',
-    modality: 'Radiopharmaceutical',
-    descZh: '定量拆分母核与游离反冲子体（Fr-221/Bi-213）肾脏等效剂量（Sv_RBE5）与重度口干风险。',
-  },
-  {
-    type: 'cart_cellular_kinetics',
-    caseId: 'C09',
-    category: 'FIH_NOVEL',
-    titleZh: 'CAR-T 活细胞动力学（CK）与托珠单抗干预',
-    modality: 'Cell & Gene Therapy',
-    descZh: '90 天扩增-收缩-记忆持久曲线，演练肿瘤抗原负荷、清淋预处理与托珠单抗的动力学影响。',
-  },
-  {
-    type: 'sirna_pkpd_decouple',
-    caseId: 'C08',
-    category: 'FIH_NOVEL',
-    titleZh: 'GalNAc-siRNA 血浆-肝脏解耦与 Q6M 持久药效',
-    modality: 'Oligonucleotide',
-    descZh: '360 天模拟 9 小时血浆半衰期 vs 肝内 RISC 长效抑制，验证 M3 加强针与肝损 ASGPR 影响。',
-  },
-  {
-    type: 'optimus_er_tradeoff',
-    caseId: 'C02',
-    category: 'DOSE_BRIDGE',
-    titleZh: 'Project Optimus 吸收饱和与 E-R 临床效用',
-    modality: 'Small Molecule',
-    descZh: '模拟口服吸收饱和、疗效平台期、局部 GI 剂量毒性与片剂负担权衡（同步支撑 C16 ODAC 案例）。',
-  },
-  {
-    type: 'food_formulation_rba',
-    caseId: 'C17',
-    category: 'DOSE_BRIDGE',
-    titleZh: '食物效应（低/高脂）与 FFP→商业片 rBA 治疗窗桥接',
-    modality: 'Small Molecule',
-    descZh: '联合测算剂型相对生物利用度与食物放大倍数，精准决策强制空腹（Zytiga）或降剂随餐（Venclexta）。',
-  },
-  {
-    type: 'sc_rhuph20_ni_bridge',
-    caseId: 'C15',
-    category: 'DOSE_BRIDGE',
-    titleZh: '肿瘤单抗 rHuPH20 皮下桥接双主要 PK 非劣效（≥0.80）',
-    modality: 'mAb',
-    descZh: '对标 Opdivo Qvantig / Tecentriq Hybreza，评估 SC 剂量、F_sc 与样本量对 90% CI 下限影响。',
-  },
-  {
-    type: 'mab_regimen_bridge',
-    caseId: 'C05',
-    category: 'DOSE_BRIDGE',
-    titleZh: '单抗二房室 PopPK 桥接（Q3W → Q6W）',
-    modality: 'mAb',
-    descZh: '24 周稳态暴露量匹配模拟（Cavg / Ctrough / Cmax 护栏）与极端体重/高清除率压力测试。',
-  },
-  {
-    type: 'pediatric_allometry',
-    caseId: 'C10',
-    category: 'DOSE_BRIDGE',
-    titleZh: 'ICH E11A 儿科异速缩放与体重分段暴露匹配',
-    modality: 'mAb',
-    descZh: '仅用 200/300 mg 预充笔搭配 Q4W/Q2W 频次，实现 15–90 kg 儿科 100% 落入成人暴露窗。',
-  },
-  {
-    type: 'adc_multianalyte',
-    caseId: 'C03',
-    category: 'SAFETY_LABEL',
-    titleZh: 'ADC 三分析物 PK、载荷 DDI/UGT1A1 与 ILD 安全窗',
-    modality: 'ADC',
-    descZh: '3 周期 Q3W Intact ADC / Total Ab / Free Payload 耦合 ODE，评估 CYP3A/UGT1A1 与肾损冲击。',
-  },
-  {
-    type: 'rlt_dosimetry',
-    caseId: 'C04',
-    category: 'SAFETY_LABEL',
-    titleZh: 'Lu-177 核药有效半衰期与器官吸收剂量',
-    modality: 'Radiopharmaceutical',
-    descZh: '校准 Pluvicto VISION 子研究，定量推演 CLcr 下降对肾脏、红骨髓、唾液腺 Gy 暴露的冲击。',
-  },
-  {
-    type: 'ddi_cqtc_lab',
-    caseId: 'C06',
-    category: 'SAFETY_LABEL',
-    titleZh: 'ICH M12 静态 DDI & ICH E14/S7B C-QTc 红线',
-    modality: 'Small Molecule',
-    descZh: '一键测算 fm / AUCR / R1 / R1,gut 触发阈值与 ΔΔQTcF 90% CI 上限 <10 ms TQT 豁免判定。',
-  },
-  {
-    type: 'cns_aria_sc_bridge',
-    caseId: 'C07',
-    category: 'SAFETY_LABEL',
-    titleZh: 'CNS 抗 Aβ 单抗 IV vs SC 解耦与 ARIA-E 风险',
-    modality: 'mAb',
-    descZh: '对比 APOE ε4 基因型下 IV Q2W 与 SC QW 的 Cmax 削峰效果与淀粉样斑块清除保持率。',
-  },
-  {
-    type: 'ada_clearance_impact',
-    caseId: 'C11',
-    category: 'SAFETY_LABEL',
-    titleZh: '生物药 ADA/NAb 清除加速与药物耐受性盲区',
-    modality: 'mAb',
-    descZh: '52 周纵向推演高滴度 NAb 引发的谷浓崩塌、药效衰减与低耐受检测假阴性陷阱。',
-  },
-  {
-    type: 'organ_impairment_label',
-    caseId: 'C12',
-    category: 'SAFETY_LABEL',
-    titleZh: '肝/肾损伤游离暴露（fu）漂移与 USPI 调量引擎',
-    modality: 'Small Molecule',
-    descZh: '对比总暴露与游离暴露比（AUCu_ratio），自动输出对齐商业片剂规格的 Section 2/8.6/8.7 建议。',
-  },
+  // FIH & Frontier
+  { type: 'tce_mabel_sud', caseId: 'C01', category: 'FIH_NOVEL', titleZh: 'CD3 双抗 MABEL/NOAEL & Step-Up IL-6 削峰', modality: 'BsAb / TCE', descZh: '对比食蟹猴 NOAEL 与体外人源 MABEL 起始剂量，演练三聚体钩状与 Cycle 1 阶梯脱敏。' },
+  { type: 'protac_degrader_pkpd', caseId: 'C13', category: 'FIH_NOVEL', titleZh: 'PROTAC 催化三元钩状效应与靶蛋白周转', modality: 'Small Molecule', descZh: '7 天 QD 催化降解模型：高剂量钩状自抑制区与慢靶蛋白再合成解耦。' },
+  { type: 'alpha_tat_recoil', caseId: 'C14', category: 'FIH_NOVEL', titleZh: 'Ac-225 靶向 α 核药 RBE=5 与反冲子体剂量学', modality: 'Radiopharmaceutical', descZh: '定量拆分母核与游离反冲子体（Fr-221/Bi-213）肾脏等效剂量与重度口干风险。' },
+  { type: 'cart_cellular_kinetics', caseId: 'C09', category: 'FIH_NOVEL', titleZh: 'CAR-T 活细胞动力学（CK）与托珠单抗干预', modality: 'Cell & Gene Therapy', descZh: '90 天扩增-收缩-记忆持久曲线，演练肿瘤抗原负荷、清淋与托珠单抗影响。' },
+  { type: 'sirna_pkpd_decouple', caseId: 'C08', category: 'FIH_NOVEL', titleZh: 'GalNAc-siRNA 血浆-肝脏解耦与 Q6M 耐久', modality: 'Oligonucleotide', descZh: '360 天模拟 9 小时血浆清零 vs 肝内 RISC 半年长效抑制与 M3 负荷针。' },
+  // Oncology & Dose Opt
+  { type: 'optimus_er_tradeoff', caseId: 'C02', category: 'ONC_DOSE', titleZh: 'Project Optimus 吸收饱和与 E-R 临床效用', modality: 'Small Molecule', descZh: '模拟口服吸收饱和、疗效平台期、累积毒性与片剂负担权衡（含 C16/C27）。' },
+  { type: 'tgi_os_joint', caseId: 'C25', category: 'ONC_DOSE', titleZh: 'Claret/Bruno 肿瘤生长抑制-总生存（TGI-OS）', modality: 'mAb', descZh: '36 周肿瘤负荷动态与 Week 8 TSR 预测 III 期 OS 风险比（HR），指导 Go/No-Go。' },
+  { type: 'covalent_to_turnover', caseId: 'C26', category: 'ONC_DOSE', titleZh: '不可逆共价抑制剂靶点占有率与周转解耦', modality: 'Small Molecule', descZh: '3 小时超短血浆半衰期 vs 24h 谷值 >85% 共价占据（BTK/KRAS/TYK2/Mavacamten）。' },
+  { type: 'tmdd_qss_sink', caseId: 'C28', category: 'ONC_DOSE', titleZh: 'TMDD 准稳态（QSS）非线性清除与抗原沉没', modality: 'mAb', descZh: '量化高肿瘤负荷抗原沉没对低剂量谷浓的吞噬与高负荷剂量饱和效应。' },
+  // Bridging & Biopharmaceutics
+  { type: 'food_formulation_rba', caseId: 'C17', category: 'BRIDGE_BIOPHARM', titleZh: '食物效应（低/高脂）与 FFP→商业片 rBA 桥接', modality: 'Small Molecule', descZh: '联合测算剂型相对生物利用度与餐食放大，决策空腹（Zytiga）或降剂随餐（Venclexta）。' },
+  { type: 'sc_rhuph20_ni_bridge', caseId: 'C15', category: 'BRIDGE_BIOPHARM', titleZh: 'rHuPH20 皮下与生物类似药 PK 非劣效（≥0.80）', modality: 'mAb', descZh: '对标 CheckMate-67T / IMscin001，评估剂量、F_sc、CV% 与样本量对 90% CI 下限影响。' },
+  { type: 'mab_regimen_bridge', caseId: 'C05', category: 'BRIDGE_BIOPHARM', titleZh: '单抗二房室 PopPK 改频桥接（Q3W → Q6W）', modality: 'mAb', descZh: '24 周稳态暴露量匹配模拟（Cavg / Ctrough / Cmax 护栏）与极端体重压力测试。' },
+  { type: 'pediatric_allometry', caseId: 'C10', category: 'BRIDGE_BIOPHARM', titleZh: 'ICH E11A 儿科异速缩放与体重分段暴露匹配', modality: 'mAb', descZh: '仅用 200/300 mg 规格搭配 Q4W/Q2W，实现 15–90 kg 儿科 100% 落入成人暴露窗。' },
+  { type: 'lai_flipflop_tail', caseId: 'C21', category: 'BRIDGE_BIOPHARM', titleZh: '长效注射剂 Flip-Flop 动力学与耐药长尾窗', modality: 'Small Molecule', descZh: '模拟 Cabenuva/Sunlenca 储库吸收限速半衰期与停药后数月亚治疗耐药长尾。' },
+  // Safety, DDI & Immunology
+  { type: 'adc_multianalyte', caseId: 'C03', category: 'SAFETY_IMMUNO', titleZh: 'ADC 三分析物 PK、载荷 DDI/UGT1A1 与 ILD 窗', modality: 'ADC', descZh: '3 周期 Q3W Intact ADC / Total Ab / Free Payload 耦合 ODE 与载荷清除影响。' },
+  { type: 'rlt_dosimetry', caseId: 'C04', category: 'SAFETY_IMMUNO', titleZh: 'Lu-177 核药有效半衰期与器官吸收剂量', modality: 'Radiopharmaceutical', descZh: '校准 Pluvicto VISION，定量推演 CLcr 下降对肾脏、红骨髓、唾液腺 Gy 冲击。' },
+  { type: 'ddi_cqtc_lab', caseId: 'C06', category: 'SAFETY_IMMUNO', titleZh: 'ICH M12 静态 DDI & ICH E14/S7B C-QTc 红线', modality: 'Small Molecule', descZh: '一键测算 fm / AUCR / R1 / R1,gut 触发阈值与 ΔΔQTcF 90% CI <10 ms 豁免判定。' },
+  { type: 'organ_impairment_label', caseId: 'C12', category: 'SAFETY_IMMUNO', titleZh: '肝/肾损伤游离暴露（fu）漂移与 USPI 调量引擎', modality: 'Small Molecule', descZh: '对比总暴露与游离暴露比（AUCu_ratio），自动输出匹配商业规格的 Section 2/8.6/8.7 建议。' },
+  { type: 'ada_clearance_impact', caseId: 'C11', category: 'SAFETY_IMMUNO', titleZh: '生物药 ADA/NAb 清除加速与药物耐受性盲区', modality: 'mAb', descZh: '52 周纵向推演高滴度 NAb 引发的谷浓崩塌、药效衰减与低耐受假阴性陷阱。' },
+  { type: 'fcrn_igg_qsp', caseId: 'C37', category: 'SAFETY_IMMUNO', titleZh: 'FcRn 拮抗剂内源性 IgG 清除 QSP 模型', modality: 'mAb', descZh: '对比周期性 4QW vs 持续 Q2W 方案对致病性 IgG 深度压制（~65%）与谷值反弹。' },
+  // CNS, Infectious Disease & PMx Craft
+  { type: 'cns_aria_sc_bridge', caseId: 'C07', category: 'CNS_ID_CRAFT', titleZh: 'CNS 抗 Aβ 单抗 IV vs SC 解耦与 ARIA-E 风险', modality: 'mAb', descZh: '对比 APOE ε4 基因型下 IV Q2W 与 SC QW 的 Cmax 削峰与淀粉样斑块清除。' },
+  { type: 'cns_bbb_pet_ro', caseId: 'C46', category: 'CNS_ID_CRAFT', titleZh: 'CNS 血脑屏障 Kp,uu 外排与 PET 受体占有率', modality: 'Small Molecule', descZh: '揭露 P-gp 外排下用 CSF 替代脑组织游离浓度严重高估 PET RO 的经典陷阱。' },
+  { type: 'antimicrobial_pta', caseId: 'C19', category: 'CNS_ID_CRAFT', titleZh: '抗感染蒙特卡洛 %fT>MIC 达标概率与 ICU ARC', modality: 'Small Molecule', descZh: '对比 0.5h 静滴 vs 3h 延长输注在重症 ICU 肾功能亢进（CLcr >150）中的 PTA 挽救。' },
+  { type: 'blq_m3_tvc_bias', caseId: 'C49', category: 'CNS_ID_CRAFT', titleZh: '高 BLQ M1 vs M3 偏倚与免疫治疗时变 CL 混杂', modality: 'Small Molecule', descZh: '定量对比 M1 丢弃 BLQ 引发的半衰期高估与校正基线恶病质 CL 后消除假性 OS 斜率。' },
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (16)' },
-  { id: 'FIH_NOVEL', label: 'FIH 与前沿新模态 (5)' },
-  { id: 'DOSE_BRIDGE', label: '剂量优化、制剂与桥接 (5)' },
-  { id: 'SAFETY_LABEL', label: '安全窗、DDI、ADA 与标签 (6)' },
+  { id: 'ALL', label: '全部模拟器 (24)' },
+  { id: 'FIH_NOVEL', label: 'FIH 与前沿模态 (5)' },
+  { id: 'ONC_DOSE', label: '肿瘤剂量/TGI/TMDD (4)' },
+  { id: 'BRIDGE_BIOPHARM', label: '桥接、制剂与 LAI (5)' },
+  { id: 'SAFETY_IMMUNO', label: 'DDI、安全窗与 FcRn (6)' },
+  { id: 'CNS_ID_CRAFT', label: 'CNS、抗感染与 PMx 工艺 (4)' },
 ];
 
 export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> = ({
   onOpenCase,
 }) => {
   const [cat, setCat] = useState<SimCategory>('ALL');
-  const [active, setActive] = useState<SimulatorType>('protac_degrader_pkpd');
+  const [active, setActive] = useState<SimulatorType>('antimicrobial_pta');
 
   const visibleCards = useMemo(
     () => (cat === 'ALL' ? SIM_CARDS : SIM_CARDS.filter((s) => s.category === cat)),
@@ -175,19 +78,18 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
             Quantitative Pharmacology Interactive Sandbox
           </div>
           <h1 className="mt-1 text-xl font-bold text-slate-900">
-            定量药理与药代动力学交互模拟实验室（16 套引擎）
+            定量药理与药代动力学交互模拟实验室（24 套双语言校验引擎）
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            按专题筛选并自由调节分子与临床参数，实时观察 PK/PD/E-R/Dosimetry/rBA/SC NI 曲线与 FDA 监管红线的动态响应。
+            按专题筛选并自由调节分子与临床参数，实时观察 PK/PD/E-R/TMDD/TGI-OS/PTA/FcRn/M3-BLQ 曲线与 FDA 监管红线的动态响应。
           </p>
         </div>
         <div className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          22 项 Python ↔ TypeScript 数学交叉校验 100% 通过（覆盖全部 16 套引擎）
+          27 项 Python ↔ TypeScript 数学交叉校验 + 29 项单元测试 100% 通过
         </div>
       </div>
 
-      {/* Category Filter Bar */}
       <div className="flex flex-wrap items-center gap-2">
         {CATEGORIES.map((c) => (
           <button

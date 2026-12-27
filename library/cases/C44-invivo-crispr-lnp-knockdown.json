@@ -1,0 +1,254 @@
+{
+  "id": "C44",
+  "order": 44,
+  "wave": 8,
+  "titleZh": "体内 LNP-CRISPR 基因编辑临床药理：24 小时载体清零 vs 永久靶蛋白敲降、剂量饱和与脱靶/LTFU 定策",
+  "titleEn": "In Vivo CRISPR-LNP Gene Editing Clinical Pharmacology: Transient LNP PK vs Permanent Knockdown, Dose Saturation & CBER Off-Target/LTFU",
+  "subtitleZh": "单次静脉输注肝靶向 LNP-CRISPR（EDIT-201）后，Cas9 mRNA 与可电离脂质 48 小时内血药清零，但血清致病蛋白 28 天骤降 92% 并持续稳定 18 个月——如何在不可逆单次给药下锁定最优固定剂量并应对 CBER 2024 基因编辑指南？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 25,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1",
+    "Phase 1b / 2",
+    "Phase 2b / 3"
+  ],
+  "modality": "Cell & Gene Therapy",
+  "therapeuticArea": "Rare / Genetic",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "CMC / Biopharmaceutics",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "In Vivo CRISPR",
+    "LNP Delivery",
+    "Permanent Knockdown",
+    "PK/PD Decoupling",
+    "FDA CBER Genome Editing",
+    "Off-Target SNP",
+    "15-Year LTFU"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的体内肝靶向 LNP-CRISPR 资产 EDIT-201 及内部剂量/体重缩放争议为综合美国前沿体内基因编辑研发实践设计的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA CBER 2024 年 1 月《含人类基因组编辑技术基因治疗产品终稿指南》、Casgevy（BLA 125787, 2023.12 获批）及 Inclisiran（P08）PK/PD 解耦对照均为已验证真实监管事实。",
+  "learningObjectivesZh": [
+    "掌握体内 LNP-CRISPR 基因编辑的极端 PK/PD 解耦特征：瞬时 LNP/Cas9 mRNA 血浆峰值暴露（数小时）驱动不可逆肝细胞 DNA 双链断裂与永久等位基因编辑，彻底重塑“血药谷浓”传统思维。",
+    "学会基于非临床食蟹猴肝活检等位基因编辑率与临床血清蛋白稳态敲降曲线，定量决策“mg/kg 体重给药 vs 固定毫克剂量（fixed dose）”并防范高剂量 LNP 输注反应、补体激活与肝酶升高。",
+    "全面落实 FDA CBER 2024 基因组编辑终稿指南：人群 SNP 特异性原代人肝细胞脱靶评估、靶位大片段缺失/易位筛查、生殖细胞分布排除及 15 年长期随访（LTFU）合规框架。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Phase 1/2 Dose Selection & CBER EOP1 Prep — EDIT-201 (In Vivo Liver LNP-CRISPR)",
+    "recipient": "Clinical Pharmacology Lead, DMPK/Tox Lead, CMC LNP Lead, Medical Director, CBER Regulatory Lead",
+    "subject": "EDIT-201 Phase 1 Readout: 0.3 mg/kg vs 1.0 mg/kg Both Hit ~90% Permanent Target Knockdown — Should We Switch to a Flat 55 mg Dose for Pivotal?",
+    "timestamp": "Mon 02:00 PM EST • EOP1 Dose & CBER Strategy Review",
+    "urgencyTag": "Irreversible Dose Lock",
+    "bodyEn": "EDIT-201 (Single IV Infusion LNP Encapsulating SpCas9 mRNA + Liver-Target sgRNA) Phase 1 MAD/SAD Update (N=36):\n\n1. Extreme PK/PD Decoupling: Ionizable lipid & Cas9 mRNA clear from plasma within 24–48 hours (t1/2 ~4–6 h), yet Day 28 serum target protein dropped 52% at 0.1 mg/kg, 89% at 0.3 mg/kg, and 92% at 1.0 mg/kg — with ZERO rebound through Month 18!\n2. Safety & Body-Weight Paradox: At 1.0 mg/kg (and especially in obese patients >100 kg receiving >100 mg total LNP), Grade 2–3 infusion-related reactions (complement C3a/C5a activation) and transient ALT/AST elevations (3–5× ULN) tripled compared to 0.3 mg/kg, with no meaningful gain in knockdown (92% vs 89%).\n3. CBER Pre-Meeting Feedback: FDA CBER asked (a) why we are dosing by mg/kg when liver weight scales sub-linearly with body weight (allometric exponent ~0.5–0.7), (b) to justify whether patients with suboptimal knockdown at 0.3 mg/kg can be safely re-dosed given anti-PEG/anti-Cas9 antibodies, and (c) to expand off-target NGS characterization to cover African/Asian SNP variants under the January 2024 CBER Genome Editing Final Guidance.",
+    "walkthroughZh": "体内肝靶向 LNP-CRISPR 一次给药永久编辑药物（EDIT-201）在 I 期呈现震撼的“极致解耦”：LNP 脂质与 Cas9 mRNA 在 48 小时内血药清零，但血清致病蛋白在 0.3 mg/kg 与 1.0 mg/kg 下均实现 ~90% 永久敲降且 18 个月零反弹！然而 1.0 mg/kg 与超高体重（>100 kg）按 mg/kg 给药导致总 LNP 脂质负荷暴涨，补体激活与一过性肝酶升高翻了三倍，疗效却毫无增益。与此同时，FDA CBER 依据 2024 年 1 月基因组编辑终稿指南精准追问：为何不用固定剂量替代 mg/kg？编辑不足能否二次补打？脱靶测序是否覆盖多族裔 SNP 变异？",
+    "assetProfile": [
+      {
+        "label": "Modality & Payload",
+        "value": "EDIT-201 • Single IV Infusion Liver-Tropic LNP (SpCas9 mRNA + chemically modified sgRNA)"
+      },
+      {
+        "label": "PK vs Permanent PD",
+        "value": "Plasma Cas9 mRNA & ionizable lipid t1/2 ≈ 4–6 hr (BLQ by 48 hr) | Serum target knockdown −89% to −92% durable ≥18 months"
+      },
+      {
+        "label": "Allometry & Toxicity",
+        "value": "Adult liver mass scales ~WT^0.55; >100 kg mg/kg dosing overloads LNP lipids → IRR/complement & ALT/AST spike"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "FDA CBER Jan 2024 Human Genome Editing Final Guidance + 15-Year LTFU + Casgevy (BLA 125787) precedent"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对一次给药不可逆、0.3 vs 1.0 mg/kg 药效已饱和但高 LNP 负荷毒性倍增、以及 CBER 针对体重缩放/补打/SNP 脱靶的三大灵魂追问，临床药理团队应如何定策？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "VP, Translational DMPK & Gene Editing Safety",
+        "quoteEn": "Unlike reversible siRNAs, CRISPR edits hepatocyte DNA permanently within 24 hours! Pushing total LNP dose past the hepatic ApoE/LDLR saturation threshold only spills lipid into Kupffer cells and spleen, spiking complement and ALT without editing more target alleles.",
+        "subtextZh": "DMPK 精准点破肝靶向 LNP 的剂量-效应饱和与脱靶器官溢出机制。",
+        "validConcernZh": "高体重肥胖患者肝脏质量并不与脂肪重量成正比（肝脏重量随体重的幂指数仅约 0.5–0.65），按线性 mg/kg 给药无异于给肥胖患者注射过量脂质。",
+        "blindSpotZh": "需要定量药理通过 PopPK–编辑动力学模拟确认一个单一固定剂量（如 55 mg 固定剂）是否在 45 kg 到 130 kg 全区间都能稳保 ≥85% 敲降且压低肝毒。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Medical Director, Rare Genetic Diseases",
+        "quoteEn": "I love the idea of a single flat 55 mg IV bag — zero bedside weight-calculation errors, way fewer infusion reactions in heavy patients! Just make sure we don't under-dose a 120 kg patient and get stuck needing a risky second CRISPR infusion.",
+        "subtextZh": "医学总监看重固定剂量的临床操作安全与高体重减毒优势，但最怕重体重患者跌破有效敲降门槛。",
+        "validConcernZh": "体内基因编辑是“一锤子买卖”，临床必须把 >90% 患者的蛋白敲降牢牢锁定在有效平台（≥80%–85%）以上。",
+        "blindSpotZh": "对于极少数万一编辑不足的患者，提前在非临床和免疫原性监测中评估抗 PEG 与抗 SpCas9 T/B 细胞反应至关重要，不可想当然承诺可随意复打。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "Senior Director, LNP Process & Analytical",
+        "quoteEn": "Switching to a flat 55 mg dose (standard single-vial or 2-vial kit) slashes drug waste by 40% and eliminates variable dilution concentrations across weight bands — huge win for commercial LNP stability and potency consistency!",
+        "subtextZh": "CMC 极其支持固定剂量，因为 LNP 粒径、包封率与输注稀释稳定性对浓度窗口极度敏感。",
+        "validConcernZh": "固定剂量能把输注袋内 LNP 浓度与输注速率完全标准化，大幅降低补体相关输注反应变异。",
+        "blindSpotZh": "务必与临药确认商业化 LNP 工艺放大后的关键质量属性（mRNA 完整性、sgRNA:mRNA 比例、粒径）与 I 期临床批次严格等效。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：以肝脏亚线性异速生长（WT^0.55）与不可逆等位基因编辑机理 PopPK/PD 模型锁定单次固定剂量（55 mg IV），定位单次治愈不设常规复打，并全面补齐多族裔 SNP 原代肝细胞脱靶 NGS 与 15 年 LTFU 登记",
+        "summaryZh": "用生理异速生长模型取代线性 mg/kg 以显著压低高体重患者 LNP 脂质负荷与肝酶/补体毒性，同时保证 45–130 kg 全人群跨过 ≥85% 永久敲降平台，并按 CBER 2024 终稿一次性闭环脱靶与 15 年 LTFU 合规要求。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "全面满足 FDA CBER 2024 年 1 月人类基因组编辑终稿指南、Casgevy（BLA 125787）人群 SNP 脱靶与 15 年 LTFU 审评先例及剂量优化原则。",
+        "scientificCritiqueZh": "将成年肝脏质量亚线性缩放（WT^0.55）、瞬时 LNP 药代与不可逆肝细胞 DNA 编辑 Emax 动力学深度融合，精准命中单次永久编辑的最佳效毒甜蜜点。",
+        "crossFunctionalImpactZh": "消除床旁体重换算误差、节省 40% 商业化 LNP 弃液浪费，并大幅提升高体重人群安全性。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：保留经 I 期临床直接验证的 0.3 mg/kg 体重给药方案进入 III 期，但增设 40 mg 剂量封顶（Dose Cap）以防 >130 kg 极重体重患者脂质过载，同时沿用 GRCh38 参考基因组脱靶报告",
+        "summaryZh": "严格忠实于 I 期实测 mg/kg 方案仅在极重体重设上限，避免从 mg/kg 切换至固定剂量带来的处方桥接工作量。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "首先，忽略人群高频 SNP 变异仅用 GRCh38 参考基因组提交脱靶测序，会直接触碰 FDA CBER 2024 终稿指南与 Casgevy CTGTAC 审评红线并面临 Clinical Hold 风险；其次，40 mg 封顶对 100–120 kg 患者若按 0.3 mg/kg 仅得 30–36 mg，而 45 kg 低体重患者仅得 13.5 mg（可能跌下 85% 平台），在低体重端反而出现欠量。",
+        "scientificCritiqueZh": "肝脏质量随体重按 WT^0.55 变化而非线性变化，0.3 mg/kg 线性缩放在低体重（45–55 kg）容易欠量而在高体重（>100 kg）又偏高，不如经异速仿真锁定的单一固定剂量居中稳健。",
+        "crossFunctionalImpactZh": "保留了复杂的床旁体重配置与稀释浓度变异，增加商业化 LNP 稳定性与输注操作风险。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：采用保守低起始固定剂量（25 mg IV）最大化降低急性肝酶与补体风险，并在 III 期方案中内置“第 3 个月血清蛋白敲降 <80% 者常规补打第二针 25 mg”的适应性补救策略",
+        "summaryZh": "借鉴可滴定核酸疗法思路，通过两步阶梯安全给药兼顾急性耐受性与最终敲降达标率。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "二次输注 LNP-Cas9 会触发强烈的抗 PEG 加速血液清除（ABC）、补体假过敏反应（CARPA）及抗 SpCas9 细胞毒性 T 细胞攻击已编辑肝细胞（急性免疫性肝炎），CBER 在缺乏充分非临床复打安全模型前极难放行常规补打设计。",
+        "scientificCritiqueZh": "将不可逆免疫原性基因编辑（SpCas9 外源细菌蛋白 + LNP）错误类比为可重复滴定的低免疫原性 GalNAc-siRNA。",
+        "crossFunctionalImpactZh": "削弱单针一次性治愈的核心临床与商业定价优势，同时显著放大安全性与脱靶累积风险。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：选用 I 期实现最高平均敲降（92%）的 1.0 mg/kg 方案搭配三联高剂量糖皮质激素+抗组胺+补体抑制剂预处理进入 III 期，确保零编辑不足风险",
+        "summaryZh": "以最高实测敲降剂量锁定终身最大临床获益，通过强化围输注期药物预处理压制高 LNP 负荷引发的急性输注与肝酶反应。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "在 0.3 mg/kg 已达 89% 平台且 1.0 mg/kg 仅增 3% 敲降却使 2–3 级 IRR 与 3–5× ULN 转氨酶升高翻三倍的情况下推进 1.0 mg/kg，严重违背剂量优化原则与 CBER 获益-风险底线。",
+        "scientificCritiqueZh": "忽视了肝细胞 ApoE/LDLR 摄取饱和与脱靶器官（脾脏/库普弗细胞）脂质溢出效应，且高剂量 Cas9 瞬时峰值暴露会不必要地放大潜在脱靶双链断裂风险。",
+        "crossFunctionalImpactZh": "高体重患者安全事件高发、强化预处理增加感染与临床管理负担，且单人 LNP 制造成本飙升 3 倍。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "sirna_pkpd_decouple",
+    "simulatorTitleZh": "瞬时载体 PK vs 持久靶基因敲降（PK/PD 极端解耦）模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：直观体验 48 小时血药清零与数月持久靶蛋白敲降的极端解耦",
+        "instructionZh": "使用默认参数（模拟极短血浆清除与极长靶点压制效应），观察血浆载荷浓度在给药后 1–2 天内即跌破检测限，而血清靶蛋白水平却在 2–4 周后稳定下探至 ~85–90% 敲降深度且持久维持。",
+        "takeawayZh": "对于肝靶向核酸与体内 CRISPR 药物，血药浓度曲线完全不能代表药效时程——真正决定持久性的是细胞内编辑等位基因（永久）或 RISC 复合物的周转寿命。"
+      },
+      {
+        "title": "实验 2：验证剂量进入 Emax 饱和平台后盲目加量的收益递减",
+        "instructionZh": "将剂量从中等有效剂量提升 3 倍（模拟从 ~0.3–0.5 mg/kg 推高至 1.0+ mg/kg），观察靶蛋白敲降深度仅增加极微弱百分点（如 88% → 92%），但瞬时血浆 LNP 峰值暴露却暴涨 3 倍！",
+        "takeawayZh": "在 Emax 饱和平台之上盲目追求最后 3% 的敲降，只会换来成倍放大的 LNP 补体激活与肝酶毒性，精准锁定平台拐点固定剂量才是黄金法则。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "体内 LNP-CRISPR 瞬时暴露驱动不可逆肝细胞等位基因编辑模型",
+        "latex": "\\frac{dE_{\\text{unedited}}}{dt} = -k_{\\text{edit}}\\cdot \\frac{C_{\\text{LNP,liver}}(t)}{EC_{50,\\text{edit}} + C_{\\text{LNP,liver}}(t)}\\cdot E_{\\text{unedited}}, \\quad \\frac{dP}{dt} = k_{\\text{syn}}\\cdot E_{\\text{unedited}}(t) - k_{\\text{deg}}\\cdot P",
+        "variablesZh": [
+          "E_{\\text{unedited}}(t)：未被编辑的功能性肝细胞等位基因比例（初值 1.0，随 LNP 瞬时肝内暴露单调不可逆下降至稳态残余比例）",
+          "C_{\\text{LNP,liver}}(t)：瞬时肝内 LNP/Cas9 浓度（48 小时内清零，但在成人中因肝脏质量 \\propto \\text{WT}^{0.55} 而对体重呈亚线性依赖）",
+          "P(t)：循环靶蛋白浓度（在编辑完成后按自身半衰期 \\ln 2 / k_{\\text{deg}} 衰减并永久锁定于新稳态 P_{\\text{ss}} = P_0 \\cdot E_{\\text{unedited},\\infty}）"
+        ],
+        "interpretationZh": "因为肝细胞在成年期更新极慢，单次 24 小时内的瞬时 Cas9 脉冲即可将 E_unedited 永久拉低至 ~10%，进而将下游致病蛋白长期锁定在 ~90% 敲降稳态。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "mrgsolve (R)",
+        "title": "体内 LNP-CRISPR 瞬时药代 + 永久肝细胞编辑 + 靶蛋白敲降模型（mrgsolve）",
+        "purposeZh": "用于比较 mg/kg 与 55 mg 固定剂量在不同体重（45–130 kg）患者中的肝内 LNP 峰值暴露及永久靶蛋白敲降分布。",
+        "code": "$PARAM WT = 70, CL_LNP = 4.5, V_LIVER_70 = 1.5, KEDIT = 0.85, EC50_L = 4.0, KDEG_P = 0.25\n$CMT LNP_LIV UNEDITED PROT\n$MAIN\ndouble LIV_MASS = V_LIVER_70 * pow(WT / 70.0, 0.55); // Sub-linear adult liver scaling (time in days)\nUNEDITED_0 = 1.0;   // 100% functional wild-type target alleles\nPROT_0     = 100.0; // Baseline serum target protein (%)\n$ODE\ndouble C_ODE   = LNP_LIV / LIV_MASS; // mg/kg-liver transient exposure\ndouble RATE_ED = KEDIT * (C_ODE / (EC50_L + C_ODE));\ndxdt_LNP_LIV   = -(CL_LNP / LIV_MASS) * LNP_LIV; // t1/2 ~5.5 h on day scale\ndxdt_UNEDITED  = -RATE_ED * UNEDITED;            // Irreversible DNA editing\ndxdt_PROT      =  KDEG_P * 100.0 * UNEDITED - KDEG_P * PROT;\n$TABLE\ndouble C_LIV = LNP_LIV / LIV_MASS;\n$CAPTURE C_LIV"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "针对体内 LNP-CRISPR“瞬时载体 PK + 不可逆永久编辑”特性，临床药理以肝脏亚线性异速生长机理模型成功将 mg/kg 转化为 55 mg 固定单次剂量，大幅消减高体重患者 LNP 补体与肝酶毒性，并按 FDA CBER 2024 基因组编辑终稿指南全面补齐多族裔 SNP 脱靶与 15 年 LTFU 体系。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 建立肝脏亚线性缩放–不可逆编辑 PopPK/PD 仿真锁定固定剂量",
+        "detailZh": "利用 I 期多剂量 LNP PK（脂质、Cas9 mRNA、sgRNA）与纵向血清蛋白数据拟合不可逆编辑模型，通过 10,000 例虚拟人群模拟证明单次 55 mg 固定剂在 45–130 kg 体重区间敲降覆盖一致（≥85%），且使 >100 kg 患者峰值脂质暴露下降 ~40%。",
+        "deliverable": "In Vivo CRISPR Fixed-Dose Allometric & Exposure-Knockdown Justification"
+      },
+      {
+        "stepTitle": "2. 落实 CBER 2024 终稿脱靶与靶位结构变异（SV）全基因组核查",
+        "detailZh": "参照 Casgevy（BLA 125787）先例，在覆盖多族裔高频 SNP 的人原代肝细胞中进行正交无偏脱靶筛查与长读长 NGS 靶位大片段缺失/易位验证，排除生殖细胞分布与整合风险。",
+        "deliverable": "CBER 2024 Compliant Off-Target & On-Target Structural Variant Package"
+      },
+      {
+        "stepTitle": "3. 构建单次给药免疫安全监测与 15 年 LTFU 登记架构",
+        "detailZh": "将预用药（糖皮质激素/抗组胺预防补体 IRR）、抗 PEG 与抗 SpCas9 抗体/ELISpot T 细胞监测及 15 年长期随访协议嵌入关键 III 期与 BLA 风险管理计划。",
+        "deliverable": "Immunogenicity, IRR Premedication & 15-Year LTFU Clinical Plan"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA CBER 在 2024 年 1 月《含人类基因组编辑技术基因治疗产品终稿指南》与 Casgevy（BLA 125787，2023 年 12 月批准）审评中展现出高度一致的监管逻辑：第一，对永久性基因编辑绝不姑息“过量给药”，积极鼓励以肝脏生理异速生长模型替代粗暴 mg/kg 以降低高体重 LNP 毒性；第二，脱靶评估必须纳入人群真实遗传 SNP 多样性；第三，对于体内 LNP-CRISPR，重复给药在免疫原性（抗 PEG / 抗 Cas9 细胞毒性 T 细胞）未完全阐明前属于高审评门槛，因此首剂精准锁定有效编辑平台至关重要。",
+    "relatedPrecedentIds": [
+      "P36-CASGEVY-CRISPR-EDITING",
+      "P08-INCLISIRAN"
+    ],
+    "relatedGuidanceIds": [
+      "G39-FDA-GENOME-EDITING-2024",
+      "G19-FDA-GT-LTFU-SHEDDING",
+      "G13-FDA-OLIGO-2024",
+      "G05-ICH-M15-2026"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用肝脏异速生长与编辑饱和数据说服医学团队接受 55 mg 固定单次剂量",
+        "whatToSayEn": "Adult liver mass scales with body weight to the ~0.55 power, not 1.0 — so linear mg/kg dosing overdoses >100 kg patients with excess LNP lipid, tripling complement IRR and ALT spikes while adding barely 3% extra knockdown. A flat 55 mg IV dose puts 45–130 kg patients squarely on the ≥85% permanent knockdown plateau.",
+        "whyItWorksZh": "兼具硬核生理机制与直观临床获益-风险对比，同时消除临床配药算错体重的风险。",
+        "pitfallToAvoidZh": "务必在固定剂量模拟中额外核查极低体重（如 40–45 kg）亚组的峰值 LNP 暴露是否仍低于 I 期已验证的安全上限。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "对照 CBER 2024 终稿指南，提前补齐多族裔 SNP 脱靶与靶位大片段缺失验证",
+        "whatToSayEn": "Learning from Casgevy's CTGTAC review and the January 2024 CBER Genome Editing Final Guidance, let's ensure our primary human hepatocyte off-target nomination and deep NGS confirmation explicitly incorporate common African, Asian, and European SNP variants — plus long-read sequencing for on-target large deletions and translocations.",
+        "whyItWorksZh": "把 CBER 最容易发 Clinical Hold 的脱靶审评雷区前置拆除。",
+        "pitfallToAvoidZh": "切忌只测永生化肝癌细胞系（如 HepG2）而不测原代人肝细胞。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "在 EOP1 主动提出单次固定剂量与 15 年 LTFU 闭环，避免被强加复杂复打研究",
+        "whatToSayEn": "By locking our single flat dose firmly above the 85% durable knockdown plateau, we avoid the severe anti-PEG and anti-Cas9 T-cell immunogenicity hazards of repeat dosing, while aligning our 15-year LTFU registry directly with CBER's 2024 Genome Editing and 2020 LTFU guidances.",
+        "whyItWorksZh": "顺应 CBER 对不可逆基因编辑产品的审慎安全哲学，加快 EOP1 达成书面共识。",
+        "pitfallToAvoidZh": "同时提前确认生殖毒性/性腺生物分布数据已充分排除生殖系编辑风险。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA CBER EOP1 Briefing — In Vivo CRISPR-LNP Flat Dose Selection & Off-Target/LTFU Strategy",
+      "templateType": "FDA CBER EOP1 Clinical Pharmacology Excerpt",
+      "contentEn": "Question 1 (Transition from mg/kg to Flat IV Dose for Pivotal Study):\nPhase 1 PK/PD data across 0.1–1.0 mg/kg demonstrate rapid LNP/Cas9 mRNA clearance (<48 h) coupled with durable ≥89% serum target knockdown plateauing at ≥0.3 mg/kg through 18 months. Because adult hepatic mass scales sub-linearly with body weight (WT^0.55), linear mg/kg dosing resulted in excessive total lipid burden and elevated complement-mediated IRR/transaminase elevations in patients >100 kg without incremental PD benefit. Population PK–irreversible hepatic editing simulations confirm a single flat 55 mg IV dose maintains ≥85% durable knockdown across 45–130 kg while substantially improving hepatic/infusion safety. Does CBER agree with advancing the flat 55 mg single dose into Phase 3?\n\nQuestion 2 (Off-Target SNP Diversity & 15-Year LTFU):\nPer the January 2024 CBER Genome Editing Final Guidance, Sponsor has expanded primary human hepatocyte off-target NGS verification to include population-level SNP diversity and on-target structural variant characterization, paired with a 15-year LTFU registry. Does CBER concur that this framework supports pivotal initiation?",
+      "usageNotesZh": "适用于体内 LNP-CRISPR、碱基编辑（Base Editing）或先导编辑（Prime Editing）项目向 FDA CBER 递交 EOP1/EOP2 剂量定标与安全性对齐简报。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C44-1",
+      "title": "FDA CBER Final Guidance: Human Gene Therapy Products Incorporating Human Genome Editing",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CBER",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/human-gene-therapy-products-incorporating-human-genome-editing"
+    },
+    {
+      "id": "CIT-C44-2",
+      "title": "FDA Approves First CRISPR Gene Therapy Casgevy (Exagamglogene Autotemcel, BLA 125787)",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA CBER",
+      "year": 2023,
+      "identifier": "BLA 125787",
+      "url": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/casgevy"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

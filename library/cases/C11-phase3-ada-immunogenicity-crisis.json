@@ -71,30 +71,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：退回使用 Phase 2 旧方法重测 Phase 3 样本，试图把表面 ADA 阳性率“压回 4%”",
-        "summaryZh": "为求账面好看，改回药物耐受性仅 5 µg/mL 的旧方法掩盖真实 ADA 率。",
+        "label": "方案 A：以跨期生物分析方法一致性为由，采用 Phase 2 验证过的原检测方法（5 µg/mL 药物耐受）统一复测 Phase 3 样本，并按历史口径申报可比 ADA 发生率",
+        "summaryZh": "为消除 Phase 2 与 Phase 3 检测平台切换造成的跨研究数据割裂，建议在 BLA 桥接包中以经过 GLP 验证的 Phase 2 历史方法作为统一主分析口径，将升级版酸解离法列为探索性灵敏度方法，以保持全研发周期免疫原性报表口径一致。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重合规红线与科学欺诈风险！违反 FDA 2019 ADA 终稿指南关于药物耐受性必须覆盖临床谷浓度的硬性要求，一旦被 FDA BIMO 与 OBP 审评查出，直接拒绝批准并引发重大监管信任危机！",
-        "scientificCritiqueZh": "掩盖检测数字根本掩盖不了第 52 周真实存在的 25% 临床疗效衰减和血药谷浓度崩塌。",
-        "crossFunctionalImpactZh": "彻底摧毁公司声誉与 BLA 审批前景。"
+        "regulatoryRiskZh": "严重触碰 FDA 2019 ADA 检测验证终稿红线！临床第 12 周血药谷浓度达 16 µg/mL，远超旧方法 5 µg/mL 的药物耐受上限，用存在系统性药物干扰假阴性的旧方法替代新方法作为主口径，在 OBP 与 BIMO 审评中将引发重大合规信任危机甚至直接 Refuse-to-File。",
+        "scientificCritiqueZh": "压低表面 ADA 阳性率无法抹去第 52 周真实发生的 25% 疗效衰减与高滴度组谷浓度崩塌，反而制造了“无 ADA 却莫名清除加速 3.5 倍”的严重药动学自相矛盾。",
+        "crossFunctionalImpactZh": "彻底透支企业在 FDA 审评团队中的科学公信力，令原本可获批的 BLA 陷入审评僵局。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：仅在 BLA 报告整体 38% 二分类（ADA+ vs ADA-）均值，不做滴度分层与 Phase 2 留样复测",
-        "summaryZh": "如实报 38%，但不解释与 Phase 2 的差异，也不区分高/低滴度及持续性影响。",
+        "label": "方案 B：按升级方法如实申报 38% 整体 ADA 与 22% NAb 汇总数据，并在 BLA 中提议将第 12 周后全人群维持剂量翻倍至 300 mg SC Q2W 以抵消清除加速",
+        "summaryZh": "在充分透明披露 38% 总 ADA 阳性率的前提下，不另行复测 Phase 2 留样，而是直接基于高滴度组清除加速 3.5 倍的观测结果，通过 PopPK 模拟外推提议在 USPI 中采用 300 mg SC Q2W 高剂量维持策略，以拉高全人群第 52 周谷浓度覆盖率。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "FDA 必发重大 CMC/临药 IR 质询“是不是 Phase 3 制造工艺出了质量问题导致免疫原性暴涨 10 倍”，并将整个 38% 人群混为一谈导致标签措辞极其负面。",
-        "scientificCritiqueZh": "把无害的一过性低滴度 ADA（18%）与真正导致清除加速 3.5 倍的高滴度持续性 NAb（20%）混在一起，模糊了真实临床规律。",
-        "crossFunctionalImpactZh": "审评延误，且可能被迫补做昂贵的工艺可比性研究。"
+        "regulatoryRiskZh": "存在双重审评漏洞：（1）未用高耐受方法复测 Phase 2 留样，FDA OBP 仍会发补质询 Phase 3 商业化工艺变更/蛋白聚集体是否诱发了免疫原性跃升；（2）300 mg Q2W 未在 Phase 3 临床验证安全性与疗效，FDA 不会仅凭外推批准未验证的翻倍维持剂量。",
+        "scientificCritiqueZh": "将无害的低滴度一过性 ADA（18%）与高滴度持续性 NAb（20%）混为一谈；对高滴度中和抗体而言，单纯加倍给药往往难以逆转表观 EC50 抬升与免疫复合物加速清除，反而让 80% 持久获益患者承受不必要的双倍暴露与超敏风险。",
+        "crossFunctionalImpactZh": "不仅招致昂贵的 CMC 工艺可比性发补，还可能因缺乏 300 mg 安全性数据被迫重做额外临床桥接。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：高耐受方法复测 Phase 2 留样排除 CMC 嫌疑 + PopPK/PD 三层定量拆分（ADA- / 低滴度一过性 / 高滴度持续 NAb）+ 透明撰写 USPI Section 12.6 并评估联用 MTX 缓解效应",
-        "summaryZh": "（1）立刻用 50 µg/mL 高药物耐受新方法复测冻存 Phase 2 留样，一举证明“Phase 2 与 Phase 3 免疫原性一致、绝非 CMC 工艺问题”，消除 OBP 制造质疑；（2）建立时变 ADA 滴度-清除率 PopPK/PD 模型，清晰量化：62% ADA- 与 18% 低滴度/一过性 ADA 患者暴露与 52 周疗效完全稳固，仅 20% 高滴度持续性 NAb 患者清除加速 ~3.5× 并致疗效衰减（同时检查过敏/注射反应安全信号及 MTX 联用是否降低 ADA）；（3）严格按 FDA 2022 指南主动起草高质量、透明、可操作的 USPI Section 12.6 推进 Pre-BLA 对齐！",
+        "label": "方案 C：高耐受法复测 Phase 2 留样排除 CMC 嫌疑 + 三层时变 PopPK/PD 拆分 ADA 影响 + 按 FDA 2022 指南起草分层 USPI Sec 12.6",
+        "summaryZh": "以 50 µg/mL 升级酸解离法复测冻存 Phase 2 留样证实“4%→38%”源于方法耐受升级而非工艺变更；建立滴度/持续性/NAb 三层模型证明 80% 患者 52 周疗效稳固、仅 20% 高滴度持续 NAb 致 CL 升 ~3.5×，并结合 MTX 联用效应透明撰写 USPI Sec 12.6。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2019 ADA 检测终稿与 2022 免疫原性标签草案（Section 12.6），既打消 CMC 工艺可比性质疑，又用清晰的分层获益-风险护航 BLA 获批。",
-        "scientificCritiqueZh": "彻底破案“4% → 38%”之谜，并精准识别出真正受影响的 20% 亚组而非误伤 80% 持久获益患者。",
-        "crossFunctionalImpactZh": "周一董事会即可给出清晰、科学、可执行的 BLA 递交路线图，把一场可能致命的危机转化为专业度拉满的危机公关标杆！"
+        "regulatoryRiskZh": "全面契合 FDA 2019 ADA 验证终稿与 2022 免疫原性标签草案（USPI Section 12.6）四维透明披露要求，一次性打消 OBP 工艺可比性质疑并以清晰亚组获益-风险护航 BLA 获批。",
+        "scientificCritiqueZh": "精准还原“药物干扰假阴性 + 晚发滴度成熟”的生物分析真相，并把临床药理建模聚焦于真正受影响的 20% 高滴度持续性 NAb 亚群，避免误伤 80% 持久应答人群。",
+        "crossFunctionalImpactZh": "周一董事会即可交付科学闭环的 BLA 递交路线图，稳住高管信心并将危机转化为跨部门专业协作标杆。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：参照 Bococizumab SPIRE 教训暂缓 BLA 递交，启动全人群去免疫原性分子改造（Re-humanization）或先完成一项 52 周 ADA 阳性队列前瞻性救援加量 IIIb 期研究",
+        "summaryZh": "鉴于 38% ADA 与 22% NAb 接近高免疫原性警戒区间，为彻底消除审评失败与上市后商业替代风险，建议暂不递交现有 BLA，优先投入资源通过分子工程降低免疫原性或以独立前瞻性临床试验证明高滴度 NAb 患者换量/联用免疫调节剂后的疗效逆转。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "监管层面虽高度保守，但过度套用了 Bococizumab 的特定历史语境：IMM-707 已在第 12 周主终点以显著优势胜出（60% vs 18%，p<0.0001）且 80% 患者 52 周维持缓解，符合自免生物药（如多个已获批的 20%–50% ADA 抗 TNF/细胞因子单抗）以透明 Section 12.6 获批的标准。",
+        "scientificCritiqueZh": "忽略了适应症竞争格局与获益-风险的本质差异——Bococizumab 败在心血管结局领域面对零衰减全人源竞品丧失优势，而非所有高 ADA 单抗均不具备临床与监管可行性。",
+        "crossFunctionalImpactZh": "白白延误 BLA 申报 3–5 年、耗费数亿美元追加研发投入，错失重磅自免适应症的关键上市窗口期。"
       }
     ]
   },

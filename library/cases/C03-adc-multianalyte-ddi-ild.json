@@ -72,30 +72,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：全面妥协 — III 期只测 Intact ADC、跳过 DDI 直接在说明书禁用 CYP3A 抑制剂、选 6.4 mg/kg",
-        "summaryZh": "顺从各部门短期诉求，最大化省钱并追求 61% ORR。",
+        "label": "方案 A：Phase 3 精简为仅测 Intact ADC、以 PBPK 预测直接写入 CYP3A 抑制剂禁用标签，并辅以高频胸部 CT 监测推进 6.4 mg/kg",
+        "summaryZh": "鉴于 Phase 1/2 已完成三分析物表征，Phase 3 统一仅测 Intact ADC 以节约 180 万美元并杜绝基层样本前处理偏离；基于体外 fm=0.80 通过 PBPK 模型免除患者临床 DDI 并在说明书直接禁用中强效 CYP3A 抑制剂，同时以 6.4 mg/kg 叠加每 6 周高分辨胸部 CT 早期干预力保 61% 最高 ORR。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "直接违背 FDA 2024 ADC 指南关于多分析物与载荷 DDI/器官损伤评估的明确要求；且 6.4 mg/kg 的 2% 致死性 ILD 在仅多 3% ORR 下极易遭到 FDA 剂量优化质疑。",
-        "scientificCritiqueZh": "放弃检测游离载荷后，无法在 BLA 解释中度肾损/肝损人群的毒性机制；盲目禁药导致临床用药极度受限。",
-        "crossFunctionalImpactZh": "看似省了 $1.8M，实则在 BLA 审评与商业化竞争中埋下致命隐患。"
+        "regulatoryRiskZh": "违背 FDA 2024 年 3 月 ADC 临床药理终稿指南对关键试验中游离载荷与器官损伤暴露-安全表征的明确要求；且 6.4 mg/kg 仅多 3% ORR 却使致死性 ILD 翻 4 倍（2% vs 0.5%），极易在 BLA 遭到剂量优化质疑。",
+        "scientificCritiqueZh": "Phase 3 彻底放弃游离载荷检测将导致无法定量解释中度肾损及 ILD 事件中的载荷暴露驱动；仅凭体外 fm 直接禁药则错失了验证“生成速率受限载荷实际 DDI 增幅极小（≤22%）”的机会。",
+        "crossFunctionalImpactZh": "说明书一刀切禁用常用唑类抗真菌药与大环内酯类将重创真实世界肿瘤科处方，而高频 CT 难以彻底消除 6.4 mg/kg 的致死性 ILD 风险。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：全员重装 — 所有 120 家中心 600 例患者全做密集三分析物采血 + 独立大型 DDI 试验",
-        "summaryZh": "为绝对保险，不区分中心能力，全量执行最高规格生物分析采样。",
+        "label": "方案 B：锁定 5.4 mg/kg 并在全球 120 家中心全员执行密集三分析物冷链采样，同时排除全部中度肾损患者以压低注册试验 ILD 读数",
+        "summaryZh": "为确保 BLA 数据包零缺口，在 Phase 3 全部 600 例受试者中统一配备酸化稳定剂采血管并执行三分析物密集采血，同步开展独立大样本平行组患者 DDI 试验；在入排标准中排除全部 CLcr < 60 mL/min 患者以消除游离载荷蓄积混杂，保障注册主分析的肺部安全性读数。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "理论上满足法规，但实操中大量基层中心处理不当导致的体外接头脱落伪影，反而在审评时引来 FDA 对数据完整性的质疑！",
-        "scientificCritiqueZh": "PopPK 建模并不需要 600 例全部做高难度游离载荷密集采样，高度集中的高质量子队列统计效能远高于充满噪声的全量样本。",
-        "crossFunctionalImpactZh": "预算爆表、ClinOps 与 Bioanalytical 陷入无休止的方案偏离（Protocol Deviations）灾难。"
+        "regulatoryRiskZh": "表面上采样最全，但 120 家基层中心难以稳定执行冰浴离心与酸化防裂解流程，产生的大量体外接头脱落异常值反而在 FDA BIMO 核查与审评中引发数据完整性危机；同时排除中度肾损易触发上市后肾损 PMR。",
+        "scientificCritiqueZh": "PopPK/E-R 建模并不需要 600 例全员高难度三分析物采血，高噪声全量数据的统计信息量远逊于严格质控的精选子队列。",
+        "crossFunctionalImpactZh": "生物分析预算失控、ClinOps 深陷海量方案偏离泥潭，且直接放弃了一大块老年中度肾损患者入组与商业市场。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：5.4 mg/kg 最优安全窗 + 分层生物分析子队列 + 肿瘤患者顺序单臂 DDI 临床研究 + 中度肾损强化监测",
-        "summaryZh": "（1）基于 E-R 权衡选定 5.4 mg/kg Q3W（保住 58% 高 ORR 同时大幅压低致死 ILD）；（2）在 III 期采用“全量稀疏 Intact ADC + 15–20 家精选中心（含肾/肝损富集亚组，n≈80–100）严格执行三分析物与标准化冷链处理”；（3）开展精简患者顺序 DDI 试验（Cycle 1 单用 ADC vs Cycle 2 合用伊曲康唑/利托那韦，n≈16–20）实测载荷 AUC 增幅以争取无 DDI 限制标签。",
+        "label": "方案 C：选定 5.4 mg/kg 安全窗 + 分层生物分析子队列（15–20 家核心中心）+ 肿瘤患者单臂顺序 DDI 研究 + 纳入中度肾损强化监测",
+        "summaryZh": "基于 E-R 权衡锁定 5.4 mg/kg Q3W（保住 58% ORR 并将致死 ILD 压降 4 倍）；Phase 3 全员稀疏采集 Intact ADC，仅在 15–20 家质控达标中心（富集肾/肝损共 n≈80–100）严格执行冰浴酸化三分析物采样；开展 16–20 例肿瘤患者顺序 DDI 研究实测强效 CYP3A/OATP 抑制剂增幅以争取干净标签，并纳入中度肾损配合强化 ILD 监测。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2024 ADC 终稿指南，并完美复刻 Enhertu 成功拿到“CYP3A/OATP 抑制剂无需调量”干净标签的监管策略。",
-        "scientificCritiqueZh": "既用高质量子队列守住了游离载荷与中度肾损 E-R 安全证据，又避免了低能力中心的体外裂解噪声，还用极低样本量回答了 DDI 核心问题。",
-        "crossFunctionalImpactZh": "把生物分析成本削减 ~75% 满足预算要求，让 ClinOps 只需重点培训 15–20 家核心站点，并用临床实测 DDI 数据帮 Commercial 卸掉合用禁忌枷锁！"
+        "regulatoryRiskZh": "100% 契合 FDA 2024 ADC 终稿指南，并精准复刻 Enhertu 成功拿到“CYP3A/OATP 抑制剂无需调量”及“中度肾损密切监测而非禁用”干净标签的监管策略。",
+        "scientificCritiqueZh": "既用高质量子队列守住了游离载荷与中度肾损 E-R 安全证据，又规避了低能力中心的体外裂解伪影，并用精简顺序 DDI 直接量化生成速率受限载荷的真实临床增幅。",
+        "crossFunctionalImpactZh": "将生物分析成本削减约 75% 满足预算约束，ClinOps 只需重点审计 15–20 家核心中心，同时帮 Commercial 卸掉合用禁忌枷锁。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：Phase 3 保留 Intact ADC 与 Total Ab（以两者差值推算载荷释放）、中度肾损预设经验性减量至 4.2 mg/kg，并以 PopPK 合并用药协变量替代临床 DDI",
+        "summaryZh": "鉴于游离载荷呈生成速率受限特性，在 III 期保留稳定性更高的 Intact ADC 与 Total Ab 以两者衰减差值表征体内脱偶联，从而省去高难度 pg/mL 级载荷检测；针对中度肾损载荷 AUC +35% 信号预先将起始剂量下调至 4.2 mg/kg，并通过 III 期合并用药记录的群体 PK 协变量分析评估 CYP3A 抑制剂影响。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "无法满足 FDA 2024 ADC 指南与 ICH M12 要求：Intact ADC 与 Total Ab 之差无法反映载荷系统清除率变化，且稀疏 PopPK 合并用药分析在强效 CYP3A 抑制剂合用例数极少时统计效能严重不足。",
+        "scientificCritiqueZh": "概念性混淆了“载荷释放速率”与“载荷消除清除率”——中度肾损或 CYP3A 抑制延长的是载荷自身消除而非脱偶联速率；且凭载荷 +35% 就把肾损患者剂量砍至 4.2 mg/kg，会令疗效主导指标 Intact ADC 暴露暴跌 22%（其原 AUC 仅增 5%），极易造成肾损人群疗效不足。",
+        "crossFunctionalImpactZh": "在 BLA 审评中既拿不到无 DDI 限制标签，又因缺乏肾损有效暴露依据被迫在 Section 8.6 面临审评质疑或返工。"
       }
     ]
   },

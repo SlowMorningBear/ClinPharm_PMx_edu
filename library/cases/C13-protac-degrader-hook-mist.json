@@ -95,30 +95,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：坚持传统占有率驱动思维 — 改 100 mg BID 追求高谷浓，继续往 800 mg 爬坡找 MTD，拖到 NDA 前再管 MIST",
-        "summaryZh": "按传统小分子抑制剂逻辑追求更高暴露，忽视钩状效应和 14% 代谢物。",
-        "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "违反 FDA Project Optimus 与 FDA 2020 MIST 终稿要求；在钩状区盲目推高剂量既增毒又降效，且 MIST 未覆盖可能在 EOP2/NDA 触发重大毒理发补！",
-        "scientificCritiqueZh": "把占有率驱动（Occupancy-Driven）公式错误套用在事件驱动催化降解（Event-Driven）分子上。",
-        "crossFunctionalImpactZh": "BID 损害依从性、高剂量增毒降效、MIST 延迟导致 III 期返工。"
+        "label": "方案 A：以催化三元 PK/PD 模型锁定 200 mg QD 随餐（避开钩状区）+ 核查非啮齿类 GLP 留样 MIST 覆盖与新底物活性 + 完成商业 SDD 食物/CYP3A 评估",
+        "summaryZh": "依托三元复合物-靶蛋白周转模型阐明 600 mg 越过钩状峰致降解反降，而 48h 慢靶蛋白再合成使 200 mg QD 随餐维持 >85% 谷值降解；按 FDA 2020 MIST 指南定量犬/猴 GLP 留样中 14% 裂解代谢物覆盖并筛查 CRBN 新底物，同步完成 SDD 食物与 CYP3A 评估。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "同时契合 FDA 2020 MIST 终稿、FDA 2022 食物效应终稿与 FDA 2024 Project Optimus 剂量优化原则，在 EOP1/EOP2 即可与审评团队顺畅对齐。",
+        "scientificCritiqueZh": "以事件驱动催化药理精准化解高剂量降解反降与短血浆半衰期悖论，并按“至少一种毒理种属覆盖”原则高效排查 PROTAC 特有的 CRBN 裂解代谢物风险。",
+        "crossFunctionalImpactZh": "锁定每日 1–2 片 QD 随餐商业优势剂型，在零多余毒理返工的前提下兼顾耐受性、依从性与开发速度。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：立即放弃 CRBN 分子回炉重造，不核查非啮齿类 GLP 毒理留样覆盖度",
-        "summaryZh": "看到大鼠中代谢物仅 2% 就恐慌性终止项目。",
+        "label": "方案 B：改用 100 mg BID 随餐以削平 Cmax 规避钩状效应同时抬高血浆谷浓度，并立即合成 14% 裂解代谢物启动独立大鼠 GLP 毒理桥接研究",
+        "summaryZh": "采用分次给药（100 mg BID）将每次给药峰浓度压低在钩状峰以下并弥补 12 小时血浆半衰期带来的谷浓度回落；同时针对大鼠暴露不足（<2%）的 14% 人体裂解代谢物，前置立项合成标准品开展独立非临床 GLP 毒理研究以彻底消除 MIST 监管不确定性。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "FDA MIST 指南明确允许只要在**至少一种**临床前毒理种属（如犬或猴）中达到充分稳态覆盖即可满足非临床覆盖，无需大鼠单独覆盖。",
-        "scientificCritiqueZh": "未先检验犬/猴毒理留样及体外 CRBN 新底物活性就草率判死刑。",
-        "crossFunctionalImpactZh": "白白浪费数千万美元处于临床前列的领先资产。"
+        "regulatoryRiskZh": "虽能满足 MIST 安全覆盖，但未先核查犬/猴等非啮齿类 GLP 毒理留样就启动独立代谢物毒理研究，属于过度合规——FDA 2020 MIST 指南明确只需在至少一种毒理种属达标（且晚期肿瘤可结合 ICH S9 评估）。",
+        "scientificCritiqueZh": "将传统占有率驱动药物的“维持血浆谷浓度 > Kd”习惯误套于慢周转（T1/2,syn ≈ 48h）催化降解剂；200 mg QD 已维持 88% 谷值降解，切为 BID 随餐徒增用药复杂度而无额外药效增益。",
+        "crossFunctionalImpactZh": "BID 随餐显著削弱肿瘤患者长期依从性与商业竞争力，且盲目启动独立代谢物毒理多耗数百万美元及 9–12 个月周期。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C（最优解）：以催化三元 PK/PD 模型锁定 200 mg QD 随餐（避开 600 mg 钩状区）+ 立即核查非啮齿类 MIST 暴露覆盖与新底物活性 + 完成商业 SDD 食物/CYP3A 评估",
-        "summaryZh": "（1）建立机理型三元复合物-靶蛋白周转 PK/PD 模型，定量阐明 600 mg Cmax 越过钩状峰引发自抑制，且 48h 慢靶蛋白再合成使 200 mg QD 随餐即可维持 >85% 全天谷值降解（完全无需 BID）；（2）立即按 FDA 2020 MIST 指南定量犬/猴 GLP 留样中裂解代谢物暴露并检测体外 CRBN 脱靶新底物（如 SALL4/IKZF），若未覆盖则提前布局代谢物桥接并在 EOP1/EOP2 与 FDA 对齐；（3）联动 CMC 完成 SDD 商业片低脂/高脂食物效应及强效 CYP3A 诱导剂/抑制剂评估。",
-        "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "同时契合 FDA 2020 MIST 终稿、FDA 2022 食物效应终稿与 FDA 2024 Project Optimus 剂量优化原则。",
-        "scientificCritiqueZh": "以事件驱动催化药理完美化解 600 mg 降解反降的悖论，并前瞻性拆除 PROTAC 最隐蔽的 MIST 裂解代谢物暗雷。",
-        "crossFunctionalImpactZh": "锁定 1–2 片/天 QD 商业优势剂型，极大提升临床耐受性与竞争力。"
+        "label": "方案 C：按肿瘤常规爬坡惯例推进至 800 mg QD 确认 MTD 并复核 600 mg 活检检测变异，同时援引 ICH S9 晚期肿瘤原则将 14% 裂解代谢物评估留待 NDA 前 hADME 统一结案",
+        "summaryZh": "鉴于配对活检样本量有限，继续按经典暴露-响应爬坡路径探索 800 mg QD 以确认最大耐受剂量与真实降解平台；同时基于 ICH S9 晚期抗肿瘤药物非临床评价的灵活性，待关键试验期间通过人体同位素质量平衡（hADME）一并厘清代谢物占比与毒理归属。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "严重违背 FDA 2024 Project Optimus（反对在平台/下降区追逐 MTD）与 FDA 2020 MIST 指南；携带完整 CRBN 戊二酰亚胺弹头的 14% 裂解代谢物具备潜在致畸/血液学脱靶新底物风险，FDA 不会接受将其无表征地拖延至 NDA 前。",
+        "scientificCritiqueZh": "把异双功能 PROTAC 特征性的钟形三元复合物自抑制误当作活检噪声，在钩状区继续推高剂量只会出现“暴露更高、毒性更强、靶点降解更差”的双输局面。",
+        "crossFunctionalImpactZh": "高剂量毒性拉高停药率，且在 EOP2/Pre-NDA 阶段极可能因 MIST 与新底物安全缺失触发 Clinical Hold 或重大发补。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：鉴于大鼠 MIST 覆盖不足（<2%）且 bRo5 存在 1.8× 正食物效应，暂缓 DEG-470 临床拓展并回炉改造化学接头稳定性与制剂处方以筛选空腹无食物效应的新一代分子",
+        "summaryZh": "从源头药化与药剂学根治风险：通过替换易裂解接头彻底消除 >10% 的 CRBN 活性片段生成，同时优化理化性质以摆脱对高脂/随餐吸收与增溶 SDD 制剂的依赖，待选出更干净的临床前备份分子后再重启临床。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "过度放大了大鼠单一种属 <2% 的覆盖缺口与可控的 1.8× 随餐增溶效应——口服 bRo5 PROTAC（如 vepdegestrant / ARV-471）采用随餐增溶片剂已获监管广泛认可，无需以“零食物效应”为门槛。",
+        "scientificCritiqueZh": "在尚未检测犬/猴非啮齿类 GLP 毒理留样暴露及体外 CRBN 新底物活性的情况下就提前否决已实现 88% 临床肿瘤降解的领先资产，缺乏定量循证依据。",
+        "crossFunctionalImpactZh": "主动放弃数千万美元研发沉淀与至少 2–3 年临床先发优势，令项目在激烈赛道中丧失窗口。"
       }
     ]
   },

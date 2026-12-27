@@ -1,16 +1,16 @@
 # PMx_edu — US Pharma Clinical Pharmacology & Pharmacometrics Interactive Studio
 
-[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified-10b981)](#四重严谨复核机制-4-layer-qa)
-[![Curriculum](https://img.shields.io/badge/Cases-18%20Categorized%20Modules-006ec7)](#完整课程目录-18-flagship-modules-4-tracks)
-[![War Room](https://img.shields.io/badge/Campaign-Quantitative%20War%20Room-f59e0b)](#开放式新药研发定量模拟盘-campaign-war-room)
-[![Simulators](https://img.shields.io/badge/Simulators-16%20Cross--Verified-6366f1)](#完整课程目录-18-flagship-modules-4-tracks)
+[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(150%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
+[![Curriculum](https://img.shields.io/badge/Cases-54%20Flagship%20Modules%20(8%20Tracks)-006ec7)](#完整课程体系-54-flagship-modules--8-tracks)
+[![War Room](https://img.shields.io/badge/War%20Room%20v2-9%20Archetypes%20%C3%97%208%20Stages-f59e0b)](#开放式新药研发定量模拟盘-v2-campaign-war-room)
+[![Simulators](https://img.shields.io/badge/Simulators-24%20Cross--Verified-6366f1)](#交互式定量引擎库-24-cross-verified-simulators)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
 
-一个面向美国制药企业**临床药理学家（Clinical Pharmacologist）**与**定量药理学家（Quantitative Pharmacologist / Pharmacometrician）**的网页版交互式授课、实战案例库与**新药研发定量模拟盘（War Room）**系统。
+一个面向美国制药企业**临床药理学家（Clinical Pharmacologist）**与**定量药理学家（Quantitative Pharmacologist / Pharmacometrician）**的网页版交互式授课、实战案例库与**全生命周期新药研发定量模拟盘（War Room v2）**系统。
 
 - **在线零安装访问（GitHub Pages）**：`https://slowmorningbear.github.io/PMx_edu/`
 
-> **An interactive US Pharma Clinical Pharmacology & Pharmacometrics training platform & quantitative drug-development campaign simulator** spanning Pre-IND/FIH through NDA/BLA Filing across all 7 modern modalities, backed by 18 categorized flagship cases, 16 cross-verified PK/PD/MIDD simulators, 26 FDA/ICH guidances, 18 verified FDA precedents, 6 cross-functional playbooks, and 70 independent audit records.
+> **An interactive US Pharma Clinical Pharmacology & Pharmacometrics training platform & quantitative drug-development campaign simulator** spanning Pre-IND/FIH through NDA/BLA Filing & Post-Approval Lifecycle Management across all 7 modern modalities, backed by **54 Principal-level 5-Act cases (8 tracks)**, **24 cross-verified PK/PD/MIDD/QSP simulators**, **44 FDA/ICH guidances**, **42 verified FDA precedents**, **6 cross-functional playbooks**, and **150 independent audit ledger entries**.
 
 ---
 
@@ -18,7 +18,7 @@
 
 ### 方式一：在线直接使用（GitHub Pages）
 
-直接打开 **[https://slowmorningbear.github.io/PMx_edu/](https://slowmorningbear.github.io/PMx_edu/)** 即可体验全部 18 套分类案例、16 套定量模拟器与定量模拟盘，无需任何安装。
+直接打开 **[https://slowmorningbear.github.io/PMx_edu/](https://slowmorningbear.github.io/PMx_edu/)** 即可体验全部 **54 套旗舰案例、24 套交互定量模拟器与 9 原型 × 8 阶段定量模拟盘**，无需任何安装。
 
 ### 方式二：本地运行（仅需 Node.js ≥ 18）
 
@@ -32,70 +32,80 @@ npm run dev
 ### 全链路四重校验命令
 
 ```bash
-# 运行全部校验：Zod Schema & 引用校验 + 22 项 Python/TS 数学交叉校验 + 21 项 Vitest 单元测试 + TypeScript + Vite 构建
+# 运行全部校验：Zod Schema & 146 份知识库文件引用校验 + 27 项 Python/TS 数学交叉校验 + 29 项 Vitest 单元测试 + TypeScript + Vite 构建
 npm run verify:all
 ```
 
 ---
 
-## 开放式新药研发定量模拟盘 (Campaign War Room)
+## 开放式新药研发定量模拟盘 v2 (Campaign War Room)
 
-全新上线的**定量模拟盘**让你以临床药理/定量药理负责人身份主导一款市场重磅药下一代竞品的研发全流程（支持 **口服激酶抑制剂 / Topo-I ADC / CD3 双抗 TCE** 三大原型，可从 FIH 全流程推演或直接空降 Stage 2 / Stage 3）：
+全新升级的 **Campaign War Room v2** 支持 **9 大市场重磅药竞品原型（覆盖全部 7 种药物模态与非肿瘤领域）× 8 大全生命周期研发阶段**，提供 **Standard** 与 **Principal Hardcore** 两种难度，全程采用**零剧透盲审锁提交（Blind Commit-to-Reveal）**与种子级随机选项排序：
 
-- **单一真值物理引擎（Mutually Cross-Consistent Physics）**：每次随机生成种子（Seed），由同一组隐藏人体真值参数严格推导出相互自洽的**多物种临床前 PK（异速缩放）↔ GLP 4 周毒理 TK 表 ↔ CMC 制剂溶出/rBA/食物效应 ↔ 虚拟临床患者队列**（含真实 IIV、测定残差与 BLQ）。
-- **三大真实世界动态跨部门危机**：
-  1. **新入组 Cohort B 数据严重失配现有 PopPK 模型**：实时渲染 **DV vs PRED** 与 **CWRES vs Time** 散点诊断图，结合法医元数据线索排查隐藏真因（商业剂型 $F_{\text{rel}}$ 漂移 / 餐后食物效应 / CYP3A-UGT1A1-ADA 清除偏移 / CRO 实验室测定漂移），实时检验 $\Delta\text{OFV}$ 暴跌与残差收敛！
-  2. **CMC 突停 Phase 1 FFP 剂型**：库存仅剩 ~10 周，权衡暴露等效换商业片 + 精简 rBA + PopPK 剂型协变量池化 vs 盲换偏倚 vs 停摆重产。
-  3. **ClinOps 要求放宽采血时间窗与减点**：基于蒙特卡洛时间抖动仿真对比 **Actual Time（真实时间记录）vs Nominal Time（计划时间填表）** 对 $C_{\max}$ 偏倚与 CL $\eta$-Shrinkage 的毁灭性差异。
-- **FDA 多学科终审裁决与隐藏真值揭晓**：输出首轮洁净获批 / 带 PMR 获批 / CRL / Clinical Hold 裁决、四维定量评分卡、四大学科审评意见及底层隐藏真值对比！
+- **9 大药物竞品原型**：
+  1. `ORAL_KINASE` 口服激酶抑制剂（对标 Osimertinib / Sotorasib）
+  2. `TOPO1_ADC` Topo-I 抗体偶联药物（对标 Enhertu / Trodelvy）
+  3. `CD3_TCE` CD3 双特异性 T 细胞衔接器（对标 Epcoritamab / Teclistamab）
+  4. `ORAL_PROTAC` 口服异双功能降解剂（对标 Vepdegestrant / bRo5）
+  5. `ALPHA_RLT` Ac-225 靶向 α 核药（高 LET RBE=5 & 反冲子体肾毒）
+  6. `AUTOIMMUNE_MAB` 自免单抗皮下高浓/rHuPH20 桥接
+  7. `GALNAC_SIRNA` GalNAc-siRNA 长效肝脏 RISC 沉默（Q6M）
+  8. `CNS_BBB_MAB` CNS 抗 Aβ 单抗（血脑屏障 + ARIA-E 风险窗）
+  9. `ANTIMICROBIAL_PKPD` 重症抗感染药物（ICU 肾亢进 + 蒙特卡洛 PTA）
+- **8 大动态阶段与单一真值物理引擎**：
+  1. **Stage 1 · Pre-IND & FIH 转化**：由隐藏人体真值自洽反推多物种异速缩放 PK、GLP 4 周毒理 TK 与生物药剂学特性，决策 FIH 起始剂量与安全系数。
+  2. **Stage 2 · SAD/MAD 剂量爬坡与 6 类早期突发冲击**：幂函数线性度诊断 + 真实世界爬坡期突发事件。
+  3. **Stage 3 · 180 观测点 3-Cohort 交互式 PopPK + VPC 法医工作台**：实时检验 6 项协变量，含真实混淆因子与干扰项（无剧透提示标签），亲手定位隐藏真因并验证 $\Delta\text{OFV}$ 与 CWRES/VPC 收敛。
+  4. **Stage 4 · 跨部门复合危机并发**：CMC 停产 FFP 剂型、ClinOps 放宽采血时间窗（Actual vs Nominal 偏倚与 $\eta$-Shrinkage）、Bioanalytical CRO 偏差等多重危机同步爆发。
+  5. **Stage 5 · 4 方案虚拟 Phase 2b PTRS 优化**：在 Project Optimus / 暴露-效应曲线下权衡疗效、安全窗与商业给药便利性。
+  6. **Stage 6 · 6 支柱 ClinPharm 申报包矩阵**：在预算/时间线约束下配置 DDI/PBPK、肝肾损、C-QTc、食物效应、免疫原性与儿科外推包。
+  7. **Stage 7 · 3 轮动态 48 小时 FDA 审评问询（IR）**：依据你前序决策留下的真实证据短板动态生成针对性 FDA IR 实战攻防。
+  8. **Stage 8 · FDA 终审裁决、模拟 USPI 标签框、峰年销售额（$B NPV）与底层真值揭晓**。
 
 ---
 
-## 完整课程目录 (18 Flagship Modules · 4 Tracks)
+## Principal 级盲审决策严谨度 (Zero-Spoiler Decision Rigor)
 
-主页采用清爽总览设计，全部 18 课统一整合至 **「分类案例库」**（支持按 **4 大专题路线 / 6 研发阶段 / 7 药物模态 / 治疗领域** 自由分组与检索）：
+全部 **54 套案例（`C01`–`C54`）** 的 Act 2 决策沙盘均已升级至美国大药企 Director/VP 级真实会议标准：
+- **彻底消除“全选 C”偏倚**：54 套案例的最优解精确均衡分布于 **`OPT_A: 14`、`OPT_B: 14`、`OPT_C: 13`、`OPT_D: 13`**。
+- **零剧透与等长干扰项**：清除全部 `(最优解)`/`(推荐)` 等泄题标签，每个案例均提供 4 个表面合理、代表不同部门立场的专业竞争方案。
+- **盲审锁提交机制（Lock-to-Reveal）**：案例工作室与模拟盘均强制先锁定个人判断，再揭晓各方盲区点评、审评结论与量化模型证据。
 
-### Track 1 · FIH 转化、早研破冰与前沿新模态
-| ID | 实战案例主题 | 研发阶段 | Modality | 内置交互模拟器 |
-| :--- | :--- | :--- | :--- | :--- |
-| **C01** | 双抗 TCE 的 FIH MABEL 起始剂量争议与 Step-Up Dosing 削峰 | Pre-IND / FIH · Ph1 | BsAb / TCE | MABEL vs NOAEL & IL-6 削峰 |
-| **C09** | CAR-T 活细胞动力学（托珠单抗）与 AAV 预存抗体/脱落/15 年 LTFU | Pre-IND → Filing | Cell & Gene Therapy | CAR-T 扩增-收缩-记忆持久 |
-| **C13** | PROTAC 蛋白降解剂：bRo5 食物效应、钩状效应、催化解耦与 MIST | Pre-IND → Ph1b/2 | Small Molecule | PROTAC 三元钩状与周转 PK/PD |
-| **C14** | 靶向 α 核药（Ac-225）：高 LET RBE=5 与反冲子体肾脏剂量学 | Pre-IND → Ph1b/2 | Radiopharmaceutical | Ac-225 RBE & 反冲子体剂量学 |
+---
 
-### Track 2 · Project Optimus 剂量优化、制剂 rBA 与生物药皮下桥接
-| ID | 实战案例主题 | 研发阶段 | Modality | 内置交互模拟器 |
-| :--- | :--- | :--- | :--- | :--- |
-| **C02** | Project Optimus 时代小分子吸收饱和与无缝随机双剂量优化 | Ph1b/2 · Ph2b/3 | Small Molecule | 吸收饱和 E-R & CUI 权衡 |
-| **C05** | 基于 MIDD 的单抗 Q3W→Q6W 桥接（免 III 期）与 ICH M15 策略 | Ph2b/3 · Filing · LCM | mAb | 二房室 PopPK 暴露匹配护栏 |
-| **C15** | 肿瘤单抗 rHuPH20 大体积皮下桥接：Ctrough/Cavg 非劣效与跨全瘤种 | Ph2b/3 · Filing · LCM | mAb | rHuPH20 SC/IV 非劣效 (≥0.80) |
-| **C16** | ODAC 剂量危机与撤市警示：PI3K 16–0 与 Mobocertinib 教训 | Ph1b/2 · Ph2b/3 · LCM | Small Molecule | 吸收饱和与迟发毒性 E-R 权衡 |
-| **C17** | 食物效应与 FFP→商业片 rBA 危机（Zytiga 空腹 vs Venclexta 随餐） | Ph1b/2 → Filing | Small Molecule | 食物效应与 FFP→商业片 rBA 窗 |
+## 完整课程体系 (54 Flagship Modules · 8 Tracks)
 
-### Track 3 · 多模态安全窗、DDI、QTc、CNS 与免疫原性危机
-| ID | 实战案例主题 | 研发阶段 | Modality | 内置交互模拟器 |
-| :--- | :--- | :--- | :--- | :--- |
-| **C03** | ADC 多分析物生物分析、游离载荷 DDI 与 ILD/中度肾损安全窗 | Ph1 · Ph1b/2 · Ph2b/3 | ADC | 3 分析物耦合 PK & ILD 安全窗 |
-| **C04** | Lu-177 核药有效半衰期、SPECT/CT 器官剂量学与中度肾损博弈 | Ph1 · Ph1b/2 · Filing | Radiopharmaceutical | 物理-生物半衰期 & 器官 Gy |
-| **C06** | NDA 核心包：ICH M12 DDI、弱碱 PPI 缓解与 C-QTc 豁免 TQT | Ph1 · Ph2b/3 · Filing | Small Molecule | ICH M12 & C-QTc 10 ms 红线 |
-| **C07** | CNS 抗 Aβ 单抗 `Cmax` 驱动 ARIA-E 与 IV→SC 自动注射器桥接 | Ph2b/3 · Filing · LCM | mAb | IV vs SC & APOE ε4 ARIA-E |
-| **C08** | GalNAc-siRNA 血浆-肝脏解耦、Q6M 耐久性与 2024 寡核苷酸指南 | Ph1 → Filing | Oligonucleotide | 360 天血浆脉冲 vs 肝脏 RISC |
-| **C11** | Phase 3 高免疫原性（ADA/NAb）危机：药物耐受性排查与 Sec 12.6 | Ph2b/3 · Filing | mAb | 52 周清除加速 & 假阴性盲区 |
+全部 54 套案例均采用 **5 幕实战结构（Act 1 跨部门冲突简报 → Act 2 Principal 级盲审决策 → Act 3 交互式定量模拟器 + NONMEM/mrgsolve/R/Python 代码 → Act 4 FDA 权威先例与谈判策略 → Act 5 跨部门沟通剧本与英文邮件/Briefing 模板）**，并整合为 **8 大核心专题路线**：
 
-### Track 4 · ICH E11A 儿科外推、全球 MRCT/PGx 与 NDA 审评作战
-| ID | 实战案例主题 | 研发阶段 | Modality | 内置交互模拟器 |
-| :--- | :--- | :--- | :--- | :--- |
-| **C10** | ICH E11A 儿科外推与零新增预充笔规格的体重分段暴露匹配 | Ph2b/3 · Filing · LCM | mAb | 15–90 kg 异速缩放暴露匹配 |
-| **C12** | NDA 申报作战室：48 小时 FDA IR、游离肝肾损暴露与 USPI 谈判 | NDA / BLA Filing | Small Molecule | Total vs Unbound AUCu 调量引擎 |
-| **C18** | ICH E17 全球 MRCT 与 UGT1A1*28/*6 药物基因组学分层安全标签 | Ph2b/3 · Filing | ADC | ADC 游离载荷 PGx 清除仿真 |
+| 专题路线 (Track) | 案例数 | 覆盖案例 ID | 核心实战议题 |
+| :--- | :---: | :--- | :--- |
+| **Track 1 · FIH 与前沿机制** | 6 | `C01, C09, C13, C14, C26, C28` | TCE MABEL/SUD、CAR-T/AAV LTFU、PROTAC 钩状与 MIST、Ac-225 α-TAT、共价 BTK 靶点占有率解耦、TMDD 抗原沉没 |
+| **Track 2 · 肿瘤剂量与联合** | 6 | `C02, C16, C25, C27, C29, C30` | Project Optimus 吸收饱和双剂量、PI3K/Mobocertinib ODAC 教训、Claret/Bruno TGI-OS 联合建模、肿瘤联合贡献拆分、ADC 旁观者、间歇给药假期 |
+| **Track 3 · 制剂、食物与桥接** | 7 | `C15, C17, C24, C34, C35, C36, C48` | rHuPH20 大体积 SC 桥接、FFP→商业片 rBA & 食物效应、GLP-1 胃排空延迟、高变异药 RSABE、Level A IVIVC 安全空间、眼科/吸入局部、SNAC 口服环肽 |
+| **Track 4 · DDI、QTc 与器官损** | 8 | `C03, C04, C06, C12, C20, C31, C32, C33` | ADC 多分析物 & ILD、Lu-177 器官剂量学、ICH M12 + C-QTc 豁免、游离肝肾损标签、Paxlovid 强抑、TDI/自诱导 PBPK、CP-I OATP1B 标志物、OCT2 假性肌酐升高 |
+| **Track 5 · 自免、生物药与罕见病** | 8 | `C05, C11, C37, C38, C39, C40, C41, C42` | ICH M15 单抗 Q3W→Q6W、Phase 3 高滴度 NAb 危机、FcRn 拮抗剂 IgG QSP、351(k) 生物类似药 3 臂桥接、IBD 粪便漏药、罕见病 ERT、TYK2 选择窗、自免 CAR-T |
+| **Track 6 · 抗感染与特殊人群** | 5 | `C10, C19, C21, C22, C23` | ICH E11A 儿科分段外推、ICU 肾亢进抗感染 PTA、长效 HIV 注射剂 Flip-Flop 耐药长尾、婴幼儿 YTE 单抗全季保护、妊娠/哺乳期 PLLR PBPK |
+| **Track 7 · CNS、核酸与基因编辑** | 7 | `C07, C08, C43, C44, C45, C46, C47` | 抗 Aβ 单抗 ARIA-E、GalNAc-siRNA 长效解耦、鞘内 ASO 与 NfL 替代终点、体内 CRISPR LNP 基因编辑、mRNA-LNP 抗 PEG ABC、BBB $K_{p,uu}$ PET RO、Mavacamten REMS |
+| **Track 8 · Principal PMx 与全球治理** | 7 | `C18, C49, C50, C51, C52, C53, C54` | ICH E17 MRCT & UGT1A1 PGx、高 BLQ Beal M3 似然法、免疫治疗时变 CL 反向因果、RWE 外部对照 & E-value、AI/SciML 可信度、美欧日中统筹、Bioanalytical Form 483 挽救 |
+
+---
+
+## 交互式定量引擎库 (24 Cross-Verified Simulators)
+
+全部 **24 套 TypeScript 实时交互引擎**均可在 **定量沙盒（Sandbox Lab）** 独立探索或直接在对应案例的 Act 3 中联动操作，并经 Python 独立脚本进行 **27 项双语言数学交叉校验**与 **29 项 Vitest 单元测试**：
+
+- **早研转化与前沿模态**：MABEL vs NOAEL & Step-Up IL-6 削峰 · CAR-T 扩增-收缩-记忆 · PROTAC 钩状与周转 · Ac-225 RBE=5 & 反冲子体 · 共价靶点占有率周转（`covalent_to_turnover`） · TMDD QSS 抗原沉没（`tmdd_qss_sink`）
+- **肿瘤剂量优化与暴露桥接**：吸收饱和 E-R & CUI · 二房室 PopPK 改频护栏 · rHuPH20 SC/IV 非劣效 · 食物效应与 FFP→商业片 rBA · Claret/Bruno TGI-OS 联合模型（`tgi_os_joint`）
+- **生物药剂学、DDI、QTc 与器官损伤**：ADC 三分析物 & ILD · Lu-177 物理-生物半衰期 · ICH M12 DDI & C-QTc 10 ms 红线 · Total vs Unbound $AUC_u$ 肝肾损调量 · Phase 3 ADA/NAb 药物耐受性盲区
+- **抗感染、自免、CNS、儿科与方法学**：抗感染蒙特卡洛 PTA & ARC（`antimicrobial_pta`） · 长效注射剂 Flip-Flop 尾部（`lai_flipflop_tail`） · FcRn 拮抗剂 IgG QSP（`fcrn_igg_qsp`） · CNS 抗 Aβ ARIA-E · CNS BBB $K_{p,uu}$ & PET RO（`cns_bbb_pet_ro`） · GalNAc-siRNA 360 天血浆-肝脏解耦 · 15–90 kg 异速儿科外推 · 高 BLQ Beal M3 与时变 CL 偏倚（`blq_m3_tvc_bias`）
 
 ---
 
 ## 四重严谨复核机制 (4-Layer QA)
 
-1. **一手权威溯源**：严格区分 `[VERIFIED_FDA_PRECEDENT]`（关联真实 NDA/BLA/USPI/ODAC 一手出处）与 `[ILLUSTRATIVE_COMPOSITE_SCENARIO]`（教学情景）。
-2. **双语言数学交叉校验**：16 套前端 TypeScript 模拟器与模拟盘引擎经 `scripts/verify_math_models.py`（22 项独立 Python 数学交叉校验）与 `tests/*.test.ts`（21 项 Vitest 单元测试）双重验证。
-3. **三轮独立对抗式监管盲审**：全部 26 份 FDA/ICH 指南、18 份真实审评先例、18 套旗舰案例与 6 份跨部门剧本均经独立只读事实核查官审查并修复所有发现，完整记录于 `library/verification/verification_ledger.json`（70 条透明审计台账）。
-4. **Schema & CI 门禁**：每次推送均由 Zod 强校验与 GitHub Actions 自动验证编译、数学校验、单元测试并自动部署至 GitHub Pages。
+1. **一手权威溯源**：严格区分 `[VERIFIED_FDA_PRECEDENT]`（关联真实 NDA/BLA/USPI/ODAC 一手出处）与 `[ILLUSTRATIVE_COMPOSITE_SCENARIO]`（教学复合情景），沉淀 **44 份 FDA/ICH/EMA 指南**与 **42 份真实审评先例**。
+2. **双语言数学交叉校验**：24 套前端 TypeScript 模拟器与模拟盘引擎经 `scripts/verify_math_models.py`（**27/27 项独立 Python 数学交叉校验**）与 `tests/*.test.ts`（**29/29 项 Vitest 单元测试**）双重验证。
+3. **六轮独立对抗式监管盲审**：Waves 1–9 全部 **146 份知识库文件**均经独立只读事实核查官审查（修复了指南状态更新、USPI 适应症/周期措辞、NONMEM/mrgsolve 作用域与单位换算、R/Python 脚本可执行性等全部缺陷），完整记录于 `library/verification/verification_ledger.json`（**150 条透明审计台账**）。
+4. **Schema & CI 自动化门禁**：每次提交均由 Zod 强类型校验、引用完整性校验及 GitHub Actions 自动构建验证并部署至 GitHub Pages。
 
 > **Disclaimer / 免责声明**：本项目所有内容、案例与模拟盘仅供临床药理与定量药理专业教育与培训使用，不构成具体临床试验设计或监管递交的正式法律/医学意见。
