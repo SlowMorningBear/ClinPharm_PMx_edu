@@ -1,0 +1,51 @@
+{
+  "id": "G04-ICH-M12-2024",
+  "code": "ICH M12 (2024)",
+  "titleEn": "M12 Drug Interaction Studies (and Questions & Answers)",
+  "titleZh": "药物相互作用研究国际协调指南（ICH M12 终稿）",
+  "agency": "ICH / FDA",
+  "status": "Final",
+  "effectiveDate": "2024-08",
+  "phases": ["Phase 1", "Phase 1b / 2", "Phase 2b / 3", "NDA / BLA Filing"],
+  "modalities": ["Small Molecule"],
+  "summaryZh": "2024 年 5 月 ICH Step 4 定稿、2024 年 8 月 FDA 正式采纳并替代旧版 FDA 2020 DDI 指南的全球统一标准。统一了代谢酶（CYP/UGT）与转运体介导的 PK DDI 体外筛选阈值、术语（Object/Precipitant 替代 Victim/Perpetrator）、以及 PBPK 模型替代部分临床 DDI 试验的验证规范。",
+  "keyThresholds": [
+    {
+      "metric": "Object Drug 代谢酶贡献度 (fm)",
+      "threshold": "fm ≥ 25% of total elimination",
+      "implicationZh": "若某单一代谢酶（如 CYP3A4）占总清除 ≥25%，通常需要开展强效抑制剂/诱导剂临床 DDI 研究或经验证的 PBPK 评估。"
+    },
+    {
+      "metric": "Precipitant 可逆抑制系统风险 (ICH M12 基础比值 / R1)",
+      "threshold": "Cmax,u / Ki,u ≥ 0.02（数学等价于 R1 = 1 + Imax,u / Ki,u ≥ 1.02）",
+      "implicationZh": "ICH M12 采用游离峰浓比值 ≥ 0.02（与原 FDA R1 ≥ 1.02 完全等价），达到阈值需进一步以机制静态模型/PBPK 或临床指数底物试验评估抑制风险。"
+    },
+    {
+      "metric": "Precipitant 肠道 CYP3A 抑制风险 (ICH M12 基础比值 / R1,gut)",
+      "threshold": "Igut / Ki,u ≥ 10（数学等价于 R1,gut = 1 + Igut / Ki,u ≥ 11，其中 Igut = Dose / 250 mL）",
+      "implicationZh": "口服药物肠道高浓度常先于全身暴露触发 CYP3A 抑制警戒线。"
+    },
+    {
+      "metric": "高血浆蛋白结合校正",
+      "threshold": "当实测 fu < 0.01 (PPB > 99%) 时，若实验精度不足可采用保守默认 fu = 0.01 或高精度测定",
+      "implicationZh": "避免因超滤/透析非特异性吸附低估游离浓度而错漏 DDI 风险。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "在 II/III 期临床试验入排标准中过晚放开或过早盲目禁用中效 CYP3A 抑制剂，导致患者入组困难或上市后说明书出现不必要的严格限制。",
+    "误将 ICH M12 范围套用于胃内 pH 依赖相互作用（ARA）或单抗/小核酸细胞因子介导 DDI（这些明确不在 ICH M12 范围内，需查对应专项指南）。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G04-1",
+      "title": "M12 Drug Interaction Studies — Guidance for Industry",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "U.S. FDA / ICH",
+      "year": 2024,
+      "identifier": "ICH M12",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

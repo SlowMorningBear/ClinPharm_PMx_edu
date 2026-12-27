@@ -1,0 +1,220 @@
+{
+  "id": "C11",
+  "order": 11,
+  "wave": 2,
+  "titleZh": "Phase 3 突发高免疫原性（ADA/NAb）危机：药物耐受性排查、清除加速拆解与标签应对",
+  "titleEn": "Phase 3 Immunogenicity (ADA/NAb) Crisis: Drug Tolerance Blind Spots, CL Acceleration & USPI Sec 12.6",
+  "subtitleZh": "Phase 2 宣称“ADA 仅 4%”的重磅单抗，在 Phase 3 第 52 周却爆发 38% 高滴度 ADA 与 25% 患者疗效断崖衰减——生物分析与临床药理如何破案并挽救 BLA 审评？",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 25,
+  "phases": ["Phase 2b / 3", "NDA / BLA Filing"],
+  "modality": "mAb",
+  "therapeuticArea": "Immunology",
+  "functionalGroups": [
+    "Bioanalytical",
+    "Clinical Development (MD)",
+    "Biostatistics",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": ["Immunogenicity", "ADA / NAb", "Drug Tolerance", "Accelerated Clearance", "USPI Section 12.6", "Bococizumab Lesson"],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的项目 IMM-707 Phase 3 揭盲危机为综合美国药企生物药免疫原性翻车与救火实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Bococizumab SPIRE 计划（52 周 48% ADA / 29% NAb 导致项目终止，Ridker et al. NEJM 2017, PMID 28304227）、FDA 2019 ADA 检测验证终稿指南与 FDA 2022 免疫原性标签草案（USPI Section 12.6）均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "彻底看懂为何 Phase 2 报出的“极低 ADA 发生率”常常是**检测方法药物耐受性（Drug Tolerance）不足**制造的假阴性幻觉！",
+    "学会按“滴度（High vs Low Titer）× 持续性（Persistent vs Transient）× 中和活性（NAb）”精细分层建模，定量拆分 ADA 对清除率（CL）和长期临床疗效的真实侵蚀。",
+    "掌握 FDA 2022 免疫原性标签指南（USPI Section 12.6）的四维透明披露规范，以及在 BLA 面临免疫原性危机时的科学挽救路径。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Dr. Claire Sterling, SVP Immunology Development (Emergency Unblinding Call)",
+    "recipient": "Clinical Pharmacology Lead, Bioanalytical Lead, VP Biostats, VP Regulatory",
+    "subject": "RED ALERT: IMM-707 Phase 3 Week 52 Unblinding — 38% ADA & Efficacy Drop! Why did Phase 2 say 4%?!",
+    "timestamp": "Fri 06:15 PM EST • Phase 3 Topline Data Readout Crisis",
+    "urgencyTag": "Phase 3 Unblinding Crisis",
+    "bodyEn": "All,\n\nWe just unblinded our 52-week Phase 3 trial for IMM-707 (humanized anti-cytokine mAb, 150 mg SC Q2W). While Week 12 primary endpoint hit statistical significance cleanly (60% response vs 18% placebo, p<0.0001), Week 52 maintenance efficacy dropped sharply in ~25% of patients — and our newly upgraded acid-dissociation ADA assay just flagged 38% ADA-positive (22% NAb-positive) by Week 52!\n\nThe CEO is furious and asking two immediate questions before Monday's Board Call:\n1. How on earth did our 12-week Phase 2 report only 4% ADA, while Phase 3 jumped to 38%? Did manufacturing change something in Phase 3 drug substance?\n2. Are we facing a Bococizumab-style disaster, or can we quantitatively separate who actually loses efficacy and still build a defensible FDA BLA package (USPI Section 12.6)?\n\nEmergency War Room tomorrow 9 AM.\n— Claire",
+    "walkthroughZh": "周五晚 6 点 Phase 3 揭盲突爆红色警报：自免人源化单抗 IMM-707（150 mg SC Q2W）在第 12 周主要终点大获全胜，但到第 52 周却有约 25% 患者出现明显疗效衰减，且升级版酸解离 ADA 方法检出高达 38% ADA（含 22% NAb）！CEO 震怒质问：为什么 12 周 Phase 2 只报了 4% ADA、是不是 Phase 3 生产工艺出事故了？以及这是否会重演 Bococizumab 惨剧导致整个项目报废？",
+    "assetProfile": [
+      { "label": "Asset & Regimen", "value": "IMM-707 • Humanized IgG1 mAb | 150 mg SC Q2W (Week 12 Ctrough ≈ 16 µg/mL)" },
+      { "label": "Phase 2 Assay (Legacy)", "value": "Drug tolerance = 5 µg/mL (far BELOW 16 µg/mL clinical trough!) · 12-week duration only" },
+      { "label": "Phase 3 Assay (Upgraded)", "value": "Acid-dissociation ECL assay: Drug tolerance = 50 µg/mL (covers Ctrough cleanly) · 52-week follow-up" },
+      { "label": "Observed Stratification", "value": "ADA- (62%): durable 58% effect | Low-titer/Transient ADA+ (18%): minimal impact | High-titer Persistent/NAb+ (20%): CL ~3.5×, trough collapses, efficacy attenuated" }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "周六早 9 点紧急作战室上，面对 CEO 的追责与即将到来的 FDA Pre-BLA 审评，临床药理与生物分析应当如何还原真相并构建 BLA 挽救方案？",
+    "stakeholders": [
+      {
+        "group": "Bioanalytical",
+        "personaTitle": "VP, Bioanalytical Sciences",
+        "quoteEn": "CMC didn't break the drug! Look at the numbers: our Phase 2 assay only tolerated 5 µg/mL of free drug while patients' Week 12 trough was 16 µg/mL — so Phase 2 suffered massive drug-interference false negatives, PLUS 12 weeks was too short to see late-maturing high-titer ADAs!",
+        "subtextZh": "真相大白：不是 Phase 3 工艺翻车，而是 Phase 2 旧方法“药物耐受性（5 µg/mL）远低于血药谷浓度（16 µg/mL）”导致大量 ADA 被血中游离药物掩盖成假阴性，叠加上 12 周随访过短！",
+        "validConcernZh": "如 FDA 2019 ADA 检测验证指南严正警告的：只有药物耐受性覆盖临床实际谷浓度的检测方法，产出的 ADA 发生率才可信！",
+        "blindSpotZh": "为了向 CEO 和 FDA 彻底排除“Phase 3 工艺变更致免疫原性上升”的嫌疑，最好用升级后的 50 µg/mL 高耐受方法**复测冻存的 Phase 2 留样（Retest archived Phase 2 samples）**！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "SVP, Immunology Development",
+        "quoteEn": "Wait — if 80% of our patients (62% ADA-negative PLUS 18% low-titer/transient ADA) maintain rock-solid 52-week remission, this is NOT Bococizumab (which had a crowded fully-human PCSK9 market and killed CV outcomes). Can we still get approved cleanly?",
+        "subtextZh": "医学负责人抓住了生机：如果整体人群主要终点显著胜出且 80% 患者持久有效，高免疫原性未必等于枪毙，关键看获益-风险与说明书透明度！",
+        "validConcernZh": "在自免领域（如阿达木单抗/英夫利昔单抗等许多重磅药本身就有 20–50% ADA），只要能清晰识别受影响亚组并给出临床管理策略（如联用甲氨蝶呤降低免疫原性或丧失应答时换药），产品依然能成功获批！",
+        "blindSpotZh": "需要临药立即拿出按滴度/持续性/NAb 拆分的 PopPK-PD 定量模型，向 FDA 证明 80% 人群暴露与疗效完全不受影响，且安全性（过敏/输注反应）可控。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "VP, Biologics Regulatory Affairs",
+        "quoteEn": "Under FDA's 2022 Immunogenicity Labeling Draft Guidance (USPI Section 12.6), trying to hide or downplay 38% ADA will destroy our credibility at BLA review. FDA will demand a crystal-clear quantitative breakdown of ADA impact on PK, PD, Efficacy, and Hypersensitivity.",
+        "subtextZh": "面对 FDA 审评，绝对透明 + 硬核分层定量拆分才是唯一出路。",
+        "validConcernZh": "BLA 必须系统回答四个问题：发生率与时间、对 PK 清除率倍数、对疗效衰减幅度、以及对过敏/注射部位反应的影响。",
+        "blindSpotZh": "同时应评估 Phase 3 中合并使用免疫抑制剂（如甲氨蝶呤 MTX）的患者 ADA 发生率是否显著更低——若如此，可成为说明书中极具价值的临床缓解策略！"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：退回使用 Phase 2 旧方法重测 Phase 3 样本，试图把表面 ADA 阳性率“压回 4%”",
+        "summaryZh": "为求账面好看，改回药物耐受性仅 5 µg/mL 的旧方法掩盖真实 ADA 率。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "严重合规红线与科学欺诈风险！违反 FDA 2019 ADA 终稿指南关于药物耐受性必须覆盖临床谷浓度的硬性要求，一旦被 FDA BIMO 与 OBP 审评查出，直接拒绝批准并引发重大监管信任危机！",
+        "scientificCritiqueZh": "掩盖检测数字根本掩盖不了第 52 周真实存在的 25% 临床疗效衰减和血药谷浓度崩塌。",
+        "crossFunctionalImpactZh": "彻底摧毁公司声誉与 BLA 审批前景。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：仅在 BLA 报告整体 38% 二分类（ADA+ vs ADA-）均值，不做滴度分层与 Phase 2 留样复测",
+        "summaryZh": "如实报 38%，但不解释与 Phase 2 的差异，也不区分高/低滴度及持续性影响。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "FDA 必发重大 CMC/临药 IR 质询“是不是 Phase 3 制造工艺出了质量问题导致免疫原性暴涨 10 倍”，并将整个 38% 人群混为一谈导致标签措辞极其负面。",
+        "scientificCritiqueZh": "把无害的一过性低滴度 ADA（18%）与真正导致清除加速 3.5 倍的高滴度持续性 NAb（20%）混在一起，模糊了真实临床规律。",
+        "crossFunctionalImpactZh": "审评延误，且可能被迫补做昂贵的工艺可比性研究。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：高耐受方法复测 Phase 2 留样排除 CMC 嫌疑 + PopPK/PD 三层定量拆分（ADA- / 低滴度一过性 / 高滴度持续 NAb）+ 透明撰写 USPI Section 12.6 并评估联用 MTX 缓解效应",
+        "summaryZh": "（1）立刻用 50 µg/mL 高药物耐受新方法复测冻存 Phase 2 留样，一举证明“Phase 2 与 Phase 3 免疫原性一致、绝非 CMC 工艺问题”，消除 OBP 制造质疑；（2）建立时变 ADA 滴度-清除率 PopPK/PD 模型，清晰量化：62% ADA- 与 18% 低滴度/一过性 ADA 患者暴露与 52 周疗效完全稳固，仅 20% 高滴度持续性 NAb 患者清除加速 ~3.5× 并致疗效衰减（同时检查过敏/注射反应安全信号及 MTX 联用是否降低 ADA）；（3）严格按 FDA 2022 指南主动起草高质量、透明、可操作的 USPI Section 12.6 推进 Pre-BLA 对齐！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 契合 FDA 2019 ADA 检测终稿与 2022 免疫原性标签草案（Section 12.6），既打消 CMC 工艺可比性质疑，又用清晰的分层获益-风险护航 BLA 获批。",
+        "scientificCritiqueZh": "彻底破案“4% → 38%”之谜，并精准识别出真正受影响的 20% 亚组而非误伤 80% 持久获益患者。",
+        "crossFunctionalImpactZh": "周一董事会即可给出清晰、科学、可执行的 BLA 递交路线图，把一场可能致命的危机转化为专业度拉满的危机公关标杆！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "ada_clearance_impact",
+    "simulatorTitleZh": "生物药 ADA/NAb 清除率加速、长期药效衰减与检测“药物耐受性盲区”模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：目击“第 12 周风光大胜 vs 第 52 周疗效断崖衰减”的 Bococizumab 陷阱",
+        "instructionZh": "使用默认参数（高滴度 ADA 清除率倍数 3.5×，第 8 周起病，勾选 NAb 中和活性，检测药物耐受性 5 µg/mL），对比蓝线（ADA-）与红线（高滴度 ADA+/NAb+）在第 12 周与第 52 周的血药谷浓度及生物标志物抑制率！",
+        "takeawayZh": "第 12 周时 ADA 刚开始爬坡、疗效仍在高位（极易让人误判大获全胜），但到第 52 周时清除加速叠加 NAb 亲和阻断令药效腰斩——同时注意第 12 周血药谷浓度远高于旧方法 5 µg/mL 药物耐受线，红色警报揭示了 Phase 2 为何只测出 4% 假阴性！"
+      },
+      {
+        "title": "实验 2：对比“低滴度一过性 ADA（1.3× CL、非中和）”与高药物耐受检测（50 µg/mL）",
+        "instructionZh": "将 ADA 清除倍数降至 1.3×、取消勾选 NAb 中和活性，并将检测耐受性升至 50 µg/mL，观察谷浓度与第 52 周疗效几乎与 ADA- 重合且假阴性警报解除！",
+        "takeawayZh": "直观证明为何绝对不能只报一个粗暴的“总 ADA 38%”，必须按滴度 + 持续性 + 中和活性定量分层！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "时变高滴度 ADA 清除率加速与 NAb 效价折损联合模型",
+        "latex": "\\text{CL}_i(t) = \\text{CL}_{\\text{base}} \\cdot \\big[1 + (\\theta_{\\text{ADA}} - 1)\\cdot f_{\\text{onset}}(t)\\big], \\quad E(t) = \\frac{E_{\\max}\\cdot C_{\\text{trough}}(t)}{\\text{EC}_{50}\\cdot(1 + \\theta_{\\text{NAb}}\\cdot f_{\\text{onset}}(t)) + C_{\\text{trough}}(t)}",
+        "variablesZh": [
+          "\\theta_{\\text{ADA}}：免疫复合物介导的清除率加速倍数（高滴度持续性 ADA 常达 2–5×）",
+          "\\theta_{\\text{NAb}}：中和抗体直接空间阻断抗原结合位点导致的表观 EC50 抬升因子",
+          "\\text{Drug Tolerance Limit}：ADA 检测方法在存在游离药物时仍能检出阳性对照抗体的最高药物浓度；若 C_{\\text{trough}} > \\text{Drug Tolerance}，将产生大量假阴性！"
+        ],
+        "interpretationZh": "清除型 ADA 靠拉低 C_trough 削弱疗效，中和型 NAb 则在残余药物浓度上再砍一刀（抬高 EC50），二者叠加引发严重的二次无应答（Secondary Loss of Response）。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "按 ADA 滴度分层（连续/等级协变量）的生物药 PopPK 清除率加速模型",
+        "purposeZh": "定量评估低滴度一过性 vs 高滴度持续性 ADA 对单抗清除率 CL 的真实影响，直接输出 USPI Section 12.6 所需数据。",
+        "code": "$SUBROUTINES ADVAN2 TRANS2\n$PK\n  ; Stratify time-varying ADA status: ADA_LOW (transient/low titer), ADA_HIGH (persistent high titer)\n  ADA_EFF = 1.0\n  IF (ADA_HIGH.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(6) ; e.g., +250% CL (3.5-fold acceleration)\n  ELSE IF (ADA_LOW.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(5) ; e.g., +20% CL (clinically negligible)\n  ENDIF\n  CL = THETA(1) * (WT/75)**THETA(4) * ADA_EFF * EXP(ETA(1))\n  V  = THETA(2) * (WT/75)**THETA(7) * EXP(ETA(2))\n  KA = THETA(3) * EXP(ETA(3))\n  S2 = V ; Central compartment scaling for ADVAN2 (CMT 1 = SC depot, CMT 2 = central)"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "Phase 3 遭遇高 ADA 危机时，临床药理团队必须迅速完成“三连拆弹”：（1）用高药物耐受性方法复测 Phase 2 留样，排除 CMC 工艺事故嫌疑；（2）按滴度、持续性与 NAb 精细拆分对 PK/PD/疗效/过敏安全的定量影响，证明多数患者获益稳固；（3）以完全透明、结构化的 USPI Section 12.6 方案赢得 FDA 信任。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 桥接复测 Phase 2 冻存样本，彻底化解 CMC 工艺可比性质疑",
+        "detailZh": "采用 50 µg/mL 高药物耐受酸解离新方法复测 Phase 2 留样，证明 Phase 2 真实 ADA 与 Phase 3 处于同一量级，排除了 Phase 3 商业化工艺变更/聚集体升高引发免疫原性暴涨的致命嫌疑。",
+        "deliverable": "Phase 2 vs Phase 3 ADA Assay Bridging & CMC Comparability Memo"
+      },
+      {
+        "stepTitle": "2. 建立三层 PopPK-PD 定量拆分并挖掘伴随免疫抑制剂缓解规律",
+        "detailZh": "向 FDA 清晰呈现 ADA-（62%）、低滴度/一过性 ADA+（18%）与高滴度持续性 NAb+（20%）三组的谷浓度、52 周缓解率与超敏反应对比，并评估联用甲氨蝶呤等背景免疫调节剂是否压低高滴度 ADA。",
+        "deliverable": "Integrated Immunogenicity Impact Assessment (Module 2.7.2 & 5.3.5.3)"
+      },
+      {
+        "stepTitle": "3. 按 FDA 2022 指南主动起草高质量 USPI Section 12.6",
+        "detailZh": "在 Pre-BLA 即透明呈现四维免疫原性评估（发生率/随访期、PK 影响、疗效影响、安全影响），化被动质询为主动治理。",
+        "deliverable": "USPI Section 12.6 (Immunogenicity) Draft & Pre-BLA Briefing Book"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照 Bococizumab SPIRE 计划（Ridker et al., NEJM 2017, PMID 28304227，52 周 48% ADA / 29% NAb 导致 Pfizer 彻底终止项目）的惨痛教训：在竞争极其激烈且存在全人源零衰减竞品（evolocumab/alirocumab）的心血管结局领域，高免疫原性可能一票否决商业价值；而在自免/难治性疾病中，只要整体人群获益-风险显著占优、无严重过敏毒性且通过高药物耐受性方法透明定量披露（USPI Section 12.6），产品依然具备强力获批路径（如阿达木单抗等经典自免单抗）。",
+    "relatedPrecedentIds": ["P12-BOCOCIZUMAB-SPIRE"],
+    "relatedGuidanceIds": ["G14-FDA-IMMUNO-2019", "G20-FDA-IMMUNO-LABEL-2022", "G12-FDA-POPPK-2022"]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Bioanalytical",
+        "objectiveZh": "第一时间联动复测 Phase 2 留样，帮整个项目排掉“CMC 工艺污染”的头号地雷",
+        "whatToSayEn": "Before Monday's Board call, can we pull 40 archived Phase 2 Week 12 samples and run them on our upgraded 50 µg/mL drug-tolerant acid-dissociation assay? Showing that Phase 2's '4%' was purely a 5 µg/mL drug-interference artifact will immediately clear CMC of any manufacturing comparability suspicion with FDA OBP.",
+        "whyItWorksZh": "把生物分析团队从“报坏消息的人”变成“一锤定音排雷的关键英雄”。",
+        "pitfallToAvoidZh": "确保留样冻存稳定性（Long-term Stability）已验证，避免复测结果因反复冻融产生偏差。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用三层细分数据稳定军心，避免高管恐慌性误判为下一个 Bococizumab",
+        "whatToSayEn": "Unlike Bococizumab, where high-titer ADAs eroded overall CV benefit against zero-attenuation fully human rivals, 80% of our IMM-707 patients (62% ADA-negative plus 18% low-titer/transient ADA) show rock-solid 52-week durability, and primary efficacy won cleanly (p<0.0001). Our job now is transparent quantitative stratification in Section 12.6, not panic.",
+        "whyItWorksZh": "用精准的定量分层和历史先例对照，迅速稳住高管与董事会信心。",
+        "pitfallToAvoidZh": "切忌低估超敏反应与注射部位反应分析——若高滴度 ADA 伴随严重过敏性休克（Anaphylaxis），风险性质将完全升级。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "在 Pre-BLA 主动交底并锁定透明的 USPI Section 12.6 措辞",
+        "whatToSayEn": "We should proactively walk FDA through the Phase 2→3 assay drug-tolerance upgrade (5 to 50 µg/mL), present our tiered PopPK-PD clearance decomposition, and propose a crisp, fully compliant USPI Section 12.6 draft upfront so FDA sees total scientific rigor.",
+        "whyItWorksZh": "FDA 最厌恶藏着掖着；主动把前因后果与定量拆分摊开讲透，往往换来最顺畅的标签谈判。",
+        "pitfallToAvoidZh": "确保 Section 12.6 明确注明检测方法与随访周期（52 周），并附带标准声明“不同产品的 ADA 发生率受检测灵敏度与药物耐受性影响，不可直接横向比较”。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "USPI Section 12.6 (Immunogenicity) — FDA 2022 Draft Guidance Compliant Template",
+      "templateType": "USPI Section 12.6 Labeling Draft",
+      "contentEn": "12.6 Immunogenicity\nThe observed incidence of anti-drug antibodies (ADA) is highly dependent on the sensitivity and specificity of the assay. Differences in assay methods preclude meaningful comparisons of the incidence of ADA in the studies described below with the incidence of ADA in other studies.\n\nDuring the 52-week treatment period in Study 1 (150 mg SC Q2W), 38% (114/300) of IMM-707-treated patients developed anti-IMM-707 antibodies, and 22% (66/300) developed neutralizing antibodies (NAb).\n• Effect on Pharmacokinetics: Compared with ADA-negative patients, persistent high-titer ADA/NAb-positive patients (20% of treated cohort) exhibited an ~3.5-fold increase in clearance and >65% lower Week 52 steady-state trough concentrations; low-titer/transient ADAs (18%) had no clinically meaningful effect on PK.\n• Effect on Efficacy: Persistent high-titer NAb-positive patients experienced attenuated Week 52 clinical response relative to ADA-negative and low-titer ADA-positive patients.\n• Effect on Safety: No clinically meaningful increase in serious hypersensitivity or anaphylaxis was observed in ADA-positive patients.",
+      "usageNotesZh": "完全按 FDA 2022 年 2 月免疫原性标签草案指南（Section 12.6）四维结构起草，可直接用于 BLA 申报。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C11-1",
+      "title": "FDA Final Guidance: Immunogenicity Testing of Therapeutic Protein Products — Developing and Validating Assays for Anti-Drug Antibody Detection",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2019,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-testing-therapeutic-protein-products-developing-and-validating-assays-anti-drug"
+    },
+    {
+      "id": "CIT-C11-2",
+      "title": "FDA Draft Guidance: Immunogenicity Information in Human Prescription Therapeutic Protein and Select Drug Product Labeling",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-information-human-prescription-therapeutic-protein-and-select-drug-product-labeling"
+    },
+    {
+      "id": "CIT-C11-3",
+      "title": "Ridker PM, Tardif JC, Amarenco P, et al. Lipid-Reduction Variability and Antidrug-Antibody Formation with Bococizumab. N Engl J Med 2017;376(16):1517-1526",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2017,
+      "identifier": "PMID 28304227",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28304227/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

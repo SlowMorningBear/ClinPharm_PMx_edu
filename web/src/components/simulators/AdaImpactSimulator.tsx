@@ -1,0 +1,138 @@
+import React, { useMemo, useState } from 'react';
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { RotateCcw, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { simulateAdaImpact } from '@web/engine/pkpdEngine';
+import { KpiCard, Slider } from './TceMabelSudSimulator';
+
+const DEFAULT_ADA = {
+  adaClMultiplier: 3.5,
+  adaOnsetWeek: 8,
+  isNeutralizing: true,
+  assayDrugTolerance_ugMl: 5.0,
+};
+
+export const AdaImpactSimulator: React.FC = () => {
+  const [inp, setInp] = useState(DEFAULT_ADA);
+  const res = useMemo(() => simulateAdaImpact(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <span className="text-xs font-semibold text-slate-600">
+          52 周纵向监测：对比 ADA- 与 ADA+/NAb+ 的血药谷浓度及生物标志物持久药效
+        </span>
+        <button
+          onClick={() => setInp(DEFAULT_ADA)}
+          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          重置
+        </button>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            免疫原性特征与检测药物耐受性
+          </h4>
+          <Slider
+            label="ADA 清除率加速倍数 (高滴度≈3.5×)"
+            value={inp.adaClMultiplier}
+            min={1.0}
+            max={5.0}
+            step={0.1}
+            unit="× CL"
+            onChange={(v) => setInp((p) => ({ ...p, adaClMultiplier: v }))}
+          />
+          <Slider
+            label="ADA 检出起病周次 (Onset)"
+            value={inp.adaOnsetWeek}
+            min={4}
+            max={24}
+            step={2}
+            unit="周"
+            onChange={(v) => setInp((p) => ({ ...p, adaOnsetWeek: v }))}
+          />
+          <Slider
+            label="ADA 检测方法药物耐受性上限"
+            value={inp.assayDrugTolerance_ugMl}
+            min={2}
+            max={50}
+            step={2}
+            unit="µg/mL"
+            onChange={(v) => setInp((p) => ({ ...p, assayDrugTolerance_ugMl: v }))}
+          />
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">
+            <input
+              type="checkbox"
+              checked={inp.isNeutralizing}
+              onChange={(e) => setInp((p) => ({ ...p, isNeutralizing: e.target.checked }))}
+              className="h-4 w-4 rounded accent-rose-600"
+            />
+            具备中和活性（NAb，直接阻断靶点结合）
+          </label>
+
+          <div
+            className={`rounded-lg border p-2.5 text-xs ${
+              res.falseNegativeRiskAtWeek12
+                ? 'border-rose-200 bg-rose-50 text-rose-900'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            }`}
+          >
+            <div className="flex items-center gap-1.5 font-semibold">
+              {res.falseNegativeRiskAtWeek12 ? (
+                <AlertTriangle className="h-4 w-4 text-rose-600" />
+              ) : (
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              )}
+              {res.falseNegativeRiskAtWeek12
+                ? `假阴性高危！W12 谷浓 (${res.week12TroughAdaNeg_ugMl}) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`
+                : `检测方法达标：耐受性 (${inp.assayDrugTolerance_ugMl}) 充分覆盖临床谷浓`}
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <KpiCard label="W12 稳态谷浓 (ADA-)" value={`${res.week12TroughAdaNeg_ugMl} µg/mL`} tone="indigo" />
+            <KpiCard label="W52 谷浓 (ADA+)" value={`${res.week52TroughAdaPos_ugMl} µg/mL`} tone={res.week52TroughAdaPos_ugMl < 5 ? 'rose' : 'emerald'} />
+            <KpiCard label="W12 药效降幅 (ADA+)" value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub="早期极易掩盖危机" />
+            <KpiCard label="W52 药效降幅 (ADA+)" value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub="长期衰减暴露真相" />
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <div className="mb-2 text-xs font-semibold text-slate-700">
+              52 周靶标抑制药效曲线（左轴 %）与血药谷浓度（右轴 µg/mL）对比
+            </div>
+            <div className="h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="week" unit="w" fontSize={11} />
+                  <YAxis yAxisId="left" domain={[0, 70]} unit="%" fontSize={11} />
+                  <YAxis yAxisId="right" orientation="right" fontSize={11} />
+                  <Tooltip labelFormatter={(w) => `Week ${w}`} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <ReferenceLine yAxisId="right" y={inp.assayDrugTolerance_ugMl} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '方法药物耐受线', fill: '#d97706', fontSize: 10 }} />
+                  <Line yAxisId="left" type="monotone" dataKey="effectNegPct" name="ADA- 持久药效 (%)" stroke="#059669" strokeWidth={2.2} dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="effectPosPct" name="ADA+/NAb+ 药效 (%)" stroke="#e11d48" strokeWidth={2.5} dot={false} />
+                  <Line yAxisId="right" type="monotone" dataKey="troughPos_ugMl" name="ADA+ 血药谷浓 (µg/mL)" stroke="#6366f1" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

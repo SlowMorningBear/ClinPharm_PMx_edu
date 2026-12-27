@@ -1,0 +1,221 @@
+{
+  "id": "C05",
+  "order": 5,
+  "wave": 1,
+  "titleZh": "基于 MIDD 的单抗长间隔方案桥接（免 III 期试验）与 ICH M15 申报策略",
+  "titleEn": "MIDD Regimen Bridging (Q3W → Q6W Without a New Phase 3) & ICH M15 Credibility Strategy",
+  "subtitleZh": "已上市抗 PD-1/免疫单抗面临竞品 Q6W 便利性冲击：如何借助 PopPK 暴露量匹配、ICH M15（2026）风险可信度矩阵与 FDA MIDD Paired Meeting 省下 2 亿美元 III 期试验？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 25,
+  "phases": ["Phase 2b / 3", "NDA / BLA Filing", "Post-Marketing"],
+  "modality": "mAb",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Regulatory Affairs / FDA",
+    "Commercial / Medical Affairs",
+    "Biostatistics",
+    "Clinical Development (MD)"
+  ],
+  "tags": ["MIDD", "ICH M15", "PopPK Bridging", "Exposure Matching", "Flat Dosing", "Q3W vs Q6W", "Time-Varying CL"],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的商业竞争背景（IMX-200 sBLA 策略）为综合美国药企真实生命周期管理（LCM）场景构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Pembrolizumab (Keytruda, BLA 125514) 400 mg Q6W 加速批准与 KEYNOTE-555 临床锚定先例、以及 ICH M15（2026 年 6 月 FDA 终稿）框架均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "掌握高影响力 MIDD（Model-Informed Drug Development）跨适应症桥接给药方案的三大科学护栏（Cavg 等效、Ctrough 保底、Cmax 不破安全上限 + 平坦 E-R 证据）。",
+    "学会运用最新 ICH M15（2026 终稿）的核心评估框架（Context of Use × Model Influence × Decision Consequence）组织监管级模型验证与申报证据链。",
+    "洞悉单抗时间依赖性清除率（Time-Varying Clearance）在 E-R 分析中的反向因果混淆陷阱，并善用 FDA MIDD Paired Meeting 提前锁定监管共识。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Sarah Chen, SVP Global Commercial & Lifecycle Management",
+    "recipient": "Head of Pharmacometrics & Clinical Pharmacology; cc: VP Regulatory, VP Biostats",
+    "subject": "Board Directive: We need a 400 mg Q6W sBLA for IMX-200 within 12 months — Can Modeling skip a $180M Phase 3?",
+    "timestamp": "Fri 11:15 AM EST • Executive Lifecycle Management Review",
+    "urgencyTag": "Executive MIDD Strategy",
+    "bodyEn": "Pharmacometrics Team,\n\nOur lead anti-PD-1 mAb IMX-200 is currently approved at 200 mg IV Q3W across 6 solid tumor indications (with historical Phase 1/2 safety data up to 10 mg/kg Q2W and efficacy established down to 2 mg/kg Q3W). However, our main competitor just launched a Q6W regimen and infusion centers are switching patients to cut chair time in half!\n\nRunning a new non-inferiority Phase 3 trial in even ONE indication costs $180M and takes 3.5 years — by then we lose patent exclusivity window. Can we follow the Keytruda 400 mg Q6W blueprint and submit a modeling-only sBLA across all 6 indications? Wait — our Biostats lead noticed that in our legacy Phase 3 NSCLC study, patients in the lowest steady-state Ctrough quartile had lower OS! Doesn't that mean our E-R curve is steep and FDA will reject Q6W bridging?\n\nPlease bring a clear Go/No-Go strategy and FDA meeting plan on Monday.\n— Sarah",
+    "walkthroughZh": "商业化 SVP 发来董事会级指令：已获批 6 大实体瘤适应症的 PD-1 单抗 IMX-200（200 mg Q3W）正被竞品 Q6W 方案抢占输液中心份额，但重做 III 期非劣效试验要花 1.8 亿美元和 3.5 年。公司寄希望于靠 PopPK 建模直接申报 400 mg Q6W 跨适应症桥接！然而生物统计负责人刚泼了一盆冷水：在既往 NSCLC III 期数据中，稳态 Ctrough 最低四分位患者的总生存期（OS）明显更差——难道 E-R 曲线很陡、模型桥接要彻底泡汤了吗？",
+    "assetProfile": [
+      { "label": "Asset & Approved Regimen", "value": "IMX-200 • Anti-PD-1 IgG4 mAb | Approved 200 mg IV Q3W across 6 solid tumors" },
+      { "label": "Historical Dose Range", "value": "Clinical efficacy & safety characterized from 2 mg/kg Q3W up to 10 mg/kg Q2W (N = 2,400 PopPK database)" },
+      { "label": "Proposed Extended Regimen", "value": "400 mg IV Q6W (same total dose per 6 weeks; halves infusion visits)" },
+      { "label": "Observed Paradox", "value": "Steady-state Ctrough Q1 shows lower OS vs Q4 — suspected Time-Varying Clearance confounding!" },
+      { "label": "Regulatory Path Option", "value": "FDA MIDD Paired Meeting Program + ICH M15 High-Impact CoU Package" }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对“稳态 Ctrough 越低 OS 越差”的统计警报，以及高管“零临床数据纯建模报 sBLA”的激进期待，作为定量药理负责人你该如何定调周一的 Go/No-Go 策略？",
+    "stakeholders": [
+      {
+        "group": "Biostatistics",
+        "personaTitle": "VP, Oncology Biostatistics",
+        "quoteEn": "Look at the Kaplan-Meier curves stratified by steady-state Ctrough quartiles: Q1 has a median OS of 9 months vs 24 months in Q4 (p < 0.0001)! If 400 mg Q6W lowers Ctrough by ~15–20%, aren't we harming patients?",
+        "subtextZh": "统计师直接拿稳态谷浓度做生存分层，得出了极其骇人的 p < 0.0001“正相关”。",
+        "validConcernZh": "如果真存在陡峭的暴露-生存曲线，盲目拉长给药间隔压低谷浓度确实可能牺牲疗效。",
+        "blindSpotZh": "这是免疫肿瘤药理学中最著名的**时间依赖清除率反向因果混淆（Time-Varying Clearance Confounding）**：恶液质、高肿瘤负荷、低白蛋白的重症患者本身蛋白分解代谢极快（高 CL → 低暴露）且预后极差（低 OS），而响应治疗的患者随着肿瘤缩小白蛋白回升导致清除率随时间下降 20–30%（高稳态暴露）！必须用**首周期（Cycle 1）暴露 + 多变量基线疾病状态校正**（以及既往 2 vs 10 mg/kg 随机多剂量数据）才能还原真实的平坦 E-R！"
+      },
+      {
+        "group": "Commercial / Medical Affairs",
+        "personaTitle": "SVP Commercial & LCM",
+        "quoteEn": "So we don't need ANY new patients at all — we just hand FDA our NONMEM model next month and get all 6 indications approved?",
+        "subtextZh": "商业化高管把 Keytruda 400 mg Q6W 误解为“绝对零临床试验数据”。",
+        "validConcernZh": "确实可以省掉 1.8 亿美元的 III 期非劣效疗效试验。",
+        "blindSpotZh": "现实中 Keytruda 400 mg Q6W 的加速批准并非“纯空转模型”，而是配备了精简的临床锚定队列（KEYNOTE-555 Cohort B，黑色素瘤 ~40–100 例）用于外部验证 Q6W 实测 PK 与初步安全/ORR，再经由 PopPK 桥接外推至全部其他瘤种！"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "VP Global Regulatory Strategy",
+        "quoteEn": "Under ICH M15 (finalized by FDA in June 2026), replacing Phase 3 efficacy trials is a High Model Influence + High Decision Consequence Context of Use. If we submit an sBLA cold without pre-alignment, we risk a Complete Response Letter.",
+        "subtextZh": "注册负责人非常清楚高风险 MIDD 的审评门禁规则。",
+        "validConcernZh": "必须借助 FDA MIDD Paired Meeting（PDUFA VII）在递交 sBLA 前就 Context of Use、暴露匹配接受标准与临床锚定队列规模取得书面共识。",
+        "blindSpotZh": "需要定量药理团队把 ICH M15 要求的模型验证包（外部验证 VPC、体重极值敏感性、时间依赖清除率机理）翻译成审评官一目了然的决策材料。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接放弃桥接 — 认命 E-R 曲线很陡，立项 1.8 亿美元重做 III 期非劣效试验",
+        "summaryZh": "接受统计师的稳态 Ctrough-OS 表面相关性，放弃 MIDD 路径。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "无审评风险，但错失了 FDA 明确鼓励的 MIDD 监管红利。",
+        "scientificCritiqueZh": "被时间依赖清除率引起的反向因果假象彻底误导！未检验 Cycle 1 暴露与既往 2 vs 10 mg/kg 随机剂量间的真实平坦量效关系。",
+        "crossFunctionalImpactZh": "白白浪费 1.8 亿美元与 3.5 年时间，让产品在商业竞争中提前出局。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：盲目激进 — 不做任何临床锚定且不申请 MIDD 预沟通，下个月直接递交纯模拟 sBLA",
+        "summaryZh": "为迎合高管极限时间线，在未验证 Q6W 实测 PK/安全性、未澄清稳态 E-R 混淆的情况下冷递交 sBLA。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "极高被拒（CRL）风险！违反 ICH M15 高风险 CoU 必须早期监管对齐与充分外部验证的原则；且 FDA 审评官自己跑一遍稳态 E-R 也会抛出同样的混淆质疑。",
+        "scientificCritiqueZh": "缺乏实测 Q6W Cmax 安全性与 PK 外部验证数据，模型可信度（Credibility）撑不起跨 6 大瘤种的高风险决策。",
+        "crossFunctionalImpactZh": "一次 CRL 就会把整个项目打回原点并重创公司与 FDA 的互信。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：破除时间依赖清除率混淆 + 申请 FDA MIDD Paired Meeting（按 ICH M15 定级）+ 精简临床锚定队列（~40–60 例）桥接全部 6 瘤种",
+        "summaryZh": "（1）首先用 Cycle 1 暴露 + 基线白蛋白/肿瘤负荷校正 + 既往 2 vs 10 mg/kg 随机剂量无差异数据，彻底证伪稳态 E-R 假象、确立真实平坦 E-R；（2）按 ICH M15 框架编制 High-Risk Context of Use 简报申请 FDA MIDD Paired Meeting，对齐 400 mg Q6W 暴露匹配三护栏（Cavg 等效、高体重亚组 Ctrough 仍高于 2 mg/kg Q3W 基准、Cmax 远低于 10 mg/kg Q2W 上限）；（3）在单一代表性瘤种启动精简 40–60 例单臂 PK/安全/ORR 锚定队列，完成外部验证后一次性 sBLA 桥接全部 6 个适应症！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完美复刻 Keytruda 400 mg Q6W 获批蓝本并严格遵循 2026 年 ICH M15 终稿治理标准。",
+        "scientificCritiqueZh": "既用扎实的因果推断/时间依赖清除率建模解答了 Biostats 的质疑，又用最小临床验证闭环补足了模型可信度。",
+        "crossFunctionalImpactZh": "将成本从 $180M 降至 ~$8–12M、时间从 3.5 年压至 ~12–15 个月，成为定量药理直接创造数亿美元商业价值的巅峰范例！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "mab_regimen_bridge",
+    "simulatorTitleZh": "单抗 PopPK 暴露量匹配桥接模拟器（200 mg Q3W vs 400 mg Q6W）",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：标准体重（75 kg）下的三护栏匹配验证",
+        "instructionZh": "使用默认参数（参考 200 mg Q3W vs 试验 400 mg Q6W，体重 75 kg，CL = 0.22 L/day），查看稳态 Cavg 比值（~100%）、Ctrough 比值（~82–86%）以及 Cmax 比值（~160–175%）。",
+        "takeawayZh": "总单位时间剂量相同确保了稳态 Cavg 几乎 100% 精确重合；虽然 Q6W 的峰值抬高 ~1.7 倍、谷值略降 ~15%，但 Cmax 远低于历史上已验证安全的 10 mg/kg Q2W（约 750 mg Q2W），而 Ctrough 仍稳居 2 mg/kg Q3W 有效下限之上！"
+      },
+      {
+        "title": "实验 2：压力测试极端高体重（115 kg）或高清除率患者的谷浓度底线",
+        "instructionZh": "将体重滑块拉至 115 kg 或将典型清除率 CL 提高至 0.35 L/day（模拟恶液质/高肿瘤负荷亚组），观察 400 mg Q6W 稳态谷浓度 Ctrough 的跌落幅度与匹配判定状态变化。",
+        "takeawayZh": "这正是 FDA 审评官在 MIDD 会议上最爱盯的敏感性分析：验证体重第 95 百分位和高清除率患者的谷浓度是否依然覆盖 PD-1 受体饱和（>90–95% RO）阈值！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "线性二房室单抗稳态平均浓度与体重异速缩放",
+        "latex": "C_{\\text{avg,ss}} = \\frac{\\text{Dose}}{\\text{CL}_i \\cdot \\tau}, \\quad \\text{CL}_i = \\text{CL}_{\\text{pop}} \\cdot \\left(\\frac{\\text{WT}_i}{75}\\right)^{\\theta_{\\text{WT}}} \\cdot \\exp\\left(I_{\\max}\\frac{t^{\\gamma}}{T_{50}^{\\gamma} + t^{\\gamma}}\\right)",
+        "variablesZh": [
+          "\\tau：给药间隔（Q3W = 21 天，Q6W = 42 天；当 Dose/\\tau 恒定时，C_{\\text{avg,ss}} 严格不变）",
+          "\\theta_{\\text{WT}}：体重对单抗清除率的异速缩放指数（临床常见 0.5–0.75，解释为何固定给药 Flat Dosing 与按体重给药总体暴露离散度相近）",
+          "I_{\\max} < 0：时间依赖性清除率衰减项（免疫治疗有效患者随疾病缓解 CL 下降 20–30%，切忌拿受此影响的稳态暴露做伪 E-R！）"
+        ],
+        "interpretationZh": "理解时间依赖清除率项是区分“新手药代分析”与“资深免疫肿瘤定量药理专家”的试金石。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "含时间依赖清除率（Time-Varying CL）的单抗 PopPK 模型（$PK 片段）",
+        "purposeZh": "在 FDA BLA/sBLA 申报中定量刻画单抗清除率随治疗时间及疾病状态改善的衰减，避免伪暴露-生存相关性。",
+        "code": "$SUBROUTINES ADVAN3 TRANS4\n; Note: ADVAN3 updates TIME piecewise at event records; use ADVAN13/$DES for continuous TVCL\n$PK\n  ; Allometric body weight scaling + Baseline Albumin effect\n  TVCL0 = THETA(1) * (WT/75)**THETA(5) * (ALB/4.0)**THETA(6)\n  ; Time-varying clearance (Hill sigmoid decline over treatment time, IMAX < 0)\n  IMAX  = THETA(7) + ETA(4)\n  T50   = THETA(8)\n  GAM   = THETA(9)\n  TSAFE = TIME + 1E-6 ; Guard TIME = 0 for non-integer GAM\n  TVCL  = TVCL0 * EXP(IMAX * (TSAFE**GAM) / (T50**GAM + TSAFE**GAM))\n  CL    = TVCL * EXP(ETA(1))\n  V1    = THETA(2) * (WT/75)**THETA(10) * EXP(ETA(2))\n  Q     = THETA(3) * (WT/75)**THETA(5)\n  V2    = THETA(4) * (WT/75)**THETA(10) * EXP(ETA(3))"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "借助成熟的 PopPK 模型与 ICH M15（2026）风险分级框架，临床药理团队完全可以通过“暴露量匹配 + 精简单一瘤种临床锚定队列 + FDA MIDD Paired Meeting 提前对齐”的组合拳，替代耗资数亿美元的新 III 期试验，一次性实现多瘤种给药方案升级。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 用因果校正分析彻底澄清“稳态 Ctrough-OS 伪相关”",
+        "detailZh": "向 Biostats 与 FDA 呈现两张关键图：（a）既往随机多剂量研究（2 vs 10 mg/kg）的平坦 OS/ORR 曲线（随机分配天然无疾病混杂！）；（b）采用 Cycle 1 暴露并校正基线白蛋白、LDH、ECOG 与肿瘤负荷后的多变量 Cox 回归，证明暴露斜率归零。",
+        "deliverable": "Confounding-Adjusted Cycle 1 Exposure-Response & Time-Varying CL Technical Report"
+      },
+      {
+        "stepTitle": "2. 按 ICH M15 编撰 High-Risk CoU 简报并申请 FDA MIDD Paired Meeting",
+        "detailZh": "清晰界定 Context of Use（替代新 III 期疗效试验实现全成人适应症 400 mg Q6W 桥接），显式标注为 High Model Influence & High Decision Consequence，提交涵盖 2,400 例患者的模型验证包（pcVPC、亚组森林图、5th/95th 体重敏感性模拟）并提前就暴露匹配标准达成书面一致。",
+        "deliverable": "FDA MIDD Paired Meeting Request & ICH M15 Credibility Assessment Package"
+      },
+      {
+        "stepTitle": "3. 执行精简临床锚定队列完成外部验证与 sBLA 跨瘤种申报",
+        "detailZh": "参照 KEYNOTE-555 Cohort B 模式，在一个高入组效率的瘤种入组 ~40–60 例患者给予 400 mg Q6W，证明实测 Cmax/Ctrough 精准落在 PopPK 90% 预测区间内且未见新安全信号，随后递交涵盖全部 6 个适应症的 sBLA。",
+        "deliverable": "400 mg Q6W Clinical Bridging Cohort Report + Integrated Module 2.7.2 sBLA"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "参考 Pembrolizumab (Keytruda, BLA 125514) 2020 年 4 月 400 mg Q6W 加速批准先例：Merck 凭借跨越数千例患者的 PopPK 模型证实 400 mg Q6W 的 Cavg 与 200 mg Q3W 匹配、Ctrough 高于 2 mg/kg Q3W、Cmax 低于 10 mg/kg Q2W，并辅以 KEYNOTE-555 Cohort B 初步数据，成功让 FDA 接受跨全成人适应症外推（后由 KEYNOTE-555 完整随访验证）。随着 2026 年 6 月 FDA 正式落地 ICH M15 指南，这类高风险模型替代方案已被制度化，但审评官对模型外部验证、代码可复现性（eCTD 提交）及极端亚组敏感性的核查标准也空前严格。",
+    "relatedPrecedentIds": ["P06-PEMBROLIZUMAB-Q6W", "P07-LECANEMAB"],
+    "relatedGuidanceIds": ["G05-ICH-M15-2026", "G12-FDA-POPPK-2022"]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "用时间依赖清除率机制化解统计师对“稳态 Ctrough Q1 生存差”的疑虑，联手构建无偏分析",
+        "whatToSayEn": "That steady-state Ctrough quartile split is a textbook case of disease-severity confounding via time-varying clearance: sicker cachectic patients have lower albumin and higher catabolic CL, causing both lower steady-state exposure AND shorter OS. Let's co-author a sensitivity analysis using Cycle 1 exposure adjusted for baseline albumin/tumor burden alongside our randomized 2 vs 10 mg/kg cohort — I'll bet the apparent slope disappears.",
+        "whyItWorksZh": "尊重统计师发现的数据现象，同时以机理药理视角揭示背后的混杂结构，并邀请对方共同验证因果校正模型。",
+        "pitfallToAvoidZh": "绝不能在没有跑完多变量校正与随机剂量对比前，口头断言“PD-1 单抗 E-R 肯定是平的”。"
+      },
+      {
+        "group": "Commercial / Medical Affairs",
+        "objectiveZh": "既兑现省下 1.8 亿美元的巨大商业价值，又及时管理预期（解释为何仍需小型临床锚定队列）",
+        "whatToSayEn": "Good news: we CAN avoid the $180M, 3.5-year Phase 3 trial via FDA's MIDD Paired Meeting pathway. However, even Keytruda's landmark Q6W approval paired PopPK modeling with a lean ~40–60 patient anchoring cohort (KEYNOTE-555) to validate real-world Cmax safety and PK predictions. Spending ~$10M on a single-arm anchoring cohort de-risks a CRL and gets all 6 indications approved in ~14 months.",
+        "whyItWorksZh": "把 ~$10M 锚定队列定位为保护 $180M 节省收益和规避 CRL 的低成本保险。",
+        "pitfallToAvoidZh": "切忌向董事会夸口“零临床投入下月获批”，导致后期无法解释 FDA 要求的外部验证队列。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "充分利用 PDUFA VII FDA MIDD Paired Meeting 锁定 ICH M15 高风险建模路径",
+        "whatToSayEn": "Let's submit an FDA MIDD Paired Meeting request explicitly structured around the June 2026 ICH M15 credibility framework. Meeting 1 aligns on our Context of Use, flat E-R confounding resolution, and exposure-matching acceptance criteria; Meeting 2 (60 days later) confirms our final PopPK simulations and lean anchoring cohort design before sBLA lock.",
+        "whyItWorksZh": "充分利用 MIDD Paired Meeting 独有的“60 天内背靠背两次深度定量对话”机制，把监管不确定性在递交前清零。",
+        "pitfallToAvoidZh": "不要把高风险建模问题混杂在常规 Type C 会议的十几个临床问题中一笔带过，那样根本拿不到 FDA 定量药理审评团队的深度反馈。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA MIDD Paired Meeting Request — ICH M15 Context of Use & Credibility Summary",
+      "templateType": "FDA MIDD Paired Meeting Application (PDUFA VII / ICH M15)",
+      "contentEn": "MIDD Paired Meeting Proposal — IMX-200 400 mg IV Q6W Regimen Bridging Across Adult Indications\n\n1. Context of Use (CoU per ICH M15): Utilize an established two-compartment PopPK model with time-varying clearance (N = 2,400 across 6 solid tumors) to bridge an alternative 400 mg IV Q6W dosing regimen to approved 200 mg Q3W across all adult indications, supported by a lean single-arm PK/safety anchoring cohort (n = 50), in lieu of dedicated randomized Phase 3 efficacy trials.\n2. Risk Classification: Model Influence = High (primary evidence for pan-tumor extrapolation); Decision Consequence = High (dosing change across 6 indications) → High Credibility Tier.\n3. Pre-Specified Exposure-Matching Criteria:\n   • Geometric mean Cavg,ss within 80%–125% of approved 200 mg Q3W.\n   • Simulated 5th–95th percentile Ctrough,ss maintained above historical clinically efficacious 2 mg/kg Q3W benchmark (including 95th percentile body weight subgroup).\n   • Simulated Cmax,ss well below historical clinically tolerated 10 mg/kg Q2W upper safety ceiling.\n4. Verification & Reproducibility: Full NONMEM control streams, .xpt datasets, pcVPCs, external validation against anchoring cohort PK, and covariate-adjusted Cycle 1 E-R analyses confirming flat E-R.",
+      "usageNotesZh": "直接参照 FDA MIDD Paired Meeting 申请表与 2026 年 ICH M15 终稿核心要素撰写，适用于单抗长间隔桥接、固定给药转换或皮下剂型桥接。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C05-1",
+      "title": "M15 General Principles for Model-Informed Drug Development — FDA Final Guidance",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "U.S. FDA / ICH",
+      "year": 2026,
+      "identifier": "ICH M15",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m15-general-principles-model-informed-drug-development"
+    },
+    {
+      "id": "CIT-C05-2",
+      "title": "Lala M, Li TR, de Alwis DP, et al. A six-weekly dosing schedule for pembrolizumab in patients with cancer based on evaluation using modelling and simulation. Eur J Cancer 2020;131:68-75",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "European Journal of Cancer",
+      "year": 2020,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32305010/"
+    },
+    {
+      "id": "CIT-C05-3",
+      "title": "FDA Final Guidance: Population Pharmacokinetics",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/population-pharmacokinetics"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "G01-FDA-FIH-2005",
+  "code": "FDA FIH (2005)",
+  "titleEn": "Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers",
+  "titleZh": "成人健康受试者首次临床试验最大安全起始剂量（MRSD）估算指南",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2005-07",
+  "phases": ["Pre-IND / FIH", "Phase 1"],
+  "modalities": ["Small Molecule", "mAb", "Oligonucleotide"],
+  "summaryZh": "确立了基于动物 NOAEL（未见不良反应剂量）通过体表面积换算除数（Km_human / Km_animal，其中标准 Km 值为人 37、食蟹猴 12、大鼠 6、小鼠 3 kg/m²）推算人体等效剂量（HED），并施加安全系数（通常 ≥10）计算最大推荐起始剂量（MRSD）的经典流程；同时指出对于高风险生物制剂或激动剂应结合药理活性剂量（PAD/MABEL）取更保守值。",
+  "keyThresholds": [
+    {
+      "metric": "HED 换算除数 (Km_human / Km_animal)",
+      "threshold": "HED (mg/kg) = NOAEL_cyno / 3.1（Km：人 37 / 猴 12 ≈ 3.1；>100 kDa IV 蛋白默认 1:1 mg/kg）",
+      "implicationZh": "小分子常规采用体表面积换算除数（猴 3.1、大鼠 6.2、小鼠 12.3）；对于分子量 >100 kDa 的静注大分子蛋白，FDA 2005 指南默认按 mg/kg 直接 1:1 换算。"
+    },
+    {
+      "metric": "默认安全系数 (Safety Factor)",
+      "threshold": "SF ≥ 10",
+      "implicationZh": "当存在陡峭剂量-毒性曲线、不可逆毒性、物种间靶点亲和力差异或激动剂机制时，必须进一步增大安全系数或切换至 MABEL。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "直接对 CD3 双抗或免疫激动剂套用 NOAEL/10，可能比 MABEL 起始剂量高出 100–1000 倍，引发灾难性细胞因子风暴（类似 TGN1412 教训）。",
+    "忽略食蟹猴与人之间靶点结合亲和力（Kd）或交叉反应性差异，导致动物 NOAEL 虚高。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G01-1",
+      "title": "Guidance for Industry: Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2005,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

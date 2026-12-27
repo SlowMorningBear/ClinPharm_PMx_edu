@@ -1,0 +1,265 @@
+{
+  "id": "C02",
+  "order": 2,
+  "wave": 1,
+  "titleZh": "Project Optimus 时代的小分子肿瘤药剂量优化：非线性吸收与随机双剂量博弈",
+  "titleEn": "Project Optimus Dose Optimization: Saturable Absorption, Flat E-R & Avoiding an FDA PMR",
+  "subtitleZh": "EOP1 会议前，公司高管希望直接把 MTD（960 mg QD）推进关键注册试验以抢占首上市窗口——临药与生物统计如何避免重蹈上市后高昂 PMR 或审评搁浅覆辙？",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 25,
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Biostatistics",
+    "Clinical Development (MD)",
+    "Commercial / Medical Affairs",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Project Optimus",
+    "Nonlinear PK",
+    "Exposure-Response",
+    "Randomized Dose Optimization",
+    "PMR",
+    "MTD"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的内部项目 ORX-812 及 EOP1 预备会议场景为综合美国药企真实工作场景构建的教学情景（Illustrative Composite Scenario）；Act 4 引用的 Sotorasib (Lumakras, NDA 214665) 960 vs 240 mg PMR 试验数据与 FDA Project Optimus 2024 年 8 月终稿指南均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "识别口服小分子靶向药的吸收饱和（Nonlinear PK）与暴露-疗效平台期，看穿“960 mg 是 MTD 就必然疗效最好”的认知陷阱。",
+    "学会超越 Cycle 1 DLT 窗口，整合慢性 Grade 2 腹泻/肝毒性、剂量下调率与每日片剂负担（Pill Burden）构建 Clinical Utility Index。",
+    "掌握在 FDA Project Optimus（2024 终稿）框架下，与 Biostatistics 和 Clinical Director 协作设计“不按优效性 80% power、而是基于估计精度”的随机双剂量优化研究。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EOP2_MINUTES",
+    "sender": "FDA Oncology Center of Excellence (OCE) — Preliminary Written Responses (Type B EOP1)",
+    "recipient": "Sponsor Clinical Pharmacology, Biostatistics & Clinical Development Leadership",
+    "subject": "FDA Preliminary Comment #3 (Dosage Optimization): Inadequate Justification for 960 mg QD as RP2D",
+    "timestamp": "Thu 04:15 PM EST • 48 Hours Before FDA Type B Meeting",
+    "urgencyTag": "FDA EOP1 Pushback",
+    "bodyEn": "FDA Preliminary Comment #3:\nWe do not agree that the totality of Phase 1 data supports advancing 960 mg QD as the sole dosage into your proposed single-arm registrational trial. Specifically:\n1. Systemic exposure (AUCss) appears less-than-dose-proportional above 240–360 mg QD, with only a ~1.3-fold increase in geometric mean AUC between 240 mg and 960 mg despite a 4-fold increase in dose (requiring 8 × 120 mg tablets daily).\n2. Objective responses were observed across 180 mg to 960 mg (n=3–12 per cohort), while Grade ≥3 treatment-related AEs (primarily diarrhea and ALT/AST elevation) and dose reductions after Cycle 1 increased substantially at 960 mg (38% dose reduction rate by Cycle 3).\n3. Per FDA's Project Optimus final guidance (August 2024), conduct a randomized dose-optimization trial comparing at least two dosages (e.g., 240 mg vs. 480 mg or 960 mg QD) prior to initiating your registrational trial. Be prepared to discuss at the meeting.",
+    "walkthroughZh": "距离 FDA EOP1 会议仅剩 48 小时，FDA 肿瘤卓越中心（OCE）发来措辞严厉的书面预审意见：直接否决了申办方用 960 mg QD（MTD）直接启动单臂注册试验的提案！核心理由有三：（1）240 mg 以上出现明显口服吸收饱和，剂量翻 4 倍暴露仅增 1.3 倍，却要吞 8 片药；（2）低剂量已有缓解，但 960 mg 在第 3 周期累积剂量下调率高达 38%；（3）要求按 2024 年 8 月 Project Optimus 终稿先做随机双剂量对比！",
+    "assetProfile": [
+      {
+        "label": "Asset & Target",
+        "value": "ORX-812 • Oral Covalent Kinase Inhibitor (BCS Class II/IV Weak Base)"
+      },
+      {
+        "label": "Phase 1 Dose Range Tested",
+        "value": "120, 240, 480, 960 mg QD (n=3–12/cohort; MTD not strictly reached in C1 DLT)"
+      },
+      {
+        "label": "PK Saturation Profile",
+        "value": "240 mg AUCss = 60 µg·h/mL | 480 mg = 74 µg·h/mL | 960 mg = 83 µg·h/mL"
+      },
+      {
+        "label": "Observed ORR (Small Cohorts)",
+        "value": "240 mg: 2/6 (33%) | 480 mg: 5/12 (42%) | 960 mg: 5/12 (42%)"
+      },
+      {
+        "label": "Chronic Tolerability (≥C3)",
+        "value": "960 mg: 38% dose reduction, 46% G≥3 AE (GI/LFT) | 480 mg: 12% dose reduction"
+      },
+      {
+        "label": "Commercial Pressure",
+        "value": "Competitor is 9 months ahead; CEO wants fastest path to Accelerated Approval"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "还有 48 小时就要直面 FDA OCE 审评团队，公司高管焦虑上市延误，生物统计团队担心随机对比会膨胀样本量。你应该提出怎样的应答与临床开发重构方案？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Senior Medical Director, Oncology",
+        "quoteEn": "Look at Lumakras — Amgen fought for 960 mg, got approved first, and later proved 960 mg beat 240 mg in the PMR anyway! Why don't we push back hard and ask for a post-marketing PMR instead of delaying pivotal start?",
+        "subtextZh": "临床负责人拿 2021 年 Sotorasib 先按 960 mg 获批再做 PMR 的老皇历来游说，希望跳过上市前优化。",
+        "validConcernZh": "上市速度在竞争激烈的靶点中确实关乎数亿美元市场份额。",
+        "blindSpotZh": "时代变了！2021 年 Sotorasib 正是催生 Project Optimus 的反面教材；2024 年 8 月终稿落地后，FDA 已明确表态“不再容忍先按 MTD 批准再靠 PMR 补课”，硬顶只会导致 EOP1 谈崩甚至注册临床被拒审。"
+      },
+      {
+        "group": "Biostatistics",
+        "personaTitle": "Principal Biostatistician",
+        "quoteEn": "If we have to show statistically significant non-inferiority or superiority between 480 mg and 960 mg with 80% power, we'd need 220 patients per arm! That blows up our Phase 2 budget.",
+        "subtextZh": "统计师习惯性地按 III 期假设检验（α=0.05, 80% power）去算两剂量对比样本量。",
+        "validConcernZh": "440 例的纯剂量探索试验对于中小型 Biotech 而言在财务和时间上都是不可承受的。",
+        "blindSpotZh": "FDA Project Optimus 指南明确说明：随机剂量优化通常不要求对两个剂量做正式统计学假设检验（Hypothesis Testing），而是每组约 25–40 例评估估计精度与获益-风险趋势，并可采用无缝 Phase 2/3（Seamless Inferentially Adaptive）设计把优胜组患者计入注册队列！"
+      },
+      {
+        "group": "Commercial / Medical Affairs",
+        "personaTitle": "VP Commercial Strategy",
+        "quoteEn": "Wait — 960 mg is EIGHT pills a day with 38% dose reductions? Oncologists will hate prescribing that when our competitor is 2 pills a day. If 480 mg gives the same ORR with half the diarrhea, that's a commercial win!",
+        "subtextZh": "商业化团队敏锐捕捉到了高片剂负担与高腹泻率对真实世界处方份额的杀伤力。",
+        "validConcernZh": "低剂量若能做到同等疗效 + 更好耐受性 + 更低片剂负担，反而能实现商业差异化逆袭。",
+        "blindSpotZh": "同时担心如果剂量降得太低（例如贸然砍到 240 mg），在关键试验中丢掉 8% 的 ORR 会导致产品失去竞争力（类似 Lumakras 240 mg ORR 低于 960 mg 的风险）。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：硬顶 FDA — 坚持直接单臂 960 mg 启动注册，承诺接受上市后 PMR",
+        "summaryZh": "在会议上以患者未满足医疗需求为由，要求 FDA 效仿 2021 年先例先按 960 mg 放行注册。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "极高失败风险。2024 年 Project Optimus 终稿明确要求注册前优化剂量，硬顶通常换来 FDA 在会议纪要中正式记录“不同意单剂量注册方案”，后续申报面临拒绝受理（RTF）或 ODAC 公开质询。",
+        "scientificCritiqueZh": "960 mg 已出现 38% 慢性减量与严重胃肠道吸收饱和，科学上本就站不住脚。",
+        "crossFunctionalImpactZh": "浪费数月反复拉扯，最终仍被迫回头补做剂量探索，反而比主动设计无缝研究慢得多。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：盲目砍剂量 — 直接放弃 960 mg，改用 240 mg 单剂量冲注册",
+        "summaryZh": "为迎合 FDA 对吸收饱和的质疑，未经随机对照直接将剂量下调 4 倍至 240 mg 单臂推进。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "同样违反“前瞻性多剂量随机比较”的核心精神——仅靠 6 例患者就拍板降到 240 mg，缺乏充分证据证明 240 mg 不会损失疗效。",
+        "scientificCritiqueZh": "回看 Lumakras PMR 教训：虽然 240 mg 与 960 mg 均值暴露差异看似不大，但 240 mg 组实际确证 ORR（24.8%）低于 960 mg（32.7%）！盲目砍到最低端风险极大。",
+        "crossFunctionalImpactZh": "可能直接毁掉核心资产的注册疗效读数。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：精准选定 480 mg vs 960 mg（或 360 vs 720 mg）无缝随机剂量优化（Seamless Phase 2 Part 1 → Part 2）",
+        "summaryZh": "用 PopPK/E-R 模型与临床效用指数证明 480 mg 位于吸收饱和平台肩部（AUC 达 960 mg 的 ~89%，片剂减半，局部 GI 毒性骤降），向 FDA 提议每组 30–35 例随机对比 480 mg vs 960 mg（不按假设检验 power，聚焦 ORR、第 3 周期相对剂量强度 RDI、PRO 耐受性与 PK），选定优胜剂量后直接无缝扩增（Seamless Expansion）纳入注册疗效分析集！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "精准命中 FDA OCE Project Optimus 期望，最大程度获得 FDA 首肯无缝注册路径并彻底避免上市后高昂 PMR。",
+        "scientificCritiqueZh": "避开 240 mg 暴露下尾掉疗效的坑，又用 480 mg 正面验证能否甩掉 960 mg 多余的未吸收胃肠道药物负荷与片剂负担。",
+        "crossFunctionalImpactZh": "向 Biostats 明确“估计精度而非假设检验”将样本量控制在 60–70 例；通过无缝设计将优胜组计入注册总样本量，实际仅增加 ~3–4 个月而非 18 个月，赢得 CEO、MD 与 Commercial 一致拍板！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "optimus_er_tradeoff",
+    "simulatorTitleZh": "Project Optimus 吸收饱和、暴露-疗效/安全与临床效用指数（CUI）交互实验室",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：探索吸收饱和下的边际收益递减",
+        "instructionZh": "将候选剂量滑块依次拖至 240 mg、480 mg 与 960 mg（保持 D50_abs = 140 mg），观察 AUC、ORR、Grade ≥3 AE 以及每日片剂数的同步变化。",
+        "takeawayZh": "从 480 mg 翻倍到 960 mg 时，系统 AUC 仅微增约 12%、ORR 几乎不再上升（平台期），但未吸收的药物留在胃肠道叠加局部毒性，使 Grade ≥3 AE 飙升、临床效用指数（CUI）明显恶化！"
+      },
+      {
+        "title": "实验 2：为什么盲目降到 180–240 mg 也有掉疗效风险？",
+        "instructionZh": "将候选剂量降至 180 mg 并适当提高 EC50_eff（例如拖至 50 µg·h/mL 模拟耐药克隆需要更高谷浓度），观察 240 mg 与 480 mg 之间的 ORR 落差。",
+        "takeawayZh": "这正是 Sotorasib PMR 中 240 mg ORR 数值低于 960 mg 的定量映射——选定随机对比的两个剂量臂时，低剂量臂不能选在陡峭爬坡段下方，而应卡在平台肩部！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "口服吸收饱和（Michaelis-Menten）暴露模型",
+        "latex": "\\text{AUC}_{\\text{ss}}(D) = \\frac{\\text{AUC}_{\\max} \\cdot D}{D_{50,\\text{abs}} + D}",
+        "variablesZh": [
+          "D：每日口服给药剂量（mg）",
+          "D_{50,\\text{abs}}：达到最大吸收暴露一半时的剂量（mg），反映胃肠道溶解度/渗透性饱和阈值",
+          "\\text{AUC}_{\\max}：受溶解度限制的系统暴露渐近上限（µg·h/mL）"
+        ],
+        "interpretationZh": "当 D >> D50,abs 时，增加剂量几乎不再转化为更高的血浆暴露，多余药量滞留于胃肠道诱发腹泻与高片剂负担。"
+      },
+      {
+        "title": "暴露-疗效（Hill Emax）与双源毒性逻辑回归 + 临床效用指数",
+        "latex": "\\text{logit}\\big(P(\\text{AE}_{\\ge 3})\\big) = \\alpha + \\beta_{\\text{AUC}} \\cdot \\text{AUC} + \\beta_{\\text{GI}} \\cdot \\frac{D}{100}, \\quad \\text{CUI} = P(\\text{ORR}) - w \\cdot P(\\text{AE}_{\\ge 3})",
+        "variablesZh": [
+          "\\beta_{\\text{AUC}}：系统暴露驱动的毒性斜率（如肝酶升高/骨髓抑制）",
+          "\\beta_{\\text{GI}}：口服剂量直接驱动的局部胃肠道毒性斜率（即使系统 AUC 已饱和，该项仍随剂量线性恶化！）",
+          "w：安全性惩罚权重（用于量化获益-风险权衡）"
+        ],
+        "interpretationZh": "区分“系统暴露驱动毒性”与“局部剂量驱动毒性”是口服小分子 Project Optimus 分析的灵魂所在。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "Project Optimus 暴露-疗效 & 暴露-安全逻辑回归（含基线协变量校正）",
+        "purposeZh": "避免因体能状态/肿瘤负荷混杂导致的伪 E-R 相关性（Case-mix Confounding），并输出给 FDA EOP1 会议的预测概率置信带。",
+        "code": "library(dplyr)\n# Step 1: Fit Exposure-Efficacy logistic model adjusting for key prognostic confounders\nfit_orr <- glm(ORR ~ log(AUC_C1) + ECOG + BASE_TUMOR_SIZE + PRIOR_LINES,\n               family = binomial(link = \"logit\"), data = er_df)\n\n# Step 2: Fit Exposure-Safety model separating systemic AUC vs local oral Dose\nfit_ae3 <- glm(G3_AE ~ AUC_C1 + I(DOSE_MG / 100) + BASE_ALB,\n               family = binomial(link = \"logit\"), data = er_df)\n\n# Step 3: Predict marginal probabilities for candidate doses (240, 480, 960 mg)\npred_grid <- er_df %>% summarize(across(c(ECOG, BASE_TUMOR_SIZE, PRIOR_LINES, BASE_ALB), median))\n# Compare predicted ORR, G3 AE, and Relative Dose Intensity (RDI) across doses"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "在 Project Optimus 终稿生效后的美国肿瘤药研发中，临床药理的核心使命是“在 EOP1/EOP2 之前主动拿出定量证据与精巧无缝的随机双剂量方案”，既不盲目固守 MTD 招致 FDA 阻击或天价 PMR，也不草率腰斩剂量危及临床疗效。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 拆解全维度耐受性指标（超越 Cycle 1 DLT）",
+        "detailZh": "整理 Phase 1 各剂量组截至 Cycle 3–6 的累积剂量下调率、停药率、相对剂量强度（RDI = 实际服药总剂量 / 计划总剂量）及低级别持续性腹泻/乏力发生率，用 RDI 数据直观展示 960 mg 患者在真实临床中“其实根本吃不到 960 mg”。",
+        "deliverable": "Longitudinal Tolerability & Relative Dose Intensity (RDI) Summary Deck"
+      },
+      {
+        "stepTitle": "2. 用 PopPK + E-R 锁定两个差异化足够的候选剂量臂",
+        "detailZh": "FDA 强调随机比较的两个剂量必须在系统暴露上有清晰分离（通常避免暴露高度重叠导致比不出差异），但低剂量又必须保留 ≥75–85% 的靶点抑制/游离浓度覆盖（如选 480 mg vs 960 mg，或改善制剂后的 360 vs 720 mg）。",
+        "deliverable": "PopPK Exposure Separation & Target Coverage Simulation Report"
+      },
+      {
+        "stepTitle": "3. 与 Biostats 联合提出 Seamless Phase 2 Part 1 → Part 2 架构",
+        "detailZh": "Part 1 随机入组每组 30–35 例进行剂量优化；中期数据由内部剂量优化委员会基于预设的 Totality of Evidence（ORR + DoR + RDI + PRO + PK/PD）择优；Part 2 扩增优胜剂量至注册总样本量，并在预先与 FDA 达成统计 I 类错误控制一致的前提下合并 Part 1 优胜组数据。",
+        "deliverable": "FDA EOP1 Written Response & Seamless Phase 2 Protocol Synopsis"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "参考 Sotorasib (Lumakras, NDA 214665) 的完整历史博弈：2021 年 FDA 因 180–960 mg 暴露平台化且低剂量有效而施加了 960 vs 240 mg 随机 PMR；最终 PMR 显示 960 mg 确证 ORR 为 32.7% vs 240 mg 的 24.8%（G≥3 TEAEs 61.5% vs 49.0%），960 mg 虽得以保留，却耗费了数年高昂成本。该案给今日药企的两大教训是：（1）FDA 现在坚决要求在注册前做优化，不再轻易给“先批准后 PMR”开绿灯；（2）选低剂量臂时切忌一刀砍太猛，必须依靠严谨的 E-R 与靶点覆盖模拟科学定档。",
+    "relatedPrecedentIds": [
+      "P01-SOTORASIB",
+      "P02-TARLATAMAB"
+    ],
+    "relatedGuidanceIds": [
+      "G03-FDA-OPTIMUS-2024",
+      "G12-FDA-POPPK-2022"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "避免统计师按 80% power 优效性把随机剂量优化膨胀成 400 例巨型试验",
+        "whatToSayEn": "Per the August 2024 Project Optimus final guidance, FDA explicitly states randomized dosage optimization does not need to be powered for formal hypothesis testing between doses. Can we design Part 1 at n=30–35/arm to estimate ORR with ~±15% precision alongside RDI and PK/PD, and work together on an alpha-spending / operational bias firewall so the winning arm rolls seamlessly into our registrational cohort?",
+        "whyItWorksZh": "直接引用指南原则为统计师松绑，并邀请他们主导最擅长的“无缝合并与偏倚防火墙”设计，化阻力为盟友。",
+        "pitfallToAvoidZh": "不要把随机剂量优化随便交给统计部门而不沟通监管对样本量的实际预期。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用 RDI 与竞争格局说服 MD 放弃“硬顶 MTD 博 PMR”的幻想",
+        "whatToSayEn": "Even in our own Phase 1 data, 38% of patients on 960 mg required dose reduction by Cycle 3 — meaning their actual delivered dose intensity is already drifting toward 480–600 mg. Fighting OCE for a post-marketing PMR post-2024 risks a stalled EOP1 and a 12-month delay, whereas a seamless 480 vs 960 mg Part 1 adds only ~3–4 months to pivotal readout and eliminates PMR overhang at NDA filing.",
+        "whyItWorksZh": "用己方数据（38% 减量率）证明 MTD 并非真实可持续剂量，并用清晰的时间账对比（3–4 个月无缝 vs 12 个月拉锯/拒审）赢得理性决策。",
+        "pitfallToAvoidZh": "切忌空泛谈论“MTD 过时了”，要拿本项目的真实 RDI 和患者依从性说话。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "在 EOP1 会议上把被动的“被 FDA 否决”转化为主动的“合作锁定无缝注册协议”",
+        "whatToSayEn": "We agree with the Agency's assessment regarding the need for prospective randomized dosage optimization prior to registration. Rather than debating 960 mg solo, we have prepared a concrete seamless Phase 2 proposal comparing 480 mg vs 960 mg QD (n=35/arm) with predefined totality-of-evidence selection criteria. Could the Agency confirm that patients from the selected arm may be pooled into the registrational efficacy population?",
+        "whyItWorksZh": "FDA 极度欣赏主动顺应科学逻辑并带着成熟定量方案来对齐的申办方，能最大概率在同一次 EOP1 会议上拿到无缝合并的书面认可。",
+        "pitfallToAvoidZh": "切忌在会议上与 OCE 审评官争辩 6 例小样本的 ORR 差异有统计学意义。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA EOP1 Meeting — Totality-of-Evidence Dose Selection Criteria Matrix",
+      "templateType": "Project Optimus Seamless Phase 2 Protocol Excerpt",
+      "contentEn": "Dose Optimization Selection Framework (Part 1: 480 mg QD vs. 960 mg QD, 1:1 Randomized, n=35/arm):\n\nThe Dose Optimization Committee (DOC) will select the Recommended Phase 2/Registrational Dosage (RP2D) using a pre-specified Totality-of-Evidence framework once all randomized subjects have ≥2 post-baseline tumor assessments (≥16 weeks follow-up):\n1. Efficacy: Confirmed ORR (BICR), early Depth of Response, and preliminary PFS/DoR trends.\n2. Longitudinal Tolerability: Incidence of Grade ≥3 TRAEs, persistent Grade 2 GI/hepatic toxicity, treatment discontinuation rate, dose reduction rate, and mean Relative Dose Intensity (RDI) through Cycle 4.\n3. Clinical Pharmacology & Exposure-Response: Updated PopPK exposure separation (AUCss, Ctrough) between arms, unbound target coverage relative to preclinical IC90, and updated covariate-adjusted E-R efficacy/safety models.\n4. Patient-Reported Outcomes (PRO): PRO-CTCAE diarrhea/fatigue burden and daily pill burden acceptability (4 vs. 8 tablets/day).\n\nDecision Rule: If 480 mg QD demonstrates comparable clinical activity (within prespecified clinical margin) alongside materially improved tolerability/RDI, 480 mg QD will be selected for seamless expansion into Part 2.",
+      "usageNotesZh": "该决策框架表可直接嵌入 Phase 2 方案及 FDA EOP1 补充回复包，清晰向 FDA 展示非单一指标驱动的科学决策治理机制。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C02-1",
+      "title": "FDA Final Guidance: Optimizing the Dosage of Human Prescription Drugs and Biological Products for the Treatment of Oncologic Diseases",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA OCE",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/optimizing-dosage-human-prescription-drugs-and-biological-products-treatment-oncologic-diseases"
+    },
+    {
+      "id": "CIT-C02-2",
+      "title": "Shah M, Rahman A, Theoret MR, Pazdur R. The Drug-Dosing Conundrum in Oncology — When Less Is More. N Engl J Med 2021;385:1445-1447",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2021,
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMp2109826"
+    },
+    {
+      "id": "CIT-C02-3",
+      "title": "FDA Multi-Discipline Review: Lumakras (sotorasib), NDA 214665",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA Drugs@FDA",
+      "year": 2021,
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2021/214665Orig1s000MultidisciplineR.pdf"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

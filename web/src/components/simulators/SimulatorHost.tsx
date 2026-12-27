@@ -1,0 +1,43 @@
+import React from 'react';
+import type { SimulatorType } from '@library/schema/schemas';
+import { TceMabelSudSimulator } from './TceMabelSudSimulator';
+import { OptimusErSimulator } from './OptimusErSimulator';
+import { AdcMultiAnalyteSimulator } from './AdcMultiAnalyteSimulator';
+import { RltDosimetrySimulator } from './RltDosimetrySimulator';
+import { MabRegimenBridgeSimulator } from './MabRegimenBridgeSimulator';
+import { DdiCqtcLabSimulator } from './DdiCqtcLabSimulator';
+import { CnsAriaScSimulator } from './CnsAriaScSimulator';
+import { SirnaPkPdSimulator } from './SirnaPkPdSimulator';
+import { CartCkSimulator } from './CartCkSimulator';
+import { PediatricBridgeSimulator } from './PediatricBridgeSimulator';
+import { AdaImpactSimulator } from './AdaImpactSimulator';
+import { OrganImpairmentSimulator } from './OrganImpairmentSimulator';
+
+export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
+  switch (type) {
+    case 'tce_mabel_sud':
+      return <TceMabelSudSimulator />;
+    case 'optimus_er_tradeoff':
+      return <OptimusErSimulator />;
+    case 'adc_multianalyte':
+      return <AdcMultiAnalyteSimulator />;
+    case 'rlt_dosimetry':
+      return <RltDosimetrySimulator />;
+    case 'mab_regimen_bridge':
+      return <MabRegimenBridgeSimulator />;
+    case 'ddi_cqtc_lab':
+      return <DdiCqtcLabSimulator />;
+    case 'cns_aria_sc_bridge':
+      return <CnsAriaScSimulator />;
+    case 'sirna_pkpd_decouple':
+      return <SirnaPkPdSimulator />;
+    case 'cart_cellular_kinetics':
+      return <CartCkSimulator />;
+    case 'pediatric_allometry':
+      return <PediatricBridgeSimulator />;
+    case 'ada_clearance_impact':
+      return <AdaImpactSimulator />;
+    case 'organ_impairment_label':
+      return <OrganImpairmentSimulator />;
+  }
+};

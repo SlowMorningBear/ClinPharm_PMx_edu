@@ -1,0 +1,33 @@
+{
+  "id": "PB02-CLINOPS",
+  "group": "Clinical Operations",
+  "titleZh": "与临床运营（Clinical Operations）的协作与落地实战手册",
+  "missionOverlapZh": "再完美的 PK/PD/ECG/剂量学模型，如果一线研究中心护士采错时间点、未及时冰浴离心或因为患者采血负荷过大导致入组停滞，最终得到的都是垃圾数据（Garbage In, Garbage Out）。ClinOps 是将临床药理设计转化为高质量合规数据的生命线。",
+  "commonFrictionPoints": [
+    {
+      "conflictZh": "PK/PD 采血时间点过多、住院时间过长引发站点与患者强烈抵制",
+      "theirIncentiveZh": "ClinOps 的核心 KPI 是快速启动站点（SSU）、按期完成入组（FPI/LPI）、控制单患者费用并减少方案偏离（Protocol Deviations）。",
+      "cpStrategyZh": "使用 D-最优采样设计（Optimal Sampling）将非必要的 12 点采血精简至 5–6 个信息量最高的时间点；用“全员稀疏采样 + 精选高质控中心子队列密集采样”替代全球一刀切密集采血；把 PK 采血时间尽量与常规安全化验对齐以减少静脉穿刺次数。",
+      "examplePhraseEn": "Instead of putting 12-timepoint intensive PK across all 100 Phase 3 sites, let's keep 3 sparse pre-dose draws globally and concentrate the intensive/multi-analyte PK in 15 experienced Tier-1 sites."
+    },
+    {
+      "conflictZh": "采样时间记录不准确与 ECG/PK 操作顺序颠倒",
+      "theirIncentiveZh": "研究护士在忙碌的临床门诊中常倾向于填“计划时间（Nominal Time）”而非真实采血分钟数，或先抽完血再做心电图。",
+      "cpStrategyZh": "在 Site Initiation Visit (SIV) 培训页用一页极简图文讲清两大铁律：（1）必须记录精确到分钟的“实际给药起止时间与实际采血时间”——哪怕采晚了 15 分钟，真实时间对 PopPK 依然 100% 有效，而虚填计划时间会毁掉模型；（2）涉及 C-QTc 时务必坚持“先静卧 10 分钟测三联 ECG，再抽 PK 血”。",
+      "examplePhraseEn": "For PopPK, an accurately recorded 15-minute late draw is 100% usable — what breaks our FDA model is writing down the nominal clock time instead of the actual draw time. And for C-QTc, always ECG before blood draw!"
+    }
+  ],
+  "sharedDeliverables": [
+    "临床试验方案（Protocol）PK/PD/ADA/ECG 采样时间表及容许时间窗（Time Windows）",
+    "实验室手册（Lab Manual）样本处理、离心温度、稳定剂与冷链运输 SOP",
+    "SIV 站点临床药理实操培训幻灯片（1-Page Quick Reference Card）",
+    "实时数据清洗（PK Reconciliation：核对 eCRF 给药时间与生物分析报告匹配度）"
+  ],
+  "goldenRulesZh": [
+    "永远先算患者总失血量（尤其在肿瘤贫血患者和儿科试验中严守 IRB/机构失血上限）。",
+    "在设计时间窗（Window）时保持务实：如给药后 24 小时点允许 ±2 小时、第 8 天允许 ±1 天，大幅降低无谓的方案偏离。",
+    "亲自参加核心站点的 SIV 或录制 5 分钟通俗易懂的 PK/ECG 实操短视频，回报率极高。"
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

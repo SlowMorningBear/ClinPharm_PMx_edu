@@ -1,0 +1,264 @@
+{
+  "id": "C04",
+  "order": 4,
+  "wave": 1,
+  "titleZh": "放射性核药（RLT）的有效半衰期、器官剂量学与中度肾损安全边界博弈",
+  "titleEn": "Radiopharmaceutical Therapy (RLT): Effective Half-Life, Organ Dosimetry & Renal Impairment",
+  "subtitleZh": "Lu-177 靶向核药在 Phase 2/3 设计阶段面临核医学影像剂量学高昂成本、外照射 23 Gy 肾脏红线争议及老年肾损患者入组难题——临床药理如何破局？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 25,
+  "phases": [
+    "Phase 1",
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "Radiopharmaceutical",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Clinical Operations",
+    "Clinical Development (MD)",
+    "Preclinical / DMPK / Tox",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Radiopharmaceutical",
+    "Lu-177",
+    "Dosimetry",
+    "Effective Half-Life",
+    "Renal Impairment",
+    "MIRD / OLINDA",
+    "EBRT vs RPT"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的项目 RAD-177 及核医学/临床运营争议为综合美国药企真实核药开发场景构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Pluvicto (NDA 215833) VISION 子研究 N=29 OLINDA 器官吸收剂量（肾脏 0.43 Gy/GBq / 累计 19 Gy、红骨髓 0.035 Gy/GBq / 1.5 Gy、唾液腺 0.63 Gy/GBq / 28 Gy）与 FDA 2025 年 8 月肿瘤核药剂量优化草案指南均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "彻底掌握核药独有的“物理衰变半衰期与生物清除半衰期并联耦合”方程，理解为何肾排泄受阻会不成比例地拉升肾脏累积辐射吸收剂量（Gy）。",
+    "理解外照射放疗（EBRT）23 Gy 肾脏阈值与低剂量率内照射核药（RPT）耐受性的核心差异，对齐 FDA 2025 年 8 月 RPT 剂量优化草案指南预期。",
+    "学会与核医学科（Nuclear Medicine）、ClinOps 和 Regulatory 协同设计精简高效的 SPECT/CT 剂量学子研究，并在 USPI Section 2.6 与 8.6 中精准落地肾损管理。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Dr. Elena Rostova, Head of Clinical Operations & Nuclear Medicine Alliance",
+    "recipient": "Clinical Pharmacology Lead; cc: Oncology Medical Lead, Regulatory Affairs",
+    "subject": "RAD-177 Phase 3 Dosimetry Sub-study & Renal Inclusion — Major Site Pushback!",
+    "timestamp": "Tue 02:18 PM EST • 10 Days Before FDA EOP2 Package Submission",
+    "urgencyTag": "EOP2 Nuclear Med Conflict",
+    "bodyEn": "Hi Clinical Pharmacology,\n\nTwo major headaches from our investigator advisory board for RAD-177 (177Lu-labeled peptide radioligand, 7.4 GBq Q6W × 6 cycles, ~80% renal excretion):\n\n1. Dosimetry Imaging Burden: Sites are pushing back hard on requiring 5-timepoint quantitative SPECT/CT imaging (4h, 24h, 48h, 72h, 168h post-dose) in 100 patients. Nuclear medicine departments say scanner slots are booked solid and fragile elderly mCRPC patients refuse returning 5 times in one week. Can we drop the dosimetry sub-study completely and just use fixed 7.4 GBq dosing like a normal drug?\n\n2. Moderate Renal Impairment (CLcr 30–59 mL/min): Our preclinical radiation physicist warned that in patients with CLcr = 45–50 mL/min, kidney absorbed dose over 6 cycles will cross the classic 23 Gy EBRT kidney limit (~28 Gy)! Medical Affairs says ~30% of our target elderly mCRPC population has CLcr 35–59 mL/min — if we exclude them, we lose a huge chunk of the market and slow Phase 3 accrual by 8 months.\n\nWhat is our regulatory-defensible path before EOP2?\n— Elena",
+    "walkthroughZh": "Lu-177 标记核药（7.4 GBq Q6W × 6 周期，约 80% 经肾排泄）在 EOP2 前遭遇核药研发中最经典的“双杀”困境：（1）100 例患者做 5 个时间点定量 SPECT/CT 剂量学扫描引发核医学中心和老年肿瘤患者强烈抵制，ClinOps 问能不能直接砍掉剂量学子研究？（2）约 30% 目标老年患者存在中度肾损（CLcr 30–59 mL/min），物理师测算这类患者 6 周期肾脏累积吸收剂量约 28 Gy，超过传统外照射（EBRT）23 Gy 红线——到底该全员排除还是纳入并监控？",
+    "assetProfile": [
+      {
+        "label": "Asset & Isotope",
+        "value": "RAD-177 • 177Lu Peptide Radioligand (β- emitter, Physical t1/2 = 6.647 days / 159.5 hr)"
+      },
+      {
+        "label": "Proposed Regimen",
+        "value": "7.4 GBq IV Q6W × up to 6 cycles (Cumulative 44.4 GBq)"
+      },
+      {
+        "label": "Normal Organ Dosimetry",
+        "value": "Kidney ~0.43 Gy/GBq (19 Gy/6 cyc) | Red Marrow ~0.035 Gy/GBq (1.5 Gy) | Salivary ~0.63 Gy/GBq"
+      },
+      {
+        "label": "Clearance Pathway",
+        "value": "~80% renal excretion; normal biological kidney clearance t1/2 ≈ 42 hr"
+      },
+      {
+        "label": "Target Population Reality",
+        "value": "~30% of elderly mCRPC patients present with Moderate RI (CLcr 30–59 mL/min)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "在 EOP2 申报包定稿前，面对“砍掉 SPECT/CT 剂量学”与“中度肾损越过 EBRT 23 Gy 红线”两大难题，你应当制定哪套临床药理与剂量学方案？",
+    "stakeholders": [
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "Head of Clinical Operations & Nuclear Medicine",
+        "quoteEn": "Scanner time is the #1 bottleneck in radioligand trials. Five SPECT/CT scans across 100 patients is 500 scans — we will literally stall trial enrollment.",
+        "subtextZh": "核医学科 SPECT/CT 机时极其稀缺，500 次扫描确实是过度设计。",
+        "validConcernZh": "不需要 100 例都做 5 时间点密集扫描——回顾 Pluvicto 获批，VISION 剂量学子研究仅纳入 29 例患者就完美支撑了整个 NDA 与 USPI Section 2.6！",
+        "blindSpotZh": "彻底砍掉剂量学子研究在 FDA 审评中绝对行不通，USPI 2.6 节和 2025 年 RPT 指南强制要求人体器官吸收剂量数据。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Radiation Dosimetry Physicist",
+        "quoteEn": "In external beam radiotherapy (EBRT), 23 Gy to the kidneys gives a 5% risk of late radiation nephropathy at 5 years. Letting a CLcr 45 mL/min patient hit 28 Gy is risky without long-term renal follow-up.",
+        "subtextZh": "放射物理师从经典外照射放疗阈值出发提出警示，对延迟性肾毒性的担忧有科学价值。",
+        "validConcernZh": "核药的肾毒性是延迟性（Delayed Nephrotoxicity，常在末次给药后 6–18 个月显现），必须开展长期肾功能追踪，且重度肾损（<30 mL/min）确实风险过高。",
+        "blindSpotZh": "正如 FDA 2025 年 8 月 RPT 剂量优化草案指南明确指出的：EBRT（高剂量率急性照射）的 23 Gy 阈值不能机械等同于 RPT（低剂量率连续衰变内照射，细胞有持续 DNA 修复窗口，实际生物有效剂量 BED 更低、肾脏耐受常可达 ~28–40 Gy 视具体药物而定）。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP Oncology Clinical Development",
+        "quoteEn": "If we exclude CLcr 30–59 mL/min, we cut out nearly a third of real-world patients AND our NDA label will carry a massive gap in Section 8.6. Yet we can't risk a late renal safety blowup either.",
+        "subtextZh": "临床负责人希望在安全可控的前提下覆盖中度肾损人群，既加快入组又完善说明书。",
+        "validConcernZh": "在受控条件下纳入中度肾损并收集真实剂量学与肾脏安全性数据，远比盲目排除后被迫在上市后做 PMR 明智。",
+        "blindSpotZh": "需要临药提供定量依据：精确划定安全入组下限（如 CLcr ≥ 30 或 ≥ 40 mL/min）、必要时的周期/活度调整护栏及长期 eGFR 监测方案。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：全面迎合站点 — 取消 SPECT/CT 剂量学子研究，直接固定 7.4 GBq 入组所有患者（含重度肾损）",
+        "summaryZh": "为最快推进入组，删掉影像剂量学且不设肾功能限制。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "必然遭 FDA EOP2 强烈否决！NDA 核药申报必须提供经认证软件（如 OLINDA/MIRD）计算的人体关键器官吸收剂量表（写入 USPI Section 2.6），且在毫无剂量学保护下纳入重度肾损（<30 mL/min）面临严重伦理与延迟性肾衰风险。",
+        "scientificCritiqueZh": "无法量化肾脏、红骨髓、唾液腺暴露，也无法向 FDA 解释血细胞减少与肾毒性的剂量-效应关系。",
+        "crossFunctionalImpactZh": "EOP2 被迫返工补方案，反而拖延整个上市时间线。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：机械套用 EBRT 23 Gy 红线 — 维持 100 例 5 点扫描 + 严格排除所有 CLcr < 60 mL/min 患者",
+        "summaryZh": "死守外照射 23 Gy 肾脏上限，一刀切排除所有中度肾损并坚持大规模剂量学扫描。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "安全性虽无大碍，但 FDA 2024 肾损指南与 2025 RPT 草案均鼓励在有定量监测保护下纳入中度肾损以避免上市后标签空白。",
+        "scientificCritiqueZh": "机械将 EBRT 23 Gy 等同于 RPT 缺乏放射生物学依据；100 例密集扫描属于严重的统计与资源浪费。",
+        "crossFunctionalImpactZh": "站点拒绝合作、入组延误 8 个月、上市后痛失 30% 中度肾损患者市场。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：精简高质剂量学子研究（n≈30，含中度肾损富集 + 优化 3–4 点采样）+ 纳入中度肾损（CLcr ≥ 30–59）配合延迟肾毒随访与活度护栏",
+        "summaryZh": "（1）将剂量学子研究精简至 30 例高能力核医学中心（参照 Pluvicto VISION N=29 先例，且利用 PopPK/最优采样设计把 5 点精简至 3–4 点 SPECT/CT + 血/尿样），并专门富集 8–10 例中度肾损（CLcr 30–59 mL/min）；（2）在 EOP2 援引 FDA 2025 RPT 指南论证 RPT 低剂量率 BED 低于 EBRT，保留 CLcr ≥ 30 mL/min 入组（排除重度 <30），内置基于 Cycle 1 肾脏剂量学与动态 eGFR 下降的周期上限/活度下调护栏及 18 个月延迟肾毒随访。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "精准对齐 FDA 2025 RPT 剂量优化草案、FDA 2024 肾损终稿与 Pluvicto NDA 215833 成功审评先例，EOP2 通过率极高。",
+        "scientificCritiqueZh": "既用 ~30 例高质量多时间点数据精准拟合有效半衰期与 OLINDA 吸收剂量，又前瞻性获取了中度肾损的真实肾脏 Gy/GBq 数据，为干净的 USPI Section 2.6 与 8.6 奠定铁证。",
+        "crossFunctionalImpactZh": "扫描总量从 500 次暴降至 ~100–120 次，ClinOps 与核医学科喜出望外；同时保住了 30% 中度肾损患者入组速度与商业市场！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "rlt_dosimetry",
+    "simulatorTitleZh": "Lu-177 核药有效半衰期（T_eff）耦合与器官吸收剂量（Gy）模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：观察物理半衰期与生物清除半衰期的并联约束",
+        "instructionZh": "保持正常肾功能（CLcr = 100 mL/min，物理半衰期 159.5 h，正常肾生物半衰期 42 h），查看有效半衰期（~33.2 h）与 6 周期累计肾脏吸收剂量（~19.1 Gy，精准对应 Pluvicto VISION 实测 19 Gy！）。",
+        "takeawayZh": "有效半衰期永远小于物理与生物半衰期中较小的一个；因为肾脏快速排泄（42 h），绝大部分 Lu-177 在物理衰变前就随尿排出体外，保护了正常肾脏。"
+      },
+      {
+        "title": "实验 2：模拟中度与重度肾功能不全时的肾脏剂量飙升",
+        "instructionZh": "将 CLcr 滑块逐步降至 50 mL/min（中度肾损）和 25 mL/min（重度肾损），观察有效半衰期延长与肾脏累计吸收剂量突破 23 Gy 乃至 35+ Gy 的过程；再尝试通过将周期数从 6 降至 4 或活度从 7.4 降至 5.9 GBq（-20%），看如何把肾脏暴露拉回安全区间！",
+        "takeawayZh": "直观展示了为何中度肾损需要富集剂量学监测和动态肾功能护栏，而重度肾损（CLcr < 30 mL/min）在未经专用剂量学验证前绝不能直接给标准 7.4 GBq × 6 周期！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "核药有效清除速率与有效半衰期耦合方程",
+        "latex": "\\lambda_{\\text{eff}} = \\lambda_{\\text{phys}} + \\lambda_{\\text{biol}}(\\text{CL}_{\\text{cr}}), \\quad T_{1/2,\\text{eff}} = \\frac{T_{1/2,\\text{phys}} \\cdot T_{1/2,\\text{biol}}}{T_{1/2,\\text{phys}} + T_{1/2,\\text{biol}}}",
+        "variablesZh": [
+          "T_{1/2,\\text{phys}}：放射性核素固有物理衰变半衰期（^{177}\\text{Lu} = 6.647\\text{ 天} = 159.5\\text{ 小时}，不受任何生理因素影响）",
+          "T_{1/2,\\text{biol}}：药物配体在特定器官/体内的生物清除半衰期（肾损患者中明显延长）",
+          "T_{1/2,\\text{eff}}：决定器官实际辐射暴露时间积分的有效半衰期"
+        ],
+        "interpretationZh": "当肾功能下降导致生物半衰期延长时，核素滞留在肾皮质的时间变长，更多放射性衰变发生在肾脏内部而非尿液中。"
+      },
+      {
+        "title": "MIRD 器官辐射吸收剂量（Absorbed Dose）基础方程",
+        "latex": "D_{\\text{organ}} = \\tilde{A}_{\\text{organ}} \\cdot S_{\\text{organ} \\leftarrow \\text{organ}} = \\left(\\int_0^{\\infty} A_{\\text{organ}}(t)\\,dt\\right) \\cdot S \\propto \\frac{A_0 \\cdot N_{\\text{cycles}}}{\\lambda_{\\text{eff}}}",
+        "variablesZh": [
+          "\\tilde{A}_{\\text{organ}}：时间积分活度（Time-Integrated Activity，单位 GBq·h，即时间-活度曲线下面积 AUC）",
+          "S：MIRD S-factor（单位 Gy / (GBq·h)，由核素发射能谱与器官质量决定，如 OLINDA 计算）",
+          "D_{\\text{organ}}：器官累积吸收剂量（单位 Gy）"
+        ],
+        "interpretationZh": "核药吸收剂量本质上是“器官药代动力学 AUC × 核素 S-factor”——这正是定量药理与核医学物理跨界融合的核心接口！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "核药时间-活度曲线拟合与 MIRD 肾脏吸收剂量及 BED（生物有效剂量）估算",
+        "purposeZh": "对比不同 CLcr 患者在 177Lu 核药下的累积吸收剂量（Gy）与低剂量率生物有效剂量（BED，考虑 DNA 修复速率 μ）。",
+        "code": "# Lu-177 Kidney Dosimetry & Low-Dose-Rate BED Calculator\nt_phys_hr <- 159.5 # 6.647 days\nlam_phys  <- log(2) / t_phys_hr\n\ncalc_kidney_dosimetry <- function(clcr, activity_gbq = 7.4, cycles = 6,\n                                  t_biol_norm = 42, f_renal = 0.8,\n                                  alpha_beta = 2.6, mu_repair = 0.25) {\n  lam_biol_norm <- log(2) / t_biol_norm\n  lam_biol_pat  <- lam_biol_norm * ((1 - f_renal) + f_renal * (clcr / 100))\n  lam_eff_norm  <- lam_phys + lam_biol_norm\n  lam_eff_pat   <- lam_phys + lam_biol_pat\n  # Absorbed dose per cycle (calibrated to 0.43 Gy/GBq at normal CLcr)\n  d_cyc <- 0.43 * activity_gbq * (lam_eff_norm / lam_eff_pat)\n  d_tot <- d_cyc * cycles\n  # Lea-Catcheside BED for exponentially decaying continuous irradiation\n  g_factor <- lam_eff_pat / (lam_eff_pat + mu_repair)\n  bed_tot  <- d_tot * (1 + (d_cyc / alpha_beta) * g_factor)\n  c(t_eff_hr = log(2)/lam_eff_pat, D_total_Gy = d_tot, BED_Gy = bed_tot)\n}\ncalc_kidney_dosimetry(clcr = 100)\ncalc_kidney_dosimetry(clcr = 45)"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "放射性核药的临床药理开发必须把“药物 PK”升维为“辐射剂量学（Dosimetry = 器官时间积分活度 × S-factor）”。最优策略是借鉴 Pluvicto 的成功范式并顺应 FDA 2025 年 RPT 剂量优化草案：用精选 30 例高质量影像剂量学子研究替代盲目全员扫描，同时以放射生物学（低剂量率 BED 优于高剂量率 EBRT）与长期延迟肾毒监控护航中度肾损入组。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 优化 SPECT/CT 剂量学子研究规模与采样点（N=30 黄金标杆）",
+        "detailZh": "对照 Pluvicto VISION 子研究（N=29），精选 6–8 家拥有定量 SPECT/CT 校准资质的核医学核心中心，纳入约 30 例患者（专门富集 8–10 例中度肾损 CLcr 30–59 mL/min），采用经过最优设计（D-optimal）验证的 3–4 个影像时间点（如 4h、24h、72h、168h）结合血/尿放射性计数，使用 FDA 认可的 OLINDA 软件计算关键器官 Gy/GBq。",
+        "deliverable": "Phase 3 Quantitative SPECT/CT Dosimetry Sub-study Charter & Imaging Manual"
+      },
+      {
+        "stepTitle": "2. 科学辨析 EBRT 23 Gy 与 RPT 肾脏耐受性并设置安全护栏",
+        "detailZh": "在 EOP2 简报中援引 FDA 2025 RPT 草案观点：由于低剂量率指数衰减照射允许肾小管细胞持续进行亚致死 DNA 修复，同样物理吸收剂量下 RPT 的生物有效剂量（BED）远低于分次外照射 EBRT。因此可安全纳入中度肾损（CLcr ≥ 30 mL/min），但同步设置严密护栏：重度肾损（<30）暂缓直接入组、每周期前必测 eGFR/肌酐、发生 ≥G2 肾功能下降按规则延迟或减量 20%、且所有患者接受至少 12–18 个月延迟肾毒性随访。",
+        "deliverable": "EOP2 Renal Safety & BED Justification Memo + Protocol Dose Modification Table"
+      },
+      {
+        "stepTitle": "3. 提前规划 USPI Section 2.6 与 Section 8.6 标签结构",
+        "detailZh": "确保子研究输出完整覆盖肾脏、红骨髓（血基法与必要时的影像法）、唾液腺、泪腺、膀胱壁的均值 ± SD 吸收剂量（Gy/GBq、单周期 Gy、累计 Gy），并在 Section 8.6 给出清晰的中度肾损监测指引与重度肾损现状说明。",
+        "deliverable": "Target USPI Section 2.6 (Radiation Dosimetry) & Section 8.6 (Renal Impairment) Draft"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照 Pluvicto (NDA 215833) 审评历史与 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化草案指南》：Pluvicto 通过仅 29 例的 VISION 剂量学子研究即成功确立 USPI 2.6 节数据（肾脏 0.43 Gy/GBq、6 周期累计 19 ± 7.3 Gy；红骨髓 0.035 Gy/GBq、累计 1.5 Gy；唾液腺 0.63 Gy/GBq、累计 28 Gy），并赢得轻至中度肾损（CLcr 30–89）无需下调起始剂量但中度肾损密切监测的标签。值得注意的是，2025 年后 FDA 对新一代核药（尤其是射程更短、RBE 更高的 α 核药如 Ac-225/Pb-212 或长半衰期核药）提出了更严格的早期活度/周期优化和长期延迟毒性随访要求，切勿在 Phase 1/2 省掉剂量学！",
+    "relatedPrecedentIds": [
+      "P05-PLUVICTO"
+    ],
+    "relatedGuidanceIds": [
+      "G09-FDA-RPT-2025",
+      "G11-FDA-RENAL-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "大幅削减核医学扫描总量以解除站点瓶颈，同时死守关键剂量学数据完整性",
+        "whatToSayEn": "I hear the sites loud and clear — 500 SPECT/CT scans across 100 patients is overkill. Look at Pluvicto's FDA approval: Novartis powered their entire USPI Section 2.6 dosimetry table with N=29 patients in VISION. Let's cut our sub-study to 30 patients across 6–8 specialized nuclear medicine hubs and optimize from 5 scans down to 4 timepoints — cutting total scanner load by >75% while staying 100% FDA-compliant.",
+        "whyItWorksZh": "用 Pluvicto 真实获批规模（N=29）作为权威标杆，直接帮 ClinOps 砍掉 75% 扫描工作量。",
+        "pitfallToAvoidZh": "确保选定的 6–8 家核医学中心提前完成跨中心 SPECT/CT 模体定量校准（Phantom Calibration），否则数据合并时变异大到无法拟合。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "与放射物理师对齐 EBRT 与 RPT 的放射生物学差异，共同设计中度肾损安全护栏",
+        "whatToSayEn": "Your concern about late radiation nephropathy in moderate RI patients is spot-on. Rather than applying the 23 Gy EBRT threshold as a hard exclusion wall — which FDA's August 2025 RPT guidance specifically notes does not directly map to low-dose-rate RPT — let's compute the Lea-Catcheside BED together, enrich 8–10 moderate RI patients in our dosimetry sub-study, and build a mandatory eGFR-triggered 20% activity reduction + 18-month late renal follow-up guardrail.",
+        "whyItWorksZh": "用物理师最熟悉的放射生物学语言（BED 与延迟肾毒随访）将其从“阻拦者”转化为“安全护栏共建者”。",
+        "pitfallToAvoidZh": "不要轻视物理师对延迟性肾毒性的预警——忽略停药后 6–18 个月随访在核药审评中是大忌。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "在 EOP2 会议中正面锁定剂量学子研究设计与中度肾损纳入路径",
+        "whatToSayEn": "In alignment with FDA's August 2025 Draft Guidance on Oncology Therapeutic Radiopharmaceuticals and the March 2024 Renal Impairment Guidance, we propose an embedded N=30 quantitative SPECT/CT dosimetry sub-study enriched for moderate RI (CLcr 30–59 mL/min) with prospective late nephrotoxicity monitoring, supporting full labeling of Section 2.6 and Section 8.6 at NDA.",
+        "whyItWorksZh": "主动串联两份最新 FDA 指南，展示出远超平均水平的核药临床药理前瞻性。",
+        "pitfallToAvoidZh": "在 EOP2 明确问清 FDA 是否接受不含重度肾损（CLcr <30）的 III 期设计，避免临近 NDA 才被要求临时补做重度肾损试验。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA EOP2 Question — RLT Dosimetry Sub-study & Moderate Renal Impairment Inclusion",
+      "templateType": "FDA EOP2 Type B Briefing Book Excerpt",
+      "contentEn": "Question 4 (Clinical Pharmacology / Radiation Dosimetry): Does the Agency agree that an embedded quantitative SPECT/CT dosimetry sub-study (N = 30, including 8–10 subjects with moderate renal impairment, CLcr 30–59 mL/min by Cockcroft-Gault) with 4 post-dose imaging timepoints (4h, 24h, 72h, 168h) and longitudinal 18-month renal safety follow-up is adequate to characterize organ dosimetry (USPI Section 2.6) and support dosing recommendations for mild-to-moderate renal impairment (USPI Section 8.6)?\n\nSponsor Rationale:\n• Consistent with the Pluvicto (NDA 215833) precedent (N=29 dosimetry sub-study) and FDA's August 2025 Oncology RPT Draft Guidance, low-dose-rate RPT organ tolerances differ from high-dose-rate EBRT thresholds due to continuous sublethal DNA repair.\n• Enriching moderate RI subjects prospectively yields direct kidney Gy/GBq estimates across the renal function continuum, paired with protocol-defined 20% activity reduction rules upon ≥Grade 2 renal toxicity.",
+      "usageNotesZh": "可直接用于核药项目 FDA EOP2 会议简报，注意配套附上经模体校准的中心清单及 OLINDA 剂量学分析计划（DAP）纲要。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C04-1",
+      "title": "FDA Draft Guidance: Oncology Therapeutic Radiopharmaceuticals: Dosage Optimization During Clinical Development",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA OCE",
+      "year": 2025,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/oncology-therapeutic-radiopharmaceuticals-dosage-optimization-during-clinical-development"
+    },
+    {
+      "id": "CIT-C04-2",
+      "title": "FDA Prescribing Information: Pluvicto (lutetium Lu 177 vipivotide tetraxetan), NDA 215833 (Section 2.6 & 8.6)",
+      "sourceType": "USPI_LABEL",
+      "publisher": "U.S. FDA Drugs@FDA",
+      "year": 2022,
+      "identifier": "NDA 215833",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/"
+    },
+    {
+      "id": "CIT-C04-3",
+      "title": "FDA Final Guidance: Pharmacokinetics in Patients with Impaired Renal Function",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-patients-impaired-renal-function-study-design-data-analysis-and-impact-dosing"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

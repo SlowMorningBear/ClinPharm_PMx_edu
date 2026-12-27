@@ -1,0 +1,228 @@
+{
+  "id": "C12",
+  "order": 12,
+  "wave": 2,
+  "titleZh": "NDA/BLA 申报作战室压轴实战：48 小时 FDA IR 回复、游离暴露肝肾损调量与 USPI 谈判",
+  "titleEn": "NDA Filing War Room Capstone: 48-Hour FDA IR, Unbound Organ Impairment Exposure & USPI Labeling",
+  "subtitleZh": "距离 PDUFA 审评中期会议仅剩 48 小时，FDA OCP 发来急件质疑：重度肝损高蛋白结合药物游离 AUC 飙升 4.1 倍却只按总 AUC 2.6 倍拟定减量、Module 5.3.3.5 缺少可复现代码——如何打赢申报收官战？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 30,
+  "phases": ["NDA / BLA Filing", "Post-Marketing"],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Cardiometabolic",
+  "functionalGroups": [
+    "Regulatory Affairs / FDA",
+    "Clinical Development (MD)",
+    "CMC / Biopharmaceutics",
+    "Biostatistics"
+  ],
+  "tags": ["NDA Filing", "FDA IR", "USPI Labeling", "Hepatic Impairment", "Renal Impairment", "Unbound Exposure", "eCTD 2.7.2 & 5.3.3.5"],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的 NDA 审评第 6 个月 48 小时 FDA Information Request 作战室（CVX-200）为综合美国药企 NDA/BLA 冲刺审评期真实高频考题构建的压轴教学情景（Illustrative Composite Scenario）；所有监管依据——包括 FDA 2024 肾损终稿、FDA 2026 年 9 月新版肝损草案、FDA 2016 说明书第 12 节终稿指南与 FDA 2022 PopPK eCTD 递交规范——均为已验证官方指南标准。",
+  "learningObjectivesZh": [
+    "精通高蛋白结合药物在肝/肾功能不全下因低白蛋白血症引发的“游离分数（fu）飙升陷阱”，学会以**游离暴露比（AUCu_ratio）**而非总浓度比精准定标 USPI Section 2 & 8.6/8.7。",
+    "掌握 FDA 48 小时 Information Request（IR）的黄金三段式应答法则（BLUF 结论先行 + 精准图数 + eCTD 可复现代码交付），避免因答非所问拖慢 PDUFA 时钟或招致上市后 PMR。",
+    "学会在 USPI 说明书最终谈判中将临床药理定量暴露表（Section 12.3）与商业药片规格、Section 2/7/8 可操作减量指令严密咬合。"
+  ],
+  "act1Trigger": {
+    "artifactType": "FDA_IR",
+    "sender": "FDA CDER — Office of Clinical Pharmacology (OCP) & Division of Pharmacometrics (DPM)",
+    "recipient": "Regulatory Affairs & Clinical Pharmacology Filing Lead (NDA 219XXX, CVX-200 200 mg QD)",
+    "subject": "48-HOUR INFORMATION REQUEST (NDA Review Month 6): Hepatic Impairment Unbound Exposure, USPI Sec 2/8.7/12.3 & Module 5.3.3.5",
+    "timestamp": "Wed 03:40 PM EST • Response Due Friday 03:00 PM EST (48 Hours!)",
+    "urgencyTag": "48-Hour FDA IR",
+    "bodyEn": "FDA Information Request (Response Requested Within 48 Hours):\n\n1. Unbound Exposure in Hepatic Impairment (Child-Pugh B & C): CVX-200 is 95% plasma protein bound (fu = 0.05 in healthy subjects) and ~80% hepatically cleared. In your dedicated hepatic impairment study, Child-Pugh C (Severe HI) showed a 2.56-fold increase in TOTAL AUC — on which you proposed a 50% dose reduction to 100 mg QD. However, Table 14 of your CSR shows fu rose to 0.08 in Child-Pugh C due to hypoalbuminemia, yielding a 4.1-fold increase in UNBOUND AUC (AUCu)! Even at 100 mg QD, unbound exposure remains >2.0× normal (above your 2.0× safety ceiling). Justify your proposed 100 mg QD dose OR revise USPI Sections 2, 8.7, and 12.3 to recommend 'Avoid use in severe hepatic impairment' (or a supported lower dose).\n\n2. Tablet Strength Mismatch in Moderate HI (Child-Pugh B): You proposed 150 mg QD for Child-Pugh B, yet CMC Module 3 only lists 200 mg and 100 mg film-coated tablets (cannot be split)!\n\n3. PopPK Reproducibility (Module 5.3.3.5): Our DPM reviewer could not reproduce Table 8 of your PopPK report because the submitted NONMEM control stream references an external covariate file missing from Module 5.3.3.5. Provide the complete runnable NONMEM script, dataset (.xpt), and define.xml immediately.",
+    "walkthroughZh": "NDA 审评第 6 个月周三下午突发 48 小时 FDA 紧急 Information Request，堪称美国药企临床药理申报期最经典、最惊心动魄的“三连暴击”：（1）总暴露 vs 游离暴露大坑：重度肝损（Child-Pugh C）总 AUC 只增 2.56 倍，但因低白蛋白导致游离分数 fu 从 0.05 升至 0.08，真实游离暴露 AUCu 暴增 4.1 倍！原提议减半到 100 mg 后游离暴露仍高达 2.05×，突破 2.0× 安全红线；（2）说明书与商业规格脱节：中度肝损拟定 150 mg QD，但 CMC 商业药片根本只有 200 mg 和 100 mg 且不可掰开！（3）Module 5.3.3.5 可复现性掉链子：FDA 定量审评官亲自重跑 NONMEM 时报错缺文件！",
+    "assetProfile": [
+      { "label": "Asset & Commercial Strengths", "value": "CVX-200 • Oral Small Molecule (200 mg QD) | Commercial Tablets: 200 mg & 100 mg ONLY (non-scored)" },
+      { "label": "Elimination & Binding", "value": "80% hepatic / 20% renal (fe = 0.20) | Normal fu = 0.05 (95% bound) | Child-Pugh B fu = 0.065 | Child-Pugh C fu = 0.08" },
+      { "label": "Therapeutic Window (Unbound)", "value": "Safety ceiling = 2.0× normal AUCu | Efficacy floor = 0.65× normal AUCu" },
+      { "label": "Observed Unbound AUC Ratios", "value": "Child-Pugh B: Total 1.67× → Unbound 2.17× | Child-Pugh C: Total 2.56× → Unbound 4.10×" }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "距离周五下午 3 点递交截止仅剩 48 小时！你作为临床药理申报总负责人（Filing Lead），该如何高效拆解这三条 FDA IR 并在不延误 PDUFA 目标日的前提下完美收官？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP, Clinical Development",
+        "quoteEn": "Wait — if we accept 'Avoid use in Child-Pugh C' in USPI Section 8.7, will FDA slap us with a post-marketing PMR? And for Child-Pugh B, does 100 mg QD still keep patients above our efficacy floor?",
+        "subtextZh": "临床负责人最担心两件事：一是修改标签会不会惹来额外 PMR，二是把中度肝损从 150 mg 降到 100 mg 会不会丢疗效。",
+        "validConcernZh": "立刻心算中度肝损（Child-Pugh B）：游离 AUCu 倍数 = 2.17×，使用现成商业片剂 **100 mg QD**（50% 剂量）后，调整后游离暴露 = `2.17 × 0.50 = 1.09×`（几乎完美 1:1 匹配正常人 1.0×，远高于 0.65× 疗效底线且远低于 2.0× 安全上限）！",
+        "blindSpotZh": "重度肝损（Child-Pugh C）在总目标人群中占比极低（<1%），主动写入“Avoid use in severe hepatic impairment (Child-Pugh C)”不仅完全保护患者免受 4.1× 游离暴露毒性，还彻底避免了被要求开发 50 mg 特殊规格或补做重度肝损安全性 PMR！"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "Director, Commercial Drug Product",
+        "quoteEn": "Thank goodness FDA caught that 150 mg mismatch before approval — developing a new 50 mg or 150 mg tablet strength right now would trigger a 3-month Major Amendment and push back our PDUFA launch date!",
+        "subtextZh": "CMC 绝无可能在 NDA 第 6 个月凭空变出 50 mg 或 150 mg 商业片剂。",
+        "validConcernZh": "USPI Section 2 的每一条剂量调整指令必须 100% 匹配 Module 3 现有商业规格（200 mg 与 100 mg）。",
+        "blindSpotZh": "今后立项之初（EOP2）就必须把临床药理的 DDI/肝肾损减量需求同步给 CMC，提前锁定商业规格阶梯。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Executive Director, US Regulatory Affairs",
+        "quoteEn": "Our #1 rule for a 48-hour FDA IR: Bottom Line Up Front (BLUF), zero defensiveness, crystal-clear tracked-changes USPI wording for Sections 2, 8.7, and 12.3, and a self-contained runnable Module 5.3.3.5 zip that runs cleanly on the FDA reviewer's server on the first click!",
+        "subtextZh": "48 小时 IR 考验的是整个临药团队的反应速度、专业诚意与工程纪律。",
+        "validConcernZh": "坚决不要在错误的数据（2.56× 总暴露）上和 FDA 硬辩，那样只会引发第二轮 IR 甚至 Late-Cycle Meeting 僵局。",
+        "blindSpotZh": "需由定量药理团队在本地新建干净沙盒目录重跑一遍提交的 NONMEM 脚本，确保零路径硬编码、100% 复现 Table 8 每一个小数位再上传 eCTD！"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：硬辩总暴露 — 坚持总 AUC 仅 2.56×，要求保留 Child-Pugh C 100 mg QD 与 Child-Pugh B 150 mg QD（让患者自己掰开药片）",
+        "summaryZh": "拒不承认游离暴露问题和商业规格脱节，与 FDA OCP 强硬对抗。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "必然惨败！FDA 2026 新版肝损草案与经典药理铁律均明确要求高蛋白结合药物以游离暴露定标；且非刻痕膜衣片严禁在 USPI 中让患者自行掰片，极易触发审评僵局或 CRL！",
+        "scientificCritiqueZh": "游离暴露才是决定靶点与脱靶毒性的真实药理活性浓度，4.1× AUCu 下 100 mg 仍超安全红线。",
+        "crossFunctionalImpactZh": "激怒 FDA 审评团队，拖延批准日。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：承诺向 CMC 紧急补报 50 mg 规格（触发 Major Amendment 延期 3 个月），但不立即修补 Module 5.3.3.5 代码",
+        "summaryZh": "为了保留 <1% 市场的 Child-Pugh C 人群而牺牲全部市场 3 个月上市窗口，同时拖延代码复现交付。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "触发 3 个月 Major Amendment 延期，且拖延 Module 5.3.3.5 复现代码会让 DPM 审评无法结案。",
+        "scientificCritiqueZh": "对 <1% 的 Child-Pugh C 终末期肝硬化人群强推新规格毫无临床与商业性价比。",
+        "crossFunctionalImpactZh": "公司损失数亿美元首季度销售收入，董事会震怒。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：48 小时黄金 BLUF 三连击 — 承认游离暴露规律将 Child-Pugh C 改为 Avoid Use、将 Child-Pugh B 精准定为现成商业片 100 mg QD（AUCu = 1.09×），并交付零硬编码可一键复现的 Module 5.3.3.5 代码包",
+        "summaryZh": "（1）IR #1：开篇 BLUF 同意 FDA 对游离暴露（4.1×）的精准评估，在 USPI Section 2 & 8.7 主动修订为“Avoid use in severe hepatic impairment (Child-Pugh C)”，并在 Section 12.3 同步披露总与游离暴露比（均值及 CV%）；（2）IR #2：针对 Child-Pugh B（AUCu 2.17×），证明使用现有商业 100 mg QD 片剂可将游离暴露精准回调至 1.09×（完美居中于 0.65×–2.0× 治疗窗），零 CMC 变更；（3）IR #3：12 小时内打包相对路径、零外部依赖的完整 NONMEM `.ctl` + `.xpt` + `define.xml` + 复现校验日志上传 eCTD Module 5.3.3.5，完美守住 PDUFA 按期获批日！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 契合 FDA 2026 肝损草案、FDA 2016 Section 12 终稿与 FDA 2022 PopPK eCTD 交付规范，极大概率在收到回复后直接通过临床药理审批无任何 PMR！",
+        "scientificCritiqueZh": "用游离暴露（AUCu）精准把中度肝损 100 mg 锚定在 1.09×（比原先错算的 150 mg 反而更科学安全），并用实操复现测试封死 DPM 任何疑虑。",
+        "crossFunctionalImpactZh": "免去 3 个月 Major Amendment 延期，省下数亿美元上市先发价值，成为临床药理 Filing Lead 的巅峰收官之作！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "organ_impairment_label",
+    "simulatorTitleZh": "肝/肾功能不全总暴露 vs 游离暴露（fu 漂移）与 USPI Section 2/8 剂量决策引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：目击高蛋白结合药（fu 0.05 → 0.08）如何彻底改写肝损 USPI 结论",
+        "instructionZh": "使用默认参数（标准剂量 200 mg，fe_renal = 0.20，正常 fu = 0.05，重度损 fu = 0.08，安全上限 2.0×），逐行查看表格：注意 Child-Pugh B（总 1.67× 但游离 2.17× → 减至 100 mg 后游离精准归位 1.09×！）与 Child-Pugh C（总 2.56× 但游离 4.10× → 即使 100 mg 仍超 2.0× 红线，触发减量/禁用）！",
+        "takeawayZh": "如果只看总浓度，Child-Pugh B（1.67× < 2.0×）会误判为“无需调量”，Child-Pugh C（2.56×）会误判为“减半至 100 mg 足够”——两个结论全错！这就是游离浓度（Unbound Exposure）决定生死的威力！"
+      },
+      {
+        "title": "实验 2：切换为高肾排泄药物（fe_renal = 0.75）观察 Section 8.6 vs 8.7 角色反转",
+        "instructionZh": "将肾脏原形排泄比例 fe_renal 从 0.20 滑至 0.75，观察表格中中重度肾损伤（eGFR 30–59 & 15–29）瞬间接管高风险警报并触发 100 mg / 50 mg 调量或 Avoid Use，而肝损伤影响大幅缩小！",
+        "takeawayZh": "一图打通 FDA 2024 肾损终稿与 FDA 2026 肝损草案的统一药代动力学决策逻辑！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "肝/肾功能不全总暴露与游离暴露（Unbound AUC）精确换算方程",
+        "latex": "\\frac{\\text{AUC}_{\\text{total,imp}}}{\\text{AUC}_{\\text{total,norm}}} = \\frac{1}{f_{e,\\text{renal}}\\cdot R_{\\text{renal}} + (1-f_{e,\\text{renal}})\\cdot R_{\\text{hepatic}}}, \\quad \\frac{\\text{AUC}_{u,\\text{imp}}}{\\text{AUC}_{u,\\text{norm}}} = \\frac{\\text{AUC}_{\\text{total,imp}}}{\\text{AUC}_{\\text{total,norm}}} \\cdot \\frac{f_{u,\\text{imp}}}{f_{u,\\text{norm}}}",
+        "variablesZh": [
+          "f_{e,\\text{renal}}：药物经肾脏原形排泄占总清除的比例（1 - f_{e,\\text{renal}} 为肝脏代谢/胆汁清除占比）",
+          "f_{u,\\text{imp}} / f_{u,\\text{norm}}：肝损低白蛋白或肾损尿毒症毒素置换导致的血浆游离分数上升倍数",
+          "\\text{Adjusted } \\text{AUC}_u \\text{ Ratio} = (\\text{AUC}_{u,\\text{imp}}/\\text{AUC}_{u,\\text{norm}}) \\times (D_{\\text{adj}} / D_{\\text{std}})：调整至商业规格剂量后的实际活性暴露比"
+        ],
+        "interpretationZh": "FDA 2024 肾损终稿与 2026 肝损草案均强调：对高蛋白结合药物（PPB > 80–90%），必须直接测定游离分数并基于游离暴露比制定 USPI 剂量建议！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "FDA Module 2.7.2 / USPI Section 12.3 特殊人群暴露森林图（Forest Plot）核心计算",
+        "purposeZh": "计算肝/肾功能不全组相对正常对照的几何均值比（GMR）与 90% 置信区间，分别输出 Total AUC 与 Unbound AUCu 以支撑标签谈判。",
+        "code": "# Compute GMR and 90% CI for Unbound AUC (AUCu = AUC_total * fu) vs Normal Control\n# CRITICAL: Explicitly set reference level to 'Normal' (default factor() uses alphabetical order!)\nhi_pk_df$GROUP <- relevel(factor(hi_pk_df$CHILD_PUGH_GROUP), ref = \"Normal\")\nfit_hi <- lm(log(AUC_UNBOUND) ~ GROUP, data = hi_pk_df)\nest    <- coef(summary(fit_hi))\nci90   <- confint(fit_hi, level = 0.90)\nforest_tbl <- data.frame(\n  Group   = rownames(ci90)[-1],\n  GMR     = exp(est[-1, \"Estimate\"]),\n  Lower90 = exp(ci90[-1, 1]),\n  Upper90 = exp(ci90[-1, 2])\n)\nprint(forest_tbl) # Verify GMR * (Adjusted_Dose / 200) sits cleanly within [0.65, 2.0]"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "NDA/BLA 申报审评期（Review Month 5–9）是临床药理团队整个研发周期的“高光大考”。赢得 48 小时 FDA IR 与 USPI 说明书谈判的三大法宝是：严守游离暴露科学铁律、确保 Section 2/7/8/12 与商业制剂规格 100% 无缝一致、以及交付零缺陷一键可复现的 Module 5.3.3.5 建模数据包。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 执行 48 小时 IR 黄金三段式（BLUF + 游离定量表 + 标签红线修订稿）",
+        "detailZh": "每条 IR 首句直接给出清晰结论（同意/调整方案），紧跟总与游离暴露对照表（GMR + 90% CI）及调量后暴露校验（Child-Pugh B 100 mg → 1.09×），随文附上修订模式（Tracked Changes）的 USPI Sections 2.3、8.7 与 12.3。",
+        "deliverable": "48-Hour FDA Information Request Response & Tracked-Changes USPI Draft"
+      },
+      {
+        "stepTitle": "2. 跨部门 24 小时联审商业规格与标签闭环（ClinPharm + CMC + MD + Reg）",
+        "detailZh": "核对 USPI 全文所有减量场景（肝损、肾损、DDI、不良反应减量）是否 100% 可由现有商业规格（200 mg / 100 mg）直接执行，杜绝“不可掰开药片写 150 mg”的低级硬伤。",
+        "deliverable": "Cross-Functional USPI Dosing-to-Tablet-Strength Reconciliation Checklist"
+      },
+      {
+        "stepTitle": "3. 沙盒实测零报错重打包 eCTD Module 5.3.3.5",
+        "detailZh": "在独立洁净文件夹中运行所有提交的 NONMEM `.ctl` 与 R 脚本，核对输出与报告 Table 8 逐数字一致，附完整 `define.xml` 与 `README_REPRODUCE.txt` 后上传至 eCTD 序列补件。",
+        "deliverable": "Verified Runnable eCTD Module 5.3.3.5 Pharmacometrics Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "美国药企资深 Filing Lead 都知道一条铁律：FDA DPM（定量药理部）与 OCP（临床药理部）审评官不仅会读你的 PDF 报告，更会**真的把你的 NONMEM/R 脚本拉到 FDA 服务器上重跑一遍**！一旦代码缺文件或总/游离暴露口径不一致，审评信任度瞬间折半；反之，如果在 48 小时内给出干脆利落、无防御姿态的 BLUF 回复 + 零报错可复现代码 + 科学严谨的 USPI 修订稿，往往能直接免除不必要的上市后 PMR，护送新药按 PDUFA 目标日准点获批！",
+    "relatedPrecedentIds": ["P01-SOTORASIB", "P04-TRASTUZUMAB-DERUXTECAN", "P05-PLUVICTO"],
+    "relatedGuidanceIds": ["G16-FDA-HEPATIC-2026", "G11-FDA-RENAL-2024", "G17-FDA-LABELING-2016", "G12-FDA-POPPK-2022"]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "以最专业、零废话的 BLUF 架构在 48 小时内一次结清三条 IR，绝不拖出第二轮追问",
+        "whatToSayEn": "Let's open every IR response with a 1-sentence BLUF: (1) We concur on unbound exposure (4.1×) and revise USPI Sec 2/8.7 to 'Avoid use in severe hepatic impairment (Child-Pugh C)'; (2) For Child-Pugh B (unbound AUC 2.17×), our existing commercial 100 mg tablet delivers an exact 1.09× unbound match — zero CMC impact; (3) A verified, self-contained runnable Module 5.3.3.5 NONMEM package reproducing Table 8 to the last decimal is uploaded in this sequence.",
+        "whyItWorksZh": "审评官 30 秒就能核销全部三条未决事项，极大提升审评好感度与按期批准概率。",
+        "pitfallToAvoidZh": "切忌在 IR 回复里夹带长篇借口或主动开启 FDA 没问的新议题。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "向医学总监阐明“Child-Pugh B 改 100 mg 比原 150 mg 更精准，Child-Pugh C 改 Avoid Use 避免 PMR”",
+        "whatToSayEn": "Because unbound exposure in Child-Pugh B is 2.17× normal, 100 mg QD actually brings active unbound drug right to 1.09× — matching normal patients almost 1:1 while fitting our existing 100 mg tablet! Meanwhile, 'Avoid use in Child-Pugh C' protects <1% cirrhotic patients from 4.1× exposure and spares us a 3-month PDUFA delay or post-marketing PMR.",
+        "whyItWorksZh": "把表面上的“标签退让”清晰呈现为“更精准的科学保护 + 保住按期上市商业价值”。",
+        "pitfallToAvoidZh": "务必检查 Section 12.3 的文字表述，同时写明总暴露与游离暴露增幅，让医生完全理解为何减量至 100 mg。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "建立长期跨部门机制，把商业片剂规格核查前置到 EOP2 而非 NDA 第 6 个月",
+        "whatToSayEn": "We fixed the Child-Pugh B mismatch cleanly using the 100 mg tablet with zero Major Amendment risk. Going forward on our next assets, let's lock a joint ClinPharm-CMC Tablet Strength Checklist at EOP2 so every future DDI and organ-impairment dose reduction maps 1:1 to commercial strengths.",
+        "whyItWorksZh": "既当场化解了危机，又沉淀了组织级防错流程。",
+        "pitfallToAvoidZh": "别忘了同步核对 Section 7（中效/强效 CYP 抑制剂减量）是否同样与 200/100 mg 规格兼容！"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "48-Hour FDA Information Request (IR) BLUF Response & USPI Section 8.7 / 12.3 Revision",
+      "templateType": "FDA NDA Review 48-Hour IR Formal Response",
+      "contentEn": "Sponsor Response to FDA Clinical Pharmacology Information Request (NDA 219XXX):\n\nItem 1 & 2 (Hepatic Impairment Unbound Exposure & Commercial Tablet Alignment):\nBLUF: Sponsor concurs with the Agency's evaluation of unbound CVX-200 exposure in hepatic impairment and has updated USPI Sections 2.3, 8.7, and 12.3 as follows:\n• Moderate Hepatic Impairment (Child-Pugh B): Unbound AUC increased 2.17-fold (total AUC 1.67-fold). Recommended dosage is revised to 100 mg once daily using the existing commercial 100 mg tablet, yielding a predicted unbound exposure ratio of 1.09× relative to normal hepatic function (well within the 0.65×–2.0× therapeutic window).\n• Severe Hepatic Impairment (Child-Pugh C): Unbound AUC increased 4.10-fold (total AUC 2.56-fold, fu 0.08 vs. 0.05). Recommended wording is revised to 'Avoid use of CVX-200 in patients with severe hepatic impairment (Child-Pugh C).'\n\nItem 3 (Module 5.3.3.5 PopPK Reproducibility):\nBLUF: A self-contained, verified NONMEM execution package (run042.ctl, poppk_cvx200.xpt, define.xml, and verification log confirming exact reproduction of Table 8) has been uploaded to eCTD Sequence 0014, Module 5.3.3.5.",
+      "usageNotesZh": "标准的美国药企 48 小时 FDA IR 回复范文（BLUF 结构），可直接作为 NDA/BLA 申报审评期应急模板。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C12-1",
+      "title": "FDA Draft Guidance: Pharmacokinetics in Patients with Impaired Hepatic Function: Study Design, Data Analysis, and Impact on Dosage",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2026,
+      "identifier": "Docket FDA-2026-D-8693 (91 FR 56449)",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents"
+    },
+    {
+      "id": "CIT-C12-2",
+      "title": "FDA Final Guidance: Clinical Pharmacology Section of Labeling for Human Prescription Drug and Biological Products — Content and Format",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER",
+      "year": 2016,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-section-labeling-human-prescription-drug-and-biological-products-content-and"
+    },
+    {
+      "id": "CIT-C12-3",
+      "title": "FDA Final Guidance: Pharmacokinetics in Patients with Impaired Renal Function",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-patients-impaired-renal-function-study-design-data-analysis-and-impact-dosing"
+    },
+    {
+      "id": "CIT-C12-4",
+      "title": "FDA Final Guidance: Population Pharmacokinetics",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/population-pharmacokinetics"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

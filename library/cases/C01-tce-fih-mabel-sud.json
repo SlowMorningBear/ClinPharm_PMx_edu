@@ -1,0 +1,231 @@
+{
+  "id": "C01",
+  "order": 1,
+  "wave": 1,
+  "titleZh": "双抗 TCE 的 FIH 起始剂量争议与 Step-Up Dosing 细胞因子削峰设计",
+  "titleEn": "CD3 Bispecific TCE: MABEL FIH Starting Dose Battle & Step-Up Dosing CRS Mitigation",
+  "subtitleZh": "Pre-IND 会议前夕，临床与临床前团队要求放弃过低的 MABEL 剂量以缩短爬坡周期——临床药理如何用定量模型守住患者安全底线并避免 FDA Clinical Hold？",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 25,
+  "phases": ["Pre-IND / FIH", "Phase 1"],
+  "modality": "BsAb / TCE",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Clinical Operations",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": ["MABEL", "NOAEL", "T-Cell Engager", "Step-Up Dosing", "CRS", "QSP Trimer", "ICH S9"],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例的内部项目背景（VTX-301 与邮件对话）为综合美国药企真实工作场景构建的教学情景（Illustrative Composite Scenario）；所有监管红线、公式推导及 Act 4 展示的 Tarlatamab / Teclistamab 审评事实均为已验证的真实 FDA 先例。",
+  "learningObjectivesZh": [
+    "掌握 CD3 双抗（TCE）为何绝不能盲目套用食蟹猴 NOAEL/HNSTD 推算 FIH 起始剂量，理解 MABEL 的体外靶点占领与三聚体（Trimer）定量逻辑。",
+    "学会用机理型 PK-细胞因子脱敏模型设计 Cycle 1 Step-Up Dosing（阶梯给药），在保住目标暴露的同时削平 IL-6 峰值。",
+    "掌握如何在 Pre-IND 内部博弈中说服 Clinical Director、Toxicologist 与 ClinOps，并用加速滴定（ATD）平衡安全与入组速度。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Dr. Marcus Vance, VP Clinical Development (Oncology)",
+    "recipient": "Clinical Pharmacology & Quantitative Pharmacology Lead; cc: Tox Lead, ClinOps, Reg Affairs",
+    "subject": "URGENT: VTX-301 Pre-IND Starting Dose — Can we start at 500 µg instead of 9 µg?!",
+    "timestamp": "Mon 08:42 AM EST • 5 Days Before Pre-IND Briefing Book Freeze",
+    "urgencyTag": "Pre-IND Freeze Blocker",
+    "bodyEn": "Team,\n\nI just saw ClinPharm's draft FIH starting dose of 9 µg IV flat for VTX-301 (our DLL3 × CD3 IgG-like bispecific). Let's be realistic — our predicted efficacious dose is 10 mg Q2W. Starting at 9 µg means >10 escalation cohorts before reaching active exposure! Patients in Phase 1 will progress on subtherapeutic homeopathic doses, sites won't enroll, and our Series C milestone slips by 14 months.\n\nTox just confirmed the cynomolgus GLP 4-week study NOAEL is 1.0 mg/kg (HNSTD 3.0 mg/kg), which gives an MRSD around 1.9 mg (1,900 µg) even with a 10× safety factor. Why can't we meet halfway and start at 500 µg with direct dosing, skip complicated Step-Up Dosing until we actually see Grade 3 CRS, and save ClinOps from mandatory 48h inpatient stays?\n\nLet's align at 2 PM today.\n— Marcus",
+    "walkthroughZh": "临床负责人 Marcus 对临药提出的 9 µg MABEL 起始剂量强烈反弹：因为预计有效剂量在 10 mg 左右，从 9 µg 爬坡意味着超过 10 个队列，会拖慢入组并冲击融资里程碑。他搬出食蟹猴毒理 NOAEL（1.0 mg/kg，换算 MRSD 约 1,935 µg），要求折中从 500 µg 起步，并且先不做复杂的 Step-Up Dosing，等真出现 3 级 CRS 再改方案。",
+    "assetProfile": [
+      { "label": "Asset & Modality", "value": "VTX-301 • IgG-like Bispecific TCE (MW 150 kDa, IV)" },
+      { "label": "Target Binding", "value": "Tumor Ag Kd = 0.5 nM | Human CD3 Kd = 20 nM (Cyno CD3 Kd = 180 nM)" },
+      { "label": "In Vitro Human PBMC CRA", "value": "IL-6 / IFN-γ EC10 = 0.02 nM (20 pM); EC50 = 0.25 nM" },
+      { "label": "Cyno 4-wk GLP Tox", "value": "NOAEL = 1.0 mg/kg | HNSTD = 3.0 mg/kg (note: 9× weaker CD3 affinity in cyno!)" },
+      { "label": "Projected Human Target Dose", "value": "10 mg Q2W (Cavg ~ 15 nM)" },
+      { "label": "Upcoming Milestone", "value": "FDA Pre-IND Type B Meeting Briefing Book Freeze" }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 VP Clinical Development 要求“从 500 µg 起步并暂缓 Step-Up Dosing”的强力施压，作为临床药理与定量药理负责人，你在下午 2 点的决策会上应当提出哪套方案？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director of Nonclinical Safety",
+        "quoteEn": "Our cyno GLP study was super clean up to 1.0 mg/kg with only mild transient IL-6 elevation at 3.0 mg/kg. Strictly speaking under ICH S9, 1/6 HNSTD is well above 500 µg.",
+        "subtextZh": "毒理团队关注 GLP 报告本身是否合规，但往往容易忽略猴与人之间 CD3 亲和力相差 9 倍且猴体无 DLL3 肿瘤抗原负载！",
+        "validConcernZh": "GLP 毒理的确提供了脱靶安全边界和免疫病理基线数据。",
+        "blindSpotZh": "健康食蟹猴既没有高表达 DLL3 的肿瘤细胞形成大量免疫突触（Trimer），对 CD3 的亲和力又比人弱 9 倍，导致食蟹猴严重低估人体 CRS 风险。"
+      },
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "Senior Director, Clinical Operations",
+        "quoteEn": "If you put multi-step inpatient dosing in Cohort 1, our Phase 1 oncology sites will push back on hospital bed costs and IRB delays. Also, can we cut PK sampling to pre-dose only?",
+        "subtextZh": "ClinOps 面临医院床位费、站点谈判压力和快速 FPI（首例入组）KPI。",
+        "validConcernZh": "在 9 µg 极低起始队列强制住院 48 小时确实性价比低，运营资源应聚焦到真正有 CRS 风险的暴露区间。",
+        "blindSpotZh": "如果因为图省事导致首位患者发生致死性 4 级 CRS，整个 IND 会被 FDA Clinical Hold 停摆 6–12 个月，远比前期多花几周设计方案代价惨重。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Executive Director, Regulatory Affairs",
+        "quoteEn": "FDA CDER/OCE has placed multiple CD3 bispecifics on Clinical Hold when sponsors used NOAEL/HNSTD without MABEL justification. We cannot afford a Hold on our lead asset.",
+        "subtextZh": "注册团队最清楚 FDA 对 CD3 双抗的审查底线，需要临药拿出无懈可击的体外-体内定量证据。",
+        "validConcernZh": "避免 IND Clinical Hold 是绝对第一红线。",
+        "blindSpotZh": "注册部门通常只知道要按 MABEL 保守起步，但不知道如何用单受试者加速滴定（ATD）帮临床团队把爬坡时间追回来。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：妥协折中 — 采纳 500 µg 起步，待观察到 ≥2 级 CRS 再通过方案修订引入 Step-Up",
+        "summaryZh": "顺应 VP Clinical 要求，用 500 µg 起始（约为 NOAEL MRSD 的 1/4），省去首周期 Step-Up 复杂设计。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "极高 Clinical Hold 风险！500 µg 对应的血浆 Cmax 约 1.11 nM，已超过体外人 PBMC 细胞因子释放 EC50（0.25 nM）4 倍以上，违反 ICH S9 Q&A 与 FDA BsAb 指南关于免疫激活双抗须按 MABEL 起始的硬性要求。",
+        "scientificCritiqueZh": "食蟹猴无肿瘤靶点且 CD3 亲和力低 9 倍，500 µg 在人体内会瞬间引发高密度三聚体形成与严重 CRS。",
+        "crossFunctionalImpactZh": "看似讨好了临床与运营，实则把整个项目推向 FDA Clinical Hold 或严重患者安全事故。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：教条保守 — 坚守 9 µg 起步 + 所有队列严格 3+3 爬坡 + 从队列 1 起全员强制住院 48h",
+        "summaryZh": "完全按 MABEL EC10（9 µg）起跳，每个剂量组按传统 3+3 逐级倍增，且所有队列强制住院。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "IND 安全性过关，几乎不会 Clinical Hold。",
+        "scientificCritiqueZh": "科学上安全，但忽视了在极低亚治疗暴露区间使用单受试者加速滴定（ATD）的行业成熟实践。",
+        "crossFunctionalImpactZh": "确实会导致 30+ 例晚期患者在无效剂量浪费宝贵治疗窗口，入组停滞、ClinOps 成本失控，临床团队将对临药部门失去信任。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：MABEL 9 µg 安全起步 + 单受试者加速滴定（ATD）+ 预埋触发式 Step-Up Dosing",
+        "summaryZh": "坚持 9 µg MABEL 起始守住 FDA 底线；但前 4–5 个极低剂量队列采用 1 例/组加速滴定（ATD，按半对数/3倍递增）快速穿越亚治疗区；同时在方案中预埋“一旦出现 ≥G2 CRS 或预设 IL-6/暴露阈值即无缝切换为 BOIN + Step-Up Dosing（经 QSP 模拟预优化）”的适应性条款，无需停招修方案！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完全契合 FDA BsAb (2021) 与 ICH S9 Q&A 监管预期，Pre-IND 会议即可一次性锁定 IND 放行路径。",
+        "scientificCritiqueZh": "用 9 µg 规避食蟹猴跨物种亲和力与靶点缺失盲区；用 ATD 将前 5 个安全队列从 15–30 例压减至仅 5 例患者；用预埋 QSP 指导的 Step-Up 规则避免后期反复等待 IRB 方案修订。",
+        "crossFunctionalImpactZh": "同时解决了 Clinical Director 的时间线焦虑、ClinOps 的早期住院成本压力（仅在进入活性/Step-Up 队列后启用住院监测）与 Regulatory 的 Hold 风险！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "tce_mabel_sud",
+    "simulatorTitleZh": "CD3 双抗 MABEL vs NOAEL 计算器 & Step-Up Dosing IL-6 削峰模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：直击 NOAEL 与 MABEL 的 200 倍鸿沟",
+        "instructionZh": "保持默认参数（MABEL EC10 = 0.02 nM，MW = 150 kDa，V1 = 3.0 L，食蟹猴 NOAEL = 1.0 mg/kg），对比右侧输出的 MABEL 剂量（9 µg）与 NOAEL MRSD（1,935 µg），并观察三聚体曲线的钟形钩状效应（Bell-shaped Hook Effect）。",
+        "takeawayZh": "NOAEL 换算值比 MABEL 高出 215 倍！且因为三聚体在几何均值 √(Kd_tumor × Kd_CD3) 处达峰，过高浓度反而会因各自单臂饱和抑制突触形成。"
+      },
+      {
+        "title": "实验 2：用 Step-Up Dosing 将 IL-6 峰值削平 >60%",
+        "instructionZh": "切换到 Step-Up 模拟面板：对比直接首剂给予 10 mg vs Day 1 给予 1 mg 脱敏剂量 → Day 4 给予 5 mg → Day 8 达到 10 mg 目标剂量，观察 IL-6 峰值变化与第 21 天目标药浓是否受损。",
+        "takeawayZh": "低剂量 priming 耗竭/脱敏了初始 T 细胞爆发性细胞因子释放池，使后续进入 10 mg 全剂量时 IL-6 峰值大幅下降，同时稳态有效暴露完全保留！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "MABEL 起始剂量换算（量纲严格校验）",
+        "latex": "\\text{Dose}_{\\text{MABEL}} (\\mu\\text{g}) = \\frac{C_{\\text{MABEL}} (\\text{nM}) \\times \\text{MW} (\\text{kDa}) \\times V_1 (\\text{L})}{F}",
+        "variablesZh": [
+          "C_MABEL：体外人源 PBMC/肿瘤共培养体系测得的低效应浓度（如 EC10 或 EC20，单位 nM）",
+          "MW：双抗分子量（kDa，IgG-like 约 150 kDa，BiTE 约 55 kDa；1 nM × 1 kDa = 1 µg/L）",
+          "V_1：人体血浆分布容积（通常取 3.0 L，约 40–45 mL/kg）",
+          "F：给药途径生物利用度（IV 取 1.0，SC 视临床前评估取 0.5–0.7）"
+        ],
+        "interpretationZh": "该公式确保首剂给药瞬间人体血浆峰浓度 Cmax 不超过体外触发 10%–20% 免疫激活的安全浓度上限。"
+      },
+      {
+        "title": "双抗免疫突触（Trimer）钟形曲线与最优峰浓度",
+        "latex": "\\text{Trimer}(C) \\propto \\frac{C / K_{d,A}}{(1 + C/K_{d,A})(1 + C/K_{d,B})}, \\quad C_{\\text{peak}} = \\sqrt{K_{d,A} \\cdot K_{d,B}}",
+        "variablesZh": [
+          "K_{d,A}：肿瘤靶点抗原结合解离常数（nM）",
+          "K_{d,B}：T 细胞 CD3 结合解离常数（nM，通常工程化设计为较弱亲和力如 10–50 nM 以降低外周非特异性激活）"
+        ],
+        "interpretationZh": "双特异性抗体呈经典钟形量效（Hook Effect）：浓度远高于 C_peak 时游离双抗各自占据肿瘤与 T 细胞受体，反而阻碍三聚体桥接。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "mrgsolve (R)",
+        "title": "TCE Step-Up Dosing PK + 细胞因子脱敏池 (mrgsolve 模型骨架)",
+        "purposeZh": "用于 Pre-IND 阶段模拟不同 Step-Up 剂量（如 1→10 mg vs 0.5→3→10 mg）对首周期 IL-6 峰值及 T 细胞脱敏动力学的影响。",
+        "code": "$PARAM CL = 0.62, V = 4.5, EC50 = 1.8, HILL = 1.4, KDEP = 2.4, KREC = 0.08, KPROD = 4200, KEL_IL6 = 4.16, BASE_IL6 = 5.0\n$CMT CENT POOL IL6\n$MAIN\nPOOL_0 = 1.0;\nIL6_0  = BASE_IL6;\n$ODE\ndouble CONC  = (CENT / V) * (1000.0 / 150.0); // mg/L -> nM for 150 kDa\ndouble DRIVE = pow(CONC, HILL) / (pow(EC50, HILL) + pow(CONC, HILL));\ndxdt_CENT = -(CL / V) * CENT;\ndxdt_POOL = -KDEP * DRIVE * POOL + KREC * (1.0 - POOL);\ndxdt_IL6  =  KPROD * DRIVE * POOL - KEL_IL6 * (IL6 - BASE_IL6);\n$CAPTURE CONC POOL IL6"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "针对 CD3 双抗等高风险免疫激活剂，FDA 临床药理与毒理审评严格要求以人源体外 MABEL 作为 FIH 起始剂量基准，绝不接受用物种亲和力失配或无靶点动物的 NOAEL 强行抬高起始剂量。高水平临床药理的破局之道不是“与临床硬顶”，而是提出【MABEL 安全底线 + ATD 快速爬坡 + 方案预埋触发式 Step-Up】的组合方案。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 建立跨物种定量桥接表（消除 Tox 团队盲区）",
+        "detailZh": "并列展示人 vs 食蟹猴的 CD3 Kd（20 nM vs 180 nM）、肿瘤靶点表达缺失及体外 PBMC CRA 曲线，用数据说明为何食蟹猴 NOAEL（1.0 mg/kg）在人体完全不具备安全性外推资格。",
+        "deliverable": "Pre-IND Briefing Book Section: FIH Starting Dose Justification (MABEL vs NOAEL Table)"
+      },
+      {
+        "stepTitle": "2. 联合 Biostats 设计 ATD → BOIN 无缝衔接递增",
+        "detailZh": "前 4–5 个亚活性队列采用单受试者加速滴定（Accelerated Titration Design, ATD），允许按半对数（~3倍）递增，一旦出现 ≥Grade 2 药物相关 AE、任何 CRS 或达到预设药效/IL-6 阈值，自动切回 3+3 / BOIN 统计设计，仅用 5 例患者即可跨越 2 个数量级剂量。",
+        "deliverable": "Phase 1 Protocol Dose-Escalation & Transition Trigger Rules"
+      },
+      {
+        "stepTitle": "3. 预埋 QSP 指导的 Step-Up Dosing 与 Re-initiation 规则",
+        "detailZh": "在初始方案中即预设 Step-Up 探索队列（如 C1D1 起始剂量 → C1D8 目标剂量）以及中断给药后的重新爬坡表，参考 Tarlatamab（1→10 mg）和 Teclistamab（0.06→0.3→1.5 mg/kg）获批先例。",
+        "deliverable": "Step-Up Dosing & Dose Interruption Re-initiation Matrix + Targeted PK/Cytokine Sampling Schedule"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "在 FDA Pre-IND Type B 会议中，审评团队（CDER OND + OCP + Pharm/Tox）对 CD3 双抗最常追问三个问题：（1）你的 MABEL 是基于最敏感的体外终点（如 IFN-γ/IL-6 释放还是杀伤 EC20）？是否考虑了临床患者高肿瘤负荷下的效应放大？（2）ATD 转为标准递增的客观触发条件是否足够保守（通常要求任何 ≥G2 TRAE 或任何级别 CRS 即刻转出 ATD）？（3）低剂量队列的生物分析方法 LLOQ 是否足以定量测出 9 µg 下的 PK 曲线（需提前与 Bioanalytical 对齐高敏 ECL/LC-MS 方法）？",
+    "relatedPrecedentIds": ["P02-TARLATAMAB", "P03-TECLISTAMAB"],
+    "relatedGuidanceIds": ["G01-FDA-FIH-2005", "G02-ICH-S9", "G08-FDA-BSAB-2021"]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "打消其对“入组慢、拖累融资里程碑”的焦虑，同时赢得对 MABEL 起始的全力支持",
+        "whatToSayEn": "Marcus, I completely agree we cannot spend 14 months crawling through subtherapeutic cohorts. Starting at 500 µg exceeds human PBMC EC50 by 4-fold and carries an almost certain FDA Clinical Hold — which would cost us 9 months immediately. Instead, let's anchor on 9 µg MABEL to sail through IND clearance, and pair it with single-patient Accelerated Titration (3× steps) so we cross 9 µg → 30 → 100 → 300 → 1,000 µg in just 5 patients instead of 25.",
+        "whyItWorksZh": "先共情对方的时间线压力，再把“Clinical Hold 延误 9 个月”的商业风险具象化，最后给出能把 25 例压减到 5 例的建设性方案（ATD）。",
+        "pitfallToAvoidZh": "切忌只念 FDA 指南条文说“法规规定必须用 MABEL”，却不提供加速抵达有效剂量的路径。"
+      },
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "在保护关键 PK/细胞因子数据的前提下，减轻早期低剂量队列的医院床位与采血负担",
+        "whatToSayEn": "We don't need 48-hour inpatient stays during the sub-pharmacologic ATD cohorts (9–100 µg). Let's reserve mandatory 24–48h hospitalization strictly for cohorts reaching the projected CRS threshold or Step-Up transition, and align our IL-6/PK draws at 0, 2, 6, 24h post-infusion with standard safety labs so nurses don't do extra venipunctures.",
+        "whyItWorksZh": "把住院监测资源精准聚焦到高风险窗口，并将采血点与安全实验室化验合并，显著降低站点阻力。",
+        "pitfallToAvoidZh": "切忌把全套密集采血与 48 小时住院无差别铺在所有早期微剂量队列上。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "团结毒理团队共同完善 Pre-IND 桥接包，而非指责 GLP 实验没用",
+        "whatToSayEn": "Your cyno GLP study gives us essential reassurance on off-target organ toxicity up to 3 mg/kg. Because cyno CD3 Kd is 9-fold weaker and monkeys lack DLL3+ tumor burden, let's co-author a translational bridge table showing how the GLP NOAEL bounds late-cycle target-independent safety while human PBMC MABEL protects Cycle 1 acute CRS.",
+        "whyItWorksZh": "肯定了毒理研究的价值，同时清晰划分了 GLP NOAEL 与 MABEL 各自保护的不同安全维度。",
+        "pitfallToAvoidZh": "不要在跨部门会议上直接否定毒理团队耗资数百万美元完成的 GLP 研究。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Pre-IND Briefing Book — MABEL Starting Dose & ATD Justification Excerpt",
+      "templateType": "FDA Pre-IND Type B Question & Rationale",
+      "contentEn": "Question 1 (Clinical Pharmacology / Nonclinical): Does the Agency agree with the proposed FIH starting dose of 9 µg IV flat for VTX-301 based on a MABEL approach, coupled with single-patient Accelerated Titration Design (ATD) across initial sub-pharmacologic cohorts?\n\nSponsor's Position:\n• Although the cynomolgus monkey 4-week GLP NOAEL (1.0 mg/kg) corresponds to a BSA-scaled MRSD of 1,935 µg (or 6,000 µg under FDA 2005 1:1 mg/kg scaling for >100 kDa IV proteins, making BSA already conservative), VTX-301 exhibits 9-fold lower binding affinity to cynomolgus vs. human CD3 (Kd 180 vs. 20 nM) and healthy monkeys lack DLL3+ tumor burden.\n• Consistent with ICH S9 Q&A and FDA's Bispecific Antibody Development Programs guidance, the FIH starting dose of 9 µg IV is anchored to the most sensitive human in vitro PBMC/tumor co-culture cytokine release EC10 (0.02 nM), yielding a projected Cmax (0.02 nM assuming V1 = 3.0 L, MW = 150 kDa) at the MABEL threshold.\n• To minimize patient exposure to subtherapeutic doses while protecting safety, Cohorts 1–4 will enroll 1 patient/cohort with semi-log escalation, with automatic conversion to BOIN (n=3–6) and protocol-defined Step-Up Dosing upon the first occurrence of any ≥Grade 2 drug-related AE or any-grade CRS.",
+      "usageNotesZh": "直接可用于 FDA Pre-IND Briefing Book 的 Clinical Pharmacology / Clinical Question 撰写；注意须附上体外人源 PBMC CRA 实验原始浓度-效应图与生物分析 LLOQ 说明。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C01-1",
+      "title": "FDA Guidance: Bispecific Antibody Development Programs",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2021,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bispecific-antibody-development-programs"
+    },
+    {
+      "id": "CIT-C01-2",
+      "title": "ICH S9 Nonclinical Evaluation for Anticancer Pharmaceuticals — Questions and Answers",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "U.S. FDA / ICH",
+      "year": 2018,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/s9-nonclinical-evaluation-anticancer-pharmaceuticals-questions-and-answers"
+    },
+    {
+      "id": "CIT-C01-3",
+      "title": "Saber H, et al. An FDA oncology analysis of CD3 bispecific constructs and first-in-human dose selection. Regul Toxicol Pharmacol 2017;90:144-152",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Regulatory Toxicology and Pharmacology",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28887049/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

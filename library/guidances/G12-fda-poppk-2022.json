@@ -1,0 +1,51 @@
+{
+  "id": "G12-FDA-POPPK-2022",
+  "code": "FDA PopPK (2022)",
+  "titleEn": "Population Pharmacokinetics",
+  "titleZh": "群体药代动力学（PopPK）终稿指南",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2022-02",
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC",
+    "BsAb / TCE",
+    "Oligonucleotide"
+  ],
+  "summaryZh": "FDA 群体药代动力学分析与申报终稿指南（2022 年 2 月）。详细规定了采样设计（稀疏与密集结合）、缺失值与 BLQ（低于定量下限）处理、协变量筛选（区分统计学显著性与临床相关性）、模型诊断（GOF/VPC/Shrinkage）、以及用于 NDA/BLA 申报的 PopPK 报告结构与可复现数据集/代码规范。",
+  "keyThresholds": [
+    {
+      "metric": "η-Shrinkage 警戒线",
+      "threshold": "经验贝叶斯估计（EBE）的 η-shrinkage > 20–30% 时需警惕诊断图失真",
+      "implicationZh": "高 Shrinkage 下直接用个体 EBE 暴露量（如 Cmax/AUC）做下游 E-R 回归可能严重低估真实斜率，需联合 PK/PD 建模或补充采样。"
+    },
+    {
+      "metric": "协变量临床相关性森林图 (Forest Plot)",
+      "threshold": "通常以参考人群 80%–125% 区间（或结合 E-R 安全/疗效窗）判断是否需要剂量调整",
+      "implicationZh": "体重或轻度肝肾损即便 p < 0.001，只要 90% CI 落在疗效/安全无差异窗内，即支持固定给药（Flat Dosing）且无需调整剂量。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "提交 NDA/BLA 时只交 PDF 报告，未按 FDA 要求在 eCTD Module 5.3.3.5 中规范提交 NONMEM 控制流（.ctl）、输出文件、分析数据集（.xpt/.csv）及 define 文件，直接收到 FDA 48 小时 IR 补件通知。",
+    "在时间依赖清除率（Time-Varying Clearance，如免疫检查点抑制剂随肿瘤缓解/白蛋白回升导致 CL 下降）场景下仍用稳态暴露强行做 ORR 逻辑回归，产生严重的“反向因果混淆”假象！"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G12-1",
+      "title": "Population Pharmacokinetics — Guidance for Industry",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER / CBER",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/population-pharmacokinetics"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,213 @@
+{
+  "id": "C10",
+  "order": 10,
+  "wave": 2,
+  "titleZh": "基于 ICH E11A（2024）的儿科外推与体重分段给药设计（免大型儿科三期试验）",
+  "titleEn": "ICH E11A Pediatric Extrapolation: Weight-Tiered SC mAb Exposure Matching & iPSP Strategy",
+  "subtitleZh": "重磅自免单抗需在 FDA EOP2 后 60 天内提交初始儿科研究计划（iPSP）：如何借助 PopPK 异速缩放与体重分段预充笔实现 6–17 岁儿科外推，避免重复 600 例双盲安慰剂对照试验？",
+  "difficulty": "Intermediate",
+  "estimatedMinutes": 20,
+  "phases": ["Phase 2b / 3", "NDA / BLA Filing", "Post-Marketing"],
+  "modality": "mAb",
+  "therapeuticArea": "Immunology",
+  "functionalGroups": [
+    "Clinical Development (MD)",
+    "Biostatistics",
+    "CMC / Biopharmaceutics",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": ["Pediatric Extrapolation", "ICH E11A", "iPSP / PIP", "Allometric Scaling", "Weight-Tiered Dosing", "Exposure Matching"],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的 iPSP 筹备情景（DERM-413）为综合美国药企自免生物药儿科外推实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Dupilumab (Dupixent, BLA 761055) 美国说明书儿科体重分段方案及 ICH E11A（2024 年 12 月 FDA 终稿）均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "掌握 ICH E11A（2024 终稿）“疾病相似性 × 治疗响应相似性”儿科外推框架，区分完全外推（PK 匹配为主）与部分外推的证据需求。",
+    "精通单抗儿科异速缩放（CL 指数 ~0.75）及如何将连续体重分布离散化为清晰防错的体重分段预充笔方案（Weight-Tiered Dosing），兼顾暴露匹配与商业化器械成本。",
+    "明确美国 PREA 法规下 iPSP 必须在 EOP2 后 60 天内提交的刚性时间红线，并学会在儿科方案中规避低体重儿童过度暴露（Cmax）风险。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Dr. Hannah Lin, Global Pediatric Regulatory Lead",
+    "recipient": "Clinical Pharmacology & Pharmacometrics Lead; cc: Immunology MD, CMC Device Lead",
+    "subject": "DEADLINE ALERT: DERM-413 FDA iPSP due in 30 days — Pediatric Extrapolation & Weight Tiers",
+    "timestamp": "Mon 01:10 PM EST • 30 Days Post-EOP2 (60-Day PREA iPSP Clock)",
+    "urgencyTag": "60-Day iPSP Clock",
+    "bodyEn": "Hi ClinPharm Team,\n\nPer PREA requirements, our initial Pediatric Study Plan (iPSP) for DERM-413 (anti-IL-4/13 mAb, adult dose 300 mg SC Q2W for moderate-to-severe atopic dermatitis) must be submitted to FDA within 60 days of our EOP2 meeting — that leaves us 30 days!\n\nTwo conflicting proposals are on the table for ages 6 to 17 years (15 kg to ≥60 kg):\n1. Clinical Team's Conservative Option: Run a full 500-patient randomized double-blind placebo-controlled efficacy trial in ages 6–17 using mg/kg weight-based vial dosing.\n2. CMC Device Constraint: Our commercial autoinjectors only exist in TWO fixed strengths — 200 mg and 300 mg. Manufacturing custom pediatric mg/kg vials would add $18M in CMC costs and increase caregiver dosing errors at home.\n\nCan we leverage ICH E11A (finalized Dec 2024) + PopPK allometric exposure matching to propose a streamlined pediatric extrapolation trial using ONLY our existing 200 mg and 300 mg fixed-dose pens across weight tiers?\n— Hannah",
+    "walkthroughZh": "美国 PREA 法规规定初始儿科研究计划（iPSP）须在 EOP2 会议后 60 天内提交 FDA，距截止仅剩 30 天！团队对 6–17 岁（15 至 ≥60 kg）特应性皮炎儿科研发分歧严重：临床团队保守地想做 500 例双盲安慰剂疗效 III 期并用西林瓶按 mg/kg 现场抽药；而 CMC 明确商业化预充注射笔只有 **200 mg 和 300 mg** 两个固定规格，另建西林瓶产线要多花 1,800 万美元且家庭注射极易算错剂量。定量药理能否用 ICH E11A（2024）+ 体重分段暴露量匹配破局？",
+    "assetProfile": [
+      { "label": "Asset & Adult Regimen", "value": "DERM-413 • Fully Human Anti-IL-4/13 mAb | Adult: 600 mg load → 300 mg SC Q2W (F ≈ 64%, CL ≈ 0.14 L/day)" },
+      { "label": "Adult Exposure Reference", "value": "Median steady-state Cavg ≈ 98 µg/mL (5th–95th percentile window: 54–171 µg/mL)" },
+      { "label": "Available Commercial Pens", "value": "ONLY 200 mg and 300 mg pre-filled syringes/pens" },
+      { "label": "Target Pediatric Cohort", "value": "Ages 6–17 years (15 kg to ≥60 kg); pathophysiology & E-R closely aligned with adult AD" }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "在 30 天内定稿 FDA iPSP 时，你应当如何联合临床、CMC 与注册部门设计 6–17 岁儿科外推方案与体重分段给药表？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Pediatric Dermatology Medical Lead",
+        "quoteEn": "I don't want to expose hundreds of suffering children to placebo injections if FDA accepts pediatric extrapolation — but I must be sure a 16 kg 6-year-old isn't overdosed on a 300 mg pen!",
+        "subtextZh": "儿科医生非常关心低体重儿童使用成人固定规格注射笔是否会出现过度暴露（Safety）或谷浓度跌穿（Efficacy）。",
+        "validConcernZh": "15–<30 kg 儿童如果直接用 300 mg Q2W 会超量 ~2.5 倍！必须通过拉长给药间隔（转为 **Q4W**，即 300 mg Q4W）把平均稳态暴露拉回成人 5th–95th 窗内！",
+        "blindSpotZh": "不一定非要换小剂量规格，调整给药间隔（Q2W → Q4W）同样可以精确折半单位时间给药量！"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "Director, Drug Product & Device",
+        "quoteEn": "If you can match adult exposure across all pediatric weights from 15 kg to 90 kg using ONLY our 200 mg and 300 mg pens by varying Q4W vs Q2W frequency, you just saved us $18M and 2 years of CMC stability!",
+        "subtextZh": "固定规格预充笔 + 调节 Q4W/Q2W 频次正是生物药儿科商业化最优雅的工程解法。",
+        "validConcernZh": "越少的器械规格意味着越低的供应链复杂度、越少的处方配发差错与越快的儿科上市速度。",
+        "blindSpotZh": "需提前核对 6 岁以下更低体重婴幼儿（5–15 kg）未来是否需要 100 mg/200 mg Q4W 无负荷剂量方案，在 iPSP 中统筹规划。"
+      },
+      {
+        "group": "Biostatistics",
+        "personaTitle": "Director, Immunology Biostatistics",
+        "quoteEn": "Under ICH E11A, if disease and E-R similarity justify pediatric extrapolation, we can drastically shrink sample size using Bayesian borrowing or a streamlined PK/PD + safety confirmation trial (n≈60–120) instead of a 500-patient standalone RCT!",
+        "subtextZh": "统计团队与定量药理联手可以最大化释放 ICH E11A 儿科外推红利。",
+        "validConcernZh": "儿科安全性数据库仍需满足 FDA 最低安全暴露人数与 52 周长期安全随访（包括生长发育与疫苗应答评估）要求。",
+        "blindSpotZh": "须与临药共同确认在每个体重分段（尤其 15–<30 kg 边界）都分配足够的稀疏 PK 采样点以验证 PopPK 外推预测。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接用 300 mg Q2W 成人固定剂量覆盖全年龄段儿童",
+        "summaryZh": "图最简单，不做体重分段，所有 15–90 kg 儿童一律给 300 mg Q2W。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "必然遭 FDA 儿科审查委员会（PeRC）否决！15–20 kg 儿童由于单抗清除率按 (WT/75)^0.75 仅为成人的 30–37%，给 300 mg Q2W 将导致暴露飙升 2.7–3.3 倍，远超成人安全上限！",
+        "scientificCritiqueZh": "完全忽视异速缩放规律对低体重儿童暴露的放大效应。",
+        "crossFunctionalImpactZh": "iPSP 被直接退回修改，危及后续 BLA 审评。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：放弃外推，砸 1,800 万建西林瓶产线并做 500 例 mg/kg 双盲安慰剂 III 期",
+        "summaryZh": "放弃 ICH E11A 外推与预充笔优势，全面重做独立大型儿科 III 期。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽合规，但违背 ICH E11A 与儿科伦理“尽可能减少儿童不必要临床试验与安慰剂暴露”的核心精神。",
+        "scientificCritiqueZh": "对于病理机制与成人高度一致的 2 型炎症疾病，完全没有必要舍弃成熟的暴露量匹配桥接路径。",
+        "crossFunctionalImpactZh": "多花数千万美元、儿科上市推迟 3 年，且家庭 mg/kg 抽液极易出错。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：基于 ICH E11A 儿科外推 + 仅用现有 200/300 mg 预充笔构建三段体重阶梯（15–<30 kg: 300 mg Q4W；30–<60 kg: 200 mg Q2W；≥60 kg: 300 mg Q2W）",
+        "summaryZh": "运用 PopPK 异速缩放模型（CL ∝ (WT/75)^0.75）证明上述三段体重阶梯使 15–90 kg 全区间儿科稳态 Cavg 100% 落入成人 300 mg Q2W 的 5th–95th 百分位窗内；在 iPSP 中按 ICH E11A 提议精简 PK/安全/探索疗效桥接研究（含 52 周长期安全扩展），零新增器械规格直接省下 $18M CMC 成本！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完美复刻 Dupixent (BLA 761055) 6–17 岁获批方案并严格对齐 ICH E11A（2024 年 12 月 FDA 终稿）。",
+        "scientificCritiqueZh": "用“调节频次（Q4W vs Q2W）+ 两种既有规格（200 vs 300 mg）”的数学巧思，实现了零额外制剂开发的全人群精准暴露匹配！",
+        "crossFunctionalImpactZh": "同时赢得 CMC（省 $18M）、儿科医生（少安慰剂、防给药差错）与 FDA PeRC（伦理高效）三方盛赞！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "pediatric_allometry",
+    "simulatorTitleZh": "单抗儿科异速缩放与体重分段给药暴露量匹配模拟器（15–90 kg）",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：验证 Dupixent 式三段体重阶梯（300 Q4W / 200 Q2W / 300 Q2W）如何实现 100% 匹配",
+        "instructionZh": "使用默认参数（15–<30 kg: 300 mg Q4W；30–<60 kg: 200 mg Q2W；≥60 kg: 300 mg Q2W；异速指数 0.75），观察从 15 kg 到 90 kg 所有体重点的稳态 Cavg 柱状图是否 100% 稳稳落在成人 5th–95th 百分位参考带内！",
+        "takeawayZh": "只需 200 mg 与 300 mg 两款现成注射笔配合 Q4W/Q2W 频次切换，就能完美驯服 6 倍体重跨度下的单抗暴露变异！"
+      },
+      {
+        "title": "实验 2：观察为什么 30 kg 临界点和 6 岁以下 15 kg 边缘最容易超标",
+        "instructionZh": "尝试把 Tier 1（15–<30 kg）剂量误设为 300 mg Q2W（即把 Q4W 改成 600 mg 等效），或将异速指数调整至 0.90（模拟强体重依赖清除），观察 15 kg 与 20 kg 暴露突破成人第 95 百分位上限的报警！",
+        "takeawayZh": "精准展示了为什么 FDA 在审核儿科体重分段时永远死盯分段下边界（15 kg、30 kg、60 kg），以及为何 6 个月–5 岁低体重婴幼儿（Dupixent USPI）需要下调至 200 mg Q4W 且取消负荷剂量！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "单抗儿科异速缩放与体重分段稳态暴露匹配方程",
+        "latex": "\\text{CL}_i = \\text{CL}_{75\\text{kg}} \\cdot \\left(\\frac{\\text{WT}_i}{75}\\right)^{\\theta_{\\text{allom}}}, \\quad C_{\\text{avg,ss}}(\\text{WT}_i) = \\frac{F \\cdot \\text{Dose}_{\\text{tier}}}{\\text{CL}_i \\cdot \\tau_{\\text{tier}}} \\in [P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]",
+        "variablesZh": [
+          "\\theta_{\\text{allom}}：体重异速缩放指数（典型单抗清除率指数约 0.75；分布容积约 1.0）",
+          "\\text{Dose}_{\\text{tier}},\\,\\tau_{\\text{tier}}：各体重分段对应的固定预充笔剂量与给药间隔（Q4W = 28 天或 Q2W = 14 天）",
+          "[P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]：成人已验证有效且安全的稳态暴露目标匹配窗"
+        ],
+        "interpretationZh": "儿科暴露量匹配的艺术在于最小化分段边界的“锯齿跳变（Sawtooth Jumps）”，让最轻和最重边界儿童都在安全有效窗内。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "ICH E11A 儿科虚拟人群（NHANES/CDC 体重分布）体重分段暴露匹配 Monte Carlo 模拟",
+        "purposeZh": "在 FDA iPSP 与儿科 sBLA 中按 CDC 年龄-体重生长曲线抽样 1,000 例虚拟儿童，定量计算各体重分段稳态暴露落入成人 5th–95th 窗的比例。",
+        "code": "set.seed(2026)\n# Virtual pediatric cohort (ages 6-17, N=1000 per tier) with 30% IIV on CL\nsim_ped_tier <- function(wt_vec, dose_mg, tau_days, cl_ref = 0.14, f_sc = 0.64, omega_cl = 0.30) {\n  eta_cl <- rnorm(length(wt_vec), mean = 0, sd = omega_cl)\n  cl_i   <- cl_ref * (wt_vec / 75)^0.75 * exp(eta_cl)\n  cavg   <- (dose_mg * f_sc) / (cl_i * tau_days)\n  quantile(cavg, probs = c(0.05, 0.50, 0.95))\n}\n# Compare Tier 1 (15-<30 kg, 300 mg Q4W) vs Adult Ref (75 kg, 300 mg Q2W)\nsim_ped_tier(runif(1000, 15, 29.9), dose_mg = 300, tau_days = 28)\nsim_ped_tier(rnorm(1000, 75, 12),   dose_mg = 300, tau_days = 14)"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "在 ICH E11A（2024 年 12 月 FDA 终稿）时代，临床药理与定量药理是儿科药物加速获批的核心引擎：通过严谨论证成人-儿童疾病与 E-R 相似性，并利用 PopPK 异速缩放设计零新增器械规格的体重分段方案，可在大幅减少儿童安慰剂暴露和数千万美元研发成本的前提下，快速斩获全年龄段儿科适应症。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 在 EOP2 后 60 天内提交结构化 ICH E11A 外推概念计划（iPSP）",
+        "detailZh": "系统阐述成人与 6–17 岁儿童在病理机制（IL-4/IL-13 驱动）、临床终点与生物标志物（TARC/IgE）响应上的一致性，明确提出基于暴露量匹配的儿科外推框架，并同步兼顾 EMA PIP 协调。",
+        "deliverable": "FDA Initial Pediatric Study Plan (iPSP) — Clinical Pharmacology & Extrapolation Section"
+      },
+      {
+        "stepTitle": "2. 完成虚拟人群 Monte Carlo 体重分段优化（死盯边界锯齿）",
+        "detailZh": "模拟 15–<30 kg（300 mg Q4W）、30–<60 kg（200 mg Q2W）与 ≥60 kg（300 mg Q2W）的 Cmax、Cavg 与 Ctrough 5th/50th/95th 分布，确保无任何体重边界突破成人安全上限或跌破有效下限；对 6 个月–5 岁更低龄儿童另行规划无负荷剂量低频方案（如 200 mg Q4W）。",
+        "deliverable": "Pediatric PopPK Exposure-Matching & Weight-Tiered Simulation Report"
+      },
+      {
+        "stepTitle": "3. 设计精简儿科 PK/安全/PD 确认研究并覆盖长期安全随访",
+        "detailZh": "采用稀疏优化采血（严守儿科血量上限）确认各体重分段实测暴露落在预测区间内，同步收集 52 周长期安全性、生长曲线与常规儿童疫苗免疫应答数据支撑 sBLA 批准。",
+        "deliverable": "Pediatric PK/Safety Bridging Protocol & Blood-Volume-Capped Sampling Plan"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照 Dupilumab (Dupixent, BLA 761055) 跨越成人 → 青少年 → 6–11 岁 → 6 个月–5 岁的完整 FDA 儿科审批史：Regeneron/Sanofi 依靠高度一致的疾病病理与精准的 PopPK 体重分段暴露匹配（6–17 岁：15–<30 kg 300 mg Q4W、30–<60 kg 200 mg Q2W、≥60 kg 300 mg Q2W；6m–5y 无负荷剂量：5–<15 kg 200 mg Q4W、15–<30 kg 300 mg Q4W），成功用仅两种预充规格覆盖了从婴儿到成人的全生命周期人群，并在后续适应症拓展中深度运用儿科外推加速获批。",
+    "relatedPrecedentIds": ["P09-DUPILUMAB-PEDIATRIC"],
+    "relatedGuidanceIds": ["G15-ICH-E11A-2024", "G12-FDA-POPPK-2022"]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "说服儿科临床团队用 ICH E11A 暴露匹配外推替代 500 例双盲安慰剂试验",
+        "whatToSayEn": "Under ICH E11A (finalized by FDA in Dec 2024), because moderate-to-severe atopic dermatitis shares identical IL-4/IL-13 biology and biomarker response in ages 6–17 vs adults, we don't need to randomize 250 children to placebo! Our allometric PopPK simulations show that switching the 15–<30 kg tier to 300 mg Q4W keeps every weight band strictly inside the adult 5th–95th exposure window.",
+        "whyItWorksZh": "把法规进步（ICH E11A）与儿科医生最在意的医学伦理（少让患儿打安慰剂）和低体重安全性完美结合。",
+        "pitfallToAvoidZh": "千万注意儿科总采血量红线（通常单次及 4 周累计不超过总血容量的 1–3%），提前把低血量微量采血写进方案！"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "锁定“零新增器械规格”方案，帮 CMC 省下 $18M 与两年稳定性周期",
+        "whatToSayEn": "Good news for Device & CMC: by pairing Q4W frequency for 15–<30 kg with Q2W for ≥30 kg, we achieve 100% pediatric exposure matching using ONLY your existing 200 mg and 300 mg commercial pens — zero custom mg/kg vials needed!",
+        "whyItWorksZh": "直接帮 CMC 省下巨额资本开支并降低家庭用药差错率。",
+        "pitfallToAvoidZh": "提前确认未来若拓展 6 个月–5 岁婴幼儿（5–15 kg），200 mg Q4W 的注射体积与安全边界是否可行，避免漏算低龄段。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "卡准 EOP2 后 60 天 iPSP 红线，一次性拿下 FDA PeRC 对外推方案的认可",
+        "whatToSayEn": "Our iPSP pediatric extrapolation package will explicitly follow the ICH E11A framework: Step 1 disease & E-R similarity justification, Step 2 virtual population PopPK weight-tier matching across 15–90 kg, and Step 3 lean PK/safety confirmation with 52-week growth & vaccine-response monitoring.",
+        "whyItWorksZh": "结构完全对标 FDA PeRC（Pediatric Review Committee）审查清单，极易在首次书面交互即达成 iPSP Agreed 状态。",
+        "pitfallToAvoidZh": "别忘了同步协调欧洲 EMA PIP（欧洲要求递交时间更早，常在 Phase 1 PK 完成后），避免美欧儿科分段割裂。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA iPSP — ICH E11A Pediatric Weight-Tiered Exposure Matching Proposal",
+      "templateType": "FDA Initial Pediatric Study Plan (iPSP) Clinical Pharmacology Excerpt",
+      "contentEn": "Pediatric Extrapolation & Dose Selection Rationale (Aligned with ICH E11A Final Guidance, Dec 2024):\n\n1. Extrapolation Concept: Moderate-to-severe atopic dermatitis in pediatric patients aged 6–17 years shares comparable Type 2 inflammatory pathophysiology and exposure-response relationships with adults, supporting efficacy extrapolation bridged via PopPK exposure matching.\n2. Proposed Weight-Tiered Regimens Using Commercial 200 mg & 300 mg Prefilled Pens:\n   • 15 kg to <30 kg: 600 mg loading dose → 300 mg SC Q4W\n   • 30 kg to <60 kg: 400 mg loading dose → 200 mg SC Q2W\n   • ≥60 kg: 600 mg loading dose → 300 mg SC Q2W\n3. Quantitative Justification: Allometric PopPK simulations (CL ∝ [WT/75]^0.75) demonstrate that typical/median steady-state Cavg across 15–90 kg (and tier median exposures accounting for IIV) align cleanly within the 5th–95th percentile window of approved adult 300 mg SC Q2W exposure, eliminating caregiver mg/kg calculation errors.",
+      "usageNotesZh": "直接可用于 FDA iPSP 第 8/9 节（拟定儿科临床药理研究与剂量论证），符合 PREA 法规与 ICH E11A 终稿格式。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C10-1",
+      "title": "ICH E11A Pediatric Extrapolation — FDA Final Guidance for Industry",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "U.S. FDA / ICH",
+      "year": 2024,
+      "identifier": "ICH E11A",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e11a-pediatric-extrapolation"
+    },
+    {
+      "id": "CIT-C10-2",
+      "title": "FDA Prescribing Information: Dupixent (dupilumab), BLA 761055",
+      "sourceType": "USPI_LABEL",
+      "publisher": "U.S. FDA Drugs@FDA",
+      "year": 2017,
+      "identifier": "BLA 761055",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}

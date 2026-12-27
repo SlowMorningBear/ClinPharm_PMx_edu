@@ -1,0 +1,886 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-26",
+  "policySummary": "Four-Layer Quality Assurance Protocol across all 50 Wave 1 + Wave 2 items: (1) Primary-source grounding (FDA/ICH/USPI/PubMed) with strict separation between VERIFIED_FDA_PRECEDENT and ILLUSTRATIVE_COMPOSITE_SCENARIO; (2) Dual-language Python/NumPy vs TypeScript mathematical cross-verification (18 checks + 13 Vitest tests); (3) Two independent adversarial Regulatory Fact-Checker Subagent blind audits (Wave 1: 34 items; Wave 2: 16 items); (4) Strict Zod schema & citation build gate.",
+  "entries": [
+    {
+      "itemId": "MATH-ENGINE-V1",
+      "itemType": "MATH_ENGINE",
+      "auditDate": "2026-12-26",
+      "auditor": "Python/NumPy Cross-Verification Suite + Vitest",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "18 independent Python/NumPy ↔ TypeScript numerical cross-checks across all 12 simulators",
+        "13 Vitest dimensional, calibration & boundary unit tests"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA FIH Guidance (2005)",
+        "Pluvicto USPI Section 2.6 (NDA 215833)",
+        "ICH M12 (2024)",
+        "ICH E14/S7B Q&A (2022)"
+      ]
+    },
+    {
+      "itemId": "G01-FDA-FIH-2005",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Title & July 2005 date",
+        "Table 1 Km & HED conversion divisors",
+        ">100 kDa IV 1:1 scaling rule"
+      ],
+      "correctionsMade": [
+        "Distinguished species Km (37/12/6/3 kg/m²) from HED conversion divisors (3.1/6.2/12.3)"
+      ],
+      "primarySourcesVerified": [
+        "FDA Guidance: Estimating Maximum Safe Starting Dose (July 2005)"
+      ]
+    },
+    {
+      "itemId": "G02-ICH-S9",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "ICH S9 (Mar 2010) & Q&A (Jun 2018) dates",
+        "1/10 STD10 & 1/6 HNSTD rules",
+        "MABEL mandate for immune agonists/TCEs"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA/ICH S9 (2010)",
+        "ICH S9 Q&A (2018)"
+      ]
+    },
+    {
+      "itemId": "G03-FDA-OPTIMUS-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "August 2024 Final status & exact title",
+        "Scope exclusions (FIH, RPT, CGT, vaccines)",
+        "Non-hypothesis-powered randomized dose optimization"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA OCE Final Guidance: Optimizing the Dosage of Human Prescription Drugs and Biological Products for the Treatment of Oncologic Diseases (Aug 2024)"
+      ]
+    },
+    {
+      "itemId": "G04-ICH-M12-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Step 4 May 2024 & FDA Final Aug 2024 dates",
+        "fm >= 25% cutoff",
+        "Object/Precipitant terminology & fu < 0.01 handling"
+      ],
+      "correctionsMade": [
+        "Aligned ICH M12 basic ratio notation (Cmax,u/Ki,u >= 0.02, Igut/Ki,u >= 10) alongside mathematically identical R1 >= 1.02 & R1,gut >= 11"
+      ],
+      "primarySourcesVerified": [
+        "FDA/ICH M12 Drug Interaction Studies Final Guidance (Aug 2024)"
+      ]
+    },
+    {
+      "itemId": "G05-ICH-M15-2026",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "June 2026 FDA Final Guidance date & early 2026 ICH Step 4 adoption",
+        "CoU × Model Influence × Decision Consequence framework"
+      ],
+      "correctionsMade": [
+        "Updated titleEn to exact FDA title and linked directly to FDA M15 guidance page"
+      ],
+      "primarySourcesVerified": [
+        "Federal Register / FDA M15 General Principles for Model-Informed Drug Development (June 2026)"
+      ]
+    },
+    {
+      "itemId": "G06-ICH-E14-S7B",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Aug 2022 Final Q&A date",
+        "10 ms 90% CI upper bound",
+        "Q&A 5.1 / 6.1 double-negative pathway"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA/ICH E14 and S7B Q&As (Aug 2022)"
+      ]
+    },
+    {
+      "itemId": "G07-FDA-ADC-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "March 2024 Final Guidance date & title",
+        "3-analyte matrix & payload DDI/organ impairment requirements"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Clinical Pharmacology Considerations for Antibody-Drug Conjugates (Mar 2024)"
+      ]
+    },
+    {
+      "itemId": "G08-FDA-BSAB-2021",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "May 2021 Final Guidance date & title",
+        "MABEL, CRS & domain-specific immunogenicity"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Bispecific Antibody Development Programs (May 2021)"
+      ]
+    },
+    {
+      "itemId": "G09-FDA-RPT-2025",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "August 19, 2025 Draft Guidance date & title",
+        "EBRT vs RPT organ dose distinction"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA OCE Draft Guidance: Oncology Therapeutic Radiopharmaceuticals Dosage Optimization (Aug 2025)"
+      ]
+    },
+    {
+      "itemId": "G10-FDA-ARA-2023",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "March 2023 Final Guidance date & title",
+        "pH 1–6.8 solubility & PPI extrapolation"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Evaluation of Gastric pH-Dependent Drug Interactions With Acid-Reducing Agents (Mar 2023)"
+      ]
+    },
+    {
+      "itemId": "G11-FDA-RENAL-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "March 2024 Final Guidance date",
+        "Table 1 eGFR cutoffs & reduced design criteria"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Pharmacokinetics in Patients with Impaired Renal Function (Mar 2024)"
+      ]
+    },
+    {
+      "itemId": "G12-FDA-POPPK-2022",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "February 2022 Final Guidance date",
+        "Shrinkage >20–30% caution & eCTD Module 5.3.3.5 reproducibility"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Population Pharmacokinetics Final Guidance (Feb 2022)"
+      ]
+    },
+    {
+      "itemId": "G13-FDA-OLIGO-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "June 2024 Final Guidance date & title",
+        "Indirect cytokine-mediated DDI & QTc criteria"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Clinical Pharmacology Considerations for Oligonucleotide Therapeutics (Jun 2024)"
+      ]
+    },
+    {
+      "itemId": "G14-FDA-IMMUNO-2019",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Jan/Feb 2019 Final Guidance date",
+        "5% screening & 1% confirmatory FPR, <=100 ng/mL sensitivity"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Immunogenicity Testing of Therapeutic Protein Products (Jan 2019)"
+      ]
+    },
+    {
+      "itemId": "P01-SOTORASIB",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "NDA 214665 (May 2021)",
+        "PMR 960 vs 240 mg ORR (32.7% vs 24.8%) & G>=3 TEAEs (61.5% vs 49.0%)",
+        "Shah et al. NEJM 2021 citation"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Multi-Discipline Review NDA 214665",
+        "Shah et al. NEJM 2021;385:1445-1447"
+      ]
+    },
+    {
+      "itemId": "P02-TARLATAMAB",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 761344 (May 16, 2024)",
+        "USPI 1 mg -> 10 mg -> 10 mg Q2W step-up",
+        "DeLLphi-301 NEJM 2023 confirmed ORR"
+      ],
+      "correctionsMade": [
+        "Refined DeLLphi-301 confirmed ORR from '~40% parity' to exact '40% (10 mg Q2W) vs 32% (100 mg Q2W)'"
+      ],
+      "primarySourcesVerified": [
+        "FDA Imdelltra USPI BLA 761344",
+        "Ahn et al. NEJM 2023;389:2063-2075"
+      ]
+    },
+    {
+      "itemId": "P03-TECLISTAMAB",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 761291 (Oct 25, 2022)",
+        "SC step-up 0.06 -> 0.3 -> 1.5 mg/kg & REMS",
+        "Feb 2024 Q2W CR maintenance update"
+      ],
+      "correctionsMade": [
+        "Clarified updated USPI Sec 2.1 hospitalization distinction (48h inpatient for Step-up 1 & 2; proximity/daily monitoring for 1st treatment dose) and >=6-month CR criterion for Q2W"
+      ],
+      "primarySourcesVerified": [
+        "FDA Tecvayli USPI & Multi-Discipline Review BLA 761291"
+      ]
+    },
+    {
+      "itemId": "P04-TRASTUZUMAB-DERUXTECAN",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 761139 (Dec 20, 2019)",
+        "DAR ~8, 5.4 vs 6.4 mg/kg",
+        "USPI Sec 12.3 ritonavir/itraconazole DXd AUC",
+        "Moderate RI ILD monitoring"
+      ],
+      "correctionsMade": [
+        "Changed '<22%' to exact '≤22% (ritonavir +22%, itraconazole +18%)' per USPI Section 12.3"
+      ],
+      "primarySourcesVerified": [
+        "FDA Enhertu Clinical Pharmacology Review & USPI BLA 761139"
+      ]
+    },
+    {
+      "itemId": "P05-PLUVICTO",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "NDA 215833 (Mar 23, 2022)",
+        "USPI Sec 2.6 VISION N=29 OLINDA exact kidney/marrow/salivary Gy/GBq",
+        "USPI Sec 8.6 CLcr 30-89 & 15-29 wording"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Pluvicto USPI Section 2.6 & 8.6 (NDA 215833)"
+      ]
+    },
+    {
+      "itemId": "P06-PEMBROLIZUMAB-Q6W",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 125514 (Apr 28, 2020 400 mg Q6W accelerated approval)",
+        "KEYNOTE-555 Cohort B & Lala et al. 2020 PMID 32305010"
+      ],
+      "correctionsMade": [
+        "Corrected indication scope from 'solid tumors only' to 'all approved adult indications (solid tumors and hematologic malignancies)'"
+      ],
+      "primarySourcesVerified": [
+        "FDA Keytruda Q6W Approval Notice BLA 125514",
+        "Lala et al. Eur J Cancer 2020 (PMID 32305010)"
+      ]
+    },
+    {
+      "itemId": "P07-LECANEMAB",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 761269 IV (Jan 6 / Jul 6, 2023) & BLA 761375 SC",
+        "ARIA-E Cmax & APOE e4 E-R relationship"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Leqembi Multi-Discipline Review BLA 761269 & BLA 761375"
+      ]
+    },
+    {
+      "itemId": "P08-INCLISIRAN",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "NDA 214012 (Dec 22, 2021)",
+        "284 mg (=300 mg sodium) D1/M3/Q6M",
+        "Plasma t1/2 ~9h & renal/hepatic USPI"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Leqvio Clinical Pharmacology Review & USPI NDA 214012"
+      ]
+    },
+    {
+      "itemId": "C01",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "MABEL/trimer formulas & arithmetic",
+        "mrgsolve ODE syntax",
+        "PubMed citation check",
+        "Scenario provenance separation"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Fixed Saber et al. 2017 PMID from 28867630 to verified PMID 28887049",
+        "Added parenthetical note on FDA 2005 >100 kDa 1:1 mg/kg scaling (6,000 ug)"
+      ],
+      "primarySourcesVerified": [
+        "Saber et al. Regul Toxicol Pharmacol 2017 (PMID 28887049)",
+        "FDA BsAb Guidance (2021)",
+        "ICH S9 Q&A (2018)"
+      ]
+    },
+    {
+      "itemId": "C02",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Michaelis-Menten saturation arithmetic",
+        "R glm covariate-adjusted E-R code",
+        "Sotorasib PMR numbers & Project Optimus alignment"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Project Optimus Final Guidance (Aug 2024)",
+        "FDA NDA 214665 Review"
+      ]
+    },
+    {
+      "itemId": "C03",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "ADC coupled ODE equations",
+        "NONMEM $PK/$DES compilation check",
+        "Enhertu DDI & ILD citations"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Added missing Q_ADC, V2_ADC, K12, K21 definitions in NONMEM $PK",
+        "Updated DXd DDI phrasing from '<22%' to exact '≤22% (22% ritonavir, 18% itraconazole)'"
+      ],
+      "primarySourcesVerified": [
+        "FDA ADC Clinical Pharmacology Final Guidance (Mar 2024)",
+        "FDA Enhertu BLA 761139 Review"
+      ]
+    },
+    {
+      "itemId": "C04",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Lu-177 physical/effective half-life math",
+        "MIRD & Lea-Catcheside BED R function",
+        "Pluvicto VISION N=29 numbers & FDA 2025 RPT Draft"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Oncology RPT Draft Guidance (Aug 2025)",
+        "Pluvicto USPI NDA 215833",
+        "FDA Renal Impairment Final Guidance (Mar 2024)"
+      ]
+    },
+    {
+      "itemId": "C05",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "2-compartment mAb TVCL math",
+        "NONMEM $PK index/domain check",
+        "Keytruda Q6W & ICH M15 2026 alignment"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Fixed skipped ETA(4) index -> sequential ETA(4) & guarded TIME=0 via TSAFE = TIME + 1E-6 in NONMEM $PK",
+        "Updated ICH M15 guidance URL directly to FDA M15 page"
+      ],
+      "primarySourcesVerified": [
+        "FDA/ICH M15 Final Guidance (Jun 2026)",
+        "Lala et al. Eur J Cancer 2020 (PMID 32305010)"
+      ]
+    },
+    {
+      "itemId": "C06",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "ICH M12 DDI arithmetic (AUCR 3.57, R1 1.05, Igut 1600 uM, R1,gut 641)",
+        "Garnett et al. 2018 PMID 29209907 R nlme code",
+        "C-QTc formula review"
+      ],
+      "correctionsMade": [
+        "Added ICH M12 ratio notation alongside R1/R1,gut",
+        "Updated C-QTc UB90 formula to finite-sample Student-t quantile t_{0.95,df} per Garnett et al. 2018"
+      ],
+      "primarySourcesVerified": [
+        "ICH M12 (2024)",
+        "FDA ARA Guidance (2023)",
+        "ICH E14/S7B Q&A (2022)",
+        "Garnett et al. JPKPD 2018 (PMID 29209907)"
+      ]
+    },
+    {
+      "itemId": "PB01-BIOSTATS",
+      "itemType": "PLAYBOOK",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Project Optimus sample size guidance",
+        "MCP-Mod & ATD/BOIN",
+        "Cycle 1 E-R confounding correction"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Project Optimus (2024)",
+        "FDA PopPK Guidance (2022)"
+      ]
+    },
+    {
+      "itemId": "PB02-CLINOPS",
+      "itemType": "PLAYBOOK",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Optimal sampling & tiered PK sites",
+        "Actual vs nominal time integrity",
+        "ECG-before-PK-draw rule"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA PopPK Guidance (2022)",
+        "ICH E14/S7B Q&A (2022)"
+      ]
+    },
+    {
+      "itemId": "PB03-CLINDEV",
+      "itemType": "PLAYBOOK",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "RDI longitudinal tolerability translation",
+        "ARA staggered comedication tables",
+        "SRC/CPDP governance"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Project Optimus (2024)",
+        "FDA ARA Guidance (2023)"
+      ]
+    },
+    {
+      "itemId": "PB04-PRECLINICAL",
+      "itemType": "PLAYBOOK",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "MABEL vs NOAEL translational bridge",
+        "ICH M12 unbound fu/Ki & ICH S7B best practices",
+        "MIST >10% & unbound Cu currency"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA FIH (2005)",
+        "ICH S9 Q&A (2018)",
+        "ICH M12 (2024)",
+        "ICH E14/S7B Q&A (2022)"
+      ]
+    },
+    {
+      "itemId": "PB05-CMC",
+      "itemType": "PLAYBOOK",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BCS I/III biowaiver & PBBM/IVIVC",
+        "rBA/BE 80-125% bridging",
+        "Fed-state PPI & commercial tablet strength alignment"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA ARA Guidance (2023)",
+        "FDA BA/BE & PBBM Frameworks"
+      ]
+    },
+    {
+      "itemId": "PB06-REGULATORY",
+      "itemType": "PLAYBOOK",
+      "auditDate": "2026-12-26",
+      "auditor": "Independent Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "OCP/DPM BLUF IR structure",
+        "eCTD Module 2.7.2 & 5.3.3.5",
+        "PDUFA VII MIDD Paired Meeting & ICH M15 CoU"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA PopPK Guidance (2022)",
+        "FDA/ICH M15 (2026)"
+      ]
+    },
+    {
+      "itemId": "G15-ICH-E11A-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "ICH Step 4 Aug 2024 & FDA Final Dec 30, 2024",
+        "PREA 60-day post-EOP2 iPSP rule"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA/ICH E11A Pediatric Extrapolation Final Guidance (Dec 2024)"
+      ]
+    },
+    {
+      "itemId": "G16-FDA-HEPATIC-2026",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Sept 2, 2026 Draft (Docket FDA-2026-D-8693, 91 FR 56449)",
+        "Scope expansion to mAbs/ADCs",
+        "Removal of legacy 2003 Reduced Design"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Removed legacy 2003 Reduced Design attribution and aligned to 2026 contemporary study design + PopPK/PBPK framework",
+        "Added mAb modality and Docket FDA-2026-D-8693"
+      ],
+      "primarySourcesVerified": [
+        "FDA Draft Hepatic Impairment Guidance (Sept 2, 2026; 91 FR 56449)"
+      ]
+    },
+    {
+      "itemId": "G17-FDA-LABELING-2016",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Dec 2016 Final Guidance title & PLR Section 12 rules"
+      ],
+      "correctionsMade": [
+        "Clarified 2016 guidance covers 12.1–12.5 while dedicated Subsection 12.6 Immunogenicity was introduced in Feb 2022 Draft (G20)"
+      ],
+      "primarySourcesVerified": [
+        "FDA Clinical Pharmacology Section of Labeling Final Guidance (Dec 2016)"
+      ]
+    },
+    {
+      "itemId": "G18-FDA-CART-2024",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Jan 30, 2024 CBER Final Guidance title & date",
+        "Cellular kinetics & 15-yr LTFU"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA CBER CAR T Cell Products Final Guidance (Jan 2024)"
+      ]
+    },
+    {
+      "itemId": "G19-FDA-GT-LTFU-SHEDDING",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "LTFU Jan 2020 Final & Shedding Aug 2015 Final titles/dates",
+        "3 consecutive <=LOD shedding stopping rule & risk-based LTFU"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA CBER LTFU Final Guidance (Jan 2020)",
+        "FDA CBER Shedding Final Guidance (Aug 2015)"
+      ]
+    },
+    {
+      "itemId": "G20-FDA-IMMUNO-LABEL-2022",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Feb 2022 Draft status confirmed (FDA-2021-D-1041)",
+        "USPI Sec 12.6 4-pillar disclosure"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA Immunogenicity Labeling Draft Guidance (Feb 2022)"
+      ]
+    },
+    {
+      "itemId": "P09-DUPILUMAB-PEDIATRIC",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 761055 Mar 28, 2017",
+        "USPI Sec 2.3 pediatric AD weight tiers (6–17y & 6m–5y)"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Corrected Dupixent 6m–5y dosing for 15–<30 kg from 200 mg Q4W to exact USPI 300 mg Q4W (5–<15 kg remains 200 mg Q4W, both no load)"
+      ],
+      "primarySourcesVerified": [
+        "FDA Dupixent USPI Section 2.3 (BLA 761055)"
+      ]
+    },
+    {
+      "itemId": "P10-TISAGENLECLEUCEL",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 125646 Aug 30, 2017",
+        "ELIANA median Tmax ~10d, tocilizumab & anti-mCAR19",
+        "June 2025 FDA CAR-T REMS elimination"
+      ],
+      "correctionsMade": [
+        "Added June 2025 FDA CAR-T REMS elimination update and USPI Section 6.3 reference for anti-mCAR19"
+      ],
+      "primarySourcesVerified": [
+        "FDA Kymriah BLA 125646 Review & USPI",
+        "FDA June 2025 Autologous CAR-T REMS Removal Notice"
+      ]
+    },
+    {
+      "itemId": "P11-ROCTAVIAN-AAV5",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "BLA 125720 June 29, 2023",
+        "6e13 vg/kg, AAV5 DetectCDx, 6-mo contraception & 15-yr LTFU"
+      ],
+      "correctionsMade": [
+        "Updated 2026 U.S. voluntary withdrawal verb tense to reflect completed withdrawal"
+      ],
+      "primarySourcesVerified": [
+        "FDA Roctavian BLA 125720 USPI"
+      ]
+    },
+    {
+      "itemId": "P12-BOCOCIZUMAB-SPIRE",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Ridker et al. NEJM 2017 PMID 28304227 (48% ADA, 29% NAb)",
+        "Companion CV outcomes PMID 28304242"
+      ],
+      "correctionsMade": [
+        "Added companion SPIRE-1/SPIRE-2 PMID 28304242 citation and refined Week 12 LDL-C reduction to ~54–55%"
+      ],
+      "primarySourcesVerified": [
+        "Ridker et al. NEJM 2017 (PMID 28304227 & PMID 28304242)"
+      ]
+    },
+    {
+      "itemId": "C07",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "IV vs SC Cavg/Cmax arithmetic",
+        "R glm/AIC code",
+        "Leqembi BLA 761269 / BLA 761375 & Aug 2025 MRI update"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Updated Leqembi MRI monitoring schedule to reflect FDA Aug 2025 update (baseline + prior to 3rd, 5th, 7th, and 14th infusions)"
+      ],
+      "primarySourcesVerified": [
+        "FDA Leqembi USPI (Aug 2025 update) BLA 761269 & BLA 761375"
+      ]
+    },
+    {
+      "itemId": "C08",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "FDA June 2024 Oligo Guidance & Leqvio NDA 214012",
+        "mrgsolve ODE mass-balance & coupling audit"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Linked PLASMA -> RISC hepatic ASGPR uptake flux (FLUX_HEP = KUP * F_HEPATIC * PLASMA) in mrgsolve $ODE so standard cmt=1 dosing drives RISC & LDL"
+      ],
+      "primarySourcesVerified": [
+        "FDA Oligonucleotide Final Guidance (Jun 2024)",
+        "FDA Leqvio NDA 214012 Review"
+      ]
+    },
+    {
+      "itemId": "C09",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "CBER CAR-T/LTFU/Shedding guidances",
+        "NONMEM $PRED Stein PopCK parameterization"
+      ],
+      "correctionsMade": [
+        "Upgraded NONMEM $PRED to numerically stable Stein Cmax parameterization (CMAX * EXP(-RHO*(TMAX-TIME))) with centered TUMOR_BURDEN/MED_TB"
+      ],
+      "primarySourcesVerified": [
+        "FDA CBER CAR-T Final Guidance (Jan 2024)",
+        "FDA Kymriah BLA 125646 Review"
+      ]
+    },
+    {
+      "itemId": "C10",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "ICH E11A Dec 2024 & 60-day PREA iPSP",
+        "Allometric 15–90 kg math & Monte Carlo IIV check"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Fixed Dupixent 6m–5y 15–<30 kg dosing to 300 mg Q4W",
+        "Clarified iPSP template exposure matching refers to typical/median steady-state Cavg across 15–90 kg"
+      ],
+      "primarySourcesVerified": [
+        "ICH E11A Final Guidance (Dec 2024)",
+        "FDA Dupixent USPI BLA 761055"
+      ]
+    },
+    {
+      "itemId": "C11",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "FDA 2019 ADA Final & 2022 Sec 12.6 Draft",
+        "NONMEM PREDPP ADVAN2 TRANS2 syntax check"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Fixed NONMEM $PK parameter naming (V1 -> V with $SUBROUTINES ADVAN2 TRANS2 and S2 = V) and mutually exclusive IF / ELSE IF for ADA_HIGH / ADA_LOW"
+      ],
+      "primarySourcesVerified": [
+        "FDA ADA Assay Guidance (2019)",
+        "FDA Immunogenicity Labeling Draft (2022)",
+        "Ridker et al. NEJM 2017 (PMID 28304227)"
+      ]
+    },
+    {
+      "itemId": "C12",
+      "itemType": "CASE",
+      "auditDate": "2026-12-26",
+      "auditor": "Wave 2 Regulatory Fact-Checker Subagent",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "CP-B (1.67x/2.17x/1.09x) & CP-C (2.56x/4.10x/2.05x) exact arithmetic",
+        "R Forest Plot lm() factor reference level check"
+      ],
+      "correctionsMade": [
+        "CRITICAL: Fixed R Forest Plot snippet to explicitly set relevel(factor(CHILD_PUGH_GROUP), ref = \"Normal\") instead of alphabetical factor default",
+        "Added Child-Pugh B fu = 0.065 to assetProfile and Docket FDA-2026-D-8693"
+      ],
+      "primarySourcesVerified": [
+        "FDA Hepatic Draft Guidance (Sept 2026)",
+        "FDA Renal Final Guidance (Mar 2024)",
+        "FDA Sec 12 Labeling Final Guidance (Dec 2016)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+import { describe, expect, it } from 'vitest';
+import {
+  evaluateCqtcWaiver,
+  evaluateIchM12Ddi,
+  simulateAdcMultiAnalyte,
+  simulateMabRegimenBridge,
+  simulateOptimusTradeoff,
+  simulateRltDosimetry,
+  simulateTceMabel,
+  simulateTceStepUpDosing,
+} from '../web/src/engine/pkpdEngine';
+
+describe('PMx_edu Quantitative Simulation Engine', () => {
+  it('computes MABEL dose with exact nM * kDa * L = ug dimensional consistency', () => {
+    const res = simulateTceMabel({
+      mabelConc_nM: 0.01, // 10 pM
+      mw_kDa: 150,
+      v1_L: 3.0,
+      bioavailability: 1.0,
+      noaelCyno_mgKg: 1.0,
+      safetyFactor: 10,
+      bodyWeight_kg: 60,
+      kdTumor_nM: 1.0,
+      kdCd3_nM: 16.0,
+    });
+    expect(res.mabelDose_ug).toBeCloseTo(4.5, 3);
+    expect(res.optimalTrimerConc_nM).toBeCloseTo(4.0, 3);
+    expect(res.noaelToMabelRatio).toBeGreaterThan(400);
+  });
+
+  it('demonstrates Step-Up Dosing substantially flattens peak IL-6 while reaching target conc', () => {
+    const res = simulateTceStepUpDosing({
+      targetDose_mg: 10,
+      step1Dose_mg: 1,
+      step2Dose_mg: 5,
+      step2Day: 4,
+      targetDay: 8,
+      halfLife_days: 5,
+    });
+    expect(res.peakIl6Sud_pgMl).toBeLessThan(res.peakIl6Direct_pgMl);
+    expect(res.peakReductionPct).toBeGreaterThan(25);
+  });
+
+  it('captures Project Optimus absorption saturation and lower optimal dose vs max dose', () => {
+    const res = simulateOptimusTradeoff({
+      selectedDose_mg: 960,
+      d50Abs_mg: 140,
+      aucMax_ugHrMl: 95,
+      ec50Eff_ugHrMl: 35,
+      emaxOrrPct: 45,
+      giToxSlopePer100mg: 0.22,
+      tabletStrength_mg: 120,
+    });
+    expect(res.selectedPoint.tabletsPerDay).toBe(8);
+    expect(res.optimalDose_mg).toBeLessThan(960);
+  });
+
+  it('increases ADC free payload exposure proportionally under CYP3A4 inhibition & renal impairment', () => {
+    const base = simulateAdcMultiAnalyte({
+      dose_mgKg: 5.4,
+      dar: 8,
+      ddiAucFactor: 1.0,
+      renalFactor: 1.0,
+      linkerDeconjRate_perDay: 0.035,
+    });
+    const ddi = simulateAdcMultiAnalyte({
+      dose_mgKg: 5.4,
+      dar: 8,
+      ddiAucFactor: 1.5,
+      renalFactor: 1.0,
+      linkerDeconjRate_perDay: 0.035,
+    });
+    expect(ddi.payloadAucCycle3_ngDayMl / base.payloadAucCycle3_ngDayMl).toBeCloseTo(1.5, 1);
+    expect(ddi.neutropeniaG3Pct).toBeGreaterThan(base.neutropeniaG3Pct);
+  });
+
+  it('computes RLT effective half-life bounded by min(T_phys, T_biol) and higher kidney Gy in RI', () => {
+    const normal = simulateRltDosimetry({
+      activityPerCycle_GBq: 7.4,
+      cycles: 6,
+      tHalfPhys_hr: 159.5,
+      tHalfBiolNormal_hr: 42,
+      clcr_mLMin: 100,
+      renalFraction: 0.8,
+    });
+    const modRi = simulateRltDosimetry({
+      activityPerCycle_GBq: 7.4,
+      cycles: 6,
+      tHalfPhys_hr: 159.5,
+      tHalfBiolNormal_hr: 42,
+      clcr_mLMin: 45,
+      renalFraction: 0.8,
+    });
+    expect(normal.tHalfEff_hr).toBeCloseTo((159.5 * 42) / (159.5 + 42), 1);
+    expect(modRi.kidneyTotalDose_Gy).toBeGreaterThan(normal.kidneyTotalDose_Gy);
+    expect(modRi.exceedsEbrtKidneyLimit).toBe(true);
+  });
+
+  it('matches steady-state Cavg between 200 mg Q3W and 400 mg Q6W while lowering Ctrough', () => {
+    const res = simulateMabRegimenBridge({
+      refDose_mg: 200,
+      refInterval_days: 21,
+      testDose_mg: 400,
+      testInterval_days: 42,
+      bodyWeight_kg: 75,
+      clRef_Lday: 0.22,
+      v1Ref_L: 3.5,
+      q_Lday: 0.8,
+      v2Ref_L: 2.8,
+    });
+    expect(res.ratioCavgPct).toBeGreaterThan(95);
+    expect(res.ratioCavgPct).toBeLessThan(105);
+    expect(res.test.ctroughSs_ugMl).toBeLessThan(res.ref.ctroughSs_ugMl);
+    expect(res.test.cmaxSs_ugMl).toBeGreaterThan(res.ref.cmaxSs_ugMl);
+  });
+
+  it('evaluates ICH M12 DDI cutoffs (fm >= 0.25, R1 >= 1.02, R1gut >= 11) and C-QTc 10 ms waiver', () => {
+    const ddi = evaluateIchM12Ddi({
+      fmCyp3a4: 0.8,
+      inhibitorEfficiency: 0.9,
+      imaxU_uM: 0.1,
+      kiU_uM: 2.0,
+      dose_mg: 200,
+      mw_gMol: 500,
+    });
+    expect(ddi.objectAucr).toBeCloseTo(1 / (1 - 0.72), 2);
+    expect(ddi.r1Systemic).toBeCloseTo(1.05, 3);
+    expect(ddi.r1SystemicTriggersEvaluation).toBe(true);
+    expect(ddi.r1GutTriggersEvaluation).toBe(true);
+
+    const cqtc = evaluateCqtcWaiver({
+      intercept_ms: 0.5,
+      slope_msPerNgMl: 0.002,
+      seIntercept_ms: 1.0,
+      seSlope_msPerNgMl: 0.001,
+      covInterceptSlope: 0,
+      therapeuticCmax_ngMl: 500,
+      supratherapeuticMultiplier: 2.0,
+      hasNegativeS7bDoubleNegative: true,
+    });
+    expect(cqtc.upper90AtSupra_ms).toBeLessThan(10);
+    expect(cqtc.tqtWaiverStatus).toBe('WAIVER_LIKELY_DIRECT');
+  });
+});
+
+import {
+  evaluateOrganImpairmentLabeling,
+  simulateAdaImpact,
+  simulateCartCellularKinetics,
+  simulateCnsAriaScBridge,
+  simulatePediatricWeightTiers,
+  simulateSirnaPkPd,
+} from '../web/src/engine/pkpdEngine';
+
+describe('PMx_edu Wave 2 Quantitative Simulators (C07–C12)', () => {
+  it('shows SC QW lowers Cmax & ARIA-E risk vs IV Q2W at matched Cavg in APOE e4 homozygotes', () => {
+    const iv = simulateCnsAriaScBridge({
+      route: 'IV_Q2W',
+      dose_mg: 750,
+      scBioavailability: 0.52,
+      apoeGenotype: 'HOMOZYGOTE',
+      cl_Lday: 0.37,
+    });
+    const sc = simulateCnsAriaScBridge({
+      route: 'SC_QW',
+      dose_mg: 720,
+      scBioavailability: 0.52,
+      apoeGenotype: 'HOMOZYGOTE',
+      cl_Lday: 0.37,
+    });
+    expect(sc.cavgSs_ugMl).toBeCloseTo(iv.cavgSs_ugMl, -1);
+    expect(sc.cmaxSs_ugMl).toBeLessThan(iv.cmaxSs_ugMl);
+    expect(sc.ariaEProbabilityPct).toBeLessThan(iv.ariaEProbabilityPct);
+  });
+
+  it('captures GalNAc-siRNA plasma-vs-hepatic PD decoupling & Month 3 booster durability', () => {
+    const withBooster = simulateSirnaPkPd({
+      dose_mg: 284,
+      includeMonth3Booster: true,
+      maintenanceInterval_days: 180,
+      hepaticUptakeFactor: 1.0,
+      plasmaHalfLife_hr: 9,
+    });
+    const noBooster = simulateSirnaPkPd({
+      dose_mg: 284,
+      includeMonth3Booster: false,
+      maintenanceInterval_days: 180,
+      hepaticUptakeFactor: 1.0,
+      plasmaHalfLife_hr: 9,
+    });
+    expect(withBooster.day180LdlReductionPct).toBeGreaterThan(noBooster.day180LdlReductionPct);
+    expect(withBooster.timeAveragedLdlReductionPct).toBeGreaterThan(40);
+  });
+
+  it('shows CAR-T cellular kinetics Cmax & CRS driven strongly by tumor burden while tocilizumab lowers CRS without halting Cmax', () => {
+    const highBurden = simulateCartCellularKinetics({
+      infusedDose_millions: 100,
+      baselineTumorBurden: 2.0,
+      lymphodepletionAdequate: true,
+      tocilizumabGiven: false,
+    });
+    const withToci = simulateCartCellularKinetics({
+      infusedDose_millions: 100,
+      baselineTumorBurden: 2.0,
+      lymphodepletionAdequate: true,
+      tocilizumabGiven: true,
+    });
+    expect(withToci.cmax_copiesUg).toBe(highBurden.cmax_copiesUg);
+    expect(withToci.severeCrsRiskPct).toBeLessThan(highBurden.severeCrsRiskPct);
+  });
+
+  it('matches Dupixent-like pediatric weight-tiered dosing into adult 5th-95th exposure band', () => {
+    const res = simulatePediatricWeightTiers({
+      tier1Dose_mg: 300,
+      tier2Dose_mg: 200,
+      tier3Dose_mg: 300,
+      allometricExponent: 0.75,
+    });
+    expect(res.pediatricMatchRatePct).toBe(100);
+  });
+
+  it('demonstrates persistent neutralizing ADA accelerates CL, attenuates Week 52 PD, and flags low drug-tolerance assay risk', () => {
+    const res = simulateAdaImpact({
+      adaClMultiplier: 3.5,
+      adaOnsetWeek: 8,
+      isNeutralizing: true,
+      assayDrugTolerance_ugMl: 5.0,
+    });
+    expect(res.week52TroughAdaPos_ugMl).toBeLessThan(res.week12TroughAdaNeg_ugMl * 0.5);
+    expect(res.week52BiomarkerRedPct).toBeLessThan(res.week12BiomarkerRedPct);
+    expect(res.falseNegativeRiskAtWeek12).toBe(true);
+  });
+
+  it('distinguishes unbound vs total AUC increase in severe hepatic impairment for USPI dosing', () => {
+    const res = evaluateOrganImpairmentLabeling({
+      standardDose_mg: 200,
+      feRenal: 0.2,
+      fuNormal: 0.05,
+      fuImpaired: 0.08,
+      safetyCeilingMultiplier: 2.0,
+      efficacyFloorMultiplier: 0.65,
+    });
+    const sevHi = res.rows.find((r) => r.group.includes('Child-Pugh C'))!;
+    expect(sevHi.unboundAucRatio).toBeGreaterThan(sevHi.totalAucRatio);
+    expect(sevHi.uspiAction).not.toBe('NO_CHANGE');
+  });
+});

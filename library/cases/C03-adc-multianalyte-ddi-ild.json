@@ -1,0 +1,212 @@
+{
+  "id": "C03",
+  "order": 3,
+  "wave": 1,
+  "titleZh": "ADC 多分析物生物分析、游离载荷 DDI 与间质性肺病（ILD）安全窗博弈",
+  "titleEn": "ADC Clinical Pharmacology: Multi-Analyte Bioanalysis, Payload DDI & ILD Safety Window",
+  "subtitleZh": "高 DAR 拓扑异构酶抑制剂 ADC 进入 Phase 2/3 关键决策期：遭遇中度肾损 ILD 升高与 CYP3A4 强抑制剂合用争议，如何统筹生物分析、安全性与临床运营？",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 25,
+  "phases": ["Phase 1", "Phase 1b / 2", "Phase 2b / 3"],
+  "modality": "ADC",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Bioanalytical",
+    "Clinical Operations",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": ["ADC", "Multi-Analyte PK", "Free Payload", "CYP3A4 DDI", "ILD", "Renal Impairment", "DAR"],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的项目 HERX-804 与跨部门会议冲突为综合美国药企真实工作场景构建的教学情景（Illustrative Composite Scenario）；Act 4 展示的 Fam-trastuzumab deruxtecan-nxki (Enhertu, BLA 761139) 多分析物表征、强 CYP3A 抑制剂 ≤22% DXd AUC 变化（利托那韦 +22%、伊曲康唑 +18%）、ILD 及中度肾损审评结论，以及 FDA 2024 年 3 月 ADC 指南均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "掌握 FDA ADC 临床药理指南（2024 年 3 月）要求的三分析物架构（Intact ADC、Total Ab、Unconjugated Payload）及其各自揭示的科学信息。",
+    "理解为何 ADC 虽为大分子，却必须针对小分子游离载荷评估 CYP/转运体 DDI 及肝肾损伤影响，并量化“载荷 DDI 究竟何时具有临床意义”。",
+    "学会在跨部门会议上识别体外接头脱落导致的样本污染陷阱，并利用暴露-安全性模型区分 5.4 vs 6.4 mg/kg 的 ILD 与中性粒细胞减少安全窗。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Phase 3 Global Protocol Review Committee (HERX-804, DAR=8 Topo-I ADC)",
+    "recipient": "Clinical Pharmacology Lead, Bioanalytical Lead, Global Safety Lead, ClinOps Director",
+    "subject": "3 Open Blockers Before Phase 3 Protocol Lock: Bioanalysis Scope, CYP3A4 Exclusions & 5.4 vs 6.4 mg/kg",
+    "timestamp": "Wed 10:00 AM EST • Global Development Team (GDT) Meeting",
+    "urgencyTag": "Phase 3 Protocol Lock",
+    "bodyEn": "GDT Decision Slide — 3 Unresolved Clinical Pharmacology Disputes:\n\n1. Bioanalytical / ClinOps Cost-Cutting Proposal: To save $1.8M and simplify site sample processing in 120 Phase 3 sites, ClinOps & Bioanalytical propose dropping Unconjugated Payload and Total Antibody assays and measuring ONLY Intact ADC in Phase 3.\n\n2. Concomitant Medication Criteria: Preclinical DMPK confirmed the free Topo-I payload is primarily metabolized by CYP3A4 (fm ~ 0.8) and is an OATP1B/P-gp substrate. Medical Director asks: 'Can we just skip a clinical DDI study and ban all strong/moderate CYP3A4 inhibitors in the Phase 3 protocol and USPI?'\n\n3. Dose & Renal Subpopulation Alert: Phase 2 safety review flagged 14% any-grade ILD (2% fatal) at 6.4 mg/kg vs 9% (0.5% fatal) at 5.4 mg/kg, with notably higher ILD incidence among patients with moderate renal impairment (CLcr 30–59 mL/min) even though Intact ADC clearance barely changed.",
+    "walkthroughZh": "高载药比（DAR=8）拓扑异构酶 I 抑制剂 ADC 在 Phase 3 方案锁版前爆发三大典型美企冲突：（1）ClinOps 与生物分析为省 180 万美元和减轻全球 120 家中心操作负担，要求 III 期只测 Intact ADC、砍掉游离载荷和总抗体检测；（2）游离载荷是 CYP3A4/OATP 底物，医学总监图省事想直接跳过临床 DDI 试验、在方案和说明书里一刀切禁用所有中强效 CYP3A4 抑制剂；（3）中度肾损患者 Intact ADC 清除率没怎么变，但 ILD 发生率却明显偏高，团队对 5.4 vs 6.4 mg/kg 争执不下。",
+    "assetProfile": [
+      { "label": "Asset & Architecture", "value": "HERX-804 • Anti-Target IgG1 + Cleavable Linker + Topo-I Payload (DAR = 8)" },
+      { "label": "Intact ADC Half-Life", "value": "~5.3 days (Q3W IV dosing); Total Ab t1/2 ~ 8–10 days" },
+      { "label": "Free Payload Elimination", "value": "Predominantly CYP3A4 + OATP1B/P-gp + partial renal clearance; systemic conc ~ 1–10 ng/mL" },
+      { "label": "Candidate Doses", "value": "5.4 mg/kg Q3W (ORR 58%, ILD 9%) vs 6.4 mg/kg Q3W (ORR 61%, ILD 14%)" },
+      { "label": "Special Pop Signal", "value": "Moderate RI (CLcr 30–59): Intact ADC AUC +5%, Free Payload AUC +35%, higher ILD" }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 GDT 会议上同时抛出的“生物分析砍项”、“跳过 DDI 直接禁药”和“中度肾损 ILD 信号”三大议题，临床药理应当拿出怎样的整合方案？",
+    "stakeholders": [
+      {
+        "group": "Bioanalytical",
+        "personaTitle": "Director, Bioanalytical Sciences",
+        "quoteEn": "Measuring free payload down to 20 pg/mL in 120 global sites requires acidified stabilizer tubes and immediate ice-bath centrifugation. Half the sites mess it up anyway and create ex-vivo linker cleavage outliers!",
+        "subtextZh": "生物分析部门对全球多中心冷链前处理失控导致假性游离载荷飙升深恶痛绝。",
+        "validConcernZh": "确实没必要在所有 600 例 III 期患者中全量做高难度三分析物密集采血，样本处理不当比不测更危险。",
+        "blindSpotZh": "但如果整个 III 期完全不测游离载荷和总抗体，一旦进入 BLA 审评，FDA 追问关键人群（尤其是肝肾损伤或 ILD 患者）中游离载荷的暴露-安全关系时将彻底无数据可答。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Global Clinical Lead, Oncology",
+        "quoteEn": "Why spend 8 months running a dedicated itraconazole DDI study in cancer patients when we can just exclude strong CYP3A4 inhibitors in the label? And shouldn't we push 6.4 mg/kg to get that extra 3% ORR?",
+        "subtextZh": "医学总监希望省掉 DDI 研究并追求最高表面 ORR，忽视了 DDI 限制的商业伤害与 ILD 致死风险。",
+        "validConcernZh": "在肿瘤患者中开展临床 DDI 试验招募难度确实高于健康受试者（因为细胞毒载荷不能给健康人用）。",
+        "blindSpotZh": "临床中肿瘤患者极常合并使用抗真菌药（伊曲康唑/伏立康唑）、大环内酯类或心血管 CYP3A 抑制剂；更重要的是，就像 Enhertu 实测证明的那样，由于 ADC 游离载荷呈“生成速率受限（Formation-Rate Limited）”特征，强效 CYP3A 抑制剂实际对 AUC 的增幅可能并不大（≤22%，如利托那韦 +22%、伊曲康唑 +18%），做一个小型单臂顺序 DDI 子研究就可能彻底解放说明书禁令！"
+      },
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "Global Trial Director, ClinOps",
+        "quoteEn": "Give me a clear, realistic sampling plan that sites can execute cleanly — otherwise protocol deviations will pile up during FDA BIMO inspection.",
+        "subtextZh": "ClinOps 需要可执行、低偏离率的落地设计。",
+        "validConcernZh": "与其在 120 家中心草率铺开高难度采血导致满屏偏离，不如集中资源在 15–20 家经验丰富的 Phase 1/2 级中心精准采集。",
+        "blindSpotZh": "需要临药帮忙把“监管必测子队列”与“常规中心精简采血”做结构化分层。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：全面妥协 — III 期只测 Intact ADC、跳过 DDI 直接在说明书禁用 CYP3A 抑制剂、选 6.4 mg/kg",
+        "summaryZh": "顺从各部门短期诉求，最大化省钱并追求 61% ORR。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "直接违背 FDA 2024 ADC 指南关于多分析物与载荷 DDI/器官损伤评估的明确要求；且 6.4 mg/kg 的 2% 致死性 ILD 在仅多 3% ORR 下极易遭到 FDA 剂量优化质疑。",
+        "scientificCritiqueZh": "放弃检测游离载荷后，无法在 BLA 解释中度肾损/肝损人群的毒性机制；盲目禁药导致临床用药极度受限。",
+        "crossFunctionalImpactZh": "看似省了 $1.8M，实则在 BLA 审评与商业化竞争中埋下致命隐患。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：全员重装 — 所有 120 家中心 600 例患者全做密集三分析物采血 + 独立大型 DDI 试验",
+        "summaryZh": "为绝对保险，不区分中心能力，全量执行最高规格生物分析采样。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "理论上满足法规，但实操中大量基层中心处理不当导致的体外接头脱落伪影，反而在审评时引来 FDA 对数据完整性的质疑！",
+        "scientificCritiqueZh": "PopPK 建模并不需要 600 例全部做高难度游离载荷密集采样，高度集中的高质量子队列统计效能远高于充满噪声的全量样本。",
+        "crossFunctionalImpactZh": "预算爆表、ClinOps 与 Bioanalytical 陷入无休止的方案偏离（Protocol Deviations）灾难。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：5.4 mg/kg 最优安全窗 + 分层生物分析子队列 + 肿瘤患者顺序单臂 DDI 临床研究 + 中度肾损强化监测",
+        "summaryZh": "（1）基于 E-R 权衡选定 5.4 mg/kg Q3W（保住 58% 高 ORR 同时大幅压低致死 ILD）；（2）在 III 期采用“全量稀疏 Intact ADC + 15–20 家精选中心（含肾/肝损富集亚组，n≈80–100）严格执行三分析物与标准化冷链处理”；（3）开展精简患者顺序 DDI 试验（Cycle 1 单用 ADC vs Cycle 2 合用伊曲康唑/利托那韦，n≈16–20）实测载荷 AUC 增幅以争取无 DDI 限制标签。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 契合 FDA 2024 ADC 终稿指南，并完美复刻 Enhertu 成功拿到“CYP3A/OATP 抑制剂无需调量”干净标签的监管策略。",
+        "scientificCritiqueZh": "既用高质量子队列守住了游离载荷与中度肾损 E-R 安全证据，又避免了低能力中心的体外裂解噪声，还用极低样本量回答了 DDI 核心问题。",
+        "crossFunctionalImpactZh": "把生物分析成本削减 ~75% 满足预算要求，让 ClinOps 只需重点培训 15–20 家核心站点，并用临床实测 DDI 数据帮 Commercial 卸掉合用禁忌枷锁！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "adc_multianalyte",
+    "simulatorTitleZh": "ADC 三分析物（Intact ADC / Total Ab / Free Payload）PK、DDI 与 ILD 安全窗模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：验证 Enhertu 式强效 CYP3A 抑制剂（+22%）vs 强清除受阻（2.0×）的差异",
+        "instructionZh": "保持剂量 5.4 mg/kg、DAR = 8，先将 CYP3A DDI 因子设为 1.22（模拟 Enhertu 临床实测 <22% 增幅），再拉高至 2.0 对比游离载荷 Cycle 3 AUC 与 Grade ≥3 中性粒细胞减少/ILD 风险跃升。",
+        "takeawayZh": "只有实测 DDI 幅度明确处于窄安全窗容忍度以内（如 <22%），监管才能放心豁免合用限制；若抑制导致载荷暴露翻倍，则毒性风险急剧恶化必须调量或禁用！"
+      },
+      {
+        "title": "实验 2：拆解“中度肾损下 Intact ADC 不变但毒性升高”之谜",
+        "instructionZh": "保持剂量 5.4 mg/kg，将肾功能载荷清除因子从 1.0 降至 0.65（中度肾损），观察 Intact ADC 曲线几乎纹丝不动，但游离载荷暴露与 ILD/骨髓抑制风险显著抬升；再尝试把剂量推至 6.4 mg/kg 观察 ILD 风险叠加。",
+        "takeawayZh": "直观揭示了为何“只测 Intact ADC”会完全瞎掉——大分子抗体本身不经肾滤过，但小分子游离载荷受肾排泄或肝代谢受阻影响显著！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "ADC 偶联-脱偶联-游离载荷级联微分方程",
+        "latex": "\\frac{dA_{\\text{ADC}}}{dt} = -(k_{\\text{el,ADC}} + k_{\\text{dec}})A_{\\text{ADC}}, \\quad \\frac{dA_{\\text{pay}}}{dt} = \\text{DAR}\\frac{\\text{MW}_{\\text{pay}}}{\\text{MW}_{\\text{mAb}}}(k_{\\text{dec}} + f_{\\text{cat}} k_{\\text{el,ADC}})A_{\\text{ADC}} - \\frac{\\text{CL}_{\\text{pay,eff}}}{V_{\\text{pay}}}A_{\\text{pay}}",
+        "variablesZh": [
+          "k_{\\text{dec}}：血浆内接头非特异性脱偶联速率常数（决定循环中游离载荷的早期释放及总抗体与完整 ADC 的分离度）",
+          "\\text{DAR}：平均药物抗体偶联比（Drug-to-Antibody Ratio）",
+          "\\text{CL}_{\\text{pay,eff}}：受 CYP3A4 抑制剂（DDI）及肝/肾功能状态共同调制的游离载荷有效清除率"
+        ],
+        "interpretationZh": "游离载荷的稳态循环浓度表现为“生成速率受限（Formation-Rate Limited）”动力学：其表观终末半衰期紧跟完整 ADC（数天），但暴露量幅值（AUC）反比于载荷自身清除率 CL_pay！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "ADC 联合完整抗体 + 游离载荷同步 PopPK 模型（$DES 核心片段）",
+        "purposeZh": "在 BLA 申报中同时拟合完整 ADC（µg/mL）与游离载荷（ng/mL），定量评估肾/肝损伤及 DDI 协变量对载荷清除率 CL_PAY 的影响。",
+        "code": "$SUBROUTINES ADVAN13 TOL=6\n$MODEL COMP=(ADC) COMP=(PERIPH) COMP=(PAYLOAD)\n$PK\n  CL_ADC  = THETA(1) * (WT/70)**THETA(6) * EXP(ETA(1))\n  V1_ADC  = THETA(2) * (WT/70)**THETA(7) * EXP(ETA(2))\n  KDEC    = THETA(3) * EXP(ETA(3))\n  Q_ADC   = THETA(10)\n  V2_ADC  = THETA(11)\n  K12     = Q_ADC / V1_ADC\n  K21     = Q_ADC / V2_ADC\n  ; Payload clearance modulated by CYP3A4 inhibitor (DDIFLG) & Moderate Renal Impairment (MODRI)\n  CL_PAY  = THETA(4) * (1 + THETA(8)*DDIFLG) * (1 + THETA(9)*MODRI) * EXP(ETA(4))\n  V_PAY   = THETA(5)\n  RATIO   = 8.0 * (493.5 / 150000.0) ; DAR=8 mass conversion\n$DES\n  DADT(1) = -(CL_ADC/V1_ADC + KDEC)*A(1) - K12*A(1) + K21*A(2)\n  DADT(2) =  K12*A(1) - K21*A(2)\n  DADT(3) =  RATIO*(KDEC + 0.35*CL_ADC/V1_ADC)*A(1) - (CL_PAY/V_PAY)*A(3)"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "ADC 是“大分子外壳 + 小分子毒弹”的复合模态，必须用双视角统筹临床药理战略：用大分子思维管完整 ADC/总抗体分布与免疫原性，用小分子思维管游离载荷的 CYP/转运体 DDI、肝肾损伤与 QTc，并用精准分层采血平衡数据质量与全球临床运营成本。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 执行 FDA ADC 指南三分析物分层采样策略",
+        "detailZh": "Phase 1/2 全量测定 Intact ADC、Total Ab 与 Unconjugated Payload（建立全血浆稳态曲线与 DAR 随时间衰减特征）；Phase 3 则在全员保留稀疏 Intact ADC 基础上，精选 15–20 家高质控中心（含肝肾损富集人群）严格执行带酸化稳定剂+冰浴离心规范的三分析物子研究。",
+        "deliverable": "Tiered Phase 3 Bioanalytical & PK Sampling Strategy Plan"
+      },
+      {
+        "stepTitle": "2. 开展患者单臂顺序 DDI 研究（避免健康人伦理障碍）",
+        "detailZh": "由于细胞毒载荷无法用于健康志愿者，采用肿瘤患者单臂设计（如 Cycle 1 单用 ADC 测基线 PK，Cycle 2 起合用强效 CYP3A/OATP 抑制剂如伊曲康唑或利托那韦测合用 PK，或平行队列设计），用 ~16–20 例实测数据敲定标签无限制或精准调量建议。",
+        "deliverable": "Dedicated Oncology Patient Payload DDI Sub-study Protocol"
+      },
+      {
+        "stepTitle": "3. 整合暴露-ILD/骨髓抑制模型锁定 5.4 mg/kg 与肾损监测标签",
+        "detailZh": "对完整 ADC 与游离载荷分别建模评估 Grade ≥3 中性粒细胞减少及任何级别/致死性 ILD 的暴露-风险斜率，并明确中度肾损（CLcr 30–59）患者加强肺部症状与影像监测（而非盲目排除导致丧失临床可及性）。",
+        "deliverable": "ADC Exposure-Safety Report & USPI Sections 2, 5 (ILD Boxed Warning), 7 & 8.6 Draft"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照 Enhertu (BLA 761139) 审评先例：Daiichi Sankyo/AZ 全程表征了三大分析物，并通过临床 DDI 试验证明强效 CYP3A/OATP 抑制剂仅令游离 DXd 稳态 AUC0-17d 增幅 ≤22%（利托那韦 +22%、伊曲康唑 +18%），成功说服 FDA 在说明书中豁免 CYP3A/P-gp/OATP 抑制剂剂量调整；而在剂量与安全端，FDA 严格审视了 ILD 暴露-风险及中度肾损下更高低级别 ILD 发生率，最终确定乳腺癌 5.4 mg/kg Q3W、黑框警告 Grade ≥2 ILD 永久停药，并在 Section 8.6 写入中度肾损密切监测条款。",
+    "relatedPrecedentIds": ["P04-TRASTUZUMAB-DERUXTECAN"],
+    "relatedGuidanceIds": ["G07-FDA-ADC-2024", "G03-FDA-OPTIMUS-2024", "G11-FDA-RENAL-2024"]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Bioanalytical",
+        "objectiveZh": "既避免全球 120 家中心泛滥采血产生体外脱落假象，又保住 BLA 必需的游离载荷数据",
+        "whatToSayEn": "You're right that rolling out acidified payload tubes to 120 community sites will create ex-vivo cleavage artifacts. Instead of dropping free payload completely — which violates the March 2024 FDA ADC guidance — let's restrict the full 3-analyte panel to 15–20 vetted Phase 1-capable sites (target n=80–100 including renal/hepatic subgroups) where we can audit ice-bath processing compliance.",
+        "whyItWorksZh": "把生物分析团队最大的痛点（基层站点前处理失控）转化为共同推动“精选子队列”的强力理由。",
+        "pitfallToAvoidZh": "不要把生物分析当成纯外包测试部门，必须在锁方案前共同验收采血前处理稳定性验证（Bench-top & Whole-blood Stability）。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "说服医学总监不要一刀切禁用 CYP3A 抑制剂，且理性接受 5.4 mg/kg 替代 6.4 mg/kg",
+        "whatToSayEn": "Banning all CYP3A4 inhibitors in the label sounds easy today, but it will restrict oncologists using azole antifungals or common comedications in real-world practice. Look at Enhertu's FDA review: because free payload is formation-rate limited, a small 18-patient oncology DDI study showed ≤22% AUC change (22% ritonavir, 18% itraconazole) and won a completely clean DDI label! Meanwhile, moving from 6.4 to 5.4 mg/kg preserves 58% ORR while cutting fatal ILD risk 4-fold.",
+        "whyItWorksZh": "用 Enhertu 这一重磅竞品/标杆的真实 FDA 审评红利说话，既展示了商业价值，又捍卫了患者安全。",
+        "pitfallToAvoidZh": "不要只说“指南要求做 DDI”，而要说明“做 DDI 是为了帮产品拿掉说明书里的合用黑条（Clean Label）”。"
+      },
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "落实分层采血中心遴选与样本冷链质控闭环",
+        "whatToSayEn": "By limiting the 3-analyte intensive processing to 18 tier-1 sites, we eliminate stabilizer-tube logistics across >100 sites and save ~$1.3M while staying 100% inspection-ready for FDA BLA review.",
+        "whyItWorksZh": "直接帮 ClinOps 省下大笔运营预算并大幅降低 BIMO 核查偏离风险。",
+        "pitfallToAvoidZh": "确保入选子研究的 18 家中心覆盖足够的肾功能不全和不同体重/人种患者，避免子队列代表性偏差。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "ADC Phase 3 Tiered Multi-Analyte Bioanalytical & PK Sub-study Specification",
+      "templateType": "Clinical Pharmacology Development Plan (CPDP) / Protocol Section",
+      "contentEn": "Tiered Bioanalytical Sampling Architecture (Aligned with FDA ADC Clinical Pharmacology Guidance, March 2024):\n\n• Tier 1 — All Global Sites (N ≈ 500): Sparse PK sampling for Intact ADC only (Cycle 1 pre-dose, EOI, Day 8; Cycles 2, 4, 6 pre-dose & EOI) plus paired ADA/NAb sampling prior to dosing. Standard serum processing.\n• Tier 2 — Selected Qualified Sub-study Sites (18 Sites, Target n = 90, enriched for Moderate Renal Impairment [CLcr 30–59 mL/min] and Mild/Moderate Hepatic Impairment): Full 3-analyte panel — Intact ADC, Total Antibody, and Unconjugated Payload (validated LC-MS/MS LLOQ ≤ 20 pg/mL) collected in pre-chilled stabilizer tubes with mandatory ≤15-min refrigerated centrifugation to prevent ex-vivo linker cleavage.\n• Dedicated Payload DDI Sub-study (n = 18–20 patients): Sequential design evaluating unconjugated payload Cmax and AUC0-21d with vs. without strong CYP3A4/OATP inhibitor (itraconazole/ritonavir) to inform USPI Section 7.",
+      "usageNotesZh": "可直接放入 ADC 项目的 Clinical Pharmacology Development Plan (CPDP) 或 Phase 3 临床方案 Synopsis 中用于 GDT 审批。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C03-1",
+      "title": "FDA Final Guidance: Clinical Pharmacology Considerations for Antibody-Drug Conjugates",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2024,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-antibody-drug-conjugates"
+    },
+    {
+      "id": "CIT-C03-2",
+      "title": "FDA Clinical Pharmacology Review: Enhertu (fam-trastuzumab deruxtecan-nxki), BLA 761139",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA Drugs@FDA",
+      "year": 2019,
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/761139Orig1s000ClinPharmR.pdf"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-26"
+}
