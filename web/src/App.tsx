@@ -1,17 +1,33 @@
 import React, { useEffect, useState } from 'react';
-import { BookMarked, Compass, FlaskConical, GraduationCap, ShieldCheck } from 'lucide-react';
+import {
+  BookMarked,
+  Compass,
+  FlaskConical,
+  FolderKanban,
+  Gamepad2,
+  GraduationCap,
+  ShieldCheck,
+} from 'lucide-react';
+import type { DevelopmentPhase } from '@library/schema/schemas';
+import type { TrackId } from './data/curriculumTracks';
 import { LifecycleMapView } from './pages/LifecycleMapView';
+import { CaseCatalogView } from './pages/CaseCatalogView';
+import { CampaignSimulatorView } from './pages/CampaignSimulatorView';
 import { CaseStudioView } from './pages/CaseStudioView';
 import { SandboxLabView } from './pages/SandboxLabView';
 import { KnowledgeVaultView } from './pages/KnowledgeVaultView';
 
-type NavTab = 'map' | 'studio' | 'sandbox' | 'vault';
+type NavTab = 'map' | 'catalog' | 'campaign' | 'studio' | 'sandbox' | 'vault';
 
 const STORAGE_KEY = 'pmx_edu_completed_cases_v1';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<NavTab>('map');
   const [activeCaseId, setActiveCaseId] = useState<string>('C01');
+  const [catalogInitTrack, setCatalogInitTrack] = useState<TrackId | 'ALL'>('ALL');
+  const [catalogInitPhase, setCatalogInitPhase] = useState<DevelopmentPhase | 'ALL'>('ALL');
+  const [catalogKey, setCatalogKey] = useState<number>(0);
+
   const [completedCaseIds, setCompletedCaseIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -35,6 +51,14 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCatalog = (opts?: { track?: TrackId | 'ALL'; phase?: DevelopmentPhase | 'ALL' }) => {
+    setCatalogInitTrack(opts?.track ?? 'ALL');
+    setCatalogInitPhase(opts?.phase ?? 'ALL');
+    setCatalogKey((k) => k + 1);
+    setTab('catalog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleToggleComplete = (caseId: string) => {
     setCompletedCaseIds((prev) =>
       prev.includes(caseId) ? prev.filter((id) => id !== caseId) : [...prev, caseId]
@@ -44,7 +68,7 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Top Sticky Executive Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             onClick={() => setTab('map')}
@@ -71,7 +95,20 @@ export const App: React.FC = () => {
               active={tab === 'map'}
               onClick={() => setTab('map')}
               icon={Compass}
-              label="全生命周期地图"
+              label="总览首页"
+            />
+            <NavButton
+              active={tab === 'catalog'}
+              onClick={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
+              icon={FolderKanban}
+              label="分类案例库 (18)"
+            />
+            <NavButton
+              active={tab === 'campaign'}
+              onClick={() => setTab('campaign')}
+              icon={Gamepad2}
+              label="定量模拟盘"
+              accent
             />
             <NavButton
               active={tab === 'studio'}
@@ -83,13 +120,13 @@ export const App: React.FC = () => {
               active={tab === 'sandbox'}
               onClick={() => setTab('sandbox')}
               icon={FlaskConical}
-              label="定量模拟实验室"
+              label="定量实验室"
             />
             <NavButton
               active={tab === 'vault'}
               onClick={() => setTab('vault')}
               icon={BookMarked}
-              label="本地法规与档案库"
+              label="法规档案库"
             />
           </nav>
         </div>
@@ -100,17 +137,28 @@ export const App: React.FC = () => {
         {tab === 'map' && (
           <LifecycleMapView
             completedCaseIds={completedCaseIds}
-            onSelectCase={handleOpenCase}
+            onOpenCatalog={handleOpenCatalog}
+            onLaunchCampaign={() => setTab('campaign')}
             onNavigateTab={setTab}
           />
         )}
+        {tab === 'catalog' && (
+          <CaseCatalogView
+            key={catalogKey}
+            completedCaseIds={completedCaseIds}
+            initialTrack={catalogInitTrack}
+            initialPhase={catalogInitPhase}
+            onSelectCase={handleOpenCase}
+          />
+        )}
+        {tab === 'campaign' && <CampaignSimulatorView />}
         {tab === 'studio' && (
           <CaseStudioView
             caseId={activeCaseId}
             completedCaseIds={completedCaseIds}
             onSelectCase={setActiveCaseId}
             onToggleComplete={handleToggleComplete}
-            onBackToMap={() => setTab('map')}
+            onBackToMap={() => setTab('catalog')}
           />
         )}
         {tab === 'sandbox' && <SandboxLabView onOpenCase={handleOpenCase} />}
@@ -122,11 +170,11 @@ export const App: React.FC = () => {
           <div className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             <span>
-              PMx_edu — 本地权威知识库驱动 · 四重严谨复核保障（仅供参考教学与培训，不替代具体监管递交法律意见）
+              PMx_edu — 本地权威知识库驱动 · 70 项独立核查记录保障（仅供临床药理教学与培训）
             </span>
           </div>
           <span className="font-mono text-[11px] text-slate-400">
-            Wave 1 + Wave 2 Complete (12 Cases · 7 Modalities) · ICH M12 / E11A / Project Optimus / ICH M15
+            Wave 1–3 Complete (18 Cases · 16 Simulators · Quantitative Campaign War Room · 26 Guidances)
           </span>
         </div>
       </footer>
@@ -139,12 +187,17 @@ const NavButton: React.FC<{
   onClick: () => void;
   icon: React.FC<{ className?: string }>;
   label: string;
-}> = ({ active, onClick, icon: Icon, label }) => (
+  accent?: boolean;
+}> = ({ active, onClick, icon: Icon, label, accent }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
       active
-        ? 'bg-white text-pharma-800 shadow-sm'
+        ? accent
+          ? 'bg-slate-900 text-amber-300 shadow-sm'
+          : 'bg-white text-pharma-800 shadow-sm'
+        : accent
+        ? 'text-amber-900 bg-amber-100/70 hover:bg-amber-200/70'
         : 'text-slate-600 hover:text-slate-900'
     }`}
   >

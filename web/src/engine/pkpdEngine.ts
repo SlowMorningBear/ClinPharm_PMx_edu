@@ -1326,3 +1326,304 @@ export function evaluateOrganImpairmentLabeling(
 
   return { rows };
 }
+
+// ============================================================================
+// 13. C13: PROTAC Catalytic Degrader — Ternary Hook Effect & Target Resynthesis
+// ============================================================================
+
+export interface ProtacInput {
+  dose_mg: number; // Oral QD dose (e.g., 200 mg)
+  foodMultiplier: number; // 1.0 fasted vs 1.8 fed (bRo5 solubility boost)
+  targetResynthHalfLife_hr: number; // Protein turnover t1/2 (hr), e.g., 24-72 hr
+  kdTarget_nM: number; // POI binding Kd (nM), e.g., 10 nM
+  kdE3_nM: number; // E3 ligase (CRBN/VHL) binding Kd (nM), e.g., 250 nM
+  cooperativityAlpha: number; // Ternary cooperativity alpha (1-20)
+}
+
+export interface ProtacResult {
+  cmax_nM: number;
+  hookPeakConc_nM: number;
+  troughTargetDegradationPct: number;
+  maxTargetDegradationPct: number;
+  inHookZone: boolean;
+  series: Array<{
+    hour: number;
+    conc_nM: number;
+    targetRemainingPct: number;
+    ternaryDrivePct: number;
+  }>;
+}
+
+export function simulateProtacDegrader(input: ProtacInput): ProtacResult {
+  // 1-cmt oral PK (MW ~750 Da, V/F = 300 L, t1/2 = 12 hr, ka = 0.6/hr) over 7 days (168 hr)
+  const kel = Math.LN2 / 12; // 1/hr
+  const ka = 0.6; // 1/hr
+  const vF_L = 300;
+  // Convert mg/L to nM for MW = 750 g/mol: 1 mg/L = 1333.33 nM
+  const mgLtoNm = 1000 / 0.75;
+  const kdeg = Math.LN2 / input.targetResynthHalfLife_hr; // 1/hr baseline protein turnover
+  const kcatMax = 0.45; // 1/hr max catalytic ubiquitination/degradation rate
+
+  // Ternary complex hook function normalized to its peak at C_hook = sqrt(Kd_T * Kd_E3)
+  const hookPeakConc_nM = Math.sqrt(input.kdTarget_nM * input.kdE3_nM);
+  const evalTernary = (c: number) => {
+    const a = c / input.kdTarget_nM;
+    const b = c / input.kdE3_nM;
+    // Classic bell-shaped ternary equilibrium normalized to its peak at sqrt(Kd_POI * Kd_E3):
+    const bell = (a / ((1 + a) * (1 + b))) * Math.sqrt(input.cooperativityAlpha);
+    const bellPeak =
+      ((hookPeakConc_nM / input.kdTarget_nM) /
+        ((1 + hookPeakConc_nM / input.kdTarget_nM) * (1 + hookPeakConc_nM / input.kdE3_nM))) *
+      Math.sqrt(input.cooperativityAlpha);
+    return Math.min(1.0, bell / Math.max(bellPeak, 1e-9));
+  };
+
+  const dt = 0.25; // hr
+  const totalHr = 168; // 7 QD doses
+  const steps = Math.round(totalHr / dt);
+  const doseIntervalSteps = Math.round(24 / dt);
+
+  let gut = 0;
+  let cent = 0;
+  let target = 100; // % baseline target protein
+  let cmax = 0;
+  let minTargetLastDay = 100;
+  let maxTargetLastDay = 0;
+  const series: ProtacResult['series'] = [];
+
+  for (let s = 0; s <= steps; s++) {
+    const hr = s * dt;
+    if (s % doseIntervalSteps === 0 && s < steps) {
+      gut += input.dose_mg * input.foodMultiplier;
+    }
+    const conc_nM = (cent / vF_L) * mgLtoNm;
+    const ternary = evalTernary(conc_nM);
+    if (hr >= 144) {
+      cmax = Math.max(cmax, conc_nM);
+      minTargetLastDay = Math.min(minTargetLastDay, target);
+      maxTargetLastDay = Math.max(maxTargetLastDay, target);
+    }
+    if (s % 4 === 0) {
+      series.push({
+        hour: Number(hr.toFixed(1)),
+        conc_nM: Number(conc_nM.toFixed(1)),
+        targetRemainingPct: Number(target.toFixed(1)),
+        ternaryDrivePct: Number((ternary * 100).toFixed(1)),
+      });
+    }
+
+    // RK4 step
+    const deriv = (g: number, cAmt: number, tProt: number) => {
+      const cNm = (cAmt / vF_L) * mgLtoNm;
+      const tern = evalTernary(cNm);
+      const dG = -ka * g;
+      const dC = ka * g - kel * cAmt;
+      const dT = kdeg * 100 - (kdeg + kcatMax * tern) * tProt;
+      return [dG, dC, dT] as const;
+    };
+    const [k1g, k1c, k1t] = deriv(gut, cent, target);
+    const [k2g, k2c, k2t] = deriv(gut + 0.5 * dt * k1g, cent + 0.5 * dt * k1c, target + 0.5 * dt * k1t);
+    const [k3g, k3c, k3t] = deriv(gut + 0.5 * dt * k2g, cent + 0.5 * dt * k2c, target + 0.5 * dt * k2t);
+    const [k4g, k4c, k4t] = deriv(gut + dt * k3g, cent + dt * k3c, target + dt * k3t);
+    gut = Math.max(0, gut + (dt / 6) * (k1g + 2 * k2g + 2 * k3g + k4g));
+    cent = Math.max(0, cent + (dt / 6) * (k1c + 2 * k2c + 2 * k3c + k4c));
+    target = Math.max(2, Math.min(100, target + (dt / 6) * (k1t + 2 * k2t + 2 * k3t + k4t)));
+  }
+
+  return {
+    cmax_nM: Number(cmax.toFixed(1)),
+    hookPeakConc_nM: Number(hookPeakConc_nM.toFixed(1)),
+    troughTargetDegradationPct: Number((100 - maxTargetLastDay).toFixed(1)),
+    maxTargetDegradationPct: Number((100 - minTargetLastDay).toFixed(1)),
+    inHookZone: cmax > hookPeakConc_nM * 3.0,
+    series,
+  };
+}
+
+// ============================================================================
+// 14. C14: Targeted Alpha Therapy (Ac-225) — RBE=5 & Recoil Daughter Kidney Dose
+// ============================================================================
+
+export interface AlphaTatInput {
+  activityPerCycle_MBq: number; // e.g., 8 MBq (~100 kBq/kg for 80 kg)
+  cycles: number; // e.g., 4 cycles Q8W
+  recoilKidneyRedistPct: number; // % of recoiled Bi-213/Fr-221 daughters trapped in renal cortex (e.g., 35%)
+  rbeFactor: number; // Relative Biological Effectiveness for high-LET alpha (typically 5)
+}
+
+export interface AlphaTatResult {
+  kidneyPhysicalDose_Gy: number;
+  kidneyRbeDose_SvEq: number;
+  salivaryRbeDose_SvEq: number;
+  tumorRbeDose_SvEq: number;
+  severeXerostomiaRiskPct: number;
+  lateNephropathyAlert: boolean;
+  organComparison: Array<{
+    organ: string;
+    parentDose_SvEq: number;
+    recoilDaughterDose_SvEq: number;
+    total_SvEq: number;
+  }>;
+}
+
+export function simulateAlphaTatRecoil(input: AlphaTatInput): AlphaTatResult {
+  // Illustrative Ac-225-PSMA-617 dosimetry benchmarks (Kratochwil et al., JNM 2017):
+  // Parent + retained chain kidney ~0.12 Gy/MBq physical -> ~0.60 Sv_RBE5/MBq;
+  // Recoil daughter Bi-213 adds additional renal burden scaled by recoilKidneyRedistPct
+  const totalMBq = input.activityPerCycle_MBq * input.cycles;
+  const parentKidneyPhys = totalMBq * 0.11;
+  const recoilKidneyPhys = totalMBq * 0.14 * (input.recoilKidneyRedistPct / 100);
+  const kidneyPhysicalDose_Gy = parentKidneyPhys + recoilKidneyPhys;
+  const kidneyRbeDose_SvEq = kidneyPhysicalDose_Gy * input.rbeFactor;
+
+  const salivaryParentRbe = totalMBq * 0.44 * input.rbeFactor; // ~2.2 Sv_RBE5/MBq
+  const salivaryRecoilRbe = totalMBq * 0.04 * input.rbeFactor;
+  const salivaryRbeDose_SvEq = salivaryParentRbe + salivaryRecoilRbe;
+
+  const tumorParentRbe = totalMBq * 1.15 * input.rbeFactor;
+  const tumorRecoilLoss = tumorParentRbe * (1 - 0.25 * (input.recoilKidneyRedistPct / 100));
+
+  const severeXerostomiaRiskPct = Math.min(98, (1 / (1 + Math.exp(-(0.12 * (salivaryRbeDose_SvEq - 32))))) * 100);
+
+  return {
+    kidneyPhysicalDose_Gy: Number(kidneyPhysicalDose_Gy.toFixed(2)),
+    kidneyRbeDose_SvEq: Number(kidneyRbeDose_SvEq.toFixed(1)),
+    salivaryRbeDose_SvEq: Number(salivaryRbeDose_SvEq.toFixed(1)),
+    tumorRbeDose_SvEq: Number(tumorRecoilLoss.toFixed(1)),
+    severeXerostomiaRiskPct: Number(severeXerostomiaRiskPct.toFixed(1)),
+    lateNephropathyAlert: kidneyRbeDose_SvEq > 23.0,
+    organComparison: [
+      {
+        organ: 'Kidneys',
+        parentDose_SvEq: Number((parentKidneyPhys * input.rbeFactor).toFixed(1)),
+        recoilDaughterDose_SvEq: Number((recoilKidneyPhys * input.rbeFactor).toFixed(1)),
+        total_SvEq: Number(kidneyRbeDose_SvEq.toFixed(1)),
+      },
+      {
+        organ: 'Salivary Glands',
+        parentDose_SvEq: Number(salivaryParentRbe.toFixed(1)),
+        recoilDaughterDose_SvEq: Number(salivaryRecoilRbe.toFixed(1)),
+        total_SvEq: Number(salivaryRbeDose_SvEq.toFixed(1)),
+      },
+      {
+        organ: 'Tumor Lesions',
+        parentDose_SvEq: Number(tumorRecoilLoss.toFixed(1)),
+        recoilDaughterDose_SvEq: 0,
+        total_SvEq: Number(tumorRecoilLoss.toFixed(1)),
+      },
+    ],
+  };
+}
+
+// ============================================================================
+// 15. C15: Oncology rHuPH20 SC Bridging — Ctrough & Cavg Non-Inferiority (≥0.80)
+// ============================================================================
+
+export interface ScRhuph20Input {
+  scDose_mg: number; // e.g., 1200 mg SC Q4W (Opdivo Qvantig style)
+  scBioavailability: number; // e.g., 0.72
+  ivRefDose_mg: number; // Equivalent 4-week IV reference (e.g., 480 mg Q4W)
+  sampleSizePerArm: number; // Randomized PK NI trial N/arm (e.g., 200)
+  pkCvPct: number; // Inter-subject CV% on Ctrough (~35-45%)
+}
+
+export interface ScRhuph20Result {
+  cavgGmr: number;
+  cavgLower90: number;
+  ctroughGmr: number;
+  ctroughLower90: number;
+  passesCoPrimaryNi: boolean;
+  metrics: Array<{
+    endpoint: string;
+    gmr: number;
+    lower90: number;
+    upper90: number;
+  }>;
+}
+
+export function evaluateScRhuph20Bridge(input: ScRhuph20Input): ScRhuph20Result {
+  // Steady-state Cavg ratio = (F_sc * D_sc) / D_iv_4wk; SC slower absorption boosts Ctrough relative to Cavg by ~1.12x!
+  const cavgGmr = (input.scBioavailability * input.scDose_mg) / input.ivRefDose_mg;
+  const ctroughGmr = cavgGmr * 1.12;
+
+  // Log-scale standard error for two-group parallel PK NI study: SE = sqrt(2/N) * sqrt(ln(1 + CV^2))
+  const sigmaLog = Math.sqrt(Math.log(1 + (input.pkCvPct / 100) ** 2));
+  const seLog = Math.sqrt(2 / input.sampleSizePerArm) * sigmaLog;
+  const z95 = 1.6448536269514722;
+
+  const cavgLower90 = cavgGmr * Math.exp(-z95 * seLog);
+  const cavgUpper90 = cavgGmr * Math.exp(z95 * seLog);
+  const ctroughLower90 = ctroughGmr * Math.exp(-z95 * seLog * 1.08);
+  const ctroughUpper90 = ctroughGmr * Math.exp(z95 * seLog * 1.08);
+
+  return {
+    cavgGmr: Number(cavgGmr.toFixed(3)),
+    cavgLower90: Number(cavgLower90.toFixed(3)),
+    ctroughGmr: Number(ctroughGmr.toFixed(3)),
+    ctroughLower90: Number(ctroughLower90.toFixed(3)),
+    passesCoPrimaryNi: cavgLower90 >= 0.8 && ctroughLower90 >= 0.8,
+    metrics: [
+      {
+        endpoint: 'Cavg,d28 (SC / IV)',
+        gmr: Number(cavgGmr.toFixed(3)),
+        lower90: Number(cavgLower90.toFixed(3)),
+        upper90: Number(cavgUpper90.toFixed(3)),
+      },
+      {
+        endpoint: 'Ctrough,ss (SC / IV)',
+        gmr: Number(ctroughGmr.toFixed(3)),
+        lower90: Number(ctroughLower90.toFixed(3)),
+        upper90: Number(ctroughUpper90.toFixed(3)),
+      },
+    ],
+  };
+}
+
+// ============================================================================
+// 16. C17: Food Effect & FFP-to-Commercial Tablet Relative BA Bridging
+// ============================================================================
+
+export interface FoodRbaInput {
+  tabletFrelVsFfp: number; // Commercial tablet F_rel vs Phase 1 FFP capsule (e.g., 1.35)
+  lowFatFoodFactor: number; // Low-fat meal AUC multiplier (e.g., 2.4)
+  highFatFoodFactor: number; // High-fat meal AUC multiplier (e.g., 3.8)
+  safetyCeilingRatio: number; // Max safe AUC ratio relative to fasted FFP reference (e.g., 4.5)
+  efficacyFloorRatio: number; // Min effective AUC ratio (e.g., 1.8)
+}
+
+export interface FoodRbaResult {
+  recommendedLabelStrategy: 'TAKE_FASTED' | 'TAKE_WITH_MEAL' | 'NO_FOOD_RESTRICTION' | 'REFORMULATE_OR_DOSE_ADJUST';
+  scenarios: Array<{
+    scenario: string;
+    aucRatio: number;
+    withinWindow: boolean;
+  }>;
+}
+
+export function evaluateFoodAndFormulationBridge(input: FoodRbaInput): FoodRbaResult {
+  const fastedFfp = 1.0;
+  const fastedTab = input.tabletFrelVsFfp;
+  const lowFatTab = input.tabletFrelVsFfp * input.lowFatFoodFactor;
+  const highFatTab = input.tabletFrelVsFfp * input.highFatFoodFactor;
+
+  const scenarios = [
+    { scenario: 'FFP Capsule (Fasted Ref)', aucRatio: Number(fastedFfp.toFixed(2)), withinWindow: fastedFfp >= input.efficacyFloorRatio && fastedFfp <= input.safetyCeilingRatio },
+    { scenario: 'Commercial Tablet (Fasted)', aucRatio: Number(fastedTab.toFixed(2)), withinWindow: fastedTab >= input.efficacyFloorRatio && fastedTab <= input.safetyCeilingRatio },
+    { scenario: 'Commercial Tablet (Low-Fat Meal)', aucRatio: Number(lowFatTab.toFixed(2)), withinWindow: lowFatTab >= input.efficacyFloorRatio && lowFatTab <= input.safetyCeilingRatio },
+    { scenario: 'Commercial Tablet (High-Fat Meal)', aucRatio: Number(highFatTab.toFixed(2)), withinWindow: highFatTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio },
+  ];
+
+  let strategy: FoodRbaResult['recommendedLabelStrategy'] = 'REFORMULATE_OR_DOSE_ADJUST';
+  if (fastedTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio && highFatTab / fastedTab <= 1.25) {
+    strategy = 'NO_FOOD_RESTRICTION';
+  } else if (lowFatTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio && lowFatTab / Math.max(fastedTab, 0.1) > 1.5) {
+    strategy = 'TAKE_WITH_MEAL';
+  } else if (fastedTab >= input.efficacyFloorRatio && fastedTab <= input.safetyCeilingRatio && highFatTab > input.safetyCeilingRatio) {
+    strategy = 'TAKE_FASTED';
+  }
+
+  return {
+    recommendedLabelStrategy: strategy,
+    scenarios,
+  };
+}

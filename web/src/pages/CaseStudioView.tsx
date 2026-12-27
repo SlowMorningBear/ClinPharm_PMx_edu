@@ -92,7 +92,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          返回全生命周期地图
+          返回分类案例库
         </button>
 
         <div className="flex flex-wrap items-center gap-1.5">

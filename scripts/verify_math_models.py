@@ -82,11 +82,24 @@ def verify_pediatric_py(inp):
 
 def verify_organ_impairment_py(inp):
     f_hep = 1.0 - inp["feRenal"]
-    # Severe HI: renalRetain=0.95, hepaticRetain=0.25, fuRatio = fuImpaired/fuNormal
     cl_tot = inp["feRenal"] * 0.95 + f_hep * 0.25
     tot_ratio = 1.0 / cl_tot
     unb_ratio = tot_ratio * (inp["fuImpaired"] / inp["fuNormal"])
     return {"severe_hi_total": tot_ratio, "severe_hi_unbound": unb_ratio}
+
+
+def verify_alpha_tat_py(inp):
+    total_mbq = inp["activityPerCycle_MBq"] * inp["cycles"]
+    phys_kid = total_mbq * (0.11 + 0.14 * (inp["recoilKidneyRedistPct"] / 100.0))
+    return {"kidney_phys": phys_kid, "kidney_rbe": phys_kid * inp["rbeFactor"]}
+
+
+def verify_sc_ni_py(inp):
+    cavg_gmr = (inp["scBioavailability"] * inp["scDose_mg"]) / inp["ivRefDose_mg"]
+    sigma_log = math.sqrt(math.log(1.0 + (inp["pkCvPct"] / 100.0) ** 2))
+    se_log = math.sqrt(2.0 / inp["sampleSizePerArm"]) * sigma_log
+    z95 = 1.6448536269514722
+    return {"cavg_gmr": cavg_gmr, "cavg_lower90": cavg_gmr * math.exp(-z95 * se_log)}
 
 
 def main():
@@ -127,6 +140,13 @@ def main():
             "standardDose_mg": 200.0, "feRenal": 0.20, "fuNormal": 0.05,
             "fuImpaired": 0.08, "safetyCeilingMultiplier": 2.0, "efficacyFloorMultiplier": 0.65,
         },
+        "alpha": {
+            "activityPerCycle_MBq": 8.0, "cycles": 4, "recoilKidneyRedistPct": 35.0, "rbeFactor": 5.0,
+        },
+        "scni": {
+            "scDose_mg": 1200.0, "scBioavailability": 0.72, "ivRefDose_mg": 480.0,
+            "sampleSizePerArm": 200, "pkCvPct": 40.0,
+        },
     }
 
     ts_runner = f"""
@@ -139,6 +159,8 @@ import {{
   simulateCnsAriaScBridge,
   simulatePediatricWeightTiers,
   evaluateOrganImpairmentLabeling,
+  simulateAlphaTatRecoil,
+  evaluateScRhuph20Bridge,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
@@ -150,6 +172,8 @@ console.log(JSON.stringify({{
   cns: simulateCnsAriaScBridge(v.cns),
   ped: simulatePediatricWeightTiers(v.ped),
   org: evaluateOrganImpairmentLabeling(v.org),
+  alpha: simulateAlphaTatRecoil(v.alpha),
+  scni: evaluateScRhuph20Bridge(v.scni),
 }}));
 """
     proc = subprocess.run(["npx", "tsx", "-e", ts_runner], capture_output=True, text=True, check=True)
@@ -192,6 +216,15 @@ console.log(JSON.stringify({{
     sev_hi = [r for r in ts_out["org"]["rows"] if "Child-Pugh C" in r["group"]][0]
     checks.append(("Organ Impairment Severe HI Total AUC Ratio", sev_hi["totalAucRatio"], py_org["severe_hi_total"], 0.02))
     checks.append(("Organ Impairment Severe HI Unbound AUC Ratio", sev_hi["unboundAucRatio"], py_org["severe_hi_unbound"], 0.02))
+
+    # Wave 3 cross-checks
+    py_alpha = verify_alpha_tat_py(test_vectors["alpha"])
+    checks.append(("Alpha TAT Kidney Physical Dose (Gy)", ts_out["alpha"]["kidneyPhysicalDose_Gy"], py_alpha["kidney_phys"], 0.05))
+    checks.append(("Alpha TAT Kidney RBE5 Dose (SvEq)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.2))
+
+    py_scni = verify_sc_ni_py(test_vectors["scni"])
+    checks.append(("SC rHuPH20 Cavg GMR", ts_out["scni"]["cavgGmr"], py_scni["cavg_gmr"], 0.005))
+    checks.append(("SC rHuPH20 Cavg Lower 90% CI", ts_out["scni"]["cavgLower90"], py_scni["cavg_lower90"], 0.005))
 
     failed = False
     for name, ts_val, py_val, tol in checks:

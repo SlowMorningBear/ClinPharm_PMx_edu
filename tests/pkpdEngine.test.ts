@@ -245,3 +245,65 @@ describe('PMx_edu Wave 2 Quantitative Simulators (C07–C12)', () => {
     expect(sevHi.uspiAction).not.toBe('NO_CHANGE');
   });
 });
+
+import {
+  evaluateFoodAndFormulationBridge,
+  evaluateScRhuph20Bridge,
+  simulateAlphaTatRecoil,
+  simulateProtacDegrader,
+} from '../web/src/engine/pkpdEngine';
+
+describe('PMx_edu Wave 3 Quantitative Simulators (C13–C17)', () => {
+  it('captures PROTAC catalytic degradation and hook peak concentration sqrt(Kd_T * Kd_E3)', () => {
+    const res = simulateProtacDegrader({
+      dose_mg: 200,
+      foodMultiplier: 1.5,
+      targetResynthHalfLife_hr: 48,
+      kdTarget_nM: 10,
+      kdE3_nM: 250,
+      cooperativityAlpha: 8,
+    });
+    expect(res.hookPeakConc_nM).toBeCloseTo(50, 1);
+    expect(res.troughTargetDegradationPct).toBeGreaterThan(50);
+  });
+
+  it('increases Ac-225 kidney RBE5 absorbed dose proportionally with recoil daughter redistribution', () => {
+    const lowRecoil = simulateAlphaTatRecoil({
+      activityPerCycle_MBq: 8,
+      cycles: 4,
+      recoilKidneyRedistPct: 10,
+      rbeFactor: 5,
+    });
+    const highRecoil = simulateAlphaTatRecoil({
+      activityPerCycle_MBq: 8,
+      cycles: 4,
+      recoilKidneyRedistPct: 50,
+      rbeFactor: 5,
+    });
+    expect(highRecoil.kidneyRbeDose_SvEq).toBeGreaterThan(lowRecoil.kidneyRbeDose_SvEq);
+    expect(highRecoil.lateNephropathyAlert).toBe(true);
+  });
+
+  it('evaluates oncology rHuPH20 SC co-primary Cavg & Ctrough non-inferiority (>=0.80)', () => {
+    const pass = evaluateScRhuph20Bridge({
+      scDose_mg: 1200,
+      scBioavailability: 0.72,
+      ivRefDose_mg: 480,
+      sampleSizePerArm: 200,
+      pkCvPct: 40,
+    });
+    expect(pass.passesCoPrimaryNi).toBe(true);
+    expect(pass.ctroughLower90).toBeGreaterThan(0.8);
+  });
+
+  it('recommends TAKE_WITH_MEAL for Venetoclax-like low-fasted / controllable-fed exposure profile', () => {
+    const venetoclaxLike = evaluateFoodAndFormulationBridge({
+      tabletFrelVsFfp: 1.0,
+      lowFatFoodFactor: 3.2,
+      highFatFoodFactor: 5.0,
+      safetyCeilingRatio: 6.0,
+      efficacyFloorRatio: 2.5,
+    });
+    expect(venetoclaxLike.recommendedLabelStrategy).toBe('TAKE_WITH_MEAL');
+  });
+});

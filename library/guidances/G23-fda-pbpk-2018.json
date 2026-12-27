@@ -1,0 +1,44 @@
+{
+  "id": "G23-FDA-PBPK-2018",
+  "code": "FDA PBPK (2018)",
+  "titleEn": "Physiologically Based Pharmacokinetic Analyses — Format and Content",
+  "titleZh": "生理药代动力学（PBPK）分析申报格式与内容终稿指南",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2018-09",
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC"
+  ],
+  "summaryZh": "FDA CDER 发布的 PBPK 模型审评报告格式与内容终稿指南（Docket FDA-2016-D-3969）。统一了面向 IND/NDA/BLA 的六大标准报告章节，要求清晰列明软件平台与版本号、生理与药物输入参数来源、灵敏度分析、临床锚定验证结果以及完整可执行的电子模型文件。",
+  "keyThresholds": [
+    {
+      "metric": "PBPK 模型验证可接受度",
+      "threshold": "需结合具体 Context of Use（如 DDI 外推常参考 Guest 等动态预测边界或 0.8–1.25/2倍误差内验证并辅以敏感性分析）",
+      "implicationZh": "高风险应用（替代临床 DDI、预测儿科或肝肾损调量）须使用真实人体临床锚定数据验证关键清除路径（fm）与吸收参数。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "仅用“自下而上（Bottom-Up）”体外参数预测弱碱药食物效应或强 CYP 抑制剂 DDI，却未用实测临床 PK/强抑制剂研究做“自上而下（Top-Down）”校准，极易在 FDA 审评中被拒。",
+    "提交 Simcyp/GastroPlus/PK-Sim 报告时遗漏精确软件版本号与 `.wksz`/`.gpj` 电子模型文件，导致 FDA PBPK 审评团队无法复现。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G23-1",
+      "title": "Physiologically Based Pharmacokinetic Analyses — Format and Content",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2018,
+      "identifier": "Docket FDA-2016-D-3969",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/physiologically-based-pharmacokinetic-analyses-format-and-content-guidance-industry"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

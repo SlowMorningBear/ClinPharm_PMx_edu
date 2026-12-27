@@ -12,6 +12,10 @@ import { CartCkSimulator } from './CartCkSimulator';
 import { PediatricBridgeSimulator } from './PediatricBridgeSimulator';
 import { AdaImpactSimulator } from './AdaImpactSimulator';
 import { OrganImpairmentSimulator } from './OrganImpairmentSimulator';
+import { ProtacDegraderSimulator } from './ProtacDegraderSimulator';
+import { AlphaTatRecoilSimulator } from './AlphaTatRecoilSimulator';
+import { ScRhuph20Simulator } from './ScRhuph20Simulator';
+import { FoodFormulationSimulator } from './FoodFormulationSimulator';
 
 export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
   switch (type) {
@@ -39,5 +43,13 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
       return <AdaImpactSimulator />;
     case 'organ_impairment_label':
       return <OrganImpairmentSimulator />;
+    case 'protac_degrader_pkpd':
+      return <ProtacDegraderSimulator />;
+    case 'alpha_tat_recoil':
+      return <AlphaTatRecoilSimulator />;
+    case 'sc_rhuph20_ni_bridge':
+      return <ScRhuph20Simulator />;
+    case 'food_formulation_rba':
+      return <FoodFormulationSimulator />;
   }
 };

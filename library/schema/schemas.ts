@@ -67,6 +67,10 @@ export const SimulatorTypeSchema = z.enum([
   'pediatric_allometry',
   'ada_clearance_impact',
   'organ_impairment_label',
+  'protac_degrader_pkpd',
+  'alpha_tat_recoil',
+  'sc_rhuph20_ni_bridge',
+  'food_formulation_rba',
 ]);
 export type SimulatorType = z.infer<typeof SimulatorTypeSchema>;
 

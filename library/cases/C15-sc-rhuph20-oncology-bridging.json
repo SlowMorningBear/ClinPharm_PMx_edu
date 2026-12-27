@@ -1,0 +1,244 @@
+{
+  "id": "C15",
+  "order": 15,
+  "wave": 3,
+  "titleZh": "肿瘤单抗 rHuPH20 大体积皮下桥接实战：Ctrough/Cavg 非劣效与跨全瘤种获批密码",
+  "titleEn": "Oncology mAb rHuPH20 Subcutaneous Bridging: Co-Primary Ctrough/Cavg Non-Inferiority & Pan-Tumor BLA",
+  "subtitleZh": "核心 PD-1/PD-L1 单抗临近专利悬崖，公司立项 3–5 分钟透明质酸酶皮下制剂：如何仅靠单一代表瘤种随机 PK 非劣效试验（GMR 90% CI 下限 ≥0.80）一次性斩获全部实体瘤适应症？",
+  "difficulty": "Advanced",
+  "estimatedMinutes": 20,
+  "phases": [
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modality": "mAb",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Biostatistics",
+    "CMC / Biopharmaceutics",
+    "Commercial / Medical Affairs",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "rHuPH20",
+    "Subcutaneous Bridging",
+    "Ctrough Non-Inferiority",
+    "Cavg",
+    "CheckMate-67T",
+    "IMscin001",
+    "Lifecycle Management"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的项目 IO-SC01 专利悬崖皮下桥接设计会为综合美国大型药企免疫肿瘤 LCM 实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Opdivo Qvantig (BLA 761381, 2024.12.27, CheckMate-67T)、Tecentriq Hybreza (BLA 761347, 2024.09.12, IMscin001) 与 Darzalex Faspro (BLA 761145, 2020.05.01) 均为已验证真实 FDA 获批先例。",
+  "learningObjectivesZh": [
+    "掌握 FDA 肿瘤重磅单抗 rHuPH20 大体积皮下（SC）桥接的法定共同主要 PK 终点：Cycle 1 / 稳态 Cavg 与 Ctrough 几何均值比（GMR）90% CI 下限 ≥ 0.80 非劣效标准。",
+    "学会联合 Biostatistics 根据皮下 PK 变异（CV ≈ 35–45%）与绝对生物利用度（F ≈ 65–75%）精准选定 SC 毫克剂量（确保 GMR 稳居 ~1.05–1.30 留足安全余量，而非卡在 1.00 边缘冒失手风险！）。",
+    "理解为何仅需在单一代表瘤种开展随机 PK 非劣效试验即可依托 PopPK 外推至全部已获批成人实体瘤，并防范 SC 途径 ADA 升高带来的潜在审评挑战。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Oncology Lifecycle Management (LCM) Executive Steering Committee",
+    "recipient": "Head of Pharmacometrics, VP Biostatistics, VP CMC Formulation, VP Regulatory",
+    "subject": "IO-SC01 (Anti-PD-1 + rHuPH20 SC): Locking Pivotal Bridging Dose (900 mg vs 1,200 mg Q4W) & Sample Size",
+    "timestamp": "Mon 03:00 PM EST • Pivotal SC Bridging Protocol Lock",
+    "urgencyTag": "Patent Cliff LCM Lock",
+    "bodyEn": "Executive Decision Slide — IO-SC01 (rHuPH20 Co-Formulated SC vs IV 480 mg Q4W):\n\n1. Dose Selection Tension: Phase 1b healthy/patient SC PK showed F ≈ 72% (90% CI: 64%–80%) and Ctrough CV ≈ 40%. CMC prefers 700 mg SC Q4W (10 mL injection, exact 1.05× theoretical Cavg ratio vs 480 mg IV) to minimize injection volume and API cost. Pharmacometrics warns that if true F turns out to be 65% in Phase 3 patients, 700 mg risks missing the lower 90% CI ≥ 0.80 non-inferiority boundary — costing the company a $4B/year franchise!\n\n2. Biostats Sample Size Question: How many patients per arm (n = 120 vs 200 vs 250) do we need in our single representative solid-tumor bridging trial to guarantee >95% power on co-primary Cavg,d28 and Ctrough,ss NI while also collecting supportive ORR and SC immunogenicity data?\n\n3. Pan-Tumor Extrapolation: Can we bridge ALL 10 approved adult IV indications from this single tumor trial?",
+    "walkthroughZh": "年销数十亿美元的抗 PD-1 单抗临近专利悬崖，公司全力推进 rHuPH20 透明质酸酶皮下制剂（3–5 分钟皮下注射替代 30 分钟静脉滴注）。关键桥接试验锁版前爆发核心分歧：CMC 为减小注射体积和省原料药想把 SC Q4W 剂量卡在 700 mg（理论均值刚贴近 IV 480 mg）；但定量药理严正警告：若 III 期真实生物利用度从 72% 波动到 65%，叠加 40% CV 变异，700 mg 极易跌破 FDA 共同主要 PK 非劣效下限 `0.80` 导致整个几十亿美元 LCM 战略崩盘！",
+    "assetProfile": [
+      {
+        "label": "Reference IV Regimen",
+        "value": "480 mg IV Q4W (flat E-R across 2–10 mg/kg; wide upper safety margin)"
+      },
+      {
+        "label": "rHuPH20 SC Formulation",
+        "value": "Co-formulated with recombinant human hyaluronidase (enables 10–15 mL SC over 3–5 min)"
+      },
+      {
+        "label": "Phase 1b SC Bioavailability",
+        "value": "Point estimate F ≈ 72% (uncertainty range 64%–80%); Ctrough inter-subject CV ≈ 40%"
+      },
+      {
+        "label": "FDA Co-Primary PK Endpoints",
+        "value": "Cavg,d28 & Ctrough,ss GMR (SC/IV) lower bound of 90% CI ≥ 0.80"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 CMC 省原料药压剂量（700 mg）与定量药理防踩线（1,000–1,200 mg）的拉锯，你应当拍板哪套 SC 桥接剂量与统计试验方案？",
+    "stakeholders": [
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "VP, Biologics Drug Product",
+        "quoteEn": "Going from 700 mg (10 mL) up to 1,200 mg (15 mL) increases API cost of goods per vial and adds ~90 seconds to push time — why overdose by 50% above theoretical 1:1 equivalence?",
+        "subtextZh": "制剂团队从生产成本与注射体积出发追求“刚好 1:1 匹配”。",
+        "validConcernZh": "确实要确保 15 mL 皮下注射在 rHuPH20 辅助下局部耐受性良好（临床如 Darzalex Faspro 15 mL、Tecentriq Hybreza 15 mL 以及 Opdivo Qvantig 10 mL 均已证明 3–5 分钟皮下推注耐受极佳！）。",
+        "blindSpotZh": "抗 PD-1 单抗上方安全窗极宽（既往验证至 10 mg/kg Q2W 无剂量依赖毒性！），而下方一旦 90% CI 跌破 0.80 就是**零分出局**！因为这是一场非对称赌局（下限 0.80 硬一票否决，上限宽容度极大），故意将目标 GMR 设在 ~1.25–1.50 是免疫肿瘤皮下桥接的顶级智慧！"
+      },
+      {
+        "group": "Biostatistics",
+        "personaTitle": "VP, Oncology Biostatistics",
+        "quoteEn": "At CV = 40%, if true GMR = 0.95 (say F drops to 65% on 700 mg), even 250 patients per arm has <85% power to clear 0.80! Whereas if we select 1,000–1,200 mg SC Q4W (true GMR ~1.25–1.50 even at worst-case F = 60%), n = 180–200/arm gives >99% PK power AND enough patients to confirm non-inferior ORR and SC safety/ADA!",
+        "subtextZh": "生物统计用精确功效算账彻底帮定量药理一锤定音。",
+        "validConcernZh": "FDA 不仅要求通过 PK 非劣效（GMR 90% CI 下限 ≥0.80），还通常要求在同一个随机试验中展示关键临床疗效（如 ORR 非劣效或一致性）与 SC 安全性/免疫原性数据库，因此总样本量通常在 350–500 例（每组 ~180–250 例）最为稳妥。",
+        "blindSpotZh": "需同步确保 PopPK 模型覆盖全部拟外推瘤种，且选定的代表瘤种（如 RCC 或 NSCLC）对 PD-1 响应敏感、入组快且无特殊靶点池混淆。"
+      },
+      {
+        "group": "Commercial / Medical Affairs",
+        "personaTitle": "VP, Oncology Franchise",
+        "quoteEn": "A 5-minute subcutaneous push vs 45 minutes in an infusion chair is worth billions in patient preference and clinic throughput — whatever dose guarantees first-pass FDA approval across ALL 10 indications is worth every milligram of API!",
+        "subtextZh": "商业化团队算清了大账：绝不能为了省几毫克抗体原料药冒几十亿美元桥接失败的风险。",
+        "validConcernZh": "希望一次获批覆盖 Q2W/Q3W/Q4W 多种灵活 SC 间隔，方便与不同化疗/靶向联合方案同步。",
+        "blindSpotZh": "通过 PopPK 模型完全可以在实测 1,200 mg Q4W 桥接成功后，一并模拟桥接出 600 mg Q2W 与 900 mg Q3W 写入说明书（正如 Opdivo Qvantig BLA 761381 的神级操作！）。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：迁就 CMC 选 700 mg SC Q4W（卡着 GMR ≈ 1.00 边缘）+ 精简到 n=80/组",
+        "summaryZh": "为省原料药和压缩试验人数，把 SC 剂量压在理论下限。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "极高翻车风险！一旦真实 III 期 F 略降至 65% 或高体重/ADA 亚组清除略升，90% CI 下限立刻跌穿 0.80，整场价值数十亿美元的皮下桥接宣告失败！",
+        "scientificCritiqueZh": "忽视了免疫肿瘤单抗“下限极严（0.80 否决）、上限极宽（平 E-R 安全窗）”的非对称决策结构。",
+        "crossFunctionalImpactZh": "因小失大，错失专利悬崖前最关键的生命周期升级窗口。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：在全部 10 个实体瘤中分别开展独立 SC III 期试验",
+        "summaryZh": "放弃 PK 非劣效外推，在每个瘤种重复临床试验。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "完全浪费 FDA 已被 Darzalex Faspro / Tecentriq Hybreza / Opdivo Qvantig 反复验证的单一瘤种 PK 桥接外推通道。",
+        "scientificCritiqueZh": "毫无必要的巨额重复临床投入。",
+        "crossFunctionalImpactZh": "耗资 >10 亿美元、耗时 5 年，等到做完专利早已到期。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：利用单抗宽安全上限选定 1,000–1,200 mg SC Q4W（目标 GMR ~1.3–1.8，抗 F 波动零翻车）+ 单一敏感瘤种随机 PK/ORR 桥接试验（n≈200/组）+ PopPK 外推全 10 瘤种及 Q2W/Q3W 方案",
+        "summaryZh": "（1）基于宽安全窗（远低于历史 10 mg/kg Q2W 上限）选定 1,200 mg SC Q4W（15 mL + rHuPH20，3–5 分钟推注），即使最差情景 F = 60% 下 Cavg 与 Ctrough GMR 下限依然远超 0.80（>99% 统计把握度！）；（2）在单一高敏瘤种（如晚期 RCC/NSCLC）开展随机开放标签桥接试验（n≈200/组），以 Cavg,d28 和 Ctrough,ss 非劣效（90% CI 下限 ≥0.80）为共同主要终点、ORR 非劣效与 SC 免疫原性（ADA/NAb）为关键次要终点；（3）依托成熟多瘤种 PopPK 模型同步外推全部 10 个成人实体瘤及 600 mg Q2W / 900 mg Q3W 灵活方案！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 精准复刻 Opdivo Qvantig (CheckMate-67T, BLA 761381) 与 Tecentriq Hybreza (IMscin001, BLA 761347) 2024 年最新 FDA 全适应症获批蓝本！",
+        "scientificCritiqueZh": "用非对称暴露裕量彻底消除了 F 不确定性与 40% CV 带来的桥接失败风险，同时将 SC 独有的缓释平峰优势转化为更高的谷浓度覆盖。",
+        "crossFunctionalImpactZh": "一次临床投入撬动全适应症数十亿美元皮下生命周期升级，成为定量药理驱动商业战略的巅峰代表！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "sc_rhuph20_ni_bridge",
+    "simulatorTitleZh": "肿瘤单抗 rHuPH20 皮下桥接共同主要 PK 非劣效（GMR 90% CI ≥ 0.80）模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：目击 700 mg SC 在生物利用度波动（65%）下的翻车风险",
+        "instructionZh": "将 SC 剂量调至 700 mg、生物利用度 F 降至 0.62、每组样本量设为 100、CV 设为 45%，观察 Cavg,d28 的 90% CI 下限直接跌穿 0.80 红色非劣效线导致桥接失败！",
+        "takeawayZh": "切忌在存在生物利用度不确定性和 40%+ 变异时把 SC 剂量死卡在 1:1 理论下限！"
+      },
+      {
+        "title": "实验 2：复刻 Opdivo Qvantig（1,200 mg SC Q4W）的稳赢安全裕量",
+        "instructionZh": "将 SC 剂量拉升至 1,200 mg（vs IV 480 mg Q4W，F = 0.72，n = 200/组），观察 Cavg 与 Ctrough 的 GMR 及 90% CI 下限均远高于 0.80 红线（稳居 >1.5），即使 F 意外跌至 0.55 依然稳稳过关！",
+        "takeawayZh": "免疫检查点单抗拥有极宽的上方安全窗，用适度暴露裕量换取 >99% 一次性过审率，是顶级药企 LCM 定量决策的黄金法则！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "肿瘤单抗 SC/IV 共同主要 PK 非劣效（90% CI 下限 ≥ 0.80）统计方程",
+        "latex": "\\text{GMR}_{C_{\\text{avg}}} = \\frac{F_{\\text{SC}}\\cdot D_{\\text{SC}}}{D_{\\text{IV},\\,28\\text{d}}}, \\quad \\text{LB}_{90} = \\text{GMR}\\cdot\\exp\\left(-z_{0.95}\\sqrt{\\frac{2}{N}\\ln(1+\\text{CV}^2)}\\right) \\ge 0.80",
+        "variablesZh": [
+          "F_{\\text{SC}}：rHuPH20 辅助下的皮下绝对生物利用度（通常 0.60–0.75）",
+          "N：平行随机 PK 桥接试验每组可评价受试者人数",
+          "0.80：FDA 审评肿瘤单抗皮下桥接的法定非劣效下界（通常不卡 1.25 上界，只要暴露低于历史安全上限）"
+        ],
+        "interpretationZh": "因为不卡 1.25 上界（只要 Cmax 低于历史高剂量安全天花板），提高 SC 剂量能以极低成本极大推高非劣效通过把握度！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "肿瘤单抗 rHuPH20 SC/IV 非劣效 GMR 与 90% CI 统计把握度计算",
+        "purposeZh": "在关键皮下桥接方案锁版前，对真实生物利用度 F（0.60–0.75）与每组样本量做二维敏感性把握度矩阵。",
+        "code": "# Co-primary PK Non-Inferiority (Lower 90% CI >= 0.80) Power Sensitivity Matrix\npk_ni_power <- function(true_gmr, n_per_arm, cv = 0.40, margin = 0.80) {\n  sd_log <- sqrt(log(1 + cv^2))\n  se_log <- sqrt(2 / n_per_arm) * sd_log\n  z95    <- qnorm(0.95)\n  pnorm((log(true_gmr) - log(margin)) / se_log - z95)\n}\nexpand.grid(SC_Dose = c(700, 1000, 1200), F_true = c(0.60, 0.72), N = c(120, 200)) |>\n  transform(GMR = round(F_true * SC_Dose / 480, 2),\n            Power = round(pk_ni_power(F_true * SC_Dose / 480, N), 3))"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "利用 rHuPH20 透明质酸酶实现 3–5 分钟大体积肿瘤单抗皮下桥接，已被 FDA 通过 Darzalex Faspro (2020)、Tecentriq Hybreza (2024.09) 与 Opdivo Qvantig (2024.12) 固化为标准成熟路径：在单一敏感瘤种以 Cavg & Ctrough 共同主要 PK 非劣效（下限 ≥0.80）配以 ORR/安全/ADA 验证，即可依托 PopPK 一次撬动全实体瘤适应症。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 利用宽安全上限设置抗 F 波动的 SC 桥接剂量",
+        "detailZh": "选定 1,200 mg SC Q4W（15 mL + rHuPH20）替代紧巴巴的 700 mg，在远低于历史高剂量安全天花板的前提下锁定 >99% PK 非劣效过审率。",
+        "deliverable": "SC Bridging Dose Selection & F-Uncertainty Risk Simulation Report"
+      },
+      {
+        "stepTitle": "2. 单一敏感瘤种随机 PK 非劣效 + 临床 ORR/ADA 同步验证",
+        "detailZh": "入组 ~400 例患者（1:1 随机 SC vs IV），设 Cavg,d28 与 Ctrough,ss 下限 ≥0.80 为共同主要终点，同步比较 ORR 非劣效、局部注射反应及高药物耐受性 SC ADA/NAb 对清除率的影响。",
+        "deliverable": "Pivotal SC Bridging Protocol (CheckMate-67T / IMscin001 Blueprint)"
+      },
+      {
+        "stepTitle": "3. PopPK 跨适应症与多间隔（Q2W/Q3W/Q4W）同步桥接申报",
+        "detailZh": "结合历史全瘤种 PopPK 数据库，在 BLA 中一次性论证 600 mg Q2W、900 mg Q3W 与 1,200 mg Q4W 覆盖全部成人实体瘤适应症。",
+        "deliverable": "Pan-Tumor SC Bridging PopPK Report & Integrated Module 2.7.2"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照 Opdivo Qvantig (BLA 761381, 2024.12.27) 与 Tecentriq Hybreza (BLA 761347, 2024.09.12) 的最新 FDA 审评实践：审评官对肿瘤单抗 SC 桥接最关注三点：（1）共同主要 PK 终点（Cavg 与 Ctrough）90% CI 下限稳过 0.80，且高体重（>100 kg）亚组不掉谷浓度；（2）SC 给药虽常出现略高于 IV 的 ADA 发生率（如皮下免疫递呈增强），须证明其对暴露和疗效无临床意义影响；（3）临床疗效终点（如 ORR）方向一致无负面异常。",
+    "relatedPrecedentIds": [
+      "P13-OPDIVO-QVANTIG-SC",
+      "P06-PEMBROLIZUMAB-Q6W"
+    ],
+    "relatedGuidanceIds": [
+      "G05-ICH-M15-2026",
+      "G12-FDA-POPPK-2022",
+      "G14-FDA-IMMUNO-2019"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "说服制剂团队接受 1,200 mg (15 mL) 裕量设计，防止卡着 0.80 边界翻车",
+        "whatToSayEn": "With a 40% Ctrough CV and uncertainty around true patient SC bioavailability (64–80%), pricing the dose right at 700 mg leaves zero margin if F lands at 62% — risking a failed NI trial on a multi-billion dollar franchise. Just like Tecentriq Hybreza (1,875 mg / 15 mL), Darzalex Faspro (1,800 mg / 15 mL), and Opdivo Qvantig (1,200 mg / 10 mL), rHuPH20 easily handles 10–15 mL in 3–5 minutes and buys us >99% first-pass approval certainty.",
+        "whyItWorksZh": "用 Opdivo Qvantig 和 Darzalex Faspro 两个已获批 15 mL 标杆证明体积耐受无忧，并把多出的原料药成本和数十亿专利保护收益对比。",
+        "pitfallToAvoidZh": "同步确认 rHuPH20 酶浓度与皮下注射速度（3–5 分钟）的人因工程与局部反应数据。"
+      },
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "共同锁定共同主要 PK 非劣效 + ORR 关键次要终点的样本量平衡",
+        "whatToSayEn": "By lifting SC dose to 1,200 mg Q4W, our PK co-primary NI endpoints exceed 99% power at n = 180–200/arm, letting us size the trial cleanly around confirming ORR consistency, high-weight subgroup trough coverage, and SC immunogenicity safety.",
+        "whyItWorksZh": "为统计师消除 PK 功效脆弱性，聚焦临床疗效一致性与亚组稳健性。",
+        "pitfallToAvoidZh": "确保方案明确定义 PK 可评价人群（如完成 Cycle 1 完整给药且无关键采血偏离）并预设缺失值敏感性分析。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "在 EOP2 / MIDD 会议上提前锁定单一瘤种外推全适应症协议",
+        "whatToSayEn": "Following the CheckMate-67T (Opdivo Qvantig) and IMscin001 (Tecentriq Hybreza) precedents, let's seek explicit FDA agreement that meeting co-primary Cavg,d28 and Ctrough,ss NI (lower 90% CI ≥ 0.80) plus supportive ORR in one sensitive tumor type — backed by our pan-tumor PopPK model — supports bridging all 10 adult solid tumor indications.",
+        "whyItWorksZh": "援引 FDA 2024 年连续两项完全同类的成功审批先例，监管可预测性极高。",
+        "pitfallToAvoidZh": "别忘了提前问清 FDA 是否接受同步用 PopPK 外推 Q2W/Q3W 方案（若组合疗法依赖 Q3W 同步化疗周期）。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA Type B Briefing — Oncology rHuPH20 SC Bridging Co-Primary PK NI Strategy",
+      "templateType": "FDA SC Bridging Study Design Question",
+      "contentEn": "Question 1 (Clinical Pharmacology / Oncology — Pan-Tumor SC Bridging):\nDoes the Agency agree that a single randomized, open-label PK non-inferiority study in a representative sensitive solid tumor (n ≈ 200/arm, IO-SC01 1,200 mg SC Q4W with rHuPH20 vs. approved IV 480 mg Q4W) demonstrating:\n• Co-primary PK non-inferiority (lower bound of 90% CI for SC/IV GMR ≥ 0.80 for both Cycle 1 Cavg,d28 and steady-state Ctrough,ss),\n• Comparable clinical ORR, safety, local tolerability, and SC immunogenicity (ADA/NAb), and\n• Verified pan-tumor PopPK simulations bridging 600 mg Q2W, 900 mg Q3W, and 1,200 mg Q4W across body-weight strata\nis adequate to support approval across all approved adult solid tumor monotherapy indications?",
+      "usageNotesZh": "直接参照 Opdivo Qvantig (CheckMate-67T) 与 Tecentriq Hybreza (IMscin001) 监管逻辑撰写。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C15-1",
+      "title": "FDA Approves Nivolumab and Hyaluronidase-nvhy (Opdivo Qvantig), BLA 761381",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA",
+      "year": 2024,
+      "identifier": "BLA 761381",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-nivolumab-and-hyaluronidase-nvhy-subcutaneous-injection"
+    },
+    {
+      "id": "CIT-C15-2",
+      "title": "FDA Approves Atezolizumab and Hyaluronidase-tqjs (Tecentriq Hybreza), BLA 761347",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA",
+      "year": 2024,
+      "identifier": "BLA 761347",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-atezolizumab-and-hyaluronidase-tqjs-subcutaneous-injection"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

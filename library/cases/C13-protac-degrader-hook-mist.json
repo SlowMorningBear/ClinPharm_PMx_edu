@@ -1,0 +1,243 @@
+{
+  "id": "C13",
+  "order": 13,
+  "wave": 3,
+  "titleZh": "PROTAC 蛋白降解剂临床药理实战：bRo5 溶解度、钩状效应、催化型解耦与 MIST 裂解代谢物",
+  "titleEn": "PROTAC Degrader Clinical Pharmacology: bRo5 Food Effect, Hook Effect, Target Resynthesis & MIST",
+  "subtitleZh": "超大分子量（MW ~750 Da）口服 PROTAC 出现强食物效应、体外高浓度降解减弱（Hook Effect）且给药后 24h 血药已低但靶蛋白仍深度降解——如何科学定标剂量与 MIST 代谢物策略？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 25,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1",
+    "Phase 1b / 2"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "CMC / Biopharmaceutics",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "PROTAC",
+    "bRo5",
+    "Hook Effect",
+    "Target Resynthesis",
+    "MIST Metabolites",
+    "Food Effect",
+    "CYP3A4"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的口服 PROTAC 项目 DEG-470 及内部会议冲突为综合美国药企前沿蛋白降解剂研发场景构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2020 年 3 月 MIST 代谢物安全性终稿指南、FDA 2022 年 6 月食物效应终稿指南及口服 ER PROTAC（vepdegestrant / ARV-471）随餐服药与 CYP3A4 诱导特征均为已验证真实事实。",
+  "learningObjectivesZh": [
+    "理解 PROTAC“事件驱动催化降解（Event-Driven Catalytic Pharmacology）”机制：药效持续时间由靶蛋白内源性再合成半衰期（T1/2,syn）而非血浆半衰期决定。",
+    "识别异双功能分子三元复合物（POI–PROTAC–E3）高浓度自抑制的钩状效应（Hook Effect），防止盲目推高剂量反而降低靶点降解率。",
+    "掌握 FDA 2020 MIST 指南在 PROTAC 研发中的特殊警示：尽早评估接头裂解产生的 E3 配体代谢物（>10% 总药物相关暴露及潜在 CRBN 致畸风险）。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Phase 1b Dose Selection Review — Targeted Protein Degradation Franchise (DEG-470)",
+    "recipient": "Clinical Pharmacology Lead, DMPK Lead, CMC Lead, Oncology Medical Director",
+    "subject": "DEG-470 (Oral ER/Target PROTAC, MW 750 Da): Why did 600 mg degrade LESS target than 200 mg, and why is MIST flagging a linker-cleavage metabolite?",
+    "timestamp": "Tue 11:00 AM EST • Phase 1b Translation Review",
+    "urgencyTag": "PROTAC Translation Crisis",
+    "bodyEn": "GDT Review Questions — DEG-470 (Oral CRBN-Recruiting PROTAC, MW 750 Da, bRo5):\n\n1. Paradoxical PD Plateau / Drop at High Dose: Paired tumor biopsies at Day 15 showed ~88% target protein degradation at 200 mg QD (with food), ~86% at 400 mg QD, and ONLY ~72% at 600 mg QD despite 2.2-fold higher plasma Cmax! Clinical Lead asks: 'Is our biopsy Western blot/LC-MS broken, or is the Hook Effect happening in patients?'\n\n2. Dosing Frequency Debate: Because plasma t1/2 is ~12 hours, a consultant wants BID dosing (100 mg BID) to keep plasma troughs above Kd — even though target protein resynthesis half-life is ~48 hours.\n\n3. MIST Alert from Phase 1 MAD MetID: Preliminary human metabolite profiling found a linker-cleavage metabolite carrying the intact CRBN glutarimide warhead at ~14% of total drug-related exposure in humans vs <2% in rats!",
+    "walkthroughZh": "口服异双功能蛋白降解剂 PROTAC（DEG-470，MW 750 Da，超越类药五原则 bRo5）在 Phase 1b 抛出三道极具代表性的前沿临床药理难题：（1）配对肿瘤活检显示 200 mg QD 靶蛋白降解高达 88%，但爬到 600 mg QD 暴露翻倍后降解反而跌至 72%——高浓度钩状效应（Hook Effect）现身！（2）血浆半衰期仅 12 小时，顾问建议改成麻烦的 BID 维持谷浓度，忽略了靶蛋白再合成半衰期长达 48 小时；（3）人体代谢物鉴定发现接头断裂产生的 CRBN 片段占人体总药物相关暴露 14%（远超鼠类 <2%），瞬间触发 FDA 2020 MIST 指南 >10% 红线！",
+    "assetProfile": [
+      {
+        "label": "Asset & Properties",
+        "value": "DEG-470 • Oral CRBN-Recruiting PROTAC (MW 750 Da, BCS Class IV bRo5, administered WITH FOOD)"
+      },
+      {
+        "label": "Ternary Affinities",
+        "value": "Kd_POI = 10 nM | Kd_CRBN = 250 nM | Cooperativity α = 8 (Hook Peak ≈ 50 nM)"
+      },
+      {
+        "label": "PK vs Target Turnover",
+        "value": "Plasma t1/2 ≈ 12 hr | Target protein resynthesis t1/2 ≈ 48 hr"
+      },
+      {
+        "label": "Human MetID / MIST Flag",
+        "value": "Linker-cleavage CRBN metabolite = 14% total human exposure (<2% in rat; needs dog/non-rodent check)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 PROTAC 特有的高剂量钩状效应、QD vs BID 给药频次争议以及 14% 人体特有裂解代谢物 MIST 警报，临床药理应如何一揽子定策？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Senior Director, DMPK & Biotransformation",
+        "quoteEn": "That 14% linker-cleavage metabolite retains the CRBN-binding glutarimide ring! Under FDA's March 2020 MIST guidance, anything >10% of total drug-related exposure not covered by GLP tox species MUST be investigated before Phase 3 — especially for teratogenic/off-target neo-substrate risk!",
+        "subtextZh": "DMPK 敏锐点出 PROTAC 独有的 MIST 地雷：接头裂解产出的戊二酰亚胺片段可能具备独立 CRBN 新底物降解活性（致畸或血液毒性）。",
+        "validConcernZh": "绝不能把 MIST 覆盖核查拖到 III 期后再补，必须立刻量化大鼠与犬/猴 GLP 毒理留样中的该代谢物稳态暴露。",
+        "blindSpotZh": "若肿瘤适应症为晚期癌症（ICH S9 范畴），非临床代谢物毒理要求可结合 ICH S9 与 FDA 2020 MIST 灵活性与 FDA 沟通，但不容忽视活性/脱靶安全表征。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Medical Director, Oncology",
+        "quoteEn": "Wait — if 200 mg QD with food already hits 88% target degradation and beats 600 mg QD, why on earth would we ever switch to BID or escalate further?!",
+        "subtextZh": "医学总监希望选定简洁高效、耐受性最佳的 200 mg QD 随餐方案。",
+        "validConcernZh": "事件驱动催化药理意味着只需间歇形成足够三元复合物将靶蛋白清空，此后长达 48 小时的慢速再合成足以支撑 QD 乃至间歇给药！",
+        "blindSpotZh": "需同步确保随餐给药的临床指引（高脂 vs 低脂餐变异可控）及强效 CYP3A4 诱导剂（可降低暴露 ~35–40%）的合用管理。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "Director, Enabling Formulations",
+        "quoteEn": "Because DEG-470 is a 750 Da bRo5 molecule, our spray-dried dispersion (SDD) tablet taken with food gives 1.8× higher and far less variable exposure than fasted. Locking 200 mg QD fed keeps pill burden to 1–2 tablets.",
+        "subtextZh": "bRo5 分子极度依赖增溶制剂（SDD/ASD）与随餐协同降低高变异吸收。",
+        "validConcernZh": "务必在 Phase 2 前完成商业 SDD 片剂的低脂/高脂餐食物效应确认。",
+        "blindSpotZh": "需要与临药确认若某次漏随餐，是否仍有足够催化降解余量（靶蛋白慢再合成其实自带缓冲垫！）。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：坚持传统占有率驱动思维 — 改 100 mg BID 追求高谷浓，继续往 800 mg 爬坡找 MTD，拖到 NDA 前再管 MIST",
+        "summaryZh": "按传统小分子抑制剂逻辑追求更高暴露，忽视钩状效应和 14% 代谢物。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "违反 FDA Project Optimus 与 FDA 2020 MIST 终稿要求；在钩状区盲目推高剂量既增毒又降效，且 MIST 未覆盖可能在 EOP2/NDA 触发重大毒理发补！",
+        "scientificCritiqueZh": "把占有率驱动（Occupancy-Driven）公式错误套用在事件驱动催化降解（Event-Driven）分子上。",
+        "crossFunctionalImpactZh": "BID 损害依从性、高剂量增毒降效、MIST 延迟导致 III 期返工。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：立即放弃 CRBN 分子回炉重造，不核查非啮齿类 GLP 毒理留样覆盖度",
+        "summaryZh": "看到大鼠中代谢物仅 2% 就恐慌性终止项目。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "FDA MIST 指南明确允许只要在**至少一种**临床前毒理种属（如犬或猴）中达到充分稳态覆盖即可满足非临床覆盖，无需大鼠单独覆盖。",
+        "scientificCritiqueZh": "未先检验犬/猴毒理留样及体外 CRBN 新底物活性就草率判死刑。",
+        "crossFunctionalImpactZh": "白白浪费数千万美元处于临床前列的领先资产。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C（最优解）：以催化三元 PK/PD 模型锁定 200 mg QD 随餐（避开 600 mg 钩状区）+ 立即核查非啮齿类 MIST 暴露覆盖与新底物活性 + 完成商业 SDD 食物/CYP3A 评估",
+        "summaryZh": "（1）建立机理型三元复合物-靶蛋白周转 PK/PD 模型，定量阐明 600 mg Cmax 越过钩状峰引发自抑制，且 48h 慢靶蛋白再合成使 200 mg QD 随餐即可维持 >85% 全天谷值降解（完全无需 BID）；（2）立即按 FDA 2020 MIST 指南定量犬/猴 GLP 留样中裂解代谢物暴露并检测体外 CRBN 脱靶新底物（如 SALL4/IKZF），若未覆盖则提前布局代谢物桥接并在 EOP1/EOP2 与 FDA 对齐；（3）联动 CMC 完成 SDD 商业片低脂/高脂食物效应及强效 CYP3A 诱导剂/抑制剂评估。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "同时契合 FDA 2020 MIST 终稿、FDA 2022 食物效应终稿与 FDA 2024 Project Optimus 剂量优化原则。",
+        "scientificCritiqueZh": "以事件驱动催化药理完美化解 600 mg 降解反降的悖论，并前瞻性拆除 PROTAC 最隐蔽的 MIST 裂解代谢物暗雷。",
+        "crossFunctionalImpactZh": "锁定 1–2 片/天 QD 商业优势剂型，极大提升临床耐受性与竞争力。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "protac_degrader_pkpd",
+    "simulatorTitleZh": "PROTAC 催化三元复合物钩状效应（Hook Effect）与靶蛋白周转 PK/PD 模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：亲眼触发高剂量钩状效应（Hook Effect）",
+        "instructionZh": "保持默认参数（Kd_POI=10 nM, Kd_E3=250 nM → 钩状峰 50 nM, T1/2,syn=48h），先在 200 mg QD 随餐下观察谷值降解深度（>80%）；再将剂量一路推高到 800–1200 mg，观察 Cmax 远超钩状峰后进入“Hook Zone”警示且三元驱动力反降！",
+        "takeawayZh": "PROTAC 高浓度时分别饱和靶蛋白和 E3 连接酶形成无效二元复合物，证明在蛋白降解剂中“更高剂量 = 更强药效”彻底失效！"
+      },
+      {
+        "title": "实验 2：验证靶蛋白再合成半衰期如何决定 QD 还是 BID",
+        "instructionZh": "保持 200 mg QD，将靶蛋白再合成半衰期从 72 小时降到 6 小时（模拟极快周转蛋白如 MYC），观察谷值靶蛋白的剧烈反弹幅度！",
+        "takeawayZh": "慢周转靶蛋白（如 ERα、AR、BTK）天然支持 QD 甚至间歇给药，而极快周转靶蛋白才可能需要更高频次给药——这正是定量 PK/PD 模型指导给药间隔的精髓！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "PROTAC 催化降解间接效应方程与钩状峰浓度",
+        "latex": "\\frac{dT}{dt} = k_{\\text{syn}} - \\Big(k_{\\text{deg}} + k_{\\text{cat}}\\cdot f_{\\text{ternary}}(C)\\Big)T, \\quad C_{\\text{hook}} = \\sqrt{K_{d,\\text{POI}}\\cdot K_{d,\\text{E3}}}",
+        "variablesZh": [
+          "T：肿瘤组织内靶蛋白残余水平（基线稳态 T_0 = k_{\\text{syn}} / k_{\\text{deg}} = 100\\%）",
+          "k_{\\text{deg}} = \\ln 2 / T_{1/2,\\text{syn}}：内源性靶蛋白周转速率（越慢则给药后药效持久时间越长）",
+          "f_{\\text{ternary}}(C)：钟形三元复合物驱动函数，在 C_{\\text{hook}} 达峰，浓度过高时进入自抑制钩状区"
+        ],
+        "interpretationZh": "PROTAC 一分子可循环催化泛素化降解数十个靶蛋白，因此即使血药谷浓度很低，只要目标蛋白再合成够慢，药效仍持续维持。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "mrgsolve (R)",
+        "title": "PROTAC 催化降解 + 钩状效应 PK/PD 耦合模型（mrgsolve）",
+        "purposeZh": "用于模拟不同口服剂量、食物效应倍数及靶蛋白再合成半衰期下的稳态靶蛋白降解谷值与钩状风险。",
+        "code": "$PARAM KA = 0.6, KEL = 0.0578, VF = 300.0, FU = 0.05, FOOD = 1.5, KDT = 10.0, KDE3 = 250.0, KDEG = 0.0144, KCAT = 0.45\n$CMT GUT CENT TARGET\n$MAIN\nTARGET_0 = 100.0;\nF_GUT = FOOD;\n$ODE\ndouble CONC_U = (CENT / VF) * (1000.0 / 0.75) * FU; // Unbound plasma nM for MW 750 Da (200 mg -> ~50 nM peak; 600 mg -> Hook Zone)\ndouble A = CONC_U / KDT;\ndouble B = CONC_U / KDE3;\ndouble PEAK = sqrt(KDT * KDE3);\ndouble BPEAK = (PEAK / KDT) / ((1.0 + PEAK / KDT) * (1.0 + PEAK / KDE3));\ndouble TERN = ((A / ((1.0 + A) * (1.0 + B))) / BPEAK);\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_TARGET =  KDEG * 100.0 - (KDEG + KCAT * TERN) * TARGET;\n$CAPTURE CONC_U TERN TARGET"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "PROTAC 等靶向蛋白降解剂打破了传统小分子“血药谷浓高于 IC90”的定式。临床药理团队需联手 DMPK 与 CMC 建立“催化三元 PK/PD 模型 + 早期裂解代谢物 MIST 覆盖排查 + 随餐增溶制剂优化”三位一体策略。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 以三元催化 PK/PD 模型定标剂量与 QD 给药频率",
+        "detailZh": "整合配对肿瘤活检靶蛋白降解数据与血浆游离浓度，证明 200 mg QD 随餐避开钩状区且借力 48h 慢靶蛋白周转实现 >85% 持续降解，无需 BID。",
+        "deliverable": "PROTAC Catalytic PK/PD & Hook Effect Dose Justification Report"
+      },
+      {
+        "stepTitle": "2. 前置闭环 FDA 2020 MIST 裂解代谢物安全性评估",
+        "detailZh": "立即测定非啮齿类 GLP 毒理留样中 CRBN 裂解代谢物的稳态暴露，同步完成体外新底物降解谱（Proteomics）与遗传/胚胎毒性风险评估，并在 EOP1/EOP2 与 FDA 对齐。",
+        "deliverable": "MIST Disproportionate Metabolite Coverage & Safety Assessment"
+      },
+      {
+        "stepTitle": "3. 锁定 bRo5 随餐增溶商业片与 CYP3A DDI 策略",
+        "detailZh": "参照口服 ER PROTAC（如 vepdegestrant / ARV-471）随餐给药实践，完成商业 SDD 片剂食物效应（低脂 vs 高脂）及强效 CYP3A 抑制剂/诱导剂评估。",
+        "deliverable": "Commercial SDD Tablet Food-Effect & CYP3A DDI Clinical Plan"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "对照首创口服 ER PROTAC（vepdegestrant / ARV-471）公开临床药理特征与 FDA 2020 MIST 指南：这类 bRo5 分子普遍需要随餐服药以优化口服吸收并评估 CYP3A4 强诱导剂（如卡马西平使 vepdegestrant AUC 下降约 36%）与转运体影响；FDA 审评官对异双功能分子尤其关注两点：（1）临床活检 PD 降解平台是否支持低剂量而非 MTD（Project Optimus）；（2）接头断裂产生的 E3 连接酶结合片段是否超过 10% 总暴露触发 MIST 及脱靶致畸风险。",
+    "relatedPrecedentIds": [
+      "P15-VENETOCLAX-VENCLEXTA",
+      "P01-SOTORASIB"
+    ],
+    "relatedGuidanceIds": [
+      "G22-FDA-MIST-2020",
+      "G21-FDA-FOODEFFECT-2022",
+      "G03-FDA-OPTIMUS-2024",
+      "G04-ICH-M12-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用三元催化与靶蛋白周转数据果断否决 BID 方案，锁定 200 mg QD 随餐",
+        "whatToSayEn": "PROTACs are catalytic degraders, not occupancy inhibitors. Even though plasma t1/2 is 12 hours, our target protein takes ~48 hours to resynthesize — so 200 mg QD with food maintains >85% trough degradation all day, whereas pushing to 600 mg overshoots the ternary hook peak and reduces degradation to 72%!",
+        "whyItWorksZh": "把高深的三元热力学翻译成活检实测数据，医生秒懂为何低剂量 QD 更优。",
+        "pitfallToAvoidZh": "务必确认肿瘤活检采样时间点（如给药后 24h 谷值而非 4h 峰值）一致，避免时间混淆误判钩状效应。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "不盲目恐慌大鼠 2% 暴露，先核查非啮齿类 GLP 毒理留样覆盖度",
+        "whatToSayEn": "Before triggering a standalone metabolite tox study under FDA's 2020 MIST guidance, let's immediately quantify that 14% linker-cleavage CRBN metabolite in archived dog/cyno GLP steady-state plasma and run an in vitro CRBN neo-substrate screen — if the non-rodent species provides adequate coverage, we can resolve MIST cleanly at EOP1.",
+        "whyItWorksZh": "严格按 FDA 2020 MIST 指南规则办事，既不漏掉安全红线又不浪费数百万做重复毒理。",
+        "pitfallToAvoidZh": "切忌只测绝对峰面积而未用放射性质量平衡（hADME）或合成标准品准确校准代谢物占比。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "把商业 SDD 片剂的低脂/高脂餐食物效应提前在 Phase 2 前敲定",
+        "whatToSayEn": "Because bRo5 PROTACs rely heavily on fed-state bile-salt solubilization, let's run our low-fat vs high-fat food-effect study on the final commercial SDD tablet prior to Phase 3 so USPI Section 2 gives patients a simple, flexible 'take with food' instruction.",
+        "whyItWorksZh": "确保制剂与标签一次性闭环，避免后期商业片换型重做 BE 与食物效应。",
+        "pitfallToAvoidZh": "不要忘了同步测试 PPI 抑酸剂对 SDD 商业片的影响。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA EOP1 Briefing — PROTAC Catalytic Dose Selection & MIST Metabolite Strategy",
+      "templateType": "FDA EOP1 Clinical Pharmacology Excerpt",
+      "contentEn": "Question 2 (Clinical Pharmacology — Dose Selection & MIST Metabolite Assessment):\n1. Dose & Regimen Justification: Paired clinical tumor biopsies and mechanistic ternary-complex PK/PD modeling confirm maximal target degradation (~88%) at 200 mg QD with food, with reduced degradation at 600 mg QD consistent with high-concentration Hook Effect. Slow target protein resynthesis (t1/2 ~48 h) supports QD dosing without requiring BID administration.\n2. Disproportionate Metabolite (FDA MIST Guidance, March 2020): A linker-cleavage metabolite representing ~14% of steady-state human drug-related exposure has been quantified in non-rodent GLP toxicology plasma and profiled for off-target CRBN neo-substrate activity; Sponsor requests Agency alignment that existing non-rodent safety margins (supplemented by targeted embryo-fetal risk labeling under ICH S9) adequately cover clinical development.",
+      "usageNotesZh": "适用于口服 PROTAC / 分子胶项目的 FDA EOP1/EOP2 简报撰写模板。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C13-1",
+      "title": "FDA Final Guidance: Safety Testing of Drug Metabolites (Revision 2)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2020,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/safety-testing-drug-metabolites"
+    },
+    {
+      "id": "CIT-C13-2",
+      "title": "FDA Final Guidance: Assessing the Effects of Food on Drugs in INDs and NDAs",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2022,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-effects-food-drugs-inds-and-ndas-clinical-pharmacology-considerations"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}
