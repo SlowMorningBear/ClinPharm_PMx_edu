@@ -71,6 +71,14 @@ export const SimulatorTypeSchema = z.enum([
   'alpha_tat_recoil',
   'sc_rhuph20_ni_bridge',
   'food_formulation_rba',
+  'antimicrobial_pta',
+  'lai_flipflop_tail',
+  'tgi_os_joint',
+  'tmdd_qss_sink',
+  'covalent_to_turnover',
+  'fcrn_igg_qsp',
+  'cns_bbb_pet_ro',
+  'blq_m3_tvc_bias',
 ]);
 export type SimulatorType = z.infer<typeof SimulatorTypeSchema>;
 
@@ -188,7 +196,7 @@ export const CodeSnippetSchema = z.object({
 export const CaseModuleSchema = z.object({
   id: z.string().regex(/^C\d{2}$/),
   order: z.number().int().min(1),
-  wave: z.number().int().min(1).max(3),
+  wave: z.number().int().min(1).max(9),
   titleZh: z.string().min(5),
   titleEn: z.string().min(5),
   subtitleZh: z.string().min(10),

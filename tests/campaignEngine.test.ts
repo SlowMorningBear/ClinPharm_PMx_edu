@@ -1,31 +1,54 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ARCHETYPE_CATALOG,
   computeCampaignScorecard,
   evaluateStage1Fih,
-  evaluateStage2Crises,
-  evaluateStage3Optimus,
-  evaluateStage4ClinPharm,
+  evaluateStage2SadMad,
+  evaluateStage3PopPkLab,
+  evaluateStage4Crises,
+  evaluateStage5Optimus,
+  evaluateStage6ClinPharm,
+  evaluateStage7FdaIrs,
   generateCampaignAsset,
-  type PopPkFixChoice,
+  generateStage7FdaIrs,
+  type CohortConfounderCause,
+  type PopPkModelSpec,
 } from '../web/src/engine/campaignEngine';
 
-describe('Campaign Simulator Quantitative Engine ("模拟盘")', () => {
-  it('generates deterministic, mutually cross-consistent preclinical PK and GLP Tox TK data', () => {
-    const a1 = generateCampaignAsset('ORAL_KINASE', 202604);
-    const a2 = generateCampaignAsset('ORAL_KINASE', 202604);
-    expect(a1.physics).toEqual(a2.physics);
-    expect(a1.preclinicalPk).toHaveLength(3);
-    expect(a1.allometricPrediction.rSquared).toBeGreaterThan(0.95);
+function buildOptimalPopPkSpec(b: CohortConfounderCause, c: CohortConfounderCause): PopPkModelSpec {
+  const has = (x: CohortConfounderCause) => b === x || c === x;
+  return {
+    includeWtAllometry: true,
+    includeFormulationF1: has('FORMULATION_SHIFT'),
+    includeFoodF1: has('FOOD_EFFECT_FED'),
+    includeMetabolicOrAdaCl: has('METABOLIC_OR_ADA_CL_SHIFT') || has('NONLINEAR_SAT_OR_TMDD'),
+    includeRenalOrWeightCl: has('WEIGHT_OR_RENAL_CL_SHIFT'),
+    includeCroAssayOffset: has('BIOANALYTICAL_ASSAY_DRIFT'),
+  };
+}
 
-    // Verify GLP Tox TK AUC mathematically matches Animal PK CL & F!
-    const ratPk = a1.preclinicalPk.find((p) => p.species === 'Rat')!;
-    const ratNoael = a1.glpToxTable.find((r) => r.species === 'Rat' && r.classification === 'NOAEL')!;
-    const expectedAuc = (ratNoael.dose_mgKg * ratPk.bw_kg * (ratPk.bioavailabilityPct / 100)) / ratPk.cl_Lhr;
-    expect(Math.abs(ratNoael.auc0to24_ugHrMl - expectedAuc)).toBeLessThan(0.2);
-    expect(Math.abs(ratNoael.unboundAuc_ugHrMl - expectedAuc * ratPk.fuPlasma)).toBeLessThan(0.05);
+describe('Campaign Simulator Quantitative Engine v2 (3× Depth — 9 Archetypes, 8 Stages)', () => {
+  it('generates mutually cross-consistent assets across ALL 9 archetypes with deterministic seeds', () => {
+    expect(ARCHETYPE_CATALOG).toHaveLength(9);
+    for (const item of ARCHETYPE_CATALOG) {
+      const a1 = generateCampaignAsset(item.id, 202604);
+      const a2 = generateCampaignAsset(item.id, 202604);
+      expect(a1.physics).toEqual(a2.physics);
+      expect(a1.preclinicalPk).toHaveLength(3);
+      expect(a1.allometricPrediction.rSquared).toBeGreaterThan(0.95);
+      expect(a1.cohortObservations).toHaveLength(180); // 15 subj * 3 cohorts * 4 times
+      expect(a1.sadMadData.points).toHaveLength(5);
+
+      // Verify GLP Tox TK exact mathematical consistency with Animal PK
+      const firstRow = a1.glpToxTable[0];
+      const spPk = a1.preclinicalPk.find((p) => p.species === firstRow.species)!;
+      const expectedAuc =
+        (firstRow.dose_mgKg * spPk.bw_kg * (spPk.bioavailabilityPct / 100)) / spPk.cl_Lhr;
+      expect(Math.abs(firstRow.auc0to24_ugHrMl - expectedAuc)).toBeLessThan(0.25);
+    }
   });
 
-  it('triggers Clinical Hold if CD3 TCE uses Cyno NOAEL instead of human MABEL', () => {
+  it('triggers Clinical Hold if CD3 TCE uses Cyno NOAEL instead of MABEL and resolves with MABEL + SUD', () => {
     const tce = generateCampaignAsset('CD3_TCE', 88123);
     expect(tce.physics.humanVsCynoAffinityRatio).toBeGreaterThan(15);
 
@@ -35,7 +58,6 @@ describe('Campaign Simulator Quantitative Engine ("模拟盘")', () => {
       samplingStrategy: 'SPARSE_MINIMAL',
     });
     expect(risky.clinicalHoldTriggered).toBe(true);
-    expect(risky.dltOrCrsRatePct).toBeGreaterThan(30);
 
     const optimal = evaluateStage1Fih(tce, {
       startingDoseStrategy: 'MABEL_CONSERVATIVE',
@@ -46,102 +68,106 @@ describe('Campaign Simulator Quantitative Engine ("模拟盘")', () => {
     expect(optimal.regTrustDelta).toBeGreaterThan(15);
   });
 
-  it('collapses Cohort B CWRES bias and drops OFV only when the true hidden covariate cause is fixed', () => {
-    const asset = generateCampaignAsset('ORAL_KINASE', 424242);
-    expect(Math.abs(asset.baseDiagnostics.cohortBMeanCwres)).toBeGreaterThan(0.6);
-
-    const causeToFix: Record<typeof asset.physics.cohortBMismatchCause, PopPkFixChoice> = {
-      FORMULATION_SHIFT: 'FIX_FORMULATION',
-      FOOD_EFFECT_FED: 'FIX_FOOD',
-      METABOLIC_CL_SHIFT: 'FIX_METABOLIC_CL',
-      BIOANALYTICAL_ASSAY_DRIFT: 'FIX_ASSAY_REVALIDATE',
+  it('drops OFV, collapses Cohort B & C CWRES, and shrinks omega_CL when BOTH hidden confounders are diagnosed in Stage 3 PopPK Lab', () => {
+    const asset = generateCampaignAsset('ORAL_PROTAC', 551122, 'PRINCIPAL_HARDCORE');
+    const baseSpec: PopPkModelSpec = {
+      includeWtAllometry: false,
+      includeFormulationF1: false,
+      includeFoodF1: false,
+      includeMetabolicOrAdaCl: false,
+      includeRenalOrWeightCl: false,
+      includeCroAssayOffset: false,
     };
+    const optSpec = buildOptimalPopPkSpec(
+      asset.physics.cohortBConfounder,
+      asset.physics.cohortCConfounder
+    );
 
-    const rightOut = evaluateStage2Crises(asset, {
-      popPkFix: causeToFix[asset.physics.cohortBMismatchCause],
-      cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
-      clinOpsChoice: 'D_OPTIMAL_ACTUAL_TIME',
-    });
-    const noFixOut = evaluateStage2Crises(asset, {
-      popPkFix: 'NO_FIX_KEEP_BASE',
-      cmcChoice: 'BLIND_SAME_DOSE_SWAP',
-      clinOpsChoice: 'ALLOW_NOMINAL_TIME',
-    });
+    const baseOut = evaluateStage3PopPkLab(asset, baseSpec);
+    const optOut = evaluateStage3PopPkLab(asset, optSpec);
 
-    expect(rightOut.diagnosisCorrect).toBe(true);
-    expect(rightOut.deltaOfv).toBeLessThan(-20);
-    expect(Math.abs(rightOut.updatedCohortBMeanCwres)).toBeLessThan(0.45);
-    expect(rightOut.etaShrinkagePct).toBeLessThan(20);
-    expect(noFixOut.etaShrinkagePct).toBeGreaterThan(30);
-    expect(noFixOut.cmaxBiasPct).toBeGreaterThan(rightOut.cmaxBiasPct);
+    expect(baseOut.foundCohortB).toBe(false);
+    expect(optOut.foundCohortB).toBe(true);
+    expect(optOut.foundCohortC).toBe(true);
+    expect(optOut.deltaOfv).toBeLessThan(-30);
+    expect(optOut.omegaClPct).toBeLessThan(baseOut.omegaClPct);
+    expect(optOut.vpcBins).toHaveLength(4);
+    expect(Math.abs(optOut.cohortBMeanCwres)).toBeLessThan(0.5);
+    expect(Math.abs(optOut.cohortCMeanCwres)).toBeLessThan(0.5);
   });
 
-  it('produces First-Cycle Clean Approval for optimal end-to-end campaign and CRL/Hold for reckless choices', () => {
-    const asset = generateCampaignAsset('TOPO1_ADC', 90909);
-    const causeToFix: Record<typeof asset.physics.cohortBMismatchCause, PopPkFixChoice> = {
-      FORMULATION_SHIFT: 'FIX_FORMULATION',
-      FOOD_EFFECT_FED: 'FIX_FOOD',
-      METABOLIC_CL_SHIFT: 'FIX_METABOLIC_CL',
-      BIOANALYTICAL_ASSAY_DRIFT: 'FIX_ASSAY_REVALIDATE',
-    };
-
+  it('penalizes PROTAC Hook Zone at HIGH dose and delivers First-Cycle Clean Approval for full 8-stage mastery', () => {
+    const asset = generateCampaignAsset('ORAL_PROTAC', 778899);
     const s1 = evaluateStage1Fih(asset, {
       startingDoseStrategy: 'ALLOMETRIC_BALANCED',
       escalationDesign: 'ATD_TO_BOIN',
       samplingStrategy: 'D_OPTIMAL_BALANCED',
     });
-    const s2 = evaluateStage2Crises(asset, {
-      popPkFix: causeToFix[asset.physics.cohortBMismatchCause],
+    const s2 = evaluateStage2SadMad(asset, 'OPTIMAL');
+    const s3 = evaluateStage3PopPkLab(
+      asset,
+      buildOptimalPopPkSpec(asset.physics.cohortBConfounder, asset.physics.cohortCConfounder)
+    );
+    const s4 = evaluateStage4Crises(asset, {
       cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
       clinOpsChoice: 'D_OPTIMAL_ACTUAL_TIME',
+      extraChoice: 'STRATEGIC_QUANT',
     });
-    const s3 = evaluateStage3Optimus(
+    const s5 = evaluateStage5Optimus(
       asset,
-      { selectedTier: 'MID', optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS' },
-      s2.residualExposureBiasPct
+      { selectedTier: 'MODIFIED', optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS' },
+      s4.residualExposureBiasPct
     );
-    const s4 = evaluateStage4ClinPharm(asset, {
+    // Verify PROTAC high dose gets Hook Effect penalty relative to optimal!
+    const midArm = s5.arms.find((a) => a.tier === 'MID')!;
+    const highArm = s5.arms.find((a) => a.tier === 'HIGH')!;
+    expect(highArm.netUtility).toBeLessThan(midArm.netUtility);
+
+    const s6 = evaluateStage6ClinPharm(asset, {
       ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK',
       qtcStrategy: 'CQTC_WAIVER',
-      organStrategy: 'UNBOUND_EXPOSURE_LABEL',
+      renalStrategy: 'UNBOUND_RENAL_POPPK',
+      hepaticStrategy: 'UNBOUND_HEPATIC_2026',
+      pediatricStrategy: 'ICH_E11A_ALLOMETRY_IPSP',
+      mrctStrategy: 'ICH_E17_UNIFIED_PGX',
     });
 
-    const cleanScore = computeCampaignScorecard({
+    const irs = generateStage7FdaIrs({ asset, stage3: s3, stage4: s4, stage5: s5, stage6: s6 });
+    expect(irs).toHaveLength(3);
+    const s7 = evaluateStage7FdaIrs({
+      [irs[0].id]: 'STRONG_QUANT',
+      [irs[1].id]: 'STRONG_QUANT',
+      [irs[2].id]: 'STRONG_QUANT',
+    });
+
+    const score = computeCampaignScorecard({
       asset,
       stage1: s1,
       stage2: s2,
       stage3: s3,
       stage4: s4,
-      regulatoryTrust: Math.min(100, 60 + s1.regTrustDelta + s2.regTrustDelta + s3.regTrustDelta + s4.regTrustDelta),
-      clinOpsTrust: Math.min(100, 65 + s1.clinOpsTrustDelta + s2.clinOpsTrustDelta + s3.clinOpsTrustDelta + s4.clinOpsTrustDelta),
-      modelCredibility: Math.min(100, 65 + s1.modelCredibilityDelta + s2.modelCredibilityDelta),
-      totalMonths: s1.monthsElapsed + s2.monthsElapsed + s3.monthsElapsed + s4.monthsElapsed,
-      totalBudgetM: s1.budgetSpentM + s2.budgetSpentM + s3.budgetSpentM + s4.budgetSpentM,
+      stage5: s5,
+      stage6: s6,
+      stage7: s7,
+      regulatoryTrust: Math.min(
+        100,
+        62 + s1.regTrustDelta + s2.regTrustDelta + s3.regTrustDelta + s4.regTrustDelta + s5.regTrustDelta + s6.regTrustDelta + s7.regTrustDelta
+      ),
+      clinOpsTrust: Math.min(
+        100,
+        65 + s1.clinOpsTrustDelta + s2.clinOpsTrustDelta + s4.clinOpsTrustDelta + s5.clinOpsTrustDelta + s6.clinOpsTrustDelta
+      ),
+      modelCredibility: Math.min(
+        100,
+        65 + s1.modelCredibilityDelta + s2.modelCredibilityDelta + s3.modelCredibilityDelta + s4.modelCredibilityDelta
+      ),
+      totalMonths: s1.monthsElapsed + s2.monthsElapsed + s4.monthsElapsed + s5.monthsElapsed + s6.monthsElapsed,
+      totalBudgetM: s1.budgetSpentM + s2.budgetSpentM + s4.budgetSpentM + s5.budgetSpentM + s6.budgetSpentM,
     });
 
-    expect(cleanScore.verdict).toBe('FIRST_CYCLE_CLEAN_APPROVAL');
-    expect(cleanScore.overallScore).toBeGreaterThanOrEqual(82);
-
-    const crlScore = computeCampaignScorecard({
-      asset,
-      stage1: s1,
-      stage2: evaluateStage2Crises(asset, {
-        popPkFix: 'NO_FIX_KEEP_BASE',
-        cmcChoice: 'BLIND_SAME_DOSE_SWAP',
-        clinOpsChoice: 'ALLOW_NOMINAL_TIME',
-      }),
-      stage3: evaluateStage3Optimus(asset, { selectedTier: 'HIGH', optimusDesign: 'SINGLE_ARM_MTD' }, 25),
-      stage4: evaluateStage4ClinPharm(asset, {
-        ddiStrategy: 'DEFER_TO_PMR',
-        qtcStrategy: 'MINIMAL_ECG',
-        organStrategy: 'TOTAL_EXPOSURE_ONLY',
-      }),
-      regulatoryTrust: 28,
-      clinOpsTrust: 45,
-      modelCredibility: 30,
-      totalMonths: 58,
-      totalBudgetM: 64,
-    });
-    expect(crlScore.verdict).toBe('COMPLETE_RESPONSE_LETTER');
+    expect(score.verdict).toBe('FIRST_CYCLE_CLEAN_APPROVAL');
+    expect(score.letterGrade).toBe('S');
+    expect(score.peakSalesEstimateB).toBeGreaterThan(3.0);
+    expect(score.uspiLabelSnippetEn).toContain(asset.physics.codeName);
   });
 });

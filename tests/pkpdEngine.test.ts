@@ -307,3 +307,116 @@ describe('PMx_edu Wave 3 Quantitative Simulators (C13–C17)', () => {
     expect(venetoclaxLike.recommendedLabelStrategy).toBe('TAKE_WITH_MEAL');
   });
 });
+
+
+import {
+  simulateAntimicrobialPta,
+  simulateBlqAndTvcBias,
+  simulateCnsBbbPetRo,
+  simulateCovalentTargetOccupancy,
+  simulateFcrnIggQsp,
+  simulateLaiFlipFlopTail,
+  simulateTgiOsJoint,
+  simulateTmddQssSink,
+} from '../web/src/engine/pkpdEngine';
+
+describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
+  it('shows extended 3-hr infusion dramatically rescues %fT>MIC & PTA in ICU ARC patients', () => {
+    const bolus = simulateAntimicrobialPta({
+      dose_g: 2.0,
+      interval_hr: 8,
+      infusionDuration_hr: 0.5,
+      clcr_mLMin: 160,
+      fu: 0.85,
+      targetFtGtMicPct: 60,
+      targetMic_mgL: 8,
+    });
+    const extended = simulateAntimicrobialPta({
+      dose_g: 2.0,
+      interval_hr: 8,
+      infusionDuration_hr: 3.0,
+      clcr_mLMin: 160,
+      fu: 0.85,
+      targetFtGtMicPct: 60,
+      targetMic_mgL: 8,
+    });
+    expect(extended.typicalFtGtMicPct).toBeGreaterThan(bolus.typicalFtGtMicPct);
+    expect(extended.ptaAtTargetMicPct).toBeGreaterThan(bolus.ptaAtTargetMicPct);
+  });
+
+  it('captures LAI flip-flop apparent half-life and multi-month resistance PK tail', () => {
+    const res = simulateLaiFlipFlopTail({
+      dose_mg: 600,
+      absorptionHalfLife_days: 42,
+      eliminationHalfLife_days: 2,
+      paIc90_ngMl: 166,
+      nDosesBeforeStop: 4,
+    });
+    expect(res.isFlipFlop).toBe(true);
+    expect(res.apparentHalfLife_days).toBe(42);
+    expect(res.daysInResistanceTail).toBeGreaterThan(30);
+  });
+
+  it('predicts improved OS HR (<1.0) with stronger tumor kill rate in Claret TGI-OS model', () => {
+    const res = simulateTgiOsJoint({
+      baselineTumor_mm: 60,
+      growthRateKg_perWeek: 0.03,
+      killRateKd_perWeek: 0.16,
+      resistanceLambda_perWeek: 0.08,
+      controlKg_perWeek: 0.045,
+    });
+    expect(res.week8TsrPct).toBeLessThan(0);
+    expect(res.predictedOsHr).toBeLessThan(0.85);
+  });
+
+  it('shows TMDD antigen sink depletes low-dose troughs and saturates at high dose', () => {
+    const low = simulateTmddQssSink({ dose_mg: 60, clLinear_Lday: 0.25, vmax_mgDay: 18, kss_ugMl: 3.0 });
+    const high = simulateTmddQssSink({ dose_mg: 800, clLinear_Lday: 0.25, vmax_mgDay: 18, kss_ugMl: 3.0 });
+    expect(low.sinkDepleted).toBe(true);
+    expect(high.targetOccupancyAtTroughPct).toBeGreaterThan(90);
+    expect(high.effectiveClAtTrough_Lday).toBeLessThan(low.effectiveClAtTrough_Lday);
+  });
+
+  it('maintains >80% covalent target occupancy at 24h trough despite 3-hr plasma half-life', () => {
+    const res = simulateCovalentTargetOccupancy({
+      dose_mg: 160,
+      dosingInterval_hr: 24,
+      plasmaHalfLife_hr: 3,
+      targetResynthHalfLife_hr: 36,
+      kinactOverKi_perHrNm: 0.015,
+    });
+    expect(res.plasmaTrough_nM).toBeLessThan(1.0);
+    expect(res.steadyStateTroughOccupancyPct).toBeGreaterThan(75);
+  });
+
+  it('simulates FcRn IgG catabolism blockade showing deep IgG reduction (~60-75%)', () => {
+    const res = simulateFcrnIggQsp({
+      regimen: 'CYCLIC_4QW_Q8W',
+      dose_mgKg: 10,
+      maxCatabolismBoost: 3.5,
+    });
+    expect(res.nadirIggReductionPct).toBeGreaterThan(55);
+  });
+
+  it('exposes CSF over-prediction of brain PET RO when P-gp efflux lowers Kp,uu', () => {
+    const res = simulateCnsBbbPetRo({
+      unboundPlasmaConc_nM: 40,
+      kpUuBrain: 0.15,
+      csfToPlasmaRatio: 0.85,
+      receptorKi_nM: 5,
+    });
+    expect(res.naiveCsfRoPct).toBeGreaterThan(res.truePetRoPct + 20);
+  });
+
+  it('quantifies M1 BLQ drop half-life bias vs unbiased M3 and exposes time-varying CL OS confounding', () => {
+    const res = simulateBlqAndTvcBias({
+      blqFractionPct: 35,
+      trueHalfLife_hr: 18,
+      cachexiaClConfoundingStrength: 0.9,
+    });
+    expect(res.m1BiasPct).toBeGreaterThan(35);
+    expect(res.m3LikelihoodHalfLife_hr).toBeCloseTo(18, 0);
+    expect(res.naiveQ4VsQ1OsHr).toBeLessThan(0.6);
+    expect(res.adjustedQ4VsQ1OsHr).toBeGreaterThan(0.9);
+  });
+});

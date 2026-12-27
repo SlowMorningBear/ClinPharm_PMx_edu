@@ -102,6 +102,47 @@ def verify_sc_ni_py(inp):
     return {"cavg_gmr": cavg_gmr, "cavg_lower90": cavg_gmr * math.exp(-z95 * se_log)}
 
 
+def verify_tgi_wk8_py(inp):
+    s0 = inp["baselineTumor_mm"]
+    kg = inp["growthRateKg_perWeek"]
+    kd = inp["killRateKd_perWeek"]
+    lam = inp["resistanceLambda_perWeek"]
+    s8 = s0 * math.exp(kg * 8.0 - (kd / lam) * (1.0 - math.exp(-lam * 8.0)))
+    return {"wk8_tsr_pct": ((s8 - s0) / s0) * 100.0}
+
+
+def verify_cns_pet_ro_py(inp):
+    cu_brain = inp["unboundPlasmaConc_nM"] * inp["kpUuBrain"]
+    ro = (100.0 * cu_brain) / (inp["receptorKi_nM"] + cu_brain)
+    return {"cu_brain": cu_brain, "ro_pct": ro}
+
+
+def verify_blq_m1_py(inp):
+    f = inp["blqFractionPct"] / 100.0
+    m1_t12 = inp["trueHalfLife_hr"] * (1.0 + 0.95 * f + 0.85 * f * f)
+    return {"m1_t12": m1_t12}
+
+
+def verify_abx_typical_ft_py(inp):
+    v_l = 22.0
+    cl = 1.2 + 0.085 * inp["clcr_mLMin"]
+    k = cl / v_l
+    tau = inp["interval_hr"]
+    t_inf = inp["infusionDuration_hr"]
+    rate = (inp["dose_g"] * 1000.0) / t_inf
+    c_end = (rate / cl) * ((1.0 - math.exp(-k * t_inf)) / (1.0 - math.exp(-k * tau)))
+    above = 0
+    for i in range(80):
+        t = (i / 80.0) * tau
+        if t <= t_inf:
+            ct = c_end * math.exp(-k * (tau - t_inf)) * math.exp(-k * t) + (rate / cl) * (1.0 - math.exp(-k * t))
+        else:
+            ct = c_end * math.exp(-k * (t - t_inf))
+        if ct * inp["fu"] >= inp["targetMic_mgL"]:
+            above += 1
+    return {"ft_gt_mic": (above / 80.0) * 100.0}
+
+
 def main():
     test_vectors = {
         "tce": {
@@ -147,6 +188,20 @@ def main():
             "scDose_mg": 1200.0, "scBioavailability": 0.72, "ivRefDose_mg": 480.0,
             "sampleSizePerArm": 200, "pkCvPct": 40.0,
         },
+        "abx": {
+            "dose_g": 2.0, "interval_hr": 8.0, "infusionDuration_hr": 3.0,
+            "clcr_mLMin": 150.0, "fu": 0.85, "targetFtGtMicPct": 50.0, "targetMic_mgL": 8.0,
+        },
+        "tgi": {
+            "baselineTumor_mm": 60.0, "growthRateKg_perWeek": 0.035, "killRateKd_perWeek": 0.14,
+            "resistanceLambda_perWeek": 0.08, "controlKg_perWeek": 0.045,
+        },
+        "petro": {
+            "unboundPlasmaConc_nM": 40.0, "kpUuBrain": 0.35, "csfToPlasmaRatio": 0.90, "receptorKi_nM": 5.0,
+        },
+        "blq": {
+            "blqFractionPct": 30.0, "trueHalfLife_hr": 18.0, "cachexiaClConfoundingStrength": 0.8,
+        },
     }
 
     ts_runner = f"""
@@ -161,6 +216,10 @@ import {{
   evaluateOrganImpairmentLabeling,
   simulateAlphaTatRecoil,
   evaluateScRhuph20Bridge,
+  simulateAntimicrobialPta,
+  simulateTgiOsJoint,
+  simulateCnsBbbPetRo,
+  simulateBlqAndTvcBias,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
@@ -174,6 +233,10 @@ console.log(JSON.stringify({{
   org: evaluateOrganImpairmentLabeling(v.org),
   alpha: simulateAlphaTatRecoil(v.alpha),
   scni: evaluateScRhuph20Bridge(v.scni),
+  abx: simulateAntimicrobialPta(v.abx),
+  tgi: simulateTgiOsJoint(v.tgi),
+  petro: simulateCnsBbbPetRo(v.petro),
+  blq: simulateBlqAndTvcBias(v.blq),
 }}));
 """
     proc = subprocess.run(["npx", "tsx", "-e", ts_runner], capture_output=True, text=True, check=True)
@@ -225,6 +288,20 @@ console.log(JSON.stringify({{
     py_scni = verify_sc_ni_py(test_vectors["scni"])
     checks.append(("SC rHuPH20 Cavg GMR", ts_out["scni"]["cavgGmr"], py_scni["cavg_gmr"], 0.005))
     checks.append(("SC rHuPH20 Cavg Lower 90% CI", ts_out["scni"]["cavgLower90"], py_scni["cavg_lower90"], 0.005))
+
+    # Waves 4-9 cross-checks
+    py_abx = verify_abx_typical_ft_py(test_vectors["abx"])
+    checks.append(("Antimicrobial ARC Extended Infusion %fT>MIC", ts_out["abx"]["typicalFtGtMicPct"], py_abx["ft_gt_mic"], 0.2))
+
+    py_tgi = verify_tgi_wk8_py(test_vectors["tgi"])
+    checks.append(("Claret TGI Week 8 Tumor Size Change (%)", ts_out["tgi"]["week8TsrPct"], py_tgi["wk8_tsr_pct"], 0.2))
+
+    py_pet = verify_cns_pet_ro_py(test_vectors["petro"])
+    checks.append(("CNS BBB Unbound Brain Conc (nM)", ts_out["petro"]["trueBrainUnbound_nM"], py_pet["cu_brain"], 0.05))
+    checks.append(("CNS PET Receptor Occupancy (%)", ts_out["petro"]["truePetRoPct"], py_pet["ro_pct"], 0.2))
+
+    py_blq = verify_blq_m1_py(test_vectors["blq"])
+    checks.append(("BLQ 30% M1 Drop Biased Half-Life (hr)", ts_out["blq"]["m1DropHalfLife_hr"], py_blq["m1_t12"], 0.2))
 
     failed = False
     for name, ts_val, py_val, tol in checks:

@@ -1,0 +1,448 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Area,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ComposedChart,
+  Legend,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { RotateCcw } from 'lucide-react';
+import {
+  simulateAntimicrobialPta,
+  simulateBlqAndTvcBias,
+  simulateCnsBbbPetRo,
+  simulateCovalentTargetOccupancy,
+  simulateFcrnIggQsp,
+  simulateLaiFlipFlopTail,
+  simulateTgiOsJoint,
+  simulateTmddQssSink,
+} from '@web/engine/pkpdEngine';
+import { KpiCard, Slider } from './TceMabelSudSimulator';
+
+// ============================================================================
+// 17. Antimicrobial Monte Carlo PTA (%fT>MIC) & ICU ARC Simulator
+// ============================================================================
+export const AntimicrobialPtaSimulator: React.FC = () => {
+  const [inp, setInp] = useState({
+    dose_g: 2.0,
+    interval_hr: 8,
+    infusionDuration_hr: 3.0,
+    clcr_mLMin: 150,
+    fu: 0.85,
+    targetFtGtMicPct: 50,
+    targetMic_mgL: 8,
+  });
+  const res = useMemo(() => simulateAntimicrobialPta(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <span className="text-xs font-semibold text-slate-600">
+          重症 ICU β-内酰胺/抑制剂蒙特卡洛达标概率（PTA ≥ 90%）：比较 0.5h 短输注 vs 3h 延长输注应对肾功能亢进（ARC）
+        </span>
+        <button
+          onClick={() => setInp({ dose_g: 2.0, interval_hr: 8, infusionDuration_hr: 3.0, clcr_mLMin: 150, fu: 0.85, targetFtGtMicPct: 50, targetMic_mgL: 8 })}
+          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600"
+        >
+          <RotateCcw className="h-3.5 w-3.5" /> 重置
+        </button>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="单次剂量" value={inp.dose_g} min={0.5} max={4.0} step={0.5} unit="g" onChange={(v) => setInp((p) => ({ ...p, dose_g: v }))} />
+          <Slider label="输注时长 (0.5h 静滴 vs 3h 延长)" value={inp.infusionDuration_hr} min={0.5} max={4.0} step={0.5} unit="hr" onChange={(v) => setInp((p) => ({ ...p, infusionDuration_hr: v }))} />
+          <Slider label="肌酐清除率 CLcr (>130=ICU ARC)" value={inp.clcr_mLMin} min={30} max={180} step={10} unit="mL/min" onChange={(v) => setInp((p) => ({ ...p, clcr_mLMin: v }))} />
+          <Slider label="目标病原菌 MIC" value={inp.targetMic_mgL} min={1} max={32} step={1} unit="mg/L" onChange={(v) => setInp((p) => ({ ...p, targetMic_mgL: v }))} />
+          <Slider label="药效目标 %fT>MIC" value={inp.targetFtGtMicPct} min={40} max={100} step={10} unit="%" onChange={(v) => setInp((p) => ({ ...p, targetFtGtMicPct: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="典型患者 %fT>MIC" value={`${res.typicalFtGtMicPct}%`} tone={res.typicalFtGtMicPct >= inp.targetFtGtMicPct ? 'emerald' : 'rose'} sub={`目标 ≥${inp.targetFtGtMicPct}%`} />
+            <KpiCard label="目标 MIC PTA 达标率" value={`${res.ptaAtTargetMicPct}%`} tone={res.ptaAtTargetMicPct >= 90 ? 'emerald' : 'rose'} sub="FDA/CLSI 折点红线 90%" />
+            <KpiCard label="支持最高折点 MIC" value={`${res.maxBreakpointMic_mgL} mg/L`} tone="indigo" sub="PTA ≥90% 最高覆盖" />
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="mb-1 text-xs font-semibold text-slate-700">稳态游离药浓 vs MIC（1 个给药间隔）</div>
+              <div className="h-52">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart data={res.concSeries}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="hour" unit="h" fontSize={10} />
+                    <YAxis fontSize={10} />
+                    <Tooltip />
+                    <Area type="monotone" dataKey="freeConc_mgL" name="游离浓度 (mg/L)" stroke="#0284c7" fill="#bae6fd" fillOpacity={0.4} />
+                    <Line type="monotone" dataKey="micLine" name="MIC 折点" stroke="#dc2626" strokeDasharray="4 4" dot={false} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="mb-1 text-xs font-semibold text-slate-700">不同 MIC 下的群体 PTA (%)</div>
+              <div className="h-52">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={res.ptaCurve}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="mic_mgL" fontSize={10} />
+                    <YAxis domain={[0, 100]} unit="%" fontSize={10} />
+                    <Tooltip />
+                    <ReferenceLine y={90} stroke="#059669" strokeDasharray="4 4" />
+                    <Bar dataKey="ptaPct" name="PTA (%)" fill="#0f766e" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 18. Long-Acting Injectable Flip-Flop Kinetics & Resistance Tail Simulator
+// ============================================================================
+export const LaiFlipFlopSimulator: React.FC = () => {
+  const [inp, setInp] = useState({
+    dose_mg: 600,
+    absorptionHalfLife_days: 42,
+    eliminationHalfLife_days: 2,
+    paIc90_ngMl: 166,
+    nDosesBeforeStop: 4,
+  });
+  const res = useMemo(() => simulateLaiFlipFlopTail(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="长效肌注剂量 (Q8W)" value={inp.dose_mg} min={300} max={900} step={50} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
+          <Slider label="储库慢释放半衰期 t1/2,abs" value={inp.absorptionHalfLife_days} min={10} max={90} step={5} unit="天" onChange={(v) => setInp((p) => ({ ...p, absorptionHalfLife_days: v }))} />
+          <Slider label="真实系统消除半衰期 t1/2,el" value={inp.eliminationHalfLife_days} min={1} max={15} step={1} unit="天" onChange={(v) => setInp((p) => ({ ...p, eliminationHalfLife_days: v }))} />
+          <Slider label="蛋白校正 PA-IC90" value={inp.paIc90_ngMl} min={50} max={400} step={20} unit="ng/mL" onChange={(v) => setInp((p) => ({ ...p, paIc90_ngMl: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="表观终末半衰期" value={`${res.apparentHalfLife_days} 天`} tone="indigo" sub={res.isFlipFlop ? 'Flip-Flop (由吸收限速)' : '常规消除限速'} />
+            <KpiCard label="稳态谷浓度" value={`${res.steadyStateTrough_ngMl} ng/mL`} tone="emerald" sub={`目标 ≥ 4×IC90 (${4 * inp.paIc90_ngMl})`} />
+            <KpiCard label="停药耐药长尾窗口" value={`${res.daysInResistanceTail} 天`} tone={res.daysInResistanceTail > 90 ? 'rose' : 'amber'} sub="需口服桥接防耐药突变" />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">长效注射 Q8W×4 后停药：Flip-Flop 长尾曲线 vs 4×PA-IC90 保护窗</div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.series}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="day" unit="d" fontSize={10} />
+                  <YAxis fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="conc_ngMl" name="血浆浓度 (ng/mL)" stroke="#0284c7" strokeWidth={2.4} dot={false} />
+                  <Line type="monotone" dataKey="target4xIc90" name="4×PA-IC90 有效阈值" stroke="#059669" strokeDasharray="4 4" dot={false} />
+                  <Line type="monotone" dataKey="ic90" name="1×PA-IC90 耐药下界" stroke="#dc2626" strokeDasharray="3 3" dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 19. Claret/Bruno TGI-OS Joint Modeling Simulator
+// ============================================================================
+export const TgiOsJointSimulator: React.FC = () => {
+  const [inp, setInp] = useState({
+    baselineTumor_mm: 60,
+    growthRateKg_perWeek: 0.032,
+    killRateKd_perWeek: 0.14,
+    resistanceLambda_perWeek: 0.08,
+    controlKg_perWeek: 0.048,
+  });
+  const res = useMemo(() => simulateTgiOsJoint(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="治疗组肿瘤杀伤速率 kd" value={inp.killRateKd_perWeek} min={0.04} max={0.28} step={0.01} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, killRateKd_perWeek: v }))} />
+          <Slider label="治疗组净生长速率 kg" value={inp.growthRateKg_perWeek} min={0.01} max={0.08} step={0.004} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, growthRateKg_perWeek: v }))} />
+          <Slider label="耐药衰减速率 λ" value={inp.resistanceLambda_perWeek} min={0.02} max={0.20} step={0.01} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, resistanceLambda_perWeek: v }))} />
+          <Slider label="对照组生长速率 kg,ctrl" value={inp.controlKg_perWeek} min={0.02} max={0.08} step={0.005} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, controlKg_perWeek: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="Week 8 肿瘤缩小 (TSR)" value={`${res.week8TsrPct}%`} tone={res.week8TsrPct <= -20 ? 'emerald' : 'amber'} sub="早期药效预测指标" />
+            <KpiCard label="最佳缩瘤深度 Nadir" value={`${res.nadirChangePct}%`} tone="indigo" sub="vs 基线 60 mm" />
+            <KpiCard label="预测 III 期 OS HR" value={`${res.predictedOsHr}`} tone={res.predictedOsHr <= 0.78 ? 'emerald' : 'rose'} sub="TGI-OS 联合 Go/No-Go" />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">36 周肿瘤负荷动态演化（Claret TGI 模型：试验组 vs 对照组）</div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.series}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="week" unit="w" fontSize={10} />
+                  <YAxis unit="mm" fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="treatment_mm" name="试验组肿瘤直径 (mm)" stroke="#059669" strokeWidth={2.5} dot={false} />
+                  <Line type="monotone" dataKey="control_mm" name="对照组肿瘤直径 (mm)" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 20. TMDD QSS Nonlinear Clearance & Antigen Sink Simulator
+// ============================================================================
+export const TmddQssSinkSimulator: React.FC = () => {
+  const [inp, setInp] = useState({ dose_mg: 120, clLinear_Lday: 0.25, vmax_mgDay: 18, kss_ugMl: 3.0 });
+  const res = useMemo(() => simulateTmddQssSink(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="IV Q2W 剂量" value={inp.dose_mg} min={40} max={1000} step={40} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
+          <Slider label="抗原沉没容量 Vmax (肿瘤负荷)" value={inp.vmax_mgDay} min={2} max={40} step={2} unit="mg/d" onChange={(v) => setInp((p) => ({ ...p, vmax_mgDay: v }))} />
+          <Slider label="准稳态常数 Kss" value={inp.kss_ugMl} min={0.5} max={10} step={0.5} unit="μg/mL" onChange={(v) => setInp((p) => ({ ...p, kss_ugMl: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="Day 14 谷浓度" value={`${res.day14Trough_ugMl} μg/mL`} tone={res.sinkDepleted ? 'rose' : 'emerald'} sub="TMDD 非线性耗竭" />
+            <KpiCard label="谷值靶点占有率" value={`${res.targetOccupancyAtTroughPct}%`} tone={res.targetOccupancyAtTroughPct >= 85 ? 'emerald' : 'rose'} sub="目标 ≥85% 饱和沉没" />
+            <KpiCard label="谷值表观总清除率" value={`${res.effectiveClAtTrough_Lday} L/d`} tone="indigo" sub={`线性本底 ${inp.clLinear_Lday} L/d`} />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">TMDD 实测浓度 vs 线性参考浓度（低剂量显著加速塌陷！）</div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.series}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="day" unit="d" fontSize={10} />
+                  <YAxis fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="conc_ugMl" name="含 TMDD 沉没浓度 (μg/mL)" stroke="#e11d48" strokeWidth={2.5} dot={false} />
+                  <Line type="monotone" dataKey="linearRef_ugMl" name="纯线性无沉没对照 (μg/mL)" stroke="#94a3b8" strokeDasharray="4 4" dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 21. Covalent Inhibitor Target Occupancy & Turnover Simulator
+// ============================================================================
+export const CovalentToSimulator: React.FC = () => {
+  const [inp, setInp] = useState({
+    dose_mg: 160,
+    dosingInterval_hr: 24,
+    plasmaHalfLife_hr: 3,
+    targetResynthHalfLife_hr: 36,
+    kinactOverKi_perHrNm: 0.015,
+  });
+  const res = useMemo(() => simulateCovalentTargetOccupancy(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="口服剂量" value={inp.dose_mg} min={40} max={320} step={20} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
+          <Slider label="给药间隔 (12h BID / 24h QD)" value={inp.dosingInterval_hr} min={12} max={24} step={12} unit="hr" onChange={(v) => setInp((p) => ({ ...p, dosingInterval_hr: v }))} />
+          <Slider label="血浆半衰期 (短至 2-4h!)" value={inp.plasmaHalfLife_hr} min={1.5} max={8} step={0.5} unit="hr" onChange={(v) => setInp((p) => ({ ...p, plasmaHalfLife_hr: v }))} />
+          <Slider label="靶酶再合成半衰期 T1/2,resyn" value={inp.targetResynthHalfLife_hr} min={8} max={72} step={4} unit="hr" onChange={(v) => setInp((p) => ({ ...p, targetResynthHalfLife_hr: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="稳态血浆谷浓度" value={`${res.plasmaTrough_nM} nM`} tone="slate" sub="给药前几乎完全清零！" />
+            <KpiCard label="稳态谷值靶点占有率" value={`${res.steadyStateTroughOccupancyPct}%`} tone={res.steadyStateTroughOccupancyPct >= 80 ? 'emerald' : 'amber'} sub="目标 ≥80% BTK/KRAS 占据" />
+            <KpiCard label="峰值占有率" value={`${res.peakOccupancyPct}%`} tone="indigo" sub="共价不可逆结合驱动" />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">血浆浓度脉冲（右轴）vs 不可逆共价靶点占有率（%，左轴）</div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={res.series}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="hour" unit="h" fontSize={10} />
+                  <YAxis yAxisId="left" domain={[0, 100]} unit="%" fontSize={10} />
+                  <YAxis yAxisId="right" orientation="right" fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Area yAxisId="right" type="monotone" dataKey="freeConc_nM" name="血浆游离浓度 (nM)" stroke="#6366f1" fill="#c7d2fe" fillOpacity={0.35} />
+                  <Line yAxisId="left" type="monotone" dataKey="targetOccupancyPct" name="共价靶点占有率 (%)" stroke="#059669" strokeWidth={2.5} dot={false} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 22. FcRn Blockade IgG QSP Simulator
+// ============================================================================
+export const FcrnIggQspSimulator: React.FC = () => {
+  const [inp, setInp] = useState<{
+    regimen: 'CYCLIC_4QW_Q8W' | 'CONTINUOUS_Q2W';
+    dose_mgKg: number;
+    maxCatabolismBoost: number;
+  }>({ regimen: 'CYCLIC_4QW_Q8W', dose_mgKg: 10, maxCatabolismBoost: 3.5 });
+  const res = useMemo(() => simulateFcrnIggQsp(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <div className="flex gap-2">
+            {(['CYCLIC_4QW_Q8W', 'CONTINUOUS_Q2W'] as const).map((r) => (
+              <button
+                key={r}
+                onClick={() => setInp((p) => ({ ...p, regimen: r }))}
+                className={`flex-1 rounded-lg px-2 py-2 text-xs font-bold ${inp.regimen === r ? 'bg-pharma-700 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200'}`}
+              >
+                {r === 'CYCLIC_4QW_Q8W' ? '周期性 4QW' : '持续 Q2W 维持'}
+              </button>
+            ))}
+          </div>
+          <Slider label="FcRn 拮抗剂剂量" value={inp.dose_mgKg} min={2} max={20} step={2} unit="mg/kg" onChange={(v) => setInp((p) => ({ ...p, dose_mgKg: v }))} />
+          <Slider label="最大 IgG 代谢加速倍数" value={inp.maxCatabolismBoost} min={1.5} max={4.5} step={0.5} unit="×" onChange={(v) => setInp((p) => ({ ...p, maxCatabolismBoost: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="最大 IgG 降幅 (Nadir)" value={`-${res.nadirIggReductionPct}%`} tone="emerald" sub="Vyvgart 标杆 ~60-65%" />
+            <KpiCard label="Day 56 谷值 IgG 降幅" value={`-${res.day56IggReductionPct}%`} tone="indigo" sub="周期反弹 vs 持续稳态" />
+            <KpiCard label="16 周平均 IgG 降幅" value={`-${res.timeAveragedReductionPct}%`} tone="emerald" sub="持久致病抗体压制" />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">112 天内源性总 IgG 残余水平（%）vs FcRn 靶点占据</div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.series}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="day" unit="d" fontSize={10} />
+                  <YAxis domain={[0, 105]} unit="%" fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="iggRemainingPct" name="血清内源 IgG 残余 (%)" stroke="#0f766e" strokeWidth={2.5} dot={false} />
+                  <Line type="monotone" dataKey="fcrnOccupancyPct" name="FcRn 受体阻断率 (%)" stroke="#d97706" strokeDasharray="4 3" dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 23. CNS BBB Kp,uu & PET Receptor Occupancy Simulator
+// ============================================================================
+export const CnsBbbPetRoSimulator: React.FC = () => {
+  const [inp, setInp] = useState({ unboundPlasmaConc_nM: 40, kpUuBrain: 0.25, csfToPlasmaRatio: 0.85, receptorKi_nM: 5 });
+  const res = useMemo(() => simulateCnsBbbPetRo(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="血浆游离浓度 Cu,plasma" value={inp.unboundPlasmaConc_nM} min={5} max={120} step={5} unit="nM" onChange={(v) => setInp((p) => ({ ...p, unboundPlasmaConc_nM: v }))} />
+          <Slider label="脑组织真实分配比 Kp,uu,brain (P-gp外排)" value={inp.kpUuBrain} min={0.05} max={1.0} step={0.05} unit="" onChange={(v) => setInp((p) => ({ ...p, kpUuBrain: v }))} />
+          <Slider label="脑脊液 CSF 替代比 (易高估!)" value={inp.csfToPlasmaRatio} min={0.2} max={1.2} step={0.05} unit="" onChange={(v) => setInp((p) => ({ ...p, csfToPlasmaRatio: v }))} />
+          <Slider label="脑内靶受体 Ki" value={inp.receptorKi_nM} min={1} max={25} step={1} unit="nM" onChange={(v) => setInp((p) => ({ ...p, receptorKi_nM: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="真实脑内游离浓度" value={`${res.trueBrainUnbound_nM} nM`} tone="indigo" sub={`CSF 误估 ${res.csfSurrogate_nM} nM`} />
+            <KpiCard label="真实脑 PET 受体占有率" value={`${res.truePetRoPct}%`} tone={res.inTherapeuticRoWindow ? 'emerald' : 'amber'} sub="目标治疗窗 60–85%" />
+            <KpiCard label="朴素 CSF 预测 RO" value={`${res.naiveCsfRoPct}%`} tone="rose" sub="忽略 P-gp 外排导致高估" />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">血浆游离浓度 vs 真实脑 PET RO（实线）vs CSF 误判 RO（虚线）</div>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.roCurve}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="plasmaCu_nM" unit="nM" fontSize={10} />
+                  <YAxis domain={[0, 100]} unit="%" fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <ReferenceLine y={60} stroke="#059669" strokeDasharray="4 4" />
+                  <Line type="monotone" dataKey="trueBrainRoPct" name="真实脑组织 PET RO (%)" stroke="#0284c7" strokeWidth={2.5} dot={false} />
+                  <Line type="monotone" dataKey="csfPredRoPct" name="脑脊液 CSF 替代预测 RO (%)" stroke="#e11d48" strokeDasharray="4 3" dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// 24. Pharmacometrics Craft — BLQ M1 vs M3 & Time-Varying CL OS Confounding
+// ============================================================================
+export const BlqM3TvcSimulator: React.FC = () => {
+  const [inp, setInp] = useState({ blqFractionPct: 30, trueHalfLife_hr: 18, cachexiaClConfoundingStrength: 0.85 });
+  const res = useMemo(() => simulateBlqAndTvcBias(inp), [inp]);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
+          <Slider label="终末相 BLQ 缺失比例" value={inp.blqFractionPct} min={5} max={45} step={5} unit="%" onChange={(v) => setInp((p) => ({ ...p, blqFractionPct: v }))} />
+          <Slider label="真实消除半衰期 t1/2" value={inp.trueHalfLife_hr} min={6} max={48} step={2} unit="hr" onChange={(v) => setInp((p) => ({ ...p, trueHalfLife_hr: v }))} />
+          <Slider label="恶病质-高清除率反向因果混杂强度" value={inp.cachexiaClConfoundingStrength} min={0} max={1.0} step={0.1} unit="" onChange={(v) => setInp((p) => ({ ...p, cachexiaClConfoundingStrength: v }))} />
+        </div>
+        <div className="space-y-4 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-3">
+            <KpiCard label="M1 丢弃 BLQ 误估 t1/2" value={`${res.m1DropHalfLife_hr} h`} tone="rose" sub={`高估偏差 +${res.m1BiasPct}%!`} />
+            <KpiCard label="Beal M3 似然法 t1/2" value={`${res.m3LikelihoodHalfLife_hr} h`} tone="emerald" sub={`真值 ${inp.trueHalfLife_hr} h（无偏）`} />
+            <KpiCard label="朴素 vs 校正 OS HR" value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub="消除基线 CL 假性陡坡！" />
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-3">
+            <div className="mb-1 text-xs font-semibold text-slate-700">免疫治疗暴露四分位中位 OS：未校正假象（蓝）vs 校正基线 CL 后真实平台（绿）</div>
+            <div className="h-52">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={res.quartileChart}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="quartile" fontSize={10} />
+                  <YAxis unit="m" fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Bar dataKey="naiveOsMonths" name="未校正基线 CL（伪陡峭 E-R）" fill="#e11d48" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="adjustedOsMonths" name="校正基线恶病质 CL 后（真实平台）" fill="#059669" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

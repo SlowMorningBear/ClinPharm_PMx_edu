@@ -9,15 +9,19 @@ import {
   Dices,
   DollarSign,
   Eye,
+  FileText,
   FlaskConical,
   Gamepad2,
+  Mail,
   Play,
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  TrendingUp,
   Users,
 } from 'lucide-react';
 import {
+  Area,
   Bar,
   CartesianGrid,
   ComposedChart,
@@ -36,91 +40,157 @@ import {
   ARCHETYPE_CATALOG,
   computeCampaignScorecard,
   evaluateStage1Fih,
-  evaluateStage2Crises,
-  evaluateStage3Optimus,
-  evaluateStage4ClinPharm,
+  evaluateStage2SadMad,
+  evaluateStage3PopPkLab,
+  evaluateStage4Crises,
+  evaluateStage5Optimus,
+  evaluateStage6ClinPharm,
+  evaluateStage7FdaIrs,
   generateCampaignAsset,
-  simulateStage3DoseArms,
+  generateStage7FdaIrs,
+  getStage2ShockInfo,
+  getStage4ExtraCrisisCopy,
+  simulateStage5DoseArms,
   type CampaignArchetypeId,
+  type CampaignDifficulty,
   type CampaignStartStage,
   type ClinOpsToleranceChoice,
   type CmcCrisisChoice,
-  type PopPkFixChoice,
+  type DoseTierV2,
+  type ExtraCrisisChoice,
+  type PopPkModelSpec,
   type Stage1Decisions,
   type Stage1Outcome,
-  type Stage2Decisions,
-  type Stage2Outcome,
-  type Stage3Decisions,
-  type Stage3Outcome,
+  type Stage2SadMadOutcome,
+  type Stage3PopPkOutcome,
   type Stage4Decisions,
   type Stage4Outcome,
+  type Stage5Decisions,
+  type Stage5Outcome,
+  type Stage6Decisions,
+  type Stage6Outcome,
+  type Stage7IrResponses,
+  type Stage7Outcome,
 } from '@web/engine/campaignEngine';
 
-type ActiveStep = 'SETUP' | 'STAGE_1' | 'STAGE_2' | 'STAGE_3' | 'STAGE_4' | 'STAGE_5';
+type ActiveStep =
+  | 'SETUP'
+  | 'STAGE_1'
+  | 'STAGE_2'
+  | 'STAGE_3'
+  | 'STAGE_4'
+  | 'STAGE_5'
+  | 'STAGE_6'
+  | 'STAGE_7'
+  | 'STAGE_8';
 
-const CAUSE_LABEL_ZH: Record<string, string> = {
-  FORMULATION_SHIFT: '商业剂型/批次切换导致相对生物利用度（F_rel）偏移',
-  FOOD_EFFECT_FED: 'Cohort B 临床站点改为餐后服药引发强正食物效应',
-  METABOLIC_CL_SHIFT: '合并 CYP3A4 抑制剂 / UGT1A1 弱代谢 / ADA 引发清除率（CL）漂移',
-  BIOANALYTICAL_ASSAY_DRIFT: '新启用的区域 CRO 生物分析实验室未交叉验证导致系统测定偏倚',
+const CONFOUNDER_ZH: Record<string, string> = {
+  FORMULATION_SHIFT: '商业剂型/工艺批切换引起 F_rel 相对生物利用度偏移',
+  FOOD_EFFECT_FED: '临床站点改为餐后服药引发强正食物效应',
+  METABOLIC_OR_ADA_CL_SHIFT: 'CYP3A4 抑制 / UGT1A1 弱代谢 / 高滴度 ADA 引发清除率偏移',
+  WEIGHT_OR_RENAL_CL_SHIFT: '显著体重/肾功能（中度肾损或 ICU ARC）改变清除率',
+  BIOANALYTICAL_ASSAY_DRIFT: '未交叉验证的区域 CRO 生物分析实验室系统测定偏倚',
+  NONLINEAR_SAT_OR_TMDD: '低剂量 TMDD 靶点介导非线性清除/高剂量饱和',
+};
+
+const EMPTY_POPPK_SPEC: PopPkModelSpec = {
+  includeWtAllometry: false,
+  includeFormulationF1: false,
+  includeFoodF1: false,
+  includeMetabolicOrAdaCl: false,
+  includeRenalOrWeightCl: false,
+  includeCroAssayOffset: false,
 };
 
 const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
 
 export const CampaignSimulatorView: React.FC = () => {
-  // Campaign setup state
   const [archetype, setArchetype] = useState<CampaignArchetypeId>('ORAL_KINASE');
+  const [difficulty, setDifficulty] = useState<CampaignDifficulty>('STANDARD');
   const [startStage, setStartStage] = useState<CampaignStartStage>('STAGE_1_FIH');
   const [seed, setSeed] = useState<number>(202604);
   const [step, setStep] = useState<ActiveStep>('SETUP');
 
-  // Generate mutually cross-consistent physics & datasets from (archetype, seed)
-  const asset = useMemo(() => generateCampaignAsset(archetype, seed), [archetype, seed]);
+  const asset = useMemo(
+    () => generateCampaignAsset(archetype, seed, difficulty),
+    [archetype, seed, difficulty]
+  );
 
-  // Stage decisions
+  // Interactive decision states
   const [s1Dec, setS1Dec] = useState<Stage1Decisions>({
     startingDoseStrategy: 'ALLOMETRIC_BALANCED',
     escalationDesign: 'ATD_TO_BOIN',
     samplingStrategy: 'D_OPTIMAL_BALANCED',
   });
-  const [s2Dec, setS2Dec] = useState<Stage2Decisions>({
-    popPkFix: 'NO_FIX_KEEP_BASE',
+  const [s2Choice, setS2Choice] = useState<'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS'>('OPTIMAL');
+  const [s3Spec, setS3Spec] = useState<PopPkModelSpec>(EMPTY_POPPK_SPEC);
+  const [s4Dec, setS4Dec] = useState<Stage4Decisions>({
     cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
     clinOpsChoice: 'D_OPTIMAL_ACTUAL_TIME',
+    extraChoice: 'STRATEGIC_QUANT',
   });
-  const [s3Dec, setS3Dec] = useState<Stage3Decisions>({
-    selectedTier: 'MID',
+  const [s5Dec, setS5Dec] = useState<Stage5Decisions>({
+    selectedTier: 'MODIFIED',
     optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS',
   });
-  const [s4Dec, setS4Dec] = useState<Stage4Decisions>({
+  const [s6Dec, setS6Dec] = useState<Stage6Decisions>({
     ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK',
     qtcStrategy: 'CQTC_WAIVER',
-    organStrategy: 'UNBOUND_EXPOSURE_LABEL',
+    renalStrategy: 'UNBOUND_RENAL_POPPK',
+    hepaticStrategy: 'UNBOUND_HEPATIC_2026',
+    pediatricStrategy: 'ICH_E11A_ALLOMETRY_IPSP',
+    mrctStrategy: 'ICH_E17_UNIFIED_PGX',
+  });
+  const [s7Resp, setS7Resp] = useState<Stage7IrResponses>({
+    IR_OCP_POPPK: 'STRONG_QUANT',
+    IR_OCE_DOSE: 'STRONG_QUANT',
+    IR_LABEL_NEGOTIATION: 'STRONG_QUANT',
   });
 
-  // Locked stage outcomes
+  // Locked outcomes per stage
   const [s1Out, setS1Out] = useState<Stage1Outcome | null>(null);
-  const [s2Out, setS2Out] = useState<Stage2Outcome | null>(null);
-  const [s3Out, setS3Out] = useState<Stage3Outcome | null>(null);
+  const [s2Out, setS2Out] = useState<Stage2SadMadOutcome | null>(null);
+  const [s3Out, setS3Out] = useState<Stage3PopPkOutcome | null>(null);
   const [s4Out, setS4Out] = useState<Stage4Outcome | null>(null);
+  const [s5Out, setS5Out] = useState<Stage5Outcome | null>(null);
+  const [s6Out, setS6Out] = useState<Stage6Outcome | null>(null);
+  const [s7Out, setS7Out] = useState<Stage7Outcome | null>(null);
 
-  // Live preview of Stage 2 diagnostics as player tests different PopPK covariate fixes!
-  const liveS2Preview = useMemo(() => evaluateStage2Crises(asset, s2Dec), [asset, s2Dec]);
-
-  // Live preview of Stage 3 Phase 2 dose arms incorporating any residual exposure bias from Stage 2
-  const residualBias = s2Out ? s2Out.residualExposureBiasPct : 0;
-  const stage3Arms = useMemo(
-    () => simulateStage3DoseArms(asset, residualBias),
+  // Live previews
+  const liveS3 = useMemo(() => evaluateStage3PopPkLab(asset, s3Spec), [asset, s3Spec]);
+  const liveS4 = useMemo(() => evaluateStage4Crises(asset, s4Dec), [asset, s4Dec]);
+  const residualBias = s4Out ? s4Out.residualExposureBiasPct : 0;
+  const stage5Arms = useMemo(
+    () => simulateStage5DoseArms(asset, residualBias),
     [asset, residualBias]
   );
 
-  // Cumulative KPI HUD metrics
+  const stage2Shock = useMemo(() => getStage2ShockInfo(asset), [asset]);
+  const stage4ExtraCopy = useMemo(
+    () => getStage4ExtraCrisisCopy(asset.physics.stage4ExtraCrisisId),
+    [asset]
+  );
+
+  const stage7Irs = useMemo(() => {
+    if (!s5Out || !s6Out) return [];
+    return generateStage7FdaIrs({
+      asset,
+      stage3: s3Out,
+      stage4: s4Out,
+      stage5: s5Out,
+      stage6: s6Out,
+    });
+  }, [asset, s3Out, s4Out, s5Out, s6Out]);
+
+  // Live KPI HUD
   const hud = useMemo(() => {
-    let months = startStage === 'STAGE_1_FIH' ? 0 : startStage === 'STAGE_2_POPPK_CRISIS' ? 14 : 22;
-    let budget = startStage === 'STAGE_1_FIH' ? 0 : startStage === 'STAGE_2_POPPK_CRISIS' ? 6.5 : 11.5;
-    let regTrust = 62;
-    let opsTrust = 65;
-    let modelCred = 65;
+    let months =
+      startStage === 'STAGE_1_FIH' ? 0 : startStage === 'STAGE_3_POPPK_LAB' ? 18.5 : 26;
+    let budget =
+      startStage === 'STAGE_1_FIH' ? 0 : startStage === 'STAGE_3_POPPK_LAB' ? 9.0 : 14.5;
+    let regTrust = difficulty === 'PRINCIPAL_HARDCORE' ? 54 : 62;
+    let opsTrust = difficulty === 'PRINCIPAL_HARDCORE' ? 58 : 65;
+    let modelCred = difficulty === 'PRINCIPAL_HARDCORE' ? 56 : 64;
 
     if (s1Out) {
       months += s1Out.monthsElapsed;
@@ -137,16 +207,30 @@ export const CampaignSimulatorView: React.FC = () => {
       modelCred += s2Out.modelCredibilityDelta;
     }
     if (s3Out) {
-      months += s3Out.monthsElapsed;
-      budget += s3Out.budgetSpentM;
       regTrust += s3Out.regTrustDelta;
-      opsTrust += s3Out.clinOpsTrustDelta;
+      modelCred += s3Out.modelCredibilityDelta;
     }
     if (s4Out) {
       months += s4Out.monthsElapsed;
       budget += s4Out.budgetSpentM;
       regTrust += s4Out.regTrustDelta;
       opsTrust += s4Out.clinOpsTrustDelta;
+      modelCred += s4Out.modelCredibilityDelta;
+    }
+    if (s5Out) {
+      months += s5Out.monthsElapsed;
+      budget += s5Out.budgetSpentM;
+      regTrust += s5Out.regTrustDelta;
+      opsTrust += s5Out.clinOpsTrustDelta;
+    }
+    if (s6Out) {
+      months += s6Out.monthsElapsed;
+      budget += s6Out.budgetSpentM;
+      regTrust += s6Out.regTrustDelta;
+      opsTrust += s6Out.clinOpsTrustDelta;
+    }
+    if (s7Out) {
+      regTrust += s7Out.regTrustDelta;
     }
 
     return {
@@ -156,83 +240,100 @@ export const CampaignSimulatorView: React.FC = () => {
       opsTrust: clampScore(opsTrust),
       modelCred: clampScore(modelCred),
     };
-  }, [startStage, s1Out, s2Out, s3Out, s4Out]);
+  }, [startStage, difficulty, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out]);
 
   const finalScorecard = useMemo(() => {
-    if (!s3Out || !s4Out) return null;
+    if (!s5Out || !s6Out || !s7Out) return null;
     return computeCampaignScorecard({
       asset,
       stage1: s1Out,
       stage2: s2Out,
       stage3: s3Out,
       stage4: s4Out,
+      stage5: s5Out,
+      stage6: s6Out,
+      stage7: s7Out,
       regulatoryTrust: hud.regTrust,
       clinOpsTrust: hud.opsTrust,
       modelCredibility: hud.modelCred,
       totalMonths: hud.months,
       totalBudgetM: hud.budget,
     });
-  }, [asset, s1Out, s2Out, s3Out, s4Out, hud]);
+  }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, hud]);
 
-  const startCampaign = () => {
+  const resetProgress = () => {
     setS1Out(null);
     setS2Out(null);
     setS3Out(null);
     setS4Out(null);
-    setS2Dec({
-      popPkFix: 'NO_FIX_KEEP_BASE',
-      cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
-      clinOpsChoice: 'D_OPTIMAL_ACTUAL_TIME',
-    });
+    setS5Out(null);
+    setS6Out(null);
+    setS7Out(null);
+    setS3Spec(EMPTY_POPPK_SPEC);
+  };
+
+  const startCampaign = () => {
+    resetProgress();
+    // Auto-select sensible default DDI strategy for pure biologics so player starts clean
+    setS6Dec((p) => ({
+      ...p,
+      ddiStrategy: asset.physics.fmMajorPathway < 0.1 ? 'PBPK_WAIVER_ONLY' : 'CLINICAL_DDI_PLUS_PBPK',
+    }));
     if (startStage === 'STAGE_1_FIH') setStep('STAGE_1');
-    else if (startStage === 'STAGE_2_POPPK_CRISIS') setStep('STAGE_2');
-    else setStep('STAGE_3');
+    else if (startStage === 'STAGE_3_POPPK_LAB') setStep('STAGE_3');
+    else setStep('STAGE_5');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const rollNewSeed = () => {
-    const nextSeed = Math.floor(100000 + Math.random() * 899999);
-    setSeed(nextSeed);
-    setS1Out(null);
-    setS2Out(null);
-    setS3Out(null);
-    setS4Out(null);
+    setSeed(Math.floor(100000 + Math.random() * 899999));
+    resetProgress();
     setStep('SETUP');
   };
 
-  // Scatter data split by Cohort A vs Cohort B for Recharts
   const cohortAScatter = useMemo(
-    () => liveS2Preview.updatedScatter.filter((p) => p.cohort === 'Cohort A (Base Ph1)'),
-    [liveS2Preview]
+    () => liveS3.updatedScatter.filter((p) => p.cohort === 'Cohort A (Base Ph1)'),
+    [liveS3]
   );
   const cohortBScatter = useMemo(
-    () => liveS2Preview.updatedScatter.filter((p) => p.cohort === 'Cohort B (New Ph1b)'),
-    [liveS2Preview]
+    () => liveS3.updatedScatter.filter((p) => p.cohort === 'Cohort B (New Ph1b)'),
+    [liveS3]
+  );
+  const cohortCScatter = useMemo(
+    () => liveS3.updatedScatter.filter((p) => p.cohort === 'Cohort C (Global/Special)'),
+    [liveS3]
   );
 
-  const STEPS_NAV: Array<{ id: ActiveStep; label: string }> = [
-    { id: 'SETUP', label: '0. 资产建档' },
-    { id: 'STAGE_1', label: '1. FIH 转化' },
-    { id: 'STAGE_2', label: '2. 数据与部门危机' },
-    { id: 'STAGE_3', label: '3. 剂量优化' },
-    { id: 'STAGE_4', label: '4. III 期临药标签' },
-    { id: 'STAGE_5', label: '5. FDA 终审揭晓' },
+  const STEPS_NAV: Array<{ id: ActiveStep; label: string; done: boolean }> = [
+    { id: 'SETUP', label: '0. 资产建档', done: step !== 'SETUP' },
+    { id: 'STAGE_1', label: '1. FIH 转化', done: !!s1Out },
+    { id: 'STAGE_2', label: '2. SAD/MAD 冲击', done: !!s2Out },
+    { id: 'STAGE_3', label: '3. PopPK 协变量工坊', done: !!s3Out },
+    { id: 'STAGE_4', label: '4. 跨部门三联危机', done: !!s4Out },
+    { id: 'STAGE_5', label: '5. 虚拟 Ph2b & PTRS', done: !!s5Out },
+    { id: 'STAGE_6', label: '6. 六大临药支柱', done: !!s6Out },
+    { id: 'STAGE_7', label: '7. FDA 48h IR 博弈', done: !!s7Out },
+    { id: 'STAGE_8', label: '8. 终审与 USPI 揭晓', done: !!finalScorecard },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Persistent War Room Header & KPI HUD */}
+      {/* Persistent Executive War Room Header & HUD */}
       <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-pharma-950 to-indigo-950 p-5 text-white shadow-md">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30">
               <Gamepad2 className="h-3.5 w-3.5" />
-              Interactive Drug Development War Room · 定量模拟盘
+              War Room Engine v2 · 9 大竞品原型 · 8 阶段全链路深度定量模拟盘
             </div>
             <h1 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
-              {asset.physics.codeName} · {asset.physics.modalityLabel}
+              {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
             </h1>
             <p className="mt-0.5 text-xs text-slate-300">
-              {asset.physics.competitorBenchmark} · 随机物理种子 <span className="font-mono text-amber-300">#{seed}</span>（临床前 PK ↔ GLP 毒理 TK ↔ CMC 剂型 ↔ 虚拟患者队列实时联动运算）
+              {asset.physics.competitorBenchmark} · 随机物理种子 <span className="font-mono text-amber-300">#{seed}</span> · 难度：
+              <span className="font-bold text-sky-300">
+                {difficulty === 'PRINCIPAL_HARDCORE' ? 'VP/Principal 硬核模式' : '标准实战模式'}
+              </span>
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -241,7 +342,7 @@ export const CampaignSimulatorView: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
             >
               <Dices className="h-4 w-4 text-amber-300" />
-              生成新随机候选药
+              随机新分子
             </button>
             {step !== 'SETUP' && (
               <button
@@ -249,83 +350,96 @@ export const CampaignSimulatorView: React.FC = () => {
                 className="inline-flex items-center gap-1 rounded-xl bg-white/10 px-3 py-2 text-xs font-medium text-slate-200 ring-1 ring-white/15 hover:bg-white/20"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                返回建档
+                重新建档
               </button>
             )}
           </div>
         </div>
 
-        {/* Live KPI Strip */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
           <HudStat icon={Clock} label="累计研发耗时" value={`${hud.months} 月`} tone="sky" />
-          <HudStat icon={DollarSign} label="累计临药/临床开销" value={`$${hud.budget}M`} tone="amber" />
+          <HudStat icon={DollarSign} label="累计临药/临床经费" value={`$${hud.budget}M`} tone="amber" />
           <HudStat icon={ShieldCheck} label="FDA 监管信任度" value={`${hud.regTrust}/100`} tone={hud.regTrust >= 70 ? 'emerald' : hud.regTrust >= 50 ? 'amber' : 'rose'} />
           <HudStat icon={Users} label="跨部门协作信任" value={`${hud.opsTrust}/100`} tone={hud.opsTrust >= 70 ? 'emerald' : 'amber'} />
           <HudStat icon={FlaskConical} label="PopPK 模型可信度" value={`${hud.modelCred}/100`} tone={hud.modelCred >= 70 ? 'emerald' : hud.modelCred >= 50 ? 'amber' : 'rose'} />
         </div>
 
-        {/* Stage Stepper */}
+        {/* 9-Step Progress Strip */}
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {STEPS_NAV.map((s) => {
-            const isCurrent = step === s.id;
-            const isCompleted =
-              (s.id === 'STAGE_1' && !!s1Out) ||
-              (s.id === 'STAGE_2' && !!s2Out) ||
-              (s.id === 'STAGE_3' && !!s3Out) ||
-              (s.id === 'STAGE_4' && !!s4Out) ||
-              (s.id === 'STAGE_5' && !!finalScorecard);
-            return (
-              <div
-                key={s.id}
-                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
-                  isCurrent
-                    ? 'bg-amber-400 text-slate-950 shadow-sm'
-                    : isCompleted
-                    ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-                    : 'bg-white/5 text-slate-400 ring-1 ring-white/10'
-                }`}
-              >
-                {isCompleted && <CheckCircle2 className="h-3 w-3" />}
-                {s.label}
-              </div>
-            );
-          })}
+          {STEPS_NAV.map((s) => (
+            <div
+              key={s.id}
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${
+                step === s.id
+                  ? 'bg-amber-400 text-slate-950 shadow-sm'
+                  : s.done
+                  ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
+                  : 'bg-white/5 text-slate-400 ring-1 ring-white/10'
+              }`}
+            >
+              {s.done && <CheckCircle2 className="h-3 w-3" />}
+              {s.label}
+            </div>
+          ))}
         </div>
       </div>
 
       {/* =================================================================== */}
-      {/* STEP 0: CAMPAIGN SETUP                                              */}
+      {/* STEP 0: 9-ARCHETYPE PORTFOLIO SETUP                                 */}
       {/* =================================================================== */}
       {step === 'SETUP' && (
         <div className="space-y-5">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900">
-              第一步：选择要开发的市场竞品原型（底层真值参数随种子动态生成）
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              每个原型都会由单一隐藏真值引擎实时生成相互自洽的多物种临床前 PK、GLP 毒理 TK、CMC 制剂与虚拟临床患者队列，并随机触发真实世界数据与部门突发危机！
-            </p>
-            <div className="mt-4 grid gap-3 md:grid-cols-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  第一步：选择 9 大真实市场竞品开发原型（覆盖全部 7 大药物模态 + 肿瘤/自免/CNS/心代/感染）
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  所有临床前 PK、GLP 毒理 TK、SAD/MAD 幂模型非线性、3 队列 180 点 PopPK 双隐藏混杂因子与随机部门危机均由隐藏物理内核实时运算生成！
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1">
+                {(['STANDARD', 'PRINCIPAL_HARDCORE'] as CampaignDifficulty[]).map((d) => (
+                  <button
+                    key={d}
+                    onClick={() => setDifficulty(d)}
+                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                      difficulty === d ? 'bg-slate-900 text-amber-300 shadow-sm' : 'text-slate-600'
+                    }`}
+                  >
+                    {d === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {ARCHETYPE_CATALOG.map((item) => {
                 const selected = archetype === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setArchetype(item.id)}
-                    className={`rounded-xl border p-4 text-left transition ${
+                    className={`rounded-xl border p-3.5 text-left transition ${
                       selected
-                        ? 'border-pharma-600 bg-pharma-50/70 ring-2 ring-pharma-500/20'
+                        ? 'border-pharma-600 bg-pharma-50/75 ring-2 ring-pharma-500/20'
                         : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-md bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         {item.modality}
                       </span>
-                      <span className="text-[11px] font-semibold text-pharma-700">{item.competitor}</span>
+                      <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">
+                        {item.ta}
+                      </span>
                     </div>
-                    <div className="mt-2 text-sm font-bold text-slate-900">{item.titleZh}</div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.summaryZh}</p>
+                    <div className="mt-2 text-xs font-bold text-slate-900">{item.titleZh}</div>
+                    <div className="text-[10px] font-semibold text-pharma-700">{item.competitor}</div>
+                    <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-600">
+                      {item.summaryZh}
+                    </p>
                   </button>
                 );
               })}
@@ -334,23 +448,23 @@ export const CampaignSimulatorView: React.FC = () => {
 
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
-              <h2 className="text-base font-bold text-slate-900">第二步：选择模拟切入阶段</h2>
+              <h2 className="text-sm font-bold text-slate-900">第二步：选择模拟切入阶段</h2>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
                 {[
                   {
                     id: 'STAGE_1_FIH' as CampaignStartStage,
-                    title: '全周期推演（FIH → Filing）',
-                    desc: '从临床前异速缩放/GLP TK 定标 FIH 一直打到 FDA 终审！',
+                    title: '全 8 阶段完整战役',
+                    desc: 'Pre-IND/FIH → SAD/MAD → 3 队列 PopPK 工坊 → 跨部门三联危机 → Ph2b → 6 支柱 → 48h FDA IR → 终审！',
                   },
                   {
-                    id: 'STAGE_2_POPPK_CRISIS' as CampaignStartStage,
-                    title: '直击 Stage 2 突发危机',
-                    desc: '空降 Phase 1b：新队列 PopPK 失配 + CMC 停产 FFP + ClinOps 采血窗博弈！',
+                    id: 'STAGE_3_POPPK_LAB' as CampaignStartStage,
+                    title: '空降 Stage 3 PopPK 工坊',
+                    desc: '直面 180 观测点 + 双隐藏协变量偏移 + VPC 诊断，紧接 CMC/ClinOps 危机与 FDA 申报！',
                   },
                   {
-                    id: 'STAGE_3_OPTIMUS_FILING' as CampaignStartStage,
-                    title: '直击 Stage 3 剂量优化与申报',
-                    desc: '空降 EOP2：Project Optimus 选量 + DDI/QTc/肝肾损 → NDA 终审！',
+                    id: 'STAGE_5_OPTIMUS_FILING' as CampaignStartStage,
+                    title: '空降 Stage 5 注册冲刺',
+                    desc: '直击 4 方案 PTRS 剂量优化 → 6 大临药支柱 → 48h FDA IR 标审谈判 → USPI 揭晓！',
                   },
                 ].map((opt) => (
                   <button
@@ -358,7 +472,7 @@ export const CampaignSimulatorView: React.FC = () => {
                     onClick={() => setStartStage(opt.id)}
                     className={`rounded-xl border p-3.5 text-left transition ${
                       startStage === opt.id
-                        ? 'border-pharma-600 bg-pharma-50/70 ring-2 ring-pharma-500/20'
+                        ? 'border-pharma-600 bg-pharma-50/75 ring-2 ring-pharma-500/20'
                         : 'border-slate-200 bg-slate-50/50 hover:bg-white'
                     }`}
                   >
@@ -370,35 +484,32 @@ export const CampaignSimulatorView: React.FC = () => {
             </div>
 
             <div className="flex flex-col justify-between rounded-2xl border border-pharma-200 bg-pharma-50/50 p-5 shadow-sm lg:col-span-5">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
-                  已生成的分子档案预览（隐藏真值加密锁定）
+              <div className="space-y-1.5 text-xs text-slate-700">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-pharma-700">
+                  已生成的候选分子物理内核（隐藏真值加密锁定）
                 </div>
-                <div className="mt-2 space-y-1.5 text-xs text-slate-700">
-                  <div>
-                    <strong>候选代号：</strong>
-                    <span className="font-mono font-bold text-slate-900">{asset.physics.codeName}</span>
-                  </div>
-                  <div>
-                    <strong>异速缩放预测人 CL：</strong>
-                    {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr（斜率 b = {asset.allometricPrediction.exponent}，R² = {asset.allometricPrediction.rSquared}）
-                  </div>
-                  <div>
-                    <strong>制剂与生物药剂学：</strong>
-                    {asset.cmcProfile.bcsOrModalityClass}
-                  </div>
-                  <div>
-                    <strong>随机暗雷状态：</strong>
-                    <span className="text-amber-700 font-semibold">Cohort B 失配真因已随种子 #{seed} 随机加密生成，待你在 Stage 2 亲手破案！</span>
-                  </div>
+                <div>
+                  <strong>候选代号：</strong>
+                  <span className="font-mono font-bold text-slate-900">{asset.physics.codeName}</span> ({asset.physics.modalityLabel})
+                </div>
+                <div>
+                  <strong>异速预测人 CL：</strong>
+                  {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr (斜率 b={asset.allometricPrediction.exponent}, R²={asset.allometricPrediction.rSquared})
+                </div>
+                <div>
+                  <strong>制剂/给药：</strong>
+                  {asset.cmcProfile.bcsOrModalityClass}
+                </div>
+                <div className="text-amber-800 font-semibold">
+                  🔒 双隐藏队列混杂真因（Cohort B & C）与随机部门突发事件已随种子 #{seed} 加密生成！
                 </div>
               </div>
               <button
                 onClick={startCampaign}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-pharma-800"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-pharma-800"
               >
                 <Play className="h-4 w-4" />
-                启动定量研发模拟盘（进入推演）
+                启动 8 阶段深度定量模拟盘
               </button>
             </div>
           </div>
@@ -409,390 +520,456 @@ export const CampaignSimulatorView: React.FC = () => {
       {/* STAGE 1: PRE-IND / FIH TRANSLATION                                  */}
       {/* =================================================================== */}
       {step === 'STAGE_1' && (
-        <div className="space-y-5">
-          <div className="grid gap-5 lg:grid-cols-12">
-            {/* Left: Mutually Consistent Preclinical PK + Allometry + GLP TK */}
-            <div className="space-y-4 lg:col-span-7">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold text-slate-900">
-                    1A. 多物种临床前 PK 数据表 & 异速缩放拟合（Allometry）
-                  </h2>
-                  <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700">
-                    Pred CL_h = {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr (R²={asset.allometricPrediction.rSquared})
-                  </span>
-                </div>
-                <div className="mt-3 overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
-                      <tr>
-                        <th className="px-2.5 py-2">物种</th>
-                        <th className="px-2.5 py-2">BW (kg)</th>
-                        <th className="px-2.5 py-2">CL (L/hr)</th>
-                        <th className="px-2.5 py-2">Vss (L)</th>
-                        <th className="px-2.5 py-2">t1/2 (hr)</th>
-                        <th className="px-2.5 py-2">F (%)</th>
-                        <th className="px-2.5 py-2">fu</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 font-mono">
-                      {asset.preclinicalPk.map((row) => (
-                        <tr key={row.species}>
-                          <td className="px-2.5 py-2 font-sans font-semibold text-slate-800">{row.species}</td>
-                          <td className="px-2.5 py-2">{row.bw_kg}</td>
-                          <td className="px-2.5 py-2">{row.cl_Lhr}</td>
-                          <td className="px-2.5 py-2">{row.vss_L}</td>
-                          <td className="px-2.5 py-2">{row.tHalf_hr}</td>
-                          <td className="px-2.5 py-2">{row.bioavailabilityPct}%</td>
-                          <td className="px-2.5 py-2">{row.fuPlasma}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <div className="mt-3 h-44 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ScatterChart margin={{ top: 8, right: 20, bottom: 8, left: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis type="number" dataKey="logBw" name="log10(BW)" unit="" fontSize={10} label={{ value: 'log10(BW kg)', position: 'insideBottom', offset: -2, fontSize: 10 }} />
-                      <YAxis type="number" dataKey="logCl" name="log10(CL)" fontSize={10} />
-                      <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                      <Scatter name="物种 CL vs BW (含人体预测)" data={asset.allometricPrediction.plotPoints} fill="#0284c7" />
-                    </ScatterChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="grid gap-5 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-7">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-900">
-                  1B. GLP 4 周毒理毒代动力学（TK）— 与上方动物 PK 严格数学自洽
+                  1A. 多物种临床前 PK & 异速缩放回归（Allometry）
                 </h2>
-                <div className="mt-3 overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
+                <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700">
+                  Pred CL = {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr (R²={asset.allometricPrediction.rSquared})
+                </span>
+              </div>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
+                    <tr>
+                      <th className="px-2 py-1.5">物种</th>
+                      <th className="px-2 py-1.5">BW (kg)</th>
+                      <th className="px-2 py-1.5">CL (L/hr)</th>
+                      <th className="px-2 py-1.5">Vss (L)</th>
+                      <th className="px-2 py-1.5">t1/2 (h)</th>
+                      <th className="px-2 py-1.5">F%</th>
+                      <th className="px-2 py-1.5">fu</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono">
+                    {asset.preclinicalPk.map((r) => (
+                      <tr key={r.species}>
+                        <td className="px-2 py-1.5 font-sans font-semibold text-slate-800">{r.species}</td>
+                        <td className="px-2 py-1.5">{r.bw_kg}</td>
+                        <td className="px-2 py-1.5">{r.cl_Lhr}</td>
+                        <td className="px-2 py-1.5">{r.vss_L}</td>
+                        <td className="px-2 py-1.5">{r.tHalf_hr}</td>
+                        <td className="px-2 py-1.5">{r.bioavailabilityPct}%</td>
+                        <td className="px-2 py-1.5">{r.fuPlasma}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-3 h-40 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ScatterChart margin={{ top: 6, right: 16, bottom: 6, left: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis type="number" dataKey="logBw" name="log10(BW)" fontSize={10} />
+                    <YAxis type="number" dataKey="logCl" name="log10(CL)" fontSize={10} />
+                    <Tooltip cursor={{ strokeDasharray: '3 3' }} />
+                    <Scatter name="物种 CL vs BW" data={asset.allometricPrediction.plotPoints} fill="#0284c7" />
+                  </ScatterChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="text-sm font-bold text-slate-900">
+                1B. GLP 4 周毒理毒代动力学（TK）— 与动物 PK 严格数学自洽
+              </h2>
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
+                    <tr>
+                      <th className="px-2 py-1.5">物种</th>
+                      <th className="px-2 py-1.5">mg/kg</th>
+                      <th className="px-2 py-1.5">AUC</th>
+                      <th className="px-2 py-1.5">游离 AUCu</th>
+                      <th className="px-2 py-1.5">分级</th>
+                      <th className="px-2 py-1.5">关键发现</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {asset.glpToxTable.map((row, idx) => (
+                      <tr key={idx}>
+                        <td className="px-2 py-1.5 font-semibold text-slate-800">{row.species}</td>
+                        <td className="px-2 py-1.5 font-mono">{row.dose_mgKg}</td>
+                        <td className="px-2 py-1.5 font-mono">{row.auc0to24_ugHrMl}</td>
+                        <td className="px-2 py-1.5 font-mono">{row.unboundAuc_ugHrMl}</td>
+                        <td className="px-2 py-1.5">
+                          <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${row.classification === 'NOAEL' ? 'bg-emerald-50 text-emerald-700' : row.classification === 'TOXIC' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700'}`}>
+                            {row.classification}
+                          </span>
+                        </td>
+                        <td className="px-2 py-1.5 text-[11px] text-slate-600">{row.findingZh}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 space-y-4">
+            <h2 className="text-sm font-bold text-slate-900">1C. IND / FIH 临床药理决策台</h2>
+            <DecisionGroup
+              title={`FIH 起始剂量（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
+              value={s1Dec.startingDoseStrategy}
+              onChange={(v) => setS1Dec((p) => ({ ...p, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] }))}
+              options={[
+                { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起步 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: 'CD3 双抗必选，规避食蟹猴亲和力低估盲区。' },
+                { id: 'ALLOMETRIC_BALANCED', label: `异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '小分子/ADC/常规单抗黄金平衡路径。' },
+                { id: 'AGGRESSIVE_HNSTD', label: `激进 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '省队列但早期 DLT/Hold 风险高。' },
+              ]}
+            />
+            <DecisionGroup
+              title="剂量递增设计"
+              value={s1Dec.escalationDesign}
+              onChange={(v) => setS1Dec((p) => ({ ...p, escalationDesign: v as Stage1Decisions['escalationDesign'] }))}
+              options={[
+                { id: 'ATD_TO_BOIN', label: 'ATD → BOIN 贝叶斯递增', desc: '提速 ~2 个月且定位精准。' },
+                { id: 'STEP_UP_PRIMING', label: 'Cycle 1 阶梯脱敏递增 (Step-Up)', desc: 'CD3 TCE 削峰抗 CRS 核心利器。' },
+                { id: 'TRADITIONAL_3_PLUS_3', label: '传统 3+3 规则', desc: '保守但耗时偏长。' },
+              ]}
+            />
+            <DecisionGroup
+              title="Phase 1 PK 采样策略"
+              value={s1Dec.samplingStrategy}
+              onChange={(v) => setS1Dec((p) => ({ ...p, samplingStrategy: v as Stage1Decisions['samplingStrategy'] }))}
+              options={[
+                { id: 'D_OPTIMAL_BALANCED', label: 'D-Optimal 混合采样（推荐）', desc: 'CL RSE 10.2%，兼顾站点执行。' },
+                { id: 'STRICT_INTENSIVE', label: '全员 12 点密集采样', desc: '精度最高（7.4%），但站点负担重。' },
+                { id: 'SPARSE_MINIMAL', label: '极简 3 点稀疏采样', desc: 'CL RSE 29%，损害模型识别力。' },
+              ]}
+            />
+            <button
+              onClick={() => setS1Out(evaluateStage1Fih(asset, s1Dec))}
+              className="w-full rounded-xl bg-pharma-700 py-2.5 text-xs font-bold text-white hover:bg-pharma-800"
+            >
+              运行 IND 审评与 Phase 1 队列模拟
+            </button>
+            {s1Out && (
+              <div className={`rounded-xl border p-3.5 text-xs ${s1Out.verdictTone === 'rose' ? 'border-rose-300 bg-rose-50 text-rose-900' : s1Out.verdictTone === 'emerald' ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-amber-300 bg-amber-50 text-amber-900'}`}>
+                <p className="leading-relaxed">{s1Out.summaryZh}</p>
+                <button
+                  onClick={() => setStep('STAGE_2')}
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                >
+                  进入 Stage 2：SAD/MAD 非线性诊断 & 早研突发事件 <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* STAGE 2: SAD/MAD POWER-MODEL NONLINEARITY & EARLY SHOCK EVENT       */}
+      {/* =================================================================== */}
+      {step === 'STAGE_2' && (
+        <div className="grid gap-5 lg:grid-cols-12">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6 space-y-4">
+            <div>
+              <h2 className="text-sm font-bold text-slate-900">
+                2A. SAD / MAD 剂量比例性幂模型检验（Power Model: AUC = α·Dose^β）
+              </h2>
+              <p className="mt-1 rounded-lg bg-sky-50 p-2.5 text-xs text-sky-900">
+                {asset.sadMadData.interpretationZh}
+              </p>
+            </div>
+            <div className="h-60 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={asset.sadMadData.points} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="doseLabel" fontSize={10} />
+                  <YAxis fontSize={10} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Bar dataKey="aucObserved" name="实测 AUC（相对标尺）" fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
+                  <Line type="monotone" dataKey="aucLinearExpected" name="理想线性预期 AUC" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm lg:col-span-6 space-y-4">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              早研突发部门事件 · 来自 {stage2Shock.department}
+            </div>
+            <h2 className="text-sm font-bold text-slate-900">{stage2Shock.titleZh}</h2>
+            <p className="rounded-xl bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-950">
+              {stage2Shock.alertZh}
+            </p>
+            <DecisionGroup
+              title="选择你的临床药理处置方案"
+              value={s2Choice}
+              onChange={(v) => setS2Choice(v as 'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS')}
+              options={stage2Shock.options}
+            />
+            <button
+              onClick={() => {
+                setS2Out(evaluateStage2SadMad(asset, s2Choice));
+                setStep('STAGE_3');
+              }}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
+            >
+              提交处置方案并进入 Stage 3：3 队列 PopPK 协变量建模工坊 <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* STAGE 3: INTERACTIVE MULTI-COVARIATE POPPK WORKBENCH + VPC          */}
+      {/* =================================================================== */}
+      {step === 'STAGE_3' && (
+        <div className="space-y-5">
+          {s2Out && (
+            <div className="rounded-xl border border-pharma-200 bg-pharma-50/70 p-3.5 text-xs text-pharma-950">
+              <strong>Stage 2 回执：</strong> {s2Out.summaryZh}
+            </div>
+          )}
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
+                  <FlaskConical className="h-4 w-4" />
+                  Stage 3 · 交互式 NONMEM 风格多协变量 PopPK 建模工坊（180 个虚拟患者观测点 · 含双隐藏混杂因子！）
+                </div>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  同时存在 <strong>Cohort B</strong> 与 <strong>Cohort C</strong> 两个不同来源的系统偏移！请对照元数据法医线索，自由勾选/剔除下方 6 项候选协变量，实时观察 OFV、ΔOFV（p&lt;0.001 需 ≤ −10.83）、ω_CL 变异收敛及 VPC 预测带！
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 font-mono text-xs">
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
+                  ΔOFV: <span className={liveS3.deltaOfv <= -20 ? 'text-emerald-700' : 'text-rose-700'}>{liveS3.deltaOfv}</span>
+                </span>
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
+                  ω_CL: <span className="text-indigo-700">{liveS3.omegaClPct}%</span>
+                </span>
+                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
+                  B/C CWRES:{' '}
+                  <span className={Math.abs(liveS3.cohortBMeanCwres) < 0.45 && Math.abs(liveS3.cohortCMeanCwres) < 0.45 ? 'text-emerald-700' : 'text-rose-700'}>
+                    {liveS3.cohortBMeanCwres} / {liveS3.cohortCMeanCwres}
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-12">
+              {/* Left: Forensic Clues Table + 6 Covariate Toggles */}
+              <div className="space-y-4 lg:col-span-5">
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-[11px]">
+                    <thead className="bg-slate-100 text-slate-600">
                       <tr>
-                        <th className="px-2 py-2">物种</th>
-                        <th className="px-2 py-2">剂量 (mg/kg)</th>
-                        <th className="px-2 py-2">AUC (μg·h/mL)</th>
-                        <th className="px-2 py-2">游离 AUCu</th>
-                        <th className="px-2 py-2">分级</th>
-                        <th className="px-2 py-2">关键毒理发现</th>
+                        <th className="px-2 py-1.5">法医比对维度</th>
+                        <th className="px-2 py-1.5">Cohort A</th>
+                        <th className="px-2 py-1.5">Cohort B</th>
+                        <th className="px-2 py-1.5">Cohort C</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {asset.glpToxTable.map((row, idx) => (
-                        <tr key={idx}>
-                          <td className="px-2 py-2 font-semibold text-slate-800">{row.species}</td>
-                          <td className="px-2 py-2 font-mono">{row.dose_mgKg}</td>
-                          <td className="px-2 py-2 font-mono">{row.auc0to24_ugHrMl}</td>
-                          <td className="px-2 py-2 font-mono">{row.unboundAuc_ugHrMl}</td>
-                          <td className="px-2 py-2">
-                            <span
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                                row.classification === 'NOAEL'
-                                  ? 'bg-emerald-50 text-emerald-700'
-                                  : row.classification === 'TOXIC'
-                                  ? 'bg-rose-50 text-rose-700'
-                                  : 'bg-amber-50 text-amber-700'
-                              }`}
-                            >
-                              {row.classification}
-                            </span>
+                      {asset.cohortClues.map((clue) => (
+                        <tr key={clue.metric}>
+                          <td className="px-2 py-1.5 font-semibold text-slate-800">{clue.metric}</td>
+                          <td className="px-2 py-1.5 text-slate-500">{clue.cohortA}</td>
+                          <td className={`px-2 py-1.5 ${clue.flaggedB ? 'bg-amber-50 font-bold text-amber-900' : 'text-slate-600'}`}>
+                            {clue.cohortB}
                           </td>
-                          <td className="px-2 py-2 text-[11px] text-slate-600">{row.findingZh}</td>
+                          <td className={`px-2 py-1.5 ${clue.flaggedC ? 'bg-rose-50 font-bold text-rose-900' : 'text-slate-600'}`}>
+                            {clue.cohortC}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
+                </div>
+
+                <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                  <div className="text-xs font-bold text-slate-800">
+                    勾选纳入 PopPK 模型结构（切勿过度塞入无关因子！）
+                  </div>
+                  {(
+                    [
+                      { key: 'includeWtAllometry', label: '体重异速缩放 (WT/70)^0.75 on CL' },
+                      { key: 'includeFormulationF1', label: '剂型/工艺批相对生物利用度 (FORM on F1)' },
+                      { key: 'includeFoodF1', label: '进餐状态食物效应 (FOOD on F1/Ka)' },
+                      { key: 'includeMetabolicOrAdaCl', label: '代谢抑制 / UGT1A1 PGx / 高滴度 ADA on CL' },
+                      { key: 'includeRenalOrWeightCl', label: '肾功能 (eGFR/ARC) / 极端低体重 on CL' },
+                      { key: 'includeCroAssayOffset', label: '区域 CRO 生物分析跨实验室校准偏倚修正' },
+                    ] as Array<{ key: keyof PopPkModelSpec; label: string }>
+                  ).map((item) => (
+                    <label
+                      key={item.key}
+                      className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
+                        s3Spec[item.key]
+                          ? 'border-pharma-600 bg-pharma-50 text-pharma-950'
+                          : 'border-slate-200 bg-white text-slate-700'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={s3Spec[item.key]}
+                        onChange={(e) =>
+                          setS3Spec((p) => ({ ...p, [item.key]: e.target.checked }))
+                        }
+                        className="h-4 w-4 rounded accent-pharma-600"
+                      />
+                      {item.label}
+                    </label>
+                  ))}
+                </div>
+
+                <div
+                  className={`rounded-xl border p-3 text-xs leading-relaxed ${
+                    liveS3.foundCohortB && liveS3.foundCohortC && !liveS3.overParameterized
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                      : 'border-amber-200 bg-amber-50 text-amber-900'
+                  }`}
+                >
+                  {liveS3.summaryZh}
+                </div>
+              </div>
+
+              {/* Right: Live CWRES (3 Cohorts) + VPC Percentile Ribbon Chart */}
+              <div className="space-y-4 lg:col-span-7">
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div className="mb-1 text-xs font-semibold text-slate-700">
+                    实时 GOF 图 1：三队列条件加权残差 CWRES vs Time（蓝=A，红=B，紫=C；理想应均匀围绕 0 线 ±2 内）
+                  </div>
+                  <div className="h-52 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <XAxis type="number" dataKey="time_hr" name="Time" unit="h" fontSize={10} />
+                        <YAxis type="number" dataKey="cwresUpdated" name="CWRES" domain={[-4, 5]} fontSize={10} />
+                        <ZAxis range={[20, 20]} />
+                        <Tooltip cursor={{ strokeDasharray: '3 3' }} />
+                        <Legend wrapperStyle={{ fontSize: 11 }} />
+                        <ReferenceLine y={0} stroke="#0f172a" strokeWidth={1.5} />
+                        <ReferenceLine y={2} stroke="#94a3b8" strokeDasharray="4 4" />
+                        <ReferenceLine y={-2} stroke="#94a3b8" strokeDasharray="4 4" />
+                        <Scatter name="Cohort A" data={cohortAScatter} fill="#0284c7" fillOpacity={0.55} />
+                        <Scatter name="Cohort B" data={cohortBScatter} fill="#e11d48" fillOpacity={0.75} />
+                        <Scatter name="Cohort C" data={cohortCScatter} fill="#7c3aed" fillOpacity={0.75} />
+                      </ScatterChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div className="mb-1 text-xs font-semibold text-slate-700">
+                    实时 GOF 图 2：Visual Predictive Check (VPC) — 观测中位线 vs 模型 5th–95th 预测置信带
+                  </div>
+                  <div className="h-52 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <ComposedChart data={liveS3.vpcBins} margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <XAxis dataKey="time_hr" unit="h" fontSize={10} />
+                        <YAxis fontSize={10} />
+                        <Tooltip />
+                        <Legend wrapperStyle={{ fontSize: 11 }} />
+                        <Area type="monotone" dataKey="predP95" name="模型 95th 预测上界" stroke="#93c5fd" fill="#dbeafe" fillOpacity={0.5} />
+                        <Line type="monotone" dataKey="predP50" name="模型 50th 中位预测" stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
+                        <Line type="monotone" dataKey="obsP50" name="实测 50th 中位观测" stroke="#0f172a" strokeWidth={2.6} />
+                        <Line type="monotone" dataKey="predP05" name="模型 5th 预测下界" stroke="#93c5fd" strokeWidth={1.5} />
+                      </ComposedChart>
+                    </ResponsiveContainer>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Right: Stage 1 Decision Console */}
-            <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-                <h2 className="text-sm font-bold text-slate-900">
-                  1C. 临床药理 FIH 决策台（IND 申报方案定标）
-                </h2>
-
-                <DecisionGroup
-                  title={`决策 1：FIH 起始剂量推导方法（参考：MABEL=${asset.physics.mabel_mg} | NOAEL MRSD=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
-                  value={s1Dec.startingDoseStrategy}
-                  onChange={(v) => setS1Dec((p) => ({ ...p, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] }))}
-                  options={[
-                    { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 保守起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: 'CD3 双抗/免疫激动剂必选，规避食蟹猴亲和力低估风险。' },
-                    { id: 'ALLOMETRIC_BALANCED', label: `异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '常规小分子/ADC 黄金平衡路径，兼顾安全与爬坡速度。' },
-                    { id: 'AGGRESSIVE_HNSTD', label: `激进 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '压缩前期队列，但早期 DLT / Clinical Hold 风险陡增。' },
-                  ]}
-                />
-
-                <DecisionGroup
-                  title="决策 2：Phase 1 剂量递增架构"
-                  value={s1Dec.escalationDesign}
-                  onChange={(v) => setS1Dec((p) => ({ ...p, escalationDesign: v as Stage1Decisions['escalationDesign'] }))}
-                  options={[
-                    { id: 'ATD_TO_BOIN', label: '加速滴定（ATD）→ BOIN 贝叶斯递增', desc: '减少亚治疗暴露并比 3+3 提速 ~2.5 个月。' },
-                    { id: 'STEP_UP_PRIMING', label: 'Cycle 1 阶梯脱敏递增（Step-Up Dosing）', desc: '专治 CD3 TCE 细胞因子风暴，削平 IL-6 峰值 >60%。' },
-                    { id: 'TRADITIONAL_3_PLUS_3', label: '传统 3+3 固定规则递增', desc: '保守易懂但耗时偏长、目标 DLT 定位精度低。' },
-                  ]}
-                />
-
-                <DecisionGroup
-                  title="决策 3：Phase 1 PK 采样架构"
-                  value={s1Dec.samplingStrategy}
-                  onChange={(v) => setS1Dec((p) => ({ ...p, samplingStrategy: v as Stage1Decisions['samplingStrategy'] }))}
-                  options={[
-                    { id: 'D_OPTIMAL_BALANCED', label: 'D-Optimal 混合密集+稀疏采样（推荐）', desc: 'CL RSE ~10.5%，同时赢得 ClinOps 高依从性。' },
-                    { id: 'STRICT_INTENSIVE', label: '全员 12 点严格密集采样', desc: '精度最高（RSE 7.5%），但站点负担重、成本上升。' },
-                    { id: 'SPARSE_MINIMAL', label: '极简 3 点稀疏采样', desc: '站点轻松但吸收/清除共线性严重（RSE ~30%）。' },
-                  ]}
-                />
-
-                <button
-                  onClick={() => setS1Out(evaluateStage1Fih(asset, s1Dec))}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-pharma-800"
-                >
-                  运行 IND 审评与 Phase 1 队列模拟
-                </button>
-
-                {s1Out && (
-                  <div
-                    className={`rounded-xl border p-4 text-xs ${
-                      s1Out.verdictTone === 'rose'
-                        ? 'border-rose-300 bg-rose-50 text-rose-900'
-                        : s1Out.verdictTone === 'emerald'
-                        ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                        : 'border-amber-300 bg-amber-50 text-amber-900'
-                    }`}
-                  >
-                    <div className="font-bold">
-                      {s1Out.clinicalHoldTriggered
-                        ? '🚨 FDA CLINICAL HOLD 警报！'
-                        : '✅ Phase 1 执行模拟结果'}
-                    </div>
-                    <p className="mt-1.5 leading-relaxed">{s1Out.summaryZh}</p>
-                    <div className="mt-2.5 grid grid-cols-3 gap-2 font-mono text-[11px]">
-                      <div>DLT/CRS: <strong>{s1Out.dltOrCrsRatePct}%</strong></div>
-                      <div>CL RSE: <strong>{s1Out.clRsePct}%</strong></div>
-                      <div>耗时: <strong>{s1Out.monthsElapsed}m</strong></div>
-                    </div>
-                    <button
-                      onClick={() => setStep('STAGE_2')}
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
-                    >
-                      进入 Stage 2：真实世界数据异常与跨部门连环危机
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
-              </div>
+            <div className="flex justify-end">
+              <button
+                onClick={() => {
+                  setS3Out(liveS3);
+                  setStep('STAGE_4');
+                }}
+                className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
+              >
+                锁定 PopPK 最终模型，进入 Stage 4：跨部门三联突发危机 <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* STAGE 2: DYNAMIC COHORT POPPK MISMATCH + CMC FFP + CLINOPS CRISES   */}
+      {/* STAGE 4: 3 SIMULTANEOUS CROSS-FUNCTIONAL CRISES                     */}
       {/* =================================================================== */}
-      {step === 'STAGE_2' && (
+      {step === 'STAGE_4' && (
         <div className="space-y-5">
-          {/* Crisis A: Live Cohort B PopPK Mismatch Forensics & Real-Time Recalculation */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
-                  <AlertTriangle className="h-4 w-4" />
-                  突发危机 A：新入组临床 Cohort B 数据严重偏离既有 PopPK 模型！
-                </div>
-                <p className="mt-0.5 text-xs text-slate-600">
-                  请先检查下方 Cohort A vs Cohort B 元数据异常线索，再实时切换不同 PopPK 协变量修正方案，观察右侧 DV vs PRED 与 CWRES 残差散点图及 ΔOFV 的即时变化！
-                </p>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {/* CMC Crisis */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+              <div className="text-xs font-bold text-amber-700">
+                危机 B：CMC {asset.cmcProfile.ffpStockWeeksLeft} 周后停产早期剂型！
               </div>
-              <div className="flex items-center gap-2 font-mono text-xs">
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-slate-800">
-                  ΔOFV: <span className={liveS2Preview.deltaOfv < -20 ? 'text-emerald-700' : 'text-rose-700'}>{liveS2Preview.deltaOfv}</span>
-                </span>
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold text-slate-800">
-                  Cohort B Mean CWRES:{' '}
-                  <span className={Math.abs(liveS2Preview.updatedCohortBMeanCwres) < 0.4 ? 'text-emerald-700' : 'text-rose-700'}>
-                    {liveS2Preview.updatedCohortBMeanCwres}
-                  </span>
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-4 grid gap-5 lg:grid-cols-12">
-              {/* Clues & Fix Selector */}
-              <div className="space-y-3 lg:col-span-5">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                  <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    临床数据库 & 生物分析元数据法医比对表（Forensic Clues）
-                  </div>
-                  <div className="space-y-2 text-[11px]">
-                    {asset.cohortClues.map((clue) => (
-                      <div
-                        key={clue.metric}
-                        className={`rounded-lg border p-2 ${
-                          clue.flagged
-                            ? 'border-amber-300 bg-amber-50/80'
-                            : 'border-slate-200 bg-white'
-                        }`}
-                      >
-                        <div className="font-bold text-slate-800">{clue.metric}</div>
-                        <div className="mt-0.5 text-slate-500">Cohort A: {clue.cohortA}</div>
-                        <div className={clue.flagged ? 'font-semibold text-amber-900' : 'text-slate-600'}>
-                          Cohort B: {clue.cohortB}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <DecisionGroup
-                  title="选择你的 PopPK 模型诊断修正方案（实时刷新散点图与 ΔOFV）"
-                  value={s2Dec.popPkFix}
-                  onChange={(v) => setS2Dec((p) => ({ ...p, popPkFix: v as PopPkFixChoice }))}
-                  options={[
-                    { id: 'NO_FIX_KEEP_BASE', label: '维持原基础模型（不加协变量）', desc: '基线参照，保留原始 Cohort B 残差偏倚。' },
-                    { id: 'FIX_FORMULATION', label: '引入剂型/批次相对生物利用度协变量 (F_rel / FORM)', desc: '怀疑商业片/新工艺批次改变了 F1。' },
-                    { id: 'FIX_FOOD', label: '引入进餐状态协变量 (FOOD / Fed vs Fasted)', desc: '怀疑 Cohort B 餐后给药引发正食物效应。' },
-                    { id: 'FIX_METABOLIC_CL', label: '引入清除率协变量 (CYP3A / UGT1A1 PGx / ADA on CL)', desc: '怀疑合并用药、基因型或 ADA 改变了清除率。' },
-                    { id: 'FIX_ASSAY_REVALIDATE', label: '启动 CRO 生物分析跨实验室校准与 ISR 复测', desc: '怀疑区域实验室测定偏倚或 ex-vivo 不稳定。' },
-                  ]}
-                />
-              </div>
-
-              {/* Real-time DV vs PRED & CWRES vs Time Scatter Plots */}
-              <div className="space-y-4 lg:col-span-7">
-                <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-                  <div className="mb-1 text-xs font-semibold text-slate-700">
-                    实时 Goodness-of-Fit 图 1：观测浓度 DV vs 模型群体预测 PRED（ng/mL）
-                  </div>
-                  <div className="h-52 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis type="number" dataKey="predUpdated_ngMl" name="PRED" fontSize={10} />
-                        <YAxis type="number" dataKey="dv_ngMl" name="DV" fontSize={10} />
-                        <ZAxis range={[22, 22]} />
-                        <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                        <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <Scatter name="Cohort A (Base Ph1)" data={cohortAScatter} fill="#0284c7" fillOpacity={0.65} />
-                        <Scatter name="Cohort B (New Ph1b)" data={cohortBScatter} fill="#e11d48" fillOpacity={0.75} />
-                      </ScatterChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-                  <div className="mb-1 text-xs font-semibold text-slate-700">
-                    实时 Goodness-of-Fit 图 2：条件加权残差 CWRES vs 采样时间（目标：红蓝均匀分布在 0 线两侧 ±2 内）
-                  </div>
-                  <div className="h-52 w-full">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis type="number" dataKey="time_hr" name="Time (hr)" unit="h" fontSize={10} />
-                        <YAxis type="number" dataKey="cwresUpdated" name="CWRES" domain={[-4, 5]} fontSize={10} />
-                        <ZAxis range={[22, 22]} />
-                        <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                        <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <ReferenceLine y={0} stroke="#0f172a" strokeWidth={1.5} />
-                        <ReferenceLine y={2} stroke="#94a3b8" strokeDasharray="4 4" />
-                        <ReferenceLine y={-2} stroke="#94a3b8" strokeDasharray="4 4" />
-                        <Scatter name="Cohort A CWRES" data={cohortAScatter} fill="#0284c7" fillOpacity={0.6} />
-                        <Scatter name="Cohort B CWRES" data={cohortBScatter} fill="#e11d48" fillOpacity={0.8} />
-                      </ScatterChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-
-                <div
-                  className={`rounded-xl border p-3 text-xs ${
-                    liveS2Preview.diagnosisCorrect
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                      : 'border-amber-200 bg-amber-50 text-amber-900'
-                  }`}
-                >
-                  <strong>模型诊断实时反馈：</strong> {liveS2Preview.crisisASummaryZh}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Crisis B (CMC FFP) & Crisis C (ClinOps Tolerance) side-by-side */}
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700">
-                <AlertTriangle className="h-4 w-4" />
-                突发危机 B：CMC 宣布 {asset.cmcProfile.ffpStockWeeksLeft} 周后停产早期剂型！
-              </div>
-              <p className="rounded-lg bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-950">
+              <p className="rounded-lg bg-amber-50 p-2.5 text-[11px] leading-relaxed text-amber-950">
                 {asset.cmcProfile.cmcAlertSummaryZh}
               </p>
               <DecisionGroup
-                title="如何处理剩余试验用药与商业剂型衔接？"
-                value={s2Dec.cmcChoice}
-                onChange={(v) => setS2Dec((p) => ({ ...p, cmcChoice: v as CmcCrisisChoice }))}
+                title="CMC 剂型桥接决策"
+                value={s4Dec.cmcChoice}
+                onChange={(v) => setS4Dec((p) => ({ ...p, cmcChoice: v as CmcCrisisChoice }))}
                 options={[
-                  {
-                    id: 'RBA_BRIDGE_POPPK_POOL',
-                    label: '暴露等效微调换药 + 精简交叉 rBA + PopPK 剂型协变量（F_rel/Ka）池化',
-                    desc: '临床零停摆、严格记录 FORM/餐态，FDA 2022 BA/食物效应指南满分路径！',
-                  },
-                  {
-                    id: 'BLIND_SAME_DOSE_SWAP',
-                    label: '迎合进度：不调剂量直接盲换新商业剂型',
-                    desc: '零成本最省事，但直接引入未校准系统暴露偏倚与严重毒理/发补风险。',
-                  },
-                  {
-                    id: 'PAUSE_REMAKE_FFP',
-                    label: '立即暂停试验 8.5 个月，花 $4.2M 强行重做早期 FFP 批次',
-                    desc: '短期零暴露偏移，但严重延误上市窗口且进 III 期前仍需二次切换。',
-                  },
+                  { id: 'RBA_BRIDGE_POPPK_POOL', label: '暴露等效微调换药 + 交叉 rBA + PopPK 剂型协变量池化', desc: '零停摆、残余暴露偏倚仅 3.2%。' },
+                  { id: 'BLIND_SAME_DOSE_SWAP', label: '不调量直接盲换新商业剂型', desc: '埋下高额暴露偏倚与 CTD 2.7.1 发补雷！' },
+                  { id: 'PAUSE_REMAKE_FFP', label: '停摆 8.5 个月花 $4.2M 重产旧 FFP', desc: '延误上市窗口，进 III 期仍需再换。' },
                 ]}
               />
-              <div className="rounded-lg bg-slate-50 p-2.5 text-[11px] text-slate-700">
-                实时暴露残留偏倚估算：<strong>{liveS2Preview.residualExposureBiasPct}%</strong> · {liveS2Preview.crisisBSummaryZh}
+              <div className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-700">
+                偏倚：<strong>{liveS4.residualExposureBiasPct}%</strong> · {liveS4.crisisBSummaryZh}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700">
-                <Users className="h-4 w-4" />
-                突发危机 C：ClinOps 要求放宽 PK 采血时间窗并砍掉一半采血点！
+            {/* ClinOps Sampling Tolerance */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+              <div className="text-xs font-bold text-indigo-700">
+                危机 C：ClinOps 要求放宽采血窗 ±30 min 并砍半采血点！
               </div>
-              <p className="rounded-lg bg-indigo-50/80 p-3 text-xs leading-relaxed text-indigo-950">
-                ClinOps 抱怨多个临床中心频发 ±5 min 采血窗方案偏离（Protocol Deviation），强烈要求将窗放宽至 ±30 min、从 10 点砍至 5 点，甚至提议“护士统一按计划时间（Nominal Time）填表省事”。
+              <p className="rounded-lg bg-indigo-50 p-2.5 text-[11px] leading-relaxed text-indigo-950">
+                站点频发 ±5 min 方案偏离，ClinOps 要求放宽至 ±30 min、10 点砍至 5 点，甚至提议“按计划时间 Nominal Time 填表省事”。
               </p>
               <DecisionGroup
-                title="临床药理如何回应 ClinOps 的采血窗修改请求？"
-                value={s2Dec.clinOpsChoice}
-                onChange={(v) => setS2Dec((p) => ({ ...p, clinOpsChoice: v as ClinOpsToleranceChoice }))}
+                title="ClinOps 采血窗博弈"
+                value={s4Dec.clinOpsChoice}
+                onChange={(v) => setS4Dec((p) => ({ ...p, clinOpsChoice: v as ClinOpsToleranceChoice }))}
                 options={[
-                  {
-                    id: 'D_OPTIMAL_ACTUAL_TIME',
-                    label: '同意 D-Optimal 5 点 + ±30 min 宽窗，但铁律强制记录精确实际采血时间（Actual Time）',
-                    desc: 'NONMEM/NLME 按真实时间拟合几乎零偏倚，同时彻底解放站点！',
-                  },
-                  {
-                    id: 'ALLOW_NOMINAL_TIME',
-                    label: '同意宽窗且允许站点按计划时间（Nominal Time）填表',
-                    desc: '极大讨好 ClinOps，但吸收峰/谷时间错位将摧毁 Ka/Cmax 与 η-Shrinkage！',
-                  },
-                  {
-                    id: 'REFUSE_KEEP_STRICT',
-                    label: '强硬否决：寸步不让死守 ±5 min 窗口与 10 点密集采血',
-                    desc: '数据最完美，但站点反感、方案偏离暴涨且拖慢入组 2.5 个月。',
-                  },
+                  { id: 'D_OPTIMAL_ACTUAL_TIME', label: '同意 D-Optimal 5 点 + ±30 min，铁律记录 Actual Time', desc: '精确时间拟合几乎零偏倚，双赢！' },
+                  { id: 'ALLOW_NOMINAL_TIME', label: '同意宽窗且允许按 Nominal Time 填表', desc: 'η-Shrinkage 暴增至 >35% 摧毁 E-R！' },
+                  { id: 'REFUSE_KEEP_STRICT', label: '强硬否决，死守 ±5 min + 10 点', desc: '数据好但入组放慢 2.5 月、信任大跌。' },
                 ]}
               />
-              <div className="rounded-lg bg-slate-50 p-2.5 text-[11px] text-slate-700">
-                蒙特卡洛时间抖动仿真：Cmax 估计偏倚 <strong>{liveS2Preview.cmaxBiasPct}%</strong> | CL η-Shrinkage{' '}
-                <strong className={liveS2Preview.etaShrinkagePct > 30 ? 'text-rose-700' : 'text-emerald-700'}>
-                  {liveS2Preview.etaShrinkagePct}%
-                </strong>{' '}
-                · {liveS2Preview.crisisCSummaryZh}
+              <div className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-700">
+                仿真：Cmax 偏倚 <strong>{liveS4.cmaxBiasPct}%</strong> | η-Shrinkage{' '}
+                <strong className={liveS4.etaShrinkagePct > 30 ? 'text-rose-700' : 'text-emerald-700'}>
+                  {liveS4.etaShrinkagePct}%
+                </strong>
+              </div>
+            </div>
+
+            {/* Crisis D: Archetype-Specific Third Escalation */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+              <div className="text-xs font-bold text-rose-700">{stage4ExtraCopy.titleZh}</div>
+              <p className="rounded-lg bg-rose-50 p-2.5 text-[11px] leading-relaxed text-rose-950">
+                {stage4ExtraCopy.descZh}
+              </p>
+              <DecisionGroup
+                title="专项跨部门定策"
+                value={s4Dec.extraChoice}
+                onChange={(v) => setS4Dec((p) => ({ ...p, extraChoice: v as ExtraCrisisChoice }))}
+                options={[
+                  { id: 'STRATEGIC_QUANT', label: stage4ExtraCopy.optBest, desc: '定量科学 + 监管合规双赢。' },
+                  { id: 'COMPROMISE_PASSIVE', label: stage4ExtraCopy.optMid, desc: '折中缓兵，略耗进度。' },
+                  { id: 'IGNORE_PUSH_THROUGH', label: stage4ExtraCopy.optBad, desc: '埋下高危 FDA 审评隐患！' },
+                ]}
+              />
+              <div className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-700">
+                {liveS4.extraCrisisSummaryZh}
               </div>
             </div>
           </div>
@@ -800,69 +977,64 @@ export const CampaignSimulatorView: React.FC = () => {
           <div className="flex justify-end">
             <button
               onClick={() => {
-                setS2Out(liveS2Preview);
-                setStep('STAGE_3');
+                setS4Out(liveS4);
+                setStep('STAGE_5');
               }}
-              className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-pharma-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
             >
-              锁定 Stage 2 危机决策并进入 Stage 3：Project Optimus 剂量优化
-              <ArrowRight className="h-4 w-4" />
+              锁定三联危机决策，进入 Stage 5：虚拟 Phase 2b 剂量优化与 PTRS <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* STAGE 3: PROJECT OPTIMUS VIRTUAL PHASE 2 DOSE OPTIMIZATION          */}
+      {/* STAGE 5: VIRTUAL PHASE 2B 4-REGIMEN OPTIMUS & PTRS SIMULATOR        */}
       {/* =================================================================== */}
-      {step === 'STAGE_3' && (
+      {step === 'STAGE_5' && (
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900">
-                3A. 虚拟 Phase 2 三剂量暴露-疗效 vs 累积毒性（含前序剂型偏差 {residualBias}%）
+                5A. 虚拟 Phase 2b 四方案 E-R 疗效、累积毒性与 III 期 PTRS 成功率预测
               </h2>
-              <span className="text-[11px] text-slate-500">
-                净效用 = ORR − 0.85×Gr3毒性 − 0.25×减量率
-              </span>
+              <span className="text-[11px] text-slate-500">含前序残余暴露偏差 {residualBias}%</span>
             </div>
-
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={stage3Arms} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <ComposedChart data={stage5Arms} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="doseLabel" fontSize={11} />
+                  <XAxis dataKey="tier" fontSize={11} />
                   <YAxis unit="%" fontSize={11} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="orrPct" name="客观缓解率 ORR (%)" fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="grade3ToxPct" name="累积 3 级毒性 (%)" fill="#e11d48" barSize={28} radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="netUtility" name="综合临床净效用" stroke="#059669" strokeWidth={2.5} />
+                  <Bar dataKey="efficacyPct" name="主疗效响应 (%)" fill="#0284c7" barSize={24} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="grade3ToxPct" name="累积 3 级毒性 (%)" fill="#e11d48" barSize={24} radius={[4, 4, 0, 0]} />
+                  <Line type="monotone" dataKey="ptrsPct" name="III 期注册成功率 PTRS (%)" stroke="#059669" strokeWidth={2.6} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
-
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                   <tr>
-                    <th className="px-2.5 py-2">候选剂量组</th>
-                    <th className="px-2.5 py-2">中位 AUC</th>
-                    <th className="px-2.5 py-2">ORR (%)</th>
-                    <th className="px-2.5 py-2">Gr≥3 毒性</th>
-                    <th className="px-2.5 py-2">被迫减量率</th>
-                    <th className="px-2.5 py-2">净效用</th>
+                    <th className="px-2 py-1.5">候选给药方案</th>
+                    <th className="px-2 py-1.5">疗效%</th>
+                    <th className="px-2 py-1.5">Gr3 毒%</th>
+                    <th className="px-2 py-1.5">减量%</th>
+                    <th className="px-2 py-1.5">PTRS%</th>
+                    <th className="px-2 py-1.5">净效用</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono">
-                  {stage3Arms.map((a) => (
-                    <tr key={a.tier} className={s3Dec.selectedTier === a.tier ? 'bg-pharma-50/70' : ''}>
-                      <td className="px-2.5 py-2 font-sans font-bold text-slate-900">{a.doseLabel} ({a.tier})</td>
-                      <td className="px-2.5 py-2">{a.medianAuc_ugHrMl}</td>
-                      <td className="px-2.5 py-2 text-sky-700 font-semibold">{a.orrPct}%</td>
-                      <td className="px-2.5 py-2 text-rose-700 font-semibold">{a.grade3ToxPct}%</td>
-                      <td className="px-2.5 py-2">{a.doseReductionPct}%</td>
-                      <td className="px-2.5 py-2 text-emerald-700 font-bold">{a.netUtility}</td>
+                  {stage5Arms.map((a) => (
+                    <tr key={a.tier} className={s5Dec.selectedTier === a.tier ? 'bg-pharma-50/80' : ''}>
+                      <td className="px-2 py-1.5 font-sans font-bold text-slate-900">{a.doseLabel}</td>
+                      <td className="px-2 py-1.5 text-sky-700 font-semibold">{a.efficacyPct}%</td>
+                      <td className="px-2 py-1.5 text-rose-700 font-semibold">{a.grade3ToxPct}%</td>
+                      <td className="px-2 py-1.5">{a.doseReductionPct}%</td>
+                      <td className="px-2 py-1.5 text-emerald-700 font-bold">{a.ptrsPct}%</td>
+                      <td className="px-2 py-1.5 font-bold">{a.netUtility}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -871,103 +1043,119 @@ export const CampaignSimulatorView: React.FC = () => {
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900">3B. EOP2 关键决策：注册剂量与试验架构</h2>
+            <h2 className="text-sm font-bold text-slate-900">5B. 锁定注册给药方案与 Project Optimus 架构</h2>
             <DecisionGroup
-              title="选择推进至注册性 III 期的目标剂量"
-              value={s3Dec.selectedTier}
-              onChange={(v) => setS3Dec((p) => ({ ...p, selectedTier: v as Stage3Decisions['selectedTier'] }))}
-              options={stage3Arms.map((a) => ({
+              title="选择推进至注册性 III 期的目标方案"
+              value={s5Dec.selectedTier}
+              onChange={(v) => setS5Dec((p) => ({ ...p, selectedTier: v as DoseTierV2 }))}
+              options={stage5Arms.map((a) => ({
                 id: a.tier,
-                label: `${a.doseLabel}（ORR ${a.orrPct}% / Gr≥3 毒性 ${a.grade3ToxPct}%）`,
-                desc: `被迫减量率 ${a.doseReductionPct}% · 综合净效用 ${a.netUtility}`,
+                label: `[${a.tier}] ${a.doseLabel}`,
+                desc: `疗效 ${a.efficacyPct}% | Gr3 毒 ${a.grade3ToxPct}% | PTRS ${a.ptrsPct}% | 净效用 ${a.netUtility}`,
               }))}
             />
-
             <DecisionGroup
-              title="选择向 FDA OCE 提报的剂量优化与注册架构"
-              value={s3Dec.optimusDesign}
-              onChange={(v) => setS3Dec((p) => ({ ...p, optimusDesign: v as Stage3Decisions['optimusDesign'] }))}
+              title="EOP2 注册试验架构"
+              value={s5Dec.optimusDesign}
+              onChange={(v) => setS5Dec((p) => ({ ...p, optimusDesign: v as Stage5Decisions['optimusDesign'] }))}
               options={[
-                { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: '无缝随机双剂量 II/III 期（Seamless Phase 2/3）', desc: 'Project Optimus 标杆方案，兼顾 FDA 认可与上市速度。' },
-                { id: 'SINGLE_ARM_MTD', label: '直接单臂 MTD 抢跑加速批准', desc: '省 3 个月但面临 PI3K ODAC 16–0 式否决与确证失败风险！' },
-                { id: 'STANDALONE_3_DOSE', label: '独立三剂量随机 II 期后再开 III 期', desc: '证据极充分，但额外消耗 7 个月与 $6.5M。' },
+                { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: '无缝随机双剂量 II/III 期（推荐）', desc: '完美契合 FDA 2024 Project Optimus 终稿。' },
+                { id: 'SINGLE_ARM_MTD', label: '单臂 MTD 抢跑加速批准', desc: '面临 PI3K ODAC 16–0 式否决高危风险！' },
+                { id: 'STANDALONE_3_DOSE', label: '独立三剂量随机 II 期', desc: '稳妥但多耗 7 个月与 $6.5M。' },
               ]}
             />
-
             <button
               onClick={() => {
-                setS3Out(evaluateStage3Optimus(asset, s3Dec, residualBias));
-                setStep('STAGE_4');
+                setS5Out(evaluateStage5Optimus(asset, s5Dec, residualBias));
+                setStep('STAGE_6');
               }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 px-4 py-3 text-xs font-bold text-white hover:bg-pharma-800"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
             >
-              锁定注册剂量，进入 Stage 4：III 期临药与标签收官
-              <ArrowRight className="h-4 w-4" />
+              锁定注册方案，进入 Stage 6：6 大临床药理申报支柱 <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
 
       {/* =================================================================== */}
-      {/* STAGE 4: PHASE 3 DDI, QTC & ORGAN IMPAIRMENT STRATEGY               */}
+      {/* STAGE 6: 6-PILLAR CLINICAL PHARMACOLOGY & GLOBAL LABELING MATRIX    */}
       {/* =================================================================== */}
-      {step === 'STAGE_4' && (
+      {step === 'STAGE_6' && (
         <div className="space-y-5">
-          {s3Out && (
-            <div className="rounded-xl border border-pharma-200 bg-pharma-50/70 p-4 text-xs text-pharma-950">
-              <strong>Stage 3 EOP2 审评反馈：</strong> {s3Out.summaryZh}
+          {s5Out && (
+            <div className="rounded-xl border border-pharma-200 bg-pharma-50/70 p-3.5 text-xs text-pharma-950">
+              <strong>Stage 5 回执：</strong> {s5Out.summaryZh}
             </div>
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
-            <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-slate-900">
-                Stage 4：NDA / BLA 申报前临床药理与标签收官战略
+                Stage 6：NDA / BLA 六大临床药理与全球同步申报支柱矩阵
               </h2>
-              <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono">
-                  主要酶/转运体通路 fm = <strong>{asset.physics.fmCyp3aOrUgt}</strong>
-                </span>
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono">
-                  血浆游离分数 fu = <strong>{asset.physics.humanFu}</strong>
-                </span>
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono">
-                  hERG IC50 / 游离 Cmax 安全窗 = <strong>{asset.physics.hergMarginRatio}×</strong>
-                </span>
+              <div className="flex flex-wrap gap-2 font-mono text-xs">
+                <span className="rounded bg-slate-100 px-2 py-1">fm={asset.physics.fmMajorPathway}</span>
+                <span className="rounded bg-slate-100 px-2 py-1">fe_renal={asset.physics.feRenal}</span>
+                <span className="rounded bg-slate-100 px-2 py-1">fu={asset.physics.humanFu}</span>
+                <span className="rounded bg-slate-100 px-2 py-1">hERG={asset.physics.hergMarginRatio}×</span>
               </div>
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               <DecisionGroup
-                title="1. DDI 评价策略（ICH M12）"
-                value={s4Dec.ddiStrategy}
-                onChange={(v) => setS4Dec((p) => ({ ...p, ddiStrategy: v as Stage4Decisions['ddiStrategy'] }))}
+                title="1. DDI 策略（ICH M12）"
+                value={s6Dec.ddiStrategy}
+                onChange={(v) => setS6Dec((p) => ({ ...p, ddiStrategy: v as Stage6Decisions['ddiStrategy'] }))}
                 options={[
-                  { id: 'CLINICAL_DDI_PLUS_PBPK', label: '强抑制剂临床 DDI 锚定 + 验证型 PBPK 外推', desc: '高 fm 小分子/ADC 载荷的零发补黄金方案。' },
-                  { id: 'PBPK_WAIVER_ONLY', label: '纯 PBPK 豁免（或仅评估双抗细胞因子 DDI）', desc: 'CD3 双抗最省钱最优；高 fm 小分子易被 FDA 驳回。' },
-                  { id: 'DEFER_TO_PMR', label: '全部推迟到上市后 PMR 补做', desc: 'NDA 遭遇黑框禁忌限制与多项 PMR。' },
+                  { id: 'CLINICAL_DDI_PLUS_PBPK', label: '强抑临床 DDI + 验证型 PBPK 外推', desc: '高 fm 小分子/ADC 黄金方案。' },
+                  { id: 'PBPK_WAIVER_ONLY', label: '纯 PBPK / 生物药细胞因子 DDI 豁免', desc: '生物药/低 fm 肾排分子省 $1.5M；高 fm 小分子会被拒！' },
+                  { id: 'DEFER_TO_PMR', label: '推迟至上市后 PMR', desc: '触发黑框禁用与多项 PMR。' },
                 ]}
               />
-
               <DecisionGroup
-                title="2. 心脏安全 QTc 策略（ICH E14/S7B）"
-                value={s4Dec.qtcStrategy}
-                onChange={(v) => setS4Dec((p) => ({ ...p, qtcStrategy: v as Stage4Decisions['qtcStrategy'] }))}
+                title="2. 心脏安全 QTc（ICH E14/S7B）"
+                value={s6Dec.qtcStrategy}
+                onChange={(v) => setS6Dec((p) => ({ ...p, qtcStrategy: v as Stage6Decisions['qtcStrategy'] }))}
                 options={[
-                  { id: 'CQTC_WAIVER', label: '高质量密集配对 ECG + 浓度-QTc 豁免 TQT', desc: 'hERG 安全窗充足时可省 $2.5M 并加速 2 个月！' },
-                  { id: 'STANDALONE_TQT', label: '开展独立 TQT（Thorough QT）研究', desc: '安全边界窄时最稳妥，额外耗资 $2.8M。' },
-                  { id: 'MINIMAL_ECG', label: '仅采集常规安全 ECG，不做 C-QTc 建模', desc: 'NDA 必然触发重大心脏安全发补。' },
+                  { id: 'CQTC_WAIVER', label: '高质量 C-QTc 建模豁免独立 TQT', desc: 'hERG ≥25× 时省 $2.5M 提速 2 月！' },
+                  { id: 'STANDALONE_TQT', label: '开展独立 TQT 研究', desc: '窄 hERG 边界最稳妥，增耗 $2.8M。' },
+                  { id: 'MINIMAL_ECG', label: '仅常规 ECG 不建 C-QTc', desc: 'NDA 必遭重大心脏安全发补！' },
                 ]}
               />
-
               <DecisionGroup
-                title="3. 肝/肾损伤特殊人群标签策略"
-                value={s4Dec.organStrategy}
-                onChange={(v) => setS4Dec((p) => ({ ...p, organStrategy: v as Stage4Decisions['organStrategy'] }))}
+                title="3. 肾损伤策略（FDA 2024）"
+                value={s6Dec.renalStrategy}
+                onChange={(v) => setS6Dec((p) => ({ ...p, renalStrategy: v as Stage6Decisions['renalStrategy'] }))}
                 options={[
-                  { id: 'UNBOUND_EXPOSURE_LABEL', label: '基于游离暴露（AUC_u）定标并匹配商业片规格', desc: '完美应对低白蛋白 fu 漂移，赢得洁净 USPI Section 8.6/8.7。' },
-                  { id: 'TOTAL_EXPOSURE_ONLY', label: '仅用总暴露（Total AUC）评估调量', desc: '低 fu 药物忽视蛋白结合变化，易遭 FDA 2024/2026 指南发补。' },
-                  { id: 'EXCLUDE_ALL_IMPAIRED', label: '直接排除所有中重度肝肾损人群', desc: '商业标签被迫禁忌，白白丢掉 ~20% 患者市场。' },
+                  { id: 'UNBOUND_RENAL_POPPK', label: 'PopPK + 游离暴露覆盖中重度肾损', desc: '保住 ~18% 真实世界患者市场！' },
+                  { id: 'EXCLUDE_MOD_SEVERE_RI', label: '排除中重度肾损并限制标签', desc: '市场缩水且易增 PMR。' },
+                ]}
+              />
+              <DecisionGroup
+                title="4. 肝损伤策略（FDA 2026 草案）"
+                value={s6Dec.hepaticStrategy}
+                onChange={(v) => setS6Dec((p) => ({ ...p, hepaticStrategy: v as Stage6Decisions['hepaticStrategy'] }))}
+                options={[
+                  { id: 'UNBOUND_HEPATIC_2026', label: '按游离暴露 AUC_u 定标商业规格', desc: '防范低白蛋白 fu 漂移陷阱！' },
+                  { id: 'TOTAL_EXPOSURE_ONLY', label: '仅按总暴露 Total AUC 评估', desc: '低 fu 药必遭 FDA OCP 发补！' },
+                ]}
+              />
+              <DecisionGroup
+                title="5. 儿科外推（ICH E11A iPSP/PIP）"
+                value={s6Dec.pediatricStrategy}
+                onChange={(v) => setS6Dec((p) => ({ ...p, pediatricStrategy: v as Stage6Decisions['pediatricStrategy'] }))}
+                options={[
+                  { id: 'ICH_E11A_ALLOMETRY_IPSP', label: '前置异速缩放体重分段 + 6 个月儿科独占期', desc: '零增新规格，延长专利保护 6 个月！' },
+                  { id: 'DEFER_PEDIATRIC_LATE', label: '拖到上市后再被动补儿科', desc: '错失儿科独占期红利与 EMA PIP 节点。' },
+                ]}
+              />
+              <DecisionGroup
+                title="6. 全球 MRCT/PGx（ICH E17）"
+                value={s6Dec.mrctStrategy}
+                onChange={(v) => setS6Dec((p) => ({ ...p, mrctStrategy: v as Stage6Decisions['mrctStrategy'] }))}
+                options={[
+                  { id: 'ICH_E17_UNIFIED_PGX', label: '全球统一起始剂量 + 前瞻 *28/*6 PGx', desc: '美欧日同步首轮过审！' },
+                  { id: 'REGIONAL_SPLIT_DOSE', label: '按区域分裂不同剂量', desc: '破坏池化一致性并拖慢亚洲上市。' },
                 ]}
               />
             </div>
@@ -975,13 +1163,12 @@ export const CampaignSimulatorView: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => {
-                  setS4Out(evaluateStage4ClinPharm(asset, s4Dec));
-                  setStep('STAGE_5');
+                  setS6Out(evaluateStage6ClinPharm(asset, s6Dec));
+                  setStep('STAGE_7');
                 }}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
               >
-                <Sparkles className="h-4 w-4" />
-                提交 NDA / BLA 申报并揭晓 FDA 终审裁决与底层真值！
+                递交 NDA / BLA，进入 Stage 7：48 小时 FDA IR 实战应答 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -989,11 +1176,63 @@ export const CampaignSimulatorView: React.FC = () => {
       )}
 
       {/* =================================================================== */}
-      {/* STAGE 5: FDA MULTI-DISCIPLINE SCORECARD & GROUND-TRUTH REVEAL       */}
+      {/* STAGE 7: DYNAMIC 48-HOUR FDA IR & LABELING NEGOTIATION              */}
       {/* =================================================================== */}
-      {step === 'STAGE_5' && finalScorecard && (
+      {step === 'STAGE_7' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 text-xs text-rose-950">
+            <div className="flex items-center gap-2 font-bold">
+              <Mail className="h-4 w-4 text-rose-700" />
+              NDA/BLA Day 180 紧急战报：FDA 根据你前 6 个阶段的真实表现动态签发了 3 封 48 小时 Information Request（IR）！
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {stage7Irs.map((ir) => (
+              <div key={ir.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                    {ir.discipline}
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-rose-700">48h Deadline</span>
+                </div>
+                <div className="font-mono text-xs font-bold text-slate-900">{ir.subjectEn}</div>
+                <p className="text-xs leading-relaxed text-slate-600">{ir.bodyZh}</p>
+                <DecisionGroup
+                  title="选择你的 48 小时 FDA 官方书面回复策略"
+                  value={s7Resp[ir.id] ?? 'STRONG_QUANT'}
+                  onChange={(v) =>
+                    setS7Resp((p) => ({
+                      ...p,
+                      [ir.id]: v as 'STRONG_QUANT' | 'CONCEDE_PMR' | 'WEAK_DEFENSE',
+                    }))
+                  }
+                  options={ir.options}
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              onClick={() => {
+                setS7Out(evaluateStage7FdaIrs(s7Resp));
+                setStep('STAGE_8');
+              }}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
+            >
+              <Sparkles className="h-4 w-4" />
+              提交全部 48h FDA IR 回复并揭晓终审 Action Letter 与模拟 USPI 标签！
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* =================================================================== */}
+      {/* STAGE 8: FDA ACTION LETTER, USPI PREVIEW & GROUND-TRUTH REVEAL      */}
+      {/* =================================================================== */}
+      {step === 'STAGE_8' && finalScorecard && (
         <div className="space-y-5">
-          {/* Verdict Banner */}
           <div
             className={`rounded-2xl border p-6 shadow-sm ${
               finalScorecard.verdict === 'FIRST_CYCLE_CLEAN_APPROVAL'
@@ -1007,7 +1246,7 @@ export const CampaignSimulatorView: React.FC = () => {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
                   <Award className="h-4 w-4" />
-                  FDA NDA / BLA Action Letter · 终审战绩裁决
+                  FDA PDUFA Action Letter · 终审战绩与商业价值裁决
                 </div>
                 <h2 className="mt-1 text-2xl font-extrabold">{finalScorecard.verdictTitleZh}</h2>
                 <p className="mt-1 max-w-3xl text-xs leading-relaxed opacity-90">
@@ -1016,8 +1255,14 @@ export const CampaignSimulatorView: React.FC = () => {
               </div>
               <div className="flex items-center gap-4">
                 <div className="text-right">
-                  <div className="text-[11px] font-semibold uppercase opacity-75">综合战绩总分</div>
-                  <div className="font-mono text-3xl font-black">{finalScorecard.overallScore} / 100</div>
+                  <div className="inline-flex items-center gap-1 text-[11px] font-semibold">
+                    <TrendingUp className="h-3.5 w-3.5" /> 预计商业峰值销售
+                  </div>
+                  <div className="font-mono text-2xl font-black">${finalScorecard.peakSalesEstimateB}B / yr</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-[11px] font-semibold">综合总分</div>
+                  <div className="font-mono text-2xl font-black">{finalScorecard.overallScore}/100</div>
                 </div>
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 font-mono text-3xl font-black text-amber-300 shadow">
                   {finalScorecard.letterGrade}
@@ -1025,70 +1270,68 @@ export const CampaignSimulatorView: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-4">
-              <AxisBar label="科学/定量建模准确度" score={finalScorecard.axes.scientificAccuracy} />
-              <AxisBar label="FDA 监管合规与对齐" score={finalScorecard.axes.regulatoryCompliance} />
-              <AxisBar label="跨部门协作领导力" score={finalScorecard.axes.crossFunctionalLeadership} />
-              <AxisBar label="时间与预算控制效率" score={finalScorecard.axes.efficiencyScore} />
+            <div className="mt-5 grid gap-3 sm:grid-cols-5">
+              <AxisBar label="科学/定量建模" score={finalScorecard.axes.scientificAccuracy} />
+              <AxisBar label="FDA 监管合规" score={finalScorecard.axes.regulatoryCompliance} />
+              <AxisBar label="跨部门领导力" score={finalScorecard.axes.crossFunctionalLeadership} />
+              <AxisBar label="时间预算效率" score={finalScorecard.axes.efficiencyScore} />
+              <AxisBar label="商业标签价值" score={finalScorecard.axes.commercialValue} />
             </div>
           </div>
 
+          {/* Simulated USPI Label Box */}
+          <div className="rounded-2xl border border-slate-200 bg-slate-950 p-5 text-slate-100 shadow-sm">
+            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+              <FileText className="h-4 w-4" />
+              Simulated Approved USPI Prescribing Information Excerpt (Sections 2, 7, 8.6/8.7 & 12.3)
+            </div>
+            <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-200">
+              {finalScorecard.uspiLabelSnippetEn}
+            </pre>
+          </div>
+
           <div className="grid gap-5 lg:grid-cols-12">
-            {/* FDA Multi-Discipline Review */}
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7 space-y-3">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                 <BarChart3 className="h-4 w-4 text-pharma-700" />
-                FDA 多学科审评组意见（Multi-Discipline Review Summary）
+                FDA 五大审评学科意见（Multi-Discipline Review）
               </div>
-              <div className="space-y-2.5">
-                {finalScorecard.disciplineReviews.map((rev) => (
-                  <div key={rev.discipline} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-slate-900">{rev.discipline}</span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          rev.status === 'PASS'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : rev.status === 'CONDITIONAL'
-                            ? 'bg-amber-100 text-amber-800'
-                            : 'bg-rose-100 text-rose-800'
-                        }`}
-                      >
-                        {rev.status}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{rev.commentZh}</p>
+              {finalScorecard.disciplineReviews.map((rev) => (
+                <div key={rev.discipline} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900">{rev.discipline}</span>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${rev.status === 'PASS' ? 'bg-emerald-100 text-emerald-800' : rev.status === 'CONDITIONAL' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
+                      {rev.status}
+                    </span>
                   </div>
-                ))}
-              </div>
-              {s4Out && (
+                  <p className="mt-1 text-xs text-slate-600">{rev.commentZh}</p>
+                </div>
+              ))}
+              {s7Out && (
                 <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700">
-                  <strong>Stage 4 审评细项：</strong> {s4Out.summaryZh}
+                  <strong>Stage 7 48h IR 谈判总评：</strong> {s7Out.summaryZh}
                 </div>
               )}
             </div>
 
-            {/* Ground Truth Physics Reveal */}
-            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm lg:col-span-5 space-y-3">
+            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm lg:col-span-5 space-y-2.5">
               <div className="flex items-center gap-2 text-sm font-bold text-indigo-950">
                 <Eye className="h-4 w-4 text-indigo-700" />
-                隐藏底层“上帝视角”真值揭秘（TrueDrugPhysics #{seed}）
+                上帝视角隐藏物理真值揭秘（#{seed}）
               </div>
-              <div className="space-y-2 text-xs text-slate-700">
-                <RevealRow label="真实人体清除率 CL_true" value={`${asset.physics.humanCl_Lhr} L/hr（异速预测 ${asset.allometricPrediction.predictedHumanCl_Lhr} L/hr）`} />
-                <RevealRow label="真实人体分布容积 V_true" value={`${asset.physics.humanV_L} L`} />
-                <RevealRow label="真实最优平衡注册剂量" value={`${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit}（你选择了 ${s3Out?.selectedArm.doseLabel}）`} />
-                <RevealRow label="Stage 2 Cohort B 隐藏失配真因" value={`${CAUSE_LABEL_ZH[asset.physics.cohortBMismatchCause]}（幅度 ${asset.physics.cohortBMismatchMagnitude}×）`} />
-                <RevealRow label="商业剂型真实相对生物利用度" value={`${asset.cmcProfile.trueTabletFrelVsFfp}×（高脂餐 ${asset.cmcProfile.trueHighFatFoodMult}×）`} />
-                <RevealRow label="最终耗时 / 费用 / PMR 数" value={`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`} />
-              </div>
+              <RevealRow label="真实人体 CL / V" value={`CL = ${asset.physics.humanCl_Lhr} L/hr (预测 ${asset.allometricPrediction.predictedHumanCl_Lhr}) · V = ${asset.physics.humanV_L} L`} />
+              <RevealRow label="SAD/MAD 真实幂斜率 β" value={`β = ${asset.physics.dosePropBetaTrue}`} />
+              <RevealRow label="Stage 3 Cohort B 隐藏真因" value={`${CONFOUNDER_ZH[asset.physics.cohortBConfounder]} (${asset.physics.cohortBMagnitude}×)`} />
+              <RevealRow label="Stage 3 Cohort C 隐藏真因" value={`${CONFOUNDER_ZH[asset.physics.cohortCConfounder]} (${asset.physics.cohortCMagnitude}×)`} />
+              <RevealRow label="最优目标剂量 vs 你的选择" value={`真值最优 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`} />
+              <RevealRow label="总耗时 / 经费 / PMR" value={`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`} />
 
               <button
                 onClick={rollNewSeed}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-bold text-white hover:bg-slate-800"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-xs font-bold text-white hover:bg-slate-800"
               >
                 <Dices className="h-4 w-4 text-amber-300" />
-                开启新一局（随机生成全新竞品分子与暗雷危机）
+                开启新一局（切换 9 大原型或全新随机物理核心）
               </button>
             </div>
           </div>
@@ -1097,8 +1340,6 @@ export const CampaignSimulatorView: React.FC = () => {
     </div>
   );
 };
-
-// --- Helper subcomponents ---
 
 const HudStat: React.FC<{
   icon: React.ComponentType<{ className?: string }>;
@@ -1172,6 +1413,6 @@ const AxisBar: React.FC<{ label: string; score: number }> = ({ label, score }) =
 const RevealRow: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="rounded-lg bg-white/90 px-3 py-2 ring-1 ring-indigo-100">
     <div className="text-[10px] font-bold uppercase tracking-wide text-indigo-600">{label}</div>
-    <div className="mt-0.5 font-medium text-slate-900">{value}</div>
+    <div className="mt-0.5 text-xs font-medium text-slate-900">{value}</div>
   </div>
 );

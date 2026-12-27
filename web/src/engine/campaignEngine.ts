@@ -1,16 +1,36 @@
 // ============================================================================
-// Quantitative Drug Development Campaign Simulator Engine ("模拟盘")
-// Mutually cross-consistent Preclinical PK <-> GLP Tox TK <-> CMC/Biopharm <->
-// Virtual Clinical Trial Cohorts + Stochastic Real-World Cross-Functional Crises
+// Quantitative Drug Development Campaign Simulator Engine v2 ("深度定量模拟盘 3×")
+// 9 Market-Competitor Archetypes (All 7 Modalities + Non-Oncology)
+// 8 Full Lifecycle Stages · Mutually Cross-Consistent Ground-Truth Physics Core
+// Interactive Multi-Covariate PopPK Workbench + VPC · 12+ Dynamic Crises
+// Virtual Phase 2b Trial Simulator (PTRS%) · Dynamic 48h FDA IR Negotiation
 // ============================================================================
 
-export type CampaignArchetypeId = 'ORAL_KINASE' | 'TOPO1_ADC' | 'CD3_TCE';
-export type CampaignStartStage = 'STAGE_1_FIH' | 'STAGE_2_POPPK_CRISIS' | 'STAGE_3_OPTIMUS_FILING';
-export type CohortMismatchCause =
+export type CampaignArchetypeId =
+  | 'ORAL_KINASE'
+  | 'TOPO1_ADC'
+  | 'CD3_TCE'
+  | 'ORAL_PROTAC'
+  | 'ALPHA_RLT'
+  | 'AUTOIMMUNE_MAB'
+  | 'GALNAC_SIRNA'
+  | 'CNS_BBB_MAB'
+  | 'ANTIMICROBIAL_PKPD';
+
+export type CampaignDifficulty = 'STANDARD' | 'PRINCIPAL_HARDCORE';
+
+export type CampaignStartStage =
+  | 'STAGE_1_FIH'
+  | 'STAGE_3_POPPK_LAB'
+  | 'STAGE_5_OPTIMUS_FILING';
+
+export type CohortConfounderCause =
   | 'FORMULATION_SHIFT'
   | 'FOOD_EFFECT_FED'
-  | 'METABOLIC_CL_SHIFT'
-  | 'BIOANALYTICAL_ASSAY_DRIFT';
+  | 'METABOLIC_OR_ADA_CL_SHIFT'
+  | 'BIOANALYTICAL_ASSAY_DRIFT'
+  | 'WEIGHT_OR_RENAL_CL_SHIFT'
+  | 'NONLINEAR_SAT_OR_TMDD';
 
 export interface SeededRng {
   next: () => number;
@@ -36,6 +56,90 @@ export function createSeededRng(seed: number): SeededRng {
   const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(next() * arr.length)];
   return { next, randn, range, pick };
 }
+
+export interface ArchetypeMeta {
+  id: CampaignArchetypeId;
+  titleZh: string;
+  competitor: string;
+  modality: string;
+  ta: string;
+  summaryZh: string;
+}
+
+export const ARCHETYPE_CATALOG: ArchetypeMeta[] = [
+  {
+    id: 'ORAL_KINASE',
+    titleZh: '下一代口服激酶抑制剂（BCS II 弱碱）',
+    competitor: '对标 Lumakras / Tagrisso',
+    modality: 'Small Molecule',
+    ta: 'Oncology',
+    summaryZh: '高 CYP3A4 fm、FFP→商业片 F_rel 漂移、正食物效应与 Project Optimus 吸收饱和博弈。',
+  },
+  {
+    id: 'TOPO1_ADC',
+    titleZh: '下一代 Topo-I 载荷 ADC（DAR 8）',
+    competitor: '对标 Enhertu / Trodelvy',
+    modality: 'ADC',
+    ta: 'Oncology',
+    summaryZh: '三分析物耦合 PK、游离载荷 UGT1A1/CYP3A 清除差异、ILD 安全窗与 Process B 桥接。',
+  },
+  {
+    id: 'CD3_TCE',
+    titleZh: '下一代 CD3 双抗 TCE（T 细胞衔接器）',
+    competitor: '对标 Imdelltra / Tecvayli',
+    modality: 'BsAb / TCE',
+    ta: 'Oncology',
+    summaryZh: '人/猴 CD3 亲和力差 20×+ 引发 NOAEL vs MABEL 鸿沟、Cycle 1 CRS 阶梯削峰与 SC 切换。',
+  },
+  {
+    id: 'ORAL_PROTAC',
+    titleZh: '口服异双功能 PROTAC 蛋白降解剂（bRo5）',
+    competitor: '对标 Vepdegestrant (ARV-471)',
+    modality: 'Small Molecule',
+    ta: 'Oncology',
+    summaryZh: 'MW ~750 Da 超低溶解度、高剂量三元钩状自抑制（Hook Effect）、慢蛋白周转与 MIST 裂解代谢物！',
+  },
+  {
+    id: 'ALPHA_RLT',
+    titleZh: '靶向 α 核药（Ac-225 配体疗法）',
+    competitor: '对标 Pluvicto 下一代 α 核药',
+    modality: 'Radiopharmaceutical',
+    ta: 'Oncology',
+    summaryZh: '高 LET α 射线 RBE=5、100–200 keV 反冲子体（Bi-213）肾脏重分布、重度口干与肾损剂量学。',
+  },
+  {
+    id: 'AUTOIMMUNE_MAB',
+    titleZh: '自免长效单抗（TMDD + 儿科分段外推）',
+    competitor: '对标 Dupixent / Skyrizi',
+    modality: 'mAb',
+    ta: 'Immunology',
+    summaryZh: '低剂量 TMDD 非线性清除、高滴度 NAb 药效衰减、SC 预充笔与 ICH E11A 儿科暴露匹配。',
+  },
+  {
+    id: 'GALNAC_SIRNA',
+    titleZh: '肝靶向 GalNAc-siRNA（Q6M 超长效）',
+    competitor: '对标 Leqvio (Inclisiran)',
+    modality: 'Oligonucleotide',
+    ta: 'Cardiometabolic',
+    summaryZh: '9 小时血浆清零 vs 半年肝内 RISC 催化解耦、M3 负荷加强针、肝损 ASGPR 摄取与 FDA 2024 指南。',
+  },
+  {
+    id: 'CNS_BBB_MAB',
+    titleZh: 'CNS 抗 Aβ 神经退行单抗（ARIA-E 管控）',
+    competitor: '对标 Leqembi / Kisunla',
+    modality: 'mAb',
+    ta: 'CNS',
+    summaryZh: '血脑屏障 CSF/血浆比 ~0.2%、Cmax 驱动 APOE ε4 纯合子 ARIA-E 水肿与 IV→SC 削峰桥接！',
+  },
+  {
+    id: 'ANTIMICROBIAL_PKPD',
+    titleZh: '耐药菌 β-内酰胺/抑制剂复方（重症 ICU）',
+    competitor: '对标 Avycaz / Fetroja',
+    modality: 'Small Molecule',
+    ta: 'Infectious Disease',
+    summaryZh: '蒙特卡洛 %fT>MIC 达标概率（PTA ≥90%）、重症 ICU 肾功能亢进（ARC）与延长输注定标！',
+  },
+];
 
 export interface PreclinicalSpeciesPk {
   species: 'Mouse' | 'Rat' | 'Dog' | 'Cynomolgus Monkey';
@@ -72,40 +176,75 @@ export interface CmcBiopharmProfile {
 
 export interface TrueDrugPhysics {
   seed: number;
+  difficulty: CampaignDifficulty;
   archetype: CampaignArchetypeId;
   codeName: string;
   competitorBenchmark: string;
   modalityLabel: string;
-  route: 'PO' | 'IV';
-  // True human PK parameters (hidden until Stage 5 reveal)
+  taLabel: string;
+  route: 'PO' | 'IV' | 'SC';
   humanCl_Lhr: number;
   humanV_L: number;
   humanKa_perHr: number;
   humanF_ffp: number;
   humanFu: number;
   allometricExponentTrue: number;
-  // Mechanistic pharmacology & safety
-  ec50Unbound_ngMl: number; // Free target coverage EC50
-  toxCeilingAuc_ugHrMl: number; // Exposure where Grade >=3 AE crosses 35%
-  fmCyp3aOrUgt: number; // Fraction metabolized by major polymorphic/DDI pathway (0.15 - 0.85)
-  hergMarginRatio: number; // hERG IC50 / free Cmax (>30 safe, <15 risky)
-  humanVsCynoAffinityRatio: number; // ~1 for SM/ADC, 15-35x for CD3 TCE
-  // Reference doses (mg)
+  // Nonlinearity exponent in SAD/MAD: <0.85 absorption saturation, ~1.0 linear, >1.18 TMDD
+  dosePropBetaTrue: number;
+  // Mechanistic efficacy/safety parameters
+  ec50Unbound_ngMl: number;
+  toxCeilingAuc_ugHrMl: number;
+  fmMajorPathway: number; // CYP3A/UGT1A1 fm (0 for pure mAb/siRNA/renal abx)
+  feRenal: number; // Renal unchanged excretion fraction
+  hergMarginRatio: number;
+  humanVsCynoAffinityRatio: number;
   doseUnit: string;
   noaelMrsd_mg: number;
   hnstdOrStd10_mg: number;
   mabel_mg: number;
   trueOptimalDose_mg: number;
-  candidateDoses_mg: [number, number, number]; // [LOW, MID, HIGH]
-  // Hidden Stage 2 Cohort B mismatch root cause
-  cohortBMismatchCause: CohortMismatchCause;
-  cohortBMismatchMagnitude: number; // True fold shift in apparent exposure (e.g. 1.38x or 1.55x)
+  // 4 candidate regimens: [LOW, MID_OPTIMAL, HIGH_MTD, MODIFIED_SCHEDULE]
+  candidateDoses_mg: [number, number, number, number];
+  modifiedScheduleLabel: string;
+  // Stage 3 PopPK Lab: TWO independent hidden confounders across Cohort B and Cohort C!
+  cohortBConfounder: CohortConfounderCause;
+  cohortBMagnitude: number;
+  cohortCConfounder: CohortConfounderCause;
+  cohortCMagnitude: number;
+  // Stage 2 Early-Phase Shock Event ID
+  stage2EventId: Stage2ShockEventId;
+  // Stage 4 Third Operational Escalation ID
+  stage4ExtraCrisisId: Stage4ExtraCrisisId;
+}
+
+export type Stage2ShockEventId =
+  | 'MIST_METABOLITE_ALERT'
+  | 'BIOANALYTICAL_ISR_FAIL'
+  | 'PPI_GASTRIC_PH_CRASH'
+  | 'EARLY_HIGH_TITER_ADA'
+  | 'EX_VIVO_LINKER_DRIFT'
+  | 'ICU_ARC_UNDEREXPOSURE';
+
+export type Stage4ExtraCrisisId =
+  | 'ADA_DRUG_TOLERANCE_BLINDSPOT'
+  | 'MRCT_REGIONAL_IMBALANCE'
+  | 'COMMERCIAL_Q6W_SC_PRESSURE'
+  | 'LATE_CYCLE_TOLERABILITY_PUSHBACK';
+
+export interface SadMadDosePoint {
+  doseLabel: string;
+  doseVal: number;
+  aucObserved: number;
+  aucLinearExpected: number;
+  cmaxObserved: number;
+  doseNormAuc: number;
 }
 
 export interface CohortPkObservation {
   id: number;
   subjectId: string;
-  cohort: 'Cohort A (Base Ph1)' | 'Cohort B (New Ph1b)';
+  cohort: 'Cohort A (Base Ph1)' | 'Cohort B (New Ph1b)' | 'Cohort C (Global/Special)';
+  bodyWeight_kg: number;
   time_hr: number;
   dv_ngMl: number;
   predBase_ngMl: number;
@@ -117,7 +256,9 @@ export interface CohortDiagnosticClue {
   metric: string;
   cohortA: string;
   cohortB: string;
-  flagged: boolean;
+  cohortC: string;
+  flaggedB: boolean;
+  flaggedC: boolean;
 }
 
 export interface CampaignAsset {
@@ -131,200 +272,354 @@ export interface CampaignAsset {
   };
   glpToxTable: GlpToxRow[];
   cmcProfile: CmcBiopharmProfile;
+  sadMadData: {
+    points: SadMadDosePoint[];
+    estimatedBeta: number;
+    interpretationZh: string;
+  };
   cohortObservations: CohortPkObservation[];
   cohortClues: CohortDiagnosticClue[];
   baseDiagnostics: {
     cohortAMeanCwres: number;
     cohortBMeanCwres: number;
+    cohortCMeanCwres: number;
     baseOfv: number;
+    baseOmegaClPct: number;
     baseRmsePct: number;
   };
 }
 
-export const ARCHETYPE_CATALOG: Array<{
-  id: CampaignArchetypeId;
-  titleZh: string;
-  competitor: string;
-  modality: string;
-  summaryZh: string;
-}> = [
-  {
-    id: 'ORAL_KINASE',
-    titleZh: '下一代口服激酶抑制剂（BCS II 弱碱）',
-    competitor: '对标 Lumakras / Tagrisso 竞品',
-    modality: 'Small Molecule',
-    summaryZh: '高 CYP3A4 fm、FFP 胶囊换商业片 F_rel 漂移、显著正食物效应与 Project Optimus 吸收饱和博弈。',
-  },
-  {
-    id: 'TOPO1_ADC',
-    titleZh: '下一代 Topo-I 载荷 ADC（DAR 8）',
-    competitor: '对标 Enhertu / Trodelvy 竞品',
-    modality: 'ADC',
-    summaryZh: '三分析物耦合 PK、游离载荷 UGT1A1/CYP3A 清除差异、ILD/中性粒细胞安全窗与跨区域生物分析偏差。',
-  },
-  {
-    id: 'CD3_TCE',
-    titleZh: '下一代 CD3 双抗 TCE（T 细胞衔接器）',
-    competitor: '对标 Imdelltra / Tecvayli 竞品',
-    modality: 'BsAb / TCE',
-    summaryZh: '人/猴 CD3 亲和力相差 20×+ 引发 NOAEL vs MABEL 鸿沟、Cycle 1 CRS 阶梯给药与 rHuPH20 皮下桥接。',
-  },
-];
-
 // ============================================================================
-// 1. Mutually Cross-Consistent Virtual Competitor Asset Generator
+// 1. Mutually Cross-Consistent 9-Archetype Asset Generator
 // ============================================================================
 
 export function generateCampaignAsset(
   archetype: CampaignArchetypeId,
-  seed: number
+  seed: number,
+  difficulty: CampaignDifficulty = 'STANDARD'
 ): CampaignAsset {
   const rng = createSeededRng(seed);
   const suffix = String(100 + Math.floor(rng.next() * 899));
+  const meta = ARCHETYPE_CATALOG.find((a) => a.id === archetype) ?? ARCHETYPE_CATALOG[0];
 
-  let physics: TrueDrugPhysics;
+  // Configure realistic domain physics per archetype
+  let route: TrueDrugPhysics['route'] = 'PO';
+  let humanCl = 24;
+  let humanV = 240;
+  let humanKa = 0.9;
+  let humanF = 0.48;
+  let humanFu = 0.04;
+  let dosePropBeta = 0.88;
+  let fmMajor = 0.72;
+  let feRenal = 0.08;
+  let hergMargin = 28;
+  let affinityGap = 1.0;
+  let doseUnit = 'mg';
+  let optimalDose = 200;
+  let candidateDoses: [number, number, number, number] = [100, 200, 320, 240];
+  let modSchedLabel = '240 mg 间歇 2w-on/1w-off';
+  let stage2Event: Stage2ShockEventId = 'PPI_GASTRIC_PH_CRASH';
+  let stage4Extra: Stage4ExtraCrisisId = 'LATE_CYCLE_TOLERABILITY_PUSHBACK';
+  let causePoolB: CohortConfounderCause[] = ['FORMULATION_SHIFT', 'FOOD_EFFECT_FED', 'BIOANALYTICAL_ASSAY_DRIFT'];
+  let causePoolC: CohortConfounderCause[] = ['METABOLIC_OR_ADA_CL_SHIFT', 'WEIGHT_OR_RENAL_CL_SHIFT'];
 
-  if (archetype === 'ORAL_KINASE') {
-    const humanCl = Number(rng.range(18, 36).toFixed(1)); // L/hr
-    const humanV = Number(rng.range(180, 340).toFixed(0)); // L
-    const humanF = Number(rng.range(0.38, 0.56).toFixed(2));
-    const humanFu = Number(rng.range(0.025, 0.065).toFixed(3));
-    const optimalDose = Math.round(rng.range(180, 280) / 20) * 20; // e.g., 200-280 mg
-    const lowDose = Math.round((optimalDose * 0.5) / 20) * 20;
-    const highDose = Math.round((optimalDose * 1.6) / 20) * 20;
-    const optAuc = (optimalDose * humanF) / humanCl; // ug*hr/mL
-    const cause = rng.pick<CohortMismatchCause>([
-      'FORMULATION_SHIFT',
-      'FOOD_EFFECT_FED',
-      'METABOLIC_CL_SHIFT',
-      'BIOANALYTICAL_ASSAY_DRIFT',
-    ]);
-    const mag =
-      cause === 'FORMULATION_SHIFT'
-        ? Number(rng.range(1.32, 1.48).toFixed(2))
-        : cause === 'FOOD_EFFECT_FED'
-        ? Number(rng.range(1.65, 2.15).toFixed(2))
-        : cause === 'METABOLIC_CL_SHIFT'
-        ? Number(rng.range(1.42, 1.68).toFixed(2))
-        : Number(rng.range(1.28, 1.42).toFixed(2));
-
-    physics = {
-      seed,
-      archetype,
-      codeName: `PMX-K${suffix}`,
-      competitorBenchmark: 'Lumakras / Tagrisso Next-Gen Oral Kinase Competitor',
-      modalityLabel: 'Small Molecule (PO)',
-      route: 'PO',
-      humanCl_Lhr: humanCl,
-      humanV_L: humanV,
-      humanKa_perHr: Number(rng.range(0.7, 1.3).toFixed(2)),
-      humanF_ffp: humanF,
-      humanFu,
-      allometricExponentTrue: Number(rng.range(0.73, 0.81).toFixed(2)),
-      ec50Unbound_ngMl: Number((optAuc * humanFu * 1000 / 24 * 0.45).toFixed(1)),
-      toxCeilingAuc_ugHrMl: Number((optAuc * 1.55).toFixed(2)),
-      fmCyp3aOrUgt: Number(rng.range(0.62, 0.86).toFixed(2)),
-      hergMarginRatio: Number(rng.range(18, 42).toFixed(1)),
-      humanVsCynoAffinityRatio: 1.0,
-      doseUnit: 'mg',
-      noaelMrsd_mg: Math.max(10, Math.round((optimalDose * 0.14) / 5) * 5),
-      hnstdOrStd10_mg: Math.max(20, Math.round((optimalDose * 0.22) / 5) * 5),
-      mabel_mg: Math.max(10, Math.round((optimalDose * 0.12) / 5) * 5),
-      trueOptimalDose_mg: optimalDose,
-      candidateDoses_mg: [lowDose, optimalDose, highDose],
-      cohortBMismatchCause: cause,
-      cohortBMismatchMagnitude: mag,
-    };
-  } else if (archetype === 'TOPO1_ADC') {
-    const humanCl = Number(rng.range(0.016, 0.028).toFixed(4)); // L/hr (~0.4-0.67 L/day)
-    const humanV = Number(rng.range(3.6, 5.2).toFixed(2)); // L
-    const humanFu = Number(rng.range(0.08, 0.16).toFixed(3)); // free payload fu
-    const optimalDose = Number((Math.round(rng.range(4.8, 6.4) * 2) / 2).toFixed(1)); // mg/kg (e.g., 5.5)
-    const lowDose = Number((optimalDose * 0.6).toFixed(1));
-    const highDose = Number((optimalDose * 1.45).toFixed(1));
-    const optAuc = (optimalDose * 70) / (humanCl * 24 * 21) * 24; // daily avg ug*hr/mL proxy
-    const cause = rng.pick<CohortMismatchCause>([
-      'METABOLIC_CL_SHIFT',
-      'BIOANALYTICAL_ASSAY_DRIFT',
-      'FORMULATION_SHIFT',
-    ]);
-    const mag = Number(rng.range(1.38, 1.65).toFixed(2));
-
-    physics = {
-      seed,
-      archetype,
-      codeName: `PMX-ADC${suffix}`,
-      competitorBenchmark: 'Enhertu / Trodelvy Next-Gen Topo-I ADC Competitor',
-      modalityLabel: 'ADC (IV Q3W)',
-      route: 'IV',
-      humanCl_Lhr: humanCl,
-      humanV_L: humanV,
-      humanKa_perHr: 0,
-      humanF_ffp: 1.0,
-      humanFu,
-      allometricExponentTrue: Number(rng.range(0.76, 0.85).toFixed(2)),
-      ec50Unbound_ngMl: Number((optAuc * 0.35).toFixed(1)),
-      toxCeilingAuc_ugHrMl: Number((optAuc * 1.38).toFixed(1)),
-      fmCyp3aOrUgt: Number(rng.range(0.58, 0.82).toFixed(2)), // Payload UGT1A1/CYP3A fm
-      hergMarginRatio: Number(rng.range(35, 65).toFixed(1)),
-      humanVsCynoAffinityRatio: 1.0,
-      doseUnit: 'mg/kg',
-      noaelMrsd_mg: Number((optimalDose * 0.18).toFixed(2)),
-      hnstdOrStd10_mg: Number((optimalDose * 0.32).toFixed(2)),
-      mabel_mg: Number((optimalDose * 0.14).toFixed(2)),
-      trueOptimalDose_mg: optimalDose,
-      candidateDoses_mg: [lowDose, optimalDose, highDose],
-      cohortBMismatchCause: cause,
-      cohortBMismatchMagnitude: mag,
-    };
-  } else {
-    // CD3_TCE
-    const humanCl = Number(rng.range(0.022, 0.042).toFixed(4)); // L/hr (~0.5-1.0 L/day)
-    const humanV = Number(rng.range(4.0, 5.8).toFixed(2));
-    const affinityGap = Number(rng.range(18, 34).toFixed(1)); // Human CD3 affinity 18-34x stronger than Cyno!
-    const optimalDose = Math.round(rng.range(10, 24) / 2) * 2; // mg Q2W
-    const lowDose = Math.max(2, Math.round((optimalDose * 0.4) / 2) * 2);
-    const highDose = Math.round((optimalDose * 2.0) / 2) * 2;
-    const optAuc = (optimalDose / (humanCl * 24 * 14)) * 24;
-    const cause = rng.pick<CohortMismatchCause>([
-      'FORMULATION_SHIFT', // IV vs SC rHuPH20 switch
-      'BIOANALYTICAL_ASSAY_DRIFT', // ADA drug-tolerance interference / assay bias
-      'METABOLIC_CL_SHIFT', // High baseline tumor burden TMDD / ADA clearance shift
-    ]);
-    const mag = Number(rng.range(0.58, 0.72).toFixed(2)); // Lower exposure due to SC F or ADA CL!
-
-    physics = {
-      seed,
-      archetype,
-      codeName: `PMX-TCE${suffix}`,
-      competitorBenchmark: 'Imdelltra / Tecvayli Next-Gen CD3 Bispecific TCE Competitor',
-      modalityLabel: 'BsAb / TCE (IV→SC)',
-      route: 'IV',
-      humanCl_Lhr: humanCl,
-      humanV_L: humanV,
-      humanKa_perHr: 0,
-      humanF_ffp: 1.0,
-      humanFu: 1.0,
-      allometricExponentTrue: Number(rng.range(0.75, 0.84).toFixed(2)),
-      ec50Unbound_ngMl: Number((optAuc * 0.3).toFixed(2)),
-      toxCeilingAuc_ugHrMl: Number((optAuc * 1.45).toFixed(2)),
-      fmCyp3aOrUgt: 0.0, // Biologic — cytokine-mediated CYP suppression rather than direct CYP substrate
-      hergMarginRatio: 100,
-      humanVsCynoAffinityRatio: affinityGap,
-      doseUnit: 'mg',
-      noaelMrsd_mg: Number((optimalDose * 0.25).toFixed(2)), // DANGER: Cyno NOAEL gives ~25x too high starting dose!
-      hnstdOrStd10_mg: Number((optimalDose * 0.38).toFixed(2)),
-      mabel_mg: Number((optimalDose * 0.012).toFixed(3)), // True human MABEL (~0.1-0.3 mg)
-      trueOptimalDose_mg: optimalDose,
-      candidateDoses_mg: [lowDose, optimalDose, highDose],
-      cohortBMismatchCause: cause,
-      cohortBMismatchMagnitude: mag,
-    };
+  switch (archetype) {
+    case 'ORAL_KINASE': {
+      route = 'PO';
+      humanCl = Number(rng.range(18, 36).toFixed(1));
+      humanV = Number(rng.range(180, 340).toFixed(0));
+      humanKa = Number(rng.range(0.7, 1.3).toFixed(2));
+      humanF = Number(rng.range(0.38, 0.56).toFixed(2));
+      humanFu = Number(rng.range(0.025, 0.065).toFixed(3));
+      dosePropBeta = Number(rng.range(0.70, 0.84).toFixed(2)); // Solubility-limited saturation!
+      fmMajor = Number(rng.range(0.62, 0.86).toFixed(2));
+      feRenal = Number(rng.range(0.04, 0.14).toFixed(2));
+      hergMargin = Number(rng.range(16, 42).toFixed(1));
+      optimalDose = Math.round(rng.range(180, 280) / 20) * 20;
+      candidateDoses = [
+        Math.round((optimalDose * 0.5) / 20) * 20,
+        optimalDose,
+        Math.round((optimalDose * 1.65) / 20) * 20,
+        Math.round((optimalDose * 1.2) / 20) * 20,
+      ];
+      modSchedLabel = `${candidateDoses[3]} mg QD (5d-on/2d-off 间歇)`;
+      stage2Event = rng.pick(['PPI_GASTRIC_PH_CRASH', 'BIOANALYTICAL_ISR_FAIL']);
+      stage4Extra = rng.pick(['LATE_CYCLE_TOLERABILITY_PUSHBACK', 'MRCT_REGIONAL_IMBALANCE']);
+      break;
+    }
+    case 'TOPO1_ADC': {
+      route = 'IV';
+      humanCl = Number(rng.range(0.016, 0.028).toFixed(4));
+      humanV = Number(rng.range(3.6, 5.2).toFixed(2));
+      humanKa = 0;
+      humanF = 1.0;
+      humanFu = Number(rng.range(0.08, 0.16).toFixed(3));
+      dosePropBeta = Number(rng.range(0.95, 1.06).toFixed(2));
+      fmMajor = Number(rng.range(0.58, 0.82).toFixed(2)); // Payload CYP3A/UGT1A1
+      feRenal = Number(rng.range(0.15, 0.30).toFixed(2));
+      hergMargin = Number(rng.range(35, 65).toFixed(1));
+      doseUnit = 'mg/kg';
+      optimalDose = Number((Math.round(rng.range(4.8, 6.4) * 2) / 2).toFixed(1));
+      candidateDoses = [
+        Number((optimalDose * 0.6).toFixed(1)),
+        optimalDose,
+        Number((optimalDose * 1.45).toFixed(1)),
+        Number((optimalDose * 1.15).toFixed(1)),
+      ];
+      modSchedLabel = `${candidateDoses[3]} mg/kg Q4W (延长间隔减肺毒)`;
+      stage2Event = rng.pick(['EX_VIVO_LINKER_DRIFT', 'BIOANALYTICAL_ISR_FAIL']);
+      stage4Extra = rng.pick(['MRCT_REGIONAL_IMBALANCE', 'LATE_CYCLE_TOLERABILITY_PUSHBACK']);
+      causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      causePoolC = ['METABOLIC_OR_ADA_CL_SHIFT', 'WEIGHT_OR_RENAL_CL_SHIFT'];
+      break;
+    }
+    case 'CD3_TCE': {
+      route = 'IV';
+      humanCl = Number(rng.range(0.022, 0.042).toFixed(4));
+      humanV = Number(rng.range(4.0, 5.8).toFixed(2));
+      humanKa = 0;
+      humanF = 1.0;
+      humanFu = 1.0;
+      dosePropBeta = Number(rng.range(1.18, 1.35).toFixed(2)); // TMDD super-proportionality!
+      fmMajor = 0.0;
+      feRenal = 0.0;
+      hergMargin = 100;
+      affinityGap = Number(rng.range(18, 34).toFixed(1));
+      optimalDose = Math.round(rng.range(10, 24) / 2) * 2;
+      candidateDoses = [
+        Math.max(2, Math.round((optimalDose * 0.4) / 2) * 2),
+        optimalDose,
+        Math.round((optimalDose * 2.0) / 2) * 2,
+        optimalDose,
+      ];
+      modSchedLabel = `1→4→${optimalDose} mg Step-Up + Q2W→Q4W`;
+      stage2Event = 'EARLY_HIGH_TITER_ADA';
+      stage4Extra = rng.pick(['ADA_DRUG_TOLERANCE_BLINDSPOT', 'COMMERCIAL_Q6W_SC_PRESSURE']);
+      causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      causePoolC = ['METABOLIC_OR_ADA_CL_SHIFT', 'NONLINEAR_SAT_OR_TMDD'];
+      break;
+    }
+    case 'ORAL_PROTAC': {
+      route = 'PO';
+      humanCl = Number(rng.range(14, 28).toFixed(1));
+      humanV = Number(rng.range(240, 380).toFixed(0));
+      humanKa = Number(rng.range(0.45, 0.85).toFixed(2));
+      humanF = Number(rng.range(0.25, 0.42).toFixed(2));
+      humanFu = Number(rng.range(0.015, 0.045).toFixed(3));
+      dosePropBeta = Number(rng.range(0.65, 0.80).toFixed(2)); // bRo5 poor solubility
+      fmMajor = Number(rng.range(0.68, 0.88).toFixed(2));
+      feRenal = 0.03;
+      hergMargin = Number(rng.range(26, 55).toFixed(1));
+      optimalDose = Math.round(rng.range(160, 240) / 20) * 20;
+      candidateDoses = [
+        Math.round((optimalDose * 0.45) / 20) * 20,
+        optimalDose,
+        Math.round((optimalDose * 2.5) / 20) * 20, // High dose hits Hook Zone!
+        optimalDose,
+      ];
+      modSchedLabel = `${optimalDose} mg QD 随餐 (避开钩状区)`;
+      stage2Event = 'MIST_METABOLITE_ALERT';
+      stage4Extra = 'LATE_CYCLE_TOLERABILITY_PUSHBACK';
+      causePoolB = ['FOOD_EFFECT_FED', 'FORMULATION_SHIFT'];
+      causePoolC = ['METABOLIC_OR_ADA_CL_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      break;
+    }
+    case 'ALPHA_RLT': {
+      route = 'IV';
+      humanCl = Number(rng.range(3.2, 5.6).toFixed(2));
+      humanV = Number(rng.range(16, 26).toFixed(1));
+      humanKa = 0;
+      humanF = 1.0;
+      humanFu = 0.45;
+      dosePropBeta = Number(rng.range(0.96, 1.04).toFixed(2));
+      fmMajor = 0.05;
+      feRenal = Number(rng.range(0.75, 0.90).toFixed(2)); // Dominantly renal!
+      hergMargin = 100;
+      doseUnit = 'MBq';
+      optimalDose = Number((Math.round(rng.range(6.5, 8.5) * 2) / 2).toFixed(1));
+      candidateDoses = [
+        Number((optimalDose * 0.55).toFixed(1)),
+        optimalDose,
+        Number((optimalDose * 1.55).toFixed(1)),
+        optimalDose,
+      ];
+      modSchedLabel = `${optimalDose} MBq Q8W ×4 + 肾脏剂量学封顶 23 Sv`;
+      stage2Event = 'BIOANALYTICAL_ISR_FAIL';
+      stage4Extra = 'LATE_CYCLE_TOLERABILITY_PUSHBACK';
+      causePoolB = ['BIOANALYTICAL_ASSAY_DRIFT', 'FORMULATION_SHIFT'];
+      causePoolC = ['WEIGHT_OR_RENAL_CL_SHIFT'];
+      break;
+    }
+    case 'AUTOIMMUNE_MAB': {
+      route = 'SC';
+      humanCl = Number(rng.range(0.006, 0.013).toFixed(4)); // ~0.15-0.31 L/day
+      humanV = Number(rng.range(4.2, 6.2).toFixed(2));
+      humanKa = 0.012; // ~0.28 /day
+      humanF = Number(rng.range(0.58, 0.72).toFixed(2));
+      humanFu = 1.0;
+      dosePropBeta = Number(rng.range(1.22, 1.42).toFixed(2)); // Strong TMDD!
+      fmMajor = 0.0;
+      feRenal = 0.0;
+      hergMargin = 100;
+      optimalDose = Math.round(rng.range(200, 340) / 20) * 20;
+      candidateDoses = [
+        Math.round((optimalDose * 0.4) / 20) * 20,
+        optimalDose,
+        Math.round((optimalDose * 1.75) / 20) * 20,
+        optimalDose,
+      ];
+      modSchedLabel = `${optimalDose} mg Q2W 负荷 → Q4W 维持`;
+      stage2Event = 'EARLY_HIGH_TITER_ADA';
+      stage4Extra = rng.pick(['ADA_DRUG_TOLERANCE_BLINDSPOT', 'COMMERCIAL_Q6W_SC_PRESSURE']);
+      causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      causePoolC = ['METABOLIC_OR_ADA_CL_SHIFT', 'WEIGHT_OR_RENAL_CL_SHIFT'];
+      break;
+    }
+    case 'GALNAC_SIRNA': {
+      route = 'SC';
+      humanCl = Number(rng.range(18, 32).toFixed(1)); // Rapid plasma clearance!
+      humanV = Number(rng.range(180, 260).toFixed(0));
+      humanKa = 0.45;
+      humanF = 0.85;
+      humanFu = 0.15;
+      dosePropBeta = Number(rng.range(0.95, 1.08).toFixed(2));
+      fmMajor = 0.0;
+      feRenal = 0.18;
+      hergMargin = 100;
+      optimalDose = Math.round(rng.range(240, 320) / 20) * 20;
+      candidateDoses = [
+        Math.round((optimalDose * 0.4) / 20) * 20,
+        optimalDose,
+        Math.round((optimalDose * 1.7) / 20) * 20,
+        optimalDose,
+      ];
+      modSchedLabel = `${optimalDose} mg D1/M3 负荷 → Q6M 维持`;
+      stage2Event = 'BIOANALYTICAL_ISR_FAIL';
+      stage4Extra = 'COMMERCIAL_Q6W_SC_PRESSURE';
+      causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      causePoolC = ['WEIGHT_OR_RENAL_CL_SHIFT', 'METABOLIC_OR_ADA_CL_SHIFT'];
+      break;
+    }
+    case 'CNS_BBB_MAB': {
+      route = 'IV';
+      humanCl = Number(rng.range(0.012, 0.020).toFixed(4)); // ~0.3-0.48 L/day
+      humanV = Number(rng.range(4.8, 6.6).toFixed(2));
+      humanKa = 0;
+      humanF = 1.0;
+      humanFu = 1.0;
+      dosePropBeta = Number(rng.range(0.96, 1.06).toFixed(2));
+      fmMajor = 0.0;
+      feRenal = 0.0;
+      hergMargin = 100;
+      doseUnit = 'mg/kg';
+      optimalDose = Number((Math.round(rng.range(8, 12))).toFixed(0));
+      candidateDoses = [
+        Number((optimalDose * 0.5).toFixed(0)),
+        optimalDose,
+        Number((optimalDose * 1.6).toFixed(0)),
+        optimalDose,
+      ];
+      modSchedLabel = `SC QW 固定剂量 (压低 Cmax 降 ARIA-E)`;
+      stage2Event = 'EARLY_HIGH_TITER_ADA';
+      stage4Extra = 'COMMERCIAL_Q6W_SC_PRESSURE';
+      causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      causePoolC = ['WEIGHT_OR_RENAL_CL_SHIFT', 'METABOLIC_OR_ADA_CL_SHIFT'];
+      break;
+    }
+    case 'ANTIMICROBIAL_PKPD': {
+      route = 'IV';
+      humanCl = Number(rng.range(6.5, 11.5).toFixed(2)); // Renal glomerular CL
+      humanV = Number(rng.range(18, 28).toFixed(1));
+      humanKa = 0;
+      humanF = 1.0;
+      humanFu = Number(rng.range(0.75, 0.92).toFixed(2));
+      dosePropBeta = Number(rng.range(0.96, 1.03).toFixed(2));
+      fmMajor = 0.05;
+      feRenal = Number(rng.range(0.82, 0.95).toFixed(2));
+      hergMargin = 85;
+      doseUnit = 'g Q8H';
+      optimalDose = 2.0;
+      candidateDoses = [1.0, 2.0, 3.0, 2.0];
+      modSchedLabel = `2.0 g Q8H 3-hr 延长输注 (ICU ARC PTA >95%)`;
+      stage2Event = 'ICU_ARC_UNDEREXPOSURE';
+      stage4Extra = 'MRCT_REGIONAL_IMBALANCE';
+      causePoolB = ['WEIGHT_OR_RENAL_CL_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
+      causePoolC = ['WEIGHT_OR_RENAL_CL_SHIFT', 'FORMULATION_SHIFT'];
+      break;
+    }
   }
 
-  // --- Generate Mutually Consistent Multi-Species Preclinical PK ---
+  const cohortBConfounder = rng.pick(causePoolB);
+  const filteredC = causePoolC.filter((c) => c !== cohortBConfounder);
+  const cohortCConfounder = rng.pick(filteredC.length > 0 ? filteredC : causePoolC);
+
+  const cohortBMagnitude =
+    cohortBConfounder === 'FORMULATION_SHIFT'
+      ? Number(rng.range(1.32, 1.50).toFixed(2))
+      : cohortBConfounder === 'FOOD_EFFECT_FED'
+      ? Number(rng.range(1.62, 2.05).toFixed(2))
+      : cohortBConfounder === 'WEIGHT_OR_RENAL_CL_SHIFT'
+      ? Number(rng.range(0.60, 0.72).toFixed(2))
+      : Number(rng.range(1.28, 1.44).toFixed(2));
+
+  const cohortCMagnitude =
+    cohortCConfounder === 'METABOLIC_OR_ADA_CL_SHIFT'
+      ? archetype === 'CD3_TCE' || archetype === 'AUTOIMMUNE_MAB' || archetype === 'CNS_BBB_MAB'
+        ? Number(rng.range(0.56, 0.70).toFixed(2)) // ADA increases CL -> lowers exposure
+        : Number(rng.range(1.42, 1.68).toFixed(2)) // CYP/UGT inhibition lowers CL -> raises exposure
+      : cohortCConfounder === 'WEIGHT_OR_RENAL_CL_SHIFT'
+      ? Number(rng.range(1.38, 1.62).toFixed(2)) // Renal impairment or low-BW raises exposure
+      : Number(rng.range(1.30, 1.48).toFixed(2));
+
+  const optAucProxy =
+    route === 'PO'
+      ? (optimalDose * humanF) / humanCl
+      : (optimalDose * (doseUnit === 'mg/kg' ? 70 : doseUnit === 'g Q8H' ? 1000 : 1)) / Math.max(humanCl * 24, 0.2);
+
+  const codePrefix = archetype.slice(0, 3);
+  const physics: TrueDrugPhysics = {
+    seed,
+    difficulty,
+    archetype,
+    codeName: `PMX-${codePrefix}${suffix}`,
+    competitorBenchmark: `${meta.competitor} · ${meta.titleZh}`,
+    modalityLabel: meta.modality,
+    taLabel: meta.ta,
+    route,
+    humanCl_Lhr: humanCl,
+    humanV_L: humanV,
+    humanKa_perHr: humanKa,
+    humanF_ffp: humanF,
+    humanFu,
+    allometricExponentTrue: Number(rng.range(0.73, 0.82).toFixed(2)),
+    dosePropBetaTrue: dosePropBeta,
+    ec50Unbound_ngMl: Number((optAucProxy * humanFu * 18).toFixed(1)),
+    toxCeilingAuc_ugHrMl: Number((optAucProxy * 1.48).toFixed(2)),
+    fmMajorPathway: fmMajor,
+    feRenal,
+    hergMarginRatio: hergMargin,
+    humanVsCynoAffinityRatio: affinityGap,
+    doseUnit,
+    noaelMrsd_mg: Number(Math.max(0.1, optimalDose * 0.16).toFixed(2)),
+    hnstdOrStd10_mg: Number(Math.max(0.2, optimalDose * 0.28).toFixed(2)),
+    mabel_mg:
+      archetype === 'CD3_TCE'
+        ? Number((optimalDose * 0.012).toFixed(3))
+        : Number(Math.max(0.08, optimalDose * 0.12).toFixed(2)),
+    trueOptimalDose_mg: optimalDose,
+    candidateDoses_mg: candidateDoses,
+    modifiedScheduleLabel: modSchedLabel,
+    cohortBConfounder,
+    cohortBMagnitude,
+    cohortCConfounder,
+    cohortCMagnitude,
+    stage2EventId: stage2Event,
+    stage4ExtraCrisisId: stage4Extra,
+  };
+
+  // --- 1A. Mutually Consistent Multi-Species Preclinical PK ---
   const speciesSpecs: Array<{ species: PreclinicalSpeciesPk['species']; bw: number }> =
-    archetype === 'ORAL_KINASE'
+    route === 'PO' || archetype === 'ANTIMICROBIAL_PKPD'
       ? [
           { species: 'Mouse', bw: 0.025 },
           { species: 'Rat', bw: 0.25 },
@@ -337,20 +632,22 @@ export function generateCampaignAsset(
         ];
 
   const preclinicalPk: PreclinicalSpeciesPk[] = speciesSpecs.map((sp) => {
-    const clNoise = Math.exp(rng.randn() * 0.08);
-    const vNoise = Math.exp(rng.randn() * 0.07);
+    const clNoise = Math.exp(rng.randn() * 0.07);
+    const vNoise = Math.exp(rng.randn() * 0.06);
     const cl_Lhr = physics.humanCl_Lhr * Math.pow(sp.bw / 70, physics.allometricExponentTrue) * clNoise;
     const vss_L = physics.humanV_L * Math.pow(sp.bw / 70, 0.98) * vNoise;
     const cl_mLMinKg = (cl_Lhr * 1000) / (60 * sp.bw);
     const vss_Lkg = vss_L / sp.bw;
     const tHalf_hr = (Math.LN2 * vss_L) / cl_Lhr;
     const fSp =
-      physics.route === 'PO'
-        ? Math.min(0.88, Math.max(0.22, physics.humanF_ffp * rng.range(0.85, 1.2)))
+      route === 'PO'
+        ? Math.min(0.88, Math.max(0.2, physics.humanF_ffp * rng.range(0.85, 1.2)))
+        : route === 'SC'
+        ? Math.min(0.88, physics.humanF_ffp * rng.range(0.9, 1.1))
         : 1.0;
     const fuSp =
-      physics.route === 'PO' || archetype === 'TOPO1_ADC'
-        ? Number((physics.humanFu * rng.range(0.85, 1.25)).toFixed(3))
+      physics.humanFu < 0.95
+        ? Number(Math.min(0.95, physics.humanFu * rng.range(0.85, 1.22)).toFixed(3))
         : 1.0;
 
     return {
@@ -366,7 +663,7 @@ export function generateCampaignAsset(
     };
   });
 
-  // Fit OLS Allometric Scaling log10(CL) = a + b * log10(BW) from the generated animal table!
+  // OLS Allometry log10(CL) = a + b*log10(BW)
   const xs = preclinicalPk.map((p) => Math.log10(p.bw_kg));
   const ys = preclinicalPk.map((p) => Math.log10(p.cl_Lhr));
   const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -396,10 +693,9 @@ export function generateCampaignAsset(
     },
   ];
 
-  // --- Generate Mutually Cross-Consistent GLP 4-Week Tox TK Table ---
-  // Exact TK AUC = (Dose * BW * F) / CL_species (with realistic saturation at high dose)
-  const nonRodent = preclinicalPk[2];
+  // --- 1B. Mutually Consistent GLP 4-Week Tox TK Table ---
   const rodent = preclinicalPk[1];
+  const nonRodent = preclinicalPk[2];
   const makeTkRow = (
     sp: PreclinicalSpeciesPk,
     doseMgKg: number,
@@ -409,8 +705,8 @@ export function generateCampaignAsset(
   ): GlpToxRow => {
     const f = (sp.bioavailabilityPct / 100) * satFactor;
     const totalDose_mg = doseMgKg * sp.bw_kg;
-    const auc = (totalDose_mg * f) / sp.cl_Lhr; // mg*hr/L = ug*hr/mL
-    const cmax = (totalDose_mg * f) / sp.vss_L * (physics.route === 'PO' ? 0.72 : 1.0);
+    const auc = (totalDose_mg * f) / sp.cl_Lhr;
+    const cmax = ((totalDose_mg * f) / sp.vss_L) * (route === 'PO' ? 0.72 : 1.0);
     return {
       species: sp.species,
       dose_mgKg: Number(doseMgKg.toFixed(2)),
@@ -423,137 +719,152 @@ export function generateCampaignAsset(
   };
 
   const glpToxTable: GlpToxRow[] =
-    archetype === 'ORAL_KINASE'
+    archetype === 'CD3_TCE'
       ? [
-          makeTkRow(rodent, 15, 1.0, '无不良反应（肝脏轻度适应性肥大）', 'NOAEL'),
-          makeTkRow(rodent, 45, 0.92, '可逆性 ALT 轻度升高 2.1× + 软便', 'STD10'),
-          makeTkRow(nonRodent, 5, 1.0, '无不良反应，ECG/QTc 正常', 'NOAEL'),
-          makeTkRow(nonRodent, 15, 0.88, '中度呕吐/腹泻与可逆性骨髓抑制（非严重致死）', 'HNSTD'),
-          makeTkRow(nonRodent, 35, 0.75, '严重 GI 糜烂 + 肝酶 8× 升高（超耐受上限）', 'TOXIC'),
-        ]
-      : archetype === 'TOPO1_ADC'
-      ? [
-          makeTkRow(rodent, 20, 1.0, '无毒性发现（鼠靶点交叉弱，仅反映载荷毒性）', 'NOAEL'),
-          makeTkRow(nonRodent, 3.0, 1.0, '轻度可逆性中性粒细胞下降，无肺损伤', 'NOAEL'),
-          makeTkRow(nonRodent, 6.0, 1.0, '3 级可逆性中性粒细胞减少，无致死毒性', 'HNSTD'),
-          makeTkRow(nonRodent, 12.0, 1.0, '严重间质性肺浸润（ILD 前兆）+ 严重骨髓衰竭', 'TOXIC'),
+          makeTkRow(nonRodent, 0.3, 1.0, `食蟹猴无明显 CRS（⚠️ 猴 CD3 亲和力低 ${physics.humanVsCynoAffinityRatio}×！）`, 'NOAEL'),
+          makeTkRow(nonRodent, 1.5, 1.0, '轻度一过性 IL-6 升高，可耐受', 'HNSTD'),
+          makeTkRow(nonRodent, 5.0, 1.0, '中重度淋巴细胞减少与细胞因子升高', 'TOXIC'),
         ]
       : [
-          makeTkRow(nonRodent, 0.3, 1.0, '食蟹猴未见明显 CRS（⚠️ 猴 CD3 亲和力低 ' + physics.humanVsCynoAffinityRatio + '×！）', 'NOAEL'),
-          makeTkRow(nonRodent, 1.5, 1.0, '轻度一过性 IL-6 升高，体温轻升（可完全耐受）', 'HNSTD'),
-          makeTkRow(nonRodent, 5.0, 1.0, '中重度淋巴细胞减少与细胞因子升高', 'TOXIC'),
+          makeTkRow(rodent, 15, 1.0, '无毒性发现，器官病理正常', 'NOAEL'),
+          makeTkRow(rodent, 45, 0.92, '轻度可逆性靶点相关反应 / 肝酶轻升', 'STD10'),
+          makeTkRow(nonRodent, 5, 1.0, '无不良反应，ECG/QTc 正常', 'NOAEL'),
+          makeTkRow(nonRodent, 15, 0.88, '中度可逆性毒性（非严重致死）', 'HNSTD'),
+          makeTkRow(nonRodent, 35, 0.78, '重度靶器官毒性（超出耐受上限）', 'TOXIC'),
         ];
 
-  // --- CMC & Biopharmaceutics Profile ---
-  const cmcProfile: CmcBiopharmProfile =
-    archetype === 'ORAL_KINASE'
-      ? {
-          bcsOrModalityClass: 'BCS Class II Weak Base (pH-dependent solubility)',
-          pH12Solubility_ugMl: Math.round(rng.range(650, 1400)),
-          pH68Solubility_ugMl: Math.round(rng.range(4, 18)),
-          ffpStockWeeksLeft: Math.round(rng.range(8, 12)),
-          trueTabletFrelVsFfp: Number(rng.range(1.28, 1.46).toFixed(2)),
-          trueLowFatFoodMult: Number(rng.range(1.8, 2.4).toFixed(2)),
-          trueHighFatFoodMult: Number(rng.range(2.8, 3.7).toFixed(2)),
-          cmcAlertSummaryZh:
-            'CDMO 报告 Phase 1 粉装胶囊（FFP）因吸湿降解停产，仅剩 ~10 周库存；新商业微粉化片空腹暴露高 ~35% 且伴强正食物效应！',
-        }
-      : archetype === 'TOPO1_ADC'
-      ? {
-          bcsOrModalityClass: 'Lyophilized IV ADC (DAR 8, Cleavable Linker)',
-          pH12Solubility_ugMl: 20000,
-          pH68Solubility_ugMl: 20000,
-          ffpStockWeeksLeft: Math.round(rng.range(9, 14)),
-          trueTabletFrelVsFfp: Number(rng.range(1.18, 1.32).toFixed(2)), // Process B commercial cell-line ADC DAR/aggregation shift
-          trueLowFatFoodMult: 1.0,
-          trueHighFatFoodMult: 1.0,
-          cmcAlertSummaryZh:
-            'Phase 1 冻干临床批（Process A）库存告急，需紧急切至商业规模 Process B（偶联工艺微调导致游离载荷释放率/暴露偏移 ~25%）！',
-        }
-      : {
-          bcsOrModalityClass: 'High-Concentration Biologic (IV Vial → SC rHuPH20 Co-Formulation)',
-          pH12Solubility_ugMl: 150000,
-          pH68Solubility_ugMl: 150000,
-          ffpStockWeeksLeft: Math.round(rng.range(10, 14)),
-          trueTabletFrelVsFfp: Number(rng.range(0.65, 0.76).toFixed(2)), // SC F_rel vs IV
-          trueLowFatFoodMult: 1.0,
-          trueHighFatFoodMult: 1.0,
-          cmcAlertSummaryZh:
-            '商业团队与 CMC 要求中止早期低浓度 IV 冻干粉供应，在 Phase 2 途中全面切至高浓度皮下（SC rHuPH20）剂型（F_sc ≈ 70%）！',
-        };
+  // --- 1C. CMC & Biopharmaceutics Profile ---
+  const cmcProfile: CmcBiopharmProfile = {
+    bcsOrModalityClass:
+      route === 'PO'
+        ? archetype === 'ORAL_PROTAC'
+          ? 'BCS Class IV bRo5 PROTAC (MW 750 Da, SDD Enabling Tablet)'
+          : 'BCS Class II Weak Base (pH-Dependent Solubility)'
+        : `${meta.modality} (${route} Sterile Clinical Formulation)`,
+    pH12Solubility_ugMl: route === 'PO' ? Math.round(rng.range(450, 1200)) : 20000,
+    pH68Solubility_ugMl: route === 'PO' ? Math.round(rng.range(2, 16)) : 20000,
+    ffpStockWeeksLeft: Math.round(rng.range(8, 12)),
+    trueTabletFrelVsFfp:
+      route === 'PO'
+        ? Number(rng.range(1.26, 1.46).toFixed(2))
+        : archetype === 'CD3_TCE' || archetype === 'CNS_BBB_MAB'
+        ? Number(rng.range(0.66, 0.76).toFixed(2))
+        : Number(rng.range(1.18, 1.32).toFixed(2)),
+    trueLowFatFoodMult: route === 'PO' ? Number(rng.range(1.75, 2.4).toFixed(2)) : 1.0,
+    trueHighFatFoodMult: route === 'PO' ? Number(rng.range(2.8, 3.8).toFixed(2)) : 1.0,
+    cmcAlertSummaryZh:
+      route === 'PO'
+        ? 'CDMO 紧急通告：Phase 1 粉装胶囊（FFP）稳定性不达标停产，仅剩 ~10 周库存；新商业微粉化/SDD 片空腹暴露高 ~35% 且伴强正食物效应！'
+        : archetype === 'CD3_TCE' || archetype === 'CNS_BBB_MAB'
+        ? '商业团队与 CMC 要求停止早期 IV 冻干粉供应，全面切换高浓度皮下（SC rHuPH20）剂型（F_sc ≈ 70%）！'
+        : 'CMC 临床 Phase 1 工艺批（Process A）告罄，必须切至商业放大 Process B（批次暴露漂移 ~25%）！',
+  };
 
-  // --- Virtual Clinical Trial Cohort A (Base) & Cohort B (Mismatched) PK Generator ---
-  const sampleTimes = physics.route === 'PO' ? [1, 4, 12, 24] : [1, 24, 168, 336];
-  const refDose = physics.trueOptimalDose_mg * (physics.doseUnit === 'mg/kg' ? 70 : 1);
-  const kelBase = physics.humanCl_Lhr / physics.humanV_L;
+  // --- 2. SAD / MAD Dose Proportionality Power-Model Data ---
+  const sadMults = [0.25, 0.5, 1.0, 2.0, 3.0];
+  const baseAucAt1 = 100;
+  const sadPoints: SadMadDosePoint[] = sadMults.map((m) => {
+    const dVal = Number((optimalDose * m).toFixed(2));
+    const aucObs = baseAucAt1 * Math.pow(m, dosePropBeta) * Math.exp(rng.randn() * 0.04);
+    const aucLin = baseAucAt1 * m;
+    const cmaxObs = aucObs * (route === 'PO' ? 0.14 : 0.22);
+    return {
+      doseLabel: `${dVal} ${doseUnit}`,
+      doseVal: dVal,
+      aucObserved: Number(aucObs.toFixed(1)),
+      aucLinearExpected: Number(aucLin.toFixed(1)),
+      cmaxObserved: Number(cmaxObs.toFixed(1)),
+      doseNormAuc: Number((aucObs / m).toFixed(1)),
+    };
+  });
 
-  const evalConc = (t: number, cl: number, v: number, fMult: number, ka: number): number => {
+  const sadInterp =
+    dosePropBeta < 0.85
+      ? `幂模型斜率 β = ${dosePropBeta}（< 0.85）：存在显著**吸收/溶出亚比例饱和**，高剂量难以换来等比暴露增长！`
+      : dosePropBeta > 1.15
+      ? `幂模型斜率 β = ${dosePropBeta}（> 1.15）：存在典型 **TMDD 靶点介导超比例非线性清除**，低剂量被靶点快速吞噬！`
+      : `幂模型斜率 β = ${dosePropBeta}（落在 0.9–1.1 区间）：SAD/MAD 呈良好**线性剂量比例动力学**。`;
+
+  // --- 3. Virtual 3-Cohort PopPK Dataset (180 Observations: 15 subj × 3 cohorts × 4 times) ---
+  const sampleTimes = route === 'PO' ? [1, 4, 12, 24] : [1, 24, 168, 336];
+  const refDoseMg = optimalDose * (doseUnit === 'mg/kg' ? 70 : doseUnit === 'g Q8H' ? 1000 : 1);
+
+  const evalConc = (t: number, cl: number, v: number, fMult: number): number => {
     const k = cl / v;
-    if (physics.route === 'PO') {
-      const denom = Math.max(Math.abs(ka - k), 0.01);
+    if (route === 'PO' || route === 'SC') {
+      const ka = Math.max(humanKa, 0.015);
+      const denom = Math.max(Math.abs(ka - k), 0.005);
       const val =
-        ((refDose * physics.humanF_ffp * fMult * ka) / (v * denom)) *
+        ((refDoseMg * humanF * fMult * ka) / (v * denom)) *
         (Math.exp(-k * t) - Math.exp(-ka * t));
-      return Math.max(0.5, val * 1000); // ng/mL
+      return Math.max(1.0, val * 1000);
     }
-    return Math.max(0.5, ((refDose * fMult) / v) * Math.exp(-k * t) * 1000); // ng/mL
+    return Math.max(1.0, ((refDoseMg * fMult) / v) * Math.exp(-k * t) * 1000);
   };
 
   const cohortObservations: CohortPkObservation[] = [];
   let obsId = 1;
-  const cwresA: number[] = [];
-  const cwresB: number[] = [];
+  const cwresMap: Record<string, number[]> = { A: [], B: [], C: [] };
   let baseOfv = 0;
   let sqErrSum = 0;
+  const etaClList: number[] = [];
 
-  // Generate 20 patients in Cohort A (fits Base PopPK well) + 20 patients in Cohort B (shifted by true hidden cause!)
-  for (const cohortType of ['A', 'B'] as const) {
-    const cohortLabel: CohortPkObservation['cohort'] =
-      cohortType === 'A' ? 'Cohort A (Base Ph1)' : 'Cohort B (New Ph1b)';
-    for (let subj = 1; subj <= 20; subj++) {
-      const etaCl = rng.randn() * 0.24;
-      const etaV = rng.randn() * 0.18;
-      let trueCl = physics.humanCl_Lhr * Math.exp(etaCl);
-      const trueV = physics.humanV_L * Math.exp(etaV);
+  for (const cKey of ['A', 'B', 'C'] as const) {
+    const label: CohortPkObservation['cohort'] =
+      cKey === 'A'
+        ? 'Cohort A (Base Ph1)'
+        : cKey === 'B'
+        ? 'Cohort B (New Ph1b)'
+        : 'Cohort C (Global/Special)';
+
+    for (let subj = 1; subj <= 15; subj++) {
+      // Realistic body weight distribution (Cohort C skewed if WEIGHT_OR_RENAL_CL_SHIFT!)
+      const wt =
+        cKey === 'C' && cohortCConfounder === 'WEIGHT_OR_RENAL_CL_SHIFT'
+          ? Number(rng.range(48, 62).toFixed(1))
+          : Number(rng.range(60, 88).toFixed(1));
+
+      const etaCl = rng.randn() * 0.22;
+      const etaV = rng.randn() * 0.16;
+      etaClList.push(etaCl);
+
+      let trueCl = humanCl * Math.pow(wt / 70, 0.75) * Math.exp(etaCl);
+      const trueV = humanV * Math.pow(wt / 70, 1.0) * Math.exp(etaV);
       let fMult = 1.0;
       let assayMult = 1.0;
 
-      if (cohortType === 'B') {
-        if (physics.cohortBMismatchCause === 'FORMULATION_SHIFT') {
-          fMult = physics.cohortBMismatchMagnitude;
-        } else if (physics.cohortBMismatchCause === 'FOOD_EFFECT_FED') {
-          fMult = physics.cohortBMismatchMagnitude;
-        } else if (physics.cohortBMismatchCause === 'METABOLIC_CL_SHIFT') {
-          trueCl = trueCl / physics.cohortBMismatchMagnitude;
-        } else if (physics.cohortBMismatchCause === 'BIOANALYTICAL_ASSAY_DRIFT') {
-          assayMult = physics.cohortBMismatchMagnitude;
-        }
-      }
+      const applyConfounder = (cause: CohortConfounderCause, mag: number) => {
+        if (cause === 'FORMULATION_SHIFT' || cause === 'FOOD_EFFECT_FED') fMult *= mag;
+        else if (cause === 'BIOANALYTICAL_ASSAY_DRIFT') assayMult *= mag;
+        else if (cause === 'METABOLIC_OR_ADA_CL_SHIFT' || cause === 'NONLINEAR_SAT_OR_TMDD') trueCl /= mag;
+        else if (cause === 'WEIGHT_OR_RENAL_CL_SHIFT') trueCl /= mag;
+      };
+
+      if (cKey === 'B') applyConfounder(cohortBConfounder, cohortBMagnitude);
+      if (cKey === 'C') applyConfounder(cohortCConfounder, cohortCMagnitude);
 
       for (const t of sampleTimes) {
-        const predBase = evalConc(t, physics.humanCl_Lhr, physics.humanV_L, 1.0, physics.humanKa_perHr || 1.0);
-        const trueIp = evalConc(t, trueCl, trueV, fMult, physics.humanKa_perHr || 1.0) * assayMult;
-        const eps = rng.randn() * 0.12;
-        const dv = Math.max(1.0, trueIp * (1 + eps));
-        const sdPred = predBase * 0.28; // Approximate marginal SD for CWRES
+        const predBase = evalConc(t, humanCl, humanV, 1.0);
+        const trueIp = evalConc(t, trueCl, trueV, fMult) * assayMult;
+        const eps = rng.randn() * 0.11;
+        const dv = Math.max(1.2, trueIp * (1 + eps));
+        const sdPred = predBase * 0.28;
         const cwres = (dv - predBase) / Math.max(sdPred, 1.0);
 
-        if (cohortType === 'A') cwresA.push(cwres);
-        else cwresB.push(cwres);
-
-        // Approximate -2LL contribution
+        cwresMap[cKey].push(cwres);
         baseOfv += Math.log(sdPred * sdPred) + cwres * cwres;
-        sqErrSum += ((dv - predBase) / Math.max(predBase, 1)) ** 2;
+        sqErrSum += ((dv - predBase) / Math.max(predBase, 1.0)) ** 2;
 
         cohortObservations.push({
           id: obsId++,
-          subjectId: `${cohortType}-${String(subj).padStart(2, '0')}`,
-          cohort: cohortLabel,
+          subjectId: `${cKey}-${String(subj).padStart(2, '0')}`,
+          cohort: label,
+          bodyWeight_kg: wt,
           time_hr: t,
           dv_ngMl: Number(dv.toFixed(1)),
           predBase_ngMl: Number(predBase.toFixed(1)),
           cwresBase: Number(cwres.toFixed(2)),
-          blq: dv < 2.0,
+          blq: dv < 2.2,
         });
       }
     }
@@ -561,53 +872,69 @@ export function generateCampaignAsset(
 
   const mean = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / Math.max(arr.length, 1);
 
-  // Diagnostic clues table (gives sharp clinical pharmacologists realistic forensic evidence!)
-  const c = physics.cohortBMismatchCause;
+  const isFlagged = (cause: CohortConfounderCause, target: CohortConfounderCause) => cause === target;
   const cohortClues: CohortDiagnosticClue[] = [
     {
-      metric: '给药剂型 / 批次 (Formulation Batch)',
-      cohortA: archetype === 'ORAL_KINASE' ? 'Phase 1 FFP Capsule (Lot #01)' : 'Process A Clinical Vial',
-      cohortB:
-        c === 'FORMULATION_SHIFT'
-          ? archetype === 'ORAL_KINASE'
-            ? '⚠️ Commercial Micronized Tablet (Lot #C04)'
-            : '⚠️ Process B / SC Bridging Vial (Lot #B09)'
-          : archetype === 'ORAL_KINASE'
-          ? 'Phase 1 FFP Capsule (Lot #02)'
-          : 'Process A Clinical Vial',
-      flagged: c === 'FORMULATION_SHIFT',
+      metric: '剂型 / 工艺批次 (Formulation / Process)',
+      cohortA: 'Phase 1 FFP / Process A (#01)',
+      cohortB: isFlagged(cohortBConfounder, 'FORMULATION_SHIFT')
+        ? '⚠️ Commercial Tablet / SC / Process B (#C04)'
+        : 'Phase 1 FFP / Process A (#02)',
+      cohortC: isFlagged(cohortCConfounder, 'FORMULATION_SHIFT')
+        ? '⚠️ Commercial Batch (#C05)'
+        : 'Phase 1 FFP / Process A (#03)',
+      flaggedB: isFlagged(cohortBConfounder, 'FORMULATION_SHIFT'),
+      flaggedC: isFlagged(cohortCConfounder, 'FORMULATION_SHIFT'),
     },
     {
-      metric: '进餐状态记录 (Meal Status in eCRF)',
-      cohortA: '100% Fasted (overnight ≥8 hr)',
-      cohortB:
-        c === 'FOOD_EFFECT_FED'
-          ? '⚠️ 85% Dosed 30 min AFTER Hospital Breakfast!'
-          : '95% Fasted per Protocol',
-      flagged: c === 'FOOD_EFFECT_FED',
+      metric: '进餐状态 (Fed vs Fasted eCRF)',
+      cohortA: '100% Fasted',
+      cohortB: isFlagged(cohortBConfounder, 'FOOD_EFFECT_FED')
+        ? '⚠️ 85% 餐后 30 min 给药！'
+        : '95% Fasted',
+      cohortC: isFlagged(cohortCConfounder, 'FOOD_EFFECT_FED')
+        ? '⚠️ 80% 随高脂早餐给药！'
+        : '96% Fasted',
+      flaggedB: isFlagged(cohortBConfounder, 'FOOD_EFFECT_FED'),
+      flaggedC: isFlagged(cohortCConfounder, 'FOOD_EFFECT_FED'),
     },
     {
-      metric: '合并用药 / PGx / 清除协变量',
-      cohortA: 'CYP3A4 inh: 0% | UGT1A1 PM: 5% | ADA+: 4%',
-      cohortB:
-        c === 'METABOLIC_CL_SHIFT'
-          ? '⚠️ 60% Concomitant Moderate CYP3A4 Inh / UGT1A1 PM or High-Titer ADA+!'
-          : 'CYP3A4 inh: 5% | UGT1A1 PM: 5% | ADA+: 5%',
-      flagged: c === 'METABOLIC_CL_SHIFT',
+      metric: '代谢抑制 / UGT1A1 PGx / 高滴度 ADA',
+      cohortA: 'CYP Inh 0% | PGx PM 4% | ADA+ 3%',
+      cohortB: isFlagged(cohortBConfounder, 'METABOLIC_OR_ADA_CL_SHIFT')
+        ? '⚠️ 60% CYP3A/UGT PM 或高滴度 ADA+！'
+        : 'CYP Inh 4% | PGx PM 5% | ADA+ 4%',
+      cohortC: isFlagged(cohortCConfounder, 'METABOLIC_OR_ADA_CL_SHIFT')
+        ? '⚠️ 65% CYP3A/UGT PM 或高滴度 ADA+！'
+        : 'CYP Inh 3% | PGx PM 5% | ADA+ 5%',
+      flaggedB: isFlagged(cohortBConfounder, 'METABOLIC_OR_ADA_CL_SHIFT'),
+      flaggedC: isFlagged(cohortCConfounder, 'METABOLIC_OR_ADA_CL_SHIFT'),
     },
     {
-      metric: '生物分析实验室与质控 (Bioanalytical Lab / QC)',
-      cohortA: 'Central Lab US-North (ISR Pass 96%, Bias +1.2%)',
-      cohortB:
-        c === 'BIOANALYTICAL_ASSAY_DRIFT'
-          ? '⚠️ Newly Onboarded Regional CRO Lab (No Cross-Validation; ISR Pending!)'
-          : 'Central Lab US-North (ISR Pass 94%, Bias -1.8%)',
-      flagged: c === 'BIOANALYTICAL_ASSAY_DRIFT',
+      metric: '体重 / 肾功能 (BW / eGFR / ARC)',
+      cohortA: 'BW 74 kg | eGFR 92 mL/min',
+      cohortB: isFlagged(cohortBConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT')
+        ? '⚠️ ICU ARC (eGFR >140) 或显著肾功能偏移！'
+        : 'BW 73 kg | eGFR 90 mL/min',
+      cohortC: isFlagged(cohortCConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT')
+        ? '⚠️ 中位体重 54 kg / 中度肾损 (eGFR 42)！'
+        : 'BW 72 kg | eGFR 88 mL/min',
+      flaggedB: isFlagged(cohortBConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT'),
+      flaggedC: isFlagged(cohortCConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT'),
+    },
+    {
+      metric: '生物分析实验室 (Bioanalytical CRO / ISR)',
+      cohortA: 'US Central Lab (ISR 96%, Bias +1%)',
+      cohortB: isFlagged(cohortBConfounder, 'BIOANALYTICAL_ASSAY_DRIFT')
+        ? '⚠️ 新区域 CRO 实验室（未交叉验证，ISR 待定！）'
+        : 'US Central Lab (ISR 94%, Bias -1%)',
+      cohortC: isFlagged(cohortCConfounder, 'BIOANALYTICAL_ASSAY_DRIFT')
+        ? '⚠️ 区域分包实验室（QC 飘移 +35%！）'
+        : 'US Central Lab (ISR 95%, Bias +2%)',
+      flaggedB: isFlagged(cohortBConfounder, 'BIOANALYTICAL_ASSAY_DRIFT'),
+      flaggedC: isFlagged(cohortCConfounder, 'BIOANALYTICAL_ASSAY_DRIFT'),
     },
   ];
-
-  // Unused helper reference check
-  void kelBase;
 
   return {
     physics,
@@ -620,19 +947,26 @@ export function generateCampaignAsset(
     },
     glpToxTable,
     cmcProfile,
+    sadMadData: {
+      points: sadPoints,
+      estimatedBeta: dosePropBeta,
+      interpretationZh: sadInterp,
+    },
     cohortObservations,
     cohortClues,
     baseDiagnostics: {
-      cohortAMeanCwres: Number(mean(cwresA).toFixed(2)),
-      cohortBMeanCwres: Number(mean(cwresB).toFixed(2)),
+      cohortAMeanCwres: Number(mean(cwresMap.A).toFixed(2)),
+      cohortBMeanCwres: Number(mean(cwresMap.B).toFixed(2)),
+      cohortCMeanCwres: Number(mean(cwresMap.C).toFixed(2)),
       baseOfv: Number(baseOfv.toFixed(1)),
+      baseOmegaClPct: 44.5,
       baseRmsePct: Number((Math.sqrt(sqErrSum / cohortObservations.length) * 100).toFixed(1)),
     },
   };
 }
 
 // ============================================================================
-// 2. Stage 1 Evaluator — FIH Starting Dose, Escalation & Sampling Tolerance
+// 2. Stage 1 — Pre-IND / FIH Translation Evaluator
 // ============================================================================
 
 export interface Stage1Decisions {
@@ -659,7 +993,6 @@ export interface Stage1Outcome {
 export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions): Stage1Outcome {
   const { physics } = asset;
   const isTce = physics.archetype === 'CD3_TCE';
-
   const startDose =
     dec.startingDoseStrategy === 'MABEL_CONSERVATIVE'
       ? physics.mabel_mg
@@ -670,14 +1003,13 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions): S
   let clinicalHold = false;
   let dltPct = 8;
   let cohorts = 5;
-  let months = 14;
-  let budget = 6.5;
+  let months = 13;
+  let budget = 6.2;
   let regDelta = 0;
   let opsDelta = 0;
   let modelDelta = 0;
   const notes: string[] = [];
 
-  // Starting dose physics check
   if (isTce && dec.startingDoseStrategy !== 'MABEL_CONSERVATIVE') {
     clinicalHold = true;
     dltPct = 48;
@@ -685,78 +1017,69 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions): S
     budget += 4.5;
     regDelta -= 28;
     notes.push(
-      `严重警报：CD3 双抗人/猴亲和力相差 ${physics.humanVsCynoAffinityRatio}×，直接用食蟹猴 NOAEL/HNSTD 推算起始剂量（${startDose} mg vs MABEL ${physics.mabel_mg} mg）触发 Cohort 1 重度 CRS 与 FDA Clinical Hold！`
+      `🚨 致命误判：CD3 双抗人/猴亲和力相差 ${physics.humanVsCynoAffinityRatio}×，用食蟹猴 NOAEL/HNSTD 起步（${startDose} vs MABEL ${physics.mabel_mg} mg）触发 Cohort 1 重度 CRS 与 FDA Clinical Hold！`
     );
   } else if (!isTce && dec.startingDoseStrategy === 'AGGRESSIVE_HNSTD') {
     dltPct = 26;
     regDelta -= 8;
-    notes.push('起始剂量逼近 HNSTD 上限，早期队列即出现 DLT，被 FDA 要求追加安全观察期。');
+    notes.push('起始剂量紧贴 HNSTD 上限，早期队列即出现 DLT，被 FDA 要求追加安全观察窗。');
   } else if (!isTce && dec.startingDoseStrategy === 'MABEL_CONSERVATIVE') {
     cohorts += 2;
-    months += 3;
-    budget += 1.4;
+    months += 2.5;
+    budget += 1.2;
     regDelta += 5;
-    notes.push('起始剂量极其安全，但低亚治疗剂量爬坡队列较多，略微拉长 Phase 1 耗时。');
+    notes.push('极保守起始剂量确保零 DLT，但多爬 2 个低亚治疗队列略微拉长耗时。');
   } else {
     regDelta += 10;
     notes.push(
       isTce
-        ? `精准采用人源体外 MABEL（${startDose} mg）起始，规避食蟹猴亲和力盲区，FDA IND 30 天一次性放行！`
-        : `基于多物种异速缩放 + GLP NOAEL/游离暴露安全窗锁定起始剂量（${startDose} ${physics.doseUnit}），首轮 IND 零发补获批！`
+        ? `精准锁定人源体外 MABEL（${startDose} mg），规避食蟹猴盲区，IND 30 天一次性放行！`
+        : `基于多物种异速缩放（R²=${asset.allometricPrediction.rSquared}）+ GLP 游离安全窗锚定起始剂量，首轮 IND 零发补！`
     );
   }
 
-  // Escalation design
   if (dec.escalationDesign === 'STEP_UP_PRIMING') {
     if (isTce) {
       dltPct = Math.max(6, dltPct - 18);
       regDelta += 12;
-      notes.push('Cycle 1 阶梯脱敏给药（Step-Up Dosing）将 IL-6 峰值削平 >60%，显著压低重度 CRS！');
+      notes.push('Cycle 1 阶梯脱敏（Step-Up）削平 IL-6 峰值 >60%，重度 CRS 骤降！');
     } else {
       months += 1.5;
-      notes.push('非 TCE 分子采用复杂阶梯爬坡略显冗余，但安全性极佳。');
+      notes.push('非 TCE 分子采用阶梯脱敏略显复杂，但安全性优良。');
     }
   } else if (dec.escalationDesign === 'ATD_TO_BOIN') {
     cohorts = Math.max(3, cohorts - 1);
-    months -= 2.5;
-    budget -= 0.8;
+    months -= 2;
+    budget -= 0.7;
     regDelta += 6;
     opsDelta += 6;
-    notes.push('加速滴定（ATD）无缝切换 BOIN 设计，在严控 DLT 前提下减少无效亚治疗患者暴露并提速 2.5 个月。');
+    notes.push('ATD→BOIN 无缝递增减少无效暴露并提速 2 个月。');
   } else {
-    // 3+3
     months += 2;
-    budget += 0.9;
+    budget += 0.8;
     regDelta -= 2;
-    notes.push('传统 3+3 爬坡效率偏低且对目标 DLT 定位精度弱于 BOIN。');
+    notes.push('传统 3+3 爬坡效率偏低。');
   }
 
-  // Sampling strategy
-  let clRse = 12;
+  let clRse = 11;
   if (dec.samplingStrategy === 'STRICT_INTENSIVE') {
-    clRse = 7.5;
+    clRse = 7.4;
     opsDelta -= 8;
-    budget += 1.1;
+    budget += 1.0;
     modelDelta += 10;
-    notes.push('全密集 12 点采血给出极高 PK 参数精度（CL RSE 7.5%），但 ClinOps 与站点抱怨采血负担过重。');
+    notes.push('全密集 12 点采血精度极佳（CL RSE 7.4%），但站点负担重。');
   } else if (dec.samplingStrategy === 'D_OPTIMAL_BALANCED') {
-    clRse = 10.5;
+    clRse = 10.2;
     opsDelta += 8;
     modelDelta += 8;
-    notes.push('D-Optimal 混合密集+稀疏采样兼顾模型识别力（CL RSE 10.5%）与临床可操作性，赢得 ClinOps 高度认可。');
+    notes.push('D-Optimal 混合采样兼顾高精度（CL RSE 10.2%）与 ClinOps 高依从性。');
   } else {
-    clRse = 29.5;
+    clRse = 29.0;
     opsDelta += 10;
     modelDelta -= 14;
     regDelta -= 6;
-    notes.push('过度精简采血点导致吸收相与清除率高度共线性（CL RSE 29.5%），为 Phase 1b PopPK 建模埋下隐患！');
+    notes.push('过度精简采样导致参数共线性（CL RSE 29%），削弱后续 PopPK 底座！');
   }
-
-  const verdictTone: Stage1Outcome['verdictTone'] = clinicalHold
-    ? 'rose'
-    : regDelta >= 10
-    ? 'emerald'
-    : 'amber';
 
   return {
     startingDose_mg: startDose,
@@ -769,39 +1092,171 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions): S
     regTrustDelta: regDelta,
     clinOpsTrustDelta: opsDelta,
     modelCredibilityDelta: modelDelta,
-    verdictTone,
+    verdictTone: clinicalHold ? 'rose' : regDelta >= 10 ? 'emerald' : 'amber',
     summaryZh: notes.join(' '),
   };
 }
 
 // ============================================================================
-// 3. Stage 2 Evaluator — 3 Simultaneous Dynamic Data & Cross-Functional Crises
+// 3. Stage 2 — SAD/MAD Nonlinearity & Early-Phase Department Shock Event
 // ============================================================================
 
-export type PopPkFixChoice =
-  | 'NO_FIX_KEEP_BASE'
-  | 'FIX_FORMULATION'
-  | 'FIX_FOOD'
-  | 'FIX_METABOLIC_CL'
-  | 'FIX_ASSAY_REVALIDATE';
-
-export type CmcCrisisChoice =
-  | 'RBA_BRIDGE_POPPK_POOL'
-  | 'BLIND_SAME_DOSE_SWAP'
-  | 'PAUSE_REMAKE_FFP';
-
-export type ClinOpsToleranceChoice =
-  | 'D_OPTIMAL_ACTUAL_TIME'
-  | 'ALLOW_NOMINAL_TIME'
-  | 'REFUSE_KEEP_STRICT';
-
-export interface Stage2Decisions {
-  popPkFix: PopPkFixChoice;
-  cmcChoice: CmcCrisisChoice;
-  clinOpsChoice: ClinOpsToleranceChoice;
+export interface Stage2ShockInfo {
+  id: Stage2ShockEventId;
+  titleZh: string;
+  department: string;
+  alertZh: string;
+  options: Array<{
+    id: 'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS';
+    label: string;
+    desc: string;
+  }>;
 }
 
-export interface Stage2UpdatedPoint {
+export function getStage2ShockInfo(asset: CampaignAsset): Stage2ShockInfo {
+  const id = asset.physics.stage2EventId;
+  switch (id) {
+    case 'MIST_METABOLITE_ALERT':
+      return {
+        id,
+        titleZh: '早研 MetID 警报：发现占人体总暴露 14% 的 CRBN 裂解代谢物！',
+        department: 'DMPK / Toxicology',
+        alertZh: 'Phase 1 MAD 血浆代谢物鉴定检出接头断裂产生的 E3 配体片段占人体总药物相关暴露 14%（大鼠仅 1.8%），瞬间触及 FDA 2020 MIST 指南 >10% 红线！',
+        options: [
+          { id: 'OPTIMAL', label: '立即测定犬/猴非啮齿类 GLP 留样稳态覆盖度 + 体外新底物蛋白组学筛查，提前 EOP1 对齐 FDA', desc: '严格按 FDA 2020 MIST 规则办事，零浪费且提前拆雷。' },
+          { id: 'SUBOPTIMAL', label: '立刻停摆项目 12 个月，从头重做分子化学结构', desc: '未核查非啮齿类毒理覆盖即盲目自杀，错失领先窗口。' },
+          { id: 'RECKLESS', label: '忽略大鼠差异，等 III 期结束后 NDA 前再补测代谢物', desc: 'NDA 直接遭遇重大 MIST 毒理发补/CRL 风险！' },
+        ],
+      };
+    case 'BIOANALYTICAL_ISR_FAIL':
+      return {
+        id,
+        titleZh: '生物分析质控危机：Phase 1 复测（ISR）通过率仅 54%（低于 ICH M10 67% 红线）！',
+        department: 'Bioanalytical / QA',
+        alertZh: 'ICH M10 要求至少 67% 复测样本偏差在 ±20% 内，但新 CRO 报告 ISR 仅 54% 通过，疑似葡糖醛酸结合代谢物在冻融过程反向水解为原型药！',
+        options: [
+          { id: 'OPTIMAL', label: '立刻启动根因调查（酸化稳定剂 + 冰浴前处理）并按 ICH M10 重新验证方法及复测留样', desc: '彻底根除原型药假性虚高，保住全部 PopPK 数据库完整性。' },
+          { id: 'SUBOPTIMAL', label: '仅剔除 46% 失败样本，保留其余样本直接建模', desc: '选择性删数严重违反 ICH M10，FDA 现场核查（BIMO）必给 Form 483！' },
+          { id: 'RECKLESS', label: '将 ISR 推迟到 Phase 2 再做，暂不汇报给团队', desc: '掩盖系统测定误差将导致后续剂量定型彻底失真！' },
+        ],
+      };
+    case 'PPI_GASTRIC_PH_CRASH':
+      return {
+        id,
+        titleZh: '胃酸抑制剂（ARA/PPI）暴雷：合并奥美拉唑使弱碱口服药 AUC 暴跌 68%！',
+        department: 'CMC / Biopharmaceutics',
+        alertZh: 'Phase 1 探索队列显示肿瘤患者高发联用 PPI（奥美拉唑）后，pH 6.8 溶解度塌方导致 AUC 下降 68%（Cmax 降 75%）！',
+        options: [
+          { id: 'OPTIMAL', label: '按 FDA 2023 ARA 指南立即开展“错开给药 / 酸性饮料 / H2RA 替代”缓解队列 + 联动 CMC 升级 SDD 盐型', desc: '在 Phase 2 前解决 PPI 致命短板，保住 40% 肿瘤患者商业市场！' },
+          { id: 'SUBOPTIMAL', label: '直接规定整个 Phase 2/3 与未来标签终身禁用一切抑酸药（PPI/H2RA）', desc: '临床入组极难且真实世界大量患者漏服导致疗效失败。' },
+          { id: 'RECKLESS', label: '不干预 PPI 联用也不在 eCRF 记录胃药使用情况', desc: '真实暴露暴跌混杂进 Phase 2 疗效数据，直接拖垮 ORR/PFS！' },
+        ],
+      };
+    case 'EARLY_HIGH_TITER_ADA':
+      return {
+        id,
+        titleZh: '早研免疫原性突变：MAD 队列第 8 周 ADA 阳性率飙升至 42%！',
+        department: 'Bioanalytical / Immunology',
+        alertZh: '第 8 周检出 42% 患者出现抗药抗体，其中 1/3 为高滴度并伴随谷浓度骤降 65%，且高剂量组疑似因药物耐受不足出现假阴性！',
+        options: [
+          { id: 'OPTIMAL', label: '升级酸解离高药物耐受性 ADA + NAb 确证法，并将滴度分层作为时变协变量纳入 PopPK', desc: '精准区分一过性低滴度 vs 致清除加速的持久 NAb，为 Phase 2 保驾护航！' },
+          { id: 'SUBOPTIMAL', label: '维持现有低耐受试剂盒，仅把“二元 ADA 阳性/阴性”写进报告', desc: '高剂量组假阴性将制造“高剂量免疫原性更低”的荒谬错觉。' },
+          { id: 'RECKLESS', label: '认为早期样本少无需理会，直接忽略 ADA 影响推进 Phase 2', desc: '埋下类似 bococizumab SPIRE 后期疗效崩盘的灭顶隐患！' },
+        ],
+      };
+    case 'EX_VIVO_LINKER_DRIFT':
+      return {
+        id,
+        titleZh: 'ADC 体外断链伪影：采血管室温放置 2 小时导致游离载荷假性飙升 2.4×！',
+        department: 'Bioanalytical / ClinOps',
+        alertZh: '部分医院未按要求冰浴离心，ADC 偶联接头在全血中发生 ex-vivo 降解，导致游离载荷实测浓度虚高 2.4 倍，误导安全团队以为已触及骨髓毒性红线！',
+        options: [
+          { id: 'OPTIMAL', label: '立即下发全中心低温采血 + 稳定剂 SOP，验证 ex-vivo 稳定性并在 PopPK 中剔除违例样本', desc: '迅速还原真实游离载荷暴露，防止错误提前终止爬坡！' },
+          { id: 'SUBOPTIMAL', label: '直接按虚高的游离载荷浓度立刻停止剂量爬坡', desc: '把分析伪影当真实毒性，白白把有效剂量压死在亚治疗区！' },
+          { id: 'RECKLESS', label: '停止检测游离载荷，今后只测 Total Antibody', desc: '严重违反 FDA 2024 ADC 临床药理指南对三分析物的刚性要求！' },
+        ],
+      };
+    case 'ICU_ARC_UNDEREXPOSURE':
+      return {
+        id,
+        titleZh: '重症 ICU 肾功能亢进（ARC）暴雷：CLcr >140 mL/min 患者 %fT>MIC 跌破 45%！',
+        department: 'Infectious Disease MD / ClinPharm',
+        alertZh: '早期危重症感染队列中 30% 年轻创伤/脓毒症患者存在肾功能亢进（ARC），标准 30 分钟快速静滴导致游离浓度掉出 MIC，临床治愈率骤降！',
+        options: [
+          { id: 'OPTIMAL', label: '基于蒙特卡洛 PTA 模拟将标准输注改为“3 小时延长输注（Extended Infusion）”，无需加量即把 ARC 患者 PTA 拉回 >94%！', desc: '时间依赖性抗菌药 PK/PD 教科书级绝杀，零增毒且完美覆盖 ICU 危重群！' },
+          { id: 'SUBOPTIMAL', label: '将所有患者剂量无差别翻倍（4 g Q8H）', desc: '正常及肾损患者暴露过高，引发严重神经毒性/癫痫发作！' },
+          { id: 'RECKLESS', label: '把所有 ARC 患者从 III 期试验中剔除', desc: '重症 ICU 最核心人群被踢出标签，商业与临床价值大打折扣！' },
+        ],
+      };
+  }
+}
+
+export interface Stage2SadMadOutcome {
+  monthsElapsed: number;
+  budgetSpentM: number;
+  regTrustDelta: number;
+  clinOpsTrustDelta: number;
+  modelCredibilityDelta: number;
+  summaryZh: string;
+}
+
+export function evaluateStage2SadMad(
+  asset: CampaignAsset,
+  choice: 'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS'
+): Stage2SadMadOutcome {
+  const info = getStage2ShockInfo(asset);
+  if (choice === 'OPTIMAL') {
+    return {
+      monthsElapsed: 5.5,
+      budgetSpentM: 2.8,
+      regTrustDelta: 10,
+      clinOpsTrustDelta: 8,
+      modelCredibilityDelta: 12,
+      summaryZh: `✅ 教科书级化解【${info.titleZh}】！既迅速控制早研风险，又为后续 PopPK 与剂量优化打下高质量干净数据底座。`,
+    };
+  }
+  if (choice === 'SUBOPTIMAL') {
+    return {
+      monthsElapsed: 9.0,
+      budgetSpentM: 4.6,
+      regTrustDelta: -2,
+      clinOpsTrustDelta: -6,
+      modelCredibilityDelta: -4,
+      summaryZh: `⚠️ 保守/低效处置【${info.titleZh}】：虽规避了最坏安全事故，但额外消耗时间成本或损及临床/商业可用性。`,
+    };
+  }
+  return {
+    monthsElapsed: 5.0,
+    budgetSpentM: 2.2,
+    regTrustDelta: -18,
+    clinOpsTrustDelta: -4,
+    modelCredibilityDelta: -18,
+    summaryZh: `🚨 高危隐患遗留【${info.titleZh}】：短期看似省事，但已严重污染临床数据库与监管信任，将在 Stage 7 触发严厉 FDA 48 小时 IR 发补！`,
+  };
+}
+
+// ============================================================================
+// 4. Stage 3 — Interactive Multi-Covariate NONMEM-Style PopPK Workbench + VPC
+// ============================================================================
+
+export interface PopPkModelSpec {
+  includeWtAllometry: boolean;
+  includeFormulationF1: boolean;
+  includeFoodF1: boolean;
+  includeMetabolicOrAdaCl: boolean;
+  includeRenalOrWeightCl: boolean;
+  includeCroAssayOffset: boolean;
+}
+
+export interface VpcBinPoint {
+  time_hr: number;
+  obsP50: number;
+  predP50: number;
+  predP05: number;
+  predP95: number;
+}
+
+export interface Stage3PopPkPoint {
   subjectId: string;
   cohort: CohortPkObservation['cohort'];
   time_hr: number;
@@ -810,65 +1265,79 @@ export interface Stage2UpdatedPoint {
   cwresUpdated: number;
 }
 
-export interface Stage2Outcome {
-  // Crisis A: Cohort B PopPK Mismatch
-  diagnosisCorrect: boolean;
-  deltaOfv: number; // Negative = huge improvement (e.g., -78.4)
-  updatedCohortBMeanCwres: number;
-  updatedRmsePct: number;
-  updatedScatter: Stage2UpdatedPoint[];
-  crisisASummaryZh: string;
-
-  // Crisis B: CMC FFP Discontinuation
-  residualExposureBiasPct: number;
-  crisisBSummaryZh: string;
-
-  // Crisis C: ClinOps Sampling Tolerance Simulation (Actual vs Nominal Time)
-  cmaxBiasPct: number;
-  etaShrinkagePct: number;
-  crisisCSummaryZh: string;
-
-  // Aggregate resource & trust impacts
-  monthsElapsed: number;
-  budgetSpentM: number;
+export interface Stage3PopPkOutcome {
+  ofv: number;
+  deltaOfv: number; // Must drop <= -10.83 per df (chi2 p<0.001)
+  nParamsAdded: number;
+  omegaClPct: number;
+  rmsePct: number;
+  cohortAMeanCwres: number;
+  cohortBMeanCwres: number;
+  cohortCMeanCwres: number;
+  foundCohortB: boolean;
+  foundCohortC: boolean;
+  overParameterized: boolean;
+  updatedScatter: Stage3PopPkPoint[];
+  vpcBins: VpcBinPoint[];
   regTrustDelta: number;
-  clinOpsTrustDelta: number;
   modelCredibilityDelta: number;
+  summaryZh: string;
 }
 
-const FIX_TO_CAUSE: Record<Exclude<PopPkFixChoice, 'NO_FIX_KEEP_BASE'>, CohortMismatchCause> = {
-  FIX_FORMULATION: 'FORMULATION_SHIFT',
-  FIX_FOOD: 'FOOD_EFFECT_FED',
-  FIX_METABOLIC_CL: 'METABOLIC_CL_SHIFT',
-  FIX_ASSAY_REVALIDATE: 'BIOANALYTICAL_ASSAY_DRIFT',
-};
+function matchesCause(spec: PopPkModelSpec, cause: CohortConfounderCause): boolean {
+  switch (cause) {
+    case 'FORMULATION_SHIFT':
+      return spec.includeFormulationF1;
+    case 'FOOD_EFFECT_FED':
+      return spec.includeFoodF1;
+    case 'METABOLIC_OR_ADA_CL_SHIFT':
+    case 'NONLINEAR_SAT_OR_TMDD':
+      return spec.includeMetabolicOrAdaCl;
+    case 'WEIGHT_OR_RENAL_CL_SHIFT':
+      return spec.includeRenalOrWeightCl || spec.includeWtAllometry;
+    case 'BIOANALYTICAL_ASSAY_DRIFT':
+      return spec.includeCroAssayOffset;
+  }
+}
 
-export function evaluateStage2Crises(asset: CampaignAsset, dec: Stage2Decisions): Stage2Outcome {
+export function evaluateStage3PopPkLab(
+  asset: CampaignAsset,
+  spec: PopPkModelSpec
+): Stage3PopPkOutcome {
   const { physics, cohortObservations, baseDiagnostics } = asset;
+  const foundB = matchesCause(spec, physics.cohortBConfounder);
+  const foundC = matchesCause(spec, physics.cohortCConfounder);
 
-  // --- Crisis A: Recompute live DV vs PRED, CWRES, and OFV under Player's Model Fix ---
-  const diagnosisCorrect =
-    dec.popPkFix !== 'NO_FIX_KEEP_BASE' && FIX_TO_CAUSE[dec.popPkFix] === physics.cohortBMismatchCause;
+  const nParamsAdded = [
+    spec.includeWtAllometry,
+    spec.includeFormulationF1,
+    spec.includeFoodF1,
+    spec.includeMetabolicOrAdaCl,
+    spec.includeRenalOrWeightCl,
+    spec.includeCroAssayOffset,
+  ].filter(Boolean).length;
 
-  // If player picks the right covariate/root cause, model accurately explains Cohort B shift!
-  // If wrong covariate, partial/mis-specified correction leaves residual bias or worsens fit.
-  const correctionMultiplier =
-    dec.popPkFix === 'NO_FIX_KEEP_BASE'
-      ? 1.0
-      : diagnosisCorrect
-      ? physics.cohortBMismatchMagnitude
-      : 1.0 + (physics.cohortBMismatchMagnitude - 1.0) * 0.25;
+  const multB = foundB ? physics.cohortBMagnitude : 1.0;
+  const multC = foundC ? physics.cohortCMagnitude : 1.0;
 
   let newOfv = 0;
   let sqErrSum = 0;
-  const cwresBUpdated: number[] = [];
+  const cwA: number[] = [];
+  const cwB: number[] = [];
+  const cwC: number[] = [];
 
-  const updatedScatter: Stage2UpdatedPoint[] = cohortObservations.map((obs) => {
-    const isB = obs.cohort === 'Cohort B (New Ph1b)';
-    const predNew = isB ? obs.predBase_ngMl * correctionMultiplier : obs.predBase_ngMl;
+  const updatedScatter: Stage3PopPkPoint[] = cohortObservations.map((obs) => {
+    const wtFactor = spec.includeWtAllometry ? Math.pow(obs.bodyWeight_kg / 70, -0.75) : 1.0;
+    let predNew = obs.predBase_ngMl * wtFactor;
+    if (obs.cohort === 'Cohort B (New Ph1b)') predNew *= multB;
+    if (obs.cohort === 'Cohort C (Global/Special)') predNew *= multC;
+
     const sdPred = predNew * 0.28;
     const cwresNew = (obs.dv_ngMl - predNew) / Math.max(sdPred, 1.0);
-    if (isB) cwresBUpdated.push(cwresNew);
+    if (obs.cohort === 'Cohort A (Base Ph1)') cwA.push(cwresNew);
+    else if (obs.cohort === 'Cohort B (New Ph1b)') cwB.push(cwresNew);
+    else cwC.push(cwresNew);
+
     newOfv += Math.log(sdPred * sdPred) + cwresNew * cwresNew;
     sqErrSum += ((obs.dv_ngMl - predNew) / Math.max(predNew, 1.0)) ** 2;
 
@@ -882,116 +1351,254 @@ export function evaluateStage2Crises(asset: CampaignAsset, dec: Stage2Decisions)
     };
   });
 
-  const deltaOfv = Number((newOfv - baseDiagnostics.baseOfv).toFixed(1));
-  const updatedCohortBMeanCwres = Number(
-    (cwresBUpdated.reduce((a, b) => a + b, 0) / Math.max(cwresBUpdated.length, 1)).toFixed(2)
-  );
-  const updatedRmsePct = Number((Math.sqrt(sqErrSum / cohortObservations.length) * 100).toFixed(1));
+  // Penalize useless extra parameters slightly (+2 AIC-like noise)
+  const trueNeededCount = (physics.cohortBConfounder === physics.cohortCConfounder ? 1 : 2) + (spec.includeWtAllometry ? 1 : 0);
+  const extraUnneeded = Math.max(0, nParamsAdded - trueNeededCount);
+  const overParameterized = extraUnneeded >= 2;
+  newOfv += extraUnneeded * 3.8;
 
+  const deltaOfv = Number((newOfv - baseDiagnostics.baseOfv).toFixed(1));
+  const mean = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / Math.max(arr.length, 1);
+  const cAMean = Number(mean(cwA).toFixed(2));
+  const cBMean = Number(mean(cwB).toFixed(2));
+  const cCMean = Number(mean(cwC).toFixed(2));
+
+  const omegaClPct = Number(
+    Math.max(
+      18.5,
+      baseDiagnostics.baseOmegaClPct -
+        (foundB ? 9.5 : 0) -
+        (foundC ? 10.5 : 0) -
+        (spec.includeWtAllometry ? 4.0 : 0)
+    ).toFixed(1)
+  );
+  const rmsePct = Number((Math.sqrt(sqErrSum / cohortObservations.length) * 100).toFixed(1));
+
+  // Build VPC (Visual Predictive Check) median & 5th-95th prediction bands per time bin
+  const uniqueTimes = Array.from(new Set(updatedScatter.map((p) => p.time_hr))).sort((a, b) => a - b);
+  const quantile = (sorted: number[], q: number) => {
+    const idx = Math.min(sorted.length - 1, Math.max(0, Math.floor(sorted.length * q)));
+    return sorted[idx] ?? 0;
+  };
+  const vpcBins: VpcBinPoint[] = uniqueTimes.map((t) => {
+    const bin = updatedScatter.filter((p) => p.time_hr === t);
+    const dvs = bin.map((p) => p.dv_ngMl).sort((a, b) => a - b);
+    const preds = bin.map((p) => p.predUpdated_ngMl).sort((a, b) => a - b);
+    const p50Pred = quantile(preds, 0.5);
+    return {
+      time_hr: t,
+      obsP50: Number(quantile(dvs, 0.5).toFixed(1)),
+      predP50: Number(p50Pred.toFixed(1)),
+      predP05: Number((p50Pred * Math.exp(-1.645 * (omegaClPct / 100))).toFixed(1)),
+      predP95: Number((p50Pred * Math.exp(1.645 * (omegaClPct / 100))).toFixed(1)),
+    };
+  });
+
+  let modelDelta = 0;
+  let regDelta = 0;
+  let summaryZh = '';
+
+  if (foundB && foundC && !overParameterized) {
+    modelDelta = 22;
+    regDelta = 12;
+    summaryZh = `🎯 完美双因破案！ΔOFV = ${deltaOfv}（远超 p<0.001 门槛 -10.83），CL 个体间变异 ω_CL 从 ${baseDiagnostics.baseOmegaClPct}% 骤降至 ${omegaClPct}%，Cohort B (${cBMean}) 与 Cohort C (${cCMean}) 残差全面归零，VPC 观测中位线精准居中！`;
+  } else if (foundB && foundC && overParameterized) {
+    modelDelta = 12;
+    regDelta = 5;
+    summaryZh = `⚠️ 虽命中全部真因（ΔOFV = ${deltaOfv}），但同时塞入了过多无关协变量（过度参数化），请精简多余因子以防条件数过高与共线性！`;
+  } else if (foundB || foundC) {
+    modelDelta = 2;
+    regDelta = -2;
+    summaryZh = `🔎 仅排查出一半真因（ΔOFV = ${deltaOfv}）：${!foundB ? `Cohort B 仍残余偏倚 (CWRES ${cBMean})` : `Cohort C 仍残余偏倚 (CWRES ${cCMean})`}！请继续对照元数据表补全第二个协变量！`;
+  } else {
+    modelDelta = -18;
+    regDelta = -12;
+    summaryZh = `🚨 两个队列隐藏偏倚均未解决（Cohort B CWRES=${cBMean}，Cohort C CWRES=${cCMean}），VPC 明显失配，FDA OCP 审评必将退回重算！`;
+  }
+
+  return {
+    ofv: Number(newOfv.toFixed(1)),
+    deltaOfv,
+    nParamsAdded,
+    omegaClPct,
+    rmsePct,
+    cohortAMeanCwres: cAMean,
+    cohortBMeanCwres: cBMean,
+    cohortCMeanCwres: cCMean,
+    foundCohortB: foundB,
+    foundCohortC: foundC,
+    overParameterized,
+    updatedScatter,
+    vpcBins,
+    regTrustDelta: regDelta,
+    modelCredibilityDelta: modelDelta,
+    summaryZh,
+  };
+}
+
+// ============================================================================
+// 5. Stage 4 — Cross-Functional Crisis War Room (3 Simultaneous Escalations)
+// ============================================================================
+
+export type CmcCrisisChoice = 'RBA_BRIDGE_POPPK_POOL' | 'BLIND_SAME_DOSE_SWAP' | 'PAUSE_REMAKE_FFP';
+export type ClinOpsToleranceChoice = 'D_OPTIMAL_ACTUAL_TIME' | 'ALLOW_NOMINAL_TIME' | 'REFUSE_KEEP_STRICT';
+export type ExtraCrisisChoice = 'STRATEGIC_QUANT' | 'COMPROMISE_PASSIVE' | 'IGNORE_PUSH_THROUGH';
+
+export interface Stage4Decisions {
+  cmcChoice: CmcCrisisChoice;
+  clinOpsChoice: ClinOpsToleranceChoice;
+  extraChoice: ExtraCrisisChoice;
+}
+
+export interface Stage4Outcome {
+  residualExposureBiasPct: number;
+  cmaxBiasPct: number;
+  etaShrinkagePct: number;
+  crisisBSummaryZh: string;
+  crisisCSummaryZh: string;
+  extraCrisisTitleZh: string;
+  extraCrisisSummaryZh: string;
+  monthsElapsed: number;
+  budgetSpentM: number;
+  regTrustDelta: number;
+  clinOpsTrustDelta: number;
+  modelCredibilityDelta: number;
+}
+
+export function getStage4ExtraCrisisCopy(id: Stage4ExtraCrisisId) {
+  switch (id) {
+    case 'ADA_DRUG_TOLERANCE_BLINDSPOT':
+      return {
+        titleZh: '突发危机 D：生物分析高药物耐受性 ADA 盲区 vs 医学总监质疑',
+        descZh: 'Phase 2 现行检测法药物耐受限仅 5 μg/mL，而高剂量谷浓达 28 μg/mL——医学总监欢呼“高剂量 ADA 降到 2%”，但你敏锐察觉可能是严重假阴性！',
+        optBest: '立即切换高耐受酸解离法复测留样并做滴度-清除率 E-R 评估（揭露真相保安全）',
+        optMid: '暂不复测，但承诺在 Phase 3 更换高耐受试剂盒',
+        optBad: '顺势宣称高剂量零免疫原性直接写入 EOP2 简报',
+      };
+    case 'MRCT_REGIONAL_IMBALANCE':
+      return {
+        titleZh: '突发危机 D：全球 MRCT 东亚队列 3–4 级毒性高出欧美 20%！',
+        descZh: '日本/亚洲法规要求把亚洲起始剂量单方面下调 25%；统计师发现东亚平均体重低 18 kg 且 G-CSF 支持治疗率仅为欧美 1/4！',
+        optBest: '按 ICH E17 拆分体重/PGx 内在因素与 G-CSF 外在因素，保住全球统一起始剂量 + 统一支持治疗护栏',
+        optMid: '妥协把日本/东亚拆出独立桥接队列，延迟亚洲上市 14 个月',
+        optBad: '直接给亚洲换用未验证的低 25% 剂量，破坏全球 III 期池化一致性',
+      };
+    case 'COMMERCIAL_Q6W_SC_PRESSURE':
+      return {
+        titleZh: '突发危机 D：商业部临时要求 Phase 3 同步推出 Q6W/SC 便捷给药方案！',
+        descZh: '竞品刚获批皮下/长间隔剂型，商业 VP 施压要求立刻把所有患者改成便捷给药，否则商业净现值（NPV）暴跌 30%！',
+        optBest: '借 ICH M15 MIDD 桥接护栏（匹配 Cavg & Ctrough ≥0.80 且 Cmax 低于历史上限）嵌入精简 PK 桥接子队列，零延误锁胜！',
+        optMid: '推迟至上市后再立项独立 III 期桥接试验（错失 2 年商业先机）',
+        optBad: '无 PK 模拟直接拍脑袋延长给药间隔，导致高清除率患者谷浓崩塌！',
+      };
+    case 'LATE_CYCLE_TOLERABILITY_PUSHBACK':
+      return {
+        titleZh: '突发危机 D：研究者反馈 Cycle 3+ 迟发 2–3 级耐受崩塌，被迫减量率达 38%！',
+        descZh: 'Cycle 1 DLT 看似完美，但进入第 3–4 周期后大量患者因持续腹泻/疲劳/皮疹自行停药——商业部仍想用高 MTD 冲刺！',
+        optBest: '立刻量化多周期 RDI、PRO-CTCAE 与暴露四分位迟发毒性，将减量/间歇优效方案纳入无缝双剂量优化！',
+        optMid: '仅在方案里加一句“允许医生按需减量”，不调整起始剂量设计',
+        optBad: '坚持按 Cycle 1 DLT 数据宣称高剂量完全耐受',
+      };
+  }
+}
+
+export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions): Stage4Outcome {
+  const { physics } = asset;
+  let months = 5.5;
+  let budget = 3.2;
   let regDelta = 0;
   let opsDelta = 0;
   let modelDelta = 0;
-  let months = 6;
-  let budget = 3.5;
 
-  let crisisASummaryZh = '';
-  if (diagnosisCorrect) {
-    modelDelta += 18;
-    regDelta += 10;
-    crisisASummaryZh = `精准溯源！引入正确协变量/校正后，目标函数 ΔOFV = ${deltaOfv}（显著改善），Cohort B 平均 CWRES 从 ${baseDiagnostics.cohortBMeanCwres} 收敛至 ${updatedCohortBMeanCwres}，拟合残差彻底归零！`;
-  } else if (dec.popPkFix === 'NO_FIX_KEEP_BASE') {
-    modelDelta -= 22;
-    regDelta -= 14;
-    crisisASummaryZh = `保留原基础模型未处理 Cohort B 偏移（Cohort B CWRES 持续偏离 ${updatedCohortBMeanCwres}），将在后续 Dose Optimization 与 FDA PopPK 审评中触发重大 GOF 质询！`;
-  } else {
-    modelDelta -= 10;
-    regDelta -= 6;
-    crisisASummaryZh = `协变量误判（未命中真正根因）：ΔOFV 仅变化 ${deltaOfv}，Cohort B CWRES 仍残余系统性偏倚（${updatedCohortBMeanCwres}），请对照左侧 Cohort 异常线索核实！`;
-  }
-
-  // --- Crisis B: CMC FFP Discontinuation ---
-  let residualExposureBiasPct = 0;
+  // Crisis B: CMC FFP
+  let residualExposureBiasPct = 3.2;
   let crisisBSummaryZh = '';
   if (dec.cmcChoice === 'RBA_BRIDGE_POPPK_POOL') {
-    residualExposureBiasPct = 3.5;
     months += 1.5;
     budget += 1.4;
     regDelta += 12;
     opsDelta += 8;
     modelDelta += 8;
     crisisBSummaryZh =
-      '最优跨部门桥接！按 rBA 暴露等效回调商业剂型剂量并强制记录 FORM/餐态，同步启动精简交叉 rBA 研究与 PopPK 剂型协变量（F_rel/Ka）无损池化，试验零中断且暴露误差仅 3.5%！';
+      '暴露等效微调换药 + 交叉 rBA + PopPK 剂型协变量（F_rel/Ka）无损池化：试验零中断，残余暴露误差仅 3.2%！';
   } else if (dec.cmcChoice === 'BLIND_SAME_DOSE_SWAP') {
     residualExposureBiasPct = Math.round(Math.abs(asset.cmcProfile.trueTabletFrelVsFfp - 1) * 100);
     opsDelta += 4;
     regDelta -= 18;
     modelDelta -= 16;
-    crisisBSummaryZh = `高危盲换！未做剂量折算与 rBA 桥接直接替换商业剂型，引入高达 ${residualExposureBiasPct}% 的系统暴露偏倚，不仅引发超治疗窗毒性/欠暴露，更会在 NDA 生物药剂学审评直接踩雷！`;
+    crisisBSummaryZh = `盲换商业剂型引入 ${residualExposureBiasPct}% 未校准系统偏倚，严重污染 E-R 与 NDA CTD 2.7.1！`;
   } else {
     residualExposureBiasPct = 2.0;
     months += 8.5;
     budget += 4.2;
     opsDelta -= 14;
     regDelta += 2;
-    crisisBSummaryZh =
-      '临床试验被迫停摆 8.5 个月重做过时的 Phase 1 剂型：虽保住短期一致性，但进 III 期前仍必须换商业剂型，损失宝贵上市窗口与 $4.2M 经费！';
+    crisisBSummaryZh = '停摆 8.5 个月重做旧剂型，耗费 $4.2M 且进 III 期前仍需二次换型！';
   }
 
-  // --- Crisis C: ClinOps PK Sampling Tolerance Pushback (Actual vs Nominal Time) ---
-  // Deterministic seeded Monte Carlo jitter check on Cmax & CL estimation!
+  // Crisis C: ClinOps Tolerance Monte Carlo
   const jitterRng = createSeededRng(physics.seed + 777);
   let cmaxBiasPct = 2.1;
-  let etaShrinkagePct = 11.5;
+  let etaShrinkagePct = 13.8;
   let crisisCSummaryZh = '';
-
   if (dec.clinOpsChoice === 'D_OPTIMAL_ACTUAL_TIME') {
-    // Wider ±30 min window is FINE when exact ACTUAL sampling time is recorded in eCRF!
-    let sumRelErr = 0;
-    for (let i = 0; i < 40; i++) {
-      sumRelErr += Math.abs(jitterRng.randn() * 0.032);
-    }
-    cmaxBiasPct = Number(((sumRelErr / 40) * 100).toFixed(1));
-    etaShrinkagePct = 14.2;
+    let sumErr = 0;
+    for (let i = 0; i < 40; i++) sumErr += Math.abs(jitterRng.randn() * 0.032);
+    cmaxBiasPct = Number(((sumErr / 40) * 100).toFixed(1));
+    etaShrinkagePct = 13.8;
     opsDelta += 14;
     modelDelta += 6;
     regDelta += 6;
-    crisisCSummaryZh = `双赢典范！同意将采血窗放宽至 ±30 min 并精简至 D-Optimal 5 点，但强硬守住“必须记录精确实际采血时间（Actual Time）”底线——非线性混合效应模型直接按真实时间拟合，Cmax 偏差仅 ${cmaxBiasPct}%、η-Shrinkage 仅 ${etaShrinkagePct}%，同时赢得 ClinOps 全力支持！`;
+    crisisCSummaryZh = `D-Optimal 5 点 + ±30 min 宽窗 + 强制精确实际时间（Actual Time）：Cmax 偏倚仅 ${cmaxBiasPct}%、η-Shrinkage 13.8%，双赢典范！`;
   } else if (dec.clinOpsChoice === 'ALLOW_NOMINAL_TIME') {
-    // Using NOMINAL times when actual times jitter ±30-45 min severely biases Ka/Cmax & inflates shrinkage!
-    let sumRelErr = 0;
+    let sumErr = 0;
     for (let i = 0; i < 40; i++) {
-      const dtMin = jitterRng.range(-40, 40);
-      const relDistort = Math.abs(Math.exp(-0.45 * (dtMin / 60)) - 1);
-      sumRelErr += relDistort;
+      const dtMin = jitterRng.range(-42, 42);
+      sumErr += Math.abs(Math.exp(-0.45 * (dtMin / 60)) - 1);
     }
-    cmaxBiasPct = Number(((sumRelErr / 40) * 100 + 8.5).toFixed(1));
-    etaShrinkagePct = 36.8;
+    cmaxBiasPct = Number(((sumErr / 40) * 100 + 8.6).toFixed(1));
+    etaShrinkagePct = 37.2;
     opsDelta += 10;
     modelDelta -= 20;
     regDelta -= 12;
-    crisisCSummaryZh = `致命失误！允许 ClinOps 放宽采血窗却只填计划时间（Nominal Time），导致真实吸收峰/谷时间严重错位：Cmax 估计偏倚高达 ${cmaxBiasPct}%，CL η-Shrinkage 暴增至 ${etaShrinkagePct}%（>30% 监管警戒线），E-R 暴露量直接失真！`;
+    crisisCSummaryZh = `允许计划时间（Nominal Time）填表导致时间错位：Cmax 偏倚飙至 ${cmaxBiasPct}%，CL η-Shrinkage 爆表 37.2%（>30% 红线）！`;
   } else {
-    cmaxBiasPct = 1.8;
-    etaShrinkagePct = 9.4;
+    cmaxBiasPct = 1.7;
+    etaShrinkagePct = 9.2;
     months += 2.5;
     opsDelta -= 15;
     modelDelta += 4;
-    crisisCSummaryZh =
-      '强硬拒绝任何采血窗妥协（死守 ±5 min + 10 点）：模型精度极佳（η-Shrinkage 9.4%），但站点方案偏离（Protocol Deviation）暴增、ClinOps 信任大跌且入组放慢 2.5 个月。';
+    crisisCSummaryZh = '寸步不让死守 ±5 min：数据极完美，但站点偏离激增且入组延误 2.5 个月。';
+  }
+
+  // Crisis D: Dynamic Extra Cross-Functional Escalation
+  const extraCopy = getStage4ExtraCrisisCopy(physics.stage4ExtraCrisisId);
+  let extraCrisisSummaryZh = '';
+  if (dec.extraChoice === 'STRATEGIC_QUANT') {
+    regDelta += 10;
+    opsDelta += 8;
+    modelDelta += 8;
+    budget += 0.8;
+    extraCrisisSummaryZh = `✅ 定量破局【${extraCopy.titleZh}】：用机理证据与监管先例一次性达成跨部门共识！`;
+  } else if (dec.extraChoice === 'COMPROMISE_PASSIVE') {
+    months += 2.5;
+    regDelta += 1;
+    opsDelta -= 2;
+    extraCrisisSummaryZh = `⚠️ 被动折中【${extraCopy.titleZh}】：拖延了时间窗口并留下部分商业/监管隐患。`;
+  } else {
+    regDelta -= 16;
+    modelDelta -= 12;
+    extraCrisisSummaryZh = `🚨 强行忽视【${extraCopy.titleZh}】：留下重大科学盲区，直接引爆后续 FDA 审评发补！`;
   }
 
   return {
-    diagnosisCorrect,
-    deltaOfv,
-    updatedCohortBMeanCwres,
-    updatedRmsePct,
-    updatedScatter,
-    crisisASummaryZh,
     residualExposureBiasPct,
-    crisisBSummaryZh,
     cmaxBiasPct,
     etaShrinkagePct,
+    crisisBSummaryZh,
     crisisCSummaryZh,
+    extraCrisisTitleZh: extraCopy.titleZh,
+    extraCrisisSummaryZh,
     monthsElapsed: Number(months.toFixed(1)),
     budgetSpentM: Number(budget.toFixed(1)),
     regTrustDelta: regDelta,
@@ -1001,26 +1608,29 @@ export function evaluateStage2Crises(asset: CampaignAsset, dec: Stage2Decisions)
 }
 
 // ============================================================================
-// 4. Stage 3 Evaluator — Project Optimus Virtual Phase 2 Dose Optimization
+// 6. Stage 5 — Virtual Phase 2b Trial & Project Optimus Simulator (4 Regimens!)
 // ============================================================================
 
+export type DoseTierV2 = 'LOW' | 'MID' | 'HIGH' | 'MODIFIED';
+
 export interface DoseArmSummary {
-  tier: 'LOW' | 'MID' | 'HIGH';
+  tier: DoseTierV2;
   doseLabel: string;
   doseValue: number;
   medianAuc_ugHrMl: number;
-  orrPct: number;
+  efficacyPct: number;
   grade3ToxPct: number;
   doseReductionPct: number;
+  ptrsPct: number; // Probability of Technical & Regulatory Success!
   netUtility: number;
 }
 
-export interface Stage3Decisions {
-  selectedTier: 'LOW' | 'MID' | 'HIGH';
+export interface Stage5Decisions {
+  selectedTier: DoseTierV2;
   optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS' | 'SINGLE_ARM_MTD' | 'STANDALONE_3_DOSE';
 }
 
-export interface Stage3Outcome {
+export interface Stage5Outcome {
   arms: DoseArmSummary[];
   selectedArm: DoseArmSummary;
   monthsElapsed: number;
@@ -1030,72 +1640,90 @@ export interface Stage3Outcome {
   summaryZh: string;
 }
 
-export function simulateStage3DoseArms(
+export function simulateStage5DoseArms(
   asset: CampaignAsset,
   residualExposureBiasPct: number
 ): DoseArmSummary[] {
   const { physics } = asset;
   const biasMult = 1 + residualExposureBiasPct / 100;
-  const tiers: Array<{ tier: 'LOW' | 'MID' | 'HIGH'; dose: number }> = [
-    { tier: 'LOW', dose: physics.candidateDoses_mg[0] },
-    { tier: 'MID', dose: physics.candidateDoses_mg[1] },
-    { tier: 'HIGH', dose: physics.candidateDoses_mg[2] },
-  ];
-
   const optDose = physics.trueOptimalDose_mg;
 
-  return tiers.map(({ tier, dose }) => {
-    const ratio = (dose / optDose) * (tier === 'HIGH' && physics.route === 'PO' ? 0.9 : 1.0) * biasMult;
-    const baseAuc = (physics.toxCeilingAuc_ugHrMl / 1.5) * ratio;
-    // Saturating Hill efficacy (plateaus around optimal dose!)
-    const orr = (64 * Math.pow(ratio, 1.5)) / (Math.pow(0.55, 1.5) + Math.pow(ratio, 1.5));
-    // Steep cumulative toxicity rising sharply above optimal dose
-    const logitTox = -2.2 + 2.15 * (ratio - 0.6);
-    const grade3Tox = (1 / (1 + Math.exp(-logitTox))) * 100;
-    const doseRed = Math.min(72, grade3Tox * 1.15);
-    const netUtility = orr - 0.85 * grade3Tox - 0.25 * doseRed;
+  const specs: Array<{ tier: DoseTierV2; dose: number; label: string; isMod?: boolean }> = [
+    { tier: 'LOW', dose: physics.candidateDoses_mg[0], label: `${physics.candidateDoses_mg[0]} ${physics.doseUnit}` },
+    { tier: 'MID', dose: physics.candidateDoses_mg[1], label: `${physics.candidateDoses_mg[1]} ${physics.doseUnit}` },
+    { tier: 'HIGH', dose: physics.candidateDoses_mg[2], label: `${physics.candidateDoses_mg[2]} ${physics.doseUnit}` },
+    { tier: 'MODIFIED', dose: physics.candidateDoses_mg[3], label: physics.modifiedScheduleLabel, isMod: true },
+  ];
+
+  return specs.map((sp) => {
+    const rawRatio = sp.dose / Math.max(optDose, 0.01);
+    const satRatio =
+      sp.tier === 'HIGH' && physics.dosePropBetaTrue < 0.85
+        ? Math.pow(rawRatio, physics.dosePropBetaTrue)
+        : rawRatio;
+    const effRatio = satRatio * biasMult;
+    const medAuc = (physics.toxCeilingAuc_ugHrMl / 1.48) * effRatio;
+
+    // PROTAC Hook Effect penalty at HIGH dose!
+    const hookPenalty = physics.archetype === 'ORAL_PROTAC' && sp.tier === 'HIGH' ? 0.78 : 1.0;
+    // Modified schedule (e.g., Step-Up, SC flattening, Extended Infusion, Q6M booster) preserves high efficacy while cutting peak toxicity!
+    const effBoost = sp.isMod ? 1.04 : 1.0;
+    const toxRelief = sp.isMod ? 0.62 : 1.0;
+
+    const effPct = Math.min(
+      95,
+      ((68 * Math.pow(effRatio, 1.45)) / (Math.pow(0.55, 1.45) + Math.pow(effRatio, 1.45))) *
+        hookPenalty *
+        effBoost
+    );
+    const logitTox = -2.25 + 2.15 * (effRatio - 0.58);
+    const grade3Tox = Math.min(78, (1 / (1 + Math.exp(-logitTox))) * 100 * toxRelief);
+    const doseRed = Math.min(72, grade3Tox * 1.12);
+    const netUtility = effPct - 0.85 * grade3Tox - 0.22 * doseRed;
+    const ptrs = Math.max(12, Math.min(92, 48 + netUtility * 0.92 - (sp.tier === 'HIGH' ? 18 : 0)));
 
     return {
-      tier,
-      doseLabel: `${dose} ${physics.doseUnit}`,
-      doseValue: dose,
-      medianAuc_ugHrMl: Number(baseAuc.toFixed(1)),
-      orrPct: Number(orr.toFixed(1)),
+      tier: sp.tier,
+      doseLabel: sp.label,
+      doseValue: sp.dose,
+      medianAuc_ugHrMl: Number(medAuc.toFixed(1)),
+      efficacyPct: Number(effPct.toFixed(1)),
       grade3ToxPct: Number(grade3Tox.toFixed(1)),
       doseReductionPct: Number(doseRed.toFixed(1)),
+      ptrsPct: Number(ptrs.toFixed(0)),
       netUtility: Number(netUtility.toFixed(1)),
     };
   });
 }
 
-export function evaluateStage3Optimus(
+export function evaluateStage5Optimus(
   asset: CampaignAsset,
-  dec: Stage3Decisions,
+  dec: Stage5Decisions,
   residualExposureBiasPct: number
-): Stage3Outcome {
-  const arms = simulateStage3DoseArms(asset, residualExposureBiasPct);
+): Stage5Outcome {
+  const arms = simulateStage5DoseArms(asset, residualExposureBiasPct);
   const selectedArm = arms.find((a) => a.tier === dec.selectedTier) ?? arms[1];
 
-  let months = 12;
-  let budget = 14;
+  let months = 11.5;
+  let budget = 14.5;
   let regDelta = 0;
   let opsDelta = 0;
   const notes: string[] = [];
 
-  if (dec.selectedTier === 'MID') {
-    regDelta += 14;
+  if (dec.selectedTier === 'MODIFIED' || dec.selectedTier === 'MID') {
+    regDelta += dec.selectedTier === 'MODIFIED' ? 16 : 14;
     notes.push(
-      `锁定黄金平衡剂量 ${selectedArm.doseLabel}（ORR ${selectedArm.orrPct}% vs 3 级毒性 ${selectedArm.grade3ToxPct}%，临床净效用最高 ${selectedArm.netUtility}）！`
+      `锁定高获益-低毒性优选方案【${selectedArm.doseLabel}】（疗效 ${selectedArm.efficacyPct}% vs 3 级毒性 ${selectedArm.grade3ToxPct}%，III 期 PTRS 高达 ${selectedArm.ptrsPct}%）！`
     );
   } else if (dec.selectedTier === 'HIGH') {
     regDelta -= 18;
     notes.push(
-      `选择高 MTD 剂量 ${selectedArm.doseLabel}：ORR 仅微增至 ${selectedArm.orrPct}%，但 3 级毒性飙升至 ${selectedArm.grade3ToxPct}% 且减量率高达 ${selectedArm.doseReductionPct}%，极易重演 PI3K ODAC 否决悲剧！`
+      `选择高 MTD 剂量【${selectedArm.doseLabel}】：3 级毒性飙至 ${selectedArm.grade3ToxPct}%（减量率 ${selectedArm.doseReductionPct}%，PTRS 跌至 ${selectedArm.ptrsPct}%），面临 PI3K ODAC 式审评否决危机！`
     );
   } else {
     regDelta -= 10;
     notes.push(
-      `剂量 ${selectedArm.doseLabel} 偏低（ORR 仅 ${selectedArm.orrPct}%），虽然毒性低，但 III 期头对头确证存在优效失败风险。`
+      `选择偏低剂量【${selectedArm.doseLabel}】：疗效仅 ${selectedArm.efficacyPct}%，III 期优效风险高！`
     );
   }
 
@@ -1104,18 +1732,18 @@ export function evaluateStage3Optimus(
     budget = 14.5;
     regDelta += 14;
     opsDelta += 6;
-    notes.push('采用无缝随机双剂量 II/III 期设计（Seamless Phase 2/3），完美满足 FDA 2024 Project Optimus 终稿且仅增耗 4 个月！');
+    notes.push('无缝随机双剂量 II/III 期设计完美契合 FDA 2024 Project Optimus！');
   } else if (dec.optimusDesign === 'SINGLE_ARM_MTD') {
     months = 8;
     budget = 10.0;
     regDelta -= 22;
-    notes.push('强推单臂 MTD 抢跑：FDA OCE 在 EOP2 发出严肃质疑并可能召开 ODAC 否决加速批准申请！');
+    notes.push('强推单臂 MTD 抢跑：FDA OCE 在 EOP2 发出严肃红牌警告！');
   } else {
     months = 18;
     budget = 21.0;
     regDelta += 8;
     opsDelta -= 6;
-    notes.push('独立三剂量随机 II 期数据极扎实，但耗时 18 个月、耗资 $21M，错失部分竞品先机。');
+    notes.push('独立三剂量 II 期数据极扎实，但延误 7 个月并多烧 $6.5M。');
   }
 
   return {
@@ -1130,117 +1758,317 @@ export function evaluateStage3Optimus(
 }
 
 // ============================================================================
-// 5. Stage 4 Evaluator — Phase 3 DDI, QTc & Organ Impairment Strategy
+// 7. Stage 6 — 6-Pillar Phase 3 Clinical Pharmacology & Global Labeling Matrix
 // ============================================================================
 
-export interface Stage4Decisions {
+export interface Stage6Decisions {
   ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK' | 'PBPK_WAIVER_ONLY' | 'DEFER_TO_PMR';
   qtcStrategy: 'CQTC_WAIVER' | 'STANDALONE_TQT' | 'MINIMAL_ECG';
-  organStrategy: 'UNBOUND_EXPOSURE_LABEL' | 'TOTAL_EXPOSURE_ONLY' | 'EXCLUDE_ALL_IMPAIRED';
+  renalStrategy: 'UNBOUND_RENAL_POPPK' | 'EXCLUDE_MOD_SEVERE_RI';
+  hepaticStrategy: 'UNBOUND_HEPATIC_2026' | 'TOTAL_EXPOSURE_ONLY';
+  pediatricStrategy: 'ICH_E11A_ALLOMETRY_IPSP' | 'DEFER_PEDIATRIC_LATE';
+  mrctStrategy: 'ICH_E17_UNIFIED_PGX' | 'REGIONAL_SPLIT_DOSE';
 }
 
-export interface Stage4Outcome {
+export interface Stage6Outcome {
   monthsElapsed: number;
   budgetSpentM: number;
   regTrustDelta: number;
   clinOpsTrustDelta: number;
-  summaryZh: string;
   pmrCountAdded: number;
+  commercialNpvBonusB: number; // Billions $ peak sales delta from clean label!
+  summaryZh: string;
 }
 
-export function evaluateStage4ClinPharm(asset: CampaignAsset, dec: Stage4Decisions): Stage4Outcome {
+export function evaluateStage6ClinPharm(asset: CampaignAsset, dec: Stage6Decisions): Stage6Outcome {
   const { physics } = asset;
-  const highFm = physics.fmCyp3aOrUgt >= 0.5;
-  const isBiologic = physics.archetype === 'CD3_TCE';
-  const lowHergMargin = physics.hergMarginRatio < 25;
+  const highFm = physics.fmMajorPathway >= 0.45;
+  const isPureBiologic = physics.fmMajorPathway < 0.1;
+  const lowHerg = physics.hergMarginRatio < 25;
 
-  let months = 16;
-  let budget = 24;
+  let months = 15;
+  let budget = 22;
   let regDelta = 0;
   let opsDelta = 0;
   let pmrCount = 0;
+  let npvBonus = 0;
   const notes: string[] = [];
 
-  // DDI strategy
-  if (isBiologic) {
+  // 1. DDI
+  if (isPureBiologic) {
     if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY') {
-      regDelta += 10;
+      regDelta += 8;
       budget -= 1.5;
-      notes.push('CD3 双抗无需传统小分子强抑制剂临床 DDI，仅需围绕 Cycle 1 IL-6 细胞因子风暴评估短暂 CYP3A 抑制风险与标签提示，精准省费！');
+      npvBonus += 0.15;
+      notes.push('生物药/肾排分子精准豁免不必要的小分子强抑剂 DDI 试验（仅评估细胞因子/机制风险），省 $1.5M。');
     } else if (dec.ddiStrategy === 'CLINICAL_DDI_PLUS_PBPK') {
-      budget += 2.5;
-      regDelta += 4;
-      notes.push('对双抗额外安排全套小分子 DDI 临床试验略显过度，浪费 $2.5M 经费。');
+      budget += 2.2;
+      regDelta += 3;
     } else {
-      regDelta -= 6;
+      regDelta -= 5;
       pmrCount += 1;
-      notes.push('未系统评估细胞因子介导的 CYP 抑制（ICH M12），触发标签警示或 PMR。');
     }
   } else {
     if (dec.ddiStrategy === 'CLINICAL_DDI_PLUS_PBPK') {
-      regDelta += 12;
-      budget += 1.8;
-      notes.push(`针对高 fm=${physics.fmCyp3aOrUgt} 通路，采用“1 项强抑制剂临床 DDI 锚定 + 已验证 PBPK 外推中/弱抑制剂”黄金策略（ICH M12），零发补通关！`);
+      regDelta += 10;
+      budget += 1.6;
+      npvBonus += 0.25;
+      notes.push(`高 fm=${physics.fmMajorPathway} 通路以强抑制剂临床 DDI + PBPK 外推完美闭环（ICH M12）。`);
     } else if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY' && highFm) {
-      regDelta -= 12;
+      regDelta -= 10;
       pmrCount += 1;
-      notes.push(`高 fm=${physics.fmCyp3aOrUgt} 分子缺乏人体临床强抑制剂锚定直接申请纯 PBPK 豁免，FDA 拒绝豁免并追加上市后临床 DDI PMR！`);
+      notes.push('高 fm 分子无临床锚定纯 PBPK 豁免被 FDA 驳回，追加 PMR。');
     } else {
-      regDelta -= 18;
+      regDelta -= 16;
       pmrCount += 2;
-      notes.push('把核心代谢通路 DDI 拖到上市后补做，NDA 面临严苛禁忌（Avoid Concomitant Use）黑框限制与多项 PMR！');
+      npvBonus -= 0.4;
+      notes.push('推迟核心 DDI 导致黑框禁用与多项 PMR！');
     }
   }
 
-  // QTc strategy
+  // 2. QTc
   if (dec.qtcStrategy === 'CQTC_WAIVER') {
-    if (!lowHergMargin) {
-      regDelta += 10;
+    if (!lowHerg) {
+      regDelta += 8;
       budget -= 1.2;
-      notes.push(`hERG 安全窗充足（${physics.hergMarginRatio}×），借助高质量 Phase 1/2 密集配对 ECG + 浓度-QTc（ICH E14/S7B）成功豁免 $2.5M 独立 TQT 研究！`);
+      notes.push(`hERG 安全窗充足（${physics.hergMarginRatio}×），C-QTc 成功豁免独立 TQT 省 $2.5M！`);
     } else {
       regDelta -= 10;
       pmrCount += 1;
-      notes.push(`hERG 边界偏窄（${physics.hergMarginRatio}×），C-QTc 90% CI 上限逼近 10 ms，FDA 要求补充高暴露安全边界或 TQT 确证！`);
+      notes.push(`hERG 安全窗偏窄（${physics.hergMarginRatio}×），C-QTc 难以达标，FDA 要求补充高暴露心脏安全确证！`);
     }
   } else if (dec.qtcStrategy === 'STANDALONE_TQT') {
     budget += 2.8;
     months += 2;
     regDelta += 8;
-    notes.push('开展独立 TQT 研究：数据绝对无懈可击，但额外增加 $2.8M 成本与 2 个月耗时。');
+    notes.push('独立 TQT 彻底消除心脏安全争议。');
   } else {
     regDelta -= 16;
     pmrCount += 1;
-    notes.push('未按 ICH E14/S7B 采集足够高暴露配对 ECG，NDA 审评期遭到心脏安全重大发补！');
+    notes.push('缺少 ICH E14/S7B QTc 数据引发心脏安全重大发补！');
   }
 
-  // Organ impairment
-  if (dec.organStrategy === 'UNBOUND_EXPOSURE_LABEL') {
-    regDelta += 12;
-    opsDelta += 4;
-    notes.push('按游离药物暴露（AUC_u）评估肝/肾损伤并联动商业规格给出清晰 Section 2/8.6/8.7 调量建议，深得 FDA OCP 赞誉！');
-  } else if (dec.organStrategy === 'TOTAL_EXPOSURE_ONLY') {
+  // 3. Renal
+  if (dec.renalStrategy === 'UNBOUND_RENAL_POPPK') {
+    regDelta += 8;
+    npvBonus += 0.2;
+    notes.push('依托 FDA 2024 肾损指南游离暴露 + PopPK 覆盖中重度肾损，保住 ~18% 真实世界患者群！');
+  } else {
+    regDelta -= 8;
+    pmrCount += 1;
+    npvBonus -= 0.35;
+    notes.push('排除中重度肾损导致 Section 8.6 限制标签，商业市场缩水。');
+  }
+
+  // 4. Hepatic
+  if (dec.hepaticStrategy === 'UNBOUND_HEPATIC_2026') {
+    regDelta += 8;
+    npvBonus += 0.15;
+    notes.push('按 FDA 2026 肝损新草案基于游离 AUC_u 定标，避免低白蛋白 fu 漂移陷阱！');
+  } else {
     regDelta -= 10;
     pmrCount += 1;
-    notes.push('仅看总暴露忽视低白蛋白血症导致的 fu 漂移（FDA 2024 肾损 / 2026 肝损指南核心考题），引发 NDA 标签审评发补！');
+    notes.push('仅用总暴露评估肝损，遭 FDA OCP 针对 fu 升高发补！');
+  }
+
+  // 5. Pediatric
+  if (dec.pediatricStrategy === 'ICH_E11A_ALLOMETRY_IPSP') {
+    regDelta += 6;
+    npvBonus += 0.25;
+    notes.push('前置 ICH E11A 儿科外推 iPSP/PIP，锁定 6 个月儿科专利独占期延长（Pediatric Exclusivity）！');
   } else {
-    regDelta -= 14;
-    pmrCount += 1;
-    notes.push('粗暴排除所有肝肾损患者，导致商业标签被迫写明“禁止用于中重度肝肾损”，丧失约 20% 真实世界患者群！');
+    regDelta -= 4;
+    opsDelta -= 3;
+  }
+
+  // 6. MRCT
+  if (dec.mrctStrategy === 'ICH_E17_UNIFIED_PGX') {
+    regDelta += 8;
+    opsDelta += 6;
+    npvBonus += 0.35;
+    notes.push('ICH E17 全球统一剂量 + 前瞻 PGx 采样实现美欧日同步首轮申报！');
+  } else {
+    regDelta -= 10;
+    months += 3;
+    npvBonus -= 0.3;
+    notes.push('按地区分裂剂量引发 FDA/PMDA 一致性审查质疑并拖慢亚洲上市。');
   }
 
   return {
-    monthsElapsed: months,
+    monthsElapsed: Number(months.toFixed(1)),
     budgetSpentM: Number(budget.toFixed(1)),
     regTrustDelta: regDelta,
     clinOpsTrustDelta: opsDelta,
-    summaryZh: notes.join(' '),
     pmrCountAdded: pmrCount,
+    commercialNpvBonusB: Number(npvBonus.toFixed(2)),
+    summaryZh: notes.join(' '),
   };
 }
 
 // ============================================================================
-// 6. Stage 5 Final FDA Multi-Discipline Filing Scorecard & Ground-Truth Reveal
+// 8. Stage 7 — Dynamic 48-Hour FDA NDA/BLA Information Request (IR) Negotiation
+// ============================================================================
+
+export interface DynamicFdaIrQuestion {
+  id: string;
+  discipline: string;
+  subjectEn: string;
+  bodyZh: string;
+  options: Array<{
+    id: 'STRONG_QUANT' | 'CONCEDE_PMR' | 'WEAK_DEFENSE';
+    label: string;
+    desc: string;
+  }>;
+}
+
+export function generateStage7FdaIrs(params: {
+  asset: CampaignAsset;
+  stage3: Stage3PopPkOutcome | null;
+  stage4: Stage4Outcome | null;
+  stage5: Stage5Outcome;
+  stage6: Stage6Outcome;
+}): DynamicFdaIrQuestion[] {
+  const { asset, stage3, stage4, stage5 } = params;
+  const irs: DynamicFdaIrQuestion[] = [];
+
+  // IR #1: Tailored to PopPK / Modeling performance
+  const popPkWeak = !stage3 || !stage3.foundCohortB || !stage3.foundCohortC || (stage4 && stage4.etaShrinkagePct > 25);
+  irs.push({
+    id: 'IR_OCP_POPPK',
+    discipline: 'FDA OCP / Division of Pharmacometrics',
+    subjectEn: popPkWeak
+      ? `48-Hour IR #1: Unexplained Residual Bias / High Shrinkage in Pooled PopPK Model (${asset.physics.codeName})`
+      : `48-Hour IR #1: Extreme Body-Weight (>110 kg) & Exposure Sensitivity Verification (${asset.physics.codeName})`,
+    bodyZh: popPkWeak
+      ? 'FDA 审评官指出你递交的 PopPK 模型在 Cohort B/C 存在未完全解释的 CWRES 残差偏倚或较高 η-Shrinkage，质疑 E-R 与特殊人群外推可靠性，要求 48 小时内回复！'
+      : 'FDA 审评官高度认可你的核心 PopPK 模型，但进一步追问极端高体重（>110 kg）患者谷浓度是否仍维持在有效阈值之上，要求 48 小时内提供定量亚组仿真证明！',
+    options: [
+      {
+        id: 'STRONG_QUANT',
+        label: '连夜运行 1,000 次全协变量蒙特卡洛仿真 + Bootstrap/VPC 敏感性分析，证明极端亚组暴露仍稳居安全有效窗内',
+        desc: '硬核定量回应，直接打消 OCP 审评顾虑！',
+      },
+      {
+        id: 'CONCEDE_PMR',
+        label: '承认当前数据存在不确定性，主动提出上市后真实世界稀疏 PK 收集 PMR 换取首轮过关',
+        desc: '稳妥保住获批日期，但增加一项上市后 PMR。',
+      },
+      {
+        id: 'WEAK_DEFENSE',
+        label: '仅文字重申“历史文献显示影响不大”，不附任何定量仿真图表',
+        desc: 'FDA OCP 最反感空洞文字辩解，直接扣分并可能触发 CRL！',
+      },
+    ],
+  });
+
+  // IR #2: Tailored to Dose Optimization & Safety
+  const doseWeak = stage5.selectedArm.tier === 'HIGH' || stage5.selectedArm.tier === 'LOW';
+  irs.push({
+    id: 'IR_OCE_DOSE',
+    discipline: 'FDA OCE / Clinical & Dose Optimization',
+    subjectEn: doseWeak
+      ? `48-Hour IR #2: Justification of ${stage5.selectedArm.doseLabel} Given High Dose-Reduction Rate / Suboptimal Utility`
+      : `48-Hour IR #2: Proposed USPI Section 2.3 Stepwise Dose-Modification Rule Alignment`,
+    bodyZh: doseWeak
+      ? `FDA 质疑你选定的注册剂量 ${stage5.selectedArm.doseLabel}（3 级毒性 ${stage5.selectedArm.grade3ToxPct}%，减量率 ${stage5.selectedArm.doseReductionPct}%）并非最佳获益-风险平衡点，考虑签发上市后随机剂量重做 PMR 或拒批！`
+      : `FDA 认可 ${stage5.selectedArm.doseLabel} 作为起始剂量，要求 48 小时内论证 USPI Section 2.3 中出现 3 级不良反应后减量一档是否仍保留 >80% 疗效暴露！`,
+    options: [
+      {
+        id: 'STRONG_QUANT',
+        label: '呈递减量患者纵向暴露-疗效维持分析（RDI + E-R 平台证明减量后仍覆盖 EC80），锁定清晰阶梯减量标签',
+        desc: '以定量 E-R 证据直接定稿 USPI Section 2，避免冗长 PMR！',
+      },
+      {
+        id: 'CONCEDE_PMR',
+        label: '同意接受 FDA 提出的上市后随机低剂量对比 PMR，换取当前剂量按期获批',
+        desc: '对标 Sotorasib CodeBreaK 200 折中策略，保首轮上市但背负 PMR。',
+      },
+      {
+        id: 'WEAK_DEFENSE',
+        label: '强硬拒绝任何剂量调整说明与 PMR 谈判',
+        desc: '激化审评矛盾，极易招致 CRL 拒批！',
+      },
+    ],
+  });
+
+  // IR #3: USPI Section 7 & 8.6/8.7 Commercial Labeling Negotiation
+  irs.push({
+    id: 'IR_LABEL_NEGOTIATION',
+    discipline: 'FDA Clinical Pharmacology Labeling Team',
+    subjectEn: `48-Hour IR #3: Proposed Conservative Restriction in USPI Section 7 (DDI) & Section 8.6/8.7 (Organ Impairment)`,
+    bodyZh: 'FDA 标审官在首轮批注中提议将中度肝/肾损伤及中效 CYP 抑制剂一刀切写为“Avoid Concomitant Use（禁用）”，若接受将使商业可及市场萎缩 22%！',
+    options: [
+      {
+        id: 'STRONG_QUANT',
+        label: '祭出游离暴露（AUC_u）森林图 + 商业片剂规格匹配模拟，成功将“禁用”改写为“减量一档可安全使用”！',
+        desc: '顶级美国药企临药标审神操作：既保 FDA 安全红线又挽回数亿美元峰值销售！',
+      },
+      {
+        id: 'CONCEDE_PMR',
+        label: '全盘接受 FDA 保守“禁用”措辞，以确保提前 1 周拿到批准函',
+        desc: '零审评风险，但商业标签竞争力受损。',
+      },
+      {
+        id: 'WEAK_DEFENSE',
+        label: '坚持要求写“完全无需调量”却拿不出游离暴露安全上限证据',
+        desc: '被 FDA 直接驳回并降低监管互信。',
+      },
+    ],
+  });
+
+  return irs;
+}
+
+export type Stage7IrResponses = Record<string, 'STRONG_QUANT' | 'CONCEDE_PMR' | 'WEAK_DEFENSE'>;
+
+export interface Stage7Outcome {
+  regTrustDelta: number;
+  pmrDelta: number;
+  npvBonusB: number;
+  summaryZh: string;
+}
+
+export function evaluateStage7FdaIrs(responses: Stage7IrResponses): Stage7Outcome {
+  let regDelta = 0;
+  let pmrDelta = 0;
+  let npvBonus = 0;
+  let strongCnt = 0;
+  let weakCnt = 0;
+
+  for (const val of Object.values(responses)) {
+    if (val === 'STRONG_QUANT') {
+      regDelta += 6;
+      npvBonus += 0.25;
+      strongCnt += 1;
+    } else if (val === 'CONCEDE_PMR') {
+      regDelta += 1;
+      pmrDelta += 1;
+      npvBonus -= 0.1;
+    } else {
+      regDelta -= 10;
+      pmrDelta += 1;
+      npvBonus -= 0.25;
+      weakCnt += 1;
+    }
+  }
+
+  const summaryZh =
+    strongCnt === 3
+      ? '🏆 全部 3 封 48 小时 FDA IR 均以硬核定量仿真漂亮破局，成功守住洁净商业 USPI 标签并零新增 PMR！'
+      : weakCnt > 0
+      ? `🚨 有 ${weakCnt} 封 FDA IR 回复缺乏定量依据，严重削弱 FDA 审评信任并推高 CRL/PMR 风险！`
+      : `✅ 审评回复整体稳健（${strongCnt} 项定量胜出，${3 - strongCnt} 项折中承接 PMR），顺利推进至 FDA 终审裁决！`;
+
+  return {
+    regTrustDelta: regDelta,
+    pmrDelta,
+    npvBonusB: Number(npvBonus.toFixed(2)),
+    summaryZh,
+  };
+}
+
+// ============================================================================
+// 9. Stage 8 — Final FDA Action Letter, Simulated USPI Label & Ground Truth
 // ============================================================================
 
 export type FdaVerdict =
@@ -1255,11 +2083,14 @@ export interface CampaignFinalScorecard {
   verdictSubtitleZh: string;
   letterGrade: 'S' | 'A' | 'B' | 'C' | 'D';
   overallScore: number;
+  peakSalesEstimateB: number;
+  uspiLabelSnippetEn: string;
   axes: {
     scientificAccuracy: number;
     regulatoryCompliance: number;
     crossFunctionalLeadership: number;
     efficiencyScore: number;
+    commercialValue: number;
   };
   totalMonths: number;
   totalBudgetM: number;
@@ -1274,9 +2105,12 @@ export interface CampaignFinalScorecard {
 export function computeCampaignScorecard(params: {
   asset: CampaignAsset;
   stage1: Stage1Outcome | null;
-  stage2: Stage2Outcome | null;
-  stage3: Stage3Outcome;
-  stage4: Stage4Outcome;
+  stage2: Stage2SadMadOutcome | null;
+  stage3: Stage3PopPkOutcome | null;
+  stage4: Stage4Outcome | null;
+  stage5: Stage5Outcome;
+  stage6: Stage6Outcome;
+  stage7: Stage7Outcome;
   regulatoryTrust: number;
   clinOpsTrust: number;
   modelCredibility: number;
@@ -1284,10 +2118,13 @@ export function computeCampaignScorecard(params: {
   totalBudgetM: number;
 }): CampaignFinalScorecard {
   const {
+    asset,
     stage1,
-    stage2,
     stage3,
     stage4,
+    stage5,
+    stage6,
+    stage7,
     regulatoryTrust,
     clinOpsTrust,
     modelCredibility,
@@ -1298,100 +2135,118 @@ export function computeCampaignScorecard(params: {
   const clamp = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
 
   const scientificAccuracy = clamp(
-    modelCredibility * 0.65 +
-      (stage2?.diagnosisCorrect === false ? -12 : 12) +
-      (stage3.selectedArm.tier === 'MID' ? 22 : stage3.selectedArm.tier === 'LOW' ? 5 : -10)
+    modelCredibility * 0.55 +
+      (stage3 && stage3.foundCohortB && stage3.foundCohortC ? 22 : stage3 && (stage3.foundCohortB || stage3.foundCohortC) ? 8 : 0) +
+      (stage5.selectedArm.tier === 'MID' || stage5.selectedArm.tier === 'MODIFIED' ? 22 : -10)
   );
-
   const regulatoryCompliance = clamp(regulatoryTrust);
   const crossFunctionalLeadership = clamp(clinOpsTrust);
-  // Efficiency benchmarks: ideal ~44-52 months, ~$45-55M across full campaign
-  const expectedMonths = (stage1 ? 14 : 0) + (stage2 ? 8 : 0) + 27;
-  const expectedBudget = (stage1 ? 7 : 0) + (stage2 ? 5 : 0) + 39;
+
+  const expectedMonths = (stage1 ? 13 : 0) + (stage3 ? 12 : 0) + 27;
+  const expectedBudget = (stage1 ? 9 : 0) + (stage3 ? 5 : 0) + 38;
   const efficiencyScore = clamp(
-    90 - Math.max(0, totalMonths - expectedMonths) * 2.2 - Math.max(0, totalBudgetM - expectedBudget) * 1.6
+    90 - Math.max(0, totalMonths - expectedMonths) * 2.0 - Math.max(0, totalBudgetM - expectedBudget) * 1.4
   );
 
+  const rawPeakB = Number(
+    Math.max(0.4, 2.2 + stage6.commercialNpvBonusB + stage7.npvBonusB + (stage5.selectedArm.tier === 'MODIFIED' ? 0.45 : stage5.selectedArm.tier === 'HIGH' ? -0.6 : 0.15)).toFixed(2)
+  );
+  const commercialValue = clamp((rawPeakB / 3.4) * 100);
+
   const overallScore = clamp(
-    scientificAccuracy * 0.35 +
-      regulatoryCompliance * 0.35 +
-      crossFunctionalLeadership * 0.15 +
-      efficiencyScore * 0.15
+    scientificAccuracy * 0.28 +
+      regulatoryCompliance * 0.28 +
+      crossFunctionalLeadership * 0.14 +
+      efficiencyScore * 0.15 +
+      commercialValue * 0.15
   );
 
   const pmrCount =
-    stage4.pmrCountAdded +
-    (stage2 && stage2.residualExposureBiasPct > 15 ? 1 : 0) +
-    (stage3.selectedArm.tier === 'HIGH' ? 1 : 0);
+    stage6.pmrCountAdded +
+    stage7.pmrDelta +
+    (stage4 && stage4.residualExposureBiasPct > 15 ? 1 : 0) +
+    (stage5.selectedArm.tier === 'HIGH' ? 1 : 0);
 
   let verdict: FdaVerdict = 'FIRST_CYCLE_CLEAN_APPROVAL';
   let verdictTitleZh = '首轮洁净获批（First-Cycle Clean Approval）';
-  let verdictSubtitleZh = '无重大发补、无限制性黑框、无冗长上市后剂量重做 PMR——教科书级美国药企临床药理与 PMx 战绩！';
+  let verdictSubtitleZh = '无重大发补、无限制性黑框、商业标签清晰友好——VP 级美国药企临床药理与定量药理大师战绩！';
 
   if (stage1?.clinicalHoldTriggered && regulatoryCompliance < 45) {
     verdict = 'CLINICAL_HOLD_FAILURE';
-    verdictTitleZh = '临床叫停 / 重大审评受挫（Clinical Hold & Major Deficiencies）';
-    verdictSubtitleZh = '早期转化安全红线或核心剂量/模型重大偏差导致项目遭遇监管强干预，需深度复盘重塑策略。';
+    verdictTitleZh = '临床叫停 / 重大研发受挫（Clinical Hold & Major Deficiencies）';
+    verdictSubtitleZh = 'FIH 转化安全红线或核心模型严重失真触发监管强干预，项目被迫停摆复盘。';
   } else if (overallScore < 58 || regulatoryCompliance < 52) {
     verdict = 'COMPLETE_RESPONSE_LETTER';
     verdictTitleZh = '完全回复函拒批（Complete Response Letter, CRL）';
-    verdictSubtitleZh = 'FDA OCP/OCE 指出剂量优化、PopPK 拟合偏移或关键临床药理桥接存在未解决缺陷，无法在首轮批准上市。';
+    verdictSubtitleZh = 'FDA OCP/OCE 认定 PopPK 残差未解、剂量优化缺陷或关键临床药理桥接不足，首轮无法批准上市。';
   } else if (pmrCount > 0 || overallScore < 78) {
     verdict = 'APPROVAL_WITH_PMR';
-    verdictTitleZh = `附条件/带上市后要求获批（Approval with ${Math.max(1, pmrCount)} PMR）`;
-    verdictSubtitleZh = '产品成功获批上市，但 FDA 签发了上市后临床药理/剂量验证要求（PMR）及部分保守标签限制。';
+    verdictTitleZh = `获批上市但附带 ${Math.max(1, pmrCount)} 项 PMR（Approval with PMR）`;
+    verdictSubtitleZh = '成功拿下 FDA 批准函，但因部分剂量/DDI/特殊人群缺口附带上市后研究要求（PMR）与保守标签条款。';
   }
 
   const letterGrade: CampaignFinalScorecard['letterGrade'] =
     overallScore >= 88 ? 'S' : overallScore >= 76 ? 'A' : overallScore >= 64 ? 'B' : overallScore >= 52 ? 'C' : 'D';
 
+  const uspiLabelSnippetEn = `USPI DRAFT EXCERPT — ${asset.physics.codeName} (${asset.physics.modalityLabel})\n• Section 2 (Dosage & Administration): Recommended dosage is ${stage5.selectedArm.doseLabel}.${
+    asset.physics.route === 'PO' ? ' Administer consistently per validated rBA/food-effect guidance.' : ''
+  }\n• Section 7 (Drug Interactions): ${
+    stage6.pmrCountAdded === 0
+      ? 'No contraindicated strong/moderate DDI restrictions; quantitative dose adjustment tables established via clinical DDI + verified PBPK (ICH M12).'
+      : 'Avoid concomitant strong CYP/transporter inhibitors pending completion of FDA post-marketing DDI requirement (PMR).'
+  }\n• Section 8.6 / 8.7 (Renal & Hepatic): ${
+    stage6.commercialNpvBonusB >= 0.3
+      ? 'Unbound exposure (AUCu)-based dosing recommendations support broad access across mild-to-severe organ impairment.'
+      : 'Conservative restriction in moderate-to-severe organ impairment; monitor closely or avoid.'
+  }\n• Section 12.3 (Clinical Pharmacology): Pooled PopPK model (${stage3 ? `ω_CL=${stage3.omegaClPct}%, ΔOFV=${stage3.deltaOfv}` : 'Phase 2/3 validated'}) supports global ICH E17 consistency and exposure-response justification.`;
+
   const disciplineReviews: CampaignFinalScorecard['disciplineReviews'] = [
     {
       discipline: 'FDA OCP / Division of Pharmacometrics',
       status:
-        modelCredibility >= 75 && (!stage2 || stage2.diagnosisCorrect)
+        modelCredibility >= 75 && (!stage3 || (stage3.foundCohortB && stage3.foundCohortC))
           ? 'PASS'
           : modelCredibility >= 55
           ? 'CONDITIONAL'
           : 'DEFICIENCY',
       commentZh:
-        modelCredibility >= 75 && (!stage2 || stage2.diagnosisCorrect)
-          ? 'PopPK 协变量结构严谨、CWRES 诊断无系统偏倚且采样实际时间精度达标，完全支撑标签外推。'
-          : 'PopPK 模型存在未解释队列偏倚或高 η-Shrinkage，要求提交补充敏感性分析。',
+        modelCredibility >= 75 && (!stage3 || (stage3.foundCohortB && stage3.foundCohortC))
+          ? '多协变量 PopPK 模型精准拆解全部队列偏倚、VPC 拟合优度完美且 Actual Time 采样无 Shrinkage 失真！'
+          : 'PopPK 仍存在未充分解释的队列偏移或较高 η-Shrinkage，需补充敏感性分析。',
     },
     {
-      discipline: 'FDA OCE / Clinical Efficacy & Dose Opt',
+      discipline: 'FDA OCE / Clinical & Project Optimus',
       status:
-        stage3.selectedArm.tier === 'MID' && regulatoryCompliance >= 65
+        (stage5.selectedArm.tier === 'MID' || stage5.selectedArm.tier === 'MODIFIED') && regulatoryCompliance >= 65
           ? 'PASS'
-          : stage3.selectedArm.tier === 'HIGH'
+          : stage5.selectedArm.tier === 'HIGH'
           ? 'DEFICIENCY'
           : 'CONDITIONAL',
       commentZh:
-        stage3.selectedArm.tier === 'MID'
-          ? `注册剂量（${stage3.selectedArm.doseLabel}）经随机化数据验证处于最佳获益-风险甜点区，符合 Project Optimus 标杆。`
-          : `选定剂量（${stage3.selectedArm.doseLabel}）存在明显过度毒性或暴露不足争议，引发审评团队重点质询。`,
+        stage5.selectedArm.tier === 'MID' || stage5.selectedArm.tier === 'MODIFIED'
+          ? `注册方案（${stage5.selectedArm.doseLabel}，PTRS ${stage5.selectedArm.ptrsPct}%）处于最佳疗效/耐受甜点区，完美示范 Project Optimus。`
+          : `选定方案（${stage5.selectedArm.doseLabel}）面临显著高毒性或疗效不足争议。`,
     },
     {
       discipline: 'FDA ONDP / CMC Biopharmaceutics',
-      status:
-        !stage2 || stage2.residualExposureBiasPct <= 8
-          ? 'PASS'
-          : stage2.residualExposureBiasPct <= 20
-          ? 'CONDITIONAL'
-          : 'DEFICIENCY',
+      status: !stage4 || stage4.residualExposureBiasPct <= 8 ? 'PASS' : 'DEFICIENCY',
       commentZh:
-        !stage2 || stage2.residualExposureBiasPct <= 8
-          ? '早研剂型至商业剂型 rBA 桥接与食物效应管理天衣无缝，CTD 2.7.1 审评零发补。'
-          : `商业剂型切换残余 ${stage2.residualExposureBiasPct}% 暴露偏倚未充分桥接，触发生物药剂学缺陷项。`,
+        !stage4 || stage4.residualExposureBiasPct <= 8
+          ? '早研至商业剂型 rBA 桥接、食物效应与溶出曲线无缝闭环，CTD 2.7.1 零发补。'
+          : `商业剂型切换残余 ${stage4.residualExposureBiasPct}% 暴露偏倚未桥接，触发生物药剂学缺陷。`,
     },
     {
-      discipline: 'Clinical Pharmacology Labeling (DDI / QTc / Organ)',
-      status: stage4.pmrCountAdded === 0 ? 'PASS' : stage4.pmrCountAdded === 1 ? 'CONDITIONAL' : 'DEFICIENCY',
+      discipline: 'FDA Clinical Pharmacology (DDI / QTc / Organ / Ped)',
+      status: stage6.pmrCountAdded === 0 ? 'PASS' : stage6.pmrCountAdded <= 2 ? 'CONDITIONAL' : 'DEFICIENCY',
       commentZh:
-        stage4.pmrCountAdded === 0
-          ? 'DDI（ICH M12）、QTc（ICH E14/S7B）与游离暴露肝肾损调量全线闭环，赢得洁净商业 USPI 标签！'
-          : `临床药理模块累计触发 ${stage4.pmrCountAdded} 项 PMR 或保守标签限制，需上市后持续投入补课。`,
+        stage6.pmrCountAdded === 0
+          ? '6 大临药支柱（ICH M12、C-QTc、游离肾/肝损、ICH E11A 儿科与 ICH E17 全球一致）全线零缺陷通关！'
+          : `临药 6 大支柱累计产生 ${stage6.pmrCountAdded} 项 PMR 或限制条款。`,
+    },
+    {
+      discipline: 'Commercial & Global Market Access Impact',
+      status: rawPeakB >= 2.6 ? 'PASS' : rawPeakB >= 1.8 ? 'CONDITIONAL' : 'DEFICIENCY',
+      commentZh: `洁净商业标签与优效耐受性预计推动产品全球峰值销售额达 $${rawPeakB}B/年（竞品基准 $2.2B/年）。`,
     },
   ];
 
@@ -1401,11 +2256,14 @@ export function computeCampaignScorecard(params: {
     verdictSubtitleZh,
     letterGrade,
     overallScore,
+    peakSalesEstimateB: rawPeakB,
+    uspiLabelSnippetEn,
     axes: {
       scientificAccuracy,
       regulatoryCompliance,
       crossFunctionalLeadership,
       efficiencyScore,
+      commercialValue,
     },
     totalMonths: Number(totalMonths.toFixed(1)),
     totalBudgetM: Number(totalBudgetM.toFixed(1)),

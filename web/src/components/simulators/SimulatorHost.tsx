@@ -16,6 +16,16 @@ import { ProtacDegraderSimulator } from './ProtacDegraderSimulator';
 import { AlphaTatRecoilSimulator } from './AlphaTatRecoilSimulator';
 import { ScRhuph20Simulator } from './ScRhuph20Simulator';
 import { FoodFormulationSimulator } from './FoodFormulationSimulator';
+import {
+  AntimicrobialPtaSimulator,
+  BlqM3TvcSimulator,
+  CnsBbbPetRoSimulator,
+  CovalentToSimulator,
+  FcrnIggQspSimulator,
+  LaiFlipFlopSimulator,
+  TgiOsJointSimulator,
+  TmddQssSinkSimulator,
+} from './AdvancedSimulatorsPack';
 
 export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
   switch (type) {
@@ -51,5 +61,21 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
       return <ScRhuph20Simulator />;
     case 'food_formulation_rba':
       return <FoodFormulationSimulator />;
+    case 'antimicrobial_pta':
+      return <AntimicrobialPtaSimulator />;
+    case 'lai_flipflop_tail':
+      return <LaiFlipFlopSimulator />;
+    case 'tgi_os_joint':
+      return <TgiOsJointSimulator />;
+    case 'tmdd_qss_sink':
+      return <TmddQssSinkSimulator />;
+    case 'covalent_to_turnover':
+      return <CovalentToSimulator />;
+    case 'fcrn_igg_qsp':
+      return <FcrnIggQspSimulator />;
+    case 'cns_bbb_pet_ro':
+      return <CnsBbbPetRoSimulator />;
+    case 'blq_m3_tvc_bias':
+      return <BlqM3TvcSimulator />;
   }
 };
