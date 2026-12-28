@@ -8,6 +8,7 @@ import {
   Clock,
   Dices,
   DollarSign,
+  Download,
   Eye,
   FileText,
   FlaskConical,
@@ -18,6 +19,7 @@ import {
   ShieldCheck,
   Sparkles,
   TrendingUp,
+  Upload,
   Users,
 } from 'lucide-react';
 import {
@@ -38,8 +40,10 @@ import {
 } from 'recharts';
 import {
   ARCHETYPE_CATALOG,
+  buildCampaignReplaySnapshot,
   computeCampaignScorecard,
   deriveEvidenceState,
+  evaluatePortfolioTradeoff,
   evaluateStage1Fih,
   evaluateStage2SadMad,
   evaluateStage3PopPkLab,
@@ -47,13 +51,17 @@ import {
   evaluateStage5Optimus,
   evaluateStage6ClinPharm,
   evaluateStage7FdaIrs,
+  evaluateUspiRedlineAudit,
   generateCampaignAsset,
   generateStage7FdaIrs,
+  generateUspiRedlineClauses,
   getStage2ShockInfo,
   getStage4ExtraCrisisCopy,
+  parseCampaignReplaySnapshot,
   simulateStage5DoseArms,
   type CampaignArchetypeId,
   type CampaignDifficulty,
+  type CampaignReplaySnapshot,
   type CampaignStartStage,
   type ClinOpsToleranceChoice,
   type CmcCrisisChoice,
@@ -61,6 +69,8 @@ import {
   type ExtraCrisisChoice,
   type PopPkEstimationMethod,
   type PopPkModelSpec,
+  type PortfolioAllocationChoice,
+  type PortfolioTradeoffOutcome,
   type Stage1Decisions,
   type Stage1Outcome,
   type Stage2BackfillChoice,
@@ -74,6 +84,9 @@ import {
   type Stage6Outcome,
   type Stage7IrResponses,
   type Stage7Outcome,
+  type UspiAuditAction,
+  type UspiRedlineClause,
+  type UspiRedlineOutcome,
 } from '@web/engine/campaignEngine';
 
 type ActiveStep =
@@ -112,6 +125,17 @@ export const CampaignSimulatorView: React.FC = () => {
   const [archetype, setArchetype] = useState<CampaignArchetypeId>('ORAL_KINASE');
   const [difficulty, setDifficulty] = useState<CampaignDifficulty>('STANDARD');
   const [startStage, setStartStage] = useState<CampaignStartStage>('STAGE_1_FIH');
+  const [portfolioMode, setPortfolioMode] = useState<boolean>(false);
+  const [portfolioChoice, setPortfolioChoice] = useState<PortfolioAllocationChoice>('QUANT_MIDD_SHARE');
+  const [portfolioOut, setPortfolioOut] = useState<PortfolioTradeoffOutcome | null>(null);
+  const [uspiActions, setUspiActions] = useState<Record<UspiRedlineClause['id'], UspiAuditAction>>({
+    USPI_SEC2_DOSAGE: 'APPROVE_AS_WRITTEN',
+    USPI_SEC7_DDI: 'APPROVE_AS_WRITTEN',
+    USPI_SEC8_ORGAN: 'APPROVE_AS_WRITTEN',
+  });
+  const [uspiOut, setUspiOut] = useState<UspiRedlineOutcome | null>(null);
+  const [importedReplay, setImportedReplay] = useState<CampaignReplaySnapshot | null>(null);
+  const [importErrorZh, setImportErrorZh] = useState<string>('');
   const [seed, setSeed] = useState<number>(202604);
   const [step, setStep] = useState<ActiveStep>('SETUP');
 
@@ -207,6 +231,11 @@ export const CampaignSimulatorView: React.FC = () => {
     });
   }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, evidenceState]);
 
+  const uspiClauses = useMemo(() => {
+    if (!s5Out) return [];
+    return generateUspiRedlineClauses(asset, s5Out);
+  }, [asset, s5Out]);
+
   // Live KPI HUD
   const hud = useMemo(() => {
     let months =
@@ -257,6 +286,14 @@ export const CampaignSimulatorView: React.FC = () => {
     if (s7Out) {
       regTrust += s7Out.regTrustDelta;
     }
+    if (uspiOut) {
+      regTrust += uspiOut.regTrustDelta;
+    }
+    if (portfolioOut) {
+      months += portfolioOut.monthsDelta;
+      budget += portfolioOut.budgetDeltaM;
+      opsTrust += portfolioOut.clinOpsTrustDelta;
+    }
 
     return {
       months: Number(months.toFixed(1)),
@@ -265,7 +302,7 @@ export const CampaignSimulatorView: React.FC = () => {
       opsTrust: clampScore(opsTrust),
       modelCred: clampScore(modelCred),
     };
-  }, [startStage, difficulty, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out]);
+  }, [startStage, difficulty, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, uspiOut, portfolioOut]);
 
   const finalScorecard = useMemo(() => {
     if (!s5Out || !s6Out || !s7Out) return null;
@@ -278,13 +315,15 @@ export const CampaignSimulatorView: React.FC = () => {
       stage5: s5Out,
       stage6: s6Out,
       stage7: s7Out,
+      uspiAudit: uspiOut,
+      portfolioOutcome: portfolioOut,
       regulatoryTrust: hud.regTrust,
       clinOpsTrust: hud.opsTrust,
       modelCredibility: hud.modelCred,
       totalMonths: hud.months,
       totalBudgetM: hud.budget,
     });
-  }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, hud]);
+  }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, uspiOut, portfolioOut, hud]);
 
   const [s3Locked, setS3Locked] = useState<boolean>(false);
   const [s4Locked, setS4Locked] = useState<boolean>(false);
@@ -297,9 +336,47 @@ export const CampaignSimulatorView: React.FC = () => {
     setS5Out(null);
     setS6Out(null);
     setS7Out(null);
+    setUspiOut(null);
+    setPortfolioOut(null);
+    setImportedReplay(null);
+    setImportErrorZh('');
     setS3Spec(EMPTY_POPPK_SPEC);
     setS3Locked(false);
     setS4Locked(false);
+  };
+
+  const handleExportReplay = () => {
+    if (!finalScorecard) return;
+    const snap = buildCampaignReplaySnapshot({
+      asset,
+      difficulty,
+      startStage,
+      portfolioMode,
+      scorecard: finalScorecard,
+      uspiAudit: uspiOut,
+      portfolioOutcome: portfolioOut,
+    });
+    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `PMX_WarRoom_Replay_${asset.physics.codeName}_${seed}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportReplay = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseCampaignReplaySnapshot(String(reader.result ?? ''));
+      if (!parsed) {
+        setImportErrorZh('导入失败：JSON 文件不是有效的 War Room v4 战报快照。');
+        return;
+      }
+      setImportErrorZh('');
+      setImportedReplay(parsed);
+    };
+    reader.readAsText(file);
   };
 
   const startCampaign = () => {
@@ -354,7 +431,7 @@ export const CampaignSimulatorView: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30">
               <Gamepad2 className="h-3.5 w-3.5" />
-              War Room Engine v3.5 · 9 大原型 × 8 阶段 · 全链路因果叠加 + PMx 诊断/CTS 内核
+              War Room Engine v4.0 · 9 大原型 × 8 阶段 · 因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
             </div>
             <h1 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
@@ -454,20 +531,78 @@ export const CampaignSimulatorView: React.FC = () => {
                   所有临床前 PK、GLP 毒理 TK、SAD/MAD 幂模型非线性、3 队列 180 点 PopPK 双隐藏混杂因子与随机部门危机均由隐藏物理内核实时运算生成！
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1">
-                {(['STANDARD', 'PRINCIPAL_HARDCORE'] as CampaignDifficulty[]).map((d) => (
-                  <button
-                    key={d}
-                    onClick={() => setDifficulty(d)}
-                    className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
-                      difficulty === d ? 'bg-slate-900 text-amber-300 shadow-sm' : 'text-slate-600'
-                    }`}
-                  >
-                    {d === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPortfolioMode((p) => !p)}
+                  className={`rounded-lg border px-3 py-1 text-xs font-semibold transition ${
+                    portfolioMode
+                      ? 'border-amber-500 bg-amber-100 text-amber-950'
+                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  {portfolioMode ? '🏢 双管线组合博弈：已开启' : '🏢 开启双管线组合模式'}
+                </button>
+                <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1">
+                  {(['STANDARD', 'PRINCIPAL_HARDCORE'] as CampaignDifficulty[]).map((d) => (
+                    <button
+                      key={d}
+                      onClick={() => setDifficulty(d)}
+                      className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
+                        difficulty === d ? 'bg-slate-900 text-amber-300 shadow-sm' : 'text-slate-600'
+                      }`}
+                    >
+                      {d === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
+                    </button>
+                  ))}
+                </div>
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                  <Upload className="h-3.5 w-3.5 text-pharma-700" />
+                  导入历史战报 JSON
+                  <input
+                    type="file"
+                    accept="application/json"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleImportReplay(f);
+                    }}
+                  />
+                </label>
               </div>
             </div>
+
+            {importErrorZh && (
+              <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+                {importErrorZh}
+              </div>
+            )}
+
+            {importedReplay && (
+              <div className="mt-3 rounded-xl border border-emerald-300 bg-emerald-50/70 p-4 text-xs text-emerald-950 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <strong>
+                    📂 已载入历史战报快照：{importedReplay.codeName} (#{importedReplay.seed}) · 评级 {importedReplay.letterGrade} ({importedReplay.overallScore}/100) · {importedReplay.verdictTitleZh}
+                  </strong>
+                  <button
+                    type="button"
+                    onClick={() => setImportedReplay(null)}
+                    className="rounded bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200"
+                  >
+                    关闭回放
+                  </button>
+                </div>
+                <div className="font-mono text-[11px]">
+                  峰值销售 ${importedReplay.peakSalesEstimateB}B/yr · 总耗时 {importedReplay.totalMonths} 月 · 经费 ${importedReplay.totalBudgetM}M · PMR {importedReplay.pmrCount} 项
+                </div>
+                {importedReplay.uspiAuditSummaryZh && (
+                  <div className="text-[11px]">{importedReplay.uspiAuditSummaryZh}</div>
+                )}
+                <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg bg-slate-950 p-2.5 font-mono text-[11px] text-slate-200">
+                  {importedReplay.uspiLabelSnippetEn}
+                </pre>
+              </div>
+            )}
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {ARCHETYPE_CATALOG.map((item) => {
@@ -1136,16 +1271,53 @@ export const CampaignSimulatorView: React.FC = () => {
             </div>
           </div>
 
+          {portfolioMode && (
+            <div className="rounded-2xl border border-amber-300 bg-amber-50/60 p-5 shadow-sm space-y-3">
+              <div className="text-xs font-bold text-amber-900">
+                🏢 VP 双管线组合资源争夺事件（Portfolio Contention）：兄弟 Phase 2 管线 PMX-SISTER 同时爆发中心实验室与生物分析拥堵！
+              </div>
+              <DecisionGroup
+                title="如何统筹本管线与兄弟管线的 CRO / 生物分析产能？"
+                shuffleKey={seed + 455}
+                value={portfolioChoice}
+                onChange={(v) => setPortfolioChoice(v as PortfolioAllocationChoice)}
+                options={[
+                  {
+                    id: 'QUANT_MIDD_SHARE',
+                    label: '双管线同步切入 D-Optimal 稀疏交错采样 + PopPK 借力，削减 40% 血样通量实现双管线零延误双赢',
+                    desc: '用定量药理设计直接解放共享实验室瓶颈，同步守护组合两项核心 PDUFA 里程碑。',
+                  },
+                  {
+                    id: 'HOARD_FOR_LEAD',
+                    label: '行使优先权将全部生物分析与 ClinOps 团队集中至本管线，允许兄弟管线延误 9 个月',
+                    desc: '确保当前主资产单线全速冲刺，承担公司整体研发组合估值与跨部门声誉代价。',
+                  },
+                  {
+                    id: 'SPLIT_EVENLY_DELAY_BOTH',
+                    label: '按原密集方案将有限实验室产能 50/50 均分，双管线各顺延 4 个月排队交付',
+                    desc: '避免部门政治摩擦，但牺牲两条管线的上市先发窗口与额外 $2M 维持开销。',
+                  },
+                ]}
+              />
+              {s4Locked && portfolioOut && (
+                <div className="rounded-lg bg-white p-2.5 text-[11px] text-slate-800 ring-1 ring-amber-200">
+                  {portfolioOut.summaryZh}
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="flex justify-end gap-2">
             {!s4Locked ? (
               <button
                 onClick={() => {
                   setS4Out(liveS4);
+                  if (portfolioMode) setPortfolioOut(evaluatePortfolioTradeoff(portfolioChoice));
                   setS4Locked(true);
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
               >
-                🔒 锁定三联危机决策并运行蒙特卡洛/暴露仿真
+                🔒 锁定三联危机{portfolioMode ? ' + 双管线组合' : ''}决策并运行蒙特卡洛/暴露仿真
               </button>
             ) : (
               <button
@@ -1402,16 +1574,65 @@ export const CampaignSimulatorView: React.FC = () => {
             ))}
           </div>
 
+          {/* Stage 7B: Interactive USPI Section 2 / 7 / 8.6-8.7 Redline Audit */}
+          <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm space-y-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
+                <FileText className="h-4 w-4 text-indigo-700" />
+                Stage 7B · 美国药品说明书（USPI）交互式红线挑错审校（含隐藏定量缺陷与洁净条款！）
+              </div>
+              <p className="mt-0.5 text-xs text-slate-600">
+                FDA 标审前夕，医学写作团队递交了 3 条核心 USPI 草案条款（Section 2.1 / 7.1 / 8.6-8.7）。请核对本分子真实物理参数（<span className="font-mono">fm={asset.physics.fmMajorPathway} · fe={asset.physics.feRenal} · fu={asset.physics.humanFu}</span>），逐条裁定<strong>直接核准</strong>还是<strong>标红修正定量错误</strong>！
+              </p>
+            </div>
+            <div className="grid gap-3 lg:grid-cols-3">
+              {uspiClauses.map((clause) => (
+                <div key={clause.id} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-bold text-indigo-800">{clause.sectionLabel}</div>
+                    <p className="rounded-lg bg-slate-50 p-2.5 font-mono text-[11px] leading-relaxed text-slate-800">
+                      {clause.draftTextEn}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(
+                      [
+                        { id: 'APPROVE_AS_WRITTEN' as UspiAuditAction, label: '核准原稿 (无误)' },
+                        { id: 'REDLINE_FIX_ERROR' as UspiAuditAction, label: '标红纠错 (有缺陷)' },
+                      ]
+                    ).map((btn) => (
+                      <button
+                        key={btn.id}
+                        type="button"
+                        onClick={() => setUspiActions((p) => ({ ...p, [clause.id]: btn.id }))}
+                        className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
+                          uspiActions[clause.id] === btn.id
+                            ? btn.id === 'REDLINE_FIX_ERROR'
+                              ? 'border-rose-600 bg-rose-600 text-white'
+                              : 'border-emerald-600 bg-emerald-600 text-white'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {btn.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="flex justify-end">
             <button
               onClick={() => {
                 setS7Out(evaluateStage7FdaIrs(s7Resp, stage7Irs));
+                setUspiOut(evaluateUspiRedlineAudit(uspiClauses, uspiActions));
                 setStep('STAGE_8');
               }}
               className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
             >
               <Sparkles className="h-4 w-4" />
-              提交全部 48h FDA IR 回复并揭晓终审 Action Letter 与模拟 USPI 标签！
+              提交全部 48h FDA IR + USPI 标审意见并揭晓终审 Action Letter！
             </button>
           </div>
         </div>
@@ -1518,6 +1739,24 @@ export const CampaignSimulatorView: React.FC = () => {
                 </div>
               )}
 
+              {uspiOut && (
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 text-xs text-indigo-950 space-y-1.5">
+                  <div>
+                    <strong>Stage 7B USPI 标审挑错成绩（{uspiOut.correctCount}/{uspiOut.totalClauses}）：</strong> {uspiOut.summaryZh}
+                  </div>
+                  {uspiOut.clauseAudits.map((ca) => (
+                    <div
+                      key={ca.id}
+                      className={`rounded-lg px-2.5 py-1.5 text-[11px] ${
+                        ca.isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'
+                      }`}
+                    >
+                      <strong>{ca.sectionLabel}：</strong> {ca.verdictZh}
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Cross-Stage Causal Inference Audit Trace */}
               {finalScorecard.evidenceState.causalChainTrace.length > 0 && (
                 <div className="rounded-xl border border-pharma-200 bg-pharma-50/40 p-3.5 space-y-2">
@@ -1557,13 +1796,23 @@ export const CampaignSimulatorView: React.FC = () => {
               <RevealRow label="最优目标剂量 vs 你的选择" value={`真值最优 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`} />
               <RevealRow label="总耗时 / 经费 / PMR" value={`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`} />
 
-              <button
-                onClick={rollNewSeed}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-xs font-bold text-white hover:bg-slate-800"
-              >
-                <Dices className="h-4 w-4 text-amber-300" />
-                开启新一局（切换 9 大原型或全新随机物理核心）
-              </button>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={handleExportReplay}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
+                >
+                  <Download className="h-4 w-4" />
+                  导出战报 JSON
+                </button>
+                <button
+                  onClick={rollNewSeed}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-3 text-xs font-bold text-white hover:bg-slate-800"
+                >
+                  <Dices className="h-4 w-4 text-amber-300" />
+                  开启新一局
+                </button>
+              </div>
             </div>
           </div>
         </div>

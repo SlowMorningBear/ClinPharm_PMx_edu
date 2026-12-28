@@ -2,8 +2,8 @@
 """
 Independent Python mathematical cross-verification script for PMx_edu.
 Verifies analytical formulas, unit conversions, ODE conservation/steady-state
-properties, and compares directly against ALL 28 TypeScript engine simulators
-(54 independent Python <-> TypeScript numerical cross-checks).
+properties, and compares directly against ALL 32 TypeScript engine simulators
+(64 independent Python <-> TypeScript numerical cross-checks).
 """
 
 import json
@@ -397,6 +397,71 @@ def verify_disease_prog_rtte_py(inp):
     return {"m24_delta": m24_delta, "active_rate": inp["baselineAnnualEventRate"] * hr}
 
 
+def verify_pbpk_tdi_py(inp):
+    kdeg_h = math.log(2.0) / inp["cyp3a4HalfLife_hr"]
+    kdeg_g = math.log(2.0) / 24.0
+    e_h, e_g = 1.0, 1.0
+    dt = 1.0
+    d14_end = 14 * 24
+    total_hr = 24 * 24
+    d14_aucr, d14_hep, w3_aucr = 1.0, 100.0, 1.0
+    def calc_aucr(eh, eg):
+        cl_r = max(0.04, 1.0 - inp["victimFmCyp3a4"] + inp["victimFmCyp3a4"] * eh)
+        fg = 1.0 / (1.0 + ((1.0 - inp["victimFgBaseline"]) / inp["victimFgBaseline"]) * eg)
+        return (fg / inp["victimFgBaseline"]) / cl_r
+    def deriv(e, kd, conc):
+        ind = (inp["emaxInduction"] * conc / (inp["ec50Ind_uM"] + conc)) if (conc > 0 and inp["emaxInduction"] > 0) else 0.0
+        tdi = (inp["kinact_perHr"] * conc / (inp["ki_uM"] + conc)) if (conc > 0 and inp["kinact_perHr"] > 0) else 0.0
+        return kd * (1.0 + ind) - (kd + tdi) * e
+    for hr in range(total_hr + 1):
+        ih = inp["inhibitorConc_uM"] if hr < d14_end else 0.0
+        ig = (inp["inhibitorConc_uM"] * 4.0) if hr < d14_end else 0.0
+        if hr == d14_end:
+            d14_aucr = calc_aucr(e_h, e_g)
+            d14_hep = e_h * 100.0
+        if hr == d14_end + 72:
+            w3_aucr = calc_aucr(e_h, e_g)
+        for_h = lambda x: deriv(x, kdeg_h, ih)
+        k1 = for_h(e_h); k2 = for_h(e_h+0.5*dt*k1); k3 = for_h(e_h+0.5*dt*k2); k4 = for_h(e_h+dt*k3)
+        e_h = max(0.01, e_h + (dt/6.0)*(k1+2*k2+2*k3+k4))
+        for_g = lambda x: deriv(x, kdeg_g, ig)
+        g1 = for_g(e_g); g2 = for_g(e_g+0.5*dt*g1); g3 = for_g(e_g+0.5*dt*g2); g4 = for_g(e_g+dt*g3)
+        e_g = max(0.01, e_g + (dt/6.0)*(g1+2*g2+2*g3+g4))
+    return {"d14_aucr": d14_aucr, "d14_hep": d14_hep, "w3_aucr": w3_aucr}
+
+
+def verify_joint_bm_os_py(inp):
+    h0 = 0.012
+    dt = 0.25
+    steps = int(36 / dt)
+    def eval_m(t, k):
+        return min(120.0, inp["baselineMProtein_gL"] * math.exp(inp["regrowthRate_perMo"]*t - (k / max(inp["resistanceRate_perMo"], 0.005))*(1.0 - math.exp(-inp["resistanceRate_perMo"]*t))))
+    ch_t, ch_c = 0.0, 0.0
+    nadir = inp["baselineMProtein_gL"]
+    m24_os = 100.0
+    for s in range(steps + 1):
+        mo = s * dt
+        mt = eval_m(mo, inp["drugKillRate_perMo"])
+        mc = eval_m(mo, inp["drugKillRate_perMo"] * 0.45)
+        nadir = min(nadir, mt)
+        if abs(mo - 24.0) < 0.01:
+            m24_os = math.exp(-ch_t) * 100.0
+        ch_t += h0 * math.exp(inp["hazardAlphaLink"] * mt) * dt
+        ch_c += h0 * math.exp(inp["hazardAlphaLink"] * mc) * dt
+    hr = max(0.25, min(1.2, ch_t / max(ch_c, 1e-4)))
+    naive_hr = max(0.15, hr * math.exp(-0.075 * inp["landmarkMonth"]))
+    return {"nadir": nadir, "m24_os": m24_os, "joint_hr": hr, "naive_hr": naive_hr}
+
+
+def verify_local_pbbm_py(inp):
+    jmax = (inp["testViscosityRatio"] ** -0.32) * (inp["testSolubilityRatio"] ** 0.85)
+    auc = (inp["testViscosityRatio"] ** -0.26) * (inp["testSolubilityRatio"] ** 0.85)
+    sig = math.sqrt(math.log(1.0 + (inp["ivptInterDonorCvPct"] / 100.0) ** 2))
+    se = math.sqrt(0.55 * (2.0 / max(inp["nDonorsPerArm"], 6))) * sig
+    z95 = 1.6448536269514722
+    return {"jmax": jmax, "auc": auc, "ci_lo": auc * math.exp(-z95 * se)}
+
+
 def main():
     test_vectors = {
         "tce": {
@@ -509,6 +574,27 @@ def main():
             "mechanism": "DISEASE_MODIFYING_SLOPE", "naturalSlopePerYear": 1.6,
             "drugEffectPct": 30.0, "delayedStartSwitchMonth": 12, "baselineAnnualEventRate": 15.0,
         },
+        "gof_clean": {
+            "structuralModel": "TWO_CMT", "absorptionModel": "ALAG_TRANSIT",
+            "residualModel": "PROPORTIONAL_COMBINED", "subpopModel": "MIXTURE_PM",
+        },
+        "gof_bad": {
+            "structuralModel": "ONE_CMT", "absorptionModel": "FIRST_ORDER",
+            "residualModel": "ADDITIVE", "subpopModel": "UNIMODAL",
+        },
+        "pbpk_tdi": {
+            "inhibitorConc_uM": 0.8, "kinact_perHr": 1.1, "ki_uM": 1.0,
+            "emaxInduction": 0.0, "ec50Ind_uM": 1.5, "cyp3a4HalfLife_hr": 36.0,
+            "victimFmCyp3a4": 0.85, "victimFgBaseline": 0.55,
+        },
+        "joint_os": {
+            "baselineMProtein_gL": 35.0, "drugKillRate_perMo": 0.55, "resistanceRate_perMo": 0.08,
+            "regrowthRate_perMo": 0.14, "hazardAlphaLink": 0.032, "landmarkMonth": 6,
+        },
+        "local_ivpt": {
+            "testViscosityRatio": 1.05, "testSolubilityRatio": 1.00, "stratumCorneumKp_cmHr": 0.002,
+            "ivptInterDonorCvPct": 36.0, "nDonorsPerArm": 28,
+        },
     }
 
     ts_runner = f"""
@@ -542,6 +628,10 @@ import {{
   simulateFribergMyelosuppression,
   evaluateDOptimalFimDesign,
   simulateDiseaseProgAndRtte,
+  evaluatePopPkGofDiagnostics,
+  simulatePbpkTdiAutoInduction,
+  simulateJointBiomarkerSurvival,
+  simulateLocalPbbmIvptVbe,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
@@ -574,6 +664,11 @@ console.log(JSON.stringify({{
   friberg: simulateFribergMyelosuppression(v.friberg),
   fim: evaluateDOptimalFimDesign(v.fim),
   dp_rtte: simulateDiseaseProgAndRtte(v.dp_rtte),
+  gof_clean: evaluatePopPkGofDiagnostics(v.gof_clean),
+  gof_bad: evaluatePopPkGofDiagnostics(v.gof_bad),
+  pbpk_tdi: simulatePbpkTdiAutoInduction(v.pbpk_tdi),
+  joint_os: simulateJointBiomarkerSurvival(v.joint_os),
+  local_ivpt: simulateLocalPbbmIvptVbe(v.local_ivpt),
 }}));
 """
     proc = subprocess.run(["npx", "tsx", "-e", ts_runner], capture_output=True, text=True, check=True)
@@ -724,6 +819,27 @@ console.log(JSON.stringify({{
     checks.append(("52. Disease-Modifying Delayed-Start M24 Delta", ts_out["dp_rtte"]["month24DelayedStartDelta"], py_dp["m24_delta"], 0.05))
     checks.append(("53. RTTE Active Annual Event Rate (/yr)", ts_out["dp_rtte"]["activeAnnualEventRate"], py_dp["active_rate"], 0.1))
 
+    # 29. Interactive PopPK GOF Diagnostics ($MIX + 2-CMT + Prop Error)
+    checks.append(("54. PopPK GOF Clean OFV < Bad Misspecified OFV", 1.0 if ts_out["gof_clean"]["ofv"] < ts_out["gof_bad"]["ofv"] - 100 else 0.0, 1.0, 0.01))
+    checks.append(("55. PopPK GOF Additive Funnel Ratio > Prop Funnel Ratio", 1.0 if ts_out["gof_bad"]["iwresFunnelRatio"] > ts_out["gof_clean"]["iwresFunnelRatio"] * 1.4 else 0.0, 1.0, 0.01))
+
+    # 30. Hepatic-Gut Dynamic PBPK + CYP3A4 TDI Washout
+    py_tdi = verify_pbpk_tdi_py(test_vectors["pbpk_tdi"])
+    checks.append(("56. PBPK TDI Day-14 Steady-State AUCR", ts_out["pbpk_tdi"]["day14Aucr"], py_tdi["d14_aucr"], 0.05))
+    checks.append(("57. PBPK TDI Day-14 Active Hepatic CYP3A4 (%)", ts_out["pbpk_tdi"]["day14ActiveHepaticCypPct"], py_tdi["d14_hep"], 0.15))
+    checks.append(("58. PBPK TDI Post-Stop 72h Residual AUCR (D17)", ts_out["pbpk_tdi"]["washoutDay3Aucr"], py_tdi["w3_aucr"], 0.05))
+
+    # 31. Joint Longitudinal Biomarker–Survival & Immortal Time Bias
+    py_jm = verify_joint_bm_os_py(test_vectors["joint_os"])
+    checks.append(("59. Joint Model M-Protein Nadir (g/L)", ts_out["joint_os"]["nadirMProtein_gL"], py_jm["nadir"], 0.15))
+    checks.append(("60. Joint Model 24-Month OS (%)", ts_out["joint_os"]["month24OsPct"], py_jm["m24_os"], 0.25))
+    checks.append(("61. Joint Model Unbiased OS HR", ts_out["joint_os"]["jointUnbiasedHr"], py_jm["joint_hr"], 0.02))
+
+    # 32. Locally Acting Dermal PBPK & Paired IVPT VBE
+    py_loc = verify_local_pbbm_py(test_vectors["local_ivpt"])
+    checks.append(("62. Dermal PBPK Paired IVPT J_max GMR", ts_out["local_ivpt"]["jmaxGmr"], py_loc["jmax"], 0.005))
+    checks.append(("63. Dermal PBPK Paired IVPT Dermis AUC 90% CI Low", ts_out["local_ivpt"]["aucCiLow"], py_loc["ci_lo"], 0.005))
+
     failed = 0
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
@@ -736,7 +852,7 @@ console.log(JSON.stringify({{
     if failed > 0:
         print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 28/28 simulators PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 32/32 simulators PASSED!")
 
 
 if __name__ == "__main__":

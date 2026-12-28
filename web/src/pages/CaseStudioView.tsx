@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -9,17 +9,20 @@ import {
   CheckCircle2,
   Clipboard,
   Code2,
+  Download,
   ExternalLink,
   FileText,
   FlaskConical,
   Mail,
   MessageSquare,
+  Play,
   Scale,
   ShieldCheck,
   Users,
 } from 'lucide-react';
 import type { CaseModule } from '@library/schema/schemas';
-import { CASES, GUIDANCES, PRECEDENTS } from '@web/data/libraryBundle';
+import { CASE_SUMMARIES } from '@web/data/libraryMeta';
+import { loadCaseById, loadVaultData, type VaultDataBundle } from '@web/data/libraryLoader';
 import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { MathFormula } from '@web/components/MathFormula';
@@ -55,10 +58,24 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   onToggleComplete,
   onBackToMap,
 }) => {
-  const item: CaseModule = useMemo(
-    () => CASES.find((c) => c.id === caseId) ?? CASES[0],
-    [caseId]
-  );
+  const [item, setItem] = useState<CaseModule | null>(null);
+  const [vault, setVault] = useState<VaultDataBundle | null>(null);
+  const [pyOutputByIdx, setPyOutputByIdx] = useState<Record<number, { running: boolean; text: string }>>({});
+
+  useEffect(() => {
+    let active = true;
+    setItem(null);
+    setPyOutputByIdx({});
+    loadCaseById(caseId).then((loaded) => {
+      if (active) setItem(loaded);
+    });
+    loadVaultData().then((v) => {
+      if (active) setVault(v);
+    });
+    return () => {
+      active = false;
+    };
+  }, [caseId]);
 
   const [act, setAct] = useState<number>(1);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
@@ -83,6 +100,29 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     setIssueLocked({});
   };
 
+  const relatedPrecedents = useMemo(
+    () =>
+      item && vault
+        ? vault.precedents.filter((p) => item.act4Resolution.relatedPrecedentIds.includes(p.id))
+        : [],
+    [item, vault]
+  );
+  const relatedGuidances = useMemo(
+    () =>
+      item && vault
+        ? vault.guidances.filter((g) => item.act4Resolution.relatedGuidanceIds.includes(g.id))
+        : [],
+    [item, vault]
+  );
+
+  if (!item) {
+    return (
+      <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
+        正在按需加载实战案例 {caseId} 全周期项目档案与定量引擎...
+      </div>
+    );
+  }
+
   const dossier = item.programDossier;
   const effectiveIssueId =
     activeIssueId && dossier?.lifecycleIssues.some((i) => i.issueId === activeIssueId)
@@ -94,15 +134,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     (decisionLocked ? 1 : 0) +
     (dossier?.lifecycleIssues.filter((i) => issueLocked[i.issueId]).length ?? 0);
 
-  const relatedPrecedents = useMemo(
-    () => PRECEDENTS.filter((p) => item.act4Resolution.relatedPrecedentIds.includes(p.id)),
-    [item]
-  );
-  const relatedGuidances = useMemo(
-    () => GUIDANCES.filter((g) => item.act4Resolution.relatedGuidanceIds.includes(g.id)),
-    [item]
-  );
-
   const isCompleted = completedCaseIds.includes(item.id);
   const selectedOption = item.act2Decision.options.find((o) => o.id === selectedOptionId);
 
@@ -110,6 +141,89 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     navigator.clipboard?.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1800);
+  };
+
+  const handleDownloadSnippet = (caseCode: string, language: string, idx: number, code: string) => {
+    const ext =
+      language === 'NONMEM'
+        ? 'ctl'
+        : language.startsWith('Python')
+        ? 'py'
+        : 'R';
+    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${caseCode}_model_${idx + 1}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRunPythonInBrowser = async (idx: number, code: string) => {
+    setPyOutputByIdx((p) => ({
+      ...p,
+      [idx]: { running: true, text: '正在按需加载 Pyodide Python WebAssembly 运行环境并执行脚本...' },
+    }));
+    try {
+      const win = window as unknown as {
+        loadPyodide?: (opts?: { indexURL?: string }) => Promise<{
+          runPythonAsync: (src: string) => Promise<unknown>;
+          loadPackage?: (pkgs: string[]) => Promise<void>;
+        }>;
+        __pmxPyodideInstance?: {
+          runPythonAsync: (src: string) => Promise<unknown>;
+          loadPackage?: (pkgs: string[]) => Promise<void>;
+        };
+      };
+      if (!win.loadPyodide) {
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error('无法连接 Pyodide CDN，请下载 .py 文件到本地运行。'));
+          document.head.appendChild(script);
+        });
+      }
+      if (!win.__pmxPyodideInstance && win.loadPyodide) {
+        win.__pmxPyodideInstance = await win.loadPyodide({
+          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/',
+        });
+      }
+      const py = win.__pmxPyodideInstance!;
+      if ((code.includes('numpy') || code.includes('scipy')) && py.loadPackage) {
+        const pkgs: string[] = [];
+        if (code.includes('numpy')) pkgs.push('numpy');
+        if (code.includes('scipy')) pkgs.push('scipy');
+        await py.loadPackage(pkgs);
+      }
+      const wrapped = `
+import io, sys
+_buf = io.StringIO()
+_old = sys.stdout
+sys.stdout = _buf
+try:
+${code
+  .split('\n')
+  .map((line) => '    ' + line)
+  .join('\n')}
+finally:
+    sys.stdout = _old
+_buf.getvalue()
+`;
+      const out = String(await py.runPythonAsync(wrapped));
+      setPyOutputByIdx((p) => ({
+        ...p,
+        [idx]: { running: false, text: out.trim() || '✅ 脚本执行完毕（无控制台标准输出）。' },
+      }));
+    } catch (err) {
+      setPyOutputByIdx((p) => ({
+        ...p,
+        [idx]: {
+          running: false,
+          text: `运行提示：${err instanceof Error ? err.message : String(err)}（可点击“下载脚本”在本地 Python 运行）`,
+        },
+      }));
+    }
   };
 
   return (
@@ -132,7 +246,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             className="max-w-xs sm:max-w-md rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm outline-none focus:border-pharma-500"
           >
             {CURRICULUM_TRACKS.map((track) => {
-              const trackCases = CASES.filter((c) => track.caseIds.includes(c.id));
+              const trackCases = CASE_SUMMARIES.filter((c) => track.caseIds.includes(c.id));
               if (trackCases.length === 0) return null;
               return (
                 <optgroup key={track.id} label={track.shortTitleZh}>
@@ -148,7 +262,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           </select>
 
           <div className="hidden lg:flex items-center gap-1">
-            {CASES.filter((c) => getTrackForCase(item.id).caseIds.includes(c.id)).map((c) => (
+            {CASE_SUMMARIES.filter((c) => getTrackForCase(item.id).caseIds.includes(c.id)).map((c) => (
               <button
                 key={c.id}
                 onClick={() => switchCase(c.id)}
@@ -611,29 +725,51 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <div className="mt-4 space-y-4">
               {item.act3Quantitative.codeSnippets.map((snip, idx) => (
                 <div key={idx} className="overflow-hidden rounded-xl border border-slate-200">
-                  <div className="flex items-center justify-between bg-slate-900 px-4 py-2.5 text-xs text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-2.5 text-xs text-white">
                     <div className="flex items-center gap-2">
                       <span className="rounded bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-300">
                         {snip.language}
                       </span>
                       <span className="font-semibold">{snip.title}</span>
                     </div>
-                    <button
-                      onClick={() => handleCopy(`code-${idx}`, snip.code)}
-                      className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
-                    >
-                      {copiedId === `code-${idx}` ? (
-                        <>
-                          <Check className="h-3 w-3 text-emerald-300" />
-                          已复制
-                        </>
-                      ) : (
-                        <>
-                          <Clipboard className="h-3 w-3" />
-                          复制代码
-                        </>
+                    <div className="flex items-center gap-1.5">
+                      {snip.language.startsWith('Python') && (
+                        <button
+                          type="button"
+                          disabled={pyOutputByIdx[idx]?.running}
+                          onClick={() => handleRunPythonInBrowser(idx, snip.code)}
+                          className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/40 hover:bg-emerald-500/30 disabled:opacity-50"
+                        >
+                          <Play className="h-3 w-3" />
+                          {pyOutputByIdx[idx]?.running ? '运行中...' : '浏览器在线运行 (WASM)'}
+                        </button>
                       )}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDownloadSnippet(item.id, snip.language, idx, snip.code)}
+                        className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
+                      >
+                        <Download className="h-3 w-3" />
+                        下载脚本
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(`code-${idx}`, snip.code)}
+                        className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
+                      >
+                        {copiedId === `code-${idx}` ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-300" />
+                            已复制
+                          </>
+                        ) : (
+                          <>
+                            <Clipboard className="h-3 w-3" />
+                            复制代码
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                   <div className="bg-slate-50 px-4 py-2 text-xs text-slate-600 border-b border-slate-200">
                     {snip.purposeZh}
@@ -641,6 +777,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   <pre className="overflow-x-auto bg-slate-950 p-4 font-mono text-xs leading-relaxed text-sky-100">
                     <code>{snip.code}</code>
                   </pre>
+                  {pyOutputByIdx[idx] && (
+                    <div className="border-t border-slate-800 bg-slate-900 p-3 font-mono text-[11px] text-emerald-300">
+                      <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Pyodide WebAssembly 实时输出
+                      </div>
+                      <pre className="whitespace-pre-wrap">{pyOutputByIdx[idx].text}</pre>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -862,9 +1006,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <button
             onClick={() => {
               if (!isCompleted) onToggleComplete(item.id);
-              const nextIdx = CASES.findIndex((c) => c.id === item.id) + 1;
-              if (nextIdx < CASES.length) {
-                switchCase(CASES[nextIdx].id);
+              const nextIdx = CASE_SUMMARIES.findIndex((c) => c.id === item.id) + 1;
+              if (nextIdx < CASE_SUMMARIES.length) {
+                switchCase(CASE_SUMMARIES[nextIdx].id);
               } else {
                 onBackToMap();
               }

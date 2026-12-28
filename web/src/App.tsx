@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import {
   BookMarked,
   Compass,
@@ -9,18 +9,33 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { DevelopmentPhase } from '@library/schema/schemas';
-import { CASES, GUIDANCES, VERIFICATION_LEDGER } from './data/libraryBundle';
+import { LIBRARY_COUNTS } from './data/libraryMeta';
 import type { TrackId } from './data/curriculumTracks';
 import { LifecycleMapView } from './pages/LifecycleMapView';
 import { CaseCatalogView } from './pages/CaseCatalogView';
-import { CampaignSimulatorView } from './pages/CampaignSimulatorView';
-import { CaseStudioView } from './pages/CaseStudioView';
-import { SandboxLabView } from './pages/SandboxLabView';
-import { KnowledgeVaultView } from './pages/KnowledgeVaultView';
+
+const CampaignSimulatorView = lazy(() =>
+  import('./pages/CampaignSimulatorView').then((m) => ({ default: m.CampaignSimulatorView }))
+);
+const CaseStudioView = lazy(() =>
+  import('./pages/CaseStudioView').then((m) => ({ default: m.CaseStudioView }))
+);
+const SandboxLabView = lazy(() =>
+  import('./pages/SandboxLabView').then((m) => ({ default: m.SandboxLabView }))
+);
+const KnowledgeVaultView = lazy(() =>
+  import('./pages/KnowledgeVaultView').then((m) => ({ default: m.KnowledgeVaultView }))
+);
 
 type NavTab = 'map' | 'catalog' | 'campaign' | 'studio' | 'sandbox' | 'vault';
 
 const STORAGE_KEY = 'pmx_edu_completed_cases_v1';
+
+const LazyFallback: React.FC = () => (
+  <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
+    正在按需加载模块数据与交互定量引擎...
+  </div>
+);
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<NavTab>('map');
@@ -102,7 +117,7 @@ export const App: React.FC = () => {
               active={tab === 'catalog'}
               onClick={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
               icon={FolderKanban}
-              label={`分类案例库 (${CASES.length})`}
+              label={`分类案例库 (${LIBRARY_COUNTS.cases})`}
             />
             <NavButton
               active={tab === 'campaign'}
@@ -152,18 +167,20 @@ export const App: React.FC = () => {
             onSelectCase={handleOpenCase}
           />
         )}
-        {tab === 'campaign' && <CampaignSimulatorView />}
-        {tab === 'studio' && (
-          <CaseStudioView
-            caseId={activeCaseId}
-            completedCaseIds={completedCaseIds}
-            onSelectCase={setActiveCaseId}
-            onToggleComplete={handleToggleComplete}
-            onBackToMap={() => setTab('catalog')}
-          />
-        )}
-        {tab === 'sandbox' && <SandboxLabView onOpenCase={handleOpenCase} />}
-        {tab === 'vault' && <KnowledgeVaultView />}
+        <Suspense fallback={<LazyFallback />}>
+          {tab === 'campaign' && <CampaignSimulatorView />}
+          {tab === 'studio' && (
+            <CaseStudioView
+              caseId={activeCaseId}
+              completedCaseIds={completedCaseIds}
+              onSelectCase={setActiveCaseId}
+              onToggleComplete={handleToggleComplete}
+              onBackToMap={() => setTab('catalog')}
+            />
+          )}
+          {tab === 'sandbox' && <SandboxLabView onOpenCase={handleOpenCase} />}
+          {tab === 'vault' && <KnowledgeVaultView />}
+        </Suspense>
       </main>
 
       <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
@@ -171,11 +188,11 @@ export const App: React.FC = () => {
           <div className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             <span>
-              PMx_edu — 本地权威知识库驱动 · {VERIFICATION_LEDGER.entries.length} 项独立核查记录保障（仅供临床药理教学与培训）
+              PMx_edu — 本地权威知识库驱动 · {LIBRARY_COUNTS.auditEntries} 项独立核查记录保障（仅供临床药理教学与培训）
             </span>
           </div>
           <span className="font-mono text-[11px] text-slate-400">
-            Waves 1–10 Complete ({CASES.length} Cases · 28 Simulators · War Room v3.5 · {GUIDANCES.length} Guidances)
+            Waves 1–11 Complete ({LIBRARY_COUNTS.cases} Cases · 32 Simulators · War Room v4.0 · {LIBRARY_COUNTS.guidances} Guidances)
           </span>
         </div>
       </footer>

@@ -322,6 +322,10 @@ import {
   simulateFribergMyelosuppression,
   evaluateDOptimalFimDesign,
   simulateDiseaseProgAndRtte,
+  evaluatePopPkGofDiagnostics,
+  simulatePbpkTdiAutoInduction,
+  simulateJointBiomarkerSurvival,
+  simulateLocalPbbmIvptVbe,
 } from '../web/src/engine/pkpdEngine';
 
 describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
@@ -511,5 +515,90 @@ describe('PMx_edu Wave 10 Core PMx Mastery Simulators (25–28)', () => {
     expect(symp.trueDiseaseModificationProven).toBe(false);
     expect(symp.month24DelayedStartDelta).toBeLessThan(0.05);
     expect(dm.activeAnnualEventRate).toBeLessThan(10);
+  });
+});
+
+describe('PMx_edu Wave 11 Advanced PMx Engines (29–32)', () => {
+  it('detects 1-CMT smile, additive funnel, and $MIX bimodality then resolves all diagnostics cleanly', () => {
+    const bad = evaluatePopPkGofDiagnostics({
+      structuralModel: 'ONE_CMT',
+      absorptionModel: 'FIRST_ORDER',
+      residualModel: 'ADDITIVE',
+      subpopModel: 'UNIMODAL',
+    });
+    const clean = evaluatePopPkGofDiagnostics({
+      structuralModel: 'TWO_CMT',
+      absorptionModel: 'ALAG_TRANSIT',
+      residualModel: 'PROPORTIONAL_COMBINED',
+      subpopModel: 'MIXTURE_PM',
+    });
+    expect(bad.etaBimodalDetected).toBe(true);
+    expect(bad.iwresFunnelRatio).toBeGreaterThan(2.0);
+    expect(clean.allDiagnosticsClean).toBe(true);
+    expect(clean.ofv).toBeLessThan(bad.ofv - 150);
+    expect(clean.iwresFunnelRatio).toBeLessThan(1.5);
+  });
+
+  it('proves hepatic-gut CYP3A4 TDI lingers >72h post-cessation governed by k_deg turnover', () => {
+    const tdi = simulatePbpkTdiAutoInduction({
+      inhibitorConc_uM: 0.8,
+      kinact_perHr: 1.1,
+      ki_uM: 1.0,
+      emaxInduction: 0.0,
+      ec50Ind_uM: 1.5,
+      cyp3a4HalfLife_hr: 36.0,
+      victimFmCyp3a4: 0.85,
+      victimFgBaseline: 0.55,
+    });
+    const ind = simulatePbpkTdiAutoInduction({
+      inhibitorConc_uM: 1.2,
+      kinact_perHr: 0.0,
+      ki_uM: 1.0,
+      emaxInduction: 8.0,
+      ec50Ind_uM: 1.0,
+      cyp3a4HalfLife_hr: 36.0,
+      victimFmCyp3a4: 0.85,
+      victimFgBaseline: 0.55,
+    });
+    expect(tdi.day14Aucr).toBeGreaterThan(5.0);
+    expect(tdi.washoutDay3Aucr).toBeGreaterThan(1.3);
+    expect(tdi.daysTo80PctRecovery).toBeGreaterThanOrEqual(3.0);
+    expect(ind.netRegime).toBe('NET_INDUCTION');
+    expect(ind.day14Aucr).toBeLessThan(0.3);
+  });
+
+  it('exposes immortal time bias inflation in naive responder HR relative to unbiased joint model HR', () => {
+    const res = simulateJointBiomarkerSurvival({
+      baselineMProtein_gL: 35,
+      drugKillRate_perMo: 0.55,
+      resistanceRate_perMo: 0.08,
+      regrowthRate_perMo: 0.14,
+      hazardAlphaLink: 0.032,
+      landmarkMonth: 6,
+    });
+    expect(res.jointUnbiasedHr).toBeLessThan(0.85);
+    expect(res.naiveImmortalBiasHr).toBeLessThan(res.jointUnbiasedHr);
+    expect(res.immortalBiasInflationPct).toBeGreaterThan(25);
+  });
+
+  it('rejects 1.55x high-viscosity topical gel in Dermal PBPK VBE and passes matched 1.05x batch with N=28 paired donors', () => {
+    const bad = simulateLocalPbbmIvptVbe({
+      testViscosityRatio: 1.55,
+      testSolubilityRatio: 0.92,
+      stratumCorneumKp_cmHr: 0.002,
+      ivptInterDonorCvPct: 38,
+      nDonorsPerArm: 12,
+    });
+    const good = simulateLocalPbbmIvptVbe({
+      testViscosityRatio: 1.05,
+      testSolubilityRatio: 1.0,
+      stratumCorneumKp_cmHr: 0.002,
+      ivptInterDonorCvPct: 36,
+      nDonorsPerArm: 28,
+    });
+    expect(bad.vbePass).toBe(false);
+    expect(good.vbePass).toBe(true);
+    expect(good.aucCiLow).toBeGreaterThanOrEqual(0.8);
+    expect(good.aucCiHigh).toBeLessThanOrEqual(1.25);
   });
 });

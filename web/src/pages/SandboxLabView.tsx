@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, FlaskConical, ShieldCheck } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
-import { CASES } from '@web/data/libraryBundle';
+import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import { ModalityPill } from '@web/components/Badges';
 
@@ -48,15 +48,19 @@ const SIM_CARDS: Array<{
   { type: 'friberg_myelosuppression', caseId: 'C56', category: 'ONC_DOSE', titleZh: 'Friberg 5 室半机理骨髓抑制 PK/PD 与间隔优化', modality: 'Small Molecule', descZh: 'RK4 实时求解 Prol→Tr1-3→Circ 反馈链，对比 Q14D/Q21D/Q28D 的 ANC 谷值与 Grade 4 风险。' },
   { type: 'doptimal_fim_design', caseId: 'C57', category: 'CNS_ID_CRAFT', titleZh: 'D-Optimal Fisher 信息矩阵（PopED/PFIM）采血优化', modality: 'Small Molecule', descZh: '精确求逆 3×3 FIM 矩阵，对比 Naive 3 点 vs D-Optimal 4 点 vs 10 点密集的 CL/V/Ka RSE%。' },
   { type: 'disease_prog_rtte', caseId: 'C58', category: 'CNS_ID_CRAFT', titleZh: '纵向疾病进展（延迟启动）与 RTTE 重复事件风险', modality: 'mAb', descZh: '直观拆解“疾病修饰斜率”与“对症偏移”在 M12 延迟启动后的收敛差异及 RTTE 风险比。' },
+  { type: 'poppk_gof_diagnostics', caseId: 'C61', category: 'CNS_ID_CRAFT', titleZh: 'PopPK 结构诊断排错实验室（GOF / $MIX / FFEM 森林图）', modality: 'Small Molecule', descZh: '亲手排查 1-CMT 微笑曲线、加和残差喇叭口、双峰 η_CL ($MIX) 并对比 SCM vs FFEM 临床相关区间。' },
+  { type: 'pbpk_tdi_autoinduction', caseId: 'C62', category: 'SAFETY_IMMUNO', titleZh: '肝肠动态 PBPK：CYP3A4 时间依赖灭活（TDI）与自诱导洗脱', modality: 'Small Molecule', descZh: '24 天耦合 RK4 ODE 求解肝/肠 CYP3A4 酶周转、TDI 停药 72h 残余抑制与先抑后诱净效应。' },
+  { type: 'joint_biomarker_survival', caseId: 'C63', category: 'ONC_DOSE', titleZh: '纵横联合模型（M-蛋白 → OS）与永生时间偏倚破局', modality: 'mAb', descZh: '同步拟合纵向 M-蛋白轨迹与总生存风险，直观暴露朴素应答者分析的永生时间偏倚夸大。' },
+  { type: 'local_pbbm_ivpt', caseId: 'C64', category: 'BRIDGE_BIOPHARM', titleZh: '局部皮肤 PBPK 与离体透皮（IVPT）虚拟生物等效（VBE）', modality: 'Small Molecule', descZh: '对标 FDA GDUFA 双氯芬酸凝胶先例，测算 Q3 黏度/活度与供体变异对真皮层 AUC 90% CI 影响。' },
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (28)' },
+  { id: 'ALL', label: '全部模拟器 (32)' },
   { id: 'FIH_NOVEL', label: 'FIH 与前沿模态 (5)' },
-  { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/TMDD (5)' },
-  { id: 'BRIDGE_BIOPHARM', label: '桥接、制剂与 LAI (5)' },
-  { id: 'SAFETY_IMMUNO', label: 'DDI、安全窗与 FcRn (6)' },
-  { id: 'CNS_ID_CRAFT', label: 'CNS、MBMA/FIM 与核心 PMx (7)' },
+  { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/联合OS (6)' },
+  { id: 'BRIDGE_BIOPHARM', label: '桥接、制剂与局部 VBE (6)' },
+  { id: 'SAFETY_IMMUNO', label: 'DDI/TDI-PBPK、安全与 FcRn (7)' },
+  { id: 'CNS_ID_CRAFT', label: 'GOF/FFEM、MBMA/FIM 与核心 PMx (8)' },
 ];
 
 export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> = ({
@@ -71,7 +75,7 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
   );
 
   const current = SIM_CARDS.find((s) => s.type === active) ?? SIM_CARDS[0];
-  const linkedCase = CASES.find((c) => c.id === current.caseId);
+  const linkedCase = CASE_SUMMARIES.find((c) => c.id === current.caseId);
 
   return (
     <div className="space-y-6">
@@ -82,15 +86,15 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
             Quantitative Pharmacology Interactive Sandbox
           </div>
           <h1 className="mt-1 text-xl font-bold text-slate-900">
-            定量药理与药代动力学交互模拟实验室（28 套双语言校验引擎）
+            定量药理与药代动力学交互模拟实验室（32 套双语言校验引擎）
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            按专题筛选并自由调节分子与临床参数，实时观察 PK/PD/MBMA/Friberg/FIM/Disease-Prog/TGI-OS/PTA/FcRn/M3-BLQ 曲线与 FDA 监管红线的动态响应。
+            按专题筛选并自由调节分子与临床参数，实时观察 PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS、局部皮肤 IVPT-VBE、MBMA、Friberg、FIM 与 RTTE 的动态响应。
           </p>
         </div>
         <div className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          54 项 Python ↔ TypeScript 数学交叉校验（28/28 引擎）+ 39 项单元与因果推理测试 100% 通过
+          64 项 Python ↔ TypeScript 数学交叉校验（32/32 引擎）+ 45 项单元与因果推理测试 100% 通过
         </div>
       </div>
 

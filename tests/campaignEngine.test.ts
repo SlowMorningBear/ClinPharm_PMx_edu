@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   ARCHETYPE_CATALOG,
+  buildCampaignReplaySnapshot,
   computeCampaignScorecard,
   deriveEvidenceState,
+  evaluatePortfolioTradeoff,
   evaluateStage1Fih,
   evaluateStage2SadMad,
   evaluateStage3PopPkLab,
@@ -10,11 +12,15 @@ import {
   evaluateStage5Optimus,
   evaluateStage6ClinPharm,
   evaluateStage7FdaIrs,
+  evaluateUspiRedlineAudit,
   generateCampaignAsset,
   generateStage7FdaIrs,
+  generateUspiRedlineClauses,
+  parseCampaignReplaySnapshot,
   simulateStage5DoseArms,
   type CohortConfounderCause,
   type PopPkModelSpec,
+  type UspiAuditAction,
 } from '../web/src/engine/campaignEngine';
 
 function buildOptimalPopPkSpec(b: CohortConfounderCause, c: CohortConfounderCause): PopPkModelSpec {
@@ -481,5 +487,84 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     expect(cleanMid.bayesianAssurancePct).toBeGreaterThan(sloppyMid.bayesianAssurancePct);
     expect(cleanMid.recommendedPhase3N).toBeLessThan(sloppyMid.recommendedPhase3N);
     expect(cleanMid.phase3PowerAtN400Pct).toBeGreaterThanOrEqual(cleanMid.bayesianAssurancePct);
+  });
+
+  it('11. War Room v4.0 USPI Section 2/7/8 Redline Audit rewards catching planted defects and penalizes missed label errors', () => {
+    const asset = generateCampaignAsset('ORAL_KINASE', 202604);
+    const s5 = evaluateStage5Optimus(
+      asset,
+      { selectedTier: 'MODIFIED', optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS' },
+      0
+    );
+    const clauses = generateUspiRedlineClauses(asset, s5);
+    expect(clauses).toHaveLength(3);
+    expect(clauses.some((c) => c.hasQuantitativeDefect)).toBe(true);
+
+    const perfectActions = Object.fromEntries(
+      clauses.map((c) => [c.id, c.hasQuantitativeDefect ? 'REDLINE_FIX_ERROR' : 'APPROVE_AS_WRITTEN'])
+    ) as Record<(typeof clauses)[number]['id'], UspiAuditAction>;
+    const rubberStampActions = Object.fromEntries(
+      clauses.map((c) => [c.id, 'APPROVE_AS_WRITTEN'])
+    ) as Record<(typeof clauses)[number]['id'], UspiAuditAction>;
+
+    const perfectRes = evaluateUspiRedlineAudit(clauses, perfectActions);
+    const sloppyRes = evaluateUspiRedlineAudit(clauses, rubberStampActions);
+    expect(perfectRes.correctCount).toBe(3);
+    expect(perfectRes.regTrustDelta).toBe(8);
+    expect(sloppyRes.missedDefects).toBeGreaterThanOrEqual(1);
+    expect(sloppyRes.regTrustDelta).toBeLessThan(0);
+  });
+
+  it('12. War Room v4.0 Portfolio Contention Mode & JSON Replay Export/Import round-trip integrity', () => {
+    const quantShare = evaluatePortfolioTradeoff('QUANT_MIDD_SHARE');
+    const hoard = evaluatePortfolioTradeoff('HOARD_FOR_LEAD');
+    expect(quantShare.portfolioNpvDeltaB).toBeGreaterThan(hoard.portfolioNpvDeltaB);
+    expect(quantShare.budgetDeltaM).toBeLessThan(0);
+
+    const asset = generateCampaignAsset('TOPO1_ADC', 991122);
+    const s5 = evaluateStage5Optimus(
+      asset,
+      { selectedTier: 'MID', optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS' },
+      0
+    );
+    const s6 = evaluateStage6ClinPharm(asset, {
+      ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK',
+      qtcStrategy: 'CQTC_WAIVER',
+      renalStrategy: 'UNBOUND_RENAL_POPPK',
+      hepaticStrategy: 'UNBOUND_HEPATIC_2026',
+      pediatricStrategy: 'ICH_E11A_ALLOMETRY_IPSP',
+      mrctStrategy: 'ICH_E17_UNIFIED_PGX',
+    });
+    const s7 = evaluateStage7FdaIrs({ IR_OCP_POPPK: 'STRONG_QUANT', IR_OCE_DOSE: 'STRONG_QUANT', IR_LABEL_NEGOTIATION: 'STRONG_QUANT' });
+    const score = computeCampaignScorecard({
+      asset,
+      stage1: null,
+      stage2: null,
+      stage3: null,
+      stage4: null,
+      stage5: s5,
+      stage6: s6,
+      stage7: s7,
+      portfolioOutcome: quantShare,
+      regulatoryTrust: 88,
+      clinOpsTrust: 85,
+      modelCredibility: 85,
+      totalMonths: 36,
+      totalBudgetM: 42,
+    });
+
+    const snap = buildCampaignReplaySnapshot({
+      asset,
+      difficulty: 'STANDARD',
+      startStage: 'STAGE_5_OPTIMUS_FILING',
+      portfolioMode: true,
+      scorecard: score,
+      portfolioOutcome: quantShare,
+    });
+    const parsed = parseCampaignReplaySnapshot(JSON.stringify(snap));
+    expect(parsed).not.toBeNull();
+    expect(parsed!.codeName).toBe(asset.physics.codeName);
+    expect(parsed!.overallScore).toBe(score.overallScore);
+    expect(parseCampaignReplaySnapshot('{"invalid":true}')).toBeNull();
   });
 });

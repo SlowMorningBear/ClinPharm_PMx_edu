@@ -1,10 +1,11 @@
 // ============================================================================
-// Quantitative Drug Development Campaign Simulator Engine v3.5 ("因果叠加定量模拟盘 · PMx 诊断升级版")
+// Quantitative Drug Development Campaign Simulator Engine v4.0 ("因果叠加 · PMx 诊断 · USPI 标审 · 组合博弈")
 // 9 Market-Competitor Archetypes (All 7 Modalities + Non-Oncology)
 // 8 Full Lifecycle Stages · Mutually Cross-Consistent Ground-Truth Physics Core
 // True Cross-Stage Compounding Evidence & Causal Inference State (Stage 1 -> 8)
 // Stage 3 PMx Diagnostics (κ Condition Number · η/ε-Shrinkage · NPDE · pcVPC · FOCE-I M1 vs SAEM+IMP M3)
 // Stage 5 Virtual Phase 3 CTS (Conditional Power vs Bayesian Assurance · Recommended Phase 3 N)
+// Stage 7B Interactive USPI Section 2/7/8.6-8.7 Redline Audit · Dual-Asset Portfolio Mode · JSON Replay Export
 // ============================================================================
 
 export type CampaignArchetypeId =
@@ -2742,6 +2743,8 @@ export function computeCampaignScorecard(params: {
   stage5: Stage5Outcome;
   stage6: Stage6Outcome;
   stage7: Stage7Outcome;
+  uspiAudit?: UspiRedlineOutcome | null;
+  portfolioOutcome?: PortfolioTradeoffOutcome | null;
   regulatoryTrust: number;
   clinOpsTrust: number;
   modelCredibility: number;
@@ -2757,6 +2760,8 @@ export function computeCampaignScorecard(params: {
     stage5,
     stage6,
     stage7,
+    uspiAudit,
+    portfolioOutcome,
     regulatoryTrust,
     clinOpsTrust,
     modelCredibility,
@@ -2792,7 +2797,15 @@ export function computeCampaignScorecard(params: {
   );
 
   const rawPeakB = Number(
-    Math.max(0.4, 2.2 + stage6.commercialNpvBonusB + stage7.npvBonusB + (stage5.selectedArm.tier === 'MODIFIED' ? 0.45 : stage5.selectedArm.tier === 'HIGH' ? -0.6 : 0.15)).toFixed(2)
+    Math.max(
+      0.4,
+      2.2 +
+        stage6.commercialNpvBonusB +
+        stage7.npvBonusB +
+        (uspiAudit?.npvBonusB ?? 0) +
+        (portfolioOutcome?.portfolioNpvDeltaB ?? 0) +
+        (stage5.selectedArm.tier === 'MODIFIED' ? 0.45 : stage5.selectedArm.tier === 'HIGH' ? -0.6 : 0.15)
+    ).toFixed(2)
   );
   const commercialValue = clamp((rawPeakB / 3.4) * 100);
 
@@ -2807,6 +2820,7 @@ export function computeCampaignScorecard(params: {
   const pmrCount =
     stage6.pmrCountAdded +
     stage7.pmrDelta +
+    (uspiAudit && uspiAudit.missedDefects > 0 ? uspiAudit.missedDefects : 0) +
     (stage4 && stage4.residualExposureBiasPct > 15 ? 1 : 0) +
     (stage5.selectedArm.tier === 'HIGH' ? 1 : 0) +
     (stage2?.unmitigatedShockFlag ? 1 : 0);
@@ -2920,4 +2934,307 @@ export function computeCampaignScorecard(params: {
     evidenceState,
     disciplineReviews,
   };
+}
+
+// ============================================================================
+// 10. War Room v4.0 — USPI Section 2/7/8 Interactive Label Redline Audit,
+//     Dual-Asset Portfolio Contention Mode & JSON Replay Serializer
+// ============================================================================
+
+export type UspiAuditAction = 'APPROVE_AS_WRITTEN' | 'REDLINE_FIX_ERROR';
+
+export interface UspiRedlineClause {
+  id: 'USPI_SEC2_DOSAGE' | 'USPI_SEC7_DDI' | 'USPI_SEC8_ORGAN';
+  sectionLabel: string;
+  draftTextEn: string;
+  hasQuantitativeDefect: boolean;
+  defectExplanationZh: string;
+  correctedTextEn: string;
+}
+
+export interface UspiRedlineOutcome {
+  totalClauses: number;
+  correctCount: number;
+  caughtDefects: number;
+  missedDefects: number;
+  falseAlarms: number;
+  regTrustDelta: number;
+  npvBonusB: number;
+  clauseAudits: Array<{
+    id: UspiRedlineClause['id'];
+    sectionLabel: string;
+    isCorrect: boolean;
+    verdictZh: string;
+  }>;
+  summaryZh: string;
+}
+
+export function generateUspiRedlineClauses(
+  asset: CampaignAsset,
+  stage5: Stage5Outcome
+): UspiRedlineClause[] {
+  const { physics, cmcProfile } = asset;
+  // Deterministic non-predictable defect allocation across the 3 clauses based on seed
+  const sec2Defective = physics.seed % 2 === 0;
+  const sec7Defective = (physics.seed >> 1) % 2 === 0 || !sec2Defective; // Ensure at least 1 real defect!
+  const sec8Defective = (physics.seed >> 2) % 2 === 1;
+
+  // Clause 1: Section 2.1 Recommended Dosage & Administration
+  const sec2Clean = `Section 2.1: The recommended dosage of ${physics.codeName} is ${stage5.selectedArm.doseLabel}.${
+    physics.route === 'PO'
+      ? ` Administer consistently per validated low-fat/fasted guidance (high-fat meal increases exposure ${cmcProfile.trueHighFatFoodMult}×).`
+      : ' Monitor patients during initial priming/loading cycles per Section 5.'
+  }`;
+  const sec2Flawed =
+    physics.route === 'PO'
+      ? `Section 2.1: The recommended dosage of ${physics.codeName} is ${stage5.selectedArm.doseLabel}. Take unconditionally with a high-fat meal or on an empty stomach without regard to food (ignore ${cmcProfile.trueHighFatFoodMult}× high-fat exposure jump).`
+      : `Section 2.1: Administer ${physics.codeName} directly at full target maintenance dose (${physics.trueOptimalDose_mg} ${physics.doseUnit}) on Day 1 without step-up priming or loading doses.`;
+
+  // Clause 2: Section 7.1 Drug Interactions
+  const highFm = physics.fmMajorPathway >= 0.45;
+  const sec7Clean = highFm
+    ? `Section 7.1: ${physics.codeName} is predominantly metabolized via CYP3A4/UGT (fm = ${physics.fmMajorPathway}). Avoid concomitant strong inhibitors or reduce dose by 50% per verified PBPK/clinical DDI table.`
+    : `Section 7.1: ${physics.codeName} is a ${physics.modalityLabel} with negligible CYP enzymatic clearance (fm = ${physics.fmMajorPathway}). No direct CYP3A4 inhibitor/inducer dose adjustments are required.`;
+  const sec7Flawed = highFm
+    ? `Section 7.1: Although fm = ${physics.fmMajorPathway}, no dose adjustment is required when co-administered with strong CYP3A4 inhibitors (itraconazole / ritonavir) based on static systemic R1 screening alone.`
+    : `Section 7.1: Contraindicate concomitant strong CYP3A4 inhibitors (ketoconazole, clarithromycin) with this ${physics.modalityLabel} (fm = ${physics.fmMajorPathway}) due to high hepatic CYP metabolic DDI risk.`;
+
+  // Clause 3: Section 8.6 / 8.7 Renal & Hepatic Impairment
+  const highBound = physics.humanFu < 0.15;
+  const highRenal = physics.feRenal >= 0.5;
+  const sec8Clean = highRenal
+    ? `Section 8.6 (Renal Impairment): Because renal excretion accounts for ${Math.round(physics.feRenal * 100)}% of clearance (fe = ${physics.feRenal}), adjust dose based on eGFR/CLcr in moderate-to-severe renal impairment.`
+    : highBound
+    ? `Section 8.7 (Hepatic Impairment): Because ${physics.codeName} is highly protein-bound (fu = ${physics.humanFu}), Child-Pugh B/C dosing recommendations are anchored strictly to unbound exposure (AUC_u) rather than Total AUC.`
+    : `Section 8.6/8.7 (Organ Impairment): Mild-to-moderate renal impairment (fe = ${physics.feRenal}) does not require dose modification based on PopPK covariate forest plot [0.80, 1.25].`;
+  const sec8Flawed = highRenal
+    ? `Section 8.6 (Renal Impairment): No dose adjustment is required in severe renal impairment (eGFR <30 mL/min) despite dominant renal clearance (fe = ${physics.feRenal}).`
+    : highBound
+    ? `Section 8.7 (Hepatic Impairment): Because Total Plasma AUC increased only 1.35× in Child-Pugh C cirrhosis, no hepatic dose adjustment is required (unbound fu = ${physics.humanFu} was not evaluated despite hypoalbuminemia).`
+    : `Section 8.6 (Renal Impairment): Reduce dose by 50% in mild renal impairment (eGFR 60–89 mL/min) even though fe_renal = ${physics.feRenal} and PopPK 90% CI sits within [0.80, 1.25].`;
+
+  return [
+    {
+      id: 'USPI_SEC2_DOSAGE',
+      sectionLabel: 'USPI Section 2.1 · 推荐剂量与给药方法',
+      draftTextEn: sec2Defective ? sec2Flawed : sec2Clean,
+      hasQuantitativeDefect: sec2Defective,
+      defectExplanationZh: sec2Defective
+        ? physics.route === 'PO'
+          ? `存在致命标审错误：高脂餐放大暴露达 ${cmcProfile.trueHighFatFoodMult}×，绝不可写“无视餐食随意服用”！`
+          : '存在致命标审错误：直接 Day 1 全量给药省略阶梯/负荷策略会诱发严重 CRS/毒性或欠暴露！'
+        : '条款定量表述准确，与验证的 rBA/食物效应或负荷策略完全一致，应予批准。',
+      correctedTextEn: sec2Clean,
+    },
+    {
+      id: 'USPI_SEC7_DDI',
+      sectionLabel: 'USPI Section 7.1 · 药物相互作用（DDI）',
+      draftTextEn: sec7Defective ? sec7Flawed : sec7Clean,
+      hasQuantitativeDefect: sec7Defective,
+      defectExplanationZh: sec7Defective
+        ? highFm
+          ? `存在致命标审错误：本分子 fm = ${physics.fmMajorPathway}（高代谢占比），合用强抑剂必导致显著 AUCR 飙升，绝不能写“无需调量”！`
+          : `存在致命标审错误：本分子为 ${physics.modalityLabel}（fm = ${physics.fmMajorPathway}），无直接 CYP3A4 代谢清除，乱加 CYP 禁用会无端误伤临床用药！`
+        : '条款准确匹配 ICH M12 与分子代谢通路 fm 物理属性，应予批准。',
+      correctedTextEn: sec7Clean,
+    },
+    {
+      id: 'USPI_SEC8_ORGAN',
+      sectionLabel: 'USPI Section 8.6 / 8.7 · 肝肾损伤特殊人群',
+      draftTextEn: sec8Defective ? sec8Flawed : sec8Clean,
+      hasQuantitativeDefect: sec8Defective,
+      defectExplanationZh: sec8Defective
+        ? highRenal
+          ? `存在致命标审错误：本分子肾排占比 fe = ${physics.feRenal}，重度肾损必须按 eGFR 调量！`
+          : highBound
+          ? `存在致命标审错误：高蛋白结合分子（fu = ${physics.humanFu}）在肝硬化低白蛋白下必须按游离 AUC_u 定标，不可单看总浓度 Total AUC！`
+          : '存在过度保守标审错误：fe_renal 极低且暴露 90% CI 落在 [0.80, 1.25]，轻度肾损绝不应盲目减半剂量！'
+        : '条款准确锚定游离暴露 AUC_u / 肾排比例与 FFEM 等效区间，应予批准。',
+      correctedTextEn: sec8Clean,
+    },
+  ];
+}
+
+export function evaluateUspiRedlineAudit(
+  clauses: UspiRedlineClause[],
+  actions: Record<UspiRedlineClause['id'], UspiAuditAction>
+): UspiRedlineOutcome {
+  let correctCount = 0;
+  let caughtDefects = 0;
+  let missedDefects = 0;
+  let falseAlarms = 0;
+  const clauseAudits: UspiRedlineOutcome['clauseAudits'] = [];
+
+  for (const c of clauses) {
+    const act = actions[c.id] ?? 'APPROVE_AS_WRITTEN';
+    const shouldRedline = c.hasQuantitativeDefect;
+    const didRedline = act === 'REDLINE_FIX_ERROR';
+    const isCorrect = shouldRedline === didRedline;
+    if (isCorrect) {
+      correctCount++;
+      if (shouldRedline) caughtDefects++;
+    } else if (shouldRedline && !didRedline) {
+      missedDefects++;
+    } else {
+      falseAlarms++;
+    }
+    clauseAudits.push({
+      id: c.id,
+      sectionLabel: c.sectionLabel,
+      isCorrect,
+      verdictZh: isCorrect
+        ? shouldRedline
+          ? `✅ 成功拦截并修正缺陷！${c.defectExplanationZh}`
+          : `✅ 正确核准洁净条款！${c.defectExplanationZh}`
+        : shouldRedline
+        ? `🚨 漏查致命 USPI 定量错误！${c.defectExplanationZh}`
+        : `⚠️ 误判健康条款（过度标红）：${c.defectExplanationZh}`,
+    });
+  }
+
+  const regTrustDelta = correctCount === 3 ? 8 : -6 * missedDefects - 2 * falseAlarms;
+  const npvBonusB = Number((correctCount === 3 ? 0.2 : -0.25 * missedDefects).toFixed(2));
+  const summaryZh =
+    correctCount === 3
+      ? '🏆 USPI 标审满分通关（3/3）！精准拦截全部定量错误且未误伤健康条款，赢得 FDA Labeling Team 高度信任（+8 监管信任 / +$0.2B 标签净值）！'
+      : missedDefects > 0
+      ? `🚨 USPI 标审漏放了 ${missedDefects} 处严重定量错误，将在终审触发标签缺陷修订与 PMR 风险！`
+      : `⚠️ 未漏查严重错误，但有 ${falseAlarms} 处健康条款被误判标红（轻微拖慢标审沟通）。`;
+
+  return {
+    totalClauses: clauses.length,
+    correctCount,
+    caughtDefects,
+    missedDefects,
+    falseAlarms,
+    regTrustDelta,
+    npvBonusB,
+    clauseAudits,
+    summaryZh,
+  };
+}
+
+export type PortfolioAllocationChoice =
+  | 'QUANT_MIDD_SHARE'
+  | 'HOARD_FOR_LEAD'
+  | 'SPLIT_EVENLY_DELAY_BOTH';
+
+export interface PortfolioTradeoffOutcome {
+  choice: PortfolioAllocationChoice;
+  monthsDelta: number;
+  budgetDeltaM: number;
+  clinOpsTrustDelta: number;
+  portfolioNpvDeltaB: number;
+  summaryZh: string;
+}
+
+export function evaluatePortfolioTradeoff(
+  choice: PortfolioAllocationChoice
+): PortfolioTradeoffOutcome {
+  if (choice === 'QUANT_MIDD_SHARE') {
+    return {
+      choice,
+      monthsDelta: 0,
+      budgetDeltaM: -1.5,
+      clinOpsTrustDelta: 10,
+      portfolioNpvDeltaB: 0.35,
+      summaryZh:
+        '✅ VP 组合治理典范：在双管线共用生物分析与 D-Optimal 交错稀疏采样（砍减 40% 冗余采血量），两条重磅管线零延误同步达标，净省 $1.5M 并提升组合 NPV +$0.35B！',
+    };
+  }
+  if (choice === 'HOARD_FOR_LEAD') {
+    return {
+      choice,
+      monthsDelta: 0,
+      budgetDeltaM: 1.0,
+      clinOpsTrustDelta: -12,
+      portfolioNpvDeltaB: -0.4,
+      summaryZh:
+        '⚠️ 本位主义抢占资源：虽保住本管线进度，但强行抽空兄弟管线 CRO 团队导致其延误 9 个月、触发高管与跨部门信任骤降（组合 NPV -$0.40B）！',
+    };
+  }
+  return {
+    choice,
+    monthsDelta: 4.0,
+    budgetDeltaM: 2.0,
+    clinOpsTrustDelta: 2,
+    portfolioNpvDeltaB: -0.15,
+    summaryZh:
+      '⚠️ 平均主义双双延期：未用 MIDD 减负而机械五五拆分资源，导致双管线齐延 4 个月并多耗 $2.0M。',
+  };
+}
+
+export interface CampaignReplaySnapshot {
+  schemaVersion: 'WAR_ROOM_V4';
+  exportedAt: string;
+  archetype: CampaignArchetypeId;
+  difficulty: CampaignDifficulty;
+  startStage: CampaignStartStage;
+  portfolioMode: boolean;
+  seed: number;
+  codeName: string;
+  overallScore: number;
+  letterGrade: CampaignFinalScorecard['letterGrade'];
+  verdict: FdaVerdict;
+  verdictTitleZh: string;
+  peakSalesEstimateB: number;
+  totalMonths: number;
+  totalBudgetM: number;
+  pmrCount: number;
+  uspiAuditSummaryZh?: string;
+  portfolioSummaryZh?: string;
+  causalChainTrace: CampaignEvidenceState['causalChainTrace'];
+  uspiLabelSnippetEn: string;
+}
+
+export function buildCampaignReplaySnapshot(params: {
+  asset: CampaignAsset;
+  difficulty: CampaignDifficulty;
+  startStage: CampaignStartStage;
+  portfolioMode: boolean;
+  scorecard: CampaignFinalScorecard;
+  uspiAudit?: UspiRedlineOutcome | null;
+  portfolioOutcome?: PortfolioTradeoffOutcome | null;
+}): CampaignReplaySnapshot {
+  return {
+    schemaVersion: 'WAR_ROOM_V4',
+    exportedAt: new Date().toISOString(),
+    archetype: params.asset.physics.archetype,
+    difficulty: params.difficulty,
+    startStage: params.startStage,
+    portfolioMode: params.portfolioMode,
+    seed: params.asset.physics.seed,
+    codeName: params.asset.physics.codeName,
+    overallScore: params.scorecard.overallScore,
+    letterGrade: params.scorecard.letterGrade,
+    verdict: params.scorecard.verdict,
+    verdictTitleZh: params.scorecard.verdictTitleZh,
+    peakSalesEstimateB: params.scorecard.peakSalesEstimateB,
+    totalMonths: params.scorecard.totalMonths,
+    totalBudgetM: params.scorecard.totalBudgetM,
+    pmrCount: params.scorecard.pmrCount,
+    uspiAuditSummaryZh: params.uspiAudit?.summaryZh,
+    portfolioSummaryZh: params.portfolioOutcome?.summaryZh,
+    causalChainTrace: params.scorecard.evidenceState.causalChainTrace,
+    uspiLabelSnippetEn: params.scorecard.uspiLabelSnippetEn,
+  };
+}
+
+export function parseCampaignReplaySnapshot(rawJson: string): CampaignReplaySnapshot | null {
+  try {
+    const obj = JSON.parse(rawJson);
+    if (
+      !obj ||
+      obj.schemaVersion !== 'WAR_ROOM_V4' ||
+      typeof obj.seed !== 'number' ||
+      typeof obj.codeName !== 'string' ||
+      typeof obj.overallScore !== 'number' ||
+      !Array.isArray(obj.causalChainTrace)
+    ) {
+      return null;
+    }
+    return obj as CampaignReplaySnapshot;
+  } catch {
+    return null;
+  }
 }

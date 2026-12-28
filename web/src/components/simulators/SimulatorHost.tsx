@@ -32,6 +32,12 @@ import {
   FribergMyeloSimulator,
   MbmaBenchmarkSimulator,
 } from './PmxMasterySimulatorsPack';
+import {
+  JointBiomarkerSurvivalSimulator,
+  LocalPbbmIvptSimulator,
+  PbpkTdiAutoInductionSimulator,
+  PopPkGofDiagnosticsSimulator,
+} from './AdvancedPmxSimulatorsPack';
 
 export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
   switch (type) {
@@ -91,5 +97,13 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
       return <DOptimalFimSimulator />;
     case 'disease_prog_rtte':
       return <DiseaseProgRtteSimulator />;
+    case 'poppk_gof_diagnostics':
+      return <PopPkGofDiagnosticsSimulator />;
+    case 'pbpk_tdi_autoinduction':
+      return <PbpkTdiAutoInductionSimulator />;
+    case 'joint_biomarker_survival':
+      return <JointBiomarkerSurvivalSimulator />;
+    case 'local_pbbm_ivpt':
+      return <LocalPbbmIvptSimulator />;
   }
 };

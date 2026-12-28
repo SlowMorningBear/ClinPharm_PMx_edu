@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   ExternalLink,
@@ -8,12 +8,7 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import {
-  GUIDANCES,
-  PLAYBOOKS,
-  PRECEDENTS,
-  VERIFICATION_LEDGER,
-} from '@web/data/libraryBundle';
+import { loadVaultData, type VaultDataBundle } from '@web/data/libraryLoader';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 
 type VaultTab = 'guidances' | 'precedents' | 'playbooks' | 'audit';
@@ -21,12 +16,23 @@ type VaultTab = 'guidances' | 'precedents' | 'playbooks' | 'audit';
 export const KnowledgeVaultView: React.FC = () => {
   const [tab, setTab] = useState<VaultTab>('guidances');
   const [query, setQuery] = useState('');
+  const [vault, setVault] = useState<VaultDataBundle | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadVaultData().then((data) => {
+      if (active) setVault(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const q = query.trim().toLowerCase();
 
   const filteredGuidances = useMemo(
     () =>
-      GUIDANCES.filter(
+      (vault?.guidances ?? []).filter(
         (g) =>
           !q ||
           g.code.toLowerCase().includes(q) ||
@@ -34,12 +40,12 @@ export const KnowledgeVaultView: React.FC = () => {
           g.titleZh.toLowerCase().includes(q) ||
           g.summaryZh.toLowerCase().includes(q)
       ),
-    [q]
+    [vault, q]
   );
 
   const filteredPrecedents = useMemo(
     () =>
-      PRECEDENTS.filter(
+      (vault?.precedents ?? []).filter(
         (p) =>
           !q ||
           p.drugName.toLowerCase().includes(q) ||
@@ -48,20 +54,28 @@ export const KnowledgeVaultView: React.FC = () => {
           p.indication.toLowerCase().includes(q) ||
           p.modality.toLowerCase().includes(q)
       ),
-    [q]
+    [vault, q]
   );
 
   const filteredPlaybooks = useMemo(
     () =>
-      PLAYBOOKS.filter(
+      (vault?.playbooks ?? []).filter(
         (pb) =>
           !q ||
           pb.group.toLowerCase().includes(q) ||
           pb.titleZh.toLowerCase().includes(q) ||
           pb.missionOverlapZh.toLowerCase().includes(q)
       ),
-    [q]
+    [vault, q]
   );
+
+  if (!vault) {
+    return (
+      <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
+        正在按需加载权威法规指南、FDA 审评先例与审计台账...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -93,25 +107,25 @@ export const KnowledgeVaultView: React.FC = () => {
             active={tab === 'guidances'}
             onClick={() => setTab('guidances')}
             icon={Scale}
-            label={`FDA / ICH 指南 (${GUIDANCES.length})`}
+            label={`FDA / ICH 指南 (${vault.guidances.length})`}
           />
           <VaultTabBtn
             active={tab === 'precedents'}
             onClick={() => setTab('precedents')}
             icon={BookOpen}
-            label={`真实 FDA 审评先例 (${PRECEDENTS.length})`}
+            label={`真实 FDA 审评先例 (${vault.precedents.length})`}
           />
           <VaultTabBtn
             active={tab === 'playbooks'}
             onClick={() => setTab('playbooks')}
             icon={Users}
-            label={`跨部门实战手册 (${PLAYBOOKS.length})`}
+            label={`跨部门实战手册 (${vault.playbooks.length})`}
           />
           <VaultTabBtn
             active={tab === 'audit'}
             onClick={() => setTab('audit')}
             icon={FileCheck2}
-            label={`严谨复核审计台账 (${VERIFICATION_LEDGER.entries.length})`}
+            label={`严谨复核审计台账 (${vault.ledger.entries.length})`}
           />
         </div>
       </div>
@@ -289,10 +303,10 @@ export const KnowledgeVaultView: React.FC = () => {
                 <ShieldCheck className="h-5 w-5 text-emerald-600" />
                 四重严谨复核审计台账 (Verification Audit Ledger)
               </div>
-              <p className="mt-1 text-xs text-slate-600">{VERIFICATION_LEDGER.policySummary}</p>
+              <p className="mt-1 text-xs text-slate-600">{vault.ledger.policySummary}</p>
             </div>
             <span className="font-mono text-xs text-slate-500">
-              Last Updated: {VERIFICATION_LEDGER.lastUpdated}
+              Last Updated: {vault.ledger.lastUpdated}
             </span>
           </div>
 
@@ -308,7 +322,7 @@ export const KnowledgeVaultView: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {VERIFICATION_LEDGER.entries.map((entry) => (
+                {vault.ledger.entries.map((entry) => (
                   <tr key={entry.itemId} className="hover:bg-slate-50/70">
                     <td className="px-3 py-2.5 font-mono font-bold text-slate-900">
                       {entry.itemId}

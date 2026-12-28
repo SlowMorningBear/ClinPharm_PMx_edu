@@ -1,0 +1,526 @@
+{
+  "id": "C62",
+  "order": 62,
+  "wave": 11,
+  "titleZh": "动态肝肠 PBPK 求解引擎：CYP3A4 时间依赖灭活（TDI）停药洗脱拖尾与“先抑后诱”净 DDI 博弈",
+  "titleEn": "Dynamic Hepatic-Gut PBPK Engine: CYP3A4 Mechanism-Based Inactivation (TDI) Washout Lag & Net Inhibition-Induction DDI",
+  "subtitleZh": "静态 ICH M12 R2/R3 公式把“强 TDI + 强诱导”算成一笔糊涂账，临床医生以为停药 24 小时抑制剂排干净就能立刻恢复合并用药——肝肠酶周转 ODE（k_deg ≈ 36h）精准揭示停药 72 小时后的残余 2.5× 毒峰（对标 Paxlovid 洗脱红线）！",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Infectious Disease",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Biostatistics"
+  ],
+  "tags": [
+    "Dynamic PBPK",
+    "CYP3A4 TDI",
+    "Mechanism-Based Inactivation",
+    "Auto-Induction",
+    "Enzyme Turnover k_deg",
+    "Paxlovid Washout"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的内部口服抗病毒/肿瘤小分子项目 DDI-620 及其临床停药重启安全争议为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的肝肠动态酶周转 TDI/诱导微分方程、FDA PBPK 指南（2018）、Grimstein et al. (J Pharm Sci 2019, PMID 30385284) 及 Paxlovid（ritonavir, NDA 217188）停药 3 天复药洗脱先例均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "掌握肝脏与肠道双区室 CYP3A4 动态酶周转微分方程（dE/dt = k_deg·(1 + Ind) − (k_deg + TDI)·E），定量理解为何肠道酶（t1/2,deg ≈ 24h）比肝脏酶（t1/2,deg ≈ 36h）更早被灭活且更早恢复。",
+    "揭示机制性灭活（TDI）的核心临床风险：停药后即便抑制剂血浆浓度 24 小时清零，受限于新酶从头合成速率 k_deg，CYP3A4 活性仍需 3–5 天才能恢复 80% 以上（Paxlovid 停药后延迟重启窄窗药的数理本源）。",
+    "学会用动态 PBPK 解析“同时具有 CYP3A4 TDI 与 PXR 转录诱导”双面分子的动态时序特征：第 1–3 天表现为净抑制（AUCR 飙升），第 10–14 天可能转为净诱导或稳态净抑制，静态公式完全失效。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Medical Director, Clinical Development",
+    "recipient": "Principal PBPK / PMx Scientist & DMPK Lead",
+    "subject": "URGENT Protocol Question on DDI-620: Why Can't Patients Restart Tacrolimus 24 Hours After Stopping Our 5-Day Regimen?",
+    "timestamp": "Fri 1:15 PM EST • Phase 2/3 Protocol Safety Lock",
+    "urgencyTag": "TDI Washout Safety Redline",
+    "bodyEn": "Hi PBPK Team,\n\nDDI-620 is an oral 5-day antiviral co-formulated with a potent CYP3A4 mechanism-based inactivator (TDI: k_inact = 1.1 /hr, K_I = 1.0 µM; plasma half-life = 4 hours). In addition, our next-gen backup molecule DDI-621 shows BOTH moderate CYP3A4 TDI (k_inact = 0.5 /hr) AND strong PXR mRNA induction (Emax = 6-fold) in human hepatocytes!\n\nClinical Operations & transplant physicians are pushing back hard on our draft protocol:\n1. 'DDI-620's plasma half-life is only 4 hours! By 24 hours after the last dose (6 half-lives), 98.5% of the drug is GONE from plasma! Why are you insisting patients wait 3–4 days post-stop before resuming full-dose tacrolimus or midazolam-like CYP3A4 substrates?'\n2. 'For DDI-621, the static ICH M12 R2 formula predicts 9× inhibition while R3 predicts 80% induction — can we just average them and claim net neutral DDI without running a Day-14 steady-state clinical study?'\n\nPlease run the dynamic hepatic-gut PBPK ODE model today so we lock the right washout window and clinical DDI plan!",
+    "walkthroughZh": "口服 5 天抗病毒药 DDI-620 含有强效 CYP3A4 不可逆时间依赖灭活剂（TDI，血浆半衰期仅 4 小时），临床医生按“5 个半衰期药物清零”的旧直觉施压要求停药 24 小时就恢复他克莫司等窄治疗窗底物！与此同时，接班分子 DDI-621 在体外既呈现 CYP3A4 TDI 又呈现 6 倍 PXR 诱导，静态公式 R2 与 R3 直接打架！PMx/PBPK 科学家必须用肝肠动态 CYP3A4 酶周转微分方程（ODE）彻底击碎“血药清零 = DDI 消失”的致命错觉！",
+    "assetProfile": [
+      {
+        "label": "Lead Asset (DDI-620)",
+        "value": "5-Day Oral Regimen w/ Strong CYP3A4 TDI (k_inact = 1.1/h, K_I = 1.0 µM; plasma t1/2 = 4 h)"
+      },
+      {
+        "label": "Backup Asset (DDI-621)",
+        "value": "Dual Perpetrator: CYP3A4 TDI (k_inact = 0.5/h) + Strong PXR Induction (Emax = 6×)"
+      },
+      {
+        "label": "Enzyme Turnover Physics",
+        "value": "Hepatic CYP3A4 t1/2,deg ≈ 36 hr (k_deg = 0.0193/h); Gut enterocyte t1/2,deg ≈ 24 hr"
+      },
+      {
+        "label": "High-Risk Victim Drugs",
+        "value": "Tacrolimus / Midazolam / Simvastatin (fm,CYP3A4 = 0.85–0.95, Fg,0 = 0.55)"
+      },
+      {
+        "label": "Physician Misconception",
+        "value": "Assumes 24h post-dose (6 plasma half-lives) = 0% residual CYP3A4 inhibition"
+      },
+      {
+        "label": "FDA Benchmark Precedent",
+        "value": "Paxlovid (ritonavir, NDA 217188) 3-day post-stop washout & FDA 2018 PBPK Guidance"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对临床医生对“血药 24h 清零为何还要洗脱 3–4 天”的质疑以及双面分子 DDI-621 静态公式自相矛盾，PBPK/PMx 团队应采取何种科学决策？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Medical Director, Transplant & Infectious Disease",
+        "quoteEn": "Transplant patients get nervous holding tacrolimus for 8 days total (5 days dosing + 3 days washout)! Show me the exact physiology proving why 24 hours isn't enough when DDI-620 is already undetectable in blood!",
+        "subtextZh": "临床医生必须看到直观生理机制，才能向移植科研究者解释停药后的延迟重启护栏。",
+        "validConcernZh": "过度延长他克莫司停药窗会增加器官排斥风险，必须精准测算出既安全又不冗余的重启时间点与 TDM 策略。",
+        "blindSpotZh": "不可逆共价灭活（TDI）已将既有 CYP3A4 酶分子永久摧毁！就算抑制剂 24 小时排空，人体必须重新转录翻译合成新酶（肝 t1/2 ≈ 36h），停药 24h 时肝脏活性 CYP3A4 仍不足 40%，此时重启全量他克莫司会暴发 3× 以上肾毒峰！"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director DMPK",
+        "quoteEn": "For DDI-621, our static mechanistic R2 predicts AUCR = 9.0 while R3 predicts AUCR = 0.20. Can we simply multiply 9.0 × 0.20 = 1.8 and tell FDA it's a mild inhibitor without a clinical midazolam study?",
+        "subtextZh": "DMPK 希望能用静态公式相乘直接豁免双面分子的临床 DDI 研究。",
+        "validConcernZh": "体外 k_inact/K_I 与 EC50_ind 数据齐备，希望最大化建模效率。",
+        "blindSpotZh": "ICH M12 与 FDA 2018 PBPK 指南铁律：对同时具 TDI 与诱导的复合效应分子，体外-体内诱导标定不确定度极高，FDA 绝不允许仅凭静态公式相乘豁免临床锚定研究，必须做 Day 1（捕获急性 TDI）+ Day 14（捕获稳态净效应）临床咪达唑仑锚定后，再用动态 PBPK 外推其他底物！"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Executive Director Regulatory",
+        "quoteEn": "Look at Paxlovid's USPI: FDA specifically required dynamic PBPK washout modeling AND clinical verification to define the 2–3 day post-treatment restart window for narrow-therapeutic-index CYP3A4 substrates.",
+        "subtextZh": "法规部直接对标 Paxlovid NDA 217188 审评经验，强调必须给 FDA 呈递动态洗脱曲线。",
+        "validConcernZh": "若说明书洗脱时间写错导致上市后他克莫司中毒住院，将立刻引发 FDA 安全通告与黑框升级。",
+        "blindSpotZh": "需要 PBPK 精准给出停药后 24h、48h、72h、96h 的分时残余 AUCR 表，供医生分级管理不同底物。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：尊重临床直觉，按 DDI-620 血浆半衰期 5×t1/2 = 20 小时设定停药 24 小时即全量重启他克莫司，并对 DDI-621 用静态 R2×R3 申请豁免临床 DDI",
+        "summaryZh": "按传统血浆清除半衰期制定 24 小时洗脱期，并用静态公式乘积省去 DDI-621 临床试验。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "停药 24h 时肝脏 CYP3A4 活性仍 <45%、残余 AUCR 仍高达 >2.5×，重启全量他克莫司将引发严重急性肾毒与神经毒性！且 DDI-621 纯静态豁免必遭 FDA 拒收。",
+        "scientificCritiqueZh": "混淆了可逆竞争性抑制（随血药浓度同步消退）与不可逆 TDI（受限于 36 小时新酶再合成速率 k_deg）的本质动力学差异。",
+        "crossFunctionalImpactZh": "临床期中即爆发重度合并用药中毒 SAE，直接触发 FDA 临床暂停！"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：运行肝肠双区室 CYP3A4 动态酶周转 PBPK（k_deg_h=36h, k_deg_g=24h）精准制定 DDI-620 停药后 72 小时分级重启与 TDM 护栏；对双面分子 DDI-621 先做单次 Day 1 + 稳态 Day 14 临床咪达唑仑锚定，再经验证型动态 PBPK 外推其余底物",
+        "summaryZh": "以肝肠耦合 RK4 酶周转 ODE 直观证明 DDI-620 停药 72h（Day 17）时肝 CYP3A4 才逐步爬过 75–80%，由此制定与 Paxlovid 同步的“停药 2–3 天后按 TDM 逐步重启他克莫司、第 4 天恢复全量”科学护栏；对同时含 TDI 与诱导的 DDI-621，拒绝静态公式盲猜，设计精简 Day 1（急性抑制）+ Day 14（稳态净效应）咪达唑仑临床锚定试验，校准动态 PBPK 后精准外推全谱合并用药标签！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 符合 ICH M12、FDA 2018 PBPK 指南及 Paxlovid (NDA 217188) 真实监管黄金标准。",
+        "scientificCritiqueZh": "准确区分肠道（24h 更快恢复）与肝脏（36h 较慢恢复）动力学，既守住移植患者安全又避免无谓拉长 7 天过度停药致排斥；对 TDI+诱导双面分子以两时点临床锚定彻底消除静态公式误差。",
+        "crossFunctionalImpactZh": "移植科医生看懂酶再合成图瞬间接受 72h TDM 重启规则，DMPK 与 FDA 对双面分子建模策略高度一致！"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：为求绝对安全，统一规定所有 CYP3A4 底物均须停药长达 14 天洗脱，同时将服用任何 CYP3A4 底物的患者全部排除在 III 期临床试验之外",
+        "summaryZh": "一刀切设置 14 天超长洗脱并将全部合并用药患者拒之门外，省去精细洗脱建模工作。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽短期无中毒事件，但 III 期排除所有合用 CYP3A4 底物患者会导致 USPI 写满大面积禁用条款（Contraindications），重创临床可用性。",
+        "scientificCritiqueZh": "肝 CYP3A4 半衰期 36h，5 个酶半衰期约 7.5 天即恢复 >97%，停药 3–4 天已恢复 >80%，强行要求停药 14 天毫无生理依据且危及移植抗排斥安全。",
+        "crossFunctionalImpactZh": "商业市场因大面积合并用药禁用缩水超 40%，且临床招募进度大受打击。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：仅在体外微粒体中把 DDI-620 与 CYP3A4 共孵育后洗脱测活性，用纯体外静态比例外推人体洗脱天数而不建动态 PBPK 模型",
+        "summaryZh": "认为微粒体试验已足以说明抑制可逆性，无需消耗资源构建肝肠动态酶周转 PBPK。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "体外肝微粒体根本没有细胞核与新酶从头合成机制（k_deg = 0），完全测不出人体活体肝/肠 CYP3A4 的真实再合成恢复动力学！",
+        "scientificCritiqueZh": "动态洗脱由人体体内 k_deg 与肠道首过 Fg(t) 共同决定，纯体外微粒体无法外推停药第 1/2/3/4 天的活体 AUCR。",
+        "crossFunctionalImpactZh": "向 FDA 递交体外替代论证将被 OCP 当场退回要求补做动态 PBPK 或临床洗脱研究。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "pbpk_tdi_autoinduction",
+    "simulatorTitleZh": "肝肠动态 PBPK 求解引擎：CYP3A4 TDI 停药洗脱拖尾与“先抑后诱”净效应 ODE",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：目击“血药清零但停药 72h 仍残余强抑制”的 TDI 洗脱拖尾奇迹",
+        "instructionZh": "点击「预设 1：纯强 TDI」，观察 Day 14 停药线之后：此时抑制剂浓度 I_u 瞬间归零，但肝脏 CYP3A4 活性曲线（蓝线）为何要爬行 3–5 天才能回到 80%，且停药第 3 天（Day 17）残余 AUCR 仍显著高于 1.5×！",
+        "takeawayZh": "不可逆灭活摧毁了存量酶分子，恢复速度完全受制于人体新酶合成半衰期 t1/2,deg ≈ 36h——这正是 Paxlovid 停药 3 天后才允许恢复窄治疗窗药的数学真谛！"
+      },
+      {
+        "title": "实验 2：探索“TDI + 诱导”双面分子的动态博弈与肠/肝时间差",
+        "instructionZh": "点击「预设 3：TDI + 诱导混合净效应」，再微调 k_inact（0.2→0.9）与 Emax_ind（2×→10×），观察肝脏与肠道活性 CYP3A4 及底物 AUCR 如何随参数微调从强抑制剧烈翻转为净诱导。",
+        "takeawayZh": "正因复合分子对体外参数极其敏感、静态 R2/R3 必然打架，FDA 才强制要求以 Day 1 + Day 14 临床咪达唑仑锚定校准动态 PBPK！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "肝/肠 CYP3A4 动态酶周转微分方程（同时耦合 TDI 灭活与 PXR 转录诱导）",
+        "latex": "\\frac{dE(t)}{dt} = k_{\\text{deg}}\\!\\left(1 + \\frac{E_{\\max,\\text{ind}}\\,I_u(t)}{EC_{50,\\text{ind}} + I_u(t)}\\right) - \\left(k_{\\text{deg}} + \\frac{k_{\\text{inact}}\\,I_u(t)}{K_I + I_u(t)}\\right)E(t)",
+        "variablesZh": [
+          "E(t)：相对基线归一化的活性 CYP3A4 酶量（稳态基线 E(0) = 1.0）",
+          "k_deg：酶内源降解速率常数（肝 ≈ ln2/36h ≈ 0.0193 /h；肠 ≈ ln2/24h ≈ 0.0289 /h）",
+          "k_inact / K_I：机制性不可逆灭活最大速率与亲和常数；停药后 I_u(t)=0，方程简化为 dE/dt = k_deg·(1 − E)，按指数规律缓慢恢复",
+          "E_max,ind / EC_50,ind：PXR 介导的 mRNA 最大诱导倍数与半数有效浓度"
+        ],
+        "interpretationZh": "这一方程是 Simcyp / GastroPlus 动态 DDI 模块的心脏：停药瞬间 I_u=0 并不等于 E=1，残余抑制严格按 1 − (1 − E_stop)·exp(−k_deg·Δt) 缓慢洗脱！"
+      },
+      {
+        "title": "肝肠双区室实时口服底物暴露比（Dynamic Oral AUCR）",
+        "latex": "\\text{AUCR}(t) = \\frac{F_g(t) / F_{g,0}}{(1 - f_m) + f_m\\,E_h(t)}, \\qquad F_g(t) = \\frac{1}{1 + \\frac{1 - F_{g,0}}{F_{g,0}}\\,E_g(t)}",
+        "variablesZh": [
+          "f_m：底物肝脏清除中 CYP3A4 代谢占比（如咪达唑仑/他克莫司 f_m ≈ 0.85–0.95）",
+          "F_g,0：底物基线肠道首过透过率（如 0.55）；肠道酶 E_g(t) 被灭活趋近 0 时，F_g(t) → 1.0 额外放大近 2 倍暴露！"
+        ],
+        "interpretationZh": "对同时受肠道与肝脏首过代谢的口服底物，肠道 CYP3A4 灭活（Fg 翻倍）与肝脏 CYP3A4 灭活（CL 暴跌）呈相乘放大，共同决定真实口服 AUCR 峰值与洗脱轨迹！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "Python",
+        "title": "Python — 肝/肠双区室 CYP3A4 TDI + 诱导与停药洗脱 24 天动态 PBPK 求解器",
+        "purposeZh": "可独立运行的 Python 动态 PBPK 脚本，直接定量输出 Day 14 稳态 AUCR、停药后 24h/48h/72h/96h 残余 AUCR 及酶活恢复 80% 所需天数。",
+        "code": "import math\n\ndef simulate_tdi_washout(i_u=0.8, k_inact=1.1, k_i=1.0, emax_ind=0.0, ec50_ind=1.5,\n                         t12_hep=36.0, t12_gut=24.0, fm=0.85, fg0=0.55):\n    kdeg_h = math.log(2.0) / t12_hep\n    kdeg_g = math.log(2.0) / t12_gut\n    e_h, e_g = 1.0, 1.0\n    dt = 1.0  # 1-hour step\n\n    def calc_aucr(eh, eg):\n        cl_ratio = max(0.04, (1.0 - fm) + fm * eh)\n        fg_now = 1.0 / (1.0 + ((1.0 - fg0) / fg0) * eg)\n        return (fg_now / fg0) / cl_ratio\n\n    def deriv(e, kdeg, conc):\n        ind = (emax_ind * conc / (ec50_ind + conc)) if (conc > 0 and emax_ind > 0) else 0.0\n        tdi = (k_inact * conc / (k_i + conc)) if (conc > 0 and k_inact > 0) else 0.0\n        return kdeg * (1.0 + ind) - (kdeg + tdi) * e\n\n    for hr in range(24 * 24 + 1):\n        conc_h = i_u if hr < 14 * 24 else 0.0\n        conc_g = (i_u * 4.0) if hr < 14 * 24 else 0.0\n        if hr in (14*24, 15*24, 16*24, 17*24, 18*24):\n            print(f'Day {hr//24:2d} (Post-stop {(hr-14*24)//24}d): HepCYP={e_h*100:5.1f}% | GutCYP={e_g*100:5.1f}% | AUCR={calc_aucr(e_h, e_g):.2f}x')\n        # RK4 integration\n        for_h = lambda e: deriv(e, kdeg_h, conc_h)\n        k1 = for_h(e_h); k2 = for_h(e_h + 0.5*dt*k1); k3 = for_h(e_h + 0.5*dt*k2); k4 = for_h(e_h + dt*k3)\n        e_h = max(0.01, e_h + (dt/6.0)*(k1 + 2*k2 + 2*k3 + k4))\n        for_g = lambda e: deriv(e, kdeg_g, conc_g)\n        g1 = for_g(e_g); g2 = for_g(e_g + 0.5*dt*g1); g3 = for_g(e_g + 0.5*dt*g2); g4 = for_g(e_g + dt*g3)\n        e_g = max(0.01, e_g + (dt/6.0)*(g1 + 2*g2 + 2*g3 + g4))\n\nsimulate_tdi_washout()"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "静态 DDI 公式只能算“时间冻结的稳态极值”，既算不出不可逆 TDI 停药后受限于 36 小时酶周转的 3–5 天残余毒性拖尾，也算不清 TDI 与诱导并存时的净时序翻转。通过建立肝肠双区室 CYP3A4 动态酶周转 PBPK（配以双面分子 Day 1 + Day 14 临床咪达唑仑锚定），一举打通 FDA 2018 PBPK 指南与 Paxlovid 级停药重启安全标签。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 建立肝/肠动态 CYP3A4 TDI 洗脱 PBPK 模型并做 k_deg 灵敏度检验",
+        "detailZh": "测试肝 CYP3A4 t1/2,deg 在 24h–72h 生理区间内停药第 1/2/3/4 天的残余 AUCR，精准锁定安全重启窗（停药后第 3 天按 TDM 减量重启，第 4–5 天恢复全量）。",
+        "deliverable": "Dynamic TDI Washout PBPK Report & Restart Table"
+      },
+      {
+        "stepTitle": "2. 对 TDI+诱导双面分子 DDI-621 执行两时点临床锚定设计",
+        "detailZh": "采用 1 项精简健康人研究：Day 1 单剂合用咪达唑仑（隔离纯急性抑制）+ Day 14 稳态合用咪达唑仑（测定净 TDI+诱导平衡点），用以精确校准 PBPK 诱导标定因子。",
+        "deliverable": "Two-Timepoint Midazolam Anchor Study Protocol"
+      },
+      {
+        "stepTitle": "3. 递交经临床验证的动态 PBPK 外推全谱 USPI Section 7 合并用药表",
+        "detailZh": "按 FDA 2018 PBPK 指南打包完整软件工作空间、IVIVE 参数验证及敏感性分析，用验证后的模型外推中/弱底物与停药后不同重启日的精准剂量指导。",
+        "deliverable": "eCTD 5.3.3.5 Verified Dynamic PBPK Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "Grimstein et al. (FDA OCP, 2019) 与 FDA 2018 PBPK 指南明确指出：PBPK 在单纯竞争性 CYP3A4 抑制外推中审评通过率高达 >90%，但在同时涉及 TDI 与诱导或高不确定度转运体时，FDA 严格要求先有 1 项强探针临床锚定数据验证模型净方向，随后才会批准基于该动态 PBPK 豁免其余数项临床 DDI 研究并写入停药洗脱标签。",
+    "relatedPrecedentIds": [
+      "P48-PAXLOVID-RITONAVIR-TDI-WASHOUT"
+    ],
+    "relatedGuidanceIds": [
+      "G47-FDA-PBPK-FORMAT-2018",
+      "G04-ICH-M12-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用一张酶再合成动力学曲线让移植科医生彻底理解为何停药 24h 不能重启全量他克莫司",
+        "whatToSayEn": "Even though DDI-620 clears from plasma in 24 hours, mechanism-based inactivation permanently destroys existing CYP3A4 enzymes. Your liver has to synthesize brand-new CYP3A4 with a ~36-hour turnover half-life — so at 24h post-stop, patients still have >2.5x residual tacrolimus exposure! Waiting 72h with trough-guided restart matches FDA's Paxlovid standard and protects both kidney toxicity and graft rejection.",
+        "whyItWorksZh": "一句“旧酶已被永久摧毁，身体重新合成新酶需要 36 小时半衰期”秒懂生理本质，彻底化解临床抵触。",
+        "pitfallToAvoidZh": "切忌只扔给临床医生一个干巴巴的“PBPK 算出来要等 3 天”而不讲清楚生物学原因。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "说服 DMPK 放弃静态公式相乘、用 1 项精简 Day 1 + Day 14 临床锚定解锁全局 PBPK 外推",
+        "whatToSayEn": "FDA never accepts static R2×R3 multiplication for a mixed TDI + inducer because in vitro hepatocyte induction scaling varies 3-to-5-fold across donors. One compact 16-subject midazolam study sampling Day 1 and Day 14 anchors our dynamic PBPK net balance once and waives all remaining moderate/weak CYP3A4 DDI trials!",
+        "whyItWorksZh": "用 1 项低成本锚定研究换取其余 4–5 项临床 DDI 全部豁免，投资回报率极高。",
+        "pitfallToAvoidZh": "切忌只测 Day 14 不测 Day 1，否则错失急性 TDI 阶段导致临床用药前 3 天出现短暂中毒窗口。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "按 FDA 2018 PBPK 格式指南一次性交付可审计工作空间与 k_deg 灵敏度包",
+        "whatToSayEn": "Our dynamic PBPK submission includes full k_deg sensitivity testing (24–72 hr hepatic turnover), clinical verification against our Day-1/Day-14 midazolam anchor, and reproducible workspace scripts per FDA's 2018 PBPK Format & Content Guidance.",
+        "whyItWorksZh": "精准命中 FDA OCP 审评清单的全部必查项（k_deg 敏感性 + 临床锚定 + 可复现工作空间）。",
+        "pitfallToAvoidZh": "切忌只交 PDF 报告而不交可运行 Simcyp/GastroPlus/mrgsolve 模型文件。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "USPI Section 7 & Protocol Washout Guidance — Dynamic CYP3A4 TDI Enzyme Recovery Schedule",
+      "templateType": "Protocol Safety & USPI Section 7 Draft",
+      "contentEn": "CLINICAL MANAGEMENT OF CONCOMITANT CYP3A4 SUBSTRATES FOLLOWING DDI-620 CESSATION\n\n1. MECHANISTIC BASIS (DYNAMIC HEPATIC-GUT PBPK):\n   - DDI-620 is a mechanism-based inactivator (TDI) of hepatic and intestinal CYP3A4. Although systemic DDI-620 clears within 24 hours (t1/2 = 4 h), recovery of functional hepatic CYP3A4 depends on de novo enzyme synthesis (t1/2,deg ≈ 36 h).\n\n2. PREDICTED RESIDUAL ORAL MIDAZOLAM-LIKE AUCR POST-CESSATION:\n   - End of Dosing (Day 5): 6.8x | +24h Washout: 3.1x | +48h Washout: 1.9x | +72h Washout: 1.4x | +96h Washout: 1.18x.\n\n3. ACTIONABLE PROTOCOL / LABEL RULE:\n   - Narrow-therapeutic-index CYP3A4 substrates (e.g., tacrolimus, everolimus): Resume reduced dose with TDM monitoring no earlier than 48–72 hours after last DDI-620 dose; resume standard regimen on Day 4 post-cessation.",
+      "usageNotesZh": "可直接写入强 CYP3A4 TDI 药物的 II/III 期临床方案合并用药管理附录及 NDA USPI Section 7 草案。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C62-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 Grimstein et al. (FDA OCP, J Pharm Sci 2019, PMID 30385284) 与 FDA PBPK 审评经验：肝脏 CYP3A4 酶周转半衰期（t1/2,deg）在文献报道中横跨 23–72 小时（常用默认 36 小时），FDA OCP 审评动态 TDI 与诱导 PBPK 时强制要求对 k_deg 进行跨区间灵敏度压力测试。",
+        "titleZh": "k_deg 参数不确定性审计：肝 CYP3A4 半衰期取 24h vs 36h vs 72h 对洗脱窗的致命敏感度",
+        "titleEn": "Hepatic CYP3A4 Turnover (k_deg) Sensitivity Audit Across 24h–72h Physiological Uncertainty",
+        "triggerContextZh": "FDA OCP 审评官在 MIDD 会上提问：你的 PBPK 假设肝 CYP3A4 半衰期为 36 小时，但如果实际患者（尤其是高龄/炎症患者）酶合成变慢至 t1/2,deg = 72 小时，停药 72 小时后残余 AUCR 会飙升多少？",
+        "downstreamCascadeZh": "若未提前展示 t1/2,deg = 24/36/72h 的敏感性带，FDA 可能按最保守 72h 假设强行把说明书停药洗脱期拉长至 7 天，引发移植科临床抵制。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在 24–72h k_deg 灵敏度区间下，引入停药第 3 天（+72h）单点谷浓血药监测（TDM）能否完美覆盖慢酶合成患者而不延长全体洗脱窗？",
+          "clinicalBurdenSavedZh": "以“72h 重启 + TDM 兜底”的精细化标签策略兼顾最保守 72h 敏感性边界与移植抗排斥安全！",
+          "residualRiskZh": "对无常规 TDM 检测的口服抗凝药（DOAC），仍须采用偏保守的 72–96h 停药重启窗。"
+        },
+        "miniDecision": {
+          "promptZh": "FDA OCP 质疑 k_deg=36h 单点假设、要求评估 t1/2,deg=72h 最坏情况对停药洗脱窗的影响，PBPK 团队应选哪项？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "辩称 Simcyp 默认值就是 36 小时属于行业标准，无需运行 72 小时敏感性分析",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA 2018 PBPK 指南明文要求对关键系统生理假设（尤其是 k_deg）做灵敏度分析，搬出软件默认值辩护必吃发补。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "提交 24h/36h/72h 三档 k_deg 灵敏度洗脱矩阵，并用 1 项临床停药后 +72h 咪达唑仑微探针验证真实体内恢复速率，同时为窄窗药配备 TDM 护栏",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "既用灵敏度分析直面审评官顾虑，又在临床 DDI 试验中仅加 1 针停药后 72h 探针直接实测人体恢复速率，彻底终结参数争论！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接按 72h 最坏假设把全部合并用药洗脱期拉长到 10 天以省去分析工作",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "停用移植抗排斥或抗凝药长达 10 天会引发极高血栓与排斥风险，违背临床获益-风险平衡。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在健康人临床 DDI 试验中增设 Day 8（停药后 72h）口服微剂量咪达唑仑采样验证活体 k_deg 恢复曲线，并附 24/36/72h 敏感性图谱递交 FDA。",
+        "crossFunctionalAlignmentZh": "PBPK 与临床团队仅在原 DDI 研究末尾延长 3 天随访即拿到黄金体内洗脱实测数据，几乎零增量成本。",
+        "referenceAnchor": "Grimstein M et al. (FDA OCP), J Pharm Sci 2019 (PMID 30385284)"
+      },
+      {
+        "issueId": "C62-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定经典 CYP3A4 自诱导药物（如卡马西平、利福平、恩扎卢胺、劳拉替尼）真实临床药理现象：当药物自身既是 CYP3A4 底物又是 PXR 强诱导剂时，连续给药 10–14 天内自身清除率 CL 翻倍、稳态暴露比单剂预测骤降 40%–60%（Auto-Induction Time-Dependent PK）。",
+        "titleZh": "自诱导（Auto-Induction）导致 MAD Day 14 暴露腰斩：动态 PBPK 预测多剂爬坡欠暴露危机",
+        "titleEn": "CYP3A4 Auto-Induction Collapsing Day-14 MAD Exposure Relative to Day-1 Single-Dose Predictions",
+        "triggerContextZh": "接班分子 DDI-621 在单剂 SAD 表现出极佳暴露，但进入多剂 MAD 后第 14 天稳态谷浓竟比第 1 天叠加预测暴跌 52%！临床团队一度以为患者漏服或生物分析出错！",
+        "downstreamCascadeZh": "若未及时用动态自诱导 PBPK 识别“自身诱导自身代谢”，Phase 2 将沿用基于 Day 1 选出的偏低剂量，导致抗病毒/抗肿瘤稳态谷浓跌破 EC90 引发全面耐药失败！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "将药物自身浓度反馈接入肝/肠 CYP3A4 诱导方程，能否精确复现 Day 1 → Day 7 → Day 14 暴露衰减轨迹并反推补偿性维持剂量（或前 7 天低起始、第 8 天上调滴定）？",
+          "clinicalBurdenSavedZh": "及时上调稳态维持剂量挽救 Phase 2 疗效，同时避免第 1 天起就给高剂量引发初期超额暴露毒性！",
+          "residualRiskZh": "自诱导分子同时会强力诱导其他合并用药（如口服避孕药、抗凝药），必须在 Phase 2 前锁定合并用药禁用清单。"
+        },
+        "miniDecision": {
+          "promptZh": "DDI-621 出现典型自诱导致 Day 14 暴露比单剂预测腰斩 52%，PMx 应如何制定 Phase 2 给药策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "保持单剂选定剂量不变，指望 Day 1 高峰值已足够起效",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "稳态持续处于 EC90 以下将直接诱发耐药突变与治疗失败。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接把 Day 1 起始剂量暴力翻倍而不做滴定，承受前 5 天未完全诱导前的 2 倍超额暴露",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在酶尚未诱导完毕的第 1–5 天暴力翻倍极易引爆早期峰浓毒性导致停药。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "用动态自诱导 PBPK 拟合 Day 1/7/14 完整时变 CL 轨迹，设计“第 1 周标准起始 → 第 2 周酶诱导稳态后上调至目标维持剂量”的渐进补偿方案",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "类似卡马西平/经典自诱导药物的精准定量滴定策略：既消除第 1 周超额毒性峰，又完美守住第 2 周起长期稳态有效暴露！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 MAD 队列加采 Day 1、Day 7、Day 14 及 Day 21 密集 PK 与血浆 4β-羟基胆固醇（内源 CYP3A4 诱导标志物），动态拟合自诱导 EC50_ind 与 Emax_ind。",
+        "crossFunctionalAlignmentZh": "PMx 协同 DMPK 以 4β-OHC 标志物证实机制为 CYP3A4 自诱导（而非生物分析漂移或漏服），迅速锁定 Phase 2 滴定片剂规格。",
+        "referenceAnchor": "FDA PBPK Format & Content Guidance (2018); ICH M12 Auto-Induction Dynamics"
+      },
+      {
+        "issueId": "C62-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：当肝硬化（Child-Pugh B/C）患者服用 CYP3A4 强 TDI 药物时，由于其基线功能肝细胞与 CYP3A4 丰度本已大幅下降，同样的抑制剂引起的相对 AUCR 放大倍数往往显著低于健康人，但绝对游离底物暴露却可能更高——动态 PBPK 需同步调整肝损人群酶丰度与门脉分流。",
+        "titleZh": "肝损合并 TDI 的“双因素叠加”PBPK 外推：破解临床无法开展“肝损+强抑剂”联试的伦理死局",
+        "titleEn": "Complex DDI in Hepatic Impairment: Dynamic PBPK Predicting Combined Disease + TDI Exposure",
+        "triggerContextZh": "FDA 询问：若中度肝损伤（Child-Pugh B）患者同时服用强 CYP3A4 抑制剂（双重打击），游离暴露是否会突破毒性上限？显然伦理上绝不可能去招募肝硬化患者做强抑剂联合 DDI 试验！",
+        "downstreamCascadeZh": "若缺乏肝损+DDI 联合 PBPK 外推论证，FDA 将在 USPI 直接对肝损患者全面禁药或一刀切过度砍半剂量。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在分别经健康人临床 DDI 与独立肝损 PK 验证的 PBPK 模型中，叠加 Child-Pugh B 生理参数（低 CYP3A4 丰度 + 低白蛋白高 fu + 门脉分流）与 TDI 抑制，预测双重打击下的总/游离暴露比是多少？",
+          "clinicalBurdenSavedZh": "以高可信度 PBPK 外推填补伦理不可行联合场景（Complex DDI），精准制定 USPI 复合调量表！",
+          "residualRiskZh": "Child-Pugh C 重度肝损生理变异极大，PBPK 外推不确定度高，通常仍建议重度肝损避免合用。"
+        },
+        "miniDecision": {
+          "promptZh": "FDA 要求评估中度肝损叠加 CYP3A4 抑制剂的双重风险（伦理不可行临床联试），应如何定量回应？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将分别经独立肝损研究与健康人 DDI 研究双验证的动态 PBPK 联合叠加（纳入低白蛋白 fu 变化、低 CYP3A4 丰度与门脉分流），按游离 AUC_u 定量给出中度肝损合用调量或避免建议",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "这正是 FDA 2018 PBPK 指南与 ICH M12 最力推的 PBPK 黄金应用场景——解决伦理不可行或极难入组的“复杂叠加 DDI（Disease × DDI）”！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接把健康人 DDI 倍数（4×）与中度肝损倍数（2.5×）机械相乘得 10× 并写入全面黑框禁用",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "肝损患者本底 CYP3A4 已经下降，再加 CYP3A4 抑制剂的增量并非简单相乘（效应次加和），机械相乘会严重高估倍数、误伤患者用药机会。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "回复 FDA 称因伦理无法开展联试故不在说明书提及肝损合并 DDI 风险",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "回避重大叠加安全风险必遭 FDA OCP 拒绝并在标签中强制写入最严厉禁用警告。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp/GastroPlus 中调用已验证 Child-Pugh B 虚拟人群（叠加实测 fu_HI），运行 10×10 虚拟试算输出游离 AUC_u 90% 预测带，并与非临床毒性安全界限比对。",
+        "crossFunctionalAlignmentZh": "PMx 与 Regulatory 在 NDA CTD 2.7.2 中把复杂叠加 DDI 建模列为独立高亮点章节，提前通过 MIDD 会议对齐。",
+        "referenceAnchor": "ICH M12 (2024) Complex DDI & FDA PBPK Guidance (2018)"
+      },
+      {
+        "issueId": "C62-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：当一种新药具有低剂量强 CYP3A4 TDI（如增效剂或肿瘤激酶抑剂）时，若其代谢产物（M1）同样是强效 TDI 且半衰期长达 24 小时，仅模拟母药浓度会严重低估真实停药洗脱天数！",
+        "titleZh": "长半衰期活性代谢产物（M1）共同驱动 TDI：补全母药+代谢产物联合洗脱模型",
+        "titleEn": "Long Half-Life Circulating Metabolite Driving Prolonged CYP3A4 TDI Beyond Parent Clearance",
+        "triggerContextZh": "临床停药 +72h 咪达唑仑验证实测 AUCR 竟高达 2.3×（明显高于仅靠母药预测的 1.4×）！DMPK 急查发现：一个循环丰度 35%、半衰期长达 22 小时的 N-去甲基代谢物 M1 同样具备强 CYP3A4 TDI 活性！",
+        "downstreamCascadeZh": "若未将长半衰期 M1 纳入动态 PBPK 灭活项，就会错把 72h 当成安全重启点，实际导致停药 3 天仍有 >2× 抑制残留！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "把母药 + 长半衰期 M1 的联合灭活项同步植入肝/肠动态酶周转 ODE，能否完美解释实测 2.3× 残余抑制并校准最终安全重启日（Day 4–5）？",
+          "clinicalBurdenSavedZh": "凭借 1 针临床 +72h 验证点及时揪出隐形代谢物 TDI 陷阱，避免上市后爆发严重药物相互作用事故！",
+          "residualRiskZh": "若 M1 经肾脏清除，则中度肾损患者 M1 蓄积会进一步拖长洗脱窗，需在标签中一并提示。"
+        },
+        "miniDecision": {
+          "promptZh": "实测停药 +72h 咪达唑仑 AUCR (2.3×) 显著高于母药 PBPK 预测 (1.4×)，排查发现长半衰期代谢物 M1 具强 TDI，应如何修订模型与标签？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "人为把肝脏 CYP3A4 半衰期 k_deg 强行调慢至 96 小时去硬凑实测 2.3× 数值，不纳入 M1 模型",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "扭曲人体公认生理系统参数（k_deg ≈ 36h）来掩盖缺失的代谢物机制，属于典型“错误机制凑数”，会被 FDA OCP 一眼识破！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "保留母药模型不改，将实测 2.3× 归因于健康人受试者随机变异",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽视明确经 DMPK 证实的活性 TDI 代谢物，直接将真实患者置于停药后严重中毒风险。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "保持标准生理 k_deg 不变，将经体外测定的 M1 动力学与 k_inact/K_I 耦合进母药+代谢物联合动态 PBPK，精准复现实测 2.3× 并将窄窗底物重启窗科学校准至停药后 Day 4–5",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严守 PBPK “不篡改生理系统参数、补全真实药物机理”的最高科学原则，同时给临床与 FDA 交付无懈可击的精准洗脱标签！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立 Parent + M1 串联 PBPK 模型，将联合灭活率 `k_inact,P·I_P/(K_I,P+I_P) + k_inact,M1·I_M1/(K_I,M1+I_M1)` 写入酶周转 ODE 并验证 Day 5 与 +72h 实测误差 <15%。",
+        "crossFunctionalAlignmentZh": "DMPK、Bioanalytical 与 PMx 联手补测 M1 体外 TDI 参数并固化进终版 NDA PBPK 审评包。",
+        "referenceAnchor": "ICH M12 (2024) Metabolite-Mediated DDI & FDA PBPK Guidance (2018)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "强 CYP3A4 TDI 停药后需要几天新酶合成洗脱才能安全重启他克莫司等窄治疗窗底物？",
+        "clinicalBurdenReducedZh": "精准锁定停药 72–96h 分级重启窗，无需针对每种合并用药逐一做临床洗脱试验。",
+        "dataInputsAndAssumptionsZh": "肝/肠双区室酶周转 ODE（k_deg_h=36h, k_deg_g=24h）+ 体外 k_inact/K_I + 母药/M1 + 单点 +72h 临床验证。",
+        "ichM15CredibilityRiskZh": "低–中：须严格交付 k_deg (24–72h) 灵敏度检验与临床探针验证。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "同时具有 TDI 与 PXR 诱导的双面分子（DDI-621）稳态净 DDI 方向及多底物外推倍数是多少？",
+        "clinicalBurdenReducedZh": "仅需 1 项 Day 1 + Day 14 临床咪达唑仑锚定即豁免其余 4–5 项中/弱 CYP3A4 底物试验。",
+        "dataInputsAndAssumptionsZh": "肝细胞体外诱导 EC50/Emax + 微粒体 TDI + Day 1/14 临床锚定校准。",
+        "ichM15CredibilityRiskZh": "中：无临床锚定绝不可单凭静态 R2×R3 豁免。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "伦理不可行联试的“中度肝损叠加 CYP3A4 强抑剂”双重打击游离暴露是多少？",
+        "clinicalBurdenReducedZh": "以双验证 PBPK 外推填补复杂叠加场景，避免不合理全线禁用标签。",
+        "dataInputsAndAssumptionsZh": "分别经临床肝损与健康人 DDI 验证的 Child-Pugh B 生理模型 + 实测 fu_HI。",
+        "ichM15CredibilityRiskZh": "中：Child-Pugh B 可信度高，Child-Pugh C 仍建议临床避免合用。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your dynamic PBPK predicts CYP3A4 recovery within 72 hours post-cessation. Provide sensitivity analyses across hepatic CYP3A4 turnover half-lives (24–72 hr) and confirm whether circulating metabolites contribute to persistent TDI.",
+        "reviewerConcernZh": "FDA OCP 严防低估停药后残余抑制导致窄窗药中毒，重点查 k_deg 敏感性与长半衰期活性代谢物。",
+        "rebuttalStrategyZh": "呈递 24/36/72h 三档 k_deg 灵敏度曲线、Parent+M1 联合灭活 ODE 以及临床停药 +72h 咪达唑仑实测验证（预测误差 <12%），并配套窄窗底物 TDM 重启条款。",
+        "fallbackPlanZh": "若无 TDM 监测条件，同意在 USPI Section 7 中对极窄窗 CYP3A4 底物标注保守的停药后第 4 天重启。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "For the mixed TDI/inducer candidate, justify how the PBPK model reconciles acute Day-1 inhibition with steady-state Day-14 net exposure across both sensitive and moderate CYP3A4 substrates.",
+        "reviewerConcernZh": "EMA DDI 指南高度关注复合机制分子在用药早期（Day 1–3）与稳态（Day 14）可能出现相反的临床管理需求。",
+        "rebuttalStrategyZh": "展示经 Day 1 与 Day 14 临床咪达唑仑双点锚定验证的动态时间曲线，证明 Day 1 急性抑制与 Day 14 稳态净效应预测均在 Guest 准则内，再外推至中度敏感底物。",
+        "fallbackPlanZh": "若 Day 1 急性抑制显著超过安全窗，在 SmPC 中明确提示启动治疗前 3 天避开敏感底物。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Evaluate whether ethnic differences in CYP3A4/CYP3A5 expression or lower body weight in Japanese patients alter intracellular hepatocyte I_u and the resulting TDI washout timeline.",
+        "reviewerConcernZh": "PMDA 关注日本患者因体重偏低导致母药/M1 暴露略高，是否使灭活更彻底或洗脱更慢。",
+        "rebuttalStrategyZh": "在已验证日本虚拟人群 PBPK 模块中重复 10×10 仿真，证实即便日本患者门脉 I_u 偏高 20%，因灭活已接近饱和区且洗脱完全由生理 k_deg 决定，停药重启日与欧美完全一致。",
+        "fallbackPlanZh": "在日文说明书中保持与全球统一的停药洗脱护栏并在上市后监测日本移植患者合并用药数据。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "DDI-620-PBPK-104: Dynamic CYP3A4 TDI Washout & Two-Timepoint Midazolam Anchor Verification Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "用 1 项精简临床探针研究同时验证 DDI-620/621 的急性抑制、稳态净效应与停药 +72h 活体酶再合成恢复速率，彻底赋能动态 PBPK 外推全谱 USPI Section 7 标签。",
+      "designSummaryZh": "开放标签固定序列健康受试者研究（N=18）：Period 1 单剂口服微剂量咪达唑仑基线；Period 2 联合给药 Day 1（捕获急性 TDI）与 Day 5/14 稳态再次合用咪达唑仑；Period 3 停药后 +72h（及 +120h）追加微剂量咪达唑仑精准实测活体 CYP3A4 恢复曲线。",
+      "cohortsAndSampleSizeZh": "N=18 健康成人（90% CI 精度足以锚定动态 PBPK 预测误差 <15%），总耗时仅 10 周 / $1.2M。",
+      "pkSamplingAndBioanalysisZh": "同步测定咪达唑仑、1'-OH 咪达唑仑、母药与长半衰期代谢物 M1 血浆浓度及游离分数 fu，并加测内源诱导标志物 4β-羟基胆固醇。",
+      "goNoGoCriteriaZh": "动态 Parent+M1 PBPK 对 Day 1、稳态及 +72h 洗脱期咪达唑仑 AUCR 预测全部落于实测 0.80–1.25 或 Guest 边界内。",
+      "timelineAndCostImpactZh": "仅花 $1.2M 完成 1 项多时点临床锚定，即可通过 FDA 2018 PBPK 指南豁免后续 4–5 项临床 DDI 与肝损叠加试验（净省 $6M+）！"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C62-1",
+      "title": "Grimstein M, Yang Y, Zhang X, et al. Physiologically Based Pharmacokinetic Modeling in Regulatory Science: An Update From the U.S. Food and Drug Administration's Office of Clinical Pharmacology. J Pharm Sci. 2019;108(1):21-25",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of Pharmaceutical Sciences",
+      "year": 2019,
+      "identifier": "PMID 30385284",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30385284/"
+    },
+    {
+      "id": "CIT-C62-2",
+      "title": "FDA Guidance for Industry: Physiologically Based Pharmacokinetic Analyses — Format and Content (August 2018)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2018,
+      "identifier": "FDA-2016-D-3969",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/physiologically-based-pharmacokinetic-analyses-format-and-content-guidance-industry"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

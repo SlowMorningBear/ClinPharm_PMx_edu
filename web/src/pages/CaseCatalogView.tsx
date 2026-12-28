@@ -8,8 +8,8 @@ import {
   Search,
   Users,
 } from 'lucide-react';
-import type { CaseModule, DevelopmentPhase, Modality } from '@library/schema/schemas';
-import { CASES } from '@web/data/libraryBundle';
+import type { DevelopmentPhase, Modality } from '@library/schema/schemas';
+import { CASE_SUMMARIES, type CaseSummary } from '@web/data/libraryMeta';
 import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
 import { ModalityPill, VerificationBadge } from '@web/components/Badges';
 
@@ -63,7 +63,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
         ? null
         : CURRICULUM_TRACKS.find((t) => t.id === selectedTrack) ?? null;
 
-    return CASES.filter((c) => {
+    return CASE_SUMMARIES.filter((c) => {
       if (activeTrackObj && !activeTrackObj.caseIds.includes(c.id)) return false;
       if (selectedPhase !== 'ALL' && !c.phases.includes(selectedPhase)) return false;
       if (selectedModality !== 'ALL' && c.modality !== selectedModality) return false;
@@ -137,13 +137,13 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pharma-700">
               <FolderKanban className="h-4 w-4" />
-              Structured Case Curriculum Catalog · 全 {CASES.length} 课分类课程库
+              Structured Case Curriculum Catalog · 全 {CASE_SUMMARIES.length} 课分类课程库
             </div>
             <h1 className="mt-1 text-xl font-bold text-slate-900">
               分类实战案例目录（按 8 大专题路线 / 6 研发阶段 / 7 药物模态 / 治疗领域自由切换）
             </h1>
             <p className="mt-0.5 text-xs text-slate-500">
-              全部 {CASES.length} 个旗舰案例均通过独立事实核查官审查（VERIFIED），覆盖小分子、PROTAC、共价抑制剂、环肽、单抗、FcRn、生物类似药、ADC、CD3 双抗、β/α 核药、siRNA、鞘内 ASO、mRNA-LNP、CRISPR 与 CAR-T/AAV。
+              全部 {CASE_SUMMARIES.length} 个旗舰案例均通过独立事实核查官审查（VERIFIED），覆盖小分子、PROTAC、共价抑制剂、环肽、单抗、FcRn、生物类似药、ADC、CD3 双抗、β/α 核药、siRNA、鞘内 ASO、mRNA-LNP、CRISPR 与 CAR-T/AAV。
             </p>
           </div>
 
@@ -298,7 +298,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
 };
 
 const CatalogCaseCard: React.FC<{
-  item: CaseModule;
+  item: CaseSummary;
   completed: boolean;
   onOpen: () => void;
 }> = ({ item, completed, onOpen }) => (
@@ -349,9 +349,9 @@ const CatalogCaseCard: React.FC<{
         <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
           {item.therapeuticArea}
         </span>
-        {item.programDossier && (
+        {item.issueCount > 0 && (
           <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-200/70">
-            +{item.programDossier.lifecycleIssues.length} 全周期议题
+            +{item.issueCount} 全周期议题
           </span>
         )}
       </div>

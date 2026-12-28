@@ -2941,6 +2941,172 @@
         "tests/pkpdEngine.test.ts (29/29 PASS)",
         "tests/campaignEngine.test.ts (10/10 PASS)"
       ]
+    },
+    {
+      "itemId": "G47-FDA-PBPK-FORMAT-2018",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Primary-Source & Live URL Audit",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified FDA PBPK Format & Content Guidance (Aug 2018, FDA-2016-D-3969) and Grimstein et al. (J Pharm Sci 2019, PMID 30385284)",
+        "Verified live HTTP 200 status on FDA.gov & PubMed URLs"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA-2016-D-3969",
+        "PMID 30385284"
+      ]
+    },
+    {
+      "itemId": "G48-FDA-IVPT-TOPICAL-2022",
+      "itemType": "GUIDANCE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Primary-Source & Live URL Audit",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified FDA Draft Guidance for Industry: IVPT Studies for Topical Drug Products Submitted in ANDAs (Oct 2022, FDA-2022-D-1929) and Tsakalozou et al. (CPT 2022, PMID 34231211)",
+        "Verified live HTTP 200 status on FDA.gov & PubMed URLs"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA-2022-D-1929",
+        "PMID 34231211"
+      ]
+    },
+    {
+      "itemId": "P46-DICLOFENAC-DERMAL-PBPK",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Primary-Source & Live URL Audit",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified FDA first generic Dermal PBPK VBE approval for diclofenac sodium topical gel 1% (Tsakalozou, Babiskin & Zhao, CPT:PSP 2021, PMID 33547863)",
+        "Verified live PubMed URL"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "PMID 33547863"
+      ]
+    },
+    {
+      "itemId": "P47-SARCLISA-ISATUXIMAB-JOINT-OS",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Primary-Source & Live URL Audit",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified Sarclisa (isatuximab-irfc, BLA 761113) QW x4 -> Q2W M-protein joint modeling precedent and Desmee et al. (Biometrics 2017, PMID 27148956)",
+        "Verified live HTTP 200 Drugs@FDA ApplNo=761113 & PubMed URLs"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA BLA 761113",
+        "PMID 27148956"
+      ]
+    },
+    {
+      "itemId": "P48-PAXLOVID-RITONAVIR-TDI-WASHOUT",
+      "itemType": "PRECEDENT",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Primary-Source & Live URL Audit",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified Paxlovid (nirmatrelvir/ritonavir, NDA 217188) CYP3A4 TDI washout dynamics and post-cessation drug restart labeling",
+        "Verified live HTTP 200 Drugs@FDA ApplNo=217188 & Grimstein PMID 30385284 URLs"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "FDA NDA 217188",
+        "PMID 30385284"
+      ]
+    },
+    {
+      "itemId": "C61",
+      "itemType": "CASE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Advanced PMx Audit (Formulas, Code, URLs & Math Cross-Check)",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified Karlsson & Savic (CPT 2007, PMID 17571070) and Ribbing & Jonsson (JPKPD 2004, PMID 15379381) citations",
+        "Verified KaTeX formulas, complete NONMEM ADVAN4 $MIX + FFEM control stream, and poppk_gof_diagnostics Python/TS cross-checks"
+      ],
+      "correctionsMade": [
+        "Aligned combined additive+proportional noise simulation in evaluatePopPkGofDiagnostics so |IWRES| funnel ratio accurately normalizes to ~1.0 under true combined error vs >3x under additive misspecification."
+      ],
+      "primarySourcesVerified": [
+        "PMID 17571070",
+        "PMID 15379381"
+      ]
+    },
+    {
+      "itemId": "C62",
+      "itemType": "CASE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Advanced PMx Audit (Formulas, Code, URLs & Math Cross-Check)",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified Grimstein et al. (PMID 30385284), FDA PBPK Guidance (2018), and executable Python hepatic-gut TDI+induction ODE script",
+        "Verified 3 independent Python<->TS RK4 ODE cross-checks on pbpk_tdi_autoinduction (Day 14 AUCR, Hepatic CYP%, Post-Stop 72h residual AUCR)"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "PMID 30385284",
+        "FDA PBPK Format & Content (2018)"
+      ]
+    },
+    {
+      "itemId": "C63",
+      "itemType": "CASE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Advanced PMx Audit (Formulas, Code, URLs & Math Cross-Check)",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified Desmee et al. (Biometrics 2017, PMID 27148956) and Sarclisa BLA 761113 live URLs",
+        "Verified complete NONMEM ADVAN13 joint longitudinal-survival control stream and 3 Python<->TS cross-checks on joint_biomarker_survival"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "PMID 27148956",
+        "FDA BLA 761113"
+      ]
+    },
+    {
+      "itemId": "C64",
+      "itemType": "CASE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Advanced PMx Audit (Formulas, Code, URLs & Math Cross-Check)",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Verified Tsakalozou et al. (CPT:PSP 2021 PMID 33547863; CPT 2022 PMID 34231211) and FDA IVPT Guidance (Oct 2022) live URLs",
+        "Verified R paired-donor VBE script and 2 Python<->TS cross-checks on local_pbbm_ivpt"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "PMID 33547863",
+        "PMID 34231211",
+        "FDA-2022-D-1929"
+      ]
+    },
+    {
+      "itemId": "PMX-COMPLETE-V7-WAR-ROOM-V4-LAZY",
+      "itemType": "MATH_ENGINE",
+      "auditDate": "2026-12-27",
+      "auditor": "Wave 11 Full Completeness & Performance Verification Suite",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Expanded curriculum to 64 cases (9 tracks, Track 9 = 10 Core PMx cases), 32 cross-verified simulators, 48 guidances, 48 precedents, 256 cascading issues (exact balance: Act2 16/16/16/16, Mini 85/85/86)",
+        "Verified 77/77 KaTeX formulas (0 errors) and 0 HTTP 404 citation links across all new Wave 11 files",
+        "Expanded Python <-> TypeScript cross-verification to 64/64 checks covering 32/32 (100%) simulators and 45/45 Vitest tests",
+        "Upgraded War Room v4.0 with Interactive USPI Section 2/7/8 Redline Audit, Dual-Asset Portfolio Contention Mode, and JSON Replay Export/Import",
+        "Refactored monolithic libraryBundle.ts into lightweight libraryMeta.ts + 64 lazy-loaded per-case JSON chunks + lazy route views + Act 3 script download & on-demand Pyodide WASM Python runner"
+      ],
+      "correctionsMade": [],
+      "primarySourcesVerified": [
+        "scripts/verify_math_models.py (64/64 PASS across 32/32 simulators)",
+        "tests/pkpdEngine.test.ts (33/33 PASS)",
+        "tests/campaignEngine.test.ts (12/12 PASS)"
+      ]
     }
   ]
 }

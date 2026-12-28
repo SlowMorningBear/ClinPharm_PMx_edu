@@ -103,12 +103,12 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   {
     id: 'TRACK_PMX_MASTERY',
     shortTitleZh: 'Track 9 · 核心 PMx 建模大师课',
-    titleZh: '核心定量药理模型决策：MBMA、Friberg、FIM、疾病进展、RTTE 与 QSP/VBE',
-    titleEn: 'Core Pharmacometrics Modeling: MBMA, Friberg, PopED FIM, Disease Prog, RTTE/Markov & CTS/QSP-VBE',
+    titleZh: '核心定量药理模型决策：GOF/FFEM、TDI-PBPK、纵横联合、MBMA、Friberg、FIM 与局部 VBE',
+    titleEn: 'Core Pharmacometrics Mastery: GOF/$MIX/FFEM, TDI-PBPK, Joint OS, Local VBE, MBMA, Friberg, FIM & RTTE',
     descriptionZh:
-      '纯粹以定量模型产生临床决策核心依据：MBMA 竞品对标与 Phase 3 Go/No-Go、Friberg 5 室骨髓抑制排程、D-Optimal FIM 稀疏采血可识别性、AD 延迟启动疾病修饰斜率、RTTE/Markov 离散状态转移及 CTS/QSP VPop/PBBM-VBE。',
+      '纯粹以定量模型产生临床决策核心依据：MBMA 竞品对标、Friberg 骨髓抑制、D-Optimal FIM 采血、延迟启动疾病进展、RTTE/Markov、CTS/QSP-VBE，外加 PopPK GOF/$MIX/FFEM 排错、肝肠 TDI/自诱导 PBPK、纵横联合 OS 与局部皮肤 IVPT-VBE！',
     badgeColor: 'bg-cyan-100 text-cyan-900 ring-cyan-300',
-    caseIds: ['C55', 'C56', 'C57', 'C58', 'C59', 'C60'],
+    caseIds: ['C55', 'C56', 'C57', 'C58', 'C59', 'C60', 'C61', 'C62', 'C63', 'C64'],
   },
 ];
 

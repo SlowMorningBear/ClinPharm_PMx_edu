@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { DevelopmentPhase } from '@library/schema/schemas';
-import { CASES, GUIDANCES, PLAYBOOKS, PRECEDENTS } from '@web/data/libraryBundle';
+import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
 
 const PHASES: DevelopmentPhase[] = [
@@ -36,7 +36,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   onLaunchCampaign,
   onNavigateTab,
 }) => {
-  const progressPct = Math.round((completedCaseIds.length / Math.max(CASES.length, 1)) * 100);
+  const progressPct = Math.round((completedCaseIds.length / Math.max(LIBRARY_COUNTS.cases, 1)) * 100);
 
   return (
     <div className="space-y-8">
@@ -52,8 +52,8 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
               从 Pre-IND 到 FDA Filing：美国药企临床药理与定量药理实战平台
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-200">
-              整合 <strong>{CASES.length} 个分类分级旗舰实战案例</strong>、<strong>28 套双重数学校验交互模拟器</strong>、
-              <strong>{GUIDANCES.length} 份权威 FDA/ICH 指南与 {PRECEDENTS.length} 项真实审评先例</strong>，以及深度升级的 <strong>9 原型 × 8 阶段新药研发定量模拟盘（War Room v3.5）</strong>——从专题研学到真实随机资产跨部门推演一站贯通。
+              整合 <strong>{LIBRARY_COUNTS.cases} 个分类分级旗舰实战案例</strong>、<strong>32 套双重数学校验交互模拟器</strong>、
+              <strong>{LIBRARY_COUNTS.guidances} 份权威 FDA/ICH 指南与 {LIBRARY_COUNTS.precedents} 项真实审评先例</strong>，以及深度升级的 <strong>9 原型 × 8 阶段新药研发定量模拟盘（War Room v4.0）</strong>——从专题研学到真实随机资产跨部门推演一站贯通。
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <button
@@ -68,23 +68,23 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-400"
               >
                 <FolderKanban className="h-4 w-4" />
-                浏览分类实战案例库 ({CASES.length})
+                浏览分类实战案例库 ({LIBRARY_COUNTS.cases})
               </button>
               <button
                 onClick={() => onNavigateTab('sandbox')}
                 className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
               >
                 <FlaskConical className="h-4 w-4 text-sky-300" />
-                定量实验室 (28 引擎)
+                定量实验室 (32 引擎)
               </button>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 lg:col-span-4">
-            <StatTile label="分类旗舰案例" value={`${CASES.length}`} sub="9 大路线 · 全 7 模态" />
-            <StatTile label="FDA / ICH 权威指南" value={`${GUIDANCES.length}`} sub="同步至 2026 最新稿" />
-            <StatTile label="真实 FDA 审评先例" value={`${PRECEDENTS.length}`} sub="含 NDA/BLA 与 ODAC" />
-            <StatTile label="跨部门实战剧本" value={`${PLAYBOOKS.length}`} sub="6 大核心职能部门" />
+            <StatTile label="分类旗舰案例" value={`${LIBRARY_COUNTS.cases}`} sub="9 大路线 · 全 7 模态" />
+            <StatTile label="FDA / ICH 权威指南" value={`${LIBRARY_COUNTS.guidances}`} sub="同步至 2026 最新稿" />
+            <StatTile label="真实 FDA 审评先例" value={`${LIBRARY_COUNTS.precedents}`} sub="含 NDA/BLA 与 ODAC" />
+            <StatTile label="跨部门实战剧本" value={`${LIBRARY_COUNTS.playbooks}`} sub="6 大核心职能部门" />
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
             <Sparkles className="h-4 w-4 text-amber-300" />
             整体课程掌握进度：已完成{' '}
             <strong className="text-white">
-              {completedCaseIds.length} / {CASES.length}
+              {completedCaseIds.length} / {LIBRARY_COUNTS.cases}
             </strong>{' '}
             个旗舰案例 ({progressPct}%)
           </div>
@@ -113,13 +113,13 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
           <div className="space-y-2.5 lg:col-span-8">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/30">
               <Dices className="h-3.5 w-3.5" />
-              WAR ROOM v3.5 · 9 大竞品原型 · 8 阶段全链路因果叠加 + PMx 诊断/CTS 模拟盘
+              WAR ROOM v4.0 · 9 大竞品原型 · 8 阶段全链路因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
             </div>
             <h2 className="text-xl font-bold tracking-tight">
-              新药研发定量模拟盘 v3.5（Causal Inference + PMx Diagnostics War Room）
+              新药研发定量模拟盘 v4.0（Causal + PMx Diagnostics + USPI Redline War Room）
             </h2>
             <p className="text-xs leading-relaxed text-slate-300">
-              覆盖全部 7 大模态与肿瘤/自免/CNS/心代/抗感染 <strong>9 大竞品原型</strong>（支持标准实战 & Principal 硬核难度）：多物种 PK ↔ GLP TK ↔ SAD/MAD + Backfill ↔ <strong>180 点 3 队列 PopPK 诊断工坊（κ 条件数 · η/ε-Shrinkage · NPDE · pcVPC · Beal M3）</strong> ↔ 跨部门三联危机 ↔ <strong>虚拟 Ph3 CTS 贝叶斯确信度</strong> ↔ ICH M15 豁免门控 ↔ <strong>反空手套白狼 48h FDA IR</strong>！
+              覆盖全部 7 大模态与肿瘤/自免/CNS/心代/抗感染 <strong>9 大竞品原型</strong>（支持双管线组合模式 & 战报 JSON 导入导出）：多物种 PK ↔ GLP TK ↔ SAD/MAD + Backfill ↔ <strong>PopPK 诊断工坊（κ · η/ε-Shrinkage · NPDE · Beal M3）</strong> ↔ 跨部门危机 ↔ <strong>虚拟 Ph3 CTS 贝叶斯确信度</strong> ↔ <strong>48h FDA IR + USPI 标审红线挑错</strong>！
             </p>
             <div className="grid gap-2 pt-1 text-[11px] text-slate-200 sm:grid-cols-3">
               <div className="rounded-xl bg-white/5 p-2.5 ring-1 ring-white/10">
@@ -160,14 +160,14 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
               九大核心专题学习路线（点击路线进入对应分类案例目录）
             </h2>
             <p className="text-xs text-slate-500">
-              全部 {CASES.length} 个实战案例按专业模块整合至九大专题（含新增 Track 9 核心 PMx 建模大师课），保持母页清爽高效，方便按需精准研学。
+              全部 {LIBRARY_COUNTS.cases} 个实战案例按专业模块整合至九大专题（含 Track 9 核心 PMx 建模大师课 10 讲），保持母页清爽高效，方便按需精准研学。
             </p>
           </div>
           <button
             onClick={() => onOpenCatalog({ track: 'ALL', phase: 'ALL' })}
             className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-700 hover:text-pharma-900"
           >
-            查看全部 {CASES.length} 课分类目录
+            查看全部 {LIBRARY_COUNTS.cases} 课分类目录
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -251,13 +251,13 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
             className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-pharma-700"
           >
             <BookMarked className="h-3.5 w-3.5" />
-            查阅 {GUIDANCES.length} 份 FDA/ICH 指南与 {PRECEDENTS.length} 项真品先例
+            查阅 {LIBRARY_COUNTS.guidances} 份 FDA/ICH 指南与 {LIBRARY_COUNTS.precedents} 项真品先例
           </button>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {PHASES.map((phase, idx) => {
-            const count = CASES.filter((c) => c.phases.includes(phase)).length;
+            const count = CASE_SUMMARIES.filter((c) => c.phases.includes(phase)).length;
             return (
               <button
                 key={phase}

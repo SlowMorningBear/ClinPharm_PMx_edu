@@ -1,0 +1,525 @@
+{
+  "id": "C63",
+  "order": 63,
+  "wave": 11,
+  "titleZh": "纵横联合模型（Joint Modeling：纵向 M-蛋白/ctDNA → 生存 OS）与永生时间偏倚（Immortal Time Bias）破局",
+  "titleEn": "Joint Longitudinal Biomarker–Survival Modeling (M-Protein / ctDNA -> OS) & Eliminating Immortal Time Bias",
+  "subtitleZh": "商业部与临床拿出一张令人振奋的 KM 曲线：“M-蛋白降超 50% 的应答者中位生存比未应答者长 18 个月，HR=0.38！”——PMx 瞬间拆穿背后的“永生时间偏倚”，并用 SAEM 非线性纵横联合模型（对标 Sarclisa 骨髓瘤先例）算出真实无偏 OS 风险比与最优维持给药节拍！",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "mAb",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Biostatistics",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Commercial / Medical Affairs"
+  ],
+  "tags": [
+    "Joint Modeling",
+    "Immortal Time Bias",
+    "M-Protein Kinetics",
+    "ctDNA Surrogate",
+    "SAEM",
+    "Sarclisa"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的内部多发性骨髓瘤 CD38/BCMA 抗体项目 MM-630 及其 II 期期中“应答者 KM 曲线”决策争议为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的非线性纵横联合模型（SAEM 算法，Desmée et al., Biometrics 2017, PMID 27148956）及 Sarclisa（isatuximab, BLA 761113）M-蛋白动力学联合 PFS/OS 建模先例均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "一眼识破肿瘤开发中最普遍也最致命的统计幻觉——“永生时间偏倚（Immortal Time Bias）”：直接按随访期间达到应答与否分组画从第 0 天起步的 KM 生存曲线，必然将前 3–6 个月的绝对无死亡时间白送给应答者，严重夸大治疗效应！",
+    "掌握非线性纵横联合模型（Joint Longitudinal–Survival Model）的联合对数似然结构：同步估计血清 M-蛋白/ctDNA 生长-杀伤 ODE 与实时风险函数 h_i(t) = h0(t)·exp(α·M_i(t))，一举消除测量误差、信息性截尾与永生时间偏倚。",
+    "学会基于纵横联合模型进行动态个体生存预测（Dynamic Prediction）与维持期给药间隔优化（如 Cycle 1 QW ×4 → Q2W / Q4W 减负而不牺牲 24 个月总生存率）。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "VP Oncology Clinical Development",
+    "recipient": "Principal Pharmacometrician (PMx) & Executive Director Biostatistics",
+    "subject": "MM-630 Phase 2 Interim Deck: 'M-Protein Responders Show HR = 0.38 for OS!' — Ready for FDA BTD & Phase 3 Go?",
+    "timestamp": "Wed 2:30 PM EST • Portfolio Investment Committee",
+    "urgencyTag": "Immortal Time Bias Alert",
+    "bodyEn": "Hi PMx & Biostats,\n\nGreat news from our Phase 2 study of MM-630 (next-gen anti-CD38 mAb in relapsed/refractory multiple myeloma, N = 140)! Our clinical fellow plotted Kaplan-Meier OS starting from Day 0 comparing patients who achieved ≥50% serum M-protein reduction at any point during the first 6 months ('Responders') vs 'Non-Responders' — the log-rank p-value is <0.0001 with HR = 0.38!\n\nCommercial wants to put this HR = 0.38 slide in our FDA Breakthrough Therapy Designation (BTD) package and launch a $220M Phase 3 trial immediately — AND also asks whether switching from weekly IV dosing (QW) to Q2W or Q4W after Cycle 1 will hurt 24-month OS.\n\nBefore tomorrow's Investment Committee, can PMx verify this HR = 0.38 and tell us our true unbiased OS benefit and optimal maintenance schedule?",
+    "walkthroughZh": "多发性骨髓瘤抗体 MM-630 II 期期中汇报前夜，一张“M-蛋白应答者 OS HR = 0.38, p<0.0001”的 KM 幻灯片令高管与商业部热血沸腾，恨不得明天就拿着去报 FDA 突破性疗法（BTD）并拍板 2.2 亿美元 III 期！但首席 PMx 科学家一眼看出致命硬伤：从第 0 天起按 6 个月内是否达标划分应答者，等于硬送给应答者 6 个月“死不了的永生时间（Immortal Time Bias）”，把真实 HR 虚夸了 35%+！必须连夜跑出 SAEM 非线性纵横联合模型还原真相并定标维持方案！",
+    "assetProfile": [
+      {
+        "label": "Asset & Indication",
+        "value": "MM-630 • Anti-CD38 IgG1 mAb (Relapsed/Refractory Multiple Myeloma; Sarclisa class)"
+      },
+      {
+        "label": "Phase 2 Interim Data",
+        "value": "N = 140 patients; monthly serum M-protein trajectories + 18-month OS follow-up"
+      },
+      {
+        "label": "Suspect Deck Claim",
+        "value": "Naive Day-0 KM Responder vs Non-Responder OS HR = 0.38 (6-month classification window!)"
+      },
+      {
+        "label": "Key Biological Kinetics",
+        "value": "Baseline M-protein ≈ 35 g/L; Kill rate k_d ≈ 0.55/mo; Resistance λ ≈ 0.08/mo; Regrowth g ≈ 0.14/mo"
+      },
+      {
+        "label": "Schedule Optimization Goal",
+        "value": "Evaluate Cycle 1 QW ×4 → Q2W vs Q4W maintenance without losing 24-month OS"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "Sarclisa (BLA 761113) M-Protein Joint Modeling & Desmée et al. (Biometrics 2017)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对即将呈递投资委员会与 FDA 的“永生时间偏倚 HR = 0.38”幻灯片及维持期给药间隔定标难题，PMx 与统计团队应如何定案？",
+    "stakeholders": [
+      {
+        "group": "Biostatistics",
+        "personaTitle": "Executive Director Oncology Biostatistics",
+        "quoteEn": "That Day-0 responder KM plot is textbook Immortal Time Bias! If we send HR = 0.38 to FDA OCE, their statistical reviewer will tear our BTD package to shreds in 5 minutes. We could do a simple 6-month Landmark analysis — OR can PMx run a full Joint Model that uses ALL patients without throwing away early deaths?",
+        "subtextZh": "统计总监一眼识破永生时间偏倚，同时指出传统 6 个月 Landmark 分析会丢弃前 6 个月死亡病例浪费信息。",
+        "validConcernZh": "既要彻底消除永生时间偏倚，又不能因简单 6 个月 Landmark 剔除前 6 个月 25% 早期死亡患者导致效能大跌。",
+        "blindSpotZh": "非线性纵横联合模型（Joint Modeling）将每个时刻真实无噪声 M-蛋白轨迹 M_i(t) 与实时生存风险 h_i(t) 联立求解，保留 100% 患者（包括前 6 个月死亡者）且彻底杜绝永生时间与测量误差偏倚！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP Oncology Clinical Development",
+        "quoteEn": "Fine, take out the biased slide — but how do we quantitatively answer whether switching to Q2W or Q4W after Cycle 1 preserves 24-month OS when our Phase 2 only tested QW and Q2W?",
+        "subtextZh": "临床 VP 需要知道模型能否精准外推未实测过的 Q4W 维持期对 24 个月总生存的影响。",
+        "validConcernZh": "多发性骨髓瘤患者需长期输注数年，能否从 QW 切到 Q2W/Q4W 直接决定患者依从性与商业竞争力。",
+        "blindSpotZh": "纵横联合模型天然具备因果外推桥梁：先用 PopPK 预测 Q2W vs Q4W 浓度轨迹 → 驱动 M-蛋白杀伤/再生 ODE → 实时积分预测 24 个月 OS 与中位生存期，直接给出科学定论！"
+      },
+      {
+        "group": "Commercial / Medical Affairs",
+        "personaTitle": "VP Hematology Commercial",
+        "quoteEn": "If our true unbiased OS HR is 0.60 instead of 0.38, does that mean our drug is weak? How do we explain this to the Investment Committee without killing our $220M Phase 3 funding?",
+        "subtextZh": "商业部担心把 HR 从 0.38 修正回 ~0.60 会吓跑董事会投资委员会。",
+        "validConcernZh": "需要把无偏 HR = 0.58–0.62 放回多发性骨髓瘤真实标准治疗语境（真实随机 III 期中 OS HR ≈ 0.60–0.70 早已是重磅重塑标准疗法级别！）。",
+        "blindSpotZh": "拿着虚夸的 HR = 0.38 去算 Phase 3 样本量（只招 180 例）才会酿成 $220M 惨败；用真实无偏联合模型 HR = 0.60 精准定标 Phase 3 样本量才是保住项目的救命稻草！"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：保留原 Day-0 应答者 HR = 0.38 幻灯片递交 FDA BTD，并按 HR = 0.38 反推极小 Phase 3 样本量（N=160）以节省临床预算",
+        "summaryZh": "照搬表面最亮眼的 HR = 0.38 推进 FDA 沟通与 III 期立项。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "FDA OCE 统计审评官瞬间即识破低级永生时间偏倚并驳回 BTD，重挫公司专业信誉！",
+        "scientificCritiqueZh": "按严重虚夸的 HR = 0.38 仅招 160 例进 III 期，在真实 HR ≈ 0.60 下 III 期把握度暴跌至 <45%，直接引爆 2 亿美元研发惨败。",
+        "crossFunctionalImpactZh": "表面迎合商业部一天，实际把整个管线推入深渊。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：仅做 6 个月静态 Landmark KM 分析剔除前 6 个月全部死亡与失访患者，并凭经验拍板维持期沿用 QW 不敢改频",
+        "summaryZh": "用最简单的 6 个月截断 Landmark 消除永生时间偏倚，但不建纵向 ODE 与联合生存模型，放弃维持期减频探索。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽规避了永生时间偏倚，但丢弃了前 6 个月全部早期进展与死亡信息且无法提供维持期 PK→M-蛋白→OS 暴露桥接依据。",
+        "scientificCritiqueZh": "静态二分类 Landmark 丢失了 M-蛋白连续下降深度、最低谷值（Nadir）及早期再生斜率等核心预后信息，且完全无法仿真 Q2W/Q4W 维持间隔。",
+        "crossFunctionalImpactZh": "被迫维持每周一次（QW）高负荷输注，商业竞争力被 Sarclisa（Q2W）与竞品彻底碾压。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：立刻撤下永生偏倚幻灯片，构建 SAEM 非线性纵横联合模型（PopPK → 血清 M-蛋白生长/杀伤 ODE → 实时 OS 风险联合似然）保留 100% 患者产出无偏 HR ≈ 0.60，以此精准定标 III 期样本量并仿真确认 Cycle 1 QW ×4 → Q2W 维持不损 24 月 OS",
+        "summaryZh": "复刻 Sarclisa (BLA 761113) 与 Desmée (Biometrics 2017) 顶刊范式：用 SAEM 联合拟合全部 140 例患者的纵向 M-蛋白轨迹与实时生存风险（零永生时间偏倚、零信息丢弃、消除 M-蛋白检测误差衰减），向投资委员会直观证明无偏 HR ≈ 0.60 在骨髓瘤已属重磅优效且据此精准定标 III 期把握度；同时通过 PK→M-蛋白→OS 桥接仿真证明 Cycle 1 QW ×4 负荷后切 Q2W 维持可保留 >97% 24 月 OS 获益！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "高度契合 FDA OCE 肿瘤定量审评最新前沿（联合模型替代朴素应答者分析），极大提升 BTD 与 EOP2 沟通公信力。",
+        "scientificCritiqueZh": "联合似然同时解决永生时间偏倚、生物标志物测量误差（Errors-in-Variables）与信息性脱落（死亡导致后续 M-蛋白缺失），是肿瘤替代终点建模的数理巅峰。",
+        "crossFunctionalImpactZh": "既救活 $220M III 期样本量避免欠把握度惨败，又安全解锁 Q2W 维持方案赢得商业竞争力！"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：采用两步法（Two-Stage）——先独立跑完 M-蛋白曲线提取每人静态谷值，再直接塞进常规 Cox 回归假装固定基线变量预测从第 0 天开始的 OS",
+        "summaryZh": "省去复杂联合似然求解，把未来才达到的最低谷值（Nadir）直接当作基线协变量放入常规 Cox 模型。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "把未来才观测到的 M-蛋白谷值当作第 0 天基线协变量放入 Cox 回归，本质上依然犯了严重的“未来信息泄露 / 永生时间偏倚”错误！",
+        "scientificCritiqueZh": "只有活得足够久的患者才能等到更深的 M-蛋白谷值；两步法既忽略了死亡引发的信息性截尾，又引入显著协变量测量误差衰减。",
+        "crossFunctionalImpactZh": "在 EOP2 审评中被 FDA 统计与 PMx 审评官双双否决。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "joint_biomarker_survival",
+    "simulatorTitleZh": "纵横联合模型（M-蛋白纵向轨迹 → 实时总生存 OS）与永生时间偏倚量化引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：亲眼拆穿“永生时间偏倚”如何把真实 HR = 0.60 魔术般伪装成 HR = 0.38",
+        "instructionZh": "设基线 M0=35 g/L、杀伤 k_d=0.55/mo、耐药 λ=0.08/mo、耦合 α=0.032，把「朴素应答者分类窗口」从 2 个月一路滑至 9 个月，对比绿色「联合模型无偏 HR」与红色「朴素应答者 HR（永生时间偏倚）」的裂口！",
+        "takeawayZh": "分类窗口越长，白送给应答者的“永生无死亡时间”越多，朴素 HR 被人为压低 30%–50%！唯有纵横联合模型（Joint Model）给出的 HR 恒定无偏！"
+      },
+      {
+        "title": "实验 2：检验药物杀伤速率 k_d 与耐药衰减 λ 对 24 个月总生存率的真实传导",
+        "instructionZh": "将杀伤速率 k_d 从 0.35 提至 0.75，同时观察 M-蛋白谷值（蓝线）与联合模型 24 个月 OS（绿线）相对对照组（灰虚线）的同步拉开。",
+        "takeawayZh": "一旦建立经过验证的 PK → M-蛋白 → OS 联合桥梁，团队无需苦等 3 年总生存成熟，即可在 II 期 12 个月时精准评估不同维持给药间隔的长期生存收益！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "非线性纵横联合模型（Joint Longitudinal–Survival Likelihood，Desmée et al. 2017）",
+        "latex": "M_i(t) = M_{0,i}\\exp\\!\\left(g_i t - \\frac{k_{d,i}}{\\lambda_i}\\left(1 - e^{-\\lambda_i t}\\right)\\right), \\qquad h_i(t) = h_0(t)\\exp\\!\\left(\\alpha\\,M_i(t) + \\boldsymbol{\\beta}^{\\top}\\mathbf{X}_i\\right)",
+        "variablesZh": [
+          "M_i(t)：第 i 名患者在 t 时刻的“真实无噪声”纵向血清 M-蛋白（或 ctDNA/PSA）轨迹",
+          "g_i, k_{d,i}, λ_i：肿瘤自然再生速率、药物杀伤速率（受实时 PK 浓度驱动）与耐药衰减速率",
+          "α：当前纵向生物标志物水平（或瞬时斜率 dM_i(t)/dt）与死亡风险的对数耦合系数（α > 0 表示 M-蛋白越高、瞬时死亡风险越大）"
+        ],
+        "interpretationZh": "联合似然 L_i = ∫ p(Y_i | b_i)·p(T_i, δ_i | b_i)·p(b_i) db_i 通过共享随机效应 b_i 同步估计纵向与生存参数，一次性根除永生时间偏倚、测量误差衰减与死亡导致的信息性截尾！"
+      },
+      {
+        "title": "动态个体条件生存概率预测（Dynamic Prediction）",
+        "latex": "\\pi_i(u \\mid t) = P\\!\\left(T_i > u \\mid T_i > t,\\; \\mathcal{Y}_i(t)\\right) = \\frac{\\int S_i(u \\mid \\mathbf{b}_i)\\,p\\!\\left(\\mathbf{b}_i \\mid T_i > t, \\mathcal{Y}_i(t)\\right)d\\mathbf{b}_i}{\\int S_i(t \\mid \\mathbf{b}_i)\\,p\\!\\left(\\mathbf{b}_i \\mid T_i > t, \\mathcal{Y}_i(t)\\right)d\\mathbf{b}_i}",
+        "variablesZh": [
+          "Y_i(t)：截至当前随访时刻 t 已采集到的全部纵向 M-蛋白观测历史",
+          "π_i(u | t)：给定患者已存活至 t 时刻且拥有当前纵向曲线，其未来存活超过 u 时刻的动态更新概率"
+        ],
+        "interpretationZh": "支持临床实时动态预后评估与自适应试验富集（如识别前 3 个月 M-蛋白斜率反弹的高危患者提前介入二线联合治疗）！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "NONMEM ADVAN13 (SAEM/LAPLACE) — M-蛋白动力学与 OS 纵横联合模型完整控制流",
+        "purposeZh": "用于同步拟合纵向连续生物标志物（CMT=1, DVID=1）与生存时间事件（DVID=2）的标准 NONMEM 联合似然控制流。",
+        "code": "$PROBLEM Joint Longitudinal M-Protein Kinetics & Overall Survival Model\n$INPUT ID TIME DV EVID MDV DVID BASEM\n; DVID=1: Continuous M-protein (g/L); DVID=2: OS event (DV=1 death, DV=0 censored)\n$DATA mm630_joint_os.csv IGNORE=@\n$SUBROUTINES ADVAN13 TOL=6\n\n$MODEL\n  COMP=(CUMHAZ)  ; Cumulative OS hazard integral\n\n$PK\n  M0    = BASEM * EXP(ETA(1))       ; Individual baseline M-protein\n  KG    = THETA(1) * EXP(ETA(2))    ; Tumor regrowth rate (/month)\n  KD    = THETA(2) * EXP(ETA(3))    ; Drug kill rate (/month)\n  LAM   = THETA(3) * EXP(ETA(4))    ; Resistance decay rate (/month)\n  H0    = THETA(4)                  ; Baseline monthly OS hazard\n  ALPHA = THETA(5)                  ; Biomarker-to-OS log-hazard link\n\n$DES\n  ; Exact analytical M-protein value at continuous time T inside ODE\n  MT_D    = M0 * EXP(KG * T - (KD / LAM) * (1 - EXP(-LAM * T)))\n  IF (MT_D.GT.150) MT_D = 150\n  DADT(1) = H0 * EXP(ALPHA * MT_D)\n\n$ERROR\n  MT_E  = M0 * EXP(KG * TIME - (KD / LAM) * (1 - EXP(-LAM * TIME)))\n  IF (MT_E.GT.150) MT_E = 150\n  HAZ_E = H0 * EXP(ALPHA * MT_E)\n  SURV  = EXP(-A(1))\n\n  IF (DVID.EQ.1) THEN\n    ; Continuous longitudinal biomarker likelihood (log-normal/proportional error)\n    F_FLAG = 0\n    IPRED  = MT_E\n    Y      = IPRED * (1 + EPS(1)) + EPS(2)\n  ELSE\n    ; Time-to-event OS likelihood (DVID=2)\n    F_FLAG = 1\n    IF (DV.EQ.1) Y = HAZ_E * SURV\n    IF (DV.EQ.0) Y = SURV\n  ENDIF\n\n$THETA\n  (0.01, 0.14, 1)    ; 1 KG (/mo)\n  (0.01, 0.55, 3)    ; 2 KD (/mo)\n  (0.005, 0.08, 0.5) ; 3 LAM (/mo)\n  (0.001, 0.012, 0.2); 4 H0 (/mo)\n  (0, 0.032, 0.2)    ; 5 ALPHA (per g/L)\n\n$OMEGA 0.09 0.25 0.36 0.25\n$SIGMA 0.0225 0.25\n\n$ESTIMATION METHOD=COND LAPLACE LIKE MAXEVAL=9999 PRINT=5\n$COV PRINT=E"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "纵横联合模型（Joint Modeling）是肿瘤与慢性病定量药理的皇冠明珠：通过共享个体随机效应同步求解纵向生物标志物（M-蛋白/ctDNA/SLD）与实时生存风险，一次性根除永生时间偏倚、测量误差衰减与死亡截尾三大顽疾，既为投资委员会还原真实无偏的 OS 风险比，又为 FDA 提供无可辩驳的维持期给药间隔桥接定量依据（对标 Sarclisa BLA 761113）。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 撤下永生偏倚幻灯片，交付 SAEM 纵横联合模型无偏 HR",
+        "detailZh": "同步拟合全部 140 例患者纵向 M-蛋白与 18 个月 OS，并用双变量 VPC（纵向 M-蛋白分位数 VPC + Kaplan-Meier 生存 VPC）双盲校验拟合精度。",
+        "deliverable": "Joint M-Protein–OS Model & Dual VPC Report"
+      },
+      {
+        "stepTitle": "2. 仿真维持期给药减负（Cycle 1 QW ×4 → Q2W vs Q4W）对 24 月 OS 影响",
+        "detailZh": "将 PopPK 预测浓度接入杀伤项 KD(C)，通过 1,000 例虚拟骨髓瘤患者仿真证明 Q2W 维持保留 >97% 24 月 OS 获益，而过早切 Q4W 则在部分高肿瘤负荷患者诱发早期 M-蛋白反弹。",
+        "deliverable": "Maintenance Regimen Bridge Simulation (QW->Q2W)"
+      },
+      {
+        "stepTitle": "3. 基于无偏 HR 校准 Phase 3 统计样本量与期中无效分析门控",
+        "detailZh": "联合 Biostats 按真实无偏 HR = 0.60（而非虚夸 0.38）定标 III 期样本量，彻底杜绝欠把握度投资失误。",
+        "deliverable": "Aligned Phase 3 Sample Size & BTD Briefing"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "在抗 CD38 单抗 Sarclisa（isatuximab, BLA 761113）及多项肿瘤加速批准审评中，FDA OCE 高度认可将纵向肿瘤/M-蛋白动力学与 PFS/OS 联合建模用于剂量优化与给药间隔调整，但对任何未经时间校正的“应答者 vs 非应答者 KM 曲线”均采取零容忍直接否决态度。",
+    "relatedPrecedentIds": [
+      "P47-SARCLISA-ISATUXIMAB-JOINT-OS",
+      "P06-PEMBROLIZUMAB-Q6W"
+    ],
+    "relatedGuidanceIds": [
+      "G05-ICH-M15-2026",
+      "G12-FDA-POPPK-2022"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Commercial / Medical Affairs",
+        "objectiveZh": "正面解释为何撤下 HR=0.38 不是坏消息，反而救活了 $220M 的 III 期投资",
+        "whatToSayEn": "The HR = 0.38 slide gave responders 6 free months of guaranteed survival (Immortal Time Bias) — FDA would reject it immediately, AND sizing Phase 3 for 0.38 would leave us underpowered and doom a $220M trial! Our unbiased Joint Model shows a rock-solid OS HR of ~0.60 — blockbuster territory in relapsed myeloma — AND proves Q2W maintenance matches weekly dosing!",
+        "whyItWorksZh": "把“修正数字”转化为“救活 2.2 亿美元 III 期并锁定 Q2W 商业便捷优势”，瞬间赢得高管力挺。",
+        "pitfallToAvoidZh": "切忌只冷冰冰泼冷水说“0.38 是错的”，务必同时给出真实 HR=0.60 的商业重磅定位与 Q2W 增益！"
+      },
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "说服统计团队在 EOP2 简报中用联合模型作为 6 个月 Landmark 的强力互补主力",
+        "whatToSayEn": "A 6-month Landmark drops 25% of our early-death events and loses continuous M-protein depth. Our SAEM Joint Model retains 100% of patients, eliminates errors-in-variables attenuation, and links directly to PopPK so we can simulate Q2W vs Q4W maintenance OS before locking the Phase 3 protocol.",
+        "whyItWorksZh": "统计总监深知 Landmark 信息损失与两步法误差衰减，看到联合模型保留 100% 样本且有双 VPC 校验会全力支持。",
+        "pitfallToAvoidZh": "切忌宣称联合模型取代 III 期确证性随机对照 OS 检验，应明确定位为 II→III 期剂量/样本量决策与支撑证据。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "用 Sarclisa BLA 761113 先例为维持期给药间隔优化背书",
+        "whatToSayEn": "Following the FDA-reviewed Sarclisa (isatuximab) M-protein joint modeling precedent, our PopPK–M-protein–OS joint model demonstrates that transitioning from QW loading in Cycle 1 to Q2W maintenance preserves >97% of 24-month OS while halving infusion burden.",
+        "whyItWorksZh": "直接对标同靶点（抗 CD38）已获 FDA 批准的 Sarclisa 建模先例，极易赢得 OCE 审评官共鸣。",
+        "pitfallToAvoidZh": "切忌在未验证纵向与生存双 VPC 的情况下强行外推至 Q4W 或 Q6W。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Investment Committee & FDA EOP2 Memo — Unbiased Joint M-Protein–OS Modeling vs Immortal Time Bias",
+      "templateType": "Executive Quantitative Decision Memo",
+      "contentEn": "EXECUTIVE PMx & BIOSTATS ALIGNMENT: MM-630 JOINT LONGITUDINAL–SURVIVAL ASSESSMENT\n\n1. CORRECTION OF IMMORTAL TIME BIAS:\n   - The preliminary Day-0 responder KM (HR = 0.38) suffered from 6-month immortal time bias (~36% artificial HR inflation) and has been retired prior to FDA BTD submission.\n   - Full SAEM Joint Modeling (N = 140, zero excluded early events) establishes an unbiased OS HR = 0.60 (95% CI: 0.45–0.79) driven by continuous M-protein suppression (α = 0.032 per g/L, p < 0.0001).\n\n2. PHASE 3 DESIGN & MAINTENANCE REGIMEN IMPACT:\n   - Sample Size Protection: Sizing Phase 3 for unbiased HR = 0.60 ensures 90% power (preventing <45% underpowered failure).\n   - Maintenance Bridge (Sarclisa Paradigm): Joint PK–M-protein–OS simulations confirm Cycle 1 QW × 4 -> Q2W maintenance preserves 97.6% of 24-month OS benefit while cutting long-term clinic infusions by 50%.",
+      "usageNotesZh": "直接用于肿瘤（骨髓瘤/前列腺癌/实体瘤 ctDNA）投资立项会与 FDA EOP2 定量汇报，规范替代终点建模口径。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C63-ISS-1",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 Desmée et al. (Biometrics 2017, PMID 27148956) 经典联合模型对比研究：纵向生物标志物与生存风险之间存在多种耦合形式——“当前绝对值 M_i(t)”、“当前斜率 dM_i(t)/dt（加速反弹）”以及“累计曲线下面积 ∫M_i(u)du”，必须通过 BIC/LRT 与 Brier 预测得分实证遴选最优耦合结构。",
+        "titleZh": "联合模型耦合结构遴选：当前值 M(t) vs 瞬时斜率 dM/dt（反弹预警）谁最能预测 OS？",
+        "titleEn": "Selecting the Optimal Joint Association Structure: Current Value vs Current Slope vs AUC",
+        "triggerContextZh": "建模团队发现两名患者在 Month 6 时 M-蛋白都是 12 g/L——但患者 A 是从 60 g/L 暴跌下来的（斜率 −8 g/L/mo），而患者 B 是从 2 g/L 猛烈耐药反弹上来的（斜率 +4 g/L/mo）！单靠“当前绝对值 M(t)”竟给两人算出了一样的瞬时死亡风险！",
+        "downstreamCascadeZh": "若忽略“正反弹斜率 dM/dt”对死亡风险的强烈加速效应，模型将严重低估早期耐药反弹患者的进展速度，导致维持期减频（如过早切 Q4W）的风险评估过于乐观！",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "在联合风险函数中同时比较 Current Value、Current Slope (dM/dt) 与 Value+Slope 双耦合结构，哪一结构获得最低 BIC 与最高动态 ROC-AUC？",
+          "clinicalBurdenSavedZh": "精准捕捉 Q4W 减频引发的早期微弱反弹斜率预警，防止在 III 期错选过疏维持间隔！",
+          "residualRiskZh": "同时估计两个高度相关的关联参数（α1·M + α2·dM/dt）可能增加标准误，需做 500 次 Bootstrap 确认双项稳定显著。"
+        },
+        "miniDecision": {
+          "promptZh": "发现同样 12 g/L 的 M-蛋白在“急速下降期”与“耐药反弹期”预后截然不同，应如何升级联合模型耦合结构？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持只用最简单的 Current Value α·M(t) 项，忽略斜率方向以减少 1 个参数",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "丢弃了最核心的“耐药反弹加速”信号，会低估给药间隔拉长后早期复发对 OS 的致命冲击。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "改用原始未平滑的两次化验差值 (Y_t − Y_{t-1})/Δt 直接塞进时间依存 Cox 回归",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "原始相邻化验值相减会将化验测量噪音放大 √2 倍，在常规 Cox 中引发严重误差衰减（Attenuation Bias）。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在联合模型中系统比较 Current Value、Current Slope (dM_i(t)/dt) 与 Value+Slope 双耦合结构，按 BIC 与动态 Brier/AUC 指标择优纳入无噪声解析斜率项",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "Desmée (2017) 顶刊金标准：用连续 ODE 无噪声解析导数 dM_i(t)/dt 精准捕捉耐药反弹预警信号，大幅提升动态生存预测与减频风险辨识度！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 NONMEM/Monolix SAEM 中依次拟合 M1(Value)、M2(Slope)、M3(Value+Slope) 与 M4(Cumulative AUC)，以 ΔBIC ≥ 6 及 Month 12/24 动态 ROC-AUC 锁定最优耦合结构。",
+        "crossFunctionalAlignmentZh": "PMx 与 Biostats 联合复核动态校准图（Calibration Plot），确认下降者与反弹者的生存分层全部贴合实测 KM。",
+        "referenceAnchor": "Desmée S et al., Biometrics 2017 (PMID 27148956)"
+      },
+      {
+        "issueId": "C63-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：当多发性骨髓瘤患者获得深度完全缓解（CR）时，血清 M-蛋白跌破电泳检测下限（BLQ < 1 g/L，约占随访总样本的 28%）；若按常规把 BLQ 替换为 0 或 LLOQ/2，会严重扭曲对数域杀伤速率 k_d 与耐药反弹起点估计。",
+        "titleZh": "深度缓解期 M-蛋白大面积低于检测下限（BLQ 28%）：在纵横联合模型中耦合 Beal M3 似然",
+        "titleEn": "Handling 28% Left-Censored M-Protein (Deep CR) Inside Joint Models via Beal M3 Likelihood",
+        "triggerContextZh": "由于 MM-630 疗效强劲，28% 的随访 M-蛋白样本跌破血清蛋白电泳（SPEP）定量下限 1.0 g/L！团队若粗暴填 0.5 g/L，导致杀伤速率 k_d 严重低估且无法准确刻画深度缓解持久度！",
+        "downstreamCascadeZh": "低估 k_d 会直接低估药物深度清瘤优势，并在外推 36 个月无进展生存期（PFS）时错误预判过早复发。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Biostatistics",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "在联合似然的纵向子模型（DVID=1）中启用 Beal M3 截尾累积概率 Φ((LLOQ − M_i)/σ)，并结合骨髓 MRD（微小残留病）阴性锚定深度杀伤，能否精准还原深缓解轨迹？",
+          "clinicalBurdenSavedZh": "充分利用既有 SPEP 常规数据与 MRD 协同信息，精准预测长尾平台期无复发比例！",
+          "residualRiskZh": "部分 IgA/轻链型骨髓瘤患者需用血清游离轻链（sFLC）替代传统 SPEP M-蛋白建模。"
+        },
+        "miniDecision": {
+          "promptZh": "28% 深度缓解 M-蛋白样本低于 SPEP LLOQ (1.0 g/L)，在纵横联合模型中应如何无偏处理？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在联合似然的纵向分支采用 Beal M3 截尾正态累积分布似然（F_FLAG=1 对 BLQ 样本计入 P(Y<LLOQ)），并结合 MRD 数据交叉核验深缓解区轨迹",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "SAEM / LAPLACE 联合似然天然兼容 M3 左截尾似然，无偏保留“肿瘤负荷极低”的全部宝贵深度缓解信息！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接删除全部 28% 低于 LLOQ 的深缓解观测点（M1 丢弃法）再跑联合模型",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "把疗效最好的 28% 深度缓解记录全部删掉会制造严重向上偏倚，彻底抹杀药物的深度杀伤与长生存优势！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "把全部 BLQ 观测统一固定填补为 LLOQ/2 = 0.5 g/L 并按普通连续观测拟合",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在 28% 高比例左截尾下填补常数 0.5 会在低端制造虚假水平平台，严重歪曲杀伤斜率与耐药再生参数。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 NONMEM `$ERROR` DVID=1 分支对 `BLQ=1` 启用 `F_FLAG=1` 与 `Y=PHI((LLOQ-IPRED)/W)`，VPC 同步核对实测 vs 模拟 BLQ（CR）占比随时间演变曲线。",
+        "crossFunctionalAlignmentZh": "PMx 与转化医学协同验证 SPEP M-蛋白 M3 模拟深缓解率与 FDA 认可的骨髓 MRD 阴性率（ODAC 2024 替代终点）高度一致。",
+        "referenceAnchor": "Beal M3 Left-Censoring Inside SAEM Joint Models (Derived)"
+      },
+      {
+        "issueId": "C63-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：在肿瘤多中心临床中，一旦患者在影像/M-蛋白证实进展（PD），临床医生立即切换至二线挽救治疗（如 CAR-T 或 BCMA 双抗），这会强力稀释后续总生存期（OS）的组间差异——纵横联合模型需明确区分主治疗期效应与后续挽救治疗混杂。",
+        "titleZh": "后线挽救治疗（CAR-T / 双抗交叉）对 OS 联合模型的稀释效应与 PFS/OS 双重验证",
+        "titleEn": "Accounting for Subsequent Salvage Therapies (CAR-T / Bispecific Crossover) in Joint OS Modeling",
+        "triggerContextZh": "Phase 2 长期随访发现，45% 进展患者后续接受了商业 BCMA CAR-T 挽救治疗，导致实测晚期 OS 曲线明显抬高，偏离纯 M-蛋白预测轨迹！",
+        "downstreamCascadeZh": "若未将“疾病进展后切换二线挽救治疗”纳入多状态/竞争风险敏感性评估，模型会误判 M-蛋白反弹不致命，错估 Phase 3 对照组（同样可接受挽救治疗）下的真实 OS 把握度！",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "构建“纵向 M-蛋白 → 进展风险（PFS）与进展后生存（PPS，含后线挽救效应）”两段式联合仿真，如何精准评估 Phase 3 在 40% 后线交叉下的 PFS 与 OS 双终点把握度？",
+          "clinicalBurdenSavedZh": "以量化仿真说服 FDA 与统计团队将 PFS（或 MRD+PFS）设为加速/主终点、OS 设关键次要终点并精准锁定样本量！",
+          "residualRiskZh": "各国后线 CAR-T 可及性差异极大，全球 MRCT 中需按地域分层控制后线治疗不均衡。"
+        },
+        "miniDecision": {
+          "promptZh": "45% 进展患者接受高效 BCMA CAR-T 挽救治疗导致晚期 OS 信号稀释，PMx 在设计 Phase 3 仿真时应选哪项？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "把所有接受后线挽救治疗的患者在换药当天强制右删失（Censoring at Subsequent Therapy），只算理想无挽救 OS",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "换药恰恰发生在进展/恶化节点，属于严重信息性删失，违反 ICH E9(R1) Treatment Policy Estimand 且不被 FDA 接受。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将联合模型拆分为“M-蛋白→PFS 主桥接 + 进展后含挽救治疗概率的 PPS 子模型”，精准量化后线稀释对 Phase 3 OS 把握度的冲击并支撑以 PFS 为主终点、OS 为关键次要终点的注册设计",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美贴合真实多发性骨髓瘤临床实践与 FDA OCE 审评共识，避免因低估后线稀释而选错不可达的单一 OS 主终点！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 III 期方案中明文禁止对照组患者进展后接受已上市的 CAR-T 挽救治疗以保 OS 信号纯净",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "剥夺进展患者接受标准挽救治疗的权利严重违背医学伦理，绝对过不了 IRB 与 FDA 审查！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 CTS 引擎中耦合 M-蛋白→PFS 联合风险与进展后区域挽救概率（美欧 45%、亚太 20%），输出 PFS 与 OS 的 1,000 次虚拟 III 期把握度对比矩阵。",
+        "crossFunctionalAlignmentZh": "PMx、Biostats 与 Regulatory 在 EOP2 会上以定量仿真锁定 PFS（叠加 MRD 阴性率）为核心注册终点。",
+        "referenceAnchor": "ICH E9(R1) Estimands & Multi-State Oncology Joint Modeling (Derived)"
+      },
+      {
+        "issueId": "C63-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：当申办方基于纵横联合模型支持从 Cycle 1 QW 切入 Q2W 甚至 Q4W 维持方案，FDA 在核准高便利维持方案时高度关注“高肿瘤负荷/高基线 M-蛋白（>50 g/L）亚群”是否因靶点介导清除（TMDD）加快而在减频后暴露跌破有效阈值。",
+        "titleZh": "高基线 M-蛋白（TMDD 靶点沉没）亚群减频压力测试：守住 Q2W 维持全人群一致性",
+        "titleEn": "Stress-Testing Q2W Maintenance Across High Baseline M-Protein / High Tumor Burden (TMDD) Subgroups",
+        "triggerContextZh": "FDA OCP 审评官指出抗 CD38 抗体存在显著靶点介导药物处置（TMDD，肿瘤负荷越高 CL 越快），追问：在第 1 周期结束时尚未达到深度缓解的高基线 M-蛋白患者（>50 g/L），立刻切到 Q2W 会不会暴露不足？",
+        "downstreamCascadeZh": "若未对高基线肿瘤负荷亚群做分层联合仿真，FDA 可能要求对高负荷患者延长每周一次（QW）负荷期至 8 周而非 4 周，增加复杂性。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "耦合时变 TMDD 清除（随肿瘤负荷缩小 CL 下降）与 M-蛋白-OS 联合模型，精准量化高基线 M-蛋白亚群在 4 周 vs 8 周 QW 负荷切 Q2W 后的 24 月 OS 差值是多少？",
+          "clinicalBurdenSavedZh": "以实证分层仿真一次回应 FDA 亚群质疑，锁定简洁高效的统一给药方案（或精准界定仅极高负荷组延长 1 周期负荷）！",
+          "residualRiskZh": "浆细胞白血病或髓外病变极高靶点表达亚群仍需维持较高谷浓监测。"
+        },
+        "miniDecision": {
+          "promptZh": "FDA 质疑高肿瘤负荷（高基线 M-蛋白）患者因 TMDD 清除快，在 4 周 QW 后切 Q2W 可能暴露不足，PMx 应如何定量回应？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "只报全人群均值 Q2W 谷浓达标，回避对高基线 M-蛋白第 90 百分位亚群做分层展示",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "掩盖高危亚群数据必遭 FDA OCP 自行切分子集复核并签发更严厉的标签限定。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "干脆放弃 Q2W 维持，强迫全体骨髓瘤患者终身每周一次（QW）输注",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "因少数高负荷患者的顾虑而牺牲全体患者长期 Q2W 便利性，丧失核心商业竞争力。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "运行耦合时变 TMDD 清除的纵横联合亚群仿真（按基线 M-蛋白四分位分层），定量展示 4 周 QW 后肿瘤负荷已大幅回落使 Q2W 谷浓全线达标（若最高四分位略低则精准提议延长至 8 周负荷再切 Q2W）",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把动态 TMDD 随肿瘤缩小而自衰减的生理特征与联合 OS 仿真紧密结合，给 FDA 呈交最科学透明的亚群定案！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 PopPK-M-protein-OS 联合模型中纳入 `CL(t) = CL_lin + CL_tmdd·(M(t)/M0)^γ`，对比基线 M-蛋白 >50 g/L 亚群在 4w vs 8w QW → Q2W 下的谷浓与 24 月 OS 差异。",
+        "crossFunctionalAlignmentZh": "PMx 与 Medical 共同核对方案简明度与高负荷获益，以最小临床负担达成 FDA 一致签字。",
+        "referenceAnchor": "Sarclisa (isatuximab) BLA 761113 Time-Varying TMDD & M-Protein Joint Review"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "如何彻底消除肿瘤应答者 KM 曲线中的永生时间偏倚并精准预测真实无偏 OS HR？",
+        "clinicalBurdenReducedZh": "避免按虚夸 HR 欠把握度立项酿成 $220M III 期失败，保留 100% 早期事件信息。",
+        "dataInputsAndAssumptionsZh": "SAEM 非线性纵横联合模型（M-蛋白 ODE + 实时值/斜率耦合 OS 风险 + Beal M3 深缓解截尾）。",
+        "ichM15CredibilityRiskZh": "低–中：须通过纵向分位数 VPC + KM 生存 VPC 双重校验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "Cycle 1 QW ×4 负荷后切 Q2W 维持能否在高/低肿瘤负荷全人群中保留 >97% 24 月 OS？",
+        "clinicalBurdenReducedZh": "免除耗时数年的独立维持期非劣效对照臂，首轮即拿 Q2W 高便利标签。",
+        "dataInputsAndAssumptionsZh": "时变 TMDD PopPK 耦合 M-蛋白杀伤-再生 ODE 与生存风险积分。",
+        "ichM15CredibilityRiskZh": "低–中：已获 FDA Sarclisa BLA 761113 同靶点监管先例背书。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在 45% 进展后 CAR-T 挽救交叉下，Phase 3 应如何定标 PFS 主终点与 OS 次要终点？",
+        "clinicalBurdenReducedZh": "规避后线稀释导致的单一 OS 把握度不足，精准锁定注册终点与样本量。",
+        "dataInputsAndAssumptionsZh": "M-蛋白→PFS 联合风险 + 区域化进展后挽救概率（PPS）1,000 次 CTS。",
+        "ichM15CredibilityRiskZh": "低：全面对齐 ICH E9(R1) Treatment Policy Estimand。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Demonstrate that your joint M-protein–OS model adequately predicts both the longitudinal biomarker trajectory (including <LLOQ deep responses) and the Kaplan-Meier OS curve across baseline tumor-burden quartiles.",
+        "reviewerConcernZh": "FDA OCE 核查联合模型是否在高/低基线负荷亚群和深度缓解区均具备无偏校准度。",
+        "rebuttalStrategyZh": "递交双维度诊断图：① 按基线 M-蛋白四分位分层的纵向 pcVPC + BLQ（CR）占比随时间 VPC；② 联合仿真 Kaplan-Meier OS 90% 预测带覆盖实测曲线，叠加 Value+Slope 耦合 BIC 对比。",
+        "fallbackPlanZh": "若极高基线负荷亚群预测略有偏离，在模型中纳入基线 ISS 分期与细胞遗传学高危作为独立生存协变量。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Explain how subsequent anti-myeloma salvage therapies were handled in your OS joint model and confirm that Q2W maintenance is not confounded by differential post-progression care.",
+        "reviewerConcernZh": "EMA 重点关注后线治疗混杂是否扭曲了 OS 联合外推结论。",
+        "rebuttalStrategyZh": "同步呈递不受后线挽救影响的“M-蛋白→PFS 联合模型”作为维持期 Q2W 等效性的第一支柱，并以含挽救概率的 PPS 联合 OS 模型作为交叉佐证。",
+        "fallbackPlanZh": "在 III 期维持期前瞻性设置 Q2W 谷浓 PK 确认并追踪 MRD 持续阴性率（12 个月）。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Confirm that the M-protein–OS hazard association parameter (α) is consistent between Japanese and non-Japanese myeloma patients despite differences in baseline body weight and background therapy.",
+        "reviewerConcernZh": "PMDA 关注肿瘤生物学关联斜率 α 在日本患者中是否一致。",
+        "rebuttalStrategyZh": "在联合模型中检验种族对 α 与 KD 的交互项（ΔOFV 均无统计学差异），并展示日裔亚组纵向 M-蛋白与 PFS VPC 与全球高度重合。",
+        "fallbackPlanZh": "在 III 期全球 MRCT 中按东亚区域分层并确保充足日本受试者以做独立亚组一致性核验。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "MM-630-JM-301: Joint M-Protein–PFS/OS Guided Phase 3 Pivotal Study (Cycle 1 QW ×4 -> Q2W Maintenance)",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "基于无偏纵横联合模型锁定最优负荷+Q2W 维持方案及稳健 III 期样本量，确证 MM-630 在复发/难治多发性骨髓瘤中的 PFS 与 OS 显著优效。",
+      "designSummaryZh": "N=360 复发/难治多发性骨髓瘤患者 1:1 随机入 MM-630（10 mg/kg Cycle 1 QW ×4 → Q2W 维持）+ 标准骨架方案 vs 标准骨架对照组；主终点为独立评审 PFS，关键次要终点为 MRD 阴性率与 OS。",
+      "cohortsAndSampleSizeZh": "N=360（经含 45% 后线挽救交叉的联合 CTS 校验，对 PFS 具备 94% 把握度，对无偏 OS HR=0.60 具备 84% 把握度）。",
+      "pkSamplingAndBioanalysisZh": "Cycle 1/2/4 峰谷稀疏 PopPK + 逐月高精度 SPEP/sFLC M-蛋白与 10^-5 骨髓 MRD，配套 M3 截尾联合分析计划。",
+      "goNoGoCriteriaZh": "PFS HR ≤ 0.65 (p<0.01)，12 个月 MRD 阴性率较对照翻倍，高基线 M-蛋白亚群 Q2W 谷浓全部维持 >EC90 且 OS 趋势高度一致。",
+      "timelineAndCostImpactZh": "避免因永生时间偏倚欠把握度立项损失 $220M，并通过 Q2W 维持免除独立减频桥接试验立省 $18M 与 18 个月。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C63-1",
+      "title": "Desmée S, Mentré F, Veyrat-Follet C, Sébastien B, Guedj J. Using the SAEM algorithm for mechanistic joint models characterizing the relationship between nonlinear PSA kinetics and survival in prostate cancer patients. Biometrics. 2017;73(1):305-312",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Biometrics",
+      "year": 2017,
+      "identifier": "PMID 27148956",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27148956/"
+    },
+    {
+      "id": "CIT-C63-2",
+      "title": "FDA Drugs@FDA Approval Package: Sarclisa (isatuximab-irfc), BLA 761113",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA",
+      "year": 2020,
+      "identifier": "BLA 761113",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761113"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}
