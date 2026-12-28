@@ -91,6 +91,10 @@ export const SimulatorTypeSchema = z.enum([
   'neonatal_ontogeny_pbpk',
   'vaccine_immune_persistence',
   'pulmonary_oip_pbbm',
+  'fih_starting_dose_translator',
+  'human_pk_ivive_allometry',
+  'fih_sad_mad_escalation',
+  'fih_safety_margin_mist',
 ]);
 export type SimulatorType = z.infer<typeof SimulatorTypeSchema>;
 
@@ -117,7 +121,7 @@ export const GuidanceSchema = z.object({
   code: z.string().min(2),
   titleEn: z.string().min(4),
   titleZh: z.string().min(2),
-  agency: z.enum(['FDA', 'ICH / FDA', 'FDA OCE', 'FDA CBER']),
+  agency: z.enum(['FDA', 'ICH / FDA', 'FDA OCE', 'FDA CBER', 'EMA']),
   status: z.enum(['Final', 'Draft', 'Final Q&A']),
   effectiveDate: z.string().min(4),
   phases: z.array(DevelopmentPhaseSchema).min(1),
@@ -145,7 +149,7 @@ export const PrecedentSchema = z.object({
   brandName: z.string().min(2),
   sponsor: z.string().min(2),
   applicationNumber: z.string().min(3),
-  approvalYear: z.number().int().min(2000).max(2027),
+  approvalYear: z.number().int().min(1990).max(2027),
   modality: ModalitySchema,
   therapeuticArea: TherapeuticAreaSchema,
   indication: z.string().min(4),
@@ -317,9 +321,9 @@ export const ProgramDossierSchema = z.object({
 export type ProgramDossier = z.infer<typeof ProgramDossierSchema>;
 
 export const CaseModuleSchema = z.object({
-  id: z.string().regex(/^C\d{2}$/),
+  id: z.string().regex(/^C\d{2,3}$/),
   order: z.number().int().min(1),
-  wave: z.number().int().min(1).max(12),
+  wave: z.number().int().min(1).max(20),
   titleZh: z.string().min(5),
   titleEn: z.string().min(5),
   subtitleZh: z.string().min(10),

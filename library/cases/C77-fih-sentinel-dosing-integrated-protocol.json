@@ -1,0 +1,553 @@
+{
+  "id": "C77",
+  "order": 77,
+  "wave": 13,
+  "titleZh": "EMA 2017 FIH 指南哨兵给药（Sentinel Dosing）与集成式 SAD/MAD/Food/Elderly 伞形一期方案设计",
+  "titleEn": "EMA 2017 FIH Sentinel Dosing & Integrated Umbrella SAD/MAD/Food/Elderly Phase 1 Protocol Architecture",
+  "subtitleZh": "首创中枢神经（CNS）口服小分子拟采用四合一集成式伞形 FIH 方案（SAD + MAD + 食物效应 + 老年队列）在欧美同步申报，临床运营嫌「哨兵给药 + 实时 PK 门控」太慢想整组 8 人齐发，临床医学还想在 SAD 未测完 PK 就抢跑高剂量 MAD——如何以 BIA 10-2474 悲剧与 EMA 2017 FIH 指南为钢尺，设计既零延迟抢跑又绝对安全的现代集成一期方案？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "CNS",
+  "functionalGroups": [
+    "Clinical Operations",
+    "Clinical Development (MD)",
+    "Preclinical / DMPK / Tox",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "EMA 2017 FIH",
+    "Sentinel Dosing",
+    "Integrated FIH Protocol",
+    "SAD-to-MAD Gating",
+    "BIA 10-2474 Lesson",
+    "Exposure Cap"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的首创 CNS 口服小分子调节剂 CNX-770 欧美同步集成式伞形 FIH 方案设计争端为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 EMA 2017 修订版 FIH 风险管控指南解读（van Gerven & Bonelli, Br J Clin Pharmacol 2018, PMID 29451320）、现代 FIH 试验设计与执行权威共识（Shen et al., Clin Transl Sci 2019, PMID 30048046）以及 2016 年法国 BIA 10-2474 FIH 致死事件医学报告（Kerbrat et al., N Engl J Med 2016, PMID 27806235）均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "深刻剖析 2016 年 BIA 10-2474 惨案催生的 EMA 2017 FIH 修订版指南四大刚性护栏：哨兵给药（1 活性药 + 1 安慰剂先行观察）、实时 PK 审阅驱动爬坡、基于药理饱和与 GLP NOAEL 的硬性暴露封顶（Exposure Cap）以及清晰的停药与暂缓规则。",
+    "掌握高效「四合一集成式伞形 FIH 方案（Integrated SAD/MAD/Food/Elderly）」的并行重叠逻辑：如何在不等待全部 SAD 结束的前提下，依托「前序 SAD 实测暴露 ≥ 拟定 MAD 稳态预测暴露 + 实时 PK 非线性幂指数 β 校验」安全启动交错式 MAD、食物效应与老年亚组。",
+    "学会在跨职能方案定稿会上精准拆解 ClinOps「全员齐发省工期」与临床「无 PK 仅看无 AE 盲爬」的两大高危诉求，输出欧美（FDA + EMA/MHRA）一次同步获批的 SRC 决策章程与量化爬坡护栏。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "VP Clinical Operations & CNS Clinical Lead",
+    "recipient": "Principal Clinical Pharmacologist & FIH Protocol Team",
+    "subject": "CNX-770 Global US/EU FIH Umbrella Protocol Lock: Cutting Sentinel Dosing & Overlapping MAD to Save 10 Weeks",
+    "timestamp": "Tue 10:30 AM EST • FIH Protocol Freeze",
+    "urgencyTag": "EU CTA / US IND Sync",
+    "bodyEn": "Team,\n\nTo hit our Series C milestone in 11 months, we designed CNX-770 (first-in-class CNS small molecule with high brain penetration Kp,uu = 0.85, predicted human t1/2 = 24 hr, and suspected saturable CYP elimination at higher doses) as a single Integrated Umbrella FIH Protocol (Part A: SAD; Part B: 14-day MAD; Part C: Food Effect; Part D: Elderly).\n\nTwo major efficiency proposals are on the table for today's freeze:\n1. ClinOps wants to REMOVE sentinel dosing (1 active + 1 placebo staggered by 48h) from all SAD cohorts except Cohort 1, and dose all 8 subjects simultaneously on Day 1 to cut CRU confinement scheduling by 4 weeks.\n2. Clinical Development proposes starting Part B MAD Cohort 1 (30 mg QD) immediately after SAD Cohort 3 (30 mg single dose) completes 72-hour clinical safety observation — WITHOUT waiting for bioanalytical PK turnaround ('if 30 mg single dose had zero AEs, 30 mg QD must be safe!'), and escalating MAD in fixed 2.5x jumps up to the rat/dog NOAEL exposure cap.\n\nWill EMA/EU CTIS and FDA accept these shortcuts, or are we walking straight into a BIA 10-2474-style regulatory rejection and safety catastrophe?",
+    "walkthroughZh": "首创 CNS 高入脑小分子 CNX-770（预测半衰期 24 小时、高剂量疑有可饱和清除）计划以「SAD + MAD + 食物效应 + 老年」四合一伞形方案欧美同步冲刺 FIH！为了抢出 10 周进度冲刺融资节点，团队提出两大极度危险的「提速捷径」：一是砍掉除首队列外的全部哨兵给药（8 人齐发）；二是不等 SAD 实测血药浓度报告、单凭「单次 30 mg 没见 AE」就火速开跑 MAD 30 mg QD 并按固定 2.5 倍猛爬！半衰期 24 小时意味着 QD 给药稳态天然蓄积 2 倍，一旦叠加超比例非线性（β ≈ 1.35），第 3 天就会上演缩小版 BIA 10-2474 悲剧！临床药理必须立起 EMA 2017 铁律，既保住伞形并行效率又死守安全底线！",
+    "assetProfile": [
+      {
+        "label": "Asset & CNS Mechanism",
+        "value": "CNX-770 (First-in-Class Oral CNS Small Molecule) • High Brain Penetration (Kp,uu = 0.85)"
+      },
+      {
+        "label": "PK & Nonlinearity Risk",
+        "value": "Predicted Human t1/2 = 24 hr (QD R_ac ≈ 2.0×) • Potential Saturable Elimination (Power β ≈ 1.35)"
+      },
+      {
+        "label": "Umbrella Protocol Parts",
+        "value": "Part A (SAD 10–160 mg) + Part B (14-Day MAD) + Part C (Food Effect) + Part D (Elderly ≥65y)"
+      },
+      {
+        "label": "Nonclinical Exposure Cap",
+        "value": "GLP NOAEL Exposure Cap = 350 µg·h/mL (Strict Protocol Ceiling Across SAD & MAD)"
+      },
+      {
+        "label": "Historical Safety Benchmark",
+        "value": "BIA 10-2474 (2016 Rennes CNS FIH Tragedy: Nonlinear Surge + Blind MAD Escalation -> 1 Death)"
+      },
+      {
+        "label": "Regulatory Framework",
+        "value": "EMA 2017 Revised FIH Guideline (CTIS) + FDA 2005 FIH MRSD & 2022 Food Effect Guidance"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "在 CNX-770 欧美同步四合一伞形 FIH 方案锁稿会上，面对 ClinOps 欲砍哨兵给药和临床欲无 PK 盲启 MAD 的双重提速压力，临床药理总监应拍板哪一项架构方案？",
+    "stakeholders": [
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "VP Clinical Operations",
+        "quoteEn": "Staggering 2 sentinel subjects by 48 hours in every single SAD cohort forces our Phase 1 unit to run two separate admission waves per cohort, adding 4 weeks and $180K. Why can't we reserve sentinels strictly for Cohort 1?",
+        "subtextZh": "ClinOps 将哨兵给药视为纯粹增加 CRU 排班复杂度的行政负担，希望只在最低起始剂量走个形式。",
+        "validConcernZh": "优化健康受试者住院排床周转，确保在 11 个月内读出完整 Phase 1 数据支持下一轮融资。",
+        "blindSpotZh": "EMA 2017 FIH 指南明确规定：对于首创 CNS 新机制药物，每一个「首次在人体达到的更高暴露级别」均存在触发急性中枢毒性的可能，仅在 Cohort 1 设哨兵必然遭欧盟 CTIS 发补暂停！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP CNS Clinical Development",
+        "quoteEn": "Bioanalytical turnaround takes 10 business days! If SAD 30 mg single dose is spotless after 72 hours clinically, let's immediately start MAD 30 mg QD in parallel and keep fixed 2.5x escalation jumps so we don't sit around waiting on PK spreadsheets.",
+        "subtextZh": "临床 VP 用「单次无 AE」替代实测 PK 检验，低估了 24h 半衰期蓄积叠加超比例非线性的爆炸威力。",
+        "validConcernZh": "常规生物分析回传过慢（10 个工作日）确实会拖慢 SAD→MAD 的衔接速度。",
+        "blindSpotZh": "单次 30 mg 安全绝不等于 30 mg QD 连续 14 天安全（稳态 AUC 至少 2 倍，叠加非线性可能冲破 4 倍！）；正确解法是把生物分析提速至 72–96 小时实时出数，而不是蒙眼盲启 MAD！"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director DMPK",
+        "quoteEn": "In cynomolgus monkey we saw clear supra-proportional AUC increases above 15 mg/kg (power exponent beta ~ 1.35) due to CYP3A4 saturation. If human PK behaves similarly, a blind 2.5x MAD dose jump would trigger a 3.5x exposure explosion overnight!",
+        "subtextZh": "DMPK 总监亮出食蟹猴高剂量超比例非线性（β ≈ 1.35）的铁证，警示机械 2.5× 阶梯爬坡的巨大悬崖风险。",
+        "validConcernZh": "一旦人体也出现 β > 1.25 的超比例暴露攀升，必须立刻收紧爬坡步长并受控于 GLP NOAEL 暴露封顶。",
+        "blindSpotZh": "需要把 DMPK 的非线性预警翻译成方案正文里白纸黑字、可自动执行的「动态爬坡步长表与停药数学阈值」。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Head of EU/US Regulatory Affairs",
+        "quoteEn": "EU national authorities and EMA scrutinize integrated umbrella FIH protocols under the 2017 guideline with extreme rigor after BIA 10-2474. Without explicit sentinel rules across escalating cohorts, mandatory real-time PK SRC gating before MAD/Food/Elderly, and an integrated exposure cap, our EU CTA will be rejected on Day 12.",
+        "subtextZh": "法规负责人直言欧盟 CTIS 审评红线：伞形方案本身完全合规且受监管鼓励，前提是门控条件、哨兵规则和暴露封顶必须像精密瑞士钟表一样写死在方案里！",
+        "validConcernZh": "避免欧盟 CTA 遭拒导致欧美同步申报被迫延期 3–4 个月。",
+        "blindSpotZh": "需要临床药理把四合一各模块（SAD / MAD / Food / Elderly）的精确交错启动门槛画成清晰流程图写入方案。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：保留四合一伞形框架，全爬坡队列坚守 1+1 哨兵 48h 观察，签 72h 极速 PK SLA 供 SRC 实时核验幂指数 β 与 R_ac，以「SAD 实测覆盖 MAD 预测稳态 + NOAEL 与靶点饱和封顶」门控交错推进",
+        "summaryZh": "完美实现「EMA 2017 顶级安全合规」与「伞形并行 10 周提速」的双赢：① 用 72h 极速生物分析 SLA 解决等待瓶颈而非盲目取消 PK 门控；② 全 SAD 爬坡队列坚守 1+1 哨兵给药 48h 观察；③ 只要前序 SAD 实测暴露（如 60 mg 单剂）已验证安全性并完整覆盖拟定 MAD（如 20–30 mg QD）预测稳态 AUC/Cmax，即可安全交错启动 MAD、食物效应与老年模块，且全线受控于实时幂指数 β 步长缩窄与 NOAEL/靶点饱和封顶！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 满足 EMA 2017 FIH 修订版指南、EU CTIS 审评预期及 FDA IND 标准，欧美同步申报一次通关，零临床暂停风险。",
+        "scientificCritiqueZh": "精准用「SAD 实测暴露覆罩 MAD 预测稳态」及「72h 实时 PK 幂模型 β 校验」彻底杜绝 BIA 10-2474 式非线性暴增悲剧，同时保留了伞形交错并行节省 8–10 周的巨大工程红利。",
+        "crossFunctionalImpactZh": "既用交错伞形设计和极速 PK SLA 帮 ClinOps 和医学守住了 11 个月融资里程碑，又以严密安全门控赢得 DMPK 与全球法规的全面支持。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采纳提速方案仅在 SAD Cohort 1 执行哨兵给药，自 Cohort 2 起全队列 8 例同步给药，并在 SAD 30 mg 完成 72h 临床观察后不等生物分析报告即按固定 2.5 倍步长直接启动 MAD 30 mg QD 与食物效应臂",
+        "summaryZh": "为省 4 周排班时间而牺牲除首队列外的哨兵给药与全部实时 PK 门控，盲目凭单次无 AE 跃入多日蓄积 MAD。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "直接触犯 EMA 2017 FIH 指南多条核心禁令，EU CTA 将在首轮审评遭强制驳回，FDA 也会就首创高入脑 CNS 分子缺乏实时 PK 门控下发 Clinical Hold。",
+        "scientificCritiqueZh": "在 t1/2 = 24h（R_ac ≈ 2×）且存在 β ≈ 1.35 超比例非线性的高危背景下，无 PK 盲启 MAD 与 2.5× 粗暴跳级极易在连续给药第 4–5 天突破 NOAEL 悬崖，重演 BIA 10-2474 悲剧。",
+        "crossFunctionalImpactZh": "不仅省不下 10 周，反而会因监管发补或严重不良事件（SAE）令整个 CNS 项目彻底折戟。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：彻底放弃四合一集成式伞形方案，拆分为 4 项完全独立、严格首尾串行的临床试验，待全部 6 个 SAD 队列完成锁库并重新获批后再启动 MAD，全部结束后再分别申报独立食物效应和老年试验",
+        "summaryZh": "出于对欧盟审评的过度恐惧而彻底退回老旧的纯串行单模块申报模式。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽无违规风险，但 EMA 2017 指南本身明确支持并规范了「设计严谨的集成式 FIH 方案」，完全不必因噎废食拆成 4 次独立监管申报。",
+        "scientificCritiqueZh": "放弃交错重叠机制白白拉长研发周期 7–9 个月，且 4 个独立试验分别建库招募大幅增加跨研究间人群与批次变异。",
+        "crossFunctionalImpactZh": "直接击穿公司 11 个月 Series C 融资里程碑，造成逾 $250 万额外 CRO 运营成本与融资危机。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：在方案正文中删除所有具体爬坡倍数、哨兵观察时长、非线性步长缩窄阈值与暴露封顶数字，统一写成由安全审查委员会（SRC）届时根据临床印象灵活裁量，以换取欧美递交后的最大操作自由度",
+        "summaryZh": "试图用模糊宽泛的「SRC 灵活裁量」措辞规避方案预锁定，留待入组后再临时决定爬坡与停药规则。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "EMA 2017 FIH 指南明令禁止「开放式空白支票（Blank-Check）」伞形方案，凡未在方案正文白纸黑字写死最大剂量/暴露封顶、爬坡步长上限与明确停药规则的 CTA 均会被直接拒绝！",
+        "scientificCritiqueZh": "缺乏预先量化的停药标准和非线性步长衰减规则，会使 SRC 在面对临界安全信号时陷入主观乐观偏倚，丧失早期风险截断能力。",
+        "crossFunctionalImpactZh": "必然招致欧美双边监管发补要求大幅重写方案并提交实质性修正案，延误 FIH 首例给药 2–3 个月。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_sad_mad_escalation",
+    "simulatorTitleZh": "FIH SAD/MAD 爬坡步长、超比例非线性（β）与 EMA 暴露封顶实时演练引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：还原 CNX-770 超比例非线性（β = 1.35）叠加 24h 半衰期蓄积的 MAD 越界悬崖",
+        "instructionZh": "保持默认「2× 标准翻倍」、Cohort 1 = 10 mg、「剂量比例幂指数 β」= 1.35、「消除半衰期 t1/2」= 24 hr、「MAD Q24H」及「GLP NOAEL 暴露红线 Cap」= 350 µg·h/mL。观察曲线：蓝线（SAD 单次 AUC）在 Cohort 4（80 mg）仍在 350 红线下方看似完全安全，但橙线（MAD 稳态 AUC_ss）因 R_ac = 2.0× 叠加 β = 1.35 飙升，早在 Cohort 4 即猛烈击穿 NOAEL 红线触发停药警示！",
+        "takeawayZh": "这就是为什么绝不能凭「SAD 80 mg 单次安全」就贸然开跑 MAD 80 mg QD！实测 SAD 单剂暴露必须覆盖拟定 MAD 稳态预测暴露（且叠加非线性系数），才具备交错启动资格。"
+      },
+      {
+        "title": "实验 2：切换「改良斐波那契（Modified Fibonacci）」并测试实时收紧步长如何保全最大安全剂量",
+        "instructionZh": "保持 β = 1.35、t1/2 = 24 hr、Cap = 350 µg·h/mL，点击上方将爬坡策略从「2× 标准翻倍」切换为「改良斐波那契」；观察随着高剂量步长由 2× 逐步收敛至 1.67× -> 1.5× -> 1.33×，MAD 曲线平稳逼近而不至于一脚踩空大幅冲穿 NOAEL 红线！",
+        "takeawayZh": "当实时 PK 揭示幂指数 β > 1.25 时，按 EMA 2017 指南立刻自动将爬坡步长由 2× 收紧至 ≤1.5×（或改良斐波那契）并用实时暴露封顶护航，是防止非线性暴露爆炸的最有效量化护栏。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "FIH 实时剂量比例幂模型（Power Model）与超比例步长自动衰减判据",
+        "latex": "\\text{AUC}(D) = \\alpha \\cdot D^{\\beta}, \\qquad \\frac{\\text{AUC}(D_{k+1})}{\\text{AUC}(D_k)} = \\left(\\frac{D_{k+1}}{D_k}\\right)^{\\beta} \\le M_{\\text{max}}",
+        "variablesZh": [
+          "\\beta：剂量比例幂指数（\\beta = 1.0 为严格线性；\\beta > 1.25 提示代谢饱和或非线性超比例暴增风险）",
+          "D_{k+1} / D_k：拟定下一队列相对当前队列的剂量递增倍数；当 \\beta = 1.35 时，剂量翻 2 倍会导致暴露暴增 2^{1.35} = 2.55 倍",
+          "M_{\\text{max}}：方案预锁定的单步最大允许暴露增幅上限（如高剂量区不超过 2× 暴露递增），反向倒推最大允许剂量步长"
+        ],
+        "interpretationZh": "该方程赋予 SRC 一套极其硬核的自动风控逻辑：每完成一个 SAD 队列，在 72h 内用实测 PK 更新 β 估计值；一旦 β 突破 1.25，即自动按暴露增幅上限倒推收窄下一队列剂量步长，绝不盲目照搬原定 2.5× 跳级表！"
+      },
+      {
+        "title": "交错式 SAD→MAD 准入门控方程与稳态理论蓄积比（R_ac）",
+        "latex": "R_{\\text{ac,pred}} = \\frac{1}{1 - e^{-k_e \\tau}}, \\qquad \\widehat{\\text{AUC}}_{\\tau,\\text{ss}}(D_{\\text{MAD}}) = \\text{AUC}_{0-\\infty,\\text{SD}}(D_{\\text{MAD}}) \\cdot \\Phi_{\\text{TD}} \\le \\min\\!\\left(\\text{AUC}_{\\text{SAD,safe}},\\; \\text{Cap}_{\\text{NOAEL}}\\right)",
+        "variablesZh": [
+          "R_{\\text{ac,pred}}：基于单次给药实测末端消除速率 k_e = \\ln 2 / t_{1/2} 与给药间隔 \\tau 推算的理论蓄积比（t_{1/2}=24h, Q24H 时 R_{\\text{ac}}=2.0）",
+          "\\Phi_{\\text{TD}}：时间依赖性校验因子（线性时 = 1；若存在自抑制可 >1，故 MAD 首日与稳态必须留足安全冗余）",
+          "\\text{AUC}_{\\text{SAD,safe}},\\; \\text{Cap}_{\\text{NOAEL}}：前序已证实安全的 SAD 实测暴露及 GLP NOAEL 硬性暴露封顶，两者取更保守值作为 MAD 准入门槛"
+        ],
+        "interpretationZh": "清晰定义了集成式伞形方案中最关键的「交错启动金律」：欲安全开启 MAD 30 mg QD（预测稳态 AUC 约 2× 单剂），必须先拿到更高单剂 SAD（如 60 mg）的实测 PK 与 48h 哨兵安全放行，方可做到安全与效率兼得！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "FIH SRC 实时 72h PK 幂模型非线性诊断与交错式 MAD 准入暴露封顶校验脚本",
+        "purposeZh": "在每次 FIH 安全审查委员会（SRC）会前实时拟合已测 SAD 队列的幂指数 β，自动计算下一安全队列最大允许剂量及拟启 MAD 队列的稳态暴露封顶裕度。",
+        "code": "# Real-time FIH SRC Power Model & EMA 2017 Exposure Cap Gate\nsad_dat <- data.frame(\n  dose_mg = c(10, 20, 40, 80),\n  auc_inf = c(18.5, 45.2, 114.0, 288.5),  # ug*h/mL observed mean\n  t_half  = c(22.0, 23.5, 24.5, 26.0)     # hr\n)\n\n# 1. Fit power model log(AUC) = log(alpha) + beta * log(Dose)\nfit <- lm(log(auc_inf) ~ log(dose_mg), data = sad_dat)\nalpha <- exp(coef(fit)[1])\nbeta  <- coef(fit)[2]\nbeta_ci <- confint(fit)[2, ]\n\n# 2. Enforce max 2.0x exposure step & NOAEL Exposure Cap = 350 ug*h/mL\ncap_auc <- 350.0\nlast_dose <- tail(sad_dat$dose_mg, 1)\nlast_auc  <- tail(sad_dat$auc_inf, 1)\nmax_next_dose_by_step <- last_dose * (2.0)^(1 / beta)\nmax_next_dose_by_cap  <- (cap_auc / alpha)^(1 / beta)\nrec_next_sad <- floor(min(max_next_dose_by_step, max_next_dose_by_cap))\n\n# 3. Evaluate staggered MAD Cohort (30 mg QD, tau = 24h)\ntau <- 24.0; mad_dose <- 30.0\nke  <- log(2) / mean(sad_dat$t_half)\nrac_pred <- 1 / (1 - exp(-ke * tau))\npred_mad_auc_ss <- alpha * (mad_dose^beta) # Under linear superposition AUC_tau,ss = AUC_inf,SD\npred_mad_cmax_fold <- rac_pred\n\ncat(sprintf(\"Observed Power Beta = %.2f (95%% CI: %.2f - %.2f)\\n\", beta, beta_ci[1], beta_ci[2]))\ncat(sprintf(\"Max Allowed Next SAD Dose (Cap %.0f): %d mg\\n\", cap_auc, rec_next_sad))\ncat(sprintf(\"MAD %g mg QD: Pred AUC_ss = %.1f (vs Cap %.0f -> %s) | R_ac = %.2fx\\n\",\n            mad_dose, pred_mad_auc_ss, cap_auc,\n            ifelse(pred_mad_auc_ss <= last_auc & pred_mad_auc_ss <= cap_auc, \"SAFE TO STAGGER\", \"HOLD\"),\n            pred_mad_cmax_fold))"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理力挽狂澜，为 CNX-770 打造了一套完全契合 EMA 2017 FIH 指南与 FDA IND 标准的「精密门控四合一伞形方案」：全爬坡队列坚守 1+1 哨兵给药 48h 观察，用 72h 极速生物分析 SLA 驱动每次 SRC 实时幂指数 β 审阅与交错启动 MAD/食物/老年模块；不仅在欧盟 CTIS 与美国 IND 一次同步获批零发补，还在实际运行中于 SAD 80 mg 精准捕获 β = 1.32 超比例非线性信号并自动收紧步长，安全高效地在 10.5 个月内圆满交付全套 Phase 1 数据助力公司拿下 Series C 融资！",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：在伞形方案正文写死「哨兵 + 实时 PK + 三重封顶」监管铁律",
+        "detailZh": "明确规定 SAD 全部爬坡队列及首例高暴露 MAD 队列均执行 1 药 + 1 安慰剂哨兵给药（48h 间隔），在方案附录锁死 GLP NOAEL 暴露封顶（350 µg·h/mL）、中枢靶点饱和上限（如 CSF/脑 PET RO ≥90% 停止无谓攀升）及清晰停药规则。",
+        "deliverable": "EMA 2017 & FDA Compliant Integrated Umbrella FIH Protocol"
+      },
+      {
+        "stepTitle": "第二步：签署 72h 极速生物分析 SLA 并搭建交错重叠甘特图",
+        "detailZh": "与生物分析 CRO 签订紧急快速通道合同（最后采血点后 72 小时出具经 QA 核验的 PK 浓时数据），建立 SAD Cohort 3（40 mg）验证安全并确认实测 PK 后即交错开启 MAD Cohort 1（15 mg QD）与食物效应交叉臂的无缝排期，净省 9 周工期。",
+        "deliverable": "72h Rapid PK Bioanalytical SLA & Staggered Umbrella Operational Gantt"
+      },
+      {
+        "stepTitle": "第三步：落地 SRC 实时定量审阅仪表盘（幂指数 β + 蓄积比 R_ac 校验）",
+        "detailZh": "每次 SRC 剂量决策会均由临床药理呈递 1 页标准化实时 PK 简报（对比预测 vs 实测 AUC/Cmax、实时幂指数 β 95% CI、下级队列预测暴露占 NOAEL 百分比），发现 β > 1.25 自动触发步长收窄至 ≤1.5×。",
+        "deliverable": "SRC Charter & Standardized 1-Page Real-Time PK Decision Template"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "欧盟（EMA/各国主管机构）在 2016 年 BIA 10-2474 悲剧后对集成式伞形 FIH 方案审查极其严苛，但其核心立场绝非反对伞形效率，而是要求「每一道跨模块跳转门控都有前瞻预锁定的实测 PK 证据与暴露天花板」。当申办方主动在方案正文呈递 1+1 哨兵、72h 实时 PK 审阅、幂模型非线性衰减规则以及基于药理饱和而非盲爬毒理极限的封顶原则时，欧美审评员通常会给予极高评价并快速放行。",
+    "relatedPrecedentIds": [
+      "P52-BIA102474-FIH-NONLINEAR",
+      "P51-TGN1412-MABEL-FIH"
+    ],
+    "relatedGuidanceIds": [
+      "G55-EMA-FIH-2017",
+      "G01-FDA-FIH-2005",
+      "G21-FDA-FOODEFFECT-2022"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "让 ClinOps 理解为何不能砍哨兵给药，同时用「72h 极速 PK SLA + 交错伞形排期」帮其抢回 9 周工期",
+        "whatToSayEn": "Cutting sentinel dosing on a first-in-class CNS molecule is an automatic EU CTIS rejection under the 2017 EMA FIH guideline — that single pushback costs us 12 weeks, triple the 4 weeks you hoped to save. Instead, let's keep 48h 1+1 sentinels and invest $45K in a 72-hour expedited PK bioanalysis SLA so we can legally stagger MAD and Food Effect right after SAD Cohort 3 and still beat our 11-month milestone.",
+        "whyItWorksZh": "把合规底线直接换算为 ClinOps 最在乎的「欧盟 CTA 驳回损失 12 周 vs 极速 PK SLA 抢回 9 周」净工期账。",
+        "pitfallToAvoidZh": "不要居高临下只甩出一句「指南不让」，必须给出真正能在时间表上替代提速的工程解法（极速 PK SLA + 合法交错）。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用 BIA 10-2474 惨案与蓄积算术彻底纠正「单次无 AE 即可盲启 MAD」的致命直觉",
+        "whatToSayEn": "Remember BIA 10-2474: single doses looked spotless, yet nonlinear exposure surge plus multi-day accumulation triggered fatal CNS injury on Day 5 of MAD. With a 24-hour half-life and monkey beta of 1.35, 30 mg QD will hit at least 2x–3x single-dose exposure. Waiting 72 hours for real-time PK before gating MAD is our non-negotiable lifeboat.",
+        "whyItWorksZh": "CNS 医学负责人对 BIA 10-2474 心有余悸，将 72h 实时 PK 门控锚定为保护受试者生命与首席医学官职业声誉的底线防线，能瞬间达成高度一致。",
+        "pitfallToAvoidZh": "切忌妥协答应「先给 MAD 首队列给药、等 PK 回来再看要不要停」，一旦给药第 3 天发生蓄积毒性已追悔莫及。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "将四合一伞形方案的每一道门控条件精准映射到 EMA 2017 指南条款，确保欧美零发补同步通关",
+        "whatToSayEn": "We will include a dedicated Integrated Protocol Gating Matrix in Section 4 that maps every transition (SAD->SAD, SAD->MAD, SAD->Food, MAD->Elderly) directly to EMA 2017 FIH criteria: 48h sentinel review, real-time PK vs NOAEL cap, power-model beta step reduction, and target-saturation stopping ceiling.",
+        "whyItWorksZh": "替法规团队把欧盟与美国审评员最常发补的 4 大问题一次性前置做成对照矩阵，极大提高首轮审评通过率。",
+        "pitfallToAvoidZh": "不要把欧美方案拆成两套完全不同的安全规则（如欧洲设哨兵、美国不设），监管机构共享安全信息后会立刻质疑科学一致性。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Integrated Umbrella FIH Protocol Gating & EMA 2017 SRC Charter Matrix",
+      "templateType": "FIH Protocol Section 4 & SRC Charter",
+      "contentEn": "INTEGRATED FIH PROTOCOL GATING MATRIX (CNX-770-101 — US IND & EU CTIS)\n\n1. Sentinel Dosing Rule: Mandatory 1 active + 1 placebo sentinel cohort with >=48-hour inpatient safety/ECG/neurologic observation prior to dosing remaining 6 subjects in EVERY escalating SAD cohort and in the first MAD cohort exceeding prior verified daily exposure.\n2. Real-Time PK Escalation Gate: Bioanalytical CRO delivers QA-verified PK within 72 hours post-last sample. SRC reviews observed AUC/Cmax vs prediction, power-model beta, and GLP NOAEL cap (350 ug*h/mL). If beta >1.25, maximum dose step automatically tightens from 2.0x to <=1.5x.\n3. Staggered SAD-to-MAD Transition: Part B MAD Cohort (dose D_MAD) may initiate ONLY after a prior SAD cohort has cleared >=72h safety + PK review with verified safe exposure >= predicted steady-state AUC_ss and Cmax,ss of D_MAD.\n4. Food Effect (Part C) & Elderly (Part D): Part C initiates at a mid-range SAD dose verified >=3-fold below NOAEL cap (buffering up to 3x positive food effect); Part D (age >=65y) initiates only after young-adult MAD establishes tolerability and accumulation ratio R_ac.\n5. Pharmacologic & Exposure Ceilings: Escalation halts upon reaching either (a) mean exposure approaching NOAEL cap, (b) >=90% predicted CNS target saturation with no further therapeutic benefit, or (c) protocol-defined stopping criteria (>=1 drug-related SAE or >=2 severe AEs).",
+      "usageNotesZh": "直接嵌入四合一伞形 FIH 临床方案第 4 节（试验设计及爬坡决策门控）与 SRC 章程，作为欧美同步申报的核心合规锚点。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C77-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接源自 2016 年 BIA 10-2474 悲剧复盘（Kerbrat et al., NEJM 2016, PMID 27806235）及 EMA 2017 FIH 指南对「药理饱和上限」的新增强制要求（van Gerven & Bonelli, BJCP 2018, PMID 29451320）。",
+        "titleZh": "80 mg 已实现中枢靶点 >92% 饱和，是否还应在健康志愿者中继续硬爬至 NOAEL 上限寻找 MTD？",
+        "titleEn": "Should Healthy-Volunteer Escalation Continue Past >92% CNS Target Saturation to Chase MTD?",
+        "triggerContextZh": "FIH SAD 爬坡至 80 mg 时，实测暴露与 CSF/脑脊液外周替代生物标志物显示靶点抑制已高达 92%（远超预计临床起效所需的 70%–80%），且目前距犬 GLP NOAEL 暴露封顶仍有 2.5 倍余量。传统毒理思维希望继续往 160 mg 爬以「把健康人 MTD 摸到底，方便以后定高剂量安全边际」。",
+        "downstreamCascadeZh": "在已达完全靶点饱和的健康志愿者体内无休止追逐 MTD，正是 BIA 10-2474 在 20 倍超饱和浓度触发致命脱靶丝氨酸水解酶灭活的核心教训！",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在健康受试者 FIH 爬坡中，当已确认 >90% 靶点饱和且无进一步疗效预期时，应以何种标准科学封顶？",
+          "clinicalBurdenSavedZh": "避免健康志愿者暴露于毫无治疗获益的超高脱靶毒性风险，并节省 1–2 个冗余高剂量队列的入组时间与经费。",
+          "residualRiskZh": "须确证所测 PD 生物标志物能真实反映脑内自由浓度（Kp,uu）与靶点占有率，且最高测试暴露已覆盖未来潜在中效 DDI 或食物效应增幅（如 2× 治疗暴露）。"
+        },
+        "miniDecision": {
+          "promptZh": "80 mg 已证实 92% 靶点抑制且耐受良好，距 NOAEL 封顶还有 2.5 倍余量，SRC 应对下一更高剂量队列作何决议？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "既然尚未见到任何不良反应且离 NOAEL 还有余量，必须一路加量爬到出现至少 2 例重度中枢不良事件以精准锁定健康人 MTD",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "EMA 2017 FIH 指南明确严禁在健康志愿者中为了「追求 MTD」而在完全药理饱和之后盲目攀升，极易诱发不可预测的脱靶灾难（BIA 10-2474 教训）。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "立刻在 80 mg 终止全部后续探索，即便尚未验证 1.5×–2× 高临床暴露场景（覆盖 DDI/食物效应与 C-QTc 需求）也绝不再多测一档",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过早停止可能令后续面对 1.8× 正向食物效应或中效 CYP 抑制剂 DDI 时缺乏健康人实测暴露安全覆盖，被迫回头重开高剂量队列。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以「合理超治疗安全边际（如覆盖 2× 预期治疗暴露以支持 DDI/食物效应及 C-QTc 豁免）」为有明确科学目的的上限，仅保守增设 1 档适度增量队列（如 120 mg）后即按药理饱和原则主动封顶，绝不盲目追逐健康人 MTD",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准拿捏 EMA 2017「杜绝无目的超饱和盲爬」与 ICH E14/DDI「覆盖合理高临床暴露场景（HCES）」之间的黄金平衡！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "结合实测 CSF/血浆 PK-PD Emax 模型确认 80 mg 达 92% 靶点占位；120 mg 预测覆盖 1.9×–2.1× 目标治疗暴露且仍留有 ≥1.3× NOAEL 缓冲，完美满足 C-QTc 与 DDI 安全外推后优雅收官。",
+        "crossFunctionalAlignmentZh": "临床药理联合临床医学与法规在 SRC 会议记录中明确写清「基于靶点饱和 + HCES 覆盖主动封顶」的科学理由，备查欧美监管审计。",
+        "referenceAnchor": "EMA FIH Guideline Rev. 1 (2017); Kerbrat et al., N Engl J Med 2016 (PMID 27806235)"
+      },
+      {
+        "issueId": "C77-ISS-2",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 FDA 2022 食物效应终稿指南及集成式伞形方案中 Part C（食物效应）剂量选择常见越界陷阱推导。",
+        "titleZh": "伞形方案 Part C 食物效应选在最高 SAD 剂量触发高脂餐 3.2× 暴露冲穿 NOAEL 红线！",
+        "titleEn": "Umbrella Part C Food-Effect Arm Placed Too Close to NOAEL Cap Risks High-Fat Exposure Overshoot",
+        "triggerContextZh": "CNX-770 属 BCS II 类低溶解高渗透小分子，高脂高热量餐（900 kcal）极可能令其溶解度暴增使 Cmax/AUC 升高 2.5–3.5 倍。项目组原计划在 SAD 爬完 120 mg 后直接拿 120 mg 做 Part C 餐后/空腹交叉试验——一旦出现 3× 正向食物效应，餐后暴露将瞬间飙至 900 µg·h/mL（冲穿 350 µg·h/mL NOAEL 封顶逾 2.5 倍！）",
+        "downstreamCascadeZh": "若在未留足正向食物效应缓冲的超高剂量开展高脂餐臂，轻则突发严重中枢急性 SAE 令全试验紧急暂停，重则造成不可逆受试者伤害。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在集成式伞形 FIH 方案中，Part C 食物效应交叉队列应锚定在哪个安全剂量才既具临床代表性又绝不会因高脂餐冲穿 NOAEL 封顶？",
+          "clinicalBurdenSavedZh": "以早期 BCS/PBPK 风险评估零成本规避高脂餐过量毒性事故与试验临床暂停。",
+          "residualRiskZh": "若低剂量与目标治疗剂量存在显著吸收饱和非线性，后期更换商业片剂后须按 FDA 2022 指南在目标临床规格上复测确认。"
+        },
+        "miniDecision": {
+          "promptZh": "对于 BCS II 类、存在 3× 潜在正向食物效应的 CNX-770，伞形方案 Part C 食物效应队列的给药剂量应如何设定？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "将 Part C 锚定在已验证安全且距 GLP NOAEL 暴露封顶留有 ≥3.5 倍缓冲的中低剂量（如 30–40 mg），并要求该剂量空腹 PK 与预测餐后 3× 暴露均严格低于前序已安全放行的最高 SAD 实测暴露",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用 ≥3.5× 暴露安全垫兜底 BCS II 类高脂餐溶解度跃升，是集成式 FIH 方案安全评估正向食物效应的经典护栏！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "坚持在最高 SAD 剂量 120 mg 测试高脂餐，但改用 200 kcal 极低脂轻食替代 FDA 标准高脂餐来降低暴露暴涨风险",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "在最高暴露边缘测试本身安全余量不足，且擅自用轻食替代 FDA 2022 要求的标准高脂高热量餐（800–1,000 kcal）将导致早期最坏情况食物效应测不准。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接把 120 mg 高脂餐臂安排在 SAD 爬坡完成前与 40 mg 队列同步盲测，以最快速度拿回餐后数据",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在连 120 mg 空腹安全性都尚未验证前就让受试者吞服高脂餐，属于极端严重的受试者安全违规，绝无通过伦理与监管审批的可能。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "30 mg 空腹实测 AUC = 75 µg·h/mL；即便遭遇极端 3.5× 正向食物效应，预测餐后 AUC = 263 µg·h/mL，仍严守于已验证安全的 SAD 80 mg（289 µg·h/mL）与 NOAEL 封顶（350 µg·h/mL）之下！",
+        "crossFunctionalAlignmentZh": "临床药理联合 CMC 生物药剂学把 PBPK 食物效应最坏情景预测写进方案 Part C 剂量论证段落，并预设「若餐后增幅 >2× 则自动补测低脂常规餐」的自适应分支。",
+        "referenceAnchor": "FDA Food Effect Guidance (2022); Shen et al., Clin Transl Sci 2019 (PMID 30048046)"
+      },
+      {
+        "issueId": "C77-ISS-3",
+        "stage": "Phase 1",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 CNS 药物老年人群肝肾清除下降及中枢敏感度升高引发的集成式 FIH Part D 老年队列启动门控实践。",
+        "titleZh": "伞形方案 Part D 老年健康人队列（≥65 岁）起步剂量过高引发跌倒与镇静 SAE 风险",
+        "titleEn": "Elderly Cohort (Part D, Age ≥65) Starting Dose Selection for High-Brain-Penetration CNS Drug",
+        "triggerContextZh": "CNX-770 的目标患者以 65–80 岁神经退行性疾病老年人为主，因此方案在 Part D 嵌入了 12 例老年健康受试者队列。临床医学提议直接按年轻成人 MAD 最高耐受剂量（如 60 mg QD）给老年人连服 7 天，但老年人肝血流量、CYP3A4 活性下降 20%–35% 且血脑屏障通透性与 CNS 受体敏感度往往更高！",
+        "downstreamCascadeZh": "一旦老年队列首档即因暴露高 1.4 倍叠加中枢敏感引发体位性低血压、眩晕跌倒骨折 SAE，将直接拖累整个临床项目并触发 FDA 安全审查。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Preclinical / DMPK / Tox",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "如何根据年轻成人 MAD 实测 PK/PD 与生理衰退特征，科学设定 Part D 老年队列的起始剂量与监测机制？",
+          "clinicalBurdenSavedZh": "以单队列精准设计一次获取老年人群 PK/耐受桥接数据，直接为 Phase 2 老年患者入组保驾护航。",
+          "residualRiskZh": "须在老年队列增加直立位血压监测、认知/步态防跌倒陪护与独立哨兵给药观察。"
+        },
+        "miniDecision": {
+          "promptZh": "在年轻成人 MAD 确定 60 mg QD 耐受良好后，启动 Part D 老年队列（≥65 岁）应采取哪项剂量与安全策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接沿用年轻成人最高耐受剂量 60 mg QD 连续给药 14 天，且不再对老年队列设置哨兵给药以节省住院床位",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "老年受试者同时面临肝肾清除下降与 CNS 药效敏感度升高双重叠加，直接顶格起跑且取消哨兵极易发生严重跌倒/嗜睡 SAE。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "先以年轻成人 MAD 耐受剂量的 50%（30 mg QD，配备老年专属 1+1 哨兵 48h 观察与防跌倒/认知监测）启动，并经 72h 实测老年 PK 确认清除率降幅与暴露比后再决定是否爬升至 60 mg QD",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "降一档起步 + 老年专属哨兵 + 实时 PK 暴露对账，既完美遵循 EMA 2017 对脆弱亚群的保护要求，又能精准定量老年人的真实清除下降幅度！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "把 Part D 老年队列改为仅单次口服 5 mg 微量给药，测完单次 PK 后即彻底结束老年探索",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "5 mg 远在潜在非线性区下方且缺乏多日蓄积与中枢耐受评价，完全无法支撑 65–80 岁目标患者直接进入 Phase 2 治疗剂量。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过生理 PBPK 预估 70 岁老年受试者清除率下降 25%–35%（叠加 β=1.3 非线性后稳态暴露可升 1.5×–1.7×）；以 30 mg QD 起步预计老年稳态暴露精准落在年轻成人已验证安全的 45–50 mg QD 区间内。",
+        "crossFunctionalAlignmentZh": "临床药理联合老年神经科医师与 CRU 护理团队共同制定老年队列跌倒预防、直立血压及标准化认知量表评估清单。",
+        "referenceAnchor": "EMA FIH Guideline Rev. 1 (2017); Shen et al., Clin Transl Sci 2019 (PMID 30048046)"
+      },
+      {
+        "issueId": "C77-ISS-4",
+        "stage": "Phase 1",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自欧美集成式伞形 FIH 试验中「实质性修正案（Substantial Amendment）触发条件」与预定义决策树合规实践（van Gerven & Bonelli, BJCP 2018, PMID 29451320）。",
+        "titleZh": "队列进行中因实测半衰期比预测长 2 倍（48h vs 24h）拟改为 QOD 隔日给药，是否需暂停申报实质修正案？",
+        "titleEn": "Observed Human t1/2 Twice as Long as Predicted (48h vs 24h): Protocol Flexibility vs Substantial Amendment",
+        "triggerContextZh": "SAD 前两队列 72h 实时 PK 读出令人意外：CNX-770 实测人体消除半衰期高达 48 小时（而非临床前预测的 24 小时），使得原本写死的 MAD 14 天 QD 方案无法达稳态且稳态蓄积高达 3.4 倍！团队希望在 Part B 将给药频率灵活调整为隔日一次（QOD）或增加 21 天随访洗脱采样点。",
+        "downstreamCascadeZh": "若当初方案正文把 MAD 给药频率与采样窗口写得毫无预设弹性边界，哪怕微调为更安全的 QOD 也必须被迫暂停入组、向欧盟 CTIS 递交实质性修正案苦等 45–60 天！",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Operations",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "如何在符合 EMA 2017「杜绝空白支票」底线的前提下，于方案正文预埋合法的给药频次与采样窗自适应边界？",
+          "clinicalBurdenSavedZh": "避免因实测半衰期偏离预测而被迫停摆 2 个月走实质性修正案，零中断切换至最优 QOD/延长洗脱方案。",
+          "residualRiskZh": "预设自适应边界仅允许「向同等或更低暴露/更长采样安全窗口方向」微调，绝不可突破既定最大总剂量与暴露封顶。"
+        },
+        "miniDecision": {
+          "promptZh": "针对实测半衰期翻倍（48h）需把 MAD 调整为 QOD 并拉长洗脱采血点，如何在初始伞形方案设计中合法规避 60 天实质性修正案停摆？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "不必向监管报备，直接由主要研究者（PI）出具一份内部方案偏离说明（Note-to-File）即擅自改为隔日给药与延长采血",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "未经方案预先授权擅自变更给药频次与住院采血时长属于严重 GCP 违规，将在监管核查中被直接定性为重大缺陷。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "继续按原方案 24h 采血与 14 天 QD 硬撑跑完，反正半衰期测不准也没关系，留待 Phase 2 再补测准确半衰期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "48h 半衰期下 24h 截断采样与强行 QD 不仅令 PK 参数估计严重偏倚，还可能因持续蓄积至 Day 14 引发未达稳态的迟发安全风险。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在初始递交的伞形方案中预先写明「经 SRC 基于实测 SAD 半衰期触发的有限自适应条款（Bounded Adaptive Clauses）」：允许在不突破既定最大日/周暴露封顶与总采血量上限的前提下，按预设矩阵将 MAD 频率从 QD 调至 QOD/BID 并把洗脱采样由 72h 延伸至 168h",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "EMA 2017 指南明文鼓励在方案中预先界定清晰的「有界自适应调整范围（如给药间隔与采样点优化）」，既杜绝空白支票又免除耗时 60 天的实质修正案停摆！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "方案预定义规则：若 SAD 实测 t1/2 > 36 h，自动启用预设的延长采样表（增设 96/120/168 h 门诊返院采血，总采血量仍 <350 mL）并授权 SRC 在总周暴露不超封顶范围内选定 QD 或 QOD 给药。",
+        "crossFunctionalAlignmentZh": "临床药理联合法规与 ClinOps 在递交前即于 ICF 知情同意书与方案附录写清「最长可延至 168h 随访采血及频率微调」条款，确保伦理与监管一次放行。",
+        "referenceAnchor": "EMA FIH Guideline Rev. 1 (2017); van Gerven & Bonelli, Br J Clin Pharmacol 2018 (PMID 29451320)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "每次 SAD 队列结束后 72 小时内，如何定量判定是否存在超比例非线性（β > 1.25）并动态校核下一安全剂量？",
+        "clinicalBurdenReducedZh": "杜绝非线性暴露暴增引发的严重 SAE 与临床暂停，保障四合一伞形方案零中断推进",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Real-Time Power Model & Linear Superposition Accumulation Engine；关键输出：幂指数 β 及 95% CI、单步最大允许剂量与预测 MAD 稳态 AUC/Cmax 占 NOAEL 封顶百分比。",
+        "ichM15CredibilityRiskZh": "属 FIH 实时受试者安全护栏（高安全影响），分析脚本须在首例给药前完成独立双人 QC 验证并写入 SRC 章程。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "BCS II 类口服 CNS 分子在 Part C 食物效应与 Part D 老年人群中可能出现多大幅度的暴露偏移？",
+        "clinicalBurdenReducedZh": "精准选定留有 ≥3.5× 缓冲的食物效应剂量与减半起步的老年剂量，避免高脂餐或高龄暴露越界",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Mechanistic Absorption (Food) & Geriatric Physiology PBPK；关键输出：高脂餐最坏情景暴露增幅与 70 岁老年人群清除率降幅预测区间。",
+        "ichM15CredibilityRiskZh": "中等影响，须以 SAD 空腹实测 PK 更新口服吸收参数后立即重新校验 Part C/D 准入安全垫。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "何时已达到中枢靶点充分饱和（≥90% RO），应主动停止在健康志愿者中无谓攀升？",
+        "clinicalBurdenReducedZh": "直接贯彻 BIA 10-2474 后的 EMA 2017 药理封顶铁律，省去 1–2 个高危冗余高剂量队列",
+        "dataInputsAndAssumptionsZh": "核心模型工具：CSF/Unbound Brain Kp,uu-Driven Target Engagement Emax Model；关键输出：各队列预测脑内自由浓度、靶点占有率及 HCES 覆盖度平衡点。",
+        "ichM15CredibilityRiskZh": "须结合临床前脑脊液/脑组织 Kp,uu 实测数据与人体外周或 CSF PD 生物标志物交叉印证。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your integrated protocol proposes overlapping Part B (MAD) and Part C (Food Effect) prior to completion of all Part A (SAD) cohorts. Provide exact quantitative gating criteria proving that no MAD or fed subject can exceed previously verified safe human exposure or the GLP NOAEL cap.",
+        "reviewerConcernZh": "EMA 与欧盟国家审评机构在 2017 指南实施后对伞形方案交错重叠的暴露安全门控执行逐字审查。",
+        "rebuttalStrategyZh": "呈递白纸黑字的方案第 4 节交错门控公式：① Part B 任何剂量 D_MAD 启动前，必须已拿到至少一个更高单剂 SAD 队列的 72h 实测 PK 与完整哨兵安全放行，且该 SAD 实测安全暴露 ≥ D_MAD 预测稳态 AUC_ss/Cmax,ss；② Part C 锚定于距 NOAEL 封顶留有 ≥3.5× 缓冲的中低剂量；③ 全部队列均由实时幂模型 β 校验并严守 350 µg·h/mL 硬封顶。",
+        "fallbackPlanZh": "若某欧盟成员国要求更严苛，可附加承诺在启动首个 MAD 队列前以信息通报形式向主管机构同步提交前 3 个 SAD 队列的 SRC 实时 PK/安全纪要。"
+      },
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the observed supra-proportional PK in cynomolgus monkeys (beta ~1.35) and high CNS penetration (Kp,uu = 0.85), justify your Cohort 1 starting dose and escalation increments.",
+        "reviewerConcernZh": "FDA 神经学部门（DN）重点审查高入脑首创 CNS 药物的起始安全系数及高剂量非线性突变风险。",
+        "rebuttalStrategyZh": "展示起始剂量（10 mg）同时满足 FDA 2005 最敏感种属 NOAEL MRSD（安全系数 20×）与脑内自由浓度低于预期最小药理活性浓度（MABEL/PAD）的双重保守基准；爬坡采用改良斐波那契/实时 β 自动缩窄策略，一旦人体实测 β >1.25 立即将步长锁定在 ≤1.5×。",
+        "fallbackPlanZh": "若 FDA 要求进一步压低首队列暴露，可增设一个低剂量预备队列（3 mg），总工期仅增 10 天即可一次获批。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "How will your integrated US/EU Phase 1 umbrella data support Japanese FIH bridging and ensure elderly Japanese patients with lower body weight are safely dosed?",
+        "reviewerConcernZh": "PMDA 关注欧美伞形 FIH 完成后，日本单/多剂桥接队列的剂量选择与老年/体重暴露桥接依据。",
+        "rebuttalStrategyZh": "利用欧美伞形方案完备的 SAD 幂指数 β、MAD 蓄积比 R_ac、食物效应及 Part D 老年 PK 建成的初步 PopPK 模型，在欧美完成 3 个剂量级别验证后即同步在日本以 3 剂量（含低体重分层）精简桥接方案入组，无缝汇聚进入全球 Phase 2。",
+        "fallbackPlanZh": "在日本桥接队列首档同样执行 1+1 哨兵给药与 72h 实时 PK 对账。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CNX-770-101: EMA 2017-Compliant Four-Part Integrated Umbrella FIH Study (SAD / MAD / Food Effect / Elderly)",
+      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "objectiveZh": "在严格执行哨兵给药、72h 实时 PK 门控与暴露封顶的前提下，通过单份集成式伞形方案高效完成 CNX-770 的安全性、耐受性、线性度、稳态蓄积、食物效应及老年人群 PK/PD 评价。",
+      "designSummaryZh": "随机双盲、安慰剂对照四部分集成伞形设计：Part A（SAD 6 队列 10–120 mg）、Part B（交错式 14 天 MAD 4 队列）、Part C（中低剂量 30 mg 两周期高脂餐交叉）、Part D（老年 ≥65 岁减半起步 1–2 队列）。",
+      "cohortsAndSampleSizeZh": "Part A/B 每队列 8 例（6 药 + 2 安慰剂，均含 1+1 哨兵 48h 观察），Part C 14 例两周期交叉，Part D 12 例老年（9 药 + 3 安慰剂）；总样本量 106 例。",
+      "pkSamplingAndBioanalysisZh": "全队列密集血浆 PK（0–72h，预设半衰期 >36h 自动延伸至 168h），签订 72h 极速生物分析 SLA 供 SRC 实时拟合幂指数 β 与 R_ac；精选 MAD 队列采集 CSF 核验脑内 Kp,uu 与靶点占位。",
+      "goNoGoCriteriaZh": "Go：在 NOAEL 封顶（350 µg·h/mL）以内实现 ≥80% 预测中枢靶点占有率、耐受良好且食物/老年暴露偏移可控；Stop：触发任意 1 例药物相关 SAE、≥2 例重度 AE 或预测暴露突破 NOAEL 封顶。",
+      "timelineAndCostImpactZh": "四合一合法交错伞形方案全程仅需 10.5 个月、预算 ~$4.2M；相较拆分 4 项独立串行方案净省 8–9 个月与 ~$2.5M，同时实现欧美同步零发补获批。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C77-1",
+      "title": "van Gerven J, Bonelli M. Commentary on the EMA Guideline on strategies to identify and mitigate risks for first-in-human and early clinical trials with investigational medicinal products. Br J Clin Pharmacol. 2018;84(7):1401-1409",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "British Journal of Clinical Pharmacology",
+      "year": 2018,
+      "identifier": "PMID 29451320",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29451320/"
+    },
+    {
+      "id": "CIT-C77-2",
+      "title": "Shen J, Swift B, Mamelok R, et al. Design and Conduct Considerations for First-in-Human Trials. Clin Transl Sci. 2019;12(1):6-19",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical and Translational Science",
+      "year": 2019,
+      "identifier": "PMID 30048046",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30048046/"
+    },
+    {
+      "id": "CIT-C77-3",
+      "title": "Kerbrat A, Ferré JC, Fillatre P, et al. Acute Neurologic Disorder from an Inhibitor of Fatty Acid Amide Hydrolase. N Engl J Med. 2016;375(18):1717-1725",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2016,
+      "identifier": "PMID 27806235",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27806235/"
+    },
+    {
+      "id": "CIT-C77-4",
+      "title": "Guidance for Industry: Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2005,
+      "identifier": "FDA FIH 2005",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

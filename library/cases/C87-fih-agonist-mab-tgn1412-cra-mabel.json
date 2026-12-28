@@ -1,0 +1,553 @@
+{
+  "id": "C87",
+  "order": 87,
+  "wave": 14,
+  "titleZh": "免疫激动单抗（CD28 / 4-1BB / CD40）FIH 起始剂量实战：TGN1412 教训、人源固相/全血细胞因子释放试验（CRA）与 MABEL 10% 激活起点",
+  "titleEn": "Agonist mAb (CD28 / 4-1BB / CD40) FIH Starting Dose: TGN1412 Lesson, Solid-Phase & Whole-Blood CRA, and MABEL 10% Activation Anchor",
+  "subtitleZh": "靶向人 CD40 / 4-1BB 激动型 IgG1 单抗即将在健康志愿者或早期患者开展首次人体试验，食蟹猴 4 周 GLP 毒理 NOAEL 高达 30 mg/kg，可人源固相包被 CRA 在 0.3 μg/mL 就引爆剧烈 IL-6/IFN-γ 释放——面对「NOAEL/50 推 0.6 mg/kg 抢进度」与「MABEL 10% 激活定 0.005 mg/kg」逾百倍鸿沟，定量药理如何守住 TGN1412 血泪红线并拿下一期 IND 放行？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "mAb",
+  "therapeuticArea": "Immunology",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Bioanalytical",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Agonist mAb",
+    "MABEL",
+    "TGN1412",
+    "Cytokine Release Assay (CRA)",
+    "Sentinel Dosing",
+    "Pre-IND / FIH"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的 FcγRIIB 交联依赖型 CD40 激动单抗 AGN-401 Pre-IND 首次人体起始剂量论证为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 TGN1412 临床细胞因子风暴事件（Suntharalingam et al., NEJM 2006, PMID 16908486）、固相与全血 CRA 机制重现（Stebbings et al., J Immunol 2007, PMID 17709549；Finco et al., Cytokine 2014, PMID 24412476）及 FDA 2005 / EMA 2017 FIH 指南均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "深刻剖析免疫激动单抗（CD28 / CD40 / 4-1BB）因跨种属效应记忆 T 细胞受体表达或 FcγR 交联差异导致的「食蟹猴高 NOAEL 盲区」，杜绝重演 TGN1412 仅凭毒理安全系数定起点的灾难。",
+    "掌握多平台人源体外细胞因子释放试验（固相干包被 / 湿包被 / 液相全血 / 内皮共培养 CRA）的灵敏度差异与受体占有率（RO）映射，精确锚定 MABEL（10% 最小生物效应或最低有效激活浓度）起始剂量。",
+    "建立从超低 MABEL 起点向治疗窗安全高效爬坡的现代 FIH 方案架构：强制 1 药 + 1 安慰剂哨兵错峰给药（Sentinel Dosing）、早期半对数加速滴定转 3+3/BOIN 护栏及实时细胞因子/RO 门控。"
+  ],
+  "act1Trigger": {
+    "artifactType": "FDA_IR",
+    "sender": "FDA CDER Division of Rheumatology and Transplant Medicine (Pre-IND Written Responses)",
+    "recipient": "VP Clinical Pharmacology & AGN-401 IND Core Team",
+    "subject": "Pre-IND 158420 Written Responses — AGN-401 (Anti-CD40 Agonist IgG1 mAb): Starting Dose Justification & CRA Package Deficiency",
+    "timestamp": "Thu 4:10 PM EST • 30 Days Prior to Planned IND Filing",
+    "urgencyTag": "Pre-IND Hold Risk",
+    "bodyEn": "Sponsor,\n\nWe reviewed your Pre-IND briefing package proposing a First-in-Human (FIH) starting dose of 0.5 mg/kg IV (35 mg flat in a 70 kg adult) for AGN-401, an Fc-enhanced anti-CD40 agonist monoclonal antibody, derived by applying a 60-fold safety factor to the cynomolgus monkey 4-week GLP NOAEL of 30 mg/kg.\n\nFDA Preliminary Comments:\n1. Agonistic mAbs targeting immune costimulatory receptors carry high risk for severe cytokine release syndrome (CRS) not reliably predicted by NHP toxicology alone. Your aqueous-phase human PBMC assay showed minimal cytokine release up to 100 ug/mL, but you did NOT submit immobilized (solid-phase) or FcgammaRIIB-expressing B-cell/endothelial co-culture CRA data.\n2. Internal exploratory data in your own appendix indicate that dry-coated solid-phase human whole-blood CRA triggered IFN-gamma and IL-6 elevation with an EC20 of 0.25 ug/mL (~1.7 nM), and CD40 receptor occupancy (RO) reaches >80% at 0.5 mg/kg (predicted Cmax ~12 ug/mL) — nearly 50-fold above your solid-phase CRA EC20!\n3. Please re-derive the FIH starting dose using a Minimum Anticipated Biological Effect Level (MABEL) approach anchored to your most sensitive relevant human in vitro functional assay (targeting <=10-20% biological activation), clarify healthy volunteer vs patient population selection, and incorporate mandatory sentinel dosing and real-time PK/cytokine stopping rules to avoid a Clinical Hold upon IND submission.",
+    "walkthroughZh": "距离 AGN-401（Fc 增强型抗 CD40 激动单抗）正式提交 IND 仅剩 30 天，FDA Pre-IND 书面回复发出严厉临床暂停预警！团队此前沿用传统大分子毒理思路：拿食蟹猴 4 周 GLP NOAEL（30 mg/kg）除以 60 倍安全系数推导出 0.5 mg/kg（35 mg）作为起始剂量，并声称「液相 PBMC 细胞因子释放试验在 100 μg/mL 均呈阴性」。然而 FDA 审评员一眼揪出附表里的致命漏洞：CD40 激动活性高度依赖 FcγRIIB 交联，液相 PBMC 根本测不出交联风暴；而一旦使用固相包被或高密度细胞共培养 CRA，EC20 低至 0.25 μg/mL——0.5 mg/kg 对应的首剂人体 Cmax 高达 12 μg/mL，不仅让 CD40 受体瞬间 >80% 饱和，更飙升至 CRA 激活阈值的 48 倍！这与 2006 年 TGN1412 惨案的数学结构如出一辙！",
+    "assetProfile": [
+      {
+        "label": "Asset & Mechanism",
+        "value": "AGN-401 • FcγRIIB-Enhanced Anti-CD40 Agonist IgG1 mAb (MW 150 kDa)"
+      },
+      {
+        "label": "Cyno 4-Week GLP NOAEL",
+        "value": "30 mg/kg IV Q2W (Cmax = 720 μg/mL) • Cyno FcγRIIB Crosslinking ~8-Fold Weaker"
+      },
+      {
+        "label": "In Vitro Human CRA Panel",
+        "value": "Aqueous PBMC EC20 > 100 μg/mL vs Solid-Phase / Co-Culture CRA EC20 = 0.25 μg/mL (EC10 = 0.12 μg/mL)"
+      },
+      {
+        "label": "Human CD40 Binding & Vc",
+        "value": "Human KD = 0.8 nM (0.12 μg/mL) • Predicted Human Central Plasma Volume V1 ≈ 3.0 L (43 mL/kg)"
+      },
+      {
+        "label": "Proposed vs MABEL Gap",
+        "value": "NOAEL/60 = 35 mg (Cmax ~11.7 μg/mL, RO >90%) vs MABEL EC10 = 0.35 mg (~100-Fold Lower!)"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "FDA FIH (2005) • ICH S6(R1) • EMA FIH Rev. 1 (2017) • TGN1412 MABEL Precedent"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 FDA Pre-IND 关于 AGN-401 起始剂量与固相 CRA 缺失的临床暂停预警，定量药理团队应主导项目组拍板哪一项 FIH 起始剂量与方案重构策略？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "VP Nonclinical Safety & Toxicology",
+        "quoteEn": "Our 4-week GLP study in cynomolgus monkeys was spotless up to 30 mg/kg with zero cytokine storm and mild reversible B-cell margination. Dry-coated solid-phase CRA is notoriously artificial and hyper-sensitive — if we anchor FIH to 0.12 ug/mL, we'll start at microgram levels and add 18 months to Phase 1!",
+        "subtextZh": "非临床毒理 VP 迷信食蟹猴 GLP 阴性报告，认为固相干包被 CRA 假阳性过高，不愿接受 100 倍下调起始剂量。",
+        "validConcernZh": "固相干包被确实可能因抗体变性产生非生理性高密度交联，导致过度保守的假阳性信号，拖慢早期爬坡节奏。",
+        "blindSpotZh": "忽视了食蟹猴 FcγRIIB 交联亲和力比人低 8 倍且猴免疫系统对人源 CD40 激动信号存在显著低估（正如 TGN1412 中猴效应记忆 T 细胞缺失 CD28），单纯依赖液相 PBMC 绝对过不了 FDA 审查！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Executive Medical Director, Early Immunology",
+        "quoteEn": "We initially planned a fast Healthy Volunteer SAD study in 8 weeks, but if FDA classifies AGN-401 as a high-risk agonist, can we still dose healthy volunteers at a micro-MABEL dose, or should we pivot directly to patients with sentinel dosing and accelerated early escalation?",
+        "subtextZh": "临床负责人担心超低 MABEL 起点若叠加传统 3+3 队列将耗费十几个无效队列，迫切需要兼顾受试者安全与爬坡效率的方案架构。",
+        "validConcernZh": "健康志愿者没有任何临床获益，绝不能承受严重 CRS 风险；而肿瘤或难治性免疫患者则不能长期滞留在无药效的超低剂量队列。",
+        "blindSpotZh": "未充分利用「前 2–3 个超低 MABEL 队列采用单患者/加速半对数递增 + 强制 48 小时哨兵观察 + 达 RO>20% 后切入标准多例队列」的混合爬坡机制。"
+      },
+      {
+        "group": "Bioanalytical",
+        "personaTitle": "Senior Director Translational Biomarkers",
+        "quoteEn": "We can run a tiered human CRA bridging panel — aqueous whole blood, wet-coated solid phase, and physiologically relevant FcgammaRIIB-transfected B-cell/HUVEC co-culture — plus a qualified whole-blood flow cytometry CD40 RO assay to verify real-time target engagement in FIH.",
+        "subtextZh": "转化生物标志物团队提出用多层次人源生理交联 CRA 替代单一极端干包被，并在 FIH 中部署实时全血 RO 与 6 小时细胞因子快检。",
+        "validConcernZh": "只有生理相关交联体系（而非粗糙干包被）测得的 EC10–EC20，才能同时说服 FDA 与内部研发高管。",
+        "blindSpotZh": "需要 PMx 将体外最敏感生理 CRA 浓度与全血 RO 曲线精确折算为人体 Cmax、IV 输注时长与爬坡安全边界。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "VP Global Regulatory Affairs",
+        "quoteEn": "Any IND submission for an immune agonist that starts above MABEL without a rigorous solid-phase or co-culture CRA will trigger an automatic 30-day Clinical Hold. Let's align on a defensible MABEL starting dose, sentinel dosing, and clear escalation triggers before we file.",
+        "subtextZh": "法规 VP 明确表态：在免疫激动剂领域硬顶 FDA 走 NOAEL/60 必遭 Clinical Hold，反而延误 6–12 个月。",
+        "validConcernZh": "确保 IND 30 天内一次无暂停放行，避免公开披露 Clinical Hold 打击公司融资估值。",
+        "blindSpotZh": "需要定量药理将 MABEL 与后续加速滴定（Accelerated Titration）的衔接逻辑写透进 IND Module 2.4 与 2.7.2。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：坚持以食蟹猴 30 mg/kg GLP NOAEL 为主依据，将毒理安全系数从 60 倍加大至 150 倍定出 0.2 mg/kg（14 mg）起始剂量，并在 IND 回复中论证液相 PBMC 阴性结果比固相干包被更符合生理微环境",
+        "summaryZh": "仍在传统毒理 NOAEL 框架内仅做安全系数微调，拒绝按最敏感人源功能实验建立 MABEL 起点。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "14 mg 静注首剂人体 Cmax 仍高达 ~4.7 μg/mL（高于固相/共培养 CRA EC20 近 19 倍，CD40 RO >75%），FDA 审评组几乎 100% 在 IND 第 30 天下达 Clinical Hold。",
+        "scientificCritiqueZh": "忽略了食蟹猴 FcγRIIB 亲和力低 8 倍的系统性物种偏差，且液相 PBMC 缺乏交联微环境，在免疫激动剂中已多次被证明呈致命假阴性（TGN1412 液相试验同样阴性）。",
+        "crossFunctionalImpactZh": "虽短期迎合了毒理团队对原始数据的辩护，却直接招致 IND 暂停、被迫停工补做完整 CRA 并重修方案，反耗 6–9 个月。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：直接取极端干包被固相 CRA 最低检测限 0.01 μg/mL 折算 0.03 mg 微剂量，在健康志愿者中按每组 8 例（6 药 + 2 安慰剂）常规 2 倍固定爬坡逐级测试至 35 mg 以覆盖全部风险区间",
+        "summaryZh": "盲目采纳非生理干包被的极端最低值叠加最保守传统 8 例 2 倍慢爬，缺乏科学分层与加速机制。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "安全性无懈可击，但从 0.03 mg 按 2 倍慢爬至 35 mg 需历经 11 个队列、近 90 名健康志愿者与 >24 个月工期，严重背离合理转化开发效率。",
+        "scientificCritiqueZh": "干包被（Air-Dried）易使单抗构象变性引发非特异性聚体激活，未用生理相关 FcγRIIB 共培养体系做去伪存真，也未在超低安全区运用单例/加速滴定设计。",
+        "crossFunctionalImpactZh": "临床运营费用飙升且严重拖延 PoC 读出窗口，易导致管线在激烈 CD40 赛道中丧失先发优势。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：补做生理交联 CRA（湿包被与 FcγRIIB 共培养）及全血 RO，以 EC10 锚定 0.35 mg MABEL 起始剂量（RO ≤ 15%），并配套 2h 延长输注、1+1 哨兵 48h 观察与低 RO 区加速半对数爬坡",
+        "summaryZh": "以生理相关交联 CRA 与全血 RO 双锚定 MABEL（≤10%–15% 激活），既杜绝 TGN1412 盲区又以加速滴定与哨兵护栏兼顾效率与安全。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完全契合 FDA 2005 FIH 指南、ICH S6(R1) 与 EMA 2017 Rev.1 最高标准，精准正面回应 FDA Pre-IND 全部 3 条质询，最大化确保 IND 30 天内一次放行。",
+        "scientificCritiqueZh": "剥离了干包被伪影与液相假阴性两端误区，通过 V1 = 3.0 L 将首剂 Cmax 严控在生理 CRA EC10–EC20 区间且 CD40 RO < 15%，并在低 RO 区合法采用加速滴定省去 5–6 个冗余队列。",
+        "crossFunctionalImpactZh": "在毒理、临床与法规间达成完美科学共识：首例安全零隐患，且借助低剂量加速爬坡仅需额外增加 2–3 个月即可抵达有效暴露窗。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：放弃静脉给药直接改为 5 mg 皮下注射（SC）作为 FIH 起始剂量，借皮下缓慢吸收将首剂峰值 Cmax 压低 4 倍以避开急性细胞因子风暴，同时继续保留食蟹猴 30 mg/kg NOAEL 论证主线",
+        "summaryZh": "企图通过改换皮下途径降低 Cmax 绕开 MABEL 重新定标，未解决总激活暴露与局部免疫风暴隐患。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "5 mg SC 吸收达峰后系统浓度仍约 0.5–0.8 μg/mL（超生理 CRA EC20 数倍），且一旦发生持续 3–5 天延迟释放的 CRS 无法像停掉静脉输注那样立即中断给药，FDA 会更强烈拒批！",
+        "scientificCritiqueZh": "皮下注射将高浓度激动剂直接递送至富含树突状细胞与 FcγR+ 巨噬细胞的引流淋巴结，反而可能放大局部及延迟全身细胞因子激活，且不可逆中断风险远高于可控 IV 慢速输注。",
+        "crossFunctionalImpactZh": "额外引爆 CMC 皮下制剂变更与毒理桥接返工，导致 IND 至少延误半年以上。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_starting_dose_translator",
+    "simulatorTitleZh": "FIH 起始剂量三角互证引擎（NOAEL MRSD vs ICH S9 vs 人源 MABEL）",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：还原 TGN1412 / AGN-401「毒理 NOAEL vs 药理 MABEL」逾百倍致命落差",
+        "instructionZh": "将模式切换至「高风险激动生物药」、毒理种属选「食蟹猴 (Km=12)」，设定动物 NOAEL = 30 mg/kg、安全系数 SF = 60×、人源体外 MABEL EC20 = 1.7 nM（~0.25 μg/mL）、人/动物靶点亲和力敏化比 = 8×、预测人 CL = 0.05 L/hr、MW = 150000 Da。对比柱状图中「NOAEL MRSD」与「药理 MABEL (EC20)」的悬殊倍差及系统推荐的最终主导规则。",
+        "takeawayZh": "对于激动型单抗，即便将毒理安全系数调高至 60×，NOAEL 推导的起始剂量依然远高于人源体外 MABEL 阈值；一旦存在 8 倍人/猴亲和力或 FcγR 敏化差，MABEL 必须一票否决 NOAEL 成为主导规则！"
+      },
+      {
+        "title": "实验 2：敏感性演练——当 CRA EC20 从 1.7 nM 漂移至 0.5 nM 时的起始剂量重定标",
+        "instructionZh": "保持其余参数不变，将「人源体外 MABEL EC20」从 1.7 nM 逐步下调至 0.5 nM，观察推荐 FIH 起始剂量如何线性收缩，以及 MRSD/MABEL 倍差卡片如何跃升。",
+        "takeawayZh": "证明精准构建「生理相关人源交联 CRA」（而非粗糙干包被或盲目液相试验）对 FIH 起始剂量量级起决定性作用，直接决定了 Phase 1 需要多爬几个队列。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "免疫激动单抗 MABEL 起始剂量与初始血浆峰值受体占有率（RO）映射方程",
+        "latex": "D_{\\text{MABEL}} = C_{\\text{CRA,EC10--20}} \\cdot V_1, \\qquad \\text{RO}(C_{\\max}) = \\frac{C_{\\max}}{K_{D,\\text{human}} + C_{\\max}} \\le 0.10\\text{--}0.20",
+        "variablesZh": [
+          "C_{\\text{CRA,EC10--20}}：最敏感生理相关人源交联 CRA（湿包被/FcγRIIB 共培养/全血）中触发 10%–20% 细胞因子激活或 T/B 细胞活化的游离浓度（如 0.12–0.25 μg/mL）",
+          "V_1：人体中央室初始血浆分布容积（典型成人 ~3.0 L 或 43 mL/kg），用于保守估算 IV 输注结束瞬间首剂峰值 Cmax",
+          "K_{D,\\text{human}}：单抗与人源靶受体的表观平衡解离常数（激动剂通常要求首剂峰值 RO ≤ 10%–20%，远低于拮抗剂的饱和目标）"
+        ],
+        "interpretationZh": "该方程直接揭示了 TGN1412 与 AGN-401 起始剂量冲突的本质：只要首剂静注分布进约 3 L 血浆容积后的 Cmax 接近或超过人源 KD 与 CRA EC20，即便毒理安全系数高达 60–500 倍，人体内仍会在 1 小时内瞬间飙至 >80% 受体超强激活而引爆致命 CRS！"
+      },
+      {
+        "title": "跨种属药理敏化校正后的毒理边界 vs MABEL 最小原则",
+        "latex": "D_{\\text{FIH}} = \\min\\left(\\frac{\\text{HED}_{\\text{NOAEL}}}{\\text{SF} \\cdot (\\text{EC}_{50,\\text{cyno}}/\\text{EC}_{50,\\text{human}})},\\; D_{\\text{MABEL,CRA}},\\; D_{\\text{RO}=10\\%}\\right)",
+        "variablesZh": [
+          "\\text{EC}_{50,\\text{cyno}}/\\text{EC}_{50,\\text{human}}：食蟹猴与人源细胞体系的功能效价敏化比（如本案 FcγRIIB 交联差异达 8 倍）",
+          "D_{\\text{MABEL,CRA}}：基于人源体外细胞因子释放阈值反推的起始剂量",
+          "D_{\\text{RO}=10\\%}：基于全血靶点结合模型对应 ≤10% 峰值受体占有率的保守剂量上限"
+        ],
+        "interpretationZh": "FDA 与 EMA 2017 FIH 指南要求对高风险激动生物药执行「三方取小原则」：必须把种属功能敏化比校正后的毒理界限、最敏感生理 CRA MABEL 与 10% RO 剂量三者并列对比，取最保守者作为 FIH 起点。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "激动型单抗 FIH 起始剂量三角校核与爬坡队列 RO/CRA 安全映射（R）",
+        "code": "# Agonist mAb FIH Starting Dose Triangulation (AGN-401 Case)\n# Compares Cyno NOAEL/SF, Affinity-Adjusted NOAEL, Human CRA MABEL, and 10% RO\n\nbw_human_kg <- 70\nv1_L <- 3.0                 # Human central plasma volume (~43 mL/kg)\nmw_kDa <- 150\n\n# 1. Toxicology benchmark (Cyno NOAEL = 30 mg/kg; >100 kDa IV mAb 1:1 mg/kg HED)\nnoael_cyno_mgkg <- 30\nhed_mg <- noael_cyno_mgkg * bw_human_kg\nmrsd_naive_mg <- hed_mg / 60           # 35 mg (Sponsor initial proposal)\nspecies_sens_ratio <- 8.0              # Human FcgammaRIIB crosslinking 8x more potent\nmrsd_adj_mg <- hed_mg / (60 * species_sens_ratio)\n\n# 2. Human In Vitro Functional CRA & RO MABEL\ncra_ec10_ugmL <- 0.12                  # Co-culture / wet-coated CRA EC10\ncra_ec20_ugmL <- 0.25                  # Co-culture / wet-coated CRA EC20\nkd_human_ugmL <- 0.12                  # 0.8 nM * 150 kDa / 1000\n\ndose_cra_ec10_mg <- cra_ec10_ugmL * v1_L\ndose_cra_ec20_mg <- cra_ec20_ugmL * v1_L\ndose_ro10_mg <- (0.10 / (1 - 0.10)) * kd_human_ugmL * v1_L\n\n# 3. Evaluate proposed escalation cohorts (Accelerated -> Standard)\ncohorts_mg <- c(0.35, 1.0, 3.0, 9.0, 20.0, 35.0)\ncmax_ugmL <- cohorts_mg / v1_L\nro_pct <- 100 * cmax_ugmL / (kd_human_ugmL + cmax_ugmL)\ncra_fold <- cmax_ugmL / cra_ec20_ugmL\n\ndf <- data.frame(\n  Dose_mg = cohorts_mg,\n  Pred_Cmax_ugmL = round(cmax_ugmL, 3),\n  Peak_RO_pct = round(ro_pct, 1),\n  Fold_vs_CRA_EC20 = round(cra_fold, 2),\n  Design = ifelse(ro_pct < 25, 'Accelerated (1+1 Sentinel -> n=3)', 'Standard BOIN (1+1 Sentinel -> n=6)')\n)\nprint(df)\ncat('Recommended FIH MABEL Starting Dose:', round(min(dose_cra_ec10_mg, dose_ro10_mg), 2), 'mg IV\\n')",
+        "purposeZh": "定量并列展示毒理 NOAEL、种属敏化校正值、生理 CRA EC10/EC20 及 10% RO 起始剂量，并输出从 0.35 mg 加速爬坡至 35 mg 各队列的峰值 RO 与 CRA 安全比。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "项目组在 3 周内补齐了三层次人源生理交联 CRA（湿包被、FcγRIIB 共培养及全血体系）与全血 CD40 RO 曲线，由定量药理出具「NOAEL-敏化校正-CRA-RO」四维三角论证：主动将 FIH 起始剂量由 35 mg 下调 100 倍至 0.35 mg IV（首剂峰值 Cmax = 0.12 μg/mL、CD40 RO ≈ 11%、严控于生理 CRA EC10 以下），同步采用 2 小时延长输注、每队列强制 1 药 + 1 安慰剂 48 小时哨兵错峰观察，并在前 3 个低 RO 队列部署半对数加速滴定——最终 IND 递交第 28 天获 FDA 无 Clinical Hold 一次放行，总爬坡周期仅微增 10 周！",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：构建分层生理相关人源 CRA 矩阵，排除干包被伪影与液相假阴性",
+        "detailZh": "采用至少 6–10 例健康人供体血样，同步运行液相全血（阴性对照基准）、湿包被低密度板及 FcγRIIB 表达 B 细胞/内皮共培养 CRA，并纳入阳性对照抗 CD3（OKT3）或抗 CD28 与阴性同型对照，精准测定 IL-6、TNF-α、IFN-γ 与 IL-2 的 EC10/EC20 分布区间。",
+        "deliverable": "Multi-Format Human CRA & Donor Sensitivity Report (IND Module 4.2.1)"
+      },
+      {
+        "stepTitle": "第二步：以 V1=3.0 L 映射首剂 Cmax、全血 RO 与 CRA 激活阈值，锁定 0.35 mg MABEL 起点",
+        "detailZh": "联合非临床与转化医学完成 MABEL 整合论证报告，明确证明食蟹猴 30 mg/kg NOAEL 受限于 8 倍 FcγRIIB 交联差异不可直推人剂量，以生理共培养 CRA EC10（0.12 μg/mL）与 10% RO 交集定出 0.35 mg IV 作为 FIH 起始剂量。",
+        "deliverable": "Integrated MABEL & FIH Starting Dose Justification (IND Module 2.4 / 2.7.2)"
+      },
+      {
+        "stepTitle": "第三步：嵌入「低 RO 区加速滴定 + 强制 48h 哨兵 + 实时细胞因子/PK 门控」临床方案",
+        "detailZh": "前 2–3 个超低剂量队列（0.35、1.0、3.0 mg）采用 48 小时哨兵先行 + 加速半对数递增（一旦出现 ≥Grade 2 CRS 或 RO > 25% 或 IL-6 升高 >5 倍基线，立即无缝切换为标准 6 例小步爬坡），并明确写死 SRC 审阅实测 PK/细胞因子放行条款。",
+        "deliverable": "FIH Protocol v1.0 with Sentinel Dosing & SRC Real-Time PK/Cytokine Charter"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA CDER 与 CBER 对任何具有免疫激动活性的单抗/双抗均高度警觉 TGN1412 历史创伤：只要申办方主动呈现多供体生理交联 CRA（而非隐瞒或只交液相阴性报告）、清晰展示首剂 Cmax 落在 EC10–EC20 以下、并写死哨兵给药与停药门控，FDA 审评员通常极其欢迎在超低 MABEL 队列采用半对数（~3 倍）加速滴定来避免无效剂量长期滞留。",
+    "relatedPrecedentIds": [
+      "P51-TGN1412-MABEL-FIH",
+      "P02-TARLATAMAB"
+    ],
+    "relatedGuidanceIds": [
+      "G01-FDA-FIH-2005",
+      "G52-ICH-S6R1-2011",
+      "G55-EMA-FIH-2017"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "说服毒理 VP 放弃单靠食蟹猴 NOAEL/60 硬闯 IND，转而联合呈现种属敏化校正与生理 CRA MABEL",
+        "whatToSayEn": "Your cyno GLP study establishes our ceiling safety exposure at 720 ug/mL, which is essential for later escalation. However, because human FcgammaRIIB crosslinking is 8-fold stronger than cyno, FDA views an aqueous-only CRA at 0.5 mg/kg as a TGN1412-type blind spot. Anchoring the starting dose to physiological co-culture CRA EC10 avoids a 6-month Clinical Hold while our accelerated early cohorts get us back to therapeutic doses in just 10 extra weeks.",
+        "whyItWorksZh": "充分肯定毒理 GLP 报告作为「高剂量封顶上限」的不可替代价值，同时用「避免 6 个月暂停 vs 仅多 10 周加速爬坡」的时间账赢得高管拍板。",
+        "pitfallToAvoidZh": "不要把食蟹猴 GLP 毒理贬低为「毫无用处」，也不要拿极端干包被单点数据去压服毒理团队。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "与临床总监共同设计兼顾受试者绝对安全与爬坡速度的混合加速 FIH 方案",
+        "whatToSayEn": "Starting at 0.35 mg MABEL doesn't mean 12 slow cohorts. In the first three sub-pharmacologic cohorts where predicted RO stays below 25%, we can propose half-log (3-fold) escalation with 1+1 48-hour sentinel dosing and automatic de-escalation to standard 3+3/BOIN steps the moment any Grade 2 cytokine elevation or RO >25% appears.",
+        "whyItWorksZh": "直接化解临床团队对「MABEL 起点太低拖死进度」的最大恐惧，用明确可执行的触发条款赋予安全与速度双重保障。",
+        "pitfallToAvoidZh": "切忌在未向临床解释清楚 6 小时/24 小时快速细胞因子和全血 RO 采样操作的前提下，贸然把实时门控写进方案导致中心无法落地。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "在 IND 递交信与 Module 2.7.2 中把 FDA Pre-IND 全部 3 条关切做成「一页纸闭环对照表」",
+        "whatToSayEn": "Let's include a one-page Pre-IND Response Matrix at the front of Module 2.4 mapping each FDA comment directly to our new FcgammaRIIB co-culture CRA EC10, the 100-fold reduction to 0.35 mg IV, the 2-hour infusion rate, and our 48-hour sentinel SRC charter so the reviewer can clear the IND within 30 days without an IR.",
+        "whyItWorksZh": "极大降低 FDA 审评员在 30 天极短 IND 审评窗口内的核查摩擦，展示申办方对激动剂安全红线的敬畏与专业度。",
+        "pitfallToAvoidZh": "不要把新的 CRA 数据藏在几千页 Module 4 附件深处而不做定量对比汇总。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Agonist mAb IND Module 2.4 / 2.7.2 MABEL Starting Dose Justification Summary",
+      "templateType": "IND Starting Dose Justification Table & Memo",
+      "contentEn": "EXECUTIVE SUMMARY — AGN-401 FIH STARTING DOSE JUSTIFICATION (MABEL APPROACH)\n\n1. Mechanistic Risk Classification: AGN-401 is an Fc-enhanced anti-CD40 agonist IgG1 mAb whose downstream immune activation depends on FcgammaRIIB-mediated receptor clustering. Because human FcgammaRIIB crosslinking potency is ~8-fold greater than cynomolgus monkey, NHP NOAEL (30 mg/kg) alone is insufficient to anchor FIH starting dose (consistent with ICH S6(R1) and EMA FIH Rev. 1).\n2. Multi-Format Human CRA Summary (N = 10 healthy donors): Aqueous whole blood EC20 > 100 ug/mL; physiologically relevant FcgammaRIIB co-culture CRA IL-6/IFN-gamma EC10 = 0.12 ug/mL (EC20 = 0.25 ug/mL); human CD40 KD = 0.12 ug/mL (0.8 nM).\n3. Selected FIH Starting Dose: 0.35 mg IV over 2 hours (~0.005 mg/kg in 70 kg adult). Predicted Cmax (V1 = 3.0 L) = 0.117 ug/mL, maintaining exposure <= co-culture CRA EC10 and peak CD40 RO <= 11%, providing >6,000-fold margin below cyno NOAEL Cmax (720 ug/mL).\n4. Clinical Risk Mitigation: Mandatory 1 active + 1 placebo sentinel dosing with 48-hour observation prior to dosing remaining cohort subjects; real-time 6h/24h cytokine panel & PK/RO review by SRC prior to each escalation; half-log accelerated escalation restricted to RO < 25% with immediate transition to conservative increments upon Grade >=2 CRS or >5-fold IL-6 rise.",
+      "usageNotesZh": "直接嵌入免疫激动单抗 IND 申报资料 Module 2.4（非临床综述）与 Module 2.7.2（临床药理综述）首页，并在 30 天 IND 审评期间作为审评员速查锚点。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C87-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接源自 TGN1412 临床细胞因子风暴复盘与固相/全血 CRA 机制验证研究（Suntharalingam et al., NEJM 2006, PMID 16908486；Stebbings et al., J Immunol 2007, PMID 17709549）。",
+        "titleZh": "液相 PBMC 细胞因子释放试验出现假阴性，掩盖 FcγR 交联驱动风暴风险",
+        "titleEn": "Aqueous-Phase PBMC CRA False Negative Masking FcgammaR-Driven Cytokine Storm",
+        "triggerContextZh": "临床前外包 CRO 仅提交了标准 96 孔板液相 PBMC 细胞因子检测，结果显示直至 100 μg/mL 均无 IL-6/TNF-α 升高。然而将同一批次 AGN-401 置于 FcγRIIB 共培养体系或湿包被微孔板后，10 例供体中有 8 例在 0.25 μg/mL 即触发 >15 倍 IFN-γ 与 IL-6 飙升。",
+        "downstreamCascadeZh": "若盲目采信液相假阴性结果申报高起始剂量，不仅必遭 FDA IND Clinical Hold，一旦侥幸入组更可能在首例健康受试者引发危及生命的 3–4 级 CRS 与永久终止管线。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "如何跨不同 CRA 体系（液相 / 湿包被 / 干包被 / 细胞共培养）筛选出真正具人体预测力的 MABEL 浓度阈值？",
+          "clinicalBurdenSavedZh": "避免 6–9 个月 IND 临床暂停返工，防止首例严重 CRS 灾难。",
+          "residualRiskZh": "人源供体间细胞因子响应变异可达 10 倍，需覆盖至少 8–10 名供体并取第 10–25 百分位敏感供体阈值。"
+        },
+        "miniDecision": {
+          "promptZh": "面对液相 PBMC 阴性（>100 μg/mL）而 FcγRIIB 细胞共培养阳性（EC20 = 0.25 μg/mL）的剧烈反差，应如何定标 MABEL？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "承认液相体系对交联型激动剂存在结构性假阴性，以生理相关 FcγRIIB 细胞共培养及湿包被 CRA 的敏感供体 EC10–EC20 锚定 MABEL 并完整递交全套阴/阳性对照数据",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "直击激动单抗依赖体内 FcγR 交联激活的核心药理机制，既排除液相假阴性又避免粗糙干包被变性伪影，是 FDA/EMA 公认的黄金 CRA 实践（Finco et al. 2014）。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "把液相与共培养两套 EC20 取几何平均值（~5 μg/mL）作为折中 MABEL 浓度，试图平衡研发进度与安全边界",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 5 μg/mL 下生理交联风暴已被完全引爆（超 EC20 二十倍），拿假阴性结果去稀释真阳性信号在科学与监管上均绝对不可接受。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "仅在 IND 正文递交液相 PBMC 报告，把共培养探索数据归类为「未验证研究资料」不予上报",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "刻意隐瞒已知重要安全性信号严重违反 FDA 21 CFR 312 法规诚信红线，一经核查将导致全面临床暂停与监管信誉崩盘。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用 N = 10 健康供体平行测定湿包被、FcγRIIB 共培养及全血体系的 IL-6 / IFN-γ / TNF-α 剂量曲线，取最敏感生理体系第 25 百分位供体的 EC10（0.12 μg/mL）作为 MABEL 锚点，确保首剂人体 Cmax 不超过该阈值。",
+        "crossFunctionalAlignmentZh": "由定量药理与转化生物标志物联合毒理、法规召开 CRA 审评会，统一多格式 CRA 实验 SOP 与 IND 申报呈现模板。",
+        "referenceAnchor": "Stebbings et al. 2007 (PMID 17709549); Finco et al. 2014 (PMID 24412476)"
+      },
+      {
+        "issueId": "C87-ISS-2",
+        "stage": "Pre-IND / FIH",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高风险激动单抗 FIH 人群选择与伦理审查实践及 EMA 2017 FIH 指南推演。",
+        "titleZh": "激动单抗 FIH 究竟入组健康志愿者（HV）还是免疫/肿瘤患者？",
+        "titleEn": "Healthy Volunteers vs Patients Population Selection for Agonist mAb FIH",
+        "triggerContextZh": "临床运营希望在健康志愿者（HV）中开展 SAD 以在 4 个月内完成全部 6 个剂量组入组；但伦理委员会与安全部担忧：AGN-401 具有不可逆免疫放大潜力且伴随 B 细胞边缘化/血小板一过性下降，健康人无任何临床获益，是否允许入组 HV 产生激烈争议。",
+        "downstreamCascadeZh": "若盲目在 HV 中爬升至高激活剂量触发重度 AE，将被立即勒令停试重开患者队列；而若从 0.35 mg 极微剂量起就全部入组难治患者，又面临让患者长期暴露于无药效剂量层的伦理指责。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "如何定量界定健康志愿者安全封顶暴露（暴露上限）以及向患者人群无缝切换的剂量拐点？",
+          "clinicalBurdenSavedZh": "避免 HV 伦理审查驳回或患者在无效超低剂量队列耗尽宝贵入组资源。",
+          "residualRiskZh": "须提前在单一集成式 FIH 方案中写清 Part A（低剂量安全/PK）与 Part B（患者爬坡）的过渡门控。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 AGN-401 激动单抗的 FIH 受试人群选择与队列衔接，以下哪项策略最稳健？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持全部 6 个剂量组（直至 35 mg 强激活剂量）均在健康志愿者中完成，以便更快获得干净无合并用药干扰的线性 PK 数据",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "将无任何治疗获益的健康志愿者推向 RO > 80%、伴随显著细胞因子风暴与血液学毒性的高激动剂量，极易遭 IRB 与 FDA 联合否决。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "评估目标适应症风险获益：若属高风险肿瘤/免疫激活机制，直接采用患者人群入组，同时对前 2–3 个超低 MABEL 队列实施单患者/小队列加速半对数滴定并允许患者在确认安全后队列内递升（Intra-Patient Escalation）",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "既彻底规避让健康人承担高风险免疫激动毒性的伦理红线，又通过加速滴定与队列内递增大幅减少停留在亚治疗剂量的患者人数，是现代免疫激动剂 FIH 标杆设计！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "先在健康志愿者中只做一针 0.35 mg 单剂量留观，然后关闭试验重新申报一份全新的患者 Phase 1b IND",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "0.35 mg 处于极低浓度区极可能大部分时间点低于定量下限（BLQ），无法完整刻画 PK，再重起炉灶拆成两项试验白白浪费 6–8 个月。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过 PK/RO 模拟预测 0.35 / 1.0 / 3.0 mg 处于低 RO 区（<25%），设为 1–3 例加速队列并开放周期后队列内递升至已验证安全高剂量，≥9 mg 进入完整 6 例安全/PD 扩展评价。",
+        "crossFunctionalAlignmentZh": "临床医学、临床运营、法规与 PMx 联合与中心 IRB 及 FDA 对齐单方案两阶段衔接条款。",
+        "referenceAnchor": "EMA FIH Rev. 1 (2017, PMID 29451320); Shen et al. 2019 (PMID 30048046)"
+      },
+      {
+        "issueId": "C87-ISS-3",
+        "stage": "Phase 1",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自免疫激动剂与 TCE 单抗超低 MABEL 起始剂量下生物分析 LLOQ 不足与管壁吸附丢失的真实临床药理痛点。",
+        "titleZh": "0.35 mg 超低 MABEL 剂量下血药浓度逼近 LLOQ 且输液袋发生非特异性吸附",
+        "titleEn": "Near-LLOQ Plasma Exposure & IV Bag Adsorption Loss at 0.35 mg MABEL Dose",
+        "triggerContextZh": "当起始剂量从 35 mg 降至 0.35 mg 时，预期首剂 Cmax 仅 0.12 μg/mL（120 ng/mL），而原定常规单抗 ELISA 方法的定量下限（LLOQ）为 50 ng/mL，导致给药 48 小时后血药浓度即大面积 BLQ；更致命的是 CMC 模拟稀释试验发现：在 250 mL 生理盐水袋中配制 0.35 mg（仅 1.4 μg/mL）时，未加表面活性剂稀释液会令 45% 单抗吸附在 PVC 输液管壁上！",
+        "downstreamCascadeZh": "若未提前发现管壁吸附，实际进入首例患者体内的剂量虚低近半，制造虚假安全错觉；随后剂量爬升至 3–9 mg 管壁吸附饱和时，实际递送剂量会突然跳升近 2 倍引发意外毒性突袭！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Bioanalytical",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "超低 MABEL 队列需要怎样的 LLOQ 灵敏度与配药稀释缓冲液才能保证首剂真实暴露可测且爬坡无跳变？",
+          "clinicalBurdenSavedZh": "避免因吸附导致的虚假安全误判及高剂量意外 CRS 爆发，确保低剂量 PK/RO 完整可建模。",
+          "residualRiskZh": "须同步验证高敏配体结合法（MSD/Simoa）在低浓度区的精密度与基质干扰。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 0.35 mg 超低 MABEL 起始剂量的 LLOQ 盲区与 45% 输液袋吸附丢失，团队应采取哪项闭环措施？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "维持现有 50 ng/mL ELISA 与生理盐水稀释，在方案中注明前两个低剂量队列「仅供安全性观察、不纳入 PK 建模」",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白丢弃低剂量非线性 TMDD 关键窗口，且未能消除 45% 管壁吸附在后续队列突然饱和引发的暴露跳升隐患。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "把配药体积强行缩减至 5 mL 注射器快速静脉推注（Bolus），以减少接触管壁表面积",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "对高风险免疫激动剂改用快速静推会令瞬间局部峰值浓度急剧放大，严重违背慢速输注控峰与及时停泵止损的安全铁律。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "由 CMC 开发含 0.02% 聚山梨酯 80/缓冲液的专用静脉稀释稳定剂（回收率校验 95–105%）配合低吸附输液管路，同时将生物分析升级为高敏电化学发光法（LLOQ ≤ 1–5 ng/mL）联合全血 RO 实时互证",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "从药剂学与生物分析双端彻底堵死 MABEL 微剂量「打不准、测不到」的经典工业界暗坑，确保每一步爬坡均建立在真实可审计暴露之上！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "要求低剂量 0.35 mg 模拟输注全程（0–2h）回收率达 95%–105%，PK 生物分析 LLOQ 压至 ≤ 2 ng/mL（确保覆盖 Cmax 120 ng/mL 往下至少 5 个半衰期衰减段）。",
+        "crossFunctionalAlignmentZh": "CMC 制剂开发、生物分析与定量药理在 IND 放行前 6 周完成低浓度相容性与高敏分析验证闭环。",
+        "referenceAnchor": "ICH M10 Bioanalytical (2022); EMA FIH Rev. 1 (2017)"
+      },
+      {
+        "issueId": "C87-ISS-4",
+        "stage": "Phase 1",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自 CD40 / 4-1BB 等免疫激动剂临床中普遍存在的「钟形激活曲线（Bell-Shaped Dose-Response）」与高剂量耗竭现象。",
+        "titleZh": "爬坡至高剂量出现 CD40 激活「钟形下折」：不必盲目追逐 MTD",
+        "titleEn": "Bell-Shaped Agonist Activation at High Dose: Abandoning Classic MTD Pursuit",
+        "triggerContextZh": "Phase 1 爬坡顺利推进至 9 mg 与 20 mg 后，外周血 PD 生物标志物显示：9 mg 时 CD86+ 活化 B 细胞与 CXCL10 趋化因子达峰值（CD40 RO ≈ 60%），但升至 20 mg（RO > 90%）后活化信号反而回落 35% 且伴随更深的一过性血小板减少与转氨酶轻度升高。",
+        "downstreamCascadeZh": "若临床按传统肿瘤 3+3 思维继续强推至 35 mg 或 60 mg 寻找 MTD，不仅会诱发严重肝毒/CRS，更会落入激动剂「受体超饱和交联解耦（Hook Effect）」的低效高毒区间。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "如何借助三元交联复合物（Target-mAb-FcγRIIB）机制 QSP 模型锁定最佳生物有效剂量（OBD）而非盲追 MTD？",
+          "clinicalBurdenSavedZh": "避免高剂量肝毒/CRS 暂停及 Phase 2 选错高毒低效剂量的战略失误。",
+          "residualRiskZh": "需在 3 mg、9 mg 与 20 mg 队列开展随机回填（Backfill）验证肿瘤/组织局部 PD 激活与钟形峰值一致性。"
+        },
+        "miniDecision": {
+          "promptZh": "发现 9 mg 免疫激活 PD 优于 20 mg 且毒性更低时，PMx 应如何引导 Phase 1 剂量终止与 Phase 2 选量？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "结合三元交联机制模型解释高浓度「钩状下折（Hook Effect）」，主动停止无意义的 MTD 追逐，在 3 mg 与 9 mg（及可选 15 mg）启动随机 PD 回填扩展以确立最佳生物有效剂量（OBD）",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "激动单抗的二价/FcγR 三元交联在超高游离抗体浓度下必然形成无活性二元复合物导致钟形效应；及时转向 OBD 随机对比完全契合现代 FDA 剂量优化哲学！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "无视 PD 信号下折，按传统 3+3 规则继续爬坡至 35 mg 与 60 mg 直到打满 2/6 DLT 确定正式 MTD",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "把患者暴露在药理活性已下降、肝毒与 CRS 陡升的过高剂量区，既不道德又会选出最差的 RP2D。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "仅凭 9 mg 队列的 3 名患者单点数据直接锁死 9 mg 为唯一 Phase 3 剂量，不再做任何剂量回填比较",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "仅 N=3 的外周 PD 数据变异度极大，缺乏随机多剂量对比难以通过 FDA EOP1/EOP2 剂量优化审评。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建 Target-mAb-FcγRIIB 三元复合物 QSP 模型拟合 0.35–20 mg 全队列 PK/RO/CXCL10 数据，锁定三元复合物峰值对应暴露区间，并在 3 mg vs 9 mg 各回填 N=12–15 例确认 OBD。",
+        "crossFunctionalAlignmentZh": "PMx 联合临床、转化医学与统计在 SRC 阶段性总结会上正式冻结高剂量爬坡，转向双剂量 OBD 优化队列。",
+        "referenceAnchor": "FDA Project Optimus (2024); ICH M15 (2026)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何定量整合多格式人源 CRA、CD40 结合亲和力与食蟹猴 FcγRIIB 8 倍敏化差锁定安全 FIH 起点？",
+        "clinicalBurdenReducedZh": "一次通过 FDA 30 天 IND 审评，避免 6–9 个月 Clinical Hold 及首例严重 CRS 灾难",
+        "dataInputsAndAssumptionsZh": "核心输入：10 例供体 FcγRIIB 共培养/湿包被 CRA 浓度-细胞因子曲线、人/猴 CD40 与 FcγRIIB KD、人体 V1=3.0 L 预测值；假设首剂瞬时分布至中央血浆室。",
+        "ichM15CredibilityRiskZh": "属高监管影响（直接决定首例人体安全起点），须提供完整供体原始曲线、阴/阳性对照校验与参数最坏情形敏感性边界。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "从 0.35 mg 超低 MABEL 起点出发，如何设计混合加速滴定方案以最小患者数安全抵达有效暴露窗？",
+        "clinicalBurdenReducedZh": "较传统每档 2 倍 6–8 例慢爬节省 5 个队列与 >12 个月开发时间",
+        "dataInputsAndAssumptionsZh": "核心输入：预测非线性/线性 PK 与 RO 爬坡轨迹、CRS 发生概率曲线；模拟 1,000 次虚拟 FIH 试验评估半对数加速切 BOIN 的 DLT 发生率与抵达 OBD 所需人数。",
+        "ichM15CredibilityRiskZh": "属中-高监管影响，需在方案中写死自动降级触发条件（任意 Grade ≥2 CRS 或 RO > 25% 即转标准爬坡）及 SRC 实测 PK 审核规则。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "随着高剂量进入三元复合物钟形折返区，如何联合 PK/RO 与外周 PD 锁定最佳生物有效剂量（OBD）？",
+        "clinicalBurdenReducedZh": "提前终止无益的 MTD 爬坡，以随机双剂量回填（3 mg vs 9 mg）一次锁定 Phase 2 剂量",
+        "dataInputsAndAssumptionsZh": "核心输入：FIH 密集高敏 PK（LLOQ ≤ 2 ng/mL）、全血 CD40 RO 流式数据及 CXCL10/CD86 纵向 PD；构建简化三元复合物 PK-PD 模型。",
+        "ichM15CredibilityRiskZh": "属中等监管影响，须配合 VPC 校验及多剂量随机临床数据互证。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your revised 0.35 mg starting dose relies on an FcgammaRIIB co-culture CRA EC10 of 0.12 ug/mL. Justify why dry-coated solid-phase CRA (which showed lower activation thresholds in historical literature) was not used to set an even lower starting dose, and clarify your escalation stopping triggers.",
+        "reviewerConcernZh": "FDA 审评员核查申办方是否人为挑选了「较宽松」的 CRA 体系，并严审实时爬坡停药护栏。",
+        "rebuttalStrategyZh": "呈递平行对照实验数据证明：干包被在微孔板风干过程中导致同型对照 IgG1 也出现非特异性蛋白聚体与本底激活，不具生理可译性；而湿包被与人 FcγRIIB 表达细胞共培养精准重现体内交联微环境，且在 0.35 mg 下即便以最敏感第 10 百分位供体衡量亦处于 EC10 以下（峰值 RO ≈ 11%）；同时在方案写入 48h 哨兵与 IL-6 > 5× 基线即降级爬坡硬规则。",
+        "fallbackPlanZh": "若 FDA 仍要求更强保守边际，可将首队列小幅下调至 0.15 mg IV（半对数多设 1 个单例哨兵微队列），仅增加 3 周即可满足审评诉求。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "In accordance with the EMA 2017 FIH Guideline, specify how real-time PK and cytokine data from Cohort N will be quantitatively compared against pre-defined exposure and PD caps prior to initiating Cohort N+1.",
+        "reviewerConcernZh": "EMA 严查是否彻底杜绝「仅看临床无 AE 就盲爬」，要求每次 SRC 爬坡前必审实测 PK 与 PD/细胞因子。",
+        "rebuttalStrategyZh": "在 SRC 章程中明确规定：每队列必须至少获取 72 小时实测血药浓度（高敏 ECL 法 48 小时快速出数）、6h/24h/48h 细胞因子谱及全血 CD40 RO 实测值，由 PMx 实时更新 PopPK/RO 预测并与食蟹猴 NOAEL Cmax 1/10 安全上限及目标 PD 平台比对，签发书面放行备忘录后方可启动下一队列哨兵给药。",
+        "fallbackPlanZh": "如遇生物分析实验室周转延迟，预设以验证过的全血 24h CD40 RO 流式与临床急诊 IL-6/CRP 快检作为联合门控，同时确保 7 天内补齐完整 PK 复核。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Explain how the human-to-cynomolgus 8-fold FcgammaRIIB crosslinking potency difference was quantified and whether Chinese genetic polymorphisms in FCGR2B affect CRS sensitivity.",
+        "reviewerConcernZh": "NMPA 审评高度关注种族特异性 FcγR 基因多态性对激动型单抗 CRS 风险及 MABEL 起始剂量的影响。",
+        "rebuttalStrategyZh": "展示人源与食蟹猴 FcγRIIB 表面等离子共振（SPR）结合与报告基因 EC50 平行比对数据，并补充亚裔健康供体全血 CRA 亚组验证，证实 FCGR2B 常见多态性未令 EC10 偏离 >2 倍，0.35 mg 起始剂量对亚裔与高加索人群同等安全。",
+        "fallbackPlanZh": "在中国中心首队列入组时同步执行 1+1 48 小时哨兵观察并采集 FCGR2B 基因分型用于探索性安全协变量分析。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "AGN401-101: First-in-Human, Open-Label, MABEL-Anchored Dose-Escalation Study with Sentinel Dosing and OBD Backfill Cohorts",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "以生理交联 CRA 锚定的 0.35 mg MABEL 为起点，通过强制哨兵观察与实时 PK/RO/细胞因子门控安全探索 AGN-401 的安全性、非线性 PK、CD40 受体占有率及最佳生物有效剂量（OBD）。",
+      "designSummaryZh": "两部分无缝设计：Part 1 爬坡阶段（0.35 → 1.0 → 3.0 → 9.0 → 20.0 mg IV 2h 输注 Q3W），前 3 个低 RO 队列采用加速半对数递增（1+1 哨兵观察 48h，满触发条件立即转标准 BOIN 队列）；Part 2 在最具激活潜力的 2 个剂量水平（3 mg vs 9 mg）开展随机 OBD 回填扩展。",
+      "cohortsAndSampleSizeZh": "Part 1 约 24–30 例（低剂量加速每组 3 例，高剂量每组 6 例）；Part 2 随机回填每组 12–15 例（总样本量约 50–60 例）。",
+      "pkSamplingAndBioanalysisZh": "高敏 ECL 法测定血清游离 AGN-401（LLOQ = 2 ng/mL），采用含 0.02% PS80 专用低吸附输液管路（回收率 95–105%）；C1D1 密集采血（输注前、输注末、4h、8h、24h、48h、72h、D8、D15、D22），同步检测 0/2/6/24/48h 细胞因子谱（IL-6/IFN-γ/TNF-α）及全血 CD40 RO。",
+      "goNoGoCriteriaZh": "Go：在安全耐受暴露内实现外周与组织靶点 CD40 显著免疫活化（CXCL10/CD86 上调 ≥3 倍）且 ≥Grade 3 CRS 发生率 <10%，成功锁定明确 OBD；No-Go：在未见临床相关免疫活化前即出现不可控重度 CRS 或持续性 ≥Grade 3 肝毒性。",
+      "timelineAndCostImpactZh": "总入组与 OBD 读出约 15 个月；相较硬闯 NOAEL/60 引发 IND Clinical Hold 及被迫返工，净省 6–9 个月并彻底避免 TGN1412 式毁灭性临床安全事件。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C87-1",
+      "title": "Suntharalingam G, Perry MR, Ward S, et al. Cytokine storm in a phase 1 trial of the anti-CD28 monoclonal antibody TGN1412. N Engl J Med. 2006;355(10):1018-1028",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2006,
+      "identifier": "PMID 16908486",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16908486/"
+    },
+    {
+      "id": "CIT-C87-2",
+      "title": "Stebbings R, Findlay L, Edwards C, et al. 'Cytokine storm' in the phase I trial of monoclonal antibody TGN1412: better understanding the causes to improve preclinical testing of immunotherapeutics. J Immunol. 2007;179(5):3325-3331",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of Immunology",
+      "year": 2007,
+      "identifier": "PMID 17709549",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17709549/"
+    },
+    {
+      "id": "CIT-C87-3",
+      "title": "Finco D, Grimaldi C, Fort M, et al. Cytokine release assays: current practices and future directions. Cytokine. 2014;66(2):143-155",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Cytokine",
+      "year": 2014,
+      "identifier": "PMID 24412476",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24412476/"
+    },
+    {
+      "id": "CIT-C87-4",
+      "title": "U.S. FDA Guidance for Industry: Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2005,
+      "identifier": "FDA FIH 2005",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

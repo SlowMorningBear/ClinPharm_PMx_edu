@@ -574,6 +574,50 @@ def verify_pulmonary_oip_py(inp):
     return {"lung_f_pct": lung_f, "cmax_blk": cmax_b, "auc_blk": auc_b, "gi_pct": ((auc_u - auc_b) / auc_u) * 100.0}
 
 
+def verify_fih_start_dose_py(inp):
+    km = {"RAT": 6.0, "DOG": 20.0, "CYNO": 12.0}[inp["toxSpecies"]]
+    hed = inp["noaelOrStd10_mgKg"] * (km / 37.0) * 60.0
+    mrsd = hed / inp["safetyFactor"]
+    s9 = hed / (10.0 if inp["toxSpecies"] == "RAT" else 6.0)
+    eff_nm = inp["humanEc20_nM"] / inp["humanVsToxAffinityRatio"]
+    mabel = max(0.001, ((eff_nm * inp["mw_Da"]) / 1e9) * inp["predHumanCl_Lhr"] * 24.0)
+    return {"hed": hed, "mrsd": mrsd, "s9": s9, "mabel": mabel}
+
+
+def verify_human_pk_ivive_py(inp):
+    wts = [0.25, 5.0, 10.0]
+    cls = [inp["ratCl_mLminKg"] * 0.25, inp["cynoCl_mLminKg"] * 5.0, inp["dogCl_mLminKg"] * 10.0]
+    def ols(xs, ys):
+        lx = [math.log(v) for v in xs]
+        ly = [math.log(v) for v in ys]
+        mx, my = sum(lx) / 3.0, sum(ly) / 3.0
+        b = sum((x - mx) * (y - my) for x, y in zip(lx, ly)) / sum((x - mx) ** 2 for x in lx)
+        a = math.exp(my - b * mx)
+        return a, b
+    a, b = ols(wts, cls)
+    simple_cl = (a * (70.0 ** b) * 60.0) / 1000.0
+    cyno_fu = (inp["cynoCl_mLminKg"] * 5.0 * ((70.0 / 5.0) ** 0.75) * inp["fuHumanToCynoRatio"] * 60.0) / 1000.0
+    cl_int = inp["hepClint_uLmin1e6"] * 1e-6 * 216000.0 * 60.0
+    ivive = (90.0 * 0.15 * cl_int) / (90.0 + 0.15 * cl_int)
+    ao_true = (90.0 * 0.15 * cl_int * (1.0 + 2.2 * inp["nonCypAoFraction"])) / (90.0 + 0.15 * cl_int * (1.0 + 2.2 * inp["nonCypAoFraction"]))
+    return {"b": b, "simple_cl": simple_cl, "cyno_fu": cyno_fu, "ivive": ivive, "ao_true": ao_true}
+
+
+def verify_fih_sad_mad_py(inp):
+    ke = math.log(2.0) / inp["halfLife_hr"]
+    rac = 1.0 / (1.0 - math.exp(-ke * inp["dosingInterval_hr"]))
+    c4_dose = inp["startDose_mg"] * 8.0
+    c4_mad = 1.8 * (c4_dose ** inp["powerBeta"]) * rac
+    return {"rac": rac, "c4_mad": c4_mad}
+
+
+def verify_fih_safety_mist_py(inp):
+    cu = inp["humanCmaxTotal_uM"] * inp["fuHuman"]
+    margin = inp["hergIc50_uM"] / cu
+    shift = inp["fuHuman"] / inp["fuToxSpecies"]
+    return {"cu": cu, "margin": margin, "shift": shift}
+
+
 def main():
     test_vectors = {
         "tce": {
@@ -723,6 +767,23 @@ def main():
             "mmad_um": 3.2, "pifr_Lmin": 60.0, "dissolutionRate_perHr": 0.35,
             "mccRate_perHr": 0.35, "oralBioavailabilityPct": 20.0, "charcoalBlock": True,
         },
+        "fih_dose": {
+            "modalityMode": "HIGH_RISK_BIOLOGIC", "toxSpecies": "CYNO", "noaelOrStd10_mgKg": 10.0,
+            "safetyFactor": 10.0, "humanEc20_nM": 0.2, "humanVsToxAffinityRatio": 5.0,
+            "predHumanCl_Lhr": 0.015, "mw_Da": 150000.0,
+        },
+        "pk_pred": {
+            "ratCl_mLminKg": 20.0, "dogCl_mLminKg": 18.0, "cynoCl_mLminKg": 14.0,
+            "fuHumanToCynoRatio": 1.2, "hepClint_uLmin1e6": 22.0, "nonCypAoFraction": 0.45,
+        },
+        "sad_mad": {
+            "startDose_mg": 10.0, "escalationScheme": "TWO_FOLD_STANDARD",
+            "powerBeta": 1.35, "halfLife_hr": 24.0, "dosingInterval_hr": 24.0, "noaelAucCap_ugHrMl": 350.0,
+        },
+        "fih_mist": {
+            "hergIc50_uM": 8.0, "humanCmaxTotal_uM": 3.5, "fuHuman": 0.12,
+            "fuToxSpecies": 0.04, "metabolitePctHumanAuc": 16.0, "animalToHumanMetabRatio": 0.25,
+        },
     }
 
     ts_runner = f"""
@@ -764,6 +825,10 @@ import {{
   simulateNeonatalOntogeny,
   simulateVaccinePersistence,
   simulatePulmonaryOipPbbm,
+  evaluateFihStartingDose,
+  simulateHumanPkPrediction,
+  simulateFihSadMadEscalation,
+  evaluateFihSafetyAndMist,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
@@ -805,6 +870,10 @@ console.log(JSON.stringify({{
   neonate: simulateNeonatalOntogeny(v.neonate),
   vaccine: simulateVaccinePersistence(v.vaccine),
   oip: simulatePulmonaryOipPbbm(v.oip),
+  fih_dose: evaluateFihStartingDose(v.fih_dose),
+  pk_pred: simulateHumanPkPrediction(v.pk_pred),
+  sad_mad: simulateFihSadMadEscalation(v.sad_mad),
+  fih_mist: evaluateFihSafetyAndMist(v.fih_mist),
 }}));
 """
     proc = subprocess.run(["npx", "tsx", "-e", ts_runner], capture_output=True, text=True, check=True)
@@ -999,6 +1068,28 @@ console.log(JSON.stringify({{
     checks.append(("73. Pulmonary OIP Charcoal-Block AUC24 (pg*hr/mL)", ts_out["oip"]["auc24_pgHrML"], py_oip["auc_blk"], 1.5))
     checks.append(("74. Pulmonary OIP Unblocked Swallowed GI Contribution (%)", ts_out["oip"]["giContributionPct"], py_oip["gi_pct"], 0.2))
 
+    # 37. FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / MABEL)
+    py_fd = verify_fih_start_dose_py(test_vectors["fih_dose"])
+    checks.append(("75. FIH Starting Dose Cyno HED (mg)", ts_out["fih_dose"]["hed_mg"], py_fd["hed"], 0.05))
+    checks.append(("76. FIH Starting Dose ICH S9 1/6 HNSTD (mg)", ts_out["fih_dose"]["ichS9Dose_mg"], py_fd["s9"], 0.05))
+    checks.append(("77. FIH Starting Dose MABEL EC20 (mg)", ts_out["fih_dose"]["mabelDose_mg"], py_fd["mabel"], 0.002))
+
+    # 38. Human PK Prediction (Allometry / Cyno fu / IVIVE-AO)
+    py_pkp = verify_human_pk_ivive_py(test_vectors["pk_pred"])
+    checks.append(("78. Human PK Allometric Exponent b", ts_out["pk_pred"]["allometricExponentB"], py_pkp["b"], 0.02))
+    checks.append(("79. Human PK Cyno fu-Scaled CL (L/hr)", ts_out["pk_pred"]["cynoFuScaledCl_Lhr"], py_pkp["cyno_fu"], 0.1))
+    checks.append(("80. Human PK AO-Adjusted True IVIVE CL (L/hr)", ts_out["pk_pred"]["aoAdjustedTrueCl_Lhr"], py_pkp["ao_true"], 0.1))
+
+    # 39. FIH SAD/MAD Escalation & Exposure Cap
+    py_sm = verify_fih_sad_mad_py(test_vectors["sad_mad"])
+    checks.append(("81. FIH MAD Theoretical Accumulation Ratio R_ac", ts_out["sad_mad"]["accumulationRatioRac"], py_sm["rac"], 0.02))
+    checks.append(("82. FIH Cohort 4 Supra-Proportional MAD AUC_ss", ts_out["sad_mad"]["cohorts"][3]["madAucSs"], py_sm["c4_mad"], 0.5))
+
+    # 40. Pre-IND Safety Margin (Redfern hERG 30x, fu Shift & MIST)
+    py_mist = verify_fih_safety_mist_py(test_vectors["fih_mist"])
+    checks.append(("83. Pre-IND Redfern hERG Safety Margin (x)", ts_out["fih_mist"]["hergSafetyMargin"], py_mist["margin"], 0.15))
+    checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.02))
+
     failed = 0
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
@@ -1011,7 +1102,7 @@ console.log(JSON.stringify({{
     if failed > 0:
         print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 36/36 simulators PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 40/40 simulators PASSED!")
 
 
 if __name__ == "__main__":

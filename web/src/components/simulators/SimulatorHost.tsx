@@ -44,6 +44,12 @@ import {
   PulmonaryOipPbbmSimulator,
   VaccinePersistenceSimulator,
 } from './FrontierPmxSimulatorsPack';
+import {
+  FihSadMadEscalationSimulator,
+  FihSafetyMistSimulator,
+  FihStartingDoseSimulator,
+  HumanPkPredictionSimulator,
+} from './FihFrontierSimulatorsPack';
 
 export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
   switch (type) {
@@ -119,5 +125,13 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
       return <VaccinePersistenceSimulator />;
     case 'pulmonary_oip_pbbm':
       return <PulmonaryOipPbbmSimulator />;
+    case 'fih_starting_dose_translator':
+      return <FihStartingDoseSimulator />;
+    case 'human_pk_ivive_allometry':
+      return <HumanPkPredictionSimulator />;
+    case 'fih_sad_mad_escalation':
+      return <FihSadMadEscalationSimulator />;
+    case 'fih_safety_margin_mist':
+      return <FihSafetyMistSimulator />;
   }
 };

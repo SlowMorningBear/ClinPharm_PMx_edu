@@ -1,0 +1,546 @@
+{
+  "id": "C97",
+  "order": 97,
+  "wave": 15,
+  "titleZh": "口服大环肽/GLP-1 受体激动剂 FIH 首次人体：超低吸收窗、促渗剂（SNAC）配比探索与早期多步胃肠道耐受滴定（Titration）爬坡",
+  "titleEn": "Oral Macrocyclic Peptide / GLP-1R Agonist First-in-Human Design: Ultra-Low Absorption Window, SNAC Ratio Optimization & Early Multi-Step GI Tolerability Titration",
+  "subtitleZh": "长半衰期口服酰化 GLP-1R 激动肽 OGP-970（预测人 t1/2 ≈ 144 小时，绝对口服生物利用度仅 ~0.6%–1.0%）即将迈入健康人/超重受试者 FIH SAD/MAD：单次无滴定给高剂量立即触发剧烈恶心呕吐（急性 GI DLT），而 144 小时超长半衰期令每日固定高剂量连续给药产生近 9 倍稳态蓄积（R_ac ≈ 9×）；与此同时，促渗剂 SNAC 用量（150 vs 300 vs 600 mg）呈非单调胃局部吸收窗——如何操盘 FIH 方案，一举攻克 SNAC 配比优选与早期阶梯滴定耐受难题？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Cardiometabolic",
+  "functionalGroups": [
+    "CMC / Biopharmaceutics",
+    "Clinical Development (MD)",
+    "Clinical Operations",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Pre-IND / FIH",
+    "Oral GLP-1 Peptide",
+    "SNAC Permeation Enhancer",
+    "GI Tolerability Titration",
+    "Ultra-Low Bioavailability",
+    "Long Half-Life Accumulation"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的长半衰期口服 GLP-1R 激动肽 OGP-970 及其 Pre-IND / FIH 阶段 SNAC 促渗配比探索与多步 GI 滴定方案设计为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 SNAC 介导胃黏膜跨细胞吸收机理（Buckley et al., Sci Transl Med 2018, PMID 30429357）、口服司美格鲁肽 FIH SAD/MAD 临床药理实证（Granhall et al., Clin Pharmacokinet 2019, PMID 30565096）、临床群体 PK 汇总（Overgaard et al., Clin Pharmacokinet 2021, PMID 33969456）及给药条件影响研究（Bækdal et al., Diabetes Ther 2021, PMID 34080123）均为已验证同行评审文献。",
+  "learningObjectivesZh": [
+    "深刻剖析口服多肽 + 促渗剂 SNAC 首次人体（FIH）区别于常规小分子的三大生物药剂学与药效学特征：超低绝对生物利用度（F ≈ 0.5%–1.0%）伴极高个体内变异、SNAC 胃局部 pH 缓冲与膜流动性非单调配比窗口、以及进食/大口饮水对局部吸收微环境的毁灭性稀释效应。",
+    "掌握长半衰期 GLP-1R 激动剂（t1/2 ≈ 144h，每日一次 R_ac ≈ 9×）的 FIH MAD 爬坡破局策略：理解为何直接固定高剂量爬坡必然因急性脑干/迷走神经恶心呕吐（GI DLT）提前触顶夭折，必须自 MAD 阶段即引入「受试者内多步阶梯滴定（Intra-Subject Stepwise Titration）」诱导胃肠道快速耐受（Tachyphylaxis），平稳推升至目标减重/降糖稳态暴露。",
+    "学会在集成式 FIH SAD/MAD 方案中同步嵌入 SNAC 剂量矩阵优选（如固定 API 对比 150/300/600 mg SNAC）、Cohort 1 即严格标准化的「≤120 mL 清水 + ≥30 分钟餐前空腹 SOP」及 28–42 天长洗脱 PK 采样窗，为后续 Phase 2 一步锁死商业制剂底座。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Cardiometabolic Clinical Development & Biopharmaceutics Joint Lead",
+    "recipient": "Principal Pharmacometrician, Clinical Pharmacology VP, Formulation Director, Clinical Operations Head",
+    "subject": "OGP-970 Pre-IND / FIH Protocol Design: Standard Fixed-Dose SAD/MAD vs Adaptive SNAC Ratio Exploration + Multi-Step GI Titration MAD?",
+    "timestamp": "Mon 1:30 PM EST • FIH Protocol Freeze",
+    "urgencyTag": "FIH Titration & SNAC Matrix",
+    "bodyEn": "Team,\n\nOGP-970 is our oral acylated macrocyclic GLP-1R agonist peptide (MW 4.1 kDa, albumin-bound plasma t1/2 ≈ 144 hr in NHP scaling; predicted human oral bioavailability F ≈ 0.5%–1.0% when co-formulated with sodium N-[8-(2-hydroxybenzoyl)amino]caprylate [SNAC]).\n\nThree Interlocking FIH Challenges Threaten Our Study:\n1. Non-Monotonic SNAC Absorption Window: In beagle dogs, 300 mg SNAC boosted OGP-970 oral exposure 12-fold vs unenhanced tablet (by locally buffering gastric pH around the eroding tablet to block pepsin and transiently increasing transcellular gastric permeability). Yet jumping to 600 mg SNAC gave NO additional F gain while increasing mild gastric irritation — and CMC hasn't proven whether human optimal SNAC load is 150, 300, or 450 mg!\n2. Acute GLP-1 GI Tolerability Wall vs 9× Accumulation: Because plasma t1/2 is ~144 hr (6 days), daily QD dosing accumulates nearly 9-fold at steady state (R_ac ≈ 9.1×), taking 3–4 weeks to reach steady state! Worse, GLP-1R activation exhibits sharp acute nausea/vomiting in drug-naive subjects when peak plasma concentration rises too fast — meaning a classic fixed-dose 14-day MAD jumping straight to 20–40 mg QD will hit 70% vomiting DLT on Day 3–5 long before reaching target steady-state weight-loss exposure!\n3. Dosing Condition Chaos Risk: If Phase 1 CRU nurses hand out standard 240 mL cups of water or serve breakfast 15 minutes post-dose, local gastric SNAC concentration gets diluted and >60% of PK profiles will crash into BLQ!\n\nHow should Clinical Pharmacology & Pharmacometrics design the FIH SAD/MAD protocol to crack SNAC optimization, ultra-low F variability, and GI tolerability in one decisive study?",
+    "walkthroughZh": "代谢赛道重磅口服酰化 GLP-1R 激动肽 OGP-970（半衰期长达 144 小时，绝对口服生物利用度仅 0.5%–1.0%）即将启动 FIH，却一脚踩进三重连锁陷阱：① 促渗剂 SNAC 存在「过少全 BLQ、过多刺激胃却不增吸」的非单调局部胃微环境窗口，人源最佳 SNAC 用量未定；② 144 小时超长半衰期令每日给药稳态蓄积高达 9 倍，且未经滴定的初治受试者一旦直接吞服高剂量，第 3–5 天就会爆发 70% 急性呕吐 DLT 迫使爬坡腰斩；③ 只要 I 期病房顺手递上一大杯 240 mL 水或 15 分钟后吃早饭，局部 SNAC 被冲淡，整组血药浓度直接归零！定量药理必须把「严格空腹饮水 SOP + SAD SNAC 配比矩阵 + MAD 多步阶梯滴定」三位一体焊死进 FIH 主方案！",
+    "assetProfile": [
+      {
+        "label": "Asset & PK Kinetics",
+        "value": "OGP-970 (Oral Acylated GLP-1R Peptide, 4.1 kDa) • Predicted human t1/2 ≈ 144 hr (QD steady-state R_ac ≈ 9.1×)"
+      },
+      {
+        "label": "Ultra-Low F & SNAC Window",
+        "value": "Oral F ≈ 0.5%–1.0% (single-dose CV ~65%–80%) • Gastric transcellular permeation via SNAC (150 vs 300 vs 450 mg)"
+      },
+      {
+        "label": "GI Tolerability Tachyphylaxis",
+        "value": "Rapid initial Cmax spike triggers nausea/vomiting DLT; stepwise 1–2 wk escalation builds central GLP-1 tolerance"
+      },
+      {
+        "label": "Dosing Condition Sensitivity",
+        "value": "Requires overnight fast, <=120 mL (4 oz) plain water, and >=30 min post-dose fast from SAD Cohort 1"
+      },
+      {
+        "label": "GLP Tox Safety Margin",
+        "value": "Cyno 28-day GLP NOAEL provides wide systemic AUC margin (primary clinical ceiling is GI tolerability, not organ tox)"
+      },
+      {
+        "label": "Clinical Benchmark",
+        "value": "Oral Semaglutide / Rybelsus (Buckley 2018; Granhall 2019 FIH SAD/MAD titration; Overgaard 2021)"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "针对超低吸收窗、SNAC 配比未定、144 小时超长蓄积（R_ac ≈ 9×）及急性胃肠道呕吐墙，定量药理应在 FIH 方案冻结会上主导哪一项综合设计策略？",
+    "stakeholders": [
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "VP, Oral Peptide Formulation & Biopharmaceutics",
+        "quoteEn": "SNAC works in a razor-thin physical zone right where the tablet erodes on the gastric mucosa! We can't guess whether 150, 300, or 450 mg SNAC maximizes human bioavailability from dog stomachs alone — we need a rapid SAD SNAC-ratio exploration arm before freezing our MAD and Phase 2 tablet!",
+        "subtextZh": "制剂 VP 迫切需要在 SAD 阶段就把人胃最佳 SNAC 配比测出来，以免整个 MAD 和 Phase 2 用了次优片剂白白损失一半生物利用度。",
+        "validConcernZh": "狗胃酸 pH 与排空动力学与人类存在显著差异，SNAC 最优质量必须经人体实测锁定。",
+        "blindSpotZh": "若同时盲目交叉测试 10 种 SNAC × API 组合会令 SAD 臃肿拖延半年；仅需在单剂耐受良好的中间 API 档位设 3 个 SNAC 梯度（150/300/450 mg）即可快速一锤定音。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP, Metabolic Clinical Development",
+        "quoteEn": "If we run a standard 14-day fixed-dose MAD starting straight at 20 mg QD, healthy volunteers will vomit nonstop by Day 4 and SRC will declare 10 mg the MTD — killing our chance to ever test competitive obesity exposures! We MUST build intra-subject stepwise titration directly into MAD so subjects develop GI tachyphylaxis on the way up!",
+        "subtextZh": "代谢临床 VP 深谙 GLP-1 胃肠道耐受规律：不滴定硬上高剂量必然把 MTD 误判在极低无效区，葬送减重管线竞争力！",
+        "validConcernZh": "由于半衰期长达 6 天，固定 14 天给药不仅未达稳态，更来不及完成多步耐受滴定。",
+        "blindSpotZh": "需要定量药理通过 PK–GI 耐受性半机理模型精确算出每步滴定的跨度（如 3 → 7 → 14 → 28 mg）与停留天数（7–14 天/步），平衡总研究周期与呕吐控制率。"
+      },
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "Director, Phase 1 Clinical Operations",
+        "quoteEn": "Wait — extending MAD from 14 days to 6–8 weeks for multi-step titration plus 35-day PK washout follow-up increases CRU confinement costs! Also, restricting volunteers to 120 mL water and strict 30-minute post-dose fasting requires intense bedside nursing oversight.",
+        "subtextZh": "临床运营担忧长周期滴定住院成本、35 天长洗脱随访及严格饮水/禁食护理复杂度。",
+        "validConcernZh": "144 小时半衰期意味着完整估算单剂 AUC_inf 至少需采血至第 28–35 天，且病房服药规范必须高度可执行。",
+        "blindSpotZh": "采用「前序滴定阶段门诊日服/远程视频督导 + 关键稳态 PK 日短期入住 CRU」的混合模式，既能完美落实 6–8 周多步滴定，又能把病房成本压降 50%！"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：在集成式 FIH 自 Cohort 1 起锁死「空腹 + ≤120 mL 水 + ≥30 分钟餐前等待」SOP，于 SAD 中间档嵌入 150/300/450 mg SNAC 配比优选与 35 天长洗脱 PK，锁定片剂后无缝转入 6–8 周受试者内多步阶梯滴定 MAD 以平稳跨越急性呕吐墙并验证减重目标暴露",
+        "summaryZh": "口服 GLP-1 促渗多肽 FIH 终极打法：① 从 Cohort 1 锁死 ≤120 mL 水与 ≥30 分钟空腹规程，杜绝 60% 曲线掉进 BLQ；② SAD 内嵌精简 3 档 SNAC 优选矩阵，28–35 天充分采血准确捕获 144h 长半衰期；③ MAD 用 6–8 周多步阶梯滴定（模拟口服司美格鲁肽 Granhall 2019 成功先例）优雅绕过急性恶心呕吐墙，同时利用 144h 超长半衰期多日蓄积把 75% 单日吸收变异平抑至稳态 <25%，一站式验证减重暴露上限！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "高度契合 FDA 2022 生物利用度/食物效应指南、EMA 2017 实时 PK 驱动爬坡框架及 Rybelsus（NDA 213051）已验证临床药理开发路径。",
+        "scientificCritiqueZh": "同时驯服口服促渗肽的三大猛兽：以 SNAC 梯度锁定吸收峰值、以多步滴定诱导脑干 GLP-1 耐受性避免假性低 MTD、以 144h 长半衰期蓄积平滑超低 F 引发的单日超高变异。",
+        "crossFunctionalImpactZh": "结合「混合门诊滴定 + 关键稳态日入住 CRU」巧妙化解运营成本痛点，一次性输出 Phase 2 商业片剂配比与最优滴定爬坡表！"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：坚持采用标准小分子 14 天固定剂量平行 MAD 方案（直接按 5 / 10 / 20 / 40 mg QD 固定给药 14 天，不做任何受试者内滴定），统一锁死 300 mg 狗实验 SNAC 剂量并沿用常规 240 mL 饮水标准以简化病房操作与压缩 I 期周期",
+        "summaryZh": "无视口服促渗肽与长半衰期 GLP-1 的独特机理，强行照搬常规小分子 14 天固定剂量 MAD 与 240 mL 饮水习惯。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "240 mL 大口饮水冲淡局部 SNAC 微环境令暴露暴跌 ~45% 且 BLQ 频发；而在未经滴定的 20–40 mg 固定剂量组第 3–5 天即爆发剧烈呕吐 DLT，迫使试验在极低暴露处错误宣判 MTD 终止。",
+        "scientificCritiqueZh": "144 小时半衰期给药 14 天连稳态（需 24–30 天）都未达到，既误估真实蓄积比 R_ac，又彻底错失人源最佳 SNAC 配比优化窗口。",
+        "crossFunctionalImpactZh": "产品被迫在 Phase 2 前重新回炉补做滴定 I 期与制剂优选，净延误 12–15 个月。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：为避开超低 0.7% 生物利用度与呕吐风险，直接在 FIH 阶段把所有片剂的 SNAC 含量暴力拉升至 1,200 mg（4 倍常规量）试图强行把口服 F 推到 5%，同时在健康人 SAD 第一队列起同步允许患者随高脂早餐服药以提高胃肠舒适度",
+        "summaryZh": "误以为 SNAC 越多吸收越高、且照搬常规小分子「餐后服药减缓胃刺激」习惯，彻底逆反胃部局部促渗吸收机制。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "1,200 mg SNAC 超出既往人类临床最大安全验证日剂量（需额外补做高剂量赋形剂独立毒理），且餐后服药会令食物彻底阻隔片剂与胃黏膜接触，暴露暴跌 >90% 全线 BLQ。",
+        "scientificCritiqueZh": "SNAC 促渗呈明显非单调倒 U 型窗口，过高剂量不仅引起渗透压刺激与胃胀恶心，反而干扰片剂局部侵蚀界面导致生物利用度不升反降。",
+        "crossFunctionalImpactZh": "毒理、CMC 与法规三方均会亮起红灯，整个 FIH 试验将颗粒无收。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：在 FIH 阶段完全放弃口服片剂与 SNAC 探索，先只做皮下注射（SC）SAD/MAD 测出 144 小时半衰期与滴定曲线，待进入 Phase 2 糖尿病/肥胖大样本试验时再直接把未经人体验证的口服 SNAC 片剂桥接替换上线",
+        "summaryZh": "在 FIH 阶段逃避核心口服促渗吸收难题，企图靠皮下注射 I 期数据跳过口服制剂人体探索直推 Phase 2。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "口服促渗肽的吸收速率、超高日间变异、SNAC 配比与胃肠耐受动力学与皮下注射截然不同，FDA 绝不会允许未经健康人口服 FIH 验证的新促渗剂片剂直接跳入 Phase 2 患者试验。",
+        "scientificCritiqueZh": "仅做少量皮下注射单剂（用于标定绝对生物利用度 F_abs 的参比臂）有科学价值，但完全跳过口服 SNAC FIH 等于把最大技术风险拖延至更昂贵的后期阶段。",
+        "crossFunctionalImpactZh": "徒增一轮皮下毒理/制剂周期后仍须回过头补做完整口服 FIH，整体研发进度倒退超过一年。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_sad_mad_escalation",
+    "simulatorTitleZh": "FIH SAD/MAD 爬坡非线性、长半衰期稳态蓄积比（R_ac）与暴露封顶模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：直观验证长半衰期（t1/2 调至 72 hr 最高档）每日一次给药（MAD Q24H）带来的惊人稳态蓄积倍率！",
+        "instructionZh": "选择「2× 标准翻倍」、将「剂量比例幂指数 β」调至 1.0（线性吸收基准）、「MAD Q24H」、把「消除半衰期 t1/2」从 24 hr 一直拉到最大 72 hr：观察上方卡片中「MAD 理论蓄积比 R_ac」从 2.0× 飙升至 ~4.9×（若按 OGP-970 真实 144 hr 半衰期外推则高达 9.1×！），同时在折线图中对比蓝线（SAD 单次 AUC）与橙线（MAD 稳态 AUC_ss）之间的巨大剪刀差！",
+        "takeawayZh": "正因 144 小时超长半衰期会令每日连续给药的稳态暴露比单剂暴增近 9 倍，若不采用多步阶梯滴定直接固定高剂量上马 MAD，受试者暴露会在第 3–10 天陡峭攀升直接撞穿 GLP-1 急性呕吐红线！"
+      },
+      {
+        "title": "实验 2：模拟 SNAC 吸收饱和（次比例幂指数 β < 0.80）与超比例暴露跃升（β > 1.30）对队列爬坡的截然不同影响",
+        "instructionZh": "将「剂量比例幂指数 β」先后拖动至 0.70（模拟高剂量 API 遇固定 SNAC 出现胃局部吸收次比例饱和）与 1.35（模拟非线性暴露激增），观察 Cohort 1–6 曲线弯曲方向与「触顶停药队列」变化：思考为何 FIH SAD 必须实时回归幂模型指数 β 才能看清口服促渗窗是否进入饱和平台。",
+        "takeawayZh": "当固定 300 mg SNAC 搭配过高 API 剂量时，局部促渗容量饱和常表现为幂指数 β 跌破 0.75–0.80，实时幂模型拟合能立刻提醒团队已达单次吸收上限，避免无谓堆砌高成本多肽原料药！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "长半衰期口服肽稳态蓄积比（R_ac）与单日超高吸收变异的稳态方差衰减定律",
+        "latex": "R_{\\text{ac}} = \\frac{1}{1 - e^{-k_{el}\\tau}} \\approx \\frac{1.44 \\cdot t_{1/2}}{\\tau}, \\qquad \\text{CV}_{\\text{ss,day-to-day}} \\approx \\text{CV}_{\\text{single}} \\cdot \\sqrt{\\frac{1 - e^{-k_{el}\\tau}}{1 + e^{-k_{el}\\tau}}}",
+        "variablesZh": [
+          "R_{ac}：每日一次（\\tau = 24h）连续给药的稳态蓄积比；当 t_{1/2} = 144h 时，R_{ac} \\approx 9.1\\times，达稳态需 4–5 个半衰期（约 24–30 天）",
+          "\\text{CV}_{single}：受胃排空、黏膜接触与超低 F（0.7%）驱动的单次口服个体内吸收变异（高达 70%–80%）",
+          "\\text{CV}_{ss,day-to-day}：多日蓄积平滑后的稳态日间波动变异；当 t_{1/2} = 144h 时衰减系数仅 \\approx 0.24，可把 78% 单日狂震压平至 ~19%！"
+        ],
+        "interpretationZh": "这套公式一举揭示了口服司美格鲁肽/大环 GLP-1 肽成药的两大奥秘：超长半衰期一方面把 78% 极端单日吸收波动平滑至稳态 <20%，另一方面制造了高达 9 倍的稳态蓄积，决定了 FIH MAD 必须采用多步慢速滴定！"
+      },
+      {
+        "title": "GLP-1 胃肠道耐受性快适应（Tachyphylaxis）与多步阶梯滴定半机理效应模型",
+        "latex": "\\frac{dM_{\\text{tol}}}{dt} = k_{\\text{tol}}\\left(C_p(t) - M_{\\text{tol}}(t)\\right), \\qquad \\text{logit}\\,P(\\text{Emesis}) = \\beta_0 + \\beta_1 \\cdot \\frac{\\max\\big(0,\\, C_p(t) - \\gamma M_{\\text{tol}}(t)\\big)}{EC_{50,\\text{GI}} + C_p(t)}",
+        "variablesZh": [
+          "M_{tol}(t)：代表脑干极后区/迷走神经 GLP-1 受体对持续暴露产生的适应性耐受状态（以速率 k_{tol} 滞后追随血浆浓度 C_p(t)）",
+          "C_p(t) - \\gamma M_{tol}(t)：驱动急性恶心呕吐的「有效暴露超调量（Overshoot）」——上升斜率越陡，呕吐概率越高",
+          "\\text{Stepwise Titration}：每 7–14 天小幅阶梯上调剂量，让 M_{tol}(t) 始终紧跟 C_p(t)，大幅压平有效超调量以安全攀登至高减重稳态暴露"
+        ],
+        "interpretationZh": "急性恶心呕吐不仅取决于绝对浓度，更由「浓度相对已建立耐受基线的骤增幅度」驱动——这是多步阶梯滴定能在 FIH MAD 中将最大耐受稳态暴露提升 3–4 倍的数学根源。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "长半衰期口服 GLP-1 肽固定高剂量 vs 4 步阶梯滴定 MAD 浓度与呕吐超调量仿真",
+        "code": "# Compare Fixed High-Dose (28 mg QD) vs 4-Step Titration (3->7->14->28 mg QD)\n# Plasma t1/2 = 144 hr (k_el = 0.00481 /hr), GI tolerance equilibration t1/2 = 72 hr\nk_el  <- log(2) / 144.0\nk_tol <- log(2) / 72.0\nF_bio <- 0.008; V_L <- 12.0  # F=0.8%, Vd=12 L\ndays  <- 1:56\n\nsim_regimen <- function(dose_vec) {\n  cp <- numeric(length(days)); mtol <- numeric(length(days))\n  for (d in seq_along(days)) {\n    prev_cp  <- if (d == 1) 0 else cp[d - 1]\n    prev_tol <- if (d == 1) 0 else mtol[d - 1]\n    # Daily step approximation (24h)\n    cp[d]   <- prev_cp * exp(-k_el * 24) + (dose_vec[d] * 1000 * F_bio / V_L) # ng/mL\n    mtol[d] <- prev_tol * exp(-k_tol * 24) + cp[d] * (1 - exp(-k_tol * 24))\n  }\n  overshoot <- pmax(0, cp - 0.85 * mtol)\n  list(max_cp = max(cp), peak_overshoot = max(overshoot), final_cp = tail(cp, 1))\n}\n\nfixed_28 <- rep(28, 56)\ntitrate  <- c(rep(3, 14), rep(7, 14), rep(14, 14), rep(28, 14))\nres_fix  <- sim_regimen(fixed_28)\nres_tit  <- sim_regimen(titrate)\n\ncat(sprintf('Fixed 28 mg QD   -> Final Cp: %.1f ng/mL | Peak GI Overshoot: %.1f ng/mL (HIGH EMESIS!)\\n', res_fix$final_cp, res_fix$peak_overshoot))\ncat(sprintf('4-Step Titration -> Final Cp: %.1f ng/mL | Peak GI Overshoot: %.1f ng/mL (TOLERABLE!)\\n', res_tit$final_cp, res_tit$peak_overshoot))",
+        "purposeZh": "直观对比直接固定 28 mg QD 与 3→7→14→28 mg 每 14 天阶梯滴定的稳态浓度及最大胃肠超调量，量化证明滴定如何在抵达同等高减重暴露的同时把急性呕吐峰值压降一半以上。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "定量药理联合制剂与代谢临床团队，成功打造「Cohort 1 严控空腹饮水 SOP + SAD 精简 3 档 SNAC 配比优选（150/300/450 mg）+ MAD 6–8 周多步阶梯滴定（3→7→14→28→40 mg）」的一体化 FIH 架构：不仅在健康人中精准锁定最佳 SNAC 片剂并实测 144 小时超长半衰期的稳态方差平抑奇效，更凭借耐受滴定平稳穿越急性呕吐墙，直接为 Phase 2 减重/降糖剂量探索交出即插即用的商业原型方案。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：自 SAD Cohort 1 起严格锁死胃局部促渗服药规程并执行 3 档 SNAC 优选",
+        "detailZh": "所有口服队列强制执行隔夜空腹 ≥8 小时、仅配 ≤120 mL（4 oz）常温清水整片吞服及服药后 ≥30 分钟禁食禁水 SOP（并嵌入 1 组低剂量静脉/皮下参比臂精确测定绝对生物利用度 F_abs）；在单剂耐受良好的 10 mg 档平行评估 150、300、450 mg SNAC，结合 28–35 天密集 PK 与胃肠耐受度锁定最优 SNAC 规格。",
+        "deliverable": "FIH Standardized Oral Peptide Dosing SOP & SAD SNAC Selection Report"
+      },
+      {
+        "stepTitle": "第二步：启动 6–8 周「受试者内多步阶梯滴定 MAD」（混合门诊+关键入住模式）",
+        "detailZh": "采用优选 SNAC 片剂在健康/超重受试者中开展 2–3 个多步滴定队列（如 Cohort A：3→7→14 mg，Cohort B：3→7→14→28 mg，Cohort C：5→10→20→40 mg，每步停留 7–14 天），由实时 PK–GI 耐受性模型动态校验每步蓄积与呕吐发生率，同步采集体重变化、空腹血糖及胰高血糖素/C 肽早期药效信号。",
+        "deliverable": "MAD Stepwise Titration PK-GI Tolerability Model & Target Exposure Package"
+      },
+      {
+        "stepTitle": "第三步：在 Phase 1 末段前置开展精简饮水量/等待时间因子矩阵与窄窗伴随药 DDI 探针",
+        "detailZh": "在确立目标治疗剂量区间后，快速衔接精简健康人交叉队列评估 50 vs 120 vs 240 mL 饮水及 15 vs 30 vs 60 分钟餐前等待敏感度，并前瞻规划左甲状腺素等窄治疗窗晨服药 SNAC 促渗 DDI 评估，无缝护航 Phase 2/3 标签设计。",
+        "deliverable": "Phase 1 Biopharmaceutics Dosing-Condition & Phase 2 Titration Blueprint"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 代谢与内分泌审评部（CDER DDLO）对口服促渗多肽（对标 Rybelsus）的审评核心聚焦三点：① 新型或高用量促渗剂（SNAC）自身的临床前/临床安全边际；② 超低 F 高变异下，长半衰期多日蓄积是否真正稳住了稳态暴露与血药-疗效平台；③ 早期多步滴定规则的安全性与后续 Phase 2/3 可复制性。在 Pre-IND / FIH 即清晰呈递「SNAC 剂量封顶 ≤450 mg + 严格服药 SOP + PK–GI 滴定模型」将赢得审评高度认可。",
+    "relatedPrecedentIds": [
+      "P38-RYBELSUS-ORAL-SNAC",
+      "P23-TIRZEPATIDE-MOUNJARO-GLP1"
+    ],
+    "relatedGuidanceIds": [
+      "G01-FDA-FIH-2005",
+      "G55-EMA-FIH-2017",
+      "G21-FDA-FOODEFFECT-2022",
+      "G26-FDA-BA-IND-NDA-2022"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用半机理 GI 耐受超调模型夯实多步滴定 MAD 方案，避免固定高剂量制造假性低 MTD",
+        "whatToSayEn": "With a 144-hour half-life, QD dosing accumulates 9-fold over 4 weeks. Our PK-GI tachyphylaxis simulation proves that stepping up every 1–2 weeks (3 -> 7 -> 14 -> 28 mg) cuts peak nausea/vomiting overshoot by more than 50% compared to a fixed high dose, letting us safely verify competitive weight-loss exposures right inside FIH!",
+        "whyItWorksZh": "用清晰的 9× 蓄积与超调量压半数据直接支撑临床 VP 争取最具竞争力的减重暴露上限。",
+        "pitfallToAvoidZh": "切勿把每步滴定周期压得过短（如仅 2–3 天），否则药物尚未蓄积至新平台、受体尚未建立耐受即跳阶，照样会诱发迟发性呕吐。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "在 SAD 中间档精简嵌入 3 档 SNAC 优选，兼顾速度与人胃真实吸收最优点",
+        "whatToSayEn": "Instead of testing a huge 10-arm formulation matrix, adding just three SNAC arms (150, 300, and 450 mg) at a single well-tolerated 10 mg peptide dose in SAD gives us direct human gastric permeation data in 6 weeks so we lock the winning tablet before MAD even starts.",
+        "whyItWorksZh": "把复杂的制剂优选精炼成 6 周 3 臂的高效模块，既满足 CMC 数据刚需又不拖垮 FIH 关键路径。",
+        "pitfallToAvoidZh": "务必在 SAD 阶段同时确保不同 SNAC 规格片剂的崩解时间与侵蚀速率匹配，避免把「崩解差异」误判为「SNAC 用量差异」。"
+      },
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "通过「混合门诊督导 + 关键稳态日入住」与可视化饮水/禁食 SOP 破解长周期滴定成本",
+        "whatToSayEn": "We don't need 8 weeks of continuous inpatient confinement for multi-step titration. Subjects only stay inpatient on Day 1 of each titration step and at steady-state PK days, while completing intermediate mornings at home with pre-measured 120 mL water bottles and video-observed 30-minute fasting — slashing CRU cost by ~50% while protecting PK quality.",
+        "whyItWorksZh": "直接拿出可落地的混合运营降本方案与定量 120 mL 水瓶质控细节，彻底打消运营对长滴定周期的顾虑。",
+        "pitfallToAvoidZh": "绝不可对晨起服药饮水量和禁食时长放松质控，否则超低 F 多肽的 BLQ 率将直接飙升毁掉整套数据。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Pre-IND Oral GLP-1 Peptide + SNAC FIH SAD/MAD Titration Protocol Charter",
+      "templateType": "FIH Protocol & Biopharmaceutics Charter",
+      "contentEn": "MEMORANDUM — OGP-970 INTEGRATED FIH DESIGN (SNAC MATRIX + GI TITRATION MAD)\n\n1. Mandatory Dosing Condition SOP (All Oral Cohorts): >=8 hr overnight fast; swallow intact tablet with pre-measured <=120 mL (4 oz) plain water; remain fasting (no food, coffee, or additional liquids) for >=30 min post-dose.\n2. Part A — SAD & SNAC Ratio Selection (28–35 Day PK Washout):\n   - Single doses 2, 5, 10, 20, 40 mg with baseline 300 mg SNAC (+ 1 low-dose IV/SC reference arm for absolute F_abs).\n   - Embedded 3-arm SNAC optimization at 10 mg API: 150 vs 300 vs 450 mg SNAC to lock human gastric permeation optimum.\n3. Part B — Multi-Step Intra-Subject Titration MAD (6–8 Weeks, Hybrid Outpatient/CRU):\n   - Cohort 1: 3 mg (Wk 1–2) -> 7 mg (Wk 3–4) -> 14 mg (Wk 5–6).\n   - Cohort 2: 3 mg (Wk 1) -> 7 mg (Wk 2) -> 14 mg (Wk 3–4) -> 28 mg (Wk 5–6) -> 40 mg (Wk 7–8).\n   - Real-time SRC review of trough PK, power-model proportionality beta, GI symptom score (nausea/vomiting), and exploratory body weight/glucose PD.\n4. Decision Gate: Confirm steady-state exposure achieving target GLP-1 weight-loss threshold with <=10% GI discontinuation rate and steady-state within-subject CV <=25%.",
+      "usageNotesZh": "在口服多肽/大环肽代谢新药 Pre-IND 与 FIH 方案冻结会上直接套用，作为打通 CMC 制剂、代谢临床、运营与监管的核心定量蓝图。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C97-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自口服司美格鲁肽（Rybelsus）FIH 单剂试验中因 0.4%–1% 超低生物利用度引发大量低剂量样本跌破定量下限（BLQ）及 28 天长洗脱 PK 采样的真实研发经验（Granhall et al., Clin Pharmacokinet 2019, PMID 30565096）。",
+        "titleZh": "超低 F（0.6%）叠加 144h 长半衰期：SAD 起始低剂量样本全线跌入 BLQ 与终末相截断偏差",
+        "titleEn": "Ultra-Low Bioavailability Causing Massive SAD BLQ & Truncated 144h Terminal Phase",
+        "triggerContextZh": "生物分析团队原计划沿用常规 5 ng/mL 定量下限（LLOQ）与 7 天 PK 采血窗启动 SAD Cohort 1（2 mg 口服片）。定量药理核算后大惊失色：2 mg × 0.6% 生物利用度仅吸收 12 µg 药物，预测人血浆 Cmax 仅 ~0.8 ng/mL——沿用 5 ng/mL LLOQ 将令前 3 个队列 100% 全部 BLQ，且仅采 7 天（仅 1.1 个半衰期）令 AUC_inf 外推占比高达 >55%！",
+        "downstreamCascadeZh": "若未在 FIH 启动前将 LLOQ 压至超灵敏 pg/mL 级并拉长采血至 28–35 天，前序 SAD 队列将完全丢失人体真实半衰期、绝对 F 与剂量比例幂指数 β，令 MAD 滴定模型失去基石。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Clinical Operations",
+          "Preclinical / DMPK / Tox"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "针对 0.6% 超低生物利用度与 144h 超长半衰期口服肽，应如何设定 FIH 生物分析 LLOQ、采样时长与 BLQ 统计处理方法？",
+          "clinicalBurdenSavedZh": "确保从 Cohort 1 起即捕获完整吸收-消除曲线，避免重做低剂量 SAD 与重复 PK 桥接。",
+          "residualRiskZh": "须同步采用 Beal M3 似然法处理超高变异中零星出现的吸收失败 BLQ 样本，防止丢弃 BLQ 导致平均 F 虚高。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 0.6% 超低生物利用度与 144h 超长半衰期口服肽，应如何设定 FIH 生物分析 LLOQ、采样时长与 BLQ 统计处理方法？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "维持常规 5 ng/mL LLOQ 与 7 天采血窗，待高剂量队列有浓度后再用 M1 法直接删掉所有 BLQ 点估算半衰期",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "前 3 队列全盲且删掉吸收失败 BLQ 点会严重高估群体生物利用度与扭曲终末半衰期估算，直接误导 MAD 滴定安全设计。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 FIH 前将 LC-MS/MS 或免疫富集质谱 LLOQ 优化至 ≤0.05–0.1 ng/mL（pg/mL 级），拉长 SAD 门诊尾随采血至第 28–35 天（≥4–5 个半衰期），并在群体 PK 建模中采用 Beal M3 似然法无偏纳入偶发 BLQ 数据",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "超灵敏 pg/mL 生物分析 + 28–35 天门诊稀采长尾 + Beal M3 无偏建模三管齐下，彻底解决超低 F 长半衰期口服肽的 FIH 测定难题！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接把 SAD 起始剂量跳升 10 倍至 20 mg 以便跨过 5 ng/mL 常规 LLOQ 门槛",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "为迁就落后生物分析灵敏度而把起始剂量抬高 10 倍，会在首队列即引爆剧烈 GLP-1 恶心呕吐 DLT，严重违背 FIH 安全爬坡底线。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "要求 ICH M10 校验 LLOQ ≤ 0.05 ng/mL（覆盖 2 mg 预测 Cmax 的 1/15 以下）；SAD 采样设密集期（0–48h 住院）+ 门诊尾随点（Day 4、7、14、21、28、35），确保 AUC_0-t/AUC_inf > 85%。",
+        "crossFunctionalAlignmentZh": "定量药理提前 3 个月向生物分析实验室下达 LLOQ 灵敏度硬指标，并与运营团队锁定 35 天门诊快采激励方案降低失访率。",
+        "referenceAnchor": "Granhall et al., Clin Pharmacokinet 2019 (PMID 30565096); ICH M10 (2022)"
+      },
+      {
+        "issueId": "C97-ISS-2",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自口服司美格鲁肽（Rybelsus）临床药理实证：两片低规格（含双倍 600 mg SNAC）与单片高规格（含 300 mg SNAC）不具生物等效性（Overgaard et al. 2021, PMID 33969456）。",
+        "titleZh": "多步滴定期间能否「吞两片 7 mg（共 600 mg SNAC）」替代「一片 14 mg（300 mg SNAC）」？",
+        "titleEn": "Non-Interchangeability of Two Lower-Strength Tablets (600 mg SNAC) vs One Higher-Strength Tablet",
+        "triggerContextZh": "为了节省 MAD 临床供药压片批次，CMC 运营提出：MAD 14 mg 与 28 mg 滴定步不再单独压制 14 mg/28 mg 规格片，而是让受试者直接一次吞服「2 片 7 mg（共 600 mg SNAC）」或「4 片 7 mg（共 1,200 mg SNAC）」！定量药理紧急叫停：多片同服不仅使 SNAC 总量成倍暴增改变胃局部渗透与侵蚀面积，更会导致 API 与 SNAC 暴露非线性彻底失真。",
+        "downstreamCascadeZh": "用多片拼凑高剂量得出的 MAD PK 与耐受性数据与未来商业单片（固定 300 mg SNAC）毫无生物等效性，将导致进入 Phase 2 换用商业单片后血药暴露断崖式偏离。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在 FIH MAD 多步滴定与后续 Phase 2 供药中，应如何规范不同 API 规格片剂的 SNAC 含量以保证制剂桥接连贯？",
+          "clinicalBurdenSavedZh": "避免因多片拼凑导致 MAD 暴露失真与 Phase 2 商业片生物等效性（BE）桥接失败。",
+          "residualRiskZh": "须在所有独立规格单片（3/7/14/28 mg）间保持固定最优 SNAC 用量（如统一 300 mg）并验证体外溶出/侵蚀同步性。"
+        },
+        "miniDecision": {
+          "promptZh": "在 FIH MAD 多步滴定与后续 Phase 2 供药中，应如何规范不同 API 规格片剂的 SNAC 含量以保证制剂桥接连贯？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "让受试者吞 2 片或 4 片 7 mg 拼凑 14 mg 与 28 mg 剂量，省去 CMC 压制多规格临床试验片的费用",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "4 片同服吞下 1,200 mg SNAC 不仅突破安全验证上限且改变多片在胃壁的局部崩解微环境，所得 PK 数据无法外推至商业单片（Rybelsus 说明书明确禁止两片 7 mg 替代一片 14 mg！）。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "按 API 剂量等比例同步增减 SNAC（如 3 mg 含 60 mg SNAC、28 mg 含 560 mg SNAC）以维持固定 API:SNAC 重量比",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "胃局部 pH 缓冲与促渗需要达到 SNAC 绝对质量门槛（如 ~300 mg）；3 mg 配仅 60 mg SNAC 将彻底丧失促渗能力导致吸收归零。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为每个滴定档位（3 / 7 / 14 / 28 mg）单独压制固定最优 SNAC 绝对含量（如均含 300 mg SNAC）的独立单片，严禁多片拼凑，确保 FIH 滴定数据无缝衔接未来商业单片与说明书规范",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Rybelsus 制剂工程铁律：各规格 API 变化但固定最优 300 mg SNAC 绝对含量、每档独立单片给药，彻底保障全研发周期生物药剂学一致性！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "各规格片剂（3、7、14、28 mg）统一锁定 SAD 优选出的 SNAC 绝对量（如 300 mg），测定各规格体外胃模拟液溶出与 SNAC/API 同步释放曲线并在 MAD 校验剂量比例幂指数 β。",
+        "crossFunctionalAlignmentZh": "定量药理联合 CMC 制剂与临床供应团队提前 10 周锁定多规格独立压片排产计划，杜绝临时多片拼凑妥协。",
+        "referenceAnchor": "Buckley et al., Sci Transl Med 2018 (PMID 30429357); Overgaard et al., Clin Pharmacokinet 2021 (PMID 33969456)"
+      },
+      {
+        "issueId": "C97-ISS-3",
+        "stage": "Phase 1",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自口服司美格鲁肽（Rybelsus）同时存在「SNAC 增强晨服窄窗药（左甲状腺素 AUC +33%）胃通透性」与「GLP-1 延缓胃排空改变伴随药 Tmax/Cmax」双重 DDI 机制的真实 FDA 审评事实（Hauge et al. 2021, PMID 34289755）。",
+        "titleZh": "SNAC 胃通透增强 + GLP-1 胃排空延迟双机制：晨起窄治疗窗伴随药（左甲状腺素）DDI 前瞻布局",
+        "titleEn": "Dual-Mechanism DDI (SNAC Permeation Enhancement + GLP-1 Delayed Gastric Emptying) for Morning Narrow-TI Drugs",
+        "triggerContextZh": "OGP-970 的靶人群（肥胖/2 型糖尿病患者）极常合并甲状腺功能减退需晨起空腹服用左甲状腺素，或服用口服避孕药/降压药。由于 OGP-970 兼具「SNAC 局部瞬时打开胃上皮通透性（可令合用窄窗药暴露飙升）」与「GLP-1 强力延缓胃排空（可拖慢合用药达峰或改变吸收）」双重作用，FDA 在 Pre-IND 明确要求阐述早期 DDI 风险管控计划。",
+        "downstreamCascadeZh": "若忽视双重机制 DDI 并在 Phase 2 放任患者把左甲状腺素与 OGP-970 一同空腹吞下，不仅左甲状腺素暴露可异常抬升 +30%–40% 诱发甲亢心悸，合用他药片剂还会反向拉低 OGP-970 自身吸收。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "如何针对 SNAC 胃促渗与 GLP-1 胃排空延迟双重机制，在 Phase 1 末段/Phase 2 前构建高效的临床 DDI 探针与用药间隔策略？",
+          "clinicalBurdenSavedZh": "以精简稳态 DDI 探针队列（左甲状腺素 + 代表性 BCS I–IV 探针）一举覆盖两大机制并锁定「服药后等待 ≥30 分钟再服其他晨药」通用护栏。",
+          "residualRiskZh": "须同步评估与多片伴随药同时吞服时对 OGP-970 自身暴露的双向干扰（反向 Victim 效应）。"
+        },
+        "miniDecision": {
+          "promptZh": "如何针对 SNAC 胃促渗与 GLP-1 胃排空延迟双重机制，在 Phase 1 末段/Phase 2 前构建高效的临床 DDI 探针与用药间隔策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "在 FIH/Phase 2 方案中立即写明「晨起单独服用 OGP-970 并至少间隔 ≥30 分钟后再服其他口服药物与进餐」，同时在 Phase 1b 规划稳态左甲状腺素（检验 SNAC 促渗 + 胃排空双效应）与代表性口服药双向 DDI 探针研究",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把物理时间间隔（≥30 分钟）作为最优雅的第一道防线，并用精准代表性临床探针一次回答 FDA 对双向促渗及胃排空延迟 DDI 的全部质询！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "因 OGP-970 是多肽不经 CYP450 代谢，直接在 Pre-IND 申请彻底豁免一切临床药物相互作用（DDI）研究",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "虽然多肽本身无 CYP 抑制作用，但 SNAC 胃黏膜促渗与 GLP-1 胃排空延迟均属强非代谢型吸收 DDI，申请彻底豁免将立刻遭 FDA 驳回。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "只做单剂量（Day 1）的伴随药 DDI 研究而不测多步滴定达稳态后的 DDI，以缩短研究周期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "单剂低剂量尚未达到稳态高 GLP-1 浓度与充分胃排空延缓效应，必须按指南在稳态最高目标暴露下评估才具监管说服力。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在多步滴定达到最高目标稳态（如 28–40 mg QD）后开展单序列交叉 DDI，评估左甲状腺素 AUC/Cmax（间隔 30 分钟 vs 同时吞服）及代表性口服避孕药/降压药的暴露比与 Tmax 延迟。",
+        "crossFunctionalAlignmentZh": "定量药理联合法规事务与内分泌临床医学将「≥30 分钟独立晨服间隔」写入所有患者知情同意与 Phase 2 用药卡片。",
+        "referenceAnchor": "Hauge et al., Expert Opin Drug Metab Toxicol 2021 (PMID 34289755); Tirzepatide / Rybelsus USPI"
+      },
+      {
+        "issueId": "C97-ISS-4",
+        "stage": "Phase 1",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于口服 GLP-1R 激动剂早期临床中「高剂量速爬组 vs 温和长阶梯滴定组」在体重降幅与胃肠道停药率间的真实暴露-耐受性权衡推导。",
+        "titleZh": "肥胖队列 Phase 1b 读出 40 mg 档 GI 脱落率 18%：如何在不损失 8 周减重深度下优化 Phase 2 滴定节奏？",
+        "titleEn": "Optimizing Phase 2 Titration Cadence After 18% GI Dropout at 40 mg in Phase 1b MAD",
+        "triggerContextZh": "MAD Cohort C（每周提阶：5→10→20→40 mg，每步仅 7 天）在 40 mg 档实现 8 周平均减重 -6.8%（极具竞争力），但从 20 mg 跃升至 40 mg 的第 4 周出现 18% 呕吐脱落；PK–GI 耐受性模型诊断发现：由于半衰期长达 6 天，每步仅停留 7 天时，上一档暴露仅蓄积至稳态的 55%，第 4 周突然翻倍加量到 40 mg 叠加旧档残余爬升制造了剧烈双峰超调！",
+        "downstreamCascadeZh": "若直接把每周快速提阶（7 天/步）搬进 26–52 周 Phase 2 试验，高 GI 脱落率将令 ITT 减重疗效大幅缩水并输掉商业耐受性口碑。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "如何运用 FIH MAD 实测 PK–GI 耐受性联合模型，为 Phase 2 设计出兼顾 40 mg 峰值减重与 <6% 胃肠脱落的最优滴定方案？",
+          "clinicalBurdenSavedZh": "以计算机临床试验模拟（CTS）直接优化 Phase 2 滴定表，省去额外一轮 6 个月的 Phase 1b 滴定摸索研究。",
+          "residualRiskZh": "须在 Phase 2 保留允许个体因 2 级恶心延长当前滴定步 2 周的弹性滴定规则，并同步收集稀采 PK 复核耐受模型。"
+        },
+        "miniDecision": {
+          "promptZh": "如何运用 FIH MAD 实测 PK–GI 耐受性联合模型，为 Phase 2 设计出兼顾 40 mg 峰值减重与 <6% 胃肠脱落的最优滴定方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接永久砍掉 40 mg 高减重剂量臂，仅把 14 mg 低剂量推进 Phase 2 以确保零胃肠不良反应",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "40 mg 脱落源于「每步仅 7 天提阶过快」而非稳态暴露本身不可耐受；草率砍掉 40 mg 将令产品减重幅度丧失核心商业竞争力。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "基于实测 PK–GI 耐受性模型模拟优化，将 Phase 2 滴定步长放缓至每 2–4 周提阶一次（3→7→14→25→40 mg，让每步接近稳态并充分建立受体耐受），仿真验证 40 mg 呕吐脱落率由 18% 压降至 <6% 且完整保留峰值减重",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准命中 144h 长半衰期与耐受平衡动力学症结——放宽每步停留周期至 2–4 周即可消除跨阶超调，完美兼得 40 mg 强劲减重与卓越耐受性！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "继续沿用每周提阶（7 天/步）直奔 40 mg，但要求 Phase 2 所有患者每日强制预防性合用昂丹司琼止吐药",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "日常长期强制联用止吐药在慢性减重/降糖人群中毫无商业与监管可行性（且昂丹司琼有 QTc 与便秘副作用），FDA 绝不接受该策略。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在纵向 PK–GI 呕吐风险（RTTE/Logistic）+ 体重下降间接响应联合模型上仿真 1 周、2 周、4 周三种滴定步长（各 1,000 例虚拟患者），对比第 26 周 ITT 减重幅度与累积 GI 停药率。",
+        "crossFunctionalAlignmentZh": "定量药理联合代谢临床、生物统计与商业团队在 EOP1 敲定 Phase 2 缓步滴定臂及柔性延迟提阶 SOP。",
+        "referenceAnchor": "Granhall et al., Clin Pharmacokinet 2019 (PMID 30565096); Overgaard et al., Clin Pharmacokinet 2021 (PMID 33969456)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "在 0.6% 超低生物利用度与 75% 单日吸收变异下，最佳 SNAC 配比及 144h 长半衰期蓄积后的稳态波动区间是多少？",
+        "clinicalBurdenReducedZh": "6 周内精简锁定最优 SNAC 商业片原型，并用 Beal M3 无偏量化稳态日间变异 <25%",
+        "dataInputsAndAssumptionsZh": "核心模型工具：含 Beal M3 BLQ 似然与个体内场间变异（IOV）的口服多肽 PopPK 模型；关键输入：SAD 3 档 SNAC 梯度 + 参比 IV/SC 臂 + 28–35 天长洗脱 pg/mL 血药浓度。",
+        "ichM15CredibilityRiskZh": "属中高监管影响，须详尽报告 BLQ 比例、IOV 方差拆分及幂模型剂量比例性诊断。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何规划 MAD 与 Phase 2 的多步阶梯滴定周期，在不损失 40 mg 减重深度的同时把急性呕吐脱落压至 <6%？",
+        "clinicalBurdenReducedZh": "以半机理滴定模拟直接确立最优 Phase 2 滴定节奏，省去额外一轮 6 个月滴定摸索试验",
+        "dataInputsAndAssumptionsZh": "核心模型工具：PK–GLP-1 胃肠快耐受（Tachyphylaxis）–体重间接响应联合模型；关键输入：MAD 纵向血药浓度、逐日恶心/呕吐评分与体重轨迹。",
+        "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 Phase 2 滴定方案与安全耐受论证），须完成跨队列 VPC 与脱落敏感性检验。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "饮水量（50–240 mL）、餐前等待时长（15–60 min）及晨起左甲状腺素合用对双向暴露的影响边界是什么？",
+        "clinicalBurdenReducedZh": "精准定义 Phase 2/3 用药卡片与未来 USPI 用法用量护栏，防患高变异拖垮关键 III 期",
+        "dataInputsAndAssumptionsZh": "核心模型工具：胃局部促渗吸收与胃排空延迟模型；关键输入：Phase 1 饮水/禁食因子矩阵及稳态左甲状腺素交叉 DDI 数据。",
+        "ichM15CredibilityRiskZh": "属高监管影响（最终映射至 USPI Section 2 & 7），需由临床探针数据直接验证。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your FIH oral peptide uses SNAC as a permeation enhancer with ~0.6% bioavailability and high single-dose variability. Provide safety justification for your 150–450 mg SNAC range and demonstrate how dosing instructions control exposure variability.",
+        "reviewerConcernZh": "FDA 重点审评促渗剂 SNAC 的非临床与临床长期安全边际，以及超低 F 导致的极端暴露波动是否会引发安全或疗效失稳。",
+        "rebuttalStrategyZh": "呈递完整证据包：① SNAC 最高探索量 450 mg 严格落入既往人类已验证安全窗内且配有完整 28 天双物种含 SNAC 复方 GLP 毒理与胃黏膜组织病理学阴性数据；② 展示从 Cohort 1 执行的「≤120 mL 清水 + ≥30 分钟空腹」SOP 质控数据；③ 运用稳态方差衰减方程与实测 MAD 数据证明 144h 超长半衰期将 75% 单日变异平滑至稳态 <20%–25%。",
+        "fallbackPlanZh": "若 300 mg 与 450 mg SNAC 暴露相当，果断锁定更低赋形剂负荷的 300 mg SNAC 推进全部后续开发。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Explain how your hybrid outpatient/inpatient multi-step titration MAD protocol ensures real-time safety surveillance and adherence to the strict fasting and water-volume dosing instructions.",
+        "reviewerConcernZh": "EMA 核查混合门诊滴定模式下，受试者居家服药的安全性监测及时性与空腹/饮水依从性是否会引入重大方案偏离。",
+        "rebuttalStrategyZh": "详述闭环质控 SOP：每个新滴定阶梯的首日均在 CRU 住院给药并观察 24–48h；居家期配发定量 120 mL 专用水瓶与移动端实时视频督导（eDOT）+ 电子日记自动记录禁食倒计时及每日 GI 症状评分，一旦出现 ≥2 级持续呕吐即触发医师实时随访与延迟提阶。",
+        "fallbackPlanZh": "如审评对最高 40 mg 阶梯居家监管仍有顾虑，将该阶梯首周（Day 1–7）全员转为 CRU 住院监护。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given lower average body weight and BMI in Japanese subjects, will the same 3->7->14->28->40 mg titration regimen result in excessive steady-state exposure and higher GI intolerance in Japan?",
+        "reviewerConcernZh": "PMDA 关注低体重日本受试者在同一固定毫克滴定阶梯下是否因暴露偏高 25%–35% 导致恶心呕吐脱落飙升。",
+        "rebuttalStrategyZh": "通过 PopPK 体重协变量（CL/F 异速指数 ~0.75）结合 PK–GI 耐受模型仿真展示：60 kg 日本受试者在缓步滴定（2–4 周/步）下稳态暴露虽略高 ~20%，但仍稳居 GI 耐受安全走廊且低体重对减重/降糖达标更敏感；同步在 Phase 1b 嵌入日本桥接滴定队列验证安全性。",
+        "fallbackPlanZh": "在 Phase 2/3 允许按体重/耐受度在 14 mg、28 mg 与 40 mg 间设置多档商业维持规格以完美适配亚太人群。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "OGP-970-101: Integrated FIH Oral GLP-1 Peptide SAD (with SNAC Ratio Matrix) & Multi-Step GI Titration MAD Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "确立口服长半衰期 GLP-1R 激动肽 OGP-970 的人体最佳 SNAC 促渗配比、绝对口服生物利用度 F、144 小时半衰期蓄积特征以及经多步滴定可达的最大耐受减重稳态暴露。",
+      "designSummaryZh": "两部分无缝随机双盲安慰剂对照集成 FIH：Part A 单次递增剂量（含 150/300/450 mg SNAC 优选臂、低剂量 IV/SC 参比臂与 28–35 天长洗脱 PK）→ Part B 6–8 周受试者内多步阶梯滴定 MAD（混合住院/门诊 eDOT 督导，同步采集体重与血糖探索 PD）。",
+      "cohortsAndSampleSizeZh": "Part A SAD：5 档剂量（2–40 mg）+ 2 档额外 SNAC 对比臂 + 1 组低剂量 SC/IV 参比（共约 64 例健康人）；Part B 多步滴定 MAD：3 个滴定队列覆盖 3→40 mg（每组 9 药 + 3 安慰剂，共 36 例超重/健康受试者）。",
+      "pkSamplingAndBioanalysisZh": "超灵敏 pg/mL 级免疫富集 LC-MS/MS（LLOQ ≤0.05 ng/mL，ICH M10 验证）；Part A 密集采血至 48h + 门诊尾随至 Day 35；Part B 采集每步滴定谷浓度与最高阶稳态 0–24h 密集曲线 + 35 天洗脱。",
+      "goNoGoCriteriaZh": "Go：优选 SNAC 单片实现人类口服 F ≥0.6%、稳态日间暴露 CV ≤25%，且多步滴定安全抵达目标减重稳态暴露（GI 脱落 ≤10%，8 周探索体重降幅 ≥5%–7%）；No-Go：人类口服 F <0.15% 致商业成本不可行，或即便缓步滴定仍无法耐受有效暴露。",
+      "timelineAndCostImpactZh": "总周期约 13 个月、预算 ~$8.2M；一次整合 SNAC 优选与多步滴定 MAD，较拆分成两项独立 I 期净省 9–12 个月并直接交付 Phase 2 即用型商业单片与滴定表。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C97-1",
+      "title": "Buckley ST, Bækdal TA, Vegge A, et al. Transcellular stomach absorption of a derivatized glucagon-like peptide-1 receptor agonist. Sci Transl Med. 2018;10(467):eaar7047",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Science Translational Medicine",
+      "year": 2018,
+      "identifier": "PMID 30429357",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30429357/"
+    },
+    {
+      "id": "CIT-C97-2",
+      "title": "Granhall C, Donsmark M, Blicher TM, et al. Safety and Pharmacokinetics of Single and Multiple Ascending Doses of the Novel Oral Human GLP-1 Analogue, Oral Semaglutide, in Healthy Subjects and Subjects with Type 2 Diabetes. Clin Pharmacokinet. 2019;58(6):781-791",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Pharmacokinetics",
+      "year": 2019,
+      "identifier": "PMID 30565096",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30565096/"
+    },
+    {
+      "id": "CIT-C97-3",
+      "title": "Overgaard RV, Navarria A, Ingwersen SH, et al. Clinical Pharmacokinetics of Oral Semaglutide: Analyses of Data from Clinical Pharmacology Trials. Clin Pharmacokinet. 2021;60(10):1335-1348",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Pharmacokinetics",
+      "year": 2021,
+      "identifier": "PMID 33969456",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33969456/"
+    },
+    {
+      "id": "CIT-C97-4",
+      "title": "Bækdal TA, Breitschaft A, Donsmark M, et al. Effect of Various Dosing Conditions on the Pharmacokinetics of Oral Semaglutide, a Human Glucagon-Like Peptide-1 Analogue in a Tablet Formulation. Diabetes Ther. 2021;12(7):1915-1927",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Diabetes Therapy",
+      "year": 2021,
+      "identifier": "PMID 34080123",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34080123/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

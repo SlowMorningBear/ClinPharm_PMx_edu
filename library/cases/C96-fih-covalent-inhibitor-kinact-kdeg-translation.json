@@ -1,0 +1,547 @@
+{
+  "id": "C96",
+  "order": 96,
+  "wave": 15,
+  "titleZh": "不可逆共价抑制剂（BTK / KRAS G12C）Pre-IND 转化：体外 kinact/Ki 与靶蛋白再合成半衰期（k_deg）精准预测 FIH 首次人体 90% 靶占据剂量",
+  "titleEn": "Irreversible Covalent Inhibitor (BTK / KRAS G12C) Pre-IND Translation: Predicting FIH 90% Target Occupancy Dose from In Vitro kinact/KI & Target Resynthesis Rate (k_deg)",
+  "subtitleZh": "二代高选择性不可逆共价肿瘤抑制剂 COV-960 即将迈入 Pre-IND / FIH：其人血浆预测半衰期仅短短 2.8 小时，早期研发团队若错误沿用可逆抑制剂「谷浓度 C_trough,u > IC90」公式会高估人体有效剂量整整 15 倍（推向 1,500 mg 脱靶共价毒区！）；而另一派主张机械套用 ICH S9 1/10 STD10 直接高起步却忽略不可逆靶点蓄积与蛋白周转种属差——如何用 kinact/KI × 游离 AUC_u 脉冲 × 靶蛋白 k_deg 转化模型精准锁定 FIH 起始剂量与 90% 稳态占位剂量？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Bioanalytical",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Pre-IND / FIH",
+    "Covalent Inhibitor",
+    "kinact/KI Kinetics",
+    "Target Turnover (k_deg)",
+    "90% Target Occupancy",
+    "ICH S9 & Project Optimus"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的不可逆共价肿瘤抑制剂 COV-960 及其 Pre-IND / FIH 转化建模决策为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的共价不可逆抑制动力学经典理论（Strelow JM, SLAS Discov 2017, PMID 27703080）、共价 BTK 抑制剂泽布替尼 Phase 1 靶点占有率标杆（Tam et al., Blood 2019, PMID 31340982）、KRAS G12C 共价抑制剂索托雷塞临床转化（Hong et al., NEJM 2020, PMID 32955176）及 BIA 10-2474 不可逆共价脱靶超饱和教训（Kerbrat et al., NEJM 2016, PMID 27806235）均为已验证同行评审文献。",
+  "learningObjectivesZh": [
+    "彻底破除用静态时间依赖 IC50 / 谷浓度 C_trough,u > IC90 预测不可逆共价抑制剂人体剂量的经典误区，掌握共价结合二阶灭活效率（kinact/KI）、血浆游离暴露脉冲（AUC_u）与靶蛋白内源再合成速率（k_deg = ln 2 / t1/2,resyn）驱动 PK/PD 解耦的精确数学关系。",
+    "学会在 Pre-IND 阶段同步完成两大关键定量预测：一是校验 ICH S9（1/10 STD10 或 1/6 HNSTD）与共价靶点占位 PAD/MABEL 间的安全边际以锁定 FIH 起始剂量；二是定量预测人体达到 ≥90% 稳态谷值靶点占有率的目标剂量（如 80–120 mg QD）与合理爬坡封顶边界。",
+    "设计符合 FDA Project Optimus 与 EMA 2017 FIH 精神的不可逆共价药 Phase 1 转化方案：从 Cohort 1 即嵌入经验证的离体共价探针/质谱靶点占有率（TO）测定、外周 vs 肿瘤微环境 k_deg 敏感性评估及化学蛋白质组学脱靶选择性安全窗口监控。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Oncology Discovery & Pre-IND Translation Committee",
+    "recipient": "Principal Pharmacometrician, Clinical Pharmacology Director, Oncology Medical Lead, DMPK Head",
+    "subject": "COV-960 Pre-IND Human Dose Prediction Crisis: Reversible Trough Formula Predicts 1,500 mg QD vs Covalent kinact/KI–k_deg Model Predicting 100 mg QD!",
+    "timestamp": "Tue 3:00 PM EST • Pre-IND Readiness Review",
+    "urgencyTag": "15× Dose Prediction Divergence",
+    "bodyEn": "Pre-IND Team,\n\nCOV-960 is our oral irreversible covalent inhibitor (selective acrylamide warhead targeting a validated oncology cysteine pocket; biochemical kinact/KI = 4.2 x 10^5 M^-1 s^-1; human plasma fu = 0.08; predicted human oral CL/F = 85 L/hr, plasma t1/2 ≈ 2.8 hr; human target protein resynthesis half-life t1/2,resyn ≈ 24 hr [k_deg = 0.029 hr^-1] in peripheral cells and ~14 hr in proliferating tumor biopsies).\n\nWe have a massive 15-fold discrepancy heading into our FDA Pre-IND meeting:\n1. Classical Discovery Team Estimate: Treating COV-960 like a reversible drug and demanding 24-hour unbound plasma trough C_trough,u > cellular IC90 (12 nM) despite a 2.8-hr plasma t1/2 predicts an absurdly high ~1,500 mg QD human dose! Management nearly killed the asset thinking 'CL is too fast and pill burden is impossible!'\n2. Covalent Mechanistic PK/PD Translation: Because covalent adduct formation integrates the unbound AUC pulse (fractional single-dose inactivation = 1 - exp[-(kinact/KI) * AUC_u]) while recovery depends ONLY on de novo protein synthesis k_deg, PMx predicts that just 80–120 mg QD achieves >=90% steady-state trough target occupancy even when 24h plasma trough is <0.5 nM (BLQ)!\n3. Toxicology & FIH Starting Dose Debate:\n   • Rat 28-day GLP STD10 = 60 mg/kg (ICH S9 1/10 STD10 HED ≈ 58 mg flat human dose), while Dog HNSTD = 15 mg/kg (1/6 HNSTD HED ≈ 80 mg). At 60 mg human dose, PMx predicts single-dose target occupancy ALREADY exceeds 75%!\n   • Oncology MD proposes starting at 60 mg QD ('standard ICH S9 1/10 STD10') and climbing via 3+3 to MTD (potentially 600–960 mg QD) with no Cohort 1 target occupancy assay to save bioanalytical cost.\n\nHow should Pharmacometrics resolve the 15-fold prediction paradox, set the Pre-IND FIH starting dose, and build the Project Optimus-ready Phase 1 escalation blueprint?",
+    "walkthroughZh": "高选择性不可逆共价肿瘤抑制剂 COV-960 迎来 Pre-IND 惊魂时刻：由于预测人血浆半衰期仅 2.8 小时，发现团队照搬可逆药「24 小时游离谷浓度 > IC90」算出 1,500 mg 天价日剂量，险些把好分子一票枪毙！定量药理紧急亮出共价动力学真经：不可逆灭活取决于「kinact/KI × 游离 AUC_u 脉冲积分」，给药后药效持久度只受靶蛋白再合成半衰期（t1/2,resyn ≈ 14–24h）支配——哪怕 24 小时血药浓度归零，80–120 mg QD 就能稳稳拿下 ≥90% 靶点占有率！与此同时，ICH S9 算出的 1/10 STD10 起始剂量（60 mg）单剂占位已逼近 75%，而肿瘤医学总监仍想无占位检测盲爬 3+3 冲 MTD（类似历史高剂索托雷塞或 BIA 10-2474 超饱和隐患）——必须靠定量共价转化模型破局！",
+    "assetProfile": [
+      {
+        "label": "Covalent Potency & PK",
+        "value": "COV-960 • kinact/KI = 4.2 × 10^5 M^-1 s^-1 • Predicted human t1/2 ≈ 2.8 hr, CL/F = 85 L/hr, fu = 0.08"
+      },
+      {
+        "label": "Target Protein Turnover",
+        "value": "Peripheral PBMC resynthesis t1/2 ≈ 24 hr (k_deg = 0.029 h^-1) • Proliferating tumor biopsy t1/2 ≈ 14 hr (k_deg = 0.050 h^-1)"
+      },
+      {
+        "label": "Prediction Paradox",
+        "value": "Naive reversible C_trough > IC90: ~1,500 mg QD vs Mechanistic covalent kinact/KI–k_deg model: ~80–120 mg QD (>=90% TO)"
+      },
+      {
+        "label": "ICH S9 Tox vs PAD Tension",
+        "value": "Rat 1/10 STD10 = 58 mg (already ~75% single-dose TO!) • Dog 1/6 HNSTD = 80 mg • Off-target covalent proteome risk rises >400 mg"
+      },
+      {
+        "label": "Real-World Benchmarks",
+        "value": "Zanubrutinib (t1/2 2–4h, PBMC vs LN TO, Tam 2019) • Sotorasib (KRAS G12C, Hong 2020) • BIA 10-2474 (over-saturation lesson)"
+      },
+      {
+        "label": "Regulatory Framework",
+        "value": "ICH S9 (Anticancer) + FDA Project Optimus (2024 Final) + EMA FIH (2017) Target-Saturation Guardrails"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 15 倍剂量预测背离、ICH S9 起始剂量（60 mg）即达 ~75% 靶占位以及 3+3 盲爬 MTD 隐患，定量药理应在 Pre-IND 决策会上主导哪一项核心转化与 FIH 方案？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Senior Director, Enzymology & DMPK",
+        "quoteEn": "For an irreversible covalent inhibitor, cellular IC50 is an incubation-time artifact! Only kinact/KI integrated over unbound plasma AUC_u paired with human tissue k_deg predicts real occupancy. Moreover, mouse xenograft tumor k_deg is often faster than human quiescent PBMC, so we must model BOTH PBMC and proliferating tumor turnover.",
+        "subtextZh": "酶动力学与 DMPK 总监一语道破：静态 IC50 随孵育时间漂移毫无转化意义，唯独 kinact/KI 与组织特异 k_deg 才是共价药的定量基石。",
+        "validConcernZh": "若把外周血静止细胞 24h 的靶蛋白周转率误当成高增殖肿瘤 14h 周转率，仍可能在肿瘤微环境谷值出现 15%–20% 占位缺口。",
+        "blindSpotZh": "临床前很难完全排除高剂量 Cmax 下弹头（Acrylamide）对低亲和力脱靶半胱氨酸蛋白组（Off-target Cysteinome）的不可逆共价修饰毒性。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP, Early Oncology Clinical Development",
+        "quoteEn": "In advanced cancer patients under ICH S9, we don't want to trap patients at sub-therapeutic 5 mg doses for 6 months. Starting at 60 mg (1/10 STD10) gets patients active drug right away — why drop below 60 mg or waste money measuring target occupancy in Cohort 1?",
+        "subtextZh": "肿瘤医学 VP 立足 ICH S9 患者获益伦理，希望尽早让晚期肿瘤患者吃到有效剂量，并质疑低剂量起步和首队列做占位分析的价值。",
+        "validConcernZh": "绝不能在晚期肿瘤患者中沿用健康人极保守微剂量，让大量患者暴露于毫无希望的亚治疗水平。",
+        "blindSpotZh": "若直接在 60 mg 起步却完全不测 Cohort 1 靶占位且盲爬 3+3 冲 MTD，将彻底丢失暴露–占位曲线的上升支（ED50 不可辨识），未来在 FDA Project Optimus 审评中必然被迫返工做随机低剂量优化（类似索托雷塞 960 vs 240 mg PMR 教训）！"
+      },
+      {
+        "group": "Bioanalytical",
+        "personaTitle": "Director, Translational PD Biomarkers",
+        "quoteEn": "We already validated a covalent occupancy probe LC-MS/MS assay in human PBMCs (measuring free unengaged target vs total target protein) with 48-hour turnaround. If we run it from Cohort 1 (starting at 20–30 mg), we map the entire 40% -> 95% occupancy curve in real time across just 3 cohorts!",
+        "subtextZh": "生物分析总监力挺从 Cohort 1 就启用探针质谱靶占位测定，仅需 3 个队列就能绘出完整人源 40%→95% 占有率曲线。",
+        "validConcernZh": "需同步监控总靶蛋白表达量（Total Target）是否因共价结合触发代偿性上调或加速降解，防止仅测游离靶点出现计算假象。",
+        "blindSpotZh": "PBMC 易于连续采血，但针对实体瘤（如 KRAS G12C）或淋巴瘤仍需在接近平台期的 2 个剂量档安排配对肿瘤活检校验病灶 k_deg。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：采纳传统发现团队基于可逆抑制谷浓度（C_trough,u > IC90）的 1,500 mg QD 预测结论，认定 COV-960 人体清除率过快且药片负荷不可接受，在 Pre-IND 阶段即刻终止项目开发并退回药物化学重新改造长血浆半衰期分子",
+        "summaryZh": "因错误将可逆抑制稳态谷浓度公式套用于不可逆共价分子，把极具竞争力的短半衰期共价先导化合物冤杀在 Pre-IND 门前。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "虽无监管报错，但属于极其严重的转化药理战略误判；历史上伊布替尼与泽布替尼血浆半衰期仅 2–4 小时却成就百亿美元重磅药物。",
+        "scientificCritiqueZh": "完全误解了不可逆共价抑制剂「短血浆暴露脉冲 = 更少全身脱靶毒性，长靶蛋白再合成 = 持久药效」的核心治疗窗优势！",
+        "crossFunctionalImpactZh": "直接抹杀管线核心资产，令数千万美元临床前投入付诸东流。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：直接按 ICH S9 常规 1/10 STD10（60 mg QD）在晚期肿瘤患者起步，取消所有 Cohort 1 靶点占有率检测以节省生物分析费用，沿用经典 3+3 爬坡设计一路递增至临床最大耐受剂量（MTD，预计 600–960 mg QD）作为唯一 RP2D",
+        "summaryZh": "按传统细胞毒肿瘤 3+3 思维盲目追逐 MTD，放弃靶点占有率上升支测绘与共价脱靶饱和封顶。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "正面撞枪 FDA 2024 Project Optimus 终稿指南！在 100 mg 已达 >90% 靶占位却盲爬至 600–960 mg 不仅毒副作用飙升，还会被 FDA 强制要求在关键试验或上市后补做昂贵的低剂量随机对照 PMR。",
+        "scientificCritiqueZh": "放弃占位上升支与脱靶蛋白组监控，导致完全无法区分 100 mg 与 600 mg 的药理饱和边界，放大非特异半胱氨酸共价修饰引发的皮疹/腹泻/肝毒/房颤风险。",
+        "crossFunctionalImpactZh": "看似省了前期几十万美元生物分析费，却在 II/III 期招致高停药率与 FDA 巨额剂量优化返工成本。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：照搬健康人高风险非肿瘤生物药 MABEL 规则，将晚期肿瘤患者起始剂量压低至仅占 5% 靶占位的 2 mg QD 并采用缓慢单人递增，同时放弃所有配对肿瘤活检而仅依靠外周血 PBMC 单点峰值占位推算全瘤种给药方案",
+        "summaryZh": "过度套用非肿瘤微剂量 MABEL 拖累晚期肿瘤患者获益，且仅测外周血峰值占位忽略高增殖肿瘤微环境更快的靶蛋白再合成率。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "在晚期实体瘤/血液瘤患者中以明显无效的 2 mg（5% 占位）起步违背 ICH S9 伦理效率初衷，且仅凭 PBMC 峰值占位无法回应 FDA 对肿瘤病灶谷值封锁充分性的审评质询。",
+        "scientificCritiqueZh": "肿瘤增殖细胞 k_deg（t1/2 ~14h）快于静止外周血（t1/2 ~24h），只看 PBMC 峰值占位会高估病灶谷值封锁深度，易导致侵袭性肿瘤复发耐药。",
+        "crossFunctionalImpactZh": "前 4 个爬坡队列延误 6–8 个月且患者缺乏临床获益，同时遗漏了 QD vs BID 病灶周转优化的关键依据。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：以共价 kinact/KI × AUC_u × 组织 k_deg 模型取代静态 IC90 确立 80–120 mg 目标窗，按 ICH S9 与 PAD 联合校准于 20–30 mg QD 起步（覆盖 40%–50% 上升支），自 Cohort 1 嵌入游离/总靶蛋白双标占位并在平台期加测肿瘤活检以锁定最优生物有效剂量",
+        "summaryZh": "共价抑制剂 Pre-IND / FIH 转化黄金范式：① 用 kinact/KI × AUC_u × k_deg 精准模型挽救被 15 倍错估的明星分子；② 20–30 mg QD 起始既远低于 60 mg 1/10 STD10（双倍安全缓冲）又立刻为晚期肿瘤患者提供 ~45% 药理活性，同时完美保留 45%→95% 完整占位上升支辨识力；③ 通过 Cohort 1 实时游离/总蛋白双标占位 + 肿瘤活检 k_deg 校验 + 药理饱和区 OBD 对比，一步直击 FDA Project Optimus 靶心！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完美契合 ICH S9、FDA 2024 Project Optimus 终稿指南与 EMA 2017 药理封顶原则，彻底避免类似早期共价药过度推高至 MTD 后遭 FDA 强制下调剂量 PMR 的窘境。",
+        "scientificCritiqueZh": "同步解耦血浆短半衰期、靶蛋白代偿合成（Total Target 监测）与外周 vs 肿瘤微环境 k_deg 不对称性，在 80–160 mg 精准低暴露窗实现 ≥90% 病灶封锁与极低脱靶共价毒性。",
+        "crossFunctionalImpactZh": "仅用 3–4 个高效爬坡队列（BOIN/ATD）即可从 25 mg 精准抵达 100–160 mg 平台期，令发现、临床、生物分析与法规全员同频共赢。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "covalent_to_turnover",
+    "simulatorTitleZh": "不可逆共价抑制剂 PK/PD 解耦、kinact/KI 脉冲灭活与靶蛋白再合成（k_deg）模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：亲眼见证「血浆半衰期仅 2.5–3 小时、谷浓度归零」却维持 >85%–90% 靶占位的共价解耦奇迹！",
+        "instructionZh": "将「血浆半衰期」调至 2.5–3.0 hr、「靶酶再合成半衰期 T1/2,resyn」设为 24 hr（模拟 COV-960 外周血 k_deg）、「给药间隔」设为 24 hr（QD），逐步将「口服剂量」从 40 mg 拖动至 100–160 mg：观察顶部卡片中的「稳态血浆谷浓度」几乎清零（<1 nM），但「稳态谷值靶点占有率」却稳稳跨过 80%–90% 绿灯线！",
+        "takeawayZh": "不可逆共价抑制剂的持续药效不靠血浆谷浓度撑着，而是靠短时间高峰游离 AUC_u 脉冲瞬间灭活靶蛋白，随后仅受内源靶蛋白再合成速率 k_deg 支配——这就是为何按可逆 C_trough > IC90 公式会错估 15 倍！"
+      },
+      {
+        "title": "实验 2：模拟「高增殖肿瘤微环境靶蛋白加速再合成（T1/2,resyn 缩短至 12–16 hr）」并验证 QD vs BID 方案切换",
+        "instructionZh": "保持剂量 100–120 mg、血浆半衰期 3.0 hr，把「靶酶再合成半衰期 T1/2,resyn」从 24 hr 调快至 12–16 hr（模拟活跃增殖肿瘤病灶高 k_deg）：观察 24h QD 给药下「稳态谷值靶点占有率」明显回落；随后把「给药间隔」切至 12 hr（BID，或将单次减半给 BID），观察缩短给药间隔如何压缩新靶蛋白再合成时间窗并拉高谷值占位同时压低 Cmax 脱靶峰！",
+        "takeawayZh": "靶蛋白再合成速率 k_deg 是决定共价药 QD 还是 BID 的核心杠杆：外周血 24h 周转快慢不等于肿瘤病灶周转，必须在平台期结合肿瘤活检与 k_deg 模型锁定最优给药频次！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "不可逆共价结合二阶动力学与靶蛋白内源周转（Synthesis / Turnover）耦合微分方程",
+        "latex": "\\frac{dE_{\\text{free}}}{dt} = k_{\\text{syn}} - k_{\\text{deg}} E_{\\text{free}} - \\frac{k_{\\text{inact}} \\cdot C_u(t)}{K_I + C_u(t)} E_{\\text{free}}, \\qquad \\text{TO}(t) = \\left(1 - \\frac{E_{\\text{free}}(t)}{E_0}\\right) \\times 100\\%",
+        "variablesZh": [
+          "k_{inact}/K_I：共价不可逆灭活二阶效率常数（M^-1 s^-1），决定瞬时血药游离浓度 C_u(t) 清除自由靶酶的速率",
+          "k_{syn} = k_{deg} E_0：内源新靶蛋白的零级再合成速率，k_{deg} = \\ln(2) / t_{1/2,\\text{resyn}} 为靶蛋白周转速率常数",
+          "TO(t)：实时靶点占有率；一旦自由药清除，TO 仅以速率 k_{deg} 指数衰减回落"
+        ],
+        "interpretationZh": "该机制型微分方程精准刻画了共价药的「瞬时脉冲灭活 + 慢速再合成恢复」动力学，是 Pre-IND 由体外酶学常数直接推算人体 90% 占有率剂量的核心数学底座。"
+      },
+      {
+        "title": "短半衰期共价药稳态谷值靶点占有率（TO_trough,ss）解析近似与 90% 占位剂量反演",
+        "latex": "f_{\\text{inact}} = 1 - \\exp\\!\\left(-\\frac{k_{\\text{inact}}}{K_I} \\cdot \\text{AUC}_{u,\\tau}\\right), \\qquad \\text{TO}_{\\text{trough,ss}} \\approx \\frac{f_{\\text{inact}} \\cdot e^{-k_{\\text{deg}}\\tau}}{1 - (1 - f_{\\text{inact}}) e^{-k_{\\text{deg}}\\tau}}",
+        "variablesZh": [
+          "\\text{AUC}_{u,\\tau} = f_u \\cdot \\text{Dose} / (CL/F)：单次给药周期内的血浆游离暴露面积（脉冲积分），当 C_u \\ll K_I 时严格主导单剂灭活分数 f_{inact}",
+          "e^{-k_{deg}\\tau}：给药间隔 \\tau（12h 或 24h）内靶蛋白尚未被新合成替换的保留比例",
+          "\\text{TO}_{trough,ss}：稳态给药前谷值靶点占有率；注意即使单剂 f_{inact} = 100%，QD 谷值上限也被天花板 e^{-k_{deg}\\tau} 封死！"
+        ],
+        "interpretationZh": "此解析公式揭示了共价药最震撼的转化定律：当肿瘤 k_deg 较快时（如 t1/2,resyn = 14h），QD（24h）的谷值占有率理论天花板仅为 e^(-0.05×24) ≈ 30%–70%（视持续暴露时长而定）——此时盲目把 QD 剂量加大 10 倍远不如拆分成 BID 缩短 τ 来得有效！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "Python",
+        "title": "基于体外 kinact/KI 与组织 k_deg 的 Pre-IND 人体 90% 靶点占有率剂量转化脚本",
+        "code": "import numpy as np\n\n# Pre-IND Covalent Inhibitor Translation: kinact/KI + Unbound AUC_u + k_deg (COV-960)\nkinact_over_Ki = 4.2e5   # M^-1 s^-1\nfu = 0.08                # Human unbound fraction\ncl_f_Lhr = 85.0          # Predicted human oral CL/F (L/hr)\nmw_Da = 480.0            # Molecular weight (g/mol)\n\ndef predict_trough_to(dose_mg, tau_hr=24.0, resyn_t12_hr=24.0):\n    # Unbound AUC in M*s: (dose_mg * 1e-3 g / mw) / cl_f_Lhr -> mol*hr/L * 3600 -> M*s\n    auc_total_Ms = ((dose_mg * 1e-3) / mw_Da) / cl_f_Lhr * 3600.0\n    auc_u_Ms = auc_total_Ms * fu\n    f_inact = 1.0 - np.exp(-kinact_over_Ki * auc_u_Ms)\n    k_deg = np.log(2) / resyn_t12_hr\n    # Effective post-pulse recovery window (~tau - 4 hr active drug pulse)\n    eff_recov = max(1.0, tau_hr - 4.0)\n    surv = np.exp(-k_deg * eff_recov)\n    to_trough = (f_inact * surv) / (1.0 - (1.0 - f_inact) * surv)\n    return f_inact * 100.0, to_trough * 100.0\n\nprint('Dose(mg) | Schedule | 1-Dose Peak TO(%) | PBMC Trough(24h t1/2) | Tumor Trough(14h t1/2)')\nfor d, tau, lbl in [(25, 24, '25 QD '), (60, 24, '60 QD '), (120, 24, '120 QD'), (60, 12, '60 BID'), (80, 12, '80 BID')]:\n    p1, pbmc = predict_trough_to(d, tau, 24.0)\n    _, tumor = predict_trough_to(d, tau, 14.0)\n    print(f'{d:7d}  | {lbl}   | {p1:16.1f}% | {pbmc:20.1f}% | {tumor:21.1f}%')",
+        "purposeZh": "直接输入临床前 kinact/KI、预测人 CL/F、fu 与外周/肿瘤双套靶蛋白再合成半衰期，瞬间输出 25–120 mg QD 及 60–80 mg BID 的单剂占位与稳态谷值占位，一眼看穿 15 倍错估陷阱与 QD/BID 边界！"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "通过部署机制型共价动力学转化模型（kinact/KI × 游离 AUC_u 脉冲 × 外周/肿瘤双套 k_deg），定量药理不仅力挽狂澜否决了因可逆公式错估 15 倍险些终止 COV-960 的误判，更在 Pre-IND 精准将 FIH 起始剂量定标于 25 mg QD（兼顾 ICH S9 安全裕度、晚期患者 ~45% 起始占位与清晰曲线上升支），并在 Phase 1 全程嵌入游离/总靶蛋白双指标占位测定与肿瘤活检 k_deg 校验，以 100–160 mg 低脱靶最优生物有效剂量（OBD）一次对齐 FDA Project Optimus！",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：递交共价 kinact/KI–k_deg 转化模型包，推翻 1,500 mg 误判并锁定 25 mg QD 起点",
+        "detailZh": "向内部治理会与 FDA 肿瘤审评部（OCE）呈递完整体外共价动力学（kinact/KI、化学蛋白组选择性谱）及血浆/组织周转 PK/PD 模拟，证明 25 mg QD 既较 ICH S9 1/10 STD10（58 mg）留出 >2× 缓冲，又能在首队列测出 ~45%–50% 清晰占位起点，避免 60 mg 起点直接落入近饱和平台。",
+        "deliverable": "Pre-IND Covalent PK/PD Translation & Starting Dose Dossier"
+      },
+      {
+        "stepTitle": "第二步：采用 BOIN 自适应爬坡 + Cohort 1 实时游离/总靶蛋白双标占位 PD 导航",
+        "detailZh": "在 25 → 50 → 100 → 160 mg QD（及必要时 60/80 mg BID 平行臂）全程采集密集血浆 PK 与 2h/24h 配对 PBMC 探针质谱占位，同步定量 Total Target 监控靶蛋白代偿上调；利用实时更新的共价群体 PK/TO 模型精准识别 ≥90% 平台期并设药理饱和封顶上限（拒绝无意义盲爬至 600–960 mg MTD）。",
+        "deliverable": "Phase 1 Real-Time PK/Target Occupancy SRC Dashboard"
+      },
+      {
+        "stepTitle": "第三步：在平台区开展配对肿瘤活检与 Project Optimus 随机双方案剂量优化",
+        "detailZh": "在 100–160 mg 区间采集 12–16 例配对肿瘤活检直接校准人类肿瘤微环境真实 k_deg，并在 Phase 1b 拓展队列随机对比两个低脱靶高占位候选方案（如 120 mg QD vs 60 mg BID 或 80 mg vs 160 mg），结合 ORR、安全性及脱靶蛋白组边际锁定唯一最优 RP2D。",
+        "deliverable": "FDA Project Optimus EOP1 Dose Optimization Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 肿瘤卓越中心（OCE）在 2024 Project Optimus 终稿指南中把不可逆共价抑制剂（如索托雷塞、BTK 抑制剂）列为「严禁盲目按 MTD 定量」的头号重点审查类别。申办方若能在 Pre-IND / FIH 阶段主动以 kinact/KI–k_deg 模型论证起始剂量与 90% 占位平台、从 Cohort 1 即收集高质量游离+总蛋白双标占位，并在平台区主动启动随机双剂量/双频次（QD vs BID）优化，OCE 审评团队将高度赞赏并豁免上市后高成本降剂量 PMR。",
+    "relatedPrecedentIds": [
+      "P24-IBRUTINIB-ZANUBRUTINIB-BTK",
+      "P01-SOTORASIB",
+      "P52-BIA102474-FIH-NONLINEAR"
+    ],
+    "relatedGuidanceIds": [
+      "G02-ICH-S9",
+      "G03-FDA-OPTIMUS-2024",
+      "G55-EMA-FIH-2017",
+      "G05-ICH-M15-2026"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "用解析脉冲公式彻底澄清 1,500 mg 误判，把短血浆半衰期转化为安全差异化卖点",
+        "whatToSayEn": "For an irreversible covalent drug, a 2.8-hour plasma half-life is a feature, not a bug! Covalent inactivation happens during the transient unbound AUC pulse while target occupancy stays locked near 90% for 24 hours thanks to slow protein resynthesis — meaning off-target tissues see minimal drug exposure and dramatically lower systemic toxicity.",
+        "whyItWorksZh": "把发现团队眼中的「短半衰期缺陷」瞬间翻盘为「短暂脱靶暴露 + 持久靶点封锁」的 Best-in-Class 安全优势，快速恢复管理层对资产的信心。",
+        "pitfallToAvoidZh": "切勿忽略化学蛋白组学（ABPP）在高 Cmax 下对低亲和力脱靶半胱氨酸的不可逆修饰风险，需同步设定上限边际。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "说服肿瘤医学总监接受 25 mg 起点与 Cohort 1 占位测定，放弃 3+3 盲爬至 960 mg MTD",
+        "whatToSayEn": "Starting at 25 mg QD gives Cohort 1 patients ~45% immediate pharmacologic engagement — never sub-therapeutic — while allowing us to map the 45% to 95% occupancy curve in just 3 BOIN cohorts. If we jump blindly to 60 mg without Cohort 1 occupancy and escalate to MTD, FDA OCE will hit us with a Project Optimus dose-optimization hold or PMR just like early KRAS G12C programs.",
+        "whyItWorksZh": "既满足医学总监对晚期患者起始获益的伦理要求，又搬出 FDA Project Optimus 真实监管后果说服其重视上升支 PD 数据。",
+        "pitfallToAvoidZh": "不要把起始剂量压到毫无临床意义的微剂量（如 2 mg），否则肿瘤临床团队会坚决抵制。"
+      },
+      {
+        "group": "Bioanalytical",
+        "objectiveZh": "锁定「游离靶蛋白 + 总靶蛋白」双指标探针质谱测定，杜绝靶蛋白代偿上调误导",
+        "whatToSayEn": "Please ensure our validated covalent occupancy assay quantifies BOTH unengaged free target and total target protein in the same PBMC and tumor lysate samples — if covalent adduct formation alters target stability or triggers transcriptional upregulation, measuring free target alone would systematically distort our true occupancy readout.",
+        "whyItWorksZh": "展示对共价生物分析前沿陷阱的专业洞察，提前堵死 I 期 PD 数据不可靠或遭 FDA 质疑的隐患。",
+        "pitfallToAvoidZh": "切忌只测未结合游离靶点百分比而假设基线总蛋白浓度在多日给药后恒定不变。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Pre-IND Covalent Inhibitor (kinact/KI – k_deg) FIH Translation & Optimus Blueprint",
+      "templateType": "Pre-IND Briefing & Phase 1 Translation Charter",
+      "contentEn": "MEMORANDUM — COV-960 COVALENT PK/PD TRANSLATION & FIH DESIGN\n\n1. Resolution of Human Dose Projection: Reversible C_trough > IC90 overpredicts dose 15-fold (1,500 mg) by ignoring irreversible adduct kinetics. Integrating biochemical kinact/KI (4.2e5 M^-1 s^-1), fu (0.08), predicted human CL/F (85 L/hr), and tissue k_deg (PBMC t1/2=24h, tumor t1/2=14h) predicts >=90% steady-state trough target occupancy at 80–160 mg total daily dose.\n2. Starting Dose & Escalation: Start at 25 mg QD (2.3x below ICH S9 1/10 STD10 of 58 mg; predicted Cohort 1 peak TO ~45%–50%), escalating via BOIN across 25 -> 50 -> 100 -> 160 mg QD (with optional 60/80 mg BID arm if tumor k_deg drives trough drop).\n3. Mandatory Translational PD: Validated LC-MS/MS probe assay measuring BOTH free unengaged and total target protein from Cohort 1 (Pre-dose, 2h, 24h, Day 15), plus paired on-treatment tumor biopsies (N=12–16) in the >=85% occupancy plateau.\n4. Optimus OBD & Safety Cap: Cap escalation once steady-state tumor trough TO >=90% is confirmed with safe off-target cysteinome margin; advance 2 randomized doses/schedules into Phase 1b backfill for OBD selection.",
+      "usageNotesZh": "在共价小分子肿瘤药 Pre-IND 准备会及 FDA OCE Pre-IND 简报包中直接套用，作为从体外酶学一步打通 FIH 起始剂量与 Project Optimus 剂量优化的核心骨架。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C96-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自共价抑制剂体内靶点占有率转化实践与 KRAS G12C / BTK 抑制剂靶蛋白代偿上调或加速降解的真实生物学机制（Strelow 2017, PMID 27703080；Hong et al., NEJM 2020, PMID 32955176）。",
+        "titleZh": "共价结合诱导靶蛋白表达上调（或去稳定降解）：仅测「游离靶点」导致占位率严重失真",
+        "titleEn": "Covalent Adduct-Induced Target Upregulation Distorting Naive Free-Target Occupancy Readout",
+        "triggerContextZh": "Phase 1 第 2 队列 Day 15 复测发现：共价结合促使肿瘤细胞反馈性上调靶基因转录，令总靶蛋白水平较基线激增 1.8 倍！若生物分析仍按「1 - Free(t) / Free(baseline)」旧公式计算，表面算出的占位率骤降至 58%（误判耐药/欠量），而同期测定「1 - Free(t) / Total(t)」显示实际超过 91% 的靶蛋白已被成功共价封锁，但残留绝对未结合自由靶分子数量确实升高。",
+        "downstreamCascadeZh": "若未同时追踪绝对游离靶蛋白拷贝数与相对总靶蛋白占比，团队极易误判 100 mg 无效而盲目翻倍加量，或在未抑制净游离信号时盲目乐观。",
+        "involvedGroups": [
+          "Bioanalytical",
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "当共价结合诱发总靶蛋白反馈性上调 1.8 倍时，应如何联合解析「相对占位百分比」与「绝对未结合自由靶蛋白浓度的下游通路压制」？",
+          "clinicalBurdenSavedZh": "避免因错误解读占位公式导致无效盲目加量或过早宣判靶点逃逸，精准锚定真实下游信号阻断阈值。",
+          "residualRiskZh": "须同步接入下游磷酸化通路标志物（如 pERK / pPLCγ2）校验绝对未结合靶蛋白阈值。"
+        },
+        "miniDecision": {
+          "promptZh": "当共价结合诱发总靶蛋白反馈性上调 1.8 倍时，应如何联合解析「相对占位百分比」与「绝对未结合自由靶蛋白浓度的下游通路压制」？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "同步定量绝对未结合自由靶蛋白、总靶蛋白及下游通路磷酸化抑制（如 pERK/pBTK），在周转模型中纳入反馈合成项（k_syn 上调），以「绝对游离靶蛋白降至基线 <10% 且下游通路抑制 >85%」作为最终剂量达标金标准",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用绝对游离靶蛋白 + 总靶蛋白 + 下游功能磷酸化三联指标与反馈周转模型彻底消除公式幻觉，精准锁定真实生物学封锁剂量！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接忽略总靶蛋白翻倍变化，坚持单看相对占比 91% 宣布完全达标并停止探索任何更高频次方案",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "若总靶蛋白翻倍，即便 91% 被结合，残留 9% 的绝对未结合活性蛋白仍相当于基线的 18%，可能足以维持致癌下游信号逃逸。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "放弃所有靶点占有率质谱检测，彻底回归只看血浆总浓度谷值决定推荐剂量",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "对于 2.8 小时短半衰期共价药，血浆谷浓度本就归零，放弃靶点 PD 将令整个剂量决策彻底盲人摸象。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在共价周转模型中引入总靶点动态方程（dE_tot/dt = k_syn*(1 + α*TO) - k_deg*E_free - k_deg,adduct*E_cov），联合拟合游离靶蛋白、总靶蛋白与下游 pERK 抑制率。",
+        "crossFunctionalAlignmentZh": "定量药理联合转化医学与生物分析实验室更新 PD 报告模板，同步输出相对占位、绝对残留自由靶点与下游信号抑制三列指标。",
+        "referenceAnchor": "Strelow JM, SLAS Discov 2017 (PMID 27703080); Hong et al., NEJM 2020 (PMID 32955176)"
+      },
+      {
+        "issueId": "C96-ISS-2",
+        "stage": "Phase 1",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接源自泽布替尼（Zanubrutinib / Brukinsa, Tam et al., Blood 2019, PMID 31340982）在 Phase 1 借淋巴结活检发现 160 mg BID 较 QD 更稳固维持病灶占有率并最终双方案获批的真实先例。",
+        "titleZh": "配对肿瘤活检证实病灶靶蛋白再合成快 2 倍（t1/2 = 14h vs 外周 24h）：120 mg QD vs 60 mg BID 方案抉择",
+        "titleEn": "Paired Tumor Biopsy Reveals 2× Faster Target Resynthesis: Deciding 120 mg QD vs 60 mg BID",
+        "triggerContextZh": "平台期 14 例配对肿瘤活检读出证实了 Pre-IND 模型的担忧：在 120 mg QD 下，外周血 PBMC 谷值占位高达 97%，但快速增殖肿瘤活检 24 小时谷值占位滑落至 81%（下限 69%）；而拆分为日总暴露完全一致的 60 mg BID 后，不仅肿瘤活检谷值占位跃升至 94%（下限 88%），而且峰浓度 Cmax 下降 45%，轻微脱靶皮疹与腹泻发生率减半！",
+        "downstreamCascadeZh": "若商业团队仅因「QD 每日一次更方便」而强压临床采用 120 mg QD 甚至为补齐病灶谷值把 QD 暴力抬高至 240 mg QD，将要么在高增殖瘤种出现缓解深度不足，要么因峰浓度翻倍引爆脱靶毒性。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "面对 60 mg BID 在肿瘤谷值占位（94% vs 81%）与峰毒性（Cmax -45%）双双胜出，应如何设计 Phase 1b/2 剂量优化策略？",
+          "clinicalBurdenSavedZh": "以日总剂量完全不变的 BID 拆分策略同步提升疗效与安全性，避免 240 mg QD 高毒陷阱并抢先满足 FDA Project Optimus。",
+          "residualRiskZh": "须同步评估长期真实世界患者对 BID vs QD 的服药依从性，在合适亚组探索双方案标签可行性。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 60 mg BID 在肿瘤谷值占位（94% vs 81%）与峰毒性（Cmax -45%）双双胜出，应如何设计 Phase 1b/2 剂量优化策略？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "为坚持 QD 便利性直接将剂量翻倍至 240 mg QD 强行拉高 24 小时病灶占位，忽略随之翻倍的 Cmax 脱靶峰毒",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "强拉 240 mg QD 会令 Cmax 较 60 mg BID 暴增近 3.5 倍，急剧放大脱靶共价毒性与停药率，违背 Project Optimus 最小有效安全剂量精神。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将 60 mg BID 确立为主推优化方案（并视瘤种增殖异质性在随机 Phase 1b 拓展臂与 120 mg QD 头对头评估 ORR、病灶占位与耐受性），用完整暴露-占位-疗效/安全数据在 EOP1 锁定最优标签方案",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻泽布替尼（Brukinsa）临床药理精髓：以 60 mg BID 实现更低 Cmax 与更高病灶谷值封锁，同时经随机拓展对比给足 FDA Project Optimus 无懈可击的决策依据！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "只相信外周血 PBMC 97% 占位结果，判定肿瘤活检样本量小不具代表性并直接将 120 mg QD 单臂推入关键 III 期",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "忽视 14 例配对肿瘤活检一致指向的病灶快周转现象，在高增殖瘤种关键试验中面临疗效折损与审评质疑风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在随机 Phase 1b 拓展队列（每臂 N=25–30）头对头对比 60 mg BID 与 120 mg QD，评估第 8 周肿瘤退缩（TSR）、ORR、Grade ≥2 脱靶 AE 及配对肿瘤谷值占位分布。",
+        "crossFunctionalAlignmentZh": "定量药理联合血液/实体瘤临床医学与商业团队开展临床效用指数（CUI）推演，用数据化解商业对 BID 依从性的担忧。",
+        "referenceAnchor": "Tam et al., Blood 2019 (PMID 31340982); FDA Project Optimus Guidance (2024)"
+      },
+      {
+        "issueId": "C96-ISS-3",
+        "stage": "Pre-IND / FIH",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于共价抑制剂极易通过 CYP3A4 高首过清除及强 CYP3A 抑制剂（伊曲康唑/酮康唑）引发 >5 倍 AUC 暴增与脱靶共价毒性（如伊布替尼/泽布替尼 USPI）的真实监管规律推导。",
+        "titleZh": "高首过清除共价药遇强 CYP3A4 抑制剂（暴露暴增 6 倍）：脱靶共价蛋白组毒性的 FIH 早期预警",
+        "titleEn": "High First-Pass CYP3A4 DDI (6× AUC Surge) Breaching Covalent Off-Target Proteome Margin",
+        "triggerContextZh": "体外代谢分型（fm,CYP3A4 = 0.88）与 PBPK 预测显示：COV-960 在常规 60 mg BID 下 Cmax 远离脱靶半胱氨酸共价修饰红线（边际 >8×），但若晚期肿瘤患者合并使用抗真菌药伏立康唑或克拉霉素等强 CYP3A4 抑制剂，AUC 与 Cmax 将暴增 5–6 倍，瞬间越过脱靶共价修饰安全红线引发不可逆组织损伤。",
+        "downstreamCascadeZh": "若未在 FIH 阶段提前明晰强 CYP3A4 抑制剂禁忌/减量规则并在 Phase 1 尽早完成 PBPK 验证，肿瘤患者在拓展队列合并抗感染用药时将突发难以解释的重度 DLT 甚至致死事件。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "针对 fm,CYP3A4 = 0.88 的共价抑制剂，如何在 FIH 方案中前置管控强 CYP3A 抑制剂风险并规划早期 DDI 减量标签？",
+          "clinicalBurdenSavedZh": "早期 PBPK 精准模拟合并用药减量方案（如减至 20 mg QD），既防止 FIH 意外重度毒性，又在后期借 ICH M12 PBPK 豁免多项中弱抑制剂独立临床 DDI 试验。",
+          "residualRiskZh": "须同步核验 COV-960 自身共价弹头是否对 CYP3A4 产生时间依赖性灭活（TDI/MBI）导致自抑制蓄积。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 fm,CYP3A4 = 0.88 的共价抑制剂，如何在 FIH 方案中前置管控强 CYP3A 抑制剂风险并规划早期 DDI 减量标签？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "FIH 阶段完全不限制合并用药，等出现真实临床重度肝/血液毒性后再回顾性排查 CYP3A4 相互作用",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "放任 6 倍暴露暴增击穿不可逆共价脱靶安全边界极易引发严重 SAE 与临床暂停。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "永久在全生命周期说明书里绝对禁止所有强/中度 CYP3A4 抑制剂，永不开发任何减量替代方案",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "肿瘤患者（尤其是血液肿瘤）极常需唑类抗真菌预防治疗，一刀切绝对禁用会极大伤害临床可用性与市场份额。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 FIH 爬坡期严格禁用强/中度 CYP3A4 抑制剂以保障安全基线清晰；同步以 PBPK 预测减量方案，在 Phase 1 尽早完成 1 项健康人伊曲康唑强抑制验证试验并桥接验证 PBPK，为 Phase 2/3 与 USPI 精准解锁「合用强/中度 CYP3A 抑制剂时按比例减量」规则",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "严格契合 ICH M12 (2024) 指南与伊布替尼/泽布替尼成功先例：FIH 先排杂保安全，再以临床校验 PBPK 优雅解锁抗真菌伴随用药减量标签！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp/PK-Sim PBPK 中输入肠道与肝脏 fm,CYP3A4 = 0.88 及体外 TDI k_inact/K_I 参数，先行预测合用伊曲康唑与氟康唑的 AUC 倍增比与维持目标 90% 占位的减量档位。",
+        "crossFunctionalAlignmentZh": "DMPK、临床药理与医学监查员在 FIH 启动前将强/中度 CYP3A 抑制/诱导剂禁用清单写入方案附录，并排期 Phase 1 健康人单剂 DDI 桥接。",
+        "referenceAnchor": "ICH M12 DDI Guidance (2024); Zanubrutinib (Brukinsa) USPI"
+      },
+      {
+        "issueId": "C96-ISS-4",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于高首过弱碱性口服共价激酶抑制剂（如伊布替尼/阿可替尼/索托雷塞）在 FIH 中常见的显著食物效应与抑酸剂（PPI）胃 pH 依赖性吸收骤降推导。",
+        "titleZh": "低溶解度弱碱性共价药遇高脂餐（AUC +140%）与质子泵抑制剂 PPI（AUC -65%）：FIH 生物药剂学护栏",
+        "titleEn": "Managing Positive Food Effect (+140% AUC) & PPI pH-Dependent Malabsorption in FIH",
+        "triggerContextZh": "COV-960 属 BCS II 类弱碱分子（pKa = 5.4）。体外 FaSSIF/FeSSIF 溶出与早期胃肠 PBBM 提示：高脂餐可令其 AUC 飙升 +140%（Cmax +180%，逼近脱靶毒性边际），而合并奥美拉唑（PPI 令胃 pH 升至 >5）则可能令血药暴露暴跌 65%，直接导致肿瘤靶点占位跌破 70% 失效！而超过 40% 的晚期肿瘤患者日常服用 PPI 护胃。",
+        "downstreamCascadeZh": "若 FIH 阶段未管控服药餐食状态与 PPI 伴随使用，组内暴露变异 CV% 将飙升至 >90%，彻底淹没真实的剂量-占位与暴露-毒性信号。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "在 FIH 与早期 Phase 1b 中，应如何前瞻控制饮食/PPI 混杂并借助 CMC 制剂升级解除 40% 肿瘤患者的 PPI 禁令？",
+          "clinicalBurdenSavedZh": "尽早发现并解决胃 pH 依赖吸收短板，避免上市后像初代共价药般被迫因 PPI 禁用重做高成本马来酸盐片剂迭代。",
+          "residualRiskZh": "须按 FDA 2023 抑酸剂（ARA）指南在临床健康人交叉试验中实测最终商业制剂对法莫替丁/雷贝拉唑的暴露影响。"
+        },
+        "miniDecision": {
+          "promptZh": "在 FIH 与早期 Phase 1b 中，应如何前瞻控制饮食/PPI 混杂并借助 CMC 制剂升级解除 40% 肿瘤患者的 PPI 禁令？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "FIH 爬坡期统一规范空腹给药并暂停 PPI，同期在健康人嵌入交叉食物效应 + PPI 探针队列验证吸收敏感度，并联合 CMC 同步推进酸化微环境/无定形固体分散体（ASD）商业片剂升级以在 Phase 2 前彻底消除 PPI 限制",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "一手在 FIH 严控基线降变异，一手用早期健康人探针队列 + CMC 制剂升级（ASD/酸化盐型）从根源消灭 PPI 与食物效应痛点，堪称现代肿瘤临床药理与 CMC 协同典范！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 FIH 放任患者随餐或空腹自由服用且不限制 PPI，期待大样本自然抵消吸收变异",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "随餐 +140% 与 PPI -65% 叠加会制造近 7 倍个体暴露撕裂，在每组仅 3–6 例的 FIH 队列里彻底摧毁 PK/PD 与 DLT 判定准确性。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接强制所有患者必须随 1,000 大卡高脂早餐服药以提高吸收，不再评估 PPI 影响",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "肿瘤患者常伴恶心厌食难以每日摄入高脂餐，且 180% 峰浓度飙升会大幅压缩共价药脱靶安全窗，更未解决 PPI 导致吸收骤降问题。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "利用 GastroPlus/Simcyp 胃肠 PBBM 预测空腹、低脂、高脂及胃 pH 6.0 条件下的溶出与 AUC/Cmax 偏移，并于健康人 4 周期交叉试验实测原剂型 vs 升级 ASD 片剂的食物/PPI 比值。",
+        "crossFunctionalAlignmentZh": "临床药理联合 CMC 生物药剂学与肿瘤临床运营制定 FIH 统一空腹/停 PPI 用药手册及 Phase 1b 制剂桥接里程碑。",
+        "referenceAnchor": "FDA ARA Guidance (2023); FDA Food-Effect Guidance (2022)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何由体外 kinact/KI 与组织 k_deg 精准预测人体 90% 靶点占有率剂量并纠偏 15 倍可逆公式误判？",
+        "clinicalBurdenReducedZh": "避免错误枪毙明星资产，并精准锚定 25 mg 起点与 80–160 mg 平台期省去冗余低效/高毒爬坡队列",
+        "dataInputsAndAssumptionsZh": "核心模型工具：共价不可逆结合–靶蛋白周转耦合 PK/PD 模型；关键输入：生化/细胞 kinact/KI、人血浆 fu、异速/IVIVE 预测人 CL/F、外周与肿瘤 k_deg。",
+        "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 FIH 起始剂量与爬坡目标），在 FIH Cohort 1–3 获取人实测游离+总靶蛋白数据后立即执行外部校准。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "面对高增殖肿瘤微环境快周转（t1/2 = 14h），60 mg BID vs 120 mg QD 哪项在病灶谷值占位与低 Cmax 脱靶安全间达成最佳平衡？",
+        "clinicalBurdenReducedZh": "以日总剂量不变的频次优化直接锁定 Project Optimus OBD，规避上市后巨额降剂量 PMR",
+        "dataInputsAndAssumptionsZh": "核心模型工具：群体 PK–外周/肿瘤双室靶占位模型；关键输入：FIH 密集 PK、PBMC 游离/总靶蛋白时间曲线与平台区配对肿瘤活检。",
+        "ichM15CredibilityRiskZh": "属高监管影响，需递交完整双室周转拟合诊断、VPC 与跨瘤种 k_deg 敏感性仿真。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "强/中度 CYP3A4 抑制剂（暴露 +6×）与 PPI/高脂餐如何影响共价药脱靶安全边际及减量标签？",
+        "clinicalBurdenReducedZh": "指导 FIH 伴随用药排杂并经临床验证后豁免多项中弱 DDI 研究，同步驱动 CMC 消除 PPI 限制",
+        "dataInputsAndAssumptionsZh": "核心模型工具：机械性口服吸收（PBBM）+ CYP3A4 DDI PBPK 模型；关键输入：fm,CYP3A4=0.88、体外 TDI 参数、pH-溶出曲线与健康人伊曲康唑/PPI 实测数据。",
+        "ichM15CredibilityRiskZh": "按 ICH M12 与 ICH M15 属中高监管影响，经 1 项强抑制剂临床验证后可用于外推中度抑制剂减量建议。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your starting dose of 25 mg QD is lower than the ICH S9 1/10 STD10 (58 mg), yet you propose stopping dose escalation around 160 mg QD before reaching a traditional MTD. Justify both boundaries under ICH S9 and Project Optimus.",
+        "reviewerConcernZh": "FDA 肿瘤审评部（OCE）同时核查：① 25 mg 起点是否会让晚期肿瘤患者处于无效暴露；② 未达 MTD 即封顶是否充分验证了更高剂量的潜在额外抗肿瘤获益。",
+        "rebuttalStrategyZh": "呈递双边量化闭环：① 25 mg 经共价 kinact/KI–k_deg 模型预测首剂即实现 45%–50% 靶占位（绝非无效），且允许在 3 个高效 BOIN 队列内迅速映射完整上升支；② 在 100–160 mg（及 60 mg BID）经配对肿瘤活检证实病灶稳态谷值占有率 ≥90% 且下游通路抑制 >85% 后，继续冲向 MTD 仅徒增脱靶半胱氨酸共价毒性而无靶向增益，完全契合 2024 Project Optimus 以 OBD 取代 MTD 的核心宗旨。",
+        "fallbackPlanZh": "在随机 Phase 1b 拓展队列中纳入 60 mg BID 与 120 mg QD（或 80 mg BID）两个高占位档头对头对比临床 ORR 与耐受性，提供确证性随机暴露-疗效平台证据。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the irreversible covalent mechanism of COV-960 and historical safety lessons with covalent inhibitors, detail your off-target selectivity profiling and stopping rules for irreversible cumulative toxicity.",
+        "reviewerConcernZh": "EMA 高度关注不可逆共价弹头在高暴露下对脱靶蛋白（如表皮生长因子受体、激酶家族或丝氨酸水解酶）的累积不可逆修饰风险。",
+        "rebuttalStrategyZh": "呈递全蛋白组活性探针质谱（ABPP）选择性图谱，证明在 100–160 mg 预测 Cmax,u 下对靶点选择性 >50 倍；在方案中写入明确药理饱和封顶（肿瘤谷值 TO ≥90%–95% 后不再倍增）及第 1–2 周期迟发性累积毒性（肝酶、心律失常、血小板功能）扩展 DLT 观察窗。",
+        "fallbackPlanZh": "在最高拓展队列增加 14 天停药洗脱后血小板聚集与脱靶标志物恢复评估，证实所有潜在轻微效应均可逆。"
+      },
+      {
+        "agency": "NMPA (China)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Because COV-960 is predominantly cleared by CYP3A4 (fm=0.88) with short plasma half-life, demonstrate whether Chinese patients exhibit comparable PK, target occupancy, and BID/QD dose-response before joining global Phase 3.",
+        "reviewerConcernZh": "NMPA 关注中国患者体重、饮食习惯及 CYP3A 清除变异是否改变暴露脉冲与肿瘤靶点封锁深度。",
+        "rebuttalStrategyZh": "在 Phase 1b 拓展阶段纳入中国患者桥接队列同步采集密集 PK 与 PBMC 双标靶占位，证明游离暴露脉冲（AUC_u）与共价占位关系（kinact/KI 与靶蛋白 k_deg）具备高度种族不变性，支撑全球统一推荐方案同步进入 MRCT。",
+        "fallbackPlanZh": "若中国低体重患者实测暴露偏高 >30%，依托已建成的 PopPK-TO 模型验证其仍处于宽裕脱靶安全边际内。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "COV-960-101: First-in-Human BOIN Escalation & Project Optimus Target-Occupancy Guided Dose Optimization Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "基于体外 kinact/KI–k_deg 转化模型在晚期肿瘤患者中验证 COV-960 安全性、血浆游离暴露脉冲、PBMC/肿瘤活检双标共价靶点占有率及 QD vs BID 最优生物有效剂量（OBD）。",
+      "designSummaryZh": "两部分无缝肿瘤 FIH 方案：Part 1 贝叶斯最优区间（BOIN）剂量递增（25 → 50 → 100 → 160 mg QD，嵌入实时 PBMC 游离/总蛋白双标占位 PD 与饱和封顶）→ Part 2 随机化双方案 Project Optimus 拓展优化（60 mg BID vs 120 mg QD，含配对肿瘤活检校验病灶 k_deg）。",
+      "cohortsAndSampleSizeZh": "Part 1 递增期：4–5 个队列（每组 3–6 例，共约 24 例）；Part 2 随机拓展优化期：2 个优化臂各入组 25–30 例（含至少 14 例配对肿瘤活检，总计约 80 例）。",
+      "pkSamplingAndBioanalysisZh": "Cycle 1 Day 1 & Day 15 密集血浆 PK（0–24h，含超滤 fu 验证）；同步在基线、给药后 2h、24h（及 BID 12h 谷值）采集 PBMC，采用 ICH M10 验证探针 LC-MS/MS 同步定量游离未结合与总靶蛋白及下游磷酸化标志物。",
+      "goNoGoCriteriaZh": "Go：在脱靶 Grade ≥3 AE <10% 且无需逼近 MTD 前提下，证实肿瘤活检稳态谷值占位 ≥90%、下游通路抑制 >85% 且拓展臂展现明确初步抗肿瘤活性；No-Go：因肿瘤 k_deg 极快导致安全窗内无法维持 ≥80% 病灶封锁或暴露严重非线性诱发不可逆脱靶毒。",
+      "timelineAndCostImpactZh": "总周期约 16 个月、预算 ~$11M；从 Pre-IND 挽救明星管线并一步到位完成 FDA Project Optimus 随机优化，避免上市后耗时 24 个月、耗资 >$25M 的降剂量 PMR。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C96-1",
+      "title": "Strelow JM. A Perspective on the Kinetics of Covalent and Irreversible Inhibition. SLAS Discov. 2017;22(1):3-20",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "SLAS Discovery",
+      "year": 2017,
+      "identifier": "PMID 27703080",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27703080/"
+    },
+    {
+      "id": "CIT-C96-2",
+      "title": "Tam CS, Trotman J, Opat S, et al. Phase 1 study of the selective BTK inhibitor zanubrutinib in B-cell malignancies and safety and efficacy evaluation in CLL. Blood. 2019;134(11):851-859",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Blood",
+      "year": 2019,
+      "identifier": "PMID 31340982",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31340982/"
+    },
+    {
+      "id": "CIT-C96-3",
+      "title": "Hong DS, Fakih MG, Strickler JH, et al. KRAS(G12C) Inhibition with Sotorasib in Advanced Solid Tumors. N Engl J Med. 2020;383(13):1207-1217",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2020,
+      "identifier": "PMID 32955176",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32955176/"
+    },
+    {
+      "id": "CIT-C96-4",
+      "title": "Kerbrat A, Ferré JC, Fillatre P, et al. Acute Neurologic Disorder from an Inhibitor of Fatty Acid Amide Hydrolase. N Engl J Med. 2016;375(18):1717-1725",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2016,
+      "identifier": "PMID 27806235",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27806235/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

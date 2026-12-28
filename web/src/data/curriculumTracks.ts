@@ -1,5 +1,8 @@
 export type TrackId =
-  | 'TRACK_FIH'
+  | 'TRACK_FIH_SM_DMPK'
+  | 'TRACK_FIH_ONC'
+  | 'TRACK_FIH_BIOLOGICS'
+  | 'TRACK_FIH_NEXTGEN'
   | 'TRACK_ONC_OPT'
   | 'TRACK_BIOPHARM'
   | 'TRACK_DDI_SAFETY'
@@ -21,18 +24,48 @@ export interface CurriculumTrack {
 
 export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   {
-    id: 'TRACK_FIH',
-    shortTitleZh: 'Track 1 · FIH 与前沿机制',
-    titleZh: 'FIH 转化、早研破冰与前沿靶点机制',
-    titleEn: 'FIH Translation, MABEL, Covalent, TMDD, PROTAC & α-TAT',
+    id: 'TRACK_FIH_SM_DMPK',
+    shortTitleZh: 'Track 1 · FIH 小分子与 DMPK 转化',
+    titleZh: 'Pre-IND / FIH 小分子起始剂量、异速缩放/IVIVE 与安全门控',
+    titleEn: 'FIH Small Molecule: NOAEL/MABEL, Mahmood RoE, AO-IVIVE, fu Shift, hERG, MIST & BIA 10-2474',
     descriptionZh:
-      '攻克双抗 MABEL/SUD、CAR-T/AAV 动力学、PROTAC 钩状效应与 MIST、Ac-225 反冲剂量学、共价抑制剂靶点占有率解耦及 TMDD 抗原沉没。',
+      '系统攻克小分子首次人体核心壁垒：FDA 2005/MABEL 三角定标、垂直异速偏移、醛氧化酶 IVIVE 低估、种属 fu 漂移、BCS II 亚比例 SDD、超比例暴露封顶、hERG/MIST、哨兵伞形方案、MAD 蓄积、前药酯酶与毒理种属论证。',
     badgeColor: 'bg-[#e8f0fe] text-[#1967d2] ring-transparent',
-    caseIds: ['C01', 'C09', 'C13', 'C14', 'C26', 'C28'],
+    caseIds: ['C13', 'C69', 'C70', 'C71', 'C72', 'C73', 'C74', 'C75', 'C76', 'C77', 'C78', 'C79', 'C80'],
+  },
+  {
+    id: 'TRACK_FIH_ONC',
+    shortTitleZh: 'Track 2 · FIH 肿瘤与前沿模态爬坡',
+    titleZh: '肿瘤 Pre-IND / FIH：ICH S9、BOIN、双抗/掩蔽体、ADC 与核药首剂',
+    titleEn: 'FIH Oncology: STD10/HNSTD, ATD/BOIN, ADC Stability, Probody/TCE MABEL, RLT Microdosing & Backfill',
+    descriptionZh:
+      '覆盖肿瘤 FIH 全套高阶工艺：1/10 STD10 vs 1/6 HNSTD、3+3 升级 ATD+BOIN、TCE MABEL/SUD、掩蔽双抗 Probody 泄漏窗、ADC 载荷 HNSTD、Ac-225/微剂量诊疗核药、共价/TMDD 及 FIH 早期 Backfill 捕获 MBED。',
+    badgeColor: 'bg-[#fce8e6] text-[#c5221f] ring-transparent',
+    caseIds: ['C01', 'C14', 'C26', 'C28', 'C81', 'C82', 'C83', 'C84', 'C85', 'C86'],
+  },
+  {
+    id: 'TRACK_FIH_BIOLOGICS',
+    shortTitleZh: 'Track 3 · FIH 大分子、CNS 与抗感染',
+    titleZh: '大分子、CNS 脑穿梭、抗感染 HFIM 与罕见病首次人体实战',
+    titleEn: 'FIH Biologics & Specialty: TGN1412 CRA, TMDD, Surrogate mAb, YTE, FIH-SC, PET RO, TfR1 & HFIM',
+    descriptionZh:
+      '深潜大分子与特色治疗域 FIH：TGN1412 固相 CRA、强 TMDD 抗原黑洞、无交叉反应替代抗体、YTE 超长洗脱、FIH-SC 淋巴吸收、可溶性总/游离靶点、CNS PET RO、TfR1 脑穿梭、抗感染 HFIM、共价转化、口服肽滴定与罕见病 First-in-Patient。',
+    badgeColor: 'bg-[#f3e8fd] text-[#7627bb] ring-transparent',
+    caseIds: ['C46', 'C87', 'C88', 'C89', 'C90', 'C91', 'C92', 'C93', 'C94', 'C95', 'C96', 'C97', 'C98'],
+  },
+  {
+    id: 'TRACK_FIH_NEXTGEN',
+    shortTitleZh: 'Track 4 · FIH 核酸、CGT 与局部缩放',
+    titleZh: '核酸、CAR-T、AAV、体内 CRISPR 与吸入/眼部局部 FIH 首次人体',
+    titleEn: 'FIH Next-Gen Modalities: GalNAc-siRNA, IT-ASO CSF Scaling, AAV NAb, CAR-T, mRNA-LNP & Local OIP/IVT',
+    descriptionZh:
+      '聚焦最前沿模态的 FIH 定标：GalNAc-siRNA 肝内 RISC 缩放、鞘内 ASO 脑脊液容积缩放与 DRG 监控、AAV9 不可重复首剂与 NAb 阈值、CAR-T 细胞动力学与错峰、体内 CRISPR、mRNA-LNP CARPA 及肺重/玻璃体局部缩放。',
+    badgeColor: 'bg-[#e4f7fb] text-[#007b83] ring-transparent',
+    caseIds: ['C09', 'C42', 'C44', 'C99', 'C100', 'C101', 'C102', 'C103', 'C104'],
   },
   {
     id: 'TRACK_ONC_OPT',
-    shortTitleZh: 'Track 2 · 肿瘤剂量与联合',
+    shortTitleZh: 'Track 5 · 肿瘤剂量优化与联合',
     titleZh: 'Project Optimus 剂量优化、TGI-OS 与联合/间歇策略',
     titleEn: 'Optimus Dose Optimization, ODAC, TGI-OS, Combo & Intermittent',
     descriptionZh:
@@ -42,9 +75,9 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   },
   {
     id: 'TRACK_BIOPHARM',
-    shortTitleZh: 'Track 3 · 制剂、食物与桥接',
-    titleZh: '生物药剂学、食物/rBA、RSABE 与复杂剂型桥接',
-    titleEn: 'Food Effect, FFP→Tablet rBA, RSABE, IVIVC, SNAC & rHuPH20 SC',
+    shortTitleZh: 'Track 6 · 制剂、食物与桥接',
+    titleZh: '生物药剂学、食物/rBA、RSABE 与吸入/复杂剂型桥接',
+    titleEn: 'Food Effect, FFP→Tablet rBA, RSABE, IVIVC, SNAC, rHuPH20 SC & Pulmonary OIP PBBM',
     descriptionZh:
       '掌握 rHuPH20 大体积皮下桥接、CMC 停产换商业片与食物效应、GLP-1 胃排空延迟、高变异药 RSABE、Level A IVIVC、SNAC 环肽与经口吸入（OIP）肺部 PBBM 虚拟生物等效。',
     badgeColor: 'bg-[#fef7e0] text-[#b06000] ring-transparent',
@@ -52,7 +85,7 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   },
   {
     id: 'TRACK_DDI_SAFETY',
-    shortTitleZh: 'Track 4 · DDI、QTc 与器官损',
+    shortTitleZh: 'Track 7 · DDI、QTc 与器官损',
     titleZh: 'ICH M12 DDI/转运体、PBPK、C-QTc 与肝肾损标签',
     titleEn: 'ICH M12, TDI/PBPK, CP-I, OCT2 Pseudo-Nephrotox, QTc & Organ Label',
     descriptionZh:
@@ -62,18 +95,18 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   },
   {
     id: 'TRACK_IMMUNO_RARE',
-    shortTitleZh: 'Track 5 · 自免、生物药与罕见病',
+    shortTitleZh: 'Track 8 · 自免、生物药与罕见病',
     titleZh: '自免单抗、FcRn、生物类似药、IBD 与罕见病 ERT',
     titleEn: 'Autoimmune Biologics, ADA/NAb, FcRn QSP, Biosimilar, TYK2 & ERT',
     descriptionZh:
-      '涵盖 ICH M15 单抗改频、Phase 3 高滴度 NAb 危机、FcRn 拮抗剂 IgG QSP、351(k) 生物类似药 3 臂桥接、IBD 粪便漏药、ERT 替代终点、TYK2 选择窗与自免 CAR-T。',
+      '涵盖 ICH M15 单抗改频、Phase 3 高滴度 NAb 危机、FcRn 拮抗剂 IgG QSP、351(k) 生物类似药 3 臂桥接、IBD 粪便漏药、ERT 替代终点与 TYK2 选择窗。',
     badgeColor: 'bg-[#f3e8fd] text-[#7627bb] ring-transparent',
-    caseIds: ['C05', 'C11', 'C37', 'C38', 'C39', 'C40', 'C41', 'C42'],
+    caseIds: ['C05', 'C11', 'C37', 'C38', 'C39', 'C40', 'C41'],
   },
   {
     id: 'TRACK_INFECTIOUS_SP',
-    shortTitleZh: 'Track 6 · 抗感染与特殊人群',
-    titleZh: '抗感染 PTA、疫苗免疫持久性、长效注射剂与新生儿/儿科/妊娠人群',
+    shortTitleZh: 'Track 9 · 抗感染、疫苗与特殊人群',
+    titleZh: '抗感染 PTA、疫苗 CoP、长效注射剂与新生儿/儿科/妊娠人群',
     titleEn: 'Antimicrobial PTA, Vaccine CoP, LAI Flip-Flop, Neonatal Ontogeny & PLLR',
     descriptionZh:
       '实战重症 ICU 肾亢进蒙特卡洛 PTA、长效 HIV 注射剂耐药长尾、婴幼儿 YTE 单抗、ICH E11A 儿科外推、新生儿 Rhodin 发育成熟度定标、疫苗双指数 CoP 加强针及妊娠 PLLR PBPK。',
@@ -82,17 +115,17 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   },
   {
     id: 'TRACK_CNS_NEXTGEN',
-    shortTitleZh: 'Track 7 · CNS、核酸与基因编辑',
-    titleZh: 'CNS 血脑屏障、鞘内 ASO、siRNA、mRNA 与体内 CRISPR',
-    titleEn: 'CNS ARIA/BBB PET RO, IT-ASO NfL, siRNA, mRNA-LNP, CRISPR & REMS',
+    shortTitleZh: 'Track 10 · CNS、核酸与 REMS',
+    titleZh: 'CNS ARIA、GalNAc-siRNA、鞘内 ASO、mRNA-LNP 与 REMS',
+    titleEn: 'CNS ARIA-E, GalNAc-siRNA, IT-ASO NfL, mRNA Anti-PEG ABC & Mavacamten REMS',
     descriptionZh:
-      '覆盖抗 Aβ 单抗 ARIA-E、GalNAc-siRNA 长效解耦、鞘内 ASO 与 NfL 替代终点、体内 CRISPR LNP 敲除、mRNA 抗 PEG ABC 现象、BBB Kp,uu PET RO 与 Mavacamten REMS。',
+      '覆盖抗 Aβ 单抗 ARIA-E 与 SC 桥接、GalNAc-siRNA 长效解耦、鞘内 ASO 与 NfL 替代终点、mRNA 抗 PEG ABC 现象及 Mavacamten CYP2C19 REMS 管控。',
     badgeColor: 'bg-[#e8f0fe] text-[#0b57d0] ring-transparent',
-    caseIds: ['C07', 'C08', 'C43', 'C44', 'C45', 'C46', 'C47'],
+    caseIds: ['C07', 'C08', 'C43', 'C45', 'C47'],
   },
   {
     id: 'TRACK_PMX_GOV',
-    shortTitleZh: 'Track 8 · Principal PMx 与全球治理',
+    shortTitleZh: 'Track 11 · Principal PMx 与全球治理',
     titleZh: 'Principal 级 PMx 方法学、RWE、AI/ML 与全球同步申报',
     titleEn: 'Beal M3 BLQ, Time-Varying CL, MRCT/PGx, RWE, AI/ML & Form 483',
     descriptionZh:
@@ -102,11 +135,11 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
   },
   {
     id: 'TRACK_PMX_MASTERY',
-    shortTitleZh: 'Track 9 · 核心 PMx 建模大师课',
+    shortTitleZh: 'Track 12 · 核心 PMx 建模大师课',
     titleZh: '核心定量药理模型决策：MCP-Mod、GOF/FFEM、TDI-PBPK、纵横联合、MBMA、Friberg 与局部 VBE',
     titleEn: 'Core Pharmacometrics Mastery: MCP-Mod, GOF/$MIX/FFEM, TDI-PBPK, Joint OS, Local VBE, MBMA, Friberg & FIM',
     descriptionZh:
-      '纯粹以定量模型产生临床决策核心依据：FDA Fit-for-Purpose MCP-Mod 剂量探索、MBMA 竞品对标、Friberg 骨髓抑制、D-Optimal FIM、延迟启动疾病进展、RTTE、CTS/QSP-VBE、PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS 与局部 IVPT-VBE！',
+      '纯粹以定量模型产生临床决策核心依据：FDA Fit-for-Purpose MCP-Mod 剂量探索、MBMA 竞品对标、Friberg 骨髓抑制、D-Optimal FIM、延迟启动疾病进展、RTTE、CTS/QSP-VBE、PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS 与局部 IVPT-VBE。',
     badgeColor: 'bg-[#d3e3fd] text-[#041e49] ring-transparent',
     caseIds: ['C55', 'C56', 'C57', 'C58', 'C59', 'C60', 'C61', 'C62', 'C63', 'C64', 'C65'],
   },

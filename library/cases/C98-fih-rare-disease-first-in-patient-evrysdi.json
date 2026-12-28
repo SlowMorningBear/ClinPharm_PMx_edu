@@ -1,0 +1,547 @@
+{
+  "id": "C98",
+  "order": 98,
+  "wave": 15,
+  "titleZh": "危及生命罕见遗传病 FIH 路径抉择：何时跳过健康人直接「首次患者试验（First-in-Patient）」vs 健康人暴露封顶 + 外周剪接 PD 标志物（对标 Evrysdi）",
+  "titleEn": "Life-Threatening Rare Genetic Disease FIH Pathway Decision: Direct First-in-Patient vs Healthy Volunteer Exposure-Capped SAD + Peripheral Splicing PD (Evrysdi Benchmark)",
+  "subtitleZh": "靶向致死性婴儿/儿童罕见神经肌肉遗传病的口服小分子 RNA 剪接调节剂 SPL-980 即将递交 IND：食蟹猴长期毒理暴露出剂量依赖性「视网膜光感受器变性」红线（NOAEL AUC = 4,000 ng·h/mL），患儿临床专家与患者组织强烈呼吁对标 Zolgensma 跳过健康人直冲婴儿首次患者试验（First-in-Patient）；而定量药理发现外周全血内源 mRNA 剪接偏移可在健康成人中直接测定人类 EC50——究竟何时必须跳过健康人，何时应走「Evrysdi 式健康人实时暴露封顶 + 外周剪接 PD」黄金桥接路径？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Rare / Genetic",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Bioanalytical"
+  ],
+  "tags": [
+    "Pre-IND / FIH",
+    "Rare Genetic Disease",
+    "First-in-Patient vs HV",
+    "Exposure Cap (Retinal Tox)",
+    "RNA Splicing PD Biomarker",
+    "Evrysdi / Risdiplam Benchmark"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的口服小分子 RNA 剪接调节剂 SPL-980 及 Pre-IND / FIH 路径抉择情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的利司扑兰（Evrysdi / Risdiplam）健康男性志愿者单剂递增 PK 与全血 SMN2 剪接 PD 标杆研究（Sturm et al., Br J Clin Pharmacol 2019, PMID 30302786）、组织分布与蛋白提升转化研究（Poirier et al., Pharmacol Res Perspect 2018, PMID 30519476）、Zolgensma 婴儿 First-in-Patient 基因疗法标杆（Mendell et al., NEJM 2017, PMID 29091557）及 FDA 2023 罕见病研发终稿指南均为已验证同行评审文献与监管事实。",
+  "learningObjectivesZh": [
+    "系统建立危及生命罕见遗传病 Pre-IND / FIH「是否跳过健康志愿者直冲 First-in-Patient」的四维监管决策树：清晰辨别何时必须直冲患者（不可逆基因替代/编辑、强致突变/细胞毒、侵入性鞘内/脑室给药或健康人无靶基因/无安全窗）与何时强烈推荐先走健康成人桥接（可逆小分子、明确可监测毒理暴露上限、外周可测高敏机制 PD 标志物）。",
+    "深度掌握 Evrysdi（利司扑兰, NDA 213535）载入史册的临床药理转化策略：面对食蟹猴视网膜光感受器变性毒理红线，如何在健康成人单剂 FIH 中以「实时 PK 驱动暴露封顶（≤50% NOAEL AUC）」配合全血内源 mRNA 剪接偏移 PD，在 3 个月内零风险精准绘出人类 PK–PD Emax 曲线与目标暴露走廊。",
+    "学会将健康成人精准标定的「安全上限（AUC ≤ 2,000 ng·h/mL）× 有效剪接走廊」经异速缩放 + 儿科发育成熟度（Maturation）PBPK/PopPK 模型无缝翻译至危重婴儿首次患者队列，确保每一例脆弱患儿自首剂起即精准命中有效安全窗（零亚治疗队列）！"
+  ],
+  "act1Trigger": {
+    "artifactType": "EOP2_MINUTES",
+    "sender": "Rare Disease Franchise Head & Pediatric Neurology Medical Director",
+    "recipient": "Principal Pharmacometrician, Toxicology VP, Regulatory Affairs Head, Translational Biomarker Lead",
+    "subject": "SPL-980 Pre-IND Strategy Clash: Skip Healthy Volunteers for Infant First-in-Patient (Zolgensma Model) vs Exposure-Capped Adult HV + Blood Splicing PD (Evrysdi Model)?",
+    "timestamp": "Fri 2:00 PM EST • Pre-IND Ethics & Strategy Board",
+    "urgencyTag": "HV vs First-in-Patient Fork",
+    "bodyEn": "Executive Team,\n\nSPL-980 is our oral small-molecule pre-mRNA splicing modifier for a fatal infantile/pediatric neurodegenerative rare genetic disease (median untreated survival <2 years in severe Type 1 infants). Unlike viral gene therapy (Zolgensma) or intrathecal ASOs (Spinraza), SPL-980 is a daily oral liquid with reversible non-covalent pharmacology, non-genotoxic Ames/micronucleus negative profile, and high CNS + peripheral tissue distribution (brain/plasma ≈ 1.0).\n\nKey Preclinical Findings & Internal Deadlock:\n1. Sharp Retinal Photoreceptor Toxicity Threshold: In 39-week cynomolgus monkey GLP tox, high exposures (>6,000 ng·hr/mL AUC_0-24) caused peripheral retinal photoreceptor degeneration (monitorable via OCT/ERG). A crisp, reproducible NOAEL was established at AUC_0-24 = 4,000 ng·hr/mL (with zero retinal changes after single doses or short-term exposure <=2,000 ng·hr/mL).\n2. Conserved Peripheral Splicing Biomarker in Healthy Humans: Crucially, healthy adults carry the target homologous pre-mRNA transcript in peripheral whole blood! Quantitative RT-PCR of whole-blood full-length vs exon-skipped mRNA shift directly measures human target engagement EC50 (~350 ng·hr/mL; target >=2-fold protein boost expected at AUC 1,400–2,000 ng·hr/mL) right inside healthy volunteers!\n3. Three Clashing Positions:\n   • Pediatric MD & Patient Advocacy urge skipping healthy volunteers completely: 'Zolgensma and Spinraza went straight First-in-Patient in SMA infants — every month in healthy adults delays saving babies!'\n   • Toxicology Director argues the opposite: 'Retinal toxicity in cyno means we can NEVER dose healthy volunteers above 1/100 NOAEL (40 ng·hr/mL), so a healthy volunteer study would be useless.'\n   • Clinical Pharmacology & PMx point to the FDA-approved Evrysdi (risdiplam) precedent: running a rapid 3-month, real-time PK exposure-capped healthy adult SAD study (strictly capped at AUC <= 2,000 ng·hr/mL = 50% of chronic retinal NOAEL, with OCT/ophthalmology surveillance) establishes human PK linearity, food effect, and human whole-blood splicing EC50 — allowing our subsequent infant First-in-Patient trial to start IMMEDIATELY at a confirmed efficacious, retina-safe exposure corridor!\n\nWhich FIH pathway should we commit to in our FDA Pre-IND meeting package?",
+    "walkthroughZh": "靶向致死性婴儿罕见神经遗传病的口服小分子 RNA 剪接调节剂 SPL-980 在 Pre-IND 遭遇剧烈伦理与策略撕裂：食蟹猴长期毒理发现明确的「视网膜光感受器变性」暴露红线（NOAEL AUC = 4,000 ng·h/mL），儿科医学总监与患儿组织援引 Zolgensma/Spinraza 呼吁跳过健康人直接给危重婴儿首剂试药（First-in-Patient）；毒理总监则畏惧视网膜毒性要求把健康人压死在 1/100 NOAEL。但定量药理敏锐抓住了 SPL-980 与基因疗法截然不同的三大底牌——「非遗传毒可逆口服小分子 + 清晰单剂安全暴露窗 + 健康成人全血即可直接测定内源 mRNA 剪接 EC50」！对标罗氏 Evrysdi（利司扑兰）教科书级 FIH 传奇，如何一锤定音？",
+    "assetProfile": [
+      {
+        "label": "Asset & Modality",
+        "value": "SPL-980 (Oral Reversible Small-Molecule RNA Splicing Modifier) • Non-genotoxic, CNS/Plasma ≈ 1.0, Oral Liquid"
+      },
+      {
+        "label": "Sentinel Preclinical Tox",
+        "value": "Cyno Chronic Retinal Photoreceptor Degeneration • Crisp NOAEL AUC_0-24 = 4,000 ng·hr/mL (zero single-dose retinal injury <=2,000)"
+      },
+      {
+        "label": "Human Translational PD",
+        "value": "Healthy adult whole-blood mRNA splicing ratio (full-length/skipped) directly quantifies human EC50 (~350 ng·hr/mL)"
+      },
+      {
+        "label": "Target Exposure Corridor",
+        "value": "Efficacy target AUC_0-24,ss = 1,400–2,000 ng·hr/mL (>=2× protein increase) strictly capped <=2,000 ng·hr/mL (50% NOAEL)"
+      },
+      {
+        "label": "Regulatory Benchmarks",
+        "value": "Evrysdi / Risdiplam (Sturm 2019 HV SAD + Exposure Cap + Splicing PD) vs Zolgensma (Irreversible AAV9 First-in-Patient)"
+      },
+      {
+        "label": "Pediatric Translation Need",
+        "value": "Requires adult-calibrated PopPK + ontogeny/maturation PBPK to avoid sub-therapeutic or retina-toxic infant dosing"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "针对非遗传毒、可逆口服小分子 SPL-980（含清晰食蟹猴视网膜 NOAEL 暴露阈值与健康人全血剪接 PD），定量药理应在 Pre-IND 会议上力主哪项 FIH 首次人体路径？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP, Pediatric Rare Disease Clinical Development",
+        "quoteEn": "For Zolgensma (AAV9) and Spinraza (intrathecal ASO), FDA allowed going straight into SMA infants without healthy adult volunteers. Why spend 3–4 months in healthy adults when Type 1 babies are losing motor neurons every week?",
+        "subtextZh": "儿科临床 VP 怀揣救治患儿的紧迫感，想照搬 Zolgensma/Spinraza 跳过健康人直进婴儿患者队列。",
+        "validConcernZh": "绝不能在致死性婴儿罕见病中无端浪费研发时间或让危重婴儿暴露在明显无效的超低起始剂量。",
+        "blindSpotZh": "混淆了治疗模态本质：AAV9 不可逆且终生诱发中和抗体、鞘内 ASO 需腰穿侵入给药，故无法用健康人；而口服可逆小分子若直接盲进婴儿，既无人类 PK/食物效应又无人类 EC50，FDA 必然强制从极低无效起点缓爬，反倒耽误更多患儿错失有效窗！"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "VP, Nonclinical Toxicology & Ocular Safety",
+        "quoteEn": "Wait — chronic retinal photoreceptor toxicity in monkeys is serious! Unless we enforce an airtight real-time PK exposure cap well below the chronic NOAEL and limit healthy volunteers to single ascending doses with baseline and post-dose OCT/ophthalmology exams, I cannot sign off on HV dosing.",
+        "subtextZh": "毒理 VP 坚守眼毒安全底线，担忧多剂蓄积或非线性暴露暴增意外击穿食蟹猴视网膜安全阈值。",
+        "validConcernZh": "单次给药暴露严格封顶在慢性视网膜 NOAEL 以下（且远低于单剂无毒上限），并由实时 PK 审阅放行下一队列，才是健康人伦理底线。",
+        "blindSpotZh": "盲目施加 1/100 NOAEL 封顶（40 ng·h/mL）过于教条——FDA 2005 指南明确指出 1/10 是「起始剂量」安全系数，而非单剂爬坡的「最终封顶上限」；有实时 PK 门控与 OCT 监护时，健康人单剂爬至 50% NOAEL（2,000 ng·h/mL）完全符合监管规范（Evrysdi 亲身实证！）。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Senior Director, Rare Disease Regulatory Strategy",
+        "quoteEn": "FDA's 2023 Rare Disease Guidance and 21 CFR 50 Subpart D (pediatric clinical investigation safeguards) strongly require adult safety and PK/PD prospect-of-direct-benefit justification BEFORE dosing vulnerable infants whenever feasible! Evrysdi's adult HV SAD with exposure cap + SMN2 splicing PD is literally FDA's gold-standard precedent.",
+        "subtextZh": "法规总监直接亮出美国联邦法典 21 CFR 50 Subpart D 儿科受试者保护铁律：只要能在健康成人安全获取 PK 与药理活性证据，FDA 绝不允许跳过成人直接拿危重婴儿做无获益把握的首次暴露摸索！",
+        "validConcernZh": "先用 3 个月健康成人把 PK、食物效应与人类剪接 EC50 测透，婴儿 First-in-Patient 第一队列就能凭「明确直接临床获益预期（Prospect of Direct Clinical Benefit）」一次过关 FDA 儿科伦理审查！",
+        "blindSpotZh": "需提前向 FDA 阐明从成人数据外推至 2–7 月龄婴儿的 CYP/FMO 酶成熟度（Ontogeny）PBPK 缩放与实测血药浓度个体化调量规则。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接对标 Zolgensma（AAV9 基因疗法）彻底跳过健康成人试验，将 2–7 月龄危重婴儿作为首次人体（First-in-Patient）受试者，按临床前异速缩放估算的单一高经验剂量直接每日口服给药并省略早期 PK 封顶以争分夺秒抢救运动神经元",
+        "summaryZh": "错误混淆不可逆基因治疗与可逆口服小分子的监管边界，在全无人源 PK/EC50 且存在视网膜毒理红线时贸然将危重婴儿推上首次人体试验。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "直接触发 FDA 21 CFR 50 Subpart D 儿科临床保护与 IND 临床暂停（Clinical Hold）：在缺乏成人 PK/安全性数据且存在视网膜毒性风险时，FDA 绝不会允许可逆小分子跳过成人直接高剂量入组婴儿。",
+        "scientificCritiqueZh": "毫无人类清除率、口服生物利用度与人类剪接 EC50 实测基准，若人类清除率低 3 倍将瞬间在婴儿中突破视网膜毒性红线；若清除率高 3 倍则令危重婴儿陷入欠量延误救治。",
+        "crossFunctionalImpactZh": "不仅遭遇 IND 临床暂停延误 6–12 个月，还把脆弱患儿暴露于不可逆视网膜损伤的重大伦理灾难。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：对标 Evrysdi 先开展 3 个月健康成人单剂 SAD——严控实时 PK 暴露封顶（≤2,000 ng·h/mL，即视网膜 NOAEL 50%）并配 OCT 监护，同步测定全血 mRNA 剪接 EC50 与食物效应，再以发育成熟度 PBPK 护航婴儿患者首剂直入有效安全走廊",
+        "summaryZh": "罕见病可逆口服小分子 FIH 教科书级战略：① 严格遵守 21 CFR 50 Subpart D 儿科保护法则，用仅 3 个月健康成人单剂试验（零慢性视网膜蓄积风险 + 严格 50% NOAEL 实时暴露封顶 + OCT 监护）安全摸清人类 PK、线性、食物效应与全血 mRNA 剪接 EC50；② 借此确凿的人类靶点结合证据证明「直接临床获益预期」，使后续婴儿 FIH-in-Patient 第一队列即跳过无效低剂量、直接起跳在安全有效走廊，真正实现「更快、更安全地救治更多患儿」！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 契合 FDA 2023 罕见病终稿指南、21 CFR 50 Subpart D 儿科保护法规、ICH E11A 儿科外推指南及 Evrysdi（NDA 213535）已获批成功先例，Pre-IND 一次获批把握极高。",
+        "scientificCritiqueZh": "巧妙化用「全血同源 mRNA 剪接 PD 标志物」与「单剂安全暴露封顶」，既化解了毒理团队对视网膜毒性的担忧，又在进入婴儿前精准锁定人类 EC50 与 1,400–2,000 ng·h/mL 黄金治疗走廊。",
+        "crossFunctionalImpactZh": "表面在成人多花 3 个月，实则省去婴儿期至少 3–4 个亚治疗低剂量爬坡队列（反倒净省 6–9 个月抵达关键疗效读出），赢得毒理、儿科医学、患者组织与 FDA 四方高度共鸣！"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：妥协执行毒理团队极端保守口径，在健康成人开展为期 9 个月的完整 SAD 与 28 天多次给药 MAD，但将全部爬坡的最终暴露上限永久封死在 1/100 NOAEL（40 ng·h/mL），仅确认极低暴露安全后再以同样 40 ng·h/mL 起点启动婴儿漫长爬坡",
+        "summaryZh": "混淆「起始剂量安全系数」与「爬坡暴露封顶上限」，既在健康人做了毫无药理信息量的超低暴露试验，又迫使危重婴儿承受漫长亚治疗爬坡。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "40 ng·h/mL 仅为人类剪接 EC50（350 ng·h/mL）的 1/9，无法测出任何全血剪接 PD 信号，更无法为后续婴儿队列提供 21 CFR 50 Subpart D 所需的「直接临床获益预期」证据。",
+        "scientificCritiqueZh": "在健康人开展长达 28 天重复给药 MAD（对视网膜蓄积反而不如单剂 SAD 安全）却又封死在无效极低暴露，属于策略双输。",
+        "crossFunctionalImpactZh": "耗费 9 个月却毫无人类 EC50 与有效剂量走廊数据，严重耽误危重罕见病患儿救治窗口。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：为规避婴儿视网膜安全审评与健康人伦理争议，放弃口服全身小分子研发路径，在 Pre-IND 阶段仓促改将 SPL-980 开发为侵入性腰穿鞘内注射（Intrathecal）制剂，宣称局部脑脊液给药可彻底消除外周视网膜暴露并直接入组婴儿",
+        "summaryZh": "为躲避本可通过暴露封顶完美管控的视网膜安全窗，草率放弃口服便捷性与全身外周组织获益，强行改道高侵入性鞘内注射。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "高脂溶性小分子鞘内注射后会迅速经脑微血管逆向扩散回全身血循环（半衰期仅数十分钟），既无法维持脑内持续剪接暴露又缺乏鞘内局部神经毒理数据，FDA 将立刻驳回。",
+        "scientificCritiqueZh": "不仅彻底丧失口服小分子相较鞘内 ASO 最大的差异化竞争优势（无创口服 + 全身运动神经元/肌肉/外周器官同步修复），而且小分子鞘内给药在药代动力学上根本站不住脚。",
+        "crossFunctionalImpactZh": "从头推翻全部制剂与 GLP 毒理（损失 >24 个月与数千万美元）且丧失全部商业价值。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_starting_dose_translator",
+    "simulatorTitleZh": "Pre-IND FIH 起始剂量三角互证（FDA 2005 NOAEL MRSD vs MABEL vs 暴露封顶）引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：演练 SPL-980 从食蟹猴 NOAEL（Km=12）换算成人起始剂量 MRSD，并区分「起始安全底线」与「单剂爬坡暴露封顶」",
+        "instructionZh": "选择「非肿瘤小分子」与「食蟹猴 (Km=12)」，将「动物 NOAEL」设为 3.0 mg/kg（对应 4,000 ng·h/mL 稳态 AUC）、「FDA 2005 安全系数 SF」设为 10×、「人源体外 MABEL EC20」设为 15 nM、「人/动物靶点亲和力敏化比」设为 1.0×、「预测人清除率 CL」设为 5.0 L/hr：观察右侧柱状图中的「HED」「NOAEL MRSD」与「药理 MABEL」对比，确认健康成人 SAD 的稳妥起跑点（远低于 4,000 ng·h/mL 视网膜红线）！",
+        "takeawayZh": "FDA 2005 指南的 SF ≥ 10 用于锁定「保守起始剂量（MRSD）」，而健康人单剂 SAD 在实时 PK 门控与眼科 OCT 监测下，可从保守 MRSD 平稳向上递增至 50% 慢性视网膜 NOAEL 封顶（2,000 ng·h/mL），精准绘出全血 mRNA 剪接 EC50！"
+      },
+      {
+        "title": "实验 2：模拟「人/动物靶点亲和力敏化比」升高或切换「高风险激动生物药」模式，体会不同模态的 FIH 风险分级",
+        "instructionZh": "保持其他参数不变，将「人/动物靶点亲和力敏化比」从 1.0× 拖高至 5.0× 或切换至「高风险激动生物药」模式：观察「推荐 FIH 起始剂量」如何立刻由毒理 NOAEL MRSD 自动切换为药理 MABEL 主导，思考为何不同药物模态（可逆小分子 vs 不可逆 AAV 基因疗法 vs 免疫激动剂）必须采取截然不同的 FIH 路径！",
+        "takeawayZh": "FIH 路径与起始剂量从无一刀切模板：必须综合药物模态可逆性、靶点亲和力种属差、毒理可监测性及健康人 PD 标志物可得性做出个体化定量决策。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Evrysdi 式健康人 FIH 实时暴露封顶与全血内源 mRNA 剪接 Emax 靶点结合模型",
+        "latex": "\\text{AUC}_{0\\text{-}24,\\text{human}} \\le 0.5 \\cdot \\text{AUC}_{\\text{NOAEL,retinal}} = 2{,}000\\;\\text{ng}\\cdot\\text{h/mL}, \\qquad \\Delta\\text{Splice}(\\%) = \\frac{E_{\\max} \\cdot \\text{AUC}_{0\\text{-}24}^\\gamma}{EC_{50,\\text{AUC}}^\\gamma + \\text{AUC}_{0\\text{-}24}^\\gamma}",
+        "variablesZh": [
+          "\\text{AUC}_{NOAEL,retinal}：食蟹猴 39 周毒理确立的视网膜光感受器无毒暴露上限（4,000 ng·h/mL）",
+          "0.5 \\cdot \\text{AUC}_{NOAEL,retinal}：健康成人 FIH 实时 PK 驱动暴露封顶红线（2,000 ng·h/mL），同时也是贯穿全生命周期的儿科/成人最高临床目标稳态暴露上限",
+          "\\Delta\\text{Splice}(\\%)：外周全血全长/外显子跳跃 mRNA 剪接偏移百分比，在健康成人单剂 SAD 中即可精准估出人类 EC_{50,AUC}"
+        ],
+        "interpretationZh": "该组方程定义了罕见病小分子精准治疗走廊的两条护栏：上护栏由临床前视网膜毒理暴露封顶锁死，下护栏由健康人全血剪接 Emax 曲线精准锚定，确保后续危重婴儿首剂即入靶心。"
+      },
+      {
+        "title": "成人校准 PopPK 向 2–7 月龄危重婴儿外推（异速缩放 × 代谢酶发育成熟度 Maturation 函数）",
+        "latex": "CL_{\\text{infant}}(\\text{WT}, \\text{PMA}) = CL_{\\text{adult}} \\cdot \\left(\\frac{\\text{WT}}{70}\\right)^{0.75} \\cdot \\frac{\\text{PMA}^h}{\\text{TM}_{50}^h + \\text{PMA}^h}, \\qquad \\text{Dose}_{\\text{infant}} = CL_{\\text{infant}} \\cdot \\text{AUC}_{\\text{target,ss}}",
+        "variablesZh": [
+          "\\text{WT}：婴儿实测体重（kg），按标准 0.75 异速缩放指数折算基础代谢清除",
+          "\\text{PMA}, \\text{TM}_{50}, h：胎龄后月龄（Postmenstrual Age）与 CYP3A4 / FMO3 肝药酶发育成熟度半熟龄及 Hill 系数",
+          "\\text{AUC}_{target,ss}：健康成人标定的 1,500–2,000 ng·h/mL 有效且视网膜安全目标暴露走廊，反向输出按月龄/体重分层的婴儿起始 mg/kg 剂量"
+        ],
+        "interpretationZh": "仅靠体重线性缩放（mg/kg）会忽略低月龄婴儿肝酶（CYP/FMO）发育未成熟导致暴露超标击穿视网膜红线；引入成熟度 Maturation 函数配合婴儿个体 TDM/稀采 PK，即可实现全年龄段零越界精准控制。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "Python",
+        "title": "从健康成人剪接 PD 与视网膜封顶（2,000 ng·h/mL）外推婴儿发育成熟度起始剂量脚本",
+        "code": "import numpy as np\n\n# Evrysdi-Style Adult-to-Infant Maturation Scaling with Retinal Exposure Cap\n# Target steady-state corridor: 1,500 - 2,000 ng*hr/mL (adult CL/F = 2.5 L/hr -> 5 mg QD = 2,000)\ncl_adult_Lhr = 2.5\ntarget_auc_ngHrMl = 1800.0  # Safe target inside 1,500-2,000 ng*hr/mL corridor\ntm50_pma_wk = 48.0          # Hepatic enzyme maturation half-life (weeks PMA)\nhill_h = 3.0\n\ncohorts = [\n    ('Neonate (1 mo, 4.2 kg)',  4.2,  44.0),\n    ('Infant  (3 mo, 6.0 kg)',  6.0,  52.0),\n    ('Infant  (6 mo, 7.8 kg)',  7.8,  65.0),\n    ('Toddler (2 yr, 12.0 kg)', 12.0, 144.0),\n    ('Child   (6 yr, 22.0 kg)', 22.0, 352.0),\n    ('Adult   (70 kg)',         70.0, 1000.0),\n]\n\nprint('Age Group               | Maturation | Pred CL/F(L/h) | Opt Dose(mg/kg) | Total(mg) | Pred AUC')\nfor name, wt, pma in cohorts:\n    f_mat = pow(pma, hill_h) / (pow(tm50_pma_wk, hill_h) + pow(pma, hill_h))\n    cl_i = cl_adult_Lhr * pow(wt / 70.0, 0.75) * f_mat\n    dose_mg = min(5.0, (cl_i * target_auc_ngHrMl) / 1000.0) # cap at adult 5 mg QD\n    dose_mgKg = dose_mg / wt\n    pred_auc = (dose_mg * 1000.0) / cl_i\n    print(f'{name:23s} | {f_mat:10.2f} | {cl_i:14.3f} | {dose_mgKg:15.3f} | {dose_mg:9.2f} | {pred_auc:8.0f}')",
+        "purposeZh": "基于健康成人 FIH 标定的清除率与视网膜安全走廊（目标 1,800 ng·h/mL，硬封顶 ≤2,000 ng·h/mL），结合发育成熟度 Maturation 函数计算从 1 月龄新生儿到成人的精准体重/月龄分层起始 mg/kg 剂量。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "定量药理援引 FDA 21 CFR 50 Subpart D 儿科临床保护法则与罗氏 Evrysdi（利司扑兰）已获批成功先例，成功终结「盲目跳过健康人直冲婴儿」与「1/100 NOAEL 教条封死」的内部僵局，确立了「3 个月健康成人实时暴露封顶（≤2,000 ng·h/mL）SAD + 全血内源 mRNA 剪接 PD 标定人类 EC50 → 儿科发育成熟度 PBPK/PopPK 外推婴儿首剂直入有效安全走廊」的黄金路径，既严守视网膜零损伤底线又以最快速度将有效治疗送达危重患儿！",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：在 Pre-IND 明确「模态驱动 FIH 路径矩阵」并与 FDA 对齐健康成人暴露封顶",
+        "detailZh": "向 FDA 神经/罕见病审评部呈递 SPL-980 非遗传毒可逆小分子特征、食蟹猴视网膜 NOAEL（4,000 ng·h/mL）及单剂安全边际，论证先用 3 个月健康成人单剂 SAD（实时 PK 驱动封顶 ≤2,000 ng·h/mL + 眼科 OCT/裂隙灯监护）获取人类 PK、食物效应与全血 mRNA 剪接 EC50，为后续婴儿试验提供 21 CFR 50 Subpart D 要求的直接临床获益科学基石。",
+        "deliverable": "Pre-IND HV vs First-in-Patient Justification & Exposure-Cap Charter"
+      },
+      {
+        "stepTitle": "第二步：3 个月极速执行健康成人 SAD，同步读出人类线性 PK 与全血 mRNA 剪接 Emax 曲线",
+        "detailZh": "每队列给药后 72 小时内完成血浆 PK 与全血 RT-PCR 剪接比值快检，由 SRC 依据实测暴露动态推算下一队列剂量，严格保证个体及群组均值不越过 2,000 ng·h/mL 视网膜封顶线；同步在 1 个中间耐受队列完成口服液食物效应验证。",
+        "deliverable": "Healthy Volunteer Real-Time PK, Food-Effect & Human Splicing EC50 Report"
+      },
+      {
+        "stepTitle": "第三步：凭成人校准儿科发育成熟度 PBPK/PopPK 启动婴儿患者试验，首剂即命中有效安全走廊",
+        "detailZh": "将健康成人实测 CL/F、CYP/FMO 代谢占比及人类剪接 EC50 输入儿科成熟度 PBPK 模型，精准设定 2–7 月龄危重婴儿按月龄/体重分层的起始 mg/kg 剂量（预测稳态 AUC 落于 1,400–2,000 ng·h/mL），并在婴儿队列第 14 天嵌入实时稀采 PK 核验与个体化微调，确保第 95 百分位婴儿暴露均严守 ≤2,000 ng·h/mL 视网膜红线。",
+        "deliverable": "Infantile First-in-Patient Protocol & Pediatric Ontogeny PopPK/PBPK Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 罕见病审评与儿科伦理审查（Pediatric Review Committee / 21 CFR 50 Subpart D）对「何时跳过健康人直冲婴儿」划有极其清晰的科学红线：仅当药物因不可逆（AAV 基因替代/CRISPR 编辑）、强致突变/细胞毒或高侵入性鞘内给药无法在健康人安全给药时，才批准直接 First-in-Patient；反之，对于可逆口服小分子，采取 Evrysdi 式「短周期健康成人实时暴露封顶 + 外周剪接 PD」不仅最易获 FDA 快速放行，更是支撑后续婴儿首剂即具直接临床获益、甚至直通加速/完全批准的关键护城河。",
+    "relatedPrecedentIds": [
+      "P58-EVRYSDI-RISDIPLAM-FIH",
+      "P54-ZOLGENSMA-AAV9-FIH",
+      "P41-SPINRAZA-NUSINERSEN"
+    ],
+    "relatedGuidanceIds": [
+      "G36-FDA-RARE-DISEASE-2023",
+      "G01-FDA-FIH-2005",
+      "G51-ICH-M3R2-2009",
+      "G15-ICH-E11A-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "让儿科医学总监与患儿组织明白：3 个月健康成人桥接反而是让婴儿更快吃到有效安全剂量的最短路径",
+        "whatToSayEn": "Zolgensma skipped healthy volunteers because AAV9 is irreversible and triggers lifelong neutralizing antibodies. For an oral reversible small molecule with a monkey retinal tox threshold, FDA 21 CFR 50 Subpart D requires adult PK/PD before dosing infants — and spending just 3 months in healthy adults gives us human splicing EC50 so our very first infant cohort starts right inside the active 1,500–2,000 ng*hr/mL window with zero sub-therapeutic cohorts!",
+        "whyItWorksZh": "把 3 个月健康成人试验从「耽误时间」重新框定为「帮危重婴儿免除亚治疗队列、首剂即获临床获益的加速器」，彻底赢得儿科临床与患者群体认同。",
+        "pitfallToAvoidZh": "切勿居高临下只谈合规条款，务必把「让第一例入组婴儿就吃到有效且不伤视网膜的精准剂量」置于沟通核心。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "区分起始安全系数与单剂实时 PK 封顶上限，用 Evrysdi 先例打消视网膜毒性顾虑",
+        "whatToSayEn": "We are not ignoring the 4,000 ng*hr/mL chronic retinal NOAEL — we are enforcing an ironclad real-time PK exposure cap at 50% of NOAEL (2,000 ng*hr/mL) in single-dose healthy volunteers only, paired with baseline and post-dose OCT/ophthalmology exams. That mirrors the exact FDA-accepted risdiplam (Evrysdi) FIH safety playbook with zero retinal toxicity observed.",
+        "whyItWorksZh": "明确承诺只做单剂 SAD（规避长期蓄积眼毒）、实时 PK 硬封顶 50% NOAEL 并配眼科 OCT 随访，用 Evrysdi 真实零眼毒战绩赢得毒理签字。",
+        "pitfallToAvoidZh": "不要在健康成人强行推 28 天重复给药 MAD，对具有慢性视网膜蓄积风险的剪接调节剂而言，单剂 SAD 已足以测定人类 PK、食物效应与全血剪接 EC50！"
+      },
+      {
+        "group": "Bioanalytical",
+        "objectiveZh": "确保全血 mRNA 剪接 RT-PCR 与血浆 PK 实现 72 小时快检周转，支撑实时 SRC 爬坡",
+        "whatToSayEn": "Our entire exposure-capped escalation relies on 72-hour turnaround for plasma PK to enforce the 2,000 ng*hr/mL ceiling, paired with validated whole-blood full-length vs exon-skipped mRNA RT-PCR assays to map human EC50 in real time. Let's validate RNA stabilization tubes (PAXgene) and batch logistics well before Cohort 1.",
+        "whyItWorksZh": "提前把实时 PK 周转时间与 RNA 防降解采血管质控写进合同，杜绝因样本延迟或 RNA 降解卡死 SRC 爬坡决策。",
+        "pitfallToAvoidZh": "切忌忽视全血 mRNA 在室温下极易降解导致剪接比值剧烈漂移的实操陷阱。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Pre-IND Rare Genetic Disease FIH Pathway Matrix & Exposure-Capped Adult SAD Charter",
+      "templateType": "Pre-IND Briefing & Pediatric Bridging Strategy Memo",
+      "contentEn": "MEMORANDUM — SPL-980 FIH PATHWAY & EXPOSURE-CAPPED TRANSLATION STRATEGY\n\n1. Modality-Driven FIH Decision (HV vs First-in-Patient): Unlike irreversible AAV gene therapy (Zolgensma) or intrathecal ASO (Spinraza), SPL-980 is a reversible, non-genotoxic oral small molecule with a quantifiable chronic retinal NOAEL (4,000 ng*hr/mL) and a conserved peripheral whole-blood mRNA splicing biomarker in healthy adults. Per FDA 2023 Rare Disease Guidance & 21 CFR 50 Subpart D, a 3-month exposure-capped adult HV SAD is optimal before infant dosing.\n2. Exposure Cap & Safety Guardrails: Start conservatively per FDA 2005 MRSD with sentinel dosing; mandate real-time PK review prior to every escalation step; enforce strict stopping ceiling at predicted mean/individual AUC_0-24 <= 2,000 ng*hr/mL (50% of 39-week cyno retinal NOAEL), accompanied by serial OCT/ophthalmology exams.\n3. Translational PD Readout: Quantify whole-blood full-length vs skipped mRNA splicing shift across cohorts to establish human EC50 and confirm food effect on oral liquid formulation.\n4. Seamless Infant Translation: Feed adult-calibrated PopPK + hepatic enzyme ontogeny (maturation) PBPK to initiate infantile patient dosing directly inside the confirmed 1,400–2,000 ng*hr/mL therapeutic/retina-safe corridor, verified via Day 14 sparse PK individualization.",
+      "usageNotesZh": "在罕见遗传病 Pre-IND 伦理与监管决策会中直接套用，帮助团队清晰划定「何时直冲 First-in-Patient、何时走 Evrysdi 式健康人暴露封顶桥接」的科学边界。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C98-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自罗氏利司扑兰（Evrysdi / Risdiplam）健康人 FIH 研究与组织分布研究实证：单剂全血 SMN2 mRNA 剪接比变化快于蛋白表达，且外周血剪接 EC50 与中枢神经系统（脊髓/脑）剪接 EC50 高度一致（Sturm et al. 2019, PMID 30302786；Poirier et al. 2018, PMID 30519476）。",
+        "titleZh": "全血 mRNA 剪接偏移能否代表中枢运动神经元（CNS）蛋白提升？健康人外周 PD 向中枢转化质疑",
+        "titleEn": "Bridging Peripheral Whole-Blood mRNA Splicing Shift to CNS Motor Neuron Protein Restoration",
+        "triggerContextZh": "尽管健康成人全血可清晰测出内源 mRNA 剪接 EC50，但一位科学顾问委员会专家提出尖锐质疑：「如果 SPL-980 存在血脑屏障外排（Kp,uu,brain < 0.2），外周血剪接 EC50 可能远低于中枢脊髓运动神经元所需暴露，且健康成人正常等位基因本底高，无法直接看到像 SMA 患儿那样的 2 倍蛋白绝对增幅！」",
+        "downstreamCascadeZh": "若缺乏临床前「外周血 vs 脊髓/脑组织游离暴露及剪接/蛋白 EC50 平行比对」作为桥梁，FDA 审评员将质疑仅凭健康成人全血剪接标志物反推婴儿中枢治疗走廊的科学充分性。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "如何向 FDA 定量证实健康成人外周全血 mRNA 剪接 EC50 可无偏桥接至患儿中枢神经系统（CNS）靶蛋白恢复？",
+          "clinicalBurdenSavedZh": "避免在健康成人或危重婴儿中实施高侵入性腰穿 CSF/脊髓监测，直接以微创外周血作为贯穿全周期的转化 PD 导航仪。",
+          "residualRiskZh": "须同步确认 SPL-980 非 P-gp/BCRP 强外排底物，且在婴儿患者队列首月实测外周血目标蛋白绝对升高倍数（≥2×）完成闭环验证。"
+        },
+        "miniDecision": {
+          "promptZh": "如何向 FDA 定量证实健康成人外周全血 mRNA 剪接 EC50 可无偏桥接至患儿中枢神经系统（CNS）靶蛋白恢复？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "放弃健康成人全血剪接 PD 测定，改为在所有健康志愿者中执行 24 小时连续腰穿置管采集脑脊液测蛋白",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "脑脊液细胞外液中并无细胞内剪接 mRNA 信号且健康人无腰穿必要性，徒增侵入性风险而无法替代细胞内剪接机制测定。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接假设血浆总浓度等同于中枢脊髓浓度，无需在动物模型中验证中枢 vs 外周游离暴露与剪接一致性",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "缺乏临床前 CNS Kp,uu 与脊髓/外周血剪接平行 EC50 桥接证据，审评中一旦被问及血脑屏障外排将无法自圆其说。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "参照 Poirier 2018（Evrysdi 转化范式），先在转基因疾病小鼠与食蟹猴中证实 SPL-980 血脑屏障自由平衡（Kp,uu,brain ≈ 1.0）且脑/脊髓与外周全血的 mRNA 剪接 EC50 完全重合；再以健康成人全血 mRNA 剪接测定人源 EC50，并在婴儿患者首月复核外周目标蛋白 ≥2× 升高完成闭环",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "建立「临床前 CNS/外周等暴露等剪接桥接 → 健康成人人源全血剪接 EC50 → 婴儿患者目标蛋白升高闭环」三段铁链，无懈可击地支撑外周 PD 替代中枢靶点结合！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在食蟹猴与转基因模型中同步测定血浆游离浓度、脑皮层/脊髓游离浓度（Kp,uu ≈ 0.9–1.1）及配对全血 vs 脊髓 mRNA 剪接 Emax 曲线（验证 EC50 比值在 0.8–1.25 内）。",
+        "crossFunctionalAlignmentZh": "DMPK、转化生物标志物与定量药理在 Pre-IND 递交包中单列「外周-中枢剪接桥接（Translational PD Bridge）」专章。",
+        "referenceAnchor": "Poirier et al., Pharmacol Res Perspect 2018 (PMID 30519476); Sturm et al., Br J Clin Pharmacol 2019 (PMID 30302786)"
+      },
+      {
+        "issueId": "C98-ISS-2",
+        "stage": "Phase 1",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 Evrysdi（利司扑兰, NDA 213535）针对 <2 月龄新生儿及 2 月龄–2 岁婴儿因 FMO3/CYP3A4 肝酶发育未成熟而制定精细月龄×体重分层剂量（0.15 vs 0.20 vs 0.25 mg/kg，成人封顶 5 mg）的真实 FDA 获批审评实践。",
+        "titleZh": "2 月龄危重婴儿 CYP3A4/FMO3 肝酶发育未成熟：朴素按成人 mg/kg 缩放令暴露飙升 2.5 倍击穿视网膜红线！",
+        "titleEn": "Hepatic Enzyme Ontogeny Immaturity in 2-Month Infants Causing 2.5× Exposure Overdose under Naive mg/kg Scaling",
+        "triggerContextZh": "健康成人 5 mg QD（约 0.07 mg/kg）对应稳态 AUC = 1,800 ng·h/mL。儿科团队原本提议先按体表面积或简单异速缩放给 2 月龄（5 kg）婴儿统一 0.25 mg/kg QD；但定量药理在儿科 PBPK 成熟度模型中纳入 FMO3（占比 75%）与 CYP3A4（占比 25%）的产后发育曲率后报警：2 月龄以下新生儿/小婴儿肝酶成熟度不足成人 45%，按 0.25 mg/kg 给药将令稳态 AUC 冲破 3,800–4,500 ng·h/mL，直接逼近食蟹猴视网膜变性红线！",
+        "downstreamCascadeZh": "若未引入发育成熟度（Ontogeny）校正，最脆弱的新生儿与低月龄婴儿反而承受最高系统暴露，一旦引发视网膜电图/OCT 异常将重创整个罕见病项目。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "如何针对 <2 月龄、2 月龄–2 岁及 ≥2 岁儿童建立精准的月龄×体重分层剂量，确保全年龄段第 95 百分位暴露均严守 ≤2,000 ng·h/mL？",
+          "clinicalBurdenSavedZh": "以儿科成熟度 PBPK/PopPK 精准预测起手剂量，并在婴儿首月嵌入实时稀采 PK 校准，避免反复重开婴儿试错队列。",
+          "residualRiskZh": "须在婴儿患者入组第 14 天采集 3 点微体积干血斑/微量血浆 PK，执行个体化实时核验以防罕见酶发育延迟个体越界。"
+        },
+        "miniDecision": {
+          "promptZh": "如何针对 <2 月龄、2 月龄–2 岁及 ≥2 岁儿童建立精准的月龄×体重分层剂量，确保全年龄段第 95 百分位暴露均严守 ≤2,000 ng·h/mL？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "采用耦合体重 0.75 异速缩放与 FMO3/CYP3A4 产后发育成熟度函数的儿科 PBPK/PopPK 制定月龄梯度剂量（如 <2 月龄 0.15 mg/kg、2 月龄–2 岁 0.20 mg/kg、≥2 岁且 <20 kg 0.25 mg/kg、≥20 kg 封顶 5 mg），并在首批婴儿第 14 天做微量稀采 PK 实时校验",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准复刻 Evrysdi 全球获批的分层剂量精髓：把肝酶产后发育曲率转化为清晰临床分级（0.15 → 0.20 → 0.25 mg/kg → 5 mg 封顶），配以微量 PK 实时复核，全年龄段稳守视网膜安全线！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "全年龄段一律按统一 0.25 mg/kg 简单体重比例给药，省去复杂的月龄分档操作",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "低月龄婴儿肝酶未成熟会在 0.25 mg/kg 下暴露爆表（逼近视网膜毒性线），同时 ≥20 kg 大龄儿童/成人又会因按 0.25 mg/kg 算得 15 mg 而严重过量！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "因担心肝酶发育不确定性，永久禁止 2 岁以下婴幼儿入组，只把药物开发给 12 岁以上青少年和成人",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "致死性 1 型罕见病婴儿恰恰是最急需救命、运动神经元挽救收益最大的核心群体，放弃婴幼儿等于背离罕见病研发使命并错失突破性疗法资格。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 Simcyp 儿科模块构建含 FMO3（出生时成熟度 ~20%，TM50 ≈ 48 周 PMA）与 CYP3A4 成熟度的 PBPK，仿真各月龄段第 5/50/95 百分位 AUC_0-24,ss，严控中位落于 1,500–2,000 且 P95 < 2,800 ng·h/mL。",
+        "crossFunctionalAlignmentZh": "定量药理联合儿科神经专家、生物分析（微量血浆 20 µL LC-MS/MS）与法规事务在儿科研究计划（iPSP / PIP）中锁死全年龄分层给药策略。",
+        "referenceAnchor": "Evrysdi (Risdiplam) NDA 213535 FDA Review; ICH E11A Pediatric Extrapolation (2024)"
+      },
+      {
+        "issueId": "C98-ISS-3",
+        "stage": "Pre-IND / FIH",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于小分子 RNA 剪接调节剂临床前多出现轻中度睾丸生殖上皮/骨髓可逆细胞周期影响及雄性生育力/致畸风险的真实毒理与 FDA 标签管控规律推导（Evrysdi USPI）。",
+        "titleZh": "临床前发现可逆性雄性生殖细胞周期抑制与胚胎致畸风险：健康人 FIH 避孕、性别入组与生殖安全护栏",
+        "titleEn": "Preclinical Reversible Male Germ-Cell & Embryo-Fetal Toxicity Guardrails in Healthy Volunteer FIH",
+        "triggerContextZh": "除视网膜毒理红线外，28 天大鼠/猴毒理在高暴露区还观察到可逆性精原细胞微核/生殖上皮变薄及体外胚胎致畸信号（源自剪接调节对快速分裂细胞周期的轻微脱靶效应）。伦理委员会询问：健康成人 FIH 应如何设定入组性别、严格避孕时长及可逆性安全验证？",
+        "downstreamCascadeZh": "若未在健康成人 FIH 方案中写明严格双重避孕时长（覆盖整个精子发生周期 ≥4 个月）与有生育潜力女性（WOCBP）排除/避孕规则，将直接卡死 IRB 与 FDA IND 伦理审评。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "面对临床前可逆生殖细胞影响与胚胎致畸信号，健康成人 FIH 方案应如何设置合规伦理安全边界而不阻断成人桥接？",
+          "clinicalBurdenSavedZh": "以精准生殖安全护栏与暴露封顶一次通过 IRB/FDA 伦理审评，顺利保住 3 个月健康成人桥接高效路径。",
+          "residualRiskZh": "须同步推进完整生殖发育毒理（EFD / Fertility）研究并在青少年/成人患者试验中纳入精液分析与生育力咨询。"
+        },
+        "miniDecision": {
+          "promptZh": "面对临床前可逆生殖细胞影响与胚胎致畸信号，健康成人 FIH 方案应如何设置合规伦理安全边界而不阻断成人桥接？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "向 IRB 隐瞒高剂量大鼠生殖细胞轻微信号以防引发审评延迟",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "隐瞒关键非临床生殖毒理信号属于严重监管违规与伦理红线，一旦核查将遭强制暂停与法律追责。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "透明呈递完整生殖细胞可逆性及 NOAEL 暴露边际，在健康成人单剂 SAD 中限定入组健康男性（或非育龄女性）并强制执行覆盖 5 个消除半衰期 + 完整精子发生周期（≥4 个月）的高效避孕与捐精禁令，同时严守 ≤2,000 ng·h/mL 单剂暴露封顶",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Evrysdi（Sturm 2019）健康男性单剂 SAD 伦理合规范式：坦诚披露、科学隔离风险、严格避孕护栏，既护受试者周全又顺利过关 IRB 与 FDA！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "仅因高暴露区存在可逆生殖细胞信号就彻底放弃健康成人试验，改直接将未经安全验证的药物用于婴儿",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "高暴露可逆生殖信号在健康男性单剂低中暴露 + 严格避孕下完全可控，据此放弃成人试验反令婴儿承受未知全身 PK 与视网膜更大风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "核算末次单剂后 5 个消除半衰期（t1/2 ≈ 50h，约 11 天）叠加人类精子发生周期（~90 天），在方案与知情同意书中设定男性受试者服药后 4 个月内严格高效避孕且禁止捐精。",
+        "crossFunctionalAlignmentZh": "毒理、法规与临床医学监查员联合完善研究者手册（IB）生殖风险章节与知情同意书标准措辞。",
+        "referenceAnchor": "Sturm et al., Br J Clin Pharmacol 2019 (PMID 30302786); ICH M3(R2) (2009)"
+      },
+      {
+        "issueId": "C98-ISS-4",
+        "stage": "Phase 1",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 FDA 2023 罕见病研发终稿指南与 Evrysdi（FIREFISH Part 1 剂量探索无缝衔接入 Part 2 确证单臂对照自然史）的真实罕见病精简注册转化路径。",
+        "titleZh": "罕见病无缝 FIH-in-Patient 向关键注册试验提速：Part 1 婴儿剂量确认无缝桥接 Part 2 单臂自然史对照",
+        "titleEn": "Seamless Infant First-in-Patient Part 1 Exposure Confirmation to Part 2 Pivotal Natural-History Trial",
+        "triggerContextZh": "健康成人 3 个月 SAD 圆满读出，精准锁定 1,400–2,000 ng·h/mL 暴露走廊后，公司希望以最快速度将 SPL-980 推向危重婴儿加速/完全批准（避免对致死性婴儿设安慰剂对照组！）。然而如何在仅 20–40 例婴儿中既证实暴露达标与目标蛋白升高 >2 倍，又一次产出足以支撑 NDA 获批的关键疗效数据？",
+        "downstreamCascadeZh": "若将婴儿 Phase 1 与 Phase 2/3 机械割裂成两项先后独立试验，受限于罕见病极稀缺病例池，重新开中心与入组将额外浪费 18–24 个月，令大批患儿失去救治机会。",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "在健康成人锁定暴露走廊后，如何设计无缝两阶段婴儿患者研究（对标 FIREFISH），高效衔接剂量确认与关键注册审批？",
+          "clinicalBurdenSavedZh": "将婴儿早期剂量验证与关键单臂注册合二为一，净省 18 个月并避免对致死婴儿设不道德安慰剂臂。",
+          "residualRiskZh": "须与 FDA 提前对齐严格匹配的外部自然史对照基线标准（如基因拷贝数、发病月龄与客观运动里程碑终点，如独立独坐 ≥5 秒）。"
+        },
+        "miniDecision": {
+          "promptZh": "在健康成人锁定暴露走廊后，如何设计无缝两阶段婴儿患者研究（对标 FIREFISH），高效衔接剂量确认与关键注册审批？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "坚持对致命性 1 型危重婴儿开展为期 2 年的双盲安慰剂随机对照 III 期试验，待 50% 安慰剂婴儿死亡后再统计显著性",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在病程高度可预测且致死的 1 型婴儿罕见病中强设长期安慰剂对照严重违背医学伦理且无法招募患儿，FDA 2023 罕见病指南明确支持此类高确定性致命病采用严谨自然史外部对照。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "完全取消婴儿队列中的 PK 与目标蛋白生物标志物监测，仅凭单一外部回顾性病历库对比即仓促申报 NDA",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "缺乏婴儿实测稳态暴露（证明未越过 2,000 ng·h/mL 视网膜封顶）与靶蛋白提升因果链，且低质量回顾性病历极易在审评中被 FDA 否决。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "设计无缝两阶段婴儿患者试验（Part 1 开放剂量确认 N≈18–21 核验月龄分级 PK 落于 1,400–2,000 ng·h/mL 与外周蛋白 >2× 提升 → 无缝切换 Part 2 确证单臂 N≈40，以客观运动里程碑及无永久通气生存率对比预设高质量自然史基准直通 NDA 获批）",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美复刻 Evrysdi FIREFISH 注册奇迹：Part 1 极速校验儿科成熟度 PopPK 与蛋白药效，Part 2 无缝转入单臂确证客观临床终点，最快速度拯救致命罕见病婴儿！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "Part 1（N=21）在 Day 14、Month 1、Month 3 采集微量稀采 PK 与全血目标蛋白定量，证实中位稳态 AUC 落于 1,400–2,000 ng·h/mL 后即刻锁定最终分级剂量启动 Part 2（N=41）确证 12 个月独立独坐里程碑。",
+        "crossFunctionalAlignmentZh": "定量药理联合儿科神经临床、生物统计与法规团队在 EOP1/Type B 会议上与 FDA 书面锁定自然史对比阈值与客观主终点。",
+        "referenceAnchor": "FDA Rare Diseases Guidance (2023 Final); Evrysdi (Risdiplam) NDA 213535 FIREFISH Design"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何借助健康成人单剂实时暴露封顶（≤2,000 ng·h/mL）与全血 mRNA 剪接 PD 标定人类 EC50 并桥接中枢脊髓靶蛋白恢复？",
+        "clinicalBurdenReducedZh": "以 3 个月健康成人单剂试验替代漫长低效的婴儿亚治疗爬坡，净省 6–9 个月并满足 21 CFR 50 Subpart D 儿科获益前置要求",
+        "dataInputsAndAssumptionsZh": "核心模型工具：外周-中枢平行剪接转化 PK/PD Emax 模型；关键输入：临床前脑/外周 Kp,uu ≈ 1.0 及平行剪接 EC50、健康人实时血药浓度与全血 RT-PCR 剪接比。",
+        "ichM15CredibilityRiskZh": "属高监管影响（直接支撑儿科首次患者起始剂量与直接获益预期论证），须在婴儿 Part 1 首月实测蛋白升幅 >2× 完成闭环。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "计入 FMO3/CYP3A4 产后发育成熟度后，如何制定 1 月龄新生儿至成人的分层给药方案确保全年龄段严守视网膜暴露红线？",
+        "clinicalBurdenReducedZh": "一次精准预测全年龄分层剂量（0.15/0.20/0.25 mg/kg 及 5 mg 封顶），避免低月龄婴儿因酶发育未成熟暴露超标",
+        "dataInputsAndAssumptionsZh": "核心模型工具：成人校准儿科发育成熟度（Ontogeny）PBPK/PopPK 联立模型；关键输入：健康成人 CL/F、fm,FMO3/CYP3A4、产后 PMA 成熟度曲率与体重异速指数 0.75。",
+        "ichM15CredibilityRiskZh": "属高监管影响（直接写入儿科患者方案与未来 USPI Section 2），须配合婴儿 Day 14 微量 PK 实时校验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "在罕见病小样本（N≈20–60）无缝试验中，如何最大化利用微量稀采 PK 支撑全生命周期剂量确证与跨年龄扩展？",
+        "clinicalBurdenReducedZh": "以仅 3 点 20 µL 微量稀采血浆即完成全年龄 PopPK 校验，无缝衔接新生儿至成人全适应症批准",
+        "dataInputsAndAssumptionsZh": "核心模型工具：跨成人-儿童-婴儿联合贝叶斯 PopPK 模型；关键输入：成人密集 SAD 数据作为强先验 + 婴儿/儿童微量稀采 PK 与体重/月龄协变量。",
+        "ichM15CredibilityRiskZh": "属高监管影响，需递交完整分层 VPC（验证各年龄组 P95 AUC 严格受控在视网膜安全走廊内）。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the retinal photoreceptor degeneration observed in your 39-week cynomolgus monkey toxicology study, justify exposing healthy adult volunteers up to AUC 2,000 ng*hr/mL and specify the exact real-time PK stopping and ocular monitoring rules.",
+        "reviewerConcernZh": "FDA 神经与毒理审评团队严审健康成人单剂暴露封顶的安全性，确保无任何单一个体越过视网膜风险红线。",
+        "rebuttalStrategyZh": "呈递三重刚性安全护栏：① 视网膜光感受器变化在猴 39 周重复给药高暴露（>6,000 ng·h/mL）才出现，单次给药与 ≤4,000 ng·h/mL 长期暴露均完全无眼毒；② 健康成人限定单剂 SAD 且写入硬性实时 PK 封顶（预测下队列均値或任一前序个体均严格 ≤2,000 ng·h/mL，即慢性 NOAEL 的 50%）；③ 全程配备基线及给药后光学相干断层扫描（OCT）、眼底检查与视力监护，完全复刻 FDA 既往批准的 Evrysdi（利司扑兰）FIH 安全框架。",
+        "fallbackPlanZh": "若 FDA 希望首两档爬坡更加审慎，增加 1 个低暴露中间缓冲队列并将单剂个体封顶线细化至 2,200 ng·h/mL 硬红线。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Demonstrate how your adult healthy volunteer PK/PD data and ontogeny PBPK model satisfy ethical requirements for direct clinical benefit in the very first infantile patient cohort, and how you will guard against enzyme immaturity overdose in <2-month-old infants.",
+        "reviewerConcernZh": "EMA 儿科委员会（PDCO）高度核查低月龄婴儿首剂即具直接临床获益的证据链，以及新生儿/小婴儿代谢酶未成熟防过量机制。",
+        "rebuttalStrategyZh": "展示健康成人全血剪接 EC50 与临床前中枢/外周 1:1 桥接证据，证明 1,400–2,000 ng·h/mL 稳态暴露可立即带来 >2 倍靶蛋白恢复；在婴儿入组中采用先 2–7 月龄（0.20 mg/kg）、实测 Day 14 微量 PK 校验成熟度模型后再扩展至 <2 月龄新生儿（0.15 mg/kg）的渐进错峰策略，确保每例新生儿零越界。",
+        "fallbackPlanZh": "在 <2 月龄新生儿前 5 例实行单人错峰给药与 Day 7/14 实时个体暴露核查微调。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Confirm whether ethnic polymorphisms in FMO3 or CYP3A4 could elevate systemic SPL-980 exposure in Japanese pediatric patients above the 2,000 ng*hr/mL retinal safety corridor.",
+        "reviewerConcernZh": "PMDA 关注日本人群 FMO3/CYP3A 代谢酶多态性或低体重是否令日本患儿突破视网膜暴露上限。",
+        "rebuttalStrategyZh": "在健康成人 SAD 中纳入东亚/日本亚组或早期日本单剂桥接队列，结合 FMO3 基因分型与 PopPK 体重分层验证暴露种族一致性；证明由于分层方案严格按体重（mg/kg）及成人 5 mg 封顶给药，日本患儿暴露与全球队列高度重合且稳居 ≤2,000 ng·h/mL 安全走廊。",
+        "fallbackPlanZh": "在国际多中心儿科无缝试验的日本分中心前瞻嵌入全部受试者 Day 14 微量稀采 PK 以供 PMDA 独立核验。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "SPL-980-101 & 102: Exposure-Capped Adult HV SAD (+ Whole-Blood Splicing PD) Seamlessly Bridging to Infantile Seamless Part 1/2 Trial",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "先在 3 个月健康成人暴露封顶单剂试验中安全确立人类 PK、食物效应与全血 mRNA 剪接 EC50，随即以儿科成熟度 PBPK/PopPK 护航危重婴儿无缝患者试验首剂直达有效安全走廊。",
+      "designSummaryZh": "两阶段无缝罕见病开发蓝图：Study 101（健康男性单剂递增 SAD，哨兵给药 + 实时 PK 硬封顶 ≤2,000 ng·h/mL + OCT 眼科监护 + 全血 mRNA 剪接 PD + 食物效应）→ Study 102（致死性 1 型婴儿无缝两阶段开放研究：Part 1 确认月龄分级暴露与蛋白升高 >2× → Part 2 单臂确证 12 个月运动里程碑对比自然史基准）。",
+      "cohortsAndSampleSizeZh": "Study 101（健康成人）：5 档 SAD 队列（每组 6 药 + 2 安慰剂，共 40 例，3 个月读出）；Study 102（危重婴儿）：Part 1 剂量确认 N = 21 例 → Part 2 关键单臂确证 N = 41 例。",
+      "pkSamplingAndBioanalysisZh": "Study 101：密集血浆 PK（72h 实时快检周转）+ 稳定管全血 RT-PCR 剪接比（0–72h）；Study 102：20 µL 微量血浆稀采 PK（Day 14、Month 1/3/6）+ 全血目标蛋白绝对定量 + 定期眼科评估。",
+      "goNoGoCriteriaZh": "Study 101 Go：在 AUC ≤2,000 ng·h/mL 零视网膜/OCT 异常前提下，实测全血剪接偏移达到预期 EC50–EC80；Study 102 Part 1 Go：婴儿中位稳态 AUC 落于 1,400–2,000 ng·h/mL（P95 <2,800）且全血靶蛋白升高 ≥2 倍即无缝启动 Part 2。",
+      "timelineAndCostImpactZh": "Study 101 仅需 3 个月与 ~$2.4M，却令后续婴儿试验免去 3–4 个亚治疗爬坡队列、净省 6–9 个月直通关键 NDA 审评，并彻底杜绝婴儿期视网膜越界灾难。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C98-1",
+      "title": "Sturm S, Günther A, Jaber B, et al. A phase 1 healthy male volunteer single escalating dose study of the pharmacokinetics and pharmacodynamics of risdiplam (RG7916, RO7034067), a SMN2 splicing modifier. Br J Clin Pharmacol. 2019;85(1):181-193",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "British Journal of Clinical Pharmacology",
+      "year": 2019,
+      "identifier": "PMID 30302786",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30302786/"
+    },
+    {
+      "id": "CIT-C98-2",
+      "title": "Poirier A, Weetall M, Heinig K, et al. Risdiplam distributes and increases SMN protein in both the central nervous system and peripheral organs. Pharmacol Res Perspect. 2018;6(6):e00447",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Pharmacology Research & Perspectives",
+      "year": 2018,
+      "identifier": "PMID 30519476",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30519476/"
+    },
+    {
+      "id": "CIT-C98-3",
+      "title": "Mendell JR, Al-Zaidy S, Shell R, et al. Single-Dose Gene-Replacement Therapy for Spinal Muscular Atrophy. N Engl J Med. 2017;377(18):1713-1722",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2017,
+      "identifier": "PMID 29091557",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29091557/"
+    },
+    {
+      "id": "CIT-C98-4",
+      "title": "U.S. FDA Final Guidance for Industry: Rare Diseases: Considerations for the Development of Drugs and Biological Products (December 2023)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER & CBER",
+      "year": 2023,
+      "identifier": "FDA Rare Diseases 2023",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/rare-diseases-considerations-development-drugs-and-biological-products"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

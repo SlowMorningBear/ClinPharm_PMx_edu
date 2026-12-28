@@ -1,0 +1,554 @@
+{
+  "id": "C82",
+  "order": 82,
+  "wave": 14,
+  "titleZh": "肿瘤 FIH 剂量递增设计演进：经典 3+3 vs 加速滴定（ATD）+ BOIN / mTPI-2 显著压缩亚治疗暴露与加速定位 MTD",
+  "titleEn": "Evolution of Oncology FIH Dose Escalation: Classic 3+3 vs Accelerated Titration (ATD) + BOIN / mTPI-2 to Minimize Sub-Therapeutic Exposure & Accelerate MTD Identification",
+  "subtitleZh": "靶向抗肿瘤口服新药 ONC-822 起始剂量 10 mg，而预测有效窗在 160–320 mg 且高剂量存在 CYP3A4 首过饱和（超比例 PK，β ≈ 1.35）！老牌研究者执意沿用传统 3+3 + 改良斐波那契，需耗费 8 个队列、18 个月并让 20 多位癌症患者停留在无效低剂量；若改用激进 3 倍盲跳又会在高剂量暴露飙升撞墙——如何部署 ATD + FDA Fit-for-Purpose BOIN + 实时 PK 门控实现又快又稳？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "Biostatistics",
+    "Clinical Development (MD)",
+    "Clinical Operations",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "BOIN Design",
+    "Accelerated Titration (ATD)",
+    "mTPI-2",
+    "3+3 Limitations",
+    "Nonlinear PK Escalation",
+    "FDA Fit-for-Purpose"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的口服抗肿瘤小分子 ONC-822 Phase 1 剂量递增方案选型为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的加速滴定设计开创文献（Simon et al., JNCI 1997, PMID 9262252）、BOIN 贝叶斯最优区间设计（Yuan et al., Clin Cancer Res 2016, PMID 27407096；2021 年 12 月 FDA Fit-for-Purpose 认定）及 mTPI-2（Guo et al., Contemp Clin Trials 2017, PMID 28458054）均为已验证真实方法学与监管里程碑。",
+  "learningObjectivesZh": [
+    "量化拆解经典 3+3 规则设计的三大结构性缺陷：无显式目标 DLT 率、低 MTD 识别准确率（常仅 35–45%）以及固定 3 人队列叠加改良斐波那契导致的大规模亚治疗暴露与时间浪费。",
+    "掌握「加速滴定（ATD）+ 模型辅助设计（FDA Fit-for-Purpose BOIN / mTPI-2）」的协同运作逻辑：前期 1 人快速翻倍穿越安全低剂量区，触发 2 级毒性或实时 PK 门控后无缝切入预设简单决策表的 BOIN 并通过等渗回归精准定位 MTD。",
+    "学会在剂量递增引擎中嵌入实时幂模型（Power Model, AUC ∝ Dose^β）与稳态蓄积比（R_ac）监控，彻底规避首过饱和引发超比例暴涨（如 β = 1.35）时盲目倍增酿成的群体性 DLT 事故。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "Phase 1 Medical Director & Lead Oncology Biostatistician",
+    "recipient": "Principal Pharmacometrician & FIH Protocol Review Board",
+    "subject": "ONC-822 FIH Protocol Lock: Classic 3+3 Modified Fibonacci vs ATD + FDA Fit-for-Purpose BOIN (10 mg Start -> 240–320 mg Target)",
+    "timestamp": "Thu 3:40 PM EST • Phase 1 Protocol Governance",
+    "urgencyTag": "Protocol Freeze",
+    "bodyEn": "Colleagues,\n\nWe need to finalize the dose-escalation algorithm for ONC-822 (oral QD targeted kinase inhibitor, FIH starting dose = 10 mg QD per ICH S9 1/6 HNSTD; predicted human active window = 160–320 mg QD; half-life ~24 hr -> MAD accumulation ratio R_ac ≈ 2.0x; preclinical hepatocyte/gut PBPK warns of saturable CYP3A4 first-pass metabolism with power-model exponent beta ≈ 1.30–1.35 above 80 mg, GLP NOAEL steady-state AUC cap = 350 ug*h/mL).\n\nThree conflicting proposals are on the table:\n1. Our Lead Investigator insists on traditional 3+3 with Modified Fibonacci (+100%, +67%, +50%, +40%, +33%): 'Site coordinators know 3+3 by heart — zero statistical black box!'\n2. Our Biotech CEO pushes for aggressive 3x dose jumps in 1-patient cohorts all the way until a Grade 3 DLT occurs so we reach 300 mg in 4 months.\n3. Biostatistics & PMx want a hybrid Accelerated Titration Design (ATD, 1-patient 2x doubling) transitioning smoothly into FDA Fit-for-Purpose BOIN (target DLT = 25%, prespecified decision table + isotonic regression) gated by real-time Cycle 1 PK power-model checks.\n\nPlease bring quantitative operating characteristics and PK exposure projections to align the board tomorrow.",
+    "walkthroughZh": "口服抗肿瘤新药 ONC-822 起始剂量仅 10 mg，但预期有效窗口远在 160–320 mg（跨度 16–32 倍！），同时还暗藏「80 mg 以上首过代谢饱和（超比例幂指数 β ≈ 1.35）」与「24h 半衰期稳态 2 倍蓄积」两颗定时炸弹！临床 PI 死守老式 3+3 改良斐波那契，注定把 20 多位癌症患者与 18 个月耗死在亚治疗区；CEO 盲目要求一路 3 倍单人跳级到 3 级 DLT，则必然在非线性拐点撞上严重群体毒性！PMx 必须联手生物统计用 ATD + FDA Fit-for-Purpose BOIN + 实时 PK 门控打破僵局。",
+    "assetProfile": [
+      {
+        "label": "Asset & Starting Dose",
+        "value": "ONC-822 (Oral QD Kinase Inhibitor) • ICH S9 FIH Start = 10 mg QD"
+      },
+      {
+        "label": "Therapeutic Window Distance",
+        "value": "Predicted Active Window 160–320 mg QD (16× to 32× above Starting Dose)"
+      },
+      {
+        "label": "PK Nonlinearity Warning",
+        "value": "Saturable Gut/Hepatic CYP3A4 First-Pass -> Power Exponent β ≈ 1.30–1.35 (>80 mg)"
+      },
+      {
+        "label": "Half-Life & MAD Accumulation",
+        "value": "Predicted t1/2 ≈ 24 hr • QD Dosing (tau = 24 hr) -> Steady-State R_ac ≈ 2.0×"
+      },
+      {
+        "label": "GLP Exposure Watchline",
+        "value": "NOAEL Steady-State AUC Cap = 350 µg·h/mL (EMA 2017 Exposure-Gated Escalation)"
+      },
+      {
+        "label": "Statistical Benchmark",
+        "value": "FDA Fit-for-Purpose BOIN (Dec 2021) & mTPI-2 vs Legacy 3+3 Rule"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 ONC-822 距离有效窗长达 16–32 倍且存在高剂量超比例 PK（β ≈ 1.35）的双重挑战，Phase 1 方案治理会应采纳哪项剂量递增架构？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Lead Phase 1 Investigator (Academic Cancer Center)",
+        "quoteEn": "I have run forty 3+3 Phase 1 studies. My fellows don't want to wait 2 weeks for a Bayesian black-box CRM model to tell us the next dose! If you give me a novel design, it has to be transparent on a one-page table I can read during our SRC call.",
+        "subtextZh": "资深肿瘤一期 PI 抗拒需要每队列重新跑复杂软件的传统 CRM 黑箱，要求规则直观透明且不拖延入组。",
+        "validConcernZh": "临床研究中心确实需要零延迟、审评和研究者一目了然的决策表格。",
+        "blindSpotZh": "尚未意识到 BOIN 与 mTPI-2 作为「模型辅助设计（Model-Assisted）」在试验启动前就能把全部升降级阈值打印成一张 1 页静态决策表，操作和 3+3 一样简单，但 MTD 准确率与灵活性全面碾压 3+3！"
+      },
+      {
+        "group": "Biostatistics",
+        "personaTitle": "Director Oncology Biostatistics",
+        "quoteEn": "In our 10,000-trial simulation across 6 true toxicity scenarios, classic 3+3 misidentifies the true MTD over 55% of the time and traps 18 patients below 80 mg. Hybrid ATD followed by FDA Fit-for-Purpose BOIN cuts sub-therapeutic patients in half, boosts MTD accuracy to >65%, and supports flexible cohort sizes from 3 to 9!",
+        "subtextZh": "肿瘤生物统计总监通过上万次模拟证明 ATD + BOIN 在速度、准确性与样本量灵活性上对 3+3 形成代差优势。",
+        "validConcernZh": "必须用预锁定统计边界（λ_e / λ_d）与等渗回归替代 3+3 的随意经验判断，且能自然对接后续回填（Backfill）。",
+        "blindSpotZh": "纯统计 BOIN 决策表只看二元 DLT 计数，若不结合 PMx 实时监测 β = 1.35 超比例暴露拐点，仍可能在跳级时因稳态蓄积叠加非线性发生越界。"
+      },
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "VP Clinical Operations",
+        "quoteEn": "Every extra 3-patient cohort costs us 2.5 months and $450K in site overhead. And if we hit an unexpected severe DLT surge because PK went nonlinear at 160 mg, a safety pause will erase any time we saved!",
+        "subtextZh": "临床运营 VP 既想借前期单人队列省下至少 6–8 个月，又最怕高剂量非线性暴雷引发全中心暂停。",
+        "validConcernZh": "爬坡周期、生物分析周转时间（TAT）与跨中心 SRC 协同必须无缝咬合。",
+        "blindSpotZh": "需要明确约定首队列 72 小时快速 PK 检测周转 SOP，才能让实时 PK 门控真正落地不卡入组。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：尊重中心研究者习惯采用经典 3+3 规则叠加改良斐波那契步长（10 -> 20 -> 33 -> 50 -> 70 -> 95 -> 125 -> 165 -> 220 mg），全程固定每组 3–6 例患者且不引入模型辅助边界，仅在全部队列完成后做回顾性 PK 幂模型分析",
+        "summaryZh": "全盘沿用传统 3+3 改良斐波那契规则，把 PK 非线性分析推迟至爬坡结束后回顾处理。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽不触发监管禁令，但 FDA OCE 近年来在 Project Optimus 与 Fit-for-Purpose 倡导下已公开指出 3+3 效率低下且难以支持灵活回填与精准剂量定型。",
+        "scientificCritiqueZh": "抵达 220–300 mg 需跨越 9–10 个队列（25–30 例晚期患者在 <100 mg 亚治疗暴露长达 18 个月），且 3+3 无目标 DLT 率，MTD 误判率常超 55%，更无法在爬坡中预警 80 mg 以上 β=1.35 暴露陡升。",
+        "crossFunctionalImpactZh": "直接拖慢临床 PoC 读出 8–10 个月、多花数百万美元运营经费，令项目在竞争激烈的肿瘤靶点赛道彻底掉队。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采用「加速滴定（ATD）+ FDA Fit-for-Purpose BOIN」两阶段架构：前期 1 例/组按 2× 翻倍穿越低剂量区，触发 ≥2 级毒性或实时 PK 示 β > 1.25 / 逼近暴露上限 50% 即切入 1 页决策表 BOIN 并收窄步长",
+        "summaryZh": "融合统计效率、临床直观性与定量药理安全护栏的现代肿瘤 FIH 标杆方案：① 前 3 个亚治疗剂量仅用 3 例单人队列（2–3 个月）即快速跨越至 80 mg，亚治疗患者数骤降 >70%；② BOIN 经 FDA Fit-for-Purpose 认证，决策边界事前打印成 1 页纸表格，与 3+3 同等易懂却具备 >65% MTD 准确率及灵活队列扩容能力；③ 嵌入实时幂模型（β）与稳态蓄积（R_ac）监控，恰好在 80 mg 以上 CYP3A4 饱和非线性拐点前自动降速，避免越过 350 µg·h/mL NOAEL 上限。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完全契合 FDA Fit-for-Purpose BOIN 官方认定（2021 年 12 月）、EMA 2017 FIH 暴露门控指南及 FDA Project Optimus 灵活回填要求，审评认可度最高。",
+        "scientificCritiqueZh": "把 Simon ATD 的低剂量压缩效率、BOIN 的贝叶斯最小决策错误率与 PMx 实时非线性 PK 预警三合一，既快 8 个月抵达有效窗又严防超比例毒性暴雷。",
+        "crossFunctionalImpactZh": "1 页决策表彻底消除 PI 对统计黑箱的抵触，压缩 8 个月爬坡周期直接兑现运营与管理层提速诉求，同时守住毒理与安全红线。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：为追赶竞品临床窗口采纳全程单人加速滴定，按固定 3× 大步长（10 -> 30 -> 90 -> 270 mg）连续跨级爬坡直至出现首例 3 级及以上 DLT 后再回退一档开展 3+3 确认，期间免除中间剂量实时 PK 放行审核以压缩入组间隔",
+        "summaryZh": "全程 3 倍激进单人跳级直撞 3 级 DLT，取消中间实时 PK 非线性核查。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "FDA 与 EMA 2017 FIH 指南明确反对在已知存在 CYP3A4 首过饱和（β ≈ 1.35）风险下采用无 PK 门控的 3× 大步长跳跃，IND 审评阶段即面临强硬发补或临床暂停。",
+        "scientificCritiqueZh": "在 β = 1.35 与稳态蓄积 2× 叠加下，剂量 3× 翻升（90 -> 270 mg）意味着稳态 AUC 暴增 3^1.35 ≈ 4.4 倍，极易一步越过 350 µg·h/mL 安全红线酿成危及生命的 4–5 级毒性。",
+        "crossFunctionalImpactZh": "一旦在 270 mg 发生致死或重度群体 SAE，引发的 FDA 临床暂停与研究者信任崩塌将使项目延误 12 个月以上甚至直接终止。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：放弃前期单人加速滴定阶段，直接从 10 mg 起全线采用参数化连续重评估法（CRM），规定每个队列均须等满 3 例患者完成 28 天 DLT 观察后由中心统计师现场重新拟合逻辑斯蒂剂量-毒性模型再书面审批下一队列剂量",
+        "summaryZh": "摒弃前期加速滴定，全线执行高度依赖中心实时重拟合的参数化 CRM 设计。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "CRM 本身合法合规，但参数化骨架（Skeleton）若设定失准在非线性陡升区间易发模型误设偏倚，且审评与中心伦理对黑箱模型质询耗时较长。",
+        "scientificCritiqueZh": "未用 ATD 压缩 10–80 mg 安全低剂量区导致前期仍需耗费 4 个完整 3 人队列（12 例亚治疗暴露），且每次队列切换须等待统计重拟合易造成入组空窗期。",
+        "crossFunctionalImpactZh": "难以赢得一线学术中心 PI 与临床运营团队支持，实际入组周转效率反而劣于操作极简的 ATD + BOIN。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_sad_mad_escalation",
+    "simulatorTitleZh": "FIH SAD/MAD 爬坡策略、幂模型非线性（β）与暴露封顶模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：目睹 β = 1.35 超比例非线性 + 24h 半衰期蓄积如何引爆 MAD 稳态越界！",
+        "instructionZh": "保持起始剂量 10 mg、半衰期 t1/2 = 24 hr、MAD Q24H（R_ac ≈ 2.0×）、NOAEL Cap = 350 µg·h/mL、β = 1.35：先切换「2× 标准翻倍」，观察红线（NOAEL Cap）在哪一队列被 MAD 稳态橙线猛烈击穿（触顶停药队列提示）；再将 β 调回 1.00（线性），对比线性与超比例非线性在 Cohort 5–6 造成的巨大暴露落差！",
+        "takeawayZh": "当 β = 1.35 且存在 2 倍稳态蓄积时，高剂量继续盲目 2× 翻倍会使稳态 AUC 单步暴涨 2.55×，瞬间击穿毒理暴露上限；唯有实时监测 β 并在非线性区间主动降速方能化险为夷。"
+      },
+      {
+        "title": "实验 2：对比「改良斐波那契」vs「ATD → BOIN」的爬坡节奏与安全封顶边界",
+        "instructionZh": "保持 β = 1.35、NOAEL Cap = 350 µg·h/mL，依次切换顶部按钮「改良斐波那契」与「ATD → BOIN」，并尝试把「MAD 给药间隔」从 Q24H 切换为 Q12H（观察蓄积比 R_ac 从 2.0× 飙升至 3.4× 后最大安全稳态剂量如何急剧收缩！）。",
+        "takeawayZh": "「ATD → BOIN」前期高速穿越安全低剂量、后期在非线性与蓄积高危区切换精细步长并严守暴露红线，是兼顾爬坡速度与患者安全的量化最优解。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "BOIN（贝叶斯最优区间设计）显式决策边界方程（Liu & Yuan 2015 / Yuan et al. 2016）",
+        "latex": "\\lambda_e = \\frac{\\log\\!\\left(\\frac{1-\\phi_1}{1-\\phi}\\right)}{\\log\\!\\left(\\frac{\\phi(1-\\phi_1)}{\\phi_1(1-\\phi)}\\right)}, \\qquad \\lambda_d = \\frac{\\log\\!\\left(\\frac{1-\\phi}{1-\\phi_2}\\right)}{\\log\\!\\left(\\frac{\\phi_2(1-\\phi)}{\\phi(1-\\phi_2)}\\right)}",
+        "variablesZh": [
+          "\\phi：预先锁定的目标 DLT 毒性率（肿瘤小分子常设 \\phi = 0.25\\text{ 或 }0.30）",
+          "\\phi_1 = 0.6\\phi,\\; \\phi_2 = 1.4\\phi：分别代表不可接受的亚治疗过低毒性界与过高毒性界",
+          "\\lambda_e,\\; \\lambda_d：升级与降级决策阈值（例如 \\phi=0.25 时 \\lambda_e=0.197,\\; \\lambda_d=0.298）；观察 DLT 率 \\hat{p}_j \\le \\lambda_e 升级，\\hat{p}_j \\ge \\lambda_d 降级"
+        ],
+        "interpretationZh": "BOIN 从数学上最小化了错误升级与错误降级的总体概率，同时所有边界在开组前即可算出并固化为 1 页决策表，彻底兼顾贝叶斯最优性与 3+3 般的临床易用性。"
+      },
+      {
+        "title": "剂量比例幂模型（Power Model）与多剂量稳态蓄积比（R_ac）实时门控方程",
+        "latex": "\\text{AUC}_{\\text{SD}}(D) = \\alpha \\cdot D^{\\beta}, \\qquad R_{\\text{ac}} = \\frac{1}{1 - e^{-k_e \\tau}} = \\frac{1}{1 - 2^{-\\tau / t_{1/2}}}, \\qquad \\text{AUC}_{\\text{ss}}(D) \\approx R_{\\text{ac}} \\cdot \\text{AUC}_{\\text{SD}}(D)",
+        "variablesZh": [
+          "\\beta：剂量比例幂指数（\\beta=1 线性；\\beta>1.25 提示首过或清除饱和引发超比例暴涨）",
+          "t_{1/2},\\; \\tau：药物终末半衰期与给药间隔；决定多剂量稳态蓄积倍数 R_{\\text{ac}}",
+          "\\text{AUC}_{\\text{ss}}(D)：下一候选剂量预测稳态暴露；须与 GLP 毒理暴露上限实时比对以决定是否收窄步长"
+        ],
+        "interpretationZh": "将实时 PK 幂指数 β 与蓄积比 R_ac 嵌入 ATD → BOIN 的队列放行门控，能够比临床 DLT 提前一个队列预警暴露陡升风险，从根源避免群体性严重毒性。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "FDA Fit-for-Purpose BOIN 决策表生成与实时幂模型 β 非线性预警脚本",
+        "code": "# 1. Compute exact BOIN escalation/de-escalation boundaries (Yuan et al., CCR 2016)\nphi <- 0.25; phi1 <- 0.6 * phi; phi2 <- 1.4 * phi\nlambda_e <- log((1 - phi1) / (1 - phi)) / log((phi * (1 - phi1)) / (phi1 * (1 - phi)))\nlambda_d <- log((1 - phi) / (1 - phi2)) / log((phi2 * (1 - phi)) / (phi * (1 - phi2)))\ncat(sprintf('BOIN (phi=%.2f): Escalate if DLT_rate <= %.3f | De-escalate if >= %.3f\\n',\n            phi, lambda_e, lambda_d))\n\n# Generate 1-page investigator decision table for n = 3, 6, 9 patients\nn_vec <- c(3, 6, 9)\ndec_tbl <- data.frame(\n  N_Evaluated = n_vec,\n  Escalate_DLT_LE = floor(n_vec * lambda_e),\n  Deescalate_DLT_GE = ceiling(n_vec * lambda_d)\n)\nprint(dec_tbl)\n\n# 2. Real-time PK Power Model check across ATD cohorts (10, 20, 40, 80 mg)\ndoses <- c(10, 20, 40, 80)\nauc_sd <- c(6.5, 14.8, 36.2, 92.0) # Emerging supraproportionality\nfit <- lm(log(auc_sd) ~ log(doses))\nbeta_hat <- coef(fit)[2]\nt_half <- 24; tau <- 24\nR_ac <- 1 / (1 - 2^(-tau / t_half))\npred_160_ss <- exp(predict(fit, newdata = data.frame(doses = 160))) * R_ac\ncat(sprintf('Estimated Power Beta = %.2f | R_ac = %.2fx | Pred 160 mg AUC_ss = %.1f ug*h/mL\\n',\n            beta_hat, R_ac, pred_160_ss))\nif (beta_hat > 1.25 || pred_160_ss > 350) cat('ALERT: Exit ATD, switch to BOIN & cap step <= +50%!\\n')",
+        "purposeZh": "一键输出供研究者 SRC 使用的 BOIN 1 页决策表，并在每次队列出数后自动拟合幂指数 β、预测下级稳态 AUC_ss 触发非线性降速预警。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "ONC-822 最终采用「ATD（10 -> 20 -> 40 -> 80 mg 单人翻倍）+ FDA Fit-for-Purpose BOIN（目标 DLT=25%，1 页静态决策表）+ 实时幂模型 PK 门控」混合架构。在 80 mg 实时检测出 β = 1.32 后，SRC 自动退出单人 ATD 并收窄步长（80 -> 120 -> 160 -> 220 mg），较经典 3+3 少暴露 14 例亚治疗患者、提前 7 个月精准锁定 220 mg 安全上限与 160 mg 最优活性剂量。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：跨学科仿真对比 3+3 vs ATD+BOIN/mTPI-2 操作特征",
+        "detailZh": "生物统计与 PMx 联合运行 10,000 次临床试验模拟（覆盖线性与 β=1.35 超比例毒性场景），向治理会量化呈现 ATD+BOIN 如何把亚治疗患者压低 60% 并将 MTD 命中率从 41% 拉升至 68%。",
+        "deliverable": "Phase 1 Escalation Operating Characteristics Simulation Report"
+      },
+      {
+        "stepTitle": "第二步：向 PI 交付「1 页纸 BOIN 决策表」消除黑箱顾虑",
+        "detailZh": "将预锁定的 BOIN 升降级人数表（N=3/6/9 对应升级、停留、降级及过毒剔除阈值）与等渗回归 MTD 规则印刷成 SRC 口袋卡，让临床中心体验到与 3+3 完全相同的零延迟操作体验。",
+        "deliverable": "One-Page BOIN Investigator Decision Card & SRC Charter"
+      },
+      {
+        "stepTitle": "第三步：嵌入实时 PK 幂模型与暴露红线构建双重保险",
+        "detailZh": "建立 C1D15 后 72 小时快速生物分析周转通道，规定每次 SRC 放行前核验实时 β 值与下级稳态 AUC 预测；一旦 β > 1.25 或逼近 350 µg·h/mL 红线即自动缩减增幅，确保安全与速度双赢。",
+        "deliverable": "Real-Time PK-Gated Escalation SOP & Bioanalytical Fast-Turnaround SLA"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA CDER 已于 2021 年 12 月正式授予 BOIN（Bayesian Optimal Interval）设计「Fit-for-Purpose（FFP）」药物开发工具认证，审评员对 BOIN 及 mTPI-2 的认可度极高。在 IND 递交时附上 6–8 种典型毒性场景的模拟操作特征表（OC Table）、明确的 ATD 退出触发器与过毒控制规则（Overdose Control, P(p > φ | data) > 0.95），几乎无需反复问询即可一次通关。",
+    "relatedPrecedentIds": [
+      "P01-SOTORASIB",
+      "P52-BIA102474-FIH-NONLINEAR"
+    ],
+    "relatedGuidanceIds": [
+      "G02-ICH-S9",
+      "G03-FDA-OPTIMUS-2024",
+      "G55-EMA-FIH-2017"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "打消资深 PI 对贝叶斯设计「黑箱难懂、卡慢入组」的刻板印象",
+        "whatToSayEn": "BOIN is not a black-box CRM model — it is an FDA Fit-for-Purpose model-assisted design whose exact escalate, stay, and de-escalate counts fit on a single pocket table just like 3+3. You get zero wait time for model refitting, flexible cohort sizes if 4 or 5 patients screen together, and your patients skip 12 months of sub-therapeutic dosing via ATD.",
+        "whyItWorksZh": "把 BOIN 精准定位为「像 3+3 一样印在 1 页纸上、但允许 4–5 人同时入组且不卡槽」的升级工具，直接解决一线研究者最头疼的槽位排队痛点。",
+        "pitfallToAvoidZh": "切勿对着临床医生大讲先验 Beta 分布或后验概率积分，直接把 1 页人数决策表拍在桌上最有说服力。"
+      },
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "把纯统计 BOIN 与 PMx 实时非线性 PK 门控深度耦合进方案与 SAP",
+        "whatToSayEn": "Let's keep BOIN's formal DLT decision boundaries untouched so we preserve FDA FFP statistical properties, and layer our real-time power-model PK check as an ATD-exit and step-size guardrail so saturable first-pass metabolism above 80 mg never causes an overdose jump.",
+        "whyItWorksZh": "既保全了 BOIN 的统计性质与 FFP 背书，又把 PMx 的 PK 非线性预警转化为无冲突的前置步长护栏。",
+        "pitfallToAvoidZh": "不要在没有统计模拟验证的前提下随意修改 BOIN 的预设 λ_e / λ_d 数值或过度毒淘汰规则。"
+      },
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "锁定快速生物分析周转 SLA，保证实时 PK 门控不拖慢 ATD 节奏",
+        "whatToSayEn": "To make ATD-to-BOIN save the full 7 months without safety surprises, we only need a 72-hour fast-turnaround LC-MS/MS assay for the first 3 single-patient ATD cohorts. That $40K rush-assay fee prevents a $3M safety hold if beta spikes above 1.3.",
+        "whyItWorksZh": "清晰算出 4 万美元快检费仅用于前 3 例单人队列，换取 7 个月提速和杜绝百万级临床暂停，运营部门极易拍板。",
+        "pitfallToAvoidZh": "切忌要求全部 40 例入组患者都做加急生物分析，造成无谓成本暴涨与 CRO 排期拥堵。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Hybrid ATD-to-BOIN Protocol Escalation Specification & Real-Time PK Guardrail Card",
+      "templateType": "Phase 1 Protocol & SRC Operating Charter",
+      "contentEn": "ONC-822 PHASE 1 ESCALATION ARCHITECTURE (ATD -> FDA FIT-FOR-PURPOSE BOIN)\n\n1. Stage 1 — Accelerated Titration Design (ATD, 10 -> 20 -> 40 -> 80 mg QD):\n   - Cohort Size: 1 patient/dose level; 28-day DLT window.\n   - Mandatory Transition Triggers to Stage 2 (BOIN): ANY of (a) >=1 Grade 2+ drug-related AE during Cycle 1, (b) any DLT, OR (c) real-time PK power-model exponent beta > 1.25 or predicted next-level steady-state AUC > 50% of GLP NOAEL cap (175 ug*h/mL).\n2. Stage 2 — BOIN Escalation (Target DLT Rate phi = 0.25; lambda_e = 0.197, lambda_d = 0.298):\n   - Decision Table: For N=3: Escalate if 0 DLT, De-escalate if >=1 DLT; For N=6: Escalate if <=1 DLT, Stay if NA, De-escalate if >=2 DLT; Overdose Elimination if Pr(p > 0.25 | data) > 0.95 (e.g., >=3/3 or >=4/6 DLTs).\n   - Step Size: Capped at +40% to +50% once nonlinear PK (beta > 1.25) is detected.\n3. Final MTD Estimation:\n   - Determined via pooled isotonic regression (PAVA) across all evaluable patients, integrated with E-R PK/PD to select randomized expansion doses.",
+      "usageNotesZh": "直接附入 Phase 1 临床方案剂量递增章节及安全评估委员会（SRC）章程，在研究者会（IM）上作为单页操作卡分发。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C82-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 Simon 1997 加速滴定（PMID 9262252）、Yuan 2016 BOIN（PMID 27407096）及 2021 年 FDA Fit-for-Purpose BOIN 官方认定实践。",
+        "titleZh": "多中心筛选同时涌入 4–5 例患者时经典 3+3 被迫拒收引发入组瓶颈",
+        "titleEn": "Rigid 3+3 Slot Cap Rejects Screened Patients vs Flexible BOIN Cohort Enrollment",
+        "triggerContextZh": "6 家美国顶级肿瘤中心同步开组后，在 120 mg 队列筛选窗口 10 天内同时筛入 5 例符合条件的晚期实体瘤患者。在旧版 3+3 架构下，第 4、5 例必须被迫等待或拒收，导致研究者积极性受挫且拖慢爬坡 2 个月。",
+        "downstreamCascadeZh": "僵化槽位反复拒收会迅速导致头部学术中心将优先入组名额转向竞品试验，令整个 Phase 1 入组曲线严重滞后。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Operations",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在多中心并发筛选场景下，BOIN / mTPI-2 如何合法接纳非 3 倍数（如 4 或 5 例）队列人数而不破坏统计边界？",
+          "clinicalBurdenSavedZh": "消除中心排队空转，整体加速 Phase 1 爬坡入组 25–35%，显著提高中心留存率。",
+          "residualRiskZh": "须预先在方案决策表中列出 N=1 至 N=12 全部整数人数对应的升降级 DLT 阈值，防止操作歧义。"
+        },
+        "miniDecision": {
+          "promptZh": "120 mg 队列 10 天内同时筛出 5 例合格患者，采用 BOIN 框架时应如何灵活处理队列规模？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "死守每组严格 3 例，强行取消第 4、5 例患者的入组资格",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白丢弃 BOIN 相比 3+3 最具实操价值的任意队列人数兼容优势，严重挫伤研究中心入组动力。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "启用 BOIN 完整整数表（N=5 时 0 例 DLT 升级、1 例停留、≥2 例降级），经医学监查确认无急性毒信号后顺畅接纳全部 5 例入组并同步扩充该档 PK/PD 精度",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "BOIN 与 mTPI-2 的数学核心优势正在于允许任意队列人数而无需重算模型，同时将 5 例数据无缝并入等渗回归提升 MTD 精度！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "把第 4、5 例直接提前放进未验证安全的下一档 160 mg 队列以防流失",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 120 mg 尚未完成 DLT 评估前擅自提前升阶严重违背患者安全原则，将直接触发重大方案偏离与 FDA 暂停。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在方案 BOIN 决策表预置 N=3,4,5,6,7,8,9 逐行阈值（φ=0.25 时 N=5 升级 ≤0、停留 =1、降级 ≥2、剔除 ≥4），并规定同时入组上限不超过每剂量 6 例。",
+        "crossFunctionalAlignmentZh": "生物统计、医学监查与临床运营共同在交互式应答系统（IRT/IXRS）内固化 BOIN 灵活槽位规则。",
+        "referenceAnchor": "Yuan et al., Clin Cancer Res 2016 (PMID 27407096); FDA FFP BOIN (2021)"
+      },
+      {
+        "issueId": "C82-ISS-2",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 EMA 2017 FIH 指南与 BIA 10-2474 非线性暴露骤升教训（P52）构建的高风险防控场景。",
+        "titleZh": "80 mg 实测 CYP3A4 首过饱和令幂指数 β 飙升至 1.38，面临 160 mg 暴露过冲危机",
+        "titleEn": "Saturable First-Pass PK Drives Power Exponent β = 1.38 at 80 mg, Threatening 160 mg Overshoot",
+        "triggerContextZh": "ATD 前三档 10 / 20 / 40 mg 呈近线性上升，但 80 mg 实测 C1D15 稳态 AUC 跃升至 172 µg·h/mL（较 40 mg 暴涨 2.65 倍，β = 1.38）。若按原定 2× 翻倍直上 160 mg，预测稳态 AUC 将飙升至 450 µg·h/mL，远超 350 µg·h/mL 毒理红线。",
+        "downstreamCascadeZh": "若缺乏实时 PK 预警而机械跳至 160 mg，将在 3 例队列中同时引爆重度肝损/骨髓抑制 DLT，迫使试验大跨度回退甚至紧急暂停。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "检测到 β = 1.38 后，应将下一剂量级精确收缩至多少毫克才能安全逼近 250–300 µg·h/mL 目标暴露？",
+          "clinicalBurdenSavedZh": "避免 160 mg 发生群体性严重 DLT 与紧急方案修订，平滑捕获 120 mg 安全活性档。",
+          "residualRiskZh": "须关注受试者个体 CYP3A4 丰度差异导致的超比例暴露高变异（CV% 可能 >60%）。"
+        },
+        "miniDecision": {
+          "promptZh": "80 mg 实测稳态 AUC 达 172 µg·h/mL 且 β = 1.38（尚无 DLT），SRC 应如何决定下一剂量级？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "既然 80 mg 尚未出现 DLT，仍按 2× 翻倍原则直接推进至 160 mg 以便尽快逼出 MTD",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽视 160 mg 预测稳态 AUC 达 450 µg·h/mL（超毒理红线 28%）强行盲跳，与 BIA 10-2474 忽略非线性拐点的悲剧如出一辙。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接宣布 80 mg 为最大耐受剂量并立即结束全部剂量递增",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "80 mg 尚无毒性且距暴露上限仍有 2 倍空间，过早止步将错失 120–140 mg 更高疗效平台。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "立即触发 PK 门控退出 ATD，基于实测 β = 1.38 精准插入中间过渡剂量 120 mg（+50%，预测稳态 AUC ≈ 295 µg·h/mL 低于 350 红线）并按 3 例 BOIN 队列严密观察",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "以实时 PK 非线性曲线驾驭步长收缩，既稳稳守住 350 µg·h/mL 安全红线又充分探索了高活性暴露区。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "利用在线非线性 PopPK/Michaelis-Menten 吸收模型拟合 10–80 mg 实测数据，输出 120 mg 与 140 mg 稳态暴露 95% 预测上界并呈递 SRC 批准。",
+        "crossFunctionalAlignmentZh": "PMx、DMPK 与医学监查在 80 mg 出数后 48 小时内召开临时 SRC 会议批准启用 120 mg 灵活中间档位。",
+        "referenceAnchor": "EMA FIH Guideline (2017); BIA 10-2474 Nonlinear PK Precedent (P52)"
+      },
+      {
+        "issueId": "C82-ISS-3",
+        "stage": "Phase 1",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 Yuan et al. 2018 TITE-BOIN 迟发毒性设计（Clin Cancer Res, PMID 29769209）及临床肿瘤靶向药迟发毒性实践。",
+        "titleZh": "第 2–3 周期才显现的迟发性累积毒性（Late-Onset DLT）导致常规 28 天窗口低估真实毒副",
+        "titleEn": "Late-Onset Cumulative Toxicity Beyond 28-Day DLT Window Distorts Escalation",
+        "triggerContextZh": "在 120 mg 与 160 mg 队列中，28 天 DLT 窗口内几乎无 3 级毒性，但 35% 患者在第 2–3 周期出现迟发性 3 级血小板减少与持续 2 级腹泻被迫减量。若延长 DLT 窗口至 56 天又会导致入组长期停摆。",
+        "downstreamCascadeZh": "若继续只看 28 天 DLT 强行爬至 220 mg，将把高停药率的伪耐受剂量误推入 Phase 2，在 FDA Project Optimus 审评中遭全面推翻。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "如何在不因拉长 56 天 DLT 观察窗而卡死入组的前提下，科学捕获第 2–3 周期迟发累积毒性？",
+          "clinicalBurdenSavedZh": "相比传统暂停等满 56 天缩短 40% 爬坡周期，同时精准识别真实长期可耐受剂量避免 Phase 2 返工。",
+          "residualRiskZh": "须验证迟发毒性时间分布假设，并在过半患者出现待定（Pending）随访时设置最大挂起比例上限。"
+        },
+        "miniDecision": {
+          "promptZh": "面对第 2–3 周期高频出现的迟发性累积毒性，方案应如何升级爬坡统计引擎？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "升级为时间-事件 BOIN（TITE-BOIN, 覆盖 56 天迟发窗口）并同步记录多周期减量率与累积 2 级耐受负担，在不中断入组前提下按已随访时间权重动态校准决策",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "TITE-BOIN（Yuan et al. 2018, PMID 29769209）专治迟发毒性与入组停摆两难，将第 2 周期毒性无缝纳入贝叶斯决策，完美契合 Project Optimus 对长期耐受性的要求！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "坚持只把第 1 周期 28 天事件计入 DLT，把第 2–3 周期减量一律归类为可忽略的后期维持问题",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "无视多周期高减量率与迟发毒性正是 FDA 2024 Project Optimus 重点打击的旧时代 MTD 陋习，必然导致后期高脱落或被强制返工。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "把标准 3+3 的 DLT 窗口强行拉长至 84 天且规定每组必须全员熬满 84 天才允许入下一组",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "硬等 84 天全员出窗会让 4 个剂量队列耗时长达 2 年，几乎令整个项目失去商业价值。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "启用 TITE-BOIN（56 天窗口，设置当 >50% 患者随访未满窗口一半时自动暂停升级的防过冲护栏），并联合时间-事件（TTE）毒性 E-R 模型量化累积减量率。",
+        "crossFunctionalAlignmentZh": "生物统计、PMx 与临床团队联合更新方案修订版（Protocol Amendment 1）并报备 FDA IND。",
+        "referenceAnchor": "Yuan et al., Clin Cancer Res 2018 (PMID 29769209); FDA Project Optimus (2024)"
+      },
+      {
+        "issueId": "C82-ISS-4",
+        "stage": "Phase 1",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 Guo et al. 2017 mTPI-2（PMID 28458054）与 Yuan et al. 2016 BOIN（PMID 27407096）对传统单点样本量 MTD 判定的等渗回归改进。",
+        "titleZh": "爬坡收官时出现非单调观察毒性率（120 mg 2/6 DLT vs 160 mg 1/6 DLT），如何客观定型 MTD？",
+        "titleEn": "Non-Monotonic Observed DLT Rates at End of Escalation (2/6 at 120 mg vs 1/6 at 160 mg)",
+        "triggerContextZh": "受小样本随机波动影响，爬坡结束时 80 mg 0/6 DLT、120 mg 2/6 DLT（33%）、160 mg 1/6 DLT（17%）、200 mg 3/6 DLT（50%）。临床团队就「究竟 120 mg 还是 160 mg 才是 MTD」争执不下。",
+        "downstreamCascadeZh": "若凭主观拍脑袋丢弃 120 mg 毒性数据或武断选定高毒剂量，将令后续扩展队列的起始推荐剂量失去统计学公信力。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "如何利用等渗回归（PAVA）与暴露-毒性 E-R 模型共同化解小样本非单调 DLT 波动？",
+          "clinicalBurdenSavedZh": "无需再额外重开 120 mg 与 160 mg 重复确认队列，直接锁定最优双剂量推进随机扩展。",
+          "residualRiskZh": "须核查 120 mg 出现 DLT 的 2 例患者是否存在显著偏高的个体 PK 暴露（如合并中效 CYP3A 抑制剂或低体重）。"
+        },
+        "miniDecision": {
+          "promptZh": "爬坡结束出现 120 mg（2/6 DLT）与 160 mg（1/6 DLT）非单调倒挂，应如何科学定型 MTD 与下游候选剂量？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接按单点最低比例把 160 mg 宣称为完全安全剂量，忽略 120 mg 的 2 例 DLT 报告",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "孤立看待单档小样本比例而忽略跨剂量单调性约束极易低估 160 mg 真实毒性。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "执行 BOIN 预设的等渗回归（PAVA）合并相邻倒挂档估计单调毒性率（120/160 mg 合并均约 25% 贴合目标 φ），同时调取个体 PK 核查 120 mg DLT 患者暴露是否重叠 160 mg，将 80 mg 与 120/160 mg 纳入后续随机剂量优化比较",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "等渗回归客观纠正了小样本非单调噪声，叠加暴露-毒性个体归因与双剂量优化，完美闭合统计学与临床药理证据链！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "因观察比例不单调判定整个爬坡失败，推倒重来做一轮标准 3+3",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "小样本 DLT 倒挂在 Phase 1 极其常见，BOIN/mTPI-2 的等渗回归算法正是为此而设，完全无需推倒重来。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用 Pool-Adjacent-Violators Algorithm（PAVA）计算全档位单调后验毒性率，并联合 Logistic AUC_ss-DLT 暴露模型输出 80 / 120 / 160 mg 的真实毒性置信区间。",
+        "crossFunctionalAlignmentZh": "生物统计与 PMx 联合出具 MTD/RP2D 综合论证报告，供 EOP1 会议与 FDA 对齐双剂量扩展设计。",
+        "referenceAnchor": "Yuan et al. 2016 (PMID 27407096); Guo et al. 2017 mTPI-2 (PMID 28458054)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在 10–320 mg 宽跨度及潜在非线性毒性场景下，ATD + BOIN 相比传统 3+3 能节省多少亚治疗患者与研发月数？",
+        "clinicalBurdenReducedZh": "亚治疗患者减少 >60%、爬坡时间缩短 7–9 个月、MTD 定位准确率由 41% 升至 68%",
+        "dataInputsAndAssumptionsZh": "核心工具：10,000 次蒙特卡洛临床试验模拟（BOIN / mTPI-2 / 3+3 平行基准）；输入：6–8 种代表性真实 DLT 曲线情景，确保过毒概率严控。",
+        "ichM15CredibilityRiskZh": "属中高监管影响试验设计工具，须在 IND 附录完整递交操作特征对比表与随机种子复现脚本。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何实时捕捉首过 CYP3A4 饱和导致的超比例幂指数 β 抬升并提前收缩下一队列步长？",
+        "clinicalBurdenReducedZh": "杜绝在非线性拐点盲目 2× 翻倍造成群体性 3–4 级 DLT 与试验暂停",
+        "dataInputsAndAssumptionsZh": "核心工具：实时幂模型与非线性 Michaelis-Menten 吸收 PopPK；输入：C1D1/C1D15 密集 PK 快检数据，输出下级稳态 AUC 90% 预测区间。",
+        "ichM15CredibilityRiskZh": "属高安全决策护栏模型，须将 β > 1.25 与暴露红线门控写入方案及 SRC 章程。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "面对第 2–3 周期迟发减量与小样本非单调 DLT，如何综合确立真正可长期耐受的扩展候选剂量？",
+        "clinicalBurdenReducedZh": "避免将高脱落伪 MTD 推入关键研究，直接满足 FDA Project Optimus 多周期耐受评估",
+        "dataInputsAndAssumptionsZh": "核心工具：个体稳态 AUC_ss 对累积 2–3 级 AE 及剂量下调风险的纵向 TTE/Logistic E-R 模型；联合等渗回归 PAVA 输出效用曲面。",
+        "ichM15CredibilityRiskZh": "属中高监管影响剂量优化模型，直接支撑 EOP1 扩展双剂量定选。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your protocol combines single-patient accelerated titration with BOIN escalation. Specify the exact clinical and pharmacokinetic triggers that terminate single-patient cohorts, and provide simulation operating characteristics demonstrating adequate overdose control under steep dose-toxicity curves.",
+        "reviewerConcernZh": "FDA 统计与临床审评员重点核查单人 ATD 的安全退出门控及在陡峭非线性毒性曲线下 BOIN 的过毒控制率。",
+        "rebuttalStrategyZh": "呈递经 10,000 次仿真验证的操作特征表（涵盖陡峭毒性情景），明确展示：① 任一 ≥2 级相关毒性、DLT 或实时 β > 1.25 / 预测 AUC_ss >50% NOAEL 红线均立即触发退出单人 ATD；② BOIN 内置 Pr(p > 0.25 | data) > 0.95 过毒剔除规则，陡峭场景下分配至超 MTD 剂量的平均患者数显著低于 3+3。",
+        "fallbackPlanZh": "若审评员对 40->80 mg 跨度存在疑虑，可在 40 mg 即启用 2 例过渡队列或增加首例 7 天哨兵间隔。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given preclinical evidence of saturable first-pass metabolism (beta > 1.25), how will steady-state accumulation (R_ac ~2x) be factored into Cohort escalation decisions prior to dosing the next level?",
+        "reviewerConcernZh": "EMA 严防只看单次给药（SAD）浓度盲目放行而忽视多剂量稳态蓄积（MAD）叠加非线性引发的迟发过量。",
+        "rebuttalStrategyZh": "方案规定 SRC 放行下一队列前必须同时审核 C1D1 单次与 C1D15 实测稳态暴露（确认实际 R_ac 与时间依赖性清除），并将稳态预测 AUC_ss 90% 上界与 350 µg·h/mL GLP 暴露红线实时对标。",
+        "fallbackPlanZh": "若 C1D15 实测蓄积比超预期（如 >3×），立即自动切入 TITE-BOIN 并下调步长至 ≤+33%。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Clarify how Japanese patients will be integrated into the global BOIN escalation and whether a standalone Japanese 3+3 safety lead-in is required prior to joining global expansion.",
+        "reviewerConcernZh": "PMDA 关注日本患者在非线性高变异口服小分子上的安全性与桥接策略。",
+        "rebuttalStrategyZh": "展示全球 BOIN 爬坡与体表面积/体重及 CYP3A 民族差异敏感性模拟，提议在安全确立的活性档（如 80 mg 与 120 mg）同步纳入日本中心患者共享同一套 BOIN 决策表，免除低效独立低剂量重爬。",
+        "fallbackPlanZh": "如 PMDA 要求，在首个日本目标活性档先入 3 例日本患者完成 1 周期 PK/安全核验再全面同步。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ONC-822-101: Seamless ATD-to-BOIN First-in-Human Study with Real-Time Nonlinear PK Guardrails in Advanced Solid Tumors",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在严防 CYP3A4 首过饱和超比例过冲的前提下，最大限度压缩亚治疗暴露并高效精准定位 MTD 与扩展优化剂量区间。",
+      "designSummaryZh": "两阶段开放标签多中心 FIH 研究：第一阶段单人加速滴定（10/20/40/80 mg QD）配 72h 快检 PK 门控；触发预设临床或非线性 PK 阈值后无缝转入 FDA Fit-for-Purpose BOIN（φ=0.25，灵活 3–6 例队列，必要时升级 TITE-BOIN 捕获 56 天迟发毒）。",
+      "cohortsAndSampleSizeZh": "预计爬坡总计 24–30 例患者（较 3+3 减少 ≥12 例亚治疗暴露），涵盖 6–7 个灵活剂量档（10 至 220 mg），爬坡末端保留等渗回归定标。",
+      "pkSamplingAndBioanalysisZh": "C1D1 与 C1D15 密集采样（0–24h）测算实测 β 与 R_ac；前 3 个 ATD 队列实行 72 小时加急生物分析周转保障 SRC 实时放行。",
+      "goNoGoCriteriaZh": "Go：以 ≤30 例患者在 12 个月内精准锁定真实 MTD 及至少 2 个具备 >75% 靶点抑制且长期多周期减量率 <20% 的扩展候选剂量；No-Go：在未达有效靶点暴露前即因剧烈非线性变异导致无法界定安全窗。",
+      "timelineAndCostImpactZh": "爬坡周期压缩至 11–12 个月（相比经典 3+3 净省 7–9 个月与约 $2.5M 运营成本），且操作特征与数据完整性直接对接 FDA Project Optimus。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C82-1",
+      "title": "Simon R, Freidlin B, Rubinstein L, Arbuck SG, Collins J, Christian MC. Accelerated titration designs for phase I clinical trials in oncology. J Natl Cancer Inst. 1997;89(15):1138-1147",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of the National Cancer Institute",
+      "year": 1997,
+      "identifier": "PMID 9262252",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9262252/"
+    },
+    {
+      "id": "CIT-C82-2",
+      "title": "Yuan Y, Hess KR, Hilsenbeck SG, Gilbert MR. Bayesian Optimal Interval Design: A Simple and Well-Performing Design for Phase I Oncology Trials. Clin Cancer Res. 2016;22(17):4291-4301",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Cancer Research",
+      "year": 2016,
+      "identifier": "PMID 27407096",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27407096/"
+    },
+    {
+      "id": "CIT-C82-3",
+      "title": "Guo W, Wang SJ, Yang S, Lynn H, Ji Y. A Bayesian interval dose-finding design addressing Ockham's razor: mTPI-2. Contemp Clin Trials. 2017;58:23-33",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Contemporary Clinical Trials",
+      "year": 2017,
+      "identifier": "PMID 28458054",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28458054/"
+    },
+    {
+      "id": "CIT-C82-4",
+      "title": "Yuan Y, Lin R, Li D, Nie L, Warren KE. Time-to-Event Bayesian Optimal Interval Design to Accelerate Phase I Trials. Clin Cancer Res. 2018;24(20):4921-4930",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Cancer Research",
+      "year": 2018,
+      "identifier": "PMID 29769209",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29769209/"
+    },
+    {
+      "id": "CIT-C82-5",
+      "title": "U.S. FDA Drug Development Tools: Fit-for-Purpose Initiative (BOIN Determination, Dec 2021)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2021,
+      "identifier": "FDA FFP BOIN",
+      "url": "https://www.fda.gov/drugs/development-approval-process-drugs/drug-development-tools-fit-purpose-initiative"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

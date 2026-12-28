@@ -1,0 +1,545 @@
+{
+  "id": "C74",
+  "order": 74,
+  "wave": 13,
+  "titleZh": "FIH SAD/MAD 超比例非线性暴露暴增（β > 1.4）与 EMA 2017 GLP 暴露封顶停药红线（BIA 10-2474 警示）",
+  "titleEn": "Supraproportional Nonlinear Exposure Surge (β > 1.4) in FIH SAD/MAD & EMA 2017 GLP Exposure-Capped Stopping Rules (BIA 10-2474 Lesson)",
+  "subtitleZh": "中枢神经小分子抑制剂 CNS-740 健康人 FIH 爬坡至第 3 队列（40 mg），暴露幂指数竟飙至 β = 1.45（剂量翻倍、AUC 暴涨 2.7 倍！），末端半衰期同步从 14 h 拉长至 32 h，且预计 10 天 MAD 稳态蓄积比高达 2.5×！临床团队却只看到「尚无明显临床不良事件」而打算按传统 2× 倍增直冲 80 mg MAD——这正是 2016 年法国 BIA 10-2474 致命悲剧的前夜剧本！如何立即拉响 EMA 2017 GLP 暴露封顶与非线性停药红线？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "CNS",
+  "functionalGroups": [
+    "Clinical Development (MD)",
+    "Preclinical / DMPK / Tox",
+    "Regulatory Affairs / FDA",
+    "Biostatistics"
+  ],
+  "tags": [
+    "Supraproportional PK",
+    "EMA 2017 Exposure Cap",
+    "BIA 10-2474 Lesson",
+    "Power Model Beta",
+    "MAD Accumulation",
+    "FIH Stopping Rules"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的中枢神经系统小分子抑制剂 CNS-740 及其 FIH SAD/MAD 超比例非线性暴露暴增危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 2016 年 BIA 10-2474 临床致命事件（Kerbrat et al., NEJM 2016, PMID 27806235；Eddleston et al., Br J Clin Pharmacol 2016, PMID 26996741）、EMA 2017 FIH 修订指南核心暴露封顶原则（van Gerven & Bonelli 2018, PMID 29451320）及剂量比例幂模型置信区间法（Smith et al., Pharm Res 2000, PMID 11145235）均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "深刻剖析 FIH 爬坡中超比例非线性暴露（幂指数 β > 1.3–1.4、代谢酶饱和或机制性自抑制 TDI）叠加多剂量稳态蓄积（R_ac）酿成「双乘法暴露悬崖」的致命数学机理，铭记 BIA 10-2474 健康人脑出血悲剧教训。",
+    "精通 EMA 2017 FIH 修订指南五大铁律：实测 PK 先行于下次爬坡、强制基于药理饱和（PD Ceiling）而非强求寻找健康人 MTD、硬编码 GLP NOAEL 暴露封顶停药红线、禁止 SAD 未完盲目重叠加码 MAD、以及出现非线性急拐立即收窄步长或叫停。",
+    "学会在 SRC 安全审评会上用实时幂模型/Michaelis-Menten 饱和预测与 MAD 稳态蓄积仿真，果断否决临床盲目翻倍冲刺，并在已达 >90% 脑靶点抑制（PD 平台）时体面、安全地锁定最佳爬坡终点。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "Principal Investigator & Phase 1 Clinical Lead",
+    "recipient": "Principal Clinical Pharmacologist, Safety Review Committee (SRC), VP Regulatory",
+    "subject": "SRC DECISION TONIGHT — CNS-740 SAD Cohort 3 (40 mg) Clean Clinically, Ready to Escalate 2x to 80 mg SAD & Start 50 mg MAD Tomorrow — Need PK Sign-Off!",
+    "timestamp": "Thu 5:10 PM EST • Urgent FIH Safety Review Committee",
+    "urgencyTag": "BIA 10-2474 Nonlinear Redline",
+    "bodyEn": "Hi ClinPharm,\n\nWe just finished 72-hour clinical safety review of SAD Cohort 3 (40 mg QD) for CNS-740 (oral irreversible/slow-off-rate CNS enzyme inhibitor for chronic neuropathic pain). All 6 active volunteers had ZERO adverse events, normal labs, and normal neurological exams!\n\nPer the original protocol's standard 2-fold escalation table, we want SRC sign-off tonight to:\n1. Dose SAD Cohort 4 at 80 mg tomorrow morning.\n2. Simultaneously kick off MAD Cohort 2 at 50 mg QD x 10 days (to save 4 weeks on our timeline).\n\nHowever, the bioanalytical lab just uploaded the Cohort 1–3 PK spreadsheet 20 minutes ago:\n- Cohort 1 (10 mg): AUC_inf = 22 ug*hr/mL, t1/2 = 14 hr\n- Cohort 2 (20 mg): AUC_inf = 60 ug*hr/mL, t1/2 = 20 hr\n- Cohort 3 (40 mg): AUC_inf = 165 ug*hr/mL, t1/2 = 32 hr! (Power exponent beta = 1.45!)\n- Note: 28-day Cyno GLP NOAEL exposure cap is AUC_ss = 350 ug*hr/mL (neuropathology/microhemorrhages appeared at the next dose level!).\n- Also note: CSF/PBMC target enzyme inhibition already hit 96% at 20 mg!\n\nCan you sign off on 80 mg SAD and 50 mg MAD tonight?",
+    "walkthroughZh": "中枢神经小分子 CNS-740 健康人 FIH 刚刚读完 Cohort 3（40 mg）临床安全性，6 名志愿者表面上「零不良事件」，研究者与临床团队兴冲冲发邮件催着今晚 SRC 签字：明天一早立刻按传统 2× 翻倍冲 80 mg SAD，同时抢跑开 50 mg 连续 10 天 MAD！可 20 分钟前刚传上来的 PK 数据表却令人头皮发麻：10 mg → 20 mg → 40 mg 的单次 AUC 从 22 暴涨到 60 再飙升到 165 µg·h/mL（幂指数高达 β = 1.45——剂量翻倍暴露飙涨 2.7 倍！），末端半衰期更从 14 小时一路拉长至 32 小时！按这一超比例非线性趋势外推，明天若硬吃 80 mg 单次就冲破 450 µg·h/mL，而 50 mg 连吃 10 天叠加 2.5 倍稳态蓄积（R_ac）更是狂飙到 600+ µg·h/mL——几乎是食蟹猴 GLP NOAEL（350 µg·h/mL，再高一档即现脑微出血！）的整整两倍！偏偏靶点酶抑制在 20 mg 就已高达 96% 彻底饱和！这几乎一字不差复刻了 2016 年法国 BIA 10-2474 健康人脑出血惨案的前夜——今晚 SRC 必须由临床药理一票叫停！",
+    "assetProfile": [
+      {
+        "label": "Asset & High-Risk Pharmacology",
+        "value": "CNS-740 (Oral Slow-Off-Rate CNS Enzyme Inhibitor; Target Enzyme Inhibited 96% Already at 20 mg!)"
+      },
+      {
+        "label": "Supraproportional SAD PK Surge",
+        "value": "10 -> 20 -> 40 mg AUC_inf: 22 -> 60 -> 165 µg·h/mL (Power Exponent β = 1.45; Doubling Dose = 2.7× AUC!)"
+      },
+      {
+        "label": "Dose-Dependent Half-Life Prolongation",
+        "value": "Terminal t1/2 Prolonged From 14 hr (10 mg) -> 20 hr (20 mg) -> 32 hr (40 mg) (Clearance Saturation / TDI)"
+      },
+      {
+        "label": "GLP NOAEL Exposure Redline",
+        "value": "Cyno 28-Day GLP NOAEL AUC_ss = 350 µg·h/mL (Steep CNS Neurotoxicity Above NOAEL!)"
+      },
+      {
+        "label": "Projected Catastrophic Overrun",
+        "value": "80 mg SAD Predicted AUC ~ 450 µg·h/mL; 50 mg QD MAD (R_ac ~ 2.5×) Predicted AUC_ss > 580 µg·h/mL!"
+      },
+      {
+        "label": "Historical & Regulatory Anchor",
+        "value": "BIA 10-2474 (NEJM 2016 Fatal CNS Toxicity) & EMA 2017 FIH Guideline Mandatory Exposure Cap"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 CNS-740 突发超比例非线性暴露暴增（β = 1.45）、半衰期翻倍延长至 32 小时、靶点已在 20 mg 达成 96% 饱和，且 80 mg SAD 与 50 mg MAD 均将惨烈击穿 350 µg·h/mL 食蟹猴 GLP 脑毒红线，今晚 SRC 会议上临床药理必须做出哪项铁腕决断？",
+    "stakeholders": [
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Phase 1 Principal Investigator",
+        "quoteEn": "None of the 6 volunteers at 40 mg even had a headache! In traditional Phase 1 we always keep doubling until we see mild tolerability signals or establish an MTD. Why stop escalation when everyone feels totally fine?",
+        "subtextZh": "传统 FIH 研究者迷信「没出现临床症状就继续翻倍找 MTD」，对非线性饱和消除与蓄积悬崖缺乏定量敬畏。",
+        "validConcernZh": "希望探索足够宽的剂量范围以备未来患者群体变异所需。",
+        "blindSpotZh": "2016 年法国 BIA 10-2474 正是在 20 mg 毫无症状后盲目跃升至 50 mg 连续多日给药，第 5 天瞬间爆发不可逆脑干坏死出血（1 死 4 重伤）！EMA 2017 指南自此明文废除健康人寻找 MTD，要求到达药理饱和或 GLP 暴露封顶立即封顶停药！"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Senior Toxicology Director",
+        "quoteEn": "Hold everything! In our 28-day cyno GLP study, the NOAEL was 350 ug*hr/mL and the very next dose level produced irreversible focal CNS vascular lesions with zero prodromal warning signs! If human exposure exceeds 350 ug*hr/mL, we are flying completely blind above a steep neurotoxicity cliff!",
+        "subtextZh": "毒理总监一眼看出致命杀机：无前驱预警症状的陡峭中枢神经血管毒性，绝对零容忍越过 350 µg·h/mL NOAEL 暴露封顶！",
+        "validConcernZh": "绝对禁止健康受试者暴露越过不可逆 CNS 毒性的 GLP NOAEL 封顶线。",
+        "blindSpotZh": "需要临床药理把非线性幂模型（β = 1.45）与 32 小时半衰期对应的 MAD 稳态蓄积比（R_ac ≈ 2.5×）精确耦合，算出究竟多低的 MAD 剂量（如 10–25 mg）才能稳稳守住 350 µg·h/mL 红线。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "VP Global Regulatory Affairs",
+        "quoteEn": "Under the 2017 EMA FIH revision — and FDA's strict post-BIA 10-2474 scrutiny — escalating in healthy volunteers beyond complete target saturation (96% inhibition at 20 mg) AND above the GLP NOAEL exposure cap is a textbook regulatory and ethical violation.",
+        "subtextZh": "全球法规 VP 亮出终极底牌：20 mg 靶点酶抑制已高达 96%（PD 彻底饱和），继续往 80 mg 硬冲既无任何药理意义又公然踩踏 EMA 2017 暴露封顶铁律！",
+        "validConcernZh": "任何无视非线性 PK 报警越过 NOAEL 封顶线的操作，都会招致美欧监管机构紧急停试调查与法律追责。",
+        "blindSpotZh": "需要临床药理在停掉 80 mg SAD 与 50 mg MAD 的同时，给出安全、可执行的低剂量 MAD（如 5 / 10 / 20 mg QD）与非线性机理排查方案以保住整个神经痛管线。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：批准明日上午先按原计划推进 80 mg SAD（仅增设 1+1 哨兵观察 24 小时），同时暂缓 50 mg MAD 等待 80 mg 结果，理由是 40 mg 尚未出现任何临床不良事件且单次给药不会发生多日蓄积",
+        "summaryZh": "低估 β = 1.45 超比例暴增威力，企图靠 24 小时哨兵掩护硬闯预测高达 450 µg·h/mL 的 80 mg SAD。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "80 mg 单次预测 AUC 已达 ~450 µg·h/mL（高出食蟹猴不可逆脑毒 NOAEL 封顶 350 µg·h/mL 近 30%！），公然违反 EMA 2017 暴露封顶禁令，且 24 小时哨兵根本抓不住迟发性中枢神经毒性！",
+        "scientificCritiqueZh": "在半衰期已拉长至 32 小时、清除酶明显饱和的情况下继续把剂量翻倍，极易触发 Michaelis-Menten 零级消除悬崖，部分高暴露个体 AUC 可能瞬间飙破 800 µg·h/mL！",
+        "crossFunctionalImpactZh": "置健康受试者生命安全于极度险境，一旦出现神经不良事件整个公司面临毁灭性危机。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：立即否决 80 mg SAD 与 50 mg MAD 并封顶 SAD 于 40 mg；鉴于 20 mg 已达 96% 靶点饱和，将 MAD 严锁于 5/10/20 mg 顺序爬坡并设 Day 5 中期 PK 核查，严守 350 µg·h/mL 暴露红线",
+        "summaryZh": "真正挽救健康志愿者生命、100% 践行 BIA 10-2474 血泪教训与 EMA 2017 FIH 修订铁律的 Principal 级标杆决策：① 立即叫停预测双双击穿 350 µg·h/mL GLP 不可逆脑毒红线的 80 mg SAD（~450）与 50 mg MAD（>580）；② 牢牢抓住「20 mg 已实现 96% 靶点酶抑制（PD 完全饱和）」的黄金药理事实——健康人无需寻找 MTD，安全治疗窗口恰恰落在 5–20 mg 区间；③ 用非线性饱和清除/TDI 模型把 MAD 精确压低至 5 → 10 → 20 mg QD 逐级顺序爬坡（绝不跳级并行！），设置 Day 1/3/5/7/10 实时 PK 与血浆脱靶生物标志物监测，并将「预测下队列均值或任一个体 AUC_ss 触及 350 µg·h/mL」固化为不可逾越的硬停药红线！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 契合 EMA 2017 FIH 指南与 FDA 后 BIA 10-2474 监管铁律（药理饱和即止步、严守 GLP 暴露封顶、逐级序列核验实测 PK/PD），零伦理与合规隐患。",
+        "scientificCritiqueZh": "精准捕捉「剂量依赖性 β=1.45 暴增 + 半衰期 14→32 h 延长 + 多日 R_ac 蓄积 + 潜在时间依赖性自抑制（TDI）」四重叠加悬崖，将治疗窗完美锚定在安全高效低剂量区。",
+        "crossFunctionalImpactZh": "不仅保住了健康受试者安全与公司声誉，更揭示 CNS-740 实际是个极低剂量（5–20 mg QD）强效口服神药，反为商业化大幅降本增效！"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：否决 80 mg SAD 但批准按原计划先启动 50 mg MAD，同时将连续给药疗程从原定 10 天缩短为 5 天以赶上月底里程碑，认为缩短疗程至 5 天即可避开完全稳态蓄积与脑毒暴露风险",
+        "summaryZh": "误以为把 50 mg MAD 从 10 天砍到 5 天就能安全过关，却不知 BIA 10-2474 正是在 50 mg 第 5 天爆发致命脑出血！",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "50 mg 单次 AUC 已高达 ~225 µg·h/mL，按 t1/2 = 32 h 连吃 5 天（3.8 个半衰期，已达 93% 稳态蓄积！），第 5 天实测 AUC 早已冲破 500 µg·h/mL 惨烈击穿 350 µg·h/mL 脑毒红线——简直是 BIA 10-2474 悲剧的精准重演！",
+        "scientificCritiqueZh": "严重低估 32 小时半衰期下前 5 天高达 >2.2× 的快速蓄积叠加非线性清除恶化，缩短疗程根本无法躲开暴露越界。",
+        "crossFunctionalImpactZh": "极高概率酿成致命严重不良事件（SAE），触发全球监管紧急停试与刑事/伦理调查。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：立刻永久终止 CNS-740 整个神经痛研发项目并向监管机构主动撤回 IND，认为 β = 1.45 超比例非线性暴露直接证明该分子在任何临床剂量区间都无法安全用于人体，不再评估低剂量治疗窗",
+        "summaryZh": "因害怕非线性暴露而因噎废食，完全忽视 5–20 mg 低剂量区既处于近线性安全窗（远低于 350 µg·h/mL）又已实现 96% 脑靶点饱和的绝佳成药事实。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽无安全风险，却属严重定量误判——正如许多已成功上市的重磅 CNS/代谢药（如部分 CYP 自饱和或高亲和力抑制剂），只要治疗暴露远低于饱和拐点与 NOAEL 红线（20 mg 单次仅 60 µg·h/mL，距 350 红线尚有充足安全窗），完全可以通过低剂量精准开发安全上市！",
+        "scientificCritiqueZh": "混淆了「高剂量越界不可用」与「低剂量治疗窗优异」，未利用 20 mg 96% 靶点抑制数据重构剂量-暴露-效应全景图。",
+        "crossFunctionalImpactZh": "白白砍掉一个仅需 5–15 mg 极低剂量即可起效的潜力 CNS 重磅管线，造成巨大研发资产损失。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_sad_mad_escalation",
+    "simulatorTitleZh": "FIH SAD/MAD 剂量爬坡、幂模型非线性（β）与 EMA 2017 GLP 暴露封顶红线模拟器",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：亲眼复现 CNS-740 与 BIA 10-2474 式「超比例非线性（β = 1.45）+ 长半衰期 MAD 蓄积」双乘法暴露悬崖！",
+        "instructionZh": "选择「2× 标准翻倍」，设置「Cohort 1 起始剂量 = 10 mg」、「剂量比例幂指数 β = 1.45」、「消除半衰期 t1/2 = 32 hr」、「GLP NOAEL 暴露红线 Cap = 350 µg·h/mL」、点击「MAD Q24H」。观察顶部卡片「MAD 理论蓄积比 R_ac（约 2.46×）」与「触顶停药队列（红色警报！）」，并查看折线图中橙色「MAD 稳态 AUC_ss」与蓝色「SAD 单次 AUC」如何在 Cohort 3–4 陡峭腾空、瞬间刺穿红色虚线「NOAEL Cap」！",
+        "takeawayZh": "当超比例幂指数 β > 1.4 与长半衰期多日蓄积（R_ac ~2.5×）叠加时，剂量仅仅再翻一倍，稳态暴露就会呈爆炸式跃升！这就是为何绝不能凭前一队列「表面无临床症状」就盲目翻倍爬坡！"
+      },
+      {
+        "title": "实验 2：切换「改良斐波那契」并下调起步/步长，演练 EMA 2017 暴露封顶下的安全稳态 MAD 定标",
+        "instructionZh": "保持 β = 1.45、t1/2 = 32 hr、Cap = 350 µg·h/mL，将「Cohort 1 起始剂量」调低至 5 mg 并切换爬坡策略为「改良斐波那契」，观察顶部「最大安全稳态队列剂量」如何精准锁定在 NOAEL 红线下方，确保每个 MAD 队列稳态暴露均严格低于 350 µg·h/mL！",
+        "takeawayZh": "面对超比例非线性与高蓄积风险，必须用实时 PK 拟合的幂模型提前外推下一队列的「稳态 MAD AUC_ss」而非仅看单次 SAD AUC，并把 EMA 2017 暴露封顶线作为不可触碰的绝对红线！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "超比例非线性剂量比例幂模型与 Smith (2000) 等效区间判定",
+        "latex": "\\text{AUC}(D) = \\alpha \\cdot D^{\\beta} \\implies \\frac{\\text{AUC}(r \\cdot D)}{\\text{AUC}(D)} = r^{\\beta}, \\qquad \\beta = 1.45, r = 2 \\implies 2^{1.45} = 2.73\\times",
+        "variablesZh": [
+          "\\beta：剂量比例幂指数（β = 1.0 为严格线性；β > 1.25–1.30 警示代谢酶饱和、转运体饱和或机制性自抑制引发超比例暴增）",
+          "r = D_{\\text{next}}/D_{\\text{curr}}：相邻队列剂量递增倍率；在 β = 1.45 下，看似常规的 2 倍递增实际引爆 2.73 倍暴露跳升！",
+          "\\text{Smith (2000) 判据}：线性比例 90% 置信区间须落入 1 + \\ln(\\theta_L)/\\ln(r) \\text{ 至 } 1 + \\ln(\\theta_H)/\\ln(r) 区间内"
+        ],
+        "interpretationZh": "一旦早期 SAD 出现 β > 1.3 的超比例拐点，必须立刻废弃机械 2× 翻倍阶梯，改用 Michaelis-Menten 饱和清除模型实时重算下队列暴露预测边界。"
+      },
+      {
+        "title": "多剂量 MAD 稳态蓄积比（R_ac）叠加非线性消除与 EMA 2017 GLP 暴露封顶红线",
+        "latex": "R_{\\text{ac}} = \\frac{1}{1 - e^{-k_e \\tau}} = \\frac{1}{1 - 2^{-\\tau / t_{1/2}(D)}}, \\qquad \\text{AUC}_{\\text{ss,pred}}(D_{\\text{MAD}}) = \\text{AUC}_{\\text{SD}}(D_{\\text{MAD}}) \\cdot R_{\\text{ac}} \\cdot F_{\\text{TDI}} \\le \\text{AUC}_{\\text{NOAEL,cap}}",
+        "variablesZh": [
+          "t_{1/2}(D)：呈剂量依赖性延长的末端消除半衰期（本案从 14 h 拉长至 32 h，推动 Q24H 理论蓄积比 R_ac 从 1.44× 跃升至 2.46×！）",
+          "F_{\\text{TDI}}：若存在时间依赖性酶自抑制（TDI），多日连续给药后的实际稳态蓄积甚至高于单次线性叠加预测（AUC_ss,tau > AUC_0-inf,SD）",
+          "\\text{AUC}_{\\text{NOAEL,cap}}：EMA 2017 FIH 修订指南强制要求写死在方案中的硬暴露停药红线（本案食蟹猴 28 天 GLP NOAEL = 350 µg·h/mL）"
+        ],
+        "interpretationZh": "单次 AUC 看似还在红线内（如 50 mg 单次 ~225），一旦乘以长半衰期多日蓄积 R_ac（2.5×）与潜在自抑制系数，MAD 第 5 天即惨烈击穿不可逆脑毒上限——这正是 BIA 10-2474 悲剧的核心定量真相。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "Python",
+        "title": "FIH 超比例幂模型拟合（β = 1.45）、MAD 蓄积外推与 EMA 2017 暴露封顶校验 Python 脚本",
+        "code": "import math\nimport numpy as np\n\n# CNS-740 Observed SAD Cohort 1-3 PK\ndoses_obs = np.array([10.0, 20.0, 40.0])\naucs_obs  = np.array([22.0, 60.0, 165.0])\nt12_obs   = np.array([14.0, 20.0, 32.0])\nnoael_cap = 350.0 # Cyno 28-day GLP NOAEL AUC cap (ug*hr/mL)\ntau_hr    = 24.0  # QD dosing\n\n# 1. Fit Power Model: log(AUC) = log(alpha) + beta * log(Dose)\nbeta, log_alpha = np.polyfit(np.log(doses_obs), np.log(aucs_obs), 1)\nalpha = math.exp(log_alpha)\nprint(f'Fitted Power Model: AUC = {alpha:.3f} * Dose^{beta:.2f} (Supraproportional Alert: {beta > 1.25})')\n\n# 2. Forecast Proposed Dangerous Doses vs Safe MAD Regimens\nscenarios = [\n    ('Proposed 80 mg SAD (Single)', 80.0, 40.0, False),\n    ('Proposed 50 mg MAD (QD x10d)', 50.0, 36.0, True),\n    ('Safe 5 mg MAD (QD x10d)',       5.0, 14.0, True),\n    ('Safe 10 mg MAD (QD x10d)',     10.0, 16.0, True),\n    ('Safe 20 mg MAD (QD x10d)',     20.0, 22.0, True),\n]\nfor label, dose, t12, is_mad in scenarios:\n    sd_auc = alpha * (dose ** beta)\n    rac = 1.0 / (1.0 - 2.0 ** (-tau_hr / t12)) if is_mad else 1.0\n    # Include conservative 1.25x safety margin for potential TDI on repeat dosing\n    tdi_buf = 1.25 if is_mad else 1.0\n    proj_auc = sd_auc * rac * tdi_buf\n    status = 'STOP — EXCEEDS NOAEL CAP!' if proj_auc > noael_cap else 'SAFE (Within EMA Cap)'\n    print(f'{label:30s} | Pred AUC: {proj_auc:6.1f} ug*h/mL (R_ac={rac:.2f}x) -> {status}')",
+        "purposeZh": "30 秒内在 SRC 会上跑出实证警告：清晰证明 80 mg SAD 与 50 mg MAD 均惨烈击穿 350 µg·h/mL 脑毒红线，而 5–20 mg QD MAD 稳稳居于安全区且覆盖 96% 靶点抑制。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理在 SRC 紧急会议上亮出 β = 1.45 超比例幂模型拟合、14→32 h 半衰期延长曲线及 BIA 10-2474 暴露悬崖仿真，一票否决 80 mg SAD 与 50 mg MAD 激进提议：立即封顶 SAD 于 40 mg，依据 20 mg 已实现 96% 脑靶点饱和的 PD 平台将 10 天 MAD 安全锚定于 5 → 10 → 20 mg QD 序列爬坡，并在方案中植入 Day 1/3/5/10 实时 PK/TDI 监测与严格 350 µg·h/mL 硬封顶红线，成功化险为夷并安全确立 10–15 mg QD 作为 Phase 2 黄金高效低毒剂量。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：SRC 紧急制动——终止 80 mg SAD 与 50 mg MAD 并查明非线性根源",
+        "detailZh": "向 SRC、IRB 与管理层递交非线性 PK 风险预警备忘录，立即叫停 80 mg SAD 与 50 mg MAD；同步联动 DMPK 紧急核查人肝微粒体 CYP 时间依赖性抑制（TDI / k_inact / K_I）与高浓度代谢饱和 Km，排查是否存在重复给药进一步放大蓄积的隐患。",
+        "deliverable": "Emergency SRC Nonlinear PK Escalation Halt & TDI Investigation Memo"
+      },
+      {
+        "stepTitle": "第二步：以「PD 饱和平台（96% @ 20 mg）+ EMA 暴露封顶」重构低剂量序列 MAD",
+        "detailZh": "彻底摒弃健康人寻找 MTD 陋习，采用 5 → 10 → 20 mg QD 顺序爬坡（每队列必须审毕全部 10 天实测稳态 AUC 与 95 百分位个体上限 < 350 µg·h/mL 方可进入下一队列，严禁 SAD/MAD 盲目重叠），全面配备 1+1 哨兵给药与神经影像/认知安全监测。",
+        "deliverable": "Revised EMA-2017-Compliant MAD Escalation Charter & Stopping Rules"
+      },
+      {
+        "stepTitle": "第三步：建立 Michaelis-Menten 饱和清除 PopPK/PD 模型锁定 Phase 2 精准治疗窗",
+        "detailZh": "用 SAD + MAD 完整实测数据拟合含饱和清除（Vmax/Km）与靶点酶周转（Turnover PD）的机制性 PopPK/PD 模型，确立 10–15 mg QD 在近线性安全区即可维持 >85–90% 24 小时持久靶点抑制且距 350 µg·h/mL 红线保留 >5 倍安全边际。",
+        "deliverable": "Integrated Nonlinear PopPK/PD Report & Phase 2a Dose Justification Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "自 2016 年法国 BIA 10-2474 悲剧引发 EMA 2017 FIH 全面修订及 FDA 强化神经/不可逆酶抑制剂 FIH 审查后，美欧监管机构对「超比例非线性暴露（β > 1.3）、半衰期随剂量延长、已达 >90% 靶点饱和仍继续在健康人爬坡」实行绝对零容忍！主动因非线性 PK 紧急刹车、以 PD 饱和与 GLP NOAEL 暴露封顶定标低剂量 MAD，是赢得监管极高信赖的标杆实践。",
+    "relatedPrecedentIds": [
+      "P52-BIA102474-FIH-NONLINEAR",
+      "P51-TGN1412-MABEL-FIH"
+    ],
+    "relatedGuidanceIds": [
+      "G55-EMA-FIH-2017",
+      "G01-FDA-FIH-2005",
+      "G51-ICH-M3R2-2009"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "用 BIA 10-2474 历史血案与 96% 靶点饱和事实说服研究者立刻放弃「没症状就继续翻倍」惯性",
+        "whatToSayEn": "I know all 6 volunteers at 40 mg feel totally fine right now — and that is the exact trap that made BIA 10-2474 fatal. At 20 mg, our volunteers already achieved 96% target enzyme inhibition, yet our PK exponent jumped to beta = 1.45 and half-life more than doubled to 32 hours. Pushing to 80 mg SAD or 50 mg MAD will blast right past our 350 ug*hr/mL irreversible CNS neurotoxicity cap with zero added pharmacologic benefit. Stopping at 40 mg SAD and running MAD at 5–20 mg protects our volunteers and still delivers full clinical efficacy.",
+        "whyItWorksZh": "一句「没有临床前驱症状恰恰是 BIA 10-2474 最致命的陷阱」叠加「20 mg 已 96% 靶点饱和无任何额外药理收益」，瞬间击穿传统找 MTD 执念！",
+        "pitfallToAvoidZh": "绝不在没有给出明确可执行的低剂量 MAD（5/10/20 mg）替代方案前单方面喊停，要同时展现如何安全快速推进 Phase 2。"
+      },
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "迅速动员 DMPK 排查超比例暴露与半衰期延长的酶学机制（CYP 饱和 vs TDI 自抑制）",
+        "whatToSayEn": "The steep beta = 1.45 jump paired with a 14-to-32 hour half-life prolongation screams saturable clearance or mechanism-based CYP inactivation (TDI). Can DMPK run a rapid IC50-shift / k_inact check right away? If TDI is present, Day 10 MAD accumulation could exceed linear R_ac = 2.5x — which makes our Day 1/3/5 interim PK safety gate at 5 and 10 mg non-negotiable.",
+        "whyItWorksZh": "把临床观察到的 PK 异常第一时间反馈给 DMPK 查明底层酶学机理，建立「临床发现 -> 体外机制复核 -> 临床安全护栏升级」黄金闭环。",
+        "pitfallToAvoidZh": "切勿假设单次给药半衰期 32 h 就能完全预测多日给药——若存在 TDI，多日蓄积可能再多翻一倍！"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "主动、透明地向 FDA/EMA 备案非实质性或快速安全更新，展现模范级 EMA 2017 合规治理",
+        "whatToSayEn": "By halting above 40 mg SAD and re-anchoring MAD to 5–20 mg strictly under our 350 ug*hr/mL NOAEL cap — where target inhibition is already >90% — we are executing the 2017 EMA FIH guideline to the letter. Let's document the SRC nonlinear PK memo cleanly in the Trial Master File and notify regulatory/IRB per protocol safety provisions.",
+        "whyItWorksZh": "主动践行 EMA 2017 暴露封顶并在 TMF 留存完整 SRC 定量决策链，在未来 EOP1/NDA 审评与 BIMO 核查中成为顶级加分项。",
+        "pitfallToAvoidZh": "切忌私下口头取消 80 mg 却不留存正式 SRC 定量建模会议纪要，审计追踪必须 100% 完备。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Urgent SRC Nonlinear PK Escalation Halt & EMA 2017 Exposure-Capped MAD Charter",
+      "templateType": "SRC Emergency Safety & PK Decision Memo",
+      "contentEn": "URGENT SRC DETERMINATION — CNS-740 NONLINEAR PK HALT & MAD RE-CALIBRATION\n\n1. Emerging Cohort 1–3 PK/PD Evidence:\n   - Observed SAD AUC_inf: 10 mg = 22 | 20 mg = 60 | 40 mg = 165 ug*hr/mL (Power beta = 1.45; 2x dose -> 2.73x AUC).\n   - Terminal Half-Life Prolongation: 14 hr (10 mg) -> 20 hr (20 mg) -> 32 hr (40 mg), indicating clearance saturation / potential TDI.\n   - Target Engagement Plateau: 96% target enzyme inhibition already reached at 20 mg.\n\n2. Mandatory Escalation Halt (EMA 2017 GLP Exposure Cap = 350 ug*hr/mL):\n   - REJECTED: 80 mg SAD (projected mean AUC ~450 ug*hr/mL > NOAEL cap) and 50 mg QD MAD (projected AUC_ss >580 ug*hr/mL > 1.6x NOAEL cap).\n   - Hard Rule: No further SAD escalation above 40 mg; zero overlap between unreviewed cohorts.\n\n3. Re-Anchored Sequential MAD Plan:\n   - Approved MAD Cohorts: 5 mg -> 10 mg -> 20 mg QD x 10 days (strictly sequential; 1+1 sentinel per cohort).\n   - Interim PK Gate: Real-time Day 1, Day 5, and Day 10 PK & linearity ratio (AUC_tau,ss / AUC_inf,SD) check to rule out unpredicted TDI accumulation; hard stop if projected next cohort mean or any individual exceeds 350 ug*hr/mL.",
+      "usageNotesZh": "在 FIH 安全审评委员会（SRC）突发非线性暴露暴增的当夜签发，作为停止盲目爬坡、保护健康受试者及应对监管审计的核心法定文档。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C74-ISS-1",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 2016 年 BIA 10-2474 悲剧后 EMA 2017 FIH 修订指南关于「禁止 SAD 与 MAD 盲目并行重叠、必须审毕完整实测 PK 才能启动下阶梯」的强制规定（van Gerven & Bonelli 2018, PMID 29451320）。",
+        "titleZh": "临床运营提议「SAD 与 MAD 重叠并行启动」以省 4 周，暗藏时间依赖性自抑制（TDI）连环失控雷区",
+        "titleEn": "Overlapping SAD and MAD Cohorts Risks Unrecognized Time-Dependent Accumulation (TDI) Surge",
+        "triggerContextZh": "为了在年底前拿到 MAD 顶线结果，临床运营经常推崇所谓「Umbrella 集成 FIH 方案」，在 20 mg SAD 刚给完药、尚无完整 72–120 h PK 数据甚至未排除时间依赖性自抑制（TDI）时，就并行同步启动 20 mg 连续 10 天 MAD！一旦重复给药触发 TDI，多日实际蓄积比（AUC_tau,ss / AUC_inf,SD）会从 1.0 暴增至 2.2，导致 MAD 稳态暴露完全失控！",
+        "downstreamCascadeZh": "若未审完相应单次剂量完整消除相 PK（确认半衰期与线性度）就盲目并行开跑 MAD，一旦存在隐匿性 TDI 或慢消除，多名健康受试者会在第 5–7 天同时集体越过 GLP 不可逆脑毒红线！",
+        "involvedGroups": [
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "如何用首剂单次 AUC_0-inf 与第 10 天稳态 AUC_0-tau 的线性指数比（R_lin = AUC_0-tau,ss / AUC_0-inf,SD）精准识别时间依赖性自抑制（TDI）？",
+          "clinicalBurdenSavedZh": "严控安全闸门避免群体性严重不良事件与监管强制停试，仅多花 2 周等待实测 PK 却保住整个项目。",
+          "residualRiskZh": "须在 MAD 首个队列（5 mg）第 5 天增设中期快速 PK 采血，提前捕获任何偏离线性预测 >30% 的异常蓄积。"
+        },
+        "miniDecision": {
+          "promptZh": "针对存在超比例非线性信号（β = 1.45）的 CNS-740，在 SAD 与 MAD 衔接时间表上应执行哪项安全规则？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "允许在同剂量 SAD 给药后 24 小时无不良事件时立即并行启动 10 天 MAD，以最大化节省 4 周时间线",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "严重违背 EMA 2017 FIH 修订铁律！24 小时临床无症状完全看不见 32 小时半衰期延长、β = 1.45 非线性及多日 TDI 蓄积悬崖。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "干脆取消所有健康人 MAD，仅靠单次 SAD 推算直接把药物推进 12 周神经痛患者 Phase 2",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "未经健康人严密住院监测下 10–14 天 MAD 验证重复给药 TDI 蓄积与中枢安全性，直接放进门诊患者 12 周试验极其危险，FDA 绝不会批准！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "严守 EMA 2017 序列门控：只有当不低于拟定 MAD 剂量的 SAD 队列完成全部 120 h 实测 PK 评审、确认单次暴露与预测稳态蓄积（含 TDI 缓冲）严格低于 350 µg·h/mL 封顶后，方可按 5 → 10 → 20 mg 逐级顺序启动 MAD，并在每队列 Day 5 设中期 PK 停药核查点",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "这是 EMA 2017 对高风险非线性 CNS 分子集成 SAD/MAD 方案的黄金标准：每一步递增都建立在实测 PK 确证与中期 TDI 预警之上！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 MAD 每个队列中强制计算线性指数 R_lin = AUC_0-24,Day10 / AUC_0-inf,Day1；若 R_lin > 1.30 确证时间依赖性自抑制（TDI），立即用含酶失活（k_inact/K_I）的 PBPK 模型重算下一 MAD 队列上限。",
+        "crossFunctionalAlignmentZh": "由临床药理牵头联合 Clinical Operations、MD 与法规事务把「实测 PK 先行序列门控」硬编码写入 FIH 方案与 SRC Charter。",
+        "referenceAnchor": "van Gerven & Bonelli (EMA 2017 Commentary, PMID 29451320); Kerbrat et al. (NEJM 2016, PMID 27806235)"
+      },
+      {
+        "issueId": "C74-ISS-2",
+        "stage": "Phase 1",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 BIA 10-2474 在高浓度下丧失对 FAAH 的选择性、转而共价失活脑内多种脱靶丝氨酸水解酶（PNPLA6 等）导致致命脑出血的机制解析（Eddleston et al. 2016, PMID 26996741）。",
+        "titleZh": "靶点酶在 20 mg 已 96% 饱和，高浓度非线性暴增将触发「脱靶丝氨酸水解酶共价毒理悬崖」",
+        "titleEn": "Exceeding Target Saturation Triggers Off-Target Covalent Enzyme Inhibition Cliff (BIA 10-2474 Mechanism)",
+        "triggerContextZh": "对于不可逆/慢解离共价抑制剂（如 BIA 10-2474 与 CNS-740），在低浓度下对主靶点具高度选择性（20 mg 已抑制 96%）；但一旦血药/脑组织游离浓度因超比例非线性暴增 5–10 倍，药物便会越过次级脱靶酶的 Km/K_I 阈值，对脑血管与神经元关键稳态酶产生累积不可逆失活！",
+        "downstreamCascadeZh": "这种「主靶点早饱和、高浓度才爆发脱靶共价失活」的毒性在低剂量下完全无声无息（零前驱症状），一旦在重复给药第 5 天跨过阈值便瞬间引发灾难性脑微出血与坏死。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Bioanalytical"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用基于活性的蛋白组学（ABPP）测定主靶点与脱靶酶的 k_inact/K_I 选择性窗口后，最高安全临床暴露边界应锁定在多少？",
+          "clinicalBurdenSavedZh": "以机制性脱靶选择性窗指导临床封顶，从源头杜绝盲目高剂量爬坡酿成 BIA 10-2474 式悲剧。",
+          "residualRiskZh": "须同步评估脑脊液/血浆游离分配比（Kp,uu,brain）以确证人脑实质内真实游离浓度不触发脱靶酶共价修饰。"
+        },
+        "miniDecision": {
+          "promptZh": "对于主靶点在 20 mg 已达 96% 抑制的不可逆/慢解离 CNS 抑制剂，面对「为何不在健康人中测试 10 倍于有效剂量以验证安全裕度」的质疑应如何科学回应？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "结合 ABPP 脱靶共价谱、脑组织游离分布 Kp,uu 及靶点酶周转动力学（Turnover），清晰论证 5–20 mg 已完整覆盖 50%–96% 药理窗口且距脱靶修饰与 350 µg·h/mL NOAEL 保持宽裕安全距；明确援引 EMA 2017「药理饱和封顶」准则拒绝无意义的高倍数超饱和探索",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把 BIA 10-2474 惨痛的分子药理教训转化为硬核定量论证：对不可逆酶抑制剂而言，超越完全靶点饱和后的任何超高暴露都只有脱靶毒性风险、零疗效增益！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "为了满足传统安全系数心理预期，坚持在健康人中把剂量强推至预期有效剂量的 10 倍（200 mg）看耐受上限",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在超比例非线性（β = 1.45）下强推 10 倍剂量意味着暴露狂飙近 30 倍，直接冲入脱靶共价失活与致命脑损伤雷区！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "无需开展任何脑靶点 PD 标志物或 ABPP 脱靶选择性检测，仅凭受试者主观头痛/头晕评分决定爬坡封顶",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "不可逆脱靶酶失活早期往往毫无主观自觉症状，缺失 PD 饱和与 ABPP 选择性标尺等同于蒙眼走悬崖。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "整合体外人脑匀浆 ABPP 脱靶选择性比（主靶点 vs 最近脱靶酶 k_inact/K_I 需 >50×）、大鼠/猴脑游离分配系数 Kp,uu 及 FIH 外周血/脑脊液靶点酶抑制时间曲线，构建主靶点-脱靶双通道 QSP 安全窗模型。",
+        "crossFunctionalAlignmentZh": "由临床药理、转化神经生物学与毒理团队联合向 SRC 与监管机构呈递脱靶选择性边界报告。",
+        "referenceAnchor": "Eddleston, Cohen & Webb (Br J Clin Pharmacol 2016, PMID 26996741); EMA FIH (2017)"
+      },
+      {
+        "issueId": "C74-ISS-3",
+        "stage": "Phase 1",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于非线性饱和代谢小分子在合用强 CYP 抑制剂或遭遇慢代谢基因型时，暴露增幅呈「超线性放大（放大倍数远超经典线性 fm 公式）」的致命 DDI 机制。",
+        "titleZh": "代谢饱和（Km 附近）叠加中度 CYP 抑制剂，引发超线性 6 倍 DDI 暴露雪崩！",
+        "titleEn": "Saturable Clearance Near Km Amplifies Moderate CYP Inhibition Into a 6-Fold Supralinear DDI Surge",
+        "triggerContextZh": "即便将 CNS-740 的 Phase 2 目标剂量安全压低至 15 mg QD（单药暴露 45 µg·h/mL，远低于 350 红线），但由于该分子在 20–40 mg 附近即进入主代谢酶（CYP2C19/3A4）饱和区，当患者合用中度 CYP 抑制剂（或自身为慢代谢者）导致表观清除率下降 50% 时，血药浓度推高进入饱和拐点后清除率进一步恶化，触发正反馈令稳态 AUC 暴涨 5–6 倍逼近 300 µg·h/mL！",
+        "downstreamCascadeZh": "若按经典线性 DDI 静态公式（1 / (1 - fm)）低估非线性饱和药物的 DDI 风险，Phase 2 门诊神经痛患者一旦合用常见抗抑郁药（如氟伏沙明、氟西汀）或抗真菌药，便会瞬间滑入脑毒险境！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用包含 Michaelis-Menten 饱和动力学（Vmax/Km）与 CYP 抑制的动态 PBPK 模型，量化 15 mg QD 合用中/强 CYP 抑制剂时的真实超线性暴露倍数？",
+          "clinicalBurdenSavedZh": "提前识别高危神经痛合并用药（如 SSRI 类 CYP 抑制剂），用动态 PBPK 指导 Phase 1b 专用 DDI 队列安全起步剂量（减半测试）。",
+          "residualRiskZh": "开展实测临床强/中抑制剂 DDI 研究时，严禁直接用满剂量 15 mg 测试，须先将受试底物剂量压低至 5 mg 以保万无一失！"
+        },
+        "miniDecision": {
+          "promptZh": "规划 CNS-740 在 Phase 1b 中的临床强 CYP 抑制剂 DDI 研究（评估伊曲康唑或氟康唑合用）时，应如何安全设定底物给药剂量？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接用最高探索剂量 40 mg CNS-740 联用强抑制剂，以测试最严苛的临床极限情景",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "40 mg 单次本就处于严重饱和区（165 µg·h/mL），再叠加 CYP 抑制剂将令暴露瞬间飙破 1,000 µg·h/mL 酿成致命事故！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "先用经 SAD/MAD 非线性数据校准的 Michaelis-Menten 动态 PBPK 模拟最坏 DDI 放大倍数（约 5–6×），在临床 DDI 研究中采用超保守 5 mg 低剂量 CNS-740 单次给药联用抑制剂（预测合用后 AUC 仍 < 90 µg·h/mL，远低于 350 红线），再以实测 DDI 数据反向校正 PBPK 外推至 15 mg 稳态说明书禁忌条款",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "非线性饱和底物的 DDI 临床试验必须采用「低剂量底物安全实测 + 动态 PBPK 外推治疗剂量」范式（ICH M12 明确推荐），既绝对安全又精确锁定未来禁用清单！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "套用线性公式认为 fm = 0.65 最大 DDI 仅 2.8 倍，不做非线性 PBPK 评估直接允许 Phase 2 患者联用中度 CYP 抑制剂",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "线性公式在 Michaelis-Menten 饱和区彻底失效，真实 DDI 放大常达线性预估的 2 倍以上，放任联用极度危险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在动态 PBPK 中纳入实测 Km/Vmax（拟合自 10/20/40 mg SAD 与 5/10/20 mg MAD）；健康人临床 DDI 队列采用 5 mg CNS-740 单次给药 ± 稳态抑制剂（N=14 固定序列），延长采血至 168 h 捕捉抑制后延长的消除半衰期。",
+        "crossFunctionalAlignmentZh": "由临床药理与 DMPK 联合依据 ICH M12 制定非线性底物安全 DDI 方案并严控 Phase 2 神经痛常见抗抑郁合并用药清单。",
+        "referenceAnchor": "ICH M12 DDI Guidance (2024); FDA PBPK Guidance (2018)"
+      },
+      {
+        "issueId": "C74-ISS-4",
+        "stage": "Phase 1b / 2",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自神经系统小分子因高变异或非线性清除导致尾部高暴露个体（第 95–99 百分位）意外逼近安全上限时的群体蒙特卡洛安全模拟实践。",
+        "titleZh": "15 mg QD 群体均值稳态暴露仅 90 µg·h/mL，但非线性放大令第 95 百分位高暴露患者飙至 280 µg·h/mL！",
+        "titleEn": "Nonlinear Clearance Amplifies Upper-Tail Inter-Individual Variability (95th Percentile Approaching Safety Cap)",
+        "triggerContextZh": "尽管 15 mg QD 群体中位稳态 AUC 仅 90 µg·h/mL（看似距 350 红线有近 4 倍裕度），但非线性饱和 PopPK 蒙特卡洛模拟（N=5,000 虚拟患者）揭示了一个惊人尾部效应：由于清除率 IIV（35%）落在 Michaelis-Menten 拐点附近，排名前 5% 的低清除患者（高体重差异 + 轻度肝损）暴露并非线性升高 1.8 倍，而是呈右偏长尾暴增至 280–340 µg·h/mL！",
+        "downstreamCascadeZh": "仅看「群体均值安全窗 4×」而不检查「第 95–99 百分位尾部暴露分布」，将令 Phase 2/3 大样本人群中约 3–5% 尾部患者不知不觉越过脑毒红线，酿成灾难性罕见重度神经毒性！",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在 5,000 例虚拟患者蒙特卡洛仿真下，选定 10 mg QD 还是 15 mg QD 才能确保 >99% 患者的个体稳态 AUC_ss 稳居 350 µg·h/mL 安全红线之下且不失 >85% 靶点抑制？",
+          "clinicalBurdenSavedZh": "在启动 Phase 2 前仅凭模拟即精准下调 5 mg 避开右偏长尾雷区，从源头避免 Phase 3 罕见致命安全停试。",
+          "residualRiskZh": "须在 Phase 2 前瞻收集全部患者稀采 PK 以验证真实患者群体低清除尾部比例及肝功能协变量。"
+        },
+        "miniDecision": {
+          "promptZh": "蒙特卡洛仿真揭示 15 mg QD 均值仅 90 µg·h/mL 但第 95–99 百分位长尾直逼 340 µg·h/mL，而 10 mg QD 既保持 88% 靶点抑制又将第 99 百分位压在 180 µg·h/mL 以下，Phase 2 剂量应如何定型？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "只要群体均值 90 µg·h/mL 远低于 350 红线就足够安全，坚持把 15–20 mg QD 推入 Phase 2 不必管 5% 尾部极端值",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 600 例 Phase 3 试验中，5% 尾部意味着整整 30 名患者直逼不可逆脑微出血红线——哪怕出现 2 例致死事件就足以令整个新药胎死腹中！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "继续推 15 mg QD，但要求所有门诊神经痛患者每周抽血做治疗药物监测（TDM）手动微调剂量",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "常见慢性神经痛口服药强加每周抽血 TDM 毫无临床与商业可行性，既然 10 mg QD 无需 TDM 即达 88% 靶点抑制且安全无虞，何必舍近求远？"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 Phase 2 剂量探索中将核心剂量锚定于 5 mg 与 10 mg QD（辅以轻度肝损/低体重保护限制），经蒙特卡洛验证 10 mg QD 处于纯线性安全区（第 99 百分位 < 180 µg·h/mL，距 NOAEL 保持 2× 尾部安全垫）且持久维持 88% 靶点抑制",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用群体非线性尾部模拟（99th Percentile Guardrail）替代粗糙的「均值安全窗」，既保住近饱和疗效又彻底剪除右偏长尾毒性风险，是顶级定量药理的核心艺术！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "执行 N=5,000 虚拟人群非线性 PopPK/PD 蒙特卡洛仿真（整合 CL 35% IIV、饱和 Km、轻度肝损及体重协变量），以「99% 虚拟患者稳态 AUC_ss < 0.6× NOAEL 且 ≥85% 患者维持靶点抑制 ≥80%」作为 Phase 2 剂量锁定标准。",
+        "crossFunctionalAlignmentZh": "由 PMx、Biostatistics 与临床神经科团队在 EOP1 剂量决策会上共审第 95/99 百分位风险热图并锁死 5/10 mg QD 方案。",
+        "referenceAnchor": "EMA FIH Guideline (2017, PMID 29451320); Smith et al. (Pharm Res 2000, PMID 11145235)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "如何实时诊断 SAD 幂指数 β = 1.45 非线性暴增与半衰期延长，并精确外推 MAD 稳态蓄积与 TDI 风险？",
+        "clinicalBurdenReducedZh": "在 SRC 当夜精准叫停越界队列，防止重演 BIA 10-2474 致命安全事故与临床停试",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Power-Model + Michaelis-Menten Saturable Clearance PopPK；输入：Cohort 1–3 密集 PK、剂量依赖性 t1/2 及 MAD 中期实测线性比 R_lin。",
+        "ichM15CredibilityRiskZh": "极高安全影响实时决策模型，须附带预测上限（95% PI）与 TDI 保守缓冲并在 SRC 审计留痕。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "主靶点酶在 20 mg 已达 96% 饱和时，继续拉高暴露对脑内脱靶酶共价修饰风险有何非线性放大？",
+        "clinicalBurdenReducedZh": "确立「PD 饱和即封顶」科学依据，彻底终结无意义高剂量探索并安全定标 5–10 mg QD",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Target vs Off-Target Irreversible Enzyme Turnover QSP；输入：脑脊液/PBMC 靶点抑制时间曲线、人脑 ABPP 脱靶 k_inact/K_I、脑游离分配 Kp,uu。",
+        "ichM15CredibilityRiskZh": "高安全机制解释模型，直接支撑 EMA 2017 药理封顶与 FDA 审评沟通。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在非线性饱和清除叠加 35% 人群变异下，哪个 Phase 2 剂量能保住第 99 百分位尾部患者绝对不越红线？",
+        "clinicalBurdenReducedZh": "以蒙特卡洛 99th 百分位防线提前规避 Phase 3 大样本罕见重度神经毒性停试风险",
+        "dataInputsAndAssumptionsZh": "核心模型工具：5,000-Subject Nonlinear PopPK Monte Carlo & Dynamic DDI PBPK；输入：非线性 PopPK 协变量分布、Km/Vmax 与强/中 CYP 抑制剂 DDI 校验参数。",
+        "ichM15CredibilityRiskZh": "高监管影响剂量定型模型，须经 Phase 1 MAD 与低剂量临床 DDI 实测数据外部校验。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Given the supraproportional PK (beta = 1.45), prolonged terminal half-life (32 hr), and steep irreversible CNS toxicity above the 350 ug*hr/mL NOAEL, justify the safety of initiating your re-calibrated 5–20 mg MAD cohorts.",
+        "reviewerConcernZh": "EMA 按照 2017 FIH 修订指南（BIA 10-2474 之后）对任何超比例非线性神经系统抑制剂实行最严苛的暴露封顶与序列审查。",
+        "rebuttalStrategyZh": "呈递完整定量安全闭环：① 已立即否决 80 mg SAD 与 50 mg MAD；② 严格按顺序从 5 mg 起步，即使叠加密闭保守 R_ac 与 1.25× TDI 缓冲，5/10/20 mg 稳态暴露（~18 / 49 / 145 µg·h/mL）均远低于 350 µg·h/mL 红线（留足 2.4–19× 裕度）；③ 每队列执行 1+1 哨兵给药、Day 5 中期快速 PK 停药核查及神经安全监测，且已明确 20 mg 为 PD 饱和硬上限绝不再上探。",
+        "fallbackPlanZh": "若 EMA 审评要求进一步收紧，可在 10 mg MAD 完成后先评估靶点抑制是否已达 88–90%，必要时直接将 MAD 最高队列设为 15 mg 而非 20 mg。"
+      },
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Explain the mechanistic cause of the 14-to-32 hour half-life prolongation and demonstrate how you will protect patients from supralinear DDI exposure increases in Phase 2.",
+        "reviewerConcernZh": "FDA 高度关注清除饱和/TDI 的酶学根源，以及门诊神经痛患者联用常用药物引发超线性暴露暴增的风险。",
+        "rebuttalStrategyZh": "提交人肝微粒体 CYP 饱和 Km 与 TDI 核查报告（定量纳入动态 PBPK 模型），在 Phase 1b 采用保守 5 mg 单次底物低剂量安全完成强抑制剂临床 DDI 实测，并据此在 Phase 2 制定精准的中/强 CYP 抑制剂禁用清单及 10 mg QD 线性安全区剂量（99th 百分位 < 180 µg·h/mL）。",
+        "fallbackPlanZh": "在 Phase 2 所有受试者第 2 周与第 4 周增设稀采 PK 谷浓度核查，确认真实患者人群暴露严格落于预测 95% 区间内。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Because CYP2C19 poor metabolizers represent ~18–20% of the Japanese population, how does your saturable clearance model account for exposure tails in Japanese patients?",
+        "reviewerConcernZh": "PMDA 敏锐指出若饱和代谢通路涉及 CYP2C19，日本人群高达近 20% 慢代谢比例极易触发超线性暴露暴增。",
+        "rebuttalStrategyZh": "调用经实测校验的 Michaelis-Menten 基因型 PBPK 模型，前瞻模拟日本 CYP2C19 PM 受试者在 5 mg 与 10 mg 下的稳态尾部暴露；并在日本 Phase 1 桥接队列中前瞻分层入组 CYP2C19 EM 与 PM（PM 从 5 mg 起步），以实测数据为日本 PM 亚群精准锁定半量（5 mg QD）给药护栏。",
+        "fallbackPlanZh": "若 CYP2C19 PM 在 10 mg 下稳态暴露超过 200 µg·h/mL，直接将基因型指导 5 mg QD 写入全球 MRCT 方案与日本说明书。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CNS-740-101 (Amended Part B): EMA-2017-Compliant, Sequential, Exposure-Capped Low-Dose MAD Study (5–20 mg QD) with Day 5 Interim PK/TDI Gate & Target Engagement Monitoring",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在严格遵守 350 µg·h/mL GLP 暴露封顶红线的前提下，于低剂量线性安全区（5–20 mg QD）确证 CNS-740 重复给药 10 天的安全耐受性、真实蓄积比（排查 TDI）及 24 小时持久脑靶点抑制平台。",
+      "designSummaryZh": "随机、双盲、安慰剂对照、严格顺序递增 3 队列 MAD（5 → 10 → 15/20 mg QD × 10 天，绝不并行重叠），每队列强制 1+1 哨兵给药 48 小时观察并在 Day 5 执行中期快速 PK 放行核查。",
+      "cohortsAndSampleSizeZh": "每队列 N=10 例健康成人（8 活性 : 2 安慰剂），总计 30 例；同步嵌入前瞻 CYP 基因分型以识别低清除尾部个体。",
+      "pkSamplingAndBioanalysisZh": "Day 1 密集采血（0–24 h）、Day 3/5/7/9 谷浓度（Day 5 实施 24 小时快速出数核算 R_lin 防 TDI）、Day 10 稳态密集采血及停药后延采至 168 h；同步采集外周靶点酶抑制与可选脑脊液 PD 确认 >85% 饱和。",
+      "goNoGoCriteriaZh": "Go：在 5–10 mg QD 下稳态第 95 百分位个体 AUC_ss ≤ 200 µg·h/mL（远低于 350 封顶）、无显著神经安全信号且维持 ≥85% 持久靶点抑制；Hard Stop：任一队列实测均值或单名受试者稳态 AUC_ss 触及 350 µg·h/mL、出现意外 TDI（R_lin > 1.8）或任一中枢神经系统异常体征。",
+      "timelineAndCostImpactZh": "修订后低剂量顺序 MAD 仅增加约 3 周核查周期（总预算 ~$2.2M），却 100% 规避 BIA 10-2474 式致命安全灾难，并精准锁定 5–10 mg 极低剂量强效商业方案。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C74-1",
+      "title": "Kerbrat A, Ferré JC, Fillatre P, et al. Acute Neurologic Disorder from an Inhibitor of Fatty Acid Amide Hydrolase. N Engl J Med. 2016;375(18):1717-1725",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "New England Journal of Medicine",
+      "year": 2016,
+      "identifier": "PMID 27806235",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27806235/"
+    },
+    {
+      "id": "CIT-C74-2",
+      "title": "Eddleston M, Cohen AF, Webb DJ. Implications of the BIA-102474-101 study for review of first-into-human clinical trials. Br J Clin Pharmacol. 2016;81(4):582-586",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "British Journal of Clinical Pharmacology",
+      "year": 2016,
+      "identifier": "PMID 26996741",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26996741/"
+    },
+    {
+      "id": "CIT-C74-3",
+      "title": "van Gerven J, Bonelli M. Commentary on the EMA Guideline on strategies to identify and mitigate risks for first-in-human and early clinical trials with investigational medicinal products. Br J Clin Pharmacol. 2018;84(7):1401-1409",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "British Journal of Clinical Pharmacology",
+      "year": 2018,
+      "identifier": "PMID 29451320",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29451320/"
+    },
+    {
+      "id": "CIT-C74-4",
+      "title": "Smith BP, Vandenhende FR, DeSante KA, Farid NA, Welch PA, Callaghan JT, Forgue ST. Confidence interval criteria for assessment of dose proportionality. Pharm Res. 2000;17(10):1278-1283",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Pharmaceutical Research",
+      "year": 2000,
+      "identifier": "PMID 11145235",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11145235/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

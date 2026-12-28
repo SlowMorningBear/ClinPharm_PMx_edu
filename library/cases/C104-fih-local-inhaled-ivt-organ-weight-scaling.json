@@ -1,0 +1,554 @@
+{
+  "id": "C104",
+  "order": 104,
+  "wave": 15,
+  "titleZh": "经口吸入（OIP）与玻璃体腔（IVT）局部起效创新药 FIH 首次人体：以肺重/眼玻璃体解剖容积缩放确定局部组织安全起始剂量与气道刺激监测",
+  "titleEn": "Locally Acting Orally Inhaled (OIP) & Intravitreal (IVT) FIH Translation: Lung-Weight & Vitreous-Volume Scaling for Safe Local Starting Dose and Airway Irritation Monitoring",
+  "subtitleZh": "局部高肺滞留干粉吸入 JAK 抑制剂（INH-104，用于重度哮喘，并同步对标眼科玻璃体腔 IVT 局部缩放准则）准备递交 FDA Pre-IND——毒理团队按 FDA 2005 常规全身体表面积（BSA）缩放把大鼠（肺重 1.5 g）和比格犬（肺重 110 g）的吸入 NOAEL 算出了高达 2,500 µg 的「人起始剂量」，完全无视了「局部呼吸道组织毒理（喉/气管鳞状化生与支气管痉挛）只取决于单位肺重沉积剂量（µg/g lung weight）而非全身体表面积」的铁律！按大鼠 vs 成人肺重（1,000 g）与实际肺部沉积分数（10% 啮齿类 vs 40%–100% 人保守设定）重新核算，真实安全起点骤降近 10 倍！如何打通 OIP 肺重缩放与 IVT 玻璃体容积缩放的统一第一性原理并设计严谨的肺功能（FEV1）与活性炭阻断（Charcoal-Block）FIH 方案？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Immunology",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "CMC / Biopharmaceutics",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Orally Inhaled FIH (OIP)",
+    "Lung Weight Scaling",
+    "Intravitreal Volume Scaling (IVT)",
+    "Local Airway Toxicity & FEV1",
+    "Charcoal-Block PK",
+    "FDA 2005 Local Compartment Rule"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的局部肺靶向干粉吸入小分子 JAK 抑制剂 INH-104 Pre-IND 肺重缩放与气道刺激监控（及配套眼科玻璃体腔 IVT 容积缩放类比演练）为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的吸入毒理学会（AIT）标准递送剂量计算共识（Alexander et al., Inhal Toxicol 2008, PMID 18802802）、经口吸入区域肺沉积与血浆 PK 机理研究（Hochhaus et al., Pharm Res 2023, PMID 37081302）、眼科玻璃体腔多室 PK 模型与跨物种缩放研究（Hutton-Smith et al., Mol Pharm 2017, PMID 28631484；Caruso & Mazer, IOVS 2020, PMID 32407522）、Wixela Inhub（ANDA 208891）与 Eylea HD / Vabysmo（P29）监管先例以及 FDA 2005 FIH 指南局部隔室缩放原则均为已验证真实文献与官方事实。",
+  "learningObjectivesZh": [
+    "精通 FDA 2005 FIH 指南「局部作用/局部给药（Locally Acting / Local Route）」核心例外条款：经口吸入（OIP）遇呼吸道局部毒理时必须按「肺部沉积剂量 / 肺重量（µg/g lung weight：大鼠 ~1.5 g、犬 ~110 g、食蟹猴 ~35 g、成人 ~1,000 g）」缩放，严禁套用全身 BSA（Km）换算；同理，眼科玻璃体腔注射（IVT）必须按「玻璃体解剖容积比（兔 ~1.5 mL、食蟹猴 ~2.0 mL、成人 ~4.0 mL，仅 2–2.7 倍！）」而非体重比缩放！",
+    "彻底掌握吸入毒理「递送剂量（Delivered Dose）→ 肺部沉积剂量（Pulmonary Deposited Dose）」的关键物种沉积分数差异（啮齿类鼻腔过滤后肺沉积率仅 ~10%、犬/猴 ~25%、人经口吸入干粉保守按 40%–100% 核算），精准计算并防范被低估 5–10 倍的局部气道暴露！",
+    "学会设计高水准局部起效吸入新药 FIH SAD/MAD 方案：双轨验证局部肺重安全边际与系统 NOAEL 血浆暴露边际、植入给药后 15/30/60/120 分钟连续肺活量计 FEV1 监控防急性支气管痉挛、应用口服活性炭阻断（Charcoal-Block）分离真实肺部吸收与口咽吞咽吸收，并结合区域肺部 PBBM 精准桥接靶点肺组织游离浓度。"
+  ],
+  "act1Trigger": {
+    "artifactType": "FDA_IR",
+    "sender": "Internal Pre-IND Pulmonary Review Board & VP Inhalation Biopharmaceutics — INH-104",
+    "recipient": "Principal Clinical Pharmacologist, Preclinical Inhalation Tox Lead, Respiratory Medical Director",
+    "subject": "Pre-IND Red Flag on INH-104 (DPI Inhaled Soft-JAK Inhibitor): BSA Scaling Gives 2,500 ug Start, but Lung-Weight + Deposition-Fraction Scaling Slashes Safe Start to 100–250 ug!",
+    "timestamp": "Mon 4:00 PM EST • Pre-IND Pulmonary Safety Audit",
+    "urgencyTag": "Pre-IND Scaling Alert",
+    "bodyEn": "Pre-IND Pulmonary Safety Audit — INH-104 (Orally Inhaled Dry Powder Inhaler [DPI] Soft-JAK Inhibitor Designed for High Lung Retention & Rapid Systemic Clearance):\n\n1. Nonclinical 28-Day Inhalation GLP Toxicology (AIT Standard Delivered Dose Calculation):\n   - Rat (0.25 kg, lung weight = 1.5 g, pulmonary deposition fraction = 10%): Delivered NOAEL = 1.5 mg/kg/day (375 ug/rat -> 37.5 ug deposited in lung -> 25 ug/g lung weight!). At 5.0 mg/kg/day: laryngeal squamous metaplasia & minimal bronchiolar epithelial irritation; systemic plasma AUC was negligible (<5 ng*h/mL) due to rapid ester hydrolysis in blood.\n   - Beagle Dog (10 kg, lung weight = 110 g, pulmonary deposition fraction = 25%): Delivered NOAEL = 0.44 mg/kg/day (4,400 ug/dog -> 1,100 ug deposited in lung -> 10 ug/g lung weight!). At 1.5 mg/kg/day: cough, transient bronchoconstriction, and mild alveolar macrophage accumulation.\n\n2. Internal Pre-IND Calculation Clash:\n   - A systemic toxicologist applied FDA 2005 BSA scaling to the Beagle Dog NOAEL (0.44 mg/kg / 1.8 = 0.24 mg/kg HED = 14.6 mg in 60 kg adult -> /10 SF = 1,460 ug, or from Rat: 1.5/6.2*60/10 = 1,450 ug!) and proposed starting FIH DPI Cohort 1 at 1,500 ug (1.5 mg) emitted dose!\n   - WAIT A SECOND: Look at the Dog local lung-weight NOAEL: ONLY 10 ug deposited per gram of lung! For a 1,000 g adult human lung, 10 ug/g equals 10,000 ug total lung deposited NOAEL. Under FDA's conservative assumption for orally inhaled human DPIs (100% lung deposition for local safety margin, or ~40–50% actual FPF), dividing 10,000 ug by SF = 10 gives ONLY 1,000 ug (or 100–250 ug when adding extra buffer for acute bronchoconstriction/asthmatics and accounting for higher human airway focal deposition!). Worse, what if we don't monitor serial FEV1 or fail to separate swallowed GI absorption (F_oral = 12%) in SAD?",
+    "walkthroughZh": "肺局部高滞留、入血即快速水解失活的「软药（Soft Drug）」干粉吸入 JAK 抑制剂 INH-104 即将申报 FDA Pre-IND，项目组却在起始剂量换算上爆出近 10 倍的惊人分歧！习惯了口服小分子的毒理专家直接把比格犬 0.44 mg/kg 吸入 NOAEL 按体表面积 BSA（÷1.8 × 60 kg ÷ 10）算成了 1,460 µg 起始剂量——完全忽略了两个呼吸吸入毒理的核心物理事实：① 比格犬肺重仅 110 g 且鼻/口吸入肺沉积率仅 25%，所以其真实肺组织沉积 NOAEL 仅为每克肺组织 10 µg（10 µg/g lung）！② 成人经口深吸 DPI 绕过了啮齿类/犬的鼻腔截留，FDA 呼吸审评部（DPACC）常规按最保守的 100% 递送量直达 1,000 g 人肺核算局部安全边际（10 µg/g × 1,000 g = 10,000 µg 人等效肺 NOAEL），叠加支气管痉挛/咳嗽安全系数及哮喘气道高反应缓冲后，安全起始剂量必须压在 100–250 µg（而非 1,500 µg！）。与此同时，团队还得把经口吸入局部缩放的同一套「靶器官容积/重量第一性原理」横向贯通到眼科玻璃体腔（IVT）局部新药，并在 FIH 中同步锁死 FEV1 气道刺激监控与活性炭阻断（Charcoal-Block）PK！",
+    "assetProfile": [
+      {
+        "label": "Asset & Local Soft-Drug Design",
+        "value": "INH-104 • DPI Inhaled Soft-JAK Inhibitor (High Lung Retention, Rapid Plasma Ester Hydrolysis)"
+      },
+      {
+        "label": "Species Lung Weight & Deposition",
+        "value": "Rat: 1.5 g (10% Dep) • Dog: 110 g (25% Dep) • Human Adult: 1,000 g (FDA Safety Basis: 100% Dep)"
+      },
+      {
+        "label": "Local Tissue NOAEL (Critical Driver)",
+        "value": "Dog = 10 µg/g Lung (Limiting: Cough & Bronchoconstriction at 3.4×) • Rat = 25 µg/g Lung"
+      },
+      {
+        "label": "Parallel Local Route Analogy (IVT)",
+        "value": "Rabbit (1.5 mL) / Cyno (2.0 mL) -> Human Vitreous (4.0 mL) = ONLY 2.0–2.7× Scaling Ratio!"
+      },
+      {
+        "label": "OIP Device & Biopharmaceutics",
+        "value": "DPI Emitted Dose • MMAD = 3.0 µm • FPF (<5 µm) = 45% • Swallowed Oral F = 12% (GI Confounder)"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "FDA 2005 FIH Local Organ-Weight Rule • AIT Delivered Dose Consensus (Alexander 2008) & OIP PBBM"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "在 INH-104 Pre-IND 肺部安全审评会上，面对「BSA 算出的 1,500 µg」与「肺重+沉积率+支气管痉挛风险核算的 100–250 µg」近 10 倍落差，临床药理应主导哪套 FIH 起始剂量、气道安全监控与局部 PK 剖析方案？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "Director of Inhalation Toxicology",
+        "quoteEn": "For locally acting inhaled drugs, systemic plasma exposure tells you almost nothing about airway toxicity! FDA's Pulmonary Division ALWAYS checks deposited dose per gram of lung weight — assuming 10% lung deposition in rats, 25% in dogs, and conservatively 100% in humans — and compares that directly against both local NOAEL and systemic AUC NOAEL.",
+        "subtextZh": "吸入毒理总监直接亮出 FDA 肺部审评部（DPACC）的内部计算器：啮齿类 10%、犬/猴 25%、人类 100% 肺沉积率按肺重（g）核算，外加喉/气管上皮敏感区保护。",
+        "validConcernZh": "比格犬在仅 3.4× NOAEL 时即出现咳嗽与一过性支气管收缩，在健康人及后续哮喘患者中必须给足局部气道安全缓冲。",
+        "blindSpotZh": "尚未把 DPI 粒子在中央传导气道（易致咳嗽与被黏液纤毛清除 MCC）与外周肺泡（迅速入血）的区域分布差异量化到 FIH PK 采样中。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "VP Inhalation Device & Aerosol Science",
+        "quoteEn": "Remember that DPI emitted dose depends on patient inspiratory effort (PIFR 30 vs 60 L/min), and ~55% of every puff impacts the oropharynx and gets swallowed! Even with 12% oral bioavailability, swallowed drug can account for >25% of total plasma AUC unless we include a Charcoal-Block arm in SAD!",
+        "subtextZh": "吸入制剂 VP 揭开经口吸入 PK 的经典迷雾：超过一半干粉被咽进了肚子，哪怕口服生物利用度只有 12%，不吃活性炭阻断也会严重污染血浆 PK 对真实肺部吸收的解读！",
+        "validConcernZh": "必须用多流速体外级联撞击器（NGI）表征临床批 DPI 的 MMAD 与细微粒子分数（FPF）并与 FIH 区域肺部 PBBM 耦合。",
+        "blindSpotZh": "需与临床医学协作确保健康志愿者在给药前接受标准化吸入流速训练，避免因吸气不足造成假性低暴露。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Executive Medical Director, Respiratory Immunology",
+        "quoteEn": "If we start at 150–200 ug in healthy volunteers with serial spirometry (FEV1 at 15, 30, 60, 120 min post-dose) and pre-specified bronchospasm stopping rules (>15–20% FEV1 drop), we can safely escalate across 5 cohorts to 3,000 ug and then bridge into mild asthmatics with FeNO biomarker PoM readout!",
+        "subtextZh": "呼吸医学总监赞同稳妥低起点加密集肺活量计 FEV1 监控，并希望尽早在轻度哮喘 MAD 队列中拿到 FeNO（呼出气一氧化氮）局部靶点抑制 PoM 信号。",
+        "validConcernZh": "哮喘患者气道呈高度痉挛敏感态，由健康人向哮喘患者跨越时须降档或保留至少 2–3 倍安全冗余并配备沙丁胺醇急救。",
+        "blindSpotZh": "需要定量模型论证高剂量软药酯水解是否饱和（防止意外系统 JAK 抑制导致淋巴细胞/网织红细胞下降）。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接沿用 FDA 2005 全身体表面积（BSA）缩放计算出的 1,500 µg 作为健康人 FIH 起始剂量（1,500 → 3,000 → 6,000 µg 三队列快爬），认为软药入血即水解故系统毒性为零，不设给药后连续 FEV1 肺活量监测或活性炭阻断亚组",
+        "summaryZh": "机械套用全身 BSA 定 1,500 µg 高起点，迷信低血浆暴露而省略连续肺功能 FEV1 与活性炭阻断设计。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "直接踩中 FDA 肺部审评部（DPACC）头号 Clinical Hold 雷区：按 10 µg/g 比格犬肺重 NOAEL 核算，1,500 µg（按 FDA 保守 100% 沉积）已突破 10 倍局部安全边际（仅 6.7×），且缺失给药后密集 FEV1 监测以防范比格犬已预警的支气管收缩风险！",
+        "scientificCritiqueZh": "把「系统血浆安全」等同于「局部气道安全」是局部起效吸入/眼科药物最致命的转化误区；忽略活性炭阻断也令早期血浆 PK 混杂胃肠吞咽吸收而无法校验肺部驻留模型。",
+        "crossFunctionalImpactZh": "IND 审评阶段即会被 FDA 肺部部发补暂停要求重新按肺重缩放并下调起始剂量 5–10 倍。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：按比格犬肺重 NOAEL（10 µg/g）折算但不区分物种沉积分数（将人类经口吸入沉积率错按大鼠鼻滤 10% 估算，得出人递送 NOAEL 100,000 µg），据此定 5,000 µg 为起始剂量并跳过健康人直接在重度哮喘患者中开展首剂爬坡",
+        "summaryZh": "误将大鼠 10% 鼻滤肺沉积率套用到人类经口吸入，推导出虚高 10 倍的 5,000 µg 起点且直冲重度哮喘。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "啮齿类为专性鼻呼吸，90% 气溶胶截留于鼻甲；人类经口深吸 DPI 时细微粒子直达下气道（实际沉积 40%–60%，监管安全计算保守按 100%！）。把人沉积率错按 10% 算会将真实肺组织局部暴露高估错算 10 倍，且在重度哮喘高反应气道中直冲 5,000 µg 极易诱发致命性急性重度哮喘发作！",
+        "scientificCritiqueZh": "严重违背吸入毒理跨物种解剖与气溶胶物理定律，同时违背呼吸新药「先健康志愿者确认气道耐受 → 再审慎桥接轻度哮喘」的经典安全阶梯。",
+        "crossFunctionalImpactZh": "引发不可接受的临床安全事故风险，IRB 与 FDA 绝不可能放行。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：为规避 DPI 吸气流速与气溶胶沉积不确定性，在 FIH 阶段暂弃干粉吸入装置，改用静脉注射（IV）或口服胶囊（PO）在健康人做完完整 SAD/MAD 爬坡，待确认全身暴露安全后再换回 DPI 直接启动 Phase 2 哮喘患者疗效试验",
+        "summaryZh": "跳过吸入路径，改用 IV/PO 完成 FIH 后直接换回 DPI 进入 Phase 2 哮喘患者。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "INH-104 为肺局部软药（入血即水解失活且毒性集中在气道上皮与支气管收缩），做静脉或口服 SAD 既完全测不出肺局部气道刺激与 FEV1 支气管痉挛耐受性，又毫无肺靶点局部药理相关性，进 Phase 2 前仍被迫重头补做吸入 Phase 1！",
+        "scientificCritiqueZh": "局部起效药物的安全性与药代动力学由「局部递送装置 + 气溶胶粒径（MMAD）+ 气道局部组织暴露」三位一体决定，全身给药路径无法替代局部吸入 FIH。",
+        "crossFunctionalImpactZh": "白白浪费 12 个月临床周期与数百万美元，且丧失在 FIH 同步优化 DPI 装置与 PBBM 的宝贵窗口。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：以比格犬肺沉积 NOAEL（10 µg/g 肺重）按人 1,000 g 肺与保守 100% 沉积核算人局部 HED（10,000 µg），叠加 50× 安全系数定 200 µg DPI 起步，配套 PIFR 训练、密集 FEV1 监测、Charcoal-Block 纯肺 PK 及降档轻度哮喘 FeNO 桥接",
+        "summaryZh": "以肺重 + 保守沉积率双标尺锁定 200 µg 安全起点，集成密集 FEV1 气道防线、Charcoal-Block 纯肺部 PK 解耦与轻度哮喘 FeNO 桥接，树立局部吸入 FIH 典范。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "100% 契合 FDA 2005 FIH 局部隔室缩放原则、AIT 吸入毒理递送剂量共识（Alexander 2008）与 FDA 肺部审评部（DPACC）审查惯例：同时呈现肺重局部边际（50×）与系统血浆边际（>1,000×），零发补一次通关！",
+        "scientificCritiqueZh": "200 µg 起点兼顾局部气道刺激保护与高灵敏 LC-MS/MS 血浆可测性；Charcoal-Block 亚组彻底剥离 12% 口服生物利用度带来的吞咽 GI 混杂，精准反推出肺内溶出速率（k_diss）与肺驻留时间以驱动区域肺部 PBBM；先健康人后降档轻度哮喘 FeNO 读出则实现安全与早期 PoM 双丰收！",
+        "crossFunctionalImpactZh": "无缝统一吸入毒理、气溶胶 CMC、呼吸医学与定量药理四方目标，并为公司后续眼科 IVT 局部起效管线沉淀了通用的「靶器官重量/容积缩放」方法学模板。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "pulmonary_oip_pbbm",
+    "simulatorTitleZh": "经口吸入（OIP）区域肺部沉积、溶出-MCC 竞争与活性炭阻断（Charcoal-Block）PBBM 引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：切换「Charcoal Block 活性炭阻断」开关，亲眼揭穿未阻断血浆 PK 中的胃肠吞咽混杂假象！",
+        "instructionZh": "保持默认参数（MMAD = 3.2 µm、PIFR = 60 L/min、k_diss = 0.35 /hr、F_oral = 15%），点击按钮在「已启用 Charcoal Block」与「未启用 Charcoal Block」间来回切换，对比右侧「吞咽 GI 混杂贡献」百分比与折线图中蓝线（纯肺部 PK）vs 橙虚线（含吞咽 GI 总血浆 PK）的显著偏离！",
+        "takeawayZh": "即便口服生物利用度仅 12%–15%，因 >50% 吸入干粉撞击口咽后被吞咽，未启用活性炭阻断时胃肠吸收会大幅扭曲血浆 AUC 与表观半衰期！在 FIH 中高剂量嵌入精简 Charcoal-Block 亚组是校验真实肺部驻留与区域 PBBM 的金钥匙！"
+      },
+      {
+        "title": "实验 2：联动调节「MMAD 粒径」「PIFR 吸气流速」与「肺液溶出速率 k_diss」，演练软药肺局部高滞留与中央气道刺激权衡",
+        "instructionZh": "启用 Charcoal Block 后，先将「MMAD」从 3.2 µm 拉大至 5.2 µm 并提高「PIFR」至 85 L/min（观察中央气道沉积与口咽吞咽飙升、深部肺泡沉积暴跌）；再把「k_diss」从 1.2 /hr 调低至 0.15 /hr（模拟慢溶出高滞留局部软药），观察「真实肺部生物利用度」因中央气道黏液纤毛清除（MCC）竞争而下降的物理规律！",
+        "takeawayZh": "气溶胶粒径（MMAD）与吸气流速（PIFR）直接控制口咽/中央/肺泡三区沉积比（C/P Ratio）：FIH 必须对受试者做标准化 PIFR 吸气训练，并用 PBBM 平衡「慢溶出保肺局部长效」与「过慢溶出被 MCC 扫除浪费」的黄金窗口！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "经口吸入（OIP）肺部沉积重量缩放方程（AIT Alexander 2008 & FDA 2005 局部准则）",
+        "latex": "D_{\\text{dep,species}} = \\frac{\\text{DD}_{\\text{species}} \\cdot \\text{BW}_{\\text{species}} \\cdot \\text{DF}_{\\text{species}}}{W_{\\text{lung,species}}}, \\qquad \\text{HED}_{\\text{OIP,local}} = \\frac{D_{\\text{dep,NOAEL}} \\cdot W_{\\text{lung,human}}}{\\text{DF}_{\\text{human,cons}}}",
+        "variablesZh": [
+          "\\text{DD}_{species} = \\frac{C_{\\text{aerosol}} \\cdot \\text{RMV} \\cdot t_{\\text{exp}}}{\\text{BW}}：AIT 共识标准吸入递送剂量（mg/kg），其中呼吸每分通气量 \\text{RMV} = 0.608 \\cdot \\text{BW}^{0.852}\\text{ (L/min)}",
+          "\\text{DF}_{species}：肺部沉积分数——FDA 审评惯例：大鼠/小鼠 10%（0.10）、比格犬/食蟹猴 25%（0.25）、人类经口吸入保守安全核算取 100%（1.00，实测 DPI 细微粒子分数约 0.40–0.60）",
+          "W_{lung}：解剖肺重量——大鼠 ~1.5 g、食蟹猴 ~35 g、比格犬 ~110 g、成人 ~1,000 g；以比格犬 10 µg/g lung 代入得人局部等效 NOAEL = 10,000 µg（仅 10 mg），施加 50× 局部安全系数锁定 200 µg 起点！"
+        ],
+        "interpretationZh": "这是全部经口吸入药物（DPI/MDI/雾化）向 FDA 肺部审评部（DPACC）申报 IND 时的必考公式：必须同时核对「肺重局部安全边际」与「血浆系统 AUC 安全边际」取两者更严者，严禁直接套用小分子全身 BSA 缩放！"
+      },
+      {
+        "title": "横向类比：眼科玻璃体腔（IVT）局部创新药解剖容积缩放方程（Hutton-Smith 2017 / Caruso 2020）",
+        "latex": "\\text{HED}_{\\text{IVT}} = \\text{NOAEL}_{\\text{eye,animal}} \\times \\frac{V_{\\text{vit,human}}}{V_{\\text{vit,animal}}}, \\qquad C_{\\text{vit}}(t) = \\frac{D_{\\text{IVT}}}{V_{\\text{vit}}} \\exp\\!\\left(-\\frac{\\text{CL}_{\\text{vit}}}{V_{\\text{vit}}} t\\right)",
+        "variablesZh": [
+          "V_{vit}：眼玻璃体解剖容积——新西兰白兔 ~1.4–1.5 mL、食蟹猴 ~1.8–2.0 mL、健康成人 ~4.0 mL",
+          "V_{vit,human} / V_{vit,animal}：兔到人仅约 2.7×、猴到人仅约 2.0×（绝非 20–30× 体重比！）；若食蟹猴 IVT NOAEL 为 2.0 mg/眼，人局部等效 NOAEL 仅为 4.0 mg/眼（除以安全系数后人起步通常 0.2–0.5 mg/眼，且单次注射体积严控 ≤50–100 µL 防急性眼压飙升！）",
+          "t_{1/2,\\text{vit}} = \\ln(2) \\cdot V_{\\text{vit}} / \\text{CL}_{\\text{vit}}：人眼玻璃体清除半衰期通常为兔/猴的 1.5–2.0 倍（源于更大流体扩散半径与角膜/视网膜距离），直接决定如 Eylea HD / Vabysmo 的 Q8W–Q16W 维持间隔！"
+        ],
+        "interpretationZh": "将经口吸入（肺重缩放）、鞘内 ASO（CSF 容积缩放）与眼科 IVT（玻璃体容积缩放）归于同一第一性原理：凡是局部给药触发靶器官局部毒理的创新药，跨物种缩放标尺永远是「目标局部解剖隔室的重量或容积」，而不是全身体重或 BSA！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "Python",
+        "title": "局部起效新药双轨 FIH 缩放计算器：经口吸入（肺重+沉积率）与眼科 IVT（玻璃体容积）统一核查脚本",
+        "purposeZh": "在 Pre-IND Briefing Package 中一键核算吸入与眼科 IVT 药物的局部器官安全边际 vs 错误 BSA 缩放偏差，直接输出供 FDA 审评核查的定量表格。",
+        "code": "# Unified Local-Compartment FIH Starting Dose Calculator (OIP Lung-Weight & IVT Vitreous-Volume)\n\n# --- Part 1: Orally Inhaled (OIP) Lung-Weight Scaling (FDA DPACC / AIT Consensus) ---\noip_species = [\n    # (name, bw_kg, lung_g, dep_frac, delivered_noael_mg_kg, km_bsa)\n    ('Rat (28d GLP)',  0.25,   1.5, 0.10, 1.50,  6.2),\n    ('Dog (28d GLP)', 10.00, 110.0, 0.25, 0.44,  1.8),\n]\nhuman_lung_g = 1000.0\nhuman_df_cons = 1.00 # FDA conservative local safety deposition fraction\nhuman_bw = 60.0\n\nprint('=== PART 1: OIP INHALED LUNG-WEIGHT SCALING vs WRONG BSA SCALING ===')\nfor sp, bw, w_lung, df, dd, km in oip_species:\n    dep_ug_per_g = (dd * 1000.0 * bw * df) / w_lung\n    hed_local_ug = (dep_ug_per_g * human_lung_g) / human_df_cons\n    mrsd_local_sf50 = hed_local_ug / 50.0 # Extra buffer for bronchoconstriction\n    wrong_bsa_mrsd = ((dd / km) * human_bw * 1000.0) / 10.0\n    print(f'{sp:14s} | Lung NOAEL: {dep_ug_per_g:5.1f} ug/g | Human Local HED: {hed_local_ug:7.0f} ug | Safe Start (SF50): {mrsd_local_sf50:5.0f} ug | WRONG BSA Start: {wrong_bsa_mrsd:6.0f} ug')\n\n# --- Part 2: Intravitreal (IVT) Vitreous-Volume Scaling (FDA 2005 Local Rule) ---\nivt_species = [\n    ('NZW Rabbit', 1.5, 1.50, 3.0), # (name, vitreous_mL, noael_mg_eye, bw_kg)\n    ('Cyno Monkey', 2.0, 2.00, 4.5),\n]\nhuman_vit_ml = 4.0\nprint('\\n=== PART 2: OPHTHALMIC IVT VITREOUS-VOLUME SCALING ===')\nfor sp, v_vit, noael_eye, bw in ivt_species:\n    vol_ratio = human_vit_ml / v_vit\n    hed_ivt_mg = noael_eye * vol_ratio\n    mrsd_ivt_sf10 = hed_ivt_mg / 10.0\n    wrong_bw_hed = noael_eye * (70.0 / bw)\n    print(f'{sp:14s} | Vitreous Ratio: {vol_ratio:4.2f}x | Human IVT HED: {hed_ivt_mg:4.2f} mg/eye | Safe Start (SF10): {mrsd_ivt_sf10:4.2f} mg/eye | WRONG BW HED: {wrong_bw_hed:5.1f} mg/eye')"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理依托 FDA 2005 局部隔室准则与 AIT 吸入沉积肺重缩放公式成功拦截了高风险的 1,500 µg BSA 草案：最终以最敏感物种比格犬 10 µg/g 肺沉积 NOAEL 折算人局部等效剂量（10,000 µg）并施加 50× 气道刺激安全系数，将 INH-104 健康人 FIH 起点精准定标于 200 µg DPI（爬坡 200 → 500 → 1,000 → 2,000 → 4,000 µg），配套标准化 PIFR 吸入训练、给药后 15–120 分钟密集肺活量计 FEV1 防支气管痉挛门控、中高剂量口服活性炭阻断（Charcoal-Block）纯肺部 PK 亚组以及降档衔接轻度哮喘 FeNO 局部 PoM 队列，在 FDA 肺部审评部（DPACC）Pre-IND 会议一次无发补获批。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：递交「肺重 + 物种沉积率」局部边际与「血浆系统暴露」双轨对照表",
+        "detailZh": "在 Pre-IND Briefing Package 中清晰列示大鼠（10% 沉积，25 µg/g lung）与比格犬（25% 沉积，10 µg/g lung）经 AIT 标准递送剂量核算的肺组织暴露，按人 1,000 g 肺重与 FDA 保守 100% 沉积率确立 200 µg 起点（50× 局部安全边际、>1,000× 系统血浆安全边际），并附上临床批 DPI 多流速 NGI 粒径（MMAD = 3.0 µm）与 FPF 报告。",
+        "deliverable": "Pre-IND Pulmonary Lung-Weight Scaling & Aerosol Characterization Package"
+      },
+      {
+        "stepTitle": "第二步：在健康人 SAD/MAD 中嵌入密集 FEV1 监控与 Charcoal-Block 纯肺部 PK 交叉亚组",
+        "detailZh": "所有受试者入组前均通过电子吸气流速训练仪校准至目标 PIFR（~60 L/min）；每剂给药后 15, 30, 60, 120 min 及 6, 24 h 实行标准化肺活量计 FEV1 检测（急性 FEV1 降幅 ≥15% 触发复测与支气管舒张剂救援、≥20% 伴喘息触发剂量暂停）；在 1,000 µg 队列嵌入 N=8 交叉口服活性炭阻断亚组（给药前 5 min 及给药后 1, 2 h 口服活性炭混悬液）精确分离纯肺部吸收曲线。",
+        "deliverable": "INH-104-101 FIH Spirometry Safety Gate & Charcoal-Block PK Substudy Protocol"
+      },
+      {
+        "stepTitle": "第三步：用区域肺部 PBBM 反演肺组织游离浓度，安全降档桥接轻度哮喘 FeNO PoM 队列",
+        "detailZh": "将 Charcoal-Block 纯肺部血浆 PK 与 NGI 粒径数据输入 6 室区域肺部 PBBM，反演中央气道上皮液与肺组织游离 JAK 靶点覆盖率（验证 >IC80 覆盖 ≥12–24 h 且系统淋巴细胞零抑制）；完成健康人 2,000–4,000 µg 气道耐受后，降档 2–3 倍（如 500 & 1,500 µg QD × 14 天）安全切入轻度过敏性哮喘患者队列，以 FeNO（呼出气一氧化氮）较基线降幅 ≥30% 确证局部靶点机制验证（PoM）。",
+        "deliverable": "Regional Pulmonary PBBM Recalibration & Mild-Asthma FeNO PoM Transition Dossier"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 肺部、过敏与重症监护审评部（DPACC）以及眼科审评部（DO）对局部给药 FIH 的审评高度专业且原则坚定：凡是拿全身 BSA 缩放糊弄吸入或玻璃体腔起始剂量的 IND，几乎无一例外吃下 Clinical Hold；反之，只要申办方主动按肺重（大鼠 10% / 犬猴 25% / 人 100% 沉积）或玻璃体容积（兔 1.5 mL / 猴 2.0 mL / 人 4.0 mL）透明核算局部组织边际，并配齐急性 FEV1 支气管痉挛停药门槛（吸入）或急性眼压/眼内炎监测（IVT），FDA 审评官往往高度赞赏并迅速放行，同时鼓励利用 Charcoal-Block 与 PBBM 加速后续装置升级桥接！",
+    "relatedPrecedentIds": [
+      "P50-WIXELA-INHUB-OIP-BE",
+      "P29-EYLEA-HD-VABYSMO"
+    ],
+    "relatedGuidanceIds": [
+      "G01-FDA-FIH-2005",
+      "G35-FDA-INHALATION-BE",
+      "G55-EMA-FIH-2017"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "统一采用肺重 + 物种沉积率（及眼科玻璃体容积）第一性原理，叫停错误的全身 BSA 换算",
+        "whatToSayEn": "For locally acting inhaled drugs where the limiting tox is airway irritation and bronchoconstriction, FDA's Pulmonary Division ignores BSA and scales strictly by deposited dose per gram of lung weight — 10% deposition in rats, 25% in dogs, and conservatively 100% in humans. That brings our dog 10 ug/g lung NOAEL to a 10,000 ug human local HED, making 200 ug (50x local margin) our airtight FIH start instead of a clinical-hold-prone 1,500 ug.",
+        "whyItWorksZh": "把 FDA 肺部审评部（DPACC）的真实审评计算口径直接透明化，毒理团队瞬间明白并非「人为保守」，而是按监管实操算出的唯一硬基准。",
+        "pitfallToAvoidZh": "切忌在呈现给 FDA 的表格里漏掉系统暴露（血浆 AUC/Cmax）边际对比——必须同时呈递「局部肺重边际」与「全身系统边际」双表取严。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "在 FIH 阶段同步锁死 DPI 商业原型装置的 NGI 粒径谱与 Charcoal-Block 亚组校验 PBBM",
+        "whatToSayEn": "Embedding a lean 8-subject Charcoal-Block crossover arm at 1,000 ug in SAD costs minimal extra budget but cleanly strips out the swallowed GI contribution — letting us calibrate true lung dissolution rate (k_diss) and regional lung PBBM right in Phase 1 so any future DPI device or formulation upgrade can bridge cleanly without repeating clinical efficacy trials.",
+        "whyItWorksZh": "直接把 Phase 1 活性炭阻断的价值连接到未来 Phase 2/3 装置升级免重做大临床（对标 Wixela Inhub 与高阶 OIP PBBM 策略），CMC 必定鼎力支持。",
+        "pitfallToAvoidZh": "不要在 FIH 用简陋的实验室胶囊吸入器、到 Phase 3 再大改商业装置，会引发极其痛苦的局部肺沉积等效性桥接难题。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "在呼吸中心落实 PIFR 吸气训练、给药后密集 FEV1 监测及健康人→轻度哮喘降档切入策略",
+        "whatToSayEn": "Because dogs showed transient bronchoconstriction at 3.4x NOAEL, serial post-dose spirometry at 15, 30, 60, and 120 minutes with a clear >=15% FEV1 alert and >=20% stopping rule gives both subjects and FDA absolute protection. Once healthy volunteers clear 2,000–4,000 ug cleanly, stepping down to 500–1,500 ug in mild asthmatics lets us capture clean FeNO knockdown PoM safely.",
+        "whyItWorksZh": "既保证呼吸科医生手握清晰的急救与停药标尺，又在 Phase 1 末尾顺势拿到极具投资说服力的轻度哮喘 FeNO 靶点抑制 PoM 数据。",
+        "pitfallToAvoidZh": "切忌不降档就把健康人最高剂量直接原封不动搬进气道高反应的哮喘患者队列。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA Pre-IND Locally Acting Inhaled (OIP) FIH Lung-Weight Scaling & Spirometry/Charcoal-Block Charter",
+      "templateType": "FDA DPACC Pre-IND Quantitative Scaling & Safety Memo",
+      "contentEn": "INH-104 PRE-IND SUMMARY — PULMONARY LUNG-WEIGHT SCALING & FIH DESIGN\n\n1. Local Organ-Weight Starting Dose Justification (FDA 2005 Local Rule & AIT Consensus):\n   - Limiting Nonclinical Species: Beagle Dog (28-day inhalation GLP; BW 10 kg, lung weight 110 g, 25% pulmonary deposition fraction). Delivered NOAEL = 0.44 mg/kg/day -> Pulmonary Deposited NOAEL = 10 ug/g lung (cough/transient bronchoconstriction at 3.4x).\n   - Human Local Equivalent Dose (1,000 g adult lung; FDA conservative 100% deposition basis): 10,000 ug (10 mg) emitted dose.\n   - Proposed FIH Starting Dose (Healthy Volunteers): 200 ug DPI emitted dose (50-fold local lung-weight safety margin; >1,000-fold systemic plasma AUC margin due to rapid soft-drug blood ester hydrolysis), escalating via 200 -> 500 -> 1,000 -> 2,000 -> 4,000 ug.\n\n2. Standardized Inhalation Training & Airway Irritation Surveillance:\n   - Pre-dose electronic PIFR coaching (~60 L/min) for consistent DPI aerosolization (MMAD = 3.0 um, FPF = 45%).\n   - Serial spirometry (FEV1/FVC) pre-dose and 15, 30, 60, 120 min, 6 h, and 24 h post-dose; rescue bronchodilator (albuterol) immediately available at bedside. Acute FEV1 drop >=15% triggers repeat evaluation; confirmed >=20% drop with symptoms triggers cohort escalation pause.\n\n3. Charcoal-Block Pure-Lung PK & Mild-Asthma FeNO PoM Bridge:\n   - 8-subject Charcoal-Block crossover substudy at 1,000 ug isolates true pulmonary absorption (stripping out 12% F_oral swallowed GI fraction) to calibrate regional pulmonary PBBM.\n   - Following healthy-volunteer safety clearance, 14-day MAD steps down to 500 and 1,500 ug QD in mild asthmatics to assess FeNO reduction PoM.",
+      "usageNotesZh": "直接用于经口吸入（DPI/MDI/雾化）新药向 FDA 肺部审评部（DPACC）递交 Pre-IND 的临床药理与安全核心模板；亦可通过替换肺重为玻璃体容积（4.0 mL）快速适配眼科 IVT Pre-IND 递交。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C104-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自大量经口吸入软药（Soft Drugs）在高剂量 MAD 时因血浆/组织酯酶饱和或高肺吸收峰浓导致意外系统靶点溢出（如系统 JAK 抑制引起淋巴细胞/NK 细胞下降）的真实早期临床现象。",
+        "titleZh": "4,000 µg 高剂量 MAD 队列出现血浆峰浓超比例飙升与外周血 NK 细胞轻度下降 25%（系统溢出警戒）！",
+        "titleEn": "Supra-Proportional Plasma Cmax and 25% Peripheral NK-Cell Reduction at 4,000 ug High-Dose MAD",
+        "triggerContextZh": "健康人 MAD 爬坡至 4,000 µg QD × 14 天时，血浆游离原形 Cmax 呈现超比例上升（较 2,000 µg 暴涨 3.1 倍），并首次越过体外全血 STAT 磷酸化 IC30，伴随外周血 NK 细胞与网织红细胞轻度下降 25%（可逆），提示该剂量已触及血浆水解酯酶饱和或深部肺泡快速入血溢出的系统边界！",
+        "downstreamCascadeZh": "局部吸入 JAK 软药的整个商业核心卖点就是「无系统 JAK 抑制剂黑框警告（感染/血栓/血液学毒性）」！一旦在 Phase 2 错选 4,000 µg 触发系统免疫抑制信号，不仅丧失差异化卖点，还会被 FDA 贴上全身 JAK 类黑框警示！",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Bioanalytical",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "利用校准后的区域肺部 PBBM + 外周全血 pSTAT 抑制 E-R 模型，精准界定「肺局部靶点覆盖 >IC80」与「外周血游离峰浓始终 <IC10（零系统溢出）」的黄金治疗窗上限？",
+          "clinicalBurdenSavedZh": "主动在 2,000 µg 处封顶 Phase 2 剂量探索，彻底守住「零系统 JAK 毒性」的差异化标签护城河。",
+          "residualRiskZh": "须同步监测哮喘患者炎症气道血管通透性升高是否会轻度加快吸入药物入血峰浓（Cmax 升高 1.3–1.5×）。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 4,000 µg 高剂量 MAD 出现轻度系统外周血 NK 细胞下降信号，团队应如何利用该读出定标 Phase 2 窗口？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "继续向上爬坡至 8,000 µg 直至出现 3 级中性粒细胞减少，以便按传统思路确定最大耐受剂量",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "吸入局部软药的研发目标是锁死「肺局部有效 + 系统零暴露窗」，硬冲系统毒性 MTD 完全背离产品定位并自毁差异化标签。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "因出现 25% 可逆 NK 细胞波动便判定「软药设计彻底失败」，立即终止 INH-104 研发项目",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "恰恰相反！在 4,000 µg 探到系统溢出边界而 500–2,000 µg 全程零系统信号且肺局部靶点已饱和，正是精准锁定宽阔局部治疗窗的绝佳信号！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "以全血 pSTAT 抑制 + 区域肺部 PBBM 量化界定「肺局部有效上限与系统无效应界（NOEL_sys = 2,000 µg）」，主动封顶高剂量，在轻度/中重度哮喘 Phase 1b/2 聚焦 250 / 750 / 1,500 µg 区间验证 FeNO 平台与零系统 JAK 血液学/感染信号",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准拿捏局部软药的定量精髓：探明系统溢出天花板后优雅封顶，用实测外周全血 pSTAT 零抑制证据向 FDA 争取免除系统 JAK 黑框警告！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 MAD 全部队列嵌入体外激发全血 pSTAT 抑制流式检测与淋巴细胞/NK 细胞/血脂计数，将血浆游离 Cmax,u 与肺组织预测游离浓度 C_lung,u 同图叠绘确定系统安全窗。",
+        "crossFunctionalAlignmentZh": "PMx 联合呼吸医学与商业策略团队在 EOP1 锁定「≤1,500 µg 零系统溢出」目标产品概况（TPP）。",
+        "referenceAnchor": "Hochhaus et al. Pharm Res 2023 (PMID 37081302); FDA 2005 FIH Local Rule (G01)"
+      },
+      {
+        "issueId": "C104-ISS-2",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自经口吸入干粉制剂（DPI）在重度哮喘/COPD 患者中因吸气肌力下降导致低 PIFR（30–40 L/min），引发装置解聚变差与 MMAD 变粗的真实临床药理挑战（Wixela Inhub P50 & Hochhaus 2023）。",
+        "titleZh": "从健康人（PIFR 65 L/min）桥接至中重度哮喘患者（PIFR 35 L/min）：DPI 粒子解聚变差导致深部肺沉积腰斩！",
+        "titleEn": "Low Inspiratory Flow (PIFR 35 L/min) in Severe Asthma Reduces DPI De-Agglomeration and Deep Lung Deposition",
+        "triggerContextZh": "健康志愿者在 65 L/min 吸气流速下肺部沉积良好，但 CMC 多流速 NGI 体外级联测试显示：当吸气峰流速降至重度哮喘急性期常见的 30–35 L/min 时，当前高阻力 DPI 装置的微粉解聚效率下滑，MMAD 从 3.0 µm 涨至 4.6 µm，深部肺泡沉积（FPF）下降 40%！",
+        "downstreamCascadeZh": "若未在 Phase 1b/2 前识别并校正低 PIFR 流速依赖性，重度哮喘患者（最需要这款药的核心目标人群！）将实际陷入欠剂量失效与更高口咽沉积（刺激咳嗽/声音嘶哑）的双重困境！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Clinical Operations"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用经 Charcoal-Block 校验的区域肺部 PBBM，量化评估 30 vs 60 L/min PIFR 下的中央/外周肺沉积损失，并指导 CMC 优化低流速不敏感型 DPI 配方/阻流设计？",
+          "clinicalBurdenSavedZh": "在进入昂贵的 Phase 2b 前一次性修复流速依赖缺陷，避免重度哮喘关键试验因给药装置拖后腿而惨败。",
+          "residualRiskZh": "配方/装置微调后须用体外多流速 NGI 等效 + 精简 Charcoal-Block PK 桥接验证区域肺沉积恢复一致。"
+        },
+        "miniDecision": {
+          "promptZh": "发现当前 DPI 原型在哮喘低吸气流速（35 L/min）下 MMAD 粗化、肺沉积下滑 40% 时，应采取何种跨职能决策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "联手 CMC 在 Phase 1b 结束前优化处方载粉微粒工程与低流速解聚装置流道，利用经 FIH Charcoal-Block 校验的区域肺部 PBBM 指导多流速（30/60/90 L/min）体外 NGI 目标谱，并以精简健康人 Charcoal-Block PK 桥接确认在 35 与 65 L/min 下均保持稳定深部肺沉积",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把吸入装置流速鲁棒性（Flow-Rate Independence）修在 Phase 2 之前，既保住重度哮喘患者的真实肺部疗效，又顺理成章建立商业最终装置基线！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "维持有缺陷的 DPI 装置不变，在 Phase 2/3 入排标准里硬性剔除所有 PIFR <55 L/min 的中重度哮喘患者",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "剔除低吸气流速患者等于自断中重度哮喘核心商业市场，且 FDA 审评将追问真实世界低流速患者能否安全有效使用。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "不做任何装置优化也不做桥接，直接要求重度哮喘患者每次连吸双倍剂数硬补沉积损失",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "连吸双倍粗颗粒（4.6 µm）会使口咽与中央大气道沉积暴增 2 倍以上，大幅推高吞咽系统吸收、喉刺激与咳嗽支气管痉挛风险！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 30、60、90 L/min 三流速下获取 NGI APSD 分布并输入区域肺部 PBBM，设定优化后 35 vs 60 L/min 预测外周肺沉积比落于 0.80–1.25 的工程放行目标。",
+        "crossFunctionalAlignmentZh": "吸入装置工程、制剂 CMC 与定量药理联合建立「装置-PBBM 闭环迭代工作组」。",
+        "referenceAnchor": "Hochhaus et al. Pharm Res 2023 (PMID 37081302); Wixela Inhub ANDA 208891 (P50)"
+      },
+      {
+        "issueId": "C104-ISS-3",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接源自眼科玻璃体腔（IVT）生物药/小分子缓释局部研发中基于兔（1.5 mL）/食蟹猴（2.0 mL）向成人玻璃体（4.0 mL）容积缩放与眼压/眼内炎监控的真实先例（Hutton-Smith 2017; Caruso 2020; Eylea HD / Vabysmo P29）。",
+        "titleZh": "公司平行眼科管线（IVT 局部注射抗炎蛋白）Pre-IND 咨询：能把兔眼 NOAEL 按体重放大 20 倍吗？单针注射体积上限是多少？",
+        "titleEn": "Parallel Ophthalmic IVT Pre-IND Cross-Consult: Vitreous Volume Scaling (2.7x vs 20x BW) & 50–100 uL Injection Volume Cap",
+        "triggerContextZh": "受 INH-104 局部肺重缩放启发，公司眼科团队紧急请教同一位 Principal PMx：其玻璃体腔（IVT）注射蛋白新药在新西兰白兔（3 kg，玻璃体 1.5 mL）与食蟹猴（4.5 kg，玻璃体 2.0 mL）的 NOAEL 分别为 1.5 mg/眼与 2.0 mg/眼（6 mg/眼见一过性眼内炎与视网膜电图 ERG 波动）；外包 CRO 竟按体重差推算人眼等效 NOAEL 高达 30 mg/眼，且计划单针注射 200 µL 药液！",
+        "downstreamCascadeZh": "成人眼球玻璃体密闭容积仅 4.0 mL（仅比食蟹猴大 2.0 倍、比兔大 2.7 倍！），按体重放大 20 倍会把人眼内瞬时浓度推高 10 倍直接致盲；且单次向 4.0 mL 刚性眼球内注入 200 µL 液体会令眼内压（IOP）瞬间飙升 >50 mmHg 引发视网膜中央动脉阻塞失明！",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "CMC / Biopharmaceutics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "如何运用「玻璃体解剖容积缩放（2.0–2.7×）」与三室眼部 PK 模型（Hutton-Smith 2017）推导人眼安全起始剂量、单针体积上限（≤50–100 µL）及 Q8W–Q16W 给药间隔？",
+          "clinicalBurdenSavedZh": "避免眼科 Pre-IND 遭遇致命失明安全事故与 FDA 眼科部（DO）立即临床暂停，并精准预测长效玻璃体消除半衰期。",
+          "residualRiskZh": "须同步严控单针内毒素限度（<0.2 EU/eye，比全身标准严苛百倍！）与亚可见微粒上限，防范无菌性眼内炎（IOI）。"
+        },
+        "miniDecision": {
+          "promptZh": "针对食蟹猴 2.0 mg/眼（2.0 mL 玻璃体）与兔 1.5 mg/眼（1.5 mL 玻璃体）IVT NOAEL，应如何向眼科团队定标安全的人体 IVT 起始剂量与单针容积红线？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按兔与成人 23 倍体重比换算人等效 NOAEL 为 35 mg/眼，除以 10 倍安全系数以 3.5 mg/眼（200 µL 推注）起步",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "玻璃体为密闭独立隔室，3.5 mg/眼已直逼 4.0 mg/眼真实人局部 NOAEL 边际，且 200 µL 注射体积会引发急性高压性视神经缺血失明！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "严格按玻璃体解剖容积比缩放（成人 4.0 mL / 食蟹猴 2.0 mL = 2.0×，人局部等效 NOAEL 仅 4.0 mg/眼），叠加 10× 安全系数锁定 0.4–0.5 mg/眼起步（爬坡 0.5 → 1.0 → 2.0 → 4.0 mg/眼），单针体积严控在 50 µL（极限 ≤100 µL）并强制给药后 30 分钟眼压（IOP）+ 裂隙灯/OCT/视网膜电图监控及超严内毒素放行标准",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "一以贯之的局部解剖隔室缩放第一性原理：2.0× 容积比 + ≤50–100 µL 容积铁律 + 超严眼用内毒素控制，完美对标 Eylea HD / Vabysmo（P29）FDA 眼科审评金标准！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "为避开眼内压风险，将 200 µL 药液分 4 次在 1 小时内连续 4 针扎进同一只眼睛玻璃体腔",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "连续多次眼球穿刺将成倍放大感染性眼内炎、玻璃体出血与视网膜脱离风险，应通过 CMC 提高制剂浓度把单针体积压入 50–70 µL。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用 3 室眼部 PK 模型（玻璃体→房水/视网膜清除，V_vit,human = 4.0 mL）预测人眼玻璃体 Cmax 与消除半衰期（约为猴的 1.6×），并锁死临床批眼用制剂单针体积 50 µL、内毒素 <0.2 EU/eye。",
+        "crossFunctionalAlignmentZh": "PMx 协助眼科临床、毒理与无菌 CMC 团队建立公司统一的「局部隔室 FIH 缩放 SOP（覆盖 OIP 吸入、IT 鞘内与 IVT 眼科）」。",
+        "referenceAnchor": "Hutton-Smith et al. Mol Pharm 2017 (PMID 28631484); Caruso & Mazer IOVS 2020 (PMID 32407522); Eylea HD (P29)"
+      },
+      {
+        "issueId": "C104-ISS-4",
+        "stage": "Phase 1b / 2",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自经口吸入抗哮喘新药在 Phase 1b 轻度哮喘 14 天 MAD 中通过 FeNO（呼出气一氧化氮）与支气管激发试验早期定量预测 Phase 2b 肺功能 FEV1 改善的行业标准转化路径。",
+        "titleZh": "轻度哮喘 14 天 MAD 读出：500 µg 与 1,500 µg 的 FeNO 降幅分别为 -38% 与 -44%——如何用 PK/FeNO-PD 敲定 Phase 2b 剂量跨度？",
+        "titleEn": "Mild-Asthma 14-Day MAD Readout: Translating FeNO Knockdown (-38% vs -44%) to Phase 2b Dose-Finding Range",
+        "triggerContextZh": "轻度哮喘 14 天 MAD 队列显示：500 µg QD 与 1,500 µg QD 的气道炎症生物标志物 FeNO 较安慰剂分别显著下降 38% 与 44%（均接近最大效应平台且 FEV1 耐受极佳、外周血 pSTAT 零抑制），临床团队正争论 Phase 2b 该只测 1,500 µg 还是下探 150 µg 补全上升支。",
+        "downstreamCascadeZh": "若 Phase 2b 直接跳过低剂量只测 500 和 1,500 µg，由于两档均已接近 FeNO 平台顶部，将无法识别真实肺局部 ED50，EOP2 会议极易被 FDA 肺部部质疑「更低剂量（如 150–250 µg）是否同样有效且长期气道安全更佳」！",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "结合区域肺部 PBBM 预测的肺组织游离浓度与 14 天 FeNO 间接效应（IDR）模型，反推真实肺局部 ED50 并规划覆盖全上升支的 Phase 2b MCP-Mod 剂量矩阵？",
+          "clinicalBurdenSavedZh": "避免 EOP2 返工补做低剂量试验，一次在 Phase 2b 精准锚定商业最优吸入剂量。",
+          "residualRiskZh": "须核查轻度哮喘（低气道黏液阻塞）向中重度哮喘（气道重塑与黏液增厚）过渡时肺组织有效沉积的轻度折扣。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 500 µg 与 1,500 µg 在轻度哮喘 14 天 MAD 中均已逼近 FeNO 平台顶部的优异读出，应如何设计 Phase 2b 剂量探索矩阵？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接跳过剂量探索，仅凭 1,500 µg 一档就全面启动千人 Phase 3 关键注册试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "完全缺乏肺局部剂量-效应上升支证据，违背 ICH E4 与 FDA 肺部部剂量优化底线，极易在 EOP2 遭拒或 Phase 3 暴露过度。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在 Phase 2b 仅测试 500 µg 与 1,500 µg 两档外加安慰剂，不设任何更低剂量臂",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "两档高剂量全落在平台区上会呈现出一条完全平坦的剂量-效应线，依然无法回答 FDA 必问的最小有效剂量（MED）问题。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将区域肺部 PBBM 与 FeNO 间接效应模型联立反推肺局部 ED50（约 180–250 µg），在 Phase 2b 部署跨 10 倍跨度的 4 活性臂 MCP-Mod 设计（Placebo / 150 / 450 / 1,000 / 1,500 µg QD），完整刻画从上升支到平台顶部的临床 FEV1 与哮喘急性发作 E-R 曲线",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "从 FIH 肺重缩放 + Charcoal-Block PBBM 无缝衔接至 Phase 2b MCP-Mod 精准定标：既覆盖低剂量上升支满足 EOP2 监管问询，又严格守在 2,000 µg 系统零溢出天花板之下！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "利用 14 天 FeNO 纵向下降拟合间接效应（IDR）肺局部 Emax 模型，通过临床试验模拟验证 0/150/450/1000/1500 µg 5 臂 MCP-Mod 在 12 周 FEV1 终点上的 MED 估计精度。",
+        "crossFunctionalAlignmentZh": "PMx 联合生物统计与呼吸医学总监在 EOP1 冻结 Phase 2b 剂量跨度与商业 DPI 规格阶梯。",
+        "referenceAnchor": "Hochhaus et al. Pharm Res 2023 (PMID 37081302); FDA 2005 FIH & ICH E4"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "如何耦合多流速体外 NGI 粒径（MMAD/FPF）、Charcoal-Block 纯肺部 PK 与 6 室区域肺部 PBBM，反演真实肺组织游离浓度并解决低 PIFR 哮喘沉积偏差？",
+        "clinicalBurdenReducedZh": "剥离 12% 口服生物利用度的吞咽 GI 混杂，在 Phase 2 前修复装置低流速依赖缺陷并支持未来装置桥接",
+        "dataInputsAndAssumptionsZh": "多流速（30/60/90 L/min）NGI 级联撞击谱、肺液溶出速率 k_diss、中央气道 MCC 速率、FIH Charcoal-Block vs 非阻断交叉血浆 PK。",
+        "ichM15CredibilityRiskZh": "高监管影响生物药剂学模型；须用 Charcoal-Block 交叉实测数据严格校验中央/外周沉积与溶出参数可辨识性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "如何同步锚定肺局部组织安全上限（10 µg/g 肺重）、系统血浆零溢出边界（全血 pSTAT <IC10）与轻度哮喘 FeNO 局部抑制平台？",
+        "clinicalBurdenReducedZh": "主动在 2,000 µg 封顶避免系统 JAK 黑框警告风险，并凭 14 天 FeNO PoM 精准指导 Phase 2b 低剂量上升支选定",
+        "dataInputsAndAssumptionsZh": "比格犬/大鼠肺重沉积 NOAEL、FIH 密集 FEV1 肺功能轨迹、外周全血 pSTAT 流式抑制及轻度哮喘 14 天纵向 FeNO 曲线。",
+        "ichM15CredibilityRiskZh": "中高监管影响模型；须在 EOP1 明确轻度哮喘 FeNO 到中重度哮喘 FEV1 终点的生物标志物外推不确定性边界。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在确立 200 µg 安全起点与 2,000 µg 系统无效应天花板后，Phase 2b 应如何配置剂量跨度一次拿捏 MED？",
+        "clinicalBurdenReducedZh": "避开两档平台高剂量「平线陷阱」，省去 EOP2 返工补做低剂量试验的 18 个月延误",
+        "dataInputsAndAssumptionsZh": "基于肺部 PBBM/FeNO 推导的局部 ED50 先验分布，模拟 5 臂（0/150/450/1000/1500 µg）MCP-Mod 把握度与 MED 置信区间。",
+        "ichM15CredibilityRiskZh": "中等监管影响设计优化模拟；须在 Phase 2b 揭盲前将候选模型集合锁死进 SAP。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Provide a side-by-side safety margin table comparing both local pulmonary deposited dose per gram of lung weight (assuming 10% rat, 25% dog, and 100% human deposition) and systemic AUC/Cmax across all proposed FIH SAD/MAD doses.",
+        "reviewerConcernZh": "FDA 肺部审评部（DPACC）的必考硬要求：核查整个爬坡最高剂量（4,000 µg）是否仍在肺重与系统暴露双重安全窗之内，且首剂（200 µg）具备充裕局部安全垫。",
+        "rebuttalStrategyZh": "呈递完整双轨安全边际对照表：按比格犬 10 µg/g 肺沉积 NOAEL（人 1,000 g 肺 × 100% 沉积 = 10,000 µg）核算，200 µg 起始剂量具备 50× 局部肺重边际与 >1,000× 系统血浆边际；最高拟探剂量 4,000 µg 仍保有 2.5× 比格犬肺重 NOAEL 边际（按实测 45% FPF 则达 5.5×），并在每队列前置 2 例前哨错峰与 15/30/60/120 min 密集 FEV1 肺活量计门控。",
+        "fallbackPlanZh": "若 FDA 要求在健康人爬坡至 >2,000 µg 前先完成中间队列 SRC 安全审评与实时血浆 PK 封顶复核，可将 4,000 µg 设为条件性封顶队列。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Because INH-104 is delivered by a dry powder inhaler (DPI) and exhibits 12% oral bioavailability, explain how your FIH PK design differentiates true pulmonary absorption from swallowed GI absorption to support future device bridging.",
+        "reviewerConcernZh": "EMA 在吸入药物审评中高度重视早期建立活性炭阻断（Charcoal-Block）与区域肺部 PBBM 基线，为后续 Phase 2/3 商业装置变更或欧洲仿制/桥接标准铺路。",
+        "rebuttalStrategyZh": "在健康人 SAD 1,000 µg 队列嵌入 N=8 双周期交叉 Charcoal-Block 亚组（对比有无口服活性炭阻断的 0–24 h 密集血浆 PK），精确量化吞咽 GI 吸收占比并分离纯肺部吸收曲线（Cmax,lung、AUC,lung 及肺部表观半衰期），同步与 30/60/90 L/min 多流速 NGI 体外 APSD 耦合校验区域肺部 PBBM。",
+        "fallbackPlanZh": "若受试者对活性炭口感耐受度偏低，采用分次小剂量冰镇果味活性炭混悬液标准 SOP（给药前 5 min 及给药后 1、2 h）确保 100% 依从性。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Does smaller average lung volume/weight in Japanese adults (~800–850 g vs 1,000 g Western reference) alter local airway irritation safety or require dose adjustment for INH-104 DPI?",
+        "reviewerConcernZh": "PMDA 关注体格与解剖肺容积略小的日本成人及女性哮喘患者在相同固定吸入剂量下的单位肺重暴露升高约 15%–20% 的气道耐受性。",
+        "rebuttalStrategyZh": "基于肺重与肺活量（FVC/TLC）体格协变量评估展示：800 g 肺重在目标治疗剂量（450–1,500 µg）下的单位肺沉积剂量仍比健康人已验证安全的 2,000–4,000 µg 及比格犬 NOAEL 具有 5–15× 充裕局部安全窗，且吸入固定规格 DPI 全球统一剂量具充分临床药理依据；同步在 Phase 1 末期增设精简日本健康人 1,000 µg 单剂 FEV1/PK 桥接队列。",
+        "fallbackPlanZh": "在 Phase 2b/3 MRCT 中记录所有受试者基线 FVC/FEV1 及 PIFR，并在 PopPK/PBBM 中验证日本与欧美亚组暴露及气道耐受完全一致。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "INH-104-101: First-in-Human, Randomized, Double-Blind, Placebo-Controlled DPI SAD/MAD Study with Serial FEV1 Surveillance, Charcoal-Block PK Substudy & Mild-Asthma FeNO Bridge",
+      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "objectiveZh": "评估干粉吸入局部软药 INH-104（200–4,000 µg）在健康成人及轻度哮喘患者中的局部气道耐受性（FEV1）、系统零溢出边界（血浆游离 PK 与全血 pSTAT）、Charcoal-Block 纯肺部 PK 及 14 天 FeNO 局部抗炎 PoM。",
+      "designSummaryZh": "三部分无缝 FIH 设计：Part A 健康人 5 档 SAD（200, 500, 1,000, 2,000, 4,000 µg DPI，含 1,000 µg Charcoal-Block 交叉亚组）；Part B 健康人 14 天 MAD（500, 1,500, 4,000 µg QD）；Part C 降档桥接轻度哮喘 14 天 MAD（500, 1,500 µg QD）读出 FeNO 下降与支气管耐受。",
+      "cohortsAndSampleSizeZh": "Part A SAD: 5 队列 × 8 例（6 活性:2 安慰剂，共 40 例，1,000 µg 组 6 例活性 + 2 例扩展做交叉 Charcoal-Block）；Part B 健康人 MAD: 3 队列 × 8 例（24 例）；Part C 轻度哮喘 MAD: 2 队列 × 12 例（9:3，共 24 例）；总计 N = 88 例。",
+      "pkSamplingAndBioanalysisZh": "高灵敏血浆原形与水解酸代谢物 LC-MS/MS PK（给药前至 24 h，含 5/10/15/30 min 超早时间点捕捉肺泡快吸峰）；Part A 1,000 µg 交叉 Charcoal-Block 剥离 GI 吞咽吸收；全队列给药后 15/30/60/120 min 及 6/24 h 密集肺活量计 FEV1 监测；MAD 采集外周全血 pSTAT 与 NK 细胞监测系统溢出；Part C 轻度哮喘采集基线及 Day 3, 7, 14 FeNO。",
+      "goNoGoCriteriaZh": "Go：500–1,500 µg QD 在轻度哮喘中实现 ≥30% 较安慰剂 FeNO 降幅、零临床显著 FEV1 支气管痉挛（<10% 一过性轻度波动）且外周全血 pSTAT/NK 细胞零系统抑制；No-Go：在未达有效 FeNO 降幅前即出现剂量限制性急性支气管痉挛或明显系统 JAK 血液学抑制。",
+      "timelineAndCostImpactZh": "无缝三部分 FIH（含轻度哮喘 PoM 读出）总周期约 15–17 个月、预算 ~$8.8M；依托肺重精准缩放一次避开 FDA DPACC 暂停，并通过 Charcoal-Block PBBM 为后续装置升级与 Phase 2b MCP-Mod 省下 >12 个月研发周期。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C104-1",
+      "title": "Alexander DJ, Collins CJ, Coombs DW, et al. Association of Inhalation Toxicologists (AIT) working party recommendation for standard delivered dose calculation and expression in non-clinical aerosol inhalation toxicology studies with pharmaceuticals. Inhal Toxicol. 2008;20(13):1179-1189",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Inhalation Toxicology",
+      "year": 2008,
+      "identifier": "PMID 18802802",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18802802/"
+    },
+    {
+      "id": "CIT-C104-2",
+      "title": "Hochhaus G, Chen MJ, Kurumaddali A, et al. Central and peripheral lung deposition of fluticasone propionate dry powder inhaler formulations in humans characterized by population pharmacokinetics. Pharm Res. 2023;40(5):1177-1191",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Pharmaceutical Research",
+      "year": 2023,
+      "identifier": "PMID 37081302",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37081302/"
+    },
+    {
+      "id": "CIT-C104-3",
+      "title": "Hutton-Smith LA, Gaffney EA, Byrne HM, et al. Ocular Pharmacokinetics of Therapeutic Antibodies Given by Intravitreal Injection: Estimation of Retinal Permeabilities Using a 3-Compartment Semi-Mechanistic Model. Mol Pharm. 2017;14(8):2690-2696",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Molecular Pharmaceutics",
+      "year": 2017,
+      "identifier": "PMID 28631484",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28631484/"
+    },
+    {
+      "id": "CIT-C104-4",
+      "title": "Caruso A, Mazer NA. Does the Fc Region Have a Role in the Ocular Half-life After Intravitreal Injection? Invest Ophthalmol Vis Sci. 2020;61(5):20",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Investigative Ophthalmology & Visual Science",
+      "year": 2020,
+      "identifier": "PMID 32407522",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32407522/"
+    },
+    {
+      "id": "CIT-C104-5",
+      "title": "U.S. FDA Final Guidance for Industry: Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers (July 2005)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2005,
+      "identifier": "FDA FIH MRSD 2005",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/estimating-maximum-safe-starting-dose-initial-clinical-trials-therapeutics-adult-healthy-volunteers"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

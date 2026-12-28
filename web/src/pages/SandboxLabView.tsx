@@ -56,11 +56,15 @@ const SIM_CARDS: Array<{
   { type: 'neonatal_ontogeny_pbpk', caseId: 'C66', category: 'BRIDGE_BIOPHARM', titleZh: '新生儿与婴幼儿发育成熟度（Rhodin GFR + CYP3A4）定标', modality: 'Small Molecule', descZh: '对比朴素 WT^0.75 与 PMA 成熟度模型，防止早产儿 2.5–4.5× 清除率高估引发中毒。' },
   { type: 'vaccine_immune_persistence', caseId: 'C67', category: 'SAFETY_IMMUNO', titleZh: '疫苗体液免疫衰减（SLPC/LLPC）与 Khoury CoP 加强针优化', modality: 'mAb', descZh: '模拟短/长寿浆细胞双指数衰减、变异株逃逸折损与防症状/防重症双阈值分化规律。' },
   { type: 'pulmonary_oip_pbbm', caseId: 'C68', category: 'BRIDGE_BIOPHARM', titleZh: '经口吸入（OIP/DPI）区域肺部沉积、MCC 与活性炭阻断 PBBM', modality: 'Small Molecule', descZh: '6 室耦合 RK4 模拟 MMAD/PIFR 区域沉积、肺泡 vs 气道 MCC 溶出竞争与 Charcoal-Block 血浆 PK。' },
+  { type: 'fih_starting_dose_translator', caseId: 'C69', category: 'FIH_NOVEL', titleZh: 'FIH 起始剂量三角互证（FDA 2005 NOAEL / ICH S9 / EMA MABEL）', modality: 'Small Molecule', descZh: '同屏对比 HED/NOAEL MRSD、肿瘤 1/10 STD10 或 1/6 HNSTD 与高敏靶点药理 MABEL 起始剂量。' },
+  { type: 'human_pk_ivive_allometry', caseId: 'C70', category: 'FIH_NOVEL', titleZh: '临床前→人 PK 预测（Mahmood 指数法则 / 食蟹猴 fu / 肝细胞 IVIVE-AO）', modality: 'Small Molecule', descZh: '识别 b>1.0 垂直异速偏移（MLP/脑重校正）与非 CYP 醛氧化酶（AO）导致的人清除率低估陷阱。' },
+  { type: 'fih_sad_mad_escalation', caseId: 'C74', category: 'FIH_NOVEL', titleZh: 'FIH SAD/MAD 剂量爬坡、幂模型非线性（β）与 EMA 暴露封顶红线', modality: 'Small Molecule', descZh: '演练改良斐波那契/2×/ATD-BOIN 爬坡、超比例非线性暴增（BIA 10-2474 警示）与稳态蓄积 R_ac。' },
+  { type: 'fih_safety_margin_mist', caseId: 'C75', category: 'FIH_NOVEL', titleZh: 'Pre-IND hERG 安全边际（Redfern 30×）、种属 fu 漂移与 FDA MIST 核查', modality: 'Small Molecule', descZh: '实时校验游离 Cmax,u hERG 边际、人/动物蛋白结合漂移及 10% 人独有代谢物 MIST 独立毒理门槛。' },
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (36)' },
-  { id: 'FIH_NOVEL', label: 'FIH 与前沿模态 (5)' },
+  { id: 'ALL', label: '全部模拟器 (40)' },
+  { id: 'FIH_NOVEL', label: 'Pre-IND / FIH 与前沿模态 (9)' },
   { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/联合OS (6)' },
   { id: 'BRIDGE_BIOPHARM', label: '桥接、发育、吸入与局部 VBE (8)' },
   { id: 'SAFETY_IMMUNO', label: 'DDI/TDI-PBPK、安全与疫苗免疫 (8)' },
@@ -90,15 +94,15 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
             Quantitative Pharmacology Interactive Sandbox
           </div>
           <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
-            定量药理与药代动力学交互模拟实验室（36 套双语言校验引擎）
+            定量药理与药代动力学交互模拟实验室（40 套双语言校验引擎）
           </h1>
           <p className="mt-1 text-xs text-[#5f6368]">
-            按专题筛选并自由调节分子与临床参数，实时观察 MCP-Mod、新生儿成熟度 PBPK、疫苗 CoP 衰减、经口吸入肺部 PBBM、PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS 与局部皮肤 IVPT-VBE 的动态响应。
+            覆盖 Pre-IND/FIH 起始剂量三角互证、多物种异速缩放/IVIVE-AO、SAD/MAD 暴露封顶、hERG/MIST 核查，以及 MCP-Mod、新生儿成熟度、疫苗 CoP、经口吸入 PBBM、PopPK GOF、TDI-PBPK 与纵横联合 OS 全谱引擎。
           </p>
         </div>
         <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
           <ShieldCheck className="h-4 w-4 text-[#137333]" />
-          75 项 Python ↔ TypeScript 校验（36/36 引擎）· 49 项 Vitest 全通过
+          85 项 Python ↔ TypeScript 校验（40/40 引擎）· 53 项 Vitest 全通过
         </div>
       </div>
 

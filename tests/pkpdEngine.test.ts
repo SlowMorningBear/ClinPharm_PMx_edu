@@ -330,6 +330,10 @@ import {
   simulateNeonatalOntogeny,
   simulateVaccinePersistence,
   simulatePulmonaryOipPbbm,
+  evaluateFihStartingDose,
+  simulateHumanPkPrediction,
+  simulateFihSadMadEscalation,
+  evaluateFihSafetyAndMist,
 } from '../web/src/engine/pkpdEngine';
 
 describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
@@ -695,5 +699,66 @@ describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
     expect(coarseBlk.auc24_pgHrML).toBeLessThan(fineBlk.auc24_pgHrML * 0.72);
     expect(coarseUnblk.giContributionPct).toBeGreaterThan(30);
     expect(coarseUnblk.auc24_pgHrML).toBeGreaterThan(coarseBlk.auc24_pgHrML * 1.4);
+  });
+});
+
+describe('PMx_edu FIH Mega-Expansion Engines (37–40)', () => {
+  it('enforces MABEL over NOAEL MRSD for high-risk agonist biologics with species sensitivity gap', () => {
+    const res = evaluateFihStartingDose({
+      modalityMode: 'HIGH_RISK_BIOLOGIC',
+      toxSpecies: 'CYNO',
+      noaelOrStd10_mgKg: 50,
+      safetyFactor: 10,
+      humanEc20_nM: 0.1,
+      humanVsToxAffinityRatio: 10,
+      predHumanCl_Lhr: 0.015,
+      mw_Da: 150000,
+    });
+    expect(res.governingRule).toBe('EMA_MABEL_PHARMACOLOGY');
+    expect(res.mabelDose_mg).toBeLessThan(res.noaelMrsd_mg / 100);
+    expect(res.recommendedStartDose_mg).toBe(res.mabelDose_mg);
+  });
+
+  it('triggers Mahmood brain-weight correction under vertical allometry (b > 1) and flags AO IVIVE underprediction', () => {
+    const res = simulateHumanPkPrediction({
+      ratCl_mLminKg: 10,
+      dogCl_mLminKg: 18,
+      cynoCl_mLminKg: 15,
+      fuHumanToCynoRatio: 1.5,
+      hepClint_uLmin1e6: 20,
+      nonCypAoFraction: 0.5,
+    });
+    expect(res.verticalAllometryAlert).toBe(true);
+    expect(res.roeMethodUsed).toBe('BRAIN_WEIGHT_CORRECTION');
+    expect(res.roeCorrectedCl_Lhr).toBeLessThan(res.simpleAllometryCl_Lhr);
+    expect(res.aoAdjustedTrueCl_Lhr).toBeGreaterThan(res.naiveIviveCl_Lhr * 1.5);
+  });
+
+  it('catches supra-proportional MAD exposure cap breach under EMA 2017 stopping rules', () => {
+    const res = simulateFihSadMadEscalation({
+      startDose_mg: 10,
+      escalationScheme: 'TWO_FOLD_STANDARD',
+      powerBeta: 1.35,
+      halfLife_hr: 24,
+      dosingInterval_hr: 24,
+      noaelAucCap_ugHrMl: 350,
+    });
+    expect(res.accumulationRatioRac).toBeCloseTo(2.0, 1);
+    expect(res.stoppingCohortIndex).not.toBeNull();
+    expect(res.stoppingCohortIndex!).toBeLessThanOrEqual(4);
+  });
+
+  it('flags Redfern hERG <30x, species fu shift >2x, and FDA 2020 MIST disproportionate metabolite trigger', () => {
+    const res = evaluateFihSafetyAndMist({
+      hergIc50_uM: 8,
+      humanCmaxTotal_uM: 3.5,
+      fuHuman: 0.12,
+      fuToxSpecies: 0.04,
+      metabolitePctHumanAuc: 16,
+      animalToHumanMetabRatio: 0.25,
+    });
+    expect(res.passesRedfern30x).toBe(false);
+    expect(res.unboundShiftFactor).toBeCloseTo(3.0, 2);
+    expect(res.mistTriggered).toBe(true);
   });
 });

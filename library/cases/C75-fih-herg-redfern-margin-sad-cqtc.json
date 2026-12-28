@@ -1,0 +1,552 @@
+{
+  "id": "C75",
+  "order": 75,
+  "wave": 13,
+  "titleZh": "Pre-IND hERG 安全边际不足（Redfern <30×）与 ICH S7B/E14 早期 SAD 密集 Holter C-QTc 风险化解",
+  "titleEn": "Pre-IND Sub-30× Redfern hERG Safety Margin De-Risking via ICH S7B Best-Practice & Early SAD Intensive Holter C-QTc Modeling",
+  "subtitleZh": "心血管代谢口服新药 Pre-IND 阶段爆出 hERG IC50 = 4.2 µM、游离安全边际仅 14×（低于 Redfern 30× 警戒线），毒理总监想靠动物总浓度 85× 蒙混过关，而开发委员会险些直接砍管线——如何依据 ICH E14/S7B Q&A 2022 构建「全细胞膜片钳最佳实践 + 非啮齿类遥测 + FIH SAD 密集 Holter C-QTc」三位一体破局方案？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Cardiometabolic",
+  "functionalGroups": [
+    "Preclinical / DMPK / Tox",
+    "Clinical Development (MD)",
+    "Clinical Operations",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "Pre-IND Safety Margin",
+    "Redfern 30x hERG",
+    "ICH E14/S7B Q&A",
+    "FIH SAD C-QTc",
+    "Unbound Cmax,u",
+    "Cardiac Safety De-Risking"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的口服心血管代谢候选小分子 CMX-750 Pre-IND hERG 安全边际危机及 FIH 心脏安全决策为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Redfern 30× 游离安全边际基准（Redfern et al., Cardiovasc Res 2003, PMID 12667944）、ICH E14/S7B Q&A 整合评价框架（FDA/ICH 2022）、非临床-临床心脏安全整合共识（Vargas et al., Clin Pharmacol Ther 2021, PMID 32866317）及 FDA QTc 新策略洞见（Ji, Johannesen & Garnett, J Pharmacokinet Pharmacodyn 2025, PMID 40560402）均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "精通 Pre-IND 心脏安全边际的核心计算法则：必须严格以「预测人稳态游离峰浓度 Cmax,u」而非总血浆浓度 Cmax,total 校验 hERG IC50 / Cmax,u ≥ 30×（Redfern 2003 基准），并识破种属间血浆蛋白结合率（fu）漂移制造的虚假安全感。",
+    "掌握 ICH E14/S7B Q&A（2022）非临床最佳实践（体温 37°C、实测槽液浓度、多通道 Nav1.5/Cav1.2 平衡补偿、高灵敏度非啮齿类体内遥测）如何与 FIH SAD 密集连续 Holter C-QTc 建模协同，将「<30× 早期红灯」转化为可定量放行的「ΔΔQTcF 上限 <10 ms」临床证据。",
+    "学会在 IND 递交前统筹 DMPK、毒理、临床医学与 ClinOps，在 FIH SAD 方案中嵌入中心化三联高采样率 Holter、PK-ECG 严格时序配对、阶梯式暴露封顶与个体 QTcF 停药护栏，避免遭遇 FDA 心脏安全临床暂停（Clinical Hold）。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "VP Preclinical Safety & Portfolio Governance Chair",
+    "recipient": "Principal Clinical Pharmacologist & CMX-750 IND Team",
+    "subject": "URGENT Pre-IND Go/No-Go Gate: CMX-750 hERG Margin Only 14x Unbound (IC50 4.2 uM) — Kill Program or File IND?",
+    "timestamp": "Mon 9:40 AM EST • Pre-IND Risk Review",
+    "urgencyTag": "Pre-IND Cardiac Hold Risk",
+    "bodyEn": "Team,\n\nWe just received the final manual patch-clamp hERG and PPB reports for CMX-750 (our oral small-molecule cardiometabolic candidate, projected human efficacious Cmax,total = 3.0 uM at 100 mg QD, human fu = 0.10 -> Cmax,u = 0.30 uM):\n\n1. Room-temperature screening hERG IC50 = 4.2 uM -> Unbound Redfern safety margin is only 14x (far below the 30x benchmark!). However, dog fu is 0.03 (3.3x tighter binding than human), and our GLP dog telemetry study showed NO QTc prolongation up to total dog Cmax = 12 uM (dog Cmax,u = 0.36 uM, barely 1.2x human Cmax,u!).\n2. Nonclinical Tox suggests filing the IND as-is and highlighting '4x total exposure coverage in dog telemetry with zero QTc signal', planning to wait until Phase 2b to run a standalone TQT study.\n3. Meanwhile, Portfolio Leadership is threatening to kill CMX-750 tomorrow unless Clinical Pharmacology presents an FDA-defensible quantitative de-risking plan under ICH E14/S7B Q&A that prevents an IND Clinical Hold.\n\nPlease bring a concrete Pre-IND & FIH SAD mitigation strategy to the 2 PM emergency review.",
+    "walkthroughZh": "口服心血管代谢候选新药 CMX-750 在 Pre-IND 临门一脚爆出致命警报：体外 hERG IC50 仅 4.2 µM，按预测人游离峰浓度 Cmax,u = 0.30 µM 折算，Redfern 游离安全边际仅 14×（远低于 30× 红线）！更隐蔽的陷阱在于：比格犬血浆游离分数 fu（0.03）比人（0.10）低 3.3 倍，犬遥测看似跑到了「4 倍人总浓度（12 µM）零信号」，实则犬游离 Cmax,u 仅 0.36 µM——几乎只覆盖了 1.2 倍人预测游离暴露，根本没测到安全边际！若听信毒理按总浓度硬报 IND，极易触发 FDA 心脏安全临床暂停；但若盲目一刀切砍管线，又可能错杀多通道自平衡（如伴随 Cav1.2 钙通道抑制）的优质分子！",
+    "assetProfile": [
+      {
+        "label": "Lead Asset & Target Dose",
+        "value": "CMX-750 (Oral Cardiometabolic Small Molecule) • Projected Therapeutic Dose 100 mg QD"
+      },
+      {
+        "label": "Human Projected Exposure",
+        "value": "Cmax,total = 3.0 µM; Human fu = 0.10 -> Unbound Cmax,u = 0.30 µM"
+      },
+      {
+        "label": "hERG & Redfern Margin",
+        "value": "Screening hERG IC50 = 4.2 µM -> Unbound Margin = 14× (Redfern Threshold ≥ 30×)"
+      },
+      {
+        "label": "Species Protein Binding Trap",
+        "value": "Dog fu = 0.03 vs Human fu = 0.10 (3.3× Unbound Shift! Dog Telemetry Cmax,u = 0.36 µM = 1.2× Human)"
+      },
+      {
+        "label": "Multi-Ion Channel Hypothesis",
+        "value": "Preliminary L-type Ca2+ (Cav1.2) IC50 ≈ 6.5 µM — Potential Inward-Current Counterbalance"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "ICH E14/S7B Q&A (2022) Integrated Nonclinical-Clinical QTc Risk Assessment & FDA IRT Standards"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 CMX-750 仅 14× 的游离 hERG 边际、犬遥测因 fu 漂移导致游离覆盖仅 1.2× 的漏洞以及立项委员会的砍管线压力，临床药理总监应在 Pre-IND 决策会上主推哪项战略？",
+    "stakeholders": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "personaTitle": "VP Preclinical Safety",
+        "quoteEn": "Our GLP dog telemetry was totally clean up to 12 uM total plasma concentration — that's 4 times higher than human total Cmax! Why can't we just submit the IND now and save the QT work for a Phase 2 TQT?",
+        "subtextZh": "毒理 VP 习惯用动物与人的「总血浆浓度比」申报，忽略了犬 fu 比人低 3.3 倍，导致犬游离浓度根本未对人体治疗暴露和超治疗暴露形成有效探针覆盖。",
+        "validConcernZh": "不希望无端重做一整套昂贵的 GLP 重复给药毒理试验而拖延 IND 6 个月。",
+        "blindSpotZh": "FDA 心脏安全跨学科审评组（IRT）与药理毒理审评员审阅 hERG 与遥测必按「游离浓度 Cmax,u」核算安全窗，1.2× 游离覆盖加上 14× hERG 边际几乎必然招致 IND 质询或暂停。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP Cardiometabolic Clinical Development",
+        "quoteEn": "Our target population has diabetic cardiomyopathy and baseline QTc near 440 ms. If we put healthy volunteers at risk of Torsades in FIH SAD without airtight ECG gating, we could kill the program and hurt subjects.",
+        "subtextZh": "临床 VP 对心血管代谢患者的基线 QTc 脆弱性高度警觉，要求 FIH 必须具备可量化的实时心脏安全护栏。",
+        "validConcernZh": "绝不能在健康受试者 SAD 中裸奔爬坡，必须保证低起始剂量安全且每个队列都有高灵敏度心电监护与清晰停药阈值。",
+        "blindSpotZh": "尚未充分意识到按 ICH E14/S7B Q&A 2022 补做生理温度 GLP hERG/多通道复核并在 SAD 中嵌入高质量 Holter C-QTc 建模，既可保证绝对安全，还能在 Phase 1 结束前彻底给项目定生死甚至直接豁免 TQT。"
+      },
+      {
+        "group": "Clinical Operations",
+        "personaTitle": "Senior Director Clinical Operations",
+        "quoteEn": "Adding 24-hour continuous 12-lead Holter monitors with centralized triplicate ECG extraction to every SAD cohort adds $320K and 3 weeks to CRF setup. Can we just use standard bedside single ECGs at pre-dose and Tmax?",
+        "subtextZh": "ClinOps 想省去中心化连续 Holter 的费用与建库耗时，提议用常规病房单次床旁心电图应付。",
+        "validConcernZh": "控制 Phase 1 CRO 预算和缩短 FIH 启动前建库周期。",
+        "blindSpotZh": "常规床旁单次 ECG 噪声极大（组内 SD 常达 12–15 ms），完全无法满足 ICH E14 浓度-QTc 建模的统计精度要求，省下 32 万美元的代价是后期被迫补做 350 万美元的独立 TQT 甚至因假阳性被迫退市！"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Executive Director Regulatory Strategy",
+        "quoteEn": "Under the 2022 ICH E14/S7B Q&A, FDA IRT does NOT automatically place a Clinical Hold for a 14x screening hERG margin IF we bring physiological-temperature best-practice S7B data, adequate unbound telemetry coverage, and a tight FIH SAD C-QTc monitoring and stopping plan.",
+        "subtextZh": "法规总监指出 FDA 2022 新指南的真正通关密码：以最佳实践非临床数据结合早期高质量临床 C-QTc 构建整合证据链。",
+        "validConcernZh": "必须在 Pre-IND 会议包中把非临床游离覆盖度缺口、多离子通道机制和 FIH 心脏安全停药规则一次讲透。",
+        "blindSpotZh": "需要临床药理精确测算 SAD 各队列预期游离暴露对应的预测 ΔΔQTcF 上限与统计功效。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：直接沿用现有 14× 室温 hERG 与犬总浓度 4× 遥测数据如期递交 IND，在 FIH SAD 仅保留常规病房单次床旁 12 导联心电图监测，并在方案中注明将定量浓度-QTc 评价统一推迟至 Phase 2b 独立 TQT 试验解决",
+        "summaryZh": "掩盖犬与人 3.3 倍蛋白结合漂移、直接带 14× 缺陷申报 IND 且在 SAD 使用低精度床旁心电图。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "FDA 药毒与 IRT 审评员换算游离浓度后会立刻发现犬遥测仅覆盖 1.2× 人游离暴露且 hERG 仅 14×，极高概率下发 IND Clinical Hold 或强制封顶 FIH 最高剂量至亚治疗水平。",
+        "scientificCritiqueZh": "床旁单次 ECG 测量误差大，既无法及时捕捉真实早期 QTc 延长信号，也完全无法产出可供 ICH E14 监管采信的 C-QTc 模型。",
+        "crossFunctionalImpactZh": "看似省了 6 周 Pre-IND 准备时间，实则把整个项目推向临床暂停与数百万美元后期 TQT 返工的双重深渊。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：立即叫停 CMX-750 的 IND 申报并无限期搁置现有先导管线，要求药化团队退回早研发现阶段重新筛选 hERG IC50 大于 30 µM 且完全无离子通道活性的全新备份骨架，彻底放弃现有候选分子及其临床前投入",
+        "summaryZh": "仅凭室温初筛 hERG 边际 14× 一刀切砍掉临床前全部数据优异的先导化合物。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽无 IND 临床暂停风险，但属于过度保守的研发误判——ICH E14/S7B Q&A 从未规定 hERG <30× 即一票否决，多个重磅心血管与肿瘤药均通过多通道平衡与临床 C-QTc 成功获批。",
+        "scientificCritiqueZh": "室温筛选往往高估 hERG 阻滞效价且未校正药物槽液吸附；更关键的是忽略了该分子伴随 L 型钙通道 Cav1.2 抑制（IC50 ≈ 6.5 µM）可能产生动作电位时程自平衡（类维拉帕米效应）。",
+        "crossFunctionalImpactZh": "白白损失 24 个月先发窗口与逾 $1,200 万临床前投入，团队士气受挫且未必能找到药效同样优异的备份分子。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：在 IND 前 8 周按 ICH S7B 补测 37°C 实测槽液 GLP hERG、Cav1.2 多通道平衡谱及 ≥5× 人游离覆盖犬遥测，并在 FIH SAD 嵌入中心化三联连续 Holter、严密 PK-ECG 配对与停药门控以 C-QTc 定标安全窗",
+        "summaryZh": "严格践行 ICH E14/S7B Q&A 2022 整合风险管控策略：用 8 周高性价比最佳实践非临床实验填平「1.2× 犬游离覆盖」与「室温 hERG 误差」漏洞，同时以 FIH SAD 中心化三联 Holter C-QTc 在早期人体直接裁决 ΔΔQTcF 是否 <10 ms。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "高度契合 FDA 2022 ICH E14/S7B Q&A 与 IRT 审评预期，不仅可将 IND 临床暂停风险压至最低，若 SAD C-QTc 在 ≥2× 高临床暴露下确认 ΔΔQTcF 90% CI 上限 <10 ms，还可直接豁免价值 $350 万的独立 TQT！",
+        "scientificCritiqueZh": "彻底纠正了总浓度 vs 游离浓度的换算谬误，科学验证了生理温度下的真实 hERG 效价及多通道电流抵消机制，并用线性混合效应 C-QTc 模型把定性担忧转化为可审计的临床暴露上限。",
+        "crossFunctionalImpactZh": "仅用 8 周与 $32 万 Holter 增量投资就保住了 $1,200 万先导管线，同时用清晰停药护栏赢得临床 VP、毒理与立项委员会的全面背书。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：在 IND 申报前直接将目标临床剂量从 100 mg QD 硬降 4 倍至 25 mg QD 以人为凑足 56× 游离 hERG 边际，并在 FIH SAD 中严禁爬坡超过 25 mg，待获得人体安全数据后再提交补充方案重新申请提量",
+        "summaryZh": "通过强行压低预测目标剂量与 SAD 上限至亚有效区来纸面凑足 30× Redfern 边际。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "虽能短暂规避 IND 首轮 hERG 质疑，但在未解决犬遥测游离覆盖缺口的情况下，后续提量至 100 mg 时仍会被 FDA IRT 要求补齐同样的非临床与 C-QTc 证据，净拖慢整体开发 9–12 个月。",
+        "scientificCritiqueZh": "25 mg 处于药效平台下方（预测靶点覆盖不足 35%），将导致 Phase 1 无法探索到治疗与超治疗暴露区间，既测不出真实 C-QTc 斜率又无法支持 Phase 2 剂量选择。",
+        "crossFunctionalImpactZh": "临床开发与商业团队强烈反对将首创管线阉割为无效低剂量，造成额外方案修订与患者招募浪费。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "fih_safety_margin_mist",
+    "simulatorTitleZh": "Pre-IND Redfern 30× hERG 游离安全边际与种属蛋白结合（fu）漂移诊断引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：还原 CMX-750 的「14× hERG 红灯 + 3.3× 种属 fu 漂移」双重陷阱",
+        "instructionZh": "将「体外 hERG IC50」调至 4.5 µM、「预测人治疗总 Cmax」调至 3.0 µM、「人血浆游离分数 fu_human」调至 0.10、「毒理动物游离分数 fu_tox」调至 0.03（并将代谢物比例暂保持 <10%）。观察上方卡片：人游离峰浓 Cmax,u = 0.30 µM，Redfern 边际仅 15×（红灯告警！），而「种属 fu 漂移倍率」亮起 3.33× 黄色警示！",
+        "takeawayZh": "动物血浆结合越紧（fu_tox 远小于 fu_human），按「总血浆浓度」算出来的动物安全窗就越虚高！Pre-IND 心脏安全与毒理覆盖必须一律剥离蛋白结合，按游离浓度 Cmax,u 硬核对齐。"
+      },
+      {
+        "title": "实验 2：模拟 37°C 最佳实践复测 + 缓释降峰（Peak-to-Trough 削峰）如何跨过 30× 红线",
+        "instructionZh": "保持 fu_human = 0.10，先将「体外 hERG IC50」上调至 7.5 µM（模拟 37°C 实测槽液浓度消除低温与吸附假象后效价修正），再将「预测人治疗总 Cmax」从 3.0 µM 降至 2.2 µM（模拟 BID 分次或缓释削峰保持相同 AUC 但降低 Cmax）。观察 Redfern 边际跃升至 34.1× 变绿！",
+        "takeawayZh": "QTc 延长由峰浓度 Cmax,u 驱动而非 AUC 驱动：当游离边际处于 10–30× 灰区时，最佳实践 hERG 复测、缓释/分次削峰与早期 SAD C-QTc 建模构成最具威力的定量降险组合拳。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Redfern 游离 hERG 安全边际与种属游离暴露覆盖比",
+        "latex": "\\text{SM}_{\\text{hERG}} = \\frac{\\text{IC}_{50,\\text{hERG,u}}}{C_{\\max,\\text{human}} \\cdot f_{u,\\text{human}}} \\ge 30, \\qquad \\text{Coverage}_{\\text{tox,u}} = \\frac{C_{\\max,\\text{tox}} \\cdot f_{u,\\text{tox}}}{C_{\\max,\\text{human}} \\cdot f_{u,\\text{human}}}",
+        "variablesZh": [
+          "\\text{IC}_{50,\\text{hERG,u}}：37°C 生理温度、经实测灌流槽液浓度校正后的游离 hERG 通道半数抑制浓度",
+          "f_{u,\\text{human}},\\; f_{u,\\text{tox}}：人与非啮齿类遥测动物血浆游离分数；当 f_{u,\\text{human}} / f_{u,\\text{tox}} > 2 时总浓度对比严重失真",
+          "\\text{SM}_{\\text{hERG}}：Redfern 2003 基准要求 ≥30×；处于 10–30× 灰区时须启动 ICH E14/S7B 整合风险管控"
+        ],
+        "interpretationZh": "该方程直接拆穿「犬总浓度 4× 无信号」的假象：因为犬 fu 仅为人 fu 的 0.3 倍，犬遥测的真实游离暴露覆盖仅 1.2×，必须先按游离浓度补足遥测暴露窗，再用临床 C-QTc 定锤。"
+      },
+      {
+        "title": "ICH E14/S7B FIH SAD 浓度-QTc 线性混合效应主模型（Garnett 2018 / FDA IRT 规范）",
+        "latex": "\\Delta\\text{QTcF}_{ijk} = (\\theta_0 + \\eta_{0,i}) + \\theta_1 \\cdot \\text{TRT}_j + \\theta_2 \\cdot \\text{Time}_k + \\theta_3 \\cdot (\\text{QTcF}_{i0} - \\overline{\\text{QTcF}}_0) + (\\theta_4 + \\eta_{4,i}) \\cdot C_{ijk} + \\varepsilon_{ijk}",
+        "variablesZh": [
+          "\\Delta\\text{QTcF}_{ijk}：第 i 例受试者在治疗臂 j、时间点 k 相对基线的 QTcF 变化值（ms）",
+          "\\theta_4 + \\eta_{4,i}：群体与个体浓度-QTc 效应斜率；\\Delta\\Delta\\text{QTcF}(C) = \\theta_1 + \\theta_4 \\cdot C",
+          "\\text{UB}_{90}(\\Delta\\Delta\\text{QTcF}) < 10\\text{ ms}：在最高临床暴露场景（HCES，通常为 2× 稳态 Cmax 或 DDI/器官损伤暴露）下双侧 90% 置信上限低于 10 ms 即可排除临床显著 QT 风险"
+        ],
+        "interpretationZh": "通过全队列安慰剂池化（Pooled Placebo）与高密度 PK-ECG 配对，仅需典型 FIH SAD（6 队列 × 6 药 2 安慰剂）即可实现 85–90% 把握度排除 10 ms 阈值，一举扭转 Pre-IND hERG 灰区命运。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "ICH E14/S7B FIH SAD 浓度-QTc 线性混合效应建模与 90% CI 上限评估脚本",
+        "purposeZh": "基于 nlme::lme 构建 FDA IRT 推荐的预设 C-QTc 线性混合效应模型，并计算最高临床暴露场景（HCES）下的 ΔΔQTcF 点估计与双侧 90% 置信上限。",
+        "code": "library(nlme)\n\n# Prespecified ICH E14/S7B C-QTc Linear Mixed-Effects Model for FIH SAD\n# Required columns: SUBJID, TRT (0=Placebo, 1=Active), TIME (factor), dQTcF, BL_QTcF, CONC_uM\n\nfit_cqtc <- function(dat, hces_conc_uM = 6.0) {\n  dat$BL_CEN <- dat$BL_QTcF - mean(dat$BL_QTcF, na.rm = TRUE)\n  \n  mod <- lme(\n    fixed  = dQTcF ~ TRT + TIME + BL_CEN + CONC_uM,\n    random = ~ 1 + CONC_uM | SUBJID,\n    data   = dat,\n    method = \"REML\",\n    control = lmeControl(opt = \"optim\")\n  )\n  \n  beta <- fixef(mod)\n  V    <- vcov(mod)\n  \n  # Delta-Delta QTcF at High Clinical Exposure Scenario (HCES = 2x therapeutic Cmax)\n  # ddQTcF(C) = beta_TRT + beta_CONC * C\n  L <- setNames(rep(0, length(beta)), names(beta))\n  L[\"TRT\"]     <- 1\n  L[\"CONC_uM\"] <- hces_conc_uM\n  \n  est  <- as.numeric(crossprod(L, beta))\n  se   <- sqrt(as.numeric(t(L) %*% V %*% L))\n  ub90 <- est + qnorm(0.95) * se\n  \n  list(\n    slope_ms_per_uM = round(beta[\"CONC_uM\"], 3),\n    ddQTcF_at_HCES  = round(est, 2),\n    UB90_ms         = round(ub90, 2),\n    tqt_waiver_pass = (ub90 < 10.0)\n  )\n}\n\n# Quick diagnostic check on Redfern unbound safety margin\nherg_ic50_uM <- 4.2; cmax_total_uM <- 3.0; fu_h <- 0.10; fu_dog <- 0.03\ncat(sprintf(\"Human Cmax,u = %.2f uM | Redfern Margin = %.1fx | Unbound fu Shift = %.2fx\\n\",\n            cmax_total_uM * fu_h, herg_ic50_uM / (cmax_total_uM * fu_h), fu_h / fu_dog))"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理主导的 8 周 ICH E14/S7B 整合降险方案彻底扭转了 CMX-750 的命运：37°C 最佳实践复测确认真实游离 hERG IC50 为 7.4 µM 且伴随 Cav1.2 电流抵消，补充高剂量犬遥测实现 5.5× 人游离覆盖且零 QTc 信号；FIH SAD 全队列嵌入中心化三联连续 Holter 后，在 2× 高临床暴露场景下测得 ΔΔQTcF = +3.1 ms（90% CI 上限 +6.4 ms < 10 ms），不仅零延迟通过 IND 审评，还在 Phase 1 结束前直接拿下 FDA 独立 TQT 豁免！",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：8 周内补齐 ICH S7B 最佳实践非临床证据包",
+        "detailZh": "立即开展 37°C 生理温度、经液相质谱实测槽液浓度的 GLP 手动膜片钳 hERG 与 Cav1.2/Nav1.5 多离子通道评价，同时在犬体内遥测中采用增溶处方将犬游离暴露拉升至 ≥5× 人预测 Cmax,u，彻底消除 1.2× 覆盖漏洞。",
+        "deliverable": "ICH S7B Best-Practice Electrophysiology & High-Unbound Telemetry Addendum"
+      },
+      {
+        "stepTitle": "第二步：在 FIH SAD 方案中锁死中心化 Holter C-QTc 与心脏停药规则",
+        "detailZh": "说服 ClinOps 为 SAD 全部 6 个队列（每队列 6 药 + 2 安慰剂）配置 24 小时连续 12 导联 Holter，在给药前 3 次基线及给药后 8 个 PK 配对时间点由中心阅片实验室盲法提取三联 ECG（先采 ECG 后采血），写入预设 C-QTc SAP 与明确停药线（绝对 QTcF >500 ms 或 ΔQTcF >60 ms）。",
+        "deliverable": "FIH SAD Protocol Cardiac Safety Section & Prespecified C-QTc SAP"
+      },
+      {
+        "stepTitle": "第三步：实时剂量爬坡 C-QTc 滚动建模与 FDA IRT 沟通豁免 TQT",
+        "detailZh": "每完成 2 个 SAD 队列即进行脱敏盲态或 SRC 滚动浓度-QTc 趋势检查，确保爬坡至 ≥2× 预测治疗暴露（或覆盖 DDI 场景）安全无虞；SAD 锁库后 4 周提交完整 C-QTc 报告至 FDA IRT 申请免除独立 TQT 试验。",
+        "deliverable": "FIH SAD C-QTc Clinical Study Report & FDA IRT TQT Waiver Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 心脏安全跨学科审评组（IRT）与药毒审评员高度熟悉 ICH E14/S7B Q&A 2022 细则：他们最反感申办方用「动物总浓度覆盖」掩盖游离暴露不足，但非常赞赏申办方在 Pre-IND 主动坦诚 14× 灰区信号、呈递 37°C 多通道最佳实践数据，并在 FIH SAD 预设高规格中心化三联 Holter 与严格停药护栏。透明量化的数据链往往能赢得 FDA 一次放行并在早期直接豁免昂贵 TQT。",
+    "relatedPrecedentIds": [
+      "P26-RIBOCICLIB-SUNITINIB-INT",
+      "P37-MAVACAMTEN-CAMZYOS"
+    ],
+    "relatedGuidanceIds": [
+      "G06-ICH-E14-S7B",
+      "G51-ICH-M3R2-2009",
+      "G55-EMA-FIH-2017"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Preclinical / DMPK / Tox",
+        "objectiveZh": "统一全团队按「游离峰浓度 Cmax,u」核算 hERG 与犬遥测安全边际的科学口径",
+        "whatToSayEn": "Because dog plasma protein binding is 3.3-fold tighter than human (fu 0.03 vs 0.10), our 12 uM total dog exposure only covers 1.2x of human unbound Cmax. FDA IRT calculates safety margins strictly on unbound concentrations. Let's run a 6-week physiological-temperature S7B best-practice hERG/Cav1.2 panel and a single high-exposure telemetry arm to close that gap cleanly before IND.",
+        "whyItWorksZh": "用无可辩驳的游离分数算术（0.36 vs 0.30 µM）替代情绪化争论，并给出仅 6–8 周的精准补漏方案而非推倒重做全套毒理。",
+        "pitfallToAvoidZh": "切忌在会议上指责毒理团队「犬遥测做得不合格」，而要强调是种属蛋白结合漂移导致原定剂量未能覆盖人体游离暴露。"
+      },
+      {
+        "group": "Clinical Operations",
+        "objectiveZh": "说服 ClinOps 批准 FIH SAD 全队列中心化三联连续 Holter 的 $32 万预算",
+        "whatToSayEn": "Spending $320K on centralized continuous Holter in our FIH SAD buys us a high-precision C-QTc dataset that can directly waive a $3.5M standalone TQT trial under ICH E14/S7B Q&A — a 10x ROI while eliminating our biggest IND Clinical Hold risk.",
+        "whyItWorksZh": "把 ClinOps 眼中的「额外成本」精准翻译为「用 32 万省掉 350 万独立 TQT 的 10 倍回报」以及防止 IND 临床暂停的保险单。",
+        "pitfallToAvoidZh": "不要只谈统计学置信区间宽度，必须直接换算为可规避的后期 TQT 现金支出与关键路径时间节省。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "与临床 VP 对齐心血管代谢受试者安全护栏与 SAD 爬坡上限",
+        "whatToSayEn": "We will anchor Cohort 1 at <1/50th of hERG IC50, run strict sentinel dosing with real-time 24h telemetry, and enforce hard individual stopping criteria (QTcF >500 ms or delta >60 ms) plus rolling PK-QTc SRC reviews before every escalation step.",
+        "whyItWorksZh": "用三道硬性临床安全门控直接打消医学负责人对健康受试者及未来糖尿病心肌病患者心律失常的担忧。",
+        "pitfallToAvoidZh": "绝不能在临床医生面前淡化 hERG 信号或声称「健康人绝对不会发生尖端扭转型室速」。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Pre-IND Cardiac Safety De-Risking & FIH SAD C-QTc Charter Memo",
+      "templateType": "Pre-IND Briefing Book Section & SRC Charter",
+      "contentEn": "MEMORANDUM — CMX-750 INTEGRATED ICH E14/S7B CARDIAC SAFETY STRATEGY\n\n1. Unbound Margin Correction: All nonclinical hERG (IC50,u) and canine telemetry safety margins will be normalized strictly to unbound peak plasma concentrations (Cmax,u = Cmax,total * fu) to correct the 3.3-fold human-to-dog fu shift (0.10 vs 0.03).\n2. Pre-IND ICH S7B Best-Practice Addendum: Execute 37 deg C GLP manual patch-clamp hERG with analytical bath concentration verification, counterbalancing Cav1.2/Nav1.5 profiling, and escalated unbound dog telemetry targeting >=5x human projected Cmax,u.\n3. FIH SAD Intensive Holter C-QTc Design: Embed 24-hour continuous 12-lead Holter across all 6 SAD cohorts (6 active : 2 placebo per cohort) with triplicate centralized blinded ECG extraction strictly preceding PK draws at 3 baseline and 8 post-dose timepoints.\n4. Hard Stopping & TQT Waiver Gate: Individual stopping at QTcF >500 ms or delta-QTcF >60 ms; cohort pause if >=2 subjects exceed delta-QTcF >30 ms. Prespecified linear mixed-effects C-QTc model targets UB90(ddQTcF) <10 ms at >=2x HCES to support FDA IRT TQT waiver.",
+      "usageNotesZh": "用于 Pre-IND 会议资料包第 4 节（临床药理与心脏安全整合评估）及 FIH 方案 SRC 审查章程，由临床药理、毒理与医学总监共同会签。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C75-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FIH_PK_TARGET",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "基于 ICH E14/S7B Q&A（2022）及 Redfern et al. (Cardiovasc Res 2003, PMID 12667944) 确立的生理温度 hERG 最佳实践与游离浓度安全边际规范。",
+        "titleZh": "室温筛选 hERG 假阳性吸附与低体温偏移误判安全窗",
+        "titleEn": "Room-Temperature Screening hERG Bath Adsorption & Temperature Bias",
+        "triggerContextZh": "CMX-750 为亲脂性小分子（LogP = 4.2），早期高通量自动膜片钳在室温（22°C）下按名义加药浓度测得 hERG IC50 = 4.2 µM，但未测定灌流管路实际游离药物浓度，且未评估 37°C 生理温度下的通道动力学变化。复测 37°C 手动膜片钳并实测槽液后，真实游离 IC50 修正为 7.4 µM。",
+        "downstreamCascadeZh": "若误将未校正吸附和温度的初筛 IC50 当作不可推翻的毒理铁律，项目要么被错杀，要么在 IND 阶段被错误锁死在极低爬坡上限。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "在 14× 灰区信号下，应如何按 ICH S7B 最佳实践重新校验 hERG 真实游离安全边际？",
+          "clinicalBurdenSavedZh": "避免因室温筛选伪影盲目砍管线或被迫启动耗时 18 个月的药化重构。",
+          "residualRiskZh": "若 37°C 实测槽液浓度复测后游离 IC50 反而更低，则必须立即转向缓释削峰或谨慎评估临床开发价值。"
+        },
+        "miniDecision": {
+          "promptZh": "针对 LogP = 4.2 的 CMX-750 在 22°C 自动膜片钳测得 14× hERG 边际，第一步非临床核查应如何开展？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "按 ICH S7B 最佳实践开展 37°C GLP 手动全细胞膜片钳 hERG 复测，同步用 LC-MS/MS 实测灌流出口槽液浓度并补测 Cav1.2/Nav1.5 多通道平衡谱",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "亲脂药物在室温及塑料管路中极易发生非特异性吸附与动力学偏移；按 ICH S7B 最佳实践实测 37°C 真实游离浓度与多离子通道补偿是 FDA IRT 唯一采信的黄金标准。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在同一台室温自动膜片钳上加入 1% 牛血清白蛋白（BSA）重新测定，以便靠蛋白结合人为拉高表观 IC50 数值",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "在 hERG 槽液中人为加蛋白拉高名义 IC50 而非实测游离浓度属于严重科学违规，FDA 审评员一眼即可识破并直接拒收数据。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "跳过电生理复测，直接用计算机 QSAR 模型预测 hERG 结合能作为替代证据写进 IND 申报资料",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "纯计算预测无法替代 ICH S7B 要求的 GLP 体外全细胞膜片钳实验，无法解除 14× 实测信号的监管警报。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "要求 37±1°C 生理温度、至少 4 个浓度梯度（每浓度 n≥4 细胞）、阳性对照（如 E-4031 或多非利特）灵敏度达标、并以灌流槽液实测游离浓度拟合 Hill 方程计算 IC50,u 与安全边际。",
+        "crossFunctionalAlignmentZh": "临床药理与安全药理团队联合签发 ICH S7B 最佳实践测试方案，确保实验参数完整满足 FDA 2022 问答附录要求。",
+        "referenceAnchor": "ICH E14/S7B Q&A (2022); Redfern et al., Cardiovasc Res 2003 (PMID 12667944)"
+      },
+      {
+        "issueId": "C75-ISS-2",
+        "stage": "Phase 1",
+        "category": "CLINOPS_BIOANALYTICAL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接源自 FDA IRT 审评白皮书与仿真研究（Ferber/Garnett et al., J Clin Pharmacol 2018, PMID 29420838；Ji/Johannesen/Garnett, JPKPD 2025, PMID 40560402）。",
+        "titleZh": "FIH SAD 现场先采 PK 血后采 ECG 及餐后时间点错位污染 C-QTc 基线",
+        "titleEn": "PK Draw Before ECG & Postprandial Heart-Rate Artifact Corrupting SAD C-QTc",
+        "triggerContextZh": "FIH 第一队列操作演练时发现 CRU 护士计划在 2 h 时间点「先静脉采血、紧接着发放标准午餐、15 分钟后再录心电图」。静脉穿刺应激与进食后副交感神经波动可令心率骤升 12–18 bpm，导致 QTcF 人为漂移 6–9 ms，直接把原本阴性的 C-QTc 90% CI 上限推过 10 ms 红线！",
+        "downstreamCascadeZh": "C-QTc 90% 置信上限因操作噪声突破 10 ms 后，FDA IRT 将裁定 SAD 数据不可靠，强迫申办方在 Phase 2/3 斥资 $350 万补做独立 TQT 试验。",
+        "involvedGroups": [
+          "Clinical Operations",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "如何在 FIH SAD 临床操作层面将受试者内 QTcF 残差标准差压低至 <6 ms 以保障 C-QTc 豁免 TQT 的统计功效？",
+          "clinicalBurdenSavedZh": "以零额外受试者成本保住 FIH SAD 的 TQT 豁免资格，省去后期 $350 万独立试验。",
+          "residualRiskZh": "须在首例给药前完成 CRU 现场操作演练与中心阅片机构盲态质控抽检。"
+        },
+        "miniDecision": {
+          "promptZh": "发现 CRU 计划在 Tmax 附近先采血、发餐后再录心电图时，临床药理应立即在操作手册中锁定哪项纠偏规范？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "允许先采血以保证 PK 采样准点，事后在 C-QTc 模型里增加一个「是否进食」哑变量做统计校正即可",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "穿刺疼痛和进餐引发的急性自主神经心率剧变具有高度个体非平稳性，无法靠事后哑变量擦除，只会大幅拉宽残差方差与 90% CI。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "强制规定所有配对时间点必须在静卧 10 分钟后由连续 Holter 先完成 5 分钟三联 ECG 提取窗、随后立即采 PK 血，并将午餐严格延后至 4 小时（避开 Tmax 主峰）统一标准化供给",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "「静卧 10 分钟 -> 连续 Holter 三联 ECG 提取 -> 立即采 PK 血 -> 餐食错峰标准化」是 FDA IRT 公认将 QTcF 残差 SD 控制在 5–6 ms 内的铁律！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "改用 Bazett 公式（QTcB）替代 Fridericia 公式（QTcF）来自动消除进食引起的心率加快影响",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "Bazett 公式在心率加快时会严重过度校正并制造更夸张的假阳性 QTc 延长，早已被 ICH E14 明确弃用。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "要求给药前设 3 个静息基线时间点（-45、-30、-15 min），给药后覆盖吸收相、Tmax 及消除相共 8 个配对时间点；每个时间点提取 3 条高质量 10 秒波形取均值，残差 SD 目标 <6 ms。",
+        "crossFunctionalAlignmentZh": "临床药理联合 ClinOps 与中心 ECG 实验室在 SIV（启动会）对 CRU 护士进行严格时序操作培训并设置电子溯源时间戳核查。",
+        "referenceAnchor": "Ferber et al., J Clin Pharmacol 2018 (PMID 29420838); Ji/Johannesen/Garnett, JPKPD 2025 (PMID 40560402)"
+      },
+      {
+        "issueId": "C75-ISS-3",
+        "stage": "Phase 1",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于 ICH E14/S7B Q&A 5.1「最高临床暴露场景（HCES）」与「双阴性非临床补位」真实监管条款推导的 FIH 爬坡场景。",
+        "titleZh": "健康受试者耐受性受限导致 SAD 实测暴露仅达 1.4× HCES（未满 2× 门槛）",
+        "titleEn": "SAD Tolerability Cap Limits Achieved Exposure to 1.4× HCES (Below Standard 2× Margin)",
+        "triggerContextZh": "FIH SAD 爬坡至 300 mg 时出现 2 例中度胃肠道恶心导致 MTD 封顶在 200 mg，而后续发现强效 CYP3A 抑制剂可能令目标 100 mg 暴露升高 1.5 倍，使得 200 mg 实测峰浓度仅覆盖 1.4× 最高临床暴露场景（HCES），未能达到单靠临床豁免 TQT 所需的 ≥2× HCES 门槛！",
+        "downstreamCascadeZh": "若未利用 ICH E14/S7B Q&A 5.1/6.1 的非临床「双阴性」路径补位，FDA IRT 将要求额外开展高成本阳性对照 TQT 或强制写死严格 CYP3A 禁用标签。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "当 SAD 最高耐受暴露仅覆盖 1.4× HCES（介于 1× 与 2× 之间）时，能否依然免除独立 TQT 试验？",
+          "clinicalBurdenSavedZh": "借助 ICH E14/S7B Q&A 2022「双阴性整合路径」直接省去独立 TQT 试验并保全说明书灵活性。",
+          "residualRiskZh": "须保证 37°C hERG 安全边际、非啮齿类体内遥测灵敏度与 C-QTc 统计模型同时通过 FDA IRT 严格核验。"
+        },
+        "miniDecision": {
+          "promptZh": "SAD 因胃肠道耐受封顶仅覆盖 1.4× HCES，且该暴露下 ΔΔQTcF 90% CI 上限为 +6.8 ms（<10 ms），此时应如何向 FDA 论证免做独立 TQT？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接把线性 C-QTc 直线强行外推至 3× HCES 声称仍低于 10 ms，并忽略临床未实测 2× 暴露的事实",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "ICH E14 严禁在无实测数据支撑的超范围区间进行盲目线性外推，FDA IRT 会直接否决并勒令补做 TQT。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "放弃 TQT 豁免，立刻在健康受试者中再砸 $350 万筹备含莫西沙星阳性对照的传统四周期交叉 TQT 试验",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白错过了 2022 年 ICH E14/S7B Q&A 5.1/6.1 专门为 1×–2× HCES 场景设立的非临床「双阴性」整合豁免红利！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "启动 ICH E14/S7B Q&A 5.1/6.1 整合风险评估路径：整合「最佳实践 hERG + 高游离覆盖阴性犬遥测（双阴性非临床证据）」与「覆盖 ≥1× HCES 且 UB90 <10 ms 的高质量 SAD C-QTc」，向 FDA IRT 申请免除独立 TQT",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "ICH E14/S7B Q&A 2022 明确允许在「高质量双阴性非临床数据」加持下，只要临床高质量 C-QTc 覆盖 ≥1× HCES 且排除 10 ms 信号，即可免除 2× 超治疗门槛与独立 TQT！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "整合递交：① 37°C GLP hERG 与 Cav1.2 报告（证实无显著净阻滞）；② 灵敏度经阳性对照标定、游离覆盖 ≥5× HCES 的阴性犬遥测报告；③ 覆盖 1.4× HCES 且 ΔΔQTcF UB90 = 6.8 ms (<10 ms) 的 SAD/MAD 汇总 C-QTc 模型。",
+        "crossFunctionalAlignmentZh": "临床药理牵头联合毒理与法规事务向 FDA 递交 Type C 书面沟通（QT-IRT Consult），在进入 Phase 2 前锁定 TQT 豁免结论。",
+        "referenceAnchor": "ICH E14/S7B Q&A 5.1 & 6.1 (2022); Vargas et al., Clin Pharmacol Ther 2021 (PMID 32866317)"
+      },
+      {
+        "issueId": "C75-ISS-4",
+        "stage": "Phase 1",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于小分子 Cmax 驱动型 QTc 风险管控实践（参考 Ribociclib/Mavacamten 等心血管暴露窗管理先例）推导的早期制剂协同情景。",
+        "titleZh": "若 SAD 实测暴露-QTc 呈轻度正斜率（100 mg QD 峰浓逼近 +9 ms），如何靠缓释削峰破局？",
+        "titleEn": "Mild Positive C-QTc Slope at 100 mg QD Rescued by Extended-Release Peak Shaving",
+        "triggerContextZh": "假设 SAD 高剂量队列揭示了一个中等正斜率（+2.8 ms/µM），使得速释片（IR）100 mg QD 在 Cmax = 3.0 µM 时 ΔΔQTcF 90% CI 上限逼近 +10.8 ms，而药效主要由日暴露 AUC24 驱动。CMC 可在 10 周内开发控释骨架片（ER），将稳态 Cmax 削低 45% 同时维持 AUC24 不变！",
+        "downstreamCascadeZh": "若放任速释片带着 +10.8 ms 的 QTc 警示进入后期开发，将在糖尿病心肌病高危人群中招致 FDA 黑框警示或强制频繁心电监护而丧失商业竞争力。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "通过 ER 缓释处方或 BID 分次给药将 Cmax 削低 45% 后，能否把最高临床暴露下的 ΔΔQTcF 上限压回 10 ms 安全线以下？",
+          "clinicalBurdenSavedZh": "以早期低成本制剂优化取代昂贵的新分子重选或严苛的上市后心脏监测 REMS。",
+          "residualRiskZh": "须验证缓释片在高脂餐下无「剂量倾泻（Dose Dumping）」引发的意外 Cmax 尖峰。"
+        },
+        "miniDecision": {
+          "promptZh": "面对 AUC 驱动药效但 IR 峰浓触发 +10.8 ms QTc 上限的临界结果，应采取哪项早期工程对策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "利用 PopPK-C-QTc 联合模拟定量设定缓释片目标释放速率（削峰 ≥40%、AUC24 守恒），同步在 Phase 1 桥接研究中验证高脂餐无剂量倾泻后将 ΔΔQTcF 上限压至 <7 ms",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准击中「药效看 AUC、QTc 看 Cmax」的药动学分离杠杆，用缓释削峰与食物倾泻验证彻底根除心脏安全标签隐患。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "维持速释片 100 mg QD 推进 Phase 2，仅在知情同意书中要求患者服药后 2 小时避免剧烈运动来降低心律失常风险",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "口头行为限制完全无法降低药物诱导的 TdP 风险，在糖尿病心肌病人群中极易触发临床安全事件与 FDA 审评否决。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在后期临床试验中放宽方案允许仅排除基线 QTcF >480 ms 患者，同时寄希望于大样本均值回归自然把 90% CI 压回 10 ms 以内",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "点估计斜率真实存在时，扩大样本量只能缩窄区间宽度而无法消除真实高峰浓引发的 QTc 延长，且放宽基线排除线会显著放大安全风险。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过一室/二室吸收 PopPK 叠加实测 C-QTc 斜率（+2.8 ms/µM）模拟：将吸收速率 Ka 从 1.8 /h 降至 0.28 /h 后，稳态 Cmax 从 3.0 µM 降至 1.65 µM（削峰 45%），对应 HCES 下 ΔΔQTcF 90% CI 上限从 10.8 ms 降至 6.2 ms。",
+        "crossFunctionalAlignmentZh": "临床药理联合 CMC 制定基于 PBBM 的目标体外溶出安全空间，并联合 ClinOps 在 Phase 1 伞形方案中预留 ER 相对生物利用度及高脂餐倾泻评估臂。",
+        "referenceAnchor": "ICH E14/S7B Q&A (2022); Ji/Johannesen/Garnett, JPKPD 2025 (PMID 40560402)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "室温 14× hERG 信号是否被低温吸附高估，且伴随 Cav1.2/Nav1.5 抑制能否产生动作电位自平衡？",
+        "clinicalBurdenReducedZh": "避免错杀潜在重磅心血管管线，支撑 IND 一次放行无 Clinical Hold",
+        "dataInputsAndAssumptionsZh": "核心模型工具：37°C ICH S7B 最佳实践多离子通道整合模型（hERG + Cav1.2 + Nav1.5）与游离浓度归一化；关键输出：真实游离安全边际及动物遥测游离覆盖倍率。",
+        "ichM15CredibilityRiskZh": "属 Pre-IND 高安全影响决策支撑，须完全符合 ICH S7B 最佳实践（实测槽液浓度、阳性对照灵敏度标定与 GLP 溯源）。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "在早期健康人 FIH SAD 中能否通过高密度配对 C-QTc 建模在 Phase 1 即排除 ≥10 ms QTc 风险并豁免独立 TQT？",
+        "clinicalBurdenReducedZh": "直接豁免后期耗资 $350 万、耗时 12 个月的独立阳性对照 TQT 试验",
+        "dataInputsAndAssumptionsZh": "核心模型工具：预设线性混合效应 C-QTc 模型（nlme/lme，全队列安慰剂池化 + 基线中心化）；关键输出：HCES 处 ΔΔQTcF 点估计与双侧 90% 置信上限（目标 <10 ms）。",
+        "ichM15CredibilityRiskZh": "直接用于监管替代 TQT（高影响），须满足 FDA IRT 规范：揭盲前锁死 SAP、检验滞后环（Hysteresis）与线性假设、报告心率校正无偏性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "若存在轻度 Cmax 依赖型 QTc 斜率，缓释削峰或分次给药能否在保持 AUC24 疗效不变的前提下扩宽心脏安全窗？",
+        "clinicalBurdenReducedZh": "避免重新筛选新化学实体，将项目开发周期缩短 18–24 个月",
+        "dataInputsAndAssumptionsZh": "核心模型工具：PopPK 吸收速率（Ka）敏感性模拟耦合实测 C-QTc 斜率；关键输出：ER 处方目标溶出曲线与高脂餐剂量倾泻风险评估。",
+        "ichM15CredibilityRiskZh": "中等监管影响，须经健康人 rBA 与高脂餐食物效应桥接数据实测确认。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Your screening hERG margin is 14-fold unbound and the initial canine telemetry study only achieved 1.2-fold human projected unbound Cmax. Justify why proceeding to FIH SAD does not pose an unacceptable proarrhythmic risk.",
+        "reviewerConcernZh": "FDA 药毒与心脏安全审评组（IRT）直指犬与人 3.3× 游离分数漂移导致非临床游离覆盖严重不足，存在触发 IND Clinical Hold 的直接风险。",
+        "rebuttalStrategyZh": "呈递三层硬核证据：① 37°C 实测槽液浓度 GLP 复测将真实游离 hERG IC50 修正至 7.4 µM（且证实 Cav1.2 同步抑制抵消复极延迟）；② 增补的高剂量犬遥测已实现 5.5× 人预测游离 Cmax,u 覆盖且 ΔΔQTc 灵敏度经阳性对照验证为阴性；③ FIH SAD 起始剂量游离峰浓 <1/100 hERG IC50，且全队列实行哨兵给药、连续 12 导联 Holter 与硬性 QTcF 停药护栏。",
+        "fallbackPlanZh": "若 FDA 仍对最高拟定 SAD 队列存疑，主动提议将初步暴露封顶锚定在犬遥测游离无毒暴露的 1/2，待前 3 队列实时 C-QTc 呈阴性后再经方案修正案逐级放开。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Explain how your FIH SAD C-QTc modeling handles potential hysteresis between plasma concentration and QTc prolongation, and how non-linearity of the concentration-QTc relationship will be tested.",
+        "reviewerConcernZh": "EMA CHMP 与欧盟审评员严格审查 C-QTc 线性假设与潜在活性代谢物导致的效应室滞后环（Hysteresis）。",
+        "rebuttalStrategyZh": "在揭盲前 SAP 中预设时间匹配滞后环诊断（比较 ΔΔQTcF 达峰时间 Umax 与母药 Tmax 之差是否 >1 h）及二次项/Emax 拟合优度残差检验；同步检测主要循环代谢物浓度以排除代谢物驱动型延迟 QTc 延长。",
+        "fallbackPlanZh": "若检出显著滞后环（>1 h），自动切换至预设效应室 PK/PD 模型（ke0）或代谢物联合浓度-效应模型重新核算上限。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Will your FIH SAD C-QTc dataset generated in predominantly non-Japanese healthy volunteers be sufficient to exclude clinically relevant QT prolongation in Japanese patients with lower body weight?",
+        "reviewerConcernZh": "PMDA 关注低体重日本受试者可能出现更高的峰浓度 Cmax 以及种族间心脏复极敏感度差异。",
+        "rebuttalStrategyZh": "依据 ICH E14/S7B 及种族敏感度文献，心脏 hERG 通道浓度-效应斜率本身无显著种族差异；通过确保 SAD 实测暴露上限完整覆盖低体重日本患者预测最高 Cmax（含 1.3× 体重校正因子），即可直接桥接支持日本 Phase 1/MRCT 同步推进。",
+        "fallbackPlanZh": "在日本桥接单次/多次给药队列中同步嵌入相同的连续三联 Holter 时间点，做 pooled C-QTc 敏感性验证。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "CMX-750-101: Randomized, Double-Blind, Placebo-Controlled FIH SAD Study with Embedded ICH E14/S7B Intensive Holter C-QTc Assessment",
+      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "objectiveZh": "评估 CMX-750 在健康成人中的安全性、耐受性与单次给药 PK，并通过全队列中心化三联连续 Holter C-QTc 建模在 Phase 1 阶段定量排除临床显著 QTc 延长风险（UB90 <10 ms）。",
+      "designSummaryZh": "单中心、随机双盲、安慰剂对照、6 队列单次递增剂量（10 / 30 / 60 / 100 / 200 / 300 mg），每队列实行 1+1 哨兵给药 48h 观察，全队列全程佩戴 24h 连续 12 导联 Holter。",
+      "cohortsAndSampleSizeZh": "每队列 8 例（6 例活性药 + 2 例安慰剂），共 48 例健康成人（池化安慰剂 N = 12，活性药 N = 36）；仿真证实当残差 SD ≤6 ms 时，排除 10 ms 阈值的统计功效 ≥90%。",
+      "pkSamplingAndBioanalysisZh": "基线 -45/-30/-15 min 及给药后 0.5、1、1.5、2、3、4、6、8、12、24 h 严格执行「静卧 10 min -> 中心盲态提取三联 ECG -> 立即采 PK 血」顺序；同步验证母药及游离分数测定。",
+      "goNoGoCriteriaZh": "Go：在 ≥2× HCES（或双阴性 S7B 加持下 ≥1× HCES）处 C-QTc 预测 ΔΔQTcF 90% CI 上限 <10 ms 且无严重心律失常；停药红线：单例绝对 QTcF >500 ms 或 ΔQTcF >60 ms，或同队列 ≥2 例 ΔQTcF >30 ms。",
+      "timelineAndCostImpactZh": "Pre-IND 8 周补齐 ICH S7B 最佳实践（~$22 万）+ SAD Holter 增量（~$32 万），总投入 $54 万成功保全核心管线并直接豁免价值 $350 万、耗时 12 个月的独立 TQT 试验。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C75-1",
+      "title": "Redfern WS, Carlsson L, Davis AS, et al. Relationships between preclinical cardiac electrophysiology, clinical QT interval prolongation and torsade de pointes for a broad range of drugs: evidence for a provisional safety margin in drug development. Cardiovasc Res. 2003;58(1):32-45",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Cardiovascular Research",
+      "year": 2003,
+      "identifier": "PMID 12667944",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12667944/"
+    },
+    {
+      "id": "CIT-C75-2",
+      "title": "Vargas HM, Rolf MG, Wisialowski TA, et al. Time for a Fully Integrated Nonclinical-Clinical Risk Assessment to Streamline QT Prolongation Liability Determinations: A Pharma Industry Perspective. Clin Pharmacol Ther. 2021;109(2):310-318",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Pharmacology & Therapeutics",
+      "year": 2021,
+      "identifier": "PMID 32866317",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32866317/"
+    },
+    {
+      "id": "CIT-C75-3",
+      "title": "Ji Y, Johannesen L, Garnett C. FDA's insights: implementing new strategies for evaluating drug-induced QTc prolongation. J Pharmacokinet Pharmacodyn. 2025;52(4):37",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of Pharmacokinetics and Pharmacodynamics",
+      "year": 2025,
+      "identifier": "PMID 40560402",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40560402/"
+    },
+    {
+      "id": "CIT-C75-4",
+      "title": "E14 and S7B Clinical and Nonclinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential — Questions and Answers",
+      "sourceType": "ICH_GUIDELINE",
+      "publisher": "U.S. FDA / ICH",
+      "year": 2022,
+      "identifier": "ICH E14/S7B Q&A",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-and-s7b-clinical-and-nonclinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}

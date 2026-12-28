@@ -228,7 +228,7 @@ export const App: React.FC = () => {
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">
-            v8.0 · {LIBRARY_COUNTS.cases} Cases · 36 Simulators · War Room v4.0 · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
+            v9.0 · {LIBRARY_COUNTS.cases} Cases (43 FIH) · 40 Simulators · War Room v4.0 · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
           </span>
         </div>
       </footer>

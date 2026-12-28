@@ -140,7 +140,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               Structured Case Curriculum · 全 {CASE_SUMMARIES.length} 课分类课程库
             </div>
             <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
-              分类实战案例目录（9 大专题路线 · 6 研发阶段 · 7 药物模态）
+              分类实战案例目录（12 大专题路线 · 6 研发阶段 · 7 药物模态）
             </h1>
             <p className="mt-1 text-xs text-[#5f6368]">
               全部 {CASE_SUMMARIES.length} 个旗舰案例均通过独立事实核查官审查（Verified），覆盖小分子、PROTAC、共价抑制剂、环肽、单抗、FcRn、生物类似药、ADC、CD3 双抗、β/α 核药、siRNA、鞘内 ASO、mRNA-LNP、CRISPR 与 CAR-T/AAV。
@@ -150,7 +150,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
           <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f0f4f9] p-1">
             {(
               [
-                { id: 'TRACK', label: '按 9 大专题' },
+                { id: 'TRACK', label: '按 12 大专题' },
                 { id: 'PHASE', label: '按 6 阶段' },
                 { id: 'MODALITY', label: '按 7 模态' },
                 { id: 'TA', label: '按治疗领域' },

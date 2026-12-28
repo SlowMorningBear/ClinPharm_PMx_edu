@@ -1,0 +1,556 @@
+{
+  "id": "C73",
+  "order": 73,
+  "wave": 13,
+  "titleZh": "BCS II/IV 低溶解度分子 FIH 亚比例吸收平台（β < 0.65）与 SDD/LBF 早期使能制剂爬坡危机",
+  "titleEn": "BCS Class II/IV Subproportional Exposure Plateau (β < 0.65) in FIH Escalation: Early SDD/LBF Enabling Formulation & Food-Effect Bridging Crisis",
+  "subtitleZh": "肿瘤 BCS IIb 难溶性口服靶向药 ONC-730 用传统「药粉装胶囊（PIC）」推进 FIH 爬坡，剂量从 100 mg 一路狂加到 800 mg，暴露幂指数竟跌至 β = 0.52 撞死在溶解度吸收天花板（仅达目标靶点 IC90 的一半！），偏偏高脂餐又令暴露暴涨 4.2 倍！继续吃 12 粒巨型胶囊既达不到药效又潜藏餐食过量地雷——如何借喷雾干燥无定形分散体（SDD）与 PBBM 嵌套桥接绝地翻盘？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Oncology",
+  "functionalGroups": [
+    "CMC / Biopharmaceutics",
+    "Clinical Development (MD)",
+    "Preclinical / DMPK / Tox",
+    "Regulatory Affairs / FDA"
+  ],
+  "tags": [
+    "BCS IIb / DCS IIb",
+    "Subproportional PK",
+    "Spray-Dried Dispersion",
+    "Lipid-Based Formulation",
+    "Food Effect",
+    "PBBM Absorption"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的肿瘤 BCS IIb 低溶解度小分子 ONC-730 及其 FIH 亚比例吸收平台与 SDD 使能制剂桥接危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 BCS 生物药剂学分类理论（Amidon et al., Pharm Res 1995, PMID 7617530）、DCS 可开发性分类（Butler & Dressman, J Pharm Sci 2010, PMID 20821390）、无定形固体分散体 SDD 性能评估（Newman et al., J Pharm Sci 2012, PMID 22213468）、脂质制剂分类系统 LFCS（Pouton, Eur J Pharm Sci 2006, PMID 16815001）及 FDA 2022 生物利用度/食物效应终稿指南均为已验证真实文献与官方监管文件。",
+  "learningObjectivesZh": [
+    "精准区分 DCS IIa（溶出速率受限，微粉化即可解决）与 DCS IIb（平衡溶解度受限，必须依赖 SDD 无定形固体分散体或 LBF 脂质过饱和使能制剂），并读懂 FIH 爬坡中幂指数 β < 0.65 亚比例平台的生物药剂学病根。",
+    "掌握「高脂餐 4.2 倍正食物效应 + 溶解度吸收平台 + 高片荷（800 mg 吞服 8–12 粒胶囊）」的连锁风险：在空腹与随餐患者间制造剧烈暴露鸿沟，既可能令空腹患者无效，又会在高脂餐患者中击穿安全上限。",
+    "学会联合 CMC 生物药剂学团队运用机械吸收 PBBM 与 FIH 内嵌式「SDD 相对生物利用度（rBA）+ 低脂/高脂食物效应」桥接队列，一举打破吸收平台、削平食物效应、压低片荷并精准对接 FDA Project Optimus。"
+  ],
+  "act1Trigger": {
+    "artifactType": "TEAM_DECK",
+    "sender": "VP Oncology Clinical Development & Head of Biopharmaceutics",
+    "recipient": "Principal Clinical Pharmacologist, CMC Formulation Lead, Regulatory Strategy Director",
+    "subject": "FIH COHORT 5 CRISIS — ONC-730 Powder-in-Capsule (PIC) Hits Solubility Plateau at 400–800 mg (Power β = 0.52, Only 50% Target AUC) While High-Fat Meal Causes 4.2x Exposure Spike!",
+    "timestamp": "Mon 1:45 PM EST • Oncology FIH SRC & Formulation Strategy Meeting",
+    "urgencyTag": "Absorption Plateau Crisis",
+    "bodyEn": "Team,\n\nWe just unblinded Cohort 5 (800 mg QD fasted) of our ONC-730 FIH trial (oral BCS Class II / DCS Class IIb small-molecule kinase inhibitor, FaSSIF solubility = 4 ug/mL, Dose Number Do = 40 at 400 mg, formulated as fast-to-clinic crystalline Powder-in-Capsule, PIC):\n\n- Exposure has flatlined! Going from 100 -> 200 -> 400 -> 800 mg fasted produced a subproportional power-model exponent of beta = 0.52 (doubling from 400 mg to 800 mg only increased AUC by 22%, while patients had to swallow EIGHT 100-mg capsules!).\n- At 800 mg fasted, geometric mean steady-state AUC is still only 55% of our predicted tumor-regression target exposure (IC90), and inter-subject PK CV% exploded to 78%!\n- Even trickier: our sentinel food-effect arm at 200 mg showed a 4.2x AUC jump with a high-fat meal (2.6x with low-fat meal), confirming massive solubility-limited absorption!\n\nClinical wants to just keep escalating crystalline PIC to 1,600 mg fasted (16 capsules/day!) OR blindly tell patients to take 400 mg PIC with a high-fat breakfast. Meanwhile, CMC has a prototype HPMCAS Spray-Dried Dispersion (SDD) tablet ready that showed 2.8x higher bioavailability and near-flat food effect (1.25x) in pentagastrin-treated dogs. How should Clinical Pharmacology rescue this FIH program?",
+    "walkthroughZh": "肿瘤口服新药 ONC-730 为了赶进度抢 IND，FIH 用了最省事的晶型「药粉装胶囊（PIC）」，爬到 Cohort 5（800 mg 空腹）彻底撞墙！由于分子在模拟肠液（FaSSIF）中溶解度低至 4 µg/mL（典型 DCS IIb 溶解度受限分子），剂量从 100 翻到 800 mg 的暴露幂指数跌到 β = 0.52——从 400 mg 翻倍到 800 mg（患者一口气吞 8 粒巨型胶囊！）AUC 竟只涨了可怜的 22%，离肿瘤退缩靶标还差近一半，人群变异更飙到 78%！同时 200 mg 探路食物效应组测出高脂餐把暴露猛拉 4.2 倍！临床团队有人想硬塞 16 粒胶囊冲 1600 mg，也有人想图省事让晚期肿瘤患者天天顿顿配高脂大餐吞晶型胶囊——而 CMC 手里握着犬试验生物利用度暴增 2.8 倍、几乎抹平食物效应的 HPMCAS 无定形喷干分散体（SDD）原型片！临床药理必须果断拍板破局！",
+    "assetProfile": [
+      {
+        "label": "Asset & Biopharmaceutics Class",
+        "value": "ONC-730 (Oral Oncology Small Molecule; DCS Class IIb Solubility-Limited, FaSSIF = 4 µg/mL, Do = 40)"
+      },
+      {
+        "label": "Current FIH Crystalline PIC Plateau",
+        "value": "100 -> 800 mg Power β = 0.52 (400 -> 800 mg Only +22% AUC; 8 Capsules/Day; CV% = 78%)"
+      },
+      {
+        "label": "Efficacy Exposure Deficit",
+        "value": "800 mg Fasted Reaches Only 55% of Preclinical Tumor Regression Target AUC (IC90)"
+      },
+      {
+        "label": "Massive Positive Food Effect",
+        "value": "Crystalline PIC 200 mg: Low-Fat Meal = 2.6× AUC • High-Fat Meal = 4.2× AUC (Safety Ceiling = 4.5×)"
+      },
+      {
+        "label": "CMC Enabling Candidate",
+        "value": "HPMCAS Spray-Dried Dispersion (SDD) Tablet: 2.8× rBA & 1.25× Flat Food Effect in Dogs"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "FDA 2022 BA & Food-Effect Final Guidances + FDA PBBM Draft (2020) + Project Optimus"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对晶型 PIC 胶囊在 800 mg 撞上溶解度吸收天花板（β = 0.52、仅达 55% 靶标暴露）且高脂餐激增 4.2 倍暴露的困局，临床药理应联合 CMC 与临床团队执行哪一项最优解？",
+    "stakeholders": [
+      {
+        "group": "CMC / Biopharmaceutics",
+        "personaTitle": "VP CMC & Formulation Sciences",
+        "quoteEn": "Crystalline micronization won't fix a DCS Class IIb solubility wall — the gut lumen is saturated! Our HPMCAS SDD amorphous tablet maintains supersaturation for 3 hours in FaSSIF, boosts exposure ~2.5–3x, cuts pill burden from 8 capsules to 2 tablets, and slashes the 4.2x food effect down to ~1.3x. We can deliver GMP clinical supply in 12 weeks.",
+        "subtextZh": "CMC 制剂 VP 胸有成竹，但需要临床药理用定量桥接方案证明花 12 周切入 SDD 远比拿晶型胶囊硬耗快且稳。",
+        "validConcernZh": "若一直拖到 Phase 2/3 再换 SDD 商业片，不仅前期剂量探索数据全部作废，还将面临灾难性晚期桥接延期。",
+        "blindSpotZh": "犬中 2.8× rBA 未必 1:1 等同人体实测倍数，必须由临床药理设计低剂量安全起步的「人体 rBA + 食物效应」嵌套桥接防线防止一上来超量！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP Oncology Clinical Development",
+        "quoteEn": "Switching formulations takes 12 weeks! What if we just tell patients to take 400 mg crystalline PIC with a high-fat breakfast right now so we hit target AUC tomorrow without waiting for CMC?",
+        "subtextZh": "肿瘤临床 VP 急于明天就看到肿瘤缩小（ORR），幻想靠「强制高脂早餐」把低溶解度缺陷当成免费助推器。",
+        "validConcernZh": "害怕暂停 12 周换制剂会拖慢 Phase 1 首次临床疗效读出节点。",
+        "blindSpotZh": "晚期实体瘤患者普遍恶心、厌食、进餐量极不稳定！依赖 4.2× 食物效应维持疗效意味着患者少吃两口饭暴露腰斩失控、多吃一顿油腻大餐又直逼 4.5× 安全红线，且极易引发 FDA Project Optimus 强烈质疑与商业竞争惨败！"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Senior Director Regulatory Strategy",
+        "quoteEn": "FDA's 2022 Food-Effect and BA guidances plus Project Optimus strongly discourage carrying a 4.2x meal-dependent, 78%-CV crystalline capsule into pivotal trials when an enabling formulation can fix exposure reliability early.",
+        "subtextZh": "法规总监指出越早换入类商业化使能制剂（SDD），Phase 1b/2 剂量优化与未来 NDA 桥接就越顺滑。",
+        "validConcernZh": "如果在 Phase 1b 用高变异晶型胶囊做完剂量优化，进 Phase 3 前再换 SDD 几乎必然触发大规模 BE/临床桥接返工。",
+        "blindSpotZh": "需确认切入 SDD 时的健康人/患者首桥接剂量如何确保零过量毒性风险。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：停止向 1,600 mg 晶型 PIC 无效爬坡，启动 12 周切入 HPMCAS SDD 使能片，先在健康人 100 mg 低剂量完成 rBA 与食物效应桥接实测增效比，再以 200–300 mg SDD 重开患者爬坡直通 Optimus",
+        "summaryZh": "兼顾科学、速度与商业终局的教科书级早切使能制剂决策：① 认清 DCS IIb 溶解度上限（Do=40）靠硬吞 16 粒晶型胶囊绝无出路；② 立即并行推进 HPMCAS SDD 无定形固体分散体，仅用 12 周即可把药片数从 8–16 粒砍至 1–2 片、把人群变异从 78% 压低至 ~30%、并把 4.2× 食物效应削平至无进餐限制（~1.2–1.4×）；③ 先在健康人中以低安全剂量（如 100 mg SDD vs 200 mg PIC，严格留出 3× 增效安全缓冲）实测人体精确 rBA 与低/高脂餐效应，再用实测 rBA 精准衔接患者爬坡突破 100% 靶点 IC90 暴露，一步到位锁定近商业化制剂！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完美契合 FDA 2022 BA/食物效应双终稿、FDA PBBM 指南及 Project Optimus 早期制剂定型原则，免除 Phase 2/3 晚期换型大规模桥接返工。",
+        "scientificCritiqueZh": "直击 DCS IIb 平衡溶解度受限根源，以无定形过饱和（SDD）打破吸收平台，同时通过低剂量先行 rBA 桥接防范犬-人增效倍数外推超量风险。",
+        "crossFunctionalImpactZh": "虽然在 Phase 1 中段花 12 周切入 SDD，却帮 Phase 1b/2 迅速达成清晰靶点暴露与更高 ORR，净省后期 12–18 个月晚期剂型桥接周期并彻底赢下商业患者依从性！"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采纳临床建议不更换晶型制剂，直接将 PIC 胶囊从 800 mg 继续向 1,200 mg 与 1,600 mg 空腹爬坡（每日吞服 12–16 粒胶囊），并同时让受试者早晚分次空腹服药以强行凑够目标靶点暴露",
+        "summaryZh": "硬扛溶解度饱和天花板，让晚期癌症患者每天吞下十余粒巨型胶囊换取微乎其微的暴露增量。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "由于肠腔已被晶型药物完全饱和（β = 0.52），剂量再翻倍至 1,600 mg 暴露增量微弱且大量未吸收药粉滞留肠道诱发严重胃肠腹泻与恶心；一旦患者偶尔误食进餐更会引发 4 倍暴露剧震酿成严重 DLT！",
+        "scientificCritiqueZh": "违背 DCS IIb 基本热力学溶解规律（饱和浓度上限无法靠机械堆药量突破），纯属浪费患者与临床资源。",
+        "crossFunctionalImpactZh": "临床依从性崩溃、API 消耗暴增 5 倍，且最终仍被迫在 Phase 2 返工重做使能制剂浪费一整年。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：放弃 SDD 使能制剂开发，直接把 400 mg 晶型 PIC 胶囊强制绑定「随 FDA 标准高脂高热量早餐（800–1000 kcal）服用」作为全线 Phase 1b/2/3 与未来商业说明书的永久给药方式",
+        "summaryZh": "试图把 4.2× 高脂餐食物效应永久当成免费增溶器，忽视肿瘤患者进餐能力与低脂/高脂餐间巨大暴露落差。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "4.2× 高脂餐放大已贴近 4.5× 安全上限（极易击穿红线），而肿瘤患者日常仅吃清淡低脂餐（2.6×）或因化疗恶心无法进食（1.0×），导致同一剂量下暴露剧烈震荡 4 倍；FDA 2022 食物效应指南与 Project Optimus 强烈不鼓励用如此剧烈的进餐依赖替代合理制剂优化。",
+        "scientificCritiqueZh": "若未将低脂与高脂餐暴露同时锚定在安全有效窗内（参考 Venclexta 随常规餐而非强迫高脂餐的成功条件），硬绑高脂餐只会在真实世界制造严重的疗效/毒性失控。",
+        "crossFunctionalImpactZh": "即便勉强推进，未来上市后也将被可空腹/随餐自由服用的竞品碾压，商业价值大打折扣。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：立即把 CMC 原型 HPMCAS SDD 片直接按 1:1 原剂量（800 mg SDD 片）替入患者 Cohort 6 继续爬坡，跳过低剂量健康人或患者 rBA 桥接试验与食物效应核查以全力抢回 12 周研发工期",
+        "summaryZh": "明知 SDD 在犬中增效 2.8 倍，却不做降剂桥接直接把 800 mg SDD 塞给肿瘤患者，极其危险。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "800 mg SDD 若在人体实现 2.5–3.5 倍相对生物利用度，等效于把患者瞬间推入 2,000–2,800 mg PIC 暴露（直冲安全上限上方），极大概率引发致命 Grade 4/5 毒性并遭 FDA 紧急 Clinical Hold！",
+        "scientificCritiqueZh": "严重违背 FDA 2022 生物利用度桥接指南：使能制剂切入临床必须按预期最大增效比折减起始剂量（通常降回原剂量的 1/4–1/3）先完成 rBA 标定。",
+        "crossFunctionalImpactZh": "原本可以立功的 SDD 制剂会因鲁莽切入酿成严重安全事件而背黑锅，直接毁掉整个项目。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "food_formulation_rba",
+    "simulatorTitleZh": "使能制剂（SDD/商业片）相对生物利用度 rBA 与低/高脂食物效应耦合治疗窗评估引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：复现 ONC-730 晶型 PIC 胶囊 4.2× 高脂餐危机——看它如何同时陷入「空腹低效 + 高脂餐击穿安全线」绝境！",
+        "instructionZh": "将滑块调至「商业片有效相对暴露 = 1.15×」（近似晶型高剂量平台）、「低脂餐暴露倍数 = 2.6×」、「高脂餐暴露倍数 = 4.2×」、「最低有效暴露底线 = 1.8×」、「最高安全暴露上限 = 4.5×」。观察柱状图与顶部 KPI 卡片：空腹暴露惨跌在药效底线（1.8×）之下，而高脂餐暴露高达 4.83× 直接冲破安全红线（4.5×），触发红色「超出治疗窗：需降剂或改制剂！」警报！",
+        "takeawayZh": "对于高正食物效应的 DCS IIb 晶型胶囊，既不能空腹吃（达不到药效底线），又不敢随高脂餐吃（一吃就击穿安全上限），唯一治本之道就是用使能制剂（SDD）抬高空腹基线并削平食物效应！"
+      },
+      {
+        "title": "实验 2：切换至 HPMCAS SDD 使能片剂（2.4× 空腹 rBA + 1.25× 平坦食物效应），见证「无进餐限制」绿色通关！",
+        "instructionZh": "将「商业片有效相对暴露」设为 2.2×（对应降剂后的 SDD 有效暴露）、「低脂餐暴露倍数」调至 1.15×、「高脂餐暴露倍数」调至 1.30×，保持药效底线 1.8× 与安全上限 4.5× 不变。观察全部 3 个使能片状态（空腹、低脂餐、高脂餐）全部变成翡翠绿稳稳落入治疗窗内，策略标签瞬间切换为「无进餐限制（空腹/随餐皆可）」！",
+        "takeawayZh": "优秀的早期 SDD 使能制剂一箭三雕：打破空腹溶解度平台、把 4.2× 剧烈食物效应削平至 1.3×、并把每日片荷从 8 粒降至 2 片，直接赋予产品「空腹/随餐皆可」的顶级商业标签！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "BCS/DCS 剂量数（Do）与亚比例吸收幂模型诊断方程（Amidon 1995 / Butler & Dressman 2010）",
+        "latex": "D_o = \\frac{M_0 / V_0}{C_{s,\\text{FaSSIF}}}, \\qquad \\text{AUC} = \\alpha \\cdot \\text{Dose}^{\\beta} \\quad (\\beta < 0.65 \\implies \\text{Solubility-Limited Plateau})",
+        "variablesZh": [
+          "M_0：单次给药剂量（如 400–800 mg）；V_0：DCS 胃肠道有效吸收水体积（小肠约 500 mL，经典 BCS 取 250 mL）",
+          "C_{s,\\text{FaSSIF}}：空腹模拟肠液平衡溶解度（本案 4 µg/mL = 0.004 mg/mL，算出 400 mg 时 D_o = 200 远超 1.0，属典型 DCS IIb 溶解度受限！）",
+          "\\beta：剂量比例幂指数；当 β 远低于 1.0（本案 0.52）且进食胆汁胶束可将其大幅拉升至 4.2× 时，铁证指向溶解度受限平台"
+        ],
+        "interpretationZh": "一旦 DCS 剂量数 D_o 远大于 1 且渗透率高（Peff 高），单纯微粉化减小粒径无法改变平衡溶解度上限，必须借助无定形 SDD 或脂质 LBF 产生动力学过饱和（Spring-and-Parachute）才能打破 β < 0.65 平台。"
+      },
+      {
+        "title": "SDD 使能制剂安全切入桥接剂量与餐食耦合暴露窗口方程",
+        "latex": "D_{\\text{SDD,bridge}} \\le \\frac{D_{\\text{PIC,safe}}}{\\text{rBA}_{\\text{max,pred}}}, \\qquad \\text{Exposure}_{\\text{state}} = \\text{rBA}_{\\text{SDD/PIC}} \\cdot F_{\\text{meal,SDD}} \\in \\left[E_{\\text{eff,floor}},\\; E_{\\text{safe,cap}}\\right]",
+        "variablesZh": [
+          "\\text{rBA}_{\\text{max,pred}}：由犬试验与体外 FaSSIF 过饱和溶出/PBBM 预估的 SDD 最大相对生物利用度上限（如 3.0–3.5×）",
+          "D_{\\text{SDD,bridge}}：切入人体 rBA 桥接的保守起始剂量（如 100 mg SDD 对比 200–400 mg PIC），确保即使增效 3.5× 也绝对安全",
+          "F_{\\text{meal,SDD}}：无定形 SDD 在肠腔已充分过饱和，对胆汁酸增溶的依赖大降，从而将食物效应从 4.2× 压平至 ~1.25×"
+        ],
+        "interpretationZh": "通过把 SDD 的空腹增效倍数与餐食放大倍数联合卡进药效底线与安全上限之间，临床药理师能在进入 Phase 2 前一次性确立最佳商业片规格与无进餐限制标签。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "FIH 亚比例幂模型诊断（β = 0.52）与 SDD 使能片桥接安全窗口测算 R 脚本",
+        "code": "# ONC-730 Subproportional Plateau Diagnosis & SDD Formulation Bridge Modeling\ndoses_pic <- c(100, 200, 400, 800)\nauc_pic   <- c(185, 270, 385, 470) # Observed fasted PIC geometric mean AUC (ng*hr/mL)\ntarget_auc <- 850                  # Target tumor-regression IC90 AUC\nsafety_cap <- 1600                 # GLP NOAEL / Tolerability exposure cap\n\n# 1. Fit Power Model: log(AUC) = alpha + beta * log(Dose)\nfit_pow <- lm(log(auc_pic) ~ log(doses_pic))\nbeta_est <- coef(fit_pow)[2]\ncat(sprintf('Crystalline PIC Power Exponent beta = %.2f (< 0.65: Severe Solubility Plateau!)\\n', beta_est))\n\n# 2. Evaluate SDD Enabling Tablet (predicted rBA = 2.6x vs PIC; Food Effect flattened to 1.25x)\nrba_sdd  <- 2.6\nfe_sdd_low <- 1.15\nfe_sdd_hi  <- 1.28\n\nsdd_doses <- c(100, 200, 300)\nfor (d in sdd_doses) {\n  # Linearized exposure under amorphous supersaturation (beta ~ 0.95)\n  auc_fasted <- (185 * (d / 100)^0.95) * rba_sdd\n  auc_lowfat <- auc_fasted * fe_sdd_low\n  auc_hifat  <- auc_fasted * fe_sdd_hi\n  in_win <- (auc_fasted >= target_auc) & (auc_hifat <= safety_cap)\n  cat(sprintf('SDD %3d mg | Fasted: %4.0f | Low-Fat: %4.0f | High-Fat: %4.0f ng*h/mL | Food-Agnostic Window: %s\\n',\n              d, auc_fasted, auc_lowfat, auc_hifat, ifelse(in_win, 'PASS', 'OUT')))\n}",
+        "purposeZh": "拟合晶型 PIC 胶囊的亚比例幂指数 β = 0.52，并模拟不同剂量 HPMCAS SDD 片剂在空腹、低脂餐与高脂餐下全面落入 850–1600 ng·h/mL 治疗窗的黄金规格（200–250 mg）。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "临床药理果断叫停无意义的 1,600 mg 晶型 PIC 爬坡与高风险高脂餐捆绑企图，携手 CMC 仅用 12 周平滑切入 HPMCAS 无定形 SDD 使能片剂：先通过健康人 100 mg 低剂量交叉桥接（rBA + 低/高脂食物效应）证实人体生物利用度跃升 2.5 倍且食物效应从 4.2× 削平至 1.28×，随后以 200–300 mg SDD 片（仅 2 片/天！）在肿瘤患者中轻松突破 100% 靶点 IC90 暴露、将个体变异从 78% 压降至 32%，一步到位直通 FDA Project Optimus 随机双剂量优化。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：用 PBBM 确证 DCS IIb 吸收瓶颈并锁死 12 周 HPMCAS SDD 切换节点",
+        "detailZh": "联合生物药剂学团队利用 Cohort 1–5 实测亚比例 PK 与 200 mg 食物效应校准机械吸收 PBBM 模型，向管线委员会量化证明晶型胶囊永远无法稳定达标，拍板立项 GMP SDD 片剂并锁定 HPMCAS 聚合物抗重结晶稳定性。",
+        "deliverable": "PBBM Absorption Diagnosis & Enabling Formulation Transition Proposal"
+      },
+      {
+        "stepTitle": "第二步：开展低剂量安全起步的健康人「SDD vs PIC rBA + 食物效应」3 周期交叉桥接",
+        "detailZh": "为防犬-人增效倍数偏差造成超量，采用 100 mg SDD 空腹 vs 100 mg SDD 高脂餐 vs 200 mg PIC 空腹（N=18 健康成人）快速完成桥接，精确测定人体真实 rBA（2.5×）及削平后餐食比（1.28×）。",
+        "deliverable": "Clinical rBA & Food-Effect Bridging Study Report (SDD vs PIC)"
+      },
+      {
+        "stepTitle": "第三步：按实测 rBA 精准换算患者重开剂量，同步核查酸抑制剂（PPI）胃 pH 敏感性",
+        "detailZh": "以实测 2.5× rBA 换算等价暴露，患者队列从 200 mg SDD（2 片/日）起稳健上探至 300 mg SDD，并借助 HPMCAS 肠溶释放机制配合嵌套奥美拉唑组验证无显著 PPI 胃酸 DDI，直通 Project Optimus 扩展优化。",
+        "deliverable": "FIH Protocol Amendment (SDD Transition) & Project Optimus Dose Selection Dossier"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 生物药剂学（ONDP/DB）与肿瘤临床药理（OCP/DCPII）高度赞赏申办方在 Phase 1 早期即主动解决 DCS IIb 溶解度平台、高变异（78% CV）与剧烈食物效应（4.2×），而不是拖到 Phase 2b/3 之后再补救。只要递交低剂量安全桥接方案及 SDD 体外过饱和非漏槽溶出与物理稳定性（防无定形转晶）数据，FDA 对 Phase 1 内嵌 SDD 剂型切换通常持极度支持态度。",
+    "relatedPrecedentIds": [
+      "P15-VENETOCLAX-VENCLEXTA",
+      "P14-ABIRATERONE-ZYTIGA",
+      "P01-SOTORASIB"
+    ],
+    "relatedGuidanceIds": [
+      "G21-FDA-FOODEFFECT-2022",
+      "G26-FDA-BA-IND-NDA-2022",
+      "G45-FDA-PBBM-ORAL-2020",
+      "G03-FDA-OPTIMUS-2024"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "说服急于追求近期肿瘤缩小的肿瘤临床 VP 放弃「硬捆高脂早餐」，支持 12 周切换 SDD 片",
+        "whatToSayEn": "I know 12 weeks feels painful right now, but look at the math: 800 mg crystalline PIC only hits 55% of target AUC with 78% CV, and a 4.2x high-fat meal pushes patients right over our 4.5x safety ceiling. Cancer patients cannot reliably eat an 800-calorie high-fat breakfast every morning. Switching to our HPMCAS SDD tablet now gets us 100% target coverage in 2 food-agnostic tablets and saves 12–18 months of painful late-stage formulation bridging.",
+        "whyItWorksZh": "把「短期停 12 周」放在「肿瘤患者吃不下高脂餐导致 ORR 失败 + 后期补救损失 18 个月」的大账里对比，肿瘤 MD 立刻转而力挺！",
+        "pitfallToAvoidZh": "不要让肿瘤团队觉得 12 周只能干等——可同时继续随访现有已入组队列并利用这 12 周完成健康人 rBA 桥接与 PBBM 建模。"
+      },
+      {
+        "group": "CMC / Biopharmaceutics",
+        "objectiveZh": "与 CMC 协同锁死健康人低剂量安全桥接规格与无定形防转晶稳定性控制",
+        "whatToSayEn": "Your HPMCAS SDD prototype is our program's lifeline. Let's make sure the clinical GMP batch includes 50 mg and 100 mg tablet strengths so we can safely bridge at 100 mg in healthy volunteers (protecting against up to a 3.5x rBA jump) before dosing patients at 200–300 mg, and align our accelerated stability specs to rule out recrystallization.",
+        "whyItWorksZh": "既肯定 CMC 制剂攻关的决定性价值，又前瞻提出 50/100 mg 模块化规格需求防止桥接超量。",
+        "pitfallToAvoidZh": "切忌只让 CMC 压一种 300 mg 大规格 SDD 片，否则健康人安全桥接与后续减量调整将动弹不得。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "提前与 FDA 对齐 Phase 1 内嵌 SDD 剂型切换及未来 PBBM 溶出安全空间规划",
+        "whatToSayEn": "Per FDA's 2022 BA and Food-Effect guidances, bridging our SDD tablet via a low-dose healthy volunteer rBA/food-effect arm before expanding into Project Optimus randomized dose optimization gives us a clean, commercial-ready dosage form with flat food effect and ~30% PK variability.",
+        "whyItWorksZh": "完全踩中 FDA Project Optimus 与早期剂型优化的政策节拍，为后续加速审评铺平道路。",
+        "pitfallToAvoidZh": "切勿跳过低剂量 rBA 直接在患者中盲换高剂量 SDD，否则必触发 FDA 方案安全问询。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FIH Enabling Formulation (SDD) Transition & rBA/Food-Effect Bridging Strategy",
+      "templateType": "CMC-ClinPharm Joint Governance Memo",
+      "contentEn": "JOINT STRATEGY MEMO — ONC-730 TRANSITION FROM CRYSTALLINE PIC TO HPMCAS SDD TABLET\n\n1. Biopharmaceutic Diagnosis:\n   - Crystalline PIC (100–800 mg QD) exhibits DCS Class IIb solubility-limited absorption (FaSSIF = 4 ug/mL, power exponent beta = 0.52, CV% = 78%), reaching only 55% of target IC90 exposure at 8 capsules/day.\n   - High-fat meal increases PIC AUC by 4.2x (approaching 4.5x safety cap), precluding safe food-dependent dosing in oncology patients.\n\n2. Enabling Formulation Solution & Safe Clinical Bridge:\n   - Prototype HPMCAS SDD tablet delivers 2.8x exposure enhancement and flat 1.25x food effect in preclinical dog model.\n   - Bridging Study (N=18 Healthy Volunteers, 3-Period Crossover): 100 mg SDD Fasted vs 100 mg SDD High-Fat vs 200 mg PIC Fasted — conservative 100 mg SDD starting level guarantees safety up to 3.5x rBA.\n\n3. Oncology FIH Re-Entry & Project Optimus Alignment:\n   - Translate verified human rBA into 200–300 mg QD SDD patient cohorts (2 tablets/day, food-agnostic) to achieve >=100% target exposure with <=35% PK CV% prior to randomized Phase 1b dose optimization.",
+      "usageNotesZh": "在肿瘤早期管线治理会（Development Committee）上由临床药理与 CMC 联合签发，用于获批 12 周 SDD 临床批投产与健康人 rBA 桥接方案。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C73-ISS-1",
+        "stage": "Pre-IND / FIH",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "源自 Pouton (Eur J Pharm Sci 2006, PMID 16815001) 与 Newman et al. (J Pharm Sci 2012, PMID 22213468) 关于 SDD 无定形分散体 vs LBF 脂质制剂按理化特征（高熔点晶格能 vs 极高脂溶性 logP > 5）选型的行业准则。",
+        "titleZh": "如何科学抉择无定形固体分散体（SDD）vs 脂质制剂（LBF / SEDDS）？",
+        "titleEn": "Selecting Between Spray-Dried Dispersion (SDD) vs Lipid-Based Formulation (LBF) for DCS IIb",
+        "triggerContextZh": "对于难溶性分子，制剂团队同时提出了两条路线：一是 HPMCAS 喷雾干燥无定形固体分散体（SDD）压片，二是自微乳化脂质软胶囊（LBF Type IIIB）。ONC-730 熔点极高（Tm = 248°C，“砖尘”晶格能高）但脂溶性适中（logP = 3.2，在长/中链甘油三酯中溶解度仅 3 mg/mL）。团队需选定商业化可行性最高的唯一路线。",
+        "downstreamCascadeZh": "若把高熔点、低脂溶解度的「砖尘（Brick Dust）」分子错塞进脂质软胶囊（LBF），200 mg 剂量需要高达 65 mL 油脂（数十粒巨型软胶囊），完全无法成药！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Preclinical / DMPK / Tox",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "依据分子熔点（Tm = 248°C）、logP（3.2）与脂质/聚合物溶解度，SDD 与 LBF 哪条路径能以最小片荷稳定维持小肠过饱和？",
+          "clinicalBurdenSavedZh": "避免在注定超重载量的 LBF 软胶囊上浪费 4 个月处方筛选与毒理桥接成本。",
+          "residualRiskZh": "SDD 须重点监控高湿高热长期储存下的无定形重结晶（PXRD/DSC 追踪）与载药量上限（通常 25–40% DL）。"
+        },
+        "miniDecision": {
+          "promptZh": "面对高熔点（Tm = 248°C）、中等脂溶性（logP = 3.2、油脂溶解度仅 3 mg/mL）的「砖尘型」ONC-730，应优先选定哪种使能制剂路线？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "优先开发 LBF 自微乳化脂质软胶囊，因为所有 BCS II 难溶性药物都最适合用油脂溶解",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "LBF（Pouton LFCS）仅适用于「油滴型（Grease Ball，logP > 4.5、油脂溶解度高 >50 mg/mL）」分子；对油脂溶解度仅 3 mg/mL 的高熔点砖尘分子，LBF 根本装不下 200 mg 治疗剂量！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "果断选定 HPMCAS 聚合物无定形喷干分散体（SDD）压片路线：彻底瓦解 248°C 高晶格能并借助聚合物防析出（Spring-and-Parachute），以 25–33% 载药量实现 2 片/天商业规格，并同步建立 PXRD 防转晶稳定性监控",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "高熔点砖尘分子（Brick Dust）是无定形 SDD 的绝对主场！打破晶格能后肠腔溶出度可瞬时跃升 10–30 倍且固体片剂商业化成本远低于软胶囊！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "直接采用传统湿法研磨纳米晶（Nanocrystal）微粉化，既不做 SDD 也不做 LBF",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "纳米晶只能加快溶出速率（专治 DCS IIa 溶出受限），无法突破 DCS IIb 的平衡溶解度热力学上限（Do = 40 依然饱和平台）！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "通过非漏槽两阶段（胃 SGF → 肠 FaSSIF）溶出实验筛选 25% 与 33% 载药量 HPMCAS-M/H 处方，目标维持 ≥10× 过饱和浓度超过 180 分钟，并在 40°C/75% RH 加速稳定性下 6 个月无 PXRD 结晶峰。",
+        "crossFunctionalAlignmentZh": "由 CMC 生物药剂学与临床药理共同基于 DCS 分类与「砖尘 vs 油滴」矩阵锁死早期使能制剂平台。",
+        "referenceAnchor": "Newman et al. (J Pharm Sci 2012, PMID 22213468); Pouton (Eur J Pharm Sci 2006, PMID 16815001)"
+      },
+      {
+        "issueId": "C73-ISS-2",
+        "stage": "Phase 1",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自 FDA 2023 抑酸剂（ARA）指南对弱碱性抗肿瘤口服药（及肠溶聚合物 HPMCAS 载体）胃内 pH 敏感性的真实审评高发问题。",
+        "titleZh": "肿瘤患者逾 50% 长期服用质子泵抑制剂（PPI），HPMCAS 肠溶基质遇高胃内 pH 是否提前释药？",
+        "titleEn": "Impact of Chronic PPI Use (Gastric pH > 5) on HPMCAS-Based SDD Premature Release & Absorption",
+        "triggerContextZh": "ONC-730 既是弱碱性分子（pKa = 4.6），又采用了 pH 响应型肠溶聚合物 HPMCAS-M（pH > 6.0 溶胀释放）制备 SDD。肿瘤临床团队提醒：超过一半晚期癌症患者长期服用奥美拉唑等质子泵抑制剂（PPI，胃内 pH 升至 5.5–6.5）！晶型 PIC 在 PPI 下预计暴露暴跌 60%，但 HPMCAS SDD 在高胃 pH 下的表现究竟是「完全免疫 PPI」还是「胃内提前释药重结晶」？",
+        "downstreamCascadeZh": "若未在 Phase 1 桥接期验证 PPI 影响，进入 Phase 2/3 时要么被迫禁用 PPI 令半数肿瘤患者无法入组，要么放任 PPI 导致隐匿性暴露腰斩拖垮 OS/PFS！",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "利用体外高 pH（pH 5.5/6.0）两阶段溶出驱动机械 PBBM，预测 HPMCAS-M vs HPMCAS-H 级聚合物在奥美拉唑稳态下的暴露保留率？",
+          "clinicalBurdenSavedZh": "在健康人 rBA 试验中无缝加挂 1 个固定序列奥美拉唑周期，一次解锁「允许合用 PPI」的黄金竞争优势。",
+          "residualRiskZh": "须用胃内 pH 实测或经典稳态奥美拉唑 40 mg QD × 5 天确认充分抑酸挑战。"
+        },
+        "miniDecision": {
+          "promptZh": "面对弱碱性分子与 HPMCAS SDD 载体在肿瘤患者高发 PPI 合并用药下的不确定性，应如何设计和验证？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接把 PPI 影响评估拖到 Phase 3 结束后再做独立 DDI 试验，Phase 1/2 期间允许所有患者自由联用 PPI",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "若存在严重胃 pH 依赖性暴露暴跌，放任 Phase 2 患者自由联用 PPI 将直接拉低整体 ORR 并摧毁暴露-效应分析！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "在整个肿瘤开发与未来上市说明书中永久全面禁用所有 PPI、H2RA 与抗酸药",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "对于 HPMCAS 无定形 SDD，药物已呈无定形态分散在肠道高 pH 才释放，往往天然具备极佳的抗 PPI 能力！未测先禁等于白白放弃核心差异化标签优势。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "先用高 pH（pH 5.5/6.0）两阶段体外溶出联合 PBBM 筛选抗提前释药的 HPMCAS-H 级基质，再在健康人 SDD rBA/食物效应交叉试验末尾无缝嵌套第 4 固定周期（奥美拉唑 40 mg QD × 5 天 + SDD），一次实证并解锁「无 PPI 限制」",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "花极低边际成本（多 1 个固定周期约 2 周）在 Phase 1 早期即完成 FDA 2023 ARA 指南核心评估，既保护 Phase 2 疗效又赢得巨大商业标签加分！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在健康人 3 周期交叉（SDD 空腹 / SDD 高脂餐 / PIC 空腹）结束后，直接接续第 4 固定周期（奥美拉唑 40 mg QD × 5 天，第 5 天空腹同服 100 mg SDD），目标验证 AUC GMR 90% CI 落入 0.80–1.25。",
+        "crossFunctionalAlignmentZh": "由临床药理牵头联合 CMC 与肿瘤 MD 依据 FDA 2023 ARA 指南将 PPI 嵌套周期一次写入桥接方案。",
+        "referenceAnchor": "FDA ARA Guidance (2023); FDA PBBM Draft Guidance (2020)"
+      },
+      {
+        "issueId": "C73-ISS-3",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自 FDA Project Optimus（2024）与 Sotorasib / Venetoclax 等肿瘤口服药在突破吸收饱和平台后精准开展随机双剂量优化的真实监管范式。",
+        "titleZh": "切入 SDD 突破吸收平台后，如何避免把「新发现的高暴露」一路猛推到 MTD 违背 Project Optimus？",
+        "titleEn": "Avoiding MTD Over-Escalation After SDD Breaks the Absorption Ceiling Under FDA Project Optimus",
+        "triggerContextZh": "切入 HPMCAS SDD 片后，ONC-730 吸收彻底线性化（β 从 0.52 跃升至 0.96）：200 mg SDD 已实现 100% 目标靶点抑制（IC90）且客观缓解率初现 45%、几乎无 ≥Grade 3 毒性；300 mg SDD 暴露再涨 50% 但出现 25% Grade 2 腹泻与皮疹；肿瘤研究者习惯按传统思路想继续爬到 450–600 mg SDD 找 MTD！",
+        "downstreamCascadeZh": "若重蹈传统肿瘤学「必须把 SDD 一路推到 MTD 才肯停」的覆辙，把 450 mg 高毒剂量推进注册研究，EOP1/EOP2 必然被 FDA OCE 按 Project Optimus 强制要求退回重做随机低剂量优化！",
+        "involvedGroups": [
+          "Clinical Development (MD)",
+          "Biostatistics",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "基于 100–300 mg SDD 实测暴露-靶点磷酸化抑制（PD）与安全-耐受性 E-R 模型，哪两个剂量最适合作为 Project Optimus 随机双剂量优化臂？",
+          "clinicalBurdenSavedZh": "以 200 mg vs 300 mg（或 150 vs 300 mg）两臂随机优化一步过关 EOP2，避免上市后强制 PMR 减量重做。",
+          "residualRiskZh": "须确保随机双剂量优化臂覆盖足够样本量（约 N=25–30/臂）以评估持续给药周期内的累计耐受性与剂量中断率。"
+        },
+        "miniDecision": {
+          "promptZh": "SDD 片在 200 mg 已达完全靶点抑制与优异初步疗效、300 mg 耐受性开始下滑时，面对研究者要求继续冲 600 mg 找 MTD 的诉求应如何决策？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "调用暴露-靶点 PD 饱和平台与 E-R 安全性模型，适度确认 300–400 mg 耐受边界后即主动止步，不强求达到不可耐受 MTD，直接选定 200 mg vs 300 mg QD 进入 Project Optimus 1:1 随机剂量优化扩展队列",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准契合 FDA 2024 Project Optimus 核心精神：靶向激酶抑制剂应以生物有效暴露平台（OBD）和长期耐受性为锚，而非盲目冲刺传统细胞毒 MTD！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "必须把 SDD 一路爬到出现 ≥33% DLT 的经典 MTD（如 600 mg）才算完成 Phase 1，并把 MTD 直接推进单臂关键试验",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "FDA OCE 明确拒绝未经多剂量优化比较的单一高毒 MTD 申报，必然在 EOP1/EOP2 下发剂量优化发补或上市后 PMR。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 200 mg 仅入组 6 例患者出现 2 例缓解后就立刻封顶停止所有剂量探索，单臂 200 mg 直奔 NDA",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "缺乏 2 个随机剂量的头对头比较，无法向 FDA 证明 200 mg 相比 300 mg 没有损失疗效或相比 100 mg 没有过量。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "采用 1:1 随机化 200 mg vs 300 mg QD SDD 扩展队列（每臂 N=25–30 例），共同评估 ORR、稳态游离 AUC_ss、靶点磷酸化抑制、Grade ≥2 累积皮疹/腹泻及 3 周期相对剂量强度（RDI）。",
+        "crossFunctionalAlignmentZh": "由临床药理与生物统计联合肿瘤 MD 召开 EOP1/Project Optimus 对齐会，提前向 FDA OCE 呈递双剂量随机优化设计。",
+        "referenceAnchor": "FDA Project Optimus Final Guidance (2024); Sotorasib Precedent"
+      },
+      {
+        "issueId": "C73-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "源自 FDA 2020 PBBM 指南在无定形 SDD 商业放大、粒径/溶出规格安全空间建立与豁免冗余人体 BE 试验中的前沿监管实践。",
+        "titleZh": "SDD 商业规模喷雾干燥放大后溶出速率略微变慢，如何借 PBBM 溶出安全空间免做额外大型 BE？",
+        "titleEn": "Leveraging PBBM Dissolution Safe Space During Commercial SDD Scale-Up to Avoid Redundant BE",
+        "triggerContextZh": "进入 Phase 3 商业工艺放大时，喷雾干燥塔放大 20 倍导致 SDD 商业片 30 分钟溶出度比 Phase 2 临床批略慢 12%（但 60 分钟最终过饱和度完全一致），且两批药物 f2 相似因子落至 46（略低于传统 50 门槛）。常规思路将被迫额外开展 48 例健康人关键 BE 试验（耗资 $1.2M、拖慢 NDA 6 个月）。",
+        "downstreamCascadeZh": "若未在早中期积累多变体溶出与人体 PK 校验数据构建 PBBM 安全空间，哪怕毫厘之间的体外 f2 偏差都会迫使项目在 NDA 冲刺关头背上昂贵 BE 返工。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PBPK",
+          "questionAnsweredZh": "经 FIH 晶型 PIC、SDD 空腹/高脂餐与 PPI 全套人体数据校验的机械 PBBM 模型，能否定量界定确保人体 BE（GMR 0.80–1.25）的体外溶出安全空间（Safe Space）？",
+          "clinicalBurdenSavedZh": "以 FDA PBBM 溶出安全空间支撑临床相关溶出规范（CRDS），豁免冗余放大桥接 BE 省下 $1.2M 与 6 个月。",
+          "residualRiskZh": "须按 FDA 2020 PBBM 指南提交含「慢溶出变体」的验证证据（或虚拟人群 VBE 敏感性检验）确保模型对溶出变化具备分辨力。"
+        },
+        "miniDecision": {
+          "promptZh": "商业放大 SDD 片 f2 = 46 略低于 50 但 60 分钟最终过饱和平台一致时，临床药理与 CMC 应如何高效论证生物等效性？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接篡改体外溶出介质表面活性剂浓度，人为把两批产品的溶出曲线拉快至 f2 > 55 以蒙混过关",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "故意丧失溶出方法区分力（Over-discriminating / Non-discriminating 操纵）一旦遭 FDA CMC 审评核查即触发重大完整响应函（CRL）！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "利用前期已获实测人体数据（PIC + SDD 空腹/餐食/PPI）全面校验机械 PBBM 模型，结合虚拟生物等效性（VBE）模拟划定临床相关溶出安全空间（证明 30 分钟溶出偏差 12% 下 Cmax/AUC GMR 90% CI 严落 0.93–1.04），在 Pre-NDA / Type C 会议向 FDA 申请溶出安全空间认可",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把早期积累的生物药剂学数据资产化，用 FDA 2020 PBBM 指南背书的溶出安全空间（Safe Space）直接破局 f2 = 46 僵局！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "放弃所有 PBBM 论证，直接推迟商业放大并继续拿昂贵小试中试批去打 Phase 3 和商业首发",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "中试小批量根本无法满足商业化供应成本与产量要求，推迟放大只会把工艺桥接雷区延后至上市后变更。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "以多批次体外生物相关溶出曲线（FaSSIF/FeSSIF）作为 PBBM 吸收输入（Z-factor / 颗粒溶出模型），执行 N=10 次虚拟 2×2 交叉 VBE 模拟确证放大批相对临床批 Cmax 与 AUC 90% CI 全面落于 80%–125% 内。",
+        "crossFunctionalAlignmentZh": "由 CMC 生物药剂学、PMx PBBM 专家与法规事务在 Type C 会议前联合递交 PBBM 模型验证报告。",
+        "referenceAnchor": "FDA PBBM Draft Guidance (2020); FDA BA Guidance (2022)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "PBPK",
+        "decisionQuestionZh": "如何定量诊断晶型 PIC 在 400–800 mg 的亚比例平台（β = 0.52）并预测 HPMCAS SDD 的人体 rBA 与食物效应削平幅度？",
+        "clinicalBurdenReducedZh": "提前锁定 DCS IIb 根源与安全桥接起步剂量（100 mg SDD），省去无效 1,600 mg 爬坡与后期 18 个月晚期剂型桥接",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Mechanistic Oral Absorption PBBM (ADAM / ACAT with Precipitation Kinetics)；输入：FaSSIF/FeSSIF 溶解度、两阶段非漏槽溶出、犬 rBA 与 FIH Cohort 1–5 实测 PK。",
+        "ichM15CredibilityRiskZh": "中-高监管影响模型（商业放大阶段拟用于溶出安全空间时升为高监管影响），须经健康人 SDD rBA/餐食/PPI 实测数据外部校验。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "PopPK",
+        "decisionQuestionZh": "切换 SDD 剂型后，暴露变异度（CV%）与剂量线性度（β）改善多少？不同剂型数据如何整合进统一 PopPK？",
+        "clinicalBurdenReducedZh": "无缝融合早中期 PIC 与 SDD 全部患者 PK 数据，提升 Phase 1b/2 剂量优化统计功效",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Formulation-Stratified Nonlinear Absorption PopPK (F_rel & Dose-Dependent F1)；输入：PIC 与 SDD 全队列密集/稀采血药浓度及进餐/PPI 协变量。",
+        "ichM15CredibilityRiskZh": "中监管影响核心分析模型，须对相对生物利用度及食物效应协变量执行 Bootstrap 与 pcVPC 校验。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "突破吸收天花板后，SDD 200 mg vs 300 mg 哪个剂量在肿瘤疗效与长期耐受间取得最佳平衡？",
+        "clinicalBurdenReducedZh": "精准契合 FDA Project Optimus 一次通过 EOP2，免除上市后强制减量 PMR",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Exposure-Response (ORR / Target PD vs Grade >=2 GI/Rash AE) Clinical Utility Index；输入：随机双剂量优化队列个体 AUC_ss、靶点抑制与纵向安全性。",
+        "ichM15CredibilityRiskZh": "高监管影响剂量选型模型，须与临床疗效与相对剂量强度（RDI）联合呈递 FDA OCE。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "You transitioned from a crystalline capsule (PIC) to an amorphous spray-dried dispersion (SDD) tablet mid-Phase 1. Justify your starting SDD dose in humans and demonstrate physical stability against amorphous recrystallization during clinical storage.",
+        "reviewerConcernZh": "FDA 临床药理核查早切使能制剂是否存在过量暴露跳升风险，CMC 核查无定形 SDD 储存期是否转晶导致溶出崩塌。",
+        "rebuttalStrategyZh": "呈递双线硬核证据：① 基于犬 rBA（2.8×）与 PBBM 保守上界（3.5×），先在健康人中以低安全剂量 100 mg SDD 对比 200 mg PIC 实测人体 rBA（2.5×）与餐食比（1.28×），严保零越界后再按实测换算系数重开患者 200 mg 队列；② 提交 6 个月 40°C/75% RH 加速稳定性 PXRD/mDSC 与非漏槽溶出数据确证零结晶转化。",
+        "fallbackPlanZh": "若 FDA 要求进一步压低风险，在健康人桥接前增加 50 mg 哨兵探索组或延长临床批实时稳定性监测频次。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given the 4.2-fold food effect observed with the initial capsule, confirm whether the final SDD tablet requires a 'with food' or 'food-agnostic' SmPC recommendation across both low-fat and high-fat meals.",
+        "reviewerConcernZh": "EMA 严格依据生物等效性区间（80–125%）及临床治疗窗界定欧盟 SmPC 第 4.2 节进餐说明。",
+        "rebuttalStrategyZh": "提交 SDD 商业片在空腹、低脂餐（1.15×）与高脂餐（1.28×）全套交叉 PK 数据，结合暴露-疗效平台与安全性 E-R 曲线证明 1.28× 轻微餐食波动无临床意义，稳居安全有效治疗窗内，完全支持「空腹或随餐均可服用」标签。",
+        "fallbackPlanZh": "若高脂餐 Cmax 略超出 1.35× 引起轻度一过性恶心，可在 SmPC 中建议「可随餐或空腹服用，若出现胃部不适推荐随清淡餐服用」。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Provide evidence that the amorphous SDD tablet shows consistent relative bioavailability and lack of PPI gastric pH interaction in Japanese patients, who have a higher prevalence of CYP2C19 poor metabolizers (stronger omeprazole acid suppression).",
+        "reviewerConcernZh": "PMDA 高度警惕日本人群高比例 CYP2C19 慢代谢者服用奥美拉唑后胃内 pH 持久高于 6.0 对 HPMCAS 释药的影响。",
+        "rebuttalStrategyZh": "援引健康人嵌套奥美拉唑 40 mg QD × 5 天（强效充分抑酸）与高 pH（pH 6.0）体外溶出/PBBM 敏感性模拟数据，证实选用 HPMCAS-H 级基质即便在持续胃内 pH 6.0 环境下依然保持完整肠道过饱和释放与暴露一致（GMR > 0.88）。",
+        "fallbackPlanZh": "在日本 Phase 1 桥接队列中前瞻分层对比合用与未合用 PPI 患者的实测稳态谷/峰暴露。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "ONC-730-CP02: Open-Label, 3-Period Crossover rBA & Food-Effect Study with Fixed-Sequence Omeprazole PPI Challenge of HPMCAS SDD Tablet vs Crystalline PIC",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在安全低剂量（100 mg SDD）下精准测定 HPMCAS 无定形 SDD 片相对晶型 PIC 胶囊的人体相对生物利用度（rBA）、低/高脂餐食物效应削平幅度及强效抑酸剂（奥美拉唑）影响，为患者重开爬坡提供精确换算基准。",
+      "designSummaryZh": "单中心、开放标签、3 周期随机交叉（Williams 设计：A = 200 mg PIC 空腹，B = 100 mg SDD 空腹，C = 100 mg SDD 高脂餐）+ 嵌套第 4 固定周期（D = 奥美拉唑 40 mg QD × 5 天 + 100 mg SDD 空腹），每周期洗脱期 7 天。",
+      "cohortsAndSampleSizeZh": "N=18 例健康成人（预计 ≥16 例完成全部 4 周期）；按 SDD 降变异后个体内 CV ≈ 22% 核算，精准估算各组 GMR（90% CI 宽度 ≤ ±15%）。",
+      "pkSamplingAndBioanalysisZh": "每周期给药前及给药后 0.5、1、1.5、2、3、4、6、8、12、16、24、36、48、72 h 密集采血，验证 LC-MS/MS 定量 ONC-730 血浆浓度（LLOQ 0.5 ng/mL）。",
+      "goNoGoCriteriaZh": "Go：100 mg SDD 空腹剂量校正 rBA ≥ 2.0×（相对 PIC）、SDD 高脂餐/空腹 AUC GMR ≤ 1.40（彻底削平食物效应）、SDD+奥美拉唑/SDD 单药 GMR ≥ 0.80；No-Go：若 SDD 体内过饱和重结晶导致 rBA < 1.5×，立即转入备用聚合物（PVPVA/Soluplus）或脂质复配优化。",
+      "timelineAndCostImpactZh": "12 周 GMP SDD 制备并行临床准备、10 周完成健康人桥接读出，预算 ~$750K；将原本分散的 rBA、食物效应与 PPI DDI 三合一，并彻底免除 Phase 2/3 晚期换型 18 个月与 >$5M 返工危机。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C73-1",
+      "title": "Amidon GL, Lennernäs H, Shah VP, Crison JR. A theoretical basis for a biopharmaceutic drug classification: the correlation of in vitro drug product dissolution and in vivo bioavailability. Pharm Res. 1995;12(3):413-420",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Pharmaceutical Research",
+      "year": 1995,
+      "identifier": "PMID 7617530",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7617530/"
+    },
+    {
+      "id": "CIT-C73-2",
+      "title": "Butler JM, Dressman JB. The developability classification system: application of biopharmaceutics concepts to formulation development. J Pharm Sci. 2010;99(12):4940-4954",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of Pharmaceutical Sciences",
+      "year": 2010,
+      "identifier": "PMID 20821390",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20821390/"
+    },
+    {
+      "id": "CIT-C73-3",
+      "title": "Newman A, Knipp G, Zografi G. Assessing the performance of amorphous solid dispersions. J Pharm Sci. 2012;101(4):1355-1377",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of Pharmaceutical Sciences",
+      "year": 2012,
+      "identifier": "PMID 22213468",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22213468/"
+    },
+    {
+      "id": "CIT-C73-4",
+      "title": "Pouton CW. Formulation of poorly water-soluble drugs for oral administration: physicochemical and physiological issues and the lipid formulation classification system. Eur J Pharm Sci. 2006;29(3-4):278-287",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "European Journal of Pharmaceutical Sciences",
+      "year": 2006,
+      "identifier": "PMID 16815001",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16815001/"
+    },
+    {
+      "id": "CIT-C73-5",
+      "title": "FDA Final Guidance: Bioavailability Studies Submitted in NDAs or INDs — General Considerations",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2022,
+      "identifier": "FDA BA Guidance 2022",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioavailability-studies-submitted-ndas-or-inds-general-considerations"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-28"
+}
