@@ -181,7 +181,21 @@
         "code": "import numpy as np\n\n# Evrysdi-Style Adult-to-Infant Maturation Scaling with Retinal Exposure Cap\n# Target steady-state corridor: 1,500 - 2,000 ng*hr/mL (adult CL/F = 2.5 L/hr -> 5 mg QD = 2,000)\ncl_adult_Lhr = 2.5\ntarget_auc_ngHrMl = 1800.0  # Safe target inside 1,500-2,000 ng*hr/mL corridor\ntm50_pma_wk = 48.0          # Hepatic enzyme maturation half-life (weeks PMA)\nhill_h = 3.0\n\ncohorts = [\n    ('Neonate (1 mo, 4.2 kg)',  4.2,  44.0),\n    ('Infant  (3 mo, 6.0 kg)',  6.0,  52.0),\n    ('Infant  (6 mo, 7.8 kg)',  7.8,  65.0),\n    ('Toddler (2 yr, 12.0 kg)', 12.0, 144.0),\n    ('Child   (6 yr, 22.0 kg)', 22.0, 352.0),\n    ('Adult   (70 kg)',         70.0, 1000.0),\n]\n\nprint('Age Group               | Maturation | Pred CL/F(L/h) | Opt Dose(mg/kg) | Total(mg) | Pred AUC')\nfor name, wt, pma in cohorts:\n    f_mat = pow(pma, hill_h) / (pow(tm50_pma_wk, hill_h) + pow(pma, hill_h))\n    cl_i = cl_adult_Lhr * pow(wt / 70.0, 0.75) * f_mat\n    dose_mg = min(5.0, (cl_i * target_auc_ngHrMl) / 1000.0) # cap at adult 5 mg QD\n    dose_mgKg = dose_mg / wt\n    pred_auc = (dose_mg * 1000.0) / cl_i\n    print(f'{name:23s} | {f_mat:10.2f} | {cl_i:14.3f} | {dose_mgKg:15.3f} | {dose_mg:9.2f} | {pred_auc:8.0f}')",
         "purposeZh": "基于健康成人 FIH 标定的清除率与视网膜安全走廊（目标 1,800 ng·h/mL，硬封顶 ≤2,000 ng·h/mL），结合发育成熟度 Maturation 函数计算从 1 月龄新生儿到成人的精准体重/月龄分层起始 mg/kg 剂量。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "SPL-980 罕见病 First-in-Patient 审慎起点（SF=15 + 视网膜安全窗）",
+      "targetHintZh": "针对不可跳过视网膜信号的罕见病，比较患者安全起点与有效药理浓度的距离。",
+      "params": {
+        "modalityMode": "NON_ONC_SMALL_MOL",
+        "toxSpecies": "CYNO",
+        "noael": 12,
+        "sf": 15,
+        "ec20": 3.5,
+        "affinityRatio": 2.0,
+        "clLhr": 14,
+        "mwDa": 420
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "定量药理援引 FDA 21 CFR 50 Subpart D 儿科临床保护法则与罗氏 Evrysdi（利司扑兰）已获批成功先例，成功终结「盲目跳过健康人直冲婴儿」与「1/100 NOAEL 教条封死」的内部僵局，确立了「3 个月健康成人实时暴露封顶（≤2,000 ng·h/mL）SAD + 全血内源 mRNA 剪接 PD 标定人类 EC50 → 儿科发育成熟度 PBPK/PopPK 外推婴儿首剂直入有效安全走廊」的黄金路径，既严守视网膜零损伤底线又以最快速度将有效治疗送达危重患儿！",

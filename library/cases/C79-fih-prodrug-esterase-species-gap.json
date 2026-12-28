@@ -189,7 +189,19 @@
         "purposeZh": "对比大鼠（高血浆 Ces1c）与人类（零血浆 CES、纯靠肠 CES2 + 肝 CES1）对 PRX-790 与优化分子 PRX-791 的活性母药生成比例与完整前药体循环泄露量。",
         "code": "import math\n\ndef prodrug_first_pass_ivive(name, clint_hep_uL, f_gut_ces2, fu_b=0.10, qh_Lhr=90.0, plasma_t12_hr=6.0):\n    # Human Well-Stirred hepatic hydrolysis scaling\n    # HPGL = 120e6 cells/g, Liver = 1500 g -> 1.8e11 cells\n    clint_hep_Lhr = clint_hep_uL * 1e-6 * 60.0 * 1.8e11 / 1e6  # L/hr\n    eh_hyd = (fu_b * clint_hep_Lhr) / (qh_Lhr + fu_b * clint_hep_Lhr)\n    \n    # Fraction escaping gut+liver intact as prodrug (assuming Fa = 0.85, passive parent survival = 0.90)\n    fa = 0.85\n    frac_intact_escaping_first_pass = fa * (1.0 - f_gut_ces2) * (1.0 - eh_hyd)\n    # Rapid plasma hydrolysis (e.g., rat plasma t1/2 = 0.067h) converts escaping prodrug in blood\n    k_plasma = math.log(2) / plasma_t12_hr\n    plasma_conv_eff = k_plasma / (k_plasma + 0.15)  # competing with non-activating elimination\n    \n    f_active_parent = fa * (f_gut_ces2 + (1.0 - f_gut_ces2) * eh_hyd) * 0.90 + frac_intact_escaping_first_pass * plasma_conv_eff * 0.90\n    intact_circulating_share = (frac_intact_escaping_first_pass * (1.0 - plasma_conv_eff)) / (\n        f_active_parent + frac_intact_escaping_first_pass * (1.0 - plasma_conv_eff)\n    )\n    print(f\"{name:32s} | E_H,hyd={eh_hyd:4.2f} | Active Parent F={f_active_parent*100:5.1f}% | Intact Prodrug Share={intact_circulating_share*100:5.1f}%\")\n\nprodrug_first_pass_ivive(\"PRX-790 in Rat (Plasma Ces1c)\",   clint_hep_uL=35, f_gut_ces2=0.25, plasma_t12_hr=0.067)\nprodrug_first_pass_ivive(\"PRX-790 in Human (CES Mismatch)\", clint_hep_uL=4,  f_gut_ces2=0.05, plasma_t12_hr=6.0)\nprodrug_first_pass_ivive(\"PRX-791 in Human (CES1 Optimal)\", clint_hep_uL=95, f_gut_ces2=0.15, plasma_t12_hr=4.5)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "PRX-790 前药啮齿类 CES 极速水解假象导致多物种缩放畸变",
+      "targetHintZh": "设置大鼠高清除率（55 mL/min/kg）对比犬/猴偏低清除率，暴露啮齿类酯酶假象。",
+      "params": {
+        "ratCl": 55,
+        "dogCl": 14,
+        "cynoCl": 12,
+        "fuRatio": 1.3,
+        "hepClint": 22,
+        "aoFrac": 0.15
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理果断在完整前药毒理红线处刹停了 900 mg 盲目提量，并用 4 周机制排查彻底还原真相：大鼠血浆高表达 Ces1c 叠加未加抑制剂离体水解制造了 82% 生物利用度幻象，而 PRX-790 大位阻酯基在人肝 CES1 与人肠 CES2 中几乎停滞（E_H,hyd 仅 0.14），导致 70% 完整前药滞留且母药暴露低 6 倍。执委会迅速采纳止损决策，将研发资源果断切换至针对人肝 CES1 精准优化、人肝细胞水解快 25 倍的备份前药 PRX-791，通过食蟹猴 + 人原代肝细胞双核验与部分活性母药毒理复用，仅用 8 个月实现二次 FIH 一举达标（人活性母药 F ≈ 68%、完整前药 <4%），完美拯救抗病毒管线！",

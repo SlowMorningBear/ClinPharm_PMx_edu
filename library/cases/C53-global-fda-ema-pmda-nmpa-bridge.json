@@ -164,7 +164,17 @@
         "purposeZh": "用于生成提交 NMPA/PMDA 的跨种族暴露安全边界森林图及同时提交 EMA PIP 与 FDA iPSP 的 ICH E11A 儿科体重分层剂量表。",
         "code": "set.seed(2026)\nsim_auc <- function(n, wt_mean, wt_sd, dose_fn, cl_ref = 0.24, exp_wt = 0.55) {\n  wt   <- pmax(12, rnorm(n, wt_mean, wt_sd))\n  cl_i <- cl_ref * (wt / 70)^exp_wt * exp(rnorm(n, 0, 0.25)) # 25% IIV, no race effect\n  dose <- sapply(wt, dose_fn)\n  auc  <- dose / cl_i # mg*day/L\n  data.frame(wt = wt, dose = dose, auc = auc)\n}\n\n# Global Adult Flat Dose = 400 mg Q3W; Pediatric Tiered (<20 kg: 150 mg; 20-<40 kg: 250 mg; >=40 kg: 400 mg)\nped_tier_dose <- function(w) ifelse(w < 20, 150, ifelse(w < 40, 250, 400))\n\nus_eu   <- sim_auc(2000, wt_mean = 78, wt_sd = 14, dose_fn = function(w) 400)\ne_asia  <- sim_auc(2000, wt_mean = 55, wt_sd = 9,  dose_fn = function(w) 400)\nped_low <- sim_auc(2000, wt_mean = 28, wt_sd = 7,  dose_fn = ped_tier_dose)\n\nsumm <- function(d, lbl) sprintf('%-16s | Median AUC = %6.0f (5th-95th: %4.0f-%4.0f) | Ratio vs US/EU = %.2f',\n                                 lbl, median(d$auc), quantile(d$auc, 0.05), quantile(d$auc, 0.95),\n                                 median(d$auc)/median(us_eu$auc))\ncat(summ(us_eu,   'US/EU Adult 400'), '\\n',\n    summ(e_asia,  'East Asia 400'),   '\\n',\n    summ(ped_low, 'Pediatric Tiered'), '\\n', sep = '')"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "GLB-520 美欧日中四局联审全球统一固定剂量 vs 体重分层验证",
+      "targetHintZh": "校验亚洲低体重段（45–55 kg）与欧美高体重段在统一固定剂量下的暴露重叠率。",
+      "params": {
+        "tier1Dose_mg": 300,
+        "tier2Dose_mg": 300,
+        "tier3Dose_mg": 300,
+        "allometricExponent": 0.75
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "全球临床药理团队搭建“一套 PopPK 底座服务四大监管机构”的整合桥接方案：以体重校正种族零差异与 800 mg 2×安全窗赢得 NMPA 接纳全球统一 400 mg Q3W 固定剂量；以 6 例日本安全/PK 导入队列无缝接入全球 MRCT 消除 Japan drug lag；并提前以统一 ICH E11A 儿科外推与体重分层方案打通 EMA PIP 与 FDA 210 天 Agreed iPSP（全面履行 RACE 法案义务）。",

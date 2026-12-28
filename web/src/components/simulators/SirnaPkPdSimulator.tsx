@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   CartesianGrid,
   ComposedChart,
@@ -23,7 +24,8 @@ const DEFAULT_SIRNA = {
 };
 
 export const SirnaPkPdSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_SIRNA);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_SIRNA));
   const res = useMemo(() => simulateSirnaPkPd(inp), [inp]);
 
   return (

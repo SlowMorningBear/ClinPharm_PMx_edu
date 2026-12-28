@@ -180,7 +180,19 @@
         "code": "$PARAM\n  KDISS = 0.30, KMCC = 0.35, KABSC = 1.8, KABSP = 3.2,\n  KGUT = 1.0, FORAL = 0.20, CHARCOAL = 1, CL = 55.0, VD = 120.0\n\n$CMT SC DC SP DP GUT SYS\n\n$ODE\n  double feff = (CHARCOAL > 0.5) ? 0.0 : FORAL;\n  dxdt_SC  = -(KDISS + KMCC) * SC;          // Central solid: dissolution vs MCC\n  dxdt_DC  =  KDISS * SC - KABSC * DC;      // Central dissolved -> lung absorption\n  dxdt_SP  = -KDISS * SP;                   // Peripheral alveoli: NO MCC!\n  dxdt_DP  =  KDISS * SP - KABSP * DP;      // Deep alveolar rapid absorption\n  dxdt_GUT =  KMCC * SC - KGUT * GUT;       // Swallowed + MCC-cleared to GI\n  dxdt_SYS =  KABSC * DC + KABSP * DP + feff * KGUT * GUT - (CL / VD) * SYS;\n\n$TABLE\n  double CP_PGML = (SYS * 1000.0) / VD;\n$CAPTURE CP_PGML",
         "purposeZh": "可直接编译运行的 mrgsolve 机理模型，同步追踪中央/肺泡固相与溶解相、MCC 扫入胃肠通道及 Charcoal-Block 开关对血浆 PK 的影响。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "INH-680 DPI 吸入器 MMAD 2.8→4.2 µm 漂移与活性炭阻断解耦",
+      "targetHintZh": "关闭再开启 Charcoal Block，直观识别吞咽 GI 吸收如何掩盖 4.2 µm 肺部沉积暴跌。",
+      "params": {
+        "mmad": 4.2,
+        "pifr": 60,
+        "kDiss": 0.3,
+        "kMcc": 0.35,
+        "oralF": 20,
+        "charcoalBlock": true
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "通过 6 室区域肺部 PBBM 精准揭示「4.2 µm 粗颗粒令真实肺部有效沉积暴跌 ~30%，仅因 20% 吞咽胃肠吸收填坑才制造无阻断 GMR=0.94 假等效」的机制真相，INH-680 团队果断启动 10 周涡流腔微调将 MMAD 回调至 2.9 µm 对齐多流速 APSD，随后在 N=36 活性炭阻断交叉 PK 试验中一次通过纯肺部 Cmax/AUC [0.80, 1.25] 审评红线，成功落地商业装置降本 40%！",

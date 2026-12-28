@@ -166,7 +166,18 @@
         "purposeZh": "用于比较 mg/kg 与 55 mg 固定剂量在不同体重（45–130 kg）患者中的肝内 LNP 峰值暴露及永久靶蛋白敲降分布。",
         "code": "$PARAM WT = 70, CL_LNP = 4.5, V_LIVER_70 = 1.5, KEDIT = 0.85, EC50_L = 4.0, KDEG_P = 0.25\n$CMT LNP_LIV UNEDITED PROT\n$MAIN\ndouble LIV_MASS = V_LIVER_70 * pow(WT / 70.0, 0.55); // Sub-linear adult liver scaling (time in days)\nUNEDITED_0 = 1.0;   // 100% functional wild-type target alleles\nPROT_0     = 100.0; // Baseline serum target protein (%)\n$ODE\ndouble C_ODE   = LNP_LIV / LIV_MASS; // mg/kg-liver transient exposure\ndouble RATE_ED = KEDIT * (C_ODE / (EC50_L + C_ODE));\ndxdt_LNP_LIV   = -(CL_LNP / LIV_MASS) * LNP_LIV; // t1/2 ~5.5 h on day scale\ndxdt_UNEDITED  = -RATE_ED * UNEDITED;            // Irreversible DNA editing\ndxdt_PROT      =  KDEG_P * 100.0 * UNEDITED - KDEG_P * PROT;\n$TABLE\ndouble C_LIV = LNP_LIV / LIV_MASS;\n$CAPTURE C_LIV"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "EDIT-201 体内 LNP-CRISPR 24h 载体清零 vs 永久基因编辑 PD 解耦",
+      "targetHintZh": "设置极短血浆半衰期与超长给药间隔，呈现极速血浆清零与持久肝内药效的极端解耦。",
+      "params": {
+        "dose_mg": 300,
+        "includeMonth3Booster": false,
+        "maintenanceInterval_days": 360,
+        "hepaticUptakeFactor": 1.6,
+        "plasmaHalfLife_hr": 4
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "针对体内 LNP-CRISPR“瞬时载体 PK + 不可逆永久编辑”特性，临床药理以肝脏亚线性异速生长机理模型成功将 mg/kg 转化为 55 mg 固定单次剂量，大幅消减高体重患者 LNP 补体与肝酶毒性，并按 FDA CBER 2024 基因组编辑终稿指南全面补齐多族裔 SNP 脱靶与 15 年 LTFU 体系。",

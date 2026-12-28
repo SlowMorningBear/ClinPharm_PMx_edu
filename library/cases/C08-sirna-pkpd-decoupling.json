@@ -166,7 +166,18 @@
         "purposeZh": "用于模拟 D1 → M3 → Q6M 负荷/维持方案及评估肝损伤下 ASGPR 摄取效率下降对全年时间平均 LDL-C 降幅的影响。",
         "code": "$PARAM KPLASMA = 1.85, KUP = 0.65, KRISC = 0.0073, KOUT = 0.099, EMAX = 0.58, ED50 = 14.0, F_HEPATIC = 1.0\n$CMT PLASMA RISC LDL\n$MAIN\nLDL_0 = 100.0; // Baseline LDL-C (%)\n// Standard SC dose administered into PLASMA (cmt=1); rapid hepatic ASGPR uptake transfers into RISC\n$ODE\ndouble FLUX_HEP = KUP * F_HEPATIC * PLASMA;\ndouble INHIB    = EMAX * RISC / (ED50 + RISC);\ndxdt_PLASMA     = -(KPLASMA + KUP * F_HEPATIC) * PLASMA;\ndxdt_RISC       =  FLUX_HEP - KRISC * RISC;\ndxdt_LDL        =  KOUT * 100.0 * (1.0 - INHIB) - KOUT * LDL;\n$TABLE\ndouble INHIB_PCT = 100.0 * EMAX * RISC / (ED50 + RISC);\n$CAPTURE INHIB_PCT"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "SIR-901 GalNAc-siRNA 284 mg Day 1/90/Q6M 血浆-肝脏解耦",
+      "targetHintZh": "切换 Month 3 负荷针开关，对比血浆 9 h 清除与肝内 RISC 180 天持续 LDL-C 压制。",
+      "params": {
+        "dose_mg": 284,
+        "includeMonth3Booster": true,
+        "maintenanceInterval_days": 180,
+        "hepaticUptakeFactor": 1.0,
+        "plasmaHalfLife_hr": 9
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "寡核苷酸类药物（GalNAc-siRNA / ASO）不能照搬小分子临床药理模板。严格依据 FDA 2024 年 6 月终稿指南，临床药理团队应果断通过机制证据豁免传统 CYP DDI 与独立 TQT 节省数百万美元，同时把科学火力精准投入到“肝内长效间接效应 PK/PD 建模、肾/肝损伤 PK+PD 联合研究以及免疫原性/免疫刺激评估”上。",

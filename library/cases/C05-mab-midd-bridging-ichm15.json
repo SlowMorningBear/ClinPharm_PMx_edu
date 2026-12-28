@@ -169,7 +169,22 @@
         "purposeZh": "在 FDA BLA/sBLA 申报中定量刻画单抗清除率随治疗时间及疾病状态改善的衰减，避免伪暴露-生存相关性。",
         "code": "$PROBLEM mAb Time-Varying Clearance PopPK Model (ADVAN3)\n$SUBROUTINES ADVAN3 TRANS4\n; Note: ADVAN3 updates TIME piecewise at event records; use ADVAN13/$DES for continuous TVCL\n$PK\n  ; Allometric body weight scaling + Baseline Albumin effect\n  TVCL0 = THETA(1) * (WT/75)**THETA(5) * (ALB/4.0)**THETA(6)\n  ; Time-varying clearance (Hill sigmoid decline over treatment time, IMAX < 0)\n  IMAX  = THETA(7) + ETA(4)\n  T50   = THETA(8)\n  GAM   = THETA(9)\n  TSAFE = TIME + 1E-6 ; Guard TIME = 0 for non-integer GAM\n  TVCL  = TVCL0 * EXP(IMAX * (TSAFE**GAM) / (T50**GAM + TSAFE**GAM))\n  CL    = TVCL * EXP(ETA(1))\n  V1    = THETA(2) * (WT/75)**THETA(10) * EXP(ETA(2))\n  Q     = THETA(3) * (WT/75)**THETA(5)\n  V2    = THETA(4) * (WT/75)**THETA(10) * EXP(ETA(3))\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMX-200 抗 PD-1 单抗 200 mg Q3W → 400 mg Q6W 改频桥接",
+      "targetHintZh": "验证 Cavg 100% 匹配的同时，检查 Ctrough 下降与 Cmax 抬升是否落在历史暴露安全窗内。",
+      "params": {
+        "refDose_mg": 200,
+        "refInterval_days": 21,
+        "testDose_mg": 400,
+        "testInterval_days": 42,
+        "bodyWeight_kg": 75,
+        "clRef_Lday": 0.22,
+        "v1Ref_L": 3.5,
+        "q_Lday": 0.8,
+        "v2Ref_L": 2.8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "借助成熟的 PopPK 模型与 ICH M15（2026）风险分级框架，临床药理团队完全可以通过“暴露量匹配 + 精简单一瘤种临床锚定队列 + FDA MIDD Paired Meeting 提前对齐”的组合拳，替代耗资数亿美元的新 III 期试验，一次性实现多瘤种给药方案升级。",

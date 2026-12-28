@@ -16,6 +16,8 @@ import {
   generateCampaignAsset,
   generateStage7FdaIrs,
   generateUspiRedlineClauses,
+  getStage4CmcCrisisCopy,
+  getStage6ModalityPillarCopy,
   parseCampaignReplaySnapshot,
   simulateStage5DoseArms,
   type CohortConfounderCause,
@@ -566,5 +568,48 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     expect(parsed!.codeName).toBe(asset.physics.codeName);
     expect(parsed!.overallScore).toBe(score.overallScore);
     expect(parseCampaignReplaySnapshot('{"invalid":true}')).toBeNull();
+  });
+
+  it('13. adapts Stage 4 CMC & Stage 6 ClinPharm copy by modality and flips optimal DDI/QTc strategy by physics', () => {
+    const mab = generateCampaignAsset('AUTOIMMUNE_MAB', 202604);
+    const kinase = generateCampaignAsset('ORAL_KINASE', 202604);
+    const rlt = generateCampaignAsset('ALPHA_RLT', 202604);
+
+    // Modality-native Stage 4 CMC copy
+    expect(getStage4CmcCrisisCopy(mab).titleZh).toContain('Process 2');
+    expect(getStage4CmcCrisisCopy(rlt).titleZh).toContain('核药同位素');
+    expect(getStage4CmcCrisisCopy(kinase).titleZh).toContain('FFP 胶囊');
+
+    // Modality-native Stage 6 DDI pillar copy
+    expect(getStage6ModalityPillarCopy(mab).ddiTitleZh).toContain('ICH M12 Biologics');
+    expect(getStage6ModalityPillarCopy(kinase).ddiTitleZh).toContain('CYP');
+
+    // Anti-formulaic dynamic optimal DDI flip:
+    // For pure biologic (fm < 0.1), PBPK_WAIVER_ONLY strictly beats unnecessary CLINICAL_DDI_PLUS_PBPK
+    const baseS6 = {
+      qtcStrategy: 'CQTC_WAIVER' as const,
+      renalStrategy: 'UNBOUND_RENAL_POPPK' as const,
+      hepaticStrategy: 'UNBOUND_HEPATIC_2026' as const,
+      pediatricStrategy: 'ICH_E11A_ALLOMETRY_IPSP' as const,
+      mrctStrategy: 'ICH_E17_UNIFIED_PGX' as const,
+    };
+    const mabWaiver = evaluateStage6ClinPharm(mab, { ...baseS6, ddiStrategy: 'PBPK_WAIVER_ONLY' });
+    const mabOvertest = evaluateStage6ClinPharm(mab, { ...baseS6, ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK' });
+    expect(mabWaiver.regTrustDelta).toBeGreaterThan(mabOvertest.regTrustDelta);
+    expect(mabWaiver.budgetSpentM).toBeLessThan(mabOvertest.budgetSpentM);
+
+    // For high-fm oral kinase, CLINICAL_DDI_PLUS_PBPK strictly beats PBPK_WAIVER_ONLY
+    const kinClin = evaluateStage6ClinPharm(kinase, { ...baseS6, ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK' });
+    const kinWaiver = evaluateStage6ClinPharm(kinase, { ...baseS6, ddiStrategy: 'PBPK_WAIVER_ONLY' });
+    expect(kinClin.regTrustDelta).toBeGreaterThan(kinWaiver.regTrustDelta);
+    expect(kinWaiver.pmrCountAdded).toBeGreaterThan(kinClin.pmrCountAdded);
+
+    // Anti-formulaic dynamic optimal QTc flip when hERG margin < 25x
+    kinase.physics.hergMarginRatio = 14.0;
+    const narrowTqt = evaluateStage6ClinPharm(kinase, { ...baseS6, ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK', qtcStrategy: 'STANDALONE_TQT' });
+    const narrowCqtc = evaluateStage6ClinPharm(kinase, { ...baseS6, ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK', qtcStrategy: 'CQTC_WAIVER' });
+    expect(narrowTqt.regTrustDelta).toBeGreaterThan(narrowCqtc.regTrustDelta);
+    expect(narrowTqt.pmrCountAdded).toBe(0);
+    expect(narrowCqtc.pmrCountAdded).toBeGreaterThanOrEqual(1);
   });
 });

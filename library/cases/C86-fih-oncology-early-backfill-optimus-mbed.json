@@ -182,7 +182,20 @@
         "code": "# ONC-866 Early Backfill MBED & Project Optimus Clinical Utility Index (CUI) Evaluator\ndoses <- c(60, 120, 240, 360, 480, 720, 960)\nD50_abs <- 140; AUC_max <- 95\nEC50_eff <- 35; Emax_orr <- 45\nbeta_gi <- 0.22; tab_mg <- 120\n\n# 1. Saturable absorption -> Emax efficacy -> System + Local GI Grade>=3 AE\nauc_ss <- AUC_max * doses / (D50_abs + doses)\norr_pct <- Emax_orr * auc_ss / (EC50_eff + auc_ss)\n# Logistic GI + systemic Grade>=3 toxicity risk (%)\nlogit_ae <- -2.6 + 0.015 * auc_ss + beta_gi * (doses / 100)\nae_g3_pct <- 100 / (1 + exp(-logit_ae))\npills_day <- doses / tab_mg\n\n# 2. Clinical Utility Index (CUI) balancing ORR, Grade>=3 AE, and daily pill burden\ncui <- round(orr_pct - 0.85 * ae_g3_pct - 1.2 * pills_day, 1)\n\ntbl <- data.frame(\n  Dose_mg = doses,\n  Pills = pills_day,\n  AUC_ss = round(auc_ss, 1),\n  ORR_pct = round(orr_pct, 1),\n  G3_AE_pct = round(ae_g3_pct, 1),\n  CUI = cui\n)\nprint(tbl)\ncat(sprintf('Optimal CUI Dose = %d mg QD (vs 960 mg MTD CUI = %.1f)\\n',\n            tbl$Dose_mg[which.max(tbl$CUI)], tbl$CUI[tbl$Dose_mg == 960]))\ncat('Recommendation: Open BF-BOIN backfill at 240 & 480 mg, then randomize 240 vs 480 mg!\\n')",
         "purposeZh": "量化输出 60–960 mg 全剂量谱的饱和 AUC、ORR、Grade ≥3 胃肠毒性、吞片负担与临床效用指数 CUI，直接指导 BF-BOIN 回填选档与随机双剂量扩展定型。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-866 肿瘤 FIH 早期 Backfill 回填捕获 MBED（240 vs 480 mg）",
+      "targetHintZh": "在 D50,abs=160 mg 饱和吸收下对比早期回填低剂量组与高 MTD 组的净临床效用。",
+      "params": {
+        "selectedDose_mg": 240,
+        "d50Abs_mg": 160,
+        "aucMax_ugHrMl": 90,
+        "ec50Eff_ugHrMl": 28,
+        "emaxOrrPct": 48,
+        "giToxSlopePer100mg": 0.24,
+        "tabletStrength_mg": 80
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ONC-866 团队最终确立「BF-BOIN 爬坡期早期回填（240 mg 与 480 mg 各回填 8–10 例同步采集配对活检 PD、ctDNA 与 PK）+ FDA 2022 无缝随机双剂量扩展（240 mg vs 480 mg QD，N=30/臂）」战略，并组建独立安全评估委员会（ISRC）执行实时跨中心安全沟通。回填阶段即清晰捕获 240 mg 靶点抑制 82% 与 480 mg 吸收饱和平台，无缝随机扩展证实 240 mg（仅 2 片/天）与 480 mg ORR 持平且 3 级胃肠毒性减半，提前 13 个月直通关键注册研究并彻底免疫 Project Optimus PMR。",

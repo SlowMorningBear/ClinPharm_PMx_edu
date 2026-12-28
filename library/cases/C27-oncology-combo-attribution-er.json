@@ -164,7 +164,20 @@
         "purposeZh": "用于分析 3 臂随机 IIb 期中 KRS-101 与 SHP-202 的独立贡献、PD 协同项及特定 3 级毒性归因，输出临床减量决策依据。",
         "code": "# 2D Exposure-Response Attribution for Novel-Novel Combo (KRS-101 + SHP-202)\n# Exposure-matched design breaks collinearity between AUC_KRS and AUC_SHP!\nfit_orr <- glm(ORR ~ scale(log(AUC_KRS)) + scale(AUC_SHP) +\n                     I(scale(log(AUC_KRS)) * scale(AUC_SHP)) + ECOG + BASE_SLD,\n               family = binomial(link = 'logit'), data = phase2b_df)\n\n# Separate toxicity attribution models to guide targeted dose modification\nfit_alt <- glm(G3_ALT  ~ log(AUC_KRS) + AUC_SHP, family = binomial(), data = phase2b_df)\nfit_plt <- glm(G3_PLT  ~ log(AUC_KRS) + AUC_SHP, family = binomial(), data = phase2b_df)\n\n# Likelihood ratio test for SHP-202 contribution (21 CFR 300.50)\nfit_krs_only <- glm(ORR ~ scale(log(AUC_KRS)) + ECOG + BASE_SLD,\n                    family = binomial(), data = phase2b_df)\nanova(fit_krs_only, fit_orr, test = 'Chisq')"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "KRS-101 + SHP-202 双新药联合暴露叠加与降量优化",
+      "targetHintZh": "模拟联用导致主药暴露等效上移与毒性斜率变陡时，下调单药剂量对联合净效用的改善。",
+      "params": {
+        "selectedDose_mg": 400,
+        "d50Abs_mg": 200,
+        "aucMax_ugHrMl": 120,
+        "ec50Eff_ugHrMl": 30,
+        "emaxOrrPct": 58,
+        "giToxSlopePer100mg": 0.28,
+        "tabletStrength_mg": 100
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理以“主动调降联用 KRS 至 250 mg 抵消 1.7× CYP3A4 增敏”的神来之笔，联合统计团队构建 3 臂随机暴露匹配 IIb 期设计，一举拆解 21 CFR 300.50 复方贡献、PK 伪协同排雷与 48% 毒性减量三大难题，成功赢得 FDA EOP2 绿灯。",

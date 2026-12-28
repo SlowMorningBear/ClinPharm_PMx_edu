@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   Award,
   BarChart3,
+  Check,
   CheckCircle2,
   Clock,
   Dices,
@@ -13,6 +14,7 @@ import {
   FileText,
   FlaskConical,
   Gamepad2,
+  Link2,
   Mail,
   Play,
   RotateCcw,
@@ -56,7 +58,9 @@ import {
   generateStage7FdaIrs,
   generateUspiRedlineClauses,
   getStage2ShockInfo,
+  getStage4CmcCrisisCopy,
   getStage4ExtraCrisisCopy,
+  getStage6ModalityPillarCopy,
   parseCampaignReplaySnapshot,
   simulateStage5DoseArms,
   type CampaignArchetypeId,
@@ -88,6 +92,9 @@ import {
   type UspiRedlineClause,
   type UspiRedlineOutcome,
 } from '@web/engine/campaignEngine';
+
+import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
+import type { CampaignRunSummary } from '@web/utils/learningProfile';
 
 type ActiveStep =
   | 'SETUP'
@@ -121,8 +128,20 @@ const EMPTY_POPPK_SPEC: PopPkModelSpec = {
 
 const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
 
-export const CampaignSimulatorView: React.FC = () => {
-  const [archetype, setArchetype] = useState<CampaignArchetypeId>('ORAL_KINASE');
+export interface CampaignSimulatorViewProps {
+  initialArchetype?: CampaignArchetypeId;
+  initialSeed?: number;
+  onConfigChange?: (archetype: CampaignArchetypeId, seed: number) => void;
+  onCampaignComplete?: (run: Omit<CampaignRunSummary, 'id' | 'timestamp'>) => void;
+}
+
+export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
+  initialArchetype,
+  initialSeed,
+  onConfigChange,
+  onCampaignComplete,
+}) => {
+  const [archetype, setArchetype] = useState<CampaignArchetypeId>(initialArchetype ?? 'ORAL_KINASE');
   const [difficulty, setDifficulty] = useState<CampaignDifficulty>('STANDARD');
   const [startStage, setStartStage] = useState<CampaignStartStage>('STAGE_1_FIH');
   const [portfolioMode, setPortfolioMode] = useState<boolean>(false);
@@ -136,8 +155,14 @@ export const CampaignSimulatorView: React.FC = () => {
   const [uspiOut, setUspiOut] = useState<UspiRedlineOutcome | null>(null);
   const [importedReplay, setImportedReplay] = useState<CampaignReplaySnapshot | null>(null);
   const [importErrorZh, setImportErrorZh] = useState<string>('');
-  const [seed, setSeed] = useState<number>(202604);
+  const [seed, setSeed] = useState<number>(initialSeed ?? 202604);
   const [step, setStep] = useState<ActiveStep>('SETUP');
+  const [copiedWarRoomUrl, setCopiedWarRoomUrl] = useState<boolean>(false);
+  const lastRecordedKeyRef = useRef<string>('');
+
+  useEffect(() => {
+    onConfigChange?.(archetype, seed);
+  }, [archetype, seed, onConfigChange]);
 
   const asset = useMemo(
     () => generateCampaignAsset(archetype, seed, difficulty),
@@ -212,10 +237,12 @@ export const CampaignSimulatorView: React.FC = () => {
   );
 
   const stage2Shock = useMemo(() => getStage2ShockInfo(asset), [asset]);
+  const stage4CmcCopy = useMemo(() => getStage4CmcCrisisCopy(asset), [asset]);
   const stage4ExtraCopy = useMemo(
     () => getStage4ExtraCrisisCopy(asset.physics.stage4ExtraCrisisId),
     [asset]
   );
+  const stage6PillarCopy = useMemo(() => getStage6ModalityPillarCopy(asset), [asset]);
 
   const stage7Irs = useMemo(() => {
     if (!s5Out || !s6Out) return [];
@@ -324,6 +351,23 @@ export const CampaignSimulatorView: React.FC = () => {
       totalBudgetM: hud.budget,
     });
   }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, uspiOut, portfolioOut, hud]);
+
+  useEffect(() => {
+    if (step !== 'STAGE_8' || !finalScorecard || !onCampaignComplete) return;
+    const key = `${asset.physics.archetype}_${seed}_${finalScorecard.overallScore}_${finalScorecard.pmrCount}`;
+    if (lastRecordedKeyRef.current === key) return;
+    lastRecordedKeyRef.current = key;
+    onCampaignComplete({
+      archetypeId: asset.physics.archetype,
+      codeName: asset.physics.codeName,
+      difficulty,
+      overallScore: finalScorecard.overallScore,
+      letterGrade: finalScorecard.letterGrade,
+      verdict: finalScorecard.verdict,
+      pmrCount: finalScorecard.pmrCount,
+      seed,
+    });
+  }, [step, finalScorecard, onCampaignComplete, asset, seed, difficulty]);
 
   const [s3Locked, setS3Locked] = useState<boolean>(false);
   const [s4Locked, setS4Locked] = useState<boolean>(false);
@@ -451,6 +495,29 @@ export const CampaignSimulatorView: React.FC = () => {
             >
               <Dices className="h-3.5 w-3.5" />
               随机新分子
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(
+                  buildAbsoluteShareUrl({ tab: 'campaign', archetype, seed })
+                );
+                setCopiedWarRoomUrl(true);
+                setTimeout(() => setCopiedWarRoomUrl(false), 1800);
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#444746] transition hover:bg-[#f8f9fa]"
+            >
+              {copiedWarRoomUrl ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#137333]" />
+                  已复制战局链接
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  复制战局链接
+                </>
+              )}
             </button>
             {step !== 'SETUP' && (
               <button
@@ -1191,23 +1258,23 @@ export const CampaignSimulatorView: React.FC = () => {
       {step === 'STAGE_4' && (
         <div className="space-y-5">
           <div className="grid gap-4 lg:grid-cols-3">
-            {/* CMC Crisis */}
+            {/* CMC Crisis (Modality-Native!) */}
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="text-xs font-bold text-amber-700">
-                危机 B：CMC {asset.cmcProfile.ffpStockWeeksLeft} 周后停产早期剂型！
+                {stage4CmcCopy.titleZh}
               </div>
               <p className="rounded-lg bg-amber-50 p-2.5 text-[11px] leading-relaxed text-amber-950">
-                {asset.cmcProfile.cmcAlertSummaryZh}
+                {stage4CmcCopy.alertPrefixZh}
               </p>
               <DecisionGroup
-                title="CMC 剂型桥接决策"
+                title={stage4CmcCopy.groupTitleZh}
                 shuffleKey={seed + 401}
                 value={s4Dec.cmcChoice}
                 onChange={(v) => setS4Dec((p) => ({ ...p, cmcChoice: v as CmcCrisisChoice }))}
                 options={[
-                  { id: 'RBA_BRIDGE_POPPK_POOL', label: '暴露等效微调换药 + 并行交叉 rBA + PopPK 剂型协变量池化', desc: '按试算比例调整商业片剂量继续入组，强制记录 FORM/餐态并并行完成正式 rBA 研究。' },
-                  { id: 'BLIND_SAME_DOSE_SWAP', label: '维持原标称毫克数平滑切入新商业剂型，保持中心盲态与给药连贯', desc: '避免频繁更改片剂规格引起研究者混淆，计划在 III 期前再补做商业片 BE 验证。' },
-                  { id: 'PAUSE_REMAKE_FFP', label: '暂停入组并由 CDMO 应急加急重产一批 Phase 1 FFP 胶囊', desc: '彻底杜绝 Phase 2 内部剂型混杂，以最纯粹单一剂型锁定 EOP2 疗效终点。' },
+                  { id: 'RBA_BRIDGE_POPPK_POOL', label: stage4CmcCopy.optBridgeLabel, desc: stage4CmcCopy.optBridgeDesc },
+                  { id: 'BLIND_SAME_DOSE_SWAP', label: stage4CmcCopy.optBlindLabel, desc: stage4CmcCopy.optBlindDesc },
+                  { id: 'PAUSE_REMAKE_FFP', label: stage4CmcCopy.optPauseLabel, desc: stage4CmcCopy.optPauseDesc },
                 ]}
               />
               {s4Locked && (
@@ -1458,29 +1525,21 @@ export const CampaignSimulatorView: React.FC = () => {
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               <DecisionGroup
-                title="1. DDI 策略（ICH M12）"
+                title={stage6PillarCopy.ddiTitleZh}
                 shuffleKey={seed + 601}
                 value={s6Dec.ddiStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, ddiStrategy: v as Stage6Decisions['ddiStrategy'] }))}
-                options={[
-                  { id: 'CLINICAL_DDI_PLUS_PBPK', label: '强抑剂临床 DDI 锚定 + 验证型 PBPK 外推', desc: '开展 1 项强抑制剂健康人试验，其余中/弱抑制及诱导交由验证 PBPK 外推。' },
-                  { id: 'PBPK_WAIVER_ONLY', label: '纯 PBPK 建模豁免（或仅评估细胞因子 DDI）', desc: '基于体外酶动力学与生物药机理直接申请免做临床 DDI，节省约 $1.5M。' },
-                  { id: 'DEFER_TO_PMR', label: 'NDA 阶段写保守禁用，上市后再补临床 DDI', desc: '加快申报时间表，上市后再以 PMR 形式逐步解锁合并用药标签。' },
-                ]}
+                options={stage6PillarCopy.ddiOptions}
               />
               <DecisionGroup
-                title="2. 心脏安全 QTc（ICH E14/S7B）"
+                title={stage6PillarCopy.qtcTitleZh}
                 shuffleKey={seed + 602}
                 value={s6Dec.qtcStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, qtcStrategy: v as Stage6Decisions['qtcStrategy'] }))}
-                options={[
-                  { id: 'CQTC_WAIVER', label: '高质量密集配对 ECG + 浓度-QTc 申请 TQT 豁免', desc: '依托早期高暴露配对心电与 S7B 非临床双阴性申请免做独立 TQT。' },
-                  { id: 'STANDALONE_TQT', label: '开展独立 4 臂阳性对照 TQT 研究', desc: '设立莫西沙星阳性对照独立确认心脏安全边界，规避建模争议。' },
-                  { id: 'MINIMAL_ECG', label: '仅汇总 Phase 3 常规安全 ECG，不做 C-QTc 建模', desc: '以临床未见尖端扭转型室速（TdP）事件作为心脏安全论据。' },
-                ]}
+                options={stage6PillarCopy.qtcOptions}
               />
               <DecisionGroup
-                title="3. 肾损伤策略（FDA 2024）"
+                title={stage6PillarCopy.renalTitleZh}
                 shuffleKey={seed + 603}
                 value={s6Dec.renalStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, renalStrategy: v as Stage6Decisions['renalStrategy'] }))}
@@ -1490,7 +1549,7 @@ export const CampaignSimulatorView: React.FC = () => {
                 ]}
               />
               <DecisionGroup
-                title="4. 肝损伤策略（FDA 2026 草案）"
+                title={stage6PillarCopy.hepaticTitleZh}
                 shuffleKey={seed + 604}
                 value={s6Dec.hepaticStrategy}
                 onChange={(v) => setS6Dec((p) => ({ ...p, hepaticStrategy: v as Stage6Decisions['hepaticStrategy'] }))}

@@ -164,7 +164,18 @@
         "purposeZh": "对比 6 mg QD 与 12 mg QD（以及合并中效 CYP3A 抑制剂使 M1 翻倍情景）下的 24 小时平均 TYK2 抑制率与峰值 JAK1/2 脱靶抑制率。",
         "code": "calc_selectivity_window <- function(dose_mg, ddi_m1_fold = 1.0) {\n  t <- seq(0, 24, by = 0.25)\n  # Steady-state unbound plasma concentration profiles (nM) calibrated to 6 mg QD\n  scale <- dose_mg / 6.0\n  cu_p  <- scale * (110 * exp(-0.10 * t) + 18) * (1 - 0.75 * exp(-1.5 * t))\n  cu_m1 <- scale * ddi_m1_fold * (22 * exp(-0.04 * t) + 8)\n\n  # Whole-blood unbound IC50s (nM): Parent highly selective, M1 less selective for JAK1/2\n  tyk2_ratio <- cu_p / 12.0   + cu_m1 / 25.0\n  jak_ratio  <- cu_p / 1600.0 + cu_m1 / 520.0\n\n  inh_tyk2 <- 100 * tyk2_ratio / (1 + tyk2_ratio)\n  inh_jak  <- 100 * jak_ratio  / (1 + jak_ratio)\n\n  data.frame(\n    Scenario = sprintf(\"%d mg QD (M1 DDI x%.1f)\", dose_mg, ddi_m1_fold),\n    Avg_TYK2_Inh_pct = round(mean(inh_tyk2), 1),\n    Max_JAK12_Inh_pct = round(max(inh_jak), 1),\n    Boxed_Warning_Risk = ifelse(max(inh_jak) > 20, \"HIGH (JAK Spillover)\", \"LOW (Clean TYK2 Window)\")\n  )\n}\n\nrbind(\n  calc_selectivity_window(6, 1.0),\n  calc_selectivity_window(6, 2.0),\n  calc_selectivity_window(12, 1.0),\n  calc_selectivity_window(12, 2.0)\n)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "TYK-306 变构 TYK2 抑制剂游离暴露与 24h 通路占有率窗口",
+      "targetHintZh": "对比短半衰期高选择性结合在 QD 给药下的稳态谷值靶点占有率。",
+      "params": {
+        "dose_mg": 60,
+        "dosingInterval_hr": 24,
+        "plasmaHalfLife_hr": 10,
+        "targetResynthHalfLife_hr": 24,
+        "kinactOverKi_perHrNm": 0.012
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "在 ORAL Surveillance 之后的严苛监管环境中，“免除 JAK 类黑框警告”是口服免疫小分子最具含金量的商业皇冠。通过以母药 + 活性代谢物 M1 的游离浓度-人体全血 pSTAT 覆盖图谱果断锁定 6 mg QD，在 Emax 平台拐点拒绝为了 +5% PASI 而冒险跨入 JAK1/2 脱靶泥潭，并前瞻性完成 CYP3A DDI 与肝损最差情景边界验证，团队完美复刻 Sotyktu 的审评胜局，守住百亿级无黑框商业标签。",

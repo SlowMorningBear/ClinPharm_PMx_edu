@@ -189,7 +189,19 @@
         "purposeZh": "自动生成 FIH MAD Day 14 Hamilton 时间加权混样移液表，审计大鼠/食蟹猴/比格犬的 MIST 覆盖度，并计算母药与活性代谢物 M4 的总游离药效当量贡献比。",
         "code": "import numpy as np\n\n# 1. Hamilton/Hop time-weighted AUC pooling volumes (0 to 24h steady state)\ntimes_h = np.array([0, 0.5, 1, 2, 4, 6, 8, 12, 24], dtype=float)\ndt = np.zeros_like(times_h)\ndt[0]  = 0.5 * (times_h[1] - times_h[0])\ndt[-1] = 0.5 * (times_h[-1] - times_h[-2])\ndt[1:-1] = 0.5 * (times_h[2:] - times_h[:-2])\n\n# Scale so smallest aliquot >= 10 uL\nvols_uL = np.round(dt / dt.min() * 10.0, 1)\nprint(\"Hamilton AUC Pooling Aliquots (uL):\", dict(zip(times_h, vols_uL)))\n\n# 2. FDA 2020 MIST Audit & Active Moiety Unbound Contribution\nauc_parent_h = 4200.0   # ng*h/mL (human steady state)\nauc_m4_h     = 1090.0   # ng*h/mL (26% vs parent)\nauc_other_h  = 760.0    # other minor metabolites\ntotal_related = auc_parent_h + auc_m4_h + auc_other_h\nm4_pct_total = 100.0 * auc_m4_h / total_related\n\nfu_parent, fu_m4, rel_potency_m4 = 0.04, 0.10, 0.60\nact_parent_u = auc_parent_h * fu_parent\nact_m4_u     = auc_m4_h * fu_m4 * rel_potency_m4\nm4_pd_share  = 100.0 * act_m4_u / (act_parent_u + act_m4_u)\n\ntox_cov = {\"Rat_NOAEL\": 196.0 / auc_m4_h, \"Cyno_NOAEL\": 240.0 / auc_m4_h, \"Dog_Pilot\": 920.0 / auc_m4_h}\nprint(f\"M4 % of Total Drug-Related Exposure: {m4_pct_total:.1f}% (MIST Trigger >10%: {m4_pct_total > 10})\")\nprint(f\"M4 Unbound Pharmacologic Activity Share: {m4_pd_share:.1f}%\")\nfor sp, ratio in tox_cov.items():\n    status = \"PASS (>=50%)\" if ratio >= 0.5 else \"UNCOVERED (<50%)\"\n    print(f\"  {sp:12s}: {ratio*100:5.1f}% human AUC_ss -> {status}\")"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMX-760 FDA 2020 MIST 实战：人独有代谢物 M4 占 18% 且动物覆盖仅 0.2×",
+      "targetHintZh": "验证代谢物占人总暴露 18%（>10%）且毒理动物覆盖不足触发独立 MIST 非临床毒理门槛。",
+      "params": {
+        "herg": 40,
+        "cmax": 1.8,
+        "fuH": 0.08,
+        "fuA": 0.08,
+        "metPct": 18,
+        "metCov": 0.2
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理迅速主导了「6 周标准品确证 + 多路径毒理覆盖 + 游离活性当量 E-R 整合」双线作战：经 ICH M10 验证方法标定 M4 确占总相关暴露 16.5%（触发 MIST）且 Ames/微核/hERG 均为阴性；通过回溯大鼠/猴高剂量毒理及快速筛选确认比格犬口服 IMX-760 后 M4 暴露达人体稳态 85%（同时备选开展单种属 3 个月 M4 直接给药毒理以防万一），成功让 Phase 2a/2b 零停摆如期启动，并在 Phase 3 前完成全部 MIST 合规闭环！",

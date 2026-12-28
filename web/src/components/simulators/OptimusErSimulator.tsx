@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   CartesianGrid,
   ComposedChart,
@@ -26,7 +27,8 @@ const DEFAULT_OPT = {
 };
 
 export const OptimusErSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_OPT);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_OPT));
   const res = useMemo(() => simulateOptimusTradeoff(inp), [inp]);
 
   return (

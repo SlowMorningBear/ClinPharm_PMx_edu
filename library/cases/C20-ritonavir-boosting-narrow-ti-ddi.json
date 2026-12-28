@@ -164,7 +164,20 @@
         "purposeZh": "用于模拟 5 天利托那韦 BID 给药及停药后第 6–12 天肝脏 CYP3A4 酶活性恢复曲线，确定窄窗合药安全重启日期。",
         "code": "$PARAM KA = 1.2, KEL = 0.173, VF = 40.0, FU = 0.02, MW = 720.9, KINACT = 27.0, KI = 0.05, KDEG = 0.024\n$CMT GUT CENT ENZ\n$MAIN\nENZ_0 = 1.0;\n$ODE\ndouble IU_ODE = (CENT / VF) * (1000.0 / MW) * FU; // Ritonavir unbound uM\ndouble KINH   = (KINACT * IU_ODE) / (KI + IU_ODE);\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - KEL * CENT;\ndxdt_ENZ  =  KDEG * (1.0 - ENZ) - KINH * ENZ;\n$TABLE\ndouble IU_UM    = (CENT / VF) * (1000.0 / MW) * FU;\ndouble AUCR_TAC = 1.0 / (0.95 * ENZ + 0.05); // Victim fm,3A4 = 0.95 (e.g. tacrolimus)\n$CAPTURE IU_UM AUCR_TAC"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "VIR-304 + 利托那韦强效 CYP3A4 增效（fm=0.92, 抑制效率 0.95）",
+      "targetHintZh": "评估强 CYP3A4 抑制对主药及合用底物 >10× AUCR 的极端放大效应。",
+      "params": {
+        "tab": "ddi",
+        "fmCyp3a4": 0.92,
+        "inhibitorEfficiency": 0.95,
+        "imaxU_uM": 0.8,
+        "kiU_uM": 0.05,
+        "dose_mg": 300,
+        "mw_gMol": 500
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理通过动态 TDI-PBPK 模型向 DSMB 与监管清晰解耦了“酶恢复延迟 3–5 天”和“增效后肾清除途径切换”两大底层机理，以分级合药管理矩阵、单减主药（保留 100 mg 利托那韦）肾损泡罩及关键探针 DDI 校验方案顺利保住 III 期与高危目标人群。",

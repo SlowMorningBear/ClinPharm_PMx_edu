@@ -181,7 +181,19 @@
         "code": "# IMX-720 Pre-IND Unbound Safety Margin & Redfern hERG Recalculation\nspecies_data = {\n    'Cyno_NOAEL': {'auc_tot': 120.0, 'cmax_tot_uM': 24.0, 'fu': 0.02},\n    'Rat_NOAEL':  {'auc_tot':  90.0, 'cmax_tot_uM': 18.0, 'fu': 0.04},\n}\nhuman_qd = {'auc_tot': 10.0, 'cmax_tot_uM': 2.0, 'fu': 0.20}\nhuman_bid = {'auc_tot': 10.0, 'cmax_tot_uM': 1.1, 'fu': 0.20} # 45% peak shaving at identical daily AUC\nherg_ic50_uM = 8.0\n\n# 1. Total vs Unbound Exposure Margins\nh_auc_u = human_qd['auc_tot'] * human_qd['fu']\nfor sp, vals in species_data.items():\n    sm_tot = vals['auc_tot'] / human_qd['auc_tot']\n    sp_auc_u = vals['auc_tot'] * vals['fu']\n    sm_u = sp_auc_u / h_auc_u\n    print(f'{sp:10s} | Total Margin: {sm_tot:5.1f}x | Unbound AUC_u: {sp_auc_u:.2f} vs {h_auc_u:.2f} -> Unbound Margin: {sm_u:.2f}x')\n\n# 2. Redfern hERG Safety Margin: QD vs BID Peak Shaving\nfor name, reg in [('QD Regimen', human_qd), ('BID Peak-Shaved', human_bid)]:\n    cmax_u = reg['cmax_tot_uM'] * reg['fu']\n    herg_m = herg_ic50_uM / cmax_u\n    status = 'PASS (>=30x)' if herg_m >= 30.0 else 'ALERT (<30x)'\n    print(f'{name:16s} | Human Cmax_u = {cmax_u:.3f} uM | hERG Margin = {herg_m:5.1f}x [{status}]')",
         "purposeZh": "精准对比食蟹猴与大鼠的总浓度安全窗 vs 游离暴露安全窗，并定量验证 BID 削峰如何将 Redfern hERG 边际从 20× 抬升至 36.4×。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMX-720 种属 fu 漂移（人 0.20 vs 动物 0.02，10× 差）游离安全窗崩塌",
+      "targetHintZh": "输入 fu_human=0.20 vs fu_animal=0.02，直观暴露总暴露 10× 边际在游离层面归零的危机。",
+      "params": {
+        "herg": 25,
+        "cmax": 2.0,
+        "fuH": 0.2,
+        "fuA": 0.02,
+        "metPct": 5,
+        "metCov": 1.2
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理力排众议拦截了「按总浓度 12× 蒙混申报」的高危提议，用游离药物假说全面重构 Pre-IND 游离暴露安全矩阵：诚实将 FIH 暴露封顶红线锚定于食蟹猴游离 NOAEL（AUC_u = 2.4 µg·h/mL），同时通过 BID 分次给药削减游离峰浓 45% 把 Redfern hERG 边际从 20× 精准拉升至 36.4×（并嵌入高精浓度-QTc 监测）；此举既让 IMX-720 零延误、零 Clinical Hold 顺利进入 FIH 实测人游离 PK/PD，又为后续是否需用使能制剂补做高游离暴露 GLP 毒理争取到 6 个月黄金数据验证期。",

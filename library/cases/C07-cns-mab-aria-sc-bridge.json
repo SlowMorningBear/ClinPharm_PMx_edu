@@ -165,7 +165,18 @@
         "purposeZh": "在 FDA BLA 临床药理审评中定量甄别究竟是 Cmax 还是 Cavg 驱动 ARIA-E，为皮下剂型桥接奠定统计学铁证。",
         "code": "# Compare Cmax,ss vs Cavg,ss as primary exposure driver of ARIA-E stratified by APOE e4\nfit_cmax <- glm(ARIA_E ~ CMAX_SS + factor(APOE4_COUNT) + BASE_MICROHEMORRHAGE,\n                family = binomial(link = \"logit\"), data = cns_safety_df)\nfit_cavg <- glm(ARIA_E ~ CAVG_SS + factor(APOE4_COUNT) + BASE_MICROHEMORRHAGE,\n                family = binomial(link = \"logit\"), data = cns_safety_df)\nAIC(fit_cmax, fit_cavg) # Lower AIC for Cmax supports SC peak-flattening advantage"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NEU-520 抗 Aβ 单抗 APOE ε4 纯合子 SC QW 削峰降 ARIA-E",
+      "targetHintZh": "对比 SC 720 mg QW 与 IV 750 mg Q2W 在匹配 Cavg 下的 Cmax 削峰与 ARIA-E 风险降幅。",
+      "params": {
+        "route": "SC_QW",
+        "dose_mg": 720,
+        "scBioavailability": 0.52,
+        "apoeGenotype": "HOMOZYGOTE",
+        "cl_Lday": 0.37
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "在神经退行性疾病单抗研发中，精准拆分“AUC 驱动药效”与“Cmax 驱动脑水肿 ARIA-E”是临床药理创造核心商业与临床价值的典范：它不仅支撑 USPI 中的 APOE ε4 基因检测与 MRI 监测框架，更直接赋能通过 PopPK + PET 生物标志物桥接高效拿下皮下自动注射器独立 BLA。",

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   BookMarked,
   Compass,
@@ -10,11 +10,28 @@ import {
   ShieldCheck,
   Sun,
 } from 'lucide-react';
-import type { DevelopmentPhase } from '@library/schema/schemas';
+import type { DevelopmentPhase, SimulatorType } from '@library/schema/schemas';
 import { LIBRARY_COUNTS } from './data/libraryMeta';
 import type { TrackId } from './data/curriculumTracks';
+import type { CampaignArchetypeId } from './engine/campaignEngine';
 import { LifecycleMapView } from './pages/LifecycleMapView';
 import { CaseCatalogView } from './pages/CaseCatalogView';
+import {
+  buildHashUrl,
+  parseHashRoute,
+  type NavTab,
+} from './utils/hashRouter';
+import {
+  loadLearningProfile,
+  recordCampaignRun,
+  recordMainDecision,
+  recordMiniDecision,
+  saveLearningProfile,
+  toggleCaseCompleted,
+  type CampaignRunSummary,
+  type DecisionVerdict,
+  type LearningProfile,
+} from './utils/learningProfile';
 
 const CampaignSimulatorView = lazy(() =>
   import('./pages/CampaignSimulatorView').then((m) => ({ default: m.CampaignSimulatorView }))
@@ -29,10 +46,7 @@ const KnowledgeVaultView = lazy(() =>
   import('./pages/KnowledgeVaultView').then((m) => ({ default: m.KnowledgeVaultView }))
 );
 
-type NavTab = 'map' | 'catalog' | 'campaign' | 'studio' | 'sandbox' | 'vault';
 type ThemeMode = 'light' | 'dark';
-
-const STORAGE_KEY = 'pmx_edu_completed_cases_v1';
 const THEME_KEY = 'pmx_edu_theme_v1';
 
 const LazyFallback: React.FC = () => (
@@ -42,11 +56,25 @@ const LazyFallback: React.FC = () => (
 );
 
 export const App: React.FC = () => {
-  const [tab, setTab] = useState<NavTab>('map');
-  const [activeCaseId, setActiveCaseId] = useState<string>('C01');
-  const [catalogInitTrack, setCatalogInitTrack] = useState<TrackId | 'ALL'>('ALL');
-  const [catalogInitPhase, setCatalogInitPhase] = useState<DevelopmentPhase | 'ALL'>('ALL');
+  const initialRoute = parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '');
+
+  const [tab, setTab] = useState<NavTab>(initialRoute.tab);
+  const [activeCaseId, setActiveCaseId] = useState<string>(initialRoute.caseId || 'C01');
+  const [activeAct, setActiveAct] = useState<number>(initialRoute.act ?? 1);
+  const [catalogInitTrack, setCatalogInitTrack] = useState<TrackId | 'ALL'>(
+    initialRoute.track ?? 'ALL'
+  );
+  const [catalogInitPhase, setCatalogInitPhase] = useState<DevelopmentPhase | 'ALL'>(
+    initialRoute.phase ?? 'ALL'
+  );
   const [catalogKey, setCatalogKey] = useState<number>(0);
+  const [activeSimulator, setActiveSimulator] = useState<SimulatorType | undefined>(
+    initialRoute.simulator
+  );
+  const [campaignArchetype, setCampaignArchetype] = useState<CampaignArchetypeId | undefined>(
+    initialRoute.archetype
+  );
+  const [campaignSeed, setCampaignSeed] = useState<number | undefined>(initialRoute.seed);
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -67,42 +95,122 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
-  const [completedCaseIds, setCompletedCaseIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [profile, setProfile] = useState<LearningProfile>(() => loadLearningProfile());
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedCaseIds));
-    } catch {
-      // ignore storage errors
-    }
-  }, [completedCaseIds]);
+    saveLearningProfile(profile);
+  }, [profile]);
 
-  const handleOpenCase = (caseId: string) => {
-    setActiveCaseId(caseId);
-    setTab('studio');
+  const pushHash = useCallback((nextHash: string) => {
+    if (typeof window === 'undefined') return;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+  }, []);
+
+  // Listen for browser Back/Forward or pasted deep links
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHashRoute(window.location.hash);
+      setTab(parsed.tab);
+      if (parsed.tab === 'studio') {
+        setActiveCaseId(parsed.caseId);
+        if (parsed.act) setActiveAct(parsed.act);
+      } else if (parsed.tab === 'catalog') {
+        setCatalogInitTrack(parsed.track ?? 'ALL');
+        setCatalogInitPhase(parsed.phase ?? 'ALL');
+        setCatalogKey((k) => k + 1);
+      } else if (parsed.tab === 'sandbox' && parsed.simulator) {
+        setActiveSimulator(parsed.simulator);
+      } else if (parsed.tab === 'campaign') {
+        if (parsed.archetype) setCampaignArchetype(parsed.archetype);
+        if (parsed.seed) setCampaignSeed(parsed.seed);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigateTab = (nextTab: NavTab) => {
+    setTab(nextTab);
+    if (nextTab === 'studio') {
+      pushHash(buildHashUrl({ tab: 'studio', caseId: activeCaseId, act: activeAct }));
+    } else if (nextTab === 'sandbox') {
+      pushHash(buildHashUrl({ tab: 'sandbox', simulator: activeSimulator }));
+    } else if (nextTab === 'campaign') {
+      pushHash(
+        buildHashUrl({ tab: 'campaign', archetype: campaignArchetype, seed: campaignSeed })
+      );
+    } else {
+      pushHash(buildHashUrl({ tab: nextTab }));
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCase = (caseId: string, act = 1) => {
+    setActiveCaseId(caseId);
+    setActiveAct(act);
+    setTab('studio');
+    setProfile((p) => ({ ...p, lastVisitedCaseId: caseId }));
+    pushHash(buildHashUrl({ tab: 'studio', caseId, act }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleActChange = (nextAct: number) => {
+    setActiveAct(nextAct);
+    pushHash(buildHashUrl({ tab: 'studio', caseId: activeCaseId, act: nextAct }));
+  };
+
   const handleOpenCatalog = (opts?: { track?: TrackId | 'ALL'; phase?: DevelopmentPhase | 'ALL' }) => {
-    setCatalogInitTrack(opts?.track ?? 'ALL');
-    setCatalogInitPhase(opts?.phase ?? 'ALL');
+    const tr = opts?.track ?? 'ALL';
+    const ph = opts?.phase ?? 'ALL';
+    setCatalogInitTrack(tr);
+    setCatalogInitPhase(ph);
     setCatalogKey((k) => k + 1);
     setTab('catalog');
+    pushHash(buildHashUrl({ tab: 'catalog', track: tr, phase: ph }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleToggleComplete = (caseId: string) => {
-    setCompletedCaseIds((prev) =>
-      prev.includes(caseId) ? prev.filter((id) => id !== caseId) : [...prev, caseId]
-    );
+    setProfile((prev) => toggleCaseCompleted(prev, caseId));
   };
+
+  const handleRecordMainDecision = (caseId: string, optionId: string, verdict: DecisionVerdict) => {
+    setProfile((prev) => recordMainDecision(prev, caseId, optionId, verdict));
+  };
+
+  const handleRecordMiniDecision = (
+    caseId: string,
+    issueId: string,
+    optionId: string,
+    verdict: DecisionVerdict
+  ) => {
+    setProfile((prev) => recordMiniDecision(prev, caseId, issueId, optionId, verdict));
+  };
+
+  const handleRecordCampaignRun = useCallback(
+    (run: Omit<CampaignRunSummary, 'id' | 'timestamp'>) => {
+      setProfile((prev) => recordCampaignRun(prev, run));
+    },
+    []
+  );
+
+  const handleSelectSimulator = (sim: SimulatorType) => {
+    setActiveSimulator(sim);
+    pushHash(buildHashUrl({ tab: 'sandbox', simulator: sim }));
+  };
+
+  const handleCampaignConfigChange = useCallback(
+    (archetype: CampaignArchetypeId, seed: number) => {
+      setCampaignArchetype(archetype);
+      setCampaignSeed(seed);
+      pushHash(buildHashUrl({ tab: 'campaign', archetype, seed }));
+    },
+    [pushHash]
+  );
+
+  const completedCaseIds = profile.completedCaseIds;
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-[#1f1f1f]">
@@ -110,7 +218,7 @@ export const App: React.FC = () => {
       <header className="sticky top-0 z-30 border-b border-[#dadce0] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <button
-            onClick={() => setTab('map')}
+            onClick={() => navigateTab('map')}
             className="group flex items-center gap-3 text-left"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1a73e8] font-display text-xs font-bold tracking-tight text-white shadow-sm transition group-hover:bg-[#1557b0]">
@@ -133,7 +241,7 @@ export const App: React.FC = () => {
             <nav className="flex flex-wrap items-center gap-1" aria-label="Primary Navigation">
               <NavButton
                 active={tab === 'map'}
-                onClick={() => setTab('map')}
+                onClick={() => navigateTab('map')}
                 icon={Compass}
                 label="概览"
               />
@@ -145,25 +253,25 @@ export const App: React.FC = () => {
               />
               <NavButton
                 active={tab === 'campaign'}
-                onClick={() => setTab('campaign')}
+                onClick={() => navigateTab('campaign')}
                 icon={Gamepad2}
                 label="定量模拟盘"
               />
               <NavButton
                 active={tab === 'studio'}
-                onClick={() => setTab('studio')}
+                onClick={() => navigateTab('studio')}
                 icon={GraduationCap}
                 label={`实战工坊 (${activeCaseId})`}
               />
               <NavButton
                 active={tab === 'sandbox'}
-                onClick={() => setTab('sandbox')}
+                onClick={() => navigateTab('sandbox')}
                 icon={FlaskConical}
                 label="定量实验室"
               />
               <NavButton
                 active={tab === 'vault'}
-                onClick={() => setTab('vault')}
+                onClick={() => navigateTab('vault')}
                 icon={BookMarked}
                 label="法规档案库"
               />
@@ -189,9 +297,12 @@ export const App: React.FC = () => {
         {tab === 'map' && (
           <LifecycleMapView
             completedCaseIds={completedCaseIds}
+            profile={profile}
+            onImportProfile={setProfile}
+            onOpenCase={handleOpenCase}
             onOpenCatalog={handleOpenCatalog}
-            onLaunchCampaign={() => setTab('campaign')}
-            onNavigateTab={setTab}
+            onLaunchCampaign={() => navigateTab('campaign')}
+            onNavigateTab={navigateTab}
           />
         )}
         {tab === 'catalog' && (
@@ -200,21 +311,39 @@ export const App: React.FC = () => {
             completedCaseIds={completedCaseIds}
             initialTrack={catalogInitTrack}
             initialPhase={catalogInitPhase}
-            onSelectCase={handleOpenCase}
+            onSelectCase={(cid) => handleOpenCase(cid, 1)}
           />
         )}
         <Suspense fallback={<LazyFallback />}>
-          {tab === 'campaign' && <CampaignSimulatorView />}
+          {tab === 'campaign' && (
+            <CampaignSimulatorView
+              initialArchetype={campaignArchetype}
+              initialSeed={campaignSeed}
+              onConfigChange={handleCampaignConfigChange}
+              onCampaignComplete={handleRecordCampaignRun}
+            />
+          )}
           {tab === 'studio' && (
             <CaseStudioView
               caseId={activeCaseId}
+              initialAct={activeAct}
               completedCaseIds={completedCaseIds}
-              onSelectCase={setActiveCaseId}
+              savedCaseDecision={profile.caseDecisions[activeCaseId]}
+              onSelectCase={(cid) => handleOpenCase(cid, 1)}
+              onActChange={handleActChange}
               onToggleComplete={handleToggleComplete}
-              onBackToMap={() => setTab('catalog')}
+              onRecordMainDecision={handleRecordMainDecision}
+              onRecordMiniDecision={handleRecordMiniDecision}
+              onBackToMap={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
             />
           )}
-          {tab === 'sandbox' && <SandboxLabView onOpenCase={handleOpenCase} />}
+          {tab === 'sandbox' && (
+            <SandboxLabView
+              initialSimulator={activeSimulator}
+              onSelectSimulator={handleSelectSimulator}
+              onOpenCase={(cid) => handleOpenCase(cid, 1)}
+            />
+          )}
           {tab === 'vault' && <KnowledgeVaultView />}
         </Suspense>
       </main>
@@ -228,7 +357,7 @@ export const App: React.FC = () => {
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">
-            v9.0 · {LIBRARY_COUNTS.cases} Cases (43 FIH) · 40 Simulators · War Room v4.0 · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
+            {LIBRARY_COUNTS.cases} Programs · 40 Simulators · Campaign War Room · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
           </span>
         </div>
       </footer>
@@ -244,6 +373,7 @@ const NavButton: React.FC<{
 }> = ({ active, onClick, icon: Icon, label }) => (
   <button
     onClick={onClick}
+    aria-current={active ? 'page' : undefined}
     className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
       active
         ? 'bg-[#d3e3fd] text-[#041e49]'

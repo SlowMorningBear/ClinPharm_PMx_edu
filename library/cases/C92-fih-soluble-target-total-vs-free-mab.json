@@ -189,7 +189,17 @@
         "code": "# Soluble Target mAb (SOL-920) QSS-TMDD: Total Target Surge vs True Free Suppression\n# Demonstrates why 85-fold Total Cytokine Surge = >99% True Free Suppression!\nlibrary(mrgsolve)\n\ncode <- '\n$PARAM\n  CL   = 0.22,   V1 = 3.1,   Q = 0.65,   V2 = 2.6,  // Human IgG1 linear PK (L/d, L)\n  KD   = 0.03,   // 30 pM = 0.03 nM\n  R0   = 0.002,  // Baseline free cytokine = 2 pM = 0.002 nM (40 pg/mL)\n  KDEG = 8.32,   // Free cytokine t1/2 = 2 hr -> ln(2)/(2/24) = 8.32 /day\n  KINT = 0.035,  // Drug-cytokine complex elimination ~ mAb linear k_el (~20 d t1/2)\n  F_TIS = 0.20,  // Inflamed tissue interstitial mAb partition vs plasma\n  SYN_X = 10.0   // Inflamed tissue local cytokine synthesis upregulation\n\n$CMT CENT PERIPH RTOT\n$MAIN\n  double KSYN = R0 * KDEG;\n  RTOT_0 = R0;\n\n$ODE\n  double CTOT = CENT / V1; // nM (dose entered in nmol)\n  double CFREE = 0.5 * ((CTOT - RTOT - KD) + sqrt(pow(CTOT - RTOT - KD, 2) + 4*KD*CTOT));\n  double RC    = RTOT * CFREE / (KD + CFREE);\n  double RFREE = RTOT - RC;\n  dxdt_CENT   = -(CL/V1)*CFREE*V1 - (Q/V1)*CFREE*V1 + (Q/V2)*PERIPH - KINT*RC*V1;\n  dxdt_PERIPH =  (Q/V1)*CFREE*V1 - (Q/V2)*PERIPH;\n  dxdt_RTOT   =  KSYN - KDEG*RFREE - KINT*RC;\n\n$CAPTURE\n  CFREE_ugmL = CFREE * 0.15,\n  RTOT_fold  = RTOT / R0,\n  RFREE_pct_supp_plasma = 100 * (1 - RFREE / R0),\n  // Approximate tissue free suppression accounting for 20% mAb partition & local upregulation\n  CTIS_nM    = CFREE * F_TIS,\n  RFREE_pct_supp_tissue = 100 * (CTIS_nM / (KD * SYN_X + CTIS_nM))\n'\n\nmod <- mcode('sol920_tmdd', code)\n# Compare 30 mg (200 nmol) vs 150 mg (1000 nmol) vs 300 mg (2000 nmol) IV\nout <- mod %>% ev(amt = c(200, 1000, 2000), cmt = 1) %>% mrgsim(end = 28, delta = 1)\nprint(subset(as.data.frame(out), time %in% c(0, 7, 14, 28),\n             select = c(ID, time, CFREE_ugmL, RTOT_fold, RFREE_pct_supp_plasma, RFREE_pct_supp_tissue)))",
         "purposeZh": "用 mrgsolve 精确复现 30 mg IV 第 14 天总靶点暴涨近百倍（RTOT_fold）同时血浆真实游离靶点被压制 >99% 的数学全貌，并定量揭示为何需继续爬坡至 150–300 mg 才能确保炎症病灶组织（仅 20% 抗体分配 + 10× 局部上调）维持 >95% 游离靶点压制！"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "SOL-920 可溶性靶点单抗总靶点蓄积 100× vs 游离靶点压制 95%",
+      "targetHintZh": "观察低 Kss（高亲和力）下充分剂量使游离靶点占有率维持 >95% 而非线性消耗被压制。",
+      "params": {
+        "dose_mg": 300,
+        "clLinear_Lday": 0.2,
+        "vmax_mgDay": 14,
+        "kss_ugMl": 1.2
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "定量药理与生物分析连夜交付可溶性靶点 QSS-TMDD 模拟与体外加标解离验证报告，在周日晚间紧急 SRC 会议一锤定音：一方面用 30 mg 第 14 天实测 85 倍总靶点精准拟合出人体在体真实 KD = 34 pM（与体外 30 pM 严丝合缝！），结合临床 hsCRP 无升高铁证彻底证清总靶点飙升纯属「失活复合物长寿蓄积」而非促炎风暴；另一方面现场复现 CRO 1:10 稀释 2 小时孵育引发的体外解离伪影，决定正式以「实测游离药 + 高耐药总靶点 TMDD 反演模型 + 下游功能炎症通路 PD」作为主药效标尺，周一准时放行 Cohort 3（100 mg）与 Cohort 4（300 mg）成功锁定炎症病灶 >95% 游离靶点压制窗！",

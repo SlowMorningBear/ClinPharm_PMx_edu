@@ -164,7 +164,16 @@
         "purposeZh": "对比 IV 15 mg/kg QW×4 与 SC 1,000 mg QW×4 的第 29 天总 IgG 降幅非劣效，并量化伴随 IgG1 单抗 AUC 跌幅。",
         "code": "$PARAM KA = 0.25, FSC = 0.52, CL = 0.35, VC = 3.2, VMAX = 18.0, KM = 2.5,\n       KCAT = 0.13, FSALV = 0.72, IC50_FCRN = 1.8, IGG0 = 10.0, COMAB_CL0 = 0.22\n$CMT DEPOT CENT IGG COMAB\n$MAIN\nF_DEPOT = FSC;\nIGG_0 = IGG0; // g/L baseline serum IgG\n$ODE\ndouble C_ODE    = CENT / VC;\ndouble BLK_ODE  = C_ODE / (IC50_FCRN + C_ODE);\ndouble KEFF_IGG = KCAT * (1.0 - FSALV * (1.0 - BLK_ODE));\ndouble KSYN_IGG = KCAT * (1.0 - FSALV) * IGG0;\ndouble CL_TMDD  = VMAX / (KM + C_ODE);\ndouble COMAB_CL = COMAB_CL0 * (1.0 - FSALV * (1.0 - BLK_ODE)) / (1.0 - FSALV);\ndxdt_DEPOT = -KA * DEPOT;\ndxdt_CENT  =  KA * DEPOT - ((CL + CL_TMDD) / VC) * CENT;\ndxdt_IGG   =  KSYN_IGG - KEFF_IGG * IGG;\ndxdt_COMAB = -(COMAB_CL / VC) * COMAB;\n$TABLE\ndouble CDRUG = CENT / VC;\ndouble BLOCK = CDRUG / (IC50_FCRN + CDRUG);\n$CAPTURE CDRUG BLOCK"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "FCR-902 FcRn 拮抗剂周期性 4QW×Q8W 对比持续 Q2W IgG 压制",
+      "targetHintZh": "切换周期性 vs 持续方案，对比 IgG 谷底压制深度（~66%）与谷值反弹窗口。",
+      "params": {
+        "regimen": "CYCLIC_4QW_Q8W",
+        "dose_mgKg": 10,
+        "maxCatabolismBoost": 3.5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "FcRn 拮抗剂的研发成败高度取决于对内源性 IgG 周转与受体饱和平台的机理掌控。借助 FcRn-IgG QSP 模型，团队精准将治疗定位在 60%–65% 最优安全有效窗（规避白蛋白下降 12% 与血脂/感染风险），对标 Vyvgart Hytrulo（ADAPT-SC）以第 29 天总 IgG 降幅非劣效直接打通 1,000 mg SC 桥接，并在方案与 USPI 第 7 节前瞻性锁定伴随单抗与 IVIG 的 FcRn 机制型 DDI 管控，实现科学、安全与商业速度三重最优。",

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -55,14 +56,15 @@ const SliderRow: React.FC<{
 // 37. Pre-IND FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / EMA MABEL)
 // ============================================================================
 export const FihStartingDoseSimulator: React.FC = () => {
-  const [modalityMode, setModalityMode] = useState<FihModalityMode>('NON_ONC_SMALL_MOL');
-  const [toxSpecies, setToxSpecies] = useState<FihToxSpecies>('CYNO');
-  const [noael, setNoael] = useState(10);
-  const [sf, setSf] = useState(10);
-  const [ec20, setEc20] = useState(2.0);
-  const [affinityRatio, setAffinityRatio] = useState(4.0);
-  const [clLhr, setClLhr] = useState(12);
-  const [mwDa, setMwDa] = useState(500);
+  const p = useSimulatorPreset();
+  const [modalityMode, setModalityMode] = useState<FihModalityMode>(() => p.str('modalityMode', 'NON_ONC_SMALL_MOL'));
+  const [toxSpecies, setToxSpecies] = useState<FihToxSpecies>(() => p.str('toxSpecies', 'CYNO'));
+  const [noael, setNoael] = useState(() => p.num('noael', 10));
+  const [sf, setSf] = useState(() => p.num('sf', 10));
+  const [ec20, setEc20] = useState(() => p.num('ec20', 2.0));
+  const [affinityRatio, setAffinityRatio] = useState(() => p.num('affinityRatio', 4.0));
+  const [clLhr, setClLhr] = useState(() => p.num('clLhr', 12));
+  const [mwDa, setMwDa] = useState(() => p.num('mwDa', 500));
 
   const res = useMemo(
     () =>
@@ -188,12 +190,13 @@ export const FihStartingDoseSimulator: React.FC = () => {
 // 38. Preclinical-to-Human PK Prediction (Mahmood RoE / Cyno fu / IVIVE)
 // ============================================================================
 export const HumanPkPredictionSimulator: React.FC = () => {
-  const [ratCl, setRatCl] = useState(25);
-  const [dogCl, setDogCl] = useState(14);
-  const [cynoCl, setCynoCl] = useState(12);
-  const [fuRatio, setFuRatio] = useState(1.2);
-  const [hepClint, setHepClint] = useState(18);
-  const [aoFrac, setAoFrac] = useState(0.0);
+  const p = useSimulatorPreset();
+  const [ratCl, setRatCl] = useState(() => p.num('ratCl', 25));
+  const [dogCl, setDogCl] = useState(() => p.num('dogCl', 14));
+  const [cynoCl, setCynoCl] = useState(() => p.num('cynoCl', 12));
+  const [fuRatio, setFuRatio] = useState(() => p.num('fuRatio', 1.2));
+  const [hepClint, setHepClint] = useState(() => p.num('hepClint', 18));
+  const [aoFrac, setAoFrac] = useState(() => p.num('aoFrac', 0.0));
 
   const res = useMemo(
     () =>
@@ -275,12 +278,13 @@ export const HumanPkPredictionSimulator: React.FC = () => {
 // 39. FIH SAD/MAD Escalation, Power Proportionality & Exposure Cap Simulator
 // ============================================================================
 export const FihSadMadEscalationSimulator: React.FC = () => {
-  const [startDose, setStartDose] = useState(10);
-  const [scheme, setScheme] = useState<FihEscalationScheme>('TWO_FOLD_STANDARD');
-  const [beta, setBeta] = useState(1.35);
-  const [halfLife, setHalfLife] = useState(24);
-  const [tau, setTau] = useState(24);
-  const [cap, setCap] = useState(350);
+  const p = useSimulatorPreset();
+  const [startDose, setStartDose] = useState(() => p.num('startDose', 10));
+  const [scheme, setScheme] = useState<FihEscalationScheme>(() => p.str('scheme', 'TWO_FOLD_STANDARD'));
+  const [beta, setBeta] = useState(() => p.num('beta', 1.35));
+  const [halfLife, setHalfLife] = useState(() => p.num('halfLife', 24));
+  const [tau, setTau] = useState(() => p.num('tau', 24));
+  const [cap, setCap] = useState(() => p.num('cap', 350));
 
   const res = useMemo(
     () =>
@@ -390,12 +394,13 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 // 40. Pre-IND Safety Margin (Redfern hERG 30x, Species fu Shift & FDA MIST)
 // ============================================================================
 export const FihSafetyMistSimulator: React.FC = () => {
-  const [herg, setHerg] = useState(8);
-  const [cmax, setCmax] = useState(3.5);
-  const [fuH, setFuH] = useState(0.12);
-  const [fuA, setFuA] = useState(0.04);
-  const [metPct, setMetPct] = useState(16);
-  const [metCov, setMetCov] = useState(0.25);
+  const p = useSimulatorPreset();
+  const [herg, setHerg] = useState(() => p.num('herg', 8));
+  const [cmax, setCmax] = useState(() => p.num('cmax', 3.5));
+  const [fuH, setFuH] = useState(() => p.num('fuH', 0.12));
+  const [fuA, setFuA] = useState(() => p.num('fuA', 0.04));
+  const [metPct, setMetPct] = useState(() => p.num('metPct', 16));
+  const [metCov, setMetCov] = useState(() => p.num('metCov', 0.25));
 
   const res = useMemo(
     () =>

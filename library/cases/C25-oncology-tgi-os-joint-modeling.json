@@ -164,7 +164,18 @@
         "purposeZh": "用于同步联合拟合纵向 SLD 肿瘤生长动态与患者总生存风险（OS Hazard），避免二阶段信息性删失偏倚。",
         "code": "$PROBLEM ONC-415 Joint TGI-OS Model (Claret TGI + Weibull OS Hazard)\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL COMP=(TUMOR) COMP=(CUMHAZ)\n$PK\n  Y0   = THETA(1) * EXP(ETA(1))       ; Baseline SLD (mm)\n  KG   = THETA(2) * (1 - THETA(6)*TRT) * EXP(ETA(2)) ; Net regrowth (/wk)\n  KD   = THETA(3) * EXP(ETA(3))       ; Drug kill rate (/wk)\n  LAM  = THETA(4) * EXP(ETA(4))       ; Resistance decay (/wk)\n  H0   = THETA(5)                     ; Baseline hazard scale\n  SHP  = THETA(7)                     ; Weibull shape\n  BKG  = THETA(8)                     ; Effect of log(KG) on OS hazard\n  A_0(1) = Y0\n  A_0(2) = 0\n$DES\n  DADT(1) = KG * A(1) - KD * EXP(-LAM * T) * A(1)\n  HAZ     = H0 * SHP * ((T + 1E-6)**(SHP - 1)) * EXP(BKG * LOG(KG / 0.04))\n  DADT(2) = HAZ\n$ERROR\n  IF (DVID.EQ.1) THEN ; Continuous Longitudinal Tumor SLD observation\n    F_FLAG = 0\n    IPRED  = A(1)\n    Y      = IPRED * (1 + EPS(1)) + EPS(2)\n  ENDIF\n  IF (DVID.EQ.2) THEN ; Time-to-Event Survival Likelihood (FLAG=1 event)\n    F_FLAG = 1\n    SURV   = EXP(-A(2))\n    IF (FLAG.EQ.0) Y = SURV\n    IF (FLAG.EQ.1) Y = SURV * H0 * SHP * ((TIME + 1E-6)**(SHP - 1)) * EXP(BKG * LOG(KG / 0.04))\n  ENDIF\n$ESTIMATION METHOD=COND LAPLACIAN NUMERICAL SLOW"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-415 免疫单抗 Week 8 缩瘤轨迹（kd=0.16/wk）预测 III 期 OS HR",
+      "targetHintZh": "调动肿瘤杀伤速率 kd 与耐药衰减 λ，观察早期 TSR 与终局 OS 风险比（HR）联动。",
+      "params": {
+        "baselineTumor_mm": 60,
+        "growthRateKg_perWeek": 0.03,
+        "killRateKd_perWeek": 0.16,
+        "resistanceLambda_perWeek": 0.08,
+        "controlKg_perWeek": 0.045
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理与统计团队采用无偏 Joint TGI-OS 联合似然模型，结合 8 项历史 2L NSCLC 试验的留一法外部校准（明确计入跨机制迁移方差），成功说服投资委员会否决“盲目全速豪赌”与“消极冻结”两个极端，转而采取“有限资金抢跑 III 期筹备 + Phase 2 55% OS 成熟度前瞻复核门控”的最高效风控方案。",

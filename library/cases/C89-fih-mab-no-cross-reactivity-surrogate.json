@@ -189,7 +189,21 @@
         "code": "# Lack of Cross-Reactivity mAb (XCR-890) FIH Projection using Human IgG1 Priors\n# Linear 2-comp typical human IgG1 priors (Dirks & Meibohm / Dong 2011)\n\nv1_L <- 3.1        # Central volume (L)\nv2_L <- 2.7        # Peripheral volume (L)\ncl_Ld <- 0.23      # Typical linear IgG1 CL (L/day)\nq_Ld <- 0.65       # Intercompartmental CL (L/day)\nmw_kDa <- 150\n\n# Human primary whole-blood functional potency (STAT6 inhibition)\nic20_ugmL <- 0.15 * mw_kDa / 1000  # 0.0225 ug/mL\nic50_ugmL <- 0.80 * mw_kDa / 1000  # 0.120 ug/mL\nic90_ugmL <- 6.50 * mw_kDa / 1000  # 0.975 ug/mL\n\n# 1. Starting dose anchors (MABEL IC20 vs PAD IC50 for Fc-silenced antagonist)\ndose_mabel_ic20_mg <- ic20_ugmL * v1_L   # ~0.07 mg\ndose_pad_ic50_mg   <- ic50_ugmL * v1_L   # ~0.37 mg\n\n# 2. Simulate 28-day trough coverage across proposed FIH SAD cohorts\n# Using analytical 2-comp macro-constants\nk10 <- cl_Ld / v1_L; k12 <- q_Ld / v1_L; k21 <- q_Ld / v2_L\nb_sum <- k10 + k12 + k21\nb_prod <- k10 * k21\nalpha <- 0.5 * (b_sum + sqrt(b_sum^2 - 4 * b_prod))\nbeta  <- 0.5 * (b_sum - sqrt(b_sum^2 - 4 * b_prod))\nA_frac <- (alpha - k21) / (alpha - beta)\nB_frac <- (k21 - beta)  / (alpha - beta)\n\nconc_2c <- function(dose_mg, day) {\n  (dose_mg / v1_L) * (A_frac * exp(-alpha * day) + B_frac * exp(-beta * day))\n}\n\ncohorts_mg <- c(0.3, 1.5, 10, 50, 150, 450)\nres <- data.frame(\n  Dose_mg = cohorts_mg,\n  Cmax_ugmL = round(cohorts_mg / v1_L, 3),\n  Day28_Ctrough_ugmL = round(conc_2c(cohorts_mg, 28), 3),\n  Peak_Inhib_pct = round(100 * (cohorts_mg / v1_L) / (ic50_ugmL + cohorts_mg / v1_L), 1),\n  D28_Target_Inhib_pct = round(100 * conc_2c(cohorts_mg, 28) / (ic50_ugmL + conc_2c(cohorts_mg, 28)), 1)\n)\nprint(res)\ncat('MABEL IC20:', round(dose_mabel_ic20_mg, 3), 'mg | PAD IC50:', round(dose_pad_ic50_mg, 2), 'mg\\n')",
         "purposeZh": "在完全没有食蟹猴 PK 数据时，利用大样本人 IgG1 二房室先验参数精确推演 XCR-890 从 MABEL/PAD 起点（0.3 mg）到 450 mg 饱和平台的峰值与第 28 天谷值靶点抑制曲线。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "XCR-890 无种属交叉反应（ICH S6(R1)）纯人源药理 MABEL 定标",
+      "targetHintZh": "由于动物无靶点结合（NOAEL 无毒理意义），以人源 EC20=0.2 nM 药理 MABEL 锁定 FIH 起点。",
+      "params": {
+        "modalityMode": "HIGH_RISK_BIOLOGIC",
+        "toxSpecies": "CYNO",
+        "noael": 100,
+        "sf": 10,
+        "ec20": 0.2,
+        "affinityRatio": 25.0,
+        "clLhr": 0.012,
+        "mwDa": 148000
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "项目组果断采纳 ICH S6(R1) 合规替代路线并在 Pre-IND 会议一次获得 FDA 书面背书：放弃毫无药理意义的非结合食蟹猴毒理，以人靶点敲入鼠（hKI）4 周 GLP 毒理直接评价临床分子 XCR-890 的靶点及脱靶安全（配合高频负荷给药与 ADA 监测保住全程暴露），辅以鼠源替代抗体 mXCR-890 开展定性长期危害识别及人源全血 CRA/组织交叉反应（TCR）清查；起始剂量则精准锚定于人源全血 STAT6 抑制 MABEL/PAD（0.3 mg IV，配合 Fc 沉默安全属性与哨兵观察），爬坡上限由 hKI 鼠实测暴露帽与 10× 人 IC90 双重锁死，顺利实现零暂停 IND 放行！",

@@ -181,7 +181,19 @@
         "code": "import math\n\n# ONC-715 Human Clearance: Naive HLM/Hepatocyte IVIVE vs Benchmark-Corrected AO Cytosol Model\nQH_Lhr      = 87.0      # Human hepatic blood flow (L/hr)\nfub         = 0.12      # Unbound fraction in blood (fu_p / R_bp)\nhpgl        = 120e6     # Hepatocytes per gram liver\ncyt_mg_g    = 80.7      # Cytosolic protein per gram liver (mg/g)\nliver_wt_g  = 1500.0    # Human liver weight (g)\n\n# 1. Naive Hepatocyte IVIVE (ignoring AO cytosolic degradation & empirical bias)\nclint_hep_u_uLmin1e6 = 15.0\nclint_naive_Lhr = clint_hep_u_uLmin1e6 * 1e-6 * (hpgl / 1e6) * liver_wt_g * 60.0\ncl_naive = (QH_Lhr * fub * clint_naive_Lhr) / (QH_Lhr + fub * clint_naive_Lhr)\nfh_naive = 1.0 - cl_naive / QH_Lhr\n\n# 2. Human Liver Cytosol (HLC) AO Turnover: t1/2 = 12 min at 0.5 mg/mL cytosolic protein\nt_half_min   = 12.0\nprot_mg_mL   = 0.5\nfu_inc       = 0.85\nclint_hlc_u  = (math.log(2) / t_half_min) / prot_mg_mL / fu_inc  # mL/min/mg cytosolic protein\n# Apply Zientek (2010) empirical AO benchmark scaling factor (~3.5x for HLC batch)\nao_scale_sf  = 3.5\nclint_ao_Lhr = clint_hlc_u * 1e-3 * cyt_mg_g * liver_wt_g * 60.0 * ao_scale_sf\n\nclint_total_Lhr = clint_naive_Lhr + clint_ao_Lhr\ncl_true_ao = (QH_Lhr * fub * clint_total_Lhr) / (QH_Lhr + fub * clint_total_Lhr)\nfh_true_ao = 1.0 - cl_true_ao / QH_Lhr\n\n# Apparent oral clearance (CL/F assuming Fa*Fg = 0.9)\nclf_naive = cl_naive / (0.9 * fh_naive)\nclf_ao    = cl_true_ao / (0.9 * fh_true_ao)\n\nprint(f'Naive IVIVE:   CL_H = {cl_naive:.1f} L/hr | F_H = {fh_naive:.2f} | Oral CL/F = {clf_naive:.1f} L/hr')\nprint(f'AO-Corrected:  CL_H = {cl_true_ao:.1f} L/hr | F_H = {fh_true_ao:.2f} | Oral CL/F = {clf_ao:.1f} L/hr')\nprint(f'Oral Exposure Collapse Factor (Naive / True AO): {clf_ao / clf_naive:.1f}x lower in humans!')",
         "purposeZh": "定量复现人肝胞质 12 分钟 AO 代谢如何将口服表观清除率（CL/F）暴拉 10 倍以上，直观揭示为何朴素微粒体/肝细胞 IVIVE 会导致 FIH 彻底失算。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-715 醛氧化酶（AO 占比 0.65）导致常规肝微粒体 IVIVE 严重低估",
+      "targetHintZh": "观察非 CYP 醛氧化酶占比 65% 时真实人清除率相对朴素 IVIVE 的数倍放大。",
+      "params": {
+        "ratCl": 22,
+        "dogCl": 12,
+        "cynoCl": 16,
+        "fuRatio": 1.1,
+        "hepClint": 14,
+        "aoFrac": 0.65
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理果断亮起红灯，在距原定 IND 6 周前紧急叫停申报并启动 4 周 AO 拆弹验证包：通过人肝胞质加雷洛昔芬抑制确证 fm_AO > 85%，并借 Zientek 临床探针标定回归证明 ONC-715 人体全身清除率高达 ~68 L/hr、口服首过逃逸率暴跌至 ~22%（口服暴露较原预测雪崩 10 倍），且难溶氧化代谢物 M1 在中性尿液中溶解度极低存在 SGX523 式肾结晶风险。研发委员会据此果断止损，将资源切换至 C2 位氟代封堵的后备分子 ONC-715F（完全阻断 AO 氧化，HLC 半衰期 >240 min），免除一场耗资千万美元的 FIH 惨败与潜在患者肾毒危机。",

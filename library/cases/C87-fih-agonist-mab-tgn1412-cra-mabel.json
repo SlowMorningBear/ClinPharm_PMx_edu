@@ -189,7 +189,21 @@
         "code": "# Agonist mAb FIH Starting Dose Triangulation (AGN-401 Case)\n# Compares Cyno NOAEL/SF, Affinity-Adjusted NOAEL, Human CRA MABEL, and 10% RO\n\nbw_human_kg <- 70\nv1_L <- 3.0                 # Human central plasma volume (~43 mL/kg)\nmw_kDa <- 150\n\n# 1. Toxicology benchmark (Cyno NOAEL = 30 mg/kg; >100 kDa IV mAb 1:1 mg/kg HED)\nnoael_cyno_mgkg <- 30\nhed_mg <- noael_cyno_mgkg * bw_human_kg\nmrsd_naive_mg <- hed_mg / 60           # 35 mg (Sponsor initial proposal)\nspecies_sens_ratio <- 8.0              # Human FcgammaRIIB crosslinking 8x more potent\nmrsd_adj_mg <- hed_mg / (60 * species_sens_ratio)\n\n# 2. Human In Vitro Functional CRA & RO MABEL\ncra_ec10_ugmL <- 0.12                  # Co-culture / wet-coated CRA EC10\ncra_ec20_ugmL <- 0.25                  # Co-culture / wet-coated CRA EC20\nkd_human_ugmL <- 0.12                  # 0.8 nM * 150 kDa / 1000\n\ndose_cra_ec10_mg <- cra_ec10_ugmL * v1_L\ndose_cra_ec20_mg <- cra_ec20_ugmL * v1_L\ndose_ro10_mg <- (0.10 / (1 - 0.10)) * kd_human_ugmL * v1_L\n\n# 3. Evaluate proposed escalation cohorts (Accelerated -> Standard)\ncohorts_mg <- c(0.35, 1.0, 3.0, 9.0, 20.0, 35.0)\ncmax_ugmL <- cohorts_mg / v1_L\nro_pct <- 100 * cmax_ugmL / (kd_human_ugmL + cmax_ugmL)\ncra_fold <- cmax_ugmL / cra_ec20_ugmL\n\ndf <- data.frame(\n  Dose_mg = cohorts_mg,\n  Pred_Cmax_ugmL = round(cmax_ugmL, 3),\n  Peak_RO_pct = round(ro_pct, 1),\n  Fold_vs_CRA_EC20 = round(cra_fold, 2),\n  Design = ifelse(ro_pct < 25, 'Accelerated (1+1 Sentinel -> n=3)', 'Standard BOIN (1+1 Sentinel -> n=6)')\n)\nprint(df)\ncat('Recommended FIH MABEL Starting Dose:', round(min(dose_cra_ec10_mg, dose_ro10_mg), 2), 'mg IV\\n')",
         "purposeZh": "定量并列展示毒理 NOAEL、种属敏化校正值、生理 CRA EC10/EC20 及 10% RO 起始剂量，并输出从 0.35 mg 加速爬坡至 35 mg 各队列的峰值 RO 与 CRA 安全比。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "AGN-401 免疫激动单抗（TGN1412 教训）高敏 MABEL 强制接管",
+      "targetHintZh": "在 30 mg/kg 食蟹猴 NOAEL 与 0.05 nM 人源 MABEL 间，见证 MABEL 规则强制下调起始剂量 >1000×。",
+      "params": {
+        "modalityMode": "HIGH_RISK_BIOLOGIC",
+        "toxSpecies": "CYNO",
+        "noael": 30,
+        "sf": 10,
+        "ec20": 0.05,
+        "affinityRatio": 15.0,
+        "clLhr": 0.015,
+        "mwDa": 150000
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "项目组在 3 周内补齐了三层次人源生理交联 CRA（湿包被、FcγRIIB 共培养及全血体系）与全血 CD40 RO 曲线，由定量药理出具「NOAEL-敏化校正-CRA-RO」四维三角论证：主动将 FIH 起始剂量由 35 mg 下调 100 倍至 0.35 mg IV（首剂峰值 Cmax = 0.12 μg/mL、CD40 RO ≈ 11%、严控于生理 CRA EC10 以下），同步采用 2 小时延长输注、每队列强制 1 药 + 1 安慰剂 48 小时哨兵错峰观察，并在前 3 个低 RO 队列部署半对数加速滴定——最终 IND 递交第 28 天获 FDA 无 Clinical Hold 一次放行，总爬坡周期仅微增 10 周！",

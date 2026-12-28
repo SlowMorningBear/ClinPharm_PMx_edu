@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -76,12 +77,15 @@ const MetricTile: React.FC<{
 // 29. Interactive PopPK GOF Diagnostics, $MIX Subpop & SCM vs FFEM Forest Lab
 // ============================================================================
 export const PopPkGofDiagnosticsSimulator: React.FC = () => {
-  const [spec, setSpec] = useState<PopPkGofInput>({
-    structuralModel: 'ONE_CMT',
-    absorptionModel: 'FIRST_ORDER',
-    residualModel: 'ADDITIVE',
-    subpopModel: 'UNIMODAL',
-  });
+  const p = useSimulatorPreset();
+  const [spec, setSpec] = useState<PopPkGofInput>(() =>
+    p.merge({
+      structuralModel: 'ONE_CMT',
+      absorptionModel: 'FIRST_ORDER',
+      residualModel: 'ADDITIVE',
+      subpopModel: 'UNIMODAL',
+    } as PopPkGofInput)
+  );
 
   const res = useMemo(() => evaluatePopPkGofDiagnostics(spec), [spec]);
 
@@ -261,14 +265,15 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 // 30. Whole-Body Hepatic-Gut PBPK + CYP3A4 TDI & Auto-Induction ODE Simulator
 // ============================================================================
 export const PbpkTdiAutoInductionSimulator: React.FC = () => {
-  const [inhibitorConc, setInhibitorConc] = useState(0.8);
-  const [kinact, setKinact] = useState(0.9);
-  const [ki, setKi] = useState(1.2);
-  const [emaxInd, setEmaxInd] = useState(0.0);
-  const [ec50Ind, setEc50Ind] = useState(1.5);
-  const [cypT12, setCypT12] = useState(36);
-  const [fm, setFm] = useState(0.85);
-  const [fg0, setFg0] = useState(0.55);
+  const p = useSimulatorPreset();
+  const [inhibitorConc, setInhibitorConc] = useState(() => p.num('inhibitorConc', 0.8));
+  const [kinact, setKinact] = useState(() => p.num('kinact', 0.9));
+  const [ki, setKi] = useState(() => p.num('ki', 1.2));
+  const [emaxInd, setEmaxInd] = useState(() => p.num('emaxInd', 0.0));
+  const [ec50Ind, setEc50Ind] = useState(() => p.num('ec50Ind', 1.5));
+  const [cypT12, setCypT12] = useState(() => p.num('cypT12', 36));
+  const [fm, setFm] = useState(() => p.num('fm', 0.85));
+  const [fg0, setFg0] = useState(() => p.num('fg0', 0.55));
 
   const res = useMemo(
     () =>
@@ -385,12 +390,13 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
 // 31. Joint Longitudinal Biomarker–Survival Model & Immortal Time Bias
 // ============================================================================
 export const JointBiomarkerSurvivalSimulator: React.FC = () => {
-  const [m0, setM0] = useState(35);
-  const [kill, setKill] = useState(0.55);
-  const [resRate, setResRate] = useState(0.08);
-  const [regrow, setRegrow] = useState(0.14);
-  const [alpha, setAlpha] = useState(0.032);
-  const [lmMo, setLmMo] = useState(6);
+  const p = useSimulatorPreset();
+  const [m0, setM0] = useState(() => p.num('m0', 35));
+  const [kill, setKill] = useState(() => p.num('kill', 0.55));
+  const [resRate, setResRate] = useState(() => p.num('resRate', 0.08));
+  const [regrow, setRegrow] = useState(() => p.num('regrow', 0.14));
+  const [alpha, setAlpha] = useState(() => p.num('alpha', 0.032));
+  const [lmMo, setLmMo] = useState(() => p.num('lmMo', 6));
 
   const res = useMemo(
     () =>
@@ -450,11 +456,12 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
 // 32. FDA GDUFA Locally Acting Dermal PBPK & IVPT Virtual BE (VBE) Simulator
 // ============================================================================
 export const LocalPbbmIvptSimulator: React.FC = () => {
-  const [visc, setVisc] = useState(1.15);
-  const [sol, setSol] = useState(1.02);
-  const [kp, setKp] = useState(0.002);
-  const [cv, setCv] = useState(32);
-  const [donors, setDonors] = useState(24);
+  const p = useSimulatorPreset();
+  const [visc, setVisc] = useState(() => p.num('visc', 1.15));
+  const [sol, setSol] = useState(() => p.num('sol', 1.02));
+  const [kp, setKp] = useState(() => p.num('kp', 0.002));
+  const [cv, setCv] = useState(() => p.num('cv', 32));
+  const [donors, setDonors] = useState(() => p.num('donors', 24));
 
   const res = useMemo(
     () =>

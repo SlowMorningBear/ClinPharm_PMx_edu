@@ -164,7 +164,17 @@
         "purposeZh": "在 FDA iPSP 与儿科 sBLA 中按 CDC 年龄-体重生长曲线抽样 1,000 例虚拟儿童，定量计算各体重分段稳态暴露落入成人 5th–95th 窗的比例。",
         "code": "set.seed(2026)\n# Virtual pediatric cohort (ages 6-17, N=1000 per tier) with 30% IIV on CL\nsim_ped_tier <- function(wt_vec, dose_mg, tau_days, cl_ref = 0.14, f_sc = 0.64, omega_cl = 0.30) {\n  eta_cl <- rnorm(length(wt_vec), mean = 0, sd = omega_cl)\n  cl_i   <- cl_ref * (wt_vec / 75)^0.75 * exp(eta_cl)\n  cavg   <- (dose_mg * f_sc) / (cl_i * tau_days)\n  quantile(cavg, probs = c(0.05, 0.50, 0.95))\n}\n# Compare Tier 1 (15-<30 kg, 300 mg Q4W) vs Adult Ref (75 kg, 300 mg Q2W)\nsim_ped_tier(runif(1000, 15, 29.9), dose_mg = 300, tau_days = 28)\nsim_ped_tier(rnorm(1000, 75, 12),   dose_mg = 300, tau_days = 14)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "DERM-413 儿科 15–90 kg 体重分段（300/200/300 mg）ICH E11A 匹配",
+      "targetHintZh": "验证 0.75 异速指数下三段固定规格如何实现 100% 落入成人 5th–95th 稳态暴露带。",
+      "params": {
+        "tier1Dose_mg": 300,
+        "tier2Dose_mg": 200,
+        "tier3Dose_mg": 300,
+        "allometricExponent": 0.75
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "在 ICH E11A（2024 年 12 月 FDA 终稿）时代，临床药理与定量药理是儿科药物加速获批的核心引擎：通过严谨论证成人-儿童疾病与 E-R 相似性，并利用 PopPK 异速缩放设计零新增器械规格的体重分段方案，可在大幅减少儿童安慰剂暴露和数千万美元研发成本的前提下，快速斩获全年龄段儿科适应症。",

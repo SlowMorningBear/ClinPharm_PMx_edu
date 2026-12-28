@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -24,7 +25,8 @@ const DEFAULT_ORG = {
 };
 
 export const OrganImpairmentSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_ORG);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_ORG));
   const res = useMemo(() => evaluateOrganImpairmentLabeling(inp), [inp]);
 
   return (

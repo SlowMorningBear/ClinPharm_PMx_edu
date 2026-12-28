@@ -164,7 +164,17 @@
         "purposeZh": "模拟 1×10^6 cells/kg 在减低强度清淋 vs 无清淋下的 CAR-T 扩增峰值、组织记忆 B 细胞清零深度及第 90–120 天幼稚 B 细胞重建曲线。",
         "code": "$PARAM RHO = 0.65, FLD = 1.0, KB = 20.0, DELTA_E = 0.11, KKILL = 0.00018,\n       KDEG_B = 0.03, BMEM0 = 80.0, BNAIVE0 = 120.0\n$CMT CART BMEM BNAIVE\n$MAIN\ndouble KSYN_NAIVE = KDEG_B * BNAIVE0; // Equilibrium steady-state baseline naive B-cells\nBMEM_0   = BMEM0;   // Autoreactive memory B-cells & tissue plasmablasts (cells/uL equiv)\nBNAIVE_0 = BNAIVE0; // Bone-marrow derived healthy naive B-cells\n$ODE\ndouble BTOT_ODE = BMEM + BNAIVE;\ndouble EXPAND   = RHO * FLD * (BTOT_ODE / (KB + BTOT_ODE));\ndxdt_CART   = (EXPAND - DELTA_E) * CART;\ndxdt_BMEM   = -KKILL * CART * BMEM;\ndxdt_BNAIVE =  KSYN_NAIVE - (KDEG_B + KKILL * CART) * BNAIVE;\n$TABLE\ndouble BTOT = BMEM + BNAIVE;\n$CAPTURE BTOT"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CAR-SLE1 自免狼疮低剂量 CAR-T 低肿瘤负荷低 CRS 扩增曲线",
+      "targetHintZh": "设置较低起始输注与低抗原负荷（0.5×），观察稳健扩增与极低重度 CRS 风险。",
+      "params": {
+        "infusedDose_millions": 60,
+        "baselineTumorBurden": 0.5,
+        "lymphodepletionAdequate": true,
+        "tocilizumabGiven": false
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "自身免疫病 CD19 CAR-T 彻底改写了肿瘤细胞治疗的临床药理法则：它不再追求长达数年的持久化 B 细胞缺如，而是以精准温和的 1×10^6 cells/kg 扩增深度清空组织自身反应性记忆 B 细胞，随后优雅退场迎接健康幼稚（Naive）B 细胞重建，实现真正意义上的无药免疫重置。通过坚守该基准方案、以受控探索队列优化清淋、同步部署 ddPCR+多色流式免疫重建追踪及严格合规的 CBER 15 年 LTFU 体系，团队将在自免细胞治疗赛道稳操胜券。",

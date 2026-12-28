@@ -164,7 +164,16 @@
         "purposeZh": "纠正行级随机切分泄露错误，按 GroupKFold(SUBJID) 与跨研究外部留出法（Leave-One-Study-Out）评估 ML 协变量模块真实泛化能力，输出符合 FDA 2025 AI 草案的可信度指标。",
         "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.metrics import r2_score, mean_absolute_error\nfrom sklearn.ensemble import HistGradientBoostingRegressor\n\n# CORRECT: Group by SUBJID (never split same subject's timepoints across train/test!)\n# Even stricter for FDA 2025 AI Credibility: hold out an entire independent clinical study.\ntrain_df = df[df['STUDYID'].isin(['PH1_SAD', 'PH1B_MAD'])].copy()\next_df   = df[df['STUDYID'] == 'PH2_EXP'].copy()  # True external study validation\n\nfeatures = ['WT', 'ALB', 'BILI', 'AST', 'ALT', 'EGFR', 'AGE', 'GENOMIC_SCORE']\ntarget   = 'LOG_CL_EBE'  # Target individual PopPK clearance (ODE preserves mass balance!)\n\ngkf = GroupKFold(n_splits=5)\noof_pred = np.zeros(len(train_df))\n\nfor tr_idx, va_idx in gkf.split(train_df, groups=train_df['SUBJID']):\n    model = HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, l2_regularization=2.0)\n    model.fit(train_df.iloc[tr_idx][features], train_df.iloc[tr_idx][target])\n    oof_pred[va_idx] = model.predict(train_df.iloc[va_idx][features])\n\n# Refit on full training studies and evaluate on held-out independent study\nfinal_ml = HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, l2_regularization=2.0)\nfinal_ml.fit(train_df[features], train_df[target])\next_pred = final_ml.predict(ext_df[features])\n\nprint(f'Leak-Free Subject-Level CV R2:  {r2_score(train_df[target], oof_pred):.3f}')\nprint(f'Independent Study External R2:  {r2_score(ext_df[target], ext_pred):.3f}')\nprint(f'Independent Study External MAE: {mean_absolute_error(ext_df[target], ext_pred):.3f}')"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "AIX-309 AI/SciML 监管可信度风险边界（删失偏倚与混杂校验）",
+      "targetHintZh": "评估中等删失与基线混杂对数据驱动黑箱模型外推至未测人群的系统偏倚。",
+      "params": {
+        "blqFractionPct": 25,
+        "trueHalfLife_hr": 24,
+        "cachexiaClConfoundingStrength": 0.65
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理与数据科学团队依循 FDA 2025 年 1 月 AI 监管决策草案七步框架与 ICH M15 原则，迅速纠偏受试者级数据泄露，构建“低/中风险 COU 用去泄露 ML/SHAP 筛选高维毒性因子 + 高风险 COU 用质量守恒 PopPK 桥接 Q12H 与 CYP3A4 PBPK + 精简肝损队列外推肝功能不全”的混合 SciML 架构，成功通过 FDA MIDD/AI 联席沟通。",

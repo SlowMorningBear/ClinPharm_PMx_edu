@@ -181,7 +181,20 @@
         "purposeZh": "避免因体能状态/肿瘤负荷混杂导致的伪 E-R 相关性（Case-mix Confounding），并输出给 FDA EOP1 会议的预测概率置信带。",
         "code": "library(dplyr)\n# Step 1: Fit Exposure-Efficacy logistic model adjusting for key prognostic confounders\nfit_orr <- glm(ORR ~ log(AUC_C1) + ECOG + BASE_TUMOR_SIZE + PRIOR_LINES,\n               family = binomial(link = \"logit\"), data = er_df)\n\n# Step 2: Fit Exposure-Safety model separating systemic AUC vs local oral Dose\nfit_ae3 <- glm(G3_AE ~ AUC_C1 + I(DOSE_MG / 100) + BASE_ALB,\n               family = binomial(link = \"logit\"), data = er_df)\n\n# Step 3: Predict marginal probabilities for candidate doses (240, 480, 960 mg)\npred_grid <- er_df %>% summarize(across(c(ECOG, BASE_TUMOR_SIZE, PRIOR_LINES, BASE_ALB), median))\n# Compare predicted ORR, G3 AE, and Relative Dose Intensity (RDI) across doses"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ORX-812 (Sotorasib 类) 吸收饱和与 Optimus 效用",
+      "targetHintZh": "对比 960 mg（8 片/日）与 240/480 mg 在 D50,abs=140 mg 饱和曲线下的 AUC 与净临床效用。",
+      "params": {
+        "selectedDose_mg": 960,
+        "d50Abs_mg": 140,
+        "aucMax_ugHrMl": 95,
+        "ec50Eff_ugHrMl": 35,
+        "emaxOrrPct": 45,
+        "giToxSlopePer100mg": 0.22,
+        "tabletStrength_mg": 120
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "在 Project Optimus 终稿生效后的美国肿瘤药研发中，临床药理的核心使命是“在 EOP1/EOP2 之前主动拿出定量证据与精巧无缝的随机双剂量方案”，既不盲目固守 MTD 招致 FDA 阻击或天价 PMR，也不草率腰斩剂量危及临床疗效。",

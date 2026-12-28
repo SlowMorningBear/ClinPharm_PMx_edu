@@ -164,7 +164,16 @@
         "purposeZh": "在 NONMEM PopPK 模型中准确刻画清除率随治疗时间动态下降（Imax, T50, Hill）并允许 Imax 存在个体间变异以分离缓解者 vs 进展者。",
         "code": "$PROBLEM Checkpoint Inhibitor Time-Varying CL PopPK Model (ADVAN3)\n$SUBROUTINE ADVAN3 TRANS4\n$PK\n  ; Baseline CL0 driven by weight and cachexia/catabolic covariates (ALB, LDH, TUMOR)\n  TVCL0 = THETA(1) * (WT/70)**0.55 * (ALB/40)**(-0.85) * (LDH/220)**0.20\n  CL0   = TVCL0 * EXP(ETA(1))\n\n  ; Time-varying clearance shift (Imax < 0 represents CL decrease over time; evaluated at event times)\n  IMAX  = THETA(5) + ETA(4)          ; Typical Imax ~ -0.25 (additive on log-scale)\n  T50   = THETA(6)                   ; Half-maximal time ~ 50-80 days\n  HILL  = THETA(7)\n  TSAFE = TIME + 1E-6\n  CL    = CL0 * EXP(IMAX * (TSAFE**HILL) / (T50**HILL + TSAFE**HILL))\n\n  V1    = THETA(2) * (WT/70)**0.50 * EXP(ETA(2))\n  Q     = THETA(3)\n  V2    = THETA(4) * EXP(ETA(3))\n  S1    = V1\n\n; Note for E-R OS analysis:\n; ALWAYS test Dose (randomized) + baseline CL0 + ALB/ECOG/Tumor in Cox PH;\n; NEVER rely on unadjusted steady-state Cmin,ss quartiles!\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IO-904 免疫单抗恶病质时变 CL（强混杂 0.90）引发伪 E-R OS 斜率",
+      "targetHintZh": "观察未校正基线恶病质 CL 时虚假的 Q4 vs Q1 OS HR (<0.55) 如何在校正后回归 >0.90。",
+      "params": {
+        "blqFractionPct": 5,
+        "trueHalfLife_hr": 120,
+        "cachexiaClConfoundingStrength": 0.9
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理与生物统计团队联手以时变清除率（CL(t)）模型和基线 CL0 分层因果对比，彻底证伪了 300 mg 单剂量队列中 HR=0.46/0.58 的伪陡峭 E-R 假象，力排众议锁定 300 mg Q3W 固定剂量推进 III 期，既省下 50% 商业 COGS、规避 +10% 3 级免疫毒性，又完美契合 FDA Project Optimus 与 Keytruda/Opdivo 审评范式。",

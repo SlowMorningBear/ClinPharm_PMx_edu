@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -23,7 +24,8 @@ const DEFAULT_SC = {
 };
 
 export const ScRhuph20Simulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_SC);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_SC));
   const res = useMemo(() => evaluateScRhuph20Bridge(inp), [inp]);
 
   return (

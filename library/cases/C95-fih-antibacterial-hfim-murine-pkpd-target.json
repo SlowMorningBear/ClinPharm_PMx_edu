@@ -181,7 +181,20 @@
         "code": "# Monte Carlo PTA Simulation for ABX-950 FIH Top-Dose Justification (MIC = 8 mg/L)\nset.seed(2026)\nn_sim <- 5000\nfu <- 0.45\ntau <- 8.0\nmic <- 8.0\ntarget_ft <- 70.0 # 1-log10 kill target from neutropenic murine thigh model\n\n# Simulate ICU ARC population (CLcr ~ 150 mL/min -> higher CL, CV = 30%)\ncl <- 9.5 * exp(rnorm(n_sim, 0, 0.30)) # L/hr\nvd <- 24.0 * exp(rnorm(n_sim, 0, 0.25)) # L\nkel <- cl / vd\n\ncalc_pta <- function(dose_mg, t_inf) {\n  rate <- dose_mg / t_inf\n  t_grid <- seq(0, tau, by = 0.05)\n  ft_pct <- numeric(n_sim)\n  for (i in seq_len(n_sim)) {\n    k <- kel[i]; v <- vd[i]\n    # Steady-state 1-compartment IV infusion profile\n    c_end <- (rate / (k * v)) * (1 - exp(-k * t_inf)) / (1 - exp(-k * tau))\n    c_trough <- c_end * exp(-k * (tau - t_inf))\n    c_t <- ifelse(t_grid <= t_inf,\n                  c_trough * exp(-k * t_grid) + (rate / (k * v)) * (1 - exp(-k * t_grid)),\n                  c_end * exp(-k * (t_grid - t_inf)))\n    ft_pct[i] <- mean((c_t * fu) > mic) * 100\n  }\n  mean(ft_pct >= target_ft) * 100\n}\n\ncat(sprintf('ICU ARC PTA (MIC=8, 1.0g Q8H 0.5h): %.1f%%\\n', calc_pta(1000, 0.5)))\ncat(sprintf('ICU ARC PTA (MIC=8, 2.0g Q8H 3.0h): %.1f%%\\n', calc_pta(2000, 3.0)))",
         "purposeZh": "在 ICU 肾功能亢进（ARC）虚拟人群中，定量对比 1.0 g Q8H 0.5h 短滴注与 2.0 g Q8H 3.0h 延长输注在 MIC = 8 mg/L 下的 1-log10 杀菌 PTA 达标率，直接支撑 FIH 爬坡目标设定。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ABX-950 抗耐药菌 FIH 志愿者的 3h 延长输注预判临床 PTA 覆盖",
+      "targetHintZh": "在正常肾功 CLcr=110 mL/min、fu=0.80 下验证 3h 输注对 MIC=4–8 mg/L 病原菌的 PTA ≥90%。",
+      "params": {
+        "dose_g": 2.0,
+        "interval_hr": 8,
+        "infusionDuration_hr": 3.0,
+        "clcr_mLMin": 110,
+        "fu": 0.8,
+        "targetFtGtMicPct": 60,
+        "targetMic_mgL": 4
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "定量抗感染团队以「中性粒减少小鼠大腿/肺部 1-log10 杀菌靶值（70% fT>MIC）+ 10 天 HFIM 耐药抑制证据 + ICU ARC 蒙特卡洛 PTA ≥90%」三大铁证成功否决 1.0 g 短滴注草率封顶，确立了「SAD/MAD 覆盖至 2.0–3.0 g Q8H 3 小时延长输注 + 人体 BAL 肺泡上皮衬液穿透子研究 + 浓度-QTc 联采」的黄金 FIH 架构，一次性打通从 cUTI 到重症 HABP/VABP 的全适应症转化高速路。",

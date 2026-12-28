@@ -181,7 +181,18 @@
         "purposeZh": "用于 Pre-ANDA / sNDA Type C 沟通前测算配对 IVPT 供体数 N、Q3 黏度安全边界与真皮层 VBE 通过概率。",
         "code": "# Paired-Donor IVPT & Dermal PBPK Virtual Bioequivalence (VBE) Evaluator (FDA GDUFA 2022)\neval_dermal_vbe <- function(visc_ratio = 1.05, sol_ratio = 1.00, cv_pct = 36,\n                            n_donors = 24, rho_donor = 0.45) {\n  jmax_gmr <- (visc_ratio ^ -0.32) * (sol_ratio ^ 0.85)\n  auc_gmr  <- (visc_ratio ^ -0.26) * (sol_ratio ^ 0.85)\n  sigma_ln <- sqrt(log(1 + (cv_pct / 100)^2))\n  se_pair  <- sqrt((1 - rho_donor) * (2 / n_donors)) * sigma_ln\n  ci_lo    <- auc_gmr * exp(-1.64485 * se_pair)\n  ci_hi    <- auc_gmr * exp( 1.64485 * se_pair)\n  pass     <- (ci_lo >= 0.80) && (ci_hi <= 1.25)\n  data.frame(Visc = visc_ratio, Sol = sol_ratio, N_Donors = n_donors,\n             Jmax_GMR = round(jmax_gmr, 3), AUC_Dermis_GMR = round(auc_gmr, 3),\n             CI90_Lo = round(ci_lo, 3), CI90_Hi = round(ci_hi, 3), VBE_Pass = pass)\n}\n\nprint(rbind(\n  Bad_Q3_N12   = eval_dermal_vbe(1.55, 0.92, 38, 12),\n  Fixed_Q3_N12 = eval_dermal_vbe(1.05, 1.00, 38, 12),\n  Fixed_Q3_N28 = eval_dermal_vbe(1.05, 1.00, 38, 28)\n))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "DERM-640 外用 1% 凝胶 Q3 黏度漂移 1.55× 触发 IVPT-VBE 失败",
+      "targetHintZh": "将黏度比从 1.55× 校准回 1.05× 并扩增配对皮肤供体至 N=28，观察真皮 AUC 90% CI 达标。",
+      "params": {
+        "visc": 1.55,
+        "sol": 0.92,
+        "kp": 0.002,
+        "cv": 38,
+        "donors": 12
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "局部起效复杂制剂（外用凝胶/乳膏、吸入粉雾剂、眼科滴眼液）正步入 FDA GDUFA 驱动的“机制局部 PBBM + 体外透皮/沉积 + 虚拟 BE（VBE）”新时代。通过先回调 Q3 黏度、妙用原高黏度批作负对照验证模型分辨力，再以配对供体 IVPT + 多层皮肤 PBPK 证明真皮层 VBE 严守 [0.80, 1.25]，仅耗 ~$1.2M 即可稳健豁免耗时 30 个月、斥资 $14M 的低灵敏度临床终点试验。",

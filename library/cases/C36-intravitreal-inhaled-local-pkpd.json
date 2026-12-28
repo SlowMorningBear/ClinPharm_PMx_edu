@@ -164,7 +164,22 @@
         "purposeZh": "定量模拟 2.5 mg vs 10 mg 玻璃体注射后 16 周内眼底游离药物浓度、游离 VEGF 抑制率及极低血浆暴露对比。",
         "code": "$PARAM VVIT = 4.0, KEXIT = 0.0815, VSER = 3000.0, CLSER = 1040.0, KD = 0.05\n// Units: Dose in ug (e.g., 10000 ug = 10 mg), Volume in mL, Time in days (t1/2_vit=8.5d, t1/2_ser=2.0d)\n$CMT VIT SER\n$ODE\ndxdt_VIT = -KEXIT * VIT;\ndxdt_SER =  KEXIT * VIT - (CLSER / VSER) * SER;\n$TABLE\ndouble CVIT = VIT / VVIT;                         // Vitreous concentration (ug/mL)\ndouble CSER = SER / VSER;                         // Systemic serum concentration (ug/mL)\ndouble FREE_VEGF_PCT = 100.0 / (1.0 + CVIT / KD); // Quasi-steady-state vitreous free VEGF %\n$CAPTURE CVIT CSER FREE_VEGF_PCT"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "RET-800 玻璃体腔 4× 摩尔高剂量延长 Q16W 维持窗",
+      "targetHintZh": "模拟高剂量长间隔策略下局部有效浓度维持与峰浓抬升的暴露比对。",
+      "params": {
+        "refDose_mg": 200,
+        "refInterval_days": 28,
+        "testDose_mg": 800,
+        "testInterval_days": 84,
+        "bodyWeight_kg": 70,
+        "clRef_Lday": 0.12,
+        "v1Ref_L": 3.0,
+        "q_Lday": 0.5,
+        "v2Ref_L": 2.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "局部作用药物（玻璃体腔眼科生物药与经口吸入复杂制剂）的核心临床药理法则在于“局部高滞留、全身低暴露、装置定成败”。通过建立房水锚定的玻璃体房室 PK/PD 模型，团队不仅完美澄清了“血浆第 4 周 BLQ 正是 FcRn-null 工程的系统安全优势”，而且参照 Eylea HD 与 Vabysmo 标杆确立了 10 mg 负荷后个体化 Q8W–Q16W Phase 3 策略，并按 FDA 复杂制剂证据权重框架以体外精准交付验证高效完成预充针商业切换。",

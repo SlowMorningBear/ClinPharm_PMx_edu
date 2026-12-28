@@ -180,7 +180,19 @@
         "purposeZh": "用于同步拟合纵向连续生物标志物（CMT=1, DVID=1）与生存时间事件（DVID=2）的标准 NONMEM 联合似然控制流。",
         "code": "$PROBLEM Joint Longitudinal M-Protein Kinetics & Overall Survival Model\n$INPUT ID TIME DV EVID MDV DVID BASEM\n; DVID=1: Continuous M-protein (g/L); DVID=2: OS event (DV=1 death, DV=0 censored)\n$DATA mm630_joint_os.csv IGNORE=@\n$SUBROUTINES ADVAN13 TOL=6\n\n$MODEL\n  COMP=(CUMHAZ)  ; Cumulative OS hazard integral\n\n$PK\n  M0    = BASEM * EXP(ETA(1))       ; Individual baseline M-protein\n  KG    = THETA(1) * EXP(ETA(2))    ; Tumor regrowth rate (/month)\n  KD    = THETA(2) * EXP(ETA(3))    ; Drug kill rate (/month)\n  LAM   = THETA(3) * EXP(ETA(4))    ; Resistance decay rate (/month)\n  H0    = THETA(4)                  ; Baseline monthly OS hazard\n  ALPHA = THETA(5)                  ; Biomarker-to-OS log-hazard link\n\n$DES\n  ; Exact analytical M-protein value at continuous time T inside ODE\n  MT_D    = M0 * EXP(KG * T - (KD / LAM) * (1 - EXP(-LAM * T)))\n  IF (MT_D.GT.150) MT_D = 150\n  DADT(1) = H0 * EXP(ALPHA * MT_D)\n\n$ERROR\n  MT_E  = M0 * EXP(KG * TIME - (KD / LAM) * (1 - EXP(-LAM * TIME)))\n  IF (MT_E.GT.150) MT_E = 150\n  HAZ_E = H0 * EXP(ALPHA * MT_E)\n  SURV  = EXP(-A(1))\n\n  IF (DVID.EQ.1) THEN\n    ; Continuous longitudinal biomarker likelihood (log-normal/proportional error)\n    F_FLAG = 0\n    IPRED  = MT_E\n    Y      = IPRED * (1 + EPS(1)) + EPS(2)\n  ELSE\n    ; Time-to-event OS likelihood (DVID=2)\n    F_FLAG = 1\n    IF (DV.EQ.1) Y = HAZ_E * SURV\n    IF (DV.EQ.0) Y = SURV\n  ENDIF\n\n$THETA\n  (0.01, 0.14, 1)    ; 1 KG (/mo)\n  (0.01, 0.55, 3)    ; 2 KD (/mo)\n  (0.005, 0.08, 0.5) ; 3 LAM (/mo)\n  (0.001, 0.012, 0.2); 4 H0 (/mo)\n  (0, 0.032, 0.2)    ; 5 ALPHA (per g/L)\n\n$OMEGA 0.09 0.25 0.36 0.25\n$SIGMA 0.0225 0.25\n\n$ESTIMATION METHOD=COND LAPLACE LIKE MAXEVAL=9999 PRINT=5\n$COV PRINT=E"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "MM-630 多发性骨髓瘤纵向 M-蛋白-OS 联合模型暴露永生时间偏倚",
+      "targetHintZh": "对比朴素 Landmark 6 个月应答者 HR 与无偏纵横联合模型 HR 间的 >25% 夸大偏倚。",
+      "params": {
+        "m0": 35,
+        "kill": 0.55,
+        "resRate": 0.08,
+        "regrow": 0.14,
+        "alpha": 0.032,
+        "lmMo": 6
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "纵横联合模型（Joint Modeling）是肿瘤与慢性病定量药理的皇冠明珠：通过共享个体随机效应同步求解纵向生物标志物（M-蛋白/ctDNA/SLD）与实时生存风险，一次性根除永生时间偏倚、测量误差衰减与死亡截尾三大顽疾，既为投资委员会还原真实无偏的 OS 风险比，又为 FDA 提供无可辩驳的维持期给药间隔桥接定量依据（对标 Sarclisa BLA 761113）。",

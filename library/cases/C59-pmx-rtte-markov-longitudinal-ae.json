@@ -183,7 +183,17 @@
         "purposeZh": "工业界用于血友病出血、偏头痛、癫痫及复发性感染事件的标准 NONMEM ADVAN13 RTTE 联合似然脚本（LAPLACE LIKE）。",
         "code": "$PROBLEM PopPK-RTTE Repeated Time-to-Event Bleeding Hazard Model with Frailty\n$INPUT ID TIME DV EVID MDV AMT CMT\n; DV=1 at exact bleed timestamp (EVID=0), DV=0 at right-censoring end of follow-up\n$DATA hemophilia_rtte.csv IGNORE=@\n$SUBROUTINES ADVAN13 TOL=6\n\n$MODEL\n  COMP=(DEPOT)   ; SC absorption depot\n  COMP=(CENTRAL) ; Plasma drug amount\n  COMP=(CUMHAZ)  ; Cumulative hazard integral from last event\n\n$PK\n  ; Fixed/empirical individual PK parameters (or joint PopPK)\n  KA   = THETA(1)\n  CL   = THETA(2) * EXP(ETA(1))\n  V    = THETA(3) * EXP(ETA(2))\n  S2   = V\n\n  ; RTTE hazard parameters (per day scale)\n  H0    = THETA(4) * EXP(ETA(3))  ; Baseline bleed hazard + individual Frailty ETA(3)\n  EMAX  = THETA(5)                ; Max fractional bleed hazard reduction (~0.92)\n  EC50  = THETA(6)                ; Half-maximal protective concentration (ug/mL)\n\n  ; Track cumulative hazard at previous event for exact interval hazard\n  IF (NEWIND.NE.2) CHZ_PREV = 0\n\n$DES\n  CP  = A(2) / V\n  EFF = EMAX * CP / (EC50 + CP)\n  HAZ = H0 * (1 - EFF)\n  DADT(1) = -KA * A(1)\n  DADT(2) =  KA * A(1) - (CL / V) * A(2)\n  DADT(3) =  HAZ\n\n$ERROR\n  CP_E  = A(2) / V\n  EFF_E = EMAX * CP_E / (EC50 + CP_E)\n  HAZ_E = H0 * (1 - EFF_E)\n  ; Interval cumulative hazard since previous event or t=0\n  DEL_H = A(3) - CHZ_PREV\n  SURV  = EXP(-DEL_H)\n\n  IF (DV.EQ.1) THEN\n    Y = HAZ_E * SURV          ; Exact event density at bleed time t_ij\n    CHZ_PREV = A(3)\n  ELSE\n    Y = SURV                  ; Right-censored survival probability\n  ENDIF\n\n$THETA\n  (0.05, 0.50, 5)    ; 1 KA (/day)\n  (0.05, 0.25, 2)    ; 2 CL (L/day)\n  (2, 10.0, 40)      ; 3 V (L)\n  (0.001, 0.04, 0.5) ; 4 H0 (/day, ~14.6 bleeds/yr)\n  (0.5, 0.92, 0.999) ; 5 EMAX\n  (0.1, 1.5, 20)     ; 6 EC50 (ug/mL)\n\n$OMEGA\n  0.09  ; IIV_CL\n  0.09  ; IIV_V\n  0.85  ; IIV_FRAILTY (large inter-patient bleed frequency variability)\n\n$ESTIMATION METHOD=COND LAPLACE LIKE MAXEVAL=9999 PRINT=5\n$COV PRINT=E"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "HEMA-301 血友病年化出血率 RTTE 重复事件风险压制",
+      "targetHintZh": "提高基线年化事件率至 24 次/年，评估强效药效（60%）对重复出血风险比（HR）的压缩。",
+      "params": {
+        "mech": "DISEASE_MODIFYING_SLOPE",
+        "slope": 1.2,
+        "effect": 60,
+        "baseRate": 24
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "针对罕见病复发性临床事件与多周期分级毒性，PMx 通过 PopPK-RTTE（带个体 Frailty）与连续时间马尔可夫模型（mCTMM）彻底突破小样本与静态分类回归的瓶颈：仅用 18 例血友病患者的完整纵向时间戳即可跳过 24 个月传统 II 期、以 3 mg/kg QW ×4 负荷剂 + QW/Q2W/Q4W 三方案直冲 III 期（完美复刻 Hemlibra 传奇）；并同步用 Markov 状态转移矩阵精准支撑说明书停药减量规则。",

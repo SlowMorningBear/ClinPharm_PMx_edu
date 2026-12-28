@@ -164,7 +164,19 @@
         "purposeZh": "用于从 24h 全乳采集浓度-时间数据计算精确 AUCmilk、M:P、EID、RID（含 200 mL/kg/day 高摄入敏感性分析）及孕期游离 AUC 比。",
         "code": "# Calculate EID & RID per FDA 2019 Clinical Lactation Studies Guidance\ncalc_lactation_rid <- function(auc_milk_24h_ng_h_mL, auc_plasma_24h_ng_h_mL,\n                               maternal_dose_mg_day = 100, maternal_wt_kg = 65,\n                               milk_intake_mL_kg_day = 150) {\n  c_milk_avg_mg_mL <- (auc_milk_24h_ng_h_mL / 24) * 1e-6\n  mp_ratio         <- auc_milk_24h_ng_h_mL / auc_plasma_24h_ng_h_mL\n  eid_mg_kg_day    <- c_milk_avg_mg_mL * milk_intake_mL_kg_day\n  maternal_mg_kg   <- maternal_dose_mg_day / maternal_wt_kg\n  rid_pct          <- (eid_mg_kg_day / maternal_mg_kg) * 100\n  data.frame(MP_Ratio = round(mp_ratio, 2),\n             EID_mg_kg_d = signif(eid_mg_kg_day, 3),\n             RID_pct = round(rid_pct, 2))\n}\n\n# Example: CM-510 100 mg QD (AUC_plasma = 3200 ng*h/mL, AUC_milk = 5120 ng*h/mL -> M:P = 1.6)\ncalc_lactation_rid(auc_milk_24h_ng_h_mL = 5120, auc_plasma_24h_ng_h_mL = 3200)\n# Output: MP_Ratio = 1.6, EID = 0.032 mg/kg/day, RID = 2.08% (< 10% benchmark!)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CM-510 妊娠晚期 CYP3A4 诱导与白蛋白下降（fu 升高）游离暴露校准",
+      "targetHintZh": "利用游离分数漂移评估孕晚期总暴露下降 vs 活性游离暴露变化，决定是否需调量。",
+      "params": {
+        "standardDose_mg": 150,
+        "feRenal": 0.15,
+        "fuNormal": 0.04,
+        "fuImpaired": 0.07,
+        "safetyCeilingMultiplier": 1.8,
+        "efficacyFloorMultiplier": 0.7
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "通过“游离浓度校正妊娠 PBPK + 合规 Milk-and-Plasma 24h 全乳采集 PMR 协议 + ICH M10 人乳生物分析验证”三位一体方案，团队既避免了保守禁哺乳的商业重创，又顺利在 NDA 获批时赢得科学清晰的 PLLR 8.1/8.2 说明书与低成本高效 PMR。",

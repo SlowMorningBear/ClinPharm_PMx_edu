@@ -181,7 +181,21 @@
         "purposeZh": "在 Pre-IND 内部评审与 FDA Briefing Book 中定量对比不同缩放标尺，并计算不同 MAD 负荷频率下的脊髓组织蓄积比，确保 DRG 局部浓度始终低于食蟹猴安全边界。",
         "code": "# Intrathecal ASO Cross-Species Scaling & CNS Tissue Accumulation Audit\ncyno_noael_mg <- 10.0\ncyno_loael_drg_mg <- 30.0\n\n# Physiological scaling ratios (Adult Human vs 4.5 kg Cynomolgus Monkey)\nratios <- c(\n  CSF_Volume_Ratio   = 140 / 14,   # 10.0x (FDA 2005 Local Compartment Gold Standard)\n  Spinal_Weight_Ratio = 35 / 4.2,  # 8.3x  (Conservative lumbar spinal cord tissue check)\n  Brain_Weight_Ratio = 1400 / 70,  # 20.0x (Overestimates lumbar local exposure!)\n  Body_Weight_Ratio  = 70 / 4.5    # 15.6x (WRONG systemic scaling for IT route!)\n)\n\nhed_mg <- cyno_noael_mg * ratios\nmrsd_sf10_mg <- hed_mg / 10\nloael_margin_at_10mg <- (cyno_loael_drg_mg * ratios['CSF_Volume_Ratio']) / 10.0\n\nprint(data.frame(Method = names(ratios), Ratio = round(ratios, 2), HED_mg = round(hed_mg, 1), MRSD_SF10_mg = round(mrsd_sf10_mg, 1)))\ncat(sprintf('\\nAt proposed 10 mg IT start -> CSF-scaled margin vs Cyno DRG LOAEL (30 mg): %.1fx\\n', loael_margin_at_10mg))\n\n# Check CNS tissue accumulation after 3 monthly loading doses (t1/2_tissue = 135 days)\nt_half <- 135\nk_el <- log(2) / t_half\ntau_load <- 28\n# Relative tissue concentration immediately after dose n (1..4)\nfor (n in 1:4) {\n  rac_n <- (1 - exp(-n * k_el * tau_load)) / (1 - exp(-k_el * tau_load))\n  cat(sprintf('After Loading Dose %d (Day %3d): Relative Tissue Accumulation = %.2fx\\n', n, (n-1)*tau_load, rac_n))\n}"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ASO-100 鞘内（IT）ASO 按脑脊液容积缩放（非体重）FIH 定标",
+      "targetHintZh": "以高风险大分子/局部分布逻辑复核食蟹猴 10 mg IT NOAEL 向人 CSF 容积缩放的安全起点。",
+      "params": {
+        "modalityMode": "HIGH_RISK_BIOLOGIC",
+        "toxSpecies": "CYNO",
+        "noael": 10,
+        "sf": 10,
+        "ec20": 4.0,
+        "affinityRatio": 1.5,
+        "clLhr": 0.04,
+        "mwDa": 7200
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队凭 FDA 2005 指南局部隔室条款与 CSF 容积缩放模型成功纠偏内部错误体重换算：将 ASO-100 FIH 患者起始剂量精准锁定在 10 mg IT（满足 CSF 容积比 10× NOAEL 边际与 30× DRG LOAEL 边际），同步建立标准化等容腰穿操作（10–15 mL 置换）、每队列前哨错峰、腓肠/桡神经感觉传导（SNAP）电生理及 CSF 白细胞/总蛋白/NfL 动态预警停药标准，最终在 FDA Pre-IND 会议顺利获批进入患者首次人体试验，避开了致命的 IND Clinical Hold。",

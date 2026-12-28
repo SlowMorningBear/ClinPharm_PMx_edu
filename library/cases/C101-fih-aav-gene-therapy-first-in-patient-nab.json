@@ -182,7 +182,17 @@
         "purposeZh": "定量展示空壳比例（f_empty）、预存 NAb 滴度及预防性激素对有效转基因表达持久性与总衣壳负荷的影响，供 CBER Pre-IND Briefing Package 与 CMC 质控规范对齐。",
         "code": "import numpy as np\n\ndef aav_fih_risk_eval(dose_vg_kg, bw_kg, f_empty, nab_titer, steroid_prophylaxis=True):\n    # Total physical viral particles (full + empty capsids) driving complement/TMA risk\n    total_vg = dose_vg_kg * bw_kg\n    total_capsids = total_vg / (1.0 - f_empty)\n    \n    # Pre-existing NAb blockade of target organ transduction (IC50 ~ 1:35, Hill=2.0)\n    f_trans = 1.0 / (1.0 + (nab_titer / 35.0) ** 2.0)\n    \n    # Effective episome retention at Month 12 (CTL clearance suppressed by prophylactic steroids)\n    k_ctl_yr = 0.08 if steroid_prophylaxis else 1.45  # Uncontrolled CTL destroys transduced hepatocytes\n    k_turn_yr = 0.12  # Normal physiological hepatocyte turnover\n    rel_expr_m12 = f_trans * (dose_vg_kg / 1.1e14) * np.exp(-(k_ctl_yr + k_turn_yr))\n    \n    # Relative complement/TMA risk index normalized to 1.0 at Zolgensma reference (1.1e14, 10% empty, NAb=10)\n    ref_capsids = (1.1e14 * bw_kg) / 0.90\n    ic_amp = 1.0 + 0.015 * max(0.0, nab_titer - 25.0)\n    tma_risk_idx = (total_capsids / ref_capsids) * ic_amp\n    return total_capsids, f_trans * 100, rel_expr_m12 * 100, tma_risk_idx\n\nscenarios = [\n    ('Cohort 1 Optimal (5e13, 12% empty, NAb 1:20, Steroid+)', 5.0e13, 10.0, 0.12, 20, True),\n    ('Cohort 2 Target  (1.1e14, 12% empty, NAb 1:20, Steroid+)', 1.1e14, 10.0, 0.12, 20, True),\n    ('No Prophylactic Steroid (1.1e14, 12% empty, NAb 1:20)',   1.1e14, 10.0, 0.12, 20, False),\n    ('Relaxed NAb 1:200 + High Empty 45% (1.1e14)',             1.1e14, 10.0, 0.45, 200, True),\n]\nfor name, d, bw, fe, nab, st in scenarios:\n    caps, ft, expr, tma = aav_fih_risk_eval(d, bw, fe, nab, st)\n    print(f'{name:58s} | Capsids: {caps:.2e} | Transd: {ft:5.1f}% | M12 Expr: {expr:5.1f}% | TMA RiskIdx: {tma:4.2f}x')"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "GT-101 AAV9 单次静注基因治疗不可重复给药有效起点模拟",
+      "targetHintZh": "对比充分转导起效剂量与免疫介导高风险区间，直观理解“首剂即需落在有效窗”的独特性。",
+      "params": {
+        "infusedDose_millions": 120,
+        "baselineTumorBurden": 1.2,
+        "lymphodepletionAdequate": true,
+        "tocilizumabGiven": false
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理联手基因治疗医学、生物分析与 CMC 全面重构 GT-101 FIH 架构，彻底否决了「5×10^12 无效低起点二次补打」与「无错峰无预防激素直冲高剂量」两个极端方案：最终对标 Zolgensma（BLA 125694）确立了「Cohort 1: 5.0×10^13 → Cohort 2: 1.1×10^14 vg/kg（ddPCR 标化、空壳 <15%）+ 基线抗 AAV9 抗体 ≤1:50 + 单例 ≥6 周错峰 + 输注前 24 h 预防性泼尼松龙 + Day 3–14 补体 TMA 严密监控与依库珠单抗急救预案」四维黄金方案，在 FDA CBER Pre-IND 会议获得高度认可并顺利推进首次患者试验。",

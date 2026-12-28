@@ -172,7 +172,18 @@
         "purposeZh": "工业界最经典的骨髓抑制 PK/PD 控制流：使用预估 PK 参数驱动 5 室增殖-传输-循环-反馈 ODE 系统，可直接用于仿真 Q14D vs Q21D vs 21/7 排程。",
         "code": "$PROBLEM Friberg 5-Compartment Semi-Mechanistic Myelosuppression Model (JCO 2002)\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL\n  COMP=(CENT)  ; 1 Drug central compartment\n  COMP=(PROL)  ; 2 Bone marrow proliferating cells\n  COMP=(TR1)   ; 3 Transit 1\n  COMP=(TR2)   ; 4 Transit 2\n  COMP=(TR3)   ; 5 Transit 3\n  COMP=(CIRC)  ; 6 Circulating ANC (x10^9/L)\n$PK\n  CL    = THETA(1) * EXP(ETA(1))\n  V     = THETA(2) * EXP(ETA(2))\n  CIRC0 = THETA(3) * EXP(ETA(3))  ; Baseline ANC (~4.2)\n  MTT   = THETA(4) * EXP(ETA(4))  ; Mean transit time (~112 h)\n  GAM   = THETA(5)                ; Feedback power (~0.18)\n  SLOPE = THETA(6) * EXP(ETA(5))  ; Drug potency on proliferation\n  KTR   = 4.0 / MTT\n  A_0(2)= CIRC0\n  A_0(3)= CIRC0\n  A_0(4)= CIRC0\n  A_0(5)= CIRC0\n  A_0(6)= CIRC0\n$DES\n  CONC  = A(1) / V\n  EDRUG = SLOPE * CONC\n  IF (EDRUG.GT.0.95) EDRUG = 0.95\n  FB    = (CIRC0 / (A(6) + 1E-5))**GAM\n  DADT(1) = -(CL / V) * A(1)\n  DADT(2) =  KTR * A(2) * (1.0 - EDRUG) * FB - KTR * A(2)\n  DADT(3) =  KTR * (A(2) - A(3))\n  DADT(4) =  KTR * (A(3) - A(4))\n  DADT(5) =  KTR * (A(4) - A(5))\n  DADT(6) =  KTR * (A(5) - A(6))\n$ERROR\n  IPRED = A(6)\n  Y     = IPRED * EXP(EPS(1))  ; Log-transformed / proportional residual error on ANC"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "MYL-410 Friberg 骨髓抑制：180 mg Q14D 高 Grade 4 风险 → Q21D 挽救",
+      "targetHintZh": "对比 Q14D 与 Q21D/Q28D 间隔下 Prol→Tr1–3→Circ 骨髓恢复曲线与 ANC 谷底。",
+      "params": {
+        "dose": 180,
+        "schedule": "Q14D",
+        "mtt": 120,
+        "gamma": 0.16,
+        "slope": 0.32
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "Friberg 半机理 5 室模型是定量药理“用机理建模直接改写临床给药排程”的巅峰教科书：通过分离跨药物保守的骨髓生理参数（MTT、γ）与药物斜率，PMx 在 24 小时内科学解释了 Cycle 2 粒缺崩塌机制，并证明将 180 mg 由 Q14D 调整为 Q21D 即可在不牺牲峰值疗效的前提下大幅削减 Grade 4 粒缺与发热性粒缺。",

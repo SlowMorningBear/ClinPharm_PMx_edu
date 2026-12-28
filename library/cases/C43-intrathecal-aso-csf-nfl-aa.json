@@ -164,7 +164,17 @@
         "purposeZh": "用于拟合鞘内给药后 CSF 与血浆双重 PK 曲线，并驱动 CSF 靶蛋白敲降与血浆 NfL 纵向下降预测。",
         "code": "$PROBLEM Intrathecal ASO CSF-CNS-Plasma & NfL Biomarker Model (ADVAN13)\n$SUBROUTINE ADVAN13 TOL=9\n$MODEL\n  COMP=(CSF)       ; Lumbar/cranial CSF dosing compartment\n  COMP=(CNSTIS)    ; Deep spinal/brain parenchyma retention (t1/2 ~95 d)\n  COMP=(PLASMA)    ; Systemic circulation via arachnoid granulations\n  COMP=(TARGET)    ; CSF pathogenic target protein (baseline = 100%)\n  COMP=(NFL)       ; Plasma NfL axonal injury surrogate (baseline = 100%)\n$PK\n  VCSF   = THETA(1) * EXP(ETA(1))  ; ~0.14 L (fixed across >=2 yr old)\n  K12    = THETA(2)                ; CSF to CNS tissue uptake (/day)\n  K21    = THETA(3) * EXP(ETA(2))  ; Slow CNS tissue efflux (/day)\n  K13    = THETA(4)                ; Bulk CSF turnover to plasma (/day)\n  K30    = THETA(5)                ; Systemic elimination (/day)\n  IMAX   = THETA(6)                ; Max target knockdown (~0.65)\n  IC50   = THETA(7)\n  KDEG_P = 0.06                    ; Target protein turnover (/day)\n  KOUT_N = 0.025                   ; Plasma NfL turnover (/day, t1/2 ~28 d)\n  BETA   = THETA(8)                ; Target-to-axonal injury coupling\n  A_0(4) = 100\n  A_0(5) = 100\n$DES\n  C_TIS = A(2) / 1.4               ; CNS tissue concentration surrogate\n  INH   = IMAX * C_TIS / (IC50 + C_TIS)\n  DADT(1) = -(K12 + K13)*A(1) + K21*A(2)\n  DADT(2) =   K12*A(1) - K21*A(2)\n  DADT(3) =   K13*A(1) - K30*A(3)\n  DADT(4) =   KDEG_P*100*(1 - INH) - KDEG_P*A(4)\n  DADT(5) =   KOUT_N*100*((A(4)/100)**BETA) - KOUT_N*A(5)\n$ERROR\n  IF (DVID.EQ.1) IPRED = A(1) / VCSF\n  IF (DVID.EQ.2) IPRED = A(5)\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NEURO-108 鞘内 ASO CSF 高暴露与靶区受体占有率对比",
+      "targetHintZh": "对比高 CSF 浓度与脑实质实际游离穿透比例对靶点占据估算的差异。",
+      "params": {
+        "unboundPlasmaConc_nM": 60,
+        "kpUuBrain": 0.45,
+        "csfToPlasmaRatio": 0.95,
+        "receptorKi_nM": 8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "参照 Qalsody（tofersen）2023 年以血浆 NfL 替代终点获批加速上市与 Spinraza（nusinersen）2016 年确立的鞘内固定剂量 CSF 药代典范，NEURO-108 团队通过四级定量 PK–CSF–NfL–功能联合模型及同步启动确证性试验，稳健锁定 100 mg 固定剂量加速批准路径。",

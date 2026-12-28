@@ -165,7 +165,18 @@
         "purposeZh": "在混合 FFP 胶囊与商业片的跨期临床数据库中，精确分离剂型 F_rel、吸收速率变化与食物效应。",
         "code": "$PROBLEM Pooled FFP vs Commercial Tablet & Food-Effect PopPK Model\n$SUBROUTINES ADVAN2 TRANS2\n$PK\n; FORM: 0 = FFP Capsule, 1 = Commercial Tablet\n; FOOD: 0 = Fasted, 1 = Low-Fat Meal, 2 = High-Fat Meal\nTVCL = THETA(1)\nTVV  = THETA(2)\nTVKA = THETA(3)\nIF (FORM.EQ.1) TVKA = THETA(3) * THETA(7)\n\nF_FORM = 1.0\nIF (FORM.EQ.1) F_FORM = THETA(4) ; Relative BA Tablet/FFP (~1.35)\nF_FOOD = 1.0\nIF (FOOD.EQ.1) F_FOOD = THETA(5) ; Low-Fat multiplier (~2.4)\nIF (FOOD.EQ.2) F_FOOD = THETA(6) ; High-Fat multiplier (~3.8)\n\nCL = TVCL * EXP(ETA(1))\nV  = TVV  * EXP(ETA(2))\nKA = TVKA * EXP(ETA(3))\nF1 = F_FORM * F_FOOD\nS2 = V\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ORL-520 商业片 F_rel=0.82 叠加 3.2×/5.0× 食物效应桥接",
+      "targetHintZh": "验证商业片低脂随餐相比空腹或高脂餐如何落入安全上限与疗效下限之间的甜点窗。",
+      "params": {
+        "tabletFrelVsFfp": 0.82,
+        "lowFatFoodFactor": 3.2,
+        "highFatFoodFactor": 5.0,
+        "safetyCeilingRatio": 6.0,
+        "efficacyFloorRatio": 2.5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "面对 CMC 突停 FFP 胶囊且商业片存在 1.35× rBA 漂移与强食物效应的双重冲击，最优解不是盲换也不是停摆，而是利用“剂量微调（400→300 mg）+ 强制随餐”将低脂与高脂暴露一举锁进安全有效窗，同步开展正式 rBA/食物效应交叉研究并用 PopPK 剂型协变量无缝桥接所有历史数据。",

@@ -164,7 +164,17 @@
         "purposeZh": "用于拟合骨髓瘤抗膜抗原单抗的非线性与时变清除，并模拟 QW → Q2W → Q4W 阶梯降频方案的谷浓度与靶饱和度。",
         "code": "$PROBLEM MAB-385 Time-Varying TMDD-MM PopPK in Multiple Myeloma\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL COMP=(CENT) COMP=(PERIPH)\n$PK\n  ; IgG myeloma competes for FcRn -> higher linear CL\n  IGG_EFF = 1 + THETA(7)*IGG_TYPE\n  CL   = THETA(1) * ((WT/70)**0.75) * IGG_EFF * EXP(ETA(1))\n  V1   = THETA(2) * (WT/70) * EXP(ETA(2))\n  Q    = THETA(3)\n  V2   = THETA(4)\n  VM0  = THETA(5) * EXP(ETA(3)) ; Baseline antigen sink Vmax (mg/day)\n  KDEC = THETA(6) * EXP(ETA(4)) ; Tumor-burden target decay rate (/day)\n  KSS  = THETA(8)               ; Quasi-steady-state constant (ug/mL)\n  S1   = V1\n$DES\n  CONC    = A(1) / V1\n  VMAX_T  = VM0 * EXP(-KDEC * T)\n  CL_NL   = VMAX_T / (KSS + CONC)\n  DADT(1) = -((CL + CL_NL)/V1)*A(1) - (Q/V1)*A(1) + (Q/V2)*A(2)\n  DADT(2) =  (Q/V1)*A(1) - (Q/V2)*A(2)\n$ERROR\n  IPRED = F\n  TO    = IPRED / (KSS + IPRED) * 100\n  Y     = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "MAB-385 高表达靶点单抗 TMDD 抗原沉没（低剂量 60 mg 谷浓枯竭）",
+      "targetHintZh": "从 60 mg 逐步上调至 800 mg，观察非线性清除饱和与谷值靶点占有率跃过 90% 的拐点。",
+      "params": {
+        "dose_mg": 60,
+        "clLinear_Lday": 0.25,
+        "vmax_mgDay": 18,
+        "kss_ugMl": 3.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队构建了含时变抗原池衰减与 IgG 型 FcRn 协变量的 TMDD-QSS 模型，成功淘汰危险的“首日直推 Q4W”与冗余的“永久 QW + IgG 提量”，以“16 mg/kg QW(W1–8) → Q2W(W9–24) → Q4W(W25+) 全亚型统一方案”精准命中 99% 靶点饱和与长期维持便利的黄金交汇点。",

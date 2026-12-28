@@ -181,7 +181,16 @@
         "purposeZh": "工业界儿科与 Phase 2/3 方案锁版前标准 PopED 评估脚本，直接对比 Naive 窗口与 D-Optimal 4 点交错窗口的参数 RSE% 与 D-效率。",
         "code": "# Analytical 3x3 Fisher Information Matrix (FIM) evaluator (PopED/PFIM core logic)\nconc_1cmt <- function(t, cl, v, ka, dose = 100) {\n  ke <- cl / v\n  (dose * ka / (v * (ka - ke))) * (exp(-ke * t) - exp(-ka * t))\n}\n\neval_fim <- function(times, n_subj = 24, cl = 5, v = 50, ka = 1.0, cv = 0.18) {\n  fim <- matrix(0, 3, 3)\n  eps <- 1e-4\n  for (t in times) {\n    c0  <- max(conc_1cmt(t, cl, v, ka), 1e-4)\n    var_k <- (cv * c0)^2 + 0.002^2\n    d_cl <- (conc_1cmt(t, cl*(1+eps), v, ka) - conc_1cmt(t, cl*(1-eps), v, ka)) / (2*cl*eps)\n    d_v  <- (conc_1cmt(t, cl, v*(1+eps), ka) - conc_1cmt(t, cl, v*(1-eps), ka)) / (2*v*eps)\n    d_ka <- (conc_1cmt(t, cl, v, ka*(1+eps)) - conc_1cmt(t, cl, v, ka*(1-eps))) / (2*ka*eps)\n    J <- c(d_cl, d_v, d_ka)\n    fim <- fim + (n_subj / var_k) * tcrossprod(J)\n  }\n  cov_mat <- solve(fim)\n  rse <- sqrt(diag(cov_mat)) / c(cl, v, ka) * 100\n  list(det = det(fim), rse_pct = round(setNames(rse, c('CL', 'V', 'Ka')), 1))\n}\n\nnaive <- eval_fim(c(2, 4, 6))\ndopt  <- eval_fim(c(0.5, 2.5, 8, 24))\ndense <- eval_fim(c(0.25, 0.5, 1, 2, 3, 4, 6, 8, 12, 24))\nprint(rbind(Naive_3pt = naive$rse_pct, DOpt_4pt = dopt$rse_pct, Dense_10pt = dense$rse_pct))\ncat(sprintf('D-Efficiency (DOpt 4-pt vs Dense 10-pt): %.1f%%\\n', (dopt$det / dense$det)^(1/3) * 100))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "PED-210 儿科 4 点 D-Optimal FIM 采血对比 Naive 3 点（Ka 不可辨识）",
+      "targetHintZh": "切换 NAIVE_SPARSE_3PT 与 D_OPTIMAL_4PT，对比 Ka RSE% 从 >45% 骤降至 <15%。",
+      "params": {
+        "designPreset": "NAIVE_SPARSE_3PT",
+        "nSubj": 24,
+        "cv": 18
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "最优试验设计（PopED / PFIM）是定量药理学家在临床试验开始前最具杠杆效应的武器：通过计算 3×3 Fisher 信息矩阵证明 2/4/6 h 门诊方便窗口会导致 Ka 不可识别，并巧妙利用“稳态给药前谷值（等价 24h 消除相）+ 0.5h 吸收 + 2.5h 峰 + 8h 离院”实现零住院、≤4 针、全参数 RSE <12%，稳稳保住价值 $420M 的儿科专利独占期。",

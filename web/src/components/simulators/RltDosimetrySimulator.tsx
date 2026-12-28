@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   CartesianGrid,
   Legend,
@@ -23,7 +24,8 @@ const DEFAULT_RLT = {
 };
 
 export const RltDosimetrySimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_RLT);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_RLT));
   const res = useMemo(() => simulateRltDosimetry(inp), [inp]);
 
   return (

@@ -181,7 +181,19 @@
         "code": "# Compare Fixed High-Dose (28 mg QD) vs 4-Step Titration (3->7->14->28 mg QD)\n# Plasma t1/2 = 144 hr (k_el = 0.00481 /hr), GI tolerance equilibration t1/2 = 72 hr\nk_el  <- log(2) / 144.0\nk_tol <- log(2) / 72.0\nF_bio <- 0.008; V_L <- 12.0  # F=0.8%, Vd=12 L\ndays  <- 1:56\n\nsim_regimen <- function(dose_vec) {\n  cp <- numeric(length(days)); mtol <- numeric(length(days))\n  for (d in seq_along(days)) {\n    prev_cp  <- if (d == 1) 0 else cp[d - 1]\n    prev_tol <- if (d == 1) 0 else mtol[d - 1]\n    # Daily step approximation (24h)\n    cp[d]   <- prev_cp * exp(-k_el * 24) + (dose_vec[d] * 1000 * F_bio / V_L) # ng/mL\n    mtol[d] <- prev_tol * exp(-k_tol * 24) + cp[d] * (1 - exp(-k_tol * 24))\n  }\n  overshoot <- pmax(0, cp - 0.85 * mtol)\n  list(max_cp = max(cp), peak_overshoot = max(overshoot), final_cp = tail(cp, 1))\n}\n\nfixed_28 <- rep(28, 56)\ntitrate  <- c(rep(3, 14), rep(7, 14), rep(14, 14), rep(28, 14))\nres_fix  <- sim_regimen(fixed_28)\nres_tit  <- sim_regimen(titrate)\n\ncat(sprintf('Fixed 28 mg QD   -> Final Cp: %.1f ng/mL | Peak GI Overshoot: %.1f ng/mL (HIGH EMESIS!)\\n', res_fix$final_cp, res_fix$peak_overshoot))\ncat(sprintf('4-Step Titration -> Final Cp: %.1f ng/mL | Peak GI Overshoot: %.1f ng/mL (TOLERABLE!)\\n', res_tit$final_cp, res_tit$peak_overshoot))",
         "purposeZh": "直观对比直接固定 28 mg QD 与 3→7→14→28 mg 每 14 天阶梯滴定的稳态浓度及最大胃肠超调量，量化证明滴定如何在抵达同等高减重暴露的同时把急性呕吐峰值压降一半以上。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "OGP-970 口服大环肽/GLP-1 慢速滴定与超长半衰期（t1/2=120h）高蓄积",
+      "targetHintZh": "设置 t1/2=120h、QD 间隔，直观量化高达 ~7× 的稳态蓄积因子 R_ac，支撑多周慢滴定方案。",
+      "params": {
+        "startDose": 3,
+        "scheme": "MODIFIED_FIBONACCI",
+        "beta": 1.0,
+        "halfLife": 120,
+        "tau": 24,
+        "cap": 450
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "定量药理联合制剂与代谢临床团队，成功打造「Cohort 1 严控空腹饮水 SOP + SAD 精简 3 档 SNAC 配比优选（150/300/450 mg）+ MAD 6–8 周多步阶梯滴定（3→7→14→28→40 mg）」的一体化 FIH 架构：不仅在健康人中精准锁定最佳 SNAC 片剂并实测 144 小时超长半衰期的稳态方差平抑奇效，更凭借耐受滴定平稳穿越急性呕吐墙，直接为 Phase 2 减重/降糖剂量探索交出即插即用的商业原型方案。",

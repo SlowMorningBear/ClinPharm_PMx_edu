@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Area,
   Bar,
@@ -21,6 +22,7 @@ import {
   simulateCnsBbbPetRo,
   simulateCovalentTargetOccupancy,
   simulateFcrnIggQsp,
+  type FcrnIggInput,
   simulateLaiFlipFlopTail,
   simulateTgiOsJoint,
   simulateTmddQssSink,
@@ -31,7 +33,8 @@ import { KpiCard, Slider } from './TceMabelSudSimulator';
 // 17. Antimicrobial Monte Carlo PTA (%fT>MIC) & ICU ARC Simulator
 // ============================================================================
 export const AntimicrobialPtaSimulator: React.FC = () => {
-  const [inp, setInp] = useState({
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({
     dose_g: 2.0,
     interval_hr: 8,
     infusionDuration_hr: 3.0,
@@ -39,7 +42,7 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
     fu: 0.85,
     targetFtGtMicPct: 50,
     targetMic_mgL: 8,
-  });
+  }));
   const res = useMemo(() => simulateAntimicrobialPta(inp), [inp]);
 
   return (
@@ -111,13 +114,14 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
 // 18. Long-Acting Injectable Flip-Flop Kinetics & Resistance Tail Simulator
 // ============================================================================
 export const LaiFlipFlopSimulator: React.FC = () => {
-  const [inp, setInp] = useState({
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({
     dose_mg: 600,
     absorptionHalfLife_days: 42,
     eliminationHalfLife_days: 2,
     paIc90_ngMl: 166,
     nDosesBeforeStop: 4,
-  });
+  }));
   const res = useMemo(() => simulateLaiFlipFlopTail(inp), [inp]);
 
   return (
@@ -162,13 +166,14 @@ export const LaiFlipFlopSimulator: React.FC = () => {
 // 19. Claret/Bruno TGI-OS Joint Modeling Simulator
 // ============================================================================
 export const TgiOsJointSimulator: React.FC = () => {
-  const [inp, setInp] = useState({
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({
     baselineTumor_mm: 60,
     growthRateKg_perWeek: 0.032,
     killRateKd_perWeek: 0.14,
     resistanceLambda_perWeek: 0.08,
     controlKg_perWeek: 0.048,
-  });
+  }));
   const res = useMemo(() => simulateTgiOsJoint(inp), [inp]);
 
   return (
@@ -212,7 +217,8 @@ export const TgiOsJointSimulator: React.FC = () => {
 // 20. TMDD QSS Nonlinear Clearance & Antigen Sink Simulator
 // ============================================================================
 export const TmddQssSinkSimulator: React.FC = () => {
-  const [inp, setInp] = useState({ dose_mg: 120, clLinear_Lday: 0.25, vmax_mgDay: 18, kss_ugMl: 3.0 });
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({ dose_mg: 120, clLinear_Lday: 0.25, vmax_mgDay: 18, kss_ugMl: 3.0 }));
   const res = useMemo(() => simulateTmddQssSink(inp), [inp]);
 
   return (
@@ -255,13 +261,14 @@ export const TmddQssSinkSimulator: React.FC = () => {
 // 21. Covalent Inhibitor Target Occupancy & Turnover Simulator
 // ============================================================================
 export const CovalentToSimulator: React.FC = () => {
-  const [inp, setInp] = useState({
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({
     dose_mg: 160,
     dosingInterval_hr: 24,
     plasmaHalfLife_hr: 3,
     targetResynthHalfLife_hr: 36,
     kinactOverKi_perHrNm: 0.015,
-  });
+  }));
   const res = useMemo(() => simulateCovalentTargetOccupancy(inp), [inp]);
 
   return (
@@ -306,11 +313,10 @@ export const CovalentToSimulator: React.FC = () => {
 // 22. FcRn Blockade IgG QSP Simulator
 // ============================================================================
 export const FcrnIggQspSimulator: React.FC = () => {
-  const [inp, setInp] = useState<{
-    regimen: 'CYCLIC_4QW_Q8W' | 'CONTINUOUS_Q2W';
-    dose_mgKg: number;
-    maxCatabolismBoost: number;
-  }>({ regimen: 'CYCLIC_4QW_Q8W', dose_mgKg: 10, maxCatabolismBoost: 3.5 });
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState<FcrnIggInput>(() =>
+    preset.merge<FcrnIggInput>({ regimen: 'CYCLIC_4QW_Q8W', dose_mgKg: 10, maxCatabolismBoost: 3.5 })
+  );
   const res = useMemo(() => simulateFcrnIggQsp(inp), [inp]);
 
   return (
@@ -363,7 +369,8 @@ export const FcrnIggQspSimulator: React.FC = () => {
 // 23. CNS BBB Kp,uu & PET Receptor Occupancy Simulator
 // ============================================================================
 export const CnsBbbPetRoSimulator: React.FC = () => {
-  const [inp, setInp] = useState({ unboundPlasmaConc_nM: 40, kpUuBrain: 0.25, csfToPlasmaRatio: 0.85, receptorKi_nM: 5 });
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({ unboundPlasmaConc_nM: 40, kpUuBrain: 0.25, csfToPlasmaRatio: 0.85, receptorKi_nM: 5 }));
   const res = useMemo(() => simulateCnsBbbPetRo(inp), [inp]);
 
   return (
@@ -408,7 +415,8 @@ export const CnsBbbPetRoSimulator: React.FC = () => {
 // 24. Pharmacometrics Craft — BLQ M1 vs M3 & Time-Varying CL OS Confounding
 // ============================================================================
 export const BlqM3TvcSimulator: React.FC = () => {
-  const [inp, setInp] = useState({ blqFractionPct: 30, trueHalfLife_hr: 18, cachexiaClConfoundingStrength: 0.85 });
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge({ blqFractionPct: 30, trueHalfLife_hr: 18, cachexiaClConfoundingStrength: 0.85 }));
   const res = useMemo(() => simulateBlqAndTvcBias(inp), [inp]);
 
   return (

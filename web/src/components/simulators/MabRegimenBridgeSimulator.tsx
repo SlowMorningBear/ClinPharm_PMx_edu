@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   CartesianGrid,
   Legend,
@@ -26,7 +27,8 @@ const DEFAULT_MAB = {
 };
 
 export const MabRegimenBridgeSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_MAB);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_MAB));
   const res = useMemo(() => simulateMabRegimenBridge(inp), [inp]);
 
   return (

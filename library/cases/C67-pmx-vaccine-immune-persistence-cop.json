@@ -182,7 +182,19 @@
         "code": "import math\n\ndef khoury_ve(eff_titer, ic50, slope=3.0):\n    z = slope * (math.log10(max(eff_titer, 1e-6)) - math.log10(ic50))\n    return 100.0 / (1.0 + math.exp(-z))\n\ndef simulate_vax(peak=3.2, f_llpc=0.15, t12_s=55.0, t12_l=730.0, variant_drop=3.5, boost_mo=12):\n    ks = math.log(2) / t12_s\n    kl = math.log(2) / t12_l\n    print('Month | Eff_Titer | VE_Symp(%) | VE_Severe(%)')\n    for m in [0, 3, 6, 9, 12, 15, 18, 24]:\n        td = m * 30.0\n        raw = peak * ((1 - f_llpc) * math.exp(-ks * td) + f_llpc * math.exp(-kl * td))\n        if boost_mo > 0 and m >= boost_mo:\n            dt = (m - boost_mo) * 30.0\n            b_llpc = min(0.55, f_llpc * 1.5)\n            raw += (peak * 1.6) * ((1 - b_llpc) * math.exp(-ks * dt) + b_llpc * math.exp(-kl * dt))\n        eff = raw / variant_drop\n        ve_s = khoury_ve(eff, 0.202)\n        ve_v = khoury_ve(eff, 0.030)\n        print(f'{m:5d} | {eff:9.3f} | {ve_s:10.1f} | {ve_v:12.1f}')\n\nsimulate_vax()",
         "purposeZh": "可直接运行（本地 Python 或浏览器 Pyodide）复现初免后 24 个月防症状/防重症保护力轨迹与 M12 加强针召回效应。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "VAX-670 疫苗 SLPC/LLPC 双指数衰减、3.5× 变异逃逸与 M12 加强针",
+      "targetHintZh": "切换加强针月份（0 vs 12），对比防症状与防重症 VE 在变异株逃逸下的双阈值分化。",
+      "params": {
+        "peakTiter": 3.2,
+        "llpcFrac": 0.15,
+        "slpcT12": 55,
+        "llpcT12": 730,
+        "variantDrop": 3.5,
+        "boosterMonth": 12
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "VAX-670 团队用自家 III 期纵向抗体与突破感染数据拟合验证了「SLPC/LLPC 双指数衰减 + Khoury/Gilbert CoP 保护曲线」，联合生物分析完成 WHO 国际单位标化，并凭 N=400 变异株适配加强针免疫桥接试验强势达标双非劣效（GMR 95% CI 下限 1.42 远超 0.67，SRR 差 +4.5%），仅耗时 4 个月与 $6M 即拿下 FDA CBER sBLA 批准并锁定年度加强策略。",

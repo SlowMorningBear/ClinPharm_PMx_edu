@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   CartesianGrid,
   Legend,
@@ -22,7 +23,8 @@ const DEFAULT_ADA = {
 };
 
 export const AdaImpactSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_ADA);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_ADA));
   const res = useMemo(() => simulateAdaImpact(inp), [inp]);
 
   return (

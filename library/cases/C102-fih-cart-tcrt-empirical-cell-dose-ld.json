@@ -181,7 +181,17 @@
         "purposeZh": "在 CBER Pre-IND 内部评审中模拟不同清淋强度与起始剂量下的 Cmax、AUC0-28d 及重度 CRS 概率，用定量数据否决「先无清淋高剂量、再同剂量加清淋」的跳崖设计。",
         "code": "# Stein et al. (CPT:PSP 2019, PMID 30848084) Piecewise CAR-T Cellular Kinetics Simulation\nsim_cart_ck <- function(dose_M, ld_adequate = TRUE, tumor_burden = 1.0, days = 0:90) {\n  # Initial detectable transgene baseline scales roughly with infused dose\n  c0 <- 12 * (dose_M / 50)\n  # Expansion rate rho strongly governed by Flu/Cy lymphodepletion & antigen burden\n  phi_ld <- if (ld_adequate) 1.0 else 0.42\n  rho <- 0.72 * phi_ld * (1.8 * tumor_burden / (0.8 + tumor_burden))\n  tmax <- if (ld_adequate) 11 else 8\n  alpha <- 0.14  # Effector contraction rate (1/day)\n  beta  <- 0.012 # Memory persistence decay (1/day)\n  f_mem <- 0.06  # Memory fraction\n  \n  cmax <- c0 * exp(rho * tmax)\n  conc <- ifelse(days <= tmax,\n                 c0 * exp(rho * days),\n                 cmax * ((1 - f_mem) * exp(-alpha * (days - tmax)) + f_mem * exp(-beta * (days - tmax))))\n  auc28 <- sum(conc[days <= 28])\n  # Logistic severe CRS probability driven by log10(Cmax) & tumor burden\n  logit_crs <- -6.2 + 1.15 * log10(max(cmax, 1)) + 0.85 * log10(max(tumor_burden, 0.1))\n  crs_prob <- 100 / (1 + exp(-logit_crs))\n  list(cmax = round(cmax), auc28 = round(auc28), crs_pct = round(crs_prob, 1))\n}\n\nconfigs <- list(\n  'Cohort1_Optimal (20M + Flu/Cy)'      = sim_cart_ck(20,  TRUE,  1.0),\n  'Cohort2_Target  (60M + Flu/Cy)'      = sim_cart_ck(60,  TRUE,  1.0),\n  'Trap_NoLD_High  (150M, No LD)'       = sim_cart_ck(150, FALSE, 1.0),\n  'Trap_AddLD_Jump (150M + Flu/Cy, HiB)'= sim_cart_ck(150, TRUE,  2.0)\n)\nfor (nm in names(configs)) {\n  r <- configs[[nm]]\n  cat(sprintf('%-38s | Cmax: %8d cp/ug | AUC0-28d: %9d | Severe CRS: %4.1f%%\\n', nm, r$cmax, r$auc28, r$crs_pct))\n}"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CTX-102 CAR-T / TCR-T 首次人体低起始活细胞剂量与错峰入组",
+      "targetHintZh": "设定保守起始剂量（50×10^6）与中高抗原负荷，量化细胞扩增峰与重度 CRS 边界。",
+      "params": {
+        "infusedDose_millions": 50,
+        "baselineTumorBurden": 1.6,
+        "lymphodepletionAdequate": true,
+        "tocilizumabGiven": true
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理联合免疫毒理与细胞治疗医学全面重构 CTX-102 Pre-IND 方案，彻底否决了「无预测力 NSG 鼠缩放高起点」与「无清淋试高剂量」两大雷区：先补齐人正常支气管上皮原代细胞体外共培养安全验证，再锚定经充分 Flu/Cy 清淋（30/300 mg/m² × 3 天）支持的经验低起点（2×10^7 CAR+ 活细胞，半对数爬坡至 6×10^7 / 1.5×10^8 / 3×10^8），全面嵌入 ≥28 天逐例错峰、前 14 天强制住院与床旁托珠单抗/地塞米松 ASTCT 急救、双平台 CK（qPCR + 流式）与 15 年 LTFU 随访，顺利通过 FDA CBER Pre-IND 审查。",

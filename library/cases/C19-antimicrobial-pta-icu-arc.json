@@ -164,7 +164,20 @@
         "purposeZh": "用于拟合 ICU 与普通感染患者肾清除率协变量，并作为蒙特卡洛 PTA 模拟的底层模型。",
         "code": "$PROBLEM ABX-702 ICU PopPK with Augmented Renal Clearance (ARC)\n$SUBROUTINE ADVAN3 TRANS4\n$PK\n  TVCL = THETA(1) * (CRCL / 100)**THETA(5)\n  TVV1 = THETA(2) * (WT / 70) * (1 + THETA(6)*ICU)\n  TVQ  = THETA(3)\n  TVV2 = THETA(4)\n  CL = TVCL * EXP(ETA(1))\n  V1 = TVV1 * EXP(ETA(2))\n  Q  = TVQ\n  V2 = TVV2 * EXP(ETA(3))\n  S1 = V1\n$ERROR\n  IPRED = F\n  Y     = IPRED * (1 + EPS(1)) + EPS(2)\n$THETA\n  (0, 6.2)   ; CL (L/h) at CrCl 100 mL/min\n  (0, 14.5)  ; V1 (L)\n  (0, 8.0)   ; Q (L/h)\n  (0, 11.0)  ; V2 (L)\n  (0.75)     ; CrCl power exponent\n  (0.35)     ; ICU third-spacing V1 shift\n$OMEGA 0.09 0.06 0.09\n$SIGMA 0.02 0.25"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ABX-702 ICU 肾功能亢进（CLcr=160 mL/min）延长输注挽救 PTA",
+      "targetHintZh": "对比 0.5h 短滴注与 3.0h 延长输注在 MIC=8 mg/L 下 %fT>MIC 与达标概率跃升。",
+      "params": {
+        "dose_g": 2.0,
+        "interval_hr": 8,
+        "infusionDuration_hr": 0.5,
+        "clcr_mLMin": 160,
+        "fu": 0.85,
+        "targetFtGtMicPct": 60,
+        "targetMic_mgL": 8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队凭借整合 ICU 患者变异的 PopPK 蒙特卡洛 PTA 模拟，以“3 小时延长输注 + ARC 专属 2 g Q6H 升频 + ELF 肺穿透验证”的组合策略，成功说服 FDA 在 EOP2 放行 III 期并保住 MIC ≤ 8 mg/L 核心药敏折点。",

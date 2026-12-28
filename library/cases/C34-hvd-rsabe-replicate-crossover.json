@@ -164,7 +164,18 @@
         "purposeZh": "在 4 周期完全重复交叉研究（TRTR/RTRT）中快速计算 s_WR、FDA 线性化 95% 置信上限、EMA 扩展区间及样本量效能核验。",
         "code": "# FDA RSABE (Howe approximation) & EMA ABEL evaluation for 4-period replicate crossover\neval_rsabe <- function(d_bar, se_d, df_d, s_wr, df_wr) {\n  cv_wr   <- sqrt(exp(s_wr^2) - 1) * 100\n  gmr     <- exp(d_bar) * 100\n  theta_s <- (log(1.25) / 0.25)^2  # FDA regulatory constant = 0.7967\n\n  # FDA Linearized RSABE 95% Upper Confidence Bound (Howe's approximation)\n  x <- d_bar^2 - se_d^2\n  y <- -theta_s * s_wr^2\n  u_x <- (abs(d_bar) + qt(0.95, df_d) * se_d)^2\n  u_y <- -theta_s * df_wr * s_wr^2 / qchisq(0.95, df_wr)\n  fda_ucb95 <- x + y + sqrt((u_x - x)^2 + (u_y - y)^2)\n\n  # EMA ABEL expanded 90% CI limits (capped at CV_WR = 50%, s_wr_cap = 0.4724)\n  s_cap <- min(s_wr, sqrt(log(1 + 0.50^2)))\n  ema_lim <- exp(c(-0.760, 0.760) * s_cap) * 100\n  ci90 <- exp(d_bar + c(-1, 1) * qt(0.95, df_d) * se_d) * 100\n\n  list(\n    CV_WR_pct = round(cv_wr, 1), GMR_pct = round(gmr, 2),\n    FDA_RSABE_Pass = (s_wr >= 0.294) && (fda_ucb95 <= 0) && (gmr >= 80 && gmr <= 125),\n    FDA_UCB95 = round(fda_ucb95, 4),\n    EMA_ABEL_Pass  = (cv_wr >= 30) && (ci90[1] >= ema_lim[1]) && (ci90[2] <= ema_lim[2]) && (gmr >= 80 && gmr <= 125),\n    CI90_pct = round(ci90, 2), EMA_Limits_pct = round(ema_lim, 2)\n  )\n}\n\n# Example: N=44 complete, GMR=0.95 (d_bar=-0.0513), s_WR=0.455 (CV_WR=48%)\neval_rsabe(d_bar = log(0.95), se_d = 0.068, df_d = 42, s_wr = 0.455, df_wr = 42)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CAR-910 高变异 BCS II 药（RSABE）商业片 F_rel=0.95 桥接",
+      "targetHintZh": "评估高变异商业片在低脂/高脂餐下暴露偏移，验证片剂等效性与餐食标签控制策略。",
+      "params": {
+        "tabletFrelVsFfp": 0.95,
+        "lowFatFoodFactor": 1.6,
+        "highFatFoodFactor": 2.4,
+        "safetyCeilingRatio": 3.0,
+        "efficacyFloorRatio": 0.8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "面对高变异口服小分子（CV_WR ≥ 30%）的商业片剂关键桥接，死守传统 2×2 交叉设计只会陷入样本量暴涨与假失败的泥潭。通过采用 N≈44–48 的 4 周期完全重复交叉设计（TRTR/RTRT），并在 SAP 中严格预设“Cmax 混合标度（FDA RSABE + EMA ABEL 双表输出 + GMR 80%–125% 双约束）+ AUC 常规 ABE”方案，不仅将研究规模削减七成、节省 270 万美元与 5 个月工期，更实现美欧双报一次通关。",

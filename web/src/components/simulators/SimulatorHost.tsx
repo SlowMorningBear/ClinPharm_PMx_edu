@@ -1,5 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
+import {
+  SimulatorPresetProvider,
+  type SimulatorPresetConfig,
+} from './SimulatorPresetContext';
 import { TceMabelSudSimulator } from './TceMabelSudSimulator';
 import { OptimusErSimulator } from './OptimusErSimulator';
 import { AdcMultiAnalyteSimulator } from './AdcMultiAnalyteSimulator';
@@ -51,7 +56,7 @@ import {
   HumanPkPredictionSimulator,
 } from './FihFrontierSimulatorsPack';
 
-export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
+function renderSimulator(type: SimulatorType): React.ReactNode {
   switch (type) {
     case 'tce_mabel_sud':
       return <TceMabelSudSimulator />;
@@ -134,4 +139,92 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
     case 'fih_safety_margin_mist':
       return <FihSafetyMistSimulator />;
   }
+}
+
+export const SimulatorHost: React.FC<{
+  type: SimulatorType;
+  preset?: SimulatorPresetConfig;
+  caseId?: string;
+}> = ({ type, preset, caseId }) => {
+  const [useCasePreset, setUseCasePreset] = useState<boolean>(Boolean(preset));
+  const [resetNonce, setResetNonce] = useState<number>(0);
+
+  useEffect(() => {
+    setUseCasePreset(Boolean(preset));
+    setResetNonce((n) => n + 1);
+  }, [type, caseId, preset]);
+
+  const activeParams = useCasePreset && preset ? preset.params : undefined;
+  const paramEntries = preset ? Object.entries(preset.params).slice(0, 6) : [];
+
+  return (
+    <div className="space-y-3">
+      {preset && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#a8c7fa] bg-[#f0f4f9] px-4 py-3">
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1967d2]">
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                {useCasePreset
+                  ? `已载入本案专属参数：${preset.labelZh}`
+                  : `当前处于通用基线模式（可一键切回 ${caseId ?? '本案'} 参数）`}
+              </span>
+            </div>
+            {preset.targetHintZh && (
+              <p className="text-[11px] leading-relaxed text-[#444746]">
+                {preset.targetHintZh}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {paramEntries.map(([k, v]) => (
+                <span
+                  key={k}
+                  className="rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-[#444746] ring-1 ring-[#dadce0]"
+                >
+                  {k}={String(v)}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setUseCasePreset(true);
+                setResetNonce((n) => n + 1);
+              }}
+              className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition ${
+                useCasePreset
+                  ? 'bg-[#1a73e8] text-white'
+                  : 'border border-[#dadce0] bg-white text-[#1967d2] hover:bg-[#e8f0fe]'
+              }`}
+            >
+              载入本案参数
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setUseCasePreset(false);
+                setResetNonce((n) => n + 1);
+              }}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-medium transition ${
+                !useCasePreset
+                  ? 'bg-[#1f1f1f] text-white'
+                  : 'border border-[#dadce0] bg-white text-[#444746] hover:bg-[#f8f9fa]'
+              }`}
+            >
+              <RotateCcw className="h-3 w-3" />
+              通用默认
+            </button>
+          </div>
+        </div>
+      )}
+
+      <SimulatorPresetProvider params={activeParams}>
+        <div key={`${type}-${caseId ?? 'sandbox'}-${useCasePreset ? 'preset' : 'def'}-${resetNonce}`}>
+          {renderSimulator(type)}
+        </div>
+      </SimulatorPresetProvider>
+    </div>
+  );
 };

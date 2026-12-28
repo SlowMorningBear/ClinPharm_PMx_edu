@@ -165,7 +165,16 @@
         "purposeZh": "在 NONMEM 7.5+ 中同时拟合可定量浓度（BLQ=0）与左截尾 BLQ 样本（BLQ=1），无偏估计高截尾数据下的清除率与消除半衰期。",
         "code": "$PROBLEM High-BLQ Beal M3 Censored-Likelihood PopPK Model\n$ERROR\n  IPRED = F\n  W     = SQRT(THETA(5)**2 + (THETA(6)*IPRED)**2) ; Combined additive + proportional SD\n  IF (W.LT.0.0001) W = 0.0001\n  LLOQ  = 1.0                                      ; Assay LLOQ = 1.0 ng/mL\n  DUM   = (LLOQ - IPRED) / W\n  CUMD  = PHI(DUM)                                 ; P(Y < LLOQ | IPRED, W)\n\n  IF (BLQ.EQ.0) THEN\n    F_FLAG = 0                                     ; Continuous observation (density)\n    Y      = IPRED + W * EPS(1)\n  ELSE\n    F_FLAG = 1                                     ; Censored BLQ observation (likelihood)\n    Y      = CUMD\n  ENDIF\n\n$SIGMA 1 FIX\n$EST METHOD=COND LAPLACIAN INTERACTION MAXEVAL=9999 PRINT=5 NOABORT\n; Alternative for complex multi-compartment stability:\n; $EST METHOD=SAEM INTERACTION NBURN=1000 NITER=500 ISAMPLE=2\n; $EST METHOD=IMP INTERACTION EONLY=1 NITER=10 ISAMPLE=1000 MAPITER=0"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-715 高比例 35% 尾相 BLQ 引发 M1 丢弃法半衰期高估 >35%",
+      "targetHintZh": "对比 BLQ=35% 时 Beal M1 丢弃法与 M3 似然法对真实 18h 半衰期的还原精度。",
+      "params": {
+        "blqFractionPct": 35,
+        "trueHalfLife_hr": 18,
+        "cachexiaClConfoundingStrength": 0.2
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "定量药理团队在 1 周内将 ONC-715 PopPK 全面升级为 Beal M3 截尾似然模型（SAEM+IMP / LAPLACIAN）并交付含 BLQ 比例分面的 VPC 验证，精准还原 16 小时真实消除半衰期，及时拦截了极具破坏力的 Q48H 错误建议，锁定 40 mg vs 80 mg QD 进入 Project Optimus 随机 IIb 期，并联动生物分析为后续关键试验部署 0.05 ng/mL 超灵敏方法。",

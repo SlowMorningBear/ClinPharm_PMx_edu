@@ -165,7 +165,18 @@
         "purposeZh": "在关键皮下桥接方案锁版前，对真实生物利用度 F（0.60–0.75）与每组样本量做二维敏感性把握度矩阵。",
         "code": "# Co-primary PK Non-Inferiority (Lower 90% CI >= 0.80) Power Sensitivity Matrix\npk_ni_power <- function(true_gmr, n_per_arm, cv = 0.40, margin = 0.80) {\n  sd_log <- sqrt(log(1 + cv^2))\n  se_log <- sqrt(2 / n_per_arm) * sd_log\n  z95    <- qnorm(0.95)\n  pnorm((log(true_gmr) - log(margin)) / se_log - z95)\n}\nexpand.grid(SC_Dose = c(700, 1000, 1200), F_true = c(0.60, 0.72), N = c(120, 200)) |>\n  transform(GMR = round(F_true * SC_Dose / 480, 2),\n            Power = round(pk_ni_power(F_true * SC_Dose / 480, N), 3))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "肿瘤单抗 rHuPH20 1200 mg SC vs 480 mg IV 非劣效桥接",
+      "targetHintZh": "调节 F_sc、PK CV% 与每臂样本量，核验 Ctrough 与 Cavg 双终点 90% CI 下限 ≥0.80。",
+      "params": {
+        "scDose_mg": 1200,
+        "scBioavailability": 0.72,
+        "ivRefDose_mg": 480,
+        "sampleSizePerArm": 200,
+        "pkCvPct": 40
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "利用 rHuPH20 透明质酸酶实现 3–5 分钟大体积肿瘤单抗皮下桥接，已被 FDA 通过 Darzalex Faspro (2020)、Tecentriq Hybreza (2024.09) 与 Opdivo Qvantig (2024.12) 固化为标准成熟路径：在单一敏感瘤种以 Cavg & Ctrough 共同主要 PK 非劣效（下限 ≥0.80）配以 ORR/安全/ADA 验证，即可依托 PopPK 一次撬动全实体瘤适应症。",

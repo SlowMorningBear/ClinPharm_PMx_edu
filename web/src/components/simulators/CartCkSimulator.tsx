@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Area,
   AreaChart,
@@ -21,7 +22,8 @@ const DEFAULT_CART = {
 };
 
 export const CartCkSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_CART);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_CART));
   const res = useMemo(() => simulateCartCellularKinetics(inp), [inp]);
 
   return (

@@ -181,7 +181,21 @@
         "code": "# ONC-811 Pre-IND ICH S9 Starting Dose & Unbound Exposure Margin Verification\nW_human <- 60      # kg standard adult body weight\nKm_human <- 37     # FDA 2005 / ICH S9 adult BSA factor\n\n# 1. BSA-based HED & ICH S9 starting candidates\nrat_std10 <- 60;  Km_rat <- 6\ndog_hnstd <- 3.0; Km_dog <- 20\ndog_noael <- 1.0\n\nhed_rat_std10 <- rat_std10 * (Km_rat / Km_human) * W_human\nstart_rat_s9  <- hed_rat_std10 / 10\n\nhed_dog_hnstd <- dog_hnstd * (Km_dog / Km_human) * W_human\nstart_dog_s9  <- hed_dog_hnstd / 6\n\nstart_non_onc <- (dog_noael * (Km_dog / Km_human) * W_human) / 10\n\n# 2. Unbound exposure safety margin verification\npred_CL_F_Lhr <- 18.0\nfu_human <- 0.12\ndog_hnstd_auc_u_ugHrmL <- 0.92  # measured at 3 mg/kg in 28-day GLP dog\n\neval_dose <- function(dose_mg) {\n  auc_total <- dose_mg / pred_CL_F_Lhr      # ug*hr/mL (= mg / L/hr)\n  auc_u     <- auc_total * fu_human\n  margin_u  <- dog_hnstd_auc_u_ugHrmL / auc_u\n  c(Dose_mg = dose_mg, Pred_AUCu = round(auc_u, 3), Dog_HNSTD_Margin_u = round(margin_u, 1))\n}\n\ncat(sprintf('1/10 Rat STD10 = %.1f mg | 1/6 Dog HNSTD = %.1f mg | 1/10 Dog NOAEL = %.1f mg\\n',\n            start_rat_s9, start_dog_s9, start_non_onc))\nprint(rbind(eval_dose(15), eval_dose(30), eval_dose(50), eval_dose(60)))",
         "purposeZh": "在 Pre-IND 会议包准备阶段一键交叉核验大鼠 1/10 STD10、比格犬 1/6 HNSTD、非肿瘤 1/10 NOAEL 及对应人预测游离暴露安全边际。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-811 肿瘤小分子 ICH S9：1/10 大鼠 STD10 (60 mg/kg) 起始定标",
+      "targetHintZh": "切换至 ONCOLOGY_ICH_S9 + RAT，核验 1/10 STD10 换算体表面积 HED 的精确起始剂量。",
+      "params": {
+        "modalityMode": "ONCOLOGY_ICH_S9",
+        "toxSpecies": "RAT",
+        "noael": 60,
+        "sf": 10,
+        "ec20": 5.0,
+        "affinityRatio": 1.5,
+        "clLhr": 18,
+        "mwDa": 460
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ONC-811 团队最终以比格犬敏感种属 1/6 HNSTD 定锚 15 mg QD 作为 FIH 起始剂量，同步在 Pre-IND 会议包中呈递人/犬/大鼠血浆游离分数（fu）校正后的游离暴露安全边际（约 9× 低于犬 HNSTD）与 45–50 mg PAD 路线图，并嵌入单人加速滴定（15 -> 30 -> 60 mg）快速过渡至 BOIN 递增，成功获 FDA 30 天零发补一次放行 IND 且仅用 2 例首队列患者即迈入有效暴露窗。",

@@ -164,7 +164,16 @@
         "purposeZh": "定量模拟 1 mg/kg Q2W 在 NAb 阴性 vs 经典型男性 NAb 阳性（AUC -68%）患者中的血浆酶活与底物清除/反弹轨迹。",
         "code": "$PARAM CL0 = 0.776, VC = 3.5, NAB_CL_FOLD = 3.1, NAB_INH = 0.40, NAB_ONSET = 90.0,\n       KSYN_S = 2.0, KDEG0 = 0.02, EMAX = 0.14, EC50 = 1.2\n// All rates standardized to /day: CL0=0.776 L/day & VC=3.5 L -> t1/2 = 3.125 days (75 h)\n$CMT CENT SUBSTRATE\n$MAIN\nSUBSTRATE_0 = KSYN_S / KDEG0; // Baseline Lyso-Gb3 = 100 (normalized %)\n$ODE\ndouble NAB_ACTIVE = (SOLVERTIME >= NAB_ONSET) ? 1.0 : 0.0;\ndouble CL   = CL0 * (1.0 + NAB_ACTIVE * (NAB_CL_FOLD - 1.0));\ndouble C_O  = CENT / VC;\ndouble A_O  = C_O * (1.0 - NAB_ACTIVE * NAB_INH);\ndouble KEL_S = KDEG0 + EMAX * A_O / (EC50 + A_O);\ndxdt_CENT      = -(CL / VC) * CENT;\ndxdt_SUBSTRATE =  KSYN_S - KEL_S * SUBSTRATE;\n$TABLE\ndouble NAB_T = (TIME >= NAB_ONSET) ? 1.0 : 0.0;\ndouble CENZ  = CENT / VC;\ndouble AEFF  = CENZ * (1.0 - NAB_T * NAB_INH);\n$CAPTURE CENZ AEFF"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ENZ-404 PEG 化溶酶体酶替代疗法持续 Q2W 生物标志物压制",
+      "targetHintZh": "切换持续 Q2W 方案，模拟持续给药对底物生物标志物稳定深度压制的动力学特征。",
+      "params": {
+        "regimen": "CONTINUOUS_Q2W",
+        "dose_mgKg": 12,
+        "maxCatabolismBoost": 3.8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "罕见病药物研发的“FDA 灵活性”绝不是降低科学标准，而是用高度严谨的机理因果链取代不切实际的大样本安慰剂对照。通过整合肾脏毛细血管内皮 GL-3 病理清除、血浆 Lyso-Gb3 动态下降、抗蛋白/抗 PEG NAb 定量 PK/PD/ADA 模型以及前置启动的头对头 24 个月 eGFR 斜率确证试验，团队完美对标 Fabrazyme、Elfabrio 与 FDA 2023 年 12 月罕见病终稿指南，打通最稳健的监管批准之路。",

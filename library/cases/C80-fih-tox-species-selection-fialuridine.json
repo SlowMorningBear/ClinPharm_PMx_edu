@@ -189,7 +189,21 @@
         "purposeZh": "用简单可复现的 ODE 模拟人肝细胞在 hENT1 驱动下持续服药 16 周的 mtDNA 拷贝数衰减曲线，量化展示为何 14 天常规 ALT 检测完全漏检，而必须靠 Pre-IND 人源化模型拦截。",
         "code": "import numpy as np\n\n# Delayed Mitochondrial DNA (mtDNA) Depletion Cliff Model (Fialuridine Mechanism)\n# Hepatic mtDNA turnover half-life ~ 12 days -> k_turn = ln(2)/12 per day\nk_turn = np.log(2) / 12.0\n\ndef simulate_mtdna(days=112, inhib_frac=0.85, stop_day=None):\n    # M(0) = 100% baseline reserve; bioenergetic liver failure cliff at M < 20%\n    dt = 0.25\n    steps = int(days / dt)\n    t = np.linspace(0, days, steps + 1)\n    M = np.zeros(steps + 1)\n    M[0] = 100.0\n    for i in range(steps):\n        # Intracellular triphosphate persists ~10 days even after stopping drug\n        if stop_day is not None and t[i] > stop_day:\n            eff_inhib = inhib_frac * np.exp(-np.log(2) / 10.0 * (t[i] - stop_day))\n        else:\n            eff_inhib = inhib_frac\n        dM = k_turn * 100.0 * (1.0 - eff_inhib) - k_turn * M[i]\n        M[i + 1] = max(0.0, M[i] + dM * dt)\n    return t, M\n\nt, M_human = simulate_mtdna(days=112, inhib_frac=0.88)      # Human hENT1+ (strong mito uptake)\nt, M_rat   = simulate_mtdna(days=112, inhib_frac=0.05)      # Rat mENT1- (negligible mito uptake)\n\nfor wk in [2, 4, 8, 10, 12]:\n    idx = int(wk * 7 / 0.25)\n    status = \"LIVER FAILURE CLIFF!\" if M_human[idx] < 20 else (\"Silent Depletion (ALT Normal!)\" if M_human[idx] < 60 else \"Normal\")\n    print(f\"Week {wk:2d} | Rat mtDNA={M_rat[idx]:5.1f}% (Clean) | Human mtDNA={M_human[idx]:5.1f}% -> {status}\")"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NUC-800 毒理种属相关性论证与人独有靶器官毒性（放大安全系数 SF=30）",
+      "targetHintZh": "观察当传统动物缺少人独有线粒体转运体时，收紧安全系数 SF=30 与药理底线定标。",
+      "params": {
+        "modalityMode": "NON_ONC_SMALL_MOL",
+        "toxSpecies": "CYNO",
+        "noael": 15,
+        "sf": 30,
+        "ec20": 1.5,
+        "affinityRatio": 10.0,
+        "clLhr": 10,
+        "mwDa": 380
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理联手机制毒理与法规团队顶住下周五交卷的巨大商业压力，毅然叫停了 NUC-800 的 IND 递交；随后 10 周内开展的人源化肝嵌合小鼠（TK-NOG Hu-Liver）体内验证彻底坐实危机——在仅 4× 人预测暴露下，TK-NOG 小鼠第 21 天即出现人肝细胞区域脂肪变性、血浆乳酸飙升、GDF-15 暴涨 8 倍与急性肝损伤（而同批普通野生小鼠毫发无损！）。执委会庆幸不已，当即永久终止 NUC-800 并把全线资源转向经人原代肝细胞（21 天 50× 无 mtDNA 损伤）与 TK-NOG 人源化肝小鼠双重通关的非 hENT1 底物备份分子 NUC-801，不仅成功躲过了一场现代版 Fialuridine 灭顶之灾，更以无可挑剔的种属相关性数据包赢得 FDA 抗病毒部门盛赞并一次放行 NUC-801 IND！",

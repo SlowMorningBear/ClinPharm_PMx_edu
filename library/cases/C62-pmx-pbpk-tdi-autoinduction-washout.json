@@ -182,7 +182,21 @@
         "purposeZh": "可独立运行的 Python 动态 PBPK 脚本，直接定量输出 Day 14 稳态 AUCR、停药后 24h/48h/72h/96h 残余 AUCR 及酶活恢复 80% 所需天数。",
         "code": "import math\n\ndef simulate_tdi_washout(i_u=0.8, k_inact=1.1, k_i=1.0, emax_ind=0.0, ec50_ind=1.5,\n                         t12_hep=36.0, t12_gut=24.0, fm=0.85, fg0=0.55):\n    kdeg_h = math.log(2.0) / t12_hep\n    kdeg_g = math.log(2.0) / t12_gut\n    e_h, e_g = 1.0, 1.0\n    dt = 1.0  # 1-hour step\n\n    def calc_aucr(eh, eg):\n        cl_ratio = max(0.04, (1.0 - fm) + fm * eh)\n        fg_now = 1.0 / (1.0 + ((1.0 - fg0) / fg0) * eg)\n        return (fg_now / fg0) / cl_ratio\n\n    def deriv(e, kdeg, conc):\n        ind = (emax_ind * conc / (ec50_ind + conc)) if (conc > 0 and emax_ind > 0) else 0.0\n        tdi = (k_inact * conc / (k_i + conc)) if (conc > 0 and k_inact > 0) else 0.0\n        return kdeg * (1.0 + ind) - (kdeg + tdi) * e\n\n    for hr in range(24 * 24 + 1):\n        conc_h = i_u if hr < 14 * 24 else 0.0\n        conc_g = (i_u * 4.0) if hr < 14 * 24 else 0.0\n        if hr in (14*24, 15*24, 16*24, 17*24, 18*24):\n            print(f'Day {hr//24:2d} (Post-stop {(hr-14*24)//24}d): HepCYP={e_h*100:5.1f}% | GutCYP={e_g*100:5.1f}% | AUCR={calc_aucr(e_h, e_g):.2f}x')\n        # RK4 integration\n        for_h = lambda e: deriv(e, kdeg_h, conc_h)\n        k1 = for_h(e_h); k2 = for_h(e_h + 0.5*dt*k1); k3 = for_h(e_h + 0.5*dt*k2); k4 = for_h(e_h + dt*k3)\n        e_h = max(0.01, e_h + (dt/6.0)*(k1 + 2*k2 + 2*k3 + k4))\n        for_g = lambda e: deriv(e, kdeg_g, conc_g)\n        g1 = for_g(e_g); g2 = for_g(e_g + 0.5*dt*g1); g3 = for_g(e_g + 0.5*dt*g2); g4 = for_g(e_g + dt*g3)\n        e_g = max(0.01, e_g + (dt/6.0)*(g1 + 2*g2 + 2*g3 + g4))\n\nsimulate_tdi_washout()"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "DDI-620 强 CYP3A4 TDI（kinact=1.1/h）停药 72h 残余抑制动力学",
+      "targetHintZh": "调高 emaxInd 演练 DDI-621 先抑后诱双相拉锯，并观察停药后由酶周转 t1/2=36h 主导的恢复天数。",
+      "params": {
+        "inhibitorConc": 0.8,
+        "kinact": 1.1,
+        "ki": 1.0,
+        "emaxInd": 0.0,
+        "ec50Ind": 1.5,
+        "cypT12": 36,
+        "fm": 0.85,
+        "fg0": 0.55
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "静态 DDI 公式只能算“时间冻结的稳态极值”，既算不出不可逆 TDI 停药后受限于 36 小时酶周转的 3–5 天残余毒性拖尾，也算不清 TDI 与诱导并存时的净时序翻转。通过建立肝肠双区室 CYP3A4 动态酶周转 PBPK（配以双面分子 Day 1 + Day 14 临床咪达唑仑锚定），一举打通 FDA 2018 PBPK 指南与 Paxlovid 级停药重启安全标签。",

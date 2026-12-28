@@ -181,7 +181,19 @@
         "code": "# Prespecified Phase 2b MCP-Mod Workflow (Bretz 2005 / Pinheiro 2014)\n# Equivalent to DoseFinding::MCPMod(dose, resp, models = Mods(...))\n\ndoses <- c(0, 10, 30, 100, 300)\nn_arm <- 50\nsigma <- 24.0\n\n# 1. Prespecified candidate shape functions (locked prior to unblinding)\ncand_shapes <- list(\n  Emax      = function(d) d / (30 + d),\n  SigEmax   = function(d) d^3 / (60^3 + d^3),\n  Quadratic = function(d) pmax(0, d / 150 - 0.52 * (d / 150)^2),\n  Linear    = function(d) d / 300\n)\n\n# 2. Compute standardized optimal contrasts: sum(c)=0, sum(c^2)=1\nget_contrast <- function(fn) {\n  f <- fn(doses)\n  z <- f - mean(f)\n  z / sqrt(sum(z^2))\n}\ncontrasts <- lapply(cand_shapes, get_contrast)\n\n# 3. Evaluate MCP contrast t-stats on observed/expected arm means\nmu_obs <- c(0, 2.3, 6.6, 15.6, 11.2) # Umbrella drop at 300 mg due to GI drop-out\nt_stats <- sapply(contrasts, function(cc) (sqrt(n_arm) / sigma) * sum(cc * mu_obs))\ncrit_val <- 2.18 # Multiplicity-adjusted multivariate-t critical value (1-sided alpha=0.025)\n\ncat('MCP-Mod Contrast t-statistics (crit = 2.18):\\n')\nprint(round(t_stats, 2))\ncat('PoC Confirmed:', max(t_stats) >= crit_val, '| Winning shape:', names(which.max(t_stats)), '\\n')",
         "purposeZh": "演示在 Phase 2b SAP 预锁定 4 大候选模型（Emax/SigEmax/Quadratic/Linear）、计算标准化对比 t 值并输出 AIC 模型平均 MED 的可复现 R 代码。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMX-650 伞形折返（Quadratic Umbrella）Phase 2b MCP-Mod 救场",
+      "targetHintZh": "观察朴素两两 Dunnett 检验失败而 MCP-Mod 多重对比 t 检验强势确认 PoC 并插值 MED。",
+      "params": {
+        "trueShape": "QUADRATIC_UMBRELLA",
+        "emaxEffect": 12,
+        "ed50": 35,
+        "nPerArm": 50,
+        "residualSd": 24,
+        "targetDelta": 9
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "通过部署 FDA Fit-for-Purpose 认证的 5 臂 MCP-Mod 框架（预锁定含二次伞形在内的 4 大候选模型），在不增加一例患者的前提下，IMX-650 既防范了 300 mg 胃肠脱落引发的伞形折返与 Dunnett 漏检风险，又经 AIC 模型平均连续插值锁定最优商业目标剂量（如 75–100 mg），联合全臂稀采 PK 的暴露-效应模型在 EOP2 一次拿下 FDA 认可。",

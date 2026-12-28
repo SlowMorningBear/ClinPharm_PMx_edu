@@ -369,6 +369,13 @@ export const CaseModuleSchema = z.object({
   act3Quantitative: z.object({
     simulatorType: SimulatorTypeSchema,
     simulatorTitleZh: z.string(),
+    simulatorPreset: z
+      .object({
+        labelZh: z.string().min(4),
+        targetHintZh: z.string().min(6).optional(),
+        params: z.record(z.union([z.number(), z.string(), z.boolean()])),
+      })
+      .optional(),
     guidedExperimentsZh: z
       .array(
         z.object({

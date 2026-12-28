@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Area,
   CartesianGrid,
@@ -25,7 +26,8 @@ const DEFAULT_PROTAC = {
 };
 
 export const ProtacDegraderSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_PROTAC);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_PROTAC));
   const res = useMemo(() => simulateProtacDegrader(inp), [inp]);
 
   return (

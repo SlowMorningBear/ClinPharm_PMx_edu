@@ -189,7 +189,22 @@
         "code": "# Fc-Engineered YTE/LS Long-Acting mAb (VRL-900) FIH Design & ADA Tolerance Calculator\n\nt_half_grid <- c(60, 75, 90)  # Human t1/2 sensitivity from cyno FcRn scaling (days)\nvss_L <- 6.0                  # Typical human IgG1 Vss (L)\ndose_mg <- 300                # Candidate single-season IM/IV dose (F_im ~ 0.85)\nf_bio <- 0.85\ntarget_ec90 <- 10.0           # Neutralizing protection trough target (ug/mL)\n\n# 1. Compare AUC extrapolation error & residual drug at Day 84 vs 240 vs 360\neval_days <- c(84, 150, 240, 360)\nfor (th in t_half_grid) {\n  beta <- log(2) / th\n  c0_eff <- (dose_mg * f_bio) / vss_L\n  conc <- c0_eff * exp(-beta * eval_days)\n  auc_extrap_pct <- exp(-beta * eval_days) * 100\n  cat(sprintf('\\n--- Predicted Human t1/2 = %d days (D=%d mg, F=%.2f) ---\\n', th, dose_mg, f_bio))\n  print(data.frame(\n    Day = eval_days,\n    Residual_Conc_ugmL = round(conc, 1),\n    AUC_Extrap_pct = round(auc_extrap_pct, 1),\n    Meets_D150_EC90 = ifelse(eval_days == 150, conc >= target_ec90, NA),\n    Legacy_5ug_ADA_Blinded = conc > 5.0\n  ))\n}",
         "purposeZh": "直观量化 60/75/90 天半衰期情景下，Day 84/150/240/360 各时间点的残余血药浓度、AUC 外推误差比例及老式 5 μg/mL ADA 方法的致盲状态，用铁证一举统一运营、生物分析与商业团队。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "VRL-900 YTE 超长半衰期单抗低清除率（0.07 L/d）洗脱与间隔仿真",
+      "targetHintZh": "观察 FcRn 延寿单抗在超低清除率下的极缓终末洗脱曲线与 FIH 随访周期设计需求。",
+      "params": {
+        "refDose_mg": 150,
+        "refInterval_days": 28,
+        "testDose_mg": 300,
+        "testInterval_days": 84,
+        "bodyWeight_kg": 70,
+        "clRef_Lday": 0.07,
+        "v1Ref_L": 3.2,
+        "q_Lday": 0.6,
+        "v2Ref_L": 2.4
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "项目组正式落地「早决策 + 长洗脱」双轨 FIH 架构：一方面以 Day 14/28 急性安全/PK 门控保障 4 个队列快速连续爬坡，并设 Day 90 预设期中 PopPK 建模锁库及时敲定 Phase 2 剂量、稳稳赶上下一冬季病毒流行季；另一方面通过仅增加 3 次低负担门诊/居家采血（Day 150、240、360）满足 FDA 3–4 个半衰期终末斜率与洗脱随访规范，同时将免疫原性分析全面升级为酸解离高耐药法（耐药度 ≥100 μg/mL）——最终精准测得人体实测 t1/2 = 78 天，并在 Day 240–360 及时捕获 6% 低滴度延迟 ADA 且证实不影响首季 150 天中和保护，为 Phase 2/3 季前单针方案奠定坚实基础！",

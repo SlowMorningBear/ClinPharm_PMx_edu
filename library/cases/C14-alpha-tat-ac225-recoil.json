@@ -165,7 +165,17 @@
         "purposeZh": "在 Pre-IND 剂量学简报中量化不同反冲逃逸比例（10%–50%）下，4 周期 6 vs 8 MBq 的肾脏与唾液腺 Sv_RBE5 安全边界。",
         "code": "# Ac-225 Targeted Alpha Therapy RBE=5 Dosimetry Sensitivity Analysis\ncalc_ac225_rbe <- function(mbq_per_cyc, cycles = 4, recoil_pct = 35, rbe = 5) {\n  tot_mbq    <- mbq_per_cyc * cycles\n  kid_parent <- tot_mbq * 0.11 * rbe\n  kid_recoil <- tot_mbq * 0.14 * (recoil_pct / 100) * rbe\n  salivary   <- tot_mbq * 0.48 * rbe\n  data.frame(MBq_cyc = mbq_per_cyc, Kidney_SvRBE5 = round(kid_parent + kid_recoil, 1),\n             Recoil_Share_Pct = round(100 * kid_recoil / (kid_parent + kid_recoil), 1),\n             Salivary_SvRBE5 = round(salivary, 1))\n}\nrbind(calc_ac225_rbe(6, 4, 35), calc_ac225_rbe(8, 4, 35), calc_ac225_rbe(8, 4, 50))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ALP-225 靶向 α 核药 RBE=5 与 35% 游离反冲子体肾毒评估",
+      "targetHintZh": "调节反冲子体肾脏再分布比例，评估 8 MBq × 4 周期 RBE5 等效剂量与迟发肾病阈值。",
+      "params": {
+        "activityPerCycle_MBq": 8,
+        "cycles": 4,
+        "recoilKidneyRedistPct": 35,
+        "rbeFactor": 5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "靶向 α 核药（Ac-225）代表着核药临床药理与放射生物学的最前沿。成功跨越 FDA OCE 审评门禁的关键在于：直面核反冲子体再分布（不再照搬 Lu-177）、用双层安全随访捕获口干与延迟肾毒、并与放射化学 CMC 紧密锁定 Ac-227 纯度控制。",

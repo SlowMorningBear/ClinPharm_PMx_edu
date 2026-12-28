@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -73,13 +74,14 @@ const Kpi: React.FC<{
 
 /* 25. MBMA Competitor Benchmarking & Phase 3 PoS */
 export const MbmaBenchmarkSimulator: React.FC = () => {
-  const [dose, setDose] = useState(100);
-  const [emax, setEmax] = useState(66);
-  const [ed50, setEd50] = useState(32);
-  const [soc, setSoc] = useState(64);
-  const [tpp, setTpp] = useState(8);
-  const [tau, setTau] = useState(4.5);
-  const [nArm, setNArm] = useState(150);
+  const p = useSimulatorPreset();
+  const [dose, setDose] = useState(() => p.num('dose', 100));
+  const [emax, setEmax] = useState(() => p.num('emax', 66));
+  const [ed50, setEd50] = useState(() => p.num('ed50', 32));
+  const [soc, setSoc] = useState(() => p.num('soc', 64));
+  const [tpp, setTpp] = useState(() => p.num('tpp', 8));
+  const [tau, setTau] = useState(() => p.num('tau', 4.5));
+  const [nArm, setNArm] = useState(() => p.num('nArm', 150));
 
   const res = useMemo(
     () =>
@@ -146,11 +148,12 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
 
 /* 26. Friberg 5-Compartment Myelosuppression Simulator */
 export const FribergMyeloSimulator: React.FC = () => {
-  const [dose, setDose] = useState(160);
-  const [schedule, setSchedule] = useState<FribergMyeloInput['schedule']>('Q21D');
-  const [mtt, setMtt] = useState(110);
-  const [gamma, setGamma] = useState(0.18);
-  const [slope, setSlope] = useState(0.24);
+  const p = useSimulatorPreset();
+  const [dose, setDose] = useState(() => p.num('dose', 160));
+  const [schedule, setSchedule] = useState<FribergMyeloInput['schedule']>(() => p.str('schedule', 'Q21D'));
+  const [mtt, setMtt] = useState(() => p.num('mtt', 110));
+  const [gamma, setGamma] = useState(() => p.num('gamma', 0.18));
+  const [slope, setSlope] = useState(() => p.num('slope', 0.24));
 
   const res = useMemo(
     () =>
@@ -212,9 +215,10 @@ export const FribergMyeloSimulator: React.FC = () => {
 
 /* 27. D-Optimal FIM Design Optimizer */
 export const DOptimalFimSimulator: React.FC = () => {
-  const [preset, setPreset] = useState<DOptimalFimInput['designPreset']>('D_OPTIMAL_4PT');
-  const [nSubj, setNSubj] = useState(24);
-  const [cv, setCv] = useState(18);
+  const p = useSimulatorPreset();
+  const [preset, setPreset] = useState<DOptimalFimInput['designPreset']>(() => p.str('designPreset', 'D_OPTIMAL_4PT'));
+  const [nSubj, setNSubj] = useState(() => p.num('nSubj', 24));
+  const [cv, setCv] = useState(() => p.num('cv', 18));
 
   const res = useMemo(
     () => evaluateDOptimalFimDesign({ designPreset: preset, nSubjects: nSubj, propResidualCvPct: cv }),
@@ -273,10 +277,11 @@ export const DOptimalFimSimulator: React.FC = () => {
 
 /* 28. Disease Progression (Symptomatic vs Disease-Modifying) & RTTE Hazard */
 export const DiseaseProgRtteSimulator: React.FC = () => {
-  const [mech, setMech] = useState<DiseaseProgRtteInput['mechanism']>('DISEASE_MODIFYING_SLOPE');
-  const [slope, setSlope] = useState(1.6);
-  const [effect, setEffect] = useState(30);
-  const [baseRate, setBaseRate] = useState(12);
+  const p = useSimulatorPreset();
+  const [mech, setMech] = useState<DiseaseProgRtteInput['mechanism']>(() => p.str('mech', 'DISEASE_MODIFYING_SLOPE'));
+  const [slope, setSlope] = useState(() => p.num('slope', 1.6));
+  const [effect, setEffect] = useState(() => p.num('effect', 30));
+  const [baseRate, setBaseRate] = useState(() => p.num('baseRate', 12));
 
   const res = useMemo(
     () =>

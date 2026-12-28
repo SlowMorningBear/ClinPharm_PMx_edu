@@ -164,7 +164,18 @@
         "purposeZh": "用于同步模拟 5.4 vs 6.4 mg/kg Q3W 下完整偶联抗体暴露（ILD 驱动）与游离载荷在 UGT1A1 野生型 vs *28/*28 基因型下的暴露差异。",
         "code": "$PARAM CL_ADC = 0.42, V1_ADC = 3.2, KDEC = 0.045, DAR0 = 8.0, CL_PAY = 48.0, V_PAY = 35.0, UGT_FAC = 1.0\n$CMT ACAB PAYLOAD\n$MAIN\n// UGT_FAC = 1.0 (Wild-Type), 0.55 (UGT1A1 *28/*28 homozygote -> ~1.8x higher free payload AUC!)\n$ODE\ndouble MW_RATIO = 500.0 / 150000.0; // Payload MW 500 Da vs mAb 150 kDa\ndxdt_ACAB    = -((CL_ADC / V1_ADC) + KDEC) * ACAB;\ndxdt_PAYLOAD =  (DAR0 * MW_RATIO * KDEC * ACAB) - ((CL_PAY * UGT_FAC) / V_PAY) * PAYLOAD;\n$TABLE\ndouble C_ACAB_UGML = ACAB / V1_ADC;           // Intact ADC (ug/mL) -> ILD E-R axis\ndouble C_PAY_NGML  = (PAYLOAD / V_PAY) * 1e3; // Free payload (ng/mL) -> Neutropenia E-R axis\n$CAPTURE C_ACAB_UGML C_PAY_NGML"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ADC-812 高 DAR 拓扑异构酶 ADC 5.4 vs 6.4 mg/kg 旁观者与 ILD 权衡",
+      "targetHintZh": "对比 5.4 与 6.4 mg/kg 及不同连接子脱偶联速率对游离载荷蓄积与毒性的放大作用。",
+      "params": {
+        "dose_mgKg": 6.4,
+        "dar": 8,
+        "ddiAucFactor": 1.0,
+        "renalFactor": 1.1,
+        "linkerDeconjRate_perDay": 0.045
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "团队以多分析物双轴 E-R 模型果断锁定 5.4 mg/kg Q3W 斩断致死 ILD 隐患，联手生物分析团队以酸化/低温稳定化采血与含完整 ADC 加标稳定性验证根治 ICH M10 游离载荷 ISR 失败，并前瞻落地 UGT1A1*28 与中度肝损分层监测方案，全面通关 FDA Pre-Phase 3 审评。",

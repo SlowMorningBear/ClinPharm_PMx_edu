@@ -164,7 +164,18 @@
         "purposeZh": "同步模拟 160 mg QD、320 mg QD 与 160 mg BID 下血浆游离脉冲、PBMC 占有率及快周转肿瘤淋巴结谷值占有率。",
         "code": "$PARAM KA = 1.5, KEL = 0.231, VF = 180.0, FU = 0.06, MW = 471.5, KINACT = 3.6, KI = 120.0, KDEG_PBMC = 0.0193, KDEG_LN = 0.0385\n$CMT GUT CENT E_PBMC E_LN\n$MAIN\nE_PBMC_0 = 1.0; // Normalized baseline free BTK in PBMC (t1/2 ~36h)\nE_LN_0   = 1.0; // Normalized baseline free BTK in Lymph Node (t1/2 ~18h)\n$ODE\ndouble CU_ODE = (CENT / VF) * (1000.0 / MW) * FU * 1000.0; // Unbound plasma nM\ndouble KCOV   = (KINACT * CU_ODE) / (KI + CU_ODE);\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_E_PBMC =  KDEG_PBMC * (1.0 - E_PBMC) - KCOV * E_PBMC;\ndxdt_E_LN   =  KDEG_LN   * (1.0 - E_LN)   - KCOV * E_LN;\n$TABLE\ndouble CU_NM       = (CENT / VF) * (1000.0 / MW) * FU * 1000.0;\ndouble TO_PBMC_PCT = (1.0 - E_PBMC) * 100.0;\ndouble TO_LN_PCT   = (1.0 - E_LN)   * 100.0;\n$CAPTURE CU_NM TO_PBMC_PCT TO_LN_PCT"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "BTK-320 共价抑制剂 3h 超短血浆半衰期 vs 24h 谷值 >85% 靶点占据",
+      "targetHintZh": "验证即使血浆谷浓跌破 1 nM，缓慢的 BTK 蛋白再合成（t1/2=36h）仍维持深度占据。",
+      "params": {
+        "dose_mg": 160,
+        "dosingInterval_hr": 24,
+        "plasmaHalfLife_hr": 3,
+        "targetResynthHalfLife_hr": 36,
+        "kinactOverKi_perHrNm": 0.015
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理通过建立“PBMC + 肿瘤淋巴结双组织共价周转 PK/PD 模型”，清晰揭露外周血假性饱和陷阱，果断淘汰淋巴结覆率不足的 160 mg QD 与过量高毒的 480 mg，以 160 mg BID 为核心并在随机 II 期头对头桥接 320 mg QD，成功复制 Brukinsa 的精准监管与商业双赢路径。",

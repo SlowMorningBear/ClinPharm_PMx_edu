@@ -1903,6 +1903,203 @@ export function getStage4ExtraCrisisCopy(id: Stage4ExtraCrisisId) {
   }
 }
 
+export interface Stage4CmcCopy {
+  titleZh: string;
+  alertPrefixZh: string;
+  groupTitleZh: string;
+  optBridgeLabel: string;
+  optBridgeDesc: string;
+  optBlindLabel: string;
+  optBlindDesc: string;
+  optPauseLabel: string;
+  optPauseDesc: string;
+}
+
+export function getStage4CmcCrisisCopy(asset: CampaignAsset): Stage4CmcCopy {
+  const arch = asset.physics.archetype;
+  if (arch === 'AUTOIMMUNE_MAB' || arch === 'CD3_TCE' || arch === 'CNS_BBB_MAB') {
+    return {
+      titleZh: `危机 B：CMC 细胞株/工艺转场（Process 1 → Process 2 高浓度预充针）${asset.cmcProfile.ffpStockWeeksLeft} 周后耗尽旧批！`,
+      alertPrefixZh: '原 Phase 1/2 临床用液态冻存制剂库存告急，需切入商业化 Process 2 工艺或高浓度皮下预充注射器（糖型/黏度略有漂移）。',
+      groupTitleZh: '生物药工艺/给药装置桥接决策',
+      optBridgeLabel: '按体外释放与早期 PK 微调切换 + 并行 PK/ADA 可比性桥接 + PopPK 工艺协变量池化',
+      optBridgeDesc: '不中断入组，强制在 eCRF 标注工艺批次与注射部位并并行完成 ICH Q5E PK/免疫原性桥接。',
+      optBlindLabel: '维持原标称剂量直接切入 Process 2 / 商业预充针，保持临床盲态连贯',
+      optBlindDesc: '假设分析表征相似即可等效替换，计划在 BLA 获批后再视情况补充上市后可比性。',
+      optPauseLabel: '暂停全球入组，由 CDMO 应急加急重排一批旧 Process 1 临床工艺原液',
+      optPauseDesc: '确保 III 期前批次绝对单一，避免任何工艺/糖型差异混入主终点分析。',
+    };
+  }
+  if (arch === 'TOPO1_ADC') {
+    return {
+      titleZh: `危机 B：ADC 偶联工艺升级（DAR 分布与游离载荷微量偏移）${asset.cmcProfile.ffpStockWeeksLeft} 周后断供！`,
+      alertPrefixZh: '早期小试偶联批次即将耗尽，商业化放大批次的 DAR 均值与连接子稳定性存在潜在暴露偏移风险。',
+      groupTitleZh: 'ADC 商业放大工艺桥接决策',
+      optBridgeLabel: '同步采血监测完整 ADC / 游离载荷三分析物 + PopPK 工艺批次协变量桥接池化',
+      optBridgeDesc: '平滑切入商业放大批次并精准定量游离载荷偏移，确保 III 期剂量与 ILD 安全窗无缝衔接。',
+      optBlindLabel: '直接按原 mg/kg 标称剂量盲切商业放大批次，仅保留原稀疏总抗体采血',
+      optBlindDesc: '减少中心实验室多分析物检测开销，依赖 CMC 放行标准替代临床 PK 桥接。',
+      optPauseLabel: '暂停临床入组并加急返工小试偶联工艺补产临床样品',
+      optPauseDesc: '彻底避免商业放大工艺差异引入 Phase 2 混杂，承担长时间停摆与高额返工成本。',
+    };
+  }
+  if (arch === 'GALNAC_SIRNA') {
+    return {
+      titleZh: `危机 B：核酸注射剂由西林瓶切入商业化自动注射笔（Auto-Injector）${asset.cmcProfile.ffpStockWeeksLeft} 周后断供！`,
+      alertPrefixZh: '早期临床西林瓶库存见底，商业自动注射笔在皮下注射深度与高浓度溶液黏度上可能影响局部吸收速率。',
+      groupTitleZh: '核酸装置切换桥接决策',
+      optBridgeLabel: '并行开展健康人单剂装置 PK/PD 桥接 + 在患者队列中标记装置协变量联合建模',
+      optBridgeDesc: '零中断切换商业注射笔，同步锁定皮下吸收速率与 90 天靶蛋白敲低等效性。',
+      optBlindLabel: '直接无桥接切入商业自动注射笔，仅依赖体外注射推力测试放行',
+      optBlindDesc: '省去健康人装置桥接研究费用，假设皮下注射装置不影响肝内 RISC 终末药效。',
+      optPauseLabel: '暂停患者入组，应急重灌装传统 Phase 1 西林瓶维持试验',
+      optPauseDesc: '延后商业注射笔切换至上市后补充申请（PAS），牺牲早期上市商业竞争力。',
+    };
+  }
+  if (arch === 'ALPHA_RLT') {
+    return {
+      titleZh: `危机 B：核药同位素供源切换（有载体 → 无载体 NCA 工艺与螯合比活度变化）${asset.cmcProfile.ffpStockWeeksLeft} 周后生效！`,
+      alertPrefixZh: '核心放射性核素上游供源切入商业化高比活度路线，可能微调肿瘤摄取饱和度与肾脏停留清除速率。',
+      groupTitleZh: '核药供源与剂量学桥接决策',
+      optBridgeLabel: '切入新核素供源并嵌入前 12 例 SPECT/CT 器官剂量学子队列 + PopPK 供源协变量校准',
+      optBridgeDesc: '不中断患者治疗，同步量化肾脏/红骨髓吸收剂量变化以满足 FDA 核药 CMC/剂量学审评。',
+      optBlindLabel: '按相同 MBq 标称活度直接切换新供源，取消额外 SPECT/CT 影像剂量学采集',
+      optBlindDesc: '降低核医学中心扫描排期负担，默认相同 MBq 活度对应完全一致的器官吸收剂量。',
+      optPauseLabel: '暂停入组等待旧供源反应堆检修重启以维持同源核素',
+      optPauseDesc: '避免核素比活度差异混入队列，承受反应堆排期不确定性导致的长期停摆。',
+    };
+  }
+  if (arch === 'ANTIMICROBIAL_PKPD') {
+    return {
+      titleZh: `危机 B：静注冻干粉针切入商业预混输液袋（Premix Bag）${asset.cmcProfile.ffpStockWeeksLeft} 周后停产旧批！`,
+      alertPrefixZh: '旧冻干粉针即将断供，新预混输液袋的输注体积与稳定缓冲体系改变可能影响 ICU 延长输注的游离浓度达标曲线。',
+      groupTitleZh: '静注剂型与输注相容性桥接决策',
+      optBridgeLabel: '并行开展交叉输注 PK 桥接 + PopPK 剂型/输注时长协变量校准确证 %fT>MIC',
+      optBridgeDesc: '无缝切入 ICU 预混输液袋并证明 3 小时延长输注的游离暴露与 PTA 完全等效。',
+      optBlindLabel: '直接按同等克数切换预混袋并缩短输注检查记录，免做 PK 桥接',
+      optBlindDesc: '假设静注药物 100% 入血无需任何输注曲线与稳定降解实测校验。',
+      optPauseLabel: '暂停重症 ICU 入组，加急复产旧冻干粉针',
+      optPauseDesc: '规避一切剂型变更风险，但导致重症耐药菌临床中心大量流失。',
+    };
+  }
+  return {
+    titleZh: `危机 B：CMC ${asset.cmcProfile.ffpStockWeeksLeft} 周后停产早期 FFP 胶囊！`,
+    alertPrefixZh: asset.cmcProfile.cmcAlertSummaryZh,
+    groupTitleZh: 'CMC 剂型桥接决策',
+    optBridgeLabel: '暴露等效微调换药 + 并行交叉 rBA + PopPK 剂型协变量池化',
+    optBridgeDesc: '按试算比例调整商业片剂量继续入组，强制记录 FORM/餐态并并行完成正式 rBA 研究。',
+    optBlindLabel: '维持原标称毫克数平滑切入新商业剂型，保持中心盲态与给药连贯',
+    optBlindDesc: '避免频繁更改片剂规格引起研究者混淆，计划在 III 期前再补做商业片 BE 验证。',
+    optPauseLabel: '暂停入组并由 CDMO 应急加急重产一批 Phase 1 FFP 胶囊',
+    optPauseDesc: '彻底杜绝 Phase 2 内部剂型混杂，以最纯粹单一剂型锁定 EOP2 疗效终点。',
+  };
+}
+
+export interface Stage6PillarCopy {
+  ddiTitleZh: string;
+  ddiOptions: Array<{ id: Stage6Decisions['ddiStrategy']; label: string; desc: string }>;
+  qtcTitleZh: string;
+  qtcOptions: Array<{ id: Stage6Decisions['qtcStrategy']; label: string; desc: string }>;
+  renalTitleZh: string;
+  hepaticTitleZh: string;
+}
+
+export function getStage6ModalityPillarCopy(asset: CampaignAsset): Stage6PillarCopy {
+  const isPureBiologic = asset.physics.fmMajorPathway < 0.1;
+  const isRlt = asset.physics.archetype === 'ALPHA_RLT';
+  const isAbx = asset.physics.archetype === 'ANTIMICROBIAL_PKPD';
+
+  if (isPureBiologic) {
+    return {
+      ddiTitleZh: isRlt
+        ? '1. 核药 DDI 与合用肾保护/螯合机制评估（ICH M12 非 CYP 路径）'
+        : isAbx
+        ? '1. 肾排抗感染药转运体/非 CYP DDI 策略（ICH M12 低 fm 门槛）'
+        : '1. 生物药/核酸机制 DDI 与细胞因子间接 DDI 策略（ICH M12 Biologics）',
+      ddiOptions: [
+        {
+          id: 'PBPK_WAIVER_ONLY',
+          label: '依托 ICH M12（fm<0.10）科学豁免小分子强抑制剂临床 DDI，提交机制/细胞因子定量评估',
+          desc: '精准规避无科学必要的伊曲康唑/利福平临床试验，省去冗余经费与审评周期。',
+        },
+        {
+          id: 'CLINICAL_DDI_PLUS_PBPK',
+          label: '仍按传统小分子模板补做健康人强 CYP3A4 抑制剂临床 DDI + PBPK',
+          desc: '最保守的“全套补齐”做法，但对非 CYP 清除模态存在过度临床试验与预算浪费风险。',
+        },
+        {
+          id: 'DEFER_TO_PMR',
+          label: '未提交机制与细胞因子评估材料，直接推迟至上市后 PMR',
+          desc: '缺少 ICH M12 豁免科学论证依据，易引发审评发补或标签警示。',
+        },
+      ],
+      qtcTitleZh: '2. 非小分子心脏安全与 QTc 豁免策略（ICH E14 Q&A）',
+      qtcOptions: [
+        {
+          id: 'CQTC_WAIVER',
+          label: '依据大分子/低 hERG 风险机制提交高质量 C-QTc / 集中 ECG 科学豁免独立 TQT',
+          desc: '依托上游洁净 PK 与高安全窗，按 ICH E14 Q&A 直接豁免 $2.8M 独立 TQT 试验。',
+        },
+        {
+          id: 'STANDALONE_TQT',
+          label: '额外开展 4 臂阳性对照（莫西沙星）独立 TQT 临床试验',
+          desc: '绝对稳妥但耗资 $2.8M 且拖慢 2 个月，对大分子/高 hERG 安全窗分子性价比偏低。',
+        },
+        {
+          id: 'MINIMAL_ECG',
+          label: '仅保留站点常规单次心电图，不做中心判读与暴露-QTc 关联分析',
+          desc: '缺少符合 ICH E14 规范的心脏安全论证包，触发审评缺陷风险。',
+        },
+      ],
+      renalTitleZh: isRlt
+        ? '3. 核药肾损与器官吸收剂量分层（Section 8.6 肾保护边界）'
+        : '3. 肾功能不全标签策略（FDA 2024 肾损指南 / PopPK 外推）',
+      hepaticTitleZh: '4. 肝功能不全标签策略（FDA 肝损游离暴露与机理评估）',
+    };
+  }
+
+  return {
+    ddiTitleZh: '1. ICH M12 CYP/转运体 DDI 策略（需结合本分子隐藏 fm 占比权衡）',
+    ddiOptions: [
+      {
+        id: 'CLINICAL_DDI_PLUS_PBPK',
+        label: '强抑制剂临床 DDI 锚定 + 验证型 PBPK 外推中弱抑制/诱导（ICH M12 标准闭环）',
+        desc: '高 fm 通路金标准：以临床强抑制剂锚定模型并一次性覆盖全谱合用药标签。',
+      },
+      {
+        id: 'PBPK_WAIVER_ONLY',
+        label: '仅提交体外数据 + 纯 PBPK 仿真申请豁免全部临床 DDI 试验',
+        desc: '仅当 fm 极低（<0.25）且模型可信度极高时方可成立；高 fm 分子直接豁免极易被拒。',
+      },
+      {
+        id: 'DEFER_TO_PMR',
+        label: '跳过临床 DDI 与定量外推，申请上市后 PMR 并在说明书暂写禁用合用',
+        desc: '短期省钱提速，但会在 Section 7 引入严格禁忌限制商业放量。',
+      },
+    ],
+    qtcTitleZh: '2. ICH E14 / S7B 心脏安全策略（需结合 hERG 安全窗与上游 PK 可信度权衡）',
+    qtcOptions: [
+      {
+        id: 'CQTC_WAIVER',
+        label: '高质 C-QTc 联合非临床 S7B 双阴性申报豁免独立 TQT',
+        desc: 'hERG 窗宽且上游 PK/采血模型可信度达标时可省 $2.8M；窄窗或低可信模型将被驳回！',
+      },
+      {
+        id: 'STANDALONE_TQT',
+        label: '开展独立 TQT（含莫西沙星阳性对照）彻底消除 QTc 审评争议',
+        desc: '当 hERG 安全边际偏窄（<25×）或 PK 存在偏倚时，独立 TQT 是避免 PMR 的必选项。',
+      },
+      {
+        id: 'MINIMAL_ECG',
+        label: '仅靠常规安全心电图申报，不做 C-QTc 也不做 TQT',
+        desc: '违反 ICH E14 心脏安全底线，大概率触发重大发补或 PMR。',
+      },
+    ],
+    renalTitleZh: '3. 肾功能不全标签策略（FDA 2024 肾损指南游离暴露 + PopPK）',
+    hepaticTitleZh: '4. 肝功能不全标签策略（FDA 肝损游离暴露 AUCu 定标）',
+  };
+}
+
 export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions): Stage4Outcome {
   const { physics } = asset;
   let months = 5.5;
@@ -2314,19 +2511,23 @@ export function evaluateStage6ClinPharm(
     notes.push('🏆 上游 PopPK/Actual-Time/rBA 全部零缺陷通过 ICH M15 高可信度门槛，获 FDA MIDD Paired Meeting 试验减负绿灯（省 $2.2M、提速 1.5 月）！');
   }
 
-  // 1. DDI
+  // 1. DDI (True modality + fm threshold branching: over-testing pure biologics wastes time/budget!)
   if (isPureBiologic) {
     if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY') {
-      regDelta += 8;
-      budget -= 1.5;
-      npvBonus += 0.15;
-      notes.push('生物药/肾排分子精准豁免不必要的小分子强抑剂 DDI 试验（仅评估细胞因子/机制风险），省 $1.5M。');
+      regDelta += 10;
+      budget -= 1.8;
+      months -= 1.0;
+      npvBonus += 0.2;
+      notes.push('生物药/非 CYP 分子（fm<0.10）精准依据 ICH M12 豁免不必要的小分子强抑剂临床 DDI，省 $1.8M 并提速 1 月。');
     } else if (dec.ddiStrategy === 'CLINICAL_DDI_PLUS_PBPK') {
-      budget += 2.2;
-      regDelta += 3;
+      budget += 2.5;
+      months += 1.5;
+      regDelta += 2;
+      notes.push('⚠️ 非 CYP 清除模态强行按小分子模板补做临床强抑制剂 DDI，属于过度开发（多花 $2.5M、拖慢 1.5 月）。');
     } else {
-      regDelta -= 5;
+      regDelta -= 6;
       pmrCount += 1;
+      notes.push('缺少机制/细胞因子 DDI 科学豁免论证导致审评发补并遗留 PMR。');
     }
   } else {
     if (dec.ddiStrategy === 'CLINICAL_DDI_PLUS_PBPK') {
@@ -2347,7 +2548,7 @@ export function evaluateStage6ClinPharm(
     }
   }
 
-  // 2. QTc (Coupled to BOTH hERG margin AND upstream model credibility!)
+  // 2. QTc (Coupled to BOTH hERG margin AND upstream model credibility — flips optimal strategy!)
   if (dec.qtcStrategy === 'CQTC_WAIVER') {
     if (modelTier === 'LOW_DEFICIENT') {
       regDelta -= 12;
@@ -2355,19 +2556,25 @@ export function evaluateStage6ClinPharm(
       unanchoredWaiverRejected = true;
       notes.push('🚨 上游 PK/采血模型可信度低（未解 PopPK 偏倚或 Nominal Time 高 Shrinkage），FDA 拒绝 C-QTc 豁免并责令补做心脏安全 PMR！');
     } else if (!lowHerg) {
-      regDelta += 8;
-      budget -= 1.2;
-      notes.push(`hERG 安全窗充足（${physics.hergMarginRatio}×）且 PK 模型洁净，C-QTc 成功豁免独立 TQT 省 $2.5M！`);
+      regDelta += 9;
+      budget -= 1.4;
+      notes.push(`hERG 安全窗充足（${physics.hergMarginRatio}×）且 PK 模型洁净，C-QTc 成功豁免独立 TQT 省 $2.8M！`);
     } else {
       regDelta -= 10;
       pmrCount += 1;
-      notes.push(`hERG 安全窗偏窄（${physics.hergMarginRatio}×），C-QTc 难以达标，FDA 要求补充高暴露心脏安全确证！`);
+      notes.push(`🚨 本分子 hERG 安全窗偏窄（${physics.hergMarginRatio}× < 25×），C-QTc 难以达标，FDA 驳回豁免并追加心脏安全 PMR（本案应选独立 TQT）！`);
     }
   } else if (dec.qtcStrategy === 'STANDALONE_TQT') {
     budget += 2.8;
     months += 2;
-    regDelta += 8;
-    notes.push('独立 TQT 彻底消除心脏安全争议。');
+    if (lowHerg) {
+      regDelta += 12;
+      npvBonus += 0.15;
+      notes.push(`🎯 精准预判窄 hERG 安全窗（${physics.hergMarginRatio}× < 25×），果断部署独立 TQT 彻底消除心脏安全审评风险！`);
+    } else {
+      regDelta += 5;
+      notes.push('独立 TQT 虽可消除争议，但本分子 hERG 安全窗宽裕，若上游 PK 模型洁净本可用 C-QTc 豁免省 $2.8M。');
+    }
   } else {
     regDelta -= 16;
     pmrCount += 1;

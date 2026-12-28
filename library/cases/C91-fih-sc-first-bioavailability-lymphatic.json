@@ -189,7 +189,18 @@
         "code": "# SUB-910 FIH-SC Bioavailability Trap & Injection Volume Constraint Simulation\n\ncl_sys_Ld <- 0.22     # Predicted human systemic linear CL (L/day)\nvss_L     <- 5.8      # Human Vss (L)\ntau_days  <- 28       # Commercial target Q4W interval\ntarget_ctrough <- 18  # Target therapeutic steady-state trough (ug/mL)\nmax_conc_mgmL  <- 150 # Viscosity ceiling (16 cP)\nmax_vol_mL     <- 2.0 # Max single-shot standard SC volume (300 mg/shot)\n\n# Evaluate across true human F_sc from 0.45 to 0.85 (Cyno was 0.84!)\nf_sc_grid <- seq(0.45, 0.85, by = 0.05)\nk_el <- cl_sys_Ld / vss_L\n\n# Steady-state average & trough approximation for 300 mg SC Q4W\ndose_1shot <- max_conc_mgmL * max_vol_mL  # 300 mg\ncavg_300 <- (dose_1shot * f_sc_grid) / (cl_sys_Ld * tau_days)\n# Approximate trough (~0.72 * Cavg for Q4W SC mAb with ka ~ 0.25/d, t1/2 ~ 18 d)\nctrough_300 <- 0.72 * cavg_300\n\n# Required Q4W SC dose to guarantee Ctrough >= 18 ug/mL\nreq_dose_mg <- ceiling((target_ctrough / 0.72) * cl_sys_Ld * tau_days / f_sc_grid)\nshots_needed <- ceiling(req_dose_mg / dose_1shot)\n\ndf <- data.frame(\n  True_Human_Fsc = f_sc_grid,\n  Ctrough_300mg_Q4W = round(ctrough_300, 1),\n  Single_300mg_Passes = ctrough_300 >= target_ctrough,\n  Req_Q4W_Dose_mg = req_dose_mg,\n  Std_2mL_Shots_Needed = shots_needed\n)\nprint(df)",
         "purposeZh": "一目了然展示人体真实 F_sc 从食蟹猴 0.84 跌至 0.50 时，300 mg 单针 Q4W 的稳态谷浓度如何跌破 18 μg/mL 门槛，并精确算出所需总剂量与 2 mL 注射针数临界点。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "SUB-910 首次人体直接 FIH-SC（F_sc=0.68）等效暴露换算",
+      "targetHintZh": "评估 F_sc=0.68、高浓度黏度限制下 SC 起始与靶剂量相比 IV 参考剂量的 90% CI 桥接窗。",
+      "params": {
+        "scDose_mg": 600,
+        "scBioavailability": 0.68,
+        "ivRefDose_mg": 400,
+        "sampleSizePerArm": 120,
+        "pkCvPct": 35
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "项目组拍板落地「主体 FIH-SC 递增 + 单一 300 mg IV 绝对生物利用度锚定臂」混合架构（30 / 100 / 300 / 600 mg SC 平行 1 组 N=8 的 300 mg IV 参比，600 mg SC 严守双部位 2×2 mL 注射确保黏度与局部耐受），仅增加 8 例受试者且未拖慢一天进度即在 FIH 精准测得人体真实 F_sc = 58%（显著低于食蟹猴 84%！）、真实 CL = 0.21 L/d 与 Tmax = 6.2 天！凭借这一提早 18 个月拿到的硬数据，团队果断在 Phase 2 锁定「600 mg 负荷 → 300 mg Q2W 单针自动笔」并同步启动 rHuPH20 大体积 Q4W 迭代管线，彻底避免 Phase 2 选错 300 mg Q4W 惨遭欠暴露失败！",

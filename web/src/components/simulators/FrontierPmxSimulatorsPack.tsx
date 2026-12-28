@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -53,12 +54,13 @@ const SliderRow: React.FC<{
 // 33. Phase 2 MCP-Mod Dose-Finding Simulator (Bretz 2005 / FDA Fit-for-Purpose)
 // ============================================================================
 export const McpModDoseFindingSimulator: React.FC = () => {
-  const [trueShape, setTrueShape] = useState<McpTrueShape>('QUADRATIC_UMBRELLA');
-  const [emaxEffect, setEmaxEffect] = useState(12);
-  const [ed50, setEd50] = useState(35);
-  const [nPerArm, setNPerArm] = useState(45);
-  const [residualSd, setResidualSd] = useState(24);
-  const [targetDelta, setTargetDelta] = useState(9);
+  const p = useSimulatorPreset();
+  const [trueShape, setTrueShape] = useState<McpTrueShape>(() => p.str('trueShape', 'QUADRATIC_UMBRELLA'));
+  const [emaxEffect, setEmaxEffect] = useState(() => p.num('emaxEffect', 12));
+  const [ed50, setEd50] = useState(() => p.num('ed50', 35));
+  const [nPerArm, setNPerArm] = useState(() => p.num('nPerArm', 45));
+  const [residualSd, setResidualSd] = useState(() => p.num('residualSd', 24));
+  const [targetDelta, setTargetDelta] = useState(() => p.num('targetDelta', 9));
 
   const res = useMemo(
     () =>
@@ -183,11 +185,12 @@ export const McpModDoseFindingSimulator: React.FC = () => {
 // 34. Neonatal & Infant Developmental Ontogeny PopPK/PBPK Simulator
 // ============================================================================
 export const NeonatalOntogenySimulator: React.FC = () => {
-  const [pmaWk, setPmaWk] = useState(34);
-  const [weightKg, setWeightKg] = useState(2.1);
-  const [fRenal, setFRenal] = useState(0.85);
-  const [doseMgKg, setDoseMgKg] = useState(15);
-  const [intervalHr, setIntervalHr] = useState(12);
+  const p = useSimulatorPreset();
+  const [pmaWk, setPmaWk] = useState(() => p.num('pmaWk', 34));
+  const [weightKg, setWeightKg] = useState(() => p.num('weightKg', 2.1));
+  const [fRenal, setFRenal] = useState(() => p.num('fRenal', 0.85));
+  const [doseMgKg, setDoseMgKg] = useState(() => p.num('doseMgKg', 15));
+  const [intervalHr, setIntervalHr] = useState(() => p.num('intervalHr', 12));
 
   const res = useMemo(
     () =>
@@ -289,12 +292,13 @@ export const NeonatalOntogenySimulator: React.FC = () => {
 // 35. Vaccine Humoral Persistence & Correlate of Protection (Khoury 2021)
 // ============================================================================
 export const VaccinePersistenceSimulator: React.FC = () => {
-  const [peakTiter, setPeakTiter] = useState(3.2);
-  const [llpcFrac, setLlpcFrac] = useState(0.15);
-  const [slpcT12, setSlpcT12] = useState(55);
-  const [llpcT12, setLlpcT12] = useState(730);
-  const [variantDrop, setVariantDrop] = useState(3.5);
-  const [boosterMonth, setBoosterMonth] = useState(12);
+  const p = useSimulatorPreset();
+  const [peakTiter, setPeakTiter] = useState(() => p.num('peakTiter', 3.2));
+  const [llpcFrac, setLlpcFrac] = useState(() => p.num('llpcFrac', 0.15));
+  const [slpcT12, setSlpcT12] = useState(() => p.num('slpcT12', 55));
+  const [llpcT12, setLlpcT12] = useState(() => p.num('llpcT12', 730));
+  const [variantDrop, setVariantDrop] = useState(() => p.num('variantDrop', 3.5));
+  const [boosterMonth, setBoosterMonth] = useState(() => p.num('boosterMonth', 12));
 
   const res = useMemo(
     () =>
@@ -396,12 +400,13 @@ export const VaccinePersistenceSimulator: React.FC = () => {
 // 36. Pulmonary / OIP Regional Lung Deposition, Dissolution & MCC PBBM
 // ============================================================================
 export const PulmonaryOipPbbmSimulator: React.FC = () => {
-  const [mmad, setMmad] = useState(3.2);
-  const [pifr, setPifr] = useState(60);
-  const [kDiss, setKDiss] = useState(0.35);
-  const [kMcc, setKMcc] = useState(0.35);
-  const [oralF, setOralF] = useState(15);
-  const [charcoalBlock, setCharcoalBlock] = useState(true);
+  const p = useSimulatorPreset();
+  const [mmad, setMmad] = useState(() => p.num('mmad', 3.2));
+  const [pifr, setPifr] = useState(() => p.num('pifr', 60));
+  const [kDiss, setKDiss] = useState(() => p.num('kDiss', 0.35));
+  const [kMcc, setKMcc] = useState(() => p.num('kMcc', 0.35));
+  const [oralF, setOralF] = useState(() => p.num('oralF', 15));
+  const [charcoalBlock, setCharcoalBlock] = useState(() => p.bool('charcoalBlock', true));
 
   const res = useMemo(
     () =>

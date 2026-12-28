@@ -181,7 +181,20 @@
         "purposeZh": "对比传统点估计把握度（乐观陷阱）与完整传播参数后验不确定性 + 试验间异质性 τ 的 1,000 次虚拟 III 期 CTS 确信度，直接输出董事会与 EOP2 决策表。",
         "code": "# 1,000-Trial Virtual Phase 3 Clinical Trial Simulation (CTS): Conditional Power vs Bayesian Assurance\nset.seed(2026)\n\nrun_cts_assurance <- function(n_per_arm = 120, n_trials = 1000,\n                              p_soc = 0.65, delta_hat = 0.18, se_delta = 0.065,\n                              tau_trial = 0.04, tpp_margin = 0.08) {\n  # 1. Naive Frequentist Conditional Power (assumes true delta === +18% with zero uncertainty)\n  p_trt_fixed <- min(0.95, p_soc + delta_hat)\n  se_fixed <- sqrt(p_trt_fixed * (1 - p_trt_fixed) / n_per_arm + p_soc * (1 - p_soc) / n_per_arm)\n  cond_power <- 1 - pnorm(1.96 - delta_hat / se_fixed)\n\n  # 2. Full 1,000-Trial CTS Bayesian Assurance (propagating Ph2 posterior SE + trial heterogeneity tau)\n  sig_pass <- logical(n_trials)\n  tpp_pass <- logical(n_trials)\n  for (m in seq_len(n_trials)) {\n    true_delta_m <- rnorm(1, mean = delta_hat, sd = sqrt(se_delta^2 + tau_trial^2))\n    p_trt_m <- min(0.96, max(0.05, p_soc + true_delta_m))\n    y_trt <- rbinom(1, n_per_arm, p_trt_m) / n_per_arm\n    y_soc <- rbinom(1, n_per_arm, p_soc) / n_per_arm\n    obs_diff <- y_trt - y_soc\n    se_obs <- sqrt(y_trt * (1 - y_trt) / n_per_arm + y_soc * (1 - y_soc) / n_per_arm + 1e-6)\n    z_stat <- obs_diff / se_obs\n    sig_pass[m] <- (z_stat >= 1.96)\n    tpp_pass[m] <- (z_stat >= 1.96) && (obs_diff >= tpp_margin)\n  }\n  c(N_per_arm = n_per_arm,\n    Naive_Cond_Power_pct = round(cond_power * 100, 1),\n    CTS_Assurance_StatSig_pct = round(mean(sig_pass) * 100, 1),\n    CTS_Assurance_BeatTPP_pct = round(mean(tpp_pass) * 100, 1))\n}\n\nresults <- do.call(rbind, lapply(c(120, 150, 175, 220), run_cts_assurance))\nprint(results)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMM-900 虚拟 III 期 CTS：N=40/臂小样本 Phase 2 异质性 τ=6.5% 警示",
+      "targetHintZh": "提高试验间异质性 τ=6.5% 并扩大 III 期每臂样本量至 220，权衡 TPP 达标概率。",
+      "params": {
+        "dose": 120,
+        "emax": 72,
+        "ed50": 35,
+        "soc": 58,
+        "tpp": 10,
+        "tau": 6.5,
+        "nArm": 220
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "这三项终极 PMx 工具（CTS 贝叶斯确信度、QSP 患病率加权 VPop 与 PBBM 虚拟生物等效 VBE）代表了 ICH M15 时代定量药理学的最高水位线：不粉饰模型、不走无验证外推捷径，用 1,000 次后验不确定性仿真戳破点估计把握度幻觉，用患病率加权与外部盲态外推守住 QSP 科学底线，用精简溶出变体微桥接锚定 PBBM Safe Space 解锁整个上市后生命周期的免 BE 红利。",

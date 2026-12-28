@@ -164,7 +164,18 @@
         "purposeZh": "对比未筛批（GMR_T/US = 0.93）与筛批匹配后（GMR_T/US = 0.98）在 N=72/臂、CV=36% 下的三方联合通过概率。",
         "code": "set.seed(2026)\nsim_3arm_power <- function(n_arm = 72, cv = 0.36, gmr_t_us = 0.98, gmr_t_eu = 0.99, nsim = 5000) {\n  sd_log <- sqrt(log(1 + cv^2))\n  pass <- replicate(nsim, {\n    y_t  <- rnorm(n_arm, log(1.00), sd_log)\n    y_us <- rnorm(n_arm, log(1.00 / gmr_t_us), sd_log)\n    y_eu <- rnorm(n_arm, log(1.00 / gmr_t_eu), sd_log)\n    check_be <- function(a, b) {\n      ci <- exp(t.test(a, b, conf.level = 0.90, var.equal = TRUE)$conf.int)\n      ci[1] >= 0.80 && ci[2] <= 1.25\n    }\n    check_be(y_t, y_us) && check_be(y_t, y_eu) && check_be(y_us, y_eu)\n  })\n  mean(pass) * 100\n}\n\ncat(sprintf(\"Unscreened Lot (7%% drift, GMR=0.93) Joint Power: %.1f%%\\n\",\n            sim_3arm_power(gmr_t_us = 0.93, gmr_t_eu = 0.98)))\ncat(sprintf(\"Lot-Matched   (2%% drift, GMR=0.98) Joint Power: %.1f%%\\n\",\n            sim_3arm_power(gmr_t_us = 0.98, gmr_t_eu = 0.99)))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "BIO-501 351(k) 生物类似药 PK 相似性样本量与高 CV 功效校验",
+      "targetHintZh": "设定 CV=38%、等剂量 1:1 桥接，观察样本量对 90% CI 落入 0.80–1.25 区间的影响。",
+      "params": {
+        "scDose_mg": 480,
+        "scBioavailability": 1.0,
+        "ivRefDose_mg": 480,
+        "sampleSizePerArm": 140,
+        "pkCvPct": 38
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "351(k) 单抗生物类似药的临床药理桥接绝非简单的“大样本抽血”，而是一场集法规桥接、批次筛选、体重分层、高耐药 ADA 评估与三方等效生物分析于一体的精密工程。通过坚持 3 臂平行设计、给药前筛批锁死 ≤ ±2–3% 蛋白含量差、采用三方等效验证单一 LBA 方法并配套敏感 PD/临床适应症外推论证，团队能以最高把握度一次性打通欧美双报与全适应症外推。",

@@ -164,7 +164,20 @@
         "purposeZh": "用于消除 28 天不朽时间偏倚、执行 IPTW-ATT 外部对照生存加权估计并计算 E-value，同时验证单臂内部经基线校正后的暴露-靶点-生存梯度。",
         "code": "library(survival)\n\n# Step 1: Eliminate 28-day immortal time bias in ECA (landmark alignment)\ntrial_arm$os_days_aligned <- trial_arm$os_days\neca_aligned <- subset(eca_raw, os_days > 28)\neca_aligned$os_days_aligned <- eca_aligned$os_days - 28\ndf_all <- rbind(trial_arm, eca_aligned)\n\n# Step 2: Propensity score model & ATT weights (map ECA to trial covariate distribution)\nps_fit <- glm(treat ~ age + baseline_severity + organ_score + prior_lines,\n              data = df_all, family = binomial())\ndf_all$ps <- predict(ps_fit, type = 'response')\ndf_all$w_att <- ifelse(df_all$treat == 1, 1.0, df_all$ps / (1.0 - df_all$ps))\n\n# Step 3: Weighted Cox PH for OS & VanderWeele-Ding (2017) common-outcome (>15%) E-value\ncox_eca <- coxph(Surv(os_days_aligned, death) ~ treat,\n                 data = df_all, weights = w_att, robust = TRUE)\nhr_est  <- exp(coef(cox_eca)['treat'])\nrr_star <- (1.0 - 0.5^sqrt(1.0 / hr_est)) / (1.0 - 0.5^sqrt(hr_est))\ne_val   <- rr_star + sqrt(rr_star * (rr_star - 1.0))\ncat(sprintf('Aligned IPTW-ATT OS HR = %.2f | Common-Outcome RR* = %.2f | E-value = %.2f\\n',\n            hr_est, rr_star, e_val))\n\n# Step 4: Internal single-arm PopPK/PD E-R reinforcement (adjusted for baseline severity)\ncox_er <- coxph(Surv(os_days, death) ~ log(cavg_ss) + baseline_severity + albumin,\n                data = trial_pkpd)\nsummary(cox_er)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "RARE-402 罕见病单臂 + 外部对照（ECA）E-R 剂量确证权衡",
+      "targetHintZh": "核验中等剂量下显著净获益且避免高剂量脱靶毒性对单臂加速批准的支撑。",
+      "params": {
+        "selectedDose_mg": 360,
+        "d50Abs_mg": 240,
+        "aucMax_ugHrMl": 110,
+        "ec50Eff_ugHrMl": 28,
+        "emaxOrrPct": 72,
+        "giToxSlopePer100mg": 0.16,
+        "tabletStrength_mg": 60
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "跨部门团队按 FDA 2023 年 2 月外部对照草案迅速补齐患者级 BIMO 核查协议，主终点锚定客观 OS 并通过目标试验模拟彻底消除 28 天不朽时间偏倚，叠加严格常见结局校准的 E-value（≈4.0）稳健边界与经基线校正的单臂内部 4 vs 10 mg/kg PopPK–靶点 PD–OS 因果梯度，成功赢得 Pre-BLA 审评共识。",

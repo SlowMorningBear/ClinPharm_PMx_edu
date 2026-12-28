@@ -181,7 +181,18 @@
         "code": "import numpy as np\n\n# Pre-IND Covalent Inhibitor Translation: kinact/KI + Unbound AUC_u + k_deg (COV-960)\nkinact_over_Ki = 4.2e5   # M^-1 s^-1\nfu = 0.08                # Human unbound fraction\ncl_f_Lhr = 85.0          # Predicted human oral CL/F (L/hr)\nmw_Da = 480.0            # Molecular weight (g/mol)\n\ndef predict_trough_to(dose_mg, tau_hr=24.0, resyn_t12_hr=24.0):\n    # Unbound AUC in M*s: (dose_mg * 1e-3 g / mw) / cl_f_Lhr -> mol*hr/L * 3600 -> M*s\n    auc_total_Ms = ((dose_mg * 1e-3) / mw_Da) / cl_f_Lhr * 3600.0\n    auc_u_Ms = auc_total_Ms * fu\n    f_inact = 1.0 - np.exp(-kinact_over_Ki * auc_u_Ms)\n    k_deg = np.log(2) / resyn_t12_hr\n    # Effective post-pulse recovery window (~tau - 4 hr active drug pulse)\n    eff_recov = max(1.0, tau_hr - 4.0)\n    surv = np.exp(-k_deg * eff_recov)\n    to_trough = (f_inact * surv) / (1.0 - (1.0 - f_inact) * surv)\n    return f_inact * 100.0, to_trough * 100.0\n\nprint('Dose(mg) | Schedule | 1-Dose Peak TO(%) | PBMC Trough(24h t1/2) | Tumor Trough(14h t1/2)')\nfor d, tau, lbl in [(25, 24, '25 QD '), (60, 24, '60 QD '), (120, 24, '120 QD'), (60, 12, '60 BID'), (80, 12, '80 BID')]:\n    p1, pbmc = predict_trough_to(d, tau, 24.0)\n    _, tumor = predict_trough_to(d, tau, 14.0)\n    print(f'{d:7d}  | {lbl}   | {p1:16.1f}% | {pbmc:20.1f}% | {tumor:21.1f}%')",
         "purposeZh": "直接输入临床前 kinact/KI、预测人 CL/F、fu 与外周/肿瘤双套靶蛋白再合成半衰期，瞬间输出 25–120 mg QD 及 60–80 mg BID 的单剂占位与稳态谷值占位，一眼看穿 15 倍错估陷阱与 QD/BID 边界！"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "COV-960 不可逆共价抑制剂 Pre-IND 转化：2h 短半衰期仍达高稳态占据",
+      "targetHintZh": "结合外周血 PBMC 靶蛋白再合成半衰期 30h 与高 kinact/KI，确认 QD 给药可行性。",
+      "params": {
+        "dose_mg": 120,
+        "dosingInterval_hr": 24,
+        "plasmaHalfLife_hr": 2.5,
+        "targetResynthHalfLife_hr": 30,
+        "kinactOverKi_perHrNm": 0.02
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "通过部署机制型共价动力学转化模型（kinact/KI × 游离 AUC_u 脉冲 × 外周/肿瘤双套 k_deg），定量药理不仅力挽狂澜否决了因可逆公式错估 15 倍险些终止 COV-960 的误判，更在 Pre-IND 精准将 FIH 起始剂量定标于 25 mg QD（兼顾 ICH S9 安全裕度、晚期患者 ~45% 起始占位与清晰曲线上升支），并在 Phase 1 全程嵌入游离/总靶蛋白双指标占位测定与肿瘤活检 k_deg 校验，以 100–160 mg 低脱靶最优生物有效剂量（OBD）一次对齐 FDA Project Optimus！",

@@ -180,7 +180,19 @@
         "purposeZh": "对比不同 CLcr 患者在 177Lu 核药下的累积吸收剂量（Gy）与低剂量率生物有效剂量（BED，考虑 DNA 修复速率 μ）。",
         "code": "# Lu-177 Kidney Dosimetry & Low-Dose-Rate BED Calculator\nt_phys_hr <- 159.5 # 6.647 days\nlam_phys  <- log(2) / t_phys_hr\n\ncalc_kidney_dosimetry <- function(clcr, activity_gbq = 7.4, cycles = 6,\n                                  t_biol_norm = 42, f_renal = 0.8,\n                                  alpha_beta = 2.6, mu_repair = 0.25) {\n  lam_biol_norm <- log(2) / t_biol_norm\n  lam_biol_pat  <- lam_biol_norm * ((1 - f_renal) + f_renal * (clcr / 100))\n  lam_eff_norm  <- lam_phys + lam_biol_norm\n  lam_eff_pat   <- lam_phys + lam_biol_pat\n  # Absorbed dose per cycle (calibrated to 0.43 Gy/GBq at normal CLcr)\n  d_cyc <- 0.43 * activity_gbq * (lam_eff_norm / lam_eff_pat)\n  d_tot <- d_cyc * cycles\n  # Lea-Catcheside BED for exponentially decaying continuous irradiation\n  g_factor <- lam_eff_pat / (lam_eff_pat + mu_repair)\n  bed_tot  <- d_tot * (1 + (d_cyc / alpha_beta) * g_factor)\n  c(t_eff_hr = log(2)/lam_eff_pat, D_total_Gy = d_tot, BED_Gy = bed_tot)\n}\ncalc_kidney_dosimetry(clcr = 100)\ncalc_kidney_dosimetry(clcr = 45)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "RAD-177 (177Lu) 中度肾损 CLcr=45 mL/min 肾脏剂量学",
+      "targetHintZh": "对比正常肾功 vs CLcr=45 mL/min 下 7.4 GBq × 6 周期的肾脏累积 Gy 是否逼近 23 Gy 限值。",
+      "params": {
+        "activityPerCycle_GBq": 7.4,
+        "cycles": 6,
+        "tHalfPhys_hr": 159.5,
+        "tHalfBiolNormal_hr": 42,
+        "clcr_mLMin": 45,
+        "renalFraction": 0.8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "放射性核药的临床药理开发必须把“药物 PK”升维为“辐射剂量学（Dosimetry = 器官时间积分活度 × S-factor）”。最优策略是借鉴 Pluvicto 的成功范式并顺应 FDA 2025 年 RPT 剂量优化草案：用精选 30 例高质量影像剂量学子研究替代盲目全员扫描，同时以放射生物学（低剂量率 BED 优于高剂量率 EBRT）与长期延迟肾毒监控护航中度肾损入组。",

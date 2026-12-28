@@ -182,7 +182,23 @@
         "purposeZh": "用于 Pre-IND 阶段模拟不同 Step-Up 剂量（如 1→10 mg vs 0.5→3→10 mg）对首周期 IL-6 峰值及 T 细胞脱敏动力学的影响。",
         "code": "$PARAM CL = 0.62, V = 4.5, EC50 = 1.8, HILL = 1.4, KDEP = 2.4, KREC = 0.08, KPROD = 4200, KEL_IL6 = 4.16, BASE_IL6 = 5.0\n$CMT CENT POOL IL6\n$MAIN\nPOOL_0 = 1.0;\nIL6_0  = BASE_IL6;\n$ODE\ndouble conc_ode = (CENT / V) * (1000.0 / 150.0); // mg/L -> nM for 150 kDa\ndouble DRIVE    = pow(conc_ode, HILL) / (pow(EC50, HILL) + pow(conc_ode, HILL));\ndxdt_CENT = -(CL / V) * CENT;\ndxdt_POOL = -KDEP * DRIVE * POOL + KREC * (1.0 - POOL);\ndxdt_IL6  =  KPROD * DRIVE * POOL - KEL_IL6 * (IL6 - BASE_IL6);\n$TABLE\ndouble CONC = (CENT / V) * (1000.0 / 150.0);\n$CAPTURE CONC"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "VTX-301 CD3 双抗 MABEL vs 食蟹猴 NOAEL",
+      "targetHintZh": "观察 10 pM 人源 MABEL 起始剂量与 1 mg/kg 食蟹猴 NOAEL 间 >400× 差距，并切换 Step-Up 观察 IL-6 削峰。",
+      "params": {
+        "tab": "mabel",
+        "mabelConc_nM": 0.01,
+        "mw_kDa": 150,
+        "v1_L": 3.0,
+        "bioavailability": 1.0,
+        "noaelCyno_mgKg": 1.0,
+        "safetyFactor": 10,
+        "bodyWeight_kg": 60,
+        "kdTumor_nM": 0.5,
+        "kdCd3_nM": 15.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "针对 CD3 双抗等高风险免疫激活剂，FDA 临床药理与毒理审评严格要求以人源体外 MABEL 作为 FIH 起始剂量基准，绝不接受用物种亲和力失配或无靶点动物的 NOAEL 强行抬高起始剂量。高水平临床药理的破局之道不是“与临床硬顶”，而是提出【MABEL 安全底线 + ATD 快速爬坡 + 方案预埋触发式 Step-Up】的组合方案。",

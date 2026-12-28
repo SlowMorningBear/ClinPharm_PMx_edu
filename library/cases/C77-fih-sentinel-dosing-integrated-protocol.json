@@ -189,7 +189,19 @@
         "purposeZh": "在每次 FIH 安全审查委员会（SRC）会前实时拟合已测 SAD 队列的幂指数 β，自动计算下一安全队列最大允许剂量及拟启 MAD 队列的稳态暴露封顶裕度。",
         "code": "# Real-time FIH SRC Power Model & EMA 2017 Exposure Cap Gate\nsad_dat <- data.frame(\n  dose_mg = c(10, 20, 40, 80),\n  auc_inf = c(18.5, 45.2, 114.0, 288.5),  # ug*h/mL observed mean\n  t_half  = c(22.0, 23.5, 24.5, 26.0)     # hr\n)\n\n# 1. Fit power model log(AUC) = log(alpha) + beta * log(Dose)\nfit <- lm(log(auc_inf) ~ log(dose_mg), data = sad_dat)\nalpha <- exp(coef(fit)[1])\nbeta  <- coef(fit)[2]\nbeta_ci <- confint(fit)[2, ]\n\n# 2. Enforce max 2.0x exposure step & NOAEL Exposure Cap = 350 ug*h/mL\ncap_auc <- 350.0\nlast_dose <- tail(sad_dat$dose_mg, 1)\nlast_auc  <- tail(sad_dat$auc_inf, 1)\nmax_next_dose_by_step <- last_dose * (2.0)^(1 / beta)\nmax_next_dose_by_cap  <- (cap_auc / alpha)^(1 / beta)\nrec_next_sad <- floor(min(max_next_dose_by_step, max_next_dose_by_cap))\n\n# 3. Evaluate staggered MAD Cohort (30 mg QD, tau = 24h)\ntau <- 24.0; mad_dose <- 30.0\nke  <- log(2) / mean(sad_dat$t_half)\nrac_pred <- 1 / (1 - exp(-ke * tau))\npred_mad_auc_ss <- alpha * (mad_dose^beta) # Under linear superposition AUC_tau,ss = AUC_inf,SD\npred_mad_cmax_fold <- rac_pred\n\ncat(sprintf(\"Observed Power Beta = %.2f (95%% CI: %.2f - %.2f)\\n\", beta, beta_ci[1], beta_ci[2]))\ncat(sprintf(\"Max Allowed Next SAD Dose (Cap %.0f): %d mg\\n\", cap_auc, rec_next_sad))\ncat(sprintf(\"MAD %g mg QD: Pred AUC_ss = %.1f (vs Cap %.0f -> %s) | R_ac = %.2fx\\n\",\n            mad_dose, pred_mad_auc_ss, cap_auc,\n            ifelse(pred_mad_auc_ss <= last_auc & pred_mad_auc_ss <= cap_auc, \"SAFE TO STAGGER\", \"HOLD\"),\n            pred_mad_cmax_fold))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CNX-770 EMA 2017 哨兵给药伞形方案：β=1.35 中度非线性与 24h 蓄积",
+      "targetHintZh": "评估改良斐波那契阶梯在 t1/2=24h QD 蓄积（R_ac≈2.0）下精准受控于暴露封顶。",
+      "params": {
+        "startDose": 5,
+        "scheme": "MODIFIED_FIBONACCI",
+        "beta": 1.35,
+        "halfLife": 24,
+        "tau": 24,
+        "cap": 350
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理力挽狂澜，为 CNX-770 打造了一套完全契合 EMA 2017 FIH 指南与 FDA IND 标准的「精密门控四合一伞形方案」：全爬坡队列坚守 1+1 哨兵给药 48h 观察，用 72h 极速生物分析 SLA 驱动每次 SRC 实时幂指数 β 审阅与交错启动 MAD/食物/老年模块；不仅在欧盟 CTIS 与美国 IND 一次同步获批零发补，还在实际运行中于 SAD 80 mg 精准捕获 β = 1.32 超比例非线性信号并自动收紧步长，安全高效地在 10.5 个月内圆满交付全套 Phase 1 数据助力公司拿下 Series C 融资！",

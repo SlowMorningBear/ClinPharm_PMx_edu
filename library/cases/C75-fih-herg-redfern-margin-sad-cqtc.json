@@ -189,7 +189,19 @@
         "purposeZh": "基于 nlme::lme 构建 FDA IRT 推荐的预设 C-QTc 线性混合效应模型，并计算最高临床暴露场景（HCES）下的 ΔΔQTcF 点估计与双侧 90% 置信上限。",
         "code": "library(nlme)\n\n# Prespecified ICH E14/S7B C-QTc Linear Mixed-Effects Model for FIH SAD\n# Required columns: SUBJID, TRT (0=Placebo, 1=Active), TIME (factor), dQTcF, BL_QTcF, CONC_uM\n\nfit_cqtc <- function(dat, hces_conc_uM = 6.0) {\n  dat$BL_CEN <- dat$BL_QTcF - mean(dat$BL_QTcF, na.rm = TRUE)\n  \n  mod <- lme(\n    fixed  = dQTcF ~ TRT + TIME + BL_CEN + CONC_uM,\n    random = ~ 1 + CONC_uM | SUBJID,\n    data   = dat,\n    method = \"REML\",\n    control = lmeControl(opt = \"optim\")\n  )\n  \n  beta <- fixef(mod)\n  V    <- vcov(mod)\n  \n  # Delta-Delta QTcF at High Clinical Exposure Scenario (HCES = 2x therapeutic Cmax)\n  # ddQTcF(C) = beta_TRT + beta_CONC * C\n  L <- setNames(rep(0, length(beta)), names(beta))\n  L[\"TRT\"]     <- 1\n  L[\"CONC_uM\"] <- hces_conc_uM\n  \n  est  <- as.numeric(crossprod(L, beta))\n  se   <- sqrt(as.numeric(t(L) %*% V %*% L))\n  ub90 <- est + qnorm(0.95) * se\n  \n  list(\n    slope_ms_per_uM = round(beta[\"CONC_uM\"], 3),\n    ddQTcF_at_HCES  = round(est, 2),\n    UB90_ms         = round(ub90, 2),\n    tqt_waiver_pass = (ub90 < 10.0)\n  )\n}\n\n# Quick diagnostic check on Redfern unbound safety margin\nherg_ic50_uM <- 4.2; cmax_total_uM <- 3.0; fu_h <- 0.10; fu_dog <- 0.03\ncat(sprintf(\"Human Cmax,u = %.2f uM | Redfern Margin = %.1fx | Unbound fu Shift = %.2fx\\n\",\n            cmax_total_uM * fu_h, herg_ic50_uM / (cmax_total_uM * fu_h), fu_h / fu_dog))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CMX-750 Redfern hERG 边际不足（<30×）游离浓度警报",
+      "targetHintZh": "以 hERG IC50=8 µM、Cmax=3.0 µM、fu=0.12 核验游离 hERG 边际不足 30× 红线。",
+      "params": {
+        "herg": 8,
+        "cmax": 3.0,
+        "fuH": 0.12,
+        "fuA": 0.1,
+        "metPct": 6,
+        "metCov": 1.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理主导的 8 周 ICH E14/S7B 整合降险方案彻底扭转了 CMX-750 的命运：37°C 最佳实践复测确认真实游离 hERG IC50 为 7.4 µM 且伴随 Cav1.2 电流抵消，补充高剂量犬遥测实现 5.5× 人游离覆盖且零 QTc 信号；FIH SAD 全队列嵌入中心化三联连续 Holter 后，在 2× 高临床暴露场景下测得 ΔΔQTcF = +3.1 ms（90% CI 上限 +6.4 ms < 10 ms），不仅零延迟通过 IND 审评，还在 Phase 1 结束前直接拿下 FDA 独立 TQT 豁免！",

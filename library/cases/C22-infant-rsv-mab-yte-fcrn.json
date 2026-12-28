@@ -164,7 +164,22 @@
         "purposeZh": "用于模拟出生 4.9 kg 婴儿注射 50 mg IM 后 150 天快速长胖稀释下的谷浓，及第 60 天体外循环手术急性丢失 50% 单抗后的补种验证。",
         "code": "$PARAM WT0 = 4.9, GAIN_KG_DAY = 0.024, KA = 0.35, F_IM = 0.84, CL_REF = 0.0034, V_REF = 0.35, CPB_DAY = 60, CPB_LOSS = 0.50\n$CMT DEPOT CENT\n$MAIN\nF_DEPOT = F_IM;\n$ODE\ndouble WT_ODE = WT0 + GAIN_KG_DAY * SOLVERTIME; // Time-varying infant growth over 150 days\ndouble CL_T   = CL_REF * pow(WT_ODE / 5.0, 0.75); // L/day (~71d t1/2 at 5 kg)\ndouble V_ODE  = V_REF  * pow(WT_ODE / 5.0, 1.0);  // L (volume expands as infant grows)\ndouble K_CPB  = (SOLVERTIME >= CPB_DAY && SOLVERTIME < CPB_DAY + 0.1) ? (-log(1.0 - CPB_LOSS) / 0.1) : 0.0;\ndxdt_DEPOT = -KA * DEPOT;\ndxdt_CENT  =  KA * DEPOT - (CL_T / V_ODE + K_CPB) * CENT;\n$TABLE\ndouble WT_T      = WT0 + GAIN_KG_DAY * TIME;\ndouble V_T       = V_REF * pow(WT_T / 5.0, 1.0);\ndouble CONC_UGML = CENT / V_T; // mg/L == ug/mL (target Day-150 > 6.8 ug/mL)\n$CAPTURE WT_T CONC_UGML"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "RSV-880 YTE 延寿单抗超长间隔（Q150D 季节单针）暴露维持",
+      "targetHintZh": "模拟低清除率（0.05 L/d）下 YTE 突变单抗维持整个 RSV 流行季有效谷浓的能力。",
+      "params": {
+        "refDose_mg": 100,
+        "refInterval_days": 30,
+        "testDose_mg": 100,
+        "testInterval_days": 84,
+        "bodyWeight_kg": 40,
+        "clRef_Lday": 0.06,
+        "v1Ref_L": 1.8,
+        "q_Lday": 0.4,
+        "v2Ref_L": 1.2
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队构建了融合时变婴儿生长曲线、月龄成熟度与心脏体外循环失药的动态 PopPK 体系，成功为 50 mg（<5 kg）/ 100 mg（≥5 kg）极简预充针护航，并凭 ICH E11A 暴露外推同步拿下高危先心病与第 2 流行季 200 mg 适应症。",

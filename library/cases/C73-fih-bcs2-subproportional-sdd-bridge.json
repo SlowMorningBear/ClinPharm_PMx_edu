@@ -181,7 +181,18 @@
         "code": "# ONC-730 Subproportional Plateau Diagnosis & SDD Formulation Bridge Modeling\ndoses_pic <- c(100, 200, 400, 800)\nauc_pic   <- c(185, 270, 385, 470) # Observed fasted PIC geometric mean AUC (ng*hr/mL)\ntarget_auc <- 850                  # Target tumor-regression IC90 AUC\nsafety_cap <- 1600                 # GLP NOAEL / Tolerability exposure cap\n\n# 1. Fit Power Model: log(AUC) = alpha + beta * log(Dose)\nfit_pow <- lm(log(auc_pic) ~ log(doses_pic))\nbeta_est <- coef(fit_pow)[2]\ncat(sprintf('Crystalline PIC Power Exponent beta = %.2f (< 0.65: Severe Solubility Plateau!)\\n', beta_est))\n\n# 2. Evaluate SDD Enabling Tablet (predicted rBA = 2.6x vs PIC; Food Effect flattened to 1.25x)\nrba_sdd  <- 2.6\nfe_sdd_low <- 1.15\nfe_sdd_hi  <- 1.28\n\nsdd_doses <- c(100, 200, 300)\nfor (d in sdd_doses) {\n  # Linearized exposure under amorphous supersaturation (beta ~ 0.95)\n  auc_fasted <- (185 * (d / 100)^0.95) * rba_sdd\n  auc_lowfat <- auc_fasted * fe_sdd_low\n  auc_hifat  <- auc_fasted * fe_sdd_hi\n  in_win <- (auc_fasted >= target_auc) & (auc_hifat <= safety_cap)\n  cat(sprintf('SDD %3d mg | Fasted: %4.0f | Low-Fat: %4.0f | High-Fat: %4.0f ng*h/mL | Food-Agnostic Window: %s\\n',\n              d, auc_fasted, auc_lowfat, auc_hifat, ifelse(in_win, 'PASS', 'OUT')))\n}",
         "purposeZh": "拟合晶型 PIC 胶囊的亚比例幂指数 β = 0.52，并模拟不同剂量 HPMCAS SDD 片剂在空腹、低脂餐与高脂餐下全面落入 850–1600 ng·h/mL 治疗窗的黄金规格（200–250 mg）。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-730 BCS II 结晶胶囊亚比例吸收平台 → SDD 2.8× 暴露跃升",
+      "targetHintZh": "评估无定形 SDD 相对结晶胶囊大幅提升相对生物利用度与大幅压缩食物效应的权衡。",
+      "params": {
+        "tabletFrelVsFfp": 2.2,
+        "lowFatFoodFactor": 1.4,
+        "highFatFoodFactor": 1.7,
+        "safetyCeilingRatio": 4.0,
+        "efficacyFloorRatio": 1.5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理果断叫停无意义的 1,600 mg 晶型 PIC 爬坡与高风险高脂餐捆绑企图，携手 CMC 仅用 12 周平滑切入 HPMCAS 无定形 SDD 使能片剂：先通过健康人 100 mg 低剂量交叉桥接（rBA + 低/高脂食物效应）证实人体生物利用度跃升 2.5 倍且食物效应从 4.2× 削平至 1.28×，随后以 200–300 mg SDD 片（仅 2 片/天！）在肿瘤患者中轻松突破 100% 靶点 IC90 暴露、将个体变异从 78% 压降至 32%，一步到位直通 FDA Project Optimus 随机双剂量优化。",

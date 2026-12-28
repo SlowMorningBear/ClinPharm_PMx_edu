@@ -164,7 +164,17 @@
         "purposeZh": "用于模拟不同抗 PEG 滴度水平、PEG 处方脱落速率及给药间隔（Q2W vs Q4W）对翻译酶活性及毒性底物压制的影响。",
         "code": "$PARAM CL0 = 12.0, V1 = 3.5, KUP = 4.0, EMAX_ABC = 3.5, AB50 = 100.0, AB_PEG = 250.0, KTRANS = 60.0, KDEG_MRNA = 3.6, KDEG_E = 0.063, KIN_S = 10.0, KOUT_S = 0.10, EMAX_S = 0.85, EC50_E = 40.0\n$CMT LNP_PLAS MRNA_LIV ENZYME SUBSTR\n$MAIN\n// All rates standardized consistently to /day (mRNA t1/2 ~4.6 h = 3.6/day; Enzyme t1/2 ~11 d = 0.063/day)\nSUBSTR_0 = KIN_S / KOUT_S; // Baseline toxic metabolic substrate = 100\ndouble CL_EFF = CL0 * (1.0 + EMAX_ABC * AB_PEG / (AB50 + AB_PEG));\n$ODE\ndxdt_LNP_PLAS = -(CL_EFF / V1 + KUP) * LNP_PLAS;\ndxdt_MRNA_LIV =  KUP * LNP_PLAS - KDEG_MRNA * MRNA_LIV;\ndxdt_ENZYME   =  KTRANS * MRNA_LIV - KDEG_E * ENZYME;\ndouble CLEAR_S = 1.0 + 4.0 * EMAX_S * ENZYME / (EC50_E + ENZYME);\ndxdt_SUBSTR   =  KIN_S - KOUT_S * CLEAR_S * SUBSTR;\n$CAPTURE CL_EFF"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "MRNA-310 重复静注 mRNA-LNP 抗 PEG 加速清除（ABC 效应 4.5×）",
+      "targetHintZh": "设置早期 Week 4 抗 PEG 抗体触发 4.5× 清除加速，观察后续重复给药暴露骤降。",
+      "params": {
+        "adaClMultiplier": 4.5,
+        "adaOnsetWeek": 4,
+        "isNeutralizing": true,
+        "assayDrugTolerance_ugMl": 10.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "针对静脉重复给药 mRNA-LNP 突发的抗 PEG 加速清除（ABC）与 CARPA 风险，临床药理团队果断叫停高剂量硬冲，联手 CMC 切换快脱落 C14 DMG-PEG 脂质处方，并依托 11 天长半衰期编码酶动力学将方案优化为 Q3W/Q4W，同时建立抗 PEG 与抗编码蛋白双重免疫原性监测体系，平稳桥接进入关键临床。",

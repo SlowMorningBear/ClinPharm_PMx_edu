@@ -164,7 +164,20 @@
         "purposeZh": "对 Phase 1 MAD 采集的 0–24h 血浆 CP-I 数据计算基线校正后 AUCR 90% CI，并结合药物入口游离浓度估计体内 OATP1B1 Ki,u 下限。",
         "code": "library(dplyr)\n\n# Simulated individual CP-I AUC0-24 (ng*h/mL) at Day -1 (Baseline) vs Day 14 (100 mg QD)\ncpi_df <- tibble(\n  subj = 1:12,\n  auc_base = c(14.2, 16.8, 12.9, 18.1, 15.0, 13.7, 17.4, 14.9, 16.1, 13.5, 15.8, 14.6),\n  auc_d14  = c(15.6, 19.1, 14.2, 20.5, 16.8, 15.1, 19.8, 16.5, 18.2, 15.0, 17.9, 16.2)\n) %>% mutate(log_ratio = log(auc_d14 / auc_base))\n\ntt <- t.test(cpi_df$log_ratio, conf.level = 0.90)\ngmr <- exp(mean(cpi_df$log_ratio))\nci90 <- exp(tt$conf.int)\n\n# Back-calculate minimum in vivo OATP1B Ki,u assuming f_OATP1B = 0.85 and Cu,inlet = 0.25 uM\nf_oatp <- 0.85; cu_inlet <- 0.25\nkiu_lower <- cu_inlet / ((f_oatp / (1 / ci90[2] - (1 - f_oatp))) - 1)\ncat(sprintf(\"CP-I AUCR GMR = %.2f (90%% CI: %.2f - %.2f) | In vivo Ki,u lower bound = %.2f uM\\n\",\n            gmr, ci90[1], ci90[2], kiu_lower))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "MET-605 OATP1B1/1B3 肝摄取转运体 DDI（高 Imax,u/Ki 风险）",
+      "targetHintZh": "调整抑制效率与 Imax,u/Ki 比值，模拟转运体介导的系统暴露放大与他汀类联用红线。",
+      "params": {
+        "tab": "ddi",
+        "fmCyp3a4": 0.7,
+        "inhibitorEfficiency": 0.8,
+        "imaxU_uM": 0.5,
+        "kiU_uM": 0.8,
+        "dose_mg": 150,
+        "mw_gMol": 450
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ICH M12 (2024) 正式赋予血浆内源性粪卟啉-I（CP-I）在 OATP1B1/1B3 临床去风险中的核心地位，但临床药理负责人必须保持清醒的机制洞察：CP-I 能高效排除肝脏 OATP1B 假阳性（解救 Phase 2 非 BCRP 他汀入组），却绝不能替代对高 Igut/IC50 肠道 BCRP 的独立临床评价。通过同步在单次瑞舒伐他汀临床试验中嵌入经合规验证的 CP-I 采样与 SLCO1B1/ABCG2 基因分型，可一次性精准解耦两种转运体并赢得最友好的他汀标签。",

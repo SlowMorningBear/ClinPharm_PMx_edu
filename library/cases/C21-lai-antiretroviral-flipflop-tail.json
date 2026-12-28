@@ -164,7 +164,18 @@
         "purposeZh": "用于估算臀肌储库吸收速率 ka 的高 BMI 衰减效应，并前向模拟漏针与 M0/M1 负荷方案的第 5 百分位谷浓。",
         "code": "$PROBLEM LAI-600 IM Nano-Suspension Flip-Flop PopPK\n$SUBROUTINE ADVAN2 TRANS2\n$PK\n  ; High BMI (>=30) & Female sex slow depot absorption (ka)\n  BMI_EFF = (BMI / 25)**THETA(4)\n  SEX_EFF = 1 + THETA(5)*SEX  ; SEX=1 Female\n  NEEDLE  = 1 + THETA(6)*N2IN ; N2IN=1 for 2-inch needle in BMI>=30\n  TVKA = THETA(1) * BMI_EFF * SEX_EFF * NEEDLE ; 1/day (t1/2,abs ~ 42d)\n  TVCL = THETA(2) * (WT / 70)**0.75            ; L/day\n  TVV  = THETA(3) * (WT / 70)                  ; L\n  KA = TVKA * EXP(ETA(1))\n  CL = TVCL * EXP(ETA(2))\n  V  = TVV  * EXP(ETA(3))\n  S2 = V\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)\n$THETA\n  (0, 0.0165) ; KA (1/day) << CL/V (~0.35 1/day) -> Flip-Flop!\n  (0, 42.0)   ; CL/F (L/day)\n  (0, 120.0)  ; V/F (L)\n  (-0.85)     ; BMI power on KA\n  (-0.22)     ; Female shift on KA\n  (0.38)      ; 2-inch needle restoration of deep IM KA\n$OMEGA 0.16 0.09 0.09\n$SIGMA 0.04 1.0"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "LAI-600 IM Q8W 表观 t1/2=42 天 Flip-Flop 停药耐药长尾",
+      "targetHintZh": "观察停针后血药浓度穿越 PA-IC90 (166 ng/mL) 至亚治疗耐药长尾的持续天数。",
+      "params": {
+        "dose_mg": 600,
+        "absorptionHalfLife_days": 42,
+        "eliminationHalfLife_days": 2,
+        "paIc90_ngMl": 166,
+        "nDosesBeforeStop": 4
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队仅用 7 天便交付完整的 NONMEM 5,000 例虚拟人群模拟回复包，以“高 BMI 2 英寸长针头 + M0/M1 双负荷 + ±7 天宽容窗/口服桥接/分级重负荷 USPI 决策表 + 停药 2 个月内切换口服警示”一举通关 FDA Mid-Cycle IR，保住全人群 Q8W 获批。",

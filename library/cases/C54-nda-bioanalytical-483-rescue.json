@@ -163,7 +163,16 @@
         "purposeZh": "在 24 小时内生成提交 FDA OSIS/OCP 的三轨敏感性对比表（Full Submitted vs Unmodified Auto-Integration vs Quarantined Clean Runs）与 ICH M10 ISR 诊断报告。",
         "code": "library(lme4)\n\n# 1. Verify ICH M10 ISR Pass Rate (denominator MUST be mean of initial & repeat!)\nisr_df$pct_diff <- (isr_df$conc_rep - isr_df$conc_init) / ((isr_df$conc_rep + isr_df$conc_init) / 2) * 100\nisr_pass_overall <- mean(abs(isr_df$pct_diff) <= 20) * 100\nisr_pass_fasted  <- mean(abs(isr_df$pct_diff[isr_df$state == 'Fasted']) <= 20) * 100\nisr_pass_fed     <- mean(abs(isr_df$pct_diff[isr_df$state == 'Fed'])    <= 20) * 100\ncat(sprintf('ISR Pass Rate: Overall=%.1f%% | Fasted=%.1f%% | Fed(Lipemic)=%.1f%%\\n',\n            isr_pass_overall, isr_pass_fasted, isr_pass_fed))\n\n# 2. Three-Track DDI Study 107 GMR Sensitivity Assessment (Full vs Auto-Int vs Quarantined)\nfit_ddi_gmr <- function(dat) {\n  m <- lmer(log(AUC_inf) ~ treatment + (1 | SUBJID), data = dat)\n  est <- fixef(m)['treatmentInhibitor']\n  ci  <- confint(m, parm = 'treatmentInhibitor', level = 0.90, method = 'Wald')\n  c(GMR = exp(est), L90 = exp(ci[1]), U90 = exp(ci[2]))\n}\n\nres_full  <- fit_ddi_gmr(ddi_107_full)\nres_auto  <- fit_ddi_gmr(ddi_107_raw_autointegration)\nres_clean <- fit_ddi_gmr(subset(ddi_107_full, !(RUNID %in% flagged_6_runs)))\n\nprint(round(rbind(Full_Submitted = res_full,\n                  Raw_Auto_Integ = res_auto,\n                  Clean_52_Runs  = res_clean), 3))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CV-920 CRO Form 483 生物分析失真与删失污染敏感性核查",
+      "targetHintZh": "模拟受污染批次引入 30% 数据剔除/删失偏倚对核心 PK 参数估计的稳健性冲击。",
+      "params": {
+        "blqFractionPct": 30,
+        "trueHalfLife_hr": 20,
+        "cachexiaClConfoundingStrength": 0.4
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临药、生物分析与 QA 联合作战室在 10 个工作日内向 FDA OSIS 与 OCP 交付了无懈可击的透明救援数据包：第三方 100% 审计追踪核查排除造假，三轨定量敏感性重算证实 DDI 107 与 Phase 3 PopPK/E-R 结论偏移均 <2.5% 且完全稳健，同时在洁净 Tier-1 实验室 Y 用有效稳定窗内 Tube B 备份样完成防乳糜血基质优化复测（ISR 达 92%），成功化解 CRL 危机保住上市获批。",

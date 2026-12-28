@@ -164,7 +164,18 @@
         "purposeZh": "用于对比基线、首剂 5 mg GLP-1（Worst-Case）与稳定 4 周耐受期合用炔雌醇（EE）的 Cmax、AUC 及 Tmax 变化。",
         "code": "$PARAM KGE_BASE = 1.4, KEL = 0.08, VF = 120.0, F_ABS = 1.0, DELAY_FAC = 0.20, F_DROP = 0.79\n$CMT STOMACH CENT\n$MAIN\n// Baseline: DELAY_FAC=1.0, F_DROP=1.0\n// Week 1 GLP-1 Shock: DELAY_FAC=0.20 (5x slower gastric emptying), F_DROP=0.79\n// Week 4 Tachyphylaxis: DELAY_FAC=0.68, F_DROP=0.92\nF_STOMACH = F_DROP;\n$ODE\ndouble KGE = KGE_BASE * DELAY_FAC;\ndxdt_STOMACH = -KGE * STOMACH;\ndxdt_CENT    =  KGE * STOMACH - KEL * CENT;\n$TABLE\ndouble CONC_PGML = (CENT / VF) * 1e6; // Ethinyl estradiol pg/mL for 0.035 mg dose\n$CAPTURE CONC_PGML"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "GLP-910 胃排空延迟对合用口服药相对吸收/食物窗口干扰",
+      "targetHintZh": "模拟胃排空减慢导致早段暴露偏移与餐态叠加时的宽容边界评估。",
+      "params": {
+        "tabletFrelVsFfp": 0.85,
+        "lowFatFoodFactor": 1.4,
+        "highFatFoodFactor": 1.8,
+        "safetyCeilingRatio": 2.5,
+        "efficacyFloorRatio": 0.75
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队没有陷入“零警示硬刚”或“全程禁避孕”的极端二选一，而是以对乙酰氨基酚快速耐受数据、胃肠吸收 PBPK 模型和 Mounjaro/Zepbound 监管先例，成功为肥胖症 NDA 锁定精准的“4 周过渡保护窗”标签并免除十余项冗余合药试验。",

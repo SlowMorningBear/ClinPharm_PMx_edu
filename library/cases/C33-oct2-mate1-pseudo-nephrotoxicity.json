@@ -164,7 +164,19 @@
         "purposeZh": "根据临床实测血浆游离浓度与 OCT2/MATE1 IC50，预测不同基线 GFR 下良性肌酐最大涨幅，辅助制定临床方案“真/假 AKI”警戒线。",
         "code": "# Predict benign SCr fold-increase from OCT2/MATE1 tubular secretion inhibition\npredict_pseudo_scr <- function(gfr = 90, f_sec = 0.22, cu_uM = 0.45, ki_uM = 0.09) {\n  cl_cr_base <- gfr / (1 - f_sec)\n  cl_sec0    <- cl_cr_base - gfr\n  cl_sec_inh <- cl_sec0 / (1 + cu_uM / ki_uM)\n  cl_cr_drug <- gfr + cl_sec_inh\n  scr_ratio  <- cl_cr_base / cl_cr_drug\n  egfr_fake  <- gfr * (1 / scr_ratio)^1.20 # approx CKD-EPI SCr power drop\n  data.frame(True_mGFR = gfr, Benign_SCr_Ratio = round(scr_ratio, 3),\n             Apparent_SCr_eGFR = round(egfr_fake, 1))\n}\n\n# Evaluate at 150 mg BID (Cu = 0.45 uM) vs 100 mg BID (Cu = 0.30 uM)\nrbind(\n  cbind(Dose = \"150 mg BID\", predict_pseudo_scr(cu_uM = 0.45)),\n  cbind(Dose = \"100 mg BID\", predict_pseudo_scr(cu_uM = 0.30))\n)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-318 OCT2/MATE1 假性肌酐升高 vs 真实肾损分层定标",
+      "targetHintZh": "调整 fe_renal=0.15 验证非肾排药物在中重度肾损下暴露变化温和，避免误判毒性停药。",
+      "params": {
+        "standardDose_mg": 120,
+        "feRenal": 0.15,
+        "fuNormal": 0.06,
+        "fuImpaired": 0.07,
+        "safetyCeilingMultiplier": 2.2,
+        "efficacyFloorMultiplier": 0.65
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "血肌酐升高绝非真实肾损伤的同义词。通过第一时间整合毒理组织学、体外 OCT2/MATE1 抑制参数与临床可逆性特征安抚 DSMB，修订方案改用胱抑素 C 护航 150 mg BID 核心剂量，并开展“碘海醇 mGFR + 二甲双胍 DDI”二合一健康人临床药理研究，团队可完美复刻 Verzenio（abemaciclib）与 Tivicay（dolutegravir）的监管胜局，为产品赢得清白的 USPI 肾脏安全标签。",

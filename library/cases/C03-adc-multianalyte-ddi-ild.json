@@ -169,7 +169,18 @@
         "purposeZh": "在 BLA 申报中同时拟合完整 ADC（µg/mL）与游离载荷（ng/mL），定量评估肾/肝损伤及 DDI 协变量对载荷清除率 CL_PAY 的影响。",
         "code": "$PROBLEM ADC Intact + Free Payload Joint PopPK Model (ADVAN13)\n$SUBROUTINES ADVAN13 TOL=6\n$MODEL COMP=(ADC) COMP=(PERIPH) COMP=(PAYLOAD)\n$PK\n  CL_ADC  = THETA(1) * (WT/70)**THETA(6) * EXP(ETA(1))\n  V1_ADC  = THETA(2) * (WT/70)**THETA(7) * EXP(ETA(2))\n  KDEC    = THETA(3) * EXP(ETA(3))\n  Q_ADC   = THETA(10)\n  V2_ADC  = THETA(11)\n  K12     = Q_ADC / V1_ADC\n  K21     = Q_ADC / V2_ADC\n  ; Payload clearance modulated by CYP3A4 inhibitor (DDIFLG) & Moderate Renal Impairment (MODRI)\n  CL_PAY  = THETA(4) * (1 + THETA(8)*DDIFLG) * (1 + THETA(9)*MODRI) * EXP(ETA(4))\n  V_PAY   = THETA(5)\n  RATIO   = 8.0 * (493.5 / 150000.0) ; DAR=8 mass conversion\n$DES\n  DADT(1) = -(CL_ADC/V1_ADC + KDEC)*A(1) - K12*A(1) + K21*A(2)\n  DADT(2) =  K12*A(1) - K21*A(2)\n  DADT(3) =  RATIO*(KDEC + 0.35*CL_ADC/V1_ADC)*A(1) - (CL_PAY/V_PAY)*A(3)\n$ERROR\n  IF (DVID.EQ.1) IPRED = A(1) / V1_ADC\n  IF (DVID.EQ.2) IPRED = A(3) / V_PAY\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "HERX-804 (DAR=8) ADC 载荷 CYP3A4 DDI 与 ILD 窗",
+      "targetHintZh": "观察 DAR=8、5.4 mg/kg Q3W 下游离载荷受 1.5× DDI 放大后中性粒减少与 ILD 风险跃升。",
+      "params": {
+        "dose_mgKg": 5.4,
+        "dar": 8,
+        "ddiAucFactor": 1.5,
+        "renalFactor": 1.0,
+        "linkerDeconjRate_perDay": 0.035
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ADC 是“大分子外壳 + 小分子毒弹”的复合模态，必须用双视角统筹临床药理战略：用大分子思维管完整 ADC/总抗体分布与免疫原性，用小分子思维管游离载荷的 CYP/转运体 DDI、肝肾损伤与 QTc，并用精准分层采血平衡数据质量与全球临床运营成本。",

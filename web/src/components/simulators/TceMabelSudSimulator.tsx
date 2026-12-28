@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Area,
   AreaChart,
@@ -37,9 +38,10 @@ const DEFAULT_SUD = {
 };
 
 export const TceMabelSudSimulator: React.FC = () => {
-  const [tab, setTab] = useState<'mabel' | 'sud'>('mabel');
-  const [mabelIn, setMabelIn] = useState(DEFAULT_MABEL);
-  const [sudIn, setSudIn] = useState(DEFAULT_SUD);
+  const preset = useSimulatorPreset();
+  const [tab, setTab] = useState<'mabel' | 'sud'>(() => preset.str('tab', 'mabel'));
+  const [mabelIn, setMabelIn] = useState(() => preset.merge(DEFAULT_MABEL));
+  const [sudIn, setSudIn] = useState(() => preset.merge(DEFAULT_SUD));
 
   const mabelRes = useMemo(() => simulateTceMabel(mabelIn), [mabelIn]);
   const sudRes = useMemo(() => simulateTceStepUpDosing(sudIn), [sudIn]);

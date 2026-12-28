@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -23,7 +24,8 @@ const DEFAULT_PED = {
 };
 
 export const PediatricBridgeSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_PED);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_PED));
   const res = useMemo(() => simulatePediatricWeightTiers(inp), [inp]);
   const p5 = res.points[0]?.adultP5_ugMl ?? 54;
   const p95 = res.points[0]?.adultP95_ugMl ?? 171;

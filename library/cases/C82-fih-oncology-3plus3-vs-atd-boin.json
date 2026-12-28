@@ -181,7 +181,19 @@
         "code": "# 1. Compute exact BOIN escalation/de-escalation boundaries (Yuan et al., CCR 2016)\nphi <- 0.25; phi1 <- 0.6 * phi; phi2 <- 1.4 * phi\nlambda_e <- log((1 - phi1) / (1 - phi)) / log((phi * (1 - phi1)) / (phi1 * (1 - phi)))\nlambda_d <- log((1 - phi) / (1 - phi2)) / log((phi2 * (1 - phi)) / (phi * (1 - phi2)))\ncat(sprintf('BOIN (phi=%.2f): Escalate if DLT_rate <= %.3f | De-escalate if >= %.3f\\n',\n            phi, lambda_e, lambda_d))\n\n# Generate 1-page investigator decision table for n = 3, 6, 9 patients\nn_vec <- c(3, 6, 9)\ndec_tbl <- data.frame(\n  N_Evaluated = n_vec,\n  Escalate_DLT_LE = floor(n_vec * lambda_e),\n  Deescalate_DLT_GE = ceiling(n_vec * lambda_d)\n)\nprint(dec_tbl)\n\n# 2. Real-time PK Power Model check across ATD cohorts (10, 20, 40, 80 mg)\ndoses <- c(10, 20, 40, 80)\nauc_sd <- c(6.5, 14.8, 36.2, 92.0) # Emerging supraproportionality\nfit <- lm(log(auc_sd) ~ log(doses))\nbeta_hat <- coef(fit)[2]\nt_half <- 24; tau <- 24\nR_ac <- 1 / (1 - 2^(-tau / t_half))\npred_160_ss <- exp(predict(fit, newdata = data.frame(doses = 160))) * R_ac\ncat(sprintf('Estimated Power Beta = %.2f | R_ac = %.2fx | Pred 160 mg AUC_ss = %.1f ug*h/mL\\n',\n            beta_hat, R_ac, pred_160_ss))\nif (beta_hat > 1.25 || pred_160_ss > 350) cat('ALERT: Exit ATD, switch to BOIN & cap step <= +50%!\\n')",
         "purposeZh": "一键输出供研究者 SRC 使用的 BOIN 1 页决策表，并在每次队列出数后自动拟合幂指数 β、预测下级稳态 AUC_ss 触发非线性降速预警。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ONC-822 肿瘤 FIH ATD+BOIN 爬坡跨越宽治疗窗（起始 10 mg → 160 mg）",
+      "targetHintZh": "对比改良斐波那契与 2× 递增在 β=1.05 线性肿瘤药中快速抵达有效暴露窗的队列效率。",
+      "params": {
+        "startDose": 10,
+        "scheme": "TWO_FOLD_STANDARD",
+        "beta": 1.05,
+        "halfLife": 16,
+        "tau": 24,
+        "cap": 800
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ONC-822 最终采用「ATD（10 -> 20 -> 40 -> 80 mg 单人翻倍）+ FDA Fit-for-Purpose BOIN（目标 DLT=25%，1 页静态决策表）+ 实时幂模型 PK 门控」混合架构。在 80 mg 实时检测出 β = 1.32 后，SRC 自动退出单人 ATD 并收窄步长（80 -> 120 -> 160 -> 220 mg），较经典 3+3 少暴露 14 例亚治疗患者、提前 7 个月精准锁定 220 mg 安全上限与 160 mg 最优活性剂量。",

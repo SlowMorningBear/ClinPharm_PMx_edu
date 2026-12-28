@@ -181,7 +181,19 @@
         "code": "# RLT-855 Theranostic Microdosing (Pb-203 SPECT) -> Lu-177 & Pb-212 Organ Dosimetry Translator\n# Observed human kidney biological clearance from 6-patient Exploratory IND Pb-203 SPECT/CT\nf_kidney_init <- 0.045    # 4.5% injected activity initially taken up in kidneys\nT_biol_hr     <- 58.0     # Human renal biological half-life (longer than mouse 26 hr!)\n\n# Effective half-life and residence time tau_kidney (hr) for target isotope\ncalc_tau <- function(T_phys, T_biol, f_init) {\n  T_eff <- 1 / (1 / T_phys + 1 / T_biol)\n  tau   <- f_init * (T_eff / log(2))\n  list(T_eff_hr = round(T_eff, 1), tau_hr = round(tau, 3))\n}\n\n# 1. Translate to Lu-177 (T_phys = 159.5 hr, kidney self-S approx 0.285 Gy/(GBq*hr) scaled)\nlu <- calc_tau(T_phys = 159.5, T_biol = T_biol_hr, f_init = f_kidney_init)\nlu_Gy_per_GBq <- lu$tau_hr * 0.285\nmax_cum_GBq_lu <- 23.0 / lu_Gy_per_GBq\n\n# 2. Translate to Pb-212 alpha (T_phys = 10.6 hr, RBE = 5 included in effective Sv/MBq*hr)\npb <- calc_tau(T_phys = 10.6, T_biol = T_biol_hr, f_init = f_kidney_init)\npb_Sv_per_100MBq <- pb$tau_hr * 6.2   # Illustrative RBE=5 kidney dose factor\nmax_cum_MBq_pb <- (23.0 / pb_Sv_per_100MBq) * 100\n\ncat(sprintf('Lu-177: T_eff=%.1f h | Kidney=%.2f Gy/GBq | 23 Gy Cap=%.1f GBq (%.1f GBq x 6 cyc)\\n',\n            lu$T_eff_hr, lu_Gy_per_GBq, max_cum_GBq_lu, max_cum_GBq_lu / 6))\ncat(sprintf('Pb-212 (RBE=5): T_eff=%.1f h | Kidney=%.2f Sv/100MBq | 23 Sv Cap=%.0f MBq\\n',\n            pb$T_eff_hr, pb_Sv_per_100MBq, max_cum_MBq_pb))",
         "purposeZh": "演示如何将 Exploratory IND Pb-203 微剂量人体显像实测的肾脏生物半衰期一键转化为 Lu-177 与 Pb-212 双核素的单位活度吸收剂量与 23 Gy/Sv 累计安全上限。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "RLT-855 核药 FIH 诊疗一体微剂量预扫与单周期肾脏吸收剂量估算",
+      "targetHintZh": "从 3.7 GBq 起始评估 4 周期肾脏累积 Gy，并与中度肾损（CLcr=55）对比安全裕度。",
+      "params": {
+        "activityPerCycle_GBq": 3.7,
+        "cycles": 4,
+        "tHalfPhys_hr": 159.5,
+        "tHalfBiolNormal_hr": 38,
+        "clcr_mLMin": 80,
+        "renalFraction": 0.8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "RLT-855 最终采纳「10 周 FDA Exploratory IND 诊疗一体化微剂量显像导引（8 例患者 Pb-203 SPECT/CT）」前置战略：实测发现人体肾脏吸收剂量高达 0.72 Gy/GBq（几乎是小鼠预估的两倍！），果断将 Lu-177 FIH 起始活度定锚在安全且高效的 3.7 GBq 起步（配氨基酸肾保护与中度肾损减量 20% 护栏，累计锁定 ≤32 GBq 稳控于 23 Gy 内），并直接复用同一批人体显像滞留时间精准敲定 Pb-212 α 核素首剂安全活度，获 FDA 审评高度赞誉并彻底避免 9 个月后的迟发性肾病灾难。",

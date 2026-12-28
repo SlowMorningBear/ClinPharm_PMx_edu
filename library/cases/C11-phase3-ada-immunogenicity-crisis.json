@@ -163,7 +163,17 @@
         "purposeZh": "定量评估低滴度一过性 vs 高滴度持续性 ADA 对单抗清除率 CL 的真实影响，直接输出 USPI Section 12.6 所需数据。",
         "code": "$PROBLEM ADA Titer-Stratified Biologic PopPK Model (ADVAN2)\n$SUBROUTINES ADVAN2 TRANS2\n$PK\n  ; Stratify time-varying ADA status: ADA_LOW (transient/low titer), ADA_HIGH (persistent high titer)\n  ADA_EFF = 1.0\n  IF (ADA_HIGH.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(6) ; e.g., +250% CL (3.5-fold acceleration)\n  ELSE IF (ADA_LOW.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(5) ; e.g., +20% CL (clinically negligible)\n  ENDIF\n  CL = THETA(1) * (WT/75)**THETA(4) * ADA_EFF * EXP(ETA(1))\n  V  = THETA(2) * (WT/75)**THETA(7) * EXP(ETA(2))\n  KA = THETA(3) * EXP(ETA(3))\n  S2 = V ; Central compartment scaling for ADVAN2 (CMT 1 = SC depot, CMT 2 = central)\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMM-707 Phase 3 高滴度 NAb 清除 3.5× 加速与 5 µg/mL 耐受盲区",
+      "targetHintZh": "观察 Week 8 出现中和抗体后的 Week 52 谷浓崩塌及传统 5 µg/mL 检测法的假阴性警报。",
+      "params": {
+        "adaClMultiplier": 3.5,
+        "adaOnsetWeek": 8,
+        "isNeutralizing": true,
+        "assayDrugTolerance_ugMl": 5.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "Phase 3 遭遇高 ADA 危机时，临床药理团队必须迅速完成“三连拆弹”：（1）用高药物耐受性方法复测 Phase 2 留样，排除 CMC 工艺事故嫌疑；（2）按滴度、持续性与 NAb 精细拆分对 PK/PD/疗效/过敏安全的定量影响，证明多数患者获益稳固；（3）以完全透明、结构化的 USPI Section 12.6 方案赢得 FDA 信任。",

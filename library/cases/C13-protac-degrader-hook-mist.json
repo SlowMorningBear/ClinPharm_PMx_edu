@@ -165,7 +165,19 @@
         "purposeZh": "用于模拟不同口服剂量、食物效应倍数及靶蛋白再合成半衰期下的稳态靶蛋白降解谷值与钩状风险。",
         "code": "$PARAM KA = 0.6, KEL = 0.0578, VF = 300.0, FU = 0.05, FOOD = 1.5, KDT = 10.0, KDE3 = 250.0, KDEG = 0.0144, KCAT = 0.45\n$CMT GUT CENT TARGET\n$MAIN\nTARGET_0 = 100.0;\nF_GUT = FOOD;\n$ODE\ndouble cu_ode   = (CENT / VF) * (1000.0 / 0.75) * FU; // Unbound plasma nM (MW=750 Da)\ndouble tern_ode = cu_ode / (KDT + cu_ode + (cu_ode * cu_ode) / KDE3); // Bell-shaped Hook Effect\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_TARGET =  KDEG * 100.0 - (KDEG + KCAT * tern_ode) * TARGET;\n$TABLE\ndouble CONC_U = (CENT / VF) * (1000.0 / 0.75) * FU;\ndouble TERN   = CONC_U / (KDT + CONC_U + (CONC_U * CONC_U) / KDE3);\n$CAPTURE CONC_U TERN"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "DEG-470 口服 PROTAC 三元复合物钩状峰值 √(10×250)=50 nM",
+      "targetHintZh": "提高剂量与餐食倍数，观察高暴露越过 50 nM 钩状峰后靶蛋白降解效率反降的现象。",
+      "params": {
+        "dose_mg": 200,
+        "foodMultiplier": 1.8,
+        "targetResynthHalfLife_hr": 48,
+        "kdTarget_nM": 10,
+        "kdE3_nM": 250,
+        "cooperativityAlpha": 8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "PROTAC 等靶向蛋白降解剂打破了传统小分子“血药谷浓高于 IC90”的定式。临床药理团队需联手 DMPK 与 CMC 建立“催化三元 PK/PD 模型 + 早期裂解代谢物 MIST 覆盖排查 + 随餐增溶制剂优化”三位一体策略。",

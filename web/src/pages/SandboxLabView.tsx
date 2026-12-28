@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowRight, FlaskConical, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Check, FlaskConical, Link2, ShieldCheck } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
 import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import { ModalityPill } from '@web/components/Badges';
+import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
 
 type SimCategory = 'ALL' | 'FIH_NOVEL' | 'ONC_DOSE' | 'BRIDGE_BIOPHARM' | 'SAFETY_IMMUNO' | 'CNS_ID_CRAFT';
 
@@ -71,11 +72,23 @@ const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
   { id: 'CNS_ID_CRAFT', label: 'MCP-Mod、GOF/FFEM、MBMA 与核心 PMx (9)' },
 ];
 
-export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> = ({
-  onOpenCase,
-}) => {
+export const SandboxLabView: React.FC<{
+  initialSimulator?: SimulatorType;
+  onSelectSimulator?: (sim: SimulatorType) => void;
+  onOpenCase: (caseId: string) => void;
+}> = ({ initialSimulator, onSelectSimulator, onOpenCase }) => {
   const [cat, setCat] = useState<SimCategory>('ALL');
-  const [active, setActive] = useState<SimulatorType>('antimicrobial_pta');
+  const [active, setActive] = useState<SimulatorType>(initialSimulator ?? 'fih_starting_dose_translator');
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  useEffect(() => {
+    if (initialSimulator) setActive(initialSimulator);
+  }, [initialSimulator]);
+
+  const handleChoose = (sim: SimulatorType) => {
+    setActive(sim);
+    onSelectSimulator?.(sim);
+  };
 
   const visibleCards = useMemo(
     () => (cat === 'ALL' ? SIM_CARDS : SIM_CARDS.filter((s) => s.category === cat)),
@@ -128,7 +141,7 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
           return (
             <button
               key={card.type}
-              onClick={() => setActive(card.type)}
+              onClick={() => handleChoose(card.type)}
               className={`rounded-2xl border p-4 text-left transition ${
                 isSel
                   ? 'border-[#1a73e8] bg-[#e8f0fe]/60 shadow-sm'
@@ -151,15 +164,40 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
       <div className="rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-[#1f1f1f]">{current.titleZh}</h2>
-          {linkedCase && (
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => onOpenCase(linkedCase.id)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f0fe] px-4 py-1.5 text-xs font-medium text-[#1967d2] transition hover:bg-[#d3e3fd]"
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(
+                  buildAbsoluteShareUrl({ tab: 'sandbox', simulator: active })
+                );
+                setCopiedLink(true);
+                setTimeout(() => setCopiedLink(false), 1800);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]"
             >
-              进入完整实战案例 {linkedCase.id}
-              <ArrowRight className="h-3.5 w-3.5" />
+              {copiedLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#137333]" />
+                  已复制引擎链接
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  复制直达链接
+                </>
+              )}
             </button>
-          )}
+            {linkedCase && (
+              <button
+                onClick={() => onOpenCase(linkedCase.id)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f0fe] px-4 py-1.5 text-xs font-medium text-[#1967d2] transition hover:bg-[#d3e3fd]"
+              >
+                进入完整实战案例 {linkedCase.id}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
         <SimulatorHost type={active} />
       </div>

@@ -181,7 +181,20 @@
         "purposeZh": "演示如何利用 38 项历史试验的摘要数据拟合非线性混合效应 MBMA，并通过多变量正态参数抽样 + 试验间异质性 τ 计算 Phase 3 击败 TPP 的真实概率。",
         "code": "library(nlme)\nlibrary(MASS)\n\n# 1. Fit arm-level logit MBMA with study-specific placebo baseline (eta0_study)\n# logit_p = eta0_study + Emax * Dose^h / (ED50^h + Dose^h) + beta_bio * PriorBioPct + u_trial\n# Simulated summary parameter estimates & covariance from 38-trial MBMA:\ntheta_hat <- c(Emax_cand = 2.15, logED50 = log(35), Emax_soc = 2.45)\nvcov_mat  <- diag(c(0.18^2, 0.25^2, 0.12^2))\ntau_trial <- 0.22  # Logit-scale between-trial SD (~4.5% on probability scale)\n\n# 2. Monte Carlo Phase 3 Assurance (5,000 virtual trials, N = 150/arm, PBO = 10%)\nset.seed(2026)\nn_sim <- 5000\ndraws <- mvrnorm(n_sim, mu = theta_hat, Sigma = vcov_mat)\ninv_logit <- function(x) 1 / (1 + exp(-x))\nlogit_pbo <- qlogis(0.10)\n\neval_dose_pos <- function(dose_mg, tpp_margin = 0.08, n_arm = 150) {\n  u_new <- rnorm(n_sim, 0, tau_trial)\n  eff_c <- draws[, 'Emax_cand'] * dose_mg^1.25 / (exp(draws[, 'logED50'])^1.25 + dose_mg^1.25)\n  p_c   <- inv_logit(logit_pbo + eff_c + u_new)\n  p_soc <- inv_logit(logit_pbo + draws[, 'Emax_soc'] * 0.85 + u_new)\n  obs_c <- rbinom(n_sim, n_arm, p_c) / n_arm\n  obs_s <- rbinom(n_sim, n_arm, p_soc) / n_arm\n  c(Mean_Cand = mean(p_c), Mean_SOC = mean(p_soc),\n    PoS_Beat_SOC = mean(obs_c > obs_s), PoS_Beat_TPP = mean((obs_c - obs_s) >= tpp_margin))\n}\n\nprint(round(rbind(D100 = eval_dose_pos(100), D150 = eval_dose_pos(150)), 3))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMM-905 MBMA 竞品对标与高试验间异质性 τ=4.5% 下的 III 期 PoS",
+      "targetHintZh": "调节试验间异质性 τ 与每臂样本量，观察击败标杆 SOC 与 TPP+8% 的概率衰减。",
+      "params": {
+        "dose": 100,
+        "emax": 74,
+        "ed50": 28,
+        "soc": 62,
+        "tpp": 8,
+        "tau": 4.5,
+        "nArm": 150
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "MBMA 的核心威力在于把“分散在 38 项不同年份、不同入组人群中的竞品文献数据”放进同一把数学标尺（药理 Emax + 安慰剂锚定 + 纵向时间函数 + 异质性 τ²）。当 Phase 2b 表面 62% 看似诱人时，PMx 通过揭示 22% 安慰剂漂移并量化真实头对头胜率（<25%），阻止了一次 $250M 的盲目豪赌，并精确指明 150 mg 爬坡或患者分层才是唯一的理性翻盘路径。",

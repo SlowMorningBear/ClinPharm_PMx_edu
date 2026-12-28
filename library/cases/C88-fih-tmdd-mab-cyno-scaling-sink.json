@@ -189,7 +189,17 @@
         "code": "$PROBLEM FIH TMDD QSS Translational PopPK Model (Cyno to Human)\n$INPUT ID TIME AMT DV MDV WT\n$DATA fih_tmdd.csv IGNORE=@\n$SUBROUTINE ADVAN13 TOL=9\n$MODEL\n  COMP=(CENT)      ; Total drug amount in central compartment (nmol)\n  COMP=(PERIPH)    ; Peripheral drug amount (nmol)\n  COMP=(RTOT)      ; Total membrane receptor concentration (nM)\n\n$PK\n  CL   = THETA(1) * (WT/70)**0.85 * EXP(ETA(1)) ; Linear clearance (L/day)\n  V1   = THETA(2) * (WT/70)**1.0  * EXP(ETA(2)) ; Central volume (L)\n  Q    = THETA(3) * (WT/70)**0.75               ; Intercomp CL (L/day)\n  V2   = THETA(4) * (WT/70)**1.0                ; Peripheral volume (L)\n  KSS  = THETA(5)                               ; Quasi-steady-state constant (nM)\n  KINT = THETA(6)                               ; Complex internalization rate (1/day)\n  KDEG = THETA(7)                               ; Free receptor degradation rate (1/day)\n  R0   = THETA(8) * EXP(ETA(3))                 ; Baseline human receptor pool (nM)\n  KSYN = R0 * KDEG\n  A_0(3) = R0\n\n$DES\n  CTOT  = A(1) / V1\n  RTOT  = A(3)\n  ; Analytical quadratic solution for free drug concentration under QSS\n  CFREE = 0.5 * ((CTOT - RTOT - KSS) + SQRT((CTOT - RTOT - KSS)**2 + 4*KSS*CTOT))\n  RC    = RTOT * CFREE / (KSS + CFREE)          ; Drug-receptor complex (nM)\n  DADT(1) = -(CL/V1)*CFREE*V1 - (Q/V1)*CFREE*V1 + (Q/V2)*A(2) - KINT*RC*V1\n  DADT(2) =  (Q/V1)*CFREE*V1  - (Q/V2)*A(2)\n  DADT(3) =  KSYN - KDEG*(RTOT - RC) - KINT*RC\n\n$ERROR\n  CTOT_OBS = A(1) / V1\n  RTOT_OBS = A(3)\n  CFREE_E  = 0.5 * ((CTOT_OBS - RTOT_OBS - KSS) + SQRT((CTOT_OBS - RTOT_OBS - KSS)**2 + 4*KSS*CTOT_OBS))\n  RO_PCT   = 100 * CFREE_E / (KSS + CFREE_E)    ; Predicted target occupancy (%)\n  IPRED    = CFREE_E * 0.15                     ; Convert nM to ug/mL (MW=150 kDa)\n  Y        = IPRED * (1 + EPS(1)) + EPS(2)",
         "purposeZh": "工业界标准 NONMEM ADVAN13 QSS-TMDD 代码：通过二次方程解析求解游离药浓度 CFREE，同步追踪动态受体周转 RTOT 与靶点占有率 RO_PCT，可直接用于跨种属外推与 FIH 实测数据实时重估。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "SNK-880 强 TMDD 单抗低剂量抗原黑洞（30 mg 谷浓归零）",
+      "targetHintZh": "从 30 mg 逐步递增观察强 TMDD 靶点沉没导致的非线性清除骤降与靶点饱和临界点。",
+      "params": {
+        "dose_mg": 30,
+        "clLinear_Lday": 0.22,
+        "vmax_mgDay": 24,
+        "kss_ugMl": 2.5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "定量药理团队建立跨种属 QSS-TMDD 机制外推模型，将食蟹猴高剂量线性本底（BW^0.85 → CL_lin = 0.24 L/d）与人源实测 2.2 倍高受体沉没池（Vmax ≈ 22 mg/d，并设 1×–4× R0 灵敏度包络）彻底解耦：既按保守小沉没下限将起始剂量安全锚定于 15 mg IV（配合低剂量 1–2 队列加速跃迁避开沉没黑洞），又提前在 IND 方案获批最高至 1,200 mg 的爬坡天花板与前 72 小时加密游离药/全血 RO 采血窗——最终在 FIH 第 3 队列即精准反推出真实人体 Vmax = 19.5 mg/d，一次锁定 600 mg Q2W（谷值 RO > 92%）直推 Phase 2！",

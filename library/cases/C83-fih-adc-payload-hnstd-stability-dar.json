@@ -181,7 +181,18 @@
         "code": "# mrgsolve ODE block: 3-Analyte ADC Deconjugation & Formation-Rate Limited Payload Model\nlibrary(mrgsolve)\n\ncode <- '\n$PARAM\nCL_adc = 0.018, V_adc = 3.2, k_dec = 0.055, DAR0 = 4.0,\nCL_pay = 45.0,  V_pay = 35.0, MW_adc = 150000, MW_pay = 718\n\n$CMT ADC_nmol TAB_nmol PAY_nmol\n\n$ODE\ndouble kel_adc = CL_adc / V_adc;     // /day (approx t1/2 ~ 5 days)\ndouble kel_pay = CL_pay / V_pay;     // /day (rapid intrinsic payload clearance)\n\n// Intact conjugated ADC decays by both catabolism and linker deconjugation\ndxdt_ADC_nmol = -(kel_adc + k_dec) * ADC_nmol;\n// Total antibody clears only via IgG catabolism (blind to linker shedding!)\ndxdt_TAB_nmol = -kel_adc * TAB_nmol;\n// Free payload generated from both plasma deconjugation and cellular catabolism\ndxdt_PAY_nmol = DAR0 * (k_dec + 0.35 * kel_adc) * ADC_nmol - kel_pay * PAY_nmol;\n\n$TABLE\ndouble C_ADC_ugmL = (ADC_nmol / V_adc) * (MW_adc / 1e6);\ndouble C_TAB_ugmL = (TAB_nmol / V_adc) * (MW_adc / 1e6);\ndouble C_PAY_ngmL = (PAY_nmol / V_pay) * (MW_pay / 1e3);\n'\n\nmod <- mcode(\"adc_3analyte\", code)\n# Compare Cyno stability (k_dec=0.022) vs Human stability (k_dec=0.055) at 0.15 mg/kg (60kg = 9 mg = 60 nmol)\nevt <- ev(amt = 60, cmt = 1) + ev(amt = 60, cmt = 2)\nout_cyno  <- mrgsim(param(mod, k_dec = 0.022), evt, end = 21, delta = 0.25)\nout_human <- mrgsim(param(mod, k_dec = 0.055), evt, end = 21, delta = 0.25)\ncat(sprintf('Peak Free MMAE (ng/mL): Cyno k_dec = %.3f vs Human k_dec = %.3f\\n',\n            max(out_cyno$C_PAY_ngmL), max(out_human$C_PAY_ngmL)))",
         "purposeZh": "在 IND 前直观定量对比食蟹猴与人血浆脱偶联速率下完整 ADC、总抗体及游离 MMAE 浓度曲线，向团队与 FDA 证明三分析物监测的不可替代性。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ADC-833 MMAE 载荷驱动 HNSTD 1/6 FIH 定标（1.8 mg/kg 起始评估）",
+      "targetHintZh": "设置 DAR=4、中等脱偶联率，评估载荷游离暴露对中性粒细胞减少与起始剂量的约束。",
+      "params": {
+        "dose_mgKg": 1.8,
+        "dar": 4,
+        "ddiAucFactor": 1.0,
+        "renalFactor": 1.0,
+        "linkerDeconjRate_perDay": 0.03
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ADC-833 最终对标 Adcetris 与 FDA Saber & Leighton（2015）范式，以体表面积折算食蟹猴 1/6 HNSTD 并计入人血浆脱偶联敏感性定锚 0.15 mg/kg IV Q3W 起步，同时全线保留验证级三分析物生物分析（完整 ADC、总抗体、防离体裂解游离 MMAE LC-MS/MS）与探索性 DAR 分布跟踪，不仅 30 天一次拿下 FDA IND 放行，还在爬坡第 3 队列实证体内脱偶联速率低于体外静态估测（0.032/day），顺利推进至 1.8 mg/kg（180 mg 封顶）活性窗口。",

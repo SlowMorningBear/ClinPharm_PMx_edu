@@ -167,7 +167,17 @@
         "purposeZh": "用于定量评估基线肿瘤负荷、清淋方案与托珠单抗对 CAR-T Cmax、AUC0-28d 及记忆持久期的影响（Stein et al. 经典结构）。",
         "code": "$PROBLEM CAR-T Piecewise Expansion-Contraction-Persistence PopCK Model\n$PRED\n  ; Stein et al. Cmax parameterization (numerically stable vs estimating C0 directly)\n  ; Parameters: Tmax (days), expansion rate rho, peak Cmax (copies/ug), contraction alpha, persistence beta\n  TMAX  = THETA(1) * EXP(ETA(1))\n  RHO   = THETA(2) * (1 + THETA(6)*LD_ADEQ) * EXP(ETA(2))\n  CMAX  = THETA(3) * ((TUMOR_BURDEN / MED_TB)**THETA(7)) * EXP(ETA(3))\n  ALPHA = THETA(4) * EXP(ETA(4))\n  BETA  = THETA(5) * EXP(ETA(5))\n  FMEM  = 0.08\n  IF (TIME.LE.TMAX) THEN\n    IPRED = CMAX * EXP(-RHO * (TMAX - TIME))\n  ELSE\n    DT    = TIME - TMAX\n    IPRED = CMAX * ((1.0 - FMEM)*EXP(-ALPHA*DT) + FMEM*EXP(-BETA*DT))\n  ENDIF\n  Y = IPRED * EXP(EPS(1)) ; Log-normal / proportional residual error under FOCE"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CGT-190 CAR-T 高肿瘤负荷细胞动力学与托珠单抗干预",
+      "targetHintZh": "对比高肿瘤负荷（2.0×）下给与不给托珠单抗对峰值 Cmax 与重度 CRS 风险的解耦效应。",
+      "params": {
+        "infusedDose_millions": 100,
+        "baselineTumorBurden": 2.0,
+        "lymphodepletionAdequate": true,
+        "tocilizumabGiven": false
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "细胞与基因治疗（CGT）在 FDA CBER 审评体系下拥有迥异于 CDER 传统药物的临床药理逻辑：CAR-T 聚焦“活细胞扩增-收缩-持久”细胞动力学（CK）、肿瘤负荷驱动与托珠单抗安全护航；AAV 基因治疗则聚焦“预存中和抗体伴随诊断、多体液病毒脱落清除与 5–15 年长期随访”。",

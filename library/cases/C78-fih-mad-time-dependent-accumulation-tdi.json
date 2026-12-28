@@ -189,7 +189,21 @@
         "purposeZh": "建立母药浓度与肝 CYP3A4 活性池双向耦合的自抑制/自诱导 ODE 模型，用于快速复现 MAD Day 14 实测 R_ss = 3.25× 并精准预警 200 mg QD 翻倍爬坡的非线性暴露爆炸风险。",
         "code": "library(mrgsolve)\n\ncode <- '\n$PARAM\nKA = 1.2, CL_NONCYP = 2.0, CL_CYP0 = 13.0, V = 150.0, FU = 0.12, MW = 500\nKDEG = 0.0193, KINACT = 0.65, KI_UM = 1.5, EMAX_IND = 5.0, EC50_UM = 2.0\n\n$CMT GUT CENT ENZ\n$MAIN\nENZ_0 = 1.0;\n\n$ODE\ndouble CP_UGL = CENT / V * 1000.0;        // ug/L (ng/mL)\ndouble IU_UM  = (CP_UGL / MW) * FU;       // unbound plasma uM\ndouble CL_TOT = CL_NONCYP + CL_CYP0 * ENZ;\n\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - (CL_TOT / V) * CENT;\ndxdt_ENZ  =  KDEG * (1.0 + EMAX_IND * IU_UM / (EC50_UM + IU_UM))\n           - (KDEG + KINACT * IU_UM / (KI_UM + IU_UM)) * ENZ;\n\n$CAPTURE CP_UGL IU_UM ENZ CL_TOT\n'\n\nmod <- mcode(\"avx780_auto_tdi\", code)\n\n# Compare Cohort 1 (100 mg QD) vs proposed Cohort 2 (200 mg QD) over 14 days + 4-day washout\nsim_100 <- mod %>% ev(amt = 100, ii = 24, addl = 13) %>% mrgsim(end = 432, delta = 0.5) %>% as.data.frame()\nsim_200 <- mod %>% ev(amt = 200, ii = 24, addl = 13) %>% mrgsim(end = 432, delta = 0.5) %>% as.data.frame()\n\nauc_win <- function(df, t1, t2) {\n  sub <- df[df$time >= t1 & df$time <= t2, ]\n  sum(diff(sub$time) * (head(sub$CP_UGL, -1) + tail(sub$CP_UGL, -1)) / 2)\n}\n\nauc_d1_100  <- auc_win(sim_100, 0, 24);  auc_d14_100 <- auc_win(sim_100, 312, 336)\nauc_d14_200 <- auc_win(sim_200, 312, 336)\ncat(sprintf(\"100 mg QD: Day14/Day1 R_ac = %.2fx | Day14 Active CYP = %.0f%%\\n\",\n            auc_d14_100 / auc_d1_100, 100 * tail(sim_100$ENZ[sim_100$time <= 336], 1)))\ncat(sprintf(\"200 mg QD vs 100 mg QD Day14 AUC Fold = %.2fx (Nonlinear Self-Amplification!)\\n\",\n            auc_d14_200 / auc_d14_100))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "AVX-780 SAD→MAD 时变蓄积异常（MBI 导致实测 R_ac 远超单剂预测）",
+      "targetHintZh": "对比低抑制与强 CYP3A4 TDI（kinact=1.0/h）下第 14 天 AUC 相对第 1 天的剧烈蓄积放大。",
+      "params": {
+        "inhibitorConc": 1.0,
+        "kinact": 1.0,
+        "ki": 0.8,
+        "emaxInd": 0.0,
+        "ec50Ind": 1.5,
+        "cypT12": 36,
+        "fm": 0.85,
+        "fg0": 0.6
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理在 48 小时内凭「R_ss = 3.25×、t1/2 由 7h 暴涨至 19h、QC 零漂移」一举叫停了极易冲穿 NOAEL 红线的 200 mg QD 盲爬；72 小时内留存血浆检测证实 Day 14 内源 4β-HC 下降 38%、CYP3A4 特征氧化代谢物/母药比值骤降 65%，以临床铁证坐实「CYP3A4 机制性自抑制（TDI）压倒 PXR 诱导」的动态净机制！随后通过耦合肝肠酶周转 PBPK 精准收紧下一队列为 140 mg QD（不仅安全达标、将原需 BID 的抗病毒药转化为极简 QD 增效方案），还前瞻性锁定了停药 4 天酶恢复洗脱规则与 Phase 2 伴随用药护栏。",

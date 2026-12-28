@@ -180,7 +180,18 @@
         "code": "$PROBLEM NEO-660 Neonatal PopPK with Rhodin (2009) Maturation Function\n$INPUT ID TIME AMT RATE DV MDV WT PMA PNA GA SCR\n$DATA neonate_pk.csv IGNORE=@\n$SUBROUTINE ADVAN1 TRANS2\n\n$PK\n  ; Allometric size scaling standardized to 70 kg mature adult\n  FSIZE_CL = (WT / 70.0)**0.75\n  FSIZE_V  = (WT / 70.0)**1.0\n\n  ; Rhodin et al. (2009) Renal GFR Maturation (TM50=47.7 wk, Hill=3.40)\n  TM50 = THETA(3)\n  HILL = THETA(4)\n  FMAT_REN = (PMA**HILL) / (TM50**HILL + PMA**HILL)\n\n  ; Hepatic CYP3A4 ontogeny approximation (15% non-renal fraction)\n  PMA_EFF  = PMA - 24.0\n  IF (PMA_EFF.LT.0.5) PMA_EFF = 0.5\n  FMAT_HEP = 0.08 + 0.92 * (PMA_EFF**2.6) / (20.5**2.6 + PMA_EFF**2.6)\n  FMAT_ALL = 0.85 * FMAT_REN + 0.15 * FMAT_HEP\n\n  TVCL = THETA(1) * FSIZE_CL * FMAT_ALL\n  TVV  = THETA(2) * FSIZE_V\n  CL   = TVCL * EXP(ETA(1))\n  V    = TVV  * EXP(ETA(2))\n  S1   = V\n\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)\n\n$THETA\n  (0, 6.0)      ; Adult 70 kg CL (L/hr)\n  (0, 22.0)     ; Adult 70 kg V (L)\n  47.7 FIX      ; Rhodin TM50 (weeks PMA)\n  3.40 FIX      ; Rhodin Hill coefficient\n\n$OMEGA 0.09 0.06\n$SIGMA 0.0225 0.04\n$ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5",
         "purposeZh": "遵循 Anderson & Holford (2008) 与 Rhodin et al. (2009) 机制化参数设定，固定理论异速指数 0.75/1.0 并嵌套 PMA Sigmoid 成熟度函数。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NEO-660 32 周早产儿（1.6 kg）Rhodin 发育成熟度防 >3.5× 过量中毒",
+      "targetHintZh": "对比 32 周早产儿与 92 周婴儿，观察朴素 WT^0.75 高估清除率 3.5×+ 引发的高暴露风险。",
+      "params": {
+        "pmaWk": 32,
+        "weightKg": 1.6,
+        "fRenal": 0.85,
+        "doseMgKg": 20,
+        "intervalHr": 8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "NEO-660 团队将 Rhodin 2009 肾脏成熟度与 Salem 2014 CYP3A4 本体论函数写入新生儿 PopPK/PBPK 框架，推导并验证了 4 格 GA × PNA 简洁床旁给药表，同时借助 25 µL 超微 LC-MS/MS 与 3 点稀疏/残余血机会采样将早产儿总采血量压至 <0.25 mL，仅用 3 周即解除 FDA 暂停预警并顺利推进 PREA 新生儿关键研究。",

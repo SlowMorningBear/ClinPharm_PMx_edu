@@ -164,7 +164,18 @@
         "purposeZh": "用于比较 NM vs PM 患者在 5 mg QD 起始及第 4/8 周 LVOT <20 mmHg 提前降阶至 2.5 mg 下的 LVEF 轨迹与心衰风险。",
         "code": "$PARAM KA = 1.2, V_F = 180.0, CL_NM = 0.65, CYP_PM = 0, LVOT0 = 75.0, LVEF0 = 68.0, EC50_LVOT = 280.0, EC50_LVEF = 1150.0\n$CMT GUT CENT\n$MAIN\n// CYP2C19 PM reduces CL by ~71% (AUC ~3.4x, t1/2 ~23 days vs ~7 days)\ndouble CL = CL_NM * (CYP_PM > 0.5 ? 0.29 : 1.0);\n$ODE\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - (CL / V_F) * CENT;\n$TABLE\ndouble CP_NGML = (CENT / V_F) * 1000.0;\ndouble LVOT = LVOT0 * (1.0 - 0.85 * pow(CP_NGML, 1.4) / (pow(EC50_LVOT, 1.4) + pow(CP_NGML, 1.4)));\ndouble LVEF = LVEF0 - 30.0 * pow(CP_NGML, 2.0) / (pow(EC50_LVEF, 2.0) + pow(CP_NGML, 2.0));\n$CAPTURE CP_NGML LVOT LVEF"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "MYO-612 窄治疗窗心肌肌球蛋白抑制剂长半衰期慢蓄积控制",
+      "targetHintZh": "调整长半衰期与 24h 间隔，观察慢蓄积与靶点占据逼近上限时的个体化滴定必要性。",
+      "params": {
+        "dose_mg": 15,
+        "dosingInterval_hr": 24,
+        "plasmaHalfLife_hr": 36,
+        "targetResynthHalfLife_hr": 48,
+        "kinactOverKi_perHrNm": 0.008
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理与定量药理团队在 14 天内交付覆盖 CYP2C19 全基因型与 DDI 表型转化的万人 PopPK–LVOT–LVEF 联合临床试验模拟，成功说服 FDA 免除商业化血药 TDM，以“纯超声心动图早降阶滴定 + 收缩性心衰黑框警告 + Camzyos 模式 REMS 药房拦截”如期获批，并同步规划好欧盟 EMA 基因分型起始双轨标签。",

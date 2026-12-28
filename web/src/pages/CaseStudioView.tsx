@@ -13,6 +13,7 @@ import {
   ExternalLink,
   FileText,
   FlaskConical,
+  Link2,
   Mail,
   MessageSquare,
   Play,
@@ -34,12 +35,24 @@ import {
   RegulatoryPushbackQAPanel,
   StudyDesignBlueprintPanel,
 } from '@web/components/ProgramDossierPanels';
+import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
+import type { CaseDecisionRecord, DecisionVerdict } from '@web/utils/learningProfile';
 
 interface CaseStudioViewProps {
   caseId: string;
+  initialAct?: number;
   completedCaseIds: string[];
+  savedCaseDecision?: CaseDecisionRecord;
   onSelectCase: (id: string) => void;
+  onActChange?: (act: number) => void;
   onToggleComplete: (id: string) => void;
+  onRecordMainDecision?: (caseId: string, optionId: string, verdict: DecisionVerdict) => void;
+  onRecordMiniDecision?: (
+    caseId: string,
+    issueId: string,
+    optionId: string,
+    verdict: DecisionVerdict
+  ) => void;
   onBackToMap: () => void;
 }
 
@@ -53,9 +66,14 @@ const ACTS = [
 
 export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   caseId,
+  initialAct = 1,
   completedCaseIds,
+  savedCaseDecision,
   onSelectCase,
+  onActChange,
   onToggleComplete,
+  onRecordMainDecision,
+  onRecordMiniDecision,
   onBackToMap,
 }) => {
   const [item, setItem] = useState<CaseModule | null>(null);
@@ -77,27 +95,63 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     };
   }, [caseId]);
 
-  const [act, setAct] = useState<number>(1);
+  const [act, setAct] = useState<number>(initialAct);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [decisionLocked, setDecisionLocked] = useState<boolean>(false);
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
+    savedCaseDecision?.main?.optionId ?? null
+  );
+  const [decisionLocked, setDecisionLocked] = useState<boolean>(
+    Boolean(savedCaseDecision?.main)
+  );
   const [showBlindSpotsEarly, setShowBlindSpotsEarly] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activeIssueId, setActiveIssueId] = useState<string>('');
-  const [issueSelections, setIssueSelections] = useState<Record<string, string>>({});
-  const [issueLocked, setIssueLocked] = useState<Record<string, boolean>>({});
+  const [issueSelections, setIssueSelections] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      Object.entries(savedCaseDecision?.mini ?? {}).map(([k, v]) => [k, v.optionId])
+    )
+  );
+  const [issueLocked, setIssueLocked] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(
+      Object.keys(savedCaseDecision?.mini ?? {}).map((k) => [k, true])
+    )
+  );
+
+  // Sync act / saved state when caseId or initialAct changes via URL or navigation
+  useEffect(() => {
+    setAct(initialAct);
+  }, [initialAct, caseId]);
+
+  useEffect(() => {
+    setSelectedStakeholderIdx(0);
+    setShowBlindSpotsEarly(false);
+    setActiveIssueId('');
+    setSelectedOptionId(savedCaseDecision?.main?.optionId ?? null);
+    setDecisionLocked(Boolean(savedCaseDecision?.main));
+    setIssueSelections(
+      Object.fromEntries(
+        Object.entries(savedCaseDecision?.mini ?? {}).map(([k, v]) => [k, v.optionId])
+      )
+    );
+    setIssueLocked(
+      Object.fromEntries(
+        Object.keys(savedCaseDecision?.mini ?? {}).map((k) => [k, true])
+      )
+    );
+  }, [caseId]);
+
+  const handleSetAct = (nextAct: number) => {
+    setAct(nextAct);
+    onActChange?.(nextAct);
+  };
 
   // Reset interactive state when switching cases
   const switchCase = (newId: string) => {
     onSelectCase(newId);
     setAct(1);
     setSelectedStakeholderIdx(0);
-    setSelectedOptionId(null);
-    setDecisionLocked(false);
     setShowBlindSpotsEarly(false);
     setActiveIssueId('');
-    setIssueSelections({});
-    setIssueLocked({});
   };
 
   const relatedPrecedents = useMemo(
@@ -294,17 +348,41 @@ _buf.getvalue()
             <ProvenanceBadge tag={item.scenarioProvenance} />
             <VerificationBadge status={item.verificationStatus} date={item.lastVerified} />
           </div>
-          <button
-            onClick={() => onToggleComplete(item.id)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-              isCompleted
-                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            {isCompleted ? '已掌握本案例' : '标记为已掌握'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                handleCopy(
+                  'share-case',
+                  buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act })
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+            >
+              {copiedId === 'share-case' ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  已复制直达链接
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  复制直达链接
+                </>
+              )}
+            </button>
+            <button
+              onClick={() => onToggleComplete(item.id)}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                isCompleted
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              {isCompleted ? '已掌握本案例' : '标记为已掌握'}
+            </button>
+          </div>
         </div>
 
         <h1 className="mt-3 text-xl font-bold text-slate-900 sm:text-2xl">{item.titleZh}</h1>
@@ -336,7 +414,8 @@ _buf.getvalue()
             return (
               <button
                 key={num}
-                onClick={() => setAct(num)}
+                onClick={() => handleSetAct(num)}
+                aria-pressed={active}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
                   active
                     ? 'border-pharma-600 bg-pharma-600 text-white shadow-sm'
@@ -589,7 +668,12 @@ _buf.getvalue()
                 </span>
                 <button
                   disabled={!selectedOption}
-                  onClick={() => setDecisionLocked(true)}
+                  onClick={() => {
+                    setDecisionLocked(true);
+                    if (selectedOption) {
+                      onRecordMainDecision?.(item.id, selectedOption.id, selectedOption.verdict);
+                    }
+                  }}
                   className={`rounded-xl px-5 py-2.5 text-xs font-bold transition ${
                     selectedOption
                       ? 'bg-pharma-700 text-white shadow-sm hover:bg-pharma-800'
@@ -644,9 +728,15 @@ _buf.getvalue()
               onChooseOption={(issId, optId) =>
                 setIssueSelections((prev) => ({ ...prev, [issId]: optId }))
               }
-              onLockIssue={(issId) =>
-                setIssueLocked((prev) => ({ ...prev, [issId]: true }))
-              }
+              onLockIssue={(issId) => {
+                setIssueLocked((prev) => ({ ...prev, [issId]: true }));
+                const chosenOptId = issueSelections[issId];
+                const issue = dossier.lifecycleIssues.find((x) => x.issueId === issId);
+                const chosenOpt = issue?.miniDecision.options.find((o) => o.id === chosenOptId);
+                if (chosenOpt) {
+                  onRecordMiniDecision?.(item.id, issId, chosenOpt.id, chosenOpt.verdict);
+                }
+              }}
             />
           )}
         </div>
@@ -670,7 +760,11 @@ _buf.getvalue()
                 Python ↔ TS 数值校验通过
               </span>
             </div>
-            <SimulatorHost type={item.act3Quantitative.simulatorType} />
+            <SimulatorHost
+              type={item.act3Quantitative.simulatorType}
+              preset={item.act3Quantitative.simulatorPreset}
+              caseId={item.id}
+            />
           </div>
 
           {/* Guided Experiments */}

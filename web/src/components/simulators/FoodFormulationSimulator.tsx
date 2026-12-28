@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -30,7 +31,8 @@ const STRATEGY_LABEL: Record<string, { zh: string; tone: 'emerald' | 'amber' | '
 };
 
 export const FoodFormulationSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_FOOD);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_FOOD));
   const res = useMemo(() => evaluateFoodAndFormulationBridge(inp), [inp]);
   const badge = STRATEGY_LABEL[res.recommendedLabelStrategy];
 

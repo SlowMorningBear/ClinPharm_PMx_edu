@@ -181,7 +181,18 @@
         "code": "import numpy as np\n\n# Coupled TfR1 TMDD & Acute Reticulocyte Depletion Screening Model (BSN-940)\n# Cyno Kd = 360 nM vs Human Kd = 120 nM (3-fold tighter human binding)\nkd_ratio_cyno_to_human = 360.0 / 120.0\nec50_retic_cyno_ugMl = 140.0  # Cyno EC50 (~10 mg/kg -> ~55% Day 3 retic drop)\nec50_retic_human_ugMl = ec50_retic_cyno_ugMl / kd_ratio_cyno_to_human\n\n# Evaluate candidate FIH IV starting doses (MW ~175 kDa, Vc ~ 45 mL/kg)\ndoses_mgKg = [0.05, 0.1, 0.2, 0.3, 0.6, 1.8, 3.6]\nprint(f'Human-adjusted Reticulocyte EC50: {ec50_retic_human_ugMl:.1f} ug/mL')\nprint('Dose(mg/kg) | Pred Cmax(ug/mL) | Pred Day3 Retic Drop(%) | Status')\nfor d in doses_mgKg:\n    cmax = d / 0.045  # approx initial IV plasma conc (ug/mL)\n    # Hill model approximation for peak acute depletion (Emax=85%, gamma=1.4)\n    drop_pct = 85.0 * pow(cmax, 1.4) / (pow(ec50_retic_human_ugMl, 1.4) + pow(cmax, 1.4))\n    status = 'SAFE FIH START' if drop_pct < 12 else ('MONITOR CLOSELY' if drop_pct < 35 else 'HIGH ANEMIA RISK')\n    print(f'{d:10.2f}  | {cmax:15.1f}  | {drop_pct:22.1f}% | {status}')",
         "purposeZh": "基于食蟹猴毒理数据与人/猴 3 倍 TfR1 亲和力敏化比，快速定量筛查不同 FIH 起始剂量下的人体预测 Cmax 与第 3 天网织红细胞最大降幅，直观定位 0.1–0.2 mg/kg 黄金起跑点。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "BSN-940 TfR1 脑穿梭融合抗体 10× 脑穿透增益与高清除率权衡",
+      "targetHintZh": "调高外周清除率（0.65 L/d 反映网织红细胞 TfR1 沉没）并观察给药途径对峰谷比与安全窗的影响。",
+      "params": {
+        "route": "IV_Q2W",
+        "dose_mg": 500,
+        "scBioavailability": 0.55,
+        "apoeGenotype": "HETEROZYGOTE",
+        "cl_Lday": 0.65
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "面对 TfR1 脑穿梭抗体 BSN-940 的「外周网织红细胞急性耗竭 × 脑实质 10 倍高效递送」双窗挑战，定量药理凭借耦合 3 倍人/猴亲和力校正的 TMDD–网织红细胞周转–BBB 跨胞转运 QSP 模型，在 Pre-IND 成功将 FIH 起始剂量定标于 0.1–0.2 mg/kg，并采用「健康人密集 Day 2–5 血液学哨兵 SAD → AD 患者 Q4W 多次给药 + Amyloid PET/MRI 联测」两步无缝架构，既严守贫血安全红线又以仅 5 个队列直达 1.8–3.6 mg/kg 最佳治疗窗。",

@@ -181,7 +181,18 @@
         "purposeZh": "定量对比「错误 BSA NOAEL 起点（60 mg）」与「肝重 + RISC 机制 mPBPK-PD 推荐起点（10 mg）」在人体 180 天内的预期 Lp(a) 敲降轨迹，供 Pre-IND Briefing Book 制图与剂量辩护使用。",
         "code": "import numpy as np\nfrom scipy.integrate import solve_ivp\n\n# Cross-species parameters (Ayyar et al. JPET 2021 mechanistic scaling framework)\n# Cyno: BW=5 kg, liver=100 g (20 g/kg); Human: BW=70 kg, liver=1500 g (21.4 g/kg)\nBW_human = 70.0\nliver_human_g = 1500.0\nF_liver = 0.72          # Fraction of SC GalNAc-siRNA captured by hepatic ASGPR\nk_load = 0.25           # Endosomal-to-RISC loading rate (1/day)\nt_half_risc_human = 38.0 # Scaled human hepatic RISC t1/2 (days; cyno=24d * 1.6)\nk_deg_risc = np.log(2) / t_half_risc_human\nk_out_lpa = np.log(2) / 3.5 # Human Lp(a) serum turnover t1/2 ~3.5 days\nImax, IC50_liver, gamma = 0.96, 4.8, 1.35 # ug/g liver tissue equivalent\n\ndef sim_human_lpa(dose_mg, days=180):\n    # Initial endosomal depot in liver (ug per g liver)\n    endo0 = (dose_mg * 1000.0 * F_liver) / liver_human_g\n    def ode(t, y):\n        endo, risc, lpa = y\n        d_endo = -k_load * endo\n        d_risc = k_load * endo - k_deg_risc * risc\n        inh = Imax * (max(risc, 0.0) ** gamma) / (IC50_liver ** gamma + max(risc, 0.0) ** gamma)\n        d_lpa = k_out_lpa * (1.0 - inh) - k_out_lpa * lpa\n        return [d_endo, d_risc, d_lpa]\n    t_eval = np.linspace(0, days, 181)\n    sol = solve_ivp(ode, [0, days], [endo0, 0.0, 1.0], t_eval=t_eval)\n    kd_pct = (1.0 - sol.y[2]) * 100.0\n    return t_eval, kd_pct\n\nfor dose in [10, 30, 60, 200]:\n    t, kd = sim_human_lpa(dose)\n    print(f'Dose {dose:3d} mg SC | Peak KD: {kd.max():5.1f}% (Day {t[kd.argmax()]:3.0f}) | Day 90 KD: {kd[90]:5.1f}% | Day 180 KD: {kd[180]:5.1f}%')"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "SIR-990 GalNAc-siRNA FIH 首剂：单剂 150 mg 长效 RISC 药效转化",
+      "targetHintZh": "对比关闭 M3 负荷针的单剂 SAD 长效衰减曲线，支撑 FIH 长达 180 天的 PD 随访设计。",
+      "params": {
+        "dose_mg": 150,
+        "includeMonth3Booster": false,
+        "maintenanceInterval_days": 180,
+        "hepaticUptakeFactor": 1.1,
+        "plasmaHalfLife_hr": 8
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "项目组采纳临床药理主导的「肝重 1:1 缩放 + 食蟹猴-人肝内 RISC 机制 mPBPK-PD」转化方案，成功说服毒理与临床运营放弃 60 mg 高风险 BSA 起点及 28 天短视随访：最终以 10 mg SC 温和起步（安全边际 >200× NOAEL，预测人 Lp(a) 敲降 ~25%–30%），采用「28 天 SRC 安全爬坡门控 + 180 天长程恢复随访」双轨解耦 SAD 架构，在 FDA Pre-IND 会议获一次书面认可，同时锁定了基于 FDA 2024 寡核苷酸指南的精简临床药理开发路线（豁免常规 CYP DDI 与独立 TQT）。",

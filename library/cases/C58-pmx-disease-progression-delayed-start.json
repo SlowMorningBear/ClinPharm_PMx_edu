@@ -182,7 +182,17 @@
         "purposeZh": "用于分析神经退行性或慢性进展性疾病 III 期及延迟启动扩展数据的标准 NONMEM 纵向疾病进展控制流。",
         "code": "$PROBLEM Longitudinal Disease Progression: Disease Modification (Slope) vs Symptomatic Offset\n$INPUT ID TIME DV TRT TSW PETCL\n; TRT=0 placebo, TRT=1 early-start active, TRT=2 delayed-start (switches at TSW)\n; PETCL = individual predicted amyloid PET clearance fraction (0-1)\n$DATA ad_cdrsb_ds.csv IGNORE=@\n\n$PRED\n  S0     = THETA(1) * EXP(ETA(1))   ; Baseline CDR-SB (~3.2)\n  ALPHA  = THETA(2) * EXP(ETA(2))   ; Natural progression slope (/month, ~0.133)\n  FDM    = THETA(3)                 ; Fractional slope slowing (Disease Modification, ~0.30)\n  ESYMP  = THETA(4)                 ; Symptomatic offset (points)\n  KON    = THETA(5)                 ; Symptomatic onset rate (/month)\n\n  ; Cumulative effective disease-modifying exposure time TEFF\n  IF (TRT.EQ.0) THEN\n    TEFF = 0\n    TON  = 0\n  ENDIF\n  IF (TRT.EQ.1) THEN\n    TEFF = TIME * PETCL\n    TON  = TIME\n  ENDIF\n  IF (TRT.EQ.2) THEN\n    IF (TIME.LE.TSW) THEN\n      TEFF = 0\n      TON  = 0\n    ELSE\n      TEFF = (TIME - TSW) * PETCL\n      TON  = TIME - TSW\n    ENDIF\n  ENDIF\n\n  SYMP = 0\n  IF (TON.GT.0) SYMP = ESYMP * (1 - EXP(-KON * TON))\n\n  ; Trajectory = Baseline + Natural Slope*TIME - SlopeSlowing*TEFF - SymptomaticOffset\n  IPRED = S0 + ALPHA * TIME - ALPHA * FDM * TEFF - SYMP\n  Y     = IPRED + EPS(1)\n\n$THETA\n  (0.5, 3.2, 10)   ; 1 S0\n  (0.01, 0.13, 1)  ; 2 ALPHA (/mo)\n  (0, 0.30, 0.95)  ; 3 FDM (LRT vs FDM=0 tests true disease modification)\n  (-2, 0.05, 5)    ; 4 ESYMP\n  (0.05, 0.5, 5)   ; 5 KON\n\n$OMEGA\n  0.09  ; IIV_S0\n  0.25  ; IIV_ALPHA\n\n$SIGMA\n  0.36  ; Additive residual variance (SD ~0.6 pts)\n\n$ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5\n$COV PRINT=E\n$TABLE ID TIME TRT DV IPRED CWRES NOPRINT ONEHEADER FILE=sdtab_dp01"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NEURO-880 抗 N3pG Aβ 延迟启动（M12 切换）疾病修饰 vs 对症偏移",
+      "targetHintZh": "切换疾病修饰斜率与对症偏移机制，验证 Month 24 两组是否保持不可弥合的真实差值。",
+      "params": {
+        "mech": "DISEASE_MODIFYING_SLOPE",
+        "slope": 1.6,
+        "effect": 30,
+        "baseRate": 12
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "针对神经退行性疾病与慢性退化适应症，PMx 通过建立“PK → 淀粉样斑块 PET 清除/再积聚 → CDR-SB 疾病进展斜率”三级纵向中介模型，在保住 18 个月传统双盲主终点的前提下，前瞻嵌入盲态 PET 达标有限疗程停药（对标 Kisunla 2024 获批模式）并衔接 12 个月盲态延迟启动扩展，以不可逆 Δ(30) 差值与 Time-Saved 量化语言一次性满足 FDA 疾病修饰审评与 ARIA 安全减负要求。",

@@ -176,7 +176,23 @@
         "purposeZh": "符合 FDA Cardiac Safety IRT 审评标准的预设定主分析模型，直接输出 ΔΔQTcF 点估计与双侧 90% CI 上限。",
         "code": "library(nlme)\n# Standard pre-specified C-QTc LME model (Garnett et al., J Pharmacokinet Pharmacodyn 2018)\n# dQTcF = change from baseline QTcF; CONC = plasma drug conc (0 for placebo)\n# TRT = Active vs Placebo; TIME = nominal timepoint factor; BASE_C = centered baseline QTcF\nfit_cqtc <- lme(\n  fixed  = dQTcF ~ CONC + TRT + TIME + BASE_C,\n  random = ~ 1 + CONC | SUBJID,\n  data   = cqtc_df,\n  method = \"REML\",\n  control = lmeControl(opt = \"optim\")\n)\n# Extract variance-covariance matrix for TRT + CONC*Cmax to compute ddQTcF & 90% UB\nbeta <- fixef(fit_cqtc)\nvcov_m <- vcov(fit_cqtc)\n# Check hysteresis visually (time-matched mean dQTcF vs Cmax loop) & HR neutrality (dHR < 10 bpm)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMN-410 (fm=0.80) ICH M12 静态 DDI & C-QTc 10 ms 豁免",
+      "targetHintZh": "先核查 fm=0.80 下的强抑制剂 AUCR 与 R1,gut 触发线，再切至 C-QTc 核验 2× 超治疗浓度上限。",
+      "params": {
+        "tab": "ddi",
+        "fmCyp3a4": 0.8,
+        "inhibitorEfficiency": 0.9,
+        "imaxU_uM": 0.12,
+        "kiU_uM": 2.0,
+        "dose_mg": 200,
+        "mw_gMol": 480,
+        "therapeuticCmax_ngMl": 600,
+        "supratherapeuticMultiplier": 2.0,
+        "hasNegativeS7bDoubleNegative": true
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "小分子 NDA 临床药理核心包绝非孤立试验的简单堆砌，而是一张精密咬合的定量网络：DDI 的临床锚定 + PBPK 外推不仅省钱，还通过说明书限强抑制剂直接降低最高临床暴露场景（HCES），进而拯救 C-QTc 豁免；ARA 随餐/错峰研究则与 CMC 协同，保住产品在真实世界老年/慢病患者中的商业生命线。",

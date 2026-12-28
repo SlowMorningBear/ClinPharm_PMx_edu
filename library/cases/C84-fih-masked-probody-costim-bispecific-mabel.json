@@ -181,7 +181,23 @@
         "code": "# PRO-844 Masked Bispecific (Probody / Co-Stim CD28) Leakage-Adjusted MABEL Calculator\nMW_kDa <- 155             # IgG-like masked bispecific molecular weight\nV1_L   <- 3.0             # Human central plasma volume (L)\nMABEL_EC10_nM <- 0.02     # Unmasked active species human PBMC cytokine EC10 (nM)\nM_mask <- 100             # In vitro masking fold-attenuation\n\n# Unmasked bare bispecific MABEL dose (ug)\n# 1 nM * 155 kDa = 155 ng/mL = 155 ug/L\ndose_unmasked_ug <- MABEL_EC10_nM * MW_kDa * V1_L\n\n# Evaluate effective masked starting dose across peripheral leakage scenarios (0% to 10%)\nleak_grid <- c(0.00, 0.01, 0.02, 0.05, 0.10)\nres <- data.frame(\n  Peripheral_Leak_Pct = leak_grid * 100,\n  Effective_Activity_Frac = round((1 / M_mask) + leak_grid, 4),\n  Effective_Mask_Gain_Fold = round(1 / ((1 / M_mask) + leak_grid), 1),\n  Safe_MABEL_Start_ug = round(dose_unmasked_ug / ((1 / M_mask) + leak_grid), 1),\n  Active_Equiv_at_3000ug_nM = round((3000 * ((1 / M_mask) + leak_grid)) / (MW_kDa * V1_L), 3)\n)\ncat(sprintf('Bare Unmasked MABEL Dose = %.1f ug (at EC10 = %.2f nM)\\n', dose_unmasked_ug, MABEL_EC10_nM))\nprint(res)",
         "purposeZh": "向 Pre-IND 委员会与 FDA 直观展示不同外周脱掩蔽泄漏比例（0%–10%）下的真实安全起始剂量上限，并暴露 3,000 µg 方案超 MABEL EC10 高达 10–16 倍的致命风险。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "PRO-844 掩蔽双抗 Probody 外周解掩蔽泄漏窗 MABEL 核算",
+      "targetHintZh": "考虑外周微量解掩蔽泄漏，基于人 PBMC 极敏 MABEL (0.02 nM) 核算安全起始剂量。",
+      "params": {
+        "tab": "mabel",
+        "mabelConc_nM": 0.02,
+        "mw_kDa": 155,
+        "v1_L": 3.2,
+        "bioavailability": 1.0,
+        "noaelCyno_mgKg": 5.0,
+        "safetyFactor": 10,
+        "bodyWeight_kg": 60,
+        "kdTumor_nM": 1.2,
+        "kdCd3_nM": 20.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "PRO-844 团队依托「外周脱掩蔽泄漏校正 MABEL 方程」精准锁定 150 µg IV 平剂量起步（较裸双抗提升 16 倍安全跳过 4 个超微克队列，同时在 5% 最坏泄漏下严格压在 0.02 nM 细胞因子 EC10 内），同步落地完整/脱掩蔽双态生物分析、首例 48 小时哨兵住院监护与预设 IL-6 触发阶梯给药（SUD）切换机制，顺利获 FDA 30 天零暂停放行并在后续人体中实证稳态外周脱掩蔽率仅 2.3%，成功验证掩蔽平台拓宽 CRS 窗口的转化假设。",

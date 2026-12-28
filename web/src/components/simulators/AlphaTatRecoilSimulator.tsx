@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Bar,
   BarChart,
@@ -22,7 +23,8 @@ const DEFAULT_ALPHA = {
 };
 
 export const AlphaTatRecoilSimulator: React.FC = () => {
-  const [inp, setInp] = useState(DEFAULT_ALPHA);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_ALPHA));
   const res = useMemo(() => simulateAlphaTatRecoil(inp), [inp]);
 
   return (

@@ -181,7 +181,19 @@
         "code": "import math\nimport numpy as np\n\n# CNS-740 Observed SAD Cohort 1-3 PK\ndoses_obs = np.array([10.0, 20.0, 40.0])\naucs_obs  = np.array([22.0, 60.0, 165.0])\nt12_obs   = np.array([14.0, 20.0, 32.0])\nnoael_cap = 350.0 # Cyno 28-day GLP NOAEL AUC cap (ug*hr/mL)\ntau_hr    = 24.0  # QD dosing\n\n# 1. Fit Power Model: log(AUC) = log(alpha) + beta * log(Dose)\nbeta, log_alpha = np.polyfit(np.log(doses_obs), np.log(aucs_obs), 1)\nalpha = math.exp(log_alpha)\nprint(f'Fitted Power Model: AUC = {alpha:.3f} * Dose^{beta:.2f} (Supraproportional Alert: {beta > 1.25})')\n\n# 2. Forecast Proposed Dangerous Doses vs Safe MAD Regimens\nscenarios = [\n    ('Proposed 80 mg SAD (Single)', 80.0, 40.0, False),\n    ('Proposed 50 mg MAD (QD x10d)', 50.0, 36.0, True),\n    ('Safe 5 mg MAD (QD x10d)',       5.0, 14.0, True),\n    ('Safe 10 mg MAD (QD x10d)',     10.0, 16.0, True),\n    ('Safe 20 mg MAD (QD x10d)',     20.0, 22.0, True),\n]\nfor label, dose, t12, is_mad in scenarios:\n    sd_auc = alpha * (dose ** beta)\n    rac = 1.0 / (1.0 - 2.0 ** (-tau_hr / t12)) if is_mad else 1.0\n    # Include conservative 1.25x safety margin for potential TDI on repeat dosing\n    tdi_buf = 1.25 if is_mad else 1.0\n    proj_auc = sd_auc * rac * tdi_buf\n    status = 'STOP — EXCEEDS NOAEL CAP!' if proj_auc > noael_cap else 'SAFE (Within EMA Cap)'\n    print(f'{label:30s} | Pred AUC: {proj_auc:6.1f} ug*h/mL (R_ac={rac:.2f}x) -> {status}')",
         "purposeZh": "30 秒内在 SRC 会上跑出实证警告：清晰证明 80 mg SAD 与 50 mg MAD 均惨烈击穿 350 µg·h/mL 脑毒红线，而 5–20 mg QD MAD 稳稳居于安全区且覆盖 96% 靶点抑制。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CNS-740 超比例非线性暴增（β=1.55）触发 EMA 暴露封顶红线",
+      "targetHintZh": "对比 2× 激进爬坡与改良斐波那契在 β=1.55 非线性下提前撞破 NOAEL AUC 封顶的队列。",
+      "params": {
+        "startDose": 10,
+        "scheme": "TWO_FOLD_STANDARD",
+        "beta": 1.55,
+        "halfLife": 24,
+        "tau": 24,
+        "cap": 300
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理在 SRC 紧急会议上亮出 β = 1.45 超比例幂模型拟合、14→32 h 半衰期延长曲线及 BIA 10-2474 暴露悬崖仿真，一票否决 80 mg SAD 与 50 mg MAD 激进提议：立即封顶 SAD 于 40 mg，依据 20 mg 已实现 96% 脑靶点饱和的 PD 平台将 10 天 MAD 安全锚定于 5 → 10 → 20 mg QD 序列爬坡，并在方案中植入 Day 1/3/5/10 实时 PK/TDI 监测与严格 350 µg·h/mL 硬封顶红线，成功化险为夷并安全确立 10–15 mg QD 作为 Phase 2 黄金高效低毒剂量。",

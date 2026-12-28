@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Area,
   CartesianGrid,
@@ -36,9 +37,10 @@ const DEFAULT_CQTC = {
 };
 
 export const DdiCqtcLabSimulator: React.FC = () => {
-  const [tab, setTab] = useState<'ddi' | 'cqtc'>('cqtc');
-  const [ddiIn, setDdiIn] = useState(DEFAULT_DDI);
-  const [cqtcIn, setCqtcIn] = useState(DEFAULT_CQTC);
+  const preset = useSimulatorPreset();
+  const [tab, setTab] = useState<'ddi' | 'cqtc'>(() => preset.str('tab', 'cqtc'));
+  const [ddiIn, setDdiIn] = useState(() => preset.merge(DEFAULT_DDI));
+  const [cqtcIn, setCqtcIn] = useState(() => preset.merge(DEFAULT_CQTC));
 
   const ddiRes = useMemo(() => evaluateIchM12Ddi(ddiIn), [ddiIn]);
   const cqtcRes = useMemo(() => evaluateCqtcWaiver(cqtcIn), [cqtcIn]);

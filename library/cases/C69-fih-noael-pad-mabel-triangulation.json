@@ -181,7 +181,21 @@
         "code": "# FIH Starting Dose Triangulation: FDA 2005 MRSD vs Exposure-Adjusted NOAEL vs MABEL\nkm_map <- c(MOUSE = 3, RAT = 6, CYNO = 12, DOG = 20, HUMAN = 37)\n\n# IMX-109 Preclinical & Translational Inputs\nnoael_cyno_mgkg <- 10.0     # 28-day GLP cyno NOAEL\nsf_default      <- 10.0     # FDA 2005 baseline SF\naffinity_ratio  <- 4.0      # Human potency / Cyno potency\nhuman_wt_kg     <- 60.0     # FDA 2005 reference adult weight\nec20_u_nM       <- 2.0      # Human whole-blood unbound EC20 (nM)\nmw_da           <- 500.0    # Molecular weight (Da)\ncl_pred_Lhr     <- 12.0     # Predicted human CL/F (L/hr)\nfu_human        <- 0.15     # Human plasma unbound fraction\ntau_eff_hr      <- 24.0     # Effective exposure window (hr)\n\n# 1. FDA 2005 BSA-Scaled HED & MRSD\nhed_mgkg <- noael_cyno_mgkg * (km_map['CYNO'] / km_map['HUMAN'])\nhed_mg   <- hed_mgkg * human_wt_kg\nmrsd_raw <- hed_mg / sf_default\nmrsd_adj <- hed_mg / (sf_default * affinity_ratio)\n\n# 2. MABEL Dose (matching unbound Cavg/Cmax <= EC20 in human whole blood)\nec20_total_ugL <- (ec20_u_nM * mw_da / 1000.0) / fu_human # ng/mL = ug/L\nmabel_auc_mg   <- (ec20_total_ugL * cl_pred_Lhr * tau_eff_hr) / 1000.0\nmabel_cmax_mg  <- mabel_auc_mg / 3.0 # Peak-to-trough conservative Cmax guardrail\n\n# 3. Conservative Triangulation Selection\nfih_start_mg <- min(mrsd_raw, mrsd_adj, mabel_cmax_mg)\ncat(sprintf('HED: %.1f mg | Raw MRSD: %.2f mg | Affinity-Adj MRSD: %.2f mg\\n', hed_mg, mrsd_raw, mrsd_adj))\ncat(sprintf('MABEL (Cavg): %.2f mg | MABEL (Cmax guardrail): %.2f mg\\n', mabel_auc_mg, mabel_cmax_mg))\ncat(sprintf('Selected Conservative FIH Starting Dose: %.2f mg (rounded to 0.5 mg)\\n', fih_start_mg))",
         "purposeZh": "在 Pre-IND 论证中一键复现 FDA 2005 HED/MRSD、亲和力校正 MRSD 与基于人源全血 EC20 的 MABEL 峰/均暴露起始剂量三角比对。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "IMX-109 FDA 2005 食蟹猴 NOAEL=10 mg/kg vs 药理 PAD/MABEL 定标",
+      "targetHintZh": "对比非肿瘤小分子 NOAEL MRSD 与 EC20=2 nM 药理起点，识别 10× 安全系数边界。",
+      "params": {
+        "modalityMode": "NON_ONC_SMALL_MOL",
+        "toxSpecies": "CYNO",
+        "noael": 10,
+        "sf": 10,
+        "ec20": 2.0,
+        "affinityRatio": 4.0,
+        "clLhr": 12,
+        "mwDa": 480
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理主导建立「NOAEL-HED / PAD / MABEL」三维定量定标矩阵，揭示 19.4 mg 常规 MRSD 将在健康人中引发远超 EC20 的免疫过度激活；最终锁定 0.5 mg 为 FIH 起始剂量（完整对齐 FDA 2005 安全系数放大条款与 EMA 2017 MABEL 护栏），并以「前 2 个亚药理队列 3× 加速递增 + 接近 EC20/EC50 收窄至 1.5–2× + 每队列 1+1 哨兵给药与实时 PK/细胞因子 SRC 门控」将总爬坡时间压缩至与原计划仅差 6 周，顺利获 FDA 与 EMA 一次绿灯放行。",

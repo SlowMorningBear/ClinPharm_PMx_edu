@@ -164,7 +164,19 @@
         "purposeZh": "计算肝/肾功能不全组相对正常对照的几何均值比（GMR）与 90% 置信区间，分别输出 Total AUC 与 Unbound AUCu 以支撑标签谈判。",
         "code": "# Compute GMR and 90% CI for Unbound AUC (AUCu = AUC_total * fu) vs Normal Control\n# CRITICAL: Explicitly set reference level to 'Normal' (default factor() uses alphabetical order!)\nhi_pk_df$GROUP <- relevel(factor(hi_pk_df$CHILD_PUGH_GROUP), ref = \"Normal\")\nfit_hi <- lm(log(AUC_UNBOUND) ~ GROUP, data = hi_pk_df)\nest    <- coef(summary(fit_hi))\nci90   <- confint(fit_hi, level = 0.90)\nforest_tbl <- data.frame(\n  Group   = rownames(ci90)[-1],\n  GMR     = exp(est[-1, \"Estimate\"]),\n  Lower90 = exp(ci90[-1, 1]),\n  Upper90 = exp(ci90[-1, 2])\n)\nprint(forest_tbl) # Verify GMR * (Adjusted_Dose / 200) sits cleanly within [0.65, 2.0]"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CVX-200 重度肝损 Child-Pugh C 游离分数 fu 0.05→0.08 漂移",
+      "targetHintZh": "对比总暴露比与游离 AUCu 比，识别仅按总暴露定标低估 60% 游离暴露风险的陷阱。",
+      "params": {
+        "standardDose_mg": 200,
+        "feRenal": 0.2,
+        "fuNormal": 0.05,
+        "fuImpaired": 0.08,
+        "safetyCeilingMultiplier": 2.0,
+        "efficacyFloorMultiplier": 0.65
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "NDA/BLA 申报审评期（Review Month 5–9）是临床药理团队整个研发周期的“高光大考”。赢得 48 小时 FDA IR 与 USPI 说明书谈判的三大法宝是：严守游离暴露科学铁律、确保 Section 2/7/8/12 与商业制剂规格 100% 无缝一致、以及交付零缺陷一键可复现的 Module 5.3.3.5 建模数据包。",

@@ -164,7 +164,18 @@
         "purposeZh": "用于区分东亚地区中性粒细胞减少高发究竟源于“区域本身”还是“UGT1A1 弱代谢 + 较低 G-CSF 预防率”。",
         "code": "# Compare unadjusted Region effect vs adjusted (UGT1A1 *28/*6 + G-CSF + Free Payload AUC)\n# Note: Because PAYLOAD_AUC mediates UGT1A1_PHENO, fit UGT1A1_PHENO without AUC if estimating total genotype OR.\nmrct_df$REGION <- relevel(factor(mrct_df$REGION), ref = 'US_EU')\nmrct_df$UGT1A1_PHENO <- relevel(factor(mrct_df$UGT1A1_PHENO), ref = 'NM') # NM, IM, PM (*28/*28, *6/*6, *28/*6)\n\nfit_crude <- glm(GR34_NEUT ~ REGION, data = mrct_df, family = binomial())\nfit_adj   <- glm(GR34_NEUT ~ REGION + UGT1A1_PHENO + PROPH_GCSF + log(PAYLOAD_AUC),\n                 data = mrct_df, family = binomial())\n\ncbind(Crude_OR = exp(coef(fit_crude))['REGIONEAST_ASIA'],\n      Adjusted_OR = exp(coef(fit_adj))['REGIONEAST_ASIA'])\nsummary(fit_adj)"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "ADC-380 (SN-38) UGT1A1*28/*28 载荷代谢受抑 1.8× 毒性放大",
+      "targetHintZh": "模拟高加索/东亚 UGT1A1 慢代谢使游离载荷 AUC 升至 1.8× 时的 3–4 级中性粒减少风险。",
+      "params": {
+        "dose_mgKg": 6.0,
+        "dar": 8,
+        "ddiAucFactor": 1.8,
+        "renalFactor": 1.0,
+        "linkerDeconjRate_perDay": 0.04
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "ICH E17 全球多区域研发的精髓是用定量科学拆解表象的“种族差异”：通过同时覆盖欧美 UGT1A1*28 与东亚 UGT1A1*6 基因型并统一全球 G-CSF 支持治疗，临床药理不仅保住了全球统一 10 mg/kg 起始剂量与 MRCT 池化效力，还为 FDA/EMA/PMDA/NMPA 同步申报提供了无缝衔接的 PGx 标签证据。",

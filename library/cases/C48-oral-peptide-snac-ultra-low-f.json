@@ -165,7 +165,18 @@
         "purposeZh": "用于向高管、医生与 FDA 直观展示单日高变异如何被 155 小时半衰期平抑，以及对比“严格空腹 30 min”与“餐后/过量饮水”的稳态暴露分布。",
         "code": "import numpy as np\n\nnp.random.seed(42)\nn_days = 60\nke = np.log(2) / 155.0  # elimination rate (/hr), t1/2 = 155 h\ndecay_24h = np.exp(-ke * 24.0)\n\ndef simulate_steady_state(mean_F, iov_cv=0.78, dose_mg=14.0, vd_L=12.0):\n    sigma = np.sqrt(np.log(1 + iov_cv**2))\n    conc = np.zeros(n_days)\n    for d in range(n_days):\n        f_day = mean_F * np.exp(np.random.normal(-0.5 * sigma**2, sigma))\n        prev = conc[d - 1] * decay_24h if d > 0 else 0.0\n        conc[d] = prev + (dose_mg * f_day * 1000.0) / vd_L  # ng/mL\n    ss = conc[35:]  # steady state after ~5 weeks\n    return np.mean(ss), np.std(ss) / np.mean(ss) * 100.0\n\nmean_opt, cv_opt = simulate_steady_state(mean_F=0.007)       # Empty stomach, <=120 mL, >=30 min\nmean_240, cv_240 = simulate_steady_state(mean_F=0.007*0.55)  # 240 mL water (-45%)\nmean_fed, cv_fed = simulate_steady_state(mean_F=0.007*0.08)  # Fed state (-92%)\nprint(f'Optimal Rule: Mean C_ss = {mean_opt:.1f} ng/mL, SS Day-to-Day CV = {cv_opt:.1f}%')\nprint(f'240 mL Water: Mean C_ss = {mean_240:.1f} ng/mL (Drop = {(1-mean_240/mean_opt)*100:.0f}%)')\nprint(f'Fed State:    Mean C_ss = {mean_fed:.1f} ng/mL (Drop = {(1-mean_fed/mean_opt)*100:.0f}%)')"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "PEP-801 口服多肽 + SNAC 严苛饮水/餐食窗口（高脂餐暴跌至 0.35×）",
+      "targetHintZh": "模拟高脂餐与超量饮水破坏 SNAC 局部缓冲窗导致暴露跌破疗效下限。",
+      "params": {
+        "tabletFrelVsFfp": 1.0,
+        "lowFatFoodFactor": 0.65,
+        "highFatFoodFactor": 0.35,
+        "safetyCeilingRatio": 2.5,
+        "efficacyFloorRatio": 0.7
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理以稳态方差衰减仿真成功捍卫 0.7% 口服多肽管线的成药性，并精准参照 Rybelsus（NDA 213051）监管蓝本锁定“空腹 + ≤4 oz 清水 + 等待 ≥30 分钟 + 整片单片”法定给药指令，同时通过针对性 SNAC 促渗 DDI 组合彻底闭环左甲状腺素等晨起合用药安全管理。",

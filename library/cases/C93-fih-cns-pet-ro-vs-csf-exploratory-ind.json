@@ -181,7 +181,17 @@
         "code": "# FIH CNS PET Receptor Occupancy (RO) & Effective Human Kp,uu,brain Estimation\nset.seed(2026)\nKi_nM <- 5.0          # In vitro human receptor Ki (nM)\ntrue_kpuu <- 0.22     # True human brain Kp,uu,brain (P-gp substrate)\n\n# Simulated 14 healthy volunteers across 3 FIH dose tiers (peak & 24h trough scans)\ncu_plasma <- c(12, 18, 25, 32, 40, 52, 65, 78, 92, 110, 130, 155, 22, 48)\npred_ro   <- 100 * (cu_plasma * true_kpuu) / (Ki_nM + cu_plasma * true_kpuu)\nobs_ro    <- pmin(98, pmax(5, pred_ro + rnorm(length(cu_plasma), 0, 3.2)))\n\nfit <- nls(obs_ro ~ (100 * cu_plasma) / (EC50_u + cu_plasma), start = list(EC50_u = 20))\nec50_hat <- coef(fit)[['EC50_u']]\nkpuu_hat <- Ki_nM / ec50_hat\n\ncat(sprintf('Estimated Plasma EC50,u: %.2f nM\\n', ec50_hat))\ncat(sprintf('Inferred Human Kp,uu,brain: %.3f (vs naive CSF ratio 0.84)\\n', kpuu_hat))\ncat(sprintf('Required Cu,plasma for 70%% Trough RO: %.1f nM\\n', ec50_hat * (0.70 / 0.30)))\ncat(sprintf('Pharmacologic Saturation Cap (85%% RO): %.1f nM\\n', ec50_hat * (0.85 / 0.15)))",
         "purposeZh": "基于 14 例 FIH 健康受试者峰/谷双扫 PET RO 与配对血浆游离浓度数据，拟合 Emax 模型反演人脑真实 Kp,uu,brain，并输出 70% 谷值起效浓度与 85% 饱和封顶浓度。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NEU-930 CNS FIH 脑靶点 PET RO vs 腰穿 CSF 外排偏差（Kp,uu=0.20）",
+      "targetHintZh": "量化 P-gp 外排 ER=3.8 下 CSF 替代法对脑内真实 PET 受体占有率的系统高估。",
+      "params": {
+        "unboundPlasmaConc_nM": 30,
+        "kpUuBrain": 0.2,
+        "csfToPlasmaRatio": 0.8,
+        "receptorKi_nM": 6
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "针对 6 周后即完成 28 天 GLP 毒理且存在 3.8 倍 CSF/脑实质暴露偏差的 NEU-930，定量药理成功主导采纳「传统 IND 集成式 FIH SAD/MAD + 方案预置精简 [11C]-PET 脑占位子研究（N=12–16，峰/谷双扫）」战略：既避免了倒退至微剂量探索性 IND 的时间损耗与外推局限，又彻底粉碎了腰穿 CSF 虚高假象，以实测 Cu,plasma–PET RO 曲线精准锁定 60%–80% 谷值治疗窗与健康人药理饱和封顶上限。",

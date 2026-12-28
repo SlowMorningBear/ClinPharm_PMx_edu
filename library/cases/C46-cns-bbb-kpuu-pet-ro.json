@@ -164,7 +164,17 @@
         "purposeZh": "用于拟合自适应 PET 研究中峰/谷扫描数据，直接估算人体血浆游离 EC50 并计算覆盖 60%–85% RO 治疗窗的最优 II 期剂量。",
         "code": "library(nlme)\n\n# Fit Human PET Receptor Occupancy vs Unbound Plasma Conc (Cu_nM)\n# Model: RO(%) = (ROmax * Cu) / (EC50_u + Cu), where apparent EC50_u = Ki / Kp_uu_human\nfit_pet <- nlme(\n  RO_pct ~ (ROmax * Cu_nM) / (EC50_u + Cu_nM),\n  data   = pet_df,\n  fixed  = ROmax + EC50_u ~ 1,\n  random = EC50_u ~ 1 | SUBJID,\n  start  = c(ROmax = 95, EC50_u = 20)\n)\nsummary(fit_pet)\n\n# Derive target unbound plasma window for 60%-85% true brain RO\nec50_hat  <- fixef(fit_pet)['EC50_u']\nromax_hat <- fixef(fit_pet)['ROmax']\ncu_ro60   <- ec50_hat * (60 / (romax_hat - 60)) # Minimum trough Cu_plasma\ncu_ro85   <- ec50_hat * (85 / (romax_hat - 85)) # Maximum peak Cu_plasma\ncat(sprintf('Human Apparent EC50,u = %.1f nM | Target Window: %.1f - %.1f nM\\n',\n            ec50_hat, cu_ro60, cu_ro85))"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CNS-502 P-gp 外排（Kp,uu=0.15）导致 CSF 高估真实 PET RO",
+      "targetHintZh": "观察游离血浆 40 nM 下 CSF 朴素估算 RO vs 真实脑组织 PET RO 之间 >25% 的系统偏差。",
+      "params": {
+        "unboundPlasmaConc_nM": 40,
+        "kpUuBrain": 0.15,
+        "csfToPlasmaRatio": 0.85,
+        "receptorKi_nM": 5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队凭借清晰的 BBB/BCSFB 解剖外排机制与 4,500 万美元 II 期假阴性 ROI 测算，成功推动在 II 期中心筹备期并行完成 14 例自适应人体脑 PET RO 研究，精准测出人类体内表观 EC50 并将 II 期剂量锁定在 60%–85% 稳态 RO 靶窗，同时前瞻性评估了强效 P-gp 抑制剂 DDI 对脑内暴露上冲的安全边界。",

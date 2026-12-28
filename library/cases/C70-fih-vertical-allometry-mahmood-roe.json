@@ -181,7 +181,19 @@
         "code": "# Preclinical-to-Human CL Prediction: Diagnosing Vertical Allometry (b > 1.0)\nsp <- data.frame(\n  species = c('Rat', 'Cyno', 'Dog'),\n  bw_kg   = c(0.25, 5.0, 10.0),\n  cl_mLminKg = c(14, 12, 26),\n  fu      = c(0.060, 0.030, 0.055),\n  mlp_yr  = c(4.68, 22.0, 20.0),\n  brw_kg  = c(0.0018, 0.062, 0.078)\n)\nsp$cl_Lhr <- sp$cl_mLminKg * sp$bw_kg * 60 / 1000\n\n# 1. Simple Allometry\nfit_sa <- lm(log(cl_Lhr) ~ log(bw_kg), data = sp)\nb_exp  <- coef(fit_sa)[2]\ncl_sa_human <- exp(predict(fit_sa, newdata = data.frame(bw_kg = 70)))\n\n# 2. Mahmood Rule of Exponents (b >= 1.0 -> BRW correction)\nfit_brw <- lm(log(cl_Lhr * brw_kg) ~ log(bw_kg), data = sp)\ncl_brw_human <- exp(predict(fit_brw, newdata = data.frame(bw_kg = 70))) / 1.40\n\n# 3. Unbound Simple Allometry (CL_u = CL / fu)\nsp$clu_Lhr <- sp$cl_Lhr / sp$fu\nfit_u <- lm(log(clu_Lhr) ~ log(bw_kg), data = sp)\ncl_u_human <- exp(predict(fit_u, newdata = data.frame(bw_kg = 70))) * 0.015\n\n# 4. Cynomolgus Monkey fu-Corrected Single-Species Scaling (Ward & Smith 2004)\ncl_cyno_sss <- sp$cl_Lhr[2] * (70 / 5.0)^0.75 * (0.015 / 0.030)\n\ncat(sprintf('Allometric Exponent b = %.2f (Vertical Allometry Alert: %s)\\n', b_exp, b_exp >= 1.0))\ncat(sprintf('Simple Allometry: %.1f L/hr (EXCEEDS Human QH ~90 L/hr!)\\n', cl_sa_human))\ncat(sprintf('Mahmood BRW RoE:  %.1f L/hr | Cyno fu-SSS: %.1f L/hr | Unbound Allom: %.1f L/hr\\n',\n            cl_brw_human, cl_cyno_sss, cl_u_human))",
         "purposeZh": "一行命令量化复现 b=1.12 垂直异速偏移警报，并同屏比对 Mahmood BRW 校正、游离异速缩放与食蟹猴 fu 校正单物种缩放结果。"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CRD-410 多物种垂直异速偏移（b > 1.0）Mahmood 脑重校正",
+      "targetHintZh": "输入 Rat=10、Dog=18、Cyno=15 mL/min/kg 触发垂直异速警报与脑重校正。",
+      "params": {
+        "ratCl": 10,
+        "dogCl": 18,
+        "cynoCl": 15,
+        "fuRatio": 1.2,
+        "hepClint": 18,
+        "aoFrac": 0.0
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理迅速剖析出 b = 1.12 垂直异速偏移源于「比格犬高 CYP 清除 + 人血浆高蛋白结合（fu = 0.015）」双重叠加，经 Mahmood BRW 指数法则校正、食蟹猴 fu 校正单物种缩放及人肝细胞 IVIVE 三方互证，将人体预测清除率精准收敛至 10–16 L/hr（较朴素外推下调 12 倍）。项目不仅避开了误杀商业前景与多采 44 kg 冗余 API 的 250 万美元损失，还按 8 L/hr 保守低清除率边界设定了安全 FIH 起始剂量与 120 小时采血窗。",

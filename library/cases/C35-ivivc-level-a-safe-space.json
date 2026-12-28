@@ -164,7 +164,18 @@
         "purposeZh": "基于 IR 单位脉冲响应与 Weibull 体外溶出模型，计算 Fast/Medium/Slow 三档内部 %PE、新商业批 f2 及虚拟 BE 预测比值。",
         "code": "import numpy as np\n\n# 1. Model-independent similarity factor f2 (pH 6.8 dissolution % at 1,2,4,6,8,12h)\nt_diss = np.array([1, 2, 4, 6, 8, 12], dtype=float)\nref_med = np.array([15.0, 28.0, 50.0, 67.0, 79.0, 92.0])   # Medium ER (T80 ~10h)\nnew_site = np.array([10.0, 19.0, 34.0, 49.0, 62.0, 81.0])  # New site (f2 = 43.4 < 50 FAIL)\nf2 = 50.0 * np.log10(100.0 / np.sqrt(1.0 + np.mean((ref_med - new_site)**2)))\n\n# 2. Level A IVIVC Convolution using 1-cmt UIR (Dose=120 mg, CL/F=10 L/h, V/F=40 L)\nt = np.linspace(0, 36, 361)\ndt = t[1] - t[0]\nke = 10.0 / 40.0\nuir = (120.0 / 40.0) * np.exp(-ke * t)  # mg/L per unit absorbed fraction\n\ndef conv_pk(t_scale_hr, beta=1.35):\n    f_abs = 1.0 - np.exp(-(t / t_scale_hr)**beta)\n    input_rate = np.gradient(f_abs, dt)\n    conc = np.convolve(input_rate, uir)[:len(t)] * dt\n    trapz = getattr(np, 'trapezoid', getattr(np, 'trapz', None))\n    return conc.max(), trapz(conc, t)\n\n# Predict Reference (Medium, tau=6.0h) vs New Site (tau=7.2h) -> inside Safe Space!\ncmax_ref, auc_ref = conv_pk(6.0)\ncmax_new, auc_new = conv_pk(7.2)\nprint(f\"f2 = {f2:.1f} (<50 FAIL) | IVIVC Pred GMR: Cmax = {cmax_new/cmax_ref*100:.1f}%, AUC = {auc_new/auc_ref*100:.1f}% (PASS 80-125%)\")"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "NEU-520 ER 缓释片 Level A IVIVC 吸收限速窗口仿真",
+      "targetHintZh": "通过调节表观吸收半衰期对比缓释片溶出变慢对稳态谷浓及峰谷波动的敏感性。",
+      "params": {
+        "dose_mg": 120,
+        "absorptionHalfLife_days": 14,
+        "eliminationHalfLife_days": 2,
+        "paIc90_ngMl": 60,
+        "nDosesBeforeStop": 5
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "溶出相似因子 f2 跌破 50 并不意味着商业化变更判了死刑。依托早年留存的速释（IR）及快、中、慢三档缓释交叉 PK 档案，临床药理与生物药剂学团队迅速建成经内部（≤10%/15%）与独立外部批（≤10%）双重验证的 Level A IVIVC 及 PBBM 溶出安全空间，在 30 天内不仅免除了昂贵的 SUPAC-MR Level 3 人体 BE 试验、避免商业断货，还顺势将质控溶出标准升级为宽裕的临床相关标准（CRDS）。",

@@ -164,7 +164,18 @@
         "purposeZh": "用于对比 600 mg 连续给药、600 mg 21/7 与早期辅助 400 mg 21/7 三个方案的 ANC 最低值（Grade 3/4 粒缺风险）与 Day 14 稳态 ΔΔQTcF 峰值。",
         "code": "$PARAM KA = 0.8, KEL = 0.0165, VF = 650.0, CIRC0 = 4.2, MTT = 108.0, GAMMA = 0.17, SLOPE_ANC = 0.00055, SLOPE_QT = 0.018\n$CMT GUT CENT PROL TR1 TR2 TR3 CIRC\n$MAIN\nPROL_0 = CIRC0; TR1_0 = CIRC0; TR2_0 = CIRC0; TR3_0 = CIRC0; CIRC_0 = CIRC0;\n$ODE\ndouble KTR      = 4.0 / MTT; // MTT = 108 h (4.5 days)\ndouble CONC_ODE = (CENT / VF) * 1000.0; // ng/mL (t1/2 ~ 42 h)\ndouble EDRUG    = SLOPE_ANC * CONC_ODE;\nif (EDRUG > 0.98) EDRUG = 0.98;\ndouble FB       = pow(CIRC0 / (CIRC + 1e-4), GAMMA);\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - KEL * CENT;\ndxdt_PROL =  KTR * PROL * (1.0 - EDRUG) * FB - KTR * PROL;\ndxdt_TR1  =  KTR * (PROL - TR1);\ndxdt_TR2  =  KTR * (TR1  - TR2);\ndxdt_TR3  =  KTR * (TR2  - TR3);\ndxdt_CIRC =  KTR * (TR3  - CIRC);\n$TABLE\ndouble CONC      = (CENT / VF) * 1000.0;\ndouble DDQTCF_MS = SLOPE_QT * CONC; // Peak at Cycle 1 Day 14-21; washes out ~94% during 7d holiday\n$CAPTURE CONC DDQTCF_MS"
       }
-    ]
+    ],
+    "simulatorPreset": {
+      "labelZh": "CYC-600 间歇给药假期与肿瘤再增殖速率平衡（TGI-OS）",
+      "targetHintZh": "调整净杀伤速率与耐药逃逸参数，评估间歇假期在保疗效与减骨髓毒性间的平衡点。",
+      "params": {
+        "baselineTumor_mm": 55,
+        "growthRateKg_perWeek": 0.035,
+        "killRateKd_perWeek": 0.14,
+        "resistanceLambda_perWeek": 0.06,
+        "controlKg_perWeek": 0.05
+      }
+    }
   },
   "act4Resolution": {
     "executiveSummaryZh": "临床药理团队凭借 Friberg 骨髓抑制模型、C-QTc 洗脱模型与慢增殖 TGI 模型的三联仿真，精准制定出“晚期 600 mg 21/7 + 3 年早期辅助前瞻优化 400 mg 21/7 + 基线/C1D14 ECG 安全护栏”的差异化节拍战略，完美通过 FDA EOP2 并最大化双适应症临床与商业成功率。",

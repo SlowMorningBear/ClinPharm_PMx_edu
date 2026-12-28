@@ -11,6 +11,8 @@ import {
 import type { DevelopmentPhase } from '@library/schema/schemas';
 import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
+import { CompetencyRadarPanel } from '@web/components/CompetencyRadarPanel';
+import type { LearningProfile } from '@web/utils/learningProfile';
 
 const PHASES: DevelopmentPhase[] = [
   'Pre-IND / FIH',
@@ -23,6 +25,9 @@ const PHASES: DevelopmentPhase[] = [
 
 interface LifecycleMapViewProps {
   completedCaseIds: string[];
+  profile: LearningProfile;
+  onImportProfile: (next: LearningProfile) => void;
+  onOpenCase: (caseId: string, act?: number) => void;
   onOpenCatalog: (opts?: { track?: TrackId | 'ALL'; phase?: DevelopmentPhase | 'ALL' }) => void;
   onLaunchCampaign: () => void;
   onNavigateTab: (tab: 'map' | 'catalog' | 'campaign' | 'studio' | 'sandbox' | 'vault') => void;
@@ -30,6 +35,9 @@ interface LifecycleMapViewProps {
 
 export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   completedCaseIds,
+  profile,
+  onImportProfile,
+  onOpenCase,
   onOpenCatalog,
   onLaunchCampaign,
   onNavigateTab,
@@ -172,7 +180,16 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
         </div>
       </section>
 
-      {/* Nine Curated Learning Tracks — Calm Editorial Grid */}
+      {/* Personal 6-Dimension Competency Radar & Wrong-Answer Notebook */}
+      <CompetencyRadarPanel
+        profile={profile}
+        onImportProfile={onImportProfile}
+        onOpenCase={onOpenCase}
+        onOpenTrack={(trackId) => onOpenCatalog({ track: trackId, phase: 'ALL' })}
+        onLaunchCampaign={onLaunchCampaign}
+      />
+
+      {/* Twelve Curated Learning Tracks — Calm Editorial Grid */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>

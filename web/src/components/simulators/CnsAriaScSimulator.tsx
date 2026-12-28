@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   CartesianGrid,
   Legend,
@@ -22,7 +23,8 @@ const DEFAULT_CNS: CnsAriaInput = {
 };
 
 export const CnsAriaScSimulator: React.FC = () => {
-  const [inp, setInp] = useState<CnsAriaInput>(DEFAULT_CNS);
+  const preset = useSimulatorPreset();
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_CNS));
   const res = useMemo(() => simulateCnsAriaScBridge(inp), [inp]);
 
   return (
