@@ -6,7 +6,9 @@ import {
   FolderKanban,
   Gamepad2,
   GraduationCap,
+  Moon,
   ShieldCheck,
+  Sun,
 } from 'lucide-react';
 import type { DevelopmentPhase } from '@library/schema/schemas';
 import { LIBRARY_COUNTS } from './data/libraryMeta';
@@ -28,12 +30,14 @@ const KnowledgeVaultView = lazy(() =>
 );
 
 type NavTab = 'map' | 'catalog' | 'campaign' | 'studio' | 'sandbox' | 'vault';
+type ThemeMode = 'light' | 'dark';
 
 const STORAGE_KEY = 'pmx_edu_completed_cases_v1';
+const THEME_KEY = 'pmx_edu_theme_v1';
 
 const LazyFallback: React.FC = () => (
-  <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
-    正在按需加载模块数据与交互定量引擎...
+  <div className="flex min-h-[280px] items-center justify-center rounded-3xl border border-[#dadce0] bg-white p-10 text-sm font-medium text-[#5f6368]">
+    正在按需加载模块数据与定量计算引擎...
   </div>
 );
 
@@ -43,6 +47,25 @@ export const App: React.FC = () => {
   const [catalogInitTrack, setCatalogInitTrack] = useState<TrackId | 'ALL'>('ALL');
   const [catalogInitPhase, setCatalogInitPhase] = useState<DevelopmentPhase | 'ALL'>('ALL');
   const [catalogKey, setCatalogKey] = useState<number>(0);
+
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#131314' : '#ffffff');
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   const [completedCaseIds, setCompletedCaseIds] = useState<string[]>(() => {
     try {
@@ -82,74 +105,87 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Sticky Executive Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#f8f9fa] text-[#1f1f1f]">
+      {/* Google Workspace / Material 3 Top App Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#dadce0] bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <button
             onClick={() => setTab('map')}
-            className="flex items-center gap-2.5 text-left"
+            className="group flex items-center gap-3 text-left"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pharma-700 to-pharma-950 font-mono text-sm font-bold text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1a73e8] font-display text-xs font-bold tracking-tight text-white shadow-sm transition group-hover:bg-[#1557b0]">
               PMx
             </div>
             <div>
-              <div className="flex items-center gap-1.5 text-sm font-bold tracking-tight text-slate-900">
+              <div className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight text-[#1f1f1f]">
                 PMx_edu
-                <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                  VERIFIED
+                <span className="rounded-full bg-[#e6f4ea] px-2 py-0.5 text-[10px] font-medium text-[#137333]">
+                  Verified
                 </span>
               </div>
-              <div className="text-[11px] text-slate-500">
-                US Pharma Clinical Pharmacology & Pharmacometrics
+              <div className="text-[11px] text-[#5f6368]">
+                Clinical Pharmacology & Pharmacometrics
               </div>
             </div>
           </button>
 
-          <nav className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1">
-            <NavButton
-              active={tab === 'map'}
-              onClick={() => setTab('map')}
-              icon={Compass}
-              label="总览首页"
-            />
-            <NavButton
-              active={tab === 'catalog'}
-              onClick={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
-              icon={FolderKanban}
-              label={`分类案例库 (${LIBRARY_COUNTS.cases})`}
-            />
-            <NavButton
-              active={tab === 'campaign'}
-              onClick={() => setTab('campaign')}
-              icon={Gamepad2}
-              label="定量模拟盘"
-              accent
-            />
-            <NavButton
-              active={tab === 'studio'}
-              onClick={() => setTab('studio')}
-              icon={GraduationCap}
-              label={`实战工坊 (${activeCaseId})`}
-            />
-            <NavButton
-              active={tab === 'sandbox'}
-              onClick={() => setTab('sandbox')}
-              icon={FlaskConical}
-              label="定量实验室"
-            />
-            <NavButton
-              active={tab === 'vault'}
-              onClick={() => setTab('vault')}
-              icon={BookMarked}
-              label="法规档案库"
-            />
-          </nav>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <nav className="flex flex-wrap items-center gap-1" aria-label="Primary Navigation">
+              <NavButton
+                active={tab === 'map'}
+                onClick={() => setTab('map')}
+                icon={Compass}
+                label="概览"
+              />
+              <NavButton
+                active={tab === 'catalog'}
+                onClick={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
+                icon={FolderKanban}
+                label={`分类案例库 (${LIBRARY_COUNTS.cases})`}
+              />
+              <NavButton
+                active={tab === 'campaign'}
+                onClick={() => setTab('campaign')}
+                icon={Gamepad2}
+                label="定量模拟盘"
+              />
+              <NavButton
+                active={tab === 'studio'}
+                onClick={() => setTab('studio')}
+                icon={GraduationCap}
+                label={`实战工坊 (${activeCaseId})`}
+              />
+              <NavButton
+                active={tab === 'sandbox'}
+                onClick={() => setTab('sandbox')}
+                icon={FlaskConical}
+                label="定量实验室"
+              />
+              <NavButton
+                active={tab === 'vault'}
+                onClick={() => setTab('vault')}
+                icon={BookMarked}
+                label="法规档案库"
+              />
+            </nav>
+
+            <div className="mx-1 hidden h-5 w-px bg-[#dadce0] sm:block" />
+
+            <button
+              type="button"
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              title={theme === 'light' ? '切换深色主题 (Material Dark)' : '切换浅色主题 (Material Light)'}
+              aria-label="Toggle color theme"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#444746] transition hover:bg-[#f0f4f9]"
+            >
+              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-9">
         {tab === 'map' && (
           <LifecycleMapView
             completedCaseIds={completedCaseIds}
@@ -183,16 +219,16 @@ export const App: React.FC = () => {
         </Suspense>
       </main>
 
-      <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <div className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-600" />
+      <footer className="mt-16 border-t border-[#dadce0] bg-white py-6 text-xs text-[#5f6368]">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="inline-flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-[#137333]" />
             <span>
-              PMx_edu — 本地权威知识库驱动 · {LIBRARY_COUNTS.auditEntries} 项独立核查记录保障（仅供临床药理教学与培训）
+              PMx_edu · 本地权威知识库驱动 · {LIBRARY_COUNTS.auditEntries} 项独立核查记录保障（仅供临床药理教学与培训）
             </span>
           </div>
-          <span className="font-mono text-[11px] text-slate-400">
-            Waves 1–11 Complete ({LIBRARY_COUNTS.cases} Cases · 32 Simulators · War Room v4.0 · {LIBRARY_COUNTS.guidances} Guidances)
+          <span className="font-mono text-[11px] text-[#5f6368]">
+            v8.0 · {LIBRARY_COUNTS.cases} Cases · 36 Simulators · War Room v4.0 · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
           </span>
         </div>
       </footer>
@@ -205,21 +241,16 @@ const NavButton: React.FC<{
   onClick: () => void;
   icon: React.FC<{ className?: string }>;
   label: string;
-  accent?: boolean;
-}> = ({ active, onClick, icon: Icon, label, accent }) => (
+}> = ({ active, onClick, icon: Icon, label }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
       active
-        ? accent
-          ? 'bg-slate-900 text-amber-300 shadow-sm'
-          : 'bg-white text-pharma-800 shadow-sm'
-        : accent
-        ? 'text-amber-900 bg-amber-100/70 hover:bg-amber-200/70'
-        : 'text-slate-600 hover:text-slate-900'
+        ? 'bg-[#d3e3fd] text-[#041e49]'
+        : 'text-[#444746] hover:bg-[#f0f4f9] hover:text-[#1f1f1f]'
     }`}
   >
-    <Icon className="h-3.5 w-3.5" />
+    <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#0b57d0]' : 'text-[#5f6368]'}`} />
     <span>{label}</span>
   </button>
 );

@@ -52,15 +52,19 @@ const SIM_CARDS: Array<{
   { type: 'pbpk_tdi_autoinduction', caseId: 'C62', category: 'SAFETY_IMMUNO', titleZh: '肝肠动态 PBPK：CYP3A4 时间依赖灭活（TDI）与自诱导洗脱', modality: 'Small Molecule', descZh: '24 天耦合 RK4 ODE 求解肝/肠 CYP3A4 酶周转、TDI 停药 72h 残余抑制与先抑后诱净效应。' },
   { type: 'joint_biomarker_survival', caseId: 'C63', category: 'ONC_DOSE', titleZh: '纵横联合模型（M-蛋白 → OS）与永生时间偏倚破局', modality: 'mAb', descZh: '同步拟合纵向 M-蛋白轨迹与总生存风险，直观暴露朴素应答者分析的永生时间偏倚夸大。' },
   { type: 'local_pbbm_ivpt', caseId: 'C64', category: 'BRIDGE_BIOPHARM', titleZh: '局部皮肤 PBPK 与离体透皮（IVPT）虚拟生物等效（VBE）', modality: 'Small Molecule', descZh: '对标 FDA GDUFA 双氯芬酸凝胶先例，测算 Q3 黏度/活度与供体变异对真皮层 AUC 90% CI 影响。' },
+  { type: 'mcp_mod_dose_finding', caseId: 'C65', category: 'CNS_ID_CRAFT', titleZh: 'MCP-Mod Phase 2 剂量探索（FDA Fit-for-Purpose）', modality: 'Small Molecule', descZh: '实时演练 Bretz 2005 多重对比 t 检验与模型平均 MED 插值，直击伞形折返与低功效陷阱。' },
+  { type: 'neonatal_ontogeny_pbpk', caseId: 'C66', category: 'BRIDGE_BIOPHARM', titleZh: '新生儿与婴幼儿发育成熟度（Rhodin GFR + CYP3A4）定标', modality: 'Small Molecule', descZh: '对比朴素 WT^0.75 与 PMA 成熟度模型，防止早产儿 2.5–4.5× 清除率高估引发中毒。' },
+  { type: 'vaccine_immune_persistence', caseId: 'C67', category: 'SAFETY_IMMUNO', titleZh: '疫苗体液免疫衰减（SLPC/LLPC）与 Khoury CoP 加强针优化', modality: 'mAb', descZh: '模拟短/长寿浆细胞双指数衰减、变异株逃逸折损与防症状/防重症双阈值分化规律。' },
+  { type: 'pulmonary_oip_pbbm', caseId: 'C68', category: 'BRIDGE_BIOPHARM', titleZh: '经口吸入（OIP/DPI）区域肺部沉积、MCC 与活性炭阻断 PBBM', modality: 'Small Molecule', descZh: '6 室耦合 RK4 模拟 MMAD/PIFR 区域沉积、肺泡 vs 气道 MCC 溶出竞争与 Charcoal-Block 血浆 PK。' },
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (32)' },
+  { id: 'ALL', label: '全部模拟器 (36)' },
   { id: 'FIH_NOVEL', label: 'FIH 与前沿模态 (5)' },
   { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/联合OS (6)' },
-  { id: 'BRIDGE_BIOPHARM', label: '桥接、制剂与局部 VBE (6)' },
-  { id: 'SAFETY_IMMUNO', label: 'DDI/TDI-PBPK、安全与 FcRn (7)' },
-  { id: 'CNS_ID_CRAFT', label: 'GOF/FFEM、MBMA/FIM 与核心 PMx (8)' },
+  { id: 'BRIDGE_BIOPHARM', label: '桥接、发育、吸入与局部 VBE (8)' },
+  { id: 'SAFETY_IMMUNO', label: 'DDI/TDI-PBPK、安全与疫苗免疫 (8)' },
+  { id: 'CNS_ID_CRAFT', label: 'MCP-Mod、GOF/FFEM、MBMA 与核心 PMx (9)' },
 ];
 
 export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> = ({
@@ -79,22 +83,22 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pharma-700">
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1967d2]">
             <FlaskConical className="h-4 w-4" />
             Quantitative Pharmacology Interactive Sandbox
           </div>
-          <h1 className="mt-1 text-xl font-bold text-slate-900">
-            定量药理与药代动力学交互模拟实验室（32 套双语言校验引擎）
+          <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
+            定量药理与药代动力学交互模拟实验室（36 套双语言校验引擎）
           </h1>
-          <p className="mt-1 text-xs text-slate-500">
-            按专题筛选并自由调节分子与临床参数，实时观察 PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS、局部皮肤 IVPT-VBE、MBMA、Friberg、FIM 与 RTTE 的动态响应。
+          <p className="mt-1 text-xs text-[#5f6368]">
+            按专题筛选并自由调节分子与临床参数，实时观察 MCP-Mod、新生儿成熟度 PBPK、疫苗 CoP 衰减、经口吸入肺部 PBBM、PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS 与局部皮肤 IVPT-VBE 的动态响应。
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
-          <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          64 项 Python ↔ TypeScript 数学交叉校验（32/32 引擎）+ 45 项单元与因果推理测试 100% 通过
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
+          <ShieldCheck className="h-4 w-4 text-[#137333]" />
+          75 项 Python ↔ TypeScript 校验（36/36 引擎）· 49 项 Vitest 全通过
         </div>
       </div>
 
@@ -103,10 +107,10 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
           <button
             key={c.id}
             onClick={() => setCat(c.id)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
               cat === c.id
-                ? 'bg-pharma-700 text-white shadow-sm'
-                : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
+                ? 'bg-[#d3e3fd] text-[#041e49]'
+                : 'border border-[#dadce0] bg-white text-[#444746] hover:bg-[#f0f4f9]'
             }`}
           >
             {c.label}
@@ -114,39 +118,39 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
         ))}
       </div>
 
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {visibleCards.map((card) => {
           const isSel = card.type === active;
           return (
             <button
               key={card.type}
               onClick={() => setActive(card.type)}
-              className={`rounded-xl border p-3.5 text-left transition ${
+              className={`rounded-2xl border p-4 text-left transition ${
                 isSel
-                  ? 'border-pharma-600 bg-pharma-50/70 ring-2 ring-pharma-500/20'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-[#1a73e8] bg-[#e8f0fe]/60 shadow-sm'
+                  : 'border-[#dadce0] bg-white hover:border-[#a8c7fa] hover:shadow-m3-1'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold text-pharma-700">
+                <span className="font-mono text-[11px] font-semibold text-[#1967d2]">
                   {card.caseId}
                 </span>
                 <ModalityPill modality={card.modality} />
               </div>
-              <div className="mt-1.5 text-xs font-bold text-slate-900">{card.titleZh}</div>
-              <p className="mt-1 line-clamp-2 text-[11px] text-slate-500">{card.descZh}</p>
+              <div className="mt-2 text-xs font-semibold text-[#1f1f1f]">{card.titleZh}</div>
+              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#5f6368]">{card.descZh}</p>
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-slate-900">{current.titleZh}</h2>
+          <h2 className="font-display text-base font-semibold text-[#1f1f1f]">{current.titleZh}</h2>
           {linkedCase && (
             <button
               onClick={() => onOpenCase(linkedCase.id)}
-              className="inline-flex items-center gap-1 rounded-lg bg-pharma-50 px-3 py-1.5 text-xs font-semibold text-pharma-700 ring-1 ring-pharma-200 hover:bg-pharma-100"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f0fe] px-4 py-1.5 text-xs font-medium text-[#1967d2] transition hover:bg-[#d3e3fd]"
             >
               进入完整实战案例 {linkedCase.id}
               <ArrowRight className="h-3.5 w-3.5" />

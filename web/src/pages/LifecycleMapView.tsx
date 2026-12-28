@@ -2,13 +2,11 @@ import React from 'react';
 import {
   ArrowRight,
   BookMarked,
-  Dices,
   FlaskConical,
   FolderKanban,
   Gamepad2,
   Layers,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import type { DevelopmentPhase } from '@library/schema/schemas';
 import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
@@ -39,133 +37,155 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   const progressPct = Math.round((completedCaseIds.length / Math.max(LIBRARY_COUNTS.cases, 1)) * 100);
 
   return (
-    <div className="space-y-8">
-      {/* Executive Hero Banner — Clean Overview without 18-card clutter */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-pharma-950 via-pharma-900 to-slate-900 p-6 text-white shadow-lg sm:p-8">
-        <div className="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-3 lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-sky-200 ring-1 ring-white/15">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
-              US Pharma Clinical Pharmacology & Pharmacometrics Executive Studio
+    <div className="space-y-10">
+      {/* Google Material Design 3 Editorial Light Hero — Calm, Airy, Authoritative */}
+      <section className="rounded-[28px] border border-[#dadce0] bg-[#f0f4f9] p-7 sm:p-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#1967d2] shadow-sm ring-1 ring-[#dadce0]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#137333]" />
+              US Pharma Clinical Pharmacology & Pharmacometrics Studio
             </div>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              从 Pre-IND 到 FDA Filing：美国药企临床药理与定量药理实战平台
+
+            <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight text-[#1f1f1f] sm:text-[34px] sm:leading-[1.2]">
+              从 Pre-IND 到 FDA Filing：
+              <br className="hidden sm:block" />
+              美国药企临床药理与定量药理实战平台
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-slate-200">
-              整合 <strong>{LIBRARY_COUNTS.cases} 个分类分级旗舰实战案例</strong>、<strong>32 套双重数学校验交互模拟器</strong>、
-              <strong>{LIBRARY_COUNTS.guidances} 份权威 FDA/ICH 指南与 {LIBRARY_COUNTS.precedents} 项真实审评先例</strong>，以及深度升级的 <strong>9 原型 × 8 阶段新药研发定量模拟盘（War Room v4.0）</strong>——从专题研学到真实随机资产跨部门推演一站贯通。
+
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-[#444746]">
+              整合 <strong className="font-semibold text-[#1f1f1f]">{LIBRARY_COUNTS.cases} 个分类分级旗舰实战案例</strong>、
+              <strong className="font-semibold text-[#1f1f1f]">36 套双重数学校验交互模拟器</strong>、
+              <strong className="font-semibold text-[#1f1f1f]">
+                {LIBRARY_COUNTS.guidances} 份权威 FDA/ICH 指南与 {LIBRARY_COUNTS.precedents} 项真实审评先例
+              </strong>
+              ，以及 <strong className="font-semibold text-[#1f1f1f]">9 原型 × 8 阶段新药研发定量模拟盘（War Room v4.0）</strong>——从专题研学到跨部门定量推演一站贯通。
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+
+            {/* Google Material 3 Pill Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 onClick={onLaunchCampaign}
-                className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-amber-300"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1a73e8] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#1557b0] hover:shadow-md"
               >
                 <Gamepad2 className="h-4 w-4" />
-                启动新药研发模拟盘（War Room）
+                启动新药研发模拟盘
               </button>
               <button
                 onClick={() => onOpenCatalog({ track: 'ALL', phase: 'ALL' })}
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-full bg-[#d3e3fd] px-5 py-2.5 text-sm font-medium text-[#041e49] transition hover:bg-[#c2d8fc]"
               >
-                <FolderKanban className="h-4 w-4" />
-                浏览分类实战案例库 ({LIBRARY_COUNTS.cases})
+                <FolderKanban className="h-4 w-4 text-[#0b57d0]" />
+                浏览分类案例库 ({LIBRARY_COUNTS.cases})
               </button>
               <button
                 onClick={() => onNavigateTab('sandbox')}
-                className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-full border border-[#dadce0] bg-white px-5 py-2.5 text-sm font-medium text-[#1f1f1f] transition hover:bg-[#f8f9fa]"
               >
-                <FlaskConical className="h-4 w-4 text-sky-300" />
-                定量实验室 (32 引擎)
+                <FlaskConical className="h-4 w-4 text-[#1967d2]" />
+                定量实验室 (36 引擎)
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:col-span-4">
-            <StatTile label="分类旗舰案例" value={`${LIBRARY_COUNTS.cases}`} sub="9 大路线 · 全 7 模态" />
-            <StatTile label="FDA / ICH 权威指南" value={`${LIBRARY_COUNTS.guidances}`} sub="同步至 2026 最新稿" />
-            <StatTile label="真实 FDA 审评先例" value={`${LIBRARY_COUNTS.precedents}`} sub="含 NDA/BLA 与 ODAC" />
-            <StatTile label="跨部门实战剧本" value={`${LIBRARY_COUNTS.playbooks}`} sub="6 大核心职能部门" />
+          {/* Clean Google Cloud-style Flat Metric Tiles */}
+          <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
+            <StatTile label="分类旗舰案例" value={`${LIBRARY_COUNTS.cases}`} sub="9 大路线 · 全 7 模态" accent="text-[#1a73e8]" />
+            <StatTile label="双语言校验引擎" value="36" sub="75 项 Python 交叉校验" accent="text-[#007b83]" />
+            <StatTile label="FDA / ICH 指南" value={`${LIBRARY_COUNTS.guidances}`} sub="0 死链实时核验" accent="text-[#137333]" />
+            <StatTile label="真实审评先例" value={`${LIBRARY_COUNTS.precedents}`} sub={`${LIBRARY_COUNTS.playbooks} 大职能协作剧本`} accent="text-[#7627bb]" />
           </div>
         </div>
 
-        {/* Learning progress bar */}
-        <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs">
-          <div className="flex items-center gap-2 text-slate-300">
-            <Sparkles className="h-4 w-4 text-amber-300" />
-            整体课程掌握进度：已完成{' '}
-            <strong className="text-white">
-              {completedCaseIds.length} / {LIBRARY_COUNTS.cases}
-            </strong>{' '}
-            个旗舰案例 ({progressPct}%)
+        {/* Clean Minimal Progress Bar */}
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#dadce0] pt-4 text-xs text-[#444746]">
+          <div className="flex items-center gap-2">
+            <span>整体课程掌握进度</span>
+            <span className="font-mono font-semibold text-[#1f1f1f]">
+              {completedCaseIds.length} / {LIBRARY_COUNTS.cases} ({progressPct}%)
+            </span>
           </div>
-          <div className="h-2 w-full max-w-xs overflow-hidden rounded-full bg-white/15">
+          <div className="h-2 w-full max-w-xs overflow-hidden rounded-full bg-[#dadce0]/80">
             <div
-              className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+              className="h-full rounded-full bg-[#1a73e8] transition-all duration-500"
               style={{ width: `${progressPct}%` }}
             />
           </div>
         </div>
       </section>
 
-      {/* Flagship Spotlight: Interactive Quantitative Campaign Simulator ("模拟盘") */}
-      <section className="rounded-2xl border border-amber-200 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-md">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-2.5 lg:col-span-8">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold text-amber-300 ring-1 ring-amber-400/30">
-              <Dices className="h-3.5 w-3.5" />
-              WAR ROOM v4.0 · 9 大竞品原型 · 8 阶段全链路因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
+      {/* Google Cloud / Vertex AI-Style Elevated Feature Card for War Room v4.0 */}
+      <section className="rounded-[24px] border border-[#dadce0] border-l-4 border-l-[#1a73e8] bg-white p-6 shadow-m3-1 sm:p-7">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-3 lg:col-span-9">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f0fe] px-3 py-1 text-[11px] font-semibold text-[#1967d2]">
+                War Room v4.0
+              </span>
+              <span className="text-xs font-medium text-[#5f6368]">
+                9 大市场竞品原型 · 8 阶段全链路因果叠加 · PMx 诊断/CTS · USPI 标审 · 双管线组合博弈
+              </span>
             </div>
-            <h2 className="text-xl font-bold tracking-tight">
-              新药研发定量模拟盘 v4.0（Causal + PMx Diagnostics + USPI Redline War Room）
+
+            <h2 className="font-display text-xl font-semibold tracking-tight text-[#1f1f1f]">
+              新药研发定量模拟盘（Causal + PMx Diagnostics + USPI Redline War Room）
             </h2>
-            <p className="text-xs leading-relaxed text-slate-300">
-              覆盖全部 7 大模态与肿瘤/自免/CNS/心代/抗感染 <strong>9 大竞品原型</strong>（支持双管线组合模式 & 战报 JSON 导入导出）：多物种 PK ↔ GLP TK ↔ SAD/MAD + Backfill ↔ <strong>PopPK 诊断工坊（κ · η/ε-Shrinkage · NPDE · Beal M3）</strong> ↔ 跨部门危机 ↔ <strong>虚拟 Ph3 CTS 贝叶斯确信度</strong> ↔ <strong>48h FDA IR + USPI 标审红线挑错</strong>！
+
+            <p className="text-[13.5px] leading-relaxed text-[#444746]">
+              覆盖全 7 大模态与肿瘤/自免/CNS/心代/抗感染 9 大原型（支持双管线组合模式与战报 JSON 导出导入）：多物种 PK → GLP TK → SAD/MAD + Backfill → PopPK 诊断工坊（条件数 κ · η/ε-Shrinkage · NPDE · Beal M3）→ 跨部门危机 → 虚拟 Ph3 CTS 贝叶斯确信度 → 48h FDA IR 与 USPI 标审红线挑错。
             </p>
-            <div className="grid gap-2 pt-1 text-[11px] text-slate-200 sm:grid-cols-3">
-              <div className="rounded-xl bg-white/5 p-2.5 ring-1 ring-white/10">
-                <strong className="text-amber-300">① 新队列 PopPK 失配</strong>
-                <div className="mt-0.5 text-slate-300">实时检视 DV vs PRED 与 CWRES 残差，排查剂型/食物/酶抑制/CRO 偏倚并观察 ΔOFV 暴跌！</div>
+
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5">
+                <div className="text-xs font-semibold text-[#1f1f1f]">01 · 新队列 PopPK 失配诊断</div>
+                <p className="mt-1 text-xs leading-relaxed text-[#5f6368]">
+                  检视 DV vs PRED 与 CWRES 残差，排查剂型/食物/酶抑/CRO 偏倚并观察 ΔOFV 跃降。
+                </p>
               </div>
-              <div className="rounded-xl bg-white/5 p-2.5 ring-1 ring-white/10">
-                <strong className="text-amber-300">② CMC 突停 FFP 剂型</strong>
-                <div className="mt-0.5 text-slate-300">库存告急被迫切商业片，权衡 rBA+PopPK 池化、盲换风险与重产停摆！</div>
+              <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5">
+                <div className="text-xs font-semibold text-[#1f1f1f]">02 · CMC 剂型切换与桥接</div>
+                <p className="mt-1 text-xs leading-relaxed text-[#5f6368]">
+                  FFP 库存告急切商业片，定量权衡 rBA + PopPK 池化、盲换暴露偏移与重产延期。
+                </p>
               </div>
-              <div className="rounded-xl bg-white/5 p-2.5 ring-1 ring-white/10">
-                <strong className="text-amber-300">③ ClinOps 放宽采血窗</strong>
-                <div className="mt-0.5 text-slate-300">蒙特卡洛仿真 Actual Time vs Nominal Time 对 Cmax 偏倚与 η-Shrinkage 的真实冲击！</div>
+              <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5">
+                <div className="text-xs font-semibold text-[#1f1f1f]">03 · 采血容差与 USPI 红线</div>
+                <p className="mt-1 text-xs leading-relaxed text-[#5f6368]">
+                  评估 Actual vs Nominal 时间对 Cmax/Shrinkage 的影响，并在终局逐条审核 USPI 草案。
+                </p>
               </div>
             </div>
           </div>
-          <div className="flex flex-col justify-center gap-2.5 lg:col-span-4">
+
+          <div className="flex flex-col justify-center gap-2.5 lg:col-span-3">
             <button
               onClick={onLaunchCampaign}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow transition hover:bg-amber-300"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1a73e8] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#1557b0] hover:shadow-md"
             >
-              <Gamepad2 className="h-4 w-4" />
-              立即进入定量模拟盘
+              立即进入模拟盘
               <ArrowRight className="h-4 w-4" />
             </button>
-            <div className="text-center text-[11px] text-slate-400">
-              支持自由切换随机种子 · 终局揭晓隐藏真值与 FDA 多学科审评成绩单
+            <div className="text-center text-[11px] text-[#5f6368]">
+              支持自定义随机种子 · 终局揭晓隐藏真值与多学科成绩单
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4 Curated Learning Tracks (Clean Categorized Entry — NO 18-card wall!) */}
+      {/* Nine Curated Learning Tracks — Calm Editorial Grid */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-slate-900">
-              九大核心专题学习路线（点击路线进入对应分类案例目录）
+            <h2 className="font-display text-lg font-semibold text-[#1f1f1f]">
+              九大核心专题学习路线
             </h2>
-            <p className="text-xs text-slate-500">
-              全部 {LIBRARY_COUNTS.cases} 个实战案例按专业模块整合至九大专题（含 Track 9 核心 PMx 建模大师课 10 讲），保持母页清爽高效，方便按需精准研学。
+            <p className="mt-0.5 text-xs text-[#5f6368]">
+              全部 {LIBRARY_COUNTS.cases} 个实战案例按专业模块整合至九大专题（含 Track 9 核心 PMx 建模大师课 11 讲），点击任意专题进入分类目录。
             </p>
           </div>
           <button
             onClick={() => onOpenCatalog({ track: 'ALL', phase: 'ALL' })}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-700 hover:text-pharma-900"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-[#1967d2] transition hover:bg-[#e8f0fe]"
           >
             查看全部 {LIBRARY_COUNTS.cases} 课分类目录
             <ArrowRight className="h-3.5 w-3.5" />
@@ -183,50 +203,48 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => e.key === 'Enter' && onOpenCatalog({ track: track.id, phase: 'ALL' })}
-                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-pharma-300 hover:shadow-md"
+                className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[#dadce0] bg-white p-5 transition duration-200 hover:border-[#a8c7fa] hover:shadow-m3-2"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${track.badgeColor}`}
-                    >
+                    <span className={`rounded-full px-3 py-0.5 text-[11px] font-medium ${track.badgeColor}`}>
                       {track.shortTitleZh}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-slate-500">
-                      {done}/{track.caseIds.length} 已完成
+                    <span className="font-mono text-xs text-[#5f6368]">
+                      {done}/{track.caseIds.length}
                     </span>
                   </div>
-                  <h3 className="mt-2.5 text-base font-bold text-slate-900 group-hover:text-pharma-700">
+                  <h3 className="mt-3 font-display text-[15px] font-semibold leading-snug text-[#1f1f1f] transition group-hover:text-[#1967d2]">
                     {track.titleZh}
                   </h3>
-                  <p className="mt-0.5 font-mono text-[11px] text-slate-400">{track.titleEn}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{track.descriptionZh}</p>
+                  <p className="mt-1 font-mono text-[11px] text-[#5f6368]">{track.titleEn}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#444746]">{track.descriptionZh}</p>
                 </div>
 
-                <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
+                <div className="mt-4 space-y-2.5 border-t border-[#e8eaed] pt-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
                       {track.caseIds.map((id) => (
                         <span
                           key={id}
-                          className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                          className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-medium ${
                             completedCaseIds.includes(id)
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-slate-100 text-slate-700'
+                              ? 'bg-[#e6f4ea] text-[#137333]'
+                              : 'bg-[#f0f4f9] text-[#444746]'
                           }`}
                         >
                           {id}
                         </span>
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-700 group-hover:translate-x-0.5 transition">
-                      进入该路线
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#1967d2] transition group-hover:translate-x-0.5">
+                      进入路线
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-[#e8eaed]">
                     <div
-                      className="h-full rounded-full bg-pharma-600 transition-all"
+                      className="h-full rounded-full bg-[#1a73e8] transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -237,41 +255,41 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
         </div>
       </section>
 
-      {/* Compact Drug Development Lifecycle Quick Jump */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      {/* Drug Development Lifecycle Quick Navigation */}
+      <section className="rounded-[24px] border border-[#dadce0] bg-white p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-pharma-600" />
-            <h2 className="text-sm font-bold text-slate-900">
-              按新药研发全生命周期快速直达（点击阶段跳转对应分类目录）
+            <Layers className="h-4 w-4 text-[#1967d2]" />
+            <h2 className="font-display text-sm font-semibold text-[#1f1f1f]">
+              按新药研发全生命周期快速直达
             </h2>
           </div>
           <button
             onClick={() => onNavigateTab('vault')}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-pharma-700"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-[#1967d2] transition hover:bg-[#e8f0fe]"
           >
             <BookMarked className="h-3.5 w-3.5" />
-            查阅 {LIBRARY_COUNTS.guidances} 份 FDA/ICH 指南与 {LIBRARY_COUNTS.precedents} 项真品先例
+            查阅 {LIBRARY_COUNTS.guidances} 份 FDA/ICH 指南与 {LIBRARY_COUNTS.precedents} 项先例
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {PHASES.map((phase, idx) => {
             const count = CASE_SUMMARIES.filter((c) => c.phases.includes(phase)).length;
             return (
               <button
                 key={phase}
                 onClick={() => onOpenCatalog({ track: 'ALL', phase })}
-                className="group flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-left transition hover:border-pharma-400 hover:bg-pharma-50/50"
+                className="group flex flex-col items-start rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5 text-left transition hover:border-[#a8c7fa] hover:bg-[#e8f0fe]/50"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#5f6368]">
                   Stage 0{idx + 1}
                 </span>
-                <span className="mt-0.5 text-xs font-bold text-slate-800 group-hover:text-pharma-800">
+                <span className="mt-1 text-xs font-semibold text-[#1f1f1f] group-hover:text-[#1967d2]">
                   {phase}
                 </span>
-                <span className="mt-1.5 inline-flex items-center rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 ring-1 ring-slate-200">
-                  {count} 个实战案例 →
+                <span className="mt-2 inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#444746] ring-1 ring-[#dadce0]">
+                  {count} 案例
                 </span>
               </button>
             );
@@ -282,10 +300,17 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   );
 };
 
-const StatTile: React.FC<{ label: string; value: string; sub: string }> = ({ label, value, sub }) => (
-  <div className="rounded-xl bg-white/10 p-3.5 ring-1 ring-white/15 backdrop-blur-sm">
-    <div className="text-[11px] font-medium text-sky-200">{label}</div>
-    <div className="mt-1 font-mono text-2xl font-bold text-white">{value}</div>
-    <div className="mt-0.5 text-[10px] text-slate-300">{sub}</div>
+const StatTile: React.FC<{ label: string; value: string; sub: string; accent: string }> = ({
+  label,
+  value,
+  sub,
+  accent,
+}) => (
+  <div className="rounded-2xl border border-[#dadce0] bg-white p-4 shadow-sm">
+    <div className="text-xs font-medium text-[#5f6368]">{label}</div>
+    <div className={`mt-1.5 font-display text-[28px] font-semibold leading-none ${accent}`}>
+      {value}
+    </div>
+    <div className="mt-1.5 text-[11px] text-[#5f6368]">{sub}</div>
   </div>
 );

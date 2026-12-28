@@ -462,6 +462,118 @@ def verify_local_pbbm_py(inp):
     return {"jmax": jmax, "auc": auc, "ci_lo": auc * math.exp(-z95 * se)}
 
 
+def verify_mcp_mod_py(inp):
+    doses = [0.0, 10.0, 30.0, 100.0, 300.0]
+    mu = []
+    for d in doses:
+        if d <= 0:
+            mu.append(0.0)
+        elif inp["trueShape"] == "QUADRATIC_UMBRELLA":
+            x = d / 150.0
+            mu.append(inp["emaxEffect"] * max(0.0, (x - 0.55 * x * x) / 0.454545))
+        elif inp["trueShape"] == "EMAX":
+            mu.append(inp["emaxEffect"] * d / (inp["ed50_mg"] + d))
+        else:
+            mu.append(inp["emaxEffect"] * (d / 300.0))
+    cands = [
+        lambda d: d / (30.0 + d),
+        lambda d: (d ** 3) / ((60.0 ** 3) + (d ** 3)),
+        lambda d: max(0.0, d / 150.0 - 0.52 * ((d / 150.0) ** 2)),
+        lambda d: d / 300.0,
+    ]
+    t_vals = []
+    for fn in cands:
+        f = [fn(d) for d in doses]
+        fm = sum(f) / len(f)
+        cen = [v - fm for v in f]
+        nrm = math.sqrt(sum(v * v for v in cen))
+        c = [v / nrm for v in cen]
+        t_vals.append((math.sqrt(inp["nPerArm"]) / inp["residualSd"]) * sum(ci * mi for ci, mi in zip(c, mu)))
+    max_pw = max(mu[1:]) / (inp["residualSd"] * math.sqrt(2.0 / inp["nPerArm"]))
+    return {"max_t": max(t_vals), "max_pw": max_pw}
+
+
+def verify_neonatal_ontogeny_py(inp):
+    pma = inp["postmenstrualAge_wk"]
+    wt = inp["bodyWeight_kg"]
+    fren = (pma ** 3.4) / ((47.7 ** 3.4) + (pma ** 3.4))
+    eff = max(pma - 24.0, 0.5)
+    fhep = 0.08 + 0.92 * ((eff ** 2.6) / ((20.5 ** 2.6) + (eff ** 2.6)))
+    fcomb = inp["fractionRenal"] * fren + (1.0 - inp["fractionRenal"]) * fhep
+    fsize = (wt / 70.0) ** 0.75
+    true_cl = 6.0 * fsize * fcomb
+    naive_cl = 6.0 * fsize
+    daily_dose = inp["proposedDose_mgKg"] * wt * (24.0 / inp["dosingInterval_hr"])
+    auc24 = daily_dose / true_cl
+    return {"fcomb_pct": fcomb * 100.0, "fold": naive_cl / true_cl, "auc24": auc24}
+
+
+def verify_vaccine_cop_py(inp):
+    ks = math.log(2.0) / inp["slpcHalfLife_days"]
+    kl = math.log(2.0) / inp["llpcHalfLife_days"]
+    def ve_at(m, ic50):
+        td = m * 30.0
+        raw = inp["peakTiterRatioVsConv"] * ((1.0 - inp["llpcFraction"]) * math.exp(-ks * td) + inp["llpcFraction"] * math.exp(-kl * td))
+        if inp["boosterMonth"] > 0 and m >= inp["boosterMonth"]:
+            dt = (m - inp["boosterMonth"]) * 30.0
+            bl = min(0.55, inp["llpcFraction"] * 1.5)
+            raw += (inp["peakTiterRatioVsConv"] * 1.6) * ((1.0 - bl) * math.exp(-ks * dt) + bl * math.exp(-kl * dt))
+        eff = max(raw / inp["variantFoldDrop"], 1e-6)
+        z = 3.0 * (math.log10(eff) - math.log10(ic50))
+        return 100.0 / (1.0 + math.exp(-z))
+    return {
+        "ve_symp_m6": ve_at(6, 0.202),
+        "ve_symp_m12": ve_at(12, 0.202),
+        "ve_sev_m12": ve_at(12, 0.030),
+    }
+
+
+def verify_pulmonary_oip_py(inp):
+    imp = inp["mmad_um"] * inp["mmad_um"] * inp["pifr_Lmin"]
+    fsw = max(0.20, min(0.85, 0.25 + 0.55 * (imp / (imp + 950.0))))
+    flung = max(0.05, 0.92 - fsw)
+    cshare = max(0.22, min(0.82, 0.22 + 0.14 * (inp["mmad_um"] - 1.5)))
+    fc = flung * cshare
+    fp = flung * (1.0 - cshare)
+    kd = inp["dissolutionRate_perHr"]
+    km = inp["mccRate_perHr"]
+    lung_f = (fc * (kd / (kd + km)) + fp) * 100.0
+
+    def run_rk4(f_oral):
+        sc, dc, sp, dp, gut, sys_a = 500.0 * fc, 0.0, 500.0 * fp, 0.0, 500.0 * fsw, 0.0
+        dt = 0.1
+        ke = 55.0 / 120.0
+        def deriv(y):
+            ysc, ydc, ysp, ydp, yg, ys = y
+            return [
+                -(kd + km) * ysc,
+                kd * ysc - 1.8 * ydc,
+                -kd * ysp,
+                kd * ysp - 3.2 * ydp,
+                km * ysc - 1.0 * yg,
+                1.8 * ydc + 3.2 * ydp + f_oral * 1.0 * yg - ke * ys,
+            ]
+        auc, prev_c, cmax = 0.0, 0.0, 0.0
+        for s in range(241):
+            c = (sys_a * 1000.0) / 120.0
+            if c > cmax:
+                cmax = c
+            if s > 0:
+                auc += 0.5 * (prev_c + c) * dt
+            prev_c = c
+            y = [sc, dc, sp, dp, gut, sys_a]
+            k1 = deriv(y)
+            k2 = deriv([y[i] + 0.5 * dt * k1[i] for i in range(6)])
+            k3 = deriv([y[i] + 0.5 * dt * k2[i] for i in range(6)])
+            k4 = deriv([y[i] + dt * k3[i] for i in range(6)])
+            sc, dc, sp, dp, gut, sys_a = [y[i] + (dt / 6.0) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) for i in range(6)]
+        return cmax, auc
+
+    cmax_b, auc_b = run_rk4(0.0)
+    _, auc_u = run_rk4(inp["oralBioavailabilityPct"] / 100.0)
+    return {"lung_f_pct": lung_f, "cmax_blk": cmax_b, "auc_blk": auc_b, "gi_pct": ((auc_u - auc_b) / auc_u) * 100.0}
+
+
 def main():
     test_vectors = {
         "tce": {
@@ -595,6 +707,22 @@ def main():
             "testViscosityRatio": 1.05, "testSolubilityRatio": 1.00, "stratumCorneumKp_cmHr": 0.002,
             "ivptInterDonorCvPct": 36.0, "nDonorsPerArm": 28,
         },
+        "mcp_mod": {
+            "trueShape": "QUADRATIC_UMBRELLA", "emaxEffect": 16.0, "ed50_mg": 35.0,
+            "nPerArm": 50, "residualSd": 24.0, "targetDelta": 11.0,
+        },
+        "neonate": {
+            "postmenstrualAge_wk": 32.0, "bodyWeight_kg": 1.6, "fractionRenal": 0.85,
+            "proposedDose_mgKg": 20.0, "dosingInterval_hr": 8.0,
+        },
+        "vaccine": {
+            "peakTiterRatioVsConv": 3.2, "llpcFraction": 0.15, "slpcHalfLife_days": 55.0,
+            "llpcHalfLife_days": 730.0, "variantFoldDrop": 3.5, "boosterMonth": 0,
+        },
+        "oip": {
+            "mmad_um": 3.2, "pifr_Lmin": 60.0, "dissolutionRate_perHr": 0.35,
+            "mccRate_perHr": 0.35, "oralBioavailabilityPct": 20.0, "charcoalBlock": True,
+        },
     }
 
     ts_runner = f"""
@@ -632,6 +760,10 @@ import {{
   simulatePbpkTdiAutoInduction,
   simulateJointBiomarkerSurvival,
   simulateLocalPbbmIvptVbe,
+  evaluateMcpModDoseFinding,
+  simulateNeonatalOntogeny,
+  simulateVaccinePersistence,
+  simulatePulmonaryOipPbbm,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
@@ -669,6 +801,10 @@ console.log(JSON.stringify({{
   pbpk_tdi: simulatePbpkTdiAutoInduction(v.pbpk_tdi),
   joint_os: simulateJointBiomarkerSurvival(v.joint_os),
   local_ivpt: simulateLocalPbbmIvptVbe(v.local_ivpt),
+  mcp_mod: evaluateMcpModDoseFinding(v.mcp_mod),
+  neonate: simulateNeonatalOntogeny(v.neonate),
+  vaccine: simulateVaccinePersistence(v.vaccine),
+  oip: simulatePulmonaryOipPbbm(v.oip),
 }}));
 """
     proc = subprocess.run(["npx", "tsx", "-e", ts_runner], capture_output=True, text=True, check=True)
@@ -840,6 +976,29 @@ console.log(JSON.stringify({{
     checks.append(("62. Dermal PBPK Paired IVPT J_max GMR", ts_out["local_ivpt"]["jmaxGmr"], py_loc["jmax"], 0.005))
     checks.append(("63. Dermal PBPK Paired IVPT Dermis AUC 90% CI Low", ts_out["local_ivpt"]["aucCiLow"], py_loc["ci_lo"], 0.005))
 
+    # 33. Phase 2 MCP-Mod Dose-Finding (Bretz 2005)
+    py_mcp = verify_mcp_mod_py(test_vectors["mcp_mod"])
+    checks.append(("64. MCP-Mod Umbrella Max Contrast t-Stat", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.03))
+    checks.append(("65. MCP-Mod Naive Pairwise Dunnett t-Stat", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.03))
+
+    # 34. Neonatal & Infant Developmental Ontogeny (Rhodin 2009 / Salem 2014)
+    py_neo = verify_neonatal_ontogeny_py(test_vectors["neonate"])
+    checks.append(("66. Neonatal 32w Combined Maturation (%)", ts_out["neonate"]["combinedMaturationPct"], py_neo["fcomb_pct"], 0.15))
+    checks.append(("67. Neonatal 32w Naive WT^0.75 Overprediction Fold", ts_out["neonate"]["naiveOverpredictionFold"], py_neo["fold"], 0.05))
+    checks.append(("68. Neonatal 32w Predicted AUC24 (mg*hr/L)", ts_out["neonate"]["predictedAuc24_mgHrL"], py_neo["auc24"], 1.0))
+
+    # 35. Vaccine SLPC/LLPC Persistence & Khoury 2021 CoP
+    py_vax = verify_vaccine_cop_py(test_vectors["vaccine"])
+    checks.append(("69. Vaccine Month-6 Symptomatic VE (%)", ts_out["vaccine"]["veSympMonth6Pct"], py_vax["ve_symp_m6"], 0.2))
+    checks.append(("70. Vaccine Month-12 Symptomatic VE (%)", ts_out["vaccine"]["veSympMonth12Pct"], py_vax["ve_symp_m12"], 0.2))
+    checks.append(("71. Vaccine Month-12 Severe Protection VE (%)", ts_out["vaccine"]["veSevereMonth12Pct"], py_vax["ve_sev_m12"], 0.2))
+
+    # 36. Pulmonary / OIP 6-Compartment Regional Lung PBBM & Charcoal Block
+    py_oip = verify_pulmonary_oip_py(test_vectors["oip"])
+    checks.append(("72. Pulmonary OIP True Lung Bioavailability (%)", ts_out["oip"]["lungBioavailablePct"], py_oip["lung_f_pct"], 0.15))
+    checks.append(("73. Pulmonary OIP Charcoal-Block AUC24 (pg*hr/mL)", ts_out["oip"]["auc24_pgHrML"], py_oip["auc_blk"], 1.5))
+    checks.append(("74. Pulmonary OIP Unblocked Swallowed GI Contribution (%)", ts_out["oip"]["giContributionPct"], py_oip["gi_pct"], 0.2))
+
     failed = 0
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
@@ -852,7 +1011,7 @@ console.log(JSON.stringify({{
     if failed > 0:
         print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 32/32 simulators PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 36/36 simulators PASSED!")
 
 
 if __name__ == "__main__":

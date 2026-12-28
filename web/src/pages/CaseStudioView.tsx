@@ -190,10 +190,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         });
       }
       const py = win.__pmxPyodideInstance!;
-      if ((code.includes('numpy') || code.includes('scipy')) && py.loadPackage) {
+      if ((code.includes('numpy') || code.includes('scipy') || code.includes('sklearn')) && py.loadPackage) {
         const pkgs: string[] = [];
         if (code.includes('numpy')) pkgs.push('numpy');
         if (code.includes('scipy')) pkgs.push('scipy');
+        if (code.includes('sklearn')) pkgs.push('scikit-learn');
         await py.loadPackage(pkgs);
       }
       const wrapped = `

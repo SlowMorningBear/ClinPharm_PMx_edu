@@ -1,0 +1,73 @@
+{
+  "id": "G50-FDA-NEONATAL-CLINPHARM-2022",
+  "code": "FDA Neonatal ClinPharm (2022)",
+  "titleEn": "General Clinical Pharmacology Considerations for Neonatal Studies for Drugs and Biological Products",
+  "titleZh": "FDA 新生儿药物与生物制品临床药理学研究通用考量最终指南",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2022-07",
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "Oligonucleotide",
+    "Cell & Gene Therapy"
+  ],
+  "summaryZh": "FDA CDER 发布的针对新生儿（早产儿及生后 28 天内足月新生儿）临床药理学与定量建模的权威最终指南。明确指出在 2 岁以下尤其是新生儿阶段，仅凭体重异速缩放（WT^0.75）会严重高估肾脏与代谢酶清除率；必须联合胎龄（GA）、生后日龄（PNA）与受精后龄（PMA）构建器官成熟度/发育本体论（Maturation / Ontogeny）PopPK/PBPK 模型，并借助极微量干血斑/残余血稀采（Opportunistic / Scavenged Sampling）确定安全起始剂量。",
+  "keyThresholds": [
+    {
+      "metric": "肾小球滤过成熟度函数（Rhodin et al. 2009）",
+      "threshold": "TM50 = 47.7 周 PMA，Hill 系数 = 3.40（足月 40 周时仅达成人成熟度 ~35%）",
+      "implicationZh": "对经肾清除的抗菌药/抗病毒药，28–34 周早产儿仅用 WT^0.75 会高估清除率 2.5–4.5 倍，必须按 PMA 与体重联合分层定标。"
+    },
+    {
+      "metric": "代谢酶与转运体发育本体论（CYP3A4 / UGT2B7）",
+      "threshold": "CYP3A4 出生时活性不足成人 15%（由胎儿型 CYP3A7 向 CYP3A4 切换），UGT 葡萄糖醛酸化亦极度不成熟",
+      "implicationZh": "肝代谢清除药物须在 PBPK 中显式加载经体内校验的酶 Ontogeny 函数（如 Salem 2014），严禁套用成人 CL 比例。"
+    },
+    {
+      "metric": "新生儿血量伦理红线与稀采策略",
+      "threshold": "单次采血及 24h 累计采血严格受限于循环血量极小比例（通常 <1–3% 血容量），提倡 D-Optimal 稀采与残余血机会采样",
+      "implicationZh": "须与生物分析团队合作将单点所需血浆量压低至 10–50 µL（微采/干血斑），并利用 PopPK 合并多中心数据。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "按 mg/kg 或仅按 (WT/70)^0.75 推算早产儿首次给药剂量，未乘入 PMA 成熟度因子导致 3 倍以上蓄积中毒（如脑病、肾毒性或灰婴综合征）。",
+    "忽视新生儿出生后前 14 天内肾血流与酶活性的极速动态攀升，把同一剂量固定用于不同 GA/PNA 亚群导致疗效不足与中毒并存。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G50-1",
+      "title": "FDA Final Guidance for Industry: General Clinical Pharmacology Considerations for Neonatal Studies for Drugs and Biological Products (July 2022)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2022,
+      "identifier": "FDA-2019-D-2896",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-clinical-pharmacology-considerations-neonatal-studies-drugs-and-biological-products-guidance"
+    },
+    {
+      "id": "CIT-G50-2",
+      "title": "Rhodin MM, Anderson BJ, Peters AM, et al. Human renal function maturation: a quantitative description using weight and postmenstrual age. Pediatr Nephrol. 2009;24(1):67-76",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Pediatric Nephrology",
+      "year": 2009,
+      "identifier": "PMID 18846389",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18846389/"
+    },
+    {
+      "id": "CIT-G50-3",
+      "title": "Salem F, Johnson TN, Abduljalil K, Tucker GT, Rostami-Hodjegan A. A re-evaluation and validation of ontogeny functions for cytochrome P450 1A2 and 3A4 based on in vivo data. Clin Pharmacokinet. 2014;53(7):625-636",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Pharmacokinetics",
+      "year": 2014,
+      "identifier": "PMID 24671884",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24671884/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

@@ -79,30 +79,30 @@ export const KnowledgeVaultView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="font-display text-xl font-semibold text-[#1f1f1f]">
               本地权威知识库、FDA 档案与复核审计台账
             </h1>
-            <p className="mt-1 text-xs text-slate-500">
-              所有内容均源于本地 `/library` 结构化知识库，经过 Schema 校验 + 一手 FDA/ICH 独立盲审复核后发布。
+            <p className="mt-1 text-xs text-[#5f6368]">
+              所有内容均源于本地 /library 结构化知识库，经过 Zod Schema 校验与一手 FDA/ICH 独立盲审复核后发布。
             </p>
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <div className="relative w-full sm:w-80">
+            <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-[#5f6368]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="检索指南、药名、BLA/NDA 或关键词..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-800 outline-none focus:border-pharma-500 focus:bg-white"
+              className="w-full rounded-full border border-[#dadce0] bg-[#f0f4f9] py-2 pl-10 pr-4 text-xs text-[#1f1f1f] outline-none transition focus:border-[#1a73e8] focus:bg-white focus:ring-2 focus:ring-[#1a73e8]/20"
             />
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#e8eaed] pt-4">
           <VaultTabBtn
             active={tab === 'guidances'}
             onClick={() => setTab('guidances')}

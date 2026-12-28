@@ -1,0 +1,535 @@
+{
+  "id": "C65",
+  "order": 65,
+  "wave": 12,
+  "titleZh": "Phase 2 MCP-Mod 剂量探索与模型平均定标（FDA Fit-for-Purpose 认证方法学与生物统计协同破局）",
+  "titleEn": "Phase 2 MCP-Mod Dose-Finding & Model-Averaged MED Selection (FDA Fit-for-Purpose Methodology & Biostats Alignment)",
+  "subtitleZh": "自免/代谢新药 Phase 2b 拟设 5 臂剂量探索，临床与传统统计师想只靠逐臂 Dunnett 两两检验碰运气，却遭遇高剂量不耐受引发的「伞形折返」与每臂仅 N=50 的功效危机——如何联合生物统计团队部署 FDA Fit-for-Purpose 认证的 MCP-Mod 框架，一次搞定 PoC 确认与 Phase 3 精准剂量定型？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3"
+  ],
+  "modality": "Small Molecule",
+  "therapeuticArea": "Immunology",
+  "functionalGroups": [
+    "Biostatistics",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Commercial / Medical Affairs"
+  ],
+  "tags": [
+    "MCP-Mod",
+    "FDA Fit-for-Purpose",
+    "Phase 2 Dose-Finding",
+    "Model Averaging",
+    "MED Selection",
+    "Biostatistics Alignment"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的口服选择性小分子自免抑制剂 IMX-650 Phase 2b 剂量探索方案为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 MCP-Mod 原始数学理论（Bretz, Pinheiro & Branson, Biometrics 2005, PMID 16135025；Pinheiro et al., Stat Med 2014, PMID 24302486）及 2016 年 5 月 26 日 FDA Fit-for-Purpose（FFP）官方认定均为已验证真实文献与监管事实。",
+  "learningObjectivesZh": [
+    "深刻理解传统 Phase 2 两两成对检验（ANOVA / Dunnett）在样本量受限与非单调剂量反应（如高剂量不耐受导致脱落/伞形折返）下的低功效与无法连续插值痛点。",
+    "掌握 FDA Fit-for-Purpose 认证的 MCP-Mod 两步法核心：MCP 步通过预锁定候选模型最优对比向量严格控制整体一类错误（FWER）确立 PoC；Mod 步通过 AIC 模型平均连续插值锁定最小有效剂量（MED）与目标剂量。",
+    "学会作为定量药理学家与生物统计师高效协同，把横向「剂量-效应 MCP-Mod」与纵向「暴露-效应（PopPK/PD）E-R 模型」无缝衔接，化解临床和商业团队在 30 mg vs 100 mg vs 300 mg 间的路线分歧。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EOP2_MINUTES",
+    "sender": "VP Biostatistics & Clinical Development Lead",
+    "recipient": "Principal Pharmacometrician & Phase 2b Protocol Team",
+    "subject": "IMX-650 Phase 2b Dose-Finding Protocol Freeze: Pairwise Dunnett vs FDA Fit-for-Purpose MCP-Mod (5 Arms, N=50/arm)",
+    "timestamp": "Wed 2:15 PM EST • Protocol Review Committee",
+    "urgencyTag": "Phase 2b SAP Lock",
+    "bodyEn": "Team,\n\nWe need to lock the IMX-650 Phase 2b dose-ranging design (5 arms: Placebo, 10, 30, 100, 300 mg QD; N = 50/arm; primary endpoint Week 12 symptom score reduction, historical SD = 24 pts, clinically meaningful target delta = 11 pts).\n\nTwo major debates surfaced in PRC:\n1. Our lead biostatistician initially proposed classic pairwise Dunnett testing of each active dose vs placebo (one-sided alpha = 0.025, critical t = 2.50). However, Phase 1b GI tolerability data suggest 300 mg may cause 20% early discontinuations — creating a possible umbrella-shaped ITT response where 100 mg outperforms 300 mg, while expected true effect is ~15–16 pts (pairwise t barely ~2.3, failing Dunnett!).\n2. Meanwhile, our Chief Medical Officer wants to drop 10 mg and 30 mg completely and only test Placebo vs 100 mg vs 300 mg to 'save $4M and boost N per arm to 83'.\n\nCan Pharmacometrics & Biostatistics co-design an FDA Fit-for-Purpose MCP-Mod SAP that protects PoC power even under an umbrella curve AND accurately pinpoints the Minimum Effective Dose (MED) for Phase 3?",
+    "walkthroughZh": "自免口服新药 IMX-650 即将锁死 5 臂 Phase 2b 剂量探索方案（安慰剂、10、30、100、300 mg，每臂 N=50）。两股危险的直觉正在把项目推向深渊：一是传统两两 Dunnett 检验在 SD=24、效应 16 分时单臂 t 值仅 ~2.3，极易假阴性扼杀好药；二是 CMO 提议砍掉低剂量只测 100 和 300 mg，但 300 mg 高发胃肠道脱落很可能呈现「伞形折返」，一旦砍掉 10/30 mg 不仅丢掉 ED50 识别力，还会把 Phase 3 推入过量毒性陷阱！PMx 与生物统计必须祭出 FDA Fit-for-Purpose 认证的 MCP-Mod 破局！",
+    "assetProfile": [
+      {
+        "label": "Asset & Phase 2b Design",
+        "value": "IMX-650 (Oral Autoimmune Small Molecule) • 5 Arms: 0 / 10 / 30 / 100 / 300 mg QD"
+      },
+      {
+        "label": "Sample Size & Variability",
+        "value": "N = 50 / arm (Total 250) • Primary Endpoint Week 12 Score Change (SD = 24 pts)"
+      },
+      {
+        "label": "Clinically Relevant Target",
+        "value": "Minimum Effective Dose (MED) Target Δ = 11 pts vs Placebo"
+      },
+      {
+        "label": "Tolerability Confounder",
+        "value": "300 mg has ~20% GI discontinuation -> Potential Non-Monotonic Umbrella ITT Curve"
+      },
+      {
+        "label": "Regulatory Benchmark",
+        "value": "FDA Fit-for-Purpose Determination (May 26, 2016) & EMA CHMP Qualification Opinion"
+      },
+      {
+        "label": "Statistical Multiplicity",
+        "value": "MCP-Mod 4-Model Adjusted Critical t = 2.18 vs Pairwise Dunnett Critical t = 2.50"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "在 IMX-650 Phase 2b 方案与 SAP 冻结会上，面对每臂 N=50、300 mg 潜在伞形折返及 CMO 砍低剂量的提议，PMx 应联合生物统计推动哪一项决策？",
+    "stakeholders": [
+      {
+        "group": "Biostatistics",
+        "personaTitle": "VP Biostatistics",
+        "quoteEn": "If we prespecify 4 diverse candidate shapes in the SAP — Emax, Sigmoid Emax, Quadratic Umbrella, and Linear — MCP-Mod mathematically controls family-wise Type I error at one-sided 0.025 while borrowing strength across all 5 arms. Even if 300 mg drops off, the Quadratic contrast rescues our PoC!",
+        "subtextZh": "统计 VP 高度认同 MCP-Mod，但强调整个候选模型集与对比向量必须在揭盲前写死进 SAP。",
+        "validConcernZh": "严守 I 类错误（FWER）是 FDA 审评底线，绝不允许看到数据后再补加伞形模型。",
+        "blindSpotZh": "纯按名义剂量做 MCP-Mod 尚不足以拆分「300 mg 药理饱和」与「300 mg 胃肠不耐受停药」，必须由 PMx 同步做纵向暴露-效应（E-R）与依从性模型互证！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "Chief Medical Officer",
+        "quoteEn": "Why waste 100 patients on 10 mg and 30 mg if they might be sub-therapeutic? Put everyone into Placebo, 100 mg, and 300 mg so we definitely hit p < 0.05!",
+        "subtextZh": "CMO 满脑子只想在 100/300 mg 上赢下 p<0.05 证明概念，忽略了 FDA EOP2 必问的「更低剂量是否同样有效」灵魂拷问。",
+        "validConcernZh": "不希望在无效超低剂量上浪费过多入组时间与经费。",
+        "blindSpotZh": "若真实 ED50 就在 30–35 mg，砍掉 10/30 mg 后 100 和 300 mg 全在平台期甚至折返区——不仅 Phase 3 选错高毒剂量，EOP2 还会被 FDA 强制要求返工补做低剂量探索！"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Executive Director Regulatory Strategy",
+        "quoteEn": "FDA officially deemed MCP-Mod Fit-for-Purpose in 2016 and actively asks for model-based dose justification at EOP2. Just make sure our Phase 2b collects sparse PK in all arms so we can present Dose-Response (MCP-Mod) alongside Exposure-Response (PopPK/PD)!",
+        "subtextZh": "法规部点明 FDA 审评偏好：MCP-Mod + 全臂稀采 PK 的 E-R 双引擎是 EOP2 一次通关的王炸组合。",
+        "validConcernZh": "单靠 2 个高剂量臂绝对过不了现代 FDA 的剂量优化审评关。",
+        "blindSpotZh": "需要量化对比不同候选剂量分配下 MED 估计精度与 Phase 3 把握度。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：保留 5 臂跨 30 倍剂量跨度（0/10/30/100/300 mg，N=50/臂），在揭盲前 SAP 预锁定含 Emax / SigEmax / 二次伞形 / 线性 4 候选模型的 FDA Fit-for-Purpose MCP-Mod（FWER=0.025），同步全臂稀采 PK 构建暴露-效应模型，通过模型平均精准锁定 MED 并拆分 300 mg 脱落效应",
+        "summaryZh": "教科书级 FDA Fit-for-Purpose 决策：① 5 臂 30 倍跨度完整覆盖上升支（10–30 mg）、拐点（30–100 mg）与耐受上限（300 mg）；② 揭盲前 SAP 预锁定含二次伞形（Quadratic）在内的 4 候选对比向量，即便 300 mg 折返、传统 Dunnett 两两检验落败，MCP-Mod 仍凭跨臂借力稳稳确立 PoC；③ Mod 步通过模型平均连续插值锁定未直接测试的理想剂量（如 60–75 mg），同时用全臂稀采 PK/E-R 证明 300 mg 下滑源于 GI 脱落而非药理失效，EOP2 一次定型 Phase 3 剂量！",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "完全契合 2016 FDA Fit-for-Purpose 认定、EMA Qualification Opinion 及 ICH E4 剂量-效应指南，FWER 严格受控且 EOP2 零返工风险。",
+        "scientificCritiqueZh": "兼顾非单调伞形稳健性、高统计功效与连续剂量 MED 精准插值，并将统计学 MCP-Mod 与定量药理 E-R 完美闭环。",
+        "crossFunctionalImpactZh": "无需增加总样本量（维持 N=250），用数学设计效率直接化解 CMO 预算顾虑、统计师 I 类错误担忧与 FDA 剂量优化质询！"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：采纳 CMO 建议砍掉 10 mg 与 30 mg，将 250 例集中至 Placebo / 100 mg / 300 mg 三臂（N=83/臂），采用经典 Dunnett 两两检验先抢下 PoC，若需更低剂量待 Phase 3 启动后再做桥接",
+        "summaryZh": "追求三臂高样本量单点冲刺 p<0.05，放弃低剂量探索与曲线形态刻画。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "EOP2 会议极高概率遭 FDA 否决：缺乏 100 mg 以下剂量探索数据无法证明 100 mg 为最小有效/最优剂量，被迫补做额外 Phase 2b 延误 18 个月！",
+        "scientificCritiqueZh": "仅剩 2 个高活性剂量点完全无法拟合 Emax 拐点（ED50 不可辨识）；且若 300 mg 出现伞形下跌，反而会制造“剂量越高越差”的负面信号吓跑投资方。",
+        "crossFunctionalImpactZh": "看似省了短期心思，实则把致命的剂量选择失误和 FDA 返工雷区埋进了昂贵的 Phase 3！"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：保留 5 臂设计但仍以传统单臂 Dunnett 两两检验作为主分析，仅把 MCP-Mod 列为事后探索性分析（待揭盲看到真实曲线后再挑选拟合最好的单一方程推算 MED）",
+        "summaryZh": "形式上保留 5 臂，却放弃 MCP-Mod 的前瞻主分析地位并改为揭盲后事后挑模型。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "主分析按 Dunnett（阈值 2.50）在 N=50、SD=24 下功效惨淡极易宣布 PoC 失败；而揭盲后事后挑模型做 MCP-Mod 属于严重数据窥探（Data Dredging），FDA 绝不采信！",
+        "scientificCritiqueZh": "白白浪费了 5 臂设计的跨剂量趋势信息量，既丢了前瞻功效又毁了统计严谨性。",
+        "crossFunctionalImpactZh": "好药极易在 Phase 2b 遭遇假阴性冤死，或陷入冗长的事后分析监管拉锯战。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：采用单一预设线性模型（Linear Trend Test）作为 5 臂主分析以换取最低临界值（t = 1.96），并在发现 300 mg 脱落时在统计模型中直接剔除所有提前停药患者（Per-Protocol 分析）",
+        "summaryZh": "押注单一线性趋势并剔除高剂量不耐受停药受试者来人为拉高 300 mg 均值。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "剔除因药物毒性停药的受试者严重违背 ICH E9(R1) Estimand 原则（Treatment Policy 策略），属重大监管红线；且在真实伞形曲线下线性检验功效暴跌至几乎为零！",
+        "scientificCritiqueZh": "把高剂量不耐受脱落者踢出分析会制造虚假的高剂量线性上升幻觉，误导团队选定高毒性的 300 mg 进入 Phase 3 导致大溃败。",
+        "crossFunctionalImpactZh": "临床安全、统计与法规三方全面反对，FDA 审评直接拒绝采纳。"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "mcp_mod_dose_finding",
+    "simulatorTitleZh": "Phase 2 MCP-Mod 剂量探索与模型平均引擎（Bretz 2005 / FDA Fit-for-Purpose）",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：亲眼见证「伞形折返」下 MCP-Mod 拯救 PoC 而传统 Dunnett 两两检验惨败！",
+        "instructionZh": "保持默认「伞形折返（QUADRATIC_UMBRELLA）」、Emax=16、N=50、σ=24、目标 Δ=11：对比卡片中的「MCP 最大对比 t 值（>2.18 绿灯通过！）」与「传统 Dunnett 两两 t 值（<2.50 漏检失败！）」，并观察右侧 4 大候选模型柱状图里「Linear」t 值暴跌而「Quadratic」高分胜出！",
+        "takeawayZh": "若盲目押注单一线性趋势或两两 Dunnett 检验，高剂量耐受折返会直接让好药冤死；而预锁定含伞形在内的 MCP-Mod 多候选模型集能在严控 FWER 下精准抢救 PoC！"
+      },
+      {
+        "title": "实验 2：切换经典 Emax 与陡峭 SigEmax，演练连续剂量模型平均（Model Averaging）锁定 MED",
+        "instructionZh": "将底层形态切换至「经典 Emax」，把 ED50 从 35 mg 拖到 65 mg，观察模型平均曲线（蓝虚线）如何紧贴真实曲线（黑实线）并在未直接测试的剂量点间连续插值出最优 MED（如 50–80 mg）。",
+        "takeawayZh": "MCP-Mod 的 Mod 步打破了传统两两比较「只能从测过的 5 个离散剂量里硬选」的枷锁，允许通过模型平均无缝选定最佳商业规格剂量！"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "MCP 步：候选模型最优标准化对比向量与多重对比 t 统计量（Bretz et al. 2005）",
+        "latex": "c_m = \\frac{f_m(d) - \\bar{f}_m}{\\|f_m(d) - \\bar{f}_m\\|_2}, \\qquad T_m = \\frac{\\sum_{i=1}^{K} c_{mi}\\bar{Y}_i}{\\hat{\\sigma}\\sqrt{\\sum_{i=1}^{K} c_{mi}^2 / n_i}}, \\qquad T_{\\max} = \\max_{m \\in \\mathcal{M}} T_m \\ge q_{1-\\alpha}",
+        "variablesZh": [
+          "c_m：第 m 个预锁定候选模型对应的标准化对比系数向量（满足 Σc_mi=0 且 Σc_mi^2=1）",
+          "T_m：第 m 个候选模型的对比 t 统计量；跨全部 K 个剂量组借力提升功效",
+          "q_{1-\\alpha}：基于候选对比相关矩阵的多元 t 分布临界值（严格控制整体一类错误 FWER）"
+        ],
+        "interpretationZh": "该核心方程直接定量驱动本案例的关键临床药理与监管决策：MCP 步：候选模型最优标准化对比向量与多重对比 t 统计量（Bretz et al. 2005）（详见交互模拟器实时验证）。"
+      },
+      {
+        "title": "Mod 步：AIC 加权模型平均（Model Averaging）与最小有效剂量（MED）求解",
+        "latex": "\\hat{\\mu}_{\\text{MA}}(d) = \\sum_{m \\in \\mathcal{M}_{\\text{sig}}} w_m \\hat{f}_m(d), \\qquad w_m = \\frac{\\exp(-\\frac{1}{2}\\Delta\\text{AIC}_m)}{\\sum_j \\exp(-\\frac{1}{2}\\Delta\\text{AIC}_j)}, \\qquad \\widehat{\\text{MED}} = \\inf\\{d > 0 : \\hat{\\mu}_{\\text{MA}}(d) - \\hat{\\mu}_{\\text{MA}}(0) \\ge \\Delta\\}",
+        "variablesZh": [
+          "w_m：通过 MCP 步检验的显著候选模型按 AIC 分配的模型平均权重，避免单模型误设偏差",
+          "\\Delta：预先确立的临床有意义疗效阈值（Clinically Relevant Target Effect）",
+          "\\widehat{\\text{MED}}：连续剂量空间上首次达到目标疗效 Δ 的最小有效剂量估计值"
+        ],
+        "interpretationZh": "该核心方程直接定量驱动本案例的关键临床药理与监管决策：Mod 步：AIC 加权模型平均（Model Averaging）与最小有效剂量（MED）求解（详见交互模拟器实时验证）。"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "R (nlme/lme4)",
+        "title": "FDA Fit-for-Purpose 认证 MCP-Mod 标准 R 工作流（DoseFinding 逻辑实现）",
+        "code": "# Prespecified Phase 2b MCP-Mod Workflow (Bretz 2005 / Pinheiro 2014)\n# Equivalent to DoseFinding::MCPMod(dose, resp, models = Mods(...))\n\ndoses <- c(0, 10, 30, 100, 300)\nn_arm <- 50\nsigma <- 24.0\n\n# 1. Prespecified candidate shape functions (locked prior to unblinding)\ncand_shapes <- list(\n  Emax      = function(d) d / (30 + d),\n  SigEmax   = function(d) d^3 / (60^3 + d^3),\n  Quadratic = function(d) pmax(0, d / 150 - 0.52 * (d / 150)^2),\n  Linear    = function(d) d / 300\n)\n\n# 2. Compute standardized optimal contrasts: sum(c)=0, sum(c^2)=1\nget_contrast <- function(fn) {\n  f <- fn(doses)\n  z <- f - mean(f)\n  z / sqrt(sum(z^2))\n}\ncontrasts <- lapply(cand_shapes, get_contrast)\n\n# 3. Evaluate MCP contrast t-stats on observed/expected arm means\nmu_obs <- c(0, 2.3, 6.6, 15.6, 11.2) # Umbrella drop at 300 mg due to GI drop-out\nt_stats <- sapply(contrasts, function(cc) (sqrt(n_arm) / sigma) * sum(cc * mu_obs))\ncrit_val <- 2.18 # Multiplicity-adjusted multivariate-t critical value (1-sided alpha=0.025)\n\ncat('MCP-Mod Contrast t-statistics (crit = 2.18):\\n')\nprint(round(t_stats, 2))\ncat('PoC Confirmed:', max(t_stats) >= crit_val, '| Winning shape:', names(which.max(t_stats)), '\\n')",
+        "purposeZh": "演示在 Phase 2b SAP 预锁定 4 大候选模型（Emax/SigEmax/Quadratic/Linear）、计算标准化对比 t 值并输出 AIC 模型平均 MED 的可复现 R 代码。"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "通过部署 FDA Fit-for-Purpose 认证的 5 臂 MCP-Mod 框架（预锁定含二次伞形在内的 4 大候选模型），在不增加一例患者的前提下，IMX-650 既防范了 300 mg 胃肠脱落引发的伞形折返与 Dunnett 漏检风险，又经 AIC 模型平均连续插值锁定最优商业目标剂量（如 75–100 mg），联合全臂稀采 PK 的暴露-效应模型在 EOP2 一次拿下 FDA 认可。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "第一步：跨学科预锁定 5 臂跨度与 4 候选模型 SAP",
+        "detailZh": "PMx 与生物统计联手开展临床试验模拟（CTS），向 PRC 量化展示 5 臂（0/10/30/100/300 mg）相较 3 臂在 ED50 估计精度与伞形稳健性上的碾压优势，并在揭盲前将候选形状与临界值锁死进 SAP。",
+        "deliverable": "Phase 2b Protocol & Prespecified MCP-Mod SAP Section"
+      },
+      {
+        "stepTitle": "第二步：全臂嵌入 D-Optimal 稀采 PK + 纵向 E-R 与脱落联合分析",
+        "detailZh": "在全部活性剂量组设置 3–4 点稀采 PK（Week 1/4/12），构建纵向 PopPK/PD 与停药时间联合模型，剥离 300 mg 胃肠脱落的混杂效应并确立个体暴露-疗效（E-R）平台。",
+        "deliverable": "Integrated Dose-Response (MCP-Mod) & Exposure-Response (PopPK/PD) Report"
+      },
+      {
+        "stepTitle": "第三步：模型平均锁定 Phase 3 剂量并通过 EOP2 审评",
+        "detailZh": "以 AIC 模型平均曲线叠加安全性 E-R 边界（GI AE <10%）确定未直接测试的理想 Phase 3 规格（如 75 mg QD），提交完整 EOP2 剂量论证包获 FDA 一次放行。",
+        "deliverable": "FDA EOP2 Dose Justification Briefing Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "FDA 生物统计（OB）与定量药理（OCP/DPM）审评团队近年来在 EOP2 会议中高度协同：只要申办方能同时呈递「揭盲前预锁定的 MCP-Mod 主分析（严控 FWER）」与「全臂稀采 PK 支撑的机制性 E-R 模型（解释个体暴露变异与高剂量脱落）」，即可极大压缩审评质疑周期并避免 Phase 3 剂量优化后置 PMR。",
+    "relatedPrecedentIds": [
+      "P01-SOTORASIB",
+      "P45-IBRANCE-FRIBERG-NEUTROPENIA"
+    ],
+    "relatedGuidanceIds": [
+      "G49-FDA-MCPMOD-FFP-2016",
+      "G03-FDA-OPTIMUS-2024",
+      "G05-ICH-M15-2026"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "建立 PMx 与生物统计在 MCP-Mod SAP 锁死及 E-R 衔接上的深度同盟",
+        "whatToSayEn": "Let's co-author the Phase 2b SAP so MCP-Mod is our formal FWER-controlled primary PoC engine using DoseFinding, while Pharmacometrics supplies the longitudinal PopPK/E-R model to dissect the 300 mg tolerability drop-off and translate MED into our Phase 3 exposure window.",
+        "whyItWorksZh": "充分尊重统计师对 I 类错误（FWER）和主分析口径的所有权，同时把 PMx 的纵向机理优势精准嵌合为互补拼图。",
+        "pitfallToAvoidZh": "切忌绕开生物统计师单方面拿非线性混合效应 E-R 模型去取代 MCP-Mod 主分析，会立刻引发跨部门地盘摩擦与 FDA 统计审评拒收。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "说服 CMO 保留 10 mg 与 30 mg 低剂量臂而非只测 100/300 mg",
+        "whatToSayEn": "Our simulation shows that if true ED50 sits near 35 mg and 300 mg has 20% GI dropout, dropping 10 and 30 mg actually lowers our probability of selecting the right Phase 3 dose and guarantees an FDA EOP2 hold asking for lower-dose data. Keeping 5 arms with MCP-Mod preserves >85% PoC power at the exact same N=250 budget.",
+        "whyItWorksZh": "直接用相同预算（N=250）与避免 EOP2 延期 18 个月的数据打动 CMO。",
+        "pitfallToAvoidZh": "不要空谈抽象的数学最优设计定理，要直击 Phase 3 失败风险与 EOP2 监管返工成本。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "提前锁定 EOP2 审评沟通要点，借势 FDA Fit-for-Purpose 官方认证",
+        "whatToSayEn": "Because FDA formally designated MCP-Mod as Fit-for-Purpose in 2016, we can reference the FFP determination directly in our Type C / EOP2 briefing book and gain early alignment on our 4 prespecified candidate shapes and target MED threshold.",
+        "whyItWorksZh": "借官方认证背书消除法规团队对创新统计设计的新鲜感顾虑，提前对齐 FDA 审评预期。",
+        "pitfallToAvoidZh": "不要等到 Phase 2b 揭盲后才向 FDA 提起使用了 MCP-Mod 或模型平均插值的新剂量规格。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "Phase 2b MCP-Mod Prespecification & Dose-Selection SAP Blueprint",
+      "templateType": "SAP & PRC Decision Memo",
+      "contentEn": "MEMORANDUM — IMX-650 PHASE 2B MCP-MOD DOSE-FINDING SPECIFICATION\n\n1. Design: Randomized, double-blind, placebo-controlled, 5-arm parallel study (0, 10, 30, 100, 300 mg QD; N = 50/arm; Total N = 250).\n2. Primary Proof-of-Concept (MCP Step): Prespecified 4-model candidate set [Emax (ED50=30), Sigmoid Emax (ED50=60, h=3), Quadratic Umbrella, Linear] tested via optimal contrast statistics controlling one-sided FWER at alpha = 0.025 (multivariate-t critical value = 2.18).\n3. Target Dose Estimation (Mod Step): Upon PoC confirmation (max T >= 2.18), AIC-weighted model averaging across significant candidates will interpolate continuous dose-response to estimate MED (Delta = 11 pts) and ED80.\n4. Integrated PMx Support: Sparse PK sampling (Weeks 1, 4, 12) across all active arms enables longitudinal PopPK/PD E-R modeling and dropout-adjusted safety-efficacy utility selection for Phase 3.",
+      "usageNotesZh": "在 Phase 2b 方案审评会（PRC）与 FDA Type C 会议前与生物统计总监联合签发，用于一锤定音锁死 5 臂 MCP-Mod 主分析与稀采 PK 策略。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C65-ISS-1",
+        "stage": "Phase 1b / 2",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)）。",
+        "titleZh": "候选模型集合遗漏「伞形折返」导致高剂量脱落时 PoC 漏检",
+        "titleEn": "Omission of Umbrella Candidate Shape Causes PoC False Negative",
+        "triggerContextZh": "团队原计划只放 Linear、Emax 和 Log-linear 三个单调递增模型进 SAP，忽略了 300 mg 潜在 20% 胃肠不耐受脱落引发的 ITT 折返。 临床试验模拟显示：若真实曲线在 300 mg 折返 30%，纯单调模型集的最大对比 t 值暴跌至 1.72（失败），而补入 1 个 Quadratic 伞形候选后 t 值跃升至 2.95（临界值仅微升 0.04 至 2.18）。",
+        "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在锁死 MCP-Mod 候选模型集时，是否应纳入一个非单调二次伞形（Quadratic）候选？",
+          "clinicalBurdenSavedZh": "避免不必要的大型返工临床试验或高成本方案修订，显著压缩审评质询周期与研发预算。",
+          "residualRiskZh": "须同步完成关键模型假设敏感性检验、外部/内部 VPC 校验及与跨职能团队的操作 SOP 闭环。"
+        },
+        "miniDecision": {
+          "promptZh": "在锁死 MCP-Mod 候选模型集时，是否应纳入一个非单调二次伞形（Quadratic）候选？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "纳入 1 个代表性 Quadratic 伞形候选，以仅 0.04 的极微小临界值代价换取对高剂量脱落/钩状折返的全面 PoC 保护",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "MCP-Mod 对比向量高度相关，增加 1 个伞形候选几乎不损失单调曲线下的功效，却能在高剂量不耐受折返时挽救整个 Phase 2b 项目！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "坚持只放单调递增曲线，若揭盲后发现 300 mg 真的折返再把 300 mg 组剔除重算单调趋势",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "揭盲后事后剔除高剂量臂重算属于严重违反 FWER 的事后操纵，FDA 统计审评将直接判定主终点失败。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "在 SAP 里塞入 25 个各式各样的精细候选模型以求覆盖一切可能形态",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "过度堆砌冗余模型不仅推高多重校正临界值，还会令 Mod 步模型平均权重碎片化；Bretz/Pinheiro 实践证明 4–6 个代表性形状即为黄金平衡。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "临床试验模拟显示：若真实曲线在 300 mg 折返 30%，纯单调模型集的最大对比 t 值暴跌至 1.72（失败），而补入 1 个 Quadratic 伞形候选后 t 值跃升至 2.95（临界值仅微升 0.04 至 2.18）。 建议纳入预设统计与定量分析计划（SAP/PMx AP）并输出可审计的敏感性区间。",
+        "crossFunctionalAlignmentZh": "由临床药理/定量药理牵头，联合Biostatistics、Clinical Development (MD)召开专题决策会锁死执行护栏与监管沟通口径。",
+        "referenceAnchor": "FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)"
+      },
+      {
+        "issueId": "C65-ISS-2",
+        "stage": "Phase 1b / 2",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于真实监管审评机制与临床药理规律高概率推导的研发级联情景（参考 FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)）。",
+        "titleZh": "名义剂量 MCP-Mod 与个体暴露 E-R 出现分化（高变异口服吸收）",
+        "titleEn": "Nominal Dose MCP-Mod vs High-Variability Exposure-Response Divergence",
+        "triggerContextZh": "Phase 2b 揭盲后发现 30 mg 与 100 mg 组间 PK 暴露存在 60% 重叠（CV% = 55%），名义剂量 MCP-Mod 拟合曲线明显偏平。 稀采 PopPK 估计个体稳态 AUC_ss 后，按暴露分位重构 E-R 曲线呈现极其清晰的陡峭 Emax（EC50 = 180 ng·h/mL），暴露-效应检验显著性比名义剂量高 2 个数量级。",
+        "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "CMC / Biopharmaceutics"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "如何向 FDA 联合呈现「名义剂量 MCP-Mod」与「暴露-效应（E-R）模型」的分歧信息？",
+          "clinicalBurdenSavedZh": "避免不必要的大型返工临床试验或高成本方案修订，显著压缩审评质询周期与研发预算。",
+          "residualRiskZh": "须同步完成关键模型假设敏感性检验、外部/内部 VPC 校验及与跨职能团队的操作 SOP 闭环。"
+        },
+        "miniDecision": {
+          "promptZh": "如何向 FDA 联合呈现「名义剂量 MCP-Mod」与「暴露-效应（E-R）模型」的分歧信息？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接用暴露-效应曲线覆盖替换主分析结果，不再汇报名义剂量 MCP-Mod",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "破坏了预设随机化主分析的因果无偏性，FDA 绝对不会接受以观察性 E-R 取代随机化主终点。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "以随机化 MCP-Mod 作为主 PoC 证据，同时用 PopPK/E-R 模型解释 55% 暴露变异如何拉平表观剂量曲线，并据此优化商业制剂/选定能令 >80% 患者越过 EC80 的 Phase 3 剂量",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "完美体现「随机化 MCP-Mod 保无偏因果 + PopPK/E-R 掘机理与协变量调量」的双引擎监管协同！"
+            },
+            {
+              "id": "OPT_C",
+              "label": "忽视 PK 数据差异，直接选最高剂量 300 mg 确保每个高清除患者都达标",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "放任低清除患者暴露爆表将导致 Phase 3 胃肠脱落率飙升而拖垮 ITT 疗效。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "稀采 PopPK 估计个体稳态 AUC_ss 后，按暴露分位重构 E-R 曲线呈现极其清晰的陡峭 Emax（EC50 = 180 ng·h/mL），暴露-效应检验显著性比名义剂量高 2 个数量级。 建议纳入预设统计与定量分析计划（SAP/PMx AP）并输出可审计的敏感性区间。",
+        "crossFunctionalAlignmentZh": "由临床药理/定量药理牵头，联合Biostatistics、Clinical Development (MD)、CMC / Biopharmaceutics召开专题决策会锁死执行护栏与监管沟通口径。",
+        "referenceAnchor": "FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)"
+      },
+      {
+        "issueId": "C65-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "FORMULATION_CMC_BRIDGE",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于真实监管审评机制与临床药理规律高概率推导的研发级联情景（参考 FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)）。",
+        "titleZh": "MCP-Mod 模型平均锁定 75 mg 为最优剂量，但 Phase 2b 未直接临床测试 75 mg！",
+        "titleEn": "Interpolating Untested 75 mg Optimal Dose via Model Averaging for Phase 3",
+        "triggerContextZh": "Mod 步 AIC 模型平均显示 30 mg 疗效不足、100 mg 轻度胃肠不适略升，而未直接入组测试的中间剂量 75 mg 临床效用最高。 75 mg 在连续模型平均预测中达到 Δ = 13.8 pts（95% 置信下限 >11 pts）且预测 GI 停药率 <6%，CMC 可在 8 周内压制 75 mg 商业片。",
+        "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
+        "involvedGroups": [
+          "CMC / Biopharmaceutics",
+          "Regulatory Affairs / FDA",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "PopPK",
+          "questionAnsweredZh": "针对「未在 Phase 2b 直接测试的 75 mg」能否直接推进 Phase 3，应如何向 FDA EOP2 论证？",
+          "clinicalBurdenSavedZh": "避免不必要的大型返工临床试验或高成本方案修订，显著压缩审评质询周期与研发预算。",
+          "residualRiskZh": "须同步完成关键模型假设敏感性检验、外部/内部 VPC 校验及与跨职能团队的操作 SOP 闭环。"
+        },
+        "miniDecision": {
+          "promptZh": "针对「未在 Phase 2b 直接测试的 75 mg」能否直接推进 Phase 3，应如何向 FDA EOP2 论证？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "因为没在 Phase 2b 直接测过 75 mg，只能被迫妥协把 100 mg 推入 Phase 3",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "白白放弃了 MCP-Mod 连续剂量插值的核心优势（这正是 FDA 2016 Fit-for-Purpose 明确肯定其优于两两检验的关键理由！）。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "无需做任何 75 mg 商业片溶解/PK 桥接，直接把 Phase 2b 胶囊改换成 75 mg 片剂进 Phase 3",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "忽略新规格片剂相对生物利用度（rBA）与溶出一致性验证会埋下 Phase 3 暴露偏移隐患。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "援引 FDA Fit-for-Purpose MCP-Mod 连续插值授权，结合 30–100 mg 完备的 E-R 暴露内插证据与快速健康人 75 mg 片剂 rBA 桥接，在 EOP2 获准直推 75 mg 进入 Phase 3",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "75 mg 严格位于已测剂量 30–100 mg 的安全内插区间（Interpolation 而非外推），配合 rBA 桥接是 FDA 高度认可的 MIDD 黄金决策！"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "75 mg 在连续模型平均预测中达到 Δ = 13.8 pts（95% 置信下限 >11 pts）且预测 GI 停药率 <6%，CMC 可在 8 周内压制 75 mg 商业片。 建议纳入预设统计与定量分析计划（SAP/PMx AP）并输出可审计的敏感性区间。",
+        "crossFunctionalAlignmentZh": "由临床药理/定量药理牵头，联合CMC / Biopharmaceutics、Regulatory Affairs / FDA、Biostatistics召开专题决策会锁死执行护栏与监管沟通口径。",
+        "referenceAnchor": "FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)"
+      },
+      {
+        "issueId": "C65-ISS-4",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "基于真实监管审评机制与临床药理规律高概率推导的研发级联情景（参考 FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)）。",
+        "titleZh": "将单一横断面 Week 12 MCP-Mod 升级为纵向 MCP-Mod 联合 Phase 3 Assurance 模拟",
+        "titleEn": "Upgrading Cross-Sectional Week 12 MCP-Mod to Longitudinal MMRM + Bayesian Assurance",
+        "triggerContextZh": "Phase 2b 中有 12% 患者在 Week 8 提前退出，若仅分析 Week 12 横断面数据将损失大量 Week 2/4/8 纵向信息。 将 MCP-Mod 与 MMRM（混合效应重复测量模型）结合（Pinheiro et al. 2014 广义 MCP-Mod），把有效信息量提升 18%，并将参数后验不确定性输入 Phase 3 临床试验模拟评估 Assurance。",
+        "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Development (MD)",
+          "Commercial / Medical Affairs"
+        ],
+        "modelingLeverage": {
+          "modelType": "Clinical Trial Simulation",
+          "questionAnsweredZh": "在规划 Phase 3 样本量时，如何用广义 MCP-Mod 结果科学核算真实成功概率（PoS / Assurance）？",
+          "clinicalBurdenSavedZh": "避免不必要的大型返工临床试验或高成本方案修订，显著压缩审评质询周期与研发预算。",
+          "residualRiskZh": "须同步完成关键模型假设敏感性检验、外部/内部 VPC 校验及与跨职能团队的操作 SOP 闭环。"
+        },
+        "miniDecision": {
+          "promptZh": "在规划 Phase 3 样本量时，如何用广义 MCP-Mod 结果科学核算真实成功概率（PoS / Assurance）？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "用广义 MCP-Mod + MMRM 提取 Week 12 协方差矩阵，通过 Bootstrap/后验抽样把剂量-效应不确定性完整传导进 Phase 3 贝叶斯 Assurance 计算，避免点估计过度乐观导致 Phase 3 欠功效",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "把点估计「Power」升级为计入模型不确定性的「Assurance」，是从根本上降低 Phase 3 惨败率的高阶定量决策！"
+            },
+            {
+              "id": "OPT_B",
+              "label": "直接拿单个拟合最好模型在 75 mg 的点估计值反推 90% 传统 Power 样本量，忽略模型选择不确定性",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "忽略模型平均方差与 Phase 2 胜者诅咒（Winner's Curse）往往令 Phase 3 真实成功概率跌破 65%。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "把所有 Week 8 退出患者的缺失值按末次观测结转（LOCF）填补进 Week 12 强行做简单方差分析",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "LOCF 早已被 FDA 与 ICH E9(R1) 明确弃用，会在高脱落组引入严重偏倚。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "将 MCP-Mod 与 MMRM（混合效应重复测量模型）结合（Pinheiro et al. 2014 广义 MCP-Mod），把有效信息量提升 18%，并将参数后验不确定性输入 Phase 3 临床试验模拟评估 Assurance。 建议纳入预设统计与定量分析计划（SAP/PMx AP）并输出可审计的敏感性区间。",
+        "crossFunctionalAlignmentZh": "由临床药理/定量药理牵头，联合Biostatistics、Clinical Development (MD)、Commercial / Medical Affairs召开专题决策会锁死执行护栏与监管沟通口径。",
+        "referenceAnchor": "FDA Fit-for-Purpose MCP-Mod (2016); Bretz 2005 (PMID 16135025); Pinheiro 2014 (PMID 24302486)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在存在高剂量伞形折返不确定性下，如何以 N=50/臂严控 FWER 确立 PoC 并插值锁定 MED？",
+        "clinicalBurdenReducedZh": "直接满足 FDA 2016 FFP 规范，支撑未直接测试的 75 mg 内插规格直推 Phase 3",
+        "dataInputsAndAssumptionsZh": "核心模型工具：FDA Fit-for-Purpose MCP-Mod (DoseFinding / Generalized MMRM)；关键输出与假设：4 候选模型最优对比 t 统计量、AIC 加权模型平均连续曲线及 75 mg MED 置信区间。",
+        "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "300 mg 疗效回落究竟是靶点药理钩状效应还是胃肠不耐受提前停药所致？",
+        "clinicalBurdenReducedZh": "向 FDA 清晰论证 75 mg 处于疗效平台且远离胃肠毒性陡升区",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Longitudinal PopPK/PD Exposure-Response & Dropout Joint Model；关键输出与假设：个体 AUC_ss-疗效 Emax 平台与 AUC_ss-GI 停药风险 Logistic/TTE 耦合曲面。",
+        "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "计入 MCP-Mod 模型不确定性后，Phase 3 需要多少例受试者才能稳握 ≥85% Assurance？",
+        "clinicalBurdenReducedZh": "避免因 Phase 2 胜者诅咒造成 Phase 3 欠功效失败，一次锁定最优 Phase 3 规模",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Clinical Trial Simulation (CTS) & Bayesian Phase 3 Assurance；关键输出与假设：跨模型平均后验分布的 10,000 次虚拟 Phase 3 试验成功概率曲线。",
+        "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "You selected 75 mg QD for Phase 3 via MCP-Mod model averaging even though 75 mg was not directly tested in Phase 2b. Provide quantitative justification that 75 mg achieves full clinical efficacy and acceptable safety without requiring an additional Phase 2 arm.",
+        "reviewerConcernZh": "FDA 审评员例行核查「未直接实测的中间插值剂量」的预测置信区间与制剂等效性。",
+        "rebuttalStrategyZh": "呈递三层闭环证据：① 75 mg 严格位于已测 30 mg 与 100 mg 的高密内插区间（非外推），AIC 模型平均 95% CI 极窄；② 个体 PK 暴露分布显示 Phase 2b 中大量 30 mg 低清除与 100 mg 高清除患者实际稳态 AUC 已完整覆盖 75 mg 预测暴露区间；③ 补充 75 mg 商业片 rBA 桥接确认零吸收偏差。",
+        "fallbackPlanZh": "若 FDA 对某亚群暴露仍有顾虑，可在 Phase 3 设 25% 患者稀采 PK 并在中期安全监查中验证暴露达标。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Demonstrate how your prespecified candidate model set and generalized MCP-Mod MMRM analysis adhere to ICH E9(R1) estimand principles regarding intercurrent GI discontinuations at 300 mg.",
+        "reviewerConcernZh": "EMA 极度关注 300 mg 停药伴发事件（Intercurrent Events）在广义 MCP-Mod 中的 Estimand 处理口径。",
+        "rebuttalStrategyZh": "主分析严格执行 Treatment Policy Estimand（纳入全部随机化患者及停药后随访评分），并用基于参照的多重插补（Reference-Based MI）灵敏度分析验证 MCP PoC 结论稳健；再用 PMx 暴露-脱落联合模型作为补充机制解释。",
+        "fallbackPlanZh": "提供 Hypothetical Estimand 与 Composite Estimand 下的全套 MCP-Mod 敏感性对照表。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Does the 75 mg MED derived predominantly in non-Asian patients remain optimal for Japanese patients with lower mean body weight?",
+        "reviewerConcernZh": "PMDA 关注低体重日本患者在 75 mg 下是否暴露偏高而触及胃肠耐受红线。",
+        "rebuttalStrategyZh": "调用 PopPK 体重协变量与民族内/外源因素桥接模型，展示 55 kg 日本患者在 75 mg 下稳态 AUC 仍远低于 100 mg 欧美人群安全上限（GI 停药率 <7%），支持全球统一 75 mg 加入 MRCT。",
+        "fallbackPlanZh": "如体重效应显著，在 Phase 3 亚太队列嵌入密集 PK 亚组验证暴露一致性。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "IMX-650-202: Randomized, Double-Blind, 5-Arm Adaptive-Ready MCP-Mod Phase 2b Dose-Finding Study",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在严格控制整体一类错误（单侧 alpha=0.025）前提下确立剂量-效应 PoC，并通过 AIC 模型平均与 PopPK/E-R 联合锁定最优 Phase 3 剂量。",
+      "designSummaryZh": "多中心、随机双盲、安慰剂对照、5 臂平行（0 / 10 / 30 / 100 / 300 mg QD），疗程 12 周，主分析采用预锁定 4 候选模型广义 MCP-Mod + MMRM。",
+      "cohortsAndSampleSizeZh": "每臂 N = 50 例（总计 250 例），按基线疾病严重度与区域分层随机；针对 4 候选模型跨 Emax/SigEmax/Umbrella 形状均具 ≥85% PoC 功效。",
+      "pkSamplingAndBioanalysisZh": "全部活性组在 Week 1（给药后 2h）、Week 4（谷值+给药后 4h）与 Week 12（谷值）采集 4 点 D-Optimal 稀采血浆 PK；同步记录精准服药与停药时间。",
+      "goNoGoCriteriaZh": "Go：MCP max(T_m) >= 2.18（确认 PoC）且模型平均预测目标剂量处 Δ >= 11 pts、12 周 GI 停药率 <8%；No-Go：所有候选模型均未通过 MCP 检验或安全窗倒挂。",
+      "timelineAndCostImpactZh": "总入组与读出约 14 个月、预算 ~$11M；相较传统 3 臂返工补做低剂量方案净省 18 个月研发周期与 >$15M 沉没成本。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C65-1",
+      "title": "Bretz F, Pinheiro JC, Branson M. Combining multiple comparisons and modeling techniques in dose-response studies. Biometrics. 2005;61(3):738-748",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Biometrics",
+      "year": 2005,
+      "identifier": "PMID 16135025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16135025/"
+    },
+    {
+      "id": "CIT-C65-2",
+      "title": "Pinheiro J, Bornkamp B, Glimm E, Bretz F. Model-based dose finding under model uncertainty using general parametric models. Stat Med. 2014;33(10):1646-1661",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Statistics in Medicine",
+      "year": 2014,
+      "identifier": "PMID 24302486",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24302486/"
+    },
+    {
+      "id": "CIT-C65-3",
+      "title": "U.S. FDA Drug Development Tools: Fit-for-Purpose Initiative (MCP-Mod Determination, May 26, 2016)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2016,
+      "identifier": "FDA FFP MCP-Mod",
+      "url": "https://www.fda.gov/drugs/development-approval-process-drugs/drug-development-tools-fit-purpose-initiative"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

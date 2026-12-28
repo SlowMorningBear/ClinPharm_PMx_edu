@@ -1,0 +1,72 @@
+{
+  "id": "G49-FDA-MCPMOD-FFP-2016",
+  "code": "FDA FFP MCP-Mod (2016)",
+  "titleEn": "FDA Drug Development Tools Fit-for-Purpose Determination: MCP-Mod Statistical Methodology for Phase 2 Dose-Finding",
+  "titleZh": "FDA Fit-for-Purpose 认证方法学：MCP-Mod Phase 2 剂量探索统计与定量建模规范",
+  "agency": "FDA",
+  "status": "Final",
+  "effectiveDate": "2016-05",
+  "phases": [
+    "Phase 1b / 2",
+    "Phase 2b / 3"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC",
+    "Oligonucleotide"
+  ],
+  "summaryZh": "2016 年 5 月 26 日，FDA 在 Drug Development Tools（DDT）Fit-for-Purpose 倡议下正式认定 MCP-Mod（多重比较程序与建模，Bretz et al. 2005 / Pinheiro et al. 2014）为高度稳健的 Phase 2 剂量探索方法学（同期亦获 EMA CHMP 正面 Qualification Opinion）。其核心价值是在模型形态不确定下，先经 MCP 最优对比检验严格控制整体一类错误（FWER）确立剂量-效应 PoC，再经 Mod 模型平均或最优模型连续插值精准估计最小有效剂量（MED）与 Phase 3 目标剂量。",
+  "keyThresholds": [
+    {
+      "metric": "MCP 步多重对比检验（PoC 确认）",
+      "threshold": "max_m(T_m) >= q_{1-alpha}（严格控制 FWER，单侧 alpha=0.025）",
+      "implicationZh": "利用跨剂量组整体趋势借力，比传统逐臂 Dunnett 两两检验显著提升统计功效并能精准捕获伞形/平台形态。"
+    },
+    {
+      "metric": "候选模型集合（Candidate Model Set）预先锁定",
+      "threshold": "必须在揭盲前 SAP 中预先声明 3–6 个涵盖线性/Emax/SigEmax/二次伞形等代表性候选曲线",
+      "implicationZh": "严禁看数据后事后挑选曲线拟合（Data Dredging），否则丧失 FWER 控制并被 FDA 生物统计审评直接驳回。"
+    },
+    {
+      "metric": "剂量跨度与暴露-效应桥接",
+      "threshold": "建议覆盖 4–5 个剂量臂（含安慰剂）跨越至少 10–30 倍剂量范围，并联合暴露-效应（E-R）验证",
+      "implicationZh": "剂量跨度过窄（如仅测 50/100 mg）将导致 ED50 无法辨识，模型平均置信区间急剧发散。"
+    }
+  ],
+  "practicalPitfallsZh": [
+    "临床团队为省钱仅设安慰剂 + 2 个高剂量臂，导致所有活性组都落在 Emax 平台期，MCP-Mod 无法估出 ED50 与 MED。",
+    "候选模型全选单调递增曲线却漏掉二次伞形（Quadratic）候选，一旦高剂量因不耐受或脱落引发疗效折返将直接漏检 PoC。"
+  ],
+  "citations": [
+    {
+      "id": "CIT-G49-1",
+      "title": "U.S. FDA Drug Development Tools: Fit-for-Purpose Initiative (MCP-Mod Determination, May 26, 2016)",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA CDER",
+      "year": 2016,
+      "identifier": "FDA FFP MCP-Mod",
+      "url": "https://www.fda.gov/drugs/development-approval-process-drugs/drug-development-tools-fit-purpose-initiative"
+    },
+    {
+      "id": "CIT-G49-2",
+      "title": "Bretz F, Pinheiro JC, Branson M. Combining multiple comparisons and modeling techniques in dose-response studies. Biometrics. 2005;61(3):738-748",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Biometrics",
+      "year": 2005,
+      "identifier": "PMID 16135025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16135025/"
+    },
+    {
+      "id": "CIT-G49-3",
+      "title": "Pinheiro J, Bornkamp B, Glimm E, Bretz F. Model-based dose finding under model uncertainty using general parametric models. Stat Med. 2014;33(10):1646-1661",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Statistics in Medicine",
+      "year": 2014,
+      "identifier": "PMID 24302486",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24302486/"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

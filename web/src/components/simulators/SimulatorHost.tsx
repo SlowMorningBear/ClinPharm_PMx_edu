@@ -38,6 +38,12 @@ import {
   PbpkTdiAutoInductionSimulator,
   PopPkGofDiagnosticsSimulator,
 } from './AdvancedPmxSimulatorsPack';
+import {
+  McpModDoseFindingSimulator,
+  NeonatalOntogenySimulator,
+  PulmonaryOipPbbmSimulator,
+  VaccinePersistenceSimulator,
+} from './FrontierPmxSimulatorsPack';
 
 export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
   switch (type) {
@@ -105,5 +111,13 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
       return <JointBiomarkerSurvivalSimulator />;
     case 'local_pbbm_ivpt':
       return <LocalPbbmIvptSimulator />;
+    case 'mcp_mod_dose_finding':
+      return <McpModDoseFindingSimulator />;
+    case 'neonatal_ontogeny_pbpk':
+      return <NeonatalOntogenySimulator />;
+    case 'vaccine_immune_persistence':
+      return <VaccinePersistenceSimulator />;
+    case 'pulmonary_oip_pbbm':
+      return <PulmonaryOipPbbmSimulator />;
   }
 };

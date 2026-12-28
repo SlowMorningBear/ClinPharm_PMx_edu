@@ -326,6 +326,10 @@ import {
   simulatePbpkTdiAutoInduction,
   simulateJointBiomarkerSurvival,
   simulateLocalPbbmIvptVbe,
+  evaluateMcpModDoseFinding,
+  simulateNeonatalOntogeny,
+  simulateVaccinePersistence,
+  simulatePulmonaryOipPbbm,
 } from '../web/src/engine/pkpdEngine';
 
 describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
@@ -600,5 +604,96 @@ describe('PMx_edu Wave 11 Advanced PMx Engines (29–32)', () => {
     expect(good.vbePass).toBe(true);
     expect(good.aucCiLow).toBeGreaterThanOrEqual(0.8);
     expect(good.aucCiHigh).toBeLessThanOrEqual(1.25);
+  });
+});
+
+describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
+  it('proves MCP-Mod rescues PoC under umbrella drop-off when naive pairwise Dunnett fails', () => {
+    const res = evaluateMcpModDoseFinding({
+      trueShape: 'QUADRATIC_UMBRELLA',
+      emaxEffect: 12,
+      ed50_mg: 35,
+      nPerArm: 45,
+      residualSd: 24,
+      targetDelta: 9,
+    });
+    expect(res.pocConfirmed).toBe(true);
+    expect(res.maxMcpTStat).toBeGreaterThanOrEqual(res.criticalValue);
+    expect(res.maxPairwiseTStat).toBeLessThan(res.pairwiseCriticalValue);
+    expect(res.winningCandidate).toContain('Quadratic');
+    expect(res.estimatedMed_mg).not.toBeNull();
+  });
+
+  it('quantifies >3x naive WT^0.75 clearance overprediction in 32-week preterm neonates via Rhodin maturation', () => {
+    const preterm = simulateNeonatalOntogeny({
+      postmenstrualAge_wk: 32,
+      bodyWeight_kg: 1.6,
+      fractionRenal: 0.85,
+      proposedDose_mgKg: 20,
+      dosingInterval_hr: 8,
+    });
+    const infant1yr = simulateNeonatalOntogeny({
+      postmenstrualAge_wk: 92,
+      bodyWeight_kg: 9.5,
+      fractionRenal: 0.85,
+      proposedDose_mgKg: 15,
+      dosingInterval_hr: 8,
+    });
+    expect(preterm.naiveOverpredictionFold).toBeGreaterThan(3.5);
+    expect(preterm.exposureRatioVsAdult).toBeGreaterThan(2.4);
+    expect(infant1yr.combinedMaturationPct).toBeGreaterThan(88);
+    expect(preterm.recommendedDose_mgKg).toBeLessThan(8);
+  });
+
+  it('reproduces Khoury 2021 dual-threshold waning and Month-12 booster memory restoration', () => {
+    const noBoost = simulateVaccinePersistence({
+      peakTiterRatioVsConv: 3.2,
+      llpcFraction: 0.15,
+      slpcHalfLife_days: 55,
+      llpcHalfLife_days: 730,
+      variantFoldDrop: 3.5,
+      boosterMonth: 0,
+    });
+    const withBoost = simulateVaccinePersistence({
+      peakTiterRatioVsConv: 3.2,
+      llpcFraction: 0.15,
+      slpcHalfLife_days: 55,
+      llpcHalfLife_days: 730,
+      variantFoldDrop: 3.5,
+      boosterMonth: 12,
+    });
+    expect(noBoost.veSevereMonth12Pct).toBeGreaterThan(noBoost.veSympMonth12Pct + 25);
+    expect(withBoost.veSympMonth12Pct).toBeGreaterThan(noBoost.veSympMonth12Pct + 25);
+  });
+
+  it('exposes swallowed GI masking in unblocked OIP PK vs charcoal-block sensitivity to MMAD shift', () => {
+    const fineBlk = simulatePulmonaryOipPbbm({
+      mmad_um: 2.8,
+      pifr_Lmin: 60,
+      dissolutionRate_perHr: 0.30,
+      mccRate_perHr: 0.35,
+      oralBioavailabilityPct: 20,
+      charcoalBlock: true,
+    });
+    const coarseBlk = simulatePulmonaryOipPbbm({
+      mmad_um: 4.2,
+      pifr_Lmin: 60,
+      dissolutionRate_perHr: 0.30,
+      mccRate_perHr: 0.35,
+      oralBioavailabilityPct: 20,
+      charcoalBlock: true,
+    });
+    const coarseUnblk = simulatePulmonaryOipPbbm({
+      mmad_um: 4.2,
+      pifr_Lmin: 60,
+      dissolutionRate_perHr: 0.30,
+      mccRate_perHr: 0.35,
+      oralBioavailabilityPct: 20,
+      charcoalBlock: false,
+    });
+    expect(coarseBlk.lungBioavailablePct).toBeLessThan(fineBlk.lungBioavailablePct - 10);
+    expect(coarseBlk.auc24_pgHrML).toBeLessThan(fineBlk.auc24_pgHrML * 0.72);
+    expect(coarseUnblk.giContributionPct).toBeGreaterThan(30);
+    expect(coarseUnblk.auc24_pgHrML).toBeGreaterThan(coarseBlk.auc24_pgHrML * 1.4);
   });
 });

@@ -425,20 +425,21 @@ export const CampaignSimulatorView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Persistent Executive War Room Header & HUD */}
-      <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-pharma-950 to-indigo-950 p-5 text-white shadow-md">
+      {/* Persistent Executive War Room Header & HUD — Google Cloud Telemetry Surface */}
+      <div className="rounded-[24px] border border-[#dadce0] bg-[#f0f4f9] p-6 shadow-m3-1">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0]">
               <Gamepad2 className="h-3.5 w-3.5" />
-              War Room Engine v4.0 · 9 大原型 × 8 阶段 · 因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
+              War Room v4.0 · 9 大原型 × 8 阶段 · 因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
             </div>
-            <h1 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+            <h1 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-[#1f1f1f] sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
             </h1>
-            <p className="mt-0.5 text-xs text-slate-300">
-              {asset.physics.competitorBenchmark} · 随机物理种子 <span className="font-mono text-amber-300">#{seed}</span> · 难度：
-              <span className="font-bold text-sky-300">
+            <p className="mt-1 text-xs text-[#5f6368]">
+              {asset.physics.competitorBenchmark} · 随机物理种子{' '}
+              <span className="font-mono font-semibold text-[#1967d2]">#{seed}</span> · 难度：
+              <span className="font-semibold text-[#1f1f1f]">
                 {difficulty === 'PRINCIPAL_HARDCORE' ? 'VP/Principal 硬核模式' : '标准实战模式'}
               </span>
             </p>
@@ -446,15 +447,15 @@ export const CampaignSimulatorView: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={rollNewSeed}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1a73e8] px-4 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-[#1557b0]"
             >
-              <Dices className="h-4 w-4 text-amber-300" />
+              <Dices className="h-3.5 w-3.5" />
               随机新分子
             </button>
             {step !== 'SETUP' && (
               <button
                 onClick={() => setStep('SETUP')}
-                className="inline-flex items-center gap-1 rounded-xl bg-white/10 px-3 py-2 text-xs font-medium text-slate-200 ring-1 ring-white/15 hover:bg-white/20"
+                className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] bg-white px-4 py-2 text-xs font-medium text-[#444746] transition hover:bg-[#f8f9fa]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 重新建档
@@ -463,7 +464,7 @@ export const CampaignSimulatorView: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <HudStat icon={Clock} label="累计研发耗时" value={`${hud.months} 月`} tone="sky" />
           <HudStat icon={DollarSign} label="累计临药/临床经费" value={`$${hud.budget}M`} tone="amber" />
           <HudStat icon={ShieldCheck} label="FDA 监管信任度" value={`${hud.regTrust}/100`} tone={hud.regTrust >= 70 ? 'emerald' : hud.regTrust >= 50 ? 'amber' : 'rose'} />
@@ -473,23 +474,23 @@ export const CampaignSimulatorView: React.FC = () => {
 
         {/* Cross-Stage Compounding Evidence Strip */}
         {step !== 'SETUP' && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-[11px] ring-1 ring-white/10">
-            <span className="font-bold text-amber-300">实时因果证据链状态：</span>
-            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
-              ICH M15 分级：{evidenceState.middCredibilityTier}
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-[11px] text-[#444746]">
+            <span className="font-semibold text-[#1967d2]">实时因果证据链：</span>
+            <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
+              ICH M15：{evidenceState.middCredibilityTier}
             </span>
-            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
-              有符号暴露偏倚：{evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
+            <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
+              暴露偏倚：{evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
               {evidenceState.signedExposureBiasPct}%
             </span>
-            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
-              综合 E-R 不确定度 ω：{evidenceState.effectiveUncertaintyOmegaPct}%
+            <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
+              综合不确定度 ω：{evidenceState.effectiveUncertaintyOmegaPct}%
             </span>
-            <span className="rounded bg-white/10 px-2 py-0.5 font-mono">
-              Backfill 证据：{evidenceState.backfillEvidenceStrength}
+            <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
+              Backfill：{evidenceState.backfillEvidenceStrength}
             </span>
             {evidenceState.activeDeficiencies.length > 0 && (
-              <span className="rounded bg-rose-500/30 px-2 py-0.5 font-bold text-rose-200 ring-1 ring-rose-400/40">
+              <span className="rounded-full bg-[#fce8e6] px-2.5 py-0.5 font-semibold text-[#c5221f]">
                 携带上游隐患：{evidenceState.activeDeficiencies.length} 项
               </span>
             )}
@@ -501,12 +502,12 @@ export const CampaignSimulatorView: React.FC = () => {
           {STEPS_NAV.map((s) => (
             <div
               key={s.id}
-              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium ${
                 step === s.id
-                  ? 'bg-amber-400 text-slate-950 shadow-sm'
+                  ? 'bg-[#1a73e8] text-white shadow-sm'
                   : s.done
-                  ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-                  : 'bg-white/5 text-slate-400 ring-1 ring-white/10'
+                  ? 'bg-[#e6f4ea] text-[#137333]'
+                  : 'border border-[#dadce0] bg-white text-[#5f6368]'
               }`}
             >
               {s.done && <CheckCircle2 className="h-3 w-3" />}
@@ -543,13 +544,13 @@ export const CampaignSimulatorView: React.FC = () => {
                 >
                   {portfolioMode ? '🏢 双管线组合博弈：已开启' : '🏢 开启双管线组合模式'}
                 </button>
-                <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1">
+                <div className="flex items-center gap-1 rounded-full bg-[#f0f4f9] p-1">
                   {(['STANDARD', 'PRINCIPAL_HARDCORE'] as CampaignDifficulty[]).map((d) => (
                     <button
                       key={d}
                       onClick={() => setDifficulty(d)}
-                      className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
-                        difficulty === d ? 'bg-slate-900 text-amber-300 shadow-sm' : 'text-slate-600'
+                      className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
+                        difficulty === d ? 'bg-[#1a73e8] text-white shadow-sm' : 'text-[#444746] hover:text-[#1f1f1f]'
                       }`}
                     >
                       {d === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
@@ -1828,18 +1829,18 @@ const HudStat: React.FC<{
   tone: 'sky' | 'amber' | 'emerald' | 'rose';
 }> = ({ icon: Icon, label, value, tone }) => {
   const toneColor = {
-    sky: 'text-sky-300',
-    amber: 'text-amber-300',
-    emerald: 'text-emerald-300',
-    rose: 'text-rose-300',
+    sky: 'text-[#1967d2]',
+    amber: 'text-[#b06000]',
+    emerald: 'text-[#137333]',
+    rose: 'text-[#c5221f]',
   }[tone];
   return (
-    <div className="rounded-xl bg-white/5 px-3 py-2 ring-1 ring-white/10">
-      <div className="flex items-center gap-1.5 text-[10px] font-medium text-slate-300">
+    <div className="rounded-2xl border border-[#dadce0] bg-white px-3.5 py-2.5 shadow-sm">
+      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#5f6368]">
         <Icon className={`h-3.5 w-3.5 ${toneColor}`} />
         {label}
       </div>
-      <div className={`mt-0.5 font-mono text-sm font-bold ${toneColor}`}>{value}</div>
+      <div className={`mt-1 font-mono text-base font-semibold ${toneColor}`}>{value}</div>
     </div>
   );
 };

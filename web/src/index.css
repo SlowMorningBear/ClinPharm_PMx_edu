@@ -2,31 +2,216 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+ * Google Material Design 3 (Material You / Workspace / Cloud) Design Tokens
+ * ============================================================================ */
+:root {
+  --md-surface-canvas: #f8f9fa;
+  --md-surface-card: #ffffff;
+  --md-surface-container-low: #f0f4f9;
+  --md-surface-container: #e9eef6;
+  --md-outline: #dadce0;
+  --md-outline-subtle: #e8eaed;
+  --md-on-surface: #1f1f1f;
+  --md-on-surface-variant: #444746;
+  --md-on-surface-muted: #5f6368;
+  --md-primary: #1a73e8;
+  --md-primary-hover: #1557b0;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+  color-scheme: light;
+}
+
+/* Google Material 3 Dark Theme (clean elevation & high-legibility inversion) */
+html[data-theme='dark'] {
+  --md-surface-canvas: #131314;
+  --md-surface-card: #1e1f20;
+  --md-surface-container-low: #202124;
+  --md-surface-container: #282a2c;
+  --md-outline: #3c4043;
+  --md-outline-subtle: #2d2f31;
+  --md-on-surface: #e3e3e3;
+  --md-on-surface-variant: #c4c7c5;
+  --md-on-surface-muted: #9aa0a6;
+  --md-primary: #8ab4f8;
+  --md-primary-hover: #aecbfa;
+  --md-primary-container: #0842a0;
+  --md-on-primary-container: #d3e3fd;
+  color-scheme: dark;
+}
+
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    background-color: var(--md-surface-canvas);
+    color: var(--md-on-surface);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
 }
 
-.katex-display {
-  margin: 0.5rem 0 !important;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 0.25rem 0;
+/* Cohesive Material 3 Dark-mode surface overrides across Tailwind utility cards */
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-white\/95,
+html[data-theme='dark'] .bg-white\/90 {
+  background-color: #1e1f20 !important;
+}
+html[data-theme='dark'] .bg-slate-50,
+html[data-theme='dark'] .bg-slate-50\/70,
+html[data-theme='dark'] .bg-slate-50\/60,
+html[data-theme='dark'] .bg-\[\#f8f9fa\],
+html[data-theme='dark'] .bg-\[\#f0f4f9\],
+html[data-theme='dark'] .bg-gSurface-canvas,
+html[data-theme='dark'] .bg-gSurface-low {
+  background-color: #131314 !important;
+}
+html[data-theme='dark'] .bg-slate-100,
+html[data-theme='dark'] .bg-\[\#e9eef6\],
+html[data-theme='dark'] .bg-gSurface-container {
+  background-color: #282a2c !important;
+}
+html[data-theme='dark'] .border-slate-200,
+html[data-theme='dark'] .border-slate-200\/80,
+html[data-theme='dark'] .border-slate-100,
+html[data-theme='dark'] .border-\[\#dadce0\],
+html[data-theme='dark'] .border-\[\#e0e3e7\],
+html[data-theme='dark'] .border-gSurface-border {
+  border-color: #3c4043 !important;
+}
+html[data-theme='dark'] .text-slate-900,
+html[data-theme='dark'] .text-slate-800,
+html[data-theme='dark'] .text-\[\#1f1f1f\],
+html[data-theme='dark'] .text-gSurface-ink {
+  color: #e3e3e3 !important;
+}
+html[data-theme='dark'] .text-slate-700,
+html[data-theme='dark'] .text-slate-600,
+html[data-theme='dark'] .text-\[\#444746\],
+html[data-theme='dark'] .text-gSurface-muted {
+  color: #c4c7c5 !important;
+}
+html[data-theme='dark'] .text-slate-500,
+html[data-theme='dark'] .text-slate-400,
+html[data-theme='dark'] .text-\[\#5f6368\],
+html[data-theme='dark'] .text-gSurface-subtle {
+  color: #9aa0a6 !important;
+}
+html[data-theme='dark'] .text-pharma-700,
+html[data-theme='dark'] .text-pharma-800,
+html[data-theme='dark'] .text-\[\#0b57d0\],
+html[data-theme='dark'] .text-\[\#1a73e8\] {
+  color: #8ab4f8 !important;
+}
+html[data-theme='dark'] .bg-pharma-50,
+html[data-theme='dark'] .bg-pharma-50\/70,
+html[data-theme='dark'] .bg-\[\#e8f0fe\],
+html[data-theme='dark'] .bg-\[\#d3e3fd\] {
+  background-color: rgba(138, 180, 248, 0.16) !important;
+  color: #d3e3fd !important;
+}
+html[data-theme='dark'] .bg-emerald-50,
+html[data-theme='dark'] .bg-emerald-50\/70,
+html[data-theme='dark'] .bg-\[\#e6f4ea\] {
+  background-color: rgba(129, 201, 149, 0.14) !important;
+}
+html[data-theme='dark'] .text-emerald-800,
+html[data-theme='dark'] .text-emerald-700,
+html[data-theme='dark'] .text-\[\#137333\] {
+  color: #81c995 !important;
+}
+html[data-theme='dark'] .bg-amber-50,
+html[data-theme='dark'] .bg-amber-50\/70,
+html[data-theme='dark'] .bg-\[\#fef7e0\] {
+  background-color: rgba(253, 214, 99, 0.14) !important;
+}
+html[data-theme='dark'] .text-amber-800,
+html[data-theme='dark'] .text-amber-900,
+html[data-theme='dark'] .text-\[\#b06000\] {
+  color: #fdd663 !important;
+}
+html[data-theme='dark'] .bg-rose-50,
+html[data-theme='dark'] .bg-rose-50\/70,
+html[data-theme='dark'] .bg-\[\#fce8e6\] {
+  background-color: rgba(242, 139, 130, 0.14) !important;
+}
+html[data-theme='dark'] .text-rose-800,
+html[data-theme='dark'] .text-rose-700,
+html[data-theme='dark'] .text-\[\#c5221f\] {
+  color: #f28b82 !important;
+}
+html[data-theme='dark'] .text-\[\#007b83\] {
+  color: #78d9ec !important;
+}
+html[data-theme='dark'] .text-\[\#7627bb\] {
+  color: #c58af9 !important;
+}
+html[data-theme='dark'] .text-\[\#1967d2\] {
+  color: #8ab4f8 !important;
+}
+html[data-theme='dark'] .bg-\[\#e4f7fb\] {
+  background-color: rgba(120, 217, 236, 0.14) !important;
+}
+html[data-theme='dark'] .bg-\[\#f3e8fd\] {
+  background-color: rgba(197, 138, 249, 0.14) !important;
 }
 
-/* Custom subtle scrollbars for code & email artifacts */
+/* Google Material 3 Refined Range Sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #d3e3fd;
+  outline: none;
+}
+html[data-theme='dark'] input[type='range'] {
+  background: #3c4043;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--md-primary);
+  border: 2px solid var(--md-surface-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(26, 115, 232, 0.14);
+}
+
+.katex-display {
+  margin: 0.65rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+/* Subtle Google-style scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #dadce0;
   border-radius: 9999px;
 }
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #5f6368;
+}
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9aa0a6;
 }
