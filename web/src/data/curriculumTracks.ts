@@ -6,7 +6,8 @@ export type TrackId =
   | 'TRACK_IMMUNO_RARE'
   | 'TRACK_INFECTIOUS_SP'
   | 'TRACK_CNS_NEXTGEN'
-  | 'TRACK_PMX_GOV';
+  | 'TRACK_PMX_GOV'
+  | 'TRACK_PMX_MASTERY';
 
 export interface CurriculumTrack {
   id: TrackId;
@@ -98,6 +99,16 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
       '直击顶级药理学家核心工艺：ICH E17 MRCT 与 UGT1A1、高 BLQ M3 似然法、免疫治疗时变 CL 反向因果混杂、RWE 外部对照、AI/SciML 可信度、美欧日中统筹及 483 核查挽救。',
     badgeColor: 'bg-slate-200 text-slate-900 ring-slate-300',
     caseIds: ['C18', 'C49', 'C50', 'C51', 'C52', 'C53', 'C54'],
+  },
+  {
+    id: 'TRACK_PMX_MASTERY',
+    shortTitleZh: 'Track 9 · 核心 PMx 建模大师课',
+    titleZh: '核心定量药理模型决策：MBMA、Friberg、FIM、疾病进展、RTTE 与 QSP/VBE',
+    titleEn: 'Core Pharmacometrics Modeling: MBMA, Friberg, PopED FIM, Disease Prog, RTTE/Markov & CTS/QSP-VBE',
+    descriptionZh:
+      '纯粹以定量模型产生临床决策核心依据：MBMA 竞品对标与 Phase 3 Go/No-Go、Friberg 5 室骨髓抑制排程、D-Optimal FIM 稀疏采血可识别性、AD 延迟启动疾病修饰斜率、RTTE/Markov 离散状态转移及 CTS/QSP VPop/PBBM-VBE。',
+    badgeColor: 'bg-cyan-100 text-cyan-900 ring-cyan-300',
+    caseIds: ['C55', 'C56', 'C57', 'C58', 'C59', 'C60'],
   },
 ];
 

@@ -79,6 +79,10 @@ export const SimulatorTypeSchema = z.enum([
   'fcrn_igg_qsp',
   'cns_bbb_pet_ro',
   'blq_m3_tvc_bias',
+  'mbma_benchmark_pos',
+  'friberg_myelosuppression',
+  'doptimal_fim_design',
+  'disease_prog_rtte',
 ]);
 export type SimulatorType = z.infer<typeof SimulatorTypeSchema>;
 
@@ -307,7 +311,7 @@ export type ProgramDossier = z.infer<typeof ProgramDossierSchema>;
 export const CaseModuleSchema = z.object({
   id: z.string().regex(/^C\d{2}$/),
   order: z.number().int().min(1),
-  wave: z.number().int().min(1).max(9),
+  wave: z.number().int().min(1).max(10),
   titleZh: z.string().min(5),
   titleEn: z.string().min(5),
   subtitleZh: z.string().min(10),

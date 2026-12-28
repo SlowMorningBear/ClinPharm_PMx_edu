@@ -1,0 +1,536 @@
+{
+  "id": "C58",
+  "order": 58,
+  "wave": 10,
+  "titleZh": "纵向疾病进展模型与延迟启动设计（Delayed-Start）：区分“症状改善”与“疾病修饰（Disease Modification）”",
+  "titleEn": "Longitudinal Disease Progression & Delayed-Start Modeling: Symptomatic Offset vs True Disease Modification",
+  "subtitleZh": "神经退行性疾病（AD / PD）与慢性肾病（CKD）开发的核心监管博弈：仅看 12 个月终点差值，症状药与疾病修饰药完全重合——PMx 如何用 Holford 斜率模型、延迟启动检验与淀粉样斑块 PET 中介模型（对标 Kisunla 停药规则）说服 FDA 批准疾病修饰标签与有限疗程？",
+  "difficulty": "Principal",
+  "estimatedMinutes": 35,
+  "phases": [
+    "Phase 2b / 3",
+    "NDA / BLA Filing"
+  ],
+  "modality": "mAb",
+  "therapeuticArea": "CNS",
+  "functionalGroups": [
+    "Biostatistics",
+    "Clinical Development (MD)",
+    "Regulatory Affairs / FDA",
+    "Preclinical / DMPK / Tox"
+  ],
+  "tags": [
+    "Disease Progression Modeling",
+    "Delayed-Start Design",
+    "Disease Modification",
+    "Biomarker Mediation",
+    "Finite Dosing",
+    "Donanemab"
+  ],
+  "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
+  "scenarioDisclaimerZh": "本案例中的内部阿尔茨海默病项目 NEURO-880 及其 18 个月 Phase 2/3 内部决策情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Holford/Mould 纵向疾病进展建模方程、TRAILBLAZER-ALZ 2 (donanemab / Kisunla, BLA 761248, 2024) 斑块清除停药阈值（<24.1 Centiloids）及 FDA 神经药物部疾病修饰审评逻辑均为已验证真实文献与监管先例。",
+  "learningObjectivesZh": [
+    "掌握纵向疾病进展模型（S(t) = S0 + α·(1 − f_DM)·t − E_symp(t)）如何从数学本质上拆分“改变斜率 α 的疾病修饰（Disease Modification）”与“仅平移截距的症状缓解（Symptomatic Offset）”。",
+    "学会设计延迟启动试验（Delayed-Start Design）：量化安慰剂组在第 12 个月切入活性药后至第 24 个月时与早启组之间的不可逆差值 Δ(24)，作为 FDA 认可疾病修饰的关键定量依据。",
+    "理解生物标志物中介模型（Amyloid PET 清除 → 延缓 CDR-SB/iADRS 恶化）如何支撑 Kisunla（donanemab）式“斑块达标后提前停药（Finite Dosing）”方案，在维持疗效同时大幅削减 ARIA 安全风险与医疗成本。"
+  ],
+  "act1Trigger": {
+    "artifactType": "EMAIL",
+    "sender": "VP Neuroscience Clinical Development",
+    "recipient": "Principal Pharmacometrician (PMx) & Head of Biostatistics",
+    "subject": "NEURO-880 EOP2 Strategy: FDA Demands Proof of Disease Modification & Questions Continuous Chronic Dosing",
+    "timestamp": "Tue 3:10 PM EST • FDA Pre-Phase 3 Alignment",
+    "urgencyTag": "FDA Disease-Modification Challenge",
+    "bodyEn": "Team,\n\nOur 12-month Phase 2b readout for NEURO-880 (anti-pyroglutamate Aβ mAb) hit statistical significance with a -0.48 point delta on CDR-SB versus placebo (p = 0.018) and 72% amyloid PET clearance below 24.1 Centiloids.\n\nHowever, FDA Division of Neurology 1 raised TWO major questions in our EOP2 pre-meeting written responses:\n1. 'A single 12-month MMRM endpoint difference cannot distinguish true slowing of neurodegeneration from a transient symptomatic offset. How will your Phase 3 design and quantitative analysis prove durable disease modification?'\n2. 'Given the 24% ARIA-E incidence in APOE ε4 carriers and rapid amyloid plaque clearance by Month 12, justify why patients with complete plaque clearance (<24.1 Centiloids) must stay on continuous monthly IV dosing instead of stopping therapy!'\n\nBiostats wants a standard 18-month parallel-group MMRM without switching or stopping rules to keep the primary alpha clean. Commercial wants a 'Disease-Modifying Therapy' label claim AND a competitive finite-dosing convenience edge like Kisunla. PMx — we need your longitudinal disease progression model before Monday's FDA teleconference!",
+    "walkthroughZh": "神经退行重磅单抗 NEURO-880 12 个月 IIb 期达到 CDR-SB −0.48 分显著差异且 72% 患者淀粉样斑块彻底清零（<24.1 Centiloids）。但 FDA 神经科一处（DN1）在 EOP2 书面回复中抛出两记重锤：第一，仅看 12 个月单点 MMRM 无法证明你是“真疾病修饰（压低退化斜率）”还是“临时症状平移”；第二，斑块都清干净了还要让患者冒着 24% ARIA-E 脑水肿风险终身打针？统计部害怕改设计污染主终点 Alpha，商业部既要疾病修饰标签又要有限疗程卖点。PMx 必须拿出纵向疾病进展 + 延迟启动 + PET 停药中介模型一箭双雕！",
+    "assetProfile": [
+      {
+        "label": "Asset & Mechanism",
+        "value": "NEURO-880 • Anti-N3pG Aβ IgG1 mAb (IV Q4W; Kisunla-class mechanism)"
+      },
+      {
+        "label": "Phase 2b 12-Mo Readout",
+        "value": "CDR-SB Δ = −0.48 pts vs placebo (p=0.018); Baseline CDR-SB = 3.2, Placebo slope = +1.6/yr"
+      },
+      {
+        "label": "Amyloid PET Clearance",
+        "value": "72% achieve complete clearance (<24.1 Centiloids) by Month 12; re-accumulation <2.8 CL/yr"
+      },
+      {
+        "label": "Safety Bottleneck",
+        "value": "ARIA-E 24% overall (38% in APOE ε4/ε4); cumulative risk rises with prolonged dosing"
+      },
+      {
+        "label": "Biostats Concern",
+        "value": "Worried that delayed-start switching or PET-guided stopping could muddy primary 18-mo MMRM"
+      },
+      {
+        "label": "Strategic Objective",
+        "value": "Secure FDA endorsement of disease-modification evidence + finite-dosing label differentiation"
+      }
+    ]
+  },
+  "act2Decision": {
+    "promptZh": "面对 FDA 神经科一处对“疾病修饰证明”与“斑块清零后停药合理性”的双重质询，PMx 应提出何种纵向建模与 III 期联合设计策略？",
+    "stakeholders": [
+      {
+        "group": "Biostatistics",
+        "personaTitle": "Executive Director Biostatistics",
+        "quoteEn": "If you switch placebo patients to active drug before Month 18, we lose our primary placebo-controlled comparison! And if patients stop dosing at Month 12, won't clinical efficacy decay before Month 18 and kill our primary endpoint power?",
+        "subtextZh": "统计总监严防任何切换或停药破坏 18 个月核心安慰剂对照检验效能。",
+        "validConcernZh": "在主终点评估时间点（18 个月）之前切入交叉确实会破坏平行安慰剂对照的纯净性。",
+        "blindSpotZh": "延迟启动（Delayed-Start）完全可以设在 18 个月主终点之后（18→30 个月盲态扩展期），而 PET 达标停药可由 PMx 斑块再沉积动力学证明：斑块重新长回需要 >4 年，停药后 18 个月疗效零衰减！"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "personaTitle": "VP Neuroscience Clinical",
+        "quoteEn": "Neurologists LOVE the idea of stopping monthly infusions once PET turns negative — it cuts ARIA-E burden and infusion-chair fatigue dramatically. But we must prove to FDA that stopping doesn't cause cognitive rebound.",
+        "subtextZh": "临床专家非常支持有限疗程停药，但需要定量证明停药不会导致认知反弹。",
+        "validConcernZh": "若缺乏斑块再积聚速率与临床斜率中介证据，FDA 不会允许在说明书中写入 PET 指导停药条款。",
+        "blindSpotZh": "不清楚如何用纵向 PK → PET 斑块消除/再积聚 → CDR-SB 间接斜率中介 ODE 模型定量外推停药后 24 个月的持久性。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "personaTitle": "Head of CNS Regulatory",
+        "quoteEn": "FDA approved Kisunla (donanemab) in July 2024 with explicit PET-guided dosing completion language (<11 CL once or <25 CL twice), backed by TRAILBLAZER-ALZ 2 and longitudinal amyloid-CDR-SB modeling. Can we mirror that quantitative rigor?",
+        "subtextZh": "法规部明确指出 Kisunla 2024 年获批先例已打通 PET 指导有限疗程监管路径。",
+        "validConcernZh": "FDA 要求临床方案前瞻写入客观 PET 停药阈值并保持双盲（停药者切为安慰剂输注）。",
+        "blindSpotZh": "需要 PMx 给出具体的 18 个月双盲主期 + 12 个月盲态延迟启动扩展 + 纵向斜率/时间节约（Time-Saved）建模框架。"
+      }
+    ],
+    "options": [
+      {
+        "id": "OPT_A",
+        "label": "方案 A：坚持传统 18 个月纯平行安慰剂对照 MMRM + 全程持续给药，放弃延迟启动与停药设计以确保统计检验最简单",
+        "summaryZh": "为保主终点统计模型零复杂度，拒绝一切停药与延迟启动设计，在 EOP2 直接回复 FDA“持续给药是行业最保守稳妥路径”。",
+        "verdict": "SUBOPTIMAL",
+        "regulatoryRiskZh": "直接回避 FDA 书面回复中关于“斑块清零后继续暴露于 ARIA-E 风险”的获益-风险追问，且错失证明疾病修饰与有限疗程标签的战略良机。",
+        "scientificCritiqueZh": "传统单点 MMRM 无法区分斜率减缓（Disease Modification）与症状平移（Symptomatic Offset），且未利用斑块清除极慢再沉积的生物学特性。",
+        "crossFunctionalImpactZh": "丧失对标 Kisunla 的有限疗程商业差异化优势，长期输注与 MRI 监测成本令支付方拒保。"
+      },
+      {
+        "id": "OPT_B",
+        "label": "方案 B：在第 6 个月提前将安慰剂组切入活性药（6→18 个月延迟启动），并在第 6 个月直接对所有患者无条件停药",
+        "summaryZh": "提前在第 6 个月切换安慰剂组以加速证明延迟启动不收敛，并一刀切规定全部受试者打满 6 针即停药。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "6 个月时点认知分离度极小（<0.2 分）且仅 ~25% 患者完成斑块清零，提前切换与一刀切停药将彻底摧毁 III 期主终点统计把握度！",
+        "scientificCritiqueZh": "疾病修饰斜率差异随时间线性放大，6 个月噪音远大于信号；未清零斑块即停药会导致病理继续驱动恶化。",
+        "crossFunctionalImpactZh": "Biostats 坚决否决，高概率导致耗资 $400M 的 III 期确证性研究失败。"
+      },
+      {
+        "id": "OPT_C",
+        "label": "方案 C：仅依赖 IIb 期 12 个月横断面 CDR-SB 暴露-效应线性回归外推，在 EOP2 请求 FDA 仅凭生物标志物 PET 给予完全批准",
+        "summaryZh": "主张淀粉样斑块清除已属既定替代终点，用 12 个月横断面 E-R 相关性直接申请免做 18 个月长期临床确证与延迟启动验证。",
+        "verdict": "HIGH_RISK",
+        "regulatoryRiskZh": "FDA 神经科对传统完全批准（Traditional Approval）严格要求 18 个月确证性临床终点（CDR-SB/iADRS）与持久性证据，绝不接受仅凭横断面 PET 豁免。",
+        "scientificCritiqueZh": "横断面单时点 E-R 无法分离时间动态滞后（斑块先清、认知延迟数月才显效）及症状性偏移混杂。",
+        "crossFunctionalImpactZh": "遭 FDA 严词驳回并拖延 Phase 3 启动超过半年。"
+      },
+      {
+        "id": "OPT_D",
+        "label": "方案 D：构建“纵向 PK → Amyloid PET 中介 → CDR-SB 斜率”疾病进展模型，采用 18 个月双盲主期（含盲态 PET 达标切安慰剂有限疗程）+ 12 个月盲态延迟启动扩展验证 Δ(30) 不可逆获益",
+        "summaryZh": "完整保住 18 个月双盲安慰剂对照主终点（满足 Biostats Alpha 纯净度）；在主期内前瞻嵌入盲态 PET 达标停药规则（<11 CL 一次或 <25 CL 两次即盲态切安慰剂输注，类似 Kisunla）；18 个月后无缝衔接 12 个月延迟启动扩展（Delayed-Start），并用 Holford 纵向疾病进展模型量化斜率抑制率、时间节约（Time-Saved Months）与 Δ(30) 持久性。",
+        "verdict": "OPTIMAL",
+        "regulatoryRiskZh": "全面回应 FDA 神经科一处的两项核心质询，精准对齐 Kisunla (BLA 761248, 2024) 获批范式与 FDA 疾病修饰建模期望。",
+        "scientificCritiqueZh": "延迟启动扩展段从数学上将斜率减缓（两组永久平行、Δ 永不收敛）与症状偏移（切换后两条曲线迅速重合、Δ→0）清晰解耦；PET 动力学模型证明斑块清零后年再积聚 <2.8 CL/yr，停药 18–30 个月内维持 >90% 疾病修饰斜率获益并削减 ARIA 累计暴露。",
+        "crossFunctionalImpactZh": "统计主终点零污染、临床减少 50%+ 患者长期输注负担与 ARIA-E 风险、商业同时斩获疾病修饰与有限疗程双重标签壁垒！"
+      }
+    ]
+  },
+  "act3Quantitative": {
+    "simulatorType": "disease_prog_rtte",
+    "simulatorTitleZh": "纵向疾病进展（症状平移 vs 疾病修饰斜率）与延迟启动（Delayed-Start）检验引擎",
+    "guidedExperimentsZh": [
+      {
+        "title": "实验 1：目击“12 个月终点完全相同、24 个月延迟启动截然相反”的数学真相",
+        "instructionZh": "先选中「疾病修饰（斜率减缓）」，设自然斜率 +1.6/yr、效应 30%、第 12 月切换，记录 M12 差值与 M24 延迟启动差值；随后一键切换为「症状改善（截距平移）」，观察两条曲线在第 12–24 月的命运分叉！",
+        "takeawayZh": "两种机制在 M12 制造完全一致的表观差值（~0.5 分），但一旦安慰剂组在 M12 切入活性药：症状药两条曲线在 M24 彻底重合（Δ→0.00），而真正的疾病修饰药永久保留已省下的脑功能（Δ(24) = 0.48 分永不消失）！"
+      },
+      {
+        "title": "实验 2：检验延迟启动切换时间点与效应强度的灵敏度",
+        "instructionZh": "保持疾病修饰模式，将切换月份从 6 月调至 12 月，观察 Δ(24) 随早期治疗窗口延长而线性放大的规律。",
+        "takeawayZh": "斜率减缓的累积获益严格正比于“早治时间 × 斜率抑制比例”，这解释了为何 6 个月过早切换难以拉开显著不可逆差距，必须待 12–18 个月后再切延迟启动。"
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Holford–Mould 纵向疾病进展统一方程（症状偏移 vs 疾病修饰斜率）",
+        "latex": "S(t) = S_0 + \\int_0^t \\alpha\\!\\left(1 - f_{\\text{DM}}\\cdot\\frac{C_e(\\tau)}{EC_{50}+C_e(\\tau)}\\right) d\\tau - E_{\\text{symp}}\\cdot\\frac{C_e(t)}{EC_{50,s}+C_e(t)}",
+        "variablesZh": [
+          "S0：基线疾病严重度评分（如 CDR-SB = 3.2）",
+          "α：自然病程恶化斜率（如 AD 安慰剂组 +1.6 分/年）",
+          "f_DM：疾病修饰斜率抑制比例（0 < f_DM < 1），停药或延迟启动后已延缓的进展积分永久保留",
+          "E_symp：纯症状性截距平移效应，安慰剂切入活性药后迅速追平或停药后完全回弹至自然病程曲线"
+        ],
+        "interpretationZh": "这是定量神经药理学的基石方程：只要把临床试验终点从单点均值差（MMRM）升级为整条纵向轨迹拟合，并结合延迟启动切点 t_switch，即可在统计学上严密检验 f_DM > 0！"
+      },
+      {
+        "title": "延迟启动（Delayed-Start）不可逆分离度 Δ(t) 与时间节约（Time-Saved）",
+        "latex": "\\Delta_{\\text{DS}}(t > t_{\\text{switch}}) = \\alpha\\cdot f_{\\text{DM}}\\cdot t_{\\text{switch}}, \\qquad T_{\\text{saved}}(t) = f_{\\text{DM}}\\cdot t",
+        "variablesZh": [
+          "t_switch：安慰剂组盲态切入活性药的时间点（如 18 个月）",
+          "Δ_DS：切换后早启组与延迟启动组之间永久保持的平行间距（若为纯症状药，Δ_DS → 0）",
+          "T_saved：患者在 t 时刻等效推迟的疾病恶化月数（如 18 个月内 30% 斜率减缓 = 节约 5.4 个月认知退化）"
+        ],
+        "interpretationZh": "将抽象的“CDR-SB 少降 0.5 分”转化为临床医生与 FDA 一听就懂的“为患者节约了 5.4 个月疾病进展时间（Time-Saved Progression Model）”，大幅提升监管与支付方说服力！"
+      }
+    ],
+    "codeSnippets": [
+      {
+        "language": "NONMEM",
+        "title": "NONMEM $PRED — 纵向疾病进展模型（区分斜率修饰 f_DM 与症状偏移 E_symp + 延迟启动）",
+        "purposeZh": "用于分析神经退行性或慢性进展性疾病 III 期及延迟启动扩展数据的标准 NONMEM 纵向疾病进展控制流。",
+        "code": "$PROBLEM Longitudinal Disease Progression: Disease Modification (Slope) vs Symptomatic Offset\n$INPUT ID TIME DV TRT TSW PETCL\n; TRT=0 placebo, TRT=1 early-start active, TRT=2 delayed-start (switches at TSW)\n; PETCL = individual predicted amyloid PET clearance fraction (0-1)\n$DATA ad_cdrsb_ds.csv IGNORE=@\n\n$PRED\n  S0     = THETA(1) * EXP(ETA(1))   ; Baseline CDR-SB (~3.2)\n  ALPHA  = THETA(2) * EXP(ETA(2))   ; Natural progression slope (/month, ~0.133)\n  FDM    = THETA(3)                 ; Fractional slope slowing (Disease Modification, ~0.30)\n  ESYMP  = THETA(4)                 ; Symptomatic offset (points)\n  KON    = THETA(5)                 ; Symptomatic onset rate (/month)\n\n  ; Cumulative effective disease-modifying exposure time TEFF\n  IF (TRT.EQ.0) THEN\n    TEFF = 0\n    TON  = 0\n  ENDIF\n  IF (TRT.EQ.1) THEN\n    TEFF = TIME * PETCL\n    TON  = TIME\n  ENDIF\n  IF (TRT.EQ.2) THEN\n    IF (TIME.LE.TSW) THEN\n      TEFF = 0\n      TON  = 0\n    ELSE\n      TEFF = (TIME - TSW) * PETCL\n      TON  = TIME - TSW\n    ENDIF\n  ENDIF\n\n  SYMP = 0\n  IF (TON.GT.0) SYMP = ESYMP * (1 - EXP(-KON * TON))\n\n  ; Trajectory = Baseline + Natural Slope*TIME - SlopeSlowing*TEFF - SymptomaticOffset\n  IPRED = S0 + ALPHA * TIME - ALPHA * FDM * TEFF - SYMP\n  Y     = IPRED + EPS(1)\n\n$THETA\n  (0.5, 3.2, 10)   ; 1 S0\n  (0.01, 0.13, 1)  ; 2 ALPHA (/mo)\n  (0, 0.30, 0.95)  ; 3 FDM (LRT vs FDM=0 tests true disease modification)\n  (-2, 0.05, 5)    ; 4 ESYMP\n  (0.05, 0.5, 5)   ; 5 KON\n\n$OMEGA\n  0.09  ; IIV_S0\n  0.25  ; IIV_ALPHA\n\n$SIGMA\n  0.36  ; Additive residual variance (SD ~0.6 pts)\n\n$ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5\n$COV PRINT=E\n$TABLE ID TIME TRT DV IPRED CWRES NOPRINT ONEHEADER FILE=sdtab_dp01"
+      }
+    ]
+  },
+  "act4Resolution": {
+    "executiveSummaryZh": "针对神经退行性疾病与慢性退化适应症，PMx 通过建立“PK → 淀粉样斑块 PET 清除/再积聚 → CDR-SB 疾病进展斜率”三级纵向中介模型，在保住 18 个月传统双盲主终点的前提下，前瞻嵌入盲态 PET 达标有限疗程停药（对标 Kisunla 2024 获批模式）并衔接 12 个月盲态延迟启动扩展，以不可逆 Δ(30) 差值与 Time-Saved 量化语言一次性满足 FDA 疾病修饰审评与 ARIA 安全减负要求。",
+    "stepByStepStrategyZh": [
+      {
+        "stepTitle": "1. 建立 PK → Amyloid PET 清除与再积聚动力学模型",
+        "detailZh": "用间接效应 ODE 拟合斑块从 100 CL 降至 <24.1 CL 的清除曲线，并基于 II 期停药随访量化缓慢再积聚速率（~2.5–3.0 CL/年），证明清零后停药 2 年内斑块维持阴性。",
+        "deliverable": "Amyloid PET Turnover & Re-Accumulation Model"
+      },
+      {
+        "stepTitle": "2. 耦合纵向 CDR-SB 进展斜率模型（含 Time-Saved 映射）",
+        "detailZh": "用似然比检验（LRT）对比纯症状模型（f_DM=0）与斜率修饰模型（f_DM>0），并将 18 个月曲线分离度转化为“推迟病程进展月数（Time-Saved）”。",
+        "deliverable": "Longitudinal Disease Progression & Time-Saved Report"
+      },
+      {
+        "stepTitle": "3. 锁定 18 月主期（盲态 PET 停药）+ 12 月延迟启动扩展方案",
+        "detailZh": "前瞻在 III 期方案中定义盲态 PET 停药切安慰剂规则，并在 18 个月主终点锁库后无缝进入 12 个月双盲延迟启动检验 Δ(30) 非劣效保留比例。",
+        "deliverable": "Phase 3 Protocol & EOP2 FDA MIDD Package"
+      }
+    ],
+    "fdaNegotiationDynamicsZh": "在 2024 年 Kisunla（donanemab, BLA 761248）审批中，FDA PCNS 顾问委员会（11-0 全票赞成）高度赞赏 TRAILBLAZER-ALZ 2 的有限疗程停药设计与纵向斑块-认知建模；FDA 同时强调停药规则必须前瞻性写入盲态方案，并要求在上市后继续追踪停药患者的斑块再积聚与何时需要再治疗（Re-treatment）阈值。",
+    "relatedPrecedentIds": [
+      "P44-KISUNLA-DONANEMAB-DISEASE-PROG",
+      "P07-LECANEMAB"
+    ],
+    "relatedGuidanceIds": [
+      "G05-ICH-M15-2026",
+      "G43-FDA-EXPEDITED-2014"
+    ]
+  },
+  "act5Playbook": {
+    "talkingPoints": [
+      {
+        "group": "Biostatistics",
+        "objectiveZh": "打消对主终点 Alpha 污染与停药削弱把握度的担忧",
+        "whatToSayEn": "Our delayed-start switch occurs strictly AFTER the 18-month primary MMRM lock, leaving your primary hypothesis completely untouched. And our amyloid re-accumulation ODE shows <3 Centiloids/year regrowth after clearance — meaning blinded switching to placebo infusion at <24.1 CL preserves >95% of 18-month CDR-SB power while cutting late-stage ARIA dropouts!",
+        "whyItWorksZh": "把延迟启动严格放在 18 个月后、同时指出停药减少 ARIA 脱落反而降低了 Missing Data 偏倚，直接戳中统计师最关心的痛点。",
+        "pitfallToAvoidZh": "切忌在主终点之前让安慰剂组交叉入活性药，或在未建模核验斑块再积聚速率前贸然拍板停药。"
+      },
+      {
+        "group": "Regulatory Affairs / FDA",
+        "objectiveZh": "用 Kisunla 先例与 Holford 纵向建模语言说服 FDA 神经科一处",
+        "whatToSayEn": "Consistent with the FDA-approved Kisunla finite-dosing paradigm, we link individual PK and longitudinal amyloid PET clearance directly to CDR-SB progression slope. Our blinded 18-month PET-guided completion rule minimizes unnecessary ARIA-E exposure after plaque clearance, while the 18-to-30-month delayed-start extension prospectively tests non-convergence of Δ(30) to confirm true disease modification.",
+        "whyItWorksZh": "把监管先例、安全获益-风险优化与严谨的斜率/延迟启动数理检验打包成完美闭环。",
+        "pitfallToAvoidZh": "切忌仅拿单时点横断面 E-R 相关性去向 FDA 索要“疾病修饰”或替代终点完全批准。"
+      },
+      {
+        "group": "Clinical Development (MD)",
+        "objectiveZh": "将晦涩的斜率参数转化为医生与患者一目了然的“节约病程月数”",
+        "whatToSayEn": "A 30% reduction in CDR-SB slope over 18 months translates directly into ~5.4 months of delayed cognitive decline (Time-Saved), and 70% of patients complete infusions by Month 12 — giving neurologists a concrete clinical story that resonates far better than '-0.48 CDR-SB points'.",
+        "whyItWorksZh": "Time-Saved（节约认知衰退月数）与有限疗程直击神经科临床实践痛点。",
+        "pitfallToAvoidZh": "不要把 Time-Saved 夸大为“逆转认知恢复正常”，必须严守“减缓进展斜率”的科学边界。"
+      }
+    ],
+    "workplaceTemplate": {
+      "title": "FDA EOP2 MIDD Briefing Excerpt — Longitudinal Disease Progression, Delayed-Start & PET-Guided Finite Dosing",
+      "templateType": "FDA EOP2 Quantitative Briefing",
+      "contentEn": "EXECUTIVE QUANTITATIVE SUMMARY: NEURO-880 DISEASE PROGRESSION & FINITE-DOSING JUSTIFICATION\n\n1. MECHANISTIC LINK (PK -> AMYLOID PET -> CDR-SB SLOPE):\n   - Population PK/PD modeling of Phase 2b data confirms an indirect-response link between cumulative plaque clearance (<24.1 Centiloids) and a 30% reduction in annual CDR-SB progression slope (ΔOFV = -28.4 vs symptomatic-only offset model, p < 0.0001).\n   - Estimated amyloid re-accumulation post-clearance is 2.6 Centiloids/year (median >4.5 years to re-cross 24.1 CL positivity).\n\n2. PHASE 3 DESIGN ALIGNMENT (PRESERVING PRIMARY ALPHA + PROVING DURABILITY):\n   - Core Period (Months 0–18): Double-blind randomized parallel placebo-controlled study; active patients achieving confirmed PET clearance (<11 CL once or <25 CL twice) transition in a blinded fashion to placebo infusions.\n   - Delayed-Start Extension (Months 18–30): Placebo patients transition to active NEURO-880; preservation of ≥80% of Month-18 treatment delta at Month 30 prospectively differentiates disease modification from symptomatic offset.",
+      "usageNotesZh": "可直接用于神经退行或慢病（AD / PD / CKD）EOP2 FDA 沟通简报与 Phase 3 统计/PMx 联合 SAP 纲要。"
+    }
+  },
+  "programDossier": {
+    "lifecycleIssues": [
+      {
+        "issueId": "C58-ISS-1",
+        "stage": "Phase 2b / 3",
+        "category": "MIDD_MODEL_WAIVER",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 Kisunla (donanemab, BLA 761248, Jul 2024) 与 TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37552440) 真实监管历史：FDA 批准了基于淀粉样蛋白 PET 清除阈值（单次 <11 CL 或连续两次 <25 CL）的有限疗程停药方案，并在上市后要求研究再积聚与再治疗阈值。",
+        "titleZh": "有限疗程 PET 停药阈值定标与上市后再治疗（Re-treatment）时机外推",
+        "titleEn": "Calibrating PET-Guided Finite-Dosing Thresholds & Modeling Post-Cessation Re-Treatment Windows",
+        "triggerContextZh": "FDA 原则上同意有限疗程停药，但追问：为什么停药阈值定在 <24.1 Centiloids 而不是 <40 CL？停药 3–5 年后斑块重新长回来了，患者到底该在第几年重启治疗？",
+        "downstreamCascadeZh": "若过早停药（如 40 CL），残余纤维斑块作为“种子”会加速再积聚导致第 24 个月认知斜率反弹；而缺乏定量再积聚外推会导致 FDA 强加一项昂贵的 5 年期上市后 PMR 试验。",
+        "involvedGroups": [
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "不同停药阈值（11 CL vs 24.1 CL vs 40 CL）对应的斑块再积聚半衰期、36 个月无反弹维持率与最佳再治疗监测间隔分别是多少？",
+          "clinicalBurdenSavedZh": "以纵向 PET 动力学仿真精准锚定 <24.1 CL 阈值并规划长期开放扩展（LTE）随访，避免重复开展独立再治疗 III 期试验。",
+          "residualRiskZh": "极端高基线 Tau 负荷患者即便斑块清零，认知退化仍可能较快，需按基线 Tau 分层汇报。"
+        },
+        "miniDecision": {
+          "promptZh": "FDA 要求定量论证为何选用 <24.1 CL（而非更宽松的 40 CL）作为停药阈值并预测再治疗时间窗，PMx 应选哪项？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "用纵向斑块消除-再积聚非线性动力学模型对比 11/24.1/40 CL 停药后的 5 年再积聚轨迹，证明 <24.1 CL 下 90% 患者 >3.5 年无需复治并把复查 PET 嵌入 LTE",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "用机理斑块动力学定量解释了阈值选择的生物学临界点（低于视觉阴性门槛 24.1 CL 时种核效应最弱），同时给出可执行的长期随访验证路径。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "将停药阈值放宽至 40 CL 以让 90% 患者在第 6 个月就提前停药，最大化宣传商业便利性",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "40 CL 仍属淀粉样蛋白阳性区，斑块清除不彻底会令残余斑块快速再生并削弱 18 个月认知疗效。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "回复 FDA 称当前尚无 5 年停药数据，待上市后由临床医生凭经验自行决定是否停药与复治",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "拒绝给出定量停药阈值会导致 FDA 在 USPI 中剔除有限疗程条款，丧失关键竞争优势。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "建立非线性斑块自催化再积聚模型（dP/dt = k_grow·P·(1 − P/P_max) − k_clr(C)·P），结合 II 期停药随访估计 k_grow 与 IIV，仿真 5 年内重返 >24.1 CL 的中位时间分布。",
+        "crossFunctionalAlignmentZh": "PMx 与核医学影像团队统一 PET Centiloid 跨示踪剂定标（florbetapir / florbetaben），Regulatory 将其固化入 USPI Section 2.2。",
+        "referenceAnchor": "Kisunla (donanemab) BLA 761248 (FDA Jul 2024); Sims et al., JAMA 2023 (PMID 37552440)"
+      },
+      {
+        "issueId": "C58-ISS-2",
+        "stage": "Phase 2b / 3",
+        "category": "FDA_DOSE_BACKFILL",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceBasisZh": "锚定 TRAILBLAZER-ALZ 2 真实人群分层发现（Sims et al., JAMA 2023, PMID 37552440）：低/中基线 Tau 群体 iADRS 延缓 35%、高 Tau 群体延缓明显减弱；纵向疾病进展模型必须将基线病理分期（Tau/Aβ）纳入自然斜率 α 协变量。",
+        "titleZh": "基线 Tau 病理异质性与进展斜率 α 混杂：防止“快进展亚群失衡”扭曲剂量-效应",
+        "titleEn": "Baseline Tau Stratification & Natural Progression Slope Heterogeneity in Longitudinal E-R",
+        "triggerContextZh": "Phase 2b 亚组事后核查发现，低剂量组偶然多分配了 14% 的高基线 Tau（快进展）患者，导致未校正的粗略 E-R 曲线误判高剂量比低剂量强 2 倍！",
+        "downstreamCascadeZh": "若未将基线 Tau 作为自然进展斜率 α 的协变量纳入纵向模型，就会错把“人群基线退化速度差”当成“高剂量额外疗效”，误选高 ARIA 风险剂量！",
+        "involvedGroups": [
+          "Biostatistics",
+          "Preclinical / DMPK / Tox",
+          "Clinical Development (MD)"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "把基线 Tau PET / p-Tau217 纳入自然斜率 α_i = α_pop·(Tau_i/Tau_med)^θ 后，高低剂量间的真实边际斜率差异还剩多少？",
+          "clinicalBurdenSavedZh": "避免因基线失衡错选高毒性剂量，并在 III 期按 p-Tau217/Tau PET 精准分层压缩组间变异、节省 ~200 例患者样本量！",
+          "residualRiskZh": "若仅靠血液 p-Tau217 替代昂贵 Tau PET 筛查，需提前验证血浆-脑影像转换误差。"
+        },
+        "miniDecision": {
+          "promptZh": "发现低剂量组因基线高 Tau 患者偏多而拉低表面疗效，PMx 应如何校正 E-R 模型并指导 III 期分层？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "直接剔除低剂量组所有高 Tau 患者再重新比较高低剂量均值差",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "事后单侧剔除破坏随机化平衡，属于严重数据操纵（Data Dredging），必遭统计与 FDA 否决。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "忽略基线 Tau 差异，按未校正 E-R 陡峭斜率强推最高剂量进 III 期",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "把基线失衡误当真实剂量效应，不仅选错高 ARIA 毒性剂量，进 III 期均衡随机后高剂量优势会瞬间蒸发。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "将基线 Tau（及 APOE ε4、基线 MMSE）作为自然进展斜率 α 的协变量纳入纵向模型解耦真实 E-R，并推动 III 期前瞻按 Tau/p-Tau217 分层随机",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "精准分离“患者本底进展快慢（α_i）”与“药物真实效应（f_DM）”，既救回正确剂量决策又大幅提升 III 期统计效能。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 NONMEM 纵向进展模型中测试基线 Tau、p-Tau217、APOE ε4 对 α_i 与 S0_i 的协变量效应，执行 VPC 按 Tau 二分位分层校验无系统漂移。",
+        "crossFunctionalAlignmentZh": "PMx、Translational 与 Biostats 联合将血浆 p-Tau217 纳入 III 期分层随机因子，兼顾筛查效率与斜率方差缩减。",
+        "referenceAnchor": "Sims et al., JAMA 2023 (PMID 37552440); Mould DR, CPT 2012 (PMID 22617225)"
+      },
+      {
+        "issueId": "C58-ISS-3",
+        "stage": "Phase 2b / 3",
+        "category": "DDI_ORGAN_SAFETY",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：AD 临床试验普遍存在 18%–25% 信息性脱落（Informative Dropout — 恰恰是认知恶化最快或发生重度 ARIA 的患者退组），若只建纵向得分模型而不耦合脱落风险模型（Joint Longitudinal-Dropout），VPC 会严重高估安慰剂组与活性组后期认知水平。",
+        "titleZh": "信息性脱落（Informative Dropout）联合建模：堵住纵向疾病进展 VPC 的致命幸存者偏倚",
+        "titleEn": "Joint Longitudinal-Dropout Modeling to Correct Informative Attrition Bias in AD Trials",
+        "triggerContextZh": "内部建模复核时发现，单纯纵向 CDR-SB 模型的 VPC 在第 18 个月始终比实测中位分“偏高（更差）”0.4 分——排查发现因为 22% 恶化最快的安慰剂患者与重度 ARIA 活性患者提前退组了！",
+        "downstreamCascadeZh": "若未将时间-脱落风险（Time-to-Dropout Hazard）与纵向评分联合仿真，FDA OCP 在复现你的 VPC 时会立刻指出模型失配（Model Misspecification），进而质疑延迟启动模拟预测的可信度。",
+        "involvedGroups": [
+          "Biostatistics",
+          "Clinical Operations",
+          "Regulatory Affairs / FDA"
+        ],
+        "modelingLeverage": {
+          "modelType": "QSP / PK-PD",
+          "questionAnsweredZh": "构建“CDR-SB 纵向轨迹 + 个体当前评分与 ARIA 驱动的脱落风险函数 h_drop(t)”联合模型后，VPC 是否完全贴合实测？",
+          "clinicalBurdenSavedZh": "消除幸存者偏倚，确保 Phase 3 临床试验仿真（CTS）对 18 个月净疗效与样本量把握度的预测零乐观偏倚！",
+          "residualRiskZh": "若活性组因 ARIA 导致早期脱落远高于安慰剂组，需与 Biostats 共同对齐 ICH E9(R1) 估计目标（Estimand）处理策略。"
+        },
+        "miniDecision": {
+          "promptZh": "发现 22% 信息性脱落导致纵向模型 18 个月 VPC 系统偏离实测，PMx 在向 FDA 递交前应如何修复？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "仅用完成全部 18 个月随访的 Completers 亚群重做模型与 VPC，让拟合图看起来完美吻合",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "Completers 分析严重违反 ITT 与 ICH E9(R1) 原则，直接放大幸存者偏倚并遭到 FDA 统计与 PMx 双重拒收。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "强行给 18 个月斜率增加一个随时间减速的经验二次项，硬把模型曲线压到实测中位线上",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "用错误的生理假设掩盖脱落偏倚，外推至 30 个月延迟启动时预测会彻底崩坏。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "构建联合纵向-脱落模型（Joint Longitudinal-Dropout），在 VPC 仿真中同步模拟个体脱落截尾并对齐 ICH E9(R1) Estimand",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "国际顶级 PMx 教科书级做法：把脱落机制显式纳入似然函数与仿真 VPC，既还原真实进展斜率又让模拟试验把握度完全无偏。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "在 NONMEM/Monolix 联合拟合纵向 CDR-SB 与指数/Weibull 脱落风险 h(t) = h0·exp(β1·IPRED(t) + β2·ARIA)，VPC 仿真按模拟脱落事件截尾后对比实测分位数。",
+        "crossFunctionalAlignmentZh": "PMx 与 Biostats 联合核对 Joint Model 与 MMRM / Multiple Imputation (J2R) 敏感性分析的一致性，确保 FDA 审评零分歧。",
+        "referenceAnchor": "Mould DR, CPT 2012 (PMID 22617225); ICH E9(R1) Estimands & Missing Data (Derived)"
+      },
+      {
+        "issueId": "C58-ISS-4",
+        "stage": "NDA / BLA Filing",
+        "category": "GLOBAL_FILING_LABEL",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "高概率科学推演：当 AD 药物申报 FDA、EMA 与 PMDA 时，不同监管机构对“临床意义阈值（MCID）”与“APOE ε4 纯合子 ARIA-E 获益-风险”态度迥异（如 EMA 曾初审严审 Leqembi/Kisunla 并在 APOE ε4 纯合子群体收紧适应症），PMx 必须准备分基因型定量获益-风险矩阵。",
+        "titleZh": "全球多国申报分歧（FDA vs EMA）：APOE ε4 基因型分层纵向获益-风险与剂量滴定优化",
+        "titleEn": "FDA vs EMA Divergence: APOE ε4 Stratified Longitudinal Benefit-Risk & Titration Optimization",
+        "triggerContextZh": "BLA 递交后 FDA 支持全人群批准并附 APOE ε4 黑框提示，但 EMA CHMP 认为 APOE ε4 纯合子（占 15%）ARIA-E 发生率高达 38% 超过获益，拟在欧盟全面排除纯合子或发出负面意见！",
+        "downstreamCascadeZh": "若缺乏针对 APOE ε4 纯合子的“改良渐进滴定（Modified Titration，如 TRAILBLAZER-ALZ 6 模式）削峰降 ARIA-E”定量证据，欧洲市场将被拦腰斩断或推迟 2 年。",
+        "involvedGroups": [
+          "Regulatory Affairs / FDA",
+          "Clinical Development (MD)",
+          "Biostatistics"
+        ],
+        "modelingLeverage": {
+          "modelType": "E-R / TGI-OS",
+          "questionAnsweredZh": "采用 4 步温和滴定起始方案压低前 12 周 Cmax，能在多大程度上削减 APOE ε4 纯合子的 ARIA-E 风险而不牺牲 12 个月淀粉样斑块清除率？",
+          "clinicalBurdenSavedZh": "以精简滴定优化研究 + E-R 联合桥接直接回应 EMA 顾虑，保住纯合子适应症或显著改善全球安全标签！",
+          "residualRiskZh": "若滴定阶段总剂量降低过多，需确认不延后斑块达标时间窗。"
+        },
+        "miniDecision": {
+          "promptZh": "EMA CHMP 对 APOE ε4 纯合子高 ARIA-E 提出异议，PMx 应如何协同法规部提交最具杀伤力的定量应对方案？",
+          "options": [
+            {
+              "id": "OPT_A",
+              "label": "提交 APOE ε4 分层“PK-Cmax → ARIA-E 风险 vs 斑块清除 → Time-Saved”定量获益-风险模型，并提出渐进滴定削峰桥接方案同步验证 ARIA-E 降幅与等效斑块清除",
+              "verdict": "OPTIMAL",
+              "rationaleZh": "正面拆解 ARIA-E 的早期 Cmax 驱动机制（参考 donanemab TRAILBLAZER-ALZ 6 改良滴定降 40%+ ARIA-E 思路），既保疗效又实质降低安全隐患。"
+            },
+            {
+              "id": "OPT_B",
+              "label": "仅在欧盟简单把纯合子维持剂量砍半，而不验证减半后能否在 18 个月内清零斑块",
+              "verdict": "HIGH_RISK",
+              "rationaleZh": "低剂量虽降 ARIA 但斑块清不干净、临床疗效归零，形成“既无疗效又有残余毒性”的更差获益-风险。"
+            },
+            {
+              "id": "OPT_C",
+              "label": "拒绝做任何滴定与分层建模，坚持以总人群统计学显著性要求 EMA 照搬 FDA 全人群批准",
+              "verdict": "SUBOPTIMAL",
+              "rationaleZh": "EMA CHMP 近年在神经退行领域对高危基因型极度严苛，硬顶极易吃下负面审评意见（Negative Opinion）。"
+            }
+          ]
+        },
+        "quantitativeDesignSpecZh": "构建时间依赖 Cox/RTTE ARIA-E 模型（协变量：周度 Cmax、APOE ε4 拷贝数、基线微出血数）并与斑块清除模型耦合，比较标准滴定 vs 改良渐进滴定的 24 周 ARIA-E 与 52 周斑块清除率。",
+        "crossFunctionalAlignmentZh": "PMx、Medical 与 EU Regulatory 同步在 EMA Day 120 LoQ 前完成滴定仿真与桥接子队列方案，争取全人群或高安全滴定获批。",
+        "referenceAnchor": "FDA Kisunla BLA 761248 & Modified Titration Benefit-Risk Strategy (Derived)"
+      }
+    ],
+    "middStrategyMatrix": [
+      {
+        "pillar": "QSP / Mechanistic PK-PD",
+        "decisionQuestionZh": "NEURO-880 是改变退化斜率的真疾病修饰药，还是仅平移评分的症状药？",
+        "clinicalBurdenReducedZh": "通过 18 个月主期 + 12 个月盲态延迟启动与 Holford 纵向建模一次性确立疾病修饰定量证据，免除额外独立 3 年期验证试验。",
+        "dataInputsAndAssumptionsZh": "纵向 CDR-SB/iADRS 轨迹 + Amyloid PET 清除/再积聚动力学 + 信息性脱落联合似然模型。",
+        "ichM15CredibilityRiskZh": "中：需严格验证基线 Tau 分层与信息性脱落对 30 个月外推斜率的敏感性。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "E-R / Survival / CUI",
+        "decisionQuestionZh": "斑块清除至 <24.1 CL 后停药能否在 18–30 个月内零反弹并显著削减 ARIA-E？",
+        "clinicalBurdenReducedZh": "支撑 Kisunla 式有限疗程 USPI 标签，减少 50%+ 患者持续输注与 MRI 监测成本。",
+        "dataInputsAndAssumptionsZh": "II 期停药随访斑块再积聚速率（~2.6 CL/yr）与时间依赖 ARIA-E 风险模型。",
+        "ichM15CredibilityRiskZh": "低–中：已获 2024 年 FDA Kisunla 真实监管审批直接背书，但上市后仍需长期跟踪复治阈值。",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+      },
+      {
+        "pillar": "Clinical Trial Simulation",
+        "decisionQuestionZh": "在 22% 信息性脱落与高 Tau 异质性下，III 期主期与延迟启动段的真实把握度是多少？",
+        "clinicalBurdenReducedZh": "通过 p-Tau217 分层随机压缩进展斜率方差，减少 ~200 例昂贵 AD 患者入组（省 $35M+）。",
+        "dataInputsAndAssumptionsZh": "Joint Longitudinal-Dropout 模型执行 1,000 次虚拟 III 期试验仿真。",
+        "ichM15CredibilityRiskZh": "低：直接嵌入 Biostats SAP 样本量重估，受 ICH M15 高度鼓励。",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
+      }
+    ],
+    "regulatoryPushbackQA": [
+      {
+        "agency": "FDA CDER / OCE",
+        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "questionEn": "Provide quantitative justification for your <24.1 Centiloids dosing-completion threshold and demonstrate that cessation does not result in premature plaque re-accumulation or loss of cognitive benefit before Month 18.",
+        "reviewerConcernZh": "FDA 神经科一处严审有限疗程停药是否过早削弱疗效，以及停止给药后斑块反弹速度。",
+        "rebuttalStrategyZh": "递交非线性斑块清除-再积聚动力学模型 + 纵向 CDR-SB 斜率中介分析，证明 <24.1 CL 停药后年再积聚 <3 CL/yr，停药患者 18 个月斜率延缓与持续给药几乎完全一致且晚期 ARIA 负担骤降。",
+        "fallbackPlanZh": "承诺在 III 期盲态停药期间维持安慰剂输注并在开放扩展期（LTE）前瞻采集 3–5 年纵向 PET 与认知随访以确定上市后再治疗阈值。"
+      },
+      {
+        "agency": "EMA CHMP",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Given the elevated ARIA-E incidence in APOE ε4 homozygotes, justify how your exposure-response and titration modeling ensure a positive benefit-risk balance in this subgroup.",
+        "reviewerConcernZh": "EMA 重点审查高危 APOE ε4 纯合子是否应被排除在适应症之外，除非有确凿减毒方案。",
+        "rebuttalStrategyZh": "呈递 APOE ε4 分层 Cmax-ARIA-E 风险模型与改良渐进滴定（前 3 剂低峰爬坡）桥接数据，定量证明早期 ARIA-E 显著下降而 12 个月总斑块清除率等效。",
+        "fallbackPlanZh": "如 EMA 坚持高门槛，准备包含 APOE ε4 非纯合子核心适应症的标签备选文本及纯合子改良滴定桥接补充计划。"
+      },
+      {
+        "agency": "PMDA (Japan)",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "questionEn": "Evaluate whether lower body weight in Japanese elderly patients increases early Cmax and ARIA-E risk under fixed dosing, and confirm whether biomarker-efficacy mediation is consistent across ethnic subgroups.",
+        "reviewerConcernZh": "PMDA 高度关注日本老年低体重患者（50–55 kg）在固定剂量下的高 Cmax 是否放大脑微出血/ARIA 风险。",
+        "rebuttalStrategyZh": "基于全球 PopPK 体重异速缩放对比日裔 vs 非日裔 Cmax 与 ARIA-E 预测发生率，若固定剂量导致低体重峰浓偏高 >30%，主动采用按体重给药（mg/kg）或体重分段固定滴定。",
+        "fallbackPlanZh": "在日本老年低体重亚组增加前 12 周常规安全性 MRI 核查频次并在 MRCT 中保持充足日本样本量。"
+      }
+    ],
+    "studyDesignBlueprint": {
+      "studyTitle": "NEURO-880-DP-301: 18-Month Double-Blind PET-Guided Finite-Dosing Phase 3 + 12-Month Blinded Delayed-Start Extension",
+      "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+      "objectiveZh": "在保持 18 个月主终点统计纯净的前提下，确证 NEURO-880 的真实疾病修饰斜率获益与 PET 达标后有限疗程安全性优势。",
+      "designSummaryZh": "N=1,500 早期 AD 患者按血浆 p-Tau217/Tau PET 分层 1:1 随机入 NEURO-880（改良渐进滴定 Q4W）或安慰剂；活性组在第 6/12 月 PET 达标（<11 CL 一次或 <25 CL 两次）后盲态切入安慰剂输注；第 18 个月主终点锁库后，安慰剂组无缝切入活性药开启 12 个月双盲延迟启动验证 Δ(30) 非收敛性。",
+      "cohortsAndSampleSizeZh": "N=1,500（每臂 750 例），经 Joint Longitudinal-Dropout 1,000 次 CTS 校验在 22% 脱落率下对 18 个月 CDR-SB 主终点具备 92% 把握度，且对 30 个月延迟启动 ≥80% 获益保留具备 85% 把握度。",
+      "pkSamplingAndBioanalysisZh": "稳态谷/峰稀疏 PopPK（第 1、3、6、12 月）+ 高灵敏度 ADA/NAb 检测；核心影像为基线、M6、M12、M18 淀粉样 PET 与系列血浆 p-Tau217。",
+      "goNoGoCriteriaZh": "18 个月 CDR-SB 较安慰剂显著减缓 ≥25%（p<0.01）；延迟启动第 30 个月保留 ≥75% 初始分离度；改良滴定组 APOE ε4 携带者症状性 ARIA-E <6%。",
+      "timelineAndCostImpactZh": "主期 36 个月 + 12 个月扩展无缝并行审评；p-Tau217 分层节省 ~200 例（~$35M），有限疗程标签使峰值商业净现值提升 $1.8B+。"
+    }
+  },
+  "citations": [
+    {
+      "id": "CIT-C58-1",
+      "title": "Sims JR, Zimmer JA, Evans CD, et al. Donanemab in Early Symptomatic Alzheimer Disease: The TRAILBLAZER-ALZ 2 Randomized Clinical Trial. JAMA. 2023;330(6):512-527",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "JAMA",
+      "year": 2023,
+      "identifier": "PMID 37552440",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37552440/"
+    },
+    {
+      "id": "CIT-C58-2",
+      "title": "Mould DR. Models for Disease Progression: New Approaches and Uses. Clin Pharmacol Ther. 2012;92(1):125-131",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clinical Pharmacology & Therapeutics",
+      "year": 2012,
+      "identifier": "PMID 22617225",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22617225/"
+    },
+    {
+      "id": "CIT-C58-3",
+      "title": "FDA Drugs@FDA Approval Package: Kisunla (donanemab-azbt) BLA 761248 (Approved July 2024)",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA",
+      "year": 2024,
+      "identifier": "BLA 761248",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761248"
+    }
+  ],
+  "verificationStatus": "VERIFIED",
+  "lastVerified": "2026-12-27"
+}

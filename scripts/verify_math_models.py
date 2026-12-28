@@ -2,8 +2,8 @@
 """
 Independent Python mathematical cross-verification script for PMx_edu.
 Verifies analytical formulas, unit conversions, ODE conservation/steady-state
-properties, and compares directly against ALL 24 TypeScript engine simulators
-(40 independent Python <-> TypeScript numerical cross-checks).
+properties, and compares directly against ALL 28 TypeScript engine simulators
+(54 independent Python <-> TypeScript numerical cross-checks).
 """
 
 import json
@@ -306,6 +306,97 @@ def verify_blq_m1_py(inp):
     return {"m1_t12": m1_t12}
 
 
+def normal_cdf_py(z):
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+def verify_mbma_pos_py(inp):
+    pbo = 14.0
+    hill = 1.25
+    d = inp["candidateDose_mg"]
+    pred = min(96.0, pbo + (inp["candidateEmaxPct"] * (d ** hill)) / ((inp["candidateEd50_mg"] ** hill) + (d ** hill)))
+    delta = pred - inp["socResponsePct"]
+    pc = pred / 100.0
+    ps = inp["socResponsePct"] / 100.0
+    samp_var = ((pc * (1.0 - pc) + ps * (1.0 - ps)) / max(inp["phase3SampleSizePerArm"], 20)) * 10000.0
+    pred_sd = math.sqrt(samp_var + inp["betweenTrialTauPct"] ** 2 + 9.0)
+    return {
+        "pred_pct": pred,
+        "prob_beat_soc": normal_cdf_py(delta / pred_sd) * 100.0,
+        "prob_beat_tpp": normal_cdf_py((delta - inp["tppMarginPct"]) / pred_sd) * 100.0,
+    }
+
+
+def verify_friberg_py(inp):
+    ktr = 4.0 / inp["mtt_hr"]
+    kel = math.log(2.0) / 28.0
+    vpk = 40.0
+    tau_hr = 336 if inp["schedule"] == "Q14D" else (504 if inp["schedule"] == "Q21D" else 672)
+    total_hr = tau_hr * 2
+    dt = 1.0
+    c, p, t1, t2, t3, ci = 0.0, inp["baselineAnc"], inp["baselineAnc"], inp["baselineAnc"], inp["baselineAnc"], inp["baselineAnc"]
+    nadir = inp["baselineAnc"]
+    for hr in range(total_hr + 1):
+        if hr % tau_hr == 0 and hr < total_hr:
+            c += inp["dose_mg"] / vpk
+        nadir = min(nadir, ci)
+        def dv(cc, pp, r1, r2, r3, cr):
+            ed = min(0.95, inp["drugSlope_perUgMl"] * cc)
+            fb = (inp["baselineAnc"] / max(cr, 0.05)) ** inp["feedbackGamma"]
+            return (-kel*cc, ktr*pp*(1.0-ed)*fb - ktr*pp, ktr*(pp-r1), ktr*(r1-r2), ktr*(r2-r3), ktr*(r3-cr))
+        k1 = dv(c, p, t1, t2, t3, ci)
+        k2 = dv(c+0.5*dt*k1[0], p+0.5*dt*k1[1], t1+0.5*dt*k1[2], t2+0.5*dt*k1[3], t3+0.5*dt*k1[4], ci+0.5*dt*k1[5])
+        k3 = dv(c+0.5*dt*k2[0], p+0.5*dt*k2[1], t1+0.5*dt*k2[2], t2+0.5*dt*k2[3], t3+0.5*dt*k2[4], ci+0.5*dt*k2[5])
+        k4 = dv(c+dt*k3[0], p+dt*k3[1], t1+dt*k3[2], t2+dt*k3[3], t3+dt*k3[4], ci+dt*k3[5])
+        c = max(0.0, c + (dt/6.0)*(k1[0]+2*k2[0]+2*k3[0]+k4[0]))
+        p = max(0.02, p + (dt/6.0)*(k1[1]+2*k2[1]+2*k3[1]+k4[1]))
+        t1 = max(0.02, t1 + (dt/6.0)*(k1[2]+2*k2[2]+2*k3[2]+k4[2]))
+        t2 = max(0.02, t2 + (dt/6.0)*(k1[3]+2*k2[3]+2*k3[3]+k4[3]))
+        t3 = max(0.02, t3 + (dt/6.0)*(k1[4]+2*k2[4]+2*k3[4]+k4[4]))
+        ci = max(0.02, ci + (dt/6.0)*(k1[5]+2*k2[5]+2*k3[5]+k4[5]))
+    z_g4 = math.log(0.5 / max(nadir, 0.05)) / 0.43
+    return {"nadir_anc": nadir, "g4_risk_pct": normal_cdf_py(z_g4) * 100.0}
+
+
+def verify_dopt_fim_py(inp):
+    dose, cl, v, ka = 100.0, 5.0, 50.0, 1.0
+    sig = inp["propResidualCvPct"] / 100.0
+    def cf(t, c_v, v_v, k_v):
+        ke = c_v / v_v
+        return (dose * k_v / (v_v * (k_v - ke))) * (math.exp(-ke * t) - math.exp(-k_v * t))
+    def eval_sch(times):
+        fim = [[0.0]*3 for _ in range(3)]
+        eps = 1e-4
+        for t in times:
+            c0 = max(cf(t, cl, v, ka), 1e-4)
+            vk = (sig * c0) ** 2 + 0.002 ** 2
+            j = [
+                (cf(t, cl*(1+eps), v, ka) - cf(t, cl*(1-eps), v, ka)) / (2*cl*eps),
+                (cf(t, cl, v*(1+eps), ka) - cf(t, cl, v*(1-eps), ka)) / (2*v*eps),
+                (cf(t, cl, v, ka*(1+eps)) - cf(t, cl, v, ka*(1-eps))) / (2*ka*eps),
+            ]
+            for r in range(3):
+                for c_i in range(3):
+                    fim[r][c_i] += (inp["nSubjects"] / vk) * j[r] * j[c_i]
+        a,b,c_m = fim[0]; d,e,f_m = fim[1]; g,h,i_m = fim[2]
+        det = a*(e*i_m - f_m*h) - b*(d*i_m - f_m*g) + c_m*(d*h - e*g)
+        inv00 = (e*i_m - f_m*h) / det
+        inv11 = (a*i_m - c_m*g) / det
+        inv22 = (a*e - b*d) / det
+        return det, (math.sqrt(inv00)/cl)*100.0, (math.sqrt(inv11)/v)*100.0, (math.sqrt(inv22)/ka)*100.0
+    det_d, cl_rse, v_rse, ka_rse = eval_sch([0.5, 2.5, 8.0, 24.0])
+    det_ref, _, _, _ = eval_sch([0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 24.0])
+    return {"cl_rse": cl_rse, "ka_rse": ka_rse, "d_eff": ((det_d / det_ref) ** (1.0/3.0)) * 100.0}
+
+
+def verify_disease_prog_rtte_py(inp):
+    alpha = inp["naturalSlopePerYear"] / 12.0
+    f_slow = inp["drugEffectPct"] / 100.0
+    m24_delta = alpha * f_slow * inp["delayedStartSwitchMonth"] if inp["mechanism"] == "DISEASE_MODIFYING_SLOPE" else 0.0
+    hr = max(0.08, 1.0 - f_slow * 1.45)
+    return {"m24_delta": m24_delta, "active_rate": inp["baselineAnnualEventRate"] * hr}
+
+
 def main():
     test_vectors = {
         "tce": {
@@ -403,6 +494,21 @@ def main():
         "blq": {
             "blqFractionPct": 30.0, "trueHalfLife_hr": 18.0, "cachexiaClConfoundingStrength": 0.8,
         },
+        "mbma": {
+            "candidateDose_mg": 100.0, "candidateEmaxPct": 68.0, "candidateEd50_mg": 30.0,
+            "socResponsePct": 62.0, "tppMarginPct": 8.0, "betweenTrialTauPct": 4.5, "phase3SampleSizePerArm": 150,
+        },
+        "friberg": {
+            "dose_mg": 150.0, "schedule": "Q21D", "baselineAnc": 4.2,
+            "mtt_hr": 110.0, "feedbackGamma": 0.17, "drugSlope_perUgMl": 0.22,
+        },
+        "fim": {
+            "designPreset": "D_OPTIMAL_4PT", "nSubjects": 24, "propResidualCvPct": 18.0,
+        },
+        "dp_rtte": {
+            "mechanism": "DISEASE_MODIFYING_SLOPE", "naturalSlopePerYear": 1.6,
+            "drugEffectPct": 30.0, "delayedStartSwitchMonth": 12, "baselineAnnualEventRate": 15.0,
+        },
     }
 
     ts_runner = f"""
@@ -432,6 +538,10 @@ import {{
   simulateFcrnIggQsp,
   simulateCnsBbbPetRo,
   simulateBlqAndTvcBias,
+  simulateMbmaBenchmarkPos,
+  simulateFribergMyelosuppression,
+  evaluateDOptimalFimDesign,
+  simulateDiseaseProgAndRtte,
 }} from './web/src/engine/pkpdEngine.ts';
 const v = {json.dumps(test_vectors)};
 console.log(JSON.stringify({{
@@ -460,6 +570,10 @@ console.log(JSON.stringify({{
   fcrn: simulateFcrnIggQsp(v.fcrn),
   petro: simulateCnsBbbPetRo(v.petro),
   blq: simulateBlqAndTvcBias(v.blq),
+  mbma: simulateMbmaBenchmarkPos(v.mbma),
+  friberg: simulateFribergMyelosuppression(v.friberg),
+  fim: evaluateDOptimalFimDesign(v.fim),
+  dp_rtte: simulateDiseaseProgAndRtte(v.dp_rtte),
 }}));
 """
     proc = subprocess.run(["npx", "tsx", "-e", ts_runner], capture_output=True, text=True, check=True)
@@ -588,6 +702,28 @@ console.log(JSON.stringify({{
     py_blq = verify_blq_m1_py(test_vectors["blq"])
     checks.append(("43. BLQ 30% M1 Drop Biased Half-Life (hr)", ts_out["blq"]["m1DropHalfLife_hr"], py_blq["m1_t12"], 0.2))
 
+    # 25. MBMA Competitor Benchmarking & Phase 3 PoS
+    py_mbma = verify_mbma_pos_py(test_vectors["mbma"])
+    checks.append(("44. MBMA Predicted Candidate Response (%)", ts_out["mbma"]["predictedCandidatePct"], py_mbma["pred_pct"], 0.15))
+    checks.append(("45. MBMA Prob Beat SOC (%)", ts_out["mbma"]["probBeatSocPct"], py_mbma["prob_beat_soc"], 0.25))
+    checks.append(("46. MBMA Prob Beat TPP (%)", ts_out["mbma"]["probBeatTppPct"], py_mbma["prob_beat_tpp"], 0.25))
+
+    # 26. Friberg 5-Compartment Myelosuppression ODE
+    py_frib = verify_friberg_py(test_vectors["friberg"])
+    checks.append(("47. Friberg Q21D Nadir ANC (x10^9/L)", ts_out["friberg"]["nadirAnc"], py_frib["nadir_anc"], 0.05))
+    checks.append(("48. Friberg Q21D Grade 4 Neutropenia Risk (%)", ts_out["friberg"]["grade4RiskPct"], py_frib["g4_risk_pct"], 0.4))
+
+    # 27. D-Optimal 3x3 Fisher Information Matrix (FIM)
+    py_fim = verify_dopt_fim_py(test_vectors["fim"])
+    checks.append(("49. D-Optimal 4-Pt CL RSE (%)", ts_out["fim"]["clRsePct"], py_fim["cl_rse"], 0.2))
+    checks.append(("50. D-Optimal 4-Pt Ka RSE (%)", ts_out["fim"]["kaRsePct"], py_fim["ka_rse"], 0.3))
+    checks.append(("51. D-Optimal 4-Pt D-Efficiency vs 10-Pt (%)", ts_out["fim"]["dEfficiencyPct"], py_fim["d_eff"], 0.3))
+
+    # 28. Disease Progression Delayed-Start & RTTE Hazard
+    py_dp = verify_disease_prog_rtte_py(test_vectors["dp_rtte"])
+    checks.append(("52. Disease-Modifying Delayed-Start M24 Delta", ts_out["dp_rtte"]["month24DelayedStartDelta"], py_dp["m24_delta"], 0.05))
+    checks.append(("53. RTTE Active Annual Event Rate (/yr)", ts_out["dp_rtte"]["activeAnnualEventRate"], py_dp["active_rate"], 0.1))
+
     failed = 0
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
@@ -600,7 +736,7 @@ console.log(JSON.stringify({{
     if failed > 0:
         print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 24/24 simulators PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 28/28 simulators PASSED!")
 
 
 if __name__ == "__main__":

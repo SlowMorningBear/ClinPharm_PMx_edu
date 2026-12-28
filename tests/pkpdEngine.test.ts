@@ -318,6 +318,10 @@ import {
   simulateLaiFlipFlopTail,
   simulateTgiOsJoint,
   simulateTmddQssSink,
+  simulateMbmaBenchmarkPos,
+  simulateFribergMyelosuppression,
+  evaluateDOptimalFimDesign,
+  simulateDiseaseProgAndRtte,
 } from '../web/src/engine/pkpdEngine';
 
 describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
@@ -418,5 +422,94 @@ describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
     expect(res.m3LikelihoodHalfLife_hr).toBeCloseTo(18, 0);
     expect(res.naiveQ4VsQ1OsHr).toBeLessThan(0.6);
     expect(res.adjustedQ4VsQ1OsHr).toBeGreaterThan(0.9);
+  });
+});
+
+describe('PMx_edu Wave 10 Core PMx Mastery Simulators (25–28)', () => {
+  it('computes MBMA Phase 3 PoS that penalizes higher between-trial heterogeneity tau', () => {
+    const lowTau = simulateMbmaBenchmarkPos({
+      candidateDose_mg: 120,
+      candidateEmaxPct: 76,
+      candidateEd50_mg: 30,
+      socResponsePct: 62,
+      tppMarginPct: 8,
+      betweenTrialTauPct: 2.0,
+      phase3SampleSizePerArm: 150,
+    });
+    const highTau = simulateMbmaBenchmarkPos({
+      candidateDose_mg: 120,
+      candidateEmaxPct: 76,
+      candidateEd50_mg: 30,
+      socResponsePct: 62,
+      tppMarginPct: 8,
+      betweenTrialTauPct: 8.5,
+      phase3SampleSizePerArm: 150,
+    });
+    expect(lowTau.predictedCandidatePct).toBeCloseTo(highTau.predictedCandidatePct, 1);
+    expect(lowTau.probBeatTppPct).toBeGreaterThan(highTau.probBeatTppPct);
+  });
+
+  it('shows Friberg Q21D/Q28D schedule allows ANC marrow rebound and lowers Grade 4 risk vs Q14D', () => {
+    const q14 = simulateFribergMyelosuppression({
+      dose_mg: 240,
+      schedule: 'Q14D',
+      baselineAnc: 3.8,
+      mtt_hr: 160,
+      feedbackGamma: 0.12,
+      drugSlope_perUgMl: 0.38,
+    });
+    const q28 = simulateFribergMyelosuppression({
+      dose_mg: 240,
+      schedule: 'Q28D',
+      baselineAnc: 3.8,
+      mtt_hr: 160,
+      feedbackGamma: 0.12,
+      drugSlope_perUgMl: 0.38,
+    });
+    expect(q14.scheduleSafe).toBe(false);
+    expect(q28.scheduleSafe).toBe(true);
+    expect(q28.nadirAnc).toBeGreaterThan(q14.nadirAnc);
+    expect(q28.grade4RiskPct).toBeLessThan(q14.grade4RiskPct);
+  });
+
+  it('proves D-Optimal 4-pt design achieves <15% RSE across CL/V/Ka whereas Naive 3-pt fails Ka identifiability', () => {
+    const naive = evaluateDOptimalFimDesign({
+      designPreset: 'NAIVE_SPARSE_3PT',
+      nSubjects: 24,
+      propResidualCvPct: 18,
+    });
+    const dopt = evaluateDOptimalFimDesign({
+      designPreset: 'D_OPTIMAL_4PT',
+      nSubjects: 24,
+      propResidualCvPct: 18,
+    });
+    expect(naive.identifiablePass).toBe(false);
+    expect(naive.kaRsePct).toBeGreaterThan(40);
+    expect(dopt.identifiablePass).toBe(true);
+    expect(dopt.kaRsePct).toBeLessThan(15);
+    expect(dopt.dEfficiencyPct).toBeGreaterThan(40);
+    expect(dopt.dEfficiencyPct).toBeGreaterThan(naive.dEfficiencyPct * 10);
+  });
+
+  it('distinguishes true disease modification (persistent M24 delayed-start delta) from symptomatic offset (delta collapses to ~0)', () => {
+    const dm = simulateDiseaseProgAndRtte({
+      mechanism: 'DISEASE_MODIFYING_SLOPE',
+      naturalSlopePerYear: 1.6,
+      drugEffectPct: 30,
+      delayedStartSwitchMonth: 12,
+      baselineAnnualEventRate: 15,
+    });
+    const symp = simulateDiseaseProgAndRtte({
+      mechanism: 'SYMPTOMATIC_OFFSET',
+      naturalSlopePerYear: 1.6,
+      drugEffectPct: 30,
+      delayedStartSwitchMonth: 12,
+      baselineAnnualEventRate: 15,
+    });
+    expect(dm.trueDiseaseModificationProven).toBe(true);
+    expect(dm.month24DelayedStartDelta).toBeGreaterThan(0.4);
+    expect(symp.trueDiseaseModificationProven).toBe(false);
+    expect(symp.month24DelayedStartDelta).toBeLessThan(0.05);
+    expect(dm.activeAnnualEventRate).toBeLessThan(10);
   });
 });

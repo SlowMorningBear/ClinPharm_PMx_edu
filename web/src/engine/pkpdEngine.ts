@@ -2179,3 +2179,441 @@ export function simulateBlqAndTvcBias(input: BlqTvcInput): BlqTvcResult {
     quartileChart,
   };
 }
+
+// ============================================================================
+// 25. Model-Based Meta-Analysis (MBMA) Competitor Benchmarking & Phase 3 PoS
+// ============================================================================
+
+export interface MbmaBenchmarkInput {
+  candidateDose_mg: number; // e.g., 20 to 200 mg
+  candidateEmaxPct: number; // Candidate Emax above placebo (e.g., 64%)
+  candidateEd50_mg: number; // Candidate ED50 (e.g., 35 mg)
+  socResponsePct: number; // Market leader SOC response at Week 16 (e.g., 68%)
+  tppMarginPct: number; // Target Product Profile superiority margin over SOC (e.g., +8%)
+  betweenTrialTauPct: number; // Between-trial heterogeneity SD tau (e.g., 4.5%)
+  phase3SampleSizePerArm: number; // Phase 3 N per arm (e.g., 150)
+}
+
+export interface MbmaBenchmarkResult {
+  placeboResponsePct: number;
+  predictedCandidatePct: number;
+  deltaVsSocPct: number;
+  predictiveSdPct: number;
+  probBeatSocPct: number;
+  probBeatTppPct: number;
+  goNoGoDecision: 'STRONG_GO' | 'CONDITIONAL_GO' | 'NO_GO';
+  doseCurve: Array<{
+    dose_mg: number;
+    candidatePct: number;
+    socRefPct: number;
+    tppTargetPct: number;
+  }>;
+}
+
+function normalCdf(z: number): number {
+  // Abramowitz & Stegun 7.1.26 erf approximation (<1.5e-7 error)
+  const sign = z < 0 ? -1 : 1;
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * x);
+  const y =
+    1 -
+    (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+      0.254829592) *
+      t) *
+      Math.exp(-x * x);
+  return 0.5 * (1 + sign * y);
+}
+
+export function simulateMbmaBenchmarkPos(input: MbmaBenchmarkInput): MbmaBenchmarkResult {
+  const placeboPct = 14.0;
+  const hill = 1.25;
+  const evalCand = (d: number) =>
+    Math.min(
+      96,
+      placeboPct +
+        (input.candidateEmaxPct * Math.pow(d, hill)) /
+          (Math.pow(input.candidateEd50_mg, hill) + Math.pow(d, hill))
+    );
+
+  const predCand = evalCand(input.candidateDose_mg);
+  const deltaVsSoc = predCand - input.socResponsePct;
+  const pC = predCand / 100;
+  const pS = input.socResponsePct / 100;
+  const samplingVarPct2 =
+    ((pC * (1 - pC) + pS * (1 - pS)) / Math.max(input.phase3SampleSizePerArm, 20)) * 10000;
+  // Predictive SD combines binomial Phase 3 sampling variance + MBMA between-trial heterogeneity tau^2 + model parameter uncertainty (3.0%^2)
+  const predSd = Math.sqrt(samplingVarPct2 + input.betweenTrialTauPct ** 2 + 9.0);
+
+  const probBeatSoc = normalCdf(deltaVsSoc / predSd) * 100;
+  const probBeatTpp = normalCdf((deltaVsSoc - input.tppMarginPct) / predSd) * 100;
+
+  const goNoGoDecision: MbmaBenchmarkResult['goNoGoDecision'] =
+    probBeatTpp >= 60 ? 'STRONG_GO' : probBeatSoc >= 70 ? 'CONDITIONAL_GO' : 'NO_GO';
+
+  const grid = [10, 25, 50, 75, 100, 150, 200, 250];
+  const doseCurve = grid.map((d) => ({
+    dose_mg: d,
+    candidatePct: Number(evalCand(d).toFixed(1)),
+    socRefPct: Number(input.socResponsePct.toFixed(1)),
+    tppTargetPct: Number((input.socResponsePct + input.tppMarginPct).toFixed(1)),
+  }));
+
+  return {
+    placeboResponsePct: placeboPct,
+    predictedCandidatePct: Number(predCand.toFixed(1)),
+    deltaVsSocPct: Number(deltaVsSoc.toFixed(1)),
+    predictiveSdPct: Number(predSd.toFixed(2)),
+    probBeatSocPct: Number(probBeatSoc.toFixed(1)),
+    probBeatTppPct: Number(probBeatTpp.toFixed(1)),
+    goNoGoDecision,
+    doseCurve,
+  };
+}
+
+// ============================================================================
+// 26. Friberg Semi-Mechanistic 5-Compartment Myelosuppression PK/PD (JCO 2002)
+// ============================================================================
+
+export interface FribergMyeloInput {
+  dose_mg: number; // e.g., 150 mg
+  schedule: 'Q14D' | 'Q21D' | 'Q28D'; // Dosing interval (days)
+  baselineAnc: number; // Circ0 (x10^9/L), e.g., 4.2
+  mtt_hr: number; // Mean transit time (hours), typical 95-125 hr
+  feedbackGamma: number; // Endogenous G-CSF feedback gamma, typical 0.15-0.22
+  drugSlope_perUgMl: number; // Linear drug potency slope on Prol
+}
+
+export interface FribergMyeloResult {
+  nadirAnc: number;
+  timeToNadir_days: number;
+  daysBelowGrade4: number; // Days with ANC < 0.5 x10^9/L across 2 cycles
+  grade4RiskPct: number;
+  scheduleSafe: boolean;
+  series: Array<{ day: number; anc: number; grade4Line: number; grade3Line: number }>;
+}
+
+export function simulateFribergMyelosuppression(input: FribergMyeloInput): FribergMyeloResult {
+  // Exact Friberg et al. (JCO 2002) 5-compartment transit chain (hours scale)
+  // k_tr = 4 / MTT; dProl/dt = k_tr*Prol*(1 - E_drug)*(Circ0/Circ)^gamma - k_tr*Prol
+  const ktr = 4.0 / input.mtt_hr; // 1/hr
+  const kelPk = Math.LN2 / 28.0; // 28-hr drug elimination t1/2
+  const vPk = 40.0; // L
+  const tauHr = input.schedule === 'Q14D' ? 336 : input.schedule === 'Q21D' ? 504 : 672;
+  const totalHr = tauHr * 2; // 2 full cycles
+  const dt = 1.0; // 1-hour RK4 step (ktr*dt ~ 0.036 << 1, ultra-stable!)
+
+  let conc = 0;
+  let prol = input.baselineAnc;
+  let t1 = input.baselineAnc;
+  let t2 = input.baselineAnc;
+  let t3 = input.baselineAnc;
+  let circ = input.baselineAnc;
+
+  let nadirAnc = input.baselineAnc;
+  let timeToNadirHr = 0;
+  let hrsBelowG4 = 0;
+  const series: FribergMyeloResult['series'] = [];
+
+  for (let hr = 0; hr <= totalHr; hr += dt) {
+    if (hr % tauHr === 0 && hr < totalHr) {
+      conc += input.dose_mg / vPk; // ug/mL bolus equivalent
+    }
+    if (circ < nadirAnc) {
+      nadirAnc = circ;
+      timeToNadirHr = hr;
+    }
+    if (circ < 0.5) hrsBelowG4 += dt;
+    if (hr % 12 === 0) {
+      series.push({
+        day: Number((hr / 24).toFixed(1)),
+        anc: Number(circ.toFixed(2)),
+        grade4Line: 0.5,
+        grade3Line: 1.0,
+      });
+    }
+
+    const deriv = (c: number, p: number, tr1: number, tr2: number, tr3: number, ci: number) => {
+      const eDrug = Math.min(0.95, input.drugSlope_perUgMl * c);
+      const fb = Math.pow(input.baselineAnc / Math.max(ci, 0.05), input.feedbackGamma);
+      return [
+        -kelPk * c,
+        ktr * p * (1 - eDrug) * fb - ktr * p,
+        ktr * (p - tr1),
+        ktr * (tr1 - tr2),
+        ktr * (tr2 - tr3),
+        ktr * (tr3 - ci),
+      ] as const;
+    };
+
+    const k1 = deriv(conc, prol, t1, t2, t3, circ);
+    const k2 = deriv(
+      conc + 0.5 * dt * k1[0],
+      prol + 0.5 * dt * k1[1],
+      t1 + 0.5 * dt * k1[2],
+      t2 + 0.5 * dt * k1[3],
+      t3 + 0.5 * dt * k1[4],
+      circ + 0.5 * dt * k1[5]
+    );
+    const k3 = deriv(
+      conc + 0.5 * dt * k2[0],
+      prol + 0.5 * dt * k2[1],
+      t1 + 0.5 * dt * k2[2],
+      t2 + 0.5 * dt * k2[3],
+      t3 + 0.5 * dt * k2[4],
+      circ + 0.5 * dt * k2[5]
+    );
+    const k4 = deriv(
+      conc + dt * k3[0],
+      prol + dt * k3[1],
+      t1 + dt * k3[2],
+      t2 + dt * k3[3],
+      t3 + dt * k3[4],
+      circ + dt * k3[5]
+    );
+
+    conc = Math.max(0, conc + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]));
+    prol = Math.max(0.02, prol + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]));
+    t1 = Math.max(0.02, t1 + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]));
+    t2 = Math.max(0.02, t2 + (dt / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]));
+    t3 = Math.max(0.02, t3 + (dt / 6) * (k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4]));
+    circ = Math.max(0.02, circ + (dt / 6) * (k1[5] + 2 * k2[5] + 2 * k3[5] + k4[5]));
+  }
+
+  // Population Grade 4 neutropenia incidence assuming log-normal nadir CV ~45% (sigma_ln = 0.43)
+  const zG4 = Math.log(0.5 / Math.max(nadirAnc, 0.05)) / 0.43;
+  const grade4RiskPct = normalCdf(zG4) * 100;
+
+  return {
+    nadirAnc: Number(nadirAnc.toFixed(2)),
+    timeToNadir_days: Number((timeToNadirHr / 24).toFixed(1)),
+    daysBelowGrade4: Number((hrsBelowG4 / 24).toFixed(1)),
+    grade4RiskPct: Number(grade4RiskPct.toFixed(1)),
+    scheduleSafe: grade4RiskPct <= 15 && nadirAnc >= 0.75,
+    series,
+  };
+}
+
+// ============================================================================
+// 27. D-Optimal Experimental Design (Exact 3x3 Fisher Information Matrix / PopED)
+// ============================================================================
+
+export interface DOptimalFimInput {
+  designPreset: 'NAIVE_SPARSE_3PT' | 'D_OPTIMAL_4PT' | 'DENSE_REF_10PT';
+  nSubjects: number; // e.g., 24 pediatric/Phase 2 patients
+  propResidualCvPct: number; // Proportional residual error CV% (e.g., 18%)
+}
+
+export interface DOptimalFimResult {
+  samplingTimes_hr: number[];
+  clRsePct: number;
+  vRsePct: number;
+  kaRsePct: number;
+  dEfficiencyPct: number;
+  identifiablePass: boolean; // All RSE < 20%
+  comparisonRows: Array<{
+    design: string;
+    nSamplesPerSubj: number;
+    clRsePct: number;
+    vRsePct: number;
+    kaRsePct: number;
+    dEfficiencyPct: number;
+  }>;
+}
+
+function invert3x3(m: number[][]): number[][] | null {
+  const [a, b, c] = m[0];
+  const [d, e, f] = m[1];
+  const [g, h, i] = m[2];
+  const det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+  if (Math.abs(det) < 1e-18) return null;
+  return [
+    [(e * i - f * h) / det, (c * h - b * i) / det, (b * f - c * e) / det],
+    [(f * g - d * i) / det, (a * i - c * g) / det, (c * d - a * f) / det],
+    [(d * h - e * g) / det, (b * g - a * h) / det, (a * e - b * d) / det],
+  ];
+}
+
+function det3x3(m: number[][]): number {
+  const [a, b, c] = m[0];
+  const [d, e, f] = m[1];
+  const [g, h, i] = m[2];
+  return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+}
+
+export function evaluateDOptimalFimDesign(input: DOptimalFimInput): DOptimalFimResult {
+  // 1-cmt oral PK reference: Dose=100 mg, CL=5 L/h, V=50 L (ke=0.1/h, t1/2=6.93h), Ka=1.0/h
+  const dose = 100;
+  const cl = 5.0;
+  const v = 50.0;
+  const ka = 1.0;
+  const sigmaRel = input.propResidualCvPct / 100;
+
+  const concFn = (t: number, clVal: number, vVal: number, kaVal: number) => {
+    const ke = clVal / vVal;
+    return ((dose * kaVal) / (vVal * (kaVal - ke))) * (Math.exp(-ke * t) - Math.exp(-kaVal * t));
+  };
+
+  const evalSchedule = (times: number[]) => {
+    // FIM = N * sum_k (1 / var_k) * J_k * J_k^T using central finite differences on [CL, V, Ka]
+    const fim = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+    ];
+    const eps = 1e-4;
+    for (const t of times) {
+      const c0 = Math.max(concFn(t, cl, v, ka), 1e-4);
+      const varK = (sigmaRel * c0) ** 2 + 0.002 ** 2; // prop + tiny additive floor
+      const dCl = (concFn(t, cl * (1 + eps), v, ka) - concFn(t, cl * (1 - eps), v, ka)) / (2 * cl * eps);
+      const dV = (concFn(t, cl, v * (1 + eps), ka) - concFn(t, cl, v * (1 - eps), ka)) / (2 * v * eps);
+      const dKa = (concFn(t, cl, v, ka * (1 + eps)) - concFn(t, cl, v, ka * (1 - eps))) / (2 * ka * eps);
+      const j = [dCl, dV, dKa];
+      for (let r = 0; r < 3; r++) {
+        for (let col = 0; col < 3; col++) {
+          fim[r][col] += (input.nSubjects / varK) * j[r] * j[col];
+        }
+      }
+    }
+    const det = Math.max(det3x3(fim), 0);
+    const inv = invert3x3(fim);
+    const clRse = inv && inv[0][0] > 0 ? (Math.sqrt(inv[0][0]) / cl) * 100 : 99.9;
+    const vRse = inv && inv[1][1] > 0 ? (Math.sqrt(inv[1][1]) / v) * 100 : 99.9;
+    const kaRse = inv && inv[2][2] > 0 ? (Math.sqrt(inv[2][2]) / ka) * 100 : 99.9;
+    return {
+      det,
+      clRsePct: Number(Math.min(99.9, clRse).toFixed(1)),
+      vRsePct: Number(Math.min(99.9, vRse).toFixed(1)),
+      kaRsePct: Number(Math.min(99.9, kaRse).toFixed(1)),
+    };
+  };
+
+  // Naive schedule misses early absorption (Ka unidentifiable!) and late elimination
+  const schedules = {
+    NAIVE_SPARSE_3PT: [2.0, 4.0, 6.0],
+    D_OPTIMAL_4PT: [0.5, 2.5, 8.0, 24.0],
+    DENSE_REF_10PT: [0.25, 0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 24.0],
+  };
+
+  const denseRes = evalSchedule(schedules.DENSE_REF_10PT);
+  const naiveRes = evalSchedule(schedules.NAIVE_SPARSE_3PT);
+  const dOptRes = evalSchedule(schedules.D_OPTIMAL_4PT);
+
+  const calcEff = (detVal: number) =>
+    denseRes.det > 0 ? Number((Math.pow(detVal / denseRes.det, 1 / 3) * 100).toFixed(1)) : 0;
+
+  const chosen =
+    input.designPreset === 'NAIVE_SPARSE_3PT'
+      ? { times: schedules.NAIVE_SPARSE_3PT, res: naiveRes }
+      : input.designPreset === 'D_OPTIMAL_4PT'
+      ? { times: schedules.D_OPTIMAL_4PT, res: dOptRes }
+      : { times: schedules.DENSE_REF_10PT, res: denseRes };
+
+  return {
+    samplingTimes_hr: chosen.times,
+    clRsePct: chosen.res.clRsePct,
+    vRsePct: chosen.res.vRsePct,
+    kaRsePct: chosen.res.kaRsePct,
+    dEfficiencyPct: calcEff(chosen.res.det),
+    identifiablePass: chosen.res.clRsePct < 20 && chosen.res.vRsePct < 20 && chosen.res.kaRsePct < 20,
+    comparisonRows: [
+      {
+        design: 'Naive 3-Pt (2, 4, 6 h)',
+        nSamplesPerSubj: 3,
+        clRsePct: naiveRes.clRsePct,
+        vRsePct: naiveRes.vRsePct,
+        kaRsePct: naiveRes.kaRsePct,
+        dEfficiencyPct: calcEff(naiveRes.det),
+      },
+      {
+        design: 'D-Optimal 4-Pt (0.5, 2.5, 8, 24 h)',
+        nSamplesPerSubj: 4,
+        clRsePct: dOptRes.clRsePct,
+        vRsePct: dOptRes.vRsePct,
+        kaRsePct: dOptRes.kaRsePct,
+        dEfficiencyPct: calcEff(dOptRes.det),
+      },
+      {
+        design: 'Dense Ref 10-Pt (0.25–24 h)',
+        nSamplesPerSubj: 10,
+        clRsePct: denseRes.clRsePct,
+        vRsePct: denseRes.vRsePct,
+        kaRsePct: denseRes.kaRsePct,
+        dEfficiencyPct: 100.0,
+      },
+    ],
+  };
+}
+
+// ============================================================================
+// 28. Disease Progression (Symptomatic vs Disease-Modifying) & RTTE Hazard
+// ============================================================================
+
+export interface DiseaseProgRtteInput {
+  mechanism: 'SYMPTOMATIC_OFFSET' | 'DISEASE_MODIFYING_SLOPE';
+  naturalSlopePerYear: number; // e.g., +1.6 CDR-SB points/year
+  drugEffectPct: number; // e.g., 30% slope slowing (or 0.65 pt symptomatic offset)
+  delayedStartSwitchMonth: number; // Placebo switches to active at Month 12!
+  baselineAnnualEventRate: number; // RTTE baseline rate (e.g., 12 bleeds/migraines per yr)
+}
+
+export interface DiseaseProgRtteResult {
+  month12Delta: number; // Active vs Placebo separation at Month 12
+  month24DelayedStartDelta: number; // Separation remaining at Month 24 AFTER switch!
+  trueDiseaseModificationProven: boolean;
+  activeAnnualEventRate: number;
+  rtteHazardRatio: number;
+  series: Array<{ month: number; activeScore: number; delayedStartScore: number; purePlaceboScore: number }>;
+}
+
+export function simulateDiseaseProgAndRtte(input: DiseaseProgRtteInput): DiseaseProgRtteResult {
+  const s0 = 3.2; // Baseline CDR-SB
+  const alphaPerMo = input.naturalSlopePerYear / 12;
+  const switchMo = input.delayedStartSwitchMonth;
+  const fracSlow = input.drugEffectPct / 100;
+  const sympOffset = (input.drugEffectPct / 30) * 0.55; // Matched at M12!
+  const kOn = 0.55; // 1/month onset for symptomatic effect
+
+  const series: DiseaseProgRtteResult['series'] = [];
+  let m12Delta = 0;
+  let m24Delta = 0;
+
+  for (let mo = 0; mo <= 24; mo += 2) {
+    const purePbo = s0 + alphaPerMo * mo;
+    let act: number;
+    let del: number;
+    if (input.mechanism === 'DISEASE_MODIFYING_SLOPE') {
+      act = s0 + alphaPerMo * (1 - fracSlow) * mo;
+      del =
+        mo <= switchMo
+          ? purePbo
+          : s0 + alphaPerMo * switchMo + alphaPerMo * (1 - fracSlow) * (mo - switchMo);
+    } else {
+      act = purePbo - sympOffset * (1 - Math.exp(-kOn * mo));
+      del =
+        mo <= switchMo
+          ? purePbo
+          : purePbo - sympOffset * (1 - Math.exp(-kOn * (mo - switchMo)));
+    }
+    if (mo === 12) m12Delta = del - act;
+    if (mo === 24) m24Delta = del - act;
+    series.push({
+      month: mo,
+      activeScore: Number(act.toFixed(2)),
+      delayedStartScore: Number(del.toFixed(2)),
+      purePlaceboScore: Number(purePbo.toFixed(2)),
+    });
+  }
+
+  // RTTE proportional hazard reduction (e.g., emicizumab / CGRP mAb)
+  const rtteHr = Math.max(0.08, 1 - fracSlow * 1.45);
+  const activeAnnualRate = input.baselineAnnualEventRate * rtteHr;
+
+  return {
+    month12Delta: Number(m12Delta.toFixed(2)),
+    month24DelayedStartDelta: Number(m24Delta.toFixed(2)),
+    trueDiseaseModificationProven: m24Delta >= 0.25,
+    activeAnnualEventRate: Number(activeAnnualRate.toFixed(2)),
+    rtteHazardRatio: Number(rtteHr.toFixed(2)),
+    series,
+  };
+}

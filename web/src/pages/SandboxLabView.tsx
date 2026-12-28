@@ -44,15 +44,19 @@ const SIM_CARDS: Array<{
   { type: 'cns_bbb_pet_ro', caseId: 'C46', category: 'CNS_ID_CRAFT', titleZh: 'CNS 血脑屏障 Kp,uu 外排与 PET 受体占有率', modality: 'Small Molecule', descZh: '揭露 P-gp 外排下用 CSF 替代脑组织游离浓度严重高估 PET RO 的经典陷阱。' },
   { type: 'antimicrobial_pta', caseId: 'C19', category: 'CNS_ID_CRAFT', titleZh: '抗感染蒙特卡洛 %fT>MIC 达标概率与 ICU ARC', modality: 'Small Molecule', descZh: '对比 0.5h 静滴 vs 3h 延长输注在重症 ICU 肾功能亢进（CLcr >150）中的 PTA 挽救。' },
   { type: 'blq_m3_tvc_bias', caseId: 'C49', category: 'CNS_ID_CRAFT', titleZh: '高 BLQ M1 vs M3 偏倚与免疫治疗时变 CL 混杂', modality: 'Small Molecule', descZh: '定量对比 M1 丢弃 BLQ 引发的半衰期高估与校正基线恶病质 CL 后消除假性 OS 斜率。' },
+  { type: 'mbma_benchmark_pos', caseId: 'C55', category: 'CNS_ID_CRAFT', titleZh: 'MBMA 竞品对标、TPP 差异化与 Phase 3 PoS', modality: 'Small Molecule', descZh: '纵向模型荟萃分析整合异质性 τ 与抽样方差，定量预测 Phase 3 击败标杆 SOC/TPP 概率。' },
+  { type: 'friberg_myelosuppression', caseId: 'C56', category: 'ONC_DOSE', titleZh: 'Friberg 5 室半机理骨髓抑制 PK/PD 与间隔优化', modality: 'Small Molecule', descZh: 'RK4 实时求解 Prol→Tr1-3→Circ 反馈链，对比 Q14D/Q21D/Q28D 的 ANC 谷值与 Grade 4 风险。' },
+  { type: 'doptimal_fim_design', caseId: 'C57', category: 'CNS_ID_CRAFT', titleZh: 'D-Optimal Fisher 信息矩阵（PopED/PFIM）采血优化', modality: 'Small Molecule', descZh: '精确求逆 3×3 FIM 矩阵，对比 Naive 3 点 vs D-Optimal 4 点 vs 10 点密集的 CL/V/Ka RSE%。' },
+  { type: 'disease_prog_rtte', caseId: 'C58', category: 'CNS_ID_CRAFT', titleZh: '纵向疾病进展（延迟启动）与 RTTE 重复事件风险', modality: 'mAb', descZh: '直观拆解“疾病修饰斜率”与“对症偏移”在 M12 延迟启动后的收敛差异及 RTTE 风险比。' },
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (24)' },
+  { id: 'ALL', label: '全部模拟器 (28)' },
   { id: 'FIH_NOVEL', label: 'FIH 与前沿模态 (5)' },
-  { id: 'ONC_DOSE', label: '肿瘤剂量/TGI/TMDD (4)' },
+  { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/TMDD (5)' },
   { id: 'BRIDGE_BIOPHARM', label: '桥接、制剂与 LAI (5)' },
   { id: 'SAFETY_IMMUNO', label: 'DDI、安全窗与 FcRn (6)' },
-  { id: 'CNS_ID_CRAFT', label: 'CNS、抗感染与 PMx 工艺 (4)' },
+  { id: 'CNS_ID_CRAFT', label: 'CNS、MBMA/FIM 与核心 PMx (7)' },
 ];
 
 export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> = ({
@@ -78,15 +82,15 @@ export const SandboxLabView: React.FC<{ onOpenCase: (caseId: string) => void }> 
             Quantitative Pharmacology Interactive Sandbox
           </div>
           <h1 className="mt-1 text-xl font-bold text-slate-900">
-            定量药理与药代动力学交互模拟实验室（24 套双语言校验引擎）
+            定量药理与药代动力学交互模拟实验室（28 套双语言校验引擎）
           </h1>
           <p className="mt-1 text-xs text-slate-500">
-            按专题筛选并自由调节分子与临床参数，实时观察 PK/PD/E-R/TMDD/TGI-OS/PTA/FcRn/M3-BLQ 曲线与 FDA 监管红线的动态响应。
+            按专题筛选并自由调节分子与临床参数，实时观察 PK/PD/MBMA/Friberg/FIM/Disease-Prog/TGI-OS/PTA/FcRn/M3-BLQ 曲线与 FDA 监管红线的动态响应。
           </p>
         </div>
         <div className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          44 项 Python ↔ TypeScript 数学交叉校验（24/24 引擎）+ 33 项单元与因果推理测试 100% 通过
+          54 项 Python ↔ TypeScript 数学交叉校验（28/28 引擎）+ 39 项单元与因果推理测试 100% 通过
         </div>
       </div>
 

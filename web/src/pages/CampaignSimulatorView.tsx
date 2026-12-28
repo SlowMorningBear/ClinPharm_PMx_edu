@@ -59,6 +59,7 @@ import {
   type CmcCrisisChoice,
   type DoseTierV2,
   type ExtraCrisisChoice,
+  type PopPkEstimationMethod,
   type PopPkModelSpec,
   type Stage1Decisions,
   type Stage1Outcome,
@@ -102,6 +103,7 @@ const EMPTY_POPPK_SPEC: PopPkModelSpec = {
   includeMetabolicOrAdaCl: false,
   includeRenalOrWeightCl: false,
   includeCroAssayOffset: false,
+  estimationMethod: 'FOCE_I_M1_DROP',
 };
 
 const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
@@ -352,7 +354,7 @@ export const CampaignSimulatorView: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/30">
               <Gamepad2 className="h-3.5 w-3.5" />
-              War Room Engine v3 · 9 大原型 × 8 阶段 · 全链路因果叠加推理内核
+              War Room Engine v3.5 · 9 大原型 × 8 阶段 · 全链路因果叠加 + PMx 诊断/CTS 内核
             </div>
             <h1 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
@@ -875,7 +877,7 @@ export const CampaignSimulatorView: React.FC = () => {
                       { key: 'includeMetabolicOrAdaCl', label: '代谢抑制 / UGT1A1 PGx / 高滴度 ADA on CL' },
                       { key: 'includeRenalOrWeightCl', label: '肾功能 (eGFR/ARC) / 极端低体重 on CL' },
                       { key: 'includeCroAssayOffset', label: '区域 CRO 生物分析跨实验室校准偏倚修正' },
-                    ] as Array<{ key: keyof PopPkModelSpec; label: string }>
+                    ] as Array<{ key: Exclude<keyof PopPkModelSpec, 'estimationMethod'>; label: string }>
                   ).map((item) => (
                     <label
                       key={item.key}
@@ -887,7 +889,7 @@ export const CampaignSimulatorView: React.FC = () => {
                     >
                       <input
                         type="checkbox"
-                        checked={s3Spec[item.key]}
+                        checked={Boolean(s3Spec[item.key])}
                         onChange={(e) =>
                           setS3Spec((p) => ({ ...p, [item.key]: e.target.checked }))
                         }
@@ -896,6 +898,65 @@ export const CampaignSimulatorView: React.FC = () => {
                       {item.label}
                     </label>
                   ))}
+
+                  {/* NONMEM Estimation Method Toggle: FOCE-I (M1) vs SAEM+IMP (Beal M3) */}
+                  <div className="mt-2 border-t border-slate-200 pt-2.5">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-800">
+                      <span>NONMEM 估计算法 & BLQ 删失处理</span>
+                      <span className={`font-mono ${liveS3.m3Required ? 'text-amber-700' : 'text-slate-500'}`}>
+                        实测尾相 BLQ: {liveS3.blqFractionPct}%
+                      </span>
+                    </div>
+                    <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                      {(
+                        [
+                          { id: 'FOCE_I_M1_DROP' as PopPkEstimationMethod, label: 'FOCE-I (M1 丢弃 BLQ)' },
+                          { id: 'SAEM_IMP_M3_BLQ' as PopPkEstimationMethod, label: 'SAEM+IMP (Beal M3 似然)' },
+                        ]
+                      ).map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setS3Spec((p) => ({ ...p, estimationMethod: m.id }))}
+                          className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
+                            (s3Spec.estimationMethod ?? 'FOCE_I_M1_DROP') === m.id
+                              ? 'border-pharma-600 bg-pharma-700 text-white'
+                              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live PMx Model Diagnostics Strip (κ Condition Number · Shrinkage · NPDE · pcVPC) */}
+                <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-900 p-3 text-white sm:grid-cols-4">
+                  <div>
+                    <div className="text-[10px] text-slate-400">条件数 κ (&lt;1000)</div>
+                    <div className={`font-mono text-xs font-bold ${liveS3.conditionNumber > 1000 ? 'text-rose-400' : liveS3.conditionNumber > 400 ? 'text-amber-300' : 'text-emerald-400'}`}>
+                      {liveS3.conditionNumber}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] text-slate-400">CL η / ε Shrink</div>
+                    <div className={`font-mono text-xs font-bold ${liveS3.clEtaShrinkagePct > 25 ? 'text-amber-300' : 'text-sky-300'}`}>
+                      {liveS3.clEtaShrinkagePct}% / {liveS3.epsShrinkagePct}%
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] text-slate-400">NPDE 均值/SD</div>
+                    <div className={`font-mono text-xs font-bold ${Math.abs(liveS3.npdeMean) < 0.3 ? 'text-emerald-400' : 'text-amber-300'}`}>
+                      {liveS3.npdeMean} / {liveS3.npdeSd}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] text-slate-400">pcVPC 90% 覆盖</div>
+                    <div className={`font-mono text-xs font-bold ${liveS3.pcVpcCoveragePct >= 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {liveS3.pcVpcCoveragePct}%
+                    </div>
+                  </div>
                 </div>
 
                 {s3Locked ? (
@@ -1134,9 +1195,10 @@ export const CampaignSimulatorView: React.FC = () => {
                     <th className="px-2 py-1.5">候选给药方案</th>
                     <th className="px-2 py-1.5">疗效%</th>
                     <th className="px-2 py-1.5">Gr3 毒%</th>
-                    <th className="px-2 py-1.5">减量%</th>
                     <th className="px-2 py-1.5">PTRS%</th>
-                    <th className="px-2 py-1.5">净效用</th>
+                    <th className="px-2 py-1.5">Ph3 Power(400)</th>
+                    <th className="px-2 py-1.5">CTS 贝叶斯确信度</th>
+                    <th className="px-2 py-1.5">推荐 Ph3 N</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono">
@@ -1145,13 +1207,19 @@ export const CampaignSimulatorView: React.FC = () => {
                       <td className="px-2 py-1.5 font-sans font-bold text-slate-900">{a.doseLabel}</td>
                       <td className="px-2 py-1.5 text-sky-700 font-semibold">{a.efficacyPct}%</td>
                       <td className="px-2 py-1.5 text-rose-700 font-semibold">{a.grade3ToxPct}%</td>
-                      <td className="px-2 py-1.5">{a.doseReductionPct}%</td>
                       <td className="px-2 py-1.5 text-emerald-700 font-bold">{a.ptrsPct}%</td>
-                      <td className="px-2 py-1.5 font-bold">{a.netUtility}</td>
+                      <td className="px-2 py-1.5 text-slate-700">{a.phase3PowerAtN400Pct}%</td>
+                      <td className={`px-2 py-1.5 font-bold ${a.bayesianAssurancePct >= 75 ? 'text-emerald-700' : a.bayesianAssurancePct >= 55 ? 'text-amber-700' : 'text-rose-700'}`}>
+                        {a.bayesianAssurancePct}%
+                      </td>
+                      <td className="px-2 py-1.5 font-bold text-indigo-700">N={a.recommendedPhase3N}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-[11px] leading-relaxed text-indigo-950">
+              <strong>Virtual Phase 3 CTS 洞见：</strong>对比传统固定点估计把握度（Ph3 Power@N=400）与传播上游 PMx 综合不确定度（ω={evidenceState.effectiveUncertaintyOmegaPct}%）后的<strong>真实贝叶斯确信度（Bayesian Assurance）</strong>——上游 PopPK/采样越扎实，推荐 III 期样本量 N 越精简、直接为公司省下 100–200 例患者与 $15M+！
             </div>
           </div>
 

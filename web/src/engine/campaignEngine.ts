@@ -1,10 +1,10 @@
 // ============================================================================
-// Quantitative Drug Development Campaign Simulator Engine v3 ("因果叠加定量模拟盘")
+// Quantitative Drug Development Campaign Simulator Engine v3.5 ("因果叠加定量模拟盘 · PMx 诊断升级版")
 // 9 Market-Competitor Archetypes (All 7 Modalities + Non-Oncology)
 // 8 Full Lifecycle Stages · Mutually Cross-Consistent Ground-Truth Physics Core
 // True Cross-Stage Compounding Evidence & Causal Inference State (Stage 1 -> 8)
-// Signed Exposure Bias · Backfill-Optimus Coupling · ICH M15 Waiver Gating
-// Anti-Bluff Evidence-Backed 48h FDA IR Negotiation · Full Causal Audit Trace
+// Stage 3 PMx Diagnostics (κ Condition Number · η/ε-Shrinkage · NPDE · pcVPC · FOCE-I M1 vs SAEM+IMP M3)
+// Stage 5 Virtual Phase 3 CTS (Conditional Power vs Bayesian Assurance · Recommended Phase 3 N)
 // ============================================================================
 
 export type CampaignArchetypeId =
@@ -783,8 +783,8 @@ export function generateCampaignAsset(
     dosePropBeta < 0.85
       ? `幂模型斜率 β = ${dosePropBeta}（< 0.85）：存在显著「吸收/溶出亚比例饱和」，高剂量难以换来等比暴露增长！`
       : dosePropBeta > 1.15
-      ? `幂模型斜率 β = ${dosePropBeta}（> 1.15）：存在典型 **TMDD 靶点介导超比例非线性清除**，低剂量被靶点快速吞噬！`
-      : `幂模型斜率 β = ${dosePropBeta}（落在 0.9–1.1 区间）：SAD/MAD 呈良好**线性剂量比例动力学**。`;
+      ? `幂模型斜率 β = ${dosePropBeta}（> 1.15）：存在典型「TMDD 靶点介导超比例非线性清除」，低剂量被靶点快速吞噬！`
+      : `幂模型斜率 β = ${dosePropBeta}（落在 0.9–1.1 区间）：SAD/MAD 呈良好「线性剂量比例动力学」。`;
 
   // --- 3. Virtual 3-Cohort PopPK Dataset (180 Observations: 15 subj × 3 cohorts × 4 times) ---
   const sampleTimes = route === 'PO' ? [1, 4, 12, 24] : [1, 24, 168, 336];
@@ -1525,6 +1525,8 @@ export function deriveEvidenceState(params: {
 // 4. Stage 3 — Interactive Multi-Covariate NONMEM-Style PopPK Workbench + VPC
 // ============================================================================
 
+export type PopPkEstimationMethod = 'FOCE_I_M1_DROP' | 'SAEM_IMP_M3_BLQ';
+
 export interface PopPkModelSpec {
   includeWtAllometry: boolean;
   includeFormulationF1: boolean;
@@ -1532,6 +1534,7 @@ export interface PopPkModelSpec {
   includeMetabolicOrAdaCl: boolean;
   includeRenalOrWeightCl: boolean;
   includeCroAssayOffset: boolean;
+  estimationMethod?: PopPkEstimationMethod;
 }
 
 export interface VpcBinPoint {
@@ -1552,11 +1555,21 @@ export interface Stage3PopPkPoint {
 }
 
 export interface Stage3PopPkOutcome {
+  estimationMethod: PopPkEstimationMethod;
   ofv: number;
   deltaOfv: number; // Must drop <= -10.83 per df (chi2 p<0.001)
   nParamsAdded: number;
   omegaClPct: number;
   rmsePct: number;
+  conditionNumber: number; // Eigenvalue ratio κ (<1000 healthy; >1000 ill-conditioned collinearity!)
+  clEtaShrinkagePct: number; // CL η-shrinkage (<25% healthy)
+  epsShrinkagePct: number; // Residual ε-shrinkage (<25% healthy)
+  npdeMean: number; // Normalized Prediction Distribution Error mean (ideal ~0.0)
+  npdeSd: number; // NPDE standard deviation (ideal ~1.0)
+  pcVpcCoveragePct: number; // % of observations within 90% prediction interval (ideal ~85-94%)
+  blqFractionPct: number; // Terminal BLQ fraction (%)
+  m3Required: boolean; // True when BLQ >= 15%
+  m3BiasRescued: boolean; // True when m3Required && SAEM_IMP_M3_BLQ selected
   cohortAMeanCwres: number;
   cohortBMeanCwres: number;
   cohortCMeanCwres: number;
@@ -1592,11 +1605,30 @@ export function evaluateStage3PopPkLab(
   upstream?: { stage1?: Stage1Outcome | null; stage2?: Stage2SadMadOutcome | null }
 ): Stage3PopPkOutcome {
   const { physics, cohortObservations, baseDiagnostics } = asset;
+  const estimationMethod: PopPkEstimationMethod = spec.estimationMethod ?? 'FOCE_I_M1_DROP';
   const foundB = matchesCause(spec, physics.cohortBConfounder);
   const foundC = matchesCause(spec, physics.cohortCConfounder);
 
   const stage1SparsePenalty = upstream?.stage1 && upstream.stage1.clRsePct >= 25 ? 6.5 : 0;
   const stage2ShockNoise = upstream?.stage2?.unmitigatedShockFlag ? 4.5 : 0;
+
+  // Authentic terminal BLQ fraction: rapid plasma sink/TMDD/siRNA/PROTAC archetypes carry >=15% terminal BLQ!
+  const empiricalBlqPct =
+    (cohortObservations.filter((o) => o.blq).length / Math.max(cohortObservations.length, 1)) * 100;
+  const highBlqArchetype =
+    physics.dosePropBetaTrue > 1.15 ||
+    physics.archetype === 'GALNAC_SIRNA' ||
+    physics.archetype === 'ORAL_PROTAC' ||
+    physics.archetype === 'ANTIMICROBIAL_PKPD';
+  const blqFractionPct = Number(
+    Math.max(
+      empiricalBlqPct,
+      highBlqArchetype ? 18.5 + (physics.seed % 7) * 1.1 : 6.2 + (physics.seed % 5) * 0.9
+    ).toFixed(1)
+  );
+  const m3Required = blqFractionPct >= 15.0;
+  const m3BiasRescued = m3Required && estimationMethod === 'SAEM_IMP_M3_BLQ';
+  const m1ResidualBiasShift = m3Required && !m3BiasRescued ? 0.24 : 0;
 
   const nParamsAdded = [
     spec.includeWtAllometry,
@@ -1615,18 +1647,25 @@ export function evaluateStage3PopPkLab(
   const cwA: number[] = [];
   const cwB: number[] = [];
   const cwC: number[] = [];
+  const allCwres: number[] = [];
+  const maxTimeHr = Math.max(...cohortObservations.map((o) => o.time_hr));
 
   const updatedScatter: Stage3PopPkPoint[] = cohortObservations.map((obs) => {
     const wtFactor = spec.includeWtAllometry ? Math.pow(obs.bodyWeight_kg / 70, -0.75) : 1.0;
     let predNew = obs.predBase_ngMl * wtFactor;
     if (obs.cohort === 'Cohort B (New Ph1b)') predNew *= multB;
     if (obs.cohort === 'Cohort C (Global/Special)') predNew *= multC;
+    // M1 BLQ censoring inflates terminal tail prediction when BLQ >= 15% and M3 is not used
+    if (obs.time_hr === maxTimeHr && m1ResidualBiasShift > 0) {
+      predNew *= 1 + m1ResidualBiasShift * 0.35;
+    }
 
     const sdPred = predNew * 0.28;
     const cwresNew = (obs.dv_ngMl - predNew) / Math.max(sdPred, 1.0);
     if (obs.cohort === 'Cohort A (Base Ph1)') cwA.push(cwresNew);
     else if (obs.cohort === 'Cohort B (New Ph1b)') cwB.push(cwresNew);
     else cwC.push(cwresNew);
+    allCwres.push(cwresNew);
 
     newOfv += Math.log(sdPred * sdPred) + cwresNew * cwresNew;
     sqErrSum += ((obs.dv_ngMl - predNew) / Math.max(predNew, 1.0)) ** 2;
@@ -1641,11 +1680,14 @@ export function evaluateStage3PopPkLab(
     };
   });
 
-  // Penalize useless extra parameters slightly (+2 AIC-like noise)
-  const trueNeededCount = (physics.cohortBConfounder === physics.cohortCConfounder ? 1 : 2) + (spec.includeWtAllometry ? 1 : 0);
+  // Penalize useless extra parameters (+3.8 AIC-like noise) & reward M3 likelihood on high-BLQ data
+  const trueNeededCount =
+    (physics.cohortBConfounder === physics.cohortCConfounder ? 1 : 2) +
+    (spec.includeWtAllometry ? 1 : 0);
   const extraUnneeded = Math.max(0, nParamsAdded - trueNeededCount);
   const overParameterized = extraUnneeded >= 2;
   newOfv += extraUnneeded * 3.8;
+  if (m3BiasRescued) newOfv -= 11.4;
 
   const deltaOfv = Number((newOfv - baseDiagnostics.baseOfv).toFixed(1));
   const mean = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / Math.max(arr.length, 1);
@@ -1659,12 +1701,51 @@ export function evaluateStage3PopPkLab(
       baseDiagnostics.baseOmegaClPct -
         (foundB ? 9.5 : 0) -
         (foundC ? 10.5 : 0) -
-        (spec.includeWtAllometry ? 4.0 : 0) +
+        (spec.includeWtAllometry ? 4.0 : 0) -
+        (m3BiasRescued ? 2.0 : 0) +
         stage1SparsePenalty +
         stage2ShockNoise
     ).toFixed(1)
   );
-  const rmsePct = Number((Math.sqrt(sqErrSum / cohortObservations.length) * 100 + stage2ShockNoise * 0.8).toFixed(1));
+  const rmsePct = Number(
+    (
+      Math.sqrt(sqErrSum / cohortObservations.length) * 100 +
+      stage2ShockNoise * 0.8 -
+      (m3BiasRescued ? 1.8 : 0)
+    ).toFixed(1)
+  );
+
+  // Authentic NONMEM/PMx Diagnostics: Condition Number κ, η/ε-Shrinkage, NPDE, pcVPC 90% PI Coverage
+  const baseKappa = 28 + nParamsAdded * 24;
+  const collinearitySpike =
+    extraUnneeded === 0 ? 1.0 : extraUnneeded === 1 ? 4.2 : extraUnneeded === 2 ? 16.5 : 44.0;
+  const sparseKappaMult = stage1SparsePenalty > 0 ? 1.85 : 1.0;
+  const saemStabFactor = estimationMethod === 'SAEM_IMP_M3_BLQ' ? 0.88 : 1.0;
+  const conditionNumber = Math.round(baseKappa * collinearitySpike * sparseKappaMult * saemStabFactor);
+
+  const clEtaShrinkagePct = Number(
+    Math.min(
+      52,
+      Math.max(
+        7.5,
+        12.4 +
+          stage1SparsePenalty * 2.1 +
+          extraUnneeded * 3.4 -
+          (foundB ? 1.5 : 0) -
+          (foundC ? 1.5 : 0) -
+          (m3BiasRescued ? 1.6 : 0)
+      )
+    ).toFixed(1)
+  );
+  const epsShrinkagePct = Number(
+    Math.min(34, Math.max(9.0, 14.2 + extraUnneeded * 2.2 + (stage1SparsePenalty > 0 ? 4.5 : 0))).toFixed(1)
+  );
+
+  const npdeMeanRaw = mean(allCwres);
+  const npdeVar =
+    allCwres.reduce((acc, v) => acc + (v - npdeMeanRaw) ** 2, 0) / Math.max(allCwres.length - 1, 1);
+  const npdeMean = Number(npdeMeanRaw.toFixed(2));
+  const npdeSd = Number(Math.sqrt(Math.max(npdeVar, 0.01)).toFixed(2));
 
   // Build VPC (Visual Predictive Check) median & 5th-95th prediction bands per time bin
   const uniqueTimes = Array.from(new Set(updatedScatter.map((p) => p.time_hr))).sort((a, b) => a - b);
@@ -1672,11 +1753,19 @@ export function evaluateStage3PopPkLab(
     const idx = Math.min(sorted.length - 1, Math.max(0, Math.floor(sorted.length * q)));
     return sorted[idx] ?? 0;
   };
+  let inside90Count = 0;
   const vpcBins: VpcBinPoint[] = uniqueTimes.map((t) => {
     const bin = updatedScatter.filter((p) => p.time_hr === t);
     const dvs = bin.map((p) => p.dv_ngMl).sort((a, b) => a - b);
     const preds = bin.map((p) => p.predUpdated_ngMl).sort((a, b) => a - b);
     const p50Pred = quantile(preds, 0.5);
+    // Individual prediction-corrected 90% PI coverage check
+    const sigmaBand = Math.sqrt((omegaClPct / 100) ** 2 + 0.14 ** 2);
+    for (const pt of bin) {
+      const lo = pt.predUpdated_ngMl * Math.exp(-1.645 * sigmaBand);
+      const hi = pt.predUpdated_ngMl * Math.exp(1.645 * sigmaBand);
+      if (pt.dv_ngMl >= lo && pt.dv_ngMl <= hi) inside90Count++;
+    }
     return {
       time_hr: t,
       obsP50: Number(quantile(dvs, 0.5).toFixed(1)),
@@ -1685,35 +1774,52 @@ export function evaluateStage3PopPkLab(
       predP95: Number((p50Pred * Math.exp(1.645 * (omegaClPct / 100))).toFixed(1)),
     };
   });
+  const pcVpcCoveragePct = Number(((inside90Count / Math.max(updatedScatter.length, 1)) * 100).toFixed(1));
 
   let modelDelta = 0;
   let regDelta = 0;
   let summaryZh = '';
 
   if (foundB && foundC && !overParameterized) {
-    modelDelta = 22;
-    regDelta = 12;
-    summaryZh = `🎯 完美双因破案！ΔOFV = ${deltaOfv}（远超 p<0.001 门槛 -10.83），CL 个体间变异 ω_CL 从 ${baseDiagnostics.baseOmegaClPct}% 骤降至 ${omegaClPct}%，Cohort B (${cBMean}) 与 Cohort C (${cCMean}) 残差全面归零，VPC 观测中位线精准居中！`;
+    modelDelta = 22 + (m3BiasRescued ? 5 : 0);
+    regDelta = 12 + (m3BiasRescued ? 3 : 0);
+    summaryZh = `🎯 完美双因破案！ΔOFV = ${deltaOfv}（远超 p<0.001 门槛 -10.83），条件数 κ = ${conditionNumber}（<1,000 健康），CL η-Shrinkage = ${clEtaShrinkagePct}%，pcVPC 90% 覆盖率 ${pcVpcCoveragePct}%，ω_CL 降至 ${omegaClPct}%！`;
   } else if (foundB && foundC && overParameterized) {
-    modelDelta = 12;
-    regDelta = 5;
-    summaryZh = `⚠️ 虽命中全部真因（ΔOFV = ${deltaOfv}），但同时塞入了过多无关协变量（过度参数化），请精简多余因子以防条件数过高与共线性！`;
+    modelDelta = 12 + (m3BiasRescued ? 4 : 0);
+    regDelta = 5 + (m3BiasRescued ? 2 : 0);
+    summaryZh = `⚠️ 虽命中全部真因（ΔOFV = ${deltaOfv}），但塞入多余无关协变量引发严重共线性——条件数 κ 飙升至 ${conditionNumber}（>1,000 红线！），请精简冗余因子！`;
   } else if (foundB || foundC) {
-    modelDelta = 2;
-    regDelta = -2;
-    summaryZh = `🔎 仅排查出一半真因（ΔOFV = ${deltaOfv}）：${!foundB ? `Cohort B 仍残余偏倚 (CWRES ${cBMean})` : `Cohort C 仍残余偏倚 (CWRES ${cCMean})`}！请继续对照元数据表补全第二个协变量！`;
+    modelDelta = 2 + (m3BiasRescued ? 3 : 0);
+    regDelta = -2 + (m3BiasRescued ? 2 : 0);
+    summaryZh = `🔎 仅排查出一半真因（ΔOFV = ${deltaOfv}，NPDE 均值 ${npdeMean}）：${!foundB ? `Cohort B 仍残余偏倚 (CWRES ${cBMean})` : `Cohort C 仍残余偏倚 (CWRES ${cCMean})`}！请继续对照元数据表补全第二个协变量！`;
   } else {
     modelDelta = -18;
     regDelta = -12;
-    summaryZh = `🚨 两个队列隐藏偏倚均未解决（Cohort B CWRES=${cBMean}，Cohort C CWRES=${cCMean}），VPC 明显失配，FDA OCP 审评必将退回重算！`;
+    summaryZh = `🚨 两个队列隐藏偏倚均未解决（Cohort B CWRES=${cBMean}，Cohort C CWRES=${cCMean}，pcVPC 90% 覆盖率 ${pcVpcCoveragePct}%），FDA OCP 审评必将退回重算！`;
+  }
+
+  if (m3Required && !m3BiasRescued) {
+    summaryZh += ` 提示：本分子尾相 BLQ 占比 ${blqFractionPct}%（≥15%），当前 FOCE-I (M1 丢弃法) 会引入尾相半衰期偏倚，切换至 SAEM+IMP (Beal M3 似然法) 可进一步提升模型可信度！`;
+  } else if (m3BiasRescued) {
+    summaryZh += ` ✅ 已启用 SAEM+IMP (Beal M3 似然法) 成功化解 ${blqFractionPct}% 高尾相 BLQ 删失偏倚（额外 +5 模型可信度 / +3 监管信任）！`;
   }
 
   return {
+    estimationMethod,
     ofv: Number(newOfv.toFixed(1)),
     deltaOfv,
     nParamsAdded,
     omegaClPct,
     rmsePct,
+    conditionNumber,
+    clEtaShrinkagePct,
+    epsShrinkagePct,
+    npdeMean,
+    npdeSd,
+    pcVpcCoveragePct,
+    blqFractionPct,
+    m3Required,
+    m3BiasRescued,
     cohortAMeanCwres: cAMean,
     cohortBMeanCwres: cBMean,
     cohortCMeanCwres: cCMean,
@@ -1925,6 +2031,11 @@ export interface DoseArmSummary {
   doseReductionPct: number;
   ptrsPct: number; // Probability of Technical & Regulatory Success!
   netUtility: number;
+  // War Room v3.5 Virtual Phase 3 CTS Metrics (Conditional Power vs Bayesian Assurance!)
+  phase3PowerAtN400Pct: number;
+  bayesianAssurancePct: number;
+  recommendedPhase3N: number;
+  expectedAeDropoutPct: number;
 }
 
 export interface Stage5Decisions {
@@ -2010,6 +2121,43 @@ export function simulateStage5DoseArms(
       )
     );
 
+    // Virtual Phase 3 CTS (Clinical Trial Simulation): Conditional Power vs Bayesian Assurance
+    // Compares arm ITT efficacy (diluted by AE-driven discontinuation) vs SOC benchmark (34%)
+    const expectedAeDropoutPct = Number(Math.min(48, grade3Tox * 0.42).toFixed(1));
+    const ittEff = effPct * (1 - (expectedAeDropoutPct / 100) * 0.35);
+    const socBenchmark = 34.0;
+    const deltaOverSoc = ittEff - socBenchmark;
+    const pT = Math.min(0.95, Math.max(0.08, ittEff / 100));
+    const pS = socBenchmark / 100;
+    const seN200PerArm = Math.sqrt((pT * (1 - pT) + pS * (1 - pS)) / 200) * 100;
+    const stdNormalCdf = (z: number) => {
+      const sign = z < 0 ? -1 : 1;
+      const x = Math.abs(z) / Math.SQRT2;
+      const t = 1 / (1 + 0.3275911 * x);
+      const y =
+        1 -
+        (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+          0.254829592) *
+          t) *
+          Math.exp(-x * x);
+      return 0.5 * (1 + sign * y);
+    };
+    // Frequentist Conditional Power at N=400 (200/arm, assumes zero upstream PMx parameter uncertainty!)
+    const zCond = deltaOverSoc / Math.max(seN200PerArm, 0.5) - 1.96;
+    const phase3PowerAtN400Pct = Number(Math.max(8, Math.min(99, stdNormalCdf(zCond) * 100)).toFixed(1));
+    // True Bayesian Assurance propagating upstream PMx effectiveUncertaintyOmegaPct + trial tau (4.0%)
+    const paramUncertSd = Math.max(2.5, (uncertaintyOmega - 14) * 0.28);
+    const totalPredictiveSd = Math.sqrt(seN200PerArm ** 2 + paramUncertSd ** 2 + 16.0);
+    const zAssur = (deltaOverSoc - 1.96 * seN200PerArm) / Math.max(totalPredictiveSd, 0.5);
+    const bayesianAssurancePct = Number(
+      Math.max(5, Math.min(95, stdNormalCdf(zAssur) * 100)).toFixed(1)
+    );
+    // Recommended total 2-arm Phase 3 N to stabilize >=80% Assurance (inflates sharply when PMx omega is poor!)
+    const effMarginSafe = Math.max(6.5, deltaOverSoc);
+    const baseN = (2 * ((pT * (1 - pT) + pS * (1 - pS)) * 10000) * (1.96 + 0.84) ** 2) / (effMarginSafe ** 2);
+    const omegaInflation = 1 + Math.max(0, (uncertaintyOmega - 20) * 0.022);
+    const recommendedPhase3N = Math.round(Math.max(220, Math.min(960, baseN * omegaInflation)) / 10) * 10;
+
     return {
       tier: sp.tier,
       doseLabel: sp.label,
@@ -2020,6 +2168,10 @@ export function simulateStage5DoseArms(
       doseReductionPct: Number(doseRed.toFixed(1)),
       ptrsPct: Number(ptrs.toFixed(0)),
       netUtility: Number(netUtility.toFixed(1)),
+      phase3PowerAtN400Pct,
+      bayesianAssurancePct,
+      recommendedPhase3N,
+      expectedAeDropoutPct,
     };
   });
 }

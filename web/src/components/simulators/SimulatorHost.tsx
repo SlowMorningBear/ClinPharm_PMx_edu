@@ -26,6 +26,12 @@ import {
   TgiOsJointSimulator,
   TmddQssSinkSimulator,
 } from './AdvancedSimulatorsPack';
+import {
+  DiseaseProgRtteSimulator,
+  DOptimalFimSimulator,
+  FribergMyeloSimulator,
+  MbmaBenchmarkSimulator,
+} from './PmxMasterySimulatorsPack';
 
 export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
   switch (type) {
@@ -77,5 +83,13 @@ export const SimulatorHost: React.FC<{ type: SimulatorType }> = ({ type }) => {
       return <CnsBbbPetRoSimulator />;
     case 'blq_m3_tvc_bias':
       return <BlqM3TvcSimulator />;
+    case 'mbma_benchmark_pos':
+      return <MbmaBenchmarkSimulator />;
+    case 'friberg_myelosuppression':
+      return <FribergMyeloSimulator />;
+    case 'doptimal_fim_design':
+      return <DOptimalFimSimulator />;
+    case 'disease_prog_rtte':
+      return <DiseaseProgRtteSimulator />;
   }
 };

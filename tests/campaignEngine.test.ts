@@ -410,4 +410,76 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     expect(score.evidenceState.causalChainTrace.length).toBeGreaterThanOrEqual(3);
     expect(score.uspiLabelSnippetEn).toContain(asset.physics.codeName);
   });
+
+  it('9. War Room v3.5 Stage 3 PMx Diagnostics: flags condition number >1000 on over-parameterization and rewards SAEM+IMP Beal M3 on high-BLQ archetypes', () => {
+    const asset = generateCampaignAsset('GALNAC_SIRNA', 554433);
+    const parsimoniousFoce = evaluateStage3PopPkLab(asset, {
+      ...buildOptimalPopPkSpec(asset.physics.cohortBConfounder, asset.physics.cohortCConfounder),
+      estimationMethod: 'FOCE_I_M1_DROP',
+    });
+    const parsimoniousM3 = evaluateStage3PopPkLab(asset, {
+      ...buildOptimalPopPkSpec(asset.physics.cohortBConfounder, asset.physics.cohortCConfounder),
+      estimationMethod: 'SAEM_IMP_M3_BLQ',
+    });
+    const overParam = evaluateStage3PopPkLab(asset, {
+      includeWtAllometry: true,
+      includeFormulationF1: true,
+      includeFoodF1: true,
+      includeMetabolicOrAdaCl: true,
+      includeRenalOrWeightCl: true,
+      includeCroAssayOffset: true,
+      estimationMethod: 'FOCE_I_M1_DROP',
+    });
+
+    expect(parsimoniousFoce.m3Required).toBe(true);
+    expect(parsimoniousFoce.blqFractionPct).toBeGreaterThanOrEqual(15);
+    expect(parsimoniousFoce.conditionNumber).toBeLessThan(500);
+    expect(overParam.overParameterized).toBe(true);
+    expect(overParam.conditionNumber).toBeGreaterThan(1000);
+    expect(parsimoniousM3.m3BiasRescued).toBe(true);
+    expect(parsimoniousM3.deltaOfv).toBeLessThan(parsimoniousFoce.deltaOfv);
+    expect(parsimoniousM3.modelCredibilityDelta).toBeGreaterThan(parsimoniousFoce.modelCredibilityDelta);
+  });
+
+  it('10. War Room v3.5 Stage 5 Virtual Phase 3 CTS: cleaner upstream PMx precision improves Bayesian Assurance and reduces recommended Phase 3 N', () => {
+    const asset = generateCampaignAsset('ORAL_KINASE', 667788);
+    const cleanS1 = evaluateStage1Fih(asset, {
+      startingDoseStrategy: 'ALLOMETRIC_BALANCED',
+      escalationDesign: 'ATD_TO_BOIN',
+      samplingStrategy: 'D_OPTIMAL_BALANCED',
+    });
+    const cleanS2 = evaluateStage2SadMad(asset, 'OPTIMAL', 'BACKFILL_LOWER_DOSES_PD');
+    const cleanS3 = evaluateStage3PopPkLab(
+      asset,
+      buildOptimalPopPkSpec(asset.physics.cohortBConfounder, asset.physics.cohortCConfounder),
+      { stage1: cleanS1, stage2: cleanS2 }
+    );
+    const cleanS4 = evaluateStage4Crises(asset, {
+      cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
+      clinOpsChoice: 'D_OPTIMAL_ACTUAL_TIME',
+      extraChoice: 'STRATEGIC_QUANT',
+    });
+    const cleanEv = deriveEvidenceState({ asset, stage1: cleanS1, stage2: cleanS2, stage3: cleanS3, stage4: cleanS4 });
+
+    const sloppyS1 = evaluateStage1Fih(asset, {
+      startingDoseStrategy: 'ALLOMETRIC_BALANCED',
+      escalationDesign: 'ATD_TO_BOIN',
+      samplingStrategy: 'SPARSE_MINIMAL',
+    });
+    const sloppyS2 = evaluateStage2SadMad(asset, 'RECKLESS', 'NO_BACKFILL_FAST_MTD');
+    const sloppyS4 = evaluateStage4Crises(asset, {
+      cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
+      clinOpsChoice: 'ALLOW_NOMINAL_TIME',
+      extraChoice: 'IGNORE_PUSH_THROUGH',
+    });
+    const sloppyEv = deriveEvidenceState({ asset, stage1: sloppyS1, stage2: sloppyS2, stage4: sloppyS4 });
+
+    const cleanMid = simulateStage5DoseArms(asset, cleanEv).find((a) => a.tier === 'MID')!;
+    const sloppyMid = simulateStage5DoseArms(asset, sloppyEv).find((a) => a.tier === 'MID')!;
+
+    expect(cleanEv.effectiveUncertaintyOmegaPct).toBeLessThan(sloppyEv.effectiveUncertaintyOmegaPct);
+    expect(cleanMid.bayesianAssurancePct).toBeGreaterThan(sloppyMid.bayesianAssurancePct);
+    expect(cleanMid.recommendedPhase3N).toBeLessThan(sloppyMid.recommendedPhase3N);
+    expect(cleanMid.phase3PowerAtN400Pct).toBeGreaterThanOrEqual(cleanMid.bayesianAssurancePct);
+  });
 });
