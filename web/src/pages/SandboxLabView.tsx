@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, FlaskConical, Link2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, FlaskConical, Link2, ShieldCheck, Wrench } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
 import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
+import { PmxClinicWorkbench } from '@web/components/PmxClinicWorkbench';
 import { ModalityPill } from '@web/components/Badges';
 import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
 
@@ -77,12 +78,16 @@ export const SandboxLabView: React.FC<{
   onSelectSimulator?: (sim: SimulatorType) => void;
   onOpenCase: (caseId: string) => void;
 }> = ({ initialSimulator, onSelectSimulator, onOpenCase }) => {
+  const [labMode, setLabMode] = useState<'SIMULATORS' | 'PMX_CLINIC'>('SIMULATORS');
   const [cat, setCat] = useState<SimCategory>('ALL');
   const [active, setActive] = useState<SimulatorType>(initialSimulator ?? 'fih_starting_dose_translator');
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
-    if (initialSimulator) setActive(initialSimulator);
+    if (initialSimulator) {
+      setLabMode('SIMULATORS');
+      setActive(initialSimulator);
+    }
   }, [initialSimulator]);
 
   const handleChoose = (sim: SimulatorType) => {
@@ -113,11 +118,44 @@ export const SandboxLabView: React.FC<{
             覆盖 Pre-IND/FIH 起始剂量三角互证、多物种异速缩放/IVIVE-AO、SAD/MAD 暴露封顶、hERG/MIST 核查，以及 MCP-Mod、新生儿成熟度、疫苗 CoP、经口吸入 PBBM、PopPK GOF、TDI-PBPK 与纵横联合 OS 全谱引擎。
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
-          <ShieldCheck className="h-4 w-4 text-[#137333]" />
-          85 项 Python ↔ TypeScript 校验（40/40 引擎）· 53 项 Vitest 全通过
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-full border border-[#dadce0] bg-[#f8f9fa] p-1">
+            <button
+              type="button"
+              onClick={() => setLabMode('SIMULATORS')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                labMode === 'SIMULATORS'
+                  ? 'bg-[#1a73e8] text-white shadow-sm'
+                  : 'text-[#444746] hover:text-[#1f1f1f]'
+              }`}
+            >
+              <FlaskConical className="h-3.5 w-3.5" />
+              40 套定量模拟器
+            </button>
+            <button
+              type="button"
+              onClick={() => setLabMode('PMX_CLINIC')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                labMode === 'PMX_CLINIC'
+                  ? 'bg-[#1a73e8] text-white shadow-sm'
+                  : 'text-[#444746] hover:text-[#1f1f1f]'
+              }`}
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              NM-TRAN 脏数据 & NONMEM 排错工坊
+            </button>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
+            <ShieldCheck className="h-4 w-4 text-[#137333]" />
+            85 项 Python ↔ TS 校验 · 12 套实战排错题
+          </div>
         </div>
       </div>
+
+      {labMode === 'PMX_CLINIC' ? (
+        <PmxClinicWorkbench />
+      ) : (
+        <>
 
       <div className="flex flex-wrap items-center gap-2">
         {CATEGORIES.map((c) => (
@@ -201,6 +239,8 @@ export const SandboxLabView: React.FC<{
         </div>
         <SimulatorHost type={active} />
       </div>
+        </>
+      )}
     </div>
   );
 };

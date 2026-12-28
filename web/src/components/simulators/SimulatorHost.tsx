@@ -1,60 +1,144 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
 import {
   SimulatorPresetProvider,
   type SimulatorPresetConfig,
 } from './SimulatorPresetContext';
-import { TceMabelSudSimulator } from './TceMabelSudSimulator';
-import { OptimusErSimulator } from './OptimusErSimulator';
-import { AdcMultiAnalyteSimulator } from './AdcMultiAnalyteSimulator';
-import { RltDosimetrySimulator } from './RltDosimetrySimulator';
-import { MabRegimenBridgeSimulator } from './MabRegimenBridgeSimulator';
-import { DdiCqtcLabSimulator } from './DdiCqtcLabSimulator';
-import { CnsAriaScSimulator } from './CnsAriaScSimulator';
-import { SirnaPkPdSimulator } from './SirnaPkPdSimulator';
-import { CartCkSimulator } from './CartCkSimulator';
-import { PediatricBridgeSimulator } from './PediatricBridgeSimulator';
-import { AdaImpactSimulator } from './AdaImpactSimulator';
-import { OrganImpairmentSimulator } from './OrganImpairmentSimulator';
-import { ProtacDegraderSimulator } from './ProtacDegraderSimulator';
-import { AlphaTatRecoilSimulator } from './AlphaTatRecoilSimulator';
-import { ScRhuph20Simulator } from './ScRhuph20Simulator';
-import { FoodFormulationSimulator } from './FoodFormulationSimulator';
-import {
-  AntimicrobialPtaSimulator,
-  BlqM3TvcSimulator,
-  CnsBbbPetRoSimulator,
-  CovalentToSimulator,
-  FcrnIggQspSimulator,
-  LaiFlipFlopSimulator,
-  TgiOsJointSimulator,
-  TmddQssSinkSimulator,
-} from './AdvancedSimulatorsPack';
-import {
-  DiseaseProgRtteSimulator,
-  DOptimalFimSimulator,
-  FribergMyeloSimulator,
-  MbmaBenchmarkSimulator,
-} from './PmxMasterySimulatorsPack';
-import {
-  JointBiomarkerSurvivalSimulator,
-  LocalPbbmIvptSimulator,
-  PbpkTdiAutoInductionSimulator,
-  PopPkGofDiagnosticsSimulator,
-} from './AdvancedPmxSimulatorsPack';
-import {
-  McpModDoseFindingSimulator,
-  NeonatalOntogenySimulator,
-  PulmonaryOipPbbmSimulator,
-  VaccinePersistenceSimulator,
-} from './FrontierPmxSimulatorsPack';
-import {
-  FihSadMadEscalationSimulator,
-  FihSafetyMistSimulator,
-  FihStartingDoseSimulator,
-  HumanPkPredictionSimulator,
-} from './FihFrontierSimulatorsPack';
+
+// Lazy-loaded simulator components & domain packs (reduces initial SimulatorHost bundle by >80%)
+const TceMabelSudSimulator = lazy(() =>
+  import('./TceMabelSudSimulator').then((m) => ({ default: m.TceMabelSudSimulator }))
+);
+const OptimusErSimulator = lazy(() =>
+  import('./OptimusErSimulator').then((m) => ({ default: m.OptimusErSimulator }))
+);
+const AdcMultiAnalyteSimulator = lazy(() =>
+  import('./AdcMultiAnalyteSimulator').then((m) => ({ default: m.AdcMultiAnalyteSimulator }))
+);
+const RltDosimetrySimulator = lazy(() =>
+  import('./RltDosimetrySimulator').then((m) => ({ default: m.RltDosimetrySimulator }))
+);
+const MabRegimenBridgeSimulator = lazy(() =>
+  import('./MabRegimenBridgeSimulator').then((m) => ({ default: m.MabRegimenBridgeSimulator }))
+);
+const DdiCqtcLabSimulator = lazy(() =>
+  import('./DdiCqtcLabSimulator').then((m) => ({ default: m.DdiCqtcLabSimulator }))
+);
+const CnsAriaScSimulator = lazy(() =>
+  import('./CnsAriaScSimulator').then((m) => ({ default: m.CnsAriaScSimulator }))
+);
+const SirnaPkPdSimulator = lazy(() =>
+  import('./SirnaPkPdSimulator').then((m) => ({ default: m.SirnaPkPdSimulator }))
+);
+const CartCkSimulator = lazy(() =>
+  import('./CartCkSimulator').then((m) => ({ default: m.CartCkSimulator }))
+);
+const PediatricBridgeSimulator = lazy(() =>
+  import('./PediatricBridgeSimulator').then((m) => ({ default: m.PediatricBridgeSimulator }))
+);
+const AdaImpactSimulator = lazy(() =>
+  import('./AdaImpactSimulator').then((m) => ({ default: m.AdaImpactSimulator }))
+);
+const OrganImpairmentSimulator = lazy(() =>
+  import('./OrganImpairmentSimulator').then((m) => ({ default: m.OrganImpairmentSimulator }))
+);
+const ProtacDegraderSimulator = lazy(() =>
+  import('./ProtacDegraderSimulator').then((m) => ({ default: m.ProtacDegraderSimulator }))
+);
+const AlphaTatRecoilSimulator = lazy(() =>
+  import('./AlphaTatRecoilSimulator').then((m) => ({ default: m.AlphaTatRecoilSimulator }))
+);
+const ScRhuph20Simulator = lazy(() =>
+  import('./ScRhuph20Simulator').then((m) => ({ default: m.ScRhuph20Simulator }))
+);
+const FoodFormulationSimulator = lazy(() =>
+  import('./FoodFormulationSimulator').then((m) => ({ default: m.FoodFormulationSimulator }))
+);
+
+// Domain Packs
+const AntimicrobialPtaSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.AntimicrobialPtaSimulator }))
+);
+const BlqM3TvcSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.BlqM3TvcSimulator }))
+);
+const CnsBbbPetRoSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.CnsBbbPetRoSimulator }))
+);
+const CovalentToSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.CovalentToSimulator }))
+);
+const FcrnIggQspSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.FcrnIggQspSimulator }))
+);
+const LaiFlipFlopSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.LaiFlipFlopSimulator }))
+);
+const TgiOsJointSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.TgiOsJointSimulator }))
+);
+const TmddQssSinkSimulator = lazy(() =>
+  import('./AdvancedSimulatorsPack').then((m) => ({ default: m.TmddQssSinkSimulator }))
+);
+
+const DiseaseProgRtteSimulator = lazy(() =>
+  import('./PmxMasterySimulatorsPack').then((m) => ({ default: m.DiseaseProgRtteSimulator }))
+);
+const DOptimalFimSimulator = lazy(() =>
+  import('./PmxMasterySimulatorsPack').then((m) => ({ default: m.DOptimalFimSimulator }))
+);
+const FribergMyeloSimulator = lazy(() =>
+  import('./PmxMasterySimulatorsPack').then((m) => ({ default: m.FribergMyeloSimulator }))
+);
+const MbmaBenchmarkSimulator = lazy(() =>
+  import('./PmxMasterySimulatorsPack').then((m) => ({ default: m.MbmaBenchmarkSimulator }))
+);
+
+const JointBiomarkerSurvivalSimulator = lazy(() =>
+  import('./AdvancedPmxSimulatorsPack').then((m) => ({ default: m.JointBiomarkerSurvivalSimulator }))
+);
+const LocalPbbmIvptSimulator = lazy(() =>
+  import('./AdvancedPmxSimulatorsPack').then((m) => ({ default: m.LocalPbbmIvptSimulator }))
+);
+const PbpkTdiAutoInductionSimulator = lazy(() =>
+  import('./AdvancedPmxSimulatorsPack').then((m) => ({ default: m.PbpkTdiAutoInductionSimulator }))
+);
+const PopPkGofDiagnosticsSimulator = lazy(() =>
+  import('./AdvancedPmxSimulatorsPack').then((m) => ({ default: m.PopPkGofDiagnosticsSimulator }))
+);
+
+const McpModDoseFindingSimulator = lazy(() =>
+  import('./FrontierPmxSimulatorsPack').then((m) => ({ default: m.McpModDoseFindingSimulator }))
+);
+const NeonatalOntogenySimulator = lazy(() =>
+  import('./FrontierPmxSimulatorsPack').then((m) => ({ default: m.NeonatalOntogenySimulator }))
+);
+const PulmonaryOipPbbmSimulator = lazy(() =>
+  import('./FrontierPmxSimulatorsPack').then((m) => ({ default: m.PulmonaryOipPbbmSimulator }))
+);
+const VaccinePersistenceSimulator = lazy(() =>
+  import('./FrontierPmxSimulatorsPack').then((m) => ({ default: m.VaccinePersistenceSimulator }))
+);
+
+const FihSadMadEscalationSimulator = lazy(() =>
+  import('./FihFrontierSimulatorsPack').then((m) => ({ default: m.FihSadMadEscalationSimulator }))
+);
+const FihSafetyMistSimulator = lazy(() =>
+  import('./FihFrontierSimulatorsPack').then((m) => ({ default: m.FihSafetyMistSimulator }))
+);
+const FihStartingDoseSimulator = lazy(() =>
+  import('./FihFrontierSimulatorsPack').then((m) => ({ default: m.FihStartingDoseSimulator }))
+);
+const HumanPkPredictionSimulator = lazy(() =>
+  import('./FihFrontierSimulatorsPack').then((m) => ({ default: m.HumanPkPredictionSimulator }))
+);
+
+const SimLoadingFallback: React.FC = () => (
+  <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] text-xs font-medium text-[#5f6368]">
+    正在按需加载定量模拟引擎...
+  </div>
+);
 
 function renderSimulator(type: SimulatorType): React.ReactNode {
   switch (type) {
@@ -221,9 +305,11 @@ export const SimulatorHost: React.FC<{
       )}
 
       <SimulatorPresetProvider params={activeParams}>
-        <div key={`${type}-${caseId ?? 'sandbox'}-${useCasePreset ? 'preset' : 'def'}-${resetNonce}`}>
-          {renderSimulator(type)}
-        </div>
+        <Suspense fallback={<SimLoadingFallback />}>
+          <div key={`${type}-${caseId ?? 'sandbox'}-${useCasePreset ? 'preset' : 'def'}-${resetNonce}`}>
+            {renderSimulator(type)}
+          </div>
+        </Suspense>
       </SimulatorPresetProvider>
     </div>
   );

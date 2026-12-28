@@ -276,9 +276,15 @@ const COMPETENCY_GROUPS: Array<{
 }> = [
   {
     id: 'fih_translation',
-    labelZh: 'Pre-IND / FIH 首次人体转化',
-    shortLabelZh: 'FIH 转化',
-    trackIds: ['TRACK_FIH_SM_DMPK', 'TRACK_FIH_ONC', 'TRACK_FIH_BIOLOGICS', 'TRACK_FIH_NEXTGEN'],
+    labelZh: '基础阶梯与 FIH 首次人体转化',
+    shortLabelZh: '基础与 FIH',
+    trackIds: [
+      'TRACK_FOUNDATIONS',
+      'TRACK_FIH_SM_DMPK',
+      'TRACK_FIH_ONC',
+      'TRACK_FIH_BIOLOGICS',
+      'TRACK_FIH_NEXTGEN',
+    ],
   },
   {
     id: 'dose_biopharm',

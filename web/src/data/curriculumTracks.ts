@@ -1,4 +1,5 @@
 export type TrackId =
+  | 'TRACK_FOUNDATIONS'
   | 'TRACK_FIH_SM_DMPK'
   | 'TRACK_FIH_ONC'
   | 'TRACK_FIH_BIOLOGICS'
@@ -23,6 +24,16 @@ export interface CurriculumTrack {
 }
 
 export const CURRICULUM_TRACKS: CurriculumTrack[] = [
+  {
+    id: 'TRACK_FOUNDATIONS',
+    shortTitleZh: 'Track 0 · 入门与中级阶梯 (Foundations)',
+    titleZh: '临床药理与 PMx 基础阶梯：NCA、房室蓄积、幂模型、E-R、SCM、静态 DDI 与肝肾损定标',
+    titleEn: 'Foundations Ladder (Intermediate): NCA Traps, 1/2-CMT R_ac, Power Model, Logistic E-R, PopPK SCM, Static DDI, Food/BE & Organ Dosing',
+    descriptionZh
+      : '专为 Fellow、初级临床药理师与转行 PMx 科学家打造的 8 课核心基石：打通 NCA 梯形外推、一/二房室有效半衰期、剂量比例性、基础 E-R 逻辑回归、PopPK 协变量前向/后向筛选、ICH M12 静态 DDI 手算、90% CI 食物/BE 与肝肾损减量定标。',
+    badgeColor: 'bg-[#e6f4ea] text-[#137333] ring-transparent',
+    caseIds: ['C105', 'C106', 'C107', 'C108', 'C109', 'C110', 'C111', 'C112'],
+  },
   {
     id: 'TRACK_FIH_SM_DMPK',
     shortTitleZh: 'Track 1 · FIH 小分子与 DMPK 转化',
@@ -71,27 +82,27 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
     descriptionZh:
       '精通吸收饱和与无缝双剂量优化、PI3K ODAC 撤市警示、Claret/Bruno TGI-OS 联合建模、肿瘤联合贡献拆分、ADC 旁观者效应与间歇药物假期。',
     badgeColor: 'bg-[#e6f4ea] text-[#137333] ring-transparent',
-    caseIds: ['C02', 'C16', 'C25', 'C27', 'C29', 'C30'],
+    caseIds: ['C02', 'C16', 'C25', 'C27', 'C29', 'C30', 'C118'],
   },
   {
     id: 'TRACK_BIOPHARM',
     shortTitleZh: 'Track 6 · 制剂、食物与桥接',
     titleZh: '生物药剂学、食物/rBA、RSABE 与吸入/复杂剂型桥接',
-    titleEn: 'Food Effect, FFP→Tablet rBA, RSABE, IVIVC, SNAC, rHuPH20 SC & Pulmonary OIP PBBM',
+    titleEn: 'Food Effect (Positive & BCS III Negative), FFP→Tablet rBA, RSABE, IVIVC, SNAC, rHuPH20 SC & Pulmonary OIP PBBM',
     descriptionZh:
-      '掌握 rHuPH20 大体积皮下桥接、CMC 停产换商业片与食物效应、GLP-1 胃排空延迟、高变异药 RSABE、Level A IVIVC、SNAC 环肽与经口吸入（OIP）肺部 PBBM 虚拟生物等效。',
+      '掌握 rHuPH20 大体积皮下桥接、CMC 停产换商业片与正向/BCS III 负向食物效应、GLP-1 胃排空延迟、高变异药 RSABE、Level A IVIVC、SNAC 环肽与经口吸入（OIP）肺部 PBBM 虚拟生物等效。',
     badgeColor: 'bg-[#fef7e0] text-[#b06000] ring-transparent',
-    caseIds: ['C15', 'C17', 'C24', 'C34', 'C35', 'C36', 'C48', 'C68'],
+    caseIds: ['C15', 'C17', 'C24', 'C34', 'C35', 'C36', 'C48', 'C68', 'C113'],
   },
   {
     id: 'TRACK_DDI_SAFETY',
-    shortTitleZh: 'Track 7 · DDI、QTc 与器官损',
-    titleZh: 'ICH M12 DDI/转运体、PBPK、C-QTc 与肝肾损标签',
-    titleEn: 'ICH M12, TDI/PBPK, CP-I, OCT2 Pseudo-Nephrotox, QTc & Organ Label',
+    shortTitleZh: 'Track 7 · DDI、AME、QTc 与器官损',
+    titleZh: 'ICH M12 DDI/转运体、人 [14C] AME、PBPK、C-QTc 与肝肾损标签',
+    titleEn: 'ICH M12, Human [14C] AME & IV Microtracer, TDI/PBPK, CP-I, OCT2, QTc & Organ Label',
     descriptionZh:
-      '系统覆盖 ADC 三分析物、Lu-177 肾损剂量学、C-QTc 豁免 TQT、游离暴露肝肾损调量、Ritonavir 强抑、TDI/自诱导 PBPK、CP-I 生物标志物与假性肌酐升高。',
+      '系统覆盖 ADC 三分析物、Lu-177 肾损剂量学、C-QTc 豁免 TQT、游离暴露肝肾损调量、Ritonavir 强抑、TDI/自诱导 PBPK、CP-I 生物标志物、假性肌酐升高与人 [14C] 物质平衡/微示踪研究。',
     badgeColor: 'bg-[#fce8e6] text-[#c5221f] ring-transparent',
-    caseIds: ['C03', 'C04', 'C06', 'C12', 'C20', 'C31', 'C32', 'C33'],
+    caseIds: ['C03', 'C04', 'C06', 'C12', 'C20', 'C31', 'C32', 'C33', 'C114'],
   },
   {
     id: 'TRACK_IMMUNO_RARE',
@@ -111,7 +122,7 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
     descriptionZh:
       '实战重症 ICU 肾亢进蒙特卡洛 PTA、长效 HIV 注射剂耐药长尾、婴幼儿 YTE 单抗、ICH E11A 儿科外推、新生儿 Rhodin 发育成熟度定标、疫苗双指数 CoP 加强针及妊娠 PLLR PBPK。',
     badgeColor: 'bg-[#e4f7fb] text-[#007b83] ring-transparent',
-    caseIds: ['C10', 'C19', 'C21', 'C22', 'C23', 'C66', 'C67'],
+    caseIds: ['C10', 'C19', 'C21', 'C22', 'C23', 'C66', 'C67', 'C117'],
   },
   {
     id: 'TRACK_CNS_NEXTGEN',
@@ -131,17 +142,17 @@ export const CURRICULUM_TRACKS: CurriculumTrack[] = [
     descriptionZh:
       '直击顶级药理学家核心工艺：ICH E17 MRCT 与 UGT1A1、高 BLQ M3 似然法、免疫治疗时变 CL 反向因果混杂、RWE 外部对照、AI/SciML 可信度、美欧日中统筹及 483 核查挽救。',
     badgeColor: 'bg-[#f0f4f9] text-[#444746] ring-transparent',
-    caseIds: ['C18', 'C49', 'C50', 'C51', 'C52', 'C53', 'C54'],
+    caseIds: ['C18', 'C49', 'C50', 'C51', 'C52', 'C53', 'C54', 'C115'],
   },
   {
     id: 'TRACK_PMX_MASTERY',
     shortTitleZh: 'Track 12 · 核心 PMx 建模大师课',
-    titleZh: '核心定量药理模型决策：MCP-Mod、GOF/FFEM、TDI-PBPK、纵横联合、MBMA、Friberg 与局部 VBE',
-    titleEn: 'Core Pharmacometrics Mastery: MCP-Mod, GOF/$MIX/FFEM, TDI-PBPK, Joint OS, Local VBE, MBMA, Friberg & FIM',
+    titleZh: '核心定量药理模型决策：MCP-Mod、ICH E20 自适应、GOF/FFEM、TDI-PBPK、纵横联合、MBMA、Friberg 与局部 VBE',
+    titleEn: 'Core Pharmacometrics Mastery: MCP-Mod, ICH E20 Adaptive SSR, GOF/$MIX/FFEM, TDI-PBPK, Joint OS, Local VBE, MBMA, Friberg & FIM',
     descriptionZh:
-      '纯粹以定量模型产生临床决策核心依据：FDA Fit-for-Purpose MCP-Mod 剂量探索、MBMA 竞品对标、Friberg 骨髓抑制、D-Optimal FIM、延迟启动疾病进展、RTTE、CTS/QSP-VBE、PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS 与局部 IVPT-VBE。',
+      '纯粹以定量模型产生临床决策核心依据：FDA Fit-for-Purpose MCP-Mod、ICH E20 自适应无缝样本量重估、MBMA 竞品对标、Friberg 骨髓抑制、D-Optimal FIM、延迟启动疾病进展、RTTE、CTS/QSP-VBE、PopPK GOF/$MIX/FFEM、肝肠 TDI-PBPK、纵横联合 OS 与局部 IVPT-VBE。',
     badgeColor: 'bg-[#d3e3fd] text-[#041e49] ring-transparent',
-    caseIds: ['C55', 'C56', 'C57', 'C58', 'C59', 'C60', 'C61', 'C62', 'C63', 'C64', 'C65'],
+    caseIds: ['C55', 'C56', 'C57', 'C58', 'C59', 'C60', 'C61', 'C62', 'C63', 'C64', 'C65', 'C116'],
   },
 ];
 
