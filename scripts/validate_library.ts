@@ -18,7 +18,8 @@ const LIB_DIR = path.join(ROOT, 'library');
 const DATA_DIR = path.join(ROOT, 'web', 'src', 'data');
 const OUT_META = path.join(DATA_DIR, 'libraryMeta.ts');
 const OUT_CASES_DIR = path.join(DATA_DIR, 'cases');
-const OUT_VAULT = path.join(DATA_DIR, 'vaultData.json');
+const OUT_VAULT_DIR = path.join(DATA_DIR, 'vault');
+const LEGACY_VAULT = path.join(DATA_DIR, 'vaultData.json');
 
 function readJsonDir<T>(dirPath: string, parser: { parse: (v: unknown) => T }): T[] {
   if (!fs.existsSync(dirPath)) return [];
@@ -149,12 +150,13 @@ function main() {
     fs.writeFileSync(path.join(OUT_CASES_DIR, `${c.id}.json`), JSON.stringify(c), 'utf-8');
   }
 
-  // Write lazy-loaded Knowledge Vault bundle (guidances + precedents + playbooks + ledger)
-  fs.writeFileSync(
-    OUT_VAULT,
-    JSON.stringify({ guidances, precedents, playbooks, ledger }),
-    'utf-8'
-  );
+  // Write split lazy-loaded Knowledge Vault chunks (guidances / precedents / playbooks / ledger)
+  fs.mkdirSync(OUT_VAULT_DIR, { recursive: true });
+  if (fs.existsSync(LEGACY_VAULT)) fs.unlinkSync(LEGACY_VAULT);
+  fs.writeFileSync(path.join(OUT_VAULT_DIR, 'guidances.json'), JSON.stringify(guidances), 'utf-8');
+  fs.writeFileSync(path.join(OUT_VAULT_DIR, 'precedents.json'), JSON.stringify(precedents), 'utf-8');
+  fs.writeFileSync(path.join(OUT_VAULT_DIR, 'playbooks.json'), JSON.stringify(playbooks), 'utf-8');
+  fs.writeFileSync(path.join(OUT_VAULT_DIR, 'ledger.json'), JSON.stringify(ledger), 'utf-8');
 
   // Write lightweight synchronous metadata index (~50 KB) for instant Home/Catalog/Sandbox load
   const caseSummaries = cases.map((c) => ({

@@ -8,7 +8,14 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import { loadVaultData, type VaultDataBundle } from '@web/data/libraryLoader';
+import {
+  loadGuidances,
+  loadLedger,
+  loadPlaybooks,
+  loadPrecedents,
+} from '@web/data/libraryLoader';
+import type { Guidance, Playbook, Precedent, VerificationLedger } from '@library/schema/schemas';
+import { LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 
 type VaultTab = 'guidances' | 'precedents' | 'playbooks' | 'audit';
@@ -16,23 +23,45 @@ type VaultTab = 'guidances' | 'precedents' | 'playbooks' | 'audit';
 export const KnowledgeVaultView: React.FC = () => {
   const [tab, setTab] = useState<VaultTab>('guidances');
   const [query, setQuery] = useState('');
-  const [vault, setVault] = useState<VaultDataBundle | null>(null);
+  const [guidances, setGuidances] = useState<Guidance[] | null>(null);
+  const [precedents, setPrecedents] = useState<Precedent[] | null>(null);
+  const [playbooks, setPlaybooks] = useState<Playbook[] | null>(null);
+  const [ledger, setLedger] = useState<VerificationLedger | null>(null);
 
+  // Split lazy-load strictly per active tab
   useEffect(() => {
     let active = true;
-    loadVaultData().then((data) => {
-      if (active) setVault(data);
-    });
+    if (tab === 'guidances' && !guidances) {
+      loadGuidances().then((d) => active && setGuidances(d));
+    } else if (tab === 'precedents' && !precedents) {
+      loadPrecedents().then((d) => active && setPrecedents(d));
+    } else if (tab === 'playbooks' && !playbooks) {
+      loadPlaybooks().then((d) => active && setPlaybooks(d));
+    } else if (tab === 'audit' && !ledger) {
+      loadLedger().then((d) => active && setLedger(d));
+    }
     return () => {
       active = false;
     };
-  }, []);
+  }, [tab, guidances, precedents, playbooks, ledger]);
+
+  const vault = {
+    guidances: guidances ?? [],
+    precedents: precedents ?? [],
+    playbooks: playbooks ?? [],
+    ledger: ledger ?? { schemaVersion: '', entries: [], lastUpdated: '', policySummary: '' },
+  };
+  const activeTabLoading =
+    (tab === 'guidances' && !guidances) ||
+    (tab === 'precedents' && !precedents) ||
+    (tab === 'playbooks' && !playbooks) ||
+    (tab === 'audit' && !ledger);
 
   const q = query.trim().toLowerCase();
 
   const filteredGuidances = useMemo(
     () =>
-      (vault?.guidances ?? []).filter(
+      vault.guidances.filter(
         (g) =>
           !q ||
           g.code.toLowerCase().includes(q) ||
@@ -40,12 +69,12 @@ export const KnowledgeVaultView: React.FC = () => {
           g.titleZh.toLowerCase().includes(q) ||
           g.summaryZh.toLowerCase().includes(q)
       ),
-    [vault, q]
+    [guidances, q]
   );
 
   const filteredPrecedents = useMemo(
     () =>
-      (vault?.precedents ?? []).filter(
+      vault.precedents.filter(
         (p) =>
           !q ||
           p.drugName.toLowerCase().includes(q) ||
@@ -54,25 +83,25 @@ export const KnowledgeVaultView: React.FC = () => {
           p.indication.toLowerCase().includes(q) ||
           p.modality.toLowerCase().includes(q)
       ),
-    [vault, q]
+    [precedents, q]
   );
 
   const filteredPlaybooks = useMemo(
     () =>
-      (vault?.playbooks ?? []).filter(
+      vault.playbooks.filter(
         (pb) =>
           !q ||
           pb.group.toLowerCase().includes(q) ||
           pb.titleZh.toLowerCase().includes(q) ||
           pb.missionOverlapZh.toLowerCase().includes(q)
       ),
-    [vault, q]
+    [playbooks, q]
   );
 
-  if (!vault) {
+  if (activeTabLoading) {
     return (
       <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
-        正在按需加载权威法规指南、FDA 审评先例与审计台账...
+        正在按需加载对应档案分块数据...
       </div>
     );
   }
@@ -102,30 +131,30 @@ export const KnowledgeVaultView: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#e8eaed] pt-4">
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#e8eaed] pt-4" role="tablist" aria-label="Knowledge Vault Sections">
           <VaultTabBtn
             active={tab === 'guidances'}
             onClick={() => setTab('guidances')}
             icon={Scale}
-            label={`FDA / ICH 指南 (${vault.guidances.length})`}
+            label={`FDA / ICH 指南 (${LIBRARY_COUNTS.guidances})`}
           />
           <VaultTabBtn
             active={tab === 'precedents'}
             onClick={() => setTab('precedents')}
             icon={BookOpen}
-            label={`真实 FDA 审评先例 (${vault.precedents.length})`}
+            label={`真实 FDA 审评先例 (${LIBRARY_COUNTS.precedents})`}
           />
           <VaultTabBtn
             active={tab === 'playbooks'}
             onClick={() => setTab('playbooks')}
             icon={Users}
-            label={`跨部门实战手册 (${vault.playbooks.length})`}
+            label={`跨部门实战手册 (${LIBRARY_COUNTS.playbooks})`}
           />
           <VaultTabBtn
             active={tab === 'audit'}
             onClick={() => setTab('audit')}
             icon={FileCheck2}
-            label={`严谨复核审计台账 (${vault.ledger.entries.length})`}
+            label={`严谨复核审计台账 (${LIBRARY_COUNTS.auditEntries})`}
           />
         </div>
       </div>

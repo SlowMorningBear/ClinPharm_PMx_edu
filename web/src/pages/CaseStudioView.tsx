@@ -21,9 +21,9 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
-import type { CaseModule } from '@library/schema/schemas';
+import type { CaseModule, Guidance, Precedent } from '@library/schema/schemas';
 import { CASE_SUMMARIES } from '@web/data/libraryMeta';
-import { loadCaseById, loadVaultData, type VaultDataBundle } from '@web/data/libraryLoader';
+import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLoader';
 import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { MathFormula } from '@web/components/MathFormula';
@@ -77,7 +77,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   onBackToMap,
 }) => {
   const [item, setItem] = useState<CaseModule | null>(null);
-  const [vault, setVault] = useState<VaultDataBundle | null>(null);
+  const [guidancesList, setGuidancesList] = useState<Guidance[]>([]);
+  const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
   const [pyOutputByIdx, setPyOutputByIdx] = useState<Record<number, { running: boolean; text: string }>>({});
 
   useEffect(() => {
@@ -87,8 +88,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     loadCaseById(caseId).then((loaded) => {
       if (active) setItem(loaded);
     });
-    loadVaultData().then((v) => {
-      if (active) setVault(v);
+    Promise.all([loadGuidances(), loadPrecedents()]).then(([g, p]) => {
+      if (active) {
+        setGuidancesList(g);
+        setPrecedentsList(p);
+      }
     });
     return () => {
       active = false;
@@ -156,17 +160,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
   const relatedPrecedents = useMemo(
     () =>
-      item && vault
-        ? vault.precedents.filter((p) => item.act4Resolution.relatedPrecedentIds.includes(p.id))
+      item
+        ? precedentsList.filter((p) => item.act4Resolution.relatedPrecedentIds.includes(p.id))
         : [],
-    [item, vault]
+    [item, precedentsList]
   );
   const relatedGuidances = useMemo(
     () =>
-      item && vault
-        ? vault.guidances.filter((g) => item.act4Resolution.relatedGuidanceIds.includes(g.id))
+      item
+        ? guidancesList.filter((g) => item.act4Resolution.relatedGuidanceIds.includes(g.id))
         : [],
-    [item, vault]
+    [item, guidancesList]
   );
 
   if (!item) {

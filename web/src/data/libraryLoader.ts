@@ -20,7 +20,10 @@ const caseModules = import.meta.glob('./cases/*.json') as Record<
 >;
 
 const caseCache = new Map<string, CaseModule>();
-let vaultCache: VaultDataBundle | null = null;
+let guidancesCache: Guidance[] | null = null;
+let precedentsCache: Precedent[] | null = null;
+let playbooksCache: Playbook[] | null = null;
+let ledgerCache: VerificationLedger | null = null;
 
 export async function loadCaseById(caseId: string): Promise<CaseModule> {
   const cached = caseCache.get(caseId);
@@ -37,9 +40,40 @@ export async function loadCaseById(caseId: string): Promise<CaseModule> {
   return data;
 }
 
+export async function loadGuidances(): Promise<Guidance[]> {
+  if (guidancesCache) return guidancesCache;
+  const mod = (await import('./vault/guidances.json')) as { default: Guidance[] };
+  guidancesCache = mod.default;
+  return guidancesCache;
+}
+
+export async function loadPrecedents(): Promise<Precedent[]> {
+  if (precedentsCache) return precedentsCache;
+  const mod = (await import('./vault/precedents.json')) as { default: Precedent[] };
+  precedentsCache = mod.default;
+  return precedentsCache;
+}
+
+export async function loadPlaybooks(): Promise<Playbook[]> {
+  if (playbooksCache) return playbooksCache;
+  const mod = (await import('./vault/playbooks.json')) as { default: Playbook[] };
+  playbooksCache = mod.default;
+  return playbooksCache;
+}
+
+export async function loadLedger(): Promise<VerificationLedger> {
+  if (ledgerCache) return ledgerCache;
+  const mod = (await import('./vault/ledger.json')) as { default: VerificationLedger };
+  ledgerCache = mod.default;
+  return ledgerCache;
+}
+
 export async function loadVaultData(): Promise<VaultDataBundle> {
-  if (vaultCache) return vaultCache;
-  const mod = (await import('./vaultData.json')) as { default: VaultDataBundle };
-  vaultCache = mod.default;
-  return vaultCache;
+  const [guidances, precedents, playbooks, ledger] = await Promise.all([
+    loadGuidances(),
+    loadPrecedents(),
+    loadPlaybooks(),
+    loadLedger(),
+  ]);
+  return { guidances, precedents, playbooks, ledger };
 }

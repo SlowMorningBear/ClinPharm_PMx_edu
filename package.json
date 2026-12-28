@@ -9,6 +9,7 @@
     "build": "npm run validate:library && tsc --noEmit && vite build",
     "preview": "npm run validate:library && vite preview",
     "test": "vitest run",
+    "test:e2e": "node scripts/e2e_smoke.mjs",
     "validate:library": "npx tsx scripts/validate_library.ts",
     "verify:math": "python3 scripts/verify_math_models.py",
     "verify:all": "npm run validate:library && npm run verify:math && npm run test && npm run build"
