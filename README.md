@@ -1,6 +1,6 @@
 # PMx_edu — US Pharma Clinical Pharmacology & Pharmacometrics Interactive Studio
 
-[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(235%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
+[![Verify & Deploy](https://img.shields.io/badge/QA-4--Layer%20Verified%20(236%20Audits)-10b981)](#四重严谨复核机制-4-layer-qa)
 [![Curriculum](https://img.shields.io/badge/Dossiers-104%20Programs%20%C2%B7%2043%20FIH-1a73e8)](#全生命周期项目档案工作台-104-programs--416-cascading-issues)
 [![War Room](https://img.shields.io/badge/War%20Room%20v4.0-Causal%20%2B%20PMx%20%2B%20USPI-007b83)](#开放式新药研发定量模拟盘-v40-campaign-war-room)
 [![Simulators](https://img.shields.io/badge/Simulators-40%20Cross--Verified-7627bb)](#交互式定量引擎库-40-cross-verified-simulators)
@@ -10,7 +10,7 @@
 
 - **在线零安装访问（GitHub Pages）**：`https://slowmorningbear.github.io/PMx_edu/`
 
-> **An interactive US Pharma Clinical Pharmacology & Pharmacometrics training platform & quantitative drug-development campaign simulator** spanning Pre-IND/FIH through NDA/BLA Filing & Post-Approval Lifecycle Management across all 7 modern modalities, built with a **Google Material Design 3 Light/Dark theme**, **104 Principal-level 5-Act cases across 12 curated tracks (including 43 Pre-IND/FIH cases & 11 Core PMx Mastery cases)**, **40 cross-verified PK/PD/MIDD/QSP/PBPK/FIH/MCP-Mod/Ontogeny/CoP/OIP-PBBM/VBE simulators**, **56 FDA/ICH/EMA guidances**, **58 verified FDA/clinical precedents**, **6 cross-functional playbooks**, **lazy-loaded per-case chunks (<45 KB gzip entry)**, **in-browser Pyodide WASM Python runner**, and **235 independent audit ledger entries (274/274 verified live citations, 0 HTTP 404s)**.
+> **An interactive US Pharma Clinical Pharmacology & Pharmacometrics training platform & quantitative drug-development campaign simulator** spanning Pre-IND/FIH through NDA/BLA Filing & Post-Approval Lifecycle Management across all 7 modern modalities, built with a **Google Material Design 3 Light/Dark theme**, **104 Principal-level 5-Act cases across 12 curated tracks (including 43 Pre-IND/FIH cases & 11 Core PMx Mastery cases)**, **40 cross-verified PK/PD/MIDD/QSP/PBPK/FIH/MCP-Mod/Ontogeny/CoP/OIP-PBBM/VBE simulators**, **56 FDA/ICH/EMA guidances**, **58 verified FDA/clinical precedents**, **6 cross-functional playbooks**, **lazy-loaded per-case chunks (<45 KB gzip entry)**, **in-browser Pyodide WASM Python runner**, and **236 independent audit ledger entries (191/191 PubMed author+title+year verified, 61/61 OpenFDA verified, 0 HTTP 404s)**.
 
 ---
 
@@ -97,7 +97,7 @@ npm run verify:all
 
 1. **一手权威溯源与零死链校验**：沉淀 **56 份 FDA/ICH/EMA 指南**与 **58 项真实审评/临床先例**，全库 **274 条独立引用链接（155 篇 NCBI PubMed 校验 PMID + 119 条官方 FDA/监管链接，覆盖 224 份文件）** 均经实时核查（**0 HTTP 404 / 0 无效 PMID**）。
 2. **100% 双语言数学交叉校验**：40 套模拟器与 War Room v4.0 引擎经 `scripts/verify_math_models.py`（**85/85 项独立 Python 数学交叉校验**）与 `tests/*.test.ts`（**53/53 项 Vitest 测试**）双重验证。
-3. **全库代码、公式与对抗式监管审计**：**157 个 KaTeX 数学公式（0 错误）**、104 段可下载/可运行模型代码、**0 处原始 Markdown 泄漏**、**0 处选项剧透**，全数记录于 `library/verification/verification_ledger.json`（**235 条透明审计台账**）。
+3. **全库代码、公式与对抗式监管审计**：**157 个 KaTeX 数学公式（0 错误）**、104 段可下载/可运行模型代码、**0 处原始 Markdown 泄漏**、**0 处选项剧透**，全数记录于 `library/verification/verification_ledger.json`（**236 条透明审计台账**）。
 4. **按需懒加载与 CI 自动化门禁**：每次提交均由 Zod 强类型校验、引用完整性校验、分块编译与 GitHub Actions 自动验证部署至 GitHub Pages。
 
 > **Disclaimer / 免责声明**：本项目所有内容、案例与模拟盘仅供临床药理与定量药理专业教育与培训使用，不构成具体临床试验设计或监管递交的正式法律/医学意见。

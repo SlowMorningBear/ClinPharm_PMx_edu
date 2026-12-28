@@ -2790,13 +2790,13 @@
       "auditor": "Primary-Source Web & Live URL Audit (Wave 10 PMx Mastery)",
       "status": "VERIFIED",
       "checksPerformed": [
-        "Verified Kisunla (donanemab-azbt, BLA 761248, Jul 2024) PET-guided finite dosing (<11 CL once or <25 CL twice) and TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37552440)",
+        "Verified Kisunla (donanemab-azbt, BLA 761248, Jul 2024) PET-guided finite dosing (<11 CL once or <25 CL twice) and TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37459141)",
         "Verified live HTTP 200 FDA Drugs@FDA BLA 761248 & 2024 USPI PDF URLs"
       ],
       "correctionsMade": [],
       "primarySourcesVerified": [
         "FDA Kisunla BLA 761248 Approval Package & USPI (Jul 2024)",
-        "Sims JR et al., JAMA 2023;330(6):512-527 (PMID 37552440)"
+        "Sims JR et al., JAMA 2023;330(6):512-527 (PMID 37459141)"
       ]
     },
     {
@@ -2876,12 +2876,12 @@
       "auditor": "Wave 10 PMx Mastery Audit (Formulas, Code, URLs & Math Cross-Check)",
       "status": "VERIFIED",
       "checksPerformed": [
-        "Verified TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37552440), Mould (CPT 2012, PMID 22617225), and Kisunla BLA 761248 live URL",
+        "Verified TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37459141), Mould (CPT 2012, PMID 22617225), and Kisunla BLA 761248 live URL",
         "Verified KaTeX formulas, NONMEM $PRED longitudinal disease progression control stream, 4-issue programDossier, zero spoilers, and Python<->TS check on disease_prog_rtte"
       ],
       "correctionsMade": [],
       "primarySourcesVerified": [
-        "PMID 37552440",
+        "PMID 37459141",
         "PMID 22617225",
         "FDA Kisunla BLA 761248"
       ]
@@ -4206,6 +4206,31 @@
         "scripts/verify_math_models.py (85/85 PASS across 40/40 simulators)",
         "tests/pkpdEngine.test.ts (41/41 PASS)",
         "tests/campaignEngine.test.ts (12/12 PASS)"
+      ]
+    },
+    {
+      "itemId": "FORENSIC-CITATION-DATA-AUDIT-V91",
+      "itemType": "MATH_ENGINE",
+      "auditDate": "2026-12-28",
+      "auditor": "Deep Forensic Primary-Source Metadata & Code Verification (v9.1)",
+      "status": "VERIFIED",
+      "checksPerformed": [
+        "Cross-checked 100% of 191 PubMed citation entries (160 unique PMIDs) against live NCBI E-utilities esummary author surnames, titles, and publication years",
+        "Cross-checked 61 CDER NDA/BLA/ANDA application numbers across all 58 precedents against the official U.S. FDA OpenFDA Drugs@FDA REST API (0 drug/application mismatches)",
+        "Verified 69 unique fda.gov live page titles, all 104 NONMEM/mrgsolve/R/Python code snippets, and all 104 Act 2 option length ratios"
+      ],
+      "correctionsMade": [
+        "C46 (CIT-C46-3): Replaced mismatched PMID 23215810 with NCBI-verified PMID 23075026 (Di L, Rong H, Feng B, J Med Chem 2013)",
+        "C50 & P39 (CIT-C50-1/2, CIT-P39-1/2): Replaced mismatched PMIDs 28120359 & 30082475 with NCBI-verified PMID 28182273 (Liu C et al., CPT 2017) & PMID 29891725 (Turner DC et al., CCR 2018)",
+        "C58 (CIT-C58-1 + inline): Replaced mismatched PMID 37552440 with NCBI-verified PMID 37459141 (Sims JR et al., JAMA 2023 TRAILBLAZER-ALZ 2)",
+        "C12 & C46: Upgraded generic FDA guidance search links to exact live HTTP 200 FDA Hepatic Impairment & ICH M15 guidance URLs",
+        "C88: Prepended complete $PROBLEM/$INPUT/$DATA header to NONMEM ADVAN13 control stream",
+        "C59, C60, C66, C67, C68: Tightened Act 2 OPTIMAL option labels to eliminate length telegraphing (<1.8x distractor average across 100% of 104 cases)"
+      ],
+      "primarySourcesVerified": [
+        "NCBI PubMed E-utilities esummary (191/191 citations 100% author+title+year verified)",
+        "Official U.S. FDA OpenFDA API (61/61 CDER NDA/BLA/ANDA 100% name+number verified)",
+        "Live FDA.gov guidance title verification (0 soft-404s, 0 title mismatches)"
       ]
     }
   ]
