@@ -414,7 +414,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
     reader.onload = () => {
       const parsed = parseCampaignReplaySnapshot(String(reader.result ?? ''));
       if (!parsed) {
-        setImportErrorZh('导入失败：JSON 文件不是有效的 War Room v4 战报快照。');
+        setImportErrorZh('导入失败：JSON 文件不是有效的 Campaign War Room 战报快照。');
         return;
       }
       setImportErrorZh('');
@@ -475,7 +475,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0]">
               <Gamepad2 className="h-3.5 w-3.5" />
-              War Room v4.0 · 9 大原型 × 8 阶段 · 因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
+              Campaign War Room · 9 大原型 × 8 阶段 · 因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
             </div>
             <h1 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-[#1f1f1f] sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})

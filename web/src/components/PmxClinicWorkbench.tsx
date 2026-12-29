@@ -28,7 +28,10 @@ import {
 
 type ClinicMode = 'NMTRAN_QC' | 'NONMEM_LST';
 
-export const PmxClinicWorkbench: React.FC = () => {
+export const PmxClinicWorkbench: React.FC<{
+  completedClinicIds?: string[];
+  onCompleteLab?: (labId: string) => void;
+}> = ({ completedClinicIds = [], onCompleteLab }) => {
   const [mode, setMode] = useState<ClinicMode>('NMTRAN_QC');
 
   // Module 1: NM-TRAN Dirty-Data QC state
@@ -187,7 +190,10 @@ export const PmxClinicWorkbench: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#1967d2]">{lab.code}</span>
+                    <span className="font-mono text-[11px] font-bold text-[#1967d2]">
+                      {completedClinicIds.includes(lab.id) ? '✓ ' : ''}
+                      {lab.code}
+                    </span>
                     <span className="rounded-full bg-[#f0f4f9] px-2 py-0.5 text-[10px] font-medium text-[#444746]">
                       {lab.difficulty}
                     </span>
@@ -339,7 +345,13 @@ export const PmxClinicWorkbench: React.FC = () => {
                   <button
                     type="button"
                     disabled={flaggedRowIds.length === 0 || !chosenFixId}
-                    onClick={() => setQcLocked(true)}
+                    onClick={() => {
+                      setQcLocked(true);
+                      const ev = evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId);
+                      if (ev.rowSelectionExact && ev.fixOptimal) {
+                        onCompleteLab?.(activeLab.id);
+                      }
+                    }}
                     className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
                       flaggedRowIds.length > 0 && chosenFixId
                         ? 'bg-[#1a73e8] text-white hover:bg-[#1557b0]'
@@ -465,7 +477,10 @@ export const PmxClinicWorkbench: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#1967d2]">{nm.code}</span>
+                    <span className="font-mono text-[11px] font-bold text-[#1967d2]">
+                      {completedClinicIds.includes(nm.id) ? '✓ ' : ''}
+                      {nm.code}
+                    </span>
                     <span className="rounded-full bg-[#f0f4f9] px-2 py-0.5 text-[10px] font-medium text-[#444746]">
                       {nm.difficulty}
                     </span>
@@ -563,7 +578,13 @@ export const PmxClinicWorkbench: React.FC = () => {
                   <button
                     type="button"
                     disabled={!chosenNmOptId}
-                    onClick={() => setNmLocked(true)}
+                    onClick={() => {
+                      setNmLocked(true);
+                      const selOpt = activeNm.options.find((o) => o.id === chosenNmOptId);
+                      if (selOpt?.isOptimal) {
+                        onCompleteLab?.(activeNm.id);
+                      }
+                    }}
                     className={`rounded-full px-5 py-2 text-xs font-semibold transition ${
                       chosenNmOptId
                         ? 'bg-[#1a73e8] text-white hover:bg-[#1557b0]'

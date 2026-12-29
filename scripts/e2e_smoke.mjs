@@ -163,17 +163,18 @@ async function run() {
     await checkRoute('#/case/C105/act3', '已载入本案专属参数', 'Case Deep-Link C105 Act 3 + Preset Banner');
     await checkRoute('#/case/C113/act1', 'BCS III', 'Case Deep-Link C113 Negative Food Effect');
     await checkRoute('#/sandbox/mcp_mod_dose_finding', 'MCP-Mod', 'Sandbox Deep-Link MCP-Mod');
+    await checkRoute('#/sandbox/pmx_clinic', 'QC-01', 'PMx Clinic Hash Deep-Link (#/sandbox/pmx_clinic)');
 
-    // Click into PMx Clinic Workbench inside Sandbox
-    await client.eval(`
-      Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('NM-TRAN 脏数据'))?.click();
-    `);
-    await new Promise((r) => setTimeout(r, 500));
+    // Verify interactive Dirty-Data QC lab inside PMx Clinic + NONMEM .lst switch
     const clinicText = await client.eval('document.body.innerText');
-    if (!clinicText.includes('QC-01') || !clinicText.includes('NONMEM .lst 报错诊所')) {
-      throw new Error('E2E FAIL [PMx Clinic Workbench]: QC-01 / NONMEM clinic tab did not render');
+    if (!clinicText.includes('NONMEM .lst 报错诊所')) {
+      throw new Error('E2E FAIL [PMx Clinic Workbench]: NONMEM clinic tab did not render');
     }
-    console.log('✅ E2E PASS [PMx Dirty-Data & NONMEM .lst Clinic Workbench]');
+    const tabCount = await client.eval(`document.querySelectorAll('[role="tab"]').length`);
+    if (tabCount < 2) {
+      throw new Error(`E2E FAIL [ARIA Tabs]: expected >=2 [role="tab"], got ${tabCount}`);
+    }
+    console.log(`✅ E2E PASS [PMx Dirty-Data & NONMEM .lst Clinic Workbench + ARIA tabs (${tabCount})]`);
 
     await checkRoute('#/campaign?archetype=AUTOIMMUNE_MAB&seed=202604', 'Campaign War Room', 'War Room Deep-Link');
     await checkRoute('#/vault', 'FDA / ICH 指南 (56)', 'Knowledge Vault Split-Chunk Load');

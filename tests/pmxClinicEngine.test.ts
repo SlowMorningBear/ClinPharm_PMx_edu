@@ -45,4 +45,18 @@ describe('PMx Hands-On Dirty-Data QC & NONMEM .lst Clinic Engine', () => {
       expect(optimal[0].resultingKappa).toBeLessThan(100);
     }
   });
+
+  it('enforces zero position bias across both Dirty-Data and NONMEM Clinic optimal options (2/2/2 each)', () => {
+    const dirtyPos = [0, 0, 0];
+    for (const lab of DIRTY_DATA_LABS) {
+      dirtyPos[lab.fixOptions.findIndex((o) => o.isOptimal)]++;
+    }
+    expect(dirtyPos).toEqual([2, 2, 2]);
+
+    const nmPos = [0, 0, 0];
+    for (const c of NONMEM_CLINIC_CASES) {
+      nmPos[c.options.findIndex((o) => o.isOptimal)]++;
+    }
+    expect(nmPos).toEqual([2, 2, 2]);
+  });
 });

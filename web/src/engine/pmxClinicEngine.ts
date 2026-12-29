@@ -274,18 +274,18 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     ],
     fixOptions: [
       {
-        id: 'FLAG_MDV1_OR_M3',
-        labelZh: '为 BLQ=1 行标定 MDV=1（NCA/低占比）或保留 BLQ=1 + LLOQ 在 NONMEM 中启用 Beal M3 似然（BLQ≥10–15%）',
-        descZh: '杜绝将未检出的删失观测当作精确 0 浓度强行拉低拟合曲线。',
-        isOptimal: true,
-        critiqueZh: '精准合规！BLQ 属于左删失数据而非“真实零浓度”，低比例设 MDV=1、高比例用 Beal M3 似然法。',
-      },
-      {
         id: 'KEEP_DV_ZERO',
         labelZh: '维持 DV=0、MDV=0 不变，认为 0 最能体现终末完全清除',
         descZh: '保留全部时间点以增加数据量，不做任何标记。',
         isOptimal: false,
         critiqueZh: '将 BLQ 当作 DV=0 会把比例残差与对数线性回归拉崩，导致严重的半衰期与尾部预测偏倚。',
+      },
+      {
+        id: 'FLAG_MDV1_OR_M3',
+        labelZh: '为 BLQ=1 行标定 MDV=1（NCA/低占比）或保留 BLQ=1 + LLOQ 在 NONMEM 中启用 Beal M3 似然（BLQ≥10–15%）',
+        descZh: '杜绝将未检出的删失观测当作精确 0 浓度强行拉低拟合曲线。',
+        isOptimal: true,
+        critiqueZh: '精准合规！BLQ 属于左删失数据而非“真实零浓度”，低比例设 MDV=1、高比例用 Beal M3 似然法。',
       },
       {
         id: 'IMPUTE_LLOQ_FULL',
@@ -321,13 +321,6 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     ],
     fixOptions: [
       {
-        id: 'RECONSTRUCT_EX_ADDL',
-        labelZh: '回溯 SDTM EX 域实际服药日志，重建 Day 1–14 完整给药史（或按规范设置 SS=1 / ADDL=13, II=24）',
-        descZh: '确保稳态蓄积状态在 Day 14 采血前已被 ODE 求解器准确积分。',
-        isOptimal: true,
-        critiqueZh: '完美解决！只有真实重建前序给药史或稳态 SS=1/II=24，模型才能准确解释 310 ng/mL 的谷浓并区分蓄积与单剂清除率。',
-      },
-      {
         id: 'DELETE_PREDOSE_ONLY',
         labelZh: '仅删除 TIME=0.05 h 的谷浓行，保留其余 2–24 h 数据当单剂拟合',
         descZh: '消除 CWRES=+18 报错点，节省整理 EX 域的时间。',
@@ -340,6 +333,13 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         descZh: '把谷浓当成“内源性基线”扣除。',
         isOptimal: false,
         critiqueZh: '错把药物蓄积当恒定基线扣除违背药代叠加原理（前序残余药量会随时间继续指数衰减）。',
+      },
+      {
+        id: 'RECONSTRUCT_EX_ADDL',
+        labelZh: '回溯 SDTM EX 域实际服药日志，重建 Day 1–14 完整给药史（或按规范设置 SS=1 / ADDL=13, II=24）',
+        descZh: '确保稳态蓄积状态在 Day 14 采血前已被 ODE 求解器准确积分。',
+        isOptimal: true,
+        critiqueZh: '完美解决！只有真实重建前序给药史或稳态 SS=1/II=24，模型才能准确解释 310 ng/mL 的谷浓并区分蓄积与单剂清除率。',
       },
     ],
     regulatoryImpactZh: '未正确构建稳态给药史是新药申报中造成 MAD vs SAD 清除率人为矛盾（看似时间依赖蓄积）的头号数据 bug。',
@@ -368,18 +368,18 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     ],
     fixOptions: [
       {
-        id: 'EXCLUDE_SINGLE_CONTAM_WITH_SENS',
-        labelZh: '向中心核实同侧采血方案偏离记录，仅对该单点设 MDV=1（保留其余 6 点），并在报告中附带敏感性对比',
-        descZh: '既消除不可能的生理学尖峰对 V1/Cmax 的毁灭性拉偏，又完整保留该受试者的清除相信息。',
-        isOptimal: true,
-        critiqueZh: '教科书级处置！0.5h→1.0h 出现 26× 骤降（表观分布容积 <3 L，远低于血浆容积）违背质量守恒，核查方案偏离后单点排除并记录于 PopPK 剔除表。',
-      },
-      {
         id: 'FIT_THREE_COMPARTMENT',
         labelZh: '保留 48,500 ng/mL 不动，将结构模型强行升级为极快分布相的三房室模型',
         descZh: '假设存在半衰期 5 分钟的超级快分布相以拟合该尖峰。',
         isOptimal: false,
         critiqueZh: '150 mg 静注要产生 48,500 ng/mL 要求表观初始容积仅 3.0 L（小于人体循环血容量）且随后 30 分钟跌去 96%，完全违背生理学！',
+      },
+      {
+        id: 'EXCLUDE_SINGLE_CONTAM_WITH_SENS',
+        labelZh: '向中心核实同侧采血方案偏离记录，仅对该单点设 MDV=1（保留其余 6 点），并在报告中附带敏感性对比',
+        descZh: '既消除不可能的生理学尖峰对 V1/Cmax 的毁灭性拉偏，又完整保留该受试者的清除相信息。',
+        isOptimal: true,
+        critiqueZh: '教科书级处置！0.5h→1.0h 出现 26× 骤降（表观分布容积 <3 L，远低于血浆容积）违背质量守恒，核查方案偏离后单点排除并记录于 PopPK 剔除表。',
       },
       {
         id: 'CAP_AT_5000',
@@ -415,13 +415,6 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     ],
     fixOptions: [
       {
-        id: 'QUERY_SOURCE_TIMESTAMP',
-        labelZh: '向中心发起 Data Query 核对原始纸质采血单与离心管条码时间，确认 12h AM/PM 录入错误后修正为 TIME=2.0 h',
-        descZh: '对照名义采血点（2 h）与源记录修正时钟偏移，再按时间升序重排 NM-TRAN 表格。',
-        isOptimal: true,
-        critiqueZh: '精准规范！在锁定数据库前通过正式 Data Query 修正源时间错误，可同时挽救 Cmax、Tmax 与终末 λz。',
-      },
-      {
         id: 'MODEL_ENTEROHEPATIC',
         labelZh: '保留 TIME=14.0 h，在结构模型中加入肠肝循环（EHC）双峰模块解释 14 h 反弹',
         descZh: '用复杂机理模型拟合该受试者的双峰形态。',
@@ -434,6 +427,13 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         descZh: '一刀切规避所有时钟录入差错。',
         isOptimal: false,
         critiqueZh: '舍弃全部真实时间戳会大幅拉高 η-Shrinkage 并系统偏倚吸收相参数估计。',
+      },
+      {
+        id: 'QUERY_SOURCE_TIMESTAMP',
+        labelZh: '向中心发起 Data Query 核对原始纸质采血单与离心管条码时间，确认 12h AM/PM 录入错误后修正为 TIME=2.0 h',
+        descZh: '对照名义采血点（2 h）与源记录修正时钟偏移，再按时间升序重排 NM-TRAN 表格。',
+        isOptimal: true,
+        critiqueZh: '精准规范！在锁定数据库前通过正式 Data Query 修正源时间错误，可同时挽救 Cmax、Tmax 与终末 λz。',
       },
     ],
     regulatoryImpactZh: 'NONMEM 严格要求同一 ID 内 TIME 单调非递减；出现 12h 整数倍偏移且对应名义时间缺口时应优先排查 AM/PM 录入错误。',
@@ -555,6 +555,16 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
       '该模型仅纳入 Phase 2 稀疏采样（最早采血点为给药后 2 h），结果报 ERROR=134 且 THETA(4) 梯度全程为 0.00E+00。下一步最科学的排障修复是？',
     options: [
       {
+        id: 'FORCE_SIGL_ONLY',
+        labelZh: '保留全部参数不动，仅调高 SIGDIGITS=6 和 MAXEVAL=99999 硬算',
+        codeFixSnippet: `$EST METHOD=1 INTERACTION SIGDIGITS=6 MAXEVAL=99999`,
+        isOptimal: false,
+        resultingOfv: 1842.6,
+        resultingKappa: 3920,
+        covStepStatus: 'TERMINATED',
+        critiqueZh: '提高数值精度无法凭空创造 0–2 h 的吸收期数据信息，零梯度参数仍会导致 Hess 矩阵奇异与 $COV 失败。',
+      },
+      {
         id: 'FIX_ALAG_OR_PRIOR',
         labelZh: '移除不可辨识的自由参数 ALAG1（或按 Phase 1 密集采样结果将其 FIX / 加 $PRIOR），重跑 FOCE-I',
         codeFixSnippet: `$PK
@@ -570,16 +580,6 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         resultingKappa: 46,
         covStepStatus: 'SUCCESSFUL',
         critiqueZh: '精准定位！2 h 之前零样本使得 0.35 h 滞后时间完全无信息支持（零梯度），移除或用 Phase 1 先验固定后收敛干净、条件数 κ 从 3920 骤降至 46 且 $COV 顺利通过！',
-      },
-      {
-        id: 'FORCE_SIGL_ONLY',
-        labelZh: '保留全部参数不动，仅调高 SIGDIGITS=6 和 MAXEVAL=99999 硬算',
-        codeFixSnippet: `$EST METHOD=1 INTERACTION SIGDIGITS=6 MAXEVAL=99999`,
-        isOptimal: false,
-        resultingOfv: 1842.6,
-        resultingKappa: 3920,
-        covStepStatus: 'TERMINATED',
-        critiqueZh: '提高数值精度无法凭空创造 0–2 h 的吸收期数据信息，零梯度参数仍会导致 Hess 矩阵奇异与 $COV 失败。',
       },
       {
         id: 'SWITCH_FO_METHOD',
@@ -619,19 +619,6 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
       '尽管最小化显示成功，但特征值比（条件数 κ）高达 4,824 且 THETA(4)/THETA(5)/THETA(6) 相关系数接近 -0.99。应如何重构？',
     options: [
       {
-        id: 'KEEP_SINGLE_ALLOMETRY',
-        labelZh: '删除高度共线的 BSA 与 LBW 冗余指数，保留单一标准体重异速缩放 (WT/70)**0.75（或单一估测指数）',
-        codeFixSnippet: `$PK
-  ; Standard parsimonious body-size scaling (single biologically grounded descriptor)
-  TVCL = THETA(1) * (WT/70)**0.75
-  TVV  = THETA(2) * (WT/70)**1.00`,
-        isOptimal: true,
-        resultingOfv: 2411.1,
-        resultingKappa: 34,
-        covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '满分修复！WT、BSA 与 LBW 高度共线（r>0.95），去掉冗余项后 OFV 几乎零变化（+0.7），条件数 κ 从 4,824 暴降至 34，$COV 成功输出可靠 RSE！',
-      },
-      {
         id: 'ADD_MATRIX_S',
         labelZh: '保留全部三个共线协变量，仅把 $COV 改成 MATRIX=S 强行绕过 R 矩阵报错',
         codeFixSnippet: `$COV MATRIX=S UNCONDITIONAL`,
@@ -652,6 +639,19 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         resultingKappa: 22,
         covStepStatus: 'SUCCESSFUL',
         critiqueZh: '矫枉过正：删除唯一有效的体型缩放使 OFV 恶化 +58.5，丢掉了真实存在的体重清除率关系。',
+      },
+      {
+        id: 'KEEP_SINGLE_ALLOMETRY',
+        labelZh: '删除高度共线的 BSA 与 LBW 冗余指数，保留单一标准体重异速缩放 (WT/70)**0.75（或单一估测指数）',
+        codeFixSnippet: `$PK
+  ; Standard parsimonious body-size scaling (single biologically grounded descriptor)
+  TVCL = THETA(1) * (WT/70)**0.75
+  TVV  = THETA(2) * (WT/70)**1.00`,
+        isOptimal: true,
+        resultingOfv: 2411.1,
+        resultingKappa: 34,
+        covStepStatus: 'SUCCESSFUL',
+        critiqueZh: '满分修复！WT、BSA 与 LBW 高度共线（r>0.95），去掉冗余项后 OFV 几乎零变化（+0.7），条件数 κ 从 4,824 暴降至 34，$COV 成功输出可靠 RSE！',
       },
     ],
     takeawayZh: '条件数 κ > 1,000 且参数相关性 |r| > 0.95 几乎总是过参数化或协变量共线性所致——先查相关矩阵再减枝！',
@@ -746,6 +746,26 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999`,
       '该口服药低剂量队列有 28.4% 终末相 BLQ，采用 M1 丢弃法后 72h 预测中位浓度系统性高估 +68% 且半衰期偏长 42%。如何改造 NONMEM 控制流？',
     options: [
       {
+        id: 'M5_LLOQ_OVER_2',
+        labelZh: '改用 M5 法把全部 28% BLQ 替换为 LLOQ/2 = 1.0 ng/mL 继续跑 FOCE-I',
+        codeFixSnippet: `; Replace all BLQ=1 DV with 1.0 ng/mL, MDV=0`,
+        isOptimal: false,
+        resultingOfv: 1522.4,
+        resultingKappa: 135,
+        covStepStatus: 'SUCCESSFUL',
+        critiqueZh: '在 >15% 高比例删失下，全部固定填 LLOQ/2 会制造人为低位平台，仍显著扭曲半衰期与残差分布。',
+      },
+      {
+        id: 'DROP_LOW_DOSE_COHORT',
+        labelZh: '直接剔除整个低剂量队列，只用高剂量组拟合 PopPK',
+        codeFixSnippet: `$DATA pk_data.csv IGNORE=@ IGNORE=(DOSE.LT.100)`,
+        isOptimal: false,
+        resultingOfv: 980.0,
+        resultingKappa: 89,
+        covStepStatus: 'SUCCESSFUL',
+        critiqueZh: '直接删除低剂量组会破坏剂量比例性与非线性 TMDD/饱和评估，且无法支持儿科或减量患者外推！',
+      },
+      {
         id: 'IMPLEMENT_BEAL_M3',
         labelZh: '保留 BLQ=1 数据行，在 $ERROR 用 F_FLAG=1 + PHI((LLOQ-IPRED)/SD) 实现 Beal M3 似然并启用 LAPLACIAN / SAEM',
         codeFixSnippet: `$DATA pk_data.csv IGNORE=@ ; Keep BLQ=1 rows!
@@ -765,26 +785,6 @@ $EST METHOD=COND LAPLACIAN INTERACTION MAXEVAL=9999`,
         resultingKappa: 54,
         covStepStatus: 'SUCCESSFUL',
         critiqueZh: '工业界金标准！Beal M3 将删失概率纳入似然函数，72h 模拟 BLQ 比例精确吻合实测 64%，终末半衰期回归无偏真值 17.6 h！',
-      },
-      {
-        id: 'M5_LLOQ_OVER_2',
-        labelZh: '改用 M5 法把全部 28% BLQ 替换为 LLOQ/2 = 1.0 ng/mL 继续跑 FOCE-I',
-        codeFixSnippet: `; Replace all BLQ=1 DV with 1.0 ng/mL, MDV=0`,
-        isOptimal: false,
-        resultingOfv: 1522.4,
-        resultingKappa: 135,
-        covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '在 >15% 高比例删失下，全部固定填 LLOQ/2 会制造人为低位平台，仍显著扭曲半衰期与残差分布。',
-      },
-      {
-        id: 'DROP_LOW_DOSE_COHORT',
-        labelZh: '直接剔除整个低剂量队列，只用高剂量组拟合 PopPK',
-        codeFixSnippet: `$DATA pk_data.csv IGNORE=@ IGNORE=(DOSE.LT.100)`,
-        isOptimal: false,
-        resultingOfv: 980.0,
-        resultingKappa: 89,
-        covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '直接删除低剂量组会破坏剂量比例性与非线性 TMDD/饱和评估，且无法支持儿科或减量患者外推！',
       },
     ],
     takeawayZh: 'Beal (2001) M3 方法只需 8 行 $ERROR 代码 + LAPLACIAN/SAEM，即可根治高 BLQ 比例下的尾相 VPC 失配与半衰期高估。',
@@ -874,6 +874,18 @@ $SIGMA 0.04`,
       '采用对数变换两侧建模（LTBS）拟合高动态范围 PK 数据时，刚启动就在 ID=1001 TIME=0 处报 LOG(0) 浮点崩溃。最佳防御写法是？',
     options: [
       {
+        id: 'ADD_CONSTANT_10_TO_F',
+        labelZh: '把 IPRED 改为 LOG(F + 10) 全局平移所有预测值',
+        codeFixSnippet: `$ERROR
+  IPRED = LOG(F + 10)
+  Y     = IPRED + EPS(1)`,
+        isOptimal: false,
+        resultingOfv: -120.4,
+        resultingKappa: 410,
+        covStepStatus: 'SUCCESSFUL',
+        critiqueZh: '全局加常数 10 会严重扭曲低浓度尾相（<50 ng/mL）的对数预测与残差，破坏终末消除估测！',
+      },
+      {
         id: 'GUARD_FLAG_POSITIVE_F',
         labelZh: '在 $ERROR 中加入正值保护（DEL=0; IF(F.EQ.0) DEL=1; IPRED=LOG(F+DEL)），并对给药行确保 MDV=1',
         codeFixSnippet: `$ERROR
@@ -887,18 +899,6 @@ $SIGMA 0.04`,
         resultingKappa: 29,
         covStepStatus: 'SUCCESSFUL',
         critiqueZh: '最经典、最稳健的 NONMEM LTBS 惯用写法！给药瞬间 F=0 时通过 DEL=1（且该行 MDV=1 不入似然）彻底杜绝 LOG(0) 浮点异常！',
-      },
-      {
-        id: 'ADD_CONSTANT_10_TO_F',
-        labelZh: '把 IPRED 改为 LOG(F + 10) 全局平移所有预测值',
-        codeFixSnippet: `$ERROR
-  IPRED = LOG(F + 10)
-  Y     = IPRED + EPS(1)`,
-        isOptimal: false,
-        resultingOfv: -120.4,
-        resultingKappa: 410,
-        covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '全局加常数 10 会严重扭曲低浓度尾相（<50 ng/mL）的对数预测与残差，破坏终末消除估测！',
       },
       {
         id: 'REMOVE_TIME_ZERO_DOSE',

@@ -248,10 +248,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         });
       }
       const py = win.__pmxPyodideInstance!;
-      if ((code.includes('numpy') || code.includes('scipy') || code.includes('sklearn')) && py.loadPackage) {
+      if (
+        (code.includes('numpy') ||
+          code.includes('scipy') ||
+          code.includes('sklearn') ||
+          code.includes('pandas')) &&
+        py.loadPackage
+      ) {
         const pkgs: string[] = [];
         if (code.includes('numpy')) pkgs.push('numpy');
         if (code.includes('scipy')) pkgs.push('scipy');
+        if (code.includes('pandas')) pkgs.push('pandas');
         if (code.includes('sklearn')) pkgs.push('scikit-learn');
         await py.loadPackage(pkgs);
       }
@@ -412,14 +419,19 @@ _buf.getvalue()
         </div>
 
         {/* 5-Act Stepper */}
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div
+          role="tablist"
+          aria-label="Case 5-Act Navigation"
+          className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5"
+        >
           {ACTS.map(({ num, label, icon: Icon }) => {
             const active = act === num;
             return (
               <button
                 key={num}
+                role="tab"
+                aria-selected={active}
                 onClick={() => handleSetAct(num)}
-                aria-pressed={active}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
                   active
                     ? 'border-pharma-600 bg-pharma-600 text-white shadow-sm'

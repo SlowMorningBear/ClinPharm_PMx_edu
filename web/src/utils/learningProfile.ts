@@ -32,6 +32,7 @@ export interface CampaignRunSummary {
 export interface LearningProfile {
   schemaVersion: 1;
   completedCaseIds: string[];
+  completedClinicIds?: string[];
   caseDecisions: Record<string, CaseDecisionRecord>;
   campaignRuns: CampaignRunSummary[];
   lastVisitedCaseId?: string;
@@ -67,6 +68,7 @@ export function createEmptyProfile(): LearningProfile {
   return {
     schemaVersion: 1,
     completedCaseIds: [],
+    completedClinicIds: [],
     caseDecisions: {},
     campaignRuns: [],
   };
@@ -81,6 +83,9 @@ export function loadLearningProfile(): LearningProfile {
         return {
           schemaVersion: 1,
           completedCaseIds: Array.from(new Set(parsed.completedCaseIds.filter((x): x is string => typeof x === 'string'))),
+          completedClinicIds: Array.isArray(parsed.completedClinicIds)
+            ? Array.from(new Set(parsed.completedClinicIds.filter((x): x is string => typeof x === 'string')))
+            : [],
           caseDecisions: parsed.caseDecisions && typeof parsed.caseDecisions === 'object' ? parsed.caseDecisions : {},
           campaignRuns: Array.isArray(parsed.campaignRuns) ? parsed.campaignRuns.slice(0, 30) : [],
           lastVisitedCaseId: typeof parsed.lastVisitedCaseId === 'string' ? parsed.lastVisitedCaseId : undefined,
@@ -110,6 +115,15 @@ export function saveLearningProfile(profile: LearningProfile): void {
   } catch {
     // ignore storage quota errors
   }
+}
+
+export function recordClinicLabCompleted(profile: LearningProfile, labId: string): LearningProfile {
+  const prev = profile.completedClinicIds ?? [];
+  if (prev.includes(labId)) return profile;
+  return {
+    ...profile,
+    completedClinicIds: [...prev, labId],
+  };
 }
 
 export function toggleCaseCompleted(profile: LearningProfile, caseId: string): LearningProfile {
@@ -339,10 +353,15 @@ export function computeCompetencyRadar(
 
     const completionRate = caseIds.length > 0 ? completedCases / caseIds.length : 0;
     const decisionRate = attemptedDecisions > 0 ? optimalDecisions / attemptedDecisions : 0;
-    const score =
+    const clinicBonus =
+      grp.id === 'pmx_modeling'
+        ? Math.min(25, Math.round(((profile.completedClinicIds ?? []).length / 12) * 25))
+        : 0;
+    const baseScore =
       attemptedDecisions > 0
         ? Math.round(completionRate * 50 + decisionRate * 50)
         : Math.round(completionRate * 100);
+    const score = Math.min(100, baseScore + clinicBonus);
 
     const uncompleted = caseIds.filter((id) => !profile.completedCaseIds.includes(id)).slice(0, 3);
     return {
@@ -398,6 +417,9 @@ export function importLearningProfileJson(raw: string): LearningProfile | null {
       completedCaseIds: Array.from(
         new Set(parsed.completedCaseIds.filter((x): x is string => typeof x === 'string'))
       ),
+      completedClinicIds: Array.isArray(parsed.completedClinicIds)
+        ? Array.from(new Set(parsed.completedClinicIds.filter((x): x is string => typeof x === 'string')))
+        : [],
       caseDecisions:
         parsed.caseDecisions && typeof parsed.caseDecisions === 'object' ? parsed.caseDecisions : {},
       campaignRuns: Array.isArray(parsed.campaignRuns) ? parsed.campaignRuns.slice(0, 30) : [],

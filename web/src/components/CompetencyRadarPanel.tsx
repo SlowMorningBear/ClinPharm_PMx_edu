@@ -61,7 +61,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
     return sorted[0];
   }, [dimensions]);
 
-  const totalDecisionPool = LIBRARY_COUNTS.cases * 5; // 104 main + 416 mini = 520
+  const totalDecisionPool = LIBRARY_COUNTS.cases * 5; // main + 4 cascading mini-decisions per case
 
   const handleExport = () => {
     const json = exportLearningProfileJson(profile);
@@ -109,7 +109,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             临床药理 / PMx 六维能力雷达与盲审错题本
           </h2>
           <p className="mt-0.5 text-xs text-[#5f6368]">
-            自动持久化 520 轮盲审决策记录、首答最优率与模拟盘战绩；支持 JSON 跨设备导出/导入学习档案。
+            自动持久化 {totalDecisionPool} 轮盲审决策记录、首答最优率、PMx 排错工坊通关进度（{(profile.completedClinicIds ?? []).length}/12）与模拟盘战绩；支持 JSON 跨设备导出/导入学习档案。
           </p>
         </div>
 

@@ -24,6 +24,7 @@ import {
 import {
   loadLearningProfile,
   recordCampaignRun,
+  recordClinicLabCompleted,
   recordMainDecision,
   recordMiniDecision,
   saveLearningProfile,
@@ -70,6 +71,9 @@ export const App: React.FC = () => {
   const [catalogKey, setCatalogKey] = useState<number>(0);
   const [activeSimulator, setActiveSimulator] = useState<SimulatorType | undefined>(
     initialRoute.simulator
+  );
+  const [sandboxMode, setSandboxMode] = useState<'SIMULATORS' | 'PMX_CLINIC'>(
+    initialRoute.sandboxMode ?? 'SIMULATORS'
   );
   const [campaignArchetype, setCampaignArchetype] = useState<CampaignArchetypeId | undefined>(
     initialRoute.archetype
@@ -120,8 +124,9 @@ export const App: React.FC = () => {
         setCatalogInitTrack(parsed.track ?? 'ALL');
         setCatalogInitPhase(parsed.phase ?? 'ALL');
         setCatalogKey((k) => k + 1);
-      } else if (parsed.tab === 'sandbox' && parsed.simulator) {
-        setActiveSimulator(parsed.simulator);
+      } else if (parsed.tab === 'sandbox') {
+        setSandboxMode(parsed.sandboxMode ?? 'SIMULATORS');
+        if (parsed.simulator) setActiveSimulator(parsed.simulator);
       } else if (parsed.tab === 'campaign') {
         if (parsed.archetype) setCampaignArchetype(parsed.archetype);
         if (parsed.seed) setCampaignSeed(parsed.seed);
@@ -136,7 +141,7 @@ export const App: React.FC = () => {
     if (nextTab === 'studio') {
       pushHash(buildHashUrl({ tab: 'studio', caseId: activeCaseId, act: activeAct }));
     } else if (nextTab === 'sandbox') {
-      pushHash(buildHashUrl({ tab: 'sandbox', simulator: activeSimulator }));
+      pushHash(buildHashUrl({ tab: 'sandbox', simulator: activeSimulator, sandboxMode }));
     } else if (nextTab === 'campaign') {
       pushHash(
         buildHashUrl({ tab: 'campaign', archetype: campaignArchetype, seed: campaignSeed })
@@ -197,9 +202,19 @@ export const App: React.FC = () => {
   );
 
   const handleSelectSimulator = (sim: SimulatorType) => {
+    setSandboxMode('SIMULATORS');
     setActiveSimulator(sim);
-    pushHash(buildHashUrl({ tab: 'sandbox', simulator: sim }));
+    pushHash(buildHashUrl({ tab: 'sandbox', simulator: sim, sandboxMode: 'SIMULATORS' }));
   };
+
+  const handleSandboxModeChange = (mode: 'SIMULATORS' | 'PMX_CLINIC') => {
+    setSandboxMode(mode);
+    pushHash(buildHashUrl({ tab: 'sandbox', simulator: activeSimulator, sandboxMode: mode }));
+  };
+
+  const handleCompleteClinicLab = useCallback((labId: string) => {
+    setProfile((prev) => recordClinicLabCompleted(prev, labId));
+  }, []);
 
   const handleCampaignConfigChange = useCallback(
     (archetype: CampaignArchetypeId, seed: number) => {
@@ -340,7 +355,11 @@ export const App: React.FC = () => {
           {tab === 'sandbox' && (
             <SandboxLabView
               initialSimulator={activeSimulator}
+              initialMode={sandboxMode}
+              completedClinicIds={profile.completedClinicIds ?? []}
               onSelectSimulator={handleSelectSimulator}
+              onModeChange={handleSandboxModeChange}
+              onCompleteClinicLab={handleCompleteClinicLab}
               onOpenCase={(cid) => handleOpenCase(cid, 1)}
             />
           )}

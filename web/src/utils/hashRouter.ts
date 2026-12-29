@@ -11,6 +11,7 @@ export interface AppRouteState {
   track?: TrackId | 'ALL';
   phase?: DevelopmentPhase | 'ALL';
   simulator?: SimulatorType;
+  sandboxMode?: 'SIMULATORS' | 'PMX_CLINIC';
   archetype?: CampaignArchetypeId;
   seed?: number;
   vaultTab?: 'guidances' | 'precedents' | 'playbooks';
@@ -46,8 +47,12 @@ export function parseHashRoute(hashStr: string): AppRouteState {
   }
 
   if (root === 'sandbox') {
-    const simulator = segments[1] as SimulatorType | undefined;
-    return { tab: 'sandbox', caseId: 'C01', simulator };
+    const seg = segments[1];
+    if (seg === 'pmx_clinic' || seg === 'clinic') {
+      return { tab: 'sandbox', caseId: 'C01', sandboxMode: 'PMX_CLINIC' };
+    }
+    const simulator = seg as SimulatorType | undefined;
+    return { tab: 'sandbox', caseId: 'C01', simulator, sandboxMode: 'SIMULATORS' };
   }
 
   if (root === 'campaign' || root === 'war-room') {
@@ -83,6 +88,7 @@ export function buildHashUrl(state: Partial<AppRouteState> & { tab: NavTab }): s
       return state.act && state.act >= 1 && state.act <= 5 ? `#/case/${cid}/act${state.act}` : `#/case/${cid}`;
     }
     case 'sandbox':
+      if (state.sandboxMode === 'PMX_CLINIC') return '#/sandbox/pmx_clinic';
       return state.simulator ? `#/sandbox/${state.simulator}` : '#/sandbox';
     case 'campaign': {
       const qs = new URLSearchParams();

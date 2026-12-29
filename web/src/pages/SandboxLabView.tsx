@@ -75,13 +75,29 @@ const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
 
 export const SandboxLabView: React.FC<{
   initialSimulator?: SimulatorType;
+  initialMode?: 'SIMULATORS' | 'PMX_CLINIC';
+  completedClinicIds?: string[];
   onSelectSimulator?: (sim: SimulatorType) => void;
+  onModeChange?: (mode: 'SIMULATORS' | 'PMX_CLINIC') => void;
+  onCompleteClinicLab?: (labId: string) => void;
   onOpenCase: (caseId: string) => void;
-}> = ({ initialSimulator, onSelectSimulator, onOpenCase }) => {
-  const [labMode, setLabMode] = useState<'SIMULATORS' | 'PMX_CLINIC'>('SIMULATORS');
+}> = ({
+  initialSimulator,
+  initialMode = 'SIMULATORS',
+  completedClinicIds = [],
+  onSelectSimulator,
+  onModeChange,
+  onCompleteClinicLab,
+  onOpenCase,
+}) => {
+  const [labMode, setLabMode] = useState<'SIMULATORS' | 'PMX_CLINIC'>(initialMode);
   const [cat, setCat] = useState<SimCategory>('ALL');
   const [active, setActive] = useState<SimulatorType>(initialSimulator ?? 'fih_starting_dose_translator');
   const [copiedLink, setCopiedLink] = useState(false);
+
+  useEffect(() => {
+    setLabMode(initialMode);
+  }, [initialMode]);
 
   useEffect(() => {
     if (initialSimulator) {
@@ -89,6 +105,11 @@ export const SandboxLabView: React.FC<{
       setActive(initialSimulator);
     }
   }, [initialSimulator]);
+
+  const handleModeSwitch = (nextMode: 'SIMULATORS' | 'PMX_CLINIC') => {
+    setLabMode(nextMode);
+    onModeChange?.(nextMode);
+  };
 
   const handleChoose = (sim: SimulatorType) => {
     setActive(sim);
@@ -119,10 +140,12 @@ export const SandboxLabView: React.FC<{
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#dadce0] bg-[#f8f9fa] p-1">
+          <div className="inline-flex rounded-full border border-[#dadce0] bg-[#f8f9fa] p-1" role="tablist" aria-label="Sandbox Mode">
             <button
               type="button"
-              onClick={() => setLabMode('SIMULATORS')}
+              role="tab"
+              aria-selected={labMode === 'SIMULATORS'}
+              onClick={() => handleModeSwitch('SIMULATORS')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 labMode === 'SIMULATORS'
                   ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -134,7 +157,9 @@ export const SandboxLabView: React.FC<{
             </button>
             <button
               type="button"
-              onClick={() => setLabMode('PMX_CLINIC')}
+              role="tab"
+              aria-selected={labMode === 'PMX_CLINIC'}
+              onClick={() => handleModeSwitch('PMX_CLINIC')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 labMode === 'PMX_CLINIC'
                   ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -142,7 +167,7 @@ export const SandboxLabView: React.FC<{
               }`}
             >
               <Wrench className="h-3.5 w-3.5" />
-              NM-TRAN 脏数据 & NONMEM 排错工坊
+              NM-TRAN 脏数据 & NONMEM 排错工坊 ({completedClinicIds.length}/12)
             </button>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
@@ -153,7 +178,10 @@ export const SandboxLabView: React.FC<{
       </div>
 
       {labMode === 'PMX_CLINIC' ? (
-        <PmxClinicWorkbench />
+        <PmxClinicWorkbench
+          completedClinicIds={completedClinicIds}
+          onCompleteLab={onCompleteClinicLab}
+        />
       ) : (
         <>
 

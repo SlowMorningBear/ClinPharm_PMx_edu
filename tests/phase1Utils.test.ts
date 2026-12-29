@@ -8,6 +8,7 @@ import {
   getWrongDecisionItems,
   importLearningProfileJson,
   recordCampaignRun,
+  recordClinicLabCompleted,
   recordMainDecision,
   recordMiniDecision,
   toggleCaseCompleted,
@@ -27,7 +28,15 @@ describe('Phase 1 Hash Router & Learning Profile Utilities', () => {
       tab: 'sandbox',
       caseId: 'C01',
       simulator: 'mcp_mod_dose_finding',
+      sandboxMode: 'SIMULATORS',
     });
+
+    expect(parseHashRoute('#/sandbox/pmx_clinic')).toEqual({
+      tab: 'sandbox',
+      caseId: 'C01',
+      sandboxMode: 'PMX_CLINIC',
+    });
+    expect(buildHashUrl({ tab: 'sandbox', sandboxMode: 'PMX_CLINIC' })).toBe('#/sandbox/pmx_clinic');
 
     expect(parseHashRoute('#/campaign?archetype=CD3_TCE&seed=888123')).toEqual({
       tab: 'campaign',
@@ -77,9 +86,13 @@ describe('Phase 1 Hash Router & Learning Profile Utilities', () => {
     expect(radar).toHaveLength(6);
     expect(radar.find((d) => d.id === 'war_room_campaign')!.score).toBeGreaterThan(60);
 
+    p = recordClinicLabCompleted(p, 'LAB_D1_UNIT_DRIFT');
+    p = recordClinicLabCompleted(p, 'NM_01_ZERO_GRADIENT_ALAG');
+
     const roundTrip = importLearningProfileJson(exportLearningProfileJson(p));
     expect(roundTrip).not.toBeNull();
     expect(roundTrip!.completedCaseIds).toEqual(['C69']);
+    expect(roundTrip!.completedClinicIds).toEqual(['LAB_D1_UNIT_DRIFT', 'NM_01_ZERO_GRADIENT_ALAG']);
     expect(roundTrip!.campaignRuns).toHaveLength(1);
   });
 });

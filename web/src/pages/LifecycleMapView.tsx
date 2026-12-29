@@ -122,7 +122,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
         </div>
       </section>
 
-      {/* Google Cloud / Vertex AI-Style Elevated Feature Card for War Room v4.0 */}
+      {/* Google Cloud / Vertex AI-Style Elevated Feature Card for Campaign War Room */}
       <section className="rounded-[24px] border border-[#dadce0] border-l-4 border-l-[#1a73e8] bg-white p-6 shadow-m3-1 sm:p-7">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-3 lg:col-span-9">
