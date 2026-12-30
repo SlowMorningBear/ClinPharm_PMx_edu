@@ -4,6 +4,9 @@ import { DIRTY_DATA_LABS, NONMEM_CLINIC_CASES } from '../web/src/engine/pmxClini
 import numericalChecks from '../library/numericalChecks.json';
 import { buildEvidenceIndex } from '../library/evidence';
 import sourcePins from '../library/evidence/versions.json';
+import { assignments } from '../library/assignments/tasks';
+import { validateAssignments } from '../library/assignments/validate';
+import { CURRICULUM_TRACKS } from '../web/src/data/curriculumTracks';
 import { validateCourseArtifacts } from '../library/artifactDelivery';
 import { validateLibraryStructure } from '../library/validation';
 import {
@@ -78,6 +81,7 @@ function main() {
   errors.push(...structure.errors);
   for (const warning of structure.warnings) console.warn(warning);
   errors.push(...validateCourseArtifacts(cases));
+  errors.push(...validateAssignments(assignments, cases, CURRICULUM_TRACKS));
   const exercises = cases.flatMap(c => c.act3Quantitative.guidedExperimentsZh);
   const taskIds = new Set(exercises.map(e => e.task.id));
   if (taskIds.size !== exercises.length) errors.push('Duplicate guided exercise IDs');
