@@ -513,6 +513,7 @@ export interface MabBridgeResult {
   ratioCavgPct: number;
   ratioCtroughPct: number;
   ratioCmaxPct: number;
+  matches: { cavg: boolean; ctrough: boolean; cmax: boolean };
   passesExposureMatch: boolean;
   series: Array<{
     day: number;
@@ -522,6 +523,11 @@ export interface MabBridgeResult {
 }
 
 export function simulateMabRegimenBridge(input: MabBridgeInput): MabBridgeResult {
+  const positive = [input.refDose_mg, input.testDose_mg, input.refInterval_days, input.testInterval_days,
+    input.bodyWeight_kg, input.clRef_Lday, input.v1Ref_L, input.v2Ref_L];
+  if (!positive.every((x) => Number.isFinite(x) && x > 0) || !Number.isFinite(input.q_Lday) || input.q_Lday < 0) {
+    throw new RangeError('Periodic mAb model requires finite positive doses, intervals, weight, clearance and volumes, and nonnegative Q');
+  }
   // Allometric body weight scaling relative to 75 kg reference
   const wtRatio = input.bodyWeight_kg / 75;
   const cl = input.clRef_Lday * Math.pow(wtRatio, 0.6); // Typical mAb PopPK exponent ~0.5-0.75
@@ -533,81 +539,67 @@ export function simulateMabRegimenBridge(input: MabBridgeInput): MabBridgeResult
   const k12 = q / v1;
   const k21 = q / v2;
 
-  const dt = 0.25; // days (6 hr)
-  const totalDays = 168; // 24 weeks (4 full Q6W cycles, 8 full Q3W cycles -> steady state)
-  const steps = Math.round(totalDays / dt);
+  // Central response to a unit bolus is a mixture of two exponential modes.
+  // Use the product of roots for the slow rate to avoid cancellation at low CL.
+  const alpha = (k10 + k12 + k21 + Math.sqrt((k10 + k12 - k21) ** 2 + 4 * k12 * k21)) / 2;
+  const beta = k10 * k21 / alpha;
+  const modes = q === 0
+    ? [{ rate: k10, weight: 1 }]
+    : [
+        { rate: alpha, weight: (alpha - k21) / (alpha - beta) },
+        { rate: beta, weight: (k21 - beta) / (alpha - beta) },
+      ];
 
-  const sim2Cmt = (dose_mg: number, interval_days: number) => {
-    let a1 = 0;
-    let a2 = 0;
-    const conc: number[] = [];
-    const intervalSteps = Math.round(interval_days / dt);
+  const totalDays = 168;
+  const sim2Cmt = (dose: number, tau: number) => {
+    const jump = dose / v1; // mg/L = µg/mL
+    // At periodic steady state, sum all preceding doses at ages τ, 2τ, ...
+    // The full-cycle mass balance is CL × AUCτ = dose.
+    const trough = jump * modes.reduce((sum, m) => sum + m.weight / Math.expm1(m.rate * tau), 0);
+    const peak = trough + jump;
+    const average = dose / (cl * tau);
 
-    const deriv = (x1: number, x2: number) => {
-      const dx1 = -(k10 + k12) * x1 + k21 * x2;
-      const dx2 = k12 * x1 - k21 * x2;
-      return [dx1, dx2] as const;
+    // Keep the 24-week chart finite. Doses start at day zero and stop before
+    // the chart endpoint, even when day 168 is an exact multiple of τ.
+    const atDay = (day: number) => {
+      const count = Math.min(Math.floor(day / tau) + 1, Math.ceil(totalDays / tau));
+      const age = day - (count - 1) * tau;
+      return jump * modes.reduce((sum, m) => {
+        const factor = Math.expm1(-count * m.rate * tau) / Math.expm1(-m.rate * tau);
+        return sum + m.weight * Math.exp(-m.rate * age) * factor;
+      }, 0);
     };
-
-    for (let s = 0; s <= steps; s++) {
-      if (s % intervalSteps === 0 && s < steps) {
-        a1 += dose_mg;
-      }
-      conc.push(a1 / v1); // mg/L = ug/mL
-      const [k1_1, k1_2] = deriv(a1, a2);
-      const [k2_1, k2_2] = deriv(a1 + 0.5 * dt * k1_1, a2 + 0.5 * dt * k1_2);
-      const [k3_1, k3_2] = deriv(a1 + 0.5 * dt * k2_1, a2 + 0.5 * dt * k2_2);
-      const [k4_1, k4_2] = deriv(a1 + dt * k3_1, a2 + dt * k3_2);
-      a1 += (dt / 6) * (k1_1 + 2 * k2_1 + 2 * k3_1 + k4_1);
-      a2 += (dt / 6) * (k1_2 + 2 * k2_2 + 2 * k3_2 + k4_2);
-    }
-
-    // Extract last interval metrics (steady state)
-    const startIdx = steps - intervalSteps;
-    let cmax = 0;
-    let ctrough = Infinity;
-    let auc = 0;
-    for (let s = startIdx; s <= steps; s++) {
-      cmax = Math.max(cmax, conc[s]);
-      ctrough = Math.min(ctrough, conc[s]);
-      if (s < steps) {
-        auc += 0.5 * (conc[s] + conc[s + 1]) * dt;
-      }
-    }
-    const cavg = auc / interval_days;
-    return {
-      conc,
-      metrics: {
-        cmaxSs_ugMl: Number(cmax.toFixed(2)),
-        ctroughSs_ugMl: Number(ctrough.toFixed(2)),
-        cavgSs_ugMl: Number(cavg.toFixed(2)),
-      },
-    };
+    return { peak, trough, average, atDay };
   };
 
-  const refSim = sim2Cmt(input.refDose_mg, input.refInterval_days);
-  const testSim = sim2Cmt(input.testDose_mg, input.testInterval_days);
+  const ref = sim2Cmt(input.refDose_mg, input.refInterval_days);
+  const test = sim2Cmt(input.testDose_mg, input.testInterval_days);
+  const ratioCavgPct = 100 * (input.testDose_mg * input.refInterval_days) / (input.refDose_mg * input.testInterval_days);
+  const ratioCtroughPct = 100 * test.trough / ref.trough;
+  const ratioCmaxPct = 100 * test.peak / ref.peak;
 
-  const ratioCavgPct = (testSim.metrics.cavgSs_ugMl / refSim.metrics.cavgSs_ugMl) * 100;
-  const ratioCtroughPct = (testSim.metrics.ctroughSs_ugMl / refSim.metrics.ctroughSs_ugMl) * 100;
-  const ratioCmaxPct = (testSim.metrics.cmaxSs_ugMl / refSim.metrics.cmaxSs_ugMl) * 100;
-
-  // Exposure-matching heuristics (FDA pembrolizumab precedent: Cavg ~100%, Ctrough >= 75% of ref or above 2 mg/kg threshold, Cmax < 250% of ref / below 10 mg/kg Q2W ceiling)
-  const passesExposureMatch =
-    ratioCavgPct >= 80 && ratioCavgPct <= 125 && ratioCtroughPct >= 75 && ratioCmaxPct <= 220;
-
-  const series: MabBridgeResult['series'] = [];
-  for (let s = 0; s <= steps; s += 4) {
-    series.push({
-      day: Number((s * dt).toFixed(1)),
-      refConc_ugMl: Number(refSim.conc[s].toFixed(2)),
-      testConc_ugMl: Number(testSim.conc[s].toFixed(2)),
-    });
-  }
+  // Illustrative cutoffs for this exercise. Compare before display rounding.
+  const matches = {
+    cavg: ratioCavgPct >= 80 && ratioCavgPct <= 125,
+    ctrough: ratioCtroughPct >= 75,
+    cmax: ratioCmaxPct <= 220,
+  };
+  const passesExposureMatch = matches.cavg && matches.ctrough && matches.cmax;
+  const series = Array.from({ length: totalDays + 1 }, (_, day) => ({
+    day,
+    refConc_ugMl: Number(ref.atDay(day).toFixed(2)),
+    testConc_ugMl: Number(test.atDay(day).toFixed(2)),
+  }));
+  const metrics = (arm: typeof ref): MabBridgeMetrics => ({
+    cmaxSs_ugMl: Number(arm.peak.toFixed(2)),
+    ctroughSs_ugMl: Number(arm.trough.toFixed(2)),
+    cavgSs_ugMl: Number(arm.average.toFixed(2)),
+  });
 
   return {
-    ref: refSim.metrics,
-    test: testSim.metrics,
+    ref: metrics(ref),
+    test: metrics(test),
+    matches,
     ratioCavgPct: Number(ratioCavgPct.toFixed(1)),
     ratioCtroughPct: Number(ratioCtroughPct.toFixed(1)),
     ratioCmaxPct: Number(ratioCmaxPct.toFixed(1)),

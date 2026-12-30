@@ -123,6 +123,9 @@ export const LaiFlipFlopSimulator: React.FC = () => {
     nDosesBeforeStop: 4,
   }));
   const res = useMemo(() => simulateLaiFlipFlopTail(inp), [inp]);
+  const rateLabel = inp.absorptionHalfLife_days === inp.eliminationHalfLife_days
+    ? '吸收与消除等速'
+    : res.isFlipFlop ? 'Flip-Flop (由吸收限速)' : '常规消除限速';
 
   return (
     <div className="space-y-4">
@@ -131,16 +134,16 @@ export const LaiFlipFlopSimulator: React.FC = () => {
           <Slider label="长效肌注剂量 (Q8W)" value={inp.dose_mg} min={300} max={900} step={50} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
           <Slider label="储库慢释放半衰期 t1/2,abs" value={inp.absorptionHalfLife_days} min={10} max={90} step={5} unit="天" onChange={(v) => setInp((p) => ({ ...p, absorptionHalfLife_days: v }))} />
           <Slider label="真实系统消除半衰期 t1/2,el" value={inp.eliminationHalfLife_days} min={1} max={15} step={1} unit="天" onChange={(v) => setInp((p) => ({ ...p, eliminationHalfLife_days: v }))} />
-          <Slider label="蛋白校正 PA-IC90" value={inp.paIc90_ngMl} min={50} max={400} step={20} unit="ng/mL" onChange={(v) => setInp((p) => ({ ...p, paIc90_ngMl: v }))} />
+          <Slider label="蛋白校正 PA-IC90" value={inp.paIc90_ngMl} min={50} max={400} step={1} unit="ng/mL" onChange={(v) => setInp((p) => ({ ...p, paIc90_ngMl: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
-            <KpiCard label="表观终末半衰期" value={`${res.apparentHalfLife_days} 天`} tone="indigo" sub={res.isFlipFlop ? 'Flip-Flop (由吸收限速)' : '常规消除限速'} />
-            <KpiCard label="稳态谷浓度" value={`${res.steadyStateTrough_ngMl} ng/mL`} tone="emerald" sub={`目标 ≥ 4×IC90 (${4 * inp.paIc90_ngMl})`} />
-            <KpiCard label="停药耐药长尾窗口" value={`${res.daysInResistanceTail} 天`} tone={res.daysInResistanceTail > 90 ? 'rose' : 'amber'} sub="需口服桥接防耐药突变" />
+            <KpiCard label="表观终末半衰期" value={`${res.apparentHalfLife_days} 天`} tone="indigo" sub={rateLabel} />
+            <KpiCard label="末次给药前浓度" value={`${res.preLastDose_ngMl} ng/mL`} tone="indigo" sub={`4×PA-IC90 = ${4 * inp.paIc90_ngMl} ng/mL`} />
+            <KpiCard label="停药后模拟长尾窗口" value={`${res.daysInResistanceTail} 天`} tone="amber" sub="300 天内处于 [0.5, 4) × PA-IC90 的天数" />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-1 text-xs font-semibold text-slate-700">长效注射 Q8W×4 后停药：Flip-Flop 长尾曲线 vs 4×PA-IC90 保护窗</div>
+            <div className="mb-1 text-xs font-semibold text-slate-700">长效注射 Q8W×{inp.nDosesBeforeStop} 后停药（第 {inp.nDosesBeforeStop * 56} 天起不再给药）</div>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={res.series}>
@@ -150,8 +153,8 @@ export const LaiFlipFlopSimulator: React.FC = () => {
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Line type="monotone" dataKey="conc_ngMl" name="血浆浓度 (ng/mL)" stroke="#0284c7" strokeWidth={2.4} dot={false} />
-                  <Line type="monotone" dataKey="target4xIc90" name="4×PA-IC90 有效阈值" stroke="#059669" strokeDasharray="4 4" dot={false} />
-                  <Line type="monotone" dataKey="ic90" name="1×PA-IC90 耐药下界" stroke="#dc2626" strokeDasharray="3 3" dot={false} />
+                  <Line type="monotone" dataKey="target4xIc90" name="4×PA-IC90 模拟上界" stroke="#059669" strokeDasharray="4 4" dot={false} />
+                  <Line type="monotone" dataKey="halfIc90" name="0.5×PA-IC90 模拟下界" stroke="#dc2626" strokeDasharray="3 3" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

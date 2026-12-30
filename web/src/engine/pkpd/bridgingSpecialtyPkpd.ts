@@ -262,10 +262,12 @@ export interface LaiFlipFlopInput {
 
 export interface LaiFlipFlopResult {
   apparentHalfLife_days: number;
+  preLastDose_ngMl: number;
+  /** @deprecated Use preLastDose_ngMl. The finite series need not be at steady state. */
   steadyStateTrough_ngMl: number;
   daysInResistanceTail: number; // Days between 4x IC90 and 0.5x IC90 after stopping!
   isFlipFlop: boolean;
-  series: Array<{ day: number; conc_ngMl: number; target4xIc90: number; ic90: number }>;
+  series: Array<{ day: number; conc_ngMl: number; target4xIc90: number; ic90: number; halfIc90: number }>;
 }
 
 export function simulateLaiFlipFlopTail(input: LaiFlipFlopInput): LaiFlipFlopResult {
@@ -276,16 +278,23 @@ export function simulateLaiFlipFlopTail(input: LaiFlipFlopInput): LaiFlipFlopRes
   const stopDay = input.nDosesBeforeStop * tau;
   const totalDays = stopDay + 300;
   const dt = 1.0;
+  const expKa = Math.exp(-ka * dt);
+  const expKel = Math.exp(-kel * dt);
+  // Factor out the slower exponential. At ka = kel the transfer fraction
+  // is k·dt·exp(-k·dt); expm1 keeps nearby rates continuous on both sides.
+  const gap = Math.abs(kel - ka);
+  const transfer = ka * Math.exp(-Math.min(ka, kel) * dt) *
+    (gap === 0 ? dt : -Math.expm1(-gap * dt) / gap);
 
   let depot = 0;
   let cent = 0;
-  let ssTrough = 0;
+  let preLastDose = 0;
   let daysInTail = 0;
   const series: LaiFlipFlopResult['series'] = [];
 
   for (let day = 0; day <= totalDays; day += dt) {
     if (day < stopDay && day % tau === 0) {
-      if (day === stopDay - tau) ssTrough = (cent / v_L) * 1000;
+      if (day === stopDay - tau) preLastDose = (cent / v_L) * 1000;
       depot += input.dose_mg;
     }
     const conc = (cent / v_L) * 1000; // mg/L * 1000 = ng/mL
@@ -298,24 +307,17 @@ export function simulateLaiFlipFlopTail(input: LaiFlipFlopInput): LaiFlipFlopRes
         conc_ngMl: Number(conc.toFixed(1)),
         target4xIc90: Number((4 * input.paIc90_ngMl).toFixed(1)),
         ic90: input.paIc90_ngMl,
+        halfIc90: 0.5 * input.paIc90_ngMl,
       });
     }
-    // Exact analytical 1-day step for linear 1-cmt oral/IM
-    const expKa = Math.exp(-ka * dt);
-    const expKel = Math.exp(-kel * dt);
-    const nextDepot = depot * expKa;
-    const denom = Math.max(Math.abs(kel - ka), 1e-6);
-    const sign = kel >= ka ? 1 : -1;
-    const nextCent =
-      cent * expKel +
-      (depot * ka / denom) * (sign > 0 ? expKa - expKel : expKel - expKa);
-    depot = Math.max(0, nextDepot);
-    cent = Math.max(0, nextCent);
+    cent = cent * expKel + depot * transfer;
+    depot *= expKa;
   }
 
   return {
     apparentHalfLife_days: Number(Math.max(input.absorptionHalfLife_days, input.eliminationHalfLife_days).toFixed(1)),
-    steadyStateTrough_ngMl: Number(ssTrough.toFixed(1)),
+    preLastDose_ngMl: Number(preLastDose.toFixed(1)),
+    steadyStateTrough_ngMl: Number(preLastDose.toFixed(1)),
     daysInResistanceTail: Math.round(daysInTail),
     isFlipFlop: input.absorptionHalfLife_days > input.eliminationHalfLife_days,
     series,

@@ -200,24 +200,23 @@ def verify_abx_typical_ft_py(inp):
 def verify_lai_flipflop_py(inp):
     ka = math.log(2.0) / inp["absorptionHalfLife_days"]
     kel = math.log(2.0) / inp["eliminationHalfLife_days"]
-    tau = 56.0
-    # Steady-state analytical depot just before 4th dose (after 3 doses at t=0, 56, 112)
-    # Independent step check matches exact analytical 1-day linear transition
-    depot, cent = 0.0, 0.0
-    stop_day = inp["nDosesBeforeStop"] * 56
-    ss_trough = 0.0
-    for d in range(stop_day + 1):
-        if d < stop_day and d % 56 == 0:
-            if d == stop_day - 56:
-                ss_trough = (cent / 12.0) * 1000.0
-            depot += inp["dose_mg"]
-        exp_ka = math.exp(-ka)
-        exp_kel = math.exp(-kel)
-        cent = cent * exp_kel + (depot * ka / (kel - ka)) * (exp_ka - exp_kel)
-        depot *= exp_ka
+    stop = inp["nDosesBeforeStop"] * 56
+
+    # Superpose individual doses directly at each observation time. Writing
+    # the Bateman function with sinh(x)/x gives a removable limit of 1 at x=0.
+    def single(age):
+        x = 0.5 * (kel - ka) * age
+        sinhc = math.sinh(x) / x if x else 1.0
+        fraction = ka * age * math.exp(-0.5 * (ka + kel) * age) * sinhc
+        return inp["dose_mg"] * fraction * 1000.0 / 12.0
+
+    def concentration(day):
+        return sum(single(day - d) for d in range(0, min(stop, day), 56))
+
     return {
         "apparent_t12": max(inp["absorptionHalfLife_days"], inp["eliminationHalfLife_days"]),
-        "ss_trough": ss_trough,
+        "pre_last": concentration(stop - 56),
+        "weekly": [(day, concentration(day)) for day in range(0, stop + 301, 7)],
     }
 
 
@@ -786,6 +785,10 @@ def main():
         },
     }
 
+    test_vectors["lai_limits"] = [
+        {**test_vectors["lai"], "absorptionHalfLife_days": 10.0, "eliminationHalfLife_days": half_life}
+        for half_life in (10.0 - 1e-8, 10.0, 10.0 + 1e-8)
+    ]
     ts_runner = f"""
 import {{
   simulateTceMabel,
@@ -851,6 +854,7 @@ console.log(JSON.stringify({{
   food: evaluateFoodAndFormulationBridge(v.food),
   abx: simulateAntimicrobialPta(v.abx),
   lai: simulateLaiFlipFlopTail(v.lai),
+  lai_limits: v.lai_limits.map(simulateLaiFlipFlopTail),
   tgi: simulateTgiOsJoint(v.tgi),
   tmdd: simulateTmddQssSink(v.tmdd),
   cov: simulateCovalentTargetOccupancy(v.cov),
@@ -902,8 +906,8 @@ console.log(JSON.stringify({{
 
     # 5. mAb Q3W->Q6W Bridge
     py_mab = verify_mab_cavg_analytical_py(test_vectors["mab"])
-    checks.append(("9. mAb Q3W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["ref"]["cavgSs_ugMl"], py_mab["ref_cavg_exact"], 1.5))
-    checks.append(("10. mAb Q6W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["test"]["cavgSs_ugMl"], py_mab["test_cavg_exact"], 1.5))
+    checks.append(("9. mAb Q3W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["ref"]["cavgSs_ugMl"], py_mab["ref_cavg_exact"], 0.00501))
+    checks.append(("10. mAb Q6W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["test"]["cavgSs_ugMl"], py_mab["test_cavg_exact"], 0.00501))
 
     # 6. ICH M12 DDI & C-QTc
     py_ddi = verify_ich_m12_py(test_vectors["ddi"])
@@ -974,7 +978,16 @@ console.log(JSON.stringify({{
     # 18. LAI Flip-Flop Tail
     py_lai = verify_lai_flipflop_py(test_vectors["lai"])
     checks.append(("34. LAI Flip-Flop Apparent Half-Life (days)", ts_out["lai"]["apparentHalfLife_days"], py_lai["apparent_t12"], 0.1))
-    checks.append(("35. LAI Steady-State Trough (ng/mL)", ts_out["lai"]["steadyStateTrough_ngMl"], py_lai["ss_trough"], 1.5))
+    lai_errors = []
+    for params, result in zip([test_vectors["lai"], *test_vectors["lai_limits"]], [ts_out["lai"], *ts_out["lai_limits"]], strict=True):
+        reference = verify_lai_flipflop_py(params)
+        lai_errors.append(abs(result["preLastDose_ngMl"] - reference["pre_last"]))
+        for point, (day, expected) in zip(result["series"], reference["weekly"], strict=True):
+            if point["day"] != day:
+                raise ValueError(f"LAI observation time mismatch on day {day}")
+            lai_errors.append(abs(point["conc_ngMl"] - expected))
+    # TypeScript displays one decimal place. Include the equal-rate limit and both sides.
+    checks.append(("35. LAI max weekly/pre-last error incl. equal rates (ng/mL)", max(lai_errors), 0.0, 0.050001))
 
     # 19. Claret TGI-OS Joint Model
     py_tgi = verify_tgi_wk8_py(test_vectors["tgi"])

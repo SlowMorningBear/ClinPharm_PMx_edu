@@ -18,6 +18,7 @@ import {
   ZAxis,
 } from 'recharts';
 import {
+  BASE_POPPK_GOF,
   evaluatePopPkGofDiagnostics,
   simulateJointBiomarkerSurvival,
   simulateLocalPbbmIvptVbe,
@@ -78,14 +79,7 @@ const MetricTile: React.FC<{
 // ============================================================================
 export const PopPkGofDiagnosticsSimulator: React.FC = () => {
   const p = useSimulatorPreset();
-  const [spec, setSpec] = useState<PopPkGofInput>(() =>
-    p.merge({
-      structuralModel: 'ONE_CMT',
-      absorptionModel: 'FIRST_ORDER',
-      residualModel: 'ADDITIVE',
-      subpopModel: 'UNIMODAL',
-    } as PopPkGofInput)
-  );
+  const [spec, setSpec] = useState<PopPkGofInput>(() => p.merge(BASE_POPPK_GOF));
 
   const res = useMemo(() => evaluatePopPkGofDiagnostics(spec), [spec]);
 
@@ -93,7 +87,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
     <div className="space-y-5">
       <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
         <div className="text-xs font-bold text-slate-900">
-          交互式 PopPK 结构与残差排错台（依次排查 4 项典型模型误设，亲手消灭“微笑曲线”、残差“喇叭口”与双峰 η！）
+          交互式 PopPK 结构与残差排错台 · 切换模型假设，比较同一批模拟观测上的残差与目标函数。
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <TogglePair
@@ -135,6 +129,10 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
         </div>
       </div>
 
+      <p className="text-xs leading-relaxed text-slate-600">
+        基准 OFV {res.baseOfv}（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数，
+        ΔOFV 先按原值相减再保留一位小数。本练习使用预设参数，未拟合群体模型，差值仅用于演示。
+      </p>
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
           label="OFV / ΔOFV（当前减基准）"
@@ -152,8 +150,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
           tone={res.iwresFunnelRatio < 1.6 ? 'good' : 'bad'}
         />
         <MetricTile
-          label="η_CL 双峰混合与 κ"
-          value={`${res.etaBimodalDetected ? '双峰告警!' : '单峰达标'} · κ=${res.conditionNumber}`}
+          label="η_CL 提示与条件数 κ（规则示意）"
+          value={`${res.etaBimodalDetected ? '提示检查双峰' : '已设混合模型'} · κ=${res.conditionNumber}`}
           tone={!res.etaBimodalDetected ? 'good' : 'bad'}
         />
       </div>

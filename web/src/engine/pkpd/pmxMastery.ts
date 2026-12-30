@@ -447,8 +447,16 @@ export interface PopPkGofInput {
   subpopModel: 'UNIMODAL' | 'MIXTURE_PM';
 }
 
+export const BASE_POPPK_GOF: PopPkGofInput = {
+  structuralModel: 'ONE_CMT',
+  absorptionModel: 'FIRST_ORDER',
+  residualModel: 'ADDITIVE',
+  subpopModel: 'UNIMODAL',
+};
+
 export interface PopPkGofResult {
   ofv: number;
+  baseOfv: number;
   deltaOfvVsBase: number;
   aic: number;
   conditionNumber: number;
@@ -493,10 +501,10 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
     return Math.max(0.2, (c1 + c2) * 100);
   };
 
-  const predConc = (t: number, clMult: number) => {
-    const te = input.absorptionModel === 'ALAG_TRANSIT' ? Math.max(0, t - 0.8) : t;
+  const predConc = (model: PopPkGofInput, t: number, clMult: number) => {
+    const te = model.absorptionModel === 'ALAG_TRANSIT' ? Math.max(0, t - 0.8) : t;
     if (te <= 0) return 0.25;
-    if (input.structuralModel === 'TWO_CMT') {
+    if (model.structuralModel === 'TWO_CMT') {
       const ka = 1.4;
       const a = 0.38 * Math.pow(clMult, 0.45);
       const b = 0.055 * clMult;
@@ -510,8 +518,20 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
     return Math.max(0.2, 2.95 * (ka1 / (ka1 - k1)) * (Math.exp(-k1 * te) - Math.exp(-ka1 * te)) * 100);
   };
 
+  // Conditional Gaussian score, omitting the common log(2π) term. Both
+  // specifications see exactly the same generated observation, including its floor.
+  const score = (model: PopPkGofInput, t: number, clMult: number, dv: number) => {
+    const ipred = predConc(model, t, clMult);
+    const sdRes = model.residualModel === 'PROPORTIONAL_COMBINED'
+      ? Math.sqrt((0.12 * ipred) ** 2 + 0.5 ** 2)
+      : 18.0;
+    const iwres = (dv - ipred) / sdRes;
+    return { ipred, sdRes, iwres, contribution: Math.log(sdRes * sdRes) + iwres * iwres };
+  };
+
   const nSubj = 40;
   let ofv = 0;
+  let baseOfv = 0;
   const cwresMid: number[] = [];
   const cwresTail: number[] = [];
   const iwresLow: number[] = [];
@@ -523,25 +543,24 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
     const isPm = s < 6; // 15% CYP2D6 Poor Metabolizer subpopulation!
     const baseEta = randn() * 0.20;
     const trueClMult = (isPm ? 0.36 : 1.0) * Math.exp(baseEta);
-    // Estimated individual eta under Unimodal vs $MIX
-    const estEta = input.subpopModel === 'MIXTURE_PM' ? baseEta : (isPm ? Math.log(0.36) + baseEta : baseEta + 0.08);
-    etaSamples.push(estEta);
-    const predClMult = input.subpopModel === 'MIXTURE_PM' ? trueClMult : Math.exp(estEta * 0.82);
+    const individual = (model: PopPkGofInput) => {
+      if (model.subpopModel === 'MIXTURE_PM') return { eta: baseEta, clMult: trueClMult };
+      const eta = isPm ? Math.log(0.36) + baseEta : baseEta + 0.08;
+      return { eta, clMult: Math.exp(eta * 0.82) };
+    };
+    const current = individual(input);
+    const baseline = individual(BASE_POPPK_GOF);
+    etaSamples.push(current.eta);
 
     for (const t of times) {
       const yTrue = trueConc(t, trueClMult);
       const trueSd = Math.sqrt((0.12 * yTrue) ** 2 + 0.5 ** 2);
       const dv = Math.max(0.15, yTrue + randn() * trueSd);
-      const ipred = predConc(t, predClMult);
-      const predPop = predConc(t, input.subpopModel === 'MIXTURE_PM' && isPm ? 0.36 : 1.0);
-      const sdRes =
-        input.residualModel === 'PROPORTIONAL_COMBINED'
-          ? Math.sqrt((0.12 * ipred) ** 2 + 0.5 ** 2)
-          : 18.0; // Fixed additive SD causes huge |IWRES| funnel at high IPRED and tiny at low IPRED!
-
-      const iwres = (dv - ipred) / sdRes;
+      const { ipred, sdRes, iwres, contribution } = score(input, t, current.clMult, dv);
+      const predPop = predConc(input, t, input.subpopModel === 'MIXTURE_PM' && isPm ? 0.36 : 1.0);
       const cwres = (dv - predPop) / Math.sqrt(sdRes ** 2 + (0.22 * predPop) ** 2);
-      ofv += Math.log(sdRes * sdRes) + iwres * iwres;
+      ofv += contribution;
+      baseOfv += score(BASE_POPPK_GOF, t, baseline.clMult, dv).contribution;
 
       if (t === 6.0) cwresMid.push(cwres);
       if (t === 24.0) cwresTail.push(cwres);
@@ -559,7 +578,7 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
     }
   }
 
-  // Baseline reference OFV (all 4 misspecified)
+  // Parameter counts and condition number are teaching heuristics.
   const nParams =
     3 +
     (input.structuralModel === 'TWO_CMT' ? 2 : 0) +
@@ -586,15 +605,13 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
     return { bin: `${lo.toFixed(1)}`, count: cnt };
   });
 
-  // Base OFV (ONE_CMT + FIRST_ORDER + ADDITIVE + UNIMODAL) reference constant for exact ΔOFV
-  const baseRefOfv = 1995.0;
   const allDiagnosticsClean =
     input.structuralModel === 'TWO_CMT' &&
     input.absorptionModel === 'ALAG_TRANSIT' &&
     input.residualModel === 'PROPORTIONAL_COMBINED' &&
     input.subpopModel === 'MIXTURE_PM';
 
-  // Full Fixed Effect Model (FFEM) Forest Plot: distinguishes statistical p<0.001 from [0.80, 1.25] clinical relevance!
+  // Fixed illustrative rows, independent of the GOF simulation above.
   const ffemForestRows = [
     { covariate: 'CYP2D6 PM ($MIX Subpop)', gmr: 2.78, ciLow: 2.38, ciHigh: 3.24, pValue: '<0.0001', clinicallyRelevant: true },
     { covariate: 'Body Weight 50 kg (vs 75 kg)', gmr: 1.34, ciLow: 1.24, ciHigh: 1.45, pValue: '<0.0001', clinicallyRelevant: true },
@@ -606,7 +623,8 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
 
   return {
     ofv: Number(ofv.toFixed(1)),
-    deltaOfvVsBase: Number((ofv - baseRefOfv).toFixed(1)),
+    baseOfv: Number(baseOfv.toFixed(1)),
+    deltaOfvVsBase: Number((ofv - baseOfv).toFixed(1)),
     aic: Number(aic.toFixed(1)),
     conditionNumber,
     cwresSmileBias,
