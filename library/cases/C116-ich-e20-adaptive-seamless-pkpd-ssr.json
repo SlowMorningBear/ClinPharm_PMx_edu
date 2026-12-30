@@ -271,7 +271,7 @@
         "issueId": "C116-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2019 自适应终稿与 ICH E20（2025 草案）核心统计学警示：当 Stage 1 从多个剂量中「择优挑选表现最好的臂」进入 Stage 2 时，Stage 1 的随机高估（Winner's Curse）会直接导致总体疗效点估计正向偏倚！",
         "titleZh": "无缝选量后出现「赢家诅咒（Winner's Curse）」：Stage 1 胜出臂疗效点估计系统性虚高 18%，如何校正 USPI 临床疗效数字？",
         "titleEn": "Winner's Curse Selection Bias in Seamless Phase 2/3 Inflates Naive Pooled Efficacy Estimate by 18%",
@@ -318,7 +318,7 @@
         "issueId": "C116-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH E20（2025 草案）与 FDA 临床药理实践：无缝试验期间若不停顿入组，期中分析截断时已入组但尚未走到 Week 12 的「流水线患者（Overrunning Patients）」处理不当会破坏 Stage 1 与 Stage 2 的独立性！",
         "titleZh": "期中不停顿入组产生 48 例「流水线患者（Overrunning）」——归入 Stage 1 还是 Stage 2 才不会破坏 CHW 独立性？",
         "titleEn": "48 Overrunning Patients Enrolled During Interim Window — Stage Assignment Rules to Preserve CHW Independence",
@@ -366,7 +366,7 @@
         "issueId": "C116-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2019 自适应终稿指南与 ICH E20 对「盲态样本量重估（Blinded SSR）」零 I 类错误膨胀优势的高度推荐。",
         "titleZh": "期中尚未揭盲就发现合并总方差竟比历史文献高出 40%——应直接触发非盲 SSR 还是先跑盲态方差 SSR？",
         "titleEn": "Blinded Pooled Variance Exceeds Assumption by 40% Mid-Trial — Blinded SSR vs Unblinded SSR?",
@@ -466,7 +466,7 @@
         "clinicalBurdenReducedZh": "提前锁定最优样本量、权重与有望区边界，免除单独 Phase 2b 停摆并一次通过 FDA 自适应审评",
         "dataInputsAndAssumptionsZh": "核心模型工具：20,000-Run Adaptive CTS Framework（涵盖 Null、Linear、Emax、Sigmoid-Emax、Umbrella 与方差膨胀场景）；关键输出：max FWER (0.0248)、选量命中率 (89%)、MUE 残余偏倚 (<2%) 与总体把握度 (≥88%)。",
         "ichM15CredibilityRiskZh": "极高监管影响（直接支撑 ICH E20 核心审评包），必须完整交付可复现 R 代码、随机种子与全场景操作特征表。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -474,7 +474,7 @@
         "clinicalBurdenReducedZh": "在不扩大 Stage 1 样本量的前提下，大幅降低因 Week 12 临床噪声误选次优剂量导致三期失败的风险",
         "dataInputsAndAssumptionsZh": "核心模型工具：Longitudinal Joint PK-PD Biomarker & Clinical Score Model；关键输出：早期生物标志物对 Week 16 终点的贝叶斯预测分布与各臂综合临床效用排序。",
         "ichM15CredibilityRiskZh": "中高监管影响，需以 Phase 1b 实测生物标志物-临床相关性校验，且严格限定仅辅助选量、不替代主终点假设检验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -488,7 +488,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your seamless Phase 2/3 trial combines multi-arm dose selection at Stage 1 with an unblinded Sample Size Re-Estimation in Stage 2. Demonstrate rigorously per ICH E20 that familywise Type I error is controlled at <=0.025 across all null configurations and explain how operational bias from SSR execution is prevented.",
         "reviewerConcernZh": "FDA 生物统计审评员核查双重自适应叠加下的 FWER 绝对防线，以及防止临床医生和申办方察觉「扩样」反向泄密。",
         "rebuttalStrategyZh": "呈递三大硬核保证：① 封闭检验族交集假设均采用固定先验权重（w1 = 0.393）的 Cui-Hung-Wang 逆正态组合统计量，20,000 次全空假设及部分空假设 CTS 验证最大 FWER = 0.0248（≤0.025）；② 仅允许独立 iDMC 与非盲 IRT 供应商执行有望区 SSR，申办方全员与临床中心对是否触发 SSR 及精确扩容量保持绝对盲态，且提前备足最大扩容量盲态药盒杜绝供药异动泄密；③ 事前写死中位无偏估计量（MUE）校正选量偏倚。",
@@ -496,7 +496,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "EMA requires reassurance that Phase 2 dose-finding data used for dose selection are not over-represented in the confirmatory primary analysis and that Stage 2 alone demonstrates persuasive standalone clinical benefit.",
         "reviewerConcernZh": "EMA CHMP 历史上对推断性无缝 Phase 2/3 比 FDA 略更审慎，极看重 Stage 2 独立数据的说服力以及 Stage 1 权重不过高。",
         "rebuttalStrategyZh": "展示事前设定的固定权重 w1 = 0.393（Stage 2 占主体 >60% 信息权重），且在 SAP 中明确将「Stage 2 独立点估计与趋势一致性」设为关键次要/敏感性检查；同时提交完整 MUE 校正估计与 Stage 1/2 异质性检验（Breslow-Day / Z1 vs Z2 一致性），充分证明两阶段人群同质且 Stage 2 自身极具说服力。",
@@ -513,7 +513,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "IMM-116-ADAPT-301: ICH E20 Inferentially Seamless Phase 2/3 Adaptive Trial With PK/PD-MCP-Mod Dose Selection & Promising Zone SSR",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "在一项无缝两阶段确证性试验中，于 Stage 1 精准锁定最佳获益-风险剂量并无缝续接 Stage 2 完成注册确证与把握度自适应保护，相比传统分步开发节省 12–14 个月。",
       "designSummaryZh": "多中心、随机、双盲、安慰剂对照两阶段推断性无缝自适应试验。Stage 1：1:1:1:1 随机分入 Placebo、20、60、120 mg QD（55 例/臂，总 220 例），于 Week 12 由独立防火墙 iDMC 依事前固化的 PK/PD + MCP-Mod + 安全 CUI 宪章选出 1 个优胜剂量进入 Stage 2；Stage 2：1:1 随机续入优胜剂量 vs Placebo（初始 85 例/臂），期间先执行盲态方差核查，随后于 50% 信息时由独立 iDMC 执行 Mehta-Pocock 有望区非盲 SSR（最大扩至 170 例/臂），最终以封闭检验 + 固定权重 CHW（w1 = 0.393）评估 Week 16 主终点。",
       "cohortsAndSampleSizeZh": "基础总样本量 N = 390 例（Stage 1 220 例 + Stage 2 初始 170 例），若触发最大有望区 SSR 上限则最高扩展至 N = 560 例（东亚区域占 Stage 2 ≥18%）。",

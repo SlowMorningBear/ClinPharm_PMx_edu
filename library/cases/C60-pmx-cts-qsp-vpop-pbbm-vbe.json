@@ -263,7 +263,7 @@
         "issueId": "C60-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 FDA PBBM Draft Guidance (Sep 2020) 与 Pepin et al. (J Pharm Sci 2021, PMID 32380182) 行业共识：高影响 PBBM 虚拟生物等效（VBE）用于建立溶出度安全空间（Safe Space）时，必须验证模型对体外溶出变慢如何映射至体内 Cmax/AUC 下降的分辨力（常需临床慢释/非等效变体批验证），且虚拟交叉试验需评估跨多批随机重复（如 ≥10 批）的通过率及个体内部变异（WSV）。",
         "titleZh": "PBBM 虚拟生物等效（VBE）的“个体内变异（WSV）”与多批重复通过率红线",
         "titleEn": "Within-Subject Variability (WSV) Calibration & Multi-Trial Pass Rate in PBBM Virtual Bioequivalence",
@@ -311,7 +311,7 @@
         "issueId": "C60-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Rieger et al. (Prog Biophys Mol Biol 2018, PMID 29902482) 与 FDA CDER QM CoE (2024) 虚拟人群评审准则：QSP 虚拟人群（VPop）若未进行全局灵敏度分析（GSA，如 Sobol/PRCC）与未见队列的外部盲态验证，极易陷入高维参数不可识别（Sloppiness）陷阱，在预测新剂量或联合用药时失准。",
         "titleZh": "QSP 虚拟人群（VPop）的“过度参数化陷阱（Sloppiness）”与盲态外推压力测试",
         "titleEn": "Diagnosing QSP Parameter Sloppiness via Global Sensitivity Analysis & Blind External Validation",
@@ -467,7 +467,7 @@
         "clinicalBurdenReducedZh": "精准富集高应答免疫亚群，缩短 III 期入组并避免无效人群暴露。",
         "dataInputsAndAssumptionsZh": "GSA 降维核心 10 参数 + Rieger (2018) 患病率加权 + 未见外部剂量队列真盲态验证。",
         "ichM15CredibilityRiskZh": "中–高：必须彻底杜绝手工删点与数据泄露，并透明披露模型结构预测区间。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -475,13 +475,13 @@
         "clinicalBurdenReducedZh": "以 1 项 $0.8M 变体微研究解锁上市前与全生命周期商业工艺/场地变更免 BE 通行证（累计省 $10M+）。",
         "dataInputsAndAssumptionsZh": "N=16 三周期快/中/慢粒径溶出变体校准 + 实测 WSV 校准下的 100 次虚拟 N=24 交叉 VBE。",
         "ichM15CredibilityRiskZh": "中：属 FDA ONDP 高影响审评，必须通过慢释变体分辨力验证并经 MIDD Paired Meeting 提前对齐。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your PBBM-VBE biowaiver request covers commercial tablets up to D90 = 40 µm. Provide mechanistic validation using a slower-dissolving variant batch demonstrating model sensitivity to dissolution-limited absorption, plus WSV-calibrated multi-trial VBE pass rates.",
         "reviewerConcernZh": "FDA ONDP 严查 PBBM 是否真能识别出非等效慢溶出批次，防止“怎么算都等效”的假阴性安全空间。",
         "rebuttalStrategyZh": "递交 N=16 三周期（15/30/50 µm）临床溶出变体校准结果（证明模型准确预测了 50 µm 批 Cmax 下降 26% 触及非等效边界），并汇报真实 WSV 下 100 次虚拟 N=24 交叉 VBE 对 35 µm 批 94% 通过率。",
@@ -489,7 +489,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Explain how your QSP Virtual Population (VPop) selection avoided overfitting and demonstrate out-of-sample predictive validity against an independent clinical dataset not used for parameter estimation.",
         "reviewerConcernZh": "EMA 建模工作组（MWP）高度防范高维 QSP 参数过拟合与手工挑选虚拟患者。",
         "rebuttalStrategyZh": "呈递 PRCC/Sobol 全局灵敏度降维报告、Rieger (2018) 患病率加权算法完整代码，以及在独立未见剂量队列上的盲态预测验证（观测细胞因子与响应均值/SD 全部落在 95% 预测带内）。",

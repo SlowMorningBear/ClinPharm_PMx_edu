@@ -375,7 +375,7 @@
         "issueId": "C117-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Osterberg & Blaschke（NEJM 2005, PMID 16079372）与临床药理群体分析经典现象：仅靠发药瓶数片法（Pill Count）常呈现虚假的 96% 高依从率，却把真实世界「考前突击服药（White-Coat Compliance）」与漏服完全掩盖！",
         "titleZh": "Phase 3 数片法依从率高达 96%，但血药浓却在 14% 患者中出现莫名「BLQ 零浓度」——揭开白大褂依从假象！",
         "titleEn": "96% Pill-Count Adherence Yet 14% BLQ Plasma Samples in Phase 3 — Unmasking White-Coat Compliance!",
@@ -471,7 +471,7 @@
         "issueId": "C117-ISS-3",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 说明书审评及真实临床实践中对「口服给药后发生呕吐（Vomiting After Dosing）是否需要补服一剂」的高频患者安全问询。",
         "titleZh": "患者服药后发生呕吐——究竟在服药后几小时内呕吐才应补服一剂 INF-117？",
         "titleEn": "Post-Dose Vomiting Window — Within How Many Hours Should a Patient Re-Dose Without Breaching Cmax?",
@@ -571,7 +571,7 @@
         "clinicalBurdenReducedZh": "零新增临床试验直接交付 FDA 认可的 USPI 第 2 节精准补服与呕吐处理窗口，节省 9 个月研发时间",
         "dataInputsAndAssumptionsZh": "核心模型工具：Phase 3 Validated PopPK Superposition & Irregular-Dosing Engine；关键输出：12 h 补服截点（P(>1650)<3.2%, P(<120)<9%）与 1 h 呕吐重服截点。",
         "ichM15CredibilityRiskZh": "高监管影响（直接写入 USPI 第 2 节用法用量），须用 Phase 3 完整精采/稀采 VPC 校验峰浓度与谷浓度尾部精度。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -579,7 +579,7 @@
         "clinicalBurdenReducedZh": "提前识别「连续 2 天漏服」与「中效 CYP3A4 诱导剂合并」两大真实世界耐药盲区，无需等上市后耐药暴发才被动修标签",
         "dataInputsAndAssumptionsZh": "核心模型工具：MEMS Markov Adherence Simulator Coupled to PopPK/PA-IC90 Threshold；关键输出：90 天病毒学成功概率、Assawasuwannakit 相对宽容度指标及亚组脆性热力图。",
         "ichM15CredibilityRiskZh": "中等监管影响，须采用已发表慢性抗病毒 MEMS 真实依从转移矩阵并做依从率 70%–95% 敏感性扫描。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -593,7 +593,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your PopPK simulations support a 12-hour missed-dose cutoff based on median and 95th percentile Cmax excursions. What happens in elderly or mild-hepatic-impairment patients (whose baseline Cmax,ss is 25% higher) if they take a missed dose at Hour 12?",
         "reviewerConcernZh": "FDA 审评员敏锐做最坏亚群压力测试：对于基础暴露本来就偏高 25% 的特殊人群（如轻度肝损/低体重老年女性），12 小时补服后叠加峰浓是否依然安全？",
         "rebuttalStrategyZh": "立刻呈递高暴露亚群（CL/F 最低第 10 百分位、基础 Cmax,ss ≈ 1,320 ng/mL）压力仿真：在 12 小时补服窗口内，中位叠加 Cmax 仅 1,510 ng/mL（仍低于 1,650 ng/mL 红线），95% 分位瞬时峰值 1,690 ng/mL 仅持续 <1.5 小时且对应 ΔΔQTc 均值 <7.2 ms（远低于临床风险线），完全无需为老年/轻度肝损拆出复杂的多套补服规则！",
@@ -601,7 +601,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Clarify why your SmPC advises against co-administration with moderate CYP3A4 inducers when perfect-adherence steady-state Cmin (165 ng/mL) still exceeds PA-IC90 (120 ng/mL).",
         "reviewerConcernZh": "EMA 核查禁用/避免合用中效诱导剂的科学门槛是否过度保守，要求看到定量临床获益-风险论证。",
         "rebuttalStrategyZh": "展示真实世界 MEMS 宽容度仿真对比：完美依从下 165 ng/mL 看似高出 PA-IC90，但安全缓冲比（IQ）从 2.17× 骤降至 1.37×，导致单次漏服宽容度从 24.6 h 坍缩至仅 6.2 h！在真实世界慢性抗病毒依从模式下，90 天内跌穿 PA-IC90 筛选耐药的风险飙升 7 倍（9% → 64%），因此避免合用中效诱导剂是守护抗病毒持久疗效的必要防线。",
@@ -618,7 +618,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "INF-117-PMX-ADH: PopPK Real-World MEMS Adherence & Forgiveness Modeling Suite Supporting USPI Section 2 Labeling",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "利用 NDA 已验证 Phase 3 PopPK 模型叠加真实世界 MEMS 电子药瓶依从轨迹，定量定标 USPI 第 2 节漏服补服窗口、呕吐重服时限及高危亚群耐药宽容边界。",
       "designSummaryZh": "纯模型驱动（MIDD）定量定标套件（无需新增人体试验），含三大模块：① 补服截止时间网格扫描（4/8/12/16/20 h）；② 基于慢性抗病毒 MEMS 真实执行轨迹（含迟服、单日漏服、2 天周末假期）的 90 天马尔可夫依从仿真；③ 吸收动力学呕吐截点（0.5/1/2/3 h）与高风险亚群（轻度肝损、低体重、中效诱导剂）压力测试。",
       "cohortsAndSampleSizeZh": "基于 Phase 3 实测 PopPK 数据库（N = 840 例患者、含 168 例前瞻 MEMS 电子药瓶监测子队列），执行每情景 N = 2,000 例虚拟患者蒙特卡洛仿真。",

@@ -281,7 +281,7 @@
         "issueId": "C05-ISS-01",
         "stage": "NDA / BLA Filing",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Keytruda（pembrolizumab，BLA 125514，2020 年 4 月获 FDA 批准 400 mg Q6W 跨全成人适应症）真实监管先例：FDA 接受基于大规模 PopPK 模型的双边暴露护栏匹配（对比 200 mg Q3W / 2 mg/kg Q3W 有效下限与 10 mg/kg Q2W 安全上限），并结合 KEYNOTE-555 Cohort B 精简临床队列验证，免除多瘤种重复 III 期试验。",
         "titleZh": "400 mg Q6W 跨瘤种双边暴露护栏与单瘤种锚定队列桥接策略",
         "titleEn": "Dual-Guardrail Exposure Matching & Single-Cohort Anchor for 400 mg Q6W Pan-Tumor Bridging",
@@ -330,7 +330,7 @@
         "issueId": "C05-ISS-02",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于免疫检查点抑制剂（pembrolizumab BLA 125514 / nivolumab BLA 125554）FDA 临床药理审评中的经典发现：抗 PD-1 单抗存在显著的疾病驱动型时变清除（Time-Varying Clearance, TVC），恶病质与高肿瘤负荷同时推高基线清除率并恶化总生存期，制造出稳态 Ctrough Q1 生存显著差于 Q4 的伪陡峭暴露-效应假象。",
         "titleZh": "破解稳态 Ctrough 四分位 OS 悖论：剔除时变清除混杂论证平坦 E-R",
         "titleEn": "De-Confounding Steady-State Ctrough OS Quartiles Driven by Time-Varying Clearance",
@@ -480,7 +480,7 @@
         "clinicalBurdenReducedZh": "免除 5 个实体瘤适应症的重复 III 期临床试验，直接支撑全适应症 sBLA 获批。",
         "dataInputsAndAssumptionsZh": "N=2,400 跨瘤种密集+稀疏 PK 数据库；假设线性清除主导且靶点饱和（PD-1 受体占有率 >90% 维持至极低谷浓）、时变清除趋势在 Q3W 与 Q6W 下机制一致。",
         "ichM15CredibilityRiskZh": "高影响力监管决策（High CoU Risk）：若低谷浓度处出现未建模的非线性 TMDD 回升或体重高尾端清除预测偏差，模型可信度将受挑战，须经 VPC 与单瘤种实测 PK 外推校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -488,7 +488,7 @@
         "clinicalBurdenReducedZh": "避免因错误解读混杂曲线而被迫抬升 Q6W 剂量或新增高剂量毒性验证队列。",
         "dataInputsAndAssumptionsZh": "历史 2 mg/kg Q3W、200 mg Q3W 及 10 mg/kg Q2W 的 Cycle 1 暴露、基线白蛋白/LDH/肿瘤负荷与长期 OS 数据；假设 Cycle 1 暴露基本独立于治疗后缓解反馈。",
         "ichM15CredibilityRiskZh": "若未充分校正未观测恶病质混杂因子，因果推断易遭生物统计审评官质疑；须以历史多剂量随机试验平坦斜率作为外部锚点。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -502,7 +502,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your PopPK simulations predict a 15%–22% decrease in steady-state Ctrough for 400 mg Q6W compared with 200 mg Q3W, particularly in patients >100 kg. Given the observed lower OS in the lowest steady-state Ctrough quartile of your historical database, justify why 400 mg Q6W will not compromise efficacy in high-weight or high-clearance patients.",
         "reviewerConcernZh": "审评官担忧 Q6W 拉长间隔后，高体重/高清除率患者的谷浓度进一步下探，从而落入真实疗效陡降区导致生存期受损。",
         "rebuttalStrategyZh": "第一，展示 400 mg Q6W 在 >100 kg 亚组中的稳态 Ctrough 仍显著高于历史已验证有效且 PD-1 受体占有率 >90% 的 2 mg/kg Q3W 参考下限；第二，提交校正基线 CL0、白蛋白、LDH 及肿瘤负荷后的 Cycle 1 E-R 模型与历史 2 vs 10 mg/kg 随机无差异证据，定量证伪稳态 Ctrough Q1/Q4 混杂假象。",

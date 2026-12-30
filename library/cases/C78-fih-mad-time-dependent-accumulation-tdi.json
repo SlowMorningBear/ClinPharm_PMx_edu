@@ -272,7 +272,7 @@
         "issueId": "C78-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于内源 CYP3A4 生物标志物 4β-羟基胆固醇（4β-HC）较长半衰期（约 17 天）与尿 6β-羟基皮质醇/皮质醇快速响应特性的临床药理共识（ICH M12 2024）。",
         "titleZh": "4β-HC 半衰期长达 17 天导致 14 天 MAD 中对「强抑制」的下降幅度灵敏度受限！",
         "titleEn": "Long 17-Day Half-Life of 4β-Hydroxycholesterol Blunts Acute Sensitivity to CYP3A4 Inhibition",
@@ -320,7 +320,7 @@
         "issueId": "C78-ISS-2",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接对标 Paxlovid（ritonavir, NDA 217188）停药 3 天延迟重启窄窗底物的真实 FDA 监管洗脱先例与肝 CYP3A4 t1/2,deg ≈ 36h 生理机制。",
         "titleZh": "5 天或 14 天疗程停药后，临床医生误按「血药清零 = 抑制消失」拟 24h 重启他汀/他克莫司",
         "titleEn": "Post-Treatment CYP3A4 TDI Washout Lag: Why Restarting Sensitive Substrates at 24h Is Dangerous",
@@ -468,7 +468,7 @@
         "clinicalBurdenReducedZh": "精准拦下冲穿 NOAEL 红线的 200 mg 盲爬，并指导安全收紧至 140 mg QD 与 3–4 天停药洗脱窗",
         "dataInputsAndAssumptionsZh": "核心模型工具：Dynamic Hepatic-Gut CYP3A4 Turnover ODE PBPK (TDI + PXR Induction)；关键输出：净肝肠活性酶曲线、Cohort 2 预测稳态暴露及停药后 24/72/96h 残余 AUCR。",
         "ichM15CredibilityRiskZh": "前期用于 FIH 安全爬坡校准，后期用于替代中效 DDI 与说明书洗脱标签（高监管影响，需以临床强探针独立验证）。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -476,7 +476,7 @@
         "clinicalBurdenReducedZh": "避免将尚未达稳态的 Day 14 截断暴露误判为最终稳态，精准排布 Day 7/10/14/18 谷值监测",
         "dataInputsAndAssumptionsZh": "核心模型工具：Time-Varying Clearance Semi-Mechanistic PopPK Model；关键输出：CL(t) 半数衰减时间、R_ss 95% CI 及不同剂量的真稳态达标天数。",
         "ichM15CredibilityRiskZh": "中等影响，须以全密集浓时点及洗脱期末端半衰期实时拟合校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -490,7 +490,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your MAD Cohort 1 showed a 3.25-fold deviation from time-linearity (R_ss) with terminal t1/2 tripling from 7 hr to 19 hr and continuing trough rise through Day 14. Demonstrate that true steady state is achieved and that your next dose cohort cannot exceed the GLP NOAEL exposure cap.",
         "reviewerConcernZh": "FDA 临床药理与安全审评员高度担忧未达稳态的非线性自抑制蓄积在更高剂量或更长疗程中引发不可控暴露雪崩。",
         "rebuttalStrategyZh": "提交经 Cohort 1 全部密集点与 4β-HC/M/P 比值校准的动态酶周转 PBPK 拟合图：① 证明 100 mg QD 肝 CYP3A4 活性于 Day 14 已趋近 30% 下限平台（Day 18–21 即达真稳态，预计额外增幅 <12%）；② 已主动撤回 200 mg 方案、收紧 Cohort 2 至 140 mg QD（预测真稳态 AUC 严格低于 NOAEL 封顶的 65%）并增设 Day 7/10/14/18 实时谷值停药护栏。",
@@ -498,7 +498,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given concurrent CYP3A4 TDI and PXR induction in vitro, justify your post-treatment DDI washout period for narrow therapeutic index CYP3A4 substrates and explain how enzyme turnover variability (k_deg) is accounted for.",
         "reviewerConcernZh": "EMA CHMP 对双面 TDI+诱导分子的停药洗脱期与群体 k_deg 变异极为审慎，要求明确的最坏情景保护。",
         "rebuttalStrategyZh": "呈递涵盖肝 CYP3A4 周转半衰期 24h–72h（含慢周转 95 分位人群）的群体动态 PBPK 敏感性仿真，并辅以 MAD 队列停药 72h 实测微剂量咪达唑仑 AUCR 验证数据，证实末次服药后 4 天（96h）绝大多数患者残余 AUCR 回落至 <1.5×，确保安全重启窄窗底物。",
@@ -515,7 +515,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "AVX-780-101B: PBPK-Guided Adaptive MAD with Embedded 4β-HC Biomarker, Micro-Dose Midazolam Probe & 96h Washout Assessment",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "定量刻画 AVX-780 多日给药下 CYP3A4 自抑制与自诱导的动态净时间轨迹、确立真稳态安全暴露上限，并同步标定稳态及停药 72h 后对 CYP3A4 底物的临床 DDI 与酶恢复洗脱窗。",
       "designSummaryZh": "随机双盲、安慰剂对照自适应 MAD 研究：在 Cohort 1（100 mg QD）检出 R_ss = 3.25× 后，PBPK 校准 Cohort 2 调整为 140 mg QD × 18 天（含 96h 停药洗脱），并嵌入开放标签微剂量口服咪达唑仑（100 µg）探针子队列（基线、Day 14 稳态及 Day 17 停药 72h）。",
       "cohortsAndSampleSizeZh": "MAD 每队列 8 例（6 药 + 2 安慰剂，Cohort 2 增设 1+1 哨兵），咪达唑仑微探针与洗脱子队列 N = 12 例；总计 36 例健康成人。",

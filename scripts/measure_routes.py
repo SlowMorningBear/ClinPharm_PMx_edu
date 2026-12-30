@@ -30,7 +30,7 @@ READY = """
       : route.endsWith('/act3')
       ? text.includes('已载入本案专属参数') && document.querySelectorAll('input[type=range]').length >= 4
         && document.querySelector('svg.recharts-surface')
-      : text.includes('Sponsor Position') && text.includes('查看官方来源');
+      : text.includes('Sponsor Position') && (text.includes('查看官方来源') || text.includes('本案引文与适用范围'));
     if (ready) performance.mark('pmx-ready');
     else requestAnimationFrame(tick);
   };

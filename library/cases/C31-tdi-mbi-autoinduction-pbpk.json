@@ -317,7 +317,7 @@
         "issueId": "C31-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Lorlatinib 与 Adagrasib（Krazati, NDA 216340）均为经典的“CYP3A4 底物 + 强效 TDI/自诱导复合机制”小分子；FDA 审评高度认可通过动态 PBPK 阐明其非平稳 fm,CYP3A4 演化规律及临床稳态下强效 CYP3A 抑制剂/诱导剂净 DDI 反转效应。",
         "titleZh": "施害药窗口反转陷阱：咪达唑仑在 Day 2 净抑制 vs Day 14 净诱导的多时间点临床锚定",
         "titleEn": "Perpetrator Direction Reversal: Multi-Timepoint Midazolam Study Capturing Day 2 Net Inhibition vs Day 14 Net Induction",
@@ -366,7 +366,7 @@
         "issueId": "C31-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Adagrasib（NDA 216340）与 Lorlatinib 均证实，当药物自身是强效 CYP3A4 TDI/自抑制剂时，其自身稳态 fm,CYP3A4 会在连续给药后被自身“自抑锁死”从而大幅钝化外来强效 CYP3A 抑制剂（如伊曲康唑）在稳态下的 victim DDI 增幅，且 FDA 接受经临床单剂/多剂锚定的 PBPK 预测稳态 victim DDI。",
         "titleZh": "非平稳受害药（Victim）DDI 悖论：单剂 vs 稳态合用伊曲康唑与利福平的 PBPK 豁免谈判",
         "titleEn": "Non-Stationary Victim DDI Paradox: Single-Dose vs Steady-State Itraconazole/Rifampin PBPK Waiver",
@@ -468,7 +468,7 @@
         "clinicalBurdenReducedZh": "以 3 项高度锚定的临床研究（4 时点咪达唑仑、稳态伊曲康唑、稳态利福平）替代传统 >8 项孤立 DDI 试验，净省 ~600 万美元与 16 个月。",
         "dataInputsAndAssumptionsZh": "kinact=2.7 h^-1、KI,u=0.35 µM、肝细胞 PXR Emax=12-fold、4β-OHC 纵向实测及多时间点实测血浆浓度曲线。",
         "ichM15CredibilityRiskZh": "高风险：MBI 与诱导同时改变同一酶池属于最高复杂度动态 PBPK，局部参数高度共线性，必须依赖多时间点（Day 2/4/14/18）临床实测数据打破参数不可辨识性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -490,7 +490,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your dynamic PBPK model uses simultaneous CYP3A4 MBI and PXR auto-induction to predict moderate CYP3A4 inhibitor/inducer victim DDIs at steady state. Because kinact/KI and Emax/EC50 parameters are mathematically collinear at a single timepoint, justify the identifiability and ICH M15 credibility of your model.",
         "reviewerConcernZh": "FDA OCP PBPK 审评组深知“抑制与诱导共线性”隐患：单凭稳态一个点的拟合可以凑出无数套错误参数组合，一旦外推至其他抑制剂/诱导剂就会彻底失准。",
         "rebuttalStrategyZh": "展示四重正交约束如何彻底打破参数共线性：1）Day 2 实测咪达唑仑曲线（诱导尚未启动）唯一锚定 MBI 灭活强度；2）Day 14 咪达唑仑 + 4β-OHC（+2.1×）与 CYP2C9/2C19 鸡尾酒实测独立锚定体内 PXR 诱导强度；3）Day 18 停药反跳点校验酶新生周转速率 kdeg；4）多剂量稳态伊曲康唑与利福平实测作为独立外部验证集（预测/实测比值均在 0.85–1.18），并完整交付可执行 Simcyp 工作空间与局部敏感性矩阵。",

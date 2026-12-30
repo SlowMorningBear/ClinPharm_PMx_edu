@@ -264,7 +264,7 @@
         "issueId": "C95-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2025 抗严重细菌感染指南（Rev. 1）及抗革兰阴性菌转化药理共识（Bulitta et al., AAC 2019, PMID 30833428）。",
         "titleZh": "小鼠模型「净抑菌（Stasis, 45%）」与「1-log10 杀菌（70%）」目标混用导致肺炎与菌血症方案欠量",
         "titleEn": "Misapplying Net Stasis (45% fT>MIC) Instead of 1-log10 Kill (70%) for Pneumonia & Bacteremia",
@@ -360,7 +360,7 @@
         "issueId": "C95-ISS-3",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自头孢地尔（Fetroja / Cefiderocol, NDA 209445）因 ICU 肾功能亢进（ARC，CLcr ≥120 mL/min）增设 Q6H 给药档的真实 FDA 获批先例。",
         "titleZh": "ICU 肾功能亢进（ARC, CLcr > 130 mL/min）患者肾清除翻倍：是否需在 Phase 1 验证 Q6H 加密方案？",
         "titleEn": "Pre-Validating Q6H Intensified Regimen for ICU Augmented Renal Clearance (ARC)",
@@ -460,7 +460,7 @@
         "clinicalBurdenReducedZh": "在 FIH 前即淘汰注定耐药失败的 1.0 g 0.5h 短滴注方案，避免昂贵下游临床返工",
         "dataInputsAndAssumptionsZh": "核心模型工具：小鼠剂量分次非线性 Emax 模型 + 10 天 HFIM 敏感/耐药双亚群动力学模型；关键输入：多株临床 MDR 分离菌 MIC、人类 fu 与肺 ELF 穿透比。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 FDA 抗感染剂量与药敏折点论证），须在多株代表菌上复现 1-log10 杀菌分布。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -468,7 +468,7 @@
         "clinicalBurdenReducedZh": "支撑 EOP1 精简 Phase 2 剂量探索，并直接用 FIH 9 g/day 安全覆盖桥接 ICU ARC 2.0 g Q6H 方案",
         "dataInputsAndAssumptionsZh": "核心模型工具：血浆-肺 ELF 联立 PopPK + 5,000 例虚拟患者蒙特卡洛 PTA 引擎；关键输入：FIH SAD/MAD 密集 PK、肾清除 CLcr 协变量与人体 BAL 尿素校正 ELF 数据。",
         "ichM15CredibilityRiskZh": "属高监管影响，需递交完整 VPC、协变量敏感性及多折点（2/4/8/16 mg/L）PTA 敏感性表格。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -482,7 +482,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your nonclinical murine lung ELF penetration ratio is 0.48. Justify how your Phase 1 human BAL study and Monte Carlo PTA modeling confirm >=90% target attainment at MIC 8 mg/L for HABP/VABP patients, including those with augmented renal clearance.",
         "reviewerConcernZh": "FDA 抗感染审评部（DAI）严审肺部感染灶游离浓度达标率与 ICU ARC 亚群暴露是否充分。",
         "rebuttalStrategyZh": "呈递基于 24 例 4 时点人体 BAL 尿素校正的血浆-ELF 联立 PopPK 模型，展示人类实测 ELF 穿透比及 2.0 g Q8H（3h 延长输注；CLcr ≥120 mL/min 切至 2.0 g Q6H 3h 输注）在血浆与肺 ELF 均实现 1-log10 杀菌 PTA ≥90%（且与 10 天 HFIM 抑耐药暴露严丝合缝）。",
@@ -490,7 +490,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Provide the microbiological justification for your 10-day HFIM resistance-suppression threshold and confirm whether EUCAST clinical breakpoints up to 8 mg/L are fully supported across all renal impairment strata.",
         "reviewerConcernZh": "EMA 与 EUCAST 高度关注全肾功能梯度（含重度肾损降档后）是否维持完整杀菌与防耐药阈值。",
         "rebuttalStrategyZh": "展示覆盖全部肾功能分层（CLcr >120、60–120、30–59、15–29 mL/min）的 PopPK 剂量微调表，证明各档位在匹配稳态 AUC 安全上限的同时，在 MIC = 8 mg/L 处 1-log10 杀菌 PTA 与防耐药谷浓度达标率均 >92%。",

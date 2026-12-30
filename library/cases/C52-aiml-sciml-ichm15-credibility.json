@@ -272,7 +272,7 @@
         "issueId": "C52-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 FDA 2025 年 1 月《使用人工智能支持药品与生物制品监管决策的考量》草案指南（七步风险分级可信度评估框架：COU 定义 → 风险分级 = 模型影响力 × 决策后果 → 可信度计划 → 执行 → 评估）及 ICH M15（2026 终稿）MIDD 模型可信度原则。",
         "titleZh": "拆穿“CV R²=0.96”黑盒数据泄露：按 FDA 2025 AI 草案七步框架重塑高风险 COU 边界",
         "titleEn": "Exposing Row-Level Data Leakage (R² 0.96→0.58) Under FDA 2025 AI Credibility Framework",
@@ -321,7 +321,7 @@
         "issueId": "C52-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 肝损伤临床药理指南（明确指出当药物肝/胆消除占比 ≥30%——本品高达 85%——且缺乏充分实测中/重度肝损数据时，不可豁免专门肝损伤研究）以及 Ibrutinib/Mavacamten/Pirtobrutinib 等真实 FDA 接受 PBPK 与精简分阶段肝损伤设计（Reduced Study Design）的审评实践推导。",
         "titleZh": "85% 经 CYP3A4 肝清除小分子的肝损难题：以 PBPK + 精简分阶段（Child-Pugh B 先行）研究替代全套大肝损试验",
         "titleEn": "85% Hepatic CYP3A4 Clearance: Combining Verified PBPK with a Reduced-Design Hepatic Study",
@@ -480,7 +480,7 @@
         "clinicalBurdenReducedZh": "免除独立 Child-Pugh A 试验与 NDA 前强制 Child-Pugh C 招募（缩短 10 个月周期、节省 >200 万美元）。",
         "dataInputsAndAssumptionsZh": "健康人伊曲康唑强效 CYP3A4 DDI 校准 fm,CYP3A4 + 配对正常 vs Child-Pugh B 单剂 75 mg 游离浓度（fu）实测校验。",
         "ichM15CredibilityRiskZh": "肝硬化门体分流与 α1-酸性糖蛋白变化存在高度个体变异，模型必须以实测个体游离分数 fu 而非总浓度锚定，并对 Child-Pugh C 保持保守“避免使用”标签。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -488,13 +488,13 @@
         "clinicalBurdenReducedZh": "精准界定高危肝毒亚组监测频率与 150 mg Q12H 降峰净安全收益，支撑低/中风险 COU 的监管标签预警。",
         "dataInputsAndAssumptionsZh": "240 例患者去泄露受试者级嵌套 CV（GroupKFold）+ 120 项标准化 ADaM 特征 + PopPK 个体稳态 Cmax,ss。",
         "ichM15CredibilityRiskZh": "中风险 COU：须以 Bootstrap SHAP 排序稳定性与外部队列校准曲线（Brier Score / Calibration Slope）证明非过拟合。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Following our January 2025 AI Draft Guidance, justify the Risk-Based Credibility categorization of your hybrid SciML submission. Specifically, clarify the exact boundary between machine-learning covariate discovery and mechanistic PopPK/PBPK inference for your untested 150 mg Q12H regimen and hepatic impairment labeling.",
         "reviewerConcernZh": "FDA AI 与定量医学卓越中心（QM CoE）审评官严格防范“借混合 SciML 之名行黑盒高风险外推之实”，必须清晰切割 ML 与物理机理各自承担的决策权重。",
         "rebuttalStrategyZh": "递交清晰的 COU 风险分层矩阵：严格将去泄露 XGBoost/SHAP 锚定于低/中风险 COU（仅用于辅助识别 3 级肝毒基线协变量并经传统逻辑回归独立复现）；所有高风险标签外推（150 mg Q12H 桥接与中度肝损减量）100% 由满足质量守恒与生理机制的 NONMEM PopPK 与经实测 Child-Pugh B 校验的 Simcyp PBPK 独立支撑，并附完整受试者级外部验证与可复现脚本。",

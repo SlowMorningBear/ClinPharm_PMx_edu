@@ -9,6 +9,7 @@ properties, and compares directly against ALL 32 TypeScript engine simulators
 import json
 import math
 import subprocess
+from pathlib import Path
 import sys
 
 
@@ -1104,6 +1105,9 @@ console.log(JSON.stringify({{
     checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.02))
 
     failed = 0
+    manifest = Path(__file__).resolve().parents[1] / "library" / "numericalChecks.json"
+    if len(checks) != json.loads(manifest.read_text(encoding="utf-8"))["count"]:
+        raise ValueError(f"Numerical check count has changed to {len(checks)}. Review the coverage manifest.")
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
         ok = diff <= tol
@@ -1115,7 +1119,7 @@ console.log(JSON.stringify({{
     if failed > 0:
         print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 40/40 simulators PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks PASSED!")
 
 
 if __name__ == "__main__":

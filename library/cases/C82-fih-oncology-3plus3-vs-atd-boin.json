@@ -262,7 +262,7 @@
         "issueId": "C82-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Simon 1997 加速滴定（PMID 9262252）、Yuan 2016 BOIN（PMID 27407096）及 2021 年 FDA Fit-for-Purpose BOIN 官方认定实践。",
         "titleZh": "多中心筛选同时涌入 4–5 例患者时经典 3+3 被迫拒收引发入组瓶颈",
         "titleEn": "Rigid 3+3 Slot Cap Rejects Screened Patients vs Flexible BOIN Cohort Enrollment",
@@ -310,7 +310,7 @@
         "issueId": "C82-ISS-2",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 EMA 2017 FIH 指南与 BIA 10-2474 非线性暴露骤升教训（P52）构建的高风险防控场景。",
         "titleZh": "80 mg 实测 CYP3A4 首过饱和令幂指数 β 飙升至 1.38，面临 160 mg 暴露过冲危机",
         "titleEn": "Saturable First-Pass PK Drives Power Exponent β = 1.38 at 80 mg, Threatening 160 mg Overshoot",
@@ -358,7 +358,7 @@
         "issueId": "C82-ISS-3",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Yuan et al. 2018 TITE-BOIN 迟发毒性设计（Clin Cancer Res, PMID 29769209）及临床肿瘤靶向药迟发毒性实践。",
         "titleZh": "第 2–3 周期才显现的迟发性累积毒性（Late-Onset DLT）导致常规 28 天窗口低估真实毒副",
         "titleEn": "Late-Onset Cumulative Toxicity Beyond 28-Day DLT Window Distorts Escalation",
@@ -406,7 +406,7 @@
         "issueId": "C82-ISS-4",
         "stage": "Phase 1",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Guo et al. 2017 mTPI-2（PMID 28458054）与 Yuan et al. 2016 BOIN（PMID 27407096）对传统单点样本量 MTD 判定的等渗回归改进。",
         "titleZh": "爬坡收官时出现非单调观察毒性率（120 mg 2/6 DLT vs 160 mg 1/6 DLT），如何客观定型 MTD？",
         "titleEn": "Non-Monotonic Observed DLT Rates at End of Escalation (2/6 at 120 mg vs 1/6 at 160 mg)",
@@ -458,7 +458,7 @@
         "clinicalBurdenReducedZh": "亚治疗患者减少 >60%、爬坡时间缩短 7–9 个月、MTD 定位准确率由 41% 升至 68%",
         "dataInputsAndAssumptionsZh": "核心工具：10,000 次蒙特卡洛临床试验模拟（BOIN / mTPI-2 / 3+3 平行基准）；输入：6–8 种代表性真实 DLT 曲线情景，确保过毒概率严控。",
         "ichM15CredibilityRiskZh": "属中高监管影响试验设计工具，须在 IND 附录完整递交操作特征对比表与随机种子复现脚本。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -480,7 +480,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your protocol combines single-patient accelerated titration with BOIN escalation. Specify the exact clinical and pharmacokinetic triggers that terminate single-patient cohorts, and provide simulation operating characteristics demonstrating adequate overdose control under steep dose-toxicity curves.",
         "reviewerConcernZh": "FDA 统计与临床审评员重点核查单人 ATD 的安全退出门控及在陡峭非线性毒性曲线下 BOIN 的过毒控制率。",
         "rebuttalStrategyZh": "呈递经 10,000 次仿真验证的操作特征表（涵盖陡峭毒性情景），明确展示：① 任一 ≥2 级相关毒性、DLT 或实时 β > 1.25 / 预测 AUC_ss >50% NOAEL 红线均立即触发退出单人 ATD；② BOIN 内置 Pr(p > 0.25 | data) > 0.95 过毒剔除规则，陡峭场景下分配至超 MTD 剂量的平均患者数显著低于 3+3。",
@@ -488,7 +488,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given preclinical evidence of saturable first-pass metabolism (beta > 1.25), how will steady-state accumulation (R_ac ~2x) be factored into Cohort escalation decisions prior to dosing the next level?",
         "reviewerConcernZh": "EMA 严防只看单次给药（SAD）浓度盲目放行而忽视多剂量稳态蓄积（MAD）叠加非线性引发的迟发过量。",
         "rebuttalStrategyZh": "方案规定 SRC 放行下一队列前必须同时审核 C1D1 单次与 C1D15 实测稳态暴露（确认实际 R_ac 与时间依赖性清除），并将稳态预测 AUC_ss 90% 上界与 350 µg·h/mL GLP 暴露红线实时对标。",

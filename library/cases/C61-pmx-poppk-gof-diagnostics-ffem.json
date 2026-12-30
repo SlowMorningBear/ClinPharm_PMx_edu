@@ -258,7 +258,7 @@
         "issueId": "C61-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Karlsson & Savic (CPT 2007, PMID 17571070) 经典论断：当 η-Shrinkage 或 ε-Shrinkage 超过 25%–30% 时，基于个体经验贝叶斯估计（EBE）的 DV vs IPRED、IWRES 与 η vs 协变量散点图会严重失真（掩盖真实协变量趋势或制造虚假相关），必须改用 NPDE、pcVPC 与条件分布采样（Conditional Distribution Sampling）诊断。",
         "titleZh": "高 η-Shrinkage（>35%）下 EBE 诊断图失真陷阱：为何绝不能盲信 DV vs IPRED 与 η 散点图",
         "titleEn": "EBE Diagnostic Failure Under High η-Shrinkage (>35%): Moving to NPDE & pcVPC",
@@ -306,7 +306,7 @@
         "issueId": "C61-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Ribbing & Jonsson (JPKPD 2004, PMID 15379381) 与 Gastonguay FFEM 文献：在全固定效应模型（FFEM）中若同时纳入高度共线的体格指标（WT, BMI, BSA, LBW）或高度相关的肾/年龄指标（eGFR 与 Age），会导致协变量系数标准误膨胀、条件数 κ 飙升及森林图 90% CI 异常宽大。",
         "titleZh": "FFEM 森林图的共线性防线：拆解“体重 vs BSA”与“eGFR vs 年龄”的协变量纠缠",
         "titleEn": "Preventing Multicollinearity in Full Fixed Effect Models (WT vs BSA & eGFR vs Age)",
@@ -454,7 +454,7 @@
         "clinicalBurdenReducedZh": "一次通过 FDA OCP Day-14 技术审查，避免审评中途 3 个月重算延误。",
         "dataInputsAndAssumptionsZh": "N=680 池化 Ph1–Ph3 浓时数据；2-CMT + Transit + 复合残差 + $MIX 混合分布 + pcVPC/NPDE。",
         "ichM15CredibilityRiskZh": "低：四联 GOF 诊断、Shrinkage 与 pcVPC 全透明可审计。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -462,7 +462,7 @@
         "clinicalBurdenReducedZh": "精准免除轻度肾损与高龄不必要标签限制及额外临床试验，保护 35% 商业市场。",
         "dataInputsAndAssumptionsZh": "正交筛选后的预设协变量清单（|r|<0.6），对照 [0.80, 1.25] 临床等效带。",
         "ichM15CredibilityRiskZh": "低：严格遵循 FDA 2022 PopPK 指南森林图推荐格式。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -476,7 +476,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 3 dataset lacks CYP2D6 genotyping yet your PopPK model uses a $MIX subpopulation estimating 15% PMs. Validate the $MIX classification accuracy against your genotyped Phase 1 subjects.",
         "reviewerConcernZh": "FDA OCP 核查 $MIX 识别出的双峰是否真是遗传 CYP2D6 PM，而非某临床中心剂量记录错误或合并强抑剂混杂。",
         "rebuttalStrategyZh": "将 Phase 1 已知基因型受试者（n=60）隐去基因型标签投入 $MIX 模型做盲态校验，证明 $MIX 对已知 PM 的分类灵敏度 >92%、特异度 >96%，并排查确认高暴露者与合并用药/中心无关。",
@@ -484,7 +484,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Justify why Mild Renal Impairment (p = 0.0004 in SCM) does not warrant a dose recommendation in the SmPC.",
         "reviewerConcernZh": "EMA 审评官确认申办方并非忽略显著 p 值，而是具备清晰临床等效窗口依据。",
         "rebuttalStrategyZh": "呈递 FFEM 森林图与暴露-安全曲线：轻度肾损 AUC 几何均值比仅 1.09（90% CI: 1.04–1.15），完整落于 [0.80, 1.25] 临床无差异窗内，对应 AE 风险增量 <0.5%，无需调量。",

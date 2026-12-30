@@ -14,39 +14,18 @@ import {
   loadPlaybooks,
   loadPrecedents,
 } from '@web/data/libraryLoader';
-import type { Citation, Guidance, Playbook, Precedent, VerificationLedger } from '@library/schema/schemas';
+import type { Guidance, Playbook, Precedent, VerificationLedger } from '@library/schema/schemas';
 import { LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 
 import type { VaultTab } from '@web/utils/hashRouter';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
 
-function sourceLabel(citation: Citation) {
-  if (citation.sourceType === 'PEER_REVIEWED') {
-    return /\bcommentary\b/i.test(citation.title) ? '解读文献' : '期刊文献';
-  }
-  const { pathname } = new URL(citation.url);
-  if (pathname.endsWith('/search-fda-guidance-documents')) return '指南检索入口';
-  if (pathname.startsWith('/about-fda/') || pathname.startsWith('/drugs/')) return '机构或项目页';
-  if (citation.sourceType === 'EMA_GUIDELINE') return 'EMA 指南原文';
-  if (citation.sourceType === 'FDA_GUIDANCE' && pathname.startsWith('/media/')) return 'FDA 指南原文';
-  return '来源页面';
-}
+import { GuidanceSources } from '@web/components/GuidanceSources';
+import { EvidenceRegister } from '@web/components/EvidenceRegister';
+import type { EvidenceIndex } from '@library/evidence';
 
-export const GuidanceSources: React.FC<{ citations: Citation[] }> = ({ citations }) => (
-  <ul className="mt-3 space-y-2 text-xs">
-    {citations.map((citation) => (
-      <li key={citation.id}>
-        <a href={citation.url} target="_blank" rel="noreferrer"
-          className="inline-flex items-start gap-1 font-semibold text-pharma-600 hover:underline">
-          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-          <span>{sourceLabel(citation)} · {citation.year} · {citation.title}</span>
-        </a>
-        {citation.note && <p className="mt-1 text-slate-600">{citation.note}</p>}
-      </li>
-    ))}
-  </ul>
-);
+export { GuidanceSources };
 
 export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTab) => void }> = ({ tab, setTab }) => {
   const [failed, setFailed] = useState(false);
@@ -56,6 +35,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
   const [guidances, setGuidances] = useState<Guidance[] | null>(null);
   const [precedents, setPrecedents] = useState<Precedent[] | null>(null);
   const [playbooks, setPlaybooks] = useState<Playbook[] | null>(null);
+  const [evidence, setEvidence] = useState<EvidenceIndex | null>(null);
   const [ledger, setLedger] = useState<VerificationLedger | null>(null);
 
   // Split lazy-load strictly per active tab
@@ -70,7 +50,12 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
     } else if (tab === 'playbooks' && !playbooks) {
       loadPlaybooks().then((d) => active && setPlaybooks(d), onError);
     } else if (tab === 'audit' && !ledger) {
-      loadLedger().then((d) => active && setLedger(d), onError);
+      Promise.all([loadLedger(), import('@web/data/vault/evidence.json')]).then(([d, module]) => {
+        if (active) {
+          setEvidence(module.default as EvidenceIndex);
+          setLedger(d);
+        }
+      }, onError);
     }
     return () => {
       active = false;
@@ -149,7 +134,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               知识库、监管档案与复核记录
             </h1>
             <p className="mt-1 text-xs text-[#5f6368]">
-              Verified 对应历史台账中的检查范围。书目信息核对与原文对教学结论的支持程度需要分别评估。
+              历史复核标记仅对应当时的检查范围。书目信息核对与原文对教学结论的支持程度需要分别评估。
             </p>
           </div>
 
@@ -350,6 +335,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
       {/* TAB 4: VERIFICATION AUDIT LEDGER */}
       {tab === 'audit' && (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          {evidence && <EvidenceRegister data={evidence} />}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
               <div className="flex items-center gap-2 text-sm font-bold text-emerald-800">

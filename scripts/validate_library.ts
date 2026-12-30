@@ -1,5 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { DIRTY_DATA_LABS, NONMEM_CLINIC_CASES } from '../web/src/engine/pmxClinicEngine';
+import numericalChecks from '../library/numericalChecks.json';
+import { buildEvidenceIndex } from '../library/evidence';
+import sourcePins from '../library/evidence/versions.json';
 import { validateCourseArtifacts } from '../library/artifactDelivery';
 import { validateLibraryStructure } from '../library/validation';
 import {
@@ -78,9 +82,9 @@ function main() {
   const migrated = exercises.filter(e => e.task).length;
   console.log('Guided tasks:', migrated, 'of', exercises.length, 'structured,', exercises.length - migrated, 'legacy.');
   for (const lesson of cases) {
-    if (/^C(10[5-9]|11[0-2])$/.test(lesson.id) &&
+    if (/^C(10[5-9]|11[0-2]|117)$/.test(lesson.id) &&
         lesson.act3Quantitative.guidedExperimentsZh.some(e => !e.task)) {
-      errors.push(lesson.id + ' must retain all structured foundation exercises');
+      errors.push(lesson.id + ' must retain all structured exercises');
     }
   }
 
@@ -164,6 +168,11 @@ function main() {
     process.exit(1);
   }
 
+  const evidence = buildEvidenceIndex({ cases, guidances, precedents }, sourcePins);
+  for (const row of evidence.index) {
+    if (row.changes.length) console.warn('Review pending:', row.id, row.changes.join(', '));
+  }
+
   fs.mkdirSync(OUT_CASES_DIR, { recursive: true });
 
   // Clean stale generated case files
@@ -182,6 +191,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'guidances.json'), JSON.stringify(guidances), 'utf-8');
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'precedents.json'), JSON.stringify(precedents), 'utf-8');
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'playbooks.json'), JSON.stringify(playbooks), 'utf-8');
+  fs.writeFileSync(path.join(OUT_VAULT_DIR, 'evidence.json'), JSON.stringify(evidence), 'utf-8');
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'ledger.json'), JSON.stringify(ledger), 'utf-8');
 
   // Write lightweight synchronous metadata index (~50 KB) for instant Home/Catalog/Sandbox load
@@ -242,6 +252,12 @@ export interface CaseSummary {
 }
 
 export const LIBRARY_COUNTS = {
+  simulators: ${new Set(cases.map(c => c.act3Quantitative.simulatorType)).size},
+  clinic: ${DIRTY_DATA_LABS.length + NONMEM_CLINIC_CASES.length},
+  numericalChecks: ${numericalChecks.count},
+  citations: ${evidence.citations.length},
+  exercises: ${exercises.length},
+  structured: ${migrated},
   cases: ${cases.length},
   guidances: ${guidances.length},
   precedents: ${precedents.length},

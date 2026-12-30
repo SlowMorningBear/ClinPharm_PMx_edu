@@ -212,7 +212,7 @@ export const CodeSnippetSchema = z.object({
 });
 
 export const IssueProvenanceSchema = z.enum([
-  'VERIFIED_REAL_WORLD_EVENT',
+  'TEACHING_ADAPTATION',
   'HIGH_PROBABILITY_DERIVED_SCENARIO',
 ]);
 export type IssueProvenance = z.infer<typeof IssueProvenanceSchema>;

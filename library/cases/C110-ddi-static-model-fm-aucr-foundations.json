@@ -361,7 +361,7 @@
         "issueId": "C110-ISS-1",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH M12（2024）明文规定的极高血浆蛋白结合药物（实测 fu,p < 0.01）计算静态 R1 时必须保守按 fu,p = 0.01 封底的强制监管细则。",
         "titleZh": "新一批平衡透析测得血浆游离分数极低（fu,p = 0.002），团队企图按 0.002 算 R1 = 1.003 直接跳过临床 DDI",
         "titleEn": "Using Uncapped Ultra-Low fu,p (0.002) Violates ICH M12 1% Floor Rule and Falsely Clears R1",
@@ -557,7 +557,7 @@
         "clinicalBurdenReducedZh": "用 2 项精悍临床探针研究 + 经验证 PBPK 豁免 4–5 项衍生临床 DDI 试验（节省 ~$2.5M 与 12 个月）",
         "dataInputsAndAssumptionsZh": "核心模型工具：Verified Whole-Body Mechanistic CYP3A4 PBPK (Simcyp/PK-Sim)；输入：理化性质、fu,p、fm=0.78、Ki,u=1.8 μM、单/多剂量 PK 及两项临床探针 AUCR 实测值。",
         "ichM15CredibilityRiskZh": "高监管影响标签豁免模型，须严格遵循 FDA 2018 PBPK 格式指南与 ICH M12 验证标准，双探针预测/实测比值落入 Guest 判定窗内。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -579,7 +579,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your basic static calculation yielded R1,gut = 967 for CYP3A4 inhibition, yet your oral midazolam study showed a modest 1.85x AUCR. Explain the mechanistic reason for this difference and justify your PBPK extrapolation to simvastatin and atorvastatin.",
         "reviewerConcernZh": "FDA OCP 核查申办方是否真正理解基础静态模型过度保守的根源，并检验 PBPK 对高首过他汀底物（Fg 低于咪达唑仑）外推的准确性。",
         "rebuttalStrategyZh": "清晰拆解机理：① 基础静态 R1,gut 假定 200 mg 瞬间全溶且无肠壁非特异性结合，而实际肠道溶解度受限且肠壁完全抑制的理论最大放大倍数为 1/Fg（咪达唑仑 Fg ≈ 0.51，故即便完全封锁肠道 CYP3A4，单靠肠道贡献上限亦仅 ~2×）；② 利用实测口服咪达唑仑 1.85× 校准后的 PBPK 精准模拟 Fg 更低的辛伐他汀（预测 AUCR ≈ 2.6×，故说明书标明避免合用或限 ≤10 mg）与阿托伐他汀（预测 AUCR ≈ 1.35×，可安全合用）。",

@@ -270,7 +270,7 @@
         "issueId": "C75-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH E14/S7B Q&A（2022）及 Redfern et al. (Cardiovasc Res 2003, PMID 12667944) 确立的生理温度 hERG 最佳实践与游离浓度安全边际规范。",
         "titleZh": "室温筛选 hERG 假阳性吸附与低体温偏移误判安全窗",
         "titleEn": "Room-Temperature Screening hERG Bath Adsorption & Temperature Bias",
@@ -317,7 +317,7 @@
         "issueId": "C75-ISS-2",
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "Ferber 等（PMID 29420838）模拟了 SAD 研究设计对 QT 暴露反应分析的影响。另参阅 PMID 40560402。本案采血顺序与餐后采集偏差为教学设定。",
         "titleZh": "FIH SAD 现场先采 PK 血后采 ECG 及餐后时间点错位污染 C-QTc 基线",
         "titleEn": "PK Draw Before ECG & Postprandial Heart-Rate Artifact Corrupting SAD C-QTc",
@@ -465,7 +465,7 @@
         "clinicalBurdenReducedZh": "避免错杀潜在重磅心血管管线，支撑 IND 一次放行无 Clinical Hold",
         "dataInputsAndAssumptionsZh": "核心模型工具：37°C ICH S7B 最佳实践多离子通道整合模型（hERG + Cav1.2 + Nav1.5）与游离浓度归一化；关键输出：真实游离安全边际及动物遥测游离覆盖倍率。",
         "ichM15CredibilityRiskZh": "属 Pre-IND 高安全影响决策支撑，须完全符合 ICH S7B 最佳实践（实测槽液浓度、阳性对照灵敏度标定与 GLP 溯源）。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -473,7 +473,7 @@
         "clinicalBurdenReducedZh": "直接豁免后期耗资 $350 万、耗时 12 个月的独立阳性对照 TQT 试验",
         "dataInputsAndAssumptionsZh": "核心模型工具：预设线性混合效应 C-QTc 模型（nlme/lme，全队列安慰剂池化 + 基线中心化）；关键输出：HCES 处 ΔΔQTcF 点估计与双侧 90% 置信上限（目标 <10 ms）。",
         "ichM15CredibilityRiskZh": "直接用于监管替代 TQT（高影响），须满足 FDA IRT 规范：揭盲前锁死 SAP、检验滞后环（Hysteresis）与线性假设、报告心率校正无偏性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -487,7 +487,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your screening hERG margin is 14-fold unbound and the initial canine telemetry study only achieved 1.2-fold human projected unbound Cmax. Justify why proceeding to FIH SAD does not pose an unacceptable proarrhythmic risk.",
         "reviewerConcernZh": "FDA 药毒与心脏安全审评组（IRT）直指犬与人 3.3× 游离分数漂移导致非临床游离覆盖严重不足，存在触发 IND Clinical Hold 的直接风险。",
         "rebuttalStrategyZh": "呈递三层硬核证据：① 37°C 实测槽液浓度 GLP 复测将真实游离 hERG IC50 修正至 7.4 µM（且证实 Cav1.2 同步抑制抵消复极延迟）；② 增补的高剂量犬遥测已实现 5.5× 人预测游离 Cmax,u 覆盖且 ΔΔQTc 灵敏度经阳性对照验证为阴性；③ FIH SAD 起始剂量游离峰浓 <1/100 hERG IC50，且全队列实行哨兵给药、连续 12 导联 Holter 与硬性 QTcF 停药护栏。",
@@ -495,7 +495,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Explain how your FIH SAD C-QTc modeling handles potential hysteresis between plasma concentration and QTc prolongation, and how non-linearity of the concentration-QTc relationship will be tested.",
         "reviewerConcernZh": "EMA CHMP 与欧盟审评员严格审查 C-QTc 线性假设与潜在活性代谢物导致的效应室滞后环（Hysteresis）。",
         "rebuttalStrategyZh": "在揭盲前 SAP 中预设时间匹配滞后环诊断（比较 ΔΔQTcF 达峰时间 Umax 与母药 Tmax 之差是否 >1 h）及二次项/Emax 拟合优度残差检验；同步检测主要循环代谢物浓度以排除代谢物驱动型延迟 QTc 延长。",
@@ -512,7 +512,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "CMX-750-101: Randomized, Double-Blind, Placebo-Controlled FIH SAD Study with Embedded ICH E14/S7B Intensive Holter C-QTc Assessment",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估 CMX-750 在健康成人中的安全性、耐受性与单次给药 PK，并通过全队列中心化三联连续 Holter C-QTc 建模在 Phase 1 阶段定量排除临床显著 QTc 延长风险（UB90 <10 ms）。",
       "designSummaryZh": "单中心、随机双盲、安慰剂对照、6 队列单次递增剂量（10 / 30 / 60 / 100 / 200 / 300 mg），每队列实行 1+1 哨兵给药 48h 观察，全队列全程佩戴 24h 连续 12 导联 Holter。",
       "cohortsAndSampleSizeZh": "每队列 8 例（6 例活性药 + 2 例安慰剂），共 48 例健康成人（池化安慰剂 N = 12，活性药 N = 36）；仿真证实当残差 SD ≤6 ms 时，排除 10 ms 阈值的统计功效 ≥90%。",

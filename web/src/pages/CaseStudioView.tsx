@@ -27,6 +27,7 @@ import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { MathFormula } from '@web/components/MathFormula';
+import { GuidanceSources } from '@web/components/GuidanceSources';
 import { GuidedExercise } from '@web/components/GuidedExercise';
 import { CourseArtifactCard } from '@web/components/CourseArtifactCard';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
@@ -720,12 +721,12 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   {item.act3Quantitative.simulatorTitleZh}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  所有数学方程均经过 Python/NumPy 参考实现与 Vitest 单元测试双重校验
+                  模拟值取决于本案设定。数值对照只覆盖测试脚本列出的输入与输出。
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Python ↔ TS 数值校验通过
+                教学模拟
               </span>
             </div>
             <SimulatorHost
@@ -838,11 +839,15 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               retry={refRetries < 2 ? () => setRefRetries(r => r + 1) : undefined} />
           )}
           {references === 'loading' && <p role="status">正在加载关联资料…</p>}
-          {/* Linked Verified FDA Precedents */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 className="text-sm font-bold">本案引文与适用范围</h3>
+            <p className="mt-2 text-xs">文献用于理解背景。项目对话和决策均为教学材料，不能作为监管原话引用。</p>
+            <GuidanceSources citations={item.citations} />
+          </section>
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <BookOpen className="h-4 w-4 text-blue-600" />
-              关联真实 FDA 审评先例档案（Verified FDA Precedents）
+              关联审评与历史先例
             </h3>
             {relatedPrecedents.map((p) => (
               <div key={p.id} className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
@@ -904,17 +909,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   </div>
                   <div className="mt-1 text-xs font-bold text-slate-900">{g.titleZh}</div>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{g.summaryZh}</p>
-                  {g.citations[0] && (
-                    <a
-                      href={g.citations[0].url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-pharma-600 hover:underline"
-                    >
-                      查看官方来源
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
+                  <GuidanceSources citations={g.citations} />
                 </div>
               ))}
             </div>

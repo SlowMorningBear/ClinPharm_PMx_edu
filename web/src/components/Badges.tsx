@@ -10,18 +10,18 @@ export const IssueProvenanceBadge: React.FC<{
   tag: IssueProvenance;
   compact?: boolean;
 }> = ({ tag, compact = false }) => {
-  if (tag === 'VERIFIED_REAL_WORLD_EVENT') {
+  if (tag === 'TEACHING_ADAPTATION') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ea] px-2.5 py-0.5 text-[11px] font-medium text-[#137333]">
         <ShieldCheck className="h-3 w-3 shrink-0" />
-        {compact ? '真实已发生' : '真实已发生先例 · Verified'}
+        {compact ? '教学改写' : '教学改写 · 详见背景资料'}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[#fef7e0] px-2.5 py-0.5 text-[11px] font-medium text-[#b06000]">
       <Sparkles className="h-3 w-3 shrink-0" />
-      {compact ? '高概率推演' : '高概率可能发生场景 · Derived'}
+      {compact ? '假设推演' : '假设推演 · 课堂情景'}
     </span>
   );
 };
@@ -34,7 +34,7 @@ export const VerificationBadge: React.FC<{
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ea] px-2.5 py-0.5 text-xs font-medium text-[#137333]">
         <ShieldCheck className="h-3.5 w-3.5" />
-        Verified{date ? ` · ${date}` : ''}
+        历史复核{date ? ` · ${date}` : ''}
       </span>
     );
   }
@@ -50,7 +50,7 @@ export const ProvenanceBadge: React.FC<{ tag: ProvenanceTag }> = ({ tag }) => {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#e8f0fe] px-2.5 py-0.5 text-xs font-medium text-[#1967d2]">
         <BookOpen className="h-3.5 w-3.5" />
-        Verified FDA Precedent
+        审评与历史资料
       </span>
     );
   }

@@ -263,7 +263,7 @@
         "issueId": "C96-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自共价抑制剂体内靶点占有率转化实践与 KRAS G12C / BTK 抑制剂靶蛋白代偿上调或加速降解的真实生物学机制（Strelow 2017, PMID 27703080；Hong et al., NEJM 2020, PMID 32955176）。",
         "titleZh": "共价结合诱导靶蛋白表达上调（或去稳定降解）：仅测「游离靶点」导致占位率严重失真",
         "titleEn": "Covalent Adduct-Induced Target Upregulation Distorting Naive Free-Target Occupancy Readout",
@@ -311,7 +311,7 @@
         "issueId": "C96-ISS-2",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自泽布替尼（Zanubrutinib / Brukinsa, Tam et al., Blood 2019, PMID 31340982）在 Phase 1 借淋巴结活检发现 160 mg BID 较 QD 更稳固维持病灶占有率并最终双方案获批的真实先例。",
         "titleZh": "配对肿瘤活检证实病灶靶蛋白再合成快 2 倍（t1/2 = 14h vs 外周 24h）：120 mg QD vs 60 mg BID 方案抉择",
         "titleEn": "Paired Tumor Biopsy Reveals 2× Faster Target Resynthesis: Deciding 120 mg QD vs 60 mg BID",
@@ -459,7 +459,7 @@
         "clinicalBurdenReducedZh": "避免错误枪毙明星资产，并精准锚定 25 mg 起点与 80–160 mg 平台期省去冗余低效/高毒爬坡队列",
         "dataInputsAndAssumptionsZh": "核心模型工具：共价不可逆结合–靶蛋白周转耦合 PK/PD 模型；关键输入：生化/细胞 kinact/KI、人血浆 fu、异速/IVIVE 预测人 CL/F、外周与肿瘤 k_deg。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 FIH 起始剂量与爬坡目标），在 FIH Cohort 1–3 获取人实测游离+总靶蛋白数据后立即执行外部校准。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -467,7 +467,7 @@
         "clinicalBurdenReducedZh": "以日总剂量不变的频次优化直接锁定 Project Optimus OBD，规避上市后巨额降剂量 PMR",
         "dataInputsAndAssumptionsZh": "核心模型工具：群体 PK–外周/肿瘤双室靶占位模型；关键输入：FIH 密集 PK、PBMC 游离/总靶蛋白时间曲线与平台区配对肿瘤活检。",
         "ichM15CredibilityRiskZh": "属高监管影响，需递交完整双室周转拟合诊断、VPC 与跨瘤种 k_deg 敏感性仿真。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -481,7 +481,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your starting dose of 25 mg QD is lower than the ICH S9 1/10 STD10 (58 mg), yet you propose stopping dose escalation around 160 mg QD before reaching a traditional MTD. Justify both boundaries under ICH S9 and Project Optimus.",
         "reviewerConcernZh": "FDA 肿瘤审评部（OCE）同时核查：① 25 mg 起点是否会让晚期肿瘤患者处于无效暴露；② 未达 MTD 即封顶是否充分验证了更高剂量的潜在额外抗肿瘤获益。",
         "rebuttalStrategyZh": "呈递双边量化闭环：① 25 mg 经共价 kinact/KI–k_deg 模型预测首剂即实现 45%–50% 靶占位（绝非无效），且允许在 3 个高效 BOIN 队列内迅速映射完整上升支；② 在 100–160 mg（及 60 mg BID）经配对肿瘤活检证实病灶稳态谷值占有率 ≥90% 且下游通路抑制 >85% 后，继续冲向 MTD 仅徒增脱靶半胱氨酸共价毒性而无靶向增益，完全契合 2024 Project Optimus 以 OBD 取代 MTD 的核心宗旨。",
@@ -489,7 +489,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the irreversible covalent mechanism of COV-960 and historical safety lessons with covalent inhibitors, detail your off-target selectivity profiling and stopping rules for irreversible cumulative toxicity.",
         "reviewerConcernZh": "EMA 高度关注不可逆共价弹头在高暴露下对脱靶蛋白（如表皮生长因子受体、激酶家族或丝氨酸水解酶）的累积不可逆修饰风险。",
         "rebuttalStrategyZh": "呈递全蛋白组活性探针质谱（ABPP）选择性图谱，证明在 100–160 mg 预测 Cmax,u 下对靶点选择性 >50 倍；在方案中写入明确药理饱和封顶（肿瘤谷值 TO ≥90%–95% 后不再倍增）及第 1–2 周期迟发性累积毒性（肝酶、心律失常、血小板功能）扩展 DLT 观察窗。",
