@@ -161,8 +161,13 @@ async function checkApp(client) {
   const route = async (hash, ...markers) => {
     const { errorText } = await client.send('Page.navigate', { url: client.origin + '/' + hash });
     if (errorText) throw new Error(`${hash} ${errorText}`);
-    await wait(`${hash} ${markers.join(' / ')}`, (hash, markers) =>
-      location.hash === hash && markers.every((s) => document.body?.innerText.includes(s)), hash, markers);
+    await wait(`${hash} ${markers.join(' / ')}`, (hash, markers) => {
+      if (location.hash !== hash || !markers.every(s => document.body?.innerText.includes(s))) return false;
+      // Changing the hash can leave the previous case (and its identical controls) visible briefly.
+      const act3 = hash.match(/^#\/case\/(C\d+)\/act3$/);
+      return !act3 || (document.getElementById(act3[1] + '-E1') &&
+        !document.body.innerText.includes('正在按需加载定量模拟引擎'));
+    }, hash, markers);
   };
   const click = (text) => client.eval((text) => {
     const button = [...document.querySelectorAll('button')].find((b) => b.innerText.includes(text) && !b.disabled);
@@ -185,7 +190,9 @@ async function checkApp(client) {
     document.querySelectorAll('#assignments button').length === 13 &&
     !performance.getEntriesByType('resource').some(e => e.name.includes('/AssignmentStudio-')));
   await route('#/case/C105/act3', '已载入本案专属参数');
-  await wait('C105 has a three-reading exercise', () => document.querySelectorAll('#C105-E1 input').length === 3);
+  await wait('C105 exercise and half-life control are ready', () =>
+    document.querySelectorAll('#C105-E1 input').length === 3 &&
+    Boolean(document.querySelector('input[type=number][aria-label*="消除半衰期"]:enabled')));
   await click('核对读数');
   await wait('Blank readings rejected', () => document.querySelector('#C105-E1 [role=status]').innerText.includes('0 / 3'));
   await client.eval(() => {
