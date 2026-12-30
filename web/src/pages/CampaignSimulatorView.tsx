@@ -43,30 +43,16 @@ import {
   ARCHETYPE_CATALOG,
   PHASE3_RULES,
   STAGE3_RULES,
-  buildCampaignReplaySnapshot,
-  computeCampaignScorecard,
-  deriveEvidenceState,
-  evaluatePortfolioTradeoff,
-  evaluateStage1Fih,
-  evaluateStage2SadMad,
+  CAMPAIGN_STARTS,
   evaluateStage3PopPkLab,
   evaluateStage4Crises,
-  evaluateStage5Optimus,
-  evaluateStage6ClinPharm,
-  evaluateStage7FdaIrs,
-  evaluateUspiRedlineAudit,
-  generateCampaignAsset,
-  generateStage7FdaIrs,
-  generateUspiRedlineClauses,
   getStage2ShockInfo,
   getStage4CmcCrisisCopy,
   getStage4ExtraCrisisCopy,
   getStage6ModalityPillarCopy,
-  parseCampaignReplaySnapshot,
   simulateStage5DoseArms,
   type CampaignArchetypeId,
   type CampaignDifficulty,
-  type CampaignReplaySnapshot,
   type CampaignStartStage,
   type ClinOpsToleranceChoice,
   type CmcCrisisChoice,
@@ -76,27 +62,20 @@ import {
   type PopPkEstimationMethod,
   type PopPkModelSpec,
   type PortfolioAllocationChoice,
-  type PortfolioTradeoffOutcome,
   type Stage1Decisions,
-  type Stage1Outcome,
   type Stage2BackfillChoice,
-  type Stage2SadMadOutcome,
-  type Stage3PopPkOutcome,
   type Stage4Decisions,
-  type Stage4Outcome,
   type Stage5Decisions,
-  type Stage5Outcome,
   type Stage6Decisions,
-  type Stage6Outcome,
-  type Stage7IrResponses,
-  type Stage7Outcome,
   type UspiAuditAction,
-  type UspiRedlineClause,
-  type UspiRedlineOutcome,
 } from '@web/engine/campaignEngine';
 
+import {
+  exportCampaignRun, importCampaignRun, initialCampaignDrafts, lockCampaignStage, reopenCampaignStage, runCampaign,
+  type CampaignAction, type CampaignConfig, type CampaignDrafts, type ImportedCampaign, type StageNumber,
+} from '@web/engine/campaignRun';
 import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
-import type { CampaignRunSummary } from '@web/utils/learningProfile';
+import type { CampaignRunInput } from '@web/utils/learningProfile';
 
 type ActiveStep =
   | 'SETUP'
@@ -117,18 +96,6 @@ const CONFOUNDER_ZH: Record<string, string> = {
   BIOANALYTICAL_ASSAY_DRIFT: '未交叉验证的区域 CRO 生物分析实验室系统测定偏倚',
   NONLINEAR_SAT_OR_TMDD: '低剂量 TMDD 靶点介导非线性清除/高剂量饱和',
 };
-
-const EMPTY_POPPK_SPEC: PopPkModelSpec = {
-  includeWtAllometry: false,
-  includeFormulationF1: false,
-  includeFoodF1: false,
-  includeMetabolicOrAdaCl: false,
-  includeRenalOrWeightCl: false,
-  includeCroAssayOffset: false,
-  estimationMethod: 'FOCE_I_M1_DROP',
-};
-
-const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
 
 function displayPct(pct: number | null): string {
   if (pct == null || !Number.isFinite(pct)) return '—';
@@ -167,110 +134,86 @@ function Phase3Result({ plan }: { plan: Phase3Plan }) {
 export interface CampaignSimulatorViewProps {
   initialArchetype?: CampaignArchetypeId;
   initialSeed?: number;
-  onConfigChange?: (archetype: CampaignArchetypeId, seed: number) => void;
-  onCampaignComplete?: (run: Omit<CampaignRunSummary, 'id' | 'timestamp'>) => void;
+  initialDifficulty?: CampaignDifficulty;
+  initialStartStage?: CampaignStartStage;
+  initialPortfolioMode?: boolean;
+  onConfigChange?: (archetype: CampaignArchetypeId, seed: number, difficulty: CampaignDifficulty,
+    startStage: CampaignStartStage, portfolioMode: boolean) => void;
+  onCampaignComplete?: (run: CampaignRunInput) => void;
 }
 
-export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
-  initialArchetype,
-  initialSeed,
-  onConfigChange,
-  onCampaignComplete,
-}) => {
-  const [archetype, setArchetype] = useState<CampaignArchetypeId>(initialArchetype ?? 'ORAL_KINASE');
-  const [difficulty, setDifficulty] = useState<CampaignDifficulty>('STANDARD');
-  const [startStage, setStartStage] = useState<CampaignStartStage>('STAGE_1_FIH');
-  const [portfolioMode, setPortfolioMode] = useState<boolean>(false);
-  const [portfolioChoice, setPortfolioChoice] = useState<PortfolioAllocationChoice>('QUANT_MIDD_SHARE');
-  const [portfolioOut, setPortfolioOut] = useState<PortfolioTradeoffOutcome | null>(null);
-  const [uspiActions, setUspiActions] = useState<Record<UspiRedlineClause['id'], UspiAuditAction>>({
-    USPI_SEC2_DOSAGE: 'APPROVE_AS_WRITTEN',
-    USPI_SEC7_DDI: 'APPROVE_AS_WRITTEN',
-    USPI_SEC8_ORGAN: 'APPROVE_AS_WRITTEN',
-  });
-  const [uspiOut, setUspiOut] = useState<UspiRedlineOutcome | null>(null);
-  const [importedReplay, setImportedReplay] = useState<CampaignReplaySnapshot | null>(null);
-  const [importErrorZh, setImportErrorZh] = useState<string>('');
-  const [seed, setSeed] = useState<number>(initialSeed ?? 202604);
+// History navigation starts the requested configuration without pushing another entry.
+export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = (props) => {
+  const { initialArchetype, initialSeed, initialDifficulty, initialStartStage, initialPortfolioMode } = props;
+  const external = useMemo<CampaignConfig>(() => ({
+    archetype: initialArchetype ?? 'ORAL_KINASE', seed: initialSeed ?? 202604,
+    difficulty: initialDifficulty ?? 'STANDARD', startStage: initialStartStage ?? 'STAGE_1_FIH',
+    portfolioMode: initialPortfolioMode ?? false,
+  }), [initialArchetype, initialSeed, initialDifficulty, initialStartStage, initialPortfolioMode]);
+  const [config, setConfig] = useState(external);
+  useEffect(() => setConfig(external), [external]);
+  // Apply a local click immediately. The matching hashchange keeps the session key,
+  // even if the player has already started the run by the time it arrives.
+  const changeConfig = (patch: Partial<CampaignConfig>) => {
+    const next = { ...config, ...patch };
+    setConfig(next);
+    props.onConfigChange?.(next.archetype, next.seed, next.difficulty, next.startStage, next.portfolioMode);
+  };
+  return <CampaignSession key={JSON.stringify(config)} config={config}
+    changeConfig={changeConfig} onCampaignComplete={props.onCampaignComplete} />;
+};
+
+const CampaignSession: React.FC<{
+  config: CampaignConfig;
+  changeConfig: (patch: Partial<CampaignConfig>) => void;
+  onCampaignComplete?: CampaignSimulatorViewProps['onCampaignComplete'];
+}> = ({ config, changeConfig, onCampaignComplete }) => {
+  const { archetype, seed, difficulty, startStage, portfolioMode } = config;
+  const start = CAMPAIGN_STARTS[startStage];
   const [step, setStep] = useState<ActiveStep>('SETUP');
-  const [copiedWarRoomUrl, setCopiedWarRoomUrl] = useState<boolean>(false);
-  const lastRecordedKeyRef = useRef<string>('');
+  const [copiedWarRoomUrl, setCopiedWarRoomUrl] = useState(false);
+  const [manualShareUrl, setManualShareUrl] = useState('');
+  const [importedReplay, setImportedReplay] = useState<ImportedCampaign | null>(null);
+  const [importErrorZh, setImportErrorZh] = useState('');
+  const [runId, setRunId] = useState('');
+  const lastRecordedKeyRef = useRef('');
 
-  useEffect(() => {
-    onConfigChange?.(archetype, seed);
-  }, [archetype, seed, onConfigChange]);
+  const [actions, setActions] = useState<CampaignAction[]>([]);
+  const {
+    asset, stage1: s1Out, stage2: s2Out, stage3: s3Out, stage4: s4Out, stage5: s5Out,
+    stage6: s6Out, stage7: s7Out, uspiAudit: uspiOut, portfolioOutcome: portfolioOut,
+    stage7Irs, uspiClauses, evidenceState, hud, scorecard: finalScorecard,
+  } = useMemo(() => runCampaign(config, actions), [config, actions]);
 
-  const asset = useMemo(
-    () => generateCampaignAsset(archetype, seed, difficulty),
-    [archetype, seed, difficulty]
-  );
+  const defaults = () => initialCampaignDrafts(portfolioMode, asset.physics.fmMajorPathway);
+  const [draft, setDraft] = useState<CampaignDrafts>(defaults);
+  const choices: CampaignDrafts = { ...draft, ...Object.fromEntries(actions.map((a) => [a.stage, a])) };
+  const { 1: { decision: s1Dec }, 2: { choice: s2Choice, backfill: s2Backfill }, 3: { decision: s3Spec },
+    4: { decision: s4Dec, portfolio: portfolioChoice }, 5: { decision: s5Dec }, 6: { decision: s6Dec },
+    7: { responses: s7Resp, uspi: uspiActions } } = choices;
 
-  // Interactive decision states
-  const [s1Dec, setS1Dec] = useState<Stage1Decisions>({
-    startingDoseStrategy: 'ALLOMETRIC_BALANCED',
-    escalationDesign: 'ATD_TO_BOIN',
-    samplingStrategy: 'D_OPTIMAL_BALANCED',
-  });
-  const [s2Choice, setS2Choice] = useState<'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS'>('OPTIMAL');
-  const [s2Backfill, setS2Backfill] = useState<Stage2BackfillChoice>('BACKFILL_LOWER_DOSES_PD');
-  const [s3Spec, setS3Spec] = useState<PopPkModelSpec>(EMPTY_POPPK_SPEC);
-  const [s4Dec, setS4Dec] = useState<Stage4Decisions>({
-    cmcChoice: 'RBA_BRIDGE_POPPK_POOL',
-    clinOpsChoice: 'D_OPTIMAL_ACTUAL_TIME',
-    extraChoice: 'STRATEGIC_QUANT',
-  });
-  const [s5Dec, setS5Dec] = useState<Stage5Decisions>({
-    selectedTier: 'MODIFIED',
-    optimusDesign: 'RANDOMIZED_2_DOSE_SEAMLESS',
-  });
-  const [s6Dec, setS6Dec] = useState<Stage6Decisions>({
-    ddiStrategy: 'CLINICAL_DDI_PLUS_PBPK',
-    qtcStrategy: 'CQTC_WAIVER',
-    renalStrategy: 'UNBOUND_RENAL_POPPK',
-    hepaticStrategy: 'UNBOUND_HEPATIC_2026',
-    pediatricStrategy: 'ICH_E11A_ALLOMETRY_IPSP',
-    mrctStrategy: 'ICH_E17_UNIFIED_PGX',
-  });
-  const [s7Resp, setS7Resp] = useState<Stage7IrResponses>({
-    IR_OCP_POPPK: 'STRONG_QUANT',
-    IR_OCE_DOSE: 'STRONG_QUANT',
-    IR_LABEL_NEGOTIATION: 'STRONG_QUANT',
-  });
+  const update = <N extends StageNumber>(stage: N, values: Partial<CampaignDrafts[N]>) => {
+    if (actions.some((a) => a.stage === stage)) return;
+    setDraft((prev) => ({ ...prev, [stage]: { ...prev[stage], ...values } }));
+  };
+  const lock = (stage: StageNumber) => setActions(lockCampaignStage(config, actions, draft[stage]));
+  const redo = (action: CampaignAction) => {
+    setActions(reopenCampaignStage(actions, action.stage));
+    setDraft({ ...defaults(), [action.stage]: action });
+    if (finalScorecard) setRunId(newRunId());
+    setStep(`STAGE_${action.stage}`);
+  };
 
-  // Locked outcomes per stage
-  const [s1Out, setS1Out] = useState<Stage1Outcome | null>(null);
-  const [s2Out, setS2Out] = useState<Stage2SadMadOutcome | null>(null);
-  const [s3Out, setS3Out] = useState<Stage3PopPkOutcome | null>(null);
-  const [s4Out, setS4Out] = useState<Stage4Outcome | null>(null);
-  const [s5Out, setS5Out] = useState<Stage5Outcome | null>(null);
-  const [s6Out, setS6Out] = useState<Stage6Outcome | null>(null);
-  const [s7Out, setS7Out] = useState<Stage7Outcome | null>(null);
-
-  // Live cross-stage compounding evidence state (Stage 1 -> 8)
-  const evidenceState = useMemo(
-    () =>
-      deriveEvidenceState({
-        asset,
-        stage1: s1Out,
-        stage2: s2Out,
-        stage3: s3Out,
-        stage4: s4Out,
-        stage5: s5Out,
-        stage6: s6Out,
-      }),
-    [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out]
-  );
-
-  // Live previews coupled to upstream evidence!
+  // Once locked, receipt, plots, HUD and export all come from the same decisions.
+  const s3Locked = Boolean(s3Out);
+  const s4Locked = Boolean(s4Out);
   const liveS3 = useMemo(
-    () => evaluateStage3PopPkLab(asset, s3Spec, { stage1: s1Out, stage2: s2Out }),
-    [asset, s3Spec, s1Out, s2Out]
+    () => s3Out ?? evaluateStage3PopPkLab(asset, s3Spec, { stage1: s1Out, stage2: s2Out }),
+    [s3Out, asset, s3Spec, s1Out, s2Out]
   );
-  const liveS4 = useMemo(() => evaluateStage4Crises(asset, s4Dec), [asset, s4Dec]);
-  const stage5Arms = useMemo(
-    () => simulateStage5DoseArms(asset, evidenceState),
-    [asset, evidenceState]
-  );
+  const liveS4 = useMemo(() => s4Out ?? evaluateStage4Crises(asset, s4Dec), [s4Out, asset, s4Dec]);
+  const stage5Arms = useMemo(() => s5Out?.arms ?? simulateStage5DoseArms(asset, evidenceState),
+    [s5Out, asset, evidenceState]);
 
   const stage2Shock = useMemo(() => getStage2ShockInfo(asset), [asset]);
   const stage4CmcCopy = useMemo(() => getStage4CmcCrisisCopy(asset), [asset]);
@@ -280,162 +223,29 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
   );
   const stage6PillarCopy = useMemo(() => getStage6ModalityPillarCopy(asset), [asset]);
 
-  const stage7Irs = useMemo(() => {
-    if (!s5Out || !s6Out) return [];
-    return generateStage7FdaIrs({
-      asset,
-      stage1: s1Out,
-      stage2: s2Out,
-      stage3: s3Out,
-      stage4: s4Out,
-      stage5: s5Out,
-      stage6: s6Out,
-      evidence: evidenceState,
-    });
-  }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, evidenceState]);
-
-  const uspiClauses = useMemo(() => {
-    if (!s5Out) return [];
-    return generateUspiRedlineClauses(asset, s5Out);
-  }, [asset, s5Out]);
-
-  // Live KPI HUD
-  const hud = useMemo(() => {
-    let months =
-      startStage === 'STAGE_1_FIH' ? 0 : startStage === 'STAGE_3_POPPK_LAB' ? 18.5 : 26;
-    let budget =
-      startStage === 'STAGE_1_FIH' ? 0 : startStage === 'STAGE_3_POPPK_LAB' ? 9.0 : 14.5;
-    let regTrust = difficulty === 'PRINCIPAL_HARDCORE' ? 54 : 62;
-    let opsTrust = difficulty === 'PRINCIPAL_HARDCORE' ? 58 : 65;
-    let modelCred = difficulty === 'PRINCIPAL_HARDCORE' ? 56 : 64;
-
-    if (s1Out) {
-      months += s1Out.monthsElapsed;
-      budget += s1Out.budgetSpentM;
-      regTrust += s1Out.regTrustDelta;
-      opsTrust += s1Out.clinOpsTrustDelta;
-      modelCred += s1Out.modelCredibilityDelta;
-    }
-    if (s2Out) {
-      months += s2Out.monthsElapsed;
-      budget += s2Out.budgetSpentM;
-      regTrust += s2Out.regTrustDelta;
-      opsTrust += s2Out.clinOpsTrustDelta;
-      modelCred += s2Out.modelCredibilityDelta;
-    }
-    if (s3Out) {
-      regTrust += s3Out.regTrustDelta;
-      modelCred += s3Out.modelCredibilityDelta;
-    }
-    if (s4Out) {
-      months += s4Out.monthsElapsed;
-      budget += s4Out.budgetSpentM;
-      regTrust += s4Out.regTrustDelta;
-      opsTrust += s4Out.clinOpsTrustDelta;
-      modelCred += s4Out.modelCredibilityDelta;
-    }
-    if (s5Out) {
-      months += s5Out.monthsElapsed;
-      budget += s5Out.budgetSpentM;
-      regTrust += s5Out.regTrustDelta;
-      opsTrust += s5Out.clinOpsTrustDelta;
-    }
-    if (s6Out) {
-      months += s6Out.monthsElapsed;
-      budget += s6Out.budgetSpentM;
-      regTrust += s6Out.regTrustDelta;
-      opsTrust += s6Out.clinOpsTrustDelta;
-    }
-    if (s7Out) {
-      regTrust += s7Out.regTrustDelta;
-    }
-    if (uspiOut) {
-      regTrust += uspiOut.regTrustDelta;
-    }
-    if (portfolioOut) {
-      months += portfolioOut.monthsDelta;
-      budget += portfolioOut.budgetDeltaM;
-      opsTrust += portfolioOut.clinOpsTrustDelta;
-    }
-
-    return {
-      months: Number(months.toFixed(1)),
-      budget: Number(budget.toFixed(1)),
-      regTrust: clampScore(regTrust),
-      opsTrust: clampScore(opsTrust),
-      modelCred: clampScore(modelCred),
-    };
-  }, [startStage, difficulty, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, uspiOut, portfolioOut]);
-
-  const finalScorecard = useMemo(() => {
-    if (!s5Out || !s6Out || !s7Out) return null;
-    return computeCampaignScorecard({
-      asset,
-      stage1: s1Out,
-      stage2: s2Out,
-      stage3: s3Out,
-      stage4: s4Out,
-      stage5: s5Out,
-      stage6: s6Out,
-      stage7: s7Out,
-      uspiAudit: uspiOut,
-      portfolioOutcome: portfolioOut,
-      regulatoryTrust: hud.regTrust,
-      clinOpsTrust: hud.opsTrust,
-      modelCredibility: hud.modelCred,
-      totalMonths: hud.months,
-      totalBudgetM: hud.budget,
-    });
-  }, [asset, s1Out, s2Out, s3Out, s4Out, s5Out, s6Out, s7Out, uspiOut, portfolioOut, hud]);
-
   useEffect(() => {
-    if (step !== 'STAGE_8' || !finalScorecard || !onCampaignComplete) return;
-    const key = `${asset.physics.archetype}_${seed}_${finalScorecard.overallScore}_${finalScorecard.pmrCount}`;
-    if (lastRecordedKeyRef.current === key) return;
-    lastRecordedKeyRef.current = key;
-    onCampaignComplete({
-      archetypeId: asset.physics.archetype,
-      codeName: asset.physics.codeName,
-      difficulty,
-      overallScore: finalScorecard.overallScore,
-      letterGrade: finalScorecard.letterGrade,
-      verdict: finalScorecard.verdict,
-      pmrCount: finalScorecard.pmrCount,
-      seed,
-    });
-  }, [step, finalScorecard, onCampaignComplete, asset, seed, difficulty]);
-
-  const [s3Locked, setS3Locked] = useState<boolean>(false);
-  const [s4Locked, setS4Locked] = useState<boolean>(false);
+    if (step !== 'STAGE_8' || !finalScorecard || !onCampaignComplete || !runId) return;
+    if (lastRecordedKeyRef.current === runId) return;
+    lastRecordedKeyRef.current = runId;
+    const record = {
+      runId, archetypeId: archetype, codeName: asset.physics.codeName, difficulty, startStage, portfolioMode,
+      overallScore: finalScorecard.overallScore, letterGrade: finalScorecard.letterGrade,
+      verdict: finalScorecard.verdict, pmrCount: finalScorecard.pmrCount, seed,
+    };
+    onCampaignComplete(record);
+  }, [step, finalScorecard, runId, onCampaignComplete, archetype, seed, asset, difficulty, startStage, portfolioMode]);
 
   const resetProgress = () => {
-    setS1Out(null);
-    setS2Out(null);
-    setS3Out(null);
-    setS4Out(null);
-    setS5Out(null);
-    setS6Out(null);
-    setS7Out(null);
-    setUspiOut(null);
-    setPortfolioOut(null);
+    setActions([]);
+    setDraft(defaults());
     setImportedReplay(null);
     setImportErrorZh('');
-    setS3Spec(EMPTY_POPPK_SPEC);
-    setS3Locked(false);
-    setS4Locked(false);
+    setStep('SETUP');
   };
 
   const handleExportReplay = () => {
     if (!finalScorecard) return;
-    const snap = buildCampaignReplaySnapshot({
-      asset,
-      difficulty,
-      startStage,
-      portfolioMode,
-      scorecard: finalScorecard,
-      uspiAudit: uspiOut,
-      portfolioOutcome: portfolioOut,
-    });
+    const snap = exportCampaignRun(config, actions);
     const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -445,37 +255,28 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
     URL.revokeObjectURL(url);
   };
 
-  const handleImportReplay = (file: File) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const parsed = parseCampaignReplaySnapshot(String(reader.result ?? ''));
-      if (!parsed) {
-        setImportErrorZh('导入失败：JSON 文件不是有效的 Campaign War Room 战报快照。');
-        return;
-      }
-      setImportErrorZh('');
-      setImportedReplay(parsed);
-    };
-    reader.readAsText(file);
+  const handleImportReplay = async (file: File) => {
+    setImportErrorZh('');
+    setImportedReplay(null);
+    try {
+      if (file.size > 256_000) throw new Error('战报超出大小限制。');
+      setImportedReplay(importCampaignRun(await file.text()));
+    } catch (err) {
+      setImportErrorZh(err instanceof Error ? err.message : '战报读取失败。');
+    }
   };
 
+  const newRunId = () => globalThis.crypto?.randomUUID?.() ?? `campaign_${Date.now()}`;
   const startCampaign = () => {
     resetProgress();
-    // Auto-select sensible default DDI strategy for pure biologics so player starts clean
-    setS6Dec((p) => ({
-      ...p,
-      ddiStrategy: asset.physics.fmMajorPathway < 0.1 ? 'PBPK_WAIVER_ONLY' : 'CLINICAL_DDI_PLUS_PBPK',
-    }));
-    if (startStage === 'STAGE_1_FIH') setStep('STAGE_1');
-    else if (startStage === 'STAGE_3_POPPK_LAB') setStep('STAGE_3');
-    else setStep('STAGE_5');
+    setRunId(newRunId());
+    setStep(`STAGE_${start.first}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const rollNewSeed = () => {
-    setSeed(Math.floor(100000 + Math.random() * 899999));
-    resetProgress();
-    setStep('SETUP');
+    const next = Math.floor(100000 + Math.random() * 899999);
+    changeConfig({ seed: next === seed ? next + 1 : next });
   };
 
   const cohortAScatter = useMemo(
@@ -534,30 +335,35 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(
-                  buildAbsoluteShareUrl({ tab: 'campaign', archetype, seed })
-                );
-                setCopiedWarRoomUrl(true);
-                setTimeout(() => setCopiedWarRoomUrl(false), 1800);
+              onClick={async () => {
+                const url = buildAbsoluteShareUrl({ tab: 'campaign', ...config });
+                try {
+                  await navigator.clipboard.writeText(url);
+                  setManualShareUrl('');
+                  setCopiedWarRoomUrl(true);
+                  setTimeout(() => setCopiedWarRoomUrl(false), 1800);
+                } catch {
+                  setCopiedWarRoomUrl(false);
+                  setManualShareUrl(url);
+                }
               }}
               className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#444746] transition hover:bg-[#f8f9fa]"
             >
               {copiedWarRoomUrl ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[#137333]" />
-                  已复制战局链接
+                  已复制开局链接
                 </>
               ) : (
                 <>
                   <Link2 className="h-3.5 w-3.5" />
-                  复制战局链接
+                  复制开局链接
                 </>
               )}
             </button>
             {step !== 'SETUP' && (
               <button
-                onClick={() => setStep('SETUP')}
+                onClick={resetProgress}
                 className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] bg-white px-4 py-2 text-xs font-medium text-[#444746] transition hover:bg-[#f8f9fa]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -567,6 +373,12 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           </div>
         </div>
 
+        {manualShareUrl && (
+          <label className="mt-3 block text-xs">
+            浏览器未允许自动复制，请手动复制开局链接。
+            <input readOnly onFocus={(e) => e.target.select()} value={manualShareUrl} className="block w-full rounded border p-2" />
+          </label>
+        )}
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <HudStat icon={Clock} label="累计研发耗时" value={`${hud.months} 月`} tone="sky" />
           <HudStat icon={DollarSign} label="累计临药/临床经费" value={`$${hud.budget}M`} tone="amber" />
@@ -600,6 +412,13 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           </div>
         )}
 
+        <p className="mt-3 text-xs leading-relaxed text-slate-600">
+          本局从 Stage {start.first} 开始。面板含开局前已耗用的 {start.months} 月和 ${start.budget}M，
+          效率分仅比较剩余阶段（基准 {start.remainingMonths} 月、${start.remainingBudget}M）。
+          {start.first > 1 && '跳过的阶段没有已完成的评审记录，也不计奖励。'}
+          {start.first === 5 && '未提供 Stage 3 模型依据，本局不授予高可信度或模型强辩资格。'}
+          {start.first === 5 && portfolioMode && '组合事件仅在 Stage 4 生效，本局不计组合结果。'}
+        </p>
         {/* 9-Step Progress Strip */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {STEPS_NAV.map((s) => (
@@ -618,6 +437,20 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             </div>
           ))}
         </div>
+        {actions.length > 0 && (
+          <details className="mt-3 text-xs text-slate-700">
+            <summary className="cursor-pointer font-semibold">重做已锁定的阶段</summary>
+            <p className="my-2">选择后会解除该阶段的锁定，清除后续选择和得分。已完成的战绩会保留。</p>
+            <div className="flex flex-wrap gap-2">
+              {actions.map((action) => (
+                <button key={action.stage} type="button" onClick={() => redo(action)}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 hover:bg-slate-50">
+                  重做 Stage {action.stage}
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
 
       {/* =================================================================== */}
@@ -638,7 +471,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setPortfolioMode((p) => !p)}
+                  onClick={() => changeConfig({ portfolioMode: !portfolioMode })}
                   className={`rounded-lg border px-3 py-1 text-xs font-semibold transition ${
                     portfolioMode
                       ? 'border-amber-500 bg-amber-100 text-amber-950'
@@ -651,7 +484,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   {(['STANDARD', 'PRINCIPAL_HARDCORE'] as CampaignDifficulty[]).map((d) => (
                     <button
                       key={d}
-                      onClick={() => setDifficulty(d)}
+                      onClick={() => changeConfig({ difficulty: d })}
                       className={`rounded-full px-3.5 py-1 text-xs font-medium transition ${
                         difficulty === d ? 'bg-[#1a73e8] text-white shadow-sm' : 'text-[#444746] hover:text-[#1f1f1f]'
                       }`}
@@ -669,7 +502,8 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                     className="hidden"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
-                      if (f) handleImportReplay(f);
+                      if (f) void handleImportReplay(f);
+                      e.target.value = '';
                     }}
                   />
                 </label>
@@ -697,8 +531,23 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   </button>
                 </div>
                 <div className="font-mono text-[11px]">
-                  峰值销售 ${importedReplay.peakSalesEstimateB}B/yr · 总耗时 {importedReplay.totalMonths} 月 · 经费 ${importedReplay.totalBudgetM}M · PMR {importedReplay.pmrCount} 项
+                  假设获批后的模拟峰值销售 ${importedReplay.peakSalesEstimateB}B/yr · 总耗时 {importedReplay.totalMonths} 月 · 经费 ${importedReplay.totalBudgetM}M · PMR {importedReplay.pmrCount} 项
                 </div>
+                {importedReplay.schemaVersion === 'WAR_ROOM_V4' ? (
+                  <p>V4 历史快照仅供查看，缺少有序动作，无法重演。导入不会新增战绩。</p>
+                ) : (
+                  <div className="space-y-1">
+                    <p>引擎 {importedReplay.engineVersion} 已按顺序重演 {importedReplay.actions.length} 个阶段，结果一致。导入不会新增战绩。</p>
+                    <p>{importedReplay.difficulty} · {importedReplay.startStage} · {importedReplay.portfolioMode ? '组合模式' : '单管线'}</p>
+                    <ReplaySteps key={importedReplay.exportedAt} replay={importedReplay} />
+                  </div>
+                )}
+                <details>
+                  <summary className="cursor-pointer">查看事件轨迹</summary>
+                  {importedReplay.causalChainTrace.map((event, i) => (
+                    <p key={i}>{event.stage} · {event.eventZh} · {event.downstreamImpactZh}</p>
+                  ))}
+                </details>
                 {importedReplay.uspiAuditSummaryZh && (
                   <div className="text-[11px]">{importedReplay.uspiAuditSummaryZh}</div>
                 )}
@@ -714,7 +563,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 return (
                   <button
                     key={item.id}
-                    onClick={() => setArchetype(item.id)}
+                    onClick={() => changeConfig({ archetype: item.id })}
                     className={`rounded-xl border p-3.5 text-left transition ${
                       selected
                         ? 'border-pharma-600 bg-pharma-50/75 ring-2 ring-pharma-500/20'
@@ -763,7 +612,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 ].map((opt) => (
                   <button
                     key={opt.id}
-                    onClick={() => setStartStage(opt.id)}
+                    onClick={() => changeConfig({ startStage: opt.id })}
                     className={`rounded-xl border p-3.5 text-left transition ${
                       startStage === opt.id
                         ? 'border-pharma-600 bg-pharma-50/75 ring-2 ring-pharma-500/20'
@@ -909,10 +758,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               候选数值来自本局隐藏目标值、固定倍率和下限。表中 PK 与 TK 数据仅提供情景背景，未用于反推这些候选值。
             </p>
             <DecisionGroup
+              disabled={!!s1Out}
               title={`FIH 情景选项（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
               shuffleKey={seed + 101}
               value={s1Dec.startingDoseStrategy}
-              onChange={(v) => setS1Dec((p) => ({ ...p, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] }))}
+              onChange={(v) => update(1, { decision: { ...s1Dec, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] } })}
               options={[
                 { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: '模拟 MABEL 取向的选项，未进行体外推算。' },
                 { id: 'ALLOMETRIC_BALANCED', label: `多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '模拟 NOAEL 取向的选项，未从表中计算安全系数。' },
@@ -920,10 +770,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               ]}
             />
             <DecisionGroup
+              disabled={!!s1Out}
               title="剂量递增设计"
               shuffleKey={seed + 102}
               value={s1Dec.escalationDesign}
-              onChange={(v) => setS1Dec((p) => ({ ...p, escalationDesign: v as Stage1Decisions['escalationDesign'] }))}
+              onChange={(v) => update(1, { decision: { ...s1Dec, escalationDesign: v as Stage1Decisions['escalationDesign'] } })}
               options={[
                 { id: 'ATD_TO_BOIN', label: '加速滴定（ATD）→ BOIN 贝叶斯递增', desc: '早期单人快速爬坡，触发 2 级毒性后转入贝叶斯最优区间（BOIN）控靶。' },
                 { id: 'STEP_UP_PRIMING', label: 'Cycle 1 阶梯脱敏递增 (Step-Up Priming)', desc: '在周期 1 引入 1–2 次低剂量诱导预激后再跃升至目标维持剂量。' },
@@ -931,10 +782,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               ]}
             />
             <DecisionGroup
+              disabled={!!s1Out}
               title="Phase 1 PK 采样策略"
               shuffleKey={seed + 103}
               value={s1Dec.samplingStrategy}
-              onChange={(v) => setS1Dec((p) => ({ ...p, samplingStrategy: v as Stage1Decisions['samplingStrategy'] }))}
+              onChange={(v) => update(1, { decision: { ...s1Dec, samplingStrategy: v as Stage1Decisions['samplingStrategy'] } })}
               options={[
                 { id: 'D_OPTIMAL_BALANCED', label: 'D-Optimal 混合采样（密集子队列 + 稀疏扩展）', desc: '仅在首剂与稳态采集 6 个关键信息点，平衡参数可识别度与站点负荷。' },
                 { id: 'STRICT_INTENSIVE', label: '全员 12 点严格密集采样', desc: '完整刻画每位受试者吸收与消除相，便于非房室分析（NCA）直接出值。' },
@@ -942,7 +794,8 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               ]}
             />
             <button
-              onClick={() => setS1Out(evaluateStage1Fih(asset, s1Dec))}
+              disabled={!!s1Out}
+              onClick={() => lock(1)}
               className="w-full rounded-xl bg-pharma-700 py-2.5 text-xs font-bold text-white hover:bg-pharma-800"
             >
               运行 IND 审评与 Phase 1 队列模拟
@@ -1004,14 +857,14 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               title="1. 早研突发部门事件处置（选项顺序已随机打乱）"
               shuffleKey={seed + 201}
               value={s2Choice}
-              onChange={(v) => setS2Choice(v as 'OPTIMAL' | 'SUBOPTIMAL' | 'RECKLESS')}
+              onChange={(v) => update(2, { choice: v as CampaignDrafts[2]['choice'] })}
               options={stage2Shock.options}
             />
             <DecisionGroup
               title="2. Phase 1 Backfill 队列与转化 PD 生物标志物策略（FDA 2024 Project Optimus）"
               shuffleKey={seed + 202}
               value={s2Backfill}
-              onChange={(v) => setS2Backfill(v as Stage2BackfillChoice)}
+              onChange={(v) => update(2, { backfill: v as Stage2BackfillChoice })}
               options={[
                 {
                   id: 'BACKFILL_LOWER_DOSES_PD',
@@ -1032,7 +885,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             />
             <button
               onClick={() => {
-                setS2Out(evaluateStage2SadMad(asset, s2Choice, s2Backfill));
+                lock(2);
                 setStep('STAGE_3');
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
@@ -1134,7 +987,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                         disabled={s3Locked}
                         checked={Boolean(s3Spec[item.key])}
                         onChange={(e) =>
-                          setS3Spec((p) => ({ ...p, [item.key]: e.target.checked }))
+                          update(3, { decision: { ...s3Spec, [item.key]: e.target.checked } })
                         }
                         className="h-4 w-4 rounded accent-pharma-600"
                       />
@@ -1161,7 +1014,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                           type="button"
                           disabled={s3Locked}
                           aria-pressed={s3Spec.estimationMethod === m.id}
-                          onClick={() => setS3Spec((p) => ({ ...p, estimationMethod: m.id }))}
+                          onClick={() => update(3, { decision: { ...s3Spec, estimationMethod: m.id } })}
                           className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
                             (s3Spec.estimationMethod ?? 'FOCE_I_M1_DROP') === m.id
                               ? 'border-pharma-600 bg-pharma-700 text-white'
@@ -1286,8 +1139,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               {!s3Locked ? (
                 <button
                   onClick={() => {
-                    setS3Out(liveS3);
-                    setS3Locked(true);
+                    lock(3);
                   }}
                   className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
                 >
@@ -1321,10 +1173,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 {stage4CmcCopy.alertPrefixZh}
               </p>
               <DecisionGroup
+                disabled={s4Locked}
                 title={stage4CmcCopy.groupTitleZh}
                 shuffleKey={seed + 401}
                 value={s4Dec.cmcChoice}
-                onChange={(v) => setS4Dec((p) => ({ ...p, cmcChoice: v as CmcCrisisChoice }))}
+                onChange={(v) => update(4, { decision: { ...s4Dec, cmcChoice: v as CmcCrisisChoice } })}
                 options={[
                   { id: 'RBA_BRIDGE_POPPK_POOL', label: stage4CmcCopy.optBridgeLabel, desc: stage4CmcCopy.optBridgeDesc },
                   { id: 'BLIND_SAME_DOSE_SWAP', label: stage4CmcCopy.optBlindLabel, desc: stage4CmcCopy.optBlindDesc },
@@ -1347,10 +1200,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 站点频发 ±5 min 方案偏离，ClinOps 要求放宽至 ±30 min、10 点砍至 5 点，并提议“由护士统一按计划时间（Nominal Time）入表以减少数据质疑（Query）”。
               </p>
               <DecisionGroup
+                disabled={s4Locked}
                 title="ClinOps 采血窗博弈"
                 shuffleKey={seed + 402}
                 value={s4Dec.clinOpsChoice}
-                onChange={(v) => setS4Dec((p) => ({ ...p, clinOpsChoice: v as ClinOpsToleranceChoice }))}
+                onChange={(v) => update(4, { decision: { ...s4Dec, clinOpsChoice: v as ClinOpsToleranceChoice } })}
                 options={[
                   { id: 'D_OPTIMAL_ACTUAL_TIME', label: '同意精简至 D-Optimal 5 点并放宽至 ±30 min，但 eCRF 强校验精确实际时间', desc: '放宽方案偏离判定窗，但要求精确到分钟记录给药与采血真实时间戳。' },
                   { id: 'ALLOW_NOMINAL_TIME', label: '同意放宽至 ±30 min 与 5 点采血，并允许按计划时间（Nominal Time）入表', desc: '最大化压缩 DM 数据清理成本、将站点采血 Query 降至零，加速月度锁库。' },
@@ -1359,8 +1213,8 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               />
               {s4Locked && (
                 <div className="rounded-lg bg-slate-100 p-2.5 text-[11px] text-slate-800">
-                  <strong>蒙特卡洛结果：</strong> Cmax 偏倚 <strong>{liveS4.cmaxBiasPct}%</strong> | CL η-Shrinkage{' '}
-                  <strong className={liveS4.etaShrinkagePct > 30 ? 'text-rose-700' : 'text-emerald-700'}>
+                  <strong>规则模拟</strong> · Cmax 偏倚 <strong>{liveS4.cmaxBiasPct}%</strong> | CL η-Shrinkage{' '}
+                  <strong className={liveS4.etaShrinkagePct > 25 ? 'text-rose-700' : 'text-emerald-700'}>
                     {liveS4.etaShrinkagePct}%
                   </strong>{' '}
                   · {liveS4.crisisCSummaryZh}
@@ -1375,10 +1229,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 {stage4ExtraCopy.descZh}
               </p>
               <DecisionGroup
+                disabled={s4Locked}
                 title="专项跨部门定策"
                 shuffleKey={seed + 403}
                 value={s4Dec.extraChoice}
-                onChange={(v) => setS4Dec((p) => ({ ...p, extraChoice: v as ExtraCrisisChoice }))}
+                onChange={(v) => update(4, { decision: { ...s4Dec, extraChoice: v as ExtraCrisisChoice } })}
                 options={[
                   { id: 'STRATEGIC_QUANT', label: stage4ExtraCopy.optBest, desc: '投入定向定量验证与机制拆分，争取在方案层面一劳永逸闭环。' },
                   { id: 'COMPROMISE_PASSIVE', label: stage4ExtraCopy.optMid, desc: '采纳跨部门折中方案，分阶段补足证据以平衡短期时间表。' },
@@ -1399,10 +1254,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 🏢 VP 双管线组合资源争夺事件（Portfolio Contention）：兄弟 Phase 2 管线 PMX-SISTER 同时爆发中心实验室与生物分析拥堵！
               </div>
               <DecisionGroup
+                disabled={s4Locked}
                 title="如何统筹本管线与兄弟管线的 CRO / 生物分析产能？"
                 shuffleKey={seed + 455}
-                value={portfolioChoice}
-                onChange={(v) => setPortfolioChoice(v as PortfolioAllocationChoice)}
+                value={portfolioChoice ?? ''}
+                onChange={(v) => update(4, { portfolio: v as PortfolioAllocationChoice })}
                 options={[
                   {
                     id: 'QUANT_MIDD_SHARE',
@@ -1433,9 +1289,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             {!s4Locked ? (
               <button
                 onClick={() => {
-                  setS4Out(liveS4);
-                  if (portfolioMode) setPortfolioOut(evaluatePortfolioTradeoff(portfolioChoice));
-                  setS4Locked(true);
+                  lock(4);
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
               >
@@ -1530,7 +1384,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             <DecisionGroup
               title="选择推进至注册性 III 期的目标方案"
               value={s5Dec.selectedTier}
-              onChange={(v) => setS5Dec((p) => ({ ...p, selectedTier: v as DoseTierV2 }))}
+              onChange={(v) => update(5, { decision: { ...s5Dec, selectedTier: v as DoseTierV2 } })}
               options={stage5Arms.map((a) => ({
                 id: a.tier,
                 label: `[${a.tier}] ${a.doseLabel}`,
@@ -1543,7 +1397,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               title="EOP2 注册试验架构"
               shuffleKey={seed + 501}
               value={s5Dec.optimusDesign}
-              onChange={(v) => setS5Dec((p) => ({ ...p, optimusDesign: v as Stage5Decisions['optimusDesign'] }))}
+              onChange={(v) => update(5, { decision: { ...s5Dec, optimusDesign: v as Stage5Decisions['optimusDesign'] } })}
               options={[
                 { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: '无缝随机双剂量 II/III 期（Seamless Phase 2/3）', desc: '先期随机 2 剂量评估纵向耐受与 ORR，期中定型后无缝并入确证性 III 期。' },
                 { id: 'SINGLE_ARM_MTD', label: '单臂加速批准路径 + 承诺上市后剂量 PMR', desc: '以最高表面 ORR 最快速度递交 AA 抢占先发窗口，上市后再行低剂量验证。' },
@@ -1552,7 +1406,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             />
             <button
               onClick={() => {
-                setS5Out(evaluateStage5Optimus(asset, s5Dec, evidenceState));
+                lock(5);
                 setStep('STAGE_6');
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
@@ -1593,21 +1447,21 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 title={stage6PillarCopy.ddiTitleZh}
                 shuffleKey={seed + 601}
                 value={s6Dec.ddiStrategy}
-                onChange={(v) => setS6Dec((p) => ({ ...p, ddiStrategy: v as Stage6Decisions['ddiStrategy'] }))}
+                onChange={(v) => update(6, { decision: { ...s6Dec, ddiStrategy: v as Stage6Decisions['ddiStrategy'] } })}
                 options={stage6PillarCopy.ddiOptions}
               />
               <DecisionGroup
                 title={stage6PillarCopy.qtcTitleZh}
                 shuffleKey={seed + 602}
                 value={s6Dec.qtcStrategy}
-                onChange={(v) => setS6Dec((p) => ({ ...p, qtcStrategy: v as Stage6Decisions['qtcStrategy'] }))}
+                onChange={(v) => update(6, { decision: { ...s6Dec, qtcStrategy: v as Stage6Decisions['qtcStrategy'] } })}
                 options={stage6PillarCopy.qtcOptions}
               />
               <DecisionGroup
                 title={stage6PillarCopy.renalTitleZh}
                 shuffleKey={seed + 603}
                 value={s6Dec.renalStrategy}
-                onChange={(v) => setS6Dec((p) => ({ ...p, renalStrategy: v as Stage6Decisions['renalStrategy'] }))}
+                onChange={(v) => update(6, { decision: { ...s6Dec, renalStrategy: v as Stage6Decisions['renalStrategy'] } })}
                 options={[
                   { id: 'UNBOUND_RENAL_POPPK', label: 'PopPK 群体入组 + 游离暴露评估覆盖中重度肾损', desc: '在 III 期主动纳入中度肾损并测定游离浓度支撑全谱 Section 8.6 标签。' },
                   { id: 'EXCLUDE_MOD_SEVERE_RI', label: '排除中重度肾损，仅凭常规健康肾功能申报', desc: '保持 Phase 3 人群纯净、降低非药物相关肾脏 AE 噪音。' },
@@ -1617,7 +1471,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 title={stage6PillarCopy.hepaticTitleZh}
                 shuffleKey={seed + 604}
                 value={s6Dec.hepaticStrategy}
-                onChange={(v) => setS6Dec((p) => ({ ...p, hepaticStrategy: v as Stage6Decisions['hepaticStrategy'] }))}
+                onChange={(v) => update(6, { decision: { ...s6Dec, hepaticStrategy: v as Stage6Decisions['hepaticStrategy'] } })}
                 options={[
                   { id: 'UNBOUND_HEPATIC_2026', label: '实测游离分数 fu 并按游离 AUC_u 定标商业片规格', desc: '针对 Child-Pugh B/C 低白蛋白血症直接测量游离暴露比决定调量。' },
                   { id: 'TOTAL_EXPOSURE_ONLY', label: '按总血浆暴露 Total AUC 几何均值比制定调量规则', desc: '沿用传统总浓度 LC-MS/MS 数据直接对比正常组与肝损组 AUC。' },
@@ -1627,7 +1481,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 title="5. 儿科外推（ICH E11A iPSP/PIP）"
                 shuffleKey={seed + 605}
                 value={s6Dec.pediatricStrategy}
-                onChange={(v) => setS6Dec((p) => ({ ...p, pediatricStrategy: v as Stage6Decisions['pediatricStrategy'] }))}
+                onChange={(v) => update(6, { decision: { ...s6Dec, pediatricStrategy: v as Stage6Decisions['pediatricStrategy'] } })}
                 options={[
                   { id: 'ICH_E11A_ALLOMETRY_IPSP', label: 'EOP2 前置提交异速缩放体重分段 iPSP/PIP 计划', desc: '提前与 FDA/EMA 对齐暴露匹配外推，争取 6 个月儿科专利独占期。' },
                   { id: 'DEFER_PEDIATRIC_LATE', label: '申请推迟儿科开发（Deferral），聚焦成人首轮获批', desc: '集中全部临药与临床资源冲刺成人适应症上市，之后再启动儿科。' },
@@ -1637,7 +1491,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 title="6. 全球 MRCT/PGx（ICH E17）"
                 shuffleKey={seed + 606}
                 value={s6Dec.mrctStrategy}
-                onChange={(v) => setS6Dec((p) => ({ ...p, mrctStrategy: v as Stage6Decisions['mrctStrategy'] }))}
+                onChange={(v) => update(6, { decision: { ...s6Dec, mrctStrategy: v as Stage6Decisions['mrctStrategy'] } })}
                 options={[
                   { id: 'ICH_E17_UNIFIED_PGX', label: '全球统一起始剂量 + 全员前瞻双位点 PGx 与统一支持治疗', desc: '以协变量拆分内在/外在种族因素，维持全球 III 期主终点池化一致。' },
                   { id: 'REGIONAL_SPLIT_DOSE', label: '为东亚/日本单设低一档起始剂量并独立桥接', desc: '优先满足亚洲研究者对低体重人群耐受性的担忧，分区管理剂量。' },
@@ -1648,7 +1502,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             <div className="flex justify-end">
               <button
                 onClick={() => {
-                  setS6Out(evaluateStage6ClinPharm(asset, s6Dec, evidenceState));
+                  lock(6);
                   setStep('STAGE_7');
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
@@ -1686,12 +1540,9 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 <DecisionGroup
                   title="选择你的 48 小时 FDA 官方书面回复策略"
                   shuffleKey={seed + 700 + ir.id.length}
-                  value={s7Resp[ir.id] ?? 'STRONG_QUANT'}
+                  value={s7Resp[ir.id as keyof typeof s7Resp]}
                   onChange={(v) =>
-                    setS7Resp((p) => ({
-                      ...p,
-                      [ir.id]: v as 'STRONG_QUANT' | 'CONCEDE_PMR' | 'WEAK_DEFENSE',
-                    }))
+                    update(7, { responses: { ...s7Resp, [ir.id]: v } })
                   }
                   options={ir.options}
                 />
@@ -1729,7 +1580,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                       <button
                         key={btn.id}
                         type="button"
-                        onClick={() => setUspiActions((p) => ({ ...p, [clause.id]: btn.id }))}
+                        onClick={() => update(7, { uspi: { ...uspiActions, [clause.id]: btn.id } })}
                         className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
                           uspiActions[clause.id] === btn.id
                             ? btn.id === 'REDLINE_FIX_ERROR'
@@ -1750,8 +1601,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div className="flex justify-end">
             <button
               onClick={() => {
-                setS7Out(evaluateStage7FdaIrs(s7Resp, stage7Irs));
-                setUspiOut(evaluateUspiRedlineAudit(uspiClauses, uspiActions));
+                lock(7);
                 setStep('STAGE_8');
               }}
               className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
@@ -1772,7 +1622,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             className={`rounded-2xl border p-6 shadow-sm ${
               finalScorecard.verdict === 'FIRST_CYCLE_CLEAN_APPROVAL'
                 ? 'border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-950'
-                : finalScorecard.verdict === 'APPROVAL_WITH_PMR'
+                : finalScorecard.verdict === 'APPROVAL_WITH_PMR' || finalScorecard.verdict === 'APPROVAL_WITH_LIMITATIONS'
                 ? 'border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50 text-amber-950'
                 : 'border-rose-300 bg-gradient-to-r from-rose-50 to-red-50 text-rose-950'
             }`}
@@ -1791,7 +1641,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <div className="inline-flex items-center gap-1 text-[11px] font-semibold">
-                    <TrendingUp className="h-3.5 w-3.5" /> 预计商业峰值销售
+                    <TrendingUp className="h-3.5 w-3.5" /> 假设获批后的模拟峰值销售
                   </div>
                   <div className="font-mono text-2xl font-black">${finalScorecard.peakSalesEstimateB}B / yr</div>
                 </div>
@@ -1818,7 +1668,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-slate-950 p-5 text-slate-100 shadow-sm">
             <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
               <FileText className="h-4 w-4" />
-              Simulated Approved USPI Prescribing Information Excerpt (Sections 2, 7, 8.6/8.7 & 12.3)
+              USPI 模拟审阅记录（Sections 2, 7, 8.6/8.7 & 12.3）
             </div>
             <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-200">
               {finalScorecard.uspiLabelSnippetEn}
@@ -1829,7 +1679,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7 space-y-3">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                 <BarChart3 className="h-4 w-4 text-pharma-700" />
-                FDA 五大审评学科意见（Multi-Discipline Review）
+                模拟审评意见与商业情景分析
               </div>
               {finalScorecard.disciplineReviews.map((rev) => (
                 <div key={rev.discipline} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
@@ -1882,11 +1732,23 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 </div>
               )}
 
+              <div className="space-y-1 rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800">
+                <h3 className="font-bold">模拟事件明细 · 共 {finalScorecard.pmrCount} 项 PMR</h3>
+                {finalScorecard.pmrEvents.map((event) => (
+                  <p key={event.source}>{event.source} · {event.reasonZh}（{event.count} 项）</p>
+                ))}
+                <p>已记录暂停事件 {evidenceState.holdEvents.length} 次
+                  {evidenceState.holdEvents.map((event) => (
+                    <span key={event}> · {event === 'STAGE1_CLINICAL_HOLD' ? 'Stage 1 临床暂停' : 'Stage 5 补充数据暂停'}</span>
+                  ))}
+                </p>
+              </div>
+
               {/* Cross-Stage Causal Inference Audit Trace */}
               {finalScorecard.evidenceState.causalChainTrace.length > 0 && (
                 <div className="rounded-xl border border-pharma-200 bg-pharma-50/40 p-3.5 space-y-2">
                   <div className="text-xs font-bold text-pharma-950">
-                    全周期证据叠加与因果推理链复盘（Stage 1 → Stage 8）
+                    本局证据链复盘（Stage {start.first} → Stage 8）
                   </div>
                   {finalScorecard.evidenceState.causalChainTrace.map((tr, idx) => (
                     <div
@@ -1946,6 +1808,36 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
   );
 };
 
+const ReplaySteps: React.FC<{ replay: Extract<ImportedCampaign, { schemaVersion: 'WAR_ROOM_V5' }> }> = ({ replay }) => {
+  const [index, setIndex] = useState(0);
+  const action = replay.actions[index];
+  const run = useMemo(() => runCampaign(replay, replay.actions.slice(0, index + 1)), [replay, index]);
+  const feedback = [
+    '', run.stage1?.summaryZh, run.stage2?.summaryZh, run.stage3?.summaryZh,
+    [run.stage4?.crisisBSummaryZh, run.stage4?.crisisCSummaryZh, run.stage4?.extraCrisisSummaryZh,
+      run.portfolioOutcome?.summaryZh].filter(Boolean).join(' '),
+    run.stage5?.summaryZh, run.stage6?.summaryZh,
+    [run.stage7?.summaryZh, run.uspiAudit?.summaryZh].join(' '),
+  ][action.stage];
+  return (
+    <div className="rounded-lg bg-white p-3 text-slate-800">
+      <div className="flex flex-wrap gap-2">
+        {replay.actions.map(({ stage }, i) => (
+          <button key={stage} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}
+            className={i === index ? 'font-bold text-pharma-800 underline' : 'text-slate-600'}>
+            Stage {stage}
+          </button>
+        ))}
+      </div>
+      <p className="my-2">{feedback}</p>
+      <p>累计 {run.hud.months} 月 · ${run.hud.budget}M · 模型可信度积分 {run.hud.modelCred}</p>
+      <details><summary className="cursor-pointer">查看原始选择</summary>
+        <pre className="overflow-x-auto">{JSON.stringify(action, null, 2)}</pre>
+      </details>
+    </div>
+  );
+};
+
 const HudStat: React.FC<{
   icon: React.ComponentType<{ className?: string }>;
   label: string;
@@ -1975,7 +1867,8 @@ const DecisionGroup: React.FC<{
   onChange: (val: string) => void;
   options: Array<{ id: string; label: string; desc: string }>;
   shuffleKey?: number;
-}> = ({ title, value, onChange, options, shuffleKey }) => {
+  disabled?: boolean;
+}> = ({ title, value, onChange, options, shuffleKey, disabled }) => {
   const ordered = useMemo(() => {
     if (shuffleKey === undefined) return options;
     const arr = [...options];
@@ -1998,6 +1891,8 @@ const DecisionGroup: React.FC<{
             <button
               key={opt.id}
               type="button"
+              disabled={disabled}
+              aria-pressed={active}
               onClick={() => onChange(opt.id)}
               className={`w-full rounded-xl border p-2.5 text-left transition ${
                 active

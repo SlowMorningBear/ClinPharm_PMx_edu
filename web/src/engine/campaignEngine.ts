@@ -26,6 +26,13 @@ export type CampaignStartStage =
   | 'STAGE_3_POPPK_LAB'
   | 'STAGE_5_OPTIMUS_FILING';
 
+// The HUD shows the full project. Efficiency compares only the stages played.
+export const CAMPAIGN_STARTS = {
+  STAGE_1_FIH: { first: 1, months: 0, budget: 0, remainingMonths: 52, remainingBudget: 52 },
+  STAGE_3_POPPK_LAB: { first: 3, months: 18.5, budget: 9, remainingMonths: 39, remainingBudget: 43 },
+  STAGE_5_OPTIMUS_FILING: { first: 5, months: 26, budget: 14.5, remainingMonths: 27, remainingBudget: 38 },
+} as const satisfies Record<CampaignStartStage, object>;
+
 export type CohortConfounderCause =
   | 'FORMULATION_SHIFT'
   | 'FOOD_EFFECT_FED'
@@ -1326,6 +1333,8 @@ export interface CausalTraceStep {
 }
 
 export interface CampaignEvidenceState {
+  holdEvents: Array<'STAGE1_CLINICAL_HOLD' | 'STAGE5_BACKFILL_HOLD'>;
+  popPkEvidence: 'UNAVAILABLE' | 'LIMITED' | 'REVIEWED';
   signedExposureBiasPct: number; // SIGNED: negative = under-exposure, positive = over-exposure!
   absExposureBiasPct: number;
   effectiveUncertaintyOmegaPct: number;
@@ -1347,12 +1356,15 @@ export function deriveEvidenceState(params: {
   const { asset, stage1, stage2, stage3, stage4, stage5, stage6 } = params;
   const deficiencies: CausalDeficiencyFlag[] = [];
   const trace: CausalTraceStep[] = [];
+  const holdEvents: CampaignEvidenceState['holdEvents'] = [];
+  if (stage1?.clinicalHoldTriggered) holdEvents.push('STAGE1_CLINICAL_HOLD');
+  if (stage5?.compoundedBackfillHold) holdEvents.push('STAGE5_BACKFILL_HOLD');
 
   let signedBiasPct = 0;
   let uncertaintyOmega = stage3 ? stage3.omegaClPct : 30.0;
 
   // Stage 1 compounding
-  if (stage1?.clinicalHoldTriggered) {
+  if (holdEvents.includes('STAGE1_CLINICAL_HOLD')) {
     deficiencies.push('STAGE1_CLINICAL_HOLD');
     trace.push({
       stage: 'Stage 1 (FIH)',
@@ -1372,8 +1384,8 @@ export function deriveEvidenceState(params: {
     });
   } else if (stage1) {
     trace.push({
-      stage: 'Stage 1 (FIH)',
-      eventZh: `高质量 FIH 采样（CL RSE ${stage1.clRsePct}%）与安全爬坡零 Hold`,
+      stage: 'Stage 1 (PK 采样)',
+      eventZh: `采样精度达到本关标准（CL RSE ${stage1.clRsePct}%）`,
       downstreamImpactZh: '为 Stage 3 PopPK 与 Stage 6 MIDD 建模豁免奠定可靠先验底座。',
       severity: 'POSITIVE',
     });
@@ -1462,7 +1474,7 @@ export function deriveEvidenceState(params: {
       uncertaintyOmega += 8.0;
       trace.push({
         stage: 'Stage 4 (ClinOps 采血)',
-        eventZh: `Nominal Time 填表引发 η-Shrinkage=${stage4.etaShrinkagePct}%（>30% 红线）`,
+        eventZh: `Nominal Time 填表引发 η-Shrinkage=${stage4.etaShrinkagePct}%（>25% 教学阈值）`,
         downstreamImpactZh: 'E-R 斜率发生严重衰减失真（+8% 不确定度），破坏 ICH M15 高可信度豁免资格。',
         severity: 'CRITICAL',
       });
@@ -1483,7 +1495,7 @@ export function deriveEvidenceState(params: {
     deficiencies.push('STAGE5_SUBOPTIMAL_DOSE_OR_SINGLE_ARM');
     trace.push({
       stage: 'Stage 5 (Project Optimus)',
-      eventZh: stage5.compoundedBackfillHold
+      eventZh: holdEvents.includes('STAGE5_BACKFILL_HOLD')
         ? '无 Backfill + 单臂 MTD 叠加触发 FDA EOP2 强制补做延迟（+7 月 / +$5.5M）'
         : `注册剂量 ${stage5.selectedArm.doseLabel} 偏离甜点区（PTRS 模拟分 ${stage5.selectedArm.ptrsPct}）`,
       downstreamImpactZh: 'Stage 7 OCE 剂量质疑无法用纯仿真敷衍，面临 PMR 或 CRL 风险。',
@@ -1511,13 +1523,15 @@ export function deriveEvidenceState(params: {
     deficiencies.includes('STAGE4_NOMINAL_TIME_SHRINKAGE');
 
   const middCredibilityTier: 'ICH_M15_HIGH' | 'MODERATE' | 'LOW_DEFICIENT' =
-    !hasCoreModelFlaw && (!stage3 || stage3.reviewPassed)
+    !hasCoreModelFlaw && stage3?.reviewPassed
       ? 'ICH_M15_HIGH'
       : deficiencies.length <= 2 && !deficiencies.includes('STAGE3_UNSOLVED_POPPK_BIAS')
       ? 'MODERATE'
       : 'LOW_DEFICIENT';
 
   return {
+    holdEvents,
+    popPkEvidence: !stage3 ? 'UNAVAILABLE' : stage3.reviewPassed ? 'REVIEWED' : 'LIMITED',
     signedExposureBiasPct: Number(signedBiasPct.toFixed(1)),
     absExposureBiasPct: Number(Math.abs(signedBiasPct).toFixed(1)),
     effectiveUncertaintyOmegaPct: Number(Math.min(75, Math.max(15, uncertaintyOmega)).toFixed(1)),
@@ -2166,7 +2180,7 @@ export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions)
     opsDelta += 10;
     modelDelta -= 20;
     regDelta -= 12;
-    crisisCSummaryZh = `允许计划时间（Nominal Time）填表导致时间错位：Cmax 偏倚飙至 ${cmaxBiasPct}%，CL η-Shrinkage 爆表 37.2%（>30% 红线）！`;
+    crisisCSummaryZh = `允许计划时间（Nominal Time）填表导致时间错位：Cmax 偏倚飙至 ${cmaxBiasPct}%，CL η-Shrinkage 爆表 37.2%（>25% 教学阈值）！`;
   } else {
     cmaxBiasPct = 1.7;
     etaShrinkagePct = 9.2;
@@ -2512,7 +2526,18 @@ export interface Stage6Decisions {
   mrctStrategy: 'ICH_E17_UNIFIED_PGX' | 'REGIONAL_SPLIT_DOSE';
 }
 
+export interface CampaignPmrEvent {
+  source: string;
+  reasonZh: string;
+  count: number;
+}
+
+function countPmrs(events: CampaignPmrEvent[]) {
+  return events.reduce((sum, event) => sum + event.count, 0);
+}
+
 export interface Stage6Outcome {
+  pmrEvents: CampaignPmrEvent[];
   monthsElapsed: number;
   budgetSpentM: number;
   regTrustDelta: number;
@@ -2533,7 +2558,8 @@ export function evaluateStage6ClinPharm(
   const highFm = physics.fmMajorPathway >= 0.45;
   const isPureBiologic = physics.fmMajorPathway < 0.1;
   const lowHerg = physics.hergMarginRatio < 25;
-  const modelTier = evidence?.middCredibilityTier ?? 'ICH_M15_HIGH';
+  const modelTier = evidence?.middCredibilityTier ?? 'MODERATE';
+  const insufficientModel = modelTier === 'LOW_DEFICIENT' || evidence?.popPkEvidence === 'UNAVAILABLE';
   const lowEthnicPmdaEligible =
     physics.archetype === 'GALNAC_SIRNA' ||
     physics.archetype === 'AUTOIMMUNE_MAB' ||
@@ -2543,7 +2569,7 @@ export function evaluateStage6ClinPharm(
   let budget = 22;
   let regDelta = 0;
   let opsDelta = 0;
-  let pmrCount = 0;
+  const pmrEvents: CampaignPmrEvent[] = [];
   let npvBonus = 0;
   let unanchoredWaiverRejected = false;
   let middWaiverCreditGranted = false;
@@ -2573,7 +2599,7 @@ export function evaluateStage6ClinPharm(
       notes.push('⚠️ 非 CYP 清除模态强行按小分子模板补做临床强抑制剂 DDI，属于过度开发（多花 $2.5M、拖慢 1.5 月）。');
     } else {
       regDelta -= 6;
-      pmrCount += 1;
+      pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: '机制论证缺失', count: 1 });
       notes.push('缺少机制/细胞因子 DDI 科学豁免论证导致审评发补并遗留 PMR。');
     }
   } else {
@@ -2584,12 +2610,12 @@ export function evaluateStage6ClinPharm(
       notes.push(`高 fm=${physics.fmMajorPathway} 通路以强抑制剂临床 DDI + PBPK 外推完美闭环（ICH M12）。`);
     } else if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY' && highFm) {
       regDelta -= 10;
-      pmrCount += 1;
+      pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: '豁免依据不足', count: 1 });
       unanchoredWaiverRejected = true;
       notes.push('高 fm 分子无临床锚定纯 PBPK 豁免被 FDA 驳回，追加 PMR。');
     } else {
       regDelta -= 16;
-      pmrCount += 2;
+      pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: '推迟核心相互作用评估', count: 2 });
       npvBonus -= 0.4;
       notes.push('推迟核心 DDI 导致黑框禁用与多项 PMR！');
     }
@@ -2597,18 +2623,18 @@ export function evaluateStage6ClinPharm(
 
   // 2. QTc (Coupled to BOTH hERG margin AND upstream model credibility — flips optimal strategy!)
   if (dec.qtcStrategy === 'CQTC_WAIVER') {
-    if (modelTier === 'LOW_DEFICIENT') {
+    if (insufficientModel) {
       regDelta -= 12;
-      pmrCount += 1;
+      pmrEvents.push({ source: 'Stage 6 / QTc', reasonZh: '模型依据不足', count: 1 });
       unanchoredWaiverRejected = true;
-      notes.push('🚨 上游 PK/采血模型可信度低（未解 PopPK 偏倚或 Nominal Time 高 Shrinkage），FDA 拒绝 C-QTc 豁免并责令补做心脏安全 PMR！');
+      notes.push('🚨 上游模型依据不足或未提供模型评审记录，FDA 拒绝 C-QTc 豁免并责令补做心脏安全 PMR！');
     } else if (!lowHerg) {
       regDelta += 9;
       budget -= 1.4;
       notes.push(`hERG 安全窗充足（${physics.hergMarginRatio}×）且 PK 模型洁净，C-QTc 成功豁免独立 TQT 省 $2.8M！`);
     } else {
       regDelta -= 10;
-      pmrCount += 1;
+      pmrEvents.push({ source: 'Stage 6 / QTc', reasonZh: '模拟安全窗未达到豁免条件', count: 1 });
       notes.push(`🚨 本分子 hERG 安全窗偏窄（${physics.hergMarginRatio}× < 25×），C-QTc 难以达标，FDA 驳回豁免并追加心脏安全 PMR（本案应选独立 TQT）！`);
     }
   } else if (dec.qtcStrategy === 'STANDALONE_TQT') {
@@ -2624,17 +2650,17 @@ export function evaluateStage6ClinPharm(
     }
   } else {
     regDelta -= 16;
-    pmrCount += 1;
+    pmrEvents.push({ source: 'Stage 6 / QTc', reasonZh: '缺少心脏安全数据', count: 1 });
     notes.push('缺少 ICH E14/S7B QTc 数据引发心脏安全重大发补！');
   }
 
   // 3. Renal (Coupled to PopPK credibility!)
   if (dec.renalStrategy === 'UNBOUND_RENAL_POPPK') {
-    if (modelTier === 'LOW_DEFICIENT') {
+    if (insufficientModel) {
       regDelta -= 6;
-      pmrCount += 1;
+      pmrEvents.push({ source: 'Stage 6 / Renal', reasonZh: '模型依据不足', count: 1 });
       unanchoredWaiverRejected = true;
-      notes.push('⚠️ 上游 PopPK 模型存在未解偏倚，FDA 驳回基于群体模型的肾损豁免，追加中重度肾损独立研究 PMR！');
+      notes.push('⚠️ 上游 PopPK 依据不足或未提供模型评审记录，FDA 驳回基于群体模型的肾损豁免，追加中重度肾损独立研究 PMR！');
     } else {
       regDelta += 8;
       npvBonus += 0.2;
@@ -2642,7 +2668,7 @@ export function evaluateStage6ClinPharm(
     }
   } else {
     regDelta -= 8;
-    pmrCount += 1;
+    pmrEvents.push({ source: 'Stage 6 / Renal', reasonZh: '覆盖范围不足', count: 1 });
     npvBonus -= 0.35;
     notes.push('排除中重度肾损导致 Section 8.6 限制标签，商业市场缩水。');
   }
@@ -2654,7 +2680,7 @@ export function evaluateStage6ClinPharm(
     notes.push('按 FDA 肝损游离暴露指南基于游离 AUC_u 定标，避免低白蛋白 fu 漂移陷阱！');
   } else {
     regDelta -= 10;
-    pmrCount += 1;
+    pmrEvents.push({ source: 'Stage 6 / Hepatic', reasonZh: '暴露评估不完整', count: 1 });
     notes.push('仅用总暴露评估肝损，遭 FDA OCP 针对 fu 升高发补！');
   }
 
@@ -2691,7 +2717,8 @@ export function evaluateStage6ClinPharm(
     budgetSpentM: Number(Math.max(12, budget).toFixed(1)),
     regTrustDelta: regDelta,
     clinOpsTrustDelta: opsDelta,
-    pmrCountAdded: pmrCount,
+    pmrEvents,
+    pmrCountAdded: countPmrs(pmrEvents),
     commercialNpvBonusB: Number(npvBonus.toFixed(2)),
     unanchoredWaiverRejected,
     middWaiverCreditGranted,
@@ -2745,6 +2772,8 @@ export function generateStage7FdaIrs(params: {
 
   const ir1Body = stage2Unmitigated
     ? `FDA 审评官追溯发现你在 Stage 2 搁置了【${getStage2ShockInfo(asset).titleZh}】，直接质疑关键 PK/安全数据库的可靠性与模型外推有效性，要求 48 小时内说明！`
+    : !stage3
+    ? '当前开局缺少 Stage 3 模型评审记录，请说明证据边界。'
     : popPkWeak
     ? '模拟审评要求在 48 小时内说明 PopPK 模型依据。请复核 Stage 3 的判定与 Stage 4 的收缩率。'
     : 'FDA 审评官高度认可你的核心 PopPK 模型，但进一步追问极端高体重（>110 kg）患者谷浓度是否仍维持在有效阈值之上，要求 48 小时内提供定量亚组仿真证明！';
@@ -2755,7 +2784,9 @@ export function generateStage7FdaIrs(params: {
     subjectEn: ir1Subject,
     bodyZh: ir1Body,
     canSupportStrongQuantDefense: !popPkWeak,
-    missingEvidenceReasonZh: popPkWeak
+    missingEvidenceReasonZh: !stage3
+      ? '当前开局没有 Stage 3 模型评审记录，无法支持本项强定量辩护。'
+      : popPkWeak
       ? '上游存在未解决的 Stage 2 数据隐患、Cohort B/C PopPK 残差偏倚或 Nominal Time 高 Shrinkage，纯仿真反驳无法通过 FDA 审查！'
       : undefined,
     options: [
@@ -2861,6 +2892,7 @@ export interface Stage7IrAuditItem {
 }
 
 export interface Stage7Outcome {
+  pmrEvents: CampaignPmrEvent[];
   regTrustDelta: number;
   pmrDelta: number;
   npvBonusB: number;
@@ -2874,7 +2906,7 @@ export function evaluateStage7FdaIrs(
   irs?: DynamicFdaIrQuestion[]
 ): Stage7Outcome {
   let regDelta = 0;
-  let pmrDelta = 0;
+  const pmrEvents: CampaignPmrEvent[] = [];
   let npvBonus = 0;
   let strongWon = 0;
   let bluffRejections = 0;
@@ -2898,7 +2930,7 @@ export function evaluateStage7FdaIrs(
       } else {
         // ANTI-BLUFF CAUSAL ENFORCEMENT: You cannot bluff FDA without upstream evidence!
         regDelta -= 8;
-        pmrDelta += 2;
+        pmrEvents.push({ source: `Stage 7 / ${irId}`, reasonZh: '强定量回复缺少依据', count: 2 });
         npvBonus -= 0.35;
         bluffRejections += 1;
         irAudits.push({
@@ -2909,7 +2941,7 @@ export function evaluateStage7FdaIrs(
       }
     } else if (val === 'CONCEDE_PMR') {
       regDelta += canSupport ? 1 : -1;
-      pmrDelta += 1;
+      pmrEvents.push({ source: `Stage 7 / ${irId}`, reasonZh: '主动承接补充要求', count: 1 });
       npvBonus -= 0.1;
       irAudits.push({
         id: irId,
@@ -2920,7 +2952,7 @@ export function evaluateStage7FdaIrs(
       });
     } else {
       regDelta -= 10;
-      pmrDelta += 1;
+      pmrEvents.push({ source: `Stage 7 / ${irId}`, reasonZh: '回复未获认可', count: 1 });
       npvBonus -= 0.25;
       weakCnt += 1;
       irAudits.push({
@@ -2942,7 +2974,8 @@ export function evaluateStage7FdaIrs(
 
   return {
     regTrustDelta: regDelta,
-    pmrDelta,
+    pmrEvents,
+    pmrDelta: countPmrs(pmrEvents),
     npvBonusB: Number(npvBonus.toFixed(2)),
     bluffRejections,
     irAudits,
@@ -2957,6 +2990,7 @@ export function evaluateStage7FdaIrs(
 export type FdaVerdict =
   | 'FIRST_CYCLE_CLEAN_APPROVAL'
   | 'APPROVAL_WITH_PMR'
+  | 'APPROVAL_WITH_LIMITATIONS'
   | 'COMPLETE_RESPONSE_LETTER'
   | 'CLINICAL_HOLD_FAILURE';
 
@@ -2978,6 +3012,7 @@ export interface CampaignFinalScorecard {
   totalMonths: number;
   totalBudgetM: number;
   pmrCount: number;
+  pmrEvents: CampaignPmrEvent[];
   evidenceState: CampaignEvidenceState;
   disciplineReviews: Array<{
     discipline: string;
@@ -2987,6 +3022,7 @@ export interface CampaignFinalScorecard {
 }
 
 export function computeCampaignScorecard(params: {
+  startStage?: CampaignStartStage;
   asset: CampaignAsset;
   stage1: Stage1Outcome | null;
   stage2: Stage2SadMadOutcome | null;
@@ -3042,8 +3078,9 @@ export function computeCampaignScorecard(params: {
   const regulatoryCompliance = clamp(regulatoryTrust);
   const crossFunctionalLeadership = clamp(clinOpsTrust);
 
-  const expectedMonths = (stage1 ? 13 : 0) + (stage3 ? 12 : 0) + 27;
-  const expectedBudget = (stage1 ? 9 : 0) + (stage3 ? 5 : 0) + 38;
+  const start = CAMPAIGN_STARTS[params.startStage ?? (stage1 ? 'STAGE_1_FIH' : stage3 ? 'STAGE_3_POPPK_LAB' : 'STAGE_5_OPTIMUS_FILING')];
+  const expectedMonths = start.months + start.remainingMonths;
+  const expectedBudget = start.budget + start.remainingBudget;
   const efficiencyScore = clamp(
     90 - Math.max(0, totalMonths - expectedMonths) * 2.0 - Math.max(0, totalBudgetM - expectedBudget) * 1.4
   );
@@ -3069,19 +3106,21 @@ export function computeCampaignScorecard(params: {
       commercialValue * 0.15
   );
 
-  const pmrCount =
-    stage6.pmrCountAdded +
-    stage7.pmrDelta +
-    (uspiAudit && uspiAudit.missedDefects > 0 ? uspiAudit.missedDefects : 0) +
-    (stage4 && stage4.residualExposureBiasPct > 15 ? 1 : 0) +
-    (stage5.selectedArm.tier === 'HIGH' ? 1 : 0) +
-    (stage2?.unmitigatedShockFlag ? 1 : 0);
+  const pmrEvents: CampaignPmrEvent[] = [];
+  if (stage2?.unmitigatedShockFlag) pmrEvents.push({ source: 'Stage 2', reasonZh: '早期异常未解决', count: 1 });
+  if (stage4 && stage4.residualExposureBiasPct > 15) pmrEvents.push({ source: 'Stage 4', reasonZh: '残余偏倚超过本关阈值', count: 1 });
+  if (stage5.selectedArm.tier === 'HIGH') pmrEvents.push({ source: 'Stage 5', reasonZh: '高档位复核', count: 1 });
+  pmrEvents.push(...stage6.pmrEvents, ...stage7.pmrEvents);
+  for (const audit of uspiAudit?.clauseAudits ?? []) {
+    if (audit.missedDefect) pmrEvents.push({ source: `Stage 7B / ${audit.id}`, reasonZh: '标签缺陷未识别', count: 1 });
+  }
+  const pmrCount = countPmrs(pmrEvents);
 
   let verdict: FdaVerdict = 'FIRST_CYCLE_CLEAN_APPROVAL';
   let verdictTitleZh = '首轮洁净获批（First-Cycle Clean Approval）';
   let verdictSubtitleZh = '无重大发补、无限制性黑框、商业标签清晰友好——VP 级美国药企临床药理与定量药理大师战绩！';
 
-  if (stage1?.clinicalHoldTriggered && regulatoryCompliance < 45) {
+  if (evidenceState.holdEvents.includes('STAGE1_CLINICAL_HOLD') && regulatoryCompliance < 45) {
     verdict = 'CLINICAL_HOLD_FAILURE';
     verdictTitleZh = '临床叫停 / 重大研发受挫（Clinical Hold & Major Deficiencies）';
     verdictSubtitleZh = 'FIH 转化安全红线或核心模型严重失真触发监管强干预，项目被迫停摆复盘。';
@@ -3094,28 +3133,28 @@ export function computeCampaignScorecard(params: {
     verdict = 'COMPLETE_RESPONSE_LETTER';
     verdictTitleZh = '完全回复函拒批（Complete Response Letter, CRL）';
     verdictSubtitleZh = 'FDA OCP/OCE 认定跨阶段证据链存在多项未解缺陷（PopPK/剂量优化/未锚定豁免或强辩被驳），首轮无法批准上市。';
-  } else if (pmrCount > 0 || overallScore < 78 || evidenceState.activeDeficiencies.length > 0) {
+  } else if (pmrCount > 0) {
     verdict = 'APPROVAL_WITH_PMR';
-    verdictTitleZh = `获批上市但附带 ${Math.max(1, pmrCount)} 项 PMR（Approval with PMR）`;
-    verdictSubtitleZh = '成功拿下 FDA 批准函，但因部分上游证据缺口附带上市后研究要求（PMR）与保守标签条款。';
+    verdictTitleZh = `获批上市但附带 ${pmrCount} 项 PMR（Approval with PMR）`;
+    verdictSubtitleZh = '本局附有上市后研究要求，来源和数量见下方记录。';
+  } else if (overallScore < 78 || evidenceState.activeDeficiencies.length > 0 || !stage3?.reviewPassed) {
+    verdict = 'APPROVAL_WITH_LIMITATIONS';
+    verdictTitleZh = '附限制获批（0 项 PMR）';
+    verdictSubtitleZh = '仍有评审事项需要复核，本局未产生上市后研究要求。';
   }
 
   const letterGrade: CampaignFinalScorecard['letterGrade'] =
     overallScore >= 88 ? 'S' : overallScore >= 76 ? 'A' : overallScore >= 64 ? 'B' : overallScore >= 52 ? 'C' : 'D';
 
-  const uspiLabelSnippetEn = `USPI DRAFT EXCERPT — ${asset.physics.codeName} (${asset.physics.modalityLabel})\n• Section 2 (Dosage & Administration): Recommended dosage is ${stage5.selectedArm.doseLabel}.${
-    asset.physics.route === 'PO' ? ' Administer consistently per validated rBA/food-effect guidance.' : ''
-  }\n• Section 7 (Drug Interactions): ${
-    stage6.pmrCountAdded === 0
-      ? 'No contraindicated strong/moderate DDI restrictions; quantitative dose adjustment tables established via clinical DDI + verified PBPK (ICH M12).'
-      : 'Avoid concomitant strong CYP/transporter inhibitors pending completion of FDA post-marketing DDI requirement (PMR).'
-  }\n• Section 8.6 / 8.7 (Renal & Hepatic): ${
-    stage6.commercialNpvBonusB >= 0.3
-      ? 'Unbound exposure (AUCu)-based dosing recommendations support broad access across mild-to-severe organ impairment.'
-      : 'Conservative restriction in moderate-to-severe organ impairment; monitor closely or avoid.'
-  }\n• Section 12.3 (Clinical Pharmacology): ${stage3
-    ? `Simulated PopPK review ${stage3.reviewPassed ? 'passed' : 'requires follow-up'} (proxy ω_CL=${stage3.omegaClPct}%, ΔOFV=${stage3.deltaOfv}).`
-    : 'No PopPK review recorded.'}`;
+  const flags = (source: string) => pmrEvents.some((event) => event.source.endsWith(source));
+  const uspiLabelSnippetEn = [
+    `SIMULATED REVIEW — ${asset.physics.codeName} (${asset.physics.modalityLabel})`,
+    `• Section 2. Selected scenario: ${stage5.selectedArm.doseLabel}.`,
+    `• Section 7. ${flags('/ DDI') || flags('USPI_SEC7_DDI') ? 'Interaction review pending.' : 'No interaction-specific PMR recorded.'}`,
+    `• Section 8.6 / 8.7. ${flags('/ Renal') || flags('/ Hepatic') || flags('USPI_SEC8_ORGAN') ? 'Organ impairment review pending.' : 'No organ-specific PMR recorded.'}`,
+    `• Section 12.3. ${stage3 ? `Simulated PopPK review ${stage3.reviewPassed ? 'passed' : 'requires follow-up'} (proxy ω_CL=${stage3.omegaClPct}%, ΔOFV=${stage3.deltaOfv}).` : 'No PopPK review recorded.'}`,
+    `• PMR total: ${pmrCount}. Recorded holds: ${evidenceState.holdEvents.length}.`,
+  ].join('\n');
 
   const disciplineReviews: CampaignFinalScorecard['disciplineReviews'] = [
     {
@@ -3127,7 +3166,7 @@ export function computeCampaignScorecard(params: {
           ? 'CONDITIONAL'
           : 'DEFICIENCY',
       commentZh:
-        modelCredibility >= 75 && stage3?.reviewPassed
+        !stage3 ? '本次开局未提供 Stage 3 模型评审记录。' : modelCredibility >= 75 && stage3.reviewPassed
           ? '本局 PopPK 评审通过，模型可信度积分达标。'
           : '请复核本局 PopPK 评审记录与模型可信度积分。',
     },
@@ -3146,9 +3185,9 @@ export function computeCampaignScorecard(params: {
     },
     {
       discipline: 'FDA ONDP / CMC Biopharmaceutics',
-      status: !stage4 || stage4.residualExposureBiasPct <= 8 ? 'PASS' : 'DEFICIENCY',
+      status: !stage4 ? 'CONDITIONAL' : stage4.residualExposureBiasPct <= 8 ? 'PASS' : 'DEFICIENCY',
       commentZh:
-        !stage4 || stage4.residualExposureBiasPct <= 8
+        !stage4 ? '本次开局未提供 Stage 4 桥接记录。' : stage4.residualExposureBiasPct <= 8
           ? '早研至商业剂型 rBA 桥接、食物效应与溶出曲线无缝闭环，CTD 2.7.1 零发补。'
           : `商业剂型切换残余 ${stage4.residualExposureBiasPct}% 暴露偏倚未桥接，触发生物药剂学缺陷。`,
     },
@@ -3163,7 +3202,7 @@ export function computeCampaignScorecard(params: {
     {
       discipline: 'Commercial & Global Market Access Impact',
       status: rawPeakB >= 2.6 ? 'PASS' : rawPeakB >= 1.8 ? 'CONDITIONAL' : 'DEFICIENCY',
-      commentZh: `洁净商业标签与优效耐受性预计推动产品全球峰值销售额达 $${rawPeakB}B/年（竞品基准 $2.2B/年）。`,
+      commentZh: `假设产品获批，本局的模拟峰值销售额为 $${rawPeakB}B/年（竞品基准 $2.2B/年）。该指标用于商业评分，获批与否以终审结果为准。`,
     },
   ];
 
@@ -3185,6 +3224,7 @@ export function computeCampaignScorecard(params: {
     totalMonths: Number(totalMonths.toFixed(1)),
     totalBudgetM: Number(totalBudgetM.toFixed(1)),
     pmrCount,
+    pmrEvents,
     evidenceState,
     disciplineReviews,
   };
@@ -3218,6 +3258,7 @@ export interface UspiRedlineOutcome {
     id: UspiRedlineClause['id'];
     sectionLabel: string;
     isCorrect: boolean;
+    missedDefect: boolean;
     verdictZh: string;
   }>;
   summaryZh: string;
@@ -3336,6 +3377,7 @@ export function evaluateUspiRedlineAudit(
       id: c.id,
       sectionLabel: c.sectionLabel,
       isCorrect,
+      missedDefect: shouldRedline && !didRedline,
       verdictZh: isCorrect
         ? shouldRedline
           ? `✅ 成功拦截并修正缺陷！${c.defectExplanationZh}`
@@ -3480,10 +3522,21 @@ export function parseCampaignReplaySnapshot(rawJson: string): CampaignReplaySnap
     if (
       !obj ||
       obj.schemaVersion !== 'WAR_ROOM_V4' ||
-      typeof obj.seed !== 'number' ||
-      typeof obj.codeName !== 'string' ||
-      typeof obj.overallScore !== 'number' ||
-      !Array.isArray(obj.causalChainTrace)
+      !Number.isSafeInteger(obj.seed) ||
+      !ARCHETYPE_CATALOG.some((item) => item.id === obj.archetype) ||
+      !['STANDARD', 'PRINCIPAL_HARDCORE'].includes(obj.difficulty) ||
+      typeof obj.startStage !== 'string' || !Object.hasOwn(CAMPAIGN_STARTS, obj.startStage) ||
+      typeof obj.portfolioMode !== 'boolean' ||
+      !['codeName', 'exportedAt', 'letterGrade', 'verdict', 'verdictTitleZh', 'uspiLabelSnippetEn']
+        .every((key) => typeof obj[key] === 'string') ||
+      !['uspiAuditSummaryZh', 'portfolioSummaryZh'].every((key) => obj[key] === undefined || typeof obj[key] === 'string') ||
+      !['totalMonths', 'totalBudgetM', 'peakSalesEstimateB', 'overallScore']
+        .every((key) => Number.isFinite(obj[key]) && obj[key] >= 0) ||
+      obj.overallScore > 100 || !Number.isInteger(obj.pmrCount) || obj.pmrCount < 0 ||
+      !Array.isArray(obj.causalChainTrace) ||
+      !obj.causalChainTrace.every((step: CausalTraceStep) => step && typeof step.stage === 'string' &&
+        typeof step.eventZh === 'string' && typeof step.downstreamImpactZh === 'string' &&
+        ['POSITIVE', 'WARNING', 'CRITICAL'].includes(step.severity))
     ) {
       return null;
     }
