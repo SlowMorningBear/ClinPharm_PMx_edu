@@ -70,7 +70,7 @@ export const AdaImpactSimulator: React.FC = () => {
             value={inp.assayDrugTolerance_ugMl}
             min={2}
             max={50}
-            step={2}
+            step={1}
             unit="µg/mL"
             onChange={(v) => setInp((p) => ({ ...p, assayDrugTolerance_ugMl: v }))}
           />

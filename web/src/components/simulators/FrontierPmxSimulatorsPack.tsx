@@ -330,7 +330,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
           <SliderRow label="初免峰值滴度 (相对康复者)" value={peakTiter} min={0.5} max={8} step={0.1} unit="×" onChange={setPeakTiter} />
           <SliderRow label="长寿浆细胞比例 f_LLPC" value={llpcFrac} min={0.05} max={0.45} step={0.01} onChange={setLlpcFrac} />
           <SliderRow label="短寿浆母细胞半衰期 t1/2" value={slpcT12} min={25} max={90} step={5} unit=" d" onChange={setSlpcT12} />
-          <SliderRow label="长寿浆细胞半衰期 t1/2" value={llpcT12} min={365} max={1800} step={30} unit=" d" onChange={setLlpcT12} />
+          <SliderRow label="长寿浆细胞半衰期 t1/2" value={llpcT12} min={365} max={1800} step={5} unit=" d" onChange={setLlpcT12} />
           <SliderRow label="变异株中和逃逸折损" value={variantDrop} min={1} max={12} step={0.5} unit="×" onChange={setVariantDrop} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">加强针接种时机</div>
@@ -437,7 +437,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
           </div>
           <SliderRow label="空气动力学粒径 MMAD" value={mmad} min={1.5} max={6.0} step={0.1} unit=" µm" onChange={setMmad} />
           <SliderRow label="吸气峰流速 PIFR" value={pifr} min={30} max={90} step={5} unit=" L/min" onChange={setPifr} />
-          <SliderRow label="肺液溶出速率 k_diss" value={kDiss} min={0.08} max={2.5} step={0.05} unit=" /hr" onChange={setKDiss} />
+          <SliderRow label="肺液溶出速率 k_diss" value={kDiss} min={0.08} max={2.5} step={0.01} unit=" /hr" onChange={setKDiss} />
           <SliderRow label="中央气道纤毛清除 k_MCC" value={kMcc} min={0.15} max={0.8} step={0.05} unit=" /hr" onChange={setKMcc} />
           <SliderRow label="吞咽胃肠口服生物利用度 F_oral" value={oralF} min={1} max={40} step={1} unit="%" onChange={setOralF} />
           <button

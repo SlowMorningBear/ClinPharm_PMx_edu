@@ -486,7 +486,7 @@ export interface FihStartingDoseInput {
   noaelOrStd10_mgKg: number; // Preclinical NOAEL or STD10/HNSTD (0.5 - 100 mg/kg)
   safetyFactor: number; // FDA 2005 SF (10 - 100)
   humanEc20_nM: number; // In vitro human EC20 / MABEL conc (0.05 - 50 nM)
-  humanVsToxAffinityRatio: number; // >1 means human is MORE sensitive than animal (0.5 - 20x)
+  humanVsToxAffinityRatio: number; // >1 means human is MORE sensitive than animal (0.5 - 25x)
   predHumanCl_Lhr: number; // Predicted human clearance (0.01 - 60 L/hr)
   mw_Da: number; // Molecular weight (300 - 150000 Da)
 }
@@ -689,7 +689,7 @@ export interface FihSadMadInput {
   startDose_mg: number; // Cohort 1 starting dose (1 - 50 mg)
   escalationScheme: FihEscalationScheme;
   powerBeta: number; // Dose-proportionality exponent beta (0.55 - 1.55)
-  halfLife_hr: number; // Terminal half-life (4 - 72 hr)
+  halfLife_hr: number; // Terminal half-life (4 - 120 hr)
   dosingInterval_hr: number; // MAD dosing interval tau (12 or 24 hr)
   noaelAucCap_ugHrMl: number; // Preclinical GLP NOAEL exposure stopping cap (50 - 1000)
 }

@@ -53,7 +53,7 @@ export const SirnaPkPdSimulator: React.FC = () => {
             value={inp.dose_mg}
             min={100}
             max={400}
-            step={14}
+            step={2}
             unit="mg"
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
@@ -61,16 +61,16 @@ export const SirnaPkPdSimulator: React.FC = () => {
             label="维持给药间隔 (Q6M = 180d)"
             value={inp.maintenanceInterval_days}
             min={90}
-            max={270}
+            max={360}
             step={30}
             unit="天"
             onChange={(v) => setInp((p) => ({ ...p, maintenanceInterval_days: v }))}
           />
           <Slider
-            label="肝脏 ASGPR 摄取效率 (肝损下降)"
+            label="肝脏 ASGPR 相对摄取倍数 (基准 1)"
             value={inp.hepaticUptakeFactor}
             min={0.4}
-            max={1.0}
+            max={1.6}
             step={0.05}
             unit=""
             onChange={(v) => setInp((p) => ({ ...p, hepaticUptakeFactor: v }))}

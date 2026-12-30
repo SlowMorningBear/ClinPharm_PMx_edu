@@ -56,7 +56,7 @@ export const OptimusErSimulator: React.FC = () => {
             value={inp.selectedDose_mg}
             min={60}
             max={960}
-            step={60}
+            step={20}
             unit="mg"
             onChange={(v) => setInp((p) => ({ ...p, selectedDose_mg: v }))}
           />
@@ -74,7 +74,7 @@ export const OptimusErSimulator: React.FC = () => {
             value={inp.ec50Eff_ugHrMl}
             min={15}
             max={75}
-            step={5}
+            step={1}
             unit="µg·h/mL"
             onChange={(v) => setInp((p) => ({ ...p, ec50Eff_ugHrMl: v }))}
           />

@@ -85,7 +85,7 @@ export const CnsAriaScSimulator: React.FC = () => {
             value={inp.dose_mg}
             min={300}
             max={1000}
-            step={30}
+            step={10}
             unit="mg"
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
@@ -104,7 +104,7 @@ export const CnsAriaScSimulator: React.FC = () => {
             label="典型清除率 CL"
             value={inp.cl_Lday}
             min={0.22}
-            max={0.55}
+            max={0.65}
             step={0.01}
             unit="L/day"
             onChange={(v) => setInp((p) => ({ ...p, cl_Lday: v }))}

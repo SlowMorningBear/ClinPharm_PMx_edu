@@ -102,7 +102,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               value={ddiIn.fmCyp3a4}
               min={0.05}
               max={0.95}
-              step={0.05}
+              step={0.01}
               unit=""
               onChange={(v) => setDdiIn((p) => ({ ...p, fmCyp3a4: v }))}
             />
@@ -111,7 +111,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               value={ddiIn.inhibitorEfficiency}
               min={0.2}
               max={0.95}
-              step={0.05}
+              step={0.01}
               unit=""
               onChange={(v) => setDdiIn((p) => ({ ...p, inhibitorEfficiency: v }))}
             />
@@ -127,9 +127,9 @@ export const DdiCqtcLabSimulator: React.FC = () => {
             <Slider
               label="CYP3A4 可逆抑制常数 Ki,u"
               value={ddiIn.kiU_uM}
-              min={0.2}
+              min={0.05}
               max={20}
-              step={0.1}
+              step={0.05}
               unit="µM"
               onChange={(v) => setDdiIn((p) => ({ ...p, kiU_uM: v }))}
             />
@@ -138,7 +138,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               value={ddiIn.dose_mg}
               min={20}
               max={600}
-              step={20}
+              step={10}
               unit="mg"
               onChange={(v) => setDdiIn((p) => ({ ...p, dose_mg: v }))}
             />

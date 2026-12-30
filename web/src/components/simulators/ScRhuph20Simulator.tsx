@@ -61,8 +61,8 @@ export const ScRhuph20Simulator: React.FC = () => {
             label="皮下绝对生物利用度 (F_sc)"
             value={inp.scBioavailability}
             min={0.45}
-            max={0.85}
-            step={0.02}
+            max={1}
+            step={0.01}
             unit=""
             onChange={(v) => setInp((p) => ({ ...p, scBioavailability: v }))}
           />
@@ -71,7 +71,7 @@ export const ScRhuph20Simulator: React.FC = () => {
             value={inp.ivRefDose_mg}
             min={360}
             max={1200}
-            step={60}
+            step={20}
             unit="mg"
             onChange={(v) => setInp((p) => ({ ...p, ivRefDose_mg: v }))}
           />
@@ -89,7 +89,7 @@ export const ScRhuph20Simulator: React.FC = () => {
             value={inp.pkCvPct}
             min={25}
             max={65}
-            step={5}
+            step={1}
             unit="%"
             onChange={(v) => setInp((p) => ({ ...p, pkCvPct: v }))}
           />

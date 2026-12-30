@@ -51,7 +51,7 @@ export const CartCkSimulator: React.FC = () => {
             value={inp.infusedDose_millions}
             min={50}
             max={250}
-            step={25}
+            step={5}
             unit="M cells"
             onChange={(v) => setInp((p) => ({ ...p, infusedDose_millions: v }))}
           />

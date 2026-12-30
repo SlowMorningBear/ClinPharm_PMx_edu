@@ -121,7 +121,7 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
           <Slider label="候选药目标剂量" value={dose} min={10} max={250} step={10} unit=" mg" onChange={setDose} />
           <Slider label="候选药 Emax（超安慰剂）" value={emax} min={40} max={82} step={2} unit="%" onChange={setEmax} />
-          <Slider label="候选药 ED50" value={ed50} min={10} max={100} step={2} unit=" mg" onChange={setEd50} />
+          <Slider label="候选药 ED50" value={ed50} min={10} max={100} step={1} unit=" mg" onChange={setEd50} />
           <Slider label="市场标杆 SOC 应答率" value={soc} min={45} max={80} step={1} unit="%" onChange={setSoc} />
           <Slider label="商业差异化 TPP 门槛 (+Δ)" value={tpp} min={2} max={15} step={1} unit="%" onChange={setTpp} />
           <Slider label="试验间异质性 τ (MBMA)" value={tau} min={1} max={10} step={0.5} unit="%" onChange={setTau} />
@@ -328,7 +328,7 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
             </button>
           </div>
           <Slider label="自然疾病进展斜率 α" value={slope} min={0.8} max={2.8} step={0.1} unit=" 分/年" onChange={setSlope} />
-          <Slider label="药物效应强度（斜率减缓%）" value={effect} min={10} max={55} step={5} unit="%" onChange={setEffect} />
+          <Slider label="药物效应强度（斜率减缓%）" value={effect} min={10} max={60} step={5} unit="%" onChange={setEffect} />
           <Slider label="RTTE 基线年发作/出血率" value={baseRate} min={4} max={24} step={1} unit=" 次/年" onChange={setBaseRate} />
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">

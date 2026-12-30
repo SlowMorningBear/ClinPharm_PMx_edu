@@ -133,9 +133,9 @@ export const FihStartingDoseSimulator: React.FC = () => {
           <SliderRow label="动物 NOAEL / STD10 / HNSTD" value={noael} min={0.5} max={100} step={0.5} unit=" mg/kg" onChange={setNoael} />
           <SliderRow label="FDA 2005 安全系数 SF" value={sf} min={10} max={100} step={5} unit="×" onChange={setSf} />
           <SliderRow label="人源体外 MABEL EC20" value={ec20} min={0.05} max={50} step={0.05} unit=" nM" onChange={setEc20} />
-          <SliderRow label="人/动物靶点亲和力敏化比" value={affinityRatio} min={0.5} max={20} step={0.5} unit="×" onChange={setAffinityRatio} />
-          <SliderRow label="预测人清除率 CL" value={clLhr} min={0.05} max={60} step={0.5} unit=" L/hr" onChange={setClLhr} />
-          <SliderRow label="分子量 MW" value={mwDa} min={300} max={150000} step={100} unit=" Da" onChange={setMwDa} />
+          <SliderRow label="人/动物靶点亲和力敏化比" value={affinityRatio} min={0.5} max={25} step={0.5} unit="×" onChange={setAffinityRatio} />
+          <SliderRow label="预测人清除率 CL" value={clLhr} min={0.01} max={60} step={0.001} unit=" L/hr" onChange={setClLhr} />
+          <SliderRow label="分子量 MW" value={mwDa} min={300} max={150000} step={10} unit=" Da" onChange={setMwDa} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -326,9 +326,9 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             ))}
           </div>
           <SliderRow label="Cohort 1 起始剂量" value={startDose} min={1} max={50} step={1} unit=" mg" onChange={setStartDose} />
-          <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} min={0.55} max={1.55} step={0.05} onChange={setBeta} />
-          <SliderRow label="消除半衰期 t1/2" value={halfLife} min={4} max={72} step={2} unit=" hr" onChange={setHalfLife} />
-          <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} min={50} max={1000} step={25} unit=" µg·h/mL" onChange={setCap} />
+          <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} min={0.55} max={1.55} step={0.01} onChange={setBeta} />
+          <SliderRow label="消除半衰期 t1/2" value={halfLife} min={4} max={120} step={1} unit=" hr" onChange={setHalfLife} />
+          <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} min={50} max={1000} step={5} unit=" µg·h/mL" onChange={setCap} />
           <div className="grid grid-cols-2 gap-1.5">
             {[12, 24].map((t) => (
               <button

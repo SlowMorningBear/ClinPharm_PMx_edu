@@ -54,7 +54,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
             value={inp.feRenal}
             min={0.05}
             max={0.9}
-            step={0.05}
+            step={0.01}
             unit=""
             onChange={(v) => setInp((p) => ({ ...p, feRenal: v }))}
           />

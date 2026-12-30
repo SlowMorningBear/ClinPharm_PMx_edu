@@ -416,7 +416,7 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
         <RangeSlider label="药物肿瘤杀伤速率 k_d" value={kill} min={0.15} max={1.0} step={0.05} unit=" /mo" onChange={setKill} />
         <RangeSlider label="耐药衰减速率 λ" value={resRate} min={0.02} max={0.2} step={0.01} unit=" /mo" onChange={setResRate} />
         <RangeSlider label="肿瘤自然再生速率 g" value={regrow} min={0.05} max={0.28} step={0.01} unit=" /mo" onChange={setRegrow} />
-        <RangeSlider label="联合模型风险耦合系数 α" value={alpha} min={0.01} max={0.06} step={0.004} onChange={setAlpha} />
+        <RangeSlider label="联合模型风险耦合系数 α" value={alpha} min={0.01} max={0.06} step={0.001} onChange={setAlpha} />
         <RangeSlider label="朴素应答者分类窗口 (永生偏倚)" value={lmMo} min={2} max={9} step={1} unit=" 月" onChange={setLmMo} />
       </div>
 

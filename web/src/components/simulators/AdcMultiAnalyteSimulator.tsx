@@ -50,7 +50,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
           <Slider
             label="Q3W 静脉剂量"
             value={inp.dose_mgKg}
-            min={3.2}
+            min={1.8}
             max={7.4}
             step={0.2}
             unit="mg/kg"
@@ -66,10 +66,10 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, ddiAucFactor: v }))}
           />
           <Slider
-            label="肾功能载荷清除保留比例"
+            label="载荷清除相对倍数 (基准 1)"
             value={inp.renalFactor}
             min={0.5}
-            max={1.0}
+            max={1.1}
             step={0.05}
             unit="(1=正常)"
             onChange={(v) => setInp((p) => ({ ...p, renalFactor: v }))}

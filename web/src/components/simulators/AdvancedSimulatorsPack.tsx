@@ -131,8 +131,8 @@ export const LaiFlipFlopSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
-          <Slider label="长效肌注剂量 (Q8W)" value={inp.dose_mg} min={300} max={900} step={50} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
-          <Slider label="储库慢释放半衰期 t1/2,abs" value={inp.absorptionHalfLife_days} min={10} max={90} step={5} unit="天" onChange={(v) => setInp((p) => ({ ...p, absorptionHalfLife_days: v }))} />
+          <Slider label="长效肌注剂量 (Q8W)" value={inp.dose_mg} min={120} max={900} step={10} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
+          <Slider label="储库慢释放半衰期 t1/2,abs" value={inp.absorptionHalfLife_days} min={3} max={90} step={1} unit="天" onChange={(v) => setInp((p) => ({ ...p, absorptionHalfLife_days: v }))} />
           <Slider label="真实系统消除半衰期 t1/2,el" value={inp.eliminationHalfLife_days} min={1} max={15} step={1} unit="天" onChange={(v) => setInp((p) => ({ ...p, eliminationHalfLife_days: v }))} />
           <Slider label="蛋白校正 PA-IC90" value={inp.paIc90_ngMl} min={50} max={400} step={1} unit="ng/mL" onChange={(v) => setInp((p) => ({ ...p, paIc90_ngMl: v }))} />
         </div>
@@ -184,9 +184,9 @@ export const TgiOsJointSimulator: React.FC = () => {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <Slider label="治疗组肿瘤杀伤速率 kd" value={inp.killRateKd_perWeek} min={0.04} max={0.28} step={0.01} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, killRateKd_perWeek: v }))} />
-          <Slider label="治疗组净生长速率 kg" value={inp.growthRateKg_perWeek} min={0.01} max={0.08} step={0.004} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, growthRateKg_perWeek: v }))} />
+          <Slider label="治疗组净生长速率 kg" value={inp.growthRateKg_perWeek} min={0.01} max={0.08} step={0.001} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, growthRateKg_perWeek: v }))} />
           <Slider label="耐药衰减速率 λ" value={inp.resistanceLambda_perWeek} min={0.02} max={0.20} step={0.01} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, resistanceLambda_perWeek: v }))} />
-          <Slider label="对照组生长速率 kg,ctrl" value={inp.controlKg_perWeek} min={0.02} max={0.08} step={0.005} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, controlKg_perWeek: v }))} />
+          <Slider label="对照组生长速率 kg,ctrl" value={inp.controlKg_perWeek} min={0.02} max={0.08} step={0.001} unit="/wk" onChange={(v) => setInp((p) => ({ ...p, controlKg_perWeek: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
@@ -228,9 +228,9 @@ export const TmddQssSinkSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
-          <Slider label="IV Q2W 剂量" value={inp.dose_mg} min={40} max={1000} step={40} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
+          <Slider label="IV Q2W 剂量" value={inp.dose_mg} min={30} max={1000} step={10} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
           <Slider label="抗原沉没容量 Vmax (肿瘤负荷)" value={inp.vmax_mgDay} min={2} max={40} step={2} unit="mg/d" onChange={(v) => setInp((p) => ({ ...p, vmax_mgDay: v }))} />
-          <Slider label="准稳态常数 Kss" value={inp.kss_ugMl} min={0.5} max={10} step={0.5} unit="μg/mL" onChange={(v) => setInp((p) => ({ ...p, kss_ugMl: v }))} />
+          <Slider label="准稳态常数 Kss" value={inp.kss_ugMl} min={0.5} max={10} step={0.1} unit="μg/mL" onChange={(v) => setInp((p) => ({ ...p, kss_ugMl: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
@@ -278,10 +278,10 @@ export const CovalentToSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
-          <Slider label="口服剂量" value={inp.dose_mg} min={40} max={320} step={20} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
+          <Slider label="口服剂量" value={inp.dose_mg} min={15} max={320} step={5} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
           <Slider label="给药间隔 (12h BID / 24h QD)" value={inp.dosingInterval_hr} min={12} max={24} step={12} unit="hr" onChange={(v) => setInp((p) => ({ ...p, dosingInterval_hr: v }))} />
-          <Slider label="血浆半衰期 (短至 2-4h!)" value={inp.plasmaHalfLife_hr} min={1.5} max={8} step={0.5} unit="hr" onChange={(v) => setInp((p) => ({ ...p, plasmaHalfLife_hr: v }))} />
-          <Slider label="靶酶再合成半衰期 T1/2,resyn" value={inp.targetResynthHalfLife_hr} min={8} max={72} step={4} unit="hr" onChange={(v) => setInp((p) => ({ ...p, targetResynthHalfLife_hr: v }))} />
+          <Slider label="血浆半衰期" value={inp.plasmaHalfLife_hr} min={1.5} max={36} step={0.5} unit="hr" onChange={(v) => setInp((p) => ({ ...p, plasmaHalfLife_hr: v }))} />
+          <Slider label="靶酶再合成半衰期 T1/2,resyn" value={inp.targetResynthHalfLife_hr} min={8} max={72} step={2} unit="hr" onChange={(v) => setInp((p) => ({ ...p, targetResynthHalfLife_hr: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
@@ -338,7 +338,7 @@ export const FcrnIggQspSimulator: React.FC = () => {
             ))}
           </div>
           <Slider label="FcRn 拮抗剂剂量" value={inp.dose_mgKg} min={2} max={20} step={2} unit="mg/kg" onChange={(v) => setInp((p) => ({ ...p, dose_mgKg: v }))} />
-          <Slider label="最大 IgG 代谢加速倍数" value={inp.maxCatabolismBoost} min={1.5} max={4.5} step={0.5} unit="×" onChange={(v) => setInp((p) => ({ ...p, maxCatabolismBoost: v }))} />
+          <Slider label="最大 IgG 代谢加速倍数" value={inp.maxCatabolismBoost} min={1.5} max={4.5} step={0.1} unit="×" onChange={(v) => setInp((p) => ({ ...p, maxCatabolismBoost: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
@@ -427,8 +427,8 @@ export const BlqM3TvcSimulator: React.FC = () => {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <Slider label="终末相 BLQ 缺失比例" value={inp.blqFractionPct} min={5} max={45} step={5} unit="%" onChange={(v) => setInp((p) => ({ ...p, blqFractionPct: v }))} />
-          <Slider label="真实消除半衰期 t1/2" value={inp.trueHalfLife_hr} min={6} max={48} step={2} unit="hr" onChange={(v) => setInp((p) => ({ ...p, trueHalfLife_hr: v }))} />
-          <Slider label="恶病质-高清除率反向因果混杂强度" value={inp.cachexiaClConfoundingStrength} min={0} max={1.0} step={0.1} unit="" onChange={(v) => setInp((p) => ({ ...p, cachexiaClConfoundingStrength: v }))} />
+          <Slider label="真实消除半衰期 t1/2" value={inp.trueHalfLife_hr} min={6} max={120} step={2} unit="hr" onChange={(v) => setInp((p) => ({ ...p, trueHalfLife_hr: v }))} />
+          <Slider label="恶病质-高清除率反向因果混杂强度" value={inp.cachexiaClConfoundingStrength} min={0} max={1} step={0.05} unit="" onChange={(v) => setInp((p) => ({ ...p, cachexiaClConfoundingStrength: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
