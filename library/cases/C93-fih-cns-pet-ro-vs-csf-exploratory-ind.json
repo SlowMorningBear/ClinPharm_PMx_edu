@@ -142,14 +142,86 @@
     "simulatorTitleZh": "CNS 血脑屏障 Kp,uu,brain vs 腰穿 CSF 偏差与人体 PET 受体占有率模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 NEU-930 经典 3.8 倍「CSF 幻觉」与真实人脑 PET 占位落差",
-        "instructionZh": "将「脑组织真实分配比 Kp,uu,brain」调至 0.20、「脑脊液 CSF 替代比」调至 0.85、「脑内靶受体 Ki」保持 5 nM、「血浆游离浓度 Cu,plasma」设在 30 nM（对应低剂量方案）：对比右侧卡片中的「朴素 CSF 预测 RO（>83%，看似达标）」与「真实脑 PET 受体占有率（仅 ~55%，低于 60% 治疗下限！）」。",
-        "takeawayZh": "仅凭腰穿 CSF 计算脑内占位会让团队在真实脑实质处于亚治疗区时盲目放行至 Phase 2，而人体 PET 占位可直接揭露 3–4 倍 P-gp 外排折损。"
+        "title": "实验 1 · 用预设值核对“3.8 倍”究竟指什么",
+        "instructionZh": "查脑内模型浓度及卡片下方的 CSF 估算浓度，计算后者与前者的比。读取组织和 CSF 两种 RO，再用各自浓度除以浓度加 Ki 复核。",
+        "takeawayZh": "组织浓度刚好等于 Ki，因而模型占有率为一半。CSF 估计高出 30 个百分点。",
+        "task": {
+          "id": "C93-E1",
+          "simulatorType": "cns_bbb_pet_ro",
+          "startZh": "载入本案参数，保持 NEU-930 的 30 nM、脑组织比 0.20、CSF 比 0.80 和 Ki 6 nM。",
+          "stepsZh": [
+            "查脑内模型浓度及卡片下方的 CSF 估算浓度，计算后者与前者的比。",
+            "读取组织和 CSF 两种 RO，再用各自浓度除以浓度加 Ki 复核。"
+          ],
+          "checks": [
+            {
+              "labelZh": "CSF与组织浓度之比",
+              "value": 4.0,
+              "tolerance": 0.005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "组织模型RO",
+              "value": 50.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "替代模型RO",
+              "value": 80.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明 24/6 和 80/50 对应两个不同的量。",
+            "外排比 3.8 没有作为独立参数输入，不能从页面倒推出实测外排比。"
+          ]
+        }
       },
       {
-        "title": "实验 2：利用实测 PET RO 精准界定 MAD 爬坡治疗窗与防超饱和安全封顶",
-        "instructionZh": "保持 Kp,uu,brain = 0.20、Ki = 5 nM，将「血浆游离浓度 Cu,plasma」逐步从 30 nM 拖动至 75 nM 与 120 nM：观察真实脑 PET 占位如何先进入 60%–85% 绿灯治疗窗（Cu,plasma ≈ 60–90 nM），并在继续推高至 120 nM 时逼近 83%–90% 饱和平台（边际占位增益微乎其微而外周/中枢脱靶毒性陡增）。",
-        "takeawayZh": "当人体 PET 实测占位跨过 80%–85% 平台后，继续翻倍爬坡仅换来 <5% 占位增益却成倍放大脱靶风险——这就是 EMA 2017 指南要求以药理饱和而非纯毒理上限封顶健康人 FIH 的定量精髓。"
+        "title": "实验 2 · 等宽浓度区间的占有率增量",
+        "instructionZh": "将血浆游离浓度分别设为 75 和 120 nM，记录脑内 RO。用三张读数计算两个相隔 45 nM 区间的增量，分别按百分点作答。",
+        "takeawayZh": "这个模型展示饱和趋势，没有模拟脱靶事件。边际占有率变化不能直接换成毒性变化。",
+        "task": {
+          "id": "C93-E2",
+          "simulatorType": "cns_bbb_pet_ro",
+          "startZh": "载入本案参数，保持 Kp,uu 0.20、Ki 6 nM，先读 30 nM 时的 PET 模型 RO。",
+          "stepsZh": [
+            "将血浆游离浓度分别设为 75 和 120 nM，记录脑内 RO。",
+            "用三张读数计算两个相隔 45 nM 区间的增量，分别按百分点作答。"
+          ],
+          "checks": [
+            {
+              "labelZh": "75nM的RO",
+              "value": 71.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "120nM的RO",
+              "value": 80.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "第一段增量",
+              "value": 21.4,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            },
+            {
+              "labelZh": "第二段增量",
+              "value": 8.6,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            }
+          ],
+          "rubricZh": [
+            "指出等量的浓度增量产生更小的 RO 增量。",
+            "检查最高档 120 nM 仍未到 85%，不能断言已经越过上界。"
+          ]
+        }
       }
     ],
     "formulas": [

@@ -140,14 +140,80 @@
     "simulatorTitleZh": "ADC 三分析物（Intact ADC / Total Ab / Free Payload）PK、DDI 与 ILD 安全窗模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：验证 Enhertu 式强效 CYP3A 抑制剂（+22%）vs 强清除受阻（2.0×）的差异",
-        "instructionZh": "保持剂量 5.4 mg/kg、DAR = 8，先将 CYP3A DDI 因子设为 1.22（模拟 Enhertu 临床实测 <22% 增幅），再拉高至 2.0 对比游离载荷 Cycle 3 AUC 与 Grade ≥3 中性粒细胞减少/ILD 风险跃升。",
-        "takeawayZh": "只有实测 DDI 幅度明确处于窄安全窗容忍度以内（如 <22%），监管才能放心豁免合用限制；若抑制导致载荷暴露翻倍，则毒性风险急剧恶化必须调量或禁用！"
+        "title": "实验 1 · 分清相互作用倍数与载荷峰值",
+        "instructionZh": "将 DDI 设为 1.20 和 2.00，分别记录 Free Payload 卡片下的 C3 AUC。记录后一情景的完整 ADC 峰值，检查两次峰值是否相同。",
+        "takeawayZh": "两次面积之比接近 2/1.2。模型把相互作用放在载荷清除项，没有模拟特定合并用药。",
+        "task": {
+          "id": "C03-E1",
+          "simulatorType": "adc_multianalyte",
+          "startZh": "载入本案参数，保留本案清除相对倍数 1，仅用 DDI 滑块，勿点击会切换其他输入的快捷预设。",
+          "stepsZh": [
+            "将 DDI 设为 1.20 和 2.00，分别记录 Free Payload 卡片下的 C3 AUC。",
+            "记录后一情景的完整 ADC 峰值，检查两次峰值是否相同。"
+          ],
+          "checks": [
+            {
+              "labelZh": "低倍数载荷面积",
+              "value": 20.72,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "高倍数载荷面积",
+              "value": 34.55,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "完整ADC峰值",
+              "value": 121.83,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "说明 1.20 是 1.22 在步长 0.05 网格上的邻近值，不能直接写成增加 22%。",
+            "完整 ADC 峰值相同不能排除载荷暴露不同。"
+          ]
+        }
       },
       {
-        "title": "实验 2：拆解“中度肾损下 Intact ADC 不变但毒性升高”之谜",
-        "instructionZh": "保持剂量 5.4 mg/kg，将肾功能载荷清除因子从 1.0 降至 0.65（中度肾损），观察 Intact ADC 曲线几乎纹丝不动，但游离载荷暴露与 ILD/骨髓抑制风险显著抬升；再尝试把剂量推至 6.4 mg/kg 观察 ILD 风险叠加。",
-        "takeawayZh": "直观揭示了为何“只测 Intact ADC”会完全瞎掉——大分子抗体本身不经肾滤过，但小分子游离载荷受肾排泄或肝代谢受阻影响显著！"
+        "title": "实验 2 · 核对清除倍数的方向",
+        "instructionZh": "读取原始 C3 AUC。仅把载荷清除相对倍数调到 0.70，再读面积。比较两次完整 ADC 峰值并记录新情景的 ILD 模型读数。",
+        "takeawayZh": "载荷清除减少而完整抗体峰值未变，风险卡使用模型映射，无法证明实际肾损与 ILD 的因果关系。",
+        "task": {
+          "id": "C03-E2",
+          "simulatorType": "adc_multianalyte",
+          "startZh": "载入本案参数，恢复 DDI 1.5、载荷清除相对倍数 1。",
+          "stepsZh": [
+            "读取原始 C3 AUC。仅把载荷清除相对倍数调到 0.70，再读面积。",
+            "比较两次完整 ADC 峰值并记录新情景的 ILD 模型读数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起始面积",
+              "value": 25.91,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "变化后面积",
+              "value": 37.01,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "模型ILD读数",
+              "value": 29.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "用 1/0.70 核对面积倍数的大致方向。",
+            "指出清除系数不是直接测量的肾功能指标。"
+          ]
+        }
       }
     ],
     "formulas": [

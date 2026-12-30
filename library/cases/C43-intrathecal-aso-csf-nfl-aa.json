@@ -135,14 +135,80 @@
     "simulatorTitleZh": "CNS 脑内真实暴露 vs CSF 替代偏差与靶点占有率（RO）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比 CSF 替代浓度与真实脑实质靶点占有率差异",
-        "instructionZh": "观察默认设置下（血浆/参考暴露 40 nM, 真实脑组织分配比 Kp,uu=0.25 vs CSF 比 0.85, Ki=5 nM），为什么仅看单一 CSF 采样浓度会显著高估深部脑实质/皮层靶点占有率？拖动 Kp,uu 至 0.10 观察深部组织暴露不足的风险。",
-        "takeawayZh": "对于 CNS 药物（无论是系统跨越 BBB 还是鞘内由腰穿 CSF 向脑皮层弥散），腰穿 CSF 浓度绝不自动等于脑实质靶位游离浓度，必须结合组织分布梯度与下游 PD（如 CSF 靶蛋白 + 血浆 NfL）双向校准。"
+        "title": "实验 1 · 脑脊液能代表局部浓度吗？",
+        "instructionZh": "记录 Kp,uu 为 0.45 时的两种 RO。把脑组织分配比改为 0.10，再读 PET 模型 RO，检查 CSF 预测是否同时变化。",
+        "takeawayZh": "组织模型浓度从 27 降到 6 nM，CSF 替代浓度仍为 57 nM。页面没有腰段到皮层的扩散时间信息。",
+        "task": {
+          "id": "C43-E1",
+          "simulatorType": "cns_bbb_pet_ro",
+          "startZh": "载入本案参数，保留参考浓度 60 nM、CSF 比 0.95、Ki 8 nM。这里只用静态分配模型。",
+          "stepsZh": [
+            "记录 Kp,uu 为 0.45 时的两种 RO。",
+            "把脑组织分配比改为 0.10，再读 PET 模型 RO，检查 CSF 预测是否同时变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起始PET模型RO",
+              "value": 77.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "起始CSF模型RO",
+              "value": 87.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "分配比0.10时PET模型RO",
+              "value": 42.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明 CSF 比与组织分配比是独立输入。",
+            "用同一 CSF 预测对应两种组织占有率反驳“一次腰穿即可识别脑内分布”。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证暴露下移（模拟擅自拉长给药间隔或按体重减半）对靶点覆盖的冲击",
-        "instructionZh": "将参考游离暴露从 40 nM 下调至 15 nM（模拟未经验证擅自改为 Q12W 或对低体重患者减半剂量），观察真实脑组织 RO 是否跌破 60% 治疗窗下限。",
-        "takeawayZh": "维持脑实质/脊髓靶点持续高占有率是维持血浆 NfL 深度压制的先决条件，绝不能在无多室 PK/PD 模拟支撑下随意减量或拉长维持间隔。"
+        "title": "实验 2 · 降低参考暴露后两个指标会不会给出相反判断？",
+        "instructionZh": "将「血浆游离浓度」调至 15 nM，读取两种占有率。手算 CSF 预测减脑内预测的百分点差，对照图中 60% 参考线。",
+        "takeawayZh": "60% 只是图中设定。这个平衡模型不包含鞘内给药后的多室动力学或 NfL 变化。",
+        "task": {
+          "id": "C43-E2",
+          "simulatorType": "cns_bbb_pet_ro",
+          "startZh": "载入本案参数，恢复本案分配比 0.45，CSF 比 0.95，Ki 8 nM。",
+          "stepsZh": [
+            "将「血浆游离浓度」调至 15 nM，读取两种占有率。",
+            "手算 CSF 预测减脑内预测的百分点差，对照图中 60% 参考线。"
+          ],
+          "checks": [
+            {
+              "labelZh": "组织模型RO",
+              "value": 45.8,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "CSF预测RO",
+              "value": 64.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "绝对差",
+              "value": 18.2,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            }
+          ],
+          "rubricZh": [
+            "写出 6.75 和 14.25 nM 分别来自哪一个乘数。",
+            "指出两个估计分别低于和高于参考线，不能把单点浓度换算成维持间隔。"
+          ]
+        }
       }
     ],
     "formulas": [

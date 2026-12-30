@@ -150,14 +150,92 @@
     "simulatorTitleZh": "皮下绝对生物利用度（F_sc）衰减敏感性与 SC/IV 暴露匹配引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证「食蟹猴 F_sc = 84% 幻觉」跌落至「人体真实 F_sc = 52%」引发的暴露崩盘！",
-        "instructionZh": "先将「SC 固定剂量」设为 600 mg、「IV 参比等效剂量」设为 480 mg、「皮下绝对生物利用度 (F_sc)」拉至 0.84（食蟹猴观测值），观察 Cavg 与 Ctrough GMR 轻松绿灯 PASS（>0.80）；随后将「F_sc」逐步向左拖至 0.52（人体皮下淋巴代谢真实低谷），观察 GMR 与 90% CI 下限瞬间转红崩跌至 0.65 以下（FAIL）！",
-        "takeawayZh": "食蟹猴高估 30 个百分点的 F_sc 足以把看似稳操胜券的单针 300 mg Q4W 方案直接打成欠暴露废案——这就是 FIH 必须嵌入 1 组 IV 锚定臂在第一时间实测人体真实 F_sc 的核心原因！"
+        "title": "实验 1 · 两个非劣效终点可能分歧吗？",
+        "instructionZh": "将 F_sc 从假想的 0.84 调至 0.52，分别记录 Cavg 比。在 0.52 时记录两项下限，判断是哪项未通过 0.80。",
+        "takeawayZh": "两个 F 是敏感性假设，模型没有跨物种外推能力。",
+        "task": {
+          "id": "C91-E1",
+          "simulatorType": "sc_rhuph20_ni_bridge",
+          "startZh": "载入本案参数，确认 SC 600 mg、IV 400 mg，每组 120，CV 35%。",
+          "stepsZh": [
+            "将 F_sc 从假想的 0.84 调至 0.52，分别记录 Cavg 比。",
+            "在 0.52 时记录两项下限，判断是哪项未通过 0.80。"
+          ],
+          "checks": [
+            {
+              "labelZh": "较高F时均值比",
+              "value": 1.26,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "较低F时均值比",
+              "value": 0.78,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "均值比下限",
+              "value": 0.726,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "谷值比下限",
+              "value": 0.808,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "复核 600×0.52/400。",
+            "指出谷值通过而均值不通过，不能只报较好的一项。"
+          ]
+        }
       },
       {
-        "title": "实验 2：当实测人体 F_sc = 0.56 且群体变异 CV% = 45% 时，演练剂量补偿（提量或 rHuPH20 增容）",
-        "instructionZh": "固定「F_sc」= 0.56、「群体暴露变异度 CV%」= 45%，逐步向右拉高「SC 固定剂量」寻找重新让双主要终点 90% CI 下限越过 0.80 绿灯所需的实际皮下剂量，并与常规单针 300 mg（2 mL × 150 mg/mL）物理上限进行对比。",
-        "takeawayZh": "直观量化一旦人体真实 F_sc 落在 50%–60% 区间，常规单针 2 mL 物理上限即告触顶——在 FIH 尽早拿到真实 F_sc，才能及时决定改走 Q2W、双针注射，还是提前 18 个月布局 rHuPH20 大体积皮下技术！"
+        "title": "实验 2 · 点估计和区间余量",
+        "instructionZh": "在模拟 SC 600 mg 情景读取 Cavg 比和下限。仅把 SC 输入移至 780 mg，记录下限并检查点估计变为原来的几倍。",
+        "takeawayZh": "均值比随模拟输入等比例变化，界面没有测量 rHuPH20 对吸收的独立贡献。",
+        "task": {
+          "id": "C91-E2",
+          "simulatorType": "sc_rhuph20_ni_bridge",
+          "startZh": "载入本案参数，将 F_sc 调至 0.56、CV 调至 45%，保留每组 120。",
+          "stepsZh": [
+            "在模拟 SC 600 mg 情景读取 Cavg 比和下限。",
+            "仅把 SC 输入移至 780 mg，记录下限并检查点估计变为原来的几倍。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起始均值比",
+              "value": 0.84,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "起始下限",
+              "value": 0.767,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "新下限",
+              "value": 0.997,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "均值比相对变化",
+              "value": 1.3,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "区分 0.840 高于参考线和 0.767 低于参考线。",
+            "说明 780/600 的比例来自线性假设，不能据此认定注射体积或制剂可行。"
+          ]
+        }
       }
     ],
     "formulas": [

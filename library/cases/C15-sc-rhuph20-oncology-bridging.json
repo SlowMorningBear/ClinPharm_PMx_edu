@@ -136,14 +136,80 @@
     "simulatorTitleZh": "肿瘤单抗 rHuPH20 皮下桥接共同主要 PK 非劣效（GMR 90% CI ≥ 0.80）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：目击 700 mg SC 在生物利用度波动（65%）下的翻车风险",
-        "instructionZh": "将 SC 剂量调至 700 mg、生物利用度 F 降至 0.62、每组样本量设为 100、CV 设为 45%，观察 Cavg,d28 的 90% CI 下限直接跌穿 0.80 红色非劣效线导致桥接失败！",
-        "takeawayZh": "切忌在存在生物利用度不确定性和 40%+ 变异时把 SC 剂量死卡在 1:1 理论下限！"
+        "title": "实验 1 · 点估计略低于 1 会失败吗？",
+        "instructionZh": "界面步长为 60 mg，选可达的 SC 720 mg，将 F_sc 调为 0.65。计算 720×0.65/480，与 Cavg 卡核对，再记下两个 90% 区间下限。",
+        "takeawayZh": "两个下限都过线。这个例子说明点估计小于参比并不必然失败。",
+        "task": {
+          "id": "C15-E1",
+          "simulatorType": "sc_rhuph20_ni_bridge",
+          "startZh": "载入本案参数，确认 IV 参比 480 mg，每组 200，CV 40%。",
+          "stepsZh": [
+            "界面步长为 60 mg，选可达的 SC 720 mg，将 F_sc 调为 0.65。",
+            "计算 720×0.65/480，与 Cavg 卡核对，再记下两个 90% 区间下限。"
+          ],
+          "checks": [
+            {
+              "labelZh": "均值比",
+              "value": 0.975,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "均值比下限",
+              "value": 0.915,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "谷值比下限",
+              "value": 1.02,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "指出 700 mg 不在网格上。",
+            "分别把两个下限与 0.80 比较，不用 1 判断非劣效。"
+          ]
+        }
       },
       {
-        "title": "实验 2：复刻 Opdivo Qvantig（1,200 mg SC Q4W）的稳赢安全裕量",
-        "instructionZh": "将 SC 剂量拉升至 1,200 mg（vs IV 480 mg Q4W，F = 0.72，n = 200/组），观察 Cavg 与 Ctrough 的 GMR 及 90% CI 下限均远高于 0.80 红线（稳居 >1.5），即使 F 意外跌至 0.55 依然稳稳过关！",
-        "takeawayZh": "免疫检查点单抗拥有极宽的上方安全窗，用适度暴露裕量换取 >99% 一次性过审率，是顶级药企 LCM 定量决策的黄金法则！"
+        "title": "实验 2 · 检查高比值是否也算通过",
+        "instructionZh": "记录两个 GMR 并检查界面判定。仅把 F_sc 降至 0.55，再读 Cavg 的 90% 下限。",
+        "takeawayZh": "1.12 是界面假设的修正系数。通过下限检查不能证明高暴露的安全性。",
+        "task": {
+          "id": "C15-E2",
+          "simulatorType": "sc_rhuph20_ni_bridge",
+          "startZh": "载入本案参数，保留 SC 1200 mg、F_sc 0.72 和 IV 480 mg。",
+          "stepsZh": [
+            "记录两个 GMR 并检查界面判定。",
+            "仅把 F_sc 降至 0.55，再读 Cavg 的 90% 下限。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起始均值比",
+              "value": 1.8,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "起始谷值比",
+              "value": 2.016,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "新均值比下限",
+              "value": 1.291,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "解释为什么谷值比正好是均值比的 1.12 倍。",
+            "以 1.800 超过 1.25 说明下限合格不保证双侧等效。"
+          ]
+        }
       }
     ],
     "formulas": [

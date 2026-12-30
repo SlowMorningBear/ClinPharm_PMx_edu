@@ -163,14 +163,80 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：用前 12 周纵向缩瘤速率（kd / TGI）提前预测一线三期长期总生存（OS HR）",
-        "instructionZh": "加载默认预设（4.8 mg/kg Q3W：基线肿瘤 65 mm、净杀伤速率 kd = 0.17/wk、衰减系数 λ = 0.07/wk、对照组生长率 0.048/wk）。观察仅凭前 8–12 周的纵向肿瘤负荷缩减轨迹（TSR / TGI 斜率），联合模型即可高精度预测出具有显著临床获益的终局 OS 风险比（HR < 0.72），打破「必须苦等 3 年 OS 成熟才能选定一线剂量」的魔咒！",
-        "takeawayZh": "依据 Claret/Bruno/Sarclisa（P47）等 FDA 认可的 TGI-OS 联立建模范式，前 12 周纵向缩瘤斜率与肿瘤生长率 kg 比静态二分类 ORR 携带高出数倍的长期 OS 预测信息量！"
+        "title": "实验 1 · 固定治疗曲线，改变对照假设",
+        "instructionZh": "记录 Week 8 TSR 及预测 HR。只把对照组 kg 从 0.048 改到 0.060 /wk，核对 TSR 并再读 HR。",
+        "takeawayZh": "改变对照组即可改变预测 HR。单臂早期读数不足以验证一线随机试验的生存终点。",
+        "task": {
+          "id": "C118-E1",
+          "simulatorType": "tgi_os_joint",
+          "startZh": "载入本案参数，保持治疗组 kg 0.032 /wk、kd 0.17 /wk 和 λ 0.07 /wk。",
+          "stepsZh": [
+            "记录 Week 8 TSR 及预测 HR。",
+            "只把对照组 kg 从 0.048 改到 0.060 /wk，核对 TSR 并再读 HR。"
+          ],
+          "checks": [
+            {
+              "labelZh": "治疗组TSR",
+              "value": -54.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "原始HR",
+              "value": 0.61,
+              "tolerance": 0.005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "新对照下HR",
+              "value": 0.51,
+              "tolerance": 0.005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "说明治疗曲线没变但相对比较改变。",
+            "指出显示的早期指标为第 8 周，不能当作第 12 周的独立验证。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟 6.4 mg/kg 因重度 ILD 频繁停药减量导致持续杀伤失效（λ 升高），反推终局 OS 为何未必胜过 4.8 mg/kg",
-        "instructionZh": "将「杀伤速率 kd」微升至 0.185/wk（模拟 6.4 mg/kg 早期缩瘤仅略多 4%），但同时将「耐药/停药衰减 λ」从 0.07 拉升至 0.11/wk（模拟因 9% 重度 ILD 与高疲劳脱组导致治疗中断、肿瘤迅速反扑）。观察远期肿瘤曲线反弹加快、预测 OS HR 反而变差！",
-        "takeawayZh": "在 Project FrontRunner 一线长周期治疗中，「可长期耐受、低停药率的 4.8 mg/kg」在真实治疗强度（Relative Dose Intensity）与远期 OS 获益上往往完胜「早期猛但中途因毒停药的 6.4 mg/kg」！"
+        "title": "实验 2 · 用 λ 做持续性敏感性分析",
+        "instructionZh": "只将 λ 改到 0.15 /wk，读取最佳缩瘤变化和预测 HR。求两次最佳变化相差的百分点，取正值。",
+        "takeawayZh": "最佳缩小幅度减少 27.1 个百分点，HR 只从 0.61 变为 0.62。两组共享部分参数，不能据此比较实际剂量。",
+        "task": {
+          "id": "C118-E2",
+          "simulatorType": "tgi_os_joint",
+          "startZh": "载入本案参数，恢复 kg,ctrl 0.048 /wk，记录原始最佳缩瘤变化。",
+          "stepsZh": [
+            "只将 λ 改到 0.15 /wk，读取最佳缩瘤变化和预测 HR。",
+            "求两次最佳变化相差的百分点，取正值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "新Nadir",
+              "value": -43.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "新HR",
+              "value": 0.62,
+              "tolerance": 0.005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "Nadir差",
+              "value": 27.1,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            }
+          ],
+          "rubricZh": [
+            "写出 −43.0−(−70.1)，解释负号表示相对基线缩小。",
+            "指出模型没有独立的 ILD 或停药事件，λ 增大不能证明中断原因。"
+          ]
+        }
       }
     ],
     "formulas": [

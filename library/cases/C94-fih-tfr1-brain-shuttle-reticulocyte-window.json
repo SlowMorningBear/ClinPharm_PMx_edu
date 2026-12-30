@@ -142,14 +142,86 @@
     "simulatorTitleZh": "CNS 抗体峰/谷暴露（Cmax vs Cavg）、ARIA-E 安全风险与斑块清除双窗模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比「Cmax 峰浓度驱动急性毒性/ARIA」与「Cavg 稳态均值驱动斑块清除」的解耦逻辑",
-        "instructionZh": "先在「APOE ε4 纯合子」高危背景下观察默认 IV 750 mg Q2W 的高稳态峰浓度（Cmax,ss > 200 µg/mL）与偏高 ARIA-E 风险；随后切换至平滑暴露模式或降低单次峰剂量，观察当峰值 Cmax 显著压低时，急性 Cmax 驱动安全风险大幅回落，而只要维持足额脑内有效均值暴露（Cavg），18 个月淀粉样斑块清除仍保持高位。",
-        "takeawayZh": "脑穿梭抗体（如 trontinemab）正是凭借 10 倍跨胞脑递送效率，在仅需传统抗体 1/5–1/3 的低全身血浆剂量（1.8–3.6 mg/kg Q4W）下就能实现更深的脑实质斑块清除，同时将高 Cmax 诱发的血管壁 ARIA-E 与外周毒性双双压进安全窗！"
+        "title": "实验 1 · 切换途径时哪些条件被同时改变？",
+        "instructionZh": "不要再次点 IV 按钮，先记当前峰值和均值。点 SC QW，核对输入自动变成 720 mg、F 为 0.55，再记录峰值和均值。",
+        "takeawayZh": "两个情景的平均暴露并不匹配。无法把血清差异当成 TfR1 脑穿梭效率或斑块清除的证据。",
+        "task": {
+          "id": "C94-E1",
+          "simulatorType": "cns_aria_sc_bridge",
+          "startZh": "载入本案参数，确认本案 IV 500 mg、CL 0.65 L/d，保留杂合子设定。",
+          "stepsZh": [
+            "不要再次点 IV 按钮，先记当前峰值和均值。",
+            "点 SC QW，核对输入自动变成 720 mg、F 为 0.55，再记录峰值和均值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "IV峰值",
+              "value": 112.4,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "IV均值",
+              "value": 54.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "SC峰值",
+              "value": 92.8,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "SC均值",
+              "value": 87.0,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "指出这次切换中峰值下降而均值上升。",
+            "说明页面测算的是血清浓度，缺少脑穿透增益变量。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟外周 TfR1 抗原沉没（TMDD）导致「典型清除率 CL 升高」对全身暴露的冲击",
-        "instructionZh": "将右侧滑块「典型清除率 CL」从常规 IgG 附近的 0.37 L/day 逐步拉高至 0.55 L/day（模拟 TfR1 外周 TMDD 加速清除缩短半衰期），观察稳态 Cavg,ss 与 18 个月斑块清除幅度的回落，思考为何 FIH SAD 必须精确测定跨剂量非线性清除率以反推目标 Q4W 剂量。",
-        "takeawayZh": "TfR1 融合抗体在低剂量区间受外周红系/内皮 TfR1 沉没主导清除极快（t1/2 仅 3–5 天），必须通过 FIH 跨剂量实测 PK 刻画非线性清除饱和拐点，才能精准锁定 Q4W 有效给药方案。"
+        "title": "实验 2 · 清除率上升是否证明外周沉没？",
+        "instructionZh": "将典型清除率依次改为 0.37 和 0.55 L/d，读取 Cavg。改回 0.65 L/d，记录 Cavg，用 500/(14×CL) 核对数量级。",
+        "takeawayZh": "常数 CL 的改变就能产生均值下降。仅凭这三点不能区分沉没、其他清除途径或组织分布变化。",
+        "task": {
+          "id": "C94-E2",
+          "simulatorType": "cns_aria_sc_bridge",
+          "startZh": "载入本案参数，恢复本案 IV 500 mg，不切换途径。",
+          "stepsZh": [
+            "将典型清除率依次改为 0.37 和 0.55 L/d，读取 Cavg。",
+            "改回 0.65 L/d，记录 Cavg，用 500/(14×CL) 核对数量级。"
+          ],
+          "checks": [
+            {
+              "labelZh": "CL为0.37时均值",
+              "value": 96.5,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "CL为0.55时均值",
+              "value": 64.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "CL为0.65时均值",
+              "value": 54.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "说明同一输入下均值与清除率近似反比。",
+            "列出页面没有的非线性靶介导清除或网织红细胞读数。"
+          ]
+        }
       }
     ],
     "formulas": [
