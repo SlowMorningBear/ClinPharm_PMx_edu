@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateCourseArtifacts } from '../library/artifactDelivery';
+import { validateLibraryStructure } from '../library/validation';
 import {
   CaseModuleSchema,
   GuidanceSchema,
@@ -69,6 +70,9 @@ function main() {
   const ledgerItemIds = new Set(ledger.entries.map((e) => e.itemId));
 
   const errors: string[] = [];
+  const structure = validateLibraryStructure({ cases, guidances, precedents, playbooks, ledger });
+  errors.push(...structure.errors);
+  for (const warning of structure.warnings) console.warn(warning);
   errors.push(...validateCourseArtifacts(cases));
   const exercises = cases.flatMap(c => c.act3Quantitative.guidedExperimentsZh);
   const migrated = exercises.filter(e => e.task).length;
@@ -121,9 +125,6 @@ function main() {
       errors.push(`Case ${c.id} has no audit entry in verification_ledger.json`);
     }
     const main = c.act2Decision.options;
-    if (main.filter((o) => o.verdict === 'OPTIMAL').length !== 1) {
-      errors.push(`Case ${c.id} must have exactly 1 OPTIMAL main option`);
-    }
     if (new Set(main.map((o) => o.id)).size !== main.length) {
       errors.push(`Case ${c.id} has duplicate main option IDs`);
     }
