@@ -1,11 +1,10 @@
+import { CopyButton } from './CopyButton';
 import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
-  Check,
   CheckCircle2,
-  Clipboard,
   Cpu,
   FileSpreadsheet,
   GitBranch,
@@ -690,7 +689,6 @@ export const RegulatoryPushbackQAPanel: React.FC<{
 export const StudyDesignBlueprintPanel: React.FC<{
   dossier: ProgramDossier;
 }> = ({ dossier }) => {
-  const [copied, setCopied] = useState(false);
   const bp = dossier.studyDesignBlueprint;
 
   const copyText = [
@@ -703,12 +701,6 @@ export const StudyDesignBlueprintPanel: React.FC<{
     `Quantitative Go/No-Go Criteria: ${bp.goNoGoCriteriaZh}`,
     `Timeline & Cost Impact: ${bp.timelineAndCostImpactZh}`,
   ].join('\n');
-
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(copyText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
 
   return (
     <div className="overflow-hidden rounded-2xl border border-pharma-200 bg-white shadow-sm">
@@ -723,22 +715,8 @@ export const StudyDesignBlueprintPanel: React.FC<{
           </div>
           <h3 className="mt-1 text-sm font-bold text-white">{bp.studyTitle}</h3>
         </div>
-        <button
-          onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
-        >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-emerald-300" />
-              已复制蓝图
-            </>
-          ) : (
-            <>
-              <Clipboard className="h-3.5 w-3.5" />
-              复制方案概要
-            </>
-          )}
-        </button>
+        <CopyButton text={copyText} label="复制方案概要" success="已复制蓝图"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20" />
       </div>
 
       <div className="grid gap-3 p-5 text-xs leading-relaxed sm:grid-cols-2 lg:grid-cols-3">

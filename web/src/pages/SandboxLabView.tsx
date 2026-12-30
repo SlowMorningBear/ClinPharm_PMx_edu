@@ -1,5 +1,6 @@
+import { CopyButton } from '@web/components/CopyButton';
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, FlaskConical, Link2, Wrench } from 'lucide-react';
+import { ArrowRight, FlaskConical, Wrench } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
 import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
@@ -94,7 +95,6 @@ export const SandboxLabView: React.FC<{
   const [labMode, setLabMode] = useState<'SIMULATORS' | 'PMX_CLINIC'>(initialMode);
   const [cat, setCat] = useState<SimCategory>('ALL');
   const [active, setActive] = useState<SimulatorType>(initialSimulator ?? 'fih_starting_dose_translator');
-  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     setLabMode(initialMode);
@@ -233,29 +233,9 @@ export const SandboxLabView: React.FC<{
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-[#1f1f1f]">{current.titleZh}</h2>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(
-                  buildAbsoluteShareUrl({ tab: 'sandbox', simulator: active })
-                );
-                setCopiedLink(true);
-                setTimeout(() => setCopiedLink(false), 1800);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[#137333]" />
-                  已复制引擎链接
-                </>
-              ) : (
-                <>
-                  <Link2 className="h-3.5 w-3.5" />
-                  复制直达链接
-                </>
-              )}
-            </button>
+            <CopyButton link label="复制直达链接" success="已复制引擎链接"
+              text={buildAbsoluteShareUrl({ tab: 'sandbox', simulator: active })}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]" />
             {linkedCase && (
               <button
                 onClick={() => onOpenCase(linkedCase.id)}
