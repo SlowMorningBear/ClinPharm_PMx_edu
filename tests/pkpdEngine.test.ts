@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import c65 from '../library/cases/C65-pmx-mcp-mod-phase2-dose-finding.json';
+import c116 from '../library/cases/C116-ich-e20-adaptive-seamless-pkpd-ssr.json';
 import {
   evaluateCqtcWaiver,
   evaluateIchM12Ddi,
@@ -327,6 +329,7 @@ import {
   simulateJointBiomarkerSurvival,
   simulateLocalPbbmIvptVbe,
   evaluateMcpModDoseFinding,
+  type McpTrueShape,
   simulateNeonatalOntogeny,
   simulateVaccinePersistence,
   simulatePulmonaryOipPbbm,
@@ -612,7 +615,7 @@ describe('PMx_edu Wave 11 Advanced PMx Engines (29–32)', () => {
 });
 
 describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
-  it('proves MCP-Mod rescues PoC under umbrella drop-off when naive pairwise Dunnett fails', () => {
+  it('compares theoretical signals for the umbrella design without claiming observed PoC', () => {
     const res = evaluateMcpModDoseFinding({
       trueShape: 'QUADRATIC_UMBRELLA',
       emaxEffect: 12,
@@ -621,11 +624,43 @@ describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
       residualSd: 24,
       targetDelta: 9,
     });
-    expect(res.pocConfirmed).toBe(true);
-    expect(res.maxMcpTStat).toBeGreaterThanOrEqual(res.criticalValue);
-    expect(res.maxPairwiseTStat).toBeLessThan(res.pairwiseCriticalValue);
+    expect(res.reachesReference).toBe(true);
+    expect(res.maxMcpTStat).toBeGreaterThanOrEqual(res.contrastReference);
+    expect(res.maxPairwiseTStat).toBeLessThan(res.pairwiseReference);
     expect(res.winningCandidate).toContain('Quadratic');
     expect(res.estimatedMed_mg).not.toBeNull();
+    expect(res.verdictZh).not.toMatch(/PoC|确证|漏检|显著/);
+  });
+
+  it.each([
+    [c65, {}, 2.76, 2.32, 70],
+    [c65, { emaxEffect: 16, targetDelta: 11 }, 3.68, 3.10, 62],
+    [c116, {}, 3.72, 2.81, 100],
+    [c116, { residualSd: 34 }, 2.84, 2.15, 102],
+    [c116, { residualSd: 34, nPerArm: 95 }, 3.74, 2.82, 98],
+  ] as const)('reproduces the design exercises in C65/C116, scenario %#', (lesson, changes, max, pair, med) => {
+    const preset = lesson.act3Quantitative.simulatorPreset.params;
+    const result = evaluateMcpModDoseFinding({
+      ...preset,
+      ...changes,
+      trueShape: preset.trueShape as McpTrueShape,
+      ed50_mg: preset.ed50,
+    });
+    expect([result.maxMcpTStat, result.maxPairwiseTStat, result.estimatedMed_mg]).toEqual([max, pair, med]);
+    expect(result.doseCurve.map(pt => pt.dose_mg)).toContain(med);
+    expect(result.candidateStats.reduce((sum, row) => sum + row.weightPct, 0)).toBeCloseTo(100, 0);
+  });
+
+  it('distinguishes a skipped search from a target not attained on the grid', () => {
+    const spec = { trueShape: 'EMAX' as const, emaxEffect: 6, targetDelta: 20, residualSd: 35, ed50_mg: 50, nPerArm: 25 };
+    const weak = evaluateMcpModDoseFinding(spec);
+    const unreachable = evaluateMcpModDoseFinding({ ...spec, residualSd: 12, nPerArm: 120 });
+    expect(weak.reachesReference).toBe(false);
+    expect(weak.estimatedMed_mg).toBeNull();
+    expect(weak.verdictZh).toContain('未启动');
+    expect(unreachable.reachesReference).toBe(true);
+    expect(unreachable.estimatedMed_mg).toBeNull();
+    expect(unreachable.verdictZh).toContain('网格内未达到');
   });
 
   it('quantifies >3x naive WT^0.75 clearance overprediction in 32-week preterm neonates via Rhodin maturation', () => {

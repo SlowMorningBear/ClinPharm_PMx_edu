@@ -137,7 +137,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
-          label="目标函数 OFV / ΔOFV"
+          label="OFV / ΔOFV（当前减基准）"
           value={`${res.ofv} (${res.deltaOfvVsBase > 0 ? '+' : ''}${res.deltaOfvVsBase})`}
           tone={res.allDiagnosticsClean ? 'good' : 'warn'}
         />
@@ -220,7 +220,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       {/* FFEM Full Fixed Effect Covariate Forest Table */}
       <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
         <div className="mb-2 text-xs font-bold text-indigo-950">
-          全固定效应协变量森林图（FFEM Forest Plot：区分“大样本 p&lt;0.001 统计显著” vs “[0.80, 1.25] 临床调量相关性”）
+          协变量森林图 · 固定教学示例，数据不随模型切换。分别阅读区间、示例 p 值和临床参考带。
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -228,8 +228,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
               <tr>
                 <th className="py-1 pr-2">协变量 (Covariate)</th>
                 <th className="py-1 pr-2">AUC GMR (90% CI)</th>
-                <th className="py-1 pr-2">SCM p-value</th>
-                <th className="py-1">FFEM 临床判定（[0.80, 1.25] 等效窗）</th>
+                <th className="py-1 pr-2">示例 p 值</th>
+                <th className="py-1">区间与示例参考带的关系</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-indigo-100 font-mono text-[11px]">
@@ -248,7 +248,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
                           : 'bg-emerald-100 text-emerald-800'
                       }`}
                     >
-                      {row.clinicallyRelevant ? '越界 · 需评估调量/标签提示' : '全落 [0.80,1.25] · 无需调量！'}
+                      {row.clinicallyRelevant ? '超出参考带 · 结合暴露反应评估' : '落在 [0.80,1.25] 内 · 仍需结合治疗窗'}
                     </span>
                   </td>
                 </tr>

@@ -80,10 +80,10 @@ export const McpModDoseFindingSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
-            MCP-Mod 候选模型与试验参数（FDA Fit-for-Purpose）
+            MCP-Mod 设计情景与候选模型
           </div>
           <div className="space-y-1">
-            <div className="text-xs font-medium text-slate-700">真实底层剂量-效应形态（未知真值）</div>
+            <div className="text-xs font-medium text-slate-700">假设的剂量反应形状</div>
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
@@ -107,66 +107,72 @@ export const McpModDoseFindingSimulator: React.FC = () => {
               ))}
             </div>
           </div>
-          <SliderRow label="真实最大效应 Emax" value={emaxEffect} min={6} max={30} step={1} unit=" pts" onChange={setEmaxEffect} />
-          <SliderRow label="真实半数有效剂量 ED50" value={ed50} min={10} max={150} step={5} unit=" mg" onChange={setEd50} />
+          <SliderRow label="效应尺度" value={emaxEffect} min={6} max={30} step={1} unit=" pts" onChange={setEmaxEffect} />
+          {(trueShape === 'EMAX' || trueShape === 'SIGMOID_EMAX') && (
+            <SliderRow label="设定 ED50" value={ed50} min={10} max={150} step={5} unit=" mg" onChange={setEd50} />
+          )}
           <SliderRow label="每剂量臂样本量 N (5 臂)" value={nPerArm} min={25} max={120} step={5} unit=" 例" onChange={setNPerArm} />
           <SliderRow label="终点残差标准差 σ" value={residualSd} min={12} max={35} step={1} unit=" pts" onChange={setResidualSd} />
           <SliderRow label="临床相关阈值 Δ (MED)" value={targetDelta} min={6} max={20} step={1} unit=" pts" onChange={setTargetDelta} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
+          <p className="rounded-xl bg-sky-50 p-3 text-xs leading-relaxed text-sky-950">
+            根据 0、10、30、100、300 mg 五臂的假设均值计算理论信号。
+            两条参考线仅用于演示，未按试验设计校准。本页没有使用样本观测，不能确认 PoC、计算把握度或执行样本量重估。
+          </p>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className={`rounded-xl border p-3 ${res.pocConfirmed ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
-              <div className="text-[11px] font-medium text-slate-600">MCP 最大对比 t 值</div>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] font-medium text-slate-600">最大对比信号</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.maxMcpTStat}</div>
-              <div className="text-[10px] text-slate-500">阈值 ≥ {res.criticalValue}</div>
+              <div className="text-[10px] text-slate-500">参考线 {res.contrastReference} · {res.reachesReference ? '达到' : '未达'}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">传统 Dunnett 两两 t 值</div>
+              <div className="text-[11px] font-medium text-slate-600">最大成对信号</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.maxPairwiseTStat}</div>
-              <div className="text-[10px] text-slate-500">阈值 ≥ {res.pairwiseCriticalValue}</div>
+              <div className="text-[10px] text-slate-500">参考线 {res.pairwiseReference.toFixed(2)}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">优胜候选模型</div>
+              <div className="text-[11px] font-medium text-slate-600">信号最高的候选</div>
               <div className="mt-1 text-xs font-bold text-pharma-700">{res.winningCandidate}</div>
-              <div className="text-[10px] text-slate-500">Bretz 2005 最优对比</div>
+              <div className="text-[10px] text-slate-500">按未舍入信号比较</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">模型平均 MED 估计</div>
+              <div className="text-[11px] font-medium text-slate-600">网格 MED</div>
               <div className="mt-1 font-mono text-lg font-bold text-pharma-700">
-                {res.estimatedMed_mg ? `${res.estimatedMed_mg} mg` : '未达标'}
+                {res.estimatedMed_mg ? `${res.estimatedMed_mg} mg` : res.reachesReference ? '网格内无解' : '未搜索'}
               </div>
-              <div className="text-[10px] text-slate-500">连续剂量插值</div>
+              <div className="text-[10px] text-slate-500">2–300 mg，步长 2 mg</div>
             </div>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-[11px] font-semibold text-slate-600">真实曲线 vs MCP-Mod 模型平均拟合</div>
+              <div className="mb-1 text-[11px] font-semibold text-slate-600">设定曲线与演示拟合</div>
               <ResponsiveContainer width="100%" height="90%">
                 <LineChart data={res.doseCurve}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="dose_mg" tick={{ fontSize: 10 }} unit="mg" />
+                  <XAxis type="number" domain={[0, 300]} dataKey="dose_mg" tick={{ fontSize: 10 }} unit="mg" />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 10 }} />
                   <ReferenceLine y={targetDelta} stroke="#d97706" strokeDasharray="4 4" label={{ value: 'MED Δ', fontSize: 10, fill: '#b45309' }} />
-                  <Line type="monotone" dataKey="trueResponse" name="真实均值" stroke="#0f172a" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="modelAvgPred" name="模型平均预测" stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" dot={false} />
+                  <Line type="monotone" dataKey="trueResponse" name="设定均值" stroke="#0f172a" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="modelAvgPred" name={res.reachesReference ? '模型平均预测' : '单一候选'} stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
 
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-[11px] font-semibold text-slate-600">4 大候选模型对比 t 统计量（红线 = 2.18）</div>
+              <div className="mb-1 text-[11px] font-semibold text-slate-600">四种候选形状的理论信号（参考线 {res.contrastReference}）</div>
               <ResponsiveContainer width="100%" height="90%">
                 <BarChart data={res.candidateStats} layout="vertical" margin={{ left: 12 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis type="number" tick={{ fontSize: 10 }} />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 9 }} width={105} />
                   <Tooltip />
-                  <ReferenceLine x={res.criticalValue} stroke="#dc2626" strokeDasharray="3 3" />
-                  <Bar dataKey="tStat" name="MCP t 值" fill="#0369a1" radius={[0, 4, 4, 0]} />
+                  <ReferenceLine x={res.contrastReference} stroke="#dc2626" strokeDasharray="3 3" />
+                  <Bar dataKey="tStat" name="对比信号" fill="#0369a1" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -174,6 +180,7 @@ export const McpModDoseFindingSimulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
             {res.verdictZh}
+            <p className="mt-1">入选候选的启发式权重按 exp(0.85 × ΔT) 归一化，ΔT 为候选信号减最高信号。这里未计算 AIC。</p>
           </div>
         </div>
       </div>

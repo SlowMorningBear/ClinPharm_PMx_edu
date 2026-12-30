@@ -148,10 +148,10 @@
   },
   "act3Quantitative": {
     "simulatorType": "mcp_mod_dose_finding",
-    "simulatorTitleZh": "无缝 Phase 2/3 Stage 1 MCP-Mod 剂量-效应识别与样本量把握度（SSR）联动仿真器",
+    "simulatorTitleZh": "无缝设计的前期练习 · 五臂情景下的信号与网格 MED",
     "simulatorPreset": {
-      "labelZh": "IMM-116 陡峭 Sigmoid-Emax（ED50=40 mg, SD=26, N=55/臂）Stage 1 MCP-Mod 选量与 SSR 仿真",
-      "targetHintZh": "调大残差标准差 SD 至 32 观察把握度衰减，再拉升每臂样本量 N 模拟有望区 SSR 挽救统计效力与 MED 精准插值。",
+      "labelZh": "IMM-116 情景练习（ED50 40 mg，每臂 55 人，SD 26）",
+      "targetHintZh": "固定五个演示剂量 0、10、30、100、300 mg，考察 SD 和每臂人数对理论信号的影响。此页不执行样本量重估。",
       "params": {
         "trueShape": "SIGMOID_EMAX",
         "emaxEffect": 14,
@@ -163,14 +163,14 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：检验陡峭 Sigmoid-Emax 曲线下 MCP-Mod 相比朴素两两比较在 Stage 1 选量中的压倒性优势",
-        "instructionZh": "加载默认预设（SIGMOID_EMAX、Emax = 14、ED50 = 40 mg、N = 55/臂、SD = 26、目标疗效 Δ = 10）。观察 MCP-Mod 借助多候选模型最佳线性对比统计量（Max-T）如何高把握度确认 PoC 并精准插值最小有效剂量 MED（约 55–65 mg，直指 60 mg QD 优胜臂而非过度给药的 120 mg），同时对比单一臂两两检验在噪声下的剧烈抖动。",
-        "takeawayZh": "在无缝 Phase 2/3 的 Stage 1 选量中，单靠各剂量组两两均值排序极易受随机噪声摆布误选过高或过低剂量；嵌入 FDA Fit-for-Purpose 认证的 MCP-Mod 叠加 PK/PD 生物标志物，可大幅提升优胜剂量命中率！"
+        "title": "实验 1　区分演示网格与拟议试验臂",
+        "instructionZh": "从陡峭 SigEmax 预设出发，保持效应 14、ED50 40 mg、每臂 55 人、SD 26 和目标差异 10。记录最大对比、成对信号和网格 MED，检查演示剂量与项目方案是否一致。",
+        "takeawayZh": "两类信号约为 3.72 和 2.81，模型平均网格 MED 为 100 mg。演示剂量与项目方案不同，不能仅据此决定哪一臂晋级。"
       },
       {
-        "title": "实验 2：模拟 Stage 2 残差方差膨胀（SD 26 → 34）与有望区样本量重估（SSR）挽救把握度",
-        "instructionZh": "保持 Sigmoid-Emax 不变，先将「残差标准差 SD」滑块右拉至 34（还原真实多中心入组后安慰剂与评分异质性骤增），观察统计检验 t 值与信号把握度迅速下滑跌入「有望区」；再将「每臂样本量 N」滑块从 55 上调至 95（模拟经 CHW 组合检验保护的 SSR 增容），直观验证把握度强势拉回 ≥85% 确证安全区！",
-        "takeawayZh": "当真实临床方差或效应量略低于初期乐观假设时，事前规划的「盲态方差重估 + 有望区非盲 SSR」是避免 3 期试验以 p = 0.04 遗憾折戟（差一口气）的终极安全气囊！"
+        "title": "实验 2　比较方差与样本量的影响",
+        "instructionZh": "仅将 SD 从 26 调至 34，记录最大对比信号。保持 SD 34，再把每臂人数从 55 调到 95，观察该信号。解释变化方向。",
+        "takeawayZh": "最大对比信号约从 3.72 降至 2.84，再升至 3.74。信号随 √n/SD 变化。计算条件把握度或重估例数还需期中信息、后续假设、适应规则和多重性处理。"
       }
     ],
     "formulas": [
@@ -182,7 +182,7 @@
           "w_1 = n_1 / (n_1 + n_{2,\\text{init}})：在期中分析揭盲前彻底写死的固定信息权重！无论期中 SSR 将第二阶段真实样本量从 n_{2,\\text{init}} 放大到多少（例如 n_2^* = 2 n_{2,\\text{init}}），组合权重 \\sqrt{w_1} 与 \\sqrt{1-w_1} 绝不更改",
           "Z_{\\text{CHW}} \\ge z_{1-\\alpha}：因为固定权重与 Z_1 独立，条件分布始终严格守恒 \\mathcal{N}(0,1)，从数学根本上保证全局 I 类错误率 FWER 绝不膨胀超过 \\alpha = 0.025！"
         ],
-        "interpretationZh": "这是 ICH E20 非盲样本量重估（SSR）最美妙的数学基石：朴素合并检验之所以假阳性暴涨，是因为它偷偷按放大后的新样本量加重了第二阶段权重；而 CHW 组合检验咬死事前固定权重，换取了 I 类错误零膨胀的铁律保障！"
+        "interpretationZh": "组合检验另需有效的阶段统计量、预先约定的权重和适应规则。应验证阶段间假设与整体错误率。上方设计演示未执行这项检验。"
       },
       {
         "title": "Mehta-Pocock 有望区（Promising Zone）条件把握度（CP）与 Stage 1/2 封闭检验",
@@ -192,7 +192,7 @@
           "[\\text{CP}_{\\min},\\; 1-\\beta]：Mehta-Pocock 有望区（常规设 [0.35, 0.80]）；若 CP > 0.80（有利区）维持原样本量；若 CP < 0.35（不利/无效区）不盲目烧钱扩样或触发无效止损；唯独落入有望区才扩样至目标把握度（上限 ≤ 2×）",
           "\\text{Closed Testing}：在 Stage 1 多剂量选量中，将 CHW 逆正态组合检验嵌入封闭检验交集假设族（结合 Simes/Dunnett 调整），同时严控多臂选量 + SSR 双重多重性！"
         ],
-        "interpretationZh": "更精妙之处在于：若按 Mehta-Pocock 精确划定保守有望区，甚至连传统无权重合并统计量也能免膨胀；但在多臂无缝 Phase 2/3 中，联合采用「封闭检验 + 固定权重 CHW + 有望区」是 FDA 与 EMA 最为推崇的双保险金标准！"
+        "interpretationZh": "有望区设计依赖期中信息、所选假设与检验程序。多臂选择和样本量调整需联合评估错误率，固定参考线无法完成这项校准。"
       }
     ],
     "codeSnippets": [

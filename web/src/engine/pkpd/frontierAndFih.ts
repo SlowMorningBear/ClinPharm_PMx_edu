@@ -15,13 +15,13 @@ export interface McpModInput {
 
 export interface McpModResult {
   maxMcpTStat: number;
-  criticalValue: number;
+  contrastReference: number;
   maxPairwiseTStat: number;
-  pairwiseCriticalValue: number;
-  pocConfirmed: boolean;
+  pairwiseReference: number;
+  reachesReference: boolean;
   winningCandidate: string;
   estimatedMed_mg: number | null;
-  candidateStats: Array<{ name: string; tStat: number; weightPct: number; significant: boolean }>;
+  candidateStats: Array<{ name: string; tStat: number; weightPct: number; reachesReference: boolean }>;
   doseCurve: Array<{ dose_mg: number; trueResponse: number; modelAvgPred: number; targetLine: number }>;
   verdictZh: string;
 }
@@ -54,10 +54,9 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     { name: 'Linear', shapeFn: (d) => d / 300 },
   ];
 
-  // Multiplicity-adjusted one-sided alpha=0.025 critical value across 4 correlated contrasts
-  const criticalValue = 2.18;
-  // Dunnett pairwise comparison vs placebo across 4 active arms (one-sided alpha=0.025)
-  const pairwiseCriticalValue = 2.50;
+  // Illustrative thresholds only. No observed data, calibration, or inferential test.
+  const contrastReference = 2.18;
+  const pairwiseReference = 2.50;
 
   const rawStats = candidates.map((cand) => {
     const f = doses.map(cand.shapeFn);
@@ -65,7 +64,7 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     const centered = f.map((v) => v - fMean);
     const norm = Math.sqrt(centered.reduce((a, b) => a + b * b, 0));
     const c = centered.map((v) => v / Math.max(norm, 1e-9));
-    // Bretz et al. (2005) contrast t-statistic: t_m = (sqrt(n) / sigma) * sum(c_mi * mu_i)
+    // Design signal from population means: t_m = (sqrt(n) / sigma) * sum(c_mi * mu_i)
     const dot = c.reduce((acc, ci, idx) => acc + ci * mu[idx], 0);
     const tStat = (Math.sqrt(input.nPerArm) / input.residualSd) * dot;
     return { name: cand.name, shapeFn: cand.shapeFn, tStat };
@@ -73,15 +72,15 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
 
   const maxMcpTStat = Math.max(...rawStats.map((r) => r.tStat));
   const bestCand = rawStats.reduce((a, b) => (b.tStat > a.tStat ? b : a), rawStats[0]);
-  const pocConfirmed = maxMcpTStat >= criticalValue;
+  const reachesReference = maxMcpTStat >= contrastReference;
 
   // Pairwise vs placebo t-stat for each active arm: (mu_i - mu_0) / (sigma * sqrt(2/n))
   const maxActiveDiff = Math.max(...mu.slice(1));
   const maxPairwiseTStat = maxActiveDiff / (input.residualSd * Math.sqrt(2 / input.nPerArm));
 
-  // Mod-step AIC-proxy model averaging across significant candidates
-  const sigStats = rawStats.filter((r) => r.tStat >= criticalValue);
-  const weightPool = sigStats.length > 0 ? sigStats : [bestCand];
+  // Heuristic exp(0.85 * delta T) weights on the selected candidate set.
+  const selected = rawStats.filter((r) => r.tStat >= contrastReference);
+  const weightPool = selected.length > 0 ? selected : [bestCand];
   const maxPoolT = Math.max(...weightPool.map((r) => r.tStat));
   const rawW = weightPool.map((r) => Math.exp(0.85 * (r.tStat - maxPoolT)));
   const sumW = rawW.reduce((a, b) => a + b, 0);
@@ -105,9 +104,9 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     return val;
   };
 
-  // Search continuous dose grid (0..300 mg step 2 mg) for estimated Minimum Effective Dose (MED)
+  // Search a discrete dose grid (0..300 mg step 2 mg) for estimated Minimum Effective Dose (MED)
   let estimatedMed_mg: number | null = null;
-  if (pocConfirmed) {
+  if (reachesReference) {
     for (let d = 2; d <= 300; d += 2) {
       if (evalModAvg(d) >= input.targetDelta) {
         estimatedMed_mg = d;
@@ -116,7 +115,7 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     }
   }
 
-  const gridDoses = [0, 10, 20, 30, 50, 75, 100, 150, 200, 250, 300];
+  const gridDoses = Array.from({ length: 151 }, (_, i) => i * 2);
   const doseCurve = gridDoses.map((d) => ({
     dose_mg: d,
     trueResponse: Number(evalTrue(d).toFixed(2)),
@@ -128,21 +127,21 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     name: r.name,
     tStat: Number(r.tStat.toFixed(2)),
     weightPct: Number(((weightMap.get(r.name) ?? 0) * 100).toFixed(1)),
-    significant: r.tStat >= criticalValue,
+    reachesReference: r.tStat >= contrastReference,
   }));
 
-  const verdictZh = pocConfirmed
-    ? maxPairwiseTStat < pairwiseCriticalValue
-      ? `✅ MCP-Mod 跨剂量借力成功确立 PoC（max T = ${maxMcpTStat.toFixed(2)} ≥ ${criticalValue}），而传统两两 Dunnett 检验却因功效不足漏检（${maxPairwiseTStat.toFixed(2)} < ${pairwiseCriticalValue}）！模型平均锁定 MED ≈ ${estimatedMed_mg ?? '>300'} mg。`
-      : `✅ MCP-Mod 强健确立剂量-效应 PoC（优胜候选 ${bestCand.name}，max T = ${maxMcpTStat.toFixed(2)}），模型平均给出连续剂量插值 MED ≈ ${estimatedMed_mg ?? '>300'} mg，可直接支撑 Phase 3 剂量定型！`
-    : `🚨 当前样本量或信噪比下 MCP-Mod 尚未通过 PoC 检验（max T = ${maxMcpTStat.toFixed(2)} < ${criticalValue}），须扩增每臂样本量或优化剂量跨度。`;
+  const verdictZh = !reachesReference
+    ? '最大理论对比未达演示参考线。仅展示信号最高的候选曲线，未启动剂量网格搜索。'
+    : estimatedMed_mg === null
+      ? '最大理论对比达到演示参考线，但模型平均曲线在 2–300 mg 网格内未达到目标差异。'
+      : `最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`;
 
   return {
     maxMcpTStat: Number(maxMcpTStat.toFixed(2)),
-    criticalValue,
+    contrastReference,
     maxPairwiseTStat: Number(maxPairwiseTStat.toFixed(2)),
-    pairwiseCriticalValue,
-    pocConfirmed,
+    pairwiseReference,
+    reachesReference,
     winningCandidate: bestCand.name,
     estimatedMed_mg,
     candidateStats,

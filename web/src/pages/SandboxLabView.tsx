@@ -54,7 +54,7 @@ const SIM_CARDS: Array<{
   { type: 'pbpk_tdi_autoinduction', caseId: 'C62', category: 'SAFETY_IMMUNO', titleZh: '肝肠动态 PBPK：CYP3A4 时间依赖灭活（TDI）与自诱导洗脱', modality: 'Small Molecule', descZh: '24 天耦合 RK4 ODE 求解肝/肠 CYP3A4 酶周转、TDI 停药 72h 残余抑制与先抑后诱净效应。' },
   { type: 'joint_biomarker_survival', caseId: 'C63', category: 'ONC_DOSE', titleZh: '纵横联合模型（M-蛋白 → OS）与永生时间偏倚破局', modality: 'mAb', descZh: '同步拟合纵向 M-蛋白轨迹与总生存风险，直观暴露朴素应答者分析的永生时间偏倚夸大。' },
   { type: 'local_pbbm_ivpt', caseId: 'C64', category: 'BRIDGE_BIOPHARM', titleZh: '局部皮肤 PBPK 与离体透皮（IVPT）虚拟生物等效（VBE）', modality: 'Small Molecule', descZh: '对标 FDA GDUFA 双氯芬酸凝胶先例，测算 Q3 黏度/活度与供体变异对真皮层 AUC 90% CI 影响。' },
-  { type: 'mcp_mod_dose_finding', caseId: 'C65', category: 'CNS_ID_CRAFT', titleZh: 'MCP-Mod Phase 2 剂量探索（FDA Fit-for-Purpose）', modality: 'Small Molecule', descZh: '实时演练 Bretz 2005 多重对比 t 检验与模型平均 MED 插值，直击伞形折返与低功效陷阱。' },
+  { type: 'mcp_mod_dose_finding', caseId: 'C65', category: 'CNS_ID_CRAFT', titleZh: 'MCP-Mod Phase 2 设计情景', modality: 'Small Molecule', descZh: '从假设均值比较五臂对比信号，观察候选形状和网格剂量对结果的影响。' },
   { type: 'neonatal_ontogeny_pbpk', caseId: 'C66', category: 'BRIDGE_BIOPHARM', titleZh: '新生儿与婴幼儿发育成熟度（Rhodin GFR + CYP3A4）定标', modality: 'Small Molecule', descZh: '对比朴素 WT^0.75 与 PMA 成熟度模型，防止早产儿 2.5–4.5× 清除率高估引发中毒。' },
   { type: 'vaccine_immune_persistence', caseId: 'C67', category: 'SAFETY_IMMUNO', titleZh: '疫苗体液免疫衰减（SLPC/LLPC）与 Khoury CoP 加强针优化', modality: 'mAb', descZh: '模拟短/长寿浆细胞双指数衰减、变异株逃逸折损与防症状/防重症双阈值分化规律。' },
   { type: 'pulmonary_oip_pbbm', caseId: 'C68', category: 'BRIDGE_BIOPHARM', titleZh: '经口吸入（OIP/DPI）区域肺部沉积、MCC 与活性炭阻断 PBBM', modality: 'Small Molecule', descZh: '6 室耦合 RK4 模拟 MMAD/PIFR 区域沉积、肺泡 vs 气道 MCC 溶出竞争与 Charcoal-Block 血浆 PK。' },

@@ -1047,8 +1047,8 @@ console.log(JSON.stringify({{
 
     # 33. Phase 2 MCP-Mod Dose-Finding (Bretz 2005)
     py_mcp = verify_mcp_mod_py(test_vectors["mcp_mod"])
-    checks.append(("64. MCP-Mod Umbrella Max Contrast t-Stat", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.03))
-    checks.append(("65. MCP-Mod Naive Pairwise Dunnett t-Stat", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.03))
+    checks.append(("64. MCP-Mod Design Max Contrast Signal", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.03))
+    checks.append(("65. MCP-Mod Design Pairwise Signal", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.03))
 
     # 34. Neonatal & Infant Developmental Ontogeny (Rhodin 2009 / Salem 2014)
     py_neo = verify_neonatal_ontogeny_py(test_vectors["neonate"])
