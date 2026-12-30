@@ -36,7 +36,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
           高蛋白结合药物肝/肾功能不全：对比 Total AUC Ratio vs Unbound AUCu Ratio 及自动生成 USPI 剂量建议
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ORG)}
+          onClick={() => setInp(preset.merge(DEFAULT_ORG))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

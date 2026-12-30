@@ -49,7 +49,7 @@ export const CnsAriaScSimulator: React.FC = () => {
           </button>
         </div>
         <button
-          onClick={() => setInp(DEFAULT_CNS)}
+          onClick={() => setInp(preset.merge(DEFAULT_CNS))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

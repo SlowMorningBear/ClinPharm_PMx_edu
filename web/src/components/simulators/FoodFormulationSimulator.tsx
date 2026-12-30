@@ -1,3 +1,4 @@
+import { foodRanges } from '@library/schema/sliderRanges';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -70,7 +71,7 @@ export const FoodFormulationSimulator: React.FC = () => {
             载入正向食物效应示例
           </button>
           <button
-            onClick={() => setInp(DEFAULT_FOOD)}
+            onClick={() => setInp(preset.merge(DEFAULT_FOOD))}
             className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -87,45 +88,35 @@ export const FoodFormulationSimulator: React.FC = () => {
           <Slider
             label="商业片有效相对暴露 (F_rel × 剂量比)"
             value={inp.tabletFrelVsFfp}
-            min={0.5}
-            max={2.2}
-            step={0.01}
+            {...foodRanges.tabletFrelVsFfp}
             unit="×"
             onChange={(v) => setInp((p) => ({ ...p, tabletFrelVsFfp: v }))}
           />
           <Slider
             label="低脂餐暴露倍数 (400–500 kcal)"
             value={inp.lowFatFoodFactor}
-            min={0}
-            max={5.0}
-            step={0.01}
+            {...foodRanges.lowFatFoodFactor}
             unit="×"
             onChange={(v) => setInp((p) => ({ ...p, lowFatFoodFactor: v }))}
           />
           <Slider
             label="高脂餐暴露倍数 (800–1000 kcal)"
             value={inp.highFatFoodFactor}
-            min={0}
-            max={10.0}
-            step={0.01}
+            {...foodRanges.highFatFoodFactor}
             unit="×"
             onChange={(v) => setInp((p) => ({ ...p, highFatFoodFactor: v }))}
           />
           <Slider
             label="最低有效暴露底线 (vs 空腹 FFP)"
             value={inp.efficacyFloorRatio}
-            min={0.7}
-            max={3.0}
-            step={0.05}
+            {...foodRanges.efficacyFloorRatio}
             unit="×"
             onChange={(v) => setInp((p) => ({ ...p, efficacyFloorRatio: v }))}
           />
           <Slider
             label="最高安全暴露上限 (vs 空腹 FFP)"
             value={inp.safetyCeilingRatio}
-            min={1.8}
-            max={8.0}
-            step={0.05}
+            {...foodRanges.safetyCeilingRatio}
             unit="×"
             onChange={(v) => setInp((p) => ({ ...p, safetyCeilingRatio: v }))}
           />

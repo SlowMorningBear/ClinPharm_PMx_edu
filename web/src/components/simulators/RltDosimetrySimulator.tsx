@@ -35,7 +35,7 @@ export const RltDosimetrySimulator: React.FC = () => {
           校准至 Pluvicto VISION 子研究（正常肾功能：肾脏 0.43 Gy/GBq ≈ 19 Gy / 6周期）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_RLT)}
+          onClick={() => setInp(preset.merge(DEFAULT_RLT))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

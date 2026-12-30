@@ -81,8 +81,9 @@ export const DdiCqtcLabSimulator: React.FC = () => {
         </div>
         <button
           onClick={() => {
-            setDdiIn(DEFAULT_DDI);
-            setCqtcIn(DEFAULT_CQTC);
+            setTab(preset.str('tab', 'cqtc'));
+            setDdiIn(preset.merge(DEFAULT_DDI));
+            setCqtcIn(preset.merge(DEFAULT_CQTC));
           }}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >

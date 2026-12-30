@@ -35,7 +35,7 @@ export const SirnaPkPdSimulator: React.FC = () => {
           360 天长程模拟：对比 48 小时即清零的血浆脉冲（右轴）与持久 6 个月的 LDL-C 降幅（左轴）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_SIRNA)}
+          onClick={() => setInp(preset.merge(DEFAULT_SIRNA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

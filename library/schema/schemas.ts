@@ -1,3 +1,4 @@
+import { presetSchemas } from './presetParameters';
 import { z } from 'zod';
 
 export const VerificationStatusSchema = z.enum(['DRAFT', 'PENDING_AUDIT', 'VERIFIED']);
@@ -388,6 +389,18 @@ export const CaseModuleSchema = z.object({
       .min(2),
     formulas: z.array(FormulaBlockSchema).min(1),
     codeSnippets: z.array(CodeSnippetSchema).min(1),
+  }).superRefine(({ simulatorType, simulatorPreset }, ctx) => {
+    if (!simulatorPreset) return;
+    const result = presetSchemas[simulatorType].safeParse(simulatorPreset.params);
+    if (!result.success) {
+      for (const issue of result.error.issues) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['simulatorPreset', 'params', ...issue.path],
+          message: `${simulatorType}: ${issue.message}`,
+        });
+      }
+    }
   }),
 
   // Act 4: Regulatory Precedent & Resolution

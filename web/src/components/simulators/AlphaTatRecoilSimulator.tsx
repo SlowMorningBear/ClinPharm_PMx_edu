@@ -34,7 +34,7 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
           Ac-225 靶向 α 核药剂量学模拟器：高 LET RBE=5 生物等效剂量与反冲子体（Fr-221 / Bi-213）肾脏重分布风险
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ALPHA)}
+          onClick={() => setInp(preset.merge(DEFAULT_ALPHA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

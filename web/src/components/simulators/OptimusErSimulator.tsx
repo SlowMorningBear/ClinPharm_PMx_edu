@@ -38,7 +38,7 @@ export const OptimusErSimulator: React.FC = () => {
           拖动候选剂量（对比 240 / 480 / 960 mg）与胃肠道局部毒性斜率，实时观察吸收饱和与效用权衡
         </span>
         <button
-          onClick={() => setInp(DEFAULT_OPT)}
+          onClick={() => setInp(preset.merge(DEFAULT_OPT))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

@@ -3,7 +3,9 @@ import { Writable } from 'node:stream';
 import { createElement } from 'react';
 import { renderToPipeableStream } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import type { CaseModule } from '../library/schema/schemas';
+import { CaseModuleSchema, SimulatorTypeSchema, type CaseModule } from '../library/schema/schemas';
+import { presetSchemas } from '../library/schema/presetParameters';
+import { isSliderValue } from '../library/schema/sliderRanges';
 import { SimulatorHost } from '../web/src/components/simulators/SimulatorHost';
 
 // Wait for the real lazy component, including any nested Suspense boundary.
@@ -22,13 +24,8 @@ function renderLesson({ id, act3Quantitative: act }: CaseModule): Promise<string
   });
 }
 
-function canSet(value: number, min: number, max: number, step: number) {
-  if (![value, min, max, step].every(Number.isFinite) || value < min || value > max || step <= 0) return false;
-  const offset = (value - min) / step;
-  return Math.abs(offset - Math.round(offset)) < 1e-8;
-}
-
 it('rejects off-grid and out-of-domain settings without relying on browser normalization', () => {
+  const canSet = (value: number, min: number, max: number, step: number) => isSliderValue(value, { min, max, step });
   expect(canSet(0.7, 0.5, 1, 0.1)).toBe(true);
   expect(canSet(0.72, 0.5, 1, 0.1)).toBe(false);
   expect(canSet(0.48, 1, 5, 0.1)).toBe(false);
@@ -52,7 +49,7 @@ it('renders every published case and checks each initial slider against the actu
       const attr = (k: string) => Number(new RegExp(' ' + k + '="([^"]*)"').exec(element)?.[1]);
       index++;
       count++;
-      if (!canSet(attr('value'), attr('min'), attr('max'), attr('step'))) {
+      if (!isSliderValue(attr('value'), { min: attr('min'), max: attr('max'), step: attr('step') })) {
         failures.push(`${lesson.id} slider ${index}: ${attr('value')} outside ${attr('min')}..${attr('max')} step ${attr('step')}`);
       }
     }
@@ -73,4 +70,47 @@ it('distinguishes the C117 oral event diary from the fixed-interval injection ex
     const result = simulateLaiFlipFlopTail({ ...act.simulatorPreset.params, absorptionHalfLife_days });
     return [result.preLastDose_ngMl, result.daysInResistanceTail];
   })).toEqual([[0, 0], [128.2, 15], [399.6, 115]]);
+});
+
+const acts = readdirSync('library/cases').filter(f => f.endsWith('.json')).map(f =>
+  (JSON.parse(readFileSync(`library/cases/${f}`, 'utf8')) as CaseModule).act3Quantitative);
+const parseAct = (act: typeof acts[number], params: Record<string, unknown>) =>
+  CaseModuleSchema.shape.act3Quantitative.safeParse({
+    ...act, simulatorPreset: { ...act.simulatorPreset, params },
+  });
+
+it.each(SimulatorTypeSchema.options)('validates the published %s keys without coercion or fallback', type => {
+  const act = acts.find(a => a.simulatorType === type)!;
+  const params = act.simulatorPreset!.params;
+  const result = parseAct(act, params);
+  expect(result.success && result.data.simulatorPreset?.params).toEqual(params);
+  const wrongKey = parseAct(act, { ...params, dose_wrong_unit: 1 });
+  expect(wrongKey.success).toBe(false);
+  expect(wrongKey.error?.issues[0].path).toEqual(['simulatorPreset', 'params']);
+  for (const [key, value] of Object.entries(params)) {
+    const invalid = typeof value === 'boolean' ? String(value) :
+      typeof value === 'number' ? String(value) : 'UNKNOWN_MODE';
+    const bad = parseAct(act, { ...params, [key]: invalid });
+    expect(bad.success, key).toBe(false);
+    expect(bad.error?.issues[0].path).toEqual(['simulatorPreset', 'params', key]);
+  }
+});
+
+it('rejects invalid published values even in controls hidden on first load', () => {
+  const rejected = (type: keyof typeof presetSchemas, changes: Record<string, number | undefined>) => {
+    const act = acts.find(a => a.simulatorType === type)!;
+    expect(parseAct(act, { ...act.simulatorPreset!.params, ...changes }).success).toBe(false);
+  };
+  rejected('food_formulation_rba', { lowFatFoodFactor: 0.725 });
+  rejected('food_formulation_rba', { efficacyFloorRatio: 2, safetyCeilingRatio: 1.8 });
+  const bridge = acts.find(a => a.simulatorType === 'mab_regimen_bridge')!;
+  expect(parseAct(bridge, { ...bridge.simulatorPreset!.params, q_Lday: 0 }).success).toBe(true);
+  rejected('mab_regimen_bridge', { q_Lday: -1 });
+  rejected('mab_regimen_bridge', { testDose_mg: 810 });
+  rejected('mab_regimen_bridge', { testDose_mg: 110 });
+  rejected('mab_regimen_bridge', { clRef_Lday: undefined });
+  rejected('fih_sad_mad_escalation', { halfLife: 0 });
+  rejected('cns_aria_sc_bridge', { scBioavailability: 1.1 });
+  rejected('mcp_mod_dose_finding', { ed50: -1 });
+  rejected('mcp_mod_dose_finding', { nPerArm: 30.5 });
 });

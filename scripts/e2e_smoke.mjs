@@ -193,6 +193,24 @@ async function checkApp(client) {
     return text.includes('低脂餐和高脂餐中仅一种在窗内') && text.includes('低脂餐商业片暴露0.72×在窗内')
       && text.includes('高脂餐商业片暴露0.48×低于下限');
   }));
+  const foodControls = (label, expected) => wait(label, (expected) => {
+    const actual = [...document.querySelectorAll('input[type=range]')].map(i => i.valueAsNumber);
+    return actual.length === expected.length && actual.every((v, i) => v === expected[i]);
+  }, expected);
+  await click('载入正向食物效应示例');
+  await foodControls('Food example loaded', [1.01, 2.4, 3.8, 1.8, 4.5]);
+  await click('重置');
+  await foodControls('Reset restores C113 inputs', [1, 0.72, 0.48, 0.7, 1.8]);
+  await click('通用默认');
+  await foodControls('Food simulator defaults', [1.35, 2.4, 3.8, 1.8, 4.5]);
+  await click('载入正向食物效应示例');
+  await foodControls('Generic mode accepts example', [1.01, 2.4, 3.8, 1.8, 4.5]);
+  await click('重置');
+  await foodControls('Reset restores generic inputs', [1.35, 2.4, 3.8, 1.8, 4.5]);
+  await click('载入本案参数');
+  await foodControls('Reload C113 inputs', [1, 0.72, 0.48, 0.7, 1.8]);
+  await route('#/case/C48/act3', '已载入本案专属参数');
+  await foodControls('Switch between lessons using the same simulator', [1, 0.65, 0.35, 0.7, 2.5]);
   await route('#/case/C65/act3', 'IMX-650', '网格 MED');
   await med(70);
   await slider('效应尺度', 16);

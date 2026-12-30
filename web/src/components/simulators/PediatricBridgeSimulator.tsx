@@ -37,7 +37,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
           ICH E11A 儿科暴露量匹配：绿色阴影带为成人 300 mg Q2W 的 5th–95th 稳态暴露目标窗
         </span>
         <button
-          onClick={() => setInp(DEFAULT_PED)}
+          onClick={() => setInp(preset.merge(DEFAULT_PED))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

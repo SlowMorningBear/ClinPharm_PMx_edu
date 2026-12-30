@@ -37,7 +37,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
           7 天 QD 催化降解 PK/PD 耦合模型：探索高剂量钩状效应（Hook Effect）与慢靶蛋白再合成（T1/2,syn）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_PROTAC)}
+          onClick={() => setInp(preset.merge(DEFAULT_PROTAC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

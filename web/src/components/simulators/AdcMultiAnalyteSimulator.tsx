@@ -34,7 +34,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
           3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ADC)}
+          onClick={() => setInp(preset.merge(DEFAULT_ADC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

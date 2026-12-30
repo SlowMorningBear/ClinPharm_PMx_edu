@@ -34,7 +34,7 @@ export const AdaImpactSimulator: React.FC = () => {
           52 周纵向监测：对比 ADA- 与 ADA+/NAb+ 的血药谷浓度及生物标志物持久药效
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ADA)}
+          onClick={() => setInp(preset.merge(DEFAULT_ADA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

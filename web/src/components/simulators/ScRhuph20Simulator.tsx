@@ -35,7 +35,7 @@ export const ScRhuph20Simulator: React.FC = () => {
           肿瘤单抗 rHuPH20 大体积皮下桥接（CheckMate-67T / IMscin001 模式）：验证双主要 PK 非劣效（90% CI 下限 ≥ 0.80）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_SC)}
+          onClick={() => setInp(preset.merge(DEFAULT_SC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />

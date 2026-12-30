@@ -74,13 +74,14 @@ export const TceMabelSudSimulator: React.FC = () => {
         </div>
         <button
           onClick={() => {
-            setMabelIn(DEFAULT_MABEL);
-            setSudIn(DEFAULT_SUD);
+            setTab(preset.str('tab', 'mabel'));
+            setMabelIn(preset.merge(DEFAULT_MABEL));
+            setSudIn(preset.merge(DEFAULT_SUD));
           }}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置默认参数
+          重置参数
         </button>
       </div>
 

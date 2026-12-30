@@ -32,17 +32,19 @@ import { KpiCard, Slider } from './TceMabelSudSimulator';
 // ============================================================================
 // 17. Antimicrobial Monte Carlo PTA (%fT>MIC) & ICU ARC Simulator
 // ============================================================================
+const DEFAULT_PTA = {
+  dose_g: 2.0,
+  interval_hr: 8,
+  infusionDuration_hr: 3.0,
+  clcr_mLMin: 150,
+  fu: 0.85,
+  targetFtGtMicPct: 50,
+  targetMic_mgL: 8,
+};
+
 export const AntimicrobialPtaSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
-  const [inp, setInp] = useState(() => preset.merge({
-    dose_g: 2.0,
-    interval_hr: 8,
-    infusionDuration_hr: 3.0,
-    clcr_mLMin: 150,
-    fu: 0.85,
-    targetFtGtMicPct: 50,
-    targetMic_mgL: 8,
-  }));
+  const [inp, setInp] = useState(() => preset.merge(DEFAULT_PTA));
   const res = useMemo(() => simulateAntimicrobialPta(inp), [inp]);
 
   return (
@@ -52,7 +54,7 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
           重症 ICU β-内酰胺/抑制剂蒙特卡洛达标概率（PTA ≥ 90%）：比较 0.5h 短输注 vs 3h 延长输注应对肾功能亢进（ARC）
         </span>
         <button
-          onClick={() => setInp({ dose_g: 2.0, interval_hr: 8, infusionDuration_hr: 3.0, clcr_mLMin: 150, fu: 0.85, targetFtGtMicPct: 50, targetMic_mgL: 8 })}
+          onClick={() => setInp(preset.merge(DEFAULT_PTA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600"
         >
           <RotateCcw className="h-3.5 w-3.5" /> 重置
