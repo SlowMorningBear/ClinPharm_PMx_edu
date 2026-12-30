@@ -217,10 +217,16 @@ async function checkApp(client) {
   await wait('Slider updates the precise value', () =>
     document.querySelector('input[type=number][aria-label*="消除半衰期"]').value === '24');
   await route('#/case/C103/act3', 'MAD Q168H');
+  // The preset description can be visible before the lazy simulator has mounted.
+  const madSelected = (label, interval) => wait(label, interval =>
+    document.querySelector('select[aria-label="快速切换案例"]')?.value === 'C103' &&
+    [...document.querySelectorAll('button[aria-pressed=true]:enabled')].some(b =>
+      b.getClientRects().length && b.innerText === interval), interval);
+  await madSelected('Weekly preset is active after the controls mount', 'MAD Q168H');
   await click('MAD Q24H');
+  await madSelected('Daily interval replaces weekly preset', 'MAD Q24H');
   await click('MAD Q168H');
-  await wait('Weekly preset can be selected again', () =>
-    [...document.querySelectorAll('button[aria-pressed=true]')].some(b => b.innerText === 'MAD Q168H'));
+  await madSelected('Weekly preset can be selected again', 'MAD Q168H');
   await wait('Act 3 defers vault resources', () => performance.getEntriesByType('resource')
     .every((r) => !/(guidances|precedents)-/.test(r.name)));
   await route('#/case/C106', '中文场景导读与核心矛盾');
