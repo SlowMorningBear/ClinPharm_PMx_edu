@@ -1,3 +1,4 @@
+import { downloadProfile, profileChanges } from '@web/utils/profileStore';
 import React, { useMemo, useRef, useState } from 'react';
 import {
   PolarAngleAxis,
@@ -16,11 +17,10 @@ import {
   Target,
   Upload,
 } from 'lucide-react';
-import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
+import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import type { TrackId } from '@web/data/curriculumTracks';
 import {
   computeCompetencyRadar,
-  exportLearningProfileJson,
   getDecisionStats,
   getWrongDecisionItems,
   importLearningProfileJson,
@@ -29,8 +29,9 @@ import {
 
 interface CompetencyRadarPanelProps {
   profile: LearningProfile;
-  onImportProfile: (next: LearningProfile) => void;
-  onOpenCase: (caseId: string, act?: number) => void;
+  onImportProfile: (next: LearningProfile) => boolean;
+  backup?: LearningProfile;
+  onOpenCase: (caseId: string, act?: number, question?: string) => void;
   onOpenTrack: (trackId: TrackId) => void;
   onLaunchCampaign: () => void;
 }
@@ -38,6 +39,7 @@ interface CompetencyRadarPanelProps {
 export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   profile,
   onImportProfile,
+  backup,
   onOpenCase,
   onOpenTrack,
   onLaunchCampaign,
@@ -45,6 +47,9 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
 
+  const [incoming, setIncoming] = useState<LearningProfile | null>(null);
+  const changes = useMemo(() => incoming && profileChanges(profile, incoming), [profile, incoming]);
+  const reading = useRef(0);
   const dimensions = useMemo(
     () => computeCompetencyRadar(profile, CASE_SUMMARIES),
     [profile]
@@ -55,43 +60,37 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
     [profile]
   );
 
-  // Recommend lowest-scoring dimension as priority focus
-  const focusDim = useMemo(() => {
-    const sorted = [...dimensions].sort((a, b) => a.score - b.score);
-    return sorted[0];
-  }, [dimensions]);
+  const results = dimensions.filter(d => d.hasEvidence);
+  const focusDim = [...results].sort((a, b) => a.score - b.score)[0] ?? dimensions[0];
+  const totalDecisionPool = CASE_SUMMARIES.reduce((sum, c) => sum + 1 + c.issueCount, 0);
 
-  const totalDecisionPool = LIBRARY_COUNTS.cases * 5; // main + 4 cascading mini-decisions per case
-
-  const handleExport = () => {
-    const json = exportLearningProfileJson(profile);
-    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `pmx_edu_learning_profile_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const preview = (parsed: LearningProfile | null) => {
+    setIncoming(null);
+    if (!parsed) {
+      setImportFeedback('导入失败。请核对版本、题号、选项、成绩及战报格式。现有档案未变。');
+      return;
+    }
+    const delta = profileChanges(profile, parsed);
+    if (!delta.added && !delta.removed && !delta.changed) {
+      setImportFeedback('两份档案内容相同，未重复写入。');
+      return;
+    }
+    setImportFeedback(null);
+    setIncoming(parsed);
   };
 
-  const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const parsed = importLearningProfileJson(String(reader.result ?? ''));
-      if (parsed) {
-        onImportProfile(parsed);
-        setImportFeedback(
-          `已成功导入学习档案（${parsed.completedCaseIds.length} 课已掌握，${Object.keys(parsed.caseDecisions).length} 课作答记录）。`
-        );
-      } else {
-        setImportFeedback('导入失败：JSON 格式与 PMx_edu 学习档案结构不匹配。');
-      }
-      setTimeout(() => setImportFeedback(null), 4000);
-    };
-    reader.readAsText(file);
+    const ticket = ++reading.current;
     e.target.value = '';
+    setIncoming(null);
+    try {
+      const raw = await file.text();
+      if (ticket === reading.current) preview(importLearningProfileJson(raw));
+    } catch {
+      if (ticket === reading.current) setImportFeedback('无法读取文件，原档案未变。');
+    }
   };
 
   return (
@@ -116,7 +115,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleExport}
+            onClick={() => downloadProfile(profile)}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]"
           >
             <Download className="h-3.5 w-3.5" />
@@ -130,7 +129,12 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             <Upload className="h-3.5 w-3.5" />
             导入档案
           </button>
+          {backup && (
+            <button type="button" className="rounded-full border px-3 py-1.5 text-xs"
+              onClick={() => { reading.current++; preview(backup); }}>恢复上次导入前的档案</button>
+          )}
           <input
+            aria-label="选择学习档案 JSON"
             ref={fileInputRef}
             type="file"
             accept="application/json"
@@ -140,8 +144,25 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         </div>
       </div>
 
+      {incoming && changes && (
+        <div role="region" aria-label="档案变更预览" className="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
+          <p className="font-bold">将替换当前学习档案 · 新增 {changes.added} 项，移除 {changes.removed} 项，覆盖 {changes.changed} 项</p>
+          <p>替换后共 {incoming.completedCaseIds.length} 课已完成，{getDecisionStats(incoming).totalAttempted} 题已答，{incoming.campaignRuns.length} 局战报。仅在本设备保留一份导入前备份。</p>
+          <p>旧版档案若只有首次对错记录，将保留该结果，无法补回原选项与作答时间。</p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" className="rounded-lg bg-amber-900 px-3 py-2 font-bold text-white" onClick={() => {
+              if (onImportProfile(incoming)) {
+                setImportFeedback('已替换并保存。可从导入前的备份恢复。');
+                setIncoming(null);
+              } else setImportFeedback('未能保存新档案，原记录未替换。');
+            }}>备份并确认替换</button>
+            <button type="button" onClick={() => setIncoming(null)}>取消导入</button>
+          </div>
+        </div>
+      )}
+
       {importFeedback && (
-        <div className="mt-3 rounded-xl border border-[#a8c7fa] bg-[#e8f0fe] px-3.5 py-2 text-xs font-medium text-[#1967d2]">
+        <div role="status" className="mt-3 rounded-xl border border-[#a8c7fa] bg-[#e8f0fe] px-3.5 py-2 text-xs font-medium text-[#1967d2]">
           {importFeedback}
         </div>
       )}
@@ -155,14 +176,14 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               盲审决策 {decisionStats.totalAttempted}/{totalDecisionPool}
             </span>
           </div>
-          <div className="h-60 w-full">
+          {results.length === dimensions.length ? <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart cx="50%" cy="50%" outerRadius="72%" data={dimensions}>
                 <PolarGrid stroke="#dadce0" />
                 <PolarAngleAxis dataKey="shortLabelZh" tick={{ fill: '#444746', fontSize: 11 }} />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#5f6368', fontSize: 10 }} />
                 <Radar
-                  name="掌握度"
+                  name="练习分"
                   dataKey="score"
                   stroke="#1a73e8"
                   fill="#1a73e8"
@@ -170,11 +191,21 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                   strokeWidth={2}
                 />
                 <Tooltip
-                  formatter={(v: number) => [`${v} / 100`, '综合掌握度']}
+                  formatter={(v: number) => [`${v} / 100`, '综合练习分']}
                 />
               </RadarChart>
             </ResponsiveContainer>
-          </div>
+          </div> : (
+            <div className="mt-4 space-y-2 text-xs">
+              {dimensions.map(d => (
+                <div className="flex items-center justify-between gap-2" key={d.id}>
+                  <span>{d.shortLabelZh}</span>
+                  <span className="font-mono text-slate-600">{d.hasEvidence ? d.score + ' / 100' : '暂无数据'}</span>
+                </div>
+              ))}
+              <p className="text-[11px] text-slate-500">每个维度有练习记录后显示完整雷达图。仅勾选完成的课程不计为作答。</p>
+            </div>
+          )}
 
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
@@ -205,7 +236,8 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1967d2]">
                 <Target className="h-4 w-4" />
-                薄弱维度定向突破建议：{focusDim.labelZh}（当前 {focusDim.score}/100）
+                {focusDim.hasEvidence ? '已练习维度中的复习建议' : '建议起点'} · {focusDim.labelZh}
+                {focusDim.hasEvidence && `（当前 ${focusDim.score}/100）`}
               </div>
               {focusDim.recommendedTrackId ? (
                 <button
@@ -267,11 +299,11 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                 </p>
               ) : (
                 <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
-                  {wrongItems.slice(0, 6).map((w, idx) => (
+                  {wrongItems.map((w, idx) => (
                     <button
                       key={`${w.caseId}_${w.scope}_${w.issueId ?? idx}`}
                       type="button"
-                      onClick={() => onOpenCase(w.caseId, 2)}
+                      onClick={() => onOpenCase(w.caseId, 2, w.issueId ?? 'main')}
                       className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#f6d5a8] bg-[#fef7e0]/60 px-2.5 py-1.5 text-left text-[11px] transition hover:bg-[#fef7e0]"
                     >
                       <div className="min-w-0">

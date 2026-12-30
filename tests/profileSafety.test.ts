@@ -1,0 +1,148 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { CompetencyRadarPanel } from '../web/src/components/CompetencyRadarPanel';
+import {
+  createEmptyProfile, recordMainDecision, recordMiniDecision, getWrongDecisionItems, recordCampaignRun,
+  importLearningProfileJson, exportLearningProfileJson, computeCompetencyRadar, type LearningProfile,
+} from '../web/src/utils/learningProfile';
+import { persistProfile, PROFILE_KEY, profileChanges, readProfile } from '../web/src/utils/profileStore';
+import { CASE_SUMMARIES } from '../web/src/data/libraryMeta';
+import { ARCHETYPE_CATALOG } from '../web/src/engine/campaignEngine';
+import { DIRTY_DATA_LABS, NONMEM_CLINIC_CASES } from '../web/src/engine/pmxClinicEngine';
+import { archetypes, clinicIds } from '../web/src/utils/registry';
+import type { CaseModule } from '../library/schema/schemas';
+
+const run = {
+  archetypeId: 'CD3_TCE', difficulty: 'STANDARD', seed: 202604, letterGrade: 'A', codeName: 'PMX-CD3',
+  overallScore: 88, verdict: 'APPROVAL_WITH_PMR', pmrCount: 2,
+};
+const parse = (obj: unknown) => importLearningProfileJson(JSON.stringify(obj));
+const wrong = recordMainDecision(createEmptyProfile(), 'C69', 'OPT_B', 'HIGH_RISK');
+const main = wrong.caseDecisions.C69.main!;
+const storage = (raw?: string) => {
+  const data = new Map<string, string>();
+  if (raw) data.set(PROFILE_KEY, raw);
+  return {
+    data,
+    getItem: (k: string) => data.get(k) ?? null,
+    setItem: (k: string, v: string) => { data.set(k, v); },
+  };
+};
+
+describe('Local profiles and imports', () => {
+  it.each([
+    { completedCaseIds: ['C01'], caseDecisions: { C01: null } },
+    { ...wrong, schemaVersion: 3 }, { ...wrong, completedCaseIds: ['C999'] },
+    { ...wrong, lastVisitedCaseId: 'C999' }, { ...wrong, completedClinicIds: ['NOT_A_LAB'] },
+    { ...wrong, caseDecisions: { C69: { mini: { 'C02-ISS-1': main } } } },
+    { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, updatedAt: 'yesterday' } } } },
+    { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, optionId: 'OPT_A' } } } },
+    { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, firstAttemptOptimal: true } } } },
+    { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, attempts: -1 } } } },
+    { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, questionRevision: 42 } } } },
+    { ...wrong, campaignRuns: [{ ...run, id: 'r1', timestamp: main.updatedAt, overallScore: 101 }] },
+  ])('rejects malformed input %i without rewriting any bytes', (bad) => {
+    const raw = JSON.stringify(bad, null, 2);
+    const db = storage(raw);
+    expect(parse(bad)).toBeNull();
+    const initial = readProfile(db);
+    expect(initial.error).toBeTruthy();
+    expect(persistProfile(initial, wrong, 'save', db).error).toBeTruthy();
+    expect(db.getItem(PROFILE_KEY)).toBe(raw);
+  });
+
+  it('migrates V1 without guessing an earlier answer and validates the next export', () => {
+    const legacy = { schemaVersion: 1, completedCaseIds: ['C69', 'C69'],
+      caseDecisions: { C69: { mini: {}, main: { optionId: 'OPT_A', verdict: 'OPTIMAL',
+        firstAttemptOptimal: false, attempts: 2, updatedAt: main.updatedAt } } } };
+    const migrated = parse(legacy)!;
+    expect(migrated.completedCaseIds).toEqual(['C69']);
+    expect(migrated.caseDecisions.C69.main?.firstAnswer).toBeUndefined();
+    expect(migrated.caseDecisions.C69.main?.firstAttemptOptimal).toBe(false);
+    expect(parse(migrated)).toEqual(migrated);
+    const db = storage();
+    db.setItem('pmx_edu_completed_cases_v1', '["C69"]');
+    expect(readProfile(db).profile.completedCaseIds).toEqual(['C69']);
+    expect(db.getItem(PROFILE_KEY)).toBeNull();
+  });
+
+  it('keeps first answers across retries and round-trips all real question IDs', () => {
+    let p = createEmptyProfile();
+    for (const file of readdirSync('library/cases').filter(f => f.endsWith('.json'))) {
+      const lesson: CaseModule = JSON.parse(readFileSync('library/cases/' + file, 'utf8'));
+      for (const o of lesson.act2Decision.options) p = recordMainDecision(p, lesson.id, o.id, o.verdict);
+      for (const issue of lesson.programDossier.lifecycleIssues) {
+        for (const o of issue.miniDecision.options) p = recordMiniDecision(p, lesson.id, issue.issueId, o.id, o.verdict);
+      }
+    }
+    const restored = importLearningProfileJson(exportLearningProfileJson(p));
+    expect(restored).toEqual(p);
+    const retry = recordMainDecision(wrong, 'C69', 'OPT_A', 'OPTIMAL');
+    expect(retry.caseDecisions.C69.main).toMatchObject({ attempts: 2, firstAttemptOptimal: false,
+      attemptId: 'C69/main/2', firstAnswer: main.firstAnswer, verdict: 'OPTIMAL' });
+    expect(getWrongDecisionItems(retry, CASE_SUMMARIES)).toHaveLength(0);
+  });
+
+  it('keeps one recoverable backup and reports conflicts without writing stale data', () => {
+    const db = storage(JSON.stringify(wrong));
+    const start = readProfile(db);
+    const after = recordMainDecision(wrong, 'C69', 'OPT_A', 'OPTIMAL');
+    expect(profileChanges(wrong, after)).toEqual({ added: 0, removed: 0, changed: 1 });
+    expect(profileChanges(after, parse(after)!)).toEqual({ added: 0, removed: 0, changed: 0 });
+    const saved = persistProfile(start, after, 'replace', db);
+    expect(saved.error).toBeUndefined();
+    expect(readProfile(db).backup).toEqual(wrong);
+    expect(persistProfile(start, wrong, 'save', db).error).toContain('另一个页面');
+    expect(readProfile(db).profile).toEqual(after);
+    expect(persistProfile(saved, saved.backup!, 'replace', db).profile).toEqual(wrong);
+    expect(readProfile(db).profile).toEqual(wrong);
+  });
+
+  it('recovers from disabled storage and failed writes, including failed imports', () => {
+    const db = storage();
+    const limited = { ...db, setItem: () => { throw Error('quota'); } };
+    const disabled = { ...limited, getItem: () => { throw Error('blocked'); } };
+    expect(readProfile(disabled).error).toBeTruthy();
+    const initial = readProfile(db);
+    expect(persistProfile(initial, wrong, 'replace', limited).profile).toEqual(initial.profile);
+    const pending = persistProfile(initial, wrong, 'save', limited);
+    expect(pending.error).toBeTruthy();
+    expect(pending.profile).toEqual(wrong);
+    expect(persistProfile(pending, wrong, 'save', db).error).toBeUndefined();
+    expect(readProfile(db).profile).toEqual(wrong);
+  });
+
+  it('deduplicates by run ID, retaining distinct same-score runs and the newest 30', () => {
+    let p = createEmptyProfile();
+    for (let i = 1; i <= 35; i++) p = recordCampaignRun(p, { ...run, runId: 'r' + i });
+    expect(p.campaignRuns).toHaveLength(30);
+    expect(recordCampaignRun(p, { ...run, runId: 'r35' })).toBe(p);
+    expect(parse(p)).toEqual(p);
+    expect(parse({ ...p, campaignRuns: [...p.campaignRuns, { ...p.campaignRuns[0], seed: 17 }] })).toBeNull();
+    expect([...archetypes].sort()).toEqual(ARCHETYPE_CATALOG.map(a => a.id).sort());
+    expect([...clinicIds].sort()).toEqual([...DIRTY_DATA_LABS, ...NONMEM_CLINIC_CASES].map(l => l.id).sort());
+  });
+
+  it('makes the seventh mistake reachable and distinguishes unattempted dimensions', () => {
+    const render = (profile: LearningProfile) => renderToStaticMarkup(createElement(CompetencyRadarPanel, {
+      profile, onImportProfile: () => true, onOpenCase: () => {}, onLaunchCampaign: () => {}, onOpenTrack: () => {},
+    }));
+    const empty = createEmptyProfile();
+    expect(render(empty)).toContain('暂无数据');
+    expect(computeCompetencyRadar(empty, CASE_SUMMARIES).every(d => !d.hasEvidence)).toBe(true);
+    expect(render(empty)).toContain('暂无待复盘错题');
+    expect(render(wrong)).toContain('错题 (1)');
+    let p = empty;
+    for (const c of CASE_SUMMARIES.slice(0, 7)) {
+      const idx = c.answerKeys[1].indexOf('H');
+      const other = c.answerKeys[1].indexOf('S');
+      p = recordMiniDecision(p, c.id, c.issueIds[0], 'OPT_' + 'ABC'[idx < 0 ? other : idx], idx < 0 ? 'SUBOPTIMAL' : 'HIGH_RISK');
+    }
+    const html = render(p);
+    expect(parse(p)).toEqual(p);
+    expect(getWrongDecisionItems(p, CASE_SUMMARIES)).toHaveLength(7);
+    for (const c of CASE_SUMMARIES.slice(0, 7)) expect(html).toContain(c.issueIds[0]);
+  });
+});

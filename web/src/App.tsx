@@ -22,16 +22,13 @@ import {
   type NavTab,
 } from './utils/hashRouter';
 import {
-  loadLearningProfile,
   recordCampaignRun,
   recordClinicLabCompleted,
   recordMainDecision,
   recordMiniDecision,
-  saveLearningProfile,
   toggleCaseCompleted,
-  type CampaignRunSummary,
+  type CampaignRunInput,
   type DecisionVerdict,
-  type LearningProfile,
 } from './utils/learningProfile';
 
 const CampaignSimulatorView = lazy(() =>
@@ -47,6 +44,9 @@ const KnowledgeVaultView = lazy(() =>
   import('./pages/KnowledgeVaultView').then((m) => ({ default: m.KnowledgeVaultView }))
 );
 
+import { useLearningProfile } from './utils/useLearningProfile';
+import { downloadProfile } from './utils/profileStore';
+
 type ThemeMode = 'light' | 'dark';
 const THEME_KEY = 'pmx_edu_theme_v1';
 
@@ -61,6 +61,7 @@ export const App: React.FC = () => {
 
   const [tab, setTab] = useState<NavTab>(initialRoute.tab);
   const [activeCaseId, setActiveCaseId] = useState<string>(initialRoute.caseId || 'C01');
+  const [question, setQuestion] = useState(initialRoute.question);
   const [activeAct, setActiveAct] = useState<number>(initialRoute.act ?? 1);
   const [catalogInitTrack, setCatalogInitTrack] = useState<TrackId | 'ALL'>(
     initialRoute.track ?? 'ALL'
@@ -99,11 +100,7 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
-  const [profile, setProfile] = useState<LearningProfile>(() => loadLearningProfile());
-
-  useEffect(() => {
-    saveLearningProfile(profile);
-  }, [profile]);
+  const { profile, save: setProfile, replace, error: storageError, raw, backup } = useLearningProfile();
 
   const pushHash = useCallback((nextHash: string) => {
     if (typeof window === 'undefined') return;
@@ -119,7 +116,8 @@ export const App: React.FC = () => {
       setTab(parsed.tab);
       if (parsed.tab === 'studio') {
         setActiveCaseId(parsed.caseId);
-        if (parsed.act) setActiveAct(parsed.act);
+        setActiveAct(parsed.act ?? 1);
+        setQuestion(parsed.question);
       } else if (parsed.tab === 'catalog') {
         setCatalogInitTrack(parsed.track ?? 'ALL');
         setCatalogInitPhase(parsed.phase ?? 'ALL');
@@ -152,12 +150,13 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenCase = (caseId: string, act = 1) => {
+  const handleOpenCase = (caseId: string, act = 1, question?: string) => {
+    setQuestion(question);
     setActiveCaseId(caseId);
     setActiveAct(act);
     setTab('studio');
     setProfile((p) => ({ ...p, lastVisitedCaseId: caseId }));
-    pushHash(buildHashUrl({ tab: 'studio', caseId, act }));
+    pushHash(buildHashUrl({ tab: 'studio', caseId, act, question }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -195,7 +194,7 @@ export const App: React.FC = () => {
   };
 
   const handleRecordCampaignRun = useCallback(
-    (run: Omit<CampaignRunSummary, 'id' | 'timestamp'>) => {
+    (run: CampaignRunInput) => {
       setProfile((prev) => recordCampaignRun(prev, run));
     },
     []
@@ -307,13 +306,26 @@ export const App: React.FC = () => {
         </div>
       </header>
 
+      {storageError && (
+        <div role="alert" className="mx-auto mt-4 max-w-5xl rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <p>当前更改未保存。{storageError}</p>
+          <div className="mt-2 flex flex-wrap gap-4 font-medium underline">
+            <button onClick={() => downloadProfile(profile)}>下载本页记录</button>
+            {raw && <button onClick={() => downloadProfile(raw)}>下载原档案</button>}
+            <button onClick={() => setProfile(p => p)}>重试保存</button>
+            <button onClick={() => window.location.reload()}>刷新并读取已存档案</button>
+          </div>
+        </div>
+      )}
+
       {/* Main Content Container */}
       <main className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-9">
         {tab === 'map' && (
           <LifecycleMapView
             completedCaseIds={completedCaseIds}
             profile={profile}
-            onImportProfile={setProfile}
+            onImportProfile={replace}
+            backup={backup}
             onOpenCase={handleOpenCase}
             onOpenCatalog={handleOpenCatalog}
             onLaunchCampaign={() => navigateTab('campaign')}
@@ -342,6 +354,7 @@ export const App: React.FC = () => {
             <CaseStudioView
               caseId={activeCaseId}
               initialAct={activeAct}
+              initialQuestion={question}
               completedCaseIds={completedCaseIds}
               savedCaseDecision={profile.caseDecisions[activeCaseId]}
               onSelectCase={(cid) => handleOpenCase(cid, 1)}

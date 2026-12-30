@@ -297,6 +297,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
   selections: Record<string, string>;
   locked: Record<string, boolean>;
   onChooseOption: (issueId: string, optId: string) => void;
+  onRetryIssue: (issueId: string) => void;
   onLockIssue: (issueId: string) => void;
 }> = ({
   dossier,
@@ -306,6 +307,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
   locked,
   onChooseOption,
   onLockIssue,
+  onRetryIssue,
 }) => {
   const issue =
     dossier.lifecycleIssues.find((i) => i.issueId === activeIssueId) ??
@@ -390,7 +392,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
       </div>
 
       {/* Active Mini-Decision Panel */}
-      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+      <div id={'decision-' + issue.issueId} tabIndex={-1} className="scroll-mt-36 mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
@@ -469,6 +471,13 @@ export const MultiIssueDecisionWorkbench: React.FC<{
           })}
         </div>
 
+        {isLocked && (
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+            <button className="rounded-full border border-blue-300 px-4 py-2 font-bold text-blue-800"
+              onClick={() => onRetryIssue(issue.issueId)}>重新作答本议题</button>
+            <span>提交后更新最近成绩，保留首次结果。</span>
+          </div>
+        )}
         {!isLocked ? (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
             <span className="text-xs text-slate-600">

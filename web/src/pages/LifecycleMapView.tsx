@@ -26,8 +26,9 @@ const PHASES: DevelopmentPhase[] = [
 interface LifecycleMapViewProps {
   completedCaseIds: string[];
   profile: LearningProfile;
-  onImportProfile: (next: LearningProfile) => void;
-  onOpenCase: (caseId: string, act?: number) => void;
+  onImportProfile: (next: LearningProfile) => boolean;
+  backup?: LearningProfile;
+  onOpenCase: (caseId: string, act?: number, question?: string) => void;
   onOpenCatalog: (opts?: { track?: TrackId | 'ALL'; phase?: DevelopmentPhase | 'ALL' }) => void;
   onLaunchCampaign: () => void;
   onNavigateTab: (tab: 'map' | 'catalog' | 'campaign' | 'studio' | 'sandbox' | 'vault') => void;
@@ -37,6 +38,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   completedCaseIds,
   profile,
   onImportProfile,
+  backup,
   onOpenCase,
   onOpenCatalog,
   onLaunchCampaign,
@@ -184,6 +186,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
       <CompetencyRadarPanel
         profile={profile}
         onImportProfile={onImportProfile}
+        backup={backup}
         onOpenCase={onOpenCase}
         onOpenTrack={(trackId) => onOpenCatalog({ track: trackId, phase: 'ALL' })}
         onLaunchCampaign={onLaunchCampaign}

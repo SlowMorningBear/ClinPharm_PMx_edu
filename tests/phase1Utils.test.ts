@@ -56,10 +56,10 @@ describe('Phase 1 Hash Router & Learning Profile Utilities', () => {
   it('tracks first-attempt blind accuracy, wrong-answer notebook, 6-axis radar, and JSON round-trip', () => {
     let p = createEmptyProfile();
     p = toggleCaseCompleted(p, 'C69');
-    p = recordMainDecision(p, 'C69', 'OPT_A', 'HIGH_RISK');
+    p = recordMainDecision(p, 'C69', 'OPT_B', 'HIGH_RISK');
     // Retry with OPTIMAL preserves firstAttemptOptimal === false
-    p = recordMainDecision(p, 'C69', 'OPT_B', 'OPTIMAL');
-    p = recordMiniDecision(p, 'C69', 'C69-ISS1', 'OPT_C', 'SUBOPTIMAL');
+    p = recordMainDecision(p, 'C69', 'OPT_A', 'OPTIMAL');
+    p = recordMiniDecision(p, 'C69', 'C69-ISS-1', 'OPT_C', 'SUBOPTIMAL');
     p = recordCampaignRun(p, {
       archetypeId: 'ORAL_KINASE',
       codeName: 'PMX-KIN',
@@ -80,7 +80,7 @@ describe('Phase 1 Hash Router & Learning Profile Utilities', () => {
     const wrong = getWrongDecisionItems(p, CASE_SUMMARIES);
     expect(wrong).toHaveLength(1);
     expect(wrong[0].caseId).toBe('C69');
-    expect(wrong[0].issueId).toBe('C69-ISS1');
+    expect(wrong[0].issueId).toBe('C69-ISS-1');
 
     const radar = computeCompetencyRadar(p, CASE_SUMMARIES);
     expect(radar).toHaveLength(6);

@@ -42,6 +42,7 @@ import type { CaseDecisionRecord, DecisionVerdict } from '@web/utils/learningPro
 interface CaseStudioViewProps {
   caseId: string;
   initialAct?: number;
+  initialQuestion?: string;
   completedCaseIds: string[];
   savedCaseDecision?: CaseDecisionRecord;
   onSelectCase: (id: string) => void;
@@ -68,6 +69,7 @@ const ACTS = [
 export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   caseId,
   initialAct = 1,
+  initialQuestion,
   completedCaseIds,
   savedCaseDecision,
   onSelectCase,
@@ -145,6 +147,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       )
     );
   }, [caseId]);
+
+  useEffect(() => {
+    if (!initialQuestion || act !== 2 || item?.id !== caseId) return;
+    if (initialQuestion !== 'main') setActiveIssueId(initialQuestion);
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById('decision-' + initialQuestion);
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [initialQuestion, act, caseId, item]);
 
   const handleSetAct = (nextAct: number) => {
     setAct(nextAct);
@@ -623,7 +636,7 @@ _buf.getvalue()
           </div>
 
           {/* Decision Point */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div id="decision-main" tabIndex={-1} className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">第二步：做出你的战略决策</h2>
             <p className="mt-1 text-sm text-slate-600">{item.act2Decision.promptZh}</p>
 
@@ -703,6 +716,16 @@ _buf.getvalue()
               </div>
             )}
 
+            {decisionLocked && (
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+                <button className="rounded-full border border-blue-300 px-4 py-2 font-bold text-blue-800" onClick={() => {
+                  setSelectedOptionId(null);
+                  setDecisionLocked(false);
+                  setShowBlindSpotsEarly(false);
+                }}>重新作答主决策</button>
+                <span>提交后更新最近成绩，保留首次结果。查看其他选项不会改变成绩。</span>
+              </div>
+            )}
             {decisionLocked && selectedOption && (
               <div className="mt-5 rounded-xl border border-slate-200 bg-slate-900 p-5 text-slate-100">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -746,6 +769,10 @@ _buf.getvalue()
               onChooseOption={(issId, optId) =>
                 setIssueSelections((prev) => ({ ...prev, [issId]: optId }))
               }
+              onRetryIssue={(issId) => {
+                setIssueLocked(prev => ({ ...prev, [issId]: false }));
+                setIssueSelections(prev => ({ ...prev, [issId]: '' }));
+              }}
               onLockIssue={(issId) => {
                 setIssueLocked((prev) => ({ ...prev, [issId]: true }));
                 const chosenOptId = issueSelections[issId];

@@ -1,10 +1,22 @@
+import { RUN_LIMIT } from './profileCodec';
+export { importLearningProfileJson } from './profileCodec';
 import { questionRevision } from './assessment';
 import type { CaseSummary } from '@web/data/libraryMeta';
 import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
 
 export type DecisionVerdict = 'OPTIMAL' | 'SUBOPTIMAL' | 'HIGH_RISK';
 
+export interface AnswerSnapshot {
+  attemptId: string;
+  optionId: string;
+  verdict: DecisionVerdict;
+  questionRevision: number;
+  updatedAt: string;
+}
+
 export interface RecordedDecision {
+  attemptId?: string;
+  firstAnswer?: AnswerSnapshot;
   optionId: string;
   verdict: DecisionVerdict;
   firstAttemptOptimal: boolean;
@@ -24,6 +36,8 @@ export interface CampaignRunSummary {
   id: string;
   timestamp: string;
   archetypeId: string;
+  startStage?: string;
+  portfolioMode?: boolean;
   codeName: string;
   difficulty: string;
   overallScore: number;
@@ -34,7 +48,7 @@ export interface CampaignRunSummary {
 }
 
 export interface LearningProfile {
-  schemaVersion: 1;
+  schemaVersion: 2;
   completedCaseIds: string[];
   completedClinicIds?: string[];
   caseDecisions: Record<string, CaseDecisionRecord>;
@@ -46,7 +60,8 @@ export interface CompetencyDimension {
   id: string;
   labelZh: string;
   shortLabelZh: string;
-  score: number; // 0-100
+  score: number; // ignore if hasEvidence is false
+  hasEvidence: boolean;
   completedCases: number;
   totalCases: number;
   optimalDecisions: number;
@@ -65,60 +80,14 @@ export interface WrongDecisionItem {
   updatedAt: string;
 }
 
-const PROFILE_STORAGE_KEY = 'pmx_edu_learning_profile_v1';
-const LEGACY_COMPLETED_KEY = 'pmx_edu_completed_cases_v1';
-
 export function createEmptyProfile(): LearningProfile {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     completedCaseIds: [],
     completedClinicIds: [],
     caseDecisions: {},
     campaignRuns: [],
   };
-}
-
-export function loadLearningProfile(): LearningProfile {
-  try {
-    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<LearningProfile>;
-      if (parsed && typeof parsed === 'object' && Array.isArray(parsed.completedCaseIds)) {
-        return {
-          schemaVersion: 1,
-          completedCaseIds: Array.from(new Set(parsed.completedCaseIds.filter((x): x is string => typeof x === 'string'))),
-          completedClinicIds: Array.isArray(parsed.completedClinicIds)
-            ? Array.from(new Set(parsed.completedClinicIds.filter((x): x is string => typeof x === 'string')))
-            : [],
-          caseDecisions: parsed.caseDecisions && typeof parsed.caseDecisions === 'object' ? parsed.caseDecisions : {},
-          campaignRuns: Array.isArray(parsed.campaignRuns) ? parsed.campaignRuns.slice(0, 30) : [],
-          lastVisitedCaseId: typeof parsed.lastVisitedCaseId === 'string' ? parsed.lastVisitedCaseId : undefined,
-        };
-      }
-    }
-    const legacy = localStorage.getItem(LEGACY_COMPLETED_KEY);
-    if (legacy) {
-      const ids = JSON.parse(legacy);
-      if (Array.isArray(ids)) {
-        return {
-          ...createEmptyProfile(),
-          completedCaseIds: ids.filter((x): x is string => typeof x === 'string'),
-        };
-      }
-    }
-  } catch {
-    // ignore storage read errors
-  }
-  return createEmptyProfile();
-}
-
-export function saveLearningProfile(profile: LearningProfile): void {
-  try {
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-    localStorage.setItem(LEGACY_COMPLETED_KEY, JSON.stringify(profile.completedCaseIds));
-  } catch {
-    // ignore storage quota errors
-  }
 }
 
 export function recordClinicLabCompleted(profile: LearningProfile, labId: string): LearningProfile {
@@ -138,6 +107,26 @@ export function toggleCaseCompleted(profile: LearningProfile, caseId: string): L
   return { ...profile, completedCaseIds };
 }
 
+function nextDecision(
+  cid: string, question: string, optionId: string, verdict: DecisionVerdict, previous?: RecordedDecision
+): RecordedDecision {
+  const attempts = (previous?.attempts ?? 0) + 1;
+  const prefix = cid + '/' + question + '/';
+  const current: AnswerSnapshot = {
+    attemptId: prefix + attempts, optionId, verdict, questionRevision: questionRevision(cid),
+    updatedAt: new Date().toISOString(),
+  };
+  const firstAnswer = previous ? previous.firstAnswer ?? (previous.attempts === 1 ? {
+    attemptId: prefix + '1', optionId: previous.optionId, verdict: previous.verdict,
+    questionRevision: previous.questionRevision ?? 1, updatedAt: previous.updatedAt,
+  } : undefined) : { ...current };
+  return {
+    ...current, attempts, firstAnswer,
+    firstQuestionRevision: previous ? previous.firstQuestionRevision ?? 1 : current.questionRevision,
+    firstAttemptOptimal: previous?.firstAttemptOptimal ?? (verdict === 'OPTIMAL'),
+  };
+}
+
 export function recordMainDecision(
   profile: LearningProfile,
   caseId: string,
@@ -146,15 +135,7 @@ export function recordMainDecision(
 ): LearningProfile {
   const prevCase = profile.caseDecisions[caseId] ?? { mini: {} };
   const prevMain = prevCase.main;
-  const nextMain: RecordedDecision = {
-    optionId,
-    verdict,
-    firstQuestionRevision: prevMain ? prevMain.firstQuestionRevision ?? 1 : questionRevision(caseId),
-    questionRevision: questionRevision(caseId),
-    firstAttemptOptimal: prevMain ? prevMain.firstAttemptOptimal : verdict === 'OPTIMAL',
-    attempts: (prevMain?.attempts ?? 0) + 1,
-    updatedAt: new Date().toISOString(),
-  };
+  const nextMain = nextDecision(caseId, 'main', optionId, verdict, prevMain);
   return {
     ...profile,
     caseDecisions: {
@@ -176,15 +157,7 @@ export function recordMiniDecision(
 ): LearningProfile {
   const prevCase = profile.caseDecisions[caseId] ?? { mini: {} };
   const prevMini = prevCase.mini[issueId];
-  const nextMini: RecordedDecision = {
-    optionId,
-    verdict,
-    firstQuestionRevision: prevMini ? prevMini.firstQuestionRevision ?? 1 : questionRevision(caseId),
-    questionRevision: questionRevision(caseId),
-    firstAttemptOptimal: prevMini ? prevMini.firstAttemptOptimal : verdict === 'OPTIMAL',
-    attempts: (prevMini?.attempts ?? 0) + 1,
-    updatedAt: new Date().toISOString(),
-  };
+  const nextMini = nextDecision(caseId, issueId, optionId, verdict, prevMini);
   return {
     ...profile,
     caseDecisions: {
@@ -200,23 +173,14 @@ export function recordMiniDecision(
   };
 }
 
-export function recordCampaignRun(
-  profile: LearningProfile,
-  run: Omit<CampaignRunSummary, 'id' | 'timestamp'>
-): LearningProfile {
-  const entry: CampaignRunSummary = {
-    ...run,
-    id: `run_${Date.now()}_${run.seed}`,
-    timestamp: new Date().toISOString(),
-  };
-  // Deduplicate identical seed+archetype+score fired back-to-back within same session
-  const deduped = profile.campaignRuns.filter(
-    (r) => !(r.archetypeId === run.archetypeId && r.seed === run.seed && r.overallScore === run.overallScore)
-  );
-  return {
-    ...profile,
-    campaignRuns: [entry, ...deduped].slice(0, 25),
-  };
+export type CampaignRunInput = Omit<CampaignRunSummary, 'id' | 'timestamp'> & { runId?: string };
+
+export function recordCampaignRun(profile: LearningProfile, input: CampaignRunInput): LearningProfile {
+  const { runId, ...run } = input;
+  const id = runId ?? crypto.randomUUID();
+  if (profile.campaignRuns.some(item => item.id === id)) return profile;
+  const entry = { ...run, id, timestamp: new Date().toISOString() };
+  return { ...profile, campaignRuns: [entry, ...profile.campaignRuns].slice(0, RUN_LIMIT) };
 }
 
 export function getDecisionStats(profile: LearningProfile): {
@@ -365,15 +329,13 @@ export function computeCompetencyRadar(
       grp.id === 'pmx_modeling'
         ? Math.min(25, Math.round(((profile.completedClinicIds ?? []).length / 12) * 25))
         : 0;
-    const baseScore =
-      attemptedDecisions > 0
-        ? Math.round(completionRate * 50 + decisionRate * 50)
-        : Math.round(completionRate * 100);
+    const baseScore = Math.round(completionRate * 50 + decisionRate * 50);
     const score = Math.min(100, baseScore + clinicBonus);
 
     const uncompleted = caseIds.filter((id) => !profile.completedCaseIds.includes(id)).slice(0, 3);
     return {
       id: grp.id,
+      hasEvidence: attemptedDecisions > 0 || clinicBonus > 0,
       labelZh: grp.labelZh,
       shortLabelZh: grp.shortLabelZh,
       score: Math.min(100, Math.max(0, score)),
@@ -397,6 +359,7 @@ export function computeCompetencyRadar(
 
   dims.push({
     id: 'war_room_campaign',
+    hasEvidence: runs.length > 0,
     labelZh: '全生命周期模拟盘实战',
     shortLabelZh: '模拟盘实战',
     score: warRoomScore,
@@ -412,29 +375,4 @@ export function computeCompetencyRadar(
 
 export function exportLearningProfileJson(profile: LearningProfile): string {
   return JSON.stringify(profile, null, 2);
-}
-
-export function importLearningProfileJson(raw: string): LearningProfile | null {
-  try {
-    const parsed = JSON.parse(raw) as Partial<LearningProfile>;
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.completedCaseIds)) {
-      return null;
-    }
-    return {
-      schemaVersion: 1,
-      completedCaseIds: Array.from(
-        new Set(parsed.completedCaseIds.filter((x): x is string => typeof x === 'string'))
-      ),
-      completedClinicIds: Array.isArray(parsed.completedClinicIds)
-        ? Array.from(new Set(parsed.completedClinicIds.filter((x): x is string => typeof x === 'string')))
-        : [],
-      caseDecisions:
-        parsed.caseDecisions && typeof parsed.caseDecisions === 'object' ? parsed.caseDecisions : {},
-      campaignRuns: Array.isArray(parsed.campaignRuns) ? parsed.campaignRuns.slice(0, 30) : [],
-      lastVisitedCaseId:
-        typeof parsed.lastVisitedCaseId === 'string' ? parsed.lastVisitedCaseId : undefined,
-    };
-  } catch {
-    return null;
-  }
 }

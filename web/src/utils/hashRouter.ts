@@ -8,6 +8,7 @@ export interface AppRouteState {
   tab: NavTab;
   caseId: string;
   act?: number;
+  question?: string;
   track?: TrackId | 'ALL';
   phase?: DevelopmentPhase | 'ALL';
   simulator?: SimulatorType;
@@ -37,7 +38,8 @@ export function parseHashRoute(hashStr: string): AppRouteState {
     const actSeg = segments[2]?.toLowerCase();
     const actMatch = actSeg?.match(/^act([1-5])$/);
     const act = actMatch ? Number(actMatch[1]) : undefined;
-    return { tab: 'studio', caseId, act };
+    const question = act === 2 ? params.get('question') ?? undefined : undefined;
+    return { tab: 'studio', caseId, act, question };
   }
 
   if (root === 'catalog') {
@@ -85,6 +87,7 @@ export function buildHashUrl(state: Partial<AppRouteState> & { tab: NavTab }): s
     }
     case 'studio': {
       const cid = state.caseId ?? 'C01';
+      if (state.act === 2 && state.question) return `#/case/${cid}/act2?question=${encodeURIComponent(state.question)}`;
       return state.act && state.act >= 1 && state.act <= 5 ? `#/case/${cid}/act${state.act}` : `#/case/${cid}`;
     }
     case 'sandbox':
