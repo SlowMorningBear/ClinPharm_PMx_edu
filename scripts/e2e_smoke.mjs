@@ -421,6 +421,8 @@ async function run() {
   const profile = path.join(home, 'profile');
   const chrome = spawn(chromePath, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run',
+    // System extensions can log errors during reload even with a fresh profile.
+    '--disable-extensions',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1440,900', 'about:blank',
   ], {
     stdio: ['ignore', 'ignore', 'pipe'],

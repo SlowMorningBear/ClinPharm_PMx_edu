@@ -1,6 +1,6 @@
 # 合并 PR #23 后的复核与修订
 
-[基线 ac8f37f](https://github.com/SlowMorningBear/PMx_edu/commit/ac8f37f8b9a4366696f0496ea45a814ed307ced2) 已通过 [Pages 发布工作流](https://github.com/SlowMorningBear/PMx_edu/actions/runs/52671682299)。发布后比对了首页、入口脚本、样式、课程工坊与作业分块的响应字节。本报告描述该基线之后的修改。分支改动需合并并成功发布后才能在公开站点使用。
+[基线 ac8f37f](https://github.com/SlowMorningBear/PMx_edu/commit/ac8f37f8b9a4366696f0496ea45a814ed307ced2) 已通过 [Pages 发布工作流](https://github.com/SlowMorningBear/PMx_edu/actions/runs/52671682299)。发布后比对了首页、入口脚本、样式、课程工坊与作业分块的响应字节。本报告列出的修订已随 [PR #24](https://github.com/SlowMorningBear/PMx_edu/pull/24) 合并到 `main`，并通过 [Pages 发布与验证](https://github.com/SlowMorningBear/PMx_edu/actions/runs/52677322919)。
 
 ## 优先修复的问题
 
@@ -40,4 +40,4 @@ python3 scripts/check_exercises.py dist --width 320
 - 布局矩阵覆盖 12 个页面、6 种宽度和两种主题。另测权限被拒、容量不足、草稿回读及旧版重答。自动化不能确认读屏实际听感或真实学员的理解程度。
 - 普通 CI 不包含离线 Pyodide 资源和完整 R 环境。课件变更后按复跑说明执行专项检查。缓存执行不验证公网 CDN，脚本能运行也不能证明科学结论。
 - 7 份带 R 入口的 mrgsolve 课件仍需在匹配版本与编译工具链下验证。14 份裸模型与 21 份 NONMEM 文件保留为教学骨架。后续应先明确模型输入、单位和参考输出，再逐案补测试数据或控制段，避免把空表头当成可拟合数据。
-- [基础课盲评与试答](https://github.com/SlowMorningBear/PMx_edu/issues/6)、[真实读屏听测](https://github.com/SlowMorningBear/PMx_edu/issues/15)、[学员作业双评与第 14 天迁移](https://github.com/SlowMorningBear/PMx_edu/issues/19)保留开放。模拟材料不计入任何真人验收。
+- 本版不安排真人试测、听测或两周随访。[离线教学工具](../../teaching/double-review.md)保留为可选资源，测试使用合成材料。
