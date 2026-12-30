@@ -19,9 +19,13 @@ export const nonmemFields: Record<string, string> = {
 export function verificationScope(artifact: CourseArtifact): string {
   switch (artifact.language) {
     case 'NONMEM':
-      return artifact.csv === 'C58_synthetic.csv'
-        ? '已用合成数据对比 nlmixr2、nlme 与数值积分，未在 NONMEM 中编译或拟合。'
-        : '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
+      if (artifact.csv === 'C58_synthetic.csv') {
+        return '已用合成数据核对 SAEM 精修前后的区间覆盖率，未在 NONMEM 中编译或拟合。';
+      }
+      if (artifact.csv === 'C109_synthetic.csv') {
+        return '另用 300 人合成数据核对四个随机效应的群体拟合，未在 NONMEM 中编译或拟合。';
+      }
+      return '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
     case 'mrgsolve (R)':
       return artifact.gap === 'bare-model'
         ? '已用 mrgsolve 1.5.2 编译并检查单位脉冲响应。'

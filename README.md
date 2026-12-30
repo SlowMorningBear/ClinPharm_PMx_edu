@@ -62,6 +62,6 @@ npm run test:e2e
 
 21 份 NONMEM 课件均配有合成 CSV。20 份供初值检查，[C58](https://slowmorningbear.github.io/PMx_edu/#/case/C58/act3) 可练习群体估计。`npm run verify:nonmem` 复算方程与 C58 参数。详见[数据导出、nlme 偏差诊断与 FOCE、SAEM 对照](docs/reviews/2db1de5/README.md)。未使用 NONMEM 编译或拟合。
 
-[本轮复核](docs/reviews/193e243/README.md)覆盖 118 个案例的核心主张和 40 套模拟器的边界。`npm run verify:population` 复核 C58 的 SAEM 归档结果，并对 C109 的简化模型重新生成 100 组带噪声的合成数据和估计。具备 R 依赖后可用 `npm run verify:r` 检查 R 与 mrgsolve 课件。
+[逐案复核](docs/reviews/193e243/README.md)覆盖 118 个案例的核心主张和 40 套模拟器的边界。`npm run verify:population` 复核 [C58 的区间覆盖率](docs/reviews/a4a058e/c58.md)，并在 300 人合成队列上重拟合 [C109 的四个随机效应和 9 个固定参数](docs/reviews/a4a058e/c109.md)。[复现说明](docs/reviews/a4a058e/README.md)包含独立积分和 R 的 FOCEI 对照。具备 R 依赖后可用 `npm run verify:r` 检查 R 与 mrgsolve 课件。
 
 [PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [R 数值复核](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-r.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)

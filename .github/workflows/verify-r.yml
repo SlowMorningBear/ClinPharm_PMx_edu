@@ -12,6 +12,7 @@ on:
       - 'public/nonmem/**'
       - 'scripts/check_course_*'
       - 'scripts/nonmem/**'
+      - 'docs/reviews/a4a058e/*109*'
       - 'scripts/requirements-c52.txt'
 
 permissions:
@@ -69,3 +70,9 @@ jobs:
           script="$PWD/scripts/nonmem/check_nlmixr2.R"
           (cd "$out" && Rscript --vanilla "$script" ci-foce && Rscript --vanilla "$script" ci-smooth)
           python -B -m scripts.nonmem.saem_stability live --out "$out"
+      - name: Refit all four C109 random effects and compare conditional predictions and marginal likelihood
+        run: |
+          out=$(mktemp -d)
+          Rscript --vanilla scripts/nonmem/check_c109.R docs/reviews/a4a058e "$out" fixed
+          Rscript --vanilla scripts/nonmem/check_c109.R docs/reviews/a4a058e "$out" fit
+          python -B -m scripts.nonmem.c109_check --rx-pred "$out/R_C109_fixed_reference.csv" --r-fit "$out/R_C109_fit.csv"

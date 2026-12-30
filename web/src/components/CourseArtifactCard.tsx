@@ -70,7 +70,15 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
           <p><strong>目标环境　</strong>{artifact.environment}</p>
           <p><strong>{template ? '数据列序' : '主要输入'}　</strong><code>{artifact.fields.join(template ? ', ' : ' · ')}</code></p>
           <p><strong>{artifact.mode === 'skeleton' ? '模型目标' : '预期输出'}　</strong>{artifact.expected}</p>
-          <p><strong>核验范围　</strong>{verificationScope(artifact)}</p>
+          <p>
+            <strong>核验范围　</strong>{verificationScope(artifact)}
+            {(caseId === 'C58' || caseId === 'C109') && (
+              <a className="whitespace-nowrap font-semibold text-pharma-700 underline" target="_blank" rel="noopener noreferrer"
+                href={`https://github.com/SlowMorningBear/PMx_edu/blob/main/docs/reviews/a4a058e/${caseId.toLowerCase()}.md`}>
+                {caseId === 'C58' ? '区间复核' : '完整拟合'}
+              </a>
+            )}
+          </p>
         </div>
         <p>{instructions}</p>
         {artifact.note && <p className="font-medium text-amber-900">{artifact.note}</p>}

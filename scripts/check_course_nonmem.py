@@ -19,7 +19,8 @@ from nonmem.benchmark import NAMES, benchmark
 from nonmem.diagnostics import C58_TRUTH, C58_VARIANCES, check_mixture, recover
 from nonmem.examples import DIRECTORY, c58_variants, check_examples
 from nonmem.equations import read_model
-from nonmem.population import fit_population
+from nonmem.population import fit_population, observations
+from nonmem.c58_inference import interval_report
 from nonmem.replay import predict
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,7 +134,9 @@ def run_population(model, out, nlme, r_results):
     for r, estimate, z in zip(results, estimates, score, strict=True):
         r.update(quadrature=estimate, quadrature_z=z)
     methods = benchmark(rows, theta[4], estimates, alternate, r_results)
+    intervals = interval_report(observations(rows, theta[4]), methods)
     if out:
+        table(out / 'intervals_C58.csv', intervals)
         table(out / 'methods_C58.csv', methods)
         shutil.copyfile(DIRECTORY / 'C58_synthetic.csv', out / 'synthetic_C58.csv')
         table(out / 'fit_C58.csv', results)
