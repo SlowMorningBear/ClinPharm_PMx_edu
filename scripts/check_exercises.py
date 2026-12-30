@@ -43,7 +43,7 @@ async ({tasks, params, categorical}) => {
   const ranges = () => list(document, 'input[type=range]');
   const precise = () => list(document, 'input[type=number][aria-label*="精确输入"]');
   const initial = ranges().map(r => r.value);
-  const numeric = Object.values(params).filter(v => typeof v === 'number');
+  const visible = new Set();
   ensure(initial.length === precise().length, 'range / exact input count mismatch');
   ensure(categorical || initial.length, 'no sliders on a numeric simulator');
   const close = (a, b) => Math.abs(a - b) < 1e-8;
@@ -60,11 +60,11 @@ async ({tasks, params, categorical}) => {
     ensure(r.validity.valid && n.validity.valid && n.getAttribute('aria-invalid') === 'false'
       && close(steps, Math.round(steps)) && close(value, Number(r.getAttribute('value'))),
       label + ': out of bounds, off step or silently clamped');
-    // Some presets have hidden parameters or conditional controls. Compare the
-    // visible multiset without assuming JSON key order matches the panel order.
-    const at = numeric.findIndex(v => close(v, value));
-    ensure(at >= 0, label + ': initial value ' + value + ' absent from case preset');
-    numeric.splice(at, 1);
+    const field = r.dataset.parameter;
+    ensure(field && !visible.has(field) && field === n.dataset.parameter, label + ': invalid control key');
+    visible.add(field);
+    ensure(typeof params[field] === 'number' && close(value, params[field]),
+      label + ': expected ' + field + '=' + params[field] + ', got ' + value);
   });
 
   const counts = { ranges: initial.length, exactInputs: precise().length,
@@ -131,6 +131,19 @@ async ({tasks, params, categorical}) => {
     counts.tasks++;
     counts.resets++;
   }
+  const mode = name => list(document, 'button')
+    .find(b => b.textContent.trim() === name);
+  await click(mode('通用默认'));
+  await frame();
+  ensure(document.body.innerText.includes('当前处于通用基线模式'), 'switch to generic failed');
+  ensure(ranges().every(r => r.validity.valid && close(r.valueAsNumber, Number(r.getAttribute('value')))),
+    'generic control out of range');
+  await click(mode('载入本案参数'));
+  await frame();
+  ensure(document.body.innerText.includes('已载入本案专属参数') && ranges().length === initial.length
+    && ranges().every((r, i) => r.value === initial[i] && precise()[i].value === initial[i]),
+    'return to case failed');
+  counts.roundTrips = 1;
   ensure(!document.querySelector('.katex-error'), 'invalid equation');
   return counts;
 }

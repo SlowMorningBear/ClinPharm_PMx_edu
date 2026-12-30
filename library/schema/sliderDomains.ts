@@ -2,7 +2,7 @@ import type { SimulatorType } from './schemas';
 import { bridgeRanges, foodRanges, type SliderRange } from './sliderRanges';
 
 // The same bounds drive the controls, exact-entry fields and published presets.
-export const sliderDomains = {
+const definitions = {
   food_formulation_rba: foodRanges,
   mab_regimen_bridge: bridgeRanges,
   poppk_gof_diagnostics: {}, // categorical choices only
@@ -250,4 +250,16 @@ export const sliderDomains = {
     llpcT12: { min: 365, max: 1800, step: 5, unit: 'd' },
     variantDrop: { min: 1, max: 12, step: 0.5, unit: '×' },
   },
-} as const satisfies Record<SimulatorType, Record<string, SliderRange & { unit?: string }>>;
+} as const satisfies Record<SimulatorType, Record<string, SliderRange & { unit: string }>>;
+
+// Preserve the source field name in the DOM. Equal-valued controls must still
+// be checked against the right parameter, regardless of JSX or JSON order.
+type Definitions = typeof definitions;
+type Domains = {
+  [T in SimulatorType]: { [K in keyof Definitions[T]]: Definitions[T][K] & { parameter: K } };
+};
+export const sliderDomains = Object.fromEntries(
+  Object.entries(definitions).map(([type, fields]) => [
+    type, Object.fromEntries(Object.entries(fields).map(([parameter, field]) => [parameter, { ...field, parameter }])),
+  ]),
+) as Domains;

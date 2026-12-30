@@ -5,11 +5,12 @@ import { useSliderLabel } from './useSliderLabel';
 interface SliderProps extends SliderRange {
   label: string;
   value: number;
-  unit?: string;
+  unit: string;
+  parameter: string;
   onChange: (next: number) => void;
 }
 
-export function PrecisionSlider({ label, value, min, max, step, unit = '', onChange }: SliderProps) {
+export function PrecisionSlider({ label, value, min, max, step, unit, parameter, onChange }: SliderProps) {
   const range = useSliderLabel(label, value, unit);
   const [draft, setDraft] = useState<{ previous: number; text: string }>();
   const text = draft?.previous === value ? draft.text : String(value);
@@ -28,11 +29,11 @@ export function PrecisionSlider({ label, value, min, max, step, unit = '', onCha
             <span>{label}</span>
             <span aria-hidden="true" className="font-mono font-semibold text-pharma-700">{value} {unit}</span>
           </span>
-          <input {...range} type="range" min={min} max={max} step={step} value={value}
+          <input {...range} type="range" data-parameter={parameter} min={min} max={max} step={step} value={value}
             onChange={event => { setDraft(undefined); onChange(event.target.valueAsNumber); }}
             className="mt-1 h-5 w-full cursor-pointer accent-pharma-600" />
         </label>
-        <input type="number" min={min} max={max} step={step} required value={text}
+        <input type="number" data-parameter={parameter} min={min} max={max} step={step} required value={text}
           className="w-24 max-w-[45%] rounded-lg border border-slate-400 bg-white px-1.5 py-2 font-mono text-slate-900 invalid:border-rose-600"
           aria-label={label + ' 精确输入 ' + unit.trim()} aria-invalid={!valid} aria-describedby={hintId}
           onChange={event => setDraft({ previous: value, text: event.target.value })}

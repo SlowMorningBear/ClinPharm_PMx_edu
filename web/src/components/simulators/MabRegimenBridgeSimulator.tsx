@@ -1,4 +1,4 @@
-import { bridgeRanges } from '@library/schema/sliderRanges';
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -61,22 +61,19 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
           <Slider
             label={`桥接方案剂量 (${testInterval})`}
             value={inp.testDose_mg}
-            {...bridgeRanges.testDose_mg}
-            unit="mg"
+            {...sliderDomains.mab_regimen_bridge.testDose_mg}
             onChange={(v) => setInp((p) => ({ ...p, testDose_mg: v }))}
           />
           <Slider
             label="患者体重 (Body Weight)"
             value={inp.bodyWeight_kg}
-            {...bridgeRanges.bodyWeight_kg}
-            unit="kg"
+            {...sliderDomains.mab_regimen_bridge.bodyWeight_kg}
             onChange={(v) => setInp((p) => ({ ...p, bodyWeight_kg: v }))}
           />
           <Slider
             label="典型清除率 CL (75 kg)"
             value={inp.clRef_Lday}
-            {...bridgeRanges.clRef_Lday}
-            unit="L/day"
+            {...sliderDomains.mab_regimen_bridge.clRef_Lday}
             onChange={(v) => setInp((p) => ({ ...p, clRef_Lday: v }))}
           />
 

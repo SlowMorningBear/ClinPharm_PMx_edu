@@ -51,6 +51,9 @@ it('renders every published case and checks each initial slider against the actu
     let index = 0;
     for (const [element] of html.matchAll(/<input\b[^>]*\btype="range"[^>]*>/g)) {
       const attr = (k: string) => Number(new RegExp(' ' + k + '="([^"]*)"').exec(element)?.[1]);
+      const parameter = / data-parameter="([^"]+)"/.exec(element)?.[1];
+      expect(parameter, lesson.id).toBeTruthy();
+      expect(attr('value'), lesson.id + '.' + parameter).toBe(simulatorPreset!.params[parameter!]);
       index++;
       count++;
       if (!isSliderValue(attr('value'), { min: attr('min'), max: attr('max'), step: attr('step') })) {

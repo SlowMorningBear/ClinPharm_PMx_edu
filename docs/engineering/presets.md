@@ -15,6 +15,14 @@
 ## 如何复测
 
 1. 运行 `npm ci` 和 `npm run validate:library`。每类模拟器的字段名、类型、离散选择和基础约束由 [presetParameters.ts](../../library/schema/presetParameters.ts) 定义。未知键会给出所属类型和错误路径，不做字符串转数值。通用沙盒保留独立默认值。
-2. 运行 `npm test -- tests/presetControls.test.ts tests/bridgeLessons.test.ts`。各类型分别有正例和负例。通过真实组件对每课的首屏 HTML 做范围和步长检查，另检查桥接实验的数值。食物效应和单抗桥接的八个控件共用 [sliderRanges.ts](../../library/schema/sliderRanges.ts)。
+2. 运行 `npm test -- tests/presetControls.test.ts tests/bridgeLessons.test.ts`。各类型分别有正例和负例。通过真实组件对每课的首屏 HTML 做范围和步长检查，另检查桥接实验的数值。[sliderDomains.ts](../../library/schema/sliderDomains.ts) 汇集 39 类模拟器的 178 个参数范围、步长和单位，另 1 类仅使用分类选择。比例或系数可无单位。食物效应和单抗桥接的基础定义位于 [sliderRanges.ts](../../library/schema/sliderRanges.ts)。
 3. 运行 `npm run build` 和 `npm run test:e2e`。浏览器在 C113 中加载示例，分别在本案和通用模式下重置，再切换至 C48，比对五个值。参照[复核步骤](../reviews/bdc95a9/07-reproduction.md)的 `check_sliders.py` 全库复扫。Chromium 156 实测首屏 498 个滑块，越界和步长差异均为 0，185 条公式无渲染错误。
-4. 仍需将其余类型的单位、精度、条件性参数与显示范围逐项统一，补充精确输入和隐藏控件的交互覆盖。现有数值断言未覆盖所有连续取值、模型外推或临床适用性。
+4. 安装 Python Playwright 和 Chromium，运行 `python3 scripts/check_exercises.py dist`。设置 `CHROME_PATH` 可指定浏览器。单课复现示例为 `python3 scripts/check_exercises.py dist --case C105`。脚本使用本地生产构建并对外部字体返回空样式。
+
+## 精确输入与复测边界
+
+[精确输入组件](../../web/src/components/simulators/PrecisionSlider.tsx)由同一个参数定义生成滑块和数字输入框。键入后按 Enter 或移出焦点才改动模型，超界、空值或不在步长上的值显示错误并保留原计算。按 Esc 放弃未生效的输入。换算后的读数可有独立的显示精度。C03 快捷按钮使用 1.20 倍。C65 的 ED50、TCE 的日期次序和多次给药的间隔等还需检查条件和枚举值。
+
+在 Chromium 156、360 × 820 下检验了 118 次本案和通用模式的往返。全部 498 个首屏滑块都有对应的精确输入，按参数键逐项匹配预设和浏览器实际值，比较容差为 1e-8。116 课各修改一个精确输入并校验复原，C61、C109 只有分类选择。单元测试给每个参数分别输入下界外、半步和上界外的值，包括首屏隐藏的字段。未穷举所有标签页组合及连续取值。
+
+脚本另对 236 项练习分别测空答、错答、正确读数、展开自评、清空和焦点恢复，共回填 810 个读数。页面核对读取题库答案。模型输出、界面读数或独立手算另由 `tests/guided*.test.ts`、`tests/foundationExercises.test.ts` 等检查。仅凭页面回填不能认定科学结论正确。

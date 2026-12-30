@@ -1,4 +1,4 @@
-import { foodRanges } from '@library/schema/sliderRanges';
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -88,36 +88,31 @@ export const FoodFormulationSimulator: React.FC = () => {
           <Slider
             label="商业片有效相对暴露 (F_rel × 剂量比)"
             value={inp.tabletFrelVsFfp}
-            {...foodRanges.tabletFrelVsFfp}
-            unit="×"
+            {...sliderDomains.food_formulation_rba.tabletFrelVsFfp}
             onChange={(v) => setInp((p) => ({ ...p, tabletFrelVsFfp: v }))}
           />
           <Slider
             label="低脂餐暴露倍数 (400–500 kcal)"
             value={inp.lowFatFoodFactor}
-            {...foodRanges.lowFatFoodFactor}
-            unit="×"
+            {...sliderDomains.food_formulation_rba.lowFatFoodFactor}
             onChange={(v) => setInp((p) => ({ ...p, lowFatFoodFactor: v }))}
           />
           <Slider
             label="高脂餐暴露倍数 (800–1000 kcal)"
             value={inp.highFatFoodFactor}
-            {...foodRanges.highFatFoodFactor}
-            unit="×"
+            {...sliderDomains.food_formulation_rba.highFatFoodFactor}
             onChange={(v) => setInp((p) => ({ ...p, highFatFoodFactor: v }))}
           />
           <Slider
             label="最低有效暴露底线 (vs 空腹 FFP)"
             value={inp.efficacyFloorRatio}
-            {...foodRanges.efficacyFloorRatio}
-            unit="×"
+            {...sliderDomains.food_formulation_rba.efficacyFloorRatio}
             onChange={(v) => setInp((p) => ({ ...p, efficacyFloorRatio: v }))}
           />
           <Slider
             label="最高安全暴露上限 (vs 空腹 FFP)"
             value={inp.safetyCeilingRatio}
-            {...foodRanges.safetyCeilingRatio}
-            unit="×"
+            {...sliderDomains.food_formulation_rba.safetyCeilingRatio}
             onChange={(v) => setInp((p) => ({ ...p, safetyCeilingRatio: v }))}
           />
         </div>

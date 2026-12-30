@@ -12,15 +12,15 @@ export function isSliderValue(value: number, { min, max, step }: SliderRange) {
 }
 
 export const foodRanges = {
-  tabletFrelVsFfp: { min: 0.5, max: 2.2, step: 0.01 },
-  lowFatFoodFactor: { min: 0, max: 5, step: 0.01 },
-  highFatFoodFactor: { min: 0, max: 10, step: 0.01 },
-  efficacyFloorRatio: { min: 0.7, max: 3, step: 0.05 },
-  safetyCeilingRatio: { min: 1.8, max: 8, step: 0.05 },
-} as const satisfies Record<string, SliderRange>;
+  tabletFrelVsFfp: { min: 0.5, max: 2.2, step: 0.01, unit: '×' },
+  lowFatFoodFactor: { min: 0, max: 5, step: 0.01, unit: '×' },
+  highFatFoodFactor: { min: 0, max: 10, step: 0.01, unit: '×' },
+  efficacyFloorRatio: { min: 0.7, max: 3, step: 0.05, unit: '×' },
+  safetyCeilingRatio: { min: 1.8, max: 8, step: 0.05, unit: '×' },
+} as const satisfies Record<string, SliderRange & { unit: string }>;
 
 export const bridgeRanges = {
-  testDose_mg: { min: 100, max: 800, step: 20 },
-  bodyWeight_kg: { min: 40, max: 125, step: 5 },
-  clRef_Lday: { min: 0.06, max: 0.4, step: 0.01 },
-} as const satisfies Record<string, SliderRange>;
+  testDose_mg: { min: 100, max: 800, step: 20, unit: 'mg' },
+  bodyWeight_kg: { min: 40, max: 125, step: 5, unit: 'kg' },
+  clRef_Lday: { min: 0.06, max: 0.4, step: 0.01, unit: 'L/day' },
+} as const satisfies Record<string, SliderRange & { unit: string }>;
