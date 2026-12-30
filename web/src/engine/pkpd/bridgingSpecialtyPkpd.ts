@@ -74,35 +74,60 @@ export interface FoodRbaInput {
   efficacyFloorRatio: number; // Min effective AUC ratio (e.g., 1.8)
 }
 
+export type FoodWindowStatus = 'BELOW' | 'WITHIN' | 'ABOVE' | 'INVALID';
+
 export interface FoodRbaResult {
-  recommendedLabelStrategy: 'TAKE_FASTED' | 'TAKE_WITH_MEAL' | 'NO_FOOD_RESTRICTION' | 'REFORMULATE_OR_DOSE_ADJUST';
+  // Legacy IDs describe the simulated tablet scenarios only, not clinical label recommendations.
+  recommendedLabelStrategy:
+    | 'TAKE_FASTED'
+    | 'TAKE_WITH_MEAL'
+    | 'NO_FOOD_RESTRICTION'
+    | 'REFORMULATE_OR_DOSE_ADJUST'
+    | 'MEAL_DEPENDENT'
+    | 'INVALID_WINDOW';
   scenarios: Array<{
     scenario: string;
     aucRatio: number;
+    status: FoodWindowStatus;
     withinWindow: boolean;
   }>;
 }
 
 export function evaluateFoodAndFormulationBridge(input: FoodRbaInput): FoodRbaResult {
-  const fastedFfp = 1.0;
-  const fastedTab = input.tabletFrelVsFfp;
-  const lowFatTab = input.tabletFrelVsFfp * input.lowFatFoodFactor;
-  const highFatTab = input.tabletFrelVsFfp * input.highFatFoodFactor;
+  const { efficacyFloorRatio: floor, safetyCeilingRatio: ceiling, tabletFrelVsFfp: fasted } = input;
+  const validWindow = Number.isFinite(floor) && Number.isFinite(ceiling) && floor >= 0 && ceiling >= floor;
+
+  function classify(aucRatio: number): FoodWindowStatus {
+    if (!validWindow || !Number.isFinite(aucRatio) || aucRatio < 0) return 'INVALID';
+    // Accept equality to within floating-point multiplication error, not display precision.
+    if (floor - aucRatio > Number.EPSILON * floor) return 'BELOW';
+    if (aucRatio - ceiling > Number.EPSILON * aucRatio) return 'ABOVE';
+    return 'WITHIN';
+  }
+
+  const assess = (scenario: string, aucRatio: number) => {
+    const status = classify(aucRatio);
+    return { scenario, aucRatio, status, withinWindow: status === 'WITHIN' };
+  };
 
   const scenarios = [
-    { scenario: 'FFP Capsule (Fasted Ref)', aucRatio: Number(fastedFfp.toFixed(2)), withinWindow: fastedFfp >= input.efficacyFloorRatio && fastedFfp <= input.safetyCeilingRatio },
-    { scenario: 'Commercial Tablet (Fasted)', aucRatio: Number(fastedTab.toFixed(2)), withinWindow: fastedTab >= input.efficacyFloorRatio && fastedTab <= input.safetyCeilingRatio },
-    { scenario: 'Commercial Tablet (Low-Fat Meal)', aucRatio: Number(lowFatTab.toFixed(2)), withinWindow: lowFatTab >= input.efficacyFloorRatio && lowFatTab <= input.safetyCeilingRatio },
-    { scenario: 'Commercial Tablet (High-Fat Meal)', aucRatio: Number(highFatTab.toFixed(2)), withinWindow: highFatTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio },
+    assess('FFP Capsule (Fasted Ref)', 1),
+    assess('Commercial Tablet (Fasted)', fasted),
+    assess('Commercial Tablet (Low-Fat Meal)', fasted * input.lowFatFoodFactor),
+    assess('Commercial Tablet (High-Fat Meal)', fasted * input.highFatFoodFactor),
   ];
 
-  let strategy: FoodRbaResult['recommendedLabelStrategy'] = 'REFORMULATE_OR_DOSE_ADJUST';
-  if (fastedTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio && highFatTab / fastedTab <= 1.25) {
-    strategy = 'NO_FOOD_RESTRICTION';
-  } else if (lowFatTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio && lowFatTab / Math.max(fastedTab, 0.1) > 1.5) {
-    strategy = 'TAKE_WITH_MEAL';
-  } else if (fastedTab >= input.efficacyFloorRatio && fastedTab <= input.safetyCeilingRatio && highFatTab > input.safetyCeilingRatio) {
-    strategy = 'TAKE_FASTED';
+  // The capsule only sets the reference scale. Neither meal is assumed to yield the highest AUC.
+  const [, tablet, lowFat, highFat] = scenarios;
+  let strategy: FoodRbaResult['recommendedLabelStrategy'];
+  if (scenarios.some((s) => s.status === 'INVALID')) {
+    strategy = 'INVALID_WINDOW';
+  } else if (lowFat.withinWindow !== highFat.withinWindow) {
+    strategy = 'MEAL_DEPENDENT';
+  } else if (lowFat.withinWindow && highFat.withinWindow) {
+    strategy = tablet.withinWindow ? 'NO_FOOD_RESTRICTION' : 'TAKE_WITH_MEAL';
+  } else {
+    strategy = tablet.withinWindow ? 'TAKE_FASTED' : 'REFORMULATE_OR_DOSE_ADJUST';
   }
 
   return {
@@ -237,10 +262,12 @@ export interface LaiFlipFlopInput {
 
 export interface LaiFlipFlopResult {
   apparentHalfLife_days: number;
+  preLastDose_ngMl: number;
+  /** @deprecated Use preLastDose_ngMl. The finite series need not be at steady state. */
   steadyStateTrough_ngMl: number;
   daysInResistanceTail: number; // Days between 4x IC90 and 0.5x IC90 after stopping!
   isFlipFlop: boolean;
-  series: Array<{ day: number; conc_ngMl: number; target4xIc90: number; ic90: number }>;
+  series: Array<{ day: number; conc_ngMl: number; target4xIc90: number; ic90: number; halfIc90: number }>;
 }
 
 export function simulateLaiFlipFlopTail(input: LaiFlipFlopInput): LaiFlipFlopResult {
@@ -251,16 +278,23 @@ export function simulateLaiFlipFlopTail(input: LaiFlipFlopInput): LaiFlipFlopRes
   const stopDay = input.nDosesBeforeStop * tau;
   const totalDays = stopDay + 300;
   const dt = 1.0;
+  const expKa = Math.exp(-ka * dt);
+  const expKel = Math.exp(-kel * dt);
+  // Factor out the slower exponential. At ka = kel the transfer fraction
+  // is k·dt·exp(-k·dt); expm1 keeps nearby rates continuous on both sides.
+  const gap = Math.abs(kel - ka);
+  const transfer = ka * Math.exp(-Math.min(ka, kel) * dt) *
+    (gap === 0 ? dt : -Math.expm1(-gap * dt) / gap);
 
   let depot = 0;
   let cent = 0;
-  let ssTrough = 0;
+  let preLastDose = 0;
   let daysInTail = 0;
   const series: LaiFlipFlopResult['series'] = [];
 
   for (let day = 0; day <= totalDays; day += dt) {
     if (day < stopDay && day % tau === 0) {
-      if (day === stopDay - tau) ssTrough = (cent / v_L) * 1000;
+      if (day === stopDay - tau) preLastDose = (cent / v_L) * 1000;
       depot += input.dose_mg;
     }
     const conc = (cent / v_L) * 1000; // mg/L * 1000 = ng/mL
@@ -273,24 +307,17 @@ export function simulateLaiFlipFlopTail(input: LaiFlipFlopInput): LaiFlipFlopRes
         conc_ngMl: Number(conc.toFixed(1)),
         target4xIc90: Number((4 * input.paIc90_ngMl).toFixed(1)),
         ic90: input.paIc90_ngMl,
+        halfIc90: 0.5 * input.paIc90_ngMl,
       });
     }
-    // Exact analytical 1-day step for linear 1-cmt oral/IM
-    const expKa = Math.exp(-ka * dt);
-    const expKel = Math.exp(-kel * dt);
-    const nextDepot = depot * expKa;
-    const denom = Math.max(Math.abs(kel - ka), 1e-6);
-    const sign = kel >= ka ? 1 : -1;
-    const nextCent =
-      cent * expKel +
-      (depot * ka / denom) * (sign > 0 ? expKa - expKel : expKel - expKa);
-    depot = Math.max(0, nextDepot);
-    cent = Math.max(0, nextCent);
+    cent = cent * expKel + depot * transfer;
+    depot *= expKa;
   }
 
   return {
     apparentHalfLife_days: Number(Math.max(input.absorptionHalfLife_days, input.eliminationHalfLife_days).toFixed(1)),
-    steadyStateTrough_ngMl: Number(ssTrough.toFixed(1)),
+    preLastDose_ngMl: Number(preLastDose.toFixed(1)),
+    steadyStateTrough_ngMl: Number(preLastDose.toFixed(1)),
     daysInResistanceTail: Math.round(daysInTail),
     isFlipFlop: input.absorptionHalfLife_days > input.eliminationHalfLife_days,
     series,

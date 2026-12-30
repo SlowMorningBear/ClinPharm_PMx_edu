@@ -150,14 +150,92 @@
     "simulatorTitleZh": "皮下绝对生物利用度（F_sc）衰减敏感性与 SC/IV 暴露匹配引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证「食蟹猴 F_sc = 84% 幻觉」跌落至「人体真实 F_sc = 52%」引发的暴露崩盘！",
-        "instructionZh": "先将「SC 固定剂量」设为 600 mg、「IV 参比等效剂量」设为 480 mg、「皮下绝对生物利用度 (F_sc)」拉至 0.84（食蟹猴观测值），观察 Cavg 与 Ctrough GMR 轻松绿灯 PASS（>0.80）；随后将「F_sc」逐步向左拖至 0.52（人体皮下淋巴代谢真实低谷），观察 GMR 与 90% CI 下限瞬间转红崩跌至 0.65 以下（FAIL）！",
-        "takeawayZh": "食蟹猴高估 30 个百分点的 F_sc 足以把看似稳操胜券的单针 300 mg Q4W 方案直接打成欠暴露废案——这就是 FIH 必须嵌入 1 组 IV 锚定臂在第一时间实测人体真实 F_sc 的核心原因！"
+        "title": "实验 1 · 两个非劣效终点可能分歧吗？",
+        "instructionZh": "将 F_sc 从假想的 0.84 调至 0.52，分别记录 Cavg 比。在 0.52 时记录两项下限，判断是哪项未通过 0.80。",
+        "takeawayZh": "两个 F 是敏感性假设，模型没有跨物种外推能力。",
+        "task": {
+          "id": "C91-E1",
+          "simulatorType": "sc_rhuph20_ni_bridge",
+          "startZh": "载入本案参数，确认 SC 600 mg、IV 400 mg，每组 120，CV 35%。",
+          "stepsZh": [
+            "将 F_sc 从假想的 0.84 调至 0.52，分别记录 Cavg 比。",
+            "在 0.52 时记录两项下限，判断是哪项未通过 0.80。"
+          ],
+          "checks": [
+            {
+              "labelZh": "较高F时均值比",
+              "value": 1.26,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "较低F时均值比",
+              "value": 0.78,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "均值比下限",
+              "value": 0.726,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "谷值比下限",
+              "value": 0.808,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "复核 600×0.52/400。",
+            "指出谷值通过而均值不通过，不能只报较好的一项。"
+          ]
+        }
       },
       {
-        "title": "实验 2：当实测人体 F_sc = 0.56 且群体变异 CV% = 45% 时，演练剂量补偿（提量或 rHuPH20 增容）",
-        "instructionZh": "固定「F_sc」= 0.56、「群体暴露变异度 CV%」= 45%，逐步向右拉高「SC 固定剂量」寻找重新让双主要终点 90% CI 下限越过 0.80 绿灯所需的实际皮下剂量，并与常规单针 300 mg（2 mL × 150 mg/mL）物理上限进行对比。",
-        "takeawayZh": "直观量化一旦人体真实 F_sc 落在 50%–60% 区间，常规单针 2 mL 物理上限即告触顶——在 FIH 尽早拿到真实 F_sc，才能及时决定改走 Q2W、双针注射，还是提前 18 个月布局 rHuPH20 大体积皮下技术！"
+        "title": "实验 2 · 点估计和区间余量",
+        "instructionZh": "在模拟 SC 600 mg 情景读取 Cavg 比和下限。仅把 SC 输入移至 780 mg，记录下限并检查点估计变为原来的几倍。",
+        "takeawayZh": "均值比随模拟输入等比例变化，界面没有测量 rHuPH20 对吸收的独立贡献。",
+        "task": {
+          "id": "C91-E2",
+          "simulatorType": "sc_rhuph20_ni_bridge",
+          "startZh": "载入本案参数，将 F_sc 调至 0.56、CV 调至 45%，保留每组 120。",
+          "stepsZh": [
+            "在模拟 SC 600 mg 情景读取 Cavg 比和下限。",
+            "仅把 SC 输入移至 780 mg，记录下限并检查点估计变为原来的几倍。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起始均值比",
+              "value": 0.84,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "起始下限",
+              "value": 0.767,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "新下限",
+              "value": 0.997,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "均值比相对变化",
+              "value": 1.3,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "区分 0.840 高于参考线和 0.767 低于参考线。",
+            "说明 780/600 的比例来自线性假设，不能据此认定注射体积或制剂可行。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -270,7 +348,7 @@
         "issueId": "C91-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自含轻度 TMDD 单抗在低剂量测算绝对生物利用度 F_sc 时因 IV/SC 峰值饱和差引发「表观 F_sc 严重低估」的经典定量药理规律（Richter & Jacobsen, DMD 2014, PMID 25100673）。",
         "titleZh": "低剂量 30 mg 下 IV 与 SC 暴露比仅 35%：究竟是真皮下吸收惨淡，还是 TMDD 饱和差制造的「假低 F_sc」？",
         "titleEn": "35% Apparent F_sc at 30 mg: Distinguishing True Poor Absorption from TMDD Saturation Artifact",
@@ -466,7 +544,7 @@
         "clinicalBurdenReducedZh": "省去独立 9 个月 IV 爬坡及后期补做绝对 BA 试验，避免 Phase 2 选错欠暴露 Q4W 剂量",
         "dataInputsAndAssumptionsZh": "核心输入：30–600 mg SC 爬坡队列 + 单一线性段 300 mg 平行 IV 锚定臂（N=8）密集吸收相及终末 PK；二房室一级吸收（含 TMDD 项）联合拟合。",
         "ichM15CredibilityRiskZh": "属中高监管影响（驱动 Phase 2 剂型与频次决策），须在 SAP 预锁定 IV/SC 联合拟合模型与 VPC 校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -488,7 +566,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your 600 mg SC cohort uses two simultaneous 2 mL abdominal injections while your lower cohorts use a single <=2 mL injection. Justify that split-site dosing does not alter lymphatic absorption kinetics or bioavailability when pooling data to select your Phase 2 regimen.",
         "reviewerConcernZh": "FDA 核查多部位分针注射是否会因增大皮下扩散表面积而人为改变吸收速率（ka）或 F_sc，从而扭曲剂量比例性判断。",
         "rebuttalStrategyZh": "呈递剂量归一化 Cmax/Dose 与 AUC/Dose 在 300 mg（单针 2 mL）与 600 mg（双部位 2×2 mL）间的直接比对，并在 PopPK 模型中专门测试「单针 vs 双针」对 ka 与 F_sc 的协变量效应（历史单抗数据通常显示双部位各 2 mL 与单针 2 mL 的 F_sc 高度一致）；同时承诺若 Phase 2 拟用单针 Q2W，其暴露完全在单针 300 mg 实测验证范围内。",

@@ -1,0 +1,100 @@
+import { courseArtifacts, type CourseArtifact } from './courseArtifacts';
+import type { CaseModule } from './schema/schemas';
+
+export type Snippet = CaseModule['act3Quantitative']['codeSnippets'][number];
+export type DownloadFile = { filename: string; body: string };
+
+export const nonmemFields: Record<string, string> = {
+  ID: '个体编号', TIME: '模型时间', DV: '观测量或事件值', EVID: '记录类型', MDV: '观测缺失标志',
+  AMT: '输入量', RATE: '输入速率', CMT: '房室编号', DVID: '观测类型', WT: '体重', ALB: '白蛋白',
+  DDIFLG: '相互作用标志', MODRI: '肾功能分组标志', LD_ADEQ: '预处理分组',
+  TUMOR_BURDEN: '基线负荷', MED_TB: '负荷参考值', ADA_HIGH: '高滴度指示', ADA_LOW: '低滴度指示',
+  FORM: '剂型分组', FOOD: '进食分组', ICU: '监护分组', CRCL: '肌酐清除率', BMI: '体质指数',
+  SEX: '性别编码', N2IN: '针长分组', TRT: '研究分组', FLAG: '事件指示', IGG_TYPE: 'IgG 类型',
+  CRP0: '基线 CRP', MAYO3: 'Mayo 分组', ADA: '抗药抗体标记', LDH: '乳酸脱氢酶', BLQ: '低于定量限标志',
+  TSW: '切换时间', PETCL: 'PET 清除比例', AGE: '年龄', EGFR: '估算肾小球滤过率',
+  BASEM: '基线 M 蛋白', PMA: '经后年龄', PNA: '出生后年龄', GA: '胎龄', SCR: '血清肌酐',
+};
+
+export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
+  const artifact = courseArtifacts[caseId];
+  const stem = `${caseId}_model_${index + 1}`;
+  const extension = artifact.gap === 'bare-model' ? 'cpp'
+    : artifact.language === 'NONMEM' ? 'ctl'
+    : artifact.language === 'Python' ? 'py' : 'R';
+  const source: DownloadFile = { filename: `${stem}.${extension}`, body: snippet.code };
+  const template: DownloadFile | undefined = artifact.language === 'NONMEM' ? {
+    filename: artifact.csv ?? `${stem}_draft.csv`,
+    body: artifact.fields.join(',') + '\r\n',
+  } : undefined;
+  let instructions: string;
+  switch (artifact.gap) {
+    case 'bare-model':
+      instructions = `裸模型已改为 .cpp。将文件放在 R 工作目录，使用 mrgsolve::mread("${stem}", project = ".") 尝试编译。另需 R 入口、事件表与时间网格。预期列来自 $CAPTURE。`;
+      break;
+    case 'missing-data-block':
+      instructions = '未定义 $INPUT 或 $DATA。草拟列头仅供梳理输入，需核对变量、单位、记录类型及其余缺失控制段。';
+      break;
+    case 'missing-csv':
+      instructions = `未附 ${artifact.csv} 的观测记录。模板按 $INPUT 原序列出表头，需自行核对单位、编码、控制段及缺失值规则。`;
+      break;
+    default:
+      instructions = artifact.language === 'Python'
+        ? '首次运行需联网下载运行时和依赖。每次使用独立环境，可取消或下载 .py 在本地运行。'
+        : artifact.gap === 'missing-object'
+        ? '需要先准备下列外部对象，再在本地 R 会话中检查片段。'
+        : '在干净的本地 R 会话中按顺序执行。未显式打印的结果请在控制台查看返回值。';
+  }
+  return { artifact, source, template, instructions };
+}
+
+// Validate the sidecar against the source before generating any lazy-loaded chunks.
+export function validateCourseArtifacts(
+  cases: Pick<CaseModule, 'id' | 'act3Quantitative'>[],
+  catalog: Record<string, CourseArtifact> = courseArtifacts
+): string[] {
+  const ids = new Set(cases.map(c => c.id));
+  const errors = Object.keys(catalog).filter(id => !ids.has(id)).map(id => `${id} orphan course artifact`);
+  for (const { id, act3Quantitative: { codeSnippets } } of cases) {
+    const artifact = catalog[id];
+    const snippet = codeSnippets[0];
+    if (!artifact || codeSnippets.length !== 1 || snippet.language !== artifact.language) {
+      errors.push(`${id} missing or mismatched course artifact (expected one matching snippet)`);
+      continue;
+    }
+    const { fields, language, environment, expected, gap, mode, csv } = artifact;
+    if (!fields.length || fields.some(f => !/^\w+$/.test(f)) || new Set(fields).size !== fields.length ||
+      !environment.trim() || !expected.trim() || (mode === 'browser') !== (language === 'Python')) {
+      errors.push(`${id} invalid artifact inputs, output, environment or mode`);
+    }
+    const code = snippet.code;
+    if (language === 'NONMEM') {
+      const input = code.match(/^\$INPUT[ \t]+([^\n;]+)/m)?.[1].trim().split(/\s+/);
+      const filename = code.match(/^\$DATA[ \t]+(\S+)/m)?.[1];
+      if (mode !== 'skeleton' || fields.some(f => !nonmemFields[f]) ||
+        (gap === 'missing-csv'
+          ? !csv || filename !== csv || input?.join(',') !== fields.join(',')
+          : gap !== 'missing-data-block' || input || filename || csv)) {
+        errors.push(`${id} NONMEM template does not match $INPUT / $DATA`);
+      }
+    } else {
+      const missing = fields.filter(f => !new RegExp(`\\b${f}\\b`).test(code));
+      if (missing.length) errors.push(`${id} unknown artifact fields: ${missing.join(', ')}`);
+    }
+    if (language === 'mrgsolve (R)') {
+      const bare = code.trimStart().startsWith('$PARAM');
+      if (bare !== (gap === 'bare-model') || bare !== (mode === 'skeleton') ||
+        (bare && code.match(/^\$CAPTURE[ \t]+(.+)$/m)?.[1].trim() !== expected)) {
+        errors.push(`${id} incorrect mrgsolve delivery type or $CAPTURE fields`);
+      }
+    }
+    if (language === 'Python') {
+      const modules = Array.from(code.matchAll(/^(?:from|import)\s+(\w+)/gm), m =>
+        m[1] === 'sklearn' ? 'scikit-learn' : m[1]).filter(name => name !== 'math');
+      if ([...new Set(modules)].sort().join() !== [...artifact.packages].sort().join()) {
+        errors.push(`${id} package list differs from Python imports`);
+      }
+    }
+  }
+  return errors;
+}

@@ -150,14 +150,92 @@
     "simulatorTitleZh": "FIH SAD/MAD 爬坡步长、超比例非线性（β）与 EMA 暴露封顶实时演练引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：还原 CNX-770 超比例非线性（β = 1.35）叠加 24h 半衰期蓄积的 MAD 越界悬崖",
-        "instructionZh": "保持默认「2× 标准翻倍」、Cohort 1 = 10 mg、「剂量比例幂指数 β」= 1.35、「消除半衰期 t1/2」= 24 hr、「MAD Q24H」及「GLP NOAEL 暴露红线 Cap」= 350 µg·h/mL。观察曲线：蓝线（SAD 单次 AUC）在 Cohort 4（80 mg）仍在 350 红线下方看似完全安全，但橙线（MAD 稳态 AUC_ss）因 R_ac = 2.0× 叠加 β = 1.35 飙升，早在 Cohort 4 即猛烈击穿 NOAEL 红线触发停药警示！",
-        "takeawayZh": "这就是为什么绝不能凭「SAD 80 mg 单次安全」就贸然开跑 MAD 80 mg QD！实测 SAD 单剂暴露必须覆盖拟定 MAD 稳态预测暴露（且叠加非线性系数），才具备交错启动资格。"
+        "title": "实验 1 · 单次观察能替代重复输入审查吗？",
+        "instructionZh": "载入本案参数。选择 2× 标准翻倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。读 R_ac 和首个超限队列编号。按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。",
+        "takeawayZh": "模型没有首名受试者的观察、事件时点或审查等待期，不能用数值越线代替哨兵观察。",
+        "task": {
+          "id": "C77-E1",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。选择 2× 标准翻倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。",
+          "stepsZh": [
+            "读 R_ac 和首个超限队列编号。",
+            "按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。"
+          ],
+          "checks": [
+            {
+              "labelZh": "R_ac",
+              "value": 2,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "首次超限队列",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "第三队列首个间隔",
+              "value": 261.85,
+              "tolerance": 0.05,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "第三队列稳态间隔",
+              "value": 523.7,
+              "tolerance": 0.05,
+              "unit": "µg·h/mL"
+            }
+          ],
+          "rubricZh": [
+            "第 3 个队列的首个间隔低于 350，稳态间隔却高于它。",
+            "首个间隔不等于单次总 AUC。"
+          ]
+        }
       },
       {
-        "title": "实验 2：切换「改良斐波那契（Modified Fibonacci）」并测试实时收紧步长如何保全最大安全剂量",
-        "instructionZh": "保持 β = 1.35、t1/2 = 24 hr、Cap = 350 µg·h/mL，点击上方将爬坡策略从「2× 标准翻倍」切换为「改良斐波那契」；观察随着高剂量步长由 2× 逐步收敛至 1.67× -> 1.5× -> 1.33×，MAD 曲线平稳逼近而不至于一脚踩空大幅冲穿 NOAEL 红线！",
-        "takeawayZh": "当实时 PK 揭示幂指数 β > 1.25 时，按 EMA 2017 指南立刻自动将爬坡步长由 2× 收紧至 ≤1.5×（或改良斐波那契）并用实时暴露封顶护航，是防止非线性暴露爆炸的最有效量化护栏。"
+        "title": "实验 2 · 收窄步长后应重读哪两张卡？",
+        "instructionZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。按预设「改良斐波那契」读首个超限队列及未超限最高量。仅切到「2× 标准翻倍」并重读。指出两个方案中的第 4 队列能否直接配对。",
+        "takeawayZh": "方案中各部分的启动条件还取决于实际数据。换一组剂量点并没有模拟食物效应或老年亚组。",
+        "task": {
+          "id": "C77-E2",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。",
+          "stepsZh": [
+            "按预设「改良斐波那契」读首个超限队列及未超限最高量。",
+            "仅切到「2× 标准翻倍」并重读。指出两个方案中的第 4 队列能否直接配对。"
+          ],
+          "checks": [
+            {
+              "labelZh": "改良序列首次超限队列",
+              "value": 5,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "改良序列未超限最高量",
+              "value": 25,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "翻倍首次超限队列",
+              "value": 4,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "翻倍未超限最高量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "在第 4 个队列，改良序列输入 25 mg，翻倍序列输入 40 mg。",
+            "此时只有后者超过课堂上限。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -270,7 +348,7 @@
         "issueId": "C77-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 2016 年 BIA 10-2474 悲剧复盘（Kerbrat et al., NEJM 2016, PMID 27806235）及 EMA 2017 FIH 指南对「药理饱和上限」的新增强制要求（van Gerven & Bonelli, BJCP 2018, PMID 29451320）。",
         "titleZh": "80 mg 已实现中枢靶点 >92% 饱和，是否还应在健康志愿者中继续硬爬至 NOAEL 上限寻找 MTD？",
         "titleEn": "Should Healthy-Volunteer Escalation Continue Past >92% CNS Target Saturation to Chase MTD?",
@@ -414,7 +492,7 @@
         "issueId": "C77-ISS-4",
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自欧美集成式伞形 FIH 试验中「实质性修正案（Substantial Amendment）触发条件」与预定义决策树合规实践（van Gerven & Bonelli, BJCP 2018, PMID 29451320）。",
         "titleZh": "队列进行中因实测半衰期比预测长 2 倍（48h vs 24h）拟改为 QOD 隔日给药，是否需暂停申报实质修正案？",
         "titleEn": "Observed Human t1/2 Twice as Long as Predicted (48h vs 24h): Protocol Flexibility vs Substantial Amendment",
@@ -466,7 +544,7 @@
         "clinicalBurdenReducedZh": "杜绝非线性暴露暴增引发的严重 SAE 与临床暂停，保障四合一伞形方案零中断推进",
         "dataInputsAndAssumptionsZh": "核心模型工具：Real-Time Power Model & Linear Superposition Accumulation Engine；关键输出：幂指数 β 及 95% CI、单步最大允许剂量与预测 MAD 稳态 AUC/Cmax 占 NOAEL 封顶百分比。",
         "ichM15CredibilityRiskZh": "属 FIH 实时受试者安全护栏（高安全影响），分析脚本须在首例给药前完成独立双人 QC 验证并写入 SRC 章程。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -482,13 +560,13 @@
         "clinicalBurdenReducedZh": "直接贯彻 BIA 10-2474 后的 EMA 2017 药理封顶铁律，省去 1–2 个高危冗余高剂量队列",
         "dataInputsAndAssumptionsZh": "核心模型工具：CSF/Unbound Brain Kp,uu-Driven Target Engagement Emax Model；关键输出：各队列预测脑内自由浓度、靶点占有率及 HCES 覆盖度平衡点。",
         "ichM15CredibilityRiskZh": "须结合临床前脑脊液/脑组织 Kp,uu 实测数据与人体外周或 CSF PD 生物标志物交叉印证。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your integrated protocol proposes overlapping Part B (MAD) and Part C (Food Effect) prior to completion of all Part A (SAD) cohorts. Provide exact quantitative gating criteria proving that no MAD or fed subject can exceed previously verified safe human exposure or the GLP NOAEL cap.",
         "reviewerConcernZh": "EMA 与欧盟国家审评机构在 2017 指南实施后对伞形方案交错重叠的暴露安全门控执行逐字审查。",
         "rebuttalStrategyZh": "呈递白纸黑字的方案第 4 节交错门控公式：① Part B 任何剂量 D_MAD 启动前，必须已拿到至少一个更高单剂 SAD 队列的 72h 实测 PK 与完整哨兵安全放行，且该 SAD 实测安全暴露 ≥ D_MAD 预测稳态 AUC_ss/Cmax,ss；② Part C 锚定于距 NOAEL 封顶留有 ≥3.5× 缓冲的中低剂量；③ 全部队列均由实时幂模型 β 校验并严守 350 µg·h/mL 硬封顶。",
@@ -496,7 +574,7 @@
       },
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the observed supra-proportional PK in cynomolgus monkeys (beta ~1.35) and high CNS penetration (Kp,uu = 0.85), justify your Cohort 1 starting dose and escalation increments.",
         "reviewerConcernZh": "FDA 神经学部门（DN）重点审查高入脑首创 CNS 药物的起始安全系数及高剂量非线性突变风险。",
         "rebuttalStrategyZh": "展示起始剂量（10 mg）同时满足 FDA 2005 最敏感种属 NOAEL MRSD（安全系数 20×）与脑内自由浓度低于预期最小药理活性浓度（MABEL/PAD）的双重保守基准；爬坡采用改良斐波那契/实时 β 自动缩窄策略，一旦人体实测 β >1.25 立即将步长锁定在 ≤1.5×。",
@@ -513,7 +591,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "CNX-770-101: EMA 2017-Compliant Four-Part Integrated Umbrella FIH Study (SAD / MAD / Food Effect / Elderly)",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "在严格执行哨兵给药、72h 实时 PK 门控与暴露封顶的前提下，通过单份集成式伞形方案高效完成 CNX-770 的安全性、耐受性、线性度、稳态蓄积、食物效应及老年人群 PK/PD 评价。",
       "designSummaryZh": "随机双盲、安慰剂对照四部分集成伞形设计：Part A（SAD 6 队列 10–120 mg）、Part B（交错式 14 天 MAD 4 队列）、Part C（中低剂量 30 mg 两周期高脂餐交叉）、Part D（老年 ≥65 岁减半起步 1–2 队列）。",
       "cohortsAndSampleSizeZh": "Part A/B 每队列 8 例（6 药 + 2 安慰剂，均含 1+1 哨兵 48h 观察），Part C 14 例两周期交叉，Part D 12 例老年（9 药 + 3 安慰剂）；总样本量 106 例。",

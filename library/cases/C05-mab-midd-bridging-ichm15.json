@@ -137,17 +137,89 @@
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "单抗 PopPK 暴露量匹配桥接模拟器（200 mg Q3W vs 400 mg Q6W）",
+    "simulatorTitleZh": "等日均输入量下的稳态暴露比较（Q3W 与 Q6W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：标准体重（75 kg）下的三护栏匹配验证",
-        "instructionZh": "使用默认参数（参考 200 mg Q3W vs 试验 400 mg Q6W，体重 75 kg，CL = 0.22 L/day），查看稳态 Cavg 比值（~100%）、Ctrough 比值（~82–86%）以及 Cmax 比值（~160–175%）。",
-        "takeawayZh": "总单位时间剂量相同确保了稳态 Cavg 几乎 100% 精确重合；虽然 Q6W 的峰值抬高 ~1.7 倍、谷值略降 ~15%，但 Cmax 远低于历史上已验证安全的 10 mg/kg Q2W（约 750 mg Q2W），而 Ctrough 仍稳居 2 mg/kg Q3W 有效下限之上！"
+        "title": "实验 1 · 均值匹配能保证峰谷匹配吗？",
+        "instructionZh": "重置到案例预设，保留体重 75 kg 和典型清除率 0.22 L/day。按桥接组除以参考组，核对稳态 Cavg 比值 100%、Ctrough 比值 66.7%、Cmax 比值 155.9%。",
+        "takeawayZh": "相同平均暴露可以对应更低的谷值和更高的峰值。课堂阈值不足以证明疗效相同或免除研究。没有受体占有率或疾病结局数据。",
+        "task": {
+          "id": "C05-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。保留体重 75 kg、典型 CL 0.22 L/天，参考 200 mg 每 21 天，桥接 400 mg 每 42 天。",
+          "stepsZh": [
+            "按各自单次输入量除以间隔，比较两组日均输入。",
+            "以参考为分母读稳态 Cavg、Ctrough、Cmax 比值。对照课堂标准，找出未通过的一项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "稳态 Cavg 比值",
+              "value": 100,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "稳态 Ctrough 比值",
+              "value": 66.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "稳态 Cmax 比值",
+              "value": 155.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "日均输入相同，Cavg 比值为 100%。",
+            "谷值比低于 75%，峰值比仍低于 220%。"
+          ]
+        }
       },
       {
-        "title": "实验 2：压力测试极端高体重（115 kg）或高清除率患者的谷浓度底线",
-        "instructionZh": "将体重滑块拉至 115 kg 或将典型清除率 CL 提高至 0.35 L/day（模拟恶液质/高肿瘤负荷亚组），观察 400 mg Q6W 稳态谷浓度 Ctrough 的跌落幅度与匹配判定状态变化。",
-        "takeawayZh": "这正是 FDA 审评官在 MIDD 会议上最爱盯的敏感性分析：验证体重第 95 百分位和高清除率患者的谷浓度是否依然覆盖 PD-1 受体饱和（>90–95% RO）阈值！"
+        "title": "实验 2 · 清除率较高时，比例和绝对值怎样变化？",
+        "instructionZh": "重置后仅把「典型清除率 CL」调到 0.35 L/day。比较两次读数，桥接组稳态谷浓度从 18.84 降至 7.07 µg/mL，Ctrough 比值降至 51.3%，Cavg 比值仍为 100%。",
+        "takeawayZh": "在较高 CL 下只核对平均值比例，会漏掉绝对暴露与谷值比例的下降。",
+        "task": {
+          "id": "C05-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。维持 75 kg 和预设两组间隔。稳态卡片下方两数中，前者为桥接组。",
+          "stepsZh": [
+            "读出典型 CL 0.22 L/天的桥接组稳态谷浓度。",
+            "仅把典型 CL 改为 0.35 L/天，读取桥接组谷浓度及 Ctrough 和 Cavg 比值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原桥接组谷浓度",
+              "value": 18.84,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "调整后桥接组谷浓度",
+              "value": 7.07,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "调整后 Ctrough 比值",
+              "value": 51.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "调整后 Cavg 比值",
+              "value": 100,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "两组采用相同 CL，所以平均浓度之比消去了 CL。",
+            "谷浓度比仍会随消除速度改变。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -171,8 +243,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "IMX-200 抗 PD-1 单抗 200 mg Q3W → 400 mg Q6W 改频桥接",
-      "targetHintZh": "验证 Cavg 100% 匹配的同时，检查 Ctrough 下降与 Cmax 抬升是否落在历史暴露安全窗内。",
+      "labelZh": "IMX-200 全身二房室模型 · Q3W 与 Q6W",
+      "targetHintZh": "先检查均值，再分别核对峰、谷。本练习固定清除率，未引入下方公式和代码中的时变项。",
       "params": {
         "refDose_mg": 200,
         "refInterval_days": 21,
@@ -281,7 +353,7 @@
         "issueId": "C05-ISS-01",
         "stage": "NDA / BLA Filing",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Keytruda（pembrolizumab，BLA 125514，2020 年 4 月获 FDA 批准 400 mg Q6W 跨全成人适应症）真实监管先例：FDA 接受基于大规模 PopPK 模型的双边暴露护栏匹配（对比 200 mg Q3W / 2 mg/kg Q3W 有效下限与 10 mg/kg Q2W 安全上限），并结合 KEYNOTE-555 Cohort B 精简临床队列验证，免除多瘤种重复 III 期试验。",
         "titleZh": "400 mg Q6W 跨瘤种双边暴露护栏与单瘤种锚定队列桥接策略",
         "titleEn": "Dual-Guardrail Exposure Matching & Single-Cohort Anchor for 400 mg Q6W Pan-Tumor Bridging",
@@ -330,7 +402,7 @@
         "issueId": "C05-ISS-02",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于免疫检查点抑制剂（pembrolizumab BLA 125514 / nivolumab BLA 125554）FDA 临床药理审评中的经典发现：抗 PD-1 单抗存在显著的疾病驱动型时变清除（Time-Varying Clearance, TVC），恶病质与高肿瘤负荷同时推高基线清除率并恶化总生存期，制造出稳态 Ctrough Q1 生存显著差于 Q4 的伪陡峭暴露-效应假象。",
         "titleZh": "破解稳态 Ctrough 四分位 OS 悖论：剔除时变清除混杂论证平坦 E-R",
         "titleEn": "De-Confounding Steady-State Ctrough OS Quartiles Driven by Time-Varying Clearance",
@@ -480,7 +552,7 @@
         "clinicalBurdenReducedZh": "免除 5 个实体瘤适应症的重复 III 期临床试验，直接支撑全适应症 sBLA 获批。",
         "dataInputsAndAssumptionsZh": "N=2,400 跨瘤种密集+稀疏 PK 数据库；假设线性清除主导且靶点饱和（PD-1 受体占有率 >90% 维持至极低谷浓）、时变清除趋势在 Q3W 与 Q6W 下机制一致。",
         "ichM15CredibilityRiskZh": "高影响力监管决策（High CoU Risk）：若低谷浓度处出现未建模的非线性 TMDD 回升或体重高尾端清除预测偏差，模型可信度将受挑战，须经 VPC 与单瘤种实测 PK 外推校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -488,7 +560,7 @@
         "clinicalBurdenReducedZh": "避免因错误解读混杂曲线而被迫抬升 Q6W 剂量或新增高剂量毒性验证队列。",
         "dataInputsAndAssumptionsZh": "历史 2 mg/kg Q3W、200 mg Q3W 及 10 mg/kg Q2W 的 Cycle 1 暴露、基线白蛋白/LDH/肿瘤负荷与长期 OS 数据；假设 Cycle 1 暴露基本独立于治疗后缓解反馈。",
         "ichM15CredibilityRiskZh": "若未充分校正未观测恶病质混杂因子，因果推断易遭生物统计审评官质疑；须以历史多剂量随机试验平坦斜率作为外部锚点。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -502,7 +574,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your PopPK simulations predict a 15%–22% decrease in steady-state Ctrough for 400 mg Q6W compared with 200 mg Q3W, particularly in patients >100 kg. Given the observed lower OS in the lowest steady-state Ctrough quartile of your historical database, justify why 400 mg Q6W will not compromise efficacy in high-weight or high-clearance patients.",
         "reviewerConcernZh": "审评官担忧 Q6W 拉长间隔后，高体重/高清除率患者的谷浓度进一步下探，从而落入真实疗效陡降区导致生存期受损。",
         "rebuttalStrategyZh": "第一，展示 400 mg Q6W 在 >100 kg 亚组中的稳态 Ctrough 仍显著高于历史已验证有效且 PD-1 受体占有率 >90% 的 2 mg/kg Q3W 参考下限；第二，提交校正基线 CL0、白蛋白、LDH 及肿瘤负荷后的 Cycle 1 E-R 模型与历史 2 vs 10 mg/kg 随机无差异证据，定量证伪稳态 Ctrough Q1/Q4 混杂假象。",

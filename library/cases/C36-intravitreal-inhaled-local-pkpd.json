@@ -132,17 +132,89 @@
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "眼内高摩尔剂量延长有效覆盖期（Q8W → Q16W）与局部-全身暴露解耦模拟器",
+    "simulatorTitleZh": "用全身暴露识别局部外推的边界（Q4W 与 Q12W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化“4× 眼内摩尔剂量（2.5 mg → 10 mg）”与“眼内半衰期”对持久给药间隔的增益",
-        "instructionZh": "将给药间隔从 Q8W 逐步延长至 Q12W 和 Q16W，同时将单次给药剂量提升 4 倍（模拟 2.5 mg → 10 mg 高浓度眼内注射），观察谷值靶点覆盖浓度与有效覆盖窗口是否成功跨越 16 周。",
-        "takeawayZh": "玻璃体一级消除规律决定每翻倍剂量可延长 1 个眼内半衰期（Δt = t1/2,vit × log2(D2/D1)），叠加上限浓度饱和靶点周转使 10 mg IVT 具备冲击 Q16W 维持的坚实数学基础！"
+        "title": "实验 1 · 全身均值升高时，谷浓度也升高吗？",
+        "instructionZh": "重置到案例预设。桥接组单次输入量为参考组的 4 倍，间隔为 3 倍。核对全身稳态 Cavg 比值 133.3%、Ctrough 比值 61.5%、Cmax 比值 271.1%。",
+        "takeawayZh": "全身峰谷分开并没有测量眼内滞留或吸入局部暴露。84 天也不等于 16 周。模型没有玻璃体室。",
+        "task": {
+          "id": "C36-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。仅观察系统循环。参考输入 200 mg 每 28 天，桥接输入 800 mg 每 84 天。",
+          "stepsZh": [
+            "将单次输入量之比除以间隔之比，预估稳态平均浓度比。",
+            "记录三张稳态卡的 Cavg、Ctrough 和 Cmax 比值，找出移动方向与均值不同的指标。"
+          ],
+          "checks": [
+            {
+              "labelZh": "全身均值比",
+              "value": 133.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "全身谷值比",
+              "value": 61.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "全身峰值比",
+              "value": 271.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "输入量为四倍，间隔为三倍，平均浓度比约为 4/3。",
+            "谷值比却低于 100%。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟高眼内清除亚组（如玻璃体切除术后半衰期缩短）下的 Q16W 脱靶风险",
-        "instructionZh": "保持 10 mg Q16W 不变，将清除率上调 40%–50%（模拟玻璃体液化或切除术后加速外排），观察第 12–16 周谷浓度如何提前跌穿有效覆盖阈值。",
-        "takeawayZh": "这正是 Eylea HD 与 Vabysmo 均不采用僵化全员固定 Q16W，而是采用“负荷后基于 OCT 视网膜积液个体化 Q8W–Q16W 延展”的深层定量药理原因！"
+        "title": "实验 2 · 界面中的 CL 对应哪个部位？",
+        "instructionZh": "重置后仅把「典型清除率 CL」从 0.12 调到 0.18 L/day。观察桥接组稳态谷浓度从 26.09 降至 9.19 µg/mL，Ctrough 比值变为 39.4%，Cavg 比值保持 133.3%。",
+        "takeawayZh": "局部清除和血清清除可能不同。即使整条血清曲线改变，也不能据此确定眼内有效作用时间。",
+        "task": {
+          "id": "C36-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。保持体重 70 kg，典型 CL 仍是按 75 kg 标定的参数。",
+          "stepsZh": [
+            "从 Ctrough 卡左侧副读数记录典型 CL 为 0.12 L/天时的桥接组谷浓度。",
+            "仅把典型 CL 改为 0.18 L/天，再读谷浓度、谷值比和均值比。核对曲线纵轴的样本类型。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原桥接组谷浓度",
+              "value": 26.09,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "新桥接组谷浓度",
+              "value": 9.19,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "新谷值比",
+              "value": 39.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "新均值比",
+              "value": 133.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "纵轴是血清浓度，不能将全身 CL 解释成眼内药物清除率。",
+            "提高系统清除率后，均值比保持 133.3%，谷值比降至 39.4%。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -166,8 +238,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "RET-800 玻璃体腔 4× 摩尔高剂量延长 Q16W 维持窗",
-      "targetHintZh": "模拟高剂量长间隔策略下局部有效浓度维持与峰浓抬升的暴露比对。",
+      "labelZh": "全身二房室教学代理 · Q4W 与 Q12W",
+      "targetHintZh": "界面中的 mg 数值只用于全身模型。模拟器没有玻璃体室，不能把输入量换作眼内剂量，也不能推断局部疗效持续时间。",
       "params": {
         "refDose_mg": 200,
         "refInterval_days": 28,
@@ -270,7 +342,7 @@
         "issueId": "C36-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Eylea HD（aflibercept 8 mg, BLA 761355, Aug 2023）以 4 倍摩尔剂量（8 mg vs 2 mg，浓缩于 70 µL）将眼内抗 VEGF 抑制延长 ~2 个眼内半衰期从而达成 Q12W–Q16W 非劣效；Vabysmo（faricimab 6 mg, BLA 761235, Jan 2022）则通过 FcRn-null 工程改造加速体循环清除，实现眼内 t1/2 ~7.5 天持久覆盖与极低全身暴露。",
         "titleZh": "破解“血浆第 4 周 BLQ”认知误区：用房水锚定眼内 PK/PD 模型定标 10 mg Q16W 持久性",
         "titleEn": "Solving the 'Week 4 Plasma BLQ' Paradox: Aqueous-Anchored Ocular PK/PD Model for 10 mg Q16W Durability",
@@ -470,7 +542,7 @@
         "clinicalBurdenReducedZh": "免除多达 5 组固定间隔 Phase 2 试错臂及独立大型 PFS 临床疗效桥接试验，累计节省 >4,000 万美元与 2 年研发周期。",
         "dataInputsAndAssumptionsZh": "玻璃体体积（~4 mL）、房水采样实测浓度与游离 VEGF 压制时长（W4/W8/W12/W16）、FcRn-null 体循环清除率及靶点合成周转参数。",
         "ichM15CredibilityRiskZh": "中高风险：无法在人类直接反复穿刺玻璃体，房水浓度作为玻璃体替代窗口假设后房-前房分配比稳定，需在猴玻璃体/房水同步解剖数据中先验验证该比例系数。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -486,13 +558,13 @@
         "clinicalBurdenReducedZh": "精准优化 Phase 3 动态调距规则（Treat-and-Extend 决策树），避免过早拉长间隔造成复发或过严标准压低 Q16W 获批比例。",
         "dataInputsAndAssumptionsZh": "眼内 PK/PD 积液复发时间分布模型、Phase 2 纵向中心视网膜厚度（CST）与最佳矫正视力（BCVA）轨迹。",
         "ichM15CredibilityRiskZh": "中等风险：不同患者脉络膜新生血管病灶活性异质性极大，仿真须引入宽个体间持久性随机效应以贴近真实世界分布。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Serum free RET-800 falls below LLOQ by Week 4 after a 10 mg intravitreal injection. Provide direct mechanistic and ocular biomarker justification supporting Q16W maintenance dosing and confirm that bilateral same-day 10 mg administration does not cause clinically meaningful systemic VEGF suppression.",
         "reviewerConcernZh": "FDA 临床药理审评官核查两点核心：Q16W 持久性是否具备真实的眼内药理依据（而非靠频繁补救针），以及高摩尔剂量（尤其双眼合计 20 mg）有无系统抗 VEGF 血栓风险。",
         "rebuttalStrategyZh": "呈报双面实证：1）房水采样亚组（N=24）直接测得第 12–16 周眼内游离 RET-800 仍稳居靶点抑制 IC90 以上且房水游离 VEGF 持续深度压制 >85%，辅以玻璃体-房水房室模型阐明血浆第 4 周 BLQ 正是 FcRn-null 工程加速体循环清除的预期结果；2）全身早窗口（D1–D14）高灵敏 CTAD 血浆检测证实即使双眼同日注射 20 mg，系统游离 VEGF 瞬时降幅 <16% 且第 7 天恢复基线，APTC 动脉血栓率与对照组完全持平。",

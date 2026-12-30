@@ -142,14 +142,92 @@
     "simulatorTitleZh": "FIH 起始剂量三角互证引擎（FDA 2005 / ICH S9 STD10-HNSTD / MABEL）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现大鼠 1/10 STD10 与比格犬 1/6 HNSTD 的 3.7 倍种属冲突",
-        "instructionZh": "点击顶部「肿瘤 ICH S9」模式：① 先选「大鼠 (Km=6)」，将「动物 NOAEL / STD10 / HNSTD」滑至 60 mg/kg、预测人 CL = 18 L/hr、MW = 500 Da，读取「NOAEL MRSD / ICH S9」卡片中的 1/10 STD10 剂量（约 58 mg）；② 再切换至「比格犬 (Km=20)」，将滑块调至 HNSTD = 3.0 mg/kg，观察 ICH S9 推荐起始剂量骤降至 ~16 mg！",
-        "takeawayZh": "同一分子在大鼠与比格犬间因 Km 因子（6 vs 20）与物种毒性耐受迥异可产生近 4 倍起始剂量鸿沟；ICH S9 明确要求由更敏感的非啮齿类 1/6 HNSTD 主导定锚。"
+        "title": "实验 1 · 拆开啮齿类与非啮齿类的分母",
+        "instructionZh": "载入本案参数。确认「肿瘤 ICH S9」、大鼠和动物输入 60 mg/kg。本题只读 MRSD / ICH S9 卡片右值。把大鼠输入视作 STD10，记录 HED 和右值。改选「比格犬」，将动物输入改为 3 mg/kg，作为另一个假设的 HNSTD。重复读数并核对 HED 与右值的比。",
+        "takeawayZh": "两次同时改变了种属、毒性终点和输入量。约 3.6 倍差异不能单独归因于 Km，也不能把两种毒性终点当成同一个 NOAEL。",
+        "task": {
+          "id": "C81-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。确认「肿瘤 ICH S9」、大鼠和动物输入 60 mg/kg。本题只读 MRSD / ICH S9 卡片右值。",
+          "stepsZh": [
+            "把大鼠输入视作 STD10，记录 HED 和右值。",
+            "改选「比格犬」，将动物输入改为 3 mg/kg，作为另一个假设的 HNSTD。重复读数并核对 HED 与右值的比。"
+          ],
+          "checks": [
+            {
+              "labelZh": "大鼠换算 HED",
+              "value": 583.78,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "大鼠 ICH S9 右值",
+              "value": 58.378,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "犬换算 HED",
+              "value": 97.3,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "犬 ICH S9 右值",
+              "value": 16.216,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "两组除数分别为 10 和 6。",
+            "分别按 Km 6 和 20 做体表面积换算，最后再舍入。用右值比较，不能误读共享卡片上的 MRSD 左值。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比非肿瘤 1/10 NOAEL 过度保守陷阱与人/动物敏化比（fu/亲和力）影响",
-        "instructionZh": "保持「比格犬 (Km=20)」，将模式切回「非肿瘤小分子」、NOAEL 调至 1.0 mg/kg、安全系数 SF = 10×，观察推荐起始剂量骤降至 3.2 mg（距 45 mg PAD 超过 14 倍！）；随后切回「肿瘤 ICH S9」，将「人/动物靶点亲和力敏化比」从 1× 逐步上调至 4×，体会当人靶点或游离暴露显著高于毒理种属时为何必须进一步核验药理下限。",
-        "takeawayZh": "肿瘤 FIH 定标必须在「非肿瘤 1/10 NOAEL 的过度亚治疗浪费」与「忽略敏感种属 1/6 HNSTD 导致的 Clinical Hold」之间找到定量最优锚点。"
+        "title": "实验 2 · 哪条证据会随靶点敏化而变化？",
+        "instructionZh": "载入本案参数。保留肿瘤模式、大鼠 60 mg/kg、EC20 5 nM 和 CL 18 L/h。记录预设敏化比 1.5 的 MABEL 及 ICH S9 右值。改为敏化比 4，重复记录。查看课堂比较规则是否改变，并核对右值是否同步变化。",
+        "takeawayZh": "模型用倍数切换比较规则。不能把它当成 ICH S9 要求的敏化比阈值，也不能把亲和力比当作游离分数比。",
+        "task": {
+          "id": "C81-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留肿瘤模式、大鼠 60 mg/kg、EC20 5 nM 和 CL 18 L/h。",
+          "stepsZh": [
+            "记录预设敏化比 1.5 的 MABEL 及 ICH S9 右值。",
+            "改为敏化比 4，重复记录。查看课堂比较规则是否改变，并核对右值是否同步变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 1.5 的 MABEL",
+              "value": 0.6624,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "初始 ICH S9",
+              "value": 58.378,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 4 的 MABEL",
+              "value": 0.2484,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "改变后 ICH S9",
+              "value": 58.378,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "区分药理量降低与毒理换算不变。",
+            "本例中变动的是课堂规则选择，工具没有重新测量 STD10。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -184,7 +262,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ONC-811 肿瘤小分子 ICH S9：1/10 大鼠 STD10 (60 mg/kg) 起始定标",
-      "targetHintZh": "切换至 ONCOLOGY_ICH_S9 + RAT，核验 1/10 STD10 换算体表面积 HED 的精确起始剂量。",
+      "targetHintZh": "比较大鼠 STD10 与犬 HNSTD 在课堂模型中的体表面积换算，区分毒性终点及相应除数。",
       "params": {
         "modalityMode": "ONCOLOGY_ICH_S9",
         "toxSpecies": "RAT",
@@ -264,7 +342,7 @@
         "issueId": "C81-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH S9 指南（2010/2018 Q&A）及 FDA 肿瘤 IND 临床暂停统计分析（Manning & Saber, Regul Toxicol Pharmacol 2020, PMID 31678263）。",
         "titleZh": "啮齿类与非啮齿类敏感性分歧下 1/10 STD10 触发 IND Clinical Hold 风险",
         "titleEn": "Rodent vs Non-Rodent Sensitivity Conflict & IND Clinical Hold Risk",
@@ -460,7 +538,7 @@
         "clinicalBurdenReducedZh": "杜绝 IND Clinical Hold（节省 6 个月）并较非肿瘤 1/10 NOAEL 少做 3–4 个无效低剂量队列",
         "dataInputsAndAssumptionsZh": "核心工具：全生理 PBPK + 异速缩放与肝细胞 IVIVE；输入：大鼠 STD10、比格犬 HNSTD、各物种血浆 fu 及体外清除率，假设膜渗透与游离药物假说成立。",
         "ichM15CredibilityRiskZh": "属高监管影响（IND 起始剂量安全性定标）模型，须附带 CL 预测 2 倍敏感性区间与比格犬外部验证诊断图。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -482,7 +560,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your dog 28-day GLP toxicology study showed severe hemorrhagic enteropathy and Grade 4 neutropenia at 10 mg/kg/day with HNSTD at 3 mg/kg/day. Provide unbound exposure comparisons across rat, dog, and predicted human to justify that 15 mg QD has an adequate safety margin and explain your stopping criteria if human clearance is lower than predicted.",
         "reviewerConcernZh": "FDA 药理毒理与临床药理联合审评员紧盯非啮齿类重度胃肠/骨髓毒性在人体低清除率极端情景下的安全冗余。",
         "rebuttalStrategyZh": "呈递完整三物种游离 AUC/Cmax 对照表，证实 15 mg QD 在点估计下具有 9.2× 犬 HNSTD 游离安全边际，即便人体实际 CL/F 仅为预测值一半（最坏 2 倍偏差）仍保有 4.6× 充裕安全边际；并在方案明确写死：若 Cohort 1 实测暴露超预期 ≥2 倍，SRC 自动收窄爬坡步长并提前切入 3 例队列。",
@@ -490,7 +568,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Under the 2017 EMA FIH guideline, specify the quantitative exposure cap derived from nonclinical toxicity and clarify how real-time PK data from Cohort 1 will govern transition from accelerated titration to standard escalation cohorts.",
         "reviewerConcernZh": "EMA 极其重视 2017 FIH 指南核心要求——明确非临床暴露上限（Exposure Cap）及 PK 驱动的队列放行门控。",
         "rebuttalStrategyZh": "在方案与 IB 中显式设定初步游离暴露监控参考线（犬 HNSTD 游离 AUC = 0.92 µg·h/mL），并规定 Cohort 1–2 须在完成第 15 天稳态 PK 生物分析与 SRC 综合评估后方可放行下一剂量级；一旦出现 2 级药物相关毒性或预测下级暴露逼近参考线 50%，立即退出单人 ATD。",

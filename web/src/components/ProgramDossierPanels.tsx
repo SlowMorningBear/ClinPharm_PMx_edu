@@ -1,3 +1,4 @@
+import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useState } from 'react';
 import {
   AlertTriangle,
@@ -67,7 +68,7 @@ export const ProgramCascadeMap: React.FC<{
     dossier.lifecycleIssues[0]?.issueId ?? ''
   );
   const [provFilter, setProvFilter] = useState<
-    'ALL' | 'VERIFIED_REAL_WORLD_EVENT' | 'HIGH_PROBABILITY_DERIVED_SCENARIO'
+    'ALL' | 'TEACHING_ADAPTATION' | 'HIGH_PROBABILITY_DERIVED_SCENARIO'
   >('ALL');
 
   const filteredIssues = dossier.lifecycleIssues.filter(
@@ -78,10 +79,10 @@ export const ProgramCascadeMap: React.FC<{
     filteredIssues[0] ??
     dossier.lifecycleIssues[0];
 
-  const verifiedCount = dossier.lifecycleIssues.filter(
-    (i) => i.provenanceTag === 'VERIFIED_REAL_WORLD_EVENT'
+  const adaptedCount = dossier.lifecycleIssues.filter(
+    (i) => i.provenanceTag === 'TEACHING_ADAPTATION'
   ).length;
-  const derivedCount = dossier.lifecycleIssues.length - verifiedCount;
+  const derivedCount = dossier.lifecycleIssues.length - adaptedCount;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -90,11 +91,11 @@ export const ProgramCascadeMap: React.FC<{
           <div className="flex flex-wrap items-center gap-2">
             <GitBranch className="h-4 w-4 text-pharma-700" />
             <h2 className="text-base font-bold text-slate-900">
-              全生命周期级联问题图谱（同项目 {dossier.lifecycleIssues.length} 大真实/高概率并发议题）
+              全生命周期级联问题图谱（同项目 {dossier.lifecycleIssues.length} 项教学议题）
             </h2>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            真实药企临床药理项目从不只面对单一孤立问题——以下呈现该项目从 FIH 靶标、制剂转换、FDA Backfill 博弈到 MIDD 建模减免与全球申报的上下游连锁挑战，并严格区分<strong>真实已发生先例</strong>与<strong>高概率科学推演场景</strong>。
+            各阶段议题会相互影响。标为<strong>教学改写</strong>的内容以文献或历史案例为背景，标为<strong>假设推演</strong>的内容用于演练。两者都不能作为机构原话引用。
           </p>
         </div>
 
@@ -110,15 +111,15 @@ export const ProgramCascadeMap: React.FC<{
             全部 ({dossier.lifecycleIssues.length})
           </button>
           <button
-            onClick={() => setProvFilter('VERIFIED_REAL_WORLD_EVENT')}
+            onClick={() => setProvFilter('TEACHING_ADAPTATION')}
             className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-semibold transition ${
-              provFilter === 'VERIFIED_REAL_WORLD_EVENT'
+              provFilter === 'TEACHING_ADAPTATION'
                 ? 'bg-emerald-700 text-white'
                 : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
             }`}
           >
             <ShieldCheck className="h-3 w-3" />
-            真实已发生 ({verifiedCount})
+            教学改写 ({adaptedCount})
           </button>
           <button
             onClick={() => setProvFilter('HIGH_PROBABILITY_DERIVED_SCENARIO')}
@@ -129,7 +130,7 @@ export const ProgramCascadeMap: React.FC<{
             }`}
           >
             <Sparkles className="h-3 w-3" />
-            高概率推演 ({derivedCount})
+            假设推演 ({derivedCount})
           </button>
         </div>
       </div>
@@ -212,15 +213,15 @@ export const ProgramCascadeMap: React.FC<{
           {/* Provenance Basis Banner */}
           <div
             className={`mt-3 rounded-lg p-3 text-xs leading-relaxed ring-1 ${
-              activeIssue.provenanceTag === 'VERIFIED_REAL_WORLD_EVENT'
+              activeIssue.provenanceTag === 'TEACHING_ADAPTATION'
                 ? 'bg-emerald-50/70 text-emerald-950 ring-emerald-200'
                 : 'bg-amber-50/70 text-amber-950 ring-amber-200'
             }`}
           >
             <strong>
-              {activeIssue.provenanceTag === 'VERIFIED_REAL_WORLD_EVENT'
-                ? '真实案例溯源依据：'
-                : '高概率推演论证依据（非已公开历史事件）：'}
+              {activeIssue.provenanceTag === 'TEACHING_ADAPTATION'
+                ? '教学改写的背景资料　'
+                : '假设推演的背景资料　'}
             </strong>
             {activeIssue.provenanceBasisZh}
             <span className="ml-2 font-mono text-[11px] opacity-80">
@@ -296,6 +297,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
   selections: Record<string, string>;
   locked: Record<string, boolean>;
   onChooseOption: (issueId: string, optId: string) => void;
+  onRetryIssue: (issueId: string) => void;
   onLockIssue: (issueId: string) => void;
 }> = ({
   dossier,
@@ -305,11 +307,15 @@ export const MultiIssueDecisionWorkbench: React.FC<{
   locked,
   onChooseOption,
   onLockIssue,
+  onRetryIssue,
 }) => {
   const issue =
     dossier.lifecycleIssues.find((i) => i.issueId === activeIssueId) ??
     dossier.lifecycleIssues[0];
 
+  const orderedByIssue = React.useMemo(() => new Map(
+    dossier.lifecycleIssues.map(({ issueId, miniDecision }) => [issueId, shuffledOptions(miniDecision.options)])
+  ), [dossier]);
   const totalIssues = dossier.lifecycleIssues.length;
   const lockedCount = dossier.lifecycleIssues.filter((i) => locked[i.issueId]).length;
   const optimalCount = dossier.lifecycleIssues.filter((i) => {
@@ -329,11 +335,11 @@ export const MultiIssueDecisionWorkbench: React.FC<{
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-pharma-700" />
             <h2 className="text-base font-bold text-slate-900">
-              延伸演练：同项目全周期多议题盲审决策沙盘（{totalIssues} 轮真实/高概率挑战）
+              延伸演练：同项目全周期多议题盲审决策沙盘（{totalIssues} 轮练习）
             </h2>
           </div>
           <p className="mt-0.5 text-xs text-slate-500">
-            除主案例核心危机外，逐一攻克该项目在 FIH、制剂转换、FDA Backfill、MIDD 建模与全球申报中必然或高概率遭遇的衍生决策难题（全部盲审锁定后揭晓）。
+            除主案例核心危机外，逐一攻克该项目在 FIH、制剂转换、FDA Backfill、MIDD 建模与全球申报中可能遇到的衍生决策难题（全部盲审锁定后揭晓）。
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -386,7 +392,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
       </div>
 
       {/* Active Mini-Decision Panel */}
-      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+      <div id={'decision-' + issue.issueId} tabIndex={-1} className="scroll-mt-36 mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
@@ -410,9 +416,9 @@ export const MultiIssueDecisionWorkbench: React.FC<{
         </div>
 
         <div className="mt-3 grid gap-2.5">
-          {issue.miniDecision.options.map((opt) => {
+          {orderedByIssue.get(issue.issueId)?.map((opt) => {
             const selected = chosenId === opt.id;
-            const cleanLabel = opt.label.replace(/[（(]最优解[）)]/g, '').trim();
+            const cleanLabel = visibleOptionLabel(opt.label);
             const lockedStyle =
               opt.verdict === 'OPTIMAL'
                 ? 'border-emerald-400 bg-emerald-50/60'
@@ -465,11 +471,18 @@ export const MultiIssueDecisionWorkbench: React.FC<{
           })}
         </div>
 
+        {isLocked && (
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+            <button className="rounded-full border border-blue-300 px-4 py-2 font-bold text-blue-800"
+              onClick={() => onRetryIssue(issue.issueId)}>重新作答本议题</button>
+            <span>提交后更新最近成绩，保留首次结果。</span>
+          </div>
+        )}
         {!isLocked ? (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
             <span className="text-xs text-slate-600">
               {chosenOpt
-                ? `已暂选「${chosenOpt.label.slice(0, 34)}...」，点击右侧锁定并查看全选项深度评审。`
+                ? `已暂选「${visibleOptionLabel(chosenOpt.label).slice(0, 34)}...」，点击右侧锁定并查看全选项深度评审。`
                 : '请选择 1 个方案后锁定（提交前不剧透对错与推理）。'}
             </span>
             <button
@@ -582,10 +595,10 @@ export const RegulatoryPushbackQAPanel: React.FC<{
 }> = ({ dossier }) => {
   const [openIdx, setOpenIdx] = useState<number>(0);
 
-  const verifiedIssues = dossier.lifecycleIssues.filter(
-    (i) => i.provenanceTag === 'VERIFIED_REAL_WORLD_EVENT'
+  const adaptedIssues = dossier.lifecycleIssues.filter(
+    (i) => i.provenanceTag === 'TEACHING_ADAPTATION'
   ).length;
-  const derivedIssues = dossier.lifecycleIssues.length - verifiedIssues;
+  const derivedIssues = dossier.lifecycleIssues.length - adaptedIssues;
 
   return (
     <div className="space-y-4">
@@ -594,15 +607,15 @@ export const RegulatoryPushbackQAPanel: React.FC<{
           <div className="flex items-center gap-2">
             <MessageSquareWarning className="h-4 w-4 text-rose-600" />
             <h3 className="text-sm font-bold text-slate-900">
-              FDA / EMA / PMDA 高频监管质疑与攻防应答剧本（Pushback & Rebuttal Playbook）
+              模拟监管问答与应对策略（教学剧本）
             </h3>
           </div>
           <div className="flex items-center gap-1.5 text-[11px]">
             <span className="rounded bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800 ring-1 ring-emerald-200">
-              本案议题：{verifiedIssues} 项真实先例
+              本案议题：{adaptedIssues} 项教学改写
             </span>
             <span className="rounded bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 ring-1 ring-amber-200">
-              {derivedIssues} 项高概率推演
+              {derivedIssues} 项假设推演
             </span>
           </div>
         </div>

@@ -142,14 +142,74 @@
     "simulatorTitleZh": "免疫激动双抗 MABEL vs NOAEL、三聚体钩状效应与阶梯给药（SUD）IL-6 削峰引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：Part A 直观对比「脱掩蔽活性体 MABEL（~9 µg）」与「食蟹猴 NOAEL MRSD（数千 µg）」的百倍鸿沟",
-        "instructionZh": "在 Part A（MABEL vs NOAEL & 三聚体钩状效应）中：保持「体外 MABEL EC10 = 0.02 nM」、「分子量 MW = 155 kDa」、「食蟹猴 GLP NOAEL = 3.0 mg/kg」，紧盯上方卡片——MABEL FIH 起始剂量仅约 9 µg，而食蟹猴 NOAEL MRSD 高达 5,800 µg（差距超 600 倍！）；再拖动「肿瘤靶点 Kd」与「CD3/T 细胞 Kd」观察下方免疫突触三聚体钟形曲线峰值位置。",
-        "takeawayZh": "若盲套食蟹猴毒理给药 3,000 µg，外周 5% 泄漏即令循环活性体直逼三聚体钟形峰值区引发致命 CRS；必须以脱掩蔽泄漏校正 MABEL（9 µg ÷ 0.06 ≈ 150 µg）精准锁死安全入口！"
+        "title": "实验 1 · 模型是否区分两种分子形态？",
+        "instructionZh": "核对前两张卡的质量单位。先按原单位求两者之差，再以较小值为分母求两者的倍数。检查页面有无独立的总量与活性体时间序列。用原单位差额除以较小值，核对它与两者倍数之差。",
+        "takeawayZh": "这是通用模型的量纲审阅，不能由此推断分子活化程度或给药起点。",
+        "task": {
+          "id": "C84-E1",
+          "simulatorType": "tce_mabel_sud",
+          "startZh": "载入本案参数，进入 Part A，保持本案预设。只核对字段和量纲。",
+          "stepsZh": [
+            "核对前两张卡的质量单位。先按原单位求两者之差，再以较小值为分母求两者的倍数。",
+            "检查页面有无独立的总量与活性体时间序列。用原单位差额除以较小值，核对它与两者倍数之差。"
+          ],
+          "checks": [
+            {
+              "labelZh": "较大值除以较小值",
+              "value": 975.5,
+              "tolerance": 0.1,
+              "unit": "×"
+            },
+            {
+              "labelZh": "差额除以较小值",
+              "value": 974.5,
+              "tolerance": 0.1,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "区分比值 r 和相对差值 r − 1。使用舍入前后读数可有少量差异。",
+            "页面未单独模拟掩蔽与脱掩蔽过程，不能把换算差异解释为两种形态的选择性。"
+          ]
+        }
       },
       {
-        "title": "实验 2：Part B 演练阶梯给药（Step-Up Dosing, SUD）如何把高剂量爬坡中的首剂 IL-6 细胞因子风暴削峰 >60%",
-        "instructionZh": "切换至顶部「Part B: Step-Up Dosing (SUD) IL-6 削峰模拟」标签：对比直接单次冲击目标剂量（如 10 mg）与采用「Step 1（Day 1 低启量）-> Step 2（Day 4 过渡量）-> Target（Day 8 目标量）」两步阶梯给药后，IL-6 峰值曲线如何通过首剂脱敏显著削峰并压低 Grade ≥3 CRS 风险！",
-        "takeawayZh": "即便掩蔽双抗在低微克段无明显 CRS，进入高毫克活性区后受外周脱掩蔽累积与瘤内强激动驱动仍可能出现 CRS 峰值；在方案中预置 SUD 阶梯给药与皮下缓释转换是实现安全达峰的必杀技。"
+        "title": "实验 2 · 第 21 天读数能否说明整个周期？",
+        "instructionZh": "在 Day 21 卡区分主值与对照值，依次记录两项浓度。主值减去对照值，检查差值的符号，再与 IL-6 峰值变化方向比较。",
+        "takeawayZh": "不要把一个演示窗口内的浓度差或峰值差当作临床风险预测。",
+        "task": {
+          "id": "C84-E2",
+          "simulatorType": "tce_mabel_sud",
+          "startZh": "载入本案参数，打开 Part B，沿用独立的默认演示，不修改曲线。",
+          "stepsZh": [
+            "在 Day 21 卡区分主值与对照值，依次记录两项浓度。",
+            "主值减去对照值，检查差值的符号，再与 IL-6 峰值变化方向比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "第 21 天主值",
+              "value": 9.674,
+              "tolerance": 0.0005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "第 21 天对照值",
+              "value": 8.547,
+              "tolerance": 0.0005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "两者之差",
+              "value": 1.127,
+              "tolerance": 0.001,
+              "unit": "nM"
+            }
+          ],
+          "rubricZh": [
+            "主值高于对照，而峰值指标下降，说明时点和终点均不同。",
+            "单个时点不足以证明周期稳态或累计暴露相同。Part B 未自动继承分子活化模型。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -267,7 +327,7 @@
         "issueId": "C84-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 TGN1412 CD28 悲剧（Suntharalingam NEJM 2006, PMID 16908486）及后续发现常规静置 PBMC 漏检 CD28 激动的免疫毒理教训。",
         "titleZh": "常规新鲜 PBMC 液相测定漏检 CD28 共刺激超激动，高密度预孵育（RESTORE）测定令 EC10 骤降 5 倍！",
         "titleEn": "Standard Aqueous PBMC Assay Misses CD28 Superagonism; High-Density Preculture Drops EC10 5-Fold",
@@ -315,7 +375,7 @@
         "issueId": "C84-ISS-2",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于已上市 CD3 双抗（Tarlatamab P02、Teclistamab P03）与 CD28 共刺激双抗临床爬坡中 2 级 CRS 削峰实践。",
         "titleZh": "单药爬坡至 6 mg 出现 2 例 2 级 CRS 伴 IL-6 峰值 850 pg/mL，如何安全跨越至 20 mg 肿瘤有效窗？",
         "titleEn": "Grade 2 CRS & IL-6 Surge (850 pg/mL) at 6 mg Blocks Direct Escalation to 20 mg Active Window",
@@ -363,7 +423,7 @@
         "issueId": "C84-ISS-3",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 CD28 共刺激双抗联合抗 PD-1 在实体瘤早期临床中协同诱发重度 CRS 与免疫相关不良事件（irAE）的真实前沿教训（Lotze/Skokos, Nat Rev Immunol 2024, PMID 39054343）。",
         "titleZh": "启动「PRO-844 + 抗 PD-1」联合扩展臂时，CD28 共刺激与 PD-1 解除刹车产生剧烈协同 CRS 放大",
         "titleEn": "Combining Masked CD28 Bispecific with Anti-PD-1 Triggers Synergistic CRS & irAE Amplification",
@@ -463,7 +523,7 @@
         "clinicalBurdenReducedZh": "比裸双抗高 16 倍合法起步（省 4 个微克队列）同时杜绝 3 mg 引发的 FDA Clinical Hold",
         "dataInputsAndAssumptionsZh": "核心工具：掩蔽前药-脱掩蔽活性体串联 PK + 免疫突触三聚体与高密度 PBMC 细胞因子模型；输入：M_mask=100、f_leak=5%、EC10=0.02 nM。",
         "ichM15CredibilityRiskZh": "属极高安全影响模型（高风险免疫激动剂 FIH 起始剂量），须提交完整泄漏敏感性分析与全套人 PBMC 供体原始曲线。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -471,7 +531,7 @@
         "clinicalBurdenReducedZh": "零修订延迟直接激活最优 SUD 跨越 CRS 瓶颈，免除多组盲试探索",
         "dataInputsAndAssumptionsZh": "核心工具：半机制 T 细胞首剂脱敏与 IL-6 动力学模型；输入：0.15–6 mg 实测双态 PK 与 2/6/24/48h IL-6 序列数据。",
         "ichM15CredibilityRiskZh": "属高安全决策辅助模型，须以 Cohort 1–5 实测 IL-6 曲线完成外部校验并经 SRC 审核放行。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -485,7 +545,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your construct incorporates a CD28 co-stimulatory domain and relies on protease unmasking. Justify why 150 ug IV is safe under worst-case peripheral unmasking, demonstrate that your in vitro cytokine release assays capture CD28 superagonist risk, and confirm how ex vivo cleavage will be prevented during clinical bioanalysis.",
         "reviewerConcernZh": "FDA 审评员直击三大生死点：外周脱掩蔽最坏情形、TGN1412 级 CD28 体外测定的灵敏度、以及采血过程防离体裂解的真实性。",
         "rebuttalStrategyZh": "逐一闭环回应：① 提交泄漏校正 MABEL 计算证明即便 5% 外周泄漏 + 1% 完整态残留，150 µg 总等效活性浓度（0.019 nM）仍严格低于最灵敏高密度预孵育（RESTORE）人 PBMC 细胞因子 EC10（0.02 nM）；② 附上 10 例供体高密度预孵育及弱 TCR 共刺激全套细胞因子曲线；③ 展示预装蛋白酶抑制剂鸡尾酒冰浴采血管的 4 小时零离体裂解验证数据。",
@@ -493,7 +553,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Under the 2017 EMA FIH guideline for high-risk agonistic biologics, specify sentinel dosing intervals, hospital observation duration, and real-time biomarker stopping rules before escalating to the next cohort.",
         "reviewerConcernZh": "EMA 对含 CD28/CD3 激动机制的新型分子严格执行 2017 FIH 指南最高安全监护清单。",
         "rebuttalStrategyZh": "明确首例患者强制 48 小时住院监护（配备 ICU 与即刻可用托珠单抗）、与同组第 2 例至少间隔 72 小时完成全套细胞因子/安全核查，并在方案中量化规定 IL-6 > 500 pg/mL 或任意 ≥2 级 CRS 自动触发 SUD 降峰与 SRC 临时审核。",

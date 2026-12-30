@@ -150,14 +150,80 @@
     "simulatorTitleZh": "可溶性靶点 TMDD 结合平衡、药物耗竭与 >95% 游离靶点压制定标引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比低剂量（40 mg）与中高剂量（160–320 mg）下谷值靶点结合率（压制率）跃迁",
-        "instructionZh": "将「抗原沉没容量 Vmax」调至较低可溶性靶点本底（如 4–6 mg/d）、「准稳态常数 Kss」设为 0.5 μg/mL（高亲和力），分别将「IV Q2W 剂量」设定为 40 mg、120 mg 与 320 mg：观察红线（药物浓度）在高亲和力低容量可溶性靶点下的维持轨迹，以及「谷值靶点占有率（等价于游离靶点压制比例）」如何跨越 95% 目标线！",
-        "takeawayZh": "游离靶点压制比例 = 1 - Free/Baseline ≈ C_free / (KD + C_free)；只要游离抗体浓度维持在 20× KD 以上，体内真实游离靶点即被稳稳压制 >95%，而与此同时总靶点（游离 + 复合物）却因复合物半衰期延长百倍而暴涨至平台——这正是「总靶点越高、结合越牢」的反直觉数学真理！"
+        "title": "实验 1 · 从浓度与结合常数核对占有率",
+        "instructionZh": "先读本案 300 mg 的 Day 14 谷浓度和谷值占有率。把「IV Q2W 剂量」改到 40 mg，读表观总清除率，用它解释低输入下线性外推为何失效。",
+        "takeawayZh": "低输入时饱和清除的贡献很大。卡片给出模型结合比例，未分别报告总靶浓度与游离靶浓度。总靶增加也可能来自结合态积累，不能据此断言游离靶升高。",
+        "task": {
+          "id": "C92-E1",
+          "simulatorType": "tmdd_qss_sink",
+          "startZh": "载入本案参数，保留 Kss 1.2 μg/mL、Vmax 14 mg/d。",
+          "stepsZh": [
+            "先读本案 300 mg 的 Day 14 谷浓度和谷值占有率。",
+            "把「IV Q2W 剂量」改到 40 mg，读表观总清除率，用它解释低输入下线性外推为何失效。"
+          ],
+          "checks": [
+            {
+              "labelZh": "300mg谷浓度",
+              "value": 5.27,
+              "tolerance": 0.005,
+              "unit": "μg/mL"
+            },
+            {
+              "labelZh": "300mg谷值占有率",
+              "value": 81.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "40mg总清除率",
+              "value": 11.87,
+              "tolerance": 0.005,
+              "unit": "L/d"
+            }
+          ],
+          "rubricZh": [
+            "用 100 × 5.27/(1.2+5.27) 复核数量级。",
+            "说明 11.87 L/d 与线性本底 0.20 L/d 的差距。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟炎症患者靶点高分泌（Vmax 增至 18–26 mg/d）与组织低分配时的剂量需求跃升",
-        "instructionZh": "将「抗原沉没容量 Vmax」拉高至 20 mg/d（模拟炎症病灶局部靶细胞因子高合成分泌，或补体 C5 等高丰度可溶性靶点）并将「Kss」调至 2.5 μg/mL（模拟组织内表观结合阈值升高），观察原先在健康人轻松达标的 120 mg 瞬间跌落至 <75% 压制，必须提量至 400–600 mg 才能守住 >95% 谷值靶点压制！",
-        "takeawayZh": "证明为何不能仅凭健康人外周血 30 mg 达 99% 压制就停止 FIH 爬坡——一旦步入高分泌或高丰度可溶性靶点病灶，必须预留足够高的临床剂量安全窗！"
+        "title": "实验 2 · 谷浓度升高时占有率一定升高吗？",
+        "instructionZh": "记录起始占有率。仅将 Kss 改到 2.4 μg/mL，对比 Day 14 谷浓度与占有率。保持新 Kss，将 Vmax 改到 24 mg/d，再读占有率。",
+        "takeawayZh": "Kss 同时出现在清除和占有率公式中。第二步的浓度显示为零仍可对应微小占有率，因为卡片分别舍入。",
+        "task": {
+          "id": "C92-E2",
+          "simulatorType": "tmdd_qss_sink",
+          "startZh": "载入本案参数，确认 300 mg，Vmax 14 mg/d、Kss 1.2 μg/mL。",
+          "stepsZh": [
+            "记录起始占有率。仅将 Kss 改到 2.4 μg/mL，对比 Day 14 谷浓度与占有率。",
+            "保持新 Kss，将 Vmax 改到 24 mg/d，再读占有率。"
+          ],
+          "checks": [
+            {
+              "labelZh": "新Kss下谷浓度",
+              "value": 6.67,
+              "tolerance": 0.005,
+              "unit": "μg/mL"
+            },
+            {
+              "labelZh": "新Kss下占有率",
+              "value": 73.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "再增大容量后的占有率",
+              "value": 0.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "找出浓度由 5.27 增至 6.67 而占有率从 81.5% 下降的反例。",
+            "区分 Kss 与组织分配系数，页面没有组织分配控件。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -269,7 +335,7 @@
         "issueId": "C92-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自可溶性靶点单抗生物分析中「非药物耐受总靶点检测（空间位阻干扰）」导致高剂量组表观总靶点反常回落的真实 ICH M10 实践（Zheng et al., J Clin Pharmacol 2015, PMID 25707966）。",
         "titleZh": "商业总细胞因子试剂盒竟与 SOL-920 竞争表位：高剂量下测出「总靶点虚假下降」扭曲体内 KD 估计",
         "titleEn": "Commercial Total Cytokine Kit Competing With SOL-920 Epitope Causing False Total-Target Drop",
@@ -317,7 +383,7 @@
         "issueId": "C92-ISS-2",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Canakinumab（抗 IL-1β，Chakraborty et al. 2013）与高丰度补体 C5 单抗在患者高靶点负荷下出现「反常非线性靶点饱和回流（Target-Mediated Drug Depletion）」的真实药理机制。",
         "titleZh": "当患者基线可溶性靶点比健康人高 20 倍（高负荷炎症风暴或补体 C5）：自由药物反被可溶性靶点「反杀」消耗！",
         "titleEn": "20-Fold Elevated Soluble Target in Active Disease Patients Causing Stoichiometric Drug Depletion",
@@ -465,7 +531,7 @@
         "clinicalBurdenReducedZh": "48 小时内紧急挽救 FIH 免于错误停试，并避免被失真稀释游离 ELISA 误导暴涨 10 倍剂量",
         "dataInputsAndAssumptionsZh": "核心输入：实测游离 SOL-920 PK、验证药物耐受（非竞争表位）总靶点纵向曲线及体外 SPR KD；通过 QSS-TMDD 联合拟合在体 KD_in vivo 并计算 R_free(t)。",
         "ichM15CredibilityRiskZh": "属高监管影响（替代稀释游离 ELISA 作为核心靶点结合证据），须提供总靶点高药浓回收校验（85%–115%）与下游功能 PD（hsCRP）正交验证。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -481,13 +547,13 @@
         "clinicalBurdenReducedZh": "消除 DMC 焦虑，避免临床方案强加无意义半年渐进减量停药期（Tapering）",
         "dataInputsAndAssumptionsZh": "核心输入：全动力学可溶性靶点 TMDD ODE（k_deg = 8.3 d⁻¹ vs k_el,RC = 0.035 d⁻¹），运行 120 天停药洗脱模拟并附反馈上调敏感性分析。",
         "ichM15CredibilityRiskZh": "属中等监管影响，配合 FIH/Phase 1b 8–12 周洗脱期下游炎症指标实测即可形成闭环。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Because you discontinued the direct free-cytokine ELISA due to ex vivo dissociation, justify the credibility of your model-derived in vivo free-target suppression estimates and demonstrate how your total-target assay maintains accuracy in the presence of up to 200 ug/mL SOL-920.",
         "reviewerConcernZh": "FDA 核查用模型反推替代直接测定游离靶点时的 ICH M10/M15 可信度，以及高药浓下总靶点法的无偏回收精度。",
         "rebuttalStrategyZh": "递交三层闭环验证：① 按 ICH M10 呈递非竞争总靶点法在 0–200 μg/mL SOL-920 加标下的全浓度回收数据（92%–106%）及与免疫亲和 LC-MS/MS 正交比对；② 展示 FIH 多剂量（10–300 mg）游离药 + 总靶点 TMDD VPC 完美吻合，反推在体 KD（34 pM）与体外 SPR（30 pM）高度一致；③ 叠加下游独立临床功能标志物（hsCRP 与炎症转录组特征）剂量依赖性深度下降作为实证互证。",
@@ -512,7 +578,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "SOL920-101: First-in-Human Soluble-Target TMDD-Guided SAD/MAD Study with Drug-Tolerant Total Target & Tissue Suppression Calibration",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估 SOL-920 的安全性与线性/靶点介导 PK，利用游离药 + 高耐药总靶点 TMDD 模型精确标定在体 KD 及游离靶点压制曲线，并确立在炎症病灶实现 ≥95% 游离靶点压制的 Phase 2b 剂量梯度。",
       "designSummaryZh": "两部分无缝设计：Part A（健康人 SAD：10 → 30 → 100 → 300 mg IV 及 300 mg SC）；Part B（中重度炎症患者 MAD：50、150、300 mg Q4W × 3 剂，直接验证高靶点合成负荷下的摩尔化学计量防反弹与下游炎症 PD 压制）。",
       "cohortsAndSampleSizeZh": "Part A 5 个队列共 40 例（每组 6 活性药 + 2 安慰剂）；Part B 患者 3 个剂量组共 36 例（每组 9 活性药 + 3 安慰剂）。",

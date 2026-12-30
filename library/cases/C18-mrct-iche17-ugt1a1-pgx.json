@@ -135,14 +135,80 @@
     "simulatorTitleZh": "ADC 游离载荷 UGT1A1 弱代谢清除下降（1.6× 暴露）与血液毒性定量模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化 UGT1A1*28/*28 或 *6/*6 纯合子对游离载荷暴露的放大效应",
-        "instructionZh": "将载荷代谢抑制/基因弱代谢因子调高（模拟 UGT1A1 清除率下降 ~38–40%，对应游离载荷 AUC 升高 ~1.6×），观察 Intact ADC 曲线几乎不变，但 Free Payload AUC 显著抬升并直接推高毒性风险！",
-        "takeawayZh": "UGT1A1 基因多态性只作用于裂解后的小分子载荷（如 SN-38），几乎不改变大分子 Intact ADC PK——这正是 FDA 2024 ADC 指南强调必须独立检测游离载荷 PK 的核心原因！"
+        "title": "实验 1 · 暴露倍率能识别遗传背景吗？",
+        "instructionZh": "读取原始倍率 1.8 的 C3 AUC，再将倍率设为 1 读参考值。用两张卡的面积计算原始与参考之比，保留三位小数。",
+        "takeawayZh": "同一个暴露倍数可以来自不同假设。该滑块不能识别遗传背景，也不能估算某族群的发生率。",
+        "task": {
+          "id": "C18-E1",
+          "simulatorType": "adc_multianalyte",
+          "startZh": "载入本案参数，保持 6.0 mg/kg 虚构预设，DDI 滑块只用作倍数代理。",
+          "stepsZh": [
+            "读取原始倍率 1.8 的 C3 AUC，再将倍率设为 1 读参考值。",
+            "用两张卡的面积计算原始与参考之比，保留三位小数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原始面积",
+              "value": 35.61,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "参考面积",
+              "value": 19.77,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "面积比",
+              "value": 1.801,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "写明分子为 1.8 倍情景。",
+            "检查页面没有 UGT1A1 基因型或族群变量。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比盲目全体亚洲减量 20% vs 精准仅对出现毒性/弱代谢患者减量",
-        "instructionZh": "将给药剂量整体下调 20%，观察正常代谢型患者（占比 >80%）的 Intact ADC 与载荷暴露同步大幅下跌；恢复标准 100% 起始剂量并配合临床减量规则，体会精准医疗与群体安全的最优平衡。",
-        "takeawayZh": "切勿因为 10–15% 基因弱代谢亚群的高毒性，就牺牲 85% 正常代谢患者的标准有效起始剂量！"
+        "title": "实验 2 · 共同缩放能消除组间差异吗？",
+        "instructionZh": "两组指数都乘以 0.8，记录各自的新指数。比较缩放前后的高组与低组之比。再回看预设中完整 ADC 与载荷的量纲。",
+        "takeawayZh": "统一缩放保留原有相对差异。例题没有族群构成、疗效或不良事件数据，不能导出分层用药策略。",
+        "task": {
+          "id": "C18-E2",
+          "simulatorType": "adc_multianalyte",
+          "startZh": "载入本案参数，独立手算两个虚构组的暴露指数 100、180。界面没有人群混合比例。",
+          "stepsZh": [
+            "两组指数都乘以 0.8，记录各自的新指数。",
+            "比较缩放前后的高组与低组之比。再回看预设中完整 ADC 与载荷的量纲。"
+          ],
+          "checks": [
+            {
+              "labelZh": "低组新指数",
+              "value": 80,
+              "tolerance": 0,
+              "unit": "指数单位"
+            },
+            {
+              "labelZh": "高组新指数",
+              "value": 144,
+              "tolerance": 0,
+              "unit": "指数单位"
+            },
+            {
+              "labelZh": "缩放后组间比",
+              "value": 1.8,
+              "tolerance": 0.005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "指出两组的绝对差由 80 变为 64，比例仍为 1.8。",
+            "不能用共同缩放后的均值推断高暴露个体比例。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -273,7 +339,7 @@
         "issueId": "C18-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Trodelvy（sacituzumab govitecan-hziy，BLA 761115，2020 年获批）在 FDA USPI Section 5/12.5 中披露 UGT1A1*28 纯合子重度中性粒细胞减少与发热性中性粒细胞减少显著升高；EMA SmPC 及亚洲区域标签进一步纳入东亚高发的 UGT1A1*6 等位基因风险警示。",
         "titleZh": "东亚 UGT1A1*6 盲区引爆区域毒性失衡：MRCT 锁定前的全球基因型面板纠偏",
         "titleEn": "Closing the East Asian UGT1A1*6 Genotyping Blind Spot Before Global Phase 3 MRCT Lock",
@@ -420,7 +486,7 @@
         "issueId": "C18-ISS-4",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH E17（2018 年 FDA 终稿）多区域一致性原则与 Trodelvy 在美（FDA USPI 重点提示 *28/*28 但不强制给药前检测）与欧/亚（EMA SmPC 同步列明 *28 与 *6 风险警示）真实区域监管实践的综合提炼。",
         "titleZh": "FDA vs PMDA/NMPA 同步申报：是否将 UGT1A1 基因检测写入强制伴随诊断（CDx）？",
         "titleEn": "Global Filing Alignment: Mandatory Pre-Treatment UGT1A1 CDx vs Close Monitoring Label",
@@ -473,7 +539,7 @@
         "clinicalBurdenReducedZh": "免除在亚洲另行开展独立剂量探索桥接研究，保住 ICH E17 全球统一剂量 MRCT 池化效力。",
         "dataInputsAndAssumptionsZh": "跨区域 Phase 1–3 双分析物（完整 ADC + 游离载荷）PK 与全量 UGT1A1*28/*6 基因型；假设连接子体外采血防裂解 SOP 执行一致。",
         "ichM15CredibilityRiskZh": "高决策后果 COU：需验证低频双等位弱代谢（*6/*6、*28/*6）参数估计精度（RSE <25%）及残差无区域系统性偏移。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -497,13 +563,13 @@
         "clinicalBurdenReducedZh": "支撑四局审评谈判中保留全球统一 10 mg/kg 起始方案，避免被迫补做基因型分层剂量优化 PMR。",
         "dataInputsAndAssumptionsZh": "Phase 3 全人群时间-事件 PFS/OS 及按周期暴露指标（校正基线体能、肝转移与白蛋白混杂）。",
         "ichM15CredibilityRiskZh": "剂量减量本身与早期毒性发生相关（时间依赖混杂），须采用边缘结构模型或首周期暴露指标防反向因果偏差。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the ~1.6–1.8-fold higher free payload exposure and doubled rate of febrile neutropenia in UGT1A1 poor metabolizers (*28/*28, *6/*6, *28/*6), justify why your proposed USPI recommends close monitoring rather than mandatory pre-treatment UGT1A1 genotyping and a reduced starting dose of 7.5 mg/kg.",
         "reviewerConcernZh": "FDA 需权衡两难风险：若不强制减量，弱代谢患者首周期重度骨髓抑制风险高；但若仓促强制起始减量又缺乏随机疗效数据，可能导致抗肿瘤活性折损。",
         "rebuttalStrategyZh": "展示 Phase 3 实证数据：在实施统一初级预防 G-CSF 及既定剂量暂停/减量规则后，UGT1A1 弱代谢组的致死性感染率与野生型持平，且首周期接受 10 mg/kg 起始后的相对剂量强度与中位 PFS 显著优于模拟的 7.5 mg/kg 直接起始曲线；同时承诺在 USPI Section 5 与 12.5 显著位置披露 *28 与 *6 的完整风险表。",
@@ -511,7 +577,7 @@
       },
       {
         "agency": "PMDA (Japan)",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In East Asian populations, UGT1A1*6 is as clinically impactful as UGT1A1*28, and compound heterozygotes (*28/*6) carry equivalent risk to homozygotes. Please present Japan-specific PK and safety outcomes stratified by combined *28/*6 genotypes and clarify your risk-minimization guidance for Japanese oncologists.",
         "reviewerConcernZh": "PMDA 高度警惕欧美申办方照搬仅含 *28 的西方标签，忽视日本患者中高频出现的 *6/*6 与 *28/*6 复合杂合风险。",
         "rebuttalStrategyZh": "提交覆盖全体日本与东亚 MRCT 患者的 *28/*6 联合基因型分层 PK（游离载荷 AUC 比值）与 ANC/腹泻安全表，明确证明校正 *28/*6 后日本与欧美暴露及疗效 HR（0.69 vs 0.71）完全一致，并在日本附件（J-PI）中明确将 *6/*6 与 *28/*6 并列纳入高危监测与预防性 G-CSF 提示。",

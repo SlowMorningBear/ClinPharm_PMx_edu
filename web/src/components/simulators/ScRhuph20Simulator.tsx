@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -35,7 +36,7 @@ export const ScRhuph20Simulator: React.FC = () => {
           肿瘤单抗 rHuPH20 大体积皮下桥接（CheckMate-67T / IMscin001 模式）：验证双主要 PK 非劣效（90% CI 下限 ≥ 0.80）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_SC)}
+          onClick={() => setInp(preset.merge(DEFAULT_SC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -51,46 +52,31 @@ export const ScRhuph20Simulator: React.FC = () => {
           <Slider
             label="SC rHuPH20 固定剂量 (Q4W)"
             value={inp.scDose_mg}
-            min={480}
-            max={1800}
-            step={60}
-            unit="mg"
+            {...sliderDomains.sc_rhuph20_ni_bridge.scDose_mg}
             onChange={(v) => setInp((p) => ({ ...p, scDose_mg: v }))}
           />
           <Slider
             label="皮下绝对生物利用度 (F_sc)"
             value={inp.scBioavailability}
-            min={0.45}
-            max={0.85}
-            step={0.02}
-            unit=""
+            {...sliderDomains.sc_rhuph20_ni_bridge.scBioavailability}
             onChange={(v) => setInp((p) => ({ ...p, scBioavailability: v }))}
           />
           <Slider
             label="IV 参比等效 4 周剂量"
             value={inp.ivRefDose_mg}
-            min={360}
-            max={1200}
-            step={60}
-            unit="mg"
+            {...sliderDomains.sc_rhuph20_ni_bridge.ivRefDose_mg}
             onChange={(v) => setInp((p) => ({ ...p, ivRefDose_mg: v }))}
           />
           <Slider
             label="每组随机样本量 (N / arm)"
             value={inp.sampleSizePerArm}
-            min={40}
-            max={300}
-            step={10}
-            unit="例"
+            {...sliderDomains.sc_rhuph20_ni_bridge.sampleSizePerArm}
             onChange={(v) => setInp((p) => ({ ...p, sampleSizePerArm: v }))}
           />
           <Slider
             label="群体暴露变异度 (CV%)"
             value={inp.pkCvPct}
-            min={25}
-            max={65}
-            step={5}
-            unit="%"
+            {...sliderDomains.sc_rhuph20_ni_bridge.pkCvPct}
             onChange={(v) => setInp((p) => ({ ...p, pkCvPct: v }))}
           />
         </div>

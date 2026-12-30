@@ -1,3 +1,4 @@
+import { presetSchemas } from './presetParameters';
 import { z } from 'zod';
 
 export const VerificationStatusSchema = z.enum(['DRAFT', 'PENDING_AUDIT', 'VERIFIED']);
@@ -104,6 +105,7 @@ export const CitationSchema = z.object({
   sourceType: z.enum([
     'FDA_GUIDANCE',
     'ICH_GUIDELINE',
+    'EMA_GUIDELINE',
     'FDA_REVIEW',
     'USPI_LABEL',
     'PEER_REVIEWED',
@@ -210,7 +212,7 @@ export const CodeSnippetSchema = z.object({
 });
 
 export const IssueProvenanceSchema = z.enum([
-  'VERIFIED_REAL_WORLD_EVENT',
+  'TEACHING_ADAPTATION',
   'HIGH_PROBABILITY_DERIVED_SCENARIO',
 ]);
 export type IssueProvenance = z.infer<typeof IssueProvenanceSchema>;
@@ -320,6 +322,22 @@ export const ProgramDossierSchema = z.object({
 });
 export type ProgramDossier = z.infer<typeof ProgramDossierSchema>;
 
+const nonBlank = z.string().trim().min(1);
+export const GuidedTaskSchema = z.strictObject({
+  id: z.string().regex(/^C\d{2,3}-E[1-9]\d*$/),
+  simulatorType: SimulatorTypeSchema,
+  startZh: nonBlank,
+  stepsZh: z.array(nonBlank).min(2),
+  checks: z.array(z.strictObject({
+    labelZh: nonBlank,
+    value: z.number().finite(),
+    tolerance: z.number().finite().nonnegative(),
+    unit: nonBlank,
+  })),
+  rubricZh: z.array(nonBlank).min(1),
+});
+export type GuidedTask = z.infer<typeof GuidedTaskSchema>;
+
 export const CaseModuleSchema = z.object({
   id: z.string().regex(/^C\d{2,3}$/),
   order: z.number().int().min(1),
@@ -373,7 +391,7 @@ export const CaseModuleSchema = z.object({
       .object({
         labelZh: z.string().min(4),
         targetHintZh: z.string().min(6).optional(),
-        params: z.record(z.union([z.number(), z.string(), z.boolean()])),
+        params: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
       })
       .optional(),
     guidedExperimentsZh: z
@@ -382,11 +400,24 @@ export const CaseModuleSchema = z.object({
           title: z.string(),
           instructionZh: z.string(),
           takeawayZh: z.string(),
+          task: GuidedTaskSchema,
         })
       )
       .min(2),
     formulas: z.array(FormulaBlockSchema).min(1),
     codeSnippets: z.array(CodeSnippetSchema).min(1),
+  }).superRefine(({ simulatorType, simulatorPreset }, ctx) => {
+    if (!simulatorPreset) return;
+    const result = presetSchemas[simulatorType].safeParse(simulatorPreset.params);
+    if (!result.success) {
+      for (const issue of result.error.issues) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['simulatorPreset', 'params', ...issue.path],
+          message: `${simulatorType}: ${issue.message}`,
+        });
+      }
+    }
   }),
 
   // Act 4: Regulatory Precedent & Resolution
@@ -433,6 +464,17 @@ export const CaseModuleSchema = z.object({
   citations: z.array(CitationSchema).min(2),
   verificationStatus: VerificationStatusSchema,
   lastVerified: z.string(),
+}).superRefine((lesson, ctx) => {
+  const { simulatorType, guidedExperimentsZh } = lesson.act3Quantitative;
+  guidedExperimentsZh.forEach(({ task }, index) => {
+    if (task.id !== lesson.id + '-E' + (index + 1) || task.simulatorType !== simulatorType) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['act3Quantitative', 'guidedExperimentsZh', index, 'task'],
+        message: 'Exercise must match its lesson number, sequence and simulator.',
+      });
+    }
+  });
 });
 export type CaseModule = z.infer<typeof CaseModuleSchema>;
 

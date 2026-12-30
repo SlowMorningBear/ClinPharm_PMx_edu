@@ -142,14 +142,80 @@
     "simulatorTitleZh": "Pre-IND FIH 起始剂量三角互证（FDA 2005 NOAEL MRSD vs MABEL vs 暴露封顶）引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：演练 SPL-980 从食蟹猴 NOAEL（Km=12）换算成人起始剂量 MRSD，并区分「起始安全底线」与「单剂爬坡暴露封顶」",
-        "instructionZh": "选择「非肿瘤小分子」与「食蟹猴 (Km=12)」，将「动物 NOAEL」设为 3.0 mg/kg（对应 4,000 ng·h/mL 稳态 AUC）、「FDA 2005 安全系数 SF」设为 10×、「人源体外 MABEL EC20」设为 15 nM、「人/动物靶点亲和力敏化比」设为 1.0×、「预测人清除率 CL」设为 5.0 L/hr：观察右侧柱状图中的「HED」「NOAEL MRSD」与「药理 MABEL」对比，确认健康成人 SAD 的稳妥起跑点（远低于 4,000 ng·h/mL 视网膜红线）！",
-        "takeawayZh": "FDA 2005 指南的 SF ≥ 10 用于锁定「保守起始剂量（MRSD）」，而健康人单剂 SAD 在实时 PK 门控与眼科 OCT 监测下，可从保守 MRSD 平稳向上递增至 50% 慢性视网膜 NOAEL 封顶（2,000 ng·h/mL），精准绘出全血 mRNA 剪接 EC50！"
+        "title": "实验 1 · 体表面积与视网膜暴露是同一种量吗？",
+        "instructionZh": "载入本案参数。选择非肿瘤小分子和食蟹猴。用另一组教学假设，动物输入 3 mg/kg，SF 10。保留 MW 420 Da，调 EC20 为 15 nM、敏化比为 1、CL 为 5 L/h。记录 HED 及 MRSD 左值。记录药理 MABEL，逐项列出单位。查看工具是否输出视网膜 AUC。",
+        "takeawayZh": "不能把一个质量数值和以 ng·h/mL 表示的暴露上限直接排序。还缺少系统到组织的分布证据。",
+        "task": {
+          "id": "C98-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。选择非肿瘤小分子和食蟹猴。用另一组教学假设，动物输入 3 mg/kg，SF 10。",
+          "stepsZh": [
+            "保留 MW 420 Da，调 EC20 为 15 nM、敏化比为 1、CL 为 5 L/h。记录 HED 及 MRSD 左值。",
+            "记录药理 MABEL，逐项列出单位。查看工具是否输出视网膜 AUC。"
+          ],
+          "checks": [
+            {
+              "labelZh": "体表面积 HED",
+              "value": 58.38,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 10 的 MRSD",
+              "value": 5.838,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "EC20 药理量",
+              "value": 0.756,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "这三个结果均以 mg 表示。",
+            "局部 AUC 还需浓度和时间维度，工具没有该终点。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟「人/动物靶点亲和力敏化比」升高或切换「高风险激动生物药」模式，体会不同模态的 FIH 风险分级",
-        "instructionZh": "保持其他参数不变，将「人/动物靶点亲和力敏化比」从 1.0× 拖高至 5.0× 或切换至「高风险激动生物药」模式：观察「推荐 FIH 起始剂量」如何立刻由毒理 NOAEL MRSD 自动切换为药理 MABEL 主导，思考为何不同药物模态（可逆小分子 vs 不可逆 AAV 基因疗法 vs 免疫激动剂）必须采取截然不同的 FIH 路径！",
-        "takeawayZh": "FIH 路径与起始剂量从无一刀切模板：必须综合药物模态可逆性、靶点亲和力种属差、毒理可监测性及健康人 PD 标志物可得性做出个体化定量决策。"
+        "title": "实验 2 · 敏化比能替代入组人群的选择吗？",
+        "instructionZh": "载入本案参数。恢复食蟹猴 12 mg/kg、SF 15、EC20 3.5 nM 及 CL 14 L/h。把敏化比设为 1，记录药理量和 MRSD。将敏化比改为 5，核对 MABEL 及 MRSD 左值。列出决定患者或健康人研究可行性还要考虑的证据。",
+        "takeawayZh": "外周剪接信号、视网膜风险和潜在获益回答不同问题。调节敏化比不能证明某一人群会获益。",
+        "task": {
+          "id": "C98-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。恢复食蟹猴 12 mg/kg、SF 15、EC20 3.5 nM 及 CL 14 L/h。",
+          "stepsZh": [
+            "把敏化比设为 1，记录药理量和 MRSD。",
+            "将敏化比改为 5，核对 MABEL 及 MRSD 左值。列出决定患者或健康人研究可行性还要考虑的证据。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 1 的 MABEL",
+              "value": 0.49392,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的 MABEL",
+              "value": 0.098784,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的 MRSD",
+              "value": 15.568,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "说明药理量变为原来的五分之一，毒理输入未变。",
+            "两个情景的变化都不涉及病程。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -184,7 +250,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "SPL-980 罕见病 First-in-Patient 审慎起点（SF=15 + 视网膜安全窗）",
-      "targetHintZh": "针对不可跳过视网膜信号的罕见病，比较患者安全起点与有效药理浓度的距离。",
+      "targetHintZh": "核对体表面积与药理换算的单位。工具无法判断视网膜风险、入组人群或病程相关的获益。",
       "params": {
         "modalityMode": "NON_ONC_SMALL_MOL",
         "toxSpecies": "CYNO",
@@ -266,7 +332,7 @@
         "issueId": "C98-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自罗氏利司扑兰（Evrysdi / Risdiplam）健康人 FIH 研究与组织分布研究实证：单剂全血 SMN2 mRNA 剪接比变化快于蛋白表达，且外周血剪接 EC50 与中枢神经系统（脊髓/脑）剪接 EC50 高度一致（Sturm et al. 2019, PMID 30302786；Poirier et al. 2018, PMID 30519476）。",
         "titleZh": "全血 mRNA 剪接偏移能否代表中枢运动神经元（CNS）蛋白提升？健康人外周 PD 向中枢转化质疑",
         "titleEn": "Bridging Peripheral Whole-Blood mRNA Splicing Shift to CNS Motor Neuron Protein Restoration",
@@ -314,7 +380,7 @@
         "issueId": "C98-ISS-2",
         "stage": "Phase 1",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Evrysdi（利司扑兰, NDA 213535）针对 <2 月龄新生儿及 2 月龄–2 岁婴儿因 FMO3/CYP3A4 肝酶发育未成熟而制定精细月龄×体重分层剂量（0.15 vs 0.20 vs 0.25 mg/kg，成人封顶 5 mg）的真实 FDA 获批审评实践。",
         "titleZh": "2 月龄危重婴儿 CYP3A4/FMO3 肝酶发育未成熟：朴素按成人 mg/kg 缩放令暴露飙升 2.5 倍击穿视网膜红线！",
         "titleEn": "Hepatic Enzyme Ontogeny Immaturity in 2-Month Infants Causing 2.5× Exposure Overdose under Naive mg/kg Scaling",
@@ -410,7 +476,7 @@
         "issueId": "C98-ISS-4",
         "stage": "Phase 1",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2023 罕见病研发终稿指南与 Evrysdi（FIREFISH Part 1 剂量探索无缝衔接入 Part 2 确证单臂对照自然史）的真实罕见病精简注册转化路径。",
         "titleZh": "罕见病无缝 FIH-in-Patient 向关键注册试验提速：Part 1 婴儿剂量确认无缝桥接 Part 2 单臂自然史对照",
         "titleEn": "Seamless Infant First-in-Patient Part 1 Exposure Confirmation to Part 2 Pivotal Natural-History Trial",
@@ -462,7 +528,7 @@
         "clinicalBurdenReducedZh": "以 3 个月健康成人单剂试验替代漫长低效的婴儿亚治疗爬坡，净省 6–9 个月并满足 21 CFR 50 Subpart D 儿科获益前置要求",
         "dataInputsAndAssumptionsZh": "核心模型工具：外周-中枢平行剪接转化 PK/PD Emax 模型；关键输入：临床前脑/外周 Kp,uu ≈ 1.0 及平行剪接 EC50、健康人实时血药浓度与全血 RT-PCR 剪接比。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑儿科首次患者起始剂量与直接获益预期论证），须在婴儿 Part 1 首月实测蛋白升幅 >2× 完成闭环。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -470,7 +536,7 @@
         "clinicalBurdenReducedZh": "一次精准预测全年龄分层剂量（0.15/0.20/0.25 mg/kg 及 5 mg 封顶），避免低月龄婴儿因酶发育未成熟暴露超标",
         "dataInputsAndAssumptionsZh": "核心模型工具：成人校准儿科发育成熟度（Ontogeny）PBPK/PopPK 联立模型；关键输入：健康成人 CL/F、fm,FMO3/CYP3A4、产后 PMA 成熟度曲率与体重异速指数 0.75。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接写入儿科患者方案与未来 USPI Section 2），须配合婴儿 Day 14 微量 PK 实时校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -484,7 +550,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the retinal photoreceptor degeneration observed in your 39-week cynomolgus monkey toxicology study, justify exposing healthy adult volunteers up to AUC 2,000 ng*hr/mL and specify the exact real-time PK stopping and ocular monitoring rules.",
         "reviewerConcernZh": "FDA 神经与毒理审评团队严审健康成人单剂暴露封顶的安全性，确保无任何单一个体越过视网膜风险红线。",
         "rebuttalStrategyZh": "呈递三重刚性安全护栏：① 视网膜光感受器变化在猴 39 周重复给药高暴露（>6,000 ng·h/mL）才出现，单次给药与 ≤4,000 ng·h/mL 长期暴露均完全无眼毒；② 健康成人限定单剂 SAD 且写入硬性实时 PK 封顶（预测下队列均値或任一前序个体均严格 ≤2,000 ng·h/mL，即慢性 NOAEL 的 50%）；③ 全程配备基线及给药后光学相干断层扫描（OCT）、眼底检查与视力监护，完全复刻 FDA 既往批准的 Evrysdi（利司扑兰）FIH 安全框架。",
@@ -492,7 +558,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Demonstrate how your adult healthy volunteer PK/PD data and ontogeny PBPK model satisfy ethical requirements for direct clinical benefit in the very first infantile patient cohort, and how you will guard against enzyme immaturity overdose in <2-month-old infants.",
         "reviewerConcernZh": "EMA 儿科委员会（PDCO）高度核查低月龄婴儿首剂即具直接临床获益的证据链，以及新生儿/小婴儿代谢酶未成熟防过量机制。",
         "rebuttalStrategyZh": "展示健康成人全血剪接 EC50 与临床前中枢/外周 1:1 桥接证据，证明 1,400–2,000 ng·h/mL 稳态暴露可立即带来 >2 倍靶蛋白恢复；在婴儿入组中采用先 2–7 月龄（0.20 mg/kg）、实测 Day 14 微量 PK 校验成熟度模型后再扩展至 <2 月龄新生儿（0.15 mg/kg）的渐进错峰策略，确保每例新生儿零越界。",

@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -35,7 +36,7 @@ export const RltDosimetrySimulator: React.FC = () => {
           校准至 Pluvicto VISION 子研究（正常肾功能：肾脏 0.43 Gy/GBq ≈ 19 Gy / 6周期）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_RLT)}
+          onClick={() => setInp(preset.merge(DEFAULT_RLT))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -51,37 +52,25 @@ export const RltDosimetrySimulator: React.FC = () => {
           <Slider
             label="患者肌酐清除率 CLcr"
             value={inp.clcr_mLMin}
-            min={20}
-            max={120}
-            step={5}
-            unit="mL/min"
+            {...sliderDomains.rlt_dosimetry.clcr_mLMin}
             onChange={(v) => setInp((p) => ({ ...p, clcr_mLMin: v }))}
           />
           <Slider
             label="单周期给药活度 (Activity)"
             value={inp.activityPerCycle_GBq}
-            min={3.7}
-            max={9.2}
-            step={0.1}
-            unit="GBq"
+            {...sliderDomains.rlt_dosimetry.activityPerCycle_GBq}
             onChange={(v) => setInp((p) => ({ ...p, activityPerCycle_GBq: v }))}
           />
           <Slider
             label="累计给药周期数 (Cycles)"
             value={inp.cycles}
-            min={2}
-            max={8}
-            step={1}
-            unit="周期"
+            {...sliderDomains.rlt_dosimetry.cycles}
             onChange={(v) => setInp((p) => ({ ...p, cycles: v }))}
           />
           <Slider
             label="正常肾生物清除半衰期"
             value={inp.tHalfBiolNormal_hr}
-            min={18}
-            max={84}
-            step={2}
-            unit="hr"
+            {...sliderDomains.rlt_dosimetry.tHalfBiolNormal_hr}
             onChange={(v) => setInp((p) => ({ ...p, tHalfBiolNormal_hr: v }))}
           />
 

@@ -28,7 +28,7 @@
     "FDA 2005 Local Compartment Rule"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的局部肺靶向干粉吸入小分子 JAK 抑制剂 INH-104 Pre-IND 肺重缩放与气道刺激监控（及配套眼科玻璃体腔 IVT 容积缩放类比演练）为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的吸入毒理学会（AIT）标准递送剂量计算共识（Alexander et al., Inhal Toxicol 2008, PMID 18802802）、经口吸入区域肺沉积与血浆 PK 机理研究（Hochhaus et al., Pharm Res 2023, PMID 37081302）、眼科玻璃体腔多室 PK 模型与跨物种缩放研究（Hutton-Smith et al., Mol Pharm 2017, PMID 28631484；Caruso & Mazer, IOVS 2020, PMID 32407522）、Wixela Inhub（ANDA 208891）与 Eylea HD / Vabysmo（P29）监管先例以及 FDA 2005 FIH 指南局部隔室缩放原则均为已验证真实文献与官方事实。",
+  "scenarioDisclaimerZh": "本案例中的局部肺靶向干粉吸入小分子 JAK 抑制剂 INH-104 Pre-IND 肺重缩放与气道刺激监控（及配套眼科玻璃体腔 IVT 容积缩放类比演练）为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的吸入毒理学会（AIT）标准递送剂量计算共识（Alexander et al., Inhal Toxicol 2008, PMID 18802802）、经口吸入区域肺沉积与血浆 PK 机理研究（Drescher et al., Pharm Res 2023, PMID 37081302）、眼科玻璃体腔多室 PK 模型与跨物种缩放研究（Hutton-Smith et al., Mol Pharm 2017, PMID 28631484；Caruso & Mazer, IOVS 2020, PMID 32407522）、Wixela Inhub（ANDA 208891）与 Eylea HD / Vabysmo（P29）监管先例以及 FDA 2005 FIH 指南局部隔室缩放原则均为已验证真实文献与官方事实。",
   "learningObjectivesZh": [
     "精通 FDA 2005 FIH 指南「局部作用/局部给药（Locally Acting / Local Route）」核心例外条款：经口吸入（OIP）遇呼吸道局部毒理时必须按「肺部沉积剂量 / 肺重量（µg/g lung weight：大鼠 ~1.5 g、犬 ~110 g、食蟹猴 ~35 g、成人 ~1,000 g）」缩放，严禁套用全身 BSA（Km）换算；同理，眼科玻璃体腔注射（IVT）必须按「玻璃体解剖容积比（兔 ~1.5 mL、食蟹猴 ~2.0 mL、成人 ~4.0 mL，仅 2–2.7 倍！）」而非体重比缩放！",
     "彻底掌握吸入毒理「递送剂量（Delivered Dose）→ 肺部沉积剂量（Pulmonary Deposited Dose）」的关键物种沉积分数差异（啮齿类鼻腔过滤后肺沉积率仅 ~10%、犬/猴 ~25%、人经口吸入干粉保守按 40%–100% 核算），精准计算并防范被低估 5–10 倍的局部气道暴露！",
@@ -142,14 +142,80 @@
     "simulatorTitleZh": "经口吸入（OIP）区域肺部沉积、溶出-MCC 竞争与活性炭阻断（Charcoal-Block）PBBM 引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：切换「Charcoal Block 活性炭阻断」开关，亲眼揭穿未阻断血浆 PK 中的胃肠吞咽混杂假象！",
-        "instructionZh": "保持默认参数（MMAD = 3.2 µm、PIFR = 60 L/min、k_diss = 0.35 /hr、F_oral = 15%），点击按钮在「已启用 Charcoal Block」与「未启用 Charcoal Block」间来回切换，对比右侧「吞咽 GI 混杂贡献」百分比与折线图中蓝线（纯肺部 PK）vs 橙虚线（含吞咽 GI 总血浆 PK）的显著偏离！",
-        "takeawayZh": "即便口服生物利用度仅 12%–15%，因 >50% 吸入干粉撞击口咽后被吞咽，未启用活性炭阻断时胃肠吸收会大幅扭曲血浆 AUC 与表观半衰期！在 FIH 中高剂量嵌入精简 Charcoal-Block 亚组是校验真实肺部驻留与区域 PBBM 的金钥匙！"
+        "title": "实验 1 · 口服贡献很小时，阻断前后还有差异吗？",
+        "instructionZh": "读取阻断状态下的 AUC24，再关闭 Charcoal Block，重读 AUC24。求两项之差，再除以未阻断 AUC24 并转成百分数，核对右侧 GI 贡献卡。",
+        "takeawayZh": "保留小差异的单位和方向，避免用近似相等代替证据。",
+        "task": {
+          "id": "C104-E1",
+          "simulatorType": "pulmonary_oip_pbbm",
+          "startZh": "载入本案参数，保持 F_oral 为 3%，先核对阻断已开启。",
+          "stepsZh": [
+            "读取阻断状态下的 AUC24，再关闭 Charcoal Block，重读 AUC24。",
+            "求两项之差，再除以未阻断 AUC24 并转成百分数，核对右侧 GI 贡献卡。"
+          ],
+          "checks": [
+            {
+              "labelZh": "未阻断 AUC24",
+              "value": 3977.9,
+              "tolerance": 0.05,
+              "unit": "pg·h/mL"
+            },
+            {
+              "labelZh": "AUC24 差额",
+              "value": 135.6,
+              "tolerance": 0.1,
+              "unit": "pg·h/mL"
+            },
+            {
+              "labelZh": "GI 贡献",
+              "value": 3.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "未阻断总量仍包含正的额外贡献。F_oral 和血浆面积贡献的分母不同。",
+            "贡献较小也不表示可以直接证明局部等效，页面没有产品间差异的置信区间。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动调节「MMAD 粒径」「PIFR 吸气流速」与「肺液溶出速率 k_diss」，演练软药肺局部高滞留与中央气道刺激权衡",
-        "instructionZh": "启用 Charcoal Block 后，先将「MMAD」从 3.2 µm 拉大至 5.2 µm 并提高「PIFR」至 85 L/min（观察中央气道沉积与口咽吞咽飙升、深部肺泡沉积暴跌）；再把「k_diss」从 1.2 /hr 调低至 0.15 /hr（模拟慢溶出高滞留局部软药），观察「真实肺部生物利用度」因中央气道黏液纤毛清除（MCC）竞争而下降的物理规律！",
-        "takeawayZh": "气溶胶粒径（MMAD）与吸气流速（PIFR）直接控制口咽/中央/肺泡三区沉积比（C/P Ratio）：FIH 必须对受试者做标准化 PIFR 吸气训练，并用 PBBM 平衡「慢溶出保肺局部长效」与「过慢溶出被 MCC 扫除浪费」的黄金窗口！"
+        "title": "实验 2 · 相同的中央与肺泡比能隐藏什么？",
+        "instructionZh": "读取区域沉积卡的两项百分比与 C/P，求两项百分比之和。仅将 PIFR 改为 30 L/min，再求和并记录 C/P。比较区域构成和总沉积。",
+        "takeawayZh": "同时报告区域构成和总体规模，才能发现只看比例遗漏的变化。",
+        "task": {
+          "id": "C104-E2",
+          "simulatorType": "pulmonary_oip_pbbm",
+          "startZh": "载入本案参数，恢复阻断，固定 MMAD 为 2.6 µm，起始 PIFR 为 60 L/min。",
+          "stepsZh": [
+            "读取区域沉积卡的两项百分比与 C/P，求两项百分比之和。",
+            "仅将 PIFR 改为 30 L/min，再求和并记录 C/P。比较区域构成和总沉积。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点沉积合计",
+              "value": 50.5,
+              "tolerance": 0.1,
+              "unit": "%"
+            },
+            {
+              "labelZh": "第二次沉积合计",
+              "value": 57.3,
+              "tolerance": 0.1,
+              "unit": "%"
+            },
+            {
+              "labelZh": "第二次 C/P",
+              "value": 0.6,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "两次 C/P 都约为 0.60，合计比例却不同，说明比值忽略了总规模。",
+            "模型没有刺激反应终点，也没有软药局部代谢测量，不能由沉积比例推出这些结论。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -262,7 +328,7 @@
         "issueId": "C104-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自大量经口吸入软药（Soft Drugs）在高剂量 MAD 时因血浆/组织酯酶饱和或高肺吸收峰浓导致意外系统靶点溢出（如系统 JAK 抑制引起淋巴细胞/NK 细胞下降）的真实早期临床现象。",
         "titleZh": "4,000 µg 高剂量 MAD 队列出现血浆峰浓超比例飙升与外周血 NK 细胞轻度下降 25%（系统溢出警戒）！",
         "titleEn": "Supra-Proportional Plasma Cmax and 25% Peripheral NK-Cell Reduction at 4,000 ug High-Dose MAD",
@@ -304,14 +370,14 @@
         },
         "quantitativeDesignSpecZh": "在 MAD 全部队列嵌入体外激发全血 pSTAT 抑制流式检测与淋巴细胞/NK 细胞/血脂计数，将血浆游离 Cmax,u 与肺组织预测游离浓度 C_lung,u 同图叠绘确定系统安全窗。",
         "crossFunctionalAlignmentZh": "PMx 联合呼吸医学与商业策略团队在 EOP1 锁定「≤1,500 µg 零系统溢出」目标产品概况（TPP）。",
-        "referenceAnchor": "Hochhaus et al. Pharm Res 2023 (PMID 37081302); FDA 2005 FIH Local Rule (G01)"
+        "referenceAnchor": "Drescher et al. Pharm Res 2023 (PMID 37081302); FDA 2005 FIH Local Rule (G01)"
       },
       {
         "issueId": "C104-ISS-2",
         "stage": "Phase 1",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
-        "provenanceBasisZh": "源自经口吸入干粉制剂（DPI）在重度哮喘/COPD 患者中因吸气肌力下降导致低 PIFR（30–40 L/min），引发装置解聚变差与 MMAD 变粗的真实临床药理挑战（Wixela Inhub P50 & Hochhaus 2023）。",
+        "provenanceTag": "TEACHING_ADAPTATION",
+        "provenanceBasisZh": "源自经口吸入干粉制剂（DPI）在重度哮喘/COPD 患者中因吸气肌力下降导致低 PIFR（30–40 L/min），引发装置解聚变差与 MMAD 变粗的真实临床药理挑战（Wixela Inhub P50 & Drescher 2023）。",
         "titleZh": "从健康人（PIFR 65 L/min）桥接至中重度哮喘患者（PIFR 35 L/min）：DPI 粒子解聚变差导致深部肺沉积腰斩！",
         "titleEn": "Low Inspiratory Flow (PIFR 35 L/min) in Severe Asthma Reduces DPI De-Agglomeration and Deep Lung Deposition",
         "triggerContextZh": "健康志愿者在 65 L/min 吸气流速下肺部沉积良好，但 CMC 多流速 NGI 体外级联测试显示：当吸气峰流速降至重度哮喘急性期常见的 30–35 L/min 时，当前高阻力 DPI 装置的微粉解聚效率下滑，MMAD 从 3.0 µm 涨至 4.6 µm，深部肺泡沉积（FPF）下降 40%！",
@@ -352,13 +418,13 @@
         },
         "quantitativeDesignSpecZh": "在 30、60、90 L/min 三流速下获取 NGI APSD 分布并输入区域肺部 PBBM，设定优化后 35 vs 60 L/min 预测外周肺沉积比落于 0.80–1.25 的工程放行目标。",
         "crossFunctionalAlignmentZh": "吸入装置工程、制剂 CMC 与定量药理联合建立「装置-PBBM 闭环迭代工作组」。",
-        "referenceAnchor": "Hochhaus et al. Pharm Res 2023 (PMID 37081302); Wixela Inhub ANDA 208891 (P50)"
+        "referenceAnchor": "Drescher et al. Pharm Res 2023 (PMID 37081302); Wixela Inhub ANDA 208891 (P50)"
       },
       {
         "issueId": "C104-ISS-3",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自眼科玻璃体腔（IVT）生物药/小分子缓释局部研发中基于兔（1.5 mL）/食蟹猴（2.0 mL）向成人玻璃体（4.0 mL）容积缩放与眼压/眼内炎监控的真实先例（Hutton-Smith 2017; Caruso 2020; Eylea HD / Vabysmo P29）。",
         "titleZh": "公司平行眼科管线（IVT 局部注射抗炎蛋白）Pre-IND 咨询：能把兔眼 NOAEL 按体重放大 20 倍吗？单针注射体积上限是多少？",
         "titleEn": "Parallel Ophthalmic IVT Pre-IND Cross-Consult: Vitreous Volume Scaling (2.7x vs 20x BW) & 50–100 uL Injection Volume Cap",
@@ -448,7 +514,7 @@
         },
         "quantitativeDesignSpecZh": "利用 14 天 FeNO 纵向下降拟合间接效应（IDR）肺局部 Emax 模型，通过临床试验模拟验证 0/150/450/1000/1500 µg 5 臂 MCP-Mod 在 12 周 FEV1 终点上的 MED 估计精度。",
         "crossFunctionalAlignmentZh": "PMx 联合生物统计与呼吸医学总监在 EOP1 冻结 Phase 2b 剂量跨度与商业 DPI 规格阶梯。",
-        "referenceAnchor": "Hochhaus et al. Pharm Res 2023 (PMID 37081302); FDA 2005 FIH & ICH E4"
+        "referenceAnchor": "Drescher et al. Pharm Res 2023 (PMID 37081302); FDA 2005 FIH & ICH E4"
       }
     ],
     "middStrategyMatrix": [
@@ -458,7 +524,7 @@
         "clinicalBurdenReducedZh": "剥离 12% 口服生物利用度的吞咽 GI 混杂，在 Phase 2 前修复装置低流速依赖缺陷并支持未来装置桥接",
         "dataInputsAndAssumptionsZh": "多流速（30/60/90 L/min）NGI 级联撞击谱、肺液溶出速率 k_diss、中央气道 MCC 速率、FIH Charcoal-Block vs 非阻断交叉血浆 PK。",
         "ichM15CredibilityRiskZh": "高监管影响生物药剂学模型；须用 Charcoal-Block 交叉实测数据严格校验中央/外周沉积与溶出参数可辨识性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -480,7 +546,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Provide a side-by-side safety margin table comparing both local pulmonary deposited dose per gram of lung weight (assuming 10% rat, 25% dog, and 100% human deposition) and systemic AUC/Cmax across all proposed FIH SAD/MAD doses.",
         "reviewerConcernZh": "FDA 肺部审评部（DPACC）的必考硬要求：核查整个爬坡最高剂量（4,000 µg）是否仍在肺重与系统暴露双重安全窗之内，且首剂（200 µg）具备充裕局部安全垫。",
         "rebuttalStrategyZh": "呈递完整双轨安全边际对照表：按比格犬 10 µg/g 肺沉积 NOAEL（人 1,000 g 肺 × 100% 沉积 = 10,000 µg）核算，200 µg 起始剂量具备 50× 局部肺重边际与 >1,000× 系统血浆边际；最高拟探剂量 4,000 µg 仍保有 2.5× 比格犬肺重 NOAEL 边际（按实测 45% FPF 则达 5.5×），并在每队列前置 2 例前哨错峰与 15/30/60/120 min 密集 FEV1 肺活量计门控。",
@@ -488,7 +554,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Because INH-104 is delivered by a dry powder inhaler (DPI) and exhibits 12% oral bioavailability, explain how your FIH PK design differentiates true pulmonary absorption from swallowed GI absorption to support future device bridging.",
         "reviewerConcernZh": "EMA 在吸入药物审评中高度重视早期建立活性炭阻断（Charcoal-Block）与区域肺部 PBBM 基线，为后续 Phase 2/3 商业装置变更或欧洲仿制/桥接标准铺路。",
         "rebuttalStrategyZh": "在健康人 SAD 1,000 µg 队列嵌入 N=8 双周期交叉 Charcoal-Block 亚组（对比有无口服活性炭阻断的 0–24 h 密集血浆 PK），精确量化吞咽 GI 吸收占比并分离纯肺部吸收曲线（Cmax,lung、AUC,lung 及肺部表观半衰期），同步与 30/60/90 L/min 多流速 NGI 体外 APSD 耦合校验区域肺部 PBBM。",
@@ -505,7 +571,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "INH-104-101: First-in-Human, Randomized, Double-Blind, Placebo-Controlled DPI SAD/MAD Study with Serial FEV1 Surveillance, Charcoal-Block PK Substudy & Mild-Asthma FeNO Bridge",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估干粉吸入局部软药 INH-104（200–4,000 µg）在健康成人及轻度哮喘患者中的局部气道耐受性（FEV1）、系统零溢出边界（血浆游离 PK 与全血 pSTAT）、Charcoal-Block 纯肺部 PK 及 14 天 FeNO 局部抗炎 PoM。",
       "designSummaryZh": "三部分无缝 FIH 设计：Part A 健康人 5 档 SAD（200, 500, 1,000, 2,000, 4,000 µg DPI，含 1,000 µg Charcoal-Block 交叉亚组）；Part B 健康人 14 天 MAD（500, 1,500, 4,000 µg QD）；Part C 降档桥接轻度哮喘 14 天 MAD（500, 1,500 µg QD）读出 FeNO 下降与支气管耐受。",
       "cohortsAndSampleSizeZh": "Part A SAD: 5 队列 × 8 例（6 活性:2 安慰剂，共 40 例，1,000 µg 组 6 例活性 + 2 例扩展做交叉 Charcoal-Block）；Part B 健康人 MAD: 3 队列 × 8 例（24 例）；Part C 轻度哮喘 MAD: 2 队列 × 12 例（9:3，共 24 例）；总计 N = 88 例。",
@@ -526,7 +592,7 @@
     },
     {
       "id": "CIT-C104-2",
-      "title": "Hochhaus G, Chen MJ, Kurumaddali A, et al. Central and peripheral lung deposition of fluticasone propionate dry powder inhaler formulations in humans characterized by population pharmacokinetics. Pharm Res. 2023;40(5):1177-1191",
+      "title": "Drescher SK, Jiao Y, Chen MJ, et al. Central and peripheral lung deposition of fluticasone propionate dry powder inhaler formulations in humans characterized by population pharmacokinetics. Pharm Res. 2023;40(5):1177-1191",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Pharmaceutical Research",
       "year": 2023,

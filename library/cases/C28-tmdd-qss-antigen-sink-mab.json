@@ -135,14 +135,74 @@
     "simulatorTitleZh": "单抗 TMDD 准稳态（QSS）抗原沉没非线性清除与靶点饱和模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼目睹低剂量下的“抗原沉没塌陷”vs 高剂量饱和后的线性化相变",
-        "instructionZh": "保持「抗原沉没容量 Vmax = 18 mg/d」与「Kss = 3.0 μg/mL」，先将「IV Q2W 剂量」调低至 80–120 mg，观察红线（含 TMDD 沉没）比灰虚线（纯线性对照）急剧提前塌陷、Day 14 谷浓度与靶点占有率跌至谷底！再把剂量逐步拉高至 600–960 mg，观察红线与灰线趋于平行、谷值靶点占有率跃升至 >90%–99%！",
-        "takeawayZh": "只有当给药量彻底压倒抗原沉没池（C >> Kss）时，表观总清除率才会从暴走的高非线性清除回落至慢速线性 IgG1 本底！"
+        "title": "实验 1 · 清除率会随浓度变化吗？",
+        "instructionZh": "先读谷值表观总清除率。只将「IV Q2W 剂量」移到虚构情景 600 mg，再读同一卡。查第二个情景的谷值靶点占有率，用 100C/(3+C) 和 Day 14 谷浓度交叉检查。",
+        "takeawayZh": "谷浓度 24.45 μg/mL 对应约 89.1%。谷值表观清除率是局部量，不能代替一个周期的平均清除率。",
+        "task": {
+          "id": "C28-E1",
+          "simulatorType": "tmdd_qss_sink",
+          "startZh": "载入本案参数，确认 60 mg、Vmax 18 mg/d、Kss 3 μg/mL。",
+          "stepsZh": [
+            "先读谷值表观总清除率。只将「IV Q2W 剂量」移到虚构情景 600 mg，再读同一卡。",
+            "查第二个情景的谷值靶点占有率，用 100C/(3+C) 和 Day 14 谷浓度交叉检查。"
+          ],
+          "checks": [
+            {
+              "labelZh": "60mg清除率",
+              "value": 6.25,
+              "tolerance": 0.005,
+              "unit": "L/d"
+            },
+            {
+              "labelZh": "600mg清除率",
+              "value": 0.91,
+              "tolerance": 0.005,
+              "unit": "L/d"
+            },
+            {
+              "labelZh": "600mg谷值占有率",
+              "value": 89.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明线性本底 0.25 L/d 始终相同，变化来自非线性项。",
+            "以 600 mg 情景反驳“清除率已低就代表占有率超过 99%”。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟治疗有效后肿瘤负荷萎缩（Vmax 下降）如何解锁 Q4W 降频维持",
-        "instructionZh": "保持中高剂量，将「抗原沉没容量 Vmax」从高基线 32 mg/d 逐步下调至 4 mg/d（模拟经过 8–24 周诱导治疗肿瘤负荷清除 >80%），观察谷值表观总清除率大幅下降、Day 14 谷浓度显著回升！",
-        "takeawayZh": "正是因为随着深层缓解抗原沉没（Vmax）大幅萎缩，维持期才得以从 QW 安全过渡到 Q2W 再到 Q4W 而丝毫不失 99% 靶点饱和度！"
+        "title": "实验 2 · 两个固定沉没容量能否证明随时间缓解？",
+        "instructionZh": "分别把 Vmax 设为 32 和 4 mg/d，记录两次 Day 14 谷浓度。检查横轴第 14 天的曲线点和卡片是否处于同一次输入的同一侧。",
+        "takeawayZh": "低容量时谷浓度更高。即使如此，页面只展示 Q2W，不能据此判断 Q4W 下仍有相同覆盖。",
+        "task": {
+          "id": "C28-E2",
+          "simulatorType": "tmdd_qss_sink",
+          "startZh": "载入本案参数，把模拟器的 IV Q2W 输入设成 600 mg，保留 Kss 3 μg/mL。",
+          "stepsZh": [
+            "分别把 Vmax 设为 32 和 4 mg/d，记录两次 Day 14 谷浓度。",
+            "检查横轴第 14 天的曲线点和卡片是否处于同一次输入的同一侧。"
+          ],
+          "checks": [
+            {
+              "labelZh": "容量32时的谷浓度",
+              "value": 1.49,
+              "tolerance": 0.005,
+              "unit": "μg/mL"
+            },
+            {
+              "labelZh": "容量4时的谷浓度",
+              "value": 52.93,
+              "tolerance": 0.005,
+              "unit": "μg/mL"
+            }
+          ],
+          "rubricZh": [
+            "区分卡片的再次输入前值与曲线的输入后值。",
+            "指出一次模拟中 Vmax 恒定，两个结果无法给出同一个体的衰减速率。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -265,7 +325,7 @@
         "issueId": "C28-ISS-1",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 Daratumumab（Darzalex，BLA 761036，2015 年获批）真实审评里程碑：高密度 CD38 抗原沉没导致低剂量清除崩盘（8 mg/kg Q2W ORR 仅 12% vs 16 mg/kg QW 38%），99% 靶点饱和临界谷浓度为 Ctrough ≥236 µg/mL，确立经典 TMDD 驱动三段阶梯降频方案（16 mg/kg IV QW W1–8 → Q2W W9–24 → Q4W W25+）。",
         "titleZh": "填满“抗原沉没黑洞”：非线性 TMDD 清除塌陷与 99% 饱和谷浓（230 µg/mL）三段降频工程",
         "titleEn": "Overcoming the Antigen Sink: Nonlinear TMDD Collapse and 99%-Saturation Tapered Schedule Engineering",
@@ -314,7 +374,7 @@
         "issueId": "C28-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 Daratumumab（Darzalex，BLA 761036，2015）真实 FDA 临床药理审评争议与解决先例：IgG 型骨髓瘤患者因内源性超高 M 蛋白竞争 FcRn 回收导致单抗线性清除率比非 IgG 型高约 110%（显著低暴露），但经亚组 E-R 分析证实 16 mg/kg 下 IgG 型与非 IgG 型均已跨越饱和平台、ORR 一致，FDA 同意无需为 IgG 型单独提量。",
         "titleZh": "IgG 型骨髓瘤 FcRn 竞争清除翻倍（1.8×）：用饱和平台 E-R 击退 FDA 单独加量质询",
         "titleEn": "FcRn Competition in IgG Myeloma (1.8× Linear CL): Rebutting Dose-Escalation Pushback via Saturation-Plateau E-R",
@@ -465,7 +525,7 @@
         "clinicalBurdenReducedZh": "免除多臂负荷时长（4w vs 8w vs 12w）与维持间隔临床试错试验，直接锁定兼具高 ORR 与低输液负担的阶梯节拍。",
         "dataInputsAndAssumptionsZh": "输入一期 4–24 mg/kg 密集非线性 PK、基线骨髓浆细胞负荷、流式靶点占有率及纵向 M 蛋白/游离轻链缩瘤轨迹。",
         "ichM15CredibilityRiskZh": "高影响力（直接决定说明书给药方案）；须在极端高肿瘤负荷亚组验证 W9 切入 Q2W 时 Ctrough 不发生跌破 95% 饱和线的早期反跳。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -473,7 +533,7 @@
         "clinicalBurdenReducedZh": "豁免 IgG 型高剂量专项试验以及 3–4 项联合方案独立 SC III 期试验，总省费 >$250M 并缩短 SC 上市周期 3 年。",
         "dataInputsAndAssumptionsZh": "汇总 IV 多剂量与 SC 随机桥接 PK 数据（N>500），引入时变 IgG(t) 与体重/白蛋白/ADA 协变量。",
         "ichM15CredibilityRiskZh": "极高监管权重（直接支撑跨适应症 SC 外推与全人群统一定量）；需重点验证 >85 kg 高体重 IgG 型复合高清除亚组及 <65 kg 低体重亚组的暴露上下界。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -487,7 +547,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Patients with IgG myeloma exhibit ~1.8-fold higher linear clearance and markedly lower trough concentrations than non-IgG myeloma due to FcRn competition. Justify why a higher dose is not warranted for IgG myeloma, and confirm adequate Ctrough in heavy (>85 kg) IgG patients receiving fixed-dose 1,800 mg SC.",
         "reviewerConcernZh": "FDA OCP 直击 TMDD+FcRn 双重高清除重叠的最极端亚组（>85 kg 体重 + IgG 型骨髓瘤），核实统一 16 mg/kg IV 或固定 1,800 mg SC 是否会令该人群欠暴露失疗效。",
         "rebuttalStrategyZh": "呈报含时变 IgG(t) 协变量的 PopPK 与亚组 E-R 分析：证明 16 mg/kg IV 与 1,800 mg SC 在 IgG 型与非 IgG 型中均已跨越饱和平台（ORR 36% vs 39%），且治疗起效后内源 M 蛋白骤降使 FcRn 竞争在数周内自动消退；在随机 SC 桥接中 >85 kg 与 IgG 亚组的 C3D1 Ctrough GMR 仍保持 ≥0.85 且 ORR 一致，复刻 Darzalex / Darzalex Faspro 统一剂量标杆。",
@@ -495,7 +555,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "You request extrapolation of fixed-dose 1,800 mg SC across all IV combination regimens based on a single monotherapy PK non-inferiority study. Provide evidence that combination partners (e.g., IMiDs, proteasome inhibitors, steroids) do not alter SC absorption or immunogenicity (anti-MAB-385 or anti-rHuPH20 ADA).",
         "reviewerConcernZh": "EMA CHMP 在跨适应症 SC 外推审评中重点核查免疫调节剂/激素等联合药物是否改变皮下淋巴回流吸收速率或抗透明质酸酶免疫原性，以及低体重（<65 kg）患者在联合方案下的额外骨髓抑制风险。",
         "rebuttalStrategyZh": "呈报单药桥接试验的完整抗 MAB-385 与抗 rHuPH20 抗体低发生率及无中和效应数据，结合一期/二期小型联合队列（SC + 硼替佐米/来那度胺，n≈30）实测稳态 Ctrough 与单药完全重叠的验证结果（对标 PLEIADES 联合验证策略），并展示 <65 kg 低体重亚组在固定 1,800 mg SC 下感染与中性粒细胞减少发生率与 IV 组可比。",

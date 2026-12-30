@@ -140,7 +140,7 @@ const SimLoadingFallback: React.FC = () => (
   </div>
 );
 
-function renderSimulator(type: SimulatorType): React.ReactNode {
+function renderSimulator(type: SimulatorType, caseId?: string): React.ReactNode {
   switch (type) {
     case 'tce_mabel_sud':
       return <TceMabelSudSimulator />;
@@ -177,7 +177,7 @@ function renderSimulator(type: SimulatorType): React.ReactNode {
     case 'antimicrobial_pta':
       return <AntimicrobialPtaSimulator />;
     case 'lai_flipflop_tail':
-      return <LaiFlipFlopSimulator />;
+      return <LaiFlipFlopSimulator showDiary={caseId === 'C117'} />;
     case 'tgi_os_joint':
       return <TgiOsJointSimulator />;
     case 'tmdd_qss_sink':
@@ -307,7 +307,7 @@ export const SimulatorHost: React.FC<{
       <SimulatorPresetProvider params={activeParams}>
         <Suspense fallback={<SimLoadingFallback />}>
           <div key={`${type}-${caseId ?? 'sandbox'}-${useCasePreset ? 'preset' : 'def'}-${resetNonce}`}>
-            {renderSimulator(type)}
+            {renderSimulator(type, caseId)}
           </div>
         </Suspense>
       </SimulatorPresetProvider>

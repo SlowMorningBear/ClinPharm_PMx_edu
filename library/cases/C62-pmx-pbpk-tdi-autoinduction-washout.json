@@ -143,14 +143,86 @@
     "simulatorTitleZh": "肝肠动态 PBPK 求解引擎：CYP3A4 TDI 停药洗脱拖尾与“先抑后诱”净效应 ODE",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：目击“血药清零但停药 72h 仍残余强抑制”的 TDI 洗脱拖尾奇迹",
-        "instructionZh": "点击「预设 1：纯强 TDI」，观察 Day 14 停药线之后：此时抑制剂浓度 I_u 瞬间归零，但肝脏 CYP3A4 活性曲线（蓝线）为何要爬行 3–5 天才能回到 80%，且停药第 3 天（Day 17）残余 AUCR 仍显著高于 1.5×！",
-        "takeawayZh": "不可逆灭活摧毁了存量酶分子，恢复速度完全受制于人体新酶合成半衰期 t1/2,deg ≈ 36h——这正是 Paxlovid 停药 3 天后才允许恢复窄治疗窗药的数学真谛！"
+        "title": "实验 1 · 周转速度与第 17 天的残余效应",
+        "instructionZh": "记录 D17 的残余 AUCR 和恢复至 80% 的耗时。只把「肝 CYP3A4 酶周转」改到 72 h，再读两项。比较两个情景与基线比值 1 的距离。",
+        "takeawayZh": "暴露比恢复与输入撤除并不同时发生。",
+        "task": {
+          "id": "C62-E1",
+          "simulatorType": "pbpk_tdi_autoinduction",
+          "startZh": "载入本案参数，保留最大转录诱导倍数为 0，确认肝酶周转半衰期 36 h。",
+          "stepsZh": [
+            "记录 D17 的残余 AUCR 和恢复至 80% 的耗时。",
+            "只把「肝 CYP3A4 酶周转」改到 72 h，再读两项。比较两个情景与基线比值 1 的距离。"
+          ],
+          "checks": [
+            {
+              "labelZh": "36 h 时残余 AUCR",
+              "value": 1.33,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "72 h 时残余 AUCR",
+              "value": 1.81,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "72 h 时恢复耗时",
+              "value": 6.9,
+              "tolerance": 0.05,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "指出周转较慢时恢复耗时从 3.4 天延长，D17 仍有更明显的残余。",
+            "D17 是固定时点，未提供个体浓度证据，不能据此确定真实洗脱时长。"
+          ]
+        }
       },
       {
-        "title": "实验 2：探索“TDI + 诱导”双面分子的动态博弈与肠/肝时间差",
-        "instructionZh": "点击「预设 3：TDI + 诱导混合净效应」，再微调 k_inact（0.2→0.9）与 Emax_ind（2×→10×），观察肝脏与肠道活性 CYP3A4 及底物 AUCR 如何随参数微调从强抑制剧烈翻转为净诱导。",
-        "takeawayZh": "正因复合分子对体外参数极其敏感、静态 R2/R3 必然打架，FDA 才强制要求以 Day 1 + Day 14 临床咪达唑仑锚定校准动态 PBPK！"
+        "title": "实验 2 · 加入诱导项后两条路径是否同步？",
+        "instructionZh": "在 Day 14 肝/肠活性卡确认显示顺序，记录起点 AUCR。只把最大转录诱导倍数调到 6×，读取肝和肠的百分数，再对照新的 AUCR。",
+        "takeawayZh": "两种效应共同存在时，应同时检查分路径活性和净暴露比。",
+        "task": {
+          "id": "C62-E2",
+          "simulatorType": "pbpk_tdi_autoinduction",
+          "startZh": "载入本案参数，从纯灭活情景开始，保留 Fg,0 为 0.55。",
+          "stepsZh": [
+            "在 Day 14 肝/肠活性卡确认显示顺序，记录起点 AUCR。",
+            "只把最大转录诱导倍数调到 6×，读取肝和肠的百分数，再对照新的 AUCR。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原 Day 14 AUCR",
+              "value": 9.71,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后肝活性",
+              "value": 11.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "调整后肠活性",
+              "value": 16.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "调整后 Day 14 AUCR",
+              "value": 6.4,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "调整后肠活性高于肝活性，AUCR 下降但仍高于 1。",
+            "两个终点数值不提供变化先后顺序，不能断定哪条路径先恢复。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +335,7 @@
         "issueId": "C62-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Grimstein et al. (FDA OCP, J Pharm Sci 2019, PMID 30385284) 与 FDA PBPK 审评经验：肝脏 CYP3A4 酶周转半衰期（t1/2,deg）在文献报道中横跨 23–72 小时（常用默认 36 小时），FDA OCP 审评动态 TDI 与诱导 PBPK 时强制要求对 k_deg 进行跨区间灵敏度压力测试。",
         "titleZh": "k_deg 参数不确定性审计：肝 CYP3A4 半衰期取 24h vs 36h vs 72h 对洗脱窗的致命敏感度",
         "titleEn": "Hepatic CYP3A4 Turnover (k_deg) Sensitivity Audit Across 24h–72h Physiological Uncertainty",
@@ -311,7 +383,7 @@
         "issueId": "C62-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定经典 CYP3A4 自诱导药物（如卡马西平、利福平、恩扎卢胺、劳拉替尼）真实临床药理现象：当药物自身既是 CYP3A4 底物又是 PXR 强诱导剂时，连续给药 10–14 天内自身清除率 CL 翻倍、稳态暴露比单剂预测骤降 40%–60%（Auto-Induction Time-Dependent PK）。",
         "titleZh": "自诱导（Auto-Induction）导致 MAD Day 14 暴露腰斩：动态 PBPK 预测多剂爬坡欠暴露危机",
         "titleEn": "CYP3A4 Auto-Induction Collapsing Day-14 MAD Exposure Relative to Day-1 Single-Dose Predictions",
@@ -459,7 +531,7 @@
         "clinicalBurdenReducedZh": "精准锁定停药 72–96h 分级重启窗，无需针对每种合并用药逐一做临床洗脱试验。",
         "dataInputsAndAssumptionsZh": "肝/肠双区室酶周转 ODE（k_deg_h=36h, k_deg_g=24h）+ 体外 k_inact/K_I + 母药/M1 + 单点 +72h 临床验证。",
         "ichM15CredibilityRiskZh": "低–中：须严格交付 k_deg (24–72h) 灵敏度检验与临床探针验证。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -467,7 +539,7 @@
         "clinicalBurdenReducedZh": "仅需 1 项 Day 1 + Day 14 临床咪达唑仑锚定即豁免其余 4–5 项中/弱 CYP3A4 底物试验。",
         "dataInputsAndAssumptionsZh": "肝细胞体外诱导 EC50/Emax + 微粒体 TDI + Day 1/14 临床锚定校准。",
         "ichM15CredibilityRiskZh": "中：无临床锚定绝不可单凭静态 R2×R3 豁免。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -481,7 +553,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your dynamic PBPK predicts CYP3A4 recovery within 72 hours post-cessation. Provide sensitivity analyses across hepatic CYP3A4 turnover half-lives (24–72 hr) and confirm whether circulating metabolites contribute to persistent TDI.",
         "reviewerConcernZh": "FDA OCP 严防低估停药后残余抑制导致窄窗药中毒，重点查 k_deg 敏感性与长半衰期活性代谢物。",
         "rebuttalStrategyZh": "呈递 24/36/72h 三档 k_deg 灵敏度曲线、Parent+M1 联合灭活 ODE 以及临床停药 +72h 咪达唑仑实测验证（预测误差 <12%），并配套窄窗底物 TDM 重启条款。",
@@ -489,7 +561,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "For the mixed TDI/inducer candidate, justify how the PBPK model reconciles acute Day-1 inhibition with steady-state Day-14 net exposure across both sensitive and moderate CYP3A4 substrates.",
         "reviewerConcernZh": "EMA DDI 指南高度关注复合机制分子在用药早期（Day 1–3）与稳态（Day 14）可能出现相反的临床管理需求。",
         "rebuttalStrategyZh": "展示经 Day 1 与 Day 14 临床咪达唑仑双点锚定验证的动态时间曲线，证明 Day 1 急性抑制与 Day 14 稳态净效应预测均在 Guest 准则内，再外推至中度敏感底物。",

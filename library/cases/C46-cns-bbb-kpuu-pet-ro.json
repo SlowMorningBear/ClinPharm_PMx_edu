@@ -135,14 +135,86 @@
     "simulatorTitleZh": "CNS 血脑屏障 Kp,uu,brain vs CSF 误判与脑 PET 受体占有率（RO）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲手复现 CNS-502 的 3.4 倍 CSF 陷阱",
-        "instructionZh": "将血浆游离浓度设为 35 nM（对应 20 mg QD 均浓）、真实 Kp,uu,brain = 0.25、CSF/血浆比 = 0.85、靶受体 Ki = 5 nM，对比左侧 KPI：朴素 CSF 预测 RO 高达 ~86%，但真实脑 PET RO 仅 ~64%；再把血浆浓度降至 15 nM（模拟 24h 谷值），观察真实谷值脑 RO 暴跌至 ~43%（远低于 60% 起效门槛）！",
-        "takeawayZh": "如果轻信腰穿 CSF 浓度推进 20 mg QD，患者夜间及给药前真实脑内靶点覆盖将严重不足，直接导致 II 期失败。"
+        "title": "实验 1 · 把浓度倍数和占有率差分开",
+        "instructionZh": "将游离血浆浓度设为 35 nM，手算 CSF 与组织浓度之比，并读取两张 RO 卡。仅将血浆浓度调到 15 nM，记录脑内 PET 模型 RO。",
+        "takeawayZh": "占有率函数 C/(Ki+C) 会压缩高浓度差异。两点并无取样时刻，不能认定第二点是实测谷值。",
+        "task": {
+          "id": "C46-E1",
+          "simulatorType": "cns_bbb_pet_ro",
+          "startZh": "载入本案参数，将脑组织 Kp,uu 调到 0.25，保留 CSF 比 0.85 和 Ki 5 nM。",
+          "stepsZh": [
+            "将游离血浆浓度设为 35 nM，手算 CSF 与组织浓度之比，并读取两张 RO 卡。",
+            "仅将血浆浓度调到 15 nM，记录脑内 PET 模型 RO。"
+          ],
+          "checks": [
+            {
+              "labelZh": "两种浓度之比",
+              "value": 3.4,
+              "tolerance": 0.005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "35nM组织RO",
+              "value": 63.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "35nM替代RO",
+              "value": 85.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "15nM组织RO",
+              "value": 42.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明浓度比由 0.85/0.25 给出。",
+            "以 85.6/63.6 说明同一倍数不会原样传给 RO。"
+          ]
+        }
       },
       {
-        "title": "实验 2：利用人体 PET 曲线反推精准 60%–85% 治疗窗血浆目标浓度",
-        "instructionZh": "保持 Kp,uu,brain = 0.25 与 Ki = 5 nM，拖动血浆游离浓度滑块寻找使真实脑 PET RO 落在 60%–85% 绿区的血浆游离浓度区间（约 30–115 nM），对比若无 PET 盲目推高血浆至 120 nM 时若人类真实 Kp,uu = 0.50 会如何冲破 90% 毒性红线。",
-        "takeawayZh": "人体 PET 实测把“血浆游离浓度 → 真实脑 RO”的黑箱彻底打开，让 II 期剂量一击命中 60%–85% 黄金窗。"
+        "title": "实验 2 · 反算连续边界并检查滑块步长",
+        "instructionZh": "手算满足比例 r 的血浆浓度 Ki × r / [(1−r) × Kp,uu]，分别代入 0.60 和 0.85。在血浆滑块上比较 110 与 115 nM，记录后者的组织 RO。",
+        "takeawayZh": "110 nM 是边界以下较近的网格点。参考线不代表已验证的疗效或毒性阈值。",
+        "task": {
+          "id": "C46-E2",
+          "simulatorType": "cns_bbb_pet_ro",
+          "startZh": "载入本案参数，设 Kp,uu 为 0.25，Ki 5 nM。用图中的 60% 和 85% 作练习参考线。",
+          "stepsZh": [
+            "手算满足比例 r 的血浆浓度 Ki × r / [(1−r) × Kp,uu]，分别代入 0.60 和 0.85。",
+            "在血浆滑块上比较 110 与 115 nM，记录后者的组织 RO。"
+          ],
+          "checks": [
+            {
+              "labelZh": "60%对应血浆浓度",
+              "value": 30.0,
+              "tolerance": 0.005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "85%对应血浆浓度",
+              "value": 113.33,
+              "tolerance": 0.005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "115nM的组织RO",
+              "value": 85.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "区分 113.33 的连续解与可选的 5 nM 网格。",
+            "说明上界若向上取整至 115，读数已越过 85%。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -257,7 +329,7 @@
     },
     {
       "id": "CIT-C46-3",
-      "title": "Di L, Rong H, Feng B. Demystifying Brain Penetration in Central Nervous System Drug Discovery (Kp,uu,brain vs CSF)",
+      "title": "Di L, Rong H, Feng B. Demystifying brain penetration in central nervous system drug discovery. Miniperspective. J Med Chem. 2013;56(1):2-12",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Journal of Medicinal Chemistry",
       "year": 2013,

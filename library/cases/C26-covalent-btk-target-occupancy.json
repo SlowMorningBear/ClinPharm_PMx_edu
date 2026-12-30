@@ -135,14 +135,80 @@
     "simulatorTitleZh": "不可逆共价抑制剂（BTK / KRAS）血浆脉冲 vs 靶酶再合成周转占有率模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证极短血浆半衰期（3h）与全天 >90% 共价靶点占有率的奇迹解耦",
-        "instructionZh": "将「血浆半衰期」设为 3.0 hr，「给药间隔」设为 24 hr (QD)，「口服剂量」设为 160 mg，「靶酶再合成半衰期 T1/2,resyn」设为 36 hr（模拟外周血 PBMC）。观察右轴血浆游离浓度在 12 小时后几乎跌至零，但左轴稳态谷值共价占有率依然稳居高台！",
-        "takeawayZh": "不可逆共价键让药效彻底挣脱血浆消除半衰期的束缚，证明用传统血浆谷浓度评价共价抑制剂完全南辕北辙！"
+        "title": "实验 1 · 血浆残留和占有率谷值",
+        "instructionZh": "读血浆谷浓度、占有率谷值与峰值。用峰减谷求占有率相差的百分点，检查“全天高于 90%”的说法。",
+        "takeawayZh": "有限时窗内，血浆残留很低时仍可保留部分占有。卡片按末段取值，没有检验严格稳态。",
+        "task": {
+          "id": "C26-E1",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，保留血浆半衰期 3 h、间隔 24 h、再合成半衰期 36 h。",
+          "stepsZh": [
+            "读血浆谷浓度、占有率谷值与峰值。",
+            "用峰减谷求占有率相差的百分点，检查“全天高于 90%”的说法。"
+          ],
+          "checks": [
+            {
+              "labelZh": "血浆谷浓度",
+              "value": 0.36,
+              "tolerance": 0.005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "占有率谷值",
+              "value": 76.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "峰谷差",
+              "value": 19.3,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            }
+          ],
+          "rubricZh": [
+            "解释浓度与占有率的单位不同。",
+            "指出 95.5% 是峰值，谷值足以反驳全程超过 90%。"
+          ]
+        }
       },
       {
-        "title": "实验 2：复现肿瘤淋巴结快周转（T1/2,resyn = 16–20h）下 160 mg QD 掉链子 vs 160 mg BID 完美锁死",
-        "instructionZh": "把「靶酶再合成半衰期 T1/2,resyn」从 36 hr 调快到 16 hr（模拟高增殖肿瘤淋巴结），观察 160 mg QD（24h 间隔）下谷值占有率明显下滑；随后仅将「给药间隔」切到 12 hr (BID)，立刻看到稳态谷值靶点占有率飙升回 >90%–95%，且单次血浆脉冲尖峰并无攀升！",
-        "takeawayZh": "当病灶组织新蛋白合成较快时，把给药间隔缩短一半（QD → BID）来压缩蛋白再生窗口，远比硬堆高剂量 QD 更高效、更低脱靶毒性！"
+        "title": "实验 2 · 分清再合成和输入节拍",
+        "instructionZh": "读取占有率谷值，和原先 36 h 情景比较。仅作等总量模拟，将输入改为 80 mg、间隔 12 h，记录占有率谷值与峰值。",
+        "takeawayZh": "缩短再合成半衰期使谷值下降。等总量比较中谷值上移、峰值下移，不能由此判断某个组织的实际覆盖。",
+        "task": {
+          "id": "C26-E2",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，把靶酶再合成半衰期改成 18 h，保留模拟输入 160 mg、间隔 24 h。",
+          "stepsZh": [
+            "读取占有率谷值，和原先 36 h 情景比较。",
+            "仅作等总量模拟，将输入改为 80 mg、间隔 12 h，记录占有率谷值与峰值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "24h谷值",
+              "value": 58.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "12h谷值",
+              "value": 77.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "12h峰值",
+              "value": 86.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "写出两个情景的日总量相同。",
+            "解释为何只改间隔会同时改变总输入，使归因混乱。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -266,7 +332,7 @@
         "issueId": "C26-ISS-1",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定经核实的不可逆共价 BTK 抑制剂监管先例：Zanubrutinib（Brukinsa，NDA 213217，2019）与 Ibrutinib（Imbruvica，NDA 205552）血浆半衰期仅 2–6 小时，依靠 Cys481 不可逆共价失活彻底解耦 PK 与 PD；Brukinsa 淋巴结配对活检实测 160 mg BID 稳态谷值 BTK 占有率 100% vs 320 mg QD ~94%（PBMC 均为 100%），印证增殖肿瘤淋巴结 BTK 新合成速度显著快于外周血静息 PBMC。",
         "titleZh": "外周血 PBMC 100% 占有率的假象：增殖淋巴结 BTK 快速周转与共价失活解耦模型",
         "titleEn": "Beyond 100% PBMC Occupancy: Modeling Rapid Lymph-Node BTK Resynthesis in Covalent Inhibition",
@@ -413,7 +479,7 @@
         "issueId": "C26-ISS-4",
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 Acalabrutinib（Calquence，NDA 216387，ELEVATE-PLUS / Study D8220C00018）已核实真实监管里程碑：原游离碱胶囊因 pH >6 极难溶被迫禁止联用 PPI；阿斯利康改用 pH 非依赖性马来酸盐片剂（AMT），经 BE + 相同 BTK 占有率 + 拉贝拉唑 PPI 暴露可比及高脂餐 AUC 不变（Cmax 降 ~50%），成功获 FDA 批准“随餐或空腹、可与 PPI 同服”标签。",
         "titleZh": "解除老年 CLL 患者 PPI 禁忌魔咒：复刻 Calquence 马来酸盐片剂与 BTK 占有率双重桥接",
         "titleEn": "Eliminating the PPI Restriction in Elderly CLL: Replicating the Calquence Maleate Tablet & BTK Occupancy Bridge",
@@ -466,7 +532,7 @@
         "clinicalBurdenReducedZh": "以每臂 6–8 例配对淋巴结穿刺活检外推大样本组织占有率，避免大样本重复侵入性淋巴结活检与错误选量。",
         "dataInputsAndAssumptionsZh": "输入体外 kinact/KI、人血浆游离分数 fu、血浆密集 PK（t1/2=3 h）及配对 PBMC/淋巴结游离 BTK ELISA 数据；假设共价失活不可逆且淋巴结内游离药物与血浆快速平衡。",
         "ichM15CredibilityRiskZh": "高影响力（直接决定剂量/频次淘汰与食物标签论证）；需在生物分析中彻底排除离体游离药物二次共价结合伪影并以肿瘤实测淋巴结谷占有率做外部检验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -474,7 +540,7 @@
         "clinicalBurdenReducedZh": "复刻 Ibrutinib 与 Calquence 范式，豁免 4 项独立中效 CYP3A4 抑制/诱导临床试验及额外 H2RA 胃酸交互试验，总省费 >$6M。",
         "dataInputsAndAssumptionsZh": "输入 14C 微剂量 IV/PO 绝对生物利用度（锁定 Fg/Fh）、临床伊曲康唑（8.5×）与利福平实测数据、盐型片剂多 pH 溶出与拉贝拉唑桥接数据。",
         "ichM15CredibilityRiskZh": "高风险（高首过药物 Fg/Fh 拆分对中效抑制预测极敏感）；需在 FDA MIDD Paired Meeting 展示微剂量 IV 锚定后的严格 Guest 校验与敏感性区间。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -482,7 +548,7 @@
         "clinicalBurdenReducedZh": "在单一主 III 期（160 mg BID）外仅靠 80 例随机桥接队列即完成安全/占有率定量比对并争取 USPI 双方案灵活性，省去第二项大型 III 期。",
         "dataInputsAndAssumptionsZh": "对比 160 mg BID 与 320 mg QD 队列的 Cmax vs AUC0-24,ss、胶原诱导全血血小板聚集抑制、家庭血压、ECG 及早期出血事件。",
         "ichM15CredibilityRiskZh": "中-高风险；长期房颤发生需 12–24 个月随访，早期桥接须辅以脱靶激酶生化选择性及血小板 PD 哨兵作为先行安全指标。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -496,7 +562,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your 160 mg BID and 320 mg QD regimens achieve comparable daily AUC, yet 320 mg QD produces 1.85-fold higher Cmax and slightly lower trough lymph-node BTK occupancy (95% vs 99%). Justify your pivotal regimen choice and whether both regimens can be supported in labeling.",
         "reviewerConcernZh": "FDA 临床药理与血液肿瘤审评员沿袭 Zanubrutinib（NDA 213217）审查尺度，核实淋巴结谷值占有率 95% vs 99% 是否影响耐药逃逸，以及 320 mg QD 更高 Cmax 是否削弱脱靶心血管安全。",
         "rebuttalStrategyZh": "主关键 III 期选用淋巴结占有率最高（99%）且 Cmax 最低的 160 mg BID 以最大化长期 PFS 与低房颤/出血差异化优势；同步提交 N=80 随机 160 mg BID vs 320 mg QD 桥接队列数据，证实 320 mg QD 日总 AUC 匹配、淋巴结谷占有中位数达 95%（超越 Brukinsa 94% 获批标杆）且脱靶血小板抑制/ECG 安全可比，参照 Brukinsa 范例支持说明书保留 320 mg QD 作为依从性备选。",
@@ -504,7 +570,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In your salt-form commercial tablet bridge, a high-fat meal decreased BTK-320 Cmax by ~45% with unchanged AUC. Given that covalent target inactivation depends on peak exposure rate, justify administering the tablet 'with or without food'.",
         "reviewerConcernZh": "EMA 对不可逆共价抑制剂尤为敏锐：虽然 AUC 未变，但高脂餐拉低 Cmax ~45% 后是否会削弱单次给药的不可逆结合效率（kinact·Cu）从而降低靶点占有？",
         "rebuttalStrategyZh": "援引 Acalabrutinib 马来酸盐片剂（ELEVATE-PLUS，高脂餐同样使 Cmax 降 ~50% 而 AUC 不变，获美欧批准随餐或空腹）的成熟先例，并直接呈报 BTK-320 共价动力学积分推导：在非饱和区 [Cu << KI] 下，不可逆失活总量正比于游离浓度的时间积分（即 AUCu × kinact/KI）而非瞬时 Cmax；辅以健康受试者餐后 vs 空腹实测 PBMC BTK 占有率完全一致（>98%）的硬证据闭环说服。",
@@ -512,7 +578,7 @@
       },
       {
         "agency": "PMDA (Japan)",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your CYP3A4 moderate-inhibitor dose reduction (80 mg QD with diltiazem/fluconazole) relies on Simcyp PBPK calibrated to itraconazole. Verify how gut vs hepatic extraction (Fg vs Fh) was separated and whether Japanese CYP3A5/body-weight differences affect steady-state safety.",
         "reviewerConcernZh": "PMDA 对高首过 CYP3A4 底物仅靠口服强抑制剂即外推中效抑制剂的 PBPK 预测持高度审慎态度，重点审查肠道首过 Fg 拆分准确性及日本人群体格/CYP3A5 表达差异。",
         "rebuttalStrategyZh": "呈报专门开展的 14C 微剂量 IV/PO 绝对生物利用度数据以实验性锁死 Fg 与 Fh（消除纯口服拟合的辨识度退化），展示 Simcyp 对伊曲康唑与利福平实测数据的双端高精度校验，并提交体外重组 CYP3A4 vs CYP3A5 代谢比例（证明 CYP3A5 贡献 <10%）及亚裔/欧美 PopPK 无种族差异报告，同时在共价周转模型中证实 80 mg QD 联用中效抑制剂时仍维持 96% 淋巴结占位。",

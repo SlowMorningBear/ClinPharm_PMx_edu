@@ -143,14 +143,74 @@
     "simulatorTitleZh": "新生儿与婴幼儿发育成熟度（Rhodin 2009 GFR + CYP3A4 Ontogeny）PopPK/PBPK 引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 FDA 暂停警报——观察 32 周早产儿（1.6 kg）套用朴素 WT^0.75 的 4 倍毒性爆表！",
-        "instructionZh": "将「PMA」调至 32 周、「体重」1.6 kg、「肾清除占比」0.85、「剂量」20 mg/kg、「间隔」点选 Q8H：亲眼看「朴素 WT^0.75 高估倍率」飙升至 >3.8×，新生儿 AUC24 炸穿成人目标 3 倍以上！随后切换间隔至 Q12H 并按右侧「推荐等暴露剂量」回调，见证暴露精准落回成人 1.00× 绿区！",
-        "takeawayZh": "胎龄 28–34 周早产儿绝非「缩小版成人」：必须同时把给药间隔拉长（如 Q12H）并按 PMA 成熟度减量，才能精准对齐成人暴露窗！"
+        "title": "实验 1 · 成熟度倒数与暴露比的分母相同吗？",
+        "instructionZh": "读取综合成熟度 F_mat，转成小数后求倒数，核对「朴素 WT^0.75 高估倍率」。独立读取相对成人 AUC24 比值，说明它与第一项倍率分别在比较什么。",
+        "takeawayZh": "先写清两项比值的分子和分母，再判断能否互换。",
+        "task": {
+          "id": "C66-E1",
+          "simulatorType": "neonatal_ontogeny_pbpk",
+          "startZh": "载入本案参数，保持虚构样例的 PMA 为 32 周，不改变任何给药输入。",
+          "stepsZh": [
+            "读取综合成熟度 F_mat，转成小数后求倒数，核对「朴素 WT^0.75 高估倍率」。",
+            "独立读取相对成人 AUC24 比值，说明它与第一项倍率分别在比较什么。"
+          ],
+          "checks": [
+            {
+              "labelZh": "综合成熟度",
+              "value": 19.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "清除率高估倍率",
+              "value": 5.08,
+              "tolerance": 0.01,
+              "unit": "×"
+            },
+            {
+              "labelZh": "相对成人 AUC24 比值",
+              "value": 2.63,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "一个比较是否纳入成熟度的清除率，一个比较相对成人参照的模拟暴露。两者不相等。",
+            "清除率高估不能直接解释为同倍数的毒性，显示值也不能用于新生儿给药。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比「纯肾清除药 (f_renal=0.95)」与「纯 CYP3A4 肝代谢药 (f_renal=0.05)」的发育成熟曲线差异",
-        "instructionZh": "将「PMA」设为 40 周足月出生、体重 3.4 kg，来回拖动「肾脏清除占比 f_renal」从 0.95 到 0.05，观察 Rhodin 肾 GFR（蓝线）与 CYP3A4 肝成熟（紫线）在足月出生至 6 个月间的不同爬坡速率。",
-        "takeawayZh": "不同清除途径在生命早期的发育时间表迥异，因此 PBPK/PopPK 必须先按质量平衡/DDI 拆分 f_renal 与各 CYP/UGT 代谢分数，再分别加载对应 Ontogeny 函数！"
+        "title": "实验 2 · 综合成熟度会落在两条路径之外吗？",
+        "instructionZh": "核对卡片下方的肾与肝成熟度。将 f_renal 依次设为 0.95 和 0.05，记录两次综合值。按肾权重乘肾成熟度、余下权重乘肝成熟度后相加，检查结果是否夹在两者之间。",
+        "takeawayZh": "这项加权练习不估计真实个体清除率或剂量。",
+        "task": {
+          "id": "C66-E2",
+          "simulatorType": "neonatal_ontogeny_pbpk",
+          "startZh": "载入本案参数，固定 PMA 和体重，仅比较清除路径权重。",
+          "stepsZh": [
+            "核对卡片下方的肾与肝成熟度。将 f_renal 依次设为 0.95 和 0.05，记录两次综合值。",
+            "按肾权重乘肾成熟度、余下权重乘肝成熟度后相加，检查结果是否夹在两者之间。"
+          ],
+          "checks": [
+            {
+              "labelZh": "肾权重 0.95 时综合值",
+              "value": 20.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "肾权重 0.05 时综合值",
+              "value": 15.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "综合值均落在约 15.3% 到 20.5% 之间，增加肾权重时更靠近肾成熟度。",
+            "权重 0.95 和 0.05 仍是混合路径。固定周龄的比较不足以推断整个发育轨迹。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -260,7 +320,7 @@
         "issueId": "C66-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（FDA Neonatal ClinPharm Guidance (2022); Rhodin 2009 (PMID 18846389); Merrem NDA 050706）。",
         "titleZh": "新生儿体液占比高达 80% 导致表观分布容积（V/kg）显著高于成人！",
         "titleEn": "Elevated Neonatal Extracellular Water Expands Apparent V/kg by 45%",
@@ -307,7 +367,7 @@
         "issueId": "C66-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（FDA Neonatal ClinPharm Guidance (2022); Rhodin 2009 (PMID 18846389); Merrem NDA 050706）。",
         "titleZh": "NICU 残余血机会采样出现 18% 样本未记录准确输液结束时间或取自给药同一管路！",
         "titleEn": "NICU Scavenged Sampling Line Contamination & Missing Timestamp Control",
@@ -454,7 +514,7 @@
         "clinicalBurdenReducedZh": "直接满足 FDA 2022 新生儿指南，解除临床暂停风险并获准启动入组",
         "dataInputsAndAssumptionsZh": "核心模型工具：Rhodin GFR + Salem CYP3A4 Ontogeny PopPK/PBPK Prior Model；关键输出与假设：消除 3.0–4.5× 早产清除率高估的 4 格 GA×PNA 剂量表及 10,000 例虚拟新生儿 AUC24 覆盖图。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -462,7 +522,7 @@
         "clinicalBurdenReducedZh": "赢得多中心 NICU IRB 快速批件并显著加速极早产儿入组效率",
         "dataInputsAndAssumptionsZh": "核心模型工具：D-Optimal Sparse + Scavenged Micro-Sampling PopPK Estimation；关键输出与假设：基于 25 µL 微采的 3 点最优采样窗 + N=12 中期 PopPK 贝叶斯参数更新（RSE <15%）。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -470,13 +530,13 @@
         "clinicalBurdenReducedZh": "无需开展大型新生儿随机对照药效试验即获批美欧新生儿标签与 6 个月儿科独占期",
         "dataInputsAndAssumptionsZh": "核心模型工具：ICH E11A Neonatal Monte Carlo %fT>MIC PTA Extrapolation；关键输出与假设：全亚层联合 PTA 与安全上限概率分布报告，直接支撑 USPI Section 2.2 与 SmPC 4.2。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your 4-tier GA×PNA dosing table has discrete jumps at PNA = 14 days and GA = 32 weeks. Demonstrate that infants right at the boundary (e.g., GA 31.9 wk vs 32.1 wk) do not experience unsafe exposure spikes or sub-therapeutic troughs.",
         "reviewerConcernZh": "FDA 儿科定量审评必查分层界线两侧（边界效应）的暴露连续性与安全余量。",
         "rebuttalStrategyZh": "展示专门针对边界亚群（GA 31–33 周、PNA 12–16 天）的虚拟群体第 5–95 百分位 AUC24 与 %fT>MIC 敏感性箱线图，证实跨界切换时的暴露跳跃 <22%，全员仍严守成人 0.75–1.30× 安全有效走廊且远低于 2× 惊厥阈值。",
@@ -501,7 +561,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "NEO-660-PED1: Open-Label, Multi-Center Maturation-Guided PK, Safety, and Tolerability Study in Preterm and Term Neonates (<90 Days)",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "在 PMA 26–52 周新生儿与低龄婴儿中验证 Rhodin/CYP3A4 成熟度指导的 GA×PNA 分层给药方案，确认稳态暴露匹配成人目标并评估安全性。",
       "designSummaryZh": "多中心、开放标签、分 3 个胎龄/日龄分层队列入组，采用基于先验发育成熟度推导的分层给药表，并在前 12 例完成后执行中期 PopPK 确认。",
       "cohortsAndSampleSizeZh": "计划入组 N = 48 例新生儿（队列 1：GA <32 周、PNA <14 天 16 例；队列 2：GA <32 周、PNA ≥14 天或 GA ≥32 周、PNA <14 天 16 例；队列 3：GA ≥32 周、PNA ≥14 天 16 例）。",

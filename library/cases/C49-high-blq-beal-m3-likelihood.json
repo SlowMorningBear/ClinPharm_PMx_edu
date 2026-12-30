@@ -136,14 +136,80 @@
     "simulatorTitleZh": "高比例终末相 BLQ 偏差（M1 丢弃 vs Beal M3 精确似然法）对比模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 ONC-715 34% BLQ 场景下的 M1 半衰期灾难性虚增",
-        "instructionZh": "将终末相 BLQ 缺失比例调至 35%，将真实消除半衰期设为 16 小时，对比上方红蓝 KPI：M1 丢弃法将 16h 半衰期严重高估至 ~25–27 小时（正向偏差超 +55%），而 Beal M3 精确似然法几乎无偏锁定 16 小时真值！",
-        "takeawayZh": "当终末 BLQ 超过 15%–20% 时，M1 丢弃法会系统性制造“假长半衰期”，直接诱导临床团队错选过长给药间隔（如误选 Q48H）。"
+        "title": "实验 1 · 半衰期偏差要用哪个分母？",
+        "instructionZh": "读 M1、M3 两张半衰期卡，分别与 18 h 比较。令 f = 0.35，按题设 100 × (0.95f + 0.85f²) 复算 M1 百分偏差，保留一位小数。",
+        "takeawayZh": "这里用固定关系近似两种处理方式，没有对受试者浓度重新做似然拟合。",
+        "task": {
+          "id": "C49-E1",
+          "simulatorType": "blq_m3_tvc_bias",
+          "startZh": "载入本案参数，核对真实半衰期 18 h。BLQ 滑块每格 5 个百分点，用 35% 近似题中的 34%。",
+          "stepsZh": [
+            "读 M1、M3 两张半衰期卡，分别与 18 h 比较。",
+            "令 f = 0.35，按题设 100 × (0.95f + 0.85f²) 复算 M1 百分偏差，保留一位小数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "M1 半衰期",
+              "value": 25.9,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "M3 半衰期",
+              "value": 18.2,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "M1 高估偏差",
+              "value": 43.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明偏差以 18 h 为分母。先把 M1 舍入再算百分比会有差异。",
+            "M3 与设定值仍有差距。一次演示不能证明估计量无偏。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证升级生物分析灵敏度（将 BLQ 压降至 5%）后 M1 与 M3 的收敛一致",
-        "instructionZh": "保持真实半衰期 16 小时，将终末相 BLQ 比例从 35% 降至 5%（模拟后续 IIb/III 期升级 0.05 ng/mL 灵敏度方法），观察 M1 偏差迅速收窄至 <5% 临床可忽略区间。",
-        "takeawayZh": "完美印证“历史数据用 M3 无偏救援 + 未来关键试验升级灵敏度压低 BLQ <5%”的双轨黄金策略！"
+        "title": "实验 2 · 缺失比例下降后差距归零了吗？",
+        "instructionZh": "在 BLQ 为 35% 时，用卡片的 M1 减 M3，记录差值。把「终末相 BLQ 缺失比例」调至 5%，重算差值并读取 M1 的百分偏差。",
+        "takeawayZh": "滑块最低是 5%。本题不能推断零缺失时的实际估计精度。",
+        "task": {
+          "id": "C49-E2",
+          "simulatorType": "blq_m3_tvc_bias",
+          "startZh": "载入本案参数，保留半衰期 18 h 和混杂强度 0.20。",
+          "stepsZh": [
+            "在 BLQ 为 35% 时，用卡片的 M1 减 M3，记录差值。",
+            "把「终末相 BLQ 缺失比例」调至 5%，重算差值并读取 M1 的百分偏差。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点两法之差",
+              "value": 7.7,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "调整后两法之差",
+              "value": 0.9,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "调整后 M1 高估偏差",
+              "value": 5,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "比较两次差值，指出差距缩小但仍非零。",
+            "即使 M3 卡片等于 18 h，也可能来自显示舍入。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -371,7 +437,7 @@
         "issueId": "C49-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管框架与先例：FDA Project Optimus 终稿指南（2024 年 8 月）及 Lumakras（sotorasib，NDA 214665，2021 年获批后被迫补做 960 mg vs 240 mg PMR 随机剂量对比研究 CodeBreaK 201）警示申办方必须在注册前完成至少两个剂量的随机剂量优化（侧重估计精度而非 80% 优效假设检验）。",
         "titleZh": "Project Optimus 随机 IIb 期（40 vs 80 mg QD）样本量与 E-R 平坦度博弈",
         "titleEn": "Project Optimus Randomized Dose Optimization (40 vs 80 mg QD): Estimation Precision & E-R Flattening",
@@ -481,7 +547,7 @@
         "clinicalBurdenReducedZh": "避免 420 例传统优效假设检验剂量对比试验，以每组 40 例随机 IIb 期无缝衔接 III 期。",
         "dataInputsAndAssumptionsZh": "随机 IIb 期（40 vs 80 mg QD）超敏 PK + 纵向 RECIST 肿瘤径线 + ctDNA 清除 + Grade ≥3 AE；校正基线肿瘤负荷与体能混杂。",
         "ichM15CredibilityRiskZh": "若用 M1 偏倚模型反推的个体 EBE 谷浓做 E-R，会人为压缩暴露跨度并扭曲 IC80 阈值，必须严格基于 M3/超敏实测模型输出暴露指标。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -489,7 +555,7 @@
         "clinicalBurdenReducedZh": "精准压缩剂量优化样本量并提前通过 FDA EOP1/Type B 书面确认，节省 18 个月研发周期。",
         "dataInputsAndAssumptionsZh": "M3 纠偏 PopPK + Phase 1b 初步 TGI/AE 参数不确定性分布（1,000 次虚拟试验蒙特卡洛模拟）。",
         "ichM15CredibilityRiskZh": "须涵盖多种真实 E-R 场景（平坦、中度单调、倒 U 型毒性抵消）压力测试决策规则的鲁棒性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
@@ -503,7 +569,7 @@
       },
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "For your Project Optimus randomized Phase 2b study comparing 40 mg vs 80 mg QD (N=40/arm), justify why 40 mg QD—which showed lower Cmin relative to your preclinical IC80—is an appropriate lower dose comparator and how you will guard against selecting an underdosed regimen based solely on early ORR.",
         "reviewerConcernZh": "FDA OCE 既反对盲推 MTD，也同样反对挑一个毫无活性的“稻草人低剂量”走过场，同时警惕仅看 12 周 ORR 忽略长期 PFS/耐药。",
         "rebuttalStrategyZh": "以 M3 纠偏后的真实 16h 半衰期 PK 数据证明：40 mg QD 虽谷值处于 IC60–IC75 区间，但日均暴露仍覆盖 ≥IC80 达 14 小时且在 Phase 1b backfill 已展现明确客观缓解（ORR ~30%）与更低 3 级肝酶毒性，绝非稻草人剂量；同时在选量决策中结合 16 周 ORR、纵向肿瘤缩小深度（TGI）、血浆 ctDNA 深度清除及 6 个月 PFS 趋势综合评判。",

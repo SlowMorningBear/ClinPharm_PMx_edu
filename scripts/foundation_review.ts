@@ -1,0 +1,116 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { CaseModuleSchema, type CaseModule } from '../library/schema/schemas';
+import { questionRevision, shuffledOptions, visibleOptionLabel } from '../web/src/utils/assessment';
+
+const usage = '用法  npx tsx scripts/foundation_review.ts --out <新目录> --seed <负责人保留的种子>';
+const sourceDir = fileURLToPath(new URL('../library/cases/', import.meta.url));
+const digest = (text: string) => createHash('sha256').update(text).digest('hex');
+
+function readQuestions() {
+  const files = readdirSync(sourceDir);
+  return Array.from({ length: 8 }, (_, index) => 'C' + (105 + index)).flatMap(caseId => {
+    const matches = files.filter(name => name.startsWith(caseId + '-') && name.endsWith('.json'));
+    if (matches.length !== 1) throw new Error(caseId + ' 必须恰有一个案例源文件');
+    const lesson = CaseModuleSchema.parse(JSON.parse(readFileSync(join(sourceDir, matches[0]), 'utf8')));
+    const issues = lesson.programDossier.lifecycleIssues;
+    if (lesson.id !== caseId || issues.length !== 4 || new Set(issues.map(i => i.issueId)).size !== 4) {
+      throw new Error(caseId + ' 案例编号或议题清单异常');
+    }
+
+    type Decision = CaseModule['act2Decision'] | typeof issues[number]['miniDecision'];
+    function question(issueId: string | null, decision: Decision) {
+      const { promptZh, options } = decision;
+      if (options.length !== (issueId === null ? 4 : 3) ||
+          new Set(options.map(o => o.id)).size !== options.length ||
+          options.filter(o => o.verdict === 'OPTIMAL').length !== 1) {
+        throw new Error(caseId + ' 的选项数、标识或判定异常');
+      }
+      // Only the main decision shows a summary before submission. Never copy whole source options.
+      const choices = options.map(o => ({
+        id: o.id, verdict: o.verdict,
+        text: visibleOptionLabel(o.label) + ('summaryZh' in o ? '　' + o.summaryZh : ''),
+      }));
+      for (const field of [promptZh, ...choices.map(c => c.text)]) {
+        if (!field.trim() || /[\r\n]|OPT_[A-D]|OPTIMAL|HIGH_RISK|最优解|正确答案|方案\s*[A-D][:：]/.test(field)) {
+          throw new Error(caseId + ' 题干或可见选项含空白、换行或答案标记，请人工复核');
+        }
+      }
+      return { caseId, issueId, revision: questionRevision(caseId), promptZh, choices };
+    }
+    return [question(null, lesson.act2Decision), ...issues.map(i => question(i.issueId, i.miniDecision))];
+  });
+}
+
+function buildPacket(seed: string) {
+  const source = readQuestions();
+  // Reuse the UI's Fisher-Yates shuffle with a repeatable sequence, independent of the verdicts.
+  let draw = 0;
+  const random = () => createHash('sha256').update(JSON.stringify([seed, draw++])).digest().readUInt32BE() / 2 ** 32;
+  const pages: string[] = [];
+  const questions = shuffledOptions(source, random).map((q, index) => {
+    const number = 'Q' + String(index + 1).padStart(2, '0');
+    const choices = shuffledOptions(q.choices, random);
+    pages.push(['## ' + number, q.promptZh, choices.map((c, i) => (i + 1) + '. ' + c.text).join('\n')].join('\n\n'));
+    return {
+      number, caseId: q.caseId, issueId: q.issueId, revision: q.revision,
+      choices: choices.map((c, i) => ({
+        position: i + 1, optionId: c.id, verdict: c.verdict, correct: c.verdict === 'OPTIMAL',
+      })),
+    };
+  });
+
+  const body = pages.join('\n\n');
+  const packetId = 'R-' + digest(body).slice(0, 16);
+  const booklet = [
+    '# 定量药理基础课 · 独立评阅题册',
+    '册号 ' + packetId + '　共 ' + questions.length + ' 题',
+    '本册仅供教学评阅。请独立阅读题干与选项，不查阅原课或与另一位评阅人讨论。',
+    '在随附表格中按题号填写本册的选项序号和判断依据。若信息不足、多项可成立或无合适选项，请填「待核」，列出相关序号、缺失信息和改写建议。见过原题请如实标记。',
+    body,
+  ].join('\n\n') + '\n';
+  const form = (reviewer: string) => '\uFEFF' + [
+    '册号,评阅代号,题号,所选序号或待核,判断依据,其他可能成立的序号,缺失信息或歧义,改写建议,是否见过原题',
+    ...questions.map(q => [packetId, reviewer, q.number, '', '', '', '', '', ''].join(',')),
+  ].join('\r\n') + '\r\n';
+  const key = {
+    formatVersion: 1, reviewStatus: 'pending', seed, packetId,
+    sourceSha256: digest(JSON.stringify(source)), questions,
+  };
+  return { booklet, form, key };
+}
+
+function main() {
+  const { values } = parseArgs({ options: {
+    out: { type: 'string' }, seed: { type: 'string' }, help: { type: 'boolean' },
+  } });
+  if (values.help) return console.log(usage);
+  if (!values.out?.trim() || !values.seed?.trim()) throw new Error(usage);
+  const dest = resolve(values.out);
+  const { booklet, form, key } = buildPacket(values.seed);
+
+  // Claim a new directory atomically. Never merge into an existing folder or follow an existing symlink.
+  mkdirSync(dest, { mode: 0o700 });
+  const write = (file: string, content: string) => writeFileSync(join(dest, file), content, { flag: 'wx', mode: 0o600 });
+  mkdirSync(join(dest, 'owner'), { mode: 0o700 });
+  write('owner/key.json', JSON.stringify(key, null, 2) + '\n');
+  for (const [name, code] of [['reviewer-1', '甲'], ['reviewer-2', '乙']]) {
+    mkdirSync(join(dest, name), { mode: 0o700 });
+    write(name + '/questions.md', booklet);
+    write(name + '/review.csv', form(code));
+  }
+  console.log('已生成待评材料 ' + key.packetId + '，目录 ' + dest);
+  console.log('仅分别交付对应的 reviewer 目录。owner 含评分映射，仅供负责人保管。尚未开展独立盲审。');
+}
+
+try {
+  main();
+} catch (error) {
+  console.error((error as NodeJS.ErrnoException).code === 'EEXIST'
+    ? '目标已存在，拒绝覆盖。请指定新目录。'
+    : error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+}

@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -22,6 +23,8 @@ const DEFAULT_ADC = {
   linkerDeconjRate_perDay: 0.035,
 };
 
+export const ADC_DDI_EXAMPLE = { ...DEFAULT_ADC, ddiAucFactor: 1.2 };
+
 export const AdcMultiAnalyteSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_ADC));
@@ -34,7 +37,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
           3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ADC)}
+          onClick={() => setInp(preset.merge(DEFAULT_ADC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -50,45 +53,33 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
           <Slider
             label="Q3W 静脉剂量"
             value={inp.dose_mgKg}
-            min={3.2}
-            max={7.4}
-            step={0.2}
-            unit="mg/kg"
+            {...sliderDomains.adc_multianalyte.dose_mgKg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mgKg: v }))}
           />
           <Slider
             label="CYP3A/OATP DDI 载荷暴露倍数"
             value={inp.ddiAucFactor}
-            min={1.0}
-            max={2.5}
-            step={0.05}
-            unit="×"
+            {...sliderDomains.adc_multianalyte.ddiAucFactor}
             onChange={(v) => setInp((p) => ({ ...p, ddiAucFactor: v }))}
           />
           <Slider
-            label="肾功能载荷清除保留比例"
+            label="载荷清除相对倍数 (基准 1)"
             value={inp.renalFactor}
-            min={0.5}
-            max={1.0}
-            step={0.05}
-            unit="(1=正常)"
+            {...sliderDomains.adc_multianalyte.renalFactor}
             onChange={(v) => setInp((p) => ({ ...p, renalFactor: v }))}
           />
           <Slider
             label="血浆接头脱偶联速率 k_dec"
             value={inp.linkerDeconjRate_perDay}
-            min={0.01}
-            max={0.08}
-            step={0.005}
-            unit="/day"
+            {...sliderDomains.adc_multianalyte.linkerDeconjRate_perDay}
             onChange={(v) => setInp((p) => ({ ...p, linkerDeconjRate_perDay: v }))}
           />
           <div className="flex flex-wrap gap-1.5 pt-1">
             <button
-              onClick={() => setInp({ ...DEFAULT_ADC, dose_mgKg: 5.4, ddiAucFactor: 1.22, renalFactor: 1.0 })}
+              onClick={() => setInp(ADC_DDI_EXAMPLE)}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
             >
-              预设：Enhertu + 强 CYP3A (+22%)
+              教学预设 · DDI 倍数 {ADC_DDI_EXAMPLE.ddiAucFactor.toFixed(2)}×
             </button>
             <button
               onClick={() => setInp({ ...DEFAULT_ADC, dose_mgKg: 6.4, ddiAucFactor: 1.0, renalFactor: 0.65 })}

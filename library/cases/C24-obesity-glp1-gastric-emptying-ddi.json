@@ -135,14 +135,92 @@
     "simulatorTitleZh": "口服吸收动力学（胃排空速率 ka 延迟）对 Cmax、Tmax 与 AUC 分化影响模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：模拟胃排空延迟如何猛砍 Cmax、大幅推迟 Tmax，却仅轻度拉低 AUC",
-        "instructionZh": "在口服吸收动力学模拟器中将吸收速率常数（模拟胃排空放缓）大幅调低并拉长延迟时间，对比“基线正常胃排空”与“GLP-1 首剂延迟胃排空”曲线，观察 Cmax 骤降 ~50–60%、Tmax 显著后移数小时，而总面积 AUC 降幅远小于 Cmax！",
-        "takeawayZh": "胃排空是快速吸收口服药进入小肠吸收窗的限速阀门：阀门关小会剧烈削平峰浓度（Cmax）并延迟达峰，即便肠道吸收总量（F）仅微降 20%，也足以危及依赖峰浓起效或窄窗口服药！"
+        "title": "实验 1 · 峰值变小，面积一定等比例缩小吗？",
+        "instructionZh": "载入本案参数。本页只有静态暴露倍数。以下为独立手算，用虚构的 0、2、4、6、8 h 等间隔浓度，单位 ng/mL。基线为 0、8、2、0、0，延迟情景为 0、2、4、3、0。分别找出峰值及其首次出现时间。逐段按相邻两点均值乘 2 h 求和。再算延迟情景相对基线的峰值和面积降幅，降幅填正数。",
+        "takeawayZh": "图上的食物倍数没有吸收速率或胃排空时间输入，不能生成上述曲线，更不能据此判断避孕效果。",
+        "task": {
+          "id": "C24-E1",
+          "simulatorType": "food_formulation_rba",
+          "startZh": "载入本案参数。本页只有静态暴露倍数。以下为独立手算，用虚构的 0、2、4、6、8 h 等间隔浓度，单位 ng/mL。",
+          "stepsZh": [
+            "基线为 0、8、2、0、0，延迟情景为 0、2、4、3、0。分别找出峰值及其首次出现时间。",
+            "逐段按相邻两点均值乘 2 h 求和。再算延迟情景相对基线的峰值和面积降幅，降幅填正数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "延迟情景观测峰时",
+              "value": 4,
+              "tolerance": 0,
+              "unit": "h"
+            },
+            {
+              "labelZh": "基线 AUC₀–₈",
+              "value": 20,
+              "tolerance": 0.01,
+              "unit": "ng·h/mL"
+            },
+            {
+              "labelZh": "延迟情景 AUC₀–₈",
+              "value": 18,
+              "tolerance": 0.01,
+              "unit": "ng·h/mL"
+            },
+            {
+              "labelZh": "观测峰值降幅",
+              "value": 50,
+              "tolerance": 0.01,
+              "unit": "%"
+            },
+            {
+              "labelZh": "面积降幅",
+              "value": 10,
+              "tolerance": 0.01,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "峰时从 2 h 后移到 4 h，峰值下降一半但面积只少十分之一。",
+            "采样格点可能错过真实峰值。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比第 1 周极端冲击 vs 第 4 周快速耐受恢复后的吸收曲线",
-        "instructionZh": "将吸收速率从极端延缓状态回调恢复 60%（模拟连续周给药 4 周后的胃排空 Tachyphylaxis），观察 Cmax 与 Tmax 明显向正常基线靠拢。",
-        "takeawayZh": "快速耐受（Tachyphylaxis）正是 FDA 批准 tirzepatide“仅在启动及每次升阶后 4 周加用屏障避孕”而非终生禁用的核心定量药理基石！"
+        "title": "实验 2 · 用两次观察区分峰值恢复与面积恢复",
+        "instructionZh": "载入本案参数。独立手算，不调餐食滑块。虚构时间仍为 0、2、4、6、8 h，浓度单位 ng/mL。初次观察为 0、2、4、3、0，后续观察为 0、5.6、2.8、1.2、0。读出后续峰值与峰时，按线性梯形算面积。设基线峰值为 8，计算后续峰值弥补了基线与初次峰值之差的百分之几。",
+        "takeawayZh": "两次曲线变化还可能来自采样、饮食或个体内变异。仅凭这组虚构数据不能确认快速耐受或确定保护窗口。",
+        "task": {
+          "id": "C24-E2",
+          "simulatorType": "food_formulation_rba",
+          "startZh": "载入本案参数。独立手算，不调餐食滑块。虚构时间仍为 0、2、4、6、8 h，浓度单位 ng/mL。",
+          "stepsZh": [
+            "初次观察为 0、2、4、3、0，后续观察为 0、5.6、2.8、1.2、0。读出后续峰值与峰时，按线性梯形算面积。",
+            "设基线峰值为 8，计算后续峰值弥补了基线与初次峰值之差的百分之几。"
+          ],
+          "checks": [
+            {
+              "labelZh": "后续峰时",
+              "value": 2,
+              "tolerance": 0,
+              "unit": "h"
+            },
+            {
+              "labelZh": "后续 AUC₀–₈",
+              "value": 19.2,
+              "tolerance": 0.01,
+              "unit": "ng·h/mL"
+            },
+            {
+              "labelZh": "已弥补的峰值差",
+              "value": 40,
+              "tolerance": 0.01,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "用峰值缺口 8 − 4 作分母，用已恢复的 5.6 − 4 作分子。",
+            "峰时回到 2 h，不代表峰值回到 8。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -315,7 +393,7 @@
         "issueId": "C24-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Tirzepatide（Mounjaro NDA 215866, 2022 & Zepbound NDA 217806, 2023）尽管完全无 CYP/转运体酶抑诱导，却因强效延迟胃排空使单剂 5 mg 后复方口服避孕药（COC）Cmax 骤降 55%–66%（EE -59%, NGM -66%, NGMN -55%）、AUC 降 20%–23%、Tmax 推迟 2.5–4.5 h；FDA 最终批准在 USPI Section 7 划定“首次启药后 4 周及每次剂量递增后 4 周改用或加用屏障避孕”。",
         "titleZh": "非 CYP 胃排空延迟引发口服避孕药 Cmax 暴跌 61%–65%：精准划定 4 周过渡保护窗",
         "titleEn": "Non-CYP Gastric Emptying DDI (COC Cmax -61% to -65%): Anchoring the 4-Week Backup Contraception Window",
@@ -466,7 +544,7 @@
         "clinicalBurdenReducedZh": "免除 5 档升阶重复 COC 试验及 6 项以上常规慢病合用药临床 DDI 试验，累计节省 >1,000 万美元与 14 个月。",
         "dataInputsAndAssumptionsZh": "纵向对乙酰氨基酚探针胃排空数据（W1/W4/W8）、5 mg 峰值 COC 实测曲线及目标合用药的 BCS/溶解/渗透参数。",
         "ichM15CredibilityRiskZh": "中高风险：胃排空延迟的个体耐受速率差异大，且高脂餐与 GLP-1 胃动力抑制存在叠加，必须对窄窗药保留通用临床监测安全网。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -488,7 +566,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your COC DDI study was conducted only after a single 5 mg dose, showing 61%–65% Cmax reductions and 21%–24% AUC reductions. Justify why backup contraception is limited to 4 weeks after initiation and each dose escalation rather than throughout the entire treatment duration.",
         "reviewerConcernZh": "FDA 审评官核查“4 周后胃排空恢复”是否足以使高维持剂量（10 mg / 15 mg）稳定期的口服避孕药恢复充分避孕效力，防止肥胖女性意外妊娠暴露胎儿风险。",
         "rebuttalStrategyZh": "呈报纵向对乙酰氨基酚胃排空探针实测数据（证实稳定给药第 4 周胃排空延迟较第 1 周衰减 ~60%，且 15 mg 稳态第 16 周与第 4 周无额外恶化），联合经 5 mg 实测校验的胃肠 PBPK 模型证明稳定期第 5 周起 EE/NGMN AUC 恢复至基线的 88%–94% 且谷浓远高于排卵抑制阈值；主动对齐 Mounjaro/Zepbound USPI 4 周过渡窗标准。",

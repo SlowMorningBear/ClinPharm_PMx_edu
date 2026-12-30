@@ -150,14 +150,86 @@
     "simulatorTitleZh": "FDA 2020 MIST 10% 人独有代谢物门槛与动物毒理覆盖度实时核查引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 IMX-760 在 FIH MAD 中的 18% M4 触发 FDA MIST 独立毒理红灯",
-        "instructionZh": "将「人代谢物占总相关暴露 %」滑块调至 18%，将「毒理动物/人代谢物覆盖比」调至 0.20×（还原大鼠 18% / 猴 22% 现状）。观察右上角「FDA 2020 MIST 判定」卡片立刻变红告警「触发独立毒理」，并对比柱状图中动物覆盖比（0.20×）远低于监管门槛（0.50×）的巨大缺口。",
-        "takeawayZh": "只要稳态代谢物超过总药物相关暴露的 10% 且在所有 GLP 毒理种属中的覆盖均不足人体 50%（理想 ≥100%），即正式触发 FDA 2020 MIST 独立安全性评价义务！"
+        "title": "实验 1 · 代谢物占比与跨种属覆盖用了哪个分母？",
+        "instructionZh": "载入本案参数。保留 M4 人代谢物占比 18%、动物/人覆盖 0.20。筛查触发填 1，未触发填 0。将覆盖倍数换为百分数，对照柱图。读取 MIST 教学筛查。保留 18%，只把覆盖改到 0.50，再记录覆盖百分数和筛查状态。",
+        "takeawayZh": "工具对覆盖采用严格小于 0.50 的教学规则，恰等于时未触发。这个边界不等同于普遍监管豁免。",
+        "task": {
+          "id": "C76-E1",
+          "simulatorType": "fih_safety_margin_mist",
+          "startZh": "载入本案参数。保留 M4 人代谢物占比 18%、动物/人覆盖 0.20。筛查触发填 1，未触发填 0。",
+          "stepsZh": [
+            "将覆盖倍数换为百分数，对照柱图。读取 MIST 教学筛查。",
+            "保留 18%，只把覆盖改到 0.50，再记录覆盖百分数和筛查状态。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原覆盖百分数",
+              "value": 20,
+              "tolerance": 0.005,
+              "unit": "%"
+            },
+            {
+              "labelZh": "原筛查",
+              "value": 1,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            },
+            {
+              "labelZh": "边界覆盖百分数",
+              "value": 50,
+              "tolerance": 0.005,
+              "unit": "%"
+            },
+            {
+              "labelZh": "边界筛查",
+              "value": 0,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            }
+          ],
+          "rubricZh": [
+            "0.20 表示动物暴露为人暴露的 20%。",
+            "18% 则是人体内该代谢物相对总相关暴露的占比。"
+          ]
+        }
       },
       {
-        "title": "实验 2：演练「标准品确证后占比变化」与「筛选高产毒理种属（如犬覆盖达 0.85×）」如何解除警报",
-        "instructionZh": "保持「人代谢物占总相关暴露 %」= 18%，将「毒理动物/人代谢物覆盖比」从 0.20× 逐步右拉至 0.65×（模拟引入犬作为非啮齿类毒理种属或提高稳态给药剂量使 M4 覆盖达标），观察「FDA 2020 MIST 判定」由红转绿「覆盖达标」；再试试把占比降到 8%（模拟标品校正质谱响应后实际 <10%），同样变绿！",
-        "takeawayZh": "解除 MIST 危机有三条黄金路径：① 用真实标准品或 [14C]-hADME 证伪（实际 <10%）；② 在合适毒理种属中提升生成覆盖 ≥50%–100%；③ 若种属均不产，则于 Phase 3 前开展高纯度 M4 直接给药专项毒理。"
+        "title": "实验 2 · 两个输入怎样分别改变筛查？",
+        "instructionZh": "载入本案参数。以 M4 为例，观察「MIST 教学筛查」。触发填 1，未触发填 0。先保留占比 18%，将覆盖改为 0.65。把覆盖恢复到 0.20，占比设为 8%，随后改为 10%。逐次记录状态。",
+        "takeawayZh": "占比复核需要可比的定量数据，覆盖变化需要跨种属暴露资料。滑块变化不能证明任一实验已完成。",
+        "task": {
+          "id": "C76-E2",
+          "simulatorType": "fih_safety_margin_mist",
+          "startZh": "载入本案参数。以 M4 为例，观察「MIST 教学筛查」。触发填 1，未触发填 0。",
+          "stepsZh": [
+            "先保留占比 18%，将覆盖改为 0.65。",
+            "把覆盖恢复到 0.20，占比设为 8%，随后改为 10%。逐次记录状态。"
+          ],
+          "checks": [
+            {
+              "labelZh": "占比 18%、覆盖 0.65 倍",
+              "value": 0,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            },
+            {
+              "labelZh": "占比 8%、覆盖 0.2 倍",
+              "value": 0,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            },
+            {
+              "labelZh": "占比 10%、覆盖 0.2 倍",
+              "value": 1,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            }
+          ],
+          "rubricZh": [
+            "工具中占比至少 10% 且覆盖不足 0.50 才触发。",
+            "前两次均未触发，一次因覆盖达到练习线，一次因代谢物占比低于练习线。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -270,7 +342,7 @@
         "issueId": "C76-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接基于 ICH M10（2022）生物分析稳定性规范及 FDA 审评中多次曝光的 N-oxide / 酰基葡糖醛酸代谢物管内回转母药真实先例（Schadt et al., DMD 2018, PMID 29487142）。",
         "titleZh": "N-oxide 代谢物 M4 在血浆冻融与 LC-MS 离子源内裂解回转母药引发双重测量失真",
         "titleEn": "In-Source & Freeze-Thaw Back-Conversion of N-Oxide Metabolite M4 to Parent",
@@ -317,7 +389,7 @@
         "issueId": "C76-ISS-2",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "依据 ICH M12（2024）对循环活性/高丰度代谢物（≥25% 母药或 ≥10% 总药物相关暴露）必须开展体外 DDI 潜能评价的明确规定。",
         "titleZh": "活性代谢物 M4 触发 ICH M12 代谢物 DDI 评估红线（≥25% 母药暴露）",
         "titleEn": "Active Metabolite M4 Crosses ICH M12 ≥25% Parent Threshold for DDI Perpetrator Screening",
@@ -412,7 +484,7 @@
         "issueId": "C76-ISS-4",
         "stage": "Phase 1b / 2",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2020 MIST 指导原则对「提前部署人类 [14C]-hADME 质量平衡研究」与「稳态 vs 单剂代谢物比例差异」的核心警示（Schadt et al., DMD 2018, PMID 29487142）。",
         "titleZh": "单次给药 [14C]-hADME 显示 M4 仅占 6.5%（因 M4 半衰期长达 48h，单剂低估稳态 16.5%！）",
         "titleEn": "Single-Dose [14C]-hADME Shows Only 6.5% M4 Due to 48-Hour Half-Life Accumulation Bias",
@@ -464,7 +536,7 @@
         "clinicalBurdenReducedZh": "提前识别 MIST 触发风险并免除重复放射性人体试验，精准支撑 Phase 2 剂量探索",
         "dataInputsAndAssumptionsZh": "核心模型工具：Parent-Metabolite Joint PopPK Model（结合 Hamilton 混样、ICH M10 稳态定量与 [14C]-hADME）；关键输出：M4 稳态占比（16.5%）、蓄积比 R_ac 及总游离活性暴露 AUC_active,u。",
         "ichM15CredibilityRiskZh": "中高监管影响，须确保母药与 M4 生物分析零回转干扰并完成 VPC 及稳态质量平衡对账。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -486,7 +558,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Metabolite M4 represents 16.5% of total drug-related exposure at steady state and is pharmacologically active, yet rat and monkey NOAEL coverage is <25%. Why should FDA allow your 12-week Phase 2 trial to initiate before nonclinical M4 qualification is complete?",
         "reviewerConcernZh": "FDA 药毒审评员核查未覆盖人体高丰度代谢物在进入中短期 Phase 2 试验前是否已排除急性、遗传与心脏安全红线，以及 Phase 3 前是否有明确合规计划。",
         "rebuttalStrategyZh": "清晰援引 FDA 2020 MIST 终稿及 ICH M3(R2) 条款：① 非临床代谢物毒理覆盖要求在「启动大型 Phase 3 临床试验前」完成；② 我们已在 Phase 2 启动前提前完成了 M4 体外 Ames、微核、hERG 及主要 CYP/转运体筛查（均呈阴性），并确证大鼠/猴最高耐受剂量已有一定暴露且比格犬可实现 85% 覆盖；③ 已提交 Phase 3 前完成比格犬或单种属直接给药 3 个月毒理及 EFD 覆盖的硬性里程碑承诺。",
@@ -494,7 +566,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Clarify how your bioanalytical method ruled out ex vivo or in-source back-conversion of the N-oxide metabolite M4 to parent IMX-760 when determining the 16.5% steady-state ratio.",
         "reviewerConcernZh": "EMA 对 N-oxide 代谢物热裂解和生物基质回转导致的生物分析误差极为敏感，直接关系 MIST 百分比与 PK 参数真实性。",
         "rebuttalStrategyZh": "呈递 ICH M10 完整验证证据：展示母药与 M4 色谱基线分离（Rs = 2.8）、高浓度 M4 单独进样在母药通道零干扰（<5% LLOQ）、冰浴全血 30 分钟及 -80°C 长期冻存回转率均 <3.2%，证实母药与 M4 稳态定量绝对真实。",
@@ -511,7 +583,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "IMX-760-MIST-Bridge: Integrated [14C]-hADME, Definitive ICH M10 Parent+M4 Assay & Pre-Phase 3 MIST Qualification Program",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "以真实标准品与人体放射性质量平衡确证 M4 稳态暴露占比，在 Phase 2 零停摆的前提下于 Phase 3 启动前完成符合 FDA 2020 MIST 要求的非临床毒理与 DDI 覆盖闭环。",
       "designSummaryZh": "三轨并行：① 6 例健康男性单次口服 [14C]-IMX-760 质量平衡（采样延至 240h 覆盖长半衰期 M4）；② 体外 M4 Ames/微核/hERG/ICH M12 DDI 筛查 + 14 天比格犬 M4 覆盖探针；③ Phase 2a/2b 全员双分析物定量 + CYP2C9 基因分型。",
       "cohortsAndSampleSizeZh": "[14C]-hADME N = 6 例健康受试者（辐射剂量 <100 µCi，必要时联用 AMS）；Phase 2a PoC N = 90 例（3 臂），100% 采集稳态母药+M4 稀采 PK 与 CYP2C9 基因型。",

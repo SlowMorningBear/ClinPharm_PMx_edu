@@ -143,14 +143,86 @@
     "simulatorTitleZh": "Friberg 5 室半机理骨髓抑制 PK/PD 与给药间隔优化模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证 Q14D 如何在第 2 周期引爆骨髓累积崩塌",
-        "instructionZh": "设剂量 180 mg、MTT=110 h、γ=0.18、Slope=0.26，先选 Q14D 观察 Cycle 2 谷值 ANC 与 Grade 4 风险，再一键切换至 Q21D 与 Q28D。",
-        "takeawayZh": "仅把间隔从 Q14D 拉长到 Q21D（单次剂量 180 mg 纹丝不动！），ANC 谷值立刻大幅抬升、Grade 4 风险骤降一半以上——这就是时间动力学错峰恢复的魔力！"
+        "title": "实验 1 · 双周期谷值出现在第几个周期？",
+        "instructionZh": "选 Q14D，读取全窗口最低 ANC 和达谷日，判断达谷日在第 14 天之前还是之后。改选 Q21D，重读两项，并与第 21 天比较。仅讨论时间索引和模拟值。",
+        "takeawayZh": "先用情景各自的周期分界定位，再比较两个相对时点。",
+        "task": {
+          "id": "C56-E1",
+          "simulatorType": "friberg_myelosuppression",
+          "startZh": "载入本案参数，保留起点 MTT 120 h 和反馈指数 0.16。",
+          "stepsZh": [
+            "选 Q14D，读取全窗口最低 ANC 和达谷日，判断达谷日在第 14 天之前还是之后。",
+            "改选 Q21D，重读两项，并与第 21 天比较。仅讨论时间索引和模拟值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "Q14D 最低 ANC",
+              "value": 0.95,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "Q14D 达谷日",
+              "value": 23.7,
+              "tolerance": 0.05,
+              "unit": "天"
+            },
+            {
+              "labelZh": "Q21D 最低 ANC",
+              "value": 1.06,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "Q21D 达谷日",
+              "value": 11.2,
+              "tolerance": 0.05,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "第一种情景的最低点在第二个周期，后一种在第一个周期。",
+            "全窗口最低值没有给出每个周期的发生率。单次轨迹不能证明临床安全性。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验 MTT 成熟延迟与低反馈 γ 对脆性患者的影响",
-        "instructionZh": "将 MTT 从 100 h 拉长至 135 h 并降低 γ 至 0.13（模拟多线化疗后骨髓储备受损患者），观察达谷时间后移与恢复变慢。",
-        "takeawayZh": "既往多线化疗患者的 MTT 延长且反馈 γ 减弱，PMx 可据此在 USPI Section 2 制定精准的延迟给药与减量护栏。"
+        "title": "实验 2 · 反馈参数会改变谷值与风险的对应关系吗？",
+        "instructionZh": "将 MTT 调到 140 h，记录最低 ANC 和 Grade 4 模拟风险。保持 MTT 不变，把 γ 改为 0.10，再读两项。检查最低值是否低于 0.5。",
+        "takeawayZh": "区分单条轨迹与按假设生成的概率指标。",
+        "task": {
+          "id": "C56-E2",
+          "simulatorType": "friberg_myelosuppression",
+          "startZh": "载入本案参数，保留 Q14D，确认反馈指数为 0.16。",
+          "stepsZh": [
+            "将 MTT 调到 140 h，记录最低 ANC 和 Grade 4 模拟风险。",
+            "保持 MTT 不变，把 γ 改为 0.10，再读两项。检查最低值是否低于 0.5。"
+          ],
+          "checks": [
+            {
+              "labelZh": "第一步最低 ANC",
+              "value": 0.97,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "第二步最低 ANC",
+              "value": 0.63,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "第二步模拟风险",
+              "value": 29.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "反馈改变后风险从 6% 升高，而模拟轨迹的谷值仍大于 0.5。",
+            "典型轨迹和模型给出的风险分数不是同一统计量，不能由一项为另一项作临床背书。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -251,7 +323,7 @@
         "issueId": "C56-ISS-1",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Friberg et al. (JCO 2002, PMID 12488418) 及多篇临床前-临床跨种属骨髓抑制转化论文：大鼠/犬骨髓 MTT 约 60–85 h 而人体约 105–125 h，直接套用犬类血常规恢复天数（7–10 天）设计人体排程极易在人体触发延迟谷值叠加。",
         "titleZh": "跨种属骨髓抑制转化：将 GLP 犬/猴 MTT（72 h）准确缩放至人体（115 h）预判 FIH 谷值窗口",
         "titleEn": "Translational Cross-Species Myelosuppression Scaling: Dog/Cyno MTT (72 h) to Human MTT (115 h)",
@@ -299,7 +371,7 @@
         "issueId": "C56-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Ibrance（Palbociclib, NDA 207103）与 Kisqali（Ribociclib, NDA 209092）FDA 临床药理审评真实先例：针对亚裔/低基线 ANC 患者的高 3/4 级粒缺率，FDA 审查了基于 Friberg 模型的 21d-on/7d-off 与 125→100→75 mg 阶梯减量及延迟给药规则。",
         "titleZh": "低基线 ANC 与东亚高暴露亚组：用 Friberg 协变量模型制定精准个体化减量与延迟规则",
         "titleEn": "Low Baseline ANC & Asian Subpopulation: Friberg Covariate-Guided Dose Delay & Reduction Rules",
@@ -447,7 +519,7 @@
         "clinicalBurdenReducedZh": "免去盲目尝试 4–5 个失败排程队列，直接一步锁定最安全高效的 Q21D 排程。",
         "dataInputsAndAssumptionsZh": "Phase 1/1b PK + 纵向 CBC/ANC；假设系统参数 MTT/γ 跨排程守恒。",
         "ichM15CredibilityRiskZh": "低–中：Friberg 模型是 FDA 高度成熟的经典范式，需以 Cycle 1/2 pcVPC 证明拟合优度。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -469,7 +541,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 1b Q14D regimen produced 38% Grade 4 neutropenia. Provide model-based justification that 180 mg Q21D maintains adequate antitumor efficacy while reducing severe neutropenia without routine G-CSF.",
         "reviewerConcernZh": "FDA 担心强行换排程虽降了毒性却丢了疗效，或实际仍暗中依赖临床医生普遍使用 G-CSF。",
         "rebuttalStrategyZh": "呈递 Friberg 5 室 pcVPC 与 1,000 例无 G-CSF 虚拟患者 4 周期仿真（Gr4 降至 10.8%、FN 2.1%），叠加 TGI 暴露-疗效分析证明 180 mg Q21D 保留全部峰值杀伤力与 >90% 计划 RDI。",

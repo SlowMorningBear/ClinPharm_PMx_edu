@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, FlaskConical, Link2, ShieldCheck, Wrench } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
-import { CASE_SUMMARIES } from '@web/data/libraryMeta';
+import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import { PmxClinicWorkbench } from '@web/components/PmxClinicWorkbench';
+import { useModeTabs } from '@web/components/useModeTabs';
 import { ModalityPill } from '@web/components/Badges';
 import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
 
@@ -54,7 +55,7 @@ const SIM_CARDS: Array<{
   { type: 'pbpk_tdi_autoinduction', caseId: 'C62', category: 'SAFETY_IMMUNO', titleZh: '肝肠动态 PBPK：CYP3A4 时间依赖灭活（TDI）与自诱导洗脱', modality: 'Small Molecule', descZh: '24 天耦合 RK4 ODE 求解肝/肠 CYP3A4 酶周转、TDI 停药 72h 残余抑制与先抑后诱净效应。' },
   { type: 'joint_biomarker_survival', caseId: 'C63', category: 'ONC_DOSE', titleZh: '纵横联合模型（M-蛋白 → OS）与永生时间偏倚破局', modality: 'mAb', descZh: '同步拟合纵向 M-蛋白轨迹与总生存风险，直观暴露朴素应答者分析的永生时间偏倚夸大。' },
   { type: 'local_pbbm_ivpt', caseId: 'C64', category: 'BRIDGE_BIOPHARM', titleZh: '局部皮肤 PBPK 与离体透皮（IVPT）虚拟生物等效（VBE）', modality: 'Small Molecule', descZh: '对标 FDA GDUFA 双氯芬酸凝胶先例，测算 Q3 黏度/活度与供体变异对真皮层 AUC 90% CI 影响。' },
-  { type: 'mcp_mod_dose_finding', caseId: 'C65', category: 'CNS_ID_CRAFT', titleZh: 'MCP-Mod Phase 2 剂量探索（FDA Fit-for-Purpose）', modality: 'Small Molecule', descZh: '实时演练 Bretz 2005 多重对比 t 检验与模型平均 MED 插值，直击伞形折返与低功效陷阱。' },
+  { type: 'mcp_mod_dose_finding', caseId: 'C65', category: 'CNS_ID_CRAFT', titleZh: 'MCP-Mod Phase 2 设计情景', modality: 'Small Molecule', descZh: '从假设均值比较五臂对比信号，观察候选形状和网格剂量对结果的影响。' },
   { type: 'neonatal_ontogeny_pbpk', caseId: 'C66', category: 'BRIDGE_BIOPHARM', titleZh: '新生儿与婴幼儿发育成熟度（Rhodin GFR + CYP3A4）定标', modality: 'Small Molecule', descZh: '对比朴素 WT^0.75 与 PMA 成熟度模型，防止早产儿 2.5–4.5× 清除率高估引发中毒。' },
   { type: 'vaccine_immune_persistence', caseId: 'C67', category: 'SAFETY_IMMUNO', titleZh: '疫苗体液免疫衰减（SLPC/LLPC）与 Khoury CoP 加强针优化', modality: 'mAb', descZh: '模拟短/长寿浆细胞双指数衰减、变异株逃逸折损与防症状/防重症双阈值分化规律。' },
   { type: 'pulmonary_oip_pbbm', caseId: 'C68', category: 'BRIDGE_BIOPHARM', titleZh: '经口吸入（OIP/DPI）区域肺部沉积、MCC 与活性炭阻断 PBBM', modality: 'Small Molecule', descZh: '6 室耦合 RK4 模拟 MMAD/PIFR 区域沉积、肺泡 vs 气道 MCC 溶出竞争与 Charcoal-Block 血浆 PK。' },
@@ -65,7 +66,7 @@ const SIM_CARDS: Array<{
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (40)' },
+  { id: 'ALL', label: '全部模拟器 (' + SIM_CARDS.length + ')' },
   { id: 'FIH_NOVEL', label: 'Pre-IND / FIH 与前沿模态 (9)' },
   { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/联合OS (6)' },
   { id: 'BRIDGE_BIOPHARM', label: '桥接、发育、吸入与局部 VBE (8)' },
@@ -78,7 +79,7 @@ export const SandboxLabView: React.FC<{
   initialMode?: 'SIMULATORS' | 'PMX_CLINIC';
   completedClinicIds?: string[];
   onSelectSimulator?: (sim: SimulatorType) => void;
-  onModeChange?: (mode: 'SIMULATORS' | 'PMX_CLINIC') => void;
+  onModeChange?: (mode: 'SIMULATORS' | 'PMX_CLINIC', simulator: SimulatorType) => void;
   onCompleteClinicLab?: (labId: string) => void;
   onOpenCase: (caseId: string) => void;
 }> = ({
@@ -100,16 +101,14 @@ export const SandboxLabView: React.FC<{
   }, [initialMode]);
 
   useEffect(() => {
-    if (initialSimulator) {
-      setLabMode('SIMULATORS');
-      setActive(initialSimulator);
-    }
-  }, [initialSimulator]);
+    if (initialMode === 'SIMULATORS') setActive(initialSimulator ?? 'fih_starting_dose_translator');
+  }, [initialMode, initialSimulator]);
 
   const handleModeSwitch = (nextMode: 'SIMULATORS' | 'PMX_CLINIC') => {
     setLabMode(nextMode);
-    onModeChange?.(nextMode);
+    onModeChange?.(nextMode, active);
   };
+  const { tabProps, panelProps } = useModeTabs(['SIMULATORS', 'PMX_CLINIC'], labMode, handleModeSwitch);
 
   const handleChoose = (sim: SimulatorType) => {
     setActive(sim);
@@ -133,19 +132,17 @@ export const SandboxLabView: React.FC<{
             Quantitative Pharmacology Interactive Sandbox
           </div>
           <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
-            定量药理与药代动力学交互模拟实验室（40 套双语言校验引擎）
+            定量药理与药代动力学交互模拟实验室（{LIBRARY_COUNTS.simulators} 套教学模拟器）
           </h1>
           <p className="mt-1 text-xs text-[#5f6368]">
             覆盖 Pre-IND/FIH 起始剂量三角互证、多物种异速缩放/IVIVE-AO、SAD/MAD 暴露封顶、hERG/MIST 核查，以及 MCP-Mod、新生儿成熟度、疫苗 CoP、经口吸入 PBBM、PopPK GOF、TDI-PBPK 与纵横联合 OS 全谱引擎。
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#dadce0] bg-[#f8f9fa] p-1" role="tablist" aria-label="Sandbox Mode">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="inline-flex min-w-0 flex-wrap rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-1 sm:rounded-full" role="tablist" aria-label="Sandbox Mode">
             <button
               type="button"
-              role="tab"
-              aria-selected={labMode === 'SIMULATORS'}
-              onClick={() => handleModeSwitch('SIMULATORS')}
+              {...tabProps('SIMULATORS')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 labMode === 'SIMULATORS'
                   ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -153,13 +150,11 @@ export const SandboxLabView: React.FC<{
               }`}
             >
               <FlaskConical className="h-3.5 w-3.5" />
-              40 套定量模拟器
+              {LIBRARY_COUNTS.simulators} 套定量模拟器
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={labMode === 'PMX_CLINIC'}
-              onClick={() => handleModeSwitch('PMX_CLINIC')}
+              {...tabProps('PMX_CLINIC')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 labMode === 'PMX_CLINIC'
                   ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -167,22 +162,26 @@ export const SandboxLabView: React.FC<{
               }`}
             >
               <Wrench className="h-3.5 w-3.5" />
-              NM-TRAN 脏数据 & NONMEM 排错工坊 ({completedClinicIds.length}/12)
+              NM-TRAN 脏数据 & NONMEM 排错工坊 ({completedClinicIds.length}/{LIBRARY_COUNTS.clinic})
             </button>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
             <ShieldCheck className="h-4 w-4 text-[#137333]" />
-            85 项 Python ↔ TS 校验 · 12 套实战排错题
+            {LIBRARY_COUNTS.numericalChecks} 项 Python ↔ TS 数值对照 · {LIBRARY_COUNTS.clinic} 套实战排错题
           </div>
         </div>
       </div>
 
-      {labMode === 'PMX_CLINIC' ? (
-        <PmxClinicWorkbench
-          completedClinicIds={completedClinicIds}
-          onCompleteLab={onCompleteClinicLab}
-        />
-      ) : (
+      <div {...panelProps('PMX_CLINIC')}>
+        {labMode === 'PMX_CLINIC' && (
+          <PmxClinicWorkbench
+            completedClinicIds={completedClinicIds}
+            onCompleteLab={onCompleteClinicLab}
+          />
+        )}
+      </div>
+      <div {...panelProps('SIMULATORS')} className="space-y-6">
+      {labMode === 'SIMULATORS' && (
         <>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -269,6 +268,7 @@ export const SandboxLabView: React.FC<{
       </div>
         </>
       )}
+      </div>
     </div>
   );
 };

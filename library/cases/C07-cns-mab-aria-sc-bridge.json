@@ -136,14 +136,86 @@
     "simulatorTitleZh": "CNS 抗 Aβ 单抗 IV Q2W vs SC QW 暴露解耦与 APOE ε4 ARIA-E 风险模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：APOE ε4 纯合子中对比 IV 750 mg Q2W 与 SC 720 mg QW",
-        "instructionZh": "先将基因型设为 HOMOZYGOTE（纯合子），在 IV Q2W（750 mg）下记录 Cmax、Cavg、18 个月斑块清除率与 ARIA-E 风险；再一键切换至 SC QW（720 mg，F=0.52），观察 Cavg 与斑块清除率几乎不变，但 Cmax 与 ARIA-E 风险的显著回落！",
-        "takeawayZh": "直观验证了为何“总暴露 AUC 相同，毒性却可以显著降低”——SC 缓慢吸收削平了 IV 推注瞬间冲击脑血管壁的尖峰浓度！"
+        "title": "实验 1 · 接近的均值能约束峰值吗？",
+        "instructionZh": "记录 SC 的 Cavg 与 Cmax。点 IV Q2W 按钮，确认它同时改为 750 mg，再读均值和峰值并对照 ARIA-E 卡片。",
+        "takeawayZh": "模拟风险从 35.9% 变为 48.0%。这是情景比较，不能把差异解释成实际人群的因果效应。",
+        "task": {
+          "id": "C07-E1",
+          "simulatorType": "cns_aria_sc_bridge",
+          "startZh": "载入本案参数，确认纯合子、SC 720 mg、F 0.52 和 CL 0.37 L/d。",
+          "stepsZh": [
+            "记录 SC 的 Cavg 与 Cmax。",
+            "点 IV Q2W 按钮，确认它同时改为 750 mg，再读均值和峰值并对照 ARIA-E 卡片。"
+          ],
+          "checks": [
+            {
+              "labelZh": "SC均值",
+              "value": 144.4,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "SC峰值",
+              "value": 149.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "IV均值",
+              "value": 144.7,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "IV峰值",
+              "value": 223.4,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "指出均值相差 0.3，但峰值相差 73.5 µg/mL。",
+            "比较两张风险卡时承认途径、单次量和间隔同时改变。"
+          ]
+        }
       },
       {
-        "title": "实验 2：测试 SC 生物利用度（F）变异对桥接剂量的影响",
-        "instructionZh": "在 SC QW 模式下将生物利用度 F 从 0.52 滑至 0.65 或 0.42，观察 Cavg 的成比例漂移。",
-        "takeawayZh": "这正是为什么 IV→SC 桥接必须先通过 Phase 1 健康人绝对生物利用度研究精确测定 F，才能正确锁定商业自动注射器的毫克规格！"
+        "title": "实验 2 · 利用度不确定时均值如何漂移？",
+        "instructionZh": "将 F 从 0.42 改到 0.65，记录两端的 Cavg。用较高均值除以较低均值，比较所得倍数和 0.65/0.42。",
+        "takeawayZh": "显示值经过舍入。F 是输入假设，单个预设无法给出人群利用度分布。",
+        "task": {
+          "id": "C07-E2",
+          "simulatorType": "cns_aria_sc_bridge",
+          "startZh": "载入本案参数，恢复 SC QW 720 mg，固定基因型和清除率。",
+          "stepsZh": [
+            "将 F 从 0.42 改到 0.65，记录两端的 Cavg。",
+            "用较高均值除以较低均值，比较所得倍数和 0.65/0.42。"
+          ],
+          "checks": [
+            {
+              "labelZh": "低F均值",
+              "value": 116.7,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "高F均值",
+              "value": 180.6,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "显示均值之比",
+              "value": 1.548,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "说明平均暴露的分母保持不变。",
+            "指出均值近似成比例不保证风险概率也按同一倍率变化。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -313,7 +385,7 @@
         "issueId": "C07-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "高度锚定 FDA 2025 年 8 月批准的 Leqembi IQLIK（lecanemab 皮下自动注射器，BLA 761375）真实监管实践：360 mg SC QW 维持方案及 500 mg SC QW 起始方案（两支 250 mg 自动注射器）通过暴露量与生物标志物桥接获批，全身输注反应从 IV ~26% 降至 SC <1%，局部注射部位反应约 11% 且 ARIA-E 发生率与 IV 保持一致。",
         "titleZh": "IV 转 SC 自动注射器生物利用度波动、高浓度黏度与双针给药装置桥接",
         "titleEn": "IV-to-SC Autoinjector Bridging: Bioavailability, High-Concentration Viscosity & Device Human Factors",
@@ -362,7 +434,7 @@
         "issueId": "C07-ISS-3",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史监管事件：EMA CHMP 于 2024 年 7 月因 APOE ε4 纯合子高发 ARIA 风险初始否决 Leqembi，随后于 2024 年 11 月复议逆转并给予严格受限批准——将适用人群限定为仅携带 0 或 1 个 APOE ε4 等位基因的患者（明确排除纯合子及合并抗凝药者），与 FDA 黑框警告但未禁忌纯合子的标签形成鲜明美欧分化。",
         "titleZh": "FDA 黑框警告 vs EMA CHMP 排除 APOE ε4 纯合子：美欧标签分化与亚组 E-R 应对",
         "titleEn": "FDA Boxed Warning vs EMA CHMP APOE ε4 Homozygote Restriction: Divergent Regional Labels",
@@ -464,7 +536,7 @@
         "clinicalBurdenReducedZh": "以约 100 例 SC 桥接子研究替代 1,500 例、18 个月独立 Phase 3 临床终点试验，缩短上市周期 ≥2.5 年。",
         "dataInputsAndAssumptionsZh": "合并 Phase 1/2/3 IV 密集与稀疏 PK（N>1,200）及 SC 桥接 PK；假设皮下吸收为一级动力学且 FcRn 介导线性清除在 IV/SC 间保持一致。",
         "ichM15CredibilityRiskZh": "高决策后果 COU：需以预测校正 VPC、体重极值（<50 kg 与 >100 kg）分层诊断及外部装置 BE 数据验证模型外推稳健性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -480,7 +552,7 @@
         "clinicalBurdenReducedZh": "避免针对 APOE ε4 纯合子另行开展独立安全性确证试验，直接定量输出高危时间窗（前 14 周）MRI 节点。",
         "dataInputsAndAssumptionsZh": "Phase 2/3 全部定时与非定时 MRI 盲态中心阅片数据 + 个体预测 Cmax(t)/Cavg(t) + APOE ε4 等位基因数与基线微出血数。",
         "ichM15CredibilityRiskZh": "症状性 ARIA-E 及致死性脑出血事件数较少，需采用 Bootstrap 95% CI 与敏感性分析防过度拟合，并如实报告纯合子不确定性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -494,7 +566,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your SC bridging submission relies on matching steady-state AUC to 10 mg/kg IV Q2W. Given that fixed SC dosing yields ~18–22% lower exposure in patients >95 kg and higher Cmax in patients <55 kg, justify why weight-tiered SC dosing is unnecessary and confirm that ARIA-E monitoring can remain identical to IV.",
         "reviewerConcernZh": "FDA 担心固定剂量 SC 在大体重患者中疗效打折、在低体重 APOE ε4 携带者中 Cmax 抬升诱发 ARIA-E，同时警惕申办方试图借 SC 剂型放松 MRI 安全监测。",
         "rebuttalStrategyZh": "展示按体重四分位分层的 PopPK–PET Centiloid 预测图，证明 >95 kg 患者稳态 Cavg 仍处于斑块清除 Emax 平台期（>85% 最大降幅），而 <55 kg 患者 SC Cmax 仍显著低于同体重 IV Q2W 峰值；同时明确承诺保留与 IV 一致的基线及第 5/7/14 剂前 MRI 监测日程，不提前申请免除 MRI。",
@@ -502,7 +574,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In APOE ε4 homozygotes, the observed incidence of ARIA-E (~33%) and serious intracerebral hemorrhage appears disproportionate to the modest 18-month CDR-SB benefit. Explain why the benefit-risk balance should be considered positive in the overall population rather than restricting the indication.",
         "reviewerConcernZh": "EMA 对不可逆脑出血风险权重极高，认为在轻度认知障碍人群中不能用总体均值掩盖纯合子高危亚组的负获益-风险比。",
         "rebuttalStrategyZh": "首先提交 APOE ε4 0/1 拷贝（占 85%）的独立分层疗效与安全性分析，证实该人群 CDR-SB 延缓一致而重度 ARIA 风险显著降低；其次提供基于 Cmax 压低的 SC 剂型模拟证据与拟建欧洲受控准入登记系统（CAP）框架。",

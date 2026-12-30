@@ -166,7 +166,8 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
   });
 
   it('6. gates Stage 6 MIDD/C-QTc/Renal waivers strictly on upstream ICH M15 Model Credibility', () => {
-    const asset = generateCampaignAsset('AUTOIMMUNE_MAB', 919191);
+    // 919191 identifies both factors but misses the ΔOFV threshold (covered separately).
+    const asset = generateCampaignAsset('AUTOIMMUNE_MAB', 202604);
     const optSpec = buildOptimalPopPkSpec(
       asset.physics.cohortBConfounder,
       asset.physics.cohortCConfounder
@@ -187,6 +188,7 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
       extraChoice: 'STRATEGIC_QUANT',
     });
     const evHigh = deriveEvidenceState({ asset, stage3: s3Good, stage4: s4Good });
+    expect(s3Good.reviewPassed).toBe(true);
     expect(evHigh.middCredibilityTier).toBe('ICH_M15_HIGH');
 
     const s3Bad = evaluateStage3PopPkLab(asset, emptySpec);
@@ -449,7 +451,7 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     expect(parsimoniousM3.modelCredibilityDelta).toBeGreaterThan(parsimoniousFoce.modelCredibilityDelta);
   });
 
-  it('10. War Room v3.5 Stage 5 Virtual Phase 3 CTS: cleaner upstream PMx precision improves Bayesian Assurance and reduces recommended Phase 3 N', () => {
+  it('10. improves predictive assurance enough to reach the target within the grid only with clean upstream data', () => {
     const asset = generateCampaignAsset('ORAL_KINASE', 667788);
     const cleanS1 = evaluateStage1Fih(asset, {
       startingDoseStrategy: 'ALLOMETRIC_BALANCED',
@@ -486,8 +488,17 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     const sloppyMid = simulateStage5DoseArms(asset, sloppyEv).find((a) => a.tier === 'MID')!;
 
     expect(cleanEv.effectiveUncertaintyOmegaPct).toBeLessThan(sloppyEv.effectiveUncertaintyOmegaPct);
+    if (cleanMid.bayesianAssurancePct == null || sloppyMid.bayesianAssurancePct == null) {
+      throw new Error('Both scenarios must provide a valid predictive probability at total N=400.');
+    }
     expect(cleanMid.bayesianAssurancePct).toBeGreaterThan(sloppyMid.bayesianAssurancePct);
-    expect(cleanMid.recommendedPhase3N).toBeLessThan(sloppyMid.recommendedPhase3N);
+    expect(cleanMid.phase3PlanStatus).toBe('REACHED');
+    expect(cleanMid.recommendedPhase3N).toBeLessThan(960);
+    expect(cleanMid.assuranceAtRecommendedNPct).toBeGreaterThanOrEqual(80);
+    expect(sloppyMid.phase3PlanStatus).toBe('OUT_OF_RANGE');
+    expect(sloppyMid.recommendedPhase3N).toBeNull();
+    expect(sloppyMid.assuranceAtMaxNPct).toBeLessThan(80);
+    expect(sloppyMid.assuranceLimitPct).toBeGreaterThan(80);
     expect(cleanMid.phase3PowerAtN400Pct).toBeGreaterThanOrEqual(cleanMid.bayesianAssurancePct);
   });
 

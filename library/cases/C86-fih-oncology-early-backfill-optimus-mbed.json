@@ -143,14 +143,110 @@
     "simulatorTitleZh": "肿瘤 FIH 吸收饱和、疗效平台与局部胃肠毒性效用权衡引擎（Project Optimus / MBED）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：拖动候选剂量穿越 240 -> 480 -> 960 mg，亲眼揭穿「960 mg MTD 伪收益与效用倒挂」真相！",
-        "instructionZh": "保持默认参数（D50,abs = 140 mg、EC50,eff = 35 µg·h/mL、β_GI = 0.22 /100mg），将「评估候选剂量 (QD)」滑块依次拉至 240 mg、480 mg、960 mg：对比灰柱（稳态系统暴露 AUCss 在 480 -> 960 mg 几乎涨不动！）、绿线（ORR 早在 360–480 mg 进入平台期）与红线（Grade ≥3 胃肠毒性及每日片数一路飙升至 8 片/天），紧盯「临床效用指数 CUI」峰值落在何处！",
-        "takeawayZh": "由于口服吸收饱和（D50,abs = 140 mg），强行冲到 960 mg 几乎换不来额外 ORR 收益，却把胃肠毒性与服药负担翻倍——这正是早期回填必须在 240/480 mg 即捕获 MBED、果断弃用 960 mg 的硬核量化铁证！"
+        "title": "实验 1 · 回填候选点能补上哪些信息？",
+        "instructionZh": "载入本案参数。保留本案 D50,abs 160 mg、EC50,eff 28 µg·h/mL、β_GI 0.24 和 80 mg/片。按 240、480、960 mg 读取候选剂量对应的 ORR 及每日片数。比较两次 ORR 增量，并观察 Grade ≥3 AE 是否也趋于平坦。",
+        "takeawayZh": "回填可以增加中低输入段的观察。模型里没有回填分配、实际药效标志物或最低生物有效剂量判据。",
+        "task": {
+          "id": "C86-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保留本案 D50,abs 160 mg、EC50,eff 28 µg·h/mL、β_GI 0.24 和 80 mg/片。",
+          "stepsZh": [
+            "按 240、480、960 mg 读取候选剂量对应的 ORR 及每日片数。",
+            "比较两次 ORR 增量，并观察 Grade ≥3 AE 是否也趋于平坦。"
+          ],
+          "checks": [
+            {
+              "labelZh": "240 mg 的ORR",
+              "value": 35,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "240 mg 的每日负担",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "片/天"
+            },
+            {
+              "labelZh": "480 mg 的ORR",
+              "value": 37.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "480 mg 的每日负担",
+              "value": 6,
+              "tolerance": 0,
+              "unit": "片/天"
+            },
+            {
+              "labelZh": "960 mg 的ORR",
+              "value": 39.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "960 mg 的每日负担",
+              "value": 12,
+              "tolerance": 0,
+              "unit": "片/天"
+            }
+          ],
+          "rubricZh": [
+            "后一次 ORR 增量只有约 1.5 个百分点，片数却从 6 增到 12。",
+            "比较 480 与 960 mg 时的 AE 概率，约从 50.9% 升至 80.2%，没有随 ORR 增量变小而下降。"
+          ]
+        }
       },
       {
-        "title": "实验 2：压力测试「吸收更早饱和（D50,abs = 80 mg）」与「局部 GI 毒性斜率陡增（β_GI = 0.35）」如何将最优效用剂量进一步下移！",
-        "instructionZh": "将「吸收饱和半数剂量 D50,abs」从 140 mg 调低至 80 mg，同时把「胃肠道局部剂量毒性斜率 β_GI」拉高至 0.35 /100mg：观察左侧提示框内「模型建议最优效用剂量」如何迅速向下收敛至 180–240 mg，直接印证为何在无缝扩展中必须纳入 240 mg 与 480 mg 双臂随机对照而非只押高剂量！",
-        "takeawayZh": "只有把吸收饱和 PK、靶点疗效平台与多周期局部毒性耦合进临床效用指数（CUI），才能在 FIH 回填阶段一眼锁定最有希望在随机双剂量扩展中胜出的候选组合。"
+        "title": "实验 2 · 改变饱和参数会移动网格最高点吗？",
+        "instructionZh": "载入本案参数。固定当前候选剂量 240 mg。区分左侧网格最高 CUI 对应输入和右侧当前 CUI。先记录预设的网格最高点。将 D50,abs 从 160 调至 80 mg，再记录最高点及当前 CUI。保持 D50,abs 80，将 β_GI 从 0.24 调到 0.35。再读最高点及当前 CUI。",
+        "takeawayZh": "当最高点落在网格下边界，无法从该网格判断更低输入的表现。网格排序不能代替回填的实测证据。",
+        "task": {
+          "id": "C86-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。固定当前候选剂量 240 mg。区分左侧网格最高 CUI 对应输入和右侧当前 CUI。",
+          "stepsZh": [
+            "先记录预设的网格最高点。将 D50,abs 从 160 调至 80 mg，再记录最高点及当前 CUI。",
+            "保持 D50,abs 80，将 β_GI 从 0.24 调到 0.35。再读最高点及当前 CUI。"
+          ],
+          "checks": [
+            {
+              "labelZh": "预设最高点",
+              "value": 120,
+              "tolerance": 0,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "仅改 D50 后的最高点",
+              "value": 60,
+              "tolerance": 0,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "仅改 D50 后当前 CUI",
+              "value": -6.3,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "再改斜率后的最高点",
+              "value": 60,
+              "tolerance": 0,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "再改斜率后当前 CUI",
+              "value": -13.9,
+              "tolerance": 0.05,
+              "unit": "分"
+            }
+          ],
+          "rubricZh": [
+            "最高点从 120 移到 60 mg，随后保持在 60 mg。",
+            "斜率增大仍会使当前 CUI 下降。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -265,7 +361,7 @@
         "issueId": "C86-ISS-1",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Zhao, Yuan, Korn & Freidlin 2024 BF-BOIN（Clin Cancer Res, PMID 38048044）对低/中剂量回填触发延迟毒性及回填患者抢占主爬坡槽位两难的系统解析。",
         "titleZh": "低剂量 240 mg 开启回填后大量患者涌入，导致主爬坡 480 mg 队列入组停滞且回填中突发 2 例 DLT",
         "titleEn": "240 mg Backfill Competes for Main Escalation Slots & Reveals 2 Unexpected Backfill DLTs",
@@ -313,7 +409,7 @@
         "issueId": "C86-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2024 Project Optimus 最终指南与 Shah/Pazdur NEJM 2021（PMID 34623789）对早期双剂量随机扩展样本量与非优效检验口径的官方阐述。",
         "titleZh": "240 vs 480 mg 无缝随机扩展该设每臂 N=30 还是按传统优效检验设每臂 N=150？",
         "titleEn": "Sizing Seamless Randomized Two-Dose Expansion: Practical N=30/Arm Estimation vs N=150/Arm Hypothesis Testing",
@@ -361,7 +457,7 @@
         "issueId": "C86-ISS-3",
         "stage": "Phase 1b / 2",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2022《肿瘤 FIH 无缝扩展最终指南》（G56）总结的多起超百例无缝试验因跨中心安全沟通脱节触发临床暂停的真实监管案例。",
         "titleZh": "无缝扩展队列在 18 家跨国中心迅速扩至 90 例，出现 2 例迟发间质性肺病（ILD）但 3 周后才通知各中心引发 FDA 警告",
         "titleEn": "Rapid 90-Patient Multi-Site Seamless Expansion Suffers Delayed ILD Safety Alert Across Sites",
@@ -461,7 +557,7 @@
         "clinicalBurdenReducedZh": "较传统分期省去 12–14 个月停顿与重启成本，并避免低剂量仅 3 例导致 E-R 稀疏返工",
         "dataInputsAndAssumptionsZh": "核心工具：BF-BOIN 操作特征蒙特卡洛仿真（Zhao/Yuan/Korn 2024）+ 随机双剂量 N=30/臂 PCS 仿真；输出池化毒性控制率与正确选剂概率。",
         "ichM15CredibilityRiskZh": "属高监管影响无缝试验设计工具，须在 IND 修订与 EOP1 提交完整操作特征表与回填门控逻辑。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -469,7 +565,7 @@
         "clinicalBurdenReducedZh": "提前淘汰高毒伪收益的 960 mg，并在无缝随机扩展后一次锁死 240 mg 彻底免除上市后 PMR",
         "dataInputsAndAssumptionsZh": "核心工具：饱和吸收 PopPK + 疗效 Emax + 慢性 2/3 级 GI 毒性与减量率纵向模型 + 净临床效用指数（CUI）。",
         "ichM15CredibilityRiskZh": "属极高监管影响关键剂量定型模型（EOP2 核心支柱），须具备完整外部/内部 VPC 与协变量敏感性校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -483,7 +579,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your seamless FIH protocol incorporates BF-BOIN backfill cohorts and transitions directly into a randomized two-dose expansion. Clarify how backfill toxicities update escalation safety decisions, justify your N=30/arm sample size, and detail your Independent Safety Review Committee (ISRC) governance per the 2022 Expansion Cohorts Guidance.",
         "reviewerConcernZh": "FDA OCE 严格对标 2022 扩展指南与 2024 Optimus 指南，逐一审核回填安全并表、双剂量估计合理性及大规模无缝扩展治理。",
         "rebuttalStrategyZh": "呈递三层严谨回应：① 提交 BF-BOIN 方案条款与操作特征模拟，证实所有回填 DLT 与多周期减量均实时并入 BOIN 毒性更新与过毒剔除规则；② 展示 N=30/臂随机 1:1 结合全证据（ORR、长期 GI 耐受、PRO-CTCAE、PopPK/PD）在仿真中实现 ≥85% 最优剂量正确识别率；③ 附上 ISRC 章程、72 小时全中心实时安全门户 SOP 及季度 IB 更新机制。",

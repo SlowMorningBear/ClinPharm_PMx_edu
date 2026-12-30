@@ -135,14 +135,86 @@
     "simulatorTitleZh": "缓释制剂翻转型（Flip-Flop）释放速率漂移与体内暴露安全空间模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比 Fast / Medium / Slow 三档缓释变体对翻转型血药峰谷比的影响",
-        "instructionZh": "保持药物固有消除速率不变，依次调节体外/体内释药速率常数（模拟 Fast T80=6h、Medium T80=10h、新批 T80=11.8h 及 Slow T80=16h），观察 Cmax 下降幅度与 24h 谷浓度的变化轨迹。",
-        "takeawayZh": "在释药限速的翻转型缓释片中，适度减缓释药速率（从 T80=10h 到 11.8h）仅使 Cmax 微降 ~6%–8% 且完全保持在 80%–125% 安全空间内，而 f2 < 50 纯属过度敏感的体外警报！"
+        "title": "实验 1 · 快慢释放如何改变一个固定时点的读数？",
+        "instructionZh": "载入本案参数。本页是 Q8W 注射储库类比。保留 120 mg、消除半衰期 2 天，不把天数解释成口服溶出小时。把「储库慢释放半衰期」依次调至 3、14、42 天。每次读末次给药前浓度。比较 3 天和 42 天的表观半衰期。核对页面有无体外溶出、口服 Cmax 和 24 h 谷值。",
+        "takeawayZh": "储库释放可帮助理解输入限速，却无法直接建立口服 Level A IVIVC 或判定批次等效。",
+        "task": {
+          "id": "C35-E1",
+          "simulatorType": "lai_flipflop_tail",
+          "startZh": "载入本案参数。本页是 Q8W 注射储库类比。保留 120 mg、消除半衰期 2 天，不把天数解释成口服溶出小时。",
+          "stepsZh": [
+            "把「储库慢释放半衰期」依次调至 3、14、42 天。每次读末次给药前浓度。",
+            "比较 3 天和 42 天的表观半衰期。核对页面有无体外溶出、口服 Cmax 和 24 h 谷值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "吸收 3 天的末次前浓度",
+              "value": 0,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "吸收 14 天的末次前浓度",
+              "value": 111.1,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "吸收 42 天的末次前浓度",
+              "value": 320.8,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            }
+          ],
+          "rubricZh": [
+            "慢释放使本例固定时点读数较高，3 天情景显示 0 是显示精度下的结果。",
+            "此处没有 24 h 的口服谷值。"
+          ]
+        }
       },
       {
-        "title": "实验 2：探索释放过慢越出“溶出安全空间下限”的临界失效点",
-        "instructionZh": "继续大幅拉长释药半衰期（模拟工艺失控导致 T80 > 18–20h，且受结肠吸收窗截断），观察 Cmax 跌破 80% 下限及稳态 AUC 受损的临界阈值。",
-        "takeawayZh": "安全空间必须有明确的上下红线：这正是 FDA 要求必须用 Fast 与 Slow 极端批双边包络（Bracketing）方可批准临床相关溶出度标准（CRDS）的根本原因！"
+        "title": "实验 2 · 释放变慢与有限吸收窗怎样共同影响可用比例？",
+        "instructionZh": "载入本案参数。独立手算，停用图上以天为单位的类比。设一个虚构的 12 h 截止窗，一级释放至 T80 时恰好释放 80%。用 100 × (1 − 0.2^(12/T80)) 分别计算 T80 为 6、10 和 16 h 时，窗内已释放的百分数。把 T80 改到 20 h 再算一次。判断低于 80% 的是哪两种情景，并说明分母。",
+        "takeawayZh": "释放分数不能直接解释为 Cmax 或 AUC 比值。截止窗是人为假设，不能用来确认溶出安全空间或支持豁免。",
+        "task": {
+          "id": "C35-E2",
+          "simulatorType": "lai_flipflop_tail",
+          "startZh": "载入本案参数。独立手算，停用图上以天为单位的类比。设一个虚构的 12 h 截止窗，一级释放至 T80 时恰好释放 80%。",
+          "stepsZh": [
+            "用 100 × (1 − 0.2^(12/T80)) 分别计算 T80 为 6、10 和 16 h 时，窗内已释放的百分数。",
+            "把 T80 改到 20 h 再算一次。判断低于 80% 的是哪两种情景，并说明分母。"
+          ],
+          "checks": [
+            {
+              "labelZh": "T80 6 h 的窗内释放",
+              "value": 96.0,
+              "tolerance": 0.01,
+              "unit": "%"
+            },
+            {
+              "labelZh": "T80 10 h 的窗内释放",
+              "value": 85.5,
+              "tolerance": 0.01,
+              "unit": "%"
+            },
+            {
+              "labelZh": "T80 16 h 的窗内释放",
+              "value": 70.09,
+              "tolerance": 0.01,
+              "unit": "%"
+            },
+            {
+              "labelZh": "T80 20 h 的窗内释放",
+              "value": 61.93,
+              "tolerance": 0.01,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "用初始总量作分母，区分窗内已释放的量和已吸收入血的量。",
+            "T80 大于 12 h 的两种情景，到截止时释放不足 80%。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -265,7 +337,7 @@
         "issueId": "C35-ISS-1",
         "stage": "Post-Marketing",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管框架：FDA《缓释口服制剂体外/体内相关性（IVIVC）开发、评价与应用终稿指南》（Sep 1997）与《SUPAC-MR 指南》（Sep 1997）明确规定，涉及缓释骨架辅料变更 >10% w/w 及转厂的 Level 3 变更若溶出相似因子 f2 <50 通常需重做体内 BE，但一旦建有经内部（平均 %PE ≤10%、单批 ≤15%）及外部（%PE ≤10%）验证的 Level A IVIVC，即可依法获批 SUPAC-MR Level 3 生物豁免。",
         "titleZh": "SUPAC-MR Level 3 转厂叠加 f2 = 43 死锁：激活历史 4 臂档案构建 Level A IVIVC",
         "titleEn": "Breaking the SUPAC-MR Level 3 (f2 = 43) Deadlock: Activating Legacy 4-Way PK Archive for Level A IVIVC",
@@ -465,7 +537,7 @@
         "clinicalBurdenReducedZh": "直接豁免 SUPAC-MR Level 3 转厂空腹与餐后人体 BE 试验及人体酒精剂量倾泻试验，节省 >250 万美元并避免 1.8 亿美元商业断货。",
         "dataInputsAndAssumptionsZh": "历史 Phase 1 4 臂交叉 PK（IR 溶液 + T80=6/10/16h 三档 ER）、USP II/III 溶出与乙醇 AIDD 曲线、独立 Phase 3 临床批外部验证集。",
         "ichM15CredibilityRiskZh": "中高风险：结肠吸收衰减因子必须有合理生理界限并经独立外部批次（而非建模集内部）严格验证 %PE ≤10%，严防过拟合。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -487,7 +559,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Level A IVIVC and PBBM rely on a legacy Phase 1 4-way crossover study conducted 7 years ago to waive an in vivo BE study for a SUPAC-MR Level 3 change (f2 = 43). Confirm that the dissolution method used for the legacy variants is identical to the current commercial QC method and demonstrate external predictability (PE ≤10%).",
         "reviewerConcernZh": "FDA ONDP 生物药剂学审评员最警惕“拿旧溶出方法数据拼凑新 QC 方法的 IVIVC”以及缺乏独立外部验证批次。",
         "rebuttalStrategyZh": "呈报详尽分析桥接溯源：1）证实历史 4 臂档案采用完全相同的 USP II 桨法（pH 6.8, 50 rpm）测定（并附上当年留存的原始实验室检验记录与复现工艺验证曲线）；2）展示严格的内部验证（快/中/慢平均绝对 %PE：Cmax 5.8%、AUC 4.9%，单批最高 8.4%）及以独立历史商业放大批（未参与建模）完成的外部验证（Cmax %PE 6.2%、AUC %PE 3.7%，远优于 ≤10% 法定红线）。",

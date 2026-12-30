@@ -71,7 +71,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对 DDI-110 同步触响 ICH M12 受害者红线（fm = 0.78，理论 AUCR > 3.3×）与肇事者双红线（R1 = 1.056 ≥ 1.02 且 R1,gut = 967 ≥ 11），在 Phase 2 合并用药管控与临床 DDI 规划上，临床药理应主导哪项核心策略？",
+    "promptZh": "DDI-110 的代谢分数为 0.78，系统抑制比为 1.056，肠道抑制比为 967。结合其拟用人群，你会如何安排后续验证和合并用药管理？",
     "stakeholders": [
       {
         "group": "Clinical Operations",
@@ -101,39 +101,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：因 R1 = 1.056 看似接近 1.0 且尚未发现临床安全事件，允许 Phase 2 患者照常合用辛伐他汀、阿托伐他汀与地尔硫䓬/克拉霉素，将全部临床 DDI 研究推迟至 Phase 3 结束后再补做",
-        "summaryZh": "彻底无视 ICH M12 三重静态触发红线（fm = 0.78、R1 = 1.056、R1,gut = 967），将多药心血管患者暴露在严重横纹肌溶解与 3–4 倍超暴露风险中。",
+        "label": "基于现有耐受性信号管理合并用药",
+        "summaryZh": "结合抑制比接近 1 和既往安全记录，维持入组并沿用常规不良事件监测。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重违背 ICH M12（2024）安全评估底线，FDA 在审阅 Phase 2 方案修订时极易要求紧急叫停或强制增补禁忌条款。",
-        "scientificCritiqueZh": "忽视 200 mg 口服药在肠腔内高达 1,739 μM 的 Igut 浓度，一旦抑制肠壁 CYP3A4 首过代谢，高首过敏感底物辛伐他汀的暴露可暴增数倍直接诱发肌病。",
-        "crossFunctionalImpactZh": "一旦 Phase 2 出现一例由辛伐他汀 DDI 诱发的横纹肌溶解或自身高暴露 SAE，将重创整个心血管项目声誉与开发进度。"
+        "regulatoryRiskZh": "需要分别说明作为受害药和肇事药的证据。",
+        "scientificCritiqueZh": "系统比值没有概括肠道局部暴露，也未覆盖作为受害药的暴露升高风险。",
+        "crossFunctionalImpactZh": "研究者可能低估高风险组合。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：按 ICH M12 双轨决策树限制辛伐他汀及强/中效 CYP3A4 抑制剂（放行瑞舒伐他汀/普伐他汀保入组），前置开展伊曲康唑与口服咪达唑仑临床探针试验并结合 PBPK 外推指导 Phase 3 标签",
-        "summaryZh": "严格对齐 ICH M12（2024）的教科书级双轨策略：第一，以清晰手算确认受害者（fm = 0.78 → 强抑制剂 AUCR ≈ 3.4–4.5×）与肇事者（R1 = 1.056 ≥ 1.02、R1,gut = 967 ≥ 11）双双触发临床 DDI 评估；第二，在临床 DDI 结果出炉前，用「精准替代而非一刀切禁他汀」策略（禁辛伐他汀/洛伐他汀，允许瑞舒伐他汀/普伐他汀）既守住患者安全底线又保住 Phase 2 入组速度；第三，前置开展最坏情景探针试验（伊曲康唑检验受害者、口服咪达唑仑检验肠道+肝脏双抑制），随后以经临床锚定验证的 PBPK 豁免中效抑制剂、诱导剂与其他他汀的冗余临床试验。",
+        "label": "按相互作用方向分层管理合并用药",
+        "summaryZh": "区分受害药和肇事药，优先验证敏感组合，并评估低风险替代用药。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 2024 全球协调终稿 ICH M12 决策树及 FDA 2018 PBPK 监管验证范式，四大监管机构（FDA/EMA/PMDA/NMPA）一次通行。",
-        "scientificCritiqueZh": "精准区分血浆系统抑制（R1）与肠壁首过抑制（R1,gut），并用口服咪达唑仑一举实测两者综合效应，兼顾受害者 fm 验证，机理严丝合缝。",
-        "crossFunctionalImpactZh": "允许瑞舒伐他汀/普伐他汀背景用药化解了临床运营 65% 他汀入组焦虑，同时前置 8 周探针试验换回整个 Phase 3 宽松合并用药与精准标签红利。"
+        "regulatoryRiskZh": "明确体外触发、临床验证与可接受的模型外推范围。",
+        "scientificCritiqueZh": "分别评估强抑制剂对研究药的作用，以及研究药对口服敏感底物的影响。",
+        "crossFunctionalImpactZh": "临床和药师可根据风险分层维护入组规则。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：在 Phase 2 与 Phase 3 全程永久一刀切禁止所有类型的他汀类药物、所有钙通道阻滞剂及一切 CYP 代谢药物入组，并且永久不开展任何临床 DDI 试验",
-        "summaryZh": "试图靠极端排他标准永久规避临床 DDI 试验，导致心血管试验无法入组且产品上市后失去临床可用性。",
+        "label": "通过扩大排除范围控制相互作用",
+        "summaryZh": "将方案限制扩展到整类他汀和钙通道阻滞剂，后续各阶段继续沿用这份清单。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "即便试验期排除了所有合用药，ICH M12 仍要求在 NDA 前定量表征高触发风险（fm = 0.78、R1,gut = 967）的真实临床 DDI 幅度以指导真实世界处方安全。",
-        "scientificCritiqueZh": "把不经 CYP3A4 代谢的普伐他汀/瑞舒伐他汀混同于高危辛伐他汀一并封杀，缺乏基本代谢表型区分常识。",
-        "crossFunctionalImpactZh": "心血管目标人群超半数长期服他汀，一刀切封杀将令入组周期翻倍拖延 12–18 个月，且上市后满篇「避免合用」禁忌将彻底毁掉商业价值。"
+        "regulatoryRiskZh": "仍需为目标人群提出有依据的长期合用建议。",
+        "scientificCritiqueZh": "广泛排除可以减少部分合用风险，却保留了关键相互作用大小的不确定性。",
+        "crossFunctionalImpactZh": "可能限制招募并降低结果的可推广性。"
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：仅在体外基础上跑一个纯未验证的 PBPK 计算机模拟宣称 DDI 无临床意义，直接跳过伊曲康唑与咪达唑仑临床 DDI 试验并向 FDA 申请全套 DDI 豁免",
-        "summaryZh": "严重违背 ICH M12 与 FDA PBPK 指南对高风险触发情景必须用临床最坏情景锚定验证的铁律。",
+        "label": "用早期体外模型预测替代临床验证",
+        "summaryZh": "基于体外参数建立初始 PBPK 模型，以模拟结果申请豁免两项临床探针研究。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "当 fm = 0.78 且 R1,gut = 967 远超触发红线时，FDA 与 EMA 绝不接受「零临床 DDI 锚定数据」的纯自下而上（Bottom-Up）PBPK 豁免申请，必将直接驳回并补发临床试验要求。",
-        "scientificCritiqueZh": "体外 Ki,u 与肠道溶解/渗透及肠壁未结合分数存在数倍不确定性，未经至少一项临床强抑制剂/敏感底物实测校准的 PBPK 无法可靠排除 2–5 倍临床 DDI。",
-        "crossFunctionalImpactZh": "若把希望押在必遭否决的纯模拟豁免上，拖到 NDA 前夕才被 FDA 责令补做临床 DDI，将直接导致获批延误 6–12 个月。"
+        "regulatoryRiskZh": "缺乏验证会限制模型在豁免决策中的可信度。",
+        "scientificCritiqueZh": "高风险用途需确认模型适用性和主要参数，尤其是肠道抑制与代谢分数。",
+        "crossFunctionalImpactZh": "模型团队需补充外部对照与敏感性分析。"
       }
     ]
   },
@@ -141,13 +141,13 @@
     "simulatorType": "ddi_cqtc_lab",
     "simulatorTitleZh": "ICH M12 静态 DDI 机制实验室（受害者 fm / AUCR 与肇事者 R1 / R1,gut 红线引擎）",
     "simulatorPreset": {
-      "labelZh": "DDI-110 双轨实算：受害者 fm=0.78（AUCR=3.36×）& 肇事者 R1=1.056 / R1,gut=967",
-      "targetHintZh": "在 DDI 标签页核验 fm=0.78 下强抑制剂 AUCR，并对比 Imax,u=0.10 μM 推出的 R1 与 200 mg 推出的 R1,gut 数量级悬殊！",
+      "labelZh": "DDI-110 底物暴露倍数与系统、肠道抑制指标",
+      "targetHintZh": "选择 Part A。先固定抑制效率比较 fm，再分开改变 Dose 与 Ki,u。题内阈值仅供静态模型筛查。",
       "params": {
         "tab": "ddi",
         "fmCyp3a4": 0.78,
-        "inhibitorEfficiency": 0.90,
-        "imaxU_uM": 0.10,
+        "inhibitorEfficiency": 0.9,
+        "imaxU_uM": 0.1,
         "kiU_uM": 1.8,
         "dose_mg": 200,
         "mw_gMol": 460
@@ -155,14 +155,112 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：探索受害者 AUCR 对 fm 的非线性雪崩效应——看懂为何 fm ≥ 0.80 极度危险",
-        "instructionZh": "加载默认预设（tab = ddi，fmCyp3a4 = 0.78，inhibitorEfficiency = 0.90），记下受害者 AUCR（约 3.36×）；随后将 fmCyp3a4 分别拖至 0.25（ICH M12 触发门槛）、0.50、0.78 与 0.95，观察 AUCR 随 fm 趋近 1.0 如何呈双曲线暴涨。",
-        "takeawayZh": "受害者 AUCR = 1 / (1 − fm·InhibEff) 是高度非线性的双曲线！当 fm = 0.25 时完全封锁也仅令 AUC 增至 1.33×；当 fm = 0.78 时 AUCR 跃升至 3.4–4.5×（中至强效敏感）；而一旦 fm = 0.95，强抑制剂即可令暴露暴涨 10–20 倍！"
+        "title": "实验 1 · 代谢占比的相同增量会带来相同影响吗？",
+        "instructionZh": "在固定抑制效率下比较底物理论暴露倍数 AUCR。观察 fm 增大时分母怎样变化。",
+        "takeawayZh": "本演示使用 AUCR = 1 / (1 − fm × f_inh)。fm 上升时，分母变小，相同的 fm 增量带来的 AUCR 增量逐渐增大。即使 fm 为 0.95，本题的抑制效率仍为 0.90。",
+        "task": {
+          "id": "C110-E1",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，选择 Part A，保留抑制效率 f_inh 为 0.90。",
+          "stepsZh": [
+            "记录 fm 为 0.78 时的「Object 理论暴露倍数 AUCR」，按 1 / (1 − fm × 0.90) 手算复核。",
+            "把「Object Drug CYP3A4 代谢占比 fm」依次调到 0.25、0.50、0.75 和 0.95，逐一记录 AUCR。",
+            "比较 0.25 到 0.50 与 0.50 到 0.75 两段的 AUCR 增量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "fm 为 0.78 的 AUCR",
+              "value": 3.36,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.25 的 AUCR",
+              "value": 1.29,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.50 的 AUCR",
+              "value": 1.82,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.75 的 AUCR",
+              "value": 3.08,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.95 的 AUCR",
+              "value": 6.9,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "用相同的 0.25 增量比较，指出第二段上升更快。",
+            "区分抑制效率 0.90 与完全抑制。AUCR 只表达这个静态情景的倍数。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比血浆 R1（1.056）与肠腔 R1,gut（967）的千倍落差，测试剂量与 Ki,u 的敏感性",
-        "instructionZh": "保持 Ki,u = 1.8 μM、Imax,u = 0.10 μM 不变，查看顶部 R1（1.056 ≥ 1.02 触发）与 R1,gut（967 ≥ 11 剧烈触发）；尝试把口服剂量从 200 mg 降至 10 mg 或把 Ki,u 上调至 50 μM，观察何时 R1,gut 才最终回落到 11 安全线以下。",
-        "takeawayZh": "高剂量口服药（200 mg）溶解在 250 mL 胃肠液中形成的 Igut 可达 1,739 μM（比血浆游离峰浓高出 17,000 倍！），因此即使血浆 R1 看起来温顺（1.056），肠道 CYP3A4 首过抑制风险 R1,gut 仍可震天响——绝不可只看血浆浓度忘了算 R1,gut！"
+        "title": "实验 2 · 哪种操作能使 R1,gut 低于练习阈值？",
+        "instructionZh": "分别只改 Dose、只改 Ki,u 和同时改变两者，核对系统与肠道指标的响应。",
+        "takeawayZh": "本演示中 Dose 改变肠道估计浓度，系统游离峰浓则是独立输入。只改一项时肠道指标均未低于 11，联合改变时才低于 11。筛查结果不能单独判定真实风险。",
+        "task": {
+          "id": "C110-E2",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，选择 Part A，确认 Dose 为 200 mg、Ki,u 为 1.8 µM、Imax,u 为 0.10 µM。",
+          "stepsZh": [
+            "记录起点的「系统抑制指标 R1」和「肠道抑制指标 R1,gut」。只把「口服最高单次剂量 Dose」调到 20 mg，记录两项。",
+            "按「重置」返回起点，只把「CYP3A4 可逆抑制常数 Ki,u」调到 20 µM，再读两项。",
+            "保持 Ki,u 为 20 µM，再把 Dose 调到 20 mg。对照 1.02 和 11 两个筛查阈值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 R1",
+              "value": 1.056,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "起点 R1,gut",
+              "value": 967.18,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "只改 Dose 的 R1,gut",
+              "value": 97.62,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "只改 Ki,u 的 R1,gut",
+              "value": 87.96,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "同时改变的 R1",
+              "value": 1.005,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "同时改变的 R1,gut",
+              "value": 9.7,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "列出三种改动各自的输入组合，指出仅联合改动让 R1,gut 低于 11。",
+            "说明 Imax,u 固定时单改 Dose 不改变 R1，不能据此推断真实系统暴露不随剂量变化。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +361,7 @@
         "issueId": "C110-ISS-1",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH M12（2024）明文规定的极高血浆蛋白结合药物（实测 fu,p < 0.01）计算静态 R1 时必须保守按 fu,p = 0.01 封底的强制监管细则。",
         "titleZh": "新一批平衡透析测得血浆游离分数极低（fu,p = 0.002），团队企图按 0.002 算 R1 = 1.003 直接跳过临床 DDI",
         "titleEn": "Using Uncapped Ultra-Low fu,p (0.002) Violates ICH M12 1% Floor Rule and Falsely Clears R1",
@@ -285,21 +383,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "直接代入实测值 fu,p = 0.002 计算 Imax,u，只要算出 R1 < 1.02 就正式申请免除一切系统 CYP 抑制评估",
+              "label": "按测得的 0.002 计算游离峰浓度，以一次筛查排除系统抑制",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "常规平衡透析测定 >99% 蛋白结合时极易因吸附或未达平衡产生 5–10 倍低估误差，直接代入 0.002 违反 ICH M12 1% 封底红线。"
+              "rationaleZh": "高结合条件下微小测量误差可能明显影响游离浓度，应先评价方法可靠性。"
             },
             {
               "id": "OPT_B",
-              "label": "将 fu,p 设为 1.0（即全部拿总血浆峰浓替代游离浓度）算 R1 并以此强行开展所有 7 种 CYP 临床探针研究",
+              "label": "用总峰浓度筛查，按各酶阳性结果安排临床探针",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "拿总浓度代替游离浓度会制造严重假阳性，白白耗费数百万美元做无意义的临床试验。"
+              "rationaleZh": "总浓度通常会高估可用的游离抑制剂，可能造成不必要的后续研究。"
             },
             {
               "id": "OPT_C",
-              "label": "严格遵循 ICH M12 规则：在基础静态模型中保守设定 fu,p = 0.01 封底计算 R1；若确需证实 fu,p < 0.01 真实可靠，须采用经验证的高精专用方法（如血浆稀释法或双向平衡透析）提供充分方法学验证证据",
+              "label": "先用 0.01 保守筛查，核实低游离分数测定的可靠性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既严守 ICH M12 1% 保底防线杜绝假阴性漏网，又明确指出了高蛋白结合药物合规验证超低 fu 的科学路径！"
+              "rationaleZh": "低游离分数需有可靠方法学支持，比较保守与实测情景可定位结论对测量的敏感性。"
             }
           ]
         },
@@ -333,21 +431,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "必须坚持使用口服咪达唑仑（Oral Midazolam 2 mg 糖浆/溶液）与 DDI-110 同服，以确保同步、最敏感地捕捉肠道壁（Fg）与肝脏（Fh）双重 CYP3A4 首过抑制效应",
+              "label": "用口服敏感底物覆盖肠壁和肝脏抑制",
               "verdict": "OPTIMAL",
-              "rationaleZh": "口服咪达唑仑是 ICH M12 指定的 CYP3A4 敏感探针金标准，能够一举测出肠壁与肝脏联合抑制最坏情景；若仅为了省 4 例受试者改成静脉绕过肠道，则整个 R1,gut = 967 的验证彻底作废！"
+              "rationaleZh": "口服途径同时经历肠壁与肝脏首过，适合评估二者合并产生的影响。"
             },
             {
               "id": "OPT_B",
-              "label": "采纳运营建议改用静脉注射咪达唑仑以压低个体内变异、缩减 4 例样本量",
+              "label": "优先选静脉底物以减少口服吸收带来的个体差异",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "静脉给药彻底绕开胃肠道壁 CYP3A4，对 R1,gut 触发的肠道首过抑制完全盲视，必然产生假阴性并遭监管驳回。"
+              "rationaleZh": "静脉给药绕过肠道首过，可能漏掉口服抑制剂在局部的影响。"
             },
             {
               "id": "OPT_C",
-              "label": "让受试者上午先吃 DDI-110、间隔 12 小时后再口服咪达唑仑以错开肠道接触高峰",
+              "label": "口服底物与研究药间隔十二小时以控制同服变异",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "临床 DDI 探针试验旨在评估最坏重合情景（同服）；刻意错开 12 小时令肠腔药物早已排空，严重低估真实世界同服他汀的风险。"
+              "rationaleZh": "错开接触时点会改变肠道抑制程度，难以表征同时使用的风险。"
             }
           ]
         },
@@ -381,21 +479,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "完全不需要评估诱导剂，理由是心血管患者极少服用结核药利福平",
+              "label": "按目标患者使用利福平的频率决定是否省略诱导评价",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "利福平/卡马西平是代表整类强/中效 CYP3A4 诱导剂（含圣约翰草、苯妥英、恩杂鲁胺等常见药物）的监管探针；忽略诱导风险必遭 FDA/EMA 要求补做。"
+              "rationaleZh": "低频使用某种药物不能排除同机制诱导剂引起的暴露降低。"
             },
             {
               "id": "OPT_B",
-              "label": "按 ICH M12 推进受害者诱导评估：在方案与说明书中禁止合用强 CYP3A4 诱导剂（必要时以经临床校准 fm 的 PBPK 预测强/中效诱导剂降幅，或开展 1 项紧凑的卡马西平/利福平临床确认研究以定量支持中效诱导剂标签建议）",
+              "label": "按已校准的代谢分数评估诱导风险与待验证范围",
               "verdict": "OPTIMAL",
-              "rationaleZh": "高 fm,CYP3A4（0.78）天然是一枚硬币的两面——既怕抑制剂升暴露中毒，又怕诱导剂降暴露失效！双侧闭环管理（优先用经伊曲康唑验证的 PBPK + 必要临床锚定）是 ICH M12 标准正解。"
+              "rationaleZh": "受害药还可能因诱导而暴露降低，抑制数据仅是评估诱导风险的部分依据。"
             },
             {
               "id": "OPT_C",
-              "label": "直接建议合用强诱导剂的患者把 DDI-110 剂量盲目翻 4 倍至 800 mg QD 以补偿 80% 暴露损失",
+              "label": "沿用抑制研究的暴露变化倍数反推诱导情况下的补偿量",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在强诱导剂下盲目把口服剂量猛增至 800 mg 会令肠道局部暴露与代谢物负荷飙升数倍（且一旦停用诱导剂，800 mg 将瞬间引发致命过量），临床与监管均严禁此做法。"
+              "rationaleZh": "诱导与抑制的机制和时间过程不同，二者的效应幅度不能直接互换。"
             }
           ]
         },
@@ -429,21 +527,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "只要瑞舒伐他汀不走 CYP3A4 就肯定绝对安全，无需查看任何转运体体外数据",
+              "label": "按 CYP3A4 的代谢贡献较低判定替代药风险",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "瑞舒伐他汀的全身暴露高度受肠道 BCRP 外排和肝脏 OATP1B1 摄取支配，忽略转运体评估属于典型临床药理盲区。"
+              "rationaleZh": "依赖转运体的药物可能因摄取或外排改变产生相互作用。"
             },
             {
               "id": "OPT_B",
-              "label": "先暂停 Phase 2 一年，等所有 9 种 ICH M12 肾/肝/肠转运体逐一做完独立临床探针试验后再重启",
+              "label": "完成统一的全套临床转运体探针研究后再评估替代药",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "ICH M12 采用体外静态门槛分层过滤——绝大多数未触发阈值的转运体根本不需要做临床试验。"
+              "rationaleZh": "各条路径的相关性和筛查结果不同，应先明确哪些机制值得验证。"
             },
             {
               "id": "OPT_C",
-              "label": "立即核查体外 OATP1B1/1B3（R ≥ 1.1）与 BCRP/P-gp（Igut/IC50 ≥ 10）静态触发线，并在 Phase 1 MAD 中顺带监测血浆内源性 OATP1B 标志物 CP-I（粪卟啉-I）；若阴性则安全放行瑞舒伐他汀，若触发则限定剂型/低剂量并排期探针验证",
+              "label": "核对 OATP1B 与 BCRP 的筛查结果及临床暴露依据",
               "verdict": "OPTIMAL",
-              "rationaleZh": "兼顾「CYP 代谢酶 + 关键转运体（OATP1B/BCRP）」全景视角，并用零额外受试者负担的内源性标志物 CP-I 前置排雷，正是当代 ICH M12 高水准实战！"
+              "rationaleZh": "先检查底物依赖、局部浓度与体外抑制，再决定能否排除风险或需要额外验证。"
             }
           ]
         },
@@ -459,7 +557,7 @@
         "clinicalBurdenReducedZh": "用 2 项精悍临床探针研究 + 经验证 PBPK 豁免 4–5 项衍生临床 DDI 试验（节省 ~$2.5M 与 12 个月）",
         "dataInputsAndAssumptionsZh": "核心模型工具：Verified Whole-Body Mechanistic CYP3A4 PBPK (Simcyp/PK-Sim)；输入：理化性质、fu,p、fm=0.78、Ki,u=1.8 μM、单/多剂量 PK 及两项临床探针 AUCR 实测值。",
         "ichM15CredibilityRiskZh": "高监管影响标签豁免模型，须严格遵循 FDA 2018 PBPK 格式指南与 ICH M12 验证标准，双探针预测/实测比值落入 Guest 判定窗内。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -481,7 +579,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your basic static calculation yielded R1,gut = 967 for CYP3A4 inhibition, yet your oral midazolam study showed a modest 1.85x AUCR. Explain the mechanistic reason for this difference and justify your PBPK extrapolation to simvastatin and atorvastatin.",
         "reviewerConcernZh": "FDA OCP 核查申办方是否真正理解基础静态模型过度保守的根源，并检验 PBPK 对高首过他汀底物（Fg 低于咪达唑仑）外推的准确性。",
         "rebuttalStrategyZh": "清晰拆解机理：① 基础静态 R1,gut 假定 200 mg 瞬间全溶且无肠壁非特异性结合，而实际肠道溶解度受限且肠壁完全抑制的理论最大放大倍数为 1/Fg（咪达唑仑 Fg ≈ 0.51，故即便完全封锁肠道 CYP3A4，单靠肠道贡献上限亦仅 ~2×）；② 利用实测口服咪达唑仑 1.85× 校准后的 PBPK 精准模拟 Fg 更低的辛伐他汀（预测 AUCR ≈ 2.6×，故说明书标明避免合用或限 ≤10 mg）与阿托伐他汀（预测 AUCR ≈ 1.35×，可安全合用）。",

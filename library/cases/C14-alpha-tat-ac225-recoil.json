@@ -136,14 +136,74 @@
     "simulatorTitleZh": "Ac-225 靶向 α 核药 RBE=5 生物等效剂量与核反冲子体肾脏再分布模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：目击核反冲子体（Bi-213）如何把肾脏拉爆 23 Sv(RBE5) 警戒线",
-        "instructionZh": "保持 8 MBq × 4 周期、RBE = 5，将“反冲子体肾脏再分布比例”从 10% 逐步拉升至 45%，观察肾脏柱状图中红色“反冲子体贡献”飙升并触发延迟性肾病警报！",
-        "takeawayZh": "直观证明为何绝不能照搬 Lu-177 分布——即使母体配体清除很快，释放的游离 Bi-213 子体仍可额外贡献 30–50% 的肾皮质高 LET 辐射剂量！"
+        "title": "实验 1 · 分清物理量与模型加权量",
+        "instructionZh": "分别读出 Gy 和卡片所用的 Sv_RBE 数字，标明哪一项经过加权。只把 RBE 从 5 调至 1，重读两者。检查物理量是否发生改变。",
+        "takeawayZh": "一个加权假设改变就可使分类变化，应说明采用的是哪项指标。",
+        "task": {
+          "id": "C14-E1",
+          "simulatorType": "alpha_tat_recoil",
+          "startZh": "载入本案参数，保留本案参数，定位肾脏卡的大字与下方物理量。",
+          "stepsZh": [
+            "分别读出 Gy 和卡片所用的 Sv_RBE 数字，标明哪一项经过加权。",
+            "只把 RBE 从 5 调至 1，重读两者。检查物理量是否发生改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原物理量",
+              "value": 5.09,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            },
+            {
+              "labelZh": "原模型加权值",
+              "value": 25.4,
+              "tolerance": 0.05,
+              "unit": "Sv_RBE"
+            },
+            {
+              "labelZh": "调整后模型加权值",
+              "value": 5.1,
+              "tolerance": 0.05,
+              "unit": "Sv_RBE"
+            }
+          ],
+          "rubricZh": [
+            "改变权重只改变模型加权结果，物理量仍为 5.09 Gy。两列显示精度不同。",
+            "Sv_RBE 沿用演示的记号，不能将它当作通用防护剂量或临床限值。"
+          ]
+        }
       },
       {
-        "title": "实验 2：探索降阶优化方案（如 6 MBq × 4 周期）对唾液腺口干与肾脏的保护",
-        "instructionZh": "将单周期活度从 8 MBq 下调至 5.5–6.0 MBq，观察肾脏等效剂量回落至安全红线下方，同时唾液腺严重口干风险大幅缓解，而肿瘤仍保留高额杀伤等效剂量！",
-        "takeawayZh": "定量诠释了 FDA 2025 RPT 草案的核心精神：对高杀伤 α 核药而言，盲目推高活度只会先摧毁唾液腺和肾脏，优化活度与周期才能让患者坚持完成疗程并延长总生存！"
+        "title": "实验 2 · 各组织对同一模型项是否同样敏感？",
+        "instructionZh": "在重分布项 35% 时记录肾脏和唾液腺的模型加权值。将重分布滑块设为 0，比较两张卡。用原值减新值，分别报告两处变化量。",
+        "takeawayZh": "情景差值用于理解模型依赖，不用于确定活度或周期。",
+        "task": {
+          "id": "C14-E2",
+          "simulatorType": "alpha_tat_recoil",
+          "startZh": "载入本案参数，固定活度与周期，使用 RBE 为 5 的虚构情景。",
+          "stepsZh": [
+            "在重分布项 35% 时记录肾脏和唾液腺的模型加权值。",
+            "将重分布滑块设为 0，比较两张卡。用原值减新值，分别报告两处变化量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "肾脏变化量",
+              "value": 7.8,
+              "tolerance": 0.05,
+              "unit": "Sv_RBE"
+            },
+            {
+              "labelZh": "唾液腺变化量",
+              "value": 0,
+              "tolerance": 0.05,
+              "unit": "Sv_RBE"
+            }
+          ],
+          "rubricZh": [
+            "肾脏卡下降，唾液腺卡不变。后者的计算未使用该项。",
+            "零重分布只是假设的对照情景，不能据此推断真实组织风险能够消除。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -313,7 +373,7 @@
         "issueId": "C14-ISS-2",
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Pluvicto（NDA 215833，2022，VISION N=29 剂量学子研究实测肾脏 0.43±0.16 Gy/GBq、唾液腺 0.63±0.36 Gy/GBq）与 Lutathera（NDA 208700，2018）确立的核药 NDA 内嵌影像剂量学子研究范式，以及 225Ac 极低 MBq 活度下直接 γ 成像计数不足、须借 221Fr（218 keV）与 213Bi（440 keV）双能窗定量 SPECT/CT 及替身核素联合测定的核医学共识。",
         "titleZh": "低光子产额 225Ac 体内剂量学破题：221Fr/213Bi 双能窗定量 SPECT 与非平衡血样防失真",
         "titleEn": "Solving Low-Photon-Yield Ac-225 Dosimetry: Dual-Peak Fr-221/Bi-213 SPECT and Disequilibrium Blood Counting",
@@ -411,7 +471,7 @@
         "issueId": "C14-ISS-4",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化草案指南》与 Pluvicto（NDA 215833，固定 7.4 GBq Q6W × 6 周期 + 肾损监测标签）及 Lutathera（NDA 208700，7.4 GBq Q8W × 4 周期 + 强制氨基酸护肾）确立的核药剂量优化、给药方式（固定活度 vs 体重/剂量学个体化）及靶器官防护审评逻辑。",
         "titleZh": "关键 III 期给药定标：固定活度 vs 体重/剂量学个体化与口干症（Xerostomia）分层减量策略",
         "titleEn": "Pivotal Regimen Selection: Fixed vs Weight/Dosimetry-Guided Activity and Xerostomia Mitigation",
@@ -472,7 +532,7 @@
         "clinicalBurdenReducedZh": "支撑轻/中度肾损（eGFR 30–89 mL/min）说明书安全分层管理并完成加速器 225Ac 工艺切换的 PK 桥接，豁免独立重做一期爬坡。",
         "dataInputsAndAssumptionsZh": "汇总一期与二期全血/血浆放化计数（衰变校正）、尿液累积排泄分数、eGFR 与基线肿瘤体积。",
         "ichM15CredibilityRiskZh": "中风险；需严控样品现场计时与衰变校正误差（±1 分钟误差对短寿 213Bi 非平衡换算影响大）。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -494,7 +554,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 1 design relies on a 28-day DLT window, which cannot capture delayed alpha-emitter nephrotoxicity or irreversible xerostomia. Justify your dose-escalation stopping rules, RBE assumptions, and how free Bi-213 recoil redistribution is quantified.",
         "reviewerConcernZh": "FDA OCE 结合 2025 年 8 月肿瘤核药剂量优化草案指南，对 α 核药延迟不可逆肾毒/口干与核反冲子体剂量学定量精度执行最高级别审评核查。",
         "rebuttalStrategyZh": "全面升级一期为 16 周扩展窗 TiTE-BOIN 设计，叠加 4 周期累积肾脏 ≤20 Gy_RBE5（RBE=5 保守边界）硬停爬门控；呈报双能窗（221Fr 218 keV / 213Bi 440 keV）定量 SPECT/CT 与“15 分钟即刻 vs 平衡后复测”血尿非平衡 Bateman 解耦方案，精准定量游离 213Bi 肾脏再分布贡献。",

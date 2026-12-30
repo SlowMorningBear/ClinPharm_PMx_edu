@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -34,7 +35,7 @@ export const AdaImpactSimulator: React.FC = () => {
           52 周纵向监测：对比 ADA- 与 ADA+/NAb+ 的血药谷浓度及生物标志物持久药效
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ADA)}
+          onClick={() => setInp(preset.merge(DEFAULT_ADA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -50,28 +51,19 @@ export const AdaImpactSimulator: React.FC = () => {
           <Slider
             label="ADA 清除率加速倍数 (高滴度≈3.5×)"
             value={inp.adaClMultiplier}
-            min={1.0}
-            max={5.0}
-            step={0.1}
-            unit="× CL"
+            {...sliderDomains.ada_clearance_impact.adaClMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, adaClMultiplier: v }))}
           />
           <Slider
             label="ADA 检出起病周次 (Onset)"
             value={inp.adaOnsetWeek}
-            min={4}
-            max={24}
-            step={2}
-            unit="周"
+            {...sliderDomains.ada_clearance_impact.adaOnsetWeek}
             onChange={(v) => setInp((p) => ({ ...p, adaOnsetWeek: v }))}
           />
           <Slider
             label="ADA 检测方法药物耐受性上限"
             value={inp.assayDrugTolerance_ugMl}
-            min={2}
-            max={50}
-            step={2}
-            unit="µg/mL"
+            {...sliderDomains.ada_clearance_impact.assayDrugTolerance_ugMl}
             onChange={(v) => setInp((p) => ({ ...p, assayDrugTolerance_ugMl: v }))}
           />
           <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">

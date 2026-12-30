@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -76,13 +77,14 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Part B: ICH E14/S7B C-QTc 10 ms 红线豁免器
+            Part B: ICH E14/S7B C-QTc 10 ms 区间判读
           </button>
         </div>
         <button
           onClick={() => {
-            setDdiIn(DEFAULT_DDI);
-            setCqtcIn(DEFAULT_CQTC);
+            setTab(preset.str('tab', 'cqtc'));
+            setDdiIn(preset.merge(DEFAULT_DDI));
+            setCqtcIn(preset.merge(DEFAULT_CQTC));
           }}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
@@ -100,46 +102,31 @@ export const DdiCqtcLabSimulator: React.FC = () => {
             <Slider
               label="Object Drug CYP3A4 代谢占比 fm"
               value={ddiIn.fmCyp3a4}
-              min={0.05}
-              max={0.95}
-              step={0.05}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.fmCyp3a4}
               onChange={(v) => setDdiIn((p) => ({ ...p, fmCyp3a4: v }))}
             />
             <Slider
               label="合用抑制剂抑制效率 f_inh (强≈0.9 / 中≈0.65)"
               value={ddiIn.inhibitorEfficiency}
-              min={0.2}
-              max={0.95}
-              step={0.05}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.inhibitorEfficiency}
               onChange={(v) => setDdiIn((p) => ({ ...p, inhibitorEfficiency: v }))}
             />
             <Slider
               label="Precipitant 系统游离峰浓 Imax,u"
               value={ddiIn.imaxU_uM}
-              min={0.01}
-              max={1.0}
-              step={0.01}
-              unit="µM"
+              {...sliderDomains.ddi_cqtc_lab.imaxU_uM}
               onChange={(v) => setDdiIn((p) => ({ ...p, imaxU_uM: v }))}
             />
             <Slider
               label="CYP3A4 可逆抑制常数 Ki,u"
               value={ddiIn.kiU_uM}
-              min={0.2}
-              max={20}
-              step={0.1}
-              unit="µM"
+              {...sliderDomains.ddi_cqtc_lab.kiU_uM}
               onChange={(v) => setDdiIn((p) => ({ ...p, kiU_uM: v }))}
             />
             <Slider
               label="口服最高单次剂量 Dose"
               value={ddiIn.dose_mg}
-              min={20}
-              max={600}
-              step={20}
-              unit="mg"
+              {...sliderDomains.ddi_cqtc_lab.dose_mg}
               onChange={(v) => setDdiIn((p) => ({ ...p, dose_mg: v }))}
             />
           </div>
@@ -150,46 +137,44 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 label="Object 理论暴露倍数 AUCR"
                 value={`${ddiRes.objectAucr}×`}
                 tone={ddiRes.objectAucr >= 2 ? 'rose' : ddiRes.objectClinicalStudyNeeded ? 'amber' : 'emerald'}
-                sub={ddiRes.objectClinicalStudyNeeded ? 'fm ≥ 0.25：触发临床/PBPK 评估' : 'fm < 0.25：通常可豁免'}
+                sub={ddiRes.objectClinicalStudyNeeded ? 'fm ≥ 0.25，达到题设阈值' : 'fm < 0.25，低于题设阈值'}
               />
               <KpiCard
                 label="系统抑制指标 R1"
                 value={`${ddiRes.r1Systemic}`}
                 tone={ddiRes.r1SystemicTriggersEvaluation ? 'rose' : 'emerald'}
-                sub="ICH M12 阈值：≥ 1.02"
+                sub="本演示筛查阈值为 R1 ≥ 1.02"
               />
               <KpiCard
                 label="肠道抑制指标 R1,gut"
                 value={`${ddiRes.r1Gut}`}
                 tone={ddiRes.r1GutTriggersEvaluation ? 'rose' : 'emerald'}
-                sub={`Igut = ${ddiRes.igut_uM} µM (阈值 ≥ 11)`}
+                sub={`Igut = ${ddiRes.igut_uM} µM，筛查阈值为 R1,gut ≥ 11`}
               />
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-700">
-              <h5 className="font-bold text-slate-900">ICH M12（2024）自动化监管决策解读</h5>
+              <h5 className="font-bold text-slate-900">静态模型筛查演示</h5>
               <ul className="mt-2 space-y-2">
                 <li className="flex items-start gap-2">
                   <span className={`mt-0.5 inline-block h-2 w-2 rounded-full ${ddiRes.objectClinicalStudyNeeded ? 'bg-rose-500' : 'bg-emerald-500'}`} />
                   <span>
-                    <strong>作为 Object Drug（底物）：</strong>
+                    <strong>Object Drug（底物）</strong>{' '}
                     当前 fm = {ddiIn.fmCyp3a4} {ddiRes.objectClinicalStudyNeeded ? '≥ 0.25' : '< 0.25'}。
-                    {ddiRes.objectClinicalStudyNeeded
-                      ? ` 强效抑制剂下预测 AUCR = ${ddiRes.objectAucr}×，须以强效抑制剂（如伊曲康唑）临床研究锚定 Simcyp/PK-Sim PBPK 模型，再由 PBPK 外推中效抑制剂以豁免多余临床试验。`
-                      : ' 代谢途径分散，无需针对该单一酶开展专门临床 DDI 研究。'}
+                    在抑制效率 {ddiIn.inhibitorEfficiency} 下，模型预测 AUCR 为 {ddiRes.objectAucr}×。
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className={`mt-0.5 inline-block h-2 w-2 rounded-full ${ddiRes.r1SystemicTriggersEvaluation || ddiRes.r1GutTriggersEvaluation ? 'bg-amber-500' : 'bg-emerald-500'}`} />
                   <span>
-                    <strong>作为 Precipitant Drug（抑制剂）：</strong>
-                    系统 R1 = {ddiRes.r1Systemic}（红线 1.02），肠道 R1,gut = {ddiRes.r1Gut}（红线 11）。
-                    {ddiRes.r1SystemicTriggersEvaluation || ddiRes.r1GutTriggersEvaluation
-                      ? ' 已触发警戒线，需进入动态 PBPK 模型评估或以敏感 CYP3A 底物（咪达唑仑）开展临床验证。'
-                      : ' 未触发抑制红线，可免除可逆抑制临床评估。'}
+                    <strong>Precipitant Drug（抑制剂）</strong>{' '}
+                    系统 R1 {ddiRes.r1SystemicTriggersEvaluation ? '达到' : '低于'}题设阈值 1.02，
+                    肠道 R1,gut {ddiRes.r1GutTriggersEvaluation ? '达到' : '低于'}题设阈值 11。
+                    本演示独立设定 Imax,u 和 Dose，按舍入前的数值比较阈值。
                   </span>
                 </li>
               </ul>
+              <p className="mt-2">本演示用于比较模型输入的影响，不能据此决定研究豁免或用药方案。</p>
             </div>
           </div>
         </div>
@@ -202,28 +187,19 @@ export const DdiCqtcLabSimulator: React.FC = () => {
             <Slider
               label="最高临床暴露倍数 (HCES / 1×Cmax)"
               value={cqtcIn.supratherapeuticMultiplier}
-              min={1.0}
-              max={3.0}
-              step={0.1}
-              unit="×"
+              {...sliderDomains.ddi_cqtc_lab.supratherapeuticMultiplier}
               onChange={(v) => setCqtcIn((p) => ({ ...p, supratherapeuticMultiplier: v }))}
             />
             <Slider
               label="C-QTc 斜率 β1 (ms per ng/mL)"
               value={cqtcIn.slope_msPerNgMl}
-              min={0.0}
-              max={0.012}
-              step={0.0005}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.slope_msPerNgMl}
               onChange={(v) => setCqtcIn((p) => ({ ...p, slope_msPerNgMl: v }))}
             />
             <Slider
               label="斜率标准误 SE(β1) (反映 ECG 噪声)"
               value={cqtcIn.seSlope_msPerNgMl}
-              min={0.0005}
-              max={0.004}
-              step={0.0001}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.seSlope_msPerNgMl}
               onChange={(v) => setCqtcIn((p) => ({ ...p, seSlope_msPerNgMl: v }))}
             />
             <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">
@@ -252,11 +228,11 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                 )}
                 {cqtcRes.tqtWaiverStatus === 'WAIVER_LIKELY_DIRECT' &&
-                  '直接满足 C-QTc 豁免 TQT 条件（HCES UB90 < 10 ms）'}
+                  '高暴露情景的 90% 区间上限低于 10 ms。仍需评价暴露覆盖、试验灵敏度及模型适用性。'}
                 {cqtcRes.tqtWaiverStatus === 'WAIVER_VIA_S7B_DOUBLE_NEG' &&
-                  '可通过 ICH E14/S7B Q&A 双阴性整合路径争取豁免'}
+                  '治疗暴露上限低于 10 ms，高暴露未达到该条件。双阴性是输入假设，仍需综合审查。'}
                 {cqtcRes.tqtWaiverStatus === 'TQT_OR_LABEL_RISK' &&
-                  '高风险：UB90 越过 10 ms 红线，面临补做 TQT 或标签警示'}
+                  '高暴露区间上限达到或超过 10 ms，现有设定不足以排除关注幅度。'}
               </div>
             </div>
           </div>

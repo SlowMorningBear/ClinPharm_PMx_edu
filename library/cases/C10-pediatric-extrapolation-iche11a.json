@@ -135,14 +135,86 @@
     "simulatorTitleZh": "单抗儿科异速缩放与体重分段给药暴露量匹配模拟器（15–90 kg）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：验证 Dupixent 式三段体重阶梯（300 Q4W / 200 Q2W / 300 Q2W）如何实现 100% 匹配",
-        "instructionZh": "使用默认参数（15–<30 kg: 300 mg Q4W；30–<60 kg: 200 mg Q2W；≥60 kg: 300 mg Q2W；异速指数 0.75），观察从 15 kg 到 90 kg 所有体重点的稳态 Cavg 柱状图是否 100% 稳稳落在成人 5th–95th 百分位参考带内！",
-        "takeawayZh": "只需 200 mg 与 300 mg 两款现成注射笔配合 Q4W/Q2W 频次切换，就能完美驯服 6 倍体重跨度下的单抗暴露变异！"
+        "title": "实验 1 · 匹配率的分母是人群还是体重点？",
+        "instructionZh": "记录成人中位 Cavg、窗口下界和上界，在柱状图中统计落在窗内的柱数。图中共 12 个等权体重点，用符合条件的个数除以 12，核对匹配率。",
+        "takeawayZh": "全网格覆盖不提供真实患者的个体预测保证。",
+        "task": {
+          "id": "C10-E1",
+          "simulatorType": "pediatric_allometry",
+          "startZh": "载入本案参数，保留清除率异速缩放指数 0.75，核对成人参考窗。",
+          "stepsZh": [
+            "记录成人中位 Cavg、窗口下界和上界，在柱状图中统计落在窗内的柱数。",
+            "图中共 12 个等权体重点，用符合条件的个数除以 12，核对匹配率。"
+          ],
+          "checks": [
+            {
+              "labelZh": "参考中位 Cavg",
+              "value": 98,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "窗口下界",
+              "value": 53.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "窗口上界",
+              "value": 171.4,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "匹配点数",
+              "value": 12,
+              "tolerance": 0,
+              "unit": "个"
+            }
+          ],
+          "rubricZh": [
+            "12 个点全部在范围内，等权匹配率为 100%。",
+            "各点没有按真实体重分布加权。模型窗口由固定倍数构造，不能当作观察到的百分位数。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察为什么 30 kg 临界点和 6 岁以下 15 kg 边缘最容易超标",
-        "instructionZh": "尝试把 Tier 1（15–<30 kg）剂量误设为 300 mg Q2W（即把 Q4W 改成 600 mg 等效），或将异速指数调整至 0.90（模拟强体重依赖清除），观察 15 kg 与 20 kg 暴露突破成人第 95 百分位上限的报警！",
-        "takeawayZh": "精准展示了为什么 FDA 在审核儿科体重分段时永远死盯分段下边界（15 kg、30 kg、60 kg），以及为何 6 个月–5 岁低体重婴幼儿（Dupixent USPI）需要下调至 200 mg Q4W 且取消负荷剂量！"
+        "title": "实验 2 · 分层边界的跳变与窗外读数相同吗？",
+        "instructionZh": "查看 29 kg 与 30 kg 两根相邻柱的提示，分别记录 Cavg，并与窗口上界比较。把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。",
+        "takeawayZh": "检查分段函数时要分别记录不连续性和是否越界。",
+        "task": {
+          "id": "C10-E2",
+          "simulatorType": "pediatric_allometry",
+          "startZh": "载入本案参数，保持三段输入不动，先核对 θ_allom 为 0.75。",
+          "stepsZh": [
+            "查看 29 kg 与 30 kg 两根相邻柱的提示，分别记录 Cavg，并与窗口上界比较。",
+            "把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。"
+          ],
+          "checks": [
+            {
+              "labelZh": "29 kg 的 Cavg",
+              "value": 99.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "30 kg 的 Cavg",
+              "value": 129.8,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "调整后匹配率",
+              "value": 83,
+              "tolerance": 0,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "分段交界使相邻两点发生跳变，但起点下两者都在窗内。",
+            "改指数后越界的是 15 kg 和 20 kg。体重点不等于年龄组，不能据此推出年龄界限。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +335,7 @@
         "issueId": "C10-ISS-01",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Dupixent（dupilumab，BLA 761055，2017 年起陆续获批成人、青少年、6–11 岁及 6 个月–5 岁特应性皮炎）真实 FDA 审批与 USPI Section 2 体重分段给药先例，并结合 ICH E11A（2024 终稿）儿科外推框架：仅用 200 mg 与 300 mg 商业化预充笔即可通过体重分段实现全年龄段精准暴露匹配。",
         "titleZh": "仅用 200/300 mg 商业化预充笔的体重分段边界优化与 TMDD 谷浓护栏",
         "titleEn": "Weight-Tiered Dosing Cutoffs & TMDD Trough Guardrails Using Fixed 200/300 mg Commercial Pens",
@@ -312,7 +384,7 @@
         "issueId": "C10-ISS-02",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Dupilumab（BLA 761055）向 6 个月–5 岁婴幼儿（5–<15 kg 及 15–<30 kg）拓展时的真实临床药理调整：FDA 审评与最终 USPI 明确对 6 个月–5 岁婴幼儿取消首剂加倍负荷剂量（直接给予 200 mg Q4W 或 300 mg Q4W），以防极低体重婴幼儿初始峰值暴露过高。",
         "titleZh": "向 6 个月–5 岁低龄婴幼儿下探：为何必须取消负荷剂量以严控峰值安全窗",
         "titleEn": "Extending Down to 6 Months–5 Years Infants: Omitting Loading Dose to Guard Peak Exposure Ceiling",
@@ -462,7 +534,7 @@
         "clinicalBurdenReducedZh": "依据 ICH E11A 实现完全/部分儿科疗效外推，免除大型安慰剂对照儿科 III 期试验及新规格剂型开发。",
         "dataInputsAndAssumptionsZh": "成人多剂量 PopPK 数据库 + 儿科稀疏 PK 验证数据；假设疾病病理生理及 IL-4/13 靶点 E-R 关系在成人与儿童间高度相似，清除率遵循异速缩放（WT^0.75）及低龄成熟度函数。",
         "ichM15CredibilityRiskZh": "高影响力监管决策：需特别验证 15/30/60 kg 切点附近的暴露连续性、低谷浓区非线性 TMDD 准确性以及 <2 岁婴儿清除成熟度假设。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -484,7 +556,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Under your proposed weight-tiered regimen using only 200 mg and 300 mg syringes, patients weighing 28–29.9 kg receive 300 mg Q4W while those at 30–32 kg receive 200 mg Q2W. Demonstrate that the 28–29.9 kg edge does not fall into nonlinear target-mediated clearance at Week 4 trough, and justify omitting a loading dose in the 6 months–5 years cohort.",
         "reviewerConcernZh": "审评官重点盯防 30 kg 切点下方患儿 Q4W 末期是否出现谷浓塌陷与疗效反弹，以及低龄婴幼儿取消负荷后起效是否过慢。",
         "rebuttalStrategyZh": "提交含 TMDD 非线性项的精细体重分箱（每 2–3 kg 一档）PopPK 模拟图，证实 28–29.9 kg 患儿在 600 mg 负荷后第 4 周谷浓中位数仍高于 90% 靶点饱和阈值，且稳态 Cavg 落在成人中位数 85%–110% 内；对 6 个月–5 岁组展示无负荷 200/300 mg Q4W 首剂即刻进入成人治疗窗且完美避免 5–8 kg 婴儿 Cmax 超过安全上限 2 倍。",

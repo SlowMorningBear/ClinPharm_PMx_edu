@@ -143,14 +143,86 @@
     "simulatorTitleZh": "FIH SAD/MAD 剂量爬坡、非线性暴露偏移与脂质/药物稳态蓄积封顶模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：用幂模型指数 β 演练「抗 PEG ABC 亚比例塌陷（β < 1）」与「可电离脂质饱和清除超比例蓄积（β > 1）」的双向非线性警戒",
-        "instructionZh": "选择「2× 标准翻倍」与「Cohort 1 = 5 mg」（对应 0.05–0.1 mg/kg 档位），先将「消除半衰期 t1/2」拉至 48 hr（模拟可电离脂质肝脏消除）、「剂量比例幂指数 β」调至 1.35，观察 MAD 稳态 AUC_ss 如何在高队列快速逼近「GLP NOAEL 暴露红线 Cap」；再将 β 反向拖至 0.65，直观感受抗 PEG ABC 效应如何造成重复给药血浆暴露亚比例塌陷！",
-        "takeawayZh": "mRNA-LNP 首次人体必须在 SAD/MAD 中同时盯紧两张底牌：一是高剂量可电离脂质清除饱和导致的超比例蓄积（触及肝空泡/补体红线），二是重复给药抗 PEG 抗体介导的亚比例暴露塌陷（ABC 效应）！"
+        "title": "实验 1 · 低于比例增长就能确认抗 PEG 反应吗？",
+        "instructionZh": "载入本案参数。设 2× 标准翻倍、起始 5 mg、半衰期 48 h，保留 MAD Q168H 和 Cap 180 µg·h/mL。先将 β 调到 1.35，从图下结论读未超限队列数，并记录 R_ac。只把 β 改为 0.65。若六个均未超限，队列数填 6。重新记录两项。",
+        "takeawayZh": "亚比例也可能来自吸收或分布变化。抗 PEG 抗体、补体和随时间变化的清除过程都没有进入公式。",
+        "task": {
+          "id": "C103-E1",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。设 2× 标准翻倍、起始 5 mg、半衰期 48 h，保留 MAD Q168H 和 Cap 180 µg·h/mL。",
+          "stepsZh": [
+            "先将 β 调到 1.35，从图下结论读未超限队列数，并记录 R_ac。",
+            "只把 β 改为 0.65。若六个均未超限，队列数填 6。重新记录两项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "β 1.35 未超限个数",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "个"
+            },
+            {
+              "labelZh": "β 1.35 的 R_ac",
+              "value": 1.1,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "β 0.65 未超限个数",
+              "value": 6,
+              "tolerance": 0,
+              "unit": "个"
+            },
+            {
+              "labelZh": "β 0.65 的 R_ac",
+              "value": 1.1,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "两个 R_ac 相等。",
+            "β 描述不同剂量的响应，没有随注射次数改变清除率。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比高频给药（Q12H/高频短间隔）与放宽给药间隔（Q24H/类比 Q2W–Q3W）对脂质稳态蓄积比 R_ac 的直接控制力",
-        "instructionZh": "将「消除半衰期 t1/2」固定为 48 hr，切换「MAD Q12H」与「MAD Q24H」按钮，观察卡片中「MAD 理论蓄积比 R_ac」与「最大安全稳态队列剂量」的变化，映射到 LNP-103 从 QW（高脂质蓄积 + 撞第 7 天 IgM 峰）切换至 Q2W–Q3W（>7 个脂质半衰期彻底洗脱 + 避开 IgM 峰值）的安全红利！",
-        "takeawayZh": "让重复给药间隔 τ 同时满足「τ ≥ 5× t1/2,lipid（彻底清除可电离脂质防肝蓄积）」与「匹配 14–21 天编码酶底物抑制周期且避开第 7 天抗 PEG IgM 峰值」，是 mRNA-LNP FIH MAD 设计的定量灵魂！"
+        "title": "实验 2 · 周间隔与小时级间隔能互相替代吗？",
+        "instructionZh": "载入本案参数。保留改良斐波那契、起始 2 mg、β 1.25 和 Cap 180 µg·h/mL。半衰期改为 48 h。点击 MAD Q12H、MAD Q24H，分别记录 R_ac。切回 MAD Q168H，记录 R_ac。把每个间隔除以 48，比较跨过的半衰期数。",
+        "takeawayZh": "Q24H 只表示一天。图上没有抗体滴度及 IgM 的时间曲线，不能据此推断某个间隔避开免疫反应。",
+        "task": {
+          "id": "C103-E2",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。保留改良斐波那契、起始 2 mg、β 1.25 和 Cap 180 µg·h/mL。半衰期改为 48 h。",
+          "stepsZh": [
+            "点击 MAD Q12H、MAD Q24H，分别记录 R_ac。",
+            "切回 MAD Q168H，记录 R_ac。把每个间隔除以 48，比较跨过的半衰期数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "Q12H 的 R_ac",
+              "value": 6.29,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "Q24H 的 R_ac",
+              "value": 3.41,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "Q168H 的 R_ac",
+              "value": 1.1,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "三个间隔分别为 0.25、0.5、3.5 个半衰期。",
+            "168 h 后仍有残留，不能视作完全洗脱。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -264,7 +336,7 @@
         "issueId": "C103-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Onpattro（Coelho NEJM 2013, PMID 23984729）与 mRNA-3927（Koeberl Nature 2024, PMID 38570682）早期临床中约 10%–20% 患者仍出现轻中度 1–2 级输注相关反应（IRR/CARPA）的真实处理实践。",
         "titleZh": "Cohort 2 首例基线高抗 PEG 滴度患者在输注第 12 分钟突发面部潮红、背痛与一过性血压下降（Grade 2 CARPA）！",
         "titleEn": "Minute-12 Grade 2 CARPA Reaction (Flushing, Back Pain, Mild Hypotension) in a Baseline Anti-PEG-High Patient",
@@ -360,7 +432,7 @@
         "issueId": "C103-ISS-3",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2024 寡核苷酸临床药理终稿指南及 Onpattro（NDA 210922）对新型可电离阳离子脂质代谢消除与组织蓄积独立评估的真实审评要求。",
         "titleZh": "FDA 临床药理质询：新型可电离阳离子脂质的代谢产物、肝脏蓄积与重复给药稳态何时达标？",
         "titleEn": "FDA Clinical Pharmacology IR: Biodegradable Ionizable Lipid Metabolite Clearance & Hepatic Accumulation",
@@ -408,7 +480,7 @@
         "issueId": "C103-ISS-4",
         "stage": "Phase 1b / 2",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自罕见病重组蛋白替代疗法（如 Fabrazyme, P34）与 mRNA-3927（Koeberl Nature 2024）中对「内源翻译出野生型酶是否诱发抗编码蛋白中和抗体（尤其在 CRIM 阴性零残余酶患者中）」的真实监控需求。",
         "titleZh": "CRIM 阴性（完全基因缺失）患者经 mRNA 翻译出功能酶后，能否诱发抗编码蛋白中和抗体？",
         "titleEn": "Assessing Anti-Encoded-Protein Neutralizing Antibodies in CRIM-Negative (Null Mutation) Patients",
@@ -460,7 +532,7 @@
         "clinicalBurdenReducedZh": "将首针重度 CARPA 休克风险压近于零，并通过速率脱敏 SOP 挽救 15%–20% 轻中度 IRR 患者继续安全给药",
         "dataInputsAndAssumptionsZh": "食蟹猴/猪 CARPA 补体模型文献先验、FIH 冰浴 sC5b-9/C3a/C5a 实测（15/60/180 min）、实测分段输注流速及基线抗 PEG 滴度。",
         "ichM15CredibilityRiskZh": "中高监管影响安全支持模型；须严格遵守冰浴采血操作防止体外补体假性激活污染模型参数。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -476,13 +548,13 @@
         "clinicalBurdenReducedZh": "免去侵入性临床肝活检或冗余长周期补做毒理，一次闭合 FDA 2024 寡核苷酸指南对新型脂质辅料的审评要求",
         "dataInputsAndAssumptionsZh": "食蟹猴肝脏/脾脏/血浆脂质分配系数、水解酯酶体外清除率及人体 0–336 h 血浆原形与水解酸代谢物实测数据。",
         "ichM15CredibilityRiskZh": "高监管影响外推模型；须展示肝脏 Kp 与肝酯酶缩放因子的 ±2 倍敏感性区间仍远低于非临床空泡化 NOAEL。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Because rodent toxicology does not predict complement activation-related pseudoallergy (CARPA) and >40% of subjects have pre-existing anti-PEG antibodies, justify your 0.05 mg/kg starting dose, premedication regimen, and infusion stopping rules.",
         "reviewerConcernZh": "FDA 严查静脉 LNP 首次人体是否低估了人类基线抗 PEG 群体背景下的首针急性补体休克风险。",
         "rebuttalStrategyZh": "给出四层定量防线：① 0.05 mg/kg 距食蟹猴 1.0 mg/kg NOAEL 具 20× 安全边际、距补体激活信号（3.0 mg/kg）具 60× 边际；② 强制执行对标 Onpattro 的 ≥60 分钟前四联预处理 + 90–120 分钟分段慢滴（前 15 分钟 25% 低速探路，将瞬时脂质流速压低至安全阈下）；③ 队列内实施 2 例前哨 7 天错峰并在前 24 小时住院严密监护；④ 明确写入 Grade 1/2 暂停降速重启与 ≥Grade 3 立即停药急救 SOP，同步检测冰浴 sC5b-9 与 Tryptase。",
@@ -490,7 +562,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Explain how you will evaluate the long-term pharmacokinetics, tissue persistence, and potential safety consequences of the novel ionizable lipid component during chronic Q2W/Q3W administration.",
         "reviewerConcernZh": "EMA 对用于终身罕见病替代治疗的重复静脉 mRNA-LNP 新型阳离子脂质的慢性组织蓄积与肝/脾空泡化安全性极为严苛。",
         "rebuttalStrategyZh": "展示可降解酯键结构设计（非临床肝脏半衰期 ~48 h，Q3W 经 >10 个半衰期彻底洗脱）及延长至 14 天的人体血浆原形+主要水解代谢物 PK 监测；配套 6 个月慢性食蟹猴 GLP 毒理支撑长期重复给药安全边界，并以跨物种脂质 PBPK 模型量化稳态蓄积比 <1.15×。",
@@ -507,7 +579,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "LNP-103-101: First-in-Human, Open-Label, Repeat-Dose Escalation Study of IV mRNA-LNP Protein Replacement with Quadruple Premedication and CARPA/ABC Surveillance",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估静脉重复输注 LNP-103（0.05–0.60 mg/kg Q2W/Q3W）在罕见先天性肝脏代谢酶缺乏患者中的急性 CARPA 输注安全性、长期耐受性、可电离脂质/mRNA/编码酶/底物四维 PK-PD 及抗 PEG 免疫原性动力学。",
       "designSummaryZh": "开放标签、4 档递增首次患者试验（0.05, 0.15, 0.30, 0.60 mg/kg IV），每档每例前哨 7 天错峰；强制 ≥60 分钟前四联预处理与 90–120 分钟分段慢滴（前 15 分钟 25% 探路流速），按 Q3W（及可选 Q2W 对比）重复给药 6 周期评估持续代谢底物控制与抗 PEG ABC 稳定性。",
       "cohortsAndSampleSizeZh": "4 个递增队列，每队列 N = 3–6 例患者（总计 N = 16–24 例），覆盖不同 CRIM 基因型与基线抗 PEG 抗体分层。",

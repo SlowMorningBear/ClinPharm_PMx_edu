@@ -1,7 +1,6 @@
 // ============================================================================
 // PMx Hands-On Dirty-Data QC (NM-TRAN) & NONMEM .lst Troubleshooting Engine
-// Computes real non-compartmental analysis (NCA: Cmax, Tmax, AUC0-t, t1/2, CL/F)
-// dynamically before & after learner flags/fixes corrupted NM-TRAN rows.
+// Educational observation summaries. The fixed log vignettes do not run NONMEM.
 // ============================================================================
 
 export interface NmTranRow {
@@ -19,18 +18,21 @@ export interface NmTranRow {
   site: string;
   unitLabel: string;
   note?: string;
-  // Ground-truth defect metadata (never exposed before learner locks diagnosis!)
+  nominalTime_hr?: number;
+  // Hidden answer key. It grades flags, but never selects the learner's action.
   isCorrupted?: boolean;
-  fixedValues?: Partial<Pick<NmTranRow, 'time_hr' | 'dv_ngMl' | 'mdv' | 'cmt' | 'addl' | 'ii_hr' | 'blq' | 'unitLabel'>>;
 }
 
 export interface NcaMetrics {
-  cmax_ngMl: number;
-  tmax_hr: number;
-  auc0t_ngHrMl: number;
-  tHalf_hr: number;
-  clOverF_Lhr: number;
+  cmax_ngMl: number | null;
+  tmax_hr: number | null;
+  aucFirstLast_ngHrMl: number | null;
+  firstTime_hr: number | null;
+  lastTime_hr: number | null;
+  tHalf_hr: number | null;
+  clOverF_Lhr: number | null;
   nObsUsed: number;
+  noteZh: string;
 }
 
 export interface DirtyDataFixOption {
@@ -50,6 +52,7 @@ export interface DirtyDataLabCase {
   scenarioZh: string;
   dose_mg: number;
   route: 'ORAL' | 'IV';
+  interval_hr?: number;
   expectedClOverF_Lhr: number;
   expectedTHalf_hr: number;
   rows: NmTranRow[];
@@ -58,148 +61,231 @@ export interface DirtyDataLabCase {
   pmxRuleTakeawayZh: string;
 }
 
-export function computeRowNca(rows: NmTranRow[], dose_mg: number): NcaMetrics {
-  const obs = rows
-    .filter((r) => r.evid === 0 && r.mdv === 0 && r.time_hr >= 0)
+export function computeRowNca(rows: NmTranRow[], dose_mg: number, interval_hr?: number): NcaMetrics {
+  // One subject per exercise. Doses are events, not concentration measurements.
+  const obs = rows.filter((r) => r.evid === 0 && r.mdv === 0)
     .sort((a, b) => a.time_hr - b.time_hr);
-
-  if (obs.length === 0) {
-    return { cmax_ngMl: 0, tmax_hr: 0, auc0t_ngHrMl: 0, tHalf_hr: 0, clOverF_Lhr: 0, nObsUsed: 0 };
+  const unavailable = (noteZh: string): NcaMetrics => ({
+    cmax_ngMl: null, tmax_hr: null, aucFirstLast_ngHrMl: null, firstTime_hr: null, lastTime_hr: null,
+    tHalf_hr: null, clOverF_Lhr: null, nObsUsed: 0, noteZh,
+  });
+  if (!obs.length) return unavailable('没有可用观测，NCA 不可估。');
+  if (obs.some(r => !Number.isFinite(r.dv_ngMl) || !Number.isFinite(r.time_hr) || r.dv_ngMl < 0 || r.time_hr < 0)) {
+    return unavailable('出现负浓度、负观测时间或非有限值，请先核对记录。NCA 不可估。');
   }
+  const first = obs[0];
+  const last = obs[obs.length - 1];
+  const peak = obs.reduce((a, b) => a.dv_ngMl >= b.dv_ngMl ? a : b);
+  const notes: string[] = [];
+  if (obs.some(r => r.unitLabel !== 'ng/mL')) notes.push('单位混用。仅演示把原始 DV 全当成 ng/mL 时的失真。');
+  if (obs.some(r => r.blq)) notes.push('含 BLQ 行，按当前 DV 做敏感性演示。');
 
-  let cmax = -1;
-  let tmax = 0;
-  for (const r of obs) {
-    if (r.dv_ngMl > cmax) {
-      cmax = r.dv_ngMl;
-      tmax = r.time_hr;
-    }
-  }
-
-  // Linear-up / Log-down trapezoidal AUC0-t (industry standard!)
+  // Linear-up/log-down over the observed window only, without inventing C(0).
   let auc = 0;
   for (let i = 1; i < obs.length; i++) {
     const dt = obs[i].time_hr - obs[i - 1].time_hr;
-    if (dt <= 0) continue;
+    if (dt === 0) return unavailable('同一时刻有多个观测，需先核对重复记录。NCA 不可估。');
     const c1 = obs[i - 1].dv_ngMl;
     const c2 = obs[i].dv_ngMl;
-    if (c2 < c1 && c1 > 0 && c2 > 0) {
-      auc += (dt * (c1 - c2)) / Math.log(c1 / c2);
-    } else {
-      auc += 0.5 * (c1 + c2) * dt;
-    }
+    auc += c2 < c1 && c2 > 0
+      ? dt * (c1 - c2) / Math.log1p((c1 - c2) / c2)
+      : dt * (c1 + c2) / 2;
   }
+  if (obs.length < 2) notes.push('不足两个观测时间，面积不可估。');
 
-  // Terminal slope lambda_z from last 3 positive post-Cmax points
-  const postPeak = obs.filter((r) => r.time_hr >= tmax && r.dv_ngMl > 0);
-  const tail = postPeak.slice(-Math.min(3, postPeak.length));
-  let lambdaZ = 0.08;
-  if (tail.length >= 2) {
-    const xs = tail.map((r) => r.time_hr);
-    const ys = tail.map((r) => Math.log(Math.max(r.dv_ngMl, 0.01)));
-    const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
-    const my = ys.reduce((a, b) => a + b, 0) / ys.length;
-    let num = 0;
-    let den = 0;
-    for (let i = 0; i < xs.length; i++) {
-      num += (xs[i] - mx) * (ys[i] - my);
-      den += (xs[i] - mx) ** 2;
-    }
-    const slope = den > 0 ? num / den : -0.08;
-    if (slope < -0.002) lambdaZ = -slope;
-  }
+  const tail = obs.filter(r => r.time_hr > peak.time_hr && r.dv_ngMl > 0).slice(-3);
+  let lambda: number | null = null;
+  if (tail.length === 3) {
+    const meanTime = tail.reduce((sum, r) => sum + r.time_hr, 0) / 3;
+    const meanLog = tail.reduce((sum, r) => sum + Math.log(r.dv_ngMl), 0) / 3;
+    const xy = tail.reduce((sum, r) => sum + (r.time_hr - meanTime) * (Math.log(r.dv_ngMl) - meanLog), 0);
+    const xx = tail.reduce((sum, r) => sum + (r.time_hr - meanTime) ** 2, 0);
+    const slope = xy / xx;
+    if (Number.isFinite(slope) && slope < 0 && tail.some(r => r.dv_ngMl !== tail[0].dv_ngMl)) {
+      lambda = -slope;
+    } else notes.push('末端对数斜率没有有效负值，半衰期不可估。');
+  } else notes.push('峰后正浓度观测不足 3 个，半衰期不可估。');
 
-  const tHalf = Math.log(2) / lambdaZ;
-  const lastPos = obs[obs.length - 1];
-  const aucInf = auc + (lastPos && lastPos.dv_ngMl > 0 ? lastPos.dv_ngMl / lambdaZ : 0);
-  // Dose (mg) -> ng = dose_mg * 1e6; AUC (ng*hr/mL) -> CL (mL/hr) = Dose*1e6/AUC -> L/hr = Dose*1e3/AUC
-  const clOverF = aucInf > 1 ? (dose_mg * 1000) / aucInf : 0;
+  // A repeated-dose interval needs both boundaries. Never apply a single-dose
+  // infinity extrapolation to an interval that contains residual exposure.
+  let areaForClearance: number | null = null;
+  if (interval_hr !== undefined) {
+    // At steady state the measured full interval does not need tail extrapolation.
+    if (interval_hr > 0 && first.time_hr === 0 && last.time_hr === interval_hr && auc > 0) areaForClearance = auc;
+    else notes.push('未覆盖完整给药间隔或面积为零，清除率不可估。');
+  } else if (lambda === null) {
+    notes.push('缺少有效的末端斜率，单次给药清除率不可估。');
+  } else if (last.dv_ngMl > 0) {
+    areaForClearance = auc + last.dv_ngMl / lambda;
+  } else notes.push('末次 DV 不为正，不作尾部外推，清除率不可估。');
 
+  const clearance = areaForClearance && areaForClearance > 0 ? dose_mg * 1000 / areaForClearance : null;
   return {
-    cmax_ngMl: Number(cmax.toFixed(1)),
-    tmax_hr: Number(tmax.toFixed(2)),
-    auc0t_ngHrMl: Number(auc.toFixed(1)),
-    tHalf_hr: Number(tHalf.toFixed(1)),
-    clOverF_Lhr: Number(clOverF.toFixed(2)),
+    cmax_ngMl: peak.dv_ngMl,
+    tmax_hr: peak.time_hr,
+    aucFirstLast_ngHrMl: obs.length > 1 ? Number(auc.toFixed(1)) : null,
+    firstTime_hr: first.time_hr,
+    lastTime_hr: last.time_hr,
+    tHalf_hr: lambda === null ? null : Number((Math.LN2 / lambda).toFixed(1)),
+    clOverF_Lhr: clearance !== null && Number.isFinite(clearance) && clearance > 0 ? Number(clearance.toFixed(2)) : null,
     nObsUsed: obs.length,
+    noteZh: notes.join(''),
   };
 }
 
-export function applyRowsRepair(rows: NmTranRow[], flaggedRowIds: number[]): NmTranRow[] {
-  const flagged = new Set(flaggedRowIds);
-  return rows.map((r) => {
-    if (!flagged.has(r.rowId)) return r;
-    if (r.isCorrupted && r.fixedValues) {
-      return { ...r, ...r.fixedValues };
+export interface ClinicDisposition {
+  rows: NmTranRow[];
+  changes: string[];
+  explanationZh: string;
+}
+
+const trackedFields = {
+  time_hr: 'TIME', dv_ngMl: 'DV', mdv: 'MDV', unitLabel: 'UNIT', cmt: 'CMT',
+} as const;
+
+function describeChanges(before: NmTranRow[], after: NmTranRow[]) {
+  const changes: string[] = [];
+  for (const row of before) {
+    const next = after.find(r => r.rowId === row.rowId);
+    if (!next) {
+      changes.push(`行 ${row.rowId} · 排除${row.evid ? '事件' : '观测'}（${row.time_hr} h）`);
+      continue;
     }
-    // If learner flags a clean row as excluded, set MDV=1 to show real impact of wrongly dropping clean data
-    return { ...r, mdv: 1 };
-  });
+    const fields = (Object.keys(trackedFields) as Array<keyof typeof trackedFields>)
+      .filter(key => next[key] !== row[key])
+      .map(key => `${trackedFields[key]} ${row[key]} → ${next[key]}`);
+    if (fields.length) changes.push(`行 ${row.rowId} · ${fields.join('，')}`);
+  }
+  const added = after.filter(r => !before.some(b => b.rowId === r.rowId));
+  if (added.length) changes.push(`补入 ${added.length} 条历史给药事件（EVID=1，MDV=1），详见时间轴。`);
+  return changes;
 }
 
-export interface DirtyDataEvaluation {
-  trueCorruptedIds: number[];
-  hits: number;
-  falsePositives: number;
-  missed: number;
-  rowSelectionExact: boolean;
-  fixOptimal: boolean;
-  rawNca: NcaMetrics;
-  repairedNca: NcaMetrics;
-  score: number;
-  feedbackZh: string;
-}
-
-export function evaluateDirtyDataLab(
-  lab: DirtyDataLabCase,
-  flaggedRowIds: number[],
-  chosenFixId: string
-): DirtyDataEvaluation {
-  const trueCorruptedIds = lab.rows.filter((r) => r.isCorrupted).map((r) => r.rowId);
-  const trueSet = new Set(trueCorruptedIds);
-  const flagSet = new Set(flaggedRowIds);
-
-  const hits = flaggedRowIds.filter((id) => trueSet.has(id)).length;
-  const falsePositives = flaggedRowIds.filter((id) => !trueSet.has(id)).length;
-  const missed = trueCorruptedIds.filter((id) => !flagSet.has(id)).length;
-  const rowSelectionExact = hits === trueCorruptedIds.length && falsePositives === 0;
-
-  const chosenFix = lab.fixOptions.find((o) => o.id === chosenFixId);
-  const fixOptimal = Boolean(chosenFix?.isOptimal);
-
-  const rawNca = computeRowNca(lab.rows, lab.dose_mg);
-  const repairedRows = applyRowsRepair(lab.rows, flaggedRowIds);
-  const repairedNca = computeRowNca(repairedRows, lab.dose_mg);
-
-  const rowScore =
-    trueCorruptedIds.length > 0
-      ? Math.max(0, Math.round(((hits - falsePositives * 0.5) / trueCorruptedIds.length) * 60))
-      : 0;
-  const fixScore = fixOptimal ? 40 : 10;
-  const score = Math.min(100, rowScore + fixScore);
-
-  let feedbackZh = '';
-  if (rowSelectionExact && fixOptimal) {
-    feedbackZh = `精准排雷！全部命中 ${trueCorruptedIds.length} 行异常记录且零误杀，并选出最符合 CDISC/NM-TRAN 与 FDA PopPK 规范的处置策略。修复后 CL/F 由 ${rawNca.clOverF_Lhr} → ${repairedNca.clOverF_Lhr} L/h（目标真值 ~${lab.expectedClOverF_Lhr} L/h），t1/2 由 ${rawNca.tHalf_hr} → ${repairedNca.tHalf_hr} h！`;
-  } else if (hits > 0) {
-    feedbackZh = `定位到 ${hits}/${trueCorruptedIds.length} 行问题记录（漏选 ${missed} 行，误标 ${falsePositives} 行），处置策略${fixOptimal ? '正确' : '非最优'}。请核对高亮行的 EVID/MDV/TIME/UNIT/CMT 字段细节。`;
-  } else {
-    feedbackZh = `尚未定位到真实脏数据行（共 ${trueCorruptedIds.length} 行隐藏异常）。请结合半对数曲线突变点与 NM-TRAN 表格字段逐行排查！`;
+// Each action has its own scope. Dataset-wide exclusions and nominal-time
+// substitution intentionally affect more than the rows the learner flagged.
+export function applyClinicDisposition(lab: DirtyDataLabCase, flaggedRowIds: number[], fixId: string): ClinicDisposition {
+  const flags = new Set(flaggedRowIds);
+  const selected = (r: NmTranRow) => flags.has(r.rowId);
+  const obs = (r: NmTranRow) => selected(r) && r.evid === 0;
+  let rows = lab.rows.map(r => ({ ...r }));
+  let reason: string;
+  if (!rows.some(selected) || !lab.fixOptions.some(o => o.id === fixId)) {
+    return { rows, changes: [], explanationZh: '未选择有效记录和本题处置，原始行保持不变。' };
   }
 
+  switch (fixId) {
+    case 'RECONCILE_UNIT_QUERY':
+      for (const r of rows.filter(obs)) {
+        if (r.unitLabel === 'µg/mL') {
+          r.dv_ngMl *= 1000;
+          r.unitLabel = 'ng/mL';
+        }
+      }
+      reason = '仅换算勾选且原单位为 µg/mL 的观测，已统一的行保留。';
+      break;
+    case 'DROP_SUBJECT_OUTLIER':
+    case 'SPLIT_SEPARATE_MODELS':
+      rows = [];
+      reason = fixId === 'DROP_SUBJECT_OUTLIER'
+        ? '整例排除后，题内唯一受试者的事件和观测均不再可用。'
+        : '题内只有 IV 记录。排除 IV 组后，不能从空表估计口服参数。';
+      break;
+    case 'ADD_SITE_COVARIATE':
+    case 'FIT_THREE_COMPARTMENT':
+    case 'MODEL_ENTEROHEPATIC':
+    case 'SET_F1_EQUAL_1':
+      reason = '所选方案只改变模型假设。这里不执行拟合，未改动事件或观测，NCA 保持不变。';
+      break;
+    case 'KEEP_DV_ZERO':
+      reason = '保留原始零值和 MDV=0，零值参与面积计算，但不能取对数。NCA 保持不变。';
+      break;
+    case 'FLAG_MDV1_OR_M3':
+    case 'IMPUTE_LLOQ_FULL':
+      for (const r of rows.filter(obs)) {
+        if (!r.blq) continue;
+        if (fixId === 'FLAG_MDV1_OR_M3') r.mdv = 1;
+        else r.dv_ngMl = 5;
+      }
+      reason = fixId === 'FLAG_MDV1_OR_M3'
+        ? '勾选的 BLQ 行设为 MDV=1，保留原始记录，排除出观测汇总。此处没有运行 M3。'
+        : '勾选的 BLQ 行保留来源标志，按 LLOQ 满值填入 DV。连续相同值会形成平台。';
+      break;
+    case 'DELETE_PREDOSE_ONLY':
+      rows = rows.filter(r => r.evid === 1 || r.time_hr !== 0);
+      reason = '仅排除本期给药前观测，记录不再覆盖完整 24 h 周期，历史剂量仍缺失。';
+      break;
+    case 'SUBTRACT_310_BASELINE':
+      for (const r of rows) if (r.evid === 0) r.dv_ngMl -= 310;
+      reason = '所有观测统一扣减 310，末点变成负值。保留异常供检查，不截成零。';
+      break;
+    case 'RECONSTRUCT_EX_ADDL': {
+      const dose = rows.find(r => selected(r) && r.evid === 1 && r.time_hr === 0);
+      if (dose) {
+        const maxId = Math.max(...rows.map(r => r.rowId));
+        const history = Array.from({ length: 13 }, (_, i): NmTranRow => ({
+          ...dose, rowId: maxId + i + 1, time_hr: (i - 13) * 24,
+          note: `Day ${i + 1}`, isCorrupted: false,
+        }));
+        rows = [...history, ...rows];
+      }
+      reason = dose
+        ? '按日志逐日补齐前 13 次给药。只补事件，不改变当日观测，观测 NCA 不变。'
+        : '未勾选第 14 天给药事件，无法定位历史起点。观测 NCA 不变。';
+      break;
+    }
+    case 'EXCLUDE_SINGLE_CONTAM_WITH_SENS':
+      for (const r of rows.filter(obs)) r.mdv = 1;
+      reason = '勾选的观测以 MDV=1 排除，原始列可作保留该点的敏感性对照。';
+      break;
+    case 'CAP_AT_5000':
+      for (const r of rows.filter(obs)) r.dv_ngMl = Math.min(r.dv_ngMl, 5000);
+      reason = '勾选的高值被截到 5000。这是人为替换的演示，不能视为核实后的浓度。';
+      break;
+    case 'USE_NOMINAL_FOR_ALL':
+      for (const r of rows) if (r.nominalTime_hr !== undefined) r.time_hr = r.nominalTime_hr;
+      reason = '整表改用计划时间，连原本记录正确的实际延迟也会丢失。';
+      break;
+    case 'QUERY_SOURCE_TIMESTAMP':
+      for (const r of rows.filter(obs)) if (r.time_hr === 14) r.time_hr = 2;
+      reason = '按题内源记录，仅纠正勾选且确认有误的 14 h 时间戳，保留其余实际时间。';
+      break;
+    case 'MAP_IV_TO_CMT2':
+      for (const r of rows.filter(selected)) if (r.evid === 1) r.cmt = 2;
+      reason = '仅调整勾选的给药事件入室编号。NCA 读取观测，未使用 CMT，故不变。';
+      break;
+    default:
+      throw new Error(`Unknown clinic action: ${fixId}`);
+  }
+  if (fixId === 'QUERY_SOURCE_TIMESTAMP' || fixId === 'USE_NOMINAL_FOR_ALL') {
+    rows.sort((a, b) => a.time_hr - b.time_hr || a.evid - b.evid);
+  }
+  return { rows, changes: describeChanges(lab.rows, rows), explanationZh: reason };
+}
+
+export function evaluateDirtyDataLab(lab: DirtyDataLabCase, flaggedRowIds: number[], chosenFixId: string) {
+  const trueCorruptedIds = lab.rows.filter(r => r.isCorrupted).map(r => r.rowId);
+  const flagged = [...new Set(flaggedRowIds)];
+  const hits = flagged.filter(id => trueCorruptedIds.includes(id)).length;
+  const falsePositives = flagged.length - hits;
+  const missed = trueCorruptedIds.length - hits;
+  const rowSelectionExact = missed === 0 && falsePositives === 0;
+  const reference = lab.fixOptions.find(o => o.isOptimal)!;
+  const fixOptimal = reference.id === chosenFixId;
+
+  const learner = applyClinicDisposition(lab, flagged, chosenFixId);
+  const standard = applyClinicDisposition(lab, trueCorruptedIds, reference.id);
+  const nca = (rows: NmTranRow[]) => computeRowNca(rows, lab.dose_mg, lab.interval_hr);
+  const rowScore = Math.max(0, Math.round(((hits - falsePositives * 0.5) / trueCorruptedIds.length) * 60));
+  const score = rowScore + (fixOptimal ? 40 : lab.fixOptions.some(opt => opt.id === chosenFixId) ? 10 : 0);
+  const feedbackZh = `命中 ${hits}/${trueCorruptedIds.length}，漏选 ${missed} 行，误标 ${falsePositives} 行。` +
+    `处置${fixOptimal ? '符合' : '不符合'}本题参考。定位最高 60 分，参考处置 40 分，其余有效选择 10 分。得分不衡量参数与设定值的接近程度。`;
   return {
-    trueCorruptedIds,
-    hits,
-    falsePositives,
-    missed,
-    rowSelectionExact,
-    fixOptimal,
-    rawNca,
-    repairedNca,
-    score,
-    feedbackZh,
+    trueCorruptedIds, hits, falsePositives, missed, rowSelectionExact, fixOptimal, learner, standard,
+    rawNca: nca(lab.rows), repairedNca: nca(learner.rows), standardNca: nca(standard.rows), score, feedbackZh,
   };
 }
+
+export type DirtyDataEvaluation = ReturnType<typeof evaluateDirtyDataLab>;
 
 export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
   {
@@ -209,7 +295,7 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     titleEn: 'Regional CRO Unit Mix-Up (1000x µg/mL vs ng/mL Drift)',
     difficulty: 'Intermediate',
     scenarioZh:
-      '口服小分子 100 mg 单剂一期研究汇总入库时，发现受试者 ID=209（来自新入网中心 Site-07）估算清除率 CL/F 暴增至 >10,000 L/h，导致全组 ω_CL 爆表至 165%。请审查其 NM-TRAN 记录行并找出根因与合规修复方式。',
+      '汇总单剂模拟记录时，ID=209 的部分观测突然偏低。请比较同一受试者的原始单位和数值，判断哪些行需要核实。',
     dose_mg: 100,
     route: 'ORAL',
     expectedClOverF_Lhr: 10.8,
@@ -217,9 +303,9 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     rows: [
       { rowId: 1, id: 209, time_hr: 0, amt_mg: 100, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'mg' },
       { rowId: 2, id: 209, time_hr: 0.5, amt_mg: 0, dv_ngMl: 340, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'ng/mL' },
-      { rowId: 3, id: 209, time_hr: 1.5, amt_mg: 0, dv_ngMl: 0.78, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'µg/mL', isCorrupted: true, fixedValues: { dv_ngMl: 780, unitLabel: 'ng/mL' } },
-      { rowId: 4, id: 209, time_hr: 3.0, amt_mg: 0, dv_ngMl: 0.69, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'µg/mL', isCorrupted: true, fixedValues: { dv_ngMl: 690, unitLabel: 'ng/mL' } },
-      { rowId: 5, id: 209, time_hr: 6.0, amt_mg: 0, dv_ngMl: 0.54, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'µg/mL', isCorrupted: true, fixedValues: { dv_ngMl: 540, unitLabel: 'ng/mL' } },
+      { rowId: 3, id: 209, time_hr: 1.5, amt_mg: 0, dv_ngMl: 0.78, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'µg/mL', isCorrupted: true },
+      { rowId: 4, id: 209, time_hr: 3.0, amt_mg: 0, dv_ngMl: 0.69, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'µg/mL', isCorrupted: true },
+      { rowId: 5, id: 209, time_hr: 6.0, amt_mg: 0, dv_ngMl: 0.54, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'µg/mL', isCorrupted: true },
       { rowId: 6, id: 209, time_hr: 12.0, amt_mg: 0, dv_ngMl: 332, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'ng/mL' },
       { rowId: 7, id: 209, time_hr: 24.0, amt_mg: 0, dv_ngMl: 126, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-07', unitLabel: 'ng/mL' },
     ],
@@ -229,7 +315,7 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         labelZh: '向 DM/生物分析发正式 Data Query 核实原始 LIMS 报告，在编程脚本中统一 ×1000 换算至 ng/mL 并保留审计追踪',
         descZh: '不直接手工改原始 CSV，由可复现 R/SAS 数据组装脚本执行单位标准化并记录 SDTM PCSTRESU。',
         isOptimal: true,
-        critiqueZh: '完全符合 21 CFR Part 11 与 FDA 2022 PopPK 指南数据溯源规范：核实原始实验室单位后用可审计脚本换算。',
+        critiqueZh: '核对原始单位后以脚本转换，同时保留原始字段与核对记录。',
       },
       {
         id: 'DROP_SUBJECT_OUTLIER',
@@ -246,17 +332,17 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         critiqueZh: '用模型协变量吸收明显的数据单位错误属于经典“垃圾进垃圾出”，会严重污染残差与外推模拟。',
       },
     ],
-    regulatoryImpactZh: 'SDTM PC 域中 PCORRESU 与 PCSTRESU 不一致是 FDA PopPK 数据集审评最高频发补项之一，需保留脚本换算日志。',
+    regulatoryImpactZh: '原始单位与标准单位可不同。报告中应能追溯两者之间的转换。',
     pmxRuleTakeawayZh: '每次合并多批次/多中心 PK 数据前，务必按中心+批次绘制 log(DV) 箱线图并强制校验 unit 字段唯一性。',
   },
   {
     id: 'LAB_D2_BLQ_MDV_TRAP',
     code: 'QC-02',
-    titleZh: '终末相 BLQ 未设 MDV=1（DV=0 直接参与回归的半衰期坍塌）',
-    titleEn: 'Unflagged Terminal BLQ (DV=0, MDV=0) Distorting Lambda-z & OFV',
+    titleZh: '终末 BLQ 当作零值时，哪些 NCA 指标会改变？',
+    titleEn: 'Terminal BLQ and the Observed AUC Window',
     difficulty: 'Intermediate',
     scenarioZh:
-      '口服药物 80 mg 单剂 PK 采血至 48 小时（LLOQ = 5 ng/mL），数据管理员把最后 3 个低于定量下限的样本编码为 DV=0、MDV=0 直接喂给非房室/PopPK 脚本，导致 AUC 低估且半衰期偏离真实值（~7.5 h）。请标出问题行并选择正确处理方案。',
+      '本题定量下限为 5 ng/mL。末三条记录带有 BLQ 标志，却被记作可用的零浓度。比较零值、排除和填入定量下限三种处理对观测窗、面积和末端斜率的影响。',
     dose_mg: 80,
     route: 'ORAL',
     expectedClOverF_Lhr: 14.5,
@@ -268,9 +354,9 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
       { rowId: 4, id: 312, time_hr: 6.0, amt_mg: 0, dv_ngMl: 345, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-02', unitLabel: 'ng/mL' },
       { rowId: 5, id: 312, time_hr: 12.0, amt_mg: 0, dv_ngMl: 198, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-02', unitLabel: 'ng/mL' },
       { rowId: 6, id: 312, time_hr: 18.0, amt_mg: 0, dv_ngMl: 114, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-02', unitLabel: 'ng/mL' },
-      { rowId: 7, id: 312, time_hr: 24.0, amt_mg: 0, dv_ngMl: 0, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 1, site: 'Site-02', unitLabel: 'ng/mL', note: 'BLQ (<5)', isCorrupted: true, fixedValues: { mdv: 1 } },
-      { rowId: 8, id: 312, time_hr: 36.0, amt_mg: 0, dv_ngMl: 0, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 1, site: 'Site-02', unitLabel: 'ng/mL', note: 'BLQ (<5)', isCorrupted: true, fixedValues: { mdv: 1 } },
-      { rowId: 9, id: 312, time_hr: 48.0, amt_mg: 0, dv_ngMl: 0, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 1, site: 'Site-02', unitLabel: 'ng/mL', note: 'BLQ (<5)', isCorrupted: true, fixedValues: { mdv: 1 } },
+      { rowId: 7, id: 312, time_hr: 24.0, amt_mg: 0, dv_ngMl: 0, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 1, site: 'Site-02', unitLabel: 'ng/mL', note: 'BLQ (<5)', isCorrupted: true },
+      { rowId: 8, id: 312, time_hr: 36.0, amt_mg: 0, dv_ngMl: 0, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 1, site: 'Site-02', unitLabel: 'ng/mL', note: 'BLQ (<5)', isCorrupted: true },
+      { rowId: 9, id: 312, time_hr: 48.0, amt_mg: 0, dv_ngMl: 0, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 1, site: 'Site-02', unitLabel: 'ng/mL', note: 'BLQ (<5)', isCorrupted: true },
     ],
     fixOptions: [
       {
@@ -278,41 +364,42 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         labelZh: '维持 DV=0、MDV=0 不变，认为 0 最能体现终末完全清除',
         descZh: '保留全部时间点以增加数据量，不做任何标记。',
         isOptimal: false,
-        critiqueZh: '将 BLQ 当作 DV=0 会把比例残差与对数线性回归拉崩，导致严重的半衰期与尾部预测偏倚。',
+        critiqueZh: '零值会改变观测窗及面积。此处对数回归仅取正值，不能声称零值直接改变了回归斜率。',
       },
       {
         id: 'FLAG_MDV1_OR_M3',
-        labelZh: '为 BLQ=1 行标定 MDV=1（NCA/低占比）或保留 BLQ=1 + LLOQ 在 NONMEM 中启用 Beal M3 似然（BLQ≥10–15%）',
+        labelZh: '对选中的 BLQ 行设 MDV=1，NCA 汇总中排除这些行并保留 BLQ 标记',
         descZh: '杜绝将未检出的删失观测当作精确 0 浓度强行拉低拟合曲线。',
         isOptimal: true,
-        critiqueZh: '精准合规！BLQ 属于左删失数据而非“真实零浓度”，低比例设 MDV=1、高比例用 Beal M3 似然法。',
+        critiqueZh: '本题仅计算可定量点的观测摘要。若做删失似然建模，还需核对下限、残差假设和输入字段。',
       },
       {
         id: 'IMPUTE_LLOQ_FULL',
         labelZh: '将全部 3 个 BLQ 时间点均替换为 LLOQ 满值（5.0 ng/mL）并设 MDV=0',
         descZh: '保守填充以防低估尾部暴露。',
         isOptimal: false,
-        critiqueZh: '在 24/36/48 h 全部填入常数 5.0 ng/mL 会人为制造“水平尾巴”，严重高估终末半衰期！',
+        critiqueZh: '三次填入相同值会创造水平末段，无法据此得到有效的负斜率。',
       },
     ],
-    regulatoryImpactZh: 'FDA PopPK 指南明确要求报告各剂量组 BLQ 比例并在 ≥10–15% 时评估 Beal M3 敏感性分析。',
-    pmxRuleTakeawayZh: '在 NM-TRAN 中，只要 BLQ=1 且未启用 M3 (F_FLAG=1)，必须强制 MDV=1，切忌让 DV=0 混入普通观测！',
+    regulatoryImpactZh: '报告各时段的 BLQ 数量、分母和处理方法，并比较不同处理下的敏感性。',
+    pmxRuleTakeawayZh: '区分原始 BLQ 标记、NCA 纳入条件和拟合所需的删失信息。',
   },
   {
     id: 'LAB_D3_MISSING_ADDL',
     code: 'QC-03',
-    titleZh: '稳态 Day 14 漏录 ADDL/II 既往给药史（Predose 谷浓变“无源悬崖”）',
-    titleEn: 'Missing Steady-State ADDL/II Dosing History at Day 14',
+    titleZh: 'Day 14 的既往给药史缺失与给药前观测',
+    titleEn: 'Missing Dose History Before the Day 14 Pre-dose Sample',
     difficulty: 'Advanced',
     scenarioZh:
-      '患者 ID=405 每日一次口服 200 mg 连续 14 天，采集 Day 14 稳态密集 PK。数据组装员只写入了 Day 14 当日单次给药记录（ADDL=0, II=0），导致 TIME=0.01 h 的稳态谷浓（310 ng/mL）在模型中显示为“从未服过药却凭空测出 310 ng/mL”，CWRES 爆表 +18。请定位问题行并修复。',
+      '源日志记录连续 14 天每日一次，第 14 天给药前先采样，再记录本次给药，两行按此顺序记为 TIME=0 h。当前表只有当天的给药事件。请勾选应向前核对历史的给药行，比较修复事件史与改动观测的差别。',
     dose_mg: 200,
     route: 'ORAL',
+    interval_hr: 24,
     expectedClOverF_Lhr: 17.6,
     expectedTHalf_hr: 14.5,
     rows: [
-      { rowId: 1, id: 405, time_hr: 0, amt_mg: 200, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'mg', note: 'Day 14 dose (missing prior 13d!)', isCorrupted: true, fixedValues: { addl: 13, ii_hr: 24 } },
-      { rowId: 2, id: 405, time_hr: 0.05, amt_mg: 0, dv_ngMl: 310, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'ng/mL', note: 'Day 14 predose trough' },
+      { rowId: 2, id: 405, time_hr: 0, amt_mg: 0, dv_ngMl: 310, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'ng/mL', note: 'Day 14 predose trough' },
+      { rowId: 1, id: 405, time_hr: 0, amt_mg: 200, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'mg', note: 'Day 14 dose', isCorrupted: true },
       { rowId: 3, id: 405, time_hr: 2.0, amt_mg: 0, dv_ngMl: 760, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'ng/mL' },
       { rowId: 4, id: 405, time_hr: 4.0, amt_mg: 0, dv_ngMl: 690, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'ng/mL' },
       { rowId: 5, id: 405, time_hr: 8.0, amt_mg: 0, dv_ngMl: 570, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'ng/mL' },
@@ -322,10 +409,10 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     fixOptions: [
       {
         id: 'DELETE_PREDOSE_ONLY',
-        labelZh: '仅删除 TIME=0.05 h 的谷浓行，保留其余 2–24 h 数据当单剂拟合',
-        descZh: '消除 CWRES=+18 报错点，节省整理 EX 域的时间。',
+        labelZh: '仅删除 TIME=0 h 的给药前观测，保留其余 2–24 h 数据当单剂分析',
+        descZh: '尝试通过删除首个观测消除非零起点。',
         isOptimal: false,
-        critiqueZh: '致命错误！Day 14 的 2–24 h 血药浓度本身已经包含约 2× 的稳态蓄积，当单剂拟合会导致 CL/F 被系统性低估 50%！',
+        critiqueZh: '删掉首个观测不能消除前序输入对本期观测的贡献，也会造成周期积分区间不完整。',
       },
       {
         id: 'SUBTRACT_310_BASELINE',
@@ -336,14 +423,14 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
       },
       {
         id: 'RECONSTRUCT_EX_ADDL',
-        labelZh: '回溯 SDTM EX 域实际服药日志，重建 Day 1–14 完整给药史（或按规范设置 SS=1 / ADDL=13, II=24）',
-        descZh: '确保稳态蓄积状态在 Day 14 采血前已被 ODE 求解器准确积分。',
+        labelZh: '核对 EX 日志，在第 14 天事件之前逐条补回第 1–13 天给药记录',
+        descZh: '按日志时间排序，同刻先保留给药前观测，再记录当天给药。',
         isOptimal: true,
-        critiqueZh: '完美解决！只有真实重建前序给药史或稳态 SS=1/II=24，模型才能准确解释 310 ng/mL 的谷浓并区分蓄积与单剂清除率。',
+        critiqueZh: 'ADDL 只能从给药行向后展开。在第 14 天增加 ADDL 无法补齐历史。显式补入的每条事件均设 ADDL=0，不再重复展开。',
       },
     ],
-    regulatoryImpactZh: '未正确构建稳态给药史是新药申报中造成 MAD vs SAD 清除率人为矛盾（看似时间依赖蓄积）的头号数据 bug。',
-    pmxRuleTakeawayZh: '凡见 Predose 存在显著药物浓度，第一步永远检查 EVID=1 的给药起点、SS 与 ADDL/II 字段！',
+    regulatoryImpactZh: '观察窗前的输入可能影响后续模型预测。不能仅凭观察窗中的浓度验证给药史。',
+    pmxRuleTakeawayZh: '有给药前浓度时，先核对既往输入、时间原点和同刻事件的顺序。',
   },
   {
     id: 'LAB_D4_IV_ARM_CONTAM',
@@ -359,7 +446,7 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     expectedTHalf_hr: 11.2,
     rows: [
       { rowId: 1, id: 508, time_hr: 0, amt_mg: 150, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'mg' },
-      { rowId: 2, id: 508, time_hr: 0.5, amt_mg: 0, dv_ngMl: 48500, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'ng/mL', note: 'EOI sample (same arm?)', isCorrupted: true, fixedValues: { mdv: 1 } },
+      { rowId: 2, id: 508, time_hr: 0.5, amt_mg: 0, dv_ngMl: 48500, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'ng/mL', note: 'EOI sample (same arm?)', isCorrupted: true },
       { rowId: 3, id: 508, time_hr: 1.0, amt_mg: 0, dv_ngMl: 1810, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'ng/mL' },
       { rowId: 4, id: 508, time_hr: 2.0, amt_mg: 0, dv_ngMl: 1690, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'ng/mL' },
       { rowId: 5, id: 508, time_hr: 6.0, amt_mg: 0, dv_ngMl: 1320, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'ng/mL' },
@@ -372,14 +459,14 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         labelZh: '保留 48,500 ng/mL 不动，将结构模型强行升级为极快分布相的三房室模型',
         descZh: '假设存在半衰期 5 分钟的超级快分布相以拟合该尖峰。',
         isOptimal: false,
-        critiqueZh: '150 mg 静注要产生 48,500 ng/mL 要求表观初始容积仅 3.0 L（小于人体循环血容量）且随后 30 分钟跌去 96%，完全违背生理学！',
+        critiqueZh: '仅凭一个高值无法区分污染、分布和录入错误，添加房室不能替代源数据核查。',
       },
       {
         id: 'EXCLUDE_SINGLE_CONTAM_WITH_SENS',
-        labelZh: '向中心核实同侧采血方案偏离记录，仅对该单点设 MDV=1（保留其余 6 点），并在报告中附带敏感性对比',
-        descZh: '既消除不可能的生理学尖峰对 V1/Cmax 的毁灭性拉偏，又完整保留该受试者的清除相信息。',
+        labelZh: '核对题内偏离记录后，仅对确认的异常观测设 MDV=1，保留原始值作敏感性对照',
+        descZh: '排除该点后，统计其余五个可用观测，并核对积分窗口变化。',
         isOptimal: true,
-        critiqueZh: '教科书级处置！0.5h→1.0h 出现 26× 骤降（表观分布容积 <3 L，远低于血浆容积）违背质量守恒，核查方案偏离后单点排除并记录于 PopPK 剔除表。',
+        critiqueZh: '本题假定复核后确认了采样偏离。保留原值和两列结果便于追溯，仅凭曲线突变无法确认污染。',
       },
       {
         id: 'CAP_AT_5000',
@@ -389,8 +476,8 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         critiqueZh: '严禁凭主观捏造或篡改实测浓度数值！要么合规排除并说明理由，绝不能篡改 DV。',
       },
     ],
-    regulatoryImpactZh: 'FDA 审评要求在 PopPK 报告附录列出每一个被排除的观测点（ID、TIME、DV 及明确临床/生理学依据）。',
-    pmxRuleTakeawayZh: '快速物理 sanity check：IV 给药最大理论 Cmax 不可能显著高于 Dose / 血浆容积（~3 L）；若瞬间暴跌 >10×，首选排查同侧采血污染！',
+    regulatoryImpactZh: '记录排除原因、原始 DV、样本编号和对结果的影响。',
+    pmxRuleTakeawayZh: '先查来源、单位与时间，再讨论分布模型。不能从一个峰值直接判定采样污染。',
   },
   {
     id: 'LAB_D5_TIME_INVERSION',
@@ -399,19 +486,19 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     titleEn: '12-Hour AM/PM Clock Entry Error Causing Time Inversion',
     difficulty: 'Advanced',
     scenarioZh:
-      '受试者 ID=104 于早上 08:00 口服 120 mg，护士在 eCRF 录入 10:00（给药后 2 h）样本时误选为 PM（22:00，即 TIME=14.0 h），导致原本平滑的 PK 曲线在 14 h 突然窜回 640 ng/mL 高峰，不仅破坏 Cmax/Tmax，还把终末半衰期拉偏至不合理水平。请找出错误时间行并选出合规方案。',
+      '对照模拟采集日志，计划 2 h 的样本确在 2 h 取得，但录入时混淆了上午与下午。另有计划 3.5 h 的样本实际在 4 h 取得且记录正确。区分需要更正的时间和真实延迟。',
     dose_mg: 120,
     route: 'ORAL',
     expectedClOverF_Lhr: 15.6,
     expectedTHalf_hr: 7.2,
     rows: [
       { rowId: 1, id: 104, time_hr: 0, amt_mg: 120, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'mg' },
-      { rowId: 2, id: 104, time_hr: 0.5, amt_mg: 0, dv_ngMl: 310, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
-      { rowId: 3, id: 104, time_hr: 14.0, amt_mg: 0, dv_ngMl: 640, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL', note: 'Logged 22:00 PM (2h nominal)', isCorrupted: true, fixedValues: { time_hr: 2.0 } },
-      { rowId: 4, id: 104, time_hr: 4.0, amt_mg: 0, dv_ngMl: 525, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
-      { rowId: 5, id: 104, time_hr: 8.0, amt_mg: 0, dv_ngMl: 358, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
-      { rowId: 6, id: 104, time_hr: 12.0, amt_mg: 0, dv_ngMl: 244, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
-      { rowId: 7, id: 104, time_hr: 24.0, amt_mg: 0, dv_ngMl: 78, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
+      { rowId: 2, id: 104, time_hr: 0.5, nominalTime_hr: 0.5, amt_mg: 0, dv_ngMl: 310, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
+      { rowId: 3, id: 104, time_hr: 14.0, nominalTime_hr: 2, amt_mg: 0, dv_ngMl: 640, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL', note: 'Logged 22:00 PM (2h nominal)', isCorrupted: true },
+      { rowId: 4, id: 104, time_hr: 4.0, nominalTime_hr: 3.5, amt_mg: 0, dv_ngMl: 525, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
+      { rowId: 5, id: 104, time_hr: 8.0, nominalTime_hr: 8, amt_mg: 0, dv_ngMl: 358, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
+      { rowId: 6, id: 104, time_hr: 12.0, nominalTime_hr: 12, amt_mg: 0, dv_ngMl: 244, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
+      { rowId: 7, id: 104, time_hr: 24.0, nominalTime_hr: 24, amt_mg: 0, dv_ngMl: 78, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-03', unitLabel: 'ng/mL' },
     ],
     fixOptions: [
       {
@@ -426,14 +513,14 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
         labelZh: '放弃所有受试者的实际采血时间，全研究改用计划时间（Nominal Time）',
         descZh: '一刀切规避所有时钟录入差错。',
         isOptimal: false,
-        critiqueZh: '舍弃全部真实时间戳会大幅拉高 η-Shrinkage 并系统偏倚吸收相参数估计。',
+        critiqueZh: '用计划时间替代实际时间会掩盖已核实的半小时延迟，改变相邻积分区间。',
       },
       {
         id: 'QUERY_SOURCE_TIMESTAMP',
         labelZh: '向中心发起 Data Query 核对原始纸质采血单与离心管条码时间，确认 12h AM/PM 录入错误后修正为 TIME=2.0 h',
         descZh: '对照名义采血点（2 h）与源记录修正时钟偏移，再按时间升序重排 NM-TRAN 表格。',
         isOptimal: true,
-        critiqueZh: '精准规范！在锁定数据库前通过正式 Data Query 修正源时间错误，可同时挽救 Cmax、Tmax 与终末 λz。',
+        critiqueZh: '按记录更正后，峰值的时间和可用末端点数改变。仅更正时间不会改变峰值本身。',
       },
     ],
     regulatoryImpactZh: 'NONMEM 严格要求同一 ID 内 TIME 单调非递减；出现 12h 整数倍偏移且对应名义时间缺口时应优先排查 AM/PM 录入错误。',
@@ -452,7 +539,7 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
     expectedClOverF_Lhr: 8.5,
     expectedTHalf_hr: 6.4,
     rows: [
-      { rowId: 1, id: 611, time_hr: 0, amt_mg: 50, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-01', unitLabel: 'mg', note: 'IV bolus coded CMT=1!', isCorrupted: true, fixedValues: { cmt: 2 } },
+      { rowId: 1, id: 611, time_hr: 0, amt_mg: 50, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-01', unitLabel: 'mg', note: 'IV bolus coded CMT=1!', isCorrupted: true },
       { rowId: 2, id: 611, time_hr: 0.25, amt_mg: 0, dv_ngMl: 635, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-01', unitLabel: 'ng/mL' },
       { rowId: 3, id: 611, time_hr: 1.0, amt_mg: 0, dv_ngMl: 585, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-01', unitLabel: 'ng/mL' },
       { rowId: 4, id: 611, time_hr: 3.0, amt_mg: 0, dv_ngMl: 472, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-01', unitLabel: 'ng/mL' },
@@ -464,9 +551,9 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
       {
         id: 'MAP_IV_TO_CMT2',
         labelZh: '依据 EXROUTE="INTRAVENOUS" 将 IV 给药行映射至中央室 CMT=2（绕过 F1/Ka），仅口服给药走 CMT=1',
-        descZh: '联合建模中 IV 与 PO 精确区分入室编号，方可无偏解耦绝对生物利用度 F1 与真实系统清除率 CL。',
+        descZh: '按本题的房室定义核对给药途径和吸收过程。',
         isOptimal: true,
-        critiqueZh: '精准无误！在 ADVAN2/ADVAN4 联合 IV+PO 建模中，CMT=1 是吸收室（受 F1/Ka 调控），CMT=2 是中央室（F2=1）。',
+        critiqueZh: '本题定义 CMT=1 为吸收室，CMT=2 为中央室。更改给药室影响模型输入，不改观测浓度。',
       },
       {
         id: 'SET_F1_EQUAL_1',
@@ -484,7 +571,7 @@ export const DIRTY_DATA_LABS: DirtyDataLabCase[] = [
       },
     ],
     regulatoryImpactZh: '联合 IV+PO / SC 桥接模型（如 rHuPH20 或绝对生物利用度）若 CMT 映射错误，会直接导致 CTD 2.7.2 核心 F 与 CL 参数失真。',
-    pmxRuleTakeawayZh: '多给药途径数据集构建完毕后，务必交叉制表检查 `table(EXROUTE, EVID, CMT)` 确保 IV=2、PO/SC=1 零错配！',
+    pmxRuleTakeawayZh: '按当前模型的房室定义核对途径、EVID 和 CMT。不同模型的编号可能不同。',
   },
 ];
 
@@ -497,8 +584,8 @@ export interface NonmemClinicOption {
   labelZh: string;
   codeFixSnippet: string;
   isOptimal: boolean;
-  resultingOfv: number;
-  resultingKappa: number;
+  resultingOfv: number | null;
+  resultingKappa: number | null;
   covStepStatus: 'SUCCESSFUL' | 'FAILED_SINGULAR' | 'TERMINATED';
   critiqueZh: string;
 }
@@ -511,10 +598,13 @@ export interface NonmemClinicCase {
   difficulty: 'Intermediate' | 'Advanced' | 'Principal';
   controlStreamExcerpt: string;
   lstDiagnosticOutput: string;
-  baselineOfv: number;
-  baselineKappa: number;
+  baselineOfv: number | null;
+  baselineKappa: number | null;
   promptZh: string;
   options: NonmemClinicOption[];
+  evidenceZh: string;
+  alternativeZh: string;
+  recheckZh: string;
   takeawayZh: string;
 }
 
@@ -552,7 +642,7 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
  GRADIENT:   4.12E-02 -1.89E-02  3.05E-01  0.00E+00  <-- ZERO GRADIENT ON THETA(4)!
 0COVARIANCE STEP ABORTED`,
     promptZh:
-      '该模型仅纳入 Phase 2 稀疏采样（最早采血点为给药后 2 h），结果报 ERROR=134 且 THETA(4) 梯度全程为 0.00E+00。下一步最科学的排障修复是？',
+      '最早观测在给药后 2 h。第 35 次迭代报出的 THETA(4) 梯度为零，且最终因舍入终止。核对参数接线后，可优先尝试哪项诊断？',
     options: [
       {
         id: 'FORCE_SIGL_ONLY',
@@ -562,7 +652,7 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         resultingOfv: 1842.6,
         resultingKappa: 3920,
         covStepStatus: 'TERMINATED',
-        critiqueZh: '提高数值精度无法凭空创造 0–2 h 的吸收期数据信息，零梯度参数仍会导致 Hess 矩阵奇异与 $COV 失败。',
+        critiqueZh: '增加迭代次数没有解决潜在的信息不足，需要检查梯度随参数扰动的变化。',
       },
       {
         id: 'FIX_ALAG_OR_PRIOR',
@@ -571,7 +661,7 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
   TVCL  = THETA(1)
   TVV2  = THETA(2)
   TVKA  = THETA(3)
-  ALAG1 = 0.25 FIX ; Informed by Phase 1 rich absorption data (or drop ALAG1)
+  ALAG1 = 0.25 ; illustration only, remove free THETA(4) in $THETA
   CL    = TVCL * EXP(ETA(1))
   V2    = TVV2 * EXP(ETA(2))
   KA    = TVKA * EXP(ETA(3))`,
@@ -579,7 +669,7 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         resultingOfv: 1842.9,
         resultingKappa: 46,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '精准定位！2 h 之前零样本使得 0.35 h 滞后时间完全无信息支持（零梯度），移除或用 Phase 1 先验固定后收敛干净、条件数 κ 从 3920 骤降至 46 且 $COV 顺利通过！',
+        critiqueZh: '题设固定 ALAG1 后条件数较低。固定值需要独立依据，不能仅从此条日志推出。',
       },
       {
         id: 'SWITCH_FO_METHOD',
@@ -592,12 +682,15 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         critiqueZh: '退回 FO 方法不仅引入严重一阶线性化偏差，也未解决根本的参数不可辨识问题。',
       },
     ],
-    takeawayZh: '看到 GRADIENT = 0.00E+00 时，第一时间对照采血时间设计检查该参数在当前数据集是否结构可辨识！',
+    evidenceZh: '第 35 次迭代中 THETA(4) 的梯度为 0.00E+00，ALAG1 对应这项参数，最早观测在 2 h。',
+    alternativeZh: '单行零梯度也可能源于参数未接入预测、事件入室错误或舍入。若扰动 ALAG1 会改变预测，便不能断言它无影响。',
+    recheckZh: '检查给药室和参数映射。比较多个初值下的预测与目标函数，再比较固定和自由估计。若仍终止，检查其他梯度与数值尺度。',
+    takeawayZh: '先定位不敏感的参数，再判断是否有独立信息支持固定值。',
   },
   {
     id: 'NM_02_COLLINEAR_KAPPA',
     code: 'LST-02',
-    titleZh: '$COV R-Matrix 奇异 + 条件数 κ = 4,820（体重/BSA/瘦体重共线性过参数化）',
+    titleZh: '$COV 步骤失败与体型协变量的相关性',
     titleEn: 'R-Matrix Singular & Condition Number κ=4,820 From Collinear Covariates',
     difficulty: 'Intermediate',
     baselineOfv: 2410.4,
@@ -611,12 +704,12 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
     lstDiagnosticOutput: `0MINIMIZATION SUCCESSFUL
 0R MATRIX ALGORITHMICALLY SINGULAR
 0COVARIANCE STEP UNSUCCESSFUL
- EIGENVALUES OF COR MATRIX OF ESTIMATE:
-   1.42E-03  2.18E-01  8.95E-01  1.45E+00  2.61E+00  6.85E+00
- CONDITION NUMBER (MAX/MIN) = 4823.9   <-- SEVERE ILL-CONDITIONING (>1000)!
+ SUPPLEMENTARY TEACHING DIAGNOSTIC (SCALED SENSITIVITY):
+ APPROXIMATE CONDITION NUMBER = 4820
+ ESTIMATED PARAMETER CORRELATIONS (ILLUSTRATIVE):
  CORR(THETA4, THETA5) = -0.986  |  CORR(THETA4, THETA6) = -0.971`,
     promptZh:
-      '尽管最小化显示成功，但特征值比（条件数 κ）高达 4,824 且 THETA(4)/THETA(5)/THETA(6) 相关系数接近 -0.99。应如何重构？',
+      '最小化显示成功，但协方差步失败，补充诊断显示数个体型指数高度相关。可先比较哪一种简化方案？',
     options: [
       {
         id: 'ADD_MATRIX_S',
@@ -626,7 +719,7 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         resultingOfv: 2410.4,
         resultingKappa: 4820,
         covStepStatus: 'FAILED_SINGULAR',
-        critiqueZh: 'MATRIX=S 只是掩耳盗铃，共线参数的 RSE 仍超过 300% 且外推预测完全不可信，FDA OCP 审评必退回。',
+        critiqueZh: '更换矩阵计算方法并未减少冗余参数，仍需检查相关性与估计精度。',
       },
       {
         id: 'DROP_ALL_BODY_SIZE',
@@ -651,10 +744,13 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5`,
         resultingOfv: 2411.1,
         resultingKappa: 34,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '满分修复！WT、BSA 与 LBW 高度共线（r>0.95），去掉冗余项后 OFV 几乎零变化（+0.7），条件数 κ 从 4,824 暴降至 34，$COV 成功输出可靠 RSE！',
+        critiqueZh: '题设精简后 OFV 增加 0.7，条件数下降。原始变量相关性与估计参数相关性仍需分别检查。',
       },
     ],
-    takeawayZh: '条件数 κ > 1,000 且参数相关性 |r| > 0.95 几乎总是过参数化或协变量共线性所致——先查相关矩阵再减枝！',
+    evidenceZh: '日志同时给出 R MATRIX ALGORITHMICALLY SINGULAR 和 THETA4、THETA5 的相关系数 −0.986。三个体型项同时作用于 CL。',
+    alternativeZh: '若保留单个体型项仍出现奇异矩阵，就需排查参数尺度、平坦方向或冗余随机效应。',
+    recheckZh: '先看原始体型变量的相关性，再用同一批数据逐项精简。若仍有警告，核对矩阵谱、标准误及预测稳定性。',
+    takeawayZh: '最小化成功和协方差步成功是两件事。较小的条件数也不能单独证明模型合适。',
   },
   {
     id: 'NM_03_OMEGA_BOUNDARY_SHRINKAGE',
@@ -683,7 +779,7 @@ $OMEGA
    OMEGA(3,3) = 1.00E-06  <-- BOUNDARY HIT!  ETASHRINK(%) = 74.1%
    OMEGA(4,4) = 2.40E-05  <-- BOUNDARY HIT!  ETASHRINK(%) = 68.3%`,
     promptZh:
-      '稀疏采样下强制在 Q 和 V2 上估计个体间变异导致 OMEGA 坍塌至 1E-6、η-Shrinkage 高达 68–74% 并触发边界警告。最优处置为？',
+      'Q、V2 的个体间方差接近边界，收缩率约为 68%–74%。可先采用哪个模型作精简对照？',
     options: [
       {
         id: 'PRUNE_UNSUPPORTED_IIV',
@@ -700,7 +796,7 @@ $OMEGA BLOCK(2)
         resultingOfv: 3108.5,
         resultingKappa: 42,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '标准精简建模原则！去除无信息支撑的 IIV_Q/IIV_V2 几乎零损失 OFV（+0.3），瞬间消除边界告警、大幅降低 κ 并确保 EBE 诊断无偏！',
+        critiqueZh: '题设简化后 OFV 增加 0.3，条件数下降。仍需检查预测和保留的随机项是否稳定。',
       },
       {
         id: 'FIX_OMEGA_AT_0_09',
@@ -720,15 +816,18 @@ $OMEGA BLOCK(2)
         resultingOfv: 3108.2,
         resultingKappa: 1480,
         covStepStatus: 'FAILED_SINGULAR',
-        critiqueZh: 'Savic & Karlsson (2009) 已证明 η-Shrinkage >30% 时 EBE 散点图严重向 0 坍缩，据此筛协变量会产生大量假阴性或假关联！',
+        critiqueZh: '高收缩使个体估计集中，依据这些散点直接筛选协变量可能遗漏真实关联。',
       },
     ],
-    takeawayZh: '稀疏数据上切忌给每个房室参数都挂 ETA；遵循 Savic & Karlsson 原则，当 η-Shrinkage >30% 时警惕 EBE 诊断失真并精简随机效应结构。',
+    evidenceZh: 'OMEGA(3,3) 为 1.00E-06，OMEGA(4,4) 为 2.40E-05，相关收缩率分别为 74.1% 与 68.3%。',
+    alternativeZh: '高收缩可能来自个体信息不足。若更有信息的子集能稳定估计方差，不能据此断言总体变异为零。',
+    recheckZh: '分别去掉 Q 或 V2 上的随机项，比较边界告警及分层预测。若仍不稳定，检查残差结构、初值和其他方差项。',
+    takeawayZh: '方差贴近边界时先检查信息量，谨慎解释个体后验估计的散点图。',
   },
   {
     id: 'NM_04_BLQ_M3_LAPLACIAN',
     code: 'LST-04',
-    titleZh: '高比例终末相 BLQ (28%) 导致 VPC 尾部系统性高估 → Beal M3 切换',
+    titleZh: '终末相删失与 VPC 尾部失配的鉴别',
     titleEn: '28% Terminal BLQ Misspecification Fixed via Beal M3 Likelihood',
     difficulty: 'Principal',
     baselineOfv: 1495.0,
@@ -741,9 +840,9 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999`,
     lstDiagnosticOutput: `DIAGNOSTIC SUMMARY (28.4% TERMINAL SAMPLES BLQ < 2 ng/mL):
   VPC 48-72h OBS MEDIAN : 3.8 ng/mL  |  PRED MEDIAN : 6.4 ng/mL (+68% OVERPREDICTION!)
   OBSERVED BLQ% AT 72h  : 64%        |  SIMULATED BLQ% : 21%  <-- SEVERE TAIL MISSPECIFICATION!
-  ESTIMATED TERMINAL t1/2 = 24.8 hr (TRUE HIGH-DOSE NCA t1/2 = 17.5 hr)`,
+  ESTIMATED TERMINAL t1/2 = 24.8 hr (HIGH-DOSE NCA COMPARATOR t1/2 = 17.5 hr)`,
     promptZh:
-      '该口服药低剂量队列有 28.4% 终末相 BLQ，采用 M1 丢弃法后 72h 预测中位浓度系统性高估 +68% 且半衰期偏长 42%。如何改造 NONMEM 控制流？',
+      '终末相 BLQ 占 28.4%，48–72 h 的预测中位数高于题内观测摘要。哪种对照能直接利用删失信息？',
     options: [
       {
         id: 'M5_LLOQ_OVER_2',
@@ -771,10 +870,10 @@ $EST METHOD=1 INTERACTION MAXEVAL=9999`,
         codeFixSnippet: `$DATA pk_data.csv IGNORE=@ ; Keep BLQ=1 rows!
 $ERROR
   IPRED = F
-  SD    = SQRT((IPRED*SIGMA(1,1))**2 + SIGMA(2,2))
+  SD    = SQRT(IPRED**2 * SIGMA(1,1) + SIGMA(2,2)) ; independent errors
   IF (BLQ.EQ.0) THEN
     F_FLAG = 0
-    Y = IPRED + SD * EPS(1)
+    Y = IPRED * (1 + EPS(1)) + EPS(2)
   ELSE
     F_FLAG = 1
     Y = PHI((LLOQ - IPRED) / SD)
@@ -784,10 +883,13 @@ $EST METHOD=COND LAPLACIAN INTERACTION MAXEVAL=9999`,
         resultingOfv: 1441.2,
         resultingKappa: 54,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '工业界金标准！Beal M3 将删失概率纳入似然函数，72h 模拟 BLQ 比例精确吻合实测 64%，终末半衰期回归无偏真值 17.6 h！',
+        critiqueZh: 'M3 将低于下限的概率纳入似然。需重新检查预测，不保证尾部偏差消失。',
       },
     ],
-    takeawayZh: 'Beal (2001) M3 方法只需 8 行 $ERROR 代码 + LAPLACIAN/SAEM，即可根治高 BLQ 比例下的尾相 VPC 失配与半衰期高估。',
+    evidenceZh: '72 h 观测 BLQ 比例 64%，模拟为 21%。控制流用 IGNORE 排除了 BLQ 行。',
+    alternativeZh: '若高浓度组也存在相同方向的尾部偏差，结构模型或采样时间错误也值得核查。',
+    recheckZh: '核对 LLOQ 单位和删失标记，按时间与组别同时比较 BLQ 比例和可定量值的预测区间。若仍失配，再查结构和残差模型。',
+    takeawayZh: '删失观测提供概率信息。改变观测集合或似然后，不能直接用 OFV 差排序。',
   },
   {
     id: 'NM_05_STIFF_TMDD_ADVAN13',
@@ -795,8 +897,8 @@ $EST METHOD=COND LAPLACIAN INTERACTION MAXEVAL=9999`,
     titleZh: 'ADVAN13 刚性 TMDD ODE 积分崩溃（DLSODA / TOL=3 步长溢出）',
     titleEn: 'ADVAN13 Stiff TMDD ODE Integration Failure (TOL=3 Overflow)',
     difficulty: 'Principal',
-    baselineOfv: 4920.0,
-    baselineKappa: 9999,
+    baselineOfv: null,
+    baselineKappa: null,
     controlStreamExcerpt: `$SUBROUTINE ADVAN13 TOL=3
 $DES
   ; Full TMDD with ultra-fast kon/koff (10^3 scale difference vs kint/kel!)
@@ -810,7 +912,7 @@ $DES
  MAXIMUM NO. OF EVALUATIONS OF DIFFERENTIAL EQUATIONS, 1000000, EXCEEDED.
  DLSODA: AT T = 0.0412, STEP SIZE H TOO SMALL FOR MACHINE PRECISION`,
     promptZh:
-      '全机理 TMDD 模型因结合/解离速率（kon/koff）比消除速率快 4 个数量级引发刚性 ODE 崩溃。最稳健的工业界解法是？',
+      '这段日志显示积分超限。若已排查单位和事件，且确认结合过程远快于消除过程，可以比较哪项简化？',
     options: [
       {
         id: 'QSS_APPROX_AND_TOL9',
@@ -818,7 +920,7 @@ $DES
         codeFixSnippet: `$SUBROUTINE ADVAN13 TOL=9 ATOL=9
 $DES
   CTOT = A(1)/V1
-  RTOT = A(3)
+  RTOT = A(3) ; total target concentration
   CFREE = 0.5*((CTOT - RTOT - KSS) + SQRT((CTOT - RTOT - KSS)**2 + 4*KSS*CTOT))
   DADT(1) = -KEL*CFREE*V1 - KINT*RTOT*CFREE*V1/(KSS + CFREE) - K12*CFREE*V1 + K21*A(2)
   DADT(2) =  K12*CFREE*V1 - K21*A(2)
@@ -827,17 +929,17 @@ $DES
         resultingOfv: 2184.3,
         resultingKappa: 62,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: 'Principal 级经典操作！QSS 近似消除了毫秒级快结合刚性（计算提速 >20×），且无总/游离靶点高频采血时本身就只能辨识 KSS 而非独立 kon/koff！',
+        critiqueZh: '准稳态近似可减少快变量。片段假定 RTOT 为浓度，合成速率与之同量纲。精度与计算开销需另行验证。',
       },
       {
         id: 'SWITCH_ADVAN6_TOL3',
         labelZh: '保持全 TMDD 方程不变，从 ADVAN13 改为非刚性求解器 ADVAN6 TOL=3',
         codeFixSnippet: `$SUBROUTINE ADVAN6 TOL=3`,
         isOptimal: false,
-        resultingOfv: 4920.0,
-        resultingKappa: 9999,
+        resultingOfv: null,
+        resultingKappa: null,
         covStepStatus: 'TERMINATED',
-        critiqueZh: 'ADVAN6 是非刚性求解器，遇到刚性 TMDD 方程反而比 ADVAN13 更快崩溃！',
+        critiqueZh: '仅切换求解器并未解释失败原因。若系统刚性明显，非刚性求解器也可能难以推进。',
       },
       {
         id: 'LINEARIZE_DROP_TMDD',
@@ -847,10 +949,13 @@ $DES
         resultingOfv: 2690.5,
         resultingKappa: 31,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '虽能跑通，但低剂量组抗原沉没谷浓会被严重高估（OFV 暴涨 +506），丧失 FIH 与低剂量外推能力。',
+        critiqueZh: '线性模型去除了饱和过程。题设中可计算，但需要检查它是否重现各组的浓度变化。',
       },
     ],
-    takeawayZh: '临床稀疏 PK 数据极少能同时辨识 kon 与 koff；采用 Gibiansky QSS 近似 + TOL=9/ATOL=9 兼顾数值稳定性、速度与生理精度。',
+    evidenceZh: 'ID 1014 在 T = 0.0412 附近出现 STEP SIZE H TOO SMALL，且求值次数达到上限。',
+    alternativeZh: '状态量单位不一致、事件错序或非法初值也会使积分失败。若只修正单位便恢复，日志就不足以证明刚性是主因。',
+    recheckZh: '先核对该个体的事件、量纲和初值。再检查数值容差敏感性。用完整模型能稳定计算的区间检查近似误差，若偏差过大就放弃近似。',
+    takeawayZh: '求解器失败只提供排查起点。准稳态近似还需验证快慢时间尺度和适用范围。',
   },
   {
     id: 'NM_06_LOG_TRANSFORM_ZERO_F',
@@ -858,8 +963,8 @@ $DES
     titleZh: '对数变换两侧模型（LTBS）在 F=0 处触发 LOG(0) 崩溃',
     titleEn: 'Transform-Both-Sides (LTBS) Crash at F=0 (PRED EXIT CODE 1)',
     difficulty: 'Intermediate',
-    baselineOfv: 0,
-    baselineKappa: 9999,
+    baselineOfv: null,
+    baselineKappa: null,
     controlStreamExcerpt: `$ERROR
   ; Log-Transform Both Sides (DV already log-transformed in dataset)
   IPRED = LOG(F)
@@ -871,7 +976,7 @@ $SIGMA 0.04`,
  AT INITIAL OBJ. EVALUATION: NUMERICAL ERROR IN $ERROR
  FLOATING POINT EXCEPTION: LOG(0.00000000) AT TIME = 0.000`,
     promptZh:
-      '采用对数变换两侧建模（LTBS）拟合高动态范围 PK 数据时，刚启动就在 ID=1001 TIME=0 处报 LOG(0) 浮点崩溃。最佳防御写法是？',
+      'ID=1001 在 TIME=0 报 LOG(0)。题设核对后该行是 MDV=1 的给药事件。如何保留事件，同时避免计算无意义的对数？',
     options: [
       {
         id: 'ADD_CONSTANT_10_TO_F',
@@ -887,30 +992,33 @@ $SIGMA 0.04`,
       },
       {
         id: 'GUARD_FLAG_POSITIVE_F',
-        labelZh: '在 $ERROR 中加入正值保护（DEL=0; IF(F.EQ.0) DEL=1; IPRED=LOG(F+DEL)），并对给药行确保 MDV=1',
+        labelZh: '保留给药事件，跳过非观测行的对数变换，单独核查有效观测对应的 F 是否为正',
         codeFixSnippet: `$ERROR
-  DEL = 0
-  IF (F.LE.1E-12) DEL = 1
-  IPRED = LOG(F + DEL)
-  W     = THETA(5) ; Additive on log-scale ≈ proportional CV
-  Y     = IPRED + W * EPS(1)`,
+  IF (MDV.EQ.1) THEN
+    Y = 0 ; unused on non-observation rows
+  ELSE ; prerequisite: F > 0 on every included observation
+    Y = LOG(F) + EPS(1)
+  ENDIF`,
         isOptimal: true,
         resultingOfv: -412.6,
         resultingKappa: 29,
         covStepStatus: 'SUCCESSFUL',
-        critiqueZh: '最经典、最稳健的 NONMEM LTBS 惯用写法！给药瞬间 F=0 时通过 DEL=1（且该行 MDV=1 不入似然）彻底杜绝 LOG(0) 浮点异常！',
+        critiqueZh: '题内保护分支只处理非观测行。若有效观测对应 F≤0，不应人为平移或用占位值让计算继续。',
       },
       {
         id: 'REMOVE_TIME_ZERO_DOSE',
         labelZh: '从 CSV 中删掉 TIME=0 的给药行以防 F=0',
         codeFixSnippet: `; Delete EVID=1 rows at TIME=0`,
         isOptimal: false,
-        resultingOfv: 0,
-        resultingKappa: 9999,
+        resultingOfv: null,
+        resultingKappa: null,
         covStepStatus: 'TERMINATED',
-        critiqueZh: '删掉给药行整个模型就没有药物进入房室，所有时间点 F 永远为 0！',
+        critiqueZh: '删除该行会丢失本次输入，改变后续预测，不能代替数值域检查。',
       },
     ],
-    takeawayZh: '在 NONMEM $ERROR 中对 F 取对数或作分母（如 1/F）时，永远记得给 F=0（给药瞬间/滞后期内）写安全保护哨兵变量！',
+    evidenceZh: '初始目标函数在 TIME = 0.000 报 LOG(0.00000000)，$ERROR 段直接对 F 取对数。',
+    alternativeZh: '若失败行是 MDV=0 的有效观测，跳过给药行仍会报错。此时应检查零预测来源及观测的变换尺度。',
+    recheckZh: '按 ID、TIME、EVID、MDV 排查首个失败行。保留输入事件，再检查所有参与似然的预测是否为正。若仍失败，核对滞后期、单位和 BLQ 编码。',
+    takeawayZh: '仅跳过不参与似然的行。有效观测对应非正预测时，应定位原因并停止解释该次结果。',
   },
 ];

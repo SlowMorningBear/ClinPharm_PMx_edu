@@ -142,14 +142,104 @@
     "simulatorTitleZh": "Pre-IND hERG 游离边际（Redfern 30×）、种属 fu 漂移与 FDA MIST 核查模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲手触发 IMX-720 的 10 倍种属 fu 漂移——目睹 Redfern hERG 边际跌破 30× 与游离安全窗崩塌！",
-        "instructionZh": "将滑块调至「体外 hERG IC50 = 8.0 µM」、「预测人治疗总 Cmax = 2.0 µM」、「人血浆游离分数 fu_human = 0.20」、「毒理动物游离分数 fu_tox = 0.02」（代谢物占比先设 8%、覆盖比 0.8×）。观察顶部卡片：「人游离峰浓 Cmax,u」跃升至 0.40 µM、「Redfern hERG 边际」跌至 20×（红色警报 < 30×！）、「种属 fu 漂移倍率」亮起 10.0× 黄色警示！",
-        "takeawayZh": "当 fu_human 是 fu_tox 的 10 倍时，按总血药浓度算出的任何动物安全窗都是严重注水的海市蜃楼（真实游离安全窗缩水整整 10 倍），且极易同步击穿 Redfern 30× 心脏安全红线！"
+        "title": "实验 1 · 人和动物的游离分数进入同一个公式吗？",
+        "instructionZh": "载入本案参数。将 hERG IC50 改为 8 µM，保留总 Cmax 2 µM、人体 fu 0.20、动物 fu 0.02。记录游离峰浓度、hERG 边际和种属 fu 漂移倍率。仅改动物 fu 为 0.20，再记录边际和漂移倍率。",
+        "takeawayZh": "总暴露相同也可能有不同的游离暴露。只有峰浓度不足以重算全程游离 AUC。",
+        "task": {
+          "id": "C72-E1",
+          "simulatorType": "fih_safety_margin_mist",
+          "startZh": "载入本案参数。将 hERG IC50 改为 8 µM，保留总 Cmax 2 µM、人体 fu 0.20、动物 fu 0.02。",
+          "stepsZh": [
+            "记录游离峰浓度、hERG 边际和种属 fu 漂移倍率。",
+            "仅改动物 fu 为 0.20，再记录边际和漂移倍率。"
+          ],
+          "checks": [
+            {
+              "labelZh": "人 Cmax,u",
+              "value": 0.4,
+              "tolerance": 5e-05,
+              "unit": "µM"
+            },
+            {
+              "labelZh": "原 hERG 边际",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "原 fu 漂移",
+              "value": 10,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后的 hERG 边际",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后的 fu 漂移",
+              "value": 1,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "动物 fu 进入人/动物比值的分母，未进入人的游离峰浓度。",
+            "调动物 fu 不能改变人的 hERG 边际。"
+          ]
+        }
       },
       {
-        "title": "实验 2：演练 BID 分次/缓释削峰挽救 hERG 边际，并同步压力测试 FDA 2020 MIST 10% 门槛",
-        "instructionZh": "保持 hERG IC50 = 8.0 µM 与 fu_human = 0.20，将「预测人治疗总 Cmax」从 2.0 µM 下调至 1.1 µM（模拟 BID 分次给药削峰 45% 而维持日均 AUC 不变），看 Redfern hERG 边际如何瞬间翻绿跃升至 36.4×！随后将「人代谢物占总相关暴露 %」拖至 16%、「动物/人代谢物覆盖比」拖至 0.25×，观察 FDA MIST 判定卡片触发独立毒理警报。",
-        "takeawayZh": "游离暴露安全评估必须双管齐下：用削峰给药策略（BID/缓释）解决 Cmax_u 驱动的 hERG 边际瓶颈，同时严防种属代谢差异引发的 ≥10% 人体代谢物 MIST 独立毒理覆盖缺口！"
+        "title": "实验 2 · 降低峰值会同时解决代谢物覆盖吗？",
+        "instructionZh": "载入本案参数。将 hERG IC50 调到 8 µM、总 Cmax 调到 1.1 µM。保留人体 fu 0.20。记录游离峰浓度与 hERG 边际，并看 MIST 教学筛查。把人代谢物占比调到 16%、动物/人覆盖比调到 0.25。再看 MIST 和 hERG。筛查触发填 1，未触发填 0。",
+        "takeawayZh": "手动降峰未模拟缓释或分次给药，不能证明 AUC 不变。两种筛查也不等同于临床安全判定。",
+        "task": {
+          "id": "C72-E2",
+          "simulatorType": "fih_safety_margin_mist",
+          "startZh": "载入本案参数。将 hERG IC50 调到 8 µM、总 Cmax 调到 1.1 µM。保留人体 fu 0.20。",
+          "stepsZh": [
+            "记录游离峰浓度与 hERG 边际，并看 MIST 教学筛查。",
+            "把人代谢物占比调到 16%、动物/人覆盖比调到 0.25。再看 MIST 和 hERG。筛查触发填 1，未触发填 0。"
+          ],
+          "checks": [
+            {
+              "labelZh": "低峰值 Cmax,u",
+              "value": 0.22,
+              "tolerance": 5e-05,
+              "unit": "µM"
+            },
+            {
+              "labelZh": "低峰值边际",
+              "value": 36.4,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "改变代谢物前",
+              "value": 0,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            },
+            {
+              "labelZh": "改变代谢物后",
+              "value": 1,
+              "tolerance": 0,
+              "unit": "触发填 1，未触发填 0"
+            },
+            {
+              "labelZh": "改变代谢物后的边际",
+              "value": 36.4,
+              "tolerance": 0.05,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "边际超过练习线时，另一项筛查仍可触发。",
+            "两个判据读取了不同输入。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +353,7 @@
         "issueId": "C72-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自高亲脂性低 fu 化合物在平衡透析中因未达平衡或膜非特异性吸附造成虚假 5–10 倍种属 fu 偏差的常见实务陷阱（Smith, Di & Kerns 2010, PMID 21119731；Trainor 2007, PMID 23496037）。",
         "titleZh": "强亲脂性分子（fu < 0.02）在 4 小时平衡透析中未达平衡，引发虚假种属 fu 漂移误判",
         "titleEn": "Incomplete Dialysis Equilibrium in High-Binding Compounds (fu < 0.02) Fabricates False fu Shifts",
@@ -459,7 +549,7 @@
         "clinicalBurdenReducedZh": "无需重跑 28 天 GLP 毒理即可安全通过 IND 并通过 BID 削峰跨越 Redfern 30× 红线",
         "dataInputsAndAssumptionsZh": "核心模型工具：Unbound Safety Margin & Peak-Shaving PK Translator；输入：正交法确证的跨种属 fu、食蟹猴/大鼠 GLP 毒代、hERG 37°C 膜片钳 IC50。",
         "ichM15CredibilityRiskZh": "高安全监管影响决策模型，须附带正交 RED/超速离心原始验证数据与 100% 可追溯计算脚本。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -481,7 +571,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your definitive plasma protein binding data indicate a 10-fold higher unbound fraction in humans versus cynomolgus monkeys, reducing the unbound NOAEL margin to 1.2x at the projected therapeutic exposure. Justify why proceeding to FIH is safe without first conducting an additional GLP toxicology study.",
         "reviewerConcernZh": "FDA 严查仅 1.2× 游离 NOAEL 安全窗下如何确保健康志愿者不越界、且不发生心脏 QT 风险。",
         "rebuttalStrategyZh": "呈递三道硬锁防线：① FIH 起始剂量严格设定在食蟹猴游离 NOAEL 的 1/30 以下，且方案硬编码每队列实测游离暴露封顶红线（Cohort 均值 AUC_u 严格 ≤ 2.4 µg·h/mL，即 ≤1.0× 猴游离 NOAEL，同时大鼠提供 1.8× 覆盖）；② MAD 采用 BID 分次削峰将游离 Cmax_u 压低 45%，使 Redfern hERG 边际稳定 ≥36× 并配套三重 Holter cQTc 实时监测；③ 承诺在进入 Phase 1b/2 之前依据实测人体游离 PK 决定是否采用 SDD 制剂在 13 周 GLP 中拓宽游离覆盖至 ≥5×。",

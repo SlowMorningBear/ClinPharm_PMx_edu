@@ -18,32 +18,49 @@ import type { Guidance, Playbook, Precedent, VerificationLedger } from '@library
 import { LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 
-type VaultTab = 'guidances' | 'precedents' | 'playbooks' | 'audit';
+import type { VaultTab } from '@web/utils/hashRouter';
+import { ResourceRecovery } from '@web/components/ResourceRecovery';
 
-export const KnowledgeVaultView: React.FC = () => {
-  const [tab, setTab] = useState<VaultTab>('guidances');
+import { GuidanceSources } from '@web/components/GuidanceSources';
+import { EvidenceRegister } from '@web/components/EvidenceRegister';
+import type { EvidenceIndex } from '@library/evidence';
+
+export { GuidanceSources };
+
+export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTab) => void }> = ({ tab, setTab }) => {
+  const [failed, setFailed] = useState(false);
+  const [retries, setRetries] = useState(0);
+  useEffect(() => { setRetries(0); setQuery(''); }, [tab]);
   const [query, setQuery] = useState('');
   const [guidances, setGuidances] = useState<Guidance[] | null>(null);
   const [precedents, setPrecedents] = useState<Precedent[] | null>(null);
   const [playbooks, setPlaybooks] = useState<Playbook[] | null>(null);
+  const [evidence, setEvidence] = useState<EvidenceIndex | null>(null);
   const [ledger, setLedger] = useState<VerificationLedger | null>(null);
 
   // Split lazy-load strictly per active tab
   useEffect(() => {
     let active = true;
+    setFailed(false);
+    const onError = () => { if (active) setFailed(true); };
     if (tab === 'guidances' && !guidances) {
-      loadGuidances().then((d) => active && setGuidances(d));
+      loadGuidances().then((d) => active && setGuidances(d), onError);
     } else if (tab === 'precedents' && !precedents) {
-      loadPrecedents().then((d) => active && setPrecedents(d));
+      loadPrecedents().then((d) => active && setPrecedents(d), onError);
     } else if (tab === 'playbooks' && !playbooks) {
-      loadPlaybooks().then((d) => active && setPlaybooks(d));
+      loadPlaybooks().then((d) => active && setPlaybooks(d), onError);
     } else if (tab === 'audit' && !ledger) {
-      loadLedger().then((d) => active && setLedger(d));
+      Promise.all([loadLedger(), import('@web/data/vault/evidence.json')]).then(([d, module]) => {
+        if (active) {
+          setEvidence(module.default as EvidenceIndex);
+          setLedger(d);
+        }
+      }, onError);
     }
     return () => {
       active = false;
     };
-  }, [tab, guidances, precedents, playbooks, ledger]);
+  }, [tab, guidances, precedents, playbooks, ledger, retries]);
 
   const vault = {
     guidances: guidances ?? [],
@@ -98,6 +115,8 @@ export const KnowledgeVaultView: React.FC = () => {
     [playbooks, q]
   );
 
+  if (failed) return <ResourceRecovery message="档案资源加载失败。" retry={retries < 2 ? () => setRetries(r => r + 1) : undefined} />;
+
   if (activeTabLoading) {
     return (
       <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
@@ -112,10 +131,10 @@ export const KnowledgeVaultView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-xl font-semibold text-[#1f1f1f]">
-              本地权威知识库、FDA 档案与复核审计台账
+              知识库、监管档案与复核记录
             </h1>
             <p className="mt-1 text-xs text-[#5f6368]">
-              所有内容均源于本地 /library 结构化知识库，经过 Zod Schema 校验与一手 FDA/ICH 独立盲审复核后发布。
+              历史复核标记仅对应当时的检查范围。书目信息核对与原文对教学结论的支持程度需要分别评估。
             </p>
           </div>
 
@@ -136,13 +155,13 @@ export const KnowledgeVaultView: React.FC = () => {
             active={tab === 'guidances'}
             onClick={() => setTab('guidances')}
             icon={Scale}
-            label={`FDA / ICH 指南 (${LIBRARY_COUNTS.guidances})`}
+            label={`EMA / FDA / ICH 指南 (${LIBRARY_COUNTS.guidances})`}
           />
           <VaultTabBtn
             active={tab === 'precedents'}
             onClick={() => setTab('precedents')}
             icon={BookOpen}
-            label={`真实 FDA 审评先例 (${LIBRARY_COUNTS.precedents})`}
+            label={`审评与历史先例 (${LIBRARY_COUNTS.precedents})`}
           />
           <VaultTabBtn
             active={tab === 'playbooks'}
@@ -154,7 +173,7 @@ export const KnowledgeVaultView: React.FC = () => {
             active={tab === 'audit'}
             onClick={() => setTab('audit')}
             icon={FileCheck2}
-            label={`严谨复核审计台账 (${LIBRARY_COUNTS.auditEntries})`}
+            label={`复核台账 (${LIBRARY_COUNTS.auditEntries})`}
           />
         </div>
       </div>
@@ -201,23 +220,13 @@ export const KnowledgeVaultView: React.FC = () => {
                 <strong>常见踩坑：</strong> {g.practicalPitfallsZh.join('；')}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <div className="mt-3 border-t border-slate-100 pt-3">
                 <div className="flex flex-wrap gap-1">
                   {g.modalities.slice(0, 4).map((m) => (
                     <ModalityPill key={m} modality={m} />
                   ))}
                 </div>
-                {g.citations[0] && (
-                  <a
-                    href={g.citations[0].url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-600 hover:underline"
-                  >
-                    官方原文
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                <GuidanceSources citations={g.citations} />
               </div>
             </div>
           ))}
@@ -326,11 +335,12 @@ export const KnowledgeVaultView: React.FC = () => {
       {/* TAB 4: VERIFICATION AUDIT LEDGER */}
       {tab === 'audit' && (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          {evidence && <EvidenceRegister data={evidence} />}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
             <div>
               <div className="flex items-center gap-2 text-sm font-bold text-emerald-800">
                 <ShieldCheck className="h-5 w-5 text-emerald-600" />
-                四重严谨复核审计台账 (Verification Audit Ledger)
+                历史复核与更正记录
               </div>
               <p className="mt-1 text-xs text-slate-600">{vault.ledger.policySummary}</p>
             </div>
@@ -345,7 +355,7 @@ export const KnowledgeVaultView: React.FC = () => {
                 <tr>
                   <th className="px-3 py-2.5">Item ID</th>
                   <th className="px-3 py-2.5">Type</th>
-                  <th className="px-3 py-2.5">Status</th>
+                  <th className="px-3 py-2.5">历史状态</th>
                   <th className="px-3 py-2.5">Auditor & Date</th>
                   <th className="px-3 py-2.5">Checks & Corrections</th>
                 </tr>

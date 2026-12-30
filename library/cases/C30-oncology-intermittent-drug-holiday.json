@@ -135,14 +135,80 @@
     "simulatorTitleZh": "肿瘤慢再生斜率（kg）vs 间歇给药假期（21/7）抑瘤持久性定量评估模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化慢增殖实体瘤（如 HR+ 乳腺癌，kg ~0.015–0.020 /wk）对 7 天停药假期的极强耐受性",
-        "instructionZh": "将「治疗组净生长速率 kg」调低至 0.014–0.020 /wk（模拟激素驱动慢增殖肿瘤），观察即使存在间歇周期轻微波动，36 周整体肿瘤负荷仍保持深层持久压制且预测 OS HR 优异！",
-        "takeawayZh": "肿瘤生长周期远慢于骨髓粒细胞成熟周期（4.5 天）——这种数量级的时间差正是 21/7 间歇给药只让骨髓满血复活、却几乎不给肿瘤喘息机会的底层秘密！"
+        "title": "实验 1 · 慢生长情景下的一周差值",
+        "instructionZh": "记录连续模型的 Week 8 TSR，保留负号。假想一段只含增长的一周，计算 100×[exp(kg×1)−1] 及起点 55 mm 对应的增加量。",
+        "takeawayZh": "约 2% 是假想增长量。没有间歇暴露和后续恢复信息，无法检验两种日程等效。",
+        "task": {
+          "id": "C30-E1",
+          "simulatorType": "tgi_os_joint",
+          "startZh": "载入本案参数，页面没有停药开关。将 kg 设成 0.020 /wk，另做独立指数增长手算。",
+          "stepsZh": [
+            "记录连续模型的 Week 8 TSR，保留负号。",
+            "假想一段只含增长的一周，计算 100×[exp(kg×1)−1] 及起点 55 mm 对应的增加量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "连续模型TSR",
+              "value": -51.8,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "手算增幅",
+              "value": 2.02,
+              "tolerance": 0.005,
+              "unit": "%"
+            },
+            {
+              "labelZh": "手算增量",
+              "value": 1.11,
+              "tolerance": 0.005,
+              "unit": "mm"
+            }
+          ],
+          "rubricZh": [
+            "把 1 周与 8 周的观察窗分开。",
+            "手算暂时去掉了缩小项，不能当作界面停药结果。"
+          ]
+        }
       },
       {
-        "title": "实验 2：反面警示——当肿瘤生长速率极快（kg = 0.06–0.08 /wk，如高侵袭肿瘤）时间歇停药的风险",
-        "instructionZh": "将「治疗组净生长速率 kg」拉高至 0.068 /wk，观察肿瘤在停药空窗期迅速反弹吞噬前期缩瘤成果。",
-        "takeawayZh": "间歇给药假期绝非放之四海而皆准：慢增殖肿瘤（HR+ 乳腺癌、惰性 RCC）高度适配 21/7 或 4/2 间歇节拍，而极快增殖瘤种则需严控停药天数或缩短间歇（如从 4/2 改为 2/1 甚至连续低剂）！"
+        "title": "实验 2 · 较快生长会改变哪些比较？",
+        "instructionZh": "记录页面的 Week 8 TSR 和预测 HR。独立计算忽略缩小项时一周的相对增长 100×[exp(0.07)−1]。",
+        "takeawayZh": "小于基线和优于对照是不同问题。该 HR 来自连续模型，不是七天停药的因果效应。",
+        "task": {
+          "id": "C30-E2",
+          "simulatorType": "tgi_os_joint",
+          "startZh": "载入本案参数，保持本案 kd 和 λ，仅把 kg 改到 0.070 /wk。",
+          "stepsZh": [
+            "记录页面的 Week 8 TSR 和预测 HR。",
+            "独立计算忽略缩小项时一周的相对增长 100×[exp(0.07)−1]。"
+          ],
+          "checks": [
+            {
+              "labelZh": "连续模型TSR",
+              "value": -28.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "界面HR",
+              "value": 1.02,
+              "tolerance": 0.005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "手算一周增长",
+              "value": 7.25,
+              "tolerance": 0.005,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "对比慢生长情景的约 2.02%，说明指数增长对 kg 敏感。",
+            "举出本次 TSR 为负但预测 HR 大于 1 的反例。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -266,7 +332,7 @@
         "issueId": "C30-ISS-1",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定经核实的肿瘤“间歇给药假期（Drug Holiday）”工程双标杆：Ribociclib（Kisqali，NDA 209092，2017）针对长半衰期蓄积引发的可逆性中性粒细胞减少与 QTcF 延长设计 21 天给药 / 7 天停药（21/7）周期；Sunitinib（Sutent，NDA 021938）在 GIST/RCC 采用 4 周服 / 2 周停（4/2）而在 pNET 采用 37.5 mg 连续给药以匹配不同瘤种增殖速率。",
         "titleZh": "42 小时超长半衰期 3× 蓄积解耦：21 天给药 / 7 天停药工程平衡骨髓抑制与缓慢肿瘤再生",
         "titleEn": "Engineering the 21d ON / 7d OFF Drug Holiday: Decoupling 3× Accumulation Myelosuppression from Slow Tumor Regrowth",
@@ -364,7 +430,7 @@
         "issueId": "C30-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 Ribociclib（Kisqali，NDA 209092）2024 年凭借 NATALEE III 期获批早期乳腺癌辅助治疗的历史性适应症分层定标里程碑：转移性乳腺癌沿用 600 mg QD 21/7（高负荷强效控制），而早期治愈性辅助治疗主动降档至 400 mg QD 21/7（持续 3 年），将 QTcF >500 ms 降至 ~0.3% 并显著压低中性粒细胞减少与停药率，成为按疾病阶段差异化优化剂量的行业巅峰先例。",
         "titleZh": "转移瘤 600 mg vs 早期辅助 400 mg 分层定标：复刻 Kisqali NATALEE 策略赢下 36 个月治愈性依从战",
         "titleEn": "Indication-Differentiated Dosing (600 mg Metastatic vs 400 mg Adjuvant): Replicating the Kisqali NATALEE Paradigm",
@@ -466,7 +532,7 @@
         "clinicalBurdenReducedZh": "提前淘汰高毒连续 28/28 方案与低效短服方案，省去 2–3 组探索队列（40–60 例受试者与 8 个月时间）。",
         "dataInputsAndAssumptionsZh": "输入一期多剂量密集 PK、C1D1/D14/D21/D28 纵向 ANC 与 ECG、临床前/临床激素驱动肿瘤生长斜率 kg。",
         "ichM15CredibilityRiskZh": "高影响力（直接塑造核心给药节拍）；需在多周期实测中验证第 28 天 ANC 恢复比例（>85%）及重度化疗经治骨髓储备不足亚组的反馈衰减。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -474,7 +540,7 @@
         "clinicalBurdenReducedZh": "以单一强效抑制剂（伊曲康唑）与强诱导剂临床锚定试验豁免全部中效 CYP3A4 抑制/诱导剂独立临床研究，并支撑精确减量表。",
         "dataInputsAndAssumptionsZh": "输入 CYP3A4 fm、时间依赖性抑制参数（如存在）、伊曲康唑实测值及 Child-Pugh B/C 游离分数与暴露变化。",
         "ichM15CredibilityRiskZh": "极高安全权重（过暴露直接触碰 QTcF >500 ms 室速风险）；需按 ICH M15 呈报严格校验残差及最坏情景第 95 百分位 ΔQTcF 预测上限。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -482,7 +548,7 @@
         "clinicalBurdenReducedZh": "免除在早期辅助人群耗费 5 年开展 1,800 例 400 vs 600 mg 双剂量 iDFS 对比试验，直接以 400 mg 21/7 冲刺全球辅助 III 期（对标 NATALEE）。",
         "dataInputsAndAssumptionsZh": "输入转移瘤 III 期纵向减量/时间依赖暴露 PFS 数据、术前窗 400 vs 600 mg 配对 Ki-67 活检及 C-QTcF / 中性粒细胞减少发生率。",
         "ichM15CredibilityRiskZh": "极高监管与商业影响力；FDA 审评员必然严格审查转移瘤减量亚组的不朽时间偏倚校正方法，必须有前瞻随机术前窗 Ki-67 PD 数据作为独立无偏锚点。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -496,7 +562,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "You propose advancing 400 mg QD (21/7 for 36 months) in early adjuvant disease based largely on dose-reduced patients in the metastatic 600 mg trial. Address immortal-time bias in your E-R analysis and justify why a randomized 400 vs 600 mg adjuvant dose-optimization arm is not needed.",
         "reviewerConcernZh": "FDA OCE 与定量药理审评团队高度警惕单纯借转移瘤“减量后仍有效”回顾数据外推早期辅助降量（因存活越久越容易发生减量导致不朽时间偏倚），担心 400 mg 在治愈性人群中疗效打折。",
         "rebuttalStrategyZh": "呈报三重无偏证据闭环：（1）采用时间依赖剂量强度 Cox 模型与边缘结构模型彻底消除不朽时间偏倚，证实 400 mg 暴露已处 PFS 平台；（2）呈交前瞻性随机术前短窗（21 天，N=60）400 vs 600 mg 配对肿瘤活检数据，证明核心细胞周期 PD 终点 Ki-67 降幅与完全细胞周期停滞率（CCCA）高度一致；（3）援引 Kisqali NATALEE（400 mg 21/7 × 3 年，QTcF >500 ms 压至 ~0.3%）成功先例，量化证明 400 mg 在 36 个月无症状人群中极大压低心脏与骨髓弃治率，净 ITT 获益显著占优。",
@@ -504,7 +570,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the steep C-QTcF slope (+18 ms per 1,000 ng/mL) and 3-fold steady-state accumulation by Day 14, justify your ECG monitoring schedule, hepatic impairment dose reductions, and exclusion of tamoxifen as an endocrine partner.",
         "reviewerConcernZh": "EMA CHMP 对长期口服（长达 3 年）伴随明确 QTc 延长潜质的抗肿瘤药执行严苛心脏风险管理审查，确保监控节点精准覆盖稳态峰值且居家使用无致命隐患。",
         "rebuttalStrategyZh": "递交覆盖 2× 超治疗暴露范围的 C1D14 稳态三联中心阅片 C-QTcF 模型及 C2D1 停药 7 天彻底可逆回落证据，证明在基线 QTcF <450 ms、C1D14 与 C2D1 关键节点查 ECG/电解质以及 400 mg 辅助剂量下 QTcF >500 ms 仅 ~0.3%；提供精简肝损与 PBPK 支撑的 Child-Pugh B/C 减量阶梯，并展示他莫昔芬联用导致 ΔQTcF >60 ms 翻升 2.5 倍的数据，明确在 SmPC 写明仅与芳香化酶抑制剂/氟维司群联用。",

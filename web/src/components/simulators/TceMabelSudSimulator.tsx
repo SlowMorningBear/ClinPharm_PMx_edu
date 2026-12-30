@@ -1,5 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
+import { PrecisionSlider as Slider } from './PrecisionSlider';
 import {
   Area,
   AreaChart,
@@ -13,7 +15,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { RotateCcw, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { simulateTceMabel, simulateTceStepUpDosing } from '@web/engine/pkpdEngine';
 
 const DEFAULT_MABEL = {
@@ -68,18 +70,19 @@ export const TceMabelSudSimulator: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Part B: Step-Up Dosing (SUD) IL-6 削峰模拟
+            Part B: Step-Up Dosing (SUD) IL-6 峰值比较
           </button>
         </div>
         <button
           onClick={() => {
-            setMabelIn(DEFAULT_MABEL);
-            setSudIn(DEFAULT_SUD);
+            setTab(preset.str('tab', 'mabel'));
+            setMabelIn(preset.merge(DEFAULT_MABEL));
+            setSudIn(preset.merge(DEFAULT_SUD));
           }}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置默认参数
+          重置参数
         </button>
       </div>
 
@@ -92,55 +95,37 @@ export const TceMabelSudSimulator: React.FC = () => {
             <Slider
               label="体外 MABEL EC10 浓度 (nM)"
               value={mabelIn.mabelConc_nM}
-              min={0.005}
-              max={0.2}
-              step={0.005}
-              unit="nM"
+              {...sliderDomains.tce_mabel_sud.mabelConc_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, mabelConc_nM: v }))}
             />
             <Slider
               label="分子量 MW (IgG≈150 / BiTE≈55)"
               value={mabelIn.mw_kDa}
-              min={50}
-              max={200}
-              step={5}
-              unit="kDa"
+              {...sliderDomains.tce_mabel_sud.mw_kDa}
               onChange={(v) => setMabelIn((p) => ({ ...p, mw_kDa: v }))}
             />
             <Slider
               label="食蟹猴 GLP NOAEL"
               value={mabelIn.noaelCyno_mgKg}
-              min={0.1}
-              max={5.0}
-              step={0.1}
-              unit="mg/kg"
+              {...sliderDomains.tce_mabel_sud.noaelCyno_mgKg}
               onChange={(v) => setMabelIn((p) => ({ ...p, noaelCyno_mgKg: v }))}
             />
             <Slider
               label="肿瘤靶点结合 Kd (Tumor)"
               value={mabelIn.kdTumor_nM}
-              min={0.1}
-              max={10}
-              step={0.1}
-              unit="nM"
+              {...sliderDomains.tce_mabel_sud.kdTumor_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, kdTumor_nM: v }))}
             />
             <Slider
               label="人 T 细胞 CD3 结合 Kd"
               value={mabelIn.kdCd3_nM}
-              min={1}
-              max={100}
-              step={1}
-              unit="nM"
+              {...sliderDomains.tce_mabel_sud.kdCd3_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, kdCd3_nM: v }))}
             />
             <Slider
               label="生物利用度 F (IV=1.0, SC≈0.6)"
               value={mabelIn.bioavailability}
-              min={0.4}
-              max={1.0}
-              step={0.05}
-              unit=""
+              {...sliderDomains.tce_mabel_sud.bioavailability}
               onChange={(v) => setMabelIn((p) => ({ ...p, bioavailability: v }))}
             />
           </div>
@@ -227,37 +212,25 @@ export const TceMabelSudSimulator: React.FC = () => {
             <Slider
               label="目标维持剂量 (Target Dose)"
               value={sudIn.targetDose_mg}
-              min={5}
-              max={30}
-              step={1}
-              unit="mg"
+              {...sliderDomains.tce_mabel_sud.targetDose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, targetDose_mg: v }))}
             />
             <Slider
               label="Day 1 首步脱敏剂量 (Step 1)"
               value={sudIn.step1Dose_mg}
-              min={0.2}
-              max={5}
-              step={0.2}
-              unit="mg"
+              {...sliderDomains.tce_mabel_sud.step1Dose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, step1Dose_mg: v }))}
             />
             <Slider
               label="第二步过渡剂量 (Step 2)"
               value={sudIn.step2Dose_mg}
-              min={1}
-              max={15}
-              step={0.5}
-              unit="mg"
+              {...sliderDomains.tce_mabel_sud.step2Dose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, step2Dose_mg: v }))}
             />
             <Slider
               label="Step 2 给药日 (Day)"
               value={sudIn.step2Day}
-              min={2}
-              max={7}
-              step={1}
-              unit="d"
+              {...sliderDomains.tce_mabel_sud.step2Day}
               onChange={(v) =>
                 setSudIn((p) => ({ ...p, step2Day: v, targetDay: Math.max(p.targetDay, v + 2) }))
               }
@@ -265,23 +238,16 @@ export const TceMabelSudSimulator: React.FC = () => {
             <Slider
               label="首次全剂量日 (Target Day)"
               value={sudIn.targetDay}
-              min={sudIn.step2Day + 2}
-              max={14}
-              step={1}
-              unit="d"
+              {...sliderDomains.tce_mabel_sud.targetDay} min={sudIn.step2Day + 2}
               onChange={(v) => setSudIn((p) => ({ ...p, targetDay: v }))}
             />
             <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-600">
               <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-                {sudRes.peakReductionPct >= 40 ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                ) : (
-                  <AlertTriangle className="h-4 w-4 text-amber-500" />
-                )}
-                IL-6 峰值削峰效果：{sudRes.peakReductionPct}%
+                IL-6 峰值相对降幅 {sudRes.peakReductionPct}%
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                调小 Step 1 起始剂量并拉出 3–4 天免疫脱敏窗口，可大幅削平首次达到目标剂量时的细胞因子风暴峰值。
+                比较两条曲线在 21 天模拟窗内各自的最高点。以直接全剂量峰值为基准，正值表示阶梯曲线峰值较低，负值表示较高。
+                这项模型比较不能预测临床 CRS 风险。
               </p>
             </div>
           </div>
@@ -291,17 +257,17 @@ export const TceMabelSudSimulator: React.FC = () => {
               <KpiCard
                 label="直接全剂量 IL-6 峰值"
                 value={`${sudRes.peakIl6Direct_pgMl} pg/mL`}
-                tone="rose"
-                sub="高发 Grade ≥3 CRS 风险"
+                tone="slate"
+                sub="相对降幅的比较基准"
               />
               <KpiCard
                 label="Step-Up 后 IL-6 峰值"
                 value={`${sudRes.peakIl6Sud_pgMl} pg/mL`}
-                tone="emerald"
-                sub={`峰值降低 ${sudRes.peakReductionPct}%`}
+                tone="indigo"
+                sub="阶梯曲线的模拟峰值"
               />
               <KpiCard
-                label="Day 21 稳态血药浓度"
+                label="Day 21 模拟血药浓度"
                 value={`${sudRes.day21ConcSud_nM} nM`}
                 tone="indigo"
                 sub={`对照组 ${sudRes.day21ConcDirect_nM} nM`}
@@ -310,7 +276,7 @@ export const TceMabelSudSimulator: React.FC = () => {
 
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="mb-2 text-xs font-semibold text-slate-700">
-                Cycle 1 血浆 IL-6 细胞因子风暴动态对比（直接全剂量 vs Step-Up Dosing）
+                Cycle 1 血浆 IL-6 模拟曲线（直接全剂量 vs Step-Up Dosing）
               </div>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -320,7 +286,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                     <YAxis fontSize={11} label={{ value: 'IL-6 (pg/mL)', angle: -90, position: 'insideLeft', fontSize: 11 }} />
                     <Tooltip formatter={(val: number, name: string) => [`${val} pg/mL`, name]} labelFormatter={(d) => `Day ${d}`} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <ReferenceLine y={500} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '高 CRS 警戒线', fill: '#d97706', fontSize: 10 }} />
+                    <ReferenceLine y={500} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '教学参考线', fill: '#d97706', fontSize: 10 }} />
                     <Area
                       type="monotone"
                       dataKey="il6Direct_pgMl"
@@ -350,33 +316,7 @@ export const TceMabelSudSimulator: React.FC = () => {
   );
 };
 
-export const Slider: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit, onChange }) => (
-  <div>
-    <div className="mb-1 flex items-center justify-between text-xs">
-      <span className="font-medium text-slate-700">{label}</span>
-      <span className="font-mono font-semibold text-pharma-700">
-        {value} {unit}
-      </span>
-    </div>
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={step}
-      value={value}
-      onChange={(e) => onChange(parseFloat(e.target.value))}
-      className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-pharma-600"
-    />
-  </div>
-);
+export { Slider };
 
 export const KpiCard: React.FC<{
   label: string;

@@ -150,14 +150,80 @@
     "simulatorTitleZh": "肝肠动态 CYP3A4 酶周转 PBPK 引擎：TDI 自抑制 vs PXR 自诱导动态净效应与停药洗脱诊断",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：点击「预设 3（TDI + 诱导混合净效应）」复现 AVX-780 的「先强抑制后拉锯」时间依赖蓄积曲线",
-        "instructionZh": "先点击顶部按钮「预设 3：TDI + 诱导混合净效应（先抑后诱博弈）」，再将「游离抑制/诱导浓度 I_u」调至 1.2 µM、「TDI 最大灭活速率 k_inact」调至 0.65 /h、「TDI 半数灭活常数 K_I」调至 1.5 µM、「最大转录诱导倍数 E_max,ind」调至 5×、「诱导半数浓度 EC50,ind」调至 2.0 µM、「底物肝 CYP3A4 占比 fm」保持 0.85。观察 Day 1–14 肝/肠活性 CYP3A4 暴跌与底物 AUCR（对应自身清除下降后的 R_ss 蓄积）飙升至 >3× 的动态全过程！",
-        "takeawayZh": "即便分子同时具备 5 倍 PXR 转录诱导，当 TDI 灭活速率远快于新酶合成速度时，肝肠净活性 CYP3A4 仍被深度压制，从而在 FIH MAD 中直接表现为高达 3×–4× 的自抑制异常蓄积（R_ss >> 1）！"
+        "title": "实验 1 · 底物暴露变化能代表自身蓄积吗？",
+        "instructionZh": "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。仅把最大转录诱导倍数调至 6×，重读 Day 14 和 D17。保持其他参数，避免多项预设同时改变。",
+        "takeawayZh": "混合机制的净效应可被比较，具体机制贡献仍不可由两个时点唯一识别。",
+        "task": {
+          "id": "C78-E1",
+          "simulatorType": "pbpk_tdi_autoinduction",
+          "startZh": "载入本案参数，确认本案 Fg,0 为 0.60，最大转录诱导倍数为 0。",
+          "stepsZh": [
+            "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。",
+            "仅把最大转录诱导倍数调至 6×，重读 Day 14 和 D17。保持其他参数，避免多项预设同时改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 Day 14 AUCR",
+              "value": 9.13,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "混合情景 Day 14 AUCR",
+              "value": 6.03,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "混合情景 D17 AUCR",
+              "value": 1.28,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "与起点相比，混合情景两个时点均降低，但仍大于基线比 1。",
+            "卡片报告的是底物比值，没有给出本品首剂与多次暴露，不能据此求自身蓄积比。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察停药 Day 14 后的「72 小时残余抑制拖尾」并对比「预设 2（纯自诱导 R_ss < 0.3）」",
-        "instructionZh": "在上述参数下查看下方卡片「停药 72h 后残余 AUCR (D17)」与「停药后酶活恢复至 80% 耗时（通常需 4–5 天）」，体会为何单剂半衰期虽仅 7h，但停药 3 天后肝 CYP3A4 活性仍远未复原；接着点击顶部「预设 2：纯强诱导（Rifampin 型）」，对比当自诱导占绝对主导时，Day 14 AUCR（R_ss）会骤降至 <0.25×（与本案 R_ss = 3.25× 截然相反！）。",
-        "takeawayZh": "时间线性指数 R_ss = AUC_tau,ss / AUC_0-inf,SD 是 FIH MAD 现场的一秒分水岭：R_ss >> 1 指向 TDI 自抑制或清除饱和（需防暴露爆炸与停药 3–5 天酶洗脱拖尾），R_ss << 1 指向 CYP 自诱导（需防第 2 周药效掉底失效）。"
+        "title": "实验 2 · 第 17 天的残余变化朝哪个方向？",
+        "instructionZh": "点击「预设 2」切换至纯诱导演示，核对最大灭活速率为 0。记录 Day 14 和 D17 的 AUCR。以 1 为参照，判断两个情景在 D17 的偏离方向是否相同。",
+        "takeawayZh": "报告偏离基线的方向比单独报告距离更有信息。",
+        "task": {
+          "id": "C78-E2",
+          "simulatorType": "pbpk_tdi_autoinduction",
+          "startZh": "载入本案参数，保留本案起点，先读取 D17 残余倍数。",
+          "stepsZh": [
+            "点击「预设 2」切换至纯诱导演示，核对最大灭活速率为 0。",
+            "记录 Day 14 和 D17 的 AUCR。以 1 为参照，判断两个情景在 D17 的偏离方向是否相同。"
+          ],
+          "checks": [
+            {
+              "labelZh": "本案 D17 AUCR",
+              "value": 1.32,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "预设 2 Day 14 AUCR",
+              "value": 0.06,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "预设 2 D17 AUCR",
+              "value": 0.39,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "纯诱导情景的比值从低于 1 向 1 回升，本案起点下的残余倍数仍高于 1。",
+            "预设改变多个输入，差异不能全归给一个参数。残余效应也未必表现为暴露升高。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -272,7 +338,7 @@
         "issueId": "C78-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于内源 CYP3A4 生物标志物 4β-羟基胆固醇（4β-HC）较长半衰期（约 17 天）与尿 6β-羟基皮质醇/皮质醇快速响应特性的临床药理共识（ICH M12 2024）。",
         "titleZh": "4β-HC 半衰期长达 17 天导致 14 天 MAD 中对「强抑制」的下降幅度灵敏度受限！",
         "titleEn": "Long 17-Day Half-Life of 4β-Hydroxycholesterol Blunts Acute Sensitivity to CYP3A4 Inhibition",
@@ -320,7 +386,7 @@
         "issueId": "C78-ISS-2",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接对标 Paxlovid（ritonavir, NDA 217188）停药 3 天延迟重启窄窗底物的真实 FDA 监管洗脱先例与肝 CYP3A4 t1/2,deg ≈ 36h 生理机制。",
         "titleZh": "5 天或 14 天疗程停药后，临床医生误按「血药清零 = 抑制消失」拟 24h 重启他汀/他克莫司",
         "titleEn": "Post-Treatment CYP3A4 TDI Washout Lag: Why Restarting Sensitive Substrates at 24h Is Dangerous",
@@ -369,7 +435,7 @@
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于高剂量下双面分子「CYP3A4 TDI 饱和而 PXR 诱导持续攀升」导致高/低剂量净效应反转的动力学机制推导（参考 Eng/Obach et al., DMD 2021, PMID 33811106）。",
+        "provenanceBasisZh": "参考酶抑制与诱导机制（PMID 33811106）和奈韦拉平 PBPK 的自诱导情景（PMID 40074933）。本案抑制与诱导效应交叉的时间及幅度均为推演。",
         "titleZh": "从 5 天急性抗病毒向 28 天慢性适应症拓展时，PXR 自诱导在第 3 周反超导致谷浓度跌破抗病毒 EC90！",
         "titleEn": "Auto-Induction Overtakes TDI During Extended 28-Day Dosing, Driving Troughs Below Antiviral EC90",
         "triggerContextZh": "公司拟将 AVX-780 拓展至需要连服 28 天的慢性病毒感染适应症。然而在 140 mg QD 延展队列中，高游离浓度同时深度激活了 PXR 转录诱导（且诱导起效慢于 TDI、需 10–14 天达峰），导致 Day 21–28 出现意外「先升后降」折返——谷浓度较 Day 10 峰值回落 45%，逼近抗病毒耐药防线 EC90！",
@@ -468,7 +534,7 @@
         "clinicalBurdenReducedZh": "精准拦下冲穿 NOAEL 红线的 200 mg 盲爬，并指导安全收紧至 140 mg QD 与 3–4 天停药洗脱窗",
         "dataInputsAndAssumptionsZh": "核心模型工具：Dynamic Hepatic-Gut CYP3A4 Turnover ODE PBPK (TDI + PXR Induction)；关键输出：净肝肠活性酶曲线、Cohort 2 预测稳态暴露及停药后 24/72/96h 残余 AUCR。",
         "ichM15CredibilityRiskZh": "前期用于 FIH 安全爬坡校准，后期用于替代中效 DDI 与说明书洗脱标签（高监管影响，需以临床强探针独立验证）。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -476,7 +542,7 @@
         "clinicalBurdenReducedZh": "避免将尚未达稳态的 Day 14 截断暴露误判为最终稳态，精准排布 Day 7/10/14/18 谷值监测",
         "dataInputsAndAssumptionsZh": "核心模型工具：Time-Varying Clearance Semi-Mechanistic PopPK Model；关键输出：CL(t) 半数衰减时间、R_ss 95% CI 及不同剂量的真稳态达标天数。",
         "ichM15CredibilityRiskZh": "中等影响，须以全密集浓时点及洗脱期末端半衰期实时拟合校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -490,7 +556,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your MAD Cohort 1 showed a 3.25-fold deviation from time-linearity (R_ss) with terminal t1/2 tripling from 7 hr to 19 hr and continuing trough rise through Day 14. Demonstrate that true steady state is achieved and that your next dose cohort cannot exceed the GLP NOAEL exposure cap.",
         "reviewerConcernZh": "FDA 临床药理与安全审评员高度担忧未达稳态的非线性自抑制蓄积在更高剂量或更长疗程中引发不可控暴露雪崩。",
         "rebuttalStrategyZh": "提交经 Cohort 1 全部密集点与 4β-HC/M/P 比值校准的动态酶周转 PBPK 拟合图：① 证明 100 mg QD 肝 CYP3A4 活性于 Day 14 已趋近 30% 下限平台（Day 18–21 即达真稳态，预计额外增幅 <12%）；② 已主动撤回 200 mg 方案、收紧 Cohort 2 至 140 mg QD（预测真稳态 AUC 严格低于 NOAEL 封顶的 65%）并增设 Day 7/10/14/18 实时谷值停药护栏。",
@@ -498,7 +564,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given concurrent CYP3A4 TDI and PXR induction in vitro, justify your post-treatment DDI washout period for narrow therapeutic index CYP3A4 substrates and explain how enzyme turnover variability (k_deg) is accounted for.",
         "reviewerConcernZh": "EMA CHMP 对双面 TDI+诱导分子的停药洗脱期与群体 k_deg 变异极为审慎，要求明确的最坏情景保护。",
         "rebuttalStrategyZh": "呈递涵盖肝 CYP3A4 周转半衰期 24h–72h（含慢周转 95 分位人群）的群体动态 PBPK 敏感性仿真，并辅以 MAD 队列停药 72h 实测微剂量咪达唑仑 AUCR 验证数据，证实末次服药后 4 天（96h）绝大多数患者残余 AUCR 回落至 <1.5×，确保安全重启窄窗底物。",
@@ -515,7 +581,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "AVX-780-101B: PBPK-Guided Adaptive MAD with Embedded 4β-HC Biomarker, Micro-Dose Midazolam Probe & 96h Washout Assessment",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "定量刻画 AVX-780 多日给药下 CYP3A4 自抑制与自诱导的动态净时间轨迹、确立真稳态安全暴露上限，并同步标定稳态及停药 72h 后对 CYP3A4 底物的临床 DDI 与酶恢复洗脱窗。",
       "designSummaryZh": "随机双盲、安慰剂对照自适应 MAD 研究：在 Cohort 1（100 mg QD）检出 R_ss = 3.25× 后，PBPK 校准 Cohort 2 调整为 140 mg QD × 18 天（含 96h 停药洗脱），并嵌入开放标签微剂量口服咪达唑仑（100 µg）探针子队列（基线、Day 14 稳态及 Day 17 停药 72h）。",
       "cohortsAndSampleSizeZh": "MAD 每队列 8 例（6 药 + 2 安慰剂，Cohort 2 增设 1+1 哨兵），咪达唑仑微探针与洗脱子队列 N = 12 例；总计 36 例健康成人。",
@@ -541,7 +607,8 @@
       "publisher": "Drug Metabolism and Disposition",
       "year": 2021,
       "identifier": "PMID 33811106",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/33811106/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33811106/",
+      "note": "NCBI ESummary 的 pubdate 为 2020 Jun，epubdate 为 2021 Apr 2。Crossref 的 published-print 为 2021 年 6 月，故保留 2021 年。DOI 10.1124/dmd.121.000356。"
     },
     {
       "id": "CIT-C78-3",
@@ -560,6 +627,16 @@
       "year": 2024,
       "identifier": "ICH M12",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+    },
+    {
+      "id": "CIT-C78-5",
+      "title": "Ye X, Liu F, Cheng Z, et al. PBPK Modeling to Recommend Nevirapine Dosing in HIV and HIV-TB Co-infected Patients: Leveraging Enzyme Auto-Induction, Drug Interactions, and Ethnic Variability. AAPS J. 2025;27(2):59",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "AAPS J",
+      "year": 2025,
+      "identifier": "PMID 40074933",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40074933/",
+      "note": "PubMed 摘要目的和结果段。奈韦拉平 PBPK 是自诱导方法示例，AVX-780 的 TDI、28 天时间表和暴露降幅均为虚构。"
     }
   ],
   "verificationStatus": "VERIFIED",

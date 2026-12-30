@@ -1,5 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
+import { PrecisionSlider as RangeSlider } from './PrecisionSlider';
 import {
   Bar,
   BarChart,
@@ -18,6 +20,7 @@ import {
   ZAxis,
 } from 'recharts';
 import {
+  BASE_POPPK_GOF,
   evaluatePopPkGofDiagnostics,
   simulateJointBiomarkerSurvival,
   simulateLocalPbbmIvptVbe,
@@ -25,34 +28,7 @@ import {
   type PopPkGofInput,
 } from '@web/engine/pkpdEngine';
 
-const RangeSlider: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit?: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit = '', onChange }) => (
-  <div className="space-y-1">
-    <div className="flex justify-between text-xs">
-      <span className="font-medium text-slate-700">{label}</span>
-      <span className="font-mono font-bold text-pharma-800">
-        {value}
-        {unit}
-      </span>
-    </div>
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={step}
-      value={value}
-      onChange={(e) => onChange(parseFloat(e.target.value))}
-      className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-pharma-600"
-    />
-  </div>
-);
+
 
 const MetricTile: React.FC<{
   label: string;
@@ -78,14 +54,7 @@ const MetricTile: React.FC<{
 // ============================================================================
 export const PopPkGofDiagnosticsSimulator: React.FC = () => {
   const p = useSimulatorPreset();
-  const [spec, setSpec] = useState<PopPkGofInput>(() =>
-    p.merge({
-      structuralModel: 'ONE_CMT',
-      absorptionModel: 'FIRST_ORDER',
-      residualModel: 'ADDITIVE',
-      subpopModel: 'UNIMODAL',
-    } as PopPkGofInput)
-  );
+  const [spec, setSpec] = useState<PopPkGofInput>(() => p.merge(BASE_POPPK_GOF));
 
   const res = useMemo(() => evaluatePopPkGofDiagnostics(spec), [spec]);
 
@@ -93,7 +62,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
     <div className="space-y-5">
       <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
         <div className="text-xs font-bold text-slate-900">
-          交互式 PopPK 结构与残差排错台（依次排查 4 项典型模型误设，亲手消灭“微笑曲线”、残差“喇叭口”与双峰 η！）
+          交互式 PopPK 结构与残差排错台 · 切换模型假设，比较同一批模拟观测上的残差与目标函数。
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <TogglePair
@@ -135,9 +104,13 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
         </div>
       </div>
 
+      <p className="text-xs leading-relaxed text-slate-600">
+        基准 OFV {res.baseOfv}（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数，
+        ΔOFV 先按原值相减再保留一位小数。本练习使用预设参数，未拟合群体模型，差值仅用于演示。
+      </p>
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
-          label="目标函数 OFV / ΔOFV"
+          label="OFV / ΔOFV（当前减基准）"
           value={`${res.ofv} (${res.deltaOfvVsBase > 0 ? '+' : ''}${res.deltaOfvVsBase})`}
           tone={res.allDiagnosticsClean ? 'good' : 'warn'}
         />
@@ -152,8 +125,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
           tone={res.iwresFunnelRatio < 1.6 ? 'good' : 'bad'}
         />
         <MetricTile
-          label="η_CL 双峰混合与 κ"
-          value={`${res.etaBimodalDetected ? '双峰告警!' : '单峰达标'} · κ=${res.conditionNumber}`}
+          label="η_CL 提示与条件数 κ（规则示意）"
+          value={`${res.etaBimodalDetected ? '提示检查双峰' : '已设混合模型'} · κ=${res.conditionNumber}`}
           tone={!res.etaBimodalDetected ? 'good' : 'bad'}
         />
       </div>
@@ -220,7 +193,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       {/* FFEM Full Fixed Effect Covariate Forest Table */}
       <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
         <div className="mb-2 text-xs font-bold text-indigo-950">
-          全固定效应协变量森林图（FFEM Forest Plot：区分“大样本 p&lt;0.001 统计显著” vs “[0.80, 1.25] 临床调量相关性”）
+          协变量森林图 · 固定教学示例，数据不随模型切换。分别阅读区间、示例 p 值和临床参考带。
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -228,8 +201,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
               <tr>
                 <th className="py-1 pr-2">协变量 (Covariate)</th>
                 <th className="py-1 pr-2">AUC GMR (90% CI)</th>
-                <th className="py-1 pr-2">SCM p-value</th>
-                <th className="py-1">FFEM 临床判定（[0.80, 1.25] 等效窗）</th>
+                <th className="py-1 pr-2">示例 p 值</th>
+                <th className="py-1">区间与示例参考带的关系</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-indigo-100 font-mono text-[11px]">
@@ -248,7 +221,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
                           : 'bg-emerald-100 text-emerald-800'
                       }`}
                     >
-                      {row.clinicallyRelevant ? '越界 · 需评估调量/标签提示' : '全落 [0.80,1.25] · 无需调量！'}
+                      {row.clinicallyRelevant ? '超出参考带 · 结合暴露反应评估' : '落在 [0.80,1.25] 内 · 仍需结合治疗窗'}
                     </span>
                   </td>
                 </tr>
@@ -333,14 +306,14 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <RangeSlider label="游离抑制/诱导浓度 I_u" value={inhibitorConc} min={0.05} max={4.0} step={0.05} unit=" µM" onChange={setInhibitorConc} />
-        <RangeSlider label="TDI 最大灭活速率 k_inact" value={kinact} min={0} max={2.5} step={0.05} unit=" /h" onChange={setKinact} />
-        <RangeSlider label="TDI 半数灭活常数 K_I" value={ki} min={0.2} max={8.0} step={0.2} unit=" µM" onChange={setKi} />
-        <RangeSlider label="最大转录诱导倍数 E_max,ind" value={emaxInd} min={0} max={12} step={0.5} unit="×" onChange={setEmaxInd} />
-        <RangeSlider label="诱导半数浓度 EC50,ind" value={ec50Ind} min={0.3} max={6.0} step={0.1} unit=" µM" onChange={setEc50Ind} />
-        <RangeSlider label="肝 CYP3A4 酶周转 t1/2,deg" value={cypT12} min={18} max={72} step={2} unit=" h" onChange={setCypT12} />
-        <RangeSlider label="底物肝 CYP3A4 占比 fm" value={fm} min={0.3} max={0.95} step={0.05} onChange={setFm} />
-        <RangeSlider label="底物肠道基线透过率 Fg,0" value={fg0} min={0.3} max={0.95} step={0.05} onChange={setFg0} />
+        <RangeSlider label="游离抑制/诱导浓度 I_u" value={inhibitorConc} {...sliderDomains.pbpk_tdi_autoinduction.inhibitorConc} onChange={setInhibitorConc} />
+        <RangeSlider label="TDI 最大灭活速率 k_inact" value={kinact} {...sliderDomains.pbpk_tdi_autoinduction.kinact} onChange={setKinact} />
+        <RangeSlider label="TDI 半数灭活常数 K_I" value={ki} {...sliderDomains.pbpk_tdi_autoinduction.ki} onChange={setKi} />
+        <RangeSlider label="最大转录诱导倍数 E_max,ind" value={emaxInd} {...sliderDomains.pbpk_tdi_autoinduction.emaxInd} onChange={setEmaxInd} />
+        <RangeSlider label="诱导半数浓度 EC50,ind" value={ec50Ind} {...sliderDomains.pbpk_tdi_autoinduction.ec50Ind} onChange={setEc50Ind} />
+        <RangeSlider label="肝 CYP3A4 酶周转 t1/2,deg" value={cypT12} {...sliderDomains.pbpk_tdi_autoinduction.cypT12} onChange={setCypT12} />
+        <RangeSlider label="底物肝 CYP3A4 占比 fm" value={fm} {...sliderDomains.pbpk_tdi_autoinduction.fm} onChange={setFm} />
+        <RangeSlider label="底物肠道基线透过率 Fg,0" value={fg0} {...sliderDomains.pbpk_tdi_autoinduction.fg0} onChange={setFg0} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
@@ -414,12 +387,12 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <RangeSlider label="基线血清 M-蛋白 M0" value={m0} min={15} max={70} step={5} unit=" g/L" onChange={setM0} />
-        <RangeSlider label="药物肿瘤杀伤速率 k_d" value={kill} min={0.15} max={1.0} step={0.05} unit=" /mo" onChange={setKill} />
-        <RangeSlider label="耐药衰减速率 λ" value={resRate} min={0.02} max={0.2} step={0.01} unit=" /mo" onChange={setResRate} />
-        <RangeSlider label="肿瘤自然再生速率 g" value={regrow} min={0.05} max={0.28} step={0.01} unit=" /mo" onChange={setRegrow} />
-        <RangeSlider label="联合模型风险耦合系数 α" value={alpha} min={0.01} max={0.06} step={0.004} onChange={setAlpha} />
-        <RangeSlider label="朴素应答者分类窗口 (永生偏倚)" value={lmMo} min={2} max={9} step={1} unit=" 月" onChange={setLmMo} />
+        <RangeSlider label="基线血清 M-蛋白 M0" value={m0} {...sliderDomains.joint_biomarker_survival.m0} onChange={setM0} />
+        <RangeSlider label="药物肿瘤杀伤速率 k_d" value={kill} {...sliderDomains.joint_biomarker_survival.kill} onChange={setKill} />
+        <RangeSlider label="耐药衰减速率 λ" value={resRate} {...sliderDomains.joint_biomarker_survival.resRate} onChange={setResRate} />
+        <RangeSlider label="肿瘤自然再生速率 g" value={regrow} {...sliderDomains.joint_biomarker_survival.regrow} onChange={setRegrow} />
+        <RangeSlider label="联合模型风险耦合系数 α" value={alpha} {...sliderDomains.joint_biomarker_survival.alpha} onChange={setAlpha} />
+        <RangeSlider label="朴素应答者分类窗口 (永生偏倚)" value={lmMo} {...sliderDomains.joint_biomarker_survival.lmMo} onChange={setLmMo} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
@@ -478,11 +451,11 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <RangeSlider label="Q3 黏度比 (Test/RLD)" value={visc} min={0.5} max={2.0} step={0.05} unit="×" onChange={setVisc} />
-        <RangeSlider label="热力学活度/溶解度比" value={sol} min={0.7} max={1.4} step={0.02} unit="×" onChange={setSol} />
-        <RangeSlider label="角质层渗透系数 K_p" value={kp} min={0.0005} max={0.005} step={0.0005} unit=" cm/h" onChange={setKp} />
-        <RangeSlider label="离体人皮供体间变异 CV" value={cv} min={20} max={55} step={1} unit="%" onChange={setCv} />
-        <RangeSlider label="配对供体样本量 N" value={donors} min={12} max={48} step={2} onChange={setDonors} />
+        <RangeSlider label="Q3 黏度比 (Test/RLD)" value={visc} {...sliderDomains.local_pbbm_ivpt.visc} onChange={setVisc} />
+        <RangeSlider label="热力学活度/溶解度比" value={sol} {...sliderDomains.local_pbbm_ivpt.sol} onChange={setSol} />
+        <RangeSlider label="角质层渗透系数 K_p" value={kp} {...sliderDomains.local_pbbm_ivpt.kp} onChange={setKp} />
+        <RangeSlider label="离体人皮供体间变异 CV" value={cv} {...sliderDomains.local_pbbm_ivpt.cv} onChange={setCv} />
+        <RangeSlider label="配对供体样本量 N" value={donors} {...sliderDomains.local_pbbm_ivpt.donors} onChange={setDonors} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">

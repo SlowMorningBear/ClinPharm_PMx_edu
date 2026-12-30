@@ -71,7 +71,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对团队误用一房室终末半衰期高估 Cmax 蓄积（2.8×）并僵持在「能否给负荷剂量及 Q2W vs Q4W 选型」的争议，临床药理应主导哪项核心定量策略？",
+    "promptZh": "团队根据终末半衰期估算峰浓度蓄积约 2.8 倍。要讨论负荷剂量和 Q2W、Q4W 两种间隔，你会选择哪种建模策略？",
     "stakeholders": [
       {
         "group": "Clinical Development (MD)",
@@ -101,55 +101,55 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：直接沿用 1-CMT 与 22 天终末半衰期计算出的 2.8× 蓄积预测，放弃首剂负荷剂量并把维持剂量削减至 100 mg Q2W 以防稳态 Cmax 超标，延后临床起效终点评估至第 16 周",
-        "summaryZh": "盲信错误的一房室蓄积高估，被迫砍半维持剂量并放弃快速起效优势。",
+        "label": "按终末相估计蓄积，降低维持量",
+        "summaryZh": "按22天半衰期估算峰浓度蓄积，取消负荷，双周维持量减半并将起效评估延至第16周。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "基于明显欠拟合的一房室结构决策 Phase 1b/2 剂量，违反 FDA 2022 PopPK 指南结构模型适配要求，且极易导致 Phase 2 暴露不足疗效失败。",
-        "scientificCritiqueZh": "100 mg Q2W 稳态谷浓仅约 21 μg/mL，远低于 35 μg/mL 疗效门槛，完全浪费了二房室分布特性赋予的真实安全窗。",
-        "crossFunctionalImpactZh": "延后起效至 16 周令产品丧失差异化商业竞争力，临床与市场团队均无法接受。"
+        "regulatoryRiskZh": "需要说明一房室模型能否描述早期浓度变化，才能判断峰浓度预测是否适合支持决策。",
+        "scientificCritiqueZh": "将终末半衰期代入单指数公式，高估了本例的峰浓度蓄积。下调维持量还可能使谷浓度低于目标。",
+        "crossFunctionalImpactZh": "减少峰浓度担忧的同时，也可能推迟疗效评估，团队需要知道这种取舍依据何在。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：采用二房室 PopPK 拟合双指数曲线，量化有效半衰期（t1/2,eff ≈ 15.6 天）与分层蓄积比（R_ac,Cmax = 1.52×），据此启用 400 mg 首剂负荷 + 200 mg Q2W 维持并区分达稳与洗脱半衰期",
-        "summaryZh": "严谨且兼具临床洞察的二房室定量正解：第一，通过拟合 V1=3.2 L、V2=2.9 L、Q=0.75 L/d、CL=0.20 L/d 准确捕捉前 4 天快速分布相，证伪一房室 2.8× Cmax 蓄积恐慌；第二，引入 Boxenbaum/Sahin 有效半衰期（~15.6 天）阐明为何 6–8 周即可基本达稳且 400 mg 首剂负荷（Cmax ≈ 125 μg/mL < 150 μg/mL 护栏）能让第 2–4 周谷浓迅速站上 ≥35 μg/mL；第三，清晰区分 t1/2,eff（蓄积/达稳）与 t1/2,β（停药洗脱），一步对齐未来说明书口径。",
+        "label": "按双指数分解峰值和区间暴露",
+        "summaryZh": "用二房室模型比较不同频次下的峰谷，评估400 mg负荷后双周维持的早期暴露。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA 2022 PopPK 指南对双指数生物药结构识别的要求及 FDA 2016 说明书指南对有效半衰期与终末半衰期的分层阐释规范。",
-        "scientificCritiqueZh": "精确区分了不同暴露指标（Cmax vs AUC vs Ctrough）在二房室中的差异化蓄积规律，并把首剂负荷剂量精准锚定在 V1 与 Vss 之间，科学无懈可击。",
-        "crossFunctionalImpactZh": "既用硬核仿真打消临床 MD 对 Cmax 过量的担忧，又实现第 4 周快速临床起效，同时为 Phase 2/3 向更便捷的 400 mg Q4W 改频桥接铺平道路。"
+        "regulatoryRiskZh": "报告应区分每种蓄积比的定义，并展示模型对早期分布与末期消除的拟合。",
+        "scientificCritiqueZh": "双指数曲线中，峰、谷和区间 AUC 的蓄积倍数可以不同。终末斜率不能独自决定首剂峰浓度。",
+        "crossFunctionalImpactZh": "用同一模型比较早期与稳态暴露，可以让团队分别讨论起效、峰值限制和给药便利性。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：忽略早期 0–4 天分布相数据以强制让一房室模型收敛，直接按 200 mg Q4W 无负荷剂量起步并在 Phase 1b 中先观察 24 周再凭实测谷浓临时决定是否加倍剂量",
-        "summaryZh": "人为删掉早期关键血样迁就错误模型，并用低效的 Q4W 无负荷方案白白拉长临床验证周期。",
+        "label": "按分布后的曲线估计四周谷浓度",
+        "summaryZh": "以第4天后的曲线拟合一房室模型，四周方案不设负荷，根据第24周谷浓度再调整。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "刻意丢弃峰浓及早期分布期血样以掩盖模型结构失配，在 FDA PopPK 审评中属于典型 GOF 造假嫌疑，必然招致重大质询。",
-        "scientificCritiqueZh": "200 mg Q4W 稳态谷浓仅约 15–18 μg/mL（不足目标值一半），且丢失早期分布参数后无法准确估算 Cmax 安全边际。",
-        "crossFunctionalImpactZh": "白白耗费 24 周与数百万美元开展注定暴露不足的 Phase 1b 队列，延误产品上市窗口。"
+        "regulatoryRiskZh": "若主要问题包括首剂峰浓度，就需要解释为什么排除最能体现分布相的观测。",
+        "scientificCritiqueZh": "仅拟合晚期曲线可能适合描述终末下降，却不足以重建早期峰值。四周方案的低谷风险也未得到充分评估。",
+        "crossFunctionalImpactZh": "等待长期数据可以增加观察信息，但不能弥补建模时舍弃的早期分布信息。"
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：照搬小分子一房室稳态蓄积推导，将负荷剂量机械设为维持剂量的 2.8 倍（560 mg 单次静脉推注），企图一步在首日拉满 22 天终末半衰期对应的全身稳态蓄积",
-        "summaryZh": "拿高估的 1-CMT 蓄积比（2.8×）反推超大负荷剂量，在二房室中央室 V1 瞬间引爆峰浓超标！",
+        "label": "按稳态蓄积倍数折算首剂负荷量",
+        "summaryZh": "由双周蓄积比反推560 mg负荷量，以首周期达到稳态暴露水平为计算目标。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "560 mg 单次静脉给药在 V1 = 3.2 L 中央血浆室会产生高达 175 μg/mL 的瞬时峰浓，直接击穿 150 μg/mL 安全上限，面临 FDA 安全质疑。",
-        "scientificCritiqueZh": "忽视了二房室药物静脉给药瞬间全部药物先挤在中央室 V1（仅为 Vss 的一半）而非立即铺满 Vss 的经典陷阱，盲目按 R_ac,1-CMT 放大负荷剂量极易触发输注反应与峰浓毒性。",
-        "crossFunctionalImpactZh": "一旦首剂出现严重峰浓相关输注反应，将迫使全线降剂并损害产品安全性口碑。"
+        "regulatoryRiskZh": "本题的负荷估计应当与首剂峰浓度限制比较，不能只看稳态目标。",
+        "scientificCritiqueZh": "按题设的瞬时输入近似，560 mg 除以中央室 3.2 L 得到 175 μg/mL，高于案例中的 150 μg/mL 上限。",
+        "crossFunctionalImpactZh": "按稳态倍数折算虽然便于说明，但忽略了分布开始前的峰值风险。"
       }
     ]
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "单抗二房室 PopPK 稳态蓄积、峰谷比与 Q2W → Q4W 改频模拟器",
+    "simulatorTitleZh": "全身二房室模型的平均浓度与峰谷波动（Q2W 与 Q4W）",
     "simulatorPreset": {
-      "labelZh": "CMP-106 自免单抗二房室（V1=3.2 L, V2=2.9 L, Q=0.75 L/d, CL=0.20 L/d）Q2W vs Q4W",
-      "targetHintZh": "观察 200 mg Q2W 24 周达稳曲线中 Cmax 蓄积远小于 Ctrough 蓄积的特征，再对比 400 mg Q4W 峰谷波动。",
+      "labelZh": "CMP-106 全身二房室模型 · Q2W 与 Q4W",
+      "targetHintZh": "在固定的两种间隔下比较等日均输入量和等单次输入量。图中显示前 168 天，卡片单独报告理论周期稳态。",
       "params": {
         "refDose_mg": 200,
         "refInterval_days": 14,
         "testDose_mg": 400,
         "testInterval_days": 28,
         "bodyWeight_kg": 75,
-        "clRef_Lday": 0.20,
+        "clRef_Lday": 0.2,
         "v1Ref_L": 3.2,
         "q_Lday": 0.75,
         "v2Ref_L": 2.9
@@ -157,14 +157,80 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直观验证二房室单抗「Cmax 蓄积缓、Ctrough 蓄积快、Q2W 6–8 周即接近稳态」",
-        "instructionZh": "加载预设参数（refDose = 200 mg Q14D vs testDose = 400 mg Q28D；CL = 0.20 L/d、V1 = 3.2 L、Q = 0.75 L/d、V2 = 2.9 L），观察 24 周浓度-时间锯齿曲线：比较第 1 剂峰浓与第 12 剂稳态峰浓的比值（约 1.5×），再对比第 1 剂谷浓与稳态谷浓的爬升幅度。",
-        "takeawayZh": "因为每次给药后药物先在中央室 V1 达峰再迅速向 V2 分布回落，二房室单抗的 Cmax 蓄积比（~1.5×）永远显著低于 AUC 蓄积比（~2.1×）和 1-CMT 终末半衰期预测值（2.8×）！切不可拿一个 R_ac 概括所有暴露指标！"
+        "title": "实验 1 · 固定日均输入量",
+        "instructionZh": "重置到案例预设。参考组每 14 天输入 200 mg，桥接组每 28 天输入 400 mg。核对稳态 Cavg 比值 100%、Ctrough 比值 78.7%、Cmax 比值 144.1%。",
+        "takeawayZh": "均值相同仍可伴随峰值升高和谷值降低。卡片比较的是两个方案的稳态指标，不能直接读成同一方案相对首剂的蓄积比。",
+        "task": {
+          "id": "C106-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数，保留参考组 200 mg Q2W 与桥接组 400 mg Q4W。",
+          "stepsZh": [
+            "从标题确认两个间隔分别为 14 天和 28 天，分别用单次输入量除以间隔，比较日均输入量。",
+            "按桥接组除以参考组的顺序记录稳态 Cavg、Ctrough 和 Cmax 比值。将三项分别与本练习的上下限比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "Cavg 比值",
+              "value": 100,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "Ctrough 比值",
+              "value": 78.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "Cmax 比值",
+              "value": 144.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "指出两组日均输入量相同，峰值比高于 100%，谷值比低于 100%。",
+            "说明卡片比较两个方案的理论周期稳态，不能把 168 天曲线的终点直接当作稳态。"
+          ]
+        }
       },
       {
-        "title": "实验 2：压力测试室间分布速率 Q 与给药间隔 τ（Q2W → Q4W）如何放大峰谷比",
-        "instructionZh": "保持总日均剂量一致（200 mg Q14D vs 400 mg Q28D），查看右侧 KPI 卡片中 Cavg、Cmax 与 Ctrough 的变化百分比；再尝试把室间清除率 Q 从 0.75 L/d 降至 0.1 L/d 或把外周室 V2 调至极小，观察曲线如何逐渐退化为一房室形态。",
-        "takeawayZh": "当 Q2W 改为等日均剂量的 Q4W（400 mg Q28D）时，Cavg 保持 100% 匹配，但受二房室中央室 V1 瞬时承载与更长间隔影响，Cmax 显著抬升而 Ctrough 回落——因此改频桥接必须同时核验 Cmax 安全上限与 Ctrough 疗效下限！"
+        "title": "实验 2 · 固定单次输入量",
+        "instructionZh": "重置后仅把「桥接方案剂量」调到 200 mg。核对稳态 Cavg 比值 50%、Ctrough 比值 39.4%、Cmax 比值 72%，查看哪些比值离开了练习范围。",
+        "takeawayZh": "两组单次输入量相同后，间隔加倍使周期均值减半，均值和谷浓度比值均低于练习下限。室间清除率和外周容积固定，无法由此比较一房室和二房室的拟合优劣。",
+        "task": {
+          "id": "C106-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数，确认桥接组仍为 Q4W，体重和典型清除率保持预设。",
+          "stepsZh": [
+            "将「桥接方案剂量」调到 200 mg，使两组单次输入量相同。用两组间隔预判 Cavg 比值。",
+            "核对三张稳态卡片，找出离开练习范围的指标。再按「重置」，检查 Cavg 比值是否回到起点。"
+          ],
+          "checks": [
+            {
+              "labelZh": "等单次输入量时的 Cavg 比值",
+              "value": 50,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "等单次输入量时的 Ctrough 比值",
+              "value": 39.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "等单次输入量时的 Cmax 比值",
+              "value": 72,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "解释间隔加倍使日均输入量减半。指出 Cavg 和 Ctrough 比值均低于练习下限。",
+            "重置后 Cavg 比值恢复 100%。本演示固定室间清除率与外周容积，不能据此选择房室结构。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -287,21 +353,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "将 Phase 1 静脉（IV）数据全部剔除，仅用 SC 数据拟合简化一房室模型以保证模型快速收敛",
+              "label": "用皮下曲线单独拟合一房室，估计表观处置参数",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "丢弃宝贵的 IV 密集参考曲线不仅无法估出真实绝对生物利用度 F_sc，还会丧失描述中央室与外周室分配的结构信息。"
+              "rationaleZh": "皮下数据可以估计表观参数，但单独使用时很难区分吸收与早期分布，也缺少估计绝对生物利用度的静脉参照。"
             },
             {
               "id": "OPT_B",
-              "label": "执行 IV + SC 联合二房室 PopPK 建模：利用 Phase 1 IV 密集曲线精准锚定 V1、V2、Q 与 CL，同步从 SC 曲线无偏估计绝对生物利用度 F_sc 与吸收速率常数 ka",
+              "label": "联合拟合两种途径，借静脉曲线区分系统处置和吸收",
               "verdict": "OPTIMAL",
-              "rationaleZh": "IV 与 SC 联立建模是单抗药代动力学金标准——IV 锚定系统处置（Disposition）与双房室结构，SC 锚定吸收过程（ka、F_sc），信息利用率最大化！"
+              "rationaleZh": "静脉曲线补充了分布与消除信息，皮下曲线则包含吸收信息。联合分析还需检验两种途径能否共享处置参数。"
             },
             {
               "id": "OPT_C",
-              "label": "将 SC 生物利用度主观固定为 100% 且强行把外周室参数固定为随机猜测值",
+              "label": "假定完全吸收并固定外周室参数，估计系统清除率",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "典型 IgG1 单抗 SC 生物利用度常在 55%–75% 之间，主观假定 100% 会把表观清除率 CL/F 严重高估 30%–80%，彻底毁掉剂量选择。"
+              "rationaleZh": "固定参数可以改善数值收敛，却会把未经检验的假设传给清除率估计。皮下数据本身很难区分清除率与生物利用度的影响。"
             }
           ]
         },
@@ -335,21 +401,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "强行忽略 >100 kg 亚群谷浓跌落，直接宣布 400 mg Q4W 全人群等价值并删除所有 Q2W 队列",
+              "label": "按总体暴露可比选用四周方案，上市后跟踪体重影响",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "北美自免人群中 >90–100 kg 患者占比高达 25%–35%，放任该亚群第 4 周症状反跳将直接拖垮 Phase 3 总体疗效终点。"
+              "rationaleZh": "相近的总体暴露可能掩盖高体重人群的谷浓度差异。没有对应的疗效比较，就无法判断这一差异能否忽略。"
             },
             {
               "id": "OPT_B",
-              "label": "完全放弃固定剂量便利性，把所有患者强行改为复杂的小数点按体重给药（如 3.2 mg/kg）",
+              "label": "按体重逐人换算用量，以连续体重调整替代两种固定频次",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "单抗皮下预充针无法精细按小数点 mg/kg 抽吸，强推 mg/kg 会造成巨大制剂浪费、配药差错与商业竞争劣势。"
+              "rationaleZh": "按体重调整可能缩小部分暴露差异，但本题尚未证明有必要连续调整用量，也要考虑固定规格下的给药可行性。"
             },
             {
               "id": "OPT_C",
-              "label": "在 Phase 2b 中并行验证 200 mg Q2W 与 400 mg Q4W 并按体重（<90 kg vs ≥90 kg）预设亚群暴露-疗效分析，用实测 E-R 斜率决策最终 Phase 3 采用统一 Q2W、还是 <90 kg Q4W / ≥90 kg Q2W 的简洁二档分层方案",
+              "label": "保留两种频次，按预设体重层比较谷浓度与疗效的关系",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既用实测临床 E-R 验证 35 μg/mL 谷浓阈值的真实临床意义，又保留了简洁无误差的固定剂型（仅调整频次或简洁两档），兼顾疗效、法规与商业便利！"
+              "rationaleZh": "比较同一体重层内的两种频次，有助于检验低谷浓度是否伴随疗效下降。事后观察到的分界点还需验证。"
             }
           ]
         },
@@ -383,21 +449,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "将时变 ADA 状态/滴度与游离 PK 谷浓按时间对齐，在二房室 PopPK 中引入时变 ADA 清除协变量（CL_i(t) = CL_pop · (1 + θ_ADA · ADA(t))），同时核验 ADA 试剂耐药容忍度并排查低暴露亚群的免疫原性诱发风险",
+              "label": "对齐抗体与谷浓度，核查检测干扰并评估清除率变化",
               "verdict": "OPTIMAL",
-              "rationaleZh": "把时变 ADA 精准剥离出基线清除率变异后，不仅立刻还原健康/ADA 阴性人群的真实窄变异（IIV ~25%），还能定量评估高滴度 ADA 对疗效衰减的直接贡献！"
+              "rationaleZh": "先检查药物对抗体检测的干扰，再对照抗体出现与暴露下降的先后顺序。关联可以解释部分变异，不能单独证明因果关系。"
             },
             {
               "id": "OPT_B",
-              "label": "将谷浓骤降的 12% 患者直接标记为「疑似未按时用药」从 PK 数据集中整批删除",
+              "label": "将谷浓度骤降者归为依从性存疑，从分析集中排除",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "医院内静脉或监督注射单抗几乎不存在漏服，把真实 ADA 清除加速当作依从性问题删除属于严重隐藏免疫原性安全与失效信号。"
+              "rationaleZh": "浓度骤降可能与依从性有关，也可能与抗体或检测因素有关。未核实原因即排除会漏掉有意义的安全性或疗效信号。"
             },
             {
               "id": "OPT_C",
-              "label": "继续保持无协变量静态二房室模型，任由 CL 的 IIV 停留在 68% 并接受极宽预测区间",
+              "label": "保留原结构，用清除率个体间变异解释谷浓度骤降",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "把机制明确的免疫原性清除混入随机变异，会使模型预测完全失焦、无法支撑监管说明书第 12.6 节免疫原性章节撰写。"
+              "rationaleZh": "固定的个体间差异难以解释同一患者在第 8 周出现的变化。放宽预测区间不能说明变化的时间或机制。"
             }
           ]
         },
@@ -431,21 +497,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "继续沿用有效半衰期 15.6 天计算 11 周洗脱期，以减少患者入组顾虑并与其他指标保持同一数字",
+              "label": "用有效半衰期推算残留，保持与蓄积分析的时间尺度一致",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "有效半衰期反映的是重复给药区间内的蓄积，一旦停药进入晚期清除阶段，支配残留衰减的完全是更慢的终末 β 相（22 天），11 周洗脱并不安全。"
+              "rationaleZh": "有效半衰期描述的是特定给药间隔和暴露指标下的蓄积。用它代替更长的终末半衰期，可能低估停药后的残留。"
             },
             {
               "id": "OPT_B",
-              "label": "明确划清职责边界：蓄积与达稳采用有效半衰期（15.6 天），而停药洗脱、避孕期与活疫苗安全间隔严格锚定终末消除半衰期（22 天，5×t1/2,β ≈ 16 周）并核对第 95 百分位慢消除人群残留浓度",
+              "label": "用终末半衰期估计残留，另查慢消除人群的预测范围",
               "verdict": "OPTIMAL",
-              "rationaleZh": "牢记黄金法则：「给药期间看 t1/2,eff（蓄积/达稳），停药以后看 t1/2,β（洗脱/安全）」——这是临床药理说明书与安全性文件零差错的核心原则！"
+              "rationaleZh": "本案的晚期残留主要受终末相影响。实际风险管理还需结合药效持续时间、人群变异和适用的安全性资料，不能靠半衰期倍数直接定案。"
             },
             {
               "id": "OPT_C",
-              "label": "干脆取消洗脱期计算，统一要求所有单抗患者停药后一律避孕 12 个月以图省事",
+              "label": "参照同类抗体经验，采用固定12个月的洗脱期",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "毫无定量依据的 12 个月过度限制会严重阻碍年轻育龄期自免患者入组 Phase 2/3 试验，也不符合科学循证原则。"
+              "rationaleZh": "同类药物的处置和药效持续时间可能不同，固定期限缺少本品的残留依据。"
             }
           ]
         },
@@ -483,7 +549,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 1b protocol cites an effective half-life of 15.6 days to justify steady-state attainment by Week 8, yet your NCA table reports a terminal half-life of 22.0 days. Reconcile this discrepancy and justify your 400 mg loading dose Cmax margin.",
         "reviewerConcernZh": "FDA 审评员核查两个半衰期数字是否源于准确的双指数数学关系，并确认首剂双倍负荷不会突破毒理或临床 Cmax 安全护栏。",
         "rebuttalStrategyZh": "提交完整二房室数学推导与模拟叠加图：① 阐明前 4 天快速 α 分布相（t1/2,α = 1.8 天）贡献了显著初期清除面积，使操作有效半衰期（15.6 天）必然短于终末 β 半衰期（22.0 天），两者完美自洽；② 证明 400 mg 首剂在 V1 = 3.2 L 中仅产生 125 μg/mL 峰浓，较稳态 200 mg Q2W 峰浓（95 μg/mL）仅高 31% 且远低于 150 μg/mL 临床安全上限及大动物 NOAEL Cmax 暴露。",
@@ -553,6 +619,16 @@
       "year": 2016,
       "identifier": "FDA Labeling Guidance 2016",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-labeling-human-prescription-drug-and-biological-products-content-and-format"
+    },
+    {
+      "id": "CIT-C106-5",
+      "title": "Mould DR, Upton RN. Basic concepts in population modeling, simulation, and model-based drug development—part 2: introduction to pharmacokinetic modeling methods. CPT Pharmacometrics Syst Pharmacol. 2013;2(4):e38",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "CPT: Pharmacometrics & Systems Pharmacology",
+      "year": 2013,
+      "identifier": "PMID 23887688",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23887688/",
+      "note": "C106-ISS-1 的群体药代建模方法背景。与 C109 共用同一文献，不据此判断本案的最佳房室结构。"
     }
   ],
   "verificationStatus": "VERIFIED",

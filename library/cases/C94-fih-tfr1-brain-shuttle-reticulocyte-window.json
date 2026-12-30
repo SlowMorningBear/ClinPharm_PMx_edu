@@ -142,14 +142,86 @@
     "simulatorTitleZh": "CNS 抗体峰/谷暴露（Cmax vs Cavg）、ARIA-E 安全风险与斑块清除双窗模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比「Cmax 峰浓度驱动急性毒性/ARIA」与「Cavg 稳态均值驱动斑块清除」的解耦逻辑",
-        "instructionZh": "先在「APOE ε4 纯合子」高危背景下观察默认 IV 750 mg Q2W 的高稳态峰浓度（Cmax,ss > 200 µg/mL）与偏高 ARIA-E 风险；随后切换至平滑暴露模式或降低单次峰剂量，观察当峰值 Cmax 显著压低时，急性 Cmax 驱动安全风险大幅回落，而只要维持足额脑内有效均值暴露（Cavg），18 个月淀粉样斑块清除仍保持高位。",
-        "takeawayZh": "脑穿梭抗体（如 trontinemab）正是凭借 10 倍跨胞脑递送效率，在仅需传统抗体 1/5–1/3 的低全身血浆剂量（1.8–3.6 mg/kg Q4W）下就能实现更深的脑实质斑块清除，同时将高 Cmax 诱发的血管壁 ARIA-E 与外周毒性双双压进安全窗！"
+        "title": "实验 1 · 切换途径时哪些条件被同时改变？",
+        "instructionZh": "不要再次点 IV 按钮，先记当前峰值和均值。点 SC QW，核对输入自动变成 720 mg、F 为 0.55，再记录峰值和均值。",
+        "takeawayZh": "两个情景的平均暴露并不匹配。无法把血清差异当成 TfR1 脑穿梭效率或斑块清除的证据。",
+        "task": {
+          "id": "C94-E1",
+          "simulatorType": "cns_aria_sc_bridge",
+          "startZh": "载入本案参数，确认本案 IV 500 mg、CL 0.65 L/d，保留杂合子设定。",
+          "stepsZh": [
+            "不要再次点 IV 按钮，先记当前峰值和均值。",
+            "点 SC QW，核对输入自动变成 720 mg、F 为 0.55，再记录峰值和均值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "IV峰值",
+              "value": 112.4,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "IV均值",
+              "value": 54.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "SC峰值",
+              "value": 92.8,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "SC均值",
+              "value": 87.0,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "指出这次切换中峰值下降而均值上升。",
+            "说明页面测算的是血清浓度，缺少脑穿透增益变量。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟外周 TfR1 抗原沉没（TMDD）导致「典型清除率 CL 升高」对全身暴露的冲击",
-        "instructionZh": "将右侧滑块「典型清除率 CL」从常规 IgG 附近的 0.37 L/day 逐步拉高至 0.55 L/day（模拟 TfR1 外周 TMDD 加速清除缩短半衰期），观察稳态 Cavg,ss 与 18 个月斑块清除幅度的回落，思考为何 FIH SAD 必须精确测定跨剂量非线性清除率以反推目标 Q4W 剂量。",
-        "takeawayZh": "TfR1 融合抗体在低剂量区间受外周红系/内皮 TfR1 沉没主导清除极快（t1/2 仅 3–5 天），必须通过 FIH 跨剂量实测 PK 刻画非线性清除饱和拐点，才能精准锁定 Q4W 有效给药方案。"
+        "title": "实验 2 · 清除率上升是否证明外周沉没？",
+        "instructionZh": "将典型清除率依次改为 0.37 和 0.55 L/d，读取 Cavg。改回 0.65 L/d，记录 Cavg，用 500/(14×CL) 核对数量级。",
+        "takeawayZh": "常数 CL 的改变就能产生均值下降。仅凭这三点不能区分沉没、其他清除途径或组织分布变化。",
+        "task": {
+          "id": "C94-E2",
+          "simulatorType": "cns_aria_sc_bridge",
+          "startZh": "载入本案参数，恢复本案 IV 500 mg，不切换途径。",
+          "stepsZh": [
+            "将典型清除率依次改为 0.37 和 0.55 L/d，读取 Cavg。",
+            "改回 0.65 L/d，记录 Cavg，用 500/(14×CL) 核对数量级。"
+          ],
+          "checks": [
+            {
+              "labelZh": "CL为0.37时均值",
+              "value": 96.5,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "CL为0.55时均值",
+              "value": 64.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "CL为0.65时均值",
+              "value": 54.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "说明同一输入下均值与清除率近似反比。",
+            "列出页面没有的非线性靶介导清除或网织红细胞读数。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,8 +335,8 @@
         "issueId": "C94-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
-        "provenanceBasisZh": "源自转铁蛋白受体双抗外周效应功能介导急性网织红细胞溶血的经典转化文献（Couch et al., Sci Transl Med 2013, PMID 23636093；Weber et al., Cell Rep 2018, PMID 29298417）。",
+        "provenanceTag": "TEACHING_ADAPTATION",
+        "provenanceBasisZh": "Couch 等（PMID 23636093）提供 TfR 抗体安全性研究背景。Weber 等（PMID 29298417）报告特定构型可减弱外周 Fc 相互作用并保留脑内靶向效应。本案分子及其风险窗口为推演。",
         "titleZh": "临床前 Fc 效应功能改造抉择：保留抗 Aβ 斑块小胶质细胞吞噬 vs 屏蔽外周网织红细胞 ADCC/CDC",
         "titleEn": "Balancing Central Microglial Fc Effector Function vs Peripheral Reticulocyte ADCC/CDC",
         "triggerContextZh": "蛋白工程团队提出两个候选构型：构型 1 彻底敲除整个抗体的 Fc 效应功能（LALA-PG 突变），外周零溶血但脑内小胶质细胞吞噬淀粉样斑块能力下降 70%；构型 2 采用 C 端倒置单价 TfR1 Fab 结合几何空间位阻（参考 Weber 2018 / trontinemab 构型），保留 N 端抗 Aβ 结合时的完整 Fc 小胶质吞噬功能，却在结合外周网织红细胞 TfR1 时因空间倒置大幅削弱 C1q/FcγR 交联。团队需在 Pre-IND 最终拍板构型定型。",
@@ -407,7 +479,7 @@
         "issueId": "C94-ISS-4",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自新一代抗淀粉样蛋白脑穿梭抗体（如 trontinemab / Brainshuttle AD）在早期患者队列验证高速斑块清除（12–28 周转阴）与低 ARIA-E 风险的真实转化路径（Grimm et al. 2023, PMID 37823690）。",
         "titleZh": "APOE ε4 纯合子 AD 患者的 ARIA-E 分层监测与脑穿梭剂型剂量优化拓展",
         "titleEn": "APOE ε4 Stratification & ARIA-E vs Amyloid Clearance Dose Optimization in Phase 1b",
@@ -459,7 +531,7 @@
         "clinicalBurdenReducedZh": "避免 0.01 mg/kg 极端保守起点节省 7 个冗余低剂量队列与 14 个月周期，同时杜绝 0.3 mg/kg 盲目起步风险",
         "dataInputsAndAssumptionsZh": "核心模型工具：耦合 TfR1 TMDD–网织红细胞周转–BBB RMT QSP 模型；关键输入：食蟹猴 4 周毒理 PK/网织红细胞时间曲线、人/猴 TfR1 Kd（120 vs 360 nM）与体外溶血安全曲线。",
         "ichM15CredibilityRiskZh": "按 ICH M15 属高监管影响（直接支撑 FIH 起始剂量），须附完整参数灵敏度、食蟹猴跨剂量 VPC 及独立毒理边际交叉核验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -481,7 +553,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the 3-fold higher affinity of BSN-940 for human vs cynomolgus TfR1 and the steep reticulocyte depletion observed at 10 mg/kg in monkeys, justify your 0.15 mg/kg FIH starting dose and detail your acute hematologic monitoring and stopping rules.",
         "reviewerConcernZh": "FDA 重点核查 3 倍人源靶点亲和力敏化是否被充分折算进起始剂量，以及第 2–4 天网织红细胞急性谷底是否会被漏检。",
         "rebuttalStrategyZh": "呈递三层量化防线：① QSP 模型显式纳入 3× Kd 校正，0.15 mg/kg 对应预测 Cmax 较人源校正 EC50 低 >10 倍、预测网织红细胞降幅 <10%；② 方案强制实行 72 小时哨兵观察期与 Day 1/2/3/5/7/14 密集网织红细胞/血红蛋白/溶血/铁代谢检测；③ 预设清晰暂停递增规则（Grade ≥2 贫血或 >60% 网织红细胞耗竭未在 10 天内回弹）。",
@@ -551,6 +623,16 @@
       "year": 2023,
       "identifier": "PMID 37823690",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37823690/"
+    },
+    {
+      "id": "CIT-C94-5",
+      "title": "Weber F, Bohrmann B, Niewoehner J, et al. Brain Shuttle Antibody for Alzheimer's Disease with Attenuated Peripheral Effector Function due to an Inverted Binding Mode. Cell Rep. 2018;22(1):149-162",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Cell Rep",
+      "year": 2018,
+      "identifier": "PMID 29298417",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29298417/",
+      "note": "PubMed 摘要结果段。Weber 等研究特定脑穿梭构型的 Fc 效应与首次输注反应，不能据此确定本案的网织红细胞溶血率或临床阈值。"
     }
   ],
   "verificationStatus": "VERIFIED",

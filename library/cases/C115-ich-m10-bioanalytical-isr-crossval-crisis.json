@@ -30,7 +30,7 @@
     "FDA OSIS BIMO Audit"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的自免单抗 MAB-115 跨期 LBA/LC-MS 交叉验证系统偏倚、Phase 3 ISR 失败及联用小分子酰基葡糖醛酸逆转化危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 ICH M10 生物分析方法验证与样本分析终稿指南（2022）、后 ICH M10 时代 LBA/LC-MS 交叉验证统计学框架（Fjording et al., 2025, PMID 39506370；Tang et al., 2025, PMID 40021612）及 FDA 对酰基葡糖醛酸逆转化与 ISR 影响的审评实证研究（Taur et al., AAPS J 2023, PMID 36859483）均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "MAB-115 及偏倚、复测结果均为课堂设定。ICH M10 提供监管背景，Fjording 等（PMID 39506370）、Gu 等（PMID 40021612）与 Taur 等（PMID 36859483）列作延伸阅读。文献的书目信息已核对，本案推论与原文的一致性仍需专业复核。",
   "learningObjectivesZh": [
     "精确掌握 ICH M10（2022）核心定量硬门槛：实测样本再分析（ISR）在 LBA 方法中 ≥67% 样本复测偏差须在 ±30% 内、色谱/LC-MS 方法中 ≥67% 样本须在 ±20% 内；并理解为何 QC 全部过关但真实患者样本 ISR 依然惨败（抗药抗体 ADA 干扰、游离/靶点结合态动态解离、代谢物管内逆转化）。",
     "彻底厘清大分子药物从 Phase 1/2 配体结合法（LBA，常测游离/活性表位药物）切换至 Phase 3 免疫亲和-酶切 LC-MS/MS（常测总药物或全长肽段）引发的交叉验证系统偏倚本质，学会运用 Bland-Altman 偏倚图、Deming 回归与 PopPK 方法学协变量/转换方程拯救跨期汇总数据。",
@@ -162,14 +162,80 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：还原 MAB-115 在 Week 8 产生 ADA 后，游离活性单抗暴露崩塌与总药检测失真机理",
-        "instructionZh": "加载默认预设（ADA 清除加速 2.8×、发生时间 Week 8、中和抗体开启、检测耐受度 8 µg/mL）。观察 Week 8 后真实活性暴露迅速腰斩，而在药物高浓区若 ADA 检测耐受度不足还会漏检假阴性；与此同时，CRO-B 的抗 Fc LC-MS 依然把已经失活的「药物-ADA 免疫复合物」一起抓下来计入总浓度，造成相对抗独特型游离 LBA 高达 +34%（谷浓甚至 +80%）的系统正偏倚！",
-        "takeawayZh": "大分子单抗在 ADA 阳性与高可溶性靶点样本中，「游离活性药物（LBA）」与「总药物（抗 Fc LC-MS）」代表截然不同的生物学量纲——加标空白血清 QC 永远暴露不出这种差异，唯独真实患者样本交叉验证与 ISR 才能让真相浮出水面！"
+        "title": "实验 1 · 同一谷浓度能否对应不同药效？",
+        "instructionZh": "读中和开启时 W52 阳性组的谷浓度与降幅。取消中和活性，核对谷浓度并再次记录降幅。",
+        "takeawayZh": "这里的中和开关只改变效力映射。同浓度不同效应足以提醒审阅者核对分析物定义。",
+        "task": {
+          "id": "C115-E1",
+          "simulatorType": "ada_clearance_impact",
+          "startZh": "载入本案参数，确认加速倍数 2.8、起始周 8、耐受上限 8 µg/mL。",
+          "stepsZh": [
+            "读中和开启时 W52 阳性组的谷浓度与降幅。",
+            "取消中和活性，核对谷浓度并再次记录降幅。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起始谷浓度",
+              "value": 3.2,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "开启时降幅",
+              "value": 6.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "关闭时降幅",
+              "value": 21.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "指出两次浓度均为 3.20，降幅却相差 15 个百分点。",
+            "页面没有分别测出总药和游离活性药，不能据此求两者比例。"
+          ]
+        }
       },
       {
-        "title": "实验 2：调高检测耐受度至 50 µg/mL（酸解离预处理）观察免疫复合物识别与清除率校正",
-        "instructionZh": "将「ADA 检测耐受度」滑块右拉至 50 µg/mL（模拟引入验证过的酸解离预处理以打破药物-ADA 复合物干扰），观察假阴性警报解除，能够精准区分真正的高滴度 ADA 加速清除患者亚群，进而配合游离 LBA 重测清晰还原 E-R 曲线。",
-        "takeawayZh": "只有将 PK 检测形态（游离 vs 总药）、ADA 药物耐受度与 ISR 复现性放在同一个定量闭环里协同核验，才能彻底通过 ICH M10 与 FDA 免疫原性双审评！"
+        "title": "实验 2 · 检测耐受线与模型清除率",
+        "instructionZh": "记录 W12 阴性组谷浓度，用上限减去该浓度计算带符号余量。把上限改成 50 µg/mL，再算余量，核对报警变化。",
+        "takeawayZh": "报警依据参考谷值。阈值改变既不能重新估算清除率，也不能证明真实方法已通过验证。",
+        "task": {
+          "id": "C115-E2",
+          "simulatorType": "ada_clearance_impact",
+          "startZh": "载入本案参数，保留本案中和状态及其余参数，检测耐受上限为 8 µg/mL。",
+          "stepsZh": [
+            "记录 W12 阴性组谷浓度，用上限减去该浓度计算带符号余量。",
+            "把上限改成 50 µg/mL，再算余量，核对报警变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "参考浓度",
+              "value": 18.95,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "原余量",
+              "value": -10.95,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "新余量",
+              "value": 31.05,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "解释负号表示参考浓度超过假设耐受线。",
+            "确认报警消失时体内清除倍数仍是 2.8。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -270,8 +336,8 @@
         "issueId": "C115-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
-        "provenanceBasisZh": "直接依据 ICH M10（2022）第 6.2 节交叉验证与后 ICH M10 文献（Fjording et al., 2025, PMID 39506370）：跨实验室或跨平台交叉验证必须在合并临床数据前「前瞻性预设统计标准」，且须纳入真实受试者样本而非仅加标 QC！",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
+        "provenanceBasisZh": "本题参考 ICH M10 的交叉验证主题设计。偏倚幅度和实验室情境由教学案例设定。阅读 Fjording 等（2025，PMID 39506370）时，请区分文献讨论与本案假设。",
         "titleZh": "仅用 3 个浓度加标空白血清 QC 通过跨实验室交叉验证，一上真实患者样本竟然偏倚 +34%！",
         "titleEn": "Spiked-QC Cross-Validation Passed Within ±8%, Yet Incurred Patient Samples Showed +34% Bias!",
         "triggerContextZh": "Phase 3 启动前，CRO-A（LBA）与 CRO-B（LC-MS）曾做过一次「交叉验证」：仅互相检测了高/中/低 3 档空白人血清加标 QC，结果偏差仅 +6%（看起来完美过关！）。直到临近 BLA 申报才补测 30 份真实患者血浆，竟当场炸出 +34% 的系统偏倚！",
@@ -293,7 +359,7 @@
               "id": "OPT_A",
               "label": "前瞻签署交叉验证方案，除加标 QC 外纳入 ≥20–30 份含高/低靶点与 ADA+ 的真实患者样本，用 Bland-Altman 与 Deming 回归验证一致",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全契合 ICH M10 与现代生物分析共识（Tang et al., 2025, PMID 40021612）：只有真实患者样本才含有内源性可溶性靶点、ADA 及循环代谢物，前置检验可把 +34% 偏倚扼杀在摇篮里！"
+              "rationaleZh": "本题中，两类样本的干扰因素不同。仅看加标样本会漏掉案例中设定的 +34% 系统偏倚。延伸阅读可对照 Gu 等（2025，PMID 40021612）的交叉验证案例，区分两者的证据范围。"
             },
             {
               "id": "OPT_B",
@@ -311,13 +377,13 @@
         },
         "quantitativeDesignSpecZh": "前瞻交叉验证包含 ≥3 档加标 QC（各 n=6）+ ≥30 份真实患者样本（含高/低靶点及 ADA+ 亚群）；预设 Bland-Altman 平均偏倚与 95% 一致性界限及 Deming 回归斜率 95% CI 覆盖 1.0。",
         "crossFunctionalAlignmentZh": "生物分析、临床药理与统计三方在 Phase 3 首个分析批启动前联合会签《ICH M10 交叉验证放行报告》。",
-        "referenceAnchor": "ICH M10 (2022, G32); Fjording et al., 2025 (PMID 39506370); Tang et al., 2025 (PMID 40021612)"
+        "referenceAnchor": "ICH M10 (2022, G32); Fjording et al., 2025 (PMID 39506370); Gu et al., 2025 (PMID 40021612)"
       },
       {
         "issueId": "C115-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 审评实证研究（Taur et al., AAPS J 2023, PMID 36859483）对数百件含酰基葡糖醛酸代谢物申报案的系统调研：缺乏临床采血端低温/酸化处理是 ISR 惨败与母药虚高的头号元凶。",
         "titleZh": "联用小分子伴侣在 30 家医院未按冰浴酸化采血——如何抢救已测定的历史暴露数据？",
         "titleEn": "Unbuffered Blood Collection Across 30 Sites Triggered Acyl Glucuronide Hydrolysis — Salvaging Legacy Data",
@@ -365,7 +431,7 @@
         "issueId": "C115-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 ICH M10（2022）对实测样本再分析（ISR）取样比例与时间点分布的硬性规定，避免 CRO 偷懒专挑高浓度峰浓样本凑通过率。",
         "titleZh": "CRO 审计曝光 ISR 抽样只挑了 Cmax 高浓样本凑出 78% 通过率——竟刻意避开了 ADA 干扰最重的稳态谷浓！",
         "titleEn": "CRO Biased ISR Sampling Toward High-Cmax Samples Only — Hiding Severe Trough ADA Drift!",
@@ -412,7 +478,7 @@
         "issueId": "C115-ISS-4",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH M10（2022）长期冻存稳定性（Long-Term Stability, LTS）覆盖范围的硬核审计条款：备份管重测时若超过已验证的 24 个月冻存期限，整批重测结果将在 OSIS 核查中瞬间失效！",
         "titleZh": "抢救备份管重测前 1 周惊险预警：最早一批 Phase 3 入组患者的 -80°C 备份血浆距采血已满 26 个月，超出已验证的 24 个月稳定性！",
         "titleEn": "Earliest Phase 3 Backup Aliquots Hit 26 Months at -80°C — Exceeding Validated 24-Month Long-Term Stability!",
@@ -463,7 +529,7 @@
         "clinicalBurdenReducedZh": "以量化敏感性分析证明推荐剂量与 ADA 影响标签完全稳健，打消 FDA 对生物分析返工影响注册结论的顾虑",
         "dataInputsAndAssumptionsZh": "核心模型工具：Two-Compartment PopPK with Time-Varying ADA Clearance & Assay Platform Sensitivity Layer；关键输出：主数据集 vs 跨平台桥接数据集 CL/AUC_ss 差异（<6%）。",
         "ichM15CredibilityRiskZh": "极高监管影响（直接决定 BLA 临床药理数据采信与否），必须完整交付主分析与原数据敏感性双轨 VPC 及参数对照表。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -471,7 +537,7 @@
         "clinicalBurdenReducedZh": "从生物学本质解释跨平台偏倚来源（而非归咎于不可控随机实验室错误），极大增强 FDA 对科学根因的信任",
         "dataInputsAndAssumptionsZh": "核心模型工具：Joint Free/Total mAb QSS-TMDD & ADA Complex Model；关键输出：同时精准拟合 CRO-A 游离单抗与 CRO-B 总单抗（游离 + 靶点结合态 + ADA 复合物）的实测浓度。",
         "ichM15CredibilityRiskZh": "中高监管影响，可溶性靶点基线与给药后蓄积曲线须由独立 PD 生物标志物实测值校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -485,7 +551,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 3 PK samples were re-analyzed at CRO-A after failing ISR (54%) at CRO-B. Provide full OSIS-ready documentation demonstrating that backup re-analysis was conducted under a pre-specified CAPA protocol rather than selective 'testing into compliance,' and verify long-term frozen stability for all re-assayed samples.",
         "reviewerConcernZh": "FDA OCP 与 OSIS 审评团队高度警惕「挑选性重测」和「冻存超期重测」，要求核查重测决策的完整前瞻审批链路与稳定性覆盖。",
         "rebuttalStrategyZh": "呈递完整 OSIS 审计活页夹：① 100% 保留并呈报 CRO-B 原始全量数据与 54% ISR 失败调查报告（零删改）；② 展示在任何备份管解冻前即由 QA、生物分析与统计三方签发的前瞻性全量重测 CAPA 方案（覆盖全部 94% 未开封备份管，绝非挑选性重测）；③ 附上 CRO-A 30 个月（910 天）-80°C 长期稳定性延展报告（完整覆盖最长 812 天储存期）及 91.4% 达标新 ISR 报告！",
@@ -493,7 +559,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Explain the +34% systematic bias between your Phase 1/2 LBA and Phase 3 LC-MS assays under ICH M10 Section 6.2 and clarify which assay represents the pharmacologically active moiety driving clinical efficacy.",
         "reviewerConcernZh": "EMA 核查跨平台偏倚的科学合理性，确认驱动剂量选择的 E-R 暴露量纲究竟是游离活性单抗还是总单抗。",
         "rebuttalStrategyZh": "依据 ICH M10 交叉验证原则提交 Bland-Altman 偏倚图、Deming 回归及游离/总药联立 TMDD 模型，证明：① 抗独特型 LBA 特异性识别双臂未结合游离活性单抗（直接驱动靶点中和与临床疗效），而抗 Fc LC-MS 同时捕获已失活的靶点/ADA 复合物，故在谷浓区系统偏高 +34%；② 通过备份重测已将 Phase 1–3 全生命周期统一到高相关性的游离活性单抗 LBA 口径，彻底消除跨期混拼。",
@@ -510,7 +576,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "MAB-115-BIO-CAPA: ICH M10 Forensic Backup Re-Assay (CRO-A Free LBA), LBA/LC-MS Deming Bridge & OLE Acidified Acyl Glucuronide Stabilization Study",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "在 8–10 周内通过未开封备份样本合规重测彻底化解 Phase 3 ISR 失败与跨平台 +34% 偏倚，并以双管酸化桥接封顶联合用药小分子酰基葡糖醛酸逆转化误差，确保 BLA 零诚信瑕疵通过 FDA OSIS/OCP 双审评。",
       "designSummaryZh": "三线并行挽救工程：① 3 天完成 CRO-A 30 个月 LTS 延展验证后，按前瞻 CAPA 方案在 8 周内重测 94% 未冻融 Phase 3 备份血浆（游离 LBA）并执行全谱新 ISR；② 在 30 例涵盖高/低靶点与 ADA+/- 样本上完成 LBA vs LC-MS Bland-Altman/Deming 回归及联立 TMDD 拟合；③ 在开放标签扩展期（OLE）采集 36 例患者双管对照（冰浴 pH 4.5 酸化 vs 历史非酸化）量化酰基葡糖醛酸逆转化边界。",
       "cohortsAndSampleSizeZh": "备份重测覆盖 4,512 份 Phase 3 样本（占总样 94%，涵盖全部关键 E-R 与 ADA 节点）；新 ISR 按 ICH M10 抽检 N = 276 份（峰浓与消除/ADA+ 谷浓均衡）；OLE 酸化桥接 N = 36 例稳态患者。",
@@ -540,18 +606,18 @@
     },
     {
       "id": "CIT-C115-3",
-      "title": "Fjording MS, et al. Cross-validation of bioanalytical methods under ICH M10: statistical perspectives and practical implementation. Bioanalysis / AAPS. 2025",
+      "title": "Fjording MS, Goodman J, Briscoe C. Cross-validation of pharmacokinetic assays post-ICH M10 is not a pass/fail criterion. Bioanalysis. 2025;17(1):1-5",
       "sourceType": "PEER_REVIEWED",
-      "publisher": "PubMed Indexed Peer-Reviewed",
+      "publisher": "Bioanalysis",
       "year": 2025,
       "identifier": "PMID 39506370",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39506370/"
     },
     {
       "id": "CIT-C115-4",
-      "title": "Tang Y, et al. Practical statistical framework (Bland-Altman, Deming regression, and ISR integration) for bioanalytical cross-validation post-ICH M10. 2025",
+      "title": "Gu M, Gehman A, Nifong B, et al. From Guidelines to Implementation: A Case Study on Applying ICH M10 for Bioanalytical Assay Cross-Validation. AAPS J. 2025;27(2):54",
       "sourceType": "PEER_REVIEWED",
-      "publisher": "PubMed Indexed Peer-Reviewed",
+      "publisher": "The AAPS Journal",
       "year": 2025,
       "identifier": "PMID 40021612",
       "url": "https://pubmed.ncbi.nlm.nih.gov/40021612/"

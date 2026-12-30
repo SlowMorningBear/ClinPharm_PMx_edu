@@ -1,5 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
+import { PrecisionSlider as SliderRow } from './PrecisionSlider';
 import {
   Bar,
   BarChart,
@@ -21,34 +23,7 @@ import {
   type McpTrueShape,
 } from '@web/engine/pkpdEngine';
 
-const SliderRow: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit?: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit = '', onChange }) => (
-  <label className="block space-y-1">
-    <div className="flex items-center justify-between text-xs">
-      <span className="font-medium text-slate-700">{label}</span>
-      <span className="font-mono font-semibold text-pharma-700">
-        {value}
-        {unit}
-      </span>
-    </div>
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={step}
-      value={value}
-      onChange={(e) => onChange(Number(e.target.value))}
-      className="h-1.5 w-full cursor-pointer accent-pharma-600"
-    />
-  </label>
-);
+
 
 // ============================================================================
 // 33. Phase 2 MCP-Mod Dose-Finding Simulator (Bretz 2005 / FDA Fit-for-Purpose)
@@ -80,10 +55,10 @@ export const McpModDoseFindingSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
-            MCP-Mod 候选模型与试验参数（FDA Fit-for-Purpose）
+            MCP-Mod 设计情景与候选模型
           </div>
           <div className="space-y-1">
-            <div className="text-xs font-medium text-slate-700">真实底层剂量-效应形态（未知真值）</div>
+            <div className="text-xs font-medium text-slate-700">假设的剂量反应形状</div>
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
@@ -107,66 +82,72 @@ export const McpModDoseFindingSimulator: React.FC = () => {
               ))}
             </div>
           </div>
-          <SliderRow label="真实最大效应 Emax" value={emaxEffect} min={6} max={30} step={1} unit=" pts" onChange={setEmaxEffect} />
-          <SliderRow label="真实半数有效剂量 ED50" value={ed50} min={10} max={150} step={5} unit=" mg" onChange={setEd50} />
-          <SliderRow label="每剂量臂样本量 N (5 臂)" value={nPerArm} min={25} max={120} step={5} unit=" 例" onChange={setNPerArm} />
-          <SliderRow label="终点残差标准差 σ" value={residualSd} min={12} max={35} step={1} unit=" pts" onChange={setResidualSd} />
-          <SliderRow label="临床相关阈值 Δ (MED)" value={targetDelta} min={6} max={20} step={1} unit=" pts" onChange={setTargetDelta} />
+          <SliderRow label="效应尺度" value={emaxEffect} {...sliderDomains.mcp_mod_dose_finding.emaxEffect} onChange={setEmaxEffect} />
+          {(trueShape === 'EMAX' || trueShape === 'SIGMOID_EMAX') && (
+            <SliderRow label="设定 ED50" value={ed50} {...sliderDomains.mcp_mod_dose_finding.ed50} onChange={setEd50} />
+          )}
+          <SliderRow label="每剂量臂样本量 N (5 臂)" value={nPerArm} {...sliderDomains.mcp_mod_dose_finding.nPerArm} onChange={setNPerArm} />
+          <SliderRow label="终点残差标准差 σ" value={residualSd} {...sliderDomains.mcp_mod_dose_finding.residualSd} onChange={setResidualSd} />
+          <SliderRow label="临床相关阈值 Δ (MED)" value={targetDelta} {...sliderDomains.mcp_mod_dose_finding.targetDelta} onChange={setTargetDelta} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
+          <p className="rounded-xl bg-sky-50 p-3 text-xs leading-relaxed text-sky-950">
+            根据 0、10、30、100、300 mg 五臂的假设均值计算理论信号。
+            两条参考线仅用于演示，未按试验设计校准。本页没有使用样本观测，不能确认 PoC、计算把握度或执行样本量重估。
+          </p>
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className={`rounded-xl border p-3 ${res.pocConfirmed ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
-              <div className="text-[11px] font-medium text-slate-600">MCP 最大对比 t 值</div>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[11px] font-medium text-slate-600">最大对比信号</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.maxMcpTStat}</div>
-              <div className="text-[10px] text-slate-500">阈值 ≥ {res.criticalValue}</div>
+              <div className="text-[10px] text-slate-500">参考线 {res.contrastReference} · {res.reachesReference ? '达到' : '未达'}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">传统 Dunnett 两两 t 值</div>
+              <div className="text-[11px] font-medium text-slate-600">最大成对信号</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.maxPairwiseTStat}</div>
-              <div className="text-[10px] text-slate-500">阈值 ≥ {res.pairwiseCriticalValue}</div>
+              <div className="text-[10px] text-slate-500">参考线 {res.pairwiseReference.toFixed(2)}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">优胜候选模型</div>
+              <div className="text-[11px] font-medium text-slate-600">信号最高的候选</div>
               <div className="mt-1 text-xs font-bold text-pharma-700">{res.winningCandidate}</div>
-              <div className="text-[10px] text-slate-500">Bretz 2005 最优对比</div>
+              <div className="text-[10px] text-slate-500">按未舍入信号比较</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">模型平均 MED 估计</div>
+              <div className="text-[11px] font-medium text-slate-600">网格 MED</div>
               <div className="mt-1 font-mono text-lg font-bold text-pharma-700">
-                {res.estimatedMed_mg ? `${res.estimatedMed_mg} mg` : '未达标'}
+                {res.estimatedMed_mg ? `${res.estimatedMed_mg} mg` : res.reachesReference ? '网格内无解' : '未搜索'}
               </div>
-              <div className="text-[10px] text-slate-500">连续剂量插值</div>
+              <div className="text-[10px] text-slate-500">2–300 mg，步长 2 mg</div>
             </div>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-[11px] font-semibold text-slate-600">真实曲线 vs MCP-Mod 模型平均拟合</div>
+              <div className="mb-1 text-[11px] font-semibold text-slate-600">设定曲线与演示拟合</div>
               <ResponsiveContainer width="100%" height="90%">
                 <LineChart data={res.doseCurve}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="dose_mg" tick={{ fontSize: 10 }} unit="mg" />
+                  <XAxis type="number" domain={[0, 300]} dataKey="dose_mg" tick={{ fontSize: 10 }} unit="mg" />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 10 }} />
                   <ReferenceLine y={targetDelta} stroke="#d97706" strokeDasharray="4 4" label={{ value: 'MED Δ', fontSize: 10, fill: '#b45309' }} />
-                  <Line type="monotone" dataKey="trueResponse" name="真实均值" stroke="#0f172a" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="modelAvgPred" name="模型平均预测" stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" dot={false} />
+                  <Line type="monotone" dataKey="trueResponse" name="设定均值" stroke="#0f172a" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="modelAvgPred" name={res.reachesReference ? '模型平均预测' : '单一候选'} stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
 
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-[11px] font-semibold text-slate-600">4 大候选模型对比 t 统计量（红线 = 2.18）</div>
+              <div className="mb-1 text-[11px] font-semibold text-slate-600">四种候选形状的理论信号（参考线 {res.contrastReference}）</div>
               <ResponsiveContainer width="100%" height="90%">
                 <BarChart data={res.candidateStats} layout="vertical" margin={{ left: 12 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis type="number" tick={{ fontSize: 10 }} />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 9 }} width={105} />
                   <Tooltip />
-                  <ReferenceLine x={res.criticalValue} stroke="#dc2626" strokeDasharray="3 3" />
-                  <Bar dataKey="tStat" name="MCP t 值" fill="#0369a1" radius={[0, 4, 4, 0]} />
+                  <ReferenceLine x={res.contrastReference} stroke="#dc2626" strokeDasharray="3 3" />
+                  <Bar dataKey="tStat" name="对比信号" fill="#0369a1" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -174,6 +155,7 @@ export const McpModDoseFindingSimulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
             {res.verdictZh}
+            <p className="mt-1">入选候选的启发式权重按 exp(0.85 × ΔT) 归一化，ΔT 为候选信号减最高信号。这里未计算 AIC。</p>
           </div>
         </div>
       </div>
@@ -211,10 +193,10 @@ export const NeonatalOntogenySimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             Rhodin 2009 肾脏 + CYP3A4 成熟度定标
           </div>
-          <SliderRow label="胎龄+日龄 PMA (40=足月)" value={pmaWk} min={26} max={92} step={1} unit=" wk" onChange={setPmaWk} />
-          <SliderRow label="新生儿/婴幼儿体重 WT" value={weightKg} min={0.8} max={12} step={0.1} unit=" kg" onChange={setWeightKg} />
-          <SliderRow label="肾脏清除占比 f_renal" value={fRenal} min={0} max={1} step={0.05} onChange={setFRenal} />
-          <SliderRow label="拟定单次剂量" value={doseMgKg} min={5} max={40} step={1} unit=" mg/kg" onChange={setDoseMgKg} />
+          <SliderRow label="胎龄+日龄 PMA (40=足月)" value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
+          <SliderRow label="新生儿/婴幼儿体重 WT" value={weightKg} {...sliderDomains.neonatal_ontogeny_pbpk.weightKg} onChange={setWeightKg} />
+          <SliderRow label="肾脏清除占比 f_renal" value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
+          <SliderRow label="拟定单次剂量" value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">给药间隔 τ</div>
             <div className="grid grid-cols-4 gap-1.5">
@@ -245,15 +227,15 @@ export const NeonatalOntogenySimulator: React.FC = () => {
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">朴素 WT^0.75 高估倍率</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.naiveOverpredictionFold}×</div>
-              <div className="text-[10px] text-slate-500">忽视成熟度将过量给药</div>
+              <div className="text-[10px] text-slate-500">与含成熟度的模型对照</div>
             </div>
-            <div className={`rounded-xl border p-3 ${res.exposureRatioVsAdult >= 0.8 && res.exposureRatioVsAdult <= 1.25 ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
+            <div className={`rounded-xl border p-3 ${res.withinTeachingWindow ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
               <div className="text-[11px] font-medium text-slate-600">相对成人 AUC24 比值</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.exposureRatioVsAdult}×</div>
               <div className="text-[10px] text-slate-500">{res.predictedAuc24_mgHrL} vs {res.adultTargetAuc24_mgHrL}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">推荐等暴露剂量</div>
+              <div className="text-[11px] font-medium text-slate-600">等暴露反算值</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-700">{res.recommendedDose_mgKg} mg/kg</div>
               <div className="text-[10px] text-slate-500">匹配 Q{intervalHr}H</div>
             </div>
@@ -320,11 +302,11 @@ export const VaccinePersistenceSimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             双指数抗体衰减 + Khoury 2021 CoP 保护模型
           </div>
-          <SliderRow label="初免峰值滴度 (相对康复者)" value={peakTiter} min={0.5} max={8} step={0.1} unit="×" onChange={setPeakTiter} />
-          <SliderRow label="长寿浆细胞比例 f_LLPC" value={llpcFrac} min={0.05} max={0.45} step={0.01} onChange={setLlpcFrac} />
-          <SliderRow label="短寿浆母细胞半衰期 t1/2" value={slpcT12} min={25} max={90} step={5} unit=" d" onChange={setSlpcT12} />
-          <SliderRow label="长寿浆细胞半衰期 t1/2" value={llpcT12} min={365} max={1800} step={30} unit=" d" onChange={setLlpcT12} />
-          <SliderRow label="变异株中和逃逸折损" value={variantDrop} min={1} max={12} step={0.5} unit="×" onChange={setVariantDrop} />
+          <SliderRow label="初免峰值滴度 (相对康复者)" value={peakTiter} {...sliderDomains.vaccine_immune_persistence.peakTiter} onChange={setPeakTiter} />
+          <SliderRow label="长寿浆细胞比例 f_LLPC" value={llpcFrac} {...sliderDomains.vaccine_immune_persistence.llpcFrac} onChange={setLlpcFrac} />
+          <SliderRow label="短寿浆母细胞半衰期 t1/2" value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
+          <SliderRow label="长寿浆细胞半衰期 t1/2" value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
+          <SliderRow label="变异株中和逃逸折损" value={variantDrop} {...sliderDomains.vaccine_immune_persistence.variantDrop} onChange={setVariantDrop} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">加强针接种时机</div>
             <div className="grid grid-cols-5 gap-1">
@@ -428,11 +410,11 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             经口吸入 OIP 肺部区域 PBBM & 活性炭阻断
           </div>
-          <SliderRow label="空气动力学粒径 MMAD" value={mmad} min={1.5} max={6.0} step={0.1} unit=" µm" onChange={setMmad} />
-          <SliderRow label="吸气峰流速 PIFR" value={pifr} min={30} max={90} step={5} unit=" L/min" onChange={setPifr} />
-          <SliderRow label="肺液溶出速率 k_diss" value={kDiss} min={0.08} max={2.5} step={0.05} unit=" /hr" onChange={setKDiss} />
-          <SliderRow label="中央气道纤毛清除 k_MCC" value={kMcc} min={0.15} max={0.8} step={0.05} unit=" /hr" onChange={setKMcc} />
-          <SliderRow label="吞咽胃肠口服生物利用度 F_oral" value={oralF} min={1} max={40} step={1} unit="%" onChange={setOralF} />
+          <SliderRow label="空气动力学粒径 MMAD" value={mmad} {...sliderDomains.pulmonary_oip_pbbm.mmad} onChange={setMmad} />
+          <SliderRow label="吸气峰流速 PIFR" value={pifr} {...sliderDomains.pulmonary_oip_pbbm.pifr} onChange={setPifr} />
+          <SliderRow label="肺液溶出速率 k_diss" value={kDiss} {...sliderDomains.pulmonary_oip_pbbm.kDiss} onChange={setKDiss} />
+          <SliderRow label="中央气道纤毛清除 k_MCC" value={kMcc} {...sliderDomains.pulmonary_oip_pbbm.kMcc} onChange={setKMcc} />
+          <SliderRow label="吞咽胃肠口服生物利用度 F_oral" value={oralF} {...sliderDomains.pulmonary_oip_pbbm.oralF} onChange={setOralF} />
           <button
             onClick={() => setCharcoalBlock((v) => !v)}
             className={`w-full rounded-lg px-3 py-2 text-xs font-bold transition ${

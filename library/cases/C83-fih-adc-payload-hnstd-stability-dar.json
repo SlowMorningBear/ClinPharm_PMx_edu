@@ -142,14 +142,86 @@
     "simulatorTitleZh": "ADC 三分析物耦合 PK（完整 ADC / 总抗体 / 游离载荷）与连接子脱偶联模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直观验证「血浆连接子脱偶联速率 k_dec」飙升如何单独拉爆游离载荷毒性！",
-        "instructionZh": "将「血浆接头脱偶联速率 k_dec」滑块从 0.020 /day（类似食蟹猴血浆稳定性）大幅拖高至 0.055 /day（模拟 ADC-833 体外人血浆 2.5× 脱偶联加速）：紧盯右侧折线图中「Total Antibody（灰虚线）」几乎原地不动，而「Intact ADC（蓝实线）」加速下沉、红实线「Free Payload（右轴 ng/mL）」大幅飙升且直接推高「模型 G≥3 中性粒减少」卡片！",
-        "takeawayZh": "只测总抗体（Total Ab）根本看不见血浆脱偶联！只有同步监测完整 ADC 与游离载荷，才能第一时间捕捉连接子不稳定导致的游离毒素暴增与形成速率受限（Formation-Rate Limited）长拖尾。"
+        "title": "实验 1 · 峰值和面积的变化是否相同？",
+        "instructionZh": "从 Free Payload 卡记录预设峰值与 C3 AUC。另一份摘要的峰值为 0.522 ng/mL、面积 3.13 ng·d/mL。用新值除以对应预设值，比较两个比。",
+        "takeawayZh": "峰值描述局部极值，面积包含持续时间。摘要没有识别脱偶联速率的独立证据。",
+        "task": {
+          "id": "C83-E1",
+          "simulatorType": "adc_multianalyte",
+          "startZh": "载入本案参数，只核对 C83 的预设输出，另给一份假想脱偶联情景摘要。",
+          "stepsZh": [
+            "从 Free Payload 卡记录预设峰值与 C3 AUC。",
+            "另一份摘要的峰值为 0.522 ng/mL、面积 3.13 ng·d/mL。用新值除以对应预设值，比较两个比。"
+          ],
+          "checks": [
+            {
+              "labelZh": "预设峰值",
+              "value": 0.422,
+              "tolerance": 0.0005,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "预设面积",
+              "value": 2.78,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "峰值比",
+              "value": 1.237,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "面积比",
+              "value": 1.126,
+              "tolerance": 0.0005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "指出两个比例的分母对应不同量。",
+            "仅凭峰值比大于面积比不能定位究竟是释放还是清除改变。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动验证游离载荷的 CYP3A4 DDI 与肾/肝功能清除受阻叠加效应",
-        "instructionZh": "点击「预设：Enhertu + 强 CYP3A (+22%)」再尝试将「CYP3A/OATP DDI 载荷暴露倍数」拉高至 1.8×（模拟强 CYP3A4 抑制剂阻断游离 MMAE 代谢）或调低「肾功能载荷清除保留比例」至 0.65：观察 Intact ADC Cmax 纹丝不动，而 Free Payload AUC 与 3 级粒缺/安全性风险显著爬升。",
-        "takeawayZh": "ADC 的大分子抗体主体不经 CYP3A4 代谢，但游离小分子载荷（如 MMAE）高度依赖 CYP3A4 与肝胆/肾脏清除——这正是 FDA 2024 ADC 指南要求从 FIH 起即把游离载荷纳入核心 E-R 监测的机理根源！"
+        "title": "实验 2 · 两项清除假设如何叠加？",
+        "instructionZh": "先把 DDI 倍数调至 1.5，记录 C3 AUC。保留该倍数，将相对清除调到 0.75，读新面积。手算 1.5/0.75 的近似相对暴露。",
+        "takeawayZh": "模型对清除率采用乘除关系。固定观察窗与数值舍入会带来小差异，界面没有独立肝损分级。",
+        "task": {
+          "id": "C83-E2",
+          "simulatorType": "adc_multianalyte",
+          "startZh": "载入本案参数，恢复 DDI 1、相对清除 1。仅作模型系数核算。",
+          "stepsZh": [
+            "先把 DDI 倍数调至 1.5，记录 C3 AUC。",
+            "保留该倍数，将相对清除调到 0.75，读新面积。手算 1.5/0.75 的近似相对暴露。"
+          ],
+          "checks": [
+            {
+              "labelZh": "单因素面积",
+              "value": 4.18,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "双因素面积",
+              "value": 5.57,
+              "tolerance": 0.005,
+              "unit": "ng·d/mL"
+            },
+            {
+              "labelZh": "近似相对暴露",
+              "value": 2.0,
+              "tolerance": 0.005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "区分两项参数一个在分子、一个在分母。",
+            "说明该近似只用于与原始面积 2.78 比较。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -262,7 +334,7 @@
         "issueId": "C83-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Kaur et al. 2013 ADC 生物分析综述（PMID 23330562）及 FDA 2024 ADC 最终指南对离体连接子裂解假象的警示。",
         "titleZh": "临床中心常温静置采血管 2 小时导致离体连接子裂解，制造游离 MMAE 暴涨 4 倍假警报！",
         "titleEn": "Room-Temperature Blood Processing Causes Ex Vivo Linker Cleavage & False Free-MMAE Spike",
@@ -310,7 +382,7 @@
         "issueId": "C83-ISS-2",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Adcetris（BLA 125388, P56）真实审评与说明书体重封顶（≥100 kg 封顶 180 mg）先例。",
         "titleZh": "高体重患者（115–135 kg）按 mg/kg 线性给药导致完整 ADC 与游离 MMAE 暴露超标触发重度粒缺",
         "titleEn": "Linear mg/kg Dosing in Obese Patients (>=100 kg) Causes Over-Exposure & Severe Neutropenia",
@@ -358,7 +430,7 @@
         "issueId": "C83-ISS-3",
         "stage": "Phase 1b / 2",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2024 ADC 临床药理最终指南及 Adcetris（MMAE CYP3A4 DDI 与中重度肝损暴露翻倍）真实监管机制。",
         "titleZh": "合并强效 CYP3A4 抑制剂（酮康唑/伏立康唑）或中度肝损令游离 MMAE 暴露翻倍而完整 ADC 毫无变化",
         "titleEn": "Strong CYP3A4 Inhibitor or Moderate Hepatic Impairment Doubles Free MMAE Despite Unchanged Intact ADC",
@@ -458,7 +530,7 @@
         "clinicalBurdenReducedZh": "避免 0.50 mg/kg 盲目起步触发 Clinical Hold，也避免因过度恐慌退回 CMC 延误 18 个月",
         "dataInputsAndAssumptionsZh": "核心工具：三分析物（Intact ADC / Total Ab / Free MMAE）串联脱偶联 ODE 模型；输入：食蟹猴 3 项实测 PK、体外人/猴 k_dec 及载荷人清除率预测。",
         "ichM15CredibilityRiskZh": "属高监管影响安全定标模型，须提交 k_dec 2–3× 敏感性区间并在 Cohort 1 实时复核。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -466,7 +538,7 @@
         "clinicalBurdenReducedZh": "以建模直接确立 180 mg 封顶规则（对标 Adcetris），免除高体重独立爬坡并降低 4 级粒缺",
         "dataInputsAndAssumptionsZh": "核心工具：三分析物同步 PopPK 体重协变量模型；输出全谱体重（50–140 kg）暴露百分位分布。",
         "ichM15CredibilityRiskZh": "属高标签影响模型，直接支撑说明书剂量封顶条文，须执行全面 VPC 与协变量自助法校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -480,7 +552,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your ex vivo plasma stability data indicate a 2.5-fold higher deconjugation rate in human versus cynomolgus plasma. Provide quantitative justification for your 0.15 mg/kg starting dose, confirm validation of your unconjugated MMAE assay including ex vivo cleavage prevention, and describe your DAR tracking plan.",
         "reviewerConcernZh": "FDA OCP 与药理毒理审评员高度警觉人血浆连接子失稳导致首剂游离载荷超预期以及离体裂解污染检测结果。",
         "rebuttalStrategyZh": "呈递三分析物耦合模拟证实：即使人 k_dec 达 0.055/day（2.5× 猴），0.15 mg/kg 起步时预测人游离 MMAE AUC 仍较食蟹猴 HNSTD 游离暴露低 >12 倍；同步提交全血冰浴 15 分钟离心+酸化冷冻防离体裂解验证报告（室温 vs 冰浴偏倚控制 <10%）及探索性亲和捕获 MS 平均 DAR 追踪计划。",

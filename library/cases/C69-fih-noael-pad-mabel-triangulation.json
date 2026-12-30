@@ -142,14 +142,86 @@
     "simulatorTitleZh": "FIH 起始剂量三角互证模拟器（FDA 2005 NOAEL/HED / ICH S9 / EMA MABEL）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 IMX-109 场景——亲眼见证 4× 人/猴亲和力敏化如何令 MABEL 比 NOAEL MRSD 低数十倍",
-        "instructionZh": "选择「非肿瘤小分子」与「食蟹猴 (Km=12)」，设置 NOAEL = 10 mg/kg、安全系数 SF = 10×、人源体外 MABEL EC20 = 2.0 nM、人/动物靶点亲和力敏化比 = 4.0×、预测人清除率 CL = 12 L/hr、分子量 MW = 500 Da。对比顶部卡片中的「NOAEL MRSD」与「药理 MABEL (EC20)」及底部推荐规则，并查看柱状图中四种起始剂量方法的悬殊落差。",
-        "takeawayZh": "即便 28 天食蟹猴 NOAEL 高达 10 mg/kg（HED = 194.6 mg、默认 MRSD = 19.4 mg），一旦人靶点亲和力高 4 倍且全血 EC20 低至 2 nM，MABEL 即刻成为主导 FIH 安全底线的「一票否决项」！绝不能机械照搬 NOAEL/10！"
+        "title": "实验 1 · 把两张卡片还原为同一单位",
+        "instructionZh": "载入本案参数。保留非肿瘤小分子、食蟹猴 10 mg/kg、SF 10、敏化比 4 和 MW 480 Da。用 10 × 12 ÷ 37 × 60 核对 HED。用未舍入值除以 SF，对照 MRSD / ICH S9 的左值。另算 EC20 2 nM ÷ 4 × 480 ÷ 10⁶，再乘 CL 12 L/h 和 24 h，对照「药理 MABEL」。",
+        "takeawayZh": "量纲相同不表示证据可互换。亲和力和清除率的假设都能改变药理量，工具没有验证靶点反应。",
+        "task": {
+          "id": "C69-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留非肿瘤小分子、食蟹猴 10 mg/kg、SF 10、敏化比 4 和 MW 480 Da。",
+          "stepsZh": [
+            "用 10 × 12 ÷ 37 × 60 核对 HED。用未舍入值除以 SF，对照 MRSD / ICH S9 的左值。",
+            "另算 EC20 2 nM ÷ 4 × 480 ÷ 10⁶，再乘 CL 12 L/h 和 24 h，对照「药理 MABEL」。"
+          ],
+          "checks": [
+            {
+              "labelZh": "60 kg 的 HED",
+              "value": 194.59,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "MRSD 左值",
+              "value": 19.459,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "EC20 药理量",
+              "value": 0.06912,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "解释为什么 nM 乘以分子量后要除以 10⁶ 才是 mg/L。",
+            "举出两种量的不同来源。前者按体表面积换算毒理输入，后者假定目标浓度与清除率。"
+          ]
+        }
       },
       {
-        "title": "实验 2：压力测试高风险激动生物药模式与 FDA 2005 安全系数 SF 上调对起始剂量的联动影响",
-        "instructionZh": "将人/动物亲和力敏化比从 1.0× 逐步拖到 10.0×，再尝试把 FDA 2005 安全系数 SF 从 10× 上调至 50×，或切换至「高风险激动生物药」并调高 MW 至 150000 Da、降低 CL 至 0.15 L/hr，观察 MRSD/MABEL 倍率如何从安全区跃升为严重倒挂报警。",
-        "takeawayZh": "FDA 2005 明确指出 SF=10 仅是基线而非铁律；当存在种属敏化、陡峭激动曲线或长半衰期生物药时，必须通过三角互证选取最保守值（min{MRSD, PAD, MABEL}）并叠加哨兵给药。"
+        "title": "实验 2 · 两种保守假设会互相抵消吗？",
+        "instructionZh": "载入本案参数。沿用 IMX-109 参数，先保留 SF 10 和 EC20 2 nM。把「人/动物靶点亲和力敏化比」依次调到 1 和 10，记录两次 MABEL。保持敏化比 10，将 SF 改为 50。再读 MRSD 左值和 MABEL，比较两者变化方向。",
+        "takeawayZh": "若两种假设同时变化，只看 MRSD/MABEL 的比值会混淆分子与分母。比值缩小不能证明生物学风险下降。",
+        "task": {
+          "id": "C69-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。沿用 IMX-109 参数，先保留 SF 10 和 EC20 2 nM。",
+          "stepsZh": [
+            "把「人/动物靶点亲和力敏化比」依次调到 1 和 10，记录两次 MABEL。",
+            "保持敏化比 10，将 SF 改为 50。再读 MRSD 左值和 MABEL，比较两者变化方向。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 1、SF 10 的 MABEL",
+              "value": 0.27648,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 10、SF 10 的 MABEL",
+              "value": 0.027648,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 50 的 MRSD",
+              "value": 3.892,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 50 的 MABEL",
+              "value": 0.027648,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "确认敏化比提高十倍使药理量降为十分之一。",
+            "SF 提高五倍只将 MRSD 降为五分之一。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -184,7 +256,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "IMX-109 FDA 2005 食蟹猴 NOAEL=10 mg/kg vs 药理 PAD/MABEL 定标",
-      "targetHintZh": "对比非肿瘤小分子 NOAEL MRSD 与 EC20=2 nM 药理起点，识别 10× 安全系数边界。",
+      "targetHintZh": "比较体表面积换算与 EC20 药理情景。安全系数、敏化比在两个公式中的作用不同，结果只用于课堂核算。",
       "params": {
         "modalityMode": "NON_ONC_SMALL_MOL",
         "toxSpecies": "CYNO",
@@ -312,7 +384,7 @@
         "issueId": "C69-ISS-2",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 EMA 2017 FIH 指南与 TGN1412 教训总结出的哨兵给药与免疫生物标志物实时门控原则（PMID 19896825; PMID 29451320）。",
         "titleZh": "体外全血 EC20 与纯化 PBMC 测定相差 8 倍，应以哪个体系锚定 MABEL？",
         "titleEn": "8-Fold Discrepancy Between Human Whole Blood vs Purified PBMC EC20 for MABEL",
@@ -460,7 +532,7 @@
         "clinicalBurdenReducedZh": "一次通过 FDA IND 与 EMA CTA 双重审评，杜绝因起始剂量偏高触发 Clinical Hold 损失 9–12 个月",
         "dataInputsAndAssumptionsZh": "核心模型工具：Mechanistic Receptor Occupancy & Cytokine MABEL Translator；输入：食蟹猴 28 天 GLP TK 游离暴露、人/猴全血 EC20/EC50（nM unbound）、预测人 CL/F 与 fu。",
         "ichM15CredibilityRiskZh": "高安全影响决策模型，须对人源全血供体变异、fu 测定误差及预测 CL 2 倍不确定性提交完整敏感性龙卷风图。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -482,7 +554,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your proposed 0.5 mg starting dose is 38-fold below the FDA 2005 NOAEL-based MRSD (19.4 mg), yet you request 3-fold escalation steps across early cohorts. Provide quantitative justification for both the MABEL starting dose and the safety of 3-fold steps.",
         "reviewerConcernZh": "FDA 审评员既核查为何偏离经典 NOAEL/10，又严审 3× 加速递增是否会一步跨过陡峭药理窗口。",
         "rebuttalStrategyZh": "呈递双轴定量证据：① 展示人全血 EC20（2.0 nM）与 4× 亲和力敏化证明 19.4 mg 将直接超过 EC80；② 模拟证明即使人 CL 较预测低 2 倍，0.5 → 1.5 → 4.5 mg 三步内预测暴露仍远低于食蟹猴 NOAEL 游离暴露 10 倍以上，且每步均受 1+1 哨兵与实时 PK/IL-6 门控保护，一旦达到 EC20 或任一受试者细胞因子升高即自动收窄至 ≤1.5–2×。",
@@ -490,7 +562,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Per the 2017 EMA FIH Guideline, justify why purified human PBMC EC20 (0.25 nM) was not used as the absolute MABEL floor instead of whole-blood unbound EC20 (2.0 nM), and specify your hard pharmacokinetic exposure stopping cap.",
         "reviewerConcernZh": "EMA 极其重视最敏感体外体系选择理由与方案硬编码的 GLP 暴露封顶停药红线。",
         "rebuttalStrategyZh": "详述无血清纯化 PBMC 缺乏生理血浆蛋白结合与中性粒细胞/红细胞微环境且实测孔板游离校准后与全血差异缩小至 <2.5 倍；并明确将硬暴露上限锁定在「队列均值游离 AUC 不得超过食蟹猴 28 天 GLP NOAEL 游离 AUC（且任何个体 Cmax_u 不超过 NOAEL Cmax_u）」，同时写明全体队列执行 48 小时 1+1 哨兵给药。",

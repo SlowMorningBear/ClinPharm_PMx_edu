@@ -135,14 +135,74 @@
     "simulatorTitleZh": "口服变构 TYK2 抑制剂靶通路覆盖（Time > IC50/IC90）与脱靶 JAK1/2 选择性安全窗模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比 6 mg QD 与 12 mg QD 在靶点（TYK2）饱和平台 vs 脱靶（JAK1/2）陡坡上的不对称跃升",
-        "instructionZh": "先在 6 mg QD 下观察靶通路占有/抑制率稳稳超过 80%（进入 Emax 平缓平台）；再将剂量翻倍至 12 mg QD，观察目标通路仅微升几个百分点，而高 IC50 脱靶通路覆盖度却因爬上曲线陡坡而成倍飙升！",
-        "takeawayZh": "这就是激酶选择性窗口的黄金几何法则：当靶点已达 80%–85% 饱和时，剂量翻倍对疗效只是锦上添花（+5%），对脱靶毒性却是雪崩式跨越！"
+        "title": "实验 1 · 两条饱和曲线能否共用一个斜率？",
+        "instructionZh": "用 100x/(K+x) 表示虚构响应，令主曲线 K=1，旁路 K=12。分别计算 x=6、12 的响应。对每条曲线用未舍入的高点减低点，比较百分点增量。",
+        "takeawayZh": "位置相对 K 的差异会改变边际增益。这里的 6 和 12 是抽象输入，不是剂量，不能映射到实际选择性。",
+        "task": {
+          "id": "C41-E1",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，本案控件是共价占有模型，没有独立 TYK2 与 JAK 曲线。以下只做无量纲手算。",
+          "stepsZh": [
+            "用 100x/(K+x) 表示虚构响应，令主曲线 K=1，旁路 K=12。分别计算 x=6、12 的响应。",
+            "对每条曲线用未舍入的高点减低点，比较百分点增量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "主曲线增量",
+              "value": 6.59,
+              "tolerance": 0.005,
+              "unit": "百分点"
+            },
+            {
+              "labelZh": "旁路增量",
+              "value": 16.67,
+              "tolerance": 0.005,
+              "unit": "百分点"
+            }
+          ],
+          "rubricZh": [
+            "列出主曲线 6/7 和 12/13。",
+            "说明同样翻倍时，旁路的绝对增量反而更大。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟中效 CYP3A 抑制剂使 M1 暴露再翻 2 倍时的最差情景安全边界（Worst-Case Margin）",
-        "instructionZh": "在 6 mg QD 与 12 mg QD 基础上分别将暴露上调 2 倍（模拟真实世界合并地尔硫卓/氟康唑或中度肝损），对比两者脱靶覆盖是否撞破 25%–45% JAK 类警报线。",
-        "takeawayZh": "6 mg QD 即使在 DDI 翻倍的最差情景下仍拥有充裕安全垫，而 12 mg QD 一旦叠加 DDI 即彻底沦为伪装成 TYK2 的广谱 JAK 抑制剂！"
+        "title": "实验 2 · 缺少代谢物模块时如何检查余量？",
+        "instructionZh": "记录页面峰值，检查是否有独立 M1 输入。手算余量 15/暴露指数，分别使用 3 和翻倍后的 6。",
+        "takeawayZh": "暴露翻倍仅为题设。页面没有给出真实代谢抑制幅度、旁路效应或安全界值。",
+        "task": {
+          "id": "C41-E2",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，查看当前模拟器的峰值占有率。另设独立假想 M1 暴露指数 3，参考值 15。",
+          "stepsZh": [
+            "记录页面峰值，检查是否有独立 M1 输入。",
+            "手算余量 15/暴露指数，分别使用 3 和翻倍后的 6。"
+          ],
+          "checks": [
+            {
+              "labelZh": "页面峰值占有率",
+              "value": 90.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "初始余量",
+              "value": 5.0,
+              "tolerance": 0.005,
+              "unit": "倍"
+            },
+            {
+              "labelZh": "翻倍后余量",
+              "value": 2.5,
+              "tolerance": 0.005,
+              "unit": "倍"
+            }
+          ],
+          "rubricZh": [
+            "指出页面占有率与手算余量采用不同分母。",
+            "说明即使母体占有率不变，假设的 M1 余量仍会改变。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -266,7 +326,7 @@
         "issueId": "C41-ISS-01",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Sotyktu（deucravacitinib，NDA 214958，2022 年 9 月 9 日获批，POETYK PSO-1/PSO-2 6 mg QD）真实 FDA 审批里程碑：在 2021 年 ORAL Surveillance 触发全 JAK 抑制剂类黑框警告（MACE、恶性肿瘤、血栓、死亡、严重感染）大升级的严峻背景下，依托变构 JH2 结合及临床游离浓度-全血细胞因子通路选择性窗口图谱，铁证 6 mg QD 强效覆盖 TYK2（IFNα/IL-23）且完全避开 JAK1/2/3 脱靶 IC50，成功赢得全球首个“免 JAK 类黑框警告”重磅标签！",
         "titleZh": "6 mg vs 12 mg QD 生死抉择：以游离浓度-全血选择性窗死守“免 JAK 黑框警告”重磅标签",
         "titleEn": "6 mg vs 12 mg QD Pivotal Choice: Defending a Boxed-Warning-Free Label via Unbound Whole-Blood Selectivity Mapping",
@@ -315,7 +375,7 @@
         "issueId": "C41-ISS-02",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Sotyktu（deucravacitinib，NDA 214958，活性代谢物 BMT-153261 占全身总药理活性约 20%，FDA 审评要求在 DDI、肝损与选择性评估中必须合并计算母药+活性代谢物总有效暴露）以及 FDA MIST（2020 终稿）指南的真实审评标准。",
         "titleZh": "活性代谢物 M1（占 28% AUC）的“隐形脱靶刺客”排查：总活性加权暴露与 MIST 毒理覆核",
         "titleEn": "Active Metabolite M1 (28% AUC) Selectivity & MIST Audit: Activity-Weighted Total Unbound Exposure Modeling",
@@ -465,7 +525,7 @@
         "clinicalBurdenReducedZh": "提前淘汰会招致 JAK 类黑框警告的 12 mg QD 臂，将 Phase 3 精简为单剂量 6 mg QD 核心验证（节省 >4,000 万美元）并赢得免黑框重磅标签。",
         "dataInputsAndAssumptionsZh": "母药与 M1 游离 PK、人全血细胞因子刺激试验（IFNα/IL-23/IL-2/EPO/TPO pSTAT IC50/IC90）及 Phase 2b PASI/Hgb/LDL/带状疱疹实测数据；假设全血通路抑制定量映射体内免疫与造血效应。",
         "ichM15CredibilityRiskZh": "极高商业与监管影响（直接决定是否豁免黑框警告）：必须将活性代谢物 M1（低选择性 45×）完整纳入加权总游离活性，绝不可仅凭母药 >500× 选择性立论。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -487,7 +547,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the class-wide JAK inhibitor Boxed Warning for MACE, malignancy, thrombosis, and serious infections, and noting that your active metabolite M1 accounts for 28% of systemic AUC with only ~45-fold TYK2 selectivity, justify why TYK-306 6 mg QD should be exempt from the JAK-class Boxed Warning.",
         "reviewerConcernZh": "在 ORAL Surveillance 后的严苛监管背景下，FDA 免疫/皮肤部对任何沾边 JAK 家族的小分子都持有极高怀疑阈值，重点紧盯低选择性活性代谢物 M1 是否会诱发隐匿 JAK1/2 抑制。",
         "rebuttalStrategyZh": "首先呈交合并母药+M1 效价加权的稳态 24 h 全血选择性覆盖图谱，定量铁证 6 mg QD 下即使计入 M1 贡献，全血 TYK2 日均抑制 >80% 而 JAK1/2/3 峰值抑制全程 <8%（0 小时触及 IC50）；其次展示 Phase 3（N>1,500，52 周随访）洁净的血液学（Hgb、淋巴细胞、血小板）、血脂（LDL）与带状疱疹（~0.8%，接近安慰剂）安全谱，与 Phase 2b 12 mg QD 组刻意作为“阳性脱靶对照”显现的 Hgb/LDL/带状疱疹偏移形成鲜明机制反差；最后展示强效 CYP3A 抑制剂与重度肝损“避免使用”标签护栏以杜绝极端高暴露越界。",

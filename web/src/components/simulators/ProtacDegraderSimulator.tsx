@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -37,7 +38,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
           7 天 QD 催化降解 PK/PD 耦合模型：探索高剂量钩状效应（Hook Effect）与慢靶蛋白再合成（T1/2,syn）
         </span>
         <button
-          onClick={() => setInp(DEFAULT_PROTAC)}
+          onClick={() => setInp(preset.merge(DEFAULT_PROTAC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -53,55 +54,37 @@ export const ProtacDegraderSimulator: React.FC = () => {
           <Slider
             label="口服 QD 剂量"
             value={inp.dose_mg}
-            min={50}
-            max={1200}
-            step={50}
-            unit="mg"
+            {...sliderDomains.protac_degrader_pkpd.dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
           <Slider
             label="食物增溶暴露倍数 (空腹 1.0× / 随餐 1.8×)"
             value={inp.foodMultiplier}
-            min={1.0}
-            max={2.2}
-            step={0.1}
-            unit="×"
+            {...sliderDomains.protac_degrader_pkpd.foodMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, foodMultiplier: v }))}
           />
           <Slider
             label="靶蛋白内源再合成半衰期 T1/2,syn"
             value={inp.targetResynthHalfLife_hr}
-            min={6}
-            max={72}
-            step={6}
-            unit="hr"
+            {...sliderDomains.protac_degrader_pkpd.targetResynthHalfLife_hr}
             onChange={(v) => setInp((p) => ({ ...p, targetResynthHalfLife_hr: v }))}
           />
           <Slider
             label="靶蛋白结合亲和力 Kd,POI"
             value={inp.kdTarget_nM}
-            min={2}
-            max={40}
-            step={2}
-            unit="nM"
+            {...sliderDomains.protac_degrader_pkpd.kdTarget_nM}
             onChange={(v) => setInp((p) => ({ ...p, kdTarget_nM: v }))}
           />
           <Slider
             label="E3 连接酶 (CRBN) 亲和力 Kd,E3"
             value={inp.kdE3_nM}
-            min={50}
-            max={600}
-            step={25}
-            unit="nM"
+            {...sliderDomains.protac_degrader_pkpd.kdE3_nM}
             onChange={(v) => setInp((p) => ({ ...p, kdE3_nM: v }))}
           />
           <Slider
             label="三元复合物协同系数 α"
             value={inp.cooperativityAlpha}
-            min={1}
-            max={20}
-            step={1}
-            unit=""
+            {...sliderDomains.protac_degrader_pkpd.cooperativityAlpha}
             onChange={(v) => setInp((p) => ({ ...p, cooperativityAlpha: v }))}
           />
         </div>

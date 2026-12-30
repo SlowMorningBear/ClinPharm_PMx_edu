@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -32,10 +33,11 @@ export const SirnaPkPdSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          360 天长程模拟：对比 48 小时即清零的血浆脉冲（右轴）与持久 6 个月的 LDL-C 降幅（左轴）
+          360 天模拟中，右轴表示血浆浓度，左轴表示 LDL-C 相对基线的变化。
+          每次输入的血浆脉冲只计算到第 5 天。图中每 3 天和输入日取点，不能由曲线判断何时低于定量限。
         </span>
         <button
-          onClick={() => setInp(DEFAULT_SIRNA)}
+          onClick={() => setInp(preset.merge(DEFAULT_SIRNA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -51,28 +53,19 @@ export const SirnaPkPdSimulator: React.FC = () => {
           <Slider
             label="单次皮下剂量 (Inclisiran=284mg)"
             value={inp.dose_mg}
-            min={100}
-            max={400}
-            step={14}
-            unit="mg"
+            {...sliderDomains.sirna_pkpd_decouple.dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
           <Slider
             label="维持给药间隔 (Q6M = 180d)"
             value={inp.maintenanceInterval_days}
-            min={90}
-            max={270}
-            step={30}
-            unit="天"
+            {...sliderDomains.sirna_pkpd_decouple.maintenanceInterval_days}
             onChange={(v) => setInp((p) => ({ ...p, maintenanceInterval_days: v }))}
           />
           <Slider
-            label="肝脏 ASGPR 摄取效率 (肝损下降)"
+            label="肝脏 ASGPR 相对摄取倍数 (基准 1)"
             value={inp.hepaticUptakeFactor}
-            min={0.4}
-            max={1.0}
-            step={0.05}
-            unit=""
+            {...sliderDomains.sirna_pkpd_decouple.hepaticUptakeFactor}
             onChange={(v) => setInp((p) => ({ ...p, hepaticUptakeFactor: v }))}
           />
           <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">
@@ -88,10 +81,10 @@ export const SirnaPkPdSimulator: React.FC = () => {
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <KpiCard label="血浆峰浓 (48h清零)" value={`${res.plasmaCmax_ngMl} ng/mL`} tone="slate" sub="t1/2 ≈ 9 小时" />
-            <KpiCard label="Day 180 LDL-C 降幅" value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub="半年谷值药效" />
-            <KpiCard label="Day 360 LDL-C 降幅" value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub="全年维持深度" />
-            <KpiCard label="时间平均 LDL-C 降幅" value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub="ORION 临床标杆 ~50%" />
+            <KpiCard label="血浆峰浓度" value={`${res.plasmaCmax_ngMl} ng/mL`} tone="slate" sub={`模型半衰期 ${inp.plasmaHalfLife_hr} 小时`} />
+            <KpiCard label="Day 180 LDL-C 降幅" value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub="第 180 天相对基线" />
+            <KpiCard label="Day 360 LDL-C 降幅" value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub="第 360 天相对基线" />
+            <KpiCard label="时间平均 LDL-C 降幅" value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub="第 30 至 360 天的平均变化" />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">

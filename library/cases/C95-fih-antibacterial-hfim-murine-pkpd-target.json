@@ -142,14 +142,80 @@
     "simulatorTitleZh": "抗感染 PK/PD 蒙特卡洛群体达标概率（PTA）与延长输注/ICU ARC 模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证 1.0 g 0.5h 短滴注在 MIC = 8 mg/L 与 ICU ARC 下惨败，以及「3 小时延长输注」的逆转神效！",
-        "instructionZh": "将「目标病原菌 MIC」调至 8 mg/L、「药效目标 %fT>MIC」调至 70%（小鼠 1-log10 杀菌靶值）、「肌酐清除率 CLcr」调至 150 mL/min（模拟 ICU 肾功能亢进 ARC）：先观察「单次剂量 1.0 g + 输注时长 0.5 hr」时的「目标 MIC PTA 达标率」（亮红灯大幅跌破 90%！）；再把剂量升至 2.0 g 并将「输注时长」拉至 3.0 hr，观察典型 %fT>MIC 与 PTA 如何瞬间跃升越过 90% 绿灯红线！",
-        "takeawayZh": "对于时间依赖性抗菌药，将输注时间从 0.5h 延长至 3h 可在不推高 Cmax 峰毒性的前提下，极大拉长游离血药浓度维持在 MIC 以上的比例，是攻克 MIC90 = 8 mg/L 与 ICU ARC 的必杀技！"
+        "title": "实验 1 · 接近 100% 的两个数字分别说明什么？",
+        "instructionZh": "记录典型情景的时间占比与群体达标率。此演示在一个区间内共取 80 个等距点。按显示的时间占比反推达标时间点数，取最近整数。再用未达标点数检查四舍五入影响。",
+        "takeawayZh": "离散点比例只是区间近似，不能恢复跨越阈值的精确时间。",
+        "task": {
+          "id": "C95-E1",
+          "simulatorType": "antimicrobial_pta",
+          "startZh": "载入本案参数，使用本案预设，仅看时间占比与 PTA 两张卡。",
+          "stepsZh": [
+            "记录典型情景的时间占比与群体达标率。此演示在一个区间内共取 80 个等距点。",
+            "按显示的时间占比反推达标时间点数，取最近整数。再用未达标点数检查四舍五入影响。"
+          ],
+          "checks": [
+            {
+              "labelZh": "时间占比",
+              "value": 96.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "群体 PTA",
+              "value": 99,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "典型情景未达标时间点数",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "个"
+            }
+          ],
+          "rubricZh": [
+            "77 个点满足条件，3 个未满足。77 ÷ 80 的百分数保留一位小数为 96.3%。",
+            "群体达标率 99% 并不说明典型曲线有 99% 的时间满足条件。"
+          ]
+        }
       },
       {
-        "title": "实验 2：校验肾功能从正常（100 mL/min）到重度肾损（30 mL/min）的暴露跨越与 FIH 剂量冗余",
-        "instructionZh": "保持 2.0 g、3.0 hr 输注、MIC = 8 mg/L，将「肌酐清除率 CLcr」从 150 mL/min 拖回 100 mL/min 与 30 mL/min：观察「支持最高折点 MIC」如何随之攀升，同时思考若 FIH MAD 额外验证至 3.0 g Q8H 的安全性，就能为未来尚未降档的中重度肾损患者或极端 ARC 患者留足安全暴露冗余。",
-        "takeawayZh": "FIH MAD 的最高耐受验证剂量决定了未来整个生命周期 PopPK 肾功能分层调量与最高临床折点（Breakpoint）的绝对天花板！"
+        "title": "实验 2 · 一条严格的判据能改变多少分类？",
+        "instructionZh": "读取起点群体 PTA，只把药效目标判据调到 100%。用起点 PTA 减去新的 PTA，按百分点报告差值。复核典型曲线的时间占比是否也改变。",
+        "takeawayZh": "分类阈值对汇总结果的影响不能用来推导个体治疗建议。",
+        "task": {
+          "id": "C95-E2",
+          "simulatorType": "antimicrobial_pta",
+          "startZh": "载入本案参数，保留本案参数和原曲线，以 60% 判据为起点。",
+          "stepsZh": [
+            "读取起点群体 PTA，只把药效目标判据调到 100%。",
+            "用起点 PTA 减去新的 PTA，按百分点报告差值。复核典型曲线的时间占比是否也改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 PTA",
+              "value": 99,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "严格判据 PTA",
+              "value": 45.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "下降幅度",
+              "value": 53.5,
+              "tolerance": 0.05,
+              "unit": "个百分点"
+            }
+          ],
+          "rubricZh": [
+            "分类变化来自判据改变，典型情景的时间占比保持 96.3%。",
+            "极严格判据下仍有模拟个体达标。不能把图中最高折点的零值解释为群体 PTA 等于零。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -264,7 +330,7 @@
         "issueId": "C95-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2025 抗严重细菌感染指南（Rev. 1）及抗革兰阴性菌转化药理共识（Bulitta et al., AAC 2019, PMID 30833428）。",
         "titleZh": "小鼠模型「净抑菌（Stasis, 45%）」与「1-log10 杀菌（70%）」目标混用导致肺炎与菌血症方案欠量",
         "titleEn": "Misapplying Net Stasis (45% fT>MIC) Instead of 1-log10 Kill (70%) for Pneumonia & Bacteremia",
@@ -360,7 +426,7 @@
         "issueId": "C95-ISS-3",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自头孢地尔（Fetroja / Cefiderocol, NDA 209445）因 ICU 肾功能亢进（ARC，CLcr ≥120 mL/min）增设 Q6H 给药档的真实 FDA 获批先例。",
         "titleZh": "ICU 肾功能亢进（ARC, CLcr > 130 mL/min）患者肾清除翻倍：是否需在 Phase 1 验证 Q6H 加密方案？",
         "titleEn": "Pre-Validating Q6H Intensified Regimen for ICU Augmented Renal Clearance (ARC)",
@@ -460,7 +526,7 @@
         "clinicalBurdenReducedZh": "在 FIH 前即淘汰注定耐药失败的 1.0 g 0.5h 短滴注方案，避免昂贵下游临床返工",
         "dataInputsAndAssumptionsZh": "核心模型工具：小鼠剂量分次非线性 Emax 模型 + 10 天 HFIM 敏感/耐药双亚群动力学模型；关键输入：多株临床 MDR 分离菌 MIC、人类 fu 与肺 ELF 穿透比。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 FDA 抗感染剂量与药敏折点论证），须在多株代表菌上复现 1-log10 杀菌分布。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -468,7 +534,7 @@
         "clinicalBurdenReducedZh": "支撑 EOP1 精简 Phase 2 剂量探索，并直接用 FIH 9 g/day 安全覆盖桥接 ICU ARC 2.0 g Q6H 方案",
         "dataInputsAndAssumptionsZh": "核心模型工具：血浆-肺 ELF 联立 PopPK + 5,000 例虚拟患者蒙特卡洛 PTA 引擎；关键输入：FIH SAD/MAD 密集 PK、肾清除 CLcr 协变量与人体 BAL 尿素校正 ELF 数据。",
         "ichM15CredibilityRiskZh": "属高监管影响，需递交完整 VPC、协变量敏感性及多折点（2/4/8/16 mg/L）PTA 敏感性表格。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -482,7 +548,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your nonclinical murine lung ELF penetration ratio is 0.48. Justify how your Phase 1 human BAL study and Monte Carlo PTA modeling confirm >=90% target attainment at MIC 8 mg/L for HABP/VABP patients, including those with augmented renal clearance.",
         "reviewerConcernZh": "FDA 抗感染审评部（DAI）严审肺部感染灶游离浓度达标率与 ICU ARC 亚群暴露是否充分。",
         "rebuttalStrategyZh": "呈递基于 24 例 4 时点人体 BAL 尿素校正的血浆-ELF 联立 PopPK 模型，展示人类实测 ELF 穿透比及 2.0 g Q8H（3h 延长输注；CLcr ≥120 mL/min 切至 2.0 g Q6H 3h 输注）在血浆与肺 ELF 均实现 1-log10 杀菌 PTA ≥90%（且与 10 天 HFIM 抑耐药暴露严丝合缝）。",
@@ -490,7 +556,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Provide the microbiological justification for your 10-day HFIM resistance-suppression threshold and confirm whether EUCAST clinical breakpoints up to 8 mg/L are fully supported across all renal impairment strata.",
         "reviewerConcernZh": "EMA 与 EUCAST 高度关注全肾功能梯度（含重度肾损降档后）是否维持完整杀菌与防耐药阈值。",
         "rebuttalStrategyZh": "展示覆盖全部肾功能分层（CLcr >120、60–120、30–59、15–29 mL/min）的 PopPK 剂量微调表，证明各档位在匹配稳态 AUC 安全上限的同时，在 MIC = 8 mg/L 处 1-log10 杀菌 PTA 与防耐药谷浓度达标率均 >92%。",

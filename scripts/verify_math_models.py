@@ -9,6 +9,7 @@ properties, and compares directly against ALL 32 TypeScript engine simulators
 import json
 import math
 import subprocess
+from pathlib import Path
 import sys
 
 
@@ -200,24 +201,23 @@ def verify_abx_typical_ft_py(inp):
 def verify_lai_flipflop_py(inp):
     ka = math.log(2.0) / inp["absorptionHalfLife_days"]
     kel = math.log(2.0) / inp["eliminationHalfLife_days"]
-    tau = 56.0
-    # Steady-state analytical depot just before 4th dose (after 3 doses at t=0, 56, 112)
-    # Independent step check matches exact analytical 1-day linear transition
-    depot, cent = 0.0, 0.0
-    stop_day = inp["nDosesBeforeStop"] * 56
-    ss_trough = 0.0
-    for d in range(stop_day + 1):
-        if d < stop_day and d % 56 == 0:
-            if d == stop_day - 56:
-                ss_trough = (cent / 12.0) * 1000.0
-            depot += inp["dose_mg"]
-        exp_ka = math.exp(-ka)
-        exp_kel = math.exp(-kel)
-        cent = cent * exp_kel + (depot * ka / (kel - ka)) * (exp_ka - exp_kel)
-        depot *= exp_ka
+    stop = inp["nDosesBeforeStop"] * 56
+
+    # Superpose individual doses directly at each observation time. Writing
+    # the Bateman function with sinh(x)/x gives a removable limit of 1 at x=0.
+    def single(age):
+        x = 0.5 * (kel - ka) * age
+        sinhc = math.sinh(x) / x if x else 1.0
+        fraction = ka * age * math.exp(-0.5 * (ka + kel) * age) * sinhc
+        return inp["dose_mg"] * fraction * 1000.0 / 12.0
+
+    def concentration(day):
+        return sum(single(day - d) for d in range(0, min(stop, day), 56))
+
     return {
         "apparent_t12": max(inp["absorptionHalfLife_days"], inp["eliminationHalfLife_days"]),
-        "ss_trough": ss_trough,
+        "pre_last": concentration(stop - 56),
+        "weekly": [(day, concentration(day)) for day in range(0, stop + 301, 7)],
     }
 
 
@@ -580,7 +580,9 @@ def verify_fih_start_dose_py(inp):
     mrsd = hed / inp["safetyFactor"]
     s9 = hed / (10.0 if inp["toxSpecies"] == "RAT" else 6.0)
     eff_nm = inp["humanEc20_nM"] / inp["humanVsToxAffinityRatio"]
-    mabel = max(0.001, ((eff_nm * inp["mw_Da"]) / 1e9) * inp["predHumanCl_Lhr"] * 24.0)
+    # Integrate in nmol first. One nmol of a compound of mass M Da weighs M ng.
+    nmol = eff_nm * (24.0 * inp["predHumanCl_Lhr"])
+    mabel = nmol * inp["mw_Da"] * 1e-6
     return {"hed": hed, "mrsd": mrsd, "s9": s9, "mabel": mabel}
 
 
@@ -786,6 +788,10 @@ def main():
         },
     }
 
+    test_vectors["lai_limits"] = [
+        {**test_vectors["lai"], "absorptionHalfLife_days": 10.0, "eliminationHalfLife_days": half_life}
+        for half_life in (10.0 - 1e-8, 10.0, 10.0 + 1e-8)
+    ]
     ts_runner = f"""
 import {{
   simulateTceMabel,
@@ -851,6 +857,7 @@ console.log(JSON.stringify({{
   food: evaluateFoodAndFormulationBridge(v.food),
   abx: simulateAntimicrobialPta(v.abx),
   lai: simulateLaiFlipFlopTail(v.lai),
+  lai_limits: v.lai_limits.map(simulateLaiFlipFlopTail),
   tgi: simulateTgiOsJoint(v.tgi),
   tmdd: simulateTmddQssSink(v.tmdd),
   cov: simulateCovalentTargetOccupancy(v.cov),
@@ -902,8 +909,8 @@ console.log(JSON.stringify({{
 
     # 5. mAb Q3W->Q6W Bridge
     py_mab = verify_mab_cavg_analytical_py(test_vectors["mab"])
-    checks.append(("9. mAb Q3W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["ref"]["cavgSs_ugMl"], py_mab["ref_cavg_exact"], 1.5))
-    checks.append(("10. mAb Q6W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["test"]["cavgSs_ugMl"], py_mab["test_cavg_exact"], 1.5))
+    checks.append(("9. mAb Q3W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["ref"]["cavgSs_ugMl"], py_mab["ref_cavg_exact"], 0.00501))
+    checks.append(("10. mAb Q6W Cavg_ss vs exact Dose/(CL*tau)", ts_out["mab"]["test"]["cavgSs_ugMl"], py_mab["test_cavg_exact"], 0.00501))
 
     # 6. ICH M12 DDI & C-QTc
     py_ddi = verify_ich_m12_py(test_vectors["ddi"])
@@ -974,7 +981,16 @@ console.log(JSON.stringify({{
     # 18. LAI Flip-Flop Tail
     py_lai = verify_lai_flipflop_py(test_vectors["lai"])
     checks.append(("34. LAI Flip-Flop Apparent Half-Life (days)", ts_out["lai"]["apparentHalfLife_days"], py_lai["apparent_t12"], 0.1))
-    checks.append(("35. LAI Steady-State Trough (ng/mL)", ts_out["lai"]["steadyStateTrough_ngMl"], py_lai["ss_trough"], 1.5))
+    lai_errors = []
+    for params, result in zip([test_vectors["lai"], *test_vectors["lai_limits"]], [ts_out["lai"], *ts_out["lai_limits"]], strict=True):
+        reference = verify_lai_flipflop_py(params)
+        lai_errors.append(abs(result["preLastDose_ngMl"] - reference["pre_last"]))
+        for point, (day, expected) in zip(result["series"], reference["weekly"], strict=True):
+            if point["day"] != day:
+                raise ValueError(f"LAI observation time mismatch on day {day}")
+            lai_errors.append(abs(point["conc_ngMl"] - expected))
+    # TypeScript displays one decimal place. Include the equal-rate limit and both sides.
+    checks.append(("35. LAI max weekly/pre-last error incl. equal rates (ng/mL)", max(lai_errors), 0.0, 0.050001))
 
     # 19. Claret TGI-OS Joint Model
     py_tgi = verify_tgi_wk8_py(test_vectors["tgi"])
@@ -1047,8 +1063,8 @@ console.log(JSON.stringify({{
 
     # 33. Phase 2 MCP-Mod Dose-Finding (Bretz 2005)
     py_mcp = verify_mcp_mod_py(test_vectors["mcp_mod"])
-    checks.append(("64. MCP-Mod Umbrella Max Contrast t-Stat", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.03))
-    checks.append(("65. MCP-Mod Naive Pairwise Dunnett t-Stat", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.03))
+    checks.append(("64. MCP-Mod Design Max Contrast Signal", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.03))
+    checks.append(("65. MCP-Mod Design Pairwise Signal", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.03))
 
     # 34. Neonatal & Infant Developmental Ontogeny (Rhodin 2009 / Salem 2014)
     py_neo = verify_neonatal_ontogeny_py(test_vectors["neonate"])
@@ -1072,7 +1088,7 @@ console.log(JSON.stringify({{
     py_fd = verify_fih_start_dose_py(test_vectors["fih_dose"])
     checks.append(("75. FIH Starting Dose Cyno HED (mg)", ts_out["fih_dose"]["hed_mg"], py_fd["hed"], 0.05))
     checks.append(("76. FIH Starting Dose ICH S9 1/6 HNSTD (mg)", ts_out["fih_dose"]["ichS9Dose_mg"], py_fd["s9"], 0.05))
-    checks.append(("77. FIH Starting Dose MABEL EC20 (mg)", ts_out["fih_dose"]["mabelDose_mg"], py_fd["mabel"], 0.002))
+    checks.append(("77. FIH Starting Dose MABEL EC20 (mg)", ts_out["fih_dose"]["mabelDose_mg"], py_fd["mabel"], 1e-9))
 
     # 38. Human PK Prediction (Allometry / Cyno fu / IVIVE-AO)
     py_pkp = verify_human_pk_ivive_py(test_vectors["pk_pred"])
@@ -1091,6 +1107,9 @@ console.log(JSON.stringify({{
     checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.02))
 
     failed = 0
+    manifest = Path(__file__).resolve().parents[1] / "library" / "numericalChecks.json"
+    if len(checks) != json.loads(manifest.read_text(encoding="utf-8"))["count"]:
+        raise ValueError(f"Numerical check count has changed to {len(checks)}. Review the coverage manifest.")
     for name, ts_val, py_val, tol in checks:
         diff = abs(ts_val - py_val)
         ok = diff <= tol
@@ -1102,7 +1121,7 @@ console.log(JSON.stringify({{
     if failed > 0:
         print(f"\n❌ {failed} numerical cross-checks FAILED!")
         sys.exit(1)
-    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks across 40/40 simulators PASSED!")
+    print(f"\n✅ All {len(checks)} Python ↔ TypeScript quantitative cross-checks PASSED!")
 
 
 if __name__ == "__main__":

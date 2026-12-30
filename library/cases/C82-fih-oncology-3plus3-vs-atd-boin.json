@@ -142,14 +142,92 @@
     "simulatorTitleZh": "FIH SAD/MAD 爬坡策略、幂模型非线性（β）与暴露封顶模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：目睹 β = 1.35 超比例非线性 + 24h 半衰期蓄积如何引爆 MAD 稳态越界！",
-        "instructionZh": "保持起始剂量 10 mg、半衰期 t1/2 = 24 hr、MAD Q24H（R_ac ≈ 2.0×）、NOAEL Cap = 350 µg·h/mL、β = 1.35：先切换「2× 标准翻倍」，观察红线（NOAEL Cap）在哪一队列被 MAD 稳态橙线猛烈击穿（触顶停药队列提示）；再将 β 调回 1.00（线性），对比线性与超比例非线性在 Cohort 5–6 造成的巨大暴露落差！",
-        "takeawayZh": "当 β = 1.35 且存在 2 倍稳态蓄积时，高剂量继续盲目 2× 翻倍会使稳态 AUC 单步暴涨 2.55×，瞬间击穿毒理暴露上限；唯有实时监测 β 并在非线性区间主动降速方能化险为夷。"
+        "title": "实验 1 · 先排除剂量比例性的影响",
+        "instructionZh": "载入本案参数。保留起始 10 mg、2× 标准翻倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。把 β 调到 1.35，读取首个超限队列及未超限最高量。仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。",
+        "takeawayZh": "这里没有 DLT 计数。超限队列编号不能当作 3+3 或 BOIN 确定的最大耐受剂量。",
+        "task": {
+          "id": "C82-E1",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。保留起始 10 mg、2× 标准翻倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。",
+          "stepsZh": [
+            "把 β 调到 1.35，读取首个超限队列及未超限最高量。",
+            "仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "β 1.35 首次超限队列",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "β 1.35 未超限最高量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "β 1 首次超限队列",
+              "value": 5,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "β 1 未超限最高量",
+              "value": 80,
+              "tolerance": 0.05,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "半衰期与输入间隔均为 24 h，R_ac 都为 2，不受 β 改变影响。",
+            "首次超限位置相差两个队列，来自同一输入下的暴露响应差异。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比「改良斐波那契」vs「ATD → BOIN」的爬坡节奏与安全封顶边界",
-        "instructionZh": "保持 β = 1.35、NOAEL Cap = 350 µg·h/mL，依次切换顶部按钮「改良斐波那契」与「ATD → BOIN」，并尝试把「MAD 给药间隔」从 Q24H 切换为 Q12H（观察蓄积比 R_ac 从 2.0× 飙升至 3.4× 后最大安全稳态剂量如何急剧收缩！）。",
-        "takeawayZh": "「ATD → BOIN」前期高速穿越安全低剂量、后期在非线性与蓄积高危区切换精细步长并严守暴露红线，是兼顾爬坡速度与患者安全的量化最优解。"
+        "title": "实验 2 · 策略名称和间隔分别改变了什么？",
+        "instructionZh": "载入本案参数。设起始 10 mg、β 1.35、半衰期 24 h、Cap 350 µg·h/mL，先选 Q24H。先选「改良斐波那契」，再选「ATD → BOIN」，分别记下未超限最高量。保留第二种序列，只切到 MAD Q12H，读 R_ac 和未超限最高量。",
+        "takeawayZh": "按钮切换的是预设倍率序列。没有按观察到的毒性更新分配，无法比较 BOIN 与其他设计的选择概率。",
+        "task": {
+          "id": "C82-E2",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。设起始 10 mg、β 1.35、半衰期 24 h、Cap 350 µg·h/mL，先选 Q24H。",
+          "stepsZh": [
+            "先选「改良斐波那契」，再选「ATD → BOIN」，分别记下未超限最高量。",
+            "保留第二种序列，只切到 MAD Q12H，读 R_ac 和未超限最高量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "改良序列 Q24H 最高未超限量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "ATD 序列 Q24H 最高未超限量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "Q12H 的 R_ac",
+              "value": 3.41,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "ATD 序列 Q12H 最高未超限量",
+              "value": 10,
+              "tolerance": 0.05,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "两种 Q24H 序列虽然不同，最高未超限量相同。",
+            "改间隔后 R_ac 增大，该读数降低。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -262,7 +340,7 @@
         "issueId": "C82-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Simon 1997 加速滴定（PMID 9262252）、Yuan 2016 BOIN（PMID 27407096）及 2021 年 FDA Fit-for-Purpose BOIN 官方认定实践。",
         "titleZh": "多中心筛选同时涌入 4–5 例患者时经典 3+3 被迫拒收引发入组瓶颈",
         "titleEn": "Rigid 3+3 Slot Cap Rejects Screened Patients vs Flexible BOIN Cohort Enrollment",
@@ -310,7 +388,7 @@
         "issueId": "C82-ISS-2",
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 EMA 2017 FIH 指南与 BIA 10-2474 非线性暴露骤升教训（P52）构建的高风险防控场景。",
         "titleZh": "80 mg 实测 CYP3A4 首过饱和令幂指数 β 飙升至 1.38，面临 160 mg 暴露过冲危机",
         "titleEn": "Saturable First-Pass PK Drives Power Exponent β = 1.38 at 80 mg, Threatening 160 mg Overshoot",
@@ -358,7 +436,7 @@
         "issueId": "C82-ISS-3",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Yuan et al. 2018 TITE-BOIN 迟发毒性设计（Clin Cancer Res, PMID 29769209）及临床肿瘤靶向药迟发毒性实践。",
         "titleZh": "第 2–3 周期才显现的迟发性累积毒性（Late-Onset DLT）导致常规 28 天窗口低估真实毒副",
         "titleEn": "Late-Onset Cumulative Toxicity Beyond 28-Day DLT Window Distorts Escalation",
@@ -406,7 +484,7 @@
         "issueId": "C82-ISS-4",
         "stage": "Phase 1",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Guo et al. 2017 mTPI-2（PMID 28458054）与 Yuan et al. 2016 BOIN（PMID 27407096）对传统单点样本量 MTD 判定的等渗回归改进。",
         "titleZh": "爬坡收官时出现非单调观察毒性率（120 mg 2/6 DLT vs 160 mg 1/6 DLT），如何客观定型 MTD？",
         "titleEn": "Non-Monotonic Observed DLT Rates at End of Escalation (2/6 at 120 mg vs 1/6 at 160 mg)",
@@ -458,7 +536,7 @@
         "clinicalBurdenReducedZh": "亚治疗患者减少 >60%、爬坡时间缩短 7–9 个月、MTD 定位准确率由 41% 升至 68%",
         "dataInputsAndAssumptionsZh": "核心工具：10,000 次蒙特卡洛临床试验模拟（BOIN / mTPI-2 / 3+3 平行基准）；输入：6–8 种代表性真实 DLT 曲线情景，确保过毒概率严控。",
         "ichM15CredibilityRiskZh": "属中高监管影响试验设计工具，须在 IND 附录完整递交操作特征对比表与随机种子复现脚本。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -480,7 +558,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your protocol combines single-patient accelerated titration with BOIN escalation. Specify the exact clinical and pharmacokinetic triggers that terminate single-patient cohorts, and provide simulation operating characteristics demonstrating adequate overdose control under steep dose-toxicity curves.",
         "reviewerConcernZh": "FDA 统计与临床审评员重点核查单人 ATD 的安全退出门控及在陡峭非线性毒性曲线下 BOIN 的过毒控制率。",
         "rebuttalStrategyZh": "呈递经 10,000 次仿真验证的操作特征表（涵盖陡峭毒性情景），明确展示：① 任一 ≥2 级相关毒性、DLT 或实时 β > 1.25 / 预测 AUC_ss >50% NOAEL 红线均立即触发退出单人 ATD；② BOIN 内置 Pr(p > 0.25 | data) > 0.95 过毒剔除规则，陡峭场景下分配至超 MTD 剂量的平均患者数显著低于 3+3。",
@@ -488,7 +566,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given preclinical evidence of saturable first-pass metabolism (beta > 1.25), how will steady-state accumulation (R_ac ~2x) be factored into Cohort escalation decisions prior to dosing the next level?",
         "reviewerConcernZh": "EMA 严防只看单次给药（SAD）浓度盲目放行而忽视多剂量稳态蓄积（MAD）叠加非线性引发的迟发过量。",
         "rebuttalStrategyZh": "方案规定 SRC 放行下一队列前必须同时审核 C1D1 单次与 C1D15 实测稳态暴露（确认实际 R_ac 与时间依赖性清除），并将稳态预测 AUC_ss 90% 上界与 350 µg·h/mL GLP 暴露红线实时对标。",

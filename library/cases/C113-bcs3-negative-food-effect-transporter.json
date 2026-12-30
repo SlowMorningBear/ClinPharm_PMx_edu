@@ -163,14 +163,92 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直观对比 IMM-113 空腹（1.0×）、低脂餐（0.72×）与高脂餐（0.48×）相对疗效下限的落点",
-        "instructionZh": "使用默认预设（片剂 F_rel = 1.0、低脂餐系数 = 0.72、高脂餐系数 = 0.48、疗效下限 = 0.70、安全上限 = 1.80）。观察空腹状态稳稳落在绿色治疗窗中央（1.00×），低脂餐紧贴 0.70× 疗效崖边（0.72×），而高脂餐彻底坠落红区（0.48×）；再将高脂餐滑块进一步调低至 0.36（模拟早餐随橙汁服药），可见暴露崩塌至疗效下限的近一半！",
-        "takeawayZh": "与 BCS II 脂溶性药物常见的「高脂餐暴涨（正效应）」截然相反，BCS III 高溶低渗转运体底物的致命风险在于「随餐/随果汁暴露暴跌穿底（负效应）」！"
+        "title": "实验 1 · 轻度与显著负向食物效应如何区分？",
+        "instructionZh": "载入本案参数。保留空腹片 1.00、低脂餐 0.72、高脂餐 0.48 和下限 0.70。读取两种餐食暴露，计算低脂餐距离下限还有多远。把高脂餐调到 0.36，作为附加抑制的假设。核对新读数并查找是否有果汁类型控件。",
+        "takeawayZh": "模型没有果汁、转运体表达或抑制常数。手动降低倍数不能确证 OATP2B1 或 PEPT1 的作用。",
+        "task": {
+          "id": "C113-E1",
+          "simulatorType": "food_formulation_rba",
+          "startZh": "载入本案参数。保留空腹片 1.00、低脂餐 0.72、高脂餐 0.48 和下限 0.70。",
+          "stepsZh": [
+            "读取两种餐食暴露，计算低脂餐距离下限还有多远。",
+            "把高脂餐调到 0.36，作为附加抑制的假设。核对新读数并查找是否有果汁类型控件。"
+          ],
+          "checks": [
+            {
+              "labelZh": "预设低脂餐",
+              "value": 0.72,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "预设高脂餐",
+              "value": 0.48,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "低脂餐高出下限",
+              "value": 0.02,
+              "tolerance": 0.0005,
+              "unit": "倍数差"
+            },
+            {
+              "labelZh": "附加抑制情景",
+              "value": 0.36,
+              "tolerance": 0.0005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "低脂餐高出下限 0.02。高脂餐初始读数则低于下限 0.22。",
+            "后两项都低于下限，不能用一个餐食状态概括另一个。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验临床提议「翻倍加量（等效相对暴露 2.0×）随餐服药」的致命双头越界",
-        "instructionZh": "将「商业片相对生物利用度 F_rel」滑块当作剂量倍数调至 2.0（模拟把剂量从 80 mg 翻倍至 160 mg）。观察此时虽然高脂餐（2.0 × 0.48 = 0.96×）看似回到了治疗窗，但只要患者某天漏吃早餐空腹服药（2.00×），红柱瞬间刺穿 1.80× 安全天花板！",
-        "takeawayZh": "对于负向食物效应伴窄安全窗（≤1.8×）药物，切忌靠翻倍剂量随餐对冲；唯一稳妥方案是锁定实用空腹窗口（餐前 1 h / 餐后 2 h 清水送服）。"
+        "title": "实验 2 · 放大暴露尺度后，哪个状态先超过上限？",
+        "instructionZh": "载入本案参数。保留低脂餐 0.72、高脂餐 0.48 和窗口 0.70–1.80。只改变商业片系数。把商业片系数设为 1.80，观察空腹值恰好在边界时如何分类。将系数改到 2.00，读取三种状态。检查高脂餐回到窗内时空腹是否仍在窗内。",
+        "takeawayZh": "两种状态受同一系数联动。系数是相对暴露假设，不足以推出实际加量方案。",
+        "task": {
+          "id": "C113-E2",
+          "simulatorType": "food_formulation_rba",
+          "startZh": "载入本案参数。保留低脂餐 0.72、高脂餐 0.48 和窗口 0.70–1.80。只改变商业片系数。",
+          "stepsZh": [
+            "把商业片系数设为 1.80，观察空腹值恰好在边界时如何分类。",
+            "将系数改到 2.00，读取三种状态。检查高脂餐回到窗内时空腹是否仍在窗内。"
+          ],
+          "checks": [
+            {
+              "labelZh": "边界情景空腹片",
+              "value": 1.8,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "放大后空腹片",
+              "value": 2,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "放大后低脂餐",
+              "value": 1.44,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "放大后高脂餐",
+              "value": 0.96,
+              "tolerance": 0.0005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "本练习含边界，1.80 算窗内。",
+            "放大后高脂餐为 0.96，空腹为 2.00，超过上限。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -271,7 +349,7 @@
         "issueId": "C113-ISS-1",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 fexofenadine 与绿茶儿茶素（EGCG）及部分果汁/草药成分抑制肠 OATP1A2/2B1 的真实临床药理研究报道（Dresser et al., CPT 2002, PMID 11823753）。",
         "titleZh": "东亚 Phase 1 桥接发现日本受试者空腹暴露竟比欧美低 38%——元凶竟是受试者习惯用冷泡绿茶送服？",
         "titleEn": "38% Lower Fasted Exposure in East Asian Bridging Cohort — Green Tea Catechin (EGCG) OATP2B1 Inhibition?",
@@ -319,7 +397,7 @@
         "issueId": "C113-ISS-2",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 2023 抑酸剂（ARA）药物相互作用指南及 BCS III 高水溶性两性离子药物对胃内 pH 敏感度分析框架。",
         "titleZh": "自免患者常合用 PPI（奥美拉唑）——高水溶性 BCS III 药是否仍需开展临床 PPI 交互研究？",
         "titleEn": "Do High-Solubility BCS Class III Autoimmune Drugs Still Require a Dedicated Clinical PPI Study?",
@@ -415,7 +493,7 @@
         "issueId": "C113-ISS-4",
         "stage": "NDA / BLA Filing",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "依据 FDA 2022 生物利用度与食物效应指南及 BCS III 类生物等效性豁免原则：辅料变动（尤其表面活性剂或渗透性相关辅料如甘露醇/山梨醇）极易通过加速肠转运时间降低 BCS III 药物吸收。",
         "titleZh": "商业化放大将片剂填充剂从乳糖换为高剂量山梨醇——竟把 BCS III 药物空腹吸收悄悄拉低 24%！",
         "titleEn": "Commercial Tablet Excipient Swap From Lactose to Sorbitol Drops BCS Class III Fasted Exposure by 24%",
@@ -466,7 +544,7 @@
         "clinicalBurdenReducedZh": "以单一机制型肠道吸收 PBPK（ADAM/ACAT）统一解释高脂餐、多种果汁与绿茶交互，避免逐一测试十余种饮品",
         "dataInputsAndAssumptionsZh": "核心模型工具：Mechanistic Intestinal Transporter PBPK（含 OATP2B1 Km/Vmax、P-gp Jmax 及果汁黄酮 Ki）；关键输出：餐后/果汁后不同时间间隔恢复曲线及 P-gp DDI 增幅上限。",
         "ichM15CredibilityRiskZh": "中高监管影响，须用空腹/高脂/低脂/橙汁 4 臂实测 PK 数据校验吸收参数后再行外推。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -482,13 +560,13 @@
         "clinicalBurdenReducedZh": "直接终结跨部门「翻倍随餐」争论，以概率量化证明空腹方案的综合临床效用最优",
         "dataInputsAndAssumptionsZh": "核心模型工具：Monte Carlo Clinical Utility Index (CUI) across Real-World Meal Distributions；关键输出：80 mg 空腹窗口 vs 160 mg 随餐的疗效达标率与越界不良事件发生率。",
         "ichM15CredibilityRiskZh": "高监管与战略影响，须涵盖真实世界漏吃早餐与早餐热量分布敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your food-effect study showed a 52% AUC reduction with a high-fat meal and a 64% reduction with orange juice. Provide quantitative justification that your proposed '1 hour before or 2 hours after food/juice' instruction achieves comparable exposure to overnight fasting.",
         "reviewerConcernZh": "FDA 临床药理审评员要求看到「餐前 1 h / 餐后 2 h」的实测暴露数据而非仅靠过夜 10 小时禁食推断，确保日常实用标签的科学严密性。",
         "rebuttalStrategyZh": "提交 6 周窗宽定标交叉研究实测结果：餐前 1 小时服药 GMR = 0.94（90% CI: 0.87–1.01）、餐后 2 小时服药 GMR = 0.88（90% CI: 0.81–0.96），两者均完全落入 [0.80, 1.25] 标准等效区；同时展示果汁后 4 小时恢复至 0.87×，为 USPI 第 2/7 节提供铁证。",
@@ -496,7 +574,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given that apple juice and orange juice are widely consumed across Europe and inhibit OATP2B1 similarly to grapefruit juice, why does your draft SmPC only emphasize citrus juices?",
         "reviewerConcernZh": "EMA 参照欧盟获批的 bilastine（Bilaxten）与 fexofenadine 经典标签，要求涵盖包括苹果汁在内的所有常见 OATP2B1 抑制型果汁。",
         "rebuttalStrategyZh": "全面对标欧盟先例并结合体外根皮苷（苹果汁关键成分）OATP2B1 IC50 数据，将 EU SmPC 与 USPI 警示统一升级为「避免与任何果汁（包括橙汁、西柚汁、苹果汁）同服，请以清水送服」，确保全球标签严谨一致。",
@@ -513,7 +591,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "IMM-113-FE-02: 4-Way Crossover Fasting Window Calibration & Fruit Juice Washout PK Bridging Study",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "定量验证「餐前 1 小时」「餐后 2 小时」及「饮用橙汁后 4 小时」服药相对过夜空腹清水对照的生物利用度恢复率，为 Phase 3 给药规则与 USPI 标签锁定实证窗口。",
       "designSummaryZh": "单中心、开放标签、随机、4 周期、4 序列交叉单剂 PK 研究（清洗期 ≥7 天，覆盖 >5 个消除半衰期）。四臂分别为：A 臂（过夜空腹 10 h + 240 mL 清水对照）、B 臂（标准餐前 1 h + 240 mL 清水）、C 臂（标准餐后 2 h + 240 mL 清水）、D 臂（饮用 240 mL 橙汁后 4 h + 240 mL 清水）。",
       "cohortsAndSampleSizeZh": "N = 20 例健康成人受试者（男女均衡，基于个体内 CV = 20% 确保 >90% 把握度评估 90% CI 落入 [0.80, 1.25] 等效区）。",

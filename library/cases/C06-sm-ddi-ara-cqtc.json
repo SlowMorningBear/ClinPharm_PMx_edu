@@ -137,14 +137,80 @@
     "simulatorTitleZh": "ICH M12 静态 DDI 风险引擎 & ICH E14/S7B C-QTc 10 ms 红线豁免诊断实验室",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：验证 ICH M12 Object（fm ≥ 0.25）与 Precipitant（R1 ≥ 1.02 / R1,gut ≥ 11）触发红线",
-        "instructionZh": "观察默认参数（fm = 0.80, f_inh = 0.90, Imax,u = 0.12 µM, Ki,u = 2.5 µM, Dose = 200 mg）下的 Object AUCR（3.57×）、R1（1.048 ≥ 1.02）与 R1,gut（641 ≥ 11）；再将 f_inh 调至 0.65（模拟中效抑制剂），直观体会强 vs 中效抑制剂 AUCR 的巨大差异。",
-        "takeawayZh": "fm = 0.80 下强抑制剂会使暴露飙升 ~3.6×，必须通过临床锚定 + PBPK 管理；而肠道浓度 Igut（1,600 µM）比系统游离浓度高四个数量级，是口服药最先触发 CYP3A4 抑制警戒线的罪魁祸首！"
+        "title": "实验 1 · 底物与抑制剂指标会同时过线吗？",
+        "instructionZh": "读出 AUCR 与 R1,gut。用 1 + Imax,u / Ki,u 核对系统 R1。只把 Imax,u 调至 0.04 µM，再与 1.02 比较。观察 R1,gut 和 AUCR 是否变化。",
+        "takeawayZh": "筛查指标的分母和输入各有含义，不能据此认定临床相互作用强度。",
+        "task": {
+          "id": "C06-E1",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，进入 Part A，确认 fm 为 0.80、Ki,u 为 2 µM。",
+          "stepsZh": [
+            "读出 AUCR 与 R1,gut。用 1 + Imax,u / Ki,u 核对系统 R1。",
+            "只把 Imax,u 调至 0.04 µM，再与 1.02 比较。观察 R1,gut 和 AUCR 是否变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 AUCR",
+              "value": 3.57,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "起点 R1,gut",
+              "value": 834.33,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "调整后系统 R1",
+              "value": 1.02,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "指出系统值恰好达到含等号的练习阈值，另两项保持不变。",
+            "肠道估计使用另一组输入，系统浓度降低不能证明肠道影响同步降低。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察 C-QTc 暴露倍数（HCES）与 ICH S7B 双阴性如何决定 TQT 豁免成败",
-        "instructionZh": "切换到 C-QTc 面板：保持斜率 0.0045 ms/(ng/mL)，先将超治疗倍数设为 2.5×（未管理强 CYP3A DDI 时的最坏暴露）观察 90% CI 上限突破 10 ms 红线（触发 TQT 风险！）；随后将其降至 1.8×（对应标签限制强 CYP3A 抑制剂后的最高临床暴露场景）并开启 ICH S7B 双阴性开关，观察豁免状态瞬间转绿！",
-        "takeawayZh": "深刻理解“DDI 管控决定 HCES → HCES 决定 C-QTc 豁免成败”的跨模块系统耦合逻辑！"
+        "title": "实验 2 · 双阴性开关改变了哪一项？",
+        "instructionZh": "将 HCES 从 2.0× 调至 2.1×，分别记录 HCES 的双侧 90% 区间上限，和 10 ms 比较。保持 2.1×，取消勾选「双阴性」后核对区间上限与页面提示。",
+        "takeawayZh": "数值模型和题设的证据分类规则需要分别复核。",
+        "task": {
+          "id": "C06-E2",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，进入 Part B，保留斜率 0.0045 和标准误 0.0018。",
+          "stepsZh": [
+            "将 HCES 从 2.0× 调至 2.1×，分别记录 HCES 的双侧 90% 区间上限，和 10 ms 比较。",
+            "保持 2.1×，取消勾选「双阴性」后核对区间上限与页面提示。"
+          ],
+          "checks": [
+            {
+              "labelZh": "2.0× 上限",
+              "value": 9.76,
+              "tolerance": 0.005,
+              "unit": "ms"
+            },
+            {
+              "labelZh": "2.1× 上限",
+              "value": 10.18,
+              "tolerance": 0.005,
+              "unit": "ms"
+            },
+            {
+              "labelZh": "取消勾选后的上限",
+              "value": 10.18,
+              "tolerance": 0.005,
+              "unit": "ms"
+            }
+          ],
+          "rubricZh": [
+            "说明相邻刻度已跨过 10 ms，改变勾选状态只影响提示。",
+            "举出一项模型外证据，如非临床资料质量，说明页面提示不能决定豁免。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -299,7 +365,7 @@
         "issueId": "C06-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Acalabrutinib（Calquence, NDA 216387）原游离碱胶囊因严重 pH 依赖溶解度被迫禁用 PPI；AstraZeneca 成功将其改型为马来酸盐片剂（AMT），经 ELEVATE-PLUS（Study D8220C00018）证实与胶囊生物等效、合用雷贝拉唑 AUC 可比，成功移除 PPI 限制并获批“随餐或空腹均可服用”。",
         "titleZh": "弱碱药奥美拉唑 AUC 暴跌 58%：随餐/错峰标签补救 vs 盐型/ASD 制剂改型抉择",
         "titleEn": "Weak-Base PPI AUC Drop (-58%): Meal/Staggering Label Fix vs Maleate Salt/ASD Reformulation",
@@ -348,7 +414,7 @@
         "issueId": "C06-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Ibrutinib、Venetoclax 与 Capivasertib（Truqap）等高 fm,CYP3A4 药物均成功通过 1 项临床强效 CYP3A4 抑制剂研究（如酮康唑/伊曲康唑）锚定 PBPK 模型，获得 FDA 批准豁免全部中效抑制剂（红霉素/地尔硫卓）及诱导剂独立临床研究并直接写入 USPI 分级减量表。",
         "titleZh": "ICH M12 强/中效 CYP3A4 DDI PBPK 豁免与肠道首过抑制（R1,gut = 641）解耦",
         "titleEn": "ICH M12 CYP3A4 Victim PBPK Waiver & Gut-Wall Perpetrator Risk (R1,gut = 641) Resolution",
@@ -499,7 +565,7 @@
         "clinicalBurdenReducedZh": "免除中效抑制剂、中效诱导剂及多档饮食处方试错临床试验，节省约 300 万美元与 9 个月研发周期。",
         "dataInputsAndAssumptionsZh": "伊曲康唑与利福平临床实测 DDI 比值、体外 pH-溶解度曲线、FaSSIF/FeSSIF 溶出数据及人肝微粒体 fm,CYP3A4。",
         "ichM15CredibilityRiskZh": "中高风险：弱碱药物在胃肠过渡区的沉淀速率（Precipitation Rate）高度依赖体外实验参数，必须经健康人实测随餐-PPI 交叉数据校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -529,7 +595,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the 58% reduction in AUC with fasting omeprazole and the high prevalence of PPI use in rheumatoid arthritis patients, how will real-world patients who take IMN-410 with a light breakfast rather than a standardized moderate-fat meal maintain therapeutic exposure?",
         "reviewerConcernZh": "EMA 对欧盟患者多样化早餐习惯高度敏感，担心“随餐缓解 PPI”仅在受控临床试验的标准化中脂餐下有效，在真实世界轻食早餐下仍会疗效打折。",
         "rebuttalStrategyZh": "呈报胃肠 PBBM 模拟不同热量（200 kcal 轻早餐 vs 500 kcal 中脂餐）与胃排空 pH 下的溶出曲线，配合实测低脂餐+奥美拉唑亚组数据证明只要胃内有固体食糜刺激分泌与滞留，AUC 即可恢复至基线的 82%–94%，完全高于 RA 临床有效暴露下限。",

@@ -142,14 +142,80 @@
     "simulatorTitleZh": "靶向核药（RLT）有效半衰期、肾损分层与 MIRD 器官吸收剂量（肾脏 / 红骨髓 / 唾液腺）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证「人肾生物清除半衰期 T1/2,biol 延长」如何瞬间击穿 23 Gy 肾脏安全红线！",
-        "instructionZh": "保持 7.4 GBq × 6 周期、正常肾功能 CLcr = 100 mL/min：先把「正常肾生物清除半衰期」滑块从默认 42 hr 向上拖至 70–84 hr（模拟人体肾小管重吸收强于小鼠导致的滞留延长），紧盯上方「肾脏累计吸收剂量」卡片如何从 19 Gy 飙升突破 28–32 Gy 红色警报线（远超 EBRT 23 Gy 参考线）！",
-        "takeawayZh": "即便外周血浆浓度相同，人体肾小管生物滞留半衰期一旦比小鼠长 2 倍，固定 7.4 GBq × 6 周期就会造成严重肾脏辐射过载——这正是必须先做 Exploratory IND 微剂量显像实测 T1/2,biol 的铁证！"
+        "title": "实验 1 · 生物半衰期变长，累计读数一定增加吗？",
+        "instructionZh": "记录有效半衰期和肾脏累计吸收剂量。把「正常肾生物清除半衰期」改到 84 h。重读两项。检查方向是否一致，并判断肾脏累计值是否跨过图示 23 Gy。",
+        "takeawayZh": "先检查参照是否同时改变，再解释表面相反的变化趋势。",
+        "task": {
+          "id": "C85-E1",
+          "simulatorType": "rlt_dosimetry",
+          "startZh": "载入本案参数，保留 CLcr 为 80 mL/min，正常肾生物清除半衰期为 38 h。",
+          "stepsZh": [
+            "记录有效半衰期和肾脏累计吸收剂量。把「正常肾生物清除半衰期」改到 84 h。",
+            "重读两项。检查方向是否一致，并判断肾脏累计值是否跨过图示 23 Gy。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点有效半衰期",
+              "value": 35.2,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "调整后有效半衰期",
+              "value": 61.5,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "调整后肾脏累计值",
+              "value": 7.11,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            }
+          ],
+          "rubricZh": [
+            "有效半衰期增加，累计值却从 7.31 Gy 小幅下降，未越线。",
+            "本模型以正常参照进行归一化，修改正常半衰期也改变分母，不能当作仅改变个体清除的实验。"
+          ]
+        }
       },
       {
-        "title": "实验 2：切换「中度肾损 (45)」与「重度肾损 (25)」演练肾功能不全下的活度/周期减量精准护栏",
-        "instructionZh": "点击「重置」恢复默认 42 hr，依次点击左下角预设「正常肾功能 (100)」->「中度肾损 (45)」->「重度肾损 (25)」，观察有效半衰期 T1/2,eff 与肾脏/红骨髓累计吸收剂量同步拉升；随后将「单周期给药活度」从 7.4 GBq 下调至 5.5–5.9 GBq 或把「累计周期数」减至 4 周期，实操如何将中度肾损患者的肾脏累计剂量精准拉回 23 Gy 安全边界以内！",
-        "takeawayZh": "对于 ~80% 经肾排泄的靶向核药，肾损并非简单的「暴露略涨」，而是直接拉长有效衰变驻留时间放大肾脏与红骨髓不可逆辐射剂量；FIH 阶段必须按 CLcr 分层并依托个体剂量学灵活调活度或周期。"
+        "title": "实验 2 · 固定参照后比较两个清除情景",
+        "instructionZh": "依次点击「中度肾损 (45)」与「重度肾损 (25)」，抄下各自肾脏累计值。将后一项减去前一项，和两者到 23 Gy 参考线的距离比较。",
+        "takeawayZh": "把同一参照下的比较与修改正常参照的比较分开记录。",
+        "task": {
+          "id": "C85-E2",
+          "simulatorType": "rlt_dosimetry",
+          "startZh": "载入本案参数，恢复正常肾生物清除半衰期 38 h，保持活度与周期不变。",
+          "stepsZh": [
+            "依次点击「中度肾损 (45)」与「重度肾损 (25)」，抄下各自肾脏累计值。",
+            "将后一项减去前一项，和两者到 23 Gy 参考线的距离比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "45 情景肾脏累计值",
+              "value": 9.87,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            },
+            {
+              "labelZh": "25 情景肾脏累计值",
+              "value": 12.35,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            },
+            {
+              "labelZh": "两情景之差",
+              "value": 2.48,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            }
+          ],
+          "rubricZh": [
+            "固定参照后，清除下降与累计量上升方向一致。两者均在参考线以下。",
+            "参考线以下不等于已证明安全，演示没有给出个体组织分布和测量不确定性。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -262,7 +328,7 @@
         "issueId": "C85-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自靶向多肽核药微剂量显像（<10 µg）与治疗级冷配体质量（100–250 µg）之间因靶点/正常器官饱和引起的「质量效应（Mass Effect）」常见转化规律。",
         "titleZh": "微剂量显像冷配体质量过低（10 µg）导致正常唾液腺/肾脏靶点未饱和，外推治疗态（200 µg）出现偏差",
         "titleEn": "Ultralow Microdose Peptide Mass (10 ug) vs Therapeutic Mass (200 ug) Alters Organ Uptake Ratio",
@@ -310,7 +376,7 @@
         "issueId": "C85-ISS-2",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Pluvicto（P05）与 Lutathera（P18）真实临床审评及 FDA 2025 RPT 指南对中重度肾损延迟清除放大器官辐射剂量的警示。",
         "titleZh": "中度肾损患者（CLcr = 42 mL/min）治疗 Cycle 1 实测肾脏吸收剂量较正常人暴增 65%",
         "titleEn": "Moderate Renal Impairment (CLcr 42 mL/min) Elevates Measured Cycle 1 Renal Absorbed Dose by 65%",
@@ -358,7 +424,7 @@
         "issueId": "C85-ISS-3",
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Jackson/Violet et al. 2020 J Nucl Med 单时相 SPECT/CT 剂量学革新方法（PMID 31806772）。",
         "titleZh": "多中心治疗期要求全员连续做 5 次 72 小时定量 SPECT/CT，导致晚期肿瘤患者极度疲惫与中心入组崩盘",
         "titleEn": "5-Timepoint Serial Quantitative SPECT/CT Across All Sites Causes Severe Patient Burden & Dropouts",
@@ -406,7 +472,7 @@
         "issueId": "C85-ISS-4",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Delpassand et al. 2022 Pb-212-DOTAMTATE 首次人体试验（PMID 34992153）及 α 核素螯合稳定性/子核反冲安全机制。",
         "titleZh": "将同一 RLT-855 配体切换至 Pb-212 α 核素启动首试时，子核 Bi-212 反冲脱螯合带来额外肾脏蓄积风险",
         "titleEn": "Transitioning RLT-855 to Pb-212 Alpha Therapy Introduces Bi-212 Recoil Daughter Renal Accumulation",
@@ -458,7 +524,7 @@
         "clinicalBurdenReducedZh": "10 周 8 例无创微剂量显像取代 15 个月放射性猴长毒，并一石二鸟定标 β 与 α 双核素",
         "dataInputsAndAssumptionsZh": "核心工具：多时相 SPECT/CT 时间-活度积分与 MIRD/OLINDA 器官吸收剂量外推；输入：Pb-203 1/4/24/48/72h 人体显像与血/尿采样。",
         "ichM15CredibilityRiskZh": "属极高监管与安全影响定标模型（核药器官辐射安全核心），须附完整影像定量校准与单/双指数拟合残差诊断。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -466,7 +532,7 @@
         "clinicalBurdenReducedZh": "保留 30% 老年中度肾损患者可及性并避免迟发性 3–4 级放射性肾病",
         "dataInputsAndAssumptionsZh": "核心工具：CLcr 协变量 PopPK-Dosimetry 联立模型 + 贝叶斯单/双时相 SPECT 估计；输出个体累计 Gy 预测与周期上限。",
         "ichM15CredibilityRiskZh": "属高标签与安全指导模型，直接支撑肾损亚群精准调量说明书与 FDA 2025 RPT 审评。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -480,7 +546,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Provide human dosimetry justification for your proposed Lu-177 starting and cumulative activity ceilings (kidney, red marrow, salivary glands), clarify how amino-acid nephroprotection is standardized, and outline your >=12–18 month delayed renal toxicity monitoring plan per the 2025 RPT Dosage Optimization Guidance.",
         "reviewerConcernZh": "FDA 核药医学物理与临床审评员严查新配体人体实测器官剂量、肾保护标准化及迟发肾毒长程随访。",
         "rebuttalStrategyZh": "递交 8 例 Exploratory IND Pb-203 人体显像实测 MIRD 吸收剂量表（明确量化氨基酸护肾后肾摄取降低 35% 至 0.47 Gy/GBq），展示 3.7 -> 5.5 -> 7.4 GBq 爬坡及累计肾脏 ≤23 Gy、红骨髓 ≤2.0 Gy 双封顶护栏，并承诺所有受试者完成末次给药后至少 18 个月季度 eGFR、尿蛋白及全血细胞随访。",
@@ -488,7 +554,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Under EU Euratom Directive principles emphasizing individualized optimization of therapeutic radiopharmaceutical exposure, justify whether fixed-activity dosing versus dosimetry-individualized cumulative cycle caps will be pursued.",
         "reviewerConcernZh": "欧洲核药监管受 Euratom 辐射防护指令驱动，格外看重个体化剂量学优化与避免超限照射。",
         "rebuttalStrategyZh": "采纳「固定单周期活度 + 基于 Cycle 1 精简双时相 SPECT/CT 的个体累计器官吸收上限封顶（肾脏 ≤23 Gy / 红骨髓 ≤2.0 Gy）」混合优化模式，既保持商业化供应标准化又满足欧洲个体化辐射最优化要求。",

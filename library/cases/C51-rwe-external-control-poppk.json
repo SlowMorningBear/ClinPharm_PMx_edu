@@ -135,14 +135,104 @@
     "simulatorTitleZh": "单臂内部剂量/暴露–靶点压制–临床获益与安全性权衡（内部因果增信）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化 4 mg/kg vs 10 mg/kg 两档剂量在单臂内部的暴露-效应因果梯度",
-        "instructionZh": "对比低剂量暴露（模拟 4 mg/kg 处于 E-R 爬坡段，靶点抑制不足 70%）与高剂量暴露（模拟 10 mg/kg 稳居 ≥90% 靶点压制平台且毒性可控），观察有效缓解率/获益指标随暴露清晰攀升的梯度。",
-        "takeawayZh": "当外部对照臂天然面临未测混杂质疑时，单臂试验内部清晰且经基线严重度校正的“暴露 → 机制靶点压制 → 临床结局”单调梯度，是 FDA 审评官极其看重的独立因果铁证！"
+        "title": "实验 1 · 如何把按体重输入映射到固定量模型？",
+        "instructionZh": "载入本案参数。独立设定虚构体重 60 kg，模型中没有体重滑块。保留 D50,abs 240 mg。先按 4 和 10 mg/kg 分别乘 60 kg，得到两个固定输入值。把候选剂量依次设为这两个值，记录 AUCss 和 ORR。判断模型能否观测靶点抑制率。",
+        "takeawayZh": "若暴露和预后都受基线病情影响，单臂内的梯度可能有混杂。模型没有外部对照、索引日或倾向权重。",
+        "task": {
+          "id": "C51-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。独立设定虚构体重 60 kg，模型中没有体重滑块。保留 D50,abs 240 mg。",
+          "stepsZh": [
+            "先按 4 和 10 mg/kg 分别乘 60 kg，得到两个固定输入值。",
+            "把候选剂量依次设为这两个值，记录 AUCss 和 ORR。判断模型能否观测靶点抑制率。"
+          ],
+          "checks": [
+            {
+              "labelZh": "240 mg 的AUCss",
+              "value": 55,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "240 mg 的ORR",
+              "value": 52.8,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "600 mg 的AUCss",
+              "value": 78.57,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "600 mg 的ORR",
+              "value": 59.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "两个输入为 240 和 600 mg。",
+            "ORR 仅由预设曲线产生，不能用作靶点抑制率。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验过高剂量推升毒性的边界，锁定 10 mg/kg 最佳获益-风险点",
-        "instructionZh": "继续向更高剂量推演，观察疗效进入平台后安全性事件（3 级以上毒性）加速上扬的拐点，确认 10 mg/kg 位于最佳效毒平衡点。",
-        "takeawayZh": "即使在罕见病加速/外部对照路径下，仍须遵循剂量优化逻辑，证明所选注册剂量既充分压制致病通路又未过度放大安全负担。"
+        "title": "实验 2 · 平台段的额外反应能抵消不良事件吗？",
+        "instructionZh": "载入本案参数。保持疗效上限 72%、EC50,eff 28 µg·h/mL，比较两个固定输入。将候选剂量设为 600 mg，记录 ORR、Grade ≥3 AE 和负担卡下方的 CUI。改到 900 mg，再读三项。比较 ORR 与 AE 的百分点增量。",
+        "takeawayZh": "比较两个偏高输入不能证明其中任意一个全局最优，也不能修复外部对照中随访起点不一致造成的偏倚。",
+        "task": {
+          "id": "C51-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保持疗效上限 72%、EC50,eff 28 µg·h/mL，比较两个固定输入。",
+          "stepsZh": [
+            "将候选剂量设为 600 mg，记录 ORR、Grade ≥3 AE 和负担卡下方的 CUI。",
+            "改到 900 mg，再读三项。比较 ORR 与 AE 的百分点增量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "600 mg 的ORR",
+              "value": 59.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "600 mg 的Grade ≥3 AE",
+              "value": 52.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "600 mg 的CUI",
+              "value": -3.3,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "900 mg 的ORR",
+              "value": 60.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "900 mg 的Grade ≥3 AE",
+              "value": 67.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "900 mg 的CUI",
+              "value": -20.7,
+              "tolerance": 0.05,
+              "unit": "分"
+            }
+          ],
+          "rubricZh": [
+            "ORR 增加约 1.5 个百分点，AE 增加约 15.7 个百分点。",
+            "两点的 CUI 均为负值，较高输入的 CUI 更低。说明为什么权重 1.2 会让 AE 的增加影响排序。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -277,7 +367,7 @@
         "issueId": "C51-ISS-1",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 2023 年 2 月《使用外部对照臂的临床试验设计考量》草案指南及 Blincyto（BLA 125557，2014 年单臂 + 历史外部对照获 AA → 2017 年 TOWER 确证转正）与 Ibrance（NDA 207103 sNDA，2019 年凭 Flatiron/IQVIA RWE 扩增男性乳腺癌适应症）真实监管先例推导。",
         "titleZh": "Pre-BLA 外部对照臂（ECA）三大致命伤救援：目标试验模拟清除 28 天不朽时间偏倚与 BIMO 核查权补齐",
         "titleEn": "Pre-BLA External Control Arm (ECA) Rescue: Eliminating 28-Day Immortal Time Bias & Securing BIMO Audit Rights",
@@ -424,7 +514,7 @@
         "issueId": "C51-ISS-4",
         "stage": "Post-Marketing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Blincyto（BLA 125557，单臂+历史对照获 AA 后通过确证性试验转正）及 FDA FDORA（2023）加速批准改革要求与 EMA 特殊情况下上市许可（MA under exceptional circumstances）上市后真实世界登记库（PASS/PAES）实践推导。",
         "titleZh": "加速批准 vs 完全批准博弈及上市后国际前瞻性真实世界确证登记库设计",
         "titleEn": "Accelerated vs Regular Approval Strategy & Post-Marketing Global Prospective RWE Registry",
@@ -477,7 +567,7 @@
         "clinicalBurdenReducedZh": "在伦理与入组均不可行的超罕见致死病中，以 48 例单臂 + 高可信度 ECA + 内部因果梯度替代随机安慰剂 Phase 3。",
         "dataInputsAndAssumptionsZh": "单臂 N=48 + 早期 4 mg/kg N=14 + 经患者级 BIMO 授权的 ECA N=184（剔除 <28 天早亡后）；假设未测混杂无法同时以 ≥4.0 倍强度关联分组与死亡。",
         "ichM15CredibilityRiskZh": "极高决策后果 COU：SAP 必须在联表分析前锁定并经 FDA 审阅，且须提供多重插补、提示性偏移（Tipping Point）及按年代分层敏感性检验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -499,7 +589,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your external control arm (ECA) originally exhibited a 28-day immortal time bias and lacked patient-level source verification access. Even after target trial emulation, explain why unmeasured confounding from evolving supportive care does not account for the remaining OS difference.",
         "reviewerConcernZh": "FDA RWE 与统计审评官最担心“年代进步效应（如 ICU 支持治疗改善）”或未记录的基线严重度差异人为放大了外部对照的生存差距。",
         "rebuttalStrategyZh": "展示三大独立防线：（1）完成核心登记中心患者级 BIMO 溯源协议并剔除 2018 年前过时历史病例，28 天索引对齐+重叠加权后全部基线协变量 SMD <0.08，12 个月 OS 仍为 84% vs 49%（HR=0.25）；（2）常见结局校准 E-value 达 4.0，同期 ICU 支持治疗历史改善幅度远不足以解释 4 倍以上未测混杂；（3）叠加单臂内部跨剂量（4 vs 10 mg/kg）经基线校正的 92% vs 64% 游离靶点抑制与 OS 因果梯度作为独立药理确证证据。",

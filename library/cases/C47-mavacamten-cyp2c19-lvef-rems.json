@@ -135,14 +135,86 @@
     "simulatorTitleZh": "长半衰期慢蓄积与靶点/心肌收缩压制稳态动力学模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比正常代谢（快清除）vs CYP2C19 弱代谢（长半衰期慢蓄积）的稳态压制深度",
-        "instructionZh": "先在较短血浆半衰期与中等剂量下观察稳态谷值靶点压制水平；随后将血浆半衰期调高至最大值（模拟 CYP2C19 PM 清除率暴跌导致半衰期延长 3 倍以上），观察血浆谷浓度持续爬坡、靶点/心肌肌球蛋白占有率飙升逼近 95%–100% 过度抑制红线！",
-        "takeawayZh": "弱代谢型清除率骤降导致药物在每日给药下数周至数月持续蓄积，如无提前降阶触发器，心肌收缩力（LVEF）必然在延迟阶段跌破 50% 安全线。"
+        "title": "实验 1 · 快慢消除的模型差别",
+        "instructionZh": "读本案 36 h 的血浆谷浓度和占有率谷值。将血浆半衰期调到 12 h，复读两项。",
+        "takeawayZh": "血浆读数的相对变化更大。共价模型不提供 CYP2C19 表型或心功能读数。",
+        "task": {
+          "id": "C47-E1",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，保留间隔 24 h、再合成半衰期 48 h，仅比较界面内的假想半衰期。",
+          "stepsZh": [
+            "读本案 36 h 的血浆谷浓度和占有率谷值。",
+            "将血浆半衰期调到 12 h，复读两项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "36h谷浓度",
+              "value": 9.85,
+              "tolerance": 0.005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "36h占有率谷值",
+              "value": 86.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "12h谷浓度",
+              "value": 2.37,
+              "tolerance": 0.005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "12h占有率谷值",
+              "value": 69.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "区分血浆消除与靶点再合成。",
+            "卡片采用有限的 120 h 模拟窗，尤其慢消除时不能凭标题认定已达稳态。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟早期降阶至 2.5 mg（减半剂量）如何将高暴露患者拉回安全治疗窗",
-        "instructionZh": "保持长半衰期（模拟 PM 患者），将每日剂量直接砍半（模拟第 4 周发现 LVOT <20 mmHg 后由 5 mg 提前下调至 2.5 mg），观察稳态占有率回落至温和有效区间，避免过度收缩抑制。",
-        "takeawayZh": "这正是 Camzyos 纯超声滴定算法最精妙的设计：无需等血药浓度报告，凭第 4/8 周超声 LVOT 压差提前降阶即可自动“卸载”CYP2C19 PM 的慢蓄积风险。"
+        "title": "实验 2 · 输入减半是否立即使暴露减半？",
+        "instructionZh": "由稳态关系反算原输入，再将它减半。计算改变后的首个 X 和新稳态，比较二者。",
+        "takeawayZh": "历史残留会延缓新平台的形成。这个递推例子没有治疗窗，也不预测真实降阶效果。",
+        "task": {
+          "id": "C47-E2",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，本案没有 2.5 mg 档位。独立用无量纲递推 X新=0.6X旧+输入，设原稳态 X=10。",
+          "stepsZh": [
+            "由稳态关系反算原输入，再将它减半。",
+            "计算改变后的首个 X 和新稳态，比较二者。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原输入",
+              "value": 4,
+              "tolerance": 0,
+              "unit": "指数单位"
+            },
+            {
+              "labelZh": "首个读数",
+              "value": 8,
+              "tolerance": 0,
+              "unit": "指数单位"
+            },
+            {
+              "labelZh": "新稳态",
+              "value": 5,
+              "tolerance": 0,
+              "unit": "指数单位"
+            }
+          ],
+          "rubricZh": [
+            "列出 10−6 和 6+2 两步。",
+            "用首个值 8 反驳即时减半，说明 5 是极限。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -276,7 +348,7 @@
         "issueId": "C47-ISS-1",
         "stage": "NDA / BLA Filing",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史监管事件：Camzyos（mavacamten，NDA 214998，2022 年 4 月 28 日获 FDA 批准）在 III 期 EXPLORER-HCM 采用血药浓度 TDM + 超声双轨滴定，但在 NDA 审评期间，FDA OCP 与心血管部通过 PopPK–LVOT–LVEF 临床试验模拟严格核查了 CYP2C19 PM（AUCinf +241%、t1/2 长达 ~23 天）的延迟蓄积风险，最终批准“免除商业血药 TDM 的纯超声早降阶滴定 + 收缩性心衰黑框警告 + Camzyos REMS 限制性分发计划”。",
         "titleZh": "NDA 期中生死 IR：拿掉 III 期血药 TDM 后，如何防止 CYP2C19 弱代谢（23 天半衰期）迟发性 LVEF <50%？",
         "titleEn": "Eliminating Commercial TDM at NDA Mid-Cycle: Protecting CYP2C19 PMs (23-Day t1/2) Against Delayed LVEF <50%",
@@ -325,7 +397,7 @@
         "issueId": "C47-ISS-2",
         "stage": "NDA / BLA Filing",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：在 Camzyos（mavacamten，NDA 214998）审评及 USPI Section 7/12.3 中，FDA 高度认可利用经过临床奥美拉唑/维拉帕米 DDI 与 CYP2C19 基因型数据验证的 Simcyp PBPK 模型，精准外推中/强效 CYP2C19 与 CYP3A4 抑制剂/诱导剂及“表型转化（Phenoconversion）”矩阵，最终确立禁止合用中/强效 CYP2C19 抑制剂与强效 CYP3A4 抑制剂的精细分级标签。",
         "titleZh": "非处方奥美拉唑（OTC PPI）引发“表型转化”危机：CYP2C19 + CYP3A4 双通道 PBPK 矩阵定标",
         "titleEn": "OTC Omeprazole Phenoconversion Crisis: Dual CYP2C19/CYP3A4 PBPK Perpetrator Matrix",
@@ -374,7 +446,7 @@
         "issueId": "C47-ISS-3",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史美欧监管分化事件：FDA 批准 Camzyos（2022）时采取“免强制基因检测 + 5 mg 统一纯超声早降阶 + REMS 限制分发”；而 EMA CHMP 批准 Camzyos SmPC（2023）时明确要求在治疗前进行 CYP2C19 基因分型——确认 PM 者起始剂量 2.5 mg QD（最大 5 mg QD），IM/NM/RM/UM 者起始 5 mg QD（最大 15 mg QD），若在基因结果回报前必须启药则一律按 PM 2.5 mg 起始。",
         "titleZh": "美欧监管路径大分化：FDA 免基因检测 REMS 路径 vs EMA 强制 CYP2C19 基因分型 2.5 mg 起始路径",
         "titleEn": "Transatlantic Regulatory Divergence: US REMS Echo-Only Titration vs EU Mandatory CYP2C19 Genotyping",
@@ -476,7 +548,7 @@
         "clinicalBurdenReducedZh": "免除 12 个月、3,000 万美元无 TDM 重复对照试验，直接拿下商业免 TDM 美国说明书。",
         "dataInputsAndAssumptionsZh": "III 期纵向个体 PK–LVOT–LVEF 联合数据集 + 美国多族裔 CYP2C19 基因型分布；假设真实世界超声 LVEF 测量误差与中心实验室相当或略大（敏感性加入 +3% 测量噪声）。",
         "ichM15CredibilityRiskZh": "极高决策后果 COU（直接替代商业 TDM 并锚定黑框安全红线）：须提供完整外部验证、超声测量误差敏感性分析及漏检场景压力测试。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -484,7 +556,7 @@
         "clinicalBurdenReducedZh": "以 2 项临床 DDI + CYP2C19 基因型验证替代 6–8 项高风险基因型分层临床 DDI 试验。",
         "dataInputsAndAssumptionsZh": "体外人肝微粒体/重组酶 fm,CYP2C19=74%、fm,CYP3A4=18% + 奥美拉唑/维拉帕米临床 DDI + PM 实测 PK；假设药物为 CYP3A4/2C19 弱诱导剂自诱导已纳入稳态。",
         "ichM15CredibilityRiskZh": "高风险 COU：双重抑制剂（氟康唑）与强诱导剂停药后反跳窗口须作严格敏感性界定，并以保守安全边界（禁忌）兜底。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -492,13 +564,13 @@
         "clinicalBurdenReducedZh": "免除在欧盟另行开展基因分型指导滴定前瞻性临床研究，一套模型底座同步通关美、欧双轨标签。",
         "dataInputsAndAssumptionsZh": "汇总 Phase 1–3 全量密集与稀疏 PK（含各基因型与轻/中度肝损协变量）。",
         "ichM15CredibilityRiskZh": "东亚与重度肝损 PM 样本稀少，标签对 Child-Pugh C 肝损须保持保守禁用/未研究表述。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your pivotal Phase 3 trial relied on plasma concentration TDM alongside echocardiography to prevent systolic dysfunction. Demonstrate via clinical trial simulations across all CYP2C19 phenotypes—incorporating real-world echocardiographic measurement variability—that an echo-only titration algorithm adequately protects CYP2C19 poor metabolizers from delayed LVEF <50%.",
         "reviewerConcernZh": "FDA 担心真实世界社区超声 LVEF 读数存在 ±5% 操作者误差，叠加上 PM 23 天半衰期的慢蓄积，会导致纯超声滴定在早期漏掉即将跌破 LVEF 50% 的患者。",
         "rebuttalStrategyZh": "提交纳入 ±5% 社区超声读数随机误差的万人模拟结果，关键证明“第 4 周 Valsalva LVOT <20 mmHg 提前降阶至 2.5 mg”的灵敏度极高，能在 LVEF 下滑前 8 周就精准拦截 78% 的高暴露 PM 患者；同时在模拟与 REMS 中强制规定基线及第 4/8/12 周、此后每 12 周超声核查，且 LVEF <50% 一律停药 4 周。",
@@ -506,7 +578,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In the absence of a centralized US-style REMS pharmacy lockout across European member states, justify why mandatory pre-treatment CYP2C19 genotyping and a 2.5 mg starting dose (5 mg max) for poor metabolizers should not be required in the EU SmPC.",
         "reviewerConcernZh": "EMA 认为欧洲各国分散的处方/药房体系难以复制美国 REMS 强制核查，必须在处方源头用基因检测把 PM 暴露风险锁死在 2.5 mg 低起始档位。",
         "rebuttalStrategyZh": "充分肯定 EMA 对欧洲临床场景的洞察，直接提交基因分型指导方案（PM 2.5 mg 起/顶 5 mg；非 PM 5 mg 起/顶 15 mg；未出结果按 2.5 mg 起）的完整 PopPK–LVOT–LVEF 模拟证据，证明该路径无需美式 REMS 药房锁控即可实现同等极低心衰风险与优良症状缓解。",

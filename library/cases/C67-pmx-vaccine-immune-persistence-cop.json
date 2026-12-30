@@ -143,14 +143,80 @@
     "simulatorTitleZh": "疫苗体液免疫双指数衰减（SLPC/LLPC）与 Khoury 2021 保护相关性（CoP）引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼观察「防症状 vs 防重症」双阈值分化——为何轻症突破抬头但重症防线稳如泰山？",
-        "instructionZh": "先将「加强针接种时机」切到「不加强」，保持峰值 3.2×、变异株逃逸 3.5×：观察蓝线（防症状 VE%，IC50=20.2%）在 M6–M12 从 ~80% 一路跌破 50% 红线，而绿线（防重症 VE%，IC50=3.0%）在第 12 个月依然牢牢守住 >85%！再点选「M12」或「M9」加强针，见证记忆 B 细胞召回瞬间把双曲线顶回 >90% 并凭借更高 LLPC 比例维持全年持久保护！",
-        "takeawayZh": "Khoury 2021 双阈值模型以极其简洁的数学精确解释了全球疫苗流行病学的核心现象，并直接给出了最优加强针时间窗（M9–M12）！"
+        "title": "实验 1 · 两个终点能用一个百分比代表吗？",
+        "instructionZh": "分别读取第 12 月的防症状和防重症百分比。用后者减前者，以百分点报告差值。再核对两张卡使用的终点名称。",
+        "takeawayZh": "本题使用虚构曲线解读终点定义，不提供接种或监管建议。",
+        "task": {
+          "id": "C67-E1",
+          "simulatorType": "vaccine_immune_persistence",
+          "startZh": "载入本案参数，保持本案曲线不动，标出 M12 这一观察点。",
+          "stepsZh": [
+            "分别读取第 12 月的防症状和防重症百分比。",
+            "用后者减前者，以百分点报告差值。再核对两张卡使用的终点名称。"
+          ],
+          "checks": [
+            {
+              "labelZh": "M12 防症状估计",
+              "value": 93.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "M12 防重症估计",
+              "value": 99.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "两者之差",
+              "value": 5.9,
+              "tolerance": 0.05,
+              "unit": "个百分点"
+            }
+          ],
+          "rubricZh": [
+            "解释两个终点在同一时刻给出不同的数值，不能相互替换。",
+            "即使两项估计都很高，也没有提供真实随访人数和区间，无法认定人群效力。"
+          ]
+        }
       },
       {
-        "title": "实验 2：量化「长寿浆细胞比例 f_LLPC」与「抗原逃逸倍率（1× → 10×）」的生死影响",
-        "instructionZh": "将「变异株中和逃逸」从 3.5× 拉高到 10.0×（强逃逸新株），观察即便重症保护也跌破 75% 触发红警；此时把「变异株逃逸」降回 1.5×（模拟更新变异株抗原株后的匹配加强针），亲眼见证匹配抗原株比硬打原始株加强针的巨大优势！",
-        "takeawayZh": "当逃逸倍率超过 8–10 倍时，单靠原株拉高滴度事倍功半，必须通过更新变异株抗原把逃逸折损压回 1–2 倍才能恢复持久保护！"
+        "title": "实验 2 · 达到一条线的月份是否连续？",
+        "instructionZh": "读取 M6 防症状百分比，检查它是否满足 50% 的题设条件。横轴从第 0 月到第 24 月，包含两个端点。读取达到条件的点数，算出未达标的月度点数。",
+        "takeawayZh": "有外部事件的时间序列要先核对时间索引，再解释跨阈值计数。",
+        "task": {
+          "id": "C67-E2",
+          "simulatorType": "vaccine_immune_persistence",
+          "startZh": "载入本案参数，保留全部预设，观察症状保护率和「VE≥50%」计数。",
+          "stepsZh": [
+            "读取 M6 防症状百分比，检查它是否满足 50% 的题设条件。",
+            "横轴从第 0 月到第 24 月，包含两个端点。读取达到条件的点数，算出未达标的月度点数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "M6 防症状估计",
+              "value": 49,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "月度观察点总数",
+              "value": 25,
+              "tolerance": 0,
+              "unit": "个"
+            },
+            {
+              "labelZh": "未达标观察点数",
+              "value": 6,
+              "tolerance": 0,
+              "unit": "个"
+            }
+          ],
+          "rubricZh": [
+            "说明 24 个月的窗口有 25 个整数月观测点，计数不等于连续时长。",
+            "即使达标总数相同，分散达标和连续达标也可能呈现不同曲线。不能据此推断保护期限。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -261,7 +327,7 @@
         "issueId": "C67-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（Khoury 2021 Nat Med (PMID 34002089); Gilbert 2022 Science (PMID 34812653); FDA CBER Spikevax）。",
         "titleZh": "真实世界 65% 受试者存在既往无症状自然感染（混合免疫），扭曲免疫桥接 GMT 比较！",
         "titleEn": "Real-World Hybrid Immunity (65% Anti-N Positive) Confounding Immunobridging GMT",
@@ -309,7 +375,7 @@
         "issueId": "C67-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（Khoury 2021 Nat Med (PMID 34002089); Gilbert 2022 Science (PMID 34812653); FDA CBER Spikevax）。",
         "titleZh": "≥65 岁高龄老年受试者初免峰值滴度低 40% 且 SLPC 衰减更快，高危重症窗口提前暴露！",
         "titleEn": "Immunosenescence in >=65y Adults Accelerates Severe Protection Waning",
@@ -456,7 +522,7 @@
         "clinicalBurdenReducedZh": "定量支撑第 9–12 个月年度加强时机写入说明书与 ACIP 接种指南",
         "dataInputsAndAssumptionsZh": "核心模型工具：Bi-Exponential SLPC/LLPC Population Humoral Kinetics Model；关键输出与假设：含个体间变异的 24 个月滴度分布与记忆召回 LLPC 抬升仿真曲线。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -464,7 +530,7 @@
         "clinicalBurdenReducedZh": "支撑免除 30,000 例新终点 III 期，以 N=400 免疫桥接 sBLA 获 CBER 放行",
         "dataInputsAndAssumptionsZh": "核心模型工具：Khoury/Gilbert Logistic Correlate of Protection (CoP) Dual-Threshold Mapping；关键输出与假设：防症状（IC50=20.2%）与防重症（IC50=3.0%）双保护曲线及剂量-反应原性效用权衡。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -478,7 +544,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CBER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your immunobridging trial compares Variant X booster GMT against historical wild-type primary series sera tested 12 months earlier. How do you rule out inter-run assay drift inflating the GMR above 0.67?",
         "reviewerConcernZh": "FDA CBER 审评最警惕跨年度历史血清对比中的检测批次漂移（Assay Drift）。",
         "rebuttalStrategyZh": "将历史 III 期留存冷冻血清亚组（N=100）与本次桥接试验新采血清放入同一分析批次、同一 WHO IU/mL 标准曲线下平行盲态复测（Head-to-Head Concurrent Testing），彻底消除跨年度漂移，并展示平行复测 GMR 与全样本估计一致（差异 <5%）。",
@@ -503,7 +569,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "VAX-670-302: Phase 3b Randomized, Observer-Blind Immunobridging & Persistence Study of 50 mcg Variant-Adapted Booster",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "在已接种初免的成人及 ≥65 岁高龄人群中，通过 WHO 标化中和抗体 GMR 与 SRR 双非劣效免疫桥接支持变异株 50 µg 加强针 sBLA 获批，并追踪 12 个月持久性。",
       "designSummaryZh": "多中心、观察者盲法、按年龄（18–64 vs ≥65 岁）与基线抗 N 状态（阴性 vs 阳性）分层随机，评估 50 µg 变异株适配加强针对比历史平行复测初免及原株对照的免疫原性与安全性。",
       "cohortsAndSampleSizeZh": "总计 N = 400 例（其中 ≥65 岁占 35%，抗 N 阴性保底 ≥140 例）；按 log10 滴度 SD = 0.45 测算，对双非劣效（GMR 下限 ≥0.67 且 SRR 差 > -10%）把握度 >92%。",

@@ -29,7 +29,7 @@
     "ICH S9"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例的内部项目背景（VTX-301 与邮件对话）为综合美国药企真实工作场景构建的教学情景（Illustrative Composite Scenario）；所有监管红线、公式推导及 Act 4 展示的 Tarlatamab / Teclistamab 审评事实均为已验证的真实 FDA 先例。",
+  "scenarioDisclaimerZh": "VTX-301 是虚构的教学项目。邮件和 Act 4 的三组监管问答均由教学情景推演，未摘录监管机构的实际问询。Tarlatamab 和 Teclistamab 仅作为对照先例。",
   "learningObjectivesZh": [
     "掌握 CD3 双抗（TCE）为何绝不能盲目套用食蟹猴 NOAEL/HNSTD 推算 FIH 起始剂量，理解 MABEL 的体外靶点占领与三聚体（Trimer）定量逻辑。",
     "学会用机理型 PK-细胞因子脱敏模型设计 Cycle 1 Step-Up Dosing（阶梯给药），在保住目标暴露的同时削平 IL-6 峰值。",
@@ -143,14 +143,68 @@
     "simulatorTitleZh": "CD3 双抗 MABEL vs NOAEL 计算器 & Step-Up Dosing IL-6 削峰模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直击 NOAEL 与 MABEL 的 200 倍鸿沟",
-        "instructionZh": "保持默认参数（MABEL EC10 = 0.02 nM，MW = 150 kDa，V1 = 3.0 L，食蟹猴 NOAEL = 1.0 mg/kg），对比右侧输出的 MABEL 剂量（9 µg）与 NOAEL MRSD（1,935 µg），并观察三聚体曲线的钟形钩状效应（Bell-shaped Hook Effect）。",
-        "takeawayZh": "NOAEL 换算值比 MABEL 高出 215 倍！且因为三聚体在几何均值 √(Kd_tumor × Kd_CD3) 处达峰，过高浓度反而会因各自单臂饱和抑制突触形成。"
+        "title": "实验 1 · 核查摘要中的倍数说法",
+        "instructionZh": "找到以 µg 为共同单位的前两张卡，用第二张数值除以第一张，核对差距卡。把两项都换成 mg 后再相除。假设一份待核摘要写成 200 倍，计算实际倍数与 200 的差。",
+        "takeawayZh": "这里只复核虚构卡片的一致性，不能据此选择真实起始剂量。",
+        "task": {
+          "id": "C01-E1",
+          "simulatorType": "tce_mabel_sud",
+          "startZh": "载入本案参数，打开 Part A，保留全部参数，只做单位与比值核查。",
+          "stepsZh": [
+            "找到以 µg 为共同单位的前两张卡，用第二张数值除以第一张，核对差距卡。",
+            "把两项都换成 mg 后再相除。假设一份待核摘要写成 200 倍，计算实际倍数与 200 的差。"
+          ],
+          "checks": [
+            {
+              "labelZh": "同单位下的差距",
+              "value": 430.1,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "实算倍数减去 200",
+              "value": 230.1,
+              "tolerance": 0.05,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "解释共同换算因子相消。只转换分子会制造千倍误差。",
+            "起点并非约 200 倍，两个换算结果的距离也不代表实际风险倍率。"
+          ]
+        }
       },
       {
-        "title": "实验 2：用 Step-Up Dosing 将 IL-6 峰值削平 >60%",
-        "instructionZh": "切换到 Step-Up 模拟面板：对比直接首剂给予 10 mg vs Day 1 给予 1 mg 脱敏剂量 → Day 4 给予 5 mg → Day 8 达到 10 mg 目标剂量，观察 IL-6 峰值变化与第 21 天目标药浓是否受损。",
-        "takeawayZh": "低剂量 priming 耗竭/脱敏了初始 T 细胞爆发性细胞因子释放池，使后续进入 10 mg 全剂量时 IL-6 峰值大幅下降，同时稳态有效暴露完全保留！"
+        "title": "实验 2 · 核对峰值降幅的分母",
+        "instructionZh": "从两张 IL-6 峰值卡读取数值，用第一项减第二项。将差额除以第一项转成百分数，核对是否达到本题设定的 60% 比较线。",
+        "takeawayZh": "模型指标只能描述这两条演示曲线，不能用于判定人群安全性。",
+        "task": {
+          "id": "C01-E2",
+          "simulatorType": "tce_mabel_sud",
+          "startZh": "载入本案参数，切换到 Part B，保留本页初始曲线，勿改任何输入。",
+          "stepsZh": [
+            "从两张 IL-6 峰值卡读取数值，用第一项减第二项。",
+            "将差额除以第一项转成百分数，核对是否达到本题设定的 60% 比较线。"
+          ],
+          "checks": [
+            {
+              "labelZh": "两个模拟峰值之差",
+              "value": 193.6,
+              "tolerance": 0.1,
+              "unit": "pg/mL"
+            },
+            {
+              "labelZh": "相对第一个峰值的降幅",
+              "value": 41.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明以第一张卡为分母时，模拟降幅不足 60%。",
+            "两个峰值未必位于相同时间，降幅不等于不良事件发生率的降幅。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -393,7 +447,7 @@
         "issueId": "C01-ISS-3",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接锚定经核实的历史监管先例：Tarlatamab（Imdelltra，BLA 761344，2024 年获批）在 DeLLphi-301 随机双剂量研究中证实 10 mg Q2W（ORR 40.0%，mPFS 4.9 月）优于 10 倍高剂量 100 mg Q2W（ORR 31.8%，mPFS 3.9 月），并采用 C1D1 1 mg 阶梯预激与 22–24 小时监测；契合 FDA 2024 年 8 月 Project Optimus 终稿指南。",
         "titleZh": "Project Optimus 下的双抗随机双剂量优化：警惕高剂量 T 细胞耗竭与钟形药效陷阱",
         "titleEn": "Project Optimus Randomized Dual-Dose Optimization in TCEs: Avoiding High-Dose T-Cell Exhaustion",
@@ -442,7 +496,7 @@
         "issueId": "C01-ISS-4",
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定已获批双抗/皮下制剂真实监管里程碑：Teclistamab（Tecvayli，BLA 761291，2022）通过 SC 阶梯给药与深度缓解后转 Q2W 方案（及延迟重启表）落地 REMS 管理；Amivantamab SC（Rybrevant Faspro，PALOMA-3）借助 rHuPH20 使 IRR 从 66% 降至 13%、给药时间缩至 <5 分钟并维持 PK 非劣效（C2 AUC GMR 1.03，C4 Ctrough GMR 1.43）。",
         "titleZh": "IV 转 SC 缓释削峰与深度缓解期降频/停药重启表（Restart Table）工程化",
         "titleEn": "IV-to-SC PK Flattening, Response-Adapted De-Escalation, and Dose-Delay Restart Engineering",
@@ -503,7 +557,7 @@
         "clinicalBurdenReducedZh": "免除多适应症重复 SC 疗效 III 期、免除单独重启临床试验，并通过 M3 法挽救早期低剂量 BLQ 数据价值。",
         "dataInputsAndAssumptionsZh": "输入 FIH 密集 PK、Phase 1b/2 稀疏 PK、基线及纵向 sAg、ADA 滴度与体重/白蛋白协变量；假设不同瘤种在校正 sAg 后药动学-靶点占有关系一致。",
         "ichM15CredibilityRiskZh": "中-高风险；ICH M15 要求对高比例 BLQ 下的 TMDD 参数可辨识性、SC 吸收变异及延迟重启后的脱敏衰减半衰期开展 VPC 与敏感性分析。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -511,7 +565,7 @@
         "clinicalBurdenReducedZh": "以小样本估计精度随机（N=70–80）替代大型 III 期双剂量对照，缩短注册前剂量定标周期 12 个月。",
         "dataInputsAndAssumptionsZh": "输入稳态 Cavg/Ctrough、基线靶病灶总和（SLD）、sAg、纵向肿瘤缩瘤轨迹（TGI）、CRS/ICANS 分级与感染事件；假设首剂暴露驱动 CRS 而稳态谷浓度驱动持续抗肿瘤活性。",
         "ichM15CredibilityRiskZh": "高监管关注度；若暴露-疗效呈平缓甚至微降，需重点排查时间依赖清除引起的反向因果偏倚（选用 C1 预测暴露而非末次观测稳态暴露）。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -525,7 +579,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Given the 9-fold lower binding affinity of VTX-301 to cynomolgus CD3 compared to human CD3, justify why cynomolgus NOAEL/HNSTD should not be used and provide the mechanistic basis for your 9 µg MABEL starting dose and 3-fold accelerated titration triggers.",
         "reviewerConcernZh": "FDA 高度警惕申办方在 CD3 亲和力跨种属不匹配时借食蟹猴毒理拉高 FIH 起点，同时审视单患者 3 倍加速爬坡是否在尚未观察到早期细胞因子飙升前就跃迁至危险暴露区。",
         "rebuttalStrategyZh": "完全认同食蟹猴毒理仅用于评估脱靶组织安全而非定标人首剂，主动以最敏感人源 PBMC CRA IL-6/IFN-γ EC10（20 pM）结合最小受体占有率定标 9 µg 起点；展示 QSP 模拟证明 9→27→81 µg 均处于三元复合物低水平区，并设置刚性“Grade ≥1 CRS 或 IL-6 ≥5× 基线即刻退出 ATD”门控。",
@@ -541,7 +595,7 @@
       },
       {
         "agency": "PMDA (Japan)",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Considering that VTX-301 is a narrow-therapeutic-index T-cell engager carrying CRS and ICANS risks, clarify whether body-weight differences or baseline sAg profiles in Japanese patients require a dedicated Japanese Phase 1 safety cohort prior to global MRCT entry.",
         "reviewerConcernZh": "尽管 PMDA 于 2023 年 12 月 25 日发布通知（PSB/PED Notification No. 1225-2）取消多数药物的默认独立日本一期，但对窄治疗窗肿瘤药与高 CRS 风险双抗仍重点审查日本患者低体重引发的高固定剂量暴露及人种间细胞因子敏感性。",
         "rebuttalStrategyZh": "利用 PopPK 模拟展示 50 kg 日本患者在固定剂量 1 mg 预激→10 mg Q2W 下的 Cmax 仅比 75 kg 欧美患者高约 22%–28%，远低于 30 mg 组的已验证安全上限；结合白人/亚裔 PBMC 体外 CRA 无种族差异数据，提议免除独立日本一期，改在 MRCT 中嵌入 3–6 例日本哨兵安全导入队列（safety run-in）。",

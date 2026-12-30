@@ -71,7 +71,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "在 EOP2 剂量定标会上，面对单剂量 300 mg 陡峭的伪 E-R 四分位坡度与随机双剂量（150 mg vs 300 mg）揭示的「疗效平台 + 毒性陡升」真相，临床药理应主导哪项核心策略？",
+    "promptZh": "300 mg 组内的暴露四分位分析与 150 mg、300 mg 随机组间比较给出不同趋势。EOP2 讨论剂量时，你会如何整合疗效与毒性证据？",
     "stakeholders": [
       {
         "group": "Commercial / Medical Affairs",
@@ -101,39 +101,39 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：直接采信 300 mg 主队列的单因素四分位图（p = 0.002），在 Phase 3 中将剂量上调至 450 mg QD 力争将全人群暴露推入 Q4 区间以冲击 54% ORR",
-        "summaryZh": "彻底掉进单剂量 E-R 混杂陷阱，把预后混杂误当因果效应并盲目加量冲刺高毒区。",
+        "label": "按暴露分位的缓解率趋势上调剂量",
+        "summaryZh": "将单剂量组的四分位趋势外推到450 mg，以最高暴露组的缓解率作为预期获益。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA OCE 审评员几乎必然在 EOP2 会议上当场拆穿基线白蛋白与 ECOG 混杂并否决 450 mg 方案，甚至因缺乏 450 mg 安全依据下发严重安全警示。",
-        "scientificCritiqueZh": "疗效早已在 150–300 mg 进入平台期（40% vs 41%），强冲 450 mg 对 ORR 几乎零增益，却会将 Grade ≥3 毒性从 28% 进一步推高至 >50%，引发大规模减量与停药反噬无进展生存期（PFS）。",
-        "crossFunctionalImpactZh": "不仅会导致 Phase 3 患者因耐受性极差提前脱落而输掉试验，还将引发 EOP2 会议全面受挫。"
+        "regulatoryRiskZh": "450 mg 超过现有随机比较的范围。组内暴露关联不能替代该剂量的获益与安全性证据。",
+        "scientificCritiqueZh": "基线病情可能同时影响清除率与缓解概率。观察到较高暴露者反应更好，不代表给同一人增加剂量就能重现该差异。",
+        "crossFunctionalImpactZh": "若把分位观察值当成目标剂量的预期缓解率，会高估方案获益，并低估耐受性风险。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：仅凭 300 mg 队列样本量更大（N=120 vs 随机双臂 N=60），忽略随机 150 mg 臂结果直接锁定 300 mg 进 Phase 3，并在 EOP2 资料中省略基线协变量分位表以避免引发混杂争议",
-        "summaryZh": "企图隐藏基线失衡蒙混过关，继续把耐受性较差且无额外疗效收益的 300 mg 推入关键试验。",
+        "label": "按主队列的样本规模保留原剂量",
+        "summaryZh": "根据样本较大的300 mg组锁定原剂量，将基线分位表和随机组比较留待后续讨论。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA 临床药理审评团队会自动抓取递交的原始 XPT 数据集重跑多变量 E-R 校正与随机臂核对；隐瞒已知混杂不仅会招致信任危机，还会被要求补做随机剂量验证。",
-        "scientificCritiqueZh": "忽略随机对照（RCT 黄金因果证据）而盲从高混杂的观测性单剂量队列，违背现代生物统计与临床药理基本法则。",
-        "crossFunctionalImpactZh": "300 mg 下 28% 的 3 级毒性与高减量率将削弱患者长期用药依从性，商业上也不敌低毒高效的竞品。"
+        "regulatoryRiskZh": "需要报告与剂量选择有关的基线差异和随机比较结果，说明不同证据如何影响最终判断。",
+        "scientificCritiqueZh": "更大的样本可提高估计精度，却无法自动消除混杂。单剂量队列也无法直接估计两种剂量间的疗效差。",
+        "crossFunctionalImpactZh": "缺少较低剂量的对照资料，团队难以判断维持 300 mg 所增加的毒性负担是否值得。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：彻底否定全部暴露-反应建模的价值，宣布暴露与疗效毫无关联，随机挑选一个未经测试的极低剂量 50 mg QD 进入 Phase 3 以追求零不良反应",
-        "summaryZh": "从一个极端滑向另一个极端，把「150–300 mg 已达平台期」误曲解为「剂量低到 50 mg 也有效」。",
+        "label": "按随机组的疗效平台下探剂量",
+        "summaryZh": "将两随机组相近的缓解率外推到50 mg，以扩大耐受性优势为由选作下一阶段剂量。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "缺乏 50 mg 的药效暴露证据与临床数据支撑，既无法通过 FDA EOP2 剂量合理性审查，也极可能跌落到 EC50 以下引发 Phase 3 疗效全线崩盘。",
-        "scientificCritiqueZh": "在 150 mg（AUC = 38）和 300 mg（AUC = 55）呈平台，仅说明两者均已位于 Emax 曲线上肩部（EC50 ≈ 25–28 μg·h/mL），并不意味着向下滑至 50 mg（AUC ≈ 13）仍能维持 40% ORR。",
-        "crossFunctionalImpactZh": "盲目降到未经验证的极低剂量会让整个 Phase 3 投资血本无归。"
+        "regulatoryRiskZh": "50 mg 不在现有随机比较范围内，需说明支持该剂量疗效的证据和外推假设。",
+        "scientificCritiqueZh": "两组观察到的缓解率接近，不能证明整个剂量范围的疗效都相同。更低暴露可能已离开平台。",
+        "crossFunctionalImpactZh": "降低剂量可能改善耐受性，但现有结果不能量化改用 50 mg 后的疗效损失。"
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：以多变量 Logistic 回归校正基线 ECOG 与白蛋白混杂，叠加随机 150 vs 300 mg 实测与疗效/毒性双曲线净效用权衡，果断否决 450 mg 并在 EOP2 锁定低毒高效的 150 mg 进入 Phase 3",
-        "summaryZh": "教科书级别的 E-R 去混杂与 Project Optimus 净效用决策：第一，以基线四分位平衡表与多变量 Logistic 回归（校正后 AUC 疗效斜率由 p=0.002 归零至 p=0.42）彻底证伪 300 mg 单剂量伪坡度；第二，锚定随机双剂量（150 vs 300 mg）无混杂因果数据，揭示 150 mg 已稳坐疗效平台（40% vs 41%）且将 3 级毒性直接腰斩（13% vs 28%）；第三，用双 Logistic 疗效/毒性联合效用曲线（CUI）锁定 150 mg（或精简确认 150–200 mg）作为兼具优效、低毒与长疗程依从性的最优 Phase 3 剂量。",
+        "label": "按校正分析和随机比较选择剂量",
+        "summaryZh": "校正基线白蛋白和体能状态，结合随机组的疗效与毒性比较，优先考虑150 mg。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2003 E-R 指南与 2024 Project Optimus 终稿的最高审评标准，在 EOP2 会议上将赢得 FDA OCE 高度赞誉并顺利豁免上市后降剂 PMR。",
-        "scientificCritiqueZh": "清晰区分了「相关性 vs 因果性」与「观测性混杂 vs 随机化去混杂」，同时把疗效概率曲线与毒性概率曲线放在同一暴露坐标轴下量化净临床获益，严谨无懈。",
-        "crossFunctionalImpactZh": "既用硬核证据打消商业团队对 150 mg 损失疗效的顾虑，又大幅降低 Phase 3 停药退组率，显著提升 PFS/OS 长期获益概率。"
+        "regulatoryRiskZh": "应交代随机组规模、疗效差异的不确定性，以及模型校正后仍可能存在的混杂。",
+        "scientificCritiqueZh": "单剂量队列校正后的关联减弱，随机组的缓解率接近且较低剂量的重度毒性更少。两者共同支持优先评估低剂量，尚不能证明疗效等同。",
+        "crossFunctionalImpactZh": "把获益与毒性放在一起比较，能说明为什么优先考虑 150 mg，以及哪些问题仍需后续证据。"
       }
     ]
   },
@@ -141,8 +141,8 @@
     "simulatorType": "optimus_er_tradeoff",
     "simulatorTitleZh": "Exposure-Response（E-R）疗效平台 vs 毒性陡坡与临床净效用权衡模拟器",
     "simulatorPreset": {
-      "labelZh": "ERX-108 150 mg vs 300 mg vs 450 mg 疗效平台期与毒性陡坡净效用反转",
-      "targetHintZh": "拖动候选剂量依次对比 150 mg、300 mg 与 450 mg，观察 ORR 已近平台而毒性概率与净临床效用如何发生显著反转。",
+      "labelZh": "ERX-108 三个模拟输入点的响应与效用比较",
+      "targetHintZh": "用指标卡比较 180、300、480 mg 三个连续模型输入点。折线只采样预设网格，片数是按本题片规向上取整的演示。",
       "params": {
         "selectedDose_mg": 300,
         "d50Abs_mg": 160,
@@ -155,14 +155,99 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比 150 mg、300 mg 与 450 mg——亲眼见证「疗效几乎不涨、毒性一路飙升」的净效用反转",
-        "instructionZh": "加载默认预设（selectedDose = 300 mg，EC50 = 28 μg·h/mL，Emax = 48%，毒性斜率 = 0.25），记录 300 mg 下的预测 ORR、毒性概率与净效用；随后分别将剂量向右拖至 450 mg（商业冲动方案）和向左拖至 150–225 mg（优化方案），观察三条曲线的相对位移。",
-        "takeawayZh": "一旦稳态暴露超过 1.5–2× EC50 进入疗效上肩平台，继续把剂量从 150–225 mg 翻倍拉到 300–450 mg 仅换来微乎其微的 ORR 边际增量，却要付出毒性概率与片剂负担成倍攀升的沉重代价，净临床效用（CUI）不升反降！"
+        "title": "实验 1 · 把疗效变化和不良事件变化放在一起读",
+        "instructionZh": "比较三个模拟输入点的预测客观缓解率、预测 Grade ≥3 AE 和效用指数。只用上方指标卡读取当前值。",
+        "takeawayZh": "从 180 到 480 mg，模型的 ORR 上升 4.8 个百分点，Grade ≥3 AE 上升 27.2 个百分点。CUI 为 ORR 减去 1.2 倍 AE 百分数，结果取决于这项权重。",
+        "task": {
+          "id": "C108-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数，确认疗效半数暴露 EC50,eff 为 28 µg·h/mL，胃肠道毒性斜率为 0.25。",
+          "stepsZh": [
+            "先记录预设 300 mg 的 ORR、Grade ≥3 AE 和「每日服药负担」卡下方的 CUI。",
+            "把「评估候选剂量」调到 180 mg，再调到 480 mg，各记录同样三项。用两个端点的百分数相减。",
+            "核对三个 CUI 的大小顺序。手算时注意卡片中的百分数已经舍入。"
+          ],
+          "checks": [
+            {
+              "labelZh": "180 mg 的 CUI",
+              "value": 3.2,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "300 mg 的 CUI",
+              "value": -7.6,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "480 mg 的 CUI",
+              "value": -24.7,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "从 180 到 480 mg 的 ORR 变化",
+              "value": 4.8,
+              "tolerance": 0.1,
+              "unit": "个百分点"
+            },
+            {
+              "labelZh": "从 180 到 480 mg 的 AE 变化",
+              "value": 27.2,
+              "tolerance": 0.1,
+              "unit": "个百分点"
+            }
+          ],
+          "rubricZh": [
+            "用百分点报告两个端点的差异，说明效用下降的原因。",
+            "指出 CUI 是题设权重形成的比较指标，不能把网格最高分当作个体治疗建议。"
+          ]
+        }
       },
       {
-        "title": "实验 2：改变疗效 EC50 与毒性斜率，辨识何时该降剂、何时绝不可盲目降剂",
-        "instructionZh": "将毒性斜率保持在 0.25，把疗效 EC50 从 28 μg·h/mL 上调至 60 μg·h/mL，再对比 150 mg 与 300 mg 的净效用；体会为何必须依据真实无混杂 E-R 参数（而非主观拍脑袋）决定最优剂量。",
-        "takeawayZh": "只有当暴露已经跨过真实 EC50 进入平台区（如随机双剂量证实 150 mg 与 300 mg 疗效持平）时，降剂才能收获「疗效不减、毒性减半」的红利；若尚未进入平台，盲目降剂反而会折损疗效。"
+        "title": "实验 2 · 改变 EC50 后，哪个输出不动？",
+        "instructionZh": "只改变疗效半数暴露，检查药动、疗效和不良事件三项读数，说明模型中哪些关系彼此独立。",
+        "takeawayZh": "固定输入下，EC50 升高使相同 AUC 对应的 ORR 降低。该参数未进入本模型的吸收或不良事件方程，AUC 和 AE 概率因此不变。",
+        "task": {
+          "id": "C108-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数，保留评估候选剂量 300 mg 和胃肠道毒性斜率 0.25。",
+          "stepsZh": [
+            "记录 EC50,eff 为 28 µg·h/mL 时的 AUCss、ORR、Grade ≥3 AE 和 CUI。",
+            "只将「疗效半数暴露 EC50,eff」调到 60 µg·h/mL，再次记录四项，找出不变的两项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "EC50 为 60 时的 AUCss",
+              "value": 58.7,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "EC50 为 60 时的 ORR",
+              "value": 23.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "EC50 为 60 时的 Grade ≥3 AE",
+              "value": 36.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "EC50 为 60 时的 CUI",
+              "value": -20.1,
+              "tolerance": 0.05,
+              "unit": "分"
+            }
+          ],
+          "rubricZh": [
+            "指出 ORR 从 36.1% 降到 23.6%，CUI 下降，AUCss 和 AE 概率保持不变。",
+            "能说明这是当前方程的结构性假设，不能直接证明真实人群存在同样的独立关系。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -285,21 +370,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "改用事件发生前的标准初始暴露指标（如基于基线 CL 预测的 Cycle 1 稳态 AUC_ss,C1 或首次事件前时间平均暴露 Cavg,pre-event）重构安全 Logistic 与 Time-to-Event 模型",
+              "label": "用基线预测的初始暴露或首次事件前暴露重估风险",
               "verdict": "OPTIMAL",
-              "rationaleZh": "因果时间顺序铁律：原因（药物暴露）必须严格发生在结果（毒性事件与随后减量）之前！使用 Cycle 1 标称稳态暴露或事件前暴露即可彻底消灭减量带来的反向因果偏倚！"
+              "rationaleZh": "事件后减量会降低全程平均暴露，形成因果顺序倒置。初始或事件前暴露可减少这种偏差，仍需处理随访长短和基线风险差异。"
             },
             {
               "id": "OPT_B",
-              "label": "将所有中途发生过减量或停药的患者从安全 E-R 数据集中全部剔除以消除反向斜率",
+              "label": "限定在全程未减量且未停药者中，再估计暴露与毒性的关系",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "把因毒性减量的患者统统删掉，相当于把大部分发生毒性事件的正样本删光，会造成灾难性的选择偏倚与毒性严重低估。"
+              "rationaleZh": "减量或停药可能由毒性事件引起。按治疗后的行为筛选人群会排除部分高风险患者，导致选择偏倚。"
             },
             {
               "id": "OPT_C",
-              "label": "如实采信负斜率结论并在 EOP2 中声称高暴露具有保护胃肠道黏膜的奇特药理作用",
+              "label": "用全程平均暴露估计高暴露对胃肠道毒性的保护作用",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 审评员一眼就能看出减量引起的反向因果错误，这将严重损毁整个临床药理团队的专业信誉。"
+              "rationaleZh": "毒性可能先于减量出现，使发生事件者的平均暴露更低。负斜率本身不支持保护作用。"
             }
           ]
         },
@@ -333,21 +418,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "只要 Cmax 的 AIC 比 AUC 低 0.4，就说明统计学已确凿证明毒性由 Cmax 驱动，立即立项开发缓释片",
+              "label": "以峰浓度模型较低的 AIC 判定主要机制并开发缓释制剂",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ΔAIC < 2 在统计学上完全不可区分（纯属随机噪音），且高度共线性下单一 QD 频次在数学上根本无法将 Cmax 从 AUC 中独立解耦。"
+              "rationaleZh": "AIC 略低表示样本内对模型的相对支持略有不同，差距很小时不足以识别独立的毒性机制。"
             },
             {
               "id": "OPT_B",
-              "label": "如实报告单一 QD 频次下三指标高度共线性导致 ΔAIC 不可区分，优先以总暴露 AUC 为默认分析主指标；若团队高度怀疑 Cmax 驱动且有重大临床收益，则在探索队列引入少量等日剂量分次给药（如 75 mg BID vs 150 mg QD）以实质打破共线性",
+              "label": "用总暴露描述关联，再用不同给药频次的资料区分驱动指标",
               "verdict": "OPTIMAL",
-              "rationaleZh": "只有改变给药频次（QD vs BID）或结合食物削峰效应，才能在设计层面真正打破 Cmax 与 AUC 的高度共线性；在缺乏此类数据时坦诚汇报不可区分是资深建模师的基本素养！"
+              "rationaleZh": "在单一频次下，三个指标几乎同步变化。应说明选择 AUC 的理由，再看不同暴露形态的信息能否区分峰值和总暴露。"
             },
             {
               "id": "OPT_C",
-              "label": "将 Cmax、AUC 与 Ctrough 三个变量同时放进同一个多元 Logistic 回归方程里看谁的 p 值最小",
+              "label": "将三个指标共同纳入回归，按系数的显著性判定主导因素",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "把相关性 r = 0.96 的三个暴露指标同时塞进同一回归会引发严重多重共线性（方差膨胀因子 VIF > 20），导致系数符号翻转、估计完全崩溃。"
+              "rationaleZh": "高度相关的解释变量会使回归系数及其标准误对数据波动很敏感。按最小 p 值排序不能可靠识别毒性驱动因素。"
             }
           ]
         },
@@ -381,21 +466,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "仅向医疗总监汇报 150 mg 的群体中位 AUC（38 μg·h/mL）高于 EC50 即可，无需理会仅占 10% 的尾部人群",
+              "label": "以群体中位暴露高于半效浓度的幅度评估覆盖情况",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "只看群体中位数而忽视暴露分布宽度（IIV = 40%）是 E-R 应用常见疏漏，无法回应临床对低暴露失效率的合理关切。"
+              "rationaleZh": "中位数不反映低暴露端的分布。即使中位数高于 EC50，也无法判断有多少人低于它，或低于它会损失多少获益。"
             },
             {
               "id": "OPT_B",
-              "label": "因左尾 10% 患者暴露偏低，立刻把全人群剂量重新拉回 300 mg 让 90% 患者陪跑承受高毒性",
+              "label": "改用较高剂量作为全组方案，以低暴露端达标为选择依据",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "为了极少数左尾边缘人群而牺牲 90% 患者的耐受性（将 3 级毒性翻倍至 28%），在群体净效用上得不偿失。"
+              "rationaleZh": "提高总体用量可能改变低暴露端，也会增加其他人的毒性负担。只考察低端覆盖率没有评估这项取舍。"
             },
             {
               "id": "OPT_C",
-              "label": "将 PopPK 暴露分布（含 40% IIV）与去混杂后的疗效/安全 E-R 模型耦合开展群体积分模拟，对比 150 mg、200 mg 与 300 mg 的人群总体及第 10 百分位亚群净效用，同时排查可防可控的低暴露诱因（如严禁合用强 CYP 诱导剂）",
+              "label": "整合暴露分布和校正后的曲线，比较总体与低端净获益",
               "verdict": "OPTIMAL",
-              "rationaleZh": "通过「PopPK 分布 × E-R 概率曲线」全人群蒙特卡洛积分，能够精确回答左尾损失与右尾毒性增量的真实权衡（必要时对比 150 mg vs 200 mg），科学定锤！"
+              "rationaleZh": "群体分布与两条反应曲线结合后，可以同时评估低暴露端的获益损失和高暴露端的毒性代价。还应报告模型不确定性。"
             }
           ]
         },
@@ -429,21 +514,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "利用经验证的 PopPK + E-R 双曲线证明：① 发生毒性的高暴露患者减量至 100 mg 后仍落在 150 mg 典型有效暴露窗内且 3 级毒性大幅下降；② 合用强抑制剂（2× AUCR）时减至 75 mg 可精确匹配无抑制剂 150 mg 的稳态暴露，并提前锁定 CMC 50 mg/75 mg 商业片剂规格",
+              "label": "分别模拟两类减量后的暴露与获益风险，核对所需片剂规格",
               "verdict": "OPTIMAL",
-              "rationaleZh": "这正是 FDA 2003 E-R 指南与 ICH M15 倡导的「暴露匹配（Exposure Matching）」核心监管红利——用定量模型无缝打通不良反应减量、DDI 调剂与 CMC 规格设计！"
+              "rationaleZh": "两种减量情景的原因不同，需分别评估暴露分布、临床证据和可用规格。暴露匹配可以支持论证，但本身不能证明疗效等同。"
             },
             {
               "id": "OPT_B",
-              "label": "为了绝对保险，说明书直接规定凡出现任何 3 级毒性或合用强抑制剂者一律永久停药、绝不设减量阶梯",
+              "label": "因缺少低剂量随机疗效组，将两类情景归入永久停药管理",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "剥夺临床医生对可逆不良反应的减量管理手段会严重伤害患者获益与产品临床可用性。"
+              "rationaleZh": "缺少独立的低剂量疗效组会带来不确定性，却不足以说明两种情景都需要永久停药。"
             },
             {
               "id": "OPT_C",
-              "label": "只生产单一 150 mg 不可掰开包衣片，并在说明书中让患者自行用剪刀切半服用 75 mg",
+              "label": "沿用原包衣片，按分片后的标称含量估算减量可行性",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "无刻痕包衣抗肿瘤片剂（具细胞毒/致畸接触风险）绝不允许患者私自切割，CMC 审评必将直接否决。"
+              "rationaleZh": "标称含量的比例不能保证分片后的实际剂量、稳定性或操作安全，尤其是本案未验证分割的包衣片。"
             }
           ]
         },
@@ -459,7 +544,7 @@
         "clinicalBurdenReducedZh": "以无混杂随机双剂量 E-R 直接在 EOP2 锁定 150 mg 优效低毒剂量，免除上市后千万美元级 PMR 降剂试验",
         "dataInputsAndAssumptionsZh": "核心模型工具：Multivariable Confounder-Adjusted Logistic E-R & Clinical Utility Index；输入：Phase 1b 随机双臂 + Phase 2 主队列 Cycle 1 稳态暴露、ECOG、白蛋白、基线肿瘤大小、ORR 与 Grade ≥3 AE。",
         "ichM15CredibilityRiskZh": "高监管影响 RP2D 论证核心模型，须完整呈递混杂敏感性分析、随机臂一致性检验与 Hosmer-Lemeshow / VPC 校准图。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -481,7 +566,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your main 300 mg cohort showed an apparent steep positive E-R trend for ORR (Q1 18% to Q4 54%), yet you propose 150 mg for Phase 3. Provide rigorous evidence that 150 mg does not compromise efficacy, particularly in patients with lower exposure.",
         "reviewerConcernZh": "FDA OCE 审评员既防范过度给药，也同样严格把关「不能因为过度保守降剂而牺牲抗肿瘤疗效」。",
         "rebuttalStrategyZh": "呈递三层互证铁证：① 暴露 300 mg 单剂量内 Q1–Q4 严重的 ECOG/白蛋白/肿瘤负荷失衡及多变量校正后斜率归零（p = 0.42）；② 呈递随机 150 mg vs 300 mg 头对头无混杂实测（ORR 40% vs 41%，中位 DoR 一致，3 级毒性 13% vs 28%）；③ 呈递 PopPK-ER 全人群积分与高相对剂量强度（RDI 94% vs 76%）模拟，证明 150 mg 长期实际有效暴露与净效用全面占优。",

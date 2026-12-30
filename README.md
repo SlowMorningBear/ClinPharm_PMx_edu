@@ -1,6 +1,6 @@
 # PMx_edu — US Pharma Clinical Pharmacology & Pharmacometrics Interactive Studio
 
-[![QA Verified](https://img.shields.io/badge/QA-4--Layer%20Verified%20(250%20Audits)-137333)](#四重严谨复核机制-4-layer-qa)
+[![QA checks](https://img.shields.io/badge/QA-checks%20and%20scope-137333)](#校验与覆盖范围)
 [![Curriculum](https://img.shields.io/badge/Dossiers-118%20Programs%20%C2%B7%2013%20Tracks-1a73e8)](#全生命周期项目档案工作台-118-programs--472-cascading-issues)
 [![War Room](https://img.shields.io/badge/War%20Room-Causal%20%2B%20PMx%20%2B%20USPI-007b83)](#开放式新药研发定量模拟盘-campaign-war-room)
 [![Simulators](https://img.shields.io/badge/Engines-40%20Simulators%20%2B%2012%20PMx%20Labs-7627bb)](#交互式定量引擎与-pmx-排错工坊)
@@ -10,14 +10,14 @@
 
 - **在线零安装访问（GitHub Pages）**：`https://slowmorningbear.github.io/PMx_edu/`
 
-> **An interactive US Pharma Clinical Pharmacology & Pharmacometrics training platform and quantitative drug-development campaign simulator** spanning foundational NCA/PopPK through Pre-IND/FIH, NDA/BLA Filing, and Post-Marketing Lifecycle Management across all 7 modern modalities. Built with a **Google Material Design 3 Light/Dark interface**, **Hash deep-linking (`#/case/C69/act3`)**, a **6-dimension personal competency radar & wrong-answer review notebook**, **118 structured 5-Act dossiers across 13 curated tracks (each with calibrated case-specific simulator presets)**, **40 Python-verified PK/PD/PBPK/QSP/MIDD simulators**, **12 hands-on NM-TRAN dirty-data QC & NONMEM `.lst` troubleshooting labs**, **56 FDA/ICH/EMA guidances**, **58 verified regulatory and clinical precedents**, **6 cross-functional playbooks**, **an in-browser Pyodide WebAssembly Python runner**, and **250 independent audit ledger entries**.
+> **An interactive US Pharma Clinical Pharmacology & Pharmacometrics training platform and quantitative drug-development campaign simulator** spanning foundational NCA/PopPK through Pre-IND/FIH, NDA/BLA Filing, and Post-Marketing Lifecycle Management across all 7 modern modalities. Built with a **Google Material Design 3 Light/Dark interface**, **Hash deep-linking (`#/case/C69/act3`)**, a **6-dimension personal competency radar & wrong-answer review notebook**, **118 structured 5-Act dossiers across 13 curated tracks (with case-specific simulator presets)**, **40 interactive PK/PD/PBPK/QSP/MIDD simulators**, **12 hands-on NM-TRAN dirty-data QC & NONMEM `.lst` troubleshooting labs**, **56 FDA/ICH/EMA guidances**, **58 regulatory and historical cases**, **6 cross-functional playbooks**, **an in-browser Pyodide WebAssembly Python runner**, and **250 review ledger entries**.
 
 ---
 
 ## 界面架构、学习闭环与深度链接
 
 - **Google Material Design 3 亮/深双主题工作台**：采用 `#F8F9FA` 画布、`#F0F4F9` 低对比度色调容器、`#1A73E8` 主色与 1px `#DADCE0` 发丝边框，内置 Material Light 与 Material Dark 实时切换与本地偏好持久化。
-- **六维个人能力雷达与盲审错题档案**：本地自动持久化全部 **590 轮盲审决策**的首次最优率、错题待复盘列表与模拟盘战绩，实时绘制六维能力图谱并推荐薄弱路线，支持学习档案 JSON 跨设备导出与导入。
+- **六维练习记录和错题回顾**按本地档案显示。无作答的维度显示暂无数据。六个维度都有记录后可展开雷达图。可定位每一道错题，保留首答和最近一次结果，导入前预览差异并备份。
 - **全站 Hash 深度链接分享**：支持直达任意案例幕次（`#/case/C105/act3`）、定量引擎（`#/sandbox/mcp_mod_dose_finding`）与模拟盘指定原型和随机种子（`#/campaign?archetype=CD3_TCE&seed=202604`），刷新页面或使用浏览器前进/后退不丢失上下文。
 
 ---
@@ -26,24 +26,26 @@
 
 ### 方式一：在线直接使用（GitHub Pages）
 
-直接打开 **[https://slowmorningbear.github.io/PMx_edu/](https://slowmorningbear.github.io/PMx_edu/)** 即可体验全部 **118 套实战案例（13 大专题）、40 套交互定量模拟器、12 套 PMx 脏数据/NONMEM 排错工坊与 9 原型 × 8 阶段定量模拟盘**，采用按需分块懒加载架构，无需本地安装。
+[GitHub Pages](https://slowmorningbear.github.io/PMx_edu/) 展示已部署版本。开发分支改动需在本地构建或查看对应 PR 的检查记录。课程使用虚构项目和教学近似，不能据此作出临床或监管决定。
 
-### 方式二：本地运行（需 Node.js ≥ 18）
+### 方式二 · 本地运行
+
+建议使用与 CI 一致的 Node.js 24 和 Python 3.12。浏览器测试还需要 Chrome 或 Chromium，可用 `CHROME_PATH` 指定可执行文件。
 
 ```bash
 git clone https://github.com/SlowMorningBear/PMx_edu.git
 cd PMx_edu
-npm install
+npm ci
 npm run dev
 ```
 
 ### 全链路自动化校验与真实浏览器冒烟测试
 
 ```bash
-# Zod Schema & 238 份知识库引用完整性与分块编译 + 85 项 Python/TS 数学交叉校验（40/40 引擎）+ 58 项 Vitest 测试 + TypeScript 检查 + Vite 构建
+# 校验资料库并生成分块，再执行数学检查、单元测试、类型检查与生产构建
 npm run verify:all
 
-# Headless Chrome 真实浏览器 E2E 冒烟测试（路由、预设、排错工坊、模拟盘、主题切换与 0 控制台报错）
+# 在本地生产构建上核验站内资源、关键教学结果、交互和主题持久化
 npm run test:e2e
 ```
 
@@ -54,10 +56,10 @@ npm run test:e2e
 **Campaign War Room（因果叠加 · 模态原生危机 · PMx 诊断 · USPI 红线审校 · 双管线博弈）** 涵盖 **9 大市场重磅药竞品原型 × 8 大全生命周期研发阶段**，由底层隐藏物理动力学与随机种子实时运算驱动：
 
 - **Stage 1–2 · FIH 转化与 SAD/MAD 爬坡冲击**：整合多物种 PK、GLP 毒理 TK、起始剂量策略、BOIN/ATD 递增与早期 Backfill 决策。
-- **Stage 3 · PopPK 诊断工坊**：实时输出 **条件数 $\kappa$**、**CL $\eta$-Shrinkage & $\varepsilon$-Shrinkage**、**NPDE** 与 **pcVPC 90% 覆盖率**，支持在 `FOCE-I (M1)` 与 `SAEM+IMP (Beal M3)` 估计算法间切换并排查双隐藏混杂因子。
+- **Stage 3 · PopPK 教学诊断**展示模拟数据的 BLQ 比例、模型反馈和诊断指标。课堂规则演示 M1 与 M3 的取舍，不执行 NONMEM 拟合。
 - **Stage 4 · 模态原生跨部门危机与双管线博弈**：依据分子模态动态呈现原生 CMC/工艺桥接（口服 FFP→商业片 rBA、单抗 Process 2/预充针桥接、ADC 放大三分析物桥接、核酸自动注射笔、核药无载体同位素剂量学、静注预混袋），叠加 ClinOps 采血容差（Actual vs Nominal）及可选的双管线产能拥堵博弈。
 - **Stage 5–6 · 虚拟 Phase 3 CTS 与动态最优六大临药支柱**：同表对比 Conditional Power 与传播上游不确定度 $\omega$ 后的 Bayesian Assurance 及推荐 III 期样本量；DDI/QTc/肝肾损/儿科/MRCT 最优解随隐藏物理参数（$f_m$、hERG 安全窗、模态与 ICH M15 可信度）动态翻转，杜绝机械背板。
-- **Stage 7–8 · 48 小时 FDA IR 攻防、交互式 USPI 红线审校与战报回放**：依据分子真实物理参数动态生成 USPI Section 2.1 / 7.1 / 8.6-8.7 草案供逐条核准或标红修订，并支持完整战报 JSON 导出与导入复盘。
+- **Stage 7–8 · 模拟审评与战报**使用虚构数据校读说明书草案。V5 战报按锁定动作顺序重新计算结果。V4 战报可只读查看。
 
 ---
 
@@ -66,10 +68,11 @@ npm run test:e2e
 全部 **118 套旗舰案例（`C01`–`C118`）** 均构建为五幕式项目档案工作台（Program Dossier Workbench），按需懒加载：
 
 - **全阶段与全难度均衡覆盖**：**Intermediate 入门阶梯（12 课）** · **Advanced（22 课）** · **Principal（84 课）**；生命周期覆盖 **Pre-IND / FIH（45 课）** · **Phase 1（65 课）** · **Phase 1b / 2（53 课）** · **Phase 2b / 3（67 课）** · **NDA / BLA Filing（60 课）** · **Post-Marketing（14 课）**。
-- **Act 1 · 真实职场触发与级联问题图谱**：每套项目内置 **4 项上下游级联议题（共 472 项）**，严格区分 `VERIFIED_REAL_WORLD_EVENT` 与 `HIGH_PROBABILITY_DERIVED_SCENARIO`。
-- **Act 2 · 零剧透盲审决策沙盘**：共 **590 轮盲审拍板**，选项分布均衡（118 主决策最优解 **`A:30 / B:30 / C:29 / D:29`**；472 级联微决策 **`A:157 / B:158 / C:157`**）。
-- **Act 3 · 本案专属参数模拟器 + 代码下载 + 浏览器内 Python 运行**：全部 **118 课均绑定专属 `simulatorPreset` 参数锚点**（一键载入本案实测参数/恢复通用默认），内置零错误 KaTeX 数学公式与 **118 段可下载 NONMEM / mrgsolve / R / Python 代码**（Python 脚本支持浏览器内 Pyodide WebAssembly 实时执行）。
-- **Act 4 & Act 5 · 多机构监管攻防（354 组 FDA/EMA/PMDA/NMPA Q&A）+ 可执行临床方案蓝图（118 份）+ 跨部门英文沟通模板**。
+- **Act 1 · 项目背景与级联议题**包含 472 项练习。文献背景、教学改写和假设情景的适用范围见[出处说明](docs/teaching/source-review.md)。
+- **Act 2 · 590 道练习。** 显示顺序随机化，按选项 ID 记录。基础路线已修订 40 题，详见[题版与评估边界](docs/teaching/foundations-assessment.md)。
+- **Act 3 · 模拟与练习**覆盖 118 个预设和 236 项练习。236 项均提供分步操作和自评标准，共有 810 个数值核对项。读数按明确的单位与容差核对，论证部分按量表自评。118 份课件分为浏览器运行 25 份、本地运行 53 份、教学骨架 40 份。详见[环境、输入与复测](docs/teaching/course-artifacts.md)。
+- **Act 4 与 Act 5**包括 354 组模拟监管问答、118 份课堂方案和跨部门沟通模板。可在第四幕查看引用范围，在资料库反查来源。
+- **专题独立作业**可从概览进入第五幕。13 个专题各提供一份主作业和一份迁移题，可下载数据，在本页提交后导出作品并自评。见[入口、评分和双评试点方案](docs/teaching/assignments.md)。真实学员的延迟迁移表现尚待验证。
 
 ---
 
@@ -95,18 +98,24 @@ npm run test:e2e
 
 ## 交互式定量引擎与 PMx 排错工坊
 
-- **40 套按需懒加载定量模拟器**：全部经独立 Python 脚本完成 **85/85 项双语言数学交叉校验（覆盖 40/40 引擎 100%）** 与极端边界压力测试，覆盖 FIH 起始剂量三角互证、异速缩放/IVIVE-AO、SAD/MAD 封顶、hERG/MIST、肿瘤剂量优化、生物药剂学/皮肤与吸入 PBBM-VBE、新生儿发育成熟度、疫苗 CoP、DDI/TDI-PBPK/QTc、MCP-Mod、PopPK GOF、MBMA、Friberg、D-Optimal FIM、延迟启动与纵横联合 OS。
+- **40 套按需加载的定量模拟器。** 数值参考、边界和教学判定按具体输入逐项检查。涵盖 FIH、药物相互作用、生物药、暴露反应、剂量探索和群体模型等主题。
 - **12 套 PMx 一线动手排错工坊（NM-TRAN 脏数据质检 + NONMEM `.lst` 报错诊所）**：
-  - **6 套 NM-TRAN 脏数据质检实验**：在真实格式 NM-TRAN 数据表中定位区域 CRO 单位混用（`µg/mL` vs `ng/mL`）、终末 BLQ 未标 `MDV=1`、稳态漏录 `ADDL/II`、静注同侧采血臂污染、AM/PM 时钟倒挂与 IV 剂型误编 `CMT=1`，实时对比清洗前后的 PK 曲线与 NCA 指标（$C_{\max}$、$AUC_{0-t}$、$t_{1/2}$、$CL/F$）。
-  - **6 套 NONMEM `.lst` 报错诊所**：涵盖 `ERROR=134` 零梯度 `ALAG1`、`$COV` R-Matrix 奇异与共线性 $\kappa=4820$、`OMEGA` 撞边界与 68% $\eta$-Shrinkage、28% BLQ 切换 Beal M3、`ADVAN13` 刚性 TMDD 崩溃切 QSS 近似及 LTBS `LOG(0)` 浮点防护。
+  - 6 道数据质检题覆盖 18 种处置。可比较事件、观测和暴露积分。缺少终末斜率时，页面不报告推算的半衰期。
+  - 6 道日志题提供静态 NONMEM 日志、备选解释和复核步骤。
 
 ---
 
-## 四重严谨复核机制 (4-Layer QA)
+## 校验与覆盖范围
 
-1. **一手文献与官方数据库取证校验**：沉淀 **56 份 FDA/ICH/EMA 指南**与 **58 项真实审评/临床先例**；全部 PubMed 引用经 NCBI E-utilities 逐篇核验作者、标题与年份（零错配），全部 CDER NDA/BLA/ANDA 编号经美国 FDA OpenFDA API 核验（`0` 错配、`0` HTTP 404）。
-2. **100% 双语言数学交叉校验**：40 套模拟器、PMx 排错工坊与 War Room 因果推理引擎经 `scripts/verify_math_models.py`（**85/85 项独立 Python 校验**）与 `tests/*.test.ts`（**58/58 项 Vitest 测试**）双重验证。
-3. **全库代码、公式与盲审质量门禁**：全量 KaTeX 数学公式（`0` 错误）、118 段 NONMEM / mrgsolve / R / Python 代码、**`0` 原始 Markdown 泄漏**与 **`0` 选项剧透**，全数记录于 `library/verification/verification_ledger.json`（**250 条独立审计台账**）。
-4. **自动化构建、真实浏览器 E2E 与静态部署**：每次推送经 Zod 强类型校验、分块懒加载编译、数学校验、单元测试与生产构建后通过 GitHub Actions 自动部署至 GitHub Pages，并配齐 Headless Chrome 真实浏览器 E2E 冒烟脚本（`npm run test:e2e`）。
+1. [评估基线](docs/reviews/bdc95a9/README.md)记录首轮检查范围与已知问题。文献元数据、全文对结论的支持程度和教学情景的真实性分别核对。历史台账含条目和批次记录。
+2. `npm run verify:math` 执行 Python 与 TypeScript 数值对照及性质检查。各项输入与容差见 [验证脚本](scripts/verify_math_models.py)。模拟盘与工坊的回归用例见 [tests](tests)。
+3. 先运行 `npm run validate:library` 生成资料分块和目录，再运行 `npm test`。构建清单包含 118 个案例、40 套模拟器、12 道排错题、85 项数值对照和 552 条引文记录。检查数仅反映脚本的对照范围，当前测试通过情况见对应提交的 CI。
+4. PR 使用只读工作流校验。除生产构建和浏览器冒烟测试外，逐一检查沙盒无障碍、专题作品下载、离线题回收以及全部案例练习与复原。只有受信任的 main 推送或手动运行发布工作流才部署 Pages。浏览器测试单独报告 Google Fonts 的证书告警，站内资源、运行时和控制台错误仍使测试失败。设置 `PMX_E2E_ARTIFACTS` 可保存失败截图。
+
+[离线分卷与双评](docs/teaching/double-review.md) · [无障碍复测](docs/engineering/accessibility.md) · [参数和练习检查](docs/engineering/presets.md)
+
+[首页与第三、四幕性能实测](docs/teaching/route-performance.md) · [资料追溯与复核](docs/teaching/source-review.md)
+
+[依赖升级与复核方法](docs/engineering/dependencies.md) · [开发任务及依赖](https://github.com/SlowMorningBear/PMx_edu/issues?q=is%3Aissue+sort%3Acreated-asc)
 
 > **Disclaimer / 免责声明**：本项目所有内容、案例与模拟盘仅供临床药理与定量药理专业教育与培训使用，不构成具体临床试验设计或监管递交的正式法律/医学意见。

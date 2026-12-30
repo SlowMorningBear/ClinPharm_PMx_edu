@@ -30,12 +30,13 @@ export async function loadCaseById(caseId: string): Promise<CaseModule> {
   if (cached) return cached;
 
   const key = `./cases/${caseId}.json`;
-  const loader = caseModules[key] ?? caseModules['./cases/C01.json'];
+  const loader = caseModules[key];
   if (!loader) {
     throw new Error(`Case chunk not found for ${caseId}`);
   }
   const mod = await loader();
   const data = mod.default;
+  if (data.id !== caseId) throw new Error('Case resource does not match the requested ID');
   caseCache.set(data.id, data);
   return data;
 }

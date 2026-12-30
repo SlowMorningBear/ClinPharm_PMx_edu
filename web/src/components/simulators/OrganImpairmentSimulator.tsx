@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -33,10 +34,10 @@ export const OrganImpairmentSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          高蛋白结合药物肝/肾功能不全：对比 Total AUC Ratio vs Unbound AUCu Ratio 及自动生成 USPI 剂量建议
+          比较肝肾功能变化时的总暴露比与游离暴露比。表中缩放档位仅供本演示使用，不作为临床用药建议。
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ORG)}
+          onClick={() => setInp(preset.merge(DEFAULT_ORG))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -52,37 +53,25 @@ export const OrganImpairmentSimulator: React.FC = () => {
           <Slider
             label="肾脏原形排泄占比 fe,renal"
             value={inp.feRenal}
-            min={0.05}
-            max={0.9}
-            step={0.05}
-            unit=""
+            {...sliderDomains.organ_impairment_label.feRenal}
             onChange={(v) => setInp((p) => ({ ...p, feRenal: v }))}
           />
           <Slider
             label="正常血浆游离分数 fu,normal"
             value={inp.fuNormal}
-            min={0.02}
-            max={0.2}
-            step={0.01}
-            unit=""
+            {...sliderDomains.organ_impairment_label.fuNormal}
             onChange={(v) => setInp((p) => ({ ...p, fuNormal: v }))}
           />
           <Slider
             label="重度肝/肾损游离分数 fu,impaired"
             value={inp.fuImpaired}
-            min={0.02}
-            max={0.25}
-            step={0.01}
-            unit=""
+            {...sliderDomains.organ_impairment_label.fuImpaired}
             onChange={(v) => setInp((p) => ({ ...p, fuImpaired: v }))}
           />
           <Slider
             label="游离暴露安全上限 (vs 正常)"
             value={inp.safetyCeilingMultiplier}
-            min={1.4}
-            max={3.0}
-            step={0.1}
-            unit="×"
+            {...sliderDomains.organ_impairment_label.safetyCeilingMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, safetyCeilingMultiplier: v }))}
           />
         </div>
@@ -115,8 +104,8 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   <th className="px-3 py-2">人群分组</th>
                   <th className="px-3 py-2">Total Ratio</th>
                   <th className="px-3 py-2">Unbound Ratio</th>
-                  <th className="px-3 py-2">推荐剂量 / USPI 行动</th>
-                  <th className="px-3 py-2">调量后 AUCu</th>
+                  <th className="px-3 py-2">模拟输入档位</th>
+                  <th className="px-3 py-2">缩放后游离暴露比</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -128,17 +117,17 @@ export const OrganImpairmentSimulator: React.FC = () => {
                     <td className="px-3 py-2">
                       {r.uspiAction === 'NO_CHANGE' && (
                         <span className="rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                          维持 {r.recommendedDose_mg} mg QD
+                          原输入 {r.recommendedDose_mg} mg
                         </span>
                       )}
                       {r.uspiAction === 'DOSE_REDUCE' && (
                         <span className="rounded bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                          减量至 {r.recommendedDose_mg} mg QD
+                          缩放至 {r.recommendedDose_mg} mg
                         </span>
                       )}
                       {r.uspiAction === 'AVOID_OR_CONTRAINDICATE' && (
                         <span className="rounded bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
-                          Avoid Use (避免使用)
+                          无匹配档位
                         </span>
                       )}
                     </td>

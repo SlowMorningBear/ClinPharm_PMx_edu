@@ -135,14 +135,80 @@
     "simulatorTitleZh": "重症 ICU 抗菌药蒙特卡洛 PTA（%fT>MIC）与肾功能亢进（ARC）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 Phase 2b ICU ARC 崩盘，再用 3h 延长输注逆转胜局",
-        "instructionZh": "将「肌酐清除率 CLcr」拉到 150 mL/min（典型 ICU ARC），「目标病原菌 MIC」设为 8 mg/L，「药效目标 %fT>MIC」设为 50%–60%。先将「输注时长」调至 0.5 hr，观察 PTA 惨跌；再把「输注时长」拖到 3.0 hr，观察典型 %fT>MIC 与目标 MIC PTA 如何跃升突破 90% 绿线！",
-        "takeawayZh": "总剂量一毫克未加，仅靠把 0.5h 尖峰压平成 3h 输注平台，就能大幅拓宽游离药浓停留在 MIC 之上的时间窗，同时削减高 Cmax 神经毒性。"
+        "title": "实验 1 · 单条曲线与群体百分比用同一分母吗？",
+        "instructionZh": "读出典型情景下的时间占比与群体 PTA。指出一项数时间点，另一项数达标的模拟个体。此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。",
+        "takeawayZh": "先辨认百分比是针对时间还是针对群体，再解释差异。此题不比较治疗方案。",
+        "task": {
+          "id": "C19-E1",
+          "simulatorType": "antimicrobial_pta",
+          "startZh": "载入本案参数，保持所有虚构输入不变，先识别两张百分比卡。",
+          "stepsZh": [
+            "读出典型情景下的时间占比与群体 PTA。指出一项数时间点，另一项数达标的模拟个体。",
+            "此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "典型情景的时间占比",
+              "value": 45,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "群体 PTA",
+              "value": 16.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "达标的分位点数",
+              "value": 16,
+              "tolerance": 0,
+              "unit": "个"
+            }
+          ],
+          "rubricZh": [
+            "说明 45% 与 16.2% 的分母不同，不能直接相减解释疗效。",
+            "分位点为模型构造，16 个分位点不能当作真实研究中的 16 例。"
+          ]
+        }
       },
       {
-        "title": "实验 2：挑战更严苛的 75% fT>MIC 杀菌靶值与高 MIC 折点",
-        "instructionZh": "保持 CLcr = 160 mL/min（重度 ARC）与 3.0 hr 输注，将「药效目标 %fT>MIC」拉升至 70%–80%，观察 MIC = 8 mg/L 下 PTA 是否再度失守；对比提高剂量/缩短间隔（模拟 Q6H 更高日暴露）如何重新拉回 PTA ≥ 90%。",
-        "takeawayZh": "对于高危 VABP 1-log10 杀菌高靶值（如 cefiderocol 75% fT>MIC），单靠 3h 延长输注在极端 ARC 下仍不够，必须叠加 Q6H 缩短给药间隔！"
+        "title": "实验 2 · 检验不可选的 75% 判据",
+        "instructionZh": "确认滑块每格为 10 个百分点，先调到 70%，记录 PTA 和典型情景时间占比。再调到 80%，记录同两项。在达标集合随判据收紧只会缩小的假定下，给出 75% 时 PTA 的上下界。",
+        "takeawayZh": "当控件不支持指定值时，可以用单调性报告可核对的界限。",
+        "task": {
+          "id": "C19-E2",
+          "simulatorType": "antimicrobial_pta",
+          "startZh": "载入本案参数，保留全部过程参数，只改「药效目标」这一统计判据。",
+          "stepsZh": [
+            "确认滑块每格为 10 个百分点，先调到 70%，记录 PTA 和典型情景时间占比。",
+            "再调到 80%，记录同两项。在达标集合随判据收紧只会缩小的假定下，给出 75% 时 PTA 的上下界。"
+          ],
+          "checks": [
+            {
+              "labelZh": "75% 判据下 PTA 的下界",
+              "value": 2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "75% 判据下 PTA 的上界",
+              "value": 6.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "未变的时间占比",
+              "value": 45,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "80% 判据提供下界，70% 提供上界。提高判据不改变原始曲线。",
+            "达标率是阶梯函数，不能把两端均值当作 75% 时的精确结果。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -267,7 +333,7 @@
         "issueId": "C19-ISS-01",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Cefiderocol（Fetroja，NDA 209445，2019 年 11 月 cUTI 获批、2020 年 9 月拓展 HABP/VABP）真实 FDA 临床药理审批先例：FDA 采纳 PopPK/蒙特卡洛 PTA 模拟，在 USPI 中首创针对肾功能亢进（ARC，CrCl ≥120 mL/min）患者采用 2 g IV Q6H（3 小时延长输注）加频增效方案，打破“肾功能只减不加”的传统标签定式。",
         "titleZh": "ICU 肾功能亢进（ARC）疗效折损突围：3 小时延长输注联合 Q6H 加频捍卫 PTA ≥90%",
         "titleEn": "Overcoming ICU Augmented Renal Clearance (ARC): 3-Hour Extended Infusion + Q6H Intensification for ≥90% PTA",
@@ -316,7 +382,7 @@
         "issueId": "C19-ISS-02",
         "stage": "NDA / BLA Filing",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Cefiderocol（Fetroja，NDA 209445）及现代 FDA 抗感染肾损/CRRT 标签审批实践：在完成标准 I 期肾功能不全研究后，FDA 接受基于 PopPK + 体外/机械滤过清除方程的蒙特卡洛模拟直接为连续性肾脏替代治疗（CRRT：CVVH、CVVHD、CVVHDF）制定按超滤/透析流速分层的 USPI 剂量表，无需对每种 CRRT 模式重做独立临床试验。",
         "titleZh": "全谱肾功能分层与 ICU 连续性肾脏替代治疗（CRRT）模型驱动标签定标",
         "titleEn": "Full Renal-Spectrum & CRRT Effluent-Rate Dosing Table Driven by PopPK/PTA Simulation",
@@ -466,7 +532,7 @@
         "clinicalBurdenReducedZh": "直接支撑 USPI 全谱肾功能与 CRRT 废液流速剂量表，免除开展多项独立 ARC 与 CRRT 专设临床试验。",
         "dataInputsAndAssumptionsZh": "Phase 1 健康/肾损/IHD 密集 PK + Phase 2b/3 ICU 稀疏 PK + 体外 CRRT 筛系数（Sc≈0.85）；假设肾小球滤过清除与 CrCl 呈稳定函数关系且 ICU 分布容积膨胀可由危重度协变量捕获。",
         "ichM15CredibilityRiskZh": "高影响力监管决策（直接写入说明书剂量表）：须重点防范 Cockcroft-Gault 估算 CrCl 在极端肥胖或高龄 ICU 患者中的偏差，并验证极端 ARC（CrCl >180 mL/min）预测外推可靠性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -488,7 +554,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your proposed regimen increases total daily dose to 8 g/day (2 g Q6H, 3-hour infusion) in patients with CrCl ≥120 mL/min. Demonstrate that systemic exposure (AUC and Cmax) in ARC patients receiving 2 g Q6H remains within the safety margin established at 2 g Q8H in normal renal function, and justify the 8 mg/L susceptibility breakpoint.",
         "reviewerConcernZh": "FDA 抗感染团队严格审查日总量增至 8 g 是否引发 Cmax 癫痫或蓄积毒性，并核查 8 mg/L 高药敏折点是否被肺部 ELF 与临床治愈率共同支持。",
         "rebuttalStrategyZh": "展示蒙特卡洛模拟结果：在 CrCl ≥120 mL/min 下，2 g Q6H（3 h 输注）的稳态日 AUC 中位数与正常肾功能（CrCl 90 mL/min）2 g Q8H 几乎完全重合，且因 3 小时延长输注 Cmax 较既往 0.5 h 输注反而降低 40%（第 95 百分位 <160 mg/L，远低于 250 mg/L 阈值）；同时呈交血浆与肺 ELF 双室 PTA（MIC=8 mg/L 均 >90%）及 Phase 3 高 MIC 亚组临床治愈率。",

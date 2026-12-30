@@ -136,14 +136,98 @@
     "simulatorTitleZh": "窄治疗窗肿瘤药 E-R 平台 vs 迟发累积毒性临床效用模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化为什么 160 mg MTD 会输给低剂量（临床效用倒挂）",
-        "instructionZh": "调整剂量与高 GI/累积毒性参数，对比高位剂量与中等剂量在 ORR 增量（几乎平台）vs Grade ≥3 毒性跃升（陡峭爬坡）之间的净临床效用差值！",
-        "takeawayZh": "当疗效已接近平台而毒性处于指数陡坡时，多给的 33% 剂量换来的不是更高治愈率，而是更高的提前停药与 OS 损耗！"
+        "title": "实验 1 · 当缓解率与效用排序相反",
+        "instructionZh": "载入本案参数。保持 D50,abs 180 mg、β_GI 0.30。使用本课虚构的 120 和 160 mg 两个输入。将候选剂量设为 120 mg，读取 ORR、Grade ≥3 AE 以及每日服药负担卡下的 CUI。只改到 160 mg，记录同三项。用 ORR − 1.2 × AE 理解排序，填表使用界面 CUI。",
+        "takeawayZh": "权重改变可能改变排序。CUI 没有总生存期或随访信息，不能据此还原审评投票。",
+        "task": {
+          "id": "C16-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保持 D50,abs 180 mg、β_GI 0.30。使用本课虚构的 120 和 160 mg 两个输入。",
+          "stepsZh": [
+            "将候选剂量设为 120 mg，读取 ORR、Grade ≥3 AE 以及每日服药负担卡下的 CUI。",
+            "只改到 160 mg，记录同三项。用 ORR − 1.2 × AE 理解排序，填表使用界面 CUI。"
+          ],
+          "checks": [
+            {
+              "labelZh": "120 mg 的ORR",
+              "value": 26.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "120 mg 的Grade ≥3 AE",
+              "value": 21.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "120 mg 的CUI",
+              "value": 0.6,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "160 mg 的ORR",
+              "value": 29.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "160 mg 的Grade ≥3 AE",
+              "value": 27.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "160 mg 的CUI",
+              "value": -3.6,
+              "tolerance": 0.05,
+              "unit": "分"
+            }
+          ],
+          "rubricZh": [
+            "ORR 上升约 2.2 个百分点，AE 上升约 5.4 个百分点，CUI 因而下降。",
+            "用未舍入概率计算的 CUI 与用卡片百分数手算的结果可能相差约 0.1 分。"
+          ]
+        }
       },
       {
-        "title": "实验 2：为随机双剂量设计拉开足够的暴露分离度",
-        "instructionZh": "结合群体变异（IIV）比较间距过窄的两个剂量与合理间距（如 120 mg vs 160 mg 或 80 mg vs 160 mg）的暴露中位差，体会为什么间距太窄会导致两组暴露严重重叠、无法分辨优劣。",
-        "takeawayZh": "随机剂量优化不是形式主义——必须依托 PopPK 变异度选择暴露分离充分且跨过疗效/毒性拐点的候选剂量！"
+        "title": "实验 2 · 更宽的输入间距能证明人群分离吗？",
+        "instructionZh": "载入本案参数。沿用本案吸收上限 110 µg·h/mL 和 D50,abs 180 mg。依次设候选剂量 80、120、160 mg，记录 AUCss。用 160 mg 的读数分别减去 120 和 80 mg 的读数。检查页面是否给出了每组的个体间变异。",
+        "takeawayZh": "同样的均值差，在变异很大和很小时会产生不同重叠。这里没有个体样本或随机组间对比。",
+        "task": {
+          "id": "C16-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。沿用本案吸收上限 110 µg·h/mL 和 D50,abs 180 mg。",
+          "stepsZh": [
+            "依次设候选剂量 80、120、160 mg，记录 AUCss。",
+            "用 160 mg 的读数分别减去 120 和 80 mg 的读数。检查页面是否给出了每组的个体间变异。"
+          ],
+          "checks": [
+            {
+              "labelZh": "80 mg 的AUCss",
+              "value": 33.85,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "120 mg 的AUCss",
+              "value": 44,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "160 mg 的AUCss",
+              "value": 51.76,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            }
+          ],
+          "rubricZh": [
+            "按卡片计算，两组间距分别为 7.76 和 17.91 µg·h/mL。",
+            "典型值更远不代表分布不重叠。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -275,7 +359,7 @@
         "issueId": "C16-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定两大真实历史监管警示：2022 年 4 月 FDA PI3K 抑制剂类 ODAC 以 16–0（1 弃权）压倒性投票要求此后血液瘤 PI3K 药物必须基于随机数据与充分剂量优化（多个单臂高 ORR 药物在随机试验出现 OS 恶化，HR >1.0）；以及 Mobocertinib（Exkivity，NDA 215310，2021 年 9 月单臂加速批准 160 mg QD，因高 GI 毒性及 EXCLAIM-2 确证性 III 期 PFS 失败于 2023/2024 年撤市）。",
         "titleZh": "阻击“单臂 MTD 抢跑”灾难：在 16–0 ODAC 与 Mobocertinib 撤市阴影下逆转 EOP2 危机",
         "titleEn": "Halting the Single-Arm MTD Rush: Turning Around an EOP2 Crisis Post-PI3K ODAC (16–0) & Exkivity Withdrawal",
@@ -324,7 +408,7 @@
         "issueId": "C16-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Capivasertib（Truqap，400 mg BID 4 天给药 / 3 天停药间歇节拍，通过每周 3 天停药窗让外周 AKT2 胰岛素信号恢复以显著压低重度高血糖与腹泻，同时维持肿瘤内持续通路抑制）及间歇给药工程解决窄窗激酶抑制剂累积毒性的已核实监管实践。",
         "titleZh": "间歇给药节拍工程（4d ON / 3d OFF）：解耦慢性免疫/肠道毒性与肿瘤持续杀伤",
         "titleEn": "Intermittent Schedule Engineering (4d ON / 3d OFF): Decoupling Chronic GI/Infection Toxicity from Tumor Kill",
@@ -475,7 +559,7 @@
         "clinicalBurdenReducedZh": "以短周期随机双臂优化直接化解 EOP2 红牌危机，规避单臂闯关被拒或上市后撤市灾难。",
         "dataInputsAndAssumptionsZh": "采用预测基线无减量稳态 AUCss/Cmax（彻底消除减量引起的反向因果偏差）拟合 ORR 逻辑回归与晚发 Grade ≥3 腹泻/感染时间-事件（TTE）模型。",
         "ichM15CredibilityRiskZh": "极高监管影响力；FDA OCE 审评员必然复核是否存在不朽时间偏倚与基线疾病负荷混杂。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -483,7 +567,7 @@
         "clinicalBurdenReducedZh": "将多达 4–5 种备选间歇节拍收敛为单一最优方案与 120 mg 连续 QD 做双臂随机对比，节省 ≥100 例探索受试者。",
         "dataInputsAndAssumptionsZh": "输入临床前异种移植瘤间歇/连续 TGI、一期患者因 AE 停药期间腹泻缓解速率、靶点下游磷酸化生物标志物恢复半衰期及粪钙卫蛋白。",
         "ichM15CredibilityRiskZh": "中-高风险；用于缩小临床试错范围而非完全替代人体临床验证，需在随机双臂中实测配对 PD 与耐受指标验证模型预测。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -505,7 +589,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the 42% dose-reduction rate and 34% late Grade ≥3 GI/infection rate at 160 mg QD alongside a flat ORR curve across 120–160 mg, explain why your original single-arm MTD strategy would not repeat the OS detriment seen in the April 2022 PI3K ODAC and Exkivity withdrawal.",
         "reviewerConcernZh": "FDA OCE 对高减量率单臂 MTD 肿瘤药已实行零容忍政策，核心关切是隐性慢性毒性在无对照单臂中看似“可控”，一旦进入随机 III 期就会以感染死亡和早期停药形式摧毁 OS。",
         "rebuttalStrategyZh": "完全认同审评担忧并彻底放弃 160 mg 单臂抢跑：立即呈交前瞻性 1:1 随机剂量/节拍优化方案（120 mg 连续 QD vs 160 mg 4d ON / 3d OFF，N=80–90），展示基于无减量预测 AUC 的 E-R 毒性悬崖、QSP 间歇修复机理、PRO-CTCAE 收集计划，并承诺在 NDA 递交时同步启动含 OS 安全监测边界的全球确证性随机 III 期。",

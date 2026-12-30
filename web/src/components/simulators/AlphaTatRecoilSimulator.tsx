@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -34,7 +35,7 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
           Ac-225 靶向 α 核药剂量学模拟器：高 LET RBE=5 生物等效剂量与反冲子体（Fr-221 / Bi-213）肾脏重分布风险
         </span>
         <button
-          onClick={() => setInp(DEFAULT_ALPHA)}
+          onClick={() => setInp(preset.merge(DEFAULT_ALPHA))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -50,37 +51,25 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
           <Slider
             label="单周期给药活度 (8 MBq ≈ 100 kBq/kg)"
             value={inp.activityPerCycle_MBq}
-            min={3}
-            max={12}
-            step={0.5}
-            unit="MBq"
+            {...sliderDomains.alpha_tat_recoil.activityPerCycle_MBq}
             onChange={(v) => setInp((p) => ({ ...p, activityPerCycle_MBq: v }))}
           />
           <Slider
             label="总给药周期数 (Q8W)"
             value={inp.cycles}
-            min={2}
-            max={6}
-            step={1}
-            unit="周期"
+            {...sliderDomains.alpha_tat_recoil.cycles}
             onChange={(v) => setInp((p) => ({ ...p, cycles: v }))}
           />
           <Slider
             label="反冲子体 (Bi-213) 肾皮质重分布比例"
             value={inp.recoilKidneyRedistPct}
-            min={0}
-            max={60}
-            step={5}
-            unit="%"
+            {...sliderDomains.alpha_tat_recoil.recoilKidneyRedistPct}
             onChange={(v) => setInp((p) => ({ ...p, recoilKidneyRedistPct: v }))}
           />
           <Slider
             label="高 LET α 射线相对生物学效应 (RBE)"
             value={inp.rbeFactor}
-            min={1}
-            max={5}
-            step={1}
-            unit="×"
+            {...sliderDomains.alpha_tat_recoil.rbeFactor}
             onChange={(v) => setInp((p) => ({ ...p, rbeFactor: v }))}
           />
         </div>

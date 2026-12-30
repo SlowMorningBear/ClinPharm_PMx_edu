@@ -134,14 +134,80 @@
     "simulatorTitleZh": "受影响分析批偏差敏感性检验（原始全量 vs 隔离可疑批次/偏差纠偏）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化局部低浓度手动重积分对终末消除相参数与 DDI AUC 比值的敏感性影响",
-        "instructionZh": "将左侧终末相缺失/异常比例从 5%（模拟 6/58 批次局部低浓度扰动）调高至 35%（模拟系统性大面积失真），观察终末半衰期估算偏差如何从微弱可忽略（<5%）跃升至灾难性失真（>50%）！",
-        "takeawayZh": "定量敏感性测试是向 FDA OSIS/OCP 证明“局部 6 批扰动不改变 DDI/PopPK 结论”的硬核科学尺子。"
+        "title": "实验 1 · 改动低值比例能解释复核差异吗？",
+        "instructionZh": "记录 BLQ 为 30% 时的 M1 半衰期，再把 BLQ 调至 15%。读取新的 M1 和 M3 半衰期。比较这次改变对两法的影响，并列出无法由滑块核查的原始记录。",
+        "takeawayZh": "这是删失敏感性演示，不能重现色谱重积分，也无法从半衰期单独得到 AUC 比值。",
+        "task": {
+          "id": "C54-E1",
+          "simulatorType": "blq_m3_tvc_bias",
+          "startZh": "载入本案参数，把 BLQ 当作记录缺失的代理变量，保留 20 h。",
+          "stepsZh": [
+            "记录 BLQ 为 30% 时的 M1 半衰期，再把 BLQ 调至 15%。",
+            "读取新的 M1 和 M3 半衰期。比较这次改变对两法的影响，并列出无法由滑块核查的原始记录。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 M1",
+              "value": 27.2,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "调整后 M1",
+              "value": 23.2,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "调整后 M3",
+              "value": 20.1,
+              "tolerance": 0.05,
+              "unit": "h"
+            }
+          ],
+          "rubricZh": [
+            "使用两组半衰期差异指出 M1 对此输入更敏感。",
+            "BLQ 比例没有峰形或积分边界信息。需另查原始记录和修改日志才能解释差异。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证系统性偏差（如餐后乳糜血基质效应）绝不能靠简单忽略过关",
-        "instructionZh": "对比局部随机扰动与持续单向混杂偏差的显著差异，理解为何 Study 107（局部 6/58 批）与 Phase 3 PopPK（82% 洁净独立来源）可通过剔除敏感性过关，而 Study 104（餐后样本系统性 ISR 失败）必须依托 Tube B 备份样在洁净实验室 Y 复测根治。",
-        "takeawayZh": "区分“可隔离的局部噪声”与“影响主比值的系统性基质偏差”，正是顶级临床药理负责人处理 BIMO Form 483 的分水岭！"
+        "title": "实验 2 · 相同偏差会在比值中消失吗？",
+        "instructionZh": "读出 30% BLQ 时的 M1 百分偏差。另设两份虚构汇总面积分别为 120 与 100，计算前者除以后者。若两份面积都乘 0.8，重算比值。再从原始两数出发，只给分子乘 0.8，重新比较。",
+        "takeawayZh": "即使比值稳定，也不能据此排除两组绝对读数共同偏低。",
+        "task": {
+          "id": "C54-E2",
+          "simulatorType": "blq_m3_tvc_bias",
+          "startZh": "载入本案参数，核对 M1 高估偏差，随后另做纸笔例题。",
+          "stepsZh": [
+            "读出 30% BLQ 时的 M1 百分偏差。另设两份虚构汇总面积分别为 120 与 100，计算前者除以后者。",
+            "若两份面积都乘 0.8，重算比值。再从原始两数出发，只给分子乘 0.8，重新比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "卡片 M1 偏差",
+              "value": 36.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "共同缩放的面积比",
+              "value": 1.2,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "仅分子缩放的面积比",
+              "value": 0.96,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "同一乘数在比值中相消，单侧偏移却能改变比值相对 1 的方向。",
+            "0.8 是独立假设，不能从 M1 偏差倒推出基质效应。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -270,7 +336,7 @@
         "issueId": "C54-ISS-1",
         "stage": "NDA / BLA Filing",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史执法与监管范式：借鉴 Cetero (2011)、Semler (2016) 与 Synchron (2021–2022) 等重大 FDA OSIS/BIMO 生物分析核查执法先例以及 ICH M10（2022 年 11 月 FDA 终稿：ISR 法定门槛 ≥67% 偏差在 ±20% 内）——一旦 CRO 收到 Form 483，FDA 区分“系统性伪造（全盘作废）”与“可隔离合规/技术缺陷（通过审计追踪核查 + 备份样复测 + 敏感性重算救援）”的红线极其清晰。",
         "titleZh": "PDUFA 前 90 天生死 10 工作日：界定 CRO Form 483 污染边界与三轨定量敏感性救援",
         "titleEn": "90 Days to PDUFA: Bounding CRO Form 483 Contamination & Executing 3-Track PK Sensitivity Rescue",
@@ -470,7 +536,7 @@
         "clinicalBurdenReducedZh": "10 天内保住整个 Phase 3 PopPK/E-R 模块并免除重测或重做 III 期稀疏采样，直接守住 PDUFA 按期获批。",
         "dataInputsAndAssumptionsZh": "全量 Phase 1–3 PK 数据集（明确标记 CRO X vs CRO Y 与受影响分析批号）；假设 CRO X 18% 样本按中心分配而非按特定人群偏倚分配。",
         "ichM15CredibilityRiskZh": "极高监管审计关注度 COU：剔除前后参数偏移必须 <5%、协变量 90% CI 森林图高度重叠，且须附带原始非删减与删减双套可一键复现 NONMEM 代码。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -492,7 +558,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Following the FDA OSIS inspection of CRO X (manual re-integration in 6 runs of DDI Study 107, 61% ISR failure in Food-Effect Study 104, and audit-trail review gaps), demonstrate within 10 business days that the findings do not reflect systemic data falsification and quantify the exact impact on all NDA labeling claims.",
         "reviewerConcernZh": "FDA OSIS 与 OCP 首要底线是排查是否存在类似 Cetero/Semler 的系统性造假；若确属可隔离技术缺陷，则必须看到经独立核查的定量敏感性边界与彻底的 ISR 补救方案。",
         "rebuttalStrategyZh": "10 个工作日内递交四重铁证：（1）独立第三方 QA 对 CRO X 原始仪器电子数据（.raw/.wiff）100% 审计追踪法证报告，确证零删除/零造假且缺陷严格限定于 6 批 42 个低浓度峰与乳糜血基质；（2）DDI 107 三情景重算（原值、还原自动积分、彻底剔除 6 批）证明 DDI 倍数偏移 <2.1% 且 PBPK 机理吻合；（3）Phase 3 PopPK/E-R 完全剔除 CRO X 18% 样本后全部参数与标签结论偏移 <2.5%；（4）主动隔离 Study 104 并于洁净 Tier-1 实验室 Y 使用有效 24 个月稳定窗内 Tube B 备份样完成防乳糜血 SPE 优化复测（21 天交付，ISR 达 92%）。",
@@ -508,7 +574,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the FDA OSIS Form 483 findings at CRO X, please clarify whether the same affected clinical pharmacology studies (104 and 107) were submitted in the European MAA dossier and provide full GCP/GLP audit documentation for the CRO Y Tube B re-assay.",
         "reviewerConcernZh": "FDA OSIS 核查发现会通过美欧监管保密协议即时共享给 EMA 检查组，若申办方未主动同步更新欧洲 MAA 卷宗，将面临 EMA 严厉合规追责。",
         "rebuttalStrategyZh": "在收到 OSIS Form 483 后 72 小时内主动向 EMA 审评报告员（Rapporteur）透明通报全部事件边界、第三方审计追踪核查结论、三轨敏感性重算及 CRO Y 防乳糜血 Tube B 复测包，确保美欧两局审评卷宗同步更新为 100% 洁净一致数据。",

@@ -1,5 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
+import { PrecisionSlider as Slider } from './PrecisionSlider';
 import {
   Bar,
   BarChart,
@@ -24,34 +26,7 @@ import {
   type FribergMyeloInput,
 } from '@web/engine/pkpdEngine';
 
-const Slider: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit?: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit = '', onChange }) => (
-  <div>
-    <div className="mb-1 flex justify-between text-xs">
-      <span className="font-medium text-slate-700">{label}</span>
-      <span className="font-mono font-bold text-pharma-800">
-        {value}
-        {unit}
-      </span>
-    </div>
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={step}
-      value={value}
-      onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full accent-pharma-600"
-    />
-  </div>
-);
+
 
 const Kpi: React.FC<{
   label: string;
@@ -119,13 +94,13 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
-          <Slider label="候选药目标剂量" value={dose} min={10} max={250} step={10} unit=" mg" onChange={setDose} />
-          <Slider label="候选药 Emax（超安慰剂）" value={emax} min={40} max={82} step={2} unit="%" onChange={setEmax} />
-          <Slider label="候选药 ED50" value={ed50} min={10} max={100} step={2} unit=" mg" onChange={setEd50} />
-          <Slider label="市场标杆 SOC 应答率" value={soc} min={45} max={80} step={1} unit="%" onChange={setSoc} />
-          <Slider label="商业差异化 TPP 门槛 (+Δ)" value={tpp} min={2} max={15} step={1} unit="%" onChange={setTpp} />
-          <Slider label="试验间异质性 τ (MBMA)" value={tau} min={1} max={10} step={0.5} unit="%" onChange={setTau} />
-          <Slider label="Phase 3 单臂样本量 N" value={nArm} min={60} max={350} step={10} onChange={setNArm} />
+          <Slider label="候选药目标剂量" value={dose} {...sliderDomains.mbma_benchmark_pos.dose} onChange={setDose} />
+          <Slider label="候选药 Emax（超安慰剂）" value={emax} {...sliderDomains.mbma_benchmark_pos.emax} onChange={setEmax} />
+          <Slider label="候选药 ED50" value={ed50} {...sliderDomains.mbma_benchmark_pos.ed50} onChange={setEd50} />
+          <Slider label="市场标杆 SOC 应答率" value={soc} {...sliderDomains.mbma_benchmark_pos.soc} onChange={setSoc} />
+          <Slider label="商业差异化 TPP 门槛 (+Δ)" value={tpp} {...sliderDomains.mbma_benchmark_pos.tpp} onChange={setTpp} />
+          <Slider label="试验间异质性 τ (MBMA)" value={tau} {...sliderDomains.mbma_benchmark_pos.tau} onChange={setTau} />
+          <Slider label="Phase 3 单臂样本量 N" value={nArm} {...sliderDomains.mbma_benchmark_pos.nArm} onChange={setNArm} />
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
           <ResponsiveContainer width="100%" height="100%">
@@ -189,10 +164,10 @@ export const FribergMyeloSimulator: React.FC = () => {
               </button>
             ))}
           </div>
-          <Slider label="单周期剂量" value={dose} min={60} max={280} step={10} unit=" mg" onChange={setDose} />
-          <Slider label="骨髓成熟平均通过时间 MTT" value={mtt} min={80} max={145} step={5} unit=" h" onChange={setMtt} />
-          <Slider label="内源 G-CSF 反馈指数 γ" value={gamma} min={0.1} max={0.28} step={0.01} onChange={setGamma} />
-          <Slider label="药物骨髓抑制斜率 Slope" value={slope} min={0.1} max={0.45} step={0.02} onChange={setSlope} />
+          <Slider label="单周期剂量" value={dose} {...sliderDomains.friberg_myelosuppression.dose} onChange={setDose} />
+          <Slider label="骨髓成熟平均通过时间 MTT" value={mtt} {...sliderDomains.friberg_myelosuppression.mtt} onChange={setMtt} />
+          <Slider label="内源 G-CSF 反馈指数 γ" value={gamma} {...sliderDomains.friberg_myelosuppression.gamma} onChange={setGamma} />
+          <Slider label="药物骨髓抑制斜率 Slope" value={slope} {...sliderDomains.friberg_myelosuppression.slope} onChange={setSlope} />
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
           <ResponsiveContainer width="100%" height="100%">
@@ -252,8 +227,8 @@ export const DOptimalFimSimulator: React.FC = () => {
               </button>
             ))}
           </div>
-          <Slider label="入组受试者数 N" value={nSubj} min={8} max={60} step={2} onChange={setNSubj} />
-          <Slider label="比例测定残差 CV" value={cv} min={8} max={35} step={1} unit="%" onChange={setCv} />
+          <Slider label="入组受试者数 N" value={nSubj} {...sliderDomains.doptimal_fim_design.nSubj} onChange={setNSubj} />
+          <Slider label="比例测定残差 CV" value={cv} {...sliderDomains.doptimal_fim_design.cv} onChange={setCv} />
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
           <ResponsiveContainer width="100%" height="100%">
@@ -305,8 +280,8 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
           tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
         />
         <Kpi
-          label="疾病修饰判定 (Delayed-Start)"
-          value={res.trueDiseaseModificationProven ? '疾病修饰 (斜率不可逆)' : '纯对症偏移 (切换后收敛)'}
+          label="残余差值判读 (Delayed-Start)"
+          value={res.trueDiseaseModificationProven ? '残余差值 ≥ 0.25 分' : '残余差值 < 0.25 分'}
           tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
         />
         <Kpi label="RTTE 年化事件率 (HR)" value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />
@@ -327,9 +302,9 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
               对症改善（平行偏移）
             </button>
           </div>
-          <Slider label="自然疾病进展斜率 α" value={slope} min={0.8} max={2.8} step={0.1} unit=" 分/年" onChange={setSlope} />
-          <Slider label="药物效应强度（斜率减缓%）" value={effect} min={10} max={55} step={5} unit="%" onChange={setEffect} />
-          <Slider label="RTTE 基线年发作/出血率" value={baseRate} min={4} max={24} step={1} unit=" 次/年" onChange={setBaseRate} />
+          <Slider label="自然疾病进展斜率 α" value={slope} {...sliderDomains.disease_prog_rtte.slope} onChange={setSlope} />
+          <Slider label="药物效应强度（斜率减缓%）" value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
+          <Slider label="RTTE 基线年发作/出血率" value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
           <ResponsiveContainer width="100%" height="100%">

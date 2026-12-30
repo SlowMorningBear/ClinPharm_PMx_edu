@@ -142,14 +142,86 @@
     "simulatorTitleZh": "纵横联合模型（M-蛋白纵向轨迹 → 实时总生存 OS）与永生时间偏倚量化引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼拆穿“永生时间偏倚”如何把真实 HR = 0.60 魔术般伪装成 HR = 0.38",
-        "instructionZh": "设基线 M0=35 g/L、杀伤 k_d=0.55/mo、耐药 λ=0.08/mo、耦合 α=0.032，把「朴素应答者分类窗口」从 2 个月一路滑至 9 个月，对比绿色「联合模型无偏 HR」与红色「朴素应答者 HR（永生时间偏倚）」的裂口！",
-        "takeawayZh": "分类窗口越长，白送给应答者的“永生无死亡时间”越多，朴素 HR 被人为压低 30%–50%！唯有纵横联合模型（Joint Model）给出的 HR 恒定无偏！"
+        "title": "实验 1 · 分类窗口如何改变朴素 HR？",
+        "instructionZh": "记录联合模型和朴素应答者 HR，找出离 1 更远的一项。将分类窗口改为 2 个月，再读两项，同时核对 24 个月总生存率是否变化。",
+        "takeawayZh": "改变分类规则就能改变关联强度，不需要同时改变生存轨迹。",
+        "task": {
+          "id": "C63-E1",
+          "simulatorType": "joint_biomarker_survival",
+          "startZh": "载入本案参数，固定模型系数，起始应答者分类窗口为 6 个月。",
+          "stepsZh": [
+            "记录联合模型和朴素应答者 HR，找出离 1 更远的一项。",
+            "将分类窗口改为 2 个月，再读两项，同时核对 24 个月总生存率是否变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点联合 HR",
+              "value": 0.25,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "6 月窗口朴素 HR",
+              "value": 0.16,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "2 月窗口朴素 HR",
+              "value": 0.22,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "窗口缩短后朴素值更靠近联合值，联合值和 24 月总生存率不变。",
+            "应答者须存活至可分类时点，按未来状态分组会带来选择偏差。联合值也不能自动视为真值。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验药物杀伤速率 k_d 与耐药衰减 λ 对 24 个月总生存率的真实传导",
-        "instructionZh": "将杀伤速率 k_d 从 0.35 提至 0.75，同时观察 M-蛋白谷值（蓝线）与联合模型 24 个月 OS（绿线）相对对照组（灰虚线）的同步拉开。",
-        "takeawayZh": "一旦建立经过验证的 PK → M-蛋白 → OS 联合桥梁，团队无需苦等 3 年总生存成熟，即可在 II 期 12 个月时精准评估不同维持给药间隔的长期生存收益！"
+        "title": "实验 2 · 谷值变化能否直接预测 HR 的变化？",
+        "instructionZh": "记录起点 M-蛋白最低值、24 月总生存率和联合 HR。把耐药衰减速率 λ 从每月 0.08 改到 0.15，重读卡片，计算 24 月总生存率下降的百分点数。",
+        "takeawayZh": "应分别报告标志物、时间点和生存汇总量，避免把它们当成同一终点。",
+        "task": {
+          "id": "C63-E2",
+          "simulatorType": "joint_biomarker_survival",
+          "startZh": "载入本案参数，保留 k_d 为每月 0.55 和 6 月分类窗口。",
+          "stepsZh": [
+            "记录起点 M-蛋白最低值、24 月总生存率和联合 HR。",
+            "把耐药衰减速率 λ 从每月 0.08 改到 0.15，重读卡片，计算 24 月总生存率下降的百分点数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点最低值",
+              "value": 2.3,
+              "tolerance": 0.05,
+              "unit": "g/L"
+            },
+            {
+              "labelZh": "调整后最低值",
+              "value": 8.2,
+              "tolerance": 0.05,
+              "unit": "g/L"
+            },
+            {
+              "labelZh": "总生存率降幅",
+              "value": 6.8,
+              "tolerance": 0.05,
+              "unit": "个百分点"
+            },
+            {
+              "labelZh": "调整后联合 HR",
+              "value": 0.25,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "最低值升高，24 月总生存率从 69.8% 变到 63%，但两次显示的 HR 均为 0.25。",
+            "固定时点的生存率不同，无法由一个汇总 HR 唯一恢复整条生存曲线。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -260,7 +332,7 @@
         "issueId": "C63-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Desmée et al. (Biometrics 2017, PMID 27148956) 经典联合模型对比研究：纵向生物标志物与生存风险之间存在多种耦合形式——“当前绝对值 M_i(t)”、“当前斜率 dM_i(t)/dt（加速反弹）”以及“累计曲线下面积 ∫M_i(u)du”，必须通过 BIC/LRT 与 Brier 预测得分实证遴选最优耦合结构。",
         "titleZh": "联合模型耦合结构遴选：当前值 M(t) vs 瞬时斜率 dM/dt（反弹预警）谁最能预测 OS？",
         "titleEn": "Selecting the Optimal Joint Association Structure: Current Value vs Current Slope vs AUC",
@@ -456,7 +528,7 @@
         "clinicalBurdenReducedZh": "避免按虚夸 HR 欠把握度立项酿成 $220M III 期失败，保留 100% 早期事件信息。",
         "dataInputsAndAssumptionsZh": "SAEM 非线性纵横联合模型（M-蛋白 ODE + 实时值/斜率耦合 OS 风险 + Beal M3 深缓解截尾）。",
         "ichM15CredibilityRiskZh": "低–中：须通过纵向分位数 VPC + KM 生存 VPC 双重校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -464,7 +536,7 @@
         "clinicalBurdenReducedZh": "免除耗时数年的独立维持期非劣效对照臂，首轮即拿 Q2W 高便利标签。",
         "dataInputsAndAssumptionsZh": "时变 TMDD PopPK 耦合 M-蛋白杀伤-再生 ODE 与生存风险积分。",
         "ichM15CredibilityRiskZh": "低–中：已获 FDA Sarclisa BLA 761113 同靶点监管先例背书。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -478,7 +550,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Demonstrate that your joint M-protein–OS model adequately predicts both the longitudinal biomarker trajectory (including <LLOQ deep responses) and the Kaplan-Meier OS curve across baseline tumor-burden quartiles.",
         "reviewerConcernZh": "FDA OCE 核查联合模型是否在高/低基线负荷亚群和深度缓解区均具备无偏校准度。",
         "rebuttalStrategyZh": "递交双维度诊断图：① 按基线 M-蛋白四分位分层的纵向 pcVPC + BLQ（CR）占比随时间 VPC；② 联合仿真 Kaplan-Meier OS 90% 预测带覆盖实测曲线，叠加 Value+Slope 耦合 BIC 对比。",

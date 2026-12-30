@@ -143,14 +143,80 @@
     "simulatorTitleZh": "重复事件风险（RTTE）出血/发作率削减与纵向进展互动引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：观察 RTTE 风险比（HR）如何将年出血率从 15 次/年压低至 <2 次/年",
-        "instructionZh": "将「RTTE 基线年化事件率」调至 15 次/年（重度血友病 A 典型值），逐步提高「药物核心效应强度 (%)」从 10% 到 55%，观察右下角 RTTE 风险比（HR）与治疗后年事件率的急剧塌缩。",
-        "takeawayZh": "当目标血药浓度跨过 EC85–EC90 平台（如 emicizumab >45 μg/mL），瞬时风险函数 h(t) 被压制 85% 以上，年化出血率（ABR）从 15 次/年骤降至 ~1–2 次/年，大部分患者实现真正意义上的“全年零出血”！"
+        "title": "实验 1 · 相同 HR 下的两种年化事件率",
+        "instructionZh": "从括号内读 HR，核对基线 24 次/年下的模型年化事件率。把基线年发作率改到 15 次/年，用基线乘 HR 复算结果。检查哪种情景低于 2 次/年。",
+        "takeawayZh": "相同的比例变化可以对应不同的绝对负担。",
+        "task": {
+          "id": "C59-E1",
+          "simulatorType": "disease_prog_rtte",
+          "startZh": "载入本案参数，效应强度保持 60%，定位 RTTE 年化事件率卡片。",
+          "stepsZh": [
+            "从括号内读 HR，核对基线 24 次/年下的模型年化事件率。",
+            "把基线年发作率改到 15 次/年，用基线乘 HR 复算结果。检查哪种情景低于 2 次/年。"
+          ],
+          "checks": [
+            {
+              "labelZh": "两种基线的 HR",
+              "value": 0.13,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "基线 24 时年化率",
+              "value": 3.12,
+              "tolerance": 0.005,
+              "unit": "次/年"
+            },
+            {
+              "labelZh": "基线 15 时年化率",
+              "value": 1.95,
+              "tolerance": 0.005,
+              "unit": "次/年"
+            }
+          ],
+          "rubricZh": [
+            "在本模型中 HR 不变，只有较低基线对应的事件率小于 2。",
+            "年化率是连续期望，不能视为每位个体的整数事件数。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比 Q4W 谷浓跌落对高基线脆弱度（Frailty）患者的影响",
-        "instructionZh": "把基线年事件率分别设为 6 次/年（低脆弱度）与 24 次/年（高脆弱度），对比相同 HR 下绝对年出血次数的差异。",
-        "takeawayZh": "个体脆弱度随机效应 exp(η_i) 成倍放大基线风险！这就是为何 RTTE 模型必须纳入 IIV Frailty 项，确保即使在 Q4W 谷浓下，高脆弱度亚群也能守住可接受的临床出血控制线。"
+        "title": "实验 2 · 减弱平均效应能模拟谷期反弹吗？",
+        "instructionZh": "将效应由 60% 改为 40%，用 1 − 1.45 × 0.40 核对新 HR。用年化率乘 0.5 算半年期望次数，列出把年化率换算成半年数值需要的假设。",
+        "takeawayZh": "年均变化不能定位一个周期内风险升高的时段。",
+        "task": {
+          "id": "C59-E2",
+          "simulatorType": "disease_prog_rtte",
+          "startZh": "载入本案参数，固定基线为 24 次/年，观察括号内 HR 和括号外年化率。",
+          "stepsZh": [
+            "将效应由 60% 改为 40%，用 1 − 1.45 × 0.40 核对新 HR。",
+            "用年化率乘 0.5 算半年期望次数，列出把年化率换算成半年数值需要的假设。"
+          ],
+          "checks": [
+            {
+              "labelZh": "40% 情景 HR",
+              "value": 0.42,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "年化率",
+              "value": 10.08,
+              "tolerance": 0.005,
+              "unit": "次/年"
+            },
+            {
+              "labelZh": "半年期望数",
+              "value": 5.04,
+              "tolerance": 0.005,
+              "unit": "次"
+            }
+          ],
+          "rubricZh": [
+            "半年换算假定期间内强度恒定且观察完整。",
+            "前半年事件集中与均匀发生可有相同全年总量。模型没有浓度谷期或个体脆弱度输入。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -261,7 +327,7 @@
         "issueId": "C59-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Hemlibra (emicizumab, BLA 761083; Yoneyama et al., Clin Pharmacokinet 2018, PMID 29214439) 真实建模实践：I/II 期 18 例患者均包含入组前 24 周回顾性出血史，PMx 在 RTTE 模型中用患者自身治疗前出血速率锚定基线风险 h0 与个体脆弱度 η_i，大幅压缩了 EC50 估计不确定性。",
         "titleZh": "利用“自身治疗前历史出血期”锚定 RTTE 基线风险与个体脆弱度（Frailty）",
         "titleEn": "Anchoring RTTE Baseline Hazard & Individual Frailty Using Pre-Treatment Natural History",
@@ -309,7 +375,7 @@
         "issueId": "C59-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Schindler & Karlsson (AAPS J 2017, PMID 28634883) 与 Hénin et al. (CPT 2009, PMID 19078948) 真实文献：在多周期肿瘤分级 AE（如手足综合征、腹泻、皮疹）中，连续时间马尔可夫模型（mCTMM）比传统离散比例优势模型减少参数 50% 以上，且能精准处理不等长访视间隔（Irregular Visit Times）。",
         "titleZh": "不等长随访下的最小连续时间马尔可夫模型（mCTMM）：告别离散转移矩阵的时间步长陷阱",
         "titleEn": "Minimal Continuous-Time Markov Modeling (mCTMM) for Irregularly Sampled Longitudinal AEs",
@@ -357,7 +423,7 @@
         "issueId": "C59-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Hemlibra (emicizumab, BLA 761083) 真实免疫原性审评经验：极少数患者（<1%）产生中和性抗药抗体（ADA）引发血药浓度断崖跌落与突破性出血，并在说明书中写入“出现无法解释的出血增加时应疑诊中和性 ADA 并及时评估疗效丧失”。",
         "titleZh": "罕见中和性 ADA 引发 RTTE 突破性出血：区分“Q4W 谷浓不足”与“免疫原性清除崩塌”",
         "titleEn": "Neutralizing ADA-Driven PK Collapse vs Q4W Trough Breakthrough in RTTE Surveillance",
@@ -405,7 +471,7 @@
         "issueId": "C59-ISS-4",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Hemlibra BLA 761083 儿科及低龄婴幼儿外推实践：基于已验证的 PopPK 体重异速缩放模型与 RTTE 浓度-出血关系，FDA 允许对 1 岁以下婴幼儿及不同体重儿童直接沿用与成人完全一致的 mg/kg 负荷+维持方案，大幅精简儿科临床样本量。",
         "titleZh": "用 PopPK-RTTE 暴露匹配打通全年龄儿科（含婴幼儿）同步获批标签",
         "titleEn": "Pediatric & Infant Extrapolation via PopPK-RTTE Exposure Matching at Initial BLA",
@@ -457,7 +523,7 @@
         "clinicalBurdenReducedZh": "直接免除耗时 24 个月、斥资 ~$45M 的传统随机 II 期剂量探索试验。",
         "dataInputsAndAssumptionsZh": "18 例自身 24 周零暴露历史基线 + 治疗期精确出血时间戳 + PopPK 连续浓度轨迹（RTTE + Frailty）。",
         "ichM15CredibilityRiskZh": "低–中：已获 FDA Hemlibra BLA 761083 历史性直接批准，关键在于 KM-VPC 与 Q4W 谷浓安全边界验证。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -465,7 +531,7 @@
         "clinicalBurdenReducedZh": "以连续时间马尔可夫模型（mCTMM）精准定标 USPI Section 2.2 减量规则，避免额外探索性安全队列。",
         "dataInputsAndAssumptionsZh": "含全部非计划加访与停药日期的纵向 CTCAE Grade 0–3 序列，采用 $DES 连续状态转移积分。",
         "ichM15CredibilityRiskZh": "低：状态转移 VPC 与滞留时间（Sojourn Time）核验透明可控。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -473,13 +539,13 @@
         "clinicalBurdenReducedZh": "将儿科临床验证压缩至精简 N≈20 单臂确认队列，同步覆盖全年龄标签。",
         "dataInputsAndAssumptionsZh": "异速缩放 + 婴儿成熟度函数耦合 RTTE 平台曲率仿真。",
         "ichM15CredibilityRiskZh": "低：符合 ICH E11A 疾病/反应相似性外推框架。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 3 QW, Q2W, and Q4W regimens are selected solely from an RTTE model built on N = 18 Phase 1/2 patients. Demonstrate via VPC and parameter uncertainty propagation that Q4W trough concentrations will not experience late-interval bleeding breakthrough.",
         "reviewerConcernZh": "FDA OCP 重点核查小样本外推至未在 I/II 期实测过的 Q4W 间隔时，参数不确定性与高脆弱度患者是否会导致第 4 周末突破出血。",
         "rebuttalStrategyZh": "递交多事件 Kaplan-Meier VPC（第 1/2/3 次出血）+ 含参数不确定性（SIR/Bootstrap）的 1,000 例虚拟患者仿真，量化证明 Q4W 第 28 天第 5 百分位谷浓仍 >20× EC50，第 4 周与第 1 周瞬时出血风险差 <0.15 次/年。",
@@ -504,7 +570,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "HEMA-301-RTTE-301: Model-Informed Pivotal Phase 3 Program (QW / Q2W / Q4W) Bypassing Conventional Phase 2",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "直接验证经 PopPK-RTTE 锁定的 3 mg/kg QW ×4 负荷 + QW/Q2W/Q4W 维持方案在重度血友病 A 患者中的年化出血率（ABR）压倒性优效性。",
       "designSummaryZh": "先期完成非干预观察研究（NIS）锁定精准基线 ABR，随后免除传统 II 期直接启动多臂确证性 III 期（成人/青少年随机对照 QW vs 无预防、Q2W 臂、Q4W 单臂桥接 + 精简儿科 PK/ABR 确认队列）。",
       "cohortsAndSampleSizeZh": "成人/青少年核心对照臂 N=100 + Q4W 确证臂 N=40 + 儿科暴露匹配队列 N=20；经 RTTE 蒙特卡洛 CTS 校验具备 >99% 把握度证实 ABR 降幅 >80%。",

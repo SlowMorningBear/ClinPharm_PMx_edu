@@ -135,14 +135,98 @@
     "simulatorTitleZh": "长效注射剂（LAI）翻转动力学（Flip-Flop PK）与停药耐药长尾模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲手验证 Flip-Flop 动力学——表观半衰期由储库而非肝脏消除决定",
-        "instructionZh": "保持「储库慢释放半衰期 t1/2,abs = 42 天」，把「真实系统消除半衰期 t1/2,el」从 2 天拉到 10 天，观察「表观终末半衰期」与「停药耐药长尾窗口」几乎纹丝不动！反过来把「t1/2,abs」从 42 天拉到 70 天（模拟高 BMI 脂肪层慢吸收），观察首剂爬升变慢且耐药长尾飙升至数月！",
-        "takeawayZh": "在 Flip-Flop 体系中，改变血浆消除半衰期几乎不改终末斜率；真正主导稳态谷浓、起效速度与停药耐药长尾的是储库吸收速率常数 ka！"
+        "title": "实验 1 · 终末半衰期不变，末次输入前浓度也不变吗？",
+        "instructionZh": "载入本案参数。保留 Q8W 四次输入、吸收半衰期 42 天和真实消除半衰期 2 天。读表观终末半衰期和末次给药前浓度。仅把消除半衰期改为 10 天，再读两项。随后恢复消除 2 天、把吸收改为 70 天，读表观半衰期。",
+        "takeawayZh": "末次给药前的有限次浓度不等于稳态谷值。仅改变吸收参数也不能证明 BMI 是变化原因。",
+        "task": {
+          "id": "C21-E1",
+          "simulatorType": "lai_flipflop_tail",
+          "startZh": "载入本案参数。保留 Q8W 四次输入、吸收半衰期 42 天和真实消除半衰期 2 天。",
+          "stepsZh": [
+            "读表观终末半衰期和末次给药前浓度。",
+            "仅把消除半衰期改为 10 天，再读两项。随后恢复消除 2 天、把吸收改为 70 天，读表观半衰期。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原表观半衰期",
+              "value": 42,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "原末次给药前浓度",
+              "value": 1542.1,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "消除 10 天的表观半衰期",
+              "value": 42,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "消除 10 天的末次前浓度",
+              "value": 9309.2,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "吸收 70 天的表观半衰期",
+              "value": 70,
+              "tolerance": 0,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "前两次均由吸收限速，表观半衰期相同，浓度却明显不同。",
+            "延长吸收半衰期才改变最慢时间尺度。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察停药后的亚抑制耐药选择窗（1× 到 4× PA-IC90）",
-        "instructionZh": "将「长效肌注剂量」设为 600 mg，「t1/2,abs」设为 42 天，「PA-IC90」设为 166 ng/mL，观察最后一次注射后血浆浓度跌破绿虚线（4×PA-IC90 = 664 ng/mL）但仍高于红虚线（1×PA-IC90 = 166 ng/mL）所跨越的漫长天数。",
-        "takeawayZh": "这段动辄 100–200+ 天的灰色区间是 HIV 病毒在低药压下疯狂筛选耐药突变的温床——也是为何 Cabenuva/Sunlenca USPI 强制要求及时转接口服 ART 的铁证！"
+        "title": "实验 2 · 长尾统计用的是哪两个边界？",
+        "instructionZh": "载入本案参数。恢复 PA-IC90 166 ng/mL、吸收 42 天、消除 2 天和 Q8W 四次输入。按 [0.5, 4) × PA-IC90 手算上下边界，读取「停药后模拟长尾窗口」。只将吸收半衰期改为 70 天，重读窗口。核对停药日起的 300 天观察范围。",
+        "takeawayZh": "区间内天数增加不等于观察到了耐药事件。该指标也可能受 300 天截断影响。",
+        "task": {
+          "id": "C21-E2",
+          "simulatorType": "lai_flipflop_tail",
+          "startZh": "载入本案参数。恢复 PA-IC90 166 ng/mL、吸收 42 天、消除 2 天和 Q8W 四次输入。",
+          "stepsZh": [
+            "按 [0.5, 4) × PA-IC90 手算上下边界，读取「停药后模拟长尾窗口」。",
+            "只将吸收半衰期改为 70 天，重读窗口。核对停药日起的 300 天观察范围。"
+          ],
+          "checks": [
+            {
+              "labelZh": "含下界",
+              "value": 83,
+              "tolerance": 0,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "不含上界",
+              "value": 664,
+              "tolerance": 0,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "原窗口天数",
+              "value": 126,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "吸收 70 天的窗口天数",
+              "value": 202,
+              "tolerance": 0,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "第 224 天开始不再输入，统计第 225–524 天逐日读数。",
+            "下界是 0.5 倍，图中每周点不能替代逐日计数。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -266,7 +350,7 @@
         "issueId": "C21-ISS-01",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Cabenuva（cabotegravir/rilpivirine IM，NDA 212888，2021/2022 年获批 Q1M/Q2M）与 Sunlenca（lenacapavir SC，NDA 215973，2022 年 12 月获批 Q6M）真实 FDA 审批与 USPI 标签先例：针对翻转动力学漫长亚治疗耐药长尾（数月至 1 年），FDA 高度依赖 PopPK 模拟确立 ±7 天错针宽容窗、超期漏针口服桥接与重新负荷算法。",
         "titleZh": "翻转动力学耐药长尾（PK Tail）建模：定标 ±7 天给药窗、漏针口服桥接与停药转轨规则",
         "titleEn": "Flip-Flop PK Resistance Tail Modeling: Defining ±7-Day Window, Oral Bridging & Discontinuation Algorithms",
@@ -315,7 +399,7 @@
         "issueId": "C21-ISS-02",
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Cabenuva（NDA 212888）Phase 3（FLAIR/ATLAS/ATLAS-2M）真实临床药理重大发现：高 BMI（≥30 kg/m²）与女性患者臀肌皮下脂肪较厚，常规 1.5 英寸针头易将混悬液误注入血供贫乏的皮下脂肪而非臀中肌深层，导致吸收速率 ka 下降 ~40%–45%、首剂后早期谷浓偏低并显著增加早期病毒学失败风险，最终促使 FDA USPI 明确推荐高 BMI 患者改用 2 英寸加长针头。",
         "titleZh": "高 BMI 与女性臀肌吸收减速危机：2 英寸针头规范与首剂负荷双保险防早期失败",
         "titleEn": "High-BMI & Female Absorption Slowdown: 2-Inch Needle Guidance & Loading Strategy Against Early Failure",
@@ -466,7 +550,7 @@
         "clinicalBurdenReducedZh": "完全免除伦理不可行的 HIV 漏针/停针试验，直接生成完整 USPI Section 2 给药窗与重新负荷决策树。",
         "dataInputsAndAssumptionsZh": "Phase 1/2/3 口服与肌注密集+稀疏 PK 数据库（含高 BMI 与 2 英寸针头子集）；假设储库释放呈一级（或双相）翻转吸收，第 5 百分位 4× PA-IC90（664 ng/mL）为最低抗病毒保护门槛。",
         "ichM15CredibilityRiskZh": "高影响力监管决策：高 BMI 亚组吸收尾部变异大且早期样本稀疏，必须重点核查残余浓度第 5 百分位 VPC 拟合精度及高 BMI 针长协变量稳定性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -488,7 +572,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 3 interim analysis showed clustering of early virologic failures in female patients with BMI ≥30 kg/m² due to a 40%–45% reduction in ka. Provide quantitative justification that switching to a 2-inch needle with Week 0/4 loading adequately restores early trough exposure above 4× PA-IC90, and justify your proposed ±7-day dosing window.",
         "reviewerConcernZh": "FDA 抗病毒部高度警惕肥胖/女性早期吸收过慢引发的不可逆耐药突变，严审针头加长措施是否真能兜住第 5 百分位谷浓。",
         "rebuttalStrategyZh": "呈交纳入针头长度与腹臀肌位点协变量的更新版 PopPK 模型及 ≥40 例改用 2 英寸针头高 BMI 患者的实测第 4/8 周谷浓数据，证明第 5 百分位 Ctrough 稳居 664 ng/mL 以上且早期失败归零；同步展示 5,000 例蒙特卡洛模拟验证 ±7 天给药窗内第 5 百分位谷浓跌幅 <8%，远高于耐药窗口上限。",

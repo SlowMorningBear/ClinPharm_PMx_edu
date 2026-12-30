@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "lastUpdated": "2026-12-28",
-  "policySummary": "Four-Layer Quality Assurance Protocol across all 146 library items (54 full-lifecycle Program Dossier cases with 216 cascading workstreams, 174 MIDD pillars, 162 regulatory pushback Q&As & 54 study blueprints; 44 FDA/ICH guidances; 42 verified FDA precedents; 6 playbooks) and 24 quantitative simulators + Campaign War Room v2 (9 archetypes x 8 stages): (1) Strict dual-track provenance tagging separating VERIFIED_REAL_WORLD_EVENT from HIGH_PROBABILITY_DERIVED_SCENARIO across every workstream; (2) Dual-language Python vs TypeScript mathematical cross-verification (27 checks + 29 Vitest tests); (3) Seven rounds of independent adversarial & live web-verified regulatory audits (151 transparent ledger entries) + zero-spoiler blind decision rigor across 54 primary decisions (A=14/B=14/C=13/D=13) and 216 mini-decisions (A=72/B=73/C=71); (4) Strict Zod schema, anti-spoiler & CI build gate.",
+  "policySummary": "保留各版本的资料检查与批次记录。日期、审核者和状态反映当时的记录，条目数不能视为独立人工复核次数。T04 仅核对所列书目信息、文件版本与情景标签，逐项教学结论仍待专业复核。原始差异见 docs/reviews/bdc95a9/04-evidence.md。",
   "entries": [
     {
       "itemId": "MATH-ENGINE-V1",
@@ -395,7 +395,8 @@
       ],
       "correctionsMade": [
         "CRITICAL: Fixed Saber et al. 2017 PMID from 28867630 to verified PMID 28887049",
-        "Added parenthetical note on FDA 2005 >100 kDa 1:1 mg/kg scaling (6,000 ug)"
+        "Added parenthetical note on FDA 2005 >100 kDa 1:1 mg/kg scaling (6,000 ug)",
+        "T04 · VTX-301 为虚构项目，FDA 和 PMDA 提问已改为教学推演，与 EMA 提问一致。"
       ],
       "primarySourcesVerified": [
         "Saber et al. Regul Toxicol Pharmacol 2017 (PMID 28887049)",
@@ -1410,7 +1411,9 @@
         "Quantitative regulatory thresholds, decision cutoffs, and scope boundary check",
         "Cross-reference consistency with linked precedents and cases"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · 改用 FDA 2015 年历史原文（media/82647，第 V、VI 节，发布公告 2015-10062），与 2016 年临床药理指南分列。暂不认定历史版本的现行适用性。"
+      ],
       "primarySourcesVerified": [
         "FDA Scientific Considerations in Demonstrating Biosimilarity to a Reference Product (2015-04)"
       ]
@@ -2311,7 +2314,9 @@
         "Principal-level 4-option blind decision rigor check (balanced A/B/C/D, zero spoilers, balanced length)",
         "Provenance separation (VERIFIED_FDA_PRECEDENT vs ILLUSTRATIVE_COMPOSITE_SCENARIO)"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · 拆分 FDA 2015 与 2016 两份指南，三臂比较和 BIO-501 争议按课堂假设说明。"
+      ],
       "primarySourcesVerified": [
         "FDA Final Guidance: Scientific Considerations in Demonstrating Biosimilarity to a Reference Product (April 2015) & Clinical Pharmacology Data Guidance (2016)",
         "FDA Clinical Pharmacology Reviews for Zarxio (BLA 125553, 2015) & Amjevita (BLA 761024, 2016)"
@@ -2469,7 +2474,9 @@
         "Principal-level 4-option blind decision rigor check (balanced A/B/C/D, zero spoilers, balanced length)",
         "Provenance separation (VERIFIED_FDA_PRECEDENT vs ILLUSTRATIVE_COMPOSITE_SCENARIO)"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 23075026 恢复题名结尾 Miniperspective，移除混入题名的教学注解。"
+      ],
       "primarySourcesVerified": [
         "ICH M12 Drug Interaction Studies — FDA Final Guidance (Transporter & Efflux Assessment)",
         "ICH M15 General Principles for Model-Informed Drug Development (MIDD)",
@@ -3187,9 +3194,11 @@
       "status": "VERIFIED",
       "checksPerformed": [
         "Verified Wixela Inhub ANDA 208891 and Advair Diskus NDA 021077 Drugs@FDA live URLs (HTTP 200)",
-        "Verified Hochhaus et al. Pharm Res 2023 (PMID 37081302) regional lung deposition PopPK/PBBM"
+        "历史检查涉及 PMID 37081302，首作者与页码更正见 T04。"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 37081302 按 NCBI 修正为 Drescher SK 等，1177–1191 页。与 C68、C104 使用同一书目。"
+      ],
       "primarySourcesVerified": [
         "FDA ANDA 208891",
         "FDA NDA 021077",
@@ -3255,10 +3264,12 @@
       "auditor": "Wave 12 Frontier PMx Audit (Formulas, Code, URLs & Math Cross-Check)",
       "status": "VERIFIED",
       "checksPerformed": [
-        "Verified Hochhaus et al. (PMID 37081302, 33768368, 25933600) and Wixela Inhub ANDA 208891 live URL",
+        "历史检查涉及 PMID 37081302、33768368、25933600 及 ANDA 208891，首作者更正见 T04。",
         "Verified 6-compartment mrgsolve OIP regional lung PBBM code and 3 Python<->TS RK4 ODE cross-checks on pulmonary_oip_pbbm"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 37081302 按 NCBI 修正为 Drescher SK 等，1177–1191 页。区分 2015、2021 和 2023 三篇文章。"
+      ],
       "primarySourcesVerified": [
         "PMID 37081302",
         "PMID 33768368",
@@ -3351,11 +3362,14 @@
       "auditor": "FIH Mega-Expansion Primary-Source Verification (v9.0)",
       "status": "VERIFIED",
       "checksPerformed": [
-        "Verified official FDA/ICH/EMA regulatory guidance document and live HTTP 200 URL",
-        "Verified key FIH quantitative thresholds and practical pitfalls against primary source"
+        "原记录仅列出两条期刊引文，EMA 正式文件后由 T04 补入。",
+        "原记录中观察时长的依据已更正，其余教学解释待专业复核。"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · 补录 EMA 正式文件 EMEA/CHMP/SWP/28367/07 Rev. 1。依据第 8.2.6 节第 17 页移除统一观察时长，原有两篇期刊文献单列。"
+      ],
       "primarySourcesVerified": [
+        "EMEA/CHMP/SWP/28367/07 Rev. 1, §8.2.6, p. 17 (T04)",
         "PMID 29451320",
         "PMID 30048046"
       ]
@@ -3589,7 +3603,9 @@
         "Verified 100% of PubMed PMIDs via NCBI E-utilities esummary and FDA URLs live HTTP 200",
         "Verified strict KaTeX math rendering (0 errors), 0 raw Markdown leaks, 0 option spoilers, and exact option balance"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 37081302 修正首作者为 Drescher SK，同步案例正文和议题引用。"
+      ],
       "primarySourcesVerified": [
         "PMID 18802802",
         "PMID 37081302",
@@ -3628,7 +3644,9 @@
         "Verified 100% of PubMed PMIDs via NCBI E-utilities esummary and FDA URLs live HTTP 200",
         "Verified strict KaTeX math rendering (0 errors), 0 raw Markdown leaks, 0 option spoilers, and exact option balance"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 16554445 按 NCBI 将 435–445 页订正为 398–400 页。"
+      ],
       "primarySourcesVerified": [
         "PMID 8893036",
         "PMID 15155551",
@@ -3781,7 +3799,9 @@
         "Verified 100% of PubMed PMIDs via NCBI E-utilities esummary and FDA URLs live HTTP 200",
         "Verified strict KaTeX math rendering (0 errors), 0 raw Markdown leaks, 0 option spoilers, and exact option balance"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 33811106 的 NCBI pubdate 与电子日期不一致。电子日期 2021-04-02 和 Crossref 纸本 2021-06（DOI 10.1124/dmd.121.000356）支持保留 2021 年。"
+      ],
       "primarySourcesVerified": [
         "PMID 21540107",
         "PMID 33811106",
@@ -4434,16 +4454,18 @@
       "status": "VERIFIED",
       "checksPerformed": [
         "Zod CaseModuleSchema & cross-reference integrity verified",
-        "All PubMed PMIDs verified live via NCBI esummary (author, title, year 100% match)",
+        "已撤回原记录对 PubMed 引文完全一致的判断，书目更正见 T04。",
         "All FDA/ICH guidance URLs verified HTTP 200",
         "Zero raw Markdown leaks, zero option spoilers, balanced OPTIMAL distribution & calibrated simulatorPreset verified"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · 撤回原作者和题名完全匹配的结论。按 NCBI 订正 PMID 39506370、40021612 题名，后者首作者为 Gu M。案例中的偏倚数据为教学假设。"
+      ],
       "primarySourcesVerified": [
         "ICH M10 Bioanalytical Method Validation and Study Sample Analysis — Guidance for Industry",
         "Taur JS, et al. The Prevalence of Several Treatments in Preventing the Back Conversion of Acyl Glucuronide Metabolites in Abbreviated New Drug Applications. AAPS J. 2023;25(2):28",
-        "Fjording MS, et al. Cross-validation of bioanalytical methods under ICH M10: statistical perspectives and practical implementation. Bioanalysis / AAPS. 2025",
-        "Tang Y, et al. Practical statistical framework (Bland-Altman, Deming regression, and ISR integration) for bioanalytical cross-validation post-ICH M10. 2025"
+        "Fjording MS, Goodman J, Briscoe C. Cross-validation of pharmacokinetic assays post-ICH M10 is not a pass/fail criterion. Bioanalysis. 2025;17(1):1-5",
+        "Gu M, Gehman A, Nifong B, et al. From Guidelines to Implementation: A Case Study on Applying ICH M10 for Bioanalytical Assay Cross-Validation. AAPS J. 2025;27(2):54"
       ]
     },
     {
@@ -4494,16 +4516,18 @@
       "status": "VERIFIED",
       "checksPerformed": [
         "Zod CaseModuleSchema & cross-reference integrity verified",
-        "All PubMed PMIDs verified live via NCBI esummary (author, title, year 100% match)",
+        "已撤回原记录对 PubMed 引文完全一致的判断，书目更正见 T04。",
         "All FDA/ICH guidance URLs verified HTTP 200",
         "Zero raw Markdown leaks, zero option spoilers, balanced OPTIMAL distribution & calibrated simulatorPreset verified"
       ],
-      "correctionsMade": [],
+      "correctionsMade": [
+        "T04 · PMID 38771997 补首作者 Sankar K。PMID 37876968 补首作者 Chen C，文号从 1254978 改为 1251672。"
+      ],
       "primarySourcesVerified": [
         "FDA Oncology Center of Excellence (OCE) — Project FrontRunner",
         "FDA Oncology Center of Excellence (OCE) — Project Pragmatica",
-        "Pragmaticism in Cancer Clinical Trials (Review of FDA Project Pragmatica & PRAGMATICA-LUNG S2302). Am Soc Clin Oncol Educ Book. 2024",
-        "From bench to bedside, 2-in-1 design expedites phase 2/3 oncology drug development (Aligned with FDA Project FrontRunner). Front Oncol. 2023;13:1254978"
+        "Sankar K, Redman MW, Dragnev KH, et al. Pragmaticism in Cancer Clinical Trials. Am Soc Clin Oncol Educ Book. 2024;44(3):e100040",
+        "Chen C, Zhang X. From bench to bedside, 2-in-1 design expedites phase 2/3 oncology drug development. Front Oncol. 2023;13:1251672"
       ]
     }
   ]

@@ -142,14 +142,92 @@
     "simulatorTitleZh": "临床前→人 PK 预测引擎（Mahmood 指数法则 / 食蟹猴 fu 缩放 / 肝细胞 IVIVE）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 CRD-410 垂直异速偏移（b > 1.0）——看 Mahmood 脑重校正与食蟹猴 fu 缩放如何力挽狂澜",
-        "instructionZh": "将滑块调至「大鼠 CL = 14 mL/min/kg」、「食蟹猴 CL = 12 mL/min/kg」、「比格犬 CL = 26 mL/min/kg」、「血浆游离分数比 fu_人/fu_猴 = 0.5×」（对应 fu_人 0.015 / fu_猴 0.030）、「人肝细胞 CL_int,u = 18 µL/min/10^6」、「AO 占比 = 0」。观察顶部「异速缩放指数 b」触发红色垂直偏移报警，并对比柱状图中「朴素缩放」荒谬暴走 vs「Mahmood RoE（BRW 校正）」、「食蟹猴 fu 校正」与「肝细胞 IVIVE」的三方收敛！",
-        "takeawayZh": "当 b ≥ 1.0 时朴素异速缩放彻底失效（会荒谬突破人体肝血流量），而 Mahmood BRW 校正与食蟹猴 fu 校正单物种缩放能瞬间把失控外推拉回与人肝细胞 IVIVE 高度一致的真实生理区间！"
+        "title": "实验 1 · 指数大于 1 时，校正后各法会相等吗？",
+        "instructionZh": "载入本案参数。将大鼠、食蟹猴和比格犬 CL 分别设为 14、12、26 mL/min/kg。fu 人/猴设为 0.5，保留肝细胞输入 18 和 AO 0。记录异速缩放指数 b 及方法名称。读 Mahmood RoE 卡片的主值和下方朴素缩放值。再读食蟹猴 fu 校正 CL，比较三个预测的大小次序。",
+        "takeawayZh": "改变经验缩放规则会改变预测。没有观察到的人体清除率，无法据此判定哪个最准确。",
+        "task": {
+          "id": "C70-E1",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。将大鼠、食蟹猴和比格犬 CL 分别设为 14、12、26 mL/min/kg。fu 人/猴设为 0.5，保留肝细胞输入 18 和 AO 0。",
+          "stepsZh": [
+            "记录异速缩放指数 b 及方法名称。读 Mahmood RoE 卡片的主值和下方朴素缩放值。",
+            "再读食蟹猴 fu 校正 CL，比较三个预测的大小次序。"
+          ],
+          "checks": [
+            {
+              "labelZh": "指数 b",
+              "value": 1.1,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "朴素缩放 CL",
+              "value": 97.26,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "RoE 校正 CL",
+              "value": 54.25,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "猴 fu 校正 CL",
+              "value": 13.03,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "指数超过 1，工具选择脑重校正。",
+            "朴素结果最高，食蟹猴 fu 校正最低，三者并未重合。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证血浆蛋白结合漂移（fu_人/fu_猴）如何主导单物种食蟹猴预测",
-        "instructionZh": "保持动物总清除率不变，将「血浆游离分数比 fu_人/fu_猴」从 0.5× 拖至 2.0× 再拖至 4.0×，观察「食蟹猴 fu 校正 CL」如何随之线性放大，而「朴素缩放」与「Mahmood RoE」纹丝不动。",
-        "takeawayZh": "若跨种属游离分数 fu 差异超过 2 倍（如著名抗癌先例 UCN-01），必须在异速缩放之前先用 CL_u = CL / fu 转化为游离清除率，再用食蟹猴 fu 校正单物种缩放做黄金核验！"
+        "title": "实验 2 · 游离分数变化会移动哪些预测？",
+        "instructionZh": "载入本案参数。恢复大鼠 10、食蟹猴 15、犬 18 mL/min/kg，保持其余清除率输入不变。依次将「血浆游离分数比」设为 0.5、2、4，逐次读取食蟹猴 fu 校正 CL。比较三次的指数 b 和 Mahmood RoE。记录最后一次 RoE 值。",
+        "takeawayZh": "若不同预测在某一个比值处接近，可能只是参数选择所致。要区分方法差异和测量不确定性。",
+        "task": {
+          "id": "C70-E2",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。恢复大鼠 10、食蟹猴 15、犬 18 mL/min/kg，保持其余清除率输入不变。",
+          "stepsZh": [
+            "依次将「血浆游离分数比」设为 0.5、2、4，逐次读取食蟹猴 fu 校正 CL。",
+            "比较三次的指数 b 和 Mahmood RoE。记录最后一次 RoE 值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "fu 比 0.5 的猴校正 CL",
+              "value": 16.28,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "fu 比 2 的猴校正 CL",
+              "value": 65.14,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "fu 比 4 的猴校正 CL",
+              "value": 130.28,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "fu 比 4 的 RoE",
+              "value": 54.78,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "fu 比扩大八倍，单物种估计也约扩大八倍。",
+            "三次 RoE 均为 54.78 L/h，因为异速回归没有使用人和猴的游离分数比。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +341,7 @@
         "issueId": "C70-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 UCN-01 垂直异速偏移与 α1-酸性糖蛋白（AGP）种属特异性高亲和力结合真实临床惨痛先例（Tang & Mayersohn, J Clin Pharmacol 2006, PMID 16554445）。",
         "titleZh": "人血浆 α1-酸性糖蛋白（AGP）极高亲和力结合导致 UCN-01 式 50 倍人体清除率高估",
         "titleEn": "Human-Specific High-Affinity AGP Binding Risks UCN-01-Like Extreme Vertical Allometry",
@@ -459,7 +537,7 @@
         "clinicalBurdenReducedZh": "避免 250 万美元冗余 API 浪费与 FIH 误判半衰期导致的重复爬坡返工",
         "dataInputsAndAssumptionsZh": "核心模型工具：Mahmood RoE (BRW) + Ward & Smith Cyno fu-SSS + Unbound Allometry；输入：大鼠/猴/犬 IV PK 及全种属游离分数 fu。",
         "ichM15CredibilityRiskZh": "中监管影响临床前转译模型，须以多方法一致收敛性与犬肝细胞代谢差异机理佐证消解不确定性。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -481,7 +559,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your 3-species simple allometry yielded b = 1.12 (CL = 185 L/hr), yet you base human exposure projections on 12 L/hr using Mahmood BRW and cyno fu-corrected scaling. Justify why beagle dog clearance does not reflect an unrecognized human metabolic pathway.",
         "reviewerConcernZh": "FDA 审评员确认申办方并非随意抛弃比格犬数据，且不会在人体低估潜在的代谢清除或活性代谢物生成。",
         "rebuttalStrategyZh": "呈递犬 vs 猴 vs 人肝细胞跨种属代谢物鉴定（MetID）图谱，证明犬高清除源于犬特异性 CYP 羟基化代谢物（人肝细胞中几乎不生成），同时展示人血浆高蛋白结合（fu 仅为犬的 1/3.7）以及 Mahmood BRW、食蟹猴 fu-SSS 与人肝细胞 IVIVE 三方高度收敛于 9.5–15 L/hr；并在 FIH 安全性评估中采用最保守下限 8 L/hr 保护受试者。",
@@ -545,7 +623,7 @@
     },
     {
       "id": "CIT-C70-4",
-      "title": "Tang H, Mayersohn M. On the observed large interspecies overprediction of human clearance ('vertical allometry') of UCN-01: further support for a proposed model based on plasma protein binding. J Clin Pharmacol. 2006;46(4):435-445",
+      "title": "Tang H, Mayersohn M. On the observed large interspecies overprediction of human clearance ('vertical allometry') of UCN-01: further support for a proposed model based on plasma protein binding. J Clin Pharmacol. 2006;46(4):398-400",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Journal of Clinical Pharmacology",
       "year": 2006,

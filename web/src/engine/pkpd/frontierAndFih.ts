@@ -15,13 +15,13 @@ export interface McpModInput {
 
 export interface McpModResult {
   maxMcpTStat: number;
-  criticalValue: number;
+  contrastReference: number;
   maxPairwiseTStat: number;
-  pairwiseCriticalValue: number;
-  pocConfirmed: boolean;
+  pairwiseReference: number;
+  reachesReference: boolean;
   winningCandidate: string;
   estimatedMed_mg: number | null;
-  candidateStats: Array<{ name: string; tStat: number; weightPct: number; significant: boolean }>;
+  candidateStats: Array<{ name: string; tStat: number; weightPct: number; reachesReference: boolean }>;
   doseCurve: Array<{ dose_mg: number; trueResponse: number; modelAvgPred: number; targetLine: number }>;
   verdictZh: string;
 }
@@ -54,10 +54,9 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     { name: 'Linear', shapeFn: (d) => d / 300 },
   ];
 
-  // Multiplicity-adjusted one-sided alpha=0.025 critical value across 4 correlated contrasts
-  const criticalValue = 2.18;
-  // Dunnett pairwise comparison vs placebo across 4 active arms (one-sided alpha=0.025)
-  const pairwiseCriticalValue = 2.50;
+  // Illustrative thresholds only. No observed data, calibration, or inferential test.
+  const contrastReference = 2.18;
+  const pairwiseReference = 2.50;
 
   const rawStats = candidates.map((cand) => {
     const f = doses.map(cand.shapeFn);
@@ -65,7 +64,7 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     const centered = f.map((v) => v - fMean);
     const norm = Math.sqrt(centered.reduce((a, b) => a + b * b, 0));
     const c = centered.map((v) => v / Math.max(norm, 1e-9));
-    // Bretz et al. (2005) contrast t-statistic: t_m = (sqrt(n) / sigma) * sum(c_mi * mu_i)
+    // Design signal from population means: t_m = (sqrt(n) / sigma) * sum(c_mi * mu_i)
     const dot = c.reduce((acc, ci, idx) => acc + ci * mu[idx], 0);
     const tStat = (Math.sqrt(input.nPerArm) / input.residualSd) * dot;
     return { name: cand.name, shapeFn: cand.shapeFn, tStat };
@@ -73,15 +72,15 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
 
   const maxMcpTStat = Math.max(...rawStats.map((r) => r.tStat));
   const bestCand = rawStats.reduce((a, b) => (b.tStat > a.tStat ? b : a), rawStats[0]);
-  const pocConfirmed = maxMcpTStat >= criticalValue;
+  const reachesReference = maxMcpTStat >= contrastReference;
 
   // Pairwise vs placebo t-stat for each active arm: (mu_i - mu_0) / (sigma * sqrt(2/n))
   const maxActiveDiff = Math.max(...mu.slice(1));
   const maxPairwiseTStat = maxActiveDiff / (input.residualSd * Math.sqrt(2 / input.nPerArm));
 
-  // Mod-step AIC-proxy model averaging across significant candidates
-  const sigStats = rawStats.filter((r) => r.tStat >= criticalValue);
-  const weightPool = sigStats.length > 0 ? sigStats : [bestCand];
+  // Heuristic exp(0.85 * delta T) weights on the selected candidate set.
+  const selected = rawStats.filter((r) => r.tStat >= contrastReference);
+  const weightPool = selected.length > 0 ? selected : [bestCand];
   const maxPoolT = Math.max(...weightPool.map((r) => r.tStat));
   const rawW = weightPool.map((r) => Math.exp(0.85 * (r.tStat - maxPoolT)));
   const sumW = rawW.reduce((a, b) => a + b, 0);
@@ -105,9 +104,9 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     return val;
   };
 
-  // Search continuous dose grid (0..300 mg step 2 mg) for estimated Minimum Effective Dose (MED)
+  // Search a discrete dose grid (0..300 mg step 2 mg) for estimated Minimum Effective Dose (MED)
   let estimatedMed_mg: number | null = null;
-  if (pocConfirmed) {
+  if (reachesReference) {
     for (let d = 2; d <= 300; d += 2) {
       if (evalModAvg(d) >= input.targetDelta) {
         estimatedMed_mg = d;
@@ -116,7 +115,7 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     }
   }
 
-  const gridDoses = [0, 10, 20, 30, 50, 75, 100, 150, 200, 250, 300];
+  const gridDoses = Array.from({ length: 151 }, (_, i) => i * 2);
   const doseCurve = gridDoses.map((d) => ({
     dose_mg: d,
     trueResponse: Number(evalTrue(d).toFixed(2)),
@@ -128,21 +127,21 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     name: r.name,
     tStat: Number(r.tStat.toFixed(2)),
     weightPct: Number(((weightMap.get(r.name) ?? 0) * 100).toFixed(1)),
-    significant: r.tStat >= criticalValue,
+    reachesReference: r.tStat >= contrastReference,
   }));
 
-  const verdictZh = pocConfirmed
-    ? maxPairwiseTStat < pairwiseCriticalValue
-      ? `✅ MCP-Mod 跨剂量借力成功确立 PoC（max T = ${maxMcpTStat.toFixed(2)} ≥ ${criticalValue}），而传统两两 Dunnett 检验却因功效不足漏检（${maxPairwiseTStat.toFixed(2)} < ${pairwiseCriticalValue}）！模型平均锁定 MED ≈ ${estimatedMed_mg ?? '>300'} mg。`
-      : `✅ MCP-Mod 强健确立剂量-效应 PoC（优胜候选 ${bestCand.name}，max T = ${maxMcpTStat.toFixed(2)}），模型平均给出连续剂量插值 MED ≈ ${estimatedMed_mg ?? '>300'} mg，可直接支撑 Phase 3 剂量定型！`
-    : `🚨 当前样本量或信噪比下 MCP-Mod 尚未通过 PoC 检验（max T = ${maxMcpTStat.toFixed(2)} < ${criticalValue}），须扩增每臂样本量或优化剂量跨度。`;
+  const verdictZh = !reachesReference
+    ? '最大理论对比未达演示参考线。仅展示信号最高的候选曲线，未启动剂量网格搜索。'
+    : estimatedMed_mg === null
+      ? '最大理论对比达到演示参考线，但模型平均曲线在 2–300 mg 网格内未达到目标差异。'
+      : `最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`;
 
   return {
     maxMcpTStat: Number(maxMcpTStat.toFixed(2)),
-    criticalValue,
+    contrastReference,
     maxPairwiseTStat: Number(maxPairwiseTStat.toFixed(2)),
-    pairwiseCriticalValue,
-    pocConfirmed,
+    pairwiseReference,
+    reachesReference,
     winningCandidate: bestCand.name,
     estimatedMed_mg,
     candidateStats,
@@ -173,6 +172,7 @@ export interface NeonatalOntogenyResult {
   predictedAuc24_mgHrL: number;
   adultTargetAuc24_mgHrL: number;
   exposureRatioVsAdult: number;
+  withinTeachingWindow: boolean;
   recommendedDose_mgKg: number;
   maturationCurve: Array<{ pma_wk: number; renalMatPct: number; hepaticMatPct: number; combinedPct: number }>;
   safetyVerdictZh: string;
@@ -223,12 +223,10 @@ export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): Neonatal
     };
   });
 
-  const safetyVerdictZh =
-    exposureRatioVsAdult > 1.35
-      ? `🚨 严重过量警报！当前方案新生儿 AUC24 达成人目标 ${exposureRatioVsAdult.toFixed(2)}×（朴素 WT^0.75 高估清除率 ${naiveOverpredictionFold.toFixed(2)}×），须按 PMA 成熟度减量至约 ${recommendedDose_mgKg.toFixed(1)} mg/kg Q${input.dosingInterval_hr}H！`
-      : exposureRatioVsAdult < 0.75
-      ? `⚠️ 暴露不足风险（成人目标 ${exposureRatioVsAdult.toFixed(2)}×），建议按成熟度函数上调至约 ${recommendedDose_mgKg.toFixed(1)} mg/kg Q${input.dosingInterval_hr}H 以防治疗失败。`
-      : `✅ 暴露精准对齐成人目标窗（${exposureRatioVsAdult.toFixed(2)}×，落在 0.80–1.25 区间），符合 FDA 2022 新生儿临床药理指南按 PMA 与体重联合分层定标原则！`;
+  const withinTeachingWindow = exposureRatioVsAdult >= 0.8 && exposureRatioVsAdult <= 1.25;
+  const safetyVerdictZh = '按未舍入的 AUC24 比值判断，' +
+    (withinTeachingWindow ? '位于' : exposureRatioVsAdult < 0.8 ? '低于' : '高于') +
+    '课堂比较区间 [0.80, 1.25]。等暴露反算假设线性清除，未评估安全性，不能用作新生儿用药建议。';
 
   return {
     fMatRenalPct: Number((fRen * 100).toFixed(1)),
@@ -240,6 +238,7 @@ export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): Neonatal
     predictedAuc24_mgHrL: Number(predictedAuc24.toFixed(1)),
     adultTargetAuc24_mgHrL: Number(adultTargetAuc24.toFixed(1)),
     exposureRatioVsAdult: Number(exposureRatioVsAdult.toFixed(2)),
+    withinTeachingWindow,
     recommendedDose_mgKg: Number(recommendedDose_mgKg.toFixed(1)),
     maturationCurve,
     safetyVerdictZh,
@@ -322,12 +321,9 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
     });
   }
 
-  const boosterVerdictZh =
-    veSympMonth12Pct >= 65
-      ? `✅ 第 12 个月症状保护力维持 ${veSympMonth12Pct.toFixed(1)}%（重症保护 ${veSevereMonth12Pct.toFixed(1)}%）：可支持年度或更长间隔加强针，并借助免疫桥接（CoP）豁免重复万人终点 III 期！`
-      : veSevereMonth12Pct >= 75
-      ? `⚠️ 第 12 个月防感染保护跌至 ${veSympMonth12Pct.toFixed(1)}%（但重症保护仍高居 ${veSevereMonth12Pct.toFixed(1)}%）：典型 Khoury 双阈值分化现象，建议在第 6–9 个月启动变异株适配加强针！`
-      : `🚨 变异株逃逸（${input.variantFoldDrop.toFixed(1)}×）叠加快衰减导致 12 个月重症保护亦跌破 75%（${veSevereMonth12Pct.toFixed(1)}%），必须更新抗原株并提前加强接种！`;
+  const boosterVerdictZh = '第 12 月模型输出为防症状 ' + veSympMonth12Pct.toFixed(1) +
+    '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
+    '%。衰减和保护曲线均为假设，无法据此确定接种时间或豁免临床终点试验。';
 
   return {
     veSympMonth6Pct: Number(veSympMonth6Pct.toFixed(1)),
@@ -487,7 +483,7 @@ export interface FihStartingDoseInput {
   noaelOrStd10_mgKg: number; // Preclinical NOAEL or STD10/HNSTD (0.5 - 100 mg/kg)
   safetyFactor: number; // FDA 2005 SF (10 - 100)
   humanEc20_nM: number; // In vitro human EC20 / MABEL conc (0.05 - 50 nM)
-  humanVsToxAffinityRatio: number; // >1 means human is MORE sensitive than animal (0.5 - 20x)
+  humanVsToxAffinityRatio: number; // >1 means human is MORE sensitive than animal (0.5 - 25x)
   predHumanCl_Lhr: number; // Predicted human clearance (0.01 - 60 L/hr)
   mw_Da: number; // Molecular weight (300 - 150000 Da)
 }
@@ -516,10 +512,12 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartin
   const ichS9Divisor = input.toxSpecies === 'RAT' ? 10 : 6;
   const ichS9Dose_mg = hed_mg / ichS9Divisor;
 
-  // MABEL dose for 24h average unbound exposure at human EC20 adjusted for species potency shift
+  // Teaching proxy: effective target × nominal volume cleared in 24 h.
+  // nmol/L × (g/mol) × 1e-9 mol/nmol × 1e3 mg/g = mg/L.
+  // No bioavailability, binding or route-specific adjustment is inferred.
   const effConc_nM = input.humanEc20_nM / Math.max(input.humanVsToxAffinityRatio, 0.1);
-  const conc_mgL = (effConc_nM * input.mw_Da) / 1e9;
-  const mabelDose_mg = Math.max(0.001, conc_mgL * input.predHumanCl_Lhr * 24);
+  const conc_mgL = (effConc_nM * input.mw_Da) / 1e6;
+  const mabelDose_mg = conc_mgL * input.predHumanCl_Lhr * 24;
   const padDose_mg = mabelDose_mg * 3.0;
 
   let recommendedStartDose_mg = noaelMrsd_mg;
@@ -546,29 +544,29 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartin
     }
   }
 
-  const noaelToMabelFold = noaelMrsd_mg / Math.max(mabelDose_mg, 1e-6);
-  const verdictZh =
-    governingRule === 'EMA_MABEL_PHARMACOLOGY'
-      ? `🚨 药理学 MABEL 主导起始剂量！NOAEL MRSD (${noaelMrsd_mg.toFixed(2)} mg) 高出 MABEL (${mabelDose_mg.toFixed(3)} mg) 达 ${noaelToMabelFold.toFixed(1)}×，若按传统毒理起始将面临严重靶点激活/细胞因子风暴风险（TGN1412 教训），须以 ${recommendedStartDose_mg.toFixed(3)} mg 起步！`
-      : governingRule === 'ICH_S9_STD10_HNSTD'
-      ? `✅ 肿瘤 ICH S9 路径生效：采用 ${input.toxSpecies === 'RAT' ? '1/10 啮齿类 STD10' : '1/6 非啮齿类 HNSTD'} 定标起始剂量 ${recommendedStartDose_mg.toFixed(2)} mg，在严控不可逆毒性下尽量减少晚期肿瘤患者暴露于无效超低剂量。`
-      : `✅ FDA 2005 健康志愿者 NOAEL/HED 路径主导：HED = ${hed_mg.toFixed(1)} mg ÷ SF ${input.safetyFactor} → MRSD = ${recommendedStartDose_mg.toFixed(2)} mg（同时核验高于 MABEL 下的药理安全余量）。`;
+  const noaelToMabelFold = noaelMrsd_mg / mabelDose_mg;
+  const rule = governingRule === 'EMA_MABEL_PHARMACOLOGY' ? '药理情景'
+    : governingRule === 'ICH_S9_STD10_HNSTD' ? '肿瘤毒理情景' : 'NOAEL 换算情景';
+  const verdictZh = '示例采用' + rule +
+    '。药理量按 EC20 除以敏化比，再乘分子量、清除率与 24 小时计算。2 倍、3 倍等分支为课堂假设。' +
+    '未刻画给药途径、局部分布或生物利用度，不能据此制定人体给药方案。';
+  const display = (value: number) => Number(value.toPrecision(6));
 
   return {
     hed_mg: Number(hed_mg.toFixed(2)),
     noaelMrsd_mg: Number(noaelMrsd_mg.toFixed(3)),
     ichS9Dose_mg: Number(ichS9Dose_mg.toFixed(3)),
-    mabelDose_mg: Number(mabelDose_mg.toFixed(4)),
-    padDose_mg: Number(padDose_mg.toFixed(3)),
-    recommendedStartDose_mg: Number(recommendedStartDose_mg.toFixed(3)),
-    noaelToMabelFold: Number(noaelToMabelFold.toFixed(1)),
+    mabelDose_mg: display(mabelDose_mg),
+    padDose_mg: display(padDose_mg),
+    recommendedStartDose_mg: display(recommendedStartDose_mg),
+    noaelToMabelFold: display(noaelToMabelFold),
     governingRule,
     verdictZh,
     bars: [
       { method: 'NOAEL MRSD', dose_mg: Number(noaelMrsd_mg.toFixed(3)) },
       { method: 'ICH S9 (1/10 or 1/6)', dose_mg: Number(ichS9Dose_mg.toFixed(3)) },
-      { method: 'PAD (EC50)', dose_mg: Number(padDose_mg.toFixed(3)) },
-      { method: 'MABEL (EC20)', dose_mg: Number(mabelDose_mg.toFixed(4)) },
+      { method: '3 × MABEL 情景', dose_mg: display(padDose_mg) },
+      { method: 'MABEL (EC20)', dose_mg: display(mabelDose_mg) },
     ],
   };
 }
@@ -653,12 +651,10 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
   const aoAdjustedTrueCl_Lhr = (90 * 0.15 * clIntAoTrue) / (90 + 0.15 * clIntAoTrue);
 
   const verticalAllometryAlert = simple.b > 1.0;
-  const verdictZh =
-    input.nonCypAoFraction >= 0.3
-      ? `🚨 非 CYP / 醛氧化酶（AO）高占比警报（${(input.nonCypAoFraction * 100).toFixed(0)}%）：常规肝细胞 IVIVE（${naiveIviveCl_Lhr.toFixed(1)} L/h）严重低估真实人体清除率（${aoAdjustedTrueCl_Lhr.toFixed(1)} L/h），必须用人肝胞质/S9 补测 AO 并优先参考食蟹猴！`
-      : verticalAllometryAlert
-      ? `⚠️ 触发垂直异速偏移（b = ${simple.b.toFixed(2)} > 1.0）：朴素异速缩放（${simpleAllometryCl_Lhr.toFixed(1)} L/h）严重高估人 CL，遵循 Mahmood 1996 指数法则应切换脑重校正（${roeCorrectedCl_Lhr.toFixed(1)} L/h）并与 fu 校正食蟹猴（${cynoFuScaledCl_Lhr.toFixed(1)} L/h）三角互证！`
-      : `✅ 跨物种指数 b = ${simple.b.toFixed(2)} 表现稳健：建议将 Mahmood RoE（${roeCorrectedCl_Lhr.toFixed(1)} L/h）、fu 校正食蟹猴（${cynoFuScaledCl_Lhr.toFixed(1)} L/h）与人肝细胞 IVIVE（${naiveIviveCl_Lhr.toFixed(1)} L/h）综合定标人首次清除率！`;
+  const verdictZh = '模型比较基于给定的物种与清除率。' +
+    (verticalAllometryAlert ? '异速指数超过 1，请比较校正前后的预测。' : '') +
+    '常规 IVIVE 估计为 ' + naiveIviveCl_Lhr.toFixed(1) + ' L/h，AO 情景为 ' + aoAdjustedTrueCl_Lhr.toFixed(1) +
+    ' L/h。这里用假设系数模拟额外清除，缺少人体实测值时无法确定哪项预测更准确。';
 
   return {
     allometricExponentB: Number(simple.b.toFixed(2)),
@@ -675,7 +671,7 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
       { method: 'Mahmood RoE', cl_Lhr: Number(roeCorrectedCl_Lhr.toFixed(2)) },
       { method: '食蟹猴 fu 缩放', cl_Lhr: Number(cynoFuScaledCl_Lhr.toFixed(2)) },
       { method: '肝细胞 IVIVE', cl_Lhr: Number(naiveIviveCl_Lhr.toFixed(2)) },
-      { method: 'AO 校正真值', cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
+      { method: 'AO 校正情景', cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
     ],
   };
 }
@@ -690,7 +686,7 @@ export interface FihSadMadInput {
   startDose_mg: number; // Cohort 1 starting dose (1 - 50 mg)
   escalationScheme: FihEscalationScheme;
   powerBeta: number; // Dose-proportionality exponent beta (0.55 - 1.55)
-  halfLife_hr: number; // Terminal half-life (4 - 72 hr)
+  halfLife_hr: number; // Terminal half-life (4 - 144 hr)
   dosingInterval_hr: number; // MAD dosing interval tau (12 or 24 hr)
   noaelAucCap_ugHrMl: number; // Preclinical GLP NOAEL exposure stopping cap (50 - 1000)
 }
@@ -698,7 +694,8 @@ export interface FihSadMadInput {
 export interface FihSadMadResult {
   accumulationRatioRac: number;
   stoppingCohortIndex: number | null; // 1..6 if breached
-  maxSafeCohortDose_mg: number;
+  capStatus: 'NONE_WITHIN' | 'SOME_WITHIN' | 'ALL_WITHIN';
+  maxSafeCohortDose_mg: number | null; // Highest tested value within the model cap, if any
   cohorts: Array<{
     cohort: string;
     dose_mg: number;
@@ -720,20 +717,11 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
   const ke = Math.LN2 / Math.max(input.halfLife_hr, 1);
   const rAc = 1 / (1 - Math.exp(-ke * input.dosingInterval_hr));
 
-  let stoppingCohortIndex: number | null = null;
-  let maxSafeCohortDose_mg = input.startDose_mg;
-
   const cohorts = mults[input.escalationScheme].map((m, idx) => {
     const dose = Number((input.startDose_mg * m).toFixed(1));
     const sdAuc = 1.8 * Math.pow(dose, input.powerBeta);
     const madAucSs = sdAuc * rAc;
-    const breachesCap = madAucSs > input.noaelAucCap_ugHrMl;
-    if (breachesCap && stoppingCohortIndex === null) {
-      stoppingCohortIndex = idx + 1;
-    }
-    if (!breachesCap) {
-      maxSafeCohortDose_mg = dose;
-    }
+    const breachesCap = madAucSs - input.noaelAucCap_ugHrMl > Number.EPSILON * madAucSs;
     return {
       cohort: `C${idx + 1}`,
       dose_mg: dose,
@@ -744,21 +732,26 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
     };
   });
 
-  const verdictZh =
-    input.powerBeta > 1.25 && stoppingCohortIndex !== null
-      ? `🚨 超比例非线性暴露暴增警报（β = ${input.powerBeta.toFixed(2)}，BIA 10-2474 警示）：MAD 稳态蓄积（R_ac = ${rAc.toFixed(2)}×）在 Cohort ${stoppingCohortIndex} 即击穿 GLP NOAEL 暴露红线（${input.noaelAucCap_ugHrMl} µg·hr/mL），必须立即缩减爬坡步长并执行 PK 指导停药！`
-      : input.powerBeta < 0.80
-      ? `⚠️ 亚比例溶解度受限平台（β = ${input.powerBeta.toFixed(2)} < 0.80）：继续堆高剂量无法线性推升暴露，须尽早切换 SDD/LBF 使能制剂或评估餐后增溶效应。`
-      : stoppingCohortIndex !== null
-      ? `⚠️ 按 EMA 2017 暴露封顶原则，MAD 稳态暴露将于 Cohort ${stoppingCohortIndex} 触及 NOAEL 上限（安全封顶剂量 ${maxSafeCohortDose_mg} mg），须实时审阅前序 SAD PK 后再放行下一队列。`
-      : `✅ 全部 6 个计划队列稳态暴露（R_ac = ${rAc.toFixed(2)}×）均严守 GLP NOAEL 安全红线内，可顺畅推进 SAD→MAD 无缝衔接。`;
+  const firstBreach = cohorts.findIndex((c) => c.breachesCap);
+  const stoppingCohortIndex = firstBreach === -1 ? null : firstBreach + 1;
+  const qualifying = cohorts.filter((c) => !c.breachesCap);
+  const maxSafeCohortDose_mg = qualifying.at(-1)?.dose_mg ?? null;
+  const capStatus = qualifying.length === 0 ? 'NONE_WITHIN' : firstBreach === -1 ? 'ALL_WITHIN' : 'SOME_WITHIN';
+  const cap = `${input.noaelAucCap_ugHrMl} µg·h/mL`;
+  const summary = {
+    NONE_WITHIN: `全部 ${cohorts.length} 个模拟队列均超过设定上限 ${cap}，没有符合条件的队列。`,
+    SOME_WITHIN: `第 ${stoppingCohortIndex} 个模拟队列首次超过设定上限 ${cap}，共 ${qualifying.length} 个队列符合条件。`,
+    ALL_WITHIN: `全部 ${cohorts.length} 个模拟队列的暴露均未超过设定上限 ${cap}。`,
+  };
+  const trend = input.powerBeta > 1.25 ? '暴露呈超比例增长。' : input.powerBeta < 0.8 ? '暴露呈亚比例增长。' : '';
 
   return {
     accumulationRatioRac: Number(rAc.toFixed(2)),
     stoppingCohortIndex,
+    capStatus,
     maxSafeCohortDose_mg,
     cohorts,
-    verdictZh,
+    verdictZh: summary[capStatus] + trend,
   };
 }
 
@@ -790,24 +783,15 @@ export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMi
   const hergSafetyMargin = input.hergIc50_uM / Math.max(humanCmaxUnbound_uM, 1e-6);
   const passesRedfern30x = hergSafetyMargin >= 30;
   const unboundShiftFactor = input.fuHuman / Math.max(input.fuToxSpecies, 1e-4);
-  // FDA 2020 MIST Guidance: >=10% of total drug-related exposure AND disproportionately higher in human (<0.5x in tox species)
+  // Classroom screen only. The exposure cutoffs here do not define regulatory sufficiency.
   const mistTriggered = input.metabolitePctHumanAuc >= 10 && input.animalToHumanMetabRatio < 0.5;
 
   const flags: string[] = [];
-  if (!passesRedfern30x) {
-    flags.push(`hERG 安全边际仅 ${hergSafetyMargin.toFixed(1)}×（低于 Redfern 30× 红线，须在 SAD/MAD 嵌入密集 Holter C-QTc 监测）`);
-  }
-  if (unboundShiftFactor > 2.0) {
-    flags.push(`人/动物游离分数漂移 ${unboundShiftFactor.toFixed(2)}×（总浓度安全窗严重虚高，须按游离 AUC_u 重算 NOAEL 起始剂量）`);
-  }
-  if (mistTriggered) {
-    flags.push(`触发 FDA 2020 MIST 红线（人代谢物占 ${input.metabolitePctHumanAuc}% ≥10% 且动物覆盖仅 ${input.animalToHumanMetabRatio}×，须补做代谢物独立毒理覆盖）`);
-  }
-
-  const verdictZh =
-    flags.length === 0
-      ? `✅ Pre-IND 安全药理与代谢覆盖全绿灯：hERG 边际 ${hergSafetyMargin.toFixed(1)}× (≥30×)、种属 fu 匹配 (${unboundShiftFactor.toFixed(2)}×) 且满足 FDA MIST 要求，可按期递交 IND！`
-      : `🚨 发现 ${flags.length} 项 FIH 关键放行警示：${flags.join('；')}。`;
+  if (!passesRedfern30x) flags.push('hERG 边际 < 30×');
+  if (unboundShiftFactor > 2.0) flags.push('游离分数比 > 2×');
+  if (mistTriggered) flags.push('人代谢物占比 ≥ 10% 且动物覆盖 < 0.5×');
+  const verdictZh = (flags.length ? '触发课堂复核条件 · ' + flags.join('、') : '未触发本例的三项规则') +
+    '。阈值用于敏感性练习。仍需核实暴露定义、代谢物身份和研究质量，不能判断申报是否充分。';
 
   return {
     humanCmaxUnbound_uM: Number(humanCmaxUnbound_uM.toFixed(4)),

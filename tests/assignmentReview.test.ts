@@ -1,0 +1,189 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, expect, it } from 'vitest';
+import { assignmentCatalog } from '../library/assignments/catalog';
+import { example, prepare } from '../scripts/prepare_assignment_review';
+import { observationsCsv } from '../web/src/utils/assignmentWork';
+
+const root = mkdtempSync(join(tmpdir(), 'pmx-work-test-'));
+afterAll(() => rmSync(root, { recursive: true, force: true }));
+const read = (file: string) => readFileSync(file, 'utf8');
+const json = (file: string) => JSON.parse(read(file));
+const write = (file: string, data: unknown) => writeFileSync(file, JSON.stringify(data));
+const demo = (id = 'C105') => {
+  const dir = mkdtempSync(join(root, 'case-'));
+  const src = join(dir, 'source');
+  example(src, id);
+  const batch = join(src, 'batch.json');
+  return { dir, src, batch, packet: join(dir, 'packet') };
+};
+const run = (packet: string, out: string, ...args: string[]) => spawnSync('python3', [
+  'scripts/report_assignment_review.py', packet, '--out', out, ...args,
+], { encoding: 'utf8', timeout: 10000 });
+
+it.each(Object.keys(assignmentCatalog))('validates %s exports and separates answers from pairing data', id => {
+  const { batch, packet, src } = demo(id);
+  const file = join(src, 'A-main.json');
+  const work = json(file);
+  work.responses[0].answer = '=1+1\n"测试"';
+  write(file, work);
+  expect(prepare(batch, packet)).toBe(3);
+  const text = read(join(packet, 'reviewer-1/works.txt'));
+  expect(read(join(packet, 'reviewer-2/works.txt'))).toBe(text);
+  expect(text).toContain(JSON.stringify(work.responses[0].answer));
+  for (const privateValue of [work.submittedAt, 'P001', 'A-main.json', 'confidence', 'submittedAt', 'hinted']) {
+    expect(text).not.toContain(privateValue);
+  }
+  expect(read(join(packet, 'reviewer-1/scores.csv'))).not.toContain('=1+1');
+  const owner = read(join(packet, 'owner/roster.json'));
+  expect(owner).not.toContain('=1+1');
+  expect(owner).not.toContain(work.submittedAt);
+  expect(prepare.bind(null, batch, packet)).toThrow(/EEXIST/);
+});
+
+it('rejects non-consent, invalid dates, unsafe paths, duplicate people and duplicate assignments before writing', () => {
+  const { batch, packet } = demo();
+  const valid = json(batch);
+  for (const patch of [
+    { consent: false }, { code: 'P002' }, { main: valid.people[1].main },
+    { transfer: { ...valid.people[0].transfer, day: -1 } },
+    { main: { ...valid.people[0].main, file: '../A-main.json' } },
+    { main: { ...valid.people[0].main, seen: undefined } },
+  ]) {
+    const input = structuredClone(valid);
+    Object.assign(input.people[0], patch);
+    write(batch, input);
+    expect(() => prepare(batch, packet)).toThrow();
+    expect(existsSync(packet)).toBe(false);
+  }
+});
+
+it('rejects altered questions, tables, answer keys and wrong revisions rather than passing them to reviewers', () => {
+  const { src, batch, packet } = demo();
+  const file = join(src, 'A-main.json');
+  const original = json(file);
+  for (const patch of [
+    { table: [['fake']] }, { mode: 'transfer' }, { version: 2 }, { reference: 'key' },
+    { brief: 'wrong question' }, { confidence: 0 }, { submittedAt: 'yesterday' },
+    { responses: [...original.responses].reverse() }, { responses: [] },
+  ]) {
+    write(file, { ...original, ...patch });
+    expect(() => prepare(batch, packet)).toThrow(/P001 main/);
+    expect(existsSync(packet)).toBe(false);
+  }
+});
+
+function reviewed() {
+  const { dir, batch, packet } = demo();
+  write(batch, { ...json(batch), declined: 1, withdrawn: 2, cohort: 'pilot' });
+  prepare(batch, packet);
+  const owner = json(join(packet, 'owner/roster.json'));
+  const first = owner.people[0];
+  const blank = owner.people[1].main.work;
+  for (const [i, r] of ['甲', '乙'].entries()) {
+    writeFileSync(join(packet, 'reviewer-' + (i + 1), 'scores.csv'), observationsCsv([
+      ['批号', '评阅人', '作品号', '数据判断', '定量推理', '证据使用', '决策沟通', '重大方向错误', '判断依据'],
+      [owner.packet, r, first.main.work, '0', '1', '2', '0', '否', '原始依据，禁止转录'],
+      [owner.packet, r, first.transfer.work, '2', '1', '2', String(i), i ? '是' : '否', '依据,含逗号\n和换行'],
+      [owner.packet, r, blank, '', '', '', '', '', ''],
+    ]));
+  }
+  return { owner, packet, dir, first, blank };
+}
+
+it('keeps both original grades, distinguishes a real zero from a missing assessment and adjudicates before pairing', () => {
+  const { dir, packet, first, blank } = reviewed();
+  const initial = join(dir, 'initial');
+  const status = run(packet, initial);
+  expect(status.status, status.stderr).toBe(0);
+  const summary = read(join(initial, 'summary.md'));
+  for (const item of ['试点', '曾同意 4 人，撤回 2 人，当前同意 2 人，未同意 1 人', '有两份定稿可配对 0',
+    '| 数据判断 | 1/1 | 0 共 1 份', '原判有分歧 1', '未完成 1', '重大方向错误 | 0/1']) expect(summary).toContain(item);
+  expect(summary).not.toMatch(/P001|原始依据|含逗号|W-/);
+  expect(read(join(initial, 'pending.csv'))).toContain(blank + ',是,是');
+  expect(run(packet, initial).status).not.toBe(0);
+  const decisions = join(initial, 'decisions.csv');
+  const template = read(decisions);
+  expect(template).toContain(first.transfer.work + ',2/1/2/0/否,2/1/2/1/是');
+  const signed = template.replace(/,{8}\r?\n$/, ',2,1,2,1,是,复核证据,R1,否\n');
+  writeFileSync(decisions, signed);
+  const after = join(dir, 'after');
+  expect(run(packet, after, '--decisions', decisions).status).toBe(0);
+  const resolved = read(join(after, 'summary.md'));
+  expect(resolved).toContain('有两份定稿可配对 1');
+  expect(resolved).toContain('差值分布　3 共 1 份');
+  expect(resolved).toContain('原判有分歧 1');
+  expect(resolved).not.toContain('复核证据');
+  writeFileSync(decisions, signed.replace('2/1/2/0/否', '2/1/2/1/否'));
+  expect(run(packet, join(dir, 'stale'), '--decisions', decisions).status).not.toBe(0);
+});
+
+it('does not count early, exposed, hinted or unknown cases as independent D14 pairs', () => {
+  const { dir, packet, owner, first } = reviewed();
+  for (const [i, patch] of [{ day: 13 }, { day: 15 }, { seen: true }, { hinted: true }, { seen: null }].entries()) {
+    const copy = structuredClone(owner);
+    copy.people[0].transfer = { ...first.transfer, ...patch };
+    write(join(packet, 'owner/roster.json'), copy);
+    const dest = join(dir, 'disqualify-' + i);
+    expect(run(packet, dest).status).toBe(0);
+    expect(read(join(dest, 'summary.md'))).toContain('两次均明确未提前见题且未用提示 0');
+  }
+});
+
+it('rejects mixed packets, missing rows, repeated rows and incomplete grades', () => {
+  const { packet, dir, owner } = reviewed();
+  const file = join(packet, 'reviewer-1/scores.csv');
+  const csv = read(file);
+  const target = join(dir, 'invalid');
+  for (const bad of [
+    csv.replace(owner.packet, 'wrong'), csv.replace('甲', '乙'), csv + csv.split('\r\n')[1],
+    csv.split('\r\n').slice(0, 3).join('\r\n'), csv.replace('"0"', '"3"'), csv.replace('"0"', '""'),
+    csv.replace('原始依据，禁止转录', ' '), csv.replace('"否"', '"NaN"'),
+  ]) {
+    writeFileSync(file, bad);
+    expect(run(packet, target).status).not.toBe(0);
+    expect(existsSync(target)).toBe(false);
+  }
+});
+
+it('keeps a separately supplied form out of its counterpart and checks the original private revision on return', async () => {
+  const { exportWorksheets } = await import('../scripts/export_worksheets');
+  const { assignments } = await import('../library/assignments/tasks');
+  const folder = mkdtempSync(join(root, 'offline-'));
+  const file = join(folder, 'input.json');
+  const dest = join(folder, 'pages');
+  const task = { title: '演练题', format: '复核表', goal: '数值检查', ...structuredClone(assignments.C105) };
+  task.version = 2;
+  task.main.brief = 'FirstBrief';
+  task.transfer.brief = 'SecondBrief';
+  task.main.reference[0] = 'OnlyInInstructorBank';
+  write(file, { F99: task });
+  expect(exportWorksheets(file, dest)).toBe(1);
+  const first = read(join(dest, 'main/F99-v2.html'));
+  const follow = read(join(dest, 'transfer/F99-v2.html'));
+  expect(first).toContain('FirstBrief');
+  expect(follow).toContain('SecondBrief');
+  expect(first).not.toContain('SecondBrief');
+  expect(follow).not.toContain('FirstBrief');
+  expect(first + follow).not.toContain('OnlyInInstructorBank');
+  expect(() => exportWorksheets(file, dest)).toThrow(/EEXIST/);
+  example(join(folder, 'source'), 'F99', file);
+  const batch = join(folder, 'source/batch.json');
+  const output = join(folder, 'packet');
+  expect(() => prepare(batch, output)).toThrow();
+  expect(prepare(batch, output, file)).toBe(3);
+  expect(read(join(output, 'reviewer-1/works.txt'))).toContain('OnlyInInstructorBank');
+  const report = join(folder, 'report');
+  expect(run(output, report).status).toBe(0);
+  expect(read(join(report, 'summary.md'))).toContain('单独发放的离线题');
+  task.transfer.brief = 'changed after handout';
+  write(file, { F99: task });
+  expect(() => prepare(batch, join(folder, 'wrong'), file)).toThrow();
+  for (const bad of [{}, { C105: task }, { '../x': task }, { F99: { ...task, transfer: task.main } }]) {
+    write(file, bad);
+    expect(() => exportWorksheets(file, join(folder, 'unsafe'))).toThrow();
+    expect(existsSync(join(folder, 'unsafe'))).toBe(false);
+  }
+});

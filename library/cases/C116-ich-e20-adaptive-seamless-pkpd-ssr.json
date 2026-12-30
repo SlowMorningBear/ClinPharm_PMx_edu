@@ -148,10 +148,10 @@
   },
   "act3Quantitative": {
     "simulatorType": "mcp_mod_dose_finding",
-    "simulatorTitleZh": "无缝 Phase 2/3 Stage 1 MCP-Mod 剂量-效应识别与样本量把握度（SSR）联动仿真器",
+    "simulatorTitleZh": "无缝设计的前期练习 · 五臂情景下的信号与网格 MED",
     "simulatorPreset": {
-      "labelZh": "IMM-116 陡峭 Sigmoid-Emax（ED50=40 mg, SD=26, N=55/臂）Stage 1 MCP-Mod 选量与 SSR 仿真",
-      "targetHintZh": "调大残差标准差 SD 至 32 观察把握度衰减，再拉升每臂样本量 N 模拟有望区 SSR 挽救统计效力与 MED 精准插值。",
+      "labelZh": "IMM-116 情景练习（ED50 40 mg，每臂 55 人，SD 26）",
+      "targetHintZh": "固定五个演示剂量 0、10、30、100、300 mg，考察 SD 和每臂人数对理论信号的影响。此页不执行样本量重估。",
       "params": {
         "trueShape": "SIGMOID_EMAX",
         "emaxEffect": 14,
@@ -163,14 +163,86 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：检验陡峭 Sigmoid-Emax 曲线下 MCP-Mod 相比朴素两两比较在 Stage 1 选量中的压倒性优势",
-        "instructionZh": "加载默认预设（SIGMOID_EMAX、Emax = 14、ED50 = 40 mg、N = 55/臂、SD = 26、目标疗效 Δ = 10）。观察 MCP-Mod 借助多候选模型最佳线性对比统计量（Max-T）如何高把握度确认 PoC 并精准插值最小有效剂量 MED（约 55–65 mg，直指 60 mg QD 优胜臂而非过度给药的 120 mg），同时对比单一臂两两检验在噪声下的剧烈抖动。",
-        "takeawayZh": "在无缝 Phase 2/3 的 Stage 1 选量中，单靠各剂量组两两均值排序极易受随机噪声摆布误选过高或过低剂量；嵌入 FDA Fit-for-Purpose 认证的 MCP-Mod 叠加 PK/PD 生物标志物，可大幅提升优胜剂量命中率！"
+        "title": "实验 1 · 把五臂演示与项目设计分开",
+        "instructionZh": "载入本案参数。保留陡峭 SigEmax，效应 14、ED50 40 mg、每臂 55 人、标准差 26、目标差 10。读取最大对比、最大成对信号和网格 MED。核对页面列出的 0、10、30、100、300 mg 五臂。手算总人数，再核对 MED 是否恰好也是一个演示剂量。",
+        "takeawayZh": "五臂工具没有执行项目的期中分析、治疗选择或盲态重估。信号达到参考线不能验证总体 I 类错误。",
+        "task": {
+          "id": "C116-E1",
+          "simulatorType": "mcp_mod_dose_finding",
+          "startZh": "载入本案参数。保留陡峭 SigEmax，效应 14、ED50 40 mg、每臂 55 人、标准差 26、目标差 10。",
+          "stepsZh": [
+            "读取最大对比、最大成对信号和网格 MED。",
+            "核对页面列出的 0、10、30、100、300 mg 五臂。手算总人数，再核对 MED 是否恰好也是一个演示剂量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "最大对比信号",
+              "value": 3.72,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "最大成对信号",
+              "value": 2.81,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "网格 MED",
+              "value": 100,
+              "tolerance": 0,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "五臂合计人数",
+              "value": 275,
+              "tolerance": 0,
+              "unit": "人"
+            }
+          ],
+          "rubricZh": [
+            "本次网格解恰好是 100 mg，但网格步长是 2 mg，并不限于列出的五个臂。",
+            "区分假设的五个剂量臂和本案拟议的期中选择规则，说明后者没有在这里执行。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟 Stage 2 残差方差膨胀（SD 26 → 34）与有望区样本量重估（SSR）挽救把握度",
-        "instructionZh": "保持 Sigmoid-Emax 不变，先将「残差标准差 SD」滑块右拉至 34（还原真实多中心入组后安慰剂与评分异质性骤增），观察统计检验 t 值与信号把握度迅速下滑跌入「有望区」；再将「每臂样本量 N」滑块从 55 上调至 95（模拟经 CHW 组合检验保护的 SSR 增容），直观验证把握度强势拉回 ≥85% 确证安全区！",
-        "takeawayZh": "当真实临床方差或效应量略低于初期乐观假设时，事前规划的「盲态方差重估 + 有望区非盲 SSR」是避免 3 期试验以 p = 0.04 遗憾折戟（差一口气）的终极安全气囊！"
+        "title": "实验 2 · 增大样本量能抵消更高的残差吗？",
+        "instructionZh": "载入本案参数。保留陡峭 SigEmax 和效应尺度 14。只记录「最大对比信号」。读取每臂 55 人、标准差 26 的信号。只把标准差改为 34 并重读。保持标准差 34，将每臂人数调到 95。再读信号，用 √N / σ 解释三者的次序。",
+        "takeawayZh": "手工改动 N 不等同于预先规定的样本量重估规则。这里没有期中随机样本或多次检验校正。",
+        "task": {
+          "id": "C116-E2",
+          "simulatorType": "mcp_mod_dose_finding",
+          "startZh": "载入本案参数。保留陡峭 SigEmax 和效应尺度 14。只记录「最大对比信号」。",
+          "stepsZh": [
+            "读取每臂 55 人、标准差 26 的信号。只把标准差改为 34 并重读。",
+            "保持标准差 34，将每臂人数调到 95。再读信号，用 √N / σ 解释三者的次序。"
+          ],
+          "checks": [
+            {
+              "labelZh": "55 人、σ 26",
+              "value": 3.72,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "55 人、σ 34",
+              "value": 2.84,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "95 人、σ 34",
+              "value": 3.74,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "第二情景的信号下降，第三情景略高于第一情景。",
+            "放大样本量的效果按平方根变化。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -182,7 +254,7 @@
           "w_1 = n_1 / (n_1 + n_{2,\\text{init}})：在期中分析揭盲前彻底写死的固定信息权重！无论期中 SSR 将第二阶段真实样本量从 n_{2,\\text{init}} 放大到多少（例如 n_2^* = 2 n_{2,\\text{init}}），组合权重 \\sqrt{w_1} 与 \\sqrt{1-w_1} 绝不更改",
           "Z_{\\text{CHW}} \\ge z_{1-\\alpha}：因为固定权重与 Z_1 独立，条件分布始终严格守恒 \\mathcal{N}(0,1)，从数学根本上保证全局 I 类错误率 FWER 绝不膨胀超过 \\alpha = 0.025！"
         ],
-        "interpretationZh": "这是 ICH E20 非盲样本量重估（SSR）最美妙的数学基石：朴素合并检验之所以假阳性暴涨，是因为它偷偷按放大后的新样本量加重了第二阶段权重；而 CHW 组合检验咬死事前固定权重，换取了 I 类错误零膨胀的铁律保障！"
+        "interpretationZh": "组合检验另需有效的阶段统计量、预先约定的权重和适应规则。应验证阶段间假设与整体错误率。上方设计演示未执行这项检验。"
       },
       {
         "title": "Mehta-Pocock 有望区（Promising Zone）条件把握度（CP）与 Stage 1/2 封闭检验",
@@ -192,7 +264,7 @@
           "[\\text{CP}_{\\min},\\; 1-\\beta]：Mehta-Pocock 有望区（常规设 [0.35, 0.80]）；若 CP > 0.80（有利区）维持原样本量；若 CP < 0.35（不利/无效区）不盲目烧钱扩样或触发无效止损；唯独落入有望区才扩样至目标把握度（上限 ≤ 2×）",
           "\\text{Closed Testing}：在 Stage 1 多剂量选量中，将 CHW 逆正态组合检验嵌入封闭检验交集假设族（结合 Simes/Dunnett 调整），同时严控多臂选量 + SSR 双重多重性！"
         ],
-        "interpretationZh": "更精妙之处在于：若按 Mehta-Pocock 精确划定保守有望区，甚至连传统无权重合并统计量也能免膨胀；但在多臂无缝 Phase 2/3 中，联合采用「封闭检验 + 固定权重 CHW + 有望区」是 FDA 与 EMA 最为推崇的双保险金标准！"
+        "interpretationZh": "有望区设计依赖期中信息、所选假设与检验程序。多臂选择和样本量调整需联合评估错误率，固定参考线无法完成这项校准。"
       }
     ],
     "codeSnippets": [
@@ -271,7 +343,7 @@
         "issueId": "C116-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2019 自适应终稿与 ICH E20（2025 草案）核心统计学警示：当 Stage 1 从多个剂量中「择优挑选表现最好的臂」进入 Stage 2 时，Stage 1 的随机高估（Winner's Curse）会直接导致总体疗效点估计正向偏倚！",
         "titleZh": "无缝选量后出现「赢家诅咒（Winner's Curse）」：Stage 1 胜出臂疗效点估计系统性虚高 18%，如何校正 USPI 临床疗效数字？",
         "titleEn": "Winner's Curse Selection Bias in Seamless Phase 2/3 Inflates Naive Pooled Efficacy Estimate by 18%",
@@ -318,7 +390,7 @@
         "issueId": "C116-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH E20（2025 草案）与 FDA 临床药理实践：无缝试验期间若不停顿入组，期中分析截断时已入组但尚未走到 Week 12 的「流水线患者（Overrunning Patients）」处理不当会破坏 Stage 1 与 Stage 2 的独立性！",
         "titleZh": "期中不停顿入组产生 48 例「流水线患者（Overrunning）」——归入 Stage 1 还是 Stage 2 才不会破坏 CHW 独立性？",
         "titleEn": "48 Overrunning Patients Enrolled During Interim Window — Stage Assignment Rules to Preserve CHW Independence",
@@ -366,7 +438,7 @@
         "issueId": "C116-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2019 自适应终稿指南与 ICH E20 对「盲态样本量重估（Blinded SSR）」零 I 类错误膨胀优势的高度推荐。",
         "titleZh": "期中尚未揭盲就发现合并总方差竟比历史文献高出 40%——应直接触发非盲 SSR 还是先跑盲态方差 SSR？",
         "titleEn": "Blinded Pooled Variance Exceeds Assumption by 40% Mid-Trial — Blinded SSR vs Unblinded SSR?",
@@ -466,7 +538,7 @@
         "clinicalBurdenReducedZh": "提前锁定最优样本量、权重与有望区边界，免除单独 Phase 2b 停摆并一次通过 FDA 自适应审评",
         "dataInputsAndAssumptionsZh": "核心模型工具：20,000-Run Adaptive CTS Framework（涵盖 Null、Linear、Emax、Sigmoid-Emax、Umbrella 与方差膨胀场景）；关键输出：max FWER (0.0248)、选量命中率 (89%)、MUE 残余偏倚 (<2%) 与总体把握度 (≥88%)。",
         "ichM15CredibilityRiskZh": "极高监管影响（直接支撑 ICH E20 核心审评包），必须完整交付可复现 R 代码、随机种子与全场景操作特征表。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -474,7 +546,7 @@
         "clinicalBurdenReducedZh": "在不扩大 Stage 1 样本量的前提下，大幅降低因 Week 12 临床噪声误选次优剂量导致三期失败的风险",
         "dataInputsAndAssumptionsZh": "核心模型工具：Longitudinal Joint PK-PD Biomarker & Clinical Score Model；关键输出：早期生物标志物对 Week 16 终点的贝叶斯预测分布与各臂综合临床效用排序。",
         "ichM15CredibilityRiskZh": "中高监管影响，需以 Phase 1b 实测生物标志物-临床相关性校验，且严格限定仅辅助选量、不替代主终点假设检验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -488,7 +560,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your seamless Phase 2/3 trial combines multi-arm dose selection at Stage 1 with an unblinded Sample Size Re-Estimation in Stage 2. Demonstrate rigorously per ICH E20 that familywise Type I error is controlled at <=0.025 across all null configurations and explain how operational bias from SSR execution is prevented.",
         "reviewerConcernZh": "FDA 生物统计审评员核查双重自适应叠加下的 FWER 绝对防线，以及防止临床医生和申办方察觉「扩样」反向泄密。",
         "rebuttalStrategyZh": "呈递三大硬核保证：① 封闭检验族交集假设均采用固定先验权重（w1 = 0.393）的 Cui-Hung-Wang 逆正态组合统计量，20,000 次全空假设及部分空假设 CTS 验证最大 FWER = 0.0248（≤0.025）；② 仅允许独立 iDMC 与非盲 IRT 供应商执行有望区 SSR，申办方全员与临床中心对是否触发 SSR 及精确扩容量保持绝对盲态，且提前备足最大扩容量盲态药盒杜绝供药异动泄密；③ 事前写死中位无偏估计量（MUE）校正选量偏倚。",
@@ -496,7 +568,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "EMA requires reassurance that Phase 2 dose-finding data used for dose selection are not over-represented in the confirmatory primary analysis and that Stage 2 alone demonstrates persuasive standalone clinical benefit.",
         "reviewerConcernZh": "EMA CHMP 历史上对推断性无缝 Phase 2/3 比 FDA 略更审慎，极看重 Stage 2 独立数据的说服力以及 Stage 1 权重不过高。",
         "rebuttalStrategyZh": "展示事前设定的固定权重 w1 = 0.393（Stage 2 占主体 >60% 信息权重），且在 SAP 中明确将「Stage 2 独立点估计与趋势一致性」设为关键次要/敏感性检查；同时提交完整 MUE 校正估计与 Stage 1/2 异质性检验（Breslow-Day / Z1 vs Z2 一致性），充分证明两阶段人群同质且 Stage 2 自身极具说服力。",
@@ -513,7 +585,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "IMM-116-ADAPT-301: ICH E20 Inferentially Seamless Phase 2/3 Adaptive Trial With PK/PD-MCP-Mod Dose Selection & Promising Zone SSR",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "在一项无缝两阶段确证性试验中，于 Stage 1 精准锁定最佳获益-风险剂量并无缝续接 Stage 2 完成注册确证与把握度自适应保护，相比传统分步开发节省 12–14 个月。",
       "designSummaryZh": "多中心、随机、双盲、安慰剂对照两阶段推断性无缝自适应试验。Stage 1：1:1:1:1 随机分入 Placebo、20、60、120 mg QD（55 例/臂，总 220 例），于 Week 12 由独立防火墙 iDMC 依事前固化的 PK/PD + MCP-Mod + 安全 CUI 宪章选出 1 个优胜剂量进入 Stage 2；Stage 2：1:1 随机续入优胜剂量 vs Placebo（初始 85 例/臂），期间先执行盲态方差核查，随后于 50% 信息时由独立 iDMC 执行 Mehta-Pocock 有望区非盲 SSR（最大扩至 170 例/臂），最终以封闭检验 + 固定权重 CHW（w1 = 0.393）评估 Week 16 主终点。",
       "cohortsAndSampleSizeZh": "基础总样本量 N = 390 例（Stage 1 220 例 + Stage 2 初始 170 例），若触发最大有望区 SSR 上限则最高扩展至 N = 560 例（东亚区域占 Stage 2 ≥18%）。",

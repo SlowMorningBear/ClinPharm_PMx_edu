@@ -142,14 +142,86 @@
     "simulatorTitleZh": "临床前→人 PK 预测引擎（肝细胞 IVIVE 低估与非 CYP 醛氧化酶 AO 清除陷阱）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 ONC-715 醛氧化酶（AO）清除黑洞——看朴素肝细胞 IVIVE 如何低估真实人体清除率 4–6 倍！",
-        "instructionZh": "将滑块调至「大鼠 CL = 16 mL/min/kg」、「食蟹猴 CL = 22 mL/min/kg」、「比格犬 CL = 5 mL/min/kg」、「血浆游离分数比 fu_人/fu_猴 = 1.0×」、「人肝细胞 CL_int,u = 15 µL/min/10^6」。先看「非 CYP 醛氧化酶（AO）占比 = 0」时的朴素预测，再把「AO 占比」逐步向右拉到 0.70–0.80！观察顶部卡片「肝细胞 IVIVE vs AO 真值」及柱状图中「朴素 IVIVE」与「AO 真值 CL」的断崖式撕裂！",
-        "takeawayZh": "即便常规大鼠/犬异速缩放与无 AO 校正的肝细胞 IVIVE 看似把人体 CL 稳稳压在 ~10 L/hr，只要非 CYP 醛氧化酶贡献超过 60–75%，人体真实全身清除率瞬间飙破 50–70 L/hr，口服生物利用度直接崩盘！"
+        "title": "实验 1 · AO 占比会等比例放大清除率吗？",
+        "instructionZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。把 AO 占比改为 0，记录卡片左值和右值。将 AO 占比改为 0.75，再读右值并与左值比较。检查放大倍数能否达到四倍。",
+        "takeawayZh": "工具用 1 + 2.2 × AO 占比放大内在清除项，再经过肝血流模型。情景输出不能当作实测人体真值。",
+        "task": {
+          "id": "C71-E1",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。",
+          "stepsZh": [
+            "把 AO 占比改为 0，记录卡片左值和右值。",
+            "将 AO 占比改为 0.75，再读右值并与左值比较。检查放大倍数能否达到四倍。"
+          ],
+          "checks": [
+            {
+              "labelZh": "无 AO 的 IVIVE",
+              "value": 20.9,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "无 AO 的情景 CL",
+              "value": 20.9,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "AO 0.75 的情景 CL",
+              "value": 40.04,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "无 AO 时两者相等。",
+            "改到 0.75 时约为原来的 1.92 倍，未达四倍。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察肝细胞 CL_int,u 在 Well-Stirred 肝脏模型下的非线性提取饱和与首过逃逸坍塌",
-        "instructionZh": "保持 AO 占比 = 0.75，将人肝细胞基础 CL_int,u 从 5 拖到 50 µL/min/10^6，对比高提取率下预测人 CL 逼近人体肝血流量（QH ≈ 87–90 L/hr）的趋势。",
-        "takeawayZh": "对于高 AO 清除底物，肝脏首过逃逸率 F_H = 1 - CL_H/Q_H 会跌破 0.25，不仅导致 FIH 口服暴露较预测暴跌 5–10 倍，还会因个体间人肝脏 AO 表达变异高达 10 倍以上造成失控的 PK 变异（CV > 100%）！"
+        "title": "实验 2 · 内在清除提高十倍，肝清除也提高十倍吗？",
+        "instructionZh": "载入本案参数。将 AO 占比固定为 0.75，模型的肝血流量设定为 90 L/h。人肝细胞 CL_int,u 先设 5，记录 IVIVE 和 AO 情景两个 CL。把同一输入改为 50 µL/min/10⁶ 细胞。重新记录，比较相对增幅及与 90 的距离。",
+        "takeawayZh": "高提取时血流限制更明显。模型没有肠道代谢或完整吸收过程，不能把肝提取率直接解释为总口服生物利用度。",
+        "task": {
+          "id": "C71-E2",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。将 AO 占比固定为 0.75，模型的肝血流量设定为 90 L/h。",
+          "stepsZh": [
+            "人肝细胞 CL_int,u 先设 5，记录 IVIVE 和 AO 情景两个 CL。",
+            "把同一输入改为 50 µL/min/10⁶ 细胞。重新记录，比较相对增幅及与 90 的距离。"
+          ],
+          "checks": [
+            {
+              "labelZh": "输入 5 的 IVIVE",
+              "value": 8.77,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 5 的 AO 情景",
+              "value": 20.03,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 50 的 IVIVE",
+              "value": 46.73,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 50 的 AO 情景",
+              "value": 66.7,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "输入扩大十倍，右侧情景 CL 只增加至约 3.3 倍。",
+            "两次结果均小于给定肝血流。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +335,7 @@
         "issueId": "C71-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Wood, Houston & Hallifax (DMD 2017, PMID 28887366) 对全球大样本大鼠及人肝细胞 IVIVE 系统低估机理的权威实证研究。",
         "titleZh": "即便切换至零 AO 后备分子 ONC-715F，人冻存肝细胞 IVIVE 仍普遍系统低估真实清除率 3 倍",
         "titleEn": "Systematic 3-Fold Underprediction of CYP Clearance in Human Cryopreserved Hepatocyte IVIVE",
@@ -311,7 +383,7 @@
         "issueId": "C71-ISS-2",
         "stage": "Pre-IND / FIH",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 SGX523 真实临床惨痛教训（Diamond et al., DMD 2010, PMID 20421447）：人/猴 AO 生成极难溶 2-喹啉酮致急性肾结晶衰竭。",
         "titleZh": "若保留轻度 AO 代谢占比（fm_AO ≈ 25%），如何防范人独有难溶氧化代谢物触发肾小管结晶与 MIST？",
         "titleEn": "Guarding Against Insoluble AO Metabolite Nephrotoxicity and FDA MIST When Residual fm_AO = 25%",
@@ -459,7 +531,7 @@
         "clinicalBurdenReducedZh": "在 IND 前 4 周提前识破 10–30 倍口服暴露坍塌，避免耗资 $15M 与 18 个月无效 FIH 爬坡",
         "dataInputsAndAssumptionsZh": "核心模型工具：Benchmark-Scaled Cytosolic AO + Hepatocyte IVIVE Well-Stirred PBPK；输入：雷洛昔芬抑制表型、临床 AO 探针（Carbazeran/Zoniporide）回归标尺、fu_b。",
         "ichM15CredibilityRiskZh": "高决策影响早期淘汰/换代模型，须以同批临床探针标准曲线及人源化肝小鼠体内数据交叉确证。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -467,7 +539,7 @@
         "clinicalBurdenReducedZh": "将 FIH 预测人体 CL 误差压缩至 <1.8 倍，优化肿瘤加速滴定起点与 API 规划",
         "dataInputsAndAssumptionsZh": "核心模型工具：Empirical Scaling Factor (ESF) Regression IVIVE + Cyno fu-SSS；输入：12 个临床探针实验室校准线、食蟹猴 IV PK。",
         "ichM15CredibilityRiskZh": "中监管影响临床前预测模型，须在 FIH Cohort 1–2 实测数据到齐后立即执行 PopPK 校正。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -475,13 +547,13 @@
         "clinicalBurdenReducedZh": "在首次人体给药前阻断致命急性肾衰竭风险，避免 FDA Clinical Hold",
         "dataInputsAndAssumptionsZh": "核心模型工具：Renal Tubular Concentration & Crystallization Margin Model；输入：M1 生成分数、肾排泄分数 fe、pH 5.5–7.0 尿液溶解度。",
         "ichM15CredibilityRiskZh": "高安全影响机制警报模型，直接决定 GLP 非啮齿类种属选择（弃犬选猴）或结构换代。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your kinase inhibitor contains an electron-deficient aza-heterocyclic scaffold known to be susceptible to human aldehyde oxidase (AO). Provide human liver cytosol (without NADPH) stability data and justify whether beagle dog is a metabolically relevant non-rodent toxicity species.",
         "reviewerConcernZh": "FDA 吸取 SGX523 惨痛教训后，对氮杂环小分子重点核查非 CYP AO 代谢及 AOX1 缺失的比格犬毒理种属相关性。",
         "rebuttalStrategyZh": "若已切换至 C2 氟代封堵后备分子 ONC-715F，直接呈递人肝胞质（无 NADPH ± 雷洛昔芬）零代谢数据（t1/2 > 240 min）及人/猴/犬/大鼠肝细胞代谢物比对表，证明无独有 AO 氧化代谢物，确认比格犬/大鼠均为完全相关毒理种属。",

@@ -135,14 +135,80 @@
     "simulatorTitleZh": "肝/肾功能不全总暴露 vs 游离暴露（fu 漂移）与 USPI Section 2/8 剂量决策引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：目击高蛋白结合药（fu 0.05 → 0.08）如何彻底改写肝损 USPI 结论",
-        "instructionZh": "使用默认参数（标准剂量 200 mg，fe_renal = 0.20，正常 fu = 0.05，重度损 fu = 0.08，安全上限 2.0×），逐行查看表格：注意 Child-Pugh B（总 1.67× 但游离 2.17× → 减至 100 mg 后游离精准归位 1.09×！）与 Child-Pugh C（总 2.56× 但游离 4.10× → 即使 100 mg 仍超 2.0× 红线，触发减量/禁用）！",
-        "takeawayZh": "如果只看总浓度，Child-Pugh B（1.67× < 2.0×）会误判为“无需调量”，Child-Pugh C（2.56×）会误判为“减半至 100 mg 足够”——两个结论全错！这就是游离浓度（Unbound Exposure）决定生死的威力！"
+        "title": "实验 1 · 游离分数是否解释重度肝损行的差异？",
+        "instructionZh": "比较 Total Ratio 和 Unbound Ratio。计算 0.08 ÷ 0.05，核对它与两列商的关系。将重度 fu,impaired 调至 0.05，重新读取两列，并与 2× 练习上限比较。",
+        "takeawayZh": "这组数值不能支持单凭蛋白结合情况确定用药方案。",
+        "task": {
+          "id": "C12-E1",
+          "simulatorType": "organ_impairment_label",
+          "startZh": "载入本案参数，保持肾排占比 0.20，定位 Severe HI 行。",
+          "stepsZh": [
+            "比较 Total Ratio 和 Unbound Ratio。计算 0.08 ÷ 0.05，核对它与两列商的关系。",
+            "将重度 fu,impaired 调至 0.05，重新读取两列，并与 2× 练习上限比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点总暴露比",
+              "value": 2.56,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "起点游离暴露比",
+              "value": 4.1,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后游离暴露比",
+              "value": 2.56,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "解释倍率由 1.6 变为 1，两列因此重合。",
+            "即使游离分数相同，清除改变也能使两列同时越过上限。"
+          ]
+        }
       },
       {
-        "title": "实验 2：切换为高肾排泄药物（fe_renal = 0.75）观察 Section 8.6 vs 8.7 角色反转",
-        "instructionZh": "将肾脏原形排泄比例 fe_renal 从 0.20 滑至 0.75，观察表格中中重度肾损伤（eGFR 30–59 & 15–29）瞬间接管高风险警报并触发 100 mg / 50 mg 调量或 Avoid Use，而肝损伤影响大幅缩小！",
-        "takeawayZh": "一图打通 FDA 2024 肾损终稿与 FDA 2026 肝损草案的统一药代动力学决策逻辑！"
+        "title": "实验 2 · 肾排占比改变会使两行排序反转吗？",
+        "instructionZh": "比较 fe 为 0.20 时的两个游离暴露比，记下较高的一项。把 fe 调至 0.75，分别记录两行的游离暴露比，比较哪一项变得更高。",
+        "takeawayZh": "相对大小和是否越界回答不同问题。",
+        "task": {
+          "id": "C12-E2",
+          "simulatorType": "organ_impairment_label",
+          "startZh": "载入本案参数，先读 Severe RI 与 Severe HI 的 Unbound Ratio，保持两项 fu 不变。",
+          "stepsZh": [
+            "比较 fe 为 0.20 时的两个游离暴露比，记下较高的一项。",
+            "把 fe 调至 0.75，分别记录两行的游离暴露比，比较哪一项变得更高。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点较高值",
+              "value": 4.1,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后 Severe RI",
+              "value": 4.16,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后 Severe HI",
+              "value": 2.06,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "说明较高值由肝损行变为肾损行，因为清除路径权重改变。",
+            "后一次肝损行虽较低，仍高于 2×。排序不能代替逐一检查阈值。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -382,7 +448,7 @@
         "issueId": "C12-ISS-3",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：参考 Sotorasib（NDA 214665）、Enhertu（BLA 761139）及 Pluvicto（NDA 215833）等近年 FDA 批准标签中关于特殊人群（中重度肝损/重度肾损）数据不足时，申办方与 FDA 在“上市前延迟 vs 上市后 PMR 承诺 + 初始保守标签”之间的标准谈判范式。",
         "titleZh": "USPI 谈判与重度肾损/重度肝损上市后要求（PMR）防线划定",
         "titleEn": "USPI Labeling Negotiation & Severe Organ Impairment PMR Containment",
@@ -500,7 +566,7 @@
         "clinicalBurdenReducedZh": "为 FDA 标签谈判与 EMA Day 120 LoQ 提供直观可量化的森林图决策证据，缩短审评沟通周期 3 个月以上。",
         "dataInputsAndAssumptionsZh": "最终经洁净机复现校验的 PopPK 参数、协变量相关性矩阵及 Phase 3 E-R 确立的游离暴露安全/疗效窗边界。",
         "ichM15CredibilityRiskZh": "低至中等风险：关键在于提交完全可复现的固定随机种子脚本与 `define.pdf`，消除审评机构对黑盒仿真的信任障碍。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
@@ -522,7 +588,7 @@
       },
       {
         "agency": "PMDA (Japan)",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Please confirm whether the unbound fraction (fu) and exposure-safety threshold (2.0× normal AUCu) derived predominantly from Western hepatic impairment subjects are applicable to Japanese patients with lower mean body weight and differing albumin profiles.",
         "reviewerConcernZh": "PMDA 关注日本患者较低体重是否进一步叠加肝损暴露增幅，导致 100 mg QD 在日本 Child-Pugh B 患者中仍逼近安全红线。",
         "rebuttalStrategyZh": "展示 Phase 3 日本亚群（体重 45–65 kg）PopPK 暴露分布及离体人血浆蛋白结合种族比对数据，证实体重对 CVX-200 游离清除率影响微弱（<12%），日本 Child-Pugh B 患者服用 100 mg QD 后游离 AUCu 预测均值约 1.18×，远低于 2.0× 安全红线。",

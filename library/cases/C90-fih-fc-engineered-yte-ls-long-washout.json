@@ -147,17 +147,83 @@
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "长效单抗清除率降低（FcRn 回收延长）与稳态/长间隔谷浓度维持模拟器",
+    "simulatorTitleZh": "低清除率下的有限观察与周期稳态（Q4W 与 Q12W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化 FcRn YTE/LS 改造将清除率 CL 压低 3 倍如何重构长间隔谷浓度曲线",
-        "instructionZh": "先在默认清除率 CL = 0.22 L/day（典型野生型 IgG1，t1/2 ≈ 21 天）下观察 400 mg Q6W（42 天间隔）的稳态谷浓度与波动幅度；随后将「典型清除率 CL」向左大幅下调至最低档（0.14 L/day，模拟 FcRn 回收增强方向），观察血药浓度曲线终末衰减斜率显著变缓、谷浓度大幅抬升且峰谷比收敛！",
-        "takeawayZh": "对于真正 YTE/LS 长效单抗（CL 进一步降至 0.06–0.07 L/day、t1/2 ≈ 75–85 天），单次给药后第 84 天仍保留近半初始暴露，因此绝不能沿用常规 21 天半衰期单抗的 84 天洗脱与采血窗口！"
+        "title": "实验 1 · 第 168 天能代表理论稳态谷值吗？",
+        "instructionZh": "重置到案例预设，保留典型清除率 0.07 L/day。查看曲线第 168 天，桥接组浓度为 26.02 µg/mL。再查稳态卡片，桥接组谷浓度为 29.91 µg/mL，Ctrough 比值 45.7%。",
+        "takeawayZh": "长间隔不意味着两次输入已经稳定。有限曲线与理论卡片的差异也不能自动归因于 ADA。",
+        "task": {
+          "id": "C90-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。典型 CL 0.07 L/天，桥接间隔 84 天。图线从第 0 天开始，末点未追加新输入。",
+          "stepsZh": [
+            "读 Ctrough 卡的桥接组理论谷值和比值。",
+            "在第 168 天查看桥接线末点。若无法使用悬浮提示，用给定末点读数 26.02 µg/mL。用理论谷值减去末点。"
+          ],
+          "checks": [
+            {
+              "labelZh": "桥接理论谷值",
+              "value": 29.91,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "稳态谷值比",
+              "value": 45.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "理论谷值减末点",
+              "value": 3.89,
+              "tolerance": 0.01,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "该时点只有两次桥接输入的贡献，少于理论稳态下的无限次历史贡献。",
+            "区分重复输入后的有限观察和单次给药后的洗脱，后者不能由这条桥接曲线直接读出。"
+          ]
+        }
       },
       {
-        "title": "实验 2：体重协变量敏感性检验——高体重受试者（110 kg vs 60 kg）对长间隔末段保护谷浓度的冲击",
-        "instructionZh": "将「患者体重」从 60 kg 逐步拖至 110–125 kg，观察固定剂量下稳态谷浓度（Ctrough）的下降幅度及暴露护栏状态变化。",
-        "takeawayZh": "在超长 150 天单剂防病毒场景中，体重对分布容积与线性清除率的异速放大效应（如 Beyfortus 婴幼儿快速增重或成人 110 kg 肥胖亚群）直接决定第 150 天谷浓度是否跌破中和保护阈值 EC90，须在 FIH 即纳入宽体重范围校验！"
+        "title": "实验 2 · 清除加快后，末点更接近稳态意味着什么？",
+        "instructionZh": "重置后仅把「典型清除率 CL」调到 0.14 L/day。查看桥接组第 168 天浓度 7.82 µg/mL 及理论稳态谷浓度 7.97 µg/mL，Ctrough 比值降至 29.7%。",
+        "takeawayZh": "固定提高 CL 只能测试敏感性，并没有模拟 FcRn 亲和力、ADA 出现时点或时间依赖清除。",
+        "task": {
+          "id": "C90-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。只将典型 CL 调到 0.14 L/天，保留 70 kg 和 84 天桥接间隔。",
+          "stepsZh": [
+            "读 Ctrough 卡的桥接理论谷值和稳态比值。",
+            "查看桥接线第 168 天末点。无悬浮提示时取 7.82 µg/mL。算理论谷值减末点，与原差值 3.89 µg/mL 对照。"
+          ],
+          "checks": [
+            {
+              "labelZh": "桥接理论谷值",
+              "value": 7.97,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "稳态谷值比",
+              "value": 29.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "两者的浓度差",
+              "value": 0.15,
+              "tolerance": 0.01,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "新差值只有 0.15 µg/mL，未被有限曲线覆盖的更早输入贡献更少。",
+            "比较两次稳态谷值，解释更快接近稳态为何能与更低的稳态浓度同时出现。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -191,8 +257,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "VRL-900 YTE 超长半衰期单抗低清除率（0.07 L/d）洗脱与间隔仿真",
-      "targetHintZh": "观察 FcRn 延寿单抗在超低清除率下的极缓终末洗脱曲线与 FIH 随访周期设计需求。",
+      "labelZh": "全身二房室模型 · Q4W 与 Q12W，低清除率情景",
+      "targetHintZh": "比较 168 天曲线与理论周期稳态。清除率用作敏感性参数，模型没有显式描述 FcRn 回收或单次给药后的洗脱。",
       "params": {
         "refDose_mg": 150,
         "refInterval_days": 28,
@@ -274,7 +340,7 @@
         "issueId": "C90-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Fc 工程化（YTE / LS）单抗跨种属 FcRn 亲和力外推差异与人体半衰期实测规律（Robbie et al., AAC 2013, PMID 24080653；Zalevsky et al., Nat Biotechnol 2010, PMID 20081867）。",
         "titleZh": "食蟹猴与人源 FcRn 在中性 pH 7.4 结合力存细微差异，警惕 pH 7.4 残余黏附反削弱人体半衰期",
         "titleEn": "Species Difference in pH 7.4 FcRn Release Potentially Blunting Human Half-Life Extension",
@@ -322,7 +388,7 @@
         "issueId": "C90-ISS-2",
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Nirsevimab（Beyfortus BLA 761328）FDA 审评中发现的第 151–361 天延迟抗 YTE ADA 现象及对下一流行季再给药的审查经验。",
         "titleZh": "Day 240–360 洗脱期检出 8% 延迟抗 YTE 突变表位 ADA：会影响第 2 流行季复种吗？",
         "titleEn": "8% Late-Emerging Anti-YTE Epitope ADA at Days 240–360: Impact on Second-Season Redosing",
@@ -418,7 +484,7 @@
         "issueId": "C90-ISS-4",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Nirsevimab（Beyfortus）在儿科/婴幼儿与高危亚群中基于成人 FIH/PopPK 向快速生长婴幼儿动态异速成熟外推的监管里程碑（BLA 761328）。",
         "titleZh": "从成人 FIH 顺利跨越至新生儿/婴幼儿（iPSP）与高龄脆弱人群的动态成熟度外推",
         "titleEn": "Bridging Adult FIH YTE PK to Neonates/Infants (iPSP) & Elderly High-Risk Cohorts",
@@ -470,7 +536,7 @@
         "clinicalBurdenReducedZh": "提前淘汰 pH 7.4 粘滞风险分子，在 FIH 前精准锁定 YTE 延长倍数与冬季保护剂量区间",
         "dataInputsAndAssumptionsZh": "核心输入：双 pH FcRn 结合动力学、Tg32 小鼠与食蟹猴 PK 曲线、Fab 电荷/疏水性指标；基于内体 FcRn 回收机制 PBPK 预测人线性清除率。",
         "ichM15CredibilityRiskZh": "属中等监管影响，须在 FIH 实测人 PK 后及时用观测值校准终末斜率。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -478,7 +544,7 @@
         "clinicalBurdenReducedZh": "不误下一冬季病毒流行季（抢先 12 个月上市窗口），同时平行完成 IV/IM 生物利用度定标",
         "dataInputsAndAssumptionsZh": "核心输入：多剂量平行 IV 与 IM 队列前 90 天密集及中期 PK，融合先验二房室结构与后续 Day 150/240/360 尾段更新校验。",
         "ichM15CredibilityRiskZh": "属中高监管影响（驱动 Phase 2 剂量决策），须在 SAP 预锁定 Day 90 预测精度检验标准（RSE < 15%）并在 Day 360 完成最终验证。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -486,13 +552,13 @@
         "clinicalBurdenReducedZh": "保护单针整季标签与高危人群次季复种权益，最大化 ICH E11A 儿科暴露外推豁免",
         "dataInputsAndAssumptionsZh": "核心输入：高耐药（≥100 μg/mL）纵向 ADA 滴度、时变清除率协变量 CL_ADA(t) 及 WHO 婴幼儿动态生长曲线 WT(t)。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑说明书免疫原性与儿科分段固定剂量），须附完整 VPC 与实测儿科稀疏 PK 确认。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Day 90 interim PopPK analysis triggers Phase 2 dose selection when only ~1.1 half-lives have elapsed. Justify the parameter identifiability of terminal CL and t1/2 at Day 90, and confirm that full 360-day ADA follow-up will complete prior to Phase 3 initiation.",
         "reviewerConcernZh": "FDA 核查 Day 90 期中分析推算终末半衰期的统计精度，以及是否真正把完整 360 天延迟 ADA 纳入 Phase 3 前风险复核。",
         "rebuttalStrategyZh": "呈递临床试验模拟（CTS）结果：合并 4 个平行 IV/IM 队列（N=38）90 天多点数据拟合二房室模型时，即便仅覆盖 1.1 个半衰期，群体 CL 与 t1/2 的估计相对标准误（RSE）已收敛至 <10%，足以以 >90% 置信度锁定 Phase 2 剂量；同时正式承诺全部 FIH 受试者 360 天高耐药 ADA 与终末 PK 报告将在 EOP2 / Phase 3 启动前完整递交。",
@@ -500,7 +566,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the 3-to-4-fold prolonged systemic residence time (~75–85 day t1/2), address the risk mitigation plan if a delayed severe hypersensitivity, autoimmune, or target-related adverse event occurs in healthy volunteers during FIH.",
         "reviewerConcernZh": "EMA 2017 FIH 指南极度警惕超长半衰期药物「一针打进去半年清不出来」的不可逆持续暴露安全风险。",
         "rebuttalStrategyZh": "从三层机制论证可控性：① VRL-900 靶向纯外源性病毒融合蛋白（人类基因组无同源内源靶点），且 37 种人正常组织交叉反应（TCR）与人全血 CRA 全面阴性，极低内源靶向毒性风险；② 首剂从极低 50 mg IV 起步并强制 1+1 哨兵错峰观察 7 天再放行队列其余受试者；③ 方案预置极端情况下血浆置换（Plasmapheresis）快速清除抗体的应急救治预案。",
@@ -517,7 +583,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "VRL900-101: First-in-Human Dual-Track IV/IM SAD Study of YTE Half-Life Extended Antiviral mAb with Day 90 Interim PopPK & 360-Day Late-ADA Follow-Up",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估 VRL-900 在健康成人单次 IV 及 IM 给药的安全性、长效药代动力学（终末 t1/2、F_IM）、150 天中和活性维持能力及直至 Day 360 的延迟免疫原性特征。",
       "designSummaryZh": "随机、双盲、安慰剂对照平行剂量递增研究：Cohort 1 (50 mg IV) → Cohort 2 (150 mg IV) → Cohort 3 (300 mg IV 平行 300 mg IM) → Cohort 4 (600 mg IV 平行 600 mg IM)；Day 14–28 SRC 放行递增、预设 Day 90 期中 PopPK 决策 Phase 2 剂量、全员低负担随访至 Day 360。",
       "cohortsAndSampleSizeZh": "6 个平行队列（4 组 IV + 2 组 IM），每组 8 例（6 活性药 + 2 安慰剂），总计 48 例健康成人（涵盖 45–115 kg 宽体重区间）。",

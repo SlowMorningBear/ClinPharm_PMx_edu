@@ -142,14 +142,80 @@
     "simulatorTitleZh": "不可逆共价抑制剂 PK/PD 解耦、kinact/KI 脉冲灭活与靶蛋白再合成（k_deg）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证「血浆半衰期仅 2.5–3 小时、谷浓度归零」却维持 >85%–90% 靶占位的共价解耦奇迹！",
-        "instructionZh": "将「血浆半衰期」调至 2.5–3.0 hr、「靶酶再合成半衰期 T1/2,resyn」设为 24 hr（模拟 COV-960 外周血 k_deg）、「给药间隔」设为 24 hr（QD），逐步将「口服剂量」从 40 mg 拖动至 100–160 mg：观察顶部卡片中的「稳态血浆谷浓度」几乎清零（<1 nM），但「稳态谷值靶点占有率」却稳稳跨过 80%–90% 绿灯线！",
-        "takeawayZh": "不可逆共价抑制剂的持续药效不靠血浆谷浓度撑着，而是靠短时间高峰游离 AUC_u 脉冲瞬间灭活靶蛋白，随后仅受内源靶蛋白再合成速率 k_deg 支配——这就是为何按可逆 C_trough > IC90 公式会错估 15 倍！"
+        "title": "实验 1 · 短半衰期下的两个百分数",
+        "instructionZh": "独立手算纯指数项 100×2^(−24/2.5)，作为残留百分数。读页面血浆谷浓度和占有率谷值，比较两类百分数。",
+        "takeawayZh": "手算没有吸收和反复输入。页面峰值 93.7% 并不能证明谷值也高于 85%。",
+        "task": {
+          "id": "C96-E1",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，确认血浆半衰期 2.5 h、间隔 24 h 和再合成半衰期 30 h。",
+          "stepsZh": [
+            "独立手算纯指数项 100×2^(−24/2.5)，作为残留百分数。",
+            "读页面血浆谷浓度和占有率谷值，比较两类百分数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "指数残留",
+              "value": 0.129,
+              "tolerance": 0.0005,
+              "unit": "%"
+            },
+            {
+              "labelZh": "页面谷浓度",
+              "value": 0.09,
+              "tolerance": 0.005,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "占有率谷值",
+              "value": 68.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明指数残留以起始量为分母，占有率以靶点总量为分母。",
+            "指出小于 1% 不等于浓度严格为零。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟「高增殖肿瘤微环境靶蛋白加速再合成（T1/2,resyn 缩短至 12–16 hr）」并验证 QD vs BID 方案切换",
-        "instructionZh": "保持剂量 100–120 mg、血浆半衰期 3.0 hr，把「靶酶再合成半衰期 T1/2,resyn」从 24 hr 调快至 12–16 hr（模拟活跃增殖肿瘤病灶高 k_deg）：观察 24h QD 给药下「稳态谷值靶点占有率」明显回落；随后把「给药间隔」切至 12 hr（BID，或将单次减半给 BID），观察缩短给药间隔如何压缩新靶蛋白再合成时间窗并拉高谷值占位同时压低 Cmax 脱靶峰！",
-        "takeawayZh": "靶蛋白再合成速率 k_deg 是决定共价药 QD 还是 BID 的核心杠杆：外周血 24h 周转快慢不等于肿瘤病灶周转，必须在平台期结合肿瘤活检与 k_deg 模型锁定最优给药频次！"
+        "title": "实验 2 · 固定日总量后再看快速周转",
+        "instructionZh": "在 120 mg、24 h 的虚构模型情景读占有率峰谷值。换到 60 mg、12 h，记录两次情景各自的峰减谷，并读新谷值。",
+        "takeawayZh": "两条模拟曲线的日输入相同。达到特定组织的作用阈值还需要页面以外的信息。",
+        "task": {
+          "id": "C96-E2",
+          "simulatorType": "covalent_to_turnover",
+          "startZh": "载入本案参数，将再合成半衰期改为 12 h，血浆半衰期仍为 2.5 h。",
+          "stepsZh": [
+            "在 120 mg、24 h 的虚构模型情景读占有率峰谷值。",
+            "换到 60 mg、12 h，记录两次情景各自的峰减谷，并读新谷值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原峰谷差",
+              "value": 46.2,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            },
+            {
+              "labelZh": "新峰谷差",
+              "value": 14.9,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            },
+            {
+              "labelZh": "新谷值",
+              "value": 63.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "写出 86.7−40.5 和 78.8−63.9。",
+            "说明波动变小不等于谷值超过图上的 80%。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -263,7 +329,7 @@
         "issueId": "C96-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自共价抑制剂体内靶点占有率转化实践与 KRAS G12C / BTK 抑制剂靶蛋白代偿上调或加速降解的真实生物学机制（Strelow 2017, PMID 27703080；Hong et al., NEJM 2020, PMID 32955176）。",
         "titleZh": "共价结合诱导靶蛋白表达上调（或去稳定降解）：仅测「游离靶点」导致占位率严重失真",
         "titleEn": "Covalent Adduct-Induced Target Upregulation Distorting Naive Free-Target Occupancy Readout",
@@ -311,7 +377,7 @@
         "issueId": "C96-ISS-2",
         "stage": "Phase 1",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自泽布替尼（Zanubrutinib / Brukinsa, Tam et al., Blood 2019, PMID 31340982）在 Phase 1 借淋巴结活检发现 160 mg BID 较 QD 更稳固维持病灶占有率并最终双方案获批的真实先例。",
         "titleZh": "配对肿瘤活检证实病灶靶蛋白再合成快 2 倍（t1/2 = 14h vs 外周 24h）：120 mg QD vs 60 mg BID 方案抉择",
         "titleEn": "Paired Tumor Biopsy Reveals 2× Faster Target Resynthesis: Deciding 120 mg QD vs 60 mg BID",
@@ -459,7 +525,7 @@
         "clinicalBurdenReducedZh": "避免错误枪毙明星资产，并精准锚定 25 mg 起点与 80–160 mg 平台期省去冗余低效/高毒爬坡队列",
         "dataInputsAndAssumptionsZh": "核心模型工具：共价不可逆结合–靶蛋白周转耦合 PK/PD 模型；关键输入：生化/细胞 kinact/KI、人血浆 fu、异速/IVIVE 预测人 CL/F、外周与肿瘤 k_deg。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 FIH 起始剂量与爬坡目标），在 FIH Cohort 1–3 获取人实测游离+总靶蛋白数据后立即执行外部校准。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -467,7 +533,7 @@
         "clinicalBurdenReducedZh": "以日总剂量不变的频次优化直接锁定 Project Optimus OBD，规避上市后巨额降剂量 PMR",
         "dataInputsAndAssumptionsZh": "核心模型工具：群体 PK–外周/肿瘤双室靶占位模型；关键输入：FIH 密集 PK、PBMC 游离/总靶蛋白时间曲线与平台区配对肿瘤活检。",
         "ichM15CredibilityRiskZh": "属高监管影响，需递交完整双室周转拟合诊断、VPC 与跨瘤种 k_deg 敏感性仿真。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -481,7 +547,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your starting dose of 25 mg QD is lower than the ICH S9 1/10 STD10 (58 mg), yet you propose stopping dose escalation around 160 mg QD before reaching a traditional MTD. Justify both boundaries under ICH S9 and Project Optimus.",
         "reviewerConcernZh": "FDA 肿瘤审评部（OCE）同时核查：① 25 mg 起点是否会让晚期肿瘤患者处于无效暴露；② 未达 MTD 即封顶是否充分验证了更高剂量的潜在额外抗肿瘤获益。",
         "rebuttalStrategyZh": "呈递双边量化闭环：① 25 mg 经共价 kinact/KI–k_deg 模型预测首剂即实现 45%–50% 靶占位（绝非无效），且允许在 3 个高效 BOIN 队列内迅速映射完整上升支；② 在 100–160 mg（及 60 mg BID）经配对肿瘤活检证实病灶稳态谷值占有率 ≥90% 且下游通路抑制 >85% 后，继续冲向 MTD 仅徒增脱靶半胱氨酸共价毒性而无靶向增益，完全契合 2024 Project Optimus 以 OBD 取代 MTD 的核心宗旨。",
@@ -489,7 +555,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the irreversible covalent mechanism of COV-960 and historical safety lessons with covalent inhibitors, detail your off-target selectivity profiling and stopping rules for irreversible cumulative toxicity.",
         "reviewerConcernZh": "EMA 高度关注不可逆共价弹头在高暴露下对脱靶蛋白（如表皮生长因子受体、激酶家族或丝氨酸水解酶）的累积不可逆修饰风险。",
         "rebuttalStrategyZh": "呈递全蛋白组活性探针质谱（ABPP）选择性图谱，证明在 100–160 mg 预测 Cmax,u 下对靶点选择性 >50 倍；在方案中写入明确药理饱和封顶（肿瘤谷值 TO ≥90%–95% 后不再倍增）及第 1–2 周期迟发性累积毒性（肝酶、心律失常、血小板功能）扩展 DLT 观察窗。",

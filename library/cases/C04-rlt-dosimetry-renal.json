@@ -141,14 +141,80 @@
     "simulatorTitleZh": "Lu-177 核药有效半衰期（T_eff）耦合与器官吸收剂量（Gy）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：观察物理半衰期与生物清除半衰期的并联约束",
-        "instructionZh": "保持正常肾功能（CLcr = 100 mL/min，物理半衰期 159.5 h，正常肾生物半衰期 42 h），查看有效半衰期（~33.2 h）与 6 周期累计肾脏吸收剂量（~19.1 Gy，精准对应 Pluvicto VISION 实测 19 Gy！）。",
-        "takeawayZh": "有效半衰期永远小于物理与生物半衰期中较小的一个；因为肾脏快速排泄（42 h），绝大部分 Lu-177 在物理衰变前就随尿排出体外，保护了正常肾脏。"
+        "title": "实验 1 · 两种半衰期并行时如何合并？",
+        "instructionZh": "从卡片下方分别读取当前生物半衰期与物理半衰期，注意区分左侧的正常参照值。将两个半衰期取倒数、相加后再求倒数。结果保留一位小数，和卡片比较。",
+        "takeawayZh": "有效半衰期由并行消失速率共同决定，不能对两个时间取算术均值。",
+        "task": {
+          "id": "C04-E1",
+          "simulatorType": "rlt_dosimetry",
+          "startZh": "载入本案参数，核对 CLcr 为 45 mL/min，定位有效半衰期卡片。",
+          "stepsZh": [
+            "从卡片下方分别读取当前生物半衰期与物理半衰期，注意区分左侧的正常参照值。",
+            "将两个半衰期取倒数、相加后再求倒数。结果保留一位小数，和卡片比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "当前生物半衰期",
+              "value": 75,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "物理半衰期",
+              "value": 159.5,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "有效半衰期",
+              "value": 51,
+              "tolerance": 0.05,
+              "unit": "h"
+            }
+          ],
+          "rubricZh": [
+            "说明两条独立消失途径贡献速率，合并后的半衰期小于任一项。",
+            "误用左侧正常参照的 42 h 会混淆参照情景和当前情景。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟中度与重度肾功能不全时的肾脏剂量飙升",
-        "instructionZh": "将 CLcr 滑块逐步降至 50 mL/min（中度肾损）和 25 mL/min（重度肾损），观察有效半衰期延长与肾脏累计吸收剂量突破 23 Gy 乃至 35+ Gy 的过程；再尝试通过将周期数从 6 降至 4 或活度从 7.4 降至 5.9 GBq（-20%），看如何把肾脏暴露拉回安全区间！",
-        "takeawayZh": "直观展示了为何中度肾损需要富集剂量学监测和动态肾功能护栏，而重度肾损（CLcr < 30 mL/min）在未经专用剂量学验证前绝不能直接给标准 7.4 GBq × 6 周期！"
+        "title": "实验 2 · 两种组织的累计值按相同比例变化吗？",
+        "instructionZh": "记录肾脏、红骨髓的累计吸收剂量。随后选「重度肾损 (25)」。重读这两张卡，以各自起点为分母计算新旧比，比较哪一项相对变化更大。",
+        "takeawayZh": "这里只比较教学模型内的组织敏感性，不提出活度或周期调整。",
+        "task": {
+          "id": "C04-E2",
+          "simulatorType": "rlt_dosimetry",
+          "startZh": "载入本案参数，保持活度和周期不变，确认 CLcr 为 45 mL/min。",
+          "stepsZh": [
+            "记录肾脏、红骨髓的累计吸收剂量。随后选「重度肾损 (25)」。",
+            "重读这两张卡，以各自起点为分母计算新旧比，比较哪一项相对变化更大。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原肾脏累计值",
+              "value": 29.3,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            },
+            {
+              "labelZh": "新肾脏累计值",
+              "value": 36.36,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            },
+            {
+              "labelZh": "新红骨髓累计值",
+              "value": 2.05,
+              "tolerance": 0.005,
+              "unit": "Gy"
+            }
+          ],
+          "rubricZh": [
+            "肾脏新旧比约 1.24，红骨髓约 1.11。用各自初值避免混淆绝对量和相对变化。",
+            "同一输入影响不同组织的幅度并不一致。图示参考线不能直接确定耐受限值。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -337,7 +403,7 @@
         "issueId": "C04-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Pluvicto（177Lu-vipivotide tetraxetan, NDA 215833, 2022）通过主 III 期（VISION）固定活度 7.4 GBq Q6W × 6 周期 + 内嵌 N=29 定量 SPECT/CT 剂量学子研究获批，测得肾脏 0.43 ± 0.16 Gy/GBq（累计 19 Gy）、红骨髓 0.035 Gy/GBq（累计 1.5 Gy）并完整载入 USPI Section 2.6，随后 FDA 于 2025 年 8 月发布肿瘤 RPT 剂量优化草案。",
         "titleZh": "固定活度（7.4 GBq × 6 周期）vs 患者个体化剂量学指导给药的 FDA 谈判",
         "titleEn": "Fixed Activity (7.4 GBq × 6) vs Patient-Individualized Dosimetry-Guided Dosing Negotiation",
@@ -386,7 +452,7 @@
         "issueId": "C04-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Pluvicto（NDA 215833）USPI Section 8.6 明确轻至中度肾损（CLcr 30–89 mL/min）无需调整起始 7.4 GBq 剂量但中度肾损需密切监测毒性，重度肾损（CLcr 15–29）与 ESRD 尚未确立 PK 与剂量学；结合 ~80% 经肾排泄 177Lu 核药在老年 mCRPC 群体（30% 中度肾损）中的剂量学规律。",
         "titleZh": "80% 肾排泄核药的中度/重度肾损分层策略与延迟性肾毒（18–24 个月）监控",
         "titleEn": "Renal Impairment Stratification & Late Radiation Nephropathy (18–24 Month) Mitigation",
@@ -496,7 +562,7 @@
         "clinicalBurdenReducedZh": "支撑以 N=30 剂量学子研究替代 III 期全员多时点 SPECT/CT，并豁免独立轻/中度肾损专研试验。",
         "dataInputsAndAssumptionsZh": "N=30 多时点（4/24/72/168h）定量 SPECT/CT 器官活度曲线 + 全队列稀疏血样放射性计数；假设 6 周期内正常器官生物半衰期无显著累积恶化。",
         "ichM15CredibilityRiskZh": "中等风险：若晚期多周期出现亚临床肾小管损伤导致后续周期生物半衰期延长，仅凭 Cycle 1 剂量学外推 6 周期累计剂量将产生低估，需在 Cycle 4 抽检复测。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -510,7 +576,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your kidney dosimetry sub-study shows a mean cumulative absorbed dose of 19 Gy in normal renal function, projecting 26–28 Gy in moderate renal impairment (CLcr 30–59 mL/min) over 6 cycles. Since this exceeds the historical 23 Gy external beam radiation limit, justify why starting dose reduction is not required for moderate renal impairment.",
         "reviewerConcernZh": "FDA 核医学与临床药理审评团队警惕 26–28 Gy 突破经典 23 Gy 外照射阈值后，会在生存期较长的早线患者中诱发延迟性 3–4 级放射性肾病。",
         "rebuttalStrategyZh": "呈报放射生物学 BED 换算分析：177Lu 属于极低剂量率连续照射（<0.1 Gy/h），细胞亚致死损伤修复充分，其 28 Gy 物理吸收剂量对应的肾脏 BED（~29 Gy）远低于外照射 23 Gy（分次 2 Gy）所对应的 BED（~40.7 Gy）；同时结合 Pluvicto NDA 215833 USPI Section 8.6 先例，提交 N=10 中度肾损剂量学实测数据及严格周期前 eGFR/血小板监测减量机制。",

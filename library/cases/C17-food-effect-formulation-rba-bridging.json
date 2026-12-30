@@ -136,14 +136,86 @@
     "simulatorTitleZh": "食物效应（空腹/低脂/高脂）与 FFP → 商业片 rBA 治疗窗桥接模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 ORL-520 的 5.13× 高脂餐破顶危机",
-        "instructionZh": "将商业片相对生物利用度设为 1.35×，低脂餐 2.4×，高脂餐 3.8×，疗效底线 1.8×，安全天花板 4.5×。观察柱状图：空腹商业片（1.35×）掉出疗效底线，而高脂餐商业片（5.13×）冲破安全天花板！系统立即报警 `REFORMULATE_OR_DOSE_ADJUST`。",
-        "takeawayZh": "切勿把剂型 rBA 漂移和食物效应割裂看待——二者相乘（1.35 × 3.8 = 5.13×）才是患者真实吞进肚子的总暴露倍数！"
+        "title": "实验 1 · 剂型改变和餐食效应如何叠加？",
+        "instructionZh": "载入本案参数。另建 ORL-520 对照情景，把最低有效暴露调到 1.80、最高安全暴露调到 4.50。设商业片有效相对暴露为 1.35，低脂餐为 2.40，高脂餐为 3.80。读取空腹、低脂餐、高脂餐三张商业片暴露卡。用空腹 FFP 作分母，再用空腹片作分母解释差异。",
+        "takeawayZh": "5.13 倍包含换剂型的影响，不能全部归因于食物。",
+        "task": {
+          "id": "C17-E1",
+          "simulatorType": "food_formulation_rba",
+          "startZh": "载入本案参数。另建 ORL-520 对照情景，把最低有效暴露调到 1.80、最高安全暴露调到 4.50。",
+          "stepsZh": [
+            "设商业片有效相对暴露为 1.35，低脂餐为 2.40，高脂餐为 3.80。",
+            "读取空腹、低脂餐、高脂餐三张商业片暴露卡。用空腹 FFP 作分母，再用空腹片作分母解释差异。"
+          ],
+          "checks": [
+            {
+              "labelZh": "空腹片相对 FFP",
+              "value": 1.35,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "低脂餐相对 FFP",
+              "value": 3.24,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "高脂餐相对 FFP",
+              "value": 5.13,
+              "tolerance": 0.0005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "空腹片落在下限外，高脂餐落在上限外。",
+            "只有低脂餐在窗内。以空腹片作分母时，高脂餐倍数回到 3.80。"
+          ]
+        }
       },
       {
-        "title": "实验 2：体验“降剂量 25% + 随餐（Venclexta 逻辑）” vs “强制空腹（Zytiga 逻辑）”",
-        "instructionZh": "第一步：把商业片有效暴露系数从 1.35× 下调 25% 至 1.01×（代表将 400 mg 改为 300 mg 商业片！），观察低脂（2.42×）与高脂（3.84×）瞬间双双稳稳落入 1.8–4.5× 黄金窗，自动切换为 `TAKE_WITH_MEAL`！第二步：尝试把高脂餐推到 10×（阿比特龙 Zytiga 情景）且空腹暴露达标（2.0×），观察系统切换为 `TAKE_FASTED`！",
-        "takeawayZh": "究竟是强制空腹还是强制随餐，绝不是拍脑袋决定的，而是由“空腹 vs 低脂 vs 高脂”三态暴露与治疗窗上下界的精确几何关系决定！"
+        "title": "实验 2 · 同一窗口能区分两种相反的限制吗？",
+        "instructionZh": "载入本案参数。设下限 1.80、上限 4.50、低脂餐 2.40、高脂餐 3.80。假设原片系数为 1.35，线性缩放至 75%，把商业片有效相对暴露设为四舍五入后的 1.01。读两种餐食下的暴露。另设商业片系数 2.00、高脂餐 10，保持低脂餐不变。记录空腹和高脂餐读数。",
+        "takeawayZh": "若吸收不成比例，剂量比不能直接替代有效暴露系数。这些输入不能用来推导实际产品的用药要求。",
+        "task": {
+          "id": "C17-E2",
+          "simulatorType": "food_formulation_rba",
+          "startZh": "载入本案参数。设下限 1.80、上限 4.50、低脂餐 2.40、高脂餐 3.80。",
+          "stepsZh": [
+            "假设原片系数为 1.35，线性缩放至 75%，把商业片有效相对暴露设为四舍五入后的 1.01。读两种餐食下的暴露。",
+            "另设商业片系数 2.00、高脂餐 10，保持低脂餐不变。记录空腹和高脂餐读数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "情景一低脂餐",
+              "value": 2.424,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "情景一高脂餐",
+              "value": 3.838,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "情景二空腹",
+              "value": 2,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "情景二高脂餐",
+              "value": 20,
+              "tolerance": 0.0005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "前一情景仅空腹低于下限，后一情景只有空腹在窗内。",
+            "说明两次比较的分母仍是空腹 FFP。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -274,7 +346,7 @@
         "issueId": "C17-ISS-1",
         "stage": "Phase 1b / 2",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Adagrasib（Krazati, NDA 216340）在 KRYSTAL-1 早期使用胶囊，后续无缝切换为 200 mg IR 商业片（空腹 rBA ~94%），凭借 rBA 交叉研究 + PopPK 剂型协变量完成桥接；同时对比 Zytiga（NDA 202379，高脂餐 10–17× 强制空腹）与 Venclexta（NDA 208573，低脂 3.0–3.4× / 高脂 5.1–5.3× 强制随餐）两大食物效应监管标杆。",
         "titleZh": "FFP 胶囊断供紧急切换商业片（1.35× rBA 漂移 + 3.8× 食物效应）的剂量与饮食重锁定",
         "titleEn": "Emergency FFP Capsule-to-Commercial Tablet Switch (1.35× rBA Shift & 3.8× Food Effect) Re-Lock",
@@ -482,7 +554,7 @@
         "clinicalBurdenReducedZh": "保住在研 Phase 2 历史 FFP 患者全部疗效/安全数据可用于 NDA 综合 E-R 分析，无需因换型废弃队列重招。",
         "dataInputsAndAssumptionsZh": "健康人密集交叉 rBA/FE 数据（锁定相对 F 与 ka 差异）+ 肿瘤患者换型前后稀疏 PK 与简化饮食日志。",
         "ichM15CredibilityRiskZh": "中等风险：肿瘤患者自主填报的饮食日志存在回忆偏倚，需在模型中合理估计饮食相关的个体内变异（IOV）而非假设完全确定。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -490,13 +562,13 @@
         "clinicalBurdenReducedZh": "仅用每组 N=35 的 Phase 2 随机扩展队列即可锁定 300 mg 随餐最佳剂量，避免 III 期双剂量平行推进。",
         "dataInputsAndAssumptionsZh": "FFP 200–600 mg 剂量递增历史 ORR/毒性数据 + 200 vs 300 mg 商业片随餐随机队列的暴露、RDI 与毒性事件。",
         "ichM15CredibilityRiskZh": "中等风险：换型后中位随访期短于早期 FFP 队列（参照 Adagrasib 审评教训），必须保持随机队列同步随访成熟度以防时间偏倚。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Following the switch from the Phase 1/2 FFP capsule (400 mg fasted) to the commercial tablet (300 mg with food), the fed exposure spans 2.43× (low-fat) to 3.85× (high-fat) relative to fasted FFP. Justify that 300 mg with food does not over-expose patients on high-fat diets and why 200 mg with food was not selected.",
         "reviewerConcernZh": "FDA OCE 关注换型加随餐后高脂饮食患者的暴露逼近 4.5× 安全上限，质疑是否应选更保守的 200 mg 随餐。",
         "rebuttalStrategyZh": "呈报 Phase 2 随机双剂量（200 vs 300 mg 随餐，N=35/组）完整成熟数据及真实餐食脂肪分布仿真：200 mg 随轻食早餐有 41% 患者跌破 1.8× 有效暴露阈值且 ORR 明显下滑（36% vs 54%）；而 300 mg 随餐在低/中/高脂全餐谱中 93% 患者落入 1.8×–4.5× 安全有效窗，Grade ≥3 毒性停药率 <8% 且可通过 200 mg 减量规格无缝管理。",

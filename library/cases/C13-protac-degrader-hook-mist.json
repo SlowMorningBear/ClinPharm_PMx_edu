@@ -136,14 +136,74 @@
     "simulatorTitleZh": "PROTAC 催化三元复合物钩状效应（Hook Effect）与靶蛋白周转 PK/PD 模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼触发高剂量钩状效应（Hook Effect）",
-        "instructionZh": "保持默认参数（Kd_POI=10 nM, Kd_E3=250 nM → 钩状峰 50 nM, T1/2,syn=48h），先在 200 mg QD 随餐下观察谷值降解深度（>80%）；再将剂量一路推高到 800–1200 mg，观察 Cmax 远超钩状峰后进入“Hook Zone”警示且三元驱动力反降！",
-        "takeawayZh": "PROTAC 高浓度时分别饱和靶蛋白和 E3 连接酶形成无效二元复合物，证明在蛋白降解剂中“更高剂量 = 更强药效”彻底失效！"
+        "title": "实验 1 · 峰浓度与响应最大值是同一概念吗？",
+        "instructionZh": "分别读取两个浓度，确认单位一致。用 Cmax 除以 C_hook，保留两位小数，与界面采用的 3 倍标记比较。",
+        "takeawayZh": "钩状区标记只表示模型中的位置，需要结合响应曲线理解。",
+        "task": {
+          "id": "C13-E1",
+          "simulatorType": "protac_degrader_pkpd",
+          "startZh": "载入本案参数，保留全部本案参数。辨认第一张卡的 Cmax 和下方的 C_hook。",
+          "stepsZh": [
+            "分别读取两个浓度，确认单位一致。",
+            "用 Cmax 除以 C_hook，保留两位小数，与界面采用的 3 倍标记比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "模拟 Cmax",
+              "value": 1714.1,
+              "tolerance": 0.05,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "曲线标记浓度",
+              "value": 50,
+              "tolerance": 0.05,
+              "unit": "nM"
+            },
+            {
+              "labelZh": "浓度之比",
+              "value": 34.28,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "比值高于题设标记，但它比较的是两个浓度，不是两个降解百分数。",
+            "单个峰浓度不能确定完整的时间响应，更不能证明任何新输入会使作用增强。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证靶蛋白再合成半衰期如何决定 QD 还是 BID",
-        "instructionZh": "保持 200 mg QD，将靶蛋白再合成半衰期从 72 小时降到 6 小时（模拟极快周转蛋白如 MYC），观察谷值靶蛋白的剧烈反弹幅度！",
-        "takeawayZh": "慢周转靶蛋白（如 ERα、AR、BTK）天然支持 QD 甚至间歇给药，而极快周转靶蛋白才可能需要更高频次给药——这正是定量 PK/PD 模型指导给药间隔的精髓！"
+        "title": "实验 2 · 响应端点之间还差多少？",
+        "instructionZh": "读出峰值与谷值百分数，计算两者之差。用 100% 减去谷值降解率，求对应的残余百分比。检查图中的残余量轴与卡片是否同向。",
+        "takeawayZh": "把示意图当作演示窗口，不由有限端点推导治疗频次。",
+        "task": {
+          "id": "C13-E2",
+          "simulatorType": "protac_degrader_pkpd",
+          "startZh": "载入本案参数，保持当前 7 天模拟，使用峰值与谷值两张降解卡。",
+          "stepsZh": [
+            "读出峰值与谷值百分数，计算两者之差。",
+            "用 100% 减去谷值降解率，求对应的残余百分比。检查图中的残余量轴与卡片是否同向。"
+          ],
+          "checks": [
+            {
+              "labelZh": "峰谷降解差",
+              "value": 3.2,
+              "tolerance": 0.05,
+              "unit": "个百分点"
+            },
+            {
+              "labelZh": "谷值降解对应的残余",
+              "value": 11.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明剩余量和降解量是互补指标，降解越深时残余越少。",
+            "页面只展示一个固定间隔，两个端点不足以比较另一种间隔或证明已达到周期稳态。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -316,7 +376,7 @@
         "issueId": "C13-ISS-2",
         "stage": "Phase 1",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定已验证的“主动拥抱正向食物效应”监管标杆 Venetoclax（Venclexta，NDA 208573，2016）：低脂餐增暴露 ~3.0–3.4×、高脂餐 ~5.1–5.3×，因两餐型差异仅 ~1.5× 且空腹吸收极差，FDA 批准“随餐用水口服”标签；同时结合 bRo5 口服 PROTAC（如 vepdegestrant/bavdegalutamide）临床采用随餐给药与无定形固体分散体（ASD）片剂升级的真实行业实践。",
         "titleZh": "bRo5 超大分子 PROTAC 处方升级：无定形固体分散体（ASD）与“主动随餐”食物效应工程",
         "titleEn": "Formulating a 750 Da bRo5 PROTAC: ASD Tablet Bridge and Leveraging Positive Food Effect",
@@ -475,7 +535,7 @@
         "clinicalBurdenReducedZh": "精简餐食与 PPI 处方试验组合，并在锚定强 CYP3A 抑制剂后豁免中效抑制剂及额外代谢物生成动力学临床试验。",
         "dataInputsAndAssumptionsZh": "输入 FaSSIF/FeSSIF 溶解度、ASD 溶出、肝细胞/微粒体代谢途径（fm,CYP3A vs 酰胺酶裂解）及健康人四周期交叉食物/rBA 实测曲线。",
         "ichM15CredibilityRiskZh": "高风险；bRo5 超大分子的肠道 P-gp 外排与胆汁重吸收非线性强，需用人体 [14C] ADME 与伊曲康唑实测数据严格验证母药与 M1 的双重预测精度。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -505,7 +565,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "DEG-470 exhibits a 4.2-fold positive food effect and is proposed to be administered 'with food'. Demonstrate that exposure differences between low-fat and high-fat meals are clinically inconsequential and will not push patients into either sub-therapeutic or Hook/toxic ranges.",
         "reviewerConcernZh": "EMA 对强正向食物效应的口服抗肿瘤药高度关注“日常餐食脂肪含量波动”是否会导致窄治疗窗或 Hook 临界药物在真实世界出现暴露失控。",
         "rebuttalStrategyZh": "援引 Venetoclax（EU SmPC 亦批准随餐服药）先例，呈报健康受试者四周期交叉试验中 ASD 商业片剂在低脂餐（400 kcal, 25% fat）与高脂餐（900 kcal, 50% fat）下的几何均值比（目标落在 1.15–1.35，远小于空腹对比的 4.2 倍），并用 QSP 模拟证明该微小餐间波动对应靶蛋白降解率稳定在 86%–91% 平台区且远离 Hook 衰减拐点。",

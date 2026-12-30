@@ -142,14 +142,86 @@
     "simulatorTitleZh": "FIH 起始剂量三角互证引擎：演示常规 BSA/NOAEL 与局部隔室/高敏安全系数边界差异",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比食蟹猴 NOAEL 在常规 10× 与 DRG 不可逆神经毒高戒备安全系数（30×）下的起始剂量落差",
-        "instructionZh": "选择「非肿瘤小分子」（用于演示 FDA 2005 MRSD 框架）与「食蟹猴 (Km=12)」，将「动物 NOAEL」调至 2.5 mg/kg（对应 4.5–5 kg 猴 10–12 mg），先看「FDA 2005 安全系数 SF = 10×」与调高至「SF = 30×」时柱状图中 NOAEL MRSD 的剧烈收紧，思考为何局部隔室（CSF 10× 容积比）与全身 BSA（Km 折扣）给出截然不同的 HED 基线！",
-        "takeawayZh": "常规 BSA 缩放假设药物均匀分布并受全身基础代谢清除控制，而鞘内 ASO 局限在 140 mL 脑脊液隔室中；面对不可逆 DRG 神经元毒性，必须先换用正确的「CSF 容积标尺（10×）」算出 100 mg 人等效 NOAEL，再施加严格安全系数（≥10× NOAEL / 30× LOAEL）锁死 10 mg 起点！"
+        "title": "实验 1 · 全身换算与脑脊液尺度为何不同？",
+        "instructionZh": "载入本案参数。保留食蟹猴，将动物输入改为 2.5 mg/kg。本题只读全身体表面积换算。记录 SF 10 下的 HED 和 MRSD 左值。再把 SF 改为 30，只记录 MRSD。独立手算两个虚构腔室的容积比，较大者 150 mL、较小者 15 mL。核对界面是否有这两个输入。",
+        "takeawayZh": "全身 BSA 换算没有刻画 CSF 流动、局部分布和背根神经节暴露。局部风险不能通过加大 SF 自动解决。",
+        "task": {
+          "id": "C100-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留食蟹猴，将动物输入改为 2.5 mg/kg。本题只读全身体表面积换算。",
+          "stepsZh": [
+            "记录 SF 10 下的 HED 和 MRSD 左值。再把 SF 改为 30，只记录 MRSD。",
+            "独立手算两个虚构腔室的容积比，较大者 150 mL、较小者 15 mL。核对界面是否有这两个输入。"
+          ],
+          "checks": [
+            {
+              "labelZh": "全身 HED",
+              "value": 48.65,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 10 的 MRSD",
+              "value": 4.865,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 30 的 MRSD",
+              "value": 1.622,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "大腔室与小腔室的容积比",
+              "value": 10,
+              "tolerance": 0,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "SF 从 10 提高至 30 只改变 MRSD 的除数，分别对应同一个 HED 的十分之一和三十分之一。",
+            "容积比是另算的无量纲量，不能直接同 HED 的 mg 比较。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动「人源体外 MABEL EC20」与「人/动物靶点亲和力敏化比」，验证序列特异性物种差异对起始剂量的二次约束",
-        "instructionZh": "保持食蟹猴参数不变，将「人/动物靶点亲和力敏化比」从 1× 拉升至 5×（模拟 ASO 反义序列与人源靶 mRNA 100% 匹配但与食蟹猴存在 1 个碱基错配导致人源药理更强），观察右侧「药理 MABEL」柱与「推荐 FIH 起始剂量」如何自动切换为 MABEL 主导！",
-        "takeawayZh": "对于序列高度特异性的鞘内 ASO，若人源序列亲和力显著高于食蟹猴（甚至为人类特异性突变等位基因），必须叠加「靶点药理 MABEL」与「CSF 容积毒理 NOAEL」双轨取小值，绝不可只看动物毒理！"
+        "title": "实验 2 · 一个序列错配能确定敏化倍数吗？",
+        "instructionZh": "载入本案参数。恢复本案高风险模式，保留 EC20 4 nM、CL 0.04 L/h 和分子量 7200 Da。把敏化比设为 1，记录药理 MABEL。只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。",
+        "takeawayZh": "即使已知存在一个碱基错配，也不能由错配数推出五倍差异。还需独立的功能效应和局部组织证据。",
+        "task": {
+          "id": "C100-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。恢复本案高风险模式，保留 EC20 4 nM、CL 0.04 L/h 和分子量 7200 Da。",
+          "stepsZh": [
+            "把敏化比设为 1，记录药理 MABEL。",
+            "只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 1 的药理量",
+              "value": 0.027648,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的药理量",
+              "value": 0.0055296,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的 HED",
+              "value": 194.59,
+              "tolerance": 0.005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "在模型里敏化比位于分母。",
+            "HED 只依赖动物输入和物种换算，没有读取 ASO 序列。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -184,7 +256,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ASO-100 鞘内（IT）ASO 按脑脊液容积缩放（非体重）FIH 定标",
-      "targetHintZh": "以高风险大分子/局部分布逻辑复核食蟹猴 10 mg IT NOAEL 向人 CSF 容积缩放的安全起点。",
+      "targetHintZh": "仅演示全身体表面积换算和药理敏感性。模型不支持脑脊液（CSF）容积缩放、鞘内分布或背根神经节毒性计算。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",
@@ -264,7 +336,7 @@
         "issueId": "C100-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Spinraza（P41）与多款临床期 IT ASO 因推注体积与穿刺后体位不统一导致头端大脑皮层药物覆盖差异高达 3–5 倍的真实临床经验。",
         "titleZh": "多中心腰穿推注体积不统一（2 mL vs 15 mL）导致脑室/皮层靶标敲降变异高达 4 倍",
         "titleEn": "Inter-Site Variability in IT Injection Volume (2 mL vs 15 mL) Causes 4-Fold Cortical Target Knockdown Variability",
@@ -312,7 +384,7 @@
         "issueId": "C100-ISS-2",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Tofersen（Qalsody, Miller NEJM 2020, PMID 32640130）与多款高剂量鞘内 ASO 临床试验中出现无症状 CSF 淋巴细胞增多与总蛋白升高的真实监管事件。",
         "titleZh": "100 mg MAD 队列出现无症状 CSF 白细胞轻度升高（35 cells/µL）与总蛋白翻倍，同时伴 NfL 短暂反跳！",
         "titleEn": "Asymptomatic CSF Pleocytosis, Protein Elevation and Transient NfL Bump at 100 mg MAD",
@@ -360,7 +432,7 @@
         "issueId": "C100-ISS-3",
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Spinraza（P41, NDA 209531）以脑脊液容积早熟生理学支撑跨年龄固定剂量的 FDA 里程碑先例。",
         "titleZh": "拓展至儿童/青少年亚组：按体重缩减剂量还是依据 CSF 容积发育采用全年龄段固定 IT 剂量？",
         "titleEn": "Pediatric Expansion Scaling: Body-Weight Reduction vs CSF-Volume-Anchored Fixed IT Dose",
@@ -408,7 +480,7 @@
         "issueId": "C100-ISS-4",
         "stage": "Phase 1",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Spinraza（P41）与 Qalsody（P35）以及 FDA 2024 寡核苷酸指南对鞘内低系统暴露 ASO 豁免传统系统 DDI 与肾损研究但保留血小板/凝血/尿蛋白类毒理监测的真实规范。",
         "titleZh": "系统血浆暴露极低（<0.5% CSF AUC）：哪些全身临床药理研究可豁免，哪些类毒性监测绝不能省？",
         "titleEn": "Minimal Systemic Exposure (<0.5% CSF AUC): Waiving Systemic DDI/TQT While Retaining Class Safety Monitoring",
@@ -460,7 +532,7 @@
         "clinicalBurdenReducedZh": "杜绝错用体重缩放触发的 IND 暂停，并优化 3 针负荷后向 Q3M 维持转换，减少患者年度腰穿次数 50% 以上",
         "dataInputsAndAssumptionsZh": "食蟹猴 CNS 组织/CSF/血浆多室数据、跨物种 V_CSF 解剖比例（140/14 mL）、FIH 给药前 CSF 谷浓度与 0–24 h 血浆 PK。",
         "ichM15CredibilityRiskZh": "高监管影响模型；须在 Pre-IND 提交 CSF 容积与脊髓重量双标尺灵敏度表，并在 MAD 中用实测 CSF 谷值持续校验蓄积预测。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -468,7 +540,7 @@
         "clinicalBurdenReducedZh": "精准锚定 60 mg vs 100 mg 最优 Phase 2b/3 剂量，避免因过高负荷频率引发无菌性脑膜炎或脊髓炎",
         "dataInputsAndAssumptionsZh": "纵向 CSF 靶蛋白敲降、血浆/CSF NfL、CSF 白细胞/总蛋白轨迹与双侧腓肠/桡神经 SNAP 振幅变化。",
         "ichM15CredibilityRiskZh": "中高监管影响模型；须验证靶标敲降与下游神经轴突损伤标志物 NfL 之间的时间滞后关系（参考 Tofersen 先例）。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -482,7 +554,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the lumbar DRG neuronal degeneration observed at 30 mg in cynomolgus monkeys, provide justification for your 10 mg human IT starting dose and specify objective electrophysiologic and biomarker stopping criteria for DRG toxicity.",
         "reviewerConcernZh": "FDA 神经审评部最怕在缺乏早期无创检测下于患者中悄然累积不可逆的背根神经节感觉神经损害。",
         "rebuttalStrategyZh": "给出三重硬保障：① 按 FDA 2005 局部隔室准则（10× CSF 容积缩放）与最保守脊髓重量比（8.3×）交叉验证，10 mg 距食蟹猴 30 mg DRG LOAEL 具备 25–30× 宽阔局部安全边际；② 将双侧腓肠/桡神经感觉神经动作电位（SNAP）纳入基线及周期性必检，明确规定经复测确认的 SNAP 振幅下降 ≥50% 或新发 ≥Grade 2 感觉性共济失调即刻停药并暂停爬坡；③ 同步追踪 CSF/血浆 NfL 与定量感觉检查（QST）。",
@@ -490,7 +562,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Justify why your FIH protocol moves directly into patients with repeat-dose cohorts rather than conducting a single-dose study in healthy volunteers, and explain how sentinel staggering accounts for delayed CNS toxicity.",
         "reviewerConcernZh": "EMA 核查首次患者试验（First-in-Patient）伦理合理性及针对 120 天超长中枢滞留的错峰观察期是否充分。",
         "rebuttalStrategyZh": "援引 EMA 2017 FIH 指南：因侵入性腰穿、不可洗脱的数月中枢驻留及非临床 DRG 信号，健康志愿者承担无获益风险违背伦理，故直接在目标神经退行患者中开展；采用先单剂观察（或负荷前 28 天窗口）+ 每队列 2 例前哨 14 天错峰 + 全队列 28 天 SRC 评审后方可爬坡，且设开放标签延长期确保低剂量患者在确认安全后可转入有效剂量。",
@@ -507,7 +579,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "ASO-100-101: First-in-Human, Randomized, Placebo-Controlled IT SAD/MAD Study in Adult Patients with CSF-Volume-Scaled Escalation and Prospective DRG Surveillance",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估鞘内注射 ASO-100（10–100 mg）在成人目标神经退行性疾病患者中的安全性、DRG 感觉电生理与 CSF 炎性耐受性、CNS-CSF/血浆药代动力学及中枢靶蛋白敲降药效动力学。",
       "designSummaryZh": "4 档递增队列（10, 30, 60, 100 mg IT），先单剂给药观察 28 天安全与早期 CSF/血浆指标，再按需衔接 2–3 次负荷与 Q3M 维持扩展；全站点统一 15 mL 等容腰穿置换 SOP 与每队列前哨 14 天错峰。",
       "cohortsAndSampleSizeZh": "每队列 8 例患者（6 活性:2 安慰剂，共 N = 32 例）；确认安全有效后全部安慰剂及低剂量患者可转入开放标签延长期（OLE）接受目标治疗剂量。",

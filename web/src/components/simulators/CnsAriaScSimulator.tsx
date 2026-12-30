@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -49,7 +50,7 @@ export const CnsAriaScSimulator: React.FC = () => {
           </button>
         </div>
         <button
-          onClick={() => setInp(DEFAULT_CNS)}
+          onClick={() => setInp(preset.merge(DEFAULT_CNS))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -83,30 +84,21 @@ export const CnsAriaScSimulator: React.FC = () => {
           <Slider
             label={inp.route === 'IV_Q2W' ? 'IV 单次剂量 (Q2W)' : 'SC 单次剂量 (QW)'}
             value={inp.dose_mg}
-            min={300}
-            max={1000}
-            step={30}
-            unit="mg"
+            {...sliderDomains.cns_aria_sc_bridge.dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
           {inp.route === 'SC_QW' && (
             <Slider
               label="SC 绝对生物利用度 F"
               value={inp.scBioavailability}
-              min={0.35}
-              max={0.75}
-              step={0.01}
-              unit=""
+              {...sliderDomains.cns_aria_sc_bridge.scBioavailability}
               onChange={(v) => setInp((p) => ({ ...p, scBioavailability: v }))}
             />
           )}
           <Slider
             label="典型清除率 CL"
             value={inp.cl_Lday}
-            min={0.22}
-            max={0.55}
-            step={0.01}
-            unit="L/day"
+            {...sliderDomains.cns_aria_sc_bridge.cl_Lday}
             onChange={(v) => setInp((p) => ({ ...p, cl_Lday: v }))}
           />
         </div>

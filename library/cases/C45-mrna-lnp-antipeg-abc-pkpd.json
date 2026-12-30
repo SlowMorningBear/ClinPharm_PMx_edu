@@ -135,14 +135,80 @@
     "simulatorTitleZh": "抗 PEG / 抗药抗体（ADA）诱导清除率倍增与稳态疗效丧失模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化抗 PEG 触发 3–4 倍清除加速（ABC）对谷浓度与疗效的毁灭打击",
-        "instructionZh": "将抗体介导的清除率加速倍数调高至 3–4× 并设置 40% 免疫原性发生率，观察抗 PEG 阳性亚组的暴露面积（AUC）与有效覆盖如何从第 2 针起断崖式塌陷。",
-        "takeawayZh": "高达 3–4 倍的 ABC 清除加速无法靠盲目翻倍剂量弥补（且翻倍剂量会引爆 CARPA），必须从源头降低抗 PEG 发生率与清除加速倍数。"
+        "title": "实验 1 · 用清除率代理检查抗 PEG 假说",
+        "instructionZh": "记录清除率加速 4.5 倍时的 W52 阳性组谷浓度与降幅。只把加速倍数调到 2，复读 W52 谷浓度。",
+        "takeawayZh": "模拟器没有颗粒分布或抗 PEG 滴度。这里仅检验假想清除变化能否解释部分差异。",
+        "task": {
+          "id": "C45-E1",
+          "simulatorType": "ada_clearance_impact",
+          "startZh": "载入本案参数，起始周为 4，保留中和开关。页面使用通用抗体模型。",
+          "stepsZh": [
+            "记录清除率加速 4.5 倍时的 W52 阳性组谷浓度与降幅。",
+            "只把加速倍数调到 2，复读 W52 谷浓度。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原谷浓度",
+              "value": 0.87,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "原降幅",
+              "value": 1.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "新谷浓度",
+              "value": 6.38,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            }
+          ],
+          "rubricZh": [
+            "区分清除倍数和谷浓度倍数，两者不是简单倒数。",
+            "仅观察低谷浓度无法识别抗 PEG 抗体。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟切换快脱落 C14-PEG 处方将有效免疫原性影响压降至 <10% 后的持久维持",
-        "instructionZh": "将免疫原性发生率从 40% 降至 <10% 且将清除倍数回调至 1.2×，观察群体稳态覆盖与有效响应率瞬间恢复至安全高效平台。",
-        "takeawayZh": "定量模型清楚证明：在 Phase 1b 果断投入时间完成快脱落 PEG 处方升级，其回报远超任何后端剂量硬顶。"
+        "title": "实验 2 · 把中和与清除效应拆开",
+        "instructionZh": "先取消中和活性并读 W52 阳性组降幅，核对谷浓度是否改变。保持非中和状态，把加速倍数改成 1.2，读取 W52 浓度和降幅。",
+        "takeawayZh": "该模型把中和效应放在效力项，未模拟 PEG 结构或处方改变。",
+        "task": {
+          "id": "C45-E2",
+          "simulatorType": "ada_clearance_impact",
+          "startZh": "载入本案参数，保留加速倍数 4.5、起始周 4。",
+          "stepsZh": [
+            "先取消中和活性并读 W52 阳性组降幅，核对谷浓度是否改变。",
+            "保持非中和状态，把加速倍数改成 1.2，读取 W52 浓度和降幅。"
+          ],
+          "checks": [
+            {
+              "labelZh": "取消中和后的降幅",
+              "value": 7.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "弱加速时谷浓度",
+              "value": 14.81,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "弱加速时降幅",
+              "value": 44.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "用相同谷浓度下不同降幅解释中和项。",
+            "第二次只改清除倍数，不能视为替换制剂的实验。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -321,7 +387,7 @@
         "issueId": "C45-ISS-2",
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实临床先例：Moderna 针对罕见代谢病丙酸血症的静脉重复给药双 mRNA-LNP 疗法 mRNA-3927（NCT05130437，2024 年 4 月发表于 Nature）在 Phase 1/2 剂量优化中系统比较了 Q3W（如 0.30 mg/kg Q3W）与 Q2W（如 0.30 / 0.45 / 0.60 mg/kg Q2W）给药频率，依托编码酶在肝细胞内的较长功能半衰期平衡代谢失代偿事件（MDE）预防与静脉输注安全性。",
         "titleZh": "瞬时 mRNA 翻译 vs 11 天胞内长效酶动力学：Q2W 还是 Q3W/Q4W 给药间隔博弈",
         "titleEn": "Transient mRNA PK vs 11-Day Translated Enzyme Kinetics: Optimizing Q2W vs Q3W/Q4W Intervals",
@@ -370,7 +436,7 @@
         "issueId": "C45-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史反面教训与监管基准：Bococizumab（SPIRE III 期项目，NEJM 2017）证明在长期重复给药中，高滴度持续性抗药抗体（48% ADA / 29% NAb）会引发不可预测的 52 周疗效衰减并导致整个 III 期项目夭折；FDA 2019 免疫原性验证指南要求针对载体与表达产物建立独立、高耐药性、分型明确的免疫原性监测架构。",
         "titleZh": "双重免疫原性防线：抗 PEG 载体抗体（IgM/IgG）与抗翻译酶中和抗体（NAb）解耦监测",
         "titleEn": "Dual Immunogenicity Surveillance: Decoupling Anti-PEG (IgM/IgG) from Anti-Translated-Enzyme NAb",
@@ -472,7 +538,7 @@
         "clinicalBurdenReducedZh": "免除多臂大规模 Phase 3 间隔头对头试验，将年输液次数从 26 次优化至 12–17 次同时守住 MDE 预防阈值。",
         "dataInputsAndAssumptionsZh": "0–48 h LNP/mRNA PK + Day 1–28 血浆毒性代谢底物纵向轨迹 + NHP 肝活检翻译/降解常数；假设肝细胞内目标酶降解为一级过程。",
         "ichM15CredibilityRiskZh": "高风险 COU：肝内表达酶活性难以直接检测，需通过多周期底物谷值与临床 MDE 事件率对模型进行持续迭代校准。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -502,7 +568,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In your repeat-dose mRNA-LNP regimen, justify the selection of Q3W over Q2W dosing regarding prevention of acute metabolic decompensation events (MDEs), and clarify how CRIM-negative patients will be monitored for neutralizing immunity against the translated intracellular enzyme.",
         "reviewerConcernZh": "EMA 重点审查给药间隔拉长后在儿童感染发热等高代谢应激窗口是否仍具足够保护力，以及基因完全缺失型患者的长期免疫逃逸/中和风险。",
         "rebuttalStrategyZh": "展示经 Phase 1/2 实测底物曲线校验的 11 天胞内酶 PK/PD 模拟，证明 Q3W 谷值酶活性仍可维持毒性代谢底物压制 >72% 并对应 ≥65% 的年化 MDE 风险降幅；对 CRIM 阴性亚组承诺全员开展抗表达酶 ADA/NAb 与外周血 ELISpot 长期追踪，并披露目前无持续性 NAb 导致失效的证据。",

@@ -296,6 +296,9 @@ export function simulateCartCellularKinetics(input: CartCkInput): CartCkResult {
       });
     }
 
+    // The final sample is the endpoint. Keep the summary on that same day.
+    if (s === steps) break;
+
     if (day < tmax) {
       // Exponential antigen-driven expansion
       eff = eff * Math.exp(rhoBase * dt);

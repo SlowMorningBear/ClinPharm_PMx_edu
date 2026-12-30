@@ -142,14 +142,92 @@
     "simulatorTitleZh": "交互式 PopPK 结构排错与 GOF 诊断实验室（CWRES 微笑 · |IWRES| 喇叭口 · $MIX 双峰 · FFEM 森林图）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲手逐一排查四重模型误设，实时目击 OFV 断崖与 GOF 图形“魔术般拉平”",
-        "instructionZh": "从默认 4 项全误设状态（1-CMT + 普通一阶 + 纯加和 + 单峰 η）出发：① 先切 2-CMT 观察 GOF-1 24h 微笑偏倚归零；② 再切比例+加和残差观察 GOF-2 喇叭口比从 >2.5× 骤降至 ~1.0×；③ 再切 $MIX 观察 GOF-3 双峰左侧次峰彻底融入正态单峰！",
-        "takeawayZh": "每一种视觉 GOF 异常背后都有精准对应的数学机制：结构误设看 CWRES vs TIME，残差模型看 |IWRES| vs IPRED，未测遗传/亚群看 η 直方图多峰！"
+        "title": "实验 1 · 残差模式和目标函数是否共同改善？",
+        "instructionZh": "记录起点的喇叭口比，再依次选择 2-CMT、比例+加和、ALAG / Transit、$MIX 慢代谢亚群，保留每一步选择。读末次喇叭口比和 CWRES 偏倚，用末次 OFV 减基准 OFV 核对 ΔOFV。",
+        "takeawayZh": "残差图、局部指标和目标函数提供不同的诊断线索。",
+        "task": {
+          "id": "C61-E1",
+          "simulatorType": "poppk_gof_diagnostics",
+          "startZh": "载入本案参数，恢复单房室、普通一阶、纯加和、单峰的基准模型。",
+          "stepsZh": [
+            "记录起点的喇叭口比，再依次选择 2-CMT、比例+加和、ALAG / Transit、$MIX 慢代谢亚群，保留每一步选择。",
+            "读末次喇叭口比和 CWRES 偏倚，用末次 OFV 减基准 OFV 核对 ΔOFV。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原喇叭口比",
+              "value": 5.17,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "末次喇叭口比",
+              "value": 1.09,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "末次 CWRES 偏倚",
+              "value": 0.02,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "末次 ΔOFV",
+              "value": -4051.4,
+              "tolerance": 0.05,
+              "unit": "目标函数单位"
+            }
+          ],
+          "rubricZh": [
+            "喇叭口比趋近 1，时间偏倚趋近 0，末次目标函数较低。",
+            "同批模拟观测上的固定参数比较不是重新拟合。不能因最后一步改善就声称每一步都单调改善。"
+          ]
+        }
       },
       {
-        "title": "实验 2：研读底部 FFEM 协变量森林图，破除“唯 p 值论”",
-        "instructionZh": "对比表中「Mild Renal Impairment（p=0.0004, GMR 1.09 [1.04, 1.15]）」与「CYP2D6 PM（GMR 2.78 [2.38, 3.24]）」，理解为何前者虽极度统计显著却无需调量。",
-        "takeawayZh": "监管调量看的是 90% CI 是否越过临床无差异等效带 [0.80, 1.25]，绝不是看大样本制造的极小 p 值！"
+        "title": "实验 2 · 很小的 p 值足以判定区间越界吗？",
+        "instructionZh": "读取轻度肾损行的示例 p 值及 90% 区间上界，检查全区间与 0.80–1.25 的关系。记录 50 kg 行的区间下界和上界，区分跨过上界与整个区间都高于上界。",
+        "takeawayZh": "将统计证据、差异大小与实际意义分开陈述。",
+        "task": {
+          "id": "C61-E2",
+          "simulatorType": "poppk_gof_diagnostics",
+          "startZh": "载入本案参数，在固定教学森林图定位 Mild Renal Impairment 和 Body Weight 50 kg。",
+          "stepsZh": [
+            "读取轻度肾损行的示例 p 值及 90% 区间上界，检查全区间与 0.80–1.25 的关系。",
+            "记录 50 kg 行的区间下界和上界，区分跨过上界与整个区间都高于上界。"
+          ],
+          "checks": [
+            {
+              "labelZh": "轻度肾损行 p 值",
+              "value": 0.0004,
+              "tolerance": 0.00005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "肾损行上界",
+              "value": 1.15,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "50 kg 行下界",
+              "value": 1.24,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "50 kg 行上界",
+              "value": 1.45,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "轻度肾损行 p 值很小但区间在参考带内。50 kg 行区间跨过 1.25。",
+            "50 kg 行下限仍低于 1.25，不能称整个区间在带外。固定示例也未检验因果关系。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -258,7 +336,7 @@
         "issueId": "C61-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Karlsson & Savic (CPT 2007, PMID 17571070) 经典论断：当 η-Shrinkage 或 ε-Shrinkage 超过 25%–30% 时，基于个体经验贝叶斯估计（EBE）的 DV vs IPRED、IWRES 与 η vs 协变量散点图会严重失真（掩盖真实协变量趋势或制造虚假相关），必须改用 NPDE、pcVPC 与条件分布采样（Conditional Distribution Sampling）诊断。",
         "titleZh": "高 η-Shrinkage（>35%）下 EBE 诊断图失真陷阱：为何绝不能盲信 DV vs IPRED 与 η 散点图",
         "titleEn": "EBE Diagnostic Failure Under High η-Shrinkage (>35%): Moving to NPDE & pcVPC",
@@ -306,7 +384,7 @@
         "issueId": "C61-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Ribbing & Jonsson (JPKPD 2004, PMID 15379381) 与 Gastonguay FFEM 文献：在全固定效应模型（FFEM）中若同时纳入高度共线的体格指标（WT, BMI, BSA, LBW）或高度相关的肾/年龄指标（eGFR 与 Age），会导致协变量系数标准误膨胀、条件数 κ 飙升及森林图 90% CI 异常宽大。",
         "titleZh": "FFEM 森林图的共线性防线：拆解“体重 vs BSA”与“eGFR vs 年龄”的协变量纠缠",
         "titleEn": "Preventing Multicollinearity in Full Fixed Effect Models (WT vs BSA & eGFR vs Age)",
@@ -454,7 +532,7 @@
         "clinicalBurdenReducedZh": "一次通过 FDA OCP Day-14 技术审查，避免审评中途 3 个月重算延误。",
         "dataInputsAndAssumptionsZh": "N=680 池化 Ph1–Ph3 浓时数据；2-CMT + Transit + 复合残差 + $MIX 混合分布 + pcVPC/NPDE。",
         "ichM15CredibilityRiskZh": "低：四联 GOF 诊断、Shrinkage 与 pcVPC 全透明可审计。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -462,7 +540,7 @@
         "clinicalBurdenReducedZh": "精准免除轻度肾损与高龄不必要标签限制及额外临床试验，保护 35% 商业市场。",
         "dataInputsAndAssumptionsZh": "正交筛选后的预设协变量清单（|r|<0.6），对照 [0.80, 1.25] 临床等效带。",
         "ichM15CredibilityRiskZh": "低：严格遵循 FDA 2022 PopPK 指南森林图推荐格式。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -476,7 +554,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 3 dataset lacks CYP2D6 genotyping yet your PopPK model uses a $MIX subpopulation estimating 15% PMs. Validate the $MIX classification accuracy against your genotyped Phase 1 subjects.",
         "reviewerConcernZh": "FDA OCP 核查 $MIX 识别出的双峰是否真是遗传 CYP2D6 PM，而非某临床中心剂量记录错误或合并强抑剂混杂。",
         "rebuttalStrategyZh": "将 Phase 1 已知基因型受试者（n=60）隐去基因型标签投入 $MIX 模型做盲态校验，证明 $MIX 对已知 PM 的分类灵敏度 >92%、特异度 >96%，并排查确认高暴露者与合并用药/中心无关。",
@@ -484,7 +562,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Justify why Mild Renal Impairment (p = 0.0004 in SCM) does not warrant a dose recommendation in the SmPC.",
         "reviewerConcernZh": "EMA 审评官确认申办方并非忽略显著 p 值，而是具备清晰临床等效窗口依据。",
         "rebuttalStrategyZh": "呈递 FFEM 森林图与暴露-安全曲线：轻度肾损 AUC 几何均值比仅 1.09（90% CI: 1.04–1.15），完整落于 [0.80, 1.25] 临床无差异窗内，对应 AE 风险增量 <0.5%，无需调量。",

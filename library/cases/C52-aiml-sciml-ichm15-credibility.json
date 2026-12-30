@@ -135,14 +135,74 @@
     "simulatorTitleZh": "模型偏差诊断（过拟合/数据泄露失真 vs 机理无偏校正）量化对比模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比未经机理校正的偏差估计 vs 严格似然/机理模型对真实参数的无偏还原",
-        "instructionZh": "调整左侧参数模拟高偏差场景（如高缺失/强混杂），对比红柱/红卡（朴素错误假设下的严重参数或生存偏离）与绿柱/绿卡（严格机理/无偏方法还原的真值），直观体会“训练集漂亮指标”与“分布外真实偏差”的天壤之别。",
-        "takeawayZh": "高风险监管决策绝不能迷信单一内部拟合 R²；必须像 FDA 2025 AI 草案要求的那样，按独立外部研究验证与机理守恒检验模型是否真正无偏。"
+        "title": "实验 1 · 给误差设一条可检验的标准",
+        "instructionZh": "用两种方法的卡片值分别减 24 h，取绝对值。以绝对误差不超过 1 h 为练习标准，写出两种方法各自的判断，再把阈值收紧到 0.1 h。",
+        "takeawayZh": "这里的误差来自确定性演示，不能当作机器学习模型的外部验证成绩。",
+        "task": {
+          "id": "C52-E1",
+          "simulatorType": "blq_m3_tvc_bias",
+          "startZh": "载入本案参数，核对 BLQ 为 25%，设定半衰期为 24 h。",
+          "stepsZh": [
+            "用两种方法的卡片值分别减 24 h，取绝对值。",
+            "以绝对误差不超过 1 h 为练习标准，写出两种方法各自的判断，再把阈值收紧到 0.1 h。"
+          ],
+          "checks": [
+            {
+              "labelZh": "M1 绝对误差",
+              "value": 7,
+              "tolerance": 0.05,
+              "unit": "h"
+            },
+            {
+              "labelZh": "M3 绝对误差",
+              "value": 0.2,
+              "tolerance": 0.05,
+              "unit": "h"
+            }
+          ],
+          "rubricZh": [
+            "在宽标准下只有 M3 达标，收紧后两者都不达标。",
+            "指出题内真值已知，迁移到外部样本前还需独立参照数据。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证降低混淆与数据缺陷后模型可信度的显著提升",
-        "instructionZh": "将左侧误差与混杂滑块逐步调至低位（对应清理数据泄露、补齐精简肝损代表性队列并引入机理约束），观察预测偏差迅速收敛至可接受监管边界内。",
-        "takeawayZh": "只有高质量代表性数据（fit-for-purpose data）叠加机理约束骨架，才能在高风险 COU 下通过 FDA 7 步可信度评估。"
+        "title": "实验 2 · 两次改动分别消除了什么偏差？",
+        "instructionZh": "把 BLQ 从 25% 调至 10%，记录 M1 高估偏差与箭头左侧 HR。保持 BLQ 为 10%，将混杂强度改到 0.25，再读两项，辨认哪一项发生变化。",
+        "takeawayZh": "逐项改变输入便于区分数据缺失和病例构成带来的影响。",
+        "task": {
+          "id": "C52-E2",
+          "simulatorType": "blq_m3_tvc_bias",
+          "startZh": "载入本案参数，保持半衰期 24 h，混杂强度从 0.65 起。",
+          "stepsZh": [
+            "把 BLQ 从 25% 调至 10%，记录 M1 高估偏差与箭头左侧 HR。",
+            "保持 BLQ 为 10%，将混杂强度改到 0.25，再读两项，辨认哪一项发生变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "第一步 M1 偏差",
+              "value": 10.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "第一步朴素 HR",
+              "value": 0.63,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "第二步朴素 HR",
+              "value": 0.84,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "第二步只改变 HR，M1 偏差保持不变。",
+            "说明不能把两个指标的改善合成一项可信度结论，尤其没有检查分布漂移。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -160,9 +220,9 @@
     "codeSnippets": [
       {
         "language": "Python",
-        "title": "防数据泄露的受试者/研究级分层验证 + Hybrid SciML 协变量筛选（Python）",
-        "purposeZh": "纠正行级随机切分泄露错误，按 GroupKFold(SUBJID) 与跨研究外部留出法（Leave-One-Study-Out）评估 ML 协变量模块真实泛化能力，输出符合 FDA 2025 AI 草案的可信度指标。",
-        "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.metrics import r2_score, mean_absolute_error\nfrom sklearn.ensemble import HistGradientBoostingRegressor\n\n# CORRECT: Group by SUBJID (never split same subject's timepoints across train/test!)\n# Even stricter for FDA 2025 AI Credibility: hold out an entire independent clinical study.\ntrain_df = df[df['STUDYID'].isin(['PH1_SAD', 'PH1B_MAD'])].copy()\next_df   = df[df['STUDYID'] == 'PH2_EXP'].copy()  # True external study validation\n\nfeatures = ['WT', 'ALB', 'BILI', 'AST', 'ALT', 'EGFR', 'AGE', 'GENOMIC_SCORE']\ntarget   = 'LOG_CL_EBE'  # Target individual PopPK clearance (ODE preserves mass balance!)\n\ngkf = GroupKFold(n_splits=5)\noof_pred = np.zeros(len(train_df))\n\nfor tr_idx, va_idx in gkf.split(train_df, groups=train_df['SUBJID']):\n    model = HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, l2_regularization=2.0)\n    model.fit(train_df.iloc[tr_idx][features], train_df.iloc[tr_idx][target])\n    oof_pred[va_idx] = model.predict(train_df.iloc[va_idx][features])\n\n# Refit on full training studies and evaluate on held-out independent study\nfinal_ml = HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, l2_regularization=2.0)\nfinal_ml.fit(train_df[features], train_df[target])\next_pred = final_ml.predict(ext_df[features])\n\nprint(f'Leak-Free Subject-Level CV R2:  {r2_score(train_df[target], oof_pred):.3f}')\nprint(f'Independent Study External R2:  {r2_score(ext_df[target], ext_pred):.3f}')\nprint(f'Independent Study External MAE: {mean_absolute_error(ext_df[target], ext_pred):.3f}')"
+        "title": "合成数据上的分组交叉验证与研究留出（Python）",
+        "purposeZh": "用虚构的重复观测演示 GroupKFold 如何避免同一受试者跨折，再整项留出一组模拟研究，比较按受试者汇总的 R² 和平均绝对误差。只演示协变量回归和验证流程，未拟合真实 PK 模型，也不能据此证明监管可信度。",
+        "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import GroupKFold\nfrom sklearn.metrics import r2_score, mean_absolute_error\nfrom sklearn.ensemble import HistGradientBoostingRegressor\n\n# Synthetic standardized features only. No clinical measurements or fitted EBE data.\nrng = np.random.default_rng(52)\nfeatures = ['WT', 'ALB', 'BILI', 'AST', 'ALT', 'EGFR', 'AGE', 'GENOMIC_SCORE']\ntarget = 'LOG_CL_EBE'  # Simulated subject-level response, not derived from a PK fit\nstudies = ['PH1_SAD', 'PH1B_MAD', 'PH2_EXP']\nsubjects = pd.DataFrame(rng.normal(size=(150, len(features))), columns=features)\nsubjects['SUBJID'] = np.arange(len(subjects))\nsubjects['STUDYID'] = np.repeat(studies, 50)\nsubjects[target] = (\n    0.45 * subjects.WT - 0.25 * subjects.ALB + 0.15 * subjects.EGFR\n    + 0.12 * subjects.GENOMIC_SCORE ** 2 + rng.normal(0, 0.12, len(subjects))\n    + 0.20 * (subjects.STUDYID == 'PH2_EXP')\n)\n# Two records per subject. Keep both in the same fold.\ndf = subjects.loc[subjects.index.repeat(2)].reset_index(drop=True)\ndf['ALB'] += rng.normal(0, 0.03, len(df))\ntrain_df = df[df.STUDYID.isin(studies[:2])].copy()\next_df = df[df.STUDYID == studies[2]].copy()\nassert set(train_df.SUBJID).isdisjoint(ext_df.SUBJID)\n\ndef new_model():\n    return HistGradientBoostingRegressor(\n        max_depth=3, min_samples_leaf=15, l2_regularization=2.0, random_state=52\n    )\n\ngkf = GroupKFold(n_splits=5)\noof_pred = np.full(len(train_df), np.nan)\nfor tr_idx, va_idx in gkf.split(train_df, groups=train_df.SUBJID):\n    tr, va = train_df.iloc[tr_idx], train_df.iloc[va_idx]\n    assert set(tr.SUBJID).isdisjoint(va.SUBJID)\n    model = new_model().fit(tr[features], tr[target])\n    oof_pred[va_idx] = model.predict(va[features])\nassert np.isfinite(oof_pred).all()\n\nfinal_ml = new_model().fit(train_df[features], train_df[target])\next_pred = final_ml.predict(ext_df[features])\n\n# Average paired predictions before scoring one response per subject.\ndef per_subject(frame, prediction):\n    return frame.assign(prediction=prediction).groupby('SUBJID')[[target, 'prediction']].mean()\n\ncv = per_subject(train_df, oof_pred)\nheld_out = per_subject(ext_df, ext_pred)\nprint(f'Synthetic GroupKFold R2: {r2_score(cv[target], cv.prediction):.3f}')\nprint(f'Synthetic held-out R2: {r2_score(held_out[target], held_out.prediction):.3f}')\nprint(f'Synthetic held-out MAE: {mean_absolute_error(held_out[target], held_out.prediction):.3f}')\n"
       }
     ],
     "simulatorPreset": {
@@ -272,7 +332,7 @@
         "issueId": "C52-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 FDA 2025 年 1 月《使用人工智能支持药品与生物制品监管决策的考量》草案指南（七步风险分级可信度评估框架：COU 定义 → 风险分级 = 模型影响力 × 决策后果 → 可信度计划 → 执行 → 评估）及 ICH M15（2026 终稿）MIDD 模型可信度原则。",
         "titleZh": "拆穿“CV R²=0.96”黑盒数据泄露：按 FDA 2025 AI 草案七步框架重塑高风险 COU 边界",
         "titleEn": "Exposing Row-Level Data Leakage (R² 0.96→0.58) Under FDA 2025 AI Credibility Framework",
@@ -321,7 +381,7 @@
         "issueId": "C52-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 肝损伤临床药理指南（明确指出当药物肝/胆消除占比 ≥30%——本品高达 85%——且缺乏充分实测中/重度肝损数据时，不可豁免专门肝损伤研究）以及 Ibrutinib/Mavacamten/Pirtobrutinib 等真实 FDA 接受 PBPK 与精简分阶段肝损伤设计（Reduced Study Design）的审评实践推导。",
         "titleZh": "85% 经 CYP3A4 肝清除小分子的肝损难题：以 PBPK + 精简分阶段（Child-Pugh B 先行）研究替代全套大肝损试验",
         "titleEn": "85% Hepatic CYP3A4 Clearance: Combining Verified PBPK with a Reduced-Design Hepatic Study",
@@ -480,7 +540,7 @@
         "clinicalBurdenReducedZh": "免除独立 Child-Pugh A 试验与 NDA 前强制 Child-Pugh C 招募（缩短 10 个月周期、节省 >200 万美元）。",
         "dataInputsAndAssumptionsZh": "健康人伊曲康唑强效 CYP3A4 DDI 校准 fm,CYP3A4 + 配对正常 vs Child-Pugh B 单剂 75 mg 游离浓度（fu）实测校验。",
         "ichM15CredibilityRiskZh": "肝硬化门体分流与 α1-酸性糖蛋白变化存在高度个体变异，模型必须以实测个体游离分数 fu 而非总浓度锚定，并对 Child-Pugh C 保持保守“避免使用”标签。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -488,13 +548,13 @@
         "clinicalBurdenReducedZh": "精准界定高危肝毒亚组监测频率与 150 mg Q12H 降峰净安全收益，支撑低/中风险 COU 的监管标签预警。",
         "dataInputsAndAssumptionsZh": "240 例患者去泄露受试者级嵌套 CV（GroupKFold）+ 120 项标准化 ADaM 特征 + PopPK 个体稳态 Cmax,ss。",
         "ichM15CredibilityRiskZh": "中风险 COU：须以 Bootstrap SHAP 排序稳定性与外部队列校准曲线（Brier Score / Calibration Slope）证明非过拟合。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Following our January 2025 AI Draft Guidance, justify the Risk-Based Credibility categorization of your hybrid SciML submission. Specifically, clarify the exact boundary between machine-learning covariate discovery and mechanistic PopPK/PBPK inference for your untested 150 mg Q12H regimen and hepatic impairment labeling.",
         "reviewerConcernZh": "FDA AI 与定量医学卓越中心（QM CoE）审评官严格防范“借混合 SciML 之名行黑盒高风险外推之实”，必须清晰切割 ML 与物理机理各自承担的决策权重。",
         "rebuttalStrategyZh": "递交清晰的 COU 风险分层矩阵：严格将去泄露 XGBoost/SHAP 锚定于低/中风险 COU（仅用于辅助识别 3 级肝毒基线协变量并经传统逻辑回归独立复现）；所有高风险标签外推（150 mg Q12H 桥接与中度肝损减量）100% 由满足质量守恒与生理机制的 NONMEM PopPK 与经实测 Child-Pugh B 校验的 Simcyp PBPK 独立支撑，并附完整受试者级外部验证与可复现脚本。",

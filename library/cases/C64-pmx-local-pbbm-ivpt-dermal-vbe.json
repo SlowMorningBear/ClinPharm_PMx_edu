@@ -143,14 +143,86 @@
     "simulatorTitleZh": "FDA GDUFA 局部皮肤 PBPK 与配对离体透皮（IVPT）虚拟生物等效（VBE）引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼验证 1.55× 高黏度 + 0.92× 活度为何必败 VBE，以及回调至 1.05× 后的立竿见影",
-        "instructionZh": "先将「Q3 黏度比」拉至 1.55×、「溶解度活度比」拉至 0.92×、供体 CV=38%、N=12，观察真皮层 AUC GMR 跌至 ~0.81 且 90% CI 彻底跌穿 [0.80, 1.25]；随后将黏度调回 1.05×、活度 1.00×、配对供体提至 N=28，见证 VBE 瞬间绿灯 PASS！",
-        "takeawayZh": "局部外用制剂生物等效绝不能靠“碰运气”：Q3 微观结构必须紧贴 RLD，且必须配足配对供体数 N 才能驯服离体人皮 35–42% 的高变异！"
+        "title": "实验 1 · 点估计接近 1 能通过区间检查吗？",
+        "instructionZh": "在黏度比 1.55 下记录真皮 AUC 的 GMR。只把「Q3 黏度比」改到 1.05。读取新的 GMR 和配对 90% 区间，核对整个区间是否落在题设 [0.80, 1.25] 内。",
+        "takeawayZh": "先分清通量与累计暴露，再逐项检查点值和区间。",
+        "task": {
+          "id": "C64-E1",
+          "simulatorType": "local_pbbm_ivpt",
+          "startZh": "载入本案参数，保留活度比 0.92、CV 38% 和配对数 12。",
+          "stepsZh": [
+            "在黏度比 1.55 下记录真皮 AUC 的 GMR。只把「Q3 黏度比」改到 1.05。",
+            "读取新的 GMR 和配对 90% 区间，核对整个区间是否落在题设 [0.80, 1.25] 内。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原 AUC GMR",
+              "value": 0.831,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "新 AUC GMR",
+              "value": 0.92,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "新区间下界",
+              "value": 0.766,
+              "tolerance": 0.0005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "新区间上界",
+              "value": 1.104,
+              "tolerance": 0.0005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "调整后点估计更接近 1，下界仍低于 0.80。",
+            "界面还检查 J_max。单项符合不能推出模型整体通过，更不能支持实际豁免。"
+          ]
+        }
       },
       {
-        "title": "实验 2：量化离体人皮高供体变异（CV 25% → 50%）对所需配对供体样本量的冲击",
-        "instructionZh": "保持黏度 1.05× 与活度 1.00×（配方几乎完美），把供体 CV 从 25% 逐步拉升至 50%，观察 N=20 时 90% CI 如何从 PASS 越界变为 FAIL，再滑动 N 寻找稳健达标所需最小配对供体数。",
-        "takeawayZh": "这正是 FDA 2022 IVPT 指南允许针对极高供体变异（高参考标度变异）采用配对重复设计或参考标度平均生物等效（SABE）的统计学原因！"
+        "title": "实验 2 · 变异增大时区间有多宽？",
+        "instructionZh": "将供体间 CV 设为 25%，用配对区间上界减下界，记录宽度。将 CV 改为 50%，重复计算，核对峰值透皮通量比是否随 CV 改变。",
+        "takeawayZh": "本题比较固定样本量下的不确定性，不据此估算真实研究所需人数。",
+        "task": {
+          "id": "C64-E2",
+          "simulatorType": "local_pbbm_ivpt",
+          "startZh": "载入本案参数，恢复黏度比 1.55，保持配对数 12。",
+          "stepsZh": [
+            "将供体间 CV 设为 25%，用配对区间上界减下界，记录宽度。",
+            "将 CV 改为 50%，重复计算，核对峰值透皮通量比是否随 CV 改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "CV 为 25% 的区间宽度",
+              "value": 0.205,
+              "tolerance": 0.001,
+              "unit": "比值单位"
+            },
+            {
+              "labelZh": "CV 为 50% 的区间宽度",
+              "value": 0.395,
+              "tolerance": 0.001,
+              "unit": "比值单位"
+            },
+            {
+              "labelZh": "两次的 J_max GMR",
+              "value": 0.81,
+              "tolerance": 0.0005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "后一次更宽，通量点估计保持不变。",
+            "通量比仍低于本演示的 0.82 下限。仅收窄 AUC 区间不能修正通量点估计。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -260,7 +332,7 @@
         "issueId": "C64-ISS-1",
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Tsakalozou et al. (CPT 2022, PMID 34231211) 与双氯芬酸外用凝胶皮肤 PBPK 核心发现：含乙醇/丙二醇等挥发性共溶剂的外用凝胶涂布到体表 32°C 皮肤后，挥发溶剂在 30–60 分钟内迅速蒸干引发药物热力学过饱和（Supersaturation）与析晶，若 PBPK 忽略蒸干变态（Metamorphosis）动力学，将严重错估峰值通量 J_max！",
         "titleZh": "外用制剂“涂布后挥发变态（Metamorphosis）”：乙醇蒸干析晶对皮肤 PBPK 的颠覆性冲击",
         "titleEn": "Post-Application Vehicle Metamorphosis (Ethanol Evaporation & Precipitation) in Dermal PBPK",
@@ -356,7 +428,7 @@
         "issueId": "C64-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 FDA 2022 IVPT 指南（G48）：在离体人皮 IVPT 试验中，必须先完成小规模先导试验（Pilot IVPT，n=4–6 供体）检验接收液漏槽条件（Sink Condition）、采样时长覆盖峰后衰减期以及分析方法 LLOQ 灵敏度，再锁定关键确证性 IVPT（Pivotal IVPT）方案。",
         "titleZh": "先导 IVPT（Pilot Study）揪出接收液非漏槽饱和与采样截断隐患，保护核心确证试验",
         "titleEn": "Pilot IVPT Study Preventing Receptor-Solution Sink Failure & Truncated Flux Tails",
@@ -456,7 +528,7 @@
         "clinicalBurdenReducedZh": "净省 ~$13M 研发经费与 22 个月时间，且透皮检测灵敏度远高于临床评分终点。",
         "dataInputsAndAssumptionsZh": "Q1/Q2/Q3 微观结构一致 + 有限剂量乙醇挥发变态方程 + 1.55× 负对照分辨力验证 + N=28 配对 IVPT。",
         "ichM15CredibilityRiskZh": "中：属高影响替代临床 BE 用途，须经负对照验证并前置 Type C / Pre-ANDA 对齐。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PBPK",
@@ -478,7 +550,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Demonstrate that your Dermal PBPK model accurately captures finite-dose vehicle metamorphosis (ethanol evaporation) and has proven discriminatory power against a non-equivalent formulation variant.",
         "reviewerConcernZh": "FDA OGD/ONDP 严审皮肤 PBPK 是否只是静态拟合曲线，能否真实捕捉挥发溶剂变态与非等效配方差异。",
         "rebuttalStrategyZh": "呈递 32°C 开放挥发失重实测耦合的有限剂量 Dermal PBPK，展示 0–48h 完整峰-尾曲线拟合，并附上原 1.55× 高黏度负对照批实测 vs 预测 J_max/AUC 同步下移 >18% 的铁证。",
@@ -486,7 +558,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Confirm alignment with the EMA Guideline on Quality and Equivalence of Locally Applied, Locally Acting Cutaneous Products, including adequate IVPT donor replication and barrier integrity checks.",
         "reviewerConcernZh": "EMA 局部外用指南同样认可 IVPT + 扩展药学等效，但极度严查离体皮肤 TEWL 屏障质控与供体部位一致性。",
         "rebuttalStrategyZh": "提交全部 28 名供体的给药前/后 TEWL 与电阻屏障完整性原始台账（全部复孔满足标准）、解剖部位匹配记录及配对统计 90% CI 报告。",

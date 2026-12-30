@@ -150,14 +150,92 @@
     "simulatorTitleZh": "FIH 起始剂量三角互证引擎（NOAEL MRSD vs ICH S9 vs 人源 MABEL）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：还原 TGN1412 / AGN-401「毒理 NOAEL vs 药理 MABEL」逾百倍致命落差",
-        "instructionZh": "将模式切换至「高风险激动生物药」、毒理种属选「食蟹猴 (Km=12)」，设定动物 NOAEL = 30 mg/kg、安全系数 SF = 60×、人源体外 MABEL EC20 = 1.7 nM（~0.25 μg/mL）、人/动物靶点亲和力敏化比 = 8×、预测人 CL = 0.05 L/hr、MW = 150000 Da。对比柱状图中「NOAEL MRSD」与「药理 MABEL (EC20)」的悬殊倍差及系统推荐的最终主导规则。",
-        "takeawayZh": "对于激动型单抗，即便将毒理安全系数调高至 60×，NOAEL 推导的起始剂量依然远高于人源体外 MABEL 阈值；一旦存在 8 倍人/猴亲和力或 FcγR 敏化差，MABEL 必须一票否决 NOAEL 成为主导规则！"
+        "title": "实验 1 · 极小的药理量怎样读？",
+        "instructionZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。用 EC20 0.05 nM、敏化比 15 的预设读出 MABEL，保留小数点后的零。记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。",
+        "takeawayZh": "模型以一个浓度代表药理效应。大倍差不能用来重建某次历史事件，也不能预测细胞因子释放。",
+        "task": {
+          "id": "C87-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。",
+          "stepsZh": [
+            "用 EC20 0.05 nM、敏化比 15 的预设读出 MABEL，保留小数点后的零。",
+            "记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。"
+          ],
+          "checks": [
+            {
+              "labelZh": "预设 MABEL",
+              "value": 0.00018,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 10 的 MRSD",
+              "value": 58.378,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 60 的 MRSD",
+              "value": 9.73,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 60 的 MABEL",
+              "value": 0.00018,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "将 0.00018 mg 换为 0.18 µg，说明为何不能把微克的数值直接填入毫克栏。",
+            "SF 改变了毒理换算，未改变 EC20 的实验来源。"
+          ]
+        }
       },
       {
-        "title": "实验 2：敏感性演练——当 CRA EC20 从 1.7 nM 漂移至 0.5 nM 时的起始剂量重定标",
-        "instructionZh": "保持其余参数不变，将「人源体外 MABEL EC20」从 1.7 nM 逐步下调至 0.5 nM，观察推荐 FIH 起始剂量如何线性收缩，以及 MRSD/MABEL 倍差卡片如何跃升。",
-        "takeawayZh": "证明精准构建「生理相关人源交联 CRA」（而非粗糙干包被或盲目液相试验）对 FIH 起始剂量量级起决定性作用，直接决定了 Phase 1 需要多爬几个队列。"
+        "title": "实验 2 · 人源响应读数变化会怎样传播？",
+        "instructionZh": "载入本案参数。沿用食蟹猴与高风险激动生物药。改 SF 为 60、敏化比为 8、CL 为 0.05 L/h。把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。",
+        "takeawayZh": "若 EC20 来自两种不同的呈递条件，还需确认终点能否比较。仅凭这两个数不能代替全血或固相功能证据。",
+        "task": {
+          "id": "C87-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。沿用食蟹猴与高风险激动生物药。改 SF 为 60、敏化比为 8、CL 为 0.05 L/h。",
+          "stepsZh": [
+            "把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。",
+            "只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "1.70 nM 的药理量",
+              "value": 0.03825,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "1.70 nM 的 MRSD/MABEL",
+              "value": 254.372,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "0.50 nM 的药理量",
+              "value": 0.01125,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "0.50 nM 的 MRSD/MABEL",
+              "value": 864.865,
+              "tolerance": 0.05,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "药理量缩为原来的 0.50/1.70，MRSD/MABEL 增至 3.4 倍。",
+            "比较基于卡片，避免用已舍入的 MRSD 反推。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -192,7 +270,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "AGN-401 免疫激动单抗（TGN1412 教训）高敏 MABEL 强制接管",
-      "targetHintZh": "在 30 mg/kg 食蟹猴 NOAEL 与 0.05 nM 人源 MABEL 间，见证 MABEL 规则强制下调起始剂量 >1000×。",
+      "targetHintZh": "比较猴 NOAEL 的算术换算和人源 EC20 药理代理量。工具没有细胞因子反应或受体占有率数据。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",
@@ -272,7 +350,7 @@
         "issueId": "C87-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 TGN1412 临床细胞因子风暴复盘与固相/全血 CRA 机制验证研究（Suntharalingam et al., NEJM 2006, PMID 16908486；Stebbings et al., J Immunol 2007, PMID 17709549）。",
         "titleZh": "液相 PBMC 细胞因子释放试验出现假阴性，掩盖 FcγR 交联驱动风暴风险",
         "titleEn": "Aqueous-Phase PBMC CRA False Negative Masking FcgammaR-Driven Cytokine Storm",
@@ -468,7 +546,7 @@
         "clinicalBurdenReducedZh": "一次通过 FDA 30 天 IND 审评，避免 6–9 个月 Clinical Hold 及首例严重 CRS 灾难",
         "dataInputsAndAssumptionsZh": "核心输入：10 例供体 FcγRIIB 共培养/湿包被 CRA 浓度-细胞因子曲线、人/猴 CD40 与 FcγRIIB KD、人体 V1=3.0 L 预测值；假设首剂瞬时分布至中央血浆室。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接决定首例人体安全起点），须提供完整供体原始曲线、阴/阳性对照校验与参数最坏情形敏感性边界。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -490,7 +568,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your revised 0.35 mg starting dose relies on an FcgammaRIIB co-culture CRA EC10 of 0.12 ug/mL. Justify why dry-coated solid-phase CRA (which showed lower activation thresholds in historical literature) was not used to set an even lower starting dose, and clarify your escalation stopping triggers.",
         "reviewerConcernZh": "FDA 审评员核查申办方是否人为挑选了「较宽松」的 CRA 体系，并严审实时爬坡停药护栏。",
         "rebuttalStrategyZh": "呈递平行对照实验数据证明：干包被在微孔板风干过程中导致同型对照 IgG1 也出现非特异性蛋白聚体与本底激活，不具生理可译性；而湿包被与人 FcγRIIB 表达细胞共培养精准重现体内交联微环境，且在 0.35 mg 下即便以最敏感第 10 百分位供体衡量亦处于 EC10 以下（峰值 RO ≈ 11%）；同时在方案写入 48h 哨兵与 IL-6 > 5× 基线即降级爬坡硬规则。",
@@ -498,7 +576,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In accordance with the EMA 2017 FIH Guideline, specify how real-time PK and cytokine data from Cohort N will be quantitatively compared against pre-defined exposure and PD caps prior to initiating Cohort N+1.",
         "reviewerConcernZh": "EMA 严查是否彻底杜绝「仅看临床无 AE 就盲爬」，要求每次 SRC 爬坡前必审实测 PK 与 PD/细胞因子。",
         "rebuttalStrategyZh": "在 SRC 章程中明确规定：每队列必须至少获取 72 小时实测血药浓度（高敏 ECL 法 48 小时快速出数）、6h/24h/48h 细胞因子谱及全血 CD40 RO 实测值，由 PMx 实时更新 PopPK/RO 预测并与食蟹猴 NOAEL Cmax 1/10 安全上限及目标 PD 平台比对，签发书面放行备忘录后方可启动下一队列哨兵给药。",

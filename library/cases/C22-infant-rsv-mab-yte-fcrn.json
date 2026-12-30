@@ -132,17 +132,95 @@
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "长效单抗（YTE FcRn 延寿）给药间隔与谷浓度暴露桥接模拟器",
+    "simulatorTitleZh": "固定体重下的全身暴露代理模型（Q30D 与 Q12W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比常规 IgG1（t1/2 ~21 天）与 YTE 长效单抗（t1/2 ~71 天）的单针跨季能力",
-        "instructionZh": "利用单抗给药方案桥接模拟器观察标准消除清除率（模拟野生型 IgG1，需每 4 周频繁注射）vs 大幅降低清除率（模拟 FcRn YTE 改造延寿 >3 倍）下，长间隔单次给药后第 150 天谷浓度的巨幅差异。",
-        "takeawayZh": "FcRn 亲和力改造将线性清除率压低超过 3 倍，是实现“单次肌注覆盖 5 个月流行季”替代帕利珠单抗每月一针的底层生物物理引擎。"
+        "title": "实验 1 · 相同单次输入量为什么得到不同均值？",
+        "instructionZh": "重置到案例预设。比较参考组每 30 天与桥接组每 84 天的理论稳态均值，分别为 81.01 和 28.93 µg/mL。用 30 ÷ 84 核对 Cavg 比值 35.7%，再读出 Ctrough 比值 20%。",
+        "takeawayZh": "这里的固定体重与间隔只是对照。未模拟婴儿成熟、5 kg 分层或体外循环导致的突然丢失。",
+        "task": {
+          "id": "C22-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。采用模型的 40 kg 固定体重、典型 CL 0.06 L/天。此处不代表婴幼儿体重。",
+          "stepsZh": [
+            "比较参考 100 mg 每 30 天与桥接 100 mg 每 84 天。读 Cavg 卡下方两项，左为桥接、右为参考。",
+            "用 100 × 30 ÷ 84 核对 Cavg 百分比，再读 Ctrough 比值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "参考稳态均值",
+              "value": 81.01,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "桥接稳态均值",
+              "value": 28.93,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "Cavg 比值",
+              "value": 35.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "Ctrough 比值",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "单次量相同但间隔拉长，日均输入降低。",
+            "谷浓度比又比均值比更小。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验固定剂量在轻重两极体重间的暴露权衡（5 kg 切分逻辑）",
-        "instructionZh": "通过调整体重与清除率异速生长效应，比较单档固定剂量在跨度极大体重（如 2 kg 早产儿 vs 9 kg 婴儿）间的暴露离散度，再体会 5 kg 一刀切分为 50 mg / 100 mg 两档如何瞬间收窄暴露宽幅！",
-        "takeawayZh": "只需增加一个极简的 5 kg 体重分档，就能在保留“即用型预充针防错”红利的同时，把不同体重婴儿的暴露差异压回窄治疗保护区间。"
+        "title": "实验 2 · 改变固定体重能模拟生长吗？",
+        "instructionZh": "重置后仅把「患者体重」从 40 kg 调到 75 kg。桥接组稳态均值从 28.93 降至 19.84 µg/mL，Cavg 比值仍为 35.7%，Ctrough 比值变为 19.2%。",
+        "takeawayZh": "两次独立的固定体重计算无法代表同一儿童的生长历程。也不能把入参范围外的体重代入界面解读。",
+        "task": {
+          "id": "C22-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。参考和桥接的单次输入均为 100 mg。先保留体重 40 kg。",
+          "stepsZh": [
+            "读 Cavg 卡下方左侧桥接组均值。",
+            "只把体重调到 75 kg。记录桥接均值、Cavg 比值与 Ctrough 比值，检查曲线中是否有体重轨迹。"
+          ],
+          "checks": [
+            {
+              "labelZh": "40 kg 桥接均值",
+              "value": 28.93,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "75 kg 桥接均值",
+              "value": 19.84,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "75 kg 的 Cavg 比值",
+              "value": 35.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "75 kg 的 Ctrough 比值",
+              "value": 19.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "固定体重较大的情景中桥接均值变小，但两组平均值相除仍为 35.7%。",
+            "区分两次固定体重的独立比较和同一婴儿生长过程中的连续变化。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -166,8 +244,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "RSV-880 YTE 延寿单抗超长间隔（Q150D 季节单针）暴露维持",
-      "targetHintZh": "模拟低清除率（0.05 L/d）下 YTE 突变单抗维持整个 RSV 流行季有效谷浓的能力。",
+      "labelZh": "全身二房室教学代理 · Q30D 与 Q12W",
+      "targetHintZh": "两组都按固定间隔重复输入。40 kg 是教学参数，模型未描述婴儿生长、肌注吸收或 FcRn 成熟，不能预测婴儿保护期。",
       "params": {
         "refDose_mg": 100,
         "refInterval_days": 30,
@@ -271,7 +349,7 @@
         "issueId": "C22-ISS-01",
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Beyfortus（nirsevimab-alip，BLA 761328，2023 年 7 月 17 日获 FDA 批准）真实监管先例：依靠 YTE 三点突变（M252Y/S254T/T256E）将半衰期延至约 71 天，结合新生儿异速生长+发育成熟度 PopPK 建立 <5 kg 给 50 mg / ≥5 kg 给 100 mg 双档预充针方案，并通过暴露量匹配外推至高危先天性心脏病/慢性肺病婴儿（MEDLEY）及第 2 流行季 200 mg 方案。",
         "titleZh": "生后 150 天体重翻倍下的 5 kg 预充针分界定标与高危儿科暴露外推",
         "titleEn": "5-kg Pre-Filled Syringe Cutoff Under Rapid Neonatal Growth & High-Risk Infant Exposure Extrapolation",
@@ -320,7 +398,7 @@
         "issueId": "C22-ISS-02",
         "stage": "NDA / BLA Filing",
         "category": "FDA_DOSE_BACKFILL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Beyfortus（nirsevimab-alip，BLA 761328，2023 年 7 月）USPI Section 2 真实监管里程碑：FDA 审评并核准了完全由 PopPK 模拟定量支撑的心脏体外循环（CPB）术后追加给药规则（因 CPB 急剧丢失 ~50% 血清单抗：距首针 ≤90 天者按当前体重追加 50/100 mg，>90 天者追加 50 mg）。",
         "titleZh": "先心病婴儿体外循环（CPB）术后 50% 药物急性丢失的 PopPK 补种算法定标",
         "titleEn": "Cardiopulmonary Bypass (CPB) ~50% Acute Depletion: PopPK-Driven Supplemental Dosing Algorithm",
@@ -470,7 +548,7 @@
         "clinicalBurdenReducedZh": "依据 ICH E11A 实现高危 CHD/CLD 婴儿与第 2 流行季 200 mg 暴露外推，同时完全免除高危 CPB 术后随机补种试验。",
         "dataInputsAndAssumptionsZh": "健康早产/足月婴儿密集+稀疏 PK 数据库 + WHO 婴儿生长曲线 + CPB 术前术后配对实测值；假设 RSV 中和机制与有效暴露阈值（AUCbaseline >12.8 mg·day/mL）在健康与高危儿间一致。",
         "ichM15CredibilityRiskZh": "高影响力监管决策（直接写入 USPI 剂量与补种表）：需严密验证 4.5–5.0 kg 切点与极早产儿（<29 周）尾部预测覆盖率及 CPB 50% 清除假设变异范围。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -478,7 +556,7 @@
         "clinicalBurdenReducedZh": "确立单一清晰的定量桥接靶标，支撑跨人群与第 2 流行季免安慰剂对照获批。",
         "dataInputsAndAssumptionsZh": "Phase 2b/3 随机安慰剂对照 RSV 就诊终点与个体预测 AUCbaseline/Ctrough；假设流行季内病毒暴露风险随时间均匀分布且毒株预融合 F 蛋白保守。",
         "ichM15CredibilityRiskZh": "中等风险：若某流行季延迟爆发（如延迟至接种后第 150–180 天），季末谷浓衰减可能削弱保护，需敏感性评估超期覆盖时长。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "Clinical Trial Simulation",
@@ -492,7 +570,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Infants weighing 4.8–4.99 kg at dosing receive 50 mg and rapidly gain weight over the next 150 days. Demonstrate that their Day-150 trough concentrations remain above the protective EC90 (6.8 µg/mL), and provide mechanistic justification for your proposed cardiopulmonary bypass (CPB) supplemental dosing cutoff at 90 days.",
         "reviewerConcernZh": "FDA 审评官紧盯 5 kg 下边界快速增重婴儿季末失保护风险，并严格核查 CPB 术后以 90 天为界减半补种的暴露依据。",
         "rebuttalStrategyZh": "展示耦合 WHO 动态体重生长曲线的精细分箱（4.5–4.99 kg 专箱）PopPK 模拟，证实 >90% 边界婴儿同时满足 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL，并与 Phase 3 实测 4.5–5.0 kg 婴儿零突破重症数据交叉印证；对 CPB 展示 50% 清除模拟曲线，证明 ≤90 天全量补种与 >90 天半量（50 mg）补种恰好使剩余流行季暴露完整回落至目标窗内且无峰值过冲。",

@@ -150,14 +150,74 @@
     "simulatorTitleZh": "强 TMDD 单抗非线性清除与抗原沉没（Antigen Sink）QSS 模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 SNK-880 低剂量「抗原沉没黑洞」与表观清除率暴涨假象",
-        "instructionZh": "设定「抗原沉没容量 Vmax」= 22 mg/d、「准稳态常数 Kss」= 3.0 μg/mL，将「IV Q2W 剂量」拖至 80 mg 与 120 mg：观察红线（含 TMDD 沉没浓度）如何在数日内剧烈塌陷远离灰色线性参考虚线，同时卡片显示「Day 14 谷浓度」跌至近零、「谷值表观总清除率」飙升至线性本底（0.25 L/d）数倍以上！",
-        "takeawayZh": "若盲目用高剂量线性本底（0.25 L/d）预测 80–120 mg 低剂量暴露，会产生灾难性高估；且在黑洞区内第 7–14 天采血几乎全员 BLQ，必须在给药后 2–72 小时加密采血！"
+        "title": "实验 1 · 接近零的谷值还能识别倍数吗？",
+        "instructionZh": "依次在 80 和 120 mg 虚构情景检查 Day 14 谷浓度是否都显示 0。记录 120 mg 的表观总清除率，再用 C 趋近 0 时的极限 CL₀ + Vmax/Kss 核对。",
+        "takeawayZh": "极限为 0.22 + 24/2.5。相近的清除率不等于两条浓度曲线处处相同，也不能判定样本均低于定量限。",
+        "task": {
+          "id": "C88-E1",
+          "simulatorType": "tmdd_qss_sink",
+          "startZh": "载入本案参数，核对 SNK-880 的 Vmax 24 mg/d、Kss 2.5 μg/mL 和本底 0.22 L/d。",
+          "stepsZh": [
+            "依次在 80 和 120 mg 虚构情景检查 Day 14 谷浓度是否都显示 0。",
+            "记录 120 mg 的表观总清除率，再用 C 趋近 0 时的极限 CL₀ + Vmax/Kss 核对。"
+          ],
+          "checks": [
+            {
+              "labelZh": "120mg清除率",
+              "value": 9.82,
+              "tolerance": 0.005,
+              "unit": "L/d"
+            },
+            {
+              "labelZh": "小浓度极限",
+              "value": 9.82,
+              "tolerance": 0.005,
+              "unit": "L/d"
+            }
+          ],
+          "rubricZh": [
+            "指出显示值为零可能来自舍入，不能计算 0/0 的倍数。",
+            "区分界面精度与分析定量限，页面没有设定检测限。"
+          ]
+        }
       },
       {
-        "title": "实验 2：双向灵敏度包络演练——人体沉没池 Vmax 翻倍（12 → 26 mg/d）如何重写饱和剂量上限",
-        "instructionZh": "先在 Vmax = 12 mg/d（食蟹猴直接缩放值）下寻找使「谷值靶点占有率 ≥ 85%」的最小剂量（约 280–320 mg）；随后将 Vmax 拖至 26 mg/d（对应人体 2.2 倍高受体密度 R0），观察 320 mg 谷值 RO 瞬间崩盘，需拉高至 600–800 mg 以上方可重新跨越 85% 饱和红线！",
-        "takeawayZh": "这就是为什么强 TMDD 单抗 FIH 方案必须在 IND 阶段就通过双向灵敏度包络预授权足够高的爬坡天花板（如 1,200 mg），绝不能被食蟹猴缩放的 300 mg 假上限锁死！"
+        "title": "实验 2 · 同一输入下检验容量假设",
+        "instructionZh": "将 Vmax 设为 12 mg/d，读谷值占有率。改为 26 mg/d 后再读一次，并计算两者相差的百分点，取正数。",
+        "takeawayZh": "容量从 12 变为 26 并非精确翻倍。这是两个假设的敏感性比较，不能用一个点确定可靠的饱和界值。",
+        "task": {
+          "id": "C88-E2",
+          "simulatorType": "tmdd_qss_sink",
+          "startZh": "载入本案参数，把「IV Q2W 剂量」固定在 360 mg，Kss 保持 2.5 μg/mL。",
+          "stepsZh": [
+            "将 Vmax 设为 12 mg/d，读谷值占有率。",
+            "改为 26 mg/d 后再读一次，并计算两者相差的百分点，取正数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "容量12时占有率",
+              "value": 85.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "容量26时占有率",
+              "value": 0.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "占有率之差",
+              "value": 85.5,
+              "tolerance": 0.05,
+              "unit": "百分点"
+            }
+          ],
+          "rubricZh": [
+            "用 85.9−0.4 计算绝对差，不能称作相对下降 85.5%。",
+            "说明两种容量下同一输入分别落在 85% 参考线两侧。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -268,7 +328,7 @@
         "issueId": "C88-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自真实跨种属 TMDD 单抗外推实践与文献基准（Luu et al., JPET 2012, PMID 22414855；Dong et al., Clin Pharmacokinet 2011, PMID 21241072）。",
         "titleZh": "健康志愿者（HV）与自免患者靶点沉没容量（R0）存在 3 倍病灶表达差",
         "titleEn": "3-Fold Target Sink Expansion Between Healthy Volunteers and Diseased Patients",
@@ -464,7 +524,7 @@
         "clinicalBurdenReducedZh": "提前获批 15–1,200 mg 完整爬坡区间，免除中途 6–9 个月方案大修与无效 BLQ 队列浪费",
         "dataInputsAndAssumptionsZh": "核心输入：食蟹猴 1/5/30 mg/kg 游离药与 RO 数据、人/猴靶细胞定量流式 R0 比值与体外 k_int；假设线性 CL 按 BW^0.85 缩放且非线性 Vmax 纳入 1×–4× R0 包络。",
         "ichM15CredibilityRiskZh": "属中高监管影响（决定 FIH 上下剂量边界与采血设计），须呈递完整双向包络模拟与队列在线贝叶斯更新条款。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -486,7 +546,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your FIH protocol pre-authorizes escalation up to 1,200 mg IV based on a predicted 2.2-fold higher human target sink, yet your cyno NOAEL was 30 mg/kg. Justify safety margins at 1,200 mg if human TMDD turns out weaker than predicted.",
         "reviewerConcernZh": "FDA 核查若人体真实沉没池偏小（暴露接近线性上限），1,200 mg 是否会突破食蟹猴 30 mg/kg GLP 毒理暴露上限。",
         "rebuttalStrategyZh": "呈递双向包络最坏情形（零沉没纯线性边界）暴露核算：1,200 mg（~17 mg/kg）即便在纯线性无沉没情形下，预测人 Cmax（~375 μg/mL）与 AUC 仍低于食蟹猴 30 mg/kg NOAEL 暴露（Cmax = 720 μg/mL）约 2 倍；同时方案明确规定每次向 >400 mg 爬坡前必经 SRC 审核前序队列实测人 AUC/Cmax 并严格封顶不超过猴 NOAEL 暴露的 50%。",

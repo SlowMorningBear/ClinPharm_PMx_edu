@@ -135,14 +135,80 @@
     "simulatorTitleZh": "强效 CYP3A4 机制抑制（Ritonavir Boosting）DDI 暴露倍率与心脏/窄窗安全窗评估实验室",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化强效 CYP3A4 抑制对高 fm,CYP3A4 窄窗合药的指数级暴击",
-        "instructionZh": "将底物「CYP3A4 代谢贡献分数 fm」拉高至 0.85–0.95（模拟他克莫司/咪达唑仑/辛伐他汀），观察合用强效抑制剂（利托那韦，抑制率 >95%）时底物 AUC 暴涨倍数如何呈现剧烈非线性飙升（1/(1−fm) 悬崖效应）！",
-        "takeawayZh": "当底物 fm,CYP3A4 从 0.5 升到 0.95 时，强效抑制剂导致的 AUCR 会从 2 倍瞬间飙升至 20 倍！这就是为何高 fm 窄窗药在利托那韦方案下必须严格禁忌或 TDM 严密管控。"
+        "title": "实验 1 · 为什么相同的抑制效率产生不同倍数？",
+        "instructionZh": "用 1 − fm × 0.95 算出起点 fm 为 0.92 时的分母，取倒数与 AUCR 卡核对。把 fm 降至 0.50，重读 AUCR，检查抑制剂一侧的系统 R1 是否联动。",
+        "takeawayZh": "曲线来自倒数关系。把它称作指数增长会误解模型结构。",
+        "task": {
+          "id": "C20-E1",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，在 Part A 固定抑制效率 0.95。",
+          "stepsZh": [
+            "用 1 − fm × 0.95 算出起点 fm 为 0.92 时的分母，取倒数与 AUCR 卡核对。",
+            "把 fm 降至 0.50，重读 AUCR，检查抑制剂一侧的系统 R1 是否联动。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点分母",
+              "value": 0.126,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "起点 AUCR",
+              "value": 7.94,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "第二次 AUCR",
+              "value": 1.9,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "说明分母靠近零时，倒数对相同幅度的输入变化更敏感。",
+            "两种 fm 下 R1 不变，不能用抑制剂指标代替底物的 AUCR。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动评估 DDI 暴露翻倍后对 C-QTc 心脏安全边界的冲击",
-        "instructionZh": "针对同时具有 QTc 延长潜力的窄窗合药（如胺碘酮或特定抗精神病药），提高暴露倍数并观察 ΔΔQTcF 上限突破 10 ms 乃至 20 ms 红线的风险跃迁。",
-        "takeawayZh": "ICH M12 与 ICH E14/S7B 在实战中高度联动：强效 PK Boosting 不仅引发肾/骨髓毒性，更会通过底物 Cmax 飙升引爆尖端扭转型室速（TdP）黑框风险！"
+        "title": "实验 2 · 暴露面积比可以直接传给峰浓度模型吗？",
+        "instructionZh": "核对 HCES 的允许范围 1–3×。将 HCES 调至 2×，记录 90% 上限。把 HCES 改到 3×，记录均值和 90% 上限。比较它们与 10 ms 的关系。",
+        "takeawayZh": "此处只比较假设的峰浓度变化，不能推算合用时的真实心电效应。",
+        "task": {
+          "id": "C20-E2",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，先在 Part A 记录 AUCR，再切换到 Part B。",
+          "stepsZh": [
+            "核对 HCES 的允许范围 1–3×。将 HCES 调至 2×，记录 90% 上限。",
+            "把 HCES 改到 3×，记录均值和 90% 上限。比较它们与 10 ms 的关系。"
+          ],
+          "checks": [
+            {
+              "labelZh": "2× 上限",
+              "value": 9.76,
+              "tolerance": 0.005,
+              "unit": "ms"
+            },
+            {
+              "labelZh": "3× 均值",
+              "value": 8.9,
+              "tolerance": 0.005,
+              "unit": "ms"
+            },
+            {
+              "labelZh": "3× 上限",
+              "value": 14.08,
+              "tolerance": 0.005,
+              "unit": "ms"
+            }
+          ],
+          "rubricZh": [
+            "指出 3× 时均值低于 10 ms，区间上限却高于它。",
+            "Part A 的面积比超出滑块范围，且面积比不等于峰浓度比。两个情景独立输入。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -317,7 +383,7 @@
         "issueId": "C20-ISS-2",
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Paxlovid（NDA 217188, EUA 2021 / Full NDA May 2023）因门诊高危老年患者合并他克莫司、抗凝药、他汀及抗心律失常药引发严重中毒事件，FDA 在 USPI 设立醒目的 Boxed Warning（Significant Drug Interactions），且基于利托那韦不可逆 CYP3A4 TDI 需 3–5 天新生酶恢复的动力学制定了停药后延迟重启伴随药物指引。",
         "titleZh": "停药 48 小时后仍爆他克莫司中毒（28 ng/mL）：TDI 酶周转延迟 3–5 天与黑框分级矩阵",
         "titleEn": "Post-Stop Tacrolimus Toxicity (28 ng/mL at 48h): 3–5 Day CYP3A4 Turnover Lag & Boxed DDI Matrix",
@@ -366,7 +432,7 @@
         "issueId": "C20-ISS-3",
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Paxlovid（NDA 217188）在利托那韦阻断 CYP3A4 后主药清除转向肾排泄，FDA 2023 首批准即设立正常肾功（300/100 mg BID）与中度肾损（150/100 mg BID）两套独立彩色泡罩包装（单减主药、保留完整 100 mg 利托那韦），并于 2024–2025 年进一步增补重度肾损（eGFR <30：Day 1 300/100 mg QD → Days 2–5 150/100 mg QD）专用泡罩包装。",
         "titleZh": "增效后肾清除转向（fe 从 12% 跳至 >75%）：单减主药泡罩包装与重度肾损阶梯设计",
         "titleEn": "Boosted Renal Clearance Shift (fe 12% → >75%): Master-Drug-Only Dose Reduction & Severe RI Blister Packs",
@@ -468,7 +534,7 @@
         "clinicalBurdenReducedZh": "以 2 项临床探针试验（咪达唑仑 + 达比加群酯）校准动态 TDI-PBPK 模型，豁免超百种伴随药物单独临床 DDI 研究，节省 >2,500 万美元。",
         "dataInputsAndAssumptionsZh": "利托那韦 kinact=0.45/min、KI=0.05 µM、肝脏/肠道 CYP3A4 周转速率 kdeg、VIR-304 自身转运体参数及历史利托那韦人类 DDI 验证库。",
         "ichM15CredibilityRiskZh": "中高风险：个体间肝脏 CYP3A4 蛋白新生半衰期（24–72 h）变异显著，且 5 天短期诱导与抑制叠加预测难度高，对极窄窗药（他克莫司/华法林）必须叠加 TDM/INR 监测兜底。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -476,7 +542,7 @@
         "clinicalBurdenReducedZh": "精准锁定与正常肾功完全匹配的分层剂量与 150 mg 单片通用泡罩架构，避免多档盲目试错临床研究。",
         "dataInputsAndAssumptionsZh": "单药与增效状态 PK 数据、Phase 2/3 不同 eGFR 亚群稀疏 PK 与专用肾损桥接密集采样数据。",
         "ichM15CredibilityRiskZh": "低至中等风险：在 eGFR <30 mL/min 或透析人群中需额外核验非肾残余清除与透析清除率，须以独立小样本实测确认。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
@@ -490,7 +556,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the severe tacrolimus toxicity event occurring 48 hours after completion of the 5-day VIR-304/ritonavir regimen, justify how prescribers in busy outpatient settings will reliably manage post-treatment CYP3A4 enzyme recovery and avoid life-threatening drug interactions.",
         "reviewerConcernZh": "FDA 临床药理与药物警戒审评官高度担忧门诊医生按利托那韦 4 小时血浆半衰期误判洗脱时间，导致上市后大规模可预防的窄窗药物中毒。",
         "rebuttalStrategyZh": "主动提议在 USPI 设立醒目 Boxed Warning（对标 Paxlovid NDA 217188），在 Section 7 明确标注“停用最后一剂后 CYP3A4 强效抑制仍持续 3–5 天”；针对他克莫司/环孢素给出基于 TDI-PBPK 的“疗程期暂停 + 末剂后 ≥48–72h 凭 TDM 逐步重启”明确操作算法，并配套上线免费电子处方 DDI 核查工具与药师核对清单。",
@@ -498,7 +564,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your moderate renal impairment blister pack reduces VIR-304 to 150 mg BID while maintaining ritonavir at 100 mg BID. Clarify why ritonavir is not reduced, and address the dosing gap for patients with severe renal impairment (eGFR <30 mL/min) who are at highest risk of hospitalization.",
         "reviewerConcernZh": "EMA 核查“单减主药、保留利托那韦”的药理合理性，并质疑为何不从首轮上市就覆盖住院死亡风险最高的重度慢性肾病（CKD Stage 4–5）人群。",
         "rebuttalStrategyZh": "提供药理机制与实测数据：利托那韦几乎 100% 经肝代谢，肾损不增加其暴露，维持 100 mg BID 是保住 CYP3A4 完全增效的必要条件，而主药减半至 150 mg 恰好抵消 fe>75% 导致的 2.1× 肾损蓄积；同时呈交基于 PopPK 设计的重度肾损专用方案（D1 300/100 mg QD → D2–5 150/100 mg QD）及正在加速入组的重度肾损桥接研究时间表。",

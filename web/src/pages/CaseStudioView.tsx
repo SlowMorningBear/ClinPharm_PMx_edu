@@ -1,3 +1,4 @@
+import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -9,14 +10,12 @@ import {
   CheckCircle2,
   Clipboard,
   Code2,
-  Download,
   ExternalLink,
   FileText,
   FlaskConical,
   Link2,
   Mail,
   MessageSquare,
-  Play,
   Scale,
   ShieldCheck,
   Users,
@@ -26,7 +25,12 @@ import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLoader';
 import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
+import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { MathFormula } from '@web/components/MathFormula';
+import { GuidanceSources } from '@web/components/GuidanceSources';
+import { hasAssignment } from '@library/assignments/catalog';
+import { GuidedExercise } from '@web/components/GuidedExercise';
+import { CourseArtifactCard } from '@web/components/CourseArtifactCard';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import {
   MiddStrategyMatrixPanel,
@@ -41,10 +45,11 @@ import type { CaseDecisionRecord, DecisionVerdict } from '@web/utils/learningPro
 interface CaseStudioViewProps {
   caseId: string;
   initialAct?: number;
+  initialQuestion?: string;
   completedCaseIds: string[];
   savedCaseDecision?: CaseDecisionRecord;
   onSelectCase: (id: string) => void;
-  onActChange?: (act: number) => void;
+  onActChange?: (act: number, question?: string) => void;
   onToggleComplete: (id: string) => void;
   onRecordMainDecision?: (caseId: string, optionId: string, verdict: DecisionVerdict) => void;
   onRecordMiniDecision?: (
@@ -55,6 +60,8 @@ interface CaseStudioViewProps {
   ) => void;
   onBackToMap: () => void;
 }
+
+const AssignmentStudio = React.lazy(() => import('@web/components/AssignmentStudio'));
 
 const ACTS = [
   { num: 1, label: 'Act 1 · 触发 & 问题链', icon: Mail },
@@ -67,6 +74,7 @@ const ACTS = [
 export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   caseId,
   initialAct = 1,
+  initialQuestion,
   completedCaseIds,
   savedCaseDecision,
   onSelectCase,
@@ -79,27 +87,37 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [item, setItem] = useState<CaseModule | null>(null);
   const [guidancesList, setGuidancesList] = useState<Guidance[]>([]);
   const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
-  const [pyOutputByIdx, setPyOutputByIdx] = useState<Record<number, { running: boolean; text: string }>>({});
-
-  useEffect(() => {
-    let active = true;
-    setItem(null);
-    setPyOutputByIdx({});
-    loadCaseById(caseId).then((loaded) => {
-      if (active) setItem(loaded);
-    });
-    Promise.all([loadGuidances(), loadPrecedents()]).then(([g, p]) => {
-      if (active) {
-        setGuidancesList(g);
-        setPrecedentsList(p);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [caseId]);
 
   const [act, setAct] = useState<number>(initialAct);
+  const [simulatorVersion, setSimulatorVersion] = useState(0);
+  const [caseFailed, setCaseFailed] = useState(false);
+  const [caseRetries, setCaseRetries] = useState(0);
+  const [references, setReferences] = useState<'idle' | 'loading' | 'error' | 'ready'>('idle');
+  const [refRetries, setRefRetries] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setCaseFailed(false);
+    setItem(null);
+    loadCaseById(caseId).then(loaded => {
+      if (active) setItem(loaded);
+    }, () => { if (active) setCaseFailed(true); });
+    return () => { active = false; };
+  }, [caseId, caseRetries]);
+
+  useEffect(() => {
+    if (act !== 4 || !item) return;
+    let active = true;
+    setReferences('loading');
+    Promise.all([loadGuidances(), loadPrecedents()]).then(([g, p]) => {
+      if (!active) return;
+      setGuidancesList(g);
+      setPrecedentsList(p);
+      setReferences('ready');
+    }, () => { if (active) setReferences('error'); });
+    return () => { active = false; };
+  }, [act, item, refRetries]);
+
+  const mainOptions = useMemo(() => shuffledOptions(item?.act2Decision.options ?? []), [item]);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
     savedCaseDecision?.main?.optionId ?? null
@@ -144,6 +162,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     );
   }, [caseId]);
 
+  useEffect(() => {
+    if (!initialQuestion || act !== 2 || item?.id !== caseId) return;
+    if (initialQuestion !== 'main') setActiveIssueId(initialQuestion);
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById('decision-' + initialQuestion);
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [initialQuestion, act, caseId, item]);
+
   const handleSetAct = (nextAct: number) => {
     setAct(nextAct);
     onActChange?.(nextAct);
@@ -173,6 +202,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     [item, guidancesList]
   );
 
+  if (caseFailed) return <ResourceRecovery message={`案例 ${caseId} 加载失败。`}
+    retry={caseRetries < 2 ? () => setCaseRetries(n => n + 1) : undefined} />;
+
   if (!item) {
     return (
       <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
@@ -199,97 +231,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     navigator.clipboard?.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1800);
-  };
-
-  const handleDownloadSnippet = (caseCode: string, language: string, idx: number, code: string) => {
-    const ext =
-      language === 'NONMEM'
-        ? 'ctl'
-        : language.startsWith('Python')
-        ? 'py'
-        : 'R';
-    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${caseCode}_model_${idx + 1}.${ext}`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleRunPythonInBrowser = async (idx: number, code: string) => {
-    setPyOutputByIdx((p) => ({
-      ...p,
-      [idx]: { running: true, text: '正在按需加载 Pyodide Python WebAssembly 运行环境并执行脚本...' },
-    }));
-    try {
-      const win = window as unknown as {
-        loadPyodide?: (opts?: { indexURL?: string }) => Promise<{
-          runPythonAsync: (src: string) => Promise<unknown>;
-          loadPackage?: (pkgs: string[]) => Promise<void>;
-        }>;
-        __pmxPyodideInstance?: {
-          runPythonAsync: (src: string) => Promise<unknown>;
-          loadPackage?: (pkgs: string[]) => Promise<void>;
-        };
-      };
-      if (!win.loadPyodide) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error('无法连接 Pyodide CDN，请下载 .py 文件到本地运行。'));
-          document.head.appendChild(script);
-        });
-      }
-      if (!win.__pmxPyodideInstance && win.loadPyodide) {
-        win.__pmxPyodideInstance = await win.loadPyodide({
-          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/',
-        });
-      }
-      const py = win.__pmxPyodideInstance!;
-      if (
-        (code.includes('numpy') ||
-          code.includes('scipy') ||
-          code.includes('sklearn') ||
-          code.includes('pandas')) &&
-        py.loadPackage
-      ) {
-        const pkgs: string[] = [];
-        if (code.includes('numpy')) pkgs.push('numpy');
-        if (code.includes('scipy')) pkgs.push('scipy');
-        if (code.includes('pandas')) pkgs.push('pandas');
-        if (code.includes('sklearn')) pkgs.push('scikit-learn');
-        await py.loadPackage(pkgs);
-      }
-      const wrapped = `
-import io, sys
-_buf = io.StringIO()
-_old = sys.stdout
-sys.stdout = _buf
-try:
-${code
-  .split('\n')
-  .map((line) => '    ' + line)
-  .join('\n')}
-finally:
-    sys.stdout = _old
-_buf.getvalue()
-`;
-      const out = String(await py.runPythonAsync(wrapped));
-      setPyOutputByIdx((p) => ({
-        ...p,
-        [idx]: { running: false, text: out.trim() || '✅ 脚本执行完毕（无控制台标准输出）。' },
-      }));
-    } catch (err) {
-      setPyOutputByIdx((p) => ({
-        ...p,
-        [idx]: {
-          running: false,
-          text: `运行提示：${err instanceof Error ? err.message : String(err)}（可点击“下载脚本”在本地 Python 运行）`,
-        },
-      }));
-    }
   };
 
   return (
@@ -365,7 +306,7 @@ _buf.getvalue()
               onClick={() =>
                 handleCopy(
                   'share-case',
-                  buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act })
+                  buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act, question: initialQuestion })
                 )
               }
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
@@ -536,6 +477,7 @@ _buf.getvalue()
               dossier={dossier}
               onJumpToIssueDecision={(issId) => {
                 setActiveIssueId(issId);
+                onActChange?.(2, issId);
                 setAct(2);
               }}
             />
@@ -621,14 +563,14 @@ _buf.getvalue()
           </div>
 
           {/* Decision Point */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div id="decision-main" tabIndex={-1} className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">第二步：做出你的战略决策</h2>
             <p className="mt-1 text-sm text-slate-600">{item.act2Decision.promptZh}</p>
 
             <div className="mt-4 grid gap-3">
-              {item.act2Decision.options.map((opt) => {
+              {mainOptions.map((opt) => {
                 const chosen = selectedOptionId === opt.id;
-                const cleanLabel = opt.label.replace(/[（(]最优解[）)]/g, '').trim();
+                const cleanLabel = visibleOptionLabel(opt.label);
                 const verdictStyle =
                   opt.verdict === 'OPTIMAL'
                     ? 'border-emerald-400 bg-emerald-50/50'
@@ -663,7 +605,7 @@ _buf.getvalue()
                               : 'bg-rose-600 text-white'
                           }`}
                         >
-                          {opt.verdict === 'OPTIMAL' && '✓ 行业最优解 (OPTIMAL)'}
+                          {opt.verdict === 'OPTIMAL' && '✓ 本题最优 (OPTIMAL)'}
                           {opt.verdict === 'SUBOPTIMAL' && '△ 似是而非 / 次优 (SUBOPTIMAL)'}
                           {opt.verdict === 'HIGH_RISK' && '✕ 高监管/科学风险 (HIGH RISK)'}
                         </span>
@@ -679,7 +621,7 @@ _buf.getvalue()
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5 border border-slate-200">
                 <span className="text-xs text-slate-600">
                   {selectedOption
-                    ? `已暂选「${selectedOption.label.replace(/[（(]最优解[）)]/g, '').slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`
+                    ? `已暂选「${visibleOptionLabel(selectedOption.label).slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`
                     : '请先审慎阅读全部 4 个备选方案并点选你的战略决策（点击前不会剧透对错）。'}
                 </span>
                 <button
@@ -701,6 +643,16 @@ _buf.getvalue()
               </div>
             )}
 
+            {decisionLocked && (
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
+                <button className="rounded-full border border-blue-300 px-4 py-2 font-bold text-blue-800" onClick={() => {
+                  setSelectedOptionId(null);
+                  setDecisionLocked(false);
+                  setShowBlindSpotsEarly(false);
+                }}>重新作答主决策</button>
+                <span>提交后更新最近成绩，保留首次结果。查看其他选项不会改变成绩。</span>
+              </div>
+            )}
             {decisionLocked && selectedOption && (
               <div className="mt-5 rounded-xl border border-slate-200 bg-slate-900 p-5 text-slate-100">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -710,7 +662,7 @@ _buf.getvalue()
                     ) : (
                       <AlertTriangle className="h-5 w-5 text-amber-400" />
                     )}
-                    深度评估复盘：{selectedOption.label.replace(/[（(]最优解[）)]/g, '').trim()}
+                    深度评估复盘：{visibleOptionLabel(selectedOption.label)}
                   </div>
                   <span className="text-[11px] text-slate-400">
                     提示：点击上方任意其他方案即可逐一对比为什么其余备选暗藏陷阱
@@ -738,12 +690,16 @@ _buf.getvalue()
             <MultiIssueDecisionWorkbench
               dossier={dossier}
               activeIssueId={effectiveIssueId}
-              onSelectIssue={(issId) => setActiveIssueId(issId)}
+              onSelectIssue={(issId) => { setActiveIssueId(issId); onActChange?.(2, issId); }}
               selections={issueSelections}
               locked={issueLocked}
               onChooseOption={(issId, optId) =>
                 setIssueSelections((prev) => ({ ...prev, [issId]: optId }))
               }
+              onRetryIssue={(issId) => {
+                setIssueLocked(prev => ({ ...prev, [issId]: false }));
+                setIssueSelections(prev => ({ ...prev, [issId]: '' }));
+              }}
               onLockIssue={(issId) => {
                 setIssueLocked((prev) => ({ ...prev, [issId]: true }));
                 const chosenOptId = issueSelections[issId];
@@ -764,19 +720,20 @@ _buf.getvalue()
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 id="lesson-simulator" tabIndex={-1} className="scroll-mt-24 text-base font-bold text-slate-900">
                   {item.act3Quantitative.simulatorTitleZh}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  所有数学方程均经过 Python/NumPy 参考实现与 Vitest 单元测试双重校验
+                  模拟值取决于本案设定。数值对照只覆盖测试脚本列出的输入与输出。
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Python ↔ TS 数值校验通过
+                教学模拟
               </span>
             </div>
             <SimulatorHost
+              key={simulatorVersion}
               type={item.act3Quantitative.simulatorType}
               preset={item.act3Quantitative.simulatorPreset}
               caseId={item.id}
@@ -785,18 +742,13 @@ _buf.getvalue()
 
           {/* Guided Experiments */}
           <div className="grid gap-4 md:grid-cols-2">
-            {item.act3Quantitative.guidedExperimentsZh.map((exp, idx) => (
-              <div key={idx} className="rounded-2xl border border-pharma-200 bg-pharma-50/50 p-4">
-                <div className="text-xs font-bold text-pharma-800">{exp.title}</div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
-                  <strong>操作指引：</strong>
-                  {exp.instructionZh}
-                </p>
-                <p className="mt-2 rounded-lg bg-white p-2.5 text-xs leading-relaxed text-slate-800 ring-1 ring-pharma-100">
-                  <strong>核心洞见：</strong>
-                  {exp.takeawayZh}
-                </p>
-              </div>
+            {item.act3Quantitative.guidedExperimentsZh.map(exp => (
+              <GuidedExercise key={exp.task.id} title={exp.title} task={exp.task} takeaway={exp.takeawayZh}
+                onReset={() => {
+                  setSimulatorVersion(version => version + 1);
+                  document.getElementById('lesson-simulator')?.focus();
+                }}
+              />
             ))}
           </div>
 
@@ -825,81 +777,20 @@ _buf.getvalue()
             </div>
           </div>
 
-          {/* NONMEM / mrgsolve / R Code Snippets */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center gap-2">
+          <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Code2 className="h-4 w-4 text-pharma-600" />
-              <h3 className="text-sm font-bold text-slate-900">
-                定量药理工业界实操代码参考（NONMEM / mrgsolve / R）
-              </h3>
-            </div>
-            <div className="mt-4 space-y-4">
-              {item.act3Quantitative.codeSnippets.map((snip, idx) => (
-                <div key={idx} className="overflow-hidden rounded-xl border border-slate-200">
-                  <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-2.5 text-xs text-white">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-300">
-                        {snip.language}
-                      </span>
-                      <span className="font-semibold">{snip.title}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      {snip.language.startsWith('Python') && (
-                        <button
-                          type="button"
-                          disabled={pyOutputByIdx[idx]?.running}
-                          onClick={() => handleRunPythonInBrowser(idx, snip.code)}
-                          className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/40 hover:bg-emerald-500/30 disabled:opacity-50"
-                        >
-                          <Play className="h-3 w-3" />
-                          {pyOutputByIdx[idx]?.running ? '运行中...' : '浏览器在线运行 (WASM)'}
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleDownloadSnippet(item.id, snip.language, idx, snip.code)}
-                        className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
-                      >
-                        <Download className="h-3 w-3" />
-                        下载脚本
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(`code-${idx}`, snip.code)}
-                        className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
-                      >
-                        {copiedId === `code-${idx}` ? (
-                          <>
-                            <Check className="h-3 w-3 text-emerald-300" />
-                            已复制
-                          </>
-                        ) : (
-                          <>
-                            <Clipboard className="h-3 w-3" />
-                            复制代码
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="bg-slate-50 px-4 py-2 text-xs text-slate-600 border-b border-slate-200">
-                    {snip.purposeZh}
-                  </div>
-                  <pre className="overflow-x-auto bg-slate-950 p-4 font-mono text-xs leading-relaxed text-sky-100">
-                    <code>{snip.code}</code>
-                  </pre>
-                  {pyOutputByIdx[idx] && (
-                    <div className="border-t border-slate-800 bg-slate-900 p-3 font-mono text-[11px] text-emerald-300">
-                      <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Pyodide WebAssembly 实时输出
-                      </div>
-                      <pre className="whitespace-pre-wrap">{pyOutputByIdx[idx].text}</pre>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+              课件代码与运行条件
+            </h3>
+            {item.act3Quantitative.codeSnippets.map((snippet, index) => (
+              <CourseArtifactCard
+                key={`${item.id}-${index}`}
+                caseId={item.id}
+                index={index}
+                snippet={snippet}
+              />
+            ))}
+          </section>
         </div>
       )}
 
@@ -934,11 +825,20 @@ _buf.getvalue()
 
           {dossier && <RegulatoryPushbackQAPanel dossier={dossier} />}
 
-          {/* Linked Verified FDA Precedents */}
+          {references === 'error' && (
+            <ResourceRecovery message="关联资料加载失败，本课内容仍可阅读。"
+              retry={refRetries < 2 ? () => setRefRetries(r => r + 1) : undefined} />
+          )}
+          {references === 'loading' && <p role="status">正在加载关联资料…</p>}
+          <section className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 className="text-sm font-bold">本案引文与适用范围</h3>
+            <p className="mt-2 text-xs">文献用于理解背景。项目对话和决策均为教学材料，不能作为监管原话引用。</p>
+            <GuidanceSources citations={item.citations} />
+          </section>
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <BookOpen className="h-4 w-4 text-blue-600" />
-              关联真实 FDA 审评先例档案（Verified FDA Precedents）
+              关联审评与历史先例
             </h3>
             {relatedPrecedents.map((p) => (
               <div key={p.id} className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
@@ -1000,17 +900,7 @@ _buf.getvalue()
                   </div>
                   <div className="mt-1 text-xs font-bold text-slate-900">{g.titleZh}</div>
                   <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{g.summaryZh}</p>
-                  {g.citations[0] && (
-                    <a
-                      href={g.citations[0].url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-pharma-600 hover:underline"
-                    >
-                      查看官方来源
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
+                  <GuidanceSources citations={g.citations} />
                 </div>
               ))}
             </div>
@@ -1021,6 +911,11 @@ _buf.getvalue()
       {/* ACT 5: CROSS-FUNCTIONAL PLAYBOOK, STUDY BLUEPRINT & WORKPLACE TEMPLATE */}
       {act === 5 && (
         <div className="space-y-6">
+          {hasAssignment(item.id) && (
+            <React.Suspense fallback={<p role="status">正在载入专题独立作业…</p>}>
+              <AssignmentStudio key={item.id} id={item.id} />
+            </React.Suspense>
+          )}
           {dossier && <StudyDesignBlueprintPanel dossier={dossier} />}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">
@@ -1098,7 +993,7 @@ _buf.getvalue()
       <div className="flex items-center justify-between border-t border-slate-200 pt-4">
         <button
           disabled={act <= 1}
-          onClick={() => setAct((a) => Math.max(1, a - 1))}
+          onClick={() => handleSetAct(Math.max(1, act - 1))}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -1107,7 +1002,7 @@ _buf.getvalue()
 
         {act < 5 ? (
           <button
-            onClick={() => setAct((a) => Math.min(5, a + 1))}
+            onClick={() => handleSetAct(Math.min(5, act + 1))}
             className="inline-flex items-center gap-1.5 rounded-lg bg-pharma-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-pharma-600"
           >
             进入 Act {act + 1}

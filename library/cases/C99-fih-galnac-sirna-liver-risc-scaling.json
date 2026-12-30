@@ -142,14 +142,92 @@
     "simulatorTitleZh": "GalNAc-siRNA 血浆-肝脏 RISC 解耦与 Q6M 持久敲降动力学模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直观感受「48 小时血浆清零 vs 180 天持久靶蛋白抑制」的剧烈 PK/PD 解耦",
-        "instructionZh": "保持默认参数（单次皮下剂量 284 mg、维持给药间隔 180 天、肝脏 ASGPR 摄取效率 1.0、勾选「包含第 3 个月（Day 90）加强负荷剂」），对比右轴紫色血浆瞬时脉冲（t1/2 ≈ 9 h，48 小时归零）与左轴绿色靶蛋白/LDL-C 降幅曲线在 Day 180 与 Day 360 仍稳守约 -50% 深度抑制。",
-        "takeawayZh": "若临床运营仅凭「血浆 48 小时清零」就按 28 天结束 FIH SAD 随访，将完全错失靶蛋白持久敲降的谷底读出与恢复速率参数（k_deg,RISC），从而无法精准预测 Phase 2 是该 Q3M 还是 Q6M 给药！"
+        "title": "实验 1 · 关闭加强选项等于单次观察吗？",
+        "instructionZh": "记录 Day 180、Day 360 降幅。检查原间隔下第 180 天是否还有新输入。只把维持间隔改为 360 天，再读两个时间点。",
+        "takeawayZh": "两个情景的半年读数相同，全年读数不同。不能把原始全年曲线解释成一次输入后的自然恢复。",
+        "task": {
+          "id": "C99-E1",
+          "simulatorType": "sirna_pkpd_decouple",
+          "startZh": "载入本案参数，保留本案 Day 90 未勾选和间隔 180 天。下降幅度均填正数。",
+          "stepsZh": [
+            "记录 Day 180、Day 360 降幅。检查原间隔下第 180 天是否还有新输入。",
+            "只把维持间隔改为 360 天，再读两个时间点。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原半年降幅",
+              "value": 31.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "原全年降幅",
+              "value": 35.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "新半年降幅",
+              "value": 31.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "新全年降幅",
+              "value": 14.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明取消加强并不会移除维持输入。",
+            "解释第 180 天新增输入尚未改变同一时刻的间接响应。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验取消 Day 90 加强负荷剂及肝损导致 ASGPR 摄取下降对长程持久性的敏感性",
-        "instructionZh": "先取消勾选「包含第 3 个月（Day 90）加强负荷剂」，观察 Day 180 与时间平均降幅的回落；再将「肝脏 ASGPR 摄取效率」从 1.0 下调至 0.65（模拟中度肝损或饱和摄取），比较单针 100 mg vs 284 mg 下的持久深度差异。",
-        "takeawayZh": "肝细胞 ASGPR 摄取效率与早期负荷针（Day 90）直接决定肝内 RISC 稳态占用率；在 FIH 阶段获取 10–300 mg 全谱 180 天纵向恢复曲线，是校准跨物种 mPBPK-PD 模型并指导后续肝损人群无需/需调量的定量基石。"
+        "title": "实验 2 · 两个假设会影响同一时间点吗？",
+        "instructionZh": "仅把摄取倍数改到 0.65，记录半年与平均降幅。恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。",
+        "takeawayZh": "平均读数覆盖第 30 至 360 天，单点与平均值不可互换。页面没有提供肝损严重度的校准。",
+        "task": {
+          "id": "C99-E2",
+          "simulatorType": "sirna_pkpd_decouple",
+          "startZh": "载入本案参数，恢复间隔 180 天、相对摄取 1.1 和 Day 90 未勾选。输入降幅的绝对值。",
+          "stepsZh": [
+            "仅把摄取倍数改到 0.65，记录半年与平均降幅。",
+            "恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "低摄取半年降幅",
+              "value": 24.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "低摄取平均降幅",
+              "value": 33.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "勾选后半年降幅",
+              "value": 45.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "勾选后血浆峰值",
+              "value": 264.1,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            }
+          ],
+          "rubricZh": [
+            "确认两种情景均从 1.1 的原始预设出发。",
+            "相同血浆峰值仍可对应不同半年读数。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -261,7 +339,7 @@
         "issueId": "C99-ISS-1",
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Inclisiran（Fitzgerald NEJM 2017, PMID 27959715）及多款 GalNAc-siRNA（Ayyar JPET 2021, PMID 34413198）真实跨物种转化规律与临床发现。",
         "titleZh": "高剂量队列（≥300 mg）触及肝细胞 ASGPR 摄取饱和导致血浆超比例暴露与肾排泄飙升",
         "titleEn": "Hepatic ASGPR Uptake Saturation at High SAD Doses Causes Supra-Proportional Plasma PK and Renal Spillover",
@@ -309,7 +387,7 @@
         "issueId": "C99-ISS-2",
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2024 寡核苷酸临床药理指南与 Inclisiran（Leqvio）早期临床中关于代谢物活性与延迟性肝酶监测的真实审评要求。",
         "titleZh": "低剂量队列（10 mg）血浆原形 12 小时即跌破 LLOQ 且 2 例受试者第 21 天出现轻度延迟 ALT 升高",
         "titleEn": "Rapid Plasma BLQ at 10 mg and Delayed Day 21 Transient ALT Elevation",
@@ -405,7 +483,7 @@
         "issueId": "C99-ISS-4",
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 FDA 2024 寡核苷酸临床药理终稿指南与 Inclisiran（P08）在轻/中/重度肾损及肝损中的审评先例。",
         "titleZh": "特殊人群战略：重度肾损下血浆 AUC 暴涨 2.5 倍但肝内药效纹丝不动，如何向 FDA 论证免调量？",
         "titleEn": "Organ Impairment Strategy: 2.5x Plasma AUC Increase in Severe Renal Impairment with Unchanged Hepatic PD",
@@ -457,7 +535,7 @@
         "clinicalBurdenReducedZh": "避免 60 mg 过高起始风险与 0.2 mg 无效微剂量返工，4–5 个队列一次锁定人体上升支与平台区",
         "dataInputsAndAssumptionsZh": "食蟹猴血浆 PK、肝活检 Ago2-RISC 时程、肝重占比（~20 g/kg）、人/猴原代肝细胞 mRNA IC50 及靶蛋白 Lp(a) 周转率 k_out。",
         "ichM15CredibilityRiskZh": "属高监管影响 FIH 起始剂量支持模型，须在 Pre-IND 提交完整灵敏度分析（t1/2,RISC 变化 ±40% 边界）与食蟹猴多剂量外部校验。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -479,7 +557,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your proposed 28-day SRC escalation window is much shorter than the predicted 35–42 day human hepatic RISC half-life and 180-day pharmacodynamic duration. Justify why escalating to the next cohort before full target recovery is safe.",
         "reviewerConcernZh": "FDA 审评员高度关注长效沉默药物在靶蛋白尚未恢复时进入高一档剂量队列，是否存在延迟性肝损伤或靶点相关毒性漏检风险。",
         "rebuttalStrategyZh": "呈递三层安全证据：① 3 个月食蟹猴 GLP 毒理（含 3 个月恢复期）证实全部非特异性肝酶及组织学变化均在给药后 14–28 天内达峰且在 30 mg/kg 无毒性（安全边际 >200×）；② 纳入 2 例前哨 72 小时错峰及 Day 7/14/21/28 加密肝功、补体、血小板与敏感标志物（GLDH/miR-122）评估；③ 设置明确延迟暂停规则——若前序队列任一受试者在 28 天后长期随访中出现 ≥Grade 2 药物相关延迟肝损伤，立即触发实时暂停爬坡。",
@@ -487,7 +565,7 @@
       },
       {
         "agency": "EMA CHMP",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the uncertainty in translating cynomolgus hepatic RISC half-life to human hepatocytes, demonstrate how your 10 mg starting dose remains safe under worst-case human potency and durability assumptions.",
         "reviewerConcernZh": "EMA 按 2017 FIH 指南严审 MABEL/PAD 跨物种参数不确定性，担心人源肝细胞实际 IC50 更低或 RISC 半衰期长达 60 天时 10 mg 仍偏高。",
         "rebuttalStrategyZh": "展示 mPBPK-PD 蒙特卡洛最坏情景敏感性分析：即便假设人源 IC50 比体外实测再敏化 3 倍、且人体 t1/2,RISC 达极端值 60 天，10 mg SC 仍仅产生约 48% 峰值 Lp(a) 敲降（生理上极低 Lp(a) 人群先天健康无缺陷，无靶点低值毒性），且系统毒理安全边际仍 >200 倍。",
@@ -504,7 +582,7 @@
     ],
     "studyDesignBlueprint": {
       "studyTitle": "SIR-990-101: First-in-Human, Randomized, Double-Blind, Placebo-Controlled SAD Study with Decoupled 180-Day Durability Follow-Up",
-      "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+      "provenanceTag": "TEACHING_ADAPTATION",
       "objectiveZh": "评估单次皮下注射 SIR-990 在基线 Lp(a) ≥75 nmol/L 健康成人中的安全性、耐受性、血浆/尿液药代动力学及长达 180–240 天的血清 Lp(a) 持久敲降药效动力学，校准跨物种肝内 RISC 模型。",
       "designSummaryZh": "5 档递增队列（10, 30, 100, 200, 300 mg SC），每队列 8 例（6 活性:2 安慰剂）含 2 例前哨 72 小时错峰；采用「28 天 SRC 爬坡门控 + 180–240 天长程恢复随访」双轨架构，并嵌入同步 Holter 心电支持早期 C-QTc 风险排除。",
       "cohortsAndSampleSizeZh": "总计 N = 40 例（5 队列 × 8 例），外加 1 个可选 100 mg 日本健康人桥接队列（N = 8）；所有受试者基线 Lp(a) ≥75 nmol/L 以保证敲降百分比测定精度。",

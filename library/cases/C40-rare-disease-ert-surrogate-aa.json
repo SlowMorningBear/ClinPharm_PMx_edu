@@ -135,14 +135,80 @@
     "simulatorTitleZh": "罕见病 ERT 血浆酶动力学、中和性 ADA 加速清除与底物（Lyso-Gb3）动态清除/反弹模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比长半衰期 PEG 化 ERT（t1/2 ≈ 75h）在 NAb 阴性 vs 高滴度 NAb 阳性下的暴露与底物反弹",
-        "instructionZh": "先在基线清除率下运行 1 mg/kg Q2W，观察血浆贮积底物 Lyso-Gb3 稳步下降 75%–80% 并持续维持低位；随后将清除率上调 2.5–3.0×（模拟经典型男性第 6 个月产生持续性 NAb 导致 AUC 下滑 68%），观察底物清除率出现约 30%–35% 反弹的动力学轨迹！",
-        "takeawayZh": "高滴度中和性 ADA 不仅拉低血浆酶 AUC，更会在给药间隔后半段令溶酶体贮积底物重新蓄积——这是罕见病 ERT 审评中 FDA 必查的免疫药代核心问题！"
+        "title": "实验 1 · 酶替代案例里能从 IgG 图读出什么？",
+        "instructionZh": "读取 Day 56 IgG 降幅大小，填正值。单独假设面积与清除率成反比，计算清除率变为 2.5 倍时的面积剩余比例和下降百分比。",
+        "takeawayZh": "抗体代谢与溶酶体底物周转是不同机制。独立的面积算例没有模拟中和抗体。",
+        "task": {
+          "id": "C40-E1",
+          "simulatorType": "fcrn_igg_qsp",
+          "startZh": "载入本案参数，保留持续 Q2W。页面仅作周期波动类比，不含酶活性、NAb 或 Lyso-Gb3。",
+          "stepsZh": [
+            "读取 Day 56 IgG 降幅大小，填正值。",
+            "单独假设面积与清除率成反比，计算清除率变为 2.5 倍时的面积剩余比例和下降百分比。"
+          ],
+          "checks": [
+            {
+              "labelZh": "界面IgG降幅",
+              "value": 65.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "手算面积剩余",
+              "value": 40.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "手算面积下降",
+              "value": 60.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "明确 65.6% 描述的是 IgG。",
+            "面积变为 40% 不能推出底物反弹 60%，缺少连接两者的响应模型。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验缩短给药间隔（如 QW）vs 固定 Q2W 方案对底物谷底稳态波动的改善幅度",
-        "instructionZh": "在 NAb 加速清除情景下，比较 Q2W 给药与更密集给药或提升单次暴露时的底物平均抑制深度差异，评估高滴度 NAb 亚组的定量剂量调整窗口。",
-        "takeawayZh": "只有建立 PK–ADA–底物联动定量模型，才能科学回答 FDA“哪些 NAb 滴度区间仍具临床获益、哪些高滴度亚组需要监测或调整方案”的审评质询！"
+        "title": "实验 2 · 比较两种日历下的平均值与单点",
+        "instructionZh": "在「持续 Q2W 维持」下读 16 周平均降幅，再选「周期性 4QW」读同一指标。读取周期模式 Day 56 降幅，比较两种统计量。",
+        "takeawayZh": "本练习只说明取样日影响比较。两条曲线都不能据以选择酶替代疗法的给药间隔。",
+        "task": {
+          "id": "C40-E2",
+          "simulatorType": "fcrn_igg_qsp",
+          "startZh": "载入本案参数，确认 12 mg/kg、最大加速倍数 3.8，输出采用 IgG 降幅正值。",
+          "stepsZh": [
+            "在「持续 Q2W 维持」下读 16 周平均降幅，再选「周期性 4QW」读同一指标。",
+            "读取周期模式 Day 56 降幅，比较两种统计量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "持续平均降幅",
+              "value": 61.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "周期平均降幅",
+              "value": 58.0,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "周期第56天降幅",
+              "value": 45.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明平均值差 3.5 个百分点，而第 56 天差 20.4 个百分点。",
+            "指出周期模式中包含空档，不能当作持续每周输入。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -264,7 +330,7 @@
         "issueId": "C40-ISS-01",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Fabrazyme（agalsidase beta，BLA 103979，2003 年 4 月凭肾脏毛细血管内皮 GL-3 组织学清除获 FDA 加速批准，2021 年 3 月凭长期临床事件/肾功能确证转为完全批准）与 Elfabrio（pegunigalsidase alfa-iwxj，BLA 761161，2023 年 5 月凭 PEG 延寿 ~80 h 及 BALANCE 24 个月头对头 eGFR 斜率获批）真实罕见病 ERT 监管双标杆。",
         "titleZh": "罕见病 ERT 加速批准路径博弈：肾脏 GL-3 活检/血浆 Lyso-Gb3 替代终点与 eGFR 斜率确证链",
         "titleEn": "Rare-Disease ERT Accelerated Approval: Bridging Renal GL-3 / Plasma Lyso-Gb3 Surrogates to 24-Month eGFR Slope",
@@ -313,7 +379,7 @@
         "issueId": "C40-ISS-02",
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Fabrazyme（BLA 103979）与 Elfabrio（BLA 761161，USPI Section 12.6）真实溶酶体 ERT 免疫原性核心发现：经典型男性（完全缺失内源性酶蛋白，CRIM 阴性）中和性抗酶抗体（NAb）发生率极高（可达 60%–90%），不仅加速血浆酶清除（AUC 暴跌 68%）且直接抑制酶催化活性，引发血浆 Lyso-Gb3 显著反弹（+35%）与肾功能恶化。",
         "titleZh": "经典零活性男性 60% 持续 NAb 危机：酶活中和、PEG 抗载体抗体拆解与免疫耐受探索",
         "titleEn": "Classic Null Male 60% Persistent NAb Crisis: Enzyme-Activity Neutralization, Anti-PEG Dissection & Tolerance Strategy",
@@ -462,7 +528,7 @@
         "clinicalBurdenReducedZh": "以 14 例肾活检子集 + 血浆 Lyso-Gb3 桥接全人群，避免要求所有罕见病患者承受重复有创肾脏/心肌活检。",
         "dataInputsAndAssumptionsZh": "敲除小鼠肾/心组织酶活与底物动力学 + 人体血浆活性酶 PK、Lyso-Gb3 及 14 例肾活检 GL-3 评分；假设肾毛细血管内皮 GL-3 清除与血浆 Lyso-Gb3 降幅同源反映全身溶酶体底物负荷缓解。",
         "ichM15CredibilityRiskZh": "高影响力监管决策（支撑加速批准替代终点机制桥接）：须验证人体肾活检子集无基线选择偏倚，并量化高滴度 NAb 下的组织清除折损。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
@@ -470,7 +536,7 @@
         "clinicalBurdenReducedZh": "免除单独开展经典男性免疫原性剂量爬坡试验，直接支撑 USPI Section 12.6 分层警示与临床监测策略。",
         "dataInputsAndAssumptionsZh": "血浆酶催化活性 PK + 四重免疫原性分型（抗酶 ADA、抗 PEG、酶活抑制 NAb、M6P 摄取抑制 NAb）+ 纵贯 Lyso-Gb3。",
         "ichM15CredibilityRiskZh": "中等至高风险：经典男性样本量仅 15 例，参数置信区间偏宽，需结合历史 ERT 免疫原性先验做贝叶斯信息借用与不确定性披露。",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT"
+        "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "E-R / Survival / CUI",
@@ -484,7 +550,7 @@
     "regulatoryPushbackQA": [
       {
         "agency": "FDA CDER / OCE",
-        "provenanceTag": "VERIFIED_REAL_WORLD_EVENT",
+        "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In your single-arm cohort, only 14 of 36 patients underwent optional renal biopsy showing >85% GL-3 clearance, while 60% of classic null males developed persistent NAb with a 68% drop in enzyme AUC and 35% Lyso-Gb3 rebound. Justify Accelerated Approval and clarify how your confirmatory trial will establish clinical benefit in classic males.",
         "reviewerConcernZh": "FDA 罕见病团队重点核查肾活检子集代表性、经典男性高发 NAb 是否削弱长期护肾疗效，以及 FDORA 法定确证试验的扎实度。",
         "rebuttalStrategyZh": "首先证明 N=14 活检子集与全组 N=36 在基线基因型、蛋白尿与 Lyso-Gb3 上完全均衡，且血浆 Lyso-Gb3（-78%）与肾脏 GL-3 清除高度相关（复刻 Fabrazyme 替代终点逻辑）；其次呈交四重免疫原性拆解与患者级倾向匹配自然史 eGFR 斜率支持证据；最后确认已在 BLA 递交前正式启动 24 个月随机双盲头对头活性对照 eGFR 斜率确证试验（分层纳入经典男性并前瞻性评估 NAb 亚组斜率）。",
