@@ -90,14 +90,19 @@ def lesson_keyboard(page, cdp, url):
     def tree():
         return [n for n in cdp.send('Accessibility.getFullAXTree')['nodes'] if not n['ignored']]
 
-    def invalid_focus(label, message):
-        nodes = [n for n in tree() if n['role']['value'] == 'spinbutton'
+    def invalid_focus(label, message, role='textbox'):
+        nodes = [n for n in tree() if n['role']['value'] == role
                  and label in n['name']['value']]
         assert len(nodes) == 1, label
         field = nodes[0]
         props = {p['name']: p['value'].get('value') for p in field['properties']}
         assert props.get('focused') and props.get('invalid') == 'true', (label, props)
-        assert message in field['description']['value'], (label, field['description'])
+        if role == 'spinbutton':
+            target = page.locator(':focus').get_attribute('aria-errormessage')
+            assert target and props.get('errormessage') == target, props
+            assert message in page.locator('[id="' + target + '"]').text_content()
+        else:
+            assert message in field['description']['value'], (label, field['description'])
 
     page.goto(url + '#/case/C105/act3')
     slider = page.get_by_role('slider', name='消除半衰期')
@@ -108,25 +113,42 @@ def lesson_keyboard(page, cdp, url):
     page.keyboard.type('72.5')
     notice = page.get_by_role('status').filter(has_text='消除半衰期')
     assert not notice.count(), 'announced a partial edit'
+    assert precise.get_attribute('aria-invalid') == 'false'
+    assert '输入无效' not in page.locator('[id="' + precise.get_attribute('aria-describedby') + '"]').inner_text()
     page.keyboard.press('Enter')
-    invalid_focus('消除半衰期', '仍按 36 hr 计算')
+    invalid_focus('消除半衰期', '仍按 36 hr 计算', 'spinbutton')
     assert '按 Esc 还原' in notice.text_content() and slider.input_value() == '36'
     page.keyboard.press('Escape')
-    assert precise.input_value() == '36' and '已还原为 36 hr' in notice.text_content()
+    assert precise.input_value() == '36' and precise.get_attribute('aria-errormessage') is None
+    notice.filter(has_text='已还原为 36 hr').wait_for()
     for number, key in [('72', 'Enter'), ('19', 'Tab')]:
         precise.fill(number)
         page.keyboard.press(key)
-        assert slider.input_value() == number and f'已应用 {number} hr' in notice.text_content()
+        assert slider.input_value() == number
+        notice.filter(has_text=f'已应用 {number} hr').wait_for()
 
     root = page.locator('#C105-E1')
     submit = root.get_by_role('button', name='核对读数')
-    inputs = root.get_by_role('spinbutton')
+    inputs = root.get_by_role('textbox')
+
+    def first_reading():
+        nodes = [n for n in tree() if n['role']['value'] == 'textbox'
+                 and '线性梯形总面积' in n['name']['value']]
+        assert len(nodes) == 1
+        return nodes[0].get('value', {}).get('value', '')
+
+    assert first_reading() == ''
     status = root.get_by_role('status')
     submit.press('Enter')
     page.locator('#C105-E1-reading-0:focus').wait_for()
     invalid_focus('线性梯形总面积', '请填写数字')
     assert '0 / 3' in status.text_content()
-    page.keyboard.type('8')
+    page.keyboard.type('0')
+    assert first_reading() == '0'
+    inputs.first.fill('0x8')
+    submit.press('Enter')
+    invalid_focus('线性梯形总面积', '请填写数字')
+    inputs.first.fill('8')
     assert not status.text_content() and root.locator('[aria-invalid=true]').count() == 2
     inputs.nth(1).fill('7')
     submit.press('Enter')
@@ -144,7 +166,7 @@ def lesson_keyboard(page, cdp, url):
     page.goto(url + '#/case/C90/act3')
     page.locator('#C90-E2').wait_for()
     names = [n['name']['value'] for n in tree() if n['role']['value'] in
-             ('form', 'spinbutton', 'button', 'DisclosureTriangle')]
+             ('form', 'textbox', 'button', 'DisclosureTriangle')]
     for label in ['桥接理论谷值（µg/mL）', '稳态谷值比（%）', '核对读数', '推理自评与参考解答', '恢复本案参数']:
         for i in (1, 2):
             assert sum(label in name and f'实验 {i}' in name for name in names) == 1, (label, i)

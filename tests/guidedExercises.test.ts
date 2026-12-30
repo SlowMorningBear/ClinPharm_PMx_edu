@@ -32,14 +32,14 @@ describe('Guided exercise contract', () => {
 
   it('does not reward a missing reading, even if zero is correct', () => {
     const zero = { ...check, value: 0, tolerance: 0 };
-    for (const invalid of ['', ' ', 'NaN', 'Infinity', '1e999', '1e-12', '0mg']) {
+    for (const invalid of ['', ' ', 'NaN', 'Infinity', '1e999', '1e-12', '0mg', '0x0', '0b0', '0o0', '1e-999', '1,000', '.', '+', 'e3']) {
       expect(matchesReading(invalid, zero)).toBe(false);
     }
     expect(matchesReading('0', zero)).toBe(true);
   });
 
   it('accepts both tolerance boundaries for negative readings and rejects larger errors', () => {
-    for (const input of ['-1.1', '-1.2', '-1.3']) expect(matchesReading(input, check)).toBe(true);
+    for (const input of ['-1.1', '-1.2', '-1.3', ' −1.20 ', '-12e-1', '-.12E+1']) expect(matchesReading(input, check)).toBe(true);
     for (const input of ['1.2', '-1.09999', '-1.30001']) expect(matchesReading(input, check)).toBe(false);
   });
 
@@ -47,6 +47,7 @@ describe('Guided exercise contract', () => {
     const html = renderToStaticMarkup(createElement(GuidedExercise, {
       task, title: exercise.title, takeaway: exercise.takeawayZh, onReset: () => {},
     }));
+    expect(html.match(/type="text" inputMode="decimal"/gi)).toHaveLength(task.checks.length);
     task.checks.forEach((check, i) => {
       expect(html).toContain('for="' + task.id + '-reading-' + i + '"');
       expect(html).toContain('aria-describedby="' + task.id + '-reading-' + i + '-hint"');

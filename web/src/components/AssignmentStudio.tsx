@@ -26,14 +26,23 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
   const [work, setWork] = useState<ReturnType<typeof submitWork>>(null);
   const [review, setReview] = useState(false);
   const [ratings, setRatings] = useState(empty);
-  const [attempted, setAttempted] = useState(false);
+  const [rejections, setRejections] = useState(0);
+  const form = useRef<HTMLFormElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const firstAnswer = useRef<HTMLTextAreaElement>(null);
   const resetButton = useRef<HTMLButtonElement>(null);
   const downloadButton = useRef<HTMLButtonElement>(null);
   const wasLocked = useRef(false);
-  const invalid = attempted && [...answers, confidence].some(value => !value.trim());
+  const invalid = rejections > 0 && [...answers, confidence].some(value => !value.trim());
   const scored = ratings.every(Boolean);
+
+  // Focus after descriptions are attached. A simultaneous alert would announce the error twice.
+  useEffect(() => {
+    if (!rejections) return;
+    const frame = requestAnimationFrame(() =>
+      form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [rejections]);
 
   // The submit and clear buttons disappear. Focus their replacements after React
   // commits the lock state, without moving focus when a worksheet first mounts.
@@ -64,15 +73,12 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
         </table>
       </div>
       <button className={quiet} onClick={() => download(key + '.csv', observationsCsv(table), 'text/csv')}>下载原始表格 CSV</button>
-      <form aria-label={modes[mode] + '回答'} className="space-y-4" noValidate onSubmit={event => {
+      <form ref={form} aria-label={modes[mode] + '回答'} className="space-y-4" noValidate onSubmit={event => {
         event.preventDefault();
         if (work) return;
         const snapshot = submitWork(id, mode, assignment, answers, confidence);
-        setAttempted(!snapshot);
+        setRejections(n => snapshot ? 0 : n + 1);
         if (snapshot) setWork(snapshot);
-        else event.currentTarget.querySelectorAll<HTMLElement>('textarea, select')[
-          [...answers, confidence].findIndex(value => !value.trim())
-        ]?.focus();
       }}>
         {dimensions.map((dimension, i) => (
           <div key={dimension}>
@@ -94,7 +100,7 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
             {[1, 2, 3, 4, 5].map(n => <option key={n}>{n}</option>)}
           </select>
         </label>
-        {invalid && <p id={key + '-error'} role="alert" className="text-red-800">请填写四项回答并选择信心，不能只写空格。</p>}
+        {invalid && <p id={key + '-error'} className="text-red-800">请填写四项回答并选择信心，不能只写空格。</p>}
         {!work && <button type="submit" className={primary}>在本页提交并锁定</button>}
       </form>
       {work && <>

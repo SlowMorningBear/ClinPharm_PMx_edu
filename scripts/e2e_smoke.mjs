@@ -335,7 +335,8 @@ async function checkApp(client) {
   await route('#/case/C105/act5', '专题独立作业', '下载原始表格 CSV');
   await client.eval(() => document.querySelector('#C105-main-v1 button[type=submit]').click());
   await wait('Assignment rejects blank answers before revealing references', () =>
-    document.querySelector('#C105-main-v1 [role=alert]') &&
+    document.querySelector('#C105-main-v1-error') &&
+    document.activeElement.id === 'C105-main-v1-a0' &&
     !document.querySelector('#assignment [aria-label="参考答案与自评"]'));
   await client.eval(() => {
     const sheet = document.getElementById('C105-main-v1');

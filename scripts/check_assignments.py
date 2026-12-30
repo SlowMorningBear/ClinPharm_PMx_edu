@@ -33,13 +33,14 @@ def submit(sheet, mode):
     confidence = sheet.locator('form select')
     submit_button = button(sheet, '在本页提交并锁定')
     review = sheet.get_by_role('region', name='参考答案与自评')
-    alert = sheet.get_by_role('alert')
+    error = sheet.locator('p[id$="-error"]')
 
     def reject(field):
         submit_button.press('Enter')
         expect(field).to_be_focused()
         expect(field).to_have_attribute('aria-invalid', 'true')
-        expect(field).to_have_accessible_description(alert.inner_text())
+        expect(field).to_have_accessible_description(error.inner_text())
+        assert not sheet.get_by_role('alert').count(), 'Duplicate feedback on focus'
         assert not button(sheet, '下载作品 JSON').count() and not review.count()
 
     assert fields.count() == 4 and not confidence.input_value() and not review.count()
@@ -59,11 +60,11 @@ def submit(sheet, mode):
     reject(confidence)
     level = 1 if mode == 'main' else 5
     confidence.select_option(str(level))
-    assert not alert.count()
+    assert not error.count()
     fields.nth(2).fill(' \n  ')
     reject(fields.nth(2))
     fields.nth(2).fill(responses[2]['answer'])
-    assert not alert.count() and not sheet.locator('[aria-invalid=true]').count()
+    assert not error.count() and not sheet.locator('[aria-invalid=true]').count()
     submit_button.press('Enter')
     export = button(sheet, '下载作品 JSON')
     expect(export).to_be_focused()

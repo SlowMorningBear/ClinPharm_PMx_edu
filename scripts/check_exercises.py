@@ -76,7 +76,7 @@ async ({tasks, params, categorical}) => {
     const check = (ok, msg) => ensure(ok, task.id + ': ' + msg);
     check(root, 'missing exercise');
     const details = root.querySelector('details');
-    const inputs = list(root, 'input[type=number]');
+    const inputs = list(root, 'input[type=text][inputmode=decimal]');
     const status = root.querySelector('[role=status]');
     const reset = list(root, 'button').find(b => b.textContent.includes('恢复本案参数'));
     const submit = root.querySelector('button[type=submit]');
