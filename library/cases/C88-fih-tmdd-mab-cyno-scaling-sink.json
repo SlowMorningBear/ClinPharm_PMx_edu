@@ -2,9 +2,9 @@
   "id": "C88",
   "order": 88,
   "wave": 14,
-  "titleZh": "强靶点介导药物处置（TMDD）单抗 FIH 首次人体：食蟹猴非线性清除外推人受体周转（R0 / k_int）与低剂量「黑洞」规避",
+  "titleZh": "靶点介导清除与人群外推，区分线性清除和饱和通路",
   "titleEn": "Strong TMDD mAb FIH Translation: Scaling Cynomolgus Nonlinear Clearance to Human Receptor Turnover (R0 / k_int) & Avoiding the Low-Dose Sink Black Hole",
-  "subtitleZh": "靶向高表达膜受体（CD47 / CSF1R / OX40L 类）的拮抗单抗进入 Pre-IND：食蟹猴 1 mg/kg 清除率高达 45 mL/day/kg（t1/2 仅 1.5 天），而 30 mg/kg 时骤降至 4.2 mL/day/kg（t1/2 达 14 天）！团队若拿高剂量线性缩放推人 PK 会严重高估低剂量暴露、让 FIH 前四个队列全陷「抗原沉没黑洞」；而若拿低剂量非线性清除直推，又会把人体毒理安全边界算错十倍——如何构建跨种属 QSS-TMDD 模型一次打通 FIH 剂量阶梯、高频采样与靶点饱和预测？",
+  "subtitleZh": "用多剂量数据区分线性和可饱和清除，分别改变人体靶点丰度与内化速率，评估暴露区间并安排早期验证。高浓度下饱和的是单位时间清除量，表观非线性清除率随浓度升高而下降。低靶点沉没时，同剂量下游离药暴露可能更高。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Pre-IND / FIH"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的抗高表达膜受体单抗 SNK-880 Pre-IND 跨种属 TMDD 外推与 FIH 设计为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的经典 TMDD 理论框架（Mager & Jusko, JPKPD 2001, PMID 11999290）、食蟹猴单物种预测人单抗 PK 基准（Dong et al., Clin Pharmacokinet 2011, PMID 21241072）、机制性 TMDD 跨种属外推范式（Luu et al., JPET 2012, PMID 22414855）及 Daratumumab CD38 抗原沉没先例均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。改变 Vmax 与 Kss 比较低浓度清除和高浓度平台。Kss 兼含内化，不可直接当成 KD。",
   "learningObjectivesZh": [
-    "深刻理解强靶点介导药物处置（TMDD）单抗「线性 FcRn 清除 + 非线性受体饱和内吞（Vmax / Kss）」双轨机制，看穿单纯用高剂量线性异速缩放或低剂量表观清除外推人体的两大致命陷阱。",
-    "掌握跨种属 QSS-TMDD 机制外推核心技术：线性参数按单物种异速指数（CL ~ BW^0.85，V ~ BW^1.0）缩放，非线性参数则用人/猴膜受体基线总量（R0）、内吞周转速率（k_int）及亲和力（Kss）实测值独立替换与灵敏度封套模拟。",
-    "学会针对强 TMDD 单抗设计「低剂量加密早期采血窗 + 非线性跃迁跨步爬坡 + 游离/总药与全血 RO 同步监测」的 FIH 方案，避免前 4 个队列全部掉进 BLQ 抗原沉没黑洞却测不出任何有效半衰期。"
+    "在多剂量 PK 中分开估计线性与饱和清除，检查参数相关性。",
+    "核对 R0、内化率、中央容积和单位转换，比较高低靶点负荷的暴露差异。",
+    "将早期游离药、受体占有率及迟发毒性与预测区间比较，再更新剂量范围。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 10:30 AM EST • Pre-IND Design Freeze",
     "urgencyTag": "FIH Cohort Design",
     "bodyEn": "Team,\n\nWe need to resolve an alarming 10-fold divergence in our SNK-880 (anti-membrane receptor IgG4 antagonist mAb) human PK projections before locking the FIH SAD protocol and IND Module 2.7.2:\n\n1. In our cynomolgus monkey single-dose PK study (1, 5, 30 mg/kg IV), clearance dropped 11-fold with increasing dose: 45 mL/day/kg at 1 mg/kg (t1/2 = 1.4 days) -> 14 mL/day/kg at 5 mg/kg -> 4.2 mL/day/kg at 30 mg/kg (t1/2 = 14.2 days). Clearly massive TMDD!\n2. DMPK's initial human PK projection took the 30 mg/kg linear cyno CL (scaled with BW^0.85 -> human CL = 0.24 L/day) and recommended FIH SAD cohorts of 3, 10, 30, 100, and 300 mg IV, assuming standard mAb PK sampling (Day 1, 7, 14, 28, 56).\n3. However, Translational Biology just reported that human target-positive myeloid/immune cells express ~2.2-fold higher receptor density (R0) than cynomolgus monkeys, with rapid internalization (t1/2,int ~ 4 hours). If the human antigen sink is that huge, 3, 10, and 30 mg could be wiped out within 12–24 hours (zero PK data on Day 7!) while 300 mg might still fail to saturate the target for 14 days!\n\nCan Pharmacometrics build a cross-species QSS-TMDD model to reconcile linear vs nonlinear scaling, redesign the FIH dose ladder and sampling schedule, and establish our target saturation threshold?",
-    "walkthroughZh": "抗高表达膜受体单抗 SNK-880 即将锁定 FIH SAD 方案，却在 Pre-IND 评审会爆出 10 倍级预测分歧！食蟹猴单次静注 PK 显示剧烈非线性清除：1 mg/kg 清除率高达 45 mL/day/kg（半衰期仅 1.4 天），爬升到 30 mg/kg 靶点饱和后清除率骤降 11 倍至 4.2 mL/day/kg（经典线性 IgG 本底）。DMPK 初始外推直接拿 30 mg/kg 线性清除率按 BW^0.85 外推人体，排出了 3 / 10 / 30 / 100 / 300 mg 队列和常规第 7/14/28 天采血——但转化医学刚实测出人体靶细胞受体密度（R0）竟是食蟹猴的 2.2 倍且内吞半衰期仅 4 小时！若盲目按线性方案推进，前 3 个队列会在给药后 24 小时内被人体「抗原沉没黑洞」瞬间吞噬清零（第 7 天全员 BLQ！），且最高 300 mg 仍远未摸到 90% 稳态靶点饱和线！",
+    "walkthroughZh": "读信时先核对以下问题。在多剂量 PK 中分开估计线性与饱和清除，检查参数相关性。核对 R0、内化率、中央容积和单位转换，比较高低靶点负荷的暴露差异。",
     "assetProfile": [
       {
         "label": "Asset & Target Profile",
@@ -136,18 +136,18 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：建立跨种属 QSS-TMDD 模型（线性段按 BW^0.85 缩放，非线性段植入人 R0/k_int 与 1×–4× 双向灵敏度包络）：起始按低沉没安全界定标 15 mg，上限预授权至 1,200 mg 并加密前 72h 游离药/RO 采样",
-        "summaryZh": "以跨种属 QSS-TMDD + 双向灵敏度包络实现「下限保安全、上限保饱和、采血抓拐点、低档加速穿黑洞」的教科书级 FIH 顶层设计。",
+        "label": "方案 D：用多剂量数据区分线性和可饱和清除，分别改变人体靶点丰度与内化速率，评估暴露区间并安排早期验证",
+        "summaryZh": "高浓度下饱和的是单位时间清除量，表观非线性清除率随浓度升高而下降。低靶点沉没时，同剂量下游离药暴露可能更高。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "高度契合 ICH S6(R1)、FDA PopPK (2022) 与 ICH M15 机制外推原则；双向包络既满足起始安全性审查，又提前获批高至 1,200 mg 的剂量上限免除中途方案大修。",
-        "scientificCritiqueZh": "精准分离 FcRn 线性本底与受体周转非线性沉没项；前 72 小时加密采血 + 游离药/全血 RO 能在首两队列即反向校准真实人体 R0 与 Vmax，指导后续队列精准跃迁至 ≥90% 饱和平台。",
-        "crossFunctionalImpactZh": "完美化解 DMPK、临床、生物分析与法规全部痛点，净省 6–9 个月方案修正周期并直接奠定 Phase 2 饱和负荷-维持方案基石！"
+        "regulatoryRiskZh": "简化饱和模型不能识别所有靶点合成和内化参数。体重指数与靶点丰度倍数须另作敏感性分析，不能预先认可整个递增范围。",
+        "scientificCritiqueZh": "当浓度远小于 Kss 时，非线性清除近似 Vmax/Kss。按面板参数为 24/2.5=9.6 L/d，加上线性清除后约 9.82 L/d。",
+        "crossFunctionalImpactZh": "将早期游离药、受体占有率及迟发毒性与预测区间比较，再更新剂量范围。"
       }
     ]
   },
   "act3Quantitative": {
     "simulatorType": "tmdd_qss_sink",
-    "simulatorTitleZh": "强 TMDD 单抗非线性清除与抗原沉没（Antigen Sink）QSS 模拟器",
+    "simulatorTitleZh": "线性及饱和清除对浓度轨迹的影响",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 接近零的谷值还能识别倍数吗？",
@@ -225,21 +225,17 @@
         "title": "强 TMDD 单抗准稳态近似（QSS-TMDD）双轨清除微分方程（Mager & Jusko 2001 / Gibiansky 2008）",
         "latex": "\\frac{dC_{\\text{tot}}}{dt} = -\\frac{\\text{CL}_{\\text{lin}}}{V_1} C_{\\text{free}} - \\frac{R_{\\text{tot}} \\cdot k_{\\text{int}} \\cdot C_{\\text{free}}}{K_{ss} + C_{\\text{free}}} - k_{12}C_{\\text{free}} + k_{21}\\frac{A_2}{V_1}, \\qquad K_{ss} = K_D + \\frac{k_{\\text{int}}}{k_{\\text{on}}}",
         "variablesZh": [
-          "\\text{CL}_{\\text{lin}}：FcRn 介导的线性本底清除率（按食蟹猴高剂量饱和段 BW^{0.85} 外推，通常 ~0.20–0.28 L/day）",
-          "V_{\\max} = R_{\\text{tot}} \\cdot k_{\\text{int}} \\cdot V_1 \\cdot \\text{MW}：最大靶点介导沉没清除容量（mg/day），受物种间靶点基线总量 R0 与内吞速率 k_int 共同驱动",
-          "K_{ss}：准稳态解离常数（包含结合解离 KD 与内吞/结合比 k_int/k_on），决定非线性清除半饱和浓度拐点"
+          "药物、靶点和 Kss 需使用一致摩尔浓度，A₂ 为外周室物质的量。"
         ],
-        "interpretationZh": "该核心方程清晰拆解了 SNK-880 的双轨行为：当游离浓度 C_free ≪ K_ss 时，表观总清除率近似为 CL_lin + Vmax/Kss（高达线性本底 10 倍以上，形成低剂量「沉没黑洞」）；当 C_free ≫ K_ss 时，非线性项趋近饱和常数 Vmax，表观清除率迅速收敛回纯线性本底 CL_lin。"
+        "interpretationZh": "Kss 包含内化项。面板的简化清除函数没有显式受体生成与复合物质量平衡。"
       },
       {
         "title": "跨种属 QSS-TMDD 线性与非线性参数解耦外推规则（Dong 2011 / Luu 2012）",
         "latex": "\\text{CL}_{\\text{lin,H}} = \\text{CL}_{\\text{lin,C}}\\left(\\frac{\\text{BW}_H}{\\text{BW}_C}\\right)^{0.85}, \\qquad V_{\\max,H} = V_{\\max,C} \\cdot \\left(\\frac{R_{0,H}}{R_{0,C}}\\right) \\cdot \\left(\\frac{k_{\\text{int},H}}{k_{\\text{int},C}}\\right) \\cdot \\left(\\frac{V_{1,H}}{V_{1,C}}\\right)",
         "variablesZh": [
-          "\\text{BW}_H / \\text{BW}_C：人（70 kg）与食蟹猴（3–5 kg）体重比，线性清除率异速指数 0.85 经大样本回顾证实预测误差最小",
-          "R_{0,H} / R_{0,C}：通过定量流式细胞术（MESF/受体拷贝数）与外周/组织细胞总数实测的人/猴靶点总量比（本案 ≈ 2.2）",
-          "k_{\\text{int},H} / k_{\\text{int},C}：人源与猴源原代靶细胞体外实测的抗体-受体复合物内吞速率比"
+          "R0 为基线靶点浓度，kint 是内化速率，V1 是中央容积。"
         ],
-        "interpretationZh": "线性与非线性项必须彻底解耦外推：线性 FcRn 清除遵循体质量异速规律，而非线性抗原沉没项由物种特异的受体表达量（R0）与周转速率（k_int）主导，绝不可混为一谈！"
+        "interpretationZh": "Vmax 缩放需保证靶点池和结合化学计量可比。0.85 是本例假设，不能固定用于所有抗体。"
       }
     ],
     "codeSnippets": [
@@ -247,12 +243,12 @@
         "language": "NONMEM",
         "title": "强 TMDD 单抗 QSS 近似（含游离药 C_free 与动态总靶点 R_tot）标准 NONMEM 控制流",
         "code": "$PROBLEM FIH TMDD QSS Translational PopPK Model (Cyno to Human)\n$INPUT ID TIME AMT DV MDV WT\n$DATA fih_tmdd.csv IGNORE=@\n$SUBROUTINE ADVAN13 TOL=9\n$MODEL\n  COMP=(CENT)      ; Total drug amount in central compartment (nmol)\n  COMP=(PERIPH)    ; Peripheral drug amount (nmol)\n  COMP=(RTOT)      ; Total membrane receptor concentration (nM)\n\n$PK\n  CL   = THETA(1) * (WT/70)**0.85 * EXP(ETA(1)) ; Linear clearance (L/day)\n  V1   = THETA(2) * (WT/70)**1.0  * EXP(ETA(2)) ; Central volume (L)\n  Q    = THETA(3) * (WT/70)**0.75               ; Intercomp CL (L/day)\n  V2   = THETA(4) * (WT/70)**1.0                ; Peripheral volume (L)\n  KSS  = THETA(5)                               ; Quasi-steady-state constant (nM)\n  KINT = THETA(6)                               ; Complex internalization rate (1/day)\n  KDEG = THETA(7)                               ; Free receptor degradation rate (1/day)\n  R0   = THETA(8) * EXP(ETA(3))                 ; Baseline human receptor pool (nM)\n  KSYN = R0 * KDEG\n  A_0(3) = R0\n\n$DES\n  CTOT  = A(1) / V1\n  RTOT  = A(3)\n  ; Analytical quadratic solution for free drug concentration under QSS\n  CFREE = 0.5 * ((CTOT - RTOT - KSS) + SQRT((CTOT - RTOT - KSS)**2 + 4*KSS*CTOT))\n  RC    = RTOT * CFREE / (KSS + CFREE)          ; Drug-receptor complex (nM)\n  DADT(1) = -(CL/V1)*CFREE*V1 - (Q/V1)*CFREE*V1 + (Q/V2)*A(2) - KINT*RC*V1\n  DADT(2) =  (Q/V1)*CFREE*V1  - (Q/V2)*A(2)\n  DADT(3) =  KSYN - KDEG*(RTOT - RC) - KINT*RC\n\n$ERROR\n  CTOT_OBS = A(1) / V1\n  RTOT_OBS = A(3)\n  CFREE_E  = 0.5 * ((CTOT_OBS - RTOT_OBS - KSS) + SQRT((CTOT_OBS - RTOT_OBS - KSS)**2 + 4*KSS*CTOT_OBS))\n  RO_PCT   = 100 * CFREE_E / (KSS + CFREE_E)    ; Predicted target occupancy (%)\n  IPRED    = CFREE_E * 0.15                     ; Convert nM to ug/mL (MW=150 kDa)\n  Y        = IPRED * (1 + EPS(1)) + EPS(2)",
-        "purposeZh": "工业界标准 NONMEM ADVAN13 QSS-TMDD 代码：通过二次方程解析求解游离药浓度 CFREE，同步追踪动态受体周转 RTOT 与靶点占有率 RO_PCT，可直接用于跨种属外推与 FIH 实测数据实时重估。"
+        "purposeZh": "改变 Vmax 与 Kss 比较低浓度清除和高浓度平台。Kss 兼含内化，不可直接当成 KD。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "SNK-880 强 TMDD 单抗低剂量抗原黑洞（30 mg 谷浓归零）",
-      "targetHintZh": "从 30 mg 逐步递增观察强 TMDD 靶点沉没导致的非线性清除骤降与靶点饱和临界点。",
+      "labelZh": "SNK-880 · 线性及饱和清除对浓度轨迹的影响",
+      "targetHintZh": "改变 Vmax 与 Kss 比较低浓度清除和高浓度平台。Kss 兼含内化，不可直接当成 KD。",
       "params": {
         "dose_mg": 30,
         "clLinear_Lday": 0.22,
@@ -262,25 +258,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "定量药理团队建立跨种属 QSS-TMDD 机制外推模型，将食蟹猴高剂量线性本底（BW^0.85 → CL_lin = 0.24 L/d）与人源实测 2.2 倍高受体沉没池（Vmax ≈ 22 mg/d，并设 1×–4× R0 灵敏度包络）彻底解耦：既按保守小沉没下限将起始剂量安全锚定于 15 mg IV（配合低剂量 1–2 队列加速跃迁避开沉没黑洞），又提前在 IND 方案获批最高至 1,200 mg 的爬坡天花板与前 72 小时加密游离药/全血 RO 采血窗——最终在 FIH 第 3 队列即精准反推出真实人体 Vmax = 19.5 mg/d，一次锁定 600 mg Q2W（谷值 RO > 92%）直推 Phase 2！",
+    "executiveSummaryZh": "当浓度远小于 Kss 时，非线性清除近似 Vmax/Kss。按面板参数为 24/2.5=9.6 L/d，加上线性清除后约 9.82 L/d。高浓度下饱和的是单位时间清除量，表观非线性清除率随浓度升高而下降。低靶点沉没时，同剂量下游离药暴露可能更高。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：食蟹猴多剂量非线性 PK 联合拟合，拆分 CL_lin 与 Cyno Vmax / Kss",
-        "detailZh": "同时拟合食蟹猴 1、5、30 mg/kg 游离药 PK 与外周靶细胞 RO 曲线，精准估计猴线性清除本底（4.2 mL/d/kg）与非线性靶点内吞容量（Vmax,cyno），排除单纯取高剂量或低剂量单点拟合的偏差。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "在多剂量 PK 中分开估计线性与饱和清除，检查参数相关性。",
         "deliverable": "Cynomolgus QSS-TMDD Population PK/RO Model Report"
       },
       {
-        "stepTitle": "第二步：植入人源 R0/k_int 实测比值并运行 1×–4× R0 双向灵敏度包络",
-        "detailZh": "用线性异速指数（CL ~ 0.85、V ~ 1.0）缩放 FcRn 本底，用人/猴定量流式受体密度比（2.2×）与体外内吞率缩放 Vmax；在 1× R0（下限安全校验）与 4× R0（上限饱和校验）包络下确定起始剂量（15 mg）与最高预授权剂量（1,200 mg）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "核对 R0、内化率、中央容积和单位转换，比较高低靶点负荷的暴露差异。",
         "deliverable": "Cross-Species Mechanistic TMDD Translation Package (IND Module 2.7.2)"
       },
       {
-        "stepTitle": "第三步：部署前 72 小时加密采样与「队列驱动在线模型更新（Learn-and-Confirm）」",
-        "detailZh": "在低剂量队列安排给药后 1h、4h、8h、24h、48h、72h 密集采血及全血 RO，每完成一个队列即以贝叶斯先验实时更新人体 R0 与 Kss 后验分布，动态精准微调中高剂量步长直至跨越 90% 持续饱和平台。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "将早期游离药、受体占有率及迟发毒性与预测区间比较，再更新剂量范围。",
         "deliverable": "FIH Adaptive TMDD PK/RO Sampling Schedule & SRC Real-Time Update SOP"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA OCP 与药理毒理审评员在审查强非线性单抗 IND 时，最看重申办方是否诚实量化「人体沉没池不确定性」的双向后果：当沉没池小于预期时起始剂量是否依然安全（Cmax 不越 NOAEL 安全边界），以及当沉没池大于预期时爬坡上限是否足够达到药理饱和——双向灵敏度包络图几乎总能让审评团队当场认可方案区间并免去中途修方案质询。",
+    "fdaNegotiationDynamicsZh": "简化饱和模型不能识别所有靶点合成和内化参数。体重指数与靶点丰度倍数须另作敏感性分析，不能预先认可整个递增范围。",
     "relatedPrecedentIds": [
       "P25-DARATUMUMAB-TMDD-SINK",
       "P31-INFLIXIMAB-VEDOLIZUMAB-IBD"
@@ -318,7 +314,7 @@
     "workplaceTemplate": {
       "title": "Cross-Species QSS-TMDD Scaling & FIH Bidirectional Sensitivity Envelope Memo",
       "templateType": "Pre-IND Modeling & FIH Protocol Justification",
-      "contentEn": "MEMORANDUM — SNK-880 MECHANISTIC TMDD HUMAN PK PROJECTION & FIH DESIGN\n\n1. Decoupled Translation Architecture:\n   - Linear FcRn Backbone: Scaled from saturating cyno PK (30 mg/kg, CL = 4.2 mL/d/kg) via BW^0.85 -> Human CL_lin = 0.24 L/day, V1 = 3.2 L, V2 = 2.6 L.\n   - Nonlinear Sink Term (QSS-TMDD): Scaled from cyno multi-dose fit (1/5/30 mg/kg) adjusted for human/cyno target expression ratio (2.2x) and internalization rate (k_int = 0.17 hr^-1) -> Base Human Vmax = 22 mg/day, Kss = 2.8 ug/mL.\n2. Bidirectional Sensitivity Envelope (1x to 4x Cyno R0):\n   - Lower-Sink Safety Bound (1x R0): Confirms 15 mg IV starting dose yields Cmax ~4.7 ug/mL (>150x safety margin below cyno NOAEL Cmax).\n   - Upper-Sink Saturation Bound (4x R0): Demonstrates >85% Day 14 trough RO may require up to 900–1,200 mg IV; therefore Protocol v1.0 pre-authorizes escalation up to 1,200 mg to prevent mid-trial amendments.\n3. Optimized FIH Execution: 15 -> 45 -> 150 -> 400 -> 800 -> 1,200 mg IV; dense early sampling (0.5, 2, 6, 12, 24, 48, 72h) in lower cohorts; real-time Bayesian QSS-TMDD update after each cohort using free drug + whole-blood RO.",
+      "contentEn": "SNK-880 · Target-mediated clearance review\n\nLow concentrations give an apparent clearance close to linear clearance plus Vmax/Kss. As concentrations rise, elimination through the saturable pathway approaches its maximum rate.\n\nEvaluate target expression and internalization separately. Include low-sink scenarios in the upper exposure bound and check early concentration and occupancy results before refining the range.",
       "usageNotesZh": "用于 Pre-IND 内部决策锁版与 IND Module 2.7.2 提交，清晰展示线性/非线性解耦外推逻辑及上下双向灵敏度护栏。"
     }
   },

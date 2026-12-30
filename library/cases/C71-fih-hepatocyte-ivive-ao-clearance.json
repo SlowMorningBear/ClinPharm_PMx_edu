@@ -2,9 +2,9 @@
   "id": "C71",
   "order": 71,
   "wave": 13,
-  "titleZh": "肝细胞 IVIVE 系统低估与醛氧化酶（AO / 非 CYP）清除陷阱：为何小鼠/大鼠/狗彻底误导人体 PK 预测与 FIH 剂量失败？",
+  "titleZh": "肝细胞 IVIVE 与醛氧化酶清除，如何核查低估风险",
   "titleEn": "Hepatocyte IVIVE Underprediction & Aldehyde Oxidase (AO / Non-CYP) Clearance Trap: Why Rodents and Dogs Catastrophically Mislead Human PK and FIH Dosing",
-  "subtitleZh": "肿瘤氮杂环小分子激酶抑制剂 ONC-715 刚完成大鼠与比格犬毒理、肝微粒体几乎零代谢（预测人 CL 仅 8 L/hr、半衰期 14 小时），却在冲刺 IND 前夕检出含缺电子氮杂环结构——一旦在人体肝胞质中遭遇极高表达的非 CYP 醛氧化酶（AO），人体真实清除率将瞬间暴涨至 65 L/hr 以上，不仅令 FIH 暴露雪崩十倍，还可能像 SGX523 那样在人体独生难溶肾毒代谢物！如何在进临床前识破并拆弹？",
+  "subtitleZh": "暂缓原预测，核查 AO 对代谢和难溶产物的贡献，再按暴露与毒理覆盖结果决定是否保留候选物。胞质蛋白与肝细胞有不同放大因子。若肝细胞已保留 AO，补入完整胞质清除会重复计数。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "FIH PK Failure"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的肿瘤小分子激酶抑制剂 ONC-715 及其 Pre-IND 非 CYP 醛氧化酶（AO）清除陷阱为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的肝细胞 IVIVE 系统低估机制（Wood, Houston & Hallifax, DMD 2017, PMID 28887366）、人醛氧化酶 IVIVE 标定（Zientek et al., DMD 2010, PMID 20444863；Hutzler et al., 2013, PMID 23231678）及 SGX523 因人/猴特异性 AO 代谢生成 2-喹啉酮致急性肾衰竭的真实临床失败案例（Diamond et al., DMD 2010, PMID 20421447）均为已验证真实文献与行业先例。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板的 0.65 是经验增量系数，CLint 乘以 1+2.2×0.65，不能读成实测 fm,AO 或尿液结晶概率。",
   "learningObjectivesZh": [
-    "透彻理解传统肝微粒体（HLM + NADPH）筛选为何完全看不见位于肝胞质（Cytosol）的非 CYP 醛氧化酶（AO），以及人冻存肝细胞常规 IVIVE 为何普遍存在 3–5 倍系统低估（甚至在 AO 底物上高达 10 倍低估）。",
-    "掌握跨种属 AO 活性极端差异（人/猴极高，比格犬彻底缺失 AOX1，大鼠/小鼠显著偏低且品系差异巨大）对多物种异速缩放与 GLP 毒理种属选择的双杀陷阱（参考 SGX523 肾结晶惨案）。",
-    "学会在 Pre-IND 阶段构建「人肝胞质（HLC）+ 雷洛昔芬/肼屈嗪 AO 抑制表型 + 标准探针基准标定（Carbazeran / Zoniporide / O6-BG 回归校正）+ 食蟹猴/人源化肝小鼠验证」防线，精准预警高清除与人独有 MIST 代谢物风险。"
+    "核查由母体消失和产物形成得到的证据能否共同支持 AO 介导。",
+    "对照尿中预期浓度和溶解度范围，核查动物是否形成同一代谢物。",
+    "若快清除或代谢物风险无法排除，分别评估原候选物与结构不同的后备分子。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 11:15 AM EST • Pre-IND DMPK Quality Gate",
     "urgencyTag": "Non-CYP AO Failure Risk",
     "bodyEn": "Leadership,\n\nWe are 6 weeks from filing the ONC-715 IND (oral aza-heterocyclic kinase inhibitor for solid tumors). Standard discovery ADME looked like a dream:\n- Rat CL = 16 mL/min/kg, Beagle Dog CL = 5 mL/min/kg (very low!), and Human Liver Microsomes (+NADPH) showed almost ZERO turnover (CL_int < 5 uL/min/mg).\n- Based on Rat + Dog allometry and naive hepatocyte IVIVE (CL_int,u = 15 uL/min/10^6 cells), our draft Pre-IND briefing book predicts a pristine human CL of 8–10 L/hr, F = 75%, and a projected Phase 2 dose of 100 mg QD.\n\nHOWEVER, because medicinal chemistry blocked CYP sites by inserting an unsubstituted pyrimidine/quinoline ring, our biotransformation specialist ran an opportunistic Human Liver Cytosol (HLC, no NADPH) check yesterday — and ONC-715 vanished with t1/2 = 12 minutes, forming an insoluble C2-oxo lactam metabolite (M1) that was COMPLETELY ABSENT in Beagle Dogs and barely detectable in Rats!\n\nThis has the exact molecular and species signature of an Aldehyde Oxidase (AO) trap (like SGX523, FK3453, and BIBX1382). If we file this IND as-is using Dog as our non-rodent tox species and 8 L/hr for FIH dosing, what happens in patients — and what must we do right now?",
-    "walkthroughZh": "肿瘤新药 ONC-715 距离递交 IND 仅剩 6 周，账面 ADME 数据原本美如画：大鼠清除率低、比格犬清除率更低（仅 5 mL/min/kg），人肝微粒体加 NADPH 几乎纹丝不动，常规肝细胞 IVIVE 与大鼠/犬异速缩放把人体清除率算得低至 8–10 L/hr，预期每天吃 100 mg 就能稳赢！万万没想到，药物化学家为了阻断 CYP 代谢塞进去的缺电子氮杂环，竟成了人体肝胞质中「醛氧化酶（AO）」的绝佳底物！昨天顺手一测不含 NADPH 的人肝胞质（HLC），母药 12 分钟就被啃光，还狂飙出一种难溶的 C2-氧化内酰胺代谢物 M1——而比格犬天生基因敲除没有 AOX1、大鼠活性极低，毒理动物压根没暴露过这种人高发代谢物！这正是历史名案 SGX523 急性肾衰竭与 BIBX1382 临床曝光雪崩的翻版——距 IND 仅剩 6 周，临床药理必须立刻叫停拆弹！",
+    "walkthroughZh": "读信时先核对以下问题。核查由母体消失和产物形成得到的证据能否共同支持 AO 介导。对照尿中预期浓度和溶解度范围，核查动物是否形成同一代谢物。",
     "assetProfile": [
       {
         "label": "Asset & Structural Alert",
@@ -119,12 +119,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：启动 4 周 IND 前 AO 验证包，经雷洛昔芬抑制与临床探针标定真实人体 CL 并核查 M1 尿溶解度及猴覆盖；若确认超快清除或肾结晶风险，果断切换 C2 位封堵后备分子或改用食蟹猴补齐覆盖",
-        "summaryZh": "顶级 Principal DMPK/PMx 救命级专业操盘：① 用选择性 AO 抑制剂（雷洛昔芬 100 nM / 肼屈嗪）在人肝胞质与人肝细胞中确证代谢确由 AO 主导；② 摒弃严重低估的朴素肝细胞 IVIVE，采用 Zientek (2010) 已知 AO 临床探针标定回归（Benchmark Scaling）将 HLC t1/2=12 min 精确转化为真实人体全身清除率（~60–75 L/hr）与口服首过逃逸率（F_H < 25%）；③ 同步核查难溶代谢物 M1 的尿液溶解度与食蟹猴生成量，在烧掉数千万美元临床费前完成「改结构封堵 AO 位点 vs 补齐食蟹猴毒理与 Phase 0 微剂量核验」的科学 Go/No-Go！",
+        "label": "方案 C：暂缓原预测，核查 AO 对代谢和难溶产物的贡献，再按暴露与毒理覆盖结果决定是否保留候选物",
+        "summaryZh": "胞质蛋白与肝细胞有不同放大因子。若肝细胞已保留 AO，补入完整胞质清除会重复计数。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "彻底杜绝 SGX523 式人独有难溶 AO 代谢物急性肾毒灾难与 FDA Clinical Hold，完全契合 FDA MIST 指南与现代非 CYP DMPK 监管审查标准。",
-        "scientificCritiqueZh": "直击肝细胞 IVIVE 系统低估（Wood 2017）与非 CYP 醛氧化酶标定（Zientek 2010; Hutzler 2013）核心机理，用 4 周低成本决定百万级临床命运。",
-        "crossFunctionalImpactZh": "虽然推迟原定激进 IND 节点，却帮公司及时止损避免 18 个月无效爬坡或临床安全事故，以极高资本效率将真正能成药的 C2 阻塞后备分子送上成功快车道！"
+        "regulatoryRiskZh": "SGX523 的物种差异支持核查代谢物风险，不能证明本分子会引起肾结晶。体外标定只能形成预测范围，不能确证人体清除率或真实首过逃逸率。",
+        "scientificCritiqueZh": "人肝胞质半衰期短提示存在胞质代谢。须区分 AO、其他酶及非酶损失，核查代谢物身份与动物覆盖。",
+        "crossFunctionalImpactZh": "若快清除或代谢物风险无法排除，分别评估原候选物与结构不同的后备分子。"
       },
       {
         "id": "OPT_D",
@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "human_pk_ivive_allometry",
-    "simulatorTitleZh": "临床前→人 PK 预测引擎（肝细胞 IVIVE 低估与非 CYP 醛氧化酶 AO 清除陷阱）",
+    "simulatorTitleZh": "人体清除率外推与 AO 假设增量",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · AO 占比会等比例放大清除率吗？",
@@ -226,37 +226,33 @@
     ],
     "formulas": [
       {
-        "title": "肝细胞 IVIVE 与 Well-Stirred 肝脏清除模型（含经验低估校正因子与 AO 非 CYP 分项）",
-        "latex": "\\text{CL}_{\\text{int,liver}} = \\left(\\text{SF}_{\\text{CYP}} \\cdot \\text{CL}_{\\text{int,hep,CYP}} + \\text{SF}_{\\text{AO}} \\cdot \\text{CL}_{\\text{int,cyt,AO}}\\right) \\times \\text{HPGL} \\times W_{\\text{liver}}, \\qquad \\text{CL}_{H} = \\frac{Q_H \\cdot f_{u,b} \\cdot \\text{CL}_{\\text{int,liver}}}{Q_H + f_{u,b} \\cdot \\text{CL}_{\\text{int,liver}}}",
+        "title": "分途径放大后合并肝内在清除",
+        "latex": "CL_{int}=60W_L(10^{-6}c_h H+10^{-3}c_a P s),\\quad CL_H=\\frac{Q_H f_{u,b}CL_{int}}{Q_H+f_{u,b}CL_{int}}",
         "variablesZh": [
-          "\\text{SF}_{\\text{CYP}}, \\text{SF}_{\\text{AO}}：体外-体内经验校正标尺（Wood et al. 2017 揭示常规人肝细胞平均低估 3–4×；Zientek et al. 2010 证实 AO 胞质体系常需 3–6× 探针经验回归标定）",
-          "\\text{HPGL} \\times W_{\\text{liver}}：每克肝细胞数（约 120×10^6 cells/g）与成人肝重（约 1500 g）",
-          "Q_H, f_{u,b}：成人肝血流量（约 87–90 L/hr）与血中游离分数（f_{u,p}/R_{B:P}）；口服首过逃逸率 F_H = 1 - \\text{CL}_H / Q_H"
+          "c_h 为不含 AO 的 µL/min/百万细胞，H 为百万细胞/g。c_a 为 mL/min/mg 胞质蛋白，P 为蛋白 mg/g。肝重 W_L 用 g，s 为标定系数。"
         ],
-        "interpretationZh": "忽视肝胞质非 CYP 醛氧化酶（CL_int,cyt,AO）与经验低估标尺会令 Well-Stirred 模型把高提取率 AO 底物误判为极慢清除药物，导致口服暴露预测误差高达一个数量级。"
+        "interpretationZh": "先把两个途径分别转为 L/h，并核对是否重复计入 AO。血流与游离分数均按全血定义。"
       },
       {
         "title": "Zientek (2010) 已知 AO 临床探针经验标定回归方程（Benchmark Scaling）",
         "latex": "\\log_{10}\\left(\\text{CL}_{\\text{int,in vivo,AO}}\\right) = \\alpha + \\gamma \\cdot \\log_{10}\\left(\\text{CL}_{\\text{int,HLC,u}}\\right), \\qquad F_{\\text{oral}} = F_a \\cdot F_g \\cdot \\left(1 - \\frac{\\text{CL}_H}{Q_H}\\right)",
         "variablesZh": [
-          "\\text{CL}_{\\text{int,HLC,u}}：人肝胞质（HLC，无 NADPH）实测游离固有清除率，同批次平行运行高/中/低 AO 临床探针（Carbazeran / Zoniporide / O6-BG / DACA）建立标定线",
-          "\\alpha, \\gamma：基于同批人肝胞质临床探针拟合的实证回归截距与斜率，用于消除胞质冻存批次失活与非生理体系偏差",
-          "F_{\\text{oral}}：当高 AO 活性驱动 \\text{CL}_H 接近 70 L/hr 时，即使肠道吸收 F_a=1.0，仅肝首过逃逸率 F_H 就暴跌至 0.22，口服暴露雪崩"
+          "回归前固定 CLint 单位、组织来源和体外体系，核查标定范围。"
         ],
-        "interpretationZh": "用同批次人肝胞质临床探针标准曲线做相对标定，是目前跨国药企预测 AO 底物真实人体清除率与首过生物利用度的国际公认金标准。"
+        "interpretationZh": "口服 F 还受肠吸收和肠壁代谢影响。经验回归系数不能跨底物和实验室直接移用。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
         "title": "肝细胞 IVIVE 系统低估与人肝胞质（HLC）醛氧化酶 AO 探针校正预测 Python 脚本",
-        "code": "import math\n\n# ONC-715 Human Clearance: Naive HLM/Hepatocyte IVIVE vs Benchmark-Corrected AO Cytosol Model\nQH_Lhr      = 87.0      # Human hepatic blood flow (L/hr)\nfub         = 0.12      # Unbound fraction in blood (fu_p / R_bp)\nhpgl        = 120e6     # Hepatocytes per gram liver\ncyt_mg_g    = 80.7      # Cytosolic protein per gram liver (mg/g)\nliver_wt_g  = 1500.0    # Human liver weight (g)\n\n# 1. Naive Hepatocyte IVIVE (ignoring AO cytosolic degradation & empirical bias)\nclint_hep_u_uLmin1e6 = 15.0\nclint_naive_Lhr = clint_hep_u_uLmin1e6 * 1e-6 * (hpgl / 1e6) * liver_wt_g * 60.0\ncl_naive = (QH_Lhr * fub * clint_naive_Lhr) / (QH_Lhr + fub * clint_naive_Lhr)\nfh_naive = 1.0 - cl_naive / QH_Lhr\n\n# 2. Human Liver Cytosol (HLC) AO Turnover: t1/2 = 12 min at 0.5 mg/mL cytosolic protein\nt_half_min   = 12.0\nprot_mg_mL   = 0.5\nfu_inc       = 0.85\nclint_hlc_u  = (math.log(2) / t_half_min) / prot_mg_mL / fu_inc  # mL/min/mg cytosolic protein\n# Apply Zientek (2010) empirical AO benchmark scaling factor (~3.5x for HLC batch)\nao_scale_sf  = 3.5\nclint_ao_Lhr = clint_hlc_u * 1e-3 * cyt_mg_g * liver_wt_g * 60.0 * ao_scale_sf\n\nclint_total_Lhr = clint_naive_Lhr + clint_ao_Lhr\ncl_true_ao = (QH_Lhr * fub * clint_total_Lhr) / (QH_Lhr + fub * clint_total_Lhr)\nfh_true_ao = 1.0 - cl_true_ao / QH_Lhr\n\n# Apparent oral clearance (CL/F assuming Fa*Fg = 0.9)\nclf_naive = cl_naive / (0.9 * fh_naive)\nclf_ao    = cl_true_ao / (0.9 * fh_true_ao)\n\nprint(f'Naive IVIVE:   CL_H = {cl_naive:.1f} L/hr | F_H = {fh_naive:.2f} | Oral CL/F = {clf_naive:.1f} L/hr')\nprint(f'AO-Corrected:  CL_H = {cl_true_ao:.1f} L/hr | F_H = {fh_true_ao:.2f} | Oral CL/F = {clf_ao:.1f} L/hr')\nprint(f'Oral Exposure Collapse Factor (Naive / True AO): {clf_ao / clf_naive:.1f}x lower in humans!')",
-        "purposeZh": "定量复现人肝胞质 12 分钟 AO 代谢如何将口服表观清除率（CL/F）暴拉 10 倍以上，直观揭示为何朴素微粒体/肝细胞 IVIVE 会导致 FIH 彻底失算。"
+        "code": "import math\n\n# ONC-715 Human Clearance: Naive HLM/Hepatocyte IVIVE vs Benchmark-Corrected AO Cytosol Model\nQH_Lhr      = 87.0      # Human hepatic blood flow (L/hr)\nfub         = 0.12      # Unbound fraction in blood (fu_p / R_bp)\nhpgl        = 120e6     # Hepatocytes per gram liver\ncyt_mg_g    = 80.7      # Cytosolic protein per gram liver (mg/g)\nliver_wt_g  = 1500.0    # Human liver weight (g)\n\n# 1. Naive Hepatocyte IVIVE (ignoring AO cytosolic degradation & empirical bias)\nclint_hep_u_uLmin1e6 = 15.0\nclint_naive_Lhr = clint_hep_u_uLmin1e6 * 1e-6 * (hpgl / 1e6) * liver_wt_g * 60.0\ncl_naive = (QH_Lhr * fub * clint_naive_Lhr) / (QH_Lhr + fub * clint_naive_Lhr)\nfh_naive = 1.0 - cl_naive / QH_Lhr\n\n# 2. Human Liver Cytosol (HLC) AO Turnover: t1/2 = 12 min at 0.5 mg/mL cytosolic protein\nt_half_min   = 12.0\nprot_mg_mL   = 0.5\nfu_inc       = 0.85\nclint_hlc_u  = (math.log(2) / t_half_min) / prot_mg_mL / fu_inc  # mL/min/mg cytosolic protein\n# Illustrative AO sensitivity factor, not a published calibration\nao_scale_sf  = 3.5\nclint_ao_Lhr = clint_hlc_u * 1e-3 * cyt_mg_g * liver_wt_g * 60.0 * ao_scale_sf\n\nclint_total_Lhr = clint_naive_Lhr + clint_ao_Lhr\ncl_true_ao = (QH_Lhr * fub * clint_total_Lhr) / (QH_Lhr + fub * clint_total_Lhr)\nfh_true_ao = 1.0 - cl_true_ao / QH_Lhr\n\n# Apparent oral clearance (CL/F assuming Fa*Fg = 0.9)\nclf_naive = cl_naive / (0.9 * fh_naive)\nclf_ao    = cl_true_ao / (0.9 * fh_true_ao)\n\nprint(f'Naive IVIVE:   CL_H = {cl_naive:.1f} L/hr | F_H = {fh_naive:.2f} | Oral CL/F = {clf_naive:.1f} L/hr')\nprint(f'AO-Corrected:  CL_H = {cl_true_ao:.1f} L/hr | F_H = {fh_true_ao:.2f} | Oral CL/F = {clf_ao:.1f} L/hr')\nprint(f'Oral Exposure Collapse Factor (AO scenario / baseline CL/F): {clf_ao / clf_naive:.1f}x')",
+        "purposeZh": "面板的 0.65 是经验增量系数，CLint 乘以 1+2.2×0.65，不能读成实测 fm,AO 或尿液结晶概率。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ONC-715 醛氧化酶（AO 占比 0.65）导致常规肝微粒体 IVIVE 严重低估",
-      "targetHintZh": "观察非 CYP 醛氧化酶占比 65% 时真实人清除率相对朴素 IVIVE 的数倍放大。",
+      "labelZh": "ONC-715 · 人体清除率外推与 AO 假设增量",
+      "targetHintZh": "面板的 0.65 是经验增量系数，CLint 乘以 1+2.2×0.65，不能读成实测 fm,AO 或尿液结晶概率。",
       "params": {
         "ratCl": 22,
         "dogCl": 12,
@@ -268,25 +264,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理果断亮起红灯，在距原定 IND 6 周前紧急叫停申报并启动 4 周 AO 拆弹验证包：通过人肝胞质加雷洛昔芬抑制确证 fm_AO > 85%，并借 Zientek 临床探针标定回归证明 ONC-715 人体全身清除率高达 ~68 L/hr、口服首过逃逸率暴跌至 ~22%（口服暴露较原预测雪崩 10 倍），且难溶氧化代谢物 M1 在中性尿液中溶解度极低存在 SGX523 式肾结晶风险。研发委员会据此果断止损，将资源切换至 C2 位氟代封堵的后备分子 ONC-715F（完全阻断 AO 氧化，HLC 半衰期 >240 min），免除一场耗资千万美元的 FIH 惨败与潜在患者肾毒危机。",
+    "executiveSummaryZh": "人肝胞质半衰期短提示存在胞质代谢。须区分 AO、其他酶及非酶损失，核查代谢物身份与动物覆盖。胞质蛋白与肝细胞有不同放大因子。若肝细胞已保留 AO，补入完整胞质清除会重复计数。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：4 周内完成 AO 表型确证与临床探针标定人体 CL 测算",
-        "detailZh": "在混合人肝胞质（HLC，无 NADPH）及新鲜/冻存人肝细胞中联合雷洛昔芬（100 nM，强效 AO 抑制剂）与别嘌呤醇（排除黄嘌呤氧化酶 XO），同批次并行测试 Carbazeran、Zoniporide 等临床 AO 探针，输出精确的人体 CL_H 与口服 F_H 预测。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核查由母体消失和产物形成得到的证据能否共同支持 AO 介导。",
         "deliverable": "Non-CYP Aldehyde Oxidase Phenotyping & Benchmark-Scaled Human CL Report"
       },
       {
-        "stepTitle": "第二步：评估 M1 代谢物尿液溶解度与食蟹猴/人源化肝小鼠跨种属覆盖度",
-        "detailZh": "合成 M1 标准品测定 pH 5.5–7.0 人工尿液平衡溶解度，并在食蟹猴肝胞质及嵌合人源化肝小鼠（PXB/FRG 小鼠）中评估 M1 体内生成占比，核实是否触发 FDA MIST（>10%）与 SGX523 肾结晶风险。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "对照尿中预期浓度和溶解度范围，核查动物是否形成同一代谢物。",
         "deliverable": "M1 Solubility, Cross-Species Coverage & MIST Risk Assessment Memo"
       },
       {
-        "stepTitle": "第三步：向管线治理委员会呈递定量 Go/No-Go，果断切换 C2 位封堵后备分子",
-        "detailZh": "以 10 倍暴露雪崩、>100% 人群 AO 表达变异与 M1 肾毒隐患说服研发高层，快速启用 C2 位阻断的氟代/甲基后备分子（零 AO 代谢、大鼠/犬/人代谢谱一致），仅延后 5 个月即重启高成功概率 IND。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "若快清除或代谢物风险无法排除，分别评估原候选物与结构不同的后备分子。",
         "deliverable": "Portfolio Governance Go/No-Go Decision & Backup Candidate Transition Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "自 SGX523 在 Phase 1 爆发人特异性 AO 氧化代谢物急性肾损伤后，FDA 药理毒理与临床药理审评员对含缺电子氮杂环（嘧啶、喹啉、酞嗪、嘌呤等）的肿瘤小分子高度敏感。若申办方仅提交大鼠/比格犬 GLP 毒理却未呈递人肝胞质 AO 筛查与跨种属代谢谱比对，FDA 审评必然发补追问比格犬（AOX1 缺失种属）作为非啮齿类毒理种属的合理性。",
+    "fdaNegotiationDynamicsZh": "SGX523 的物种差异支持核查代谢物风险，不能证明本分子会引起肾结晶。体外标定只能形成预测范围，不能确证人体清除率或真实首过逃逸率。",
     "relatedPrecedentIds": [
       "P53-FIALURIDINE-SPECIES-TOX",
       "P01-SOTORASIB"
@@ -325,7 +321,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND Non-CYP Aldehyde Oxidase (AO) Risk Gate & Go/No-Go Decision Memo",
       "templateType": "Pre-IND DMPK Risk Escalation Memo",
-      "contentEn": "DECISION MEMORANDUM — ONC-715 ALDEHYDE OXIDASE (AO) CLEARANCE & M1 METABOLITE GATE\n\n1. Triggering Finding:\n   - Structural alert (unsubstituted aza-heterocycle) confirmed by rapid Human Liver Cytosol (HLC, no NADPH) depletion (t1/2 = 12 min; inhibited >90% by 100 nM raloxifene), forming poorly soluble oxo-metabolite M1.\n   - Beagle dog (AOX1-null) shows zero M1 formation; standard HLM (+NADPH) completely missed this cytosolic pathway.\n\n2. Quantitative Human PK Re-Projection (Zientek 2010 Benchmark Scaling):\n   - Naive HLM/Hepatocyte Prediction: CL_H = 8.5 L/hr, F_H = 0.90, Oral CL/F = 10.5 L/hr.\n   - AO Benchmark-Corrected Prediction: CL_H = 68 L/hr, F_H = 0.22, Oral CL/F = 340 L/hr (~30x higher oral CL/F; projected clinical dose >1,500 mg BID with >100% PK CV%).\n\n3. Recommended Portfolio Action (4-Week Gate):\n   - Pause ONC-715 IND submission; complete M1 urinary solubility (pH 5.5–7.0) and cyno/humanized-liver mouse MetID.\n   - Prioritize transition to C2-fluoro-blocked backup (ONC-715F: HLC t1/2 > 240 min, zero AO liability, conserved rat/dog/human CYP profile).",
+      "contentEn": "ONC-715 · Review of the AO pathway\n\nRapid turnover in human liver cytosol warrants further investigation. An apparent AO contribution may already be represented in the hepatocyte estimate.\n\nCheck the identity and solubility of M1, its exposure in the toxicology species and the uncertainty of the scaling factors. Keep a separate evidence package for the backup compound.",
       "usageNotesZh": "用于 Candidate Selection 与 Pre-IND 质量门控（Quality Gate）向研发管线治理委员会汇报非 CYP 清除风险并支撑果断换代止损。"
     }
   },
@@ -595,7 +591,8 @@
       "publisher": "Drug Metabolism and Disposition",
       "year": 2017,
       "identifier": "PMID 28887366",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28887366/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28887366/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C71-2",

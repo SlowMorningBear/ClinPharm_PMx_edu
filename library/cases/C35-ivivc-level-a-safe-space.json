@@ -29,9 +29,9 @@
     "Extended Release"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的 CNS 一日一次口服缓释（ER）片剂 NEU-520 及其上市后转厂/HPMC 辅料变更遭遇 f2 = 43 失利的场景为综合美国药企 SUPAC-MR 与 FDA ONDP/DB 生物药剂学审评实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 1997 年 9 月 IVIVC 终稿指南（内部平均 %PE ≤ 10%、单处方 ≤ 15%、外部验证 ≤ 10%）与 SUPAC-MR 终稿指南（Level 1/2/3 与 f2 ≥ 50）及 FDA 2020 PBBM 指南均为真实监管规范。",
+  "scenarioDisclaimerZh": "本案例中的 CNS 一日一次口服缓释（ER）片剂 NEU-520 及其上市后转厂/HPMC 辅料变更遭遇 f2 = 43 失利的场景为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握 FDA 1997 IVIVC 终稿指南的核心建模与验证门槛：为何必须用快、中、慢三档具区分力缓释处方建模，且须满足内部平均 %PE ≤ 10%（单处方 ≤ 15%）及必要时外部验证 %PE ≤ 10%。",
+    "比较不同释放速率的制剂，检验 Level A IVIVC 的内部与外部预测能力，说明数据范围与拟议变更是否一致。",
     "理解 SUPAC-MR（1997）Level 1/2/3 变更分级与相似因子 f2 ≥ 50 的局限性——为何“过度区分溶出介质”可能导致体外 f2 跌破 50 却在体内完全生物等效。",
     "学会联合 CMC 生物药剂学构建临床相关溶出度标准（CRDS）与 PBBM 溶出安全空间（Dissolution Safe Space），借此争取 SUPAC-MR Level 3 变更的体内 BE 豁免并放宽商业放行质控窄限。"
   ],
@@ -226,7 +226,7 @@
           "F_{\\text{abs}}(t) = f\\big(F_{\\text{diss}}(\\alpha_1 + \\alpha_2 t)\\big)：经时间标度（Time-Scaling）映射后的体内累积吸收分数",
           "\\text{FDA 1997 验证红线}：内部验证平均 \\%PE \\le 10\\% 且各处方 \\%PE \\le 15\\%（Cmax 与 AUC 均须达标）；外部验证 \\%PE \\le 10\\%"
         ],
-        "interpretationZh": "一旦建立并验证满足 ≤10%/15% 预测误差的 Level A IVIVC，任何工艺或场地变更批次只需测出体外溶出曲线，通过卷积积分即可直接预测其人体完整血药曲线与虚拟 BE 90% CI，从而合法替代人体 BE 试验。"
+        "interpretationZh": "Level A IVIVC 的预测误差用于评价可预测性。超出所验证的释放机制、制剂或溶出范围时，不能仅凭体外曲线确认生物等效或免除人体研究。"
       }
     ],
     "codeSnippets": [
@@ -250,7 +250,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "溶出相似因子 f2 跌破 50 并不意味着商业化变更判了死刑。依托早年留存的速释（IR）及快、中、慢三档缓释交叉 PK 档案，临床药理与生物药剂学团队迅速建成经内部（≤10%/15%）与独立外部批（≤10%）双重验证的 Level A IVIVC 及 PBBM 溶出安全空间，在 30 天内不仅免除了昂贵的 SUPAC-MR Level 3 人体 BE 试验、避免商业断货，还顺势将质控溶出标准升级为宽裕的临床相关标准（CRDS）。",
+    "executiveSummaryZh": "先检查溶出条件、输入函数、参比消除和预测误差，再按拟议变更与已验证范围判断能否申请豁免。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 复现区分力溶出数据并建立 Level A 卷积 IVIVC 模型",
@@ -589,7 +589,7 @@
       "designSummaryZh": "混合型定量生物药剂学验证研究（无需新增人体给药）：以历史 Phase 1 4 周期交叉个体 PK（N=24：IR 溶液 + 快/中/慢三档 ER）建模拟合，以独立商业放大历史批交叉数据（N=24）作盲态外部验证，并辅以新旧商业批 4 梯度乙醇（0–40%）与 USP III 往复筒对比实验。",
       "cohortsAndSampleSizeZh": "建模内部集 N=24（4 臂共 96 人次密集 PK 曲线）；独立外部验证集 N=24；体外溶出与 AIDD 每批次各测 n=12 片确保均值与离散度统计学代表性；虚拟 BE 仿真 10 次 × N=36 交叉群体。",
       "pkSamplingAndBioanalysisZh": "复用经历史 QA 核验的历史密集血浆浓度（0–48h 16 点，LC-MS/MS）；新补测的体外溶出按 USP II（50 rpm，pH 1.2/4.5/6.8 及 FeSSIF）、0–40% 乙醇 AIDD（0–2h 每 15 min）及 USP III（20 dpm）经验证 HPLC 测定。",
-      "goNoGoCriteriaZh": "法定豁免达标门槛：1）内部平均绝对 %PE ≤10% 且单档 ≤15%；2）独立外部批 %PE ≤10%；3）新厂商业批相对原批预测 Cmax/AUC 差异 <10% 且虚拟 BE 10/10 全部落入 80%–125%；4）40% 乙醇 AIDD f2 ≥60 无剂量倾泻。",
+      "goNoGoCriteriaZh": "本案拟议评价标准，需逐项论证，不能据此保证豁免：1）内部平均绝对 %PE ≤10% 且单档 ≤15%；2）独立外部批 Cmax 与 AUC 的绝对预测误差各 ≤10%；3）新厂商业批相对原批预测 Cmax/AUC 差异 <10% 且虚拟 BE 10/10 全部落入 80%–125%；4）40% 乙醇 f2 ≥60 为内部筛查目标，另检查各乙醇浓度下早期绝对释放量和个别单位异常，避免仅凭 f2 判定无剂量倾泻。",
       "timelineAndCostImpactZh": "30 天内完整交付 FDA PAS IR 答复卷宗，体外补测与建模总成本约 18 万美元；直接豁免耗资 180 万美元、历时 9 个月的空腹+餐后人体 BE 试验，并成功挽救 1.8 亿美元商业断货损失。"
     }
   }

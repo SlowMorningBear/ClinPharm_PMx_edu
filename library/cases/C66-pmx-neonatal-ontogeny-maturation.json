@@ -2,9 +2,9 @@
   "id": "C66",
   "order": 66,
   "wave": 12,
-  "titleZh": "新生儿与早产儿发育成熟度（Rhodin GFR & CYP3A4 Ontogeny）PopPK/PBPK 精准定标与 FDA 标签分层",
+  "titleZh": "新生儿清除率外推：区分体重、成熟度与药物清除途径",
   "titleEn": "Neonatal & Preterm Developmental Maturation (Rhodin GFR & CYP3A4 Ontogeny) PopPK/PBPK Dosing & FDA Label Stratification",
-  "subtitleZh": "2 岁以下尤其是胎龄 28–34 周早产儿绝不是「缩小版成人」——若套用朴素体重异速缩放（WT^0.75）推导首次新生儿剂量，将严重高估清除率 3 倍以上引发蓄积中毒！如何基于 Rhodin 2009 肾脏成熟度、Salem 2014 肝酶本体论与 FDA 2022 新生儿指南制定精准分层标签？",
+  "subtitleZh": "比较仅按体重缩放和加入成熟度后的清除率。评估年龄定义、肾功能与采血限制对外推可信度的影响。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -29,11 +29,11 @@
     "Scavenged Sampling"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的广谱静脉抗革兰阴性菌新药 NEO-660 新生儿败血症 PREA/iPSP 临床开发情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Rhodin et al. 2009 人类肾脏成熟度模型（Pediatr Nephrol, PMID 18846389）、Anderson & Holford 2008 大小与成熟度机制模型（PMID 17914927）、Salem et al. 2014 CYP3A4 本体论函数（PMID 24671884）、FDA 2022 新生儿临床药理最终指南及 Merrem IV（美罗培南 NDA 050706，PMID 21829139/22955430）四分层新生儿标签均为已验证真实文献与官方批准先例。",
+  "scenarioDisclaimerZh": "本案例中的广谱静脉抗革兰阴性菌新药 NEO-660 新生儿败血症 PREA/iPSP 临床开发情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "彻底破除「用 (WT/70)^0.75 异速缩放就能外推全部儿科人群」的致命误区，定量掌握 2 岁以下新生儿/婴幼儿器官发育成熟度（Maturation / Ontogeny）与体格缩放（Allometry）的乘积耦合原理。",
-    "熟练应用 Rhodin et al. (2009) 肾小球滤过成熟度 Sigmoid Hill 方程（TM50 = 47.7 周 PMA，Hill = 3.40）及 CYP3A4/UGT 肝酶本体论函数，精准预测早产儿与足月儿清除率并转化为床旁可执行的 GA × PNA 分层给药表。",
-    "掌握 FDA 2022 新生儿指南下的超微量血浆（10–30 µL）生物分析校验、残余血机会采样（Opportunistic / Scavenged Sampling）及 D-Optimal 稀疏采样跨团队协作。"
+    "以月经后年龄 PMA（胎龄加出生后年龄，统一为周）描述肾脏成熟度。根据药物消除途径确定肾脏和肝脏贡献，比较实测预测误差。",
+    "Rhodin 的 47.7 周和 Hill 系数 3.40 描述按体重标准化的 GFR。药物总清除率还取决于非滤过和非肾途径，高估倍数不能视为中毒概率。",
+    "肝脏成熟度是示例函数。样本数、血量和复核时点取决于人群、伦理与分析灵敏度，单个文献或模型不能确定新生儿剂量。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -111,12 +111,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：构建 Rhodin GFR + CYP3A4 成熟度 PopPK/PBPK 推导 GA×PNA 四分层给药表，同步切 25 µL 超微 3 点稀疏/残余血采样并设 N=12 中期校验",
-        "summaryZh": "教科书级 FDA 2022 新生儿指南整改方案：① 严格引入 Rhodin 2009（TM50=47.7 周 PMA, Hill=3.40）与 Salem 2014 CYP3A4 本体论函数，彻底消除 3.0–4.5× 早产清除率高估；② 通过虚拟新生儿群体仿真把连续模型坍缩为 NICU 护士零失误的 GA×PNA 四分层给药表；③ 联合生物分析将单点全血量压至 60 µL，配合 2–3 点 D-Optimal 稀疏采样 + 临床常规检验残余血机会采样，将每名早产儿总采血量从 3.5 mL 锐减至 <0.25 mL，附带 N=12 中期 PopPK 确认机制一举通关 FDA！",
+        "label": "方案 B：分解清除途径，用成熟度先验设计低负担采样并在目标人群校验",
+        "summaryZh": "以月经后年龄 PMA（胎龄加出生后年龄，统一为周）描述肾脏成熟度。根据药物消除途径确定肾脏和肝脏贡献，比较实测预测误差。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2022 新生儿临床药理最终指南及 Merrem（NDA 050706）官方获批先例，一次性消除临床暂停风险并获 IRB 绿色通道。",
-        "scientificCritiqueZh": "同时解决「发育成熟度定量建模」「床旁可操作分层表」「超微血量伦理红线」与「早期实测校验闭环」四大核心难题。",
-        "crossFunctionalImpactZh": "NICU 医生、生物分析、临床运营与 FDA 儿科审评全票点赞，加速 PREA 儿科独占期（Pediatric Exclusivity）落地！"
+        "regulatoryRiskZh": "肝脏成熟度是示例函数。样本数、血量和复核时点取决于人群、伦理与分析灵敏度，单个文献或模型不能确定新生儿剂量。",
+        "scientificCritiqueZh": "Rhodin 的 47.7 周和 Hill 系数 3.40 描述按体重标准化的 GFR。药物总清除率还取决于非滤过和非肾途径，高估倍数不能视为中毒概率。",
+        "crossFunctionalImpactZh": "按年龄层检查暴露预测、器官功能与安全性，报告缺失和外推风险。需要临床数据方可讨论实际用药。"
       },
       {
         "id": "OPT_C",
@@ -222,15 +222,16 @@
           "TM_{50} = 47.7\\text{ wk}：肾小球滤过达到成人成熟水平 50% 时的受精后龄（95% CI: 45.1–50.5 周）",
           "\\gamma = 3.40：Hill 陡度系数（95% CI: 3.03–3.80），刻画足月出生前后 GFR 的急剧跃升"
         ],
-        "interpretationZh": "该核心方程直接定量驱动本案例的关键临床药理与监管决策：Rhodin et al. (2009) 人类肾脏 GFR 发育成熟度与异速缩放耦合方程（详见交互模拟器实时验证）。"
+        "interpretationZh": "Rhodin 的 47.7 周和 Hill 系数 3.40 描述按体重标准化的 GFR。药物总清除率还取决于非滤过和非肾途径，高估倍数不能视为中毒概率。"
       },
       {
-        "title": "朴素异速缩放暴露过量风险倍率（Naive Allometry Over-prediction Fold）",
-        "latex": "\\frac{CL_{\\text{naive}}}{CL_{\\text{ontogeny}}} = \\frac{\\text{AUC}_{\\text{actual}}}{\\text{AUC}_{\\text{naive-predicted}}} = \\frac{1}{F_{\\text{mat,combined}}(\\text{PMA})}",
+        "title": "同一给药输入下的两种模型预测比",
+        "latex": "\\frac{CL_{\\text{naive}}}{CL_{\\text{ontogeny}}} = \\frac{\\text{AUC}_{\\text{ontogeny}}}{\\text{AUC}_{\\text{naive-predicted}}} = \\frac{1}{F_{\\text{mat,combined}}(\\text{PMA})}",
         "variablesZh": [
-          "F_{\\text{mat,combined}}：综合器官成熟度因子（在 30 周早产儿仅约 0.20–0.28，意味着忽略成熟度将导致 3.5–5.0× 过量！）"
+          "F 为两条途径成熟度的加权平均。此处假设线性清除和相同给药输入。",
+          "按日总量除以清除率得到模型的稳态日暴露，成人参照是另一分母。"
         ],
-        "interpretationZh": "该核心方程直接定量驱动本案例的关键临床药理与监管决策：朴素异速缩放暴露过量风险倍率（Naive Allometry Over-prediction Fold）（详见交互模拟器实时验证）。"
+        "interpretationZh": "预设综合成熟度约 19.7%，倒数约 5.08。与成人参照比较的暴露倍数为 2.63，两个分母不能互换。"
       }
     ],
     "codeSnippets": [
@@ -238,12 +239,12 @@
         "language": "NONMEM",
         "title": "新生儿 PopPK Rhodin 肾脏成熟度 + 异速缩放标准控制流（$PK 模块）",
         "code": "$PROBLEM NEO-660 Neonatal PopPK with Rhodin (2009) Maturation Function\n$INPUT ID TIME AMT RATE DV MDV WT PMA PNA GA SCR\n$DATA neonate_pk.csv IGNORE=@\n$SUBROUTINE ADVAN1 TRANS2\n\n$PK\n  ; Allometric size scaling standardized to 70 kg mature adult\n  FSIZE_CL = (WT / 70.0)**0.75\n  FSIZE_V  = (WT / 70.0)**1.0\n\n  ; Rhodin et al. (2009) Renal GFR Maturation (TM50=47.7 wk, Hill=3.40)\n  TM50 = THETA(3)\n  HILL = THETA(4)\n  FMAT_REN = (PMA**HILL) / (TM50**HILL + PMA**HILL)\n\n  ; Hepatic CYP3A4 ontogeny approximation (15% non-renal fraction)\n  PMA_EFF  = PMA - 24.0\n  IF (PMA_EFF.LT.0.5) PMA_EFF = 0.5\n  FMAT_HEP = 0.08 + 0.92 * (PMA_EFF**2.6) / (20.5**2.6 + PMA_EFF**2.6)\n  FMAT_ALL = 0.85 * FMAT_REN + 0.15 * FMAT_HEP\n\n  TVCL = THETA(1) * FSIZE_CL * FMAT_ALL\n  TVV  = THETA(2) * FSIZE_V\n  CL   = TVCL * EXP(ETA(1))\n  V    = TVV  * EXP(ETA(2))\n  S1   = V\n\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)\n\n$THETA\n  (0, 6.0)      ; Adult 70 kg CL (L/hr)\n  (0, 22.0)     ; Adult 70 kg V (L)\n  47.7 FIX      ; Rhodin TM50 (weeks PMA)\n  3.40 FIX      ; Rhodin Hill coefficient\n\n$OMEGA 0.09 0.06\n$SIGMA 0.0225 0.04\n$ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5",
-        "purposeZh": "遵循 Anderson & Holford (2008) 与 Rhodin et al. (2009) 机制化参数设定，固定理论异速指数 0.75/1.0 并嵌套 PMA Sigmoid 成熟度函数。"
+        "purposeZh": "NONMEM 结构练习，固定肾清除贡献为 85%。肝成熟度是教学近似，不等同于文献中的完整模型。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "NEO-660 32 周早产儿（1.6 kg）Rhodin 发育成熟度防 >3.5× 过量中毒",
-      "targetHintZh": "对比 32 周早产儿与 92 周婴儿，观察朴素 WT^0.75 高估清除率 3.5×+ 引发的高暴露风险。",
+      "labelZh": "NEO-660 的体重与成熟度示例，PMA 32 周、体重 1.6 kg",
+      "targetHintZh": "核对两种清除率估计的比值，并与相对于成人参照的暴露倍数区分。",
       "params": {
         "pmaWk": 32,
         "weightKg": 1.6,
@@ -254,25 +255,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "NEO-660 团队将 Rhodin 2009 肾脏成熟度与 Salem 2014 CYP3A4 本体论函数写入新生儿 PopPK/PBPK 框架，推导并验证了 4 格 GA × PNA 简洁床旁给药表，同时借助 25 µL 超微 LC-MS/MS 与 3 点稀疏/残余血机会采样将早产儿总采血量压至 <0.25 mL，仅用 3 周即解除 FDA 暂停预警并顺利推进 PREA 新生儿关键研究。",
+    "executiveSummaryZh": "以月经后年龄 PMA（胎龄加出生后年龄，统一为周）描述肾脏成熟度。根据药物消除途径确定肾脏和肝脏贡献，比较实测预测误差。Rhodin 的 47.7 周和 Hill 系数 3.40 描述按体重标准化的 GFR。药物总清除率还取决于非滤过和非肾途径，高估倍数不能视为中毒概率。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：基于成人 PopPK + Rhodin/Salem Ontogeny 构建先验新生儿模型",
-        "detailZh": "联合质量平衡（85% 肾 / 15% CYP3A4）与先验成熟度函数，模拟 10,000 例 PMA 26–52 周虚拟新生儿并收敛出与 Merrem 对标的 4 分层 GA×PNA 方案（早产早期 10 mg/kg Q12H 起步，足月后期渐进至 15 mg/kg Q8H）。",
+        "stepTitle": "1. 核对年龄和单位",
+        "detailZh": "明确胎龄、出生后日龄、月经后周龄和实测体重，按消除机制列出需要验证的假设。",
         "deliverable": "Neonatal Ontogeny PopPK/PBPK Dose-Selection Report"
       },
       {
-        "stepTitle": "第二步：超微血浆分析校验 + D-Optimal 稀疏与残余血机会采样",
-        "detailZh": "生物分析在 5 周内完成 25 µL 微量血浆 LC-MS/MS 验证（含全血冷藏稳定性）；PMx 与 NICU 敲定每例仅采 2–3 点关键时间窗外加临床常规检查剩余血浆，零增加额外静脉穿刺。",
+        "stepTitle": "2. 控制采样负担",
+        "detailZh": "评估微量检测、残余血的采样时刻、可用体积与偏倚，在伦理允许的范围内检验参数精度。",
         "deliverable": "Micro-Volume Bioanalytical Validation & Scavenged PK Manual"
       },
       {
-        "stepTitle": "第三步：前 12 例中期 PopPK 贝叶斯更新与正式申报标签",
-        "detailZh": "完成首批 12 例新生儿（涵盖 GA<32 周与 >=32 周）入组后立刻用实测微采 PK 校正先验 CL/V 估计，确认各亚层 AUC24 90% 区间精准落入成人窗，最终写入 USPI Section 2.2。",
+        "stepTitle": "3. 独立验证",
+        "detailZh": "按年龄层检查暴露预测、器官功能与安全性，报告缺失和外推风险。需要临床数据方可讨论实际用药。",
         "deliverable": "Interim Neonatal PopPK Confirmation & sNDA USPI Section 2.2 Table"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA CDER 儿科与临床药理审评高度赞赏「先验机制成熟度定标 + 超微机会采样 + 早期中期 PK 确认」的闭环策略。尤其是把连续 PMA 方程转化为 3–4 格零误差 NICU 分层表并附带虚拟群体暴露覆盖图（展示每个格子第 5–95 百分位均远离毒性上限），是拿下 FDA 新生儿批准与 6 个月儿科独占期的最快通途。",
+    "fdaNegotiationDynamicsZh": "肝脏成熟度是示例函数。样本数、血量和复核时点取决于人群、伦理与分析灵敏度，单个文献或模型不能确定新生儿剂量。",
     "relatedPrecedentIds": [
       "P49-MERREM-NEONATAL-MATURATION",
       "P09-DUPILUMAB-PEDIATRIC"
@@ -287,31 +288,31 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "说服儿科总监接受基于 PMA/GA/PNA 的分层给药表而非统一剂量",
-        "whatToSayEn": "We translated the continuous Rhodin GFR maturation equation into a simple 4-cell GA-by-PNA dosing table modeled directly on the FDA-approved Meropenem label — zero bedside math for NICU nurses, while cutting preterm overdose risk from 3.8-fold down to exact adult exposure parity.",
-        "whyItWorksZh": "直接对标 NICU 医生天天在用的美罗培南四格表，消除一切床旁操作复杂度担忧。",
-        "pitfallToAvoidZh": "不要把带有 TM50=47.7、Hill=3.40 的连续数学公式直接当成临床医嘱抛给医生。"
+        "objectiveZh": "核对年龄和单位",
+        "whatToSayEn": "Distinguish renal maturation from whole-drug clearance.",
+        "whyItWorksZh": "明确胎龄、出生后日龄、月经后周龄和实测体重，按消除机制列出需要验证的假设。",
+        "pitfallToAvoidZh": "肝脏成熟度是示例函数。样本数、血量和复核时点取决于人群、伦理与分析灵敏度，单个文献或模型不能确定新生儿剂量。"
       },
       {
         "group": "Bioanalytical",
-        "objectiveZh": "协调 25 µL 超微血浆分析校验与残余血稳定性实验",
-        "whatToSayEn": "A 1.2 kg preterm infant only has ~95 mL of total blood volume. By downsizing our LC-MS/MS aliquot from 150 µL to 25 µL and validating 48-hour refrigerated residual-sample stability, we slash total blood draw per neonate from 3.5 mL to under 0.25 mL and eliminate IRB pushback.",
-        "whyItWorksZh": "用清晰的婴儿总血容量数据赋予生物分析验证强烈的临床伦理使命感。",
-        "pitfallToAvoidZh": "千万别忽略机会残余血采样中医院普通采血管与试验指定抗凝剂（如 EDTA vs 肝素锂）的基质效应交叉验证！"
+        "objectiveZh": "控制采样负担",
+        "whatToSayEn": "Confirm sample timing and assay feasibility before relying on residual specimens.",
+        "whyItWorksZh": "评估微量检测、残余血的采样时刻、可用体积与偏倚，在伦理允许的范围内检验参数精度。",
+        "pitfallToAvoidZh": "Rhodin 的 47.7 周和 Hill 系数 3.40 描述按体重标准化的 GFR。药物总清除率还取决于非滤过和非肾途径，高估倍数不能视为中毒概率。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "高效回复 FDA 临床暂停预警，确保新生儿入组按期获放行",
-        "whatToSayEn": "Our response package directly resolves both FDA comments: we replace naive allometry with Rhodin/Salem maturation-guided GA×PNA dosing supported by 10,000-subject virtual neonate simulations, cut total blood draw >90% via 25 µL micro-volume scavenged sampling, and add an N=12 interim PopPK safety gate.",
-        "whyItWorksZh": "逐条精准回扣 FDA 2022 新生儿指南全部审评检查项，无懈可击。",
-        "pitfallToAvoidZh": "切忌只改剂量不改采血血量，或未明确给出 N=12 中期 PopPK 剂量微调触发规则。"
+        "objectiveZh": "独立验证",
+        "whatToSayEn": "Compare predictions with observations across age strata and report gaps.",
+        "whyItWorksZh": "按年龄层检查暴露预测、器官功能与安全性，报告缺失和外推风险。需要临床数据方可讨论实际用药。",
+        "pitfallToAvoidZh": "以月经后年龄 PMA（胎龄加出生后年龄，统一为周）描述肾脏成熟度。根据药物消除途径确定肾脏和肝脏贡献，比较实测预测误差。"
       }
     ],
     "workplaceTemplate": {
       "title": "FDA Neonatal Protocol Revision & GA×PNA Maturation Dosing Response Summary",
       "templateType": "FDA IND Clinical Hold Response",
-      "contentEn": "NEO-660 NEONATAL CLINICAL PHARMACOLOGY REVISION SUMMARY\n\n1. Mechanistic Maturation Scaling: Adult PopPK (CL = 6.0 L/hr/70 kg; 85% renal, 15% CYP3A4) scaled via (WT/70)^0.75 combined with Rhodin et al. (2009) renal GFR maturation (TM50 = 47.7 wk PMA, Hill = 3.40) and Salem et al. (2014) CYP3A4 ontogeny.\n2. Bedside Stratified Regimen (Targeting Adult AUC24 = 525 mg*hr/L, 0.80-1.25x window):\n   - GA <32 wk, PNA <14 d: 10 mg/kg IV Q12H\n   - GA <32 wk, PNA >=14 d OR GA >=32 wk, PNA <14 d: 12 mg/kg IV Q8H\n   - GA >=32 wk, PNA >=14 d: 15 mg/kg IV Q8H\n3. Ethical Micro-Sampling: Validated 25 uL plasma LC-MS/MS assay; max 3 sparse/scavenged samples (<0.25 mL total whole blood per neonate, <0.3% total blood volume).\n4. Interim Safety Gate: PopPK exposure verification after initial N = 12 neonates across strata prior to full cohort expansion.",
-      "usageNotesZh": "用于回复 FDA 儿科/新生儿 IND 审评质询及同步提交多中心 NICU 伦理委员会（IRB）。"
+      "contentEn": "Subject: Distinguish renal maturation from whole-drug clearance\n\nDistinguish renal maturation from whole-drug clearance.\n\nConfirm sample timing and assay feasibility before relying on residual specimens.\n\nCompare predictions with observations across age strata and report gaps.\n\nPlease document which results are assumed, which are estimated and which require independent data.",
+      "usageNotesZh": "肝脏成熟度是示例函数。样本数、血量和复核时点取决于人群、伦理与分析灵敏度，单个文献或模型不能确定新生儿剂量。"
     }
   },
   "programDossier": {
@@ -562,11 +563,11 @@
     "studyDesignBlueprint": {
       "studyTitle": "NEO-660-PED1: Open-Label, Multi-Center Maturation-Guided PK, Safety, and Tolerability Study in Preterm and Term Neonates (<90 Days)",
       "provenanceTag": "TEACHING_ADAPTATION",
-      "objectiveZh": "在 PMA 26–52 周新生儿与低龄婴儿中验证 Rhodin/CYP3A4 成熟度指导的 GA×PNA 分层给药方案，确认稳态暴露匹配成人目标并评估安全性。",
+      "objectiveZh": "以月经后年龄 PMA（胎龄加出生后年龄，统一为周）描述肾脏成熟度。根据药物消除途径确定肾脏和肝脏贡献，比较实测预测误差。",
       "designSummaryZh": "多中心、开放标签、分 3 个胎龄/日龄分层队列入组，采用基于先验发育成熟度推导的分层给药表，并在前 12 例完成后执行中期 PopPK 确认。",
       "cohortsAndSampleSizeZh": "计划入组 N = 48 例新生儿（队列 1：GA <32 周、PNA <14 天 16 例；队列 2：GA <32 周、PNA ≥14 天或 GA ≥32 周、PNA <14 天 16 例；队列 3：GA ≥32 周、PNA ≥14 天 16 例）。",
       "pkSamplingAndBioanalysisZh": "采用经验证的 25 µL 超微血浆 LC-MS/MS 方法；每例采集 3 点 D-Optimal 计划微采（输注结束、4h、给药前谷值，总全血 <0.20 mL）并允许收集临床检验残余血机会样本。",
-      "goNoGoCriteriaZh": "各分层几何均值 AUC24 落入成人目标（525 mg·hr/L）的 0.80–1.25× 区间，>90% 虚拟新生儿 %fT>MIC 达标，且无与高暴露相关的 CNS/肾脏 SAE。",
+      "goNoGoCriteriaZh": "按年龄层检查暴露预测、器官功能与安全性，报告缺失和外推风险。需要临床数据方可讨论实际用药。",
       "timelineAndCostImpactZh": "总周期约 18 个月、预算 ~$4.8M；不仅履行 PREA 法规义务，成功获批后可为母药赢得 6 个月美国儿科独占期（商业价值 >$300M）！"
     }
   },
@@ -582,7 +583,7 @@
     },
     {
       "id": "CIT-C66-2",
-      "title": "Anderson BJ, Holford NHG. Mechanism-based concepts of size and maturity in pharmacokinetics. Annu Rev Pharmacol Toxicol. 2008;48:303-332",
+      "title": "Anderson BJ, Holford NH. Mechanism-based concepts of size and maturity in pharmacokinetics. Annu Rev Pharmacol Toxicol. 2008;48:303-332",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Annual Review of Pharmacology and Toxicology",
       "year": 2008,
@@ -596,7 +597,8 @@
       "publisher": "Clinical Pharmacokinetics",
       "year": 2014,
       "identifier": "PMID 24671884",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/24671884/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24671884/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C66-4",
@@ -604,7 +606,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
       "year": 2022,
-      "identifier": "FDA-2019-D-2896",
+      "identifier": "FDA-2019-D-3132",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-clinical-pharmacology-considerations-neonatal-studies-drugs-and-biological-products-guidance"
     },
     {

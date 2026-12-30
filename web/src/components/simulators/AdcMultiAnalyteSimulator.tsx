@@ -92,7 +92,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub="几乎不受 DDI/肾损影响" />
+            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub="本模型仅调整载荷清除" />
             <KpiCard label="Free Payload Cmax" value={`${res.payloadCmax_ngMl} ng/mL`} tone="amber" sub={`C3 AUC: ${res.payloadAucCycle3_ngDayMl} ng·d/mL`} />
             <KpiCard
               label="模型 G≥3 中性粒减少"
@@ -104,13 +104,13 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
               label="模型任何级别 ILD 风险"
               value={`${res.ildAnyGradePct}%`}
               tone={res.ildAnyGradePct > 14 ? 'rose' : 'amber'}
-              sub="高暴露与中度肾损叠加上升"
+              sub="由 ADC 峰值和载荷 AUC 驱动"
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              三分析物耦合 PK 曲线（注意游离载荷呈 Formation-Rate Limited 终末相！）
+              三分析物 PK 曲线每半天取点，卡片峰值按连续时间求解。当前 DAR 为 {inp.dar}。
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

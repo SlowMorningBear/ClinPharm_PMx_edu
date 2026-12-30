@@ -29,7 +29,7 @@
     "PBPK"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服广谱抗病毒蛋白酶抑制剂 VIR-304/r 及 Phase 3 临床 DDI 应急事件为综合美国药企抗病毒 PK Boosting 研发经验构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 ICH M12 (2024) 终稿指南、FDA 2018 PBPK 指南及 Paxlovid (nirmatrelvir/ritonavir, NDA 217188) 黑框警告与肾损分层泡罩方案均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的口服广谱抗病毒蛋白酶抑制剂 VIR-304/r 及 Phase 3 临床 DDI 应急事件为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解 PK Boosting 机制：利托那韦（ritonavir）作为强效 CYP3A4 机制性时间依赖抑制剂（TDI）与 P-gp 抑制剂，如何延长主药半衰期却在停药后仍持续抑酶 3–5 天。",
     "洞悉“清除途径切换（Clearance Shift）”规律：当主药的 CYP3A4 代谢通路被利托那韦彻底关停后，原形经肾脏排泄成为限速途径，导致肾损调量只能减主药而不能减利托那韦！",
@@ -97,7 +97,7 @@
         "label": "方案 A：中度肾损将整套复方按比例双双减半（150 mg VIR-304 + 50 mg 利托那韦 BID），并要求窄窗合药仅在服药 5 天内暂停、第 6 天即刻恢复",
         "summaryZh": "参照常规单药肾损 50% 调量原则同步下调两种组分以保持原有剂量配比，并依据利托那韦 4 小时血浆半衰期于末次服药 24 小时后恢复长期基础用药。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "停药第 6 天肝脏与肠道 CYP3A4 仍因机制性失活保持 >70% 抑制，即刻恢复窄窗底物将持续触发致命过量；同时将利托那韦削减至 50 mg 恐破坏肠道/肝 CYP3A4 完全阻断，导致主药谷浓跌破抗病毒 EC90，DSMB 必将暂停试验。",
+        "regulatoryRiskZh": "疗程第 6 天（末剂后约 1 天）肝脏和肠道 CYP3A4 可能尚未恢复，直接全量重启窄治疗窗底物有过量风险；同时将利托那韦削减至 50 mg 恐破坏肠道/肝 CYP3A4 完全阻断，导致主药谷浓跌破抗病毒 EC90，DSMB 必将暂停试验。",
         "scientificCritiqueZh": "同时忽略了 TDI 酶再合成周转（kdeg 需 3–5 天恢复）与增效剂剂量阈值效应（中度肾损仅主药转肾清除，增效剂剂量必须保持足额 100 mg）。",
         "crossFunctionalImpactZh": "危及高危患者器官与生命安全，并造成病毒学反弹与耐药突变风险。"
       },
@@ -121,8 +121,8 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：用动态 CYP3A4 TDI 酶周转 PBPK 制定停药 3–5 天分级重启规则，中度肾损单减主药（150/100 mg BID）并前置探针校验",
-        "summaryZh": "以动态 TDI-PBPK 量化利托那韦停药后第 1–5 天酶再合成轨迹，将合药精准分为绝对禁忌、疗程暂停+停后 2–3 天复启及移植类 TDM 引导重启三档；阐明 CYP3A4 阻断引发的肾脏清除切换，立即修订中度肾损为 150 mg VIR-304 + 100 mg 利托那韦 BID（并启动重度肾损专病 PK）；同步开展咪达唑仑/卡马西平探针校验 PBPK 并联合 CMC 规划色标肾损泡罩。",
+        "label": "方案 D：用动态 CYP3A4 TDI 酶周转 PBPK 制定分药物监测与重启规则，中度肾损单减主药（150/100 mg BID）并前置探针校验",
+        "summaryZh": "以动态 TDI-PBPK 量化利托那韦停药后第 1–5 天酶再合成轨迹，逐药区分禁忌、避免合用和可在监测下处理的情形，移植用药由专科结合 TDM 决定能否合用及如何重启；阐明 CYP3A4 阻断引发的肾脏清除切换，立即修订中度肾损为 150 mg VIR-304 + 100 mg 利托那韦 BID（并启动重度肾损专病 PK）；同步开展咪达唑仑/卡马西平探针校验 PBPK 并联合 CMC 规划色标肾损泡罩。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "全面对齐 ICH M12 (2024)、FDA 2018 PBPK 指南及 Paxlovid (NDA 217188) 获批审评先例，既能 72 小时内说服 DSMB 放行，又为未来 USPI 黑框警告与门诊处方安全筑牢防线。",
         "scientificCritiqueZh": "精准驾驭机制性酶周转动力学（kdeg）与代谢阻断后清除途径切换（fm → fe）两大高阶临床药理规律。",
@@ -217,7 +217,7 @@
         "latex": "\\frac{dE_{\\text{CYP3A4}}}{dt} = k_{\\text{deg}}\\cdot E_0 - \\left(k_{\\text{deg}} + \\frac{k_{\\text{inact}}\\cdot I_u(t)}{K_I + I_u(t)}\\right)E_{\\text{CYP3A4}}, \\qquad \\text{AUCR}_{\\text{victim}} \\approx \\frac{1}{f_{m,\\text{3A4}}\\cdot (E(t)/E_0) + (1 - f_{m,\\text{3A4}})}",
         "variablesZh": [
           "E_{\\text{CYP3A4}}(t)：具有催化活性的肝脏/肠道 CYP3A4 酶池（基线 E_0 = 1）",
-          "k_{\\text{deg}} \\approx 0.019–0.030\\text{ h}^{-1}：内源性 CYP3A4 酶再合成速率（决定停利托那韦后仍需 3–5 天恢复）",
+          "k_{\\text{deg}} \\approx 0.019–0.030\\text{ h}^{-1}：CYP3A4 的一阶降解速率常数，在恒定合成且抑制解除时决定酶池恢复时间尺度",
           "f_{e,\\text{renal}}^{\\text{boosted}} = \\frac{f_e}{f_e + f_m \\cdot (E/E_0)}：当 E/E_0 \\to 0 时，原形肾脏排泄分数趋近于 1，主药瞬间转为肾功能敏感药物！"
         ],
         "interpretationZh": "该方程一举揭示本案全部两大谜团：利托那韦虽在 24h 内从血浆清零，但 E(t) 恢复受制于慢速 kdeg；且只要 E(t)≈0，主药对肾功能变化的敏感度便骤增数倍！"
@@ -250,7 +250,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 向 DSMB 递交 CYP3A4 恢复动力学与窄窗合药延时重启方案",
-        "detailZh": "展示利托那韦停药后第 1–5 天酶活性与他克莫司预测 AUCR 轨迹，立刻修订研究者手册与方案：禁止盲目于第 6 天全量重启窄窗 CYP3A4 底物，建立基于 TDM（移植患者）及 3 天洗脱窗的分级重启指令。",
+        "detailZh": "展示利托那韦停药后第 1–5 天酶活性与他克莫司预测 AUCR 轨迹，立刻修订研究者手册与方案：禁止盲目于第 6 天全量重启窄窗 CYP3A4 底物，依据合药说明书、专科意见和血药监测逐药确定重启条件。",
         "deliverable": "DSMB Emergency TDI-PBPK DDI Management Protocol Amendment"
       },
       {
@@ -302,7 +302,7 @@
     "workplaceTemplate": {
       "title": "DSMB & FDA Protocol Amendment — Ritonavir TDI Washout & Renal Clearance-Shift Dosing",
       "templateType": "Urgent Safety Amendment & Clinical Pharmacology Memo",
-      "contentEn": "Clinical Pharmacology Root-Cause & Risk Mitigation Plan (VIR-304/ritonavir):\n1. Post-Cessation CYP3A4 Recovery (TDI Kinetics): Because ritonavir is a mechanism-based CYP3A4 inhibitor, hepatic/intestinal CYP3A4 activity requires 3–5 days post-cessation for de novo enzyme resynthesis despite ritonavir's ~4-hour plasma half-life. Protocol Section 6.5 is amended so held CYP3A4 narrow-TI substrates (e.g., calcineurin inhibitors) are NOT restarted at full dose on Day 6; restart must be delayed 2–3 days post-course and guided by TDM where applicable.\n2. Renal Impairment Clearance Shift: Ritonavir blockade shifts VIR-304 elimination predominantly to renal excretion (>75%). Patients with eGFR 30–59 mL/min are immediately reassigned to 150 mg VIR-304 + 100 mg ritonavir BID (maintaining 100 mg ritonavir to preserve CYP3A4 boosting while matching normal-renal VIR-304 AUC).",
+      "contentEn": "Clinical Pharmacology Root-Cause & Risk Mitigation Plan (VIR-304/ritonavir):\n1. Post-Cessation CYP3A4 Recovery (TDI Kinetics): Because ritonavir is a mechanism-based CYP3A4 inhibitor, hepatic/intestinal CYP3A4 activity requires 3–5 days post-cessation for de novo enzyme resynthesis despite ritonavir's ~4-hour plasma half-life. Protocol Section 6.5 is amended so held CYP3A4 narrow-TI substrates (e.g., calcineurin inhibitors) are NOT restarted at full dose on Day 6; use drug-specific instructions. For calcineurin inhibitors, avoid coadministration if close monitoring is infeasible. Obtain specialist input and monitor levels during and after treatment to guide dosing.\n2. Renal Impairment Clearance Shift: Ritonavir blockade shifts VIR-304 elimination predominantly to renal excretion (>75%). Patients with eGFR 30–59 mL/min are immediately reassigned to 150 mg VIR-304 + 100 mg ritonavir BID (maintaining 100 mg ritonavir to preserve CYP3A4 boosting while matching normal-renal VIR-304 AUC).",
       "usageNotesZh": "适用于含利托那韦/考比司他等强效 PK 增效剂项目的 DSMB 紧急安全沟通与 FDA 方案修订。"
     }
   },
@@ -359,7 +359,7 @@
               "id": "OPT_A",
               "label": "采用 50 mg 利托那韦 BID 并委托 CMC 研发专属 50 mg 利托那韦片，力争将 DDI 警示降级为中效抑制剂",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "利托那韦对 CYP3A4 具有极强不可逆灭活活性（KI = 0.05 µM），50 mg BID 仍使敏感 CYP3A 底物暴露暴涨 >8×（依然触发强效抑制剂与黑框警示），却额外损失谷浓覆盖与 12 个月 CMC 进度。"
+              "rationaleZh": "利托那韦对 CYP3A4 具有极强不可逆灭活活性（KI = 0.05 µM），50 mg BID 仍使敏感 CYP3A 底物暴露暴涨 >8×（符合强抑制剂分类，警示级别还需临床风险评估），却额外损失谷浓覆盖与 12 个月 CMC 进度。"
             },
             {
               "id": "OPT_B",
@@ -420,11 +420,11 @@
               "id": "OPT_C",
               "label": "紧急呈交 TDI-PBPK 3–5 天酶恢复曲线，发布红黄绿三级伴随用药暂停/延迟重启/TDM 清单护航高危入组",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用机理模型直观向 DSMB 揭示“血浆已清但酶仍死”的动力学本质，立即建立对标 Paxlovid USPI 的红（绝对禁忌如胺碘酮/辛伐他汀/氯吡格雷）、黄（暂停并在末剂后延后 3 天或经 TDM 滴定重启如他克莫司/阿哌沙班）、绿三色管理矩阵，既保安全又保住高危人群入组。"
+              "rationaleZh": "利托那韦血浆浓度下降后，CYP3A 活性恢复仍需时间。以 Paxlovid 美国说明书为例，胺碘酮合用禁忌，氯吡格雷应避免合用。辛伐他汀合用禁忌，若可安全暂停，须在开始前至少 12 小时、整个疗程及结束后 5 天停用。阿哌沙班需按其剂量和说明书判断。他克莫司无法密切监测时应避免合用，能监测时须由专科根据疗中及疗后浓度调整。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 Simcyp 中采用肝脏 CYP3A4 kdeg = 0.0193 h^-1（t1/2,deg ≈ 36h）、肠道 kdeg = 0.0288 h^-1（t1/2,deg ≈ 24h）模拟 5 天利托那韦停药后 0–168h 酶活性恢复曲线（显示 24h 仅恢复 ~20%、48h 仅 ~45%、72h ~65%、120h >85%），据此输出他克莫司、阿哌沙班、辛伐他汀及氯吡格雷（前药激活阻断）的定量管理表并嵌入中心电子处方拦截弹窗。",
+        "quantitativeDesignSpecZh": "在 Simcyp 中采用肝脏 CYP3A4 kdeg = 0.0193 h^-1（t1/2,deg ≈ 36h）、肠道 kdeg = 0.0288 h^-1（t1/2,deg ≈ 24h）模拟 5 天利托那韦停药后 0–168h 酶活性恢复曲线（若初始活性为零、无残余抑制且按一阶周转恢复，肝酶活性为 1−exp(−0.0193t)，24、48、72、120 h 分别约为基线的 37%、60%、75%、90%。实际恢复还受残余抑制和个体差异影响），据此输出他克莫司、阿哌沙班、辛伐他汀及氯吡格雷（前药激活阻断）的定量管理表并嵌入中心电子处方拦截弹窗。",
         "crossFunctionalAlignmentZh": "与 Clinical Safety 和移植科专家连夜制定他克莫司“疗程期间暂停 + 疗程结束 48–72h 查谷浓后按 TDM 逐步重启”操作卡；与 Medical Affairs 同步开发上市后临床药师 DDI 在线核查工具。",
         "referenceAnchor": "Paxlovid NDA 217188 Boxed Warning & FDA Paxlovid Patient Eligibility Screening Checklist for Prescribers"
       },
@@ -559,7 +559,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the severe tacrolimus toxicity event occurring 48 hours after completion of the 5-day VIR-304/ritonavir regimen, justify how prescribers in busy outpatient settings will reliably manage post-treatment CYP3A4 enzyme recovery and avoid life-threatening drug interactions.",
         "reviewerConcernZh": "FDA 临床药理与药物警戒审评官高度担忧门诊医生按利托那韦 4 小时血浆半衰期误判洗脱时间，导致上市后大规模可预防的窄窗药物中毒。",
-        "rebuttalStrategyZh": "主动提议在 USPI 设立醒目 Boxed Warning（对标 Paxlovid NDA 217188），在 Section 7 明确标注“停用最后一剂后 CYP3A4 强效抑制仍持续 3–5 天”；针对他克莫司/环孢素给出基于 TDI-PBPK 的“疗程期暂停 + 末剂后 ≥48–72h 凭 TDM 逐步重启”明确操作算法，并配套上线免费电子处方 DDI 核查工具与药师核对清单。",
+        "rebuttalStrategyZh": "主动提议在 USPI 设立醒目 Boxed Warning（对标 Paxlovid NDA 217188），在 Section 7 明确标注“停用最后一剂后 CYP3A4 强效抑制仍持续 3–5 天”；针对他克莫司/环孢素给出基于 TDI-PBPK 的“专科评估，无法密切监测则避免合用，依据疗中及疗后 TDM 调整或重启”明确操作算法，并配套上线免费电子处方 DDI 核查工具与药师核对清单。",
         "fallbackPlanZh": "若 FDA 要求进一步强化门诊风险控制，承诺开展上市后药物利用与处方依从性评估（DUS）并向零售药房强制推送电子 DDI 拦截警报更新。"
       },
       {

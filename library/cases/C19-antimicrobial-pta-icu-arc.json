@@ -2,7 +2,7 @@
   "id": "C19",
   "order": 19,
   "wave": 4,
-  "titleZh": "ICU 重症抗感染蒙特卡洛 PTA 实战：β-内酰胺 3 小时延长输注击穿肾功能亢进（ARC）",
+  "titleZh": "重症抗感染 PTA：肾清除增强时，延长输注能否达到目标？",
   "titleEn": "Antimicrobial PK-PD & Monte Carlo PTA: Extended Infusion & Q6H Dosing for ICU Augmented Renal Clearance",
   "subtitleZh": "新型广谱抗碳青霉烯革兰阴性菌头孢菌素在 ICU 呼吸机相关性肺炎（VABP）亚组临床治愈率暴跌 22%——PopPK 揭开 CrCl ≥ 130 mL/min 肾功能亢进（ARC）导致 %fT>MIC 崩盘的真相！",
   "difficulty": "Advanced",
@@ -29,11 +29,11 @@
     "Breakpoint"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的抗碳青霉烯头孢菌素 ABX-702 及 VABP IIb 期亚组危机为综合美国药企重症抗感染研发实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2022 年抗感染未满足需求指南及 Fetroja (cefiderocol, NDA 209445) 3 小时延长输注与 CrCl ≥ 120 mL/min 2 g Q6H 说明书方案均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的抗碳青霉烯头孢菌素 ABX-702 及 VABP IIb 期亚组危机为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握时间依赖性 β-内酰胺类抗菌药游离 PK-PD 核心指标（%fT>MIC）与 FDA 药敏折点蒙特卡洛达标概率（PTA ≥ 90%）的计算逻辑。",
+    "区分游离血浆浓度高于 MIC 的时间比例、群体目标达成概率（PTA）和临床药敏折点。",
     "识别 ICU 脓毒症/创伤患者特有的肾功能亢进（ARC，CrCl ≥ 120–130 mL/min）与分布容积扩张如何摧毁标准 0.5h 短输注疗效。",
-    "学会在不盲目增加单次峰毒性风险的前提下，利用 3 小时延长输注与 ARC 专属升频方案（如 Q6H）通过 PopPK/PTA 模拟向 FDA 论证说明书分级给药与药敏折点。"
+    "比较输注时长与给药间隔，核对高暴露风险和肺部数据能否支持进一步研究。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -97,17 +97,17 @@
         "label": "方案 A：保留 30 分钟常规短输注以适配 ICU 静脉通路，将单次剂量上调至 4 g Q8H 以提高游离暴露与 ARC 覆盖率",
         "summaryZh": "兼顾 ICU 护理静脉通路限制，维持现有 0.5h 输注流程，通过单次剂量翻倍提高血药曲线整体高度以弥补高肌酐清除率导致的暴露流失。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "单次 4 g 短输注使 Cmax 暴涨约 2 倍并越过 β-内酰胺类 250 mg/L 中枢惊厥神经毒性警戒线，但在 ARC 极短半衰期（<1.5h）下给药后 5–8 小时浓度仍迅速跌穿 8 mg/L，安全性与 PTA 双重受阻。",
+        "regulatoryRiskZh": "线性 PK 下同一输注时长将剂量翻倍，峰浓度和总暴露也会翻倍。神经毒性需结合具体药物、暴露分布与肾功能评价。",
         "scientificCritiqueZh": "违背时间依赖性 β-内酰胺药理规律：决定 %fT>MIC 的核心是有效浓度维持时长而非瞬时尖峰；短滴提量对扩展给药末期覆盖率效率极低。",
         "crossFunctionalImpactZh": "极易在 III 期引发中枢神经毒性暂停，难以通过 FDA DAI 安全审评。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：全人群切换 3 小时延长输注 + ARC（CrCl ≥ 120 mL/min）升频至 2 g Q6H + 补齐支气管肺泡灌洗（BAL）ELF 穿透与 Y-site 配伍数据",
-        "summaryZh": "基于 Phase 1 + Phase 2b 患者合并 PopPK 模型（含 CLcr 幂指数与 ICU 容积扩张）开展 10,000 例蒙特卡洛 PTA 模拟，确立常规肾功能 2 g Q8H（3h 输注）与 ARC 亚组 2 g Q6H（3h 输注）双档方案以在 MIC ≤ 8 mg/L 达成 ≥90% PTA 且削低 Cmax ~40%；同步完成 24 例 BAL ELF 肺穿透验证并联合 CMC 出具 ICU Y-site 配伍表。",
+        "label": "方案 B：分肾功能比较短输注和延长输注，将高肾清除组 Q6H 作为待检验方案，并补充肺部暴露与配伍数据",
+        "summaryZh": "拟用患者数据更新群体模型，分层比较 2 g Q8H 的两种输注时长，再评估高肾清除组 2 g Q6H 的获益与暴露上尾。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA 2022 抗感染未满足需求指南与 Fetroja (NDA 209445) 获批先例，既稳守 MIC = 8 mg/L 高价值药敏折点，又将 ARC 患者总暴露严控在正常肾功能已验证安全区间内。",
-        "scientificCritiqueZh": "利用 3h 延长输注削峰填谷叠加 ARC 专属 Q6H 缩短间隔，在不增加神经毒性 Cmax 的前提下精准修复 ICU 肾功能亢进的 %fT>MIC 塌陷。",
+        "regulatoryRiskZh": "这是下一步研究计划。先例中的剂量、分层边界和病原菌折点不能转用于 ABX-702。",
+        "scientificCritiqueZh": "同一间隔内延长输注可以降低峰浓度，达到目标的概率取决于 MIC、药效目标和清除率。缩短间隔还会增加日总量，需独立评估。",
         "crossFunctionalImpactZh": "同时赢得 FDA EOP2 绿灯直通 III 期，并通过 Y-site 兼容表前置化解 ICU 临床运营静脉通路阻力。"
       },
       {
@@ -132,43 +132,43 @@
   },
   "act3Quantitative": {
     "simulatorType": "antimicrobial_pta",
-    "simulatorTitleZh": "重症 ICU 抗菌药蒙特卡洛 PTA（%fT>MIC）与肾功能亢进（ARC）模拟器",
+    "simulatorTitleZh": "单室稳态输注与血浆 PTA",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 单条曲线与群体百分比用同一分母吗？",
-        "instructionZh": "读出典型情景下的时间占比与群体 PTA。指出一项数时间点，另一项数达标的模拟个体。此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。",
+        "instructionZh": "读出典型情景下的时间占比与群体 PTA。指出一项算超过 MIC 的时长，另一项数达标的模拟个体。此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。",
         "takeawayZh": "先辨认百分比是针对时间还是针对群体，再解释差异。此题不比较治疗方案。",
         "task": {
           "id": "C19-E1",
           "simulatorType": "antimicrobial_pta",
           "startZh": "载入本案参数，保持所有虚构输入不变，先识别两张百分比卡。",
           "stepsZh": [
-            "读出典型情景下的时间占比与群体 PTA。指出一项数时间点，另一项数达标的模拟个体。",
+            "读出典型情景下的时间占比与群体 PTA。指出一项算超过 MIC 的时长，另一项数达标的模拟个体。",
             "此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。"
           ],
           "checks": [
             {
               "labelZh": "典型情景的时间占比",
-              "value": 45,
+              "value": 44.8,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "群体 PTA",
-              "value": 16.2,
+              "value": 15.2,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "达标的分位点数",
-              "value": 16,
+              "value": 15,
               "tolerance": 0,
               "unit": "个"
             }
           ],
           "rubricZh": [
-            "说明 45% 与 16.2% 的分母不同，不能直接相减解释疗效。",
-            "分位点为模型构造，16 个分位点不能当作真实研究中的 16 例。"
+            "说明 44.8% 与 15.2% 的分母不同，不能直接相减解释疗效。",
+            "分位点为模型构造，15 个分位点不能当作真实研究中的 15 例。"
           ]
         }
       },
@@ -199,7 +199,7 @@
             },
             {
               "labelZh": "未变的时间占比",
-              "value": 45,
+              "value": 44.8,
               "tolerance": 0.05,
               "unit": "%"
             }
@@ -214,26 +214,26 @@
     "formulas": [
       {
         "title": "时间依赖性抗菌药稳态游离浓度达标时间（%fT>MIC）与群体 PTA",
-        "latex": "\\%fT>\\text{MIC} = \\frac{1}{\\tau}\\int_{0}^{\\tau} \\mathbb{I}\\!\\left(f_u \\cdot C_{\\text{ss}}(t) > \\text{MIC}\\right) dt \\times 100\\%, \\quad \\text{PTA}(\\text{MIC}) = P\\!\\left(\\%fT>\\text{MIC}_i \\ge \\text{Target}\\right) \\ge 90\\%",
+        "latex": "F_i=\\frac{100}{\\tau}\\int_0^\\tau\\mathbf{1}\\{f_u C_{i,\\mathrm{ss}}(t)>\\mathrm{MIC}\\}\\,dt,\\quad \\widehat{\\mathrm{PTA}}=\\frac{1}{N}\\sum_{i=1}^{N}\\mathbf{1}\\{F_i\\ge T\\}",
         "variablesZh": [
-          "f_u：血浆蛋白未结合分数（仅游离药物具抗菌活性）",
-          "\\tau：给药间隔（常规 Q8H = 8 h，ICU ARC 升频 Q6H = 6 h）",
-          "\\text{CL}_i = \\theta_{\\text{CL}} \\cdot (\\text{CLcr}_i / 100)^{\\beta_{\\text{CrCl}}} \\cdot e^{\\eta_i}：个体肾脏清除率（ARC 时 \\text{CLcr} \\ge 120–130\\text{ mL/min}）"
+          "F_i 为一个给药间隔 τ 内游离浓度高于 MIC 的时间百分数。课内 f_u 为 0.85。",
+          "T 是目标时间百分数。PTA 是达到目标的个体比例，界面将它转成百分数。",
+          "网页按 CL = (1.2 + 0.085 × CLcr) × exp(0.30 z) L/h 计算，V 为 22 L。z 取标准正态分布第 1 至 99 百分位。"
         ],
-        "interpretationZh": "蒙特卡洛模拟通过抽取数千例含个体间变异（IIV）的虚拟 ICU 患者计算 PTA，FDA 与 CLSI 通常要求在目标折点 MIC 下 PTA ≥ 90%。"
+        "interpretationZh": "用 99 个等权分位点近似群体达标概率。正式分析还需论证模型与人群、靶值和不确定性。90% 是题设参考线。"
       }
     ],
     "codeSnippets": [
       {
         "language": "NONMEM",
         "title": "肾功能分层（含 ARC）二室静脉延长输注 PopPK 控制流（NONMEM）",
-        "purposeZh": "用于拟合 ICU 与普通感染患者肾清除率协变量，并作为蒙特卡洛 PTA 模拟的底层模型。",
+        "purposeZh": "另设两室模型与幂函数协变量的 NONMEM 骨架，需要补齐数据、估计和验证流程。网页使用单室示例。",
         "code": "$PROBLEM ABX-702 ICU PopPK with Augmented Renal Clearance (ARC)\n$SUBROUTINE ADVAN3 TRANS4\n$PK\n  TVCL = THETA(1) * (CRCL / 100)**THETA(5)\n  TVV1 = THETA(2) * (WT / 70) * (1 + THETA(6)*ICU)\n  TVQ  = THETA(3)\n  TVV2 = THETA(4)\n  CL = TVCL * EXP(ETA(1))\n  V1 = TVV1 * EXP(ETA(2))\n  Q  = TVQ\n  V2 = TVV2 * EXP(ETA(3))\n  S1 = V1\n$ERROR\n  IPRED = F\n  Y     = IPRED * (1 + EPS(1)) + EPS(2)\n$THETA\n  (0, 6.2)   ; CL (L/h) at CrCl 100 mL/min\n  (0, 14.5)  ; V1 (L)\n  (0, 8.0)   ; Q (L/h)\n  (0, 11.0)  ; V2 (L)\n  (0.75)     ; CrCl power exponent\n  (0.35)     ; ICU third-spacing V1 shift\n$OMEGA 0.09 0.06 0.09\n$SIGMA 0.02 0.25"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ABX-702 ICU 肾功能亢进（CLcr=160 mL/min）延长输注挽救 PTA",
-      "targetHintZh": "对比 0.5h 短滴注与 3.0h 延长输注在 MIC=8 mg/L 下 %fT>MIC 与达标概率跃升。",
+      "labelZh": "ABX-702 高肾清除情景，给药间隔 8 h",
+      "targetHintZh": "保留 MIC 8 mg/L 与 60% 目标。将输注时长从 0.5 h 改为 3 h，观察典型个体和群体的差别。",
       "params": {
         "dose_g": 2.0,
         "interval_hr": 8,
@@ -246,25 +246,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理团队凭借整合 ICU 患者变异的 PopPK 蒙特卡洛 PTA 模拟，以“3 小时延长输注 + ARC 专属 2 g Q6H 升频 + ELF 肺穿透验证”的组合策略，成功说服 FDA 在 EOP2 放行 III 期并保住 MIC ≤ 8 mg/L 核心药敏折点。",
+    "executiveSummaryZh": "按预设 CLcr 160 mL/min、MIC 8 mg/L 和 60% 时间目标，2 g Q8H 从 0.5 h 延长到 3 h，血浆 PTA 从 15.2% 升至 50.5%，仍低于题设 90%。应继续比较方案，不能据此认定折点。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "1. 重建含 ICU ARC 与分布容积协变量的临床 PopPK 模型",
-        "detailZh": "合并 Phase 1 健康人与 Phase 2b 感染患者稀疏采样，定量验证 CLcr 幂指数关系及 ICU 脓毒症中央室容积扩张（+35%），修正此前低估高滤过风险的偏差。",
+        "stepTitle": "1. 对照相同日剂量",
+        "detailZh": "仅改变输注时长。典型个体超过 MIC 的时间从 44.8% 增至 60.2%。即使典型个体达标，也要核对清除率较高的群体尾部。",
         "deliverable": "Updated PopPK & 10,000-Subject Monte Carlo PTA Simulation Report"
       },
       {
-        "stepTitle": "2. 锁定全人群 3h 延长输注与 CrCl ≥ 120 mL/min Q6H 分层方案",
-        "detailZh": "向 FDA 递交各肾功能档位（<30、30–59、60–119、≥120 mL/min）模拟暴露对照表，证明 ARC 组 2 g Q6H 3h 输注的日 AUC 与正常组 2 g Q8H 高度重合且 Cmax 远低于短输注惊厥风险线。",
+        "stepTitle": "2. 另算给药间隔和目标的影响",
+        "detailZh": "在同一个单室模型中另把间隔改为 6 h，单次仍为 2 g、输注 3 h，日总量从 6 g 增至 8 g。目标为 60% 时 PTA 为 94.9%，改为 75% 后仅 67.7%。这两项由计算函数另行复算，网页练习固定为 Q8H。",
         "deliverable": "EOP2 Renal-Stratified Dosing & Breakpoint Justification Package"
       },
       {
-        "stepTitle": "3. 同步交付 ELF 肺部穿透率数据与 ICU Y-site 输液配伍指南",
-        "detailZh": "完成 24 例 BAL 肺穿透试验确证 ELF/游离血浆比值并核验肺部 PTA，同时联合 CMC 发布 ICU 常用升压药/镇静剂 Y-site 兼容表，彻底打通 III 期临床执行障碍。",
+        "stepTitle": "3. 核对肺部暴露和高暴露风险",
+        "detailZh": "用患者数据检验模型，比较不同肾功能组血浆与肺部覆盖，评估安全性、输液稳定性和配伍。结合病原菌分布与临床结局讨论候选折点。",
         "deliverable": "BAL ELF PK Study Report & ICU 3-Hour Infusion Nursing Compatibility Card"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照真实标杆先例 「Fetroja (cefiderocol, NDA 209445)」：FDA 抗感染审评部（DAI）高度信赖严谨的“非临床杀菌靶值 + ELF 穿透 + 临床患者 PopPK 蒙特卡洛 PTA ≥ 90%”证据链。只要申办方主动识别出 ICU 肾功能亢进亚组并提出经安全暴露封顶验证的 3h 延长输注 + Q6H 升频方案，FDA 不仅会迅速放行 III 期，更会像 Fetroja USPI 一样将其直接写入正式说明书，成为重症 ICU 抗菌药的强劲差异化卖点。",
+    "fdaNegotiationDynamicsZh": "Fetroja 的分层给药可作为设计参考。ABX-702 的 ARC 定义、非临床靶值和候选 MIC 均需单独论证。比较延长输注和提高频次时，要同时报告血浆与肺部达标率、暴露上尾、神经毒性和临床结局。PTA ≥90% 本身不能确立临床折点或获准剂量。",
     "relatedPrecedentIds": [
       "P19-CEFIDEROCOL-FETROJA"
     ],
@@ -279,41 +279,42 @@
     "talkingPoints": [
       {
         "group": "Clinical Operations",
-        "objectiveZh": "用“保命 + 降毒 + 附赠配伍表”说服 ICU 护理与运营团队接受 3 小时延长输注",
-        "whatToSayEn": "Doubling the 30-min bolus dose spikes neurotoxic Cmax without fixing the 52% cure rate in hyperfiltering ICU patients. Switching to a 3-hour extended infusion cuts peak toxicity by ~40% while pushing PTA above 90%, and CMC is delivering a validated Y-site compatibility chart for vasopressors and sedatives so nurses don't need an extra IV lumen.",
-        "whyItWorksZh": "既用数据否决了危险的短滴提量，又主动提供 Y-site 兼容工具解决一线护士真实痛点。",
-        "pitfallToAvoidZh": "不要把 3 小时延长输注丢给临运自行消化，必须在方案定稿前完成稳定液温与 Y-site 物理化学配伍测试。"
+        "objectiveZh": "对照相同日剂量",
+        "whatToSayEn": "Compare infusion durations at the same daily dose. Check coverage across the clearance distribution.",
+        "whyItWorksZh": "仅改变输注时长。典型个体超过 MIC 的时间从 44.8% 增至 60.2%。即使典型个体达标，也要核对清除率较高的群体尾部。",
+        "pitfallToAvoidZh": "避免把典型个体当成总体。"
       },
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "保住 ICU ARC 患者与 8 mg/L 核心折点，不靠排除高危亚组粉饰数据",
-        "whatToSayEn": "Excluding ARC patients or dropping our breakpoint to 2 mg/L would surrender our highest-value ICU Pseudomonas market. By stratifying CrCl ≥ 120 mL/min to 2 g Q6H over 3 hours—just like FDA approved for Fetroja—we match normal-renal exposure, restore >90% PTA at MIC 8 mg/L, and protect the Phase 3 primary endpoint.",
-        "whyItWorksZh": "直接引用 FDA 已批准的 Fetroja ARC 先例，让医学总监安心看到临床与商业双赢路径。",
-        "pitfallToAvoidZh": "切忌在方案中忘记规定如何用 Cockcroft-Gault 实时动态重估 ICU 患者波动的 CrCl（脓毒症好转或急性肾损伤时需及时降频）。"
+        "objectiveZh": "另算给药间隔和目标的影响",
+        "whatToSayEn": "Report how changing the interval affects daily exposure and how the target changes the result.",
+        "whyItWorksZh": "在同一个单室模型中另把间隔改为 6 h，单次仍为 2 g、输注 3 h，日总量从 6 g 增至 8 g。目标为 60% 时 PTA 为 94.9%，改为 75% 后仅 67.7%。这两项由计算函数另行复算，网页练习固定为 Q8H。",
+        "pitfallToAvoidZh": "缩短间隔时日总量也会改变。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "在 EOP2 简报中精准对接 FDA 2022 抗感染指南 totality of evidence 框架",
-        "whatToSayEn": "Our EOP2 briefing package integrates neutropenic lung 1-log10 kill targets, human BAL ELF penetration, and patient-updated PopPK Monte Carlo simulations demonstrating ≥90% PTA across all renal strata including ARC (2 g Q6H 3-hr infusion) up to MIC 8 mg/L.",
-        "whyItWorksZh": "每一项都精准命中 FDA DAI 与 OCP 审评清单，大幅减少第二轮发补概率。",
-        "pitfallToAvoidZh": "务必明确区分血浆蛋白结合率校正后的游离浓度（fu）与总浓度，并公开个体间变异假设。"
+        "objectiveZh": "核对肺部暴露和高暴露风险",
+        "whatToSayEn": "Check lung exposure, safety and clinical outcomes before proposing a susceptibility breakpoint.",
+        "whyItWorksZh": "用患者数据检验模型，比较不同肾功能组血浆与肺部覆盖，评估安全性、输液稳定性和配伍。结合病原菌分布与临床结局讨论候选折点。",
+        "pitfallToAvoidZh": "血浆达标率不能替代疗效。"
       }
     ],
     "workplaceTemplate": {
       "title": "FDA EOP2 Clinical Pharmacology Justification — Extended Infusion & ARC Q6H Dosing",
       "templateType": "FDA EOP2 Briefing Book Excerpt",
-      "contentEn": "Question 1 (Phase 3 Renal-Stratified Dosing & Susceptibility Breakpoint Justification):\nBased on nonclinical neutropenic mouse lung PK-PD targets (≥75% fT>MIC for 1-log10 CFU reduction), human BAL epithelial lining fluid (ELF) penetration, and an updated PopPK model incorporating Phase 2b ICU patient covariates (CrCl and ICU V1 expansion), Monte Carlo simulations (N=10,000) confirm that:\n- Standard Renal Function (CrCl 60–119 mL/min): 2 g IV Q8H over 3 hours achieves ≥92% PTA at MIC ≤ 8 mg/L.\n- Augmented Renal Clearance (CrCl ≥ 120 mL/min): 2 g IV Q6H over 3 hours restores PTA to ≥91% at MIC ≤ 8 mg/L while matching total daily AUC to normal-renal 2 g Q8H and reducing Cmax by ~38% relative to 30-min infusion.\nDoes the Agency agree that this renal-stratified 3-hour extended-infusion dosing table is acceptable for Phase 3 HABP/VABP registration trials?",
+      "contentEn": "Question for discussion\n\nDoes the proposed analysis adequately address renal clearance and pulmonary exposure in the planned study?\n\nCompare infusion durations at the same daily dose. Check coverage across the clearance distribution.\nReport how changing the interval affects daily exposure and how the target changes the result.\nCheck lung exposure, safety and clinical outcomes before proposing a susceptibility breakpoint.\n\nWe will report the assumptions, uncertainty and conditions under which the proposed regimens fail.",
       "usageNotesZh": "适用于抗革兰阴性菌 β-内酰胺/酶抑制剂复方在 FDA EOP2 论证延长输注与 ARC 分层给药的正式简报模板。"
     }
   },
   "citations": [
     {
       "id": "CIT-C19-1",
-      "title": "FDA Guidance: Antibacterial Therapies for Patients With an Unmet Medical Need for the Treatment of Serious Bacterial Diseases — Q&A (Rev 1)",
+      "title": "Antibacterial Therapies for Patients With an Unmet Medical Need for the Treatment of Serious Bacterial Diseases – Questions and Answers",
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
-      "year": 2022,
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/antibacterial-therapies-patients-unmet-medical-need-treatment-serious-bacterial-diseases-questions"
+      "year": 2025,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/antibacterial-therapies-patients-unmet-medical-need-treatment-serious-bacterial-diseases-questions",
+      "identifier": "FDA-2013-D-0744"
     },
     {
       "id": "CIT-C19-2",

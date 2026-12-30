@@ -29,7 +29,7 @@
     "Formulation Bridging"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的心血管代谢 BCS II 类高变异口服片剂 CAR-910 及其商业化剂型桥接危机为综合美国药企 NDA 商业片桥接与 ANDA 高变异 BE 实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2026 年 5 月定稿《Statistical Approaches to Establishing Bioequivalence》中的 RSABE 准则（s_WR ≥ 0.294, θ_s ≈ 0.7967, GMR 80%–125% 点估计双约束）及 EMA ABEL 封顶规则（CV_WR=50% 封顶 69.84%–143.19%）均为已验证监管准则。",
+  "scenarioDisclaimerZh": "本案例中的心血管代谢 BCS II 类高变异口服片剂 CAR-910 及其商业化剂型桥接危机为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "深刻理解为何在参比制剂个体内变异 CV_WR ≥ 30%（s_WR ≥ 0.294）的高变异药物上，传统 2×2 交叉非标度 80%–125% BE 试验会导致样本量爆炸且产生极高的“自身与自身不等效”假阴性风险。",
     "熟练掌握 FDA 参考标度平均生物等效性（RSABE）线性化判据（95% 置信上限 ≤ 0 + GMR 点估计严格落入 80.00%–125.00% 双约束），并对比 FDA RSABE 与 EMA ABEL（50% 封顶且仅限 Cmax）的关键异同。",
@@ -59,7 +59,7 @@
       },
       {
         "label": "Global Filing Requirement",
-        "value": "Simultaneous FDA NDA + EMA MAA (requires satisfying BOTH FDA RSABE and EMA ABEL!)"
+        "value": "Simultaneous FDA NDA + EMA MAA (case plan evaluates FDA RSABE and EMA ABEL separately)"
       }
     ]
   },
@@ -214,7 +214,7 @@
           "\\theta_s \\approx 0.7967：FDA 标度常数（由监管常数 \\sigma_{w0} = 0.25 导出）；须保证线性化统计量的 95% 置信上限 \\le 0",
           "\\text{EMA ABEL}: [U, L] = \\exp(\\pm 0.760 \\cdot s_{WR})，仅限 Cmax 且在 CV_{WR} = 50\\% 处封顶（69.84\\%–143.19\\%）"
         ],
-        "interpretationZh": "FDA RSABE 采用 Howe 近似计算线性化不等式的 95% 上界（不设变异封顶，但叠加 80%–125% 点估计硬锁）；EMA ABEL 则直接扩展 90% CI 界值并在 CV_WR=50% 封顶。一份 4 周期完全重复数据可以完美输出两套监管统计结果。"
+        "interpretationZh": "变异高本身不能放宽界值。应分别核对参比个体内标准差、点估计约束、线性化上限和适用地区的现行方法。"
       }
     ],
     "codeSnippets": [
@@ -238,7 +238,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "面对高变异口服小分子（CV_WR ≥ 30%）的商业片剂关键桥接，死守传统 2×2 交叉设计只会陷入样本量暴涨与假失败的泥潭。通过采用 N≈44–48 的 4 周期完全重复交叉设计（TRTR/RTRT），并在 SAP 中严格预设“Cmax 混合标度（FDA RSABE + EMA ABEL 双表输出 + GMR 80%–125% 双约束）+ AUC 常规 ABE”方案，不仅将研究规模削减七成、节省 270 万美元与 5 个月工期，更实现美欧双报一次通关。",
+    "executiveSummaryZh": "按产品、辖区和终点区分参比制剂标度与常规平均生物等效。重复设计可估计个体内变异，仍需预设分析方法并核对产品特定要求。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 排除窄治疗指数（NTI）嫌疑并锁定 4 周期完全重复交叉设计",
@@ -548,7 +548,7 @@
         "agency": "EMA CHMP",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Per the EMA Guideline on the Investigation of Bioequivalence, widening of the acceptance criteria for Cmax is only acceptable if it is clinically justified that a wider difference in Cmax is clinically irrelevant. Provide quantitative E-R evidence supporting Cmax widening up to 69.84%–143.19%.",
-        "reviewerConcernZh": "EMA 不同于 FDA（只要是非 NTI 且 s_WR ≥0.294 即允许标度），EMA 严格要求申办方从临床药理 E-R 角度正面证明 Cmax 放宽不会引发峰浓毒性或起效延迟。",
+        "reviewerConcernZh": "EMA 的 Cmax 标度放宽需论证峰浓变化的临床可接受性，并按参比制剂变异评估。FDA 路径另核适用产品要求和重复设计，本案采用 s_WR ≥0.294 作为分析切换条件。",
         "rebuttalStrategyZh": "递交 Phase 2/3 E-R 安全与疗效暴露-响应曲面：证实 CAR-910 临床疗效由稳态 AUC 驱动（AUC 严格满足未标度 80%–125%），而主要不良事件在 2× 超治疗 Cmax 下仍呈平坦趋势；此外本次实测 Cmax GMR 为 0.97（极度接近 1.00），放宽边界仅用于吸收本征 48% 生理随机噪声而非容忍制剂系统性偏差。",
         "fallbackPlanZh": "补充提交 Phase 3 临床批高 Cmax 四分位与低 Cmax 四分位亚群的不良事件及疗效无差异森林图，彻底夯实 Cmax 放宽的临床无关性。"
       },

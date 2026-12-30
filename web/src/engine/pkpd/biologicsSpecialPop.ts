@@ -1,3 +1,4 @@
+import { roundAtCutoff } from './displayPrecision';
 // ============================================================================
 // 7. C07: CNS Amyloid mAb — IV vs SC Cmax/AUC, APOE ε4 ARIA-E & PET SUVR
 // ============================================================================
@@ -31,48 +32,32 @@ export function simulateCnsAriaScBridge(input: CnsAriaInput): CnsAriaResult {
   const v = 5.5; // L apparent central+distribution volume
   const kel = input.cl_Lday / v;
 
-  const dt = 0.25;
-  const totalDays = 112; // 16 weeks -> steady state
-  const steps = Math.round(totalDays / dt);
-  const tauSteps = Math.round(tau / dt);
-
-  let depot = 0;
-  let central = 0;
-  const concArr: number[] = [];
-
-  for (let s = 0; s <= steps; s++) {
-    if (s % tauSteps === 0 && s < steps) {
-      if (isSc) depot += input.dose_mg * f;
-      else central += input.dose_mg;
+  // Periodic steady state sums all past inputs. The 16-week plot below
+  // starts drug-free and should not set the reported steady-state metrics.
+  const jump = f * input.dose_mg / v;
+  const cavg = f * input.dose_mg / (input.cl_Lday * tau);
+  const accum = (k: number) => 1 / -Math.expm1(-k * tau);
+  const el = accum(kel);
+  let cmax = jump * el;
+  let ctrough = cmax * Math.exp(-kel * tau);
+  if (isSc) {
+    // Superpose first-order absorption and elimination, then solve dC/dt = 0.
+    if (Math.abs(ka - kel) < 1e-8) {
+      // Equal-rate limit of the Bateman function, summed over earlier doses.
+      const lag = tau / Math.expm1(kel * tau);
+      const at = (t: number) => jump * kel * el * Math.exp(-kel * t) * (t + lag);
+      ctrough = at(0);
+      cmax = at(1 / kel - lag);
+    } else {
+      const abs = accum(ka);
+      const peakTime = Math.log(ka * abs / (kel * el)) / (ka - kel);
+      ctrough = jump * ka * (el - abs) / (ka - kel);
+      cmax = jump * el * Math.exp(-kel * peakTime);
     }
-    concArr.push(central / v); // ug/mL
-    // RK4 step
-    const deriv = (d: number, c: number) => [
-      -ka * d,
-      ka * d - kel * c,
-    ] as const;
-    const [k1d, k1c] = deriv(depot, central);
-    const [k2d, k2c] = deriv(depot + 0.5 * dt * k1d, central + 0.5 * dt * k1c);
-    const [k3d, k3c] = deriv(depot + 0.5 * dt * k2d, central + 0.5 * dt * k2c);
-    const [k4d, k4c] = deriv(depot + dt * k3d, central + dt * k3c);
-    depot = Math.max(0, depot + (dt / 6) * (k1d + 2 * k2d + 2 * k3d + k4d));
-    central = Math.max(0, central + (dt / 6) * (k1c + 2 * k2c + 2 * k3c + k4c));
   }
+  const peakToTroughRatio = cmax / ctrough;
 
-  // Last steady-state interval metrics
-  const startIdx = steps - tauSteps;
-  let cmax = 0;
-  let ctrough = Infinity;
-  let auc = 0;
-  for (let s = startIdx; s <= steps; s++) {
-    cmax = Math.max(cmax, concArr[s]);
-    ctrough = Math.min(ctrough, concArr[s]);
-    if (s < steps) auc += 0.5 * (concArr[s] + concArr[s + 1]) * dt;
-  }
-  const cavg = auc / tau;
-  const peakToTroughRatio = cmax / Math.max(ctrough, 0.1);
-
-  // Calibrated ARIA-E logistic risk driven by steady-state Cmax + APOE e4 genotype
+  // Illustrative ARIA-E logistic risk driven by steady-state Cmax + APOE e4 genotype
   const apoeShift =
     input.apoeGenotype === 'HOMOZYGOTE'
       ? 1.75
@@ -86,14 +71,22 @@ export function simulateCnsAriaScBridge(input: CnsAriaInput): CnsAriaResult {
   const amyloidReduction18mPct = (85 * Math.pow(cavg, 1.3)) / (Math.pow(65, 1.3) + Math.pow(cavg, 1.3));
 
   // Visual 16-week PK & progressive plaque clearance curve
-  const kClear = (amyloidReduction18mPct / 100) / 180; // illustrative progression rate
+  // Interpolate the 18-month endpoint (30 days/month) on a log scale.
+  const kClear = -Math.log1p(-amyloidReduction18mPct / 100) / (18 * 30);
+  const totalDays = 112;
   const series: CnsAriaResult['series'] = [];
-  for (let s = 0; s <= steps; s += 4) {
-    const day = s * dt;
+  for (let day = 0; day <= totalDays; day++) {
+    let conc = 0;
+    for (let doseDay = 0; doseDay <= day && doseDay < totalDays; doseDay += tau) {
+      const age = day - doseDay;
+      const bolus = jump * Math.exp(-kel * age);
+      const absorption = ka === kel ? ka * age : ka * -Math.expm1((kel - ka) * age) / (ka - kel);
+      conc += isSc ? bolus * absorption : bolus;
+    }
     const plaque = 100 * Math.exp(-kClear * day);
     series.push({
-      day: Number(day.toFixed(1)),
-      conc_ugMl: Number(concArr[s].toFixed(1)),
+      day,
+      conc_ugMl: Number(conc.toFixed(1)),
       amyloidPlaquePct: Number(plaque.toFixed(1)),
     });
   }
@@ -128,20 +121,23 @@ export interface SirnaResult {
   series: Array<{
     day: number;
     plasmaConc_ngMl: number;
-    hepaticRiscPct: number;
+    hepaticRiscPct: number; // 100 = loading from 284 mg at unit uptake, not occupancy
     ldlChangePct: number;
   }>;
 }
 
 export function simulateSirnaPkPd(input: SirnaInput): SirnaResult {
   // Plasma rapid absorption/elimination (t1/2 ~9 hr => 0.375 days)
-  // vs Hepatic RISC catalytic complex slow turnover (t1/2 ~ 75 days)
+  // vs Hepatic RISC catalytic complex slow turnover (t1/2 ~ 95 days)
   // -> Indirect response model on PCSK9/LDL-C
   const kRiscElim = Math.LN2 / 95; // 1/day hepatic RISC decay (~95d persistence calibrated to ~50% ORION LDL-C reduction)
   const kOutLdl = Math.LN2 / 7; // 1/day LDL-C turnover (~7 days)
   const ed50Risc = 14; // hepatic RISC units for 50% of Emax
   const emaxLdl = 58; // max % LDL-C reduction (~50-55% clinical)
 
+  if (!Number.isFinite(input.maintenanceInterval_days) || input.maintenanceInterval_days < 0.5) {
+    throw new RangeError('Maintenance interval must be at least one 0.5-day simulation step');
+  }
   const doseDays = [0];
   if (input.includeMonth3Booster) {
     doseDays.push(90);
@@ -169,7 +165,6 @@ export function simulateSirnaPkPd(input: SirnaInput): SirnaResult {
 
   const series: SirnaResult['series'] = [];
   let sumRed = 0;
-  let countAfter30 = 0;
   let day180Red = 0;
   let day360Red = 0;
 
@@ -193,15 +188,15 @@ export function simulateSirnaPkPd(input: SirnaInput): SirnaResult {
     if (Math.abs(day - 180) < 0.01) day180Red = redPct;
     if (Math.abs(day - 360) < 0.01) day360Red = redPct;
     if (day >= 30) {
-      sumRed += redPct;
-      countAfter30 += 1;
+      // Trapezoids over the full day 30 to day 360 window.
+      sumRed += redPct * dt * (day === 30 || day === totalDays ? 0.5 : 1);
     }
 
     if (s % 6 === 0 || doseStepSet.has(s)) {
       series.push({
         day: Number(day.toFixed(1)),
         plasmaConc_ngMl: Number(plasma.toFixed(1)),
-        hepaticRiscPct: Number(Math.min(180, risc).toFixed(1)),
+        hepaticRiscPct: Number(risc.toFixed(1)),
         ldlChangePct: Number((-redPct).toFixed(1)),
       });
     }
@@ -225,7 +220,7 @@ export function simulateSirnaPkPd(input: SirnaInput): SirnaResult {
     plasmaCmax_ngMl: Number(plasmaCmax_ngMl.toFixed(1)),
     day180LdlReductionPct: Number(day180Red.toFixed(1)),
     day360LdlReductionPct: Number(day360Red.toFixed(1)),
-    timeAveragedLdlReductionPct: Number((sumRed / Math.max(countAfter30, 1)).toFixed(1)),
+    timeAveragedLdlReductionPct: Number((sumRed / (totalDays - 30)).toFixed(1)),
     series,
   };
 }
@@ -271,49 +266,28 @@ export function simulateCartCellularKinetics(input: CartCkInput): CartCkResult {
     Math.pow(input.infusedDose_millions / 100, 0.2) *
     (0.55 + 0.75 * input.baselineTumorBurden);
 
-  const dt = 0.25;
-  const totalDays = 90;
-  const steps = Math.round(totalDays / dt);
-
-  let eff = seed;
-  let mem = 0;
-  let cmax = 0;
-  let auc28 = 0;
+  // Exact piecewise exponentials. Both subpopulations contract after
+  // tmax, and the split conserves the peak total.
+  const cmax = seed * Math.exp(rhoBase * tmax);
+  const decayArea = (k: number) => -Math.expm1(-k * (28 - tmax)) / k;
+  const auc28 = (cmax - seed) / rhoBase + cmax * (
+    (1 - memFraction) * decayArea(alphaContraction) + memFraction * decayArea(betaMemory)
+  );
   const series: CartCkResult['series'] = [];
-
-  for (let s = 0; s <= steps; s++) {
-    const day = s * dt;
-    const total = eff + mem;
-    if (total > cmax) cmax = total;
-    if (day < 28) auc28 += total * dt;
-
-    if (s % 4 === 0) {
-      series.push({
-        day: Number(day.toFixed(1)),
-        effector_copiesUg: Number(eff.toFixed(0)),
-        memory_copiesUg: Number(mem.toFixed(0)),
-        totalCarT_copiesUg: Number(total.toFixed(0)),
-      });
-    }
-
-    // The final sample is the endpoint. Keep the summary on that same day.
-    if (s === steps) break;
-
-    if (day < tmax) {
-      // Exponential antigen-driven expansion
-      eff = eff * Math.exp(rhoBase * dt);
-      if (day + dt >= tmax) {
-        mem = eff * memFraction;
-        eff = eff * (1 - memFraction);
-      }
-    } else {
-      // Bi-exponential contraction + memory persistence
-      eff = eff * Math.exp(-alphaContraction * dt);
-      mem = mem * Math.exp(-betaMemory * dt);
-    }
+  for (let day = 0; day <= 90; day++) {
+    const age = day - tmax;
+    const eff = age < 0 ? seed * Math.exp(rhoBase * day)
+      : cmax * (1 - memFraction) * Math.exp(-alphaContraction * age);
+    const mem = age < 0 ? 0 : cmax * memFraction * Math.exp(-betaMemory * age);
+    series.push({
+      day,
+      effector_copiesUg: Math.round(eff),
+      memory_copiesUg: Math.round(mem),
+      totalCarT_copiesUg: Math.round(eff + mem),
+    });
   }
 
-  const day90Persistence = eff + mem;
+  const day90Persistence = series[90].totalCarT_copiesUg;
   // CR probability rises with log10(AUC0-28d); Severe CRS rises with Cmax * tumor burden, reduced by tocilizumab
   const logAuc = Math.log10(Math.max(auc28, 10));
   const crProbabilityPct = (1 / (1 + Math.exp(-(2.1 * (logAuc - 4.4))))) * 100;
@@ -326,7 +300,7 @@ export function simulateCartCellularKinetics(input: CartCkInput): CartCkResult {
     cmax_copiesUg: Math.round(cmax),
     tmax_days: tmax,
     auc0to28d_copiesDayUg: Math.round(auc28),
-    day90Persistence_copiesUg: Math.round(day90Persistence),
+    day90Persistence_copiesUg: day90Persistence,
     severeCrsRiskPct: Number(severeCrsRiskPct.toFixed(1)),
     crProbabilityPct: Number(crProbabilityPct.toFixed(1)),
     series,
@@ -361,13 +335,13 @@ export interface PediatricBridgeResult {
 }
 
 export function simulatePediatricWeightTiers(input: PediatricBridgeInput): PediatricBridgeResult {
-  // Dupilumab-inspired SC mAb linear+TMDD effective clearance allometric scaling
+  // SC mAb linear effective clearance with allometric scaling
   // Reference 75 kg adult receiving 300 mg Q2W (F = 0.64, CL = 0.14 L/day)
   const f = 0.64;
   const clRef = 0.14; // L/day at 75 kg
   const adultRefCavg = (300 * f) / (clRef * 14); // mg/L = ug/mL (~97.96 ug/mL)
   const adultP5 = adultRefCavg * 0.55;
-  const adultP95 = adultRefCavg * 1.75; // ~34% CV log-normal 95th percentile exp(1.645*0.34)
+  const adultP95 = adultRefCavg * 1.75; // Assumed reference limits, not fitted population quantiles
 
   const weights = [15, 20, 25, 29, 30, 38, 45, 55, 59, 60, 75, 90];
   let matched = 0;
@@ -453,21 +427,21 @@ export function simulateAdaImpact(input: AdaImpactInput): AdaImpactResult {
   let wk12Eff = 0;
   let wk52Eff = 0;
 
+  // Instantaneous absorbed fraction per dose. Integrate the ADA ramp
+  // over each interval without applying later clearance to past doses.
+  const jump = dose * f / v;
+  const kWeek = 7 * clBase / v;
+  const age = (wk: number) => Math.max(0, wk - input.adaOnsetWeek);
+  const rampIntegral = (wk: number) => age(wk) + 6 * Math.expm1(-age(wk) / 6);
+  let troughNeg = 0;
+  let troughPos = 0;
   for (let wk = 2; wk <= 52; wk += 2) {
-    // Approximate steady-state trough with smooth onset of ADA clearance acceleration
-    const clNeg = clBase;
-    const ramp = wk < input.adaOnsetWeek ? 0 : 1 - Math.exp(-(wk - input.adaOnsetWeek) / 6);
-    const clPos = clBase * (1 + (input.adaClMultiplier - 1) * ramp);
+    const ramp = -Math.expm1(-age(wk) / 6);
+    const area = rampIntegral(wk) - rampIntegral(wk - 2);
+    troughNeg = (troughNeg + jump) * Math.exp(-2 * kWeek);
+    troughPos = (troughPos + jump) * Math.exp(-kWeek * (2 + (input.adaClMultiplier - 1) * area));
 
-    const kNeg = clNeg / v;
-    const kPos = clPos / v;
-    const accumNeg = 1 - Math.exp(-kNeg * wk * 7);
-    const accumPos = 1 - Math.exp(-kPos * wk * 7);
-
-    const troughNeg = ((dose * f) / v) * (Math.exp(-kNeg * 14) / (1 - Math.exp(-kNeg * 14))) * accumNeg;
-    const troughPos = ((dose * f) / v) * (Math.exp(-kPos * 14) / (1 - Math.exp(-kPos * 14))) * accumPos;
-
-    // Neutralizing antibodies reduce effective free potency (raise apparent EC50 by 4x at full titer)
+    // At full titer apparent EC50 rises to 4.5 times baseline.
     const ec50Eff = input.isNeutralizing ? ec50 * (1 + 3.5 * ramp) : ec50;
     const effNeg = (emax * troughNeg) / (ec50 + troughNeg);
     const effPos = (emax * troughPos) / (ec50Eff + troughPos);
@@ -553,26 +527,25 @@ export function evaluateOrganImpairmentLabeling(
     // For low-extraction drugs, CLu = CL / fu => AUCu_ratio = Total_AUC_ratio * (fu_imp / fu_norm)
     const unboundAucRatio = totalAucRatio * sc.fuRatio;
 
-    let recommendedDose = input.standardDose_mg;
-    let action: OrganGroupRow['uspiAction'] = 'NO_CHANGE';
-
-    if (unboundAucRatio <= input.safetyCeilingMultiplier) {
-      recommendedDose = input.standardDose_mg;
-      action = 'NO_CHANGE';
-    } else {
-      // Find largest commercial tablet strength bringing unbound AUC ratio below safety ceiling & above efficacy floor
-      const candidate = availableStrengths.find((d) => {
-        const adj = unboundAucRatio * (d / input.standardDose_mg);
-        return adj <= input.safetyCeilingMultiplier && adj >= input.efficacyFloorMultiplier;
-      });
-      if (candidate) {
-        recommendedDose = candidate;
-        action = 'DOSE_REDUCE';
-      } else {
-        recommendedDose = 0;
-        action = 'AVOID_OR_CONTRAINDICATE';
+    // Both boundaries apply to the original dose as well as reductions.
+    // Ignore only floating-point noise at mathematically equal boundaries.
+    const floor = input.efficacyFloorMultiplier;
+    const ceiling = input.safetyCeilingMultiplier;
+    const snap = (x: number) => {
+      for (const limit of [floor, ceiling]) {
+        if (Math.abs(x - limit) <= 8 * Number.EPSILON * limit) return limit;
       }
-    }
+      return x;
+    };
+    const display = (x: number) => snap(x) > ceiling
+      ? -roundAtCutoff(-snap(x), 2, -ceiling) : roundAtCutoff(snap(x), 2, floor);
+    const recommendedDose = availableStrengths.find(d => {
+      const adjusted = snap(unboundAucRatio * (d / input.standardDose_mg));
+      return adjusted >= floor && adjusted <= ceiling;
+    }) ?? 0;
+    const action: OrganGroupRow['uspiAction'] = recommendedDose === 0
+      ? 'AVOID_OR_CONTRAINDICATE'
+      : recommendedDose === input.standardDose_mg ? 'NO_CHANGE' : 'DOSE_REDUCE';
 
     const adjustedUnboundRatio =
       recommendedDose > 0 ? unboundAucRatio * (recommendedDose / input.standardDose_mg) : 0;
@@ -580,9 +553,9 @@ export function evaluateOrganImpairmentLabeling(
     return {
       group: sc.group,
       totalAucRatio: Number(totalAucRatio.toFixed(2)),
-      unboundAucRatio: Number(unboundAucRatio.toFixed(2)),
+      unboundAucRatio: display(unboundAucRatio),
       recommendedDose_mg: recommendedDose,
-      adjustedUnboundRatio: Number(adjustedUnboundRatio.toFixed(2)),
+      adjustedUnboundRatio: display(adjustedUnboundRatio),
       uspiAction: action,
     };
   });
@@ -629,68 +602,53 @@ export function simulateProtacDegrader(input: ProtacInput): ProtacResult {
 
   // Ternary complex hook function normalized to its peak at C_hook = sqrt(Kd_T * Kd_E3)
   const hookPeakConc_nM = Math.sqrt(input.kdTarget_nM * input.kdE3_nM);
-  const evalTernary = (c: number) => {
-    const a = c / input.kdTarget_nM;
-    const b = c / input.kdE3_nM;
-    // Classic bell-shaped ternary equilibrium normalized to its peak at sqrt(Kd_POI * Kd_E3):
-    const bell = (a / ((1 + a) * (1 + b))) * Math.sqrt(input.cooperativityAlpha);
-    const bellPeak =
-      ((hookPeakConc_nM / input.kdTarget_nM) /
-        ((1 + hookPeakConc_nM / input.kdTarget_nM) * (1 + hookPeakConc_nM / input.kdE3_nM))) *
-      Math.sqrt(input.cooperativityAlpha);
-    return Math.min(1.0, bell / Math.max(bellPeak, 1e-9));
+  // In this normalized teaching model the common sqrt(alpha) scale
+  // cancels. It cannot identify an independent effect on degradation.
+  const bell = (c: number) => c / ((input.kdTarget_nM + c) * (input.kdE3_nM + c));
+  const bellPeak = bell(hookPeakConc_nM);
+  const evalTernary = (c: number) => Math.min(1, bell(c) / bellPeak);
+
+  // Finite sum of first-order oral inputs at 0, 24, ..., 144 h.
+  const tau = 24;
+  const scale = input.dose_mg * input.foodMultiplier * mgLtoNm * ka / (vF_L * (ka - kel));
+  const sum = (k: number, n: number) => Math.expm1(-k * n * tau) / Math.expm1(-k * tau);
+  const concentration = (hr: number) => {
+    const n = Math.min(7, Math.floor(hr / tau) + 1);
+    const t = hr - (n - 1) * tau;
+    return scale * (sum(kel, n) * Math.exp(-kel * t) - sum(ka, n) * Math.exp(-ka * t));
   };
-
-  const dt = 0.25; // hr
-  const totalHr = 168; // 7 QD doses
-  const steps = Math.round(totalHr / dt);
-  const doseIntervalSteps = Math.round(24 / dt);
-
-  let gut = 0;
-  let cent = 0;
-  let target = 100; // % baseline target protein
-  let cmax = 0;
+  const peakTime = Math.log(ka * sum(ka, 7) / (kel * sum(kel, 7))) / (ka - kel);
+  const cmax = concentration(6 * tau + peakTime);
+  const dt = 0.05;
+  const steps = Math.round(7 * tau / dt);
+  let target = 100;
   let minTargetLastDay = 100;
   let maxTargetLastDay = 0;
   const series: ProtacResult['series'] = [];
-
+  const rate = (hr: number) => kdeg + kcatMax * evalTernary(concentration(hr));
   for (let s = 0; s <= steps; s++) {
     const hr = s * dt;
-    if (s % doseIntervalSteps === 0 && s < steps) {
-      gut += input.dose_mg * input.foodMultiplier;
-    }
-    const conc_nM = (cent / vF_L) * mgLtoNm;
-    const ternary = evalTernary(conc_nM);
-    if (hr >= 144) {
-      cmax = Math.max(cmax, conc_nM);
+    if (hr >= 6 * tau) {
       minTargetLastDay = Math.min(minTargetLastDay, target);
       maxTargetLastDay = Math.max(maxTargetLastDay, target);
     }
-    if (s % 4 === 0) {
+    if (s % 20 === 0) {
+      const conc = concentration(hr);
       series.push({
-        hour: Number(hr.toFixed(1)),
-        conc_nM: Number(conc_nM.toFixed(1)),
+        hour: hr,
+        conc_nM: Number(conc.toFixed(1)),
         targetRemainingPct: Number(target.toFixed(1)),
-        ternaryDrivePct: Number((ternary * 100).toFixed(1)),
+        ternaryDrivePct: Number((evalTernary(conc) * 100).toFixed(1)),
       });
     }
-
-    // RK4 step
-    const deriv = (g: number, cAmt: number, tProt: number) => {
-      const cNm = (cAmt / vF_L) * mgLtoNm;
-      const tern = evalTernary(cNm);
-      const dG = -ka * g;
-      const dC = ka * g - kel * cAmt;
-      const dT = kdeg * 100 - (kdeg + kcatMax * tern) * tProt;
-      return [dG, dC, dT] as const;
-    };
-    const [k1g, k1c, k1t] = deriv(gut, cent, target);
-    const [k2g, k2c, k2t] = deriv(gut + 0.5 * dt * k1g, cent + 0.5 * dt * k1c, target + 0.5 * dt * k1t);
-    const [k3g, k3c, k3t] = deriv(gut + 0.5 * dt * k2g, cent + 0.5 * dt * k2c, target + 0.5 * dt * k2t);
-    const [k4g, k4c, k4t] = deriv(gut + dt * k3g, cent + dt * k3c, target + dt * k3t);
-    gut = Math.max(0, gut + (dt / 6) * (k1g + 2 * k2g + 2 * k3g + k4g));
-    cent = Math.max(0, cent + (dt / 6) * (k1c + 2 * k2c + 2 * k3c + k4c));
-    target = Math.max(2, Math.min(100, target + (dt / 6) * (k1t + 2 * k2t + 2 * k3t + k4t)));
+    if (s === steps) break;
+    // RK4 only for protein turnover. The physical lower bound is zero.
+    const mid = rate(hr + dt / 2);
+    const k1 = kdeg * 100 - rate(hr) * target;
+    const k2 = kdeg * 100 - mid * (target + dt * k1 / 2);
+    const k3 = kdeg * 100 - mid * (target + dt * k2 / 2);
+    const k4 = kdeg * 100 - rate(hr + dt) * (target + dt * k3);
+    target += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
   }
 
   return {
@@ -714,6 +672,8 @@ export interface AlphaTatInput {
   rbeFactor: number; // Relative Biological Effectiveness for high-LET alpha (typically 5)
 }
 
+// Legacy _SvEq keys hold RBE-weighted absorbed doses in Gy(RBE).
+// They must not be interpreted as radiation protection quantities in Sv.
 export interface AlphaTatResult {
   kidneyPhysicalDose_Gy: number;
   kidneyRbeDose_SvEq: number;
@@ -730,8 +690,8 @@ export interface AlphaTatResult {
 }
 
 export function simulateAlphaTatRecoil(input: AlphaTatInput): AlphaTatResult {
-  // Illustrative Ac-225-PSMA-617 dosimetry benchmarks (Kratochwil et al., JNM 2017):
-  // Parent + retained chain kidney ~0.12 Gy/MBq physical -> ~0.60 Sv_RBE5/MBq;
+  // Illustrative Ac-225-PSMA-617 simulation coefficients.
+  // Parent + retained chain kidney 0.11 Gy/MBq physical.
   // Recoil daughter Bi-213 adds additional renal burden scaled by recoilKidneyRedistPct
   const totalMBq = input.activityPerCycle_MBq * input.cycles;
   const parentKidneyPhys = totalMBq * 0.11;
@@ -739,7 +699,7 @@ export function simulateAlphaTatRecoil(input: AlphaTatInput): AlphaTatResult {
   const kidneyPhysicalDose_Gy = parentKidneyPhys + recoilKidneyPhys;
   const kidneyRbeDose_SvEq = kidneyPhysicalDose_Gy * input.rbeFactor;
 
-  const salivaryParentRbe = totalMBq * 0.44 * input.rbeFactor; // ~2.2 Sv_RBE5/MBq
+  const salivaryParentRbe = totalMBq * 0.44 * input.rbeFactor; // 2.2 Gy(RBE)/MBq for RBE 5
   const salivaryRecoilRbe = totalMBq * 0.04 * input.rbeFactor;
   const salivaryRbeDose_SvEq = salivaryParentRbe + salivaryRecoilRbe;
 
@@ -750,7 +710,7 @@ export function simulateAlphaTatRecoil(input: AlphaTatInput): AlphaTatResult {
 
   return {
     kidneyPhysicalDose_Gy: Number(kidneyPhysicalDose_Gy.toFixed(2)),
-    kidneyRbeDose_SvEq: Number(kidneyRbeDose_SvEq.toFixed(1)),
+    kidneyRbeDose_SvEq: -roundAtCutoff(-kidneyRbeDose_SvEq, 1, -23),
     salivaryRbeDose_SvEq: Number(salivaryRbeDose_SvEq.toFixed(1)),
     tumorRbeDose_SvEq: Number(tumorRecoilLoss.toFixed(1)),
     severeXerostomiaRiskPct: Number(severeXerostomiaRiskPct.toFixed(1)),
@@ -760,7 +720,7 @@ export function simulateAlphaTatRecoil(input: AlphaTatInput): AlphaTatResult {
         organ: 'Kidneys',
         parentDose_SvEq: Number((parentKidneyPhys * input.rbeFactor).toFixed(1)),
         recoilDaughterDose_SvEq: Number((recoilKidneyPhys * input.rbeFactor).toFixed(1)),
-        total_SvEq: Number(kidneyRbeDose_SvEq.toFixed(1)),
+        total_SvEq: -roundAtCutoff(-kidneyRbeDose_SvEq, 1, -23),
       },
       {
         organ: 'Salivary Glands',

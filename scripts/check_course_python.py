@@ -30,7 +30,7 @@ MARKERS = {
     'C35': 'IVIVC Pred GMR', 'C48': 'Mean C_ss', 'C52': 'Synthetic held-out MAE',
     'C62': 'AUCR=', 'C67': 'VE_Severe', 'C71': 'Oral Exposure Collapse Factor',
     'C72': 'hERG Margin', 'C74': 'Pred AUC', 'C76': 'M4 Unbound Pharmacologic Activity Share',
-    'C79': 'Intact Prodrug Share', 'C80': 'Scenario B=', 'C94': 'Pred Day3 Retic Drop',
+    'C79': 'Intact fraction proxy, not AUC share', 'C80': 'Scenario B=', 'C94': 'Illustrative Retic Drop',
     'C96': 'PBMC Trough', 'C98': 'Pred CL/F', 'C99': 'Peak KD',
     'C101': 'Transd:', 'C103': 'IRR Index:', 'C104': 'Vitreous Ratio',
     'C110': 'AUCR (+Moderate Inhib)', 'C112': 'AUC Ratio=', 'C113': 'GMR vs Fasted',

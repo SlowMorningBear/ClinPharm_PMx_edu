@@ -4,7 +4,7 @@
   "wave": 13,
   "titleZh": "FIH 前种属间血浆蛋白结合（fu）10 倍漂移：游离暴露安全窗（NOAEL AUC_u）重算与毒理覆盖重估",
   "titleEn": "10-Fold Cross-Species Plasma Protein Binding (fu) Shift Ahead of FIH: Recalculating Unbound Safety Margins (NOAEL AUC_u) & Toxicology Coverage",
-  "subtitleZh": "自免小分子抑制剂 IMX-720 按总血药浓度算出的食蟹猴 GLP NOAEL 暴露貌似有高达 12 倍的「虚假宽大安全窗」，但最终平衡透析复测竟爆出人血浆游离分数（fu = 0.20）高达食蟹猴（fu = 0.02）的 10 倍！按游离药物假说（Free Drug Hypothesis）重算后，原本 12× 安全窗瞬间崩塌至 1.2× 且 hERG 游离安全边际跌破 Redfern 30× 红线——如何在 Pre-IND 前夜重构游离暴露毒理覆盖与安全爬坡策略？",
+  "subtitleZh": "按相同暴露窗重算游离与总暴露边际，分别评估分次给药对峰值和 AUC 的影响，并用实测 PK 与心电结果核实。原案用 8 µM 除以 0.4 µM 得 20 倍。只有游离峰浓确实下降 45% 时，边际才升至 36.4 倍。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Plasma Protein Binding"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服自免小分子 IMX-720 及其 Pre-IND 种属间血浆蛋白结合（fu）10 倍漂移危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的游离药物假说与血浆蛋白结合经典综述（Smith, Di & Kerns, Nat Rev Drug Discov 2010, PMID 21119731；Benet & Hoener, CPT 2002, PMID 11907485；Trainor, Expert Opin Drug Discov 2007, PMID 23496037）及 FDA 2005 FIH MRSD 指南均为已验证真实文献与官方监管准则。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板用 IC50 25 µM，原案用 8 µM。两组均取人猴 fu 比 10，比较相同及不同的输出。",
   "learningObjectivesZh": [
-    "深刻掌握「游离药物假说（Free Drug Hypothesis）」在临床前-临床转化中的铁律：决定靶点药效、脱靶毒性、hERG 心脏安全边际与 GLP NOAEL 覆盖度的核心物理量永远是游离暴露（AUC_u / Cmax_u），而非表观总血药浓度。",
-    "学会精准识别「fu_人 ≫ fu_动物」（本案 10 倍漂移）制造的致命「虚假高安全窗幻觉」——总浓度看似 12× 覆盖实则游离暴露仅 1.2×，以及由此触发的 Redfern hERG 30× 失守与安全系数重算。",
-    "掌握高蛋白结合化合物（fu < 0.02）的平衡透析/超速离心精准测定防伪方法（防吸附/非平衡假象）及发现真实 10 倍漂移后的三步挽救路径：下调 FIH 暴露封顶、排查备选毒理种属游离覆盖、或在必要时补做高剂量 GLP 毒理。"
+    "逐物种列出总暴露与游离暴露，标注采样窗口和游离分数测量范围。",
+    "比较分次给药的峰浓和日总暴露，检查假设的 45% 降幅是否与吸收和消除相符。",
+    "在同一时间轴核对浓度、心电与耐受性，分析暴露覆盖不足是否源于测定或制剂限制。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -42,7 +42,7 @@
     "timestamp": "Fri 4:20 PM EST • Pre-IND Integrated Summary of Safety Review",
     "urgencyTag": "Unbound Margin Collapse",
     "bodyEn": "Team,\n\nWhile finalizing the IMX-720 Pre-IND package (oral small-molecule JAK/IRAK pathway modulator for moderate-to-severe atopic dermatitis), our definitive GLP-compliant equilibrium dialysis (RED + dilution/ultracentrifugation cross-check) just returned a bombshell:\n- Earlier discovery screening assumed similar ~95% protein binding across species.\n- Definitive assay confirms: fu_human = 0.20 (80% bound), fu_rat = 0.04 (96% bound), and fu_cyno = 0.02 (98% bound) — a 10-fold higher unbound fraction in humans than in our pivotal non-rodent GLP species (cynomolgus monkey)!\n\nLook at what this 10x shift does to our safety margins at the projected human therapeutic exposure (Total AUC_ss = 10 ug*hr/mL, Total Cmax = 2.0 uM):\n1. Cyno 28-day GLP NOAEL Total AUC = 120 ug*hr/mL -> Total Exposure Margin looked like a comfortable 12x, BUT Unbound AUC_u Margin (120*0.02 vs 10*0.20 = 2.4 vs 2.0 ug*hr/mL) COLLAPSES TO 1.2x!\n2. Rat 28-day GLP NOAEL Total AUC = 90 ug*hr/mL -> Unbound AUC_u = 3.6 ug*hr/mL (only 1.8x margin!).\n3. In vitro hERG IC50 = 8.0 uM -> Based on total Cmax = 2.0 uM and fu_human = 0.20, unbound Cmax_u = 0.40 uM, giving a Redfern hERG margin of only 20x (BELOW the 30x safety threshold!).\n\nToxicology insists FDA only looks at total AUC in many older INDs and wants to submit on Monday. How must Clinical Pharmacology respond?",
-    "walkthroughZh": "自免小分子 IMX-720 原定周一递交 Pre-IND 资料包，周五下午却被一份终版血浆蛋白结合（PPB）复测报告劈头浇了盆冰水！早期筛选曾粗糙假设人、猴、大鼠蛋白结合率差不多，按总浓度看，食蟹猴 28 天 GLP NOAEL 总 AUC（120 µg·h/mL）高出预测人治疗总 AUC（10 µg·h/mL）整整 12 倍，全员一度高枕无忧！结果终版平衡透析与超速离心双法复测证实：食蟹猴 fu 仅 0.02（98% 结合），大鼠 fu 仅 0.04，而人血浆 fu 高达 0.20——人游离分数竟是食蟹猴的整整 10 倍！按游离药物假说（Free Drug Hypothesis）重算，原本 12× 豪华安全窗瞬间腰斩十倍只剩 1.2×，更要命的是人游离峰浓（0.40 µM）撞上 hERG IC50（8.0 µM），Redfern 心脏安全边际骤降至 20×（击穿 30× 国际安全红线）！毒理部门还想按总浓度蒙混过关周一强报——临床药理必须立刻拉响拉闸警报！",
+    "walkthroughZh": "读信时先核对以下问题。逐物种列出总暴露与游离暴露，标注采样窗口和游离分数测量范围。比较分次给药的峰浓和日总暴露，检查假设的 45% 降幅是否与吸收和消除相符。",
     "assetProfile": [
       {
         "label": "Asset & Indication",
@@ -128,12 +128,12 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：按游离药物假说全面重算安全矩阵，将 FIH 封顶严锁于猴游离 NOAEL（≤2.4 µg·h/mL），改用 BID 削峰 45% 将 hERG 边际抬至 ≥36× 并嵌 cQTc，再依实测人体 PK 决策 13 周 GLP 提窗",
-        "summaryZh": "滴水不漏的 Principal 级科学止险与资产抢救决策：① 彻底透明地以游离暴露（AUC_u / Cmax_u）重构 Pre-IND 安全表，向 FDA 呈现严谨诚实的定量把控；② 将 FIH SAD/MAD 游离暴露封顶严锁在食蟹猴游离 NOAEL（2.4 µg·h/mL，支持完整验证人体 PK、靶点结合与低端药效），避免任何越界风险并无需盲目延误首进人体验证；③ 精准抓出 hERG 是峰浓 Cmax_u 驱动而非 AUC_u 驱动，通过 BID 分次给药或缓释制剂削峰 45% 直接把 Redfern hERG 边际从 20× 抬升至 ≥36× 并叠加密集 cQTc 采血；④ 并行审计食蟹猴高剂量组是否因混悬液溶解度受限导致游离暴露未拉满，决定在 Phase 1b 前以 SDD 使能制剂精准拓宽毒理游离安全窗！",
+        "label": "方案 D：按相同暴露窗重算游离与总暴露边际，分别评估分次给药对峰值和 AUC 的影响，并用实测 PK 与心电结果核实",
+        "summaryZh": "原案用 8 µM 除以 0.4 µM 得 20 倍。只有游离峰浓确实下降 45% 时，边际才升至 36.4 倍。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2005 FIH 指南、ICH M3(R2)、ICH E14/S7B 及 EMA 2017 对游离暴露封顶与心脏安全边际的最高审查标准，既保全 IND 顺利获批又零诚信瑕疵。",
-        "scientificCritiqueZh": "炉火纯青地运用游离药物假说拆解了「AUC_u 驱动系统毒理覆盖」与「Cmax_u 驱动 hERG 边际」两大独立维度，把一场看似绝望的 10× fu 漂移危机拆解为可执行的定量工程路径。",
-        "crossFunctionalImpactZh": "无需立刻重跑昂贵 28 天 GLP 毒理即可安全启动 FIH 获取真实人体游离 PK 与靶点 PD，同时给毒理与 CMC 赢得 6 个月黄金窗口按真实人体数据精准决定后续高暴露毒理投资！"
+        "regulatoryRiskZh": "总浓度、游离浓度和组织暴露代表不同问题。分次给药的削峰幅度受吸收和蓄积影响，hERG 体外比值不能证明心脏安全或替代 QT 评估。",
+        "scientificCritiqueZh": "猴总 AUC 边际 12 倍，按 0.02/0.20 换算为游离边际 1.2 倍。若两个物种的游离分数随浓度变化，应分别积分游离浓度。",
+        "crossFunctionalImpactZh": "在同一时间轴核对浓度、心电与耐受性，分析暴露覆盖不足是否源于测定或制剂限制。"
       }
     ]
   },
@@ -247,21 +247,17 @@
         "title": "游离药物假说下的跨种属真实毒理安全窗重算方程（Smith et al. 2010）",
         "latex": "\\text{SM}_{\\text{unbound}} = \\frac{\\text{AUC}_{u,\\text{NOAEL}}}{\\text{AUC}_{u,\\text{human}}} = \\frac{\\text{AUC}_{\\text{total,NOAEL}} \\cdot f_{u,\\text{tox}}}{\\text{AUC}_{\\text{total,human}} \\cdot f_{u,\\text{human}}} = \\text{SM}_{\\text{total}} \\times \\left(\\frac{f_{u,\\text{tox}}}{f_{u,\\text{human}}}\\right)",
         "variablesZh": [
-          "\\text{SM}_{\\text{total}}：传统按血浆总浓度计算的表面安全窗（本案食蟹猴为 120 / 10 = 12×）",
-          "f_{u,\\text{tox}} / f_{u,\\text{human}}：毒理种属与人血浆游离分数比（本案 0.02 / 0.20 = 0.10，导致真实安全窗直接缩水 10 倍！）",
-          "\\text{SM}_{\\text{unbound}}：真正决定受体占位与非靶点器官毒性的游离暴露安全窗（本案骤降至 1.2×）"
+          "动物和人体总 AUC 使用相同分析物及积分区间，游离分数假定在各自浓度范围内恒定。"
         ],
-        "interpretationZh": "只要种属间 fu 漂移超过 2–3 倍，总浓度安全窗便完全丧失参考价值；所有 Pre-IND 毒理覆盖与 FIH 暴露封顶必须以游离暴露 AUC_u 和 Cmax_u 为唯一通用货币。"
+        "interpretationZh": "12×0.02/0.20=1.2 倍，不能写成零。对游离分数跨浓度变化的情况需逐时点积分。"
       },
       {
-        "title": "Redfern hERG 游离峰浓安全边际与 BID 削峰提边际方程（ICH S7B/E14）",
-        "latex": "\\text{Margin}_{\\text{hERG}} = \\frac{\\text{IC}_{50,\\text{hERG}}}{C_{\\max,u,\\text{human}}} = \\frac{\\text{IC}_{50,\\text{hERG}}}{C_{\\max,\\text{total}} \\cdot f_{u,\\text{human}}} \\ge 30, \\qquad C_{\\max,u,\\text{BID}} \\approx 0.55 \\cdot C_{\\max,u,\\text{QD}}",
+        "title": "游离峰浓度与 hERG 比值",
+        "latex": "M=IC_{50}/(C_{max}f_u),\\quad M_{BID}/M_{QD}=C_{max,u,QD}/C_{max,u,BID}",
         "variablesZh": [
-          "\\text{IC}_{50,\\text{hERG}}：全细胞膜片钳在生理温度（37°C）下测得的 hERG 钾通道半数抑制游离浓度（µM）",
-          "C_{\\max,u,\\text{human}}：人体治疗剂量下的最高游离血浆峰浓度（须计入高脂餐或稳态蓄积最坏情景）",
-          "\\text{Redfern 30}\\times\\text{ 基准}：游离 hERG IC50 / Cmax_u ≥ 30 倍是业界与 ICH S7B 公认的临床低 TdP/QT 延长风险安全基准"
+          "分子和分母按同一浓度单位，比较试验液中有效浓度与血浆游离浓度。"
         ],
-        "interpretationZh": "因 hERG 阻断为瞬时游离峰浓驱动，当游离 Cmax_u 导致边际跌至 20× 时，改用每日两次（BID）或控释剂型在保持日均药效 AUC_u 不变下削峰 45%，即可立竿见影突破 30× 红线。"
+        "interpretationZh": "削峰幅度须从给药方案和 PK 数据估计，不能由给药频次直接推出。"
       }
     ],
     "codeSnippets": [
@@ -269,12 +265,12 @@
         "language": "Python",
         "title": "种属 fu 漂移游离暴露安全窗重算与 BID 削峰 hERG 挽救 Python 脚本",
         "code": "# IMX-720 Pre-IND Unbound Safety Margin & Redfern hERG Recalculation\nspecies_data = {\n    'Cyno_NOAEL': {'auc_tot': 120.0, 'cmax_tot_uM': 24.0, 'fu': 0.02},\n    'Rat_NOAEL':  {'auc_tot':  90.0, 'cmax_tot_uM': 18.0, 'fu': 0.04},\n}\nhuman_qd = {'auc_tot': 10.0, 'cmax_tot_uM': 2.0, 'fu': 0.20}\nhuman_bid = {'auc_tot': 10.0, 'cmax_tot_uM': 1.1, 'fu': 0.20} # 45% peak shaving at identical daily AUC\nherg_ic50_uM = 8.0\n\n# 1. Total vs Unbound Exposure Margins\nh_auc_u = human_qd['auc_tot'] * human_qd['fu']\nfor sp, vals in species_data.items():\n    sm_tot = vals['auc_tot'] / human_qd['auc_tot']\n    sp_auc_u = vals['auc_tot'] * vals['fu']\n    sm_u = sp_auc_u / h_auc_u\n    print(f'{sp:10s} | Total Margin: {sm_tot:5.1f}x | Unbound AUC_u: {sp_auc_u:.2f} vs {h_auc_u:.2f} -> Unbound Margin: {sm_u:.2f}x')\n\n# 2. Redfern hERG Safety Margin: QD vs BID Peak Shaving\nfor name, reg in [('QD Regimen', human_qd), ('BID Peak-Shaved', human_bid)]:\n    cmax_u = reg['cmax_tot_uM'] * reg['fu']\n    herg_m = herg_ic50_uM / cmax_u\n    status = 'PASS (>=30x)' if herg_m >= 30.0 else 'ALERT (<30x)'\n    print(f'{name:16s} | Human Cmax_u = {cmax_u:.3f} uM | hERG Margin = {herg_m:5.1f}x [{status}]')",
-        "purposeZh": "精准对比食蟹猴与大鼠的总浓度安全窗 vs 游离暴露安全窗，并定量验证 BID 削峰如何将 Redfern hERG 边际从 20× 抬升至 36.4×。"
+        "purposeZh": "面板用 IC50 25 µM，原案用 8 µM。两组均取人猴 fu 比 10，比较相同及不同的输出。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
       "labelZh": "IMX-720 种属 fu 漂移（人 0.20 vs 动物 0.02，10× 差）游离安全窗崩塌",
-      "targetHintZh": "输入 fu_human=0.20 vs fu_animal=0.02，直观暴露总暴露 10× 边际在游离层面归零的危机。",
+      "targetHintZh": "面板用 IC50 25 µM，原案用 8 µM。两组均取人猴 fu 比 10，比较相同及不同的输出。",
       "params": {
         "herg": 25,
         "cmax": 2.0,
@@ -286,25 +282,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理力排众议拦截了「按总浓度 12× 蒙混申报」的高危提议，用游离药物假说全面重构 Pre-IND 游离暴露安全矩阵：诚实将 FIH 暴露封顶红线锚定于食蟹猴游离 NOAEL（AUC_u = 2.4 µg·h/mL），同时通过 BID 分次给药削减游离峰浓 45% 把 Redfern hERG 边际从 20× 精准拉升至 36.4×（并嵌入高精浓度-QTc 监测）；此举既让 IMX-720 零延误、零 Clinical Hold 顺利进入 FIH 实测人游离 PK/PD，又为后续是否需用使能制剂补做高游离暴露 GLP 毒理争取到 6 个月黄金数据验证期。",
+    "executiveSummaryZh": "猴总 AUC 边际 12 倍，按 0.02/0.20 换算为游离边际 1.2 倍。若两个物种的游离分数随浓度变化，应分别积分游离浓度。原案用 8 µM 除以 0.4 µM 得 20 倍。只有游离峰浓确实下降 45% 时，边际才升至 36.4 倍。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：透明重构 Pre-IND 游离安全矩阵，确立游离 AUC_u 硬封顶护栏",
-        "detailZh": "向 FDA 完整递交正交法（RED + 超速离心）确证的跨种属 fu 报告，明确指出 10× 人/猴结合差异并将 FIH SAD/MAD 硬暴露封顶设定为食蟹猴游离 NOAEL（AUC_u ≤ 2.4 µg·h/mL；大鼠 ≤ 3.6 µg·h/mL），彻底杜绝按总浓度爬坡越界。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "逐物种列出总暴露与游离暴露，标注采样窗口和游离分数测量范围。",
         "deliverable": "Pre-IND Unbound Exposure Safety Margin & Species PPB Reconciliation Report"
       },
       {
-        "stepTitle": "第二步：启用 BID 分次给药削峰策略破局 hERG 30× 并植入 ICH E14 集中 cQTc",
-        "detailZh": "向临床与 CMC 证明改用 BID（或后续控释片）维持日均 AUC_u = 2.0 µg·h/mL 不变即可将游离峰浓压至 0.22 µM（hERG 边际 36.4×），并在 SAD/MAD 同步配置三重 12 导联 Holter 心电图以在 Phase 1 尽早完成浓度-QTc 阴性豁免（替代独立 TQT）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "比较分次给药的峰浓和日总暴露，检查假设的 45% 降幅是否与吸收和消除相符。",
         "deliverable": "BID Peak-Shaving PK/hERG Memo & Integrated FIH cQTc Sampling Plan"
       },
       {
-        "stepTitle": "第三步：审计大动物高剂量游离暴露瓶颈，规划 Phase 1b 前毒理安全窗拓宽路径",
-        "detailZh": "复核 28 天猴 GLP 研究中高剂量组（如 100 mg/kg）是否受限于晶型溶解度平台未能进一步拉高游离暴露；待 FIH 首两队列实测人游离 CL 与目标抑制 IC50 落地后，若仍需更高治疗游离暴露，采用无定形固体分散体（SDD）在 13 周 GLP 毒理中将猴游离 NOAEL 推高 4–5 倍。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "在同一时间轴核对浓度、心电与耐受性，分析暴露覆盖不足是否源于测定或制剂限制。",
         "deliverable": "Toxicology Exposure Enhancement Roadmap (13-Week GLP Formulation Strategy)"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理与毒理审评团队对「种属 fu 漂移超过 3 倍」有极高警觉性。申办方若企图在摘要中只报总浓度，必然招致严厉发补甚至直接 Clinical Hold；相反，主动揭示 10× 漂移、以正交法确证 fu 数据、严格按游离暴露设封顶上限并用 BID 削峰将 hERG 边际推过 30× 的申办方，往往能在 Pre-IND 会议获得审评专家高度认可与顺畅放行。",
+    "fdaNegotiationDynamicsZh": "总浓度、游离浓度和组织暴露代表不同问题。分次给药的削峰幅度受吸收和蓄积影响，hERG 体外比值不能证明心脏安全或替代 QT 评估。",
     "relatedPrecedentIds": [
       "P53-FIALURIDINE-SPECIES-TOX",
       "P51-TGN1412-MABEL-FIH"
@@ -343,7 +339,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND Cross-Species Unbound Exposure Reconciliation & hERG Mitigation Brief",
       "templateType": "Pre-IND Safety Margin Amendment Memo",
-      "contentEn": "EXECUTIVE BRIEF — IMX-720 SPECIES fu SHIFT & UNBOUND SAFETY WINDOW RECONCILIATION\n\n1. Definitive Orthogonal PPB Findings (RED Time-Course + Ultracentrifugation):\n   - fu_human = 0.20 (80% bound) | fu_rat = 0.04 (96% bound) | fu_cyno = 0.02 (98% bound).\n   - Cross-Species Shift: Human unbound fraction is 10-fold higher than cyno and 5-fold higher than rat.\n\n2. Recalculated Unbound Safety Margins (Target Human Daily AUC_u = 2.0 ug*hr/mL):\n   - Cyno 28-Day NOAEL: Total AUC = 120 ug*hr/mL -> Unbound AUC_u = 2.40 ug*hr/mL (Unbound Margin = 1.2x).\n   - Rat 28-Day NOAEL: Total AUC = 90 ug*hr/mL -> Unbound AUC_u = 3.60 ug*hr/mL (Unbound Margin = 1.8x).\n\n3. Actionable Risk Mitigation for FIH IND Clearance:\n   - FIH Hard Exposure Cap: Escalation strictly capped at projected cohort mean human AUC_u <= 2.4 ug*hr/mL (1.0x cyno unbound NOAEL) with real-time unbound plasma verification per cohort.\n   - Cardiac hERG Mitigation: Transition MAD target regimen from QD (Cmax_u = 0.40 uM, hERG margin = 20x) to BID peak-shaving (Cmax_u = 0.22 uM, hERG margin = 36x >= Redfern 30x) paired with high-precision Holter cQTc monitoring.\n   - Downstream Window Expansion: Evaluate enabling SDD formulation in 13-week GLP tox to achieve >=5x unbound coverage ahead of Phase 2.",
+      "contentEn": "IMX-720 · Exposure margin review\n\nThe 12-fold total AUC margin falls to 1.2-fold after accounting for species binding. For a concentration-dependent free fraction, calculate unbound AUC from individual samples.\n\nA 45% reduction in unbound peak concentration would raise the hERG margin from 20 to 36.4. Confirm whether split dosing achieves that reduction and assess the ECG data independently.",
       "usageNotesZh": "用于 Pre-IND 递交前紧急修正毒理与临床药理暴露覆盖章节，统一全公司及 FDA 审评口径。"
     }
   },

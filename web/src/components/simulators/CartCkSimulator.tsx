@@ -82,8 +82,8 @@ export const CartCkSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label="扩增峰 Cmax" value={res.cmax_copiesUg.toLocaleString()} tone="indigo" sub={`copies/µg (Tmax D${res.tmax_days})`} />
-            <KpiCard label="首月暴露 AUC0-28d" value={res.auc0to28d_copiesDayUg.toLocaleString()} tone="slate" sub={`D90 持久: ${res.day90Persistence_copiesUg}`} />
-            <KpiCard label="模型 CR 缓解概率" value={`${res.crProbabilityPct}%`} tone="emerald" sub="托珠单抗不损疗效" />
+            <KpiCard label="首月暴露 AUC0-28d" value={res.auc0to28d_copiesDayUg.toLocaleString()} tone="slate" sub={`copies·d/µg，D90 为 ${res.day90Persistence_copiesUg} copies/µg`} />
+            <KpiCard label="模型 CR 缓解概率" value={`${res.crProbabilityPct}%`} tone="emerald" sub="模型假设只改变 CRS 风险" />
             <KpiCard
               label="模型重度 CRS 风险"
               value={`${res.severeCrsRiskPct}%`}

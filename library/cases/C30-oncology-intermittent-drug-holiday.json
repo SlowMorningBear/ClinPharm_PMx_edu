@@ -29,7 +29,7 @@
     "Adjuvant Dose Optimization"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服细胞周期抑制剂 CYC-600 及晚期/早期辅助肿瘤间歇给药节拍博弈为综合美国药企肿瘤给药节拍优化实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2024 Project Optimus 终稿指南、ICH E14/S7B Q&A 及 Kisqali (ribociclib, NDA 209092: mBC 600 mg vs 早期辅助 NATALEE 400 mg 21d-on/7d-off 与基线 QTcF <450 ms/C1D14 ECG) / Sutent (sunitinib, NDA 021938: 4w-on/2w-off vs 连续方案) 均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的口服细胞周期抑制剂 CYC-600 及晚期/早期辅助肿瘤间歇给药节拍博弈为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "深刻理解肿瘤“给药节拍工程（Schedule Engineering）”的生物学时间尺度原理：利用正常造血骨髓快速成熟周转（Friberg MTT ~4–5 天）及心肌 hERG 离子通道可逆洗脱与激素/慢增殖肿瘤极慢再生（kg 很小）之间的巨大时间不对称性。",
     "掌握半机理 Friberg 骨髓抑制模型与浓度-QTcF（C-QTc）耦合模型在设计“21 天给药 + 7 天停药（21/7）”周期中的定量推演方法，识别连续给药与极端间歇（如 14/14）各自的风险边界。",
@@ -113,7 +113,7 @@
       {
         "id": "OPT_C",
         "label": "方案 C：以 Friberg/C-QTc/TGI 三联模型确立差异化 21/7 方案——晚期 600 mg 21/7、辅助 400 mg 21/7 并配 C1D14 ECG 监测",
-        "summaryZh": "定量论证 7 天停药期覆盖 ~4 个血浆半衰期与 4.5 天骨髓成熟转运时间（同步重置 ANC 与 QTcF），而慢增殖肿瘤仅微幅反跳（<2%）；在晚期高负荷转移性 III 期采用 600 mg 21/7，在需服药 3 年的早期治愈辅助 III 期前瞻性优化起始剂量为 400 mg 21/7（稳态游离浓度仍超 3× 细胞阻滞 IC50，将 QTcF >500 ms 压至 <0.4% 并大幅提升 3 年持续服药率），并在两项方案中统一植入基线 QTcF <450 ms、电解质校准及 C1D14 稳态峰期 ECG 监测。",
+        "summaryZh": "定量论证 7 天停药期覆盖 ~4 个血浆半衰期与 4.5 天骨髓成熟转运时间（一阶消除下剩余约 6.25%，另核查 ANC 与 QTcF 的恢复过程），而慢增殖肿瘤仅微幅反跳（<2%）；在晚期高负荷转移性 III 期采用 600 mg 21/7，在需服药 3 年的早期治愈辅助 III 期前瞻性优化起始剂量为 400 mg 21/7（稳态游离浓度仍超 3× 细胞阻滞 IC50，将 QTcF >500 ms 压至 <0.4% 并大幅提升 3 年持续服药率），并在两项方案中统一植入基线 QTcF <450 ms、电解质校准及 C1D14 稳态峰期 ECG 监测。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "精准复刻 FDA 核准的 「Kisqali (ribociclib, NDA 209092)」 晚期 600 mg 21/7 与早期辅助 NATALEE 400 mg 21/7 双适应症差异化标杆，完全契合 FDA 2024 Project Optimus 与 ICH E14/S7B Q&A 心脏安全监管精髓。",
         "scientificCritiqueZh": "充分利用正常组织快速恢复（骨髓 MTT 4.5d、QTc 随 4×t1/2 洗脱）与肿瘤慢再生（kg 0.015/wk）的时间尺度不对称，并针对转移性 vs 3 年治愈性辅助两大不同获益-风险场景量体裁衣。",
@@ -220,7 +220,7 @@
           "(\\text{Circ}_0 / \\text{Circ})^{\\gamma}：内源 G-CSF 驱动的代偿增殖反馈项——7 天停药期内药物洗脱 ~94%，该反馈项迅速推动 ANC 在第 28 天满血弹回基线",
           "\\Delta\\Delta\\text{QTcF}(t)：与血浆药物浓度瞬时线性的心室复极延迟——7 天停药（~4×t1/2）使其每个周期彻底归零，且 400 mg 较 600 mg 直接削减 33% 峰值风险！"
         ],
-        "interpretationZh": "一个完美的肿瘤间歇节拍必须同时满足三条不等式：停药期 T_off ≥ 1.5×MTT（保证 ANC 反弹）、T_off ≥ 3–4×t1/2（保证 QTc 彻底洗脱）、且 kg·T_off << 1（保证肿瘤几乎零反跳）！"
+        "interpretationZh": "间歇期内的 ANC、QTc 和肿瘤负荷取决于生理周转、浓度与效应延迟。固定 MTT 或半衰期倍数不能保证恢复，需核对实测轨迹。"
       }
     ],
     "codeSnippets": [
@@ -233,7 +233,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "CYC-600 间歇给药假期与肿瘤再增殖速率平衡（TGI-OS）",
-      "targetHintZh": "调整净杀伤速率与耐药逃逸参数，评估间歇假期在保疗效与减骨髓毒性间的平衡点。",
+      "targetHintZh": "在假定的生长与耐药参数下比较早期肿瘤变化和教学 HR，不能用它排除心脏风险。",
       "params": {
         "baselineTumor_mm": 55,
         "growthRateKg_perWeek": 0.035,
@@ -244,7 +244,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理团队凭借 Friberg 骨髓抑制模型、C-QTc 洗脱模型与慢增殖 TGI 模型的三联仿真，精准制定出“晚期 600 mg 21/7 + 3 年早期辅助前瞻优化 400 mg 21/7 + 基线/C1D14 ECG 安全护栏”的差异化节拍战略，完美通过 FDA EOP2 并最大化双适应症临床与商业成功率。",
+    "executiveSummaryZh": "比较给药间隔时分别核对骨髓抑制、QTc 和肿瘤反应的时间尺度。模型可帮助挑选待验证的方案，长期辅助治疗需另行评价依从性和安全性。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 三联动力学仿真定量锁定 21 天给药 / 7 天停药黄金节拍",
@@ -316,12 +316,13 @@
     },
     {
       "id": "CIT-C30-2",
-      "title": "ICH E14 / S7B Questions and Answers: Clinical and Nonclinical Evaluation of QT/QTc Interval Prolongation (FDA Final)",
+      "title": "E14 and S7B Clinical and Nonclinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential — Questions and Answers (R1)",
       "sourceType": "ICH_GUIDELINE",
       "publisher": "ICH / U.S. FDA",
-      "year": 2022,
-      "identifier": "ICH E14/S7B Q&A",
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-and-s7b-clinical-and-nonclinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic"
+      "year": 2026,
+      "identifier": "ICH E14/S7B Q&A (R1)",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-and-s7b-clinical-and-nonclinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic",
+      "note": "原问答于 2022 年通过。本链接为 2026 年 10 月 FDA 发布的修订版，含 E14 5.1、6.1、6.3 的更新。"
     }
   ],
   "verificationStatus": "VERIFIED",
@@ -592,7 +593,7 @@
       "designSummaryZh": "两阶段衔接策略：Part 1（短窗 PD 桥接，6 个月读出）在新诊断早期拟手术患者中 1:1 随机给予 21 天 400 mg vs 600 mg QD（联用芳香化酶抑制剂），比较术前活检与手术标本 Ki-67 抑制；Part 2（全球早期辅助 III 期）1:1 随机比较 400 mg QD 21/7（36 个月，采用防呆 21 日日历泡罩）+ 芳香化酶抑制剂 vs 单用芳香化酶抑制剂。",
       "cohortsAndSampleSizeZh": "Part 1（术前窗 PD）：N=64（400 mg n=32 vs 600 mg n=32，提供 >85% 把握度验证两组完全细胞周期停滞率 CCCA 与对数 Ki-67 降幅等效）；Part 2（辅助 III 期）：N=4,200（1:1 随机，含 ≥500 例东亚/中国受试者，主终点 iDFS）。",
       "pkSamplingAndBioanalysisZh": "Part 1 采集基线及 D14/D21 血浆 PK（LC-MS/MS LLOQ 1 ng/mL）、三联中心阅片 ECG（核验 400 mg 较 600 mg ΔQTcF 降幅 ≥30%）及配对肿瘤 IHC Ki-67/pRb；Part 2 在 C1D1、C1D14、C2D1 标准化采集心电图与血钾/镁及血常规，并嵌套 N=400 稀疏 PK/ctDNA 子研究监控长期依从与微小残留清除。",
-      "goNoGoCriteriaZh": "Part 1 放行 400 mg 进辅助 III 期 Go 判据：400 mg 与 600 mg 组 Ki-67 几何均值降幅差值 <10%（CCCA 等效）、同时 400 mg 组 C1D14 平均 ΔQTcF 较 600 mg 显著降低且 Grade ≥3 中性粒细胞减少降低 ≥15 个百分点；Part 2 确证 iDFS 统计显著优效且 QTcF >500 ms ≤0.5%、36 个月依从完成率 ≥75%。",
+      "goNoGoCriteriaZh": "Part 1 放行 400 mg 进辅助 III 期 Go 判据：400 mg 与 600 mg 组 Ki-67 几何均值降幅相差 <10 个百分点，另按个体阈值分析完全细胞周期阻滞率（CCCA），均值接近不能证明 CCCA 等效、同时 400 mg 组 C1D14 平均 ΔQTcF 较 600 mg 显著降低且 Grade ≥3 中性粒细胞减少降低 ≥15 个百分点；Part 2 确证 iDFS 统计显著优效且 QTcF >500 ms ≤0.5%、36 个月依从完成率 ≥75%。",
       "timelineAndCostImpactZh": "Part 1 仅耗时 6–7 个月与约 $3.5M 即拿到无偏肿瘤组织 PD 等效硬证据，直接免除耗时 5 年、斥资 $150M+ 的早期辅助双剂量随机 iDFS 试验，同时将 36 个月辅助 III 期胜率推升至行业顶尖水准。"
     }
   }

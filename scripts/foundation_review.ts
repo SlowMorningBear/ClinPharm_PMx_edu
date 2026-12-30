@@ -40,7 +40,7 @@ function readQuestions() {
           throw new Error(caseId + ' 题干或可见选项含空白、换行或答案标记，请人工复核');
         }
       }
-      return { caseId, issueId, revision: questionRevision(caseId), promptZh, choices };
+      return { caseId, issueId, revision: questionRevision(caseId, issueId ?? 'main'), promptZh, choices };
     }
     return [question(null, lesson.act2Decision), ...issues.map(i => question(i.issueId, i.miniDecision))];
   });

@@ -29,11 +29,11 @@
     "Natural History Control"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的新一代长半衰期重组溶酶体酶替代疗法 ENZ-404 及其仅 36 例罕见病关键试验与加速批准路径分歧为综合美国罕见病药企溶酶体贮积症（LSD）研发实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2023 年 12 月罕见病药物研发终稿指南、Fabrazyme（agalsidase beta, BLA 103979，2003 加速批准 → 2021 完全批准）及 Elfabrio（pegunigalsidase alfa-iwxj, BLA 761161, 2023，1 mg/kg Q2W）均为已验证 FDA 真实先例。",
+  "scenarioDisclaimerZh": "本案例中的新一代长半衰期重组溶酶体酶替代疗法 ENZ-404 及其仅 36 例罕见病关键试验与加速批准路径分歧为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "深刻理解 FDA 2023 年 12 月罕见病终稿指南的核心精髓：如何围绕溶酶体贮积症建立“酶活性缺失 → 组织/血浆贮积底物（GL-3 / Lyso-Gb3）清除 → 长期肾/心器官功能斜率（eGFR Slope）”的因果链以支撑加速批准（Accelerated Approval）。",
     "识别罕见病 ERT（尤其 CRIM 阴性/经典型零内源酶表达患者）最致命的临床药理威胁——高滴度中和性抗药抗体（ADA/NAb）引起血浆酶暴露暴跌与底物反弹，并掌握药代-中和滴度-底物清除三联建模方法。",
-    "学会规避加速批准的两大监管雷区：（1）单凭未与组织病理及长期临床结局桥接的孤立血浆探索标志物闯关；（2）忽视 FDORA 2022/2023 新规下 FDA 对“批准前已启动确证性临床试验（Confirmatory Trial Underway）”及高质量自然史对照的硬性要求。"
+    "区分探索性标志物和可支持加速批准的替代终点。FDA 可要求确证性研究在批准前启动，具体时点应结合适用法律与项目约定。"
   ],
   "act1Trigger": {
     "artifactType": "EOP2_MINUTES",
@@ -149,25 +149,25 @@
           "checks": [
             {
               "labelZh": "界面IgG降幅",
-              "value": 65.6,
+              "value": 65.3,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "手算面积剩余",
-              "value": 40.0,
+              "value": 40,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "手算面积下降",
-              "value": 60.0,
+              "value": 60,
               "tolerance": 0.05,
               "unit": "%"
             }
           ],
           "rubricZh": [
-            "明确 65.6% 描述的是 IgG。",
+            "明确 65.3% 描述的是 IgG。",
             "面积变为 40% 不能推出底物反弹 60%，缺少连接两者的响应模型。"
           ]
         }
@@ -187,25 +187,25 @@
           "checks": [
             {
               "labelZh": "持续平均降幅",
-              "value": 61.5,
+              "value": 61.2,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "周期平均降幅",
-              "value": 58.0,
+              "value": 57.8,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "周期第56天降幅",
-              "value": 45.2,
+              "value": 45,
               "tolerance": 0.05,
               "unit": "%"
             }
           ],
           "rubricZh": [
-            "说明平均值差 3.5 个百分点，而第 56 天差 20.4 个百分点。",
+            "说明平均值差 3.4 个百分点，而第 56 天差 20.3 个百分点。",
             "指出周期模式中包含空档，不能当作持续每周输入。"
           ]
         }
@@ -233,7 +233,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ENZ-404 PEG 化溶酶体酶替代疗法持续 Q2W 生物标志物压制",
-      "targetHintZh": "切换持续 Q2W 方案，模拟持续给药对底物生物标志物稳定深度压制的动力学特征。",
+      "targetHintZh": "比较两种给药节律的总 IgG 轨迹，另行讨论底物动力学所需的数据。",
       "params": {
         "regimen": "CONTINUOUS_Q2W",
         "dose_mgKg": 12,
@@ -242,7 +242,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "罕见病药物研发的“FDA 灵活性”绝不是降低科学标准，而是用高度严谨的机理因果链取代不切实际的大样本安慰剂对照。通过整合肾脏毛细血管内皮 GL-3 病理清除、血浆 Lyso-Gb3 动态下降、抗蛋白/抗 PEG NAb 定量 PK/PD/ADA 模型以及前置启动的头对头 24 个月 eGFR 斜率确证试验，团队完美对标 Fabrazyme、Elfabrio 与 FDA 2023 年 12 月罕见病终稿指南，打通最稳健的监管批准之路。",
+    "executiveSummaryZh": "将病理、血浆标志物、免疫原性与肾功能分别分析。天然病史比较的可比性与确证性研究的可行性都需要独立论证。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立“PK/酶活–NAb 滴度–Lyso-Gb3–肾 GL-3”四级因果量化包",
@@ -314,12 +314,21 @@
     },
     {
       "id": "CIT-C40-2",
-      "title": "FDA Approval Packages & USPIs for Fabrazyme (BLA 103979) & Elfabrio (pegunigalsidase alfa-iwxj, BLA 761161, 2023)",
+      "title": "ELFABRIO (pegunigalsidase alfa-iwxj), BLA 761161",
       "sourceType": "FDA_REVIEW",
       "publisher": "U.S. FDA CDER",
       "year": 2023,
-      "identifier": "BLA 103979 / BLA 761161",
+      "identifier": "BLA 761161",
       "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761161"
+    },
+    {
+      "id": "CIT-C40-3",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA Drugs@FDA",
+      "title": "FABRAZYME (agalsidase beta), BLA 103979",
+      "identifier": "BLA 103979",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=103979",
+      "year": 2003
     }
   ],
   "verificationStatus": "VERIFIED",
@@ -580,7 +589,7 @@
       "designSummaryZh": "多中心、随机（2:1）、双盲、活性对照头对头试验（对标 Elfabrio BALANCE 架构）；入组既往接受标准 ERT ≥1 年且仍有肾功能下降趋势（eGFR 30–110 mL/min/1.73m²）的成人患者，按经典男性 vs 非经典/女性及基线蛋白尿分层随机，分别给予 ENZ-404 1 mg/kg IV Q2W 或对照标准 ERT Q2W 持续 24 个月。",
       "cohortsAndSampleSizeZh": "总样本量 N=84 例（ENZ-404 组 N=56，标准 ERT 对照组 N=28，确保经典型男性占比 ≥50% 且含 ≥6 例日本/东亚患者）；按 24 个月重复中心肌酐测定 eGFR 斜率（SD≈2.8 mL/min/1.73m²/yr），针对非劣效界值 -3.0 mL/min/1.73m²/yr 具备 >90% 把握度。",
       "pkSamplingAndBioanalysisZh": "基线及第 3、6、12、18、24 个月采输注前后血样测定血浆活性酶（荧光底物法）与总酶蛋白，同步每 3 个月检测四重免疫原性（抗酶 ADA、抗 PEG、酶活抑制 NAb、M6P 摄取抑制 NAb）、血浆 Lyso-Gb3、中心实验室标准化血清肌酐/胱抑素 C 及尿蛋白 UPCR。",
-      "goNoGoCriteriaZh": "全批准转化标准：（1）24 个月年化 eGFR 斜率组间差异 95% CI 下限 > -3.0 mL/min/1.73m²/yr（达成非劣效）；（2）血浆 Lyso-Gb3 长期稳定压制且经典男性 NAb 亚组未出现劣于对照组的加速肾衰趋势；（3）输液相关反应（IAR）发生率可控且无新增重度过敏/肾病综合征安全信号。",
+      "goNoGoCriteriaZh": "本案拟议确证标准，非劣界值须结合阳性对照历史疗效及保留效应另行论证：（1）24 个月年化 eGFR 斜率组间差异 95% CI 下限 > -3.0 mL/min/1.73m²/yr（达成非劣效）；（2）血浆 Lyso-Gb3 长期稳定压制且经典男性 NAb 亚组未出现劣于对照组的加速肾衰趋势；（3）输液相关反应（IAR）发生率可控且无新增重度过敏/肾病综合征安全信号。",
       "timelineAndCostImpactZh": "在加速批准 BLA 递交前完成首例入组（满足 FDORA 合规），总周期约 30–36 个月、预算约 3,200 万美元；凭借提前 2 年加速批准上市的罕见病独占现金流，完全覆盖确证研究投入并实现显著净现值跃升。"
     }
   }

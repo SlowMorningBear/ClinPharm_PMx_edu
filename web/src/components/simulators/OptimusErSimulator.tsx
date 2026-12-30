@@ -81,9 +81,9 @@ export const OptimusErSimulator: React.FC = () => {
               本演示网格中 CUI 最高的输入为 {res.optimalDose_mg} mg
             </div>
             <p className="mt-1 text-[11px] text-indigo-800/80">
-              按 {inp.tabletStrength_mg} mg/片向上取整为{' '}
+              网格按未舍入的 CUI 排序。当前输入按 {inp.tabletStrength_mg} mg/片向上取整为{' '}
               <strong>{res.selectedPoint.tabletsPerDay} 片</strong>，仅用于表示负担。模型按输入的 {inp.selectedDose_mg} mg 计算，AUC 达饱和上限的{' '}
-              <strong>{Math.round((res.selectedPoint.auc_ugHrMl / inp.aucMax_ugHrMl) * 100)}%</strong>。
+              <strong>{Math.round(100 * inp.selectedDose_mg / (inp.d50Abs_mg + inp.selectedDose_mg))}%</strong>。
             </p>
           </div>
         </div>

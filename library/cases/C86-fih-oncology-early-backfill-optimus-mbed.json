@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "肿瘤 FIH 早期 Backfill 回填与无缝扩展（FDA 2022 扩展指南 + BOIN Backfill + KEYNOTE-001 经验）：在爬坡阶段即捕获最小生物有效剂量（MBED）",
   "titleEn": "Early Backfill & Seamless Expansion in Oncology FIH Trials (FDA 2022 Expansion Guidance + BF-BOIN + KEYNOTE-001): Capturing MBED During Escalation",
-  "subtitleZh": "靶向口服抗肿瘤药 ONC-866 在 240 mg 已见强劲靶点抑制与肿瘤缩退，而高剂量 960 mg 存在明显吸收饱和与胃肠局部毒性暴涨！临床与商业团队想一路冲刺 960 mg MTD 后直接开 100 例单臂大扩展复刻 KEYNOTE-001 加速获批；传统统计则要求爬坡彻底结束后停顿半年再另开 Phase 2——如何以 BF-BOIN 早期回填 + FDA 2022 无缝双剂量随机扩展在爬坡阶段即锁死 MBED 并一次通关 Project Optimus？",
+  "subtitleZh": "预设回填开放与暂停条件，处理回填及递增队列的毒性冲突，再比较两个具有临床依据的随机扩展剂量。选择扩展剂量时同时比较暴露平台、疗效、长期耐受及片数负担，并对临床效用权重进行敏感性分析。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -29,11 +29,11 @@
     "KEYNOTE-001 Paradigm"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服靶向抗肿瘤小分子 ONC-866 FIH 早期回填与无缝扩展设计为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 BOIN 回填方法学（Zhao, Yuan, Korn & Freidlin, Clin Cancer Res 2024, PMID 38048044）、FDA Project Optimus 里程碑评论（Shah, Rahman, Theoret & Pazdur, NEJM 2021, PMID 34623789）、KEYNOTE-001 FIH 原始文献（Patnaik et al., Clin Cancer Res 2015, PMID 25977344）、FDA 2022 肿瘤 FIH 无缝扩展最终指南及 FDA 2024 Project Optimus 最终指南均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板比较净效用，给定片规 80 mg。案情的 120 mg 片规与曲线参数另作情景，不能读成回填数据。",
   "learningObjectivesZh": [
-    "深刻理解后 Project Optimus 时代肿瘤 FIH 的范式跃迁：不能等到爬坡冲顶 MTD 结束后才发现低剂量每组只有 3 例患者导致 E-R 极度稀疏，必须在爬坡阶段即嵌入预锁定的「早期剂量回填（BF-BOIN Backfill）」同步捕获最小生物有效剂量（MBED）与 PD/PK 数据。",
-    "精通 Zhao/Yuan/Korn（Clin Cancer Res 2024）BF-BOIN 回填设计及 FDA 2022《肿瘤 FIH 无缝扩展指南》的核心治理边界：明确何种剂量允许开启回填、回填患者的毒性如何无缝并入全局 BOIN 安全性更新、以及为何单臂高剂量扩展绝不等同于 KEYNOTE-001 式的随机双剂量无缝扩张。",
-    "掌握将「吸收饱和（D50,abs）+ 疗效平台（ORR Emax）+ 局部胃肠剂量毒性 + 每日服药负担」综合映射为临床效用指数（CUI）的定量方法，在无缝扩展中一步锁定 240 mg vs 480 mg 随机双剂量直通关键注册研究。"
+    "记录回填与递增队列各自的入组资格、毒性评估窗和暂停条件。",
+    "核对低剂量的 PK、药效和治疗持续时间，分层呈现人群差异与毒性冲突。",
+    "先论证随机扩展剂量的临床区分度，预设比较终点与独立审阅流程。"
   ],
   "act1Trigger": {
     "artifactType": "EOP2_MINUTES",
@@ -43,7 +43,7 @@
     "timestamp": "Fri 1:30 PM EST • Phase 1/1b Seamless Governance Board",
     "urgencyTag": "FIH Expansion Lock",
     "bodyEn": "Team,\n\nONC-866 (oral QD targeted kinase inhibitor, 120 mg commercial tablet) is entering FIH escalation from 60 mg -> 120 -> 240 -> 480 -> 960 mg QD. Early translational PBPK/PK-PD flags a classic Sotorasib-like trap:\n- Gut absorption saturates around D50,abs = 140 mg (AUC_ss climbs steeply up to 240–480 mg, then nearly flattens toward 960 mg).\n- Target PD inhibition hits >=80% and predicted ORR plateaus around 240–480 mg (EC50,eff = 35 ug*h/mL), whereas GI local toxicity (diarrhea/nausea Grade >=3 and chronic Grade 2) and pill burden (8 tablets/day at 960 mg!) rise relentlessly with administered dose.\n\nThree factions are deadlocked on our FIH-to-Expansion architecture:\n1. Commercial & Clinical MD want to race straight to 960 mg MTD with 3 patients/cohort, then immediately launch a 100-patient single-arm seamless expansion at 960 mg to 'copy KEYNOTE-001's 3.5-year BLA sprint!'\n2. Conservative Biostats wants to complete escalation entirely, pause recruitment for 6 months to analyze final MTD, and then launch a completely separate traditional Phase 2 dose-ranging study.\n3. Clinical Pharmacology & Translational Stats propose embedding Backfill-BOIN (BF-BOIN) right into FIH escalation (backfilling 6–10 biomarker-enriched patients at cleared active doses 240 & 480 mg once PD >=75% or PR is observed) to pinpoint MBED in real time, then rolling seamlessly into an FDA 2022 Expansion Guidance + Project Optimus randomized 2-dose expansion (240 vs 480 mg QD) under an Independent Safety Review Committee.\n\nPlease quantify the exposure-utility tradeoff and align the executive board.",
-    "walkthroughZh": "口服靶向抗肿瘤药 ONC-866（120 mg 片剂）即将启动 FIH 爬坡与无缝扩展设计，却撞上极具代表性的「后 Optimus 时代战略分叉口」！口服吸收在 140 mg 附近开始饱和，240–480 mg 已逼近暴露与疗效平台，而 960 mg（每天狂吞 8 片！）几乎不增加系统 AUC 却让胃肠道局部毒性一路飙升！商业与部分临床高管断章取义想靠「冲顶 960 mg 单臂百例大扩展」复刻 KEYNOTE-001 闪电获批，浑然忘记 KEYNOTE-001 当年恰恰嵌入了 2 vs 10 mg/kg 随机双剂量比较，且 2024 年 FDA Project Optimus 已彻底终结单臂 MTD 闯关！而保守统计叫停半年另开 Phase 2 又会丢掉 14 个月先机。PMx 必须以 BF-BOIN 早期回填 + FDA 2022 无缝双剂量扩展破局！",
+    "walkthroughZh": "读信时先核对以下问题。记录回填与递增队列各自的入组资格、毒性评估窗和暂停条件。核对低剂量的 PK、药效和治疗持续时间，分层呈现人群差异与毒性冲突。",
     "assetProfile": [
       {
         "label": "Asset & Tablet Strength",
@@ -111,12 +111,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：采用「BF-BOIN 爬坡期早期回填 + FDA 2022 无缝双剂量随机扩展」架构：在清关安全档达 PD ≥75% 或 PR 时同步开启 6–10 例富集回填（安全数据实时并入 BOIN）捕获 MBED，随后零停顿衔接 240 vs 480 mg 随机双剂量扩展并配套 ISRC 实时治理",
-        "summaryZh": "完美贯通 FDA 2022 FIH 扩展指南、2024 Project Optimus 与 Zhao/Yuan/Korn 2024 BF-BOIN 方法学的现代肿瘤无缝标杆：① 在爬坡进程中就通过回填让 240 mg 与 480 mg 各积累 9–13 例完整 PK/PD/活检/耐受数据，彻底终结传统爬坡低剂量仅 3 例、E-R 盲人摸象的顽疾，第一时间锁定吸收饱和拐点与最小生物有效剂量（MBED）；② 回填队列不仅不拖慢主线爬坡，其毒性事件实时纳入 BF-BOIN 决策引擎严格护航安全；③ 爬坡收官零停顿无缝转入 240 vs 480 mg 随机双剂量扩展（重现 KEYNOTE-001 精髓），配合 ISRC 治理一次拿下 FDA EOP1 放行直通注册关键研究！",
+        "label": "方案 B：预设回填开放与暂停条件，处理回填及递增队列的毒性冲突，再比较两个具有临床依据的随机扩展剂量",
+        "summaryZh": "选择扩展剂量时同时比较暴露平台、疗效、长期耐受及片数负担，并对临床效用权重进行敏感性分析。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 满足 FDA 2022《肿瘤 FIH 无缝扩展队列最终指南》全部安全治理要求与 FDA 2024《Project Optimus 最终指南》随机双剂量优化硬标准，零返工与零上市后剂量优化 PMR 风险。",
-        "scientificCritiqueZh": "借早期回填高效捕获 MBED、量化吸收饱和（D50,abs=140 mg）与局部 GI 毒性的临床效用权衡（CUI），以随机双剂量彻底消除非随机队列偏倚。",
-        "crossFunctionalImpactZh": "相比「先爬完再停顿另开 Phase 2」狂省 12–14 个月周期，同时选出每日仅 2–4 片、高耐受高疗效的最优商业规格，商业/临床/统计/法规四方全赢！"
+        "regulatoryRiskZh": "BF-BOIN 有专门的回填、冲突和递增决策规则。简单合并计数只作描述。FDA 扩展队列指导原则没有规定本案的回填人数或随机剂量组合。",
+        "scientificCritiqueZh": "回填可为较低剂量补充暴露、耐受性和药效资料。若人群、毒性观察窗或入组时间不同，合并前需核实数据的可比性。",
+        "crossFunctionalImpactZh": "先论证随机扩展剂量的临床区分度，预设比较终点与独立审阅流程。"
       },
       {
         "id": "OPT_C",
@@ -140,7 +140,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "optimus_er_tradeoff",
-    "simulatorTitleZh": "肿瘤 FIH 吸收饱和、疗效平台与局部胃肠毒性效用权衡引擎（Project Optimus / MBED）",
+    "simulatorTitleZh": "吸收饱和与疗效、毒性及片数的权衡",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 回填候选点能补上哪些信息？",
@@ -254,34 +254,30 @@
         "title": "口服吸收饱和 AUC、疗效平台 Emax、局部剂量毒性与净临床效用指数（CUI）耦合模型",
         "latex": "\\text{AUC}_{\\text{ss}}(D) = \\frac{\\text{AUC}_{\\max} \\cdot D}{D_{50,\\text{abs}} + D}, \\qquad \\text{ORR}(D) = \\frac{E_{\\max} \\cdot \\text{AUC}_{\\text{ss}}(D)}{\\text{EC}_{50,\\text{eff}} + \\text{AUC}_{\\text{ss}}(D)}, \\qquad \\text{CUI}(D) = w_{\\text{eff}}\\cdot \\text{ORR}(D) - w_{\\text{tox}}\\cdot P_{\\text{AE}\\ge 3}(D) - w_{\\text{pill}}\\cdot N_{\\text{tab}}(D)",
         "variablesZh": [
-          "D_{50,\\text{abs}},\\; \\text{AUC}_{\\max}：肠道吸收饱和半数剂量与系统暴露平台上限（决定高剂量增效递减拐点）",
-          "\\text{EC}_{50,\\text{eff}},\\; E_{\\max}：抗肿瘤疗效暴露半数有效浓度与平台客观缓解率；确定最小生物有效剂量（MBED）",
-          "\\text{CUI}(D)：综合加权疗效、重度/慢性毒性与每日吞服片数（N_{\\text{tab}}）的净临床效用指数；直接定位最优剂量而非盲追 MTD"
+          "ORR 与 AE 风险均取百分数值，片数为每日实际片数。权重是课堂偏好。"
         ],
-        "interpretationZh": "该组耦合方程定量诠释了 FDA Project Optimus 的科学内核：当口服吸收趋于饱和而局部胃肠毒性与片数负担继续攀升时，最优生物剂量（OBD/MBED）必然显著低于传统 MTD。"
+        "interpretationZh": "改变效用权重、剂量网格或片规可能改变排序。剂量选择还需不确定性、长期毒性及临床获益证据。"
       },
       {
-        "title": "BF-BOIN（回填贝叶斯最优区间设计）实时联合毒性率更新与无偏决策边界（Zhao, Yuan & Korn 2024）",
-        "latex": "\\hat{p}_j^{\\text{pool}} = \\frac{y_j^{\\text{esc}} + y_j^{\\text{bf}}}{n_j^{\\text{esc}} + n_j^{\\text{bf}}}, \\qquad \\text{Escalate if } \\hat{p}_j^{\\text{pool}} \\le \\lambda_e,\\quad \\text{De-escalate if } \\hat{p}_j^{\\text{pool}} \\ge \\lambda_d",
+        "title": "同一剂量下的描述性 DLT 比例",
+        "latex": "\\hat p_j=(y_{esc,j}+y_{bf,j})/(n_{esc,j}+n_{bf,j})",
         "variablesZh": [
-          "n_j^{\\text{esc}},\\; y_j^{\\text{esc}}：主爬坡队列在第 j 剂量级的可评估例数与 DLT 数",
-          "n_j^{\\text{bf}},\\; y_j^{\\text{bf}}：符合预设活性/PD 门控开启回填（Backfill）的患者例数与 DLT 数；实时并入池化毒性率 \\hat{p}_j^{\\text{pool}}",
-          "\\lambda_e,\\; \\lambda_d：与标准 BOIN 一致的预设最优区间决策边界，同时要求回填剂量 j 须严格低于当前已安全清关的爬坡最高档"
+          "y 为 DLT 数，n 为完成评估的人数。两组须有可比较的终点和观察窗。"
         ],
-        "interpretationZh": "BF-BOIN 通过把回填队列的实时安全数据无缝池化进主爬坡 BOIN 决策边界，既大幅提升中/低剂量 PK/PD 与毒性估计精度、提前锁定 MBED，又严格守住过毒控制与统计严谨性。"
+        "interpretationZh": "这只是同剂量粗比例，不包含 BF-BOIN 的队列开放、冲突处理、过量控制或最终剂量选择。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "ONC-866 吸收饱和 E-R、临床效用指数（CUI）与 BF-BOIN 早期回填门控仿真脚本",
-        "code": "# ONC-866 Early Backfill MBED & Project Optimus Clinical Utility Index (CUI) Evaluator\ndoses <- c(60, 120, 240, 360, 480, 720, 960)\nD50_abs <- 140; AUC_max <- 95\nEC50_eff <- 35; Emax_orr <- 45\nbeta_gi <- 0.22; tab_mg <- 120\n\n# 1. Saturable absorption -> Emax efficacy -> System + Local GI Grade>=3 AE\nauc_ss <- AUC_max * doses / (D50_abs + doses)\norr_pct <- Emax_orr * auc_ss / (EC50_eff + auc_ss)\n# Logistic GI + systemic Grade>=3 toxicity risk (%)\nlogit_ae <- -2.6 + 0.015 * auc_ss + beta_gi * (doses / 100)\nae_g3_pct <- 100 / (1 + exp(-logit_ae))\npills_day <- doses / tab_mg\n\n# 2. Clinical Utility Index (CUI) balancing ORR, Grade>=3 AE, and daily pill burden\ncui <- round(orr_pct - 0.85 * ae_g3_pct - 1.2 * pills_day, 1)\n\ntbl <- data.frame(\n  Dose_mg = doses,\n  Pills = pills_day,\n  AUC_ss = round(auc_ss, 1),\n  ORR_pct = round(orr_pct, 1),\n  G3_AE_pct = round(ae_g3_pct, 1),\n  CUI = cui\n)\nprint(tbl)\ncat(sprintf('Optimal CUI Dose = %d mg QD (vs 960 mg MTD CUI = %.1f)\\n',\n            tbl$Dose_mg[which.max(tbl$CUI)], tbl$CUI[tbl$Dose_mg == 960]))\ncat('Recommendation: Open BF-BOIN backfill at 240 & 480 mg, then randomize 240 vs 480 mg!\\n')",
-        "purposeZh": "量化输出 60–960 mg 全剂量谱的饱和 AUC、ORR、Grade ≥3 胃肠毒性、吞片负担与临床效用指数 CUI，直接指导 BF-BOIN 回填选档与随机双剂量扩展定型。"
+        "code": "# ONC-866 Early Backfill MBED & Project Optimus Clinical Utility Index (CUI) Evaluator\ndoses <- c(60, 120, 240, 360, 480, 720, 960)\nD50_abs <- 140; AUC_max <- 95\nEC50_eff <- 35; Emax_orr <- 45\nbeta_gi <- 0.22; tab_mg <- 120\n\n# 1. Saturable absorption -> Emax efficacy -> System + Local GI Grade>=3 AE\nauc_ss <- AUC_max * doses / (D50_abs + doses)\norr_pct <- Emax_orr * auc_ss / (EC50_eff + auc_ss)\n# Logistic GI + systemic Grade>=3 toxicity risk (%)\nlogit_ae <- -2.6 + 0.015 * auc_ss + beta_gi * (doses / 100)\nae_g3_pct <- 100 / (1 + exp(-logit_ae))\npills_day <- ceiling(doses / tab_mg) # assumes an appropriate strength for the 60 mg example\n\n# 2. Clinical Utility Index (CUI) balancing ORR, Grade>=3 AE, and daily pill burden\ncui <- round(orr_pct - 0.85 * ae_g3_pct - 1.2 * pills_day, 1)\n\ntbl <- data.frame(\n  Dose_mg = doses,\n  Pills = pills_day,\n  AUC_ss = round(auc_ss, 1),\n  ORR_pct = round(orr_pct, 1),\n  G3_AE_pct = round(ae_g3_pct, 1),\n  CUI = cui\n)\nprint(tbl)\ncat(sprintf('Optimal CUI Dose = %d mg QD (vs 960 mg MTD CUI = %.1f)\\n',\n            tbl$Dose_mg[which.max(tbl$CUI)], tbl$CUI[tbl$Dose_mg == 960]))\ncat('The CUI grid does not implement BF-BOIN.\\n')",
+        "purposeZh": "面板比较净效用，给定片规 80 mg。案情的 120 mg 片规与曲线参数另作情景，不能读成回填数据。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ONC-866 肿瘤 FIH 早期 Backfill 回填捕获 MBED（240 vs 480 mg）",
-      "targetHintZh": "在 D50,abs=160 mg 饱和吸收下对比早期回填低剂量组与高 MTD 组的净临床效用。",
+      "labelZh": "ONC-866 · 吸收饱和与疗效、毒性及片数的权衡",
+      "targetHintZh": "面板比较净效用，给定片规 80 mg。案情的 120 mg 片规与曲线参数另作情景，不能读成回填数据。",
       "params": {
         "selectedDose_mg": 240,
         "d50Abs_mg": 160,
@@ -294,25 +290,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "ONC-866 团队最终确立「BF-BOIN 爬坡期早期回填（240 mg 与 480 mg 各回填 8–10 例同步采集配对活检 PD、ctDNA 与 PK）+ FDA 2022 无缝随机双剂量扩展（240 mg vs 480 mg QD，N=30/臂）」战略，并组建独立安全评估委员会（ISRC）执行实时跨中心安全沟通。回填阶段即清晰捕获 240 mg 靶点抑制 82% 与 480 mg 吸收饱和平台，无缝随机扩展证实 240 mg（仅 2 片/天）与 480 mg ORR 持平且 3 级胃肠毒性减半，提前 13 个月直通关键注册研究并彻底免疫 Project Optimus PMR。",
+    "executiveSummaryZh": "回填可为较低剂量补充暴露、耐受性和药效资料。若人群、毒性观察窗或入组时间不同，合并前需核实数据的可比性。选择扩展剂量时同时比较暴露平台、疗效、长期耐受及片数负担，并对临床效用权重进行敏感性分析。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：在 FIH 方案中预锁定 BF-BOIN 回填触发门控与实时安全池化规则",
-        "detailZh": "依据 Zhao/Yuan/Korn（2024）BF-BOIN 规范，在方案中写死：仅对已确认安全且位于当前爬坡档之下的剂量，一旦满足「靶点 PD 抑制 ≥75% 或出现 ≥1 例客观缓解」即开启 6–10 例富集瘤种回填，并将全部回填 DLT 实时并入 BOIN 边界与过毒控制规则。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "记录回填与递增队列各自的入组资格、毒性评估窗和暂停条件。",
         "deliverable": "BF-BOIN Protocol Backfill Specification & Statistical Operating Characteristics"
       },
       {
-        "stepTitle": "第二步：整合回填 PK/PD、活检与 CUI 曲面精准锚定双剂量随机扩展",
-        "detailZh": "汇总爬坡与回填累积数据（240 与 480 mg 各具 10–13 例完整 PK/PD/耐受数据），量化证实 D50,abs 饱和拐点与 960 mg 效用倒挂，果断淘汰 960 mg 并将 240 mg（MBED 候选）与 480 mg 零停顿推入随机 1:1 扩展对比（N=30/臂，覆盖长期多周期减量率与 PRO 耐受评估）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "核对低剂量的 PK、药效和治疗持续时间，分层呈现人群差异与毒性冲突。",
         "deliverable": "Integrated E-R / CUI Backfill Readout & EOP1 Two-Dose Selection Briefing"
       },
       {
-        "stepTitle": "第三步：落地 FDA 2022 扩展队列治理体系护航无缝冲刺注册",
-        "detailZh": "严格按 2022 年 3 月 FDA《肿瘤 FIH 无缝扩展指南》设立独立安全评估委员会（ISRC）、建立 72 小时全中心实时安全通告机制与动态更新研究者手册（IB），并预置扩展队列 Simon/贝叶斯无效性期中分析，确保无缝推进零临床暂停。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "先论证随机扩展剂量的临床区分度，预设比较终点与独立审阅流程。",
         "deliverable": "FDA 2022 Seamless Expansion Governance Charter & ISRC Operating Manual"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA OCE 在 2022 年《FIH 无缝扩展指南》与 2024 年《Project Optimus 最终指南》双轨并进下，审评态度高度鲜明：极力反对「借无缝扩展之名行单臂 MTD 盲冲百例之实」，但高度赞赏「爬坡期用 BF-BOIN 严谨回填早早捕捉 MBED + 无缝嵌入随机双剂量优化（重现 KEYNOTE-001 2 vs 10 mg/kg 精髓）+ 独立安全委员会实时护航」的高阶范式。采用该范式的项目在 EOP1/Type C 会议往往一次获准直推注册试验，彻底摆脱耗时数年的上市后剂量优化 PMR。",
+    "fdaNegotiationDynamicsZh": "BF-BOIN 有专门的回填、冲突和递增决策规则。简单合并计数只作描述。FDA 扩展队列指导原则没有规定本案的回填人数或随机剂量组合。",
     "relatedPrecedentIds": [
       "P57-KEYNOTE001-SEAMLESS-FIH",
       "P01-SOTORASIB",
@@ -351,7 +347,7 @@
     "workplaceTemplate": {
       "title": "Seamless FIH BF-BOIN Backfill & FDA 2022 / Project Optimus Two-Dose Expansion Master Charter",
       "templateType": "Phase 1/1b Seamless Master Protocol Charter",
-      "contentEn": "MASTER CHARTER — ONC-866 SEAMLESS FIH ESCALATION, BF-BOIN BACKFILL & RANDOMIZED EXPANSION\n\n1. Part A — BF-BOIN Escalation & Early Backfill (Target DLT phi = 0.25):\n   - Escalation Grid: 60 -> 120 -> 240 -> 480 -> 720 -> 960 mg QD (120 mg tablet).\n   - Prespecified Backfill Gate: Any cleared dose level below the current escalation frontier opens for 6–10 biomarker-enriched backfill patients upon demonstrating >=75% target PD inhibition (paired biopsy/PBMC) OR >=1 confirmed objective response.\n   - Safety Pooling: All backfill DLTs and multi-cycle dose reductions continuously update the BOIN escalation/elimination boundaries (Zhao/Yuan/Korn CCR 2024).\n2. Part B — Seamless Randomized Two-Dose Optimization (FDA 2022 Expansion + 2024 Optimus):\n   - Trigger: Selection of 2 active doses bracketing MBED and CUI peak (projected 240 mg vs 480 mg QD) based on pooled PK saturation, PD, ORR, and multi-cycle GI tolerability.\n   - Design: 1:1 randomized open-label expansion (N = 30/arm) evaluating ORR, DoR, ctDNA clearance, Grade >=2 chronic GI burden, PRO-CTCAE, and PopPK/E-R.\n3. FDA 2022 Seamless Governance Controls:\n   - Chartered Independent Safety Review Committee (ISRC), 72-hour real-time cross-site safety portal, quarterly Investigator Brochure updates, and prespecified Bayesian futility monitoring.",
+      "contentEn": "ONC-866 · Backfill and expansion proposal\n\nDocument who can enter each backfill cohort, how pending toxicities will be handled, and how conflicting signals affect escalation.\n\nCompare exposure, tolerability and activity by dose before selecting randomized expansion arms. The illustrative utility weights and the pooled adverse-event fraction cannot implement a BF-BOIN design.",
       "usageNotesZh": "直接用于肿瘤 FIH 早期回填与无缝扩展主方案（Master Protocol）立项及 FDA EOP1 / Type C 会议沟通蓝图。"
     }
   },
@@ -647,7 +643,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA OCE",
       "year": 2022,
-      "identifier": "FDA-2018-D-2620",
+      "identifier": "FDA-2018-D-2777",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/expansion-cohorts-use-first-human-clinical-trials-expedite-development-oncology-drugs-and-biologics"
     },
     {

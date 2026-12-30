@@ -2,8 +2,9 @@
 """
 Independent Python mathematical cross-verification script for PMx_edu.
 Verifies analytical formulas, unit conversions, ODE conservation/steady-state
-properties, and compares directly against ALL 32 TypeScript engine simulators
-(64 independent Python <-> TypeScript numerical cross-checks).
+properties, and selected outputs of the TypeScript engines. The check count
+is versioned in library/numericalChecks.json. Some checks share model
+assumptions; cross-language agreement does not validate clinical predictions.
 """
 
 import json
@@ -11,6 +12,7 @@ import math
 import subprocess
 from pathlib import Path
 import sys
+from statistics import NormalDist
 
 
 def verify_tce_mabel_py(inp):
@@ -123,7 +125,12 @@ def verify_cart_py(inp):
     seed = 18.0 * ((inp["infusedDose_millions"] / 100.0) ** 0.2) * (0.55 + 0.75 * inp["baselineTumorBurden"])
     cmax = seed * math.exp(rho * tmax)
     day90 = cmax * (0.92 * math.exp(-0.16 * (90.0 - tmax)) + 0.08 * math.exp(-0.008 * (90.0 - tmax)))
-    return {"cmax_expected": cmax, "day90_expected": day90}
+    def density(t):
+        if t <= tmax:
+            return seed * math.exp(rho * t)
+        return cmax * (0.92 * math.exp(-0.16 * (t - tmax)) + 0.08 * math.exp(-0.008 * (t - tmax)))
+    area = math.fsum(density((i + 0.5) / 4096) for i in range(28 * 4096)) / 4096
+    return {"cmax_expected": cmax, "day90_expected": day90, "area": area}
 
 
 def verify_pediatric_py(inp):
@@ -136,9 +143,15 @@ def verify_pediatric_py(inp):
 
 
 def verify_ada_py(inp):
-    # High-titer ADA accelerates CL by clMultiplier -> steady-state trough drops dramatically
-    cl_ada = 0.25 * inp["adaClMultiplier"]
-    return {"cl_ratio": cl_ada / 0.25}
+    # Direct quadrature of instantaneous elimination, including the onset week.
+    c = 0.0
+    for i in range(52 * 1024):
+        if i % 2048 == 0:
+            c += 150 * 0.65 / 5
+        age = max(0, (i + 0.5) / 1024 - inp["adaOnsetWeek"])
+        factor = 1 + (inp["adaClMultiplier"] - 1) * (1 - math.exp(-age / 6))
+        c *= math.exp(-0.35 * factor / 1024)
+    return c
 
 
 def verify_organ_impairment_py(inp):
@@ -179,23 +192,28 @@ def verify_food_rba_py(inp):
 
 
 def verify_abx_typical_ft_py(inp):
-    v_l = 22.0
-    cl = 1.2 + 0.085 * inp["clcr_mLMin"]
-    k = cl / v_l
+    # Independent midpoint counts, including the full deterministic cohort.
     tau = inp["interval_hr"]
-    t_inf = inp["infusionDuration_hr"]
-    rate = (inp["dose_g"] * 1000.0) / t_inf
-    c_end = (rate / cl) * ((1.0 - math.exp(-k * t_inf)) / (1.0 - math.exp(-k * tau)))
-    above = 0
-    for i in range(80):
-        t = (i / 80.0) * tau
-        if t <= t_inf:
-            ct = c_end * math.exp(-k * (tau - t_inf)) * math.exp(-k * t) + (rate / cl) * (1.0 - math.exp(-k * t))
-        else:
-            ct = c_end * math.exp(-k * (t - t_inf))
-        if ct * inp["fu"] >= inp["targetMic_mgL"]:
-            above += 1
-    return {"ft_gt_mic": (above / 80.0) * 100.0}
+    duration = inp["infusionDuration_hr"]
+    rate = inp["dose_g"] * 1000.0 / duration
+    def fraction(z, n):
+        cl = (1.2 + 0.085 * inp["clcr_mLMin"]) * math.exp(0.30 * z)
+        k = cl / 22
+        end = rate / cl * (1 - math.exp(-k * duration)) / (1 - math.exp(-k * tau))
+        start = end * math.exp(-k * (tau - duration))
+        count = 0
+        for i in range(n):
+            t = (i + 0.5) * tau / n
+            if t <= duration:
+                c = rate / cl + (start - rate / cl) * math.exp(-k * t)
+            else:
+                c = end * math.exp(-k * (t - duration))
+            count += c * inp["fu"] > inp["targetMic_mgL"]
+        return 100 * count / n
+
+    hits = sum(fraction(NormalDist().inv_cdf(p / 100), 32768) >= inp["targetFtGtMicPct"]
+               for p in range(1, 100))
+    return {"ft_gt_mic": fraction(0, 200000), "pta": 100 * hits / 99}
 
 
 def verify_lai_flipflop_py(inp):
@@ -226,23 +244,30 @@ def verify_tgi_wk8_py(inp):
     kg = inp["growthRateKg_perWeek"]
     kd = inp["killRateKd_perWeek"]
     lam = inp["resistanceLambda_perWeek"]
-    s8 = s0 * math.exp(kg * 8.0 - (kd / lam) * (1.0 - math.exp(-lam * 8.0)))
-    return {"wk8_tsr_pct": ((s8 - s0) / s0) * 100.0}
+    dt = 1 / 4096
+    size = smallest = s0
+    for i in range(36 * 4096):
+        size *= math.exp(dt * (kg - kd * math.exp(-lam * (i + 0.5) * dt)))
+        smallest = min(size, smallest)
+        if i + 1 == 8 * 4096:
+            s8 = size
+    return {"wk8_tsr_pct": 100 * (s8 / s0 - 1), "nadir": 100 * (smallest / s0 - 1)}
 
 
 def verify_tmdd_qss_py(inp):
     v = 4.5
-    dt = 0.1
-    steps = 140  # Day 14 trough
-    c = inp["dose_mg"] / v
-    for _ in range(steps):
-        def f(x):
-            return -(inp["clLinear_Lday"] / v) * x - (inp["vmax_mgDay"] / v) * (x / (inp["kss_ugMl"] + x))
-        k1 = f(c)
-        k2 = f(max(0.0, c + 0.5 * dt * k1))
-        k3 = f(max(0.0, c + 0.5 * dt * k2))
-        k4 = f(max(0.0, c + dt * k3))
-        c = max(0.0, c + (dt / 6.0) * (k1 + 2*k2 + 2*k3 + k4))
+    # Integrate dt/dC by partial fractions and invert elapsed time by bisection.
+    c0 = inp["dose_mg"] / v
+    a, b, k = inp["clLinear_Lday"] / v, inp["vmax_mgDay"] / v, inp["kss_ugMl"]
+    d = a * k + b
+    lo, hi = 0.0, c0
+    for _ in range(100):
+        c = (lo + hi) / 2
+        days = k / d * math.log(c0 / c) + b / (a * d) * math.log((a * c0 + d) / (a * c + d))
+        if days > 14:
+            lo = c
+        else:
+            hi = c
     occ = 100.0 * c / (inp["kss_ugMl"] + c)
     eff_cl = inp["clLinear_Lday"] + inp["vmax_mgDay"] / (inp["kss_ugMl"] + c)
     return {"day14_trough": c, "occ_pct": occ, "eff_cl": eff_cl}
@@ -252,46 +277,36 @@ def verify_covalent_to_py(inp):
     ka = 1.1
     kel = math.log(2.0) / inp["plasmaHalfLife_hr"]
     kdeg = math.log(2.0) / inp["targetResynthHalfLife_hr"]
-    dt = 0.25
-    tau_steps = round(inp["dosingInterval_hr"] / dt)
-    steps = round(144.0 / dt)
-    gut, cent, occ = 0.0, 0.0, 0.0
-    trough_occ = 100.0
-    for s in range(steps + 1):
-        hr = s * dt
-        if s % tau_steps == 0 and s < steps:
-            if hr >= 96.0:
-                trough_occ = min(trough_occ, occ)
-            gut += inp["dose_mg"] * 0.45
-        def dv(g, c, o):
-            return (-ka * g, ka * g - kel * c, inp["kinactOverKi_perHrNm"] * c * (100.0 - o) - kdeg * o)
-        k1 = dv(gut, cent, occ)
-        k2 = dv(gut + 0.5*dt*k1[0], cent + 0.5*dt*k1[1], occ + 0.5*dt*k1[2])
-        k3 = dv(gut + 0.5*dt*k2[0], cent + 0.5*dt*k2[1], occ + 0.5*dt*k2[2])
-        k4 = dv(gut + dt*k3[0], cent + dt*k3[1], occ + dt*k3[2])
-        gut = max(0.0, gut + (dt/6.0)*(k1[0]+2*k2[0]+2*k3[0]+k4[0]))
-        cent = max(0.0, cent + (dt/6.0)*(k1[1]+2*k2[1]+2*k3[1]+k4[1]))
-        occ = max(0.0, min(99.9, occ + (dt/6.0)*(k1[2]+2*k2[2]+2*k3[2]+k4[2])))
-    return {"ss_trough_occ": trough_occ}
+    # Superpose Bateman curves and use the local exponential solution for binding.
+    def plasma(t):
+        ages = [t - n * inp["dosingInterval_hr"] for n in range(math.ceil(t / inp["dosingInterval_hr"]))]
+        return inp["dose_mg"] * 0.45 * ka * sum(
+            (math.exp(-kel * age) - math.exp(-ka * age)) / (ka - kel)
+            if ka != kel else age * math.exp(-ka * age) for age in ages)
+
+    occ = 0.0
+    for i in range(96 * 512):
+        rate = inp["kinactOverKi_perHrNm"] * plasma((i + 0.5) / 512)
+        target = 100 * rate / (rate + kdeg)
+        occ = target + (occ - target) * math.exp(-(rate + kdeg) / 512)
+    return {"trough_occ": occ, "plasma": plasma(96)}
 
 
 def verify_fcrn_igg_py(inp):
-    k_out = math.log(2.0) / 21.0
-    k_el = math.log(2.0) / 4.5
-    ec50 = 4.0
-    dt = 0.5
-    steps = int(112 / dt)
-    dose_days = [0, 7, 14, 21, 56, 63, 70, 77] if inp["regimen"] == "CYCLIC_4QW_Q8W" else [0, 14, 28, 42, 56, 70, 84, 98]
-    dose_set = {round(d / dt) for d in dose_days}
-    drug, igg, min_igg = 0.0, 100.0, 100.0
-    for s in range(steps + 1):
-        if s in dose_set:
-            drug += inp["dose_mgKg"] * 2.5
-        min_igg = min(min_igg, igg)
-        boost = 1.0 + (inp["maxCatabolismBoost"] - 1.0) * (drug / (ec50 + drug))
-        igg = max(15.0, min(100.0, igg + (k_out * 100.0 - k_out * boost * igg) * dt))
-        drug *= math.exp(-k_el * dt)
-    return {"nadir_red_pct": 100.0 - min_igg}
+    # Piecewise exponential approach to a moving equilibrium, not Euler/RK4.
+    days = [0, 7, 14, 21, 56, 63, 70, 77] if inp["regimen"] == "CYCLIC_4QW_Q8W" else list(range(0, 112, 14))
+    igg, minimum, area = 100.0, 100.0, 0.0
+    for i in range(112 * 512):
+        t = (i + 0.5) / 512
+        drug = 2.5 * inp["dose_mgKg"] * sum(2 ** (-(t - d) / 4.5) for d in days if d < t)
+        boost = 1 + (inp["maxCatabolismBoost"] - 1) * drug / (4 + drug)
+        after = 100 / boost + (igg - 100 / boost) * 2 ** (-boost / (21 * 512))
+        minimum = min(minimum, after)
+        area += (100 - (igg + after) / 2) / 512
+        igg = after
+        if i + 1 == 56 * 512:
+            day56 = 100 - igg
+    return {"nadir_red_pct": 100 - minimum, "day56": day56, "mean": area / 112}
 
 
 def verify_cns_pet_ro_py(inp):
@@ -406,7 +421,7 @@ def verify_pbpk_tdi_py(inp):
     total_hr = 24 * 24
     d14_aucr, d14_hep, w3_aucr = 1.0, 100.0, 1.0
     def calc_aucr(eh, eg):
-        cl_r = max(0.04, 1.0 - inp["victimFmCyp3a4"] + inp["victimFmCyp3a4"] * eh)
+        cl_r = 1.0 - inp["victimFmCyp3a4"] + inp["victimFmCyp3a4"] * eh
         fg = 1.0 / (1.0 + ((1.0 - inp["victimFgBaseline"]) / inp["victimFgBaseline"]) * eg)
         return (fg / inp["victimFgBaseline"]) / cl_r
     def deriv(e, kd, conc):
@@ -423,34 +438,32 @@ def verify_pbpk_tdi_py(inp):
             w3_aucr = calc_aucr(e_h, e_g)
         for_h = lambda x: deriv(x, kdeg_h, ih)
         k1 = for_h(e_h); k2 = for_h(e_h+0.5*dt*k1); k3 = for_h(e_h+0.5*dt*k2); k4 = for_h(e_h+dt*k3)
-        e_h = max(0.01, e_h + (dt/6.0)*(k1+2*k2+2*k3+k4))
+        e_h += (dt/6.0)*(k1+2*k2+2*k3+k4)
         for_g = lambda x: deriv(x, kdeg_g, ig)
         g1 = for_g(e_g); g2 = for_g(e_g+0.5*dt*g1); g3 = for_g(e_g+0.5*dt*g2); g4 = for_g(e_g+dt*g3)
-        e_g = max(0.01, e_g + (dt/6.0)*(g1+2*g2+2*g3+g4))
+        e_g += (dt/6.0)*(g1+2*g2+2*g3+g4)
     return {"d14_aucr": d14_aucr, "d14_hep": d14_hep, "w3_aucr": w3_aucr}
 
 
 def verify_joint_bm_os_py(inp):
-    h0 = 0.012
-    dt = 0.25
-    steps = int(36 / dt)
-    def eval_m(t, k):
-        return min(120.0, inp["baselineMProtein_gL"] * math.exp(inp["regrowthRate_perMo"]*t - (k / max(inp["resistanceRate_perMo"], 0.005))*(1.0 - math.exp(-inp["resistanceRate_perMo"]*t))))
-    ch_t, ch_c = 0.0, 0.0
-    nadir = inp["baselineMProtein_gL"]
-    m24_os = 100.0
-    for s in range(steps + 1):
-        mo = s * dt
-        mt = eval_m(mo, inp["drugKillRate_perMo"])
-        mc = eval_m(mo, inp["drugKillRate_perMo"] * 0.45)
-        nadir = min(nadir, mt)
-        if abs(mo - 24.0) < 0.01:
-            m24_os = math.exp(-ch_t) * 100.0
-        ch_t += h0 * math.exp(inp["hazardAlphaLink"] * mt) * dt
-        ch_c += h0 * math.exp(inp["hazardAlphaLink"] * mc) * dt
-    hr = max(0.25, min(1.2, ch_t / max(ch_c, 1e-4)))
-    naive_hr = max(0.15, hr * math.exp(-0.075 * inp["landmarkMonth"]))
-    return {"nadir": nadir, "m24_os": m24_os, "joint_hr": hr, "naive_hr": naive_hr}
+    # Simpson quadrature at 1/1024 month, exact horizon, no HR floor.
+    lam = inp["resistanceRate_perMo"]
+    def biomarker(t, kill):
+        exposure = (1 - math.exp(-lam * t)) / lam if lam else t
+        return min(120, inp["baselineMProtein_gL"] * math.exp(inp["regrowthRate_perMo"] * t - kill * exposure))
+
+    def cumulative(months, kill):
+        n = 1024 * months
+        def hazard(i):
+            return 0.012 * math.exp(inp["hazardAlphaLink"] * biomarker(i / 1024, kill))
+        interior = math.fsum((4 if i % 2 else 2) * hazard(i) for i in range(1, n))
+        return (hazard(0) + interior + hazard(n)) / (3 * 1024)
+
+    kill = inp["drugKillRate_perMo"]
+    nadir = min(biomarker(i / 1024, kill) for i in range(36 * 1024 + 1))
+    ratio = cumulative(36, kill) / cumulative(36, 0.45 * kill)
+    return {"nadir": nadir, "m24_os": 100 * math.exp(-cumulative(24, kill)),
+            "ratio": ratio, "discounted": ratio * math.exp(-0.075 * inp["landmarkMonth"])}
 
 
 def verify_local_pbbm_py(inp):
@@ -541,7 +554,7 @@ def verify_pulmonary_oip_py(inp):
 
     def run_rk4(f_oral):
         sc, dc, sp, dp, gut, sys_a = 500.0 * fc, 0.0, 500.0 * fp, 0.0, 500.0 * fsw, 0.0
-        dt = 0.1
+        dt = 0.002
         ke = 55.0 / 120.0
         def deriv(y):
             ysc, ydc, ysp, ydp, yg, ys = y
@@ -554,7 +567,7 @@ def verify_pulmonary_oip_py(inp):
                 1.8 * ydc + 3.2 * ydp + f_oral * 1.0 * yg - ke * ys,
             ]
         auc, prev_c, cmax = 0.0, 0.0, 0.0
-        for s in range(241):
+        for s in range(round(24 / dt) + 1):
             c = (sys_a * 1000.0) / 120.0
             if c > cmax:
                 cmax = c
@@ -669,7 +682,7 @@ def main():
             "allometricExponent": 0.75,
         },
         "ada": {
-            "dose_mg": 300.0, "adaClMultiplier": 3.2, "assayDrugTolerance_ugMl": 10.0, "adaOnsetWeek": 4,
+            "isNeutralizing": True, "adaClMultiplier": 3.2, "assayDrugTolerance_ugMl": 10.0, "adaOnsetWeek": 4,
         },
         "org": {
             "standardDose_mg": 200.0, "feRenal": 0.20, "fuNormal": 0.05,
@@ -925,7 +938,7 @@ console.log(JSON.stringify({{
 
     # 7. CNS ARIA SC Bridge
     py_cns = verify_cns_cavg_py(test_vectors["cns"])
-    checks.append(("17. CNS SC QW Cavg_ss vs exact (F*D)/(CL*tau)", ts_out["cns"]["cavgSs_ugMl"], py_cns["cavg_exact"], 3.0))
+    checks.append(("17. CNS SC QW Cavg_ss vs exact (F*D)/(CL*tau)", ts_out["cns"]["cavgSs_ugMl"], py_cns["cavg_exact"], 0.05001))
 
     # 8. GalNAc-siRNA Decoupling
     py_sirna = verify_sirna_py(test_vectors["sirna"])
@@ -934,7 +947,7 @@ console.log(JSON.stringify({{
 
     # 9. CAR-T Cellular Kinetics
     py_cart = verify_cart_py(test_vectors["cart"])
-    checks.append(("20. CAR-T Peak Expansion Cmax (copies/ug)", ts_out["cart"]["cmax_copiesUg"], py_cart["cmax_expected"], 15.0))
+    checks.append(("20. CAR-T Peak Expansion Cmax (copies/ug)", ts_out["cart"]["cmax_copiesUg"], py_cart["cmax_expected"], 0.50001))
     checks.append(("20b. CAR-T Day-90 Memory Persistence (copies/ug)", ts_out["cart"]["day90Persistence_copiesUg"], py_cart["day90_expected"], 10.0))
 
     # 10. Pediatric Allometry
@@ -944,8 +957,7 @@ console.log(JSON.stringify({{
     checks.append(("22. Pediatric 20 kg 300 mg Q4W Cavg_ss", ped_20, py_ped["cavg_20kg"], 0.1))
 
     # 11. ADA Impact
-    ada_drop_ratio = ts_out["ada"]["week52TroughAdaPos_ugMl"] / max(ts_out["ada"]["week12TroughAdaNeg_ugMl"], 0.01)
-    checks.append(("23. ADA High-Titer Week-52 Trough Drop >50%", 1.0 if ada_drop_ratio < 0.5 else 0.0, 1.0, 0.01))
+    checks.append(("23. ADA Week-52 Pre-dose Concentration", ts_out["ada"]["week52TroughAdaPos_ugMl"], verify_ada_py(test_vectors["ada"]), 0.00501))
 
     # 12. Organ Impairment Unbound Labeling
     py_org = verify_organ_impairment_py(test_vectors["org"])
@@ -960,7 +972,7 @@ console.log(JSON.stringify({{
     # 14. Alpha TAT Recoil
     py_alpha = verify_alpha_tat_py(test_vectors["alpha"])
     checks.append(("27. Alpha TAT Kidney Physical Dose (Gy)", ts_out["alpha"]["kidneyPhysicalDose_Gy"], py_alpha["kidney_phys"], 0.05))
-    checks.append(("28. Alpha TAT Kidney RBE5 Dose (SvEq)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.2))
+    checks.append(("28. Alpha TAT Kidney RBE5 Dose (Gy RBE)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.2))
 
     # 15. SC rHuPH20 Non-Inferiority
     py_scni = verify_sc_ni_py(test_vectors["scni"])
@@ -976,7 +988,7 @@ console.log(JSON.stringify({{
 
     # 17. Antimicrobial ARC PTA
     py_abx = verify_abx_typical_ft_py(test_vectors["abx"])
-    checks.append(("33. Antimicrobial ARC Extended Infusion %fT>MIC", ts_out["abx"]["typicalFtGtMicPct"], py_abx["ft_gt_mic"], 0.2))
+    checks.append(("33. Antimicrobial ARC Extended Infusion %fT>MIC", ts_out["abx"]["typicalFtGtMicPct"], py_abx["ft_gt_mic"], 0.051))
 
     # 18. LAI Flip-Flop Tail
     py_lai = verify_lai_flipflop_py(test_vectors["lai"])
@@ -994,20 +1006,20 @@ console.log(JSON.stringify({{
 
     # 19. Claret TGI-OS Joint Model
     py_tgi = verify_tgi_wk8_py(test_vectors["tgi"])
-    checks.append(("36. Claret TGI Week 8 Tumor Size Change (%)", ts_out["tgi"]["week8TsrPct"], py_tgi["wk8_tsr_pct"], 0.2))
+    checks.append(("36. Claret TGI Week 8 Tumor Size Change (%)", ts_out["tgi"]["week8TsrPct"], py_tgi["wk8_tsr_pct"], 0.05001))
 
     # 20. TMDD QSS Antigen Sink
     py_tmdd = verify_tmdd_qss_py(test_vectors["tmdd"])
-    checks.append(("37. TMDD QSS Day-14 Trough Conc (ug/mL)", ts_out["tmdd"]["day14Trough_ugMl"], py_tmdd["day14_trough"], 0.25))
-    checks.append(("38. TMDD QSS Trough Target Occupancy (%)", ts_out["tmdd"]["targetOccupancyAtTroughPct"], py_tmdd["occ_pct"], 0.25))
+    checks.append(("37. TMDD QSS Day-14 Trough Conc (ug/mL)", ts_out["tmdd"]["day14Trough_ugMl"], py_tmdd["day14_trough"], 0.00501))
+    checks.append(("38. TMDD QSS Trough Target Occupancy (%)", ts_out["tmdd"]["targetOccupancyAtTroughPct"], py_tmdd["occ_pct"], 0.05001))
 
     # 21. Covalent Inhibitor Target Occupancy
     py_cov = verify_covalent_to_py(test_vectors["cov"])
-    checks.append(("39. Covalent BTK Steady-State Trough TO (%)", ts_out["cov"]["steadyStateTroughOccupancyPct"], py_cov["ss_trough_occ"], 0.5))
+    checks.append(("39. Covalent 96h Pre-dose TO (%)", ts_out["cov"]["steadyStateTroughOccupancyPct"], py_cov["trough_occ"], 0.05001))
 
     # 22. FcRn IgG Catabolism QSP
     py_fcrn = verify_fcrn_igg_py(test_vectors["fcrn"])
-    checks.append(("40. FcRn Blockade Nadir IgG Reduction (%)", ts_out["fcrn"]["nadirIggReductionPct"], py_fcrn["nadir_red_pct"], 0.25))
+    checks.append(("40. FcRn Blockade Nadir IgG Reduction (%)", ts_out["fcrn"]["nadirIggReductionPct"], py_fcrn["nadir_red_pct"], 0.0501))
 
     # 23. CNS BBB Kp,uu & PET RO
     py_pet = verify_cns_pet_ro_py(test_vectors["petro"])
@@ -1052,9 +1064,9 @@ console.log(JSON.stringify({{
 
     # 31. Joint Longitudinal Biomarker–Survival & Immortal Time Bias
     py_jm = verify_joint_bm_os_py(test_vectors["joint_os"])
-    checks.append(("59. Joint Model M-Protein Nadir (g/L)", ts_out["joint_os"]["nadirMProtein_gL"], py_jm["nadir"], 0.15))
-    checks.append(("60. Joint Model 24-Month OS (%)", ts_out["joint_os"]["month24OsPct"], py_jm["m24_os"], 0.25))
-    checks.append(("61. Joint Model Unbiased OS HR", ts_out["joint_os"]["jointUnbiasedHr"], py_jm["joint_hr"], 0.02))
+    checks.append(("59. Joint Model M-Protein Nadir (g/L)", ts_out["joint_os"]["nadirMProtein_gL"], py_jm["nadir"], 0.05001))
+    checks.append(("60. Joint Model 24-Month OS (%)", ts_out["joint_os"]["month24OsPct"], py_jm["m24_os"], 0.0501))
+    checks.append(("61. 36-Month Cumulative Hazard Ratio", ts_out["joint_os"]["jointUnbiasedHr"], py_jm["ratio"], 0.00051))
 
     # 32. Locally Acting Dermal PBPK & Paired IVPT VBE
     py_loc = verify_local_pbbm_py(test_vectors["local_ivpt"])
@@ -1081,7 +1093,7 @@ console.log(JSON.stringify({{
     # 36. Pulmonary / OIP 6-Compartment Regional Lung PBBM & Charcoal Block
     py_oip = verify_pulmonary_oip_py(test_vectors["oip"])
     checks.append(("72. Pulmonary OIP True Lung Bioavailability (%)", ts_out["oip"]["lungBioavailablePct"], py_oip["lung_f_pct"], 0.15))
-    checks.append(("73. Pulmonary OIP Charcoal-Block AUC24 (pg*hr/mL)", ts_out["oip"]["auc24_pgHrML"], py_oip["auc_blk"], 1.5))
+    checks.append(("73. Pulmonary OIP Charcoal-Block AUC24 (pg*hr/mL)", ts_out["oip"]["auc24_pgHrML"], py_oip["auc_blk"], 0.051))
     checks.append(("74. Pulmonary OIP Unblocked Swallowed GI Contribution (%)", ts_out["oip"]["giContributionPct"], py_oip["gi_pct"], 0.2))
 
     # 37. FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / MABEL)
@@ -1106,6 +1118,17 @@ console.log(JSON.stringify({{
     checks.append(("83. Pre-IND Redfern hERG Safety Margin (x)", ts_out["fih_mist"]["hergSafetyMargin"], py_mist["margin"], 0.15))
     checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.02))
 
+    # Additional comparisons at the precision shown in the interactive exercises.
+    checks.extend([
+        ("85. CAR-T Integrated Area 0-28d", ts_out["cart"]["auc0to28d_copiesDayUg"], py_cart["area"], 0.501),
+        ("86. Antimicrobial 99-quantile PTA (%)", ts_out["abx"]["ptaAtTargetMicPct"], py_abx["pta"], 0.05001),
+        ("87. TGI Continuous Nadir Change (%)", ts_out["tgi"]["nadirChangePct"], py_tgi["nadir"], 0.05001),
+        ("88. TMDD Effective CL at Trough (L/d)", ts_out["tmdd"]["effectiveClAtTrough_Lday"], py_tmdd["eff_cl"], 0.00501),
+        ("89. Covalent 96h Pre-dose Concentration", ts_out["cov"]["plasmaTrough_nM"], py_cov["plasma"], 0.00501),
+        ("90. FcRn Day-56 Reduction (%)", ts_out["fcrn"]["day56IggReductionPct"], py_fcrn["day56"], 0.0501),
+        ("91. FcRn Mean Reduction (%)", ts_out["fcrn"]["timeAveragedReductionPct"], py_fcrn["mean"], 0.0501),
+        ("92. Window Discount Illustration", ts_out["joint_os"]["naiveImmortalBiasHr"], py_jm["discounted"], 0.00051),
+    ])
     failed = 0
     manifest = Path(__file__).resolve().parents[1] / "library" / "numericalChecks.json"
     if len(checks) != json.loads(manifest.read_text(encoding="utf-8"))["count"]:

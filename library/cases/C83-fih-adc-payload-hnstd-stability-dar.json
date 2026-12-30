@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "ADC 首次人体 FIH 定标：载荷驱动 HNSTD 1/6 起始剂量、连接子血浆稳定性、DAR 异质性与三分析物首剂监测（对标 Adcetris）",
   "titleEn": "ADC First-in-Human Translation: Payload-Driven 1/6 HNSTD Starting Dose, Linker Plasma Stability, DAR Heterogeneity & Multi-Analyte Monitoring (Benchmarked to Adcetris)",
-  "subtitleZh": "新一代可裂解 MMAE 载荷 ADC（ADC-833，平均 DAR=4）即将递交 IND：食蟹猴 HNSTD = 3.0 mg/kg Q3W，但体外人血浆连接子脱偶联速率比猴快 2.5 倍！更糟的是大鼠不交叉反应却被部分同事拿去算 1/10 STD10，且运营为省 60 万美元想在 FIH 爬坡期只测总抗体不测游离载荷——定量药理如何对标 Adcetris 与 2024 FDA ADC 最终指南筑牢 FIH 铁壁？",
+  "subtitleZh": "比较两种 HNSTD 换算的依据，核查载荷释放和靶点相关毒性，分开监测 ADC、总抗体和未偶联载荷。人血浆体外脱偶联速率高 2.5 倍，不等于人体未偶联载荷 AUC 高 2.5 倍。还要考虑抗体分解、载荷消除及各分析物检测定义。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -28,11 +28,11 @@
     "Adcetris Benchmark"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的可裂解 MMAE 载荷抗体偶联药物 ADC-833 Pre-IND FIH 定标情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 肿瘤 ADC 非临床起始剂量分析（Saber & Leighton, Regul Toxicol Pharmacol 2015, PMID 25661711）、Adcetris FIH 里程碑研究（Younes et al., NEJM 2010, PMID 21047225）、ADC 生物分析策略（Kaur et al., Bioanalysis 2013, PMID 23330562）及 2024 年 FDA ADC 临床药理最终指南均为已验证真实文献与先例。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板以 1.8 mg/kg 比较 DAR 与脱偶联效应，不直接模拟本案约 0.16 mg/kg 的首剂换算。",
   "learningObjectivesZh": [
-    "深度理解 FDA Saber & Leighton（2015）肿瘤 ADC 分析的核心结论：对于 MMAE 等强效细胞毒载荷 ADC，其毒理极限由小分子载荷驱动而非单抗分子量主导，必须按体表面积（BSA）折算非啮齿类 1/6 HNSTD（严禁盲目按 mg/kg 等比放大单抗剂量或误用不交叉啮齿类高剂量！）。",
-    "量化掌握连接子血浆脱偶联速率（k_dec）与 DAR 异质性（高 DAR 组分清除更快）如何决定游离载荷「形成速率受限（Formation-Rate Limited）」终末相，以及人血浆脱偶联加速对首剂游离载荷安全边际的放大效应。",
-    "熟练部署符合 2024 年 FDA ADC 最终指南的 FIH 三分析物同步监测（完整偶联 ADC、总抗体、游离载荷 LC-MS/MS）及高体重剂量封顶前瞻布局，避免爬坡盲飞与后期补做桥接。"
+    "依据靶点交叉反应和毒性谱比较两种换算，申明是否由载荷主导仍待验证。",
+    "明确 ADC、总抗体及未偶联载荷的分析定义和采后稳定性，另行检查 DAR 分布。",
+    "分别分析载荷和偶联物的暴露与毒性关系，检查清除变化和脱偶联均可能造成的差异。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Tue 9:30 AM EST • ADC-833 Pre-IND Steering Committee",
     "urgencyTag": "Pre-IND Decision Gate",
     "bodyEn": "Team,\n\nWe need immediate alignment on three critical FIH issues for ADC-833 (humanized IgG1 + vc-PAB-MMAE stochastic cysteine conjugate, mean DAR = 4.0 [DAR 0/2/4/6/8], IV Q3W for refractory solid tumors):\n\n1. Starting Dose Math: GLP Cynomolgus monkey (target cross-reactive) HNSTD = 3.0 mg/kg Q3W (severe Grade 4 neutropenia and axonal neuropathy at 6.0 mg/kg). Rat (non-cross-reactive) STD10 = 15 mg/kg. Biologics colleagues argue 'mAbs scale 1:1 on mg/kg, so 1/6 Cyno HNSTD = 0.50 mg/kg!' Wait — per Saber & Leighton (FDA 2015), BSA scaling (Km 12/37) gives HED = 0.97 mg/kg -> 1/6 HNSTD = 0.16 mg/kg (~0.15 mg/kg), matching Adcetris's 0.1 mg/kg FIH start!\n2. Linker Stability Warning: Ex vivo incubation at 37C shows maleimide retro-Michael deconjugation in human plasma (k_dec = 0.055/day) is 2.5x faster than in cynomolgus plasma (0.022/day), shifting mean DAR downward faster and potentially elevating circulating free MMAE AUC.\n3. Bioanalytical Budget Cut: Clinical Ops proposes running ONLY Total Antibody ELISA in FIH Cohorts 1–3 to save $600K and deferring Intact ADC + Free MMAE LC-MS/MS until Phase 2.\n\nWhat is our authoritative Clinical Pharmacology recommendation for the Pre-IND package?",
-    "walkthroughZh": "新一代 MMAE 载荷偶联药物 ADC-833 即将冲刺 IND，却同时踩中 ADC 首试三大高频陷阱：① 生物药同事想按传统单抗 1:1 mg/kg 缩放从 0.50 mg/kg 起步，忽略了 FDA Saber & Leighton（2015）铁律——强效载荷 ADC 必须按体表面积（BSA）折算食蟹猴 1/6 HNSTD（仅 0.16 mg/kg，对标 Adcetris 0.1 mg/kg！）；② 体外人血浆连接子脱偶联速率（k_dec）比食蟹猴快 2.5 倍，意味着相同给药剂量下人游离 MMAE 载荷暴露被成倍放大；③ 运营为省 60 万美元竟想砍掉 FIH 游离载荷与完整 ADC 检测！临床药理必须祭出三分析物机制模型与 FDA 2024 ADC 最终指南力挽狂澜。",
+    "walkthroughZh": "读信时先核对以下问题。依据靶点交叉反应和毒性谱比较两种换算，申明是否由载荷主导仍待验证。明确 ADC、总抗体及未偶联载荷的分析定义和采后稳定性，另行检查 DAR 分布。",
     "assetProfile": [
       {
         "label": "Asset & Construct",
@@ -119,12 +119,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：对标 FDA Saber 2015 与 Adcetris 先例，按 BSA（Km 12/37）折算食蟹猴 1/6 HNSTD 并计入人血浆 2.5× 脱偶联敏感性定锚 0.15 mg/kg IV Q3W 起步，同时从 Cohort 1 全线部署验证级三分析物监测与探索性 DAR 追踪",
-        "summaryZh": "严格践行 FDA 2024 ADC 最终指南与 Saber/Leighton 审评范式的标准定标方案：① 采用载荷驱动 BSA 折算 1/6 食蟹猴 HNSTD 并纳入人血浆 k_dec=0.055/day 敏感性校验，锁定 0.15 mg/kg IV Q3W 起步（对标 Adcetris 0.1 mg/kg），确保即便人脱偶联快 2.5×，首剂游离 MMAE 暴露仍保有充裕安全边际；② 首队列即启动验证级三分析物采样与 DAR 变化跟踪，第一时间校验体外脱偶联是否转化为人体真实形成速率受限暴露抬升；③ 早期即积累载荷 E-R 数据，为后续体重上限封顶、CYP3A4 DDI 及器官损免试建模铺平道路。",
+        "label": "方案 C：比较两种 HNSTD 换算的依据，核查载荷释放和靶点相关毒性，分开监测 ADC、总抗体和未偶联载荷",
+        "summaryZh": "人血浆体外脱偶联速率高 2.5 倍，不等于人体未偶联载荷 AUC 高 2.5 倍。还要考虑抗体分解、载荷消除及各分析物检测定义。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 2024 年 FDA ADC 临床药理最终指南、ICH S9 与 Saber & Leighton（2015）FDA 官方分析结论，IND 一次放行且无需后期返工补测。",
-        "scientificCritiqueZh": "精准分离「完整 ADC 靶向递送」与「游离 MMAE 脱靶毒理」双动力学引擎，同时用冰浴防离体裂解采血 SOP 守住游离载荷生物分析真实性。",
-        "crossFunctionalImpactZh": "仅投入 60 万美元早期验证级三分析物检测，即可在全生命周期撬动数百万美元器官损/DDI 模型豁免并杜绝 IND 暂停风险。"
+        "regulatoryRiskZh": "历史 ADC 汇总分析可用于比较换算方法，不能把一种 BSA 算法推广到全部抗体或据此保证特定起始剂量安全。未偶联载荷还可能与蛋白结合。",
+        "scientificCritiqueZh": "猴 3 mg/kg 按 12/37 再除以 6 得 0.162 mg/kg。直接按 mg/kg 除以 6 得 0.50 mg/kg，两者之比不是毒性风险比。",
+        "crossFunctionalImpactZh": "分别分析载荷和偶联物的暴露与毒性关系，检查清除变化和脱偶联均可能造成的差异。"
       },
       {
         "id": "OPT_D",
@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "adc_multianalyte",
-    "simulatorTitleZh": "ADC 三分析物耦合 PK（完整 ADC / 总抗体 / 游离载荷）与连接子脱偶联模拟器",
+    "simulatorTitleZh": "ADC、总抗体与未偶联载荷比较",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 峰值和面积的变化是否相同？",
@@ -162,7 +162,7 @@
             },
             {
               "labelZh": "预设面积",
-              "value": 2.78,
+              "value": 2.79,
               "tolerance": 0.005,
               "unit": "ng·d/mL"
             },
@@ -174,7 +174,7 @@
             },
             {
               "labelZh": "面积比",
-              "value": 1.126,
+              "value": 1.122,
               "tolerance": 0.0005,
               "unit": "倍"
             }
@@ -219,44 +219,40 @@
           ],
           "rubricZh": [
             "区分两项参数一个在分子、一个在分母。",
-            "说明该近似只用于与原始面积 2.78 比较。"
+            "说明该近似只用于与原始面积 2.79 比较。"
           ]
         }
       }
     ],
     "formulas": [
       {
-        "title": "ADC 载荷驱动 ICH S9 1/6 HNSTD（BSA 折算）与人/猴脱偶联校正起始剂量方程",
-        "latex": "\\text{Start}_{\\text{ADC,BSA}} = \\frac{1}{6} \\cdot \\text{HNSTD}_{\\text{cyno}} \\cdot \\frac{K_{m,\\text{cyno}}}{K_{m,\\text{human}}}, \\qquad \\text{AUC}_{\\text{free}} \\approx \\frac{\\text{DAR}_0 \\cdot k_{\\text{dec}} \\cdot \\text{AUC}_{\\text{ADC}}}{\\text{CL}_{\\text{payload}}}",
+        "title": "载荷生成速率和未偶联载荷暴露",
+        "latex": "AUC_p=\\frac{\\int_0^\\infty R_{form}(t)\\,dt}{CL_p},\\quad R_{dec}(t)=DAR(t)\\,k_{dec}\\,A_{Ab}(t)",
         "variablesZh": [
-          "K_{m,\\text{cyno}} = 12,\\; K_{m,\\text{human}} = 37：体表面积换算系数（比值约 0.324，严防裸单抗 1:1 mg/kg 放大 3 倍！）",
-          "\\text{DAR}_0,\\; k_{\\text{dec}}：初始平均药物抗体比及血浆连接子脱偶联速率常数",
-          "\\text{CL}_{\\text{payload}}：游离小分子载荷的全身清除率；\\text{AUC}_{\\text{free}} 与 k_{\\text{dec}} 成正比且终末消除斜率受完整 ADC 降解限速"
+          "AAb 用 nmol，kdec 用日⁻¹，载荷 CL 用 L/日，AUC 用 nmol·日/L。"
         ],
-        "interpretationZh": "该方程定量揭示了为何 MMAE 类 ADC 的 FIH 起始剂量必须按 BSA 折算 1/6 HNSTD，并阐明当人血浆 k_dec 快于食蟹猴 2.5 倍时游离载荷系统暴露被同步放大的数学机制。"
+        "interpretationZh": "在线性清除下对生成速率积分。若只有抗体浓度，须先乘相应容积，另行核查分解产生的载荷。"
       },
       {
-        "title": "随机偶联 DAR 异质性（DAR_i 组分级联脱载）耦合微分方程",
-        "latex": "\\frac{dC_{\\text{DAR}_i}}{dt} = -\\left(k_{\\text{el},i} + i \\cdot k_{\\text{dec}}\\right) C_{\\text{DAR}_i} + (i+1)\\,k_{\\text{dec}}\\,C_{\\text{DAR}_{i+1}}, \\qquad \\frac{dC_{\\text{free}}}{dt} = \\sum_{i=1}^{8} i\\,k_{\\text{dec}}\\,C_{\\text{DAR}_i} - k_{\\text{el,free}}\\,C_{\\text{free}}",
+        "title": "不同 DAR 状态之间的转移",
+        "latex": "\\dot A_i=-(k_{el,i}+ik_d)A_i+(i+1)k_d A_{i+1},\\quad R_{dec}=\\sum_i i k_d A_i",
         "variablesZh": [
-          "C_{\\text{DAR}_i}：携带 i 个载荷（i=0,2,4,6,8）的 ADC 亚群血浆摩尔浓度；高 DAR 亚群因疏水性高往往 k_{\\text{el},i} 更快",
-          "i \\cdot k_{\\text{dec}}：高 DAR 分子向低 DAR 逐级脱载的级联速率，造成平均 DAR 随给药后时间单调衰减",
-          "k_{\\text{el,free}} \\gg k_{\\text{el,ADC}}：游离载荷自身清除极快，故其在体内的终末表观半衰期近似等于母体 ADC 半衰期（Formation-Rate Limited）"
+          "Ai 是带 i 个载荷的抗体物质的量。最高 DAR 状态无上游输入。"
         ],
-        "interpretationZh": "DAR 级联脱载模型说明：只有同步追踪完整偶联 ADC、总抗体与游离载荷（并在探索层观察平均 DAR 衰减），才能精准区分「载体抗体清除加速」与「连接子血浆失稳」。"
+        "interpretationZh": "此处每个载荷独立脱偶联。R 示例采用平均 DAR 简化，未逐个拟合 DAR 亚群。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
         "title": "ADC 三分析物（Intact ADC / Total Ab / Free MMAE）脱偶联与形成速率受限 PK 仿真代码",
-        "code": "# mrgsolve ODE block: 3-Analyte ADC Deconjugation & Formation-Rate Limited Payload Model\nlibrary(mrgsolve)\n\ncode <- '\n$PARAM\nCL_adc = 0.018, V_adc = 3.2, k_dec = 0.055, DAR0 = 4.0,\nCL_pay = 45.0,  V_pay = 35.0, MW_adc = 150000, MW_pay = 718\n\n$CMT ADC_nmol TAB_nmol PAY_nmol\n\n$ODE\ndouble kel_adc = CL_adc / V_adc;     // /day (approx t1/2 ~ 5 days)\ndouble kel_pay = CL_pay / V_pay;     // /day (rapid intrinsic payload clearance)\n\n// Intact conjugated ADC decays by both catabolism and linker deconjugation\ndxdt_ADC_nmol = -(kel_adc + k_dec) * ADC_nmol;\n// Total antibody clears only via IgG catabolism (blind to linker shedding!)\ndxdt_TAB_nmol = -kel_adc * TAB_nmol;\n// Free payload generated from both plasma deconjugation and cellular catabolism\ndxdt_PAY_nmol = DAR0 * (k_dec + 0.35 * kel_adc) * ADC_nmol - kel_pay * PAY_nmol;\n\n$TABLE\ndouble C_ADC_ugmL = (ADC_nmol / V_adc) * (MW_adc / 1e6);\ndouble C_TAB_ugmL = (TAB_nmol / V_adc) * (MW_adc / 1e6);\ndouble C_PAY_ngmL = (PAY_nmol / V_pay) * (MW_pay / 1e3);\n'\n\nmod <- mcode(\"adc_3analyte\", code)\n# Compare Cyno stability (k_dec=0.022) vs Human stability (k_dec=0.055) at 0.15 mg/kg (60kg = 9 mg = 60 nmol)\nevt <- ev(amt = 60, cmt = 1) + ev(amt = 60, cmt = 2)\nout_cyno  <- mrgsim(param(mod, k_dec = 0.022), evt, end = 21, delta = 0.25)\nout_human <- mrgsim(param(mod, k_dec = 0.055), evt, end = 21, delta = 0.25)\ncat(sprintf('Peak Free MMAE (ng/mL): Cyno k_dec = %.3f vs Human k_dec = %.3f\\n',\n            max(out_cyno$C_PAY_ngmL), max(out_human$C_PAY_ngmL)))",
-        "purposeZh": "在 IND 前直观定量对比食蟹猴与人血浆脱偶联速率下完整 ADC、总抗体及游离 MMAE 浓度曲线，向团队与 FDA 证明三分析物监测的不可替代性。"
+        "code": "# mrgsolve ODE block: 3-Analyte ADC Deconjugation & Formation-Rate Limited Payload Model\nlibrary(mrgsolve)\n\ncode <- '\n$PARAM\nCL_adc = 0.018, V_adc = 3.2, k_dec = 0.055, DAR0 = 4.0,\nCL_pay = 45.0,  V_pay = 35.0, MW_adc = 150000, MW_pay = 718\n\n$CMT ADC_nmol TAB_nmol PAY_nmol\n\n$ODE\ndouble kel_adc = CL_adc / V_adc;     // /day (linear t1/2 ~ 123 days, before deconjugation)\ndouble kel_pay = CL_pay / V_pay;     // /day (rapid intrinsic payload clearance)\n\n// Intact conjugated ADC decays by both catabolism and linker deconjugation\ndxdt_ADC_nmol = -(kel_adc + k_dec) * ADC_nmol;\n// Total antibody clears only via IgG catabolism (blind to linker shedding!)\ndxdt_TAB_nmol = -kel_adc * TAB_nmol;\n// Free payload generated from both plasma deconjugation and cellular catabolism\ndxdt_PAY_nmol = DAR0 * (k_dec + 0.35 * kel_adc) * ADC_nmol - kel_pay * PAY_nmol;\n\n$TABLE\ndouble C_ADC_ugmL = (ADC_nmol / V_adc) * (MW_adc / 1e6);\ndouble C_TAB_ugmL = (TAB_nmol / V_adc) * (MW_adc / 1e6);\ndouble C_PAY_ngmL = (PAY_nmol / V_pay) * (MW_pay / 1e3);\n'\n\nmod <- mcode(\"adc_3analyte\", code)\n# Compare Cyno stability (k_dec=0.022) vs Human stability (k_dec=0.055) at 0.15 mg/kg (60kg = 9 mg = 60 nmol)\nevt <- ev(amt = 60, cmt = 1) + ev(amt = 60, cmt = 2)\nout_cyno  <- mrgsim(param(mod, k_dec = 0.022), evt, end = 21, delta = 0.25)\nout_human <- mrgsim(param(mod, k_dec = 0.055), evt, end = 21, delta = 0.25)\ncat(sprintf('Peak unconjugated MMAE (ng/mL): Cyno k_dec = %.3f vs Human k_dec = %.3f\\n',\n            max(out_cyno$C_PAY_ngmL), max(out_human$C_PAY_ngmL)))",
+        "purposeZh": "面板以 1.8 mg/kg 比较 DAR 与脱偶联效应，不直接模拟本案约 0.16 mg/kg 的首剂换算。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ADC-833 MMAE 载荷驱动 HNSTD 1/6 FIH 定标（1.8 mg/kg 起始评估）",
-      "targetHintZh": "设置 DAR=4、中等脱偶联率，评估载荷游离暴露对中性粒细胞减少与起始剂量的约束。",
+      "labelZh": "ADC-833 · ADC、总抗体与未偶联载荷比较",
+      "targetHintZh": "面板以 1.8 mg/kg 比较 DAR 与脱偶联效应，不直接模拟本案约 0.16 mg/kg 的首剂换算。",
       "params": {
         "dose_mgKg": 1.8,
         "dar": 4,
@@ -267,25 +263,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "ADC-833 最终对标 Adcetris 与 FDA Saber & Leighton（2015）范式，以体表面积折算食蟹猴 1/6 HNSTD 并计入人血浆脱偶联敏感性定锚 0.15 mg/kg IV Q3W 起步，同时全线保留验证级三分析物生物分析（完整 ADC、总抗体、防离体裂解游离 MMAE LC-MS/MS）与探索性 DAR 分布跟踪，不仅 30 天一次拿下 FDA IND 放行，还在爬坡第 3 队列实证体内脱偶联速率低于体外静态估测（0.032/day），顺利推进至 1.8 mg/kg（180 mg 封顶）活性窗口。",
+    "executiveSummaryZh": "猴 3 mg/kg 按 12/37 再除以 6 得 0.162 mg/kg。直接按 mg/kg 除以 6 得 0.50 mg/kg，两者之比不是毒性风险比。人血浆体外脱偶联速率高 2.5 倍，不等于人体未偶联载荷 AUC 高 2.5 倍。还要考虑抗体分解、载荷消除及各分析物检测定义。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：锁定 BSA 载荷驱动 1/6 HNSTD 起始剂量并核对游离载荷边际",
-        "detailZh": "向委员会展示 Saber & Leighton（2015）FDA 历年 ADC 审评数据与 Adcetris（0.1 mg/kg -> 1.8 mg/kg）轨迹，正式驳回 0.50 mg/kg 裸单抗缩放方案，锁定 0.15 mg/kg IV Q3W 起步并呈递 k_dec = 0.055/day 最坏情景安全边际。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "依据靶点交叉反应和毒性谱比较两种换算，申明是否由载荷主导仍待验证。",
         "deliverable": "Pre-IND ADC Starting Dose & Linker Stability Translation Report"
       },
       {
-        "stepTitle": "第二步：从 Cohort 1 Day 1 固化 FDA 2024 三分析物验证检测与防离体裂解 SOP",
-        "detailZh": "按 ICH M10 与 2024 FDA ADC 指南完成完整 ADC（杂交 LBA/LC-MS 或抗载荷 ELISA）、总抗体及 pg/mL 级游离 MMAE 三联方法学验证，同时在采血手册中严格执行 EDTA 冰浴速离心与酸性/冷冻稳定化防离体脱载。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "明确 ADC、总抗体及未偶联载荷的分析定义和采后稳定性，另行检查 DAR 分布。",
         "deliverable": "Validated 3-Analyte Bioanalytical Plan & Site Blood-Handling SOP"
       },
       {
-        "stepTitle": "第三步：嵌入早期游离载荷 E-R 与高体重封顶预研",
-        "detailZh": "在 FIH 爬坡期同步用三分析物 PopPK 追踪平均 DAR 衰减、游离 MMAE 对 3 级粒缺/周围神经病变的 E-R 斜率，并提前评估体重 ≥100 kg 患者按体重线性给药暴露偏高风险（对标 Adcetris 180 mg 封顶）。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "分别分析载荷和偶联物的暴露与毒性关系，检查清除变化和脱偶联均可能造成的差异。",
         "deliverable": "FIH Multi-Analyte PopPK & Weight-Cap Sensitivity Briefing"
       }
     ],
-    "fdaNegotiationDynamicsZh": "自 2015 年 Saber/Leighton 综述至 2024 年 3 月《FDA ADC 临床药理最终指南》，FDA OCE 与 OCP 对强效载荷 ADC 的审评口径高度一致且毫不退让：一是强制要求以载荷驱动的 BSA 1/6 HNSTD 核定起始安全底线；二是强制要求早期全线采集完整 ADC、总抗体与游离载荷三分析物数据；三是高度关注游离载荷经 CYP3A4/P-gp 代谢的 DDI 与肝肾损影响。凡在这三点上提前做到滴水不漏的申办方，IND 与后续剂量优化均能畅通无阻。",
+    "fdaNegotiationDynamicsZh": "历史 ADC 汇总分析可用于比较换算方法，不能把一种 BSA 算法推广到全部抗体或据此保证特定起始剂量安全。未偶联载荷还可能与蛋白结合。",
     "relatedPrecedentIds": [
       "P56-ADCETRIS-MMAE-ADC-FIH",
       "P04-TRASTUZUMAB-DERUXTECAN",
@@ -324,7 +320,7 @@
     "workplaceTemplate": {
       "title": "ADC FIH Starting Dose & FDA 2024 3-Analyte Clinical Pharmacology Charter",
       "templateType": "Pre-IND ADC ClinPharm Charter",
-      "contentEn": "CHARTER — ADC-833 FIRST-IN-HUMAN TRANSLATION & MULTI-ANALYTE STRATEGY\n\n1. Starting Dose Selection (ICH S9 / FDA Saber & Leighton 2015 Benchmark):\n   - Cynomolgus Monkey GLP HNSTD = 3.0 mg/kg Q3W -> BSA HED (Km 12/37) = 0.97 mg/kg -> 1/6 HNSTD = 0.16 mg/kg.\n   - Selected FIH Starting Dose: 0.15 mg/kg IV Q3W (aligned with Adcetris 0.1 mg/kg FIH precedent and buffered for 2.5x ex vivo human plasma deconjugation sensitivity).\n2. Mandatory 3-Analyte Bioanalytical Battery (FDA ADC Guidance, March 2024):\n   - Analyte 1: Intact / Conjugated ADC (hybrid LBA-LC/MS or DAR-insensitive anti-payload ELISA).\n   - Analyte 2: Total Antibody (anti-idiotype ELISA).\n   - Analyte 3: Unconjugated Free MMAE (validated LC-MS/MS, LLOQ <= 10 pg/mL; mandatory ice-bath rapid centrifugation & acidification/snap-freeze SOP to prevent ex vivo linker cleavage).\n   - Exploratory: Affinity-capture intact MS for in vivo DAR distribution shift across Days 1, 4, 8, and 15.\n3. Clinical Pharmacology Forward Path:\n   - Real-time 3-analyte PopPK to verify human k_dec vs ex vivo prediction, characterize free MMAE E-R for neutropenia/neuropathy, and evaluate >=100 kg weight-cap dosing prior to Phase 2.",
+      "contentEn": "ADC-833 · Analyte and exposure review\n\nThe BSA-scaled comparison gives 0.162 mg/kg. A direct weight-based calculation gives 0.50 mg/kg. Assess which assumptions match the mechanism of toxicity.\n\nCharacterize the conjugate, total antibody and unconjugated payload. An ex vivo deconjugation-rate ratio does not directly determine the ratio of human payload AUC. Distinguish unconjugated payload from unbound payload.",
       "usageNotesZh": "用于 ADC Pre-IND 内部决策定稿、生物分析 CRO 招标规格书及 FDA Type B 会议简报核心章节。"
     }
   },
@@ -612,7 +608,8 @@
       "publisher": "Bioanalysis",
       "year": 2013,
       "identifier": "PMID 23330562",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/23330562/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23330562/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C83-4",

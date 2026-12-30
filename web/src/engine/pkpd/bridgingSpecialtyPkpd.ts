@@ -27,7 +27,7 @@ export interface ScRhuph20Result {
 }
 
 export function evaluateScRhuph20Bridge(input: ScRhuph20Input): ScRhuph20Result {
-  // Steady-state Cavg ratio = (F_sc * D_sc) / D_iv_4wk; SC slower absorption boosts Ctrough relative to Cavg by ~1.12x!
+  // Steady-state Cavg ratio = (F_sc * D_sc) / D_iv_4wk; trough GMR and its SE use separate illustrative factors.
   const cavgGmr = (input.scBioavailability * input.scDose_mg) / input.ivRefDose_mg;
   const ctroughGmr = cavgGmr * 1.12;
 
@@ -49,7 +49,7 @@ export function evaluateScRhuph20Bridge(input: ScRhuph20Input): ScRhuph20Result 
     passesCoPrimaryNi: cavgLower90 >= 0.8 && ctroughLower90 >= 0.8,
     metrics: [
       {
-        endpoint: 'Cavg,d28 (SC / IV)',
+        endpoint: 'Cavg,ss (SC / IV)',
         gmr: Number(cavgGmr.toFixed(3)),
         lower90: roundAtCutoff(cavgLower90, 3, 0.8),
         upper90: Number(cavgUpper90.toFixed(3)),
@@ -161,88 +161,74 @@ export interface AntimicrobialPtaResult {
   concSeries: Array<{ hour: number; freeConc_mgL: number; micLine: number }>;
 }
 
+// Standard normal percentiles 1…49 (statistics.NormalDist.inv_cdf).
+// Reflect about the median for a fixed 99-point CL sample across MICs.
+const lowerNormal = [
+  -2.326347874041, -2.053748910632, -1.880793608151, -1.750686071252, -1.644853626951,
+  -1.554773594597, -1.475791028179, -1.405071560310, -1.340755033690, -1.281551565545,
+  -1.226528120037, -1.174986792066, -1.126391129039, -1.080319340815, -1.036433389494,
+  -0.994457883210, -0.954165253146, -0.915365087843, -0.877896295051, -0.841621233573,
+  -0.806421247018, -0.772193214189, -0.738846849185, -0.706302562840, -0.674489750196,
+  -0.643345405393, -0.612812991017, -0.582841507271, -0.553384719556, -0.524400512708,
+  -0.495850347347, -0.467698799115, -0.439913165673, -0.412463129441, -0.385320466408,
+  -0.358458793251, -0.331853346437, -0.305480788099, -0.279319034447, -0.253347103136,
+  -0.227544976641, -0.201893479142, -0.176374164781, -0.150969215497, -0.125661346855,
+  -0.100433720511, -0.075269862100, -0.050153583465, -0.025068908259,
+];
+const clMultipliers = [...lowerNormal, 0, ...lowerNormal.map(z => -z)].map(z => Math.exp(0.30 * z));
+
 export function simulateAntimicrobialPta(input: AntimicrobialPtaInput): AntimicrobialPtaResult {
   // Steady-state 1-cmt IV infusion analytical solution for typical patient (V = 22 L, CL scales with CLcr)
   const v_L = 22.0;
   const clTyp = 1.2 + 0.085 * input.clcr_mLMin; // L/hr (~9.7 L/hr at CLcr=100; ~15.6 L/hr at ARC=170)
   const dose_mg = input.dose_g * 1000;
   const tau = input.interval_hr;
-  const tInf = Math.min(input.infusionDuration_hr, tau - 0.1);
-
-  const evalFreeConc = (t: number, cl: number): number => {
+  const tInf = Math.min(input.infusionDuration_hr, tau);
+  const profile = (cl: number) => {
     const k = cl / v_L;
-    const rate = dose_mg / tInf;
-    const denom = 1 - Math.exp(-k * tau);
-    const cEndInf = (rate / cl) * ((1 - Math.exp(-k * tInf)) / denom);
-    let cTot: number;
-    if (t <= tInf) {
-      const cTrough = cEndInf * Math.exp(-k * (tau - tInf));
-      cTot = cTrough * Math.exp(-k * t) + (rate / cl) * (1 - Math.exp(-k * t));
-    } else {
-      cTot = cEndInf * Math.exp(-k * (t - tInf));
-    }
-    return cTot * input.fu;
+    const plateau = (dose_mg * input.fu) / (tInf * cl);
+    const peak = plateau * (-Math.expm1(-k * tInf) / -Math.expm1(-k * tau));
+    const trough = peak * Math.exp(-k * (tau - tInf));
+    return { k, plateau, peak, trough };
   };
 
-  const calcFtGtMic = (cl: number, mic: number): number => {
-    const nPts = 80;
-    let above = 0;
-    for (let i = 0; i < nPts; i++) {
-      const t = (i / nPts) * tau;
-      if (evalFreeConc(t, cl) >= mic) above += 1;
-    }
-    return (above / nPts) * 100;
+  // Isolated equality has zero duration. Constant infusion exactly at
+  // MIC never exceeds it. Otherwise measure time between the crossings.
+  const aboveMic = ({ k, plateau, peak, trough }: ReturnType<typeof profile>, mic: number) => {
+    if (mic >= peak) return 0;
+    if (mic <= trough) return 100;
+    const up = Math.log1p((mic - trough) / (plateau - mic)) / k;
+    const down = tInf + Math.log(peak / mic) / k;
+    return 100 * (down - up) / tau;
   };
+  const typical = profile(clTyp);
+  const typicalFtGtMicPct = aboveMic(typical, input.targetMic_mgL);
+  const cohort = clMultipliers.map(m => profile(clTyp * m));
+  const pta = (mic: number) => {
+    const hits = cohort.filter(p => aboveMic(p, mic) >= input.targetFtGtMicPct).length;
+    return Number((100 * hits / cohort.length).toFixed(1));
+  };
+  const ptaCurve = [1, 2, 4, 8, 16, 32].map(mic => ({ mic_mgL: mic, ptaPct: pta(mic) }));
+  const maxBreakpointMic = Math.max(0, ...ptaCurve.filter(x => x.ptaPct >= 90).map(x => x.mic_mgL));
+  const ptaAtTarget = pta(input.targetMic_mgL);
 
-  const typicalFtGtMicPct = calcFtGtMic(clTyp, input.targetMic_mgL);
-
-  // Deterministic quasi-Monte Carlo over 101 quantile patients (CL IIV omega = 0.30)
-  const mics = [1, 2, 4, 8, 16, 32];
-  const zVals: number[] = [];
-  for (let i = 1; i <= 99; i++) {
-    // Rational approximation of inverse normal (Beasley-Springer-Moro simplified)
-    const p = i / 100;
-    const sign = p < 0.5 ? -1 : 1;
-    const q = p < 0.5 ? p : 1 - p;
-    const t = Math.sqrt(-2 * Math.log(q));
-    const z = sign * (t - (2.30753 + 0.27061 * t) / (1 + 0.99229 * t + 0.04481 * t * t));
-    zVals.push(z);
-  }
-
-  let maxBreakpointMic = 0;
-  let ptaAtTarget = 0;
-  const ptaCurve = mics.map((mic) => {
-    let hit = 0;
-    for (const z of zVals) {
-      const clInd = clTyp * Math.exp(0.30 * z);
-      if (calcFtGtMic(clInd, mic) >= input.targetFtGtMicPct) hit += 1;
-    }
-    const pta = Number(((hit / zVals.length) * 100).toFixed(1));
-    if (pta >= 90) maxBreakpointMic = mic;
-    if (mic === input.targetMic_mgL) ptaAtTarget = pta;
-    return { mic_mgL: mic, ptaPct: pta };
-  });
-
-  if (!mics.includes(input.targetMic_mgL)) {
-    let hit = 0;
-    for (const z of zVals) {
-      if (calcFtGtMic(clTyp * Math.exp(0.30 * z), input.targetMic_mgL) >= input.targetFtGtMicPct) hit += 1;
-    }
-    ptaAtTarget = Number(((hit / zVals.length) * 100).toFixed(1));
-  }
-
+  const { k, peak, trough, plateau } = typical;
   const concSeries: AntimicrobialPtaResult['concSeries'] = [];
-  for (let i = 0; i <= 40; i++) {
-    const hr = (i / 40) * tau;
+  const grid = new Set(Array.from({ length: 41 }, (_, i) => i * tau / 40));
+  grid.add(tInf);
+  for (const hr of [...grid].sort((a, b) => a - b)) {
+    const free = hr <= tInf
+      ? trough + (trough - plateau) * Math.expm1(-k * hr)
+      : peak * Math.exp(-k * (hr - tInf));
     concSeries.push({
       hour: Number(hr.toFixed(2)),
-      freeConc_mgL: Number(evalFreeConc(hr, clTyp).toFixed(2)),
+      freeConc_mgL: Number(free.toFixed(2)),
       micLine: input.targetMic_mgL,
     });
   }
 
   return {
-    typicalFtGtMicPct: Number(typicalFtGtMicPct.toFixed(1)),
+    typicalFtGtMicPct: roundAtCutoff(typicalFtGtMicPct, 1, input.targetFtGtMicPct),
     ptaAtTargetMicPct: ptaAtTarget,
     maxBreakpointMic_mgL: maxBreakpointMic,
     ptaCurve,
@@ -346,20 +332,21 @@ export interface TgiOsResult {
 }
 
 export function simulateTgiOsJoint(input: TgiOsInput): TgiOsResult {
-  // Exact Claret TGI analytical solution: S(t) = S0 * exp(kg*t - (kd/lambda)*(1 - exp(-lambda*t)))
   const evalSize = (t: number, kg: number, kd: number, lam: number) =>
-    input.baselineTumor_mm * Math.exp(kg * t - (kd / Math.max(lam, 1e-5)) * (1 - Math.exp(-lam * t)));
+    input.baselineTumor_mm * Math.exp(kg * t - kd * (lam === 0 ? t : -Math.expm1(-lam * t) / lam));
 
-  let minSize = input.baselineTumor_mm;
+  // d log(S)/dt = kg - kd exp(-lambda t). Include the endpoints.
+  const { growthRateKg_perWeek: kg, killRateKd_perWeek: kd, resistanceLambda_perWeek: lam } = input;
+  const nadirWeek = kd <= kg ? 0 : lam === 0 ? 36 : Math.min(36, Math.log(kd / kg) / lam);
+  const minSize = evalSize(nadirWeek, kg, kd, lam);
   const series: TgiOsResult['series'] = [];
   for (let wk = 0; wk <= 36; wk += 2) {
     const trt = evalSize(wk, input.growthRateKg_perWeek, input.killRateKd_perWeek, input.resistanceLambda_perWeek);
     const ctrl = evalSize(wk, input.controlKg_perWeek, input.killRateKd_perWeek * 0.45, input.resistanceLambda_perWeek * 1.2);
-    minSize = Math.min(minSize, trt);
     series.push({
       week: wk,
-      treatment_mm: Number(Math.min(250, trt).toFixed(1)),
-      control_mm: Number(Math.min(250, ctrl).toFixed(1)),
+      treatment_mm: Number(trt.toFixed(1)),
+      control_mm: Number(ctrl.toFixed(1)),
     });
   }
 
@@ -367,18 +354,16 @@ export function simulateTgiOsJoint(input: TgiOsInput): TgiOsResult {
   const week8TsrPct = ((wk8Trt - input.baselineTumor_mm) / input.baselineTumor_mm) * 100;
   const nadirChangePct = ((minSize - input.baselineTumor_mm) / input.baselineTumor_mm) * 100;
 
-  // Bruno/Claret TGI-OS empirical Cox link: log(HR) ~ 0.65 * ln(kg_trt/kg_ctrl) + 0.45 * (wk8_tsr_trt - wk8_tsr_ctrl)
+  // Illustrative association only. Neither coefficient is a fitted clinical effect.
   const wk8Ctrl = evalSize(8, input.controlKg_perWeek, input.killRateKd_perWeek * 0.45, input.resistanceLambda_perWeek * 1.2);
   const ratioDiff = wk8Trt / input.baselineTumor_mm - wk8Ctrl / input.baselineTumor_mm;
-  const logHr =
-    0.55 * Math.log(Math.max(input.growthRateKg_perWeek, 0.005) / Math.max(input.controlKg_perWeek, 0.005)) +
-    0.55 * ratioDiff;
-  const predictedOsHr = Math.max(0.35, Math.min(1.4, Math.exp(logHr)));
+  const logHr = 0.55 * (Math.log(kg / input.controlKg_perWeek) + ratioDiff);
+  const predictedOsHr = Math.exp(logHr);
 
   return {
-    week8TsrPct: Number(week8TsrPct.toFixed(1)),
+    week8TsrPct: -roundAtCutoff(-week8TsrPct, 1, 20),
     nadirChangePct: Number(nadirChangePct.toFixed(1)),
-    predictedOsHr: Number(predictedOsHr.toFixed(2)),
+    predictedOsHr: -roundAtCutoff(-predictedOsHr, 2, -0.78),
     series,
   };
 }
@@ -414,6 +399,13 @@ export function simulateTmddQssSink(input: TmddQssInput): TmddQssResult {
   let day14Trough = 0;
   const series: TmddQssResult['series'] = [];
 
+  // Bound h times the fastest rate at C=0. A single 0.1 d step
+  // can skip most of the nonlinear terminal phase at low Kss.
+  const linear = input.clLinear_Lday / v;
+  const vmax = input.vmax_mgDay / v;
+  const substeps = Math.max(1, Math.ceil(dt * (linear + vmax / input.kss_ugMl) / 0.08));
+  const h = dt / substeps;
+  const slope = (c: number) => -c * (linear + vmax / (input.kss_ugMl + c));
   for (let s = 0; s <= steps; s++) {
     const day = s * dt;
     if (s % tauSteps === 0 && s < steps) {
@@ -430,13 +422,14 @@ export function simulateTmddQssSink(input: TmddQssInput): TmddQssResult {
         targetOccPct: Number(occ.toFixed(1)),
       });
     }
-    const dTmdd = (c: number) =>
-      -(input.clLinear_Lday / v) * c - (input.vmax_mgDay / v) * (c / (input.kss_ugMl + c));
-    const k1 = dTmdd(cTmdd);
-    const k2 = dTmdd(Math.max(0, cTmdd + 0.5 * dt * k1));
-    const k3 = dTmdd(Math.max(0, cTmdd + 0.5 * dt * k2));
-    const k4 = dTmdd(Math.max(0, cTmdd + dt * k3));
-    cTmdd = Math.max(0, cTmdd + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4));
+    if (s === steps) break;
+    for (let j = 0; j < substeps; j++) {
+      const k1 = slope(cTmdd);
+      const k2 = slope(cTmdd + 0.5 * h * k1);
+      const k3 = slope(cTmdd + 0.5 * h * k2);
+      const k4 = slope(cTmdd + h * k3);
+      cTmdd += (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+    }
     cLin = cLin * Math.exp(-(input.clLinear_Lday / v) * dt);
   }
 
@@ -445,7 +438,7 @@ export function simulateTmddQssSink(input: TmddQssInput): TmddQssResult {
 
   return {
     day14Trough_ugMl: Number(day14Trough.toFixed(2)),
-    targetOccupancyAtTroughPct: Number(troughOcc.toFixed(1)),
+    targetOccupancyAtTroughPct: roundAtCutoff(troughOcc, 1, 85),
     effectiveClAtTrough_Lday: Number(effCl.toFixed(2)),
     sinkDepleted: troughOcc < 85,
     series,
@@ -466,7 +459,7 @@ export interface CovalentToInput {
 
 export interface CovalentToResult {
   plasmaTrough_nM: number;
-  steadyStateTroughOccupancyPct: number;
+  steadyStateTroughOccupancyPct: number; // Legacy key: pre-dose at 96 h, finite course.
   peakOccupancyPct: number;
   series: Array<{ hour: number; freeConc_nM: number; targetOccupancyPct: number }>;
 }
@@ -475,7 +468,7 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
   const ka = 1.1; // 1/hr
   const kel = Math.LN2 / input.plasmaHalfLife_hr;
   const kdeg = Math.LN2 / input.targetResynthHalfLife_hr; // Target turnover rate
-  const dt = 0.25;
+  const dt = 0.025;
   const totalHr = 120;
   const steps = Math.round(totalHr / dt);
   const tauSteps = Math.round(input.dosingInterval_hr / dt);
@@ -491,22 +484,23 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
   for (let s = 0; s <= steps; s++) {
     const hr = s * dt;
     if (s % tauSteps === 0 && s < steps) {
-      if (hr >= 96) {
+      if (hr === 96) {
         troughPlasma = cent;
-        troughOcc = Math.min(troughOcc, occ);
+        troughOcc = occ;
       }
       gut += input.dose_mg * 0.45; // scaled unbound nM-equivalent input
     }
     if (hr >= 96) {
       peakOcc = Math.max(peakOcc, occ);
     }
-    if (s % 4 === 0) {
+    if (s % 40 === 0) {
       series.push({
         hour: Number(hr.toFixed(1)),
         freeConc_nM: Number(cent.toFixed(1)),
         targetOccupancyPct: Number(occ.toFixed(1)),
       });
     }
+    if (s === steps) break;
     // RK4: dOcc/dt = kinact/KI * C_u * (100 - Occ) - kdeg * Occ
     const deriv = (g: number, c: number, o: number) => [
       -ka * g,
@@ -519,12 +513,12 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
     const [k4g, k4c, k4o] = deriv(gut + dt * k3g, cent + dt * k3c, occ + dt * k3o);
     gut = Math.max(0, gut + (dt / 6) * (k1g + 2 * k2g + 2 * k3g + k4g));
     cent = Math.max(0, cent + (dt / 6) * (k1c + 2 * k2c + 2 * k3c + k4c));
-    occ = Math.max(0, Math.min(99.9, occ + (dt / 6) * (k1o + 2 * k2o + 2 * k3o + k4o)));
+    occ = Math.max(0, Math.min(100, occ + (dt / 6) * (k1o + 2 * k2o + 2 * k3o + k4o)));
   }
 
   return {
     plasmaTrough_nM: Number(troughPlasma.toFixed(2)),
-    steadyStateTroughOccupancyPct: Number(troughOcc.toFixed(1)),
+    steadyStateTroughOccupancyPct: roundAtCutoff(troughOcc, 1, 80),
     peakOccupancyPct: Number(peakOcc.toFixed(1)),
     series,
   };
@@ -551,7 +545,7 @@ export function simulateFcrnIggQsp(input: FcrnIggInput): FcrnIggResult {
   const kOutBase = Math.LN2 / 21; // Endogenous IgG baseline t1/2 = 21 days!
   const kElDrug = Math.LN2 / 4.5; // FcRn blocker t1/2 ~4.5 days
   const ec50 = 4.0;
-  const dt = 0.5;
+  const dt = 0.05;
   const totalDays = 112; // 16 weeks
   const steps = Math.round(totalDays / dt);
 
@@ -565,7 +559,7 @@ export function simulateFcrnIggQsp(input: FcrnIggInput): FcrnIggResult {
   let igg = 100;
   let minIgg = 100;
   let day56Red = 0;
-  let sumRed = 0;
+  let areaRed = 0;
   const series: FcrnIggResult['series'] = [];
 
   for (let s = 0; s <= steps; s++) {
@@ -573,26 +567,37 @@ export function simulateFcrnIggQsp(input: FcrnIggInput): FcrnIggResult {
     if (doseSet.has(s)) drug += input.dose_mgKg * 2.5;
     const occ = (100 * drug) / (ec50 + drug);
     minIgg = Math.min(minIgg, igg);
-    if (Math.abs(day - 56) < 0.01) day56Red = 100 - igg;
-    sumRed += 100 - igg;
+    if (s === 56 / dt) day56Red = 100 - igg;
 
-    if (s % 4 === 0) {
+    if (s % 40 === 0) {
       series.push({
         day: Number(day.toFixed(1)),
         iggRemainingPct: Number(igg.toFixed(1)),
         fcrnOccupancyPct: Number(occ.toFixed(1)),
       });
     }
-    const boost = 1 + (input.maxCatabolismBoost - 1) * (drug / (ec50 + drug));
-    const dIgg = kOutBase * 100 - kOutBase * boost * igg;
-    igg = Math.max(15, Math.min(100, igg + dIgg * dt));
-    drug = drug * Math.exp(-kElDrug * dt);
+    if (s === steps) break;
+    // Exact drug decay within each interval, fourth-order IgG propagation.
+    const slope = (i: number, drugLevel: number) => {
+      const boost = 1 + (input.maxCatabolismBoost - 1) * drugLevel / (ec50 + drugLevel);
+      return kOutBase * (100 - boost * i);
+    };
+    const middle = drug * Math.exp(-kElDrug * dt / 2);
+    const end = drug * Math.exp(-kElDrug * dt);
+    const k1 = slope(igg, drug);
+    const k2 = slope(igg + dt * k1 / 2, middle);
+    const k3 = slope(igg + dt * k2 / 2, middle);
+    const k4 = slope(igg + dt * k3, end);
+    const next = igg + dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+    areaRed += dt * (100 - (igg + next) / 2);
+    igg = next;
+    drug = end;
   }
 
   return {
     nadirIggReductionPct: Number((100 - minIgg).toFixed(1)),
     day56IggReductionPct: Number(day56Red.toFixed(1)),
-    timeAveragedReductionPct: Number((sumRed / (steps + 1)).toFixed(1)),
+    timeAveragedReductionPct: Number((areaRed / totalDays).toFixed(1)),
     series,
   };
 }
@@ -637,7 +642,7 @@ export function simulateCnsBbbPetRo(input: CnsBbbPetInput): CnsBbbPetResult {
   return {
     trueBrainUnbound_nM: Number(trueBrainUnbound.toFixed(2)),
     csfSurrogate_nM: Number(csfSurrogate.toFixed(2)),
-    truePetRoPct: Number(truePetRo.toFixed(1)),
+    truePetRoPct: truePetRo > 85 ? -roundAtCutoff(-truePetRo, 1, -85) : roundAtCutoff(truePetRo, 1, 60),
     naiveCsfRoPct: Number(naiveCsfRo.toFixed(1)),
     inTherapeuticRoWindow: truePetRo >= 60 && truePetRo <= 85,
     roCurve,
@@ -668,7 +673,7 @@ export function simulateBlqAndTvcBias(input: BlqTvcInput): BlqTvcResult {
   const frac = input.blqFractionPct / 100;
   const m1HalfLife = input.trueHalfLife_hr * (1 + 0.95 * frac + 0.85 * frac * frac);
   const m1BiasPct = ((m1HalfLife - input.trueHalfLife_hr) / input.trueHalfLife_hr) * 100;
-  const m3HalfLife = input.trueHalfLife_hr * (1 + 0.03 * frac); // Virtually unbiased!
+  const m3HalfLife = input.trueHalfLife_hr * (1 + 0.03 * frac); // Illustrative residual bias; no likelihood fit.
 
   // Naive Q1->Q4 OS confounding driven by baseline cachexia/high-CL patients landing in Q1!
   const c = input.cachexiaClConfoundingStrength;
@@ -680,7 +685,7 @@ export function simulateBlqAndTvcBias(input: BlqTvcInput): BlqTvcResult {
   ];
 
   const naiveHr = Math.exp(-0.72 * c);
-  const adjustedHr = 0.94; // True flat E-R plateau after adjusting for baseline CL/albumin!
+  const adjustedHr = 0.94; // Assigned counterfactual, not an adjusted estimate.
 
   return {
     m1DropHalfLife_hr: Number(m1HalfLife.toFixed(1)),

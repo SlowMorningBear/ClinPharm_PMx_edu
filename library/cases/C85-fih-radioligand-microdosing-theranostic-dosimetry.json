@@ -2,9 +2,9 @@
   "id": "C85",
   "order": 85,
   "wave": 14,
-  "titleZh": "靶向核药（Lu-177 / Pb-212）FIH 首次人体：诊疗一体化微剂量显像（Exploratory IND PET/SPECT）预测肾脏与红骨髓首剂安全上限",
+  "titleZh": "Lu-177 与 Pb-212 的显像证据、器官剂量学及外推限制",
   "titleEn": "Targeted Radioligand Therapy (Lu-177 / Pb-212) FIH Translation: Theranostic Microdosing Imaging (Exploratory IND PET/SPECT) to Forecast Renal & Red Marrow Safety Ceilings",
-  "subtitleZh": "靶向多肽核药 RLT-855（支持 Lu-177 β 治疗及 Pb-212 α 核素升级）即将开启首试：临床团队想跳过人体微剂量显像，直接照搬 Pluvicto 固定 7.4 GBq × 6 周期开打！但核药的肾脏/红骨髓滞留时间在小鼠与人体间常差 2–3 倍，且迟发性放射性肾病在 6–12 个月后才爆发——28 天 DLT 窗口根本看不见！如何用 FDA Exploratory IND 诊疗一体化微剂量 PET/SPECT 显像与 MIRD 吸收剂量学提前锁定首剂与累计安全红线？",
+  "subtitleZh": "先评估显像与治疗配体的一致性，用多时相显像估计器官时间积分活度，再按各核素及其子体独立复核剂量。Pb-203 可研究相应铅配体的分布。更换为 Lu-177 后须复核配位、药代和发射谱，Pb-212 还须考虑子体迁移及微观剂量分布。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -28,11 +28,11 @@
     "Renal & Red Marrow Cap"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的靶向多肽核药 RLT-855（Ga-68/Pb-203 显像配对 + Lu-177/Pb-212 治疗核素）FIH 微剂量显像与器官吸收剂量定标情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的靶向放射性核素治疗综述（Sgouros et al., Nat Rev Drug Discov 2020, PMID 32728208）、Pb-212-DOTAMTATE 首次人体试验（Delpassand et al., J Nucl Med 2022, PMID 34992153）、Lu-177-PSMA-617 剂量学（Jackson/Violet et al., J Nucl Med 2020, PMID 31806772）、FDA 2006 Exploratory IND 指南及 FDA 2025 肿瘤核药剂量优化指南均为已验证真实文献与监管框架。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。比较 Lu-177 四个周期的肾剂量和肾功能敏感性。面板没有 Pb-212 子体、微剂量显像拟合或 RBE 换算。",
   "learningObjectivesZh": [
-    "深刻理解靶向核药（RLT/RPT）FIH 定标与传统化疗/小分子的本质差异：限制性器官毒性（肾脏辐射肾病与唾液腺干口）常在给药后 6–18 个月迟发，常规 28 天 DLT 窗口完全盲区，必须由人体实测器官吸收剂量（Gy / Sv）而非小鼠体表面积缩放主导首剂与累计活度上限。",
-    "掌握「诊疗一体化微剂量显像（FDA 2006 Exploratory IND / Phase 0 PET 或 SPECT，配体质量 <100 µg）」的转化威力：借助 Ga-68 或 Pb-203 化学同构核素在 6–10 例患者中实测人体肾脏与红骨髓时间-活度积分（τ_h），通过 MIRD 方程直接外推 Lu-177 与 Pb-212 的精准首剂安全活度。",
-    "熟练运用有效半衰期方程（1/T1/2,eff = 1/T1/2,phys + 1/T1/2,biol）量化中重度肾损（CLcr 降低）及 α 核素高相对生物学效应（RBE ≈ 5）如何大幅抬升肾脏累计吸收剂量，并无缝对接 FDA 2025 RPT 剂量优化指南。"
+    "核对探索性显像的研究目的、配体质量、辐射负担与示踪剂的代表性。",
+    "分别估计各源器官时间积分活度和核素特异 S 值，列出物理半衰期、组织分布与子体假设。",
+    "按疗程逐次更新肾与骨髓剂量及其不确定性，评估肾功能、既往治疗和累积毒性。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 10:15 AM EST • RPT Program Strategy Board",
     "urgencyTag": "Pre-IND Go/No-Go",
     "bodyEn": "Colleagues,\n\nWe are finalizing the US Pre-IND package for RLT-855, a novel renal-cleared (~80% renal excretion) tumor-targeting peptide chelator engineered for dual theranostic pairing: Ga-68 / Pb-203 for diagnostic PET/SPECT imaging, and Lu-177 (beta, T1/2,phys = 159.5 hr) followed by Pb-212 (alpha, T1/2,phys = 10.6 hr, RBE ~5) for therapy.\n\nA sharp divide has opened before our FDA meeting:\n1. Commercial & Clinical MD want to skip human microdosing dosimetry completely and jump straight into therapeutic FIH with Lu-177-RLT-855 at 7.4 GBq Q6W x 6 cycles (copying Pluvicto's approved regimen) based on mouse biodistribution predicting 0.38 Gy/GBq kidney dose (~17 Gy total across 6 cycles, below the 23 Gy EBRT kidney benchmark).\n2. Medical Physics & Clinical Pharmacology sound a loud alarm:\n   - Human proximal tubular megalin/cubilin reabsorption and salivary-gland target expression routinely make human renal biological half-life (T1/2,biol) 2x–3x longer than mouse! If true human kidney absorbed dose is 0.80–1.0 Gy/GBq (not 0.38), a blind 7.4 GBq x 6 regimen dumps 35–44 Gy into kidneys — causing delayed irreversible radiation nephropathy at Month 9 that a 28-day Phase 1 DLT window will completely miss!\n   - Worse, many elderly cancer patients have moderate renal impairment (CLcr 40–50 mL/min), prolonging T1/2,eff and pushing red marrow toward the 2.0 Gy cap.\n   - Moreover, our Pb-212 alpha follow-on shares the EXACT same peptide ligand, so human Pb-203 SPECT/CT microdosing (<100 ug cold mass under FDA Exploratory IND) can de-risk BOTH Lu-177 and Pb-212 organ dosimetry in 12 weeks!\n\nWhat quantitative FIH entry strategy should we champion to the board and FDA?",
-    "walkthroughZh": "靶向多肽核药 RLT-855（兼容 Lu-177 β 核素与 Pb-212 α 核素）即将递交 Pre-IND，却面临核药首试最经典也最致命的岔路口！商业与部分临床成员迷信小鼠生物分布数据（预测肾脏 0.38 Gy/GBq），企图跳过人体显像直接照搬 Pluvicto 的 7.4 GBq × 6 周期方案开打；但核医学物理师与临床药理拉响最高级别警报：人肾小管重吸收机制常令人体肾脏滞留时间比小鼠长 2–3 倍，盲打 7.4 GBq × 6 周期可能把 35–44 Gy 辐射倾泻进肾脏——而致命的放射性肾病在第 9–12 个月才延迟爆发，28 天 DLT 窗口根本查不出来！唯有祭出 FDA 2006 Exploratory IND 诊疗一体化微剂量 PET/SPECT 显像导引 + MIRD 器官吸收剂量学，才能一举锁死 Lu-177 与 Pb-212 双管线的首剂安全红线！",
+    "walkthroughZh": "读信时先核对以下问题。核对探索性显像的研究目的、配体质量、辐射负担与示踪剂的代表性。分别估计各源器官时间积分活度和核素特异 S 值，列出物理半衰期、组织分布与子体假设。",
     "assetProfile": [
       {
         "label": "Asset & Theranostic Pair",
@@ -101,12 +101,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：前置开展「FDA Exploratory IND 微剂量显像导引（6–10 例，冷配体 <100 µg，多时相 Pb-203 SPECT/CT）」实测人体肾脏与红骨髓 MIRD 吸收剂量，据此校准 Lu-177 首剂及累计上限（肾 ≤23 Gy、红骨髓 ≤2.0 Gy）并一键外推 Pb-212 α 核素首剂",
-        "summaryZh": "直击靶向核药转化第一性原理的无缝诊疗一体化方案：① 仅耗时 10–12 周、6–10 例受试者，以 <100 µg 微剂量显像彻底粉碎「小鼠到人 2.5 倍肾滞留误差」黑箱，在首例治疗患者给药前就精确拿齐人体真实 Gy/GBq 器官吸收系数；② 严防 28 天 DLT 窗口漏检的第 9 个月迟发性放射性肾病，并同步评估中度肾损（CLcr 45 mL/min）T1/2,eff 延长对累计 Gy 的倍增冲击；③ 化学同构 Pb-203 SPECT/CT 实测驻留时间可同时精准外推 Lu-177 与高 RBE（≈5）的 Pb-212 α 核素首剂安全窗，无缝满足 FDA 2006 Exploratory IND 与 FDA 2025 RPT 指南双重要求。",
+        "label": "方案 A：先评估显像与治疗配体的一致性，用多时相显像估计器官时间积分活度，再按各核素及其子体独立复核剂量",
+        "summaryZh": "Pb-203 可研究相应铅配体的分布。更换为 Lu-177 后须复核配位、药代和发射谱，Pb-212 还须考虑子体迁移及微观剂量分布。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2006 Exploratory IND、FDA 2025 肿瘤核药剂量优化指南及 Delpassand（2022）Pb-212-DOTAMTATE 诊疗一体化 FIH 标杆范式，审评一次放行且极大降低后期器官毒 PMR 风险。",
-        "scientificCritiqueZh": "用人体实测有效半衰期与 MIRD 器官滞留积分（τ_h）取代失真小鼠外推，同步打通「配体筛选 -> 肾保护验证 -> Lu-177 首试 -> Pb-212 升级」全链条。",
-        "crossFunctionalImpactZh": "微剂量显像阳性患者可直接无缝过渡进入治疗队列，仅增加 2–3 个月前置周期却彻底规避 IND 暂停与致命迟发性肾衰竭风险。"
+        "regulatoryRiskZh": "探索性 IND 的微剂量显像路径不免除辐射风险评估。肾 23 Gy 和骨髓 2 Gy 是本案比较值，不能把外照射经验直接移作各类放射性药物的耐受上限。",
+        "scientificCritiqueZh": "在独立单指数清除下，物理与生物衰变常数相加。以注入活度乘驻留时间得到时间积分活度，再乘相应 S 值才得到 Gy。",
+        "crossFunctionalImpactZh": "按疗程逐次更新肾与骨髓剂量及其不确定性，评估肾功能、既往治疗和累积毒性。"
       },
       {
         "id": "OPT_B",
@@ -132,14 +132,14 @@
         "summaryZh": "误以为 Pb-212 物理半衰期短即可豁免人体剂量学，跳过显像直冲高 RBE α 核素治疗首试。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "α 核素因高线性能量传递（LET）与 5 倍相对生物学效应（RBE ≈ 5）以及子核反冲脱落风险，FDA 对其人体剂量学（如 Pb-203 显像配对）审评比 β 核素更加严苛，跳过显像直上必吃 Clinical Hold！",
-        "scientificCritiqueZh": "虽然 Pb-212 物理半衰期仅 10.6h，但其快速衰变释放的 α 粒子能量（及子核 Bi-212/Po-212）几乎全部在肾小管微米级局部沉积，单位活度等效生物剂量（Sv/MBq）远高于 Lu-177，绝不可无剂量学盲爬。",
+        "scientificCritiqueZh": "子体分布和微观能量沉积可能不同，须按器官和核素分别计算吸收剂量，再讨论生物学权重。",
         "crossFunctionalImpactZh": "盲目直冲 α 核素首试极易酿成严重急性骨髓抑制与远期肾毁损，彻底葬送双核素战略。"
       }
     ]
   },
   "act3Quantitative": {
     "simulatorType": "rlt_dosimetry",
-    "simulatorTitleZh": "靶向核药（RLT）有效半衰期、肾损分层与 MIRD 器官吸收剂量（肾脏 / 红骨髓 / 唾液腺）模拟器",
+    "simulatorTitleZh": "Lu-177 有效半衰期与累积器官剂量情景",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 生物半衰期变长，累计读数一定增加吗？",
@@ -223,34 +223,30 @@
         "title": "核药有效半衰期（T1/2,eff）与 MIRD 器官累积吸收剂量核心方程（Sgouros 2020）",
         "latex": "\\frac{1}{T_{1/2,\\text{eff}}} = \\frac{1}{T_{1/2,\\text{phys}}} + \\frac{1}{T_{1/2,\\text{biol}}}, \\qquad D_{\\text{organ}} = \\sum_{h} \\tilde{A}_h \\cdot S(r_T \\leftarrow r_h) = A_0 \\cdot \\sum_h \\tau_h \\cdot S(r_T \\leftarrow r_h)",
         "variablesZh": [
-          "T_{1/2,\\text{phys}},\\; T_{1/2,\\text{biol}}：核素物理衰变半衰期（Lu-177 159.5h / Pb-212 10.6h）与配体器官生物清除半衰期",
-          "\\tau_h = \\int_0^{\\infty} \\frac{A_h(t)}{A_0}\\,dt：经微剂量 PET/SPECT 多时相显像实测的源器官时间-活度积分（滞留时间，hr）",
-          "S(r_T \\leftarrow r_h)：MIRD 器官特异性 S 值（单位累计衰变向靶器官沉积的能量，Gy / (MBq·h)）；α 核素还须乘以相对生物学效应 \\text{RBE} \\approx 5"
+          "A₀ 用 GBq，τ 用 h，S 用 Gy/(GBq·h)。有效半衰期的倒数相加关系只适用于独立一阶过程。"
         ],
-        "interpretationZh": "通过化学同构微剂量显像（Pb-203/Ga-68）精确测定人体器官生物清除函数，即可套入任意治疗核素（Lu-177 或 Pb-212）的物理衰变项与 S 值，提前锁定全疗程器官吸收剂量上限。"
+        "interpretationZh": "显像测得活度随时间变化，吸收剂量由时间积分和核素、几何相关的 S 值估算。"
       },
       {
-        "title": "基于器官安全上限反推 FIH 安全起始活度（A_start）与最大安全累计活度方程",
-        "latex": "A_{\\text{max,cum}} = \\min\\!\\left(\\frac{D_{\\text{cap,kidney}}}{d_{\\text{kidney}}},\\; \\frac{D_{\\text{cap,marrow}}}{d_{\\text{marrow}}}\\right), \\qquad A_{\\text{start,cycle}} \\le \\frac{A_{\\text{max,cum}}}{N_{\\text{cycles}} \\cdot \\text{SF}_{\\text{FIH}}}",
+        "title": "器官吸收剂量约束的示例",
+        "latex": "A_{cum}=\\min_j(D_{j,ref}/d_j)",
         "variablesZh": [
-          "D_{\\text{cap,kidney}} \\approx 23\\text{ Gy},\\; D_{\\text{cap,marrow}} \\approx 2.0\\text{ Gy}：传统外照射/核药参考安全上限（FDA 2025 指南提示低剂量率 RPT 可结合人体数据科学论证）",
-          "d_{\\text{kidney}},\\; d_{\\text{marrow}}：微剂量显像实测的人体单位活度器官吸收剂量（Gy/GBq 或 Sv/MBq）",
-          "\\text{SF}_{\\text{FIH}}：首试安全缓冲系数（涵盖个体间肾滞留变异与 α 核素 RBE 不确定性）"
+          "Dj,ref 用 Gy，dj 为同一治疗核素、同一器官的 Gy/GBq。"
         ],
-        "interpretationZh": "该反推方程直接取代传统小分子 BSA 缩放，成为 FDA 核药审评中核定首剂活度、单周期爬坡天花板及最大可给药周期数的法定量化核心。"
+        "interpretationZh": "须分别估计器官剂量系数及其变化。不能将 23 Gy 直接改写成 23 Sv，或把假定 RBE 当成另一核素的通用处方系数。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "诊疗一体化微剂量显像（Pb-203 SPECT）向 Lu-177 与 Pb-212 器官吸收剂量外推脚本",
-        "code": "# RLT-855 Theranostic Microdosing (Pb-203 SPECT) -> Lu-177 & Pb-212 Organ Dosimetry Translator\n# Observed human kidney biological clearance from 6-patient Exploratory IND Pb-203 SPECT/CT\nf_kidney_init <- 0.045    # 4.5% injected activity initially taken up in kidneys\nT_biol_hr     <- 58.0     # Human renal biological half-life (longer than mouse 26 hr!)\n\n# Effective half-life and residence time tau_kidney (hr) for target isotope\ncalc_tau <- function(T_phys, T_biol, f_init) {\n  T_eff <- 1 / (1 / T_phys + 1 / T_biol)\n  tau   <- f_init * (T_eff / log(2))\n  list(T_eff_hr = round(T_eff, 1), tau_hr = round(tau, 3))\n}\n\n# 1. Translate to Lu-177 (T_phys = 159.5 hr, kidney self-S approx 0.285 Gy/(GBq*hr) scaled)\nlu <- calc_tau(T_phys = 159.5, T_biol = T_biol_hr, f_init = f_kidney_init)\nlu_Gy_per_GBq <- lu$tau_hr * 0.285\nmax_cum_GBq_lu <- 23.0 / lu_Gy_per_GBq\n\n# 2. Translate to Pb-212 alpha (T_phys = 10.6 hr, RBE = 5 included in effective Sv/MBq*hr)\npb <- calc_tau(T_phys = 10.6, T_biol = T_biol_hr, f_init = f_kidney_init)\npb_Sv_per_100MBq <- pb$tau_hr * 6.2   # Illustrative RBE=5 kidney dose factor\nmax_cum_MBq_pb <- (23.0 / pb_Sv_per_100MBq) * 100\n\ncat(sprintf('Lu-177: T_eff=%.1f h | Kidney=%.2f Gy/GBq | 23 Gy Cap=%.1f GBq (%.1f GBq x 6 cyc)\\n',\n            lu$T_eff_hr, lu_Gy_per_GBq, max_cum_GBq_lu, max_cum_GBq_lu / 6))\ncat(sprintf('Pb-212 (RBE=5): T_eff=%.1f h | Kidney=%.2f Sv/100MBq | 23 Sv Cap=%.0f MBq\\n',\n            pb$T_eff_hr, pb_Sv_per_100MBq, max_cum_MBq_pb))",
-        "purposeZh": "演示如何将 Exploratory IND Pb-203 微剂量人体显像实测的肾脏生物半衰期一键转化为 Lu-177 与 Pb-212 双核素的单位活度吸收剂量与 23 Gy/Sv 累计安全上限。"
+        "title": "Lu-177 剂量学示例与 Pb-212 驻留时间比较",
+        "code": "# RLT-855 Theranostic Microdosing (Pb-203 SPECT) -> Lu-177 & Pb-212 Organ Dosimetry Translator\n# Hypothetical kinetic inputs shared solely to compare physical half-lives\nf_kidney_init <- 0.045    # 4.5% injected activity initially taken up in kidneys\nT_biol_hr     <- 58.0     # Human renal biological half-life (longer than mouse 26 hr!)\n\n# Effective half-life and residence time tau_kidney (hr) for target isotope\ncalc_tau <- function(T_phys, T_biol, f_init) {\n  T_eff <- 1 / (1 / T_phys + 1 / T_biol)\n  tau   <- f_init * (T_eff / log(2))\n  list(T_eff_hr = T_eff, tau_hr = tau)\n}\n\n# 1. Translate to Lu-177 (T_phys = 159.5 hr, kidney self-S approx 0.285 Gy/(GBq*hr) scaled)\nlu <- calc_tau(T_phys = 159.5, T_biol = T_biol_hr, f_init = f_kidney_init)\nlu_Gy_per_GBq <- lu$tau_hr * 0.285\nmax_cum_GBq_lu <- 23.0 / lu_Gy_per_GBq\n\n# 2. Compare residence times only. Pb-212 would require independent dosimetry.\npb <- calc_tau(T_phys = 10.6, T_biol = T_biol_hr, f_init = f_kidney_init)\nprint(list(lu = lu, pb = pb, Lu_Gy_per_GBq = lu_Gy_per_GBq,\n           Lu_kidney_only_scenario_GBq = max_cum_GBq_lu))",
+        "purposeZh": "比较 Lu-177 四个周期的肾剂量和肾功能敏感性。面板没有 Pb-212 子体、微剂量显像拟合或 RBE 换算。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "RLT-855 核药 FIH 诊疗一体微剂量预扫与单周期肾脏吸收剂量估算",
-      "targetHintZh": "从 3.7 GBq 起始评估 4 周期肾脏累积 Gy，并与中度肾损（CLcr=55）对比安全裕度。",
+      "labelZh": "RLT-855 · Lu-177 有效半衰期与累积器官剂量情景",
+      "targetHintZh": "比较 Lu-177 四个周期的肾剂量和肾功能敏感性。面板没有 Pb-212 子体、微剂量显像拟合或 RBE 换算。",
       "params": {
         "activityPerCycle_GBq": 3.7,
         "cycles": 4,
@@ -262,25 +258,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "RLT-855 最终采纳「10 周 FDA Exploratory IND 诊疗一体化微剂量显像导引（8 例患者 Pb-203 SPECT/CT）」前置战略：实测发现人体肾脏吸收剂量高达 0.72 Gy/GBq（几乎是小鼠预估的两倍！），果断将 Lu-177 FIH 起始活度定锚在安全且高效的 3.7 GBq 起步（配氨基酸肾保护与中度肾损减量 20% 护栏，累计锁定 ≤32 GBq 稳控于 23 Gy 内），并直接复用同一批人体显像滞留时间精准敲定 Pb-212 α 核素首剂安全活度，获 FDA 审评高度赞誉并彻底避免 9 个月后的迟发性肾病灾难。",
+    "executiveSummaryZh": "在独立单指数清除下，物理与生物衰变常数相加。以注入活度乘驻留时间得到时间积分活度，再乘相应 S 值才得到 Gy。Pb-203 可研究相应铅配体的分布。更换为 Lu-177 后须复核配位、药代和发射谱，Pb-212 还须考虑子体迁移及微观剂量分布。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：递交精简版 FDA Exploratory IND（Phase 0）启动 8 例微剂量显像导引",
-        "detailZh": "依据 FDA 2006 Exploratory IND 指南（冷配体质量 <100 µg，大幅精简非临床毒理包），在 2 家顶尖核医学中心 10 周内完成 8 例目标患者 1/4/24/48/72h Pb-203 SPECT/CT 扫描与血/尿放射性活度采样，并顺带对比静注赖氨酸/精氨酸氨基酸肾保护液前后的肾摄取降幅。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核对探索性显像的研究目的、配体质量、辐射负担与示踪剂的代表性。",
         "deliverable": "Exploratory IND Human Organ Dosimetry & Amino-Acid Nephroprotection Report"
       },
       {
-        "stepTitle": "第二步：基于实测人体 MIRD 剂量表锁定 Lu-177 与 Pb-212 首剂安全上限",
-        "detailZh": "将实测人体肾脏、红骨髓与唾液腺 τ_h 输入 MIRD/OLINDA 剂量学软件，正式论证 Lu-177 治疗 FIH 从 3.7 GBq 起步（经 5.5 -> 7.4 GBq 爬坡，严格以累计肾脏/红骨髓吸收上限封顶），同时无缝导出 Pb-212 α 核素（RBE=5）首剂活度。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "分别估计各源器官时间积分活度和核素特异 S 值，列出物理半衰期、组织分布与子体假设。",
         "deliverable": "Therapeutic IND MIRD Dosimetry & Multi-Isotope Translation Package"
       },
       {
-        "stepTitle": "第三步：嵌入全疗程肾损分层、个体化周期剂量学与 FDA 2025 多活度优化",
-        "detailZh": "在治疗 FIH 第 1 周期后嵌入精简版单时相/双时相 SPECT/CT 剂量学复核（Jackson/Violet JNM 2020 方法），并对 CLcr 30–59 mL/min 中度肾损患者预设 20% 降活度或减周期护栏，长期随访 eGFR 至少 18 个月满足 FDA 2025 RPT 指南。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "按疗程逐次更新肾与骨髓剂量及其不确定性，评估肾功能、既往治疗和累积毒性。",
         "deliverable": "FDA 2025 RPT Dosage Optimization & Long-Term Renal Follow-Up Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 肿瘤核药审评团队（OCE 核药专组 + 医学物理审评员）在 2025 年 8 月《肿瘤治疗性放射性药物剂量优化指南》草案发布后，对「缺乏人体实测器官剂量学就盲抄 7.4 GBq 固定方案」容忍度极低。相反，只要申办方善用 FDA 2006 Exploratory IND 先拿 6–10 例人体真显像数据，量化对比肾保护前后吸收剂量、明确肾脏/红骨髓/唾液腺单周期与累计 Gy 封顶线并规划 ≥12–18 个月迟发肾毒随访，即可快速赢得审评团队信任并获准探索更高肿瘤杀伤活度。",
+    "fdaNegotiationDynamicsZh": "探索性 IND 的微剂量显像路径不免除辐射风险评估。肾 23 Gy 和骨髓 2 Gy 是本案比较值，不能把外照射经验直接移作各类放射性药物的耐受上限。",
     "relatedPrecedentIds": [
       "P05-PLUVICTO",
       "P18-LUTATHERA-ALPHA-BENCHMARK"
@@ -318,7 +314,7 @@
     "workplaceTemplate": {
       "title": "Theranostic Microdosing (Exploratory IND) to Lu-177 / Pb-212 Therapeutic FIH Translation Charter",
       "templateType": "Pre-IND RPT Dosimetry Strategy Memo",
-      "contentEn": "CHARTER — RLT-855 THERANOSTIC MICRODOSING & ORGAN DOSIMETRY BRIDGE\n\n1. Stage 0 — FDA Exploratory IND Microdosing Lead-In (8–10 Patients, 10–12 Weeks):\n   - Tracer: Pb-203-RLT-855 SPECT/CT (~185 MBq, cold peptide mass <100 ug; plus optional Ga-68 PET lesion confirmation).\n   - Serial Imaging & Blood/Urine PK: Whole-body quantitative SPECT/CT at 1, 4, 24, 48, and 72h post-injection (+ nested amino-acid nephroprotection check).\n   - Output: Human organ time-integrated activity coefficients (tau_h) for kidneys, red marrow, salivary glands, liver, and index tumors via MIRD/OLINDA.\n2. Stage 1 — Therapeutic FIH Activity Anchoring (Lu-177 Beta & Pb-212 Alpha):\n   - Lu-177 Starting Activity: Derived directly from human MIRD Gy/GBq to cap cumulative kidney absorbed dose <=23 Gy (with low-dose-rate BED evaluation) and red marrow <=2.0 Gy (expected start 3.7 GBq -> 5.5 -> 7.4 GBq Q6W).\n   - Pb-212 Alpha Translation: Chemically identical Pb-203 retention kinetics scaled with Pb-212 physical decay (10.6 hr) and RBE = 5 to anchor safe alpha starting activity.\n3. Post-Dose Verification & Renal Stratification:\n   - Cycle 1 post-treatment SPECT/CT dosimetry verification (single/dual-timepoint Jackson/Violet methodology), mandatory 20% activity or cycle adjustment for moderate renal impairment (CLcr 30–59 mL/min), and >=18-month longitudinal eGFR surveillance.",
+      "contentEn": "RLT-855 · Dosimetry review\n\nEstimate organ time-integrated activity from serial imaging and apply the S values for the intended therapeutic radionuclide. Verify tracer comparability, ligand mass and organ kinetics.\n\nProvide separate uncertainty assessments for Lu-177 and Pb-212. Account for daughter redistribution. Report absorbed dose in Gy and state any biological weighting separately. Do not transfer the 23 Gy kidney comparison to an alpha therapy as a 23 Sv limit.",
       "usageNotesZh": "用于靶向核药 Pre-IND 会议简报与医学物理/临床药理联合方案制定，可同时支撑 Lu-177 与 Pb-212 管线审批。"
     }
   },
@@ -512,7 +508,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "构建 Pb-212 母核 -> Bi-212（30% 脱螯合敏感性情景）子核串联 MIRD 房室模型，核算肾脏有效 Sv/MBq 并设置起始活度距 23 Sv 累计上限保留 ≥4× 安全缓冲。",
+        "quantitativeDesignSpecZh": "对 Pb-212 及其子体分别建模，比较不同 Bi-212 脱螯合和再分布情景，报告肾脏吸收剂量 Gy/MBq，并单列生物效应权重及其依据。",
         "crossFunctionalAlignmentZh": "放化化学、医学物理与临床药理共同在 Pb-212 IND 中呈递耦合子核剂量学模型与血/尿 γ 能谱检验 SOP。",
         "referenceAnchor": "Delpassand et al., J Nucl Med 2022 (PMID 34992153); Lutathera Alpha TAT Benchmark (P18)"
       }
@@ -572,12 +568,12 @@
     "studyDesignBlueprint": {
       "studyTitle": "RLT-855-001/101: Two-Part Theranostic Microdosing (Exploratory IND Pb-203 SPECT) Seamlessly Bridging to Lu-177 & Pb-212 Therapeutic FIH Dose Optimization",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "先经 10 周微剂量诊疗一体化显像测定人体真实器官滞留与 MIRD 吸收剂量，随后无缝锁定 Lu-177 与 Pb-212 治疗 FIH 安全起始活度、肾损护栏及多活度优化方案。",
-      "designSummaryZh": "Part 0（Exploratory IND）：8–10 例目标实体瘤患者单次静脉微剂量 Pb-203-RLT-855（<100 µg 冷配体）完成 5 时相定量 SPECT/CT 与氨基酸护肾校验；Part 1（治疗 FIH）：基于实测人体剂量学启动 Lu-177 BOIN 活度递增（3.7 -> 5.5 -> 7.4 GBq Q6W，个体肾脏 ≤23 Gy / 红骨髓 ≤2.0 Gy 封顶），并同步驱动 Pb-212 α 核素子队列。",
+      "objectiveZh": "估计显像配体在不同器官中的滞留，明确其对后续两种治疗核素可提供的证据。",
+      "designSummaryZh": "先评价显像剂量、配体质量和动力学的可比性。对 Lu-177 和 Pb-212 各自论证核素特异的剂量学与风险后，再讨论治疗性研究。",
       "cohortsAndSampleSizeZh": "Part 0 微剂量显像 8–10 例（显像阳性者优先转入治疗）；Part 1 治疗递增约 24–30 例，随后进入 FDA 2025 RPT 随机双活度/双周期优化扩展（每臂 25–30 例）。",
       "pkSamplingAndBioanalysisZh": "Part 0 密集采集 1/4/24/48/72h 全身定量 SPECT/CT + 血/尿放射性活度；Part 1 降负采用经校验的 Cycle 1 双时相（24h + 72h）SPECT/CT 个体剂量学核验，Pb-212 队列增设血/尿 γ 能谱测 Bi-212/Pb-212 反冲解离比。",
       "goNoGoCriteriaZh": "Go：人体微剂量显像证实肿瘤/肾脏摄取比 ≥3:1 且经氨基酸护肾后肾脏吸收剂量 ≤0.60 Gy/GBq，治疗期在安全器官封顶内展现明确客观缓解与 PSA/RECIST 响应；No-Go：人肾脏滞留过长（>1.5 Gy/GBq）且氨基酸无法有效阻断导致无治疗窗。",
-      "timelineAndCostImpactZh": "Part 0 仅需 10–12 周、预算 ~$1.2M，却同时为 Lu-177 与 Pb-212 双核素扫清 IND Clinical Hold 雷区，较 15 个月放射性猴长毒提速 1 年以上并彻底规避迟发性肾衰竭翻车风险。"
+      "timelineAndCostImpactZh": "显像工作量、生产批次与核素特异性验证分别估算，不能假定一个项目的显像数据可同时满足两项治疗研究。"
     }
   },
   "citations": [
@@ -588,11 +584,12 @@
       "publisher": "Nature Reviews Drug Discovery",
       "year": 2020,
       "identifier": "PMID 32728208",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32728208/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32728208/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C85-2",
-      "title": "Delpassand ES, Tworowska I, Esfandiari R, et al. Targeted alpha-Emitter Therapy with 212Pb-DOTAMTATE for the Treatment of Metastatic SSTR-Expressing Neuroendocrine Tumors: First-in-Humans Dose-Escalation Clinical Trial. J Nucl Med. 2022;63(9):1326-1333",
+      "title": "Delpassand ES, Tworowska I, Esfandiari R, et al. Targeted α-Emitter Therapy with 212Pb-DOTAMTATE for the Treatment of Metastatic SSTR-Expressing Neuroendocrine Tumors: First-in-Humans Dose-Escalation Clinical Trial. J Nucl Med. 2022;63(9):1326-1333",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Journal of Nuclear Medicine",
       "year": 2022,

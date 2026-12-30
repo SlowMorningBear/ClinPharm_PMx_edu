@@ -106,7 +106,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
       <p className="text-xs leading-relaxed text-slate-600">
         基准 OFV {res.baseOfv}（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数，
-        ΔOFV 先按原值相减再保留一位小数。本练习使用预设参数，未拟合群体模型，差值仅用于演示。
+        ΔOFV 按未舍入值相减。ALAG / Transit 仅设 0.8 h 滞后。CWRES 用群体预测和假设方差近似，
+        喇叭口比比较 IPRED &gt;110 与 &lt;45 的绝对残差均值。参数预设，未拟合群体模型。
       </p>
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
@@ -115,7 +116,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
           tone={res.allDiagnosticsClean ? 'good' : 'warn'}
         />
         <MetricTile
-          label="CWRES 微笑偏倚 (24h−6h)"
+          label="近似 CWRES 均值差 (24h−6h)"
           value={`${res.cwresSmileBias > 0 ? '+' : ''}${res.cwresSmileBias}`}
           tone={Math.abs(res.cwresSmileBias) < 0.45 ? 'good' : 'bad'}
         />
@@ -134,7 +135,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            GOF-1: CWRES vs Time（1-CMT 呈现典型 U 型微笑偏倚）
+            GOF-1 · 近似 CWRES 随时间的变化
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -155,7 +156,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            GOF-2: |IWRES| vs IPRED（纯加和残差呈现喇叭口异方差）
+            GOF-2 · |IWRES| 与个体预测值 IPRED
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -174,7 +175,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            GOF-3: η_CL 随机效应直方图（未加 $MIX 暴露左侧慢代谢次峰）
+            GOF-3 · η_CL 直方图（横轴为分组下界）
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -276,7 +277,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           }}
           className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 hover:bg-rose-100"
         >
-          预设 1：纯强 TDI（Ritonavir / Clarithromycin 型）
+          预设 1 · 仅 TDI
         </button>
         <button
           type="button"
@@ -288,7 +289,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           }}
           className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800 hover:bg-sky-100"
         >
-          预设 2：纯强诱导（Rifampin / Carbamazepine 型）
+          预设 2 · 仅诱导
         </button>
         <button
           type="button"
@@ -301,7 +302,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           }}
           className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100"
         >
-          预设 3：TDI + 诱导混合净效应（先抑后诱博弈）
+          预设 3 · TDI 与诱导并存
         </button>
       </div>
 
@@ -309,7 +310,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
         <RangeSlider label="游离抑制/诱导浓度 I_u" value={inhibitorConc} {...sliderDomains.pbpk_tdi_autoinduction.inhibitorConc} onChange={setInhibitorConc} />
         <RangeSlider label="TDI 最大灭活速率 k_inact" value={kinact} {...sliderDomains.pbpk_tdi_autoinduction.kinact} onChange={setKinact} />
         <RangeSlider label="TDI 半数灭活常数 K_I" value={ki} {...sliderDomains.pbpk_tdi_autoinduction.ki} onChange={setKi} />
-        <RangeSlider label="最大转录诱导倍数 E_max,ind" value={emaxInd} {...sliderDomains.pbpk_tdi_autoinduction.emaxInd} onChange={setEmaxInd} />
+        <RangeSlider label="最大诱导增量 E_max,ind" value={emaxInd} {...sliderDomains.pbpk_tdi_autoinduction.emaxInd} onChange={setEmaxInd} />
         <RangeSlider label="诱导半数浓度 EC50,ind" value={ec50Ind} {...sliderDomains.pbpk_tdi_autoinduction.ec50Ind} onChange={setEc50Ind} />
         <RangeSlider label="肝 CYP3A4 酶周转 t1/2,deg" value={cypT12} {...sliderDomains.pbpk_tdi_autoinduction.cypT12} onChange={setCypT12} />
         <RangeSlider label="底物肝 CYP3A4 占比 fm" value={fm} {...sliderDomains.pbpk_tdi_autoinduction.fm} onChange={setFm} />
@@ -318,9 +319,9 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
 
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
-          label="Day 14 稳态底物 AUCR"
+          label="Day 14 底物 AUCR"
           value={`${res.day14Aucr}×`}
-          tone={res.day14Aucr >= 5 || res.day14Aucr <= 0.25 ? 'bad' : res.day14Aucr >= 2 ? 'warn' : 'good'}
+          tone={res.netRegime === 'STRONG_INHIBITION' ? 'bad' : res.netRegime === 'NET_NEUTRAL' ? 'neutral' : 'warn'}
         />
         <MetricTile
           label="Day 14 肝/肠活性 CYP3A4"
@@ -333,12 +334,16 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           tone={res.washoutDay3Aucr >= 1.5 || res.washoutDay3Aucr <= 0.7 ? 'warn' : 'good'}
         />
         <MetricTile
-          label="停药后酶活恢复至 80% 耗时"
+          label="停药后肝酶活回到 80%–125% 耗时"
           value={`${res.daysTo80PctRecovery} 天`}
           tone={res.daysTo80PctRecovery >= 4 ? 'warn' : 'good'}
         />
       </div>
 
+      <p className="text-xs text-slate-600">
+        假设肝、肠浓度分别恒为 I_u 和 4 × I_u，停药时降为零。AUCR 是酶活对应的瞬时估算值。
+        停药后绘图 10 天，恢复耗时按指数回归计算，可超过图示范围。
+      </p>
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={res.series} margin={{ top: 10, right: 20, bottom: 8, left: 0 }}>
@@ -391,20 +396,24 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
         <RangeSlider label="药物肿瘤杀伤速率 k_d" value={kill} {...sliderDomains.joint_biomarker_survival.kill} onChange={setKill} />
         <RangeSlider label="耐药衰减速率 λ" value={resRate} {...sliderDomains.joint_biomarker_survival.resRate} onChange={setResRate} />
         <RangeSlider label="肿瘤自然再生速率 g" value={regrow} {...sliderDomains.joint_biomarker_survival.regrow} onChange={setRegrow} />
-        <RangeSlider label="联合模型风险耦合系数 α" value={alpha} {...sliderDomains.joint_biomarker_survival.alpha} onChange={setAlpha} />
-        <RangeSlider label="朴素应答者分类窗口 (永生偏倚)" value={lmMo} {...sliderDomains.joint_biomarker_survival.lmMo} onChange={setLmMo} />
+        <RangeSlider label="风险耦合系数 α (L/g)" value={alpha} {...sliderDomains.joint_biomarker_survival.alpha} onChange={setAlpha} />
+        <RangeSlider label="分类窗口（偏倚情景）" value={lmMo} {...sliderDomains.joint_biomarker_survival.lmMo} onChange={setLmMo} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile label="M-蛋白最低谷值 (Nadir)" value={`${res.nadirMProtein_gL} g/L`} tone={res.nadirMProtein_gL < 10 ? 'good' : 'warn'} />
         <MetricTile label="24 个月总生存率 (Joint OS)" value={`${res.month24OsPct}%`} tone={res.month24OsPct >= 60 ? 'good' : 'warn'} />
-        <MetricTile label="联合模型无偏 HR (Joint)" value={`${res.jointUnbiasedHr}`} tone="good" />
+        <MetricTile label="36 月累积风险函数比 H治疗/H对照" value={`${res.jointUnbiasedHr}`} />
         <MetricTile
-          label="朴素应答者 HR (永生时间偏倚!)"
-          value={`${res.naiveImmortalBiasHr} (虚夸 ${res.immortalBiasInflationPct}%)`}
-          tone="bad"
+          label="分类窗口折扣示例"
+          value={`${res.naiveImmortalBiasHr} (降低 ${res.immortalBiasInflationPct}%)`}
+          tone="warn"
         />
       </div>
+      <p className="text-xs text-slate-600">
+        对照组杀伤速率设为治疗组的 45%，M-蛋白上限为 120 g/L。两组分别积分得到 H(t)，生存率为 exp(−H)。
+        窗口只将比值乘以 exp(−0.075 × 月数)，用于演示潜在偏差。未按应答分组或拟合联合模型，不能解释为无偏 HR。
+      </p>
 
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -459,14 +468,14 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
-        <MetricTile label="峰值透皮通量 J_max GMR" value={`${res.jmaxGmr}`} tone={res.jmaxGmr >= 0.85 && res.jmaxGmr <= 1.18 ? 'good' : 'bad'} />
-        <MetricTile label="真皮层 AUC_dermis GMR" value={`${res.aucDermisGmr}`} tone={res.aucDermisGmr >= 0.85 && res.aucDermisGmr <= 1.18 ? 'good' : 'bad'} />
-        <MetricTile label="配对 VBE 90% CI" value={`[${res.aucCiLow}, ${res.aucCiHigh}]`} tone={res.vbePass ? 'good' : 'bad'} />
-        <MetricTile label="FDA GDUFA VBE 判定" value={res.vbePass ? 'PASS [0.80–1.25]' : 'FAIL 需调配方/扩N'} tone={res.vbePass ? 'good' : 'bad'} />
+        <MetricTile label="峰值透皮通量 J_max GMR" value={`${res.jmaxGmr}`} tone={res.jmaxPass ? 'good' : 'bad'} />
+        <MetricTile label="真皮层 AUC_dermis GMR" value={`${res.aucDermisGmr}`} tone="neutral" />
+        <MetricTile label="配对真皮 AUC 90% CI" value={`[${res.aucCiLow}, ${res.aucCiHigh}]`} tone={res.aucCiPass ? 'good' : 'bad'} />
+        <MetricTile label="VBE 课堂联合判定" value={res.vbePass ? '符合两项标准' : '未同时符合'} tone={res.vbePass ? 'good' : 'bad'} />
       </div>
 
       <div className={`rounded-xl border p-3 text-xs font-medium ${res.vbePass ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-rose-200 bg-rose-50 text-rose-900'}`}>
-        {res.vbeVerdictZh}
+        {res.vbeVerdictZh} 真皮 AUC 单独按经验式计算，与图中透皮通量的积分不同。
       </div>
 
       <div className="h-60 w-full">

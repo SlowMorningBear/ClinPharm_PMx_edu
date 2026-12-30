@@ -3,9 +3,8 @@ import { roundAtCutoff } from './displayPrecision';
 /**
  * PMx_edu Quantitative Pharmacology & Pharmacometrics Simulation Engine
  *
- * All mathematical models in this module are independently cross-verified
- * against Python/NumPy reference implementations in scripts/verify_math_models.py
- * and unit-tested in tests/pkpdEngine.test.ts.
+ * Selected numerical checks are in scripts/verify_math_models.py and tests/.
+ * The examples use teaching assumptions, not validated clinical predictions.
  */
 
 // ============================================================================
@@ -87,8 +86,8 @@ export function simulateTceMabel(input: TceMabelInput): TceMabelResult {
 
 export interface TceSudInput {
   targetDose_mg: number; // Target therapeutic dose (mg), e.g., 10 mg
-  step1Dose_mg: number; // Cycle 1 Day 1 priming dose (mg), e.g., 1 mg
-  step2Dose_mg: number; // Cycle 1 Day 4/8 intermediate dose (mg), e.g., 5 mg or 10 mg
+  step1Dose_mg: number; // Day 0 priming dose (mg), e.g., 1 mg
+  step2Dose_mg: number; // Day 4 intermediate dose (mg), e.g., 5 mg or 10 mg
   step2Day: number; // Day of second dose (e.g., 4 or 8)
   targetDay: number; // Day of first full target dose (e.g., 8 or 15)
   halfLife_days: number; // Effective PK half-life (days)
@@ -180,8 +179,9 @@ export function simulateTceStepUpDosing(input: TceSudInput): TceSudResult {
     { day: input.step2Day, mg: input.step2Dose_mg },
     { day: input.targetDay, mg: input.targetDose_mg },
   ];
-  if (input.targetDay + 7 <= totalDays) {
-    sudDoses.push({ day: input.targetDay + 7, mg: input.targetDose_mg });
+  // Both groups report day 21 before any dose due at the endpoint.
+  for (let day = input.targetDay + 7; day < totalDays; day += 7) {
+    sudDoses.push({ day, mg: input.targetDose_mg });
   }
   const sud = runRegimen(sudDoses);
 
@@ -243,7 +243,7 @@ export interface OptimusResult {
 }
 
 export function simulateOptimusTradeoff(input: OptimusInput): OptimusResult {
-  const evalDose = (dose: number): OptimusDosePoint => {
+  const evalDose = (dose: number) => {
     // Saturable absorption Michaelis-Menten exposure model
     const auc = (input.aucMax_ugHrMl * dose) / (input.d50Abs_mg + dose);
     // Hill Emax efficacy curve (Hill coefficient h = 1.5)
@@ -258,27 +258,27 @@ export function simulateOptimusTradeoff(input: OptimusInput): OptimusResult {
     const utilityIndex = orrPct - 1.2 * grade3AePct;
     const tabletsPerDay = Math.ceil(dose / input.tabletStrength_mg);
     return {
-      dose_mg: dose,
-      auc_ugHrMl: Number(auc.toFixed(2)),
-      orrPct: Number(orrPct.toFixed(1)),
-      grade3AePct: Number(grade3AePct.toFixed(1)),
-      utilityIndex: Number(utilityIndex.toFixed(1)),
-      tabletsPerDay,
+      rawUtility: utilityIndex,
+      point: {
+        dose_mg: dose,
+        auc_ugHrMl: Number(auc.toFixed(2)),
+        orrPct: Number(orrPct.toFixed(1)),
+        grade3AePct: Number(grade3AePct.toFixed(1)),
+        utilityIndex: Number(utilityIndex.toFixed(1)),
+        tabletsPerDay,
+      },
     };
   };
 
   const grid = [60, 120, 180, 240, 360, 480, 600, 720, 840, 960];
-  const curve = grid.map(evalDose);
-  const selectedPoint = evalDose(input.selectedDose_mg);
-  let best = curve[0];
-  for (const pt of curve) {
-    if (pt.utilityIndex > best.utilityIndex) best = pt;
-  }
+  // Ranking uses the unrounded utility. Prefer the lower grid dose only on an exact tie.
+  const candidates = grid.map(evalDose);
+  const best = candidates.reduce((a, b) => b.rawUtility > a.rawUtility ? b : a);
 
   return {
-    selectedPoint,
-    optimalDose_mg: best.dose_mg,
-    curve,
+    selectedPoint: evalDose(input.selectedDose_mg).point,
+    optimalDose_mg: best.point.dose_mg,
+    curve: candidates.map(c => c.point),
   };
 }
 
@@ -328,71 +328,41 @@ export function simulateAdcMultiAnalyte(input: AdcInput): AdcResult {
   const clPayEff_Lday = (clPayBase_Lday / input.ddiAucFactor) * input.renalFactor;
   const kElPay = clPayEff_Lday / vPay_L;
 
-  const dt = 0.1; // days
-  const totalDays = 63;
-  const steps = Math.round(totalDays / dt);
-  const doseDays = new Set([0, 210, 420]); // day 0, 21, 42
-
-  let aAdc_mg = 0; // intact ADC amount (mg)
-  let aNaked_mg = 0; // deconjugated Ab amount (mg)
-  let aPay_mg = 0; // free payload amount (mg)
-
-  const deriv = (adc: number, naked: number, pay: number) => {
-    const dAdc = -(kElAdc + kDec) * adc;
-    const dNaked = kDec * adc - kElTab * naked;
-    // Free payload released by plasma linker cleavage + ~35% of ADC catabolism returning to systemic circulation
-    const releaseRate = payloadMassRatio * (kDec + 0.35 * kElAdc) * adc;
-    const dPay = releaseRate - kElPay * pay;
-    return [dAdc, dNaked, dPay] as const;
-  };
+  // Exact impulse responses. Across the controls, kElPay > kAdc > kElTab.
+  const tau = 21;
+  const kAdc = kElAdc + kDec;
+  const payloadSource = payloadMassRatio * (kDec + 0.35 * kElAdc) * dose_mg * 1000 / vPay_L;
+  const payloadScale = payloadSource / (kElPay - kAdc);
+  const afterThree = (k: number) => 1 + Math.exp(-tau * k) + Math.exp(-2 * tau * k);
+  const adcCmax = dose_mg * afterThree(kAdc) / vAdc_L;
+  // Nonnegative carryover makes cycle 3 the largest. Solve dCpay/dt = 0.
+  const tPeak = Math.log(kElPay * afterThree(kElPay) / (kAdc * afterThree(kAdc))) / (kElPay - kAdc);
+  const payCmax = payloadScale * (
+    afterThree(kAdc) * Math.exp(-kAdc * tPeak) - afterThree(kElPay) * Math.exp(-kElPay * tPeak)
+  );
+  // The three dose ages over cycle 3 cover [0,21], [21,42] and [42,63].
+  const integral = (k: number) => -Math.expm1(-3 * tau * k) / k;
+  const payloadAucCycle3 = payloadScale * (integral(kAdc) - integral(kElPay));
 
   const series: AdcTimePoint[] = [];
-  let adcCmax = 0;
-  let payCmax = 0;
-  let payloadAucCycle3 = 0;
-
-  for (let s = 0; s <= steps; s++) {
-    if (doseDays.has(s)) {
-      aAdc_mg += dose_mg;
+  for (let day = 0; day <= 3 * tau; day += 0.5) {
+    let adc = 0, naked = 0, payload = 0;
+    for (let doseDay = 0; doseDay <= day && doseDay < 3 * tau; doseDay += tau) {
+      const age = day - doseDay;
+      const remaining = Math.exp(-kAdc * age);
+      adc += dose_mg * remaining;
+      naked += dose_mg * kDec * (Math.exp(-kElTab * age) - remaining) / (kAdc - kElTab);
+      payload += payloadScale * (remaining - Math.exp(-kElPay * age));
     }
-    const cAdc_ugMl = aAdc_mg / vAdc_L; // mg/L == ug/mL
-    const cTab_ugMl = (aAdc_mg + aNaked_mg) / vAdc_L;
-    const cPay_ngMl = (aPay_mg / vPay_L) * 1000; // mg/L * 1000 = ng/mL
-
-    adcCmax = Math.max(adcCmax, cAdc_ugMl);
-    payCmax = Math.max(payCmax, cPay_ngMl);
-    if (s >= 420 && s < steps) {
-      payloadAucCycle3 += cPay_ngMl * dt;
-    }
-
-    if (s % 5 === 0) {
-      series.push({
-        day: Number((s * dt).toFixed(1)),
-        adc_ugMl: Number(cAdc_ugMl.toFixed(2)),
-        totalAb_ugMl: Number(cTab_ugMl.toFixed(2)),
-        payload_ngMl: Number(cPay_ngMl.toFixed(3)),
-      });
-    }
-
-    const [k1a, k1n, k1p] = deriv(aAdc_mg, aNaked_mg, aPay_mg);
-    const [k2a, k2n, k2p] = deriv(
-      aAdc_mg + 0.5 * dt * k1a,
-      aNaked_mg + 0.5 * dt * k1n,
-      aPay_mg + 0.5 * dt * k1p
-    );
-    const [k3a, k3n, k3p] = deriv(
-      aAdc_mg + 0.5 * dt * k2a,
-      aNaked_mg + 0.5 * dt * k2n,
-      aPay_mg + 0.5 * dt * k2p
-    );
-    const [k4a, k4n, k4p] = deriv(aAdc_mg + dt * k3a, aNaked_mg + dt * k3n, aPay_mg + dt * k3p);
-
-    aAdc_mg = Math.max(0, aAdc_mg + (dt / 6) * (k1a + 2 * k2a + 2 * k3a + k4a));
-    aNaked_mg = Math.max(0, aNaked_mg + (dt / 6) * (k1n + 2 * k2n + 2 * k3n + k4n));
-    aPay_mg = Math.max(0, aPay_mg + (dt / 6) * (k1p + 2 * k2p + 2 * k3p + k4p));
+    series.push({
+      day,
+      adc_ugMl: Number((adc / vAdc_L).toFixed(2)),
+      totalAb_ugMl: Number(((adc + naked) / vAdc_L).toFixed(2)),
+      payload_ngMl: Number(payload.toFixed(3)),
+    });
   }
 
-  // Illustrative E-R safety curves calibrated to ADC clinical window (5.4 vs 6.4 mg/kg)
+  // Illustrative E-R safety curves for this simulated exposure range
   const neutropeniaG3Pct = (1 / (1 + Math.exp(-(-2.6 + 0.042 * payloadAucCycle3)))) * 100;
   const ildAnyGradePct =
     (1 / (1 + Math.exp(-(-2.9 + 0.011 * adcCmax + 0.018 * payloadAucCycle3)))) * 100;
@@ -478,8 +448,8 @@ export function simulateRltDosimetry(input: RltDosimetryInput): RltDosimetryResu
     tHalfBiolPatient_hr: Number(tHalfBiolPatient_hr.toFixed(1)),
     tHalfEff_hr: Number(tHalfEff_hr.toFixed(1)),
     kidneyDosePerCycle_Gy: Number(kidneyDosePerCycle_Gy.toFixed(2)),
-    kidneyTotalDose_Gy: Number(kidneyTotalDose_Gy.toFixed(2)),
-    redMarrowTotalDose_Gy: Number(redMarrowTotalDose_Gy.toFixed(2)),
+    kidneyTotalDose_Gy: -roundAtCutoff(-kidneyTotalDose_Gy, 2, -23),
+    redMarrowTotalDose_Gy: -roundAtCutoff(-redMarrowTotalDose_Gy, 2, -2),
     salivaryTotalDose_Gy: Number(salivaryTotalDose_Gy.toFixed(2)),
     exceedsEbrtKidneyLimit: kidneyTotalDose_Gy > 23.0,
     exceedsMarrowLimit: redMarrowTotalDose_Gy > 2.0,
@@ -639,7 +609,7 @@ export function evaluateIchM12Ddi(input: DdiStaticInput): DdiStaticResult {
 
   const r1Systemic = 1 + input.imaxU_uM / input.kiU_uM;
   // I_gut = Dose / 250 mL converted to uM: (dose_mg * 1e-3 g / mw_gMol) / 0.25 L * 1e6 uM/M
-  const igut_uM = ((input.dose_mg * 1e-3) / input.mw_gMol / 0.25) * 1e6;
+  const igut_uM = (4000 * input.dose_mg) / input.mw_gMol;
   const r1Gut = 1 + igut_uM / input.kiU_uM;
 
   return {

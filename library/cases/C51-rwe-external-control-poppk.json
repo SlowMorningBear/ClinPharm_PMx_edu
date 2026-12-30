@@ -29,11 +29,11 @@
     "FDA 2023 ECA Guidance"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的超罕见病单抗项目 RARE-402 及单臂 + 外部对照臂（ECA）注册博弈为综合美国罕见病药企真实 RWE 申报挑战设计的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2023 年 2 月《外部对照试验设计与实施考量草案指南》、Blincyto（BLA 125557, 2014 AA + TOWER 确证）及 Ibrance（NDA 207103, 2019.04 男性乳腺癌 RWE 标签扩展）均为已验证真实监管先例。",
+  "scenarioDisclaimerZh": "本案例中的超罕见病单抗项目 RARE-402 及单臂 + 外部对照臂（ECA）注册博弈为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "掌握 FDA 2023 年 2 月《外部对照试验草案指南》的核心监管门槛：适用前提（大效应量与自然病程确定性）、查看数据前预锁 SAP、时间零点（Index Date）对齐及患者级源数据 BIMO 核查权。",
     "精准识别外部对照研究中最致命的三类方法学偏倚——不朽时间偏倚（Immortal Time Bias）、评估频次测量偏倚（rwPFS vs BICR PFS）与未测混杂——并掌握倾向评分逆概率加权（IPTW）叠加 E-value/阴性对照敏感性分析。",
-    "发挥临床药理在单臂试验中的独特“无并发对照增信杠杆”：通过两档随机剂量或清晰的单臂内 PK–靶点 PD–临床缓解暴露-效应（E-R）梯度，为 FDA 提供不依赖外部对照的内生药理因果铁证。"
+    "区分随机化剂量比较与观察性暴露–效应关联。单臂试验内的药理梯度可支持机制解释，仍需检查基线混杂与反向因果。"
   ],
   "act1Trigger": {
     "artifactType": "EOP2_MINUTES",
@@ -95,7 +95,7 @@
       {
         "id": "OPT_A",
         "label": "方案 A：重构可 BIMO 溯源的患者级 OS 外部对照（对齐 28 天时间零点并预锁 IPTW/E-value SAP），叠加经混杂校正的内部 PopPK–PD–OS 梯度",
-        "summaryZh": "打通患者级源数据与 BIMO 核查权限，彻底修正时间零点与终点对称性，并用不依赖外部队列的 PopPK/PD/E-R 内部因果梯度形成双支柱证据链提交 FDA Pre-BLA。",
+        "summaryZh": "打通患者级源数据与 BIMO 核查权限，对齐入组资格、时间起点和终点定义，以内部 PopPK/PD/E-R 关联补充外部对照分析，并量化残余混杂提交 FDA Pre-BLA。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "全面满足 FDA 2023 年 2 月外部对照草案（21 CFR 314.126 数据可靠性与 SAP 预锁定）、Blincyto/Ibrance RWE 审评范式及 ICH M15 因果 E-R 增信原则。",
         "scientificCritiqueZh": "同时解决 ECA 最大三大方法学死穴（不朽时间偏倚、测量不对称、BIMO 不可溯源），并用“内部暴露-PD-OS 梯度”抵消任何外部对照无法彻底根除的残留未测混杂质疑。",
@@ -270,7 +270,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "跨部门团队按 FDA 2023 年 2 月外部对照草案迅速补齐患者级 BIMO 核查协议，主终点锚定客观 OS 并通过目标试验模拟彻底消除 28 天不朽时间偏倚，叠加严格常见结局校准的 E-value（≈4.0）稳健边界与经基线校正的单臂内部 4 vs 10 mg/kg PopPK–靶点 PD–OS 因果梯度，成功赢得 Pre-BLA 审评共识。",
+    "executiveSummaryZh": "先统一入组资格、时间零点、随访和结局定义，避免把等待治疗的时间错误计入暴露组。外部对照有未测混杂风险，E-value 等敏感性指标不能证明其消失。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 重签患者级源数据与 BIMO 审计协议并向 FDA 预锁 SAP",
@@ -619,7 +619,7 @@
       "designSummaryZh": "回顾性+前瞻性混合多中心学术登记库 ECA 研究（限定 2018 年后同期现代标准支持治疗患者），在完全盲态下按单臂关键试验全部入排标准及 28 天索引日期（Index Date）目标试验模拟筛选匹配患者，由独立数据协调中心按 CDISC SDTM 标准重建患者级电子数据并签署 FDA BIMO 源病历核查授权。",
       "cohortsAndSampleSizeZh": "目标筛选 ≥260 例同期学术中心登记患者，经严格入排与 28 天存活对齐后保留 N≈180 例高质量患者级 ECA（对比单臂关键试验 N=48 与早期 4 mg/kg 队列 N=14），确保重叠加权后有效样本量 ESS ≥100、对 OS HR ≤0.40 具备 >90% 统计把握度。",
       "pkSamplingAndBioanalysisZh": "单臂与 4 mg/kg 队列采用经 Gyrolab 防离体解离验证的游离靶点检测（LLOQ 2 pg/mL）+ 总药/游离药/总靶点四联检测与高耐药性 ADA；ECA 队列 100% 完成独立双人源病历死亡日期、诊断确认及核心协变量（基线器官评分、实验室指标）监查核对（SDV）。",
-      "goNoGoCriteriaZh": "BLA 实质性证据达标标准：（1）重叠加权后全部预设核心基线协变量标准化均数差 |SMD| <0.10；（2）12 个月 OS HR <0.45（双侧 p<0.001）且常见结局校准 E-value ≥3.0；（3）单臂内部 4 vs 10 mg/kg 呈现基线校正后的游离靶点抑制（64% vs 92%）与 OS 正向因果梯度；（4）100% 核心学术中心签署 FDA BIMO 现场/远程核查承诺。",
+      "goNoGoCriteriaZh": "项目内部证据复核标准，不能排除未测混杂：（1）重叠加权后全部预设核心基线协变量标准化均数差 |SMD| <0.10；（2）12 个月 OS HR <0.45（双侧 p<0.001）且常见结局校准 E-value ≥3.0；（3）单臂内部 4 vs 10 mg/kg 呈现基线校正后的游离靶点抑制（64% vs 92%）与 OS 的正向关联；（4）100% 核心学术中心签署 FDA BIMO 现场/远程核查承诺。",
       "timelineAndCostImpactZh": "数据治理、源病历核查与独立 SAP 锁定分析总周期约 4.5 个月、总预算约 320 万美元；彻底拯救价值数亿美元的 BLA 递交，免除长达 4 年且无法入组的安慰剂随机试验。"
     }
   }

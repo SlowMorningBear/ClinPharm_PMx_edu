@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check responsive layouts in a local build and optionally save viewport screenshots."""
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -104,7 +105,20 @@ CONTRAST = r"""
 """
 
 
-def run(browser, site, width, height, theme, out):
+def simulator_routes():
+    # Exercise each distinct calculator in its first lesson, plus additional
+    # antimicrobial and pulmonary presets and the last case in the catalog.
+    cases = Path(__file__).resolve().parents[1] / 'library' / 'cases'
+    items = sorted((json.loads(p.read_bytes()) for p in cases.glob('C*.json')),
+                   key=lambda item: item['order'])
+    examples = {}
+    for item in items:
+        examples.setdefault(item['act3Quantitative']['simulatorType'], item['id'])
+    return {f'case/{case}/act3': '已载入本案专属参数'
+            for case in [*examples.values(), 'C95', 'C104', 'C118']}
+
+
+def run(browser, site, width, height, theme, out, simulators=None):
     page = new_page(browser, throttle=False)
     page.set_viewport_size(dict(width=width, height=height))
     page.emulate_media(color_scheme=theme, reduced_motion='reduce')
@@ -113,12 +127,15 @@ def run(browser, site, width, height, theme, out):
     local_only(page, site, errors)
     page.on('pageerror', lambda e: errors.append(str(e)))
     failures = 0
-    for route, marker in ROUTES.items():
+    for route, marker in (simulators or ROUTES).items():
         label = f"{width}x{height}-{theme}-{route.replace('/', '-')}"
         page.goto(site + '#/' + route)
         try:
             page.locator(f'html[data-theme="{theme}"] main').get_by_text(marker).first.wait_for(timeout=4000)
-            if route.endswith('/act3') or route in ('sandbox', 'sandbox/organ_impairment_label'):
+            if simulators:
+                # Several calculators present a table instead of an SVG.
+                page.locator('main :is(input[type=range], svg.recharts-surface, select)').first.wait_for(timeout=5000)
+            elif route.endswith('/act3') or route in ('sandbox', 'sandbox/organ_impairment_label'):
                 page.locator('main svg.recharts-surface').first.wait_for(timeout=4000)
             page.evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(r)))')
             issues = page.evaluate(CHECK, route)
@@ -126,6 +143,15 @@ def run(browser, site, width, height, theme, out):
                 # Allow the theme transition to finish before sampling computed colours.
                 page.wait_for_timeout(250)
                 issues.extend(page.evaluate(CONTRAST))
+            if simulators and out:
+                # Preserve navigation checks above before framing the calculator.
+                page.evaluate("""() => {
+                  const box = document.getElementById('lesson-simulator');
+                  const plot = document.querySelector('main .recharts-responsive-container, main svg.recharts-surface');
+                  window.scrollBy(0, (plot || box).getBoundingClientRect().top - (plot ? 245 : 110));
+                }""")
+                # Recharts uses JS animation frames, unaffected by the screenshot CSS flag.
+                page.wait_for_timeout(1750)
             if route.endswith('/pmx_clinic'):
                 # The log and the QC exercise share a route. Verify both without reloading.
                 modes = page.get_by_role('tablist', name='PMx Clinic Modes').get_by_role('tab')
@@ -245,17 +271,26 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('dist', type=Path)
     cli.add_argument('--out', type=Path)
+    cli.add_argument('--simulators', action='store_true',
+                     help='Check all simulator types at mobile and desktop widths instead of the journey.')
     args = cli.parse_args()
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
     binary = os.getenv('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
     with serve(args.dist) as site, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=binary)
-        check_journey(browser, site)
-        failed = sum(run(browser, site, w, h, theme, args.out)
-                     for w, h in SIZES for theme in ('light', 'dark'))
+        if args.simulators:
+            routes = simulator_routes()
+            views = [(375, 812, 'dark'), (1366, 850, 'light')]
+            failed = sum(run(browser, site, w, h, theme, args.out, routes) for w, h, theme in views)
+            total = len(views) * len(routes)
+        else:
+            check_journey(browser, site)
+            failed = sum(run(browser, site, w, h, theme, args.out)
+                         for w, h in SIZES for theme in ('light', 'dark'))
+            total = len(SIZES) * 2 * len(ROUTES)
         browser.close()
-    print(f'{failed} of {len(SIZES) * 2 * len(ROUTES)} layouts failed')
+    print(f'{failed} of {total} layouts failed')
     return int(bool(failed))
 
 

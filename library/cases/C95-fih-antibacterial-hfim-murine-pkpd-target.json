@@ -2,9 +2,9 @@
   "id": "C95",
   "order": 95,
   "wave": 15,
-  "titleZh": "新型抗感染药 FIH 健康志愿者 SAD/MAD：中性粒减少小鼠大腿模型 + 空心纤维感染模型（HFIM）设定首次人体 %fT>MIC / fAUC/MIC 爬坡目标",
-  "titleEn": "Novel Antibacterial FIH Healthy Volunteer SAD/MAD Design: Translating Neutropenic Murine Thigh & Hollow-Fiber Infection Models (HFIM) to %fT>MIC / fAUC/MIC Escalation Targets",
-  "subtitleZh": "靶向多重耐药革兰阴性菌的新型静脉抗菌药 ABX-950 即将启动健康志愿者 FIH SAD/MAD：临床与运营拟将最高剂量草率封顶在 1.0 g Q8H（30 分钟静滴），声称「血药浓度已远超平均 MIC 2 mg/L」；但定量抗感染药理通过中性粒减少小鼠大腿/肺部 1-log10 杀菌模型与 10 天空心纤维感染模型（HFIM）发现，要压制 MIC90 = 8 mg/L 耐药突变并在 ICU 肾功能亢进（ARC）患者稳保 PTA ≥90%，FIH 必须把安全耐受验证上限推至 2.0–3.0 g Q8H 3 小时延长输注并前置肺泡上皮衬液（ELF）穿透测定！",
+  "titleZh": "抗菌药首次人体研究中如何验证游离药物达标时间与给药方案",
+  "titleEn": "Antibacterial Exposure Targets and Infusion Duration in Early Development",
+  "subtitleZh": "ABX-950 的两组模拟暴露同时改变了剂量和输注时长。如何区分非临床灭菌效应、耐药再生长、健康人体耐受性和患者群体达标概率？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Extended Infusion & ELF"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的新型抗多重耐药革兰阴性菌静脉小分子抗菌药 ABX-950 及其 Pre-IND / FIH SAD/MAD 爬坡上限设定情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的抗菌药 PK/PD 驱动指数经典奠基文献（Craig WA, Clin Infect Dis 1998, PMID 9455502）、非临床体外 HFIM 与体内小鼠感染模型向人体转化的行业共识（Bulitta et al., Antimicrob Agents Chemother 2019, PMID 30833428）及 FDA 2025 抗严重细菌感染研发终稿指南（Rev. 1）均为已验证科学文献与监管事实。",
+  "scenarioDisclaimerZh": "本案例中的新型抗多重耐药革兰阴性菌静脉小分子抗菌药 ABX-950 及其 Pre-IND / FIH SAD/MAD 爬坡上限设定情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握抗感染药物区别于常规慢病/肿瘤药的独特 Pre-IND / FIH 转化范式：健康志愿者体内没有目标病原菌，FIH SAD/MAD 的核心使命不是「找健康人药效」，而是用非临床感染模型标定的「游离 PK/PD 杀菌靶值 + 群体达标概率（PTA ≥90%）+ ICU 肾功能亢进（ARC）安全冗余」反向锁死 FIH 爬坡目标上限！",
-    "精准辨析中性粒细胞减少小鼠大腿/肺部感染模型（确立体内 1-log10 / 2-log10 CFU 杀菌游离靶值 %fT>MIC 或 fAUC/MIC）与动态体外空心纤维感染模型（HFIM，模拟人 PK 曲线长达 7–14 天以识别抑菌后耐药亚群扩增阈值）的互补不可替代价值。",
-    "学会在 FIH Phase 1 即前置嵌入「3 小时延长输注队列」「支气管肺泡灌洗（BAL）测定肺泡上皮衬液（ELF）穿透率」及「肾功能损害桥接规划」，彻底规避 Phase 2/3 临门发现最大验证剂量不够打 MIC90 或肺炎疗效折戟的致命返工。"
+    "解释抑菌和杀菌靶值的区别及其跨物种不确定性。",
+    "在一室稳态模型中按阈值交点计算游离浓度高于 MIC 的时间。",
+    "区分 MIC 分布、群体达标概率和临床折点，评价肾功能与感染部位的影响。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -46,7 +46,7 @@
     "assetProfile": [
       {
         "label": "Pathogen & MIC Surveillance",
-        "value": "CRAB / CRE / MDR P. aeruginosa • Global MIC50 = 2 mg/L, MIC90 = 8 mg/L (target clinical breakpoint)"
+        "value": "CRAB / CRE / MDR P. aeruginosa • Case MIC50 = 2 mg/L and MIC90 = 8 mg/L. No clinical breakpoint assigned."
       },
       {
         "label": "PK & Protein Binding",
@@ -58,7 +58,7 @@
       },
       {
         "label": "10-Day HFIM Resistance Gate",
-        "value": "1.0 g Q8H (0.5h) -> Day 4 resistant mutant regrowth | 2.0 g Q8H (3h extended infusion) -> Sustained 4-log10 kill, zero resistance"
+        "value": "HFIM observations over 10 days under two simulated profiles. Regrowth in one arm and no detectable regrowth in the other. Dose and infusion duration both differed."
       },
       {
         "label": "GLP Tox Exposure Headroom",
@@ -66,7 +66,7 @@
       },
       {
         "label": "Regulatory Benchmark",
-        "value": "FDA Antibacterial PK/PD Guidance (2025 Final Rev. 1): PTA >= 90% at MIC90 for 1-log10 kill across renal strata"
+        "value": "Case design objective of 90% PTA at 8 mg/L. Evaluate uncertainty by infection site and renal function."
       }
     ]
   },
@@ -119,12 +119,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：依据小鼠 1-log10 杀菌靶值（70% fT>MIC）与 10 天 HFIM 抑耐药阈值，在 GLP NOAEL 裕度内将 FIH MAD 推进至 2.0–3.0 g Q8H 并嵌入「3 小时延长输注」与人体 BAL 肺 ELF 穿透测定，用蒙特卡洛 PTA 保障覆盖 MIC 8 mg/L 与 ICU ARC ≥90% 达标",
-        "summaryZh": "抗感染转化药理教科书级 FIH 架构：充分利用 4.0 g Q8H 的 GLP 毒理冗余，在健康人 FIH 一气呵成完成 2.0–3.0 g Q8H 安全性验证、3 小时延长输注（不暴增 Cmax 即可把 %fT>MIC 推至 90%–100% 并防耐药）、人体真实 BAL ELF 穿透率测定及浓度-QTc 基线采集，用蒙特卡洛 PTA ≥90% 一次性铺平 cUTI、HABP/VABP 与 ICU 重症全适应症坦途。",
+        "label": "方案 C：在安全约束内比较多种输注时长，分层评估血浆和肺部暴露",
+        "summaryZh": "将 2–3 g Q8H 与延长输注列为待检验情景，结合既有感染模型、人体安全性、游离血浆暴露和肺部数据评估。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2025 抗严重细菌感染研发终稿指南（Rev. 1）与 EMA 抗菌药 PK/PD 审评标准，EOP1 即可凭完整 PTA 与 ELF 实证直推关键临床试验。",
-        "scientificCritiqueZh": "把时间依赖性抗菌药「延长输注增效减峰毒」的数学优势发挥到极致：2.0 g Q8H 3h 输注比 4.0 g 0.5h 输注峰浓度低 55%，却在 MIC=8 mg/L 与 ICU ARC 下实现更高 PTA 与 10 天零耐药突变。",
-        "crossFunctionalImpactZh": "仅多投入 8 周前置完成延长输注与 BAL 测定，直接避免下游 12 个月返工，并锁定含 ICU 肾功能亢进与呼吸机相关性肺炎在内的全标签商业价值。"
+        "regulatoryRiskZh": "90% 是本题的候选 PTA 标准。未满足医疗需求相关指南不能替代各感染部位的临床有效性和安全性证据。",
+        "scientificCritiqueZh": "两组同时改变剂量与时长，不能将组间差异全部归因于延长输注。未检出再生长受检测限和观察时间限制。",
+        "crossFunctionalImpactZh": "临床与分析团队需要预先约定部位暴露、肾功能分层和方案调整的证据要求。"
       },
       {
         "id": "OPT_D",
@@ -139,24 +139,24 @@
   },
   "act3Quantitative": {
     "simulatorType": "antimicrobial_pta",
-    "simulatorTitleZh": "抗感染 PK/PD 蒙特卡洛群体达标概率（PTA）与延长输注/ICU ARC 模拟器",
+    "simulatorTitleZh": "游离血浆达标时间与 PTA 情景比较",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 接近 100% 的两个数字分别说明什么？",
-        "instructionZh": "记录典型情景的时间占比与群体达标率。此演示在一个区间内共取 80 个等距点。按显示的时间占比反推达标时间点数，取最近整数。再用未达标点数检查四舍五入影响。",
-        "takeawayZh": "离散点比例只是区间近似，不能恢复跨越阈值的精确时间。",
+        "instructionZh": "记录典型曲线超过 MIC 的时间占比与群体达标率。用 8 小时乘以时间占比的补数，按卡片读数估算游离浓度未超过 MIC 的小时数。",
+        "takeawayZh": "时间占比来自稳态曲线与 MIC 的交点，群体比例来自 99 个清除率分位点。",
         "task": {
           "id": "C95-E1",
           "simulatorType": "antimicrobial_pta",
           "startZh": "载入本案参数，使用本案预设，仅看时间占比与 PTA 两张卡。",
           "stepsZh": [
-            "记录典型情景的时间占比与群体达标率。此演示在一个区间内共取 80 个等距点。",
-            "按显示的时间占比反推达标时间点数，取最近整数。再用未达标点数检查四舍五入影响。"
+            "记录典型曲线超过 MIC 的时间占比与群体达标率。",
+            "用 8 小时乘以时间占比的补数，按卡片读数估算游离浓度未超过 MIC 的小时数。"
           ],
           "checks": [
             {
               "labelZh": "时间占比",
-              "value": 96.3,
+              "value": 96.9,
               "tolerance": 0.05,
               "unit": "%"
             },
@@ -167,14 +167,14 @@
               "unit": "%"
             },
             {
-              "labelZh": "典型情景未达标时间点数",
-              "value": 3,
-              "tolerance": 0,
-              "unit": "个"
+              "labelZh": "每个间隔内未超过 MIC 的时间",
+              "value": 0.248,
+              "tolerance": 0.005,
+              "unit": "h"
             }
           ],
           "rubricZh": [
-            "77 个点满足条件，3 个未满足。77 ÷ 80 的百分数保留一位小数为 96.3%。",
+            "用显示的 96.9% 反推，8 × (1 − 0.969) ≈ 0.248 小时。",
             "群体达标率 99% 并不说明典型曲线有 99% 的时间满足条件。"
           ]
         }
@@ -212,45 +212,45 @@
             }
           ],
           "rubricZh": [
-            "分类变化来自判据改变，典型情景的时间占比保持 96.3%。",
-            "极严格判据下仍有模拟个体达标。不能把图中最高折点的零值解释为群体 PTA 等于零。"
+            "分类变化来自判据改变，典型情景的时间占比保持 96.9%。",
+            "极严格判据下仍有模拟个体达标。最高覆盖 MIC 显示「无」只说明图中各档均未达到 90%。"
           ]
         }
       }
     ],
     "formulas": [
       {
-        "title": "稳态游离药物浓度维持在 MIC 以上时间百分比（%fT>MIC，延长输注解析特征）",
-        "latex": "\\%fT_{>\\text{MIC}} = \\frac{100}{\\tau} \\left[ T_{\\text{inf}} \\left(1 - \\frac{\\text{MIC}}{f_u \\cdot C_{\\max,\\text{ss}}}\\right)_{+} + \\frac{1}{k_{el}} \\ln\\!\\left(\\frac{f_u \\cdot C_{\\max,\\text{ss}}}{\\text{MIC}}\\right)_{+} \\right]",
+        "title": "一室恒速输注稳态下的阈值交点与时间比例",
+        "latex": "\\begin{aligned} C_1&=A\\frac{1-e^{-kT}}{1-e^{-k\\tau}},\\quad C_0=C_1 e^{-k(\\tau-T)}\\\\ t_\\uparrow&=k^{-1}\\ln\\frac{A-C_0}{A-H},\\quad t_\\downarrow=T+k^{-1}\\ln\\frac{C_1}{H}\\\\ \\%fT_{>\\mathrm{MIC}}&=100(t_\\downarrow-t_\\uparrow)/\\tau \\end{aligned}",
         "variablesZh": [
-          "T_{inf}, \\tau：静脉输注时长（0.5h vs 3.0h 延长输注）与给药间隔（如 Q8H = 8h）",
-          "f_u \\cdot C_{max,ss}：稳态游离峰浓度（仅游离未结合药物具抗菌活性，严禁用总浓度比 MIC）",
-          "k_{el} = CL(\\text{CLcr})/V_d：消除速率常数；ICU 肾功能亢进（CLcr > 130 mL/min）令 k_{el} 骤增，缩短游离浓度滞留时间"
+          "T 为输注时长，τ 为间隔，0<T<τ。k=CL/V，R 为输注速率，A=R/CL，单位与总浓度一致。",
+          "C₁ 为输注结束浓度，C₀ 为给药前浓度。令 H=MIC/fu，在总浓度尺度求交点。",
+          "H≤C₀ 时取 100%，H≥C₁ 时取 0%。仅在 C₀<H<C₁ 时使用下式的对数部分。"
         ],
-        "interpretationZh": "延长输注时长 T_inf 可显著把血药浓度峰形「削峰填谷」，在压低 Cmax 峰毒性的同时把 %fT>MIC 推升至 70%–100%，直接决定抗耐药革兰阴性菌成败。"
+        "interpretationZh": "浓度在输注中按指数接近平台。延长输注在固定总剂量下通常降低峰值，但若峰值低于阈值，达标时间仍为零。"
       },
       {
-        "title": "蒙特卡洛群体达标概率（PTA）与肺部感染灶（ELF）穿透校正目标",
-        "latex": "\\text{PTA}(\\text{MIC}) = \\frac{1}{N_{\\text{sim}}} \\sum_{i=1}^{N_{\\text{sim}}} \\mathbb{I}\\!\\left(\\%fT_{>\\text{MIC},i}^{\\text{site}} \\ge \\text{Target}_{1\\text{-log}_{10}}\\right) \\ge 90\\%, \\qquad C_{\\text{ELF}}(t) = R_{\\text{ELF}/f_u\\text{P}} \\cdot f_u \\cdot C_p(t)",
+        "title": "给定 MIC 下的群体达标概率",
+        "latex": "\\mathrm{PTA}(\\mathrm{MIC})=\\frac{1}{N}\\sum_{i=1}^{N}\\mathbb{I}\\{\\%fT_{>\\mathrm{MIC},i}\\geq T_{\\mathrm{target}}\\}",
         "variablesZh": [
-          "N_{sim}：基于 PopPK 个体间变异与协变量分布抽取的虚拟患者总数（通常 N = 5,000–10,000）",
-          "Target_{1-log10}：由中性粒减少小鼠感染模型确立的 1-log10 CFU 杀菌游离 PK/PD 阈值（本例为 70%）",
-          "R_{ELF/fuP}：经人体支气管肺泡灌洗（BAL）实测的肺泡上皮衬液与游离血浆暴露比，直接决定肺炎适应症达标率"
+          "N 表示模拟人数，I 为满足条件时取 1 的指示函数。",
+          "目标值与效应终点对应，本题以 70% 作为候选降菌 1 log₁₀ 的游离血浆目标。",
+          "若用肺上皮衬液暴露，需要独立论证局部目标及时间关系。仅有 ELF 与血浆的 AUC 比不能确定各时点浓度比。"
         ],
-        "interpretationZh": "FDA 抗感染审评要求在目标病原菌 MIC90（8 mg/L）及跨肾功能亚群（含 ARC）均稳保 PTA ≥ 90%；肺部感染必须叠加人类实测 ELF 穿透比重新核验 PTA。"
+        "interpretationZh": "血浆 PTA 不能单独确定肺炎疗效。应说明模拟人群、参数变异、不确定性和目标敏感性。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "基于 FIH 人体 PopPK 仿真的 1.0 g (0.5h) vs 2.0 g (3h) 蒙特卡洛 PTA 对比脚本",
-        "code": "# Monte Carlo PTA Simulation for ABX-950 FIH Top-Dose Justification (MIC = 8 mg/L)\nset.seed(2026)\nn_sim <- 5000\nfu <- 0.45\ntau <- 8.0\nmic <- 8.0\ntarget_ft <- 70.0 # 1-log10 kill target from neutropenic murine thigh model\n\n# Simulate ICU ARC population (CLcr ~ 150 mL/min -> higher CL, CV = 30%)\ncl <- 9.5 * exp(rnorm(n_sim, 0, 0.30)) # L/hr\nvd <- 24.0 * exp(rnorm(n_sim, 0, 0.25)) # L\nkel <- cl / vd\n\ncalc_pta <- function(dose_mg, t_inf) {\n  rate <- dose_mg / t_inf\n  t_grid <- seq(0, tau, by = 0.05)\n  ft_pct <- numeric(n_sim)\n  for (i in seq_len(n_sim)) {\n    k <- kel[i]; v <- vd[i]\n    # Steady-state 1-compartment IV infusion profile\n    c_end <- (rate / (k * v)) * (1 - exp(-k * t_inf)) / (1 - exp(-k * tau))\n    c_trough <- c_end * exp(-k * (tau - t_inf))\n    c_t <- ifelse(t_grid <= t_inf,\n                  c_trough * exp(-k * t_grid) + (rate / (k * v)) * (1 - exp(-k * t_grid)),\n                  c_end * exp(-k * (t_grid - t_inf)))\n    ft_pct[i] <- mean((c_t * fu) > mic) * 100\n  }\n  mean(ft_pct >= target_ft) * 100\n}\n\ncat(sprintf('ICU ARC PTA (MIC=8, 1.0g Q8H 0.5h): %.1f%%\\n', calc_pta(1000, 0.5)))\ncat(sprintf('ICU ARC PTA (MIC=8, 2.0g Q8H 3.0h): %.1f%%\\n', calc_pta(2000, 3.0)))",
-        "purposeZh": "在 ICU 肾功能亢进（ARC）虚拟人群中，定量对比 1.0 g Q8H 0.5h 短滴注与 2.0 g Q8H 3.0h 延长输注在 MIC = 8 mg/L 下的 1-log10 杀菌 PTA 达标率，直接支撑 FIH 爬坡目标设定。"
+        "title": "基础 R 比较两种虚构抗菌药暴露情景的血浆 PTA",
+        "code": "# Monte Carlo PTA Simulation for ABX-950 FIH Top-Dose Justification (MIC = 8 mg/L)\nset.seed(2026)\nn_sim <- 5000\nfu <- 0.45\ntau <- 8.0\nmic <- 8.0\ntarget_ft <- 70.0 # 1-log10 kill target from neutropenic murine thigh model\n\n# Simulate ICU ARC population (assumed higher CL, log SD = 0.30)\ncl <- 9.5 * exp(rnorm(n_sim, 0, 0.30)) # L/hr\nvd <- 24.0 * exp(rnorm(n_sim, 0, 0.25)) # L\nkel <- cl / vd\n\ncalc_pta <- function(dose_mg, t_inf) {\n  rate <- dose_mg / t_inf\n  threshold <- mic / fu\n  ft_pct <- numeric(n_sim)\n  for (i in seq_len(n_sim)) {\n    k <- kel[i]; v <- vd[i]\n    # Steady-state 1-compartment IV infusion profile\n    c_end <- (rate / (k * v)) * (1 - exp(-k * t_inf)) / (1 - exp(-k * tau))\n    c_trough <- c_end * exp(-k * (tau - t_inf))\n    ft_pct[i] <- if (threshold <= c_trough) {\n      100\n    } else if (threshold >= c_end) {\n      0\n    } else {\n      asymptote <- rate / cl[i]\n      up <- log((asymptote - c_trough) / (asymptote - threshold)) / k\n      down <- t_inf + log(c_end / threshold) / k\n      100 * (down - up) / tau\n    }\n  }\n  mean(ft_pct >= target_ft) * 100\n}\n\ncat(sprintf('ICU ARC PTA (MIC=8, 1.0g Q8H 0.5h): %.1f%%\\n', calc_pta(1000, 0.5)))\ncat(sprintf('ICU ARC PTA (MIC=8, 2.0g Q8H 3.0h): %.1f%%\\n', calc_pta(2000, 3.0)))",
+        "purposeZh": "R 将高清除率作为情景假设，未拟合 ICU 数据或使用个体 CLcr。两组剂量与时长同时变化，不能单独归因。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ABX-950 抗耐药菌 FIH 志愿者的 3h 延长输注预判临床 PTA 覆盖",
-      "targetHintZh": "在正常肾功 CLcr=110 mL/min、fu=0.80 下验证 3h 输注对 MIC=4–8 mg/L 病原菌的 PTA ≥90%。",
+      "labelZh": "输注时长与清除率的敏感性",
+      "targetHintZh": "比较游离血浆浓度超过 MIC 的时间比例与 99 个分位点的达标率，另行考虑感染部位暴露。",
       "params": {
         "dose_g": 2.0,
         "interval_hr": 8,
@@ -263,25 +263,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "定量抗感染团队以「中性粒减少小鼠大腿/肺部 1-log10 杀菌靶值（70% fT>MIC）+ 10 天 HFIM 耐药抑制证据 + ICU ARC 蒙特卡洛 PTA ≥90%」三大铁证成功否决 1.0 g 短滴注草率封顶，确立了「SAD/MAD 覆盖至 2.0–3.0 g Q8H 3 小时延长输注 + 人体 BAL 肺泡上皮衬液穿透子研究 + 浓度-QTc 联采」的黄金 FIH 架构，一次性打通从 cUTI 到重症 HABP/VABP 的全适应症转化高速路。",
+    "executiveSummaryZh": "本案选择继续比较可耐受方案。用动物靶值建立候选目标，用人体 PK 检查实现目标需要的暴露。若重症或肺部情景的达标率不足，应重新评价适用人群和方案，不能把健康人结果直接移用于患者。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：以非临床 1-log10 杀菌 + HFIM 抑耐药模型反推 FIH 安全爬坡天花板",
-        "detailZh": "向内部治理会与 FDA 抗感染审评部（DAI）递交完整非临床剂量分次（Dose-Fractionation）及 10 天 HFIM 报告，证明仅 2.0 g Q8H 3 小时延长输注能防止 MIC=8 mg/L 耐药反弹；利用 4.0 g Q8H 的 GLP 毒理 NOAEL 裕度，将 FIH MAD 最高探索队列设至 3.0 g Q8H（3h 输注），为肾损/ARC 留足 1.5× 安全验证边际。",
+        "stepTitle": "第一步 · 区分不同终点",
+        "detailZh": "分别报告抑菌、降菌 1 log₁₀ 和有限观察窗内的再生长。动物结果可支持靶值范围，人体暴露上限另由毒理与临床安全性约束。",
         "deliverable": "Pre-IND Translational PK/PD & FIH Top-Dose Justification Package"
       },
       {
-        "stepTitle": "第二步：在健康人 FIH 无缝嵌入 3 小时延长输注队列、人体 BAL ELF 测定与 cQTc",
-        "detailZh": "Part A SAD 覆盖 0.25–4.0 g（先 0.5h 滴注后无缝切换 3h 延长输注，同步采集高频 Holter ECG 支撑 cQTc 豁免独立 TQT）；Part B MAD 验证 1.0、2.0、3.0 g Q8H（3h 输注 × 10 天）的耐受性与静脉炎监测；Part C 精简人体 BAL 队列（N=24，分 4 个采样时点）直接实测肺泡上皮衬液穿透比。",
+        "stepTitle": "第二步 · 分离剂量与输注时长",
+        "detailZh": "在相同剂量下比较输注方式，评估健康人耐受性和心电数据的暴露覆盖。肺部取样须有独立的科学与伦理依据。",
         "deliverable": "Integrated FIH SAD/MAD + Extended Infusion + Human ELF Study Report"
       },
       {
-        "stepTitle": "第三步：构建基于人体实测 PK/ELF 的 PopPK 蒙特卡洛模型，一次锁死 Phase 2/3 剂量与肾功能分层",
-        "detailZh": "整合 FIH 健康人 PK、人类实测蛋白结合率 fu、ELF 穿透率及即将启动的肾功能损害 I 期桥接数据，完成涵盖正常肾功、中重度肾损及 ICU ARC（CLcr 130–200 mL/min）的蒙特卡洛 PTA 矩阵，在 EOP1 直接获 FDA 认可跳过冗余 Phase 2 剂量摸索进入关键注册试验。",
+        "stepTitle": "第三步 · 核验人群外推",
+        "detailZh": "用患者 PK 校准肾功能与清除率的关系，报告各组 PTA 及其不确定性，并单独评价肺部穿透和体内疗效。",
         "deliverable": "EOP1 PTA ≥ 90% & Renal/ARC Dosing Justification Dossier"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 抗感染审评部（CDER DAI）与定量药理部（DPM）是全球将 MIDD 贯彻最彻底的审评阵地之一：只要申办方在 Pre-IND / Phase 1 阶段把「小鼠 1-log10 杀菌靶值 + 10 天 HFIM 抑耐药验证 + 人体延长输注安全上限 + 人体 BAL 肺穿透实测」四张牌打齐，FDA 往往在 EOP1 即认可依据 PTA ≥ 90% 精简 Phase 2、直接推进多重耐药菌关键 III 期甚至基于有限人群通路加速申报。",
+    "fdaNegotiationDynamicsZh": "MIC90 来自指定菌株集合。临床折点的制定还需 MIC 分布、剂量方案、PK/PD 和临床结局。本题的 90% 目标不能推出免做某期试验或获得特定适应症。",
     "relatedPrecedentIds": [
       "P19-CEFIDEROCOL-FETROJA",
       "P49-MERREM-NEONATAL-MATURATION"
@@ -297,31 +297,31 @@
     "talkingPoints": [
       {
         "group": "Clinical Operations",
-        "objectiveZh": "说服运营在 FIH 阶段多花 8 周完成 3 小时延长输注与 BAL 测定，避免下游返工一年",
-        "whatToSayEn": "Healthy volunteers don't have MDR pneumonia, so the whole point of an antibacterial FIH trial is proving human safety up to the exact regimen needed for 90% PTA in ICU patients. Spending 8 extra weeks now on the 2.0–3.0 g Q8H 3-hour infusion and a 24-subject BAL cohort avoids a 12-month clinical hold when we file our Phase 2/3 HABP/VABP protocol.",
-        "whyItWorksZh": "把抗感染 FIH 的本质使命讲透，用 8 周换 12 个月返工延迟的时间账直接打通运营配合度。",
-        "pitfallToAvoidZh": "不要把延长输注和 BAL 包装成「探索性科研加项」，而应明确定义为「解锁肺炎与 ICU 适应症的刚性监管门票」。"
+        "objectiveZh": "说明延长输注比较与肺部采样各自能回答的问题",
+        "whatToSayEn": "The two profiles differ in both dose and infusion duration. We need a matched-dose comparison and a separate rationale for pulmonary sampling. Healthy volunteers cannot establish efficacy in ICU patients.",
+        "whyItWorksZh": "分开说明暴露与疗效，便于评估新增研究的价值。",
+        "pitfallToAvoidZh": "不要把采样或某个 PTA 数值当作审批保证。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
-        "objectiveZh": "把 24 小时小鼠模型与 10 天 HFIM 拧成完整监管证据链并合理利用 GLP NOAEL 裕度",
-        "whatToSayEn": "Combining the murine 1-log10 kill target (70% fT>MIC) with the 10-day HFIM resistance-suppression threshold gives us an airtight scientific case for 2.0 g Q8H 3-hour infusion — and because 3-hour infusion cuts Cmax by more than half compared to a bolus, we stay well below our dog GLP NOAEL ceiling even at 3.0 g Q8H.",
-        "whyItWorksZh": "向毒理清晰展示了「延长输注降 Cmax、扩安全边际」的双重利好，消除毒理对 2.0–3.0 g 爬坡上限的顾虑。",
-        "pitfallToAvoidZh": "切勿忽略人类蛋白结合率 fu 的浓度依赖性或肾损状态下白蛋白下降对游离分数的潜在扰动。"
+        "objectiveZh": "动物靶值的外推",
+        "whatToSayEn": "The proposed 70% target describes a specific nonclinical endpoint. The two simulated profiles cannot isolate the effect of infusion duration.",
+        "whyItWorksZh": "区分给药量和输注时长",
+        "pitfallToAvoidZh": "不能从有限观察推断耐药风险消失。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "借势 FDA 2025 抗感染终稿指南提前在 EOP1 锁定精简注册通道与 TQT 豁免",
-        "whatToSayEn": "By confirming human tolerability up to 3.0 g Q8H (3h infusion), collecting high-precision Holter ECGs for concentration-QTc, and measuring human lung ELF penetration right inside Phase 1, our EOP1 package will satisfy every quantitative pillar of FDA's 2025 Final Antibacterial Guidance to support direct entry into pivotal MDR trials.",
-        "whyItWorksZh": "把 FIH 数据包一次性升级为「直通关键 III 期 + 豁免独立 TQT」的高杠杆监管资产，法规团队必然全力护航。",
-        "pitfallToAvoidZh": "切勿等到 Phase 2 结束才启动肾功能损害桥接或 ELF 研究，那样会卡死关键 III 期入组标准。"
+        "objectiveZh": "与审评团队确认需要的证据",
+        "whatToSayEn": "We propose to discuss the patient PK needed for renal subgroups and how much uncertainty remains in lung penetration. QT assessment requires adequate exposure coverage and a suitable analysis.",
+        "whyItWorksZh": "将每项研究与问题对应",
+        "pitfallToAvoidZh": "不能承诺跳过临床阶段。"
       }
     ],
     "workplaceTemplate": {
-      "title": "Pre-IND Antibacterial FIH Top-Dose, Extended Infusion & ELF Translation Charter",
+      "title": "ABX-950 exposure review",
       "templateType": "Pre-IND Briefing & Phase 1 Protocol Blueprint",
-      "contentEn": "MEMORANDUM — ABX-950 TRANSLATIONAL PK/PD-DRIVEN FIH PROTOCOL DESIGN\n\n1. Nonclinical PK/PD Anchors:\n   - Neutropenic Murine Thigh/Lung Dose-Fractionation: %fT>MIC is the dominant index (R^2 = 0.91); 1-log10 CFU kill target = 70% fT>MIC; murine ELF/fPlasma = 0.48.\n   - 10-Day Hollow-Fiber Infection Model (MIC = 8 mg/L): 1.0 g Q8H (0.5h IV) fails due to Day 4 resistant mutant regrowth; 2.0 g Q8H (3h extended infusion) achieves 4-log10 kill with zero resistance emergence.\n2. FIH Escalation Ceiling & Schedule:\n   - SAD: 0.25, 0.5, 1.0, 2.0, 3.0, and 4.0 g IV (transitioning to 3h infusion at >= 2.0 g to cap Cmax), with integrated Holter ECG for ICH E14 cQTc analysis.\n   - MAD (10 Days): 1.0 g Q8H (0.5h), 2.0 g Q8H (3h), and 3.0 g Q8H (3h) — validating 1.5x exposure safety headroom below GLP NOAEL.\n   - Embedded Human BAL Cohort (N=24): Direct measurement of human lung ELF-to-unbound plasma penetration at steady state.\n3. Translational Gate: Confirm Monte Carlo PTA >= 90% at MIC = 8 mg/L across normal renal function, ICU ARC (CLcr 130–200 mL/min, via 2.0 g Q6H or 3.0 g Q8H 3h infusion), and HABP/VABP ELF exposure.",
-      "usageNotesZh": "在抗感染项目 Pre-IND 冻结会与 FDA 抗感染审评部沟通包中直接套用，作为锁死高剂量延长输注与人体 BAL 穿透子研究的核心定量论证模板。"
+      "contentEn": "ABX-950 exposure review\n\nWe will report attainment across the MIC distribution and renal subgroups. For the case target of 70% free time above MIC, the 90% population benchmark is a proposed decision criterion. We will compare infusion duration at a matched dose, evaluate clinical tolerability separately and document uncertainty in site exposure. The MIC90 of 8 mg/L is a feature of the case isolate set. Assignment of a clinical breakpoint requires additional evidence.",
+      "usageNotesZh": "此英文备忘供课堂讨论。按本案假设核对数字，列出需要补充的产品证据与不确定性，不能直接作为申报材料或临床操作方案。"
     }
   },
   "programDossier": {
@@ -603,11 +603,11 @@
     },
     {
       "id": "CIT-C95-3",
-      "title": "U.S. FDA Final Guidance for Industry: Antibacterial Therapies for Patients With an Unmet Medical Need for the Treatment of Serious Bacterial Diseases — Questions and Answers (Revision 1, June 2025)",
+      "title": "Antibacterial Therapies for Patients With an Unmet Medical Need for the Treatment of Serious Bacterial Diseases – Questions and Answers",
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
       "year": 2025,
-      "identifier": "FDA Antibacterial Rev.1",
+      "identifier": "FDA-2013-D-0744",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/antibacterial-therapies-patients-unmet-medical-need-treatment-serious-bacterial-diseases-questions"
     }
   ],

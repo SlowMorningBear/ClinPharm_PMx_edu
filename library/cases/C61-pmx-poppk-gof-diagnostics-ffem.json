@@ -2,9 +2,9 @@
   "id": "C61",
   "order": 61,
   "wave": 11,
-  "titleZh": "PopPK 结构诊断排错实验室：GOF 微笑曲线、残差喇叭口、$MIX 双峰混合与 SCM vs FFEM 森林图",
+  "titleZh": "PopPK 模型诊断：残差、混合分布与协变量解释",
   "titleEn": "PopPK Structural Diagnostics & Troubleshooting Lab: GOF Smile Curves, Heteroscedasticity, $MIX Bimodality & SCM vs FFEM Forest Plots",
-  "subtitleZh": "一位初级建模师提交了“OFV 收敛成功”的 1 房室加和残差 PopPK 报告，还因为轻度肾损 p=0.0004 主张写进 USPI 调量——首席 PMx 科学家一眼扫过 GOF 四联图，瞬间抓出 4 处致命结构/残差/亚群误设与 SCM 统计陷阱！",
+  "subtitleZh": "PMX-610 的拟合已收敛，但残差仍有结构。轻度肾损组效应的 p 值很小，团队需要判断这会不会改变剂量决策。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "SCM vs FFEM"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部口服神经药物项目 PMX-610 及其 NDA 前 PopPK 内部技术审稿冲突为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 GOF 诊断理论（Karlsson & Savic, CPT 2007, PMID 17571070）、逐步协变量筛选偏倚（Ribbing & Jonsson, JPKPD 2004, PMID 15379381）及 FDA PopPK 2022 指南全固定效应森林图规范均为已验证真实文献与官方指南。",
+  "scenarioDisclaimerZh": "本案例中的内部口服神经药物项目 PMX-610 及其 NDA 前 PopPK 内部技术审稿冲突为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "练就 Principal PMx“看图识病因”的火眼金睛：从 CWRES vs TIME 的 U 型微笑曲线识别 1-CMT→2-CMT 欠拟合，从 |IWRES| vs IPRED 的喇叭口识别纯加和残差异方差，从 η_CL 双峰直方图识别隐藏慢代谢亚群（$MIX）。",
-    "理解为何逐步协变量筛选（SCM）在大样本 III 期数据中极易陷入“统计高度显著（p<0.001）但临床效应微不足道（仅 +9%）”的过筛陷阱，以及小样本中的选择偏倚（Selection Bias）。",
-    "掌握全固定效应模型（Full Fixed Effect Modeling, FFEM）+ 临床相关等效区间 [0.80, 1.25] 森林图如何直接生成 FDA OCP 最青睐的 USPI 调量与免调量定案。"
+    "残差图提示候选问题。应先检查采样、剂量和时间记录，再用预测检验比较不同结构、残差与亚群假设。",
+    "残差扇形、CWRES 弯曲或个体参数双峰都不能唯一确定模型。混合组分缺少基因型数据时不能直接命名为代谢表型。",
+    "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -101,12 +101,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：全面升级至 2-CMT + ALAG/Transit 吸收 + 比例/复合残差 + NONMEM $MIX 双峰慢代谢混合模型彻底清空全部 GOF 异常，并改用全固定效应模型（FFEM）森林图对照 [0.80, 1.25] 证明轻度肾损/高龄无需调量、仅聚焦 CYP2D6 PM 与极端体重",
-        "summaryZh": "逐一精准对症修复四重模型误设：① 1-CMT→2-CMT 消灭 24h U 型微笑曲线；② 加 ALAG/Transit 修正早期吸收延迟；③ 纯加和→比例+加和复合残差拉平 |IWRES| 喇叭口；④ 在缺基因型的 III 期引入 NONMEM `$MIX`（并用 Ph1 已知基因型锚定先验）识别 15% CYP2D6 PM（AUC 2.78×）；最终交付 FFEM 协变量森林图，明晰区分“统计显著但全落 [0.80, 1.25] 无需调量（轻度肾损 +9%、75 岁 +7%）”与“临床关键需标签管理（PM 2.78×、低体重 1.34×）”。",
+        "label": "方案 A：分步检查结构和误差，验证亚群可辨识性，再按暴露效应解释协变量区间",
+        "summaryZh": "残差图提示候选问题。应先检查采样、剂量和时间记录，再用预测检验比较不同结构、残差与亚群假设。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2022 PopPK 指南对 GOF 诊断、残差检验、混合亚群与协变量森林图的最高审评标准，实现 OCP 首轮零技术发补。",
-        "scientificCritiqueZh": "每一步结构升级都对应精确的视觉与统计诊断信号（OFV 暴跌数百点、微笑偏倚与喇叭口归零、双峰消失），FFEM 森林图彻底杜绝 SCM 的 p 值误导。",
-        "crossFunctionalImpactZh": "既避免在 USPI 中塞入画蛇添足的轻度肾损/老年限制（保住商业覆盖面），又精准揪出真正高危的 15% CYP2D6 PM 群体保障患者安全！"
+        "regulatoryRiskZh": "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。",
+        "scientificCritiqueZh": "残差扇形、CWRES 弯曲或个体参数双峰都不能唯一确定模型。混合组分缺少基因型数据时不能直接命名为代谢表型。",
+        "crossFunctionalImpactZh": "预先给出临床相关界值，展示效应区间、协变量相关性以及外推范围。对不可辨识参数保留不确定性。"
       },
       {
         "id": "OPT_B",
@@ -232,14 +232,14 @@
     ],
     "formulas": [
       {
-        "title": "复合残差方差模型（消除 |IWRES| 喇叭口）与 NONMEM $MIX 双峰亚群混合似然",
+        "title": "复合误差与两组分混合似然",
         "latex": "\\text{Var}(Y_{ij} \\mid \\hat{C}_{ij}) = \\left(\\sigma_{\\text{prop}}\\,\\hat{C}_{ij}\\right)^2 + \\sigma_{\\text{add}}^2, \\qquad \\mathcal{L}_i = \\sum_{k=1}^{2} P_k\\,\\mathcal{L}_i\\!\\left(\\boldsymbol{\\theta}_k\\right), \\quad P_1 + P_2 = 1",
         "variablesZh": [
           "σ_prop · Ĉ_ij：与浓度成正比的比例误差（如 LC-MS/MS 12% CV），消除高浓度残差方差放大（喇叭口）",
           "σ_add：低浓度靠近 LLOQ 处的加和误差基底",
           "P_k：NONMEM $MIX 估计的第 k 亚群先验比例（如 P_PM ≈ 0.15，CL_PM = θ_PM · CL_EM），在缺失基因型检测时自动计算每名受试者的后验归属概率"
         ],
-        "interpretationZh": "加和残差假设 5 ng/mL 与 500 ng/mL 的绝对测量误差一样大，必然在高浓度引发 |IWRES| 喇叭口；复合残差 + $MIX 混合似然同时解决异方差与隐匿慢代谢次峰！"
+        "interpretationZh": "残差扇形、CWRES 弯曲或个体参数双峰都不能唯一确定模型。混合组分缺少基因型数据时不能直接命名为代谢表型。"
       },
       {
         "title": "全固定效应协变量模型（FFEM）与临床等效边界判定",
@@ -248,20 +248,20 @@
           "FFEM：预先基于生理机理同步纳入全部关键内在协变量，一次估计所有效应点值及 90% CI（无需 p 值逐步剔除）",
           "临床相关性标准：若某协变量极端分位（如 5th/95th 或轻度肾损）的暴露比 90% CI 完整落入 [0.80, 1.25]，即证无需调量"
         ],
-        "interpretationZh": "彻底规避逐步筛选（SCM）的 p 值操纵与选择偏倚，把全部内在因素浓缩在一张 FDA 审评官最爱的森林图（Forest Plot）中一锤定音！"
+        "interpretationZh": "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。"
       }
     ],
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "NONMEM ADVAN4 — 2-CMT + ALAG + 复合残差 + $MIX 慢代谢亚群 + FFEM 完整控制流",
-        "purposeZh": "NDA 级标准 2 房室口服 PopPK 控制流，内置 $MIX 混合亚群识别未测 CYP2D6 慢代谢者及全固定效应协变量结构。",
+        "title": "NONMEM ADVAN4 — 2-CMT + ALAG + 复合残差 + $MIX 慢代谢亚群 + FFEM 控制流示例",
+        "purposeZh": "NONMEM 结构示例，需要独立数据、控制流检查和拟合。网页中的诊断图并非运行该控制流所得。",
         "code": "$PROBLEM PMX-610 2-CMT Oral PopPK with ALAG, Combined Error, $MIX Subpop & FFEM\n$INPUT ID TIME DV AMT EVID MDV WT EGFR AGE SEX\n$DATA pmx610_poppk.csv IGNORE=@\n$SUBROUTINES ADVAN4 TRANS4\n\n$PK\n  ; Full Fixed Effect Model (FFEM) pre-specified covariates\n  COV_WT   = (WT / 75)**THETA(7)\n  COV_RI   = (EGFR / 95)**THETA(8)\n  COV_AGE  = (AGE / 55)**THETA(9)\n  COV_SEX  = THETA(10)**SEX\n\n  ; $MIX Subpopulation: EST=1 Extensive Metabolizer (EM), EST=2 Poor Metabolizer (PM)\n  EST = MIXEST\n  IF (MIXNUM.EQ.1) THEN\n    TVCL = THETA(1) * COV_WT * COV_RI * COV_AGE * COV_SEX\n  ELSE\n    TVCL = THETA(1) * THETA(11) * COV_WT * COV_RI * COV_AGE * COV_SEX\n  ENDIF\n\n  CL    = TVCL * EXP(ETA(1))\n  V2    = THETA(2) * (WT / 75) * EXP(ETA(2))\n  Q     = THETA(3) * (WT / 75)**0.75\n  V3    = THETA(4) * (WT / 75)\n  KA    = THETA(5) * EXP(ETA(3))\n  ALAG1 = THETA(6)\n  S2    = V2\n\n$MIX\n  NSPOP = 2\n  P(1)  = 1 - THETA(12)  ; Fraction EM (~0.85)\n  P(2)  = THETA(12)      ; Fraction PM (~0.15)\n\n$ERROR\n  IPRED = F\n  W     = SQRT((THETA(13) * IPRED)**2 + THETA(14)**2)\n  IRES  = DV - IPRED\n  IWRES = IRES / W\n  Y     = IPRED + W * EPS(1)\n\n$THETA\n  (1, 14.5, 80)    ; 1 CL_EM (L/h)\n  (5, 42.0, 200)   ; 2 V2 (L)\n  (0.5, 8.5, 50)   ; 3 Q (L/h)\n  (10, 95.0, 400)  ; 4 V3 (L)\n  (0.1, 1.4, 8)    ; 5 KA (/h)\n  (0.05, 0.8, 3)   ; 6 ALAG1 (h)\n  0.75             ; 7 WT_CL exponent\n  (-1, 0.15, 2)    ; 8 EGFR_CL\n  (-1, -0.10, 1)   ; 9 AGE_CL\n  (0.5, 0.95, 1.5) ; 10 SEX_CL\n  (0.1, 0.36, 0.8) ; 11 FRAC_CL_PM (PM/EM ratio)\n  (0.02, 0.15, 0.4); 12 PROB_PM\n  (0.01, 0.12, 0.5); 13 SIGMA_PROP\n  (0.1, 1.5, 20)   ; 14 SIGMA_ADD\n\n$OMEGA 0.04 0.06 0.16\n$SIGMA 1 FIX\n\n$ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5\n$COV PRINT=E\n$TABLE ID TIME DV PRED IPRED CWRES IWRES ETA1 EST NOPRINT ONEHEADER FILE=sdtab610"
       }
     ],
     "simulatorPreset": {
       "labelZh": "PMX-610 PopPK 四重失配初始基线（1-CMT + 加和残差 + 单峰）排错",
-      "targetHintZh": "逐项切至 2-CMT、ALAG_TRANSIT、比例合并残差与 $MIX 混合亚群，观察 ΔOFV 暴降与诊断收敛。",
+      "targetHintZh": "分别更改结构、吸收、残差和亚群设定，记录示例图与 OFV 的变化。",
       "params": {
         "structuralModel": "ONE_CMT",
         "absorptionModel": "FIRST_ORDER",
@@ -271,25 +271,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "真正顶尖的定量药理学家绝不只看“MINIMIZATION SUCCESSFUL”，而是通过系统的视觉与统计 GOF 诊断彻底根除结构、吸收、残差与多峰混合误设；在协变量推断上，以全固定效应模型（FFEM）+ [0.80, 1.25] 临床等效森林图取代易受样本量左右的机械 SCM p 值筛选，一举交出经得起 FDA OCP 显微镜审评的完美 NDA PopPK 报告。",
+    "executiveSummaryZh": "残差图提示候选问题。应先检查采样、剂量和时间记录，再用预测检验比较不同结构、残差与亚群假设。残差扇形、CWRES 弯曲或个体参数双峰都不能唯一确定模型。混合组分缺少基因型数据时不能直接命名为代谢表型。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "1. 基础结构与残差诊断闭环（GOF 四联图零趋势）",
-        "detailZh": "依次升级 1-CMT → 2-CMT、普通一阶 → ALAG/Transit、加和 → 比例+加和复合残差，核查 ΔOFV、CWRES vs TIME/PRED 与 |IWRES| vs IPRED 全面水平居中无趋势。",
+        "stepTitle": "1. 比较模型结构",
+        "detailZh": "在同一数据集上逐项比较，检查采样时间、残差趋势与模拟预测区间。",
         "deliverable": "Base Structural & Residual Diagnostic Qualification"
       },
       {
-        "stepTitle": "2. 处理 η_CL 多峰与未测基因型混合分布（$MIX）",
-        "detailZh": "利用 Phase 1 基因型队列先验锁定 CYP2D6 PM 清除比（~0.36×）与人口比例（~15%），通过 NONMEM $MIX 恢复单峰正态随机效应并评估慢代谢安全暴露边界。",
+        "stepTitle": "2. 核对亚群来源",
+        "detailZh": "多个初值重复拟合，检查 η 收缩、混合比例、分类不确定性及外部表型资料。",
         "deliverable": "CYP2D6 $MIX Mixture Model & Exposure-Safety Check"
       },
       {
-        "stepTitle": "3. 输出 FFEM 协变量森林图替代机械 SCM 结论",
-        "detailZh": "基于 1,000 次非参数 Bootstrap 或方差-协方差抽样生成全部内在协变量的 AUC/Cmax 几何均值比及 90% CI 森林图，清晰界定“无需调量”与“临床调量”边界写入 USPI Section 12.3。",
+        "stepTitle": "3. 报告协变量区间",
+        "detailZh": "预先给出临床相关界值，展示效应区间、协变量相关性以及外推范围。对不可辨识参数保留不确定性。",
         "deliverable": "FDA OCP Forest Plot & USPI Section 8/12.3 Text"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 2022 PopPK 最终指南明确将“基于临床相关等效界限（如 0.80–1.25）的协变量影响森林图（Forest Plot）”列为 NDA/BLA 审评核心图表；审评官对机械照搬 SCM p<0.001 给 +8% 差异胡乱加标签警告极其反感，而对 GOF 四联图干净、pcVPC 居中、FFEM 森林图一目了然的报告往往一路绿灯。",
+    "fdaNegotiationDynamicsZh": "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。",
     "relatedPrecedentIds": [
       "P17-TRODELVY-UGT1A1",
       "P06-PEMBROLIZUMAB-Q6W"
@@ -303,31 +303,31 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用直观数字化解对轻度肾损 p=0.0004 的恐慌，聚焦真正高危的 15% 慢代谢亚群",
-        "whatToSayEn": "With N = 680, even a tiny +9% exposure bump in Mild RI hits p = 0.0004 — yet its entire 90% CI [1.04, 1.15] sits completely inside the [0.80, 1.25] no-effect boundary! By contrast, our $MIX diagnostic uncovered 15% hidden CYP2D6 poor metabolizers running at 2.8x exposure — THAT is the real safety signal we should proactively manage in the label.",
-        "whyItWorksZh": "把注意力从毫无意义的“小 p 值”精准扭转到真正有 2.8 倍暴露差异的慢代谢安全人群，医学总监立刻拍手称赞。",
-        "pitfallToAvoidZh": "切忌顺着 p=0.0004 给轻度肾损和老年人乱加限制，白白葬送商业市场。"
+        "objectiveZh": "比较模型结构",
+        "whatToSayEn": "Check the timing data before adding compartments.",
+        "whyItWorksZh": "在同一数据集上逐项比较，检查采样时间、残差趋势与模拟预测区间。",
+        "pitfallToAvoidZh": "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。"
       },
       {
         "group": "Biostatistics",
-        "objectiveZh": "阐明 FFEM 森林图为何在监管药理中全面优于传统逐步回归 SCM",
-        "whatToSayEn": "Stepwise selection suffers from selection bias in small studies and over-flags trivial +7% effects in large Phase 3 pools. Full Fixed Effect Modeling (FFEM) estimates all physiologically pre-specified covariates simultaneously without stepwise p-value distortion, letting FDA visually confirm clinical non-relevance against [0.80, 1.25] directly on one Forest Plot.",
-        "whyItWorksZh": "引用 Ribbing & Jonsson (2004) 的选择偏倚定理，统计总监听完立刻理解 FFEM 的统计学严谨性。",
-        "pitfallToAvoidZh": "切忌在 FFEM 中把高度共线变量（如同时放体重、BSA、BMI 和瘦体重）一起硬塞导致条件数爆炸！"
+        "objectiveZh": "核对亚群来源",
+        "whatToSayEn": "A second peak does not identify a genotype. Verify classification against independent measurements.",
+        "whyItWorksZh": "多个初值重复拟合，检查 η 收缩、混合比例、分类不确定性及外部表型资料。",
+        "pitfallToAvoidZh": "残差扇形、CWRES 弯曲或个体参数双峰都不能唯一确定模型。混合组分缺少基因型数据时不能直接命名为代谢表型。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "向法规部说明延迟 2 周返工重构 PopPK 模型是为避免审评中途 3 个月 Major Amendment",
-        "whatToSayEn": "Investing 10 days now to fix the 2-CMT smile, proportional residual funnel, and $MIX bimodality eliminates three guaranteed Day-14 OCP IRs — protecting our PDUFA date from a costly mid-review model rebuild.",
-        "whyItWorksZh": "用“现在花 10 天换取 PDUFA 日期零延误”的商业账，法规部会全力支持技术把关。",
-        "pitfallToAvoidZh": "绝不能因为赶锁库日期就放行明显带有 GOF 缺陷的模型。"
+        "objectiveZh": "报告协变量区间",
+        "whatToSayEn": "Report uncertainty against a clinically justified exposure range.",
+        "whyItWorksZh": "预先给出临床相关界值，展示效应区间、协变量相关性以及外推范围。对不可辨识参数保留不确定性。",
+        "pitfallToAvoidZh": "残差图提示候选问题。应先检查采样、剂量和时间记录，再用预测检验比较不同结构、残差与亚群假设。"
       }
     ],
     "workplaceTemplate": {
       "title": "Internal NDA PopPK QC Sign-Off Checklist & FFEM Forest Plot Labeling Summary",
       "templateType": "PMx Internal Technical QC Memo",
-      "contentEn": "INTERNAL PMx QUALITY GATE AUDIT — PMX-610 NDA POPPK MODEL\n\n1. STRUCTURAL & RESIDUAL REMEDIATION COMPLETED:\n   - Upgraded 1-CMT -> 2-CMT + ALAG1 (0.8 h): ΔOFV = -312; eliminated 24h CWRES U-shaped smile.\n   - Upgraded Additive -> Combined Proportional/Additive error: |IWRES| funnel ratio reduced from 2.7x to 1.04x.\n   - Added NONMEM $MIX (CYP2D6 PM subpopulation, P_PM = 15%, CL_PM/EM = 0.36): resolved left-skewed η_CL bimodality (ΔOFV = -148; κ = 98).\n\n2. FFEM COVARIATE FOREST PLOT CONCLUSIONS (REFERENCE: [0.80, 1.25]):\n   - No Dose Adjustment Required: Mild RI (GMR 1.09 [1.04–1.15]), Age 75 yr (1.07 [1.01–1.13]), Sex (1.05 [0.99–1.11]).\n   - Clinical Actionable Factors: CYP2D6 PM (GMR 2.78 [2.38–3.24] -> recommend 50% dose reduction in known PMs / strong CYP2D6 inhibitors).",
-      "usageNotesZh": "直接用于药企内部 NDA/BLA PopPK 模型终审把关清单（Peer QC Checklist），在递交 FDA 前堵住全部高频技术发补点。"
+      "contentEn": "Subject: Check the timing data before adding compartments\n\nCheck the timing data before adding compartments.\n\nA second peak does not identify a genotype. Verify classification against independent measurements.\n\nReport uncertainty against a clinically justified exposure range.\n\nPlease document which results are assumed, which are estimated and which require independent data.",
+      "usageNotesZh": "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。"
     }
   },
   "programDossier": {
@@ -580,11 +580,11 @@
     "studyDesignBlueprint": {
       "studyTitle": "PMX-610-QC-401: NDA-Grade 2-CMT Transit/$MIX PopPK Remediation & FFEM Forest Plot Regulatory Package",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "在 2 周内完成 NDA PopPK 模型全诊断修复、$MIX Phase 1 盲态基因型校验与 FFEM 协变量森林图交付，实现 FDA/EMA/PMDA 首轮零技术发补。",
+      "objectiveZh": "残差图提示候选问题。应先检查采样、剂量和时间记录，再用预测检验比较不同结构、残差与亚群假设。",
       "designSummaryZh": "基于全部 N=680 池化临床数据重构 2-CMT + Transit 吸收 + 复合残差 + $MIX 模型；用 Ph1 n=60 已知 CYP2D6 基因型执行盲态分类验证；以正交预设 FFEM 输出 1,000 次 Bootstrap 森林图及 PM 50% 减量暴露-安全仿真。",
       "cohortsAndSampleSizeZh": "零新增临床受试者（复用既有 Ph1 n=60 密集基因型 + Ph2/3 n=620 稀疏池化数据集）。",
       "pkSamplingAndBioanalysisZh": "复核全部血样实际采样时间与 BLQ 标记，确保高 Shrinkage 参数仅用 pcVPC/NPDE 诊断、禁用失真 EBE 散点图。",
-      "goNoGoCriteriaZh": "CWRES 微笑偏倚 <±0.3、|IWRES| 喇叭口比 <1.3×、条件数 κ <150、pcVPC 90% 区间覆盖率 86%–94%、Ph1 已知 PM 盲态分类准确率 >90%。",
+      "goNoGoCriteriaZh": "预先给出临床相关界值，展示效应区间、协变量相关性以及外推范围。对不可辨识参数保留不确定性。",
       "timelineAndCostImpactZh": "仅耗时 2 周内部建模工时（零临床费用），彻底规避 3 个月 NDA 审评 Major Amendment 延误并保住轻度肾损/老年 35% 商业市场！"
     }
   },

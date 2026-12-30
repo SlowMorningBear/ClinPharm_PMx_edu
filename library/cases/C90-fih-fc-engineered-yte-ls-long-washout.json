@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "Fc 工程化超长半衰期单抗（YTE / LS 突变）FIH 首次人体：食蟹猴 FcRn 亲和力外推、6 个月超长 SAD 随访与延迟 ADA 免疫原性窗",
   "titleEn": "Fc-Engineered Half-Life Extended mAb (YTE / LS) FIH Trial: Cyno FcRn Affinity Scaling, 6-Month SAD Follow-Up, and Delayed ADA Immunogenicity Window",
-  "subtitleZh": "靶向呼吸道病毒融合蛋白的 YTE/LS 半衰期延长型 IgG1 单抗即将启动 FIH：食蟹猴半衰期飙升至 32 天（预测人终末半衰期高达 70–90 天！），临床运营却只想按常规单抗随访 84 天便匆忙锁库结题、且用「低耐药老式 ADA 法」测第 28 天——殊不知 84 天时药物浓度还剩近半、半衰期根本算不准且高浓度残留药物会把真 ADA 全部掩盖，直到第 180–360 天延迟 ADA 才浮现并反噬下一流行季！定量药理如何重构超长半衰期 FIH 随访窗、阶段性期中决策门与耐药 ADA 布局？",
+  "subtitleZh": "将短期安全审阅、终末相估计和延迟免疫原性随访分开，在长期数据成熟前保留清除率与 ADA 的不确定性。FcRn 在酸性条件下结合加强不必然按同倍数延长人体半衰期，还应检查中性 pH 下释放、靶点清除和抗药抗体干扰。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Pre-IND / FIH"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的广谱抗呼吸道病毒 YTE/LS 工程化长效单抗 VRL-900 FIH 首次人体设计为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Motavizumab-YTE 首次人体延长半衰期实证（Robbie et al., AAC 2013, PMID 24080653）、Nirsevimab（MEDI8897-YTE）健康成人 FIH 试验（Griffin et al., AAC 2017, PMID 27956428）、VRC01LS 首次人体研究（Gaudinski et al., PLoS Med 2018, PMID 29364886）、LS 突变 FcRn 机制奠基研究（Zalevsky et al., Nat Biotechnol 2010, PMID 20081867）及 Beyfortus（BLA 761328）FDA 审评先例均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板比较 168 天曲线和理论周期稳态。清除率是敏感性参数，未模拟单剂洗脱或 FcRn 回收过程。",
   "learningObjectivesZh": [
-    "掌握 Fc 工程化（YTE：M252Y/S254T/T256E；LS：M428L/N434S）通过增强 pH 6.0 内体 FcRn 结合同时保持 pH 7.4 血浆快速释放来将人单抗半衰期延长 3–4 倍（至 70–90 天）的定量药代机制，并警惕食蟹猴与人源 FcRn 亲和力比对偏差。",
-    "看穿 84 天常规单抗 SAD 随访窗在 t1/2 ≈ 75–90 天分子上的致命缺陷（AUC 外推占比 >40%、终末消除率极难辨识、高残余血药浓度掩盖真 ADA），学会设计「中期 Day 56–84 爬坡/Go-NoGo 读出 + 完整 240–360 天终末 PK 与延迟 ADA 随访」双轨架构。",
-    "学会联合生物分析部署高耐药酸解离 ADA 检测（Drug Tolerance ≥ 50–100 μg/mL）并规划单季 150 天保护谷浓度与跨流行季再给药免疫原性评估策略。"
+    "核对酸性结合、中性释放及人体线性清除假设，比较不同终末半衰期。",
+    "分别列出早期审阅可用资料和长期采样才能回答的问题，报告终末相拟合与外推比例。",
+    "结合拟采样时药物残留验证 ADA 检测耐药性，并持续观察延迟免疫信号。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 1:40 PM EST • Phase 1 Protocol Finalization",
     "urgencyTag": "FIH Protocol Lock",
     "bodyEn": "Team,\n\nWe are locking the FIH SAD protocol for VRL-900 (anti-RSV/hMPV prefusion F human IgG1 mAb with YTE half-life extension, 50 / 150 / 300 / 600 mg IV & IM). Cynomolgus PK confirmed 3.4-fold slower linear clearance vs wild-type IgG1 (cyno t1/2 = 31 days; predicted human t1/2 = 75–85 days — enough for single-dose 5-month seasonal protection!).\n\nHowever, we hit a major standoff between ClinOps, Bioanalytical, and Regulatory:\n1. Clinical Operations wants to cap the SAD follow-up at 84 days (standard mAb protocol) because 'keeping healthy volunteers on study for 8–12 months triples site costs, increases dropout, and delays our Phase 2 start by a whole viral season!'\n2. Bioanalytical warns that at 300–600 mg, serum VRL-900 at Day 84 will still exceed 25–50 ug/mL — completely blinding our legacy ADA assay (drug tolerance = 5 ug/mL) and missing late-emerging YTE-associated ADA (remember Beyfortus/nirsevimab saw late ADA appear between Days 151 and 361!).\n3. Furthermore, our commercial team insists on deciding Phase 2 dose by Month 6 so we don't miss next winter's viral season.\n\nCan Pharmacometrics design a dual-track FIH follow-up & interim PopPK architecture that satisfies FDA's 3-to-5 half-life PK/ADA rule WITHOUT delaying Phase 2 initiation by a year?",
-    "walkthroughZh": "抗呼吸道病毒长效单抗 VRL-900（携带 YTE 突变）在食蟹猴中半衰期已飙升至 31 天，预计人体终末半衰期高达 75–85 天——有望实现「一针覆盖整整 5 个月冬季流行季」！可临门一脚锁死 FIH 方案时，三大部门彻底吵翻：临床运营坚持按常规单抗把 SAD 随访压死在 84 天（否则健康人随访一年成本暴增、脱落飙升且错过明年冬季病毒季）；生物分析急呼：84 天时仅过了 1 个半衰期，血药浓度还高达 25–50 μg/mL，老式 ADA 检测法（耐药度仅 5 μg/mL）会全军覆没且彻底漏掉 Nirsevimab（Beyfortus）先例中第 151–361 天才现身的延迟 ADA！商业团队更是死咬「第 6 个月必须敲定 Phase 2 剂量」。PMx 必须端出「早读出不误农时 + 长随访满足 FDA 铁律 + 高耐药 ADA 捕获延迟免疫原性」的双轨绝招！",
+    "walkthroughZh": "读信时先核对以下问题。核对酸性结合、中性释放及人体线性清除假设，比较不同终末半衰期。分别列出早期审阅可用资料和长期采样才能回答的问题，报告终末相拟合与外推比例。",
     "assetProfile": [
       {
         "label": "Asset & Fc Modification",
@@ -118,12 +118,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：推行「早决策 + 长洗脱」双轨方案：爬坡用 Day 14–28 安全门控、Phase 2 剂量用预设 Day 90 期中 PopPK 读出，同时保留极简随访至 Day 240–360 并升级 ≥100 μg/mL 高耐药酸解离 ADA 捕获延迟免疫原性",
-        "summaryZh": "解耦「早期决策时间点」与「完整洗脱随访周期」，兼顾冬季病毒季商业进度、终末 t1/2 精确辨识与 FDA 延迟 ADA 监管红线。",
+        "label": "方案 B：将短期安全审阅、终末相估计和延迟免疫原性随访分开，在长期数据成熟前保留清除率与 ADA 的不确定性",
+        "summaryZh": "FcRn 在酸性条件下结合加强不必然按同倍数延长人体半衰期，还应检查中性 pH 下释放、靶点清除和抗药抗体干扰。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全对标 FDA 已核准先例 Nirsevimab（MEDI8897 FIH 随访 360 天，Griffin et al. 2017）与 VRC01LS，同时满足 FDA 2019 ADA 药物耐受与延迟免疫原性审查最高标准，IND 一次无碍放行。",
-        "scientificCritiqueZh": "Day 84–120 结合多剂量 PopPK 借力足以精准初步定标 Phase 2 剂量，而 Day 150/240/360 稀疏尾段点（仅需 3 次极简采血或居家采血）则彻底锁死真实终末斜率与延迟 YTE ADA 影响。",
-        "crossFunctionalImpactZh": "仅增加 3 次低成本稀疏随访采血便完美弥合运营进度、商业冬季窗口、生物分析耐药度与 FDA 合规四方冲突！"
+        "regulatoryRiskZh": "已发表 YTE 或 LS 抗体的半衰期不能直接移植。早期模型读数可支持有条件讨论，不能取代延迟安全性、终末相和药物耐受性验证。",
+        "scientificCritiqueZh": "单指数假设下，半衰期为 75 天时随访 150 天仍有约 25% 的 AUC 待外推。两室分布或缓慢吸收时要按实际终末段和总 AUC 重算。",
+        "crossFunctionalImpactZh": "结合拟采样时药物残留验证 ADA 检测耐药性，并持续观察延迟免疫信号。"
       },
       {
         "id": "OPT_C",
@@ -228,24 +228,20 @@
     ],
     "formulas": [
       {
-        "title": "YTE/LS FcRn 回收延长后的终末半衰期、Day 150 保护谷浓度与 AUC 截断外推误差",
-        "latex": "t_{1/2,\\beta} = \\frac{\\ln 2}{\\beta} \\approx \\frac{0.693 \\cdot V_{ss}}{\\text{CL}_{\\text{WT}} / F_{\\text{FcRn}}}, \\qquad \\%\\text{AUC}_{\\text{extrap}}(T_{\\text{last}}) \\approx \\exp\\left(-\\frac{0.693 \\cdot T_{\\text{last}}}{t_{1/2,\\beta}}\\right) \\times 100\\%",
+        "title": "终末相与单指数外推比例",
+        "latex": "t_{1/2,\\beta}=\\ln(2)/\\beta,\\quad f_{extra}=\\frac{C_{last}/\\beta}{AUC_{0-last}+C_{last}/\\beta}",
         "variablesZh": [
-          "F_{\\text{FcRn}}：YTE/LS 突变使 pH 6.0 内体 FcRn 挽救效率提升带来的全身清除率降幅倍数（人体通常为 3.0–4.0×，将 CL 从 ~0.22 L/d 降至 ~0.06 L/d）",
-          "T_{\\text{last}}：FIH SAD 末次 PK 采血时间点（当 t1/2=80 天时，若 T_last=84 天则 AUC 外推占比高达 48% 严重违规；拉长至 240–360 天则外推占比降至 12%–4%）",
-          "V_{ss}：稳态表观分布容积（Fc 突变基本不改变分布容积，仍维持 ~5.5–6.5 L）"
+          "β 为正的终末消除速率常数，单位日⁻¹。"
         ],
-        "interpretationZh": "这一解析关系一针见血地用数学击碎了 84 天结题方案：t1/2 ≈ 80 天时，84 天截断意味着近一半的总暴露面积全靠外推（违背 FDA <20% 常规要求），且残余浓度仍高达 ~48% 彻底致盲低耐药 ADA 检测；拉长极简尾段采血至 240–360 天即可一步到位双达标！"
+        "interpretationZh": "纯单指数时比例为 2 的 −Tlast/t½ 次方。两室模型不能用 Vss/CL 直接代替终末时间常数。"
       },
       {
-        "title": "长效单抗高耐药 ADA 所需最低药物耐受阈值与单剂 150 天流行季覆盖判据",
-        "latex": "\\text{DT}_{\\text{ADA,min}} \\ge C_{\\text{max,cohort}}(t_{\\text{ADA,early}}) \\approx \\frac{D_{\\max} \\cdot F}{V_{ss}} e^{-\\beta t}, \\qquad C_{\\text{trough}}(\\text{Day } 150) \\ge \\text{IC}_{90,\\text{neut}} \\cdot \\text{Margin}_{\\text{variant}}",
+        "title": "ADA 方法耐药性与采样时间",
+        "latex": "DT_{assay}(C_{ADA})\\ge C_{drug}(t_{sample})",
         "variablesZh": [
-          "\\text{DT}_{\\text{ADA,min}}：酸解离免疫原性方法在早期采样点（如 Day 28/56/84）为避免假阴性必须达到的最低药物耐受浓度（本案 600 mg 组须 ≥ 50–100 μg/mL）",
-          "\\text{IC}_{90,\\text{neut}}：中和病毒 90% 活性所需的目标人血清游离抗体谷浓度（本案 10 μg/mL）",
-          "\\text{Margin}_{\\text{variant}}：应对病毒株突变偏移及人群变异预留的保护安全倍数"
+          "DT 表示在指定 ADA 阳性对照水平下仍能检出的药物浓度上限。"
         ],
-        "interpretationZh": "将 PK 衰减曲线直接映射到 ADA 生物分析耐药要求与病毒中和保护门槛，实现定量药理、生物分析与抗病毒临床开发的三维同频定标。"
+        "interpretationZh": "按采样时药物浓度分布评估干扰并验证方法。随机采样日的浓度不能一概称为稳态谷浓度。"
       }
     ],
     "codeSnippets": [
@@ -253,12 +249,12 @@
         "language": "R (nlme/lme4)",
         "title": "YTE/LS 长效单抗终末半衰期外推误差、Day 150 保护谷浓度与 ADA 耐药窗模拟（R）",
         "code": "# Fc-Engineered YTE/LS Long-Acting mAb (VRL-900) FIH Design & ADA Tolerance Calculator\n\nt_half_grid <- c(60, 75, 90)  # Human t1/2 sensitivity from cyno FcRn scaling (days)\nvss_L <- 6.0                  # Typical human IgG1 Vss (L)\ndose_mg <- 300                # Candidate single-season IM/IV dose (F_im ~ 0.85)\nf_bio <- 0.85\ntarget_ec90 <- 10.0           # Neutralizing protection trough target (ug/mL)\n\n# 1. Compare AUC extrapolation error & residual drug at Day 84 vs 240 vs 360\neval_days <- c(84, 150, 240, 360)\nfor (th in t_half_grid) {\n  beta <- log(2) / th\n  c0_eff <- (dose_mg * f_bio) / vss_L\n  conc <- c0_eff * exp(-beta * eval_days)\n  auc_extrap_pct <- exp(-beta * eval_days) * 100\n  cat(sprintf('\\n--- Predicted Human t1/2 = %d days (D=%d mg, F=%.2f) ---\\n', th, dose_mg, f_bio))\n  print(data.frame(\n    Day = eval_days,\n    Residual_Conc_ugmL = round(conc, 1),\n    AUC_Extrap_pct = round(auc_extrap_pct, 1),\n    Meets_D150_EC90 = ifelse(eval_days == 150, conc >= target_ec90, NA),\n    Legacy_5ug_ADA_Blinded = conc > 5.0\n  ))\n}",
-        "purposeZh": "直观量化 60/75/90 天半衰期情景下，Day 84/150/240/360 各时间点的残余血药浓度、AUC 外推误差比例及老式 5 μg/mL ADA 方法的致盲状态，用铁证一举统一运营、生物分析与商业团队。"
+        "purposeZh": "面板比较 168 天曲线和理论周期稳态。清除率是敏感性参数，未模拟单剂洗脱或 FcRn 回收过程。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
       "labelZh": "全身二房室模型 · Q4W 与 Q12W，低清除率情景",
-      "targetHintZh": "比较 168 天曲线与理论周期稳态。清除率用作敏感性参数，模型没有显式描述 FcRn 回收或单次给药后的洗脱。",
+      "targetHintZh": "面板比较 168 天曲线和理论周期稳态。清除率是敏感性参数，未模拟单剂洗脱或 FcRn 回收过程。",
       "params": {
         "refDose_mg": 150,
         "refInterval_days": 28,
@@ -273,25 +269,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "项目组正式落地「早决策 + 长洗脱」双轨 FIH 架构：一方面以 Day 14/28 急性安全/PK 门控保障 4 个队列快速连续爬坡，并设 Day 90 预设期中 PopPK 建模锁库及时敲定 Phase 2 剂量、稳稳赶上下一冬季病毒流行季；另一方面通过仅增加 3 次低负担门诊/居家采血（Day 150、240、360）满足 FDA 3–4 个半衰期终末斜率与洗脱随访规范，同时将免疫原性分析全面升级为酸解离高耐药法（耐药度 ≥100 μg/mL）——最终精准测得人体实测 t1/2 = 78 天，并在 Day 240–360 及时捕获 6% 低滴度延迟 ADA 且证实不影响首季 150 天中和保护，为 Phase 2/3 季前单针方案奠定坚实基础！",
+    "executiveSummaryZh": "单指数假设下，半衰期为 75 天时随访 150 天仍有约 25% 的 AUC 待外推。两室分布或缓慢吸收时要按实际终末段和总 AUC 重算。FcRn 在酸性条件下结合加强不必然按同倍数延长人体半衰期，还应检查中性 pH 下释放、靶点清除和抗药抗体干扰。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：食蟹猴 FcRn 亲和力（pH 6.0 / pH 7.4）交叉校验与人体半衰期敏感区间界定",
-        "detailZh": "联合蛋白工程团队对比人源与食蟹猴 FcRn 在 pH 6.0 与 pH 7.4 下的解离动力学，明确人体半衰期 60–90 天预测区间，并据此量化 84 天截断在 AUC 外推（48%）与 Day 150 谷浓度预测上的致命失真。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核对酸性结合、中性释放及人体线性清除假设，比较不同终末半衰期。",
         "deliverable": "FcRn Species Translation & Human Half-Life Sensitivity Memo"
       },
       {
-        "stepTitle": "第二步：构建「Day 28 爬坡 + Day 90 期中 Phase 2 决策 + Day 360 终末洗脱」双轨方案",
-        "detailZh": "在 FIH 方案与 SAP 中把「队列递增安全窗（14–28 天）」、「Phase 2 剂量选择期中 PopPK 分析（Day 90–120）」与「受试者完整安全性/终末 PK/延迟 ADA 随访（Day 150/240/360 简化访视或居家采血）」彻底解耦，兼顾进度、预算与合规。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "分别列出早期审阅可用资料和长期采样才能回答的问题，报告终末相拟合与外推比例。",
         "deliverable": "Dual-Track FIH SAD Protocol & Interim PopPK Decision Charter"
       },
       {
-        "stepTitle": "第三步：升级高耐药酸解离 ADA 方法并联动建模评估跨季再给药影响",
-        "detailZh": "要求生物分析在 FIH 启组前将 ADA 耐药度从 5 μg/mL 提升至 ≥100 μg/mL（覆盖 600 mg 组 Day 28–84 谷浓度），并在 Day 150/240/360 洗脱段密集监测延迟抗 YTE 突变表位 ADA 及其中和活性与清除率加速幅度。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "结合拟采样时药物残留验证 ADA 检测耐药性，并持续观察延迟免疫信号。",
         "deliverable": "Drug-Tolerant ADA Validation Report & Late-ADA PK Impact Analysis"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 抗病毒药物审评部（DAV）与生物药审评团队在审评 Motavizumab-YTE、Nirsevimab（Beyfortus）、Tixagevimab/Cilgavimab（Evusheld）与 VRC01LS 后积累了极深经验：对任何携带 YTE 或 LS 突变的单抗，FDA 必查两项硬指标——FIH 是否随访至足够洗脱（≥240–360 天）以捕捉延迟抗 YTE/LS 突变表位 ADA，以及 ADA 检测药物耐受度是否高过采样点实测血清药浓；只要这两点在初版方案写实，FDA 非常乐于接受 Day 90–120 期中数据支撑无缝推进 Phase 2！",
+    "fdaNegotiationDynamicsZh": "已发表 YTE 或 LS 抗体的半衰期不能直接移植。早期模型读数可支持有条件讨论，不能取代延迟安全性、终末相和药物耐受性验证。",
     "relatedPrecedentIds": [
       "P22-NIRSEVIMAB-BEYFORTUS",
       "P12-BOCOCIZUMAB-SPIRE"
@@ -330,7 +326,7 @@
     "workplaceTemplate": {
       "title": "YTE/LS Long-Acting mAb Dual-Track FIH Follow-Up & Immunogenicity Charter",
       "templateType": "FIH Protocol & Interim PopPK Decision Charter",
-      "contentEn": "CHARTER — VRL-900 DUAL-TRACK FIH FOLLOW-UP, INTERIM DECISION & LATE-ADA MONITORING\n\n1. Expected Human PK Profile: Predicted terminal t1/2 = 75–85 days (range 60–90 days from cyno FcRn scaling); target single-dose seasonal protection = Day 150 serum trough >= 10 ug/mL.\n2. Decoupled Milestones:\n   - Cohort Dose Escalation Gate: Day 14/28 blinded safety & acute PK review by SRC (no washout delay between cohorts).\n   - Phase 2 Dose Selection Trigger: Prespecified Day 90 interim PopPK modeling & safety analysis (projects Day 150 trough across body weights with <15% RSE to meet seasonal Phase 2 enrollment window).\n   - Complete Washout & Late-ADA Follow-Up: Mandatory low-burden visits (clinic or home phlebotomy) at Days 150, 240, and 360 (covering ~3.5–4.5 half-lives; AUC_extrap < 10%).\n3. Bioanalytical Immunogenicity Standard: Validated acid-dissociation ADA assay with >=100 ug/mL drug tolerance (at 100 ng/mL LPC), plus epitope characterization for anti-YTE Fc mutations and neutralizing ADA assessment on all positive late-washout samples.",
+      "contentEn": "VRL-900 · Duration of follow-up\n\nWith monoexponential elimination and a 75-day half-life, 25% of total AUC remains beyond day 150. A distribution phase or delayed absorption changes this estimate.\n\nSpecify the decisions that early data can support. Retain later assessments of terminal elimination, residual drug interference and delayed immunogenicity.",
       "usageNotesZh": "用于 YTE/LS 超长半衰期抗病毒或慢病长效单抗 FIH 方案定稿与 Pre-IND 递交，一纸化解运营、商业、生物分析与 FDA 审评四方矛盾。"
     }
   },

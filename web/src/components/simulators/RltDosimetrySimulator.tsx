@@ -33,7 +33,7 @@ export const RltDosimetrySimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          校准至 Pluvicto VISION 子研究（正常肾功能：肾脏 0.43 Gy/GBq ≈ 19 Gy / 6周期）
+          教学模型假设正常肾功能时肾脏吸收剂量系数为 0.43 Gy/GBq。下方快捷按钮只改变 CLcr。
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_RLT))}
@@ -76,19 +76,19 @@ export const RltDosimetrySimulator: React.FC = () => {
 
           <div className="flex flex-wrap gap-1.5 pt-1">
             <button
-              onClick={() => setInp({ ...DEFAULT_RLT, clcr_mLMin: 100 })}
+              onClick={() => setInp(p => ({ ...p, clcr_mLMin: 100 }))}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
             >
               正常肾功能 (100)
             </button>
             <button
-              onClick={() => setInp({ ...DEFAULT_RLT, clcr_mLMin: 45 })}
+              onClick={() => setInp(p => ({ ...p, clcr_mLMin: 45 }))}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200 hover:bg-amber-50"
             >
               中度肾损 (45)
             </button>
             <button
-              onClick={() => setInp({ ...DEFAULT_RLT, clcr_mLMin: 25 })}
+              onClick={() => setInp(p => ({ ...p, clcr_mLMin: 25 }))}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-rose-700 ring-1 ring-rose-200 hover:bg-rose-50"
             >
               重度肾损 (25)
@@ -110,10 +110,10 @@ export const RltDosimetrySimulator: React.FC = () => {
               )}
               {res.exceedsEbrtKidneyLimit
                 ? `肾脏累计 ${res.kidneyTotalDose_Gy} Gy 越过 EBRT 23 Gy 参考线`
-                : `肾脏累计 ${res.kidneyTotalDose_Gy} Gy 低于 EBRT 23 Gy 参考线`}
+                : `肾脏累计 ${res.kidneyTotalDose_Gy} Gy 未超过 EBRT 23 Gy 参考线`}
             </div>
             <p className="mt-1 text-[11px] opacity-85">
-              FDA 2025 RPT 草案提示：低剂量率 RPT 耐受虽常高于 EBRT 23 Gy，但肾损下必须监测 eGFR 并在必要时减量 20% 或控周期。
+              外照射参考值仅用于比较。本模型未考虑剂量率、组织修复和个体分布，无法确定核药耐受限值或减量方案。
             </p>
           </div>
         </div>

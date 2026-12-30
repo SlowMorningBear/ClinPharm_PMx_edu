@@ -29,7 +29,7 @@
     "ICH E11A"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的抗 RSV-F 蛋白 YTE 长效单抗 RSV-880 及 BLA 儿科剂量分层辩论为综合美国药企儿科抗感染单抗研发经验构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 ICH E11A (2024) 儿科外推指南及 Beyfortus (nirsevimab-alip, BLA 761328) YTE 三突变（M252Y/S254T/T256E）、约 71 天半衰期、5 kg 切分 50/100 mg 与心脏体外循环补种方案均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的抗 RSV-F 蛋白 YTE 长效单抗 RSV-880 及 BLA 儿科剂量分层辩论为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解 IgG Fc 区 YTE 突变（M252Y/S254T/T256E）通过增强酸性内体 FcRn 结合与再循环，将单抗半衰期从 ~21 天拉长至 ~71 天实现单针跨季保护的机制。",
     "掌握新生儿与小婴儿特有的“快速体重增长稀释效应（Time-Varying Weight Growth）”与 FcRn/代谢成熟函数（Maturation Function）在 PopPK 建模中的决定性作用。",
@@ -317,7 +317,7 @@
     "workplaceTemplate": {
       "title": "FDA Pediatric BLA Briefing — YTE Weight-Tiered Prefilled Syringes & ICH E11A Extrapolation",
       "templateType": "FDA Pre-BLA Clinical Pharmacology Summary",
-      "contentEn": "Pediatric Clinical Pharmacology & Extrapolation Summary (RSV-880 YTE mAb):\n1. Weight-Tiered Fixed Dosing (Season 1): Incorporating time-varying WHO infant weight growth and PMA maturation into PopPK simulations confirms that 50 mg IM (<5 kg) and 100 mg IM (≥5 kg) achieve protective season-long exposure (AUCbaseline > 12.8 mg·day/mL; Day-150 Ctrough > 6.8 μg/mL) in >90% of infants—including boundary weights (4.5–4.99 kg)—while eliminating bedside mg/kg dosing errors.\n2. ICH E11A Exposure Extrapolation (High-Risk & Season 2): Because RSV pre-F neutralization exposure-response is invariant across populations, matching efficacious AUC with 200 mg IM (two 100 mg injections) in vulnerable children ≤24 months entering Season 2 supports efficacy extrapolation.\n3. Cardiopulmonary Bypass (CPB) Supplemental Dose: PopPK modeling of ~50% acute serum mAb depletion during CPB justifies an additional 50/100 mg dose if surgery occurs ≤90 days post-initial dose (or 50 mg if >90 days).",
+      "contentEn": "Pediatric Clinical Pharmacology & Extrapolation Summary (RSV-880 YTE mAb):\n1. Weight-Tiered Fixed Dosing (Season 1): Incorporating time-varying WHO infant weight growth and PMA maturation into PopPK simulations confirms that 50 mg IM (<5 kg) and 100 mg IM (≥5 kg) achieve protective season-long exposure (AUCbaseline > 12.8 mg·day/mL; Day-150 Ctrough > 6.8 μg/mL) in >90% of infants—including boundary weights (4.5–4.99 kg)—while eliminating bedside mg/kg dosing errors.\n2. ICH E11A Exposure Extrapolation (High-Risk & Season 2): If comparable exposure-response across populations is supported by the data, matching efficacious AUC with 200 mg IM (two 100 mg injections) in vulnerable children ≤24 months entering Season 2 supports efficacy extrapolation.\n3. Cardiopulmonary Bypass (CPB) Supplemental Dose (Season 1): After clinical stabilization, assess 50 or 100 mg by current weight if surgery occurs ≤90 days after the initial dose, or 50 mg if later. Model Season 2 separately.",
       "usageNotesZh": "适用于长效儿科单抗/FcRn 工程抗体在 FDA EOP2/Pre-BLA 沟通体重分层与 ICH E11A 外推的标准模板。"
     }
   },
@@ -432,7 +432,7 @@
             },
             {
               "id": "OPT_C",
-              "label": "以 PopPK 模拟 50% 清除确立 ≤90 天全量补种与 >90 天减半补 50 mg 分层算法",
+              "label": "以 PopPK 评估首季 CPB 后的补充剂量，距首针 ≤90 天按当前体重分档，>90 天补 50 mg",
               "verdict": "OPTIMAL",
               "rationaleZh": "精确量化了“首针后早期发生 CPB（剩余流行季长、仍需全量补齐）”与“90 天后晚期发生 CPB（距流行季结束仅剩 ≤60 天，减半补 50 mg 即可覆盖至第 150 天）”的暴露动力学平衡，完全对标 Beyfortus USPI 获批算法。"
             }
@@ -572,8 +572,8 @@
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Infants weighing 4.8–4.99 kg at dosing receive 50 mg and rapidly gain weight over the next 150 days. Demonstrate that their Day-150 trough concentrations remain above the protective EC90 (6.8 µg/mL), and provide mechanistic justification for your proposed cardiopulmonary bypass (CPB) supplemental dosing cutoff at 90 days.",
-        "reviewerConcernZh": "FDA 审评官紧盯 5 kg 下边界快速增重婴儿季末失保护风险，并严格核查 CPB 术后以 90 天为界减半补种的暴露依据。",
-        "rebuttalStrategyZh": "展示耦合 WHO 动态体重生长曲线的精细分箱（4.5–4.99 kg 专箱）PopPK 模拟，证实 >90% 边界婴儿同时满足 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL，并与 Phase 3 实测 4.5–5.0 kg 婴儿零突破重症数据交叉印证；对 CPB 展示 50% 清除模拟曲线，证明 ≤90 天全量补种与 >90 天半量（50 mg）补种恰好使剩余流行季暴露完整回落至目标窗内且无峰值过冲。",
+        "reviewerConcernZh": "FDA 审评官紧盯 5 kg 下边界快速增重婴儿季末失保护风险，并严格核查 CPB 术后以 90 天为界分层追加剂量的暴露依据。",
+        "rebuttalStrategyZh": "展示耦合 WHO 动态体重生长曲线的精细分箱（4.5–4.99 kg 专箱）PopPK 模拟，证实 >90% 边界婴儿同时满足 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL，并与 Phase 3 实测 4.5–5.0 kg 婴儿零突破重症数据交叉印证；对 CPB 展示 50% 清除模拟曲线，评估首季距首针 ≤90 天按当前体重追加 50 或 100 mg、>90 天追加 50 mg 后的暴露与峰值。50 mg 对原 50 mg 组并非半量，第二季需分别论证。",
         "fallbackPlanZh": "同意在上市后多中心监测注册研究中重点追踪出生体重 4.5–5.0 kg 及接受 CPB 术后补种婴儿的真实世界 RSV 住院率与病毒逃逸突变监测。"
       },
       {

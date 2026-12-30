@@ -28,7 +28,7 @@
     "Track 0 Foundation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的中枢神经系统小分子 PKC-109 及其 PopPK 异速缩放、SCM 协变量筛选与临床相关性森林图情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 2022 群体药代动力学指南、Anderson & Holford 异速缩放机理综述（2008, PMID 17914927）、Ribbing & Jonsson 协变量筛选偏倚研究（2004, PMID 15379381）及 Mould & Upton PopPK 教程（2013, PMID 23887688）均为已验证真实监管指南与同行评审文献。",
+  "scenarioDisclaimerZh": "本案例中的中枢神经系统小分子 PKC-109 及其 PopPK 异速缩放、SCM 协变量筛选与临床相关性森林图情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "建立 PopPK 建模不可逾越的先后纪律：先通过 GOF 残差与 ΔOFV 彻底修好结构模型（1-CMT vs 2-CMT）、吸收滞后与残差误差模型（比例+加和），再开展协变量搜索，绝不在欠拟合基础上乱筛协变量。",
     "掌握经典生理异速缩放（CL、Q 按 (WT/70)^0.75；V1、V2 按 (WT/70)^1.0）与逐步协变量建模（SCM）的卡方似然比门槛（前向纳入 p < 0.01 对应 ΔOFV ≥ 6.63；后向剔除 p < 0.001 对应 ΔOFV ≥ 10.83，df = 1）。",
@@ -267,7 +267,7 @@
           "前向纳入门槛（Forward Inclusion）：常规取 \\alpha = 0.01（\\Delta\\text{OFV} \\ge 6.63，而非过于宽松的 p<0.05 / 3.84），抑制多重检验假阳性",
           "后向剔除门槛（Backward Elimination）：常规收紧至 \\alpha = 0.001（\\Delta\\text{OFV} \\ge 10.83），确保留存协变量经得起严格统计检验，最终仍须叠加森林图临床相关性判别"
         ],
-        "interpretationZh": "此处改善量用简化模型减完整模型。上方卡片用当前值减基准，符号相反。仅当模型嵌套并满足似然比检验条件时才能套用该检验。形状诊断和临床意义仍需单独判断。"
+        "interpretationZh": "示例阈值适用于满足常规渐近条件、自由度相差 1 的嵌套模型。前向增加参数时比较 OFV 降低，后向删除时看 OFV 升高。逐步筛选需核查共线性、稳定性和外部预测，统计显著本身不能决定调量。"
       }
     ],
     "codeSnippets": [
@@ -280,7 +280,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理先将基础模型由失配的 1-CMT 纯加和残差升级为「2-CMT + 比例合并残差」（ΔOFV 暴降 >420，CWRES 微笑与残差喇叭口彻底消失），继而先验纳入 (WT/70)^0.75 与 (WT/70)^1.0 生理异速缩放——原本虚假的性别效应瞬间从 −7% 萎缩至 −2% 被踢出模型；再经严格 SCM（前向 ΔOFV ≥ 6.63 / 后向 ΔOFV ≥ 10.83）仅保留体重与轻度年龄效应，最后通过标准 80%–125% 森林图与宽广 CNS 治疗窗铁证证明全部内在因素暴露变化均无需改剂，顺利锁定简洁统一的 50 mg QD 方案通过 Pre-NDA 沟通。",
+    "executiveSummaryZh": "先检查结构、残差与协变量模型的拟合和预测性，再将各亚群暴露区间与临床相关界值比较。统计显著性和常规生物等效区间都不能单独决定是否调整剂量。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：基础结构与残差排错，重建有效似然函数",
@@ -610,7 +610,7 @@
     },
     {
       "id": "CIT-C109-2",
-      "title": "Anderson BJ, Holford NHG. Mechanism-based concepts of size and maturity in pharmacokinetics. Annu Rev Pharmacol Toxicol. 2008;48:303-332",
+      "title": "Anderson BJ, Holford NH. Mechanism-based concepts of size and maturity in pharmacokinetics. Annu Rev Pharmacol Toxicol. 2008;48:303-332",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Annual Review of Pharmacology and Toxicology",
       "year": 2008,

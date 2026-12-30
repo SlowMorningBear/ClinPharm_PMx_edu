@@ -125,10 +125,10 @@ export const FihStartingDoseSimulator: React.FC = () => {
               <div className="mt-1 font-mono text-sm font-semibold text-[#1f1f1f]">
                 {res.noaelMrsd_mg} / {res.ichS9Dose_mg} mg
               </div>
-              <div className="text-[10px] text-[#5f6368]">毒理学上限基准</div>
+              <div className="text-[10px] text-[#5f6368]">同一输入的两种换算假设</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">药理 MABEL (EC20)</div>
+              <div className="text-[11px] text-[#5f6368]">MABEL 课堂估算 (EC20)</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#b06000]">{res.mabelDose_mg} mg</div>
               <div className="text-[10px] text-[#5f6368]">MRSD/MABEL = {res.noaelToMabelFold}×</div>
             </div>
@@ -147,7 +147,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
                 <XAxis dataKey="method" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} unit=" mg" />
                 <Tooltip />
-                <Bar dataKey="dose_mg" name="估算起始剂量 (mg)" fill="#1a73e8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="dose_mg" name="情景换算量 (mg)" fill="#1a73e8" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -198,7 +198,7 @@ export const HumanPkPredictionSimulator: React.FC = () => {
           <SliderRow label="比格犬清除率 CL (10 kg)" value={dogCl} {...sliderDomains.human_pk_ivive_allometry.dogCl} onChange={setDogCl} />
           <SliderRow label="血浆游离分数比 fu_人/fu_猴" value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
           <SliderRow label="人肝细胞 CL_int,u" value={hepClint} {...sliderDomains.human_pk_ivive_allometry.hepClint} onChange={setHepClint} />
-          <SliderRow label="非 CYP 醛氧化酶（AO）占比" value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
+          <SliderRow label="醛氧化酶（AO）情景系数" value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -228,7 +228,7 @@ export const HumanPkPredictionSimulator: React.FC = () => {
           </div>
 
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">五种方法预测人全身清除率对比（L/hr）</div>
+            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">人清除率情景比较（L/h，IVIVE 仅估计肝清除）</div>
             <ResponsiveContainer width="100%" height="90%">
               <BarChart data={res.comparison}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
@@ -287,7 +287,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
               [
                 ['MODIFIED_FIBONACCI', '改良斐波那契'],
                 ['TWO_FOLD_STANDARD', '2× 标准翻倍'],
-                ['ATD_THEN_BOIN', 'ATD → BOIN'],
+                ['ATD_THEN_BOIN', 'ATD → BOIN 示意'],
               ] as const
             ).map(([id, lbl]) => (
               <button
@@ -369,7 +369,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>
-            <p className="mt-1">图中以首个给药间隔的模拟 AUC 乘以理论蓄积比，按未舍入值比较上限。这个倍率不能直接用于单次 AUC₀–∞。各队列独立比较，模型未模拟个体内滴定或耐受性，不能据此判断实际用药安全。</p>
+            <p className="mt-1">图中以首个给药间隔的模拟 AUC 乘以理论蓄积比，按未舍入值比较上限。这个倍率不能直接用于单次 AUC₀–∞。按固定倍数生成队列，未执行 BOIN 毒性决策，也未模拟个体内滴定或耐受性，不能据此判断实际用药安全。</p>
           </div>
         </div>
       </div>
@@ -444,7 +444,7 @@ export const FihSafetyMistSimulator: React.FC = () => {
           </div>
 
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">安全药理与 MIST 指标 vs 监管门槛</div>
+            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">安全药理与 MIST 课堂阈值（倍数或百分比）</div>
             <ResponsiveContainer width="100%" height="90%">
               <BarChart data={res.metrics}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />

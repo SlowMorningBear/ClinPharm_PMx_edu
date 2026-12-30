@@ -4,7 +4,7 @@
   "wave": 15,
   "titleZh": "CNS 新药 FIH 首次人体脑靶点占有率确认：腰穿 CSF 采样局限 vs 探索性 IND / Phase 1b [11C]/[18F] PET 占位显像决策",
   "titleEn": "CNS FIH Brain Target Engagement Strategy: Lumbar CSF Surrogate Limitations vs Exploratory IND & Phase 1b [11C]/[18F] PET Receptor Occupancy",
-  "subtitleZh": "创新中枢小分子 NEU-930 即将迈入 Pre-IND / FIH 阶段，临床前存在中等 P-gp/BCRP 外排（食蟹猴真实脑实质 Kp,uu,brain = 0.22，但脑脊液 CSF/血浆游离比却高达 0.84）；团队在「仅靠 FIH 连续腰穿 CSF 省钱提速」与「启动 FDA 探索性 IND（Phase 0 微剂量）或嵌入式 Phase 1b [11C]/[18F] PET 占位显像」之间爆发激烈分歧——如何精准设计首次人体中枢靶点确认路径？",
+  "subtitleZh": "评估 PET 示踪剂适用性，按峰谷时点配对血浆与脑占有率，检验 CSF 替代假设并复核暴露与不良反应。同一血浆暴露与 PET 曲线可由不同的脑分配和亲和力组合产生。仅在受体平衡、亲和力可移植及无明显时滞等条件下才能由 EC50 反推分配系数。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Target Engagement"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服 CNS 小分子候选药 NEU-930 及其 Pre-IND / FIH 阶段腰穿 CSF 与 [11C]/[18F] PET 显像路线决策为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的腰穿脑脊液替代脑细胞外液（ECF）局限机制（Saleh et al., J Pharmacokinet Pharmacodyn 2021, PMID 34142308；Yamamoto et al., AAPS J 2017, PMID 28281195）、PET 分子显像在神经药物研发中的转化框架（Matthews et al., Br J Clin Pharmacol 2012, PMID 21838787）及 FDA 2006 探索性 IND 指南均为已验证科学文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板使用假设分配系数，不从外排比 ER=3.8 推算。请分开报告浓度倍数与占有率百分点差。",
   "learningObjectivesZh": [
-    "深入剖析 Pre-IND / FIH 阶段用腰穿脑脊液（CSF）替代人脑实质游离药物浓度（Cu,brain,ECF）的生理解剖陷阱：脉络丛（BCSFB）与血脑屏障（BBB）P-gp 外排极性相反叠加脑脊液梯度延迟，令外排底物 CSF 浓度系统性高估真实脑实质暴露 3–5 倍。",
-    "掌握 FDA 2006 探索性 IND（Phase 0 微剂量 ≤100 µg PET 生物分布筛选）与传统 IND 集成式 FIH SAD + Phase 1b [11C]/[18F] PET 受体占有率（RO）显像的适用边界、毒理投入门槛与关键药代假设（线性外推风险）。",
-    "构建基于游离血浆浓度–脑 PET 占有率（Cu,plasma–RO）动态滞后/间接响应 Emax 模型与 ICH M15 可信度评估的首次人体中枢决策闭环，规避如 BIA 10-2474 般过度攀爬超饱和剂量的中枢安全红线。"
+    "检查示踪剂特异性、参考区、非特异结合与重复测量误差。",
+    "配对峰谷 PET 与血浆游离浓度，核对 CSF 采样时间和可能的分布时滞。",
+    "拟合血浆浓度与占有率的关系，并独立评价镇静、耐受和药效，明确哪些参数仍不可识别。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 9:30 AM EST • Pre-IND Governance Committee",
     "urgencyTag": "Pre-IND / FIH Strategy Lock",
     "bodyEn": "Governance Team,\n\nNEU-930 is our first-in-class oral small-molecule CNS modulator (brain receptor Ki = 5.0 nM; required trough brain receptor occupancy [RO] = 60%–80% for efficacy, while >90% peak RO carries dose-limiting sedation/motor impairment). We are finalizing the Pre-IND briefing package and FIH protocol.\n\nKey Preclinical Translation Tension:\n1. BBB Efflux vs CSF Paradox: NEU-930 is a moderate P-gp/BCRP substrate (MDCK-MDR1 ER = 3.8). In NHP brain microdialysis and homogenate assays, true unbound brain-to-plasma ratio Kp,uu,brain is only 0.22 — yet lumbar CSF-to-unbound plasma ratio in the same monkeys is 0.84 (3.8-fold overestimation!).\n2. Backup Candidate Comparison: We also have a structurally distinct backup (NEU-931, lower P-gp ER = 1.6, higher predicted human CL) and an already-validated [11C]-PET orthosteric radioligand at our partner academic imaging center.\n3. Three Competing Proposals:\n   • Clinical Ops wants a classic lean FIH SAD/MAD with serial lumbar puncture (LP) CSF catheters in 2 cohorts ('cheaper, faster, zero cyclotron logistics').\n   • Discovery Chemistry argues for an FDA 2006 Exploratory IND (<=100 ug microdose PET biodistribution only) to compare brain uptake of NEU-930 vs NEU-931 before committing to 28-day GLP tox.\n   • Translational PMx proposes an integrated full-IND FIH SAD/MAD with an adaptive Phase 1b [11C]-PET receptor occupancy arm (N=12–16 across 3 exposure tiers, paired arterial/reference-tissue kinetics) once human PK linearity and safety are established — or using Phase 0 microdose strictly for tracer/brain-entry screening while recognizing microdose cannot measure therapeutic RO!\n\nHow should Clinical Pharmacology & Pharmacometrics architect the FIH CNS target engagement roadmap?",
-    "walkthroughZh": "首创口服 CNS 小分子 NEU-930 即将敲定 Pre-IND 与 FIH 方案。它面对中枢新药转化史上最经典的「三叉路口」：动物实验显示它属中等 P-gp/BCRP 外排底物，真实脑实质游离分配比 Kp,uu,brain 仅 0.22，而腰穿脑脊液 CSF 比值却高达 0.84（虚高近 4 倍）！临床运营为省掉回旋加速器 PET 费用主张只做 FIH 腰穿采 CSF；药物化学则想拿 FDA 2006 探索性 IND（Phase 0 ≤100 µg 微剂量）直接用 PET 测占位；定量药理必须厘清「微剂量探索性 IND 的真实能力边界」「腰穿 CSF 采样陷阱」以及「何时嵌入治疗剂量 [11C]/[18F] PET 占位显像」的黄金协同路径！",
+    "walkthroughZh": "读信时先核对以下问题。检查示踪剂特异性、参考区、非特异结合与重复测量误差。配对峰谷 PET 与血浆游离浓度，核对 CSF 采样时间和可能的分布时滞。",
     "assetProfile": [
       {
         "label": "Lead & Target Window",
@@ -101,12 +101,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：以传统 IND 启动集成式 FIH SAD/MAD（哨兵起步），待 SAD 确认血浆线性 PK 与游离暴露窗后，触发预置精简 [11C]-PET 脑占位子研究（N=12–16，3 档峰/谷双扫），以实测 Cu,plasma–RO 模型校准人脑 Kp,uu 并锁定 60%–80% 治疗窗与 MAD 封顶",
-        "summaryZh": "高度契合 6 周后即完成 28 天 GLP 毒理的项目现实：既不浪费时间折返微剂量探索性 IND，又不落入 P-gp 底物腰穿 CSF 虚高 3.8 倍的假象陷阱。通过前序 SAD 实测人体血浆 PK 精确定位 PET 扫查剂量，用仅 12–16 例精简峰/谷双扫直接实测人脑靶点占有率与间接滞后动力学，顺带给 MAD 爬坡装上防超饱和安全锁（吸取 BIA 10-2474 教训）。",
+        "label": "方案 A：评估 PET 示踪剂适用性，按峰谷时点配对血浆与脑占有率，检验 CSF 替代假设并复核暴露与不良反应",
+        "summaryZh": "同一血浆暴露与 PET 曲线可由不同的脑分配和亲和力组合产生。仅在受体平衡、亲和力可移植及无明显时滞等条件下才能由 EC50 反推分配系数。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全符合 FDA FIH (2005)、EMA FIH (2017) 药理封顶理念与 ICH M15 模型可信度要求，为 EOP1/Phase 2 剂量论证提供最高等级人脑靶点结合（Target Engagement）铁证。",
-        "scientificCritiqueZh": "精准分离「血脑屏障 P-gp 外排效应」与「靶点结合亲和力/离解滞后」，直接确立人脑真实 EC50 与 24 小时谷值 RO，彻底规避 CSF 替代误判与 Phase 2 欠量惨败。",
-        "crossFunctionalImpactZh": "仅需 12–16 例定向 PET 受试者即实现全项目去风险，平衡了运营预算、GLP 毒理时间线与临床/法规团队的最高决策信心。"
+        "regulatoryRiskZh": "CSF 偏差的方向依赖药物及采样部位，不能一概认为高估。PET 测得占有率也不能单独确证疗效窗，需合并药效和安全数据。",
+        "scientificCritiqueZh": "面板中血浆游离浓度 30 nM、Kp,uu=0.2，脑间质估计为 6 nM，按 Ki=6 nM 占有率 50%。若以 CSF 的 24 nM 替代则为 80%。",
+        "crossFunctionalImpactZh": "拟合血浆浓度与占有率的关系，并独立评价镇静、耐受和药效，明确哪些参数仍不可识别。"
       },
       {
         "id": "OPT_B",
@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "cns_bbb_pet_ro",
-    "simulatorTitleZh": "CNS 血脑屏障 Kp,uu,brain vs 腰穿 CSF 偏差与人体 PET 受体占有率模拟器",
+    "simulatorTitleZh": "脑间质与 CSF 两种假设下的占有率估算",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 用预设值核对“3.8 倍”究竟指什么",
@@ -229,21 +229,17 @@
         "title": "血脑屏障自由药物分配比（Kp,uu,brain）与腰穿 CSF 误差倍率",
         "latex": "K_{p,uu,\\text{brain}} = \\frac{C_{u,\\text{brain,ECF}}}{C_{u,\\text{plasma}}} = \\frac{PS_{\\text{in}}}{PS_{\\text{out}} + CL_{\\text{efflux,P-gp/BCRP}} + CL_{\\text{bulk}}}, \\qquad \\text{Bias}_{\\text{CSF}} = \\frac{C_{\\text{CSF}}}{C_{u,\\text{brain,ECF}}}",
         "variablesZh": [
-          "C_{u,brain,ECF}：脑实质细胞外液中真正与靶受体结合的游离药物浓度",
-          "CL_{efflux,P-gp/BCRP}：脑毛细血管内皮（BBB）顶端 P-gp/BCRP 主动外排清除率，压低 Kp,uu,brain",
-          "Bias_{CSF}：腰穿脑脊液相对真实脑间质液的高估倍率（中等外排底物常达 3–5 倍）"
+          "Kp,uu 为稳态脑间质与血浆游离浓度比。各转运清除项单位一致且不能重复计入外排。"
         ],
-        "interpretationZh": "由于脉络丛（血-脑脊液屏障）与脑微血管（血脑屏障）上 P-gp 定位极性相反，中等外排底物会呈现「CSF 虚高、脑实质偏低」的结构性背离，必须借助人脑 PET 实测校准。"
+        "interpretationZh": "单次时点可能尚未平衡。腰穿 CSF、脑间质和脑组织匀浆不是可互换的采样基质。"
       },
       {
         "title": "人体 [11C]/[18F] PET 受体占有率（RO）Lassen 图像法与血浆游离浓度 Emax 耦合",
         "latex": "\\text{RO}(\\%) = \\left(1 - \\frac{BP_{\\text{ND}}^{\\text{post}}}{BP_{\\text{ND}}^{\\text{base}}}\\right) \\times 100\\% = \\frac{\\text{RO}_{\\max} \\cdot C_{u,\\text{plasma}}}{EC_{50,u,\\text{plasma}} + C_{u,\\text{plasma}}}, \\qquad EC_{50,u,\\text{plasma}} = \\frac{K_i}{K_{p,uu,\\text{brain}}}",
         "variablesZh": [
-          "BP_{ND}^{base}, BP_{ND}^{post}：给药前基线与给药后（峰/谷）经参考组织模型估算的非可置换结合势",
-          "EC_{50,u,plasma}：达到 50% 脑靶点占有率所需的血浆游离浓度，由靶点 Ki 与人脑真实 Kp,uu,brain 共同决定",
-          "RO_{max}：理论最大可置换受体占有率（通常接近 100%），用于划定 MAD 药理饱和封顶线"
+          "BP_ND 为非置换结合潜能参照下的特异结合指标。假设参照区和非特异结合稳定。"
         ],
-        "interpretationZh": "将实测 PET 占位直接回归至个体血浆游离浓度 Cu,plasma，即可在无需侵入性人脑微透析的前提下反演出人脑真实有效 EC50,u,plasma 与峰/谷时间窗，支撑 Phase 2 精准给药。"
+        "interpretationZh": "浓度模型是对 PET 读数的拟合。EC50 与 Ki 的换算依赖简单平衡、可逆竞争和体内亲和力等假设。"
       }
     ],
     "codeSnippets": [
@@ -251,12 +247,12 @@
         "language": "R (nlme/lme4)",
         "title": "FIH 精简 [11C]-PET 受体占有率 Emax 建模与 Kp,uu,brain 反演脚本",
         "code": "# FIH CNS PET Receptor Occupancy (RO) & Effective Human Kp,uu,brain Estimation\nset.seed(2026)\nKi_nM <- 5.0          # In vitro human receptor Ki (nM)\ntrue_kpuu <- 0.22     # True human brain Kp,uu,brain (P-gp substrate)\n\n# Simulated 14 healthy volunteers across 3 FIH dose tiers (peak & 24h trough scans)\ncu_plasma <- c(12, 18, 25, 32, 40, 52, 65, 78, 92, 110, 130, 155, 22, 48)\npred_ro   <- 100 * (cu_plasma * true_kpuu) / (Ki_nM + cu_plasma * true_kpuu)\nobs_ro    <- pmin(98, pmax(5, pred_ro + rnorm(length(cu_plasma), 0, 3.2)))\n\nfit <- nls(obs_ro ~ (100 * cu_plasma) / (EC50_u + cu_plasma), start = list(EC50_u = 20))\nec50_hat <- coef(fit)[['EC50_u']]\nkpuu_hat <- Ki_nM / ec50_hat\n\ncat(sprintf('Estimated Plasma EC50,u: %.2f nM\\n', ec50_hat))\ncat(sprintf('Inferred Human Kp,uu,brain: %.3f (vs naive CSF ratio 0.84)\\n', kpuu_hat))\ncat(sprintf('Required Cu,plasma for 70%% Trough RO: %.1f nM\\n', ec50_hat * (0.70 / 0.30)))\ncat(sprintf('Pharmacologic Saturation Cap (85%% RO): %.1f nM\\n', ec50_hat * (0.85 / 0.15)))",
-        "purposeZh": "基于 14 例 FIH 健康受试者峰/谷双扫 PET RO 与配对血浆游离浓度数据，拟合 Emax 模型反演人脑真实 Kp,uu,brain，并输出 70% 谷值起效浓度与 85% 饱和封顶浓度。"
+        "purposeZh": "面板使用假设分配系数，不从外排比 ER=3.8 推算。请分开报告浓度倍数与占有率百分点差。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "NEU-930 CNS FIH 脑靶点 PET RO vs 腰穿 CSF 外排偏差（Kp,uu=0.20）",
-      "targetHintZh": "量化 P-gp 外排 ER=3.8 下 CSF 替代法对脑内真实 PET 受体占有率的系统高估。",
+      "labelZh": "NEU-930 · 脑间质与 CSF 两种假设下的占有率估算",
+      "targetHintZh": "面板使用假设分配系数，不从外排比 ER=3.8 推算。请分开报告浓度倍数与占有率百分点差。",
       "params": {
         "unboundPlasmaConc_nM": 30,
         "kpUuBrain": 0.2,
@@ -266,25 +262,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "针对 6 周后即完成 28 天 GLP 毒理且存在 3.8 倍 CSF/脑实质暴露偏差的 NEU-930，定量药理成功主导采纳「传统 IND 集成式 FIH SAD/MAD + 方案预置精简 [11C]-PET 脑占位子研究（N=12–16，峰/谷双扫）」战略：既避免了倒退至微剂量探索性 IND 的时间损耗与外推局限，又彻底粉碎了腰穿 CSF 虚高假象，以实测 Cu,plasma–PET RO 曲线精准锁定 60%–80% 谷值治疗窗与健康人药理饱和封顶上限。",
+    "executiveSummaryZh": "面板中血浆游离浓度 30 nM、Kp,uu=0.2，脑间质估计为 6 nM，按 Ki=6 nM 占有率 50%。若以 CSF 的 24 nM 替代则为 80%。同一血浆暴露与 PET 曲线可由不同的脑分配和亲和力组合产生。仅在受体平衡、亲和力可移植及无明显时滞等条件下才能由 EC50 反推分配系数。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：在 Pre-IND 会议包明确「传统 IND + 嵌入式自适应 PET RO」门控逻辑",
-        "detailZh": "向 FDA 神经审评部提交 NHP 微透析 vs CSF 3.8 倍背离数据与 LeiCNS-PK PBPK 预测，说明为何在 SAD 前 3 个队列确认人体血浆线性 PK 后，立即基于实测 Cu,plasma 启动预设 PET 占位臂，并明确以「85% 脑占位或 NOAEL 暴露先到者」作为 MAD 封顶红线。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "检查示踪剂特异性、参考区、非特异结合与重复测量误差。",
         "deliverable": "Pre-IND Briefing Book & Integrated FIH Protocol (SAD/MAD + Adaptive PET Arm)"
       },
       {
-        "stepTitle": "第二步：采用 D-Optimal 3 暴露档位 × 峰/谷双扫精简 PET 试验设计",
-        "detailZh": "仅入组 12–16 例健康受试者（覆盖预测 30%、65%、85% 三个占位梯度），每位受试者完成「基线 + 给药后 Tmax + 给药后 24 小时谷值」三次 [11C]-PET 扫描，同步密集采血测定游离血浆浓度，直接识别是否存在脑内滞后（k_off 慢解离或缓慢透膜）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "配对峰谷 PET 与血浆游离浓度，核对 CSF 采样时间和可能的分布时滞。",
         "deliverable": "PET Imaging Charter & Population Cu,plasma–RO Indirect-Response Model"
       },
       {
-        "stepTitle": "第三步：用人脑实测 EC50,u,plasma 反推 Phase 2 剂量并决定备选分子取舍",
-        "detailZh": "若 NEU-930 实测人脑 Kp,uu,brain 确认为 ~0.22 且在安全暴露窗内可稳态维持 70%–80% 谷值 RO，即锁定最优 QD/BID 方案直推 Phase 2；若人脑外排远重于猴（Kp,uu < 0.08 导致治疗窗倒挂），则果断在 I 期止损并无缝切换至低外排备选分子 NEU-931。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "拟合血浆浓度与占有率的关系，并独立评价镇静、耐受和药效，明确哪些参数仍不可识别。",
         "deliverable": "EOP1 Target Engagement & Phase 2 Dose Selection Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 神经病学与精神病学审评部（CDER ON/DP）对 CNS 新药的「中枢靶点结合证据（Target Engagement）」要求日趋严格：只要申办方在 Pre-IND 阶段坦诚呈现临床前 P-gp 外排与 CSF 偏离数据，并把精简 PET 占位设计与基于药理饱和的健康人停药规则写进集成式 FIH 主方案，FDA 不仅会迅速放行 IND，还会在 EOP1 大幅减少对 Phase 2 剂量跨度设置的额外质询。",
+    "fdaNegotiationDynamicsZh": "CSF 偏差的方向依赖药物及采样部位，不能一概认为高估。PET 测得占有率也不能单独确证疗效窗，需合并药效和安全数据。",
     "relatedPrecedentIds": [
       "P52-BIA102474-FIH-NONLINEAR",
       "P07-LECANEMAB"
@@ -323,7 +319,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND CNS FIH Target Engagement & Adaptive PET Occupancy Protocol Charter",
       "templateType": "Pre-IND Briefing & FIH Protocol Memo",
-      "contentEn": "MEMORANDUM — NEU-930 PRE-IND / FIH CNS TARGET ENGAGEMENT STRATEGY\n\n1. Scientific Rationale: Preclinical MDCK-MDR1 (ER = 3.8) and NHP microdialysis confirm true brain Kp,uu,brain = 0.22 vs lumbar CSF/Cu,plasma = 0.84 (3.8-fold CSF overestimation). Lumbar LP CSF alone is disqualified as a primary dose-selection surrogate.\n2. Regulatory Pathway Selection: Proceed directly to Traditional IND (28-day GLP tox complete in 6 weeks) rather than Exploratory IND microdosing, which cannot generate cold-drug occupancy displacement curves.\n3. Integrated FIH Design:\n   - Part A (SAD, N=6 active + 2 PBO/cohort, sentinel dosing): Establish human PK linearity, fu,plasma, and tolerability.\n   - Part B (Adaptive [11C]-PET RO Sub-Study, N=12–16 across 3 plasma exposure tiers): Baseline, Tmax, and 24h trough scans with paired unbound plasma PK to estimate human EC50,u,plasma and test for indirect PK/RO hysteresis.\n   - Part C (MAD): Guided by Part B PET RO model; escalation capped at either predicted 85%–90% peak brain RO (pharmacologic saturation) or GLP NOAEL exposure cap, whichever occurs first.\n4. Decision Gate: Advance NEU-930 to Phase 2 only if steady-state trough brain RO >= 60%–70% is achieved with >= 3-fold safety margin below CNS tolerability ceiling.",
+      "contentEn": "NEU-930 · Brain occupancy assessment\n\nAt 30 nM unbound plasma concentration the panel predicts 6 nM in brain interstitial fluid and 24 nM in CSF. At Ki of 6 nM, the corresponding occupancies are 50% and 80%.\n\nCheck tracer specificity, scan timing and reference region assumptions. The plasma exposure curve alone cannot separate binding affinity from brain partitioning.",
       "usageNotesZh": "在 Pre-IND 内部治理决策会与 FDA 神经审评部 Pre-IND 沟通包中直接套用，作为锁死集成式 FIH + 自适应 PET 占位架构的核心技术背书。"
     }
   },
@@ -611,7 +607,8 @@
       "publisher": "The AAPS Journal",
       "year": 2017,
       "identifier": "PMID 28281195",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28281195/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28281195/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C93-4",
@@ -621,6 +618,26 @@
       "year": 2006,
       "identifier": "FDA Exploratory IND",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies"
+    },
+    {
+      "id": "CIT-C93-5",
+      "title": "Kerbrat A, Ferré JC, Fillatre P, et al. Acute Neurologic Disorder from an Inhibitor of Fatty Acid Amide Hydrolase. N Engl J Med. 2016;375(18):1717-1725",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "N Engl J Med",
+      "year": 2016,
+      "identifier": "PMID 27806235",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27806235/",
+      "note": "报道 FAAH 抑制剂试验中的神经系统事件。不能将个案的机制或剂量直接外推至本情景。"
+    },
+    {
+      "id": "CIT-C93-6",
+      "title": "van Gerven J, Bonelli M. Commentary on the EMA Guideline on strategies to identify and mitigate risks for first-in-human and early clinical trials with investigational medicinal products. Br J Clin Pharmacol. 2018;84(7):1401-1409",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Br J Clin Pharmacol",
+      "year": 2018,
+      "identifier": "PMID 29451320",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29451320/",
+      "note": "本文是 van Gerven 与 Bonelli 发表的指南评论。EMA 修订版原文须另查。"
     }
   ],
   "verificationStatus": "VERIFIED",

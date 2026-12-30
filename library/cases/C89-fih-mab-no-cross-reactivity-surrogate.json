@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "单抗种属交叉反应缺失（ICH S6(R1)）Pre-IND 困局：鼠源替代抗体（Surrogate mAb）+ 人源化敲入鼠 + 体外 MABEL 申报 IND",
   "titleEn": "Lack of Species Cross-Reactivity (ICH S6(R1)) Pre-IND Dilemma: Murine Surrogate mAb, Human Knock-In Mice, and In Vitro MABEL IND Strategy",
-  "subtitleZh": "靶向人源特异表位（如人 IL-4Rα / 独特免疫检查点）的自免单抗竟与大鼠、小鼠、比格犬、甚至食蟹猴和恒河猴全部零结合（KD > 10 μM）！临床前毒理部门慌忙提议硬做食蟹猴 4 周毒理凑数，殊不知 ICH S6(R1) 明确严禁在无药理相关种属开展无意义毒理且 FDA 绝不认可无靶点结合的「假高 NOAEL」——如何组合「鼠源替代抗体 / 人靶点敲入鼠（hKI）+ 人源原代细胞 MABEL + 高级体外安全药理」合法通关 IND？",
+  "subtitleZh": "论证物种药理相关性，比较人源化敲入鼠、同源替代分子和人源功能资料，区分危害识别与定量外推。敲入模型需核查组织表达、功能反应和 ADA 对持续暴露的影响。替代分子帮助识别通路风险，其毒代数据不能直接充当原抗体的安全窗。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Pre-IND / FIH"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的人源特异表位自免拮抗单抗 XCR-890 无交叉反应种属 Pre-IND 申报策略为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 ICH S6(R1) 生物药临床前安全评价法定原则、跨种属缺失替代策略权威文献（Bussiere et al., Int J Toxicol 2009, PMID 19546261；Chapman et al., Nat Rev Drug Discov 2007, PMID 17268483；Brennan & Kiessling, Toxicol In Vitro 2017, PMID 28263892）及 Dupilumab（无常规种属交叉反应、凭鼠源替代抗体获批）真实先例均为已验证文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。比较面板给出的算术换算与真实物种证据。敏化比只是示例，不代表非结合物种有可用的亲和力数据。",
   "learningObjectivesZh": [
-    "全面掌握 ICH S6(R1) 对「药理学相关种属（Pharmacologically Relevant Species）」的法定定义，理解为何在无靶点结合的食蟹猴身上硬做 GLP 毒理不仅无法评估靶点介导毒性（On-Target Toxicity），反而违背 3R 原则与监管审查逻辑。",
-    "学会在无常规相关动物种属时科学组合三大替代工具：人靶点敲入转基因鼠（hKI Mouse，可直接测试临床候选分子本身）、同源鼠源替代抗体（Surrogate mAb，用于危害识别 Hazard Identification 而非定量推算安全系数）以及全套人源体外功能/安全实验。",
-    "精通在无传统动物 NOAEL 可依赖时，如何完全基于人源原代细胞体外药效/受体占有率（MABEL / PAD）叠加典型人 IgG1 群体 PK 先验（CL ≈ 0.20–0.25 L/d、V1 ≈ 3.0 L）精确推算 FIH 起始剂量并说服 FDA 放行 IND。"
+    "记录人和动物的结合与功能结果，论证替代模型表达部位和下游通路的一致性。",
+    "区分敲入鼠对原抗体的直接证据与替代分子的机制证据，记录 ADA 影响。",
+    "按人源功能资料及 PK 预测比较风险情景，不把非结合猴或替代抗体的剂量当作有效安全上限。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Tue 8:50 AM EST • Pre-IND Meeting Request Due in 14 Days",
     "urgencyTag": "ICH S6(R1) Pivot",
     "bodyEn": "Team,\n\nBad news from Discovery Biologics: our lead candidate XCR-890 (human IgG1 antagonist mAb against a novel human Th2/innate cytokine receptor epitope, human KD = 0.25 nM) shows ZERO measurable binding to mouse, rat, rabbit, dog, cynomolgus monkey, or rhesus monkey orthologs (SPR KD > 10,000 nM; human vs cyno sequence identity in the binding loop is only 58%).\n\nOur executive sponsor is panicking and asked two conflicting questions:\n1. Can we still run a standard 4-week GLP toxicity study in cynomolgus monkeys at 100 mg/kg 'just to satisfy FDA's IND tox checkbox' and derive our FIH starting dose from the 100 mg/kg cyno NOAEL?\n2. Alternatively, we already have a well-characterized murine surrogate mAb (mXCR-890, KD = 0.4 nM to mouse target) AND a commercial human-target knock-in (hKI) mouse colony (usable in 10 weeks). If we use the hKI mouse + surrogate mAb + human primary cell MABEL, how on earth do we justify our FIH starting dose and human PK prediction to FDA without any NHP toxicity or NHP TMDD data?\n\nWe need an ICH S6(R1)-compliant Pre-IND strategy memo ready before Friday's Executive Governance meeting!",
-    "walkthroughZh": "距离 Pre-IND 会议申请仅剩 14 天，研发团队遭遇大分子开发最棘手的「物种孤岛困局」：临床候选单抗 XCR-890 对人靶受体亲和力高达 0.25 nM，却因为结合表位所在环区人/猴序列同源性仅 58%，导致其对小鼠、大鼠、犬、食蟹猴乃至恒河猴全部零结合（KD > 10 μM）！管理层惊慌失措地抛来两个灵魂拷问：一是能否硬着头皮给食蟹猴打 100 mg/kg 凑一份 GLP 毒理报告并拿 100 mg/kg NOAEL 推 FIH 起始剂量？二是在缺乏食蟹猴毒理与猴 TMDD 数据的前提下，如何巧用「人靶点敲入鼠（hKI）+ 同源鼠源替代抗体 + 人源体外 MABEL 与典型人 IgG PK 先验」合法推导出令 FDA 拍手叫好的 FIH 起点与爬坡边界？",
+    "walkthroughZh": "读信时先核对以下问题。记录人和动物的结合与功能结果，论证替代模型表达部位和下游通路的一致性。区分敲入鼠对原抗体的直接证据与替代分子的机制证据，记录 ADA 影响。",
     "assetProfile": [
       {
         "label": "Candidate & Target",
@@ -109,12 +109,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：按 ICH S6(R1) 放弃非结合食蟹猴毒理，以 hKI 鼠直接评价 XCR-890 4 周 GLP 毒理（辅以替代抗体做长期危害识别与人 TCR/CRA），借人全血 MABEL 与人 IgG1 先验 PK 定标起点并以 hKI 暴露帽封顶",
-        "summaryZh": "教科书级 ICH S6(R1) 合规组合拳：hKI 鼠直测临床分子靶点毒理、替代抗体辅助定性危害识别、人源体外 MABEL 主导起始剂量、典型人 IgG1 先验 PK 与 hKI 暴露帽护航全流程。",
+        "label": "方案 A：论证物种药理相关性，比较人源化敲入鼠、同源替代分子和人源功能资料，区分危害识别与定量外推",
+        "summaryZh": "敲入模型需核查组织表达、功能反应和 ADA 对持续暴露的影响。替代分子帮助识别通路风险，其毒代数据不能直接充当原抗体的安全窗。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 ICH S6(R1) 第 2.1/2.2 节、FDA 2005 FIH 及 EMA 2017 指南，完全遵循 Dupilumab 等无交叉反应重磅单抗的 FDA 核准先例，Pre-IND 极易一次获书面背书。",
-        "scientificCritiqueZh": "hKI 鼠直接测试临床批次 XCR-890 兼顾靶点与分子本身安全（同步严控鼠抗人 ADA），人源原代细胞 MABEL 规避跨种属外推失真，人 IgG1 典型中央容积 V1 ≈ 3.0 L 具有极低跨分子变异（CV < 25%），确保首剂 Cmax 精准可控。",
-        "crossFunctionalImpactZh": "既省去耗时耗钱且违背 3R 原则的无效食蟹猴毒理，又在 10–14 周内建立起最硬核的科学监管防御阵线，全团队高效对齐！"
+        "regulatoryRiskZh": "ICH S6(R1) 允许在缺乏相关物种时讨论替代策略。模型选择仍需验证，不能把敲入鼠剂量直接折成人体上限或默认有固定研究时长。",
+        "scientificCritiqueZh": "猴无有效结合时，即使输入 100 mg/kg 后仍可得到数值，也缺乏靶点介导毒性的外推依据。无可测结合时不应把 25 倍当成实测亲和力比。",
+        "crossFunctionalImpactZh": "按人源功能资料及 PK 预测比较风险情景，不把非结合猴或替代抗体的剂量当作有效安全上限。"
       },
       {
         "id": "OPT_B",
@@ -147,7 +147,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "fih_starting_dose_translator",
-    "simulatorTitleZh": "无交叉反应单抗 MABEL 主导 FIH 起始剂量三角互证引擎",
+    "simulatorTitleZh": "无交叉反应时的换算局限",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 没有靶点交叉结合时，换算会停止吗？",
@@ -240,24 +240,20 @@
     ],
     "formulas": [
       {
-        "title": "无常规相关动物时基于人源体外 MABEL / PAD 与先验人 IgG1 容积的 FIH 起始剂量定标",
-        "latex": "D_{\\text{FIH,MABEL}} = C_{\\text{IC20,human}} \\cdot V_{1,\\text{prior}} \\cdot \\frac{1}{\\text{SF}_{\\text{assay}}}, \\qquad C_{\\text{pred}}(t) = \\frac{D}{V_1} e^{-\\alpha t} + \\dots, \\quad V_{1,\\text{prior}} \\approx 3.0\\;\\text{L}\\;(\\text{CV } 20\\%)",
+        "title": "人源体外效应浓度的瞬时混合情景",
+        "latex": "D_{mg}=10^{-3}C_{nM}MW_{kDa}V_{1,L}/SF",
         "variablesZh": [
-          "C_{\\text{IC20,human}}：人源原代全血功能试验（如 STAT6 磷酸化抑制）测得的 20% 药理效应浓度（0.15 nM ≈ 0.023 μg/mL；对 Fc 沉默纯拮抗剂可结合 IC20–IC50 综合评估 PAD）",
-          "V_{1,\\text{prior}}：大样本已上市人源 IgG1 单抗荟萃先验中央血浆容积（典型成人 3.0–3.2 L，无需猴 PK 即可高度可靠预测首剂 Cmax）",
-          "\\text{SF}_{\\text{assay}}：体外-体内转化校正安全系数（通常 1–3 倍，反映供体变异与非特异性蛋白结合）"
+          "1 nM × 1 kDa = 1 µg/L。SF 是需另行论证的安全系数。"
         ],
-        "interpretationZh": "即便完全没有食蟹猴 PK 数据，大分子 IgG1 在人体内的初始中央血浆分布容积高度守恒于 ~43 mL/kg（~3.0 L），因此仅凭人源原代细胞 IC20/IC50 即可极高精度地将首剂人体 Cmax 锚定在 MABEL/PAD 区间，彻底消除对猴 NOAEL 的路径依赖！"
+        "interpretationZh": "R 例用 0.15 nM、150 kDa、3.1 L 和 SF=1 得 0.06975 mg。面板另用 24 小时清除体积，两种量不可直接互代。"
       },
       {
-        "title": "无猴 NOAEL 情形下由 hKI 鼠暴露与人类靶点饱和窗共同界定的 FIH 暴露封顶（Exposure Cap）",
-        "latex": "\\text{AUC}_{\\text{cap,human}} = \\min\\left(\\frac{\\text{AUC}_{\\text{NOAEL,hKI}}}{\\text{SF}_{\\text{hKI}}},\\; \\text{AUC}_{\\text{target,10}\\times\\text{IC90}}\\right)",
+        "title": "跨物种暴露比较的必要条件",
+        "latex": "R_{AUC}=AUC_{hKI}/AUC_{human}",
         "variablesZh": [
-          "\\text{AUC}_{\\text{NOAEL,hKI}}：在人靶点敲入鼠（hKI）4 周 GLP 毒理（剔除 ADA 失暴露动物后）实测的临床候选分子 XCR-890 稳态暴露上限",
-          "\\text{SF}_{\\text{hKI}}：基于 hKI 转基因模型靶点表达与信号通路保真度设定的安全边际（通常 3–10 倍）",
-          "\\text{AUC}_{\\text{target,10}\\times\\text{IC90}}：覆盖 95%–99% 人类全血靶点抑制且含人群变异冗余的最大临床有意义暴露上限"
+          "同一分析物、时间窗和生物基质下才可作暴露比较。"
         ],
-        "interpretationZh": "解决了临床 VP 最担心的「没有猴 NOAEL 如何设最高爬坡封顶」难题：一方面以 hKI 鼠直接分子暴露守住毒理上限，另一方面以 10× 人类 IC90 守住药理合理上限，杜绝无休止过量爬坡！"
+        "interpretationZh": "敲入模型的功能相关性、抗药抗体和暴露完整性需独立验证，不能只取两个情景值的较小值确定临床上限。"
       }
     ],
     "codeSnippets": [
@@ -265,12 +261,12 @@
         "language": "R (nlme/lme4)",
         "title": "无交叉反应单抗先验人 IgG1 PK 与 MABEL/PAD 起始剂量至饱和封顶模拟（R）",
         "code": "# Lack of Cross-Reactivity mAb (XCR-890) FIH Projection using Human IgG1 Priors\n# Linear 2-comp typical human IgG1 priors (Dirks & Meibohm / Dong 2011)\n\nv1_L <- 3.1        # Central volume (L)\nv2_L <- 2.7        # Peripheral volume (L)\ncl_Ld <- 0.23      # Typical linear IgG1 CL (L/day)\nq_Ld <- 0.65       # Intercompartmental CL (L/day)\nmw_kDa <- 150\n\n# Human primary whole-blood functional potency (STAT6 inhibition)\nic20_ugmL <- 0.15 * mw_kDa / 1000  # 0.0225 ug/mL\nic50_ugmL <- 0.80 * mw_kDa / 1000  # 0.120 ug/mL\nic90_ugmL <- 6.50 * mw_kDa / 1000  # 0.975 ug/mL\n\n# 1. Starting dose anchors (MABEL IC20 vs PAD IC50 for Fc-silenced antagonist)\ndose_mabel_ic20_mg <- ic20_ugmL * v1_L   # ~0.07 mg\ndose_pad_ic50_mg   <- ic50_ugmL * v1_L   # ~0.37 mg\n\n# 2. Simulate 28-day trough coverage across proposed FIH SAD cohorts\n# Using analytical 2-comp macro-constants\nk10 <- cl_Ld / v1_L; k12 <- q_Ld / v1_L; k21 <- q_Ld / v2_L\nb_sum <- k10 + k12 + k21\nb_prod <- k10 * k21\nalpha <- 0.5 * (b_sum + sqrt(b_sum^2 - 4 * b_prod))\nbeta  <- 0.5 * (b_sum - sqrt(b_sum^2 - 4 * b_prod))\nA_frac <- (alpha - k21) / (alpha - beta)\nB_frac <- (k21 - beta)  / (alpha - beta)\n\nconc_2c <- function(dose_mg, day) {\n  (dose_mg / v1_L) * (A_frac * exp(-alpha * day) + B_frac * exp(-beta * day))\n}\n\ncohorts_mg <- c(0.3, 1.5, 10, 50, 150, 450)\nres <- data.frame(\n  Dose_mg = cohorts_mg,\n  Cmax_ugmL = round(cohorts_mg / v1_L, 3),\n  Day28_Ctrough_ugmL = round(conc_2c(cohorts_mg, 28), 3),\n  Peak_Inhib_pct = round(100 * (cohorts_mg / v1_L) / (ic50_ugmL + cohorts_mg / v1_L), 1),\n  D28_Target_Inhib_pct = round(100 * conc_2c(cohorts_mg, 28) / (ic50_ugmL + conc_2c(cohorts_mg, 28)), 1)\n)\nprint(res)\ncat('MABEL IC20:', round(dose_mabel_ic20_mg, 3), 'mg | PAD IC50:', round(dose_pad_ic50_mg, 2), 'mg\\n')",
-        "purposeZh": "在完全没有食蟹猴 PK 数据时，利用大样本人 IgG1 二房室先验参数精确推演 XCR-890 从 MABEL/PAD 起点（0.3 mg）到 450 mg 饱和平台的峰值与第 28 天谷值靶点抑制曲线。"
+        "purposeZh": "比较面板给出的算术换算与真实物种证据。敏化比只是示例，不代表非结合物种有可用的亲和力数据。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "XCR-890 无种属交叉反应（ICH S6(R1)）纯人源药理 MABEL 定标",
-      "targetHintZh": "在假设动物缺乏靶点结合时，辨别仍能计算的数字和缺乏依据的种属外推。敏化比只作情景输入。",
+      "labelZh": "XCR-890 · 无交叉反应时的换算局限",
+      "targetHintZh": "比较面板给出的算术换算与真实物种证据。敏化比只是示例，不代表非结合物种有可用的亲和力数据。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",
@@ -284,25 +280,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "项目组果断采纳 ICH S6(R1) 合规替代路线并在 Pre-IND 会议一次获得 FDA 书面背书：放弃毫无药理意义的非结合食蟹猴毒理，以人靶点敲入鼠（hKI）4 周 GLP 毒理直接评价临床分子 XCR-890 的靶点及脱靶安全（配合高频负荷给药与 ADA 监测保住全程暴露），辅以鼠源替代抗体 mXCR-890 开展定性长期危害识别及人源全血 CRA/组织交叉反应（TCR）清查；起始剂量则精准锚定于人源全血 STAT6 抑制 MABEL/PAD（0.3 mg IV，配合 Fc 沉默安全属性与哨兵观察），爬坡上限由 hKI 鼠实测暴露帽与 10× 人 IC90 双重锁死，顺利实现零暂停 IND 放行！",
+    "executiveSummaryZh": "猴无有效结合时，即使输入 100 mg/kg 后仍可得到数值，也缺乏靶点介导毒性的外推依据。无可测结合时不应把 25 倍当成实测亲和力比。敲入模型需核查组织表达、功能反应和 ADA 对持续暴露的影响。替代分子帮助识别通路风险，其毒代数据不能直接充当原抗体的安全窗。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：递交 ICH S6(R1) 种属相关性论证与 Pre-IND 替代策略书面确认",
-        "detailZh": "向 FDA 呈递完整多物种 SPR 零结合数据、靶点表位序列比对（58% 同源性）及 hKI 小鼠表达验证报告，正式请求确认无需开展食蟹猴毒理，改由「hKI 小鼠直接 GLP 毒理 + 鼠源替代抗体定性危害识别 + 人源体外安全包」支持 IND。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "记录人和动物的结合与功能结果，论证替代模型表达部位和下游通路的一致性。",
         "deliverable": "Pre-IND Species Relevance & ICH S6(R1) Alternative Package Briefing Book"
       },
       {
-        "stepTitle": "第二步：hKI 小鼠抗 ADA 暴露保底设计与人源体外全套安全/MABEL 定标",
-        "detailZh": "在 hKI 鼠 4 周毒理中设置每周两次高剂量负荷（并监测游离 XCR-890 与鼠抗人 ADA），剔除 ADA 失暴露个体准确确立真实 hKI NOAEL 暴露；同步完成多供体人源全血 STAT6 抑制、CRA（阴性）与 37 种人正常组织交叉反应（TCR 阴性）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "区分敲入鼠对原抗体的直接证据与替代分子的机制证据，记录 ADA 影响。",
         "deliverable": "hKI Mouse 4-Week GLP Tox/TK Report & Human Primary Cell MABEL Report"
       },
       {
-        "stepTitle": "第三步：人 IgG1 先验 PK 驱动 FIH 方案（0.3 mg 起点 → 实时 PK 校正 → 450 mg 饱和上限）",
-        "detailZh": "以人 IgG1 群体先验（V1 = 3.1 L、CL = 0.23 L/d，并纳入潜在人体未知 TMDD 的 3 倍快清除敏感性区间）设计 0.3 → 1.5 → 10 → 50 → 150 → 450 mg 阶梯，强制 1+1 哨兵观察并自首队列起采集密集 PK 与全血 ex vivo STAT6 抑制实时校正人体模型。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "按人源功能资料及 PK 预测比较风险情景，不把非结合猴或替代抗体的剂量当作有效安全上限。",
         "deliverable": "IND Module 2.7.2 Human PK/MABEL Projection & FIH Protocol v1.0"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA CDER 与 CBER 对 ICH S6(R1) 种属相关性把握极为纯熟（如 Dupilumab 等重磅案例已有清晰先例）：只要申办方用严谨的序列比对与 SPR/细胞结合数据证明食蟹猴确实零结合，FDA 不仅不会强求做无意义猴毒理，反而严厉批评盲目做猴毒理凑数的行为；FDA 审评焦点会集中在三点——hKI 小鼠靶点组织分布是否忠实模拟人类、4 周毒理中是否妥善处理了鼠抗人 ADA 导致的失暴露，以及 FIH 起始剂量是否严格锚定于人源体外 MABEL/PAD。",
+    "fdaNegotiationDynamicsZh": "ICH S6(R1) 允许在缺乏相关物种时讨论替代策略。模型选择仍需验证，不能把敲入鼠剂量直接折成人体上限或默认有固定研究时长。",
     "relatedPrecedentIds": [
       "P51-TGN1412-MABEL-FIH",
       "P09-DUPILUMAB-PEDIATRIC"
@@ -340,7 +336,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND ICH S6(R1) Non-Cross-Reactive mAb Nonclinical & MABEL FIH Strategy Summary",
       "templateType": "FDA Pre-IND Meeting Question & Position",
-      "contentEn": "PRE-IND QUESTION 1 (NONCLINICAL / CLINICAL PHARMACOLOGY ALIGNMENT)\n\nQuestion: Given the confirmed absence of XCR-890 binding to mouse, rat, dog, cynomolgus, and rhesus orthologs (SPR KD > 10 uM), does the Agency agree that: (a) a 4-week GLP toxicity study in human-target knock-in (hKI) mice using clinical candidate XCR-890, supplemented by human TCR/CRA and a murine surrogate mAb for chronic hazard identification, satisfies ICH S6(R1) to support IND opening; and (b) deriving the FIH starting dose (0.3 mg IV) from human primary whole-blood STAT6 inhibition MABEL/PAD combined with human IgG1 PK priors and sentinel dosing is acceptable?\n\nSponsor Position:\n1. Per ICH S6(R1), toxicity testing in non-binding NHPs provides no assessment of target-mediated toxicity and is avoided.\n2. hKI mouse 4-week GLP study incorporates intensive TK and mouse-anti-human ADA monitoring to confirm sustained free XCR-890 exposure.\n3. FIH starting dose (0.3 mg IV) targets predicted human Cmax ~0.10 ug/mL (near human whole-blood IC50 = 0.12 ug/mL for this Fc-silenced pure antagonist; CRA negative up to 300 ug/mL), with 1+1 sentinel dosing and escalation capped at the lower of hKI NOAEL exposure margin or 10x human IC90 (450 mg).",
+      "contentEn": "XCR-890 · Species relevance assessment\n\nNo target binding was measurable in the conventional species. A finite sensitivity ratio cannot be inferred from an unmeasurable affinity.\n\nDocument target expression, functional responses and drug exposure in the knock-in model. Use the surrogate molecule for mechanism-related hazard identification and distinguish that evidence from direct testing of the candidate.",
       "usageNotesZh": "直接用于 FDA Pre-IND 会议简报核心问题 1，帮助项目组在投入 GLP 经费前一次性锁定监管对无猴毒理路径的书面认可。"
     }
   },

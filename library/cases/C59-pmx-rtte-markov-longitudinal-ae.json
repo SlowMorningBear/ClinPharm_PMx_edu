@@ -29,7 +29,7 @@
     "Model-Informed Dose Selection"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例的核心定量监管先例严格锚定已验证真实事件——Hemlibra（emicizumab-kxwh, BLA 761083，Yoneyama et al., Clin Pharmacokinet 2018, PMID 29214439）利用 I/II 期 18 例患者的 PopPK-RTTE 出血风险模型直接免除传统 II 期剂量探索并锁定 QW/Q2W/Q4W 三种 III 期方案；马尔可夫离散毒性状态建模基于 Schindler & Karlsson (AAPS J 2017, PMID 28634883) 与 Hénin et al. (CPT 2009, PMID 19078948) 经典文献；Act 1 的公司内部立项邮件为教学还原情景。",
+  "scenarioDisclaimerZh": "本案借鉴 Hemlibra 的公开资料。团队邮件、个体轨迹和决策情景为教学推演，不能作为监管原话或用药依据。",
   "learningObjectivesZh": [
     "掌握重复事件风险模型（RTTE：带个体脆弱度 η_i 的非齐次泊松/Weibull 风险函数 h_i(t)）如何从极小罕见病 I/II 期队列（N=18）中压榨出全部纵向事件时间戳信息，直接取代耗时 2 年的传统 II 期剂量探索。",
     "学会区分静态“任意时刻最高级别毒性 Logistic 回归”与动态“一阶/最小连续时间马尔可夫模型（mCTMM）”，理解为何前者完全无法预测多周期剂量下调或 1 周给药假期（Drug Holiday）后的毒性恢复轨迹。",
@@ -121,7 +121,7 @@
       {
         "id": "OPT_C",
         "label": "方案 C：构建带个体脆弱度的 PopPK-RTTE 瞬时出血模型，设计 4 周负荷速达平台并验证 QW/Q2W/Q4W 谷浓越过 EC90，同步用 mCTMM 建模纵向分级 AE",
-        "summaryZh": "复刻 Hemlibra (BLA 761083) 黄金范式：用 18 例完整纵向出血时间戳拟合非齐次 RTTE 风险函数 h_i(t) = h0·exp(η_i)·(1 − Emax·C(t)/(EC50+C(t)))，经 Kaplan-Meier VPC 核验后，设计前 4 周负荷剂速达 ~45 μg/mL 稳态平台，定量证明 QW (1.5)、Q2W (3.0) 与 Q4W (6.0 mg/kg) 的谷浓与全年预期出血率（ABR <1.5）全线达标，直接获 FDA 认可跳级启动 III 期；同时对分级毒性采用最小连续时间马尔可夫模型（mCTMM）精确预测减量恢复概率。",
+        "summaryZh": "复刻 Hemlibra (BLA 761083) 黄金范式：用 18 例完整纵向出血时间戳拟合非齐次 RTTE 风险函数 h_i(t) = h0·exp(η_i)·(1 − Emax·C(t)/(EC50+C(t)))，经 Kaplan-Meier VPC 核验后，设计前 4 周负荷剂速达 ~45 μg/mL 稳态平台，比较 QW (1.5)、Q2W (3.0) 与 Q4W (6.0 mg/kg) 的谷浓和预期出血率，评估能否支持进入 III 期；同时对分级毒性采用最小连续时间马尔可夫模型（mCTMM）精确预测减量恢复概率。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "100% 契合 FDA 罕见病 MIDD 标杆先例（Hemlibra, BLA 761083）与 ICH M15 高可信度建模要求，获得 EOP1 跳级与多方案绿灯。",
         "scientificCritiqueZh": "RTTE 模型在连续时间上逐小时积分风险 Λ_i(t) = ∫h_i(u)du，精准捕捉 Q4W 末周谷浓对应的瞬时突破概率，同时负荷剂量彻底封死前 4 周爬坡空窗；mCTMM 仅需极少参数即可精确刻画 Grade 0↔1↔2↔3 状态转移与停药假期恢复动态。",
@@ -317,7 +317,7 @@
     "workplaceTemplate": {
       "title": "FDA EOP1 MIDD Briefing — Skipping Phase 2 via PopPK-RTTE Bleeding Hazard Modeling",
       "templateType": "FDA EOP1 MIDD Request",
-      "contentEn": "MIDD PROPOSAL: MODEL-INFORMED PHASE 3 DOSE SELECTION (QW / Q2W / Q4W) WITHOUT CONVENTIONAL PHASE 2\n\n1. MODELING BASIS (N = 18 PHASE 1/2 LONGITUDINAL DATA):\n   - PopPK (1-cmt SC absorption, t1/2 = 28 d) linked to a Repeated Time-to-Event (RTTE) bleeding hazard model with log-normal individual Frailty (ω_Frailty = 92%) and inhibitory Emax drug effect (Emax = 92%, EC50 = 1.5 µg/mL).\n   - Multi-event Kaplan-Meier VPC (1st, 2nd, 3rd bleed curves) and bleed-count distribution VPC confirmed unbiased predictive performance across all 3 cohorts.\n\n2. PHASE 3 REGIMEN JUSTIFICATION (HEMLIBRA BLA 761083 PRECEDENT):\n   - Loading: 3.0 mg/kg SC QW × 4 weeks rapidly achieves steady-state protective plateau (>45 µg/mL by Week 5).\n   - Maintenance Simulation (N = 1,000 virtual patients): 1.5 mg/kg QW, 3.0 mg/kg Q2W, and 6.0 mg/kg Q4W maintain steady-state Ctrough ≥ 35 µg/mL (>20× EC50), achieving median ABR < 1.2 and >65% zero-bleed rate over 24 weeks.",
+      "contentEn": "MIDD PROPOSAL: MODEL-INFORMED PHASE 3 DOSE SELECTION (QW / Q2W / Q4W) WITHOUT CONVENTIONAL PHASE 2\n\n1. MODELING BASIS (N = 18 PHASE 1/2 LONGITUDINAL DATA):\n   - PopPK (1-cmt SC absorption, t1/2 = 28 d) linked to a Repeated Time-to-Event (RTTE) bleeding hazard model with log-normal individual Frailty (ω_Frailty = 92%) and inhibitory Emax drug effect (Emax = 92%, EC50 = 1.5 µg/mL).\n   - Multi-event Kaplan-Meier VPC (1st, 2nd, 3rd bleed curves) and bleed-count distribution VPC assessed model fit across the three cohorts. Report uncertainty in recurrent-event predictions.\n\n2. PHASE 3 REGIMEN JUSTIFICATION (HEMLIBRA BLA 761083 PRECEDENT):\n   - Loading: 3.0 mg/kg SC QW × 4 weeks rapidly achieves steady-state protective plateau (>45 µg/mL by Week 5).\n   - Maintenance Simulation (N = 1,000 virtual patients): Compare 1.5 mg/kg QW, 3.0 mg/kg Q2W and 6.0 mg/kg Q4W. At a constant 35 µg/mL, Emax 0.92 and EC50 1.5 µg/mL imply a residual hazard fraction of 0.118. For a baseline of 15.2 bleeds/year and zero log-frailty, that gives about 1.79 expected bleeds/year. Integrate over individual trajectories and simulate counts before assessing annualized bleeding and zero-bleed targets.",
       "usageNotesZh": "可直接用于罕见病（血友病、HAE、PNH、神经发作性疾病）向 FDA 申请免除传统 II 期剂量探索的 EOP1 MIDD 沟通包。"
     }
   },

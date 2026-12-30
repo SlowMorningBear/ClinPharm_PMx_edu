@@ -28,7 +28,7 @@
     "MTD"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部项目 ORX-812 及 EOP1 预备会议场景为综合美国药企真实工作场景构建的教学情景（Illustrative Composite Scenario）；Act 4 引用的 Sotorasib (Lumakras, NDA 214665) 960 vs 240 mg PMR 试验数据与 FDA Project Optimus 2024 年 8 月终稿指南均为已验证真实事实。",
+  "scenarioDisclaimerZh": "本案例中的内部项目 ORX-812 及 EOP1 预备会议场景为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "识别口服小分子靶向药的吸收饱和（Nonlinear PK）与暴露-疗效平台期，看穿“960 mg 是 MTD 就必然疗效最好”的认知陷阱。",
     "学会超越 Cycle 1 DLT 窗口，整合慢性 Grade 2 腹泻/肝毒性、剂量下调率与每日片剂负担（Pill Burden）构建 Clinical Utility Index。",
@@ -302,7 +302,7 @@
       },
       {
         "stepTitle": "2. 用 PopPK + E-R 锁定两个差异化足够的候选剂量臂",
-        "detailZh": "FDA 强调随机比较的两个剂量必须在系统暴露上有清晰分离（通常避免暴露高度重叠导致比不出差异），但低剂量又必须保留 ≥75–85% 的靶点抑制/游离浓度覆盖（如选 480 mg vs 960 mg，或改善制剂后的 360 vs 720 mg）。",
+        "detailZh": "480 与 960 mg 的 AUC 比为 74/83≈0.89，个体暴露可能高度重叠。两组仍可比较片数、局部耐受性和长期给药强度。若要估计系统暴露与疗效的斜率，应再评估 240 mg 等分离度更高且有活性依据的剂量，说明选择依据。",
         "deliverable": "PopPK Exposure Separation & Target Coverage Simulation Report"
       },
       {
@@ -363,11 +363,13 @@
     },
     {
       "id": "CIT-C02-2",
-      "title": "Shah M, Rahman A, Theoret MR, Pazdur R. The Drug-Dosing Conundrum in Oncology — When Less Is More. N Engl J Med 2021;385:1445-1447",
+      "title": "Shah M, Rahman A, Theoret MR, et al. The Drug-Dosing Conundrum in Oncology - When Less Is More. N Engl J Med. 2021;385(16):1445-1447",
       "sourceType": "PEER_REVIEWED",
       "publisher": "New England Journal of Medicine",
       "year": 2021,
-      "url": "https://www.nejm.org/doi/full/10.1056/NEJMp2109826"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34623789/",
+      "identifier": "PMID 34623789",
+      "note": "DOI 10.1056/NEJMp2109826。这是观点文章，剂量优化要求另查 FDA 指南。"
     },
     {
       "id": "CIT-C02-3",
@@ -646,7 +648,7 @@
       "designSummaryZh": "两模块序贯无缝衔接：Module 1 为健康受试者随机四周期交叉 rBA/食物/拉贝拉唑 PPI 桥接；Module 2 为全球多中心开放标签 1:1 随机双剂量优化（480 mg vs 960 mg QD，含 6 例日本安全导入），中选臂经独立数据监查委员会（iDMC）确认后直接扩展至关键注册样本量。",
       "cohortsAndSampleSizeZh": "Module 1：N=32 健康成人（4 周期交叉）；Module 2 Part 1：N=80 患者（480 mg n=40 vs 960 mg n=40，按 ECOG 与肝转移分层）；Module 2 Part 2：中选剂量臂追加 n=80（合计该臂 N=120 用于主要盲态独立审评 ORR 分析）。",
       "pkSamplingAndBioanalysisZh": "Module 1 采集 0–72h 密集血浆 PK（14 个时间点，LC-MS/MS LLOQ 1 ng/mL）；Module 2 在 C1D1 与稳态 C1D15 采集密集/半密集 PK（给药前、1/2/4/6/8/24h）及 C2–C6 谷浓度，并在 n=16 亚组于 C1D15 联用 2 mg 咪达唑仑验证 CYP3A4 自抑制强度。",
-      "goNoGoCriteriaZh": "Module 1 Go：商业片 480 mg 空腹及联用拉贝拉唑后 AUC 落入预期目标窗（较参考胶囊 0.80–1.25 或经比例换算后变异度 CV <35%）；Module 2 选型 Go：480 mg 组确证 ORR 与 960 mg 组差异 ≥-5% 且 C3+ 累计减量/中断率降低 ≥15 个百分点则直接锁定 480 mg QD 进入关键扩展。",
+      "goNoGoCriteriaZh": "本案探索性标准为商业片空腹相对参考胶囊、商业片联用拉贝拉唑相对单用的 AUC 比值及 90% CI 各在 0.80–1.25 内，并核查 Cmax 和安全性。低 CV 无法弥补均值偏移。若 480 mg 相对 960 mg 的确证 ORR 差值 ≥−5 个百分点且后续减量或中断率低 ≥15 个百分点，再结合区间宽度和长期安全性决定是否扩展，不能据此宣称非劣效。",
       "timelineAndCostImpactZh": "Module 1 耗时 14 周（约 $1.8M），Module 2 双剂量随机增加前置时间约 5 个月（约 $12M），但消除 PPI 禁忌、规避上市后 $40M+ 随机剂量 PMR 并使日本同步并入全球 III 期，整体 NPV 提升显著。"
     }
   }

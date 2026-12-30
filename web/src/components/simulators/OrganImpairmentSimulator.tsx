@@ -34,7 +34,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          比较肝肾功能变化时的总暴露比与游离暴露比。表中缩放档位仅供本演示使用，不作为临床用药建议。
+          比较肝肾功能变化时的总暴露比与游离暴露比。仅显示游离暴露比落在 {inp.efficacyFloorMultiplier}× 至 {inp.safetyCeilingMultiplier}×（含边界）的最大匹配档位。无匹配仅表示题设档位均在窗外，不能据此判定临床禁忌。
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ORG))}

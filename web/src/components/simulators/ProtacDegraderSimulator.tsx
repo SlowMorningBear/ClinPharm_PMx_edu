@@ -87,12 +87,16 @@ export const ProtacDegraderSimulator: React.FC = () => {
             {...sliderDomains.protac_degrader_pkpd.cooperativityAlpha}
             onChange={(v) => setInp((p) => ({ ...p, cooperativityAlpha: v }))}
           />
+          <p className="text-xs text-slate-600">
+            原始三元信号相对 α=1 放大 √α ≈ {Math.sqrt(inp.cooperativityAlpha).toFixed(2)} 倍。
+            本模型用各自峰值归一化，倍数相消，降解曲线不随 α 改变。
+          </p>
         </div>
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard
-              label="稳态血浆 Cmax"
+              label="第 7 天血浆 Cmax"
               value={`${res.cmax_nM} nM`}
               tone={res.inHookZone ? 'rose' : 'indigo'}
               sub={`钩状峰 C_hook = ${res.hookPeakConc_nM} nM`}
@@ -101,25 +105,25 @@ export const ProtacDegraderSimulator: React.FC = () => {
               label="谷值靶蛋白降解"
               value={`${res.troughTargetDegradationPct}%`}
               tone={res.troughTargetDegradationPct >= 80 ? 'emerald' : 'amber'}
-              sub="24h 给药前维持深度"
+              sub="末 24 小时最低降解率"
             />
             <KpiCard
               label="峰值靶蛋白降解"
               value={`${res.maxTargetDegradationPct}%`}
               tone="emerald"
-              sub="稳态最大降解率"
+              sub="末 24 小时最高降解率"
             />
             <KpiCard
               label="钩状区状态"
-              value={res.inHookZone ? 'HOOK ZONE!' : 'Optimal Window'}
+              value={res.inHookZone ? '超过标记' : '未超过标记'}
               tone={res.inHookZone ? 'rose' : 'emerald'}
-              sub={res.inHookZone ? 'Cmax > 3× C_hook 自抑制' : '高效三元催化区'}
+              sub={res.inHookZone ? 'Cmax > 3× C_hook' : 'Cmax ≤ 3× C_hook'}
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              靶蛋白残余水平（%，左轴）与血浆 PROTAC 浓度（nM，右轴）— 168 小时 QD 稳态模拟
+              靶蛋白残余水平（%，左轴）与血浆 PROTAC 浓度（nM，右轴）— 168 小时 QD 模拟
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

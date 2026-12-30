@@ -28,7 +28,7 @@
     "Competitor Benchmarking"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部项目 IMM-905 与 $250M Go/No-Go 投资委员会场景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Boucher & Bennetts (CPT:PSP) MBMA 方法论框架与 FDA MIDD / QM CoE 治理框架均为已验证真实文献与官方政策。",
+  "scenarioDisclaimerZh": "本案例中的内部项目 IMM-905 与 $250M Go/No-Go 投资委员会场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "掌握非线性混合效应 Model-Based Meta-Analysis（MBMA）如何联合建模多药物、多剂量与纵向时间轨迹，克服朴素跨试验直接对比（Naive Cross-Trial Comparison）的致命偏倚。",
     "识别并定量拆解“安慰剂漂移（Placebo Drift）”与试验间异质性（Between-Trial τ²），通过安慰剂校正差值（Δ vs PBO）评估真实相对疗效。",
@@ -102,7 +102,7 @@
       {
         "id": "OPT_A",
         "label": "方案 A：呈递 Logit 尺度安慰剂校正 MBMA 证明 100 mg 胜率 <25%，建议否决盲目单剂 III 期并改采 100 vs 150 mg 无缝适应性 Phase 2b/3 或转向高生物制剂经治亚组",
-        "summaryZh": "在 38 项试验纵向 MBMA 中对安慰剂基线、既往生物制剂暴露与基线 PASI 做协变量回归，以安慰剂校正 Logit 效应精确重算 100 mg 在头对头 III 期击败 SOC/TPP 的后验预测概率（Assurance），并以模拟 150 mg 爬坡增益与 eNPV 引导投委会避免 $250M 沉没成本。",
+        "summaryZh": "在 38 项试验纵向 MBMA 中对安慰剂基线、既往生物制剂暴露与基线 PASI 做协变量回归，检查可交换性、异质性及共同对照后，以安慰剂校正 Logit 效应估计 100 mg 在头对头 III 期击败 SOC/TPP 的后验预测概率（Assurance），并以模拟 150 mg 爬坡增益与 eNPV 引导投委会避免 $250M 沉没成本。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "高度符合 FDA MIDD 与 Project Optimus/Dose-Finding 科学精神：在投入大型确证试验前用定量证据消除跨试验偏倚与剂量未充分探索风险。",
         "scientificCritiqueZh": "在 Logit 尺度校正安慰剂漂移（22% → 8%）后，100 mg 真实头对头预期应答跌回 ~49%–52%，不仅无法击败 56% SOC，反而面临劣效风险；MBMA 整合 τ² 与参数不确定性后可精准判定 150 mg 是否值得无缝探索或果断 No-Go。",
@@ -269,7 +269,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "MBMA 的核心威力在于把“分散在 38 项不同年份、不同入组人群中的竞品文献数据”放进同一把数学标尺（药理 Emax + 安慰剂锚定 + 纵向时间函数 + 异质性 τ²）。当 Phase 2b 表面 62% 看似诱人时，PMx 通过揭示 22% 安慰剂漂移并量化真实头对头胜率（<25%），阻止了一次 $250M 的盲目豪赌，并精确指明 150 mg 爬坡或患者分层才是唯一的理性翻盘路径。",
+    "executiveSummaryZh": "按研究人群、背景治疗、终点定义和观察时长检查跨试验可比性。报告异质性和参数不确定性，模型的预测概率不能替代随机头对头比较。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 系统文献建库与协变量清洗",

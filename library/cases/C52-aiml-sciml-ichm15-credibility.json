@@ -29,7 +29,7 @@
     "Hybrid ML-NLME"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的肿瘤小分子项目 AIX-309 及内部 AI/ML 替代临床试验申报争论为综合美国药企数据科学与定量药理融合前沿挑战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2025 年 1 月《人工智能支持药物与生物制品监管决策考量草案指南》（七步基于风险的可信度评估框架）、ICH M15 MIDD 原则及 FDA 2022 PopPK / 2018 PBPK 指南均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的肿瘤小分子项目 AIX-309 及内部 AI/ML 替代临床试验申报争论为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "精通 FDA 2025 年 1 月 AI 监管决策草案指南的七步基于风险的可信度评估框架（Question of Interest → COU → Model Risk = Influence × Consequence → Credibility Plan → Execution → Documentation → Lifecycle Drift Management）。",
     "精准识别药代/药效机器学习中三大高频致命陷阱：观测级切分导致的受试者数据泄露（subject-level data leakage）、纯数据驱动黑盒违背质量守恒导致的跨剂量/跨人群外推崩塌，以及亚组校准失真。",
@@ -309,11 +309,12 @@
     },
     {
       "id": "CIT-C52-2",
-      "title": "ICH M15 General Principles for Model-Informed Drug Development (MIDD)",
+      "title": "M15 General Principles for Model-Informed Drug Development",
       "sourceType": "ICH_GUIDELINE",
       "publisher": "ICH / U.S. FDA",
       "year": 2026,
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents"
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m15-general-principles-model-informed-drug-development",
+      "identifier": "ICH M15"
     },
     {
       "id": "CIT-C52-3",
@@ -584,7 +585,7 @@
       "designSummaryZh": "双平行子研究同步开展：子研究 A 为开放标签、单剂量（安全探针 75 mg）、平行分组精简肝损研究（Child-Pugh B vs 年龄/性别/体重匹配健康对照）；子研究 B 为开放标签、单剂量（150 mg）、三周期随机交叉食物效应与规格桥接研究（150 mg 新片空腹 vs 高脂餐 vs 参比空腹）。",
       "cohortsAndSampleSizeZh": "总计 N=34 例：子研究 A 纳入 Child-Pugh B 中度肝损 N=8 + 匹配健康对照 N=8（总 N=16）；子研究 B 纳入健康成人 N=18（每序列 3 例，提供 >90% 把握度评估规格 BE 与高脂餐 Cmax 比值）。",
       "pkSamplingAndBioanalysisZh": "0–96 h 密集血浆采样（经 ICH M10 验证 LC-MS/MS，LLOQ 0.1 ng/mL）；子研究 A 在每例受试者的 2 h（峰）与 24 h（终末）同步经快速平衡透析（RED）实测个体游离分数 fu，计算游离 AUCu 与 Cmax,u 并监测白蛋白、总胆红素与 α1-酸性糖蛋白。",
-      "goNoGoCriteriaZh": "注册桥接达标标准：（1）子研究 A 中 Child-Pugh B 实测游离 AUCu 倍数落入 Simcyp PBPK 预预测区间（0.75–1.33 倍）内，锁定中度肝损精确减量规格；（2）子研究 B 确认 150 mg 新规格空腹 BE 达标且高脂餐下预测 150 mg Q12H 稳态 Cmax 仍显著低于 300 mg QD 安全上限（降幅 ≥20%）。",
+      "goNoGoCriteriaZh": "注册桥接达标标准：（1）子研究 A 中 Child-Pugh B 实测与预测的游离 AUC 比值在本案预设的 0.75–1.33 内，进一步结合 Cmax、毒性及不确定性确定候选剂量。结果不能直接外推至 Child-Pugh C；（2）子研究 B 确认 150 mg 新规格空腹 BE 达标且高脂餐下预测 150 mg Q12H 稳态 Cmax 仍显著低于 300 mg QD 安全上限（降幅 ≥20%）。",
       "timelineAndCostImpactZh": "双子研究并行执行仅需 4–5 个月、合计预算约 260 万美元；相比被黑盒 AI 驳回引发 CRL 或强做全四组肝损+患者 Q12H 临床试验，节省 >1,800 万美元与 14 个月审批周期。"
     }
   }

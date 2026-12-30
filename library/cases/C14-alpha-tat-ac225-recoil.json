@@ -30,7 +30,7 @@
     "Delayed Nephrotoxicity"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的 α 核药项目 ALP-225 方案评审情景为综合美国核药 Biotech 真实研发难点构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Lutathera (NDA 208700) β 核药基准、Ac-225 高 LET（~100 keV/µm）/核反冲（100–200 keV 震断 DOTA 释放 Fr-221/Bi-213）与口干/延迟肾毒文献共识，以及 FDA 2025 年 8 月肿瘤核药剂量优化草案指南均为已验证真实事实。",
+  "scenarioDisclaimerZh": "本案例中的 α 核药项目 ALP-225 方案评审情景为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解 α 发射体（Ac-225）与 β 发射体（Lu-177）在射程（50–100 µm vs ~2 mm）、高 LET（~100 keV/µm）与相对生物效应（RBE ≈ 5）上的量级跃迁。",
     "彻底掌握 Ac-225 多步衰变链特有的“核反冲效应（Alpha Recoil, 100–200 keV >> 化学键能）”如何震断 DOTA 螯合剂并导致游离 Bi-213 子体向肾皮质再分布。",
@@ -56,7 +56,7 @@
       },
       {
         "label": "Decay Chain Daughters",
-        "value": "225Ac → 221Fr (4.9m) → 217At (32ms) → 213Bi (45.6m, redistributes to kidneys!) → stable 209Bi"
+        "value": "225Ac → 221Fr (4.9m) → 217At (32ms) → 213Bi (45.6 min, possible renal redistribution) → [213Po or 209Tl] → 209Pb → 209Bi (effectively stable)"
       },
       {
         "label": "Planned Regimen",
@@ -108,7 +108,7 @@
         "summaryZh": "设 42–56 天急性 DLT 衔接全队列 18 个月 eGFR 与 PRO 口干随访，早期参照 FDA 2025 RPT 草案对比 6 vs 8 MBq；在 3–5 家顶级核医学中心联合代理分布、双能窗 SPECT 与现场即时 γ 能谱构建自由 Bi-213 反冲模型，并锁定 Ac-227 杂质放行限度。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "全面回应 FDA OCE 三连质询，精准契合 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化草案》对多周期耐受、延迟器官毒性监测、衰变链剂量学及放射核纯度的最高标准。",
-        "scientificCritiqueZh": "既破解了急性递增与延迟肾毒随访的时间错配，又准确捕捉了 45.6 分钟短半衰期自由 Bi-213 的肾脏重分配贡献，把唾液腺口干耐受与肾脏 23 Sv(RBE5) 警戒线同时纳入活度优化闭环。",
+        "scientificCritiqueZh": "既破解了急性递增与延迟肾毒随访的时间错配，又准确捕捉了 45.6 分钟短半衰期自由 Bi-213 的肾脏重分配贡献，把唾液腺口干耐受与肾脏的本例假设的 23 Gy(RBE) 比较值同时纳入活度优化闭环。",
         "crossFunctionalImpactZh": "高效统筹放射化学 CMC、精选顶级核医学中心物理师与肿瘤临床团队，打造行业标杆级 α 核药 Pre-IND 申报包。"
       },
       {
@@ -133,18 +133,18 @@
   },
   "act3Quantitative": {
     "simulatorType": "alpha_tat_recoil",
-    "simulatorTitleZh": "Ac-225 靶向 α 核药 RBE=5 生物等效剂量与核反冲子体肾脏再分布模拟器",
+    "simulatorTitleZh": "Ac-225 靶向 α 核药 RBE 加权吸收剂量与核反冲子体肾脏再分布模拟器",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 分清物理量与模型加权量",
-        "instructionZh": "分别读出 Gy 和卡片所用的 Sv_RBE 数字，标明哪一项经过加权。只把 RBE 从 5 调至 1，重读两者。检查物理量是否发生改变。",
+        "instructionZh": "分别读出 Gy 和卡片所用的 Gy(RBE) 数字，标明哪一项经过加权。只把 RBE 从 5 调至 1，重读两者。检查物理量是否发生改变。",
         "takeawayZh": "一个加权假设改变就可使分类变化，应说明采用的是哪项指标。",
         "task": {
           "id": "C14-E1",
           "simulatorType": "alpha_tat_recoil",
           "startZh": "载入本案参数，保留本案参数，定位肾脏卡的大字与下方物理量。",
           "stepsZh": [
-            "分别读出 Gy 和卡片所用的 Sv_RBE 数字，标明哪一项经过加权。",
+            "分别读出 Gy 和卡片所用的 Gy(RBE) 数字，标明哪一项经过加权。",
             "只把 RBE 从 5 调至 1，重读两者。检查物理量是否发生改变。"
           ],
           "checks": [
@@ -158,18 +158,18 @@
               "labelZh": "原模型加权值",
               "value": 25.4,
               "tolerance": 0.05,
-              "unit": "Sv_RBE"
+              "unit": "Gy(RBE)"
             },
             {
               "labelZh": "调整后模型加权值",
               "value": 5.1,
               "tolerance": 0.05,
-              "unit": "Sv_RBE"
+              "unit": "Gy(RBE)"
             }
           ],
           "rubricZh": [
             "改变权重只改变模型加权结果，物理量仍为 5.09 Gy。两列显示精度不同。",
-            "Sv_RBE 沿用演示的记号，不能将它当作通用防护剂量或临床限值。"
+            "Gy(RBE) 沿用演示的记号，不能将它当作通用防护剂量或临床限值。"
           ]
         }
       },
@@ -190,13 +190,13 @@
               "labelZh": "肾脏变化量",
               "value": 7.8,
               "tolerance": 0.05,
-              "unit": "Sv_RBE"
+              "unit": "Gy(RBE)"
             },
             {
               "labelZh": "唾液腺变化量",
               "value": 0,
               "tolerance": 0.05,
-              "unit": "Sv_RBE"
+              "unit": "Gy(RBE)"
             }
           ],
           "rubricZh": [
@@ -213,7 +213,7 @@
         "variablesZh": [
           "\\text{RBE}_{\\alpha} \\approx 5：高 LET（~100 keV/µm）α 粒子相对于低 LET β/γ 射线的推荐相对生物效应权重",
           "f_{\\text{recoil}}：核反冲（100–200 keV）震断螯合键后游离进入血液并蓄积于肾皮质的子体比例",
-          "D_{\\text{kidney,RBE5}}：单位 \\text{Sv}_{\\text{RBE5}}（或 Gy(RBE5)），是评估延迟性肾毒性与唾液腺损伤的关键标尺"
+          "加权吸收剂量以 Gy(RBE) 表示。这里假设固定 RBE，实际取值取决于组织、剂量和生物终点。"
         ],
         "interpretationZh": "多步 α 衰变链核药必须把“母体滞留”与“游离反冲子体再分布”分开积分，才能准确守护肾脏安全窗。"
       }
@@ -222,13 +222,13 @@
       {
         "language": "R (nlme/lme4)",
         "title": "Ac-225 衰变链肾脏等效剂量（母体 + 自由 Bi-213 反冲）敏感性计算",
-        "purposeZh": "在 Pre-IND 剂量学简报中量化不同反冲逃逸比例（10%–50%）下，4 周期 6 vs 8 MBq 的肾脏与唾液腺 Sv_RBE5 安全边界。",
-        "code": "# Ac-225 Targeted Alpha Therapy (TAT) Kidney RBE=5 Dosimetry & Recoil Daughter Sensitivity\ncalc_ac225_kidney <- function(act_MBq = 8, cycles = 4, recoil_kidney_pct = 35, rbe = 5) {\n  # Physical absorbed dose coefficients (Gy / MBq) calibrated to PSMA-617 TAT literature\n  d_parent_per_MBq <- 0.105  # Bound Ac-225 + retained daughters in proximal tubules\n  d_recoil_per_MBq <- 0.155  # Free Bi-213/Fr-221 redistributed to renal cortex\n  total_MBq        <- act_MBq * cycles\n\n  phys_parent_Gy <- total_MBq * d_parent_per_MBq\n  phys_recoil_Gy <- total_MBq * d_recoil_per_MBq * (recoil_kidney_pct / 100)\n  total_phys_Gy  <- phys_parent_Gy + phys_recoil_Gy\n  total_rbe_SvEq <- total_phys_Gy * rbe\n\n  c(Total_MBq = total_MBq, Parent_Gy = round(phys_parent_Gy, 2),\n    Recoil_Gy = round(phys_recoil_Gy, 2), Total_Gy = round(total_phys_Gy, 2),\n    RBE5_SvEq = round(total_rbe_SvEq, 1), Exceeds_23SvEq = as.numeric(total_rbe_SvEq > 23))\n}\n\ngrid <- expand.grid(Act_MBq = c(6, 8, 10), Recoil_Pct = c(10, 30, 50))\nout  <- cbind(grid, t(mapply(calc_ac225_kidney, grid$Act_MBq, 4, grid$Recoil_Pct, 5)))\nprint(out, row.names = FALSE)\ncat(\"Note: RBE=5 equivalent kidney dose >23 SvEq triggers delayed nephropathy monitoring.\\n\")\n"
+        "purposeZh": "在 Pre-IND 剂量学简报中量化不同反冲逃逸比例（10%–50%）下，4 周期 6 vs 8 MBq 的肾脏与唾液腺 Gy(RBE) 安全边界。",
+        "code": "# Ac-225 Targeted Alpha Therapy (TAT) Kidney RBE=5 Dosimetry & Recoil Daughter Sensitivity\ncalc_ac225_kidney <- function(act_MBq = 8, cycles = 4, recoil_kidney_pct = 35, rbe = 5) {\n  # Physical absorbed dose coefficients (Gy / MBq) assumed for the interactive exercise\n  d_parent_per_MBq <- 0.11  # Bound Ac-225 + retained daughters in proximal tubules\n  d_recoil_per_MBq <- 0.14  # Free Bi-213/Fr-221 redistributed to renal cortex\n  total_MBq        <- act_MBq * cycles\n\n  phys_parent_Gy <- total_MBq * d_parent_per_MBq\n  phys_recoil_Gy <- total_MBq * d_recoil_per_MBq * (recoil_kidney_pct / 100)\n  total_phys_Gy  <- phys_parent_Gy + phys_recoil_Gy\n  total_rbe_GyRBE <- total_phys_Gy * rbe\n\n  c(Total_MBq = total_MBq, Parent_Gy = round(phys_parent_Gy, 2),\n    Recoil_Gy = round(phys_recoil_Gy, 2), Total_Gy = round(total_phys_Gy, 2),\n    RBE5_GyRBE = round(total_rbe_GyRBE, 1), Exceeds_23GyRBE = as.numeric(total_rbe_GyRBE > 23))\n}\n\ngrid <- expand.grid(Act_MBq = c(6, 8, 10), Recoil_Pct = c(10, 30, 50))\nout  <- cbind(grid, t(mapply(calc_ac225_kidney, grid$Act_MBq, 4, grid$Recoil_Pct, 5)))\nprint(out, row.names = FALSE)\ncat(\"Note: 23 Gy(RBE) is a classroom comparator, not a clinical limit.\\n\")\n"
       }
     ],
     "simulatorPreset": {
       "labelZh": "ALP-225 靶向 α 核药 RBE=5 与 35% 游离反冲子体肾毒评估",
-      "targetHintZh": "调节反冲子体肾脏再分布比例，评估 8 MBq × 4 周期 RBE5 等效剂量与迟发肾病阈值。",
+      "targetHintZh": "考察假定 RBE 和子体再分布对加权吸收剂量的影响，23 Gy(RBE) 仅为课堂比较值。",
       "params": {
         "activityPerCycle_MBq": 8,
         "cycles": 4,
@@ -271,7 +271,7 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "说服 CMO 主动在早期对比 6 vs 8 MBq（或降阶给药），避免患者因严重口干提前停药",
-        "whatToSayEn": "Even if 8 MBq looks great on Cycle 1 PSA, salivary gland doses above ~35–40 Sv(RBE5) trigger Grade 2–3 xerostomia that forces patients off therapy by Cycle 2. Exploring 6 vs 8 MBq (or 8 → 6 MBq step-down) right now aligns directly with FDA's Aug 2025 RPT guidance and maximizes cumulative tumor control.",
+        "whatToSayEn": "Compare the schedules using measured salivary and kidney dosimetry, patient-reported dry mouth and long-term renal follow-up. An assumed RBE alone cannot predict toxicity grade.",
         "whyItWorksZh": "把剂量优化与患者能否坚持完成 4 周期疗程直接挂钩，CMO 立刻看到临床收益。",
         "pitfallToAvoidZh": "不要把 28 天血液学无 DLT 误当作 α 核药长期安全的通行证。"
       },
@@ -287,7 +287,7 @@
         "objectiveZh": "正面回应 FDA OCE 三连问，展现顶级 α 核药定量专业度",
         "whatToSayEn": "Our Pre-IND response directly addresses all three OCE points: (1) a 42-day acute DLT paired with mandatory 18-month eGFR & PRO-xerostomia tracking and randomized 6 vs 8 MBq optimization; (2) a decay-chain PBPK/MIRD model explicitly quantifying free Bi-213 kidney recoil redistribution; and (3) strict Ac-227 impurity release specs backed by worst-case end-of-shelf-life dosimetry.",
         "whyItWorksZh": "条条直击核药审评官最关注的核心物理与生物风险。",
-        "pitfallToAvoidZh": "切勿在简报中将物理 Gy 与 RBE=5 加权 Sv 混用单位，务必清晰标注 Gy vs Sv(RBE5)！"
+        "pitfallToAvoidZh": "切勿在简报中将物理 Gy 与 RBE=5 加权吸收剂量 混用单位，务必清晰标注 Gy vs Gy(RBE)！"
       }
     ],
     "workplaceTemplate": {
@@ -313,7 +313,7 @@
       "publisher": "U.S. FDA Drugs@FDA",
       "year": 2018,
       "identifier": "NDA 208700",
-      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/"
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208700"
     }
   ],
   "verificationStatus": "VERIFIED",

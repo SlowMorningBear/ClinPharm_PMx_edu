@@ -118,7 +118,7 @@ export const CnsAriaScSimulator: React.FC = () => {
               sub="主导 PET 斑块清除"
             />
             <KpiCard
-              label="预测 ARIA-E 风险"
+              label="模型 ARIA-E 风险"
               value={`${res.ariaEProbabilityPct}%`}
               tone={res.ariaEProbabilityPct > 22 ? 'rose' : res.ariaEProbabilityPct > 12 ? 'amber' : 'emerald'}
               sub="Cmax + APOE ε4 驱动"
@@ -127,13 +127,13 @@ export const CnsAriaScSimulator: React.FC = () => {
               label="18 个月斑块清除"
               value={`-${res.amyloidReduction18mPct}%`}
               tone="emerald"
-              sub="Amyloid PET SUVR"
+              sub="按稳态均值估算相对降幅"
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              16 周血浆暴露曲线（左轴）vs 淀粉样斑块负荷下降趋势（右轴）
+              前 16 周血浆浓度（左轴）与斑块负荷（右轴）。斑块曲线按 18 个月（540 天）的终点做指数插值，稳态浓度单独计算。
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

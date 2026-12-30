@@ -39,7 +39,7 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     }
     if (input.trueShape === 'QUADRATIC_UMBRELLA') {
       const x = d / 150;
-      return input.emaxEffect * Math.max(0, (x - 0.55 * x * x) / 0.454545);
+      return input.emaxEffect * Math.max(0, (x - 0.55 * x * x) * 2.2);
     }
     return input.emaxEffect * (d / 300);
   };
@@ -262,7 +262,7 @@ export interface VaccinePersistenceResult {
   veSympMonth6Pct: number;
   veSympMonth12Pct: number;
   veSevereMonth12Pct: number;
-  monthsAbove50PctSymp: number;
+  monthsAbove50PctSymp: number; // Count of monthly observations (0 through 24), not duration.
   boosterVerdictZh: string;
   series: Array<{ month: number; effTiter: number; veSympPct: number; veSeverePct: number }>;
 }
@@ -376,7 +376,7 @@ export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOip
   const centralDissFrac = input.dissolutionRate_perHr / (input.dissolutionRate_perHr + input.mccRate_perHr);
   const lungBioavailablePct = (fCentral * centralDissFrac + fPeriph) * 100;
 
-  // RK4 integration of 6-state lung + GI + systemic PK model (0..24 hr, dt=0.1 hr)
+  // Integrate exposure alongside the six mass states using the same RK4 stages.
   const kDiss = input.dissolutionRate_perHr;
   const kMcc = input.mccRate_perHr;
   const kAbsC = 1.8;
@@ -393,12 +393,12 @@ export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOip
     let gut = dose_ug * fSwallow;
     let sys = 0;
 
-    const dt = 0.1;
-    const steps = 240;
+    const stepsPerHour = 100;
+    const dt = 1 / stepsPerHour;
+    const steps = 24 * stepsPerHour;
     const concs: number[] = [];
     let cmax = 0;
     let auc = 0;
-    let prevC = 0;
 
     const deriv = (y: number[]) => {
       const [ySc, yDc, ySp, yDp, yGut, ySys] = y;
@@ -415,9 +415,8 @@ export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOip
     for (let s = 0; s <= steps; s++) {
       const conc = (sys * 1000) / vd_L; // ug -> pg/mL via *1000 / L
       if (conc > cmax) cmax = conc;
-      if (s > 0) auc += 0.5 * (prevC + conc) * dt;
-      prevC = conc;
-      if (s % 10 === 0) concs.push(conc);
+      if (s % stepsPerHour === 0) concs.push(conc);
+      if (s === steps) break;
 
       const y = [sc, dc, sp, dp, gut, sys];
       const k1 = deriv(y);
@@ -427,6 +426,7 @@ export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOip
       const k3 = deriv(y3);
       const y4 = y.map((v, i) => v + dt * k3[i]);
       const k4 = deriv(y4);
+      auc += (dt / 6) * (sys + 2 * y2[5] + 2 * y3[5] + y4[5]) * 1000 / vd_L;
       sc += (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
       dc += (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
       sp += (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
@@ -449,12 +449,9 @@ export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOip
     unblockedConc_pgML: Number(unblocked.concs[hr].toFixed(1)),
   }));
 
-  const beInsightZh =
-    giContributionPct >= 20 && !input.charcoalBlock
-      ? `⚠️ 未启用活性炭阻断时，吞咽胃肠吸收占总血浆 AUC 高达 ${giContributionPct.toFixed(1)}%，会严重掩盖肺部区域沉积差异！FDA OIP BE 指南要求必须加做 Charcoal-Block PK 研究！`
-      : cpRatio > 1.35 && input.dissolutionRate_perHr < 0.5
-      ? `🚨 空气动力学粒径偏大（C/P = ${cpRatio.toFixed(2)}）且溶出偏慢，大量中央气道药物未溶出即被黏液纤毛清除（MCC）吞咽，肺部真实生物利用度骤降至 ${lungBioavailablePct.toFixed(1)}%！`
-      : `✅ 肺部区域沉积与溶出平衡良好（C/P = ${cpRatio.toFixed(2)}，真实肺部吸收 ${lungBioavailablePct.toFixed(1)}%），血浆 PK（尤其 Charcoal-Block 下 Cmax/AUC）可高敏反映局部肺部等效性！`;
+  const beInsightZh = `在未阻断情景中，胃肠吸收占 AUC₀–₂₄ 的 ${giContributionPct.toFixed(1)}%。` +
+    '本例假设活性炭完全阻断吞咽药物的吸收，中央气道清除的药物也进入胃肠道。' +
+    '两条曲线用于分辨吸收途径，不能据此判断局部等效性或研究要求。';
 
   return {
     swallowedPct: Number((fSwallow * 100).toFixed(1)),
@@ -781,7 +778,8 @@ export interface FihSafetyMistResult {
 export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMistResult {
   const humanCmaxUnbound_uM = input.humanCmaxTotal_uM * input.fuHuman;
   const hergSafetyMargin = input.hergIc50_uM / Math.max(humanCmaxUnbound_uM, 1e-6);
-  const passesRedfern30x = hergSafetyMargin >= 30;
+  // Decimal slider inputs such as 4.5 / (1.5 × 0.1) can land one ulp below 30.
+  const passesRedfern30x = hergSafetyMargin >= 30 - 30 * Number.EPSILON;
   const unboundShiftFactor = input.fuHuman / Math.max(input.fuToxSpecies, 1e-4);
   // Classroom screen only. The exposure cutoffs here do not define regulatory sufficiency.
   const mistTriggered = input.metabolitePctHumanAuc >= 10 && input.animalToHumanMetabRatio < 0.5;
@@ -793,15 +791,16 @@ export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMi
   const verdictZh = (flags.length ? '触发课堂复核条件 · ' + flags.join('、') : '未触发本例的三项规则') +
     '。阈值用于敏感性练习。仍需核实暴露定义、代谢物身份和研究质量，不能判断申报是否充分。';
 
+  const displayedMargin = Number(hergSafetyMargin.toFixed(Math.abs(hergSafetyMargin - 30) < 0.05 ? 3 : 1));
   return {
     humanCmaxUnbound_uM: Number(humanCmaxUnbound_uM.toFixed(4)),
-    hergSafetyMargin: Number(hergSafetyMargin.toFixed(1)),
+    hergSafetyMargin: displayedMargin,
     passesRedfern30x,
     unboundShiftFactor: Number(unboundShiftFactor.toFixed(2)),
     mistTriggered,
     verdictZh,
     metrics: [
-      { item: 'hERG 边际 (目标≥30×)', value: Number(Math.min(hergSafetyMargin, 120).toFixed(1)), threshold: 30 },
+      { item: 'hERG 边际 (目标≥30×)', value: displayedMargin, threshold: 30 },
       { item: '代谢物占比 % (MIST≥10%)', value: Number(input.metabolitePctHumanAuc.toFixed(1)), threshold: 10 },
       { item: '动物覆盖 % (目标≥50%)', value: Number((input.animalToHumanMetabRatio * 100).toFixed(1)), threshold: 50 },
     ],

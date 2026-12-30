@@ -29,7 +29,7 @@
     "BMI Covariate"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的长效肌注整合酶抑制剂 LAI-600 及 NDA 审评漏针/高 BMI 挑战为综合美国药企长效抗病毒针剂研发经验构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2022 PopPK 终稿指南、ICH M15 原则及 Cabenuva (NDA 212888) / Sunlenca (NDA 215973) Flip-Flop 半衰期、口服桥接与 9 个月 CYP3A 延时 DDI 警示均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的长效肌注整合酶抑制剂 LAI-600 及 NDA 审评漏针/高 BMI 挑战为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "透彻掌握翻转动力学（Flip-Flop Pharmacokinetics，ka << kel）：理解为何肌注/皮下储库针剂的表观终末半衰期由释放速率（t1/2,abs）而非药物固有系统清除（t1/2,el）主宰。",
     "定量刻画长效抗病毒药停药后长达数月的亚治疗“PK 耐药长尾（PK Tail）”以及残余浓度导致的延时 DDI 窗口，并设计基于 4×PA-IC90 保护线的漏针宽容窗、口服桥接与重新负荷算法。",
@@ -95,7 +95,7 @@
       {
         "id": "OPT_A",
         "label": "方案 A：基于 PopPK 5,000 例虚拟模拟确立“BMI ≥ 30 采用 2 英寸针头 + M0/M1 双负荷起始 + ±7 天宽容窗/口服桥接/超期 1 个月重负荷表 + 停药 2 个月内切口服警示”",
-        "summaryZh": "通过含 BMI 与针头深度协变量的 PopPK 模型论证 2 英寸深层臀肌针头叠加 Month-0/Month-1 双负荷可使高 BMI 第 5 百分位谷浓稳超 4×PA-IC90（664 ng/mL）；精准划定 ±7 天窗口、计划延误 30 mg QD 口服桥接及超期 >1 个月重负荷决策表，并明确停针后 2 个月内启接口服 ART 及残余长尾期 DDI 警示。",
+        "summaryZh": "通过含 BMI 与针头深度协变量的 PopPK 模型论证 2 英寸深层臀肌针头叠加 Month-0/Month-1 双负荷可使高 BMI 第 5 百分位谷浓稳超 4×PA-IC90（664 ng/mL）；精准划定 ±7 天窗口、计划延误时将口服 30 mg QD 纳入完整抑制性 ART 桥接及超期 >1 个月重负荷决策表，并明确停针后 2 个月内启接口服 ART 及残余长尾期 DDI 警示。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完全对标 FDA 已核准的 Cabenuva (NDA 212888) 与 Sunlenca (NDA 215973) 标签金标准，零处方返工即可在 7 天内高质量回复 Mid-Cycle IR 并保住全人群获批。",
         "scientificCritiqueZh": "将 Flip-Flop 动力学方程（ka << kel）与高 BMI 皮下脂肪沉积机制彻底转化为可验证、基层 10 秒查表的器械与给药综合控制方案。",
@@ -271,7 +271,7 @@
       },
       {
         "stepTitle": "2. 精确编写 USPI 第 2 节漏针管理、口服桥接与重新负荷决策表",
-        "detailZh": "逐档模拟迟到 7、14、30、45、60 天的血浓跌落轨迹，生成医护人员 10 秒即可查明的“±7 天正常注射 / 计划延误用 30 mg QD 口服桥接 / 超期 >1 个月重启双负荷”极简规则表。",
+        "detailZh": "逐档模拟迟到 7、14、30、45、60 天的血浓跌落轨迹，生成医护人员 10 秒即可查明的“±7 天正常注射 / 计划延误时以含口服 30 mg QD 的完整抑制性 ART 过渡 / 超期 >1 个月重启双负荷”极简规则表。",
         "deliverable": "Annotated USPI Section 2 Missed-Dose & Oral Bridging Table"
       },
       {
@@ -280,7 +280,7 @@
         "deliverable": "PK Tail Resistance & Post-Discontinuation DDI Labeling Memo"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照真实里程碑先例 「Cabenuva (NDA 212888)」 与 「Sunlenca (NDA 215973)」：FDA 抗病毒部（DAV）是将 PopPK 模拟直接转化为复杂 USPI 说明书给药规则最炉火纯青的审评部门之一。审评官几乎不会要求为每一种漏针组合重做临床试验，而是直接验收第 5 百分位虚拟患者谷浓覆盖 4×PA-IC90 的模拟包；但前提是申办方必须诚实面对高 BMI 慢吸收变异、写清长尾耐药切换时间，绝不隐瞒末次注射后长达数月的残余 DDI 隐患。",
+    "fdaNegotiationDynamicsZh": "Cabenuva 和 Sunlenca 的用途、伴随用药、间隔及漏针处理不同。本案的 4×PA-IC90 属于候选目标，需用病毒学失败和耐药数据核查。治疗 HIV 时须维持完整抑制性方案，计划延误、非计划中断和永久停针分别制定衔接与复评规则。",
     "relatedPrecedentIds": [
       "P21-CABENUVA-SUNLENCA-LAI"
     ],
@@ -303,7 +303,7 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "把复杂的 Flip-Flop 漏针动力学翻译成诊所 10 秒查表的清晰规则",
-        "whatToSayEn": "We kept the USPI missed-dose rule dead simple: ±7 days needs no action; planned gaps use our 30 mg oral tablet bridge; and unplanned delays have one clear cutoff—within 1 month late, just resume maintenance; beyond 1 month late, re-initiate the two-dose loading sequence to prevent resistance mutations.",
+        "whatToSayEn": "We kept the USPI missed-dose rule dead simple: ±7 days needs no action; planned gaps require a fully suppressive oral regimen with appropriate companion drugs; and unplanned delays have one clear cutoff—within 1 month late, just resume maintenance; beyond 1 month late, re-initiate the two-dose loading sequence to prevent resistance mutations.",
         "whyItWorksZh": "把严谨的数学阈值压缩成一句好记、易执行的临床口诀，同时捍卫病毒学安全。",
         "pitfallToAvoidZh": "切忌忘记强调停药后 2 个月内无缝衔接口服 ART 的患者教育，否则真实世界停针失访患者极易出现耐药病毒反弹。"
       },
@@ -318,7 +318,7 @@
     "workplaceTemplate": {
       "title": "USPI Section 2.4 & 5.2 Draft — Missed Injection, Oral Bridging & Post-Discontinuation Tail",
       "templateType": "FDA NDA Mid-Cycle Labeling Response",
-      "contentEn": "2.4 Adherence, High-BMI Administration & Missed-Dose Management (LAI-600 IM Q8W):\n- High-BMI Patients (BMI ≥ 30 kg/m²): Use a 2-inch (51 mm) needle to ensure deep gluteal intramuscular administration. Initiate with two loading injections separated by 1 month (Month 0 and Month 1), followed by maintenance Q8W.\n- Dosing Window: Injections may be given up to 7 days before or after the target date.\n- Planned Missed Injection (>7 days): Bridge with oral LAI-600 30 mg once daily starting on the missed target date until IM dosing resumes.\n- Unplanned Delay: If ≤3 months since last injection (≤1 month late), resume 600 mg Q8W immediately. If >3 months since last injection (>1 month late), re-initiate with Month 0 and Month 1 loading doses.\n5.2 Risk of Resistance Following Discontinuation (Flip-Flop Tail): Residual sub-therapeutic concentrations may persist for ≥6–12 months after the last IM dose. Initiate an alternative, fully suppressive oral antiretroviral regimen no later than 2 months after the final Q8W injection.",
+      "contentEn": "2.4 Adherence, High-BMI Administration & Missed-Dose Management (LAI-600 IM Q8W):\n- High-BMI Patients (BMI ≥ 30 kg/m²): Use a 2-inch (51 mm) needle to ensure deep gluteal intramuscular administration. Initiate with two loading injections separated by 1 month (Month 0 and Month 1), followed by maintenance Q8W.\n- Dosing Window: Injections may be given up to 7 days before or after the target date.\n- Planned Missed Injection (>7 days): Use a fully suppressive oral ART regimen from the missed target date until injections resume. The proposed oral LAI-600 30 mg once daily requires active companion therapy. Reassess virologic status and the restart schedule after delays.\n- Unplanned Delay: If ≤3 months since last injection (≤1 month late), resume 600 mg Q8W immediately. If >3 months since last injection (>1 month late), re-initiate with Month 0 and Month 1 loading doses.\n5.2 Risk of Resistance Following Discontinuation (Flip-Flop Tail): Residual sub-therapeutic concentrations may persist for ≥6–12 months after the last IM dose. Initiate an alternative, fully suppressive oral antiretroviral regimen no later than 2 months after the final Q8W injection.",
       "usageNotesZh": "适用于长效注射抗病毒或长效精神科/代谢缓释针剂的 FDA USPI 第 2/5 节撰写与 Mid-Cycle IR 回复。"
     }
   },
@@ -385,9 +385,9 @@
             },
             {
               "id": "OPT_C",
-              "label": "按第 5 百分位保守定标 ±7 天给药窗、口服 30 mg 桥接与超 1 月再负荷算法",
+              "label": "按第 5 百分位保守定标 ±7 天给药窗、含口服 30 mg 的完整 ART 桥接与超 1 月再负荷算法",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严格遵循 Cabenuva（NDA 212888）与抗病毒 FDA 监管金标准：以第 5 百分位谷浓不低于 4× PA-IC90（664 ng/mL）为铁律，既保留 ±7 天人性化临床操作窗，又通过口服 30 mg QD 桥接和 1 个月重新负荷界值彻底封堵耐药长尾缺口。"
+              "rationaleZh": "严格遵循 Cabenuva（NDA 212888）与抗病毒 FDA 监管金标准：以第 5 百分位谷浓不低于 4× PA-IC90（664 ng/mL）为铁律，既保留 ±7 天人性化临床操作窗，又通过含口服 30 mg QD 的完整抑制性 ART 桥接和本案再负荷界值降低耐药长尾缺口。"
             }
           ]
         },

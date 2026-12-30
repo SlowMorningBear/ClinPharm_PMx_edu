@@ -33,7 +33,7 @@ export const ScRhuph20Simulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          肿瘤单抗 rHuPH20 大体积皮下桥接（CheckMate-67T / IMscin001 模式）：验证双主要 PK 非劣效（90% CI 下限 ≥ 0.80）
+          同一给药间隔下比较稳态平均浓度与谷浓度。谷浓度比和标准误分别按均值模型的 1.12、1.08 倍演示。
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_SC))}
@@ -84,7 +84,7 @@ export const ScRhuph20Simulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard
-              label="Cavg,d28 GMR"
+              label="Cavg,ss GMR"
               value={`${res.cavgGmr}`}
               tone={res.cavgLower90 >= 0.8 ? 'emerald' : 'rose'}
               sub={`90% CI 下限 = ${res.cavgLower90}`}
@@ -102,10 +102,10 @@ export const ScRhuph20Simulator: React.FC = () => {
               sub="Cavg & Ctrough 下限均 ≥0.80"
             />
             <KpiCard
-              label="单抗皮下优势"
-              value="3–5 min SC"
+              label="分析范围"
+              value="稳态 PK"
               tone="indigo"
-              sub="替代 30–60 min 静脉输注"
+              sub="另需检查高暴露风险"
             />
           </div>
 

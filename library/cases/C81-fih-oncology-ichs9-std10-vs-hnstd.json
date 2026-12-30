@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "肿瘤小分子 ICH S9 起始剂量：1/10 啮齿类 STD10 vs 1/6 非啮齿类 HNSTD 冲突与临床前药理 PAD 校准",
   "titleEn": "Oncology Small-Molecule ICH S9 FIH Starting Dose: 1/10 Rodent STD10 vs 1/6 Non-Rodent HNSTD Conflict & Preclinical PAD Calibration",
-  "subtitleZh": "抗肿瘤激酶抑制剂 ONC-811 冲刺 US IND，毒理大鼠 1/10 STD10 推算 60 mg 而比格犬 1/6 HNSTD 仅 16 mg，两者相差近 4 倍！更棘手的是人血浆游离分数比大鼠高 3 倍——选 60 mg 面临 FDA 临床暂停，套用非肿瘤 1/10 NOAEL 又会白白耗掉 5 个亚治疗队列，定量药理如何用 ICH S9 敏感种属法则、游离暴露比对与药理 PAD 一锤定音？",
+  "subtitleZh": "比较大鼠 STD10 和犬 HNSTD 的体表面积换算，依据种属相关性、毒性性质与游离暴露确定优先评估情景。若犬对本药毒性更具临床相关性，可优先评估较低的犬换算量。15 mg 在 CL/F=18 L/h、fu=0.12 时预测 AUC_u 为 0.10 µg·h/mL。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "IND Clinical Hold"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服抗肿瘤靶向小分子 ONC-811 Pre-IND 毒理与起始剂量冲突情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 ICH S9 抗肿瘤非临床指导原则、前 FDA 审评员 FIH 肿瘤起始剂量综述（Senderowicz, Clin Cancer Res 2010, PMID 20215544）及 FDA 肿瘤 IND 临床暂停缺陷分析（Manning/Saber, Regul Toxicol Pharmacol 2020, PMID 31678263）均为已验证真实监管文献与先例。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。分别输入大鼠 60 mg/kg 与犬 3 mg/kg，核对物种、终点和除数。面板的药理分支仅供比较。",
   "learningObjectivesZh": [
-    "精确掌握 ICH S9 肿瘤小分子 FIH 起始剂量双轨规则：默认 1/10 啮齿类 STD10，但一旦非啮齿类为更敏感种属或 1/10 STD10 在非啮齿类诱发重度不可逆毒性，必须强制切回 1/6 非啮齿类 HNSTD。",
-    "学会跳出单纯体表面积（BSA/Km）机械换算，引入种属间血浆游离分数（fu）校正、预测人清除率（CL）与游离暴露（AUC_u / Cmax_u）边界，提前封堵 FDA 药理毒理审评触发 IND Clinical Hold 的核心雷区。",
-    "掌握将毒理学上限（1/6 HNSTD）与临床前异种移植药理活性剂量（PAD）及下游爬坡方案协同设计的跨职能策略，在不牺牲安全边际的前提下最大限度缩短到达有效剂量窗口的队列数。"
+    "核实大鼠和犬的严重毒性定义、可逆性、给药周期与人相关性。",
+    "分别报告两种换算量，叠加动物和人体游离暴露预测，检验低清除率情景。",
+    "结合药效锚点、预期危害和可监测性论证递增及停止条件，不以到达 PAD 为单一目标。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 11:05 AM EST • Pre-IND Readiness Review",
     "urgencyTag": "IND Filing - 21 Days",
     "bodyEn": "Team,\n\nOur 28-day GLP repeat-dose toxicology reports for ONC-811 (oral QD selective cell-cycle kinase inhibitor for advanced solid tumors, MW = 495 Da) just finalized, and we have a sharp cross-species conflict right before the FDA Pre-IND meeting:\n\n1. GLP Rat (Km = 6): STD10 = 60 mg/kg/day (HED = 584 mg for 60 kg adult). Standard ICH S9 1/10 STD10 yields 58.4 mg (~60 mg QD). Rat fu_plasma = 0.04; unbound AUC_0-24 at STD10 = 1.6 ug*h/mL.\n2. GLP Beagle Dog (Km = 20): Severe hemorrhagic enteropathy and Grade 4 neutropenia occurred at 10 mg/kg/day. HNSTD = 3.0 mg/kg/day (HED = 97.3 mg; 1/6 HNSTD = 16.2 mg, ~15 mg QD). NOAEL = 1.0 mg/kg/day (HED = 32.4 mg). Dog fu_plasma = 0.10; unbound AUC_0-24 at HNSTD = 0.92 ug*h/mL.\n3. Human translational DMPK: Predicted human CL/F = 18 L/hr, human fu_plasma = 0.12 (3x higher than rat!), and xenograft PAD (pRB >= 70% inhibition) corresponds to ~40-50 mg QD (unbound AUC ~0.30 ug*h/mL).\n\nClinical Oncology wants 50-60 mg QD ('ICH S9 lets us use 1/10 Rat STD10 and start right at PAD!'), while Regulatory Safety wants to fall back to FDA 2005 non-oncology 1/10 Dog NOAEL (3 mg QD) to guarantee zero Clinical Hold risk. Where do we anchor ONC-811 FIH starting dose?",
-    "walkthroughZh": "抗肿瘤小分子 ONC-811 距离递交 FDA Pre-IND 仅剩 3 周，28 天 GLP 毒理曝出经典「种属冲突」：大鼠 1/10 STD10 高达 60 mg，而比格犬 1/6 HNSTD 仅 16 mg，且人血浆游离分数（0.12）是大鼠（0.04）的 3 倍！若听从临床医生直上 60 mg，预测人游离暴露不仅瞬间击穿比格犬 1/6 HNSTD，甚至逼近犬致命胃肠/骨髓毒性区间，几乎必然遭遇 FDA 临床暂停（Clinical Hold）；而若保守套用非肿瘤 FDA 2005 指南 1/10 犬 NOAEL（3 mg），晚期癌症患者将在亚治疗剂量白耗 4–5 个爬坡队列！定量药理必须拿出 ICH S9 毒理与游离暴露-PAD 三角互证方案一锤定音。",
+    "walkthroughZh": "读信时先核对以下问题。核实大鼠和犬的严重毒性定义、可逆性、给药周期与人相关性。分别报告两种换算量，叠加动物和人体游离暴露预测，检验低清除率情景。",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -66,7 +66,7 @@
       },
       {
         "label": "Regulatory Governing Framework",
-        "value": "ICH S9 (2010) & Q&A (2018) Sensitive-Species Override Rule"
+        "value": "ICH S9 for advanced cancer. Justify species relevance and distinguish STD10 from HNSTD."
       }
     ]
   },
@@ -101,12 +101,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：依据 ICH S9 非啮齿类敏感种属覆盖规则，以 1/6 比格犬 HNSTD（16.2 mg）向下取整定锚 15 mg QD 起步，同步呈递人/犬血浆游离暴露安全边际（较犬 HNSTD 低约 9 倍）及 PAD 对标，配套首两队列单人加速滴定快速跨入活性窗",
-        "summaryZh": "全面契合 ICH S9 法规底线与定量转化逻辑：① 明确承认比格犬为更敏感且 fu 更贴近人体的相关种属，放弃存在 3 倍游离暴露误导的大鼠 1/10 STD10；② 15 mg QD 对应预测人游离 AUC 约 0.10 µg·h/mL，距比格犬 HNSTD 游离暴露保持约 9 倍充裕缓冲，彻底杜绝 IND Clinical Hold；③ 仅距临床前 PAD（40–50 mg）约 3 倍跨度，配合单人加速滴定（15 -> 30 -> 60 mg）只需 2 例首队列患者即可平稳进入活性窗，兼顾 FDA 零暂停与临床最快达峰。",
+        "label": "方案 A：比较大鼠 STD10 和犬 HNSTD 的体表面积换算，依据种属相关性、毒性性质与游离暴露确定优先评估情景",
+        "summaryZh": "若犬对本药毒性更具临床相关性，可优先评估较低的犬换算量。15 mg 在 CL/F=18 L/h、fu=0.12 时预测 AUC_u 为 0.10 µg·h/mL。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全遵循 ICH S9 及其 Q&A 对非啮齿类更敏感种属采用 1/6 HNSTD 的法定条款，同时叠加游离暴露比对，FDA 药理毒理审评 30 天内一次放行概率极高。",
-        "scientificCritiqueZh": "打破机械套用 BSA 换算的局限，整合种属敏感性、fu_human/fu_tox 游离暴露校正与 PAD 距离规划，实现毒理安全边界与转化药理效率的精准统一。",
-        "crossFunctionalImpactZh": "既消除毒理与法规部门对 Clinical Hold 的担忧，又通过仅需 2 个短队列抵达 PAD 彻底打消肿瘤临床总监对亚治疗浪费的顾虑。"
+        "regulatoryRiskZh": "ICH S9 针对晚期癌症等适用人群讨论两种常用起点。非啮齿类需有适用性依据，未规定必须机械取较小值或维持六倍游离 AUC 边际。",
+        "scientificCritiqueZh": "以 60 kg 成人计算，大鼠 60 mg/kg 折算后除以 10 得 58.38 mg，犬 3 mg/kg 折算后除以 6 得 16.22 mg。",
+        "crossFunctionalImpactZh": "结合药效锚点、预期危害和可监测性论证递增及停止条件，不以到达 PAD 为单一目标。"
       },
       {
         "id": "OPT_B",
@@ -232,24 +232,20 @@
     ],
     "formulas": [
       {
-        "title": "ICH S9 啮齿类 1/10 STD10 与非啮齿类 1/6 HNSTD 人等效剂量（BSA/Km）双轨方程",
-        "latex": "\\text{HED}_{\\text{mg}} = \\text{Dose}_{\\text{animal}} \\times \\frac{K_{m,\\text{animal}}}{K_{m,\\text{human}}} \\times W_{\\text{human}}, \\qquad \\text{Start}_{\\text{S9}} = \\min\\!\\left(\\frac{\\text{HED}_{\\text{STD10,rodent}}}{10},\\; \\frac{\\text{HED}_{\\text{HNSTD,non-rodent}}}{6}\\right)",
+        "title": "基于不同毒性终点的两个比较量",
+        "latex": "HED_{mg}=D_a\\frac{K_{m,a}}{37}\\times60,\\quad D_r=HED_{STD10}/10,\\quad D_n=HED_{HNSTD}/6",
         "variablesZh": [
-          "K_{m,\\text{animal}} / K_{m,\\text{human}}：体表面积换算因子（大鼠 6、食蟹猴 12、比格犬 20、成人 60 kg 基准 37）",
-          "\\text{STD10}：啮齿类中诱发 10% 严重毒性（致死或不可逆毒性）的剂量",
-          "\\text{HNSTD}：非啮齿类中未诱发致死、危及生命或不可逆毒性的最高非严重毒性剂量"
+          "Da 用 mg/kg。STD10 指约 10% 动物出现严重毒性的剂量，HNSTD 是未见严重毒性的最高剂量。"
         ],
-        "interpretationZh": "当非啮齿类（犬或猴）在体表面积折算或游离暴露口径下更为敏感时，ICH S9 要求采用 1/6 HNSTD 覆盖 1/10 啮齿类 STD10，从制度上杜绝跨种属毒性低估。"
+        "interpretationZh": "两个终点不能互换，选择参考种属还取决于相关性及临床监测可行性。"
       },
       {
-        "title": "血浆游离分数（fu）校正的跨种属暴露安全边际（Unbound Safety Margin）",
-        "latex": "\\text{AUC}_{u,\\text{human}} = \\frac{\\text{Dose}_{\\text{FIH}} \\cdot F}{\\text{CL}_{\\text{pred}}} \\cdot f_{u,\\text{human}}, \\qquad \\text{SM}_{u,\\text{HNSTD}} = \\frac{\\text{AUC}_{\\text{total,HNSTD}} \\cdot f_{u,\\text{dog}}}{\\text{AUC}_{u,\\text{human}}} \\ge 6",
+        "title": "按口服表观清除率计算游离暴露",
+        "latex": "AUC_{u,h}=D_h f_{u,h}/(CL/F)_h,\\quad M_u=AUC_{u,dog}/AUC_{u,h}",
         "variablesZh": [
-          "f_{u,\\text{human}},\\; f_{u,\\text{dog}}：人及毒理敏感种属血浆游离药物分数；直接决定组织靶点与脱靶暴露",
-          "\\text{CL}_{\\text{pred}} / F：基于异速缩放与肝细胞 IVIVE 联合预测的人口服表观清除率",
-          "\\text{SM}_{u,\\text{HNSTD}}：人起始剂量预测游离暴露相对于敏感种属 HNSTD 游离暴露的真实安全倍数"
+          "剂量 mg，CL/F 用 L/h，暴露 mg·h/L 等于 µg·h/mL。"
         ],
-        "interpretationZh": "当人血浆游离分数显著高于啮齿类时，仅比较总药浓度或 BSA 剂量会造成虚假安全感；唯有按游离暴露核算安全边际才能通过 FDA 药理毒理与临床药理双重审评。"
+        "interpretationZh": "剂量除以 6 的算术与实际游离暴露边际是两件事，后者需要可比的犬与人体 AUC。"
       }
     ],
     "codeSnippets": [
@@ -257,12 +253,12 @@
         "language": "R (nlme/lme4)",
         "title": "ICH S9 双轨起始剂量（1/10 STD10 vs 1/6 HNSTD）与游离暴露安全边际核验脚本",
         "code": "# ONC-811 Pre-IND ICH S9 Starting Dose & Unbound Exposure Margin Verification\nW_human <- 60      # kg standard adult body weight\nKm_human <- 37     # FDA 2005 / ICH S9 adult BSA factor\n\n# 1. BSA-based HED & ICH S9 starting candidates\nrat_std10 <- 60;  Km_rat <- 6\ndog_hnstd <- 3.0; Km_dog <- 20\ndog_noael <- 1.0\n\nhed_rat_std10 <- rat_std10 * (Km_rat / Km_human) * W_human\nstart_rat_s9  <- hed_rat_std10 / 10\n\nhed_dog_hnstd <- dog_hnstd * (Km_dog / Km_human) * W_human\nstart_dog_s9  <- hed_dog_hnstd / 6\n\nstart_non_onc <- (dog_noael * (Km_dog / Km_human) * W_human) / 10\n\n# 2. Unbound exposure safety margin verification\npred_CL_F_Lhr <- 18.0\nfu_human <- 0.12\ndog_hnstd_auc_u_ugHrmL <- 0.92  # measured at 3 mg/kg in 28-day GLP dog\n\neval_dose <- function(dose_mg) {\n  auc_total <- dose_mg / pred_CL_F_Lhr      # ug*hr/mL (= mg / L/hr)\n  auc_u     <- auc_total * fu_human\n  margin_u  <- dog_hnstd_auc_u_ugHrmL / auc_u\n  c(Dose_mg = dose_mg, Pred_AUCu = round(auc_u, 3), Dog_HNSTD_Margin_u = round(margin_u, 1))\n}\n\ncat(sprintf('1/10 Rat STD10 = %.1f mg | 1/6 Dog HNSTD = %.1f mg | 1/10 Dog NOAEL = %.1f mg\\n',\n            start_rat_s9, start_dog_s9, start_non_onc))\nprint(rbind(eval_dose(15), eval_dose(30), eval_dose(50), eval_dose(60)))",
-        "purposeZh": "在 Pre-IND 会议包准备阶段一键交叉核验大鼠 1/10 STD10、比格犬 1/6 HNSTD、非肿瘤 1/10 NOAEL 及对应人预测游离暴露安全边际。"
+        "purposeZh": "分别输入大鼠 60 mg/kg 与犬 3 mg/kg，核对物种、终点和除数。面板的药理分支仅供比较。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
       "labelZh": "ONC-811 肿瘤小分子 ICH S9：1/10 大鼠 STD10 (60 mg/kg) 起始定标",
-      "targetHintZh": "比较大鼠 STD10 与犬 HNSTD 在课堂模型中的体表面积换算，区分毒性终点及相应除数。",
+      "targetHintZh": "分别输入大鼠 60 mg/kg 与犬 3 mg/kg，核对物种、终点和除数。面板的药理分支仅供比较。",
       "params": {
         "modalityMode": "ONCOLOGY_ICH_S9",
         "toxSpecies": "RAT",
@@ -276,25 +272,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "ONC-811 团队最终以比格犬敏感种属 1/6 HNSTD 定锚 15 mg QD 作为 FIH 起始剂量，同步在 Pre-IND 会议包中呈递人/犬/大鼠血浆游离分数（fu）校正后的游离暴露安全边际（约 9× 低于犬 HNSTD）与 45–50 mg PAD 路线图，并嵌入单人加速滴定（15 -> 30 -> 60 mg）快速过渡至 BOIN 递增，成功获 FDA 30 天零发补一次放行 IND 且仅用 2 例首队列患者即迈入有效暴露窗。",
+    "executiveSummaryZh": "以 60 kg 成人计算，大鼠 60 mg/kg 折算后除以 10 得 58.38 mg，犬 3 mg/kg 折算后除以 6 得 16.22 mg。若犬对本药毒性更具临床相关性，可优先评估较低的犬换算量。15 mg 在 CL/F=18 L/h、fu=0.12 时预测 AUC_u 为 0.10 µg·h/mL。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：锁定敏感种属与游离暴露桥接证据链",
-        "detailZh": "联合 DMPK 与毒理在 28 天 GLP 报告中补充人/犬/大鼠体外血浆蛋白结合（PPB）与肝细胞代谢谱对比，书面论证比格犬在靶点毒性与游离暴露上均优于大鼠，正式依据 ICH S9 选定 1/6 犬 HNSTD（15 mg QD）。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核实大鼠和犬的严重毒性定义、可逆性、给药周期与人相关性。",
         "deliverable": "Pre-IND Cross-Species Toxicity & Unbound Exposure Justification Table"
       },
       {
-        "stepTitle": "第二步：耦合 PAD 目标与早期加速滴定缓解临床焦虑",
-        "detailZh": "用异种移植 PK/PD 模型定量向肿瘤临床团队展示：15 mg 仅距 PAD（40–50 mg）约 3 倍，通过在 Cohort 1–2 部署单人加速滴定（ATD）+ 实时首剂 PK 校验，2 个月内即可安全触达活性窗，完全无需冒 50 mg 暂停风险。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "分别报告两种换算量，叠加动物和人体游离暴露预测，检验低清除率情景。",
         "deliverable": "FIH Escalation & Real-Time PK Gate Protocol Section"
       },
       {
-        "stepTitle": "第三步：在 FDA Pre-IND Type B 会议前置锁定安全监测与升阶阈值",
-        "detailZh": "在 Pre-IND Briefing Book 主动提交 15 mg 起始剂量推导、游离 AUC 暴露上限及向 BOIN 切换的明确临床/PK 门控标准，提前拿到 FDA 药理毒理与临床药理审评团队的书面一致认可。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "结合药效锚点、预期危害和可监测性论证递增及停止条件，不以到达 PAD 为单一目标。",
         "deliverable": "FDA Pre-IND Type B Briefing Book & Agreed Meeting Minutes"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 肿瘤审评部门（OCE 与 DHOT 药理毒理审评团队）对 ICH S9 起始剂量的核心底线是「敏感种属不漏判、游离暴露不虚高、首剂监测可执行」。只要申办方主动识别出非啮齿类更敏感并坦诚呈现 fu 漂移，而非试图靠啮齿类 1/10 STD10 蒙混过关，审评员往往会积极支持后续通过加速滴定（ATD）或灵活翻倍爬坡快速逼近有效剂量。",
+    "fdaNegotiationDynamicsZh": "ICH S9 针对晚期癌症等适用人群讨论两种常用起点。非啮齿类需有适用性依据，未规定必须机械取较小值或维持六倍游离 AUC 边际。",
     "relatedPrecedentIds": [
       "P01-SOTORASIB",
       "P16-PI3K-ODAC-MOBOCERTINIB"
@@ -332,7 +328,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND ICH S9 Oncology FIH Starting Dose Justification Memo (Module 2.4 / Type B)",
       "templateType": "Pre-IND Regulatory Justification Memo",
-      "contentEn": "MEMORANDUM — ONC-811 FIH STARTING DOSE SELECTION (ICH S9 SENSITIVE-SPECIES ALIGNMENT)\n\n1. Nonclinical Toxicology Benchmarks (28-Day GLP):\n   - Rat STD10 = 60 mg/kg/day (HED = 584 mg; 1/10 STD10 = 58.4 mg; fu_rat = 0.04; Unbound AUC = 1.60 ug*h/mL).\n   - Beagle Dog HNSTD = 3.0 mg/kg/day (HED = 97.3 mg; 1/6 HNSTD = 16.2 mg; fu_dog = 0.10; Unbound AUC = 0.92 ug*h/mL). Severe hemorrhagic enteropathy and Grade 4 neutropenia observed at 10 mg/kg/day.\n2. Governing ICH S9 Determination:\n   - Per ICH S9 Section 3.3, because the non-rodent (dog) is the more sensitive species and human plasma protein binding (fu_human = 0.12) closely tracks dog rather than rat, 1/6 Dog HNSTD governs FIH starting dose selection.\n3. Proposed FIH Starting Dose & Margin:\n   - 15 mg oral QD (predicted human total AUC = 0.83 ug*h/mL; unbound AUC = 0.10 ug*h/mL -> 9.2-fold unbound safety margin below Dog HNSTD).\n4. Bridging to Preclinical PAD (40-50 mg QD):\n   - Single-patient accelerated titration (15 -> 30 -> 60 mg) with real-time Cycle 1 Day 1 PK review transitions automatically to BOIN upon first Grade >=2 drug-related toxicity or exposure surpassing 0.30 ug*h/mL unbound AUC.",
+      "contentEn": "ONC-811 · Toxicology reference selection\n\nThe rat STD10 calculation gives 58.38 mg and the dog HNSTD calculation gives 16.22 mg. Assess the relevance of each species, target organs, reversibility and exposure measurements.\n\nAt 15 mg, the stated CL/F and human free fraction imply an unbound AUC of 0.10 µg·h/mL. Use measured dog exposure for the comparison. The HNSTD dose divisor alone does not define an exposure margin.",
       "usageNotesZh": "直接嵌入 Pre-IND Type B 会议简报及 IND Module 2.4/2.7.2 转化药理章节，供毒理、临床与法规三方联签定稿。"
     }
   },

@@ -1,0 +1,123 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+
+// The reviewed metadata lives outside the web bundle. No external service is
+// needed in CI. A source change requires checking the corresponding row again.
+const dir = 'docs/reviews/ee9abce/';
+function rows(file: string): Record<string, string>[] {
+  const [head, ...lines] = readFileSync(dir + file + '.tsv', 'utf8').trimEnd().split(/\r?\n/);
+  const keys = head.split('\t');
+  return lines.map(line => {
+    const fields = line.split('\t');
+    expect(fields, file + ' ' + fields[0]).toHaveLength(keys.length);
+    return Object.fromEntries(keys.map((key, i) => [key, fields[i]]));
+  });
+}
+
+interface Source {
+  id: string;
+  title: string;
+  year: number;
+  identifier?: string;
+  url: string;
+}
+interface Item {
+  id: string;
+  titleZh: string;
+  act3Quantitative?: { simulatorType: string };
+  citations: Source[];
+}
+function read(folder: string): Item[] {
+  const path = 'library/' + folder + '/';
+  return readdirSync(path).filter(n => n.endsWith('.json')).map(n => JSON.parse(readFileSync(path + n, 'utf8')));
+}
+const lessons = read('cases');
+const items = [...lessons, ...read('guidances'), ...read('precedents')];
+const sources = items.flatMap(item => item.citations);
+const byId = new Map(sources.map(c => [c.id, c]));
+const papers = rows('pubmed');
+const regulatory = rows('regulatory');
+const norm = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^\p{Letter}\p{Number}]/gu, '');
+
+// Medline often shortens ending pages. Allow complete ranges as well as
+// indexed abbreviations, supplements and electronic article numbers.
+function pagesMatch(title: string, pages: string) {
+  const first = pages.split(/[,;]/)[0];
+  if (!first) return false;
+  const full = first.replace(/^([A-Z]?)(\d+)-(\d+)/, (_, prefix, start, end) =>
+    prefix + start + '-' + prefix + start.slice(0, Math.max(0, start.length - end.length)) + end);
+  return [first, full].some(p => norm(title).endsWith(norm(p)));
+}
+
+it('covers every active citation ID once across both reviewed tables', () => {
+  const pinned = [...papers, ...regulatory].flatMap(r => r.citations.split(' '));
+  expect(pinned.sort()).toEqual(sources.map(c => c.id).sort());
+  expect(byId.size).toEqual(sources.length);
+  expect(new Set(papers.map(x => x.pmid)).size).toBe(190);
+  expect(new Set(regulatory.map(x => x.url)).size).toBe(140);
+  for (const { citations, ...body } of items) {
+    const local = citations.map(c => c.identifier);
+    for (const match of JSON.stringify(body).matchAll(/PMID[ :：#]*(\d{6,9})/gi)) {
+      expect(local, body.id).toContain('PMID ' + match[1]);
+    }
+  }
+});
+
+it('checks PubMed identity, listed authors in order, journal, dates, volume and pagination', () => {
+  for (const p of papers) {
+    for (const id of p.citations.split(' ')) {
+      const c = byId.get(id)!;
+      expect(c.url, id).toEqual('https://pubmed.ncbi.nlm.nih.gov/' + p.pmid + '/');
+      expect(c.identifier, id).toEqual('PMID ' + p.pmid);
+      const authors = c.title.split('. ')[0].replace(/ Jr\b/g, '').replace(/ et al$/, '');
+      expect(norm(authors).length, id).toBeGreaterThan(0);
+      expect(norm(p.authors).startsWith(norm(authors)), id).toBe(true);
+      expect(norm(c.title), id).toContain(norm(p.title));
+      expect(norm(c.title), id).toContain(norm(p.journal));
+      expect([p.year, p.electronicYear], id).toContain(String(c.year));
+      expect(norm(c.title), id).toContain(norm(c.year + p.volume + p.issue));
+      expect(pagesMatch(c.title, p.pagesOrPii), id + ' ' + p.pagesOrPii).toBe(true);
+      const doi = c.title.match(/\b10\.\d{4,9}\/\S+/i)?.[0];
+      if (doi) expect(norm(doi), id).toEqual(norm(p.doi));
+    }
+  }
+});
+
+it('checks regulator source URLs, application numbers, label editions and guidance dockets', () => {
+  for (const r of regulatory) {
+    expect(r.url).toMatch(/^https:\/\/(?:www\.fda\.gov|www\.accessdata\.fda\.gov|www\.ema\.europa\.eu)\//);
+    if (r.kind === 'application') expect(r.url).toContain('ApplNo=' + r.application);
+    if (r.kind === 'guidance') expect(r.guidancePdf).toMatch(/^https:\/\/www\.fda\.gov\//);
+    if (r.guidancePdf || r.kind === 'pdf') expect(r.pdfSha256).toMatch(/^[a-f0-9]{64}$/);
+    for (const id of r.citations.split(' ')) {
+      const c = byId.get(id)!;
+      expect(c.url, id).toBe(r.url);
+      if (r.application) {
+        expect(c.title + ' ' + c.identifier, id).toContain(r.application);
+        const numbers = [...(c.title + ' ' + c.identifier).matchAll(/\b(?:BLA|NDA|ANDA)\s*(\d{6})/g)].map(m => m[1]);
+        expect(numbers.every(n => n === r.application), id).toBe(true);
+      }
+      if (/lbl\.pdf$/i.test(r.url)) {
+        expect(String(c.year), id).toBe(r.sourceDate.slice(-4));
+        expect(c.title, id).not.toMatch(/Multi-Discipline Review|Clinical Pharmacology Review/i);
+      }
+      const docket = c.identifier?.match(/FDA-\d{4}-[A-Z]-\d+/)?.[0];
+      if (docket) expect(r.docket.split(' '), id).toContain(docket);
+    }
+  }
+});
+
+it('maps the individual science notes to the correct lesson, simulator and local citations', () => {
+  const cases = rows('cases');
+  expect(cases.map(r => r.case).sort()).toEqual(lessons.map(x => x.id).sort());
+  for (const item of lessons) {
+    const row = cases.find(r => r.case === item.id)!;
+    expect(row.title, item.id).toBe(item.titleZh);
+    expect(row.simulator, item.id).toBe(item.act3Quantitative!.simulatorType);
+    expect(row.citations.split(' '), item.id).toEqual(item.citations.map(x => x.id));
+    expect(row.finding.trim().length, item.id).toBeGreaterThan(0);
+  }
+  const table = readFileSync(dir + 'models.md', 'utf8');
+  const types = [...table.matchAll(/^\| \d+ \| \x60(\w+)\x60<br>/gm)].map(m => m[1]);
+  expect(types.sort()).toEqual([...new Set(cases.map(x => x.simulator))].sort());
+});

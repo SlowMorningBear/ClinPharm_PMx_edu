@@ -2,9 +2,9 @@
   "id": "C92",
   "order": 92,
   "wave": 14,
-  "titleZh": "可溶性靶点单抗（抗细胞因子/抗补体）FIH 首次人体：总靶点蓄积 100 倍假象（Total vs Free Target）与 >95% 游离靶点压制定标",
+  "titleZh": "可溶性靶点总量升至 85 倍后，怎样核对游离靶点抑制率？",
   "titleEn": "Soluble-Target mAb (Anti-Cytokine / Anti-Complement) FIH: Overcoming the 100-Fold Total Target Accumulation Paradox & Targeting >95% Free Target Suppression",
-  "subtitleZh": "抗可溶性炎症细胞因子（如 IL-1β / IL-6 / TSLP / 补体 C5 类）高亲和力单抗完成 FIH 首两队列，临床总监看到生物标志物报表大惊失色：「打完我们的拮抗抗体，患者血里靶细胞因子浓度竟暴涨了 80 倍——是不是发生了反常促炎反弹，赶紧紧急停试？！」殊不知这是经典可溶性靶点 TMDD 复合物半衰期延长（t1/2 由 1 小时拉长至 21 天）引发的「总靶点蓄积假象」！定量药理如何现场拆解 Total vs Free Target 动力学、规避游离检测「稀释解离伪影」，并精准锁定 >95% 游离靶点压制剂量？",
+  "subtitleZh": "复核游离靶点检测与样本稀释偏差，按总靶点及游离药浓度重算抑制幅度，再用功能读数验证。对应抑制仅约 86.4%。超过 99% 的是当时靶点中已结合比例。总靶点上升、组织分配和稀释再平衡均影响解释。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Pre-IND / FIH"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的抗可溶性细胞因子高亲和力 IgG1 单抗 SOL-920 FIH 总靶点蓄积危机与游离靶点压制定标为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的可溶性内源靶点抗体-配体 TMDD 理论基石（Davda & Hansen, mAbs 2010, PMID 20676036）、游离与总靶点生物标志物转化及稀释解离误差权威评述（Zheng, McIntosh & Wang, J Clin Pharmacol 2015, PMID 25707966）以及 Canakinumab（抗 IL-1β）总/游离靶点临床药理实证（Chakraborty et al., J Clin Pharmacol 2013, PMID 24122883）均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板以饱和清除模拟药物轨迹，未输入总靶点或组织分配。请用原案数据另算游离靶点相对基线的变化。",
   "learningObjectivesZh": [
-    "从第一性原理彻底掌握可溶性靶点单抗「总靶点暴涨 50–500 倍（Total Target Accumulation）」的数学机制：内源可溶性细胞因子固有半衰期极短（数分钟至数小时），一旦被单抗紧紧结合形成复合物，其消除半衰期被硬生生拉长至抗体自身的 ~21 天，蓄积倍数恰好逼近 k_deg / k_el,mAb！",
-    "深刻警惕直接检测「游离靶点（Free Target ELISA）」极易翻车的两大生物分析暗坑——样本稀释移位导致高浓度复合物体外重新解离（Dilution-Induced Dissociation）与基线游离靶点低至 pg/mL 级（压制 95% 后全员跌破 LLOQ），学会以「实测游离药 + 实测总靶点 + 机制 TMDD 模型反推真实在体游离靶点」黄金三角策略破局！",
-    "学会依据可溶性靶点基线浓度（R0）、合成周转率（k_syn/k_deg）及体内解离常数（KD,in vivo）精准定量 FIH 爬坡与 Phase 2 维持剂量，确保不仅压制外周血、更压制炎症局部组织 >95% 的游离活性靶点。"
+    "核对药物与靶点分子量、总靶点变化和同时点游离药，分开计算结合率与相对基线抑制率。",
+    "比较不同稀释度、孵育时间与回收率，检查检测过程是否扰动平衡。",
+    "用独立组织分配及功能数据检验病灶假设，避免将血浆中的结合率直接当作组织药效。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Fri 5:20 PM EST • Prior to Cohort 3 Sentinel Dosing",
     "urgencyTag": "Urgent SRC Review",
     "bodyEn": "Team,\n\nWe need an emergency review before Monday morning's Cohort 3 dosing for SOL-920 (high-affinity anti-soluble cytokine IgG1 antagonist mAb, KD = 30 pM, baseline free cytokine R0 = 40 pg/mL [~2 pM], intrinsic cytokine t1/2 = 2 hours).\n\nTwo alarming datasets just hit my desk from Cohorts 1 & 2 (10 mg and 30 mg IV):\n1. Our validated commercial sandwich ELISA for the cytokine showed serum levels skyrocketing from 40 pg/mL at baseline to 3,400 pg/mL (85-FOLD INCREASE!) by Day 14 in the 30 mg cohort! The clinical investigators are terrified SOL-920 is triggering a feedback cytokine storm or paradoxical target upregulation and want to pause Cohort 3 immediately.\n2. Meanwhile, our CRO attempted a 'free cytokine ELISA' (1:10 sample dilution, 2-hour incubation) on the Day 14 samples and reported 'only 60% free target suppression' at 30 mg — contradicting our preclinical projection of >98% suppression! If 30 mg only gives 60% suppression, do we need 10-fold higher doses (>300–1,000 mg) just to reach 95% suppression?\n\nPharmacometrics & Bioanalytical: explain what is actually happening by Sunday night so SRC can decide whether to halt, hold, or escalate!",
-    "walkthroughZh": "周五傍晚临近下周一 Cohort 3 哨兵给药，SRC 主席发来紧急停试预警！刚读出的抗可溶性细胞因子高亲和力单抗 SOL-920（KD = 30 pM）前两队列（10 mg、30 mg）数据把临床研究者吓得魂飞魄散：首先，外周血靶细胞因子浓度在第 14 天竟从基线 40 pg/mL 暴涨 85 倍飙升到 3,400 pg/mL！临床怀疑药物引发了反常促炎风暴想紧急叫停！更乱上添乱的是，外包 CRO 用 1:10 稀释、孵育 2 小时的常规「游离细胞因子 ELISA」测出 30 mg 组游离靶点「仅压制了 60%」，与临床前预测的 >98% 截然相反！团队陷入双重危机：既可能冤枉好药紧急停试，又可能被 CRO 假性偏高的游离靶点读数误导而盲目拉高 10 倍剂量！定量药理与生物分析必须连夜拆解这两大可溶性靶点经典迷雾！",
+    "walkthroughZh": "读信时先核对以下问题。核对药物与靶点分子量、总靶点变化和同时点游离药，分开计算结合率与相对基线抑制率。比较不同稀释度、孵育时间与回收率，检查检测过程是否扰动平衡。",
     "assetProfile": [
       {
         "label": "Asset & Soluble Target",
@@ -62,7 +62,7 @@
       },
       {
         "label": "Observed Drug Exposure",
-        "value": "30 mg IV Day 14 Free SOL-920 = 2.8 μg/mL (~18,700 pM = 620× KD → True In Vivo Free Suppression >99%!)"
+        "value": "At Day 14, 2.8 µg/mL free drug equals 18.67 nM. Given an 85-fold total target increase, check the remaining free target relative to baseline."
       },
       {
         "label": "Regulatory Benchmark",
@@ -131,23 +131,23 @@
         "summaryZh": "正确拆解了总靶点假象，却只看健康人外周血游离压制而忽略炎症病灶组织抗体低分配与高细胞因子合成，过早终止爬坡。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "缺乏中高剂量（100–300 mg）人体安全/PK 数据支撑，一旦进入炎症患者 Phase 2 发现局部病灶压制不足，将被迫重返 Phase 1 补爬高剂量延误 12 个月。",
-        "scientificCritiqueZh": "外周血抗体浓度是炎症滑膜/皮肤组织间液的 4–5 倍，且炎症病灶局部细胞因子合成速率远高于健康人血浆，30 mg 外周血 99% 压制往往对应组织局部仅 60%–75% 压制！",
+        "scientificCritiqueZh": "原案超过 99% 的是当前总靶点中的结合比例，不能由此确定血浆或组织的游离靶点相对基线下降超过 99%。",
         "crossFunctionalImpactZh": "把极具胜算的 Phase 2 PoC 推入组织欠暴露失败陷阱。"
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：用 TMDD 模型证清 85 倍总靶点系失活复合物蓄积（联动 hsCRP 无升高）并揭露 1:10 稀释解离伪影；改以游离药 + 药耐受总靶点反演游离压制，继续爬坡至 100–300 mg 锁定病灶组织 >95% 压制窗",
-        "summaryZh": "一次破解「总靶点暴涨恐慌」、「游离 ELISA 稀释伪影」与「血浆 vs 病灶组织压制差」三重陷阱，自信放行 Cohort 3 并精准锁定 Phase 2 组织有效剂量。",
+        "label": "方案 D：复核游离靶点检测与样本稀释偏差，按总靶点及游离药浓度重算抑制幅度，再用功能读数验证",
+        "summaryZh": "对应抑制仅约 86.4%。超过 99% 的是当时靶点中已结合比例。总靶点上升、组织分配和稀释再平衡均影响解释。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全对标 Canakinumab（抗 IL-1β）与 Omalizumab（抗 IgE）的 FDA 黄金审评先例及 ICH M10 生物分析配体结合规范，赢得 SRC 与 FDA 双重高度认可。",
-        "scientificCritiqueZh": "用实测游离药 + 总靶点双变量精确反演体内真实 KD,in vivo 与游离靶点动态（误差远低于稀释游离 ELISA），同时通过血浆-组织分区 TMDD 模型科学外推炎症组织 >95% 压制所需的 150–300 mg 剂量范围。",
-        "crossFunctionalImpactZh": "瞬间平息临床研究者停试恐慌、纠正生物分析方法学方向、确保 Cohort 3 周一按期顺利给药并护航 Phase 2 组织疗效大捷！"
+        "regulatoryRiskZh": "总靶点与游离药联合测量有助于检验机制假说，仍需检测特异性、复合物活性、结合动力学和组织证据。hsCRP 未升高不能证明病灶抑制超过 95%。",
+        "scientificCritiqueZh": "总靶点为基线 85 倍，游离药 2.8 µg/mL 按 150 kDa 折合 18.67 nM。若 KD=0.030 nM，游离靶点相对基线约为 85×0.030/(18.67+0.030)=13.6%。",
+        "crossFunctionalImpactZh": "用独立组织分配及功能数据检验病灶假设，避免将血浆中的结合率直接当作组织药效。"
       }
     ]
   },
   "act3Quantitative": {
     "simulatorType": "tmdd_qss_sink",
-    "simulatorTitleZh": "可溶性靶点 TMDD 结合平衡、药物耗竭与 >95% 游离靶点压制定标引擎",
+    "simulatorTitleZh": "简化 TMDD 药物轨迹和模型结合比例",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 从浓度与结合常数核对占有率",
@@ -228,37 +228,33 @@
     ],
     "formulas": [
       {
-        "title": "可溶性靶点「总靶点暴涨蓄积倍数」与真实在体游离靶点压制方程（Davda & Hansen 2010）",
-        "latex": "\\frac{R_{\\text{tot,ss}}}{R_0} \\approx 1 + \\frac{C_{\\text{free}}}{K_D + C_{\\text{free}}} \\cdot \\left(\\frac{k_{\\text{deg}}}{k_{\\text{el,RC}}} - 1\\right) \\xrightarrow{C_{\\text{free}} \\gg K_D} \\frac{k_{\\text{deg}}}{k_{\\text{el,RC}}} = \\frac{t_{1/2,\\text{mAb}}}{t_{1/2,\\text{target}}}",
+        "title": "稳态总靶点与复合物周转",
+        "latex": "\\theta=C_f/(K_D+C_f),\\quad R_{tot,ss}/R_0=\\frac{k_{deg}}{(1-\\theta)k_{deg}+\\theta k_{RC}}",
         "variablesZh": [
-          "R_{\\text{tot,ss}} / R_0：稳态总靶点相对基线的理论最大蓄积倍数（当游离细胞因子 t1/2=2h、抗体复合物 t1/2=20天=480h 时，理论极限蓄积倍数高达 480/2 = 240 倍！Day 14 实测 85 倍完全符合蓄积上升曲线！）",
-          "k_{\\text{deg}}：游离可溶性靶点固有快速清除速率（本案 8.3 d⁻¹，t1/2 = 2h）",
-          "k_{\\text{el,RC}}：抗体-靶点复合物消除速率（通常近似游离单抗线性消除速率 ~0.035 d⁻¹，t1/2 = 20 天）"
+          "θ 为结合比例，kdeg 和 kRC 分别是游离靶点与复合物消除速率，假设合成速率恒定。"
         ],
-        "interpretationZh": "这一优雅的闭式解析公式一秒钟就能让 CMO 与全院临床研究者豁然开朗：高亲和力单抗并未诱发任何细胞因子分泌增加，仅仅是把短命的 2 小时细胞因子「锁进 20 天长寿的失活抗体保险箱」里，总靶点自然蓄积百倍！总靶点上升轨迹反而成了验证体内真实 KD 的最佳黄金读出！"
+        "interpretationZh": "按结合比例加权的是清除速率。完全结合时比值趋于 kdeg/kRC，不能默认第 14 天已经达到稳态。"
       },
       {
-        "title": "通过「实测游离药 + 实测总靶点」无偏反推在体游离靶点与稀释解离误差剖析（Zheng et al. 2015）",
-        "latex": "R_{\\text{free,in vivo}} = \\frac{R_{\\text{tot}} \\cdot K_{D,\\text{in vivo}}}{K_{D,\\text{in vivo}} + C_{\\text{free}}}, \\qquad \\%\\text{Suppression} = \\left(1 - \\frac{R_{\\text{free,in vivo}}}{R_0}\\right) \\times 100\\%, \\qquad \\text{Dilution Shift: } C_{\\text{free}}' = \\frac{C_{\\text{free}}}{\\text{DF}} \\Rightarrow R_{\\text{free}}' \\uparrow",
+        "title": "相对基线的游离靶点抑制",
+        "latex": "R_f=R_{tot}\\frac{K_D}{K_D+C_f},\\quad S=100(1-R_f/R_0)\\%",
         "variablesZh": [
-          "R_{\\text{free,in vivo}}：由实测总靶点 R_tot、实测游离抗体 C_free 与 TMDD 联合拟合出的在体真实 KD_in vivo 无偏反推的真实游离活性靶点浓度",
-          "\\text{DF}：体外游离 ELISA 样本稀释倍数（如 1:10 稀释令游离药浓度骤降 10 倍，按质量作用定律直接迫使高浓度复合物解离释放出 5–10 倍的假性游离靶点！）",
-          "\\%\\text{Suppression}：临床有效目标通常要求组织间液谷值游离靶点压制 ≥ 90%–95%（对于补体 C5 等级联放大靶点甚至要求 >99%）"
+          "同一时间点的游离药和 KD 使用相同摩尔浓度单位。R0 是给药前游离靶点。"
         ],
-        "interpretationZh": "彻底揭示为何 CRO 的 1:10 稀释游离 ELISA 会把真实的 99.5% 压制错报成 60%：在总靶点蓄积 85 倍的血清中，稀释叠加 2 小时固相捕获板单向抽吸游离靶点，把质量作用平衡彻底扯偏！改用「游离药 + 总靶点 TMDD 联合反演」才是 FDA 与工业界公认的金标准！"
+        "interpretationZh": "稀释可能改变复合物解离与回收。应核对取样、孵育和回算方法，不能从稀释倍数直接推断原位游离浓度。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
-        "title": "可溶性靶点单抗 Total Target 百倍蓄积、真实 Free Target 压制与组织间液外推模拟（mrgsolve R）",
-        "code": "# Soluble Target mAb (SOL-920) QSS-TMDD: Total Target Surge vs True Free Suppression\n# Demonstrates why 85-fold Total Cytokine Surge = >99% True Free Suppression!\nlibrary(mrgsolve)\n\ncode <- '\n$PARAM\n  CL   = 0.22,   V1 = 3.1,   Q = 0.65,   V2 = 2.6,  // Human IgG1 linear PK (L/d, L)\n  KD   = 0.03,   // 30 pM = 0.03 nM\n  R0   = 0.002,  // Baseline free cytokine = 2 pM = 0.002 nM (40 pg/mL)\n  KDEG = 8.32,   // Free cytokine t1/2 = 2 hr -> ln(2)/(2/24) = 8.32 /day\n  KINT = 0.035,  // Drug-cytokine complex elimination ~ mAb linear k_el (~20 d t1/2)\n  F_TIS = 0.20,  // Inflamed tissue interstitial mAb partition vs plasma\n  SYN_X = 10.0   // Inflamed tissue local cytokine synthesis upregulation\n\n$CMT CENT PERIPH RTOT\n$MAIN\n  double KSYN = R0 * KDEG;\n  RTOT_0 = R0;\n\n$ODE\n  double CTOT = CENT / V1; // nM (dose entered in nmol)\n  double CFREE = 0.5 * ((CTOT - RTOT - KD) + sqrt(pow(CTOT - RTOT - KD, 2) + 4*KD*CTOT));\n  double RC    = RTOT * CFREE / (KD + CFREE);\n  double RFREE = RTOT - RC;\n  dxdt_CENT   = -(CL/V1)*CFREE*V1 - (Q/V1)*CFREE*V1 + (Q/V2)*PERIPH - KINT*RC*V1;\n  dxdt_PERIPH =  (Q/V1)*CFREE*V1 - (Q/V2)*PERIPH;\n  dxdt_RTOT   =  KSYN - KDEG*RFREE - KINT*RC;\n\n$CAPTURE\n  CFREE_ugmL = CFREE * 0.15,\n  RTOT_fold  = RTOT / R0,\n  RFREE_pct_supp_plasma = 100 * (1 - RFREE / R0),\n  // Approximate tissue free suppression accounting for 20% mAb partition & local upregulation\n  CTIS_nM    = CFREE * F_TIS,\n  RFREE_pct_supp_tissue = 100 * (CTIS_nM / (KD * SYN_X + CTIS_nM))\n'\n\nmod <- mcode('sol920_tmdd', code)\n# Compare 30 mg (200 nmol) vs 150 mg (1000 nmol) vs 300 mg (2000 nmol) IV\nout <- mod %>% ev(amt = c(200, 1000, 2000), cmt = 1) %>% mrgsim(end = 28, delta = 1)\nprint(subset(as.data.frame(out), time %in% c(0, 7, 14, 28),\n             select = c(ID, time, CFREE_ugmL, RTOT_fold, RFREE_pct_supp_plasma, RFREE_pct_supp_tissue)))",
-        "purposeZh": "用 mrgsolve 精确复现 30 mg IV 第 14 天总靶点暴涨近百倍（RTOT_fold）同时血浆真实游离靶点被压制 >99% 的数学全貌，并定量揭示为何需继续爬坡至 150–300 mg 才能确保炎症病灶组织（仅 20% 抗体分配 + 10× 局部上调）维持 >95% 游离靶点压制！"
+        "title": "血浆游离与总靶点的快速平衡模型示例",
+        "code": "# Soluble Target mAb (SOL-920) rapid-equilibrium TMDD: Total Target Surge vs True Free Suppression\n# Compare bound fraction and suppression relative to pretreatment free target.\nlibrary(mrgsolve)\n\ncode <- '\n$PARAM\n  CL   = 0.22,   V1 = 3.1,   Q = 0.65,   V2 = 2.6,  // Human IgG1 linear PK (L/d, L)\n  KD   = 0.03,   // 30 pM = 0.03 nM\n  R0   = 0.002,  // Baseline free cytokine = 2 pM = 0.002 nM (40 pg/mL)\n  KDEG = 8.32,   // Free cytokine t1/2 = 2 hr -> ln(2)/(2/24) = 8.32 /day\n  KINT = 0.035  // Drug-cytokine complex elimination ~ mAb linear k_el (~20 d t1/2)\n\n$CMT CENT PERIPH RTOT\n$MAIN\n  double KSYN = R0 * KDEG;\n  RTOT_0 = R0;\n\n$ODE\n  double CTOT = CENT / V1; // nM (dose entered in nmol)\n  double CFREE = 0.5 * ((CTOT - RTOT - KD) + sqrt(pow(CTOT - RTOT - KD, 2) + 4*KD*CTOT));\n  double RC    = RTOT * CFREE / (KD + CFREE);\n  double RFREE = RTOT - RC;\n  dxdt_CENT   = -(CL/V1)*CFREE*V1 - (Q/V1)*CFREE*V1 + (Q/V2)*PERIPH - KINT*RC*V1;\n  dxdt_PERIPH =  (Q/V1)*CFREE*V1 - (Q/V2)*PERIPH;\n  dxdt_RTOT   =  KSYN - KDEG*RFREE - KINT*RC;\n\n$TABLE\n  double free_nM = 0.5 * ((CENT/V1-RTOT-KD) + sqrt(pow(CENT/V1-RTOT-KD,2) + 4*KD*CENT/V1));\n  capture CFREE_ugmL = free_nM * 0.15;\n  capture RTOT_fold = RTOT/R0;\n  capture bound_pct = 100*free_nM/(KD+free_nM);\n  capture suppression_pct = 100*(1-RTOT_fold*KD/(KD+free_nM));\n'\nmod <- mcode('sol920_tmdd', code)\n# Independent single-dose subjects, 30, 150 and 300 mg at 150 kDa.\ndoses <- expand.ev(amt = c(200, 1000, 2000), cmt = 1)\nout <- mrgsim(mod, data = doses, end = 28, delta = 1)\nprint(subset(as.data.frame(out), time %in% c(0, 7, 14, 28),\n             select = c(ID, time, CFREE_ugmL, RTOT_fold, bound_pct, suppression_pct)))",
+        "purposeZh": "面板以饱和清除模拟药物轨迹，未输入总靶点或组织分配。请用原案数据另算游离靶点相对基线的变化。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "SOL-920 可溶性靶点单抗总靶点蓄积 100× vs 游离靶点压制 95%",
-      "targetHintZh": "观察低 Kss（高亲和力）下充分剂量使游离靶点占有率维持 >95% 而非线性消耗被压制。",
+      "labelZh": "SOL-920 · 简化 TMDD 药物轨迹和模型结合比例",
+      "targetHintZh": "面板以饱和清除模拟药物轨迹，未输入总靶点或组织分配。请用原案数据另算游离靶点相对基线的变化。",
       "params": {
         "dose_mg": 300,
         "clLinear_Lday": 0.2,
@@ -268,25 +264,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "定量药理与生物分析连夜交付可溶性靶点 QSS-TMDD 模拟与体外加标解离验证报告，在周日晚间紧急 SRC 会议一锤定音：一方面用 30 mg 第 14 天实测 85 倍总靶点精准拟合出人体在体真实 KD = 34 pM（与体外 30 pM 严丝合缝！），结合临床 hsCRP 无升高铁证彻底证清总靶点飙升纯属「失活复合物长寿蓄积」而非促炎风暴；另一方面现场复现 CRO 1:10 稀释 2 小时孵育引发的体外解离伪影，决定正式以「实测游离药 + 高耐药总靶点 TMDD 反演模型 + 下游功能炎症通路 PD」作为主药效标尺，周一准时放行 Cohort 3（100 mg）与 Cohort 4（300 mg）成功锁定炎症病灶 >95% 游离靶点压制窗！",
+    "executiveSummaryZh": "总靶点为基线 85 倍，游离药 2.8 µg/mL 按 150 kDa 折合 18.67 nM。若 KD=0.030 nM，游离靶点相对基线约为 85×0.030/(18.67+0.030)=13.6%。对应抑制仅约 86.4%。超过 99% 的是当时靶点中已结合比例。总靶点上升、组织分配和稀释再平衡均影响解释。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：紧急交付可溶性靶点 TMDD 拟合与体外解离对照验证，48 小时内化解 SRC 停试危机",
-        "detailZh": "同步拟合 Cohort 1（10 mg）与 Cohort 2（30 mg）的游离 SOL-920 与总靶点暴涨曲线，证明实测 85 倍蓄积完全落于失活复合物半衰期延长理论预测带内；并在空白人血清加标「3,400 pg/mL 饱和复合物 + 2.8 μg/mL 抗体」复现 CRO 1:10 稀释假性解离读数，彻底澄清误会。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核对药物与靶点分子量、总靶点变化和同时点游离药，分开计算结合率与相对基线抑制率。",
         "deliverable": "Emergency SRC Soluble-Target TMDD & Free-Assay Artifact Reconciliation Memo"
       },
       {
-        "stepTitle": "第二步：重构生物分析转化标志物体系（游离药 + 药耐受总靶点 + 下游功能 PD）",
-        "detailZh": "正式停用失真的长孵育稀释游离 ELISA；保留并按 ICH M10 验证抗非竞争表位「药物耐受总靶点法」（确保高浓度抗体下 100% 线性回收总靶点），配对游离药检测、可选超快非稀释微流控法（Gyrolab 5 分钟接触）及下游 hsCRP / 磷酸化信号通路功能 PD。",
-        "deliverable": "Revised ICH M10 Biomarker & Target Engagement Assay Strategy"
+        "stepTitle": "比较定量情景",
+        "detailZh": "比较不同稀释度、孵育时间与回收率，检查检测过程是否扰动平衡。",
+        "deliverable": "Fit-for-purpose target assay assessment and drug quantification report"
       },
       {
-        "stepTitle": "第三步：建立「血浆 + 炎症组织间液」双区可溶性靶点模型，精准锁定 Phase 2 组织 >95% 压制剂量",
-        "detailZh": "放行 100 mg 与 300 mg 队列，纳入组织间液 15%–25% 抗体分配比与患者病灶 10× 细胞因子上调情景，确定 150–300 mg Q4W 足以同时实现外周血 >99% 与病灶组织 >95% 游离靶点持续压制。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "用独立组织分配及功能数据检验病灶假设，避免将血浆中的结合率直接当作组织药效。",
         "deliverable": "Plasma-Tissue Soluble-Target TMDD Phase 2 Dose Selection Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA OCP 与生物标志物审评员极其熟悉可溶性靶点单抗（Canakinumab 抗 IL-1β、Omalizumab 抗 IgE、Siltuximab 抗 IL-6、Eculizumab/Ravulizumab 抗 C5 等）的「总靶点蓄积 100 倍」规律，反而对申办方呈递未经解离误差校验的「稀释游离 ELISA 读数」高度怀疑！只要申办方主动展示「游离药 + 药耐受总靶点 TMDD 联合拟合校验在体 KD」并辅以实际临床炎症下游 PD 互证，FDA 审评通常会给予极高评价！",
+    "fdaNegotiationDynamicsZh": "总靶点与游离药联合测量有助于检验机制假说，仍需检测特异性、复合物活性、结合动力学和组织证据。hsCRP 未升高不能证明病灶抑制超过 95%。",
     "relatedPrecedentIds": [
       "P25-DARATUMUMAB-TMDD-SINK",
       "P31-INFLIXIMAB-VEDOLIZUMAB-IBD"
@@ -303,29 +299,29 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用最通俗的「短命细胞因子锁进 20 天抗体保险箱」比喻与实测数据瞬间安抚 CMO 与中心 PI 恐慌",
-        "whatToSayEn": "That 85-fold rise is NOT new cytokine production — it's actually proof our antibody works brilliantly! Free cytokine normally vanishes in 2 hours, but once SOL-920 traps it in an inactive complex, the complex lives for 20 days like an IgG1 — so total trapped cytokine naturally piles up ~100-fold while active free cytokine is suppressed >99%, confirmed by flat/dropping hsCRP and zero clinical fever!",
-        "whyItWorksZh": "把令人恐慌的「85 倍飙升」瞬间翻转成「极高亲和力成功锁死靶点的铁证」，并用临床可感知的无发热与 hsCRP 下降提供零门槛信任锚点。",
+        "whatToSayEn": "The total target increase is consistent with slower complex clearance, but the mechanism still needs testing. The calculated plasma suppression is 86.4%.",
+        "whyItWorksZh": "核对药物与靶点分子量、总靶点变化和同时点游离药，分开计算结合率与相对基线抑制率。",
         "pitfallToAvoidZh": "千万不要一上来就在紧急 SRC 会议上堆满微分方程符号而不先给出直观临床物理解释与临床体征互证。"
       },
       {
         "group": "Bioanalytical",
         "objectiveZh": "协同生物分析总监快速用体外加标实验坐实 CRO 1:10 稀释解离伪影，并锁定药耐受总靶点主标尺",
-        "whatToSayEn": "Let's run a 24-hour bench verification spiking 3,400 pg/mL pre-formed SOL-920-cytokine complex into blank serum and diluting 1:10 for 2 hours — it will immediately prove the CRO's 40% free reading is pure ex vivo dissociation. Going forward, let's lock our validated drug-tolerant Total Target assay plus Free Drug PK as the ICH M10-compliant backbone for TMDD model-derived free target suppression.",
-        "whyItWorksZh": "用 24 小时简单加标实验提供无法反驳的物理铁证，保护生物分析团队专业声誉并快速切换到高可靠总靶点方法。",
+        "whatToSayEn": "Please evaluate dilution, recovery and stability of the target assay separately from the drug PK assay.",
+        "whyItWorksZh": "比较不同稀释度、孵育时间与回收率，检查检测过程是否扰动平衡。",
         "pitfallToAvoidZh": "切勿把责任粗暴甩锅给生物分析团队，要一起把矛头指向稀释解离的物理化学本质与 CRO 方法局限。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "支持转化药理团队继续爬坡至 100–300 mg，把「组织间液低分配 + 病灶高合成」量化进 Phase 2 选量",
-        "whatToSayEn": "We agree 100% — plasma 99% free suppression at 30 mg is only step one. Because antibody partition into inflamed skin/synovium is ~20% of plasma and local cytokine synthesis rises 10-fold in patients, we must continue escalating through 100 and 300 mg in FIH so our tissue-compartment TMDD model can pinpoint the true >=95% tissue free-target suppression dose for Phase 2.",
-        "whyItWorksZh": "精准接住转化药理的洞见，避免团队在解除停试危机后立刻滑向「30 mg 就够了、提前停爬」的另一极端错误。",
+        "whatToSayEn": "Plasma target binding exceeds 99% under the assumed equilibrium. The tissue effect requires independent evidence.",
+        "whyItWorksZh": "用独立组织分配及功能数据检验病灶假设，避免将血浆中的结合率直接当作组织药效。",
         "pitfallToAvoidZh": "不要把健康人外周血游离靶点 99% 压制直接等同于重度炎症患者病灶局部疗效饱和。"
       }
     ],
     "workplaceTemplate": {
       "title": "SRC Technical Briefing: Soluble-Target Accumulation Paradox & Free Target Suppression Modeling",
       "templateType": "Safety Review Committee (SRC) Decision Memo",
-      "contentEn": "URGENT SRC BRIEFING — SOL-920 COHORT 1–2 TOTAL VS FREE TARGET RECONCILIATION\n\n1. Resolution of 85-Fold Cytokine Surge (Not Paradoxical Agonism):\n   - Endogenous free cytokine turns over rapidly (t1/2 ~2 h), whereas the biologically inactive SOL-920:cytokine complex adopts IgG1 elimination (t1/2 ~20 days; theoretical steady-state accumulation ratio = 480 h / 2 h = 240-fold).\n   - Simultaneous QSS-TMDD fit of observed Free SOL-920 (2.8 ug/mL at Day 14) and Total Cytokine (3,400 pg/mL, 85-fold) confirms in vivo KD = 34 pM (matching SPR 30 pM) and >99% plasma free cytokine suppression, corroborated by absence of fever/CRS and stable/reduced hsCRP.\n2. Resolution of CRO '60% Suppression' Free Assay Discrepancy:\n   - Bench spike-in verification confirms that 1:10 sample dilution + 2-hour incubation dissociates ~0.5% of the 85-fold accumulated complex, generating ~17 pg/mL artificial free signal.\n   - Action: Discontinue dilution-biased free ELISA; anchor target engagement to validated drug-tolerant Total Target + Free Drug TMDD inversion + downstream functional PD.\n3. SRC Recommendation: Proceed with Cohort 3 (100 mg) and Cohort 4 (300 mg) as planned to cover the inflamed-tissue >=95% free suppression exposure window (accounting for ~20% tissue mAb partition and patient target upregulation).",
+      "contentEn": "SOL-920 · Reconciling binding and suppression\n\nFree drug at 2.8 µg/mL corresponds to 18.67 nM for a 150 kDa antibody. With KD of 0.030 nM, more than 99% of current target is bound. Total target is 85 times baseline, so free target is approximately 13.6% of baseline.\n\nThe implied suppression is 86.4%. Verify assay recovery and sample dilution effects. Tissue suppression and biological activity of the complex require separate evidence.",
       "usageNotesZh": "用于抗细胞因子/抗补体单抗 FIH 期中 SRC 紧急释疑及 IND/EOP1 生物标志物审评沟通，一举打通临床安全、生物分析与转化建模认知。"
     }
   },
@@ -336,11 +332,11 @@
         "stage": "Pre-IND / FIH",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "直接源自可溶性靶点单抗生物分析中「非药物耐受总靶点检测（空间位阻干扰）」导致高剂量组表观总靶点反常回落的真实 ICH M10 实践（Zheng et al., J Clin Pharmacol 2015, PMID 25707966）。",
+        "provenanceBasisZh": "参考游离和总靶点测量研究。ICH M10 覆盖药物及其代谢物的定量，生物标志物方法需按预定用途另行论证。",
         "titleZh": "商业总细胞因子试剂盒竟与 SOL-920 竞争表位：高剂量下测出「总靶点虚假下降」扭曲体内 KD 估计",
         "titleEn": "Commercial Total Cytokine Kit Competing With SOL-920 Epitope Causing False Total-Target Drop",
         "triggerContextZh": "生物分析在校验总靶点试剂盒的药物耐受度时发现：当游离 SOL-920 超过 10 μg/mL（Cohort 3/4 典型浓度），原商业夹心试剂盒的检测抗体与 SOL-920 产生部分空间位阻竞争，导致总靶点回收率从 100% 跌至 55%，在模型拟合时被误读为「高剂量复合物清除突然加快或合成受抑」！",
-        "downstreamCascadeZh": "若未在 ICH M10 生物标志物验证阶段做高浓度游离抗体加标耐药回收测试，将导致 TMDD 拟合出的体内 KD 与复合物清除率完全失真，进而选错 Phase 2 剂量。",
+        "downstreamCascadeZh": "若总靶点法受高浓度药物干扰，可能误判复合物的蓄积和清除，导致模型偏差。",
         "involvedGroups": [
           "Bioanalytical",
           "Preclinical / DMPK / Tox",
@@ -375,7 +371,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 ICH M10 生物标志物验证中执行 0、1、10、50、200 μg/mL SOL-920 梯度加标耐药测试，要求总靶点测定偏差严格 ≤ ±15%（85%–115%），并保留液质（IA-LC-MS/MS）作为正交校准。",
+        "quantitativeDesignSpecZh": "核对不同药物浓度下的回收率与稀释平行性，依据预定用途确定靶点检测的可接受误差。",
         "crossFunctionalAlignmentZh": "生物分析在 Cohort 3 样本检测前完成非竞争配对抗体替换及全浓度耐药性验证闭环。",
         "referenceAnchor": "Zheng et al. 2015 (PMID 25707966); ICH M10 Bioanalytical (2022)"
       },
@@ -535,7 +531,7 @@
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
-        "decisionQuestionZh": "如何将健康人血浆 >99% 游离压制外推至高靶点合成、低抗体分配（~20%）的重症炎症病灶组织？",
+        "decisionQuestionZh": "考虑组织分配及靶点合成变化后，血浆游离抑制约 86.4% 能否支持病灶部位的药效假设？",
         "clinicalBurdenReducedZh": "防止 30 mg 过早停爬导致 Phase 2 组织欠暴露失败，一次锁定 50 / 150 / 300 mg Phase 2b 黄金梯度",
         "dataInputsAndAssumptionsZh": "核心输入：血浆校准的 QSS-TMDD 参数叠加生理组织间液抗体分配比（0.15–0.25）及患者病灶 10–25× 靶点上调范围；同时校验摩尔化学计量防反弹阈值。",
         "ichM15CredibilityRiskZh": "属中高监管影响，须在患者 Phase 1b 实测高炎症负荷稳态总靶点与下游通路 PD 进行外部校验。",
@@ -556,7 +552,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Because you discontinued the direct free-cytokine ELISA due to ex vivo dissociation, justify the credibility of your model-derived in vivo free-target suppression estimates and demonstrate how your total-target assay maintains accuracy in the presence of up to 200 ug/mL SOL-920.",
         "reviewerConcernZh": "FDA 核查用模型反推替代直接测定游离靶点时的 ICH M10/M15 可信度，以及高药浓下总靶点法的无偏回收精度。",
-        "rebuttalStrategyZh": "递交三层闭环验证：① 按 ICH M10 呈递非竞争总靶点法在 0–200 μg/mL SOL-920 加标下的全浓度回收数据（92%–106%）及与免疫亲和 LC-MS/MS 正交比对；② 展示 FIH 多剂量（10–300 mg）游离药 + 总靶点 TMDD VPC 完美吻合，反推在体 KD（34 pM）与体外 SPR（30 pM）高度一致；③ 叠加下游独立临床功能标志物（hsCRP 与炎症转录组特征）剂量依赖性深度下降作为实证互证。",
+        "rebuttalStrategyZh": "药物定量按适用的 ICH M10 范围论证。靶点方法按生物标志物的具体用途验证，呈现高浓度药物干扰、回收率和稀释偏差，并以独立 PD 读数复核模型。",
         "fallbackPlanZh": "若审评仍希望看到至少一处直接游离读出，在部分核心谷值样本上补充经验证的非稀释超快微流控法（Gyrolab 5 分钟极短接触时间，将解离伪影压至 <2%）作为辅助佐证。"
       },
       {

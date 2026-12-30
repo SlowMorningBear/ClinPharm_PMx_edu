@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "剂量比例性幂模型（Power Model β）判别：饱和吸收（β<1）vs 清除饱和（β>1）与 Gough 判定窗",
   "titleEn": "Dose Proportionality Power Model (β) Diagnostics: Saturable Absorption (β < 1) vs Saturable Clearance (β > 1) & Gough/Smith Criteria",
-  "subtitleZh": "抗肿瘤口服小分子激酶抑制剂 DPR-107 在 20–320 mg（16 倍跨度）FIH 爬坡中出现截然相反的暴露拐点争议：低中剂量（20–80 mg）看似线性，高剂量却飙出幂指数 β = 1.38（90% CI：1.24–1.52）且半衰期同步拉长！与此同时，团队另一款低溶解度备选分子则呈 β = 0.64 平台化——如何用 Power Model β、Smith/Gough 判定窗与清除/吸收机理诊断精准区分「无害饱和吸收」与「致命清除饱和」？",
+  "subtitleZh": "抗肿瘤口服小分子激酶抑制剂 DPR-107 在 20–160 mg（8 倍跨度）FIH 爬坡中出现截然相反的暴露拐点争议：低中剂量（20–80 mg）看似线性，高剂量却飙出幂指数 β = 1.38（90% CI：1.24–1.52）且半衰期同步拉长！与此同时，团队另一款低溶解度备选分子则呈 β = 0.64 平台化——如何用 Power Model β、Smith/Gough 判定窗与清除/吸收机理诊断评估吸收与清除变化以及进一步爬坡的风险？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -28,7 +28,7 @@
     "Track 0 Foundation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服激酶抑制剂 DPR-107 及其 FIH 剂量比例性幂模型判别情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Smith/Vandenhende 幂模型置信区间判定法（2000, PMID 11145235）、Hummel 等探索性剂量比例实用标准（2009, PMID 18386766）、FDA Project Optimus（2024）及 EMA 2017 FIH 修订指南（van Gerven & Bonelli 2018, PMID 29451320）均为已验证真实文献与监管法规。",
+  "scenarioDisclaimerZh": "本案例中的口服激酶抑制剂 DPR-107 及其 FIH 剂量比例性幂模型判别情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "熟练掌握剂量比例性幂模型（Power Model：ln(AUC) = α + β·ln(Dose)）的回归估算、90% 置信区间构建以及 Smith/Gough 严格判定窗 [1 + ln(0.80)/ln(r), 1 + ln(1.25)/ln(r)] 随剂量跨度 r 急剧收窄的统计学陷阱。",
     "学会联合观察 β 方向、剂量归一化 AUC/Dose 趋势与终末半衰期变化，清晰判别两类截然相反的非线性机理：β < 1 且 t1/2 不变（溶出/转运饱和吸收，风险偏向疗效天花板与高变异）vs β > 1 且 t1/2 拉长（代谢酶饱和或首过饱和，风险偏向暴露悬崖与致命蓄积）。",
@@ -79,7 +79,7 @@
         "quoteEn": "We only saw one Grade 2 ALT elevation at 160 mg — zero DLTs! In oncology Phase 1, don't we normally keep doubling until we hit a DLT or MTD?",
         "subtextZh": "肿瘤临床医生仍按传统细胞毒 3+3 找 MTD 惯性思维推进，把超比例 PK 当成普通参考数据。",
         "validConcernZh": "需要充分探索潜在更高疗效暴露区间，不愿在尚未明确疗效平台前草率封顶。",
-        "blindSpotZh": "忽视了清除饱和（β = 1.38 + t1/2 翻倍）下剂量翻 2 倍会令稳态暴露暴增 3.5–4 倍，一次跳升即可让 3–4 例患者集体爆发严重 DLT，直接重演过量停摆惨剧。"
+        "blindSpotZh": "按幂模型翻倍单剂 AUC 比约为 2^1.38≈2.60。稳态暴露还取决于多剂量下的清除与累积，需另行估计。"
       },
       {
         "group": "Biostatistics",
@@ -87,7 +87,7 @@
         "quoteEn": "Even if beta were 1.08, across a 16-fold dose range our Gough/Smith window shrinks to [0.92, 1.08] — almost impossible to pass with N=6! How do we separate statistical noise from clinically dangerous nonlinearity?",
         "subtextZh": "统计师敏锐意识到严格 Gough/Smith 窗在大跨度小样本 FIH 中极易因为置信区间略宽而「无法声明严格比例性」，需要临床相关性判据。",
         "validConcernZh": "必须区分「小样本效力不足导致的无结论（Inconclusive）」与「置信区间完全落在 >1.20 之上的确凿超比例非线性」。",
-        "blindSpotZh": "DPR-107 此处并非区间跨界，而是 90% CI 下限（1.24）都远超严格窗上限（1.107）与 Hummel 探索上限，属于铁板钉钉的机制性清除饱和。"
+        "blindSpotZh": "90% CI 为 1.24–1.52，整体高于严格上限 1.107，但跨越本案宽窗上限 1.333。不能把幂指数单独解释成清除饱和的证明。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -235,7 +235,7 @@
     "formulas": [
       {
         "title": "剂量比例性幂模型（Power Model）线性化回归方程",
-        "latex": "\\text{AUC} = e^{\\alpha} \\cdot \\text{Dose}^{\\beta} \\iff \\ln(\\text{AUC}) = \\alpha + \\beta \\cdot \\ln(\\text{Dose}) + \\varepsilon",
+        "latex": "\\ln(\\mathrm{AUC}) = \\alpha + \\beta\\ln(D) + \\varepsilon, \\qquad \\mathrm{AUC} = e^{\\alpha} D^{\\beta} e^{\\varepsilon}",
         "variablesZh": [
           "\\beta = 1：严格剂量比例性（Dose-Proportional），剂量翻倍则 AUC 精确翻倍（2^1 = 2.0\\times）",
           "\\beta < 1：亚比例非线性（Sub-proportional，如溶出/渗透/转运饱和吸收），常表现为剂量归一化 AUC/Dose 随剂量递减而 t_{1/2} 保持恒定",
@@ -251,7 +251,7 @@
           "r = \\text{Dose}_{\\max}/\\text{Dose}_{\\min}：所评估的最高与最低剂量跨度比；r 越大，\\ln(r) 越大，允许的 β 区间越窄！",
           "示例：当 r=8、\\theta=[0.80, 1.25] 时，严格窗为 [0.893, 1.107]；若 r=16 则进一步收紧至 [0.919, 1.081]"
         ],
-        "interpretationZh": "Smith/Gough 公式揭示了一个经典统计直觉：在 FIH 横跨 10–30 倍剂量时，要求小样本（N=6）的 90% CI 严丝合缝落入极窄区间（如 0.92–1.08）往往缺乏统计效力，因此必须区分「大跨度探索性偏离（Hummel 窗）」与「确凿高风险超比例跃升」。"
+        "interpretationZh": "剂量跨度 r=8，按 0.80–1.25 计算的严格斜率窗为 [0.893, 1.107]。本案斜率 90% CI [1.24, 1.52] 整体高于该窗。若用 0.50–2.00 探索窗，斜率界限为 [0.667, 1.333]，区间跨上界，不能按此窗确认比例性，也不能说整个区间均在窗外。"
       }
     ],
     "codeSnippets": [
@@ -264,7 +264,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理在 SRC 会议上用 Power Model 回归（β = 1.38，90% CI 1.24–1.52）叠加半衰期翻倍（11.5 → 24.0 h）一举证实 DPR-107 进入系统清除饱和区，果断叫停 320 mg 翻倍计划并澄清了它与备选分子饱和吸收（β = 0.64）的本质分水岭；随后启用 200 mg（1.25×）审慎中间队列并同步检查 80–160 mg 靶点磷酸化 PD，发现 160 mg 已实现 >92% 靶点抑制，顺势锁定 80 mg 与 160 mg 进入 Project Optimus 随机剂量优化队列。",
+    "executiveSummaryZh": "临床药理在 SRC 会议上用 Power Model 回归（β = 1.38，90% CI 1.24–1.52）叠加半衰期翻倍（11.5 → 24.0 h）提示应检验 DPR-107 是否存在清除饱和或生物利用度变化，果断叫停 320 mg 翻倍计划并澄清了它与备选分子饱和吸收（β = 0.64）的本质分水岭；随后启用 200 mg（1.25×）审慎中间队列并同步检查 80–160 mg 靶点磷酸化 PD，发现 160 mg 已实现 >92% 靶点抑制，顺势锁定 80 mg 与 160 mg 进入 Project Optimus 随机剂量优化队列。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：呈递「剂量归一化 AUC/Dose + 半衰期 + Power Model」三维非线性诊断图",
@@ -273,7 +273,7 @@
       },
       {
         "stepTitle": "第二步：废除 2× 翻倍，执行 1.25× 审慎步长（200 mg）与 Michaelis-Menten 饱和拟合",
-        "detailZh": "采用含 Vmax 与 Km 的米氏饱和消除模型拟合 20–160 mg 血药浓度全曲线，精准估计体内饱和拐点 Km，在 200 mg 队列增加 Day 15 稳态 PK 与每周两次肝功能严密监控。",
+        "detailZh": "用 20–160 mg 的完整浓度数据比较线性、米氏消除和吸收变化模型，检查 Vmax 与 Km 的可辨识性。Km 表示米氏途径速率达到 Vmax 一半时的浓度。若安全审查支持 200 mg 队列，则增加稳态 PK 和肝功能监测。",
         "deliverable": "Michaelis-Menten Saturable Elimination PopPK Interim Report"
       },
       {
@@ -298,7 +298,7 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "清晰破除「β = 1.38 跟 β = 0.64 差不多、没出 DLT 就能继续翻倍」的危险类比",
-        "whatToSayEn": "Not all nonlinearity is created equal. When our backup molecule had beta = 0.64 with a flat half-life, its gut absorption was hitting a ceiling — safe but wasteful. DPR-107 has beta = 1.38 AND a doubled half-life from 11.5 to 24 hours, meaning liver clearance is saturating. Doubling to 320 mg won't double exposure — with steady-state accumulation it will triple or quadruple exposure and likely push Grade 2 ALT straight into severe DLT.",
+        "whatToSayEn": "The estimated slope of 1.38 predicts about a 2.60-fold increase in single-dose AUC on doubling. The longer half-life warrants checking for clearance saturation and accumulation before increasing the dose. A subproportional slope in the backup does not establish safety.",
         "whyItWorksZh": "用一句生动对比彻底划清「吃不进去（β<1）」和「排不出去（β>1+t1/2拉长）」的天壤之别，肿瘤医生瞬间明白为何不能硬冲 320 mg。",
         "pitfallToAvoidZh": "切忌只念统计学 Gough 判定窗数字（0.893–1.107），必须用 320 mg 的具体预测肝毒暴露倍数打动临床。"
       },
@@ -320,7 +320,7 @@
     "workplaceTemplate": {
       "title": "SRC Dose Proportionality & Nonlinear Clearance Risk Assessment Brief",
       "templateType": "SRC Safety & Dose Escalation Decision Memo",
-      "contentEn": "SAFETY REVIEW COMMITTEE BRIEF — DPR-107 SUPRAPROPORTIONAL PK ASSESSMENT\n\n1. Power Model Summary (20–160 mg QD, r = 8-fold, N = 24):\n   - AUC_0-24 Power Exponent: beta = 1.38 (90% CI: 1.24–1.52).\n   - Strict Gough/Smith Acceptance Window [0.80, 1.25]: [0.893, 1.107] -> EXCEEDED.\n   - Terminal Half-Life Trend: 11.5 hr (20 mg) -> 12.8 hr (40 mg) -> 16.5 hr (80 mg) -> 24.0 hr (160 mg).\n\n2. Mechanistic Diagnosis:\n   - Concurrent supraproportional AUC increase (beta > 1.3) and 2-fold t1/2 prolongation confirm saturable systemic/hepatic clearance (unlike saturable absorption where beta < 1 and t1/2 remains constant).\n\n3. SRC Action & Escalation Modification:\n   - Reject planned 2-fold escalation to 320 mg (projected AUC_ss jump > 3.5x vs 160 mg, high risk of Grade >=3 hepatotoxicity).\n   - Amend next cohort to conservative 200 mg (1.25x step) with intensive Day 15 steady-state PK and twice-weekly LFT monitoring, while evaluating 80 mg vs 160 mg target-engagement PD for Project Optimus dose optimization.",
+      "contentEn": "SAFETY REVIEW COMMITTEE BRIEF — DPR-107 SUPRAPROPORTIONAL PK ASSESSMENT\n\n1. Power Model Summary (20–160 mg QD, r = 8-fold, N = 24):\n   - AUC_0-24 Power Exponent: beta = 1.38 (90% CI: 1.24–1.52).\n   - Strict Gough/Smith Acceptance Window [0.80, 1.25]: [0.893, 1.107] -> EXCEEDED.\n   - Terminal Half-Life Trend: 11.5 hr (20 mg) -> 12.8 hr (40 mg) -> 16.5 hr (80 mg) -> 24.0 hr (160 mg).\n\n2. Mechanistic Diagnosis:\n   - Concurrent supraproportional AUC increase (beta > 1.3) and 2-fold t1/2 prolongation raise concern for saturable clearance. Examine changes in bioavailability, distribution and sampling coverage as alternatives.\n\n3. SRC Action & Escalation Modification:\n   - Reject planned 2-fold escalation to 320 mg (projected single-dose AUC ratio about 2.60 vs 160 mg, with uncertain steady-state exposure and hepatic risk).\n   - Amend next cohort to conservative 200 mg (1.25x step) with intensive Day 15 steady-state PK and twice-weekly LFT monitoring, while evaluating 80 mg vs 160 mg target-engagement PD for Project Optimus dose optimization.",
       "usageNotesZh": "用于 Phase 1 肿瘤及非肿瘤 FIH 爬坡 SRC 紧急拦截超比例非线性暴露风险的标准汇报模板。"
     }
   },
@@ -372,7 +372,7 @@
         },
         "quantitativeDesignSpecZh": "在 FIH SAD 汇总表中强制并行输出 Dose-Normalized AUC、Dose-Normalized Cmax 与各剂量组终末 t1/2 的趋势检验（Jonckheere-Terpstra 检验），并在必要时用代谢物/原形 AUC 比值佐证首过饱和。",
         "crossFunctionalAlignmentZh": "由临床药理与 Preclinical / DMPK / Tox 联合出具机制鉴别报告，指导 MAD 蓄积与 PBPK 模型参数化。",
-        "referenceAnchor": "Smith et al. (2000, PMID 11145235); EMA FIH Guideline (2017, PMID 29451320)"
+        "referenceAnchor": "Smith et al. (2000, PMID 11145235); van Gerven & Bonelli (2018), commentary on EMA FIH Rev. 1 (PMID 29451320)"
       },
       {
         "issueId": "C107-ISS-2",
@@ -382,7 +382,7 @@
         "provenanceBasisZh": "基于口服抗肿瘤药物（如 Sotorasib 960 mg vs 240 mg）饱和吸收（β < 1）导致高片剂负担与胃肠道局部毒性的真实 Project Optimus 教训。",
         "titleZh": "备选分子 DPR-107B 在 240–960 mg 呈现严重饱和吸收（β = 0.64），临床仍拟以 960 mg（8 片/日）冲 Phase 2",
         "titleEn": "Saturable Absorption (β = 0.64) in Backup DPR-107B Creates High Pill Burden Without Exposure Gain",
-        "triggerContextZh": "反观备选分子 DPR-107B（β = 0.64，t1/2 恒定 12 h）：从 240 mg 暴涨 4 倍剂量至 960 mg（每日吞服 8 片 120 mg 片剂），实测 AUC 竟然只增加了 1.55 倍，且未吸收滞留在肠道的药物引发了 45% 的 2–3 级腹泻！临床却惯性主张保留 960 mg 最大耐受剂量进 Phase 2。",
+        "triggerContextZh": "反观备选分子 DPR-107B（β = 0.64，t1/2 恒定 12 h）：从 240 mg 暴涨 4 倍剂量至 960 mg（每日吞服 8 片 120 mg 片剂），局部实测 AUC 比仅 1.55，低于全范围幂模型预测的 4^0.64≈2.43，需检查高剂量段是否偏离全局趋势，且未吸收滞留在肠道的药物引发了 45% 的 2–3 级腹泻！临床却惯性主张保留 960 mg 最大耐受剂量进 Phase 2。",
         "downstreamCascadeZh": "盲目把饱和吸收的 960 mg 推入关键试验，极可能重演 FDA Project Optimus 下发上市后强制降剂 PMR（对比 240 mg vs 960 mg）的经典覆辙。",
         "involvedGroups": [
           "Clinical Development (MD)",
@@ -559,7 +559,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Per the EMA 2017 FIH Guideline, explain how your protocol hard-coded escalation step reduction and exposure capping once power model beta exceeded 1.3.",
         "reviewerConcernZh": "EMA 严查方案是否具备前瞻性非线性预警与自动缩步/封顶条款，防止重演 BIA 10-2474 悲剧。",
-        "rebuttalStrategyZh": "提交方案 SRC Charter 中的定量门控矩阵：明文规定只要相邻两队列实测 AUC 增幅超过剂量增幅的 1.5 倍（等效 β > 1.3）或终末半衰期拉长 >50%，自动废除 2× 爬坡并收窄至 ≤1.33×，同时所有新队列预测稳态 AUC 严禁超越非临床 GLP 严重不可逆毒性暴露上限。",
+        "rebuttalStrategyZh": "提交方案 SRC Charter 中的定量门控矩阵：本案规定相邻两队列 AUC 比与剂量比之商超过 1.5（翻倍时对应局部 β > ln(3)/ln(2)≈1.585）或终末半衰期拉长 >50%，自动废除 2× 爬坡并收窄至 ≤1.33×，同时所有新队列预测稳态 AUC 严禁超越非临床 GLP 严重不可逆毒性暴露上限。",
         "fallbackPlanZh": "在后续扩展队列中为首例受试者增设 Day 15 稳态谷浓安全门控，一旦个体暴露超阈值即按预设阶梯减量。"
       },
       {

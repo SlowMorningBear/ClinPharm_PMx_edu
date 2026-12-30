@@ -30,9 +30,9 @@
     "Dose Interval Selection"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的高比例 BLQ 口服激酶抑制剂项目 ONC-715 及内部 PopPK 审阅分歧为综合美国药企定量药理审查高频实战错误构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Beal（2001）M1–M7 截尾似然方法学、FDA 2022 PopPK 终稿指南（明确要求评估高 BLQ 比例对估计偏差的影响与 VPC 分层验证）及 ICH M10/M15 均为已验证科学及监管规范。",
+  "scenarioDisclaimerZh": "本案例中的高比例 BLQ 口服激酶抑制剂项目 ONC-715 及内部 PopPK 审阅分歧为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "深入理解当终末相 BLQ 比例超过 10%–15% 时，常规丢弃法（Beal M1）与填补法（M5: LLOQ/2 或 M6）如何系统性高估表观清除半衰期、低估清除率（CL）并人为拉高预测谷浓度。",
+    "理解丢弃 BLQ（M1）或以固定值填补可能引入偏差。方向和幅度取决于采样位置、剂量、模型及误差结构。本案终末相 BLQ 集中并出现表观半衰期偏高。",
     "掌握 NONMEM 中 Beal M3 条件似然法（`F_FLAG=1` + `PHI((LLOQ-IPRED)/SIGMA)` 搭配 `LAPLACIAN` 或 `SAEM/IMP` 估计器）的数学原理、数值收敛调优技巧及包含 BLQ 比例分面（BLQ fraction panel）的 VPC 诊断标准。",
     "学会在跨部门审评中辨别“重做超灵敏生物分析复测”与“采用 M3 截尾似然法纠偏”的适用边界，避免因半衰期高估把有效 QD 方案误改成低效 Q48H 方案。"
   ],
@@ -60,7 +60,7 @@
       },
       {
         "label": "Regulatory Standard",
-        "value": "FDA 2022 PopPK Final Guidance explicitly requires BLQ bias handling & stratified BLQ VPC checks when BLQ >10%"
+        "value": "Case plan under FDA's 2022 PopPK guidance: assess censoring bias and include a BLQ-fraction VPC. No universal 10% trigger is assumed."
       }
     ]
   },
@@ -81,7 +81,7 @@
         "quoteEn": "I can validate a 0.05 ng/mL ultra-sensitive assay for upcoming Phase 2b/3 troughs in 10 weeks, OR we can pause EOP1 for 5 months to re-assay all Phase 1b archived plasma — assuming frozen stability holds for every batch.",
         "subtextZh": "生物分析负责人给出务实选项：向前看可升级后续关键试验方法学，但全量返工 Phase 1b 留样不仅耗时 5 个月，还面临长期冻存稳定性与冻融次数的 ICH M10 合规风险。",
         "validConcernZh": "重新验证并复测历史留样极易触发稳定性超期或与旧方法交叉验证偏差的新问题。",
-        "blindSpotZh": "不了解定量药理通过 Beal M3 精确条件似然法无需复测历史留样即可无偏还原真实 16 小时半衰期。"
+        "blindSpotZh": "不了解定量药理可先用 Beal M3 处理删失信息，再评估能否可靠估计半衰期及是否需要复测。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -98,17 +98,17 @@
         "label": "方案 A：保留 FOCE-I 估计器并改用 Beal M6 混合填补法（每个受试者首点终末 BLQ 填 LLOQ/2，后续 BLQ 丢弃），同步将 160 mg 密集 PK 的 CL/F 设为强先验（$PRIOR）以约束终末半衰期",
         "summaryZh": "采用行业常见的 M6 填补法搭配 $PRIOR 先验约束，兼顾计算速度与半衰期稳定性，无需切换复杂似然算法或推迟 EOP1。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "FDA 2022 PopPK 终稿指南针对高比例 BLQ（>10%–20%）明确倾向精确似然法（M3）而非填补法；M6 在 34% BLQ 下仍会引入显著残差方差（σ）与外周室参数偏移，且将 160 mg 参数强行作为 $PRIOR 会掩盖 40–80 mg 可能存在的非线性 PK。",
+        "regulatoryRiskZh": "本案 34% 终末相 BLQ 直接影响给药间隔的选择。M6 仍可能引入显著残差方差（σ）与外周室参数偏移，且将 160 mg 参数强行作为 $PRIOR 会掩盖 40–80 mg 可能存在的非线性 PK。",
         "scientificCritiqueZh": "表面看似稳妥折中，实则在 34% 高截尾比例下 M6 的首点填补 LLOQ/2 会扭曲比例误差模型，且外部先验可能引入错误剂量比例假设。",
         "crossFunctionalImpactZh": "虽短期赶上内部汇报，但在 FDA EOP1 或 NDA 审评时极易被 OCP 要求推倒重跑 M3 并质疑 Q48H/QD 模拟可信度。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：立即重构 NONMEM 模型采用 Beal M3 精确截尾似然法（LAPLACIAN / SAEM+IMP）联合拟合可定量与 BLQ 数据 + 开展含 BLQ 比例分面的 VPC 诊断锁死 16h 真实半衰期，同时由生物分析为后续 IIb/III 期升级 0.05 ng/mL 灵敏度方法",
+        "label": "方案 B：立即重构 NONMEM 模型采用 Beal M3 精确截尾似然法（LAPLACIAN / SAEM+IMP）联合拟合可定量与 BLQ 数据 + 开展含 BLQ 比例分面的 VPC 诊断并核查 16 h 半衰期估计，同时由生物分析为后续 IIb/III 期升级 0.05 ng/mL 灵敏度方法",
         "summaryZh": "无需暂停 EOP1 返工历史留样，直接用 Beal M3 似然最大化还原全部 34% BLQ 携带的“低于 LLOQ”概率信息，重新校准 40 mg QD vs 80 mg QD 谷浓度覆盖（否决 Q48H），并面向未来关键试验升级分析灵敏度。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA 2022 PopPK 终稿指南（第 IV.C 节缺失与 BLQ 处理）与 ICH M15 可信度要求；带有“可定量观测 + BLQ 比例双分面 VPC”的 M3 模型是 FDA OCP 审评官最认可的黄金标准。",
-        "scientificCritiqueZh": "Beal M3 将每一条 BLQ 记录精确计入对数似然函数（L_BLQ = Φ((LLOQ − IPRED)/σ)），在 34% 高截尾比例下无偏还原真实 CL/F、外周室与 16 小时半衰期，直接拯救项目避免误选 Q48H。",
+        "regulatoryRiskZh": "说明删失处理依据，报告 BLQ 分布、敏感性分析、收敛与模型诊断。双分面 VPC 是本案的诊断选择，不能将 10% 作为强制切换到 M3 的监管阈值。",
+        "scientificCritiqueZh": "M3 用各样本低于相应 LLOQ 的条件概率形成似然贡献，能保留删失信息。比较 M1 与 M3 的半衰期和谷浓度估计及区间，再检查与高剂量 PK 是否一致。",
         "crossFunctionalImpactZh": "零延误按期完成 EOP1 递交，免除历史留样稳定性风险，同时为后续 IIb/III 期通过升级 0.05 ng/mL LLOQ 彻底消除高 BLQ 隐患。"
       },
       {
@@ -117,7 +117,7 @@
         "summaryZh": "坚持物理层面的彻底清零策略，用全新超灵敏生物分析数据完全消除统计截尾建模的不确定性。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "全量复测历史冻存样本常面临冻融次数超标、长期冻存稳定性跨度不足及新旧方法交叉偏差等 ICH M10 合规雷区，反而可能制造新的生物分析数据完整性争议。",
-        "scientificCritiqueZh": "忽视了定量药理 M3 条件似然法在 30%–40% BLQ 下已被充分验证的无偏估计能力，用极高时间与合规成本去解决一个建模层面一周即可完美化解的问题。",
+        "scientificCritiqueZh": "应先用现有数据评估 M3 的可行性和残余不确定性，再决定复测的增量价值，并核查留样稳定性。",
         "crossFunctionalImpactZh": "项目关键路径白白推迟 2 个季度，损失宝贵的研发先发窗口与数千万美元临床运营延迟成本。"
       },
       {
@@ -221,7 +221,7 @@
           "\\Phi(\\cdot)：标准正态累积分布函数（NONMEM 内置 `PHI()` 函数），精确计算真实观测落于 LLOQ 之下的概率",
           "\\sigma_{ik}：混合误差模型下在 \\hat{y}_{ik} 处的残差标准差（注意 M3 下需采用真实残差而非纯比例误差以防 \\hat{y} \\to 0 数值奇异）"
         ],
-        "interpretationZh": "M3 把每一条 BLQ 数据从“丢弃的空白”转化为“强约束信息（告诉优化器模型预测值必须足够低才能解释为何测不到）”，从而瞬间拉回被 M1 高估的终末消除半衰期。"
+        "interpretationZh": "在给定个体随机效应、条件正态误差和条件独立假设下，可定量观测贡献密度，BLQ 贡献低于 LLOQ 的累积概率。对数正态误差须在对数尺度计算。群体似然还要对随机效应积分。M3 不保证无偏。"
       }
     ],
     "codeSnippets": [
@@ -243,7 +243,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "定量药理团队在 1 周内将 ONC-715 PopPK 全面升级为 Beal M3 截尾似然模型（SAEM+IMP / LAPLACIAN）并交付含 BLQ 比例分面的 VPC 验证，精准还原 16 小时真实消除半衰期，及时拦截了极具破坏力的 Q48H 错误建议，锁定 40 mg vs 80 mg QD 进入 Project Optimus 随机 IIb 期，并联动生物分析为后续关键试验部署 0.05 ng/mL 超灵敏方法。",
+    "executiveSummaryZh": "定量药理团队在 1 周内将 ONC-715 PopPK 全面升级为 Beal M3 截尾似然模型（SAEM+IMP / LAPLACIAN）并交付含 BLQ 比例分面的 VPC 验证，评估与高剂量 NCA 约 16 小时参考值的一致性，及时拦截了极具破坏力的 Q48H 错误建议，锁定 40 mg vs 80 mg QD 进入 Project Optimus 随机 IIb 期，并联动生物分析为后续关键试验部署 0.05 ng/mL 超灵敏方法。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 重构 Beal M3 截尾似然模型并验证数值稳健性",
@@ -252,16 +252,16 @@
       },
       {
         "stepTitle": "2. 实施双分面视觉预测检验（Continuous + BLQ Fraction VPC）",
-        "detailZh": "严格按 FDA 2022 PopPK 终稿指南输出双分面 VPC：上面板检验可定量样本 5/50/95 百分位覆盖，下面板检验各时间窗模型模拟 BLQ 比例是否精准包络实测 34% BLQ 轨迹。",
+        "detailZh": "本案选择双分面 VPC：上面板检验可定量样本 5/50/95 百分位覆盖，下面板检验各时间窗模型模拟 BLQ 比例是否精准包络实测 34% BLQ 轨迹。",
         "deliverable": "Stratified Continuous & BLQ-Fraction VPC Diagnostic Package"
       },
       {
         "stepTitle": "3. 锁定 Project Optimus QD 方案并前瞻性升级 IIb/III 期 LLOQ",
-        "detailZh": "基于无偏 M3 模型否决 Q48H，锁定 40 mg QD vs 80 mg QD 随机剂量优化臂按期推进 EOP1；同时安排生物分析在 IIb 期启动前完成 0.05 ng/mL 灵敏度验证，从源头把关键试验 BLQ 压降至 <3%。",
+        "detailZh": "基于经诊断的 M3 模型否决 Q48H，锁定 40 mg QD vs 80 mg QD 随机剂量优化臂按期推进 EOP1；同时安排生物分析在 IIb 期启动前完成 0.05 ng/mL 灵敏度验证，从源头把关键试验 BLQ 压降至 <3%。",
         "deliverable": "EOP1 Dose Optimization Justification & Upgraded LC-MS/MS Method Validation Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 2022 年 2 月《群体药代动力学终稿指南》高度重视数据截尾处理：当终末相 BLQ 超过 10%–15% 且直接影响给药间隔、半衰期外推或停药洗脱/避孕窗口（如致畸小分子需按 5×t1/2 写说明书避孕期！）时，FDA OCP 审评官会直接核查 NONMEM 控制流中的 BLQ 处理方式及 BLQ 比例 VPC 诊断图。主动呈现“M1 vs M3 偏差敏感性对比 + M3 双分面 VPC”不仅是技术功底的展现，更能赢得审评官对整个定量药理团队的高度信任。",
+    "fdaNegotiationDynamicsZh": "FDA 2022 PopPK 指南用于指导分析报告。本案重点是终末相低于定量下限的记录是否影响给药间隔选择。按剂量和时段比较 M1 与 M3 的结果，展示可定量浓度和 BLQ 比例的 VPC，并核查改变残差模型后结论是否稳定。",
     "relatedPrecedentIds": [
       "P01-SOTORASIB",
       "P42-BIOANALYTICAL-ISR-AUDIT"
@@ -300,7 +300,7 @@
     "workplaceTemplate": {
       "title": "PopPK Modeling Plan & FDA EOP1 Excerpt — High-BLQ Handling via Beal M3 Likelihood",
       "templateType": "FDA PopPK / MIDD Analysis Plan Excerpt",
-      "contentEn": "Section 4.3 Handling of Below Limit of Quantification (BLQ) Data:\nBecause post-dose BLQ observations represent 34% of terminal/trough samples in Phase 1b (LLOQ = 1.0 ng/mL), exclusion (Beal M1) or fixed imputation (M5/M6) induces substantial non-ignorable missingness (MNAR) bias (+69% apparent terminal t1/2 inflation). Accordingly, the primary PopPK analysis incorporates all post-dose BLQ records via Beal's M3 censored-likelihood method (F_FLAG=1, Φ((LLOQ − IPRED)/σ)) estimated using SAEM with importance sampling (IMP) and verified via LAPLACIAN. Model qualification includes a two-panel Visual Predictive Check (VPC) simultaneously verifying (a) 5th/50th/95th percentiles of quantifiable concentrations and (b) observed vs simulated fraction of BLQ records across time bins. For upcoming Phase 2b/3 trials, a validated ultra-sensitive LC-MS/MS method (LLOQ = 0.05 ng/mL) will reduce BLQ incidence to <5%.",
+      "contentEn": "Section 4.3 Handling of Below Limit of Quantification (BLQ) Data:\nBecause post-dose BLQ observations represent 34% of terminal/trough samples in Phase 1b (LLOQ = 1.0 ng/mL), we will assess sensitivity to censoring. The M1 estimate (27 h) exceeds the high-dose reference (16 h) by about 69%. This comparison alone does not establish the source of bias. Accordingly, the primary PopPK analysis incorporates all post-dose BLQ records via Beal's M3 censored-likelihood method (F_FLAG=1, Φ((LLOQ − IPRED)/σ)) estimated using SAEM with importance sampling (IMP) and verified via LAPLACIAN. Model qualification includes a two-panel Visual Predictive Check (VPC) simultaneously verifying (a) 5th/50th/95th percentiles of quantifiable concentrations and (b) observed vs simulated fraction of BLQ records across time bins. For upcoming Phase 2b/3 trials, a validated ultra-sensitive LC-MS/MS method (LLOQ = 0.05 ng/mL) will reduce BLQ incidence to <5%.",
       "usageNotesZh": "适用于终末相 BLQ >10% 的所有 PopPK 建模分析计划（PMAP）与 FDA 审评报告标准段落。"
     }
   },
@@ -315,12 +315,13 @@
     },
     {
       "id": "CIT-C49-2",
-      "title": "Beal SL. Ways to Fit a PK Model with Some Data Below the Quantification Limit (M1–M7 Methods)",
+      "title": "Beal SL. Ways to fit a PK model with some data below the quantification limit. J Pharmacokinet Pharmacodyn. 2001;28(5):481-504",
       "sourceType": "PEER_REVIEWED",
       "publisher": "Journal of Pharmacokinetics and Pharmacodynamics",
       "year": 2001,
       "identifier": "PMID 11768292",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/11768292/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11768292/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C49-3",
@@ -340,7 +341,7 @@
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于 Beal (2001) M1–M7 截尾数据方法学与 FDA 2022 PopPK 终稿指南（明确要求当 BLQ 比例 >10% 时评估丢弃偏差并进行 BLQ 比例分层 VPC 诊断）的真实定量药理项目故障模式推导。",
+        "provenanceBasisZh": "以 Beal 的 BLQ 处理方法和 FDA 2022 PopPK 指南为背景。本案比较 M1 与 M3，采用按时间分层的 BLQ 比例诊断，分析重点由样本分布和决策风险决定。",
         "titleZh": "34% 终末相 BLQ 引爆半衰期虚增 69%：拦截致命 Q48H 错案的 Beal M3 紧急纠偏",
         "titleEn": "34% Terminal BLQ Inflating t1/2 by 69%: Beal M3 Likelihood Rescue Stopping a Fatal Q48H Regimen",
         "triggerContextZh": "ONC-715 在 Project Optimus 随机 IIb 期方案锁案前一周突发定量药理大地震：高剂量（160 mg）单次密集 PK（<3% BLQ）实测半衰期仅 16 小时；但 40–80 mg 汇总数据集中有 34% 终末相样本低于当前 LC-MS/MS 定量下限（LLOQ = 1.0 ng/mL）。初级建模师采用 Beal M1 直接丢弃全部 BLQ 跑 FOCE-I，系统性留下高浓度右偏幸存点，把模型终末半衰期虚增至 27 小时（+69% 正偏倚），并据此向项目组力推“80 mg Q48H 隔日给药”方案——殊不知在真实 16 小时半衰期下，Q48H 谷浓度将跌破靶点 IC80（3.2 ng/mL）达 60%！",
@@ -353,7 +354,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "利用 Beal M3 条件似然法（将每个 BLQ 点视为 P(C_obs < LLOQ) 的累积正态分布概率纳入目标函数，配合 SAEM+IMP 或 LAPLACIAN 估计算法），在现有数据集内无偏还原 16 小时真实消除半衰期及低剂量谷浓度分布。",
+          "questionAnsweredZh": "利用 Beal M3 条件似然法（将每个 BLQ 点视为 P(C_obs < LLOQ) 的累积正态分布概率纳入目标函数，配合 SAEM+IMP 或 LAPLACIAN 估计算法），估计低剂量谷浓度分布，并与高剂量 NCA 约 16 小时的半衰期对照。",
           "clinicalBurdenSavedZh": "1 周内零额外临床试验成本直接拦截错误的 Q48H 试验臂，精准锁定 40 mg QD vs 80 mg QD 进入 Project Optimus 随机 IIb 期。",
           "residualRiskZh": "当低剂量组某时间点 BLQ 比例超过 60% 时，即便采用 M3 法，二室慢分布相参数与个体残差变异的估计精度仍会下降，需升级更低 LLOQ 分析方法治本。"
         },
@@ -362,9 +363,9 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "将 PopPK 升级为 Beal M3（SAEM+IMP/LAPLACIAN）并配 BLQ 分面 VPC 还原 16h 真实 t1/2，叫停 Q48H 锁定 QD",
+              "label": "将 PopPK 升级为 Beal M3（SAEM+IMP/LAPLACIAN）并配 BLQ 分面 VPC 核查 t1/2，叫停 Q48H 锁定 QD",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严格符合 FDA 2022 PopPK 指南金标准：Beal M3 无偏利用每一个低于 LLOQ 的概率信息，配合“可测浓度分位 + 预测 vs 实测 BLQ 比例”双面板 VPC，彻底粉碎 27h 假象并即时护航 Project Optimus 随机剂量选定。"
+              "rationaleZh": "本案选用 Beal M3，利用每一个低于 LLOQ 的概率信息，配合“可测浓度分位 + 预测 vs 实测 BLQ 比例”双面板 VPC，检查 27 h 估计对处理方法的敏感性并即时护航 Project Optimus 随机剂量选定。"
             },
             {
               "id": "OPT_B",
@@ -376,7 +377,7 @@
               "id": "OPT_C",
               "label": "立即冻结 Project Optimus IIb 期锁案 6 个月，等待将全部历史 Phase 1 冻存血浆解冻复测后再重新建模评估",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "虽然升级灵敏方法对未来试验至关重要，但当前无需推迟 IIb 期锁案——Beal M3 已能结合高剂量密集 PK（<3% BLQ）在 1 周内无偏还原 16h 半衰期，重测历史陈旧样本还可能超出长期冻存稳定性窗口。"
+              "rationaleZh": "虽然升级灵敏方法对未来试验至关重要，但当前无需推迟 IIb 期锁案——Beal M3 已能结合高剂量密集 PK（<3% BLQ）检查 16 h 参考值与低剂量估计的一致性，重测历史陈旧样本还可能超出长期冻存稳定性窗口。"
             }
           ]
         },
@@ -538,7 +539,7 @@
         "decisionQuestionZh": "在 34% 终末相 BLQ 条件下，如何无偏还原 16 小时真实消除半衰期并在后期无缝融合 1.0 vs 0.05 ng/mL 两代分析方法数据？",
         "clinicalBurdenReducedZh": "1 周内零额外临床试验成本拦截致命 Q48H 错案，并在 NDA 阶段支撑轻/中度肾损与轻度肝损免调量标签。",
         "dataInputsAndAssumptionsZh": "高剂量密集 PK（<3% BLQ）+ 40–80 mg M3 截尾似然数据 + 超敏方法交叉验证数据集；假设残差误差呈正态分布且低浓度未发生非线性蛋白结合。",
-        "ichM15CredibilityRiskZh": "高决策后果 COU：须以双面板 VPC（连续浓度分位 + 分类 BLQ 比例）、多初始值收敛校验及纯超敏子集外部对比证实 M3 无偏。",
+        "ichM15CredibilityRiskZh": "高决策后果 COU：须以双面板 VPC（连续浓度分位 + 分类 BLQ 比例）、多初始值收敛校验及纯超敏子集外部对比核查 M3 稳健性。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       },
       {

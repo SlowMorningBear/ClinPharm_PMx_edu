@@ -156,7 +156,7 @@ function replay({ id, act3Quantitative: act }: CaseModule): [number[], number[]]
       const p = a.ptaAtTargetMicPct;
       return id === 'C19'
         ? [[a.typicalFtGtMicPct, p, Math.round(p * 99 / 100)], [rate(80), rate(70), a.typicalFtGtMicPct]]
-        : [[a.typicalFtGtMicPct, p, 80 - Math.round(a.typicalFtGtMicPct * 80 / 100)], [p, rate(100), p - rate(100)]];
+        : [[a.typicalFtGtMicPct, p, input().interval_hr * (1 - a.typicalFtGtMicPct / 100)], [p, rate(100), p - rate(100)]];
     }
     case 'C04': case 'C85': {
       const input = scenario(schemas.rlt_dosimetry);
@@ -215,11 +215,11 @@ function replay({ id, act3Quantitative: act }: CaseModule): [number[], number[]]
     }
     case 'C67': {
       const read = panel(VaccinePersistenceSimulator, params);
-      const symptom = read(/M12 防症状保护力 ([.\d]+)%/);
+      const symptom = read(/M12 防感染保护力 ([.\d]+)%/);
       const severe = read(/M12 防重症保护力 ([.\d]+)%/);
-      const count = read(/VE≥50% 维持月数 (\d+) \//);
+      const count = read(/VE≥50% 观测点数 (\d+) \//);
       const points = 24 + 1;
-      return [[symptom, severe, severe - symptom], [read(/M6 防症状保护力 ([.\d]+)%/), points, points - count]];
+      return [[symptom, severe, severe - symptom], [read(/M6 防感染保护力 ([.\d]+)%/), points, points - count]];
     }
     case 'C13': {
       const a = models.simulateProtacDegrader(schemas.protac_degrader_pkpd.parse(params));

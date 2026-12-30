@@ -28,7 +28,7 @@
     "Donanemab"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部阿尔茨海默病项目 NEURO-880 及其 18 个月 Phase 2/3 内部决策情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Holford/Mould 纵向疾病进展建模方程、TRAILBLAZER-ALZ 2 (donanemab / Kisunla, BLA 761248, 2024) 斑块清除停药阈值（<24.1 Centiloids）及 FDA 神经药物部疾病修饰审评逻辑均为已验证真实文献与监管先例。",
+  "scenarioDisclaimerZh": "本案例中的内部阿尔茨海默病项目 NEURO-880 及其 18 个月 Phase 2/3 内部决策情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "掌握纵向疾病进展模型（S(t) = S0 + α·(1 − f_DM)·t − E_symp(t)）如何从数学本质上拆分“改变斜率 α 的疾病修饰（Disease Modification）”与“仅平移截距的症状缓解（Symptomatic Offset）”。",
     "学会设计延迟启动试验（Delayed-Start Design）：量化安慰剂组在第 12 个月切入活性药后至第 24 个月时与早启组之间的不可逆差值 Δ(24)，作为 FDA 认可疾病修饰的关键定量依据。",
@@ -265,7 +265,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立 PK → Amyloid PET 清除与再积聚动力学模型",
-        "detailZh": "用间接效应 ODE 拟合斑块从 100 CL 降至 <24.1 CL 的清除曲线，并基于 II 期停药随访量化缓慢再积聚速率（~2.5–3.0 CL/年），证明清零后停药 2 年内斑块维持阴性。",
+        "detailZh": "用间接效应 ODE 拟合斑块从 100 CL 降至 <24.1 CL 的清除曲线，并基于 II 期停药随访量化缓慢再积聚速率（~2.5–3.0 CL/年），按停药时负荷分层估计再次越过阈值的时间。以 2.6 CL/年线性回升为例，从 11 CL 至 24.1 CL 约需 5 年，从 23 CL 起仅约 5 个月。",
         "deliverable": "Amyloid PET Turnover & Re-Accumulation Model"
       },
       {
@@ -294,7 +294,7 @@
       {
         "group": "Biostatistics",
         "objectiveZh": "打消对主终点 Alpha 污染与停药削弱把握度的担忧",
-        "whatToSayEn": "Our delayed-start switch occurs strictly AFTER the 18-month primary MMRM lock, leaving your primary hypothesis completely untouched. And our amyloid re-accumulation ODE shows <3 Centiloids/year regrowth after clearance — meaning blinded switching to placebo infusion at <24.1 CL preserves >95% of 18-month CDR-SB power while cutting late-stage ARIA dropouts!",
+        "whatToSayEn": "The delayed-start extension begins after the 18-month primary assessment. The blinded PET-based stopping rule is part of the randomized treatment strategy. We must simulate its impact on power and assess informative dropout.",
         "whyItWorksZh": "把延迟启动严格放在 18 个月后、同时指出停药减少 ARIA 脱落反而降低了 Missing Data 偏倚，直接戳中统计师最关心的痛点。",
         "pitfallToAvoidZh": "切忌在主终点之前让安慰剂组交叉入活性药，或在未建模核验斑块再积聚速率前贸然拍板停药。"
       },
@@ -316,7 +316,7 @@
     "workplaceTemplate": {
       "title": "FDA EOP2 MIDD Briefing Excerpt — Longitudinal Disease Progression, Delayed-Start & PET-Guided Finite Dosing",
       "templateType": "FDA EOP2 Quantitative Briefing",
-      "contentEn": "EXECUTIVE QUANTITATIVE SUMMARY: NEURO-880 DISEASE PROGRESSION & FINITE-DOSING JUSTIFICATION\n\n1. MECHANISTIC LINK (PK -> AMYLOID PET -> CDR-SB SLOPE):\n   - Population PK/PD modeling of Phase 2b data confirms an indirect-response link between cumulative plaque clearance (<24.1 Centiloids) and a 30% reduction in annual CDR-SB progression slope (ΔOFV = -28.4 vs symptomatic-only offset model, p < 0.0001).\n   - Estimated amyloid re-accumulation post-clearance is 2.6 Centiloids/year (median >4.5 years to re-cross 24.1 CL positivity).\n\n2. PHASE 3 DESIGN ALIGNMENT (PRESERVING PRIMARY ALPHA + PROVING DURABILITY):\n   - Core Period (Months 0–18): Double-blind randomized parallel placebo-controlled study; active patients achieving confirmed PET clearance (<11 CL once or <25 CL twice) transition in a blinded fashion to placebo infusions.\n   - Delayed-Start Extension (Months 18–30): Placebo patients transition to active NEURO-880; preservation of ≥80% of Month-18 treatment delta at Month 30 prospectively differentiates disease modification from symptomatic offset.",
+      "contentEn": "EXECUTIVE QUANTITATIVE SUMMARY: NEURO-880 DISEASE PROGRESSION & FINITE-DOSING JUSTIFICATION\n\n1. MECHANISTIC LINK (PK -> AMYLOID PET -> CDR-SB SLOPE):\n   - Population PK/PD modeling of Phase 2b data confirms an indirect-response link between cumulative plaque clearance (<24.1 Centiloids) and a 30% reduction in annual CDR-SB progression slope (ΔOFV = -28.4 vs symptomatic-only offset model, p < 0.0001).\n   - Estimated amyloid re-accumulation post-clearance is 2.6 Centiloids/year (median >4.5 years to re-cross 24.1 CL positivity).\n\n2. PHASE 3 DESIGN ALIGNMENT (PRESERVING PRIMARY ALPHA + PROVING DURABILITY):\n   - Core Period (Months 0–18): Double-blind randomized parallel placebo-controlled study; active patients achieving confirmed PET clearance (<11 CL once or <25 CL twice) transition in a blinded fashion to placebo infusions.\n   - Delayed-Start Extension (Months 18–30): Placebo patients transition to active NEURO-880; preservation of ≥80% of the Month-18 difference at Month 30 would support durability. Examine attrition and residual symptomatic effects before interpreting mechanism.",
       "usageNotesZh": "可直接用于神经退行或慢病（AD / PD / CKD）EOP2 FDA 沟通简报与 Phase 3 统计/PMx 联合 SAP 纲要。"
     }
   },
@@ -327,7 +327,7 @@
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Kisunla (donanemab, BLA 761248, Jul 2024) 与 TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37459141) 真实监管历史：FDA 批准了基于淀粉样蛋白 PET 清除阈值（单次 <11 CL 或连续两次 <25 CL）的有限疗程停药方案，并在上市后要求研究再积聚与再治疗阈值。",
+        "provenanceBasisZh": "锚定 Kisunla (donanemab, BLA 761248, Jul 2024) 与 TRAILBLAZER-ALZ 2 (Sims et al., JAMA 2023, PMID 37459141) 真实监管历史：试验按 PET 负荷设置盲态停用规则。美国说明书建议在 PET 显示斑块降至最低水平时考虑停药，试验中的具体数值规则不等同于强制临床阈值。",
         "titleZh": "有限疗程 PET 停药阈值定标与上市后再治疗（Re-treatment）时机外推",
         "titleEn": "Calibrating PET-Guided Finite-Dosing Thresholds & Modeling Post-Cessation Re-Treatment Windows",
         "triggerContextZh": "FDA 原则上同意有限疗程停药，但追问：为什么停药阈值定在 <24.1 Centiloids 而不是 <40 CL？停药 3–5 年后斑块重新长回来了，患者到底该在第几年重启治疗？",
@@ -348,9 +348,9 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "用纵向斑块消除-再积聚非线性动力学模型对比 11/24.1/40 CL 停药后的 5 年再积聚轨迹，证明 <24.1 CL 下 90% 患者 >3.5 年无需复治并把复查 PET 嵌入 LTE",
+              "label": "用纵向斑块消除-再积聚非线性动力学模型对比 11/24.1/40 CL 停药后的 5 年再积聚轨迹，按停药时负荷分层估计再次越过阈值的时间并把复查 PET 嵌入 LTE",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用机理斑块动力学定量解释了阈值选择的生物学临界点（低于视觉阴性门槛 24.1 CL 时种核效应最弱），同时给出可执行的长期随访验证路径。"
+              "rationaleZh": "停药时距阈值的余量和个体再积聚速率共同影响再次越线时间。结合长期 PET 与认知结局验证，不能从单次 PET 阴性推出无需复治的年限。"
             },
             {
               "id": "OPT_B",
@@ -458,7 +458,7 @@
               "id": "OPT_C",
               "label": "构建联合纵向-脱落模型（Joint Longitudinal-Dropout），在 VPC 仿真中同步模拟个体脱落截尾并对齐 ICH E9(R1) Estimand",
               "verdict": "OPTIMAL",
-              "rationaleZh": "国际顶级 PMx 教科书级做法：把脱落机制显式纳入似然函数与仿真 VPC，既还原真实进展斜率又让模拟试验把握度完全无偏。"
+              "rationaleZh": "国际顶级 PMx 教科书级做法：将脱落机制纳入联合似然和 VPC，并在不同缺失假设下评估进展斜率与试验把握度的敏感性。"
             }
           ]
         },
@@ -574,7 +574,7 @@
       "designSummaryZh": "N=1,500 早期 AD 患者按血浆 p-Tau217/Tau PET 分层 1:1 随机入 NEURO-880（改良渐进滴定 Q4W）或安慰剂；活性组在第 6/12 月 PET 达标（<11 CL 一次或 <25 CL 两次）后盲态切入安慰剂输注；第 18 个月主终点锁库后，安慰剂组无缝切入活性药开启 12 个月双盲延迟启动验证 Δ(30) 非收敛性。",
       "cohortsAndSampleSizeZh": "N=1,500（每臂 750 例），经 Joint Longitudinal-Dropout 1,000 次 CTS 校验在 22% 脱落率下对 18 个月 CDR-SB 主终点具备 92% 把握度，且对 30 个月延迟启动 ≥80% 获益保留具备 85% 把握度。",
       "pkSamplingAndBioanalysisZh": "稳态谷/峰稀疏 PopPK（第 1、3、6、12 月）+ 高灵敏度 ADA/NAb 检测；核心影像为基线、M6、M12、M18 淀粉样 PET 与系列血浆 p-Tau217。",
-      "goNoGoCriteriaZh": "18 个月 CDR-SB 较安慰剂显著减缓 ≥25%（p<0.01）；延迟启动第 30 个月保留 ≥75% 初始分离度；改良滴定组 APOE ε4 携带者症状性 ARIA-E <6%。",
+      "goNoGoCriteriaZh": "18 个月 CDR-SB 较安慰剂显著减缓 ≥25%（p<0.01）；延迟启动第 30 个月保留 ≥80% 初始分离度；改良滴定组 APOE ε4 携带者症状性 ARIA-E <6%。",
       "timelineAndCostImpactZh": "主期 36 个月 + 12 个月扩展无缝并行审评；p-Tau217 分层节省 ~200 例（~$35M），有限疗程标签使峰值商业净现值提升 $1.8B+。"
     }
   },
@@ -595,7 +595,8 @@
       "publisher": "Clinical Pharmacology & Therapeutics",
       "year": 2012,
       "identifier": "PMID 22617225",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22617225/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22617225/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     },
     {
       "id": "CIT-C58-3",

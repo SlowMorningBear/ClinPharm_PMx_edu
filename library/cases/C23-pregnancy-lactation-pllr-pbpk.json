@@ -29,7 +29,7 @@
     "Gestational CYP3A4"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服心代谢药物 CM-510 及 Pre-NDA 妊娠/哺乳期标签博弈为综合美国药企育龄期女性慢病药物申报实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2019 年 5 月临床哺乳期研究设计草案指南（PLLR）、FDA 2018 PBPK 指南及妊娠晚期生理改变（GFR 升高 30%–50%、CYP3A4 活性倍增、RID 10% 经验参考阈值与 150 mL/kg/day 母乳摄量标准）均为已验证真实监管与生理学事实。",
+  "scenarioDisclaimerZh": "本案例中的口服心代谢药物 CM-510 及 Pre-NDA 妊娠/哺乳期标签博弈为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "掌握妊娠期核心生理药代重塑（孕晚期 GFR ↑30–50%、CYP3A4/CYP2D6/UGT1A4 显著诱导、白蛋白下降导致游离分数 fu 升高），学会以妊娠 PBPK 模型区分“总浓度下降”与“真正需要调量的游离浓度下降”。",
     "熟练运用 FDA 2019 临床哺乳期研究设计指南，选择恰当的采样架构（Milk-only vs Milk-and-Plasma vs Mother-Infant Pair），并精确计算母乳/血浆比（M:P）、估计婴儿日剂量（EID）与相对婴儿剂量（RID）。",
@@ -342,7 +342,7 @@
         "provenanceBasisZh": "基于 FDA 妊娠与哺乳期标签法规（PLLR，USPI Section 8.1/8.2）及经 FDA 审评广泛验证的妊娠期生理药代动力学（Pregnancy PBPK）先例（如 CYP3A4 探针咪达唑仑、硝苯地平与 UGT1A4 底物拉莫三嗪）：妊娠晚期 CYP3A4 诱导（1.8–2.0×）、GFR 升高（~45%）与血清白蛋白下降（~28%）三股生理巨变叠加时，必须以游离浓度（Cu）而非总浓度（Ctotal）判定是否需要调量。",
         "titleZh": "孕晚期 CYP3A4/GFR 暴涨 vs 白蛋白暴跌：用妊娠 PBPK 拆解总浓度与游离浓度悖论",
         "titleEn": "3rd-Trimester CYP3A4/GFR Surge vs Hypoalbuminemia: Resolving Total vs Unbound Exposure via Pregnancy PBPK",
-        "triggerContextZh": "CM-510（100 mg QD，65% CYP3A4 + 35% 肾滤过，高度白蛋白结合 fu=0.08）面向大量育龄期慢病女性。在 NDA 撰写 USPI Section 8.1（Pregnancy）时，临床医学看到初步模拟称孕晚期总血药浓度（AUC_total）大跌 ~46%，立即建议写入“孕晚期将剂量翻倍至 200 mg QD”；但临床药理发现孕晚期血清白蛋白下降 28% 使游离分数 fu 从 0.08 升至 0.11（+38%），真正具药理活性的游离暴露 AUC_unbound 降幅远小于总浓度！",
+        "triggerContextZh": "CM-510（100 mg QD，65% CYP3A4 + 35% 肾滤过，高度白蛋白结合 fu=0.08）面向大量育龄期慢病女性。在 NDA 撰写 USPI Section 8.1（Pregnancy）时，临床医学看到初步模拟称孕晚期总血药浓度（AUC_total）大跌 ~58%，立即建议写入“孕晚期将剂量翻倍至 200 mg QD”；但临床药理发现孕晚期血清白蛋白下降 28% 使游离分数 fu 从 0.08 升至 0.11（+38%），真正具药理活性的游离暴露 AUC_unbound 降幅远小于总浓度！",
         "downstreamCascadeZh": "若被总浓度（AUC_total）表观暴跌误导而把孕晚期剂量盲目翻倍至 200 mg QD，不仅会让母体游离峰浓度飙升诱发母胎毒性，更会在分娩后引发剧烈药物过量；反之若完全低估 CYP3A4+GFR 净清除上升，游离谷浓跌破有效阈值则会导致母体基础心血管/代谢疾病失控危及母婴。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -357,17 +357,17 @@
           "residualRiskZh": "孕晚期肠道 CYP3A4 诱导幅度与胎盘主动外排（P-gp/BCRP）转运体表达存在较大个体与文献不确定性，须对 fm,CYP3A4 与肠道首过（Fg）开展严密敏感性分析。"
         },
         "miniDecision": {
-          "promptZh": "发现孕晚期总血药浓度 AUC_total 预测暴跌 46%，但因低白蛋白导致 fu 升至 0.11（游离 AUC_u 实测净降约 25%–30%）时，临床药理应如何定调 USPI Section 8.1 剂量建议？",
+          "promptZh": "发现孕晚期总血药浓度 AUC_total 预测下降 58%，且 fu 从 0.08 升至 0.11（游离 AUC_u 预测下降约 42%）时，临床药理应如何定调 USPI Section 8.1 剂量建议？",
           "options": [
             {
               "id": "OPT_A",
               "label": "以游离 AUC_u 为标尺借妊娠 PBPK 对照非孕游离窗定标监测而非按总浓度翻倍",
               "verdict": "OPTIMAL",
-              "rationaleZh": "遵循“只有游离药物跨越生物膜并结合靶点”的临床药理第一性原理（Well-Stirred Model 中低提取率药物 CLu 决定游离稳态暴露）：白蛋白降低扩大 fu 部分抵消了总浓度的表观跌幅；将游离 AUC_u 净降幅（~25%–30%）对照非孕期游离 E-R 窗，既避免按总浓度翻倍酿成母胎游离过量，又能精准界定临床症状/生物标志物监测与温和调量边界。"
+              "rationaleZh": "遵循“只有游离药物跨越生物膜并结合靶点”的临床药理第一性原理（Well-Stirred Model 中低提取率药物 CLu 决定游离稳态暴露）：白蛋白降低扩大 fu 部分抵消了总浓度的表观跌幅；按各阶段 fu 恒定估算，游离 AUC 比值为 0.42 × 0.11 / 0.08 ≈ 0.58。将游离 AUC_u 净降幅（约 42%）对照非孕期游离 E-R 窗，既避免按总浓度翻倍酿成母胎游离过量，又能精准界定临床症状/生物标志物监测与温和调量边界。"
             },
             {
               "id": "OPT_B",
-              "label": "严格按孕晚期总血药浓度下跌 46% 的比例直接要求所有孕妇翻倍增至 200 mg",
+              "label": "严格按孕晚期总血药浓度下跌 58% 的比例直接要求所有孕妇翻倍增至 200 mg",
               "verdict": "HIGH_RISK",
               "rationaleZh": "忽略白蛋白下降带来的 fu 升高（+38%）而直接翻倍剂量，将使孕晚期游离暴露跃升至非孕基准的 ~1.4–1.5 倍，大幅增加母体不良反应与经胎盘游离药物胎儿暴露风险。"
             },
@@ -375,7 +375,7 @@
               "id": "OPT_C",
               "label": "假定 CYP3A4 诱导与低白蛋白自动抵消故不建妊娠 PBPK 直接标注孕期无变化",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "CYP3A4 诱导（1.8–2.0×）+ GFR 上升（1.45×）直接推高了内源性游离清除率 CL_u（并非被白蛋白完全抵消），游离暴露仍有 25%–30% 净下降，未经定量核查便断言无变化属于严重科学失实。"
+              "rationaleZh": "CYP3A4 诱导（1.8–2.0×）+ GFR 上升（1.45×）直接推高了内源性游离清除率 CL_u（并非被白蛋白完全抵消），主情景预测游离暴露仍下降约 42%，未经定量核查便断言无变化属于严重科学失实。"
             }
           ]
         },
@@ -560,7 +560,7 @@
       {
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "questionEn": "Your pregnancy PBPK model predicts a ~46% drop in total AUC during the third trimester but only a ~26% decrease in unbound AUC due to reduced serum albumin. Justify your model assumptions for gestational CYP3A4 induction and unbound fraction changes, and explain your post-marketing plan to verify unbound exposure in pregnant patients.",
+        "questionEn": "Your pregnancy PBPK model predicts a ~58% drop in total AUC during the third trimester and a ~42% decrease in unbound AUC due to reduced serum albumin. Justify your model assumptions for gestational CYP3A4 induction and unbound fraction changes, and explain your post-marketing plan to verify unbound exposure in pregnant patients.",
         "reviewerConcernZh": "FDA 临床药理与母婴健康部（DPMH）高度谨慎于单靠 PBPK 决定孕妇剂量，重点审查 CYP3A4 诱导假设可信度及缺乏游离实测数据时的漏诊风险。",
         "rebuttalStrategyZh": "首先提交本品非孕期伊曲康唑/利福平 DDI 与肾损校验的 fm,CYP3A4（0.65）及 fe（0.35）铁证，再展示妊娠 PBPK 平台对咪达唑仑/硝苯地平等已验证 CYP3A4 探针的妊娠期预测精度（均在 0.80–1.25 内），并给出不同肠道首过诱导假设下的游离 AUC_u 敏感性区间；同步递交配对自身对照的机会性妊娠游离 PK 研究方案作为上市后确认闭环。",
         "fallbackPlanZh": "同意在首版 USPI Section 8.1 中如实披露妊娠期暴露可能降低的机制与临床监测建议（暂不写强制硬性翻倍加量），待上市后机会性游离 PK 队列完成实测验证后再行补充精准调量条款。"
@@ -589,7 +589,7 @@
       "designSummaryZh": "双模块无创/微创临床药理研究：Module A（机会性妊娠 PK）招募已因临床需求持续服用 CM-510 的孕妇，在孕早期、中期、晚期及产后 6–12 周（自身非孕对照）借常规产检采血；Module B（Milk-Only 哺乳期研究）招募正处于稳态治疗的哺乳期母亲完成 24 小时全排空分时段乳汁收集（婴儿不抽血）。",
       "cohortsAndSampleSizeZh": "Module A：N=28 例妊娠女性（确保至少 20 例具备完整孕晚期 + 产后自身配对数据，对验证游离 AUC_u 比值精度达 ±15%）；Module B：N=14 例稳态治疗哺乳期女性（产后 ≥2 周成熟乳期，按 FDA 2019 指南满足 RID 估计精度要求）。",
       "pkSamplingAndBioanalysisZh": "Module A：每次产检采给药前谷浓与服药后 2–4 h 峰窗 2 管血，严格在 37°C/5% CO2 条件下以快速平衡透析（RED）+ ICH M10 验证 LC-MS/MS 同步测总浓度与游离浓度（fu）及白蛋白/肌酐；Module B：24 小时内每 3–4 h 完全排空双侧乳汁并混匀留样（同步采母亲稳态谷/峰 2 次血样以算实测人 M:P），用经验证高脂人乳基质 LC-MS/MS 测定乳汁浓度。",
-      "goNoGoCriteriaZh": "验证达标标准：（1）孕晚期实测游离 AUC_u 较产后自身对照降幅落入 PBPK 预测的 0.80–1.25 内（验证约 25%–30% 净降幅而非总浓度 46% 假象）；（2）人乳实测平均 RID <5%（且最大 RID <10%），耦合新生儿 PBPK 后婴儿游离暴露低于母体治疗下限 5%。触发调量/限制阈值：若孕晚期实测游离 AUC_u 暴跌 >45% 或人乳 RID >10%，须启动 USPI 孕期调量或哺乳期警示更新。",
+      "goNoGoCriteriaZh": "验证达标标准：（1）将孕晚期与产后恢复基线的实测剂量归一化游离 AUC 比值除以 PBPK 预测比值（约 0.58），商落在本案预设的 0.80–1.25 内；（2）人乳实测平均 RID <5%（且最大 RID <10%），耦合新生儿 PBPK 后婴儿游离暴露低于母体治疗下限 5%。触发调量/限制阈值：若孕晚期实测游离 AUC_u 暴跌 >45% 或人乳 RID >10%，启动获益风险复核。RID 是摄入剂量比例，不能单独判定婴儿安全或决定标签。",
       "timelineAndCostImpactZh": "依托妊娠暴露登记网同步入组，约 24 个月完成双模块结题，总预算约 320–420 万美元；彻底避免高伦理壁垒的住院密集采血与新生儿抽血，同时将保守的哺乳限制转化为极具竞争力的定量 PLLR 标签。"
     }
   }
