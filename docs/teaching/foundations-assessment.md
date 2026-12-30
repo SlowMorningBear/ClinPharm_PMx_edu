@@ -79,7 +79,19 @@ npm test -- tests/foundationReviewComparison.test.ts
 结果仅供负责人保管。脚本新建 `owner/comparison`，也可加 `--out ../pmx-review-demo/owner/comparison-02` 指定父目录已存在的新路径。已有目录不会被覆盖。脚本不改动原件，不转录判断依据或补充意见等原文。
 
 - `summary.md` 按 40 题统计缺答、待核和原题接触情况。个人见过比例以明确填报是或否的题为分母，缺依据比例以选序号或待核的题为分母。两人一致、分歧和两人都异于题库的比例以双方都选了序号的题为分母，另列双方均有依据且明确未见原题的子集。两人同选也可能都异于题库。0/0 表示没有可比记录。
-- `differences.csv` 保留全部 40 题的原判及与题库的比较。遇到分歧、待核或补充意见时回查原表，在末四栏登记证据定位、复核结论、修订理由和修订版本。
+- `differences.csv` 保留全部 40 题的原判及与题库的比较。逐题标记缺答或缺行、待核、缺依据（空白或只填「无」）、补充意见、接触史异常、分歧和共同异于题库的情况。回查两份封存原表后，在副本末四栏登记证据定位、复核结论、修订理由和修订版本。保留原题时写明保留理由及现有题版，尚未核对的行四栏均留空。
+
+### 跟踪复核进度
+
+首次登记前复制一次完整模板。每轮都在同一份负责人副本上继续登记，保留全部题行，顺序可以改变。可在本机重新统计。
+
+```bash
+cp -n ../pmx-review-demo/owner/comparison/differences.csv ../pmx-review-demo/owner/follow-up.csv
+# 在 follow-up.csv 中填写复核记录后运行
+python3 scripts/compare_foundation_reviews.py ../pmx-review-demo --follow-up ../pmx-review-demo/owner/follow-up.csv --out ../pmx-review-demo/owner/checked-01
+```
+
+对照工具根据题号核对末四栏以外的内容。原表摘要覆盖两份表的全部字段，评阅依据改变时也会拒绝旧的复核副本。原表更正或模板缺少原表摘要时，须重新生成对照表并核实既有记录。每轮用新的输出目录。`summary.md` 单列有复核事项的题数、已登记数和待登记题号。新生成的 `differences.csv` 仍为空白模板，不转录负责人填写的内容。登记齐全仅代表四栏均有内容，无法证明复核质量，也不抵消缺答、原题接触或意见分歧。
 
 安装 Python Playwright 和 Chromium 后，可运行 `python3 scripts/check_foundation_review.py`。允许浏览器访问本地文件时加 `--file-url`。脚本临时生成演练题册，在两个独立浏览器会话中核对题干与选项，模拟断点续填、误导入及两份 CSV 回收，再运行对照脚本。可用 `--out` 指定新目录，保存演练页桌面和手机空表截图。
 

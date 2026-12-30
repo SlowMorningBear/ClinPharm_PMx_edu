@@ -126,7 +126,22 @@ def main():
         summary = (packet / 'owner/comparison/summary.md').read_text(encoding='utf-8')
         assert '| 双方都选序号 | 39/40 | 38/39 | 1/39 |' in summary
         assert '任一人待核 1/40' in summary and '虚构' not in summary
-        print('Blind review: 2 offline pages, 80 questions, 2 drafts and CSV returns, 39 pairs, 1 flagged.')
+        comparison = packet / 'owner/comparison'
+        with (comparison / 'differences.csv').open(encoding='utf-8-sig', newline='') as stream:
+            rows = list(csv.reader(stream, strict=True))
+        assert '甲待核' in rows[2][12] and '核查分歧' in rows[3][12]
+        rows[2][-4:] = ['虚构证据', '虚构结论', '虚构理由', 'v1']
+        follow_up = packet / 'owner/follow-up.csv'
+        with follow_up.open('x', encoding='utf-8-sig', newline='') as stream:
+            csv.writer(stream).writerows(rows)
+        checked = packet / 'owner/checked'
+        subprocess.run([sys.executable, '-I', 'scripts/compare_foundation_reviews.py', packet,
+                        '--follow-up', follow_up, '--out', checked],
+                       cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        report = (checked / 'summary.md').read_text(encoding='utf-8')
+        assert '全册已登记 1/40' in report and '虚构' not in report
+        assert 'Q03' in report.split('尚待登记的标记题')[-1]
+        print('Blind review: 2 offline pages, 80 questions, 2 drafts, 2 CSV returns, 39 pairs, 1 follow-up.')
 
 
 if __name__ == '__main__':

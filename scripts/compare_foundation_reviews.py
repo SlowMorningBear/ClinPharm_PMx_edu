@@ -95,7 +95,7 @@ def read_key(root, allow_legacy):
 
 
 def read_sheet(path, reviewer, packet, questions):
-    answers = {}
+    answers, records = {}, {}
     with path.open(encoding='utf-8-sig', newline='') as stream:
         reader = csv.reader(stream, strict=True)
         if next(reader, None) != HEADER:
@@ -117,18 +117,45 @@ def read_sheet(path, reviewer, packet, questions):
                 raise InvalidReview(at + '选项序号无效或超出范围')
             if seen not in SEEN:
                 raise InvalidReview(at + '是否见过原题须填是、否、未知或留空')
-            answers[number] = Answer(choice or '缺答', SEEN[seen], bool(reason),
+            records[number] = [cell.strip() for cell in row]
+            answers[number] = Answer(choice or '缺答', SEEN[seen], reason not in ('', '无'),
                                      bool(alternatives or gap or suggestion))
     if not answers:
         raise InvalidReview(f'{reviewer}表没有可核对册号的题行')
-    return answers
+    # Row order and CSV quoting can change when a reviewer saves the same data again.
+    return answers, digest(json.dumps(records, sort_keys=True, ensure_ascii=False))
 
 
-def compare(root, out, allow_legacy=False):
+def read_follow_up(path, rows):
+    expected = {row[1]: list(map(str, row[:-4])) for row in rows[1:]}
+    done = set()
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader, None) != rows[0]:
+            raise InvalidReview('复核表头与当前模板不符，请从原表重新生成')
+        for record in reader:
+            at = f'复核表第 {reader.line_num} 行'
+            if len(record) != len(rows[0]) or record[1] not in expected:
+                raise InvalidReview(at + '列数有误或题号未知、重复')
+            number = record[1]
+            if record[:-4] != expected.pop(number):
+                raise InvalidReview(at + '原判、原表摘要或题目不符，请核对封存原件')
+            filled = [bool(cell.strip()) for cell in record[-4:]]
+            if any(filled) and not all(filled):
+                raise InvalidReview(at + '须填写全部四栏，尚未复核时请全部留空')
+            if all(filled):
+                done.add(number)
+    if expected:
+        raise InvalidReview('复核表缺行，请保留全册题号')
+    return done
+
+
+def compare(root, out, allow_legacy=False, follow_up=None):
     packet, source, questions, version = read_key(root, allow_legacy)
     n = len(questions)
-    sheets = [read_sheet(root / f'reviewer-{i}/review.csv', name, packet, questions)
-              for i, name in enumerate('甲乙', 1)]
+    sheets, stamps = zip(*(read_sheet(root / f'reviewer-{i}/review.csv', name, packet, questions)
+                           for i, name in enumerate('甲乙', 1)))
+    stamp = 'S-' + digest(''.join(stamps))[:20]
     summary = ['# 基础课评阅对照（负责人留存）', '', f'册号 {packet}　共 {n} 题', '',
                f'来源摘要 {source}', '',
                '仅对照封存表中的选择。此报告不能证明评阅已独立完成，也不评价学习者能力。', '',
@@ -146,9 +173,9 @@ def compare(root, out, allow_legacy=False):
                        f'{sum(a.seen == "是" for a in declared)}/{len(declared)} | {n-len(declared)}/{n} |')
 
     rows = [['册号', '题号', '原题', '题版', '题库序号', '甲原判', '乙原判', '两人比较', '甲对题库', '乙对题库',
-             '甲见过', '乙见过', '复核事项', '证据定位', '复核结论', '修订理由', '修订版本']]
+             '甲见过', '乙见过', '复核事项', '原表摘要', '证据定位', '复核结论', '修订理由', '修订版本']]
     counts = Counter()
-    paired = []
+    paired, flagged = [], []
     for number, q in sorted(questions.items()):
         key = str(next(c['position'] for c in q['choices'] if c['correct']))
         a, b = pair = [sheet.get(number, Answer()) for sheet in sheets]
@@ -160,6 +187,8 @@ def compare(root, out, allow_legacy=False):
                 flags.append(name + '缺依据')
             if answer.notes:
                 flags.append(name + '有补充')
+            if answer.seen != '否':
+                flags.append(name + ('见过' if answer.seen == '是' else '接触未知'))
         counts['待核'] += any(v.choice == '待核' for v in pair)
         counts['缺答'] += any(v.choice in ('缺行', '缺答') for v in pair)
         counts['见过'] += any(v.seen == '是' for v in pair)
@@ -172,9 +201,11 @@ def compare(root, out, allow_legacy=False):
             paired.append((agree, both_differ, all(v.reason and v.seen == '否' for v in pair)))
             if not agree or both_differ:
                 flags.append('核查分歧' if not agree else '共同异于题库')
+        if flags:
+            flagged.append(number)
         rows.append([packet, number, q['issueId'] or q['caseId'] + ' 主决策', q['revision'], key,
                      a.choice, b.choice, comparison, a.comparison(key), b.comparison(key),
-                     a.seen, b.seen, '、'.join(flags), '', '', '', ''])
+                     a.seen, b.seen, '、'.join(flags), stamp, '', '', '', ''])
 
     summary += ['', '## 逐题统计', '',
                 '| 可比范围 | 可比题 / 全册 | 两人一致 | 两人分歧 | 两人与题库均不一致 | 同选且异于题库 |',
@@ -191,6 +222,13 @@ def compare(root, out, allow_legacy=False):
         summary.append(f'- {label} {counts[field]}/{n}')
     summary += ['', '已填判断包括序号和待核。待核、缺答、缺行均不参与选项比较。0/0 表示无可比记录。',
                 '两人与题库均不一致包括各选不同项的情况。逐题表保留原判，另栏供复核及修订登记，依据与补充内容回原表查阅。']
+    done = read_follow_up(follow_up, rows) if follow_up else set()
+    pending = [number for number in flagged if number not in done]
+    summary += ['', '## 复核登记', '',
+                f'有复核事项 {len(flagged)}/{n}，其中已登记四栏 {len(flagged)-len(pending)}/{len(flagged)}。'
+                f'全册已登记 {len(done)}/{n}。', '',
+                '尚待登记的标记题　' + ('、'.join(pending) or '无'), '',
+                '仅核对登记完整性。登记不改变原判、接触史和任何统计，不能补作独立评阅。']
     out.mkdir(mode=0o700)
     with (out / 'summary.md').open('x', encoding='utf-8') as report:
         report.write('\n'.join(summary) + '\n')
@@ -202,10 +240,11 @@ def main():
     parser = argparse.ArgumentParser(description='离线对照两份基础课评阅表，不改动原件。')
     parser.add_argument('packet', type=Path, help='生成器创建的批次目录')
     parser.add_argument('--out', type=Path, help='新目录，默认位于批次的 owner/comparison')
+    parser.add_argument('--follow-up', type=Path, help='含全部题行和复核登记的 differences.csv 副本')
     parser.add_argument('--allow-legacy', action='store_true', help='仅在人工核对旧版原件后使用，旧册号不能校验映射')
     args = parser.parse_args()
     try:
-        compare(args.packet, args.out or args.packet / 'owner/comparison', args.allow_legacy)
+        compare(args.packet, args.out or args.packet / 'owner/comparison', args.allow_legacy, args.follow_up)
     except InvalidReview as error:
         parser.error(str(error))
     except FileExistsError:
