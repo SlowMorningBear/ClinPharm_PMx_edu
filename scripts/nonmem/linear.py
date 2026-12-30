@@ -10,7 +10,7 @@ from .design import Trial
 def trials():
     eta = (.09, -.14, .17)
     eps = (.04, .02)
-    # C11 and C17 omit THETA. These are external, illustrative inputs.
+    # Check the published starting values against independent teaching inputs.
     for group in ('negative', 'low', 'high'):
         yield Trial('C11', group, (.25, 5., .3, .75, .2, 2.5, 1.),
                     dict(WT=64., ADA_LOW=int(group == 'low'), ADA_HIGH=int(group == 'high')),

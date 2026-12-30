@@ -8,7 +8,6 @@ from .design import Trial
 
 
 def trials():
-    # C09, C25 and C49 are fragments. Supply synthetic parameters externally.
     ck = (10., .65, 50000., .18, .004, .3, .65)
     for name, ld, burden, eta in (
         ('peak-and-tail', 1, 2., (0., .12, -.2, .1, -.05)),
@@ -24,18 +23,22 @@ def trials():
         yield Trial('C25', name, (60., .045, .16, .08, .01, 1/3, shape, .8),
                     dict(TRT=trt, DVID=1, FLAG=0), (0., 4., 8., 24.),
                     eta=(.12, -.15, .08, -.1), eps=(.07, -.5),
-                    rows=({}, {}, {}, dict(DVID=2, FLAG=flag)))
+                    rows=({}, {}, {}, dict(DVID=2, FLAG=flag)), changed_theta=() if trt else (7,))
 
-    # THETA(1:4) unused. F is supplied in ng/mL, with no inferred PK or ETA.
-    for name, sd, prop, records in (
-        ('combined-error', .12, .2, ((2., 0), (1.1, 1), (1., 1), (.8, 1))),
-        ('sd-floor', .00002, 0., ((1.01, 0), (1.0001, 1), (.9999, 1))),
-    ):
-        yield Trial('C49', name, (0., 0., 0., 0., sd, prop), {}, (1., 2., 3., 4.)[:len(records)],
-                    eps=(-.4,), rows=tuple(dict(F=f, BLQ=b) for f, b in records))
+    # Include the lag boundary and a near-LLOQ sensitivity check with the SD floor active.
+    pk = (4.33217, 100., 1.2, .25)
+    yield Trial('C49', 'combined-error', (*pk, .12, .2), {}, (0., .25, 1., 3., 24., 48., 72.),
+                ((0., .5, 0.),), (.1, -.08), (-.4,),
+                tuple(dict(BLQ=b) for b in (1, 1, 0, 0, 0, 1, 1)))
+    k = pk[0]/pk[1]
+    # Choose a dose with F(24 h)=1 ng/mL, then sample on either side.
+    dose = .1*(pk[2]-k)/(pk[2]*(exp(-k*23.75)-exp(-pk[2]*23.75)))
+    yield Trial('C49', 'sd-floor', (*pk, .00002, 0.), {}, (23.999, 24., 24.001),
+                ((0., dose, 0.),), (0., 0.), (-.4,), tuple(dict(BLQ=1) for _ in range(3)),
+                changed_theta=(5, 6))
 
     for name, trt, pet in (('placebo', 0, 0.), ('early', 1, 1.), ('switch', 2, .7)):
-        yield Trial('C58', name, (3.2, .13, .3, .05, .5), dict(TRT=trt, TSW=12., PETCL=pet),
+        yield Trial('C58', name, (3., .1, .15, .2, .5), dict(TRT=trt, TSW=12., PETCL=pet),
                     (0., 6., 12., 12.01, 18., 24.), eta=(.1, -.15), eps=(-.2,))
 
     for name, doses, times in (
@@ -92,12 +95,19 @@ def _tgi(tr):
 
 
 def _m3(tr):
-    for _, row in tr.records():
-        f = row['F']
+    cl, v, ka, lag = tr.theta[:4]
+    volume = v*exp(tr.eta[1])
+    ke = cl*exp(tr.eta[0])/volume
+    dose = tr.doses[0][1]
+    for t, row in tr.records():
+        dt = max(0., t-lag)
+        depot = dose*exp(-ka*dt) if t >= lag else 0.
+        central = dose*ka*(exp(-ke*dt)-exp(-ka*dt))/(ka-ke)
+        f = central/volume*1000
         sd = max(.0001, hypot(tr.theta[4], tr.theta[5]*f))
         probability = .5 * erfc((f - 1.) / (sqrt(2.) * sd))
-        yield dict(IPRED=f, W=sd, CUMD=probability, F_FLAG=row['BLQ'],
-                   Y=probability if row['BLQ'] else f + sd*tr.eps[0])
+        yield {'A(1)': depot, 'A(2)': central, 'IPRED': f, 'W': sd, 'CUMD': probability,
+               'F_FLAG': row['BLQ'], 'Y': probability if row['BLQ'] else f + sd*tr.eps[0]}
 
 
 def _progression(tr):

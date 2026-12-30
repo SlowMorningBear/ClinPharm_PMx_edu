@@ -1,5 +1,5 @@
 """Fixed, synthetic inputs for equation checks. All times use each lesson's own units."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass
@@ -14,6 +14,7 @@ class Trial:
     eps: tuple[float, ...] = ()
     rows: tuple[dict[str, float], ...] = ()  # optional per-observation overrides, one per time
     mixnum: int = 1
+    changed_theta: tuple[int, ...] = ()  # one-based indices for sensitivity checks
 
     def records(self):
         for i, t in enumerate(self.times):

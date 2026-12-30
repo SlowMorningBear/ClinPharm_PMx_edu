@@ -1,4 +1,4 @@
-"""Independent numerical checks. These seven excerpts omit $THETA.
+"""Independent numerical checks. Independent copies of the published $THETA inputs.
 
 The constants below are synthetic teaching inputs, not population estimates.
 Amounts in mg, volumes in L, time in days except C56 (hours), C88 (nmol).
@@ -36,7 +36,8 @@ def trials():
         yield Trial('C05', 'continuous-decline' if varied else 'fixed-clearance',
                     (.22, 3.5, .8, 2.8, .75, -.65, -.28 if varied else 0, 50, 1.4, 1),
                     dict(WT=58 if varied else 75, ALB=3.2 if varied else 4),
-                    (0, .5, 7, 21, 42, 50, 84), ((0, 200, 0), (21, 200, 0)), **effects(4))
+                    (0, .5, 7, 21, 42, 50, 84), ((0, 200, 0), (21, 200, 0)),
+                    changed_theta=() if varied else (7,), **effects(4))
 
         yield Trial('C28', 'high-dose-igg' if varied else 'low-dose',
                     (.25, 3, .8, 3.5, 18, .04, .3, 3),

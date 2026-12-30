@@ -32,7 +32,7 @@ describe('course artifact delivery', () => {
     }
     expect(ids.filter(id => courseArtifacts[id].gap)).toHaveLength(41);
     expect(['browser', 'local', 'skeleton'].map(mode => ids.filter(id => courseArtifacts[id].mode === mode).length))
-      .toEqual([25, 58, 35]);
+      .toEqual([25, 79, 14]);
     for (const id of byGap('missing-object')) {
       expect(courseArtifacts[id].mode).toBe('local');
       expect(courseArtifacts[id].note).toContain('虚构');
@@ -53,7 +53,7 @@ describe('course artifact delivery', () => {
       if (artifact.language === 'NONMEM') {
         expect(text).toContain('合成数据');
         expect(text).toContain('未在 NONMEM 中编译或拟合');
-        expect(artifact.mode).toBe('skeleton');
+        expect(artifact.mode).toBe('local');
       } else if (artifact.language === 'mrgsolve (R)') {
         expect(text).toContain(artifact.gap === 'bare-model' ? '单位脉冲' : '运行脚本');
       } else {
@@ -102,11 +102,18 @@ describe('course artifact delivery', () => {
       expect(template?.body).toBe(artifact.fields.join(',') + '\r\n');
       for (const key of artifact.fields) expect(nonmemFields[key]).toBeTruthy();
       const csv = snip.code.match(/^\$DATA (\S+)/m)?.[1];
-      expect(template?.filename).toBe(csv ?? `${id}_model_1_draft.csv`);
-      if (csv) {
-        expect(template?.body.trim().split(',')).toEqual(snip.code.match(/^\$INPUT (.+)$/m)?.[1].split(/\s+/));
+      expect(template?.filename).toBe(`${id}_header.csv`);
+      expect(csv).toBe(`${id}_synthetic.csv`);
+      expect(artifact.csv).toBe(csv);
+      const [header, ...data] = readFileSync(`public/nonmem/${csv}`, 'utf8').trimEnd().split(/\r?\n/);
+      expect(header.split(',')).toEqual(snip.code.match(/^\$INPUT (.+)$/m)?.[1].split(/\s+/));
+      expect(data.length).toBeGreaterThan(1);
+      expect(instructions).toContain('合成 CSV');
+      if (id === 'C58') {
+        expect(data).toHaveLength(4950);
+        expect(snip.code).toContain('0.5 FIX');
       } else {
-        expect(instructions).toContain('草拟');
+        expect(snip.code).toContain('MAXEVAL=0');
       }
     }
     expect(counts).toEqual({ py: 25, R: 58, cpp: 14, ctl: 21 });

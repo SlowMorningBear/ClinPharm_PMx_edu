@@ -1,9 +1,16 @@
 """Small negative and boundary tests in addition to the full numerical replay."""
+import csv
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from check_course_nonmem import compare, lessons, scenarios
+from check_course_nonmem import ROOT, compare, lessons, scenarios
+from nonmem.benchmark import NAMES, coordinates, in_bounds
 from nonmem.diagnostics import progression_population
 from nonmem.equations import read_model
+from nonmem.examples import DIRECTORY, check_examples, c58_variants, validate_control
+from nonmem.population import observations, _objective
 from nonmem.replay import predict
 
 
@@ -25,10 +32,12 @@ class EquationChecks(unittest.TestCase):
 
     def test_parameter_sources(self):
         models = {key: read_model(code) for key, code in self.codes.items()}
-        self.assertEqual(sum(bool(m.inputs) for m in models.values()), 7)
-        self.assertEqual(sum(bool(m.size) for m in models.values()), 18)
-        self.assertEqual({key for key, m in models.items() if m.theta},
-                         {'C19', 'C21', 'C39', 'C58', 'C59', 'C61', 'C63', 'C66', 'C109'})
+        self.assertEqual(len(models), 21)
+        for m in models.values():
+            self.assertTrue(m.inputs and m.theta and m.variances['OMEGA'])
+            self.assertEqual(bool(m.counts['EPS']), 'SIGMA' in m.variances)
+        self.assertEqual(sum(bool(m.size) for m in models.values()), 19)
+        self.assertEqual(models['C58'].fixed['THETA'], (False,)*4+(True,))
         self.assertEqual(models['C59'].fixed['THETA'], (True,)*3+(False,)*3)
         self.assertEqual(models['C59'].fixed['OMEGA'], (True, True, False))
         self.assertEqual(models['C66'].fixed['THETA'], (False, False, True, True))
@@ -51,6 +60,89 @@ class EquationChecks(unittest.TestCase):
                 wrong = read_model(self.codes[case].replace(before, after))
                 with self.assertRaises((ValueError, ArithmeticError)):
                     compare(wrong, trial, ref)
+
+    def test_control_contract(self):
+        for before, after in [
+            ('$DATA', ';$DATA'), ('C49_synthetic.csv', 'C58_synthetic.csv'),
+            ('MDV EVID', 'MDV MDV'), ('$SIGMA', ';$SIGMA'),
+            ('$ESTIMATION', ';$ESTIMATION'), ('LAPLACIAN', ''),
+            ('MAXEVAL=0', 'MAXEVAL=9999'), ('CUMD NOAPPEND', 'UNKNOWN NOAPPEND'),
+            ('FILE=C49_results.tab', 'FILE=C58_results.tab'),
+        ]:
+            with self.subTest(before=before):
+                self.assertIn(before, self.codes['C49'])
+                code = self.codes['C49'].replace(before, after)
+                with self.assertRaises(ValueError):
+                    validate_control('C49', code, read_model(code))
+
+    def test_synthetic_data_fail_closed(self):
+        with TemporaryDirectory() as directory, patch('nonmem.examples.DIRECTORY', Path(directory)):
+            codes = {k: self.codes[k] for k in ('C49', 'C59')}
+            counts = check_examples(codes, self.groups, write=True)
+            self.assertEqual(counts, {'C49': 23, 'C59': 14})
+            for k, before, after in [
+                ('C49', 'TIME,AMT', 'AMT,TIME'), ('C49', '1,0,0.5,0,1,1', '1,0,0.5,0,0,0'),
+                ('C49', '1,0.3,0,0,0,0,1', '1,0.3,0,0,0,0,0'),
+                ('C59', '4,28,0,0,0,0,2', '4,28,1,0,0,0,2'),
+            ]:
+                with self.subTest(before=before):
+                    path = Path(directory) / f'{k}_synthetic.csv'
+                    original = path.read_text()
+                    self.assertIn(before, original)
+                    path.write_text(original.replace(before, after))
+                    with self.assertRaises(ValueError):
+                        check_examples(codes, self.groups)
+                    path.write_text(original)
+
+    def test_alternate_c58_streams_keep_predictions_and_starts(self):
+        baseline = self.codes['C58']
+        variants = c58_variants(baseline)
+        self.assertNotIn('INTERACTION', variants['C58_foce.ctl'])
+        self.assertIn('METHOD=SAEM', variants['C58_saem.ctl'])
+        self.assertIn('METHOD=IMP INTERACTION EONLY=1', variants['C58_saem.ctl'])
+        for code in (baseline, *variants.values()):
+            model = read_model(code)
+            self.assertEqual(model.theta, (3., .1, .15, .2, .5))
+            self.assertEqual(model.variances, {'OMEGA': (.1, .2), 'SIGMA': (.4,)})
+            self.assertEqual(model.fixed['THETA'], (False,)*4 + (True,))
+            for trial, ref in self.groups['C58']:
+                compare(model, trial, ref)
+
+    def test_archived_c58_fits_rescore_from_the_public_observations(self):
+        # Re-score the actual R runs without requiring R on the CI host.
+        folder = ROOT / 'docs/reviews/2db1de5'
+
+        def rows(path):
+            with path.open(encoding='utf8') as f:
+                return list(csv.DictReader(f))
+
+        def params(row):
+            return coordinates([row[k] for k in NAMES])
+
+        records = [{k: float(v) for k, v in r.items()} for r in rows(DIRECTORY / 'C58_synthetic.csv')]
+        fits = rows(folder / 'methods_C58.csv')
+        reference = next(r for r in fits if r['method'] == 'quadrature')
+        score = _objective(*observations(records, .5), params(reference), 39)
+        baseline = score(params(reference))[0]
+        self.assertAlmostEqual(baseline, float(reference['marginal_nll']), places=6)
+        archive = {(r['method'], r['seed']): r for r in fits if r['engine'] == 'nlmixr2est'}
+        seen = set()
+        for suffix in ('', '_schedule', '_warm', '_400', '_smooth'):
+            for r in rows(folder / f'nlmixr2{suffix}.csv'):
+                key = r['method'], r['seed']
+                self.assertNotIn(key, seen)
+                seen.add(key)
+                point = params(r)
+                self.assertLess(max(abs(point-params(archive[key]))), 1e-10)
+                self.assertEqual(str(in_bounds(point)), archive[key]['in_bounds'])
+                delta = score(point)[0]-baseline
+                self.assertAlmostEqual(delta, float(archive[key]['excess_nll']), places=6)
+                if key[0] in ('foce', 'focei', 'saem_smooth'):
+                    self.assertTrue(in_bounds(point))
+                    self.assertLess(delta, 1.)
+        self.assertEqual(len(seen), 17)
+        self.assertEqual(seen, set(archive))
+        self.assertEqual(archive['saem_400', '60']['in_bounds'], 'False')
 
     def test_lagged_dose_precedes_coincident_sample(self):
         trial, _ = self.groups['C61'][0]
