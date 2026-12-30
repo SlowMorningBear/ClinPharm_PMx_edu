@@ -4,6 +4,7 @@ import type { SimulatorType } from '@library/schema/schemas';
 import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import { PmxClinicWorkbench } from '@web/components/PmxClinicWorkbench';
+import { useModeTabs } from '@web/components/useModeTabs';
 import { ModalityPill } from '@web/components/Badges';
 import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
 
@@ -110,6 +111,7 @@ export const SandboxLabView: React.FC<{
     setLabMode(nextMode);
     onModeChange?.(nextMode);
   };
+  const { tabProps, panelProps } = useModeTabs(['SIMULATORS', 'PMX_CLINIC'], labMode, handleModeSwitch);
 
   const handleChoose = (sim: SimulatorType) => {
     setActive(sim);
@@ -139,13 +141,11 @@ export const SandboxLabView: React.FC<{
             覆盖 Pre-IND/FIH 起始剂量三角互证、多物种异速缩放/IVIVE-AO、SAD/MAD 暴露封顶、hERG/MIST 核查，以及 MCP-Mod、新生儿成熟度、疫苗 CoP、经口吸入 PBBM、PopPK GOF、TDI-PBPK 与纵横联合 OS 全谱引擎。
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#dadce0] bg-[#f8f9fa] p-1" role="tablist" aria-label="Sandbox Mode">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="inline-flex min-w-0 flex-wrap rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-1 sm:rounded-full" role="tablist" aria-label="Sandbox Mode">
             <button
               type="button"
-              role="tab"
-              aria-selected={labMode === 'SIMULATORS'}
-              onClick={() => handleModeSwitch('SIMULATORS')}
+              {...tabProps('SIMULATORS')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 labMode === 'SIMULATORS'
                   ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -157,9 +157,7 @@ export const SandboxLabView: React.FC<{
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={labMode === 'PMX_CLINIC'}
-              onClick={() => handleModeSwitch('PMX_CLINIC')}
+              {...tabProps('PMX_CLINIC')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                 labMode === 'PMX_CLINIC'
                   ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -177,12 +175,16 @@ export const SandboxLabView: React.FC<{
         </div>
       </div>
 
-      {labMode === 'PMX_CLINIC' ? (
-        <PmxClinicWorkbench
-          completedClinicIds={completedClinicIds}
-          onCompleteLab={onCompleteClinicLab}
-        />
-      ) : (
+      <div {...panelProps('PMX_CLINIC')}>
+        {labMode === 'PMX_CLINIC' && (
+          <PmxClinicWorkbench
+            completedClinicIds={completedClinicIds}
+            onCompleteLab={onCompleteClinicLab}
+          />
+        )}
+      </div>
+      <div {...panelProps('SIMULATORS')} className="space-y-6">
+      {labMode === 'SIMULATORS' && (
         <>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -269,6 +271,7 @@ export const SandboxLabView: React.FC<{
       </div>
         </>
       )}
+      </div>
     </div>
   );
 };

@@ -208,6 +208,31 @@ async function checkApp(client) {
   await route('#/campaign?archetype=AUTOIMMUNE_MAB&seed=202604', 'PMX-AUT', '#202604');
   await route('#/sandbox/mcp_mod_dose_finding', '设计情景与候选模型');
   await route('#/sandbox/pmx_clinic', 'QC-01');
+  const moveTab = async (group, key, index) => {
+    await client.eval((group) => {
+      document.querySelector(`[aria-label="${group}"] [role=tab][aria-selected=true]`).focus();
+    }, group);
+    for (const type of ['keyDown', 'keyUp']) await client.send('Input.dispatchKeyEvent', { type, key, code: key });
+    await wait(`${group} · ${key}`, (group, index) => {
+      const tabs = [...document.querySelectorAll(`[aria-label="${group}"] [role=tab]`)];
+      const selected = tabs[index];
+      const panel = selected && document.getElementById(selected.getAttribute('aria-controls'));
+      return tabs.filter((t) => t.tabIndex === 0).length === 1 && selected?.tabIndex === 0
+        && selected === document.activeElement && selected.getAttribute('aria-selected') === 'true'
+        && panel?.getAttribute('aria-labelledby') === selected.id && !panel.hidden;
+    }, group, index);
+  };
+  await moveTab('Sandbox Mode', 'Home', 0);
+  await moveTab('Sandbox Mode', 'End', 1);
+  await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 844, mobile: false, deviceScaleFactor: 1 });
+  const checkWidth = (marker) => wait(`${marker} fits a 320px screen`, (marker) =>
+    innerWidth === 320 && document.documentElement.scrollWidth <= innerWidth
+    && document.body.innerText.includes(marker), marker);
+  await checkWidth('QC-01');
+  await moveTab('PMx Clinic Modes', 'ArrowLeft', 1);
+  await checkWidth('LST-01');
+  await moveTab('PMx Clinic Modes', 'ArrowRight', 0);
+  await client.send('Emulation.clearDeviceMetricsOverride');
   await click('NONMEM .lst 报错诊所');
   await wait('Clinic .lst tab selected and diagnostic output rendered', () =>
     document.querySelector('[aria-label="PMx Clinic Modes"] [role=tab][aria-selected=true]')?.innerText.includes('.lst')

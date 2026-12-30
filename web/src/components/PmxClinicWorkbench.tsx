@@ -25,6 +25,7 @@ import {
   evaluateDirtyDataLab,
   NONMEM_CLINIC_CASES,
 } from '@web/engine/pmxClinicEngine';
+import { useModeTabs } from './useModeTabs';
 
 type ClinicMode = 'NMTRAN_QC' | 'NONMEM_LST';
 
@@ -33,6 +34,7 @@ export const PmxClinicWorkbench: React.FC<{
   onCompleteLab?: (labId: string) => void;
 }> = ({ completedClinicIds = [], onCompleteLab }) => {
   const [mode, setMode] = useState<ClinicMode>('NMTRAN_QC');
+  const { tabProps, panelProps } = useModeTabs(['NMTRAN_QC', 'NONMEM_LST'], mode, setMode);
 
   // Module 1: NM-TRAN Dirty-Data QC state
   const [activeLabId, setActiveLabId] = useState<string>(DIRTY_DATA_LABS[0].id);
@@ -140,9 +142,7 @@ export const PmxClinicWorkbench: React.FC<{
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="PMx Clinic Modes">
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === 'NMTRAN_QC'}
-            onClick={() => setMode('NMTRAN_QC')}
+            {...tabProps('NMTRAN_QC')}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition ${
               mode === 'NMTRAN_QC'
                 ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -154,9 +154,7 @@ export const PmxClinicWorkbench: React.FC<{
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === 'NONMEM_LST'}
-            onClick={() => setMode('NONMEM_LST')}
+            {...tabProps('NONMEM_LST')}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition ${
               mode === 'NONMEM_LST'
                 ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -172,10 +170,11 @@ export const PmxClinicWorkbench: React.FC<{
       {/* ================================================================= */}
       {/* MODULE 1: NM-TRAN DIRTY-DATA QC WORKBENCH                         */}
       {/* ================================================================= */}
-      {mode === 'NMTRAN_QC' && (
+      <div {...panelProps('NMTRAN_QC')}>
+        {mode === 'NMTRAN_QC' && (
         <div className="space-y-5">
           {/* Case Selector Strip */}
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {DIRTY_DATA_LABS.map((lab) => {
               const sel = lab.id === activeLab.id;
               return (
@@ -183,7 +182,7 @@ export const PmxClinicWorkbench: React.FC<{
                   key={lab.id}
                   type="button"
                   onClick={() => selectLab(lab.id)}
-                  className={`rounded-2xl border p-3.5 text-left transition ${
+                  className={`min-w-0 rounded-2xl border p-3.5 text-left transition ${
                     sel
                       ? 'border-[#1a73e8] bg-[#e8f0fe]/60 shadow-sm'
                       : 'border-[#dadce0] bg-white hover:border-[#a8c7fa]'
@@ -205,9 +204,9 @@ export const PmxClinicWorkbench: React.FC<{
             })}
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Left: Interactive NM-TRAN Data Table */}
-            <div className="space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-7">
+            <div className="min-w-0 space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-7">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <span className="font-mono text-xs font-bold text-[#1967d2]">
@@ -237,7 +236,7 @@ export const PmxClinicWorkbench: React.FC<{
                 第一步：点击勾选下表中你认为存在数据缺陷/污染的 NM-TRAN 记录行（已勾选 {flaggedRowIds.length} 行）
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-[#dadce0]">
+              <div role="region" aria-label="NM-TRAN 数据表" tabIndex={0} className="overflow-x-auto rounded-xl border border-[#dadce0]">
                 <table className="w-full border-collapse text-left font-mono text-[11px]">
                   <thead className="bg-[#f0f4f9] text-[#444746]">
                     <tr>
@@ -393,7 +392,7 @@ export const PmxClinicWorkbench: React.FC<{
             </div>
 
             {/* Right: Live Raw vs Repaired PK Profile & NCA Delta */}
-            <div className="space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-5">
+            <div className="min-w-0 space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-5">
               <div className="text-xs font-semibold text-[#1f1f1f]">
                 实时 PK 曲线与修复前后 NCA 指标对比
               </div>
@@ -426,7 +425,7 @@ export const PmxClinicWorkbench: React.FC<{
                 </ResponsiveContainer>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 text-xs">
+              <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
                 <NcaCompareCard
                   label="Cmax (ng/mL)"
                   raw={`${rawNca.cmax_ngMl}`}
@@ -455,14 +454,16 @@ export const PmxClinicWorkbench: React.FC<{
             </div>
           </div>
         </div>
-      )}
+        )}
+      </div>
 
       {/* ================================================================= */}
       {/* MODULE 2: NONMEM .lst / CONTROL STREAM TROUBLESHOOTING CLINIC     */}
       {/* ================================================================= */}
-      {mode === 'NONMEM_LST' && (
+      <div {...panelProps('NONMEM_LST')}>
+        {mode === 'NONMEM_LST' && (
         <div className="space-y-5">
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {NONMEM_CLINIC_CASES.map((nm) => {
               const sel = nm.id === activeNm.id;
               return (
@@ -470,7 +471,7 @@ export const PmxClinicWorkbench: React.FC<{
                   key={nm.id}
                   type="button"
                   onClick={() => selectNmCase(nm.id)}
-                  className={`rounded-2xl border p-3.5 text-left transition ${
+                  className={`min-w-0 rounded-2xl border p-3.5 text-left transition ${
                     sel
                       ? 'border-[#1a73e8] bg-[#e8f0fe]/60 shadow-sm'
                       : 'border-[#dadce0] bg-white hover:border-[#a8c7fa]'
@@ -492,11 +493,11 @@ export const PmxClinicWorkbench: React.FC<{
             })}
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Left: Control Stream + Authentic .lst Diagnostic Output */}
-            <div className="space-y-4 lg:col-span-6">
+            <div className="min-w-0 space-y-4 lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-[#dadce0] bg-slate-950 text-slate-100">
-                <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-sky-300">
                     <Bug className="h-3.5 w-3.5" />
                     问题控制流 ({activeNm.code}.ctl)
@@ -505,7 +506,7 @@ export const PmxClinicWorkbench: React.FC<{
                     OFV={activeNm.baselineOfv} | κ={activeNm.baselineKappa}
                   </span>
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-sky-100">
+                <pre role="region" aria-label="问题控制流" tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-sky-100 focus-visible:-outline-offset-2">
                   <code>{activeNm.controlStreamExcerpt}</code>
                 </pre>
               </div>
@@ -514,14 +515,14 @@ export const PmxClinicWorkbench: React.FC<{
                 <div className="border-b border-rose-900/50 bg-rose-950/60 px-4 py-2 font-mono text-[11px] font-bold text-rose-300">
                   NONMEM .lst 报错与诊断摘要
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-rose-100">
+                <pre role="region" aria-label="NONMEM .lst 报错与诊断摘要" tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-rose-100 focus-visible:-outline-offset-2">
                   <code>{activeNm.lstDiagnosticOutput}</code>
                 </pre>
               </div>
             </div>
 
             {/* Right: Fix Selection & Quantitative Aftermath */}
-            <div className="space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-6">
+            <div className="min-w-0 space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-6">
               <h3 className="text-sm font-semibold text-[#1f1f1f]">{activeNm.promptZh}</h3>
 
               <div className="space-y-2.5">
@@ -601,7 +602,7 @@ export const PmxClinicWorkbench: React.FC<{
                       <div className="bg-slate-900 px-3.5 py-2 font-mono text-[11px] font-semibold text-emerald-300">
                         修复后参考控制流片段
                       </div>
-                      <pre className="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-emerald-100">
+                      <pre role="region" aria-label="修复后参考控制流片段" tabIndex={0} className="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-emerald-100 focus-visible:-outline-offset-2">
                         <code>
                           {(activeNm.options.find((o) => o.isOptimal) ?? chosenNmOpt).codeFixSnippet}
                         </code>
@@ -616,7 +617,8 @@ export const PmxClinicWorkbench: React.FC<{
             </div>
           </div>
         </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };

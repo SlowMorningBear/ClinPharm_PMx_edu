@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
+import { useSliderLabel } from './useSliderLabel';
 import {
   Bar,
   BarChart,
@@ -31,26 +32,30 @@ const SliderRow: React.FC<{
   step: number;
   unit?: string;
   onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit = '', onChange }) => (
-  <label className="block space-y-1">
-    <div className="flex items-center justify-between text-xs">
-      <span className="font-medium text-[#444746]">{label}</span>
-      <span className="font-mono font-semibold text-[#1967d2]">
-        {value}
-        {unit}
+}> = ({ label, value, min, max, step, unit = '', onChange }) => {
+  const range = useSliderLabel(label, value, unit);
+  return (
+    <label htmlFor={range.id} className="block space-y-1">
+      <span className="flex items-center justify-between text-xs">
+        <span className="font-medium text-[#444746]">{label}</span>
+        <span aria-hidden="true" className="font-mono font-semibold text-[#1967d2]">
+          {value}
+          {unit}
+        </span>
       </span>
-    </div>
-    <input
-      type="range"
-      min={min}
-      max={max}
-      step={step}
-      value={value}
-      onChange={(e) => onChange(Number(e.target.value))}
-      className="h-1.5 w-full cursor-pointer"
-    />
-  </label>
-);
+      <input
+        {...range}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="h-1.5 w-full cursor-pointer"
+      />
+    </label>
+  );
+};
 
 // ============================================================================
 // 37. Pre-IND FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / EMA MABEL)
