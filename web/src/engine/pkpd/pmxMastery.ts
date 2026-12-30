@@ -68,7 +68,7 @@ export function simulateMbmaBenchmarkPos(input: MbmaBenchmarkInput): MbmaBenchma
   const goNoGoDecision: MbmaBenchmarkResult['goNoGoDecision'] =
     probBeatTpp >= 60 ? 'STRONG_GO' : probBeatSoc >= 70 ? 'CONDITIONAL_GO' : 'NO_GO';
 
-  const grid = [10, 25, 50, 75, 100, 150, 200, 250];
+  const grid = Array.from({ length: 25 }, (_, i) => (i + 1) * 10);
   const doseCurve = grid.map((d) => ({
     dose_mg: d,
     candidatePct: Number(evalCand(d).toFixed(1)),
@@ -111,7 +111,7 @@ export interface FribergMyeloResult {
 }
 
 export function simulateFribergMyelosuppression(input: FribergMyeloInput): FribergMyeloResult {
-  // Exact Friberg et al. (JCO 2002) 5-compartment transit chain (hours scale)
+  // Friberg-type transit chain with capped drug effect and lognormal nadir variability.
   // k_tr = 4 / MTT; dProl/dt = k_tr*Prol*(1 - E_drug)*(Circ0/Circ)^gamma - k_tr*Prol
   const ktr = 4.0 / input.mtt_hr; // 1/hr
   const kelPk = Math.LN2 / 28.0; // 28-hr drug elimination t1/2
@@ -140,7 +140,6 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
       nadirAnc = circ;
       timeToNadirHr = hr;
     }
-    if (circ < 0.5) hrsBelowG4 += dt;
     if (hr % 12 === 0) {
       series.push({
         day: Number((hr / 24).toFixed(1)),
@@ -150,6 +149,7 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
       });
     }
 
+    if (hr === totalHr) break;
     const deriv = (c: number, p: number, tr1: number, tr2: number, tr3: number, ci: number) => {
       const eDrug = Math.min(0.95, input.drugSlope_perUgMl * c);
       const fb = Math.pow(input.baselineAnc / Math.max(ci, 0.05), input.feedbackGamma);
@@ -194,7 +194,13 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
     t1 = Math.max(0.02, t1 + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]));
     t2 = Math.max(0.02, t2 + (dt / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]));
     t3 = Math.max(0.02, t3 + (dt / 6) * (k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4]));
+    const previous = circ;
     circ = Math.max(0.02, circ + (dt / 6) * (k1[5] + 2 * k2[5] + 2 * k3[5] + k4[5]));
+    // Integrate time below threshold on each interval, interpolating crossings.
+    if (previous < 0.5 && circ < 0.5) hrsBelowG4 += dt;
+    else if ((previous < 0.5) !== (circ < 0.5)) {
+      hrsBelowG4 += dt * (0.5 - Math.min(previous, circ)) / Math.abs(circ - previous);
+    }
   }
 
   // Population Grade 4 neutropenia incidence assuming log-normal nadir CV ~45% (sigma_ln = 0.43)
@@ -212,7 +218,7 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
 }
 
 // ============================================================================
-// 27. D-Optimal Experimental Design (Exact 3x3 Fisher Information Matrix / PopED)
+// 27. Preset design comparison (local 3x3 information matrix, fixed weights)
 // ============================================================================
 
 export interface DOptimalFimInput {
@@ -294,18 +300,16 @@ export function evaluateDOptimalFimDesign(input: DOptimalFimInput): DOptimalFimR
     }
     const det = Math.max(det3x3(fim), 0);
     const inv = invert3x3(fim);
-    const clRse = inv && inv[0][0] > 0 ? (Math.sqrt(inv[0][0]) / cl) * 100 : 99.9;
-    const vRse = inv && inv[1][1] > 0 ? (Math.sqrt(inv[1][1]) / v) * 100 : 99.9;
-    const kaRse = inv && inv[2][2] > 0 ? (Math.sqrt(inv[2][2]) / ka) * 100 : 99.9;
-    return {
-      det,
-      clRsePct: Number(Math.min(99.9, clRse).toFixed(1)),
-      vRsePct: Number(Math.min(99.9, vRse).toFixed(1)),
-      kaRsePct: Number(Math.min(99.9, kaRse).toFixed(1)),
-    };
+    if (!inv) throw new RangeError('Singular information matrix for the selected sampling schedule');
+    const relativeErrors = [cl, v, ka].map((value, i) => Math.sqrt(inv[i][i]) / value * 100);
+    // Keep extra digits near 20% so the displayed value explains the decision.
+    const [clRsePct, vRsePct, kaRsePct] = relativeErrors.map(rse =>
+      Number(rse.toFixed(Math.abs(rse - 20) < 0.05 ? 3 : 1))
+    );
+    return { det, clRsePct, vRsePct, kaRsePct, pass: relativeErrors.every(rse => rse < 20) };
   };
 
-  // Naive schedule misses early absorption (Ka unidentifiable!) and late elimination
+  // Three fixed schedules. No search over possible sampling times.
   const schedules = {
     NAIVE_SPARSE_3PT: [2.0, 4.0, 6.0],
     D_OPTIMAL_4PT: [0.5, 2.5, 8.0, 24.0],
@@ -332,7 +336,7 @@ export function evaluateDOptimalFimDesign(input: DOptimalFimInput): DOptimalFimR
     vRsePct: chosen.res.vRsePct,
     kaRsePct: chosen.res.kaRsePct,
     dEfficiencyPct: calcEff(chosen.res.det),
-    identifiablePass: chosen.res.clRsePct < 20 && chosen.res.vRsePct < 20 && chosen.res.kaRsePct < 20,
+    identifiablePass: chosen.res.pass,
     comparisonRows: [
       {
         design: 'Naive 3-Pt (2, 4, 6 h)',
@@ -343,7 +347,7 @@ export function evaluateDOptimalFimDesign(input: DOptimalFimInput): DOptimalFimR
         dEfficiencyPct: calcEff(naiveRes.det),
       },
       {
-        design: 'D-Optimal 4-Pt (0.5, 2.5, 8, 24 h)',
+        design: 'Preset 4-Pt (0.5, 2.5, 8, 24 h)',
         nSamplesPerSubj: 4,
         clRsePct: dOptRes.clRsePct,
         vRsePct: dOptRes.vRsePct,
@@ -369,13 +373,13 @@ export function evaluateDOptimalFimDesign(input: DOptimalFimInput): DOptimalFimR
 export interface DiseaseProgRtteInput {
   mechanism: 'SYMPTOMATIC_OFFSET' | 'DISEASE_MODIFYING_SLOPE';
   naturalSlopePerYear: number; // e.g., +1.6 CDR-SB points/year
-  drugEffectPct: number; // e.g., 30% slope slowing (or 0.65 pt symptomatic offset)
+  drugEffectPct: number; // 30% slope slowing or 0.55 pt symptomatic offset
   delayedStartSwitchMonth: number; // Placebo switches to active at Month 12!
   baselineAnnualEventRate: number; // RTTE baseline rate (e.g., 12 bleeds/migraines per yr)
 }
 
 export interface DiseaseProgRtteResult {
-  month12Delta: number; // Active vs Placebo separation at Month 12
+  month12Delta: number; // Delayed minus early treatment at Month 12
   month24DelayedStartDelta: number; // Separation remaining at Month 24 AFTER switch!
   trueDiseaseModificationProven: boolean;
   activeAnnualEventRate: number;
@@ -388,7 +392,7 @@ export function simulateDiseaseProgAndRtte(input: DiseaseProgRtteInput): Disease
   const alphaPerMo = input.naturalSlopePerYear / 12;
   const switchMo = input.delayedStartSwitchMonth;
   const fracSlow = input.drugEffectPct / 100;
-  const sympOffset = (input.drugEffectPct / 30) * 0.55; // Matched at M12!
+  const sympOffset = (input.drugEffectPct / 30) * 0.55; // Arbitrary point offset, independent of natural slope.
   const kOn = 0.55; // 1/month onset for symptomatic effect
 
   const series: DiseaseProgRtteResult['series'] = [];
@@ -461,7 +465,7 @@ export interface PopPkGofResult {
   aic: number;
   conditionNumber: number;
   cwresSmileBias: number; // Terminal 24h minus Mid 6h mean CWRES (>0.8 = 1-cmt misspecification smile!)
-  iwresFunnelRatio: number; // High-IPRED / Low-IPRED |IWRES| SD ratio (>2.0 = additive heteroscedasticity!)
+  iwresFunnelRatio: number; // Ratio of high- to low-IPRED mean absolute residuals
   etaBimodalDetected: boolean;
   allDiagnosticsClean: boolean;
   cwresVsTime: Array<{ time_hr: number; cwres: number; ipred: number; absIwres: number }>;
@@ -567,14 +571,12 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
       if (ipred < 45) iwresLow.push(Math.abs(iwres));
       if (ipred > 110) iwresHigh.push(Math.abs(iwres));
 
-      if (s < 12) {
-        scatter.push({
-          time_hr: t,
-          cwres: Number(Math.max(-4.5, Math.min(4.5, cwres)).toFixed(2)),
-          ipred: Number(ipred.toFixed(1)),
-          absIwres: Number(Math.min(4.5, Math.abs(iwres)).toFixed(2)),
-        });
-      }
+      scatter.push({
+        time_hr: t,
+        cwres: Number(cwres.toFixed(2)),
+        ipred: Number(ipred.toFixed(1)),
+        absIwres: Number(Math.abs(iwres).toFixed(2)),
+      });
     }
   }
 
@@ -602,7 +604,7 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
   const etaClHistogram = binEdges.slice(0, -1).map((lo, idx) => {
     const hi = binEdges[idx + 1];
     const cnt = etaSamples.filter((v) => v >= lo && v < hi).length;
-    return { bin: `${lo.toFixed(1)}`, count: cnt };
+    return { bin: String(lo), count: cnt };
   });
 
   const allDiagnosticsClean =
@@ -638,7 +640,7 @@ export function evaluatePopPkGofDiagnostics(input: PopPkGofInput): PopPkGofResul
 }
 
 // ============================================================================
-// 30. Whole-Body Hepatic-Gut PBPK + CYP3A4 TDI & Auto-Induction ODE Engine
+// 30. Hepatic and gut CYP3A4 turnover under constant exposure and washout
 // ============================================================================
 
 export interface PbpkTdiIndInput {
@@ -657,7 +659,7 @@ export interface PbpkTdiIndResult {
   day14ActiveHepaticCypPct: number;
   day14ActiveGutCypPct: number;
   washoutDay3Aucr: number; // Day 17 (72h post-stop): exposes lingering TDI!
-  daysTo80PctRecovery: number;
+  daysTo80PctRecovery: number; // Time to hepatic enzyme activity in [80%, 125%] after stopping.
   netRegime: 'STRONG_INHIBITION' | 'MODERATE_INHIBITION' | 'NET_NEUTRAL' | 'NET_INDUCTION';
   series: Array<{
     day: number;
@@ -670,71 +672,40 @@ export interface PbpkTdiIndResult {
 export function simulatePbpkTdiAutoInduction(input: PbpkTdiIndInput): PbpkTdiIndResult {
   const kdegH = Math.LN2 / input.cyp3a4HalfLife_hr;
   const kdegG = Math.LN2 / 24.0; // Gut enterocyte CYP3A4 turns over faster (~24 hr)
-  const dt = 1.0; // 1-hr RK4 step
-  const dosingEndHr = 14 * 24; // Days 0-14 perpetrator dosing
-  const totalHr = 24 * 24; // Days 14-24 washout
-
-  let eH = 1.0; // Normalized active hepatic CYP3A4 (1.0 = 100% baseline)
-  let eG = 1.0; // Normalized active gut CYP3A4
-  let day14Aucr = 1.0;
-  let day14HepPct = 100.0;
-  let day14GutPct = 100.0;
-  let washoutDay3Aucr = 1.0;
-  let recoveryHr: number | null = null;
-  const series: PbpkTdiIndResult['series'] = [];
-
-  const calcAucr = (hepE: number, gutE: number) => {
-    const clRatio = Math.max(0.04, 1 - input.victimFmCyp3a4 + input.victimFmCyp3a4 * hepE);
-    const fgNow = 1 / (1 + ((1 - input.victimFgBaseline) / input.victimFgBaseline) * gutE);
-    return (fgNow / input.victimFgBaseline) / clRatio;
+  const dosingEndHr = 14 * 24;
+  // During dosing the production and loss rates are constant. At withdrawal
+  // the active fraction returns exponentially toward 1 from its Day 14 value.
+  const turnover = (kdeg: number, conc: number) => {
+    const induction = input.emaxInduction * conc / (input.ec50Ind_uM + conc);
+    const loss = kdeg + input.kinact_perHr * conc / (input.ki_uM + conc);
+    const equilibrium = kdeg * (1 + induction) / loss;
+    return (hr: number) => {
+      const change = (equilibrium - 1) * -Math.expm1(-loss * Math.min(hr, dosingEndHr));
+      return 1 + change * Math.exp(-kdeg * Math.max(0, hr - dosingEndHr));
+    };
+  };
+  const hepatic = turnover(kdegH, input.inhibitorConc_uM);
+  const gut = turnover(kdegG, 4 * input.inhibitorConc_uM);
+  const aucr = (hr: number) => {
+    const clRatio = 1 - input.victimFmCyp3a4 + input.victimFmCyp3a4 * hepatic(hr);
+    const inverseFgRatio = input.victimFgBaseline + (1 - input.victimFgBaseline) * gut(hr);
+    return 1 / (clRatio * inverseFgRatio);
   };
 
-  for (let hr = 0; hr <= totalHr; hr += dt) {
-    const active = hr < dosingEndHr;
-    const iH = active ? input.inhibitorConc_uM : 0;
-    const iG = active ? input.inhibitorConc_uM * 4.0 : 0;
-    const aucr = calcAucr(eH, eG);
-
-    if (hr === dosingEndHr) {
-      day14Aucr = aucr;
-      day14HepPct = eH * 100;
-      day14GutPct = eG * 100;
-    }
-    if (hr === dosingEndHr + 72) {
-      washoutDay3Aucr = aucr;
-    }
-    if (hr > dosingEndHr && recoveryHr === null && eH >= 0.8 && eH <= 1.25) {
-      recoveryHr = hr - dosingEndHr;
-    }
-    if (hr % 12 === 0) {
-      series.push({
-        day: Number((hr / 24).toFixed(1)),
-        hepaticCypPct: Number((eH * 100).toFixed(1)),
-        gutCypPct: Number((eG * 100).toFixed(1)),
-        victimAucr: Number(aucr.toFixed(2)),
-      });
-    }
-
-    const derivE = (e: number, kdeg: number, conc: number) => {
-      const indTerm =
-        conc > 0 && input.emaxInduction > 0
-          ? (input.emaxInduction * conc) / (input.ec50Ind_uM + conc)
-          : 0;
-      const tdiTerm =
-        conc > 0 && input.kinact_perHr > 0 ? (input.kinact_perHr * conc) / (input.ki_uM + conc) : 0;
-      return kdeg * (1 + indTerm) - (kdeg + tdiTerm) * e;
-    };
-
-    const rk4Step = (e: number, kdeg: number, conc: number) => {
-      const k1 = derivE(e, kdeg, conc);
-      const k2 = derivE(e + 0.5 * dt * k1, kdeg, conc);
-      const k3 = derivE(e + 0.5 * dt * k2, kdeg, conc);
-      const k4 = derivE(e + dt * k3, kdeg, conc);
-      return Math.max(0.01, e + (dt / 6) * (k1 + 2 * k2 + 2 * k3 + k4));
-    };
-
-    eH = rk4Step(eH, kdegH, iH);
-    eG = rk4Step(eG, kdegG, iG);
+  const day14Aucr = aucr(dosingEndHr);
+  const day14Hepatic = hepatic(dosingEndHr);
+  // Calculate the crossing even when it occurs beyond the 10 days plotted.
+  const recoveryHr = day14Hepatic < 0.8
+    ? Math.log((1 - day14Hepatic) / 0.2) / kdegH
+    : day14Hepatic > 1.25 ? Math.log((day14Hepatic - 1) / 0.25) / kdegH : 0;
+  const series: PbpkTdiIndResult['series'] = [];
+  for (let hr = 0; hr <= 24 * 24; hr += 12) {
+    series.push({
+      day: hr / 24,
+      hepaticCypPct: Number((hepatic(hr) * 100).toFixed(1)),
+      gutCypPct: Number((gut(hr) * 100).toFixed(1)),
+      victimAucr: Number(aucr(hr).toFixed(2)),
+    });
   }
 
   const netRegime: PbpkTdiIndResult['netRegime'] =
@@ -748,10 +719,10 @@ export function simulatePbpkTdiAutoInduction(input: PbpkTdiIndInput): PbpkTdiInd
 
   return {
     day14Aucr: Number(day14Aucr.toFixed(2)),
-    day14ActiveHepaticCypPct: Number(day14HepPct.toFixed(1)),
-    day14ActiveGutCypPct: Number(day14GutPct.toFixed(1)),
-    washoutDay3Aucr: Number(washoutDay3Aucr.toFixed(2)),
-    daysTo80PctRecovery: Number(((recoveryHr ?? 240) / 24).toFixed(1)),
+    day14ActiveHepaticCypPct: Number((day14Hepatic * 100).toFixed(1)),
+    day14ActiveGutCypPct: Number((gut(dosingEndHr) * 100).toFixed(1)),
+    washoutDay3Aucr: Number(aucr(dosingEndHr + 72).toFixed(2)),
+    daysTo80PctRecovery: Number((recoveryHr / 24).toFixed(1)),
     netRegime,
     series,
   };
@@ -773,78 +744,63 @@ export interface JointBiomarkerOsInput {
 export interface JointBiomarkerOsResult {
   nadirMProtein_gL: number;
   month24OsPct: number;
-  medianOsMonths: number;
-  jointUnbiasedHr: number;
-  naiveImmortalBiasHr: number;
+  medianOsMonths: number | null; // null if survival never reaches 50% in 36 months.
+  jointUnbiasedHr: number; // Legacy key for H_trt(36)/H_ctrl(36), not a fitted HR.
+  naiveImmortalBiasHr: number; // Legacy key for an illustrative window discount.
   immortalBiasInflationPct: number;
   series: Array<{ month: number; mProtein_gL: number; jointOsPct: number; controlOsPct: number }>;
 }
 
 export function simulateJointBiomarkerSurvival(input: JointBiomarkerOsInput): JointBiomarkerOsResult {
   const h0 = 0.012; // Baseline monthly hazard
-  const dt = 0.25; // Quarter-month numerical integration over 36 months
-  const totalMo = 36;
-  const steps = Math.round(totalMo / dt);
+  const dt = 0.01; // months
+  const steps = Math.round(36 / dt);
+  const lambda = input.resistanceRate_perMo;
+  const evalM = (t: number, kill: number) => {
+    const killDuration = lambda === 0 ? t : -Math.expm1(-lambda * t) / lambda;
+    return Math.min(120, input.baselineMProtein_gL * Math.exp(input.regrowthRate_perMo * t - kill * killDuration));
+  };
 
-  const evalM = (t: number, kill: number) =>
-    Math.min(
-      120,
-      input.baselineMProtein_gL *
-        Math.exp(
-          input.regrowthRate_perMo * t -
-            (kill / Math.max(input.resistanceRate_perMo, 0.005)) *
-              (1 - Math.exp(-input.resistanceRate_perMo * t))
-        )
-    );
-
+  const kill = input.drugKillRate_perMo;
   let cumHazTrt = 0;
   let cumHazCtrl = 0;
   let nadirM = input.baselineMProtein_gL;
-  let medianOs = 36.0;
-  let medianFound = false;
-  let month24Os = 100.0;
+  let medianOs: number | null = null;
+  let month24Os = 100;
   const series: JointBiomarkerOsResult['series'] = [];
 
   for (let s = 0; s <= steps; s++) {
     const mo = s * dt;
-    const mTrt = evalM(mo, input.drugKillRate_perMo);
-    const mCtrl = evalM(mo, input.drugKillRate_perMo * 0.45);
-    nadirM = Math.min(nadirM, mTrt);
-
-    const sTrt = Math.exp(-cumHazTrt) * 100;
-    const sCtrl = Math.exp(-cumHazCtrl) * 100;
-    if (!medianFound && sTrt <= 50) {
-      medianOs = mo;
-      medianFound = true;
+    // Each of the 3600 intervals contributes exactly once. The last observation
+    // and the cumulative hazard ratio share the same endpoint.
+    if (s > 0) {
+      const mid = (s - 0.5) * dt;
+      cumHazTrt += h0 * Math.exp(input.hazardAlphaLink * evalM(mid, kill)) * dt;
+      cumHazCtrl += h0 * Math.exp(input.hazardAlphaLink * evalM(mid, kill * 0.45)) * dt;
+      if (medianOs === null && cumHazTrt >= Math.LN2) medianOs = mo;
     }
-    if (Math.abs(mo - 24) < 0.01) month24Os = sTrt;
-    if (s % 8 === 0) {
+    const mTrt = evalM(mo, kill);
+    nadirM = Math.min(nadirM, mTrt);
+    if (s === 24 / dt) month24Os = Math.exp(-cumHazTrt) * 100;
+    if (s % (2 / dt) === 0) {
       series.push({
-        month: Number(mo.toFixed(0)),
+        month: mo,
         mProtein_gL: Number(mTrt.toFixed(1)),
-        jointOsPct: Number(sTrt.toFixed(1)),
-        controlOsPct: Number(sCtrl.toFixed(1)),
+        jointOsPct: Number((Math.exp(-cumHazTrt) * 100).toFixed(1)),
+        controlOsPct: Number((Math.exp(-cumHazCtrl) * 100).toFixed(1)),
       });
     }
-    const hTrt = h0 * Math.exp(input.hazardAlphaLink * mTrt);
-    const hCtrl = h0 * Math.exp(input.hazardAlphaLink * mCtrl);
-    cumHazTrt += hTrt * dt;
-    cumHazCtrl += hCtrl * dt;
   }
 
-  const jointUnbiasedHr = Math.max(0.25, Math.min(1.2, cumHazTrt / Math.max(cumHazCtrl, 1e-4)));
-  // Naive responder vs non-responder analysis without landmark/joint modeling grants "immortal time" to responders!
-  const immortalDiscount = Math.exp(-0.075 * input.landmarkMonth);
-  const naiveImmortalBiasHr = Math.max(0.15, jointUnbiasedHr * immortalDiscount);
-  const immortalBiasInflationPct = ((jointUnbiasedHr - naiveImmortalBiasHr) / jointUnbiasedHr) * 100;
-
+  const cumulativeHazardRatio = cumHazTrt / cumHazCtrl;
+  const discount = Math.exp(-0.075 * input.landmarkMonth);
   return {
     nadirMProtein_gL: Number(nadirM.toFixed(1)),
     month24OsPct: Number(month24Os.toFixed(1)),
-    medianOsMonths: Number(medianOs.toFixed(1)),
-    jointUnbiasedHr: Number(jointUnbiasedHr.toFixed(2)),
-    naiveImmortalBiasHr: Number(naiveImmortalBiasHr.toFixed(2)),
-    immortalBiasInflationPct: Number(immortalBiasInflationPct.toFixed(1)),
+    medianOsMonths: medianOs === null ? null : Number(medianOs.toFixed(2)),
+    jointUnbiasedHr: Number(cumulativeHazardRatio.toPrecision(3)),
+    naiveImmortalBiasHr: Number((cumulativeHazardRatio * discount).toPrecision(3)),
+    immortalBiasInflationPct: Number(((1 - discount) * 100).toFixed(1)),
     series,
   };
 }
@@ -866,6 +822,8 @@ export interface LocalPbbmIvptResult {
   aucDermisGmr: number;
   aucCiLow: number;
   aucCiHigh: number;
+  aucCiPass: boolean;
+  jmaxPass: boolean;
   vbePass: boolean;
   vbeVerdictZh: string;
   fluxCurve: Array<{ hour: number; rldFlux_ngCm2Hr: number; testFlux_ngCm2Hr: number }>;
@@ -886,7 +844,9 @@ export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput): LocalPbbmIv
   const z95 = 1.6448536269514722;
   const aucCiLow = aucDermisGmr * Math.exp(-z95 * sePaired);
   const aucCiHigh = aucDermisGmr * Math.exp(z95 * sePaired);
-  const vbePass = aucCiLow >= 0.80 && aucCiHigh <= 1.25 && jmaxGmr >= 0.82 && jmaxGmr <= 1.22;
+  const aucCiPass = aucCiLow >= 0.80 && aucCiHigh <= 1.25;
+  const jmaxPass = jmaxGmr >= 0.82 && jmaxGmr <= 1.22;
+  const vbePass = aucCiPass && jmaxPass;
 
   const fluxCurve: LocalPbbmIvptResult['fluxCurve'] = [];
   const scaleFlux = input.stratumCorneumKp_cmHr * 45000; // ng/cm^2/hr scaling
@@ -902,13 +862,13 @@ export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput): LocalPbbmIv
     });
   }
 
-  const vbeVerdictZh = vbePass
-    ? '✅ 局部真皮层 PBPK + 配对 IVPT 虚拟生物等效（VBE）90% CI 严守 [0.80, 1.25]：符合 FDA GDUFA 免除大型临床终点 BE 试验标准！'
-    : aucDermisGmr < 0.85 || aucDermisGmr > 1.18
-    ? '🚨 Q3 制剂微观结构（黏度/热力学活度）偏离参比制剂（RLD）导致真皮层暴露点估计失配，必须重新优化配方！'
-    : '⚠️ 点估计接近等效但离体人皮供体间变异（CV%）过高导致 90% CI 越界，需扩增配对供体数 N 或采用 RSABE！';
+  const vbeVerdictZh = `按未舍入值，Jmax 点估计${jmaxPass ? '位于' : '超出'} [0.82, 1.22]，` +
+    `真皮 AUC 的 90% 区间${aucCiPass ? '位于' : '超出'} [0.80, 1.25]。` +
+    '此处假定供体内相关系数为 0.45，采用正态近似。两项课堂标准不能决定临床试验豁免。';
 
   return {
+    aucCiPass,
+    jmaxPass,
     jmaxGmr: Number(jmaxGmr.toFixed(3)),
     aucDermisGmr: Number(aucDermisGmr.toFixed(3)),
     aucCiLow: Number(aucCiLow.toFixed(3)),

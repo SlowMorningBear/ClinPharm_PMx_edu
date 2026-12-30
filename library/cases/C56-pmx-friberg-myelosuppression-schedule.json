@@ -29,7 +29,7 @@
     "RDI"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部项目 MYL-410 及 Phase 1b Q14D 粒缺危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Friberg et al. (JCO 2002) 5 室半机理骨髓抑制模型与 Palbociclib (Ibrance, NDA 207103) 21/7 间歇排程审评均为已验证真实文献与 FDA 先例。",
+  "scenarioDisclaimerZh": "本案例中的内部项目 MYL-410 及 Phase 1b Q14D 粒缺危机为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "精通经典 Friberg (JCO 2002) 5 室半机理骨髓抑制模型结构（增殖池 Prol → 3 个成熟传输室 Tr1–3 → 循环室 Circ + 内源 G-CSF 反馈 (Circ0/Circ)^γ），理解系统保守参数（MTT、γ）与药物特异参数（Slope/EC50）的分离意义。",
     "定量解释为何外周血 ANC 谷值会滞后给药 8–12 天（由 MTT ≈ 105–125 h 决定），以及为何 Q14D 会在第 2 周期叠加击垮尚未恢复的骨髓增殖池。",
@@ -112,7 +112,7 @@
       {
         "id": "OPT_B",
         "label": "方案 B：基于 Friberg 5 室 PK/PD 仿真保留 180 mg 活性峰值但将间隔延长至 Q21D（或验证 160 mg Q21D 双臂），让骨髓增殖池经 MTT 完整恢复后再给药",
-        "summaryZh": "以实测 ANC 轨迹拟合 Friberg 5 室模型，证明 Q14D 恰好在 Day 14 增殖池高反跳分裂期实施二次重击引发 Cycle 2 崩塌；通过 1,000 例虚拟患者仿真证实 180 mg Q21D 使 ANC 在 Day 18–21 完全回基线、Grade 4 粒缺从 38% 骤降至 <11% 且保留全部峰值杀瘤活性，随即以 160 vs 180 mg Q21D 精简随机队列向 SRC 与 FDA 申请解禁。",
+        "summaryZh": "以实测 ANC 轨迹拟合 Friberg 5 室模型，评估 Q14D 第二剂与骨髓恢复期重叠的可能性。模拟 180 mg Q21D 下的 ANC 恢复及重度粒缺风险。单剂峰值相近时平均剂量强度仍下降三分之一，须验证抗肿瘤活性，随即以 160 vs 180 mg Q21D 精简随机队列向 SRC 与 FDA 申请解禁。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完美契合 FDA Project Optimus 2024 终稿关于“给药间隔/排程优化优先于被动支持用药”的核心理念，一次赢得 SRC 解禁与 EOP1 认可。",
         "scientificCritiqueZh": "精准命中 Friberg 动力学本质：MTT ≈ 112 h 使谷值落在 Day 10–12、恢复反跳落在 Day 15–19；拉长至 Q21D 既避开二次叠加杀伤又保全 180 mg 峰值抗肿瘤暴露。",
@@ -234,7 +234,7 @@
           "MTT：骨髓前体细胞平均通过时间（系统保守值 ~105–125 h），决定 ANC 谷值滞后天数",
           "(Circ0 / Circ)^γ：内源 G-CSF 负反馈回路（γ ≈ 0.15–0.22），在 ANC 下降时驱动骨髓反跳恢复"
         ],
-        "interpretationZh": "因为系统参数（Circ0, MTT, γ）反映人体骨髓固有生理而不随药物改变，只需从早期几例患者估计出药物特异参数 Slope，就能精准预测尚未测试过的新给药排程（Q21D/21-on-7-off）！"
+        "interpretationZh": "骨髓周转参数与药效参数都可能存在个体差异和估计误差。按给药周期核对最低值与恢复时间，用外部数据检验未测试排程。"
       }
     ],
     "codeSnippets": [
@@ -258,7 +258,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "Friberg 半机理 5 室模型是定量药理“用机理建模直接改写临床给药排程”的巅峰教科书：通过分离跨药物保守的骨髓生理参数（MTT、γ）与药物斜率，PMx 在 24 小时内科学解释了 Cycle 2 粒缺崩塌机制，并证明将 180 mg 由 Q14D 调整为 Q21D 即可在不牺牲峰值疗效的前提下大幅削减 Grade 4 粒缺与发热性粒缺。",
+    "executiveSummaryZh": "比较 Q14D 和 Q21D 的最低中性粒细胞数及低值持续时间。模型未模拟感染、发热或抗肿瘤疗效，不能仅据此证明延长间隔保留获益。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 序列 PK–ANC 拟合与模型校验",

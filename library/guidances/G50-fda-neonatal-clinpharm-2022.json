@@ -17,26 +17,26 @@
     "Oligonucleotide",
     "Cell & Gene Therapy"
   ],
-  "summaryZh": "FDA CDER 发布的针对新生儿（早产儿及生后 28 天内足月新生儿）临床药理学与定量建模的权威最终指南。明确指出在 2 岁以下尤其是新生儿阶段，仅凭体重异速缩放（WT^0.75）会严重高估肾脏与代谢酶清除率；必须联合胎龄（GA）、生后日龄（PNA）与受精后龄（PMA）构建器官成熟度/发育本体论（Maturation / Ontogeny）PopPK/PBPK 模型，并借助极微量干血斑/残余血稀采（Opportunistic / Scavenged Sampling）确定安全起始剂量。",
+  "summaryZh": "新生儿研究需区分出生胎龄、出生后年龄与月经后年龄，考虑器官成熟、疾病和治疗对清除率的影响。下方 GFR 参数来自 Rhodin 等的研究，药物清除示例需另行验证。",
   "keyThresholds": [
     {
       "metric": "肾小球滤过成熟度函数（Rhodin et al. 2009）",
       "threshold": "TM50 = 47.7 周 PMA，Hill 系数 = 3.40（足月 40 周时仅达成人成熟度 ~35%）",
-      "implicationZh": "对经肾清除的抗菌药/抗病毒药，28–34 周早产儿仅用 WT^0.75 会高估清除率 2.5–4.5 倍，必须按 PMA 与体重联合分层定标。"
+      "implicationZh": "以肾小球滤过为例，成熟速度影响外推。主动分泌、重吸收和非肾途径需另行评估。"
     },
     {
       "metric": "代谢酶与转运体发育本体论（CYP3A4 / UGT2B7）",
-      "threshold": "CYP3A4 出生时活性不足成人 15%（由胎儿型 CYP3A7 向 CYP3A4 切换），UGT 葡萄糖醛酸化亦极度不成熟",
-      "implicationZh": "肝代谢清除药物须在 PBPK 中显式加载经体内校验的酶 Ontogeny 函数（如 Salem 2014），严禁套用成人 CL 比例。"
+      "threshold": "不同酶和转运体具有各自的发育时程，出生后年龄和病理状态也可能影响代谢。",
+      "implicationZh": "应根据药物消除途径选择适龄数据，不能把一种肝脏成熟函数用于全部底物。"
     },
     {
-      "metric": "新生儿血量伦理红线与稀采策略",
-      "threshold": "单次采血及 24h 累计采血严格受限于循环血量极小比例（通常 <1–3% 血容量），提倡 D-Optimal 稀采与残余血机会采样",
-      "implicationZh": "须与生物分析团队合作将单点所需血浆量压低至 10–50 µL（微采/干血斑），并利用 PopPK 合并多中心数据。"
+      "metric": "新生儿采血负担与稀疏采样",
+      "threshold": "结合胎龄、体重、临床采血和伦理要求核算总体采血量，评估微量采样。",
+      "implicationZh": "需先核对检测灵敏度、样本质量与采样时刻，再决定残余血是否可用。"
     }
   ],
   "practicalPitfallsZh": [
-    "按 mg/kg 或仅按 (WT/70)^0.75 推算早产儿首次给药剂量，未乘入 PMA 成熟度因子导致 3 倍以上蓄积中毒（如脑病、肾毒性或灰婴综合征）。",
+    "将成人清除率直接做体重缩放而忽略器官成熟度，可能低估新生儿暴露。",
     "忽视新生儿出生后前 14 天内肾血流与酶活性的极速动态攀升，把同一剂量固定用于不同 GA/PNA 亚群导致疗效不足与中毒并存。"
   ],
   "citations": [
@@ -46,7 +46,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
       "year": 2022,
-      "identifier": "FDA-2019-D-2896",
+      "identifier": "FDA-2019-D-3132",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-clinical-pharmacology-considerations-neonatal-studies-drugs-and-biological-products-guidance"
     },
     {
@@ -65,7 +65,8 @@
       "publisher": "Clinical Pharmacokinetics",
       "year": 2014,
       "identifier": "PMID 24671884",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/24671884/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24671884/",
+      "note": "PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     }
   ],
   "verificationStatus": "VERIFIED",

@@ -4,7 +4,7 @@
   "wave": 13,
   "titleZh": "早研前药（Prodrug）物种间酯酶水解差异（啮齿类 CES 假象 vs 人血浆/肝 CES1/2）与 FIH 活性母药暴露断层",
   "titleEn": "Prodrug Inter-Species Carboxylesterase (CES) Hydrolysis Gap (Rodent Plasma CES Artifact vs Human CES1/2) & FIH Active-Parent Exposure Cliff",
-  "subtitleZh": "口服抗病毒酯类前药在大鼠/小鼠体内生物利用度高达 82%、血浆里 5 分钟彻底转化为活性母药，临床团队满怀信心推进 FIH，可首组人体数据一揭盲全场石化：人体活性母药暴露竟只有预测的 1/6，血浆里飘满高达 70% 的未水解完整前药！元凶竟是「啮齿类血浆富含高活性分泌型 CES1c 而人类血浆几乎零 CES」，如何在 Pre-IND / FIH 识破前药酯酶种属鸿沟并拯救管线？",
+  "subtitleZh": "暂停前药加量，检查采后水解并分别分析前药和活性母药，比较酯酶转化、吸收与清除后再评后备分子。须核对样品稳定性、摩尔回收及前药残留，再判断各器官生成与消除。原有母药毒理资料不能自动覆盖另一前药及其副产物。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Ex Vivo Esterase Stability"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服抗病毒酯类前药 PRX-790 因忽视啮齿类血浆高表达羧酸酯酶（CES）而在 FIH 遭遇 6 倍活性母药暴露断层及完整前药高蓄积为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的跨种属血浆酯酶表达与水解差异里程碑研究（Bahar et al., J Pharm Sci 2012, PMID 22833171）、羧酸酯酶在 DMPK 中的系统综述（Di, Curr Drug Metab 2019, PMID 30129408）、人源 CES1/CES2 催化特性与前药设计（Imai, Drug Metab Pharmacokinet 2006, PMID 16858120）及人源羧酸酯酶临床代谢意义（Laizure et al., Pharmacotherapy 2013, PMID 23386599）均为已验证真实文献。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板只预测清除率，没有前药转化通路。比较动物参数敏感性，不能从 AO 系数反推 CES1 或 CES2。",
   "learningObjectivesZh": [
-    "彻底洞悉前药（Prodrug）临床前向首次人体（FIH）转化中最隐蔽的跨种属陷阱：小鼠和大鼠血浆天然分泌高浓度羧酸酯酶（尤其是 Ces1c），能瞬间将酯类前药水解为活性母药；而人类与食蟹猴血浆几乎不含 CES（仅含 BChE/PON1），人类必须高度依赖肠上皮 CES2 与肝细胞 CES1 完成首过激活！",
-    "掌握前药临床前人 PK 预测与种属选择铁律：绝不能拿啮齿类血浆稳定性或简单三物种异速缩放直接推算前药人体转化率；必须以「人源肠/肝 S9 与原代肝细胞（区分 CES1 vs CES2 底物特异性）+ 重组人 CES1/2 + 食蟹猴（最接近人类低血浆 CES 特征）机制 PBPK」构建肠-肝首过水解模型。",
-    "学会处理 FIH 现场突发的「活性母药暴露断层 + 高丰度完整前药滞留」双重危机：排查离体采血未加酯酶抑制剂造成的假象、核查完整前药自身毒理覆盖度（啮齿类毒理可能根本没测过完整前药暴露！），并科学决策是优化给药/剂型还是切换 CES1/CES2 精准匹配前药结构。"
+    "检查采后前药继续水解对母药检测的影响，核对前药与母药的定量和稳定性。",
+    "分别比较肠、肝和循环中转化的证据，不能将母药暴露差额全部归于 CES1。",
+    "按完整前药、活性母药及其他产物的暴露复核原候选物与后备分子的风险。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 11:20 AM EST • FIH SAD Cohort 2 Unblinding",
     "urgencyTag": "FIH Prodrug Translation Failure",
     "bodyEn": "Team,\n\nWe just unblinded SAD Cohort 1 (50 mg) and Cohort 2 (150 mg) for PRX-790 (our oral ester prodrug designed to improve absorption of polar antiviral parent PRX-790A). The human PK is completely upside down compared to our rat/mouse-driven allometric prediction:\n\n1. In mice and rats, oral PRX-790 yielded 82% bioavailability of active parent PRX-790A with <2% intact prodrug in systemic plasma (rat plasma t1/2 of prodrug = 4 minutes!). Based on naive multi-species allometry (b = 0.72), we projected 150 mg would easily clear antiviral EC90.\n2. In humans at 150 mg, active parent PRX-790A AUC is 6-FOLD LOWER than predicted (way below EC90!), while intact unhydrolyzed prodrug PRX-790 circulates at 70% of total drug-related exposure (human plasma prodrug t1/2 > 6 hours!).\n3. Even scarier: our rat GLP tox study almost never saw systemic intact prodrug (because rat plasma hydrolyzed it in 4 minutes!), and our monkey tox had moderate intact prodrug — meaning human exposure to intact prodrug at 150 mg is ALREADY approaching 1.8x rat/monkey intact-prodrug safety margins!\n4. Commercial wants us to simply escalate FIH SAD up to 900 mg (6x higher dose!) to force active parent over EC90. Wait — is 900 mg even safe with intact prodrug surging, or did we fall into a classic rodent CES species trap?",
-    "walkthroughZh": "口服抗病毒酯类前药 PRX-790 在 FIH 刚跑完前两队列就遭遇教科书级的「前药种属转化雪崩」：在大鼠和小鼠体内，前药 4 分钟就在血浆里被高速水解、活性母药生物利用度高达 82%、血中几乎见不到完整前药；团队拿朴素异速缩放推算 150 mg 即可轻松打穿抗病毒 EC90。可人类实测结果彻底翻车：150 mg 下活性母药暴露断崖式跌至预测的 1/6（远不及格！），而未水解的完整前药竟以 6 小时半衰期占领了 70% 的人体循环暴露！更要命的毒理暗雷随之引爆：啮齿类 GLP 毒理因为血浆 4 分钟就水解光了，动物体内根本几乎没暴露过「完整前药」，现在 150 mg 人体完整前药暴露已逼近动物毒理安全上限！商业团队还想直接把剂量猛拉 6 倍到 900 mg 硬冲母药 EC90——如何迅速破案「啮齿类血浆 CES1c 假象 vs 人血浆零 CES / 肝肠 CES1/2 底物错配」，守住安全底线并制定最优抢救路线？",
+    "walkthroughZh": "读信时先核对以下问题。检查采后前药继续水解对母药检测的影响，核对前药与母药的定量和稳定性。分别比较肠、肝和循环中转化的证据，不能将母药暴露差额全部归于 CES1。",
     "assetProfile": [
       {
         "label": "Asset & Prodrug Design",
@@ -127,12 +127,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：在完整前药毒理红线处锁停 PRX-790 盲爬，用人 CES1/2、肝肠 S9、猴对照及抑酶稳定采血与首过水解 PBPK 完成定量证伪，果断切换人肝细胞快 25× 的 CES1 优化备份前药 PRX-791 并复用母药毒理加速桥接 IND",
-        "summaryZh": "教科书级转化临床药理止损与破局决策：① 死守安全红线，绝不放任完整前药突破动物毒理覆盖上限；② 4 周内用人重组 CES1/CES2 + 人肠/肝肝细胞 + 防离体水解采样规范精准定性种属断层，并借机制 PBPK 量化证明 PRX-790 无论怎么加量都逃不出「母药不够、前药过毒」的死胡同；③ 果断快刀斩乱麻切换至人肝 CES1 高效水解的备份分子 PRX-791，通过人原代肝细胞 + 食蟹猴（非啮齿类优先！）+ CES1/2 基因多态性筛查确保二次 FIH 一击必中！",
+        "label": "方案 C：暂停前药加量，检查采后水解并分别分析前药和活性母药，比较酯酶转化、吸收与清除后再评后备分子",
+        "summaryZh": "须核对样品稳定性、摩尔回收及前药残留，再判断各器官生成与消除。原有母药毒理资料不能自动覆盖另一前药及其副产物。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "严守 ICH M3(R2) 对完整前药暴露毒理覆盖的监管底线；且切换至释放同一活性母药 PRX-790A 的优化前药 PRX-791 时，依据 FDA/ICH 桥接原则可大幅复用已有活性母药核心药理与部分毒理认知，显著压缩重报 IND 周期。",
-        "scientificCritiqueZh": "彻底根除了「拿啮齿类血浆 Ces1c 假象预测人 PK」的经典行业顽疾，建立了以「人肝/肠 CES1/2 IVIVE + 食蟹猴（低血浆 CES）+ 肠-肝首过 PBPK」为核心的前药转化金标准。",
-        "crossFunctionalImpactZh": "避免在注定失败的先导分子 PRX-790 上再白烧 $1,500 万与 18 个月，仅用 6–9 个月快速桥接推出人源高效激活的 PRX-791 彻底拯救整条抗病毒管线！"
+        "regulatoryRiskZh": "物种间酯酶分布研究支持检查转化部位，不能凭单一酶或肝细胞体外速率推断人体活性母药 AUC，更不能据此确认替代候选物的毒理覆盖。",
+        "scientificCritiqueZh": "前药在啮齿动物血浆中快速水解不能代表人肠、肝或血浆转化。低母药暴露可来自转化不足、吸收不足或母药高消除。",
+        "crossFunctionalImpactZh": "按完整前药、活性母药及其他产物的暴露复核原候选物与后备分子的风险。"
       },
       {
         "id": "OPT_D",
@@ -147,7 +147,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "human_pk_ivive_allometry",
-    "simulatorTitleZh": "临床前→人 PK 预测与跨种属酶学断层诊断引擎（异速缩放 vs 食蟹猴校正 vs 人肝细胞 IVIVE）",
+    "simulatorTitleZh": "跨种属清除率预测方法比较",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 大鼠单位体重清除率很高，指数就会很大吗？",
@@ -240,37 +240,33 @@
     ],
     "formulas": [
       {
-        "title": "口服酯类前药肠-肝两级首过水解激活率（F_parent）与种属血浆 CES 偏移方程",
-        "latex": "F_{\\text{parent}} = F_a \\cdot \\left[ f_{\\text{hyd,gut}}(\\text{CES2}) + (1 - f_{\\text{hyd,gut}}) \\cdot E_{H,\\text{hyd}}(\\text{CES1}) \\cdot \\frac{\\text{CL}_{\\text{int,CES1}}}{\\text{CL}_{\\text{int,total}}} \\right] \\cdot (1 - E_{H,\\text{parent}})",
+        "title": "简化首过水解的母药形成比例",
+        "latex": "F_{formed}=F_a[f_g+(1-f_g)E_{H,pro}f_{m,hyd}]",
         "variablesZh": [
-          "f_{\\text{hyd,gut}}(\\text{CES2})：前药穿过肠壁时经人肠上皮高表达 CES2 水解转化为母药的比例（注意：人肠几乎只表达 CES2 而无 CES1！）",
-          "E_{H,\\text{hyd}}(\\text{CES1})：完整前药经门静脉进入肝脏后，由人肝高表达 CES1 完成首过水解的肝脏提取率",
-          "F_{\\text{parent}}：最终进入体循环的活性母药绝对生物利用度；在啮齿类动物中因血浆富含分泌型 Ces1c，即便肠/肝不水解也会在血浆中 4 分钟补齐水解，从而制造致命的跨种属假象！"
+          "fg 是已吸收前药在肠道的转化比例，EH,pro 为肝总提取率，fm,hyd 为被提取部分中的水解份额。"
         ],
-        "interpretationZh": "该机制方程一眼点破前药设计的生门与死门：人血浆几乎不含 CES，因此口服前药在人体内要么在过肠壁时被 CES2 切开、要么在过肝脏时被 CES1 切开；一旦大位阻酯基既躲过肠 CES2 又躲过肝 CES1，体循环里便只剩满屏未激活的完整前药！"
+        "interpretationZh": "若 EH 已专指水解，不再乘水解份额。母药生成后仍会被消除，循环中的前药还可继续水解。"
       },
       {
         "title": "人肝细胞 Well-Stirred 首过水解提取率（IVIVE）与非 CYP 酶学标定",
         "latex": "\\text{CL}_{\\text{int,u,hep}} = \\text{CL}_{\\text{int,u,cell}} \\cdot \\text{HPGL} \\cdot W_{\\text{liver}}, \\qquad E_{H,\\text{hyd}} = \\frac{f_{u,b} \\cdot \\text{CL}_{\\text{int,u,hep}}}{Q_H + f_{u,b} \\cdot \\text{CL}_{\\text{int,u,hep}}}",
         "variablesZh": [
-          "\\text{CL}_{\\text{int,u,cell}}：人原代肝细胞中经特异性抑制剂（如 BNPP 抑制 CES1/2）确认的游离水解固有清除率（µL/min/10^6 cells）",
-          "\\text{HPGL} \\approx 120 \\times 10^6\\text{ cells/g liver},\\; W_{\\text{liver}} \\approx 1500\\text{ g},\\; Q_H \\approx 90\\text{ L/h}：标准成人肝脏生理缩放常数",
-          "E_{H,\\text{hyd}}：理想 CES1 靶向前药的人肝首过水解提取率应 ≥0.80（即单次过肝即可将 >80% 完整前药精准转化为活性母药且几乎不泄露进体循环）"
+          "先将每百万细胞清除率放大到全肝，再与肝血流统一为 L/h。"
         ],
-        "interpretationZh": "将 PRX-790（CL_int,u = 4 -> E_H,hyd ≈ 0.14）与优化分子 PRX-791（CL_int,u = 95 -> E_H,hyd ≈ 0.84）代入该式，6 倍的活性母药暴露断层与 70% 未水解前药滞留瞬间获得严密数学解释！"
+        "interpretationZh": "若存在其他代谢路径，水解分数需按所有竞争通路的总内在清除计算。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
         "title": "口服前药肠-肝 CES1/CES2 首过激活 IVIVE 与大鼠血浆 Ces1c 假象对比模拟器",
-        "purposeZh": "对比大鼠（高血浆 Ces1c）与人类（零血浆 CES、纯靠肠 CES2 + 肝 CES1）对 PRX-790 与优化分子 PRX-791 的活性母药生成比例与完整前药体循环泄露量。",
-        "code": "import math\n\ndef prodrug_first_pass_ivive(name, clint_hep_uL, f_gut_ces2, fu_b=0.10, qh_Lhr=90.0, plasma_t12_hr=6.0):\n    # Human Well-Stirred hepatic hydrolysis scaling\n    # HPGL = 120e6 cells/g, Liver = 1500 g -> 1.8e11 cells\n    clint_hep_Lhr = clint_hep_uL * 1e-6 * 60.0 * 1.8e11 / 1e6  # L/hr\n    eh_hyd = (fu_b * clint_hep_Lhr) / (qh_Lhr + fu_b * clint_hep_Lhr)\n    \n    # Fraction escaping gut+liver intact as prodrug (assuming Fa = 0.85, passive parent survival = 0.90)\n    fa = 0.85\n    frac_intact_escaping_first_pass = fa * (1.0 - f_gut_ces2) * (1.0 - eh_hyd)\n    # Rapid plasma hydrolysis (e.g., rat plasma t1/2 = 0.067h) converts escaping prodrug in blood\n    k_plasma = math.log(2) / plasma_t12_hr\n    plasma_conv_eff = k_plasma / (k_plasma + 0.15)  # competing with non-activating elimination\n    \n    f_active_parent = fa * (f_gut_ces2 + (1.0 - f_gut_ces2) * eh_hyd) * 0.90 + frac_intact_escaping_first_pass * plasma_conv_eff * 0.90\n    intact_circulating_share = (frac_intact_escaping_first_pass * (1.0 - plasma_conv_eff)) / (\n        f_active_parent + frac_intact_escaping_first_pass * (1.0 - plasma_conv_eff)\n    )\n    print(f\"{name:32s} | E_H,hyd={eh_hyd:4.2f} | Active Parent F={f_active_parent*100:5.1f}% | Intact Prodrug Share={intact_circulating_share*100:5.1f}%\")\n\nprodrug_first_pass_ivive(\"PRX-790 in Rat (Plasma Ces1c)\",   clint_hep_uL=35, f_gut_ces2=0.25, plasma_t12_hr=0.067)\nprodrug_first_pass_ivive(\"PRX-790 in Human (CES Mismatch)\", clint_hep_uL=4,  f_gut_ces2=0.05, plasma_t12_hr=6.0)\nprodrug_first_pass_ivive(\"PRX-791 in Human (CES1 Optimal)\", clint_hep_uL=95, f_gut_ces2=0.15, plasma_t12_hr=4.5)"
+        "purposeZh": "面板只预测清除率，没有前药转化通路。比较动物参数敏感性，不能从 AO 系数反推 CES1 或 CES2。 脚本中的参数为示例，须先核对与面板的差异。",
+        "code": "import math\n\ndef prodrug_first_pass_ivive(name, clint_hep_uL, f_gut_ces2, fu_b=0.10, qh_Lhr=90.0, plasma_t12_hr=6.0):\n    # Human Well-Stirred hepatic hydrolysis scaling\n    # HPGL = 120e6 cells/g, Liver = 1500 g -> 1.8e11 cells\n    clint_hep_Lhr = clint_hep_uL * 1e-6 * 60.0 * 1.8e11 / 1e6  # L/hr\n    eh_hyd = (fu_b * clint_hep_Lhr) / (qh_Lhr + fu_b * clint_hep_Lhr)\n    \n    # Fraction escaping gut+liver intact as prodrug (assuming Fa = 0.85, passive parent survival = 0.90)\n    fa = 0.85\n    frac_intact_escaping_first_pass = fa * (1.0 - f_gut_ces2) * (1.0 - eh_hyd)\n    # Rapid plasma hydrolysis (e.g., rat plasma t1/2 = 0.067h) converts escaping prodrug in blood\n    k_plasma = math.log(2) / plasma_t12_hr\n    plasma_conv_eff = k_plasma / (k_plasma + 0.15)  # competing with non-activating elimination\n    \n    f_active_parent = fa * (f_gut_ces2 + (1.0 - f_gut_ces2) * eh_hyd) * 0.90 + frac_intact_escaping_first_pass * plasma_conv_eff * 0.90\n    intact_circulating_share = (frac_intact_escaping_first_pass * (1.0 - plasma_conv_eff)) / (\n        f_active_parent + frac_intact_escaping_first_pass * (1.0 - plasma_conv_eff)\n    )\n    print(f\"{name:32s} | E_H,hyd={eh_hyd:4.2f} | Active Parent F={f_active_parent*100:5.1f}% | Intact fraction proxy, not AUC share={intact_circulating_share*100:5.1f}%\")\n\nprodrug_first_pass_ivive(\"Human scaling with rat-like plasma hydrolysis\",   clint_hep_uL=35, f_gut_ces2=0.25, plasma_t12_hr=0.067)\nprodrug_first_pass_ivive(\"PRX-790 in Human (CES Mismatch)\", clint_hep_uL=4,  f_gut_ces2=0.05, plasma_t12_hr=6.0)\nprodrug_first_pass_ivive(\"PRX-791 in Human (CES1 Optimal)\", clint_hep_uL=95, f_gut_ces2=0.15, plasma_t12_hr=4.5)"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "PRX-790 前药啮齿类 CES 极速水解假象导致多物种缩放畸变",
-      "targetHintZh": "设置大鼠高清除率（55 mL/min/kg）对比犬/猴偏低清除率，暴露啮齿类酯酶假象。",
+      "labelZh": "PRX-790 · 跨种属清除率预测方法比较",
+      "targetHintZh": "面板只预测清除率，没有前药转化通路。比较动物参数敏感性，不能从 AO 系数反推 CES1 或 CES2。",
       "params": {
         "ratCl": 55,
         "dogCl": 14,
@@ -282,25 +278,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理果断在完整前药毒理红线处刹停了 900 mg 盲目提量，并用 4 周机制排查彻底还原真相：大鼠血浆高表达 Ces1c 叠加未加抑制剂离体水解制造了 82% 生物利用度幻象，而 PRX-790 大位阻酯基在人肝 CES1 与人肠 CES2 中几乎停滞（E_H,hyd 仅 0.14），导致 70% 完整前药滞留且母药暴露低 6 倍。执委会迅速采纳止损决策，将研发资源果断切换至针对人肝 CES1 精准优化、人肝细胞水解快 25 倍的备份前药 PRX-791，通过食蟹猴 + 人原代肝细胞双核验与部分活性母药毒理复用，仅用 8 个月实现二次 FIH 一举达标（人活性母药 F ≈ 68%、完整前药 <4%），完美拯救抗病毒管线！",
+    "executiveSummaryZh": "前药在啮齿动物血浆中快速水解不能代表人肠、肝或血浆转化。低母药暴露可来自转化不足、吸收不足或母药高消除。须核对样品稳定性、摩尔回收及前药残留，再判断各器官生成与消除。原有母药毒理资料不能自动覆盖另一前药及其副产物。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：即时守住完整前药毒理红线，4 周完成全套人源 CES1/CES2 机制诊断",
-        "detailZh": "依据大鼠与食蟹猴完整前药游离暴露封顶暂停 PRX-790 向上盲爬；4 周内测定 PRX-790 与备份分子 PRX-791 在人重组 CES1/CES2、人肠/肝 S9、人原代肝细胞及猴/犬/大鼠全血（加与不加 NaF/PMSF 酯酶抑制剂对照）中的水解动力学与催化特异性。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "检查采后前药继续水解对母药检测的影响，核对前药与母药的定量和稳定性。",
         "deliverable": "Inter-Species CES1/CES2 Hydrolysis & Ex Vivo Stability Root-Cause Report"
       },
       {
-        "stepTitle": "第二步：以肠-肝首过水解 PBPK 量化裁决 PRX-790 止损并锁定 PRX-791",
-        "detailZh": "建立经 PRX-790 FIH 实测校准的肠-肝两级水解 PBPK 模型，量化论证 PRX-790 无法在安全窗内使母药达标；同步模拟预测 PRX-791（人肝 CES1 提取率 E_H,hyd ≈ 0.84、大鼠/猴/人跨种属一致释放母药）在 150 mg QD 即可稳稳越过 3× EC90 且体循环完整前药 <5%。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "分别比较肠、肝和循环中转化的证据，不能将母药暴露差额全部归于 CES1。",
         "deliverable": "Prodrug Go/No-Go PBPK Decision Package & PRX-791 Selection Memo"
       },
       {
-        "stepTitle": "第三步：建立前药全流程防离体水解 SOP 与食蟹猴/人源双重桥接快速重报 IND",
-        "detailZh": "为 PRX-791 制定全套冰浴 + 酯酶抑制剂防离体水解采血与 ICH M10 同步母药/前药验证方法，筛选 CES1 基因多态性（G143E）与酒精抑制敏感性，利用与 PRX-790 共享同一活性母药 PRX-790A 的监管桥接策略在 Pre-IND 会议与 FDA 对齐精简毒理包，8 个月重返 FIH。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "按完整前药、活性母药及其他产物的暴露复核原候选物与后备分子的风险。",
         "deliverable": "PRX-791 Pre-IND Bridging Package & Stabilized Prodrug Bioanalytical SOP"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理与药毒审评员对前药项目最核心的两大灵魂拷问正是：①「完整前药与活性母药在动物 GLP 毒理中是否各自被可靠定量且排除了离体试管水解假象？」；②「人类酯酶（CES1/CES2）个体变异、肝功能不全及乙醇合用是否会颠覆母药激活？」。在 Pre-IND 中主动以冰浴抑酶采血数据、人肝细胞 IVIVE 与 CES1/2 敏感性分析直面这两个痛点，还能合理争取复用已有活性母药核心毒理信息，大幅加快优化前药的二次 IND 审评。",
+    "fdaNegotiationDynamicsZh": "物种间酯酶分布研究支持检查转化部位，不能凭单一酶或肝细胞体外速率推断人体活性母药 AUC，更不能据此确认替代候选物的毒理覆盖。",
     "relatedPrecedentIds": [
       "P53-FIALURIDINE-SPECIES-TOX",
       "P14-ABIRATERONE-ZYTIGA"
@@ -338,7 +334,7 @@
     "workplaceTemplate": {
       "title": "Prodrug Inter-Species CES Translation Gate & PRX-791 Accelerated Bridging Plan",
       "templateType": "Executive Go/No-Go & Pre-IND Translation Charter",
-      "contentEn": "EXECUTIVE DECISION MEMO — PRX-790 PRODRUG SPECIES GAP & PIVOT TO PRX-791\n\n1. Root Cause Confirmed: FIH Cohort 2 (150 mg) demonstrated 6-fold lower-than-predicted active parent PRX-790A AUC with 70% circulating intact prodrug. Rodent plasma expresses abundant secreted Ces1c (4-min hydrolysis), whereas human plasma lacks CES and PRX-790's bulky ester is poorly turned over by human liver CES1 and gut CES2 (hepatic E_H,hyd ~0.14).\n2. Safety Stop on PRX-790 Escalation: Intact prodrug exposure at 150 mg already approaches preclinical intact-prodrug safety margins (especially in rat GLP tox where rapid plasma hydrolysis prevented intact-prodrug coverage). Further escalation to 900 mg is halted.\n3. Pivot to CES1-Optimized PRX-791: Backup ester PRX-791 achieves 25-fold higher human hepatocyte CES1 intrinsic clearance (predicted E_H,hyd ~0.84, human active parent F ~68%, intact prodrug <5%) with consistent activation in cynomolgus monkey.\n4. Mandatory Translation Safeguards: Lock stabilized wet-ice + esterase-inhibitor blood collection SOP across all TK/PK runs, evaluate CES1 G143E pharmacogenomics and ethanol/hepatic-impairment sensitivity via PBPK, and request FDA Pre-IND alignment to bridge existing active-parent tox data.",
+      "contentEn": "PRX-790 · Prodrug conversion assessment\n\nReview the stability of both analytes after collection. Separate the effects of intestinal conversion, hepatic formation, circulating hydrolysis and active parent clearance.\n\nCompare molar recovery across species. Any replacement prodrug requires assessment of its own intact exposure, activation profile and products before relying on existing parent data.",
       "usageNotesZh": "在 FIH 前药暴露断层危机爆发后的执委会 Go/No-Go 评审会签发，同步作为 PRX-791 Pre-IND 会议沟通核心摘要。"
     }
   },

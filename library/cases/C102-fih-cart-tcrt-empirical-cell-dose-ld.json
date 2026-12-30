@@ -2,9 +2,9 @@
   "id": "C102",
   "order": 102,
   "wave": 15,
-  "titleZh": "CAR-T / TCR-T 细胞治疗首次人体（FIH）：NSG 鼠异种移植无法预测人 CRS/ICANS 下的经验起始活细胞剂量（cells/kg）、清淋强度与错峰门控",
-  "titleEn": "CAR-T / TCR-T Cell Therapy First-in-Human (FIH): Empirical Live Cell Starting Dose (cells/kg) Without Predictive CRS/ICANS Animal Models, Lymphodepletion Intensity & Staggering Gates",
-  "subtitleZh": "靶向新型实体瘤/血液瘤共表达抗原的自体 4-1BB CAR-T（CTX-102）即将递交 FDA CBER Pre-IND——免疫缺陷 NSG 荷瘤小鼠模型里输注 1×10^7 活细胞几乎零死亡（因为小鼠缺乏人源巨噬细胞 IL-6/IL-1β 级联和正常组织低表达人抗原！），临床团队竟想按体重把小鼠剂量折算后直接以 5×10^6 CAR+ cells/kg 或 3×10^8 固定活细胞高起点起步，同时有人提议取消清淋预处理以保安全！在非临床毒理无法预测人 CRS、ICANS 与「脱靶但靶向（On-Target Off-Tumor）」暴发性毒性的盲飞环境下，如何锚定经验安全起始活细胞剂量、精准权衡 Flu/Cy 清淋强度并落实 CBER 强制错峰门控？",
+  "titleZh": "CAR-T 首次人体研究中的活细胞总量、扩增与安全监测",
+  "titleEn": "CAR-T Cell Counts, Expansion and Safety Monitoring in Early Studies",
+  "subtitleZh": "CTX-102 靶抗原在正常肺组织有微量转录信号。团队需要结合正常组织风险、清淋、肿瘤负荷和人群证据讨论总活细胞输入量。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "FDA CBER CAR-T Guidance"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的自体 CAR-T 疗法 CTX-102（靶向新型高表达血液/实体交叉肿瘤抗原）FDA CBER Pre-IND 经验活细胞起始剂量推导、清淋强度选择与错峰门控方案为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Tisagenlecleucel 细胞动力学数学模型（Stein et al., CPT:PSP 2019, PMID 30848084）、B-ALL 临床药理与扩增暴露-效应研究（Mueller et al., Clin Cancer Res 2018, PMID 30190371）、ASTCT CRS/ICANS 国际共识分级（Lee et al., BBMT 2019, PMID 30592986）、Flu/Cy 清淋预处理对 CAR-T 扩增与 CRS 影响（Turtle et al., Sci Transl Med 2016, PMID 27605551）、Kymriah（BLA 125646）与 TGN1412 先例以及 FDA CBER 2024 年 1 月 CAR-T 终稿指南均为已验证真实文献与官方事实。",
+  "scenarioDisclaimerZh": "本案例中的自体 CAR-T 疗法 CTX-102（靶向新型高表达血液/实体交叉肿瘤抗原）FDA CBER Pre-IND 经验活细胞起始剂量推导、清淋强度选择与错峰门控方案为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "彻底破除「用 NSG 免疫缺陷小鼠体重/体表面积缩放 CAR-T/TCR-T 人体起始剂量」的致命幻觉：NSG 小鼠缺乏人源单核/巨噬细胞（不产生人源 CRS/ICANS 细胞因子风暴）且不表达人源正常组织同源抗原（无法预警致死性 On-Target Off-Tumor 毒性），因此 FDA CBER 2024 CAR-T 终稿指南明确要求基于「既往同类临床经验起始活细胞剂量（Empirical Precedent）+ 正常人组织单细胞 RNA/IHC 交叉筛查」综合定标！",
-    "掌握「活体药物」的核心药代动力学铁律：CAR-T 输注后在体内可自主扩增 1,000–10,000 倍，最终决定临床峰值暴露（Cmax）与重度 CRS/ICANS 风险的往往不是输入细胞袋里的绝对剂量，而是「宿主肿瘤抗原负荷 + 氟达拉滨/环磷酰胺（Flu/Cy）清淋强度 + 载体/共刺激域结构（CD28 vs 4-1BB）」的耦合动力学！",
-    "熟练设计符合 FDA CBER 2024 CAR-T 指南的 FIH 安全护栏：低经验活细胞起点（如 0.5×10^6 cells/kg 或 3×10^7 固定活细胞）+ 半对数爬坡 + 队列内严格 28 天逐例错峰 + 标准化 ASTCT CRS/ICANS 分级与托珠单抗/地塞米松早期干预 + 慢病毒载体拷贝数（VCN <5）质控与 15 年长期随访（LTFU）。"
+    "说明免疫缺陷动物模型的转化限制。",
+    "区分输入的 CAR 阳性活细胞总数、每千克数量及外周转基因拷贝数。",
+    "解释清淋、肿瘤负荷和合并干预如何影响扩增及毒性关联。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -110,12 +110,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：摒弃 NSG 鼠缩放，补齐人原代支气管上皮共培养安全验证后，以经验低起点 2×10^7 CAR+ 活细胞半对数爬坡并保留标准 Flu/Cy（30/300 mg/m² × 3 天）保证真实扩增，配套 ≥28 天逐例错峰、14 天住院 ASTCT 急救与双平台 CK 监测",
-        "summaryZh": "以低经验活细胞起点（半对数爬坡）+ 标准化 Flu/Cy 清淋 + 强制 ≥28 天逐例错峰 + 双平台 CK 与 ASTCT 急救闭环精准回应首创靶点盲飞风险。",
+        "label": "方案 B：结合人组织证据和同类临床经验评估较低初始总量，安排分阶段安全复核",
+        "summaryZh": "比较 2×10⁷ 个 CAR 阳性活细胞的候选情景，明确清淋条件、逐例观察及 qPCR 与流式测定的差异。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA CBER 2024 年 1 月 CAR-T 终稿指南与 2015 早期 CGT 指南，将新靶点未知「脱靶但靶向」及 CRS/ICANS 风险严密关进单例错峰笼子，Pre-IND 一次获批放行率最高。",
-        "scientificCritiqueZh": "保留标准 Flu/Cy（30/300 mg/m² × 3 天）确保 CAR-T 能真正获得 IL-7/IL-15 稳态微环境并在体内扩增，避免无清淋制造的「假性安全」陷阱；2×10^7 经验低起点既较成熟靶点留出 1 个数量级安全缓冲，又足以在高肿瘤负荷下通过 1,000× 体内扩增读出真实 CK 与早期抗肿瘤信号！",
-        "crossFunctionalImpactZh": "平衡了医学对真实扩增读出的需求、毒理对肺上皮安全的担忧与 CBER 对错峰/VCN/LTFU 的刚性要求，兼顾安全与爬坡效率。"
+        "regulatoryRiskZh": "ASTCT 提供 CRS 和神经毒性的分级共识，不能单凭分级文件确定治疗方案、清淋强度或错峰天数。",
+        "scientificCritiqueZh": "本题 2×10⁷ 是总细胞数。正常肺组织表达目标抗原时，可能发生靶向正常组织损伤，即 on-target/off-tumor，与识别其他抗原的脱靶风险不同。",
+        "crossFunctionalImpactZh": "明确采样时点与判断依据，分别记录产品质量、扩增、临床毒性和后续干预。"
       },
       {
         "id": "OPT_C",
@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "cart_cellular_kinetics",
-    "simulatorTitleZh": "CAR-T 活细胞动力学（CK）、清淋/肿瘤负荷扩增杠杆与托珠单抗干预模拟器",
+    "simulatorTitleZh": "CAR-T 扩增与模型风险的关系",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 相近峰值是否意味着相近的风险？",
@@ -194,19 +194,19 @@
           "checks": [
             {
               "labelZh": "窗口平均",
-              "value": 10685.43,
+              "value": 10699.29,
               "tolerance": 0.005,
               "unit": "copies/µg"
             },
             {
               "labelZh": "模型CR",
-              "value": 90.5,
+              "value": 90.6,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "未缓解期望数",
-              "value": 9.5,
+              "value": 9.4,
               "tolerance": 0.05,
               "unit": "份"
             }
@@ -220,37 +220,36 @@
     ],
     "formulas": [
       {
-        "title": "CAR-T 活细胞四相动力学方程：指数扩增 → 收缩 → 记忆持久（Stein et al. CPT:PSP 2019）",
+        "title": "指数扩增和双指数衰减的分段模型",
         "latex": "C(t) = \\begin{cases} C_0 e^{\\rho t}, & 0 \\le t \\le T_{\\max} \\quad (\\text{Exponential Expansion}) \\\\ C_{\\max} \\left[ (1 - f_M) e^{-\\alpha (t - T_{\\max})} + f_M e^{-\\beta (t - T_{\\max})} \\right], & t > T_{\\max} \\quad (\\text{Contraction \\& Memory}) \\end{cases}",
         "variablesZh": [
-          "\\rho = \\rho_0 \\cdot \\Phi(\\text{LD}) \\cdot \\frac{B_{\\text{tumor}}}{K_B + B_{\\text{tumor}}}：体内净扩增速率常数，由清淋后稳态细胞因子 IL-7/IL-15 释放因子 \\Phi(\\text{LD}) 与宿主基线肿瘤抗原负荷 B_{tumor} 共同驱动（而非简单正比于初始输入量 C_0！）",
-          "T_{max} \\approx 7\\text{–}14\\text{ days}：扩增达峰时间，4-1BB 共刺激域通常较 CD28 扩增更平缓、持久期更长（\\beta 更小）",
-          "f_M,\\; \\alpha,\\; \\beta：转化为长寿记忆 T 细胞的比例（f_M）以及效应相快收缩率（\\alpha）与记忆相慢衰减率（\\beta）"
+          "C 为 copies/µg 基因组 DNA，Cmax=C₀ exp(ρ Tmax)，不是可回收的活细胞总数。",
+          "ρ、α、β 的单位为天⁻¹，fM 为峰时分配给慢相的比例。AUC₀–₂₈ 单位为 copies·天/µg。",
+          "R 脚本让肿瘤负荷影响 ρ，界面让负荷改变初始量。两者初始量的剂量指数也不同。"
         ],
-        "interpretationZh": "该经典方程（源自 Kymriah FDA 临床药理审评核心模型 Stein 2019）从第一性原理揭示了 CAR-T 颠覆传统药代动力学的本质：因为扩增项是指数级 e^{\\rho t}，决定峰值 Cmax 与 AUC0-28d 的是指数上的清淋状态与抗原负荷，而不是输入袋里的线性剂量！"
+        "interpretationZh": "这是基于文献结构的独立示例，不能将给定参数视作已发表的估计。扩增后的暴露与初始量、速率和峰时都有关。"
       },
       {
-        "title": "重度 CRS（Grade ≥3）与外周扩增峰值及宿主肿瘤负荷的耦合 Logistic 风险方程",
-        "latex": "\\text{logit}\\!\\left(P_{\\text{CRS} \\ge 3}\\right) = \\theta_0 + \\theta_1 \\log_{10}(C_{\\max}) + \\theta_2 \\log_{10}(B_{\\text{tumor}}) + \\theta_3 \\cdot \\text{IL6}_{\\text{peak}}",
+        "title": "R 示例中的重度 CRS 关联模型",
+        "latex": "\\operatorname{logit}(P_{\\mathrm{CRS}\\geq 3})=\\theta_0+\\theta_1\\log_{10} C_{\\max}+\\theta_2\\log_{10} B",
         "variablesZh": [
-          "C_{max}：外周血 CAR 转基因扩增峰值（copies/µg 基因组 DNA），通常与首月暴露 AUC0-28d 强共线性",
-          "B_{tumor}：患者基线肿瘤负荷（如骨髓原始细胞占比或代谢肿瘤总体积 MTV）；高负荷患者即使输注低细胞剂量仍可能爆发 3–4 级 CRS！",
-          "\\text{IL6}_{peak}：激活宿主巨噬细胞分泌的血清 IL-6 峰值，是床旁托珠单抗（IL-6R 单抗）精准阻断 CRS 级联的核心靶点"
+          "Cmax 取以 copies/µg 表示的峰值数值，B 为相对肿瘤负荷，二者均为正数。",
+          "θ₀、θ₁、θ₂ 为假设系数，脚本未纳入 IL-6。界面另设托珠单抗指示项和线性负荷项。"
         ],
-        "interpretationZh": "提醒肿瘤 FIH 团队：在剂量爬坡阶段必须对「高肿瘤负荷患者」采取桥接减瘤治疗或采用「3 天分次输注（10%/30%/60% Split Dosing）」，一旦首日 10% 小剂量诱发早期发热/低氧即可及时叫停后续 90% 输注！"
+        "interpretationZh": "扩增峰来自输入后的观测。把它纳入关联模型不能产生给药前的独立风险预测，也不能证明某种干预的因果效果。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "Stein (2019) CAR-T 细胞动力学四相模型：定量对比「无清淋高剂量」与「充分清淋低起点」扩增暴露",
-        "purposeZh": "在 CBER Pre-IND 内部评审中模拟不同清淋强度与起始剂量下的 Cmax、AUC0-28d 及重度 CRS 概率，用定量数据否决「先无清淋高剂量、再同剂量加清淋」的跳崖设计。",
-        "code": "# Stein et al. (CPT:PSP 2019, PMID 30848084) Piecewise CAR-T Cellular Kinetics Simulation\nsim_cart_ck <- function(dose_M, ld_adequate = TRUE, tumor_burden = 1.0, days = 0:90) {\n  # Initial detectable transgene baseline scales roughly with infused dose\n  c0 <- 12 * (dose_M / 50)\n  # Expansion rate rho strongly governed by Flu/Cy lymphodepletion & antigen burden\n  phi_ld <- if (ld_adequate) 1.0 else 0.42\n  rho <- 0.72 * phi_ld * (1.8 * tumor_burden / (0.8 + tumor_burden))\n  tmax <- if (ld_adequate) 11 else 8\n  alpha <- 0.14  # Effector contraction rate (1/day)\n  beta  <- 0.012 # Memory persistence decay (1/day)\n  f_mem <- 0.06  # Memory fraction\n  \n  cmax <- c0 * exp(rho * tmax)\n  conc <- ifelse(days <= tmax,\n                 c0 * exp(rho * days),\n                 cmax * ((1 - f_mem) * exp(-alpha * (days - tmax)) + f_mem * exp(-beta * (days - tmax))))\n  auc28 <- sum(conc[days <= 28])\n  # Logistic severe CRS probability driven by log10(Cmax) & tumor burden\n  logit_crs <- -6.2 + 1.15 * log10(max(cmax, 1)) + 0.85 * log10(max(tumor_burden, 0.1))\n  crs_prob <- 100 / (1 + exp(-logit_crs))\n  list(cmax = round(cmax), auc28 = round(auc28), crs_pct = round(crs_prob, 1))\n}\n\nconfigs <- list(\n  'Cohort1_Optimal (20M + Flu/Cy)'      = sim_cart_ck(20,  TRUE,  1.0),\n  'Cohort2_Target  (60M + Flu/Cy)'      = sim_cart_ck(60,  TRUE,  1.0),\n  'Trap_NoLD_High  (150M, No LD)'       = sim_cart_ck(150, FALSE, 1.0),\n  'Trap_AddLD_Jump (150M + Flu/Cy, HiB)'= sim_cart_ck(150, TRUE,  2.0)\n)\nfor (nm in names(configs)) {\n  r <- configs[[nm]]\n  cat(sprintf('%-38s | Cmax: %8d cp/ug | AUC0-28d: %9d | Severe CRS: %4.1f%%\\n', nm, r$cmax, r$auc28, r$crs_pct))\n}"
+        "title": "基础 R 对比不同输入与清淋条件下的细胞动力学",
+        "purposeZh": "模型按两段连续时间积分计算前 28 天面积，示例系数未经临床拟合，不能据其确定起始量或急救措施。",
+        "code": "# Illustrative structure inspired by Stein et al. (CPT:PSP 2019, PMID 30848084) Piecewise CAR-T Cellular Kinetics Simulation\nsim_cart_ck <- function(dose_M, ld_adequate = TRUE, tumor_burden = 1.0, days = 0:90) {\n  # Initial detectable transgene baseline scales roughly with infused dose\n  c0 <- 12 * (dose_M / 50)\n  # Expansion rate rho strongly governed by Flu/Cy lymphodepletion & antigen burden\n  phi_ld <- if (ld_adequate) 1.0 else 0.42\n  rho <- 0.72 * phi_ld * (1.8 * tumor_burden / (0.8 + tumor_burden))\n  tmax <- if (ld_adequate) 11 else 8\n  alpha <- 0.14  # Effector contraction rate (1/day)\n  beta  <- 0.012 # Memory persistence decay (1/day)\n  f_mem <- 0.06  # Memory fraction\n  \n  cmax <- c0 * exp(rho * tmax)\n  conc <- ifelse(days <= tmax,\n                 c0 * exp(rho * days),\n                 cmax * ((1 - f_mem) * exp(-alpha * (days - tmax)) + f_mem * exp(-beta * (days - tmax))))\n  post <- 28 - tmax\n  growth_area <- if (rho == 0) c0 * tmax else c0 * expm1(rho * tmax) / rho\n  auc28 <- growth_area + cmax * ((1 - f_mem) * (-expm1(-alpha * post)) / alpha +\n                                 f_mem * (-expm1(-beta * post)) / beta)\n  # Logistic severe CRS probability driven by log10(Cmax) & tumor burden\n  logit_crs <- -6.2 + 1.15 * log10(max(cmax, 1)) + 0.85 * log10(max(tumor_burden, 0.1))\n  crs_prob <- 100 / (1 + exp(-logit_crs))\n  list(cmax = round(cmax), auc28 = round(auc28), crs_pct = round(crs_prob, 1))\n}\n\nconfigs <- list(\n  'Cohort1_Example (20M + Flu/Cy)'      = sim_cart_ck(20,  TRUE,  1.0),\n  'Cohort2_Target  (60M + Flu/Cy)'      = sim_cart_ck(60,  TRUE,  1.0),\n  'Trap_NoLD_High  (150M, No LD)'       = sim_cart_ck(150, FALSE, 1.0),\n  'Trap_AddLD_Jump (150M + Flu/Cy, HiB)'= sim_cart_ck(150, TRUE,  2.0)\n)\nfor (nm in names(configs)) {\n  r <- configs[[nm]]\n  cat(sprintf('%-38s | Cmax: %8d cp/ug | AUC0-28d: %9d | Severe CRS: %4.1f%%\\n', nm, r$cmax, r$auc28, r$crs_pct))\n}"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "CTX-102 CAR-T / TCR-T 首次人体低起始活细胞剂量与错峰入组",
-      "targetHintZh": "设定保守起始剂量（50×10^6）与中高抗原负荷，量化细胞扩增峰与重度 CRS 边界。",
+      "labelZh": "5,000 万活细胞总量与肿瘤负荷情景",
+      "targetHintZh": "界面用 5,000 万个细胞，与决策中的 2,000 万候选输入不同。模型仅用于比较扩增和假设的 CRS 关联，未模拟正常肺组织损伤。",
       "params": {
         "infusedDose_millions": 50,
         "baselineTumorBurden": 1.6,
@@ -260,25 +259,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理联合免疫毒理与细胞治疗医学全面重构 CTX-102 Pre-IND 方案，彻底否决了「无预测力 NSG 鼠缩放高起点」与「无清淋试高剂量」两大雷区：先补齐人正常支气管上皮原代细胞体外共培养安全验证，再锚定经充分 Flu/Cy 清淋（30/300 mg/m² × 3 天）支持的经验低起点（2×10^7 CAR+ 活细胞，半对数爬坡至 6×10^7 / 1.5×10^8 / 3×10^8），全面嵌入 ≥28 天逐例错峰、前 14 天强制住院与床旁托珠单抗/地塞米松 ASTCT 急救、双平台 CK（qPCR + 流式）与 15 年 LTFU 随访，顺利通过 FDA CBER Pre-IND 审查。",
+    "executiveSummaryZh": "本案优先评价正常肺组织表达的不确定性并采用逐例复核。清淋、肿瘤负荷及产品差异均可能影响扩增。按总细胞数比较的示例不能确定患者剂量，也不能由外周拷贝数直接预测神经毒性。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：补齐人正常组织原代细胞共培养验证，确立经验低起点与半对数爬坡",
-        "detailZh": "针对 GTEx 支气管上皮微量 mRNA 信号，在递交 IND 前完成 CTX-102 与人原代气道上皮细胞、心肌细胞及血管内皮细胞的体外共培养（检测 IFN-γ 释放与靶细胞杀伤）排除低水平脱靶识别；以同类首创新靶点经验设定 2×10^7 CAR+ 活细胞起步，经 3+3/BOIN 半对数递增（2×10^7 → 6×10^7 → 1.5×10^8 → 3×10^8）。",
+        "stepTitle": "第一步 · 审查组织风险",
+        "detailZh": "结合正常组织表达、靶点特异性与分析灵敏度解释动物及体外证据。阴性结果并不排除患者肺组织损伤。",
         "deliverable": "Pre-IND Human Off-Tumor Safety Co-Culture Report & Empirical Dose Escalation Justification"
       },
       {
-        "stepTitle": "第二步：锁定标准化 Flu/Cy 清淋强度、强制 ≥28 天逐例错峰与床旁 ASTCT 急救协议",
-        "detailZh": "从 Cohort 1 起即保留标准化 Flu/Cy 清淋（氟达拉滨 30 mg/m² + 环磷酰胺 300 mg/m² × 3 天）确保真实体内扩增可读出；Cohort 1 及每个新递增剂量的前 2 例患者之间强制错峰 ≥28 天（覆盖完整 CRS/ICANS 与延迟肺毒窗口），输注后强制住院 ≥10–14 天、每例患者床旁预留至少 2 剂托珠单抗并明确早期 Grade 2 CRS（或高危患者 Grade 1 持续发热）即启动干预。",
+        "stepTitle": "第二步 · 明确阶段性复核条件",
+        "detailZh": "对不同清淋和负荷条件分层，逐例复核临床事件。按 ASTCT 分级记录 CRS 和 ICANS，处置依据另行审查。",
         "deliverable": "CTX-102-101 FIH Protocol: Lymphodepletion, 28-Day Staggering & ASTCT CRS/ICANS Rescue Manual"
       },
       {
-        "stepTitle": "第三步：部署双平台细胞动力学（CK）、CMC 载体安全放行与 15 年 LTFU 体系",
-        "detailZh": "在 Day 1, 3, 5, 7, 10, 14, 21, 28 及第 2/3/6/12 个月同步采集外周血 qPCR/ddPCR（载体拷贝/µg DNA）与多色流式（CAR+ CD4/CD8 亚群与记忆表型）及血清细胞因子谱（IL-6, IFN-γ, TNF-α, Ferritin, CRP）；CMC 严格锁死载体拷贝数 VCN <5 copies/cell、复制型慢病毒（RCL）阴性，并按 FDA CBER 2024 指南衔接 15 年长期随访（监控继发 T 细胞恶性肿瘤风险）。",
+        "stepTitle": "第三步 · 区分测量平台",
+        "detailZh": "对比拷贝数与流式活细胞数，记录分母、检测限及时间窗。长期监测方案应考虑载体类型、持续性和迟发事件。",
         "deliverable": "Dual-Platform Cellular Kinetics Bioanalytical Plan & CBER 15-Year LTFU Protocol"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA CBER OTP 在 2024 年 1 月发布《CAR-T 细胞产品开发考量终稿指南》后，审评重心高度透明：① 绝不采信缺乏物种交叉反应性的免疫缺陷鼠毒理作为人安全起始依据，必须正面提供体外人正常组织交叉反应与同类经验起点论证；② 对首创新靶点一律强硬要求队列内逐例 ≥28 天错峰（甚至建议在首例采用 10%/30%/60% 分次输注）；③ 高度关注自体制造失败率、VCN <5 放行上限、RCL 检测及 2023–2024 年新增的继发 T 细胞恶性肿瘤长期监控。提前把这几项写实写细，即可赢得 CBER 高效放行。",
+    "fdaNegotiationDynamicsZh": "Stein 等分析了特定 B 细胞急性淋巴细胞白血病研究中的 tisagenlecleucel。观察中未发现托珠单抗或激素对扩增速率的影响，不能一般化为对疗效或毒性无影响。错峰和随访需按产品论证。",
     "relatedPrecedentIds": [
       "P10-TISAGENLECLEUCEL",
       "P51-TGN1412-MABEL-FIH"
@@ -293,31 +292,31 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "说服肿瘤临床负责人接受 2×10^7 低经验起点与 28 天逐例错峰，放弃 1.5×10^8 齐步高开",
-        "whatToSayEn": "For a novel target with trace normal-lung RNA signal, NSG mice give us zero protection against human CRS or on-target off-tumor pneumonitis. Remember that under proper Flu/Cy lymphodepletion, even 2e7 CAR+ T cells can expand 1,000-fold in vivo — enough to reveal real pharmacology and safety without risking 3 simultaneous patient deaths. A clean 28-day stagger in Cohort 1 protects patients and prevents a 12-month CBER clinical hold.",
-        "whyItWorksZh": "用「活细胞体内千倍自扩增」打消低剂量绝对无效的顾虑，同时用「3 例同时出事直接团灭管线」的现实后果锁死 28 天错峰共识。",
-        "pitfallToAvoidZh": "不要把成熟的 CD19/BCMA 靶点经验直接套用到从未在人体检验过的全新肿瘤抗原上。"
+        "objectiveZh": "区分输入、扩增与安全风险",
+        "whatToSayEn": "We need to specify whether the dose is a total cell count or a weight-normalized count. Expansion and tissue injury may both vary across patients. Neither the mouse result nor a fixed observation period can rule out serious events.",
+        "whyItWorksZh": "先查数量的分母，再评估非临床证据。",
+        "pitfallToAvoidZh": "不能凭时间窗承诺消除风险。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
-        "objectiveZh": "反驳「取消清淋保安全」提议，并用细胞动力学数据对齐体外正常组织共培养补强实验",
-        "whatToSayEn": "Skipping Flu/Cy in Cohort 1 creates a false-negative safety readout because without homeostatic IL-7/IL-15 niches, CAR-T cells fail to expand — then adding Flu/Cy at 1.5e8 in Cohort 2 causes a sudden 50-fold Cmax spike! Instead, let's keep standardized Flu/Cy from Cohort 1 at an empirical low cell dose while completing human primary bronchial epithelial co-culture assays pre-IND.",
-        "whyItWorksZh": "用定量扩增机制一针见血拆穿无清淋试高剂量的假安全隐患，让毒理与免疫团队迅速站到同一阵线。",
-        "pitfallToAvoidZh": "不要企图通过加大 NSG 小鼠剂量或补做无交叉反应性的食蟹猴试验来替代人原代正常细胞体外安全验证。"
+        "objectiveZh": "识别清淋和剂量的混杂",
+        "whatToSayEn": "Changing lymphodepletion and cell count together makes the exposure comparison difficult to interpret. Negative animal findings cannot rule out effects in normal human tissues.",
+        "whyItWorksZh": "解释对照条件",
+        "pitfallToAvoidZh": "不可断言无清淋一定不扩增。"
       },
       {
         "group": "Bioanalytical",
-        "objectiveZh": "提前锁定 qPCR/ddPCR 与流式双平台 CK 检测及细胞因子快速床旁检测（IL-6/Ferritin/CRP）",
-        "whatToSayEn": "Because qPCR transgene copies/ug DNA and flow cytometry CAR+ cells/uL measure distinct aspects of expansion — and flow cytometry captures live CD4/CD8 phenotype while qPCR gives ultra-sensitive long-term persistence — FDA CBER expects both platforms validated in FIH, paired with real-time hospital CRP/ferritin and batched serum cytokine panels.",
-        "whyItWorksZh": "明确双平台互补分工，避免到 EOP1 才发现缺了功能活细胞流式数据或超敏 qPCR 长期持久追踪。",
-        "pitfallToAvoidZh": "切忌只测外周血细胞比例而漏测绝对计数（cells/µL），在清淋导致淋巴细胞极低时会严重高估相对百分比。"
+        "objectiveZh": "区分检测口径",
+        "whatToSayEn": "PCR measures copies per amount of DNA, while flow cytometry can measure viable cells per volume. We should document sampling times and the limits of each assay.",
+        "whyItWorksZh": "明确指标单位与平台差异",
+        "pitfallToAvoidZh": "两种检测的原始值不能直接相加。"
       }
     ],
     "workplaceTemplate": {
-      "title": "FDA CBER Pre-IND CAR-T First-in-Human Empirical Starting Dose, Lymphodepletion & Staggering Charter",
+      "title": "CTX-102 cellular kinetics review",
       "templateType": "CBER Pre-IND Protocol Justification & Safety Gate Summary",
-      "contentEn": "CTX-102 CBER PRE-IND FIH STRATEGY — NOVEL-TARGET AUTOLOGOUS CAR-T\n\n1. Nonclinical Limitation & Empirical Starting Dose Justification:\n   - Because scFv-TA102 does not cross-react with murine homologs and NSG xenografts lack human myeloid-driven CRS/ICANS pathways, rodent NOAEL/BSA scaling is scientifically inapplicable.\n   - Following negative human primary bronchial epithelial cell co-culture and human tissue cross-reactivity confirmation, Cohort 1 starts at an empirical low dose of 2.0 x 10^7 CAR+ viable T cells (1-log safety margin below mature CD19/BCMA clinical ranges), escalating via half-log BOIN cohorts: 2e7 -> 6e7 -> 1.5e8 -> 3e8 CAR+ T cells.\n\n2. Standardized Lymphodepletion (LD) From Cohort 1:\n   - Fludarabine 30 mg/m^2 + Cyclophosphamide 300 mg/m^2 IV daily x 3 days (Days -5 to -3) applied consistently across all cohorts to prevent non-linear expansion cliffs caused by adding LD mid-escalation.\n\n3. Mandatory Staggering & Bedside CRS/ICANS Mitigation:\n   - Patient-by-patient stagger >= 28 days between all subjects in Cohort 1 and between the first 2 subjects of every higher dose level (covering full CRS, ICANS, and delayed pulmonary/hematologic DLT window).\n   - Mandatory >=10–14 day inpatient hospitalization post-infusion; >=2 doses of tocilizumab reserved on-site per patient; standardized ASTCT 2019 grading and early Grade 2 CRS intervention.\n   - High-tumor-burden patients eligible for bridging debulking and/or 3-day split dosing (10% / 30% / 60% on Days 0, 1, 2).\n\n4. CMC Safety & LTFU: Lentiviral VCN <5 copies/transduced cell, RCL negative release, dual-platform CK (qPCR + flow cytometry), and mandatory 15-year CBER LTFU registry.",
-      "usageNotesZh": "直接用于首创靶点自体或通用型 CAR-T / TCR-T 的 FDA CBER Pre-IND Briefing Package，精准涵盖 2024 年 1 月终稿指南所有核心审评关切。"
+      "contentEn": "CTX-102 cellular kinetics review\n\nSpecify the number of viable CAR-positive cells as a total count per participant. Describe lymphodepletion, disease burden and assay performance. Distinguish the measured transgene signal from viable cell counts and assess the possibility of target expression in normal tissue. Report the clinical timing and grading of CRS and neurological events separately. The simulated exposure associations do not establish a causal effect of supportive treatment.",
+      "usageNotesZh": "此英文备忘供课堂讨论。按本案假设核对数字，列出需要补充的产品证据与不确定性，不能直接作为申报材料或临床操作方案。"
     }
   },
   "programDossier": {

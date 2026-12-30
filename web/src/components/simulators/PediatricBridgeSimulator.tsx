@@ -35,7 +35,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          ICH E11A 儿科暴露量匹配：绿色阴影带为成人 300 mg Q2W 的 5th–95th 稳态暴露目标窗
+          绿色区域为题设成人 300 mg Q2W 参考窗，范围取成人参考值的 55% 至 175%。各体重点权重相同。
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_PED))}
@@ -88,7 +88,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
               ) : (
                 <AlertTriangle className="h-4 w-4 text-rose-600" />
               )}
-              全区间体重匹配达标率：{res.pediatricMatchRatePct}%
+              {res.points.length} 个体重点的匹配率为 {res.pediatricMatchRatePct}%
             </div>
           </div>
         </div>
@@ -96,7 +96,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
             <KpiCard label="成人参考中位 Cavg" value={`${res.adultRefCavg_ugMl} µg/mL`} tone="indigo" sub="75 kg · 300 mg Q2W" />
-            <KpiCard label="成人 5th–95th 窗口" value={`${p5} – ${p95} µg/mL`} tone="slate" sub="儿科外推暴露护栏" />
+            <KpiCard label="成人参考窗（假设 P5–P95）" value={`${p5} – ${p95} µg/mL`} tone="slate" sub="题设范围，未拟合人群分布" />
             <KpiCard
               label="体重点匹配率"
               value={`${res.pediatricMatchRatePct}%`}

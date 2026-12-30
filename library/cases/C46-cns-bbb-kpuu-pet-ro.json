@@ -29,7 +29,7 @@
     "Phase 2 Dose Selection"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服 CNS 小分子项目 CNS-502 及 Phase 1 脑脊液 vs PET 成像预算冲突为综合美国神经精神药企经典转化医学教训构建的教学情景（Illustrative Composite Scenario）；Act 4 所引血脑屏障自由药物假说（Free Drug Hypothesis）、P-gp 外排导致 CSF 高估脑间质液（ISF）浓度的经典文献原理、ICH M12（2024）转运体指南及 FDA PopPK/MIDD 原则均为已验证科学事实。",
+  "scenarioDisclaimerZh": "本案例中的口服 CNS 小分子项目 CNS-502 及 Phase 1 脑脊液 vs PET 成像预算冲突为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "彻底破除 CNS 药物研发中最常见也最昂贵的认知误区：“腰穿脑脊液（CSF）浓度 = 脑实质游离药物浓度（Cu,brain）”。",
     "掌握 P-gp/BCRP 血脑屏障（BBB）主动外排与血-脑脊液屏障（BCSFB，脉络丛）转运体方向相反的生理机制，理解为何中等外排底物的 CSF/Cu,plasma 比值高达 0.85 而真实脑实质 Kp,uu,brain 却仅有 0.25。",
@@ -95,10 +95,10 @@
       {
         "id": "OPT_A",
         "label": "方案 A：在与 II 期伦理及中心筹备完全并行的 14 周窗口内，开展 12–16 例自适应 D-最优（峰/谷扫描）人体脑 PET 受体占有率研究，直接标定人类血浆游离 EC50,RO 后精准锁定覆盖 60%–85% 稳态 RO 靶窗的 II 期剂量",
-        "summaryZh": "以 250 万美元并行化精简人体 PET 成像实测人类真实血脑屏障穿透与脑内滞后动力学，摆脱 CSF 替代误差与猴/人外排种属差异，近乎零延误护航 4,500 万美元 II 期 PoC。",
+        "summaryZh": "以 250 万美元并行化精简人体 PET 成像测定人体受体占有率并结合游离血浆浓度估计表观 EC50 与滞后，摆脱 CSF 替代误差与猴/人外排种属差异，近乎零延误护航 4,500 万美元 II 期 PoC。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完美契合 FDA MIDD / ICH M15 靶点参与（Target Engagement）定量转化金标准，并同步为 ICH M12 下 P-gp 抑制剂 DDI 对脑内暴露影响评估奠定坚实基线。",
-        "scientificCritiqueZh": "直击“P-gp 在 BBB 与脉络丛极性相反导致 CSF 严重高估脑 ISF”的神经药理本质，直接实测人体表观 EC50,plasma,u 彻底消除转化盲区。",
+        "scientificCritiqueZh": "PET 可在人体估计脑内占有率及其与血浆游离浓度的关系。CSF 与脑间质暴露可能不同。需核查配体选择性、平衡假设和滞后，才能讨论跨物种外推。",
         "crossFunctionalImpactZh": "以 250 万美元并行投入为 4,500 万美元 II 期及整个 CNS 管线买下最高确定性科学保险。"
       },
       {
@@ -226,7 +226,7 @@
           "C_{u,\\text{plasma}}：血浆游离药物浓度；表观血浆半数占有浓度 \\text{EC}_{50,\\text{plasma,u}} = K_i / K_{p,\\text{uu,brain}}",
           "\\text{RO}(\\%)：经人体 PET 放射性配体结合势（BP_ND）降幅直接实测的脑内靶点占有率"
         ],
-        "interpretationZh": "当 P-gp 外排将 Kp,uu,brain 压至 0.25 时，达到相同脑内 RO 所需的血浆游离浓度是体外 Ki（或 CSF 估算值）的 4 倍；人体 PET 直接测出表观 EC50,plasma,u 即可彻底绕开种属外推误差。"
+        "interpretationZh": "在平衡且已知有效 Ki 的简化模型中，Ki=5 nM、Kp,uu=0.25 时，50% RO 所需血浆游离浓度为 20 nM。若误用 CSF 比值 0.80–0.85，估计为 5.9–6.25 nM，相差 3.2–3.4 倍。PET 估计 RO，不能直接测得 Kp,uu。只有引入可信的 Ki 等假设，才可从表观 EC50 反推分配比。"
       }
     ],
     "codeSnippets": [
@@ -374,7 +374,7 @@
             },
             {
               "id": "OPT_B",
-              "label": "在 Phase 2 中心筹备期内并行完成 14 例自适应人体脑 PET RO 研究，实测人类 EC50 与 Kp,uu,brain 后锁量",
+              "label": "在 Phase 2 中心筹备期内并行完成 14 例自适应人体脑 PET RO 研究，拟合表观 EC50 并在假设下反推 Kp,uu,brain 后选量",
               "verdict": "OPTIMAL",
               "rationaleZh": "用 250 万美元零关键路径延误的并行投入（与 Phase 2 IRB/中心启动同步）直接测出人类活体脑受体占有率，将 Phase 2 剂量错判风险降至最低。"
             },
@@ -408,7 +408,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "构建含人类脑微血管 P-gp 主动外排动力学的多室中枢 PBPK（CNS-PBPK）模型（以人体 PET 实测 Kp,uu,brain=0.28 锚定），量化临床游离浓度下常见 P-gp 抑制剂（伊曲康唑、奎尼丁、维拉帕米、环孢素）对 BBB 处 P-gp 的真实抑制率（[I]u / Ki,P-gp）及脑内峰值 RO 升幅。",
+          "questionAnsweredZh": "构建含人类脑微血管 P-gp 主动外排动力学的多室中枢 PBPK（CNS-PBPK）模型（以人体 PET 占有率与 Ki 推算的 Kp,uu,brain=0.28 锚定），量化临床游离浓度下常见 P-gp 抑制剂（伊曲康唑、奎尼丁、维拉帕米、环孢素）对 BBB 处 P-gp 的潜在抑制强度（[I]u / Ki,P-gp 是浓度比，简化竞争模型下抑制分数为 [I]u / (Ki,P-gp + [I]u)）及脑内峰值 RO 升幅。",
           "clinicalBurdenSavedZh": "以 CNS-PBPK 筛选出仅具有临床意义 BBB 抑制潜力的极少数强效抑制剂（如环孢素/高剂量奎尼丁），避免开展昂贵且高风险的 PET+抑制剂多臂临床 DDI 研究（必要时仅做 1 项 6–8 例 PET 探针验证）。",
           "residualRiskZh": "常见临床口服 P-gp 抑制剂在肠道浓度极高、但在体循环游离血浆浓度很低（多数 [I]u/Ki,P-gp <0.1），需严谨区分“肠道 P-gp 抑制（增高口服 F）”与“BBB P-gp 抑制（增高 Kp,uu,brain）”。"
         },
@@ -435,7 +435,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 Simcyp/PK-Sim CNS-PBPK 模型中以实测人体 PET Kp,uu,brain=0.28 标定脑毛细血管 P-gp CL_efflux；计算主要临床 P-gp 抑制剂体循环稳态游离峰浓度 [I]u,max 与体外 MDCK-MDR1 Ki 的比值；若最大可行临床抑制剂（如环孢素或奎尼丁）预测脑内 RO 突破 88%，则设计 6–8 例健康人 PET 探针 DDI 子队列实证定标。",
+        "quantitativeDesignSpecZh": "在 Simcyp/PK-Sim CNS-PBPK 模型中用依据 PET 占有率及 Ki 推算的 Kp,uu,brain=0.28 标定脑毛细血管 P-gp CL_efflux；计算主要临床 P-gp 抑制剂体循环稳态游离峰浓度 [I]u,max 与体外 MDCK-MDR1 Ki 的比值；若最大可行临床抑制剂（如环孢素或奎尼丁）预测脑内 RO 突破 88%，则设计 6–8 例健康人 PET 探针 DDI 子队列实证定标。",
         "crossFunctionalAlignmentZh": "DMPK、临床药理与神经科医学团队联合制定 Phase 2/3 分级禁用/慎用合并用药清单，并在 EOP2 会议中向 FDA 呈现基于 ITC 准则的 CNS-PBPK 论证。",
         "referenceAnchor": "ICH M12 Drug Interaction Studies (2024) & ITC White Paper on Clinical P-gp DDI at the BBB (Kalvass et al., CPT)"
       },
@@ -551,7 +551,7 @@
         "pillar": "PBPK",
         "decisionQuestionZh": "临床强效 P-gp 抑制剂是否会在外周血浆暴露变动不大的情况下阻断 BBB P-gp，引发脑内峰值 RO 越过 88% 毒性天花板？",
         "clinicalBurdenReducedZh": "精准筛查具有真实 BBB 抑制风险的极少数体循环高游离浓度抑制剂，免除针对弱/中效 P-gp 抑制剂的繁杂临床 PET DDI 研究。",
-        "dataInputsAndAssumptionsZh": "人体 PET 实测 Kp,uu,brain（0.28）反演标定的脑血管 P-gp CL_efflux + 抑制剂体循环稳态 [I]u/Ki,P-gp 参数。",
+        "dataInputsAndAssumptionsZh": "人体 PET 占有率与 Ki 推算的 Kp,uu,brain（0.28）反演标定的脑血管 P-gp CL_efflux + 抑制剂体循环稳态 [I]u/Ki,P-gp 参数。",
         "ichM15CredibilityRiskZh": "BBB 处局部内皮细胞内游离抑制剂浓度难以直接测量，对 [I]u/Ki >0.1 的边界抑制剂须预留 6–8 例人体 PET 探针验证兜底。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       },
@@ -578,7 +578,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Given that CNS-502 is a P-gp substrate (ER = 4.2) with a narrow upper tolerability boundary (peak RO <85%), justify your exclusion of dedicated clinical brain-penetration DDI studies with potent P-gp inhibitors and confirm how elderly patients on cardiovascular co-medications will be protected.",
         "reviewerConcernZh": "EMA 对中枢窄治疗窗小分子与中老年常用心血管药物（如维拉帕米、胺碘酮、地高辛）的转运体 DDI 审查极细，警惕纯血浆数据掩盖中枢过载。",
-        "rebuttalStrategyZh": "递交经人体 PET 实测 Kp,uu,brain 锚定的 CNS-PBPK 报告，量化显示常用心血管药在临床血浆游离浓度下的 BBB [I]u/Ki,P-gp 均 <0.05（脑内 RO 增幅 <2%）；仅强效 CYP3A4/P-gp 双重抑制剂（伊曲康唑、环孢素）具潜在显著暴露叠加，已在临床血浆 DDI 中验证并在拟定 SmPC 中明确规避/减量。",
+        "rebuttalStrategyZh": "递交经人体 PET 占有率与 Ki 推算的 Kp,uu,brain 锚定的 CNS-PBPK 报告，量化显示常用心血管药在临床血浆游离浓度下的 BBB [I]u/Ki,P-gp 均 <0.05（脑内 RO 增幅 <2%）；仅强效 CYP3A4/P-gp 双重抑制剂（伊曲康唑、环孢素）具潜在显著暴露叠加，已在临床血浆 DDI 中验证并在拟定 SmPC 中明确规避/减量。",
         "fallbackPlanZh": "同意针对伊曲康唑或环孢素等强效双重抑制剂直接采取 SmPC 禁止合用条款，免除开展高风险人体中枢过载 DDI 试验。"
       },
       {
@@ -597,7 +597,7 @@
       "designSummaryZh": "开放标签、单剂量、自适应剂量探索人体 [11C]-PET 神经影像研究：每例健康受试者接受 1 次基线 PET 扫描及单次口服 CNS-502 后 2 次动态 PET 扫描（分别瞄准 Tmax 附近 ~3 h 与谷值 24 h），利用贝叶斯 D-最优设计每完成 3–4 例即动态更新下一队列口服剂量。",
       "cohortsAndSampleSizeZh": "总计 N=14 例健康成人男性/女性（18–55 岁，每档 3–4 例，预计覆盖 15 mg、40 mg、75 mg 及 1 档自适应微调剂量，另设 2 例备用替补），在 30%–88% 宽 RO 区间实现 EC50,u 估计精度 RSE <15%。",
       "pkSamplingAndBioanalysisZh": "每次 PET 扫描全程同步采集动脉化静脉血测定总血浆浓度（LC-MS/MS，LLOQ 0.1 ng/mL）与个体实测血浆蛋白结合游离分数（fu，平衡透析法），同时在其中 4 例受试者中留取探索性腰穿 CSF 样本以实证验证人类 CSF vs 脑实质外排比。",
-      "goNoGoCriteriaZh": "Go 标准：（1）清晰拟合单调血浆游离浓度–脑 RO 曲线且无严重不可逆结合滞后；（2）存在安全耐受剂量区间（对应 ER/IR 方案）能使稳态 24 h 谷值 RO ≥60% 且峰值 RO ≤85%；若实测人类 Kp,uu,brain <0.08 导致达标剂量超出临床安全上限，则果断触发 No-Go 止损免烧 4,500 万美元 Phase 2。",
+      "goNoGoCriteriaZh": "Go 标准：（1）清晰拟合单调血浆游离浓度–脑 RO 曲线且无严重不可逆结合滞后；（2）存在安全耐受剂量区间（对应 ER/IR 方案）能使稳态 24 h 谷值 RO ≥60% 且峰值 RO ≤85%；若模型估计人类 Kp,uu,brain <0.08 导致达标剂量超出临床安全上限，则果断触发 No-Go 止损免烧 4,500 万美元 Phase 2。",
       "timelineAndCostImpactZh": "执行周期仅 4 个月（依托已验证的 [11C]-PET 配体与专业神经影像中心），总预算约 250 万美元；与 Phase 2 筹备完全并行零延误，却为 4,500 万美元 PoC 试验扫除最大失败根源。"
     }
   }

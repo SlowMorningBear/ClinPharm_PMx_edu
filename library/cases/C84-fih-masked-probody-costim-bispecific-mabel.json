@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "新一代肿瘤微环境激活掩蔽双抗（Probody / Co-stim CD28）FIH 起始剂量：MABEL 边界、外周蛋白酶脱掩蔽泄漏与 CRS 安全窗",
   "titleEn": "Next-Gen Tumor-Activated Masked Bispecifics (Probody / Co-Stim CD28) FIH Starting Dose: MABEL Boundary, Peripheral Protease Unmasking Leakage & CRS Safety Window",
-  "subtitleZh": "肿瘤蛋白酶激活掩蔽双抗 PRO-844（TAA×CD28/CD3 免疫激动，掩蔽倍数 100×）冲刺 IND：研发团队宣称「掩蔽后食蟹猴 HNSTD 高达 3 mg/kg，FIH 凭啥不能直接从 3 mg 起步？」，却忽视了人血清外周存在 3–5% 自发脱掩蔽泄漏以及 CD28 共刺激潜在 TGN1412 级细胞因子风暴放大风险！定量药理如何把「掩蔽泄漏 + 脱掩蔽 MABEL + 阶梯给药（SUD）」写成防住 FDA Clinical Hold 的铁律？",
+  "subtitleZh": "以未掩蔽活性分子的体外效应为参照，分开估计残余活性与外周解掩蔽，评估泄漏不确定性及双态监测。用 3 L、155 kDa 与 0.02 nM 计算，未掩蔽当量为 9.3 µg。按上述混合假设除以 0.0595 得 156.3 µg，未考虑时变解掩蔽和信号放大。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -28,11 +28,11 @@
     "TGN1412 Lesson"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的肿瘤微环境蛋白酶激活掩蔽双抗 PRO-844 Pre-IND FIH 起始剂量定标情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA CD3 双抗 FIH 剂量分析（Saber et al., Regul Toxicol Pharmacol 2017, PMID 28887049）、Probody 首次人体临床研究（Naing et al., J Immunother Cancer 2021, PMID 34301809）、TGN1412 CD28 细胞因子风暴里程碑（Suntharalingam et al., NEJM 2006, PMID 16908486）及 CD28 共刺激免疫疗法综述（Lotze/Skokos, Nat Rev Immunol 2024, PMID 39054343）均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板 V1 为 3.2 L，先计算未掩蔽当量。泄漏比例在课件公式中另算，不能将面板读数当作掩蔽增益。",
   "learningObjectivesZh": [
-    "深刻剖析「掩蔽双抗（Probody / Conditionally Active BsAb）」FIH 定标最危险的认知误区：绝不能用完整掩蔽态的 100× 体外亲和力衰减或健康食蟹猴高 HNSTD 去线性推算人体起始剂量，必须把外周血 2–5% 蛋白酶非特异性脱掩蔽泄漏纳入最坏情形 MABEL 计算。",
-    "量化掌握 CD3 / CD28 免疫突触三聚体钟形曲线（Hook Effect）及 TGN1412 共刺激激动风险边界：在体液/PBMC 体外细胞因子释放与 T 细胞激活测定中，必须以「完整态残留活性 + 泄漏脱掩蔽态高活性」的叠加 MABEL（EC10–EC20）作为起始安全锚点。",
-    "熟练规划支持掩蔽双抗安全爬坡的全套临床药理护栏：双分析物检测（完整掩蔽前药 vs 激活脱掩蔽活性体）、首例哨兵住院监护、IL-6/IFN-γ 实时药效监测及预先写入方案的阶梯给药（Step-Up Dosing, SUD）与皮下缓释转换触发门控。"
+    "用不同外周泄漏比例重算等效活性，标明固定混合假设的适用时段。",
+    "分别核查完整与活性分子的检测、采后稳定性和细胞功能信号。",
+    "在进入下一队列前复核患者间差异、迟发反应和监测能力。是否采用阶梯给药须另行论证。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 4:50 PM EST • Pre-IND Risk Review",
     "urgencyTag": "Clinical Hold Prevention",
     "bodyEn": "Team,\n\nWe are 4 weeks from submitting the Pre-IND briefing book for PRO-844, our 155 kDa protease-activatable masked IgG-like bispecific (masked TAA arm + conditional CD28/CD3 T-cell activation; 100-fold affinity masking in vitro; activated by tumor-enriched MMP-9/uPA proteases; planned single-agent & anti-PD-1 combo).\n\nAn acute scientific dispute just erupted over the FIH starting dose:\n1. Discovery Engineering argues: 'Our mask works! GLP Cynomolgus HNSTD is 3.0 mg/kg IV (1/6 HNSTD = 10 mg flat dose), and intact masked EC20 is 2.0 nM (~930 ug). Why waste 6 cohorts at microgram doses? Let's start FIH at 3,000 ug (3 mg) IV flat dose!'\n2. Translational Bioanalytics & Safety just revealed two red flags:\n   - Ex vivo incubation in plasma from metastatic solid-tumor patients shows 2%–5% systemic peripheral unmasking leakage (higher in patients with necrotic inflammation/elevated circulating proteases).\n   - Once unmasked, active PRO-844 triggers human PBMC cytokine release (IL-6/IFN-gamma) and T-cell activation with a potent MABEL EC10 of 0.02 nM (~9 ug active species in V1 = 3.0 L) — and CD28 co-stimulation carries classic TGN1412-class superagonist CRS amplification risk when combined with endogenous TCR/PD-1 signaling!\n   - At 3,000 ug intact dose, even 3%–5% peripheral unmasking generates 90–150 ug of circulating active species (~0.20–0.32 nM = 10x to 16x above unmasked MABEL EC10!).\n\nHow do we quantitatively resolve the FIH starting dose, bioanalytical assay strategy, and CRS mitigation architecture before FDA sees this?",
-    "walkthroughZh": "新一代肿瘤微环境激活掩蔽双抗 PRO-844（100 倍掩蔽倍数）在 Pre-IND 前夜爆发激烈路线冲突！蛋白工程团队迷信「掩蔽态食蟹猴 HNSTD 高达 3 mg/kg」，执意按 3 mg（3,000 µg）直接起步以跳过漫长微克爬坡；但转化团队刚测出晚期炎症肿瘤患者外周血存在 2–5% 非特异性蛋白酶脱掩蔽泄漏，而脱掩蔽活性体的人 PBMC 细胞因子 MABEL EC10 仅 0.02 nM（相当于仅 9 µg 活性体！）——若真按 3 mg 给药，光 5% 外周泄漏就能瞬间释出 150 µg 高活双抗，叠加 CD28 共刺激（TGN1412 历史阴影）极易引爆致命细胞因子风暴与 FDA Clinical Hold！定量药理必须建立「脱掩蔽泄漏校正 MABEL + 双态检测 + 阶梯给药（SUD）」的铁壁方案。",
+    "walkthroughZh": "读信时先核对以下问题。用不同外周泄漏比例重算等效活性，标明固定混合假设的适用时段。分别核查完整与活性分子的检测、采后稳定性和细胞功能信号。",
     "assetProfile": [
       {
         "label": "Asset & Construct",
@@ -128,18 +128,18 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：建立「外周脱掩蔽泄漏校正 MABEL 模型」（1% 完整残留 + 5% 外周泄漏 = 6% 裸药效力，有效掩蔽增益 16×）定锚 150 µg IV 平剂量起步，同步部署双态生物分析、首例 48h 哨兵住院及预设阶梯给药（SUD）切换门控",
-        "summaryZh": "用严密机制数学统一安全与效率的高阶方案：① 精确量化「有效等效活性分数 f_eff = (1/掩蔽倍数) + f_leak = 0.01 + 0.05 = 0.06」，既驳倒盲目照搬 100× 的 3 mg 冒险方案，又证明可合法合规地较裸双抗（9 µg）高出 16 倍从 150 µg 起步，直接省掉 4 个微克空转队列！② 在最坏 5% 泄漏情景下，150 µg 仅产生 ≤7.5 µg 活性体加上完整态残留，稳稳压在人 PBMC MABEL EC10（0.02 nM）安全红线以内；③ 配套双态生物分析、哨兵住院与 IL-6 驱动的 SUD 阶梯给药预案，从容应对 CD28 共刺激 CRS 风险。",
+        "label": "方案 D：以未掩蔽活性分子的体外效应为参照，分开估计残余活性与外周解掩蔽，评估泄漏不确定性及双态监测",
+        "summaryZh": "用 3 L、155 kDa 与 0.02 nM 计算，未掩蔽当量为 9.3 µg。按上述混合假设除以 0.0595 得 156.3 µg，未考虑时变解掩蔽和信号放大。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA Saber（2017）CD3 双抗分析、FDA 2021 双抗最终指南、EMA 2017 高风险 FIH 指南与 TGN1412 历史教训，以可审计的泄漏校正 MABEL 赢得 FDA 高度信任并一次通关。",
-        "scientificCritiqueZh": "一语道破掩蔽分子的「有效掩蔽上限瓶颈（即使掩蔽 1000×，只要外周泄漏 5%，最大有效安全增益也不超过 20×！）」这一核心第一性原理。",
-        "crossFunctionalImpactZh": "比裸双抗高 16 倍的体面起点（省去 4 个队列）令蛋白工程与临床团队信服，双态检测与 SUD 预案让法规与安全团队高枕无忧。"
+        "regulatoryRiskZh": "CD3 双抗研究或已发表的掩蔽 PD-L1 抗体病例均不能证明 CD28 共刺激分子的安全阈值。须分别核查受体、组织蛋白酶和患者差异。",
+        "scientificCritiqueZh": "假设泄漏组分恢复全部效力，完整组分保留 1%。泄漏 5% 时有效比例为 0.05+0.95×0.01=0.0595。",
+        "crossFunctionalImpactZh": "在进入下一队列前复核患者间差异、迟发反应和监测能力。是否采用阶梯给药须另行论证。"
       }
     ]
   },
   "act3Quantitative": {
     "simulatorType": "tce_mabel_sud",
-    "simulatorTitleZh": "免疫激动双抗 MABEL vs NOAEL、三聚体钩状效应与阶梯给药（SUD）IL-6 削峰引擎",
+    "simulatorTitleZh": "未掩蔽药理量与阶梯给药情景",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 模型是否区分两种分子形态？",
@@ -214,37 +214,33 @@
     ],
     "formulas": [
       {
-        "title": "掩蔽双抗「外周脱掩蔽泄漏校正」有效 MABEL 起始剂量方程",
-        "latex": "f_{\\text{eff}} = \\frac{1}{M_{\\text{mask}}} + f_{\\text{leak}}, \\qquad \\text{Dose}_{\\text{MABEL,masked}} = \\frac{C_{\\text{MABEL,unmasked}} \\cdot V_1 \\cdot \\text{MW}}{f_{\\text{eff}} \\cdot F}",
+        "title": "按完整和解掩蔽组分的比例加权",
+        "latex": "f_{eff}=f_{leak}+(1-f_{leak})/M,\\quad D_{\\mu g}=C_{nM}V_L MW_{kDa}/(F f_{eff})",
         "variablesZh": [
-          "M_{\\text{mask}}：完整掩蔽前药相对于脱掩蔽活性体的体外亲和力/效力衰减倍数（本案 M_{\\text{mask}} = 100）",
-          "f_{\\text{leak}}：晚期肿瘤患者外周循环蛋白酶导致的最坏情景非特异性脱掩蔽比例（本案 f_{\\text{leak}} = 0.05）",
-          "f_{\\text{eff}}：有效等效裸药活性分数（本案 0.01 + 0.05 = 0.06，等效最大安全增益仅 16.7× 而非 100×！），C_{\\text{MABEL,unmasked}} = 0.02\\text{ nM},\\; V_1 = 3.0\\text{ L}"
+          "M 是掩蔽后效力降低倍数。假设两种状态暴露时间相同并可按浓度加和。"
         ],
-        "interpretationZh": "该第一性原理公式清晰证明：掩蔽双抗的外周安全上限受「外周泄漏比例 f_leak」硬性封顶——在 5% 泄漏下，即使工程掩蔽倍数做到 1000×，FIH 安全起始增益也绝不能超过 20×。"
+        "interpretationZh": "泄漏部分不能再计作完整分子。有效比例在零泄漏时为 1/M，完全泄漏时为 1。"
       },
       {
         "title": "肿瘤微环境蛋白酶活化前药-活性体串联 PK 与免疫突触三聚体形成方程",
         "latex": "\\frac{dA_{\\text{pro}}}{dt} = -(k_{\\text{el,pro}} + k_{\\text{cleave,periph}})A_{\\text{pro}}, \\qquad [\\text{Trimer}]_{\\text{peak}} \\propto \\frac{C_{\\text{act}}}{\\left(1 + \\frac{C_{\\text{act}}}{K_{d,\\text{TAA}}}\\right)\\left(1 + \\frac{C_{\\text{act}}}{K_{d,\\text{T}}}\\right)}, \\qquad C_{\\text{opt}} = \\sqrt{K_{d,\\text{TAA}} \\cdot K_{d,\\text{T}}}",
         "variablesZh": [
-          "A_{\\text{pro}},\\; k_{\\text{cleave,periph}}：外周循环完整掩蔽前药量及外周非特异性蛋白酶裂解速率",
-          "C_{\\text{act}}：循环或肿瘤间质中激活脱掩蔽活性双抗浓度；直接驱动 T 细胞-肿瘤细胞三聚体免疫突触",
-          "C_{\\text{opt}} = \\sqrt{K_{d,\\text{TAA}} K_{d,\\text{T}}}：三聚体形成达到钟形峰值的最优浓度；超过后发生单价饱和钩状效应（Hook Effect）"
+          "Kd 与活性药物浓度单位相同。峰值位置来自两个饱和项相乘的简化函数。"
         ],
-        "interpretationZh": "控制首剂外周脱掩蔽浓度远低于 C_opt 与 MABEL EC10，而在蛋白酶高度富集的肿瘤微环境中精准释放高浓度 C_act 形成高效突触，是新一代 Probody 与共刺激双抗拓宽治疗窗的定量核心。"
+        "interpretationZh": "该位置只对应所示函数的极大值，不能视为临床效应峰或 CRS 的阈值。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "掩蔽双抗泄漏校正 MABEL 起始剂量与外周泄漏敏感性边界核算脚本",
-        "code": "# PRO-844 Masked Bispecific (Probody / Co-Stim CD28) Leakage-Adjusted MABEL Calculator\nMW_kDa <- 155             # IgG-like masked bispecific molecular weight\nV1_L   <- 3.0             # Human central plasma volume (L)\nMABEL_EC10_nM <- 0.02     # Unmasked active species human PBMC cytokine EC10 (nM)\nM_mask <- 100             # In vitro masking fold-attenuation\n\n# Unmasked bare bispecific MABEL dose (ug)\n# 1 nM * 155 kDa = 155 ng/mL = 155 ug/L\ndose_unmasked_ug <- MABEL_EC10_nM * MW_kDa * V1_L\n\n# Evaluate effective masked starting dose across peripheral leakage scenarios (0% to 10%)\nleak_grid <- c(0.00, 0.01, 0.02, 0.05, 0.10)\nres <- data.frame(\n  Peripheral_Leak_Pct = leak_grid * 100,\n  Effective_Activity_Frac = round((1 / M_mask) + leak_grid, 4),\n  Effective_Mask_Gain_Fold = round(1 / ((1 / M_mask) + leak_grid), 1),\n  Safe_MABEL_Start_ug = round(dose_unmasked_ug / ((1 / M_mask) + leak_grid), 1),\n  Active_Equiv_at_3000ug_nM = round((3000 * ((1 / M_mask) + leak_grid)) / (MW_kDa * V1_L), 3)\n)\ncat(sprintf('Bare Unmasked MABEL Dose = %.1f ug (at EC10 = %.2f nM)\\n', dose_unmasked_ug, MABEL_EC10_nM))\nprint(res)",
-        "purposeZh": "向 Pre-IND 委员会与 FDA 直观展示不同外周脱掩蔽泄漏比例（0%–10%）下的真实安全起始剂量上限，并暴露 3,000 µg 方案超 MABEL EC10 高达 10–16 倍的致命风险。"
+        "code": "# PRO-844 Masked Bispecific (Probody / Co-Stim CD28) Leakage-Adjusted MABEL Calculator\nMW_kDa <- 155             # IgG-like masked bispecific molecular weight\nV1_L   <- 3.0             # Human central plasma volume (L)\nMABEL_EC10_nM <- 0.02     # Unmasked active species human PBMC cytokine EC10 (nM)\nM_mask <- 100             # In vitro masking fold-attenuation\n\n# Unmasked bare bispecific MABEL dose (ug)\n# 1 nM * 155 kDa = 155 ng/mL = 155 ug/L\ndose_unmasked_ug <- MABEL_EC10_nM * MW_kDa * V1_L\n\n# Evaluate effective masked starting dose across peripheral leakage scenarios (0% to 10%)\nleak_grid <- c(0.00, 0.01, 0.02, 0.05, 0.10)\nres <- data.frame(\n  Peripheral_Leak_Pct = leak_grid * 100,\n  Effective_Activity_Frac = round((1 - leak_grid) / M_mask + leak_grid, 4),\n  Effective_Mask_Gain_Fold = round(1 / ((1 - leak_grid) / M_mask + leak_grid), 1),\n  Masked_equivalent_ug = round(dose_unmasked_ug / ((1 - leak_grid) / M_mask + leak_grid), 1),\n  Active_Equiv_at_3000ug_nM = round((3000 * ((1 - leak_grid) / M_mask + leak_grid)) / (MW_kDa * V1_L), 3)\n)\ncat(sprintf('Bare Unmasked MABEL Dose = %.1f ug (at EC10 = %.2f nM)\\n', dose_unmasked_ug, MABEL_EC10_nM))\nprint(res)",
+        "purposeZh": "面板 V1 为 3.2 L，先计算未掩蔽当量。泄漏比例在课件公式中另算，不能将面板读数当作掩蔽增益。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "PRO-844 掩蔽双抗 Probody 外周解掩蔽泄漏窗 MABEL 核算",
-      "targetHintZh": "考虑外周微量解掩蔽泄漏，基于人 PBMC 极敏 MABEL (0.02 nM) 核算安全起始剂量。",
+      "labelZh": "PRO-844 · 未掩蔽药理量与阶梯给药情景",
+      "targetHintZh": "面板 V1 为 3.2 L，先计算未掩蔽当量。泄漏比例在课件公式中另算，不能将面板读数当作掩蔽增益。",
       "params": {
         "tab": "mabel",
         "mabelConc_nM": 0.02,
@@ -260,25 +256,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "PRO-844 团队依托「外周脱掩蔽泄漏校正 MABEL 方程」精准锁定 150 µg IV 平剂量起步（较裸双抗提升 16 倍安全跳过 4 个超微克队列，同时在 5% 最坏泄漏下严格压在 0.02 nM 细胞因子 EC10 内），同步落地完整/脱掩蔽双态生物分析、首例 48 小时哨兵住院监护与预设 IL-6 触发阶梯给药（SUD）切换机制，顺利获 FDA 30 天零暂停放行并在后续人体中实证稳态外周脱掩蔽率仅 2.3%，成功验证掩蔽平台拓宽 CRS 窗口的转化假设。",
+    "executiveSummaryZh": "假设泄漏组分恢复全部效力，完整组分保留 1%。泄漏 5% 时有效比例为 0.05+0.95×0.01=0.0595。用 3 L、155 kDa 与 0.02 nM 计算，未掩蔽当量为 9.3 µg。按上述混合假设除以 0.0595 得 156.3 µg，未考虑时变解掩蔽和信号放大。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：确立泄漏校正 MABEL（150 µg）并提交完整免疫毒理敏感性矩阵",
-        "detailZh": "联合免疫毒理与蛋白工程展示 0%–10% 外周泄漏敏感性表，证实在 5% 最坏泄漏下 150 µg 既无损平台 16× 起点优势又彻底封堵 3 mg 引发的 Clinical Hold 危机，并补充全血与高密度 PBMC（模仿 TGN1412 预孵育）细胞因子释放测定。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "用不同外周泄漏比例重算等效活性，标明固定混合假设的适用时段。",
         "deliverable": "Pre-IND Leakage-Adjusted MABEL & Human PBMC Cytokine Assay Package"
       },
       {
-        "stepTitle": "第二步：开发双态生物分析方法并固化首队列哨兵住院监护",
-        "detailZh": "按 ICH M10 验证两套正交检测（总/完整掩蔽前药 LBA + 抗脱掩蔽表位特异 LC-MS/LBA 活性体测定），在方案中强制规定每队列首例 48 小时住院监护、与次例间隔 ≥72 小时，并实时检测 2/6/24/48h IL-6、IFN-γ、TNF-α 动力学。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "分别核查完整与活性分子的检测、采后稳定性和细胞功能信号。",
         "deliverable": "Dual-Analyte Intact/Unmasked Assay Plan & Sentinel CRS Monitoring SOP"
       },
       {
-        "stepTitle": "第三步：在方案中预置阶梯给药（SUD）与皮下给药（SC）无缝切换触发器",
-        "detailZh": "预先在方案写明：一旦高剂量爬坡中出现任一 ≥2 级 CRS 或外周 IL-6 峰值越过 500 pg/mL 预警线，无需大幅修订方案即可立即激活两步 SUD（Step 1 -> Step 2 -> Target）或皮下缓释队列（削峰 Cmax），并在联用抗 PD-1 时强制回退 1–2 个剂量级独立验证。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "在进入下一队列前复核患者间差异、迟发反应和监测能力。是否采用阶梯给药须另行论证。",
         "deliverable": "Protocol Pre-Specified SUD Trigger & PD-1 Combo Safety Lead-In Rules"
       }
     ],
-    "fdaNegotiationDynamicsZh": "经历过 TGN1412（CD28）及多起 CD3/CD28 双抗早期严重 CRS 事件后，FDA OCE 与 CBER/CDER 药理毒理审评员（如 Saber 团队）对「掩蔽双抗」的审评逻辑极其敏锐：审评员欢迎掩蔽技术带来更高的合理起始剂量，但必问三大灵魂问题——① 晚期肿瘤患者外周脱掩蔽泄漏率及最坏情形下的活性体浓度；② 是否完成高灵敏人源全血/预孵育 PBMC（RESTORE）细胞因子测定防 CD28 超激动；③ 是否具备临床双态检测与即时 SUD 降峰预案。三箭齐发方能 30 天稳健通关。",
+    "fdaNegotiationDynamicsZh": "CD3 双抗研究或已发表的掩蔽 PD-L1 抗体病例均不能证明 CD28 共刺激分子的安全阈值。须分别核查受体、组织蛋白酶和患者差异。",
     "relatedPrecedentIds": [
       "P51-TGN1412-MABEL-FIH",
       "P02-TARLATAMAB",
@@ -317,7 +313,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND Masked Bispecific (Probody / CD28) Leakage-Adjusted MABEL & CRS Safety Charter",
       "templateType": "Pre-IND MABEL & Immunotoxicology Memo",
-      "contentEn": "MEMORANDUM — PRO-844 FIH STARTING DOSE & CRS RISK MITIGATION ARCHITECTURE\n\n1. Leakage-Adjusted MABEL Derivation:\n   - Unmasked Active Species Human PBMC Cytokine EC10 = 0.02 nM (9.3 ug in V1 = 3.0 L, MW = 155 kDa).\n   - Worst-Case Effective Peripheral Activity Fraction: f_eff = (1 / 100 intact mask) + 0.05 (ex vivo cancer patient plasma cleavage) = 0.06 (16.7x net masking window).\n   - Proposed FIH Starting Dose: 150 ug IV flat dose (worst-case active equivalent <= 9.0 ug = 0.019 nM <= MABEL EC10; 16x higher than unmasked TCE baseline).\n2. Dual-State Bioanalysis & Anti-Cleavage Collection:\n   - Validated Intact Masked PRO-844 assay + Unmasked Active-Species specific assay (collection tubes spiked with broad-spectrum protease inhibitor cocktail on ice).\n3. Sentinel & Pre-Specified CRS / SUD Escalation Guardrails:\n   - Mandatory 48h inpatient monitoring and >=72h sentinel spacing for Patient 1 in every new cohort.\n   - Real-time IL-6 / IFN-gamma profiling at 2, 6, 24, 48h.\n   - Automatic transition to 2-step Step-Up Dosing (SUD) upon first Grade >=2 CRS or IL-6 > 500 pg/mL; mandatory 2-level dose step-back when initiating anti-PD-1 combination arms.",
+      "contentEn": "PRO-844 · Activity of circulating species\n\nWith 5% fully active drug and a residual activity of 1% in the remaining 95%, the combined activity fraction is 5.95%. At 3 L the unmasked equivalent is 9.3 µg and the static mixture calculation gives 156.3 µg.\n\nTest the assumptions on relative activity, tissue distribution and time-dependent unmasking. This calculation alone cannot establish a safe starting dose.",
       "usageNotesZh": "直接用于掩蔽双抗/Probody 及 CD28 共刺激激动剂的 FDA Pre-IND 会议简报与 IND 安全性综述核心章节。"
     }
   },

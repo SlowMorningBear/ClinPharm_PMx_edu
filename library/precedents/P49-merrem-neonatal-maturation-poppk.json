@@ -8,31 +8,31 @@
   "modality": "Small Molecule",
   "therapeuticArea": "Infectious Disease",
   "indication": "Complicated intra-abdominal infections (cIAI) in pediatric patients <3 months of age (including preterm & term neonates)",
-  "approvedRegimen": "Stratified by GA & PNA: 20 mg/kg Q12H (GA<32w, PNA<14d), 20 mg/kg Q8H (GA<32w, PNA>=14d or GA>=32w, PNA<14d), 30 mg/kg Q8H (GA>=32w, PNA>=14d)",
+  "approvedRegimen": "Normal renal function, stratified by GA & PNA: 20 mg/kg Q12H (GA<32w, PNA<14d), 20 mg/kg Q8H (GA<32w, PNA>=14d or GA>=32w, PNA<14d), 30 mg/kg Q8H (GA>=32w, PNA>=14d)",
   "provenanceTag": "VERIFIED_FDA_PRECEDENT",
   "clinicalPharmacologyHighlightsZh": [
-    "美罗培南 70% 以上经肾脏原形清除，在 3 个月以下婴幼儿与早产新生儿体内清除率高度受肾小球滤过发育成熟度（PMA / 肌酐）与体重共同支配。",
-    "NIH/BPCA 儿科临床试验网络（Smith & Cohen-Wolkowiez 等，PMID 21829139 & 22955430）在 188 例低龄婴儿中借助稀疏采血与 PopPK 成熟度建模，精准制定出按胎龄（GA <32 周 vs ≥32 周）与生后日龄（PNA <14 天 vs ≥14 天）四分层的 USPI 推荐剂量表，确保 90%+ 患儿 %fT>MIC 达标同时避免过量中枢神经毒性。"
+    "Smith 等的研究入组 200 例婴儿，188 例提供了可分析的 780 个血浆浓度。按体重归一的清除率与血清肌酐和月经后龄（PMA）相关。",
+    "两项暴露指标需分开读。96% 的婴儿在给药间隔内至少 50% 的时间浓度超过 4 μg/mL，92% 的婴儿至少 75% 的时间浓度超过 2 μg/mL。它们与另一篇论文报告的治疗成功比例含义不同。"
   ],
-  "sponsorPositionZh": "基于 BPCA 稀疏采样新生儿 PopPK 模型定量刻画体重、PMA 与血清肌酐对清除率的协同成熟效应，向 FDA 申报覆盖早产儿与足月新生儿的精细分层标签方案。",
-  "fdaChallengeZh": "FDA 临床药理与儿科审评团队核查：四分层简化床旁给药表能否在极低出生体重早产儿与足月较成熟婴儿中同步维持 >75% 时间内游离浓度高于目标 MIC（2–4 mg/L），且不出现蓄积惊厥风险。",
-  "regulatoryResolutionZh": "2014 年 FDA 正式批准 Merrem IV 扩展至 3 个月以下婴幼儿及早产新生儿适应症，并将基于 PopPK 发育成熟度推导的 GA × PNA 精准四格给药表直接写入 USPI Section 2.2，成为现代新生儿 MIDD 标杆先例。",
-  "pmrOrLabelImpactZh": "证明针对经肾清除的新生儿药物，单靠固定 mg/kg 或单纯 WT^0.75 绝不可行——将连续 PMA/GA/PNA 成熟度 PopPK 转化为清晰可执行的临床分层剂量表，是拿下 FDA 新生儿适应症的金标准。",
+  "sponsorPositionZh": "研究比较了按胎龄与出生后日龄分层给药后的药物暴露。体重归一的个体清除率可随肾功能和发育情况在同一组内变化。",
+  "fdaChallengeZh": "审阅重点是区分浓度覆盖、临床结局和研究人群。两组浓度目标与时间比例不能交叉组合，肾功能异常时需另查证据。",
+  "regulatoryResolutionZh": "2014 年 12 月说明书第 2.3 节列出了未满 3 月龄、肾功能正常的复杂性腹腔内感染患儿按胎龄和出生后日龄分层的给药表。",
+  "pmrOrLabelImpactZh": "胎龄和出生后日龄便于分组。成熟度随发育连续改变，跨过分组界线不会使清除率突然跳变。",
   "keyQuantitativeFacts": [
     {
       "parameter": "极早产早期分层（GA <32w, PNA <14d）",
       "value": "20 mg/kg IV Q12H",
-      "context": "肾脏 GFR 成熟度极低，需延长间隔至 Q12H 防止蓄积"
+      "context": "见 2014 年版说明书第 2.3 节。"
     },
     {
-      "parameter": "足月较成熟分层（GA >=32w, PNA >=14d）",
+      "parameter": "胎龄至少 32 周且生后至少 14 日",
       "value": "30 mg/kg IV Q8H",
-      "context": "生后 2 周肾血流与 GFR 快速跃升，需提升至 90 mg/kg/day 以维持 %fT>MIC"
+      "context": "此组包含部分早产儿，不能一概称为足月儿。"
     },
     {
-      "parameter": "Rhodin 2009 肾脏成熟度基准",
-      "value": "TM50 = 47.7 wk PMA, Hill = 3.40",
-      "context": "量化解释 GA<32w 与 GA>=32w 之间 2–3 倍清除率鸿沟"
+      "parameter": "Smith 等婴儿 PK 模型的 PMA 指数",
+      "value": "1.46",
+      "context": "血清肌酐保持相同时，CL（L/h/kg）与 (PMA / 32.7 周)^1.46 成比例。"
     }
   ],
   "relatedGuidanceIds": [
@@ -42,12 +42,13 @@
   "citations": [
     {
       "id": "CIT-P49-1",
-      "title": "FDA Drugs@FDA Approval Package & Labeling: Merrem IV (meropenem for injection), NDA 050706",
-      "sourceType": "FDA_REVIEW",
+      "title": "FDA Prescribing Information for Merrem I.V. (meropenem), NDA 050706, supplement 035",
+      "sourceType": "USPI_LABEL",
       "publisher": "U.S. FDA",
       "year": 2014,
       "identifier": "NDA 050706",
-      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=050706"
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/050706s035lbl.pdf",
+      "note": "2014 年 12 月补充申请所附说明书，第 2.3 节及药代动力学表 2。2014 年为儿科扩展年份。"
     },
     {
       "id": "CIT-P49-2",

@@ -248,7 +248,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.maturationCurve}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="pma_wk" tick={{ fontSize: 10 }} unit="w" />
+                <XAxis type="number" domain={[26, 92]} dataKey="pma_wk" tick={{ fontSize: 10 }} unit="w" />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} unit="%" />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
@@ -330,12 +330,12 @@ export const VaccinePersistenceSimulator: React.FC = () => {
         <div className="space-y-3 lg:col-span-8">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">M6 防症状保护力</div>
+              <div className="text-[11px] font-medium text-slate-600">M6 防感染保护力</div>
               <div className="mt-1 font-mono text-lg font-bold text-pharma-700">{res.veSympMonth6Pct}%</div>
               <div className="text-[10px] text-slate-500">IC50 = 20.2% 康复值</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">M12 防症状保护力</div>
+              <div className="text-[11px] font-medium text-slate-600">M12 防感染保护力</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.veSympMonth12Pct}%</div>
               <div className="text-[10px] text-slate-500">突破感染风险窗口</div>
             </div>
@@ -345,15 +345,15 @@ export const VaccinePersistenceSimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">IC50 = 3.0% 康复值</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">VE≥50% 维持月数</div>
-              <div className="mt-1 font-mono text-lg font-bold text-indigo-700">{res.monthsAbove50PctSymp} / 25 月</div>
-              <div className="text-[10px] text-slate-500">24 个月观察期</div>
+              <div className="text-[11px] font-medium text-slate-600">VE≥50% 观测点数</div>
+              <div className="mt-1 font-mono text-lg font-bold text-indigo-700">{res.monthsAbove50PctSymp} / 25 点</div>
+              <div className="text-[10px] text-slate-500">第 0–24 月，每月一次</div>
             </div>
           </div>
 
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
-              24 个月保护力演变：防症状感染 (蓝) vs 防重症住院 (绿)
+              24 个月模型保护力（加强当月为加强后读数）
             </div>
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.series}>
@@ -362,8 +362,8 @@ export const VaccinePersistenceSimulator: React.FC = () => {
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} unit="%" />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <ReferenceLine y={50} stroke="#dc2626" strokeDasharray="3 3" label={{ value: 'FDA 50% VE 线', fontSize: 10, fill: '#dc2626' }} />
-                <Line type="monotone" dataKey="veSympPct" name="防症状保护力 VE%" stroke="#0284c7" strokeWidth={2.5} dot={false} />
+                <ReferenceLine y={50} stroke="#dc2626" strokeDasharray="3 3" label={{ value: '50% 演示线', fontSize: 10, fill: '#dc2626' }} />
+                <Line type="monotone" dataKey="veSympPct" name="防感染保护力 VE%" stroke="#0284c7" strokeWidth={2.5} dot={false} />
                 <Line type="monotone" dataKey="veSeverePct" name="防重症保护力 VE%" stroke="#059669" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
@@ -423,7 +423,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
                 : 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'
             }`}
           >
-            {charcoalBlock ? '✅ 已启用 Charcoal Block（屏蔽胃肠吸收）' : '⚠️ 未启用 Charcoal Block（混杂吞咽 GI PK）'}
+            {charcoalBlock ? '已启用 Charcoal Block（屏蔽胃肠吸收）' : '未启用 Charcoal Block（包含胃肠吸收）'}
           </button>
         </div>
 
@@ -437,9 +437,9 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">C/P = {res.cpRatio}；口咽吞咽 {res.swallowedPct}%</div>
             </div>
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
-              <div className="text-[11px] font-medium text-slate-600">真实肺部生物利用度</div>
+              <div className="text-[11px] font-medium text-slate-600">模型肺部吸收比例</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-800">{res.lungBioavailablePct}%</div>
-              <div className="text-[10px] text-slate-500">扣除 MCC 清除后</div>
+              <div className="text-[10px] text-slate-500">最终经肺吸收量 / 吸入剂量</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">血浆 Cmax / AUC24</div>
@@ -451,7 +451,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">吞咽 GI 混杂贡献</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.giContributionPct}%</div>
-              <div className="text-[10px] text-slate-500">未阻断时占总 AUC</div>
+              <div className="text-[10px] text-slate-500">未阻断时占 AUC₀–₂₄</div>
             </div>
           </div>
 

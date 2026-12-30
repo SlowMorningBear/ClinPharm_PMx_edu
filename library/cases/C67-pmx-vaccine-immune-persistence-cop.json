@@ -2,9 +2,9 @@
   "id": "C67",
   "order": 67,
   "wave": 12,
-  "titleZh": "疫苗体液免疫衰减（SLPC/LLPC）与保护相关性（CoP）建模：变异株逃逸与加强针时机免疫桥接",
+  "titleZh": "中和抗体与保护相关性：衰减模型和免疫桥接",
   "titleEn": "Vaccine Humoral Persistence (SLPC/LLPC) & Correlate of Protection (CoP) Modeling: Variant Escape & Booster Immunobridging",
-  "subtitleZh": "初免 6 个月后中和抗体快速腰斩、新变异株中和滴度再跌 3.5 倍——难道每次换株或推加强针都要重做 30,000 例双盲 III 期保护力终点试验吗？如何基于 Khoury 2021 Nature Medicine 与 Gilbert 2022 Science 的 CoP 逻辑曲线 + SLPC/LLPC 双指数衰减模型，向 FDA CBER 赢得免疫桥接批准并精准定标加强针时机？",
+  "subtitleZh": "区分抗体曲线、检测到感染的研究终点与重症保护。比较月度计数、加强情景和不同人群的可迁移性。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -29,11 +29,11 @@
     "FDA CBER"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的呼吸道病毒新一代疫苗 VAX-670 加强针时机与变异株免疫桥接申报为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Khoury et al. 2021 中和抗体保护相关性模型（Nature Medicine, PMID 34002089：防症状 IC50 = 20.2% 康复值、防重症 IC50 = 3.0% 康复值）、Gilbert et al. 2022 mRNA-1273 III 期免疫相关性分析（Science, PMID 34812653）及 FDA CBER 生物制品/疫苗监管先例（Comirnaty / Spikevax）均为已验证真实文献与官方监管记录。",
+  "scenarioDisclaimerZh": "本案例中的呼吸道病毒新一代疫苗 VAX-670 加强针时机与变异株免疫桥接申报为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握体液中和抗体「短寿浆母细胞（SLPC，t1/2 ≈ 30–60 天）+ 长寿骨髓浆细胞（LLPC，t1/2 ≈ 1–5 年）」双指数衰减动力学原理，理解为何仅用单指数外推会灾难性低估长期记忆保护。",
-    "精通 Khoury et al. (2021) 双阈值 Logistic 保护相关性（CoP）数学框架，定量解释「防症状感染（IC50 ≈ 20.2%）半年内显著衰退，而防重症住院（IC50 ≈ 3.0%）却高度持久」的核心免疫学分化规律。",
-    "学会联合生物统计与生物分析团队（国际标准单位 IU/mL 标化假病毒中和检测），向 FDA CBER 呈递基于几何均值滴度比（GMR）与血清反应率差（SRR）非劣效的免疫桥接（Immunobridging）数据包，替代耗时耗资的 3 万人终点 III 期！"
+    "明确参照血清、变异株与测量方法，分开评价不同临床终点，报告基线免疫和时间变化对预测的影响。",
+    "Khoury 等估计的 20.2% 和 3% 是相对康复者均值的群体中和水平，对应 50% 的可检出感染及重症保护，不能当作个体保护界值。",
+    "重症估计的 95% 区间为 0.7%–13%。原研究未验证本案加强时点、审批门槛或样本量，两种读数均是模型示意。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -78,7 +78,7 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Vaccine Clinical Development",
         "quoteEn": "Clinicians are confused: why did symptomatic protection drop from 90% to ~55% by Month 9 while severe hospitalization protection is still >90%? And if we boost at Month 12, will a single dose push memory B-cells high enough to last a full year?",
-        "subtextZh": "疫苗研发 VP 需要清晰可量化的免疫机制曲线向医学界、VRBPAC 咨询委员会和 CDC ACIP 解释防症状与防重症分化。",
+        "subtextZh": "疫苗研发 VP 需要清晰可量化的免疫机制曲线向医学界、VRBPAC 咨询委员会和 CDC ACIP 解释防感染与防重症分化。",
         "validConcernZh": "加强针频率太密（每 4 个月一针）公众依从性崩溃，太晚（24 个月）又会让高危老人重症防线失守。",
         "blindSpotZh": "误以为抗体是按单一指数线性跌到零的，低估了长寿浆细胞（LLPC）平台期和加强针二次记忆跃升（1.6× 峰值 + 更高 LLPC 占比）的持久红利。"
       },
@@ -120,12 +120,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：基于自有 III 期数据构建 SLPC/LLPC 双指数 + 双阈值 CoP 模型并完成 WHO 检测标化，以 N=400 免疫桥接满足 CBER 双非劣效定标年度加强",
-        "summaryZh": "教科书级 FDA CBER 疫苗定量免疫药理策略：① 用自家 III 期数据校验 SLPC/LLPC 双指数衰减与双阈值 CoP（防症状 20.2% vs 防重症 3.0%），科学解释 6–9 个月轻症突破上升但重症保护 >90% 的分化现象；② 生物分析先完成新旧中和检测交叉标化；③ 以仅 400 例、4 个月、$6M 的免疫桥接试验在 M9–M12 证明变异株加强针 GMR 95% CI 下限稳超 0.67（甚至优效 >1.0）且 SRR 差 >-10%，并靠召回记忆 LLPC 抬升支撑整年保护，成功赶在冬季前拿下 CBER sBLA 批准！",
+        "label": "方案 C：标化检测，按临床终点校验保护相关性，再论证免疫桥接界值与样本量",
+        "summaryZh": "明确参照血清、变异株与测量方法，分开评价不同临床终点，报告基线免疫和时间变化对预测的影响。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA CBER 疫苗免疫桥接审评标准（Spikevax / Comirnaty 变异株更新与加强针真实监管路径）及 VRBPAC 科学共识。",
-        "scientificCritiqueZh": "将群体免疫动力学（SLPC/LLPC）、定量保护相关性（CoP）、检测标化工程与桥接统计学严丝合缝闭环。",
-        "crossFunctionalImpactZh": "净省 $174M 与 14 个月上市周期，精准赶上冬季接种窗口并赢得医疗界对年度加强间隔的广泛认可！"
+        "regulatoryRiskZh": "重症估计的 95% 区间为 0.7%–13%。原研究未验证本案加强时点、审批门槛或样本量，两种读数均是模型示意。",
+        "scientificCritiqueZh": "Khoury 等估计的 20.2% 和 3% 是相对康复者均值的群体中和水平，对应 50% 的可检出感染及重症保护，不能当作个体保护界值。",
+        "crossFunctionalImpactZh": "加强后第一个月度点已计入即时增量。0–24 月共 25 个点，达标点数不能当作连续保护期。"
       },
       {
         "id": "OPT_D",
@@ -144,19 +144,19 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 两个终点能用一个百分比代表吗？",
-        "instructionZh": "分别读取第 12 月的防症状和防重症百分比。用后者减前者，以百分点报告差值。再核对两张卡使用的终点名称。",
+        "instructionZh": "分别读取第 12 月的防感染和防重症百分比。用后者减前者，以百分点报告差值。再核对两张卡使用的终点名称。",
         "takeawayZh": "本题使用虚构曲线解读终点定义，不提供接种或监管建议。",
         "task": {
           "id": "C67-E1",
           "simulatorType": "vaccine_immune_persistence",
           "startZh": "载入本案参数，保持本案曲线不动，标出 M12 这一观察点。",
           "stepsZh": [
-            "分别读取第 12 月的防症状和防重症百分比。",
+            "分别读取第 12 月的防感染和防重症百分比。",
             "用后者减前者，以百分点报告差值。再核对两张卡使用的终点名称。"
           ],
           "checks": [
             {
-              "labelZh": "M12 防症状估计",
+              "labelZh": "M12 防感染估计",
               "value": 93.5,
               "tolerance": 0.05,
               "unit": "%"
@@ -182,19 +182,19 @@
       },
       {
         "title": "实验 2 · 达到一条线的月份是否连续？",
-        "instructionZh": "读取 M6 防症状百分比，检查它是否满足 50% 的题设条件。横轴从第 0 月到第 24 月，包含两个端点。读取达到条件的点数，算出未达标的月度点数。",
+        "instructionZh": "读取 M6 防感染百分比，检查它是否满足 50% 的题设条件。横轴从第 0 月到第 24 月，包含两个端点。读取达到条件的点数，算出未达标的月度点数。",
         "takeawayZh": "有外部事件的时间序列要先核对时间索引，再解释跨阈值计数。",
         "task": {
           "id": "C67-E2",
           "simulatorType": "vaccine_immune_persistence",
-          "startZh": "载入本案参数，保留全部预设，观察症状保护率和「VE≥50%」计数。",
+          "startZh": "载入本案参数，保留全部预设，观察感染保护率和「VE≥50%」计数。",
           "stepsZh": [
-            "读取 M6 防症状百分比，检查它是否满足 50% 的题设条件。",
+            "读取 M6 防感染百分比，检查它是否满足 50% 的题设条件。",
             "横轴从第 0 月到第 24 月，包含两个端点。读取达到条件的点数，算出未达标的月度点数。"
           ],
           "checks": [
             {
-              "labelZh": "M6 防症状估计",
+              "labelZh": "M6 防感染估计",
               "value": 49,
               "tolerance": 0.05,
               "unit": "%"
@@ -228,30 +228,29 @@
           "t_{1/2,\\text{SLPC}},\\ t_{1/2,\\text{LLPC}}：短寿浆母细胞快衰减半衰期（~30–60 天）与长寿浆细胞慢衰减半衰期（~1–5 年）",
           "\\text{FoldDrop}_{\\text{variant}}：变异株相对疫苗原始株的体外中和滴度折损倍数"
         ],
-        "interpretationZh": "该核心方程直接定量驱动本案例的关键临床药理与监管决策：体液中和抗体 SLPC / LLPC 双指数衰减与加强针记忆召回模型（详见交互模拟器实时验证）。"
+        "interpretationZh": "每月按 30 天换算。加强情景自选定月份起叠加一条新曲线，初始增量为基线峰值的 1.6 倍，未模拟免疫反应延迟。"
       },
       {
         "title": "Khoury et al. (2021 Nature Medicine) Logistic 免疫保护相关性（CoP）方程",
-        "latex": "\\text{VE}(t) = \\frac{100\\%}{1 + \\exp\\Big(-k\\big[\\log_{10}(n_{\\text{eff}}(t)) - \\log_{10}(\\text{IC}_{50})\\big]\\Big)}, \\quad \\text{IC}_{50,\\text{symp}}=0.202,\\ \\text{IC}_{50,\\text{sev}}=0.030",
+        "latex": "\\text{VE}(t) = \\frac{100\\%}{1 + \\exp\\Big(-k\\big[\\log_{10}(n_{\\text{eff}}(t)) - \\log_{10}(\\text{IC}_{50})\\big]\\Big)}, \\quad \\text{IC}_{50,\\text{infection}}=0.202,\\ \\text{IC}_{50,\\text{sev}}=0.030",
         "variablesZh": [
-          "k = 3.0：log10 中和滴度尺度上的 Logistic 陡度参数（Khoury 2021 跨 7 种疫苗荟萃拟合值）",
-          "\\text{IC}_{50,\\text{symp}} = 0.202：实现 50% 防症状感染保护所需的相对康复者平均中和滴度（20.2%）",
-          "\\text{IC}_{50,\\text{sev}} = 0.030：实现 50% 防重症住院保护所需的极低阈值（仅 3.0% 康复均值，约差 6.7 倍！）"
+          "k 取 3.0，以 log10 相对滴度为自变量。",
+          "50% 保护对应的相对滴度示例分别为 0.202 和 0.030。模型未积分个体滴度分布。"
         ],
-        "interpretationZh": "该核心方程直接定量驱动本案例的关键临床药理与监管决策：Khoury et al. (2021 Nature Medicine) Logistic 免疫保护相关性（CoP）方程（详见交互模拟器实时验证）。"
+        "interpretationZh": "Khoury 等估计的 20.2% 和 3% 是相对康复者均值的群体中和水平，对应 50% 的可检出感染及重症保护，不能当作个体保护界值。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
         "title": "疫苗 SLPC/LLPC 双指数免疫衰减 + Khoury 2021 CoP 保护力预测（可执行 Python）",
-        "code": "import math\n\ndef khoury_ve(eff_titer, ic50, slope=3.0):\n    z = slope * (math.log10(max(eff_titer, 1e-6)) - math.log10(ic50))\n    return 100.0 / (1.0 + math.exp(-z))\n\ndef simulate_vax(peak=3.2, f_llpc=0.15, t12_s=55.0, t12_l=730.0, variant_drop=3.5, boost_mo=12):\n    ks = math.log(2) / t12_s\n    kl = math.log(2) / t12_l\n    print('Month | Eff_Titer | VE_Symp(%) | VE_Severe(%)')\n    for m in [0, 3, 6, 9, 12, 15, 18, 24]:\n        td = m * 30.0\n        raw = peak * ((1 - f_llpc) * math.exp(-ks * td) + f_llpc * math.exp(-kl * td))\n        if boost_mo > 0 and m >= boost_mo:\n            dt = (m - boost_mo) * 30.0\n            b_llpc = min(0.55, f_llpc * 1.5)\n            raw += (peak * 1.6) * ((1 - b_llpc) * math.exp(-ks * dt) + b_llpc * math.exp(-kl * dt))\n        eff = raw / variant_drop\n        ve_s = khoury_ve(eff, 0.202)\n        ve_v = khoury_ve(eff, 0.030)\n        print(f'{m:5d} | {eff:9.3f} | {ve_s:10.1f} | {ve_v:12.1f}')\n\nsimulate_vax()",
-        "purposeZh": "可直接运行（本地 Python 或浏览器 Pyodide）复现初免后 24 个月防症状/防重症保护力轨迹与 M12 加强针召回效应。"
+        "code": "import math\n\ndef khoury_ve(eff_titer, ic50, slope=3.0):\n    z = slope * (math.log10(max(eff_titer, 1e-6)) - math.log10(ic50))\n    return 100.0 / (1.0 + math.exp(-z))\n\ndef simulate_vax(peak=3.2, f_llpc=0.15, t12_s=55.0, t12_l=730.0, variant_drop=3.5, boost_mo=12):\n    ks = math.log(2) / t12_s\n    kl = math.log(2) / t12_l\n    print('Month | Eff_Titer | VE_Infection(%) | VE_Severe(%)')\n    for m in [0, 3, 6, 9, 12, 15, 18, 24]:\n        td = m * 30.0\n        raw = peak * ((1 - f_llpc) * math.exp(-ks * td) + f_llpc * math.exp(-kl * td))\n        if boost_mo > 0 and m >= boost_mo:\n            dt = (m - boost_mo) * 30.0\n            b_llpc = min(0.55, f_llpc * 1.5)\n            raw += (peak * 1.6) * ((1 - b_llpc) * math.exp(-ks * dt) + b_llpc * math.exp(-kl * dt))\n        eff = raw / variant_drop\n        ve_s = khoury_ve(eff, 0.202)\n        ve_v = khoury_ve(eff, 0.030)\n        print(f'{m:5d} | {eff:9.3f} | {ve_s:10.1f} | {ve_v:12.1f}')\n\nsimulate_vax()",
+        "purposeZh": "复现示意曲线。原论文终点为可检出感染与重症，双指数衰减和瞬时加强增量均属课堂设定。"
       }
     ],
     "simulatorPreset": {
       "labelZh": "VAX-670 疫苗 SLPC/LLPC 双指数衰减、3.5× 变异逃逸与 M12 加强针",
-      "targetHintZh": "切换加强针月份（0 vs 12），对比防症状与防重症 VE 在变异株逃逸下的双阈值分化。",
+      "targetHintZh": "切换加强针月份（0 vs 12），对比防感染与防重症 VE 在变异株逃逸下的双阈值分化。",
       "params": {
         "peakTiter": 3.2,
         "llpcFrac": 0.15,
@@ -263,25 +262,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "VAX-670 团队用自家 III 期纵向抗体与突破感染数据拟合验证了「SLPC/LLPC 双指数衰减 + Khoury/Gilbert CoP 保护曲线」，联合生物分析完成 WHO 国际单位标化，并凭 N=400 变异株适配加强针免疫桥接试验强势达标双非劣效（GMR 95% CI 下限 1.42 远超 0.67，SRR 差 +4.5%），仅耗时 4 个月与 $6M 即拿下 FDA CBER sBLA 批准并锁定年度加强策略。",
+    "executiveSummaryZh": "明确参照血清、变异株与测量方法，分开评价不同临床终点，报告基线免疫和时间变化对预测的影响。Khoury 等估计的 20.2% 和 3% 是相对康复者均值的群体中和水平，对应 50% 的可检出感染及重症保护，不能当作个体保护界值。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：基于自有 Phase 3 纵向数据完成内部 CoP 校验与检测标化",
-        "detailZh": "联合生物分析将假病毒中和滴度与原 III 期 PRNT 通过 WHO 国际标准血清盘对齐至 IU/mL，利用 Gilbert (2022) 因果疫苗保护框架校验自家疫苗的 IC50_symp 与 IC50_severe 曲线。",
+        "stepTitle": "1. 校准检测尺度",
+        "detailZh": "说明相对康复者均值与绝对单位的转换依据。按变异株和基础免疫分层核对终点。",
         "deliverable": "Validated Assay Cross-Calibration & Internal CoP Report"
       },
       {
-        "stepTitle": "第二步：召开 FDA CBER Type C 会议锁死 N=400 免疫桥接双非劣效边界",
-        "detailZh": "呈递 SLPC/LLPC 24 个月衰减仿真说明 M9–M12 为最优加强窗，与 CBER 达成共识：以历史初免峰值 GMT 为对照，变异株加强针 Day 28 GMT 比值 95% CI 下限 ≥0.67 且 SRR 差 > -10% 即可获批。",
+        "stepTitle": "2. 设计桥接",
+        "detailZh": "预先论证比较组、非劣界值和多重性。用预期变异与失访率计算样本量。",
         "deliverable": "CBER Immunobridging Agreement & Phase 3b Protocol"
       },
       {
-        "stepTitle": "第三步：递交 sBLA 免疫桥接与上市后真实世界 VE 监测闭环",
-        "detailZh": "4 个月内完成 N=400 试验读出与 sBLA 递交，同步承诺采用测试阴性设计（Test-Negative Design, TND）开展上市后真实世界重症保护力监测作为 PMR 互证。",
+        "stepTitle": "3. 报告外推限制",
+        "detailZh": "加强后第一个月度点已计入即时增量。0–24 月共 25 个点，达标点数不能当作连续保护期。",
         "deliverable": "sBLA Immunobridging Dossier & Post-Marketing TND Protocol"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA CBER 疫苗审评部门（OVRR）对免疫桥接既开放又审慎：只要申办方具备① 自家 III 期验证的 CoP 关联、② 经严格标化校验的功能性中和检测、③ 达标 GMR ≥0.67 与 SRR 差 > -10% 的随机免疫桥接数据，以及④ 明确的 T 细胞免疫/上市后 TND 真实世界追踪，CBER 会高效放行免除重复万人终点试验。",
+    "fdaNegotiationDynamicsZh": "重症估计的 95% 区间为 0.7%–13%。原研究未验证本案加强时点、审批门槛或样本量，两种读数均是模型示意。",
     "relatedPrecedentIds": [
       "P22-NIRSEVIMAB-BEYFORTUS"
     ],
@@ -294,31 +293,31 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用双阈值 CoP 模型统一医学团队与外部专家委员会对年度加强针的认知",
-        "whatToSayEn": "Our Khoury-calibrated model resolves the apparent paradox: symptomatic protection requires 20% of convalescent titers so it naturally wanes by Month 9 against a 3.5-fold escape variant, whereas severe hospitalization protection only requires 3% and stays >85% — making an annual Month 9-12 variant-adapted booster scientifically optimal.",
-        "whyItWorksZh": "把令人困惑的真实世界轻重症分化变成了极度清晰、具有说服力的定量免疫曲线。",
-        "pitfallToAvoidZh": "切忌把防感染保护力（VE_symp）跌破 50% 误解读为疫苗已彻底失去防重症保护力。"
+        "objectiveZh": "校准检测尺度",
+        "whatToSayEn": "Calibrate the assay and specify the clinical endpoint.",
+        "whyItWorksZh": "说明相对康复者均值与绝对单位的转换依据。按变异株和基础免疫分层核对终点。",
+        "pitfallToAvoidZh": "重症估计的 95% 区间为 0.7%–13%。原研究未验证本案加强时点、审批门槛或样本量，两种读数均是模型示意。"
       },
       {
         "group": "Bioanalytical",
-        "objectiveZh": "优先保障新旧中和检测的 WHO 国际单位交叉标化与精密度控制",
-        "whatToSayEn": "In a CBER immunobridging sBLA, the neutralizing assay IS the primary efficacy endpoint. Let's lock WHO IU/mL bridging panels and inter-assay CV <20% before dosing Subject 1 so our GMR 95% CI lower bound isn't artificially eroded by assay drift.",
-        "whyItWorksZh": "明确点出免疫桥接中「生物分析检测即主终点」的战略地位，赢得资源优先倾斜。",
-        "pitfallToAvoidZh": "严禁在未同步平行复测历史初免留样血清（Bridging Cohort）的情况下跨年度硬比绝对滴度数字！"
+        "objectiveZh": "设计桥接",
+        "whatToSayEn": "Justify the noninferiority margin and sample size for this population.",
+        "whyItWorksZh": "预先论证比较组、非劣界值和多重性。用预期变异与失访率计算样本量。",
+        "pitfallToAvoidZh": "Khoury 等估计的 20.2% 和 3% 是相对康复者均值的群体中和水平，对应 50% 的可检出感染及重症保护，不能当作个体保护界值。"
       },
       {
         "group": "Biostatistics",
-        "objectiveZh": "精准核算免疫桥接双非劣效样本量并校正基线抗体/既往感染混杂",
-        "whatToSayEn": "Because real-world subjects have heterogeneous hybrid immunity from prior asymptomatic infections, let's stratify randomization by baseline anti-N serostatus and fit an ANCOVA adjusting for log-baseline nAb titer so our GMR estimate remains unbiased with N = 400.",
-        "whyItWorksZh": "主动解决真实世界「混合免疫（Hybrid Immunity）」对基线滴度与 GMR 估计的致命混杂！",
-        "pitfallToAvoidZh": "忽视基线既往感染（抗 N 抗体阳性）会人为虚高对照组或试验组 GMT，引发 CBER 严厉质疑。"
+        "objectiveZh": "报告外推限制",
+        "whatToSayEn": "Report uncertainty separately for detectable infection and severe disease.",
+        "whyItWorksZh": "加强后第一个月度点已计入即时增量。0–24 月共 25 个点，达标点数不能当作连续保护期。",
+        "pitfallToAvoidZh": "明确参照血清、变异株与测量方法，分开评价不同临床终点，报告基线免疫和时间变化对预测的影响。"
       }
     ],
     "workplaceTemplate": {
       "title": "FDA CBER Pre-sBLA Immunobridging & Booster Persistence Briefing Summary",
       "templateType": "CBER Type C Briefing Memo",
-      "contentEn": "VAX-670 IMMUNOBRIDGING & BOOSTER TIMING QUANTITATIVE SUMMARY\n\n1. Mechanistic Persistence Model: Population bi-exponential humoral kinetics (85% SLPC t1/2 = 55 d; 15% LLPC t1/2 = 730 d) calibrated to Phase 3 longitudinal sera (N = 1,200).\n2. Correlate of Protection (CoP): Logistic nAb-to-VE mapping (Khoury 2021 / Gilbert 2022 framework) anchored on WHO IU/mL-calibrated pseudovirus neutralization (IC50_symp = 20.2% conv; IC50_severe = 3.0% conv).\n3. Immunobridging Primary Endpoints (N = 400, Day 28 post-boost, baseline anti-N stratified ANCOVA):\n   - Co-primary 1: Geometric Mean Titer Ratio (GMR Variant Booster / Historical Primary) 95% CI lower bound >= 0.67 (superiority target > 1.0 against Drift Variant X).\n   - Co-primary 2: Seroresponse Rate (SRR >= 4-fold rise) difference 95% CI lower bound > -10%.\n4. Post-Marketing Commitment: Observational Test-Negative Design (TND) real-world VE surveillance against Variant X hospitalization.",
-      "usageNotesZh": "在提交 FDA CBER Type C 免疫桥接咨询前由定量药理、疫苗生物统计与免疫分析三方联署签发。"
+      "contentEn": "Subject: Calibrate the assay and specify the clinical endpoint\n\nCalibrate the assay and specify the clinical endpoint.\n\nJustify the noninferiority margin and sample size for this population.\n\nReport uncertainty separately for detectable infection and severe disease.\n\nPlease document which results are assumed, which are estimated and which require independent data.",
+      "usageNotesZh": "重症估计的 95% 区间为 0.7%–13%。原研究未验证本案加强时点、审批门槛或样本量，两种读数均是模型示意。"
     }
   },
   "programDossier": {
@@ -426,7 +425,7 @@
         "provenanceBasisZh": "基于真实监管审评机制与临床药理规律高概率推导的研发级联情景（参考 Khoury 2021 Nat Med (PMID 34002089); Gilbert 2022 Science (PMID 34812653); FDA CBER Spikevax）。",
         "titleZh": "加倍抗原剂量（50 µg → 100 µg）使 GMT 提升 1.35×，但 Grade 3 发热与寒战飙升 3 倍！",
         "titleEn": "Reactogenicity Spike vs Plateaued CoP Efficacy Between 50 mcg and 100 mcg Boosters",
-        "triggerContextZh": "Phase 2 加强针剂量探索显示：50 µg 加强已令变异株 GMT 达 2.8× 康复值（防症状 VE >88%），100 µg 虽把 GMT 推高至 3.8×，但 Grade 3 全身反应原性从 4% 激增至 13%。 在 Khoury 2021 CoP 曲线上，2.8× 与 3.8× 康复值均已深入 90%–93% 的保护力平台顶区（边际 VE 增益仅 +2.5%！），但耐受性代价翻了三倍。",
+        "triggerContextZh": "Phase 2 加强针剂量探索显示：50 µg 加强已令变异株 GMT 达 2.8× 康复值（防感染 VE >88%），100 µg 虽把 GMT 推高至 3.8×，但 Grade 3 全身反应原性从 4% 激增至 13%。 在 Khoury 2021 CoP 曲线上，2.8× 与 3.8× 康复值均已深入 90%–93% 的保护力平台顶区（边际 VE 增益仅 +2.5%！），但耐受性代价翻了三倍。",
         "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
         "involvedGroups": [
           "Clinical Development (MD)",
@@ -450,15 +449,15 @@
             },
             {
               "id": "OPT_B",
-              "label": "用 CoP 饱和平台曲线量化证明 50 µg 已达 >90% 重症/症状保护且仅损失 2.5% 边际 VE，却将 Grade 3 反应原性砍掉三分之二并令产能翻倍，果断锁定 50 µg 加强剂量！",
+              "label": "比较两剂量预测差异和不确定性，同时检查反应原性与临床证据",
               "verdict": "OPTIMAL",
-              "rationaleZh": "与 Spikevax 从 100 µg 初免降为 50 µg 加强针的真实 FDA 获批决策如出一辙：在 CoP 平台区优先最大化耐受性与产能！"
+              "rationaleZh": "保护相关性模型的饱和不能证明剂量等效，也不能单独确定加强方案。"
             },
             {
               "id": "OPT_C",
               "label": "继续降到 10 µg 加强针，只要 GMT 高于康复均值 0.5× 就行",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "在 3.5× 变异株逃逸下，0.5× 康复值除以 3.5 仅剩 0.14×，连防症状 IC50 (0.202) 都够不到，丧失保护持久性！"
+              "rationaleZh": "在 3.5× 变异株逃逸下，0.5× 康复值除以 3.5 仅剩 0.14×，连防感染 IC50 (0.202) 都够不到，丧失保护持久性！"
             }
           ]
         },
@@ -526,9 +525,9 @@
       },
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "3.5× 变异株中和逃逸对防症状与防重症 VE 分别造成多大冲击？50 µg 加强针是否已达平台？",
+        "decisionQuestionZh": "3.5× 变异株中和逃逸对防感染与防重症 VE 分别造成多大冲击？50 µg 加强针是否已达平台？",
         "clinicalBurdenReducedZh": "支撑免除 30,000 例新终点 III 期，以 N=400 免疫桥接 sBLA 获 CBER 放行",
-        "dataInputsAndAssumptionsZh": "核心模型工具：Khoury/Gilbert Logistic Correlate of Protection (CoP) Dual-Threshold Mapping；关键输出与假设：防症状（IC50=20.2%）与防重症（IC50=3.0%）双保护曲线及剂量-反应原性效用权衡。",
+        "dataInputsAndAssumptionsZh": "核心模型工具：Khoury/Gilbert Logistic Correlate of Protection (CoP) Dual-Threshold Mapping；关键输出与假设：防感染（IC50=20.2%）与防重症（IC50=3.0%）双保护曲线及剂量-反应原性效用权衡。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
@@ -570,11 +569,11 @@
     "studyDesignBlueprint": {
       "studyTitle": "VAX-670-302: Phase 3b Randomized, Observer-Blind Immunobridging & Persistence Study of 50 mcg Variant-Adapted Booster",
       "provenanceTag": "TEACHING_ADAPTATION",
-      "objectiveZh": "在已接种初免的成人及 ≥65 岁高龄人群中，通过 WHO 标化中和抗体 GMR 与 SRR 双非劣效免疫桥接支持变异株 50 µg 加强针 sBLA 获批，并追踪 12 个月持久性。",
+      "objectiveZh": "明确参照血清、变异株与测量方法，分开评价不同临床终点，报告基线免疫和时间变化对预测的影响。",
       "designSummaryZh": "多中心、观察者盲法、按年龄（18–64 vs ≥65 岁）与基线抗 N 状态（阴性 vs 阳性）分层随机，评估 50 µg 变异株适配加强针对比历史平行复测初免及原株对照的免疫原性与安全性。",
       "cohortsAndSampleSizeZh": "总计 N = 400 例（其中 ≥65 岁占 35%，抗 N 阴性保底 ≥140 例）；按 log10 滴度 SD = 0.45 测算，对双非劣效（GMR 下限 ≥0.67 且 SRR 差 > -10%）把握度 >92%。",
       "pkSamplingAndBioanalysisZh": "Day 0（加强前）、Day 28（峰值主终点）、Month 6 与 Month 12 采集血清，采用经 WHO IU/mL 标化的验证假病毒中和检测（同时平行盲态复测 100 份历史 III 期留存血清），并在 N=60 亚组测 CD4+/CD8+ 记忆 T 细胞。",
-      "goNoGoCriteriaZh": "同时满足 GMR 95% CI 下限 ≥0.67（对 Drift Variant X 优效 >1.0）与 SRR 差 95% CI 下限 > -10%，且 Grade 3 全身反应原性 <6%，即刻触发 sBLA 递交。",
+      "goNoGoCriteriaZh": "加强后第一个月度点已计入即时增量。0–24 月共 25 个点，达标点数不能当作连续保护期。",
       "timelineAndCostImpactZh": "仅需 4–5 个月完成 Day 28 主终点读出与 sBLA 递交、总预算 ~$6M；相较 30,000 例新临床终点 III 期净省 $174M 与 14 个月！"
     }
   },

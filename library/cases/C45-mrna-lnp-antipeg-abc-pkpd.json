@@ -29,7 +29,7 @@
     "Immunogenicity"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的静脉重复给药 mRNA-LNP 资产 MRNA-310 及第 2–3 针抗 PEG 加速血液清除（ABC）危机为综合美国核酸治疗企业罕见代谢病研发挑战设计的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2019 免疫原性检测终稿、FDA 2022 免疫原性标签终稿、FDA 2024 寡核苷酸临药终稿及 Bococizumab（P12）高滴度抗体清零暴露先例均为已验证真实事实。",
+  "scenarioDisclaimerZh": "本案例中的静脉重复给药 mRNA-LNP 资产 MRNA-310 及第 2–3 针抗 PEG 加速血液清除（ABC）危机为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解重复给药 mRNA-LNP 蛋白替代疗法的“双层 PK/PD 级联”：外源 LNP/mRNA 短暂转染（数小时）→ 肝细胞内源翻译编码蛋白（数天至数周）→ 下游毒性代谢底物清除。",
     "识别并量化聚乙二醇化纳米载体特有的“加速血液清除效应（Accelerated Blood Clearance, ABC）”：抗 PEG IgM/IgG（含预存与诱发抗体）激活补体调理作用，导致第 2 针起 LNP 暴露塌陷与假过敏反应（CARPA）。",
@@ -122,7 +122,7 @@
       {
         "id": "OPT_D",
         "label": "方案 D：立即联动 CMC 将锚定脂质切换为快脱落型 C14 DMG-PEG 商业处方 + 借 11 天编码酶半衰期将间隔优化为 Q3W/Q4W 避开 IgM 峰值窗 + 建立抗 PEG（IgM/IgG）与抗编码酶双重检测及精简 Phase 1b 桥接队列",
-        "summaryZh": "在 Phase 1b/2 窗口期彻底完成快脱落 PEG 脂质处方升级与间隔优化，同时按 FDA 免疫原性指南构建抗载体与抗翻译蛋白双检测矩阵，通过精简桥接稳健迈入关键临床。",
+        "summaryZh": "在 Phase 1b/2 窗口期比较快脱落 PEG 脂质处方及给药间隔对载体暴露、酶活和输注反应的影响，同时按 FDA 免疫原性指南构建抗载体与抗翻译蛋白双检测矩阵，通过精简桥接稳健迈入关键临床。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "全面契合 FDA 2019 免疫原性检测终稿、FDA 2022 免疫原性标签指南与 FDA 2024 寡核苷酸临药终稿，避免重演 Bococizumab（P12）III 期免疫原性失守教训。",
         "scientificCritiqueZh": "从载体化学（C14 快脱落促进 ApoE 结合并大幅削弱 B 细胞识别）、免疫动力学（避开 IgM 高峰窗）与蛋白周转（11 天酶半衰期维持底物压制）三重机制标本兼治。",
@@ -161,7 +161,7 @@
             },
             {
               "labelZh": "新谷浓度",
-              "value": 6.38,
+              "value": 6.39,
               "tolerance": 0.005,
               "unit": "µg/mL"
             }
@@ -193,7 +193,7 @@
             },
             {
               "labelZh": "弱加速时谷浓度",
-              "value": 14.81,
+              "value": 14.82,
               "tolerance": 0.005,
               "unit": "µg/mL"
             },
@@ -227,8 +227,8 @@
       {
         "language": "mrgsolve (R)",
         "title": "重复给药 mRNA-LNP 抗 PEG ABC 效应与肝脏翻译酶 PK/PD 级联模型（mrgsolve）",
-        "purposeZh": "用于模拟不同抗 PEG 滴度水平、PEG 处方脱落速率及给药间隔（Q2W vs Q4W）对翻译酶活性及毒性底物压制的影响。",
-        "code": "# Repeat-Dose IV mRNA-LNP Anti-PEG Accelerated Blood Clearance (ABC) & Hepatic Translation Model\nlibrary(mrgsolve)\n\nlnp_abc_code <- '\n$PARAM\n  CL_BASE = 1.8    // Baseline LNP clearance (L/hr)\n  V_CENT  = 3.2    // Central volume (L)\n  K_UP    = 0.65   // Hepatic hepatocyte uptake rate (1/hr)\n  K_TRANS = 1.40   // Intracellular mRNA -> therapeutic enzyme translation (1/hr)\n  K_MDEG  = 0.12   // Hepatic mRNA decay rate (1/hr)\n  K_PDEG  = 0.015  // Encoded therapeutic protein decay (1/hr)\n  ABC_ON  = 1.0    // 1 = anti-PEG IgM/IgG triggers 4.5x clearance boost after Day 14\n\n$CMT LNP MRNA PROT\n$ODE\n  double abc_mult = (ABC_ON > 0.5 && SOLVERTIME >= 336.0) ? 4.5 : 1.0;\n  double k_el = (CL_BASE * abc_mult) / V_CENT;\n  dxdt_LNP  = -(k_el + K_UP) * LNP;\n  dxdt_MRNA =  K_UP * LNP - K_MDEG * MRNA;\n  dxdt_PROT =  K_TRANS * MRNA - K_PDEG * PROT;\n\n$TABLE\n  double C_LNP  = LNP / V_CENT;\n  double ENZ_PD = PROT;\n$CAPTURE C_LNP ENZ_PD\n'\n\nmod <- mcode(\"mrna_lnp_abc\", lnp_abc_code)\nev_q2w <- ev(amt = 30, ii = 336, addl = 3, cmt = 1) # 4 doses Q2W\nsim_no_abc <- mrgsim(param(mod, ABC_ON = 0), events = ev_q2w, end = 1344, delta = 6)\nsim_abc    <- mrgsim(param(mod, ABC_ON = 1), events = ev_q2w, end = 1344, delta = 6)\ncat(\"Dose 4 Peak Protein Activity -> No ABC:\", round(max(sim_no_abc$ENZ_PD[sim_no_abc$time > 1000]), 1),\n    \"| With Anti-PEG ABC:\", round(max(sim_abc$ENZ_PD[sim_abc$time > 1000]), 1), \"\\n\")\n"
+        "purposeZh": "固定每 2 周给药、共 4 次，对比从第 14 天起是否增加清除，输出末次给药后采样网格上的蛋白峰值。未模拟滴度、底物或 Q4W。",
+        "code": "# Repeat-Dose IV mRNA-LNP Anti-PEG Accelerated Blood Clearance (ABC) & Hepatic Translation Model\nlibrary(mrgsolve)\n\nlnp_abc_code <- '\n$PARAM\n  CL_BASE = 1.8    // Baseline LNP clearance (L/hr)\n  V_CENT  = 3.2    // Central volume (L)\n  K_UP    = 0.65   // Hepatic hepatocyte uptake rate (1/hr)\n  K_TRANS = 1.40   // Intracellular mRNA -> therapeutic enzyme translation (1/hr)\n  K_MDEG  = 0.12   // Hepatic mRNA decay rate (1/hr)\n  K_PDEG  = 0.015  // Encoded therapeutic protein decay (1/hr)\n  ABC_ON  = 1.0    // 1 = anti-PEG IgM/IgG triggers 4.5x clearance boost after Day 14\n\n$CMT LNP MRNA PROT\n$ODE\n  double abc_mult = (ABC_ON > 0.5 && SOLVERTIME >= 336.0) ? 4.5 : 1.0;\n  double k_el = (CL_BASE * abc_mult) / V_CENT;\n  dxdt_LNP  = -(k_el + K_UP) * LNP;\n  dxdt_MRNA =  K_UP * LNP - K_MDEG * MRNA;\n  dxdt_PROT =  K_TRANS * MRNA - K_PDEG * PROT;\n\n$TABLE\n  double C_LNP  = LNP / V_CENT;\n  double ENZ_PD = PROT;\n$CAPTURE C_LNP ENZ_PD\n'\n\nmod <- mcode(\"mrna_lnp_abc\", lnp_abc_code)\nev_q2w <- ev(amt = 30, ii = 336, addl = 3, cmt = 1) # 4 doses Q2W\nsim_no_abc <- mrgsim(param(mod, ABC_ON = 0), events = ev_q2w, end = 1344, delta = 6)\nsim_abc    <- mrgsim(param(mod, ABC_ON = 1), events = ev_q2w, end = 1344, delta = 6)\ncat(\"Dose 4 Peak Protein Activity -> No ABC:\", round(max(sim_no_abc$ENZ_PD[sim_no_abc$time >= 1008]), 1),\n    \"| With Anti-PEG ABC:\", round(max(sim_abc$ENZ_PD[sim_abc$time >= 1008]), 1), \"\\n\")\n"
       }
     ],
     "simulatorPreset": {
@@ -315,11 +315,12 @@
     },
     {
       "id": "CIT-C45-2",
-      "title": "FDA Final Guidance: Immunogenicity Information in Human Prescription Therapeutic Protein and Select Drug Product Labeling",
+      "title": "FDA Draft Guidance: Immunogenicity Information in Human Prescription Therapeutic Protein and Select Drug Product Labeling",
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER / CBER",
       "year": 2022,
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-information-human-prescription-therapeutic-protein-and-select-drug-product-labeling"
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-information-human-prescription-therapeutic-protein-and-select-drug-product-labeling",
+      "identifier": "FDA-2021-D-1041"
     },
     {
       "id": "CIT-C45-3",

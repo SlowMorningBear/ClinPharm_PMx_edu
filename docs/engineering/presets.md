@@ -16,7 +16,7 @@
 
 1. 运行 `npm ci` 和 `npm run validate:library`。每类模拟器的字段名、类型、离散选择和基础约束由 [presetParameters.ts](../../library/schema/presetParameters.ts) 定义。未知键会给出所属类型和错误路径，不做字符串转数值。通用沙盒保留独立默认值。
 2. 运行 `npm test -- tests/presetControls.test.ts tests/bridgeLessons.test.ts`。各类型分别有正例和负例。通过真实组件对每课的首屏 HTML 做范围和步长检查，另检查桥接实验的数值。[sliderDomains.ts](../../library/schema/sliderDomains.ts) 汇集 39 类模拟器的 178 个参数范围、步长和单位，另 1 类仅使用分类选择。比例或系数可无单位。食物效应和单抗桥接的基础定义位于 [sliderRanges.ts](../../library/schema/sliderRanges.ts)。
-3. 运行 `npm run build` 和 `npm run test:e2e`。浏览器在 C113 中加载示例，分别在本案和通用模式下重置，再切换至 C48，比对五个值。参照[复核步骤](../reviews/bdc95a9/07-reproduction.md)的 `check_sliders.py` 全库复扫。Chromium 156 实测首屏 498 个滑块，越界和步长差异均为 0，185 条公式无渲染错误。
+3. 运行 `npm run build` 和 `npm run test:e2e`。浏览器在 C113 中加载示例，分别在本案和通用模式下重置，再切换至 C48，比对五个值。参照[复核步骤](../reviews/bdc95a9/07-reproduction.md)的 `check_sliders.py` 全库复扫。Chromium 156 实测首屏 498 个滑块，越界和步长差异均为 0，本轮 186 条公式均通过 KaTeX 渲染检查。
 4. 安装 Python Playwright 和 Chromium，运行 `python3 scripts/check_exercises.py dist`。设置 `CHROME_PATH` 可指定浏览器。单课复现示例为 `python3 scripts/check_exercises.py dist --case C105`。脚本只允许加载本机测试服务器上的生产构建，发现额外的站外请求时测试失败。
 
 ## 精确输入与复测边界

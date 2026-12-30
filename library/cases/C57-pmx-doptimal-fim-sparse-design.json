@@ -29,10 +29,10 @@
     "Identifiability"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部儿科罕见病项目 PED-210 及 IRB 4 点采血博弈为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 PopED/PFIM Fisher 信息矩阵最优设计方法论及 FDA/ICH E11A 儿科稀疏采样监管要求均为已验证真实文献与官方指南。",
+  "scenarioDisclaimerZh": "本案例中的内部儿科罕见病项目 PED-210 及 IRB 4 点采血博弈为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解 Fisher 信息矩阵（FIM = J^T Σ^-1 J）与 Cramér-Rao 下界如何提前在试验招募零名受试者之前，精确预测每个 PK 参数的相对标准误（RSE%）。",
-    "学会识别“拍脑袋方便采血窗（如 2, 4, 6 h）”引发的结构不可识别性与参数共线性（Ka 与 V 高度相关、RSE >60%），导致儿科 PopPK 审评被 FDA 退回。",
+    "学会识别“拍脑袋方便采血窗（如 2, 4, 6 h）”可能引发的估计精度不足与参数相关性（Ka 与 V 高度相关、RSE >60%），导致儿科 PopPK 审评被 FDA 退回。",
     "掌握 D-Optimal（最大化 det(FIM)）与分群交错采样（Staggered Sparse Sampling Windows）技术，在严格遵守儿科 IRB 采血上限的前提下实现全参数 RSE <10%（仅用 40% 针数即达 10 点密集方案 46%+ 总 D-效率，单针效率超密集方案 115%）。"
   ],
   "act1Trigger": {
@@ -120,8 +120,8 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：用 PopED/FIM 锁定 D-Optimal 4 点交错采血窗（0.5h 吸收、2–3h 峰区、6–8h 消除中段 + 稳态给药前 24h 谷值），零住院达成全参数 RSE <15%",
-        "summaryZh": "以 3×3 Fisher 信息矩阵定量证明 2/4/6 h 不可识别，并设计无需住院的 4 针 D-Optimal 方案（稳态访视日：给药前 0h 即 24h 消除相、服药后 0.5h 吸收相、2.5h 峰值、6–8h 门诊离院前），或分为两组交错时间窗，满足 IRB ≤4 针上限与全参数 RSE <12%。",
+        "label": "方案 C：用 PopED/FIM 锁定 D-Optimal 4 点交错采血窗（0.5h 吸收、2–3h 峰区、6–8h 消除中段 + 稳态给药前 24h 谷值），评估无需住院时能否达到预设精度",
+        "summaryZh": "以 3×3 Fisher 信息矩阵评估 2/4/6 h 方案的估计精度，并设计无需住院的 4 针 D-Optimal 方案（稳态访视日：给药前 0h 即 24h 消除相、服药后 0.5h 吸收相、2.5h 峰值、6–8h 门诊离院前），或分为两组交错时间窗，满足 IRB ≤4 针上限，按参数分别评估 RSE。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "精准命中 FDA 儿科临床药理指南与 ICH E11A 对 PopED/PFIM 最优稀疏设计的明确推荐，为 6 个月儿科独占期筑起铁壁护城河。",
         "scientificCritiqueZh": "稳态给药前（Pre-dose = 24h post previous dose）零住院拿到最宝贵的消除相信息，0.5h 精准锁住混悬液 Ka，3×3 FIM 实算 CL/V/Ka RSE 全部压在 10% 以下！",
@@ -243,7 +243,7 @@
           "p：待估计核心参数维度（本例 p = 3：CL, V, Ka）",
           "D-Eff：稀疏方案相对于 10 点密集参考方案的等效信息效率百分比"
         ],
-        "interpretationZh": "向 IRB 与 FDA 证明：我们只扎 4 针（减血 60%），却实现 46%+ 总 D-效率（单针信息效率超过 10 针密集方案 115%，并远超 Naive 3 点的 3.5%）且全参数 RSE 全部 <10%！"
+        "interpretationZh": "D-效率用信息矩阵行列式之比的参数维数次方根表示。它衡量相对于指定参照的总体信息效率，仍应逐项核对 RSE。较高 RSE 提示精度不足，不能直接判为结构不可识别。"
       }
     ],
     "codeSnippets": [
@@ -265,7 +265,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "最优试验设计（PopED / PFIM）是定量药理学家在临床试验开始前最具杠杆效应的武器：通过计算 3×3 Fisher 信息矩阵证明 2/4/6 h 门诊方便窗口会导致 Ka 不可识别，并巧妙利用“稳态给药前谷值（等价 24h 消除相）+ 0.5h 吸收 + 2.5h 峰 + 8h 离院”实现零住院、≤4 针、全参数 RSE <12%，稳稳保住价值 $420M 的儿科专利独占期。",
+    "executiveSummaryZh": "2/4/6 h 集中在峰区附近，缺少早期吸收和晚期消除信息。比较给药前、0.5、2.5、8 h 与交错设计的 FIM，并模拟采样偏移、个体差异与模型失配。给药前样本代表上一剂的 24 h 谷值，前提是 QD 稳态、给药规律且实际时间可核查。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 成人模型异速/成熟度缩放建先验",
@@ -283,7 +283,7 @@
         "deliverable": "FDA Pediatric Protocol Alignment Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 儿科与临床药理审评指南（ICH E11A & 2022 儿科临药指南）明确鼓励申办方在递交 iPSP 与儿科方案时附上基于 PopED/PFIM 或 SSE 的稀疏采样精密度论证（目标关键参数 95% CI 落在真值 60%–140% 内，即 Wang et al. 2012 儿科标准）。带着精确 FIM/SSE 报告上会往往能让 FDA 一次批复超精简 3–4 针方案。",
+    "fdaNegotiationDynamicsZh": "在儿科计划中说明体重和年龄覆盖、采血量、参数精度目标以及放宽采样窗口的影响。用仿真评估预设的 60%–140% 精度目标，核查对先验和模型结构的敏感性，不能仅凭一次 FIM 结果预判独占期。",
     "relatedPrecedentIds": [
       "P09-DUPILUMAB-PEDIATRIC",
       "P22-NIRSEVIMAB-BEYFORTUS"
@@ -578,7 +578,7 @@
       "designSummaryZh": "两步无缝策略：Part A（健康成人 N=16 两周期片剂 vs 混悬液 rBA 锁定 F_rel/Ka）；Part B（2–11 岁患儿 N=28 按 IRT 1:1 分配至 A/B 两组互补 4 点稳态 D-Optimal 采血窗，零住院当日完成）。",
       "cohortsAndSampleSizeZh": "成人 rBA N=16；儿科 N=28（2–5 岁 n=12，6–11 岁 n=16），经 500 次 SSE 证实 ≥88% 概率满足 Wang (2012) 60%–140% 精密度标准。",
       "pkSamplingAndBioanalysisZh": "稳态 Week 2 当日 4 针微量血（50 µL/针，总血量 <2 mL）：Group A（Pre-dose, 0.5h, 3h, 8h）与 Group B（Pre-dose, 1.5h, 5h, 12h）；强制 eCRF 记录分钟级 Actual Time。",
-      "goNoGoCriteriaZh": "儿科各体重分段 CL/F 与 V/F 95% CI 全部落于真值 60%–140% 内，稳态 AUC 几何均值落于成人有效暴露 80%–125% 目标窗。",
+      "goNoGoCriteriaZh": "儿科各体重分段 CL/F 与 V/F 95% CI 全部落于相应估计值的 60%–140% 内（前瞻仿真另按设定真值评价区间覆盖率），稳态 AUC 几何均值落于成人有效暴露 80%–125% 目标窗。",
       "timelineAndCostImpactZh": "总耗时 11 个月、经费 $3.9M，免除住院使入组提速 40%，稳保价值 ~$420M 的 6 个月美国儿科独占期。"
     }
   },

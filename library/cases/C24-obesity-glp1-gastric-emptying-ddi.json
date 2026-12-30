@@ -29,7 +29,7 @@
     "Absorption PBPK"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的双/三重肠促胰素减重肽 GLP-910 及 NDA 避孕药 DDI 标签谈判为综合美国药企肥胖症临床药理研发经验构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 ICH M12 (2024)、FDA 2022 食物效应指南及 Mounjaro (NDA 215866) / Zepbound (NDA 217806) 口服避孕药 Cmax 下降 55%–66%、AUC 下降 20%–23%、Tmax 延迟 2.5–4.5h 与“启动及每次升阶后 4 周加用屏障避孕”的 USPI 条款均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的双/三重肠促胰素减重肽 GLP-910 及 NDA 避孕药 DDI 标签谈判为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "突破“DDI = CYP 酶/转运体”的思维定式，理解 GLP-1/GIP/胰淀素类减重药通过显著延缓胃排空（Delayed Gastric Emptying）引发口服合用药 Cmax 暴跌与 Tmax 延迟的生理药代机制。",
     "掌握 GLP-1 胃排空延迟的“快速耐受（Tachyphylaxis）”规律：效应在首剂启动与每次爬坡升阶后达到顶峰，随后数周显著衰减，从而科学界定限时过渡保护窗而非全疗程禁忌。",
@@ -239,8 +239,8 @@
       {
         "language": "mrgsolve (R)",
         "title": "GLP-1 胃排空延迟与 4 周快速耐受对口服避孕药（EE）Cmax/Tmax 冲击模拟（mrgsolve）",
-        "purposeZh": "用于对比基线、首剂 5 mg GLP-1（Worst-Case）与稳定 4 周耐受期合用炔雌醇（EE）的 Cmax、AUC 及 Tmax 变化。",
-        "code": "$PARAM KGE_BASE = 1.4, KEL = 0.08, VF = 120.0, F_ABS = 1.0, DELAY_FAC = 0.20, F_DROP = 0.79\n$CMT STOMACH CENT\n$MAIN\n// Baseline: DELAY_FAC=1.0, F_DROP=1.0\n// Week 1 GLP-1 Shock: DELAY_FAC=0.20 (5x slower gastric emptying), F_DROP=0.79\n// Week 4 Tachyphylaxis: DELAY_FAC=0.68, F_DROP=0.92\nF_STOMACH = F_DROP;\n$ODE\ndouble KGE = KGE_BASE * DELAY_FAC;\ndxdt_STOMACH = -KGE * STOMACH;\ndxdt_CENT    =  KGE * STOMACH - KEL * CENT;\n$TABLE\ndouble CONC_PGML = (CENT / VF) * 1e6; // Ethinyl estradiol pg/mL for 0.035 mg dose\n$CAPTURE CONC_PGML"
+        "purposeZh": "通过参数分别设置胃排空和相对吸收程度。给药事件与时间网格另设，模型本身不随周数自动改变参数。",
+        "code": "$PARAM KGE_BASE = 1.4, KEL = 0.08, VF = 120.0, F_ABS = 1.0, DELAY_FAC = 0.20, F_DROP = 0.79\n$CMT STOMACH CENT\n$MAIN\n// Baseline: DELAY_FAC=1.0, F_DROP=1.0\n// Week 1 GLP-1 Shock: DELAY_FAC=0.20 (5x slower gastric emptying), F_DROP=0.79\n// Week 4 Tachyphylaxis: DELAY_FAC=0.68, F_DROP=0.92\nF_STOMACH = F_ABS * F_DROP;\n$ODE\ndouble KGE = KGE_BASE * DELAY_FAC;\ndxdt_STOMACH = -KGE * STOMACH;\ndxdt_CENT    =  KGE * STOMACH - KEL * CENT;\n$TABLE\ndouble CONC_PGML = (CENT / VF) * 1e6; // Ethinyl estradiol pg/mL for 0.035 mg dose\n$CAPTURE CONC_PGML"
       }
     ],
     "simulatorPreset": {
@@ -596,7 +596,7 @@
       "designSummaryZh": "开放标签、单序列纵向多周期研究：周期 1 基线单剂 COC + 对乙酰氨基酚 1,000 mg；随后启动 GLP-910 2.5 mg QW × 4 周 → 5 mg QW × 4 周；在 2.5 mg 第 1 周、第 4 周及 5 mg 第 1 周（峰值延迟）、第 4 周分别复测对乙酰氨基酚，并在 5 mg 首剂后 24h 复测 COC。",
       "cohortsAndSampleSizeZh": "N=36 例健康育龄女性（18–45 岁，BMI 25–35 kg/m² 贴近真实人群）；按 EE/NGMN Cmax 个体内 CV≈22% 提供 >90% 把握度精确估算 GMR 90% CI 及对乙酰氨基酚 AUC0-5h/Tmax 衰减斜率。",
       "pkSamplingAndBioanalysisZh": "对乙酰氨基酚采血 0–12h（密集前 4h 捕捉胃排空延迟：0.25、0.5、1、1.5、2、3、4、6、8、12 h）；COC 采血 0–168h 经高灵敏 LC-MS/MS 测 EE、NGM、NGMN（LLOQ ≤2 pg/mL）；同步采集 GLP-910 血浆浓度。",
-      "goNoGoCriteriaZh": "验证第 4 周对乙酰氨基酚早期吸收（AUC0-2h）与 Tmax 延迟较第 1 周恢复 ≥50%（证实快速耐受），且经该参数校准的 PBPK 预测稳态第 5 周 COC AUC GMR ≥0.85，则锁定“启药及每次升阶后 4 周屏障避孕”USPI 标签策略。",
+      "goNoGoCriteriaZh": "验证第 4 周对乙酰氨基酚早期吸收（AUC0-2h）与 Tmax 延迟较第 1 周恢复 ≥50%（证实快速耐受），且经该参数校准的 PBPK 预测稳态第 5 周 COC AUC GMR ≥0.85，可作为本案支持资料。对乙酰氨基酚吸收不能直接证明避孕有效性，须结合避孕药各组分实测暴露及升阶数据讨论启药和每次升阶后 4 周改用非口服避孕或加用屏障法。",
       "timelineAndCostImpactZh": "总研究周期 18 周、直接预算约 135 万美元；一次性产出 COC 峰值数据与 4 周耐受实证，免除跨 5 档剂量的重复避孕药及 6 项常规慢病合药 DDI 试验（净省 >800 万美元）。"
     }
   }

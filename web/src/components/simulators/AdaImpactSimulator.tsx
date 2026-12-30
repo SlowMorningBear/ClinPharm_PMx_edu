@@ -32,7 +32,7 @@ export const AdaImpactSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          52 周纵向监测：对比 ADA- 与 ADA+/NAb+ 的血药谷浓度及生物标志物持久药效
+          52 周纵向监测。模型每两周按时变清除率累积药物，假设 150 mg 皮下输入中的 65% 即刻吸收。
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ADA))}
@@ -90,18 +90,18 @@ export const AdaImpactSimulator: React.FC = () => {
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               )}
               {res.falseNegativeRiskAtWeek12
-                ? `假阴性高危！W12 谷浓 (${res.week12TroughAdaNeg_ugMl}) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`
-                : `检测方法达标：耐受性 (${inp.assayDrugTolerance_ugMl}) 充分覆盖临床谷浓`}
+                ? `存在药物干扰风险。W12 ADA− 参照谷浓 (${res.week12TroughAdaNeg_ugMl}) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`
+                : `W12 ADA− 参照谷浓未超过耐受性上限，仍需验证检测方法。`}
             </div>
           </div>
         </div>
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <KpiCard label="W12 稳态谷浓 (ADA-)" value={`${res.week12TroughAdaNeg_ugMl} µg/mL`} tone="indigo" />
+            <KpiCard label="W12 谷浓 (ADA-)" value={`${res.week12TroughAdaNeg_ugMl} µg/mL`} tone="indigo" />
             <KpiCard label="W52 谷浓 (ADA+)" value={`${res.week52TroughAdaPos_ugMl} µg/mL`} tone={res.week52TroughAdaPos_ugMl < 5 ? 'rose' : 'emerald'} />
-            <KpiCard label="W12 药效降幅 (ADA+)" value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub="早期极易掩盖危机" />
-            <KpiCard label="W52 药效降幅 (ADA+)" value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub="长期衰减暴露真相" />
+            <KpiCard label="W12 药效降幅 (ADA+)" value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub="第 12 周相对基线" />
+            <KpiCard label="W52 药效降幅 (ADA+)" value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub="第 52 周相对基线" />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -117,9 +117,9 @@ export const AdaImpactSimulator: React.FC = () => {
                   <YAxis yAxisId="right" orientation="right" fontSize={11} />
                   <Tooltip labelFormatter={(w) => `Week ${w}`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <ReferenceLine yAxisId="right" y={inp.assayDrugTolerance_ugMl} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '方法药物耐受线', fill: '#d97706', fontSize: 10 }} />
+                  <ReferenceLine yAxisId="right" y={inp.assayDrugTolerance_ugMl} ifOverflow="extendDomain" stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '方法药物耐受线', fill: '#d97706', fontSize: 10 }} />
                   <Line yAxisId="left" type="monotone" dataKey="effectNegPct" name="ADA- 持久药效 (%)" stroke="#059669" strokeWidth={2.2} dot={false} />
-                  <Line yAxisId="left" type="monotone" dataKey="effectPosPct" name="ADA+/NAb+ 药效 (%)" stroke="#e11d48" strokeWidth={2.5} dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="effectPosPct" name={inp.isNeutralizing ? "ADA+/NAb+ 药效 (%)" : "ADA+/NAb− 药效 (%)"} stroke="#e11d48" strokeWidth={2.5} dot={false} />
                   <Line yAxisId="right" type="monotone" dataKey="troughPos_ugMl" name="ADA+ 血药谷浓 (µg/mL)" stroke="#6366f1" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
                 </LineChart>
               </ResponsiveContainer>

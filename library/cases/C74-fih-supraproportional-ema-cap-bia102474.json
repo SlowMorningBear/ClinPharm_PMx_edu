@@ -2,9 +2,9 @@
   "id": "C74",
   "order": 74,
   "wave": 13,
-  "titleZh": "FIH SAD/MAD 超比例非线性暴露暴增（β > 1.4）与 EMA 2017 GLP 暴露封顶停药红线（BIA 10-2474 警示）",
+  "titleZh": "FIH 超比例暴露与重复给药风险，区分首间隔和单剂总 AUC",
   "titleEn": "Supraproportional Nonlinear Exposure Surge (β > 1.4) in FIH SAD/MAD & EMA 2017 GLP Exposure-Capped Stopping Rules (BIA 10-2474 Lesson)",
-  "subtitleZh": "中枢神经小分子抑制剂 CNS-740 健康人 FIH 爬坡至第 3 队列（40 mg），暴露幂指数竟飙至 β = 1.45（剂量翻倍、AUC 暴涨 2.7 倍！），末端半衰期同步从 14 h 拉长至 32 h，且预计 10 天 MAD 稳态蓄积比高达 2.5×！临床团队却只看到「尚无明显临床不良事件」而打算按传统 2× 倍增直冲 80 mg MAD——这正是 2016 年法国 BIA 10-2474 致命悲剧的前夜剧本！如何立即拉响 EMA 2017 GLP 暴露封顶与非线性停药红线？",
+  "subtitleZh": "暂缓跨档递增，复核单次 AUC 的积分区间和多次给药的时间依赖性，结合已见药效平台与个体风险重评方案。有非线性或清除随时间改变时需根据重复给药数据更新模型。20 mg 时观察到 96% 抑制，仍需了解作用持续时间和脱靶风险。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "FIH Stopping Rules"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的中枢神经系统小分子抑制剂 CNS-740 及其 FIH SAD/MAD 超比例非线性暴露暴增危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 2016 年 BIA 10-2474 临床致命事件（Kerbrat et al., NEJM 2016, PMID 27806235；Eddleston et al., Br J Clin Pharmacol 2016, PMID 26996741）、EMA 2017 FIH 修订指南核心暴露封顶原则（van Gerven & Bonelli 2018, PMID 29451320）及剂量比例幂模型置信区间法（Smith et al., Pharm Res 2000, PMID 11145235）均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板用 β=1.55、上限 300 和首间隔 AUC。与案情 β≈1.45、上限 350 及 AUC₀–∞ 分开计算。",
   "learningObjectivesZh": [
-    "深刻剖析 FIH 爬坡中超比例非线性暴露（幂指数 β > 1.3–1.4、代谢酶饱和或机制性自抑制 TDI）叠加多剂量稳态蓄积（R_ac）酿成「双乘法暴露悬崖」的致命数学机理，铭记 BIA 10-2474 健康人脑出血悲剧教训。",
-    "精通 EMA 2017 FIH 修订指南五大铁律：实测 PK 先行于下次爬坡、强制基于药理饱和（PD Ceiling）而非强求寻找健康人 MTD、硬编码 GLP NOAEL 暴露封顶停药红线、禁止 SAD 未完盲目重叠加码 MAD、以及出现非线性急拐立即收窄步长或叫停。",
-    "学会在 SRC 安全审评会上用实时幂模型/Michaelis-Menten 饱和预测与 MAD 稳态蓄积仿真，果断否决临床盲目翻倍冲刺，并在已达 >90% 脑靶点抑制（PD 平台）时体面、安全地锁定最佳爬坡终点。"
+    "复算 10、20、40 mg 的单剂总 AUC 并报告幂模型外推的不确定性。",
+    "按单剂拟合，50 mg 的 AUC₀–∞ 约 228 µg·h/mL。是否在重复给药后超限取决于时间依赖变化及个体差异。",
+    "复核神经系统信号、靶点抑制和随访长度，在迟发风险未明时暂缓递增。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 5:10 PM EST • Urgent FIH Safety Review Committee",
     "urgencyTag": "BIA 10-2474 Nonlinear Redline",
     "bodyEn": "Hi ClinPharm,\n\nWe just finished 72-hour clinical safety review of SAD Cohort 3 (40 mg QD) for CNS-740 (oral irreversible/slow-off-rate CNS enzyme inhibitor for chronic neuropathic pain). All 6 active volunteers had ZERO adverse events, normal labs, and normal neurological exams!\n\nPer the original protocol's standard 2-fold escalation table, we want SRC sign-off tonight to:\n1. Dose SAD Cohort 4 at 80 mg tomorrow morning.\n2. Simultaneously kick off MAD Cohort 2 at 50 mg QD x 10 days (to save 4 weeks on our timeline).\n\nHowever, the bioanalytical lab just uploaded the Cohort 1–3 PK spreadsheet 20 minutes ago:\n- Cohort 1 (10 mg): AUC_inf = 22 ug*hr/mL, t1/2 = 14 hr\n- Cohort 2 (20 mg): AUC_inf = 60 ug*hr/mL, t1/2 = 20 hr\n- Cohort 3 (40 mg): AUC_inf = 165 ug*hr/mL, t1/2 = 32 hr! (Power exponent beta = 1.45!)\n- Note: 28-day Cyno GLP NOAEL exposure cap is AUC_ss = 350 ug*hr/mL (neuropathology/microhemorrhages appeared at the next dose level!).\n- Also note: CSF/PBMC target enzyme inhibition already hit 96% at 20 mg!\n\nCan you sign off on 80 mg SAD and 50 mg MAD tonight?",
-    "walkthroughZh": "中枢神经小分子 CNS-740 健康人 FIH 刚刚读完 Cohort 3（40 mg）临床安全性，6 名志愿者表面上「零不良事件」，研究者与临床团队兴冲冲发邮件催着今晚 SRC 签字：明天一早立刻按传统 2× 翻倍冲 80 mg SAD，同时抢跑开 50 mg 连续 10 天 MAD！可 20 分钟前刚传上来的 PK 数据表却令人头皮发麻：10 mg → 20 mg → 40 mg 的单次 AUC 从 22 暴涨到 60 再飙升到 165 µg·h/mL（幂指数高达 β = 1.45——剂量翻倍暴露飙涨 2.7 倍！），末端半衰期更从 14 小时一路拉长至 32 小时！按这一超比例非线性趋势外推，明天若硬吃 80 mg 单次就冲破 450 µg·h/mL，而 50 mg 连吃 10 天叠加 2.5 倍稳态蓄积（R_ac）更是狂飙到 600+ µg·h/mL——几乎是食蟹猴 GLP NOAEL（350 µg·h/mL，再高一档即现脑微出血！）的整整两倍！偏偏靶点酶抑制在 20 mg 就已高达 96% 彻底饱和！这几乎一字不差复刻了 2016 年法国 BIA 10-2474 健康人脑出血惨案的前夜——今晚 SRC 必须由临床药理一票叫停！",
+    "walkthroughZh": "读信时先核对以下问题。复算 10、20、40 mg 的单剂总 AUC 并报告幂模型外推的不确定性。按单剂拟合，50 mg 的 AUC₀–∞ 约 228 µg·h/mL。是否在重复给药后超限取决于时间依赖变化及个体差异。",
     "assetProfile": [
       {
         "label": "Asset & High-Risk Pharmacology",
@@ -62,7 +62,7 @@
       },
       {
         "label": "Projected Catastrophic Overrun",
-        "value": "80 mg SAD Predicted AUC ~ 450 µg·h/mL; 50 mg QD MAD (R_ac ~ 2.5×) Predicted AUC_ss > 580 µg·h/mL!"
+        "value": "SAD and MAD projections require separate checks. Do not apply the first-interval accumulation ratio to single-dose AUC to infinity."
       },
       {
         "label": "Historical & Regulatory Anchor",
@@ -87,7 +87,7 @@
         "quoteEn": "Hold everything! In our 28-day cyno GLP study, the NOAEL was 350 ug*hr/mL and the very next dose level produced irreversible focal CNS vascular lesions with zero prodromal warning signs! If human exposure exceeds 350 ug*hr/mL, we are flying completely blind above a steep neurotoxicity cliff!",
         "subtextZh": "毒理总监一眼看出致命杀机：无前驱预警症状的陡峭中枢神经血管毒性，绝对零容忍越过 350 µg·h/mL NOAEL 暴露封顶！",
         "validConcernZh": "绝对禁止健康受试者暴露越过不可逆 CNS 毒性的 GLP NOAEL 封顶线。",
-        "blindSpotZh": "需要临床药理把非线性幂模型（β = 1.45）与 32 小时半衰期对应的 MAD 稳态蓄积比（R_ac ≈ 2.5×）精确耦合，算出究竟多低的 MAD 剂量（如 10–25 mg）才能稳稳守住 350 µg·h/mL 红线。"
+        "blindSpotZh": "必须先写清积分区间。半衰期延长不足以证明稳态间隔 AUC 应等于单剂总 AUC 乘以 Rac。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -110,12 +110,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：立即否决 80 mg SAD 与 50 mg MAD 并封顶 SAD 于 40 mg；鉴于 20 mg 已达 96% 靶点饱和，将 MAD 严锁于 5/10/20 mg 顺序爬坡并设 Day 5 中期 PK 核查，严守 350 µg·h/mL 暴露红线",
-        "summaryZh": "真正挽救健康志愿者生命、100% 践行 BIA 10-2474 血泪教训与 EMA 2017 FIH 修订铁律的 Principal 级标杆决策：① 立即叫停预测双双击穿 350 µg·h/mL GLP 不可逆脑毒红线的 80 mg SAD（~450）与 50 mg MAD（>580）；② 牢牢抓住「20 mg 已实现 96% 靶点酶抑制（PD 完全饱和）」的黄金药理事实——健康人无需寻找 MTD，安全治疗窗口恰恰落在 5–20 mg 区间；③ 用非线性饱和清除/TDI 模型把 MAD 精确压低至 5 → 10 → 20 mg QD 逐级顺序爬坡（绝不跳级并行！），设置 Day 1/3/5/7/10 实时 PK 与血浆脱靶生物标志物监测，并将「预测下队列均值或任一个体 AUC_ss 触及 350 µg·h/mL」固化为不可逾越的硬停药红线！",
+        "label": "方案 B：暂缓跨档递增，复核单次 AUC 的积分区间和多次给药的时间依赖性，结合已见药效平台与个体风险重评方案",
+        "summaryZh": "有非线性或清除随时间改变时需根据重复给药数据更新模型。20 mg 时观察到 96% 抑制，仍需了解作用持续时间和脱靶风险。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 EMA 2017 FIH 指南与 FDA 后 BIA 10-2474 监管铁律（药理饱和即止步、严守 GLP 暴露封顶、逐级序列核验实测 PK/PD），零伦理与合规隐患。",
-        "scientificCritiqueZh": "精准捕捉「剂量依赖性 β=1.45 暴增 + 半衰期 14→32 h 延长 + 多日 R_ac 蓄积 + 潜在时间依赖性自抑制（TDI）」四重叠加悬崖，将治疗窗完美锚定在安全高效低剂量区。",
-        "crossFunctionalImpactZh": "不仅保住了健康受试者安全与公司声誉，更揭示 CNS-740 实际是个极低剂量（5–20 mg QD）强效口服神药，反为商业化大幅降本增效！"
+        "regulatoryRiskZh": "BIA 10-2474 的临床报告提示重视延迟毒性，并未证实本案假定的饱和清除或自抑制机制。350 µg·h/mL 是案情限制，不能表述为监管通用上限。",
+        "scientificCritiqueZh": "原案的单剂 AUC 已外推到无穷。β≈1.45 时翻倍约增至 2.73 倍，不能再把单剂总 AUC 乘以蓄积比来推算稳态间隔 AUC。",
+        "crossFunctionalImpactZh": "复核神经系统信号、靶点抑制和随访长度，在迟发风险未明时暂缓递增。"
       },
       {
         "id": "OPT_C",
@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "fih_sad_mad_escalation",
-    "simulatorTitleZh": "FIH SAD/MAD 剂量爬坡、幂模型非线性（β）与 EMA 2017 GLP 暴露封顶红线模拟器",
+    "simulatorTitleZh": "固定阶梯与暴露上限比较",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 先改半衰期和幂指数，超限会提前吗？",
@@ -235,34 +235,30 @@
         "title": "超比例非线性剂量比例幂模型与 Smith (2000) 等效区间判定",
         "latex": "\\text{AUC}(D) = \\alpha \\cdot D^{\\beta} \\implies \\frac{\\text{AUC}(r \\cdot D)}{\\text{AUC}(D)} = r^{\\beta}, \\qquad \\beta = 1.45, r = 2 \\implies 2^{1.45} = 2.73\\times",
         "variablesZh": [
-          "\\beta：剂量比例幂指数（β = 1.0 为严格线性；β > 1.25–1.30 警示代谢酶饱和、转运体饱和或机制性自抑制引发超比例暴增）",
-          "r = D_{\\text{next}}/D_{\\text{curr}}：相邻队列剂量递增倍率；在 β = 1.45 下，看似常规的 2 倍递增实际引爆 2.73 倍暴露跳升！",
-          "\\text{Smith (2000) 判据}：线性比例 90% 置信区间须落入 1 + \\ln(\\theta_L)/\\ln(r) \\text{ 至 } 1 + \\ln(\\theta_H)/\\ln(r) 区间内"
+          "D 为剂量，β 为对数剂量与对数 AUC 回归斜率，α 的单位随 β 和剂量单位改变。"
         ],
-        "interpretationZh": "一旦早期 SAD 出现 β > 1.3 的超比例拐点，必须立刻废弃机械 2× 翻倍阶梯，改用 Michaelis-Menten 饱和清除模型实时重算下队列暴露预测边界。"
+        "interpretationZh": "斜率大于 1 提示超比例，需报告估计区间。不能仅凭 β 指认酶饱和或时间依赖性抑制。"
       },
       {
-        "title": "多剂量 MAD 稳态蓄积比（R_ac）叠加非线性消除与 EMA 2017 GLP 暴露封顶红线",
-        "latex": "R_{\\text{ac}} = \\frac{1}{1 - e^{-k_e \\tau}} = \\frac{1}{1 - 2^{-\\tau / t_{1/2}(D)}}, \\qquad \\text{AUC}_{\\text{ss,pred}}(D_{\\text{MAD}}) = \\text{AUC}_{\\text{SD}}(D_{\\text{MAD}}) \\cdot R_{\\text{ac}} \\cdot F_{\\text{TDI}} \\le \\text{AUC}_{\\text{NOAEL,cap}}",
+        "title": "单剂总 AUC 与首间隔 AUC",
+        "latex": "AUC_{ss,\\tau}=AUC_{SD,0-\\infty},\\quad R_{ac}=\\frac{AUC_{ss,\\tau}}{AUC_{SD,0-\\tau}}\\approx\\frac{1}{1-2^{-\\tau/t_{1/2}}}",
         "variablesZh": [
-          "t_{1/2}(D)：呈剂量依赖性延长的末端消除半衰期（本案从 14 h 拉长至 32 h，推动 Q24H 理论蓄积比 R_ac 从 1.44× 跃升至 2.46×！）",
-          "F_{\\text{TDI}}：若存在时间依赖性酶自抑制（TDI），多日连续给药后的实际稳态蓄积甚至高于单次线性叠加预测（AUC_ss,tau > AUC_0-inf,SD）",
-          "\\text{AUC}_{\\text{NOAEL,cap}}：EMA 2017 FIH 修订指南强制要求写死在方案中的硬暴露停药红线（本案食蟹猴 28 天 GLP NOAEL = 350 µg·h/mL）"
+          "第一式要求线性时不变，第二式末项假设瞬时输入和单指数消除。"
         ],
-        "interpretationZh": "单次 AUC 看似还在红线内（如 50 mg 单次 ~225），一旦乘以长半衰期多日蓄积 R_ac（2.5×）与潜在自抑制系数，MAD 第 5 天即惨烈击穿不可逆脑毒上限——这正是 BIA 10-2474 悲剧的核心定量真相。"
+        "interpretationZh": "本案非线性明显，单剂外推需另列时间依赖情景，不能用单个蓄积比确定稳态。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
         "title": "FIH 超比例幂模型拟合（β = 1.45）、MAD 蓄积外推与 EMA 2017 暴露封顶校验 Python 脚本",
-        "code": "import math\nimport numpy as np\n\n# CNS-740 Observed SAD Cohort 1-3 PK\ndoses_obs = np.array([10.0, 20.0, 40.0])\naucs_obs  = np.array([22.0, 60.0, 165.0])\nt12_obs   = np.array([14.0, 20.0, 32.0])\nnoael_cap = 350.0 # Cyno 28-day GLP NOAEL AUC cap (ug*hr/mL)\ntau_hr    = 24.0  # QD dosing\n\n# 1. Fit Power Model: log(AUC) = log(alpha) + beta * log(Dose)\nbeta, log_alpha = np.polyfit(np.log(doses_obs), np.log(aucs_obs), 1)\nalpha = math.exp(log_alpha)\nprint(f'Fitted Power Model: AUC = {alpha:.3f} * Dose^{beta:.2f} (Supraproportional Alert: {beta > 1.25})')\n\n# 2. Forecast Proposed Dangerous Doses vs Safe MAD Regimens\nscenarios = [\n    ('Proposed 80 mg SAD (Single)', 80.0, 40.0, False),\n    ('Proposed 50 mg MAD (QD x10d)', 50.0, 36.0, True),\n    ('Safe 5 mg MAD (QD x10d)',       5.0, 14.0, True),\n    ('Safe 10 mg MAD (QD x10d)',     10.0, 16.0, True),\n    ('Safe 20 mg MAD (QD x10d)',     20.0, 22.0, True),\n]\nfor label, dose, t12, is_mad in scenarios:\n    sd_auc = alpha * (dose ** beta)\n    rac = 1.0 / (1.0 - 2.0 ** (-tau_hr / t12)) if is_mad else 1.0\n    # Include conservative 1.25x safety margin for potential TDI on repeat dosing\n    tdi_buf = 1.25 if is_mad else 1.0\n    proj_auc = sd_auc * rac * tdi_buf\n    status = 'STOP — EXCEEDS NOAEL CAP!' if proj_auc > noael_cap else 'SAFE (Within EMA Cap)'\n    print(f'{label:30s} | Pred AUC: {proj_auc:6.1f} ug*h/mL (R_ac={rac:.2f}x) -> {status}')",
-        "purposeZh": "30 秒内在 SRC 会上跑出实证警告：清晰证明 80 mg SAD 与 50 mg MAD 均惨烈击穿 350 µg·h/mL 脑毒红线，而 5–20 mg QD MAD 稳稳居于安全区且覆盖 96% 靶点抑制。"
+        "code": "import math\nimport numpy as np\n\n# CNS-740 Observed SAD Cohort 1-3 PK\ndoses_obs = np.array([10.0, 20.0, 40.0])\naucs_obs  = np.array([22.0, 60.0, 165.0])\nt12_obs   = np.array([14.0, 20.0, 32.0])\nnoael_cap = 350.0 # Cyno 28-day GLP NOAEL AUC cap (ug*hr/mL)\ntau_hr    = 24.0  # QD dosing\n\n# 1. Fit Power Model: log(AUC) = log(alpha) + beta * log(Dose)\nbeta, log_alpha = np.polyfit(np.log(doses_obs), np.log(aucs_obs), 1)\nalpha = math.exp(log_alpha)\nprint(f'Fitted Power Model: AUC = {alpha:.3f} * Dose^{beta:.2f} (Supraproportional Alert: {beta > 1.25})')\n\n# 2. Compare single-dose total AUC and steady-state interval AUC scenarios\nscenarios = [\n    ('Proposed 80 mg SAD (Single)', 80.0, 40.0, False),\n    ('Proposed 50 mg MAD (QD x10d)', 50.0, 36.0, True),\n    ('Test 5 mg MAD (QD x10d)',       5.0, 14.0, True),\n    ('Test 10 mg MAD (QD x10d)',     10.0, 16.0, True),\n    ('Test 20 mg MAD (QD x10d)',     20.0, 22.0, True),\n]\nfor label, dose, t12, is_mad in scenarios:\n    sd_auc = alpha * (dose ** beta)\n    rac = 1.0 / (1.0 - 2.0 ** (-tau_hr / t12)) if is_mad else 1.0\n    # Include conservative 1.25x safety margin for potential TDI on repeat dosing\n    tdi_buf = 1.25 if is_mad else 1.0\n    proj_auc = sd_auc * tdi_buf\n    status = 'STOP — EXCEEDS NOAEL CAP!' if proj_auc > noael_cap else 'Below case cap'\n    print(f'{label:30s} | Pred AUC: {proj_auc:6.1f} ug*h/mL (R_ac for first interval only={rac:.2f}x) -> {status}')",
+        "purposeZh": "面板用 β=1.55、上限 300 和首间隔 AUC。与案情 β≈1.45、上限 350 及 AUC₀–∞ 分开计算。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "CNS-740 超比例非线性暴增（β=1.55）触发 EMA 暴露封顶红线",
-      "targetHintZh": "对比 2× 激进爬坡与改良斐波那契在 β=1.55 非线性下提前撞破 NOAEL AUC 封顶的队列。",
+      "labelZh": "CNS-740 · 固定阶梯与暴露上限比较",
+      "targetHintZh": "面板用 β=1.55、上限 300 和首间隔 AUC。与案情 β≈1.45、上限 350 及 AUC₀–∞ 分开计算。",
       "params": {
         "startDose": 10,
         "scheme": "TWO_FOLD_STANDARD",
@@ -274,25 +270,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理在 SRC 紧急会议上亮出 β = 1.45 超比例幂模型拟合、14→32 h 半衰期延长曲线及 BIA 10-2474 暴露悬崖仿真，一票否决 80 mg SAD 与 50 mg MAD 激进提议：立即封顶 SAD 于 40 mg，依据 20 mg 已实现 96% 脑靶点饱和的 PD 平台将 10 天 MAD 安全锚定于 5 → 10 → 20 mg QD 序列爬坡，并在方案中植入 Day 1/3/5/10 实时 PK/TDI 监测与严格 350 µg·h/mL 硬封顶红线，成功化险为夷并安全确立 10–15 mg QD 作为 Phase 2 黄金高效低毒剂量。",
+    "executiveSummaryZh": "原案的单剂 AUC 已外推到无穷。β≈1.45 时翻倍约增至 2.73 倍，不能再把单剂总 AUC 乘以蓄积比来推算稳态间隔 AUC。有非线性或清除随时间改变时需根据重复给药数据更新模型。20 mg 时观察到 96% 抑制，仍需了解作用持续时间和脱靶风险。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：SRC 紧急制动——终止 80 mg SAD 与 50 mg MAD 并查明非线性根源",
-        "detailZh": "向 SRC、IRB 与管理层递交非线性 PK 风险预警备忘录，立即叫停 80 mg SAD 与 50 mg MAD；同步联动 DMPK 紧急核查人肝微粒体 CYP 时间依赖性抑制（TDI / k_inact / K_I）与高浓度代谢饱和 Km，排查是否存在重复给药进一步放大蓄积的隐患。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "复算 10、20、40 mg 的单剂总 AUC 并报告幂模型外推的不确定性。",
         "deliverable": "Emergency SRC Nonlinear PK Escalation Halt & TDI Investigation Memo"
       },
       {
-        "stepTitle": "第二步：以「PD 饱和平台（96% @ 20 mg）+ EMA 暴露封顶」重构低剂量序列 MAD",
-        "detailZh": "彻底摒弃健康人寻找 MTD 陋习，采用 5 → 10 → 20 mg QD 顺序爬坡（每队列必须审毕全部 10 天实测稳态 AUC 与 95 百分位个体上限 < 350 µg·h/mL 方可进入下一队列，严禁 SAD/MAD 盲目重叠），全面配备 1+1 哨兵给药与神经影像/认知安全监测。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "按单剂拟合，50 mg 的 AUC₀–∞ 约 228 µg·h/mL。是否在重复给药后超限取决于时间依赖变化及个体差异。",
         "deliverable": "Revised EMA-2017-Compliant MAD Escalation Charter & Stopping Rules"
       },
       {
-        "stepTitle": "第三步：建立 Michaelis-Menten 饱和清除 PopPK/PD 模型锁定 Phase 2 精准治疗窗",
-        "detailZh": "用 SAD + MAD 完整实测数据拟合含饱和清除（Vmax/Km）与靶点酶周转（Turnover PD）的机制性 PopPK/PD 模型，确立 10–15 mg QD 在近线性安全区即可维持 >85–90% 24 小时持久靶点抑制且距 350 µg·h/mL 红线保留 >5 倍安全边际。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "复核神经系统信号、靶点抑制和随访长度，在迟发风险未明时暂缓递增。",
         "deliverable": "Integrated Nonlinear PopPK/PD Report & Phase 2a Dose Justification Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "自 2016 年法国 BIA 10-2474 悲剧引发 EMA 2017 FIH 全面修订及 FDA 强化神经/不可逆酶抑制剂 FIH 审查后，美欧监管机构对「超比例非线性暴露（β > 1.3）、半衰期随剂量延长、已达 >90% 靶点饱和仍继续在健康人爬坡」实行绝对零容忍！主动因非线性 PK 紧急刹车、以 PD 饱和与 GLP NOAEL 暴露封顶定标低剂量 MAD，是赢得监管极高信赖的标杆实践。",
+    "fdaNegotiationDynamicsZh": "BIA 10-2474 的临床报告提示重视延迟毒性，并未证实本案假定的饱和清除或自抑制机制。350 µg·h/mL 是案情限制，不能表述为监管通用上限。",
     "relatedPrecedentIds": [
       "P52-BIA102474-FIH-NONLINEAR",
       "P51-TGN1412-MABEL-FIH"
@@ -308,29 +304,29 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用 BIA 10-2474 历史血案与 96% 靶点饱和事实说服研究者立刻放弃「没症状就继续翻倍」惯性",
-        "whatToSayEn": "I know all 6 volunteers at 40 mg feel totally fine right now — and that is the exact trap that made BIA 10-2474 fatal. At 20 mg, our volunteers already achieved 96% target enzyme inhibition, yet our PK exponent jumped to beta = 1.45 and half-life more than doubled to 32 hours. Pushing to 80 mg SAD or 50 mg MAD will blast right past our 350 ug*hr/mL irreversible CNS neurotoxicity cap with zero added pharmacologic benefit. Stopping at 40 mg SAD and running MAD at 5–20 mg protects our volunteers and still delivers full clinical efficacy.",
-        "whyItWorksZh": "一句「没有临床前驱症状恰恰是 BIA 10-2474 最致命的陷阱」叠加「20 mg 已 96% 靶点饱和无任何额外药理收益」，瞬间击穿传统找 MTD 执念！",
+        "whatToSayEn": "The half-life changed across cohorts. Please review delayed effects before considering further escalation.",
+        "whyItWorksZh": "复算 10、20、40 mg 的单剂总 AUC 并报告幂模型外推的不确定性。",
         "pitfallToAvoidZh": "绝不在没有给出明确可执行的低剂量 MAD（5/10/20 mg）替代方案前单方面喊停，要同时展现如何安全快速推进 Phase 2。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "迅速动员 DMPK 排查超比例暴露与半衰期延长的酶学机制（CYP 饱和 vs TDI 自抑制）",
-        "whatToSayEn": "The steep beta = 1.45 jump paired with a 14-to-32 hour half-life prolongation screams saturable clearance or mechanism-based CYP inactivation (TDI). Can DMPK run a rapid IC50-shift / k_inact check right away? If TDI is present, Day 10 MAD accumulation could exceed linear R_ac = 2.5x — which makes our Day 1/3/5 interim PK safety gate at 5 and 10 mg non-negotiable.",
-        "whyItWorksZh": "把临床观察到的 PK 异常第一时间反馈给 DMPK 查明底层酶学机理，建立「临床发现 -> 体外机制复核 -> 临床安全护栏升级」黄金闭环。",
+        "whatToSayEn": "The single-dose values include the terminal tail. Applying the first-interval accumulation ratio again would count that exposure twice.",
+        "whyItWorksZh": "按单剂拟合，50 mg 的 AUC₀–∞ 约 228 µg·h/mL。是否在重复给药后超限取决于时间依赖变化及个体差异。",
         "pitfallToAvoidZh": "切勿假设单次给药半衰期 32 h 就能完全预测多日给药——若存在 TDI，多日蓄积可能再多翻一倍！"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "主动、透明地向 FDA/EMA 备案非实质性或快速安全更新，展现模范级 EMA 2017 合规治理",
-        "whatToSayEn": "By halting above 40 mg SAD and re-anchoring MAD to 5–20 mg strictly under our 350 ug*hr/mL NOAEL cap — where target inhibition is already >90% — we are executing the 2017 EMA FIH guideline to the letter. Let's document the SRC nonlinear PK memo cleanly in the Trial Master File and notify regulatory/IRB per protocol safety provisions.",
-        "whyItWorksZh": "主动践行 EMA 2017 暴露封顶并在 TMF 留存完整 SRC 定量决策链，在未来 EOP1/NDA 审评与 BIMO 核查中成为顶级加分项。",
+        "whatToSayEn": "We will report the assumptions behind the case exposure cap and evaluate changes in clearance under repeated dosing.",
+        "whyItWorksZh": "复核神经系统信号、靶点抑制和随访长度，在迟发风险未明时暂缓递增。",
         "pitfallToAvoidZh": "切忌私下口头取消 80 mg 却不留存正式 SRC 定量建模会议纪要，审计追踪必须 100% 完备。"
       }
     ],
     "workplaceTemplate": {
       "title": "Urgent SRC Nonlinear PK Escalation Halt & EMA 2017 Exposure-Capped MAD Charter",
       "templateType": "SRC Emergency Safety & PK Decision Memo",
-      "contentEn": "URGENT SRC DETERMINATION — CNS-740 NONLINEAR PK HALT & MAD RE-CALIBRATION\n\n1. Emerging Cohort 1–3 PK/PD Evidence:\n   - Observed SAD AUC_inf: 10 mg = 22 | 20 mg = 60 | 40 mg = 165 ug*hr/mL (Power beta = 1.45; 2x dose -> 2.73x AUC).\n   - Terminal Half-Life Prolongation: 14 hr (10 mg) -> 20 hr (20 mg) -> 32 hr (40 mg), indicating clearance saturation / potential TDI.\n   - Target Engagement Plateau: 96% target enzyme inhibition already reached at 20 mg.\n\n2. Mandatory Escalation Halt (EMA 2017 GLP Exposure Cap = 350 ug*hr/mL):\n   - REJECTED: 80 mg SAD (projected mean AUC ~450 ug*hr/mL > NOAEL cap) and 50 mg QD MAD (projected AUC_ss >580 ug*hr/mL > 1.6x NOAEL cap).\n   - Hard Rule: No further SAD escalation above 40 mg; zero overlap between unreviewed cohorts.\n\n3. Re-Anchored Sequential MAD Plan:\n   - Approved MAD Cohorts: 5 mg -> 10 mg -> 20 mg QD x 10 days (strictly sequential; 1+1 sentinel per cohort).\n   - Interim PK Gate: Real-time Day 1, Day 5, and Day 10 PK & linearity ratio (AUC_tau,ss / AUC_inf,SD) check to rule out unpredicted TDI accumulation; hard stop if projected next cohort mean or any individual exceeds 350 ug*hr/mL.",
+      "contentEn": "CNS-740 · Review before further escalation\n\nThe reported single-dose AUC values include the extrapolated tail. Under linear superposition this total already equals steady-state interval AUC. Multiplying it again by the accumulation factor overstates exposure.\n\nHold the proposed escalation pending review of the prolonged half-life and the pharmacodynamic plateau. Update the time-dependent clearance hypothesis with repeat-dose observations before using it to predict cap exceedance.",
       "usageNotesZh": "在 FIH 安全审评委员会（SRC）突发非线性暴露暴增的当夜签发，作为停止盲目爬坡、保护健康受试者及应对监管审计的核心法定文档。"
     }
   },
@@ -382,7 +378,7 @@
         },
         "quantitativeDesignSpecZh": "在 MAD 每个队列中强制计算线性指数 R_lin = AUC_0-24,Day10 / AUC_0-inf,Day1；若 R_lin > 1.30 确证时间依赖性自抑制（TDI），立即用含酶失活（k_inact/K_I）的 PBPK 模型重算下一 MAD 队列上限。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Clinical Operations、MD 与法规事务把「实测 PK 先行序列门控」硬编码写入 FIH 方案与 SRC Charter。",
-        "referenceAnchor": "van Gerven & Bonelli (EMA 2017 Commentary, PMID 29451320); Kerbrat et al. (NEJM 2016, PMID 27806235)"
+        "referenceAnchor": "van Gerven & Bonelli (2018 commentary on the 2017 EMA revision, PMID 29451320); Kerbrat et al. (NEJM 2016, PMID 27806235)"
       },
       {
         "issueId": "C74-ISS-2",
@@ -526,7 +522,7 @@
         },
         "quantitativeDesignSpecZh": "执行 N=5,000 虚拟人群非线性 PopPK/PD 蒙特卡洛仿真（整合 CL 35% IIV、饱和 Km、轻度肝损及体重协变量），以「99% 虚拟患者稳态 AUC_ss < 0.6× NOAEL 且 ≥85% 患者维持靶点抑制 ≥80%」作为 Phase 2 剂量锁定标准。",
         "crossFunctionalAlignmentZh": "由 PMx、Biostatistics 与临床神经科团队在 EOP1 剂量决策会上共审第 95/99 百分位风险热图并锁死 5/10 mg QD 方案。",
-        "referenceAnchor": "EMA FIH Guideline (2017, PMID 29451320); Smith et al. (Pharm Res 2000, PMID 11145235)"
+        "referenceAnchor": "van Gerven & Bonelli (2018), commentary on EMA FIH Rev. 1 (PMID 29451320); Smith et al. (Pharm Res 2000, PMID 11145235)"
       }
     ],
     "middStrategyMatrix": [

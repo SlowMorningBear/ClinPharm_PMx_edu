@@ -1,7 +1,24 @@
 // Pin revisions to the edited question sets. Reorganising tracks must not re-version answers.
 const revisionTwo = new Set(['C38', 'C65', 'C105', 'C106', 'C107', 'C108', 'C109', 'C110', 'C111', 'C112', 'C116']);
-export function questionRevision(caseId: string) {
-  return revisionTwo.has(caseId) ? 2 : 1;
+// This review changed only some questions within each case. Keep the
+// original edition for untouched siblings, including in portable records.
+const revisedMain = new Set([
+  'C03', 'C05', 'C06', 'C09', 'C11', 'C15', 'C18', 'C19', 'C20', 'C21', 'C25',
+  'C26', 'C27', 'C28', 'C30', 'C32', 'C33', 'C36', 'C39', 'C41', 'C42', 'C44',
+  'C45', 'C46', 'C47', 'C49', 'C50', 'C51', 'C55', 'C56', 'C57', 'C59', 'C60',
+  'C61', 'C62', 'C63', 'C64', 'C66', 'C67', 'C68', 'C69', 'C70', 'C71', 'C72',
+  'C73', 'C74', 'C75', 'C76', 'C77', 'C78', 'C79', 'C81', 'C82', 'C83', 'C84',
+  'C85', 'C86', 'C87', 'C88', 'C89', 'C90', 'C91', 'C92', 'C93', 'C94', 'C95',
+  'C96', 'C98', 'C99', 'C100', 'C101', 'C102', 'C103', 'C104', 'C113', 'C114', 'C115',
+  'C117', 'C118',
+]);
+const revisedMini = new Set([
+  'C03-ISS-3', 'C21-ISS-01', 'C22-ISS-02', 'C23-ISS-01', 'C46-ISS-1', 'C49-ISS-1', 'C58-ISS-1', 'C62-ISS-1', 'C65-ISS-3', 'C67-ISS-3', 'C105-ISS-4',
+  'C114-ISS-4',
+]);
+export function questionRevision(caseId: string, question = 'main') {
+  const prior = revisionTwo.has(caseId) ? 2 : 1;
+  return (question === 'main' ? revisedMain.has(caseId) : revisedMini.has(question)) ? prior + 1 : prior;
 }
 
 export function visibleOptionLabel(label: string) {

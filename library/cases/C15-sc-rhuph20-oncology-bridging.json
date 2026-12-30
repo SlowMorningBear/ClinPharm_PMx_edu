@@ -30,9 +30,9 @@
     "Lifecycle Management"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的项目 IO-SC01 专利悬崖皮下桥接设计会为综合美国大型药企免疫肿瘤 LCM 实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Opdivo Qvantig (BLA 761381, 2024.12.27, CheckMate-67T)、Tecentriq Hybreza (BLA 761347, 2024.09.12, IMscin001) 与 Darzalex Faspro (BLA 761145, 2020.05.01) 均为已验证真实 FDA 获批先例。",
+  "scenarioDisclaimerZh": "本案例中的项目 IO-SC01 专利悬崖皮下桥接设计会为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握 FDA 肿瘤重磅单抗 rHuPH20 大体积皮下（SC）桥接的法定共同主要 PK 终点：Cycle 1 / 稳态 Cavg 与 Ctrough 几何均值比（GMR）90% CI 下限 ≥ 0.80 非劣效标准。",
+    "比较具体 SC/IV 桥接研究的 PK 终点和置信区间。平均浓度、谷浓度和 0.80 下界在本案中预设，其他产品需另行论证。",
     "学会联合 Biostatistics 根据皮下 PK 变异（CV ≈ 35–45%）与绝对生物利用度（F ≈ 65–75%）精准选定 SC 毫克剂量（确保 GMR 稳居 ~1.05–1.30 留足安全余量，而非卡在 1.00 边缘冒失手风险！）。",
     "理解为何仅需在单一代表瘤种开展随机 PK 非劣效试验即可依托 PopPK 外推至全部已获批成人实体瘤，并防范 SC 途径 ADA 升高带来的潜在审评挑战。"
   ],
@@ -114,7 +114,7 @@
       {
         "id": "OPT_C",
         "label": "方案 C：依托宽安全窗锁定 1,200 mg SC Q4W（15 mL + rHuPH20）+ 单一敏感瘤种随机 PK/ORR 桥接（n≈200/组，共同主要终点下限 ≥0.80）+ PopPK 外推全 10 瘤种",
-        "summaryZh": "利用抗 PD-1 平坦 E-R 与宽安全上限将剂量定为 1,200 mg SC Q4W（最差 F=60% 下把握度仍 >99%）；在单一高敏瘤种开展随机桥接（n≈200/组）同步验证 Cavg,d28 & Ctrough,ss 非劣效、ORR 一致性与 SC ADA，再借 PopPK 一次外推全 10 瘤种及 Q2W/Q3W。",
+        "summaryZh": "在敏感瘤种比较 SC 与 IV 的预设 PK 终点，同时评价疗效、安全性、免疫原性和高暴露风险。需独立论证适应证外推范围，双终点通过概率取决于相关性和变异。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "精准复刻 Opdivo Qvantig (CheckMate-67T, BLA 761381) 与 Tecentriq Hybreza (IMscin001, BLA 761347) 的最新 FDA 全实体瘤首轮获批蓝本，监管可预测性极高。",
         "scientificCritiqueZh": "以适度暴露裕量彻底对冲皮下生物利用度不确定性（64%–80%）与 40% CV 变异，同时借 SC 缓释平峰优势抬高谷浓度并兼顾 >100 kg 高体重亚组覆盖。",
@@ -219,9 +219,9 @@
         "variablesZh": [
           "F_{\\text{SC}}：rHuPH20 辅助下的皮下绝对生物利用度（通常 0.60–0.75）",
           "N：平行随机 PK 桥接试验每组可评价受试者人数",
-          "0.80：FDA 审评肿瘤单抗皮下桥接的法定非劣效下界（通常不卡 1.25 上界，只要暴露低于历史安全上限）"
+          "0.80 是课堂非劣界值。高暴露还要检查安全性，不能由非劣判定直接推出。"
         ],
-        "interpretationZh": "因为不卡 1.25 上界（只要 Cmax 低于历史高剂量安全天花板），提高 SC 剂量能以极低成本极大推高非劣效通过把握度！"
+        "interpretationZh": "等间隔、线性清除且两组清除相同时，F×剂量比给出稳态周期平均暴露比。无法仅由此推出首周期均值或谷浓度。课堂另假设谷浓度比为其 1.12 倍、对数标准误为其 1.08 倍。"
       }
     ],
     "codeSnippets": [
@@ -245,7 +245,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "利用 rHuPH20 透明质酸酶实现 3–5 分钟大体积肿瘤单抗皮下桥接，已被 FDA 通过 Darzalex Faspro (2020)、Tecentriq Hybreza (2024.09) 与 Opdivo Qvantig (2024.12) 固化为标准成熟路径：在单一敏感瘤种以 Cavg & Ctrough 共同主要 PK 非劣效（下限 ≥0.80）配以 ORR/安全/ADA 验证，即可依托 PopPK 一次撬动全实体瘤适应症。",
+    "executiveSummaryZh": "利用 rHuPH20 透明质酸酶实现 3–5 分钟大体积肿瘤单抗皮下桥接，已被 FDA 通过 Darzalex Faspro (2020)、Tecentriq Hybreza (2024.09) 与 Opdivo Qvantig (2024.12) 提供了不同桥接先例。本案拟采用 Cavg 与 Ctrough 双终点，另行论证界值并评价 ORR、安全、ADA 和高暴露上限。可外推的瘤种和给药间隔取决于各自的临床证据与模型适用性。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 利用宽安全上限设置抗 F 波动的 SC 桥接剂量",

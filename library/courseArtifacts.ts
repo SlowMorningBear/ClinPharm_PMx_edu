@@ -124,7 +124,7 @@ export const courseArtifacts: Record<string, CourseArtifact> = {
   C57: r('cl v ka dose', '参数相对标准误与 D 效率'),
   C58: nm('ID TIME DV TRT TSW PETCL', '分组轨迹与 sdtab_dp01 表字段', 'ad_cdrsb_ds.csv'),
   C59: nm('ID TIME DV EVID MDV AMT CMT', '复发事件与删失的似然贡献', 'hemophilia_rtte.csv'),
-  C60: r('n_per_arm n_trials p_soc delta_hat', '条件把握度与模拟成功概率'),
+  C60: r('n_per_arm n_trials p_soc delta_hat', '固定效应设计把握度与模拟成功概率'),
   C61: nm('ID TIME DV AMT EVID MDV WT EGFR AGE SEX', '混合模型预测与 sdtab610 表字段', 'pmx610_poppk.csv'),
   C62: python('i_u k_inact k_i emax_ind ec50_ind', '各时间点的酶活性和暴露比'),
   C63: nm('ID TIME DV EVID MDV DVID BASEM', '纵向预测与生存似然项', 'mm630_joint_os.csv'),

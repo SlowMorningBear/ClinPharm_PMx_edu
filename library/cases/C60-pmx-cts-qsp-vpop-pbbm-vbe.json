@@ -2,9 +2,9 @@
   "id": "C60",
   "order": 60,
   "wave": 10,
-  "titleZh": "全链路 PMx 终极整合：1,000 次虚拟 III 期 CTS 贝叶斯确信度、QSP 虚拟人群（VPop）与 PBBM 虚拟生物等效（VBE）",
+  "titleZh": "跨试验预测与仿真决策：把握度、确信度与外部验证",
   "titleEn": "End-to-End PMx Mastery: 1,000-Trial Virtual Phase 3 CTS Assurance, QSP Virtual Populations (VPop) & PBBM Virtual Bioequivalence (VBE)",
-  "subtitleZh": "面对 3 个前沿定量药理硬核战场——用参数不确定性驱动的 1,000 次 CTS 贝叶斯确信度（Assurance）替代盲目“点估计把握度 90%”、按 FDA CDER QM CoE 标准对 QSP 虚拟人群做患病率加权防过拟合、以及用 PBBM 虚拟生物等效（10×24 交叉）豁免商业片临床 BE——首席 PMx 科学家如何做出无懈可击的 ICH M15 级决策？",
+  "subtitleZh": "IMM-900 的团队想把Ⅱ期点估计直接用于Ⅲ期。分别检查参数误差、试验间变异、虚拟人群代表性和制剂外推范围。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "ICH M15"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部自免口服小分子项目 IMM-900 及其上市前 3 项高风险建模审批关卡为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 QSP 虚拟人群选择加权方法论（Rieger et al., Prog Biophys Mol Biol 2018, PMID 29902482）、PBBM 虚拟生物等效（Pepin et al., J Pharm Sci 2021, PMID 32380182；FDA PBBM Draft Guidance 2020）及 FDA CDER 定量医学卓越中心（QM CoE, 2024）框架均为已验证真实文献与监管政策。",
+  "scenarioDisclaimerZh": "本案例中的内部自免口服小分子项目 IMM-900 及其上市前 3 项高风险建模审批关卡为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "彻底区分“条件把握度（Conditional Power：把 II 期点估计当成绝对真值）”与“贝叶斯确信度（Bayesian Assurance / CTS PoS：在 1,000 次虚拟试验中对参数后验不确定性积分）”，避免因盲目乐观导致 III 期惨败。",
-    "掌握 QSP 虚拟人群（Virtual Population, VPop）的严谨校准与患病率加权（Prevalence Weighting，Rieger 2018），防止因盲目丢弃异常虚拟患者或未验证机制外推而被 FDA QM CoE 判定为过拟合。",
-    "精通生理生物药剂学模型（PBBM）+ 虚拟生物等效（VBE，多批 10×24 交叉仿真）在 CMC 溶出度安全空间（Safe Space）与免除商业片临床 BE 试验中的严苛验证标准（IVIVC / 临床非等效批验证）。"
+    "固定效应下的设计把握度、预测差值超过目标的概率、统计显著且达到目标的概率是三个不同量。先说明用途，再比较不同样本量。",
+    "确信度是预设成功事件在预测分布上的平均概率。功效曲线并非全域凹函数，传播不确定性可能改变结果的任一方向。",
+    "Rieger 的虚拟人群研究和 FDA 口服 PBBM 草案不规定本案的样本量、成功阈值或统一的虚拟试验次数。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -128,12 +128,12 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：按 ICH M15 三线治本——用 CTS 贝叶斯确信度重定 III 期 N=175/arm、按患病率加权与盲态外推重构 QSP VPop，并以快/中/慢微桥接锚定 PBBM-VBE",
-        "summaryZh": "严格按照 ICH M15 与 FDA QM CoE 风险分层框架逐项击破：① 运行 1,000 次含参数后验与试验间异质性 τ 的 CTS，把真实贝叶斯确信度从 72% 提升至 ≥85%（N=175/arm 或配期中样本量重估）；② 对 QSP VPop 实施 Rieger (2018) 似然/患病率加权（保留完整协变量相关性）并以未参与拟合的外部剂量队列做盲态验证；③ 用 1 项精简 N=16 三周期不同粒径/溶出速率健康人研究验证 PBBM 体内外相关性与分辨力，确立覆盖 10–40 µm 的溶出安全空间（Safe Space），再借 10×24 VBE 豁免后续全部上市后工艺/场地变更 BE！",
+        "label": "方案 D：预设成功事件，传播效应不确定性，另用留出数据核验虚拟人群与制剂模型",
+        "summaryZh": "固定效应下的设计把握度、预测差值超过目标的概率、统计显著且达到目标的概率是三个不同量。先说明用途，再比较不同样本量。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "三项高影响建模交付 100% 满足 ICH M15、FDA PBBM 2020 指南与 FDA CDER QM CoE 最高审评标准，一次性赢得全面监管绿灯。",
-        "scientificCritiqueZh": "贝叶斯确信度彻底消除 III 期把握度幻觉；患病率加权 + 外部盲态验证杜绝 QSP 过拟合；用 1 项低成本变体研究锚定 PBBM 分辨力后，不仅稳批 35 µm 商业片，更解锁整个生命周期的溶出安全空间与工艺变更免 BE 红利！",
-        "crossFunctionalImpactZh": "董事会看清真实 III 期投资回报、CMC 拿到宽裕商业粒径规格（大幅降低报废率）、Regulatory 与 FDA 建立顶级 MIDD 信用背书！"
+        "regulatoryRiskZh": "Rieger 的虚拟人群研究和 FDA 口服 PBBM 草案不规定本案的样本量、成功阈值或统一的虚拟试验次数。",
+        "scientificCritiqueZh": "确信度是预设成功事件在预测分布上的平均概率。功效曲线并非全域凹函数，传播不确定性可能改变结果的任一方向。",
+        "crossFunctionalImpactZh": "以不同溶出速率的批次检查分辨力，报告个体内变异、错误判等风险与模拟标准误，再讨论是否需要补充研究。"
       }
     ]
   },
@@ -227,21 +227,21 @@
     "formulas": [
       {
         "title": "临床试验仿真（CTS）贝叶斯确信度（Bayesian Assurance）积分公式",
-        "latex": "\\text{Assurance}(N) = \\int \\text{Power}\\!\\left(N \\mid \\boldsymbol{\\theta}\\right)\\,p\\!\\left(\\boldsymbol{\\theta} \\mid \\mathcal{D}_{\\text{Ph2}}\\right)\\,d\\boldsymbol{\\theta} \\approx \\frac{1}{M}\\sum_{m=1}^{M} \\mathbb{I}\\!\\left(p\\text{-val}_m < \\alpha \\;\\land\\; \\hat{\\Delta}_m \\ge \\Delta_{\\text{TPP}}\\right)",
+        "latex": "A(N)=\\int P(S\\mid N,\\theta)\\,p(\\theta\\mid D)\\,d\\theta\\ \\approx\\ M^{-1}\\sum_{m=1}^{M}\\mathbf{1}\\{Z_m\\ge1.96,\\ \\widehat{\\Delta}_m\\ge\\Delta_{\\rm TPP}\\}",
         "variablesZh": [
-          "Power(N | θ)：给定某一固定真值参数 θ 时的经典条件把握度",
-          "p(θ | D_Ph2)：从 II 期 PopPK/PD 或 MBMA 获得的模型参数后验分布（包含全部不确定性与协方差）",
-          "M = 1,000：在每轮虚拟 III 期试验前先从后验抽一组真值 θ^(m)，再叠加患者 IIV 与试验间随机效应 τ^(m) 生成完整虚拟患者数据集并执行统计检验"
+          "S 为示例的联合成功事件。若仅考虑统计成功，积分和模拟两端都应去掉目标差值条件。",
+          "θ 包括假定的真实效应与试验间异质性，D 是前期数据。",
+          "样本量为每组 N，M 为仿真次数。给定效应的设计把握度与利用期中数据计算的条件把握度不同。"
         ],
-        "interpretationZh": "贝叶斯确信度（Assurance）是条件把握度在参数后验上的数学期望。由于 Power 函数在边际区高度凹陷（Jensen 不等式），Assurance 几乎总是显著低于点估计 Power——这正是避免 III 期意外滑铁卢的量化护盾！"
+        "interpretationZh": "确信度是预设成功事件在预测分布上的平均概率。功效曲线并非全域凹函数，传播不确定性可能改变结果的任一方向。"
       },
       {
         "title": "QSP 虚拟人群患病率加权（Rieger 2018）与 PBBM 虚拟生物等效（VBE）判定准则",
-        "latex": "\\min_{\\mathbf{w} \\ge 0} \\sum_{j} \\left(\\sum_{i=1}^{K} w_i\\,f_j(\\mathbf{x}_i) - \\mu_{\\text{clin},j}\\right)^2 + \\lambda\\|\\mathbf{w}\\|_2^2, \\qquad \\text{VBE Pass}:\\; 90\\%\\,\\text{CI}(\\text{GMR}_{\\text{Cmax,AUC}}) \\subset [0.80, 1.25]",
+        "latex": "\\min_{\\mathbf{w} \\ge 0,\\ \\sum_i w_i=1} \\sum_{j} \\left(\\sum_{i=1}^{K} w_i\\,f_j(\\mathbf{x}_i) - \\mu_{\\text{clin},j}\\right)^2 + \\lambda\\|\\mathbf{w}\\|_2^2, \\qquad \\text{VBE Pass}:\\; 90\\%\\,\\text{CI}(\\text{GMR}_{\\text{Cmax,AUC}}) \\subset [0.80, 1.25]",
         "variablesZh": [
           "w_i：第 i 名机制合格虚拟患者（Plausible Patient）的患病率权重（∑w_i = 1），取代粗糙手工删除",
           "f_j(x_i)：关键临床特征与生物标志物的均值、方差及两两相关性矩匹配目标",
-          "VBE：使用经体外-体内分辨力验证的 PBBM 模型重复仿真 ≥10 批 N=24 虚拟交叉试验，检验每批的 Cmax 与 AUC 几何均值比 90% CI 均稳落 [0.80, 1.25]"
+          "VBE 示例分别检查 Cmax 和 AUC 的几何均值比区间，另需说明可接受界限、预测误差和适用产品。"
         ],
         "interpretationZh": "无论是 QSP 虚拟人群加权还是 PBBM-VBE 交叉仿真，其监管可信度的生命线都只有一条：绝不在训练集上自圆其说，必须经受外部未见条件（未见剂量或慢溶出变体批）的严格盲态外推验证！"
       }
@@ -250,13 +250,13 @@
       {
         "language": "R (nlme/lme4)",
         "title": "1,000 次虚拟 III 期 CTS 贝叶斯确信度（Bayesian Assurance vs 固定点估计 Power）完整 R 脚本",
-        "purposeZh": "对比传统点估计把握度（乐观陷阱）与完整传播参数后验不确定性 + 试验间异质性 τ 的 1,000 次虚拟 III 期 CTS 确信度，直接输出董事会与 EOP2 决策表。",
-        "code": "# 1,000-Trial Virtual Phase 3 Clinical Trial Simulation (CTS): Conditional Power vs Bayesian Assurance\nset.seed(2026)\n\nrun_cts_assurance <- function(n_per_arm = 120, n_trials = 1000,\n                              p_soc = 0.65, delta_hat = 0.18, se_delta = 0.065,\n                              tau_trial = 0.04, tpp_margin = 0.08) {\n  # 1. Naive Frequentist Conditional Power (assumes true delta === +18% with zero uncertainty)\n  p_trt_fixed <- min(0.95, p_soc + delta_hat)\n  se_fixed <- sqrt(p_trt_fixed * (1 - p_trt_fixed) / n_per_arm + p_soc * (1 - p_soc) / n_per_arm)\n  cond_power <- 1 - pnorm(1.96 - delta_hat / se_fixed)\n\n  # 2. Full 1,000-Trial CTS Bayesian Assurance (propagating Ph2 posterior SE + trial heterogeneity tau)\n  sig_pass <- logical(n_trials)\n  tpp_pass <- logical(n_trials)\n  for (m in seq_len(n_trials)) {\n    true_delta_m <- rnorm(1, mean = delta_hat, sd = sqrt(se_delta^2 + tau_trial^2))\n    p_trt_m <- min(0.96, max(0.05, p_soc + true_delta_m))\n    y_trt <- rbinom(1, n_per_arm, p_trt_m) / n_per_arm\n    y_soc <- rbinom(1, n_per_arm, p_soc) / n_per_arm\n    obs_diff <- y_trt - y_soc\n    se_obs <- sqrt(y_trt * (1 - y_trt) / n_per_arm + y_soc * (1 - y_soc) / n_per_arm + 1e-6)\n    z_stat <- obs_diff / se_obs\n    sig_pass[m] <- (z_stat >= 1.96)\n    tpp_pass[m] <- (z_stat >= 1.96) && (obs_diff >= tpp_margin)\n  }\n  c(N_per_arm = n_per_arm,\n    Naive_Cond_Power_pct = round(cond_power * 100, 1),\n    CTS_Assurance_StatSig_pct = round(mean(sig_pass) * 100, 1),\n    CTS_Assurance_BeatTPP_pct = round(mean(tpp_pass) * 100, 1))\n}\n\nresults <- do.call(rbind, lapply(c(120, 150, 175, 220), run_cts_assurance))\nprint(results)"
+        "purposeZh": "独立情景。用正态效应抽样和二项结局估计单侧成功率，另列同时满足目标差异的比例与蒙特卡洛标准误。没有期中数据。",
+        "code": "# 1,000-Trial Virtual Phase 3 Clinical Trial Simulation (CTS): Conditional Power vs Bayesian Assurance\nset.seed(2026)\n\nrun_cts_assurance <- function(n_per_arm = 120, n_trials = 1000,\n                              p_soc = 0.65, delta_hat = 0.18, se_delta = 0.065,\n                              tau_trial = 0.04, tpp_margin = 0.08) {\n  # 1. Fixed-effect design power (assumes true delta === +18% with zero uncertainty)\n  p_trt_fixed <- min(0.96, max(0.05, p_soc + delta_hat))\n  se_fixed <- sqrt(p_trt_fixed * (1 - p_trt_fixed) / n_per_arm + p_soc * (1 - p_soc) / n_per_arm)\n  cond_power <- 1 - pnorm(1.96 - (p_trt_fixed - p_soc) / se_fixed)\n\n  # 2. Full 1,000-Trial CTS Bayesian Assurance (propagating Ph2 posterior SE + trial heterogeneity tau)\n  sig_pass <- logical(n_trials)\n  tpp_pass <- logical(n_trials)\n  for (m in seq_len(n_trials)) {\n    true_delta_m <- rnorm(1, mean = delta_hat, sd = sqrt(se_delta^2 + tau_trial^2))\n    p_trt_m <- min(0.96, max(0.05, p_soc + true_delta_m))\n    y_trt <- rbinom(1, n_per_arm, p_trt_m) / n_per_arm\n    y_soc <- rbinom(1, n_per_arm, p_soc) / n_per_arm\n    obs_diff <- y_trt - y_soc\n    se_obs <- sqrt(y_trt * (1 - y_trt) / n_per_arm + y_soc * (1 - y_soc) / n_per_arm + 1e-6)\n    z_stat <- obs_diff / se_obs\n    sig_pass[m] <- (z_stat >= 1.96)\n    tpp_pass[m] <- (z_stat >= 1.96) && (obs_diff >= tpp_margin)\n  }\n  c(N_per_arm = n_per_arm,\n    Design_Power_pct = round(cond_power * 100, 1),\n    CTS_Assurance_StatSig_pct = round(mean(sig_pass) * 100, 1),\n    Joint_MCSE_pct = 100 * sd(tpp_pass) / sqrt(n_trials),\n    CTS_Assurance_BeatTPP_pct = round(mean(tpp_pass) * 100, 1))\n}\n\nresults <- do.call(rbind, lapply(c(120, 150, 175, 220), run_cts_assurance))\nprint(results)"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "IMM-900 虚拟 III 期 CTS：N=40/臂小样本 Phase 2 异质性 τ=6.5% 警示",
-      "targetHintZh": "提高试验间异质性 τ=6.5% 并扩大 III 期每臂样本量至 220，权衡 TPP 达标概率。",
+      "labelZh": "IMM-900 正态预测示例，试验间标准差为 6.5 个百分点",
+      "targetHintZh": "比较每臂人数对预测区间的影响，再与独立的 R 仿真情景对照。",
       "params": {
         "dose": 120,
         "emax": 72,
@@ -269,25 +269,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "这三项终极 PMx 工具（CTS 贝叶斯确信度、QSP 患病率加权 VPop 与 PBBM 虚拟生物等效 VBE）代表了 ICH M15 时代定量药理学的最高水位线：不粉饰模型、不走无验证外推捷径，用 1,000 次后验不确定性仿真戳破点估计把握度幻觉，用患病率加权与外部盲态外推守住 QSP 科学底线，用精简溶出变体微桥接锚定 PBBM Safe Space 解锁整个上市后生命周期的免 BE 红利。",
+    "executiveSummaryZh": "固定效应下的设计把握度、预测差值超过目标的概率、统计显著且达到目标的概率是三个不同量。先说明用途，再比较不同样本量。确信度是预设成功事件在预测分布上的平均概率。功效曲线并非全域凹函数，传播不确定性可能改变结果的任一方向。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "1. 执行 1,000 次 CTS 贝叶斯确信度定标 III 期样本量与期中自适应",
-        "detailZh": "传播 II 期参数后验协方差矩阵、依从性/脱落与试验间异质性 τ，向董事会直观呈现 N=120 vs 175 的真实 PoS 差，结合非破盲/盲态期中样本量重估（SSR）锁定 ≥85% 确信度。",
+        "stepTitle": "1. 区分两套计算",
+        "detailZh": "界面预设每臂 220 人，按正态近似计算超过 10 个百分点的概率 73.5%。R 脚本另设对照率、差值和 8 个百分点目标，不能互换输出。",
         "deliverable": "Phase 3 CTS Bayesian Assurance & SSR Operating Characteristics"
       },
       {
-        "stepTitle": "2. 重构 QSP 虚拟人群（患病率加权 + 外部未见队列盲态检验）",
-        "detailZh": "废弃手工删点，按 Rieger (2018) 对机制合格虚拟患者施加最优患病率权重匹配基线分布与相关性，并以未参与校准的外部剂量/生物标志物队列做严格前瞻校验。",
+        "stepTitle": "2. 检验虚拟人群",
+        "detailZh": "检查边际分布、协方差、极端权重与有效样本量。用未参与加权的队列验证预测。",
         "deliverable": "ICH M15 / QM CoE Compliant QSP VPop Validation Report"
       },
       {
-        "stepTitle": "3. 精简 3 批变体 rBA 锚定 PBBM Safe Space + 10×24 虚拟 VBE",
-        "detailZh": "用 N=16 三周期（15 µm 快释、30 µm 目标、50 µm 慢释变体）验证 GastroPlus/Simcyp 体内外分辨力，再运行 10 批 24 例虚拟交叉 VBE 锁定 10–40 µm 商业粒径放行安全空间。",
+        "stepTitle": "3. 界定制剂模型的适用范围",
+        "detailZh": "以不同溶出速率的批次检查分辨力，报告个体内变异、错误判等风险与模拟标准误，再讨论是否需要补充研究。",
         "deliverable": "PBBM Safe Space & VBE Biowaiver Package (CTD 2.7.1 / 3.2.P)"
       }
     ],
-    "fdaNegotiationDynamicsZh": "自 2024 年 3 月 FDA CDER 正式成立定量医学卓越中心（QM CoE）并与 ICH M15 联动后，审评官对高影响 QSP、PBBM-VBE 与 CTS 模型的态度极其鲜明：对具备清晰情境应用（Context of Use, COU）、外部验证证据与不确定性边界的模型大门敞开（包括直接豁免人体 BE 或审批机制性亚群剂量）；而对“黑箱过拟合、手工挑选虚拟患者、无分辨力单批 PBBM 外推”则零容忍直接驳回！",
+    "fdaNegotiationDynamicsZh": "Rieger 的虚拟人群研究和 FDA 口服 PBBM 草案不规定本案的样本量、成功阈值或统一的虚拟试验次数。",
     "relatedPrecedentIds": [
       "P43-HEMLIBRA-EMICIZUMAB-RTTE",
       "P44-KISUNLA-DONANEMAB-DISEASE-PROG"
@@ -302,31 +302,31 @@
     "talkingPoints": [
       {
         "group": "Biostatistics",
-        "objectiveZh": "让统计部与董事会理解为何 91% 条件把握度具有高度误导性",
-        "whatToSayEn": "The 91% power calculation assumes our Phase 2 +18% point estimate is the exact God-given truth with zero estimation error. Once we integrate across the actual Phase 2 confidence interval (+5% to +31%) in 1,000 virtual Phase 3 trials, our true Bayesian Assurance at N=120/arm is only ~71%. Moving to N=175/arm with an interim sample-size re-estimation lifts true Assurance above 85% and protects a $180M investment!",
-        "whyItWorksZh": "不批评统计公式本身，而是点出“点估计当真值”与“积分后验不确定性”的数学区别，瞬间赢得 CDO 与统计 VP 共鸣。",
-        "pitfallToAvoidZh": "切忌在董事会只给一个晦涩的贝叶斯术语，务必把 N=120 vs N=175 的失败概率差直接换算成预期净现值（eNPV）。"
+        "objectiveZh": "区分两套计算",
+        "whatToSayEn": "Define success before choosing the sample size. Report fixed-effect power separately from predictive assurance.",
+        "whyItWorksZh": "界面预设每臂 220 人，按正态近似计算超过 10 个百分点的概率 73.5%。R 脚本另设对照率、差值和 8 个百分点目标，不能互换输出。",
+        "pitfallToAvoidZh": "Rieger 的虚拟人群研究和 FDA 口服 PBBM 草案不规定本案的样本量、成功阈值或统一的虚拟试验次数。"
       },
       {
         "group": "CMC / Biopharmaceutics",
-        "objectiveZh": "说服 CMC 先投入 1 项极低成本溶出变体微研究，换取整个上市后周期的免 BE 安全空间",
-        "whatToSayEn": "FDA ONDP will immediately reject a VBE biowaiver built solely on one fast-dissolving 15 µm batch because it hasn't proven sensitivity to slower dissolution. A small 16-subject 3-way study including a deliberately slower 50 µm variant takes 10 weeks and $0.8M — and unlocks an FDA-verified PBBM Safe Space covering 10–40 µm AND future post-approval site/scale changes without another human BE trial!",
-        "whyItWorksZh": "把一次小投入（$0.8M）包装成“打通全生命周期免 BE 通行证的杠杆”，CMC 立马全力支持。",
-        "pitfallToAvoidZh": "切忌迎合 CMC 直接拿单一快释批强申高影响 VBE 豁免，否则 NDA 临门一脚吃 ONDP 缺陷信损失惨重。"
+        "objectiveZh": "检验虚拟人群",
+        "whatToSayEn": "Check the effective size of the weighted population against a held-out cohort.",
+        "whyItWorksZh": "检查边际分布、协方差、极端权重与有效样本量。用未参与加权的队列验证预测。",
+        "pitfallToAvoidZh": "确信度是预设成功事件在预测分布上的平均概率。功效曲线并非全域凹函数，传播不确定性可能改变结果的任一方向。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "按 ICH M15 与 FDA QM CoE 黄金范式提前递交 MIDD Paired Meeting 沟通包",
-        "whatToSayEn": "Before locking our QSP VPop and PBBM Safe Space into the NDA, let's request an FDA MIDD Paired Meeting presenting our explicit Context of Use, prevalence-weighted VPop external validation on an unseen dose cohort, and PBBM VBE dissolution-variant validation plan. Early alignment with QM CoE eliminates surprises at Day 180!",
-        "whyItWorksZh": "前置利用 FDA MIDD Paired Meeting 锁定高影响模型验证标准，是大型跨国药企百战百胜的黄金动作。",
-        "pitfallToAvoidZh": "切忌把未经 FDA 提前沟通确认的高影响 QSP 或 PBBM-VBE 豁免到 NDA 递交那天才“突然袭击”审评官。"
+        "objectiveZh": "界定制剂模型的适用范围",
+        "whatToSayEn": "Challenge the formulation model with independent batches before extrapolating.",
+        "whyItWorksZh": "以不同溶出速率的批次检查分辨力，报告个体内变异、错误判等风险与模拟标准误，再讨论是否需要补充研究。",
+        "pitfallToAvoidZh": "固定效应下的设计把握度、预测差值超过目标的概率、统计显著且达到目标的概率是三个不同量。先说明用途，再比较不同样本量。"
       }
     ],
     "workplaceTemplate": {
       "title": "ICH M15 / FDA QM CoE Model Credibility Assessment Matrix (CTS, QSP VPop & PBBM-VBE)",
       "templateType": "ICH M15 Regulatory Credibility Matrix",
-      "contentEn": "ICH M15 CREDIBILITY ASSESSMENT SUMMARY — IMM-900 HIGH-IMPACT QUANTITATIVE DELIVERABLES\n\n1. VIRTUAL PHASE 3 CTS (DECISION CONSEQUENCE: HIGH | INTERNAL INVESTMENT):\n   - Method: 1,000-trial Bayesian Assurance propagating Phase 2 posterior covariance + between-trial tau (4%).\n   - Action: Upsize Phase 3 from N=120 to N=175/arm + adaptive SSR to lift true Assurance from 71% to 86%.\n\n2. QSP VIRTUAL POPULATION (DECISION CONSEQUENCE: MEDIUM-HIGH | SUBPOPULATION LABELING):\n   - Audit Remediation: Replaced ad-hoc trajectory pruning with Rieger (2018) prevalence-weighted VPop (N=1,000 plausible patients) and passed blind external validation against an unseen Phase 2 dose cohort (mean & SD within 15%).\n\n3. PBBM VIRTUAL BIOEQUIVALENCE (DECISION CONSEQUENCE: HIGH | COMMERCIAL BE BIOWAIVER):\n   - Verification Plan (FDA 2020 PBBM Draft): Execute N=16 3-way dissolution-variant PK study (15 / 30 / 50 µm) to establish mechanistic IVIVC & Safe Space, followed by 10x24 virtual crossover VBE trials confirming 90% CI within [0.80, 1.25] across 10–40 µm commercial spec.",
-      "usageNotesZh": "标准的 ICH M15 模型可信度与风险分级评估矩阵模板，可直接嵌入跨部门治理汇报或 FDA MIDD Paired Meeting 沟通包。"
+      "contentEn": "Subject: Define success before choosing the sample size\n\nDefine success before choosing the sample size. Report fixed-effect power separately from predictive assurance.\n\nCheck the effective size of the weighted population against a held-out cohort.\n\nChallenge the formulation model with independent batches before extrapolating.\n\nPlease document which results are assumed, which are estimated and which require independent data.",
+      "usageNotesZh": "Rieger 的虚拟人群研究和 FDA 口服 PBBM 草案不规定本案的样本量、成功阈值或统一的虚拟试验次数。"
     }
   },
   "programDossier": {
@@ -579,11 +579,11 @@
     "studyDesignBlueprint": {
       "studyTitle": "IMM-900-MIDD-301: Integrated CTS-Sized Phase 3, Externally Validated QSP VPop & Dissolution-Variant PBBM Safe Space Program",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "以 ICH M15 最高可信度标准同步完成 III 期贝叶斯确信度定标、机制 QSP 亚群富集与 PBBM-VBE 商业粒径豁免。",
+      "objectiveZh": "固定效应下的设计把握度、预测差值超过目标的概率、统计显著且达到目标的概率是三个不同量。先说明用途，再比较不同样本量。",
       "designSummaryZh": "三线并行闭环：① Phase 3 采用 N=175/arm + 期中自适应 SSR（经 1,000 次含漏服与脱落 CTS 校验确信度 86%）；② QSP 以患病率加权 VPop 经外部盲态队列验证后支撑精准生物标志物分层；③ 开展 N=16 健康人 3 周期（15/30/50 µm）溶出变体研究锚定 PBBM Safe Space，再由 100×24 VBE 豁免商业批及未来工艺变更人体 BE。",
       "cohortsAndSampleSizeZh": "溶出变体微桥接 N=16（3 周期交叉，耗时 10 周 / $0.8M）；Phase 3 核心确证 N=350（175/arm，较盲目 N=120 规避 15% 失败风险）。",
       "pkSamplingAndBioanalysisZh": "溶出变体研究密集 14 点采血精确估计 Cmax/AUC 与个体内变异 WSV；Phase 3 采用 D-Optimal 稀疏采样 + 电子药盒依从性联动记录。",
-      "goNoGoCriteriaZh": "PBBM 对 50 µm 慢释批 Cmax/AUC 预测误差 <15% 且 35 µm 商业批 100 次虚拟 VBE 通过率 ≥85%；QSP 外部盲态预测误差 <15%；Phase 3 期中 SSR 确信度 ≥85%。",
+      "goNoGoCriteriaZh": "以不同溶出速率的批次检查分辨力，报告个体内变异、错误判等风险与模拟标准误，再讨论是否需要补充研究。",
       "timelineAndCostImpactZh": "前置 $0.8M 溶出变体校准换取全生命周期免 BE 通行证（累计省 $10M+），严谨 CTS 护航 $180M III 期一次成功！"
     }
   },
@@ -612,7 +612,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA",
       "year": 2020,
-      "identifier": "FDA-2020-D-1546",
+      "identifier": "FDA-2020-D-1517",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-physiologically-based-pharmacokinetic-analyses-biopharmaceutics-applications-oral-drug-product"
     }
   ],

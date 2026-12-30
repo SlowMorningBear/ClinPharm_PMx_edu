@@ -30,7 +30,7 @@
     "Antiviral Resistance Tail"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服抗病毒小分子新药 INF-117 及其基于电子药瓶监测（MEMS）与漏服宽容度（Forgiveness PK）的 USPI 补服窗口定标为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的新英格兰医学杂志经典服药依从性综述（Osterberg & Blaschke, NEJM 2005, PMID 16079372）、ABC 依从性三阶段分类学（Vrijens et al., Br J Clin Pharmacol 2012, PMID 22486599）以及药物漏服宽容度定量药理学框架（Assawasuwannakit, Braund & Duffull, CPT:PSP 2015, PMID 26225235；CPT 2016, PMID 26959756）均为已验证真实文献事实。",
+  "scenarioDisclaimerZh": "本案例中的口服抗病毒小分子新药 INF-117 及其基于电子药瓶监测（MEMS）与漏服宽容度（Forgiveness PK）的 USPI 补服窗口定标为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "精通 ABC 依从性三阶段现代分类学（Initiation 起始、Implementation 执行、Discontinuation 停药），理解电子药瓶监测（MEMS）揭示的真实世界「周末药物假期（Weekend Drug Holiday）」与不规则漏服模式为何远比临床试验平均依从率（>95%）更具破坏力。",
     "掌握「药物宽容度（Drug Forgiveness = 药效持续时长 d − 给药间隔 τ）」与相对宽容度指标（Assawasuwannakit & Duffull, 2015）的定量推演，厘清消除半衰期、治疗窗宽度（Cmax 毒性上限 vs 谷浓 PA-IC90 疗效下限）及稳态蓄积如何共同决定漏服后的安全容忍时长。",
@@ -112,7 +112,7 @@
       {
         "id": "OPT_A",
         "label": "方案 A：基于 NDA 验证 PopPK 执行 MEMS 真实世界不完全依从网格仿真，定量锁定最优「12 小时补服窗口」（≤12 h 补服、>12 h 跳过、严禁双倍剂量），并同步界定单次与连续 2 天漏服宽容边界",
-        "summaryZh": "教科书级 PopPK 驱动的 USPI 补服窗口定标闭环：① 彻底摒弃拍脑袋的「4 小时模板」，用 1,000 例虚拟患者 × MEMS 依从轨迹系统扫描 4–20 h 补服截点下的双向风险；② 定量证明「12 小时截点（即距下剂 ≥12 h 才补服）」既把补服后双峰叠加超 1,650 ng/mL 安全上限的概率压至 <3%，又把单次迟服/漏服导致谷浓跌穿 120 ng/mL PA-IC90 的风险降至最低，且极大方便患者记忆执行；③ 严格写入「严禁双倍补服」并量化连漏 2 天（72 h 无药）必穿耐药线的医学警示，一轮完美关闭 FDA 标签问询！",
+        "summaryZh": "用口服 PopPK 和 MEMS 构造迟服、漏服及连续漏服情景，对照多个截点下的峰浓超限和谷浓不足风险。在给定假设下优先核查 12 小时方案，明确不得双倍补服，并评估低体重、肝损与记录误差的敏感性。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "100% 契合 FDA 临床药理说明书指导原则（G17）与 FDA PopPK 指南（G12）对模型驱动用法用量定标的最高标准，零补做临床试验即可一次性获批精准 USPI 第 2 节标签。",
         "scientificCritiqueZh": "同时把控了「峰浓毒性越界（左尾截点过宽）」与「谷浓耐药跌底（右尾截点过严）」双重非对称风险，并将 Assawasuwannakit & Duffull 药物宽容度量化框架与真实世界 MEMS 马尔可夫链无缝落地。",
@@ -309,7 +309,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理团队仅用 5 个工作日即向 FDA 交付了高水准的《INF-117 PopPK 真实世界不完全依从性与补服窗口定量报告》：在 2,000 例含真实 IIV 的虚拟人群及 MEMS 马尔可夫轨迹仿真中，清晰证明原 4 小时模板（距原定时间延迟 20 h 仍补服）会令超过 48% 患者 Cmax 冲破 1,650 ng/mL 安全上限，而改为精准的「12 小时规则」（距原定服药时间 ≤12 小时立即补服，超过 12 小时跳过该剂按原计划服下剂，严禁服用双倍剂量）时，补服后峰浓越界率骤降至 <3.2%，同时 91% 患者在单次偶发漏服期间仍守在 PA-IC90（120 ng/mL）耐药防线之上，但连续漏服 2 天（72 小时周末假期）将令 >78% 患者跌破防线。FDA 审评团队高度赞赏该定量定标，一次性无修改批准了 USPI 第 2 节清晰简洁的「12 小时补服规则」！",
+    "executiveSummaryZh": "本案的口服情景用 2,000 例虚拟患者比较补服策略，12 小时为候选截点。报告峰值和谷值风险时须注明分母、事件定义及亚组，核查连续漏服和不确定性。电子药瓶只记录开盒，单条终末衰减曲线、网页注射演示或开盒时间均不能验证个体补服规则。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：执行 PopPK 补服窗口网格仿真（4–20 h）量化双尾越界概率",

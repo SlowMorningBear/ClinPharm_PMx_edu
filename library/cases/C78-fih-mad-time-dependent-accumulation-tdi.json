@@ -4,7 +4,7 @@
   "wave": 13,
   "titleZh": "SAD 到 MAD 时间依赖性蓄积异常（实测 R_ac 严重偏离单剂预测）：CYP 自抑制 vs 自诱导首次人体快速诊断",
   "titleEn": "SAD-to-MAD Time-Dependent Accumulation Anomaly (Observed R_ac Diverging from Single-Dose Prediction): Rapid FIH Diagnosis of CYP Auto-Inhibition vs Auto-Induction",
-  "subtitleZh": "抗病毒小分子在 FIH SAD 半衰期仅 7 小时、理论 QD 蓄积比 R_ac = 1.10×，可刚跑完 MAD Cohort 1（100 mg QD × 14 天）竟爆出 Day 14 实测 R_ac 高达 3.6×、时间线性指数 R_ss = 3.25×（还在持续爬坡未达稳态！）——而高剂量 300 mg 的体外 PXR 诱导却又预示着「先抑后诱」逆转！如何在下周一 SRC 会前快速锁定 CYP3A4 时间依赖自抑制（TDI）与自诱导的动态净机制？",
+  "subtitleZh": "暂停翻倍，核查实际给药时间和 AUC 区间，对照自抑制、诱导和吸收变化等解释，再用重复给药数据验证。血浆代谢物比及 4β-羟基胆固醇可提供辅助信息。后者响应较慢，短期信号不能独立区分肝肠诱导和灭活。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Dynamic PBPK"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服抗病毒小分子 AVX-780 在 FIH MAD 中突发 3.6× 时间依赖性异常蓄积（vs 理论 1.10×）并叠加潜在自诱导博弈为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的肝肠 CYP3A4 动态酶周转 TDI PBPK 框架（Rowland Yeo et al., Eur J Pharm Sci 2011, PMID 21540107）、肝微粒体与肝细胞 TDI 参数校准研究（Eng/Obach et al., Drug Metab Dispos 2021, PMID 33811106）、FDA PBPK 监管科学综述（Grimstein et al., J Pharm Sci 2019, PMID 30385284）及 ICH M12（2024）指南均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板给定作用药浓度，查看假设底物的瞬时 AUCR 及停药后肝酶活回到 80%–125% 的时间。",
   "learningObjectivesZh": [
-    "掌握 FIH MAD 阶段瞬间诊断时间依赖性药代动力学（Time-Dependent PK）的核心金指标：对比实测蓄积比 R_ac,obs = AUC_tau,Day14 / AUC_tau,Day1 与单剂预测 R_ac,pred = 1/(1−e^(−ke·τ))，并计算时间线性度比值 R_ss = AUC_tau,ss / AUC_0-inf,Day1（R_ss > 1.25 提示自抑制/非线性蓄积，R_ss < 0.80 提示自诱导）。",
-    "精通在 FIH 阶段利用低成本内源生物标志物（如血浆 4β-羟基胆固醇 4β-HC 与尿 6β-羟基皮质醇/皮质醇比值）叠加母药/代谢物比值（M/P Ratio）与酶周转动态 PBPK，在 72 小时内区分「CYP3A4 机制性自抑制（TDI）」、「PXR 自诱导」及「先抑后诱动态拉锯」。",
-    "学会处理 MAD 异常蓄积带来的三重连锁冲击：立即阻止下一 MAD 队列按线性倍数盲爬（防范突破 NOAEL 红线）、识别停药后因酶周转（t1/2,deg ≈ 36h）导致的延迟洗脱拖尾，以及提前定标临床 DDI 与负荷/维持剂量方案。"
+    "检查依从性、餐食、合并用药及稳态是否达到，统一首日和末日的积分区间。",
+    "比较不同清除和生物利用度假设能否解释峰值、谷值、代谢物和终末斜率。",
+    "在抑制与诱导并存时评估停药洗脱及再给药风险，利用独立浓度时间点检验预测。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Fri 5:05 PM EST • FIH MAD Cohort 1 PK Readout",
     "urgencyTag": "MAD Accumulation Anomaly",
     "bodyEn": "Team,\n\nWe just unblinded Day 14 PK from MAD Cohort 1 of AVX-780 (100 mg QD x 14 days, oral antiviral metabolized ~85% by CYP3A4). Something does NOT match our SAD predictions at all:\n\n1. In SAD (50–400 mg), AVX-780 had a clean 7-hour plasma half-life — meaning theoretical QD accumulation R_ac = 1 / (1 - exp(-0.099*24)) should be only 1.10x, and AUC_0-24,Day14 should equal AUC_0-inf,Day1 (linearity index R_ss = 1.0).\n2. Instead, actual MAD Cohort 1 Day 14 AUC_0-24 surged to 3.6x Day 1 AUC_0-24 (R_ss = 3.25x!), terminal t1/2 stretched from 7 hr to 19 hr, and trough C_min was STILL climbing between Day 10 and Day 14! Worse, our Pre-IND hepatocyte assay flagged BOTH moderate CYP3A4 TDI (k_inact = 0.65/h, K_I = 1.5 uM) AND PXR CYP3A4 mRNA induction (Emax = 5x, EC50 = 2.0 uM).\n3. Clinical Ops wants to keep our Monday dosing slot for MAD Cohort 2 (200 mg QD) because Cohort 1 had 'only mild Grade 1 headache'. Meanwhile, our Clinical Lead thinks the 3.6x jump is just a bioanalytical batch drift and wants to re-assay Day 14 samples before changing doses.\n\nWe have 48 hours before Monday morning's SRC. Diagnose what is driving this 3.6x accumulation and tell us whether Cohort 2 (200 mg QD) will breach our GLP NOAEL cap!",
-    "walkthroughZh": "口服抗病毒药 AVX-780（CYP3A4 代谢占比 fm ≈ 85%）在 FIH SAD 单次给药时半衰期仅 7 小时，按经典线性叠加原理，QD 每天给药一次几乎不该蓄积（理论 R_ac = 1.10×，时间线性指数 R_ss = 1.0）。可 MAD Cohort 1（100 mg QD 连服 14 天）刚揭盲就引爆重磅异常：Day 14 实测蓄积比飙升至 3.6×、时间线性指数 R_ss 高达 3.25×、半衰期从 7 小时拉长至 19 小时，且 Day 10 到 Day 14 谷浓度居然还在爬升！更棘手的是，体外肝细胞实验提示该分子同时带有 CYP3A4 不可逆自灭活（TDI）与 PXR 诱导双重属性！临床运营还想周一照常给 Cohort 2 上 200 mg QD，而临床负责人竟怀疑只是生物分析批次漂移！临床药理必须在 48 小时内用时间线性指数、内源 4β-HC 与动态肝肠 PBPK 精准破案，拦下可能冲穿 NOAEL 红线的 200 mg 盲爬！",
+    "walkthroughZh": "读信时先核对以下问题。检查依从性、餐食、合并用药及稳态是否达到，统一首日和末日的积分区间。比较不同清除和生物利用度假设能否解释峰值、谷值、代谢物和终末斜率。",
     "assetProfile": [
       {
         "label": "Asset & Elimination Pathway",
@@ -118,12 +118,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：周一 SRC 暂缓 200 mg QD 翻倍，72h 内用留存血浆测内源 4β-HC 与 M/P 比值，同步以肝肠动态酶周转 PBPK 拟合 R_ss=3.25× 与 19h 半衰期，收紧下队列至 125–150 mg QD 并加设谷值与停药洗脱追踪",
-        "summaryZh": "最硬核的 FIH 时间依赖 PK 快速诊断与风控破局：① 果断叫停高危 200 mg 翻倍盲爬，死守 NOAEL 暴露封顶；② 72h 内利用留存备样测 4β-HC（下降证实净 CYP3A4 抑制、上升证实净诱导）与 M/P 比值，完成机制一锤定音；③ 以肝肠动态酶周转 ODE PBPK 标定真实 k_inact/Emax 净效应，精准定量下一队列安全剂量（125–150 mg QD）、预测真正达稳态时间（约 18–21 天）并部署停药 72–96h 酶恢复洗脱护栏！",
+        "label": "方案 B：暂停翻倍，核查实际给药时间和 AUC 区间，对照自抑制、诱导和吸收变化等解释，再用重复给药数据验证",
+        "summaryZh": "血浆代谢物比及 4β-羟基胆固醇可提供辅助信息。后者响应较慢，短期信号不能独立区分肝肠诱导和灭活。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "全面践行 EMA 2017 FIH 指南、FDA PBPK 2018 与 ICH M12（2024）动态 DDI 规范，不仅零临床暂停风险，更为后续申报前瞻性积累了极高价值的机理 DDI 与剂量定标证据。",
-        "scientificCritiqueZh": "把实测 R_ss = 3.25×、半衰期 7h -> 19h、内源 4β-HC 与动态酶周转 ODE 无缝咬合，彻底解开「TDI vs 诱导净胜负」黑箱，并避免被「Day 14 未达真稳态」假象误导。",
-        "crossFunctionalImpactZh": "仅短暂推迟 1 周或将待命受试者直接平滑转入保守增量队列（保住 CRU 排床不白烧钱），赢得医学、DMPK、生物分析与法规四方高度信任！"
+        "regulatoryRiskZh": "动态 DDI 数据可用于评估周转假说，不能仅凭半衰期延长归因于自抑制。演示底物 AUCR 不等于研究药自身第 14 天与首日的 AUC 比。",
+        "scientificCritiqueZh": "实测间隔蓄积比为第 14 天与首日同一间隔 AUC 之比。改以首剂 AUC₀–∞ 为分母得到另一比值，3.6 与约 3.25 可以同时成立。",
+        "crossFunctionalImpactZh": "在抑制与诱导并存时评估停药洗脱及再给药风险，利用独立浓度时间点检验预测。"
       },
       {
         "id": "OPT_C",
@@ -147,7 +147,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "pbpk_tdi_autoinduction",
-    "simulatorTitleZh": "肝肠动态 CYP3A4 酶周转 PBPK 引擎：TDI 自抑制 vs PXR 自诱导动态净效应与停药洗脱诊断",
+    "simulatorTitleZh": "CYP3A4 肝肠周转与底物 AUCR",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 底物暴露变化能代表自身蓄积吗？",
@@ -231,34 +231,30 @@
         "title": "FIH MAD 时间依赖性诊断双金律：实测蓄积比（R_ac）与时间线性度指数（R_ss）",
         "latex": "R_{\\text{ac,obs}} = \\frac{\\text{AUC}_{\\tau,\\text{Day 14}}}{\\text{AUC}_{\\tau,\\text{Day 1}}}, \\qquad R_{\\text{ac,pred}} = \\frac{1}{1 - e^{-k_e \\tau}}, \\qquad R_{\\text{ss}} = \\frac{\\text{AUC}_{\\tau,\\text{Day 14}}}{\\text{AUC}_{0-\\infty,\\text{Day 1}}}",
         "variablesZh": [
-          "R_{\\text{ac,obs}} \\;\\text{vs}\\; R_{\\text{ac,pred}}：本案实测 3.6× 远超单剂预测 1.10×，直观宣告「时间不变线性叠加假设彻底失效」",
-          "R_{\\text{ss}}：时间线性度指数（Linearity Index）；线性 PK 严格满足 R_{\\text{ss}} = 1.0；本案 R_{\\text{ss}} = 3.25 铁证清除率随连服显著下降（自抑制），若 R_{\\text{ss}} < 0.75 则为自诱导",
-          "\\text{CL}_{\\text{Day 14}} / \\text{CL}_{\\text{Day 1}} = 1 / R_{\\text{ss}}：直观换算出第 14 天体内表观清除率已跌至首日的 31%（肝肠 CYP3A4 活性丧失近 70%！）"
+          "首日和第 14 日的剂量、采样窗和单位必须一致。Rss 另以首剂总 AUC 为分母。"
         ],
-        "interpretationZh": "这是临床药理学家审阅每一份 FIH MAD 报告必算的第一行公式：R_ss = AUC_tau,ss / AUC_0-inf,SD 彻底剥离了半衰期蓄积的干扰，把「酶活性随时间的真实漂移」赤裸裸地暴露出来！"
+        "interpretationZh": "第 14 日达到稳态需数据支持。比值还能受依从性、吸收与采样误差影响。"
       },
       {
         "title": "肝肠双区室 CYP3A4 动态酶周转微分方程（耦合 TDI 灭活与 PXR 转录诱导）",
         "latex": "\\frac{dE(t)}{dt} = k_{\\text{deg}} \\cdot E_0 \\left(1 + \\frac{E_{\\max,\\text{ind}} \\cdot I_u(t)}{\\text{EC}_{50,\\text{ind}} + I_u(t)}\\right) - \\left(k_{\\text{deg}} + \\frac{k_{\\text{inact}} \\cdot I_u(t)}{K_I + I_u(t)}\\right) E(t)",
         "variablesZh": [
-          "E(t)：肝脏（k_{\\text{deg,hep}} \\approx 0.0193\\text{ h}^{-1},\\; t_{1/2,\\text{deg}} \\approx 36\\text{ h}）或肠道（t_{1/2,\\text{deg}} \\approx 24\\text{ h}）相对活性 CYP3A4 酶量",
-          "k_{\\text{inact}},\\; K_I：时间依赖不可逆灭活最大速率常数与半数灭活浓度；当 k_{\\text{inact}} \\cdot I_u / (K_I + I_u) \\gg k_{\\text{deg}} 时酶池迅速枯竭",
-          "E_{\\max,\\text{ind}},\\; \\text{EC}_{50,\\text{ind}}：PXR 介导的新酶转录合成诱导参数；净稳态酶活由诱导合成项与 TDI 销毁项的动态比值决定"
+          "E 为酶活，E0 为基线，kdeg 和 kinact 均用 h⁻¹。诱导幅度表示额外增加的合成量。"
         ],
-        "interpretationZh": "该 ODE 完美解释了为何「血药半衰期仅 7 小时，但第 10–14 天谷浓度仍在爬升，且停药 3 天后酶仍未恢复」：系统真正的时间常数已被酶周转半衰期（36h）与自放大正反馈接管！"
+        "interpretationZh": "作用药浓度恒定时每个酶池单调趋于新平衡。模型没有从单组 AUC 中分离自抑制与诱导。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
         "title": "FIH MAD 自抑制（TDI）+ PXR 自诱导耦合肝肠酶周转非线性 PK 诊断模型（mrgsolve）",
-        "purposeZh": "建立母药浓度与肝 CYP3A4 活性池双向耦合的自抑制/自诱导 ODE 模型，用于快速复现 MAD Day 14 实测 R_ss = 3.25× 并精准预警 200 mg QD 翻倍爬坡的非线性暴露爆炸风险。",
-        "code": "library(mrgsolve)\n\ncode <- '\n$PARAM\nKA = 1.2, CL_NONCYP = 2.0, CL_CYP0 = 13.0, V = 150.0, FU = 0.12, MW = 500\nKDEG = 0.0193, KINACT = 0.65, KI_UM = 1.5, EMAX_IND = 5.0, EC50_UM = 2.0\n\n$CMT GUT CENT ENZ\n$MAIN\nENZ_0 = 1.0;\n\n$ODE\ndouble CP_UGL = CENT / V * 1000.0;        // ug/L (ng/mL)\ndouble IU_UM  = (CP_UGL / MW) * FU;       // unbound plasma uM\ndouble CL_TOT = CL_NONCYP + CL_CYP0 * ENZ;\n\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - (CL_TOT / V) * CENT;\ndxdt_ENZ  =  KDEG * (1.0 + EMAX_IND * IU_UM / (EC50_UM + IU_UM))\n           - (KDEG + KINACT * IU_UM / (KI_UM + IU_UM)) * ENZ;\n\n$CAPTURE CP_UGL IU_UM ENZ CL_TOT\n'\n\nmod <- mcode(\"avx780_auto_tdi\", code)\n\n# Compare Cohort 1 (100 mg QD) vs proposed Cohort 2 (200 mg QD) over 14 days + 4-day washout\nsim_100 <- mod %>% ev(amt = 100, ii = 24, addl = 13) %>% mrgsim(end = 432, delta = 0.5) %>% as.data.frame()\nsim_200 <- mod %>% ev(amt = 200, ii = 24, addl = 13) %>% mrgsim(end = 432, delta = 0.5) %>% as.data.frame()\n\nauc_win <- function(df, t1, t2) {\n  sub <- df[df$time >= t1 & df$time <= t2, ]\n  sum(diff(sub$time) * (head(sub$CP_UGL, -1) + tail(sub$CP_UGL, -1)) / 2)\n}\n\nauc_d1_100  <- auc_win(sim_100, 0, 24);  auc_d14_100 <- auc_win(sim_100, 312, 336)\nauc_d14_200 <- auc_win(sim_200, 312, 336)\ncat(sprintf(\"100 mg QD: Day14/Day1 R_ac = %.2fx | Day14 Active CYP = %.0f%%\\n\",\n            auc_d14_100 / auc_d1_100, 100 * tail(sim_100$ENZ[sim_100$time <= 336], 1)))\ncat(sprintf(\"200 mg QD vs 100 mg QD Day14 AUC Fold = %.2fx (Nonlinear Self-Amplification!)\\n\",\n            auc_d14_200 / auc_d14_100))"
+        "purposeZh": "R 脚本模拟 100 与 200 mg 每日一次共 14 天，另观察 4 天。按观察时点浓度计算 AUC。它和网页固定作用药浓度的情景不同，不能复现或验证原案实测值。",
+        "code": "library(mrgsolve)\n\ncode <- '\n$PARAM\nKA = 1.2, CL_NONCYP = 2.0, CL_CYP0 = 13.0, V = 150.0, FU = 0.12, MW = 500\nKDEG = 0.0193, KINACT = 0.65, KI_UM = 1.5, EMAX_IND = 5.0, EC50_UM = 2.0\n\n$CMT GUT CENT ENZ\n$MAIN\nENZ_0 = 1.0;\n\n$ODE\ndouble cp_ode = CENT / V * 1000.0;        // ug/L (ng/mL)\ndouble iu_ode  = (cp_ode / MW) * FU;       // unbound plasma uM\ndouble cl_ode = CL_NONCYP + CL_CYP0 * ENZ;\n\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT - (cl_ode / V) * CENT;\ndxdt_ENZ  =  KDEG * (1.0 + EMAX_IND * iu_ode / (EC50_UM + iu_ode))\n           - (KDEG + KINACT * iu_ode / (KI_UM + iu_ode)) * ENZ;\n\n$TABLE\ndouble CP_UGL = CENT / V * 1000.0;\ndouble IU_UM  = CP_UGL / MW * FU;\ndouble CL_TOT = CL_NONCYP + CL_CYP0 * ENZ;\n$CAPTURE CP_UGL IU_UM CL_TOT\n'\n\nmod <- mcode(\"avx780_auto_tdi\", code)\n\n# Compare Cohort 1 (100 mg QD) vs proposed Cohort 2 (200 mg QD) over 14 days + 4-day washout\nsim_100 <- mod %>% ev(amt = 100, ii = 24, addl = 13) %>% mrgsim(end = 432, delta = 0.5) %>% as.data.frame()\nsim_200 <- mod %>% ev(amt = 200, ii = 24, addl = 13) %>% mrgsim(end = 432, delta = 0.5) %>% as.data.frame()\n\nauc_win <- function(df, t1, t2) {\n  sub <- df[df$time >= t1 & df$time <= t2, ]\n  stopifnot(nrow(sub) > 1, length(sub$CP_UGL) == nrow(sub), all(is.finite(sub$CP_UGL)))\n  sum(diff(sub$time) * (head(sub$CP_UGL, -1) + tail(sub$CP_UGL, -1)) / 2)\n}\n\nauc_d1_100  <- auc_win(sim_100, 0, 24);  auc_d14_100 <- auc_win(sim_100, 312, 336)\nauc_d14_200 <- auc_win(sim_200, 312, 336)\nstopifnot(auc_d1_100 > 0, auc_d14_100 > 0, auc_d14_200 > 0)\ncat(sprintf(\"100 mg QD: Day14/Day1 R_ac = %.2fx | Day14 Active CYP = %.0f%%\\n\",\n            auc_d14_100 / auc_d1_100, 100 * tail(sim_100$ENZ[sim_100$time <= 336], 1)))\ncat(sprintf(\"200 mg QD vs 100 mg QD Day14 AUC Fold = %.2fx\\n\",\n            auc_d14_200 / auc_d14_100))"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "AVX-780 SAD→MAD 时变蓄积异常（MBI 导致实测 R_ac 远超单剂预测）",
-      "targetHintZh": "对比低抑制与强 CYP3A4 TDI（kinact=1.0/h）下第 14 天 AUC 相对第 1 天的剧烈蓄积放大。",
+      "labelZh": "AVX-780 · CYP3A4 肝肠周转与底物 AUCR",
+      "targetHintZh": "面板给定作用药浓度，查看假设底物的瞬时 AUCR 及停药后肝酶活回到 80%–125% 的时间。",
       "params": {
         "inhibitorConc": 1.0,
         "kinact": 1.0,
@@ -272,25 +268,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理在 48 小时内凭「R_ss = 3.25×、t1/2 由 7h 暴涨至 19h、QC 零漂移」一举叫停了极易冲穿 NOAEL 红线的 200 mg QD 盲爬；72 小时内留存血浆检测证实 Day 14 内源 4β-HC 下降 38%、CYP3A4 特征氧化代谢物/母药比值骤降 65%，以临床铁证坐实「CYP3A4 机制性自抑制（TDI）压倒 PXR 诱导」的动态净机制！随后通过耦合肝肠酶周转 PBPK 精准收紧下一队列为 140 mg QD（不仅安全达标、将原需 BID 的抗病毒药转化为极简 QD 增效方案），还前瞻性锁定了停药 4 天酶恢复洗脱规则与 Phase 2 伴随用药护栏。",
+    "executiveSummaryZh": "实测间隔蓄积比为第 14 天与首日同一间隔 AUC 之比。改以首剂 AUC₀–∞ 为分母得到另一比值，3.6 与约 3.25 可以同时成立。血浆代谢物比及 4β-羟基胆固醇可提供辅助信息。后者响应较慢，短期信号不能独立区分肝肠诱导和灭活。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：紧急制动 200 mg QD 盲爬并 72h 完成留存血浆内源机制确证",
-        "detailZh": "周一 SRC 会上展示 QC ±4.2% 与半衰期 7h -> 19h 的铁证，将待命受试者暂缓 72 小时并立即从 Cohort 1 留存 Day 1/7/14 血浆测定内源 CYP3A4 生物标志物 4β-HC 及 CYP3A4 代谢物/母药比值（M/P），72 小时内一锤定音确认净 CYP3A4 自抑制。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "检查依从性、餐食、合并用药及稳态是否达到，统一首日和末日的积分区间。",
         "deliverable": "72h FIH Time-Dependent PK Root-Cause & 4β-HC Biomarker Diagnostic Report"
       },
       {
-        "stepTitle": "第二步：用实测 MAD 轨迹反演标定肝肠动态 PBPK，重设安全爬坡与洗脱采血",
-        "detailZh": "以 Cohort 1 全程 14 天血药浓时曲线与 Day 14 后洗脱曲线实时校准动态酶周转 PBPK 中的肝肠 k_inact/K_I 净效价；仿真警示 200 mg QD 稳态暴露将暴涨 2.85× 逼近 NOAEL，故将 Cohort 2 调整为 140 mg QD、增设 Day 7/10/14/18 谷值与停药后 96h 追踪，验证真正达稳态平台。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "比较不同清除和生物利用度假设能否解释峰值、谷值、代谢物和终末斜率。",
         "deliverable": "Calibrated Auto-Inhibition Dynamic PBPK Model & Revised MAD Escalation Plan"
       },
       {
-        "stepTitle": "第三步：将「自抑制 QD 增效」转化为临床优势并前置规划 ICH M12 DDI 与洗脱标签",
-        "detailZh": "借助动态 PBPK 量化评估 AVX-780 作为强效/中效 CYP3A4 抑制剂对常见合并用药（他汀、免疫抑制剂、降压药）的影响及停药后需 3–4 天洗脱窗口（对标 Paxlovid 机制），同时利用自抑制长半衰期优势锁定 100–125 mg QD 低剂量高顺应性 Phase 2 方案。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "在抑制与诱导并存时评估停药洗脱及再给药风险，利用独立浓度时间点检验预测。",
         "deliverable": "Phase 2 Concomitant Medication Guidance & Pre-Clinical/Clinical DDI Strategy (ICH M12)"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理（OCP）与 PBPK 审评专家高度警惕 FIH MAD 中出现的「未解释超比例时间依赖蓄积」。若申办方能如本案般在第一队列就用 R_ss、4β-HC 与动态酶周转 ODE 及时刹停盲爬、精准定量 TDI vs 诱导净效应，并在早期临床即前置嵌入咪达唑仑（Midazolam）微探针或停药洗脱时间点，不仅能赢得 FDA 对安全风控的高度赞赏，还能为后续 PBPK 替代多场景 DDI 试验打下绝佳的 ICH M15 可信度基础。",
+    "fdaNegotiationDynamicsZh": "动态 DDI 数据可用于评估周转假说，不能仅凭半衰期延长归因于自抑制。演示底物 AUCR 不等于研究药自身第 14 天与首日的 AUC 比。",
     "relatedPrecedentIds": [
       "P48-PAXLOVID-RITONAVIR-TDI-WASHOUT",
       "P52-BIA102474-FIH-NONLINEAR"
@@ -328,7 +324,7 @@
     "workplaceTemplate": {
       "title": "FIH MAD Time-Dependent Accumulation Emergency SRC Memo & Dynamic PBPK Calibration Plan",
       "templateType": "SRC Emergency Decision Memo",
-      "contentEn": "URGENT SRC BRIEFING — AVX-780 MAD COHORT 1 TIME-DEPENDENT ACCUMULATION (R_ss = 3.25x)\n\n1. Confirmed PK Anomaly: Bioanalytical QC (±4.2%) and ISR (100%) rule out assay drift. Observed Day 14 R_ac = 3.6x vs single-dose predicted 1.10x (R_ss = AUC_tau,D14 / AUC_inf,D1 = 3.25x), terminal t1/2 prolonged from 7 hr to 19 hr, and Day 10-to-14 troughs indicate ongoing non-steady-state accumulation.\n2. Mechanistic Triage (72h Turnaround): Assay archived Day 1/7/14 plasma for endogenous CYP3A4 biomarker 4beta-hydroxycholesterol (4beta-HC) and CYP3A oxidative metabolite-to-parent (M/P) ratio to confirm net CYP3A4 mechanism-based auto-inhibition (TDI) over PXR induction.\n3. Dynamic PBPK Dose Recalibration: Hold blind escalation to 200 mg QD (predicted nonlinear 2.85x exposure jump risking GLP NOAEL cap breach). Recalibrate Cohort 2 to 140 mg QD with extended pre-dose trough checks (Days 7/10/14/18) and 96-hour post-stop washout sampling.\n4. Embedded DDI & Washout Opportunity: Evaluate adding a micro-dose oral midazolam probe at Day 14 and Day 17 (72h post-stop) in a dedicated sub-cohort to directly verify ICH M12 DDI magnitude and CYP3A4 de novo synthesis recovery.",
+      "contentEn": "AVX-780 · Accumulation assessment\n\nThe day 14 interval AUC is 3.6 times the first interval AUC and approximately 3.25 times total single-dose AUC. The ratios answer different questions.\n\nVerify adherence, sampling and time to steady state. Evaluate altered absorption alongside inhibition and induction. A change in a probe substrate's predicted AUC does not identify the mechanism of the study drug's accumulation.",
       "usageNotesZh": "在 FIH MAD 首队列出现 R_ss > 1.5 或 R_ss < 0.7 异常蓄积/耗竭的 48 小时内签发，用于 SRC 紧急决策定调与监管备查档案。"
     }
   },

@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "一房室 vs 二房室识别、有效半衰期（t1/2,eff）与稳态蓄积因子 R_ac 实操",
   "titleEn": "One- vs Two-Compartment PK Identification, Effective Half-Life (t1/2,eff), and Steady-State Accumulation Ratio (R_ac)",
-  "subtitleZh": "自免 IgG1 单抗 CMP-106 刚完成单次静脉给药 Phase 1 试验，半对数浓度曲线呈现经典的「早期快速分布下降（α 相 t1/2 = 1.8 天）+ 晚期缓慢终末消除（β 相 t1/2 = 22 天）」双指数形态！临床团队却直接拿 22 天终末半衰期套用一房室公式，误判 Q2W 给药会产生近 3 倍峰浓蓄积而否决负荷剂量——如何用二房室结构识别、有效半衰期 t1/2,eff 与精准 R_ac 还原真实达稳轨迹？",
+  "subtitleZh": "自免 IgG1 单抗 CMP-106 刚完成单次静脉给药 Phase 1 试验，半对数浓度曲线呈现经典的「早期快速分布下降（α 相初步估计 t1/2 = 1.8 天）+ 晚期缓慢终末消除（β 相 t1/2 = 22 天）」双指数形态！临床团队却直接拿 22 天终末半衰期套用一房室公式，误判 Q2W 给药会产生近 3 倍峰浓蓄积而否决负荷剂量——如何用二房室结构识别、有效半衰期 t1/2,eff 与精准 R_ac 还原真实达稳轨迹？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -28,7 +28,7 @@
     "Track 0 Foundation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的自免单抗 CMP-106 及其一房室/二房室误判与蓄积比校准情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Boxenbaum & Battle 有效半衰期理论（1995, PMID 8522631）、Sahin & Benet 操作多剂量半衰期框架（2008, PMID 19015955）、FDA 2022 群体药代动力学指南及 FDA 2016 临床药理说明书指南均为已验证真实文献与监管法规。",
+  "scenarioDisclaimerZh": "本案例中的自免单抗 CMP-106 及其一房室/二房室误判与蓄积比校准情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "能够在半对数浓度-时间图及残差图上迅速识别一房室（单指数直线）与二房室（分布 α 相 + 消除 β 相双指数折线）的结构差异，并理解 IgG 单抗为何天然呈现双房室分布（中央血浆 V1 ≈ 3.2 L 与外周间质 V2 ≈ 2.9 L）。",
     "深刻区分「终末半衰期（t1/2,β）」与「有效/操作半衰期（t1/2,eff）」的本质区别，理解为何二房室药物的真实稳态蓄积因子 R_ac（尤其是 R_ac,Cmax）远低于仅凭 t1/2,β 按一房室公式算出的高估值。",
@@ -50,7 +50,7 @@
       },
       {
         "label": "Observed Bi-Exponential PK",
-        "value": "Rapid Distribution α Phase (t1/2,α = 1.8 d, -45% by Day 4) + Slow Terminal β Phase (t1/2,β = 22.0 d)"
+        "value": "Preliminary descriptive estimates before compartmental fitting: rapid distribution α phase (t1/2,α = 1.8 d, -45% by Day 4) + Slow Terminal β Phase (t1/2,β = 22.0 d)"
       },
       {
         "label": "2-CMT Typical Parameters",
@@ -62,7 +62,7 @@
       },
       {
         "label": "True 2-CMT Steady-State Reality",
-        "value": "Q2W R_ac,AUC ≈ 2.15×, R_ac,Cmax ≈ 1.52× (Effective Half-Life t1/2,eff ≈ 15.6 days)"
+        "value": "Fitted IV bolus model, Q2W: R_ac,AUC ≈ 2.55×, R_ac,Cmax ≈ 1.86× (AUC-based effective half-life ≈ 19.50 days)"
       },
       {
         "label": "Clinical Efficacy Target",
@@ -79,7 +79,7 @@
         "quoteEn": "If we miss our Week 4 efficacy separation against placebo because steady state takes 16 weeks, investors will walk away. But I cannot risk doubling Cmax past our safety margin either!",
         "subtextZh": "临床 MD 迫切希望第 4 周即实现快速起效，但被错误算出的 2.8× 峰浓蓄积吓住了。",
         "validConcernZh": "快速临床起效（Week 4 EASI/症状改善）与守住 Cmax 安全红线都是成败关键。",
-        "blindSpotZh": "不知道二房室分布相大幅压缩了 Cmax 的稳态蓄积（仅 1.52×，而非 2.80×），在 200 mg Q2W 下即使首剂给 400 mg 负荷剂量，峰浓也仍在安全护栏内且谷浓瞬间达标！"
+        "blindSpotZh": "用终末相预测整个峰浓蓄积会高估本案的结果。二房室瞬时输入模型下，200 mg Q2W 的稳态峰浓蓄积约为 1.86 倍。另须对 400 mg 负荷和反复 400 mg 给药分别计算。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -242,17 +242,17 @@
           "\\alpha, \\beta：混合分布速率常数（快速 α 相，t_{1/2,\\alpha} = \\ln 2/\\alpha）与终末消除速率常数（慢速 β 相，t_{1/2,\\beta} = \\ln 2/\\beta）",
           "A, B：对应 α 相与 β 相的零时截距，满足 C(0) = A + B = \\text{Dose}/V_1（初始峰浓仅取决于中央室 V_1 而非稳态分布容积 V_{ss}）"
         ],
-        "interpretationZh": "一房室是 V2=0 时的单指数特例；当药物在中央血浆（V1）与外周组织间质（V2）间存在明显分配时，早期骤降由 α 相主导，而晚期洗脱由 β 相主导，两相截然不同的速率决定了峰浓与谷浓蓄积的本质分化。"
+        "interpretationZh": "若无外周交换（Q=0），中央室浓度按单指数下降；当药物在中央血浆（V1）与外周组织间质（V2）间存在明显分配时，早期骤降由 α 相主导，而晚期洗脱由 β 相主导，两相截然不同的速率决定了峰浓与谷浓蓄积的本质分化。"
       },
       {
         "title": "基于稳态 AUC 蓄积比反推的有效半衰期（t1/2,eff）与不同指标的 R_ac",
         "latex": "R_{\\text{ac,AUC}} = \\frac{\\text{AUC}_{\\tau,\\text{ss}}}{\\text{AUC}_{0-\\tau,1}}, \\qquad t_{1/2,\\text{eff}} = \\frac{\\ln(2) \\cdot \\tau}{\\ln\\!\\left(\\frac{R_{\\text{ac,AUC}}}{R_{\\text{ac,AUC}} - 1}\\right)}, \\qquad R_{\\text{ac},C_{\\max}} < R_{\\text{ac,AUC}} < R_{\\text{ac},C_{\\text{trough}}}",
         "variablesZh": [
           "R_{\\text{ac,AUC}}：稳态一个给药间隔内的 AUC 与首剂同间隔 AUC 之比，精准反映真实多剂量暴露蓄积倍数",
-          "t_{1/2,\\text{eff}}：Boxenbaum/Sahin 有效半衰期（Operational Multiple Dosing Half-Life），在二房室药物中严格介于 t_{1/2,\\alpha} 与 t_{1/2,\\beta} 之间，直接决定真实达稳速度（约 4–5× t_{1/2,\\text{eff}}）",
-          "R_{\\text{ac},C_{\\max}} < R_{\\text{ac,AUC}} < R_{\\text{ac},C_{\\text{trough}}}：二房室多剂量给药的普遍不等式，峰浓蓄积最小而谷浓蓄积最大"
+          "t_{1/2,\\text{eff}}：本例用给定间隔下的 AUC 蓄积比反推单指数等效半衰期。更改指标或给药间隔会改变估计，不能直接等同于按峰浓倍增定义的操作半衰期。",
+          "R_{\\text{ac},C_{\\max}} < R_{\\text{ac,AUC}} < R_{\\text{ac},C_{\\text{trough}}}：本例线性双指数、瞬时静脉输入且系数为正时的比较，不能直接套用于其他给药途径或非线性模型"
         ],
-        "interpretationZh": "终末半衰期 t1/2,β 决定停药后彻底清零所需的洗脱期，而有效半衰期 t1/2,eff 才是驱动多剂量蓄积与达稳时间的真实时钟——把两者清晰分开是区分初级与资深临床药理师的分水岭。"
+        "interpretationZh": "终末半衰期描述晚期衰减，不能直接代入单指数公式预测本案峰浓蓄积。按 AUC 反推的有效半衰期在 Q2W 约 19.50 天、Q4W 约 20.89 天。到达给定稳态比例的时间需要逐周期比较目标指标。"
       }
     ],
     "codeSnippets": [
@@ -265,21 +265,21 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理用二房室双指数解析与模拟彻底澄清了「一房室 2.8× 峰浓蓄积」的误算，证明 CMP-106 真实有效半衰期仅为 15.6 天（而非 22 天终末半衰期）、Q2W 稳态 Cmax 蓄积仅 1.52×；最终锁定「400 mg Day 1 负荷剂量 + 200 mg Q2W 维持」作为 Phase 1b 核心臂（兼设 400 mg Q4W 探索臂），使第 2–4 周谷浓立即越过 35 μg/mL 起效线且全程峰浓稳控在 125 μg/mL（低于 150 μg/mL 安全天花板），顺利获团队与监管一致通过。",
+    "executiveSummaryZh": "以 CL 0.20 L/d、V1 3.2 L、Q 0.75 L/d、V2 2.9 L 做线性二房室瞬时输入模拟。200 mg Q2W 的稳态峰谷约为 116.0 和 53.5 µg/mL。先给 400 mg、此后每两周 200 mg 时，首剂峰值约 125 µg/mL，第 2、4 周给药前约 37.5、43.1 µg/mL。反复 400 mg Q4W 的平均暴露虽相同，稳态峰值约 167.1 µg/mL，超过本案 150 µg/mL 上限，不能按原方案直接进入临床。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：呈递 1-CMT vs 2-CMT 拟合诊断对比与三指标蓄积拆解表",
-        "detailZh": "并排展示单房室与二房室对 Phase 1 单次给药曲线的拟合图（展示 ΔOFV 暴降与早期微笑残差消除），同步列出 R_ac,Cmax（1.52×）、R_ac,AUC（2.15×）与 R_ac,Ctrough（2.64×）的分层表及有效半衰期 t1/2,eff = 15.6 天。",
+        "detailZh": "初步曲线读数与参数拟合结果分开报告。由微观速率常数求得 α、β 相半衰期约 1.32、22.50 天。200 mg Q2W 相对同剂量首个给药间隔，峰浓、AUC、谷浓蓄积比分别为 1.86、2.55、2.85，按 AUC 反推的等效半衰期为 19.50 天。",
         "deliverable": "CMP-106 Structural PK & Accumulation Diagnostic Memo"
       },
       {
         "stepTitle": "第二步：基于中央室 V1 与稳态谷浓双约束锁定 400 mg 负荷剂量",
-        "detailZh": "证明 400 mg 首剂在 V1 = 3.2 L 中产生 125 μg/mL 峰浓（留有充分安全余量），同时经前 4 天分布后第 14 天谷浓即达 ~42 μg/mL（直接超越 35 μg/mL 目标线），比无负荷方案提前 6 周实现临床起效分离。",
+        "detailZh": "按瞬时输入模型，负荷 400 mg 后初始浓度为 125 µg/mL，第 14 天约 37.5 µg/mL，略高于本案 35 µg/mL 目标。核查真实输注时长和个体峰谷分布，不能以典型值预测每位患者起效。",
         "deliverable": "Phase 1b/2 Loading Dose & Q2W vs Q4W Simulation Report"
       },
       {
-        "stepTitle": "第三步：建立统一说明书与方案术语规范（t1/2,eff 管达稳，t1/2,β 管洗脱）",
-        "detailZh": "在方案与未来 USPI Section 12.3 框架中明确区分「有效蓄积半衰期约 16 天（约 8–10 周达稳）」与「终末消除半衰期约 22 天（末次给药后 5 个半衰期约 16 周完全洗脱，指导后续免疫抑制剂切换或避孕期）」。",
+        "stepTitle": "第三步：按用途分别报告蓄积和末次给药后的衰减",
+        "detailZh": "区分按暴露指标估计的有效半衰期和终末半衰期。末次给药后约 16 周相当于 5 个终末半衰期，终末相仍有约 3.1% 残留。风险管理还须考虑药效持续时间、人群变异和安全资料。",
         "deliverable": "Draft Clinical Pharmacology Labeling Language (Section 12.3)"
       }
     ],
@@ -299,16 +299,16 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用三指标 R_ac 拆解消除临床 MD 对负荷剂量引爆峰浓的顾虑，赢得第 4 周快速起效优势",
-        "whatToSayEn": "The alarming 2.8x Cmax projection came from applying a 1-compartment formula to our 22-day terminal half-life. In a true 2-compartment antibody, rapid 4-day tissue distribution cuts Cmax accumulation down to 1.5x. A 400 mg loading dose peaks at 125 ug/mL — safely under our 150 ug/mL ceiling — while lifting Week 2 trough right above our 35 ug/mL efficacy target.",
+        "whatToSayEn": "The fitted model predicts peak accumulation of 1.86 at 200 mg Q2W. The 400 mg loading dose gives an initial peak of 125 µg/mL. Repeated 400 mg Q4W would exceed the peak limit at steady state, so we should evaluate alternatives in simulation first.",
         "whyItWorksZh": "把抽象的房室数学直接翻译成临床医生最关心的两个具体数字（峰浓 125 < 150 μg/mL 安全、第 2 周谷浓 > 35 μg/mL 起效），一锤定音。",
         "pitfallToAvoidZh": "不要把临床讨论陷入 k10/k12/k21 微观常数推导，要直接用 0–24 周叠加曲线图说话。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "提前统一有效半衰期与终末半衰期在方案、IB 与说明书中的精准口径",
-        "whatToSayEn": "Reporting both effective half-life (~16 days for steady-state timing and accumulation) and terminal elimination half-life (~22 days for washout and contraception counseling) directly aligns with FDA's 2016 Clinical Pharmacology Labeling Guidance and eliminates any apparent contradiction between NCA and PopPK tables.",
+        "whatToSayEn": "Report the accumulation metric and interval alongside the effective half-life. Use the terminal disposition and duration of pharmacological effect to evaluate residual risk after stopping.",
         "whyItWorksZh": "将「两个半衰期」包装成对标 FDA 2016 说明书指南的合规亮点，法规总监会主动将其写入 IB 与 Briefing Book。",
-        "pitfallToAvoidZh": "切忌在方案里只写 22 天半衰期却不解释为何第 8 周就已达稳，审评员会直接追问数学矛盾。"
+        "pitfallToAvoidZh": "避免只写终末半衰期而未解释如何评估接近稳态的程度，审评员会直接追问数学矛盾。"
       },
       {
         "group": "Biostatistics",
@@ -321,7 +321,7 @@
     "workplaceTemplate": {
       "title": "Two-Compartment mAb Effective Half-Life, Accumulation & Loading Dose Justification Brief",
       "templateType": "Phase 1b/2 Protocol & IB Section 5.2",
-      "contentEn": "CLINICAL PHARMACOLOGY REGIMEN RATIONALE — CMP-106 PHASE 1B/2 STUDY\n\n1. Structural PK & Compartmental Characterization:\n   - CMP-106 exhibits classic IgG1 bi-exponential disposition well described by a 2-compartment model (CL = 0.20 L/day, V1 = 3.2 L, Q = 0.75 L/day, V2 = 2.9 L; t1/2,alpha = 1.8 days, t1/2,beta = 22.0 days).\n\n2. Effective Half-Life vs Terminal Half-Life & Differential Accumulation (200 mg Q2W):\n   - Effective Half-Life (t1/2,eff): 15.6 days -> governs steady-state attainment (~90% by Week 8–10) and AUC accumulation (R_ac,AUC = 2.15x).\n   - Peak vs Trough Accumulation: R_ac,Cmax = 1.52x (buffered by alpha distribution) vs R_ac,Ctrough = 2.64x.\n   - Terminal Half-Life (t1/2,beta): 22.0 days -> governs complete drug washout post-discontinuation (~16 weeks).\n\n3. Selected Regimen & Loading Dose Guardrails:\n   - Primary Arm: 400 mg IV Day 1 loading dose followed by 200 mg Q2W achieves Week 2 Ctrough >= 40 ug/mL (exceeding 35 ug/mL efficacy threshold) while maintaining Day 1 Cmax (~125 ug/mL) safely below the 150 ug/mL safety ceiling.\n   - Exploratory Convenience Arm: 400 mg Q4W matches steady-state Cavg (100%) to support future Phase 3 Q4W convenience bridging.",
+      "contentEn": "CLINICAL PHARMACOLOGY REGIMEN RATIONALE — CMP-106 PHASE 1B/2 STUDY\n\n1. Structural PK & Compartmental Characterization:\n   - CMP-106 exhibits classic IgG1 bi-exponential disposition well described by a 2-compartment model (CL = 0.20 L/day, V1 = 3.2 L, Q = 0.75 L/day, V2 = 2.9 L; t1/2,alpha = 1.32 days, t1/2,beta = 22.50 days).\n\n2. Effective Half-Life vs Terminal Half-Life & Differential Accumulation (200 mg Q2W):\n   - Effective Half-Life (t1/2,eff): 19.50 days from Q2W AUC accumulation (R_ac,AUC = 2.55x).\n   - Peak vs Trough Accumulation: R_ac,Cmax = 1.86x vs R_ac,Ctrough = 2.85x.\n   - Terminal Half-Life (t1/2,beta): 22.50 days. Five terminal half-lives leave about 3.1% of the terminal component.\n\n3. Selected Regimen & Loading Dose Guardrails:\n   - Primary Arm: 400 mg IV Day 1 loading dose followed by 200 mg Q2W achieves Week 2 Ctrough around 37.5 ug/mL (exceeding 35 ug/mL efficacy threshold) while maintaining Day 1 Cmax (~125 ug/mL) safely below the 150 ug/mL safety ceiling.\n   - Simulation only. Repeated 400 mg Q4W matches average exposure but predicts a steady-state peak of 167.1 µg/mL, above the case limit of 150 µg/mL. Reassess dose and infusion duration before clinical testing.",
       "usageNotesZh": "直接用于单抗及多房室生物药 Phase 1b/2 方案给药理由章节与监管 EOP1 沟通资料。"
     }
   },
@@ -476,10 +476,10 @@
         "stage": "Phase 1b / 2",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于 FDA 2016 临床药理说明书指南对育龄期女性停药洗脱/避孕期以及活疫苗接种间隔须锚定终末半衰期而非有效半衰期的真实监管实践。",
-        "titleZh": "医疗撰稿误将「有效半衰期 15.6 天」用于设定育龄期女性停药避孕期（误算为 11 周而非 16 周）",
-        "titleEn": "Medical Writing Mistakenly Uses Effective Half-Life (15.6 d) Instead of Terminal Half-Life (22 d) for Washout Counseling",
-        "triggerContextZh": "看到临床药理报告给出「有效半衰期 15.6 天」后，医学撰稿与安全团队在 Phase 2 患者知情同意书与育龄女性避孕条款中直接按 5×15.6 = 78 天（11 周）设定末次给药后的安全避孕期与活疫苗禁打期。但按真实终末半衰期 22 天计算，第 11 周体内仍残留显著活性抗体，完整 5 个终末半衰期需要 110 天（16 周）！",
+        "provenanceBasisZh": "本案比较按 AUC 推算的等效半衰期与停药后的终末衰减。避孕、疫苗等风险管理期限还需结合具体药效和安全性资料。",
+        "titleZh": "医疗撰稿误将「Q2W 有效半衰期 19.5 天」用于设定育龄期女性停药避孕期（直接套算约 14 周而非 16 周）",
+        "titleEn": "Medical Writing Mistakenly Uses Effective Half-Life (19.5 d) Instead of Terminal Half-Life (22 d) for Washout Counseling",
+        "triggerContextZh": "看到临床药理报告给出「Q2W 有效半衰期 19.5 天」后，医学撰稿与安全团队在 Phase 2 患者知情同意书与育龄女性避孕条款中直接按 5×19.5 = 97.5 天（约 14 周）设定末次给药后的安全避孕期与活疫苗禁打期。按拟合终末半衰期 22.5 天计算，5 个终末半衰期约为 112.5 天（16 周）。两种估计都不能直接定为安全期限。",
         "downstreamCascadeZh": "若把有效半衰期误用到停药洗脱安全条款，将导致胎盘转运期（IgG 在妊娠中晚期经 FcRn 主动跨胎盘转运）或活疫苗接种窗口存在活性单抗残留，遭 FDA/EMA 安全审评退回修改。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
@@ -550,9 +550,9 @@
       {
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "questionEn": "Your Phase 1b protocol cites an effective half-life of 15.6 days to justify steady-state attainment by Week 8, yet your NCA table reports a terminal half-life of 22.0 days. Reconcile this discrepancy and justify your 400 mg loading dose Cmax margin.",
+        "questionEn": "Your Phase 1b protocol cites an effective half-life of 19.5 days to justify steady-state attainment by Week 8, yet your NCA table reports a terminal half-life of 22.0 days. Reconcile this discrepancy and justify your 400 mg loading dose Cmax margin.",
         "reviewerConcernZh": "FDA 审评员核查两个半衰期数字是否源于准确的双指数数学关系，并确认首剂双倍负荷不会突破毒理或临床 Cmax 安全护栏。",
-        "rebuttalStrategyZh": "提交完整二房室数学推导与模拟叠加图：① 阐明前 4 天快速 α 分布相（t1/2,α = 1.8 天）贡献了显著初期清除面积，使操作有效半衰期（15.6 天）必然短于终末 β 半衰期（22.0 天），两者完美自洽；② 证明 400 mg 首剂在 V1 = 3.2 L 中仅产生 125 μg/mL 峰浓，较稳态 200 mg Q2W 峰浓（95 μg/mL）仅高 31% 且远低于 150 μg/mL 临床安全上限及大动物 NOAEL Cmax 暴露。",
+        "rebuttalStrategyZh": "初步 NCA 终末估计约 22 天，二房室拟合为 22.50 天。19.50 天由 Q2W 区间 AUC 的蓄积比推算，不能由此断言第 8 周达到稳态。400 mg 负荷峰值约 125 µg/mL，高于 200 mg Q2W 稳态峰值约 8%，须核查个体上尾。",
         "fallbackPlanZh": "若审评员对单次 400 mg IV 输注峰浓仍有顾虑，可采用 400 mg SC 分次双部位注射（Cmax 进一步压低 45%）或 Day 1 / Day 8 两次 200 mg 分步负荷。"
       },
       {
@@ -560,7 +560,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "If you seek to bridge 200 mg Q2W to 400 mg Q4W in Phase 3, how do you ensure that heavy patients (>90 kg) do not experience loss of efficacy at the end of the 4-week dosing interval?",
         "reviewerConcernZh": "EMA 严审等 Cavg 改频后谷浓回落（特别是重体重亚群）是否引致给药期末段疗效滑坡。",
-        "rebuttalStrategyZh": "呈递按体重分层的二房室暴露-疗效（E-R）模拟与 Phase 2b 实测数据：若 >90 kg 患者在 Q4W 末段确有症状反跳，则主动提出简洁清晰的体重分层方案（<90 kg 用 400 mg Q4W，≥90 kg 用 200 mg Q2W），确保全人群谷浓均稳守 35 μg/mL 以上。",
+        "rebuttalStrategyZh": "先报告模拟峰值风险，400 mg Q4W 在典型患者已超过上限。即使高体重者峰值较低，也可能因末段谷浓不足而不合适。修改剂量或输注时间后同时复核峰谷，达标才考虑临床验证。",
         "fallbackPlanZh": "若重体重亚群比例高且临床偏好单一简洁方案，则全人群统一注册 200 mg Q2W 预充针。"
       },
       {
@@ -576,10 +576,10 @@
       "studyTitle": "CMP-106-201: Phase 1b/2 Randomized, Double-Blind Study Evaluating Loading-Dose 200 mg Q2W vs 400 mg Q4W Regimens with Sparse 2-CMT PK/ADA Sampling",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "在自免患者中验证 400 mg 负荷剂量加速第 4 周起效的临床获益，量化二房室有效半衰期与蓄积比，并评估 Q2W vs Q4W 在各体重分层中的暴露-疗效关系。",
-      "designSummaryZh": "多中心、随机、双盲、安慰剂对照 24 周 Phase 1b/2 试验，设 3 臂：Arm 1 为 400 mg Day 1 负荷 + 200 mg Q2W；Arm 2 为 400 mg Q4W；Arm 3 为安慰剂；按基线体重（<90 kg vs ≥90 kg）分层随机。",
+      "designSummaryZh": "多中心随机安慰剂对照试验拟评估 400 mg 首剂负荷后 200 mg Q2W。400 mg Q4W 仅作模拟参照，若经调整的方案达到峰谷要求并经安全审查，才加入探索臂。按体重分层随机。",
       "cohortsAndSampleSizeZh": "每臂 N=40（总计 N=120 例患者），其中每活性臂随机抽取 15 例进入稀疏分布期采血亚组以稳定识别二房室分布参数。",
       "pkSamplingAndBioanalysisZh": "全人群在 Week 0、2、4、8、12、16、24 采集给药前谷浓 Ctrough 与高耐药容忍度 ADA；稀疏亚组加采 Day 1 给药后及 Day 3–4 分布期血点；随访末次给药后 16 周（~5×t1/2,β）洗脱观察。",
-      "goNoGoCriteriaZh": "Go：Arm 1 在 Week 4 即达到预设临床评分分离且全程无峰浓相关安全事件；若 Arm 2 在 <90 kg 亚群谷浓 ≥35 μg/mL 且疗效与 Arm 1 一致，则支持 Phase 3 推进 Q4W 或体重分层策略。",
+      "goNoGoCriteriaZh": "负荷组核查第 4 周临床评分与全程峰浓安全。探索方案须同时支持谷浓 ≥35 µg/mL 和峰浓 <150 µg/mL，核查体重分层达标率及临床安全性。原 400 mg Q4W 的典型稳态峰值已超限。",
       "timelineAndCostImpactZh": "总周期约 14 个月、预算 ~$7.5M；通过二房室负荷剂量精准设计与 Q2W/Q4W 并行桥接，省去后期独立改频补充研究（节省 12 个月与 ~$6M）。"
     }
   },

@@ -29,7 +29,7 @@
     "Long Half-Life Accumulation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的心血管肌球蛋白抑制剂 MYO-612 与 NDA 审评期 IR 博弈为综合美国心血管创新药审评经典挑战设计的教学情景（Illustrative Composite Scenario）；Act 4 所引 Camzyos（mavacamten, NDA 214998, 2022.04.28 获批，CYP2C19 fm ~74%，PM AUC +241%/~3.4×，半衰期 6–9 天 vs 23 天，LVEF <55% 禁启 / <50% 停药及 Camzyos REMS）与 FDA PGx/ICH M12 指南均为已验证真实监管事实。",
+  "scenarioDisclaimerZh": "本案例中的心血管肌球蛋白抑制剂 MYO-612 与 NDA 审评期 IR 博弈为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "深入理解“高 fm,CYP2C19（~74%）+ 长半衰期（NM 7 天 vs PM 23 天）+ 窄治疗窗”三重叠加导致的延迟性稳态蓄积毒性机理（前 4–8 周远未达稳态，心衰风险往往在数月后爆发）。",
     "掌握如何运用 PopPK–LVOT 梯度–LVEF 联合暴露-效应与大规模临床试验模拟（CTS），将在 III 期依赖中心实验室 TDM 的复杂方案安全转化为社区心内科可执行的“纯超声心动图滴定算法”。",
@@ -122,7 +122,7 @@
       {
         "id": "OPT_D",
         "label": "方案 D：递交覆盖 CYP2C19 基因型与 DDI 的万人 PopPK–LVOT–LVEF 仿真，以 5 mg 起始配合 W4/W8 LVOT <20 mmHg 提前降阶与 REMS 药房拦截替代美国商业 TDM",
-        "summaryZh": "以万人虚拟群体仿真用早期超声 LVOT 压差作为自动 PD 捕网拦截 CYP2C19 PM 慢蓄积，换取免除美国商业化 TDM，并以严格 REMS 药房拦截堵死表型转化 DDI 漏洞。",
+        "summaryZh": "在虚拟人群中评估早期 LVOT 压差联合连续 LVEF 监测能否发现 CYP2C19 慢代谢者的延迟蓄积风险，论证能否免做常规 TDM，并用合药核查及风险管理减少表型转化相关 DDI。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "精准复刻 Camzyos（mavacamten, NDA 214998）2022 年获批黄金路径，完美契合 FDA MIDD / ICH M15 仿真桥接、ICH M12 DDI 与全球 FDA/EMA PGx 双轨合规逻辑。",
         "scientificCritiqueZh": "借助“W4/W8 LVOT <20 mmHg 提前降阶至 2.5 mg”机制在 23 天半衰期达稳态前自动卸载 PM 过量暴露，兼顾 95% 患者快速起效与 PM 安全兜底。",
@@ -233,13 +233,13 @@
       {
         "language": "mrgsolve (R)",
         "title": "Mavacamten 类药物 CYP2C19 基因型蓄积与超声 LVOT/LVEF 滴定仿真模型（mrgsolve）",
-        "purposeZh": "用于比较 NM vs PM 患者在 5 mg QD 起始及第 4/8 周 LVOT <20 mmHg 提前降阶至 2.5 mg 下的 LVEF 轨迹与心衰风险。",
-        "code": "# Mavacamten-Class CYP2C19 Phenotype Accumulation & LVOT / LVEF Echo-Guided Titration Model\nlibrary(mrgsolve)\n\nmyo_code <- '\n$PARAM\n  CL_NM  = 0.65    // CYP2C19 Normal Metabolizer CL/F (L/hr, t1/2 ~7 days)\n  V_F    = 155.0   // Apparent volume (L)\n  KA     = 1.2     // Oral absorption rate (1/hr)\n  FM_2C19 = 0.74   // Fraction metabolized by CYP2C19\n  CYP_ACT = 1.0    // 1.0 = NM, 0.50 = IM, 0.08 = PM (t1/2 ~23 days!)\n  EC50_LVOT = 350  // ng/mL for 50% Valsalva LVOT gradient reduction\n  EC50_LVEF = 950  // ng/mL threshold for excessive LVEF drop (<50% REMS stop!)\n\n$CMT GUT CENT\n$ODE\n  double cl_eff = CL_NM * ((1.0 - FM_2C19) + FM_2C19 * CYP_ACT);\n  dxdt_GUT  = -KA * GUT;\n  dxdt_CENT =  KA * GUT - (cl_eff / V_F) * CENT;\n\n$TABLE\n  double CP_ngmL   = (CENT / V_F) * 1000.0;\n  double LVOT_mmHg = 85.0 * (1.0 - 0.75 * CP_ngmL / (EC50_LVOT + CP_ngmL));\n  double LVEF_pct  = 72.0 - 28.0 * pow(CP_ngmL, 2) / (pow(EC50_LVEF, 2) + pow(CP_ngmL, 2));\n$CAPTURE CP_ngmL LVOT_mmHg LVEF_pct\n'\n\nmod <- mcode(\"myosin_cyp2c19\", myo_code)\nev_5mg <- ev(amt = 5, ii = 24, addl = 83, cmt = 1) # 5 mg QD x 12 weeks\nsim_nm <- mrgsim(param(mod, CYP_ACT = 1.00), events = ev_5mg, end = 2016, delta = 24)\nsim_pm <- mrgsim(param(mod, CYP_ACT = 0.08), events = ev_5mg, end = 2016, delta = 24)\ncat(\"Week 12 Trough (ng/mL) & LVEF (%) -> NM:\", round(tail(sim_nm$CP_ngmL, 1), 0), \"/\", round(tail(sim_nm$LVEF_pct, 1), 1),\n    \"% | CYP2C19 PM:\", round(tail(sim_pm$CP_ngmL, 1), 0), \"/\", round(tail(sim_pm$LVEF_pct, 1), 1), \"%\\n\")\n"
+        "purposeZh": "固定 5 mg 每日一次共 84 次，比较两种 CYP2C19 活性下第 12 周的谷浓度与 LVEF 示例值。没有实施超声引导调量或预测心衰发生率。",
+        "code": "# Mavacamten-Class CYP2C19 Phenotype Accumulation & LVOT / LVEF Fixed-Dose Example\nlibrary(mrgsolve)\n\nmyo_code <- '\n$PARAM\n  CL_NM  = 0.65    // CYP2C19 Normal Metabolizer CL/F (L/hr, t1/2 ~7 days)\n  V_F    = 155.0   // Apparent volume (L)\n  KA     = 1.2     // Oral absorption rate (1/hr)\n  FM_2C19 = 0.74   // Fraction metabolized by CYP2C19\n  CYP_ACT = 1.0    // 1.0 = NM, 0.50 = IM, 0.08 = PM (t1/2 ~21.6 days)\n  EC50_LVOT = 350  // ng/mL for 50% Valsalva LVOT gradient reduction\n  EC50_LVEF = 950  // ng/mL for half the illustrative maximal LVEF drop\n\n$CMT GUT CENT\n$ODE\n  double cl_eff = CL_NM * ((1.0 - FM_2C19) + FM_2C19 * CYP_ACT);\n  dxdt_GUT  = -KA * GUT;\n  dxdt_CENT =  KA * GUT - (cl_eff / V_F) * CENT;\n\n$TABLE\n  double CP_ngmL   = (CENT / V_F) * 1000.0;\n  double LVOT_mmHg = 85.0 * (1.0 - 0.75 * CP_ngmL / (EC50_LVOT + CP_ngmL));\n  double LVEF_pct  = 72.0 - 28.0 * pow(CP_ngmL, 2) / (pow(EC50_LVEF, 2) + pow(CP_ngmL, 2));\n$CAPTURE CP_ngmL LVOT_mmHg LVEF_pct\n'\n\nmod <- mcode(\"myosin_cyp2c19\", myo_code)\nev_5mg <- ev(amt = 5, ii = 24, addl = 83, cmt = 1) # 5 mg QD x 12 weeks\nsim_nm <- mrgsim(param(mod, CYP_ACT = 1.00), events = ev_5mg, end = 2016, delta = 24)\nsim_pm <- mrgsim(param(mod, CYP_ACT = 0.08), events = ev_5mg, end = 2016, delta = 24)\ncat(\"Week 12 Trough (ng/mL) & LVEF (%) -> NM:\", round(tail(sim_nm$CP_ngmL, 1), 0), \"/\", round(tail(sim_nm$LVEF_pct, 1), 1),\n    \"% | CYP2C19 PM:\", round(tail(sim_pm$CP_ngmL, 1), 0), \"/\", round(tail(sim_pm$LVEF_pct, 1), 1), \"%\\n\")\n"
       }
     ],
     "simulatorPreset": {
       "labelZh": "MYO-612 窄治疗窗心肌肌球蛋白抑制剂长半衰期慢蓄积控制",
-      "targetHintZh": "调整长半衰期与 24h 间隔，观察慢蓄积与靶点占据逼近上限时的个体化滴定必要性。",
+      "targetHintZh": "改变半衰期，比较给药第 96 小时的残留浓度和占有率。",
       "params": {
         "dose_mg": 15,
         "dosingInterval_hr": 24,
@@ -316,7 +316,7 @@
   "citations": [
     {
       "id": "CIT-C47-1",
-      "title": "CAMZYOS (mavacamten) — FDA Approved USPI & Multi-Discipline Review (NDA 214998)",
+      "title": "CAMZYOS (mavacamten) — FDA Approved USPI (NDA 214998)",
       "sourceType": "USPI_LABEL",
       "publisher": "U.S. FDA / Bristol Myers Squibb",
       "year": 2022,

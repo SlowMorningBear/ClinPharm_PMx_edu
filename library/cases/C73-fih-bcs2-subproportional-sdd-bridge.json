@@ -2,9 +2,9 @@
   "id": "C73",
   "order": 73,
   "wave": 13,
-  "titleZh": "BCS II/IV 低溶解度分子 FIH 亚比例吸收平台（β < 0.65）与 SDD/LBF 早期使能制剂爬坡危机",
+  "titleZh": "低溶解度分子出现亚比例暴露后的制剂选择与桥接",
   "titleEn": "BCS Class II/IV Subproportional Exposure Plateau (β < 0.65) in FIH Escalation: Early SDD/LBF Enabling Formulation & Food-Effect Bridging Crisis",
-  "subtitleZh": "肿瘤 BCS IIb 难溶性口服靶向药 ONC-730 用传统「药粉装胶囊（PIC）」推进 FIH 爬坡，剂量从 100 mg 一路狂加到 800 mg，暴露幂指数竟跌至 β = 0.52 撞死在溶解度吸收天花板（仅达目标靶点 IC90 的一半！），偏偏高脂餐又令暴露暴涨 4.2 倍！继续吃 12 粒巨型胶囊既达不到药效又潜藏餐食过量地雷——如何借喷雾干燥无定形分散体（SDD）与 PBBM 嵌套桥接绝地翻盘？",
+  "subtitleZh": "停止按原晶型直接加量，比较增溶制剂及餐食效应，核查受试人群适宜性后设计相对生物利用度桥接。100 mg 新制剂若使单位剂量暴露升至三倍，可能超过 200 mg 旧制剂的暴露。需同时比较 AUC、Cmax 和制剂间的剂量依赖性。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "PBBM Absorption"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的肿瘤 BCS IIb 低溶解度小分子 ONC-730 及其 FIH 亚比例吸收平台与 SDD 使能制剂桥接危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 BCS 生物药剂学分类理论（Amidon et al., Pharm Res 1995, PMID 7617530）、DCS 可开发性分类（Butler & Dressman, J Pharm Sci 2010, PMID 20821390）、无定形固体分散体 SDD 性能评估（Newman et al., J Pharm Sci 2012, PMID 22213468）、脂质制剂分类系统 LFCS（Pouton, Eur J Pharm Sci 2006, PMID 16815001）及 FDA 2022 生物利用度/食物效应终稿指南均为已验证真实文献与官方监管文件。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板只比较给定制剂和餐食倍率。请将剂量校正后的相对生物利用度与同剂量食物效应分别报告。",
   "learningObjectivesZh": [
-    "精准区分 DCS IIa（溶出速率受限，微粉化即可解决）与 DCS IIb（平衡溶解度受限，必须依赖 SDD 无定形固体分散体或 LBF 脂质过饱和使能制剂），并读懂 FIH 爬坡中幂指数 β < 0.65 亚比例平台的生物药剂学病根。",
-    "掌握「高脂餐 4.2 倍正食物效应 + 溶解度吸收平台 + 高片荷（800 mg 吞服 8–12 粒胶囊）」的连锁风险：在空腹与随餐患者间制造剧烈暴露鸿沟，既可能令空腹患者无效，又会在高脂餐患者中击穿安全上限。",
-    "学会联合 CMC 生物药剂学团队运用机械吸收 PBBM 与 FIH 内嵌式「SDD 相对生物利用度（rBA）+ 低脂/高脂食物效应」桥接队列，一举打破吸收平台、削平食物效应、压低片荷并精准对接 FDA Project Optimus。"
+    "对比区间剂量斜率与全范围斜率，检查溶出与非线性的位置。",
+    "在可接受的暴露范围内比较新旧制剂的剂量校正暴露和餐食敏感性。",
+    "按实测暴露区间和个体差异更新候选剂量，另行评价制剂稳定性与片数负担。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,15 +42,15 @@
     "timestamp": "Mon 1:45 PM EST • Oncology FIH SRC & Formulation Strategy Meeting",
     "urgencyTag": "Absorption Plateau Crisis",
     "bodyEn": "Team,\n\nWe just unblinded Cohort 5 (800 mg QD fasted) of our ONC-730 FIH trial (oral BCS Class II / DCS Class IIb small-molecule kinase inhibitor, FaSSIF solubility = 4 ug/mL, Dose Number Do = 40 at 400 mg, formulated as fast-to-clinic crystalline Powder-in-Capsule, PIC):\n\n- Exposure has flatlined! Going from 100 -> 200 -> 400 -> 800 mg fasted produced a subproportional power-model exponent of beta = 0.52 (doubling from 400 mg to 800 mg only increased AUC by 22%, while patients had to swallow EIGHT 100-mg capsules!).\n- At 800 mg fasted, geometric mean steady-state AUC is still only 55% of our predicted tumor-regression target exposure (IC90), and inter-subject PK CV% exploded to 78%!\n- Even trickier: our sentinel food-effect arm at 200 mg showed a 4.2x AUC jump with a high-fat meal (2.6x with low-fat meal), confirming massive solubility-limited absorption!\n\nClinical wants to just keep escalating crystalline PIC to 1,600 mg fasted (16 capsules/day!) OR blindly tell patients to take 400 mg PIC with a high-fat breakfast. Meanwhile, CMC has a prototype HPMCAS Spray-Dried Dispersion (SDD) tablet ready that showed 2.8x higher bioavailability and near-flat food effect (1.25x) in pentagastrin-treated dogs. How should Clinical Pharmacology rescue this FIH program?",
-    "walkthroughZh": "肿瘤口服新药 ONC-730 为了赶进度抢 IND，FIH 用了最省事的晶型「药粉装胶囊（PIC）」，爬到 Cohort 5（800 mg 空腹）彻底撞墙！由于分子在模拟肠液（FaSSIF）中溶解度低至 4 µg/mL（典型 DCS IIb 溶解度受限分子），剂量从 100 翻到 800 mg 的暴露幂指数跌到 β = 0.52——从 400 mg 翻倍到 800 mg（患者一口气吞 8 粒巨型胶囊！）AUC 竟只涨了可怜的 22%，离肿瘤退缩靶标还差近一半，人群变异更飙到 78%！同时 200 mg 探路食物效应组测出高脂餐把暴露猛拉 4.2 倍！临床团队有人想硬塞 16 粒胶囊冲 1600 mg，也有人想图省事让晚期肿瘤患者天天顿顿配高脂大餐吞晶型胶囊——而 CMC 手里握着犬试验生物利用度暴增 2.8 倍、几乎抹平食物效应的 HPMCAS 无定形喷干分散体（SDD）原型片！临床药理必须果断拍板破局！",
+    "walkthroughZh": "读信时先核对以下问题。对比区间剂量斜率与全范围斜率，检查溶出与非线性的位置。在可接受的暴露范围内比较新旧制剂的剂量校正暴露和餐食敏感性。",
     "assetProfile": [
       {
         "label": "Asset & Biopharmaceutics Class",
-        "value": "ONC-730 (Oral Oncology Small Molecule; DCS Class IIb Solubility-Limited, FaSSIF = 4 µg/mL, Do = 40)"
+        "value": "ONC-730 oral small molecule, solubility 4 µg/mL in FaSSIF. At 100 mg and 250 mL, Do = 100."
       },
       {
         "label": "Current FIH Crystalline PIC Plateau",
-        "value": "100 -> 800 mg Power β = 0.52 (400 -> 800 mg Only +22% AUC; 8 Capsules/Day; CV% = 78%)"
+        "value": "100–800 mg PIC power fit from example code, beta ≈ 0.455. AUC rises 22% from 400 to 800 mg."
       },
       {
         "label": "Efficacy Exposure Deficit",
@@ -101,12 +101,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：停止向 1,600 mg 晶型 PIC 无效爬坡，启动 12 周切入 HPMCAS SDD 使能片，先在健康人 100 mg 低剂量完成 rBA 与食物效应桥接实测增效比，再以 200–300 mg SDD 重开患者爬坡直通 Optimus",
-        "summaryZh": "兼顾科学、速度与商业终局的教科书级早切使能制剂决策：① 认清 DCS IIb 溶解度上限（Do=40）靠硬吞 16 粒晶型胶囊绝无出路；② 立即并行推进 HPMCAS SDD 无定形固体分散体，仅用 12 周即可把药片数从 8–16 粒砍至 1–2 片、把人群变异从 78% 压低至 ~30%、并把 4.2× 食物效应削平至无进餐限制（~1.2–1.4×）；③ 先在健康人中以低安全剂量（如 100 mg SDD vs 200 mg PIC，严格留出 3× 增效安全缓冲）实测人体精确 rBA 与低/高脂餐效应，再用实测 rBA 精准衔接患者爬坡突破 100% 靶点 IC90 暴露，一步到位锁定近商业化制剂！",
+        "label": "方案 A：停止按原晶型直接加量，比较增溶制剂及餐食效应，核查受试人群适宜性后设计相对生物利用度桥接",
+        "summaryZh": "100 mg 新制剂若使单位剂量暴露升至三倍，可能超过 200 mg 旧制剂的暴露。需同时比较 AUC、Cmax 和制剂间的剂量依赖性。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完美契合 FDA 2022 BA/食物效应双终稿、FDA PBBM 指南及 Project Optimus 早期制剂定型原则，免除 Phase 2/3 晚期换型大规模桥接返工。",
-        "scientificCritiqueZh": "直击 DCS IIb 平衡溶解度受限根源，以无定形过饱和（SDD）打破吸收平台，同时通过低剂量先行 rBA 桥接防范犬-人增效倍数外推超量风险。",
-        "crossFunctionalImpactZh": "虽然在 Phase 1 中段花 12 周切入 SDD，却帮 Phase 1b/2 迅速达成清晰靶点暴露与更高 ORR，净省后期 12–18 个月晚期剂型桥接周期并彻底赢下商业患者依从性！"
+        "regulatoryRiskZh": "DCS 和体外过饱和数据不能保证人体增效倍数、食物效应消失或进餐标签。肿瘤药桥接应先论证健康志愿者能否承受预期风险。",
+        "scientificCritiqueZh": "按脚本四个剂量点拟合 β≈0.455，400 至 800 mg 的 AUC 仅升 22%。溶解度受限是候选机制，还应核查溶出、渗透和首过过程。",
+        "crossFunctionalImpactZh": "按实测暴露区间和个体差异更新候选剂量，另行评价制剂稳定性与片数负担。"
       },
       {
         "id": "OPT_B",
@@ -226,37 +226,33 @@
     ],
     "formulas": [
       {
-        "title": "BCS/DCS 剂量数（Do）与亚比例吸收幂模型诊断方程（Amidon 1995 / Butler & Dressman 2010）",
-        "latex": "D_o = \\frac{M_0 / V_0}{C_{s,\\text{FaSSIF}}}, \\qquad \\text{AUC} = \\alpha \\cdot \\text{Dose}^{\\beta} \\quad (\\beta < 0.65 \\implies \\text{Solubility-Limited Plateau})",
+        "title": "剂量数与幂模型的不同含义",
+        "latex": "D_o=M/(V C_s),\\quad AUC=\\alpha D^\\beta",
         "variablesZh": [
-          "M_0：单次给药剂量（如 400–800 mg）；V_0：DCS 胃肠道有效吸收水体积（小肠约 500 mL，经典 BCS 取 250 mL）",
-          "C_{s,\\text{FaSSIF}}：空腹模拟肠液平衡溶解度（本案 4 µg/mL = 0.004 mg/mL，算出 400 mg 时 D_o = 200 远超 1.0，属典型 DCS IIb 溶解度受限！）",
-          "\\beta：剂量比例幂指数；当 β 远低于 1.0（本案 0.52）且进食胆汁胶束可将其大幅拉升至 4.2× 时，铁证指向溶解度受限平台"
+          "M 为剂量，V 为参考液量，Cs 为相同质量单位的溶解度。"
         ],
-        "interpretationZh": "一旦 DCS 剂量数 D_o 远大于 1 且渗透率高（Peff 高），单纯微粉化减小粒径无法改变平衡溶解度上限，必须借助无定形 SDD 或脂质 LBF 产生动力学过饱和（Spring-and-Parachute）才能打破 β < 0.65 平台。"
+        "interpretationZh": "4 µg/mL 在 250 mL 中溶解 1 mg。举例 100 mg 时 Do=100，必须注明参考剂量。β 小于 1 提示亚比例，不能唯一识别机制。"
       },
       {
-        "title": "SDD 使能制剂安全切入桥接剂量与餐食耦合暴露窗口方程",
-        "latex": "D_{\\text{SDD,bridge}} \\le \\frac{D_{\\text{PIC,safe}}}{\\text{rBA}_{\\text{max,pred}}}, \\qquad \\text{Exposure}_{\\text{state}} = \\text{rBA}_{\\text{SDD/PIC}} \\cdot F_{\\text{meal,SDD}} \\in \\left[E_{\\text{eff,floor}},\\; E_{\\text{safe,cap}}\\right]",
+        "title": "相对生物利用度与餐食增幅",
+        "latex": "AUC_{new,fed}(D)\\approx AUC_{old,fast}(D)\\,rBA(D)\\,R_{food}(D)",
         "variablesZh": [
-          "\\text{rBA}_{\\text{max,pred}}：由犬试验与体外 FaSSIF 过饱和溶出/PBBM 预估的 SDD 最大相对生物利用度上限（如 3.0–3.5×）",
-          "D_{\\text{SDD,bridge}}：切入人体 rBA 桥接的保守起始剂量（如 100 mg SDD 对比 200–400 mg PIC），确保即使增效 3.5× 也绝对安全",
-          "F_{\\text{meal,SDD}}：无定形 SDD 在肠腔已充分过饱和，对胆汁酸增溶的依赖大降，从而将食物效应从 4.2× 压平至 ~1.25×"
+          "rBA 是同剂量新旧制剂空腹 AUC 比，Rfood 是新制剂餐后与空腹 AUC 比。"
         ],
-        "interpretationZh": "通过把 SDD 的空腹增效倍数与餐食放大倍数联合卡进药效底线与安全上限之间，临床药理师能在进入 Phase 2 前一次性确立最佳商业片规格与无进餐限制标签。"
+        "interpretationZh": "跨剂量比较须先检验线性或显式建模。剂量除以倍率的简式只适用于剂量比例近似成立时。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "FIH 亚比例幂模型诊断（β = 0.52）与 SDD 使能片桥接安全窗口测算 R 脚本",
-        "code": "# ONC-730 Subproportional Plateau Diagnosis & SDD Formulation Bridge Modeling\ndoses_pic <- c(100, 200, 400, 800)\nauc_pic   <- c(185, 270, 385, 470) # Observed fasted PIC geometric mean AUC (ng*hr/mL)\ntarget_auc <- 850                  # Target tumor-regression IC90 AUC\nsafety_cap <- 1600                 # GLP NOAEL / Tolerability exposure cap\n\n# 1. Fit Power Model: log(AUC) = alpha + beta * log(Dose)\nfit_pow <- lm(log(auc_pic) ~ log(doses_pic))\nbeta_est <- coef(fit_pow)[2]\ncat(sprintf('Crystalline PIC Power Exponent beta = %.2f (< 0.65: Severe Solubility Plateau!)\\n', beta_est))\n\n# 2. Evaluate SDD Enabling Tablet (predicted rBA = 2.6x vs PIC; Food Effect flattened to 1.25x)\nrba_sdd  <- 2.6\nfe_sdd_low <- 1.15\nfe_sdd_hi  <- 1.28\n\nsdd_doses <- c(100, 200, 300)\nfor (d in sdd_doses) {\n  # Linearized exposure under amorphous supersaturation (beta ~ 0.95)\n  auc_fasted <- (185 * (d / 100)^0.95) * rba_sdd\n  auc_lowfat <- auc_fasted * fe_sdd_low\n  auc_hifat  <- auc_fasted * fe_sdd_hi\n  in_win <- (auc_fasted >= target_auc) & (auc_hifat <= safety_cap)\n  cat(sprintf('SDD %3d mg | Fasted: %4.0f | Low-Fat: %4.0f | High-Fat: %4.0f ng*h/mL | Food-Agnostic Window: %s\\n',\n              d, auc_fasted, auc_lowfat, auc_hifat, ifelse(in_win, 'PASS', 'OUT')))\n}",
-        "purposeZh": "拟合晶型 PIC 胶囊的亚比例幂指数 β = 0.52，并模拟不同剂量 HPMCAS SDD 片剂在空腹、低脂餐与高脂餐下全面落入 850–1600 ng·h/mL 治疗窗的黄金规格（200–250 mg）。"
+        "title": "案例四点幂模型拟合与 SDD 制剂暴露敏感性",
+        "code": "# ONC-730 Subproportional Plateau Diagnosis & SDD Formulation Bridge Modeling\ndoses_pic <- c(100, 200, 400, 800)\nauc_pic   <- c(185, 270, 385, 470) # Observed fasted PIC geometric mean AUC (ng*hr/mL)\ntarget_auc <- 850                  # Target tumor-regression IC90 AUC\nsafety_cap <- 1600                 # GLP NOAEL / Tolerability exposure cap\n\n# 1. Fit Power Model: log(AUC) = alpha + beta * log(Dose)\nfit_pow <- lm(log(auc_pic) ~ log(doses_pic))\nbeta_est <- coef(fit_pow)[2]\ncat(sprintf('Crystalline PIC Power Exponent beta = %.2f (subproportional in this example)\\n', beta_est))\n\n# 2. Evaluate SDD Enabling Tablet (predicted rBA = 2.6x vs PIC; Food Effect flattened to 1.25x)\nrba_sdd  <- 2.6\nfe_sdd_low <- 1.15\nfe_sdd_hi  <- 1.28\n\nsdd_doses <- c(100, 200, 300)\nfor (d in sdd_doses) {\n  # Linearized exposure under amorphous supersaturation (beta ~ 0.95)\n  auc_fasted <- (185 * (d / 100)^0.95) * rba_sdd\n  auc_lowfat <- auc_fasted * fe_sdd_low\n  auc_hifat  <- auc_fasted * fe_sdd_hi\n  in_win <- (auc_fasted >= target_auc) & (auc_hifat <= safety_cap)\n  cat(sprintf('SDD %3d mg | Fasted: %4.0f | Low-Fat: %4.0f | High-Fat: %4.0f ng*h/mL | Scenario window: %s\\n',\n              d, auc_fasted, auc_lowfat, auc_hifat, ifelse(in_win, 'PASS', 'OUT')))\n}",
+        "purposeZh": "面板只比较给定制剂和餐食倍率。请将剂量校正后的相对生物利用度与同剂量食物效应分别报告。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
       "labelZh": "ONC-730 BCS II 结晶胶囊亚比例吸收平台 → SDD 2.8× 暴露跃升",
-      "targetHintZh": "评估无定形 SDD 相对结晶胶囊大幅提升相对生物利用度与大幅压缩食物效应的权衡。",
+      "targetHintZh": "面板只比较给定制剂和餐食倍率。请将剂量校正后的相对生物利用度与同剂量食物效应分别报告。",
       "params": {
         "tabletFrelVsFfp": 2.2,
         "lowFatFoodFactor": 1.4,
@@ -267,25 +263,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理果断叫停无意义的 1,600 mg 晶型 PIC 爬坡与高风险高脂餐捆绑企图，携手 CMC 仅用 12 周平滑切入 HPMCAS 无定形 SDD 使能片剂：先通过健康人 100 mg 低剂量交叉桥接（rBA + 低/高脂食物效应）证实人体生物利用度跃升 2.5 倍且食物效应从 4.2× 削平至 1.28×，随后以 200–300 mg SDD 片（仅 2 片/天！）在肿瘤患者中轻松突破 100% 靶点 IC90 暴露、将个体变异从 78% 压降至 32%，一步到位直通 FDA Project Optimus 随机双剂量优化。",
+    "executiveSummaryZh": "按脚本四个剂量点拟合 β≈0.455，400 至 800 mg 的 AUC 仅升 22%。溶解度受限是候选机制，还应核查溶出、渗透和首过过程。100 mg 新制剂若使单位剂量暴露升至三倍，可能超过 200 mg 旧制剂的暴露。需同时比较 AUC、Cmax 和制剂间的剂量依赖性。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：用 PBBM 确证 DCS IIb 吸收瓶颈并锁死 12 周 HPMCAS SDD 切换节点",
-        "detailZh": "联合生物药剂学团队利用 Cohort 1–5 实测亚比例 PK 与 200 mg 食物效应校准机械吸收 PBBM 模型，向管线委员会量化证明晶型胶囊永远无法稳定达标，拍板立项 GMP SDD 片剂并锁定 HPMCAS 聚合物抗重结晶稳定性。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "对比区间剂量斜率与全范围斜率，检查溶出与非线性的位置。",
         "deliverable": "PBBM Absorption Diagnosis & Enabling Formulation Transition Proposal"
       },
       {
-        "stepTitle": "第二步：开展低剂量安全起步的健康人「SDD vs PIC rBA + 食物效应」3 周期交叉桥接",
-        "detailZh": "为防犬-人增效倍数偏差造成超量，采用 100 mg SDD 空腹 vs 100 mg SDD 高脂餐 vs 200 mg PIC 空腹（N=18 健康成人）快速完成桥接，精确测定人体真实 rBA（2.5×）及削平后餐食比（1.28×）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "在可接受的暴露范围内比较新旧制剂的剂量校正暴露和餐食敏感性。",
         "deliverable": "Clinical rBA & Food-Effect Bridging Study Report (SDD vs PIC)"
       },
       {
-        "stepTitle": "第三步：按实测 rBA 精准换算患者重开剂量，同步核查酸抑制剂（PPI）胃 pH 敏感性",
-        "detailZh": "以实测 2.5× rBA 换算等价暴露，患者队列从 200 mg SDD（2 片/日）起稳健上探至 300 mg SDD，并借助 HPMCAS 肠溶释放机制配合嵌套奥美拉唑组验证无显著 PPI 胃酸 DDI，直通 Project Optimus 扩展优化。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "按实测暴露区间和个体差异更新候选剂量，另行评价制剂稳定性与片数负担。",
         "deliverable": "FIH Protocol Amendment (SDD Transition) & Project Optimus Dose Selection Dossier"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 生物药剂学（ONDP/DB）与肿瘤临床药理（OCP/DCPII）高度赞赏申办方在 Phase 1 早期即主动解决 DCS IIb 溶解度平台、高变异（78% CV）与剧烈食物效应（4.2×），而不是拖到 Phase 2b/3 之后再补救。只要递交低剂量安全桥接方案及 SDD 体外过饱和非漏槽溶出与物理稳定性（防无定形转晶）数据，FDA 对 Phase 1 内嵌 SDD 剂型切换通常持极度支持态度。",
+    "fdaNegotiationDynamicsZh": "DCS 和体外过饱和数据不能保证人体增效倍数、食物效应消失或进餐标签。肿瘤药桥接应先论证健康志愿者能否承受预期风险。",
     "relatedPrecedentIds": [
       "P15-VENETOCLAX-VENCLEXTA",
       "P14-ABIRATERONE-ZYTIGA",
@@ -325,7 +321,7 @@
     "workplaceTemplate": {
       "title": "FIH Enabling Formulation (SDD) Transition & rBA/Food-Effect Bridging Strategy",
       "templateType": "CMC-ClinPharm Joint Governance Memo",
-      "contentEn": "JOINT STRATEGY MEMO — ONC-730 TRANSITION FROM CRYSTALLINE PIC TO HPMCAS SDD TABLET\n\n1. Biopharmaceutic Diagnosis:\n   - Crystalline PIC (100–800 mg QD) exhibits DCS Class IIb solubility-limited absorption (FaSSIF = 4 ug/mL, power exponent beta = 0.52, CV% = 78%), reaching only 55% of target IC90 exposure at 8 capsules/day.\n   - High-fat meal increases PIC AUC by 4.2x (approaching 4.5x safety cap), precluding safe food-dependent dosing in oncology patients.\n\n2. Enabling Formulation Solution & Safe Clinical Bridge:\n   - Prototype HPMCAS SDD tablet delivers 2.8x exposure enhancement and flat 1.25x food effect in preclinical dog model.\n   - Bridging Study (N=18 Healthy Volunteers, 3-Period Crossover): 100 mg SDD Fasted vs 100 mg SDD High-Fat vs 200 mg PIC Fasted — conservative 100 mg SDD starting level guarantees safety up to 3.5x rBA.\n\n3. Oncology FIH Re-Entry & Project Optimus Alignment:\n   - Translate verified human rBA into 200–300 mg QD SDD patient cohorts (2 tablets/day, food-agnostic) to achieve >=100% target exposure with <=35% PK CV% prior to randomized Phase 1b dose optimization.",
+      "contentEn": "ONC-730 · Formulation comparison\n\nThe four observations in the example yield a slope of 0.455 for log AUC against log dose. The 22% increase between 400 and 800 mg concerns only that interval.\n\nCompare the formulations at a common dose or model the dose dependence explicitly. Before studying a new formulation, check the highest plausible exposure under each meal condition and justify the population.",
       "usageNotesZh": "在肿瘤早期管线治理会（Development Committee）上由临床药理与 CMC 联合签发，用于获批 12 周 SDD 临床批投产与健康人 rBA 桥接方案。"
     }
   },

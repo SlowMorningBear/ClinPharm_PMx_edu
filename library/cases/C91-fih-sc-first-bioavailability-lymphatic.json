@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "首次人体即走皮下给药（FIH-SC）vs 先 IV 后 SC：大分子皮下淋巴吸收生物利用度（F_sc）食蟹猴高估陷阱与注射体积/黏度约束",
   "titleEn": "FIH-SC Direct vs IV-Then-SC Strategy: Overcoming Cyno Subcutaneous Bioavailability (F_sc) Overprediction & Injection Volume/Viscosity Constraints",
-  "subtitleZh": "自免重磅潜力单抗商业目标为居家自动笔皮下注射（SC Q2W/Q4W），商业与临床团队想在 FIH 彻底砍掉静脉输注、直接「FIH-SC 一杆到底」抢省 6 个月！殊不知食蟹猴皮下绝对生物利用度（F_sc ≈ 82%）在历史上反复高估人体真实 F_sc（仅 50%–65%），一旦无 IV 参比臂解耦 CL 与 F_sc、又碰上 150 mg/mL 黏度极限与单针 ≤2 mL 体积红线，高剂量将被迫打 3–4 针且 Phase 2 暴露全线塌方——定量药理如何以「精简 IV 锚定臂 + 并行 SC 爬坡」破局？",
+  "subtitleZh": "比较皮下与可比的静脉参照，在清除近似线性时估计绝对生物利用度，独立评估注射体积和装置性能。面板中 600 mg 皮下、F=0.68 与 400 mg 静脉的线性 AUC 比为 1.02，除以剂量比 1.5 后才得到 F。单独皮下数据通常只识别 CL/F。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Pre-IND / FIH"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的自免靶向人源 IgG1 单抗 SUB-910 首次人体给药途径决策（FIH-SC vs 并行 IV 锚定）为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的大分子皮下淋巴吸收机制与跨种属外推评述（Richter & Jacobsen, DMD 2014, PMID 25100673；Bittner et al., BioDrugs 2018, PMID 30043229）、单抗 SC 生物利用度跨种属预测公开挑战（Sánchez-Félix et al., ADDR 2020, PMID 32473188）及 Opdivo Qvantig / Dupixent 监管先例均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板用 400 mg 静脉参照，案情提案为 300 mg。比较 AUC 时区分实际剂量比和剂量校正比，面板不预测黏度。",
   "learningObjectivesZh": [
-    "深入理解单抗皮下注射（SC）经皮下细胞外基质（透明质酸/胶原）对流进入淋巴系统吸收的生理机制，以及为何食蟹猴皮下结构（极薄脂肪层、丰富皮肌与高淋巴流速）经常系统性高估人体绝对生物利用度 F_sc（猴 75%–90% vs 人 50%–70%）。",
-    "看清纯 FIH-SC（无任何 IV 参比臂）在定量药理上的「CL/F 不可辨识陷阱」与高剂量多针注射黏度/体积瓶颈（常规 SC ≤ 2 mL/针、黏度 ≤ 15–20 cP；>300 mg 时常需分针或 rHuPH20 透明质酸酶）。",
-    "学会设计「精简单剂量 IV 绝对生物利用度锚定臂 + 主体 SC 递增队列」的高性价比混合 FIH 方案，在一次研究中同步精确解耦人体真实 CL、Vss、ka 与 F_sc，无缝对接 Phase 2 居家预充针与潜在 rHuPH20 制剂战略。"
+    "评估静脉参照臂的临床可行性，检查跨剂量线性和两组人群可比性。",
+    "结合单部位容积、制剂浓度、黏度、针径与注射时长核实可操作性。",
+    "在相同暴露定义下比较 SC 和 IV，检查终末采样是否足够及吸收限制的可能性。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 11:00 AM EST • Pre-IND Governance Review",
     "urgencyTag": "Route & CMC Lock",
     "bodyEn": "Team,\n\nSUB-910 is our next-generation anti-cytokine-receptor IgG1 mAb for atopic dermatitis & asthma. Our Target Product Profile (TPP) is strictly an at-home prefilled pen (<=2 mL SC Q2W or Q4W, max 300 mg/injection at 150 mg/mL formulation viscosity limit = 16 cP).\n\nTwo camps are deadlocked ahead of IND protocol lock:\n1. Commercial & ClinOps want a PURE FIH-SC study (30, 100, 300, 600 mg SC; ZERO IV arms) to save CMC from qualifying an IV bag compatibility package and shave 3 months off Phase 1. They cite our cynomolgus monkey PK where F_sc was 84%, projecting that 300 mg SC Q4W will easily maintain target trough coverage.\n2. DMPK & CMC are ringing alarm bells: literature across >40 mAbs shows cyno F_sc routinely overpredicts human F_sc by 15–30 percentage points (especially for mAbs with high local pI/proteolysis in thicker human subcutis — true human F_sc could be 50–55%!). Worse, if true F_sc is 52%, achieving therapeutic exposure may require 450–600 mg SC (2–3 separate 2 mL injections per dose or rHuPH20 co-formulation!), and without an IV arm we won't even know whether low exposure is caused by poor F_sc (formulation fixable!) vs fast systemic CL/TMDD (molecule issue!).\n\nPlease deliver a quantitative recommendation on FIH route strategy, injection volume caps, and how to de-risk F_sc before Phase 2.",
-    "walkthroughZh": "自免新药 SUB-910 的商业目标极其明确——居家单针预充笔（单针 ≤ 2 mL、150 mg/mL、≤ 300 mg Q4W）。为了省去静脉袋相容性验证并抢快 3 个月，商业与临床运营拍桌要求「纯 FIH-SC 一杆到底（全程零 IV 臂）」，理由是食蟹猴皮下绝对生物利用度高达 84%！但 DMPK 与 CMC 立刻拉响最高级警报：跨 40 余款单抗的历史回顾证明，食蟹猴因皮下脂肪极薄、淋巴回流极快，常把人体真实 F_sc 虚高预测 15–30 个百分点（猴 84%，人可能仅 50%–55%！）。更致命的是，若 FIH 里一根静脉针都不打，一旦测出人体暴露偏低 40%，团队根本分不清是「皮下吸收 F_sc 差（可换制剂/rHuPH20 挽救）」还是「全身清除率 CL/TMDD 过快（分子本身缺陷）」，且 600 mg 高剂量还将撞上 2 mL 单针体积墙被迫一次连扎 3 针！",
+    "walkthroughZh": "读信时先核对以下问题。评估静脉参照臂的临床可行性，检查跨剂量线性和两组人群可比性。结合单部位容积、制剂浓度、黏度、针径与注射时长核实可操作性。",
     "assetProfile": [
       {
         "label": "Asset & Commercial TPP",
@@ -127,12 +127,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：采用「主体 FIH-SC 爬坡 + 单一线性段 300 mg IV 锚定臂（N=8）」并行设计，600 mg SC 严守双部位 2×2 mL（≤16 cP），在一次 FIH 中精准解耦真实人体 F_sc、CL 与 ka 以早期定型 Phase 2 频次与制剂路线",
-        "summaryZh": "以极简 1 组 300 mg IV 锚定臂（仅增 8 例受试者、零工期延误）融合主体 SC 爬坡，一次打通真实 F_sc 解耦、黏度体积护栏与商业制剂早期定型。",
+        "label": "方案 C：比较皮下与可比的静脉参照，在清除近似线性时估计绝对生物利用度，独立评估注射体积和装置性能",
+        "summaryZh": "面板中 600 mg 皮下、F=0.68 与 400 mg 静脉的线性 AUC 比为 1.02，除以剂量比 1.5 后才得到 F。单独皮下数据通常只识别 CL/F。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA 2022 生物利用度指南（BA Guidance）与现代自免单抗最佳实践，一次性交付高质量人体绝对生物利用度（F_sc）基准，强力支撑后续自动笔装置桥接及潜在 rHuPH20 拓展。",
-        "scientificCritiqueZh": "仅凭 1 组 300 mg 线性饱和段 IV 对照（避免低剂量 TMDD 干扰 F_sc 计算！），联立多剂量 SC 即可经 PopPK 以 <10% RSE 精准拆解真 CL、Vss、淋巴吸收 ka 与真实人体 F_sc，彻底破解食蟹猴高估陷阱！",
-        "crossFunctionalImpactZh": "完美平衡商业速度（几乎零延期）、CMC 黏度物理红线与 DMPK 定量严谨性，把潜在 18 个月后期制剂返工风险消灭在 Phase 1 萌芽中！"
+        "regulatoryRiskZh": "给药途径、剂量水平与人群须可比，TMDD 或翻转动力学会影响估计。其他产品的装置结果不能替代本制剂黏度、针具、推力和人体因素验证。",
+        "scientificCritiqueZh": "按 150 mg/mL 与单部位 2 mL 计算，600 mg 需要总量 4 mL，即两个部位。该算术不能证明注射力、疼痛或局部耐受性可接受。",
+        "crossFunctionalImpactZh": "在相同暴露定义下比较 SC 和 IV，检查终末采样是否足够及吸收限制的可能性。"
       },
       {
         "id": "OPT_D",
@@ -147,7 +147,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "sc_rhuph20_ni_bridge",
-    "simulatorTitleZh": "皮下绝对生物利用度（F_sc）衰减敏感性与 SC/IV 暴露匹配引擎",
+    "simulatorTitleZh": "给定皮下生物利用度下的 SC/IV 暴露比较",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 两个非劣效终点可能分歧吗？",
@@ -240,24 +240,20 @@
     ],
     "formulas": [
       {
-        "title": "大分子皮下淋巴吸收绝对生物利用度（F_sc）与表观清除率解耦方程（Richter & Jacobsen 2014）",
-        "latex": "F_{\\text{SC}} = \\frac{\\text{AUC}_{0-\\infty,\\text{SC}} \\cdot D_{\\text{IV}}}{\\text{AUC}_{0-\\infty,\\text{IV}} \\cdot D_{\\text{SC}}} = \\frac{k_a}{k_a + k_{\\text{deg,SC}}}, \\qquad \\text{CL}_{\\text{app}} = \\frac{\\text{CL}_{\\text{sys}}}{F_{\\text{SC}}}",
+        "title": "皮下绝对生物利用度",
+        "latex": "F_{SC}=\\frac{AUC_{SC,0-\\infty}/D_{SC}}{AUC_{IV,0-\\infty}/D_{IV}}",
         "variablesZh": [
-          "k_a：单抗经皮下间质对流进入淋巴毛细管再经胸导管汇入体循环的一级淋巴吸收速率常数（人体典型 Tmax = 4–8 天，显著慢于食蟹猴 1–3 天）",
-          "k_{\\text{deg,SC}}：单抗在皮下注射局部及引流淋巴结内遭遇胞饮降解与蛋白酶解的「首过皮下损失速率」（人体皮下滞留更久，导致 F_sc 常显著低于食蟹猴）",
-          "\\text{CL}_{\\text{app}} = \\text{CL}_{\\text{sys}} / F_{\\text{SC}}：纯 SC 试验中唯一可测的混杂表观清除率，唯有引入线性段 IV 锚定臂测得真实 CL_sys 方可解耦出 F_sc！"
+          "使用同一分析物和相同清除条件。SC 的表观清除为 CL/F。"
         ],
-        "interpretationZh": "该方程直击核心痛点：在纯 FIH-SC 中，真实全身清除率变快 40% 与皮下绝对生物利用度跌 40% 会产生一模一样的 CL/F 飙升信号；唯有在饱和线性段（避开 TMDD 干扰！）嵌入 1 组平行 IV 臂，方能将二者彻底剥离！"
+        "interpretationZh": "只有在注射部位吸收与局部损失均为竞争性一阶过程时，才可将 F 简化为 ka/(ka+kdeg)。"
       },
       {
         "title": "皮下注射体积、最高制剂浓度与黏度约束（Hagen-Poiseuille 推注力瓶颈）",
         "latex": "D_{\\text{max,shot}} = C_{\\text{form,max}}(\\eta \\le 20\\;\\text{cP}) \\cdot V_{\\text{max,site}}, \\qquad F_{\\text{push}} \\propto \\frac{\\eta \\cdot Q_{\\text{inj}} \\cdot L_{\\text{needle}}}{r_{\\text{needle}}^4}",
         "variablesZh": [
-          "C_{\\text{form,max}}：满足自动笔推注黏度上限（通常 η ≤ 15–20 cP）的最高蛋白制剂浓度（本案 150 mg/mL）",
-          "V_{\\text{max,site}}：无透明质酸酶（rHuPH20）辅助时单次皮下注射的常规舒适体积上限（典型 1.5–2.0 mL，即单针上限 225–300 mg）",
-          "F_{\\text{push}}：推注力随黏度 η 线性飙升、随针头内径四次方反比剧增，制约高浓度单抗无法无限浓缩"
+          "η 为动力黏度，Qinj 为体积流率，L 和 r 为针管长度与内半径。"
         ],
-        "interpretationZh": "揭示了定量药理必须与 CMC 生物药剂学深度咬合的底层物理逻辑：人体真实 F_sc 直接决定所需皮下总毫克数，而该毫克数一旦冲破 C_form,max · V_max,site（300 mg），整个商业给药频次、装置设计甚至 rHuPH20 授权战略都必须立刻联动调整！"
+        "interpretationZh": "比例式假设牛顿流体、层流及相同柱塞面积，实际推力还取决于摩擦和组织阻力。"
       }
     ],
     "codeSnippets": [
@@ -265,12 +261,12 @@
         "language": "R (nlme/lme4)",
         "title": "FIH 平行 IV 锚定 + SC 爬坡下 F_sc 不确定性对单针 300 mg Q4W 达标率敏感性模拟（R）",
         "code": "# SUB-910 FIH-SC Bioavailability Trap & Injection Volume Constraint Simulation\n\ncl_sys_Ld <- 0.22     # Predicted human systemic linear CL (L/day)\nvss_L     <- 5.8      # Human Vss (L)\ntau_days  <- 28       # Commercial target Q4W interval\ntarget_ctrough <- 18  # Target therapeutic steady-state trough (ug/mL)\nmax_conc_mgmL  <- 150 # Viscosity ceiling (16 cP)\nmax_vol_mL     <- 2.0 # Max single-shot standard SC volume (300 mg/shot)\n\n# Evaluate across true human F_sc from 0.45 to 0.85 (Cyno was 0.84!)\nf_sc_grid <- seq(0.45, 0.85, by = 0.05)\nk_el <- cl_sys_Ld / vss_L\n\n# Steady-state average & trough approximation for 300 mg SC Q4W\ndose_1shot <- max_conc_mgmL * max_vol_mL  # 300 mg\ncavg_300 <- (dose_1shot * f_sc_grid) / (cl_sys_Ld * tau_days)\n# Approximate trough (~0.72 * Cavg for Q4W SC mAb with ka ~ 0.25/d, t1/2 ~ 18 d)\nctrough_300 <- 0.72 * cavg_300\n\n# Required Q4W SC dose to guarantee Ctrough >= 18 ug/mL\nreq_dose_mg <- ceiling((target_ctrough / 0.72) * cl_sys_Ld * tau_days / f_sc_grid)\nshots_needed <- ceiling(req_dose_mg / dose_1shot)\n\ndf <- data.frame(\n  True_Human_Fsc = f_sc_grid,\n  Ctrough_300mg_Q4W = round(ctrough_300, 1),\n  Single_300mg_Passes = ctrough_300 >= target_ctrough,\n  Req_Q4W_Dose_mg = req_dose_mg,\n  Std_2mL_Shots_Needed = shots_needed\n)\nprint(df)",
-        "purposeZh": "一目了然展示人体真实 F_sc 从食蟹猴 0.84 跌至 0.50 时，300 mg 单针 Q4W 的稳态谷浓度如何跌破 18 μg/mL 门槛，并精确算出所需总剂量与 2 mL 注射针数临界点。"
+        "purposeZh": "面板用 400 mg 静脉参照，案情提案为 300 mg。比较 AUC 时区分实际剂量比和剂量校正比，面板不预测黏度。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "SUB-910 首次人体直接 FIH-SC（F_sc=0.68）等效暴露换算",
-      "targetHintZh": "评估 F_sc=0.68、高浓度黏度限制下 SC 起始与靶剂量相比 IV 参考剂量的 90% CI 桥接窗。",
+      "labelZh": "SUB-910 · 给定皮下生物利用度下的 SC/IV 暴露比较",
+      "targetHintZh": "面板用 400 mg 静脉参照，案情提案为 300 mg。比较 AUC 时区分实际剂量比和剂量校正比，面板不预测黏度。",
       "params": {
         "scDose_mg": 600,
         "scBioavailability": 0.68,
@@ -281,25 +277,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "项目组拍板落地「主体 FIH-SC 递增 + 单一 300 mg IV 绝对生物利用度锚定臂」混合架构（30 / 100 / 300 / 600 mg SC 平行 1 组 N=8 的 300 mg IV 参比，600 mg SC 严守双部位 2×2 mL 注射确保黏度与局部耐受），仅增加 8 例受试者且未拖慢一天进度即在 FIH 精准测得人体真实 F_sc = 58%（显著低于食蟹猴 84%！）、真实 CL = 0.21 L/d 与 Tmax = 6.2 天！凭借这一提早 18 个月拿到的硬数据，团队果断在 Phase 2 锁定「600 mg 负荷 → 300 mg Q2W 单针自动笔」并同步启动 rHuPH20 大体积 Q4W 迭代管线，彻底避免 Phase 2 选错 300 mg Q4W 惨遭欠暴露失败！",
+    "executiveSummaryZh": "按 150 mg/mL 与单部位 2 mL 计算，600 mg 需要总量 4 mL，即两个部位。该算术不能证明注射力、疼痛或局部耐受性可接受。面板中 600 mg 皮下、F=0.68 与 400 mg 静脉的线性 AUC 比为 1.02，除以剂量比 1.5 后才得到 F。单独皮下数据通常只识别 CL/F。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：以跨种属历史数据说服商业团队，在主体 SC 爬坡中精准嵌入 1 组 300 mg 线性段 IV 锚定臂",
-        "detailZh": "向治理委员会展示 40+ 单抗猴 vs 人 F_sc 散点图（Sánchez-Félix 2020）及 300 mg Q4W 敏感性表，明确「仅加 1 组 8 例 IV 臂（放在 300 mg 饱和线性段避开低剂量 TMDD 干扰）」既不延迟工期又可永久解耦 CL 与 F_sc。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "评估静脉参照臂的临床可行性，检查跨剂量线性和两组人群可比性。",
         "deliverable": "Hybrid FIH-SC + IV-Anchor Protocol Rationale Memo"
       },
       {
-        "stepTitle": "第二步：与 CMC 联合锁死单针 ≤ 2 mL / 16 cP 物理边界及多部位注射吸收采样窗",
-        "detailZh": "30–300 mg SC 全部单针 ≤ 2 mL 腹部给药，600 mg SC 明确采用左右腹部双部位各 2 mL 同步注射；在给药后 Day 1、2、3、5、7、10、14 加密吸收相采样精确刻画 Tmax 与淋巴吸收速率 ka。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "结合单部位容积、制剂浓度、黏度、针径与注射时长核实可操作性。",
         "deliverable": "CMC-ClinPharm SC Injection Volume, Site & Absorption Sampling SOP"
       },
       {
-        "stepTitle": "第三步：FIH 揭盲 PopPK 即时解耦真实 F_sc，驱动 Phase 2 频次定型与装置/rHuPH20 早期决策",
-        "detailZh": "联立 300 mg IV 与 4 组 SC 队列跑二房室一级吸收 PopPK，拿到 RSE < 8% 的真实人体 F_sc（58%），在 EOP1 前就精准决策 Phase 2 采用单针 300 mg Q2W（维持商业单针舒适度）并提前排期 rHuPH20 Q4W 生命周期拓展。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "在相同暴露定义下比较 SC 和 IV，检查终末采样是否足够及吸收限制的可能性。",
         "deliverable": "FIH Absolute Bioavailability & Phase 2 Regimen Selection Report"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理审评团队高度赞赏在 FIH 即嵌入精简平行 IV 绝对生物利用度参比臂的皮下开发策略：它不仅完美满足 2022 FDA 生物利用度指南对新分子绝对生物利用度表征的期待，更为后续 Phase 2/3 期间不可避免的「西林瓶抽吸注射器 → 预充针（PFS）→ 自动注射笔（Autoinjector）」甚至「常规 SC → rHuPH20 大体积 SC」PK 桥接提供了最稳固的 PopPK 结构参数与监管公信力。",
+    "fdaNegotiationDynamicsZh": "给药途径、剂量水平与人群须可比，TMDD 或翻转动力学会影响估计。其他产品的装置结果不能替代本制剂黏度、针具、推力和人体因素验证。",
     "relatedPrecedentIds": [
       "P13-OPDIVO-QVANTIG-SC",
       "P09-DUPILUMAB-PEDIATRIC"
@@ -338,7 +334,7 @@
     "workplaceTemplate": {
       "title": "Hybrid FIH-SC + Parallel IV Anchor & Formulation Strategy Decision Memo",
       "templateType": "Pre-IND Route-of-Administration Governance Memo",
-      "contentEn": "MEMORANDUM — SUB-910 HYBRID FIH-SC + IV ANCHOR ROUTE STRATEGY\n\n1. Scientific Rationale: Retrospective benchmarks across >40 mAbs show cynomolgus F_sc (84% for SUB-910) systematically overpredicts human F_sc (typical range 50%–68%). A pure FIH-SC design confounds systemic CL with F_sc (CL/F) and risks selecting a sub-therapeutic Phase 2 Q4W dose.\n2. Recommended FIH Design (Zero Schedule Delay):\n   - Primary SC Escalation: 30, 100, 300 mg (single <=2 mL shot at 150 mg/mL, 16 cP) and 600 mg (two simultaneous 2 mL abdominal shots).\n   - Parallel Linear-Range IV Anchor: Single 300 mg IV cohort (N = 8; 6 active / 2 placebo) executed concurrently with Cohort 3 to avoid low-dose TMDD confounding of F_sc.\n3. Pre-Specified Phase 1 Readout Triggers for CMC & Phase 2:\n   - Human F_sc >= 72%: Proceed to Phase 2 with single-shot 300 mg Q4W autoinjector.\n   - Human F_sc 50%–71%: Lock single-shot 300 mg Q2W (or 600 mg loading -> 300 mg Q2W) for Phase 2 and evaluate rHuPH20 co-formulation for Q4W lifecycle convenience.",
+      "contentEn": "SUB-910 · Route comparison\n\nAt 150 mg/mL a 600 mg dose requires 4 mL. Check device performance and local tolerance before assuming that two injections are feasible.\n\nFor the panel example the unadjusted AUC ratio is 1.02. Dividing by the SC-to-IV dose ratio of 1.5 gives F of 0.68 under linear kinetics. Confirm comparable clearance and adequate terminal sampling.",
       "usageNotesZh": "在 Pre-IND 管线治理会上联名 DMPK 与 CMC 呈递，一次性化解商业、运营与科学路线分歧。"
     }
   },

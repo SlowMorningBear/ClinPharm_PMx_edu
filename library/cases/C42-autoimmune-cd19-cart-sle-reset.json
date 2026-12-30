@@ -29,11 +29,11 @@
     "FDA CBER 15-Year LTFU"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的自体 CD19 CAR-T 疗法 CAR-SLE1 及其难治性系统性红斑狼疮（SLE）Phase 1/2 剂量爬坡、淋清减量与持久存续争议为综合前沿自免细胞治疗药企研发实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Erlangen 里程碑研究（Mackensen et al. Nature Medicine 2022; Müller et al. NEJM 2024 证实单次输注后约 3–4 个月重建初始表型 CD19+IgD+CD27- 幼稚 B 细胞实现无药缓解）、FDA CBER 2024 年 1 月 CAR-T 终稿指南、2020 年 15 年长期随访（LTFU）指南及 Kymriah（tisagenlecleucel）细胞动力学先例均为已验证真实事实。",
+  "scenarioDisclaimerZh": "本案例中的自体 CD19 CAR-T 疗法 CAR-SLE1 及其难治性系统性红斑狼疮（SLE）Phase 1/2 剂量爬坡、淋清减量与持久存续争议为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "深刻区分肿瘤 CAR-T 与自身免疫病（SLE）CD19 CAR-T 的根本细胞动力学范式差异：肿瘤追求极高 Cmax 与长达数年的持续 CAR-T 存续（防肿瘤复发），而自免追求“瞬时深度清空组织与外周自身反应性 B 细胞 + 较短存续后顺利重建健康幼稚（Naive）B 细胞”以实现真正的免疫重置（Immune Reset）！",
     "掌握自免 CAR-T 独有的临床药理与安全权衡：更低靶细胞负荷天然带来低得多的 CRS/ICANS 风险（多为 0–1 级），而氟达拉滨/环磷酰胺（Flu/Cy）清淋预处理强度决定 CAR-T 扩增基线与生育/感染安全边际。",
-    "全面把握 FDA CBER 对自免 CAR-T 的硬性监管门槛：整合型慢病毒载体的 15 年长期随访（LTFU）与继发 T 细胞恶性肿瘤（Boxed Warning）监控、双重定量生物分析（qPCR/ddPCR + 流式细胞术）以及 B 细胞亚群流式药效追踪。"
+    "区分已上市产品的警示、研究产品的风险评估和长期随访计划。结合载体、持久性和受试人群论证监测方式与年限。"
   ],
   "act1Trigger": {
     "artifactType": "EOP2_MINUTES",
@@ -113,7 +113,7 @@
       {
         "id": "OPT_C",
         "label": "方案 C：以深层组织清零与幼稚 B 细胞重建锁定 1×10^6 cells/kg 基准方案，双模态监控动力学并设受控探索队列优化清淋",
-        "summaryZh": "确立 1×10^6 cells/kg + 减低强度清淋已达成深度组织 B 细胞清零与第 110 天幼稚 B 细胞免疫重置的最优平衡，以严谨的细胞动力学/B 细胞亚群定量框架推进扩展，独立小队列门控探索更低生育毒性清淋替代方案，并全额满足 CBER 2024 CAR-T 与 15 年 LTFU 法规标准。",
+        "summaryZh": "将 1×10^6 cells/kg 与减低强度清淋作为待验证方案，依据是深度 B 细胞耗竭及约第 110 天幼稚 B 细胞重建，6 例尚不足以证明剂量最优或持久免疫重置，以严谨的细胞动力学/B 细胞亚群定量框架推进扩展，独立小队列门控探索更低生育毒性清淋替代方案，并全额满足 CBER 2024 CAR-T 与 15 年 LTFU 法规标准。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "全面契合 FDA CBER 2024 年 1 月 CAR-T 终稿指南、2020 年 15 年 LTFU 指南以及 Erlangen/全球自免 CAR-T 临床验证的“低剂量、低毒性、深度免疫重置”核心审评预期。",
         "scientificCritiqueZh": "精准区分肿瘤与自免细胞动力学目标——以“早期扩增 AUC0-28d 驱动组织记忆 B 细胞清零 → 快速收缩 → 3–4 个月健康幼稚 B 细胞重建”为金标准，并用门控探索队列科学平衡清淋生育安全，绝不盲赌关键队列。",
@@ -187,13 +187,13 @@
           "checks": [
             {
               "labelZh": "首月面积",
-              "value": 164018,
+              "value": 164230,
               "tolerance": 0,
               "unit": "copies·天/µg"
             },
             {
               "labelZh": "时间平均",
-              "value": 5857.79,
+              "value": 5865.36,
               "tolerance": 0.005,
               "unit": "copies/µg"
             },
@@ -227,7 +227,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "自免 SLE CD19 CAR-T 细胞动力学与记忆/幼稚 B 细胞免疫重置耦合模型（mrgsolve）",
-        "purposeZh": "模拟 1×10^6 cells/kg 在减低强度清淋 vs 无清淋下的 CAR-T 扩增峰值、组织记忆 B 细胞清零深度及第 90–120 天幼稚 B 细胞重建曲线。",
+        "purposeZh": "示例比较清淋系数对细胞扩增和 B 细胞重建的影响。需另给初始细胞量和时间网格。模型没有独立组织室。",
         "code": "$PARAM RHO = 0.65, FLD = 1.0, KB = 20.0, DELTA_E = 0.11, KKILL = 0.00018,\n       KDEG_B = 0.03, BMEM0 = 80.0, BNAIVE0 = 120.0\n$CMT CART BMEM BNAIVE\n$MAIN\ndouble KSYN_NAIVE = KDEG_B * BNAIVE0; // Equilibrium steady-state baseline naive B-cells\nBMEM_0   = BMEM0;   // Autoreactive memory B-cells & tissue plasmablasts (cells/uL equiv)\nBNAIVE_0 = BNAIVE0; // Bone-marrow derived healthy naive B-cells\n$ODE\ndouble BTOT_ODE = BMEM + BNAIVE;\ndouble EXPAND   = RHO * FLD * (BTOT_ODE / (KB + BTOT_ODE));\ndxdt_CART   = (EXPAND - DELTA_E) * CART;\ndxdt_BMEM   = -KKILL * CART * BMEM;\ndxdt_BNAIVE =  KSYN_NAIVE - (KDEG_B + KKILL * CART) * BNAIVE;\n$TABLE\ndouble BTOT = BMEM + BNAIVE;\n$CAPTURE BTOT"
       }
     ],
@@ -315,11 +315,22 @@
     },
     {
       "id": "CIT-C42-2",
-      "title": "Müller F et al. CD19 CAR T-Cell Therapy in Autoimmune Disease — A Case Series with Follow-up. New England Journal of Medicine (and Mackensen et al., Nature Medicine 2022)",
+      "title": "Müller F, Taubmann J, Bucci L, et al. CD19 CAR T-Cell Therapy in Autoimmune Disease - A Case Series with Follow-up. N Engl J Med. 2024;390(8):687-700",
       "sourceType": "PEER_REVIEWED",
       "publisher": "NEJM / Nature Medicine",
       "year": 2024,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38381673/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38381673/",
+      "identifier": "PMID 38381673"
+    },
+    {
+      "id": "CIT-C42-3",
+      "title": "Mackensen A, Müller F, Mougiakakos D, et al. Anti-CD19 CAR T cell therapy for refractory systemic lupus erythematosus. Nat Med. 2022;28(10):2124-2132",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Nat Med",
+      "year": 2022,
+      "identifier": "PMID 36109639",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36109639/",
+      "note": "2022 年难治性系统性红斑狼疮的 5 例病例系列，与 2024 年 15 例多病种报告应分开解释。 PubMed 列有勘误，引用具体结果前请对照原文与更正记录。"
     }
   ],
   "verificationStatus": "VERIFIED",
@@ -582,7 +593,7 @@
       "designSummaryZh": "多中心、开放标签、两阶段无缝设计：Part A（商业工艺与肾损清淋导入，N=12，含 ≥6 例 eGFR 30–59 mL/min 狼疮肾炎患者）校验冻存产物 Cmax/AUC0-28d、F-ara-A 暴露及 0% 重度 CRS/ICANS；通过 DSMB 门控后无缝进入 Part B（关键注册扩展，N=48，单次输注 1.0 × 10^6 CAR+ viable T cells/kg），全员转入 15 年 LTFU 追踪。",
       "cohortsAndSampleSizeZh": "总样本量 N=60 例多线难治性重度 SLE/狼疮肾炎成人患者（Part A N=12 + Part B N=48，确保狼疮肾炎占比 ≥60% 且涵盖 eGFR 30–59 mL/min 亚组）；假设历史标准挽救疗法无药 DORIS 缓解率 ≤15%，N=60 对确证 12 个月无药 DORIS 缓解率 ≥55%（95% CI 下限 >35%）具备 >95% 把握度。",
       "pkSamplingAndBioanalysisZh": "CAR-SLE1 输注后 Day 0、1、3、5、7、10、14、21、28、Month 2、3、6、9、12、18、24 采外周血行经验证 qPCR（copies/µg gDNA）与多色流式（CAR+ CD4/CD8 及记忆/幼稚 B 细胞 IgD+CD27-）；Part A 同步于清淋期间采 3 点血测 F-ara-A LC-MS/MS 暴露及 Day 0/3/7/10 血清 IL-7/IL-15、IL-6、IFN-γ 细胞因子谱；按 CBER 规范监测抗 CAR 免疫原性与 RCL。",
-      "goNoGoCriteriaZh": "Part A→Part B Go 标准：（1）商业冻存产物中位 Cmax 落入新鲜批基准（~18,500 copies/µg）的 0.65–1.50 倍内且外周 B 细胞清零达 >99%、Day ~90–140 启动幼稚 B 细胞重建；（2）eGFR 分层清淋 F-ara-A 实测 AUC 落于 12–22 mg·h/L、0% 氟达拉滨神经毒性与 Grade ≥3 CRS/ICANS <10%；（3）单采制造成功率 ≥90%。关键成功标准：12 个月停用全部免疫抑制剂（含激素）的 DORIS 缓解率 ≥55% 且肾脏蛋白尿 UPCR 显著下降。",
+      "goNoGoCriteriaZh": "Part A→Part B Go 标准：（1）商业冻存产物中位 Cmax 落入新鲜批基准（~18,500 copies/µg）的 0.65–1.50 倍内且外周 B 细胞清零达 >99%、Day ~90–140 启动幼稚 B 细胞重建；（2）eGFR 分层清淋 F-ara-A 实测 AUC 落于 12–22 mg·h/L、0% 氟达拉滨神经毒性与 Grade ≥3 CRS/ICANS <10%；（3）单采制造成功率 ≥90%。关键成功标准：12 个月达到 DORIS 缓解且停用全部免疫抑制剂（含激素）的比例（停药是本案额外条件） ≥55% 且肾脏蛋白尿 UPCR 显著下降。",
       "timelineAndCostImpactZh": "无缝导入设计将商业工艺桥接与关键注册压缩至 24–28 个月完成 12 个月主要终点读出（预算约 3,800–4,500 万美元），避免单设重复 Phase 1 延误 18 个月，并同步奠定 15 年 LTFU 长期合规架构。"
     }
   }

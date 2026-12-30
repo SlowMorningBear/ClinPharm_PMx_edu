@@ -1,3 +1,4 @@
+import { questionRevision } from '../web/src/utils/assessment';
 import { expect, it } from 'vitest';
 import { CASE_SUMMARIES } from '../web/src/data/libraryMeta';
 import { CURRICULUM_TRACKS } from '../web/src/data/curriculumTracks';
@@ -43,6 +44,7 @@ it('separates superseded mistakes and sorts current mistakes by actual instants 
     ['C70', '2026-01-01T20:00:00Z']]) {
     profile.caseDecisions[caseId] = { main: {
       optionId: 'OPT_B', verdict: 'HIGH_RISK', firstAttemptOptimal: false, attempts: 1, updatedAt,
+      questionRevision: caseId === 'C105' ? 1 : questionRevision(caseId),
     }, mini: {} };
   }
   expect(getWrongDecisionItems(profile, CASE_SUMMARIES).map(q => q.caseId)).toEqual(['C70', 'C69']);
@@ -54,4 +56,12 @@ it('recommends the track of the next unfinished lesson instead of the finished i
   const [dimension] = computeCompetencyRadar(p, CASE_SUMMARIES);
   expect(dimension.recommendedTrackId).toBe(CURRICULUM_TRACKS[1].id);
   expect(dimension.recommendedCaseIds[0]).toBe(CURRICULUM_TRACKS[1].caseIds[0]);
+});
+
+it('keeps the original edition of unchanged questions beside a revised question', () => {
+  expect(questionRevision('C105')).toBe(2);
+  expect(questionRevision('C105', 'C105-ISS-4')).toBe(3);
+  expect(questionRevision('C105', id)).toBe(2);
+  expect(questionRevision('C69')).toBe(2);
+  expect(questionRevision('C69', 'C69-ISS-1')).toBe(1);
 });

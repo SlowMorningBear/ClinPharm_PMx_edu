@@ -30,7 +30,7 @@
 - **选课**　从[分类案例库](https://slowmorningbear.github.io/PMx_edu/#/catalog)按专题、阶段或模态筛选。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
 - **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/PMx_edu/#/sandbox)比较模型结果。[排错工坊](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
 - **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段，比较不同决策的后果。此链接只指定项目原型和随机种子。
-- **追溯引文**　在[资料库](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)按 PMID 或编号检索 553 条引文记录。同一来源可能被多次引用，范围见[出处与复核方法](docs/teaching/source-review.md)。
+- **追溯引文**　在[资料库](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)按 PMID 或编号检索 571 条引文记录。同一来源可能被多次引用，可按[逐案记录与模型复算](docs/reviews/ee9abce/README.md)核对出处、数值与适用范围。
 
 <details>
 <summary>English overview · 13 Curated Tracks</summary>
@@ -58,6 +58,6 @@ npm run verify:all
 npm run test:e2e
 ```
 
-`verify:all` 校验资料库，执行 85 项数值对照、单元测试、类型检查和生产构建。`test:e2e` 在浏览器中检查构建产物。更多命令见[视觉与交互复测](docs/engineering/visual-review.md)。课件的运行环境和验证范围见[课件说明](docs/teaching/course-artifacts.md)。
+`verify:all` 校验资料库，执行 93 项数值对照、单元测试、类型检查和生产构建。`test:e2e` 在浏览器中检查构建产物。更多命令见[视觉与交互复测](docs/engineering/visual-review.md)。课件的运行环境和验证范围见[课件说明](docs/teaching/course-artifacts.md)。
 
 [PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)

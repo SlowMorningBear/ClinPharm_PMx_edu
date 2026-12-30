@@ -10,6 +10,7 @@
 | 下载数据、恢复草稿、交作业或核对答案 | [专题作业与评分示例](teaching/assignments.md) |
 | 运行第三幕的 Python、R 课件，区分本地脚本与教学骨架 | [课件运行条件](teaching/course-artifacts.md) |
 | 检查文献、指南版本及模拟问答的依据 | [课程出处与复核范围](teaching/source-review.md) |
+| 按课程或模拟器追溯公式、数值和引文 | [118 个案例与 40 套模拟器复核](reviews/ee9abce/README.md) |
 | 查看基础路线 40 道决策题的修改依据 | [题版与评分示例](teaching/foundations-assessment.md) |
 
 教师可选用[离线分卷和双评工具](teaching/double-review.md)。本版无需学员反馈、真人试测或随访。工具示例和自动化检查使用合成记录，不据此评价学习效果。

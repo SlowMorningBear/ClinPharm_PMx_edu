@@ -2,9 +2,9 @@
   "id": "C76",
   "order": 76,
   "wave": 13,
-  "titleZh": "FDA 2020 MIST 指导原则实战：FIH 首次人体代谢物谱发现 18% 人独有活性代谢物引发的毒理覆盖危机",
-  "titleEn": "FDA 2020 MIST Guidance in Action: Navigating a 18% Disproportionate Active Human Metabolite Uncovered in FIH MAD",
-  "subtitleZh": "口服自免新药刚跑完 FIH MAD 14 天，利用 Hamilton AUC 混合血浆一筛竟爆出 18% 占总药物相关暴露的活性氧化代谢物 M4——回头查大鼠与食蟹猴 GLP 毒理血浆覆盖率却分别只有 18% 和 22%（均远低于 50% 覆盖红线）！项目组急着抢跑 Phase 2b，如何依据 FDA 2020 MIST 与 ICH M3(R2) 化解代谢物毒理覆盖危机？",
+  "titleZh": "FDA MIST 与代谢物覆盖，如何解释 M4 的 18% 稳态占比",
+  "titleEn": "MIST and Toxicology Coverage for a Metabolite at 18% of Steady-State Drug-Related Exposure",
+  "subtitleZh": "先确认 M4 的稳态总药物相关暴露占比和跨种属覆盖，再按活性、毒性和开发阶段决定是否补充非临床研究。动物暴露为人体的 0.2 倍说明已有动物信号，宜称覆盖不足。还需核实毒理剂量、暴露时长、代谢物活性和已有安全资料。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Active Metabolite PK/PD"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服自免小分子抑制剂 IMX-760 在 FIH MAD 中检出 18% 不成比例人体活性代谢物 M4 的研发危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 2020 药物代谢产物安全性试验终稿指南（MIST Rev. 2）、十年 MIST 行业实践复盘（Schadt et al., Drug Metab Dispos 2018, PMID 29487142）、代谢物毒性机理与暴露门槛理论（Smith & Obach, Chem Res Toxicol 2009, PMID 19166333）及 AUC 血浆混合定量方法（Hop et al., J Pharm Sci 1998, PMID 9649361）均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板对 ≥10% 且覆盖小于 0.5 倍发出课堂复核提示。注意与指南中大于 10% 的表述区分。",
   "learningObjectivesZh": [
-    "精确掌握 FDA 2020 MIST 指南与 ICH M3(R2) 对齐后的核心触发标准：人体稳态循环代谢物暴露 >10%「总药物相关暴露（Total Drug-Related Exposure，而非仅相对母药比例）」且在至少一种 GLP 毒理种属中未达到与人体相当的覆盖度（通常行业与监管以动物/人稳态暴露比 ≥50% 或 ≥100% 评估）。",
-    "学会在 FIH MAD 阶段通过时间加权 AUC 血浆混合（Hamilton / Hop Pooling）叠加半定量 LC-HRMS/NMR 提前捕获 MIST 炸弹，避免把代谢物排查拖到 Phase 3 后期才爆发而延误 NDA 12–18 个月。",
-    "精通发现不成比例活性代谢物后的全栈破局路径：区分「临床前补足覆盖（筛选高产种属如犬/兔或直接合成 M4 开展独立毒理）」与「临床药理定量整合（将 M4 纳入 ICH M10 验证生物分析、合并游离活性母药+M4 暴露驱动 E-R、及评估 M4 自身 DDI/hERG 风险）」。"
+    "核查稳态采样窗及 M4 在全部相关物质中的占比，注明早期估值和正式定量的区别。",
+    "对比实测动物覆盖、毒理终点和有效时长，按活性与潜在危害决定补充资料的优先顺序。",
+    "估计游离活性当量时统一为摩尔量，并检验两个分析物效价比和可加性假设。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 4:20 PM EST • FIH MAD Readout Review",
     "urgencyTag": "FDA MIST Coverage Crisis",
     "bodyEn": "Team,\n\nThank goodness Clinical Pharmacology insisted on running early metabolite scouting on Day 14 steady-state Hamilton-pooled plasma from our FIH MAD 150 mg QD cohort! Here is the bad news:\n\n1. A previously minor N-oxide/hydroxylated metabolite M4 (formed specifically by human CYP2C9/FMO3) accounts for ~18% of TOTAL drug-related material AUC at steady state (and ~26% relative to parent IMX-760!). Worse yet, our in vitro kinase assay just confirmed M4 is pharmacologically ACTIVE (IC50 = 12 nM, 60% as potent as parent, and unbound fu_M4 is 2.5x higher than parent!).\n2. Retrospective semi-quantitative profiling of Day 28 GLP tox plasma showed M4 exposure at rat NOAEL is only 18% of human steady-state AUC, and in cynomolgus monkey NOAEL is only 22% of human steady-state AUC (both far below the 50% FDA MIST coverage threshold!).\n3. Commercial & Clinical Dev want to ignore M4 for now, launch our 300-patient Phase 2b immediately, and 'deal with MIST only after human [14C]-ADME before Phase 3'. Meanwhile, Tox says we must halt ALL clinical dosing immediately until we run a 6-month direct M4 dosing tox study in two species.\n\nWe need Clinical Pharmacology to chart the exact FDA 2020 MIST regulatory path before tomorrow's Executive Committee!",
-    "walkthroughZh": "口服自免小分子 IMX-760 刚跑完 FIH MAD 14 天，多亏临床药理提前在 Day 14 稳态血浆做了 AUC 混合代谢物初筛，一举挖出了一颗隐藏重磅炸弹：由人源 CYP2C9/FMO3 优势生成的代谢物 M4 在稳态竟占「总药物相关暴露」高达 18%（且具强药理活性、游离分数还是母药的 2.5 倍）！回头核查大鼠与食蟹猴 28 天 GLP 毒理留样，动物 NOAEL 下的 M4 暴露竟然都不到人体稳态的 25%！商业与临床想装看不见直接开 300 例 Phase 2b；毒理却恐慌地喊停所有临床要求先花一年做双种属 6 个月直接给药毒理。如何依据 FDA 2020 MIST 精准把控时间窗、科学定量定级并保住 Phase 2 节奏？",
+    "walkthroughZh": "读信时先核对以下问题。核查稳态采样窗及 M4 在全部相关物质中的占比，注明早期估值和正式定量的区别。对比实测动物覆盖、毒理终点和有效时长，按活性与潜在危害决定补充资料的优先顺序。",
     "assetProfile": [
       {
         "label": "Asset & FIH MAD Regimen",
@@ -136,18 +136,18 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：启动 6 周确证与双线并行计划：合成 M4 标品建 ICH M10 验证法并早置 [14C]-hADME，速测 M4 基因毒/hERG/DDI 与犬覆盖，将母药+M4 游离活性当量纳入 Phase 2 E-R 并在 Phase 3 前锁死 MIST 毒理覆盖",
-        "summaryZh": "教科书级 FDA 2020 MIST 闭环实战：① 立刻合成标准品+验证 LC-MS/MS 确证真实摩尔暴露占比（破除 HRMS 响应因子误差）并同步早置 [14C]-hADME；② 快速筛查 M4 基因毒/hERG/DDI 安全红线，并按 MIST 决策树先查高剂量/备选种属覆盖、必要时启动单种属直接给药毒理确保 Phase 3 前无缝达标；③ 在 Phase 2 将母药+M4 游离活性总暴露纳入 E-R 与 CYP2C9 基因型分析，做到 Phase 2 零停摆、Phase 3 零延误！",
+        "label": "方案 D：先确认 M4 的稳态总药物相关暴露占比和跨种属覆盖，再按活性、毒性和开发阶段决定是否补充非临床研究",
+        "summaryZh": "动物暴露为人体的 0.2 倍说明已有动物信号，宜称覆盖不足。还需核实毒理剂量、暴露时长、代谢物活性和已有安全资料。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2020 MIST Rev. 2 与 ICH M3(R2) 的时间线与科学层级：在 Phase 2 保障受试者安全（先行排除遗传毒与 hERG），并在大型 Phase 3 前交付无可挑剔的 MIST 覆盖证据链。",
-        "scientificCritiqueZh": "同时解决了「定量真实性（消除质谱响应偏倚）」、「毒理覆盖优化（优先利用既有/备选种属而非盲目双种属返工）」与「活性代谢物游离药效当量（Active Moiety）精确建模」三大核心科学难题。",
-        "crossFunctionalImpactZh": "完美平衡了临床进度、毒理底线与生物分析严谨性，将原本可能拖延 18 个月的 MIST 危机化解于无形。"
+        "regulatoryRiskZh": "FDA 2020 指南讨论稳态总药物相关暴露超过 10% 的代谢物及其种属差异。0.5 倍不构成通用安全分界，是否单独试验须结合风险证据。",
+        "scientificCritiqueZh": "18% 的分母应包含所有药物相关物质，并统一为摩尔或放射性当量。相对母药的 26% 不能直接和 10% 的参考值比较。",
+        "crossFunctionalImpactZh": "估计游离活性当量时统一为摩尔量，并检验两个分析物效价比和可加性假设。"
       }
     ]
   },
   "act3Quantitative": {
     "simulatorType": "fih_safety_margin_mist",
-    "simulatorTitleZh": "FDA 2020 MIST 10% 人独有代谢物门槛与动物毒理覆盖度实时核查引擎",
+    "simulatorTitleZh": "M4 的人代谢物占比与动物覆盖情景",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 代谢物占比与跨种属覆盖用了哪个分母？",
@@ -234,37 +234,33 @@
     ],
     "formulas": [
       {
-        "title": "FDA 2020 MIST 触发判据与时间加权 Hamilton AUC 血浆混合公式",
-        "latex": "F_{\\text{met,total}} = \\frac{\\text{AUC}_{\\tau,\\text{M4}}}{\\sum_{k=0}^{N} \\text{AUC}_{\\tau,k}} > 10\\%, \\qquad V_j \\propto \\frac{t_{j+1} - t_{j-1}}{2}, \\qquad \\text{Coverage}_{\\text{MIST}} = \\frac{\\text{AUC}_{\\text{tox,M4}}}{\\text{AUC}_{\\text{human,ss,M4}}}",
+        "title": "稳态代谢物占比与跨种属暴露覆盖",
+        "latex": "f_{M4}=AUC_{M4,ss}/AUC_{total\\ related,ss},\\quad R_a=AUC_{M4,a}/AUC_{M4,h}",
         "variablesZh": [
-          "F_{\\text{met,total}}：稳态代谢物占「全部循环药物相关物质总暴露（母药 + 所有代谢物）」的百分比（注意分母并非仅母药！）",
-          "V_j：Hamilton/Hop 时间加权混样中第 j 个时间点移取的血浆体积，使单管混合液浓度直接正比于 AUC_tau，大幅加速 FIH 代谢物排查",
-          "\\text{Coverage}_{\\text{MIST}}：GLP 毒理种属中代谢物稳态暴露与人体治疗剂量稳态暴露之比（行业与 FDA MIST 常规底线 ≥0.5×，无显著毒性信号时理想 ≥1.0×）"
+          "统一采样窗与摩尔或药物相关当量。含未鉴定组分时应核对总回收，不能只合计已知分析物。"
         ],
-        "interpretationZh": "该公式澄清了工作中最常见的两大误区：一是 MIST 10% 红线的分母是「总药物相关暴露」而非母药本身（相对母药 26% 换算到总暴露常对应 18%）；二是用 Hamilton 混样法在 FIH MAD Day 14 即可低成本提前扫雷，不必苦等后期 [14C]-hADME！"
+        "interpretationZh": "按梯形混样时内点权重为相邻两段时长之和的一半，两个端点各取相邻时长的一半。"
       },
       {
         "title": "活性代谢物游离总药效当量（Total Unbound Active Moiety Exposure）",
         "latex": "\\text{AUC}_{\\text{active,u}} = \\text{AUC}_{\\text{parent}} \\cdot f_{u,\\text{parent}} + \\left(\\frac{\\text{IC}_{50,\\text{parent}}}{\\text{IC}_{50,\\text{M4}}}\\right) \\cdot \\text{AUC}_{\\text{M4}} \\cdot f_{u,\\text{M4}}",
         "variablesZh": [
-          "f_{u,\\text{parent}},\\; f_{u,\\text{M4}}：母药与 M4 的人血浆游离分数；当 f_{u,\\text{M4}} = 2.5 \\times f_{u,\\text{parent}} 时，M4 的药理权重被成倍放大",
-          "\\text{IC}_{50,\\text{parent}} / \\text{IC}_{50,\\text{M4}}：M4 相对母药的体外游离靶点效价比（本案 = 0.60）",
-          "\\text{AUC}_{\\text{active,u}}：真正驱动临床疗效与靶点相关毒性的总游离活性暴露，是 Phase 2 E-R 建模与 CYP2C9 慢代谢调量的核心自变量"
+          "母药和代谢物采用摩尔 AUC，效价比来自可比体系。"
         ],
-        "interpretationZh": "代入本案数值（M4 总暴露为母药 26%、效价 0.60、游离分数高 2.5×）：M4 贡献的游离活性当量高达母药的 0.26 × 0.60 × 2.5 = 39%（占总游离药效约 28%）！若只拿母药建模，E-R 与药物基因组学决策必定跑偏。"
+        "interpretationZh": "若两者作用相加且游离暴露可比，M4 的相对贡献约为 0.26×2.5×0.6=0.39 个母药当量，约占两者合计的 28%。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
         "title": "FIH MAD Hamilton 混样体积计算、FDA MIST 覆盖审计与游离活性当量核算脚本",
-        "purposeZh": "自动生成 FIH MAD Day 14 Hamilton 时间加权混样移液表，审计大鼠/食蟹猴/比格犬的 MIST 覆盖度，并计算母药与活性代谢物 M4 的总游离药效当量贡献比。",
-        "code": "import numpy as np\n\n# 1. Hamilton/Hop time-weighted AUC pooling volumes (0 to 24h steady state)\ntimes_h = np.array([0, 0.5, 1, 2, 4, 6, 8, 12, 24], dtype=float)\ndt = np.zeros_like(times_h)\ndt[0]  = 0.5 * (times_h[1] - times_h[0])\ndt[-1] = 0.5 * (times_h[-1] - times_h[-2])\ndt[1:-1] = 0.5 * (times_h[2:] - times_h[:-2])\n\n# Scale so smallest aliquot >= 10 uL\nvols_uL = np.round(dt / dt.min() * 10.0, 1)\nprint(\"Hamilton AUC Pooling Aliquots (uL):\", dict(zip(times_h, vols_uL)))\n\n# 2. FDA 2020 MIST Audit & Active Moiety Unbound Contribution\nauc_parent_h = 4200.0   # ng*h/mL (human steady state)\nauc_m4_h     = 1090.0   # ng*h/mL (26% vs parent)\nauc_other_h  = 760.0    # other minor metabolites\ntotal_related = auc_parent_h + auc_m4_h + auc_other_h\nm4_pct_total = 100.0 * auc_m4_h / total_related\n\nfu_parent, fu_m4, rel_potency_m4 = 0.04, 0.10, 0.60\nact_parent_u = auc_parent_h * fu_parent\nact_m4_u     = auc_m4_h * fu_m4 * rel_potency_m4\nm4_pd_share  = 100.0 * act_m4_u / (act_parent_u + act_m4_u)\n\ntox_cov = {\"Rat_NOAEL\": 196.0 / auc_m4_h, \"Cyno_NOAEL\": 240.0 / auc_m4_h, \"Dog_Pilot\": 920.0 / auc_m4_h}\nprint(f\"M4 % of Total Drug-Related Exposure: {m4_pct_total:.1f}% (MIST Trigger >10%: {m4_pct_total > 10})\")\nprint(f\"M4 Unbound Pharmacologic Activity Share: {m4_pd_share:.1f}%\")\nfor sp, ratio in tox_cov.items():\n    status = \"PASS (>=50%)\" if ratio >= 0.5 else \"UNCOVERED (<50%)\"\n    print(f\"  {sp:12s}: {ratio*100:5.1f}% human AUC_ss -> {status}\")"
+        "purposeZh": "面板对 ≥10% 且覆盖小于 0.5 倍发出课堂复核提示。注意与指南中大于 10% 的表述区分。 脚本中的参数为示例，须先核对与面板的差异。",
+        "code": "import numpy as np\n\n# 1. Hamilton/Hop time-weighted AUC pooling volumes (0 to 24h steady state)\ntimes_h = np.array([0, 0.5, 1, 2, 4, 6, 8, 12, 24], dtype=float)\ndt = np.zeros_like(times_h)\ndt[0]  = 0.5 * (times_h[1] - times_h[0])\ndt[-1] = 0.5 * (times_h[-1] - times_h[-2])\ndt[1:-1] = 0.5 * (times_h[2:] - times_h[:-2])\n\n# Scale so smallest aliquot >= 10 uL\nvols_uL = np.round(dt / dt.min() * 10.0, 1)\nprint(\"Hamilton AUC Pooling Aliquots (uL):\", dict(zip(times_h, vols_uL)))\n\n# 2. FDA 2020 MIST Audit & Active Moiety Unbound Contribution\nauc_parent_h = 4200.0   # nmol*h/L (human steady state)\nauc_m4_h     = 1090.0   # nmol*h/L (26% vs parent)\nauc_other_h  = 760.0    # other minor metabolites\ntotal_related = auc_parent_h + auc_m4_h + auc_other_h\nm4_pct_total = 100.0 * auc_m4_h / total_related\n\nfu_parent, fu_m4, rel_potency_m4 = 0.04, 0.10, 0.60\nact_parent_u = auc_parent_h * fu_parent\nact_m4_u     = auc_m4_h * fu_m4 * rel_potency_m4\nm4_pd_share  = 100.0 * act_m4_u / (act_parent_u + act_m4_u)\n\ntox_cov = {\"Rat_NOAEL\": 196.0 / auc_m4_h, \"Cyno_NOAEL\": 240.0 / auc_m4_h, \"Dog_Pilot\": 920.0 / auc_m4_h}\nprint(f\"M4 % of Total Drug-Related Exposure: {m4_pct_total:.1f}% (Above 10% reference: {m4_pct_total > 10})\")\nprint(f\"M4 Unbound Pharmacologic Activity Share: {m4_pd_share:.1f}%\")\nfor sp, ratio in tox_cov.items():\n    status = \"AT OR ABOVE CLASS REFERENCE\" if ratio >= 0.5 else \"BELOW CLASS REFERENCE\"\n    print(f\"  {sp:12s}: {ratio*100:5.1f}% human AUC_ss -> {status}\")"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "IMX-760 FDA 2020 MIST 实战：人独有代谢物 M4 占 18% 且动物覆盖仅 0.2×",
-      "targetHintZh": "验证代谢物占人总暴露 18%（>10%）且毒理动物覆盖不足触发独立 MIST 非临床毒理门槛。",
+      "labelZh": "IMX-760 · M4 的人代谢物占比与动物覆盖情景",
+      "targetHintZh": "面板对 ≥10% 且覆盖小于 0.5 倍发出课堂复核提示。注意与指南中大于 10% 的表述区分。",
       "params": {
         "herg": 40,
         "cmax": 1.8,
@@ -276,25 +272,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理迅速主导了「6 周标准品确证 + 多路径毒理覆盖 + 游离活性当量 E-R 整合」双线作战：经 ICH M10 验证方法标定 M4 确占总相关暴露 16.5%（触发 MIST）且 Ames/微核/hERG 均为阴性；通过回溯大鼠/猴高剂量毒理及快速筛选确认比格犬口服 IMX-760 后 M4 暴露达人体稳态 85%（同时备选开展单种属 3 个月 M4 直接给药毒理以防万一），成功让 Phase 2a/2b 零停摆如期启动，并在 Phase 3 前完成全部 MIST 合规闭环！",
+    "executiveSummaryZh": "18% 的分母应包含所有药物相关物质，并统一为摩尔或放射性当量。相对母药的 26% 不能直接和 10% 的参考值比较。动物暴露为人体的 0.2 倍说明已有动物信号，宜称覆盖不足。还需核实毒理剂量、暴露时长、代谢物活性和已有安全资料。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：6 周内合成 M4 纯品并建立 ICH M10 验证生物分析法",
-        "detailZh": "化学团队加急合成 20 g 高纯度 M4 对照品与稳定同位素内标，生物分析建立母药+M4 同步定量方法，重测 FIH MAD 人血浆及鼠/猴 GLP 毒理高/中/低全部剂量组留样，确证真实摩尔占比（16.5%）与动物覆盖缺口，同步启动人类 [14C]-hADME 质量平衡研究排期。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核查稳态采样窗及 M4 在全部相关物质中的占比，注明早期估值和正式定量的区别。",
         "deliverable": "Validated Parent+M4 ICH M10 Method & Definitive Human/Animal Exposure Table"
       },
       {
-        "stepTitle": "第二步：优先执行 M4 急性安全红线筛查与 MIST 毒理覆盖桥接",
-        "detailZh": "立即完成 M4 体外 Ames、微核试验、hERG 膜片钳及 ICH M12 CYP/转运体抑制筛选（确认无基因毒和意外心脏风险）；同步在 14 天探索毒理中验证比格犬代谢覆盖（达 85% 人稳态）并向 FDA Type C 会议确认 Phase 3 前的最终毒理覆盖与胚胎-胎仔发育（EFD）覆盖方案。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "对比实测动物覆盖、毒理终点和有效时长，按活性与潜在危害决定补充资料的优先顺序。",
         "deliverable": "M4 Genotox/Safety Pharm Screening Pack & FDA Type C MIST Agreement"
       },
       {
-        "stepTitle": "第三步：将「母药+M4 游离活性当量」嵌入 Phase 2 PopPK/PD 与 PGx 分析",
-        "detailZh": "在 Phase 2 全队列同步定量母药与 M4 并测定 CYP2C9 基因型，以总游离活性当量驱动剂量-暴露-效应（E-R）定标，精准评估 CYP2C9 慢代谢患者（M4 减少但母药略升）的净药效是否守恒。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "估计游离活性当量时统一为摩尔量，并检验两个分析物效价比和可加性假设。",
         "deliverable": "Integrated Active-Moiety PopPK/PD & CYP2C9 PGx Dose Justification Report"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 药理毒理与临床药理审评团队非常认可申办方在 FIH MAD 早期主动借助 Hamilton AUC 混合血浆发现 MIST 信号并前置 [14C]-hADME。只要申办方能用真实标准品数据清晰说明：① 短期 Phase 2 受试者安全已获 M4 基因毒与安全药理初筛保护；② 已锁定大型 Phase 3 前完整的非临床覆盖路线（包括 EFD 胚胎毒性与致癌性考量）；③ 临床 E-R 与 DDI 已完整计入活性代谢物贡献，FDA 通常会顺畅放行 Phase 2 并明确签字认可 Phase 3 前的 MIST 清单。",
+    "fdaNegotiationDynamicsZh": "FDA 2020 指南讨论稳态总药物相关暴露超过 10% 的代谢物及其种属差异。0.5 倍不构成通用安全分界，是否单独试验须结合风险证据。",
     "relatedPrecedentIds": [
       "P32-DEUCRAVACITINIB-SOTYKTU",
       "P53-FIALURIDINE-SPECIES-TOX"
@@ -332,7 +328,7 @@
     "workplaceTemplate": {
       "title": "FDA 2020 MIST Disproportionate Active Metabolite Qualification & Active-Moiety Plan",
       "templateType": "Type C Meeting Briefing Summary & MIST Action Plan",
-      "contentEn": "EXECUTIVE SUMMARY — IMX-760 M4 DISPROPORTIONATE METABOLITE (MIST) STRATEGY\n\n1. Definitive Quantification: Semi-quantitative FIH MAD Day 14 Hamilton-pooled plasma indicated ~18% M4 abundance. An authentic M4 standard and ICH M10 validated dual-analyte LC-MS/MS assay (including N-oxide back-conversion stability validation) will confirm exact molar steady-state % of total drug-related exposure, paired with accelerated human [14C]-ADME.\n2. Pre-Phase 2 Immediate Safety De-Risking: Complete in vitro Ames, micronucleus, hERG patch-clamp, and ICH M12 CYP/transporter inhibition profiling for M4 prior to Phase 2b enrollment.\n3. Pre-Phase 3 Nonclinical MIST Coverage (per FDA 2020 MIST & ICH M3(R2)): Re-assay archived rat/cyno GLP tox doses up to MTD and evaluate dog pilot formation to achieve >=50%-100% human steady-state M4 coverage; if insufficient in existing species, initiate targeted single-species direct M4 repeat-dose and EFD bridging prior to Phase 3 initiation.\n4. Clinical Pharmacology Integration: Quantify Parent + M4 in all Phase 2 subjects with CYP2C9 genotyping to model Total Unbound Active Moiety AUC for dose optimization.",
+      "contentEn": "IMX-760 · Metabolite coverage review\n\nM4 accounts for approximately 18% of steady-state drug-related exposure. Animal exposure has been observed, but the available toxicology studies may provide insufficient coverage.\n\nCompare matched exposure intervals and assess the metabolite's pharmacology and toxicology. The classroom 50% coverage check cannot establish qualification. Resolve the need for additional characterization before advancing.",
       "usageNotesZh": "在 FIH MAD 锁库发现不成比例代谢物后 2 周内签发，用于执委会决策定调及 FDA Pre-Phase 2 / Type C 沟通书附件。"
     }
   },

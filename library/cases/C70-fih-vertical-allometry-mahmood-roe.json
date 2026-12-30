@@ -2,9 +2,9 @@
   "id": "C70",
   "order": 70,
   "wave": 13,
-  "titleZh": "多物种异速缩放垂直偏移（b > 1.0）：Mahmood 脑重/MLP 指数法则校正 vs 食蟹猴 fu 校正单物种预测人清除率",
+  "titleZh": "多物种清除率外推与指数规则，如何解释方法间的差异",
   "titleEn": "Vertical Allometry (b > 1.0) in Preclinical-to-Human PK Prediction: Mahmood Rule of Exponents (MLP/BRW) vs Cynomolgus Monkey fu-Corrected Single-Species Scaling",
-  "subtitleZh": "心血管代谢口服新药 CRD-410 即将定标 FIH 人体清除率与预期有效剂量：大鼠、食蟹猴、比格犬三物种朴素异速缩放竟拟合出异常陡峭的指数 b = 1.12（典型「垂直异速偏移」），预测人 CL 高达 185 L/hr（远超人肝血流量 90 L/hr 物理极限！）——若轻信朴素缩放高估人体清除率 10 倍，FIH 临床预期剂量与安全暴露将全盘崩塌！如何祭出 Mahmood 指数法则与食蟹猴 fu 校正单物种缩放精准纠偏？",
+  "subtitleZh": "先复算各物种总清除率和异速斜率，再并列比较脑重、猴游离分数及肝细胞外推，保留低清除率情景。人游离分数未进入动物回归，不能解释动物斜率。不同预测相距较大，应核查血浆与全血浓度、肝外清除和物种差异。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Allometric Exponent"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的心血管代谢小分子 CRD-410 及其临床前-人体清除率预测危机为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Mahmood & Balian 指数法则（Xenobiotica 1996, PMID 8893036）、Ward & Smith 食蟹猴单物种清除率缩放（DMD 2004, PMID 15155551）及 Tang & Mayersohn 垂直异速偏移机理与 UCN-01 先例分析（J Pharm Sci 2006, PMID 16795013；J Clin Pharmacol 2006, PMID 16554445）均为已验证真实同行评审文献。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板另用鼠 10、犬 18、猴 15 mL/min/kg 和人猴游离分数比 1.2。与原案 0.5 的假设分开核对。",
   "learningObjectivesZh": [
-    "深刻剖析多物种简单异速缩放（CL = a·W^b）出现指数 b > 1.0「垂直异速偏移（Vertical Allometry）」的生理与蛋白结合根源，认清其严重高估人体清除率（甚至荒谬超越肝血流量）的数学陷阱。",
-    "熟练掌握 Mahmood & Balian 指数法则（Rule of Exponents：b 介于 0.55–0.70 用简单缩放、0.71–0.99 乘最大寿命潜力 MLP、≥1.0 乘脑重 BRW）与 Ward & Smith 食蟹猴游离分数校正单物种缩放（SSS）的联合互证方法。",
-    "学会在 Pre-IND 阶段将异速缩放、肝细胞 IVIVE 与 PBPK 构筑成「三角人体 PK 预测区间」，并在存在高度垂直偏移不确定性时巧用 Phase 0 微剂量或超低 FIH 哨兵队列锁定真实人半衰期与有效剂量。"
+    "按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。",
+    "用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
+    "按低清除情景检查蓄积，按高清除情景核实检测下限。口服给药后优先报告 CL/F。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 3:40 PM EST • Candidate Selection & Pre-IND PK Modeling Review",
     "urgencyTag": "15-Fold Human CL Split",
     "bodyEn": "Team,\n\nWe hit a massive methodological clash while finalizing the human PK and therapeutic dose projection for CRD-410 (oral cardiometabolic small molecule, predominantly hepatic CYP3A4/2C9 cleared, negligible renal excretion, fu_human = 0.015, fu_cyno = 0.030, fu_rat = 0.060, fu_dog = 0.055).\n\nPreclinical IV clearance values are:\n- Rat (0.25 kg): 14 mL/min/kg (0.21 L/hr)\n- Cynomolgus Monkey (5 kg): 12 mL/min/kg (3.60 L/hr)\n- Beagle Dog (10 kg): 26 mL/min/kg (15.6 L/hr)\n\nWhen a junior DMPK scientist ran standard 3-species simple allometry (log CL vs log BW), the fitted exponent came out b = 1.12, extrapolating to a 70 kg human CL of ~185 L/hr — MORE THAN DOUBLE human hepatic blood flow (QH = 87–90 L/hr)! That absurd CL forced the commercial model to project an unfeasible 1,500 mg BID clinical dose and panicked CMC into ordering 50 kg extra API.\n\nMeanwhile, human cryopreserved hepatocyte IVIVE (well-stirred model) predicts human CL = 9.5 L/hr, and cyno single-species scaling (fu-corrected) predicts ~11–14 L/hr. How do we resolve this vertical allometry crisis for our Pre-IND briefing book and lock the real FIH human PK range?",
-    "walkthroughZh": "心血管代谢新药 CRD-410 冲刺 Pre-IND 预测人体 PK 与商业剂量，竟爆出超过 15 倍的惊天分裂！大鼠清除率 14 mL/min/kg、食蟹猴 12 mL/min/kg，而比格犬偏高至 26 mL/min/kg——三物种直接拟合朴素异速缩放（CL = a·W^b）竟跑出 b = 1.12 的典型「垂直异速偏移」，生生外推出 70 kg 成人全身清除率高达 185 L/hr，连人体肝脏总血流量（约 90 L/hr）的两倍都冲破了！如果轻信这一荒谬预测，商业团队会把临床预期有效剂量算成不可行的 1500 mg BID 直接误杀项目，甚至逼迫 CMC 狂买 50 kg 原料药；而按过高 CL 估算 FIH 起始暴露更会导致严重低估人体真实蓄积与毒性！临床药理必须用 Mahmood 指数法则、食蟹猴 fu 校正缩放与肝细胞 IVIVE 三重纠偏力挽狂澜！",
+    "walkthroughZh": "读信时先核对以下问题。按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
     "assetProfile": [
       {
         "label": "Asset & Elimination Route",
@@ -58,7 +58,7 @@
       },
       {
         "label": "Simple Allometry Failure",
-        "value": "Fitted Exponent b = 1.12 (Vertical Allometry!) -> Extrapolated Human CL = 185 L/hr (> 2× Human QH)"
+        "value": "Recalculated with 0.25, 5 and 10 kg animals: b = 1.102, simple allometry predicts 97.3 L/h at 70 kg"
       },
       {
         "label": "Mechanistic IVIVE Anchor",
@@ -110,12 +110,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：诊断 b = 1.12 垂直偏移源于犬高代谢与人低 fu，联合 Mahmood 脑重校正、食蟹猴 fu 校正缩放与肝细胞 IVIVE 收敛至 10–16 L/hr，并按 8 L/hr 保守下限锁死 FIH 安全暴露与 120 h 采血窗",
-        "summaryZh": "教科书级 Principal DMPK/PMx 破局决策：① 先用 CL_u = CL / fu 剥离种属蛋白结合差异（fu_human 仅为大鼠 1/4、猴 1/2），瞬间揭示垂直偏移假象；② 严格按 Mahmood & Balian 指数法则在 b ≥ 1.0 时引入脑重（BRW）校正（CL×BRW 缩放）大幅回拉过冲；③ 用 Ward & Smith 食蟹猴 fu 校正单物种缩放（11–14 L/hr）与人肝细胞 IVIVE（9.5 L/hr）三方高度收敛至 10–16 L/hr，同时在 FIH 安全性评估中采用保守低清除率（8 L/hr）保护受试者并设定足够长的洗脱/采血时间。",
+        "label": "方案 B：先复算各物种总清除率和异速斜率，再并列比较脑重、猴游离分数及肝细胞外推，保留低清除率情景",
+        "summaryZh": "人游离分数未进入动物回归，不能解释动物斜率。不同预测相距较大，应核查血浆与全血浓度、肝外清除和物种差异。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA/ICH M15 多方法三角互证与机理透明要求；按保守低清除率下限（高暴露上限）核定 FIH 起始安全边际，完全杜绝因高估 CL 引发的人体过暴露风险。",
-        "scientificCritiqueZh": "精准击中「垂直异速偏移（Tang & Mayersohn 2006）」的两大核心机制——种属 fu 偏移与犬 CYP 同工酶特异高代谢，将三种独立方法严密收敛至 1.6 倍误差带内。",
-        "crossFunctionalImpactZh": "为 CMC 省下逾 200 万美元冗余 API 采购，锁定可行的 50–150 mg QD 商业剂量前景，并提前为临床运营配置 96–120 小时采血窗防备长半衰期。"
+        "regulatoryRiskZh": "指数规则属于经验选模。外推值与肝血流比较前要统一血液基质，并区分全身 CL、肝 CL 和口服 CL/F。未经人体实测不能确定偏差方向或认定各方法收敛。",
+        "scientificCritiqueZh": "按案例的鼠、猴、犬 14、12、26 mL/min/kg 及脚本体重回归，b≈1.10，70 kg 总清除率约 97.3 L/h，猴游离分数校正约 13.0 L/h。",
+        "crossFunctionalImpactZh": "按低清除情景检查蓄积，按高清除情景核实检测下限。口服给药后优先报告 CL/F。"
       },
       {
         "id": "OPT_C",
@@ -232,37 +232,33 @@
     ],
     "formulas": [
       {
-        "title": "Mahmood & Balian 指数法则（Rule of Exponents, 1996）与垂直偏移校正",
-        "latex": "\\text{CL}_{\\text{animal}} = a \\cdot W^b \\implies \\begin{cases} 0.55 \\le b < 0.71: & \\text{Simple Allometry } (\\text{CL} = a W^b) \\\\ 0.71 \\le b < 1.00: & \\text{MLP Correction } (\\text{CL} \\times \\text{MLP} = a W^c) \\\\ b \\ge 1.00: & \\text{BRW Correction } (\\text{CL} \\times \\text{BRW} = a W^d) \\end{cases}",
+        "title": "三物种回归与面板的指数分支",
+        "latex": "CL_i=aW_i^b,\\quad CL_h=\\widehat{(CL\\cdot X)}_h/X_h",
         "variablesZh": [
-          "W：各物种标准体重（大鼠 0.25 kg，食蟹猴 5 kg，比格犬 10 kg，成人 70 kg）",
-          "\\text{MLP}：物种最大寿命潜力（Maximum Life-span Potential，单位年；大鼠 ~4.7 y，犬 ~20 y，猴 ~22 y，人 ~93.4 y）",
-          "\\text{BRW}：物种脑重（Brain Weight，单位 kg；大鼠 0.0018 kg，猴 0.062 kg，犬 0.078 kg，人 1.40 kg）；用于 b ≥ 1.0 垂直偏移强效纠偏"
+          "先将按 kg 表示的速率乘体重，mL/min 转 L/h 乘 0.06。"
         ],
-        "interpretationZh": "当三物种简单拟合指数 b ≥ 1.0 发生垂直异速偏移时，乘以脑重（BRW）可借助灵长类显著更高的脑重体重比大幅压低过冲的清除率外推值。"
+        "interpretationZh": "面板 b≤0.71 时 X=1，0.71＜b≤1 用最大寿命，b＞1 用脑重。各分支重新回归，分界不是生理定律。"
       },
       {
-        "title": "Ward & Smith 食蟹猴游离分数校正单物种缩放（fu-Corrected SSS, 2004）",
+        "title": "食蟹猴游离分数校正的单物种外推",
         "latex": "\\text{CL}_{\\text{human}} = \\text{CL}_{\\text{cyno}} \\cdot \\left(\\frac{W_{\\text{human}}}{W_{\\text{cyno}}}\\right)^{0.75} \\cdot \\left(\\frac{f_{u,\\text{human}}}{f_{u,\\text{cyno}}}\\right)",
         "variablesZh": [
-          "\\text{CL}_{\\text{cyno}}：食蟹猴实测静脉总清除率（L/hr），因食蟹猴 CYP 同工酶谱与人最接近，单物种预测精度常优于多物种混合缩放",
-          "(W_{\\text{human}}/W_{\\text{cyno}})^{0.75}：固定生理 0.75 异速幂次（Kleiber 代谢率定律），彻底免疫犬/啮齿类离群点导致的指数 b 畸变",
-          "f_{u,\\text{human}}/f_{u,\\text{cyno}}：人/猴血浆游离分数比，精准剥离低提取率药物因种属蛋白结合差异引发的虚假清除率偏移（如 UCN-01 与 CRD-410）"
+          "用猴总 CL、两物种体重和同一基质下的游离分数比。"
         ],
-        "interpretationZh": "食蟹猴 fu 校正单物种缩放不受比格犬特异性高代谢污染，并直击蛋白结合差异根源，是跨国大药企 Pre-IND 人体 PK 预测的首选黄金校验尺。"
+        "interpretationZh": "该经验式假设游离分数与清除率成比例，高提取、主动转运或非线性结合时需另行检验。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "垂直异速偏移诊断：Simple Allometry vs Mahmood RoE (MLP/BRW) vs 食蟹猴 fu 缩放 R 实现",
-        "code": "# Preclinical-to-Human CL Prediction: Diagnosing Vertical Allometry (b > 1.0)\nsp <- data.frame(\n  species = c('Rat', 'Cyno', 'Dog'),\n  bw_kg   = c(0.25, 5.0, 10.0),\n  cl_mLminKg = c(14, 12, 26),\n  fu      = c(0.060, 0.030, 0.055),\n  mlp_yr  = c(4.68, 22.0, 20.0),\n  brw_kg  = c(0.0018, 0.062, 0.078)\n)\nsp$cl_Lhr <- sp$cl_mLminKg * sp$bw_kg * 60 / 1000\n\n# 1. Simple Allometry\nfit_sa <- lm(log(cl_Lhr) ~ log(bw_kg), data = sp)\nb_exp  <- coef(fit_sa)[2]\ncl_sa_human <- exp(predict(fit_sa, newdata = data.frame(bw_kg = 70)))\n\n# 2. Mahmood Rule of Exponents (b >= 1.0 -> BRW correction)\nfit_brw <- lm(log(cl_Lhr * brw_kg) ~ log(bw_kg), data = sp)\ncl_brw_human <- exp(predict(fit_brw, newdata = data.frame(bw_kg = 70))) / 1.40\n\n# 3. Unbound Simple Allometry (CL_u = CL / fu)\nsp$clu_Lhr <- sp$cl_Lhr / sp$fu\nfit_u <- lm(log(clu_Lhr) ~ log(bw_kg), data = sp)\ncl_u_human <- exp(predict(fit_u, newdata = data.frame(bw_kg = 70))) * 0.015\n\n# 4. Cynomolgus Monkey fu-Corrected Single-Species Scaling (Ward & Smith 2004)\ncl_cyno_sss <- sp$cl_Lhr[2] * (70 / 5.0)^0.75 * (0.015 / 0.030)\n\ncat(sprintf('Allometric Exponent b = %.2f (Vertical Allometry Alert: %s)\\n', b_exp, b_exp >= 1.0))\ncat(sprintf('Simple Allometry: %.1f L/hr (EXCEEDS Human QH ~90 L/hr!)\\n', cl_sa_human))\ncat(sprintf('Mahmood BRW RoE:  %.1f L/hr | Cyno fu-SSS: %.1f L/hr | Unbound Allom: %.1f L/hr\\n',\n            cl_brw_human, cl_cyno_sss, cl_u_human))",
-        "purposeZh": "一行命令量化复现 b=1.12 垂直异速偏移警报，并同屏比对 Mahmood BRW 校正、游离异速缩放与食蟹猴 fu 校正单物种缩放结果。"
+        "code": "# Preclinical-to-Human CL Prediction: Diagnosing Vertical Allometry (b > 1.0)\nsp <- data.frame(\n  species = c('Rat', 'Cyno', 'Dog'),\n  bw_kg   = c(0.25, 5.0, 10.0),\n  cl_mLminKg = c(14, 12, 26),\n  fu      = c(0.060, 0.030, 0.055),\n  mlp_yr  = c(4.68, 22.0, 20.0),\n  brw_kg  = c(0.0018, 0.062, 0.078)\n)\nsp$cl_Lhr <- sp$cl_mLminKg * sp$bw_kg * 60 / 1000\n\n# 1. Simple Allometry\nfit_sa <- lm(log(cl_Lhr) ~ log(bw_kg), data = sp)\nb_exp  <- coef(fit_sa)[2]\ncl_sa_human <- exp(predict(fit_sa, newdata = data.frame(bw_kg = 70)))\n\n# 2. Mahmood Rule of Exponents (b >= 1.0 -> BRW correction)\nfit_brw <- lm(log(cl_Lhr * brw_kg) ~ log(bw_kg), data = sp)\ncl_brw_human <- exp(predict(fit_brw, newdata = data.frame(bw_kg = 70))) / 1.40\n\n# 3. Unbound Simple Allometry (CL_u = CL / fu)\nsp$clu_Lhr <- sp$cl_Lhr / sp$fu\nfit_u <- lm(log(clu_Lhr) ~ log(bw_kg), data = sp)\ncl_u_human <- exp(predict(fit_u, newdata = data.frame(bw_kg = 70))) * 0.015\n\n# 4. Cynomolgus Monkey fu-Corrected Single-Species Scaling (Ward & Smith 2004)\ncl_cyno_sss <- sp$cl_Lhr[2] * (70 / 5.0)^0.75 * (0.015 / 0.030)\n\ncat(sprintf('Allometric Exponent b = %.2f (Vertical Allometry Alert: %s)\\n', b_exp, b_exp > 1.0))\ncat(sprintf('Simple Allometry: %.1f L/hr (EXCEEDS Human QH ~90 L/hr!)\\n', cl_sa_human))\ncat(sprintf('Mahmood BRW RoE:  %.1f L/hr | Cyno fu-SSS: %.1f L/hr | Unbound Allom: %.1f L/hr\\n',\n            cl_brw_human, cl_cyno_sss, cl_u_human))",
+        "purposeZh": "面板另用鼠 10、犬 18、猴 15 mL/min/kg 和人猴游离分数比 1.2。与原案 0.5 的假设分开核对。 脚本中的参数为示例，须先核对与面板的差异。"
       }
     ],
     "simulatorPreset": {
       "labelZh": "CRD-410 多物种垂直异速偏移（b > 1.0）Mahmood 脑重校正",
-      "targetHintZh": "输入 Rat=10、Dog=18、Cyno=15 mL/min/kg 触发垂直异速警报与脑重校正。",
+      "targetHintZh": "面板另用鼠 10、犬 18、猴 15 mL/min/kg 和人猴游离分数比 1.2。与原案 0.5 的假设分开核对。",
       "params": {
         "ratCl": 10,
         "dogCl": 18,
@@ -274,25 +270,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理迅速剖析出 b = 1.12 垂直异速偏移源于「比格犬高 CYP 清除 + 人血浆高蛋白结合（fu = 0.015）」双重叠加，经 Mahmood BRW 指数法则校正、食蟹猴 fu 校正单物种缩放及人肝细胞 IVIVE 三方互证，将人体预测清除率精准收敛至 10–16 L/hr（较朴素外推下调 12 倍）。项目不仅避开了误杀商业前景与多采 44 kg 冗余 API 的 250 万美元损失，还按 8 L/hr 保守低清除率边界设定了安全 FIH 起始剂量与 120 小时采血窗。",
+    "executiveSummaryZh": "按案例的鼠、猴、犬 14、12、26 mL/min/kg 及脚本体重回归，b≈1.10，70 kg 总清除率约 97.3 L/h，猴游离分数校正约 13.0 L/h。人游离分数未进入动物回归，不能解释动物斜率。不同预测相距较大，应核查血浆与全血浓度、肝外清除和物种差异。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：剥离血浆蛋白结合与犬种属特异代谢，出具多方法三角收敛包",
-        "detailZh": "并行运行游离清除率缩放（CL_u）、Mahmood BRW 校正、Ward & Smith 食蟹猴 fu-SSS 及人肝细胞 Well-Stirred IVIVE，并用比格犬肝细胞体外代谢谱证实犬特异性高清除酶（如犬 CYP2B11/3A12 羟基化途径），向管理层与审评机构清晰阐明为何剔除简单外推。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。",
         "deliverable": "Pre-IND Human PK Translation & Vertical Allometry Resolution Report"
       },
       {
-        "stepTitle": "第二步：采用「情景带（8–20 L/hr）」驱动双轨决策——安全性看下限，供药看上限",
-        "detailZh": "按最慢清除情景（8 L/hr、最长半衰期 ~32 h）核定 FIH 起始剂量、120 小时采血窗与 MAD 蓄积比（R_ac ~2.4×）；按高清除上限（20 L/hr）规划灵活 API 与多规格胶囊（10 mg / 50 mg），实现安全零风险与 CMC 成本最优化。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
         "deliverable": "FIH Exposure Uncertainty Envelope & API Sizing Memo"
       },
       {
-        "stepTitle": "第三步：在 FIH Cohort 1–2 植入实时 72 小时 PK 校验与模型贝叶斯更新",
-        "detailZh": "在首两队列完成 120 小时采血后立即用实测人体 CL/F 与末端半衰期替代动物预测值，实时锁定后续 SAD 步长与 MAD 给药频率（QD vs BID）。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "按低清除情景检查蓄积，按高清除情景核实检测下限。口服给药后优先报告 CL/F。",
         "deliverable": "Cohort 1–2 Real-Time Human PK Verification & MAD Regimen Update"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理审评团队（OCP）高度警惕仅用 3 物种朴素异速缩放推算人体 PK 却不核对生理合理性（如 CL 突破肝血流量或忽视跨种属 fu 偏移）的 Pre-IND 申报。主动呈递「垂直偏移诊断 + Mahmood RoE + 食蟹猴 fu-SSS + 人肝细胞 IVIVE」四合一收敛图，并按保守低清除率（最高暴露）核算健康人安全边际，是赢得审评高度信任的标配动作。",
+    "fdaNegotiationDynamicsZh": "指数规则属于经验选模。外推值与肝血流比较前要统一血液基质，并区分全身 CL、肝 CL 和口服 CL/F。未经人体实测不能确定偏差方向或认定各方法收敛。",
     "relatedPrecedentIds": [
       "P37-MAVACAMTEN-CAMZYOS",
       "P52-BIA102474-FIH-NONLINEAR"
@@ -309,29 +305,29 @@
       {
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "用机理与文献先例说服 DMPK 团队摒弃「按肝血流量截断朴素缩放」的粗糙做法",
-        "whatToSayEn": "Capping a b = 1.12 vertical allometry artifact at liver blood flow (87 L/hr) is actually the worst of both worlds: it still overpredicts true human CL by 6-fold (which killed realistic commercial dosing) AND dangerously underpredicts human half-life and exposure in FIH. Using Mahmood BRW alongside Ward & Smith cyno fu-corrected scaling and human hepatocytes converges tightly around 10–16 L/hr.",
-        "whyItWorksZh": "同时指出「商业剂量被误杀」与「FIH 安全暴露被低估」双重危害，迅速统一 DMPK 技术口径。",
+        "whatToSayEn": "Please confirm the weight-normalized versus total clearance units before reviewing the interspecies fit.",
+        "whyItWorksZh": "按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。",
         "pitfallToAvoidZh": "不要把犬高清除数据悄悄删掉，必须用体外犬肝细胞代谢物鉴定解释清楚犬特异性代谢根源。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "objectiveZh": "为 CMC 提供可落地的 API 采购规模与模块化剂量规格方案",
-        "whatToSayEn": "Once we corrected the vertical allometry artifact, projected human therapeutic dose drops from 1,500 mg BID to 50–150 mg QD. Instead of ordering 50 kg of API upfront, a 10 kg GMP batch plus 10 mg and 50 mg flexible strengths cleanly covers our entire 8–20 L/hr human CL uncertainty window and saves $2M immediately.",
-        "whyItWorksZh": "直接把抽象的异速缩放指数 b 翻译成 200 万美元真金白银的采购节省和更紧凑的投产排期。",
+        "whatToSayEn": "Do not size manufacturing batches from a single projection while clearance estimates still disagree.",
+        "whyItWorksZh": "用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
         "pitfallToAvoidZh": "切忌只给 CMC 一个死板的单点预测剂量（如只做 50 mg 固定片），必须预留 2–3 倍人体清除率不确定性弹性。"
       },
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "向临床 MD 解释为何要按 8 L/hr 最慢清除情景配置 120 小时采血窗与审慎 MAD 蓄积预期",
-        "whatToSayEn": "Because high human plasma protein binding (fu = 0.015) protects CRD-410 from rapid hepatic extraction, human half-life could reach 24–36 hours — much longer than rat or dog. Extending our FIH PK sampling to 120 hours and budgeting for a 2.5-fold MAD accumulation ratio guarantees clean AUC_inf characterization and zero surprise accumulation toxicity.",
-        "whyItWorksZh": "清晰把高蛋白结合 -> 低清除 -> 长半衰期 -> 需 120 h 采血与防 MAD 蓄积的因果链条讲透，赢得临床全力支持。",
+        "whatToSayEn": "Use the low and high clearance scenarios to plan sampling. Oral data will initially identify apparent clearance.",
+        "whyItWorksZh": "按低清除情景检查蓄积，按高清除情景核实检测下限。口服给药后优先报告 CL/F。",
         "pitfallToAvoidZh": "不要按大鼠 3 小时短半衰期去设计人体 24 小时采血窗，否则 AUC 外推占比 >40% 数据直接作废。"
       }
     ],
     "workplaceTemplate": {
       "title": "Pre-IND Human PK Prediction & Vertical Allometry Reconciliation Memo",
       "templateType": "DMPK-PMx Joint Translation Memo",
-      "contentEn": "MEMORANDUM — CRD-410 HUMAN CLEARANCE PREDICTION & VERTICAL ALLOMETRY RESOLUTION\n\n1. Diagnostic Finding:\n   - Uncorrected 3-species simple allometry (Rat 14, Cyno 12, Dog 26 mL/min/kg) yields exponent b = 1.12 (Vertical Allometry) and physiologically impossible human CL = 185 L/hr (> 2x human QH = 87 L/hr).\n   - Root Causes: (a) Dog-specific rapid CYP oxidation confirmed in dog hepatocytes; (b) 2- to 4-fold tighter human plasma protein binding (fu_human = 0.015 vs fu_cyno = 0.030, fu_rat = 0.060).\n\n2. Multi-Method Triangulation (70 kg Human):\n   - Mahmood Rule of Exponents (BRW Correction for b >= 1.0): 14.8 L/hr\n   - Ward & Smith Cyno fu-Corrected Single-Species Scaling (0.75 power): 12.6 L/hr\n   - Human Cryopreserved Hepatocyte IVIVE (Well-Stirred Model): 9.5 L/hr\n   - Consensus Human CL Envelope: Central Estimate = 12 L/hr (Uncertainty Range: 8–20 L/hr; predicted t1/2 = 18–34 hr).\n\n3. Operational Guardrails:\n   - FIH Safety Margin & Starting Dose Anchored to Conservative Lower Bound (CL = 8 L/hr, highest predicted exposure).\n   - FIH SAD PK Sampling Extended to 120 hr Post-Dose; Real-Time Cohort 1–2 PK Refit Prior to MAD Initiation.",
+      "contentEn": "CRD-410 · Reconciling clearance estimates\n\nThe supplied animal data yield a log-log slope of 1.102 and a human clearance estimate of 97.3 L/h. The brain-weight model predicts 54.6 L/h. Monkey scaling with fu correction predicts 13.0 L/h.\n\nThese methods disagree. Confirm blood-to-plasma ratios, extrahepatic pathways and binding data. Retain a low-clearance exposure scenario until human PK is available.",
       "usageNotesZh": "在 Candidate Selection / Pre-IND 里程碑决策会上由 DMPK 与 PMx 联署，同步锁死 FDA 审评口径、API 采购量与 FIH 采血方案。"
     }
   },
@@ -629,6 +625,16 @@
       "year": 2006,
       "identifier": "PMID 16554445",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16554445/"
+    },
+    {
+      "id": "CIT-C70-5",
+      "title": "Shen J, Swift B, Mamelok R, et al. Design and Conduct Considerations for First-in-Human Trials. Clin Transl Sci. 2019;12(1):6-19",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Clin Transl Sci",
+      "year": 2019,
+      "identifier": "PMID 30048046",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30048046/",
+      "note": "本文讨论首次人体试验的设计与实施，案例中的具体换算及阈值属于教学设定。"
     }
   ],
   "verificationStatus": "VERIFIED",

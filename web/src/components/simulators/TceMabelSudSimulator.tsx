@@ -136,7 +136,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 label="MABEL FIH 起始剂量"
                 value={`${mabelRes.mabelDose_ug} µg`}
                 tone="emerald"
-                sub="FDA 推荐安全锚点"
+                sub="假设立即分布至中央室"
               />
               <KpiCard
                 label="食蟹猴 NOAEL MRSD"
@@ -145,10 +145,10 @@ export const TceMabelSudSimulator: React.FC = () => {
                 sub={`HED ${mabelRes.hed_mgKg} mg/kg ÷ SF`}
               />
               <KpiCard
-                label="NOAEL / MABEL 差距"
+                label="MRSD / MABEL 差距"
                 value={`${mabelRes.noaelToMabelRatio}×`}
                 tone={mabelRes.noaelToMabelRatio > 20 ? 'amber' : 'slate'}
-                sub="盲套毒理极易触发 Hold"
+                sub="使用舍入前的剂量计算"
               />
               <KpiCard
                 label="三聚体峰值浓度"
@@ -159,22 +159,14 @@ export const TceMabelSudSimulator: React.FC = () => {
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700">
-                  靶点占领（RO%）与双抗免疫突触三聚体钟形曲线（横轴 log10[nM]）
-                </span>
-                <span className="text-[11px] text-slate-400">Hook Effect 直观演示</span>
+              <div className="mb-2 text-xs font-semibold text-slate-700">
+                靶点占有率与三聚体钩状效应（横轴为 nM 浓度的常用对数）
               </div>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={mabelRes.bindingCurve} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                  <LineChart data={mabelRes.bindingCurve} margin={{ top: 18, right: 16, left: 0, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis
-                      dataKey="logConc"
-                      tickFormatter={(v) => `10^${v}`}
-                      fontSize={11}
-                      label={{ value: 'log10 血浆浓度 (nM)', position: 'insideBottom', offset: -2, fontSize: 11 }}
-                    />
+                    <XAxis dataKey="logConc" type="number" domain={[-3, 3]} ticks={[-3, -2, -1, 0, 1, 2, 3]} fontSize={11} />
                     <YAxis domain={[0, 100]} unit="%" fontSize={11} />
                     <Tooltip
                       formatter={(val: number, name: string) => [`${val}%`, name]}
@@ -182,14 +174,15 @@ export const TceMabelSudSimulator: React.FC = () => {
                     />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                     <ReferenceLine
-                      x={Number(Math.log10(mabelIn.mabelConc_nM).toFixed(2))}
+                      x={Math.log10(mabelIn.mabelConc_nM)}
                       stroke="#10b981"
                       strokeDasharray="4 4"
                       label={{ value: 'MABEL', position: 'top', fill: '#059669', fontSize: 10 }}
                     />
-                    <Line type="monotone" dataKey="roTumorPct" name="Tumor Ag RO (%)" stroke="#0ea5e9" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="roCd3Pct" name="CD3 RO (%)" stroke="#6366f1" strokeWidth={2} dot={false} />
+                    <Line isAnimationActive={false} type="monotone" dataKey="roTumorPct" name="Tumor Ag RO (%)" stroke="#0ea5e9" strokeWidth={2} dot={false} />
+                    <Line isAnimationActive={false} type="monotone" dataKey="roCd3Pct" name="CD3 RO (%)" stroke="#6366f1" strokeWidth={2} dot={false} />
                     <Line
+                      isAnimationActive={false}
                       type="monotone"
                       dataKey="trimerIndexPct"
                       name="免疫突触 Trimer (% 峰值)"
@@ -216,7 +209,7 @@ export const TceMabelSudSimulator: React.FC = () => {
               onChange={(v) => setSudIn((p) => ({ ...p, targetDose_mg: v }))}
             />
             <Slider
-              label="Day 1 首步脱敏剂量 (Step 1)"
+              label="Day 0 首步脱敏剂量 (Step 1)"
               value={sudIn.step1Dose_mg}
               {...sliderDomains.tce_mabel_sud.step1Dose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, step1Dose_mg: v }))}
@@ -241,13 +234,16 @@ export const TceMabelSudSimulator: React.FC = () => {
               {...sliderDomains.tce_mabel_sud.targetDay} min={sudIn.step2Day + 2}
               onChange={(v) => setSudIn((p) => ({ ...p, targetDay: v }))}
             />
+            {(sudIn.step1Dose_mg > sudIn.step2Dose_mg || sudIn.step2Dose_mg > sudIn.targetDose_mg) && (
+              <p className="text-xs text-amber-800">当前方案包含降剂量步骤，不能作为逐级递增的示例。</p>
+            )}
             <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-600">
               <div className="flex items-center gap-1.5 font-semibold text-slate-800">
                 IL-6 峰值相对降幅 {sudRes.peakReductionPct}%
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
                 比较两条曲线在 21 天模拟窗内各自的最高点。以直接全剂量峰值为基准，正值表示阶梯曲线峰值较低，负值表示较高。
-                这项模型比较不能预测临床 CRS 风险。
+                首剂记作 Day 0，达到目标剂量后每 7 天重复。Day 21 取给药前值。峰值每 0.05 天计算一次，图中每 0.2 天取点。这项比较不能预测临床 CRS 风险。
               </p>
             </div>
           </div>

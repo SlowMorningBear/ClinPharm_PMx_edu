@@ -29,7 +29,7 @@
     "Enzyme Turnover"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服抗病毒药物 VIR-842 及其 Phase 1 MAD/DDI 数据为综合美国大型药企抗感染药物（如利托那韦/考比司他/利福平/卡马西平混合酶动力学经典难题）构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 ICH M12 (2024) 终稿指南、FDA 2018 PBPK 指南及 CYP3A4 酶周转动力学参数（kdeg ≈ 0.019–0.03 h^-1）均为真实监管与科学共识。",
+  "scenarioDisclaimerZh": "本案例中的口服抗病毒药物 VIR-842 及其 Phase 1 MAD/DDI 数据为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "区分可逆性竞争抑制、机制型时间依赖性灭活（TDI/MBI：kinact / KI）与核受体 PXR 介导的 CYP3A4 诱导（Emax / EC50）的动力学时间尺度和稳态净效应。",
     "掌握 ICH M12 (2024) 面对同时具备 MBI 与诱导双重属性的化合物时，为何静态公式（Static Mechanistic Model）经常严重误判，必须采用动态酶周转 PBPK 模拟。",
@@ -55,7 +55,7 @@
       },
       {
         "label": "CYP3A4 Induction Parameters",
-        "value": "Hepatocyte PXR Emax = 12-fold, EC50,u = 0.80 µM (urinary/plasma 4β-OHC +2.1× on Day 14)"
+        "value": "Hepatocyte PXR Emax = 12-fold, EC50,u = 0.80 µM (plasma 4β-OHC at 2.1× baseline on Day 14)"
       },
       {
         "label": "Observed MAD Trajectory",
@@ -228,7 +228,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "肝/肠双酶池动态 MBI + PXR 自诱导耦合模型（mrgsolve）",
-        "purposeZh": "定量模拟 VIR-842 连续 14 天给药及停药 7 天内，肝脏与肠道 CYP3A4 酶活性演变以及自身非单调蓄积曲线。",
+        "purposeZh": "示例同时描述肝肠酶活和暴露变化。另设给药与观察时点以比较蓄积和恢复。",
         "code": "$PARAM KA = 0.8, CL0 = 25.0, VC = 180.0, FM3A = 0.80, FU = 0.08, MW = 550.0,\n       KDEG_H = 0.0193, KDEG_G = 0.0289, KINACT = 2.7, KIU = 0.35,\n       EMAX = 12.0, EC50U = 0.80, FG0 = 0.55\n$CMT GUT CENT ENZH ENZG\n$MAIN\nENZH_0 = 1.0;\nENZG_0 = 1.0;\n$ODE\ndouble CU_H_ODE = (CENT / VC) * (1000.0 / MW) * FU;\ndouble CU_G_ODE = CU_H_ODE * 8.0 + (KA * GUT / 18.0) * (1000.0 / MW) * FU;\ndouble FG_ODE   = FG0 / (FG0 + (1.0 - FG0) * ENZG);\ndouble CL_ODE   = CL0 * (FM3A * ENZH + (1.0 - FM3A));\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT * FG_ODE - (CL_ODE / VC) * CENT;\ndxdt_ENZH =  KDEG_H * (1.0 + EMAX * CU_H_ODE / (EC50U + CU_H_ODE)) - (KDEG_H + KINACT * CU_H_ODE / (KIU + CU_H_ODE)) * ENZH;\ndxdt_ENZG =  KDEG_G * (1.0 + 0.5 * EMAX * CU_G_ODE / (EC50U + CU_G_ODE)) - (KDEG_G + KINACT * CU_G_ODE / (KIU + CU_G_ODE)) * ENZG;\n$TABLE\ndouble CU_H = (CENT / VC) * (1000.0 / MW) * FU;\ndouble FG   = FG0 / (FG0 + (1.0 - FG0) * ENZG);\ndouble CL   = CL0 * (FM3A * ENZH + (1.0 - FM3A));\n$CAPTURE CU_H FG CL"
       }
     ],
@@ -586,7 +586,7 @@
       "designSummaryZh": "单中心、开放标签、固定序贯研究：Day -1 给药前单剂口服咪达唑仑 2 mg；Day 1–3 口服 VIR-842 150 mg BID 导入、Day 4–14 维持 300 mg BID；于 Day 2、Day 14 与停药后 Day 18 复测单剂口服咪达唑仑 2 mg。",
       "cohortsAndSampleSizeZh": "N=18 例健康成人（预计 ≥16 例完成全部 4 周期）；按咪达唑仑个体内 CV≈20% 提供 >90% 把握度将每一时间点 AUCR 90% CI 精确锁定在 ±15% 以内。",
       "pkSamplingAndBioanalysisZh": "各探针日于 0、0.25、0.5、1、1.5、2、3、4、6、8、12、24 h 采血测咪达唑仑及其 1'-羟基代谢物（LC-MS/MS）；Day 1、2、4、7、14、18 同步测定 VIR-842 血浆浓度及内源性 4β-OHC/胆固醇比值。",
-      "goNoGoCriteriaZh": "完成动态 PBPK 拟合使 Day 2、Day 14、Day 18 咪达唑仑 AUCR 及 VIR-842 自身 Day 4/14 暴露预测误差均 ≤20%，确立可信模型用于 ICH M12/M15 监管提交；同时确认 3 天 150 mg 导入下无 Grade ≥2 ALT 升高。",
+      "goNoGoCriteriaZh": "完成动态 PBPK 拟合使 Day 2、Day 14、Day 18 咪达唑仑 AUCR 及 VIR-842 自身 Day 4/14 暴露预测误差均 ≤20%，作为校准标准。用独立数据检验关键预测并评估参数可辨识性和外推不确定性后，再决定模型能支持哪些合药情景；同时确认 3 天 150 mg 导入下无 Grade ≥2 ALT 升高。",
       "timelineAndCostImpactZh": "12 周完成全部入组与生物分析，预算约 95 万美元；相比拆分开展急性/稳态/洗脱多项 DDI 试验节省 180 万美元与 10 个月，并彻底破解静态公式失效死局。"
     }
   }

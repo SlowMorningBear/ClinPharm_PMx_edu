@@ -28,7 +28,7 @@
     "Track 0 Foundation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 DDI-110 及其 ICH M12 静态 DDI 受害者/肇事者双轨实算情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 ICH M12（2024）药物相互作用研究指南、Vieira 等 CYP3A 静态模型评估研究（2014, PMID 24048277）、FDA 2018 PBPK 格式与内容指南及 Grimstein 等 FDA OCP 监管 PBPK 综述（2019, PMID 30385284）均为已验证真实法规与同行评审文献。",
+  "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 DDI-110 及其 ICH M12 静态 DDI 受害者/肇事者双轨实算情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "清晰区分药物相互作用（DDI）评估的双向视角：作为受害者（Victim，被其他抑制剂/诱导剂改变暴露）由代谢途径占比 fm ≥ 0.25 与理论 AUCR = 1 / (1 − fm·InhibEff) 触发；作为肇事者（Perpetrator，抑制/诱导合用底物）由 R1、R1,gut、R2、R3 触发。",
     "熟练手算 ICH M12（2024）可逆 CYP 抑制核心静态指标：系统抑制比 R1 = 1 + Imax,u / Ki,u（触发红线 ≥ 1.02）与肠道首过抑制比 R1,gut = 1 + Igut / Ki,u（Igut = Dose / 250 mL，触发红线 ≥ 11），深刻理解为何 200 mg 口服药在肠道浓度可比血浆游离峰浓高出数千倍！",
@@ -66,7 +66,7 @@
       },
       {
         "label": "High-Risk Target Co-Meds",
-        "value": "Simvastatin/Atorvastatin (Sensitive CYP3A4 Victims) & Clarithromycin/Diltiazem (CYP3A4 Inhibitors)"
+        "value": "Simvastatin/Atorvastatin (CYP3A substrates of differing sensitivity) & Clarithromycin/Diltiazem (CYP3A4 Inhibitors)"
       }
     ]
   },
@@ -272,7 +272,7 @@
           "\\text{InhibEff}：合用抑制剂对目标酶的实际体内抑制效率（强效 CYP3A4 抑制剂如伊曲康唑/克拉霉素约 0.90–0.95；中效如氟康唑/地尔硫䓬约 0.50–0.75）",
           "DDI 分级：AUCR 1.25–2× 为弱抑制，2–5× 为中效抑制，\\ge 5× 为强效抑制（临床高敏感底物）"
         ],
-        "interpretationZh": "因为抑制剂最多只能阻断目标酶通道、无法影响其余 (1 − fm) 的逃逸清除路径，所以受害者暴露暴涨上限完全由 1/(1 − fm) 决定；保留 ≥25%–30% 的并行非 CYP3A4 排泄路径是先导化合物优化抗 DDI 的黄金法则。"
+        "interpretationZh": "假设仅指定途径受抑制，其余清除和生物利用度不变。fm=0.78 时完全抑制的 AUCR 上限约 4.55，抑制 90% 时约 3.36。若还影响肠道首过、转运或其他清除途径，这个上限不再适用。"
       },
       {
         "title": "肇事者（Perpetrator）ICH M12 可逆抑制基础静态指标：R1 与肠道 R1,gut",
@@ -295,7 +295,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理用 ICH M12 双轨静态计算一锤定音，叫停了 Phase 2 盲目放行辛伐他汀与强 CYP3A4 抑制剂的危险做法；通过「禁止辛伐他汀/洛伐他汀、放行非 CYP3A4 代谢的瑞舒伐他汀/普伐他汀」保住了心血管患者入组速度，同时前置执行两项精悍的健康人临床探针研究（伊曲康唑测受害者实测 AUCR = 3.2×；口服咪达唑仑测肇事者实测 AUCR = 1.85×），继而以经临床双锚定验证的 PBPK 模型一次性外推中效抑制剂、强诱导剂及阿托伐他汀标签建议，顺利获 FDA 与 EMA 认可。",
+    "executiveSummaryZh": "受害药与肇事药问题需分别验证。静态筛查用于识别进一步研究需要，临床相互作用数据只支持已研究的组合。外推到其他强度、底物和人群需要验证。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：在 Phase 2 方案中落地「精准代谢表型分级」合并用药管控表",
@@ -609,7 +609,7 @@
       "designSummaryZh": "开放标签、单中心、两独立部分固定序列交叉试验：Part 1（受害者臂）单次安全低剂量 DDI-110 50 mg → 洗脱 → 伊曲康唑 200 mg QD 预处理 4 天后同服 DDI-110 50 mg（持续伊曲康唑覆盖至消除期）；Part 2（肇事者臂）单次口服咪达唑仑 2 mg → DDI-110 200 mg QD 连服 7 天稳态后于 Day 7 同服口服咪达唑仑 2 mg。",
       "cohortsAndSampleSizeZh": "Part 1（N=16）与 Part 2（N=16），总计 32 例健康成人，足以将主要 GMR（AUC 与 Cmax）的 90% CI 精度控制在 ±15% 以内。",
       "pkSamplingAndBioanalysisZh": "Part 1 采集 DDI-110 给药后 0–96 h 密集 PK（覆盖抑制后延长的终末半衰期，确保 %AUC_extrap < 15%）；Part 2 采集咪达唑仑及 1'-羟基咪达唑仑给药后 0–24 h 密集 PK；同步测定伊曲康唑与羟基伊曲康唑谷浓确认充分抑制暴露。",
-      "goNoGoCriteriaZh": "精准测定受害者 AUCR（预期 3.0–3.8×）与肇事者 AUCR（预期 1.5–2.2×），并确保验证后 PBPK 模型对两项探针的预测误差落入 0.80–1.25 严格校验带，随即解锁中效抑制剂与他汀 PBPK 标签豁免。",
+      "goNoGoCriteriaZh": "估计伊曲康唑和咪达唑仑研究的 AUCR 及区间。以预测值/实测值落入 0.80–1.25 作为本案校准目标，并另查独立数据、底物特异性及机制覆盖。抑制剂研究不能单独验证诱导情景。",
       "timelineAndCostImpactZh": "双臂并行执行仅需 10 周、预算 ~$950K；前置执行不仅扫清 Phase 3 全球多药患者入组障碍，更通过 PBPK 豁免省下 4–5 项衍生 DDI 试验（节约 >$2.5M 与 12 个月）。"
     }
   },

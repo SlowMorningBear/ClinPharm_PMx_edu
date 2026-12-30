@@ -45,7 +45,7 @@ const stored = z.strictObject({
 });
 
 function checkDecision(record: RecordedDecision, cid: string, question: string, key: string, legacy: boolean) {
-  const revision = questionRevision(cid);
+  const revision = questionRevision(cid, question);
   const matches = (a: Pick<RecordedDecision, 'optionId' | 'verdict'>) =>
     key['ABCD'.indexOf(a.optionId.slice(-1))] === a.verdict[0];
   if (!matches(record)) return false;

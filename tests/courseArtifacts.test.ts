@@ -47,6 +47,28 @@ describe('course artifact delivery', () => {
     }
   });
 
+  it('only reads available mrgsolve columns and never captures a compartment twice', () => {
+    for (const id of ids.filter(key => courseArtifacts[key].language === 'mrgsolve (R)')) {
+      const { code } = snippet(id);
+      const columns = (block: string) => code.match(new RegExp('^\\$' + block + '[ \\t]+(.+)$', 'm'))?.[1]
+        .trim().split(/\s+/) ?? [];
+      const compartments = columns('CMT');
+      const outputs = [
+        ...columns('CAPTURE'),
+        ...Array.from(code.matchAll(/^\s*capture\s+(\w+)\s*=/gm), m => m[1]),
+      ];
+      expect(compartments.length, id).toBeGreaterThan(0);
+      expect(outputs.length, id).toBeGreaterThan(0);
+      const names = [...compartments, ...outputs, 'ID', 'time'];
+      expect(new Set(names).size, id).toBe(names.length);
+      // Restrict this check to the lesson's R code after the model definition.
+      const driver = code.split(/\nmod\s*<-\s*mcode\(/)[1] ?? '';
+      for (const match of driver.matchAll(/\w+\$(\w+)/g)) {
+        expect(names, id + ' ' + match[0]).toContain(match[1]);
+      }
+    }
+  });
+
   it('keeps the exact source for each language, including both mrgsolve formats', () => {
     const counts: Record<string, number> = {};
     for (const id of ids) {

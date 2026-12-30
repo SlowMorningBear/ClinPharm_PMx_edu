@@ -29,7 +29,7 @@
     "MIDD"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的免疫调节单抗 ONC-415 及随机 II 期提前 Go/No-Go 投资决策为综合美国大型药企肿瘤定量药理（如 Roche/Genentech TGI-OS 平台）实践构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 FDA 2003 暴露-效应终稿指南、ICH M15 (2026) 指南、FDA 2023 加速批准指南及 Claret/Bruno TGI-OS 联合建模方法论（以肿瘤再生长速率 kg 预测 III 期 OS HR）均为已验证学术与监管事实。",
+  "scenarioDisclaimerZh": "本案例中的免疫调节单抗 ONC-415 及随机 II 期提前 Go/No-Go 投资决策为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解为何实体瘤免疫治疗中传统二分类 RECIST ORR 常低估真实总生存（OS）获益，而连续纵向肿瘤负荷动态（特别是净生长速率 log(kg) 与第 8 周缩瘤率 TSR）拥有显著更高的 OS 预测效能。",
     "掌握 Claret/Bruno 肿瘤生长抑制（TGI）与参数化/联合生存模型（TGI-OS Joint Model）的数学耦合及常见陷阱（如二阶段法引入的测量误差/不朽时间偏倚 Immortal Time Bias）。",
@@ -104,10 +104,10 @@
       {
         "id": "OPT_B",
         "label": "方案 B：采用防偏倚联合似然（Joint TGI-OS）模型并结合历史 2L NSCLC 外部留一法校准，以“预测 OS HR 后验分布 + 分阶段无缝风险门控（Phase 2/3 适应性启动）”决策",
-        "summaryZh": "构建同时拟合纵向 SLD 与早期死亡删失的 Joint TGI-OS 模型，利用 8 项历史 2L NSCLC 试验开展留一法校准（纳入机制外推方差与样本量不确定性）计算 III 期 OS 成功概率（PoS）；若预测 OS HR 95% 预测区间上界可控，则批准“有限资本启动 Phase 3 筹备 + 设定 Phase 2 OS 达 55% 成熟度（约 5 个月后）的前置无偏校验门控”再全面放开 700 例入组。",
+        "summaryZh": "构建同时拟合纵向 SLD 与死亡事件时间的 Joint TGI-OS 模型，利用 8 项历史 2L NSCLC 试验开展留一法校准（纳入机制外推方差与样本量不确定性）计算 III 期 OS 成功概率（PoS）；若预测 OS HR 90% 预测区间上界可控，则批准“有限资本启动 Phase 3 筹备 + 设定 Phase 2 OS 达 55% 成熟度（约 5 个月后）的前瞻复核门控”再全面放开 700 例入组。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "严格契合 ICH M15 (2026) 可信度框架（Credibility Assessment）与 FDA MIDD 审评理念：诚实量化模型不确定性、消除二阶段偏倚，同时保留 OS 作为 III 期确证性金标准终点。",
-        "scientificCritiqueZh": "联合似然模型彻底校正了早期退组/死亡导致的信息性删失与不朽时间偏倚；通过历史留一法外部校准并计入跨机制外推方差，将“模型辅助提速”与“短周期 OS 实证复核门控”精准耦合，兼顾竞品时间窗与资本风控。",
+        "scientificCritiqueZh": "联合模型可在假设成立时减轻死亡导致的肿瘤测量中断偏倚，仍需核查退组机制与时间起点；通过历史留一法外部校准并计入跨机制外推方差，将“模型辅助提速”与“短周期 OS 实证复核门控”精准耦合，兼顾竞品时间窗与资本风控。",
         "crossFunctionalImpactZh": "比死等 12 个月抢回 6–7 个月先发时间，却将 2.2 亿美元前期风险敞口压缩至不足 15%，赢得统计、临床与投资委员会全票认可。"
       },
       {
@@ -199,7 +199,7 @@
             },
             {
               "labelZh": "新Nadir",
-              "value": -39.2,
+              "value": -39.3,
               "tolerance": 0.05,
               "unit": "%"
             },
@@ -211,8 +211,8 @@
             }
           ],
           "rubricZh": [
-            "指出 Nadir 按每两周的模型网格取值。",
-            "两次 HR 均显示 0.62，不能据此证明原始小数完全相同。"
+            "最低值在 0–36 周内由连续轨迹求得，可能落在两个绘图点之间。",
+            "两次教学 HR 均显示 0.62，不能据此证明原始小数完全相同。"
           ]
         }
       }
@@ -226,7 +226,7 @@
           "k_g：治疗后肿瘤净再生长速率（/week）——在多项跨瘤种大型 TGI-OS 荟萃分析中为最稳健的 OS 预测因子",
           "k_d \\cdot e^{-\\lambda t}：随耐药演化速率 \\lambda 衰减的药物杀伤率；h_i(t) 为同步联合似然估计的个体瞬时死亡风险函数"
         ],
-        "interpretationZh": "采用共享随机效应（Shared Random Effects）联合似然同时拟合纵向 SLD 与生存时间，可消除二阶段法由早期死亡退组引发的信息性删失与不朽时间偏倚。"
+        "interpretationZh": "死亡会终止后续肿瘤测量，应考虑信息性缺失。上式描述个体风险模型。面板单独演示 log(HR)=0.55×[ln(kg治疗/kg对照)+第 8 周两组相对基线变化之差]，差值按比例计。系数为假设值，未拟合生存数据。"
       }
     ],
     "codeSnippets": [
@@ -239,7 +239,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ONC-415 免疫单抗 Week 8 缩瘤轨迹（kd=0.16/wk）预测 III 期 OS HR",
-      "targetHintZh": "调动肿瘤杀伤速率 kd 与耐药衰减 λ，观察早期 TSR 与终局 OS 风险比（HR）联动。",
+      "targetHintZh": "调节杀伤速率和耐药速率，比较第 8 周肿瘤变化与假设系数下的 HR。",
       "params": {
         "baselineTumor_mm": 60,
         "growthRateKg_perWeek": 0.03,
@@ -250,7 +250,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理与统计团队采用无偏 Joint TGI-OS 联合似然模型，结合 8 项历史 2L NSCLC 试验的留一法外部校准（明确计入跨机制迁移方差），成功说服投资委员会否决“盲目全速豪赌”与“消极冻结”两个极端，转而采取“有限资金抢跑 III 期筹备 + Phase 2 55% OS 成熟度前瞻复核门控”的最高效风控方案。",
+    "executiveSummaryZh": "临床药理与统计团队采用 Joint TGI-OS 联合似然模型，结合 8 项历史 2L NSCLC 试验的留一法外部校准（明确计入跨机制迁移方差），成功说服投资委员会否决“盲目全速豪赌”与“消极冻结”两个极端，转而采取“有限资金抢跑 III 期筹备 + Phase 2 55% OS 成熟度前瞻复核门控”的最高效风控方案。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 构建共享随机效应 Joint TGI-OS 模型根除二阶段偏倚",
@@ -264,7 +264,7 @@
       },
       {
         "stepTitle": "3. 落地分阶段适应性筹备门控并预约 FDA MIDD 配对会议",
-        "detailZh": "批准动用 ~15% 启动资金提前开展 III 期中心筛选与临床供药生产，待 5 个月后 Phase 2 OS 达 55% 成熟度触发预设无偏检验后再全面放开 700 例入组；同步通过 FDA MIDD 配对会议对齐 III 期样本量与剂量优化方案。",
+        "detailZh": "批准动用 ~15% 启动资金提前开展 III 期中心筛选与临床供药生产，待 5 个月后 Phase 2 OS 达 55% 成熟度触发预设复核后再全面放开 700 例入组；同步通过 FDA MIDD 配对会议对齐 III 期样本量与剂量优化方案。",
         "deliverable": "PIC Stage-Gated Investment Memo & FDA MIDD Paired Meeting Briefing"
       }
     ],
@@ -292,7 +292,7 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用“先跑筹备、5 个月校验放行”化解高管焦虑，既抢到竞品时间窗又保住资本底线",
-        "whatToSayEn": "Our Joint TGI-OS model confirms the 43% kg slowing translates to an encouraging posterior median OS HR of ~0.75—too promising to kill on noisy ORR, yet too uncertain at 28% maturity to commit $220M blindly. Stage-gating Phase 3 site startup now while holding full enrollment until 55% Phase 2 OS maturity saves 6+ months against Competitor Y at under 15% capital risk.",
+        "whatToSayEn": "Our Joint TGI-OS model links a 43% lower regrowth rate to an encouraging posterior median OS HR of ~0.75—too promising to kill on noisy ORR, yet too uncertain at 28% maturity to commit $220M blindly. Stage-gating Phase 3 site startup now while holding full enrollment until 55% Phase 2 OS maturity saves 6+ months against Competitor Y at under 15% capital risk.",
         "whyItWorksZh": "把晦涩的贝叶斯后验预测直接翻译成高管最关心的资本风险敞口与抢跑月数。",
         "pitfallToAvoidZh": "不要把免疫检查点抑制剂（PD-1）的历史 TGI-OS 映射关系不加折扣地直接等同于全新机制免疫调节剂。"
       },
@@ -307,7 +307,7 @@
     "workplaceTemplate": {
       "title": "Portfolio Investment Committee (PIC) Decision Memo — Joint TGI-OS Phase 3 Stage-Gated Go",
       "templateType": "Executive Go/No-Go Quantitative Decision Brief",
-      "contentEn": "Executive Quantitative Recommendation — ONC-415 (2L NSCLC Phase 3 Stage-Gated Investment):\n1. Modeling Framework (Bias-Controlled): A shared-random-effects Joint TGI-OS model (jointly modeling longitudinal SLD and early mortality censoring) was calibrated across 8 historical 2L NSCLC trials (LOOCV verified) with explicit mechanism-extrapolation variance.\n2. Predicted Phase 3 OS Risk-Return: Driven by a 43% reduction in tumor regrowth rate kg (0.028 vs 0.049/wk), predicted Phase 3 OS HR posterior median is 0.75 (90% Prediction Interval: 0.61–0.91; Probability of Technical Success [OS HR ≤ 0.80] = 68%).\n3. Recommended Action: Approve Stage-Gate Phase 3 startup (~$28M for site activation & CMC readiness) immediately to preserve first-to-market timeline, with full 700-patient enrollment gated on confirming directional OS separation (HR ≤ 0.82) at 55% Phase 2 OS maturity (~5 months).",
+      "contentEn": "Executive Quantitative Recommendation — ONC-415 (2L NSCLC Phase 3 Stage-Gated Investment):\n1. Modeling Framework (Bias-Controlled): A shared-random-effects Joint TGI-OS model (jointly modeling longitudinal SLD and time to death, accounting for truncation of SLD follow-up by death) was calibrated across 8 historical 2L NSCLC trials (LOOCV verified) with explicit mechanism-extrapolation variance.\n2. Predicted Phase 3 OS Risk-Return: Driven by a 43% reduction in tumor regrowth rate kg (0.028 vs 0.049/wk), predicted Phase 3 OS HR posterior median is 0.75 (90% Prediction Interval: 0.61–0.91; Probability of Technical Success [OS HR ≤ 0.80] = 68%).\n3. Recommended Action: Approve Stage-Gate Phase 3 startup (~$28M for site activation & CMC readiness) immediately to preserve first-to-market timeline, with full 700-patient enrollment gated on confirming directional OS separation (HR ≤ 0.82) at 55% Phase 2 OS maturity (~5 months).",
       "usageNotesZh": "适用于大型药企肿瘤管线在 II 期 OS 尚未成熟时向高管委员会汇报 TGI-OS 联合模型决策的标准高管备忘录。"
     }
   },
@@ -322,11 +322,13 @@
     },
     {
       "id": "CIT-C25-2",
-      "title": "Bruno R, Bottino D, de Alwis DP, et al. Progress and Opportunities to Advance Clinical Cancer Therapeutics Using Tumor Dynamic Models. Clin Cancer Res.",
+      "title": "Bruno R, Bottino D, de Alwis DP, et al. Progress and Opportunities to Advance Clinical Cancer Therapeutics Using Tumor Dynamic Models. Clin Cancer Res. 2020;26(8):1787-1795",
       "sourceType": "PEER_REVIEWED",
       "publisher": "AACR / Clinical Cancer Research",
       "year": 2020,
-      "url": "https://aacrjournals.org/clincancerres/article/26/8/1787/82604/Progress-and-Opportunities-to-Advance-Clinical"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31871299/",
+      "identifier": "PMID 31871299",
+      "note": "DOI 10.1158/1078-0432.CCR-19-0287"
     }
   ],
   "verificationStatus": "VERIFIED",
@@ -589,7 +591,7 @@
       "designSummaryZh": "全球多中心 1:1 随机双盲 III 期（按地区、基线 PD-L1/生物标志物状态、肝转移与 ECOG 分层）：前 4–6 周期给予 ONC-415 300 mg Q3W + 多西他赛（或安慰剂 + 多西他赛），停化疗后进入单药维持期，其中试验组前 50 例进入维持期的患者转入开放/嵌套 600 mg Q6W PK/安全桥接子研究（经 FDA MIDD 对齐）。",
       "cohortsAndSampleSizeZh": "全球总 N=620（每臂 n=310，含 ≥100 例东亚/中国受试者），在 435 例 OS 事件时对真 HR=0.75 提供 90% 双侧 α=0.05 把握度（含全人群与高生物标志物亚组双重 α 分配）；内嵌 Q6W 维持锚定子队列 n=50。",
       "pkSamplingAndBioanalysisZh": "全员采集 C1D1 峰/谷、C2/C4/C8 谷浓度及 ADA 以建立时变清除 PopPK 模型；Q6W 子队列在转入后首周期与稳态周期采集 6 点半密集 PK（给药前、0.5/24/168/504/1008h）校验 90% 预测区间；前 200 例患者同步采集基线、W6、W12 血浆 ctDNA 与强制延续 BICR 肿瘤扫描（即便因毒性停药仍续扫直至 RECIST 进展）。",
-      "goNoGoCriteriaZh": "两级闸门：（1）全面激活 III 期大规模入组前，等待二期 4 个月后 50% OS 事件复核确认实测 HR 与 TGI-OS 预测区间吻合（HR ≤0.82）；（2）III 期中期分析（65% OS 事件）评估有效性/无效性；Q6W 桥接 Go 判据为实测 Cmin,ss/Cmax,ss 几何均值落在模拟 90% 预测区间内且 Grade ≥3 irAE 发生率不高于 Q3W 同期。",
+      "goNoGoCriteriaZh": "两级闸门：（1）全面激活 III 期大规模入组前，待二期约 5 个月后 OS 达 55% 成熟度，复核 HR 是否 ≤0.82 并另查预测区间覆盖情况；（2）III 期中期分析（65% OS 事件）评估有效性/无效性；Q6W 桥接 Go 判据为实测 Cmin,ss/Cmax,ss 几何均值落在模拟 90% 预测区间内且 Grade ≥3 irAE 发生率不高于 Q3W 同期。",
       "timelineAndCostImpactZh": "采取“先投入 $8M 筹备 + 4 个月 50% OS 复核放行”的阶段化路径把 $220M 风险暴露压至最低，且内嵌 50 例 Q6W 锚定队列仅增加约 $2.5M 边际成本即免除上市后 >$100M 的独立 Q6W 非劣效试验。"
     }
   }

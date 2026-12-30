@@ -29,7 +29,7 @@
     "Myasthenia Gravis"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的高亲和力抗 FcRn 单抗 FCR-902 及其 Phase 2/3 剂量周期与皮下桥接方案争议为综合美国免疫制药企业 FcRn 管线研发实战构建的教学情景（Illustrative Composite Scenario）；Act 4 所引 Vyvgart（efgartigimod alfa-fcab, BLA 761195, 2021）与 Vyvgart Hytrulo SC（BLA 761304, 2023，ADAPT-SC 第 29 天总 IgG 降幅 -66.4% vs -62.2% PD 非劣效桥接及 USPI 第 7 节 FcRn 生物药 DDI 警示）均为已验证 FDA 真实先例。",
+  "scenarioDisclaimerZh": "本案例中的高亲和力抗 FcRn 单抗 FCR-902 及其 Phase 2/3 剂量周期与皮下桥接方案争议为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "掌握 FcRn 介导的内源性 IgG 拯救循环与自身 TMDD 清除（Nonlinear Autocatabolism）的 QSP 耦合机制，理解为何 FcRn 饱和度并非线性映射为临床净获益。",
     "学会在 FcRn 药物 IV 转 SC 剂型桥接中评估“PK 暴露等效”与“机制型 PD 终点（第 29 天总 IgG 较基线降幅非劣效）”的审评优势及先例依据。",
@@ -149,25 +149,25 @@
           "checks": [
             {
               "labelZh": "周期最大降幅",
-              "value": 66.1,
+              "value": 65.8,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "周期第56天降幅",
-              "value": 41.7,
+              "value": 41.4,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "持续最大降幅",
-              "value": 64.4,
+              "value": 64.1,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "持续第56天降幅",
-              "value": 61.7,
+              "value": 61.3,
               "tolerance": 0.05,
               "unit": "%"
             }
@@ -193,19 +193,19 @@
           "checks": [
             {
               "labelZh": "平均IgG降幅",
-              "value": 54.2,
+              "value": 53.9,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "两倍清除时剩余",
-              "value": 50.0,
+              "value": 50,
               "tolerance": 0.05,
               "unit": "%"
             },
             {
               "labelZh": "四倍清除时剩余",
-              "value": 25.0,
+              "value": 25,
               "tolerance": 0.05,
               "unit": "%"
             }
@@ -226,20 +226,20 @@
           "k_{\\text{cat}}：未获 FcRn 拯救进入溶酶体降解的固有内吞分解速率（t1/2 约 5–7 天）",
           "C_{\\text{drug}}(t) / IC_{50,\\text{FcRn}}：FcRn 拮抗剂实时浓度对受体拯救比例的阻断驱动力，同等作用于致病自身抗体与伴随治疗性 IgG 单抗"
         ],
-        "interpretationZh": "当 FcRn 被完全饱和阻断时（f_salvage 趋近 0），内源性 IgG 最大理论降幅趋近于 f_salvage（约 65%–75% 平台），这也解释了为何 SC 剂型尽管 Cmax 低于 IV，只要周期内持续维持高 FcRn 占有率，第 29 天 IgG 降幅即可完美非劣效于 IV！"
+        "interpretationZh": "完全阻断时趋近零的是有效回收项。若合成不变且阻断持续，稳态降幅相对基线趋近原回收比例。面板改用分解加速倍数 B，持续饱和时对应 1−1/B，不能据此判定某日非劣效。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
         "title": "FcRn 拮抗剂 TMDD + 内源性 IgG 清除 + 伴随单抗 DDI 联动 QSP 模型（mrgsolve）",
-        "purposeZh": "对比 IV 15 mg/kg QW×4 与 SC 1,000 mg QW×4 的第 29 天总 IgG 降幅非劣效，并量化伴随 IgG1 单抗 AUC 跌幅。",
+        "purposeZh": "示例比较 FcRn 阻断与 IgG 周转。比较给药途径或伴随单抗 AUC 时需补充相应给药事件和积分。没有非劣效检验。",
         "code": "$PARAM KA = 0.25, FSC = 0.52, CL = 0.35, VC = 3.2, VMAX = 18.0, KM = 2.5,\n       KCAT = 0.13, FSALV = 0.72, IC50_FCRN = 1.8, IGG0 = 10.0, COMAB_CL0 = 0.22\n$CMT DEPOT CENT IGG COMAB\n$MAIN\nF_DEPOT = FSC;\nIGG_0 = IGG0; // g/L baseline serum IgG\n$ODE\ndouble C_ODE    = CENT / VC;\ndouble BLK_ODE  = C_ODE / (IC50_FCRN + C_ODE);\ndouble KEFF_IGG = KCAT * (1.0 - FSALV * (1.0 - BLK_ODE));\ndouble KSYN_IGG = KCAT * (1.0 - FSALV) * IGG0;\ndouble CL_TMDD  = VMAX / (KM + C_ODE);\ndouble COMAB_CL = COMAB_CL0 * (1.0 - FSALV * (1.0 - BLK_ODE)) / (1.0 - FSALV);\ndxdt_DEPOT = -KA * DEPOT;\ndxdt_CENT  =  KA * DEPOT - ((CL + CL_TMDD) / VC) * CENT;\ndxdt_IGG   =  KSYN_IGG - KEFF_IGG * IGG;\ndxdt_COMAB = -(COMAB_CL / VC) * COMAB;\n$TABLE\ndouble CDRUG = CENT / VC;\ndouble BLOCK = CDRUG / (IC50_FCRN + CDRUG);\n$CAPTURE CDRUG BLOCK"
       }
     ],
     "simulatorPreset": {
       "labelZh": "FCR-902 FcRn 拮抗剂周期性 4QW×Q8W 对比持续 Q2W IgG 压制",
-      "targetHintZh": "切换周期性 vs 持续方案，对比 IgG 谷底压制深度（~66%）与谷值反弹窗口。",
+      "targetHintZh": "切换两种给药节律，比较 112 天内最大 IgG 降幅与第 56 天的读数。",
       "params": {
         "regimen": "CYCLIC_4QW_Q8W",
         "dose_mgKg": 10,
@@ -248,7 +248,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "FcRn 拮抗剂的研发成败高度取决于对内源性 IgG 周转与受体饱和平台的机理掌控。借助 FcRn-IgG QSP 模型，团队精准将治疗定位在 60%–65% 最优安全有效窗（规避白蛋白下降 12% 与血脂/感染风险），对标 Vyvgart Hytrulo（ADAPT-SC）以第 29 天总 IgG 降幅非劣效直接打通 1,000 mg SC 桥接，并在方案与 USPI 第 7 节前瞻性锁定伴随单抗与 IVIG 的 FcRn 机制型 DDI 管控，实现科学、安全与商业速度三重最优。",
+    "executiveSummaryZh": "比较周期方案与持续方案的总 IgG 最大降幅、固定时点和平均降幅。伴随抗体的清除及 SC 与 IV 的非劣效性都需独立数据。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 用 FcRn-IgG QSP 锁定白蛋白无损的 60%–65% 目标 IgG 清除方案",
@@ -312,19 +312,37 @@
   "citations": [
     {
       "id": "CIT-C37-1",
-      "title": "FDA Multi-Discipline Review & USPI for Vyvgart (efgartigimod alfa-fcab), BLA 761195 & Vyvgart Hytrulo, BLA 761304",
+      "title": "VYVGART HYTRULO (efgartigimod alfa and hyaluronidase-qvfc), BLA 761304",
       "sourceType": "FDA_REVIEW",
       "publisher": "U.S. FDA CDER",
       "year": 2023,
-      "identifier": "BLA 761195 / BLA 761304",
+      "identifier": "BLA 761304",
       "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761304"
     },
     {
       "id": "CIT-C37-2",
-      "title": "ICH M15 Guideline: General Principles for Model-Informed Drug Development (MIDD) & FDA Population PK Guidance",
+      "title": "M15 General Principles for Model-Informed Drug Development",
       "sourceType": "ICH_GUIDELINE",
       "publisher": "ICH / U.S. FDA",
       "year": 2026,
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m15-general-principles-model-informed-drug-development",
+      "identifier": "ICH M15"
+    },
+    {
+      "id": "CIT-C37-3",
+      "sourceType": "FDA_REVIEW",
+      "publisher": "U.S. FDA Drugs@FDA",
+      "title": "VYVGART (efgartigimod alfa-fcab), BLA 761195, intravenous formulation",
+      "identifier": "BLA 761195",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761195",
+      "year": 2021
+    },
+    {
+      "id": "CIT-C37-4",
+      "title": "FDA Final Guidance: Population Pharmacokinetics",
+      "sourceType": "FDA_GUIDANCE",
+      "publisher": "U.S. FDA",
+      "year": 2022,
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/population-pharmacokinetics"
     }
   ],
@@ -588,7 +606,7 @@
       "designSummaryZh": "多中心、1:1 随机、开放标签、平行组非劣效桥接研究（单周期 4 周给药 + 7 周无药随访，随后可转入长期 SC 开放扩展）；Arm A：FCR-902 1,000 mg + rHuPH20 SC QW×4（30–90 秒推注）；Arm B：FCR-902 15 mg/kg IV QW×4。",
       "cohortsAndSampleSizeZh": "总样本量 N=110 例抗 AChR 抗体阳性 gMG 成人患者（每组 55 例，按基线体重 <60 / 60–99 / ≥100 kg 分层随机且定向保证 ≥100 kg 不少于 16 例、东亚/日本不少于 14 例）；针对 Day-29 总 IgG 降幅非劣效界值 Δ=-10%（SD≈12%，单侧 α=0.025）具备 >95% 把握度。",
       "pkSamplingAndBioanalysisZh": "第 1 剂与第 4 剂密集/半密集 PK 采样（覆盖给药前、4 h、24 h、48 h、96 h、168 h，超敏 LLOQ 0.05 µg/mL 以刻画重度 TMDD 拐点）；每周同步测定血清总 IgG、抗 AChR 抗体、血清白蛋白、空腹血脂（LDL-C）及高耐受 ADA/抗 rHuPH20 抗体。",
-      "goNoGoCriteriaZh": "Go 标准：（1）SC vs IV 第 29 天总 IgG 百分比降幅组间差异 95% CI 下限 > -10%（达成 PD 非劣效）；（2）抗 AChR 抗体降幅与第 4 周 MG-ADL 应答率两组一致；（3）两组均无临床显著白蛋白下降（均值降幅 <5%）或 LDL 显著升高，SC 局部注射反应以 1–2 级为主。No-Go：PD 非劣效未达标或高体重组总 IgG 降幅均值 <50%。",
+      "goNoGoCriteriaZh": "Go 标准：（1）SC vs IV 第 29 天总 IgG 降幅按下降为正值计算，SC 减 IV 的 95% CI 下限 >−10 个百分点（达成 PD 非劣效）；（2）抗 AChR 抗体降幅与第 4 周 MG-ADL 应答率两组一致；（3）两组均无临床显著白蛋白下降（均值降幅 <5%）或 LDL 显著升高，SC 局部注射反应以 1–2 级为主。No-Go：PD 非劣效未达标或高体重组总 IgG 降幅均值 <50%。",
       "timelineAndCostImpactZh": "仅需 9–11 个月即可读出主要 PD 非劣效核心结果，研发支出约 1,000–1,300 万美元；较重做 26 周双盲安慰剂 III 期节省 >20 个月与 >5,500 万美元，加速皮下自动注射商业化放量。"
     }
   }

@@ -2,9 +2,9 @@
   "id": "C64",
   "order": 64,
   "wave": 11,
-  "titleZh": "局部起效复杂制剂 PBBM 与虚拟生物等效（VBE）：皮肤外用 IVPT/Dermal PBPK 替代大型临床终点 BE（FDA GDUFA 先例）",
+  "titleZh": "外用制剂 IVPT：供体配对、通量和局部暴露区间",
   "titleEn": "Locally Acting Complex Drug PBBM & Virtual Bioequivalence (VBE): Dermal PBPK + IVPT Replacing Clinical Endpoint BE (FDA GDUFA Paradigm)",
-  "subtitleZh": "皮肤外用、吸入与眼科局部药物血药浓度几乎测不到，按传统思路做 800 例临床终点生物等效试验耗时 3 年烧掉 $14M——如何复刻 FDA 首例双氯芬酸凝胶 Dermal PBPK VBE 批准先例，用 Q3 微观结构表征 + 配对离体人皮 IVPT + 局部真皮层 PBPK 虚拟 BE 拿下监管豁免？",
+  "subtitleZh": "DERM-640 的黏度和溶解度同时改变。用配对供体比较通量与渗透量，再验证能否外推至局部组织。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -29,11 +29,11 @@
     "Locally Acting Drugs"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的内部局部抗炎外用凝胶换厂/新制剂桥接项目 DERM-640 为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 史上首例 Dermal PBPK VBE 获批先例——双氯芬酸钠 1% 外用凝胶（Tsakalozou, Babiskin & Zhao, CPT:PSP 2021, PMID 33547863）、皮肤 PBPK 审评共识（Tsakalozou et al., CPT 2022, PMID 34231211）及 FDA 2022 IVPT 指南均为已验证真实文献与官方监管文件。",
+  "scenarioDisclaimerZh": "本案例中的内部局部抗炎外用凝胶换厂/新制剂桥接项目 DERM-640 为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解局部起效药物（外用皮肤凝胶/乳膏、吸入剂、滴眼液）为何无法靠传统全身血浆 BE 证明靶部位等效，而传统临床终点非劣效 BE 试验又存在灵敏度极低、需招募 600–1,000 例的痛点。",
-    "掌握 FDA GDUFA 推行的“Q1/Q2/Q3 微观结构一致性 + 体外释放 IVRT + 离体人皮透皮 IVPT（J_max & AMT）+ 局部皮肤 PBPK 虚拟生物等效（VBE）”四位一体替代路径。",
-    "学会定量解析 Q3 物理参数（黏度、热力学活度、挥发溶剂蒸干）如何经 Fick 扩散驱动角质层→表皮→真皮层局部 AUC，并应对离体人皮供体间高变异（CV 30–50%）的配对设计统计挑战。"
+    "区分离体实验的峰值通量与累计渗透量、模型预测的真皮暴露以及产品的等效性要求。保留差异批检验方法分辨力。",
+    "配对方差由供体内相关性和配对数决定。同一供体的多个皮片不能当作独立供体。增加样本量可缩窄区间，不能纠正系统偏差。",
+    "IVPT 文件为草案，口服 PBBM 草案只提供方法背景。网页的通量点估计界值和真皮 AUC 区间是课堂规则，不能据此判定临床试验豁免。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -129,12 +129,12 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：先由 CMC 花 6 周将 Q3 黏度精准回调至 1.05×（并将原 1.55× 高黏度批巧妙留作 IVRT/IVPT 负对照验证模型分辨力！），开展 N=24–30 配对供体 IVPT 并构建经验证的多层皮肤 PBPK 执行真皮层虚拟 BE（VBE），以 <$1.2M 彻底豁免 $14M 临床终点试验",
-        "summaryZh": "完美复刻 FDA 双氯芬酸凝胶 GDUFA 封神路径：① 用 Dermal PBPK 定量锁死 Q3 安全空间，促使 CMC 6 周内把黏度调回 ~1.05×、活度调回 ~1.00×；② 妙用原有的 1.55× 高黏度批作为“有意变慢负对照”，证明 IVRT、IVPT 与多层皮肤 PBPK 能灵敏捕捉非等效配方偏移；③ 执行配对供体（N=24–30，消除 45% 供体间方差）离体人皮 IVPT 实测 J_max/AMT，结合验证后的 Dermal PBPK 虚拟真皮层 AUC 90% CI 严守 [0.80, 1.25]，提前通过 FDA Type C / Pre-ANDA 会议一举豁免 $14M 临床试验！",
+        "label": "方案 D：用差异批检验分辨力，按供体配对设计 IVPT，再论证局部模型的适用范围",
+        "summaryZh": "区分离体实验的峰值通量与累计渗透量、模型预测的真皮暴露以及产品的等效性要求。保留差异批检验方法分辨力。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 命中 FDA 2022 IVPT 指南与 Tsakalozou et al. (CPT 2022 / CPT:PSP 2021) 全部高可信度审评要素（Q1/Q2/Q3 一致 + 负对照分辨力验证 + 配对 IVPT + Dermal PBPK VBE）。",
-        "scientificCritiqueZh": "把“差点坏事的 1.55× 高黏度批”变废为宝当成验证模型分辨力的黄金负对照，同时通过配对供体设计驯服 38% 皮肤变异，科学性与工程巧思拉满！",
-        "crossFunctionalImpactZh": "仅耗 8 个月与 ~$1.2M 即拿下 FDA 临床 BE 豁免，净省 ~$13M 经费与 22 个月上市先机！"
+        "regulatoryRiskZh": "IVPT 文件为草案，口服 PBBM 草案只提供方法背景。网页的通量点估计界值和真皮 AUC 区间是课堂规则，不能据此判定临床试验豁免。",
+        "scientificCritiqueZh": "配对方差由供体内相关性和配对数决定。同一供体的多个皮片不能当作独立供体。增加样本量可缩窄区间，不能纠正系统偏差。",
+        "crossFunctionalImpactZh": "单独验证模型预测的组织暴露，结合产品特定指南与额外临床或体外证据决定后续研究。"
       }
     ]
   },
@@ -234,29 +234,29 @@
           "a_thermo：制剂基质中的热力学活度（由溶解度饱和度与挥发溶剂蒸干动态决定）",
           "η_Test / η_RLD：Q3 流变学黏度比（黏度显著升高会延缓药物从凝胶基质向皮肤表面的释放扩散速率）"
         ],
-        "interpretationZh": "多隔室局部皮肤 PBPK（如 Simcyp MPML MechDermA 或 GastroPlus TCAT）将制剂挥发变态、角质层脂质扩散、活表皮与真皮层血管清除耦合求解，直接输出无法用血浆测到的靶组织真皮层 AUC 虚拟 BE！"
+        "interpretationZh": "网页用黏度比和溶解度比的经验幂函数近似 Jmax 与真皮 AUC 比，未求解多层皮肤偏微分方程。"
       },
       {
         "title": "配对供体 IVPT / 虚拟 VBE 90% 置信区间判定（含供体间相关缩减方差）",
         "latex": "\\text{SE}_{\\text{paired}} = \\sqrt{(1 - \\rho_{\\text{donor}})\\,\\frac{2\\,\\sigma_{\\ln}^2}{N_{\\text{donors}}}}, \\qquad 90\\%\\,\\text{CI} = \\text{GMR}\\cdot\\exp\\!\\left(\\pm 1.645\\,\\text{SE}_{\\text{paired}}\\right) \\subset [0.80, 1.25]",
         "variablesZh": [
-          "ρ_donor：同一块离体人皮供体并排涂抹 Test 与 RLD 带来的个体内正相关性（常消减 40%–55% 总变异方差！）",
+          "ρ 为同一供体两种处理对数读数的相关系数，此处假设为 0.45。",
           "σ_ln = √ln(1 + CV²)：由离体皮肤渗透率变异决定的对数标准差"
         ],
-        "interpretationZh": "成对供体设计是 IVPT 成功的关键统计杠杆：不配对可能需要 70+ 块珍贵人皮供体，而同供体配对加多复孔仅需 24–30 名供体即可把 90% CI 稳稳锁进 [0.80, 1.25]！"
+        "interpretationZh": "配对方差由供体内相关性和配对数决定。同一供体的多个皮片不能当作独立供体。增加样本量可缩窄区间，不能纠正系统偏差。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "R — 配对供体 IVPT 与局部皮肤 PBPK 虚拟生物等效（VBE）样本量及 90% CI 评估脚本",
-        "purposeZh": "用于 Pre-ANDA / sNDA Type C 沟通前测算配对 IVPT 供体数 N、Q3 黏度安全边界与真皮层 VBE 通过概率。",
-        "code": "# Paired-Donor IVPT & Dermal PBPK Virtual Bioequivalence (VBE) Evaluator (FDA GDUFA 2022)\neval_dermal_vbe <- function(visc_ratio = 1.05, sol_ratio = 1.00, cv_pct = 36,\n                            n_donors = 24, rho_donor = 0.45) {\n  jmax_gmr <- (visc_ratio ^ -0.32) * (sol_ratio ^ 0.85)\n  auc_gmr  <- (visc_ratio ^ -0.26) * (sol_ratio ^ 0.85)\n  sigma_ln <- sqrt(log(1 + (cv_pct / 100)^2))\n  se_pair  <- sqrt((1 - rho_donor) * (2 / n_donors)) * sigma_ln\n  ci_lo    <- auc_gmr * exp(-1.64485 * se_pair)\n  ci_hi    <- auc_gmr * exp( 1.64485 * se_pair)\n  pass     <- (ci_lo >= 0.80) && (ci_hi <= 1.25)\n  data.frame(Visc = visc_ratio, Sol = sol_ratio, N_Donors = n_donors,\n             Jmax_GMR = round(jmax_gmr, 3), AUC_Dermis_GMR = round(auc_gmr, 3),\n             CI90_Lo = round(ci_lo, 3), CI90_Hi = round(ci_hi, 3), VBE_Pass = pass)\n}\n\nprint(rbind(\n  Bad_Q3_N12   = eval_dermal_vbe(1.55, 0.92, 38, 12),\n  Fixed_Q3_N12 = eval_dermal_vbe(1.05, 1.00, 38, 12),\n  Fixed_Q3_N28 = eval_dermal_vbe(1.05, 1.00, 38, 28)\n))"
+        "purposeZh": "与界面使用同一正态近似和两项课堂判据。脚本中的改良情景同时调整黏度与溶解度。",
+        "code": "# Paired-Donor IVPT & Dermal PBPK Virtual Bioequivalence (VBE) Evaluator (FDA GDUFA 2022)\neval_dermal_vbe <- function(visc_ratio = 1.05, sol_ratio = 1.00, cv_pct = 36,\n                            n_donors = 24, rho_donor = 0.45) {\n  jmax_gmr <- (visc_ratio ^ -0.32) * (sol_ratio ^ 0.85)\n  auc_gmr  <- (visc_ratio ^ -0.26) * (sol_ratio ^ 0.85)\n  sigma_ln <- sqrt(log(1 + (cv_pct / 100)^2))\n  se_pair  <- sqrt((1 - rho_donor) * (2 / n_donors)) * sigma_ln\n  ci_lo    <- auc_gmr * exp(-1.6448536269514722 * se_pair)\n  ci_hi    <- auc_gmr * exp( 1.6448536269514722 * se_pair)\n  pass     <- (jmax_gmr >= 0.82) && (jmax_gmr <= 1.22) && (ci_lo >= 0.80) && (ci_hi <= 1.25)\n  data.frame(Visc = visc_ratio, Sol = sol_ratio, N_Donors = n_donors,\n             Jmax_GMR = round(jmax_gmr, 3), AUC_Dermis_GMR = round(auc_gmr, 3),\n             CI90_Lo = round(ci_lo, 3), CI90_Hi = round(ci_hi, 3), VBE_Pass = pass)\n}\n\nprint(rbind(\n  Bad_Q3_N12   = eval_dermal_vbe(1.55, 0.92, 38, 12),\n  Fixed_Q3_N12 = eval_dermal_vbe(1.05, 1.00, 38, 12),\n  Fixed_Q3_N28 = eval_dermal_vbe(1.05, 1.00, 38, 28)\n))"
       }
     ],
     "simulatorPreset": {
       "labelZh": "DERM-640 外用 1% 凝胶 Q3 黏度漂移 1.55× 触发 IVPT-VBE 失败",
-      "targetHintZh": "将黏度比从 1.55× 校准回 1.05× 并扩增配对皮肤供体至 N=28，观察真皮 AUC 90% CI 达标。",
+      "targetHintZh": "分别调整黏度、溶解度与供体数，检查 Jmax 点估计和 AUC 区间是否同时满足课堂判据。",
       "params": {
         "visc": 1.55,
         "sol": 0.92,
@@ -267,25 +267,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "局部起效复杂制剂（外用凝胶/乳膏、吸入粉雾剂、眼科滴眼液）正步入 FDA GDUFA 驱动的“机制局部 PBBM + 体外透皮/沉积 + 虚拟 BE（VBE）”新时代。通过先回调 Q3 黏度、妙用原高黏度批作负对照验证模型分辨力，再以配对供体 IVPT + 多层皮肤 PBPK 证明真皮层 VBE 严守 [0.80, 1.25]，仅耗 ~$1.2M 即可稳健豁免耗时 30 个月、斥资 $14M 的低灵敏度临床终点试验。",
+    "executiveSummaryZh": "区分离体实验的峰值通量与累计渗透量、模型预测的真皮暴露以及产品的等效性要求。保留差异批检验方法分辨力。配对方差由供体内相关性和配对数决定。同一供体的多个皮片不能当作独立供体。增加样本量可缩窄区间，不能纠正系统偏差。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "1. Q1/Q2/Q3 微观结构对齐与负对照分辨力建库",
-        "detailZh": "6 周内将商业批流变黏度从 1.55× 回调至 1.05×（匹配 RLD），并保留 1.55× 批作为有意偏移负对照，证实 IVRT、IVPT 与 Dermal PBPK 均能精准分辨非等效制剂。",
+        "stepTitle": "1. 确定方法分辨力",
+        "detailZh": "对照参比和差异批，考察挥发、析晶、黏度与溶解度变化。",
         "deliverable": "Q1/Q2/Q3 Characterization & Discriminatory Method Report"
       },
       {
-        "stepTitle": "2. 执行配对供体离体人皮 IVPT（N=24–30，多复孔平衡）",
-        "detailZh": "严格按 FDA 2022 IVPT 指南实施屏障完整性（TEWL/电阻）质控、有限剂量涂布与 48 小时连续接收液采样，获得配对 J_max 与 AMT 90% CI。",
+        "stepTitle": "2. 估计供体间变异",
+        "detailZh": "先用先导数据估计供体配对差值的变异及相关性，预设剔除规则和分析方法。",
         "deliverable": "Pivotal Paired-Donor IVPT Study Report"
       },
       {
-        "stepTitle": "3. 多层皮肤 PBPK 验证 + 真皮/滑液虚拟 BE（VBE）递交 FDA",
-        "detailZh": "以 IVPT 数据验证 MechDermA/TCAT 局部皮肤 PBPK，叠加人体全身微量血浆确认后运行虚拟真皮层 AUC VBE，经 FDA Type C / Pre-ANDA 会议确认豁免临床终点 BE。",
+        "stepTitle": "3. 验证局部外推",
+        "detailZh": "单独验证模型预测的组织暴露，结合产品特定指南与额外临床或体外证据决定后续研究。",
         "deliverable": "FDA GDUFA Dermal PBPK-VBE Biowaiver Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "自 2019 年 FDA 批准史上首例以 Dermal PBPK VBE 替代临床终点试验的双氯芬酸 1% 凝胶（Tsakalozou et al., CPT:PSP 2021）以来，FDA 仿制药办公室（OGD）与新药生物药剂学处（ONDP）已将“Q3 + IVRT + IVPT + 局部 PBPK-VBE”确立为复杂外用与吸入制剂的旗舰示范路径；但前提极为刚性——模型必须经负对照证明对 Q3 物理结构变化敏感，且必须经 Pre-ANDA / Type C 会议前置对齐审评标准。",
+    "fdaNegotiationDynamicsZh": "IVPT 文件为草案，口服 PBBM 草案只提供方法背景。网页的通量点估计界值和真皮 AUC 区间是课堂规则，不能据此判定临床试验豁免。",
     "relatedPrecedentIds": [
       "P46-DICLOFENAC-DERMAL-PBPK"
     ],
@@ -299,31 +299,31 @@
     "talkingPoints": [
       {
         "group": "CMC / Biopharmaceutics",
-        "objectiveZh": "说服 CMC 花 6 周微调黏度并把“旧失败批”变成过审神助攻",
-        "whatToSayEn": "Our Dermal PBPK shows 1.55× viscosity + 0.92× solubility drags dermis AUC GMR down to ~0.81 — guaranteed VBE failure. Spending 6 weeks dialing viscosity back to ~1.05× fixes our commercial batch AND turns the existing 1.55× lot into the exact discriminatory negative control FDA OGD loves to see for IVPT/PBPK validation!",
-        "whyItWorksZh": "6 周微调省掉 $14M 临床试验，还把现有偏离批变成“FDA 最爱的分辨力负对照”，CMC 立马全力执行。",
-        "pitfallToAvoidZh": "切忌带着明显偏离的 Q3 批次硬闯 IVPT，白白烧掉几十万美元离体皮肤试验。"
+        "objectiveZh": "确定方法分辨力",
+        "whatToSayEn": "Challenge the method with a deliberately different batch.",
+        "whyItWorksZh": "对照参比和差异批，考察挥发、析晶、黏度与溶解度变化。",
+        "pitfallToAvoidZh": "IVPT 文件为草案，口服 PBBM 草案只提供方法背景。网页的通量点估计界值和真皮 AUC 区间是课堂规则，不能据此判定临床试验豁免。"
       },
       {
         "group": "Biostatistics",
-        "objectiveZh": "统一配对供体样本量（N=24–30）与高变异 SABE 兜底预案",
-        "whatToSayEn": "With 38% skin donor CV, N = 12 donors is severely underpowered. By using matched within-donor pairing (cutting variance by ~45%) across N = 28 donors with 4 replicate cells per donor, we achieve >90% power for [0.80, 1.25] — and we'll pre-specify FDA's 2022 IVPT reference-scaled (SABE) criterion in case RLD within-donor variability exceeds threshold.",
-        "whyItWorksZh": "把配对降方差、多复孔均化与 SABE 备选全写入 SAP，统计把握度铁板钉钉。",
-        "pitfallToAvoidZh": "切忌不测供体皮肤完整性（TEWL）或把不同解剖部位皮肤混装，否则变异爆表至 >60%。"
+        "objectiveZh": "估计供体间变异",
+        "whatToSayEn": "Count independent donor pairs and estimate within-donor correlation.",
+        "whyItWorksZh": "先用先导数据估计供体配对差值的变异及相关性，预设剔除规则和分析方法。",
+        "pitfallToAvoidZh": "配对方差由供体内相关性和配对数决定。同一供体的多个皮片不能当作独立供体。增加样本量可缩窄区间，不能纠正系统偏差。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "对标双氯芬酸凝胶先例在 Type C / Pre-ANDA 会议锁定临床 BE 豁免路径",
-        "whatToSayEn": "Building directly on FDA OGD's landmark diclofenac topical gel Dermal PBPK approval (Tsakalozou 2021) and the 2022 IVPT Guidance, we present a four-pillar bioequivalence totality package — Q1/Q2/Q3 sameness, discriminatory IVRT, powered paired-donor IVPT, and verified multi-layer Dermal PBPK VBE — requesting waiver of the insensitive 800-patient clinical endpoint trial.",
-        "whyItWorksZh": "直接援引 FDA 自身审评官发表的里程碑论文与官方指南，沟通顺畅度直线拉满。",
-        "pitfallToAvoidZh": "切忌跳过 Pre-ANDA / Type C 提前沟通直接裸交 VBE 豁免申请。"
+        "objectiveZh": "验证局部外推",
+        "whatToSayEn": "Show whether the tissue model predicts independent observations before requesting a waiver.",
+        "whyItWorksZh": "单独验证模型预测的组织暴露，结合产品特定指南与额外临床或体外证据决定后续研究。",
+        "pitfallToAvoidZh": "区分离体实验的峰值通量与累计渗透量、模型预测的真皮暴露以及产品的等效性要求。保留差异批检验方法分辨力。"
       }
     ],
     "workplaceTemplate": {
       "title": "FDA Pre-ANDA / Type C Briefing — Locally Acting Dermal PBPK & Paired IVPT VBE Strategy",
       "templateType": "FDA Biopharmaceutics / GDUFA Briefing",
-      "contentEn": "EXECUTIVE BIOPHARMACEUTICS PROPOSAL: DERM-640 LOCALLY ACTING VBE BIOWAIVER\n\n1. REGULATORY RATIONALE (TSAKALOZOU 2021 / FDA 2022 IVPT GUIDANCE):\n   - Systemic plasma concentrations (<0.5 ng/mL) are uninformative for local dermal/synovial efficacy, while clinical-endpoint BE trials require N ≈ 800 with poor assay sensitivity.\n   - We propose an integrated Q1/Q2/Q3 + IVRT + Paired-Donor IVPT + Verified Dermal PBPK VBE totality-of-evidence approach.\n\n2. DISCRIMINATORY VALIDATION & POWERED VBE SPECIFICATION:\n   - Formulation Alignment: Target batch matched within Q3 Safe Space (viscosity 1.05× RLD, solubility 1.00×); prior 1.55× high-viscosity variant retained as negative control proving IVPT/PBPK sensitivity.\n   - Pivotal IVPT & Dermal PBPK: N = 28 paired human skin donors (4 replicates/product/donor) confirming J_max, AMT, and predicted Dermis AUC 90% CIs strictly within [0.80, 1.25].",
-      "usageNotesZh": "可直接用于皮肤外用、经皮贴剂或复杂局部起效制剂向 FDA OGD/ONDP 申请免除临床终点 BE 试验的 Type C / Pre-ANDA 沟通简报。"
+      "contentEn": "Subject: Challenge the method with a deliberately different batch\n\nChallenge the method with a deliberately different batch.\n\nCount independent donor pairs and estimate within-donor correlation.\n\nShow whether the tissue model predicts independent observations before requesting a waiver.\n\nPlease document which results are assumed, which are estimated and which require independent data.",
+      "usageNotesZh": "IVPT 文件为草案，口服 PBBM 草案只提供方法背景。网页的通量点估计界值和真皮 AUC 区间是课堂规则，不能据此判定临床试验豁免。"
     }
   },
   "programDossier": {
@@ -576,11 +576,11 @@
     "studyDesignBlueprint": {
       "studyTitle": "DERM-640-VBE-201: Q3 Alignment, Negative-Control Discriminatory Validation, Paired IVPT & Dermal PBPK VBE Package",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "复刻 FDA 双氯芬酸 1% 凝胶 GDUFA 范式，通过四位一体局部生物等效证据链稳健豁免 800 例临床终点 BE 试验。",
+      "objectiveZh": "区分离体实验的峰值通量与累计渗透量、模型预测的真皮暴露以及产品的等效性要求。保留差异批检验方法分辨力。",
       "designSummaryZh": "三步闭环：① CMC 6 周微调 Q3 黏度至 1.05×（留存 1.55× 为负对照）+ 测定 32°C 挥发变态动力学；② 6 供体 Pilot IVPT 验证漏槽与负对照分辨力；③ N=28 配对供体 Pivotal IVPT（4 复孔/供体/制剂，48h 采样）+ 多层 Dermal PBPK 真皮层 VBE。",
       "cohortsAndSampleSizeZh": "Pilot n=6 供体 + Pivotal N=28 配对离体人皮供体（在 38% 供体 CV 下配对把握度 >90%）。",
       "pkSamplingAndBioanalysisZh": "48 小时 12 点连续接收液采样（经验证超灵敏 LC-MS/MS）+ 全复孔给药前 TEWL 皮肤屏障完整性强校验。",
-      "goNoGoCriteriaZh": "Test/RLD 配对 IVPT J_max、AMT 及 Dermal PBPK 真皮层 AUC 90% CI 全部严守 [0.80, 1.25]，且 1.55× 负对照批被模型与实验清晰检出非等效。",
+      "goNoGoCriteriaZh": "单独验证模型预测的组织暴露，结合产品特定指南与额外临床或体外证据决定后续研究。",
       "timelineAndCostImpactZh": "总耗时 8 个月、总预算 ~$1.2M，较传统 800 例临床终点 BE 试验净省 ~$12.8M 与 22 个月上市先机！"
     }
   },
@@ -609,7 +609,7 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER OGD",
       "year": 2022,
-      "identifier": "FDA-2022-D-1929",
+      "identifier": "FDA-2022-D-1862",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/in-vitro-permeation-test-studies-topical-drug-products-submitted-andas"
     }
   ],

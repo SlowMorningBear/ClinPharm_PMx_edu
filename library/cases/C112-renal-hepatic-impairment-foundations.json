@@ -29,11 +29,11 @@
     "Unbound AUCu Scaling"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的心血管代谢小分子药物 CARD-112 及其肾损/肝损专项研究定标场景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 2024 肾功能不全药代动力学终稿指南、FDA 肝功能不全指导原则、KDIGO 肾脏病药物给药临床共识（Matzke et al., Kidney Int 2011, PMID 21918498）与 CKD-EPI 2021 无种族肾小球滤过率方程（Inker et al., NEJM 2021, PMID 34554658）均为已验证真实监管与学术事实。",
+  "scenarioDisclaimerZh": "本案例中的心血管代谢小分子药物 CARD-112 及其肾损/肝损专项研究定标场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "厘清 Cockcroft-Gault 肌酐清除率（CLcr，单位 mL/min）与 CKD-EPI 2021 无种族公式估算肾小球滤过率（eGFR，单位 mL/min/1.73m²）的本质差异，并掌握 FDA 2024 肾损终稿指南对「BSA 去标准化（绝对 mL/min）」与现代 eGFR 优先分层的最新定标规则。",
     "熟练运用肾排占比 fe（Fraction Excreted Unchanged in Urine）与 Rowland-Tozer / Giusti-Hayton 基础方程推算不同肾功能分层下的清除率衰减因子 Q 与匹配目标暴露的精准减量系数，破除「eGFR 减半 = 剂量减半」的直觉谬误。",
-    "掌握肝功能不全 Child-Pugh A/B/C 五项评分体系（胆红素、白蛋白、INR、腹水、肝性脑病）及高蛋白结合药物（fu < 0.10）在低白蛋白肝损患者中必须基于游离暴露 AUCu 而非总暴露 AUC_total 进行定标的基本铁律。"
+    "理解 Child-Pugh 评分。结合肝提取率、结合程度与样本时点解释总暴露及游离暴露，核对 FDA 2026 年草案中关于测量和豁免理由的讨论。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -282,7 +282,7 @@
           "\\text{AUC}_{u,\\text{imp}} / \\text{AUC}_{u,\\text{norm}}：真正驱动药理效应与靶器官毒性的游离药物暴露比",
           "D_{\\text{adj}}：以匹配健康人稳态游离暴露为目标的校正给药剂量（如 Child-Pugh B 下 100 mg / 2.16 ≈ 46 mg -> 取实用片剂 50 mg QD）"
         ],
-        "interpretationZh": "对于低肝提取率、高蛋白结合药物，总浓度表观变化受「内在清除率 CLint 下降（推高总 AUC）」与「fu 升高（拉低总 AUC）」的双向对冲影响，因此总 AUC 常表现出假性平稳，唯独游离 AUCu 直接反比于真实受损的 CLint！"
+        "interpretationZh": "若各组 fu 在采样期间近似恒定，游离 AUC 比可由总 AUC 比乘以 fu 比估算。Child-Pugh B 为 1.35×0.08/0.05=2.16。该药尚有主要肾排泄途径，不能将游离暴露变化完全归因于肝内在清除率。"
       }
     ],
     "codeSnippets": [
@@ -295,7 +295,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理团队以简洁透彻的定量推演迅速统一了跨部门认知：肾损研究采用 CKD-EPI 2021 无种族方程并经个体 BSA 去标准化（绝对 mL/min）作为主分层与回归自变量（同步留存 Cockcroft-Gault 对照表），基于 fe = 0.62 精确划定轻中度肾损（eGFR ≥ 30 mL/min）维持 100 mg QD、重度肾损（15–29 mL/min）减半至 50 mg QD；肝损研究以实测个体游离暴露 AUCu 为唯一金标准，及时纠偏 Child-Pugh B「总暴露 1.35× 但游离暴露高达 2.16×」的隐藏超标风险，锁定中度肝损减量至 50 mg QD、重度肝损（Child-Pugh C）避免使用，全线仅需 100 mg 与 50 mg 两种片剂规格即完美通过 FDA 审评！",
+    "executiveSummaryZh": "将标准化 eGFR 乘以个体体表面积再除以 1.73 m²，保留与 Cockcroft-Gault 的对照。若肾清除随残余功能成比例、其他清除和 fu 不变，残余 50% 和 20% 时预计 AUC 比约 1.45 和 1.98。Child-Pugh B 的游离 AUC 比为 2.16。减半剂量后的预测仅在线性条件下成立，须结合各组实测暴露验证。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：锁定肾损研究入组标尺与分级设计（Full vs Reduced Study）",
@@ -313,7 +313,7 @@
         "deliverable": "USPI Sections 2, 8.6, 8.7 & 12.3 Quantitative Dosing Justification Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理审评员在 2024 年肾损终稿发布后，重点核查三大基础问题：① 是否去除了旧版种族系数并采用现代 eGFR（及对极端体型患者进行 BSA 去标准化）；② 当蛋白结合率 ≥80% 时，是否以游离暴露 AUCu 而非总暴露论证肝损/重度肾损减量；③ 推荐剂量在对应人群中的模拟稳态 AUCu 是否落入关键 Phase 3 证实安全有效的暴露区间内。本案将上述三点逐一前置闭环，审评沟通零障碍。",
+    "fdaNegotiationDynamicsZh": "肾损部分参考 FDA 2024 年终稿。肝损方面，FDA 已撤回 2003 年指南，2026 年 9 月文本仍是草案，不能当作已实施的终稿。报告总量和游离暴露、结合率测量条件与各组样本量，并结合疗效、安全窗及不确定性论证调量。",
     "relatedPrecedentIds": [
       "P19-CEFIDEROCOL-FETROJA",
       "P27-ABEMACICLIB-OCT2"
@@ -351,7 +351,7 @@
     "workplaceTemplate": {
       "title": "CARD-112 Organ Impairment Quantitative Dosing & USPI Section 8.6/8.7 Justification Memo",
       "templateType": "Internal Protocol & Pre-NDA Dosing Justification Brief",
-      "contentEn": "EXECUTIVE SUMMARY — CARD-112 RENAL & HEPATIC IMPAIRMENT DOSING FRAMEWORK\n\n1. Renal Metric & Design (FDA 2024 Final Guidance): Full multi-group renal PK study (Normal, Mild, Moderate, Severe; N=8/group) stratified using race-free CKD-EPI 2021 eGFR de-indexed to individual BSA (mL/min), with Cockcroft-Gault CrCl sensitivity analysis archived.\n2. Renal Fraction (fe = 0.62) Scaling: Due to 38% non-renal clearance buffering, Moderate renal impairment (eGFR 30-59 mL/min) yields ~1.45x AUCu (within 2.0x safety ceiling -> 100 mg QD retained). Severe renal impairment (15-29 mL/min) yields ~1.98x AUCu -> Dose reduced to 50 mg QD (simulated AUCu ~0.99x normal).\n3. Hepatic Impairment & Unbound Exposure (Child-Pugh A/B/C): Because CARD-112 is 95% bound to albumin (fu = 0.05), all dosing calls are governed by individual measured AUCu. In Child-Pugh B, fu rose to 0.08, driving a 2.16x AUCu increase despite a 1.35x total AUC rise -> Dose reduced to 50 mg QD (simulated AUCu 1.08x normal). Child-Pugh C: Avoid use pending dedicated evaluation.",
+      "contentEn": "EXECUTIVE SUMMARY — CARD-112 RENAL & HEPATIC IMPAIRMENT DOSING FRAMEWORK\n\n1. Renal Metric & Design (FDA 2024 Final Guidance): Full multi-group renal PK study (Normal, Mild, Moderate, Severe; N=8/group) stratified using race-free CKD-EPI 2021 eGFR de-indexed to individual BSA (mL/min), with Cockcroft-Gault CrCl sensitivity analysis archived.\n2. Renal Fraction (fe = 0.62) Scaling: Assuming constant fu and non-renal clearance, a representative 50% residual renal function yields ~1.45x AUCu (within 2.0x safety ceiling -> 100 mg QD retained). A representative 20% residual renal function yields ~1.98x AUCu -> Dose reduced to 50 mg QD (simulated AUCu ~0.99x normal).\n3. Hepatic Impairment & Unbound Exposure (Child-Pugh A/B/C): Because CARD-112 is 95% bound to albumin (fu = 0.05), all dosing calls are governed by individual measured AUCu. In Child-Pugh B, fu rose to 0.08, driving a 2.16x AUCu increase despite a 1.35x total AUC rise -> Dose reduced to 50 mg QD (simulated AUCu 1.08x normal). Child-Pugh C: Avoid use pending dedicated evaluation.",
       "usageNotesZh": "用于 Phase 1 肾损/肝损专项研究方案定稿会及 Pre-NDA 临床药理标签对齐会，可直接粘贴为 briefing document 核心章节。"
     }
   },
@@ -646,8 +646,8 @@
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
       "year": 2026,
-      "identifier": "FDA Hepatic Guidance",
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents"
+      "identifier": "Docket FDA-2026-D-8693 (91 FR 56449)",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-patients-impaired-hepatic-function-study-design-data-analysis-and-impact-dosing-and"
     }
   ],
   "verificationStatus": "VERIFIED",

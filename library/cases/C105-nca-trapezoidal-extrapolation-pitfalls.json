@@ -28,11 +28,11 @@
     "Track 0 Foundation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 NCA-105 及其 FIH SAD 非房室分析排错情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 2022 生物利用度指南（BA Studies Submitted in NDAs or INDs）、ICH M10（2022）生物分析验证指南、Gabrielsson & Weiner 非房室分析方法论（2012, PMID 23007438）及 Shen 等 FIH 试验设计共识（2019, PMID 30048046）均为已验证真实监管指南与同行评审文献。",
+  "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 NCA-105 及其 FIH SAD 非房室分析排错情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "透彻理解纯线性梯形法与「上升线性-下降对数（Linear-Up / Log-Down）」梯形法的数学差异，能够定量解释为何纯线性梯形在稀疏消除相会系统性高估 AUC（可达 8%–15%）。",
-    "掌握 FDA 生物利用度与 NCA 实操铁律：%AUC_extrap 应严格控制在 ≤20% 以内，采血窗口必须覆盖至少 3–5 个表观终末半衰期，否则 AUC_0-inf 与 CL/F 将因尾部外推失真而不可靠。",
-    "学会规范审校终末消除速率常数 λz 的回归选点规则（避开吸收/分布相、至少 3 个终末点、调整后 R² ≥ 0.80 且 span ratio ≥ 2），并在 FIH 早期队列迅速纠偏采样时间表。"
+    "区分 BA 研究的采样建议与本案质控规则。对可可靠估计 AUC∞ 的个体，观测面积占比 80% 对应外推比例 20%。结合目的、终末相覆盖和估计精度解释结果。",
+    "按项目预设标准筛查 λz（本例至少 3 个可定量终末点、调整后 R² ≥0.80、跨度至少 1.5 个估计半衰期），核查图形、选点敏感性和实际时间。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 2:15 PM EST • FIH SAD Cohort 2 SRC Prep",
     "urgencyTag": "NCA Method Audit",
     "bodyEn": "Hi ClinPharm,\n\nWe need to lock the SAD Cohort 1 (10 mg) and Cohort 2 (20 mg) NCA tables tonight ahead of tomorrow's Safety Review Committee (SRC) meeting to approve escalating to 40 mg and finalizing the MAD QD dosing interval.\n\nOur CRO ran default software settings (Linear Trapezoidal Rule, automated 3-point lambda_z starting from 6 hr) on the 0–48 hr sampling schedule:\n- Reported t1/2 = 19.2 hr (Wait: our preclinical allometry predicted ~34–38 hr!)\n- Reported AUC_0-48 = 1,420 ng*hr/mL, AUC_0-inf = 2,150 ng*hr/mL -> %AUC_extrap = 34.0%!\n- Individual subject plots on semi-log scale show concentration is still curving downward between 6 hr and 12 hr (distribution phase), and the 48 hr concentration is still 38% of Cmax (well above LLOQ = 0.5 ng/mL).\n- Clinical Operations asks: 'Can we just accept these NCA numbers for SRC and keep the 48 hr clinic stay for Cohort 3–6 so we don't pay for outpatient Day 4–7 blood draws?'\n\nPlease advise immediately before we distribute the SRC deck!",
-    "walkthroughZh": "心血管代谢小分子 NCA-105 完成了 FIH SAD 前两个队列（10 mg 与 20 mg），明早就要开安全审评会（SRC）决定是否爬坡至 40 mg 并敲定 MAD 给药间隔。但 CRO 交来的默认 NCA 报告暗藏三重经典新人地雷：① 采样在 48 小时就匆忙截止，此时血药浓度仍高达峰浓的 38%，导致外推面积占比 %AUC_extrap 飙至 34%（远超 20% 监管红线）；② 软件默认用了「纯线性梯形法」，在指数衰减且间隔拉宽的 12–48 h 区间把凹曲线连成直线，人为高估 AUC_0-48 约 10%–12%；③ 自动选点算法把仍处于分布相的 6 h 与 12 h 混进了终末 λz 回归，硬生生把真实 ~36 h 的终末半衰期错算成 19.2 h！如果直接放行这份报告，MAD 稳态蓄积比将被严重低估！",
+    "walkthroughZh": "心血管代谢小分子 NCA-105 完成了 FIH SAD 前两个队列（10 mg 与 20 mg），明早就要开安全审评会（SRC）决定是否爬坡至 40 mg 并敲定 MAD 给药间隔。但 CRO 交来的默认 NCA 报告暗藏三重经典新人地雷：① 采样在 48 小时就匆忙截止，此时血药浓度仍高达峰浓的 38%，导致外推面积占比 %AUC_extrap 飙至 34%（超过本案 20% 复核线）；② 软件默认用了「纯线性梯形法」，在指数衰减且间隔拉宽的 12–48 h 区间把凹曲线连成直线，人为高估 AUC_0-48 约 10%–12%；③ 自动选点算法把仍处于分布相的 6 h 与 12 h 混进了终末 λz 回归，硬生生把真实 ~36 h 的终末半衰期错算成 19.2 h！如果直接放行这份报告，MAD 稳态蓄积比将被严重低估！",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -66,7 +66,7 @@
       },
       {
         "label": "Regulatory Benchmark",
-        "value": "FDA BA Guidance (2022): %AUC_extrap ≤ 20% & Sampling ≥ 3× Terminal t1/2"
+        "value": "Case QC targets informed by FDA BA guidance (2022): review extrapolation above 20% and plan extended sampling over 3–5 estimated terminal half-lives"
       }
     ]
   },
@@ -87,7 +87,7 @@
         "quoteEn": "If we switch from linear trapezoidal to linear-up/log-down and manually exclude the 6-hour point from lambda_z, won't reviewers accuse us of cherry-picking PK parameters?",
         "subtextZh": "统计师担心临时更改算法或手动删点违背统计分析计划（SAP）预先设定原则。",
         "validConcernZh": "任何 NCA 计算规则与 λz 选点标准确实必须有透明、客观、可复现的 SOP 依据，严禁事后随意挑点。",
-        "blindSpotZh": "把「遵守行业金标准规则（上升线性-下降对数 + 剔除分布相点 + 标记 %AUC_extrap > 20% 不可靠）」误等同于主观挑点；在 FIH 早期修订 PK-SAP 完全合规且被监管鼓励。"
+        "blindSpotZh": "把「预先规定积分和终末选点规则，并复核外推比例 >20% 的资料」误等同于主观挑点；在 FIH 早期修订 PK-SAP 完全合规且被监管鼓励。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -241,7 +241,7 @@
           "\\text{AUC}_{i,i+1}^{\\text{log}}：对数梯形面积，严格契合单指数消除曲线 C(t)=C_i e^{-k(t-t_i)} 的精确积分，消除稀疏下降段的正偏倚",
           "C_i, C_{i+1}：相邻采样时刻 t_i 与 t_{i+1} 的实测血药浓度（当 C_{i+1}=0 或 BLQ 时须回退线性法或截断至 t_{\\text{last}}）"
         ],
-        "interpretationZh": "由于指数衰减曲线严格向下凹，相邻两点连成的直线永远位于真实曲线上方，因此纯线性梯形法在消除相必然系统性高估 AUC；采用 Linear-Up / Log-Down 可在不引入模型假设的前提下把数值误差压到最小。"
+        "interpretationZh": "单指数衰减曲线为凸函数，端点连线位于曲线上方，线性梯形会高估此段面积。正浓度且区间内对数线性时，对数梯形是精确积分。多相变化、噪声和 BLQ 仍需另行评估。"
       },
       {
         "title": "终末外推面积占比（%AUC_extrap）与稳态蓄积比（R_ac）质控公式",
@@ -249,9 +249,9 @@
         "variablesZh": [
           "C_{\\text{last}}：最后一个高于定量下限（LLOQ）时刻 t_{\\text{last}} 的实测浓度（或对数回归预测值 \\hat{C}_{\\text{last}}）",
           "\\lambda_z：终末对数-线性相至少 3 个时间点回归得到的消除速率常数（t_{1/2} = \\ln 2 / \\lambda_z）",
-          "\\%\\text{AUC}_{\\text{extrap}}：FDA/行业普遍质控红线为 ≤20%；当超过 20% 时，AUC_{0-\\infty}、CL/F 与 Vz/F 均须标记不可靠"
+          "\\%\\text{AUC}_{\\text{extrap}}：估算总面积中依赖终末外推的比例。本案将 20% 作为复核线，结合 λz 拟合和用途决定报告哪些指标。"
         ],
-        "interpretationZh": "若 t_last 仅覆盖 1.3 个半衰期（如 48 h / 36 h），理论残留浓度仍占 40%，%AUC_extrap 必然突破 30%–40%；只有采血跨度覆盖至少 3–5 个半衰期，才能将外推误差牢牢锁在 20% 以下。"
+        "interpretationZh": "仅在从零时起单指数下降的例子中，48 h 后的面积占比与残留浓度比例相同，半衰期 36 h 时约为 40%。口服吸收或多相分布时须用实际 AUC 和终末斜率计算。采样覆盖 3–5 个半衰期是规划参考，不能保证外推可靠。蓄积公式也限于相应的线性单指数近似。"
       }
     ],
     "codeSnippets": [
@@ -268,7 +268,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：统一更新 PK-SAP 中的 NCA 计算与 λz 选点 SOP",
-        "detailZh": "书面规定全项目统一使用 Linear-Up / Log-Down 梯形积分；终末 λz 回归必须排除 Cmax 及明显分布弯曲段，至少纳入 3 个时间点且调整后 R² ≥ 0.80、时间跨度 ≥ 1.5–2× t1/2；凡 %AUC_extrap > 20% 的个体一律标记并不纳入 AUC_0-inf、CL/F、Vz/F 汇总统计。",
+        "detailZh": "在分析计划中预设积分及终末相选择。用峰后至少 3 个可定量点、调整后 R² ≥0.80 和跨度 ≥1.5 个估计半衰期初筛，并查看分布相曲率。外推比例 >20% 时追查原因，保留观测期 AUC 与 Cmax，注明外推结果能否解释并做敏感性分析。",
         "deliverable": "Standardized PK Statistical Analysis Plan (PK-SAP) & NCA QC Checklist"
       },
       {
@@ -305,7 +305,7 @@
       {
         "group": "Biostatistics",
         "objectiveZh": "将 Linear-Up/Log-Down 与客观 λz 质控规则固化进 PK-SAP，打消统计师对事后调参的顾虑",
-        "whatToSayEn": "Switching from pure linear to linear-up/log-down trapezoidal integration and applying pre-specified terminal lambda_z acceptance criteria (excluding distribution curvature, >=3 points, Adj R2 >= 0.80, and flagging %AUC_extrap > 20%) is standard FDA-aligned NCA governance, not cherry-picking. Let's document these objective rules in PK-SAP v1.1 before locking Cohort 3.",
+        "whatToSayEn": "Document the proposed integration method, terminal-point selection and review thresholds in the analysis plan before Cohort 3. Compare both methods on existing data and report sensitivity to the terminal fit.",
         "whyItWorksZh": "把方法纠偏锚定在「预先写明、全员统一、可复现的自动化判定规则」上，完全契合生物统计团队的合规底线。",
         "pitfallToAvoidZh": "绝不可对不同受试者随意套用不同积分方法或无理由手动剔除异常点，每条排除项必须留存电子审计追踪。"
       },
@@ -320,7 +320,7 @@
     "workplaceTemplate": {
       "title": "Standardized Noncompartmental Analysis (NCA) Quality Control & Protocol Sampling Memo",
       "templateType": "PK-SAP & SRC Technical Addendum",
-      "contentEn": "MEMORANDUM — NCA METHODOLOGY & SAMPLING WINDOW REMEDIATION (NCA-105-101)\n\n1. Trapezoidal Integration Standard:\n   - All plasma concentration-time profiles shall be integrated using the Linear-Up / Log-Down trapezoidal method to prevent positive bias across concave mono-/bi-exponential decline phases.\n\n2. Terminal Elimination Rate Constant (lambda_z) & Extrapolation QC Rules:\n   - Minimum 3 quantifiable concentrations post-Cmax within the log-linear terminal phase (visually verified on semi-log plots to exclude distribution curvature).\n   - Acceptance criteria: Adjusted R2 >= 0.80, terminal span >= 1.5x estimated t1/2, and %AUC_extrap <= 20%.\n   - Any profile with %AUC_extrap > 20% (including Cohort 1-2 truncated at 48 hr) shall flag AUC_0-inf, CL/F, Vz/F, and t1/2 as 'Not Reliably Estimable (NRE)'; Cohort 1-2 SRC escalation will rely on truncated AUC_0-48 and Cmax.\n\n3. Cohort 3-6 Adaptive Sampling Extension:\n   - Retain 48-hour inpatient confinement; add outpatient PK draws at 72, 120, and 168 hr (~4.5x true t1/2) to drive %AUC_extrap < 10% and support accurate MAD accumulation forecasting.",
+      "contentEn": "MEMORANDUM — NCA METHODOLOGY & SAMPLING WINDOW REMEDIATION (NCA-105-101)\n\n1. Trapezoidal Integration Standard:\n   - All plasma concentration-time profiles shall be integrated using the Linear-Up / Log-Down trapezoidal method to improve integration over positive, approximately log-linear declines.\n\n2. Terminal Elimination Rate Constant (lambda_z) & Extrapolation QC Rules:\n   - Minimum 3 quantifiable concentrations post-Cmax within the log-linear terminal phase (visually verified on semi-log plots to exclude distribution curvature).\n   - Project screening criteria: Adjusted R2 >= 0.80, terminal span >= 1.5x estimated t1/2, and %AUC_extrap <= 20%.\n   - Any profile with %AUC_extrap > 20% (including Cohort 1-2 truncated at 48 hr) will undergo review of terminal fit, extrapolated parameters and their uncertainty; Cohort 1-2 SRC escalation will rely on truncated AUC_0-48 and Cmax.\n\n3. Cohort 3-6 Adaptive Sampling Extension:\n   - Retain 48-hour inpatient confinement; add outpatient PK draws at 72, 120, and 168 hr (~4.5x true t1/2) to drive %AUC_extrap < 10% and support accurate MAD accumulation forecasting.",
       "usageNotesZh": "适用于所有 FIH SAD/MAD、BE 与 DDI 研究的 PK-SAP 审校与 CRO NCA 质控签核清单。"
     }
   },
@@ -475,7 +475,7 @@
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于 Phase 1 临床研究中给药前检出非零浓度（Carryover / Predose > 5% Cmax）的 FDA 标准处置规范（参考 FDA 2022 BA 指南）。",
+        "provenanceBasisZh": "本案参考交叉 BA 研究携带效应的处理思路，在分析计划中采用给药前浓度相对当期 Cmax 的 5% 筛查值。实际处置取决于研究设计和适用指南。",
         "titleZh": "交叉队列洗脱期仅设 5 天，第二周期 2 名受试者给药前血药浓度超过 Cmax 的 8%",
         "titleEn": "Insufficient 5-Day Washout Causes Predose Carryover > 5% of Cmax in Crossover Period 2",
         "triggerContextZh": "为顺带评估食物效应，临床在 Cohort 4 安排了空腹/随餐两周期交叉设计，却沿用了旧半衰期（19 h）设定的 5 天洗脱期。结果第二周期给药前（0 h），2 名慢消除受试者的残留浓度高达第二周期 Cmax 的 8.5%，团队困惑是否可以直接扣除基线继续纳入统计。",
@@ -487,12 +487,12 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "在 36 h 真实半衰期下，两周期交叉研究的最短合规洗脱期需要几天？已出现 >5% Cmax 残留时应按 FDA 何种规则处置？",
+          "questionAnsweredZh": "在 36 h 真实半衰期下，两周期交叉研究的最短合规洗脱期需要几天？已出现 >5% Cmax 残留时适用哪项预设规则？",
           "clinicalBurdenSavedZh": "提前按 ≥5×t1/2（≥8–10 天）锁死交叉洗脱期，避免整个食物效应或 rBA 交叉队列因携带效应作废。",
           "residualRiskZh": "须通过灵敏度分析对比排除前与排除后的几何均值比（GMR）与 90% CI 一致性。"
         },
         "miniDecision": {
-          "promptZh": "面对第二周期给药前残留浓度达 Cmax 的 8.5%（超过 FDA 5% 红线），应如何按规范处置并修正后续交叉洗脱期？",
+          "promptZh": "面对第二周期给药前残留浓度达 Cmax 的 8.5%（超过本案预设 5% 筛查值），应如何按规范处置并修正后续交叉洗脱期？",
           "options": [
             {
               "id": "OPT_A",
@@ -514,7 +514,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在所有交叉研究方案中硬编码「洗脱期 ≥ 5× 终末半衰期（针对 36 h 药物设 10–14 天）」及 FDA 5% Cmax 给药前残留判定规则，如发生多例超标则启动预留补充受试者队列。",
+        "quantitativeDesignSpecZh": "结合终末相个体差异评估本案 10–14 天洗脱方案。预设当期给药前浓度超过当期 Cmax 的 5% 时如何处理该周期与受试者，按适用 BA 设计执行并保留审计记录。若多例超限，复核洗脱与设计。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Biostatistics 与 Clinical Operations 在交叉食物效应及 rBA 方案终稿前完成洗脱期复核。",
         "referenceAnchor": "FDA BA Guidance (2022)"
       }
@@ -559,7 +559,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Provide justification for changing the NCA integration algorithm from linear trapezoidal to linear-up/log-down between interim Cohort 2 review and final CSR lock, and quantify the impact on AUC.",
         "reviewerConcernZh": "EMA 严审试验进行中变更统计/NCA 方法的透明性，确保并非为了美化某组结果而临时改算法。",
-        "rebuttalStrategyZh": "提交 PK-SAP 修订时间戳与盲态变更审计链：证明该修订发生在最终数据库锁库前且统一应用于全部 SAD/MAD 队列；同时呈递敏感性对照表，量化纯线性法在凹形消除相造成的 +10.8% 系统高估及 Linear-Up/Log-Down 对精度的客观改善。",
+        "rebuttalStrategyZh": "提交 PK-SAP 修订时间戳与盲态变更审计链：证明该修订发生在最终数据库锁库前且统一应用于全部 SAD/MAD 队列；同时呈递敏感性对照表，量化纯线性法在凸形消除段相对对数梯形法的 +10.8% 差异及 Linear-Up/Log-Down 对精度的客观改善。",
         "fallbackPlanZh": "在 CSR 附录中同时提供纯线性法与 Linear-Up/Log-Down 法的并行汇总表，证明所有剂量比例性与安全边际结论完全稳健。"
       },
       {
@@ -567,7 +567,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "In your crossover food-effect cohort, two subjects exhibited predose concentrations exceeding 5% of Cmax due to a 5-day washout. Justify your exclusion criterion and confirm adequate statistical power.",
         "reviewerConcernZh": "NMPA 核查交叉试验洗脱期设计与排除受试者后的样本量效力及无偏性。",
-        "rebuttalStrategyZh": "引用 FDA 2022 BA 指南及中国药典生物利用度评价指导原则中的 5% Cmax 携带红线，展示剔除前/后 GMR 与 90% CI 高度一致的敏感性分析，并确认后续关键桥接试验均采用 ≥14 天合规洗脱期。",
+        "rebuttalStrategyZh": "说明本案按当期 Cmax 的 5% 筛查残留的适用依据和预设分析规则，展示剔除前/后 GMR 与 90% CI 高度一致的敏感性分析，并确认后续关键桥接试验均采用 ≥14 天合规洗脱期。",
         "fallbackPlanZh": "若关键注册 BA/BE 研究因剔除导致置信区间略微越界，则在具备充分洗脱期（≥14 天）的独立确证性食物效应研究中重新锁定 90% CI。"
       }
     ],
@@ -578,7 +578,7 @@
       "designSummaryZh": "Part A 为 6 队列随机双盲 SAD（10–320 mg）；Part B 为 3 队列 14 天 MAD（确保覆盖 ≥5× 慢消除个体半衰期），所有队列统一采用 48 h 住院密集采血叠加 72/120/168 h 门诊尾血采集。",
       "cohortsAndSampleSizeZh": "SAD 每队列 N=8（6 活性 : 2 安慰剂，共 48 例）；MAD 每队列 N=10（8 活性 : 2 安慰剂，共 30 例）；总计 78 例健康成人。",
       "pkSamplingAndBioanalysisZh": "LC-MS/MS 定量下限 LLOQ = 0.5 ng/mL（覆盖 168 h 尾血浓度）；单次给药后 0、0.5、1、2、4、6、8、12、24、36、48、72、120、168 h 共 14 个实际时间记录点；MAD 加采 Day 6/8/10/12/14 晨起谷浓度。",
-      "goNoGoCriteriaZh": "NCA 质控门槛：≥90% 受试者满足 %AUC_extrap ≤20% 且 λz 调整后 R² ≥0.80；临床 Go：稳态蓄积比与线性预测一致（线性指数 LI 位于 0.80–1.25）且稳态暴露安全窗满足临床前 NOAEL 护栏。",
+      "goNoGoCriteriaZh": "本案预设 NCA 复核目标：≥90% 受试者满足 %AUC_extrap ≤20% 且 λz 调整后 R² ≥0.80；临床 Go：稳态蓄积比与线性预测一致（线性指数 LI 位于 0.80–1.25）且稳态暴露安全窗满足临床前 NOAEL 护栏。",
       "timelineAndCostImpactZh": "仅增加 3 次门诊短时抽血（增加成本约 $30K、不增加住院床位与总工期），彻底杜绝后期重复 Phase 1 药代动力学试验的 ~$500K 与 6 个月返工损失。"
     }
   },

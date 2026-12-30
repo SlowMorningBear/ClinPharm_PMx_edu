@@ -59,7 +59,7 @@ it('round-trips all 8 main decisions, 32 mini decisions and 128 option IDs to th
     expect(original).toBeGreaterThanOrEqual(0);
     matched.add(original);
     const { decision } = source[original];
-    expect(q.revision).toBe(questionRevision(q.caseId));
+    expect(q.revision).toBe(questionRevision(q.caseId, q.issueId ?? 'main'));
     expect(q.number).toBe('Q' + String(index + 1).padStart(2, '0'));
     expect(q.choices.map(c => c.optionId).sort()).toEqual(decision.options.map(o => o.id).sort());
     expect(q.choices.filter(c => c.correct)).toHaveLength(1);

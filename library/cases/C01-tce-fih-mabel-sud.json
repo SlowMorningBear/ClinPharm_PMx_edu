@@ -87,7 +87,7 @@
         "personaTitle": "Senior Director, Clinical Operations",
         "quoteEn": "If you put multi-step inpatient dosing in Cohort 1, our Phase 1 oncology sites will push back on hospital bed costs and IRB delays. Also, can we cut PK sampling to pre-dose only?",
         "subtextZh": "ClinOps 面临医院床位费、站点谈判压力和快速 FPI（首例入组）KPI。",
-        "validConcernZh": "在 9 µg 极低起始队列强制住院 48 小时确实性价比低，运营资源应聚焦到真正有 CRS 风险的暴露区间。",
+        "validConcernZh": "住院观察会占用床位。观察地点与时长应根据首剂 CRS 的可能时窗、应急处置能力及新增临床数据确定。",
         "blindSpotZh": "如果因为图省事导致首位患者发生致死性 4 级 CRS，整个 IND 会被 FDA Clinical Hold 停摆 6–12 个月，远比前期多花几周设计方案代价惨重。"
       },
       {
@@ -106,7 +106,7 @@
         "summaryZh": "锚定人源 PBMC 细胞因子释放 EC10（0.02 nM）确立 9 µg 起始剂量，并在前 4–5 个亚治疗队列采用单受试者半对数（约 3 倍）加速滴定快速穿越无效区；早期微剂量不强制 48 小时住院，同时在方案中预埋基于 QSP 模拟的 BOIN 切换与 Step-Up Dosing 触发条款，避免中途停招修方案。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完全契合 FDA BsAb (2021) 与 ICH S9 Q&A 监管预期，Pre-IND 会议即可一次性锁定 IND 放行路径。",
-        "scientificCritiqueZh": "用 9 µg 规避食蟹猴跨物种亲和力与靶点缺失盲区；用 ATD 将前 5 个安全队列从 15–30 例压减至仅 5 例患者；用预埋 QSP 指导的 Step-Up 规则避免后期反复等待 IRB 方案修订。",
+        "scientificCritiqueZh": "9 µg 是待论证的候选首剂。仅当给药后有充分观察与急救保障、逐队列安全审查支持继续且未达到停止条件时，才考虑 ATD，不能预先认定前 5 队列安全；用预埋 QSP 指导的 Step-Up 规则避免后期反复等待 IRB 方案修订。",
         "crossFunctionalImpactZh": "同时解决了 Clinical Director 的时间线焦虑、ClinOps 的早期住院成本压力（仅在进入活性/Step-Up 队列后启用住院监测）与 Regulatory 的 Hold 风险。"
       },
       {
@@ -132,7 +132,7 @@
         "label": "方案 D：依据外周 T 细胞 CD3 受体占领率（5%–10% RO）设定 450 µg 起始剂量，待观察到 ≥2 级 CRS 后通过方案修订切换为 Step-Up",
         "summaryZh": "沿用经典单抗 FIH 受体占领范式，基于人源 CD3 解离常数（Kd = 20 nM）计算 5% 靶点占领浓度（约 1.0 nM）折算 450 µg 直接起步，将爬坡队列大幅压缩至 4–5 组以保障入组效率；待临床实测到真实人体 IL-6 动力学与 ≥2 级 CRS 信号后，再通过方案修订引入精准阶梯给药。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "必然触发 FDA Clinical Hold！Saber et al.（FDA 2017）的官方回顾已明确警示，将经典单抗 5%–10% 受体占领法套用于 CD3 双抗是导致早期双抗严重毒性的典型监管红线。",
+        "regulatoryRiskZh": "首剂风险论证不足，存在 FDA Clinical Hold 风险。Saber et al.（FDA 2017）的官方回顾已明确警示，将经典单抗 5%–10% 受体占领法套用于 CD3 双抗是导致早期双抗严重毒性的典型监管红线。",
         "scientificCritiqueZh": "CD3 双抗具有极强的催化型免疫突触放大效应，在 CD3 占领率不足 0.1%（0.02 nM）时即可触发细胞因子释放；450 µg 对应 1.0 nM 峰浓，已超人 PBMC EC50 达 4 倍，极易引发首剂致死性 CRS。",
         "crossFunctionalImpactZh": "在未预埋 Step-Up 规则下等待临床出现毒性再走 IRB 方案修订，不仅把首批患者置于极高风险，也会造成数月入组暂停。"
       }
@@ -217,7 +217,7 @@
           "V_1：人体血浆分布容积（通常取 3.0 L，约 40–45 mL/kg）",
           "F：给药途径生物利用度（IV 取 1.0，SC 视临床前评估取 0.5–0.7）"
         ],
-        "interpretationZh": "该公式确保首剂给药瞬间人体血浆峰浓度 Cmax 不超过体外触发 10%–20% 免疫激活的安全浓度上限。"
+        "interpretationZh": "按 IV 快速混合、F=1、V₁=3 L 估算，20 pM × 150 kDa × 3 L 对应 9 µg。另用 10 pM 做敏感性分析时对应 4.5 µg。人源 PBMC EC10 是活性参照，无法保证人体峰浓度或 CRS 安全，仍需综合其他活性读数、PK 不确定性和安全因子。"
       },
       {
         "title": "双抗免疫突触（Trimer）钟形曲线与最优峰浓度",
@@ -233,7 +233,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "TCE Step-Up Dosing PK + 细胞因子脱敏池 (mrgsolve 模型骨架)",
-        "purposeZh": "用于 Pre-IND 阶段模拟不同 Step-Up 剂量（如 1→10 mg vs 0.5→3→10 mg）对首周期 IL-6 峰值及 T 细胞脱敏动力学的影响。",
+        "purposeZh": "中央室浓度、可应答细胞池和 IL-6 的示例。需另设阶梯给药事件和采样网格才能比较峰值。",
         "code": "$PARAM CL = 0.62, V = 4.5, EC50 = 1.8, HILL = 1.4, KDEP = 2.4, KREC = 0.08, KPROD = 4200, KEL_IL6 = 4.16, BASE_IL6 = 5.0\n$CMT CENT POOL IL6\n$MAIN\nPOOL_0 = 1.0;\nIL6_0  = BASE_IL6;\n$ODE\ndouble conc_ode = (CENT / V) * (1000.0 / 150.0); // mg/L -> nM for 150 kDa\ndouble DRIVE    = pow(conc_ode, HILL) / (pow(EC50, HILL) + pow(conc_ode, HILL));\ndxdt_CENT = -(CL / V) * CENT;\ndxdt_POOL = -KDEP * DRIVE * POOL + KREC * (1.0 - POOL);\ndxdt_IL6  =  KPROD * DRIVE * POOL - KEL_IL6 * (IL6 - BASE_IL6);\n$TABLE\ndouble CONC = (CENT / V) * (1000.0 / 150.0);\n$CAPTURE CONC"
       }
     ],
@@ -255,7 +255,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "针对 CD3 双抗等高风险免疫激活剂，FDA 临床药理与毒理审评严格要求以人源体外 MABEL 作为 FIH 起始剂量基准，绝不接受用物种亲和力失配或无靶点动物的 NOAEL 强行抬高起始剂量。高水平临床药理的破局之道不是“与临床硬顶”，而是提出【MABEL 安全底线 + ATD 快速爬坡 + 方案预埋触发式 Step-Up】的组合方案。",
+    "executiveSummaryZh": "食蟹猴 CD3 亲和力弱且缺乏肿瘤抗原负荷，单靠 NOAEL 可能低估首剂风险。本案以人源细胞活性估算 MABEL，结合毒理与预测暴露论证候选首剂。先做哨兵观察，逐队列复核 PK、细胞因子与临床安全信号，并预设停止加速、扩大队列和阶梯给药条件。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立跨物种定量桥接表（消除 Tox 团队盲区）",
@@ -338,7 +338,8 @@
       "sourceType": "PEER_REVIEWED",
       "publisher": "Regulatory Toxicology and Pharmacology",
       "year": 2017,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28887049/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28887049/",
+      "identifier": "PMID 28887049"
     }
   ],
   "verificationStatus": "VERIFIED",

@@ -28,7 +28,7 @@
     "Track 0 Foundation"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服肿瘤抑制剂 ERX-108 及其四分位 E-R 混杂与 Logistic 建模排错情景为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 FDA 2003 暴露-反应关系指南、Overgaard 等 E-R 最佳实践教程（2015, PMID 26535157）、Turner 等肿瘤 E-R 清除混杂经典研究（2018, PMID 29891725）及 FDA Project Optimus（2024）均为已验证真实监管指南与同行评审文献。",
+  "scenarioDisclaimerZh": "本案例中的口服肿瘤抑制剂 ERX-108 及其四分位 E-R 混杂与 Logistic 建模排错情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "掌握二分类临床终点（如 ORR 疗效缓解与 Grade ≥3 不良事件）的基础 E-R 分析三步法：暴露四分位探索图（Quartile Plot）→ 连续型 Logistic 回归概率曲线 → 置信带与临床净效用权衡。",
     "深刻识破「单剂量组内 E-R 混杂（Single-Dose E-R Confounding）」的底层因果陷阱：为何高病情负荷/恶病质患者往往同时具有更高的药物清除率（暴露落入 Q1）与更差的天然预后，从而制造虚假的陡峭正相关 E-R 幻觉。",
@@ -62,7 +62,7 @@
       },
       {
         "label": "Safety E-R Relationship",
-        "value": "Unconfounded Steep Logistic Slope for Grade >=3 GI/Rash Toxicity Across Both Randomized Arms"
+        "value": "Observed Steep Logistic Slope for Grade >=3 GI/Rash Toxicity Across Both Randomized Arms"
       },
       {
         "label": "Regulatory Benchmark",
@@ -259,7 +259,7 @@
           "\\beta_{\\text{exp}}：暴露斜率参数，每单位暴露增量对应的优势比（Odds Ratio）为 \\text{OR} = e^{\\beta_{\\text{exp}}}",
           "\\sum_{k} \\gamma_k X_{ik}：关键基线预后协变量校正项（如 ECOG 评分、基线血清白蛋白、肿瘤基线负荷），用于剥离单剂量组内的恶病质/清除混杂效应"
         ],
-        "interpretationZh": "未纳入协变量 \\gamma_k X_{ik} 的单因素 Logistic 回归会把预后差异错误归功于 \\beta_{\\text{exp}}；唯有在多变量校正并辅以随机多剂量臂交叉验证后仍稳健显著的斜率，才是可用来指导加量或减量的真实因果 E-R。"
+        "interpretationZh": "预后因素若同时影响暴露和结局，单因素斜率可能混入预后差异。校正基线协变量并与随机剂量比较相互核查，仍不能把随机分配剂量理解为随机分配暴露。"
       },
       {
         "title": "疗效-安全性双 Logistic 概率联合临床净效用指标（CUI）",
@@ -282,7 +282,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理与生物统计联手拆穿了 300 mg 单剂量四分位 E-R 的恶病质/清除混杂假象，用「基线分位失衡诊断 + 多变量 Logistic 校正（斜率 p 从 0.002 归零至 0.42）+ 随机 150 mg vs 300 mg 因果实测」铁证如山推翻了 450 mg 加量冲动；最终将安全与疗效双 Logistic 净效用曲线呈递 FDA EOP2 会议，顺利锁定 150 mg QD（高效低毒甜点剂量）直通 Phase 3，免去上市后降剂 PMR。",
+    "executiveSummaryZh": "本案校正基线风险后斜率检验的 p 值从 0.002 变为 0.42。结合随机剂量比较评估疗效与安全性，p 值不显著不能证明平台，也不能排除剂量选择的不确定性。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：核查四分位基线协变量分布，暴露单剂量混杂根源",
@@ -596,7 +596,7 @@
       "designSummaryZh": "开放标签、多中心、1:1 随机化多剂量优化研究，按基线 ECOG（0 vs 1）与基线血清白蛋白（<3.5 vs ≥3.5 g/dL）分层随机，确保两臂核心预后混杂因子严格均衡。",
       "cohortsAndSampleSizeZh": "每随机剂量臂 N=40–50 例目标瘤种患者（总计 N=80–100 例），足以精准区分 ≥15% 绝对毒性率差异并校验疗效非劣/平台趋势。",
       "pkSamplingAndBioanalysisZh": "全员在 Cycle 1 Day 1 与 Cycle 1 Day 15（减量发生前！）采集稳态峰/谷及稀疏 PK 血样，确保个体 CL η-shrinkage < 15%，完整记录所有减量、中断与合并用药时间戳。",
-      "goNoGoCriteriaZh": "Go 150 mg：150 mg 与高剂量臂 ORR 差值在预设临床等效带内、Grade ≥3 毒性绝对降低 ≥12% 且前 3 周期相对剂量强度（RDI）≥90%；否则启动中间档 200–225 mg 评估。",
+      "goNoGoCriteriaZh": "Go 150 mg：150 mg 与高剂量臂 ORR 差值及其区间在预设临床等效带内、Grade ≥3 毒性绝对降低 ≥12 个百分点 且前 3 周期相对剂量强度（RDI）≥90%；否则启动中间档 200–225 mg 评估。",
       "timelineAndCostImpactZh": "在 EOP2 前投入 8–10 个月完成随机剂量优化（~$4.5M），直接换取 Phase 3 更高依从性与成功概率，并免去上市后耗时 3 年、耗资 >$25M 的 FDA PMR 降剂试验。"
     }
   },
@@ -612,7 +612,7 @@
     },
     {
       "id": "CIT-C108-2",
-      "title": "Overgaard RV, Ingwersen SH, Tornoe CW. Establishing Good Practices for Exposure-Response Analysis of Clinical Endpoints in Drug Development. CPT Pharmacometrics Syst Pharmacol. 2015;4(10):565-575",
+      "title": "Overgaard RV, Ingwersen SH, Tornøe CW. Establishing Good Practices for Exposure-Response Analysis of Clinical Endpoints in Drug Development. CPT Pharmacometrics Syst Pharmacol. 2015;4(10):565-575",
       "sourceType": "PEER_REVIEWED",
       "publisher": "CPT: Pharmacometrics & Systems Pharmacology",
       "year": 2015,

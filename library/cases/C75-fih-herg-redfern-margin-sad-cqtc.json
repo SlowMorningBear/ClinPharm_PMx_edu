@@ -4,7 +4,7 @@
   "wave": 13,
   "titleZh": "Pre-IND hERG 安全边际不足（Redfern <30×）与 ICH S7B/E14 早期 SAD 密集 Holter C-QTc 风险化解",
   "titleEn": "Pre-IND Sub-30× Redfern hERG Safety Margin De-Risking via ICH S7B Best-Practice & Early SAD Intensive Holter C-QTc Modeling",
-  "subtitleZh": "心血管代谢口服新药 Pre-IND 阶段爆出 hERG IC50 = 4.2 µM、游离安全边际仅 14×（低于 Redfern 30× 警戒线），毒理总监想靠动物总浓度 85× 蒙混过关，而开发委员会险些直接砍管线——如何依据 ICH E14/S7B Q&A 2022 构建「全细胞膜片钳最佳实践 + 非啮齿类遥测 + FIH SAD 密集 Holter C-QTc」三位一体破局方案？",
+  "subtitleZh": "补强 hERG 和体内心电证据，预设重复 ECG、同步浓度及停药监测，检验临床高暴露时的 QTc 风险。比较高临床暴露时安慰剂校正的 QTc 变化与区间上界，并核查时滞、代谢物、心率校正及浓度覆盖。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -28,11 +28,11 @@
     "Cardiac Safety De-Risking"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案例中的口服心血管代谢候选小分子 CMX-750 Pre-IND hERG 安全边际危机及 FIH 心脏安全决策为教学复合情景（Illustrative Composite Scenario）；Act 3/4 引用的 Redfern 30× 游离安全边际基准（Redfern et al., Cardiovasc Res 2003, PMID 12667944）、ICH E14/S7B Q&A 整合评价框架（FDA/ICH 2022）、非临床-临床心脏安全整合共识（Vargas et al., Clin Pharmacol Ther 2021, PMID 32866317）及 FDA QTc 新策略洞见（Ji, Johannesen & Garnett, J Pharmacokinet Pharmacodyn 2025, PMID 40560402）均为已验证真实文献与监管事实。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。以 8 µM 除以人游离峰浓度，对照 30 倍课堂参照。该面板没有 ECG 数据。",
   "learningObjectivesZh": [
-    "精通 Pre-IND 心脏安全边际的核心计算法则：必须严格以「预测人稳态游离峰浓度 Cmax,u」而非总血浆浓度 Cmax,total 校验 hERG IC50 / Cmax,u ≥ 30×（Redfern 2003 基准），并识破种属间血浆蛋白结合率（fu）漂移制造的虚假安全感。",
-    "掌握 ICH E14/S7B Q&A（2022）非临床最佳实践（体温 37°C、实测槽液浓度、多通道 Nav1.5/Cav1.2 平衡补偿、高灵敏度非啮齿类体内遥测）如何与 FIH SAD 密集连续 Holter C-QTc 建模协同，将「<30× 早期红灯」转化为可定量放行的「ΔΔQTcF 上限 <10 ms」临床证据。",
-    "学会在 IND 递交前统筹 DMPK、毒理、临床医学与 ClinOps，在 FIH SAD 方案中嵌入中心化三联高采样率 Holter、PK-ECG 严格时序配对、阶梯式暴露封顶与个体 QTcF 停药护栏，避免遭遇 FDA 心脏安全临床暂停（Clinical Hold）。"
+    "核对通道实验有效浓度、温度、阳性对照和犬游离暴露覆盖。",
+    "同步安排心电和 PK 采样，预先指定基线、时间效应、心率校正和异常值处理。",
+    "报告高临床暴露时双侧 90% 区间上限，结合分析灵敏度和非临床资料解释 10 ms 参照。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 9:40 AM EST • Pre-IND Risk Review",
     "urgencyTag": "Pre-IND Cardiac Hold Risk",
     "bodyEn": "Team,\n\nWe just received the final manual patch-clamp hERG and PPB reports for CMX-750 (our oral small-molecule cardiometabolic candidate, projected human efficacious Cmax,total = 3.0 uM at 100 mg QD, human fu = 0.10 -> Cmax,u = 0.30 uM):\n\n1. Room-temperature screening hERG IC50 = 4.2 uM -> Unbound Redfern safety margin is only 14x (far below the 30x benchmark!). However, dog fu is 0.03 (3.3x tighter binding than human), and our GLP dog telemetry study showed NO QTc prolongation up to total dog Cmax = 12 uM (dog Cmax,u = 0.36 uM, barely 1.2x human Cmax,u!).\n2. Nonclinical Tox suggests filing the IND as-is and highlighting '4x total exposure coverage in dog telemetry with zero QTc signal', planning to wait until Phase 2b to run a standalone TQT study.\n3. Meanwhile, Portfolio Leadership is threatening to kill CMX-750 tomorrow unless Clinical Pharmacology presents an FDA-defensible quantitative de-risking plan under ICH E14/S7B Q&A that prevents an IND Clinical Hold.\n\nPlease bring a concrete Pre-IND & FIH SAD mitigation strategy to the 2 PM emergency review.",
-    "walkthroughZh": "口服心血管代谢候选新药 CMX-750 在 Pre-IND 临门一脚爆出致命警报：体外 hERG IC50 仅 4.2 µM，按预测人游离峰浓度 Cmax,u = 0.30 µM 折算，Redfern 游离安全边际仅 14×（远低于 30× 红线）！更隐蔽的陷阱在于：比格犬血浆游离分数 fu（0.03）比人（0.10）低 3.3 倍，犬遥测看似跑到了「4 倍人总浓度（12 µM）零信号」，实则犬游离 Cmax,u 仅 0.36 µM——几乎只覆盖了 1.2 倍人预测游离暴露，根本没测到安全边际！若听信毒理按总浓度硬报 IND，极易触发 FDA 心脏安全临床暂停；但若盲目一刀切砍管线，又可能错杀多通道自平衡（如伴随 Cav1.2 钙通道抑制）的优质分子！",
+    "walkthroughZh": "读信时先核对以下问题。核对通道实验有效浓度、温度、阳性对照和犬游离暴露覆盖。同步安排心电和 PK 采样，预先指定基线、时间效应、心率校正和异常值处理。",
     "assetProfile": [
       {
         "label": "Lead Asset & Target Dose",
@@ -127,12 +127,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：在 IND 前 8 周按 ICH S7B 补测 37°C 实测槽液 GLP hERG、Cav1.2 多通道平衡谱及 ≥5× 人游离覆盖犬遥测，并在 FIH SAD 嵌入中心化三联连续 Holter、严密 PK-ECG 配对与停药门控以 C-QTc 定标安全窗",
-        "summaryZh": "严格践行 ICH E14/S7B Q&A 2022 整合风险管控策略：用 8 周高性价比最佳实践非临床实验填平「1.2× 犬游离覆盖」与「室温 hERG 误差」漏洞，同时以 FIH SAD 中心化三联 Holter C-QTc 在早期人体直接裁决 ΔΔQTcF 是否 <10 ms。",
+        "label": "方案 C：补强 hERG 和体内心电证据，预设重复 ECG、同步浓度及停药监测，检验临床高暴露时的 QTc 风险",
+        "summaryZh": "比较高临床暴露时安慰剂校正的 QTc 变化与区间上界，并核查时滞、代谢物、心率校正及浓度覆盖。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "高度契合 FDA 2022 ICH E14/S7B Q&A 与 IRT 审评预期，不仅可将 IND 临床暂停风险压至最低，若 SAD C-QTc 在 ≥2× 高临床暴露下确认 ΔΔQTcF 90% CI 上限 <10 ms，还可直接豁免价值 $350 万的独立 TQT！",
-        "scientificCritiqueZh": "彻底纠正了总浓度 vs 游离浓度的换算谬误，科学验证了生理温度下的真实 hERG 效价及多通道电流抵消机制，并用线性混合效应 C-QTc 模型把定性担忧转化为可审计的临床暴露上限。",
-        "crossFunctionalImpactZh": "仅用 8 周与 $32 万 Holter 增量投资就保住了 $1,200 万先导管线，同时用清晰停药护栏赢得临床 VP、毒理与立项委员会的全面背书。"
+        "regulatoryRiskZh": "30 倍来自经验性 hERG 筛查，不能单独预测尖端扭转风险。犬遥测的目标覆盖倍数、样本量和随访须依试验灵敏度与药物特性论证。",
+        "scientificCritiqueZh": "原案 4.2/(3×0.10)=14 倍，面板 8/(3×0.12)=22.2 倍。两者均低于经验参照，但筛查试验质量和有效槽液浓度会影响解释。",
+        "crossFunctionalImpactZh": "报告高临床暴露时双侧 90% 区间上限，结合分析灵敏度和非临床资料解释 10 ms 参照。"
       },
       {
         "id": "OPT_D",
@@ -234,37 +234,33 @@
     ],
     "formulas": [
       {
-        "title": "Redfern 游离 hERG 安全边际与种属游离暴露覆盖比",
-        "latex": "\\text{SM}_{\\text{hERG}} = \\frac{\\text{IC}_{50,\\text{hERG,u}}}{C_{\\max,\\text{human}} \\cdot f_{u,\\text{human}}} \\ge 30, \\qquad \\text{Coverage}_{\\text{tox,u}} = \\frac{C_{\\max,\\text{tox}} \\cdot f_{u,\\text{tox}}}{C_{\\max,\\text{human}} \\cdot f_{u,\\text{human}}}",
+        "title": "hERG 边际与动物覆盖",
+        "latex": "M_{hERG}=IC_{50}/C_{max,u,h},\\quad R_{tox}=C_{max,u,a}/C_{max,u,h}",
         "variablesZh": [
-          "\\text{IC}_{50,\\text{hERG,u}}：37°C 生理温度、经实测灌流槽液浓度校正后的游离 hERG 通道半数抑制浓度",
-          "f_{u,\\text{human}},\\; f_{u,\\text{tox}}：人与非啮齿类遥测动物血浆游离分数；当 f_{u,\\text{human}} / f_{u,\\text{tox}} > 2 时总浓度对比严重失真",
-          "\\text{SM}_{\\text{hERG}}：Redfern 2003 基准要求 ≥30×；处于 10–30× 灰区时须启动 ICH E14/S7B 整合风险管控"
+          "h 和 a 分别表示人和动物，各物种用各自游离分数。"
         ],
-        "interpretationZh": "该方程直接拆穿「犬总浓度 4× 无信号」的假象：因为犬 fu 仅为人 fu 的 0.3 倍，犬遥测的真实游离暴露覆盖仅 1.2×，必须先按游离浓度补足遥测暴露窗，再用临床 C-QTc 定锤。"
+        "interpretationZh": "两项比值分别考查体外抑制效力和体内暴露，不宜把动物覆盖直接乘入 hERG 比值。"
       },
       {
         "title": "ICH E14/S7B FIH SAD 浓度-QTc 线性混合效应主模型（Garnett 2018 / FDA IRT 规范）",
         "latex": "\\Delta\\text{QTcF}_{ijk} = (\\theta_0 + \\eta_{0,i}) + \\theta_1 \\cdot \\text{TRT}_j + \\theta_2 \\cdot \\text{Time}_k + \\theta_3 \\cdot (\\text{QTcF}_{i0} - \\overline{\\text{QTcF}}_0) + (\\theta_4 + \\eta_{4,i}) \\cdot C_{ijk} + \\varepsilon_{ijk}",
         "variablesZh": [
-          "\\Delta\\text{QTcF}_{ijk}：第 i 例受试者在治疗臂 j、时间点 k 相对基线的 QTcF 变化值（ms）",
-          "\\theta_4 + \\eta_{4,i}：群体与个体浓度-QTc 效应斜率；\\Delta\\Delta\\text{QTcF}(C) = \\theta_1 + \\theta_4 \\cdot C",
-          "\\text{UB}_{90}(\\Delta\\Delta\\text{QTcF}) < 10\\text{ ms}：在最高临床暴露场景（HCES，通常为 2× 稳态 Cmax 或 DDI/器官损伤暴露）下双侧 90% 置信上限低于 10 ms 即可排除临床显著 QT 风险"
+          "TRT 为 0/1 组别指示量，时间以分类效应进入，浓度以 µM 计，QTcF 变化以 ms 计。"
         ],
-        "interpretationZh": "通过全队列安慰剂池化（Pooled Placebo）与高密度 PK-ECG 配对，仅需典型 FIH SAD（6 队列 × 6 药 2 安慰剂）即可实现 85–90% 把握度排除 10 ms 阈值，一举扭转 Pre-IND hERG 灰区命运。"
+        "interpretationZh": "在时间和基线匹配时，安慰剂校正预测为 θ₁+θ₄C。常用双侧 90% 区间上限与 10 ms 比较，不能单凭一点判定豁免。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "ICH E14/S7B FIH SAD 浓度-QTc 线性混合效应建模与 90% CI 上限评估脚本",
-        "purposeZh": "基于 nlme::lme 构建 FDA IRT 推荐的预设 C-QTc 线性混合效应模型，并计算最高临床暴露场景（HCES）下的 ΔΔQTcF 点估计与双侧 90% 置信上限。",
-        "code": "library(nlme)\n\n# Prespecified ICH E14/S7B C-QTc Linear Mixed-Effects Model for FIH SAD\n# Required columns: SUBJID, TRT (0=Placebo, 1=Active), TIME (factor), dQTcF, BL_QTcF, CONC_uM\n\nfit_cqtc <- function(dat, hces_conc_uM = 6.0) {\n  dat$BL_CEN <- dat$BL_QTcF - mean(dat$BL_QTcF, na.rm = TRUE)\n  \n  mod <- lme(\n    fixed  = dQTcF ~ TRT + TIME + BL_CEN + CONC_uM,\n    random = ~ 1 + CONC_uM | SUBJID,\n    data   = dat,\n    method = \"REML\",\n    control = lmeControl(opt = \"optim\")\n  )\n  \n  beta <- fixef(mod)\n  V    <- vcov(mod)\n  \n  # Delta-Delta QTcF at High Clinical Exposure Scenario (HCES = 2x therapeutic Cmax)\n  # ddQTcF(C) = beta_TRT + beta_CONC * C\n  L <- setNames(rep(0, length(beta)), names(beta))\n  L[\"TRT\"]     <- 1\n  L[\"CONC_uM\"] <- hces_conc_uM\n  \n  est  <- as.numeric(crossprod(L, beta))\n  se   <- sqrt(as.numeric(t(L) %*% V %*% L))\n  ub90 <- est + qnorm(0.95) * se\n  \n  list(\n    slope_ms_per_uM = round(beta[\"CONC_uM\"], 3),\n    ddQTcF_at_HCES  = round(est, 2),\n    UB90_ms         = round(ub90, 2),\n    tqt_waiver_pass = (ub90 < 10.0)\n  )\n}\n\n# Quick diagnostic check on Redfern unbound safety margin\nherg_ic50_uM <- 4.2; cmax_total_uM <- 3.0; fu_h <- 0.10; fu_dog <- 0.03\ncat(sprintf(\"Human Cmax,u = %.2f uM | Redfern Margin = %.1fx | Unbound fu Shift = %.2fx\\n\",\n            cmax_total_uM * fu_h, herg_ic50_uM / (cmax_total_uM * fu_h), fu_h / fu_dog))"
+        "purposeZh": "以 8 µM 除以人游离峰浓度，对照 30 倍课堂参照。该面板没有 ECG 数据。 脚本中的参数为示例，须先核对与面板的差异。",
+        "code": "library(nlme)\n\n# Prespecified ICH E14/S7B C-QTc Linear Mixed-Effects Model for FIH SAD\n# Required columns: SUBJID, TRT (0=Placebo, 1=Active), TIME (factor), dQTcF, BL_QTcF, CONC_uM\n\nfit_cqtc <- function(dat, hces_conc_uM = 6.0) {\n  stopifnot(is.numeric(dat$TRT), all(dat$TRT %in% c(0, 1)))\n  dat$TIME <- factor(dat$TIME)\n  dat$BL_CEN <- dat$BL_QTcF - mean(dat$BL_QTcF, na.rm = TRUE)\n  \n  mod <- lme(\n    fixed  = dQTcF ~ TRT + TIME + BL_CEN + CONC_uM,\n    random = ~ 1 + CONC_uM | SUBJID,\n    data   = dat,\n    method = \"REML\",\n    control = lmeControl(opt = \"optim\")\n  )\n  \n  beta <- fixef(mod)\n  V    <- vcov(mod)\n  \n  # Delta-Delta QTcF at High Clinical Exposure Scenario (HCES = 2x therapeutic Cmax)\n  # ddQTcF(C) = beta_TRT + beta_CONC * C\n  L <- setNames(rep(0, length(beta)), names(beta))\n  L[\"TRT\"]     <- 1\n  L[\"CONC_uM\"] <- hces_conc_uM\n  \n  est  <- as.numeric(crossprod(L, beta))\n  se   <- sqrt(as.numeric(t(L) %*% V %*% L))\n  ub90 <- est + qnorm(0.95) * se\n  \n  list(\n    slope_ms_per_uM = round(beta[\"CONC_uM\"], 3),\n    ddQTcF_at_HCES  = round(est, 2),\n    UB90_ms         = round(ub90, 2),\n    upper_bound_below_10ms = (ub90 < 10.0)\n  )\n}\n\n# Quick diagnostic check on Redfern unbound safety margin\nherg_ic50_uM <- 4.2; cmax_total_uM <- 3.0; fu_h <- 0.10; fu_dog <- 0.03\ncat(sprintf(\"Human Cmax,u = %.2f uM | Redfern Margin = %.1fx | Unbound fu Shift = %.2fx\\n\",\n            cmax_total_uM * fu_h, herg_ic50_uM / (cmax_total_uM * fu_h), fu_h / fu_dog))"
       }
     ],
     "simulatorPreset": {
       "labelZh": "CMX-750 Redfern hERG 边际不足（<30×）游离浓度警报",
-      "targetHintZh": "以 hERG IC50=8 µM、Cmax=3.0 µM、fu=0.12 核验游离 hERG 边际不足 30× 红线。",
+      "targetHintZh": "以 8 µM 除以人游离峰浓度，对照 30 倍课堂参照。该面板没有 ECG 数据。",
       "params": {
         "herg": 8,
         "cmax": 3.0,
@@ -276,25 +272,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理主导的 8 周 ICH E14/S7B 整合降险方案彻底扭转了 CMX-750 的命运：37°C 最佳实践复测确认真实游离 hERG IC50 为 7.4 µM 且伴随 Cav1.2 电流抵消，补充高剂量犬遥测实现 5.5× 人游离覆盖且零 QTc 信号；FIH SAD 全队列嵌入中心化三联连续 Holter 后，在 2× 高临床暴露场景下测得 ΔΔQTcF = +3.1 ms（90% CI 上限 +6.4 ms < 10 ms），不仅零延迟通过 IND 审评，还在 Phase 1 结束前直接拿下 FDA 独立 TQT 豁免！",
+    "executiveSummaryZh": "原案 4.2/(3×0.10)=14 倍，面板 8/(3×0.12)=22.2 倍。两者均低于经验参照，但筛查试验质量和有效槽液浓度会影响解释。比较高临床暴露时安慰剂校正的 QTc 变化与区间上界，并核查时滞、代谢物、心率校正及浓度覆盖。",
     "stepByStepStrategyZh": [
       {
-        "stepTitle": "第一步：8 周内补齐 ICH S7B 最佳实践非临床证据包",
-        "detailZh": "立即开展 37°C 生理温度、经液相质谱实测槽液浓度的 GLP 手动膜片钳 hERG 与 Cav1.2/Nav1.5 多离子通道评价，同时在犬体内遥测中采用增溶处方将犬游离暴露拉升至 ≥5× 人预测 Cmax,u，彻底消除 1.2× 覆盖漏洞。",
+        "stepTitle": "核对原始依据",
+        "detailZh": "核对通道实验有效浓度、温度、阳性对照和犬游离暴露覆盖。",
         "deliverable": "ICH S7B Best-Practice Electrophysiology & High-Unbound Telemetry Addendum"
       },
       {
-        "stepTitle": "第二步：在 FIH SAD 方案中锁死中心化 Holter C-QTc 与心脏停药规则",
-        "detailZh": "说服 ClinOps 为 SAD 全部 6 个队列（每队列 6 药 + 2 安慰剂）配置 24 小时连续 12 导联 Holter，在给药前 3 次基线及给药后 8 个 PK 配对时间点由中心阅片实验室盲法提取三联 ECG（先采 ECG 后采血），写入预设 C-QTc SAP 与明确停药线（绝对 QTcF >500 ms 或 ΔQTcF >60 ms）。",
+        "stepTitle": "比较定量情景",
+        "detailZh": "同步安排心电和 PK 采样，预先指定基线、时间效应、心率校正和异常值处理。",
         "deliverable": "FIH SAD Protocol Cardiac Safety Section & Prespecified C-QTc SAP"
       },
       {
-        "stepTitle": "第三步：实时剂量爬坡 C-QTc 滚动建模与 FDA IRT 沟通豁免 TQT",
-        "detailZh": "每完成 2 个 SAD 队列即进行脱敏盲态或 SRC 滚动浓度-QTc 趋势检查，确保爬坡至 ≥2× 预测治疗暴露（或覆盖 DDI 场景）安全无虞；SAD 锁库后 4 周提交完整 C-QTc 报告至 FDA IRT 申请免除独立 TQT 试验。",
+        "stepTitle": "列出决策条件",
+        "detailZh": "报告高临床暴露时双侧 90% 区间上限，结合分析灵敏度和非临床资料解释 10 ms 参照。",
         "deliverable": "FIH SAD C-QTc Clinical Study Report & FDA IRT TQT Waiver Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 心脏安全跨学科审评组（IRT）与药毒审评员高度熟悉 ICH E14/S7B Q&A 2022 细则：他们最反感申办方用「动物总浓度覆盖」掩盖游离暴露不足，但非常赞赏申办方在 Pre-IND 主动坦诚 14× 灰区信号、呈递 37°C 多通道最佳实践数据，并在 FIH SAD 预设高规格中心化三联 Holter 与严格停药护栏。透明量化的数据链往往能赢得 FDA 一次放行并在早期直接豁免昂贵 TQT。",
+    "fdaNegotiationDynamicsZh": "30 倍来自经验性 hERG 筛查，不能单独预测尖端扭转风险。犬遥测的目标覆盖倍数、样本量和随访须依试验灵敏度与药物特性论证。",
     "relatedPrecedentIds": [
       "P26-RIBOCICLIB-SUNITINIB-INT",
       "P37-MAVACAMTEN-CAMZYOS"
@@ -332,7 +328,7 @@
     "workplaceTemplate": {
       "title": "Pre-IND Cardiac Safety De-Risking & FIH SAD C-QTc Charter Memo",
       "templateType": "Pre-IND Briefing Book Section & SRC Charter",
-      "contentEn": "MEMORANDUM — CMX-750 INTEGRATED ICH E14/S7B CARDIAC SAFETY STRATEGY\n\n1. Unbound Margin Correction: All nonclinical hERG (IC50,u) and canine telemetry safety margins will be normalized strictly to unbound peak plasma concentrations (Cmax,u = Cmax,total * fu) to correct the 3.3-fold human-to-dog fu shift (0.10 vs 0.03).\n2. Pre-IND ICH S7B Best-Practice Addendum: Execute 37 deg C GLP manual patch-clamp hERG with analytical bath concentration verification, counterbalancing Cav1.2/Nav1.5 profiling, and escalated unbound dog telemetry targeting >=5x human projected Cmax,u.\n3. FIH SAD Intensive Holter C-QTc Design: Embed 24-hour continuous 12-lead Holter across all 6 SAD cohorts (6 active : 2 placebo per cohort) with triplicate centralized blinded ECG extraction strictly preceding PK draws at 3 baseline and 8 post-dose timepoints.\n4. Hard Stopping & TQT Waiver Gate: Individual stopping at QTcF >500 ms or delta-QTcF >60 ms; cohort pause if >=2 subjects exceed delta-QTcF >30 ms. Prespecified linear mixed-effects C-QTc model targets UB90(ddQTcF) <10 ms at >=2x HCES to support FDA IRT TQT waiver.",
+      "contentEn": "CMX-750 · QT risk review\n\nThe screening margin is 14 using an IC50 of 4.2 µM and an unbound peak of 0.30 µM. Review assay temperature, measured concentration, reference agents and in vivo coverage.\n\nPlan matched ECG and PK measurements. Report the placebo-adjusted effect and its confidence interval at the clinically relevant high exposure, including uncertainty from delayed effects and metabolites.",
       "usageNotesZh": "用于 Pre-IND 会议资料包第 4 节（临床药理与心脏安全整合评估）及 FIH 方案 SRC 审查章程，由临床药理、毒理与医学总监共同会签。"
     }
   },
@@ -623,12 +619,13 @@
     },
     {
       "id": "CIT-C75-4",
-      "title": "E14 and S7B Clinical and Nonclinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential — Questions and Answers",
+      "title": "E14 and S7B Clinical and Nonclinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential — Questions and Answers (R1)",
       "sourceType": "ICH_GUIDELINE",
       "publisher": "U.S. FDA / ICH",
-      "year": 2022,
-      "identifier": "ICH E14/S7B Q&A",
-      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-and-s7b-clinical-and-nonclinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic"
+      "year": 2026,
+      "identifier": "ICH E14/S7B Q&A (R1)",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-and-s7b-clinical-and-nonclinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic",
+      "note": "原问答于 2022 年通过。本链接为 2026 年 10 月 FDA 发布的修订版，含 E14 5.1、6.1、6.3 的更新。"
     },
     {
       "id": "CIT-C75-5",

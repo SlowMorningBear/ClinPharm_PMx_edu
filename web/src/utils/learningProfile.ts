@@ -114,7 +114,7 @@ function nextDecision(
   const attempts = (previous?.attempts ?? 0) + 1;
   const prefix = cid + '/' + question + '/';
   const current: AnswerSnapshot = {
-    attemptId: prefix + attempts, optionId, verdict, questionRevision: questionRevision(cid),
+    attemptId: prefix + attempts, optionId, verdict, questionRevision: questionRevision(cid, question),
     updatedAt: new Date().toISOString(),
   };
   const firstAnswer = previous ? previous.firstAnswer ?? (previous.attempts === 1 ? {
@@ -187,10 +187,10 @@ export function recordCampaignRun(profile: LearningProfile, input: CampaignRunIn
 // Old answers stay in the portable record for lifetime first-attempt statistics.
 // They cannot lock a revised question, reveal its solution or count as new work.
 export function currentDecisions(caseId: string, rec?: CaseDecisionRecord): CaseDecisionRecord {
-  const current = (answer: RecordedDecision) => (answer.questionRevision ?? 1) === questionRevision(caseId);
+  const current = (answer: RecordedDecision, key = 'main') => (answer.questionRevision ?? 1) === questionRevision(caseId, key);
   return {
     main: rec?.main && current(rec.main) ? rec.main : undefined,
-    mini: Object.fromEntries(Object.entries(rec?.mini ?? {}).filter(([, answer]) => current(answer))),
+    mini: Object.fromEntries(Object.entries(rec?.mini ?? {}).filter(([key, answer]) => current(answer, key))),
   };
 }
 
@@ -202,9 +202,9 @@ export function getDecisionStats(profile: LearningProfile) {
   let earlierFirstAttempts = 0;
   const outdated: { caseId: string; question: string }[] = [];
   for (const [caseId, rec] of Object.entries(profile.caseDecisions)) {
-    const revision = questionRevision(caseId);
     for (const [question, answer] of Object.entries({ main: rec.main, ...rec.mini })) {
       if (!answer) continue;
+      const revision = questionRevision(caseId, question);
       lifetimeAttempted++;
       if (answer.firstAttemptOptimal) firstAttemptOptimalCount++;
       if ((answer.firstQuestionRevision ?? 1) < revision) earlierFirstAttempts++;
