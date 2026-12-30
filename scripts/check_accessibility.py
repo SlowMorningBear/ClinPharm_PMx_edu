@@ -105,6 +105,15 @@ def lesson_keyboard(page, cdp, url):
             assert message in field['description']['value'], (label, field['description'])
 
     page.goto(url + '#/case/C105/act3')
+    page.set_viewport_size({'width': 320, 'height': 740})
+    cohort = page.get_by_text(re.compile(r'^Cohort [1-6]$'), exact=True)
+    cohort.wait_for()
+    assert cohort.evaluate('''el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length === 1 && el.scrollWidth <= el.clientWidth + 1;
+    }'''), 'Cohort number wraps within the result card'
+    page.set_viewport_size({'width': 390, 'height': 844})
     slider = page.get_by_role('slider', name='消除半衰期')
     precise = page.get_by_role('spinbutton', name='消除半衰期')
     slider.press('Tab')

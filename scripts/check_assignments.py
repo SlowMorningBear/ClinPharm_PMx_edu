@@ -39,6 +39,9 @@ def submit(sheet, mode):
         submit_button.press('Enter')
         expect(field).to_be_focused()
         expect(field).to_have_attribute('aria-invalid', 'true')
+        expect(field).to_be_in_viewport()
+        expect(error).to_be_in_viewport()
+        expect(error).to_have_text('请选择作答信心。' if field is confidence else '请填写这一项，不能只写空格。')
         expect(field).to_have_accessible_description(error.inner_text())
         assert not sheet.get_by_role('alert').count(), 'Duplicate feedback on focus'
         assert not button(sheet, '下载作品 JSON').count() and not review.count()

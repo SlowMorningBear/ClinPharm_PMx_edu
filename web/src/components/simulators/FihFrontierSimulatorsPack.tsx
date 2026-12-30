@@ -260,6 +260,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
   const [halfLife, setHalfLife] = useState(() => p.num('halfLife', 24));
   const [tau, setTau] = useState(() => p.num('tau', 24));
   const [cap, setCap] = useState(() => p.num('cap', 350));
+  const metricCard = 'grid grid-cols-[1fr_auto] items-center gap-x-2 rounded-2xl border border-[#dadce0] bg-white p-3 sm:block';
 
   const res = useMemo(
     () =>
@@ -321,27 +322,27 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
         </div>
 
         <div className="space-y-3 lg:col-span-8">
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+          <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className={metricCard}>
               <div className="text-[11px] text-[#5f6368]">MAD 理论蓄积比 R_ac</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1967d2]">{res.accumulationRatioRac}×</div>
-              <div className="text-[10px] text-[#5f6368]">t1/2={halfLife}h, Q{tau}H</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">t1/2={halfLife}h, Q{tau}H</div>
             </div>
-            <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+            <div className={metricCard}>
               <div className="text-[11px] text-[#5f6368]">首个超限队列</div>
               <div className={`mt-1 font-mono text-lg font-semibold ${res.capStatus === 'ALL_WITHIN' ? 'text-[#137333]' : 'text-[#c5221f]'}`}>
                 {res.stoppingCohortIndex === null ? '未超限' : `Cohort ${res.stoppingCohortIndex}`}
               </div>
-              <div className="text-[10px] text-[#5f6368]">AUC &gt; {cap} µg·h/mL</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">AUC &gt; {cap} µg·h/mL</div>
             </div>
-            <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+            <div className={metricCard}>
               <div className="text-[11px] text-[#5f6368]">未超限队列中的最高剂量</div>
               {res.maxSafeCohortDose_mg === null ? (
                 <div className="mt-1 text-sm font-semibold text-[#c5221f]">无符合条件的队列</div>
               ) : (
                 <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.maxSafeCohortDose_mg} mg</div>
               )}
-              <div className="text-[10px] text-[#5f6368]">仅比较图中队列</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">仅比较图中队列</div>
             </div>
           </div>
 
