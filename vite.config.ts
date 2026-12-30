@@ -12,17 +12,8 @@ export default defineConfig({
       '@web': path.resolve(__dirname, 'web/src'),
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'charts-vendor': ['recharts'],
-          'math-vendor': ['katex'],
-        },
-      },
-    },
-  },
+  // Let Rollup follow dynamic imports. Grouping Recharts with its transitive
+  // React dependencies forced the chart bundle into the initial modulepreload.
   server: {
     port: 5173,
   },

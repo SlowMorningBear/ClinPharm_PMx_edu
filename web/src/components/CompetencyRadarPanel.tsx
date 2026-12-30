@@ -1,14 +1,6 @@
 import { downloadProfile, profileChanges } from '@web/utils/profileStore';
 import React, { useMemo, useRef, useState } from 'react';
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts';
+import { PageBoundary, ResourceRecovery } from './ResourceRecovery';
 import {
   AlertTriangle,
   ArrowRight,
@@ -26,6 +18,37 @@ import {
   importLearningProfileJson,
   type LearningProfile,
 } from '@web/utils/learningProfile';
+
+const RadarChart = React.lazy(() => import('./CompetencyRadarChart').catch(() => ({
+  default: () => <ResourceRecovery message="雷达图加载失败，仍可查看上方摘要。" />,
+})));
+
+function RadarDisclosure({ dimensions }: { dimensions: ReturnType<typeof computeCompetencyRadar> }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = React.useId();
+  return (
+    <>
+      <button
+        type="button"
+        className="mt-3 rounded-full bg-white px-3 py-2 text-xs font-semibold text-blue-800 ring-1 ring-blue-200"
+        aria-expanded={expanded}
+        aria-controls={id}
+        onClick={() => setExpanded(open => !open)}
+      >
+        {expanded ? '收起雷达图' : '展开完整雷达图'}
+      </button>
+      <div id={id} hidden={!expanded}>
+        {expanded && (
+          <PageBoundary routeKey={id}>
+            <React.Suspense fallback={<p role="status" className="my-3 text-xs">正在加载雷达图…</p>}>
+              <RadarChart dimensions={dimensions} />
+            </React.Suspense>
+          </PageBoundary>
+        )}
+      </div>
+    </>
+  );
+}
 
 interface CompetencyRadarPanelProps {
   profile: LearningProfile;
@@ -176,35 +199,18 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               盲审决策 {decisionStats.totalAttempted}/{totalDecisionPool}
             </span>
           </div>
-          {results.length === dimensions.length ? <div className="h-60 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="72%" data={dimensions}>
-                <PolarGrid stroke="#dadce0" />
-                <PolarAngleAxis dataKey="shortLabelZh" tick={{ fill: '#444746', fontSize: 11 }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#5f6368', fontSize: 10 }} />
-                <Radar
-                  name="练习分"
-                  dataKey="score"
-                  stroke="#1a73e8"
-                  fill="#1a73e8"
-                  fillOpacity={0.22}
-                  strokeWidth={2}
-                />
-                <Tooltip
-                  formatter={(v: number) => [`${v} / 100`, '综合练习分']}
-                />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div> : (
-            <div className="mt-4 space-y-2 text-xs">
-              {dimensions.map(d => (
-                <div className="flex items-center justify-between gap-2" key={d.id}>
-                  <span>{d.shortLabelZh}</span>
-                  <span className="font-mono text-slate-600">{d.hasEvidence ? d.score + ' / 100' : '暂无数据'}</span>
-                </div>
-              ))}
-              <p className="text-[11px] text-slate-500">每个维度有练习记录后显示完整雷达图。仅勾选完成的课程不计为作答。</p>
-            </div>
+          <dl aria-label="六维练习摘要" className="mt-4 space-y-2 text-xs">
+            {dimensions.map(d => (
+              <div className="flex items-center justify-between gap-2" key={d.id}>
+                <dt>{d.shortLabelZh}</dt>
+                <dd className="font-mono text-slate-600">{d.hasEvidence ? d.score + ' / 100' : '暂无数据'}</dd>
+              </div>
+            ))}
+          </dl>
+          {results.length === dimensions.length ? (
+            <RadarDisclosure dimensions={dimensions} />
+          ) : (
+            <p className="mt-2 text-[11px] text-slate-500">每个维度有练习记录后可展开完整雷达图。仅勾选完成的课程不计为作答。</p>
           )}
 
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
