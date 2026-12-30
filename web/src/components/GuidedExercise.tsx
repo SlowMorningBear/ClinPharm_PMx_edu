@@ -29,6 +29,8 @@ interface ExerciseProps {
 export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps) {
   const [answers, setAnswers] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<(boolean | undefined)[]>([]);
+  const [sameField, setSameField] = useState(false);
+  const resultId = task.id + '-result';
   const form = useRef<HTMLFormElement>(null);
   const reference = useRef<HTMLDetailsElement>(null);
   const submitted = feedback.length > 0 && !feedback.includes(undefined);
@@ -36,10 +38,27 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
   const exercise = '实验 ' + task.id.split('-E')[1];
   const context = <span className="sr-only">，{exercise}</span>;
 
-  // Move only on submission, after the individual descriptions have updated.
+  // A live announcement can get lost when the submit button and the first error
+  // gain focus in quick succession. Put the outcome on the actual focus target.
+  const firstError = submitted ? feedback.indexOf(false) : -1;
+  const result = !submitted ? '' : correct === feedback.length
+    ? '全部读数正确，请继续自评推理。'
+    : '已答对 ' + correct + ' / ' + feedback.length + ' 项，请核对单位和操作顺序。';
   useEffect(() => {
-    if (submitted) form.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
-  }, [submitted, feedback]);
+    if (!submitted || sameField) return;
+    if (firstError < 0) {
+      reference.current?.querySelector('summary')?.focus();
+      return;
+    }
+    // Give the browser time to publish the new error descriptions. Don't steal focus back.
+    const origin = document.activeElement;
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === origin) {
+        form.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [submitted, feedback, firstError, sameField]);
   return (
     <section id={task.id} aria-labelledby={task.id + '-title'}
       className="min-w-0 space-y-3 rounded-2xl border border-pharma-200 bg-pharma-50/50 p-4 text-sm leading-relaxed text-slate-800">
@@ -51,7 +70,10 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
       {task.checks.length > 0 && (
         <form ref={form} aria-label={exercise + ' 的读数'} className="space-y-2" noValidate onSubmit={event => {
           event.preventDefault();
-          setFeedback(task.checks.map((check, i) => matchesReading(answers[i] ?? '', check)));
+          const results = task.checks.map((check, i) => matchesReading(answers[i] ?? '', check));
+          // Enter on the first invalid field will not move focus. Keep its live feedback.
+          setSameField(document.activeElement?.id === task.id + '-reading-' + results.indexOf(false));
+          setFeedback(results);
         }}>
           {task.checks.map((check, i) => {
             const id = task.id + '-reading-' + i;
@@ -62,7 +84,7 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
                   {/* Chromium exposes an empty numeric spinbutton to Orca as 0. Keep an unanswered field empty. */}
                   <input type="text" inputMode="decimal" autoComplete="off" spellCheck={false} id={id} required
                     className="min-h-10 w-32 scroll-my-24 rounded border border-slate-400 bg-white p-2 text-slate-900"
-                    aria-describedby={id + '-hint'} aria-invalid={feedback[i] === false}
+                    aria-describedby={id + '-hint' + (i === firstError && !sameField ? ' ' + resultId : '')} aria-invalid={feedback[i] === false}
                     value={answers[i] ?? ''} onChange={event => {
                       const next = answers.slice();
                       next[i] = event.target.value;
@@ -78,13 +100,15 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
             );
           })}
           <button className="rounded-lg bg-blue-800 px-4 py-2 font-semibold text-white" type="submit">核对读数{context}</button>
-          <p role="status" aria-atomic="true" className="font-medium">{submitted && (
-            correct === feedback.length ? '全部读数正确，请继续自评推理。' : '已答对 ' + correct + ' / ' + feedback.length + ' 项，请核对单位和操作顺序。'
-          )}</p>
+          <p id={resultId} role="status" aria-live="off" className="font-medium">
+            <span aria-live="polite" aria-atomic="true">{sameField && result}</span>
+            {!sameField && result}
+          </p>
         </form>
       )}
       <details ref={reference} className="rounded-lg bg-white p-3">
-        <summary className="cursor-pointer font-semibold">推理自评与参考解答{context}</summary>
+        <summary aria-describedby={submitted && firstError < 0 ? resultId : undefined}
+          className="cursor-pointer scroll-my-24 font-semibold">推理自评与参考解答{context}</summary>
         <ul className="my-2 list-disc space-y-1 pl-5">
           {task.rubricZh.map((criterion, i) => <li key={i}>{criterion}</li>)}
         </ul>

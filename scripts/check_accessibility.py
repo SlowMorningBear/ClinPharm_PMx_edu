@@ -168,11 +168,13 @@ def lesson_keyboard(page, cdp, url):
     submit.press('Enter')
     page.locator('#C105-E1-reading-0:focus').wait_for()
     invalid_focus('线性梯形总面积', '请填写数字')
-    assert '0 / 3' in status.text_content()
+    status.filter(has_text='0 / 3').wait_for()
+    invalid_focus('线性梯形总面积', '0 / 3')
     page.keyboard.type('0')
     assert first_reading() == '0'
     inputs.first.fill('0x8')
     submit.press('Enter')
+    page.locator('#C105-E1-reading-0:focus').wait_for()
     invalid_focus('线性梯形总面积', '请填写数字')
     inputs.first.fill('8')
     assert not status.text_content() and root.locator('[aria-invalid=true]').count() == 2
@@ -180,10 +182,30 @@ def lesson_keyboard(page, cdp, url):
     submit.press('Enter')
     page.locator('#C105-E1-reading-1:focus').wait_for()
     invalid_focus('下降段改用对数梯形', '请复算')
+    inputs.nth(1).fill('7.1')
+    inputs.nth(1).press('Enter')
+    status.filter(has_text='1 / 3').wait_for()
+    invalid_focus('下降段改用对数梯形', '请复算')
+    assert '1 / 3' in status.locator('[aria-live=polite]').text_content()
     inputs.nth(1).fill('7.771')
     inputs.last.fill('2.7')
     submit.press('Enter')
-    assert '全部读数正确' in status.text_content() and not root.locator('[aria-invalid=true]').count()
+    status.filter(has_text='全部读数正确').wait_for()
+    assert not root.locator('[aria-invalid=true]').count()
+    next_step = root.locator('summary')
+    for i in range(6):
+        # Alternate a button submission and pressing Enter from the last field.
+        # Editing immediately after grading must detach the previous result.
+        inputs.last.fill('1')
+        assert not status.text_content() and not next_step.get_attribute('aria-describedby')
+        inputs.last.fill('2.7')
+        (inputs.last if i % 2 else submit).press('Enter')
+        root.locator('summary:focus').wait_for()
+        assert not root.locator('details[open]').count()
+        assert next_step.get_attribute('aria-describedby') == status.get_attribute('id')
+        outcome = [n for n in tree() if n.get('role', {}).get('value') == 'DisclosureTriangle'
+                   and '实验 1' in n['name']['value'] and '推理自评' in n['name']['value']]
+        assert len(outcome) == 1 and '全部读数正确' in outcome[0]['description']['value']
     root.get_by_role('button', name='恢复本案参数').press('Enter')
     assert page.locator('#lesson-simulator:focus').count() and slider.input_value() == '36'
     assert not status.text_content() and not inputs.first.input_value()
