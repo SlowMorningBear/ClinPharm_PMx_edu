@@ -19,13 +19,14 @@ import {
   YAxis,
 } from 'recharts';
 import {
-  applyRowsRepair,
+  type NmTranRow,
   computeRowNca,
   DIRTY_DATA_LABS,
   evaluateDirtyDataLab,
   NONMEM_CLINIC_CASES,
 } from '@web/engine/pmxClinicEngine';
 import { useModeTabs } from './useModeTabs';
+import { ClinicComparison, ClinicLogReview } from './ClinicReview';
 
 type ClinicMode = 'NMTRAN_QC' | 'NONMEM_LST';
 
@@ -66,49 +67,26 @@ export const PmxClinicWorkbench: React.FC<{
     );
   };
 
-  const rawNca = useMemo(
-    () => computeRowNca(activeLab.rows, activeLab.dose_mg),
-    [activeLab]
-  );
-  const previewRepairedRows = useMemo(
-    () => applyRowsRepair(activeLab.rows, flaggedRowIds),
-    [activeLab, flaggedRowIds]
-  );
-  const repairedNca = useMemo(
-    () => computeRowNca(previewRepairedRows, activeLab.dose_mg),
-    [previewRepairedRows, activeLab.dose_mg]
-  );
-
   const qcEval = useMemo(
-    () => (qcLocked ? evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId) : null),
+    () => qcLocked ? evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId) : null,
     [qcLocked, activeLab, flaggedRowIds, chosenFixId]
   );
-
+  const rawNca = qcEval?.rawNca ?? computeRowNca(activeLab.rows, activeLab.dose_mg, activeLab.interval_hr);
   const chartData = useMemo(() => {
-    const rawMap = new Map<number, number>();
-    const repMap = new Map<number, number>();
-    const times = new Set<number>();
-
-    for (const r of activeLab.rows) {
-      if (r.evid === 0 && r.mdv === 0) {
-        times.add(r.time_hr);
-        rawMap.set(r.time_hr, r.dv_ngMl);
-      }
-    }
-    for (const r of previewRepairedRows) {
-      if (r.evid === 0 && r.mdv === 0) {
-        times.add(r.time_hr);
-        repMap.set(r.time_hr, r.dv_ngMl);
-      }
-    }
-    return Array.from(times)
-      .sort((a, b) => a - b)
-      .map((t) => ({
-        time_hr: t,
-        rawDv: rawMap.get(t) ?? null,
-        repairedDv: repMap.get(t) ?? null,
-      }));
-  }, [activeLab, previewRepairedRows]);
+    const profile = (rows: NmTranRow[]) => new Map(rows
+      .filter(r => r.evid === 0 && r.mdv === 0)
+      .map(r => [r.time_hr, r.dv_ngMl]));
+    const raw = profile(activeLab.rows);
+    const learner = profile(qcEval?.learner.rows ?? []);
+    const standard = profile(qcEval?.standard.rows ?? []);
+    const times = new Set([...raw.keys(), ...learner.keys(), ...standard.keys()]);
+    return [...times].sort((a, b) => a - b).map(time_hr => ({
+      time_hr,
+      rawDv: raw.get(time_hr) ?? null,
+      learnerDv: learner.get(time_hr) ?? null,
+      standardDv: standard.get(time_hr) ?? null,
+    }));
+  }, [activeLab, qcEval]);
 
   const activeNm = useMemo(
     () => NONMEM_CLINIC_CASES.find((c) => c.id === activeNmId) ?? NONMEM_CLINIC_CASES[0],
@@ -135,7 +113,7 @@ export const PmxClinicWorkbench: React.FC<{
             PMx 实战动手排错工坊：NM-TRAN 脏数据质检 & NONMEM .lst 报错诊所
           </h2>
           <p className="mt-1 text-xs text-[#5f6368]">
-            还原美国药企定量药理学家日常最高频的 12 项一线硬核实操：在真实 NM-TRAN 数据表中定位污染行并实时重算 NCA，以及解读报错 `.lst` 输出并修复控制流。
+            练习使用模拟记录和日志节选。质检模块根据你的处置重算观测指标，排错模块提供固定教学对照，不调用 NONMEM。
           </p>
         </div>
 
@@ -233,7 +211,7 @@ export const PmxClinicWorkbench: React.FC<{
               </p>
 
               <div className="text-xs font-semibold text-[#1f1f1f]">
-                第一步：点击勾选下表中你认为存在数据缺陷/污染的 NM-TRAN 记录行（已勾选 {flaggedRowIds.length} 行）
+                第一步 · 勾选需要核查的记录行（已勾选 {flaggedRowIds.length} 行）
               </div>
 
               <div role="region" aria-label="NM-TRAN 数据表" tabIndex={0} className="overflow-x-auto rounded-xl border border-[#dadce0]">
@@ -241,8 +219,10 @@ export const PmxClinicWorkbench: React.FC<{
                   <thead className="bg-[#f0f4f9] text-[#444746]">
                     <tr>
                       <th className="px-2.5 py-2">标记</th>
+                      <th className="px-2 py-2">行号</th>
                       <th className="px-2 py-2">ID</th>
                       <th className="px-2 py-2">TIME(h)</th>
+                      {activeLab.rows.some(r => r.nominalTime_hr !== undefined) && <th className="px-2 py-2">计划(h)</th>}
                       <th className="px-2 py-2">AMT</th>
                       <th className="px-2 py-2">DV</th>
                       <th className="px-2 py-2">UNIT</th>
@@ -276,13 +256,18 @@ export const PmxClinicWorkbench: React.FC<{
                             <input
                               type="checkbox"
                               checked={flagged}
+                              disabled={qcLocked}
                               readOnly
                               aria-label={`Flag NM-TRAN row ${r.rowId}`}
                               className="h-3.5 w-3.5 accent-[#1a73e8]"
                             />
                           </td>
+                          <td className="px-2 py-2">{r.rowId}</td>
                           <td className="px-2 py-2">{r.id}</td>
                           <td className="px-2 py-2 font-semibold">{r.time_hr}</td>
+                          {activeLab.rows.some(row => row.nominalTime_hr !== undefined) && (
+                            <td className="px-2 py-2">{r.nominalTime_hr ?? '—'}</td>
+                          )}
                           <td className="px-2 py-2">{r.amt_mg}</td>
                           <td className="px-2 py-2 font-semibold">{r.dv_ngMl}</td>
                           <td className="px-2 py-2">{r.unitLabel}</td>
@@ -303,7 +288,7 @@ export const PmxClinicWorkbench: React.FC<{
               {/* Step 2: Choose Root-Cause Remediation */}
               <div className="space-y-2 pt-1">
                 <div className="text-xs font-semibold text-[#1f1f1f]">
-                  第二步：选择最符合 US Pharma / FDA PopPK 规范的数据修复策略
+                  第二步 · 选择与记录证据相符的处置，留意作用范围
                 </div>
                 <div className="space-y-2">
                   {activeLab.fixOptions.map((opt) => {
@@ -313,6 +298,7 @@ export const PmxClinicWorkbench: React.FC<{
                         key={opt.id}
                         type="button"
                         disabled={qcLocked}
+                        aria-pressed={selected}
                         onClick={() => setChosenFixId(opt.id)}
                         className={`w-full rounded-xl border p-3 text-left transition ${
                           qcLocked
@@ -326,11 +312,13 @@ export const PmxClinicWorkbench: React.FC<{
                             : 'border-[#dadce0] bg-white hover:bg-[#f8f9fa]'
                         }`}
                       >
-                        <div className="text-xs font-semibold text-[#1f1f1f]">{opt.labelZh}</div>
+                        <div className="text-xs font-semibold text-[#1f1f1f]">
+                          {selected && '你的选择 · '}{qcLocked && opt.isOptimal && '本题参考 · '}{opt.labelZh}
+                        </div>
                         <p className="mt-1 text-[11px] text-[#5f6368]">{opt.descZh}</p>
                         {qcLocked && (
                           <p className="mt-1.5 text-[11px] font-medium text-[#1f1f1f]">
-                            评审点评：{opt.critiqueZh}
+                            {opt.critiqueZh}
                           </p>
                         )}
                       </button>
@@ -383,9 +371,9 @@ export const PmxClinicWorkbench: React.FC<{
                       命中 {qcEval.hits}/{qcEval.trueCorruptedIds.length} · 误标 {qcEval.falsePositives}
                     </span>
                   </div>
-                  <p className="mt-1.5">{qcEval.feedbackZh}</p>
+                  <p role="status" className="mt-1.5">{qcEval.feedbackZh} 参考行号 {qcEval.trueCorruptedIds.join('、')}。</p>
                   <p className="mt-2 border-t border-current/15 pt-2 text-[11px]">
-                    <strong>工业界铁律：</strong> {activeLab.pmxRuleTakeawayZh}
+                    <strong>复查提示</strong> · {activeLab.pmxRuleTakeawayZh}
                   </p>
                 </div>
               )}
@@ -394,62 +382,30 @@ export const PmxClinicWorkbench: React.FC<{
             {/* Right: Live Raw vs Repaired PK Profile & NCA Delta */}
             <div className="min-w-0 space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-5">
               <div className="text-xs font-semibold text-[#1f1f1f]">
-                实时 PK 曲线与修复前后 NCA 指标对比
+                观测曲线与 NCA 汇总 · DV 数值按 ng/mL 读取
               </div>
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
-                    <XAxis dataKey="time_hr" unit="h" fontSize={11} />
+                    <XAxis type="number" dataKey="time_hr" domain={['dataMin', 'dataMax']} unit="h" fontSize={11} />
                     <YAxis fontSize={11} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Line
-                      type="monotone"
-                      dataKey="rawDv"
-                      name="原始未洗数据 DV (ng/mL)"
-                      stroke="#d93025"
-                      strokeDasharray="4 4"
-                      strokeWidth={2}
-                      connectNulls
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="repairedDv"
-                      name="按当前勾选修复后 DV"
-                      stroke="#1a73e8"
-                      strokeWidth={2.5}
-                      connectNulls
-                    />
+                    <Line type="linear" dataKey="rawDv" name="原始 DV" stroke="#5f6368" strokeWidth={2} connectNulls />
+                    {qcEval && (
+                      <Line type="linear" dataKey="learnerDv" name="你的处置" stroke="#1a73e8" strokeWidth={3} connectNulls />
+                    )}
+                    {qcEval && (
+                      <Line type="linear" dataKey="standardDv" name="标准修复" stroke="#137333" strokeDasharray="4 4" strokeWidth={2} connectNulls />
+                    )}
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-
-              <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
-                <NcaCompareCard
-                  label="Cmax (ng/mL)"
-                  raw={`${rawNca.cmax_ngMl}`}
-                  repaired={`${repairedNca.cmax_ngMl}`}
-                />
-                <NcaCompareCard
-                  label="AUC0-t (ng·h/mL)"
-                  raw={`${rawNca.auc0t_ngHrMl}`}
-                  repaired={`${repairedNca.auc0t_ngHrMl}`}
-                />
-                <NcaCompareCard
-                  label="表观 t1/2 (h)"
-                  raw={`${rawNca.tHalf_hr}`}
-                  repaired={`${repairedNca.tHalf_hr}`}
-                />
-                <NcaCompareCard
-                  label="CL/F (L/h)"
-                  raw={`${rawNca.clOverF_Lhr}`}
-                  repaired={`${repairedNca.clOverF_Lhr}`}
-                />
-              </div>
+              <ClinicComparison lab={activeLab} raw={rawNca} evaluation={qcEval} />
 
               <div className="rounded-xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5 text-[11px] leading-relaxed text-[#444746]">
-                <strong className="text-[#1f1f1f]">FDA 审评关联：</strong> {activeLab.regulatoryImpactZh}
+                <strong className="text-[#1f1f1f]">记录与追溯</strong> · {activeLab.regulatoryImpactZh}
               </div>
             </div>
           </div>
@@ -503,7 +459,7 @@ export const PmxClinicWorkbench: React.FC<{
                     问题控制流 ({activeNm.code}.ctl)
                   </span>
                   <span className="font-mono text-[11px] text-rose-300">
-                    OFV={activeNm.baselineOfv} | κ={activeNm.baselineKappa}
+                    题设 OFV {activeNm.baselineOfv ?? '不可用'} | κ {activeNm.baselineKappa ?? '不可用'}
                   </span>
                 </div>
                 <pre role="region" aria-label="问题控制流" tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-sky-100 focus-visible:-outline-offset-2">
@@ -533,6 +489,7 @@ export const PmxClinicWorkbench: React.FC<{
                       key={opt.id}
                       type="button"
                       disabled={nmLocked}
+                      aria-pressed={sel}
                       onClick={() => setChosenNmOptId(opt.id)}
                       className={`w-full rounded-xl border p-3.5 text-left transition ${
                         nmLocked
@@ -546,15 +503,17 @@ export const PmxClinicWorkbench: React.FC<{
                           : 'border-[#dadce0] bg-white hover:bg-[#f8f9fa]'
                       }`}
                     >
-                      <div className="text-xs font-semibold text-[#1f1f1f]">{opt.labelZh}</div>
+                      <div className="text-xs font-semibold text-[#1f1f1f]">
+                        {sel && '你的选择 · '}{nmLocked && opt.isOptimal && '本题参考 · '}{opt.labelZh}
+                      </div>
                       {nmLocked && (
                         <div className="mt-2 space-y-2">
                           <div className="flex flex-wrap gap-2 font-mono text-[11px]">
                             <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#dadce0]">
-                              修复后 OFV: {opt.resultingOfv}
+                              示例 OFV {opt.resultingOfv ?? '不可用'}
                             </span>
                             <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#dadce0]">
-                              条件数 κ: {opt.resultingKappa}
+                              示例 κ {opt.resultingKappa ?? '不可用'}
                             </span>
                             <span
                               className={`rounded px-2 py-0.5 font-bold ${
@@ -563,7 +522,7 @@ export const PmxClinicWorkbench: React.FC<{
                                   : 'bg-[#fce8e6] text-[#c5221f]'
                               }`}
                             >
-                              $COV: {opt.covStepStatus}
+                              示例 $COV {opt.covStepStatus}
                             </span>
                           </div>
                           <p className="text-[11px] leading-relaxed text-[#444746]">{opt.critiqueZh}</p>
@@ -592,26 +551,18 @@ export const PmxClinicWorkbench: React.FC<{
                         : 'cursor-not-allowed bg-[#e8eaed] text-[#5f6368]'
                     }`}
                   >
-                    锁定排障方案并运行修复控制流
+                    提交排障选择并查看教学对照
                   </button>
                 </div>
               ) : (
                 chosenNmOpt && (
-                  <div className="space-y-3">
-                    <div className="overflow-hidden rounded-xl border border-[#dadce0] bg-slate-950">
-                      <div className="bg-slate-900 px-3.5 py-2 font-mono text-[11px] font-semibold text-emerald-300">
-                        修复后参考控制流片段
-                      </div>
-                      <pre role="region" aria-label="修复后参考控制流片段" tabIndex={0} className="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-emerald-100 focus-visible:-outline-offset-2">
-                        <code>
-                          {(activeNm.options.find((o) => o.isOptimal) ?? chosenNmOpt).codeFixSnippet}
-                        </code>
-                      </pre>
-                    </div>
-                    <div className="rounded-xl border border-[#a8c7fa] bg-[#f0f4f9] p-3 text-xs text-[#1967d2]">
-                      <strong>核心排障原则：</strong> {activeNm.takeawayZh}
-                    </div>
-                  </div>
+                  <>
+                    <ClinicLogReview lesson={activeNm} choice={chosenNmOpt} />
+                    <button type="button" onClick={() => selectNmCase(activeNm.id)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] px-4 py-2 text-xs font-medium">
+                      <RotateCcw className="h-3.5 w-3.5" />重新作答
+                    </button>
+                  </>
                 )
               )}
             </div>
@@ -622,17 +573,3 @@ export const PmxClinicWorkbench: React.FC<{
     </div>
   );
 };
-
-const NcaCompareCard: React.FC<{ label: string; raw: string; repaired: string }> = ({
-  label,
-  raw,
-  repaired,
-}) => (
-  <div className="rounded-xl border border-[#e8eaed] bg-[#f8f9fa] p-3">
-    <div className="text-[10px] font-medium text-[#5f6368]">{label}</div>
-    <div className="mt-1 flex items-baseline justify-between font-mono">
-      <span className="text-[11px] text-[#c5221f] line-through">{raw}</span>
-      <span className="text-sm font-bold text-[#137333]">{repaired}</span>
-    </div>
-  </div>
-);
