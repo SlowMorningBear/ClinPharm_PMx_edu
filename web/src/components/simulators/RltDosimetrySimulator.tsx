@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -51,37 +52,25 @@ export const RltDosimetrySimulator: React.FC = () => {
           <Slider
             label="患者肌酐清除率 CLcr"
             value={inp.clcr_mLMin}
-            min={20}
-            max={120}
-            step={5}
-            unit="mL/min"
+            {...sliderDomains.rlt_dosimetry.clcr_mLMin}
             onChange={(v) => setInp((p) => ({ ...p, clcr_mLMin: v }))}
           />
           <Slider
             label="单周期给药活度 (Activity)"
             value={inp.activityPerCycle_GBq}
-            min={3.7}
-            max={9.2}
-            step={0.1}
-            unit="GBq"
+            {...sliderDomains.rlt_dosimetry.activityPerCycle_GBq}
             onChange={(v) => setInp((p) => ({ ...p, activityPerCycle_GBq: v }))}
           />
           <Slider
             label="累计给药周期数 (Cycles)"
             value={inp.cycles}
-            min={2}
-            max={8}
-            step={1}
-            unit="周期"
+            {...sliderDomains.rlt_dosimetry.cycles}
             onChange={(v) => setInp((p) => ({ ...p, cycles: v }))}
           />
           <Slider
             label="正常肾生物清除半衰期"
             value={inp.tHalfBiolNormal_hr}
-            min={18}
-            max={84}
-            step={2}
-            unit="hr"
+            {...sliderDomains.rlt_dosimetry.tHalfBiolNormal_hr}
             onChange={(v) => setInp((p) => ({ ...p, tHalfBiolNormal_hr: v }))}
           />
 

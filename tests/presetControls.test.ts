@@ -5,6 +5,7 @@ import { renderToPipeableStream } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { CaseModuleSchema, SimulatorTypeSchema, type CaseModule } from '../library/schema/schemas';
 import { presetSchemas } from '../library/schema/presetParameters';
+import { sliderDomains } from '../library/schema/sliderDomains';
 import { isSliderValue } from '../library/schema/sliderRanges';
 import { SimulatorHost } from '../web/src/components/simulators/SimulatorHost';
 
@@ -16,7 +17,8 @@ function renderLesson({ id, act3Quantitative: act }: CaseModule): Promise<string
     const sink = new Writable({
       write(chunk, _encoding, done) { chunks.push(chunk); done(); },
     });
-    sink.on('finish', () => resolve(Buffer.concat(chunks).toString()));
+    // React 18 streaming SSR can zero-pad the end of a chunk inside a multibyte label.
+    sink.on('finish', () => resolve(Buffer.concat(chunks).toString().replaceAll('\0', '')));
     sink.on('error', reject);
     const stream = renderToPipeableStream(createElement(SimulatorHost, {
       caseId: id, type: act.simulatorType, preset: act.simulatorPreset,
@@ -44,6 +46,8 @@ it('renders every published case and checks each initial slider against the actu
     types.add(simulatorType);
     const html = await renderLesson(lesson);
     expect(html, lesson.id).not.toMatch(/正在按需加载定量模拟引擎|NaN|[+-]?Infinity/);
+    expect(html.match(/<input[^>]+type="number"[^>]+精确输入/g)?.length ?? 0, lesson.id)
+      .toBe(html.match(/<input[^>]+type="range"/g)?.length ?? 0);
     let index = 0;
     for (const [element] of html.matchAll(/<input\b[^>]*\btype="range"[^>]*>/g)) {
       const attr = (k: string) => Number(new RegExp(' ' + k + '="([^"]*)"').exec(element)?.[1]);
@@ -113,4 +117,37 @@ it('rejects invalid published values even in controls hidden on first load', () 
   rejected('cns_aria_sc_bridge', { scBioavailability: 1.1 });
   rejected('mcp_mod_dose_finding', { ed50: -1 });
   rejected('mcp_mod_dose_finding', { nPerArm: 30.5 });
+});
+
+
+it('rejects off-grid values for every slider, including secondary tabs and optional fields', () => {
+  let controls = 0;
+  for (const type of SimulatorTypeSchema.options) {
+    const act = acts.find(a => a.simulatorType === type)!;
+    for (const [key, range] of Object.entries(sliderDomains[type])) {
+      const label = type + '.' + key;
+      controls++;
+      expect(isSliderValue(range.max, range), label).toBe(true);
+      for (const invalid of [range.min - range.step, range.min + range.step / 2, range.max + range.step]) {
+        const validation = parseAct(act, { ...act.simulatorPreset!.params, [key]: invalid });
+        expect(validation.success, label).toBe(false);
+        expect(validation.error?.issues.some(i => i.path.includes(key)), label).toBe(true);
+      }
+    }
+  }
+  expect(controls).toBe(178);
+});
+
+it('keeps conditional days and dosing intervals consistent with the visible controls', () => {
+  const tce = acts.find(a => a.simulatorType === 'tce_mabel_sud')!;
+  const days = (step2Day: number, targetDay: number) =>
+    parseAct(tce, { ...tce.simulatorPreset!.params, tab: 'sud', step2Day, targetDay }).success;
+  expect(days(7, 8)).toBe(false);
+  expect(days(7, 9)).toBe(true);
+  const mad = acts.find(a => a.simulatorType === 'fih_sad_mad_escalation')!;
+  for (const tau of [12, 24, 168, 13]) {
+    expect(parseAct(mad, { ...mad.simulatorPreset!.params, tau }).success).toBe(tau !== 13);
+  }
+  const pbpk = acts.find(a => a.simulatorType === 'pbpk_tdi_autoinduction')!;
+  expect(parseAct(pbpk, { ...pbpk.simulatorPreset!.params, ki: 1.5 }).success).toBe(true);
 });

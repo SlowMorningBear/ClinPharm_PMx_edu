@@ -1,6 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
-import { useSliderLabel } from './useSliderLabel';
+import { PrecisionSlider as SliderRow } from './PrecisionSlider';
 import {
   Bar,
   BarChart,
@@ -24,38 +25,7 @@ import {
   type FihToxSpecies,
 } from '@web/engine/pkpdEngine';
 
-const SliderRow: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit?: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit = '', onChange }) => {
-  const range = useSliderLabel(label, value, unit);
-  return (
-    <label htmlFor={range.id} className="block space-y-1">
-      <span className="flex items-center justify-between text-xs">
-        <span className="font-medium text-[#444746]">{label}</span>
-        <span aria-hidden="true" className="font-mono font-semibold text-[#1967d2]">
-          {value}
-          {unit}
-        </span>
-      </span>
-      <input
-        {...range}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer"
-      />
-    </label>
-  );
-};
+
 
 // ============================================================================
 // 37. Pre-IND FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / EMA MABEL)
@@ -135,12 +105,12 @@ export const FihStartingDoseSimulator: React.FC = () => {
               </button>
             ))}
           </div>
-          <SliderRow label="动物 NOAEL / STD10 / HNSTD" value={noael} min={0.5} max={100} step={0.5} unit=" mg/kg" onChange={setNoael} />
-          <SliderRow label="FDA 2005 安全系数 SF" value={sf} min={10} max={100} step={5} unit="×" onChange={setSf} />
-          <SliderRow label="人源体外 MABEL EC20" value={ec20} min={0.05} max={50} step={0.05} unit=" nM" onChange={setEc20} />
-          <SliderRow label="人/动物靶点亲和力敏化比" value={affinityRatio} min={0.5} max={25} step={0.5} unit="×" onChange={setAffinityRatio} />
-          <SliderRow label="预测人清除率 CL" value={clLhr} min={0.01} max={60} step={0.001} unit=" L/hr" onChange={setClLhr} />
-          <SliderRow label="分子量 MW" value={mwDa} min={300} max={150000} step={10} unit=" Da" onChange={setMwDa} />
+          <SliderRow label="动物 NOAEL / STD10 / HNSTD" value={noael} {...sliderDomains.fih_starting_dose_translator.noael} onChange={setNoael} />
+          <SliderRow label="FDA 2005 安全系数 SF" value={sf} {...sliderDomains.fih_starting_dose_translator.sf} onChange={setSf} />
+          <SliderRow label="人源体外 MABEL EC20" value={ec20} {...sliderDomains.fih_starting_dose_translator.ec20} onChange={setEc20} />
+          <SliderRow label="人/动物靶点亲和力敏化比" value={affinityRatio} {...sliderDomains.fih_starting_dose_translator.affinityRatio} onChange={setAffinityRatio} />
+          <SliderRow label="预测人清除率 CL" value={clLhr} {...sliderDomains.fih_starting_dose_translator.clLhr} onChange={setClLhr} />
+          <SliderRow label="分子量 MW" value={mwDa} {...sliderDomains.fih_starting_dose_translator.mwDa} onChange={setMwDa} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -223,12 +193,12 @@ export const HumanPkPredictionSimulator: React.FC = () => {
           <div className="text-xs font-semibold text-[#1967d2]">
             多物种异速缩放（Mahmood RoE）与肝细胞 IVIVE 参数
           </div>
-          <SliderRow label="大鼠清除率 CL (0.25 kg)" value={ratCl} min={2} max={100} step={1} unit=" mL/min/kg" onChange={setRatCl} />
-          <SliderRow label="食蟹猴清除率 CL (5 kg)" value={cynoCl} min={1} max={40} step={0.5} unit=" mL/min/kg" onChange={setCynoCl} />
-          <SliderRow label="比格犬清除率 CL (10 kg)" value={dogCl} min={1} max={40} step={0.5} unit=" mL/min/kg" onChange={setDogCl} />
-          <SliderRow label="血浆游离分数比 fu_人/fu_猴" value={fuRatio} min={0.2} max={5.0} step={0.1} unit="×" onChange={setFuRatio} />
-          <SliderRow label="人肝细胞 CL_int,u" value={hepClint} min={1} max={150} step={1} unit=" µL/min/10^6" onChange={setHepClint} />
-          <SliderRow label="非 CYP 醛氧化酶（AO）占比" value={aoFrac} min={0} max={0.8} step={0.05} onChange={setAoFrac} />
+          <SliderRow label="大鼠清除率 CL (0.25 kg)" value={ratCl} {...sliderDomains.human_pk_ivive_allometry.ratCl} onChange={setRatCl} />
+          <SliderRow label="食蟹猴清除率 CL (5 kg)" value={cynoCl} {...sliderDomains.human_pk_ivive_allometry.cynoCl} onChange={setCynoCl} />
+          <SliderRow label="比格犬清除率 CL (10 kg)" value={dogCl} {...sliderDomains.human_pk_ivive_allometry.dogCl} onChange={setDogCl} />
+          <SliderRow label="血浆游离分数比 fu_人/fu_猴" value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
+          <SliderRow label="人肝细胞 CL_int,u" value={hepClint} {...sliderDomains.human_pk_ivive_allometry.hepClint} onChange={setHepClint} />
+          <SliderRow label="非 CYP 醛氧化酶（AO）占比" value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -330,10 +300,10 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
               </button>
             ))}
           </div>
-          <SliderRow label="Cohort 1 起始剂量" value={startDose} min={1} max={50} step={1} unit=" mg" onChange={setStartDose} />
-          <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} min={0.55} max={1.55} step={0.01} onChange={setBeta} />
-          <SliderRow label="消除半衰期 t1/2" value={halfLife} min={4} max={144} step={1} unit=" hr" onChange={setHalfLife} />
-          <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} min={50} max={1000} step={5} unit=" µg·h/mL" onChange={setCap} />
+          <SliderRow label="Cohort 1 起始剂量" value={startDose} {...sliderDomains.fih_sad_mad_escalation.startDose} onChange={setStartDose} />
+          <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} {...sliderDomains.fih_sad_mad_escalation.beta} onChange={setBeta} />
+          <SliderRow label="消除半衰期 t1/2" value={halfLife} {...sliderDomains.fih_sad_mad_escalation.halfLife} onChange={setHalfLife} />
+          <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} {...sliderDomains.fih_sad_mad_escalation.cap} onChange={setCap} />
           <div className="grid grid-cols-2 gap-1.5">
             {[12, 24, 168].map((t) => (
               <button
@@ -433,12 +403,12 @@ export const FihSafetyMistSimulator: React.FC = () => {
           <div className="text-xs font-semibold text-[#1967d2]">
             Pre-IND hERG / 种属 fu 漂移 / FDA 2020 MIST 核查
           </div>
-          <SliderRow label="体外 hERG IC50" value={herg} min={0.5} max={100} step={0.5} unit=" µM" onChange={setHerg} />
-          <SliderRow label="预测人治疗总 Cmax" value={cmax} min={0.1} max={20} step={0.1} unit=" µM" onChange={setCmax} />
-          <SliderRow label="人血浆游离分数 fu_human" value={fuH} min={0.01} max={0.5} step={0.01} onChange={setFuH} />
-          <SliderRow label="毒理动物游离分数 fu_tox" value={fuA} min={0.01} max={0.5} step={0.01} onChange={setFuA} />
-          <SliderRow label="人代谢物占总相关暴露 %" value={metPct} min={2} max={45} step={1} unit="%" onChange={setMetPct} />
-          <SliderRow label="毒理动物/人代谢物覆盖比" value={metCov} min={0.05} max={2.0} step={0.05} unit="×" onChange={setMetCov} />
+          <SliderRow label="体外 hERG IC50" value={herg} {...sliderDomains.fih_safety_margin_mist.herg} onChange={setHerg} />
+          <SliderRow label="预测人治疗总 Cmax" value={cmax} {...sliderDomains.fih_safety_margin_mist.cmax} onChange={setCmax} />
+          <SliderRow label="人血浆游离分数 fu_human" value={fuH} {...sliderDomains.fih_safety_margin_mist.fuH} onChange={setFuH} />
+          <SliderRow label="毒理动物游离分数 fu_tox" value={fuA} {...sliderDomains.fih_safety_margin_mist.fuA} onChange={setFuA} />
+          <SliderRow label="人代谢物占总相关暴露 %" value={metPct} {...sliderDomains.fih_safety_margin_mist.metPct} onChange={setMetPct} />
+          <SliderRow label="毒理动物/人代谢物覆盖比" value={metCov} {...sliderDomains.fih_safety_margin_mist.metCov} onChange={setMetCov} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">

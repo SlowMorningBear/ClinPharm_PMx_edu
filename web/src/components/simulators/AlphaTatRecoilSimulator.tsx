@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -50,37 +51,25 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
           <Slider
             label="单周期给药活度 (8 MBq ≈ 100 kBq/kg)"
             value={inp.activityPerCycle_MBq}
-            min={3}
-            max={12}
-            step={0.5}
-            unit="MBq"
+            {...sliderDomains.alpha_tat_recoil.activityPerCycle_MBq}
             onChange={(v) => setInp((p) => ({ ...p, activityPerCycle_MBq: v }))}
           />
           <Slider
             label="总给药周期数 (Q8W)"
             value={inp.cycles}
-            min={2}
-            max={6}
-            step={1}
-            unit="周期"
+            {...sliderDomains.alpha_tat_recoil.cycles}
             onChange={(v) => setInp((p) => ({ ...p, cycles: v }))}
           />
           <Slider
             label="反冲子体 (Bi-213) 肾皮质重分布比例"
             value={inp.recoilKidneyRedistPct}
-            min={0}
-            max={60}
-            step={5}
-            unit="%"
+            {...sliderDomains.alpha_tat_recoil.recoilKidneyRedistPct}
             onChange={(v) => setInp((p) => ({ ...p, recoilKidneyRedistPct: v }))}
           />
           <Slider
             label="高 LET α 射线相对生物学效应 (RBE)"
             value={inp.rbeFactor}
-            min={1}
-            max={5}
-            step={1}
-            unit="×"
+            {...sliderDomains.alpha_tat_recoil.rbeFactor}
             onChange={(v) => setInp((p) => ({ ...p, rbeFactor: v }))}
           />
         </div>

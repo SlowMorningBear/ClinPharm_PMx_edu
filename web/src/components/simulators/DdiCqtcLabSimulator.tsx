@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -101,46 +102,31 @@ export const DdiCqtcLabSimulator: React.FC = () => {
             <Slider
               label="Object Drug CYP3A4 代谢占比 fm"
               value={ddiIn.fmCyp3a4}
-              min={0.05}
-              max={0.95}
-              step={0.01}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.fmCyp3a4}
               onChange={(v) => setDdiIn((p) => ({ ...p, fmCyp3a4: v }))}
             />
             <Slider
               label="合用抑制剂抑制效率 f_inh (强≈0.9 / 中≈0.65)"
               value={ddiIn.inhibitorEfficiency}
-              min={0.2}
-              max={0.95}
-              step={0.01}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.inhibitorEfficiency}
               onChange={(v) => setDdiIn((p) => ({ ...p, inhibitorEfficiency: v }))}
             />
             <Slider
               label="Precipitant 系统游离峰浓 Imax,u"
               value={ddiIn.imaxU_uM}
-              min={0.01}
-              max={1.0}
-              step={0.01}
-              unit="µM"
+              {...sliderDomains.ddi_cqtc_lab.imaxU_uM}
               onChange={(v) => setDdiIn((p) => ({ ...p, imaxU_uM: v }))}
             />
             <Slider
               label="CYP3A4 可逆抑制常数 Ki,u"
               value={ddiIn.kiU_uM}
-              min={0.05}
-              max={20}
-              step={0.05}
-              unit="µM"
+              {...sliderDomains.ddi_cqtc_lab.kiU_uM}
               onChange={(v) => setDdiIn((p) => ({ ...p, kiU_uM: v }))}
             />
             <Slider
               label="口服最高单次剂量 Dose"
               value={ddiIn.dose_mg}
-              min={20}
-              max={600}
-              step={10}
-              unit="mg"
+              {...sliderDomains.ddi_cqtc_lab.dose_mg}
               onChange={(v) => setDdiIn((p) => ({ ...p, dose_mg: v }))}
             />
           </div>
@@ -201,28 +187,19 @@ export const DdiCqtcLabSimulator: React.FC = () => {
             <Slider
               label="最高临床暴露倍数 (HCES / 1×Cmax)"
               value={cqtcIn.supratherapeuticMultiplier}
-              min={1.0}
-              max={3.0}
-              step={0.1}
-              unit="×"
+              {...sliderDomains.ddi_cqtc_lab.supratherapeuticMultiplier}
               onChange={(v) => setCqtcIn((p) => ({ ...p, supratherapeuticMultiplier: v }))}
             />
             <Slider
               label="C-QTc 斜率 β1 (ms per ng/mL)"
               value={cqtcIn.slope_msPerNgMl}
-              min={0.0}
-              max={0.012}
-              step={0.0005}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.slope_msPerNgMl}
               onChange={(v) => setCqtcIn((p) => ({ ...p, slope_msPerNgMl: v }))}
             />
             <Slider
               label="斜率标准误 SE(β1) (反映 ECG 噪声)"
               value={cqtcIn.seSlope_msPerNgMl}
-              min={0.0005}
-              max={0.004}
-              step={0.0001}
-              unit=""
+              {...sliderDomains.ddi_cqtc_lab.seSlope_msPerNgMl}
               onChange={(v) => setCqtcIn((p) => ({ ...p, seSlope_msPerNgMl: v }))}
             />
             <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">

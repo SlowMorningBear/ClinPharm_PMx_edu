@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -54,37 +55,25 @@ export const OptimusErSimulator: React.FC = () => {
           <Slider
             label="评估候选剂量 (QD)"
             value={inp.selectedDose_mg}
-            min={60}
-            max={960}
-            step={20}
-            unit="mg"
+            {...sliderDomains.optimus_er_tradeoff.selectedDose_mg}
             onChange={(v) => setInp((p) => ({ ...p, selectedDose_mg: v }))}
           />
           <Slider
             label="吸收饱和半数剂量 D50,abs"
             value={inp.d50Abs_mg}
-            min={60}
-            max={400}
-            step={20}
-            unit="mg"
+            {...sliderDomains.optimus_er_tradeoff.d50Abs_mg}
             onChange={(v) => setInp((p) => ({ ...p, d50Abs_mg: v }))}
           />
           <Slider
             label="疗效半数暴露 EC50,eff"
             value={inp.ec50Eff_ugHrMl}
-            min={15}
-            max={75}
-            step={1}
-            unit="µg·h/mL"
+            {...sliderDomains.optimus_er_tradeoff.ec50Eff_ugHrMl}
             onChange={(v) => setInp((p) => ({ ...p, ec50Eff_ugHrMl: v }))}
           />
           <Slider
             label="胃肠道局部剂量毒性斜率 β_GI"
             value={inp.giToxSlopePer100mg}
-            min={0.05}
-            max={0.4}
-            step={0.01}
-            unit="/100mg"
+            {...sliderDomains.optimus_er_tradeoff.giToxSlopePer100mg}
             onChange={(v) => setInp((p) => ({ ...p, giToxSlopePer100mg: v }))}
           />
           <div className="rounded-lg border border-indigo-100 bg-indigo-50/60 p-3 text-xs text-indigo-900">

@@ -1,6 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
-import { useSliderLabel } from './useSliderLabel';
+import { PrecisionSlider as SliderRow } from './PrecisionSlider';
 import {
   Bar,
   BarChart,
@@ -22,38 +23,7 @@ import {
   type McpTrueShape,
 } from '@web/engine/pkpdEngine';
 
-const SliderRow: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit?: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit = '', onChange }) => {
-  const range = useSliderLabel(label, value, unit);
-  return (
-    <label htmlFor={range.id} className="block space-y-1">
-      <span className="flex items-center justify-between text-xs">
-        <span className="font-medium text-slate-700">{label}</span>
-        <span aria-hidden="true" className="font-mono font-semibold text-pharma-700">
-          {value}
-          {unit}
-        </span>
-      </span>
-      <input
-        {...range}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer accent-pharma-600"
-      />
-    </label>
-  );
-};
+
 
 // ============================================================================
 // 33. Phase 2 MCP-Mod Dose-Finding Simulator (Bretz 2005 / FDA Fit-for-Purpose)
@@ -112,13 +82,13 @@ export const McpModDoseFindingSimulator: React.FC = () => {
               ))}
             </div>
           </div>
-          <SliderRow label="效应尺度" value={emaxEffect} min={6} max={30} step={1} unit=" pts" onChange={setEmaxEffect} />
+          <SliderRow label="效应尺度" value={emaxEffect} {...sliderDomains.mcp_mod_dose_finding.emaxEffect} onChange={setEmaxEffect} />
           {(trueShape === 'EMAX' || trueShape === 'SIGMOID_EMAX') && (
-            <SliderRow label="设定 ED50" value={ed50} min={10} max={150} step={5} unit=" mg" onChange={setEd50} />
+            <SliderRow label="设定 ED50" value={ed50} {...sliderDomains.mcp_mod_dose_finding.ed50} onChange={setEd50} />
           )}
-          <SliderRow label="每剂量臂样本量 N (5 臂)" value={nPerArm} min={25} max={120} step={5} unit=" 例" onChange={setNPerArm} />
-          <SliderRow label="终点残差标准差 σ" value={residualSd} min={12} max={35} step={1} unit=" pts" onChange={setResidualSd} />
-          <SliderRow label="临床相关阈值 Δ (MED)" value={targetDelta} min={6} max={20} step={1} unit=" pts" onChange={setTargetDelta} />
+          <SliderRow label="每剂量臂样本量 N (5 臂)" value={nPerArm} {...sliderDomains.mcp_mod_dose_finding.nPerArm} onChange={setNPerArm} />
+          <SliderRow label="终点残差标准差 σ" value={residualSd} {...sliderDomains.mcp_mod_dose_finding.residualSd} onChange={setResidualSd} />
+          <SliderRow label="临床相关阈值 Δ (MED)" value={targetDelta} {...sliderDomains.mcp_mod_dose_finding.targetDelta} onChange={setTargetDelta} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -223,10 +193,10 @@ export const NeonatalOntogenySimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             Rhodin 2009 肾脏 + CYP3A4 成熟度定标
           </div>
-          <SliderRow label="胎龄+日龄 PMA (40=足月)" value={pmaWk} min={26} max={92} step={1} unit=" wk" onChange={setPmaWk} />
-          <SliderRow label="新生儿/婴幼儿体重 WT" value={weightKg} min={0.8} max={12} step={0.1} unit=" kg" onChange={setWeightKg} />
-          <SliderRow label="肾脏清除占比 f_renal" value={fRenal} min={0} max={1} step={0.05} onChange={setFRenal} />
-          <SliderRow label="拟定单次剂量" value={doseMgKg} min={5} max={40} step={1} unit=" mg/kg" onChange={setDoseMgKg} />
+          <SliderRow label="胎龄+日龄 PMA (40=足月)" value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
+          <SliderRow label="新生儿/婴幼儿体重 WT" value={weightKg} {...sliderDomains.neonatal_ontogeny_pbpk.weightKg} onChange={setWeightKg} />
+          <SliderRow label="肾脏清除占比 f_renal" value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
+          <SliderRow label="拟定单次剂量" value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">给药间隔 τ</div>
             <div className="grid grid-cols-4 gap-1.5">
@@ -332,11 +302,11 @@ export const VaccinePersistenceSimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             双指数抗体衰减 + Khoury 2021 CoP 保护模型
           </div>
-          <SliderRow label="初免峰值滴度 (相对康复者)" value={peakTiter} min={0.5} max={8} step={0.1} unit="×" onChange={setPeakTiter} />
-          <SliderRow label="长寿浆细胞比例 f_LLPC" value={llpcFrac} min={0.05} max={0.45} step={0.01} onChange={setLlpcFrac} />
-          <SliderRow label="短寿浆母细胞半衰期 t1/2" value={slpcT12} min={25} max={90} step={5} unit=" d" onChange={setSlpcT12} />
-          <SliderRow label="长寿浆细胞半衰期 t1/2" value={llpcT12} min={365} max={1800} step={5} unit=" d" onChange={setLlpcT12} />
-          <SliderRow label="变异株中和逃逸折损" value={variantDrop} min={1} max={12} step={0.5} unit="×" onChange={setVariantDrop} />
+          <SliderRow label="初免峰值滴度 (相对康复者)" value={peakTiter} {...sliderDomains.vaccine_immune_persistence.peakTiter} onChange={setPeakTiter} />
+          <SliderRow label="长寿浆细胞比例 f_LLPC" value={llpcFrac} {...sliderDomains.vaccine_immune_persistence.llpcFrac} onChange={setLlpcFrac} />
+          <SliderRow label="短寿浆母细胞半衰期 t1/2" value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
+          <SliderRow label="长寿浆细胞半衰期 t1/2" value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
+          <SliderRow label="变异株中和逃逸折损" value={variantDrop} {...sliderDomains.vaccine_immune_persistence.variantDrop} onChange={setVariantDrop} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">加强针接种时机</div>
             <div className="grid grid-cols-5 gap-1">
@@ -440,11 +410,11 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             经口吸入 OIP 肺部区域 PBBM & 活性炭阻断
           </div>
-          <SliderRow label="空气动力学粒径 MMAD" value={mmad} min={1.5} max={6.0} step={0.1} unit=" µm" onChange={setMmad} />
-          <SliderRow label="吸气峰流速 PIFR" value={pifr} min={30} max={90} step={5} unit=" L/min" onChange={setPifr} />
-          <SliderRow label="肺液溶出速率 k_diss" value={kDiss} min={0.08} max={2.5} step={0.01} unit=" /hr" onChange={setKDiss} />
-          <SliderRow label="中央气道纤毛清除 k_MCC" value={kMcc} min={0.15} max={0.8} step={0.05} unit=" /hr" onChange={setKMcc} />
-          <SliderRow label="吞咽胃肠口服生物利用度 F_oral" value={oralF} min={1} max={40} step={1} unit="%" onChange={setOralF} />
+          <SliderRow label="空气动力学粒径 MMAD" value={mmad} {...sliderDomains.pulmonary_oip_pbbm.mmad} onChange={setMmad} />
+          <SliderRow label="吸气峰流速 PIFR" value={pifr} {...sliderDomains.pulmonary_oip_pbbm.pifr} onChange={setPifr} />
+          <SliderRow label="肺液溶出速率 k_diss" value={kDiss} {...sliderDomains.pulmonary_oip_pbbm.kDiss} onChange={setKDiss} />
+          <SliderRow label="中央气道纤毛清除 k_MCC" value={kMcc} {...sliderDomains.pulmonary_oip_pbbm.kMcc} onChange={setKMcc} />
+          <SliderRow label="吞咽胃肠口服生物利用度 F_oral" value={oralF} {...sliderDomains.pulmonary_oip_pbbm.oralF} onChange={setOralF} />
           <button
             onClick={() => setCharcoalBlock((v) => !v)}
             className={`w-full rounded-lg px-3 py-2 text-xs font-bold transition ${

@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -53,37 +54,25 @@ export const PediatricBridgeSimulator: React.FC = () => {
           <Slider
             label="Tier 1 (15–<30 kg) Q4W 剂量"
             value={inp.tier1Dose_mg}
-            min={100}
-            max={600}
-            step={50}
-            unit="mg"
+            {...sliderDomains.pediatric_allometry.tier1Dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, tier1Dose_mg: v }))}
           />
           <Slider
             label="Tier 2 (30–<60 kg) Q2W 剂量"
             value={inp.tier2Dose_mg}
-            min={100}
-            max={400}
-            step={50}
-            unit="mg"
+            {...sliderDomains.pediatric_allometry.tier2Dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, tier2Dose_mg: v }))}
           />
           <Slider
             label="Tier 3 (≥60 kg) Q2W 剂量"
             value={inp.tier3Dose_mg}
-            min={200}
-            max={400}
-            step={50}
-            unit="mg"
+            {...sliderDomains.pediatric_allometry.tier3Dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, tier3Dose_mg: v }))}
           />
           <Slider
             label="清除率异速缩放指数 θ_allom"
             value={inp.allometricExponent}
-            min={0.5}
-            max={1.0}
-            step={0.05}
-            unit=""
+            {...sliderDomains.pediatric_allometry.allometricExponent}
             onChange={(v) => setInp((p) => ({ ...p, allometricExponent: v }))}
           />
           <div

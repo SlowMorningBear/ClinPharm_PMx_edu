@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -49,19 +50,13 @@ export const CartCkSimulator: React.FC = () => {
           <Slider
             label="输注 CAR+ T 细胞剂量"
             value={inp.infusedDose_millions}
-            min={50}
-            max={250}
-            step={5}
-            unit="M cells"
+            {...sliderDomains.cart_cellular_kinetics.infusedDose_millions}
             onChange={(v) => setInp((p) => ({ ...p, infusedDose_millions: v }))}
           />
           <Slider
             label="基线肿瘤抗原负荷 (相对倍率)"
             value={inp.baselineTumorBurden}
-            min={0.3}
-            max={2.4}
-            step={0.1}
-            unit="×"
+            {...sliderDomains.cart_cellular_kinetics.baselineTumorBurden}
             onChange={(v) => setInp((p) => ({ ...p, baselineTumorBurden: v }))}
           />
           <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">

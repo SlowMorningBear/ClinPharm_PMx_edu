@@ -202,6 +202,26 @@ async function checkApp(client) {
   await click('恢复本案参数并重做本题');
   await wait('Exercise reset', () => [...document.querySelectorAll('#C105-E1 input')].every(el => el.value === '')
     && document.activeElement.id === 'lesson-simulator');
+  const enterHalfLife = (number) => client.eval((number) => {
+    const input = document.querySelector('input[type=number][aria-label*="消除半衰期"]');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, number);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  }, number);
+  await enterHalfLife('72.5');
+  await wait('Reject a half-step without changing the simulation', () =>
+    document.querySelector('input[type=number][aria-label*="消除半衰期"]').getAttribute('aria-invalid') === 'true'
+      && document.body.innerText.includes('t1/2=36h'));
+  await enterHalfLife('72');
+  await wait('Exact entry updates the simulation', () => document.body.innerText.includes('t1/2=72h'));
+  await slider('消除半衰期', 24);
+  await wait('Slider updates the precise value', () =>
+    document.querySelector('input[type=number][aria-label*="消除半衰期"]').value === '24');
+  await route('#/case/C103/act3', 'MAD Q168H');
+  await click('MAD Q24H');
+  await click('MAD Q168H');
+  await wait('Weekly preset can be selected again', () =>
+    [...document.querySelectorAll('button[aria-pressed=true]')].some(b => b.innerText === 'MAD Q168H'));
   await wait('Act 3 defers vault resources', () => performance.getEntriesByType('resource')
     .every((r) => !/(guidances|precedents)-/.test(r.name)));
   await route('#/case/C106', '中文场景导读与核心矛盾');

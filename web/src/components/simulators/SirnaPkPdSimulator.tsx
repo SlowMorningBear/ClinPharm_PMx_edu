@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -51,28 +52,19 @@ export const SirnaPkPdSimulator: React.FC = () => {
           <Slider
             label="单次皮下剂量 (Inclisiran=284mg)"
             value={inp.dose_mg}
-            min={100}
-            max={400}
-            step={2}
-            unit="mg"
+            {...sliderDomains.sirna_pkpd_decouple.dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
           <Slider
             label="维持给药间隔 (Q6M = 180d)"
             value={inp.maintenanceInterval_days}
-            min={90}
-            max={360}
-            step={30}
-            unit="天"
+            {...sliderDomains.sirna_pkpd_decouple.maintenanceInterval_days}
             onChange={(v) => setInp((p) => ({ ...p, maintenanceInterval_days: v }))}
           />
           <Slider
             label="肝脏 ASGPR 相对摄取倍数 (基准 1)"
             value={inp.hepaticUptakeFactor}
-            min={0.4}
-            max={1.6}
-            step={0.05}
-            unit=""
+            {...sliderDomains.sirna_pkpd_decouple.hepaticUptakeFactor}
             onChange={(v) => setInp((p) => ({ ...p, hepaticUptakeFactor: v }))}
           />
           <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-700">

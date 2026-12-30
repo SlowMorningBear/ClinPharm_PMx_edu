@@ -1,6 +1,7 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
-import { useSliderLabel } from './useSliderLabel';
+import { PrecisionSlider as Slider } from './PrecisionSlider';
 import {
   Area,
   AreaChart,
@@ -94,55 +95,37 @@ export const TceMabelSudSimulator: React.FC = () => {
             <Slider
               label="体外 MABEL EC10 浓度 (nM)"
               value={mabelIn.mabelConc_nM}
-              min={0.005}
-              max={0.2}
-              step={0.005}
-              unit="nM"
+              {...sliderDomains.tce_mabel_sud.mabelConc_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, mabelConc_nM: v }))}
             />
             <Slider
               label="分子量 MW (IgG≈150 / BiTE≈55)"
               value={mabelIn.mw_kDa}
-              min={50}
-              max={200}
-              step={5}
-              unit="kDa"
+              {...sliderDomains.tce_mabel_sud.mw_kDa}
               onChange={(v) => setMabelIn((p) => ({ ...p, mw_kDa: v }))}
             />
             <Slider
               label="食蟹猴 GLP NOAEL"
               value={mabelIn.noaelCyno_mgKg}
-              min={0.1}
-              max={5.0}
-              step={0.1}
-              unit="mg/kg"
+              {...sliderDomains.tce_mabel_sud.noaelCyno_mgKg}
               onChange={(v) => setMabelIn((p) => ({ ...p, noaelCyno_mgKg: v }))}
             />
             <Slider
               label="肿瘤靶点结合 Kd (Tumor)"
               value={mabelIn.kdTumor_nM}
-              min={0.1}
-              max={10}
-              step={0.1}
-              unit="nM"
+              {...sliderDomains.tce_mabel_sud.kdTumor_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, kdTumor_nM: v }))}
             />
             <Slider
               label="人 T 细胞 CD3 结合 Kd"
               value={mabelIn.kdCd3_nM}
-              min={1}
-              max={100}
-              step={1}
-              unit="nM"
+              {...sliderDomains.tce_mabel_sud.kdCd3_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, kdCd3_nM: v }))}
             />
             <Slider
               label="生物利用度 F (IV=1.0, SC≈0.6)"
               value={mabelIn.bioavailability}
-              min={0.4}
-              max={1.0}
-              step={0.05}
-              unit=""
+              {...sliderDomains.tce_mabel_sud.bioavailability}
               onChange={(v) => setMabelIn((p) => ({ ...p, bioavailability: v }))}
             />
           </div>
@@ -229,37 +212,25 @@ export const TceMabelSudSimulator: React.FC = () => {
             <Slider
               label="目标维持剂量 (Target Dose)"
               value={sudIn.targetDose_mg}
-              min={5}
-              max={30}
-              step={1}
-              unit="mg"
+              {...sliderDomains.tce_mabel_sud.targetDose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, targetDose_mg: v }))}
             />
             <Slider
               label="Day 1 首步脱敏剂量 (Step 1)"
               value={sudIn.step1Dose_mg}
-              min={0.2}
-              max={5}
-              step={0.2}
-              unit="mg"
+              {...sliderDomains.tce_mabel_sud.step1Dose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, step1Dose_mg: v }))}
             />
             <Slider
               label="第二步过渡剂量 (Step 2)"
               value={sudIn.step2Dose_mg}
-              min={1}
-              max={15}
-              step={0.5}
-              unit="mg"
+              {...sliderDomains.tce_mabel_sud.step2Dose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, step2Dose_mg: v }))}
             />
             <Slider
               label="Step 2 给药日 (Day)"
               value={sudIn.step2Day}
-              min={2}
-              max={7}
-              step={1}
-              unit="d"
+              {...sliderDomains.tce_mabel_sud.step2Day}
               onChange={(v) =>
                 setSudIn((p) => ({ ...p, step2Day: v, targetDay: Math.max(p.targetDay, v + 2) }))
               }
@@ -267,10 +238,7 @@ export const TceMabelSudSimulator: React.FC = () => {
             <Slider
               label="首次全剂量日 (Target Day)"
               value={sudIn.targetDay}
-              min={sudIn.step2Day + 2}
-              max={14}
-              step={1}
-              unit="d"
+              {...sliderDomains.tce_mabel_sud.targetDay} min={sudIn.step2Day + 2}
               onChange={(v) => setSudIn((p) => ({ ...p, targetDay: v }))}
             />
             <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-600">
@@ -352,37 +320,7 @@ export const TceMabelSudSimulator: React.FC = () => {
   );
 };
 
-export const Slider: React.FC<{
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit: string;
-  onChange: (v: number) => void;
-}> = ({ label, value, min, max, step, unit, onChange }) => {
-  const range = useSliderLabel(label, value, unit);
-  return (
-    <label htmlFor={range.id} className="block">
-      <span className="mb-1 flex items-center justify-between text-xs">
-        <span className="font-medium text-slate-700">{label}</span>
-        <span aria-hidden="true" className="font-mono font-semibold text-pharma-700">
-          {value} {unit}
-        </span>
-      </span>
-      <input
-        {...range}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-pharma-600"
-      />
-    </label>
-  );
-};
+export { Slider };
 
 export const KpiCard: React.FC<{
   label: string;

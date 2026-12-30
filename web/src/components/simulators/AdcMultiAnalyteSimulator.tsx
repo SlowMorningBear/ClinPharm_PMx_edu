@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -50,37 +51,25 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
           <Slider
             label="Q3W 静脉剂量"
             value={inp.dose_mgKg}
-            min={1.8}
-            max={7.4}
-            step={0.2}
-            unit="mg/kg"
+            {...sliderDomains.adc_multianalyte.dose_mgKg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mgKg: v }))}
           />
           <Slider
             label="CYP3A/OATP DDI 载荷暴露倍数"
             value={inp.ddiAucFactor}
-            min={1.0}
-            max={2.5}
-            step={0.05}
-            unit="×"
+            {...sliderDomains.adc_multianalyte.ddiAucFactor}
             onChange={(v) => setInp((p) => ({ ...p, ddiAucFactor: v }))}
           />
           <Slider
             label="载荷清除相对倍数 (基准 1)"
             value={inp.renalFactor}
-            min={0.5}
-            max={1.1}
-            step={0.05}
-            unit="(1=正常)"
+            {...sliderDomains.adc_multianalyte.renalFactor}
             onChange={(v) => setInp((p) => ({ ...p, renalFactor: v }))}
           />
           <Slider
             label="血浆接头脱偶联速率 k_dec"
             value={inp.linkerDeconjRate_perDay}
-            min={0.01}
-            max={0.08}
-            step={0.005}
-            unit="/day"
+            {...sliderDomains.adc_multianalyte.linkerDeconjRate_perDay}
             onChange={(v) => setInp((p) => ({ ...p, linkerDeconjRate_perDay: v }))}
           />
           <div className="flex flex-wrap gap-1.5 pt-1">

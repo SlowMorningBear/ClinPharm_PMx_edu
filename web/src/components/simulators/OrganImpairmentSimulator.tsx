@@ -1,3 +1,4 @@
+import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -52,37 +53,25 @@ export const OrganImpairmentSimulator: React.FC = () => {
           <Slider
             label="肾脏原形排泄占比 fe,renal"
             value={inp.feRenal}
-            min={0.05}
-            max={0.9}
-            step={0.01}
-            unit=""
+            {...sliderDomains.organ_impairment_label.feRenal}
             onChange={(v) => setInp((p) => ({ ...p, feRenal: v }))}
           />
           <Slider
             label="正常血浆游离分数 fu,normal"
             value={inp.fuNormal}
-            min={0.02}
-            max={0.2}
-            step={0.01}
-            unit=""
+            {...sliderDomains.organ_impairment_label.fuNormal}
             onChange={(v) => setInp((p) => ({ ...p, fuNormal: v }))}
           />
           <Slider
             label="重度肝/肾损游离分数 fu,impaired"
             value={inp.fuImpaired}
-            min={0.02}
-            max={0.25}
-            step={0.01}
-            unit=""
+            {...sliderDomains.organ_impairment_label.fuImpaired}
             onChange={(v) => setInp((p) => ({ ...p, fuImpaired: v }))}
           />
           <Slider
             label="游离暴露安全上限 (vs 正常)"
             value={inp.safetyCeilingMultiplier}
-            min={1.4}
-            max={3.0}
-            step={0.1}
-            unit="×"
+            {...sliderDomains.organ_impairment_label.safetyCeilingMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, safetyCeilingMultiplier: v }))}
           />
         </div>
