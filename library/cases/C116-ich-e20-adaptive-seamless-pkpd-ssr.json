@@ -443,7 +443,7 @@
         "provenanceBasisZh": "本议题用虚构的方差变化比较盲态和非盲重估。错误率表现需要结合调整规则和最终检验评估。",
         "titleZh": "期中尚未揭盲就发现合并总方差竟比历史文献高出 40%——应直接触发非盲 SSR 还是先跑盲态方差 SSR？",
         "titleEn": "Blinded Pooled Variance Exceeds Assumption by 40% Mid-Trial — Blinded SSR vs Unblinded SSR?",
-        "triggerContextZh": "Stage 2 入组过半时，数据管理与生物统计在不打破盲态（不区分药物组与安慰剂组）的前提下核算合并总体标准差，惊觉实测 SD 竟高达 35（原设计仅假设 SD = 26，方差膨胀近 80%！）。如果继续按原定样本量跑下去，即便药物真实疗效完全达标（Δ = 10），把握度也会从 90% 惨跌至 64%！",
+        "triggerContextZh": "第二阶段过半时，在盲态下观察到合并标准差 35，高于预设的组内标准差 26。合并方差还可能包含组间均值差异。如何判断原样本量是否足够？",
         "downstreamCascadeZh": "若盲目跳过盲态方差重估直接提前揭盲做非盲 SSR，会引入额外的非盲防火墙运维风险与权重折损；而若放任方差膨胀不管，则坐视三期把握度崩盘！",
         "involvedGroups": [
           "Biostatistics",
@@ -453,11 +453,11 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "如何评估盲态方差估计与样本量调整对把握度和错误率的影响？",
-          "clinicalBurdenSavedZh": "以零揭盲风险、零运营偏倚和零 CHW 效率折损的方式，把三期把握度从 64% 瞬间拉回 90%！",
+          "clinicalBurdenSavedZh": "可在限制非盲数据访问的同时重新评估样本量需求，恢复把握度的程度受样本量上限和方差估计影响。",
           "residualRiskZh": "须事前设定盲态 SSR 样本量上限并核查为何 SD 异常飙升（如部分中心评分员培训不规范引发测量噪声）。"
         },
         "miniDecision": {
-          "promptZh": "发现 Stage 2 合并总体标准差高达 35（远超原设 26）且无需窥探组间疗效差即可精准算清把握度缺口时，最优处置是什么？",
+          "promptZh": "观察到盲态合并标准差高于预期时，哪种处置更适合本案？",
           "options": [
             {
               "id": "OPT_A",
@@ -536,8 +536,8 @@
       {
         "pillar": "Clinical Trial Simulation",
         "decisionQuestionZh": "在多种未知底层剂量-效应曲线、安慰剂漂移与方差膨胀下，无缝 Phase 2/3（MCP-Mod 选量 + CHW 组合检验 + 有望区 SSR）的全局 FWER、正确选量率与最终把握度表现如何？",
-        "clinicalBurdenReducedZh": "提前锁定最优样本量、权重与有望区边界，免除单独 Phase 2b 停摆并一次通过 FDA 自适应审评",
-        "dataInputsAndAssumptionsZh": "核心模型工具：20,000-Run Adaptive CTS Framework（涵盖 Null、Linear、Emax、Sigmoid-Emax、Umbrella 与方差膨胀场景）；关键输出：max FWER (0.0248)、选量命中率 (89%)、MUE 残余偏倚 (<2%) 与总体把握度 (≥88%)。",
+        "clinicalBurdenReducedZh": "比较不同选量和扩样方案的入组人数与运行特性，为是否采用无缝设计提供依据。",
+        "dataInputsAndAssumptionsZh": "计划在无效、线性、Emax、Sigmoid-Emax、伞形与方差变化情景下分别模拟，报告最大误拒率及模拟误差、选量准确率、估计偏倚与把握度。完整设计的结果待验证。第三幕只实现了简化的四个情景。",
         "ichM15CredibilityRiskZh": "极高监管影响（直接支撑 ICH E20 核心审评包），必须完整交付可复现 R 代码、随机种子与全场景操作特征表。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
