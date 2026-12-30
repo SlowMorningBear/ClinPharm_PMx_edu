@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Clipboard, Download, Play, Square } from 'lucide-react';
-import { artifactFiles, nonmemFields, type DownloadFile, type Snippet } from '@library/artifactDelivery';
+import { artifactFiles, nonmemFields, verificationScope, type DownloadFile, type Snippet } from '@library/artifactDelivery';
 import { PYTHON_TIMEOUT_MS, startCoursePython } from '@web/utils/coursePython';
 
 const modes = { browser: '可在线运行', local: '需本地环境', skeleton: '教学骨架' };
@@ -68,13 +68,9 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
         <p>{snippet.purposeZh}</p>
         <div className="space-y-1 rounded-lg border border-slate-200 bg-white p-3">
           <p><strong>目标环境　</strong>{artifact.environment}</p>
-          <p><strong>{template ? '模板列序' : '主要输入'}　</strong><code>{artifact.fields.join(template ? ',' : ' · ')}</code></p>
+          <p><strong>{template ? '模板列序' : '主要输入'}　</strong><code>{artifact.fields.join(template ? ', ' : ' · ')}</code></p>
           <p><strong>{artifact.mode === 'skeleton' ? '模型目标' : '预期输出'}　</strong>{artifact.expected}</p>
-          <p><strong>核验范围　</strong>{artifact.mode === 'browser'
-            ? `已用缓存依赖在 Chromium 中试跑并检查输出。模型假设仍需核对。${artifact.gap === 'missing-df' ? '本例已在 CPython 3.12.14 中独立复跑。' : ''}`
-            : artifact.language === 'R (nlme/lme4)'
-              ? '已在 R 4.5.0 中试跑并检查输出。版本差异见课件文档。'
-              : '仅静态核对交付条件，未在本地专业工具中实跑。'}</p>
+          <p><strong>核验范围　</strong>{verificationScope(artifact)}</p>
         </div>
         <p>{instructions}</p>
         {artifact.note && <p className="font-medium text-amber-900">{artifact.note}</p>}

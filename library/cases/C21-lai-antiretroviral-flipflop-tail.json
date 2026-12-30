@@ -244,9 +244,9 @@
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "长效肌注纳米混悬剂 Flip-Flop PK（含 BMI/性别对 ka 协变量）NONMEM 代码",
-        "purposeZh": "用于估算臀肌储库吸收速率 ka 的高 BMI 衰减效应，并前向模拟漏针与 M0/M1 负荷方案的第 5 百分位谷浓。",
-        "code": "$PROBLEM LAI-600 IM Nano-Suspension Flip-Flop PopPK\n$SUBROUTINE ADVAN2 TRANS2\n$PK\n  ; High BMI (>=30) & Female sex slow depot absorption (ka)\n  BMI_EFF = (BMI / 25)**THETA(4)\n  SEX_EFF = 1 + THETA(5)*SEX  ; SEX=1 Female\n  NEEDLE  = 1 + THETA(6)*N2IN ; N2IN=1 for 2-inch needle in BMI>=30\n  TVKA = THETA(1) * BMI_EFF * SEX_EFF * NEEDLE ; 1/day (t1/2,abs ~ 42d)\n  TVCL = THETA(2) * (WT / 70)**0.75            ; L/day\n  TVV  = THETA(3) * (WT / 70)                  ; L\n  KA = TVKA * EXP(ETA(1))\n  CL = TVCL * EXP(ETA(2))\n  V  = TVV  * EXP(ETA(3))\n  S2 = V\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)\n$THETA\n  (0, 0.0165) ; KA (1/day) << CL/V (~0.35 1/day) -> Flip-Flop!\n  (0, 42.0)   ; CL/F (L/day)\n  (0, 120.0)  ; V/F (L)\n  (-0.85)     ; BMI power on KA\n  (-0.22)     ; Female shift on KA\n  (0.38)      ; 2-inch needle restoration of deep IM KA\n$OMEGA 0.16 0.09 0.09\n$SIGMA 0.04 1.0"
+        "title": "长效肌注 Flip-Flop PK 与储库吸收协变量",
+        "purposeZh": "演示 BMI、性别编码和针长对吸收速率的假设影响。时间用天，剂量用 mg，浓度用 ng/mL，可与 166 ng/mL 的教学阈值比较。人群谷浓度分位数还需要给药记录、协变量分布与重复模拟。",
+        "code": "$PROBLEM LAI-600 IM Nano-Suspension Flip-Flop PopPK\n$SUBROUTINE ADVAN2 TRANS2\n$PK\n  ; Continuous BMI effect and binary covariates on depot absorption\n  BMI_EFF = (BMI / 25)**THETA(4)\n  SEX_EFF = 1 + THETA(5)*SEX  ; SEX=1 Female\n  NEEDLE  = 1 + THETA(6)*N2IN ; N2IN=1 for 2-inch needle in BMI>=30\n  TVKA = THETA(1) * BMI_EFF * SEX_EFF * NEEDLE ; 1/day (t1/2,abs ~ 42d)\n  TVCL = THETA(2) * (WT / 70)**0.75            ; L/day\n  TVV  = THETA(3) * (WT / 70)                  ; L\n  KA = TVKA * EXP(ETA(1))\n  CL = TVCL * EXP(ETA(2))\n  V  = TVV  * EXP(ETA(3))\n  S2 = V / 1000 ; mg in L -> ng/mL\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)\n$THETA\n  (0, 0.0165) ; KA (1/day) << CL/V (~0.35 1/day) -> Flip-Flop!\n  (0, 42.0)   ; CL/F (L/day)\n  (0, 120.0)  ; V/F (L)\n  (-0.85)     ; BMI power on KA\n  (-0.22)     ; Female shift on KA\n  (0.38)      ; assumed fractional effect on KA when N2IN=1\n$OMEGA 0.16 0.09 0.09\n$SIGMA 0.04 1.0 ; proportional variance and additive variance in (ng/mL)^2"
       }
     ],
     "simulatorPreset": {

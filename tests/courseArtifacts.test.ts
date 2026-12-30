@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { artifactFiles, nonmemFields, validateCourseArtifacts } from '../library/artifactDelivery';
+import { artifactFiles, nonmemFields, validateCourseArtifacts, verificationScope } from '../library/artifactDelivery';
 import { courseArtifacts } from '../library/courseArtifacts';
 import type { CaseModule } from '../library/schema/schemas';
 import { PYTHON_TIMEOUT_MS, startCoursePython, type PythonJob } from '../web/src/utils/coursePython';
@@ -44,6 +44,21 @@ describe('course artifact delivery', () => {
         ...c.act3Quantitative, codeSnippets: [{ ...snippet(id), code: source.body.replace('set.seed(', 'abs(') }],
       } } : c);
       expect(validateCourseArtifacts(broken)).toEqual([id + ' missing reproducible R teaching inputs']);
+    }
+  });
+
+  it('distinguishes synthetic equation checks from native execution', () => {
+    for (const artifact of Object.values(courseArtifacts)) {
+      const text = verificationScope(artifact);
+      if (artifact.language === 'NONMEM') {
+        expect(text).toContain('合成数据');
+        expect(text).toContain('未在 NONMEM 中编译或拟合');
+        expect(artifact.mode).toBe('skeleton');
+      } else if (artifact.language === 'mrgsolve (R)') {
+        expect(text).toContain(artifact.gap === 'bare-model' ? '单位脉冲' : '运行脚本');
+      } else {
+        expect(text).toContain(artifact.language === 'Python' ? 'Chromium' : 'R 4.5.0');
+      }
     }
   });
 

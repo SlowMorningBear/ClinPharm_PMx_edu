@@ -227,9 +227,9 @@
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "NONMEM Beal M3 截尾似然法标准实现（F_FLAG=1 + PHI + LAPLACIAN/SAEM）",
-        "purposeZh": "在 NONMEM 7.5+ 中同时拟合可定量浓度（BLQ=0）与左截尾 BLQ 样本（BLQ=1），无偏估计高截尾数据下的清除率与消除半衰期。",
-        "code": "$PROBLEM High-BLQ Beal M3 Censored-Likelihood PopPK Model\n$ERROR\n  IPRED = F\n  W     = SQRT(THETA(5)**2 + (THETA(6)*IPRED)**2) ; Combined additive + proportional SD\n  IF (W.LT.0.0001) W = 0.0001\n  LLOQ  = 1.0                                      ; Assay LLOQ = 1.0 ng/mL\n  DUM   = (LLOQ - IPRED) / W\n  CUMD  = PHI(DUM)                                 ; P(Y < LLOQ | IPRED, W)\n\n  IF (BLQ.EQ.0) THEN\n    F_FLAG = 0                                     ; Continuous observation (density)\n    Y      = IPRED + W * EPS(1)\n  ELSE\n    F_FLAG = 1                                     ; Censored BLQ observation (likelihood)\n    Y      = CUMD\n  ENDIF\n\n$SIGMA 1 FIX\n$EST METHOD=COND LAPLACIAN INTERACTION MAXEVAL=9999 PRINT=5 NOABORT\n; Alternative for complex multi-compartment stability:\n; $EST METHOD=SAEM INTERACTION NBURN=1000 NITER=500 ISAMPLE=2\n; $EST METHOD=IMP INTERACTION EONLY=1 NITER=10 ISAMPLE=1000 MAPITER=0"
+        "title": "NONMEM Beal M3 左删失观测模型（F_FLAG 与 PHI）",
+        "purposeZh": "仅示范 M3 观测模型。由外部 PK 模型给出 F（ng/mL），另配数据和参数。可定量行 BLQ=0，低于 1 ng/mL 的左删失行 BLQ=1、MDV=0，DV 填数值占位符。标准差下限 0.0001 ng/mL 为教学数值保护，需结合测定方法核查；此片段不能单独估计清除率。",
+        "code": "$PROBLEM High-BLQ Beal M3 Censored-Likelihood PopPK Model\n$ERROR\n  ; F supplied by PK model. THETA(5) additive SD (ng/mL), THETA(6) proportional SD, both >= 0.\n  IPRED = F\n  W     = SQRT(THETA(5)**2 + (THETA(6)*IPRED)**2) ; Combined additive + proportional SD\n  IF (W.LT.0.0001) W = 0.0001 ; illustrative SD floor (ng/mL)\n  LLOQ  = 1.0                                      ; Assay LLOQ = 1.0 ng/mL\n  DUM   = (LLOQ - IPRED) / W\n  CUMD  = PHI(DUM)                                 ; P(Y < LLOQ | IPRED, W)\n\n  IF (BLQ.EQ.0) THEN\n    F_FLAG = 0                                     ; Normal observation model\n    Y      = IPRED + W * EPS(1)\n  ELSE\n    F_FLAG = 1                                     ; Censored BLQ observation (likelihood)\n    Y      = CUMD\n  ENDIF\n\n$SIGMA 1 FIX\n$EST METHOD=COND LAPLACIAN INTERACTION MAXEVAL=9999 PRINT=5\n; Alternative estimation steps in a complete model:\n; $EST METHOD=SAEM INTERACTION NBURN=1000 NITER=500 ISAMPLE=2\n; $EST METHOD=IMP INTERACTION EONLY=1 NITER=10 ISAMPLE=1000 MAPITER=0"
       }
     ],
     "simulatorPreset": {

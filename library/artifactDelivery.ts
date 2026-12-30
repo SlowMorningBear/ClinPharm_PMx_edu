@@ -13,8 +13,24 @@ export const nonmemFields: Record<string, string> = {
   SEX: '性别编码', N2IN: '针长分组', TRT: '研究分组', FLAG: '事件指示', IGG_TYPE: 'IgG 类型',
   CRP0: '基线 CRP', MAYO3: 'Mayo 分组', ADA: '抗药抗体标记', LDH: '乳酸脱氢酶', BLQ: '低于定量限标志',
   TSW: '切换时间', PETCL: 'PET 清除比例', AGE: '年龄', EGFR: '估算肾小球滤过率',
-  BASEM: '基线 M 蛋白', PMA: '经后年龄', PNA: '出生后年龄', GA: '胎龄', SCR: '血清肌酐',
+  BASEM: '基线 M 蛋白', PMA: '月经后年龄（周）', PNA: '出生后年龄', GA: '胎龄', SCR: '血清肌酐',
 };
+
+export function verificationScope(artifact: CourseArtifact): string {
+  switch (artifact.language) {
+    case 'NONMEM':
+      return '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
+    case 'mrgsolve (R)':
+      return artifact.gap === 'bare-model'
+        ? '已用 mrgsolve 1.5.2 编译并检查单位脉冲响应。'
+        : '已用 mrgsolve 1.5.2 运行脚本并检查输出。';
+    case 'R (nlme/lme4)':
+      return '已在 R 4.5.0 中试跑并检查输出。版本差异见课件文档。';
+    case 'Python':
+      return '已用缓存依赖在 Chromium 中试跑并检查输出。模型假设仍需核对。'
+        + (artifact.gap === 'missing-df' ? '本例已在 CPython 3.12.14 中独立复跑。' : '');
+  }
+}
 
 export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
   const artifact = courseArtifacts[caseId];

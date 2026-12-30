@@ -220,9 +220,9 @@
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "含时变抗原沉没衰减与 IgG 型骨髓瘤 FcRn 协变量的 TMDD-MM PopPK 控制流（NONMEM）",
-        "purposeZh": "用于拟合骨髓瘤抗膜抗原单抗的非线性与时变清除，并模拟 QW → Q2W → Q4W 阶梯降频方案的谷浓度与靶饱和度。",
-        "code": "$PROBLEM MAB-385 Time-Varying TMDD-MM PopPK in Multiple Myeloma\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL COMP=(CENT) COMP=(PERIPH)\n$PK\n  ; IgG myeloma competes for FcRn -> higher linear CL\n  IGG_EFF = 1 + THETA(7)*IGG_TYPE\n  CL   = THETA(1) * ((WT/70)**0.75) * IGG_EFF * EXP(ETA(1))\n  V1   = THETA(2) * (WT/70) * EXP(ETA(2))\n  Q    = THETA(3)\n  V2   = THETA(4)\n  VM0  = THETA(5) * EXP(ETA(3)) ; Baseline antigen sink Vmax (mg/day)\n  KDEC = THETA(6) * EXP(ETA(4)) ; Tumor-burden target decay rate (/day)\n  KSS  = THETA(8)               ; Quasi-steady-state constant (ug/mL)\n  S1   = V1\n$DES\n  CONC    = A(1) / V1\n  VMAX_T  = VM0 * EXP(-KDEC * T)\n  CL_NL   = VMAX_T / (KSS + CONC)\n  DADT(1) = -((CL + CL_NL)/V1)*A(1) - (Q/V1)*A(1) + (Q/V2)*A(2)\n  DADT(2) =  (Q/V1)*A(1) - (Q/V2)*A(2)\n$ERROR\n  IPRED = F\n  TO    = IPRED / (KSS + IPRED) * 100\n  Y     = IPRED * (1 + EPS(1)) + EPS(2)"
+        "title": "含时变抗原沉没和 IgG 型协变量的 Michaelis–Menten 模型片段",
+        "purposeZh": "以天、mg、L 为单位演示时变 Michaelis–Menten 清除。IPRED 是中央浓度（µg/mL），TO 为据此近似的靶点占有率（%）。由外部给药记录指定排程，谷值需在下次给药前取样。",
+        "code": "$PROBLEM MAB-385 Time-Varying TMDD-MM PopPK in Multiple Myeloma\n$SUBROUTINE ADVAN13 TOL=6\n$MODEL COMP=(CENT) COMP=(PERIPH)\n$PK\n  ; IGG_TYPE = 1 assumes higher linear CL for positive THETA(7)\n  IGG_EFF = 1 + THETA(7)*IGG_TYPE\n  CL   = THETA(1) * ((WT/70)**0.75) * IGG_EFF * EXP(ETA(1))\n  V1   = THETA(2) * (WT/70) * EXP(ETA(2))\n  Q    = THETA(3)\n  V2   = THETA(4)\n  VM0  = THETA(5) * EXP(ETA(3)) ; Baseline antigen sink Vmax (mg/day)\n  KDEC = THETA(6) * EXP(ETA(4)) ; Tumor-burden target decay rate (/day)\n  KSS  = THETA(8)               ; Quasi-steady-state constant (ug/mL)\n  S1   = V1\n$DES\n  CONC    = A(1) / V1\n  VMAX_T  = VM0 * EXP(-KDEC * T)\n  CL_NL   = VMAX_T / (KSS + CONC)\n  DADT(1) = -((CL + CL_NL)/V1)*A(1) - (Q/V1)*A(1) + (Q/V2)*A(2)\n  DADT(2) =  (Q/V1)*A(1) - (Q/V2)*A(2)\n$ERROR\n  IPRED = A(1) / V1  ; mg/L = ug/mL\n  TO    = IPRED / (KSS + IPRED) * 100\n  Y     = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ],
     "simulatorPreset": {

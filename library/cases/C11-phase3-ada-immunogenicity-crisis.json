@@ -225,9 +225,9 @@
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "按 ADA 滴度分层（连续/等级协变量）的生物药 PopPK 清除率加速模型",
-        "purposeZh": "定量评估低滴度一过性 vs 高滴度持续性 ADA 对单抗清除率 CL 的真实影响，直接输出 USPI Section 12.6 所需数据。",
-        "code": "$PROBLEM ADA Titer-Stratified Biologic PopPK Model (ADVAN2)\n$SUBROUTINES ADVAN2 TRANS2\n$PK\n  ; Stratify time-varying ADA status: ADA_LOW (transient/low titer), ADA_HIGH (persistent high titer)\n  ADA_EFF = 1.0\n  IF (ADA_HIGH.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(6) ; e.g., +250% CL (3.5-fold acceleration)\n  ELSE IF (ADA_LOW.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(5) ; e.g., +20% CL (clinically negligible)\n  ENDIF\n  CL = THETA(1) * (WT/75)**THETA(4) * ADA_EFF * EXP(ETA(1))\n  V  = THETA(2) * (WT/75)**THETA(7) * EXP(ETA(2))\n  KA = THETA(3) * EXP(ETA(3))\n  S2 = V ; Central compartment scaling for ADVAN2 (CMT 1 = SC depot, CMT 2 = central)\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
+        "title": "按 ADA 滴度分层的皮下给药一室模型",
+        "purposeZh": "按预先定义的互斥记录标记，比较阴性、低滴度和高滴度 ADA 下的清除率。时间用天，剂量用 mg，输出用 µg/mL。影响幅度为教学假设，标签结论还需结合检测灵敏度和临床数据。",
+        "code": "$PROBLEM ADA Titer-Stratified Biologic PopPK Model (ADVAN2)\n$SUBROUTINES ADVAN2 TRANS2\n$PK\n  ; Mutually exclusive record flags: ADA_LOW (transient/low titer), ADA_HIGH (persistent high titer)\n  ADA_EFF = 1.0\n  IF (ADA_HIGH.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(6) ; e.g., +250% CL (3.5-fold acceleration)\n  ELSE IF (ADA_LOW.EQ.1) THEN\n    ADA_EFF = 1.0 + THETA(5) ; e.g., +20% CL relative to ADA negative\n  ENDIF\n  CL = THETA(1) * (WT/75)**THETA(4) * ADA_EFF * EXP(ETA(1))\n  V  = THETA(2) * (WT/75)**THETA(7) * EXP(ETA(2))\n  KA = THETA(3) * EXP(ETA(3))\n  S2 = V ; Central compartment scaling for ADVAN2 (CMT 1 = SC depot, CMT 2 = central)\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ],
     "simulatorPreset": {
