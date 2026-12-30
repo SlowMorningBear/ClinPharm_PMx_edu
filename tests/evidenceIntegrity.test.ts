@@ -19,6 +19,16 @@ const p50 = edition.precedents.find(p => p.id === 'P50-WIXELA-INHUB-OIP-BE')!;
 const evidence = buildEvidenceIndex(edition, pins);
 
 describe('Evidence dependencies across courses and sources', () => {
+  it('separates C116 stage weighting, selection, multiplicity and simulation uncertainty', () => {
+    const lesson = edition.cases.find(c => c.id === 'C116')!;
+    const quant = lesson.act3Quantitative;
+    expect(questionRevision(lesson.id)).toBe(2);
+    expect(quant.formulas[0].variablesZh.join(' ')).toContain('条件均值');
+    expect(quant.codeSnippets[0].purposeZh).toMatch(/Bonferroni.*蒙特卡洛标准误/);
+    expect(quant.codeSnippets[0].code).toMatch(/max.col.*fixed_Bonferroni.*mcse_false.*partial_null/s);
+    expect(JSON.stringify(lesson)).not.toMatch(/0\.0248|0\.0252|guarantee FWER|Alpha > 0\.06/);
+  });
+
   it('makes the Hochhaus citation reachable via P50 from both courses', () => {
     const original = edition.cases.find(c => c.id === 'C68')!.citations.find(c => c.id === 'CIT-C68-2')!;
     expect(p50.citations).toContainEqual({ ...original, id: 'CIT-P50-4' });

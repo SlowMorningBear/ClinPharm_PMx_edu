@@ -22,7 +22,7 @@ const markers: Record<string, string> = {
   C86: 'G3_AE_pct', C87: 'Peak_RO_pct', C89: 'D28_Target_Inhib_pct', C90: 'Meets_D150_EC90',
   C91: 'True_Human_Fsc', C93: 'EC50,u', C95: 'ICU ARC PTA', C97: 'peak_deviation',
   C100: 'CSF_Volume_Ratio', C102: 'AUC0-28d', C105: 'LinUpLogDown', C106: 't1/2_beta',
-  C107: 'Clearance Saturation', C108: 'severe', C111: 'Standard ABE Pass', C116: 'chw_reject',
+  C107: 'Clearance Saturation', C108: 'severe', C111: 'Standard ABE Pass', C116: 'mcse_false',
 };
 const ids = Object.keys(courseArtifacts).filter(id => courseArtifacts[id].language === 'R (nlme/lme4)');
 assert.deepEqual(ids.sort(), Object.keys(markers).sort());
@@ -51,6 +51,12 @@ for (const id of ids) {
       return result;
     };
     const result = run();
+    if (id === 'C116') {
+      for (const scenario of ['single_null', 'three_null', 'partial_null', 'single_effect']) {
+        assert(result.includes('Scenario: ' + scenario), scenario);
+      }
+      assert.equal(result.match(/fixed_Bonferroni/g)?.length, 4);
+    }
     if (artifact.gap === 'missing-object') {
       assert.equal(run(), result, id + ': fixed synthetic inputs must reproduce the output');
       repeats++;

@@ -226,9 +226,9 @@
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "3 臂平行生物类似药 PK 桥接联合把握度（含 7% 蛋白含量漂移敏感性）蒙特卡洛模拟（R）",
+        "title": "单一终点下三对 PK 比较同时达标的概率（R）",
         "purposeZh": "每臂 72 人、CV=36%。比较 T/US、T/EU 的假设比值从 0.93、0.98 改为 0.98、0.99 后，单一终点三组比较同时达标的概率。代码未模拟多个终点、ADA 或脱落，不能验证完整方案的联合把握度。",
-        "code": "set.seed(2026)\nsim_3arm_power <- function(n_arm = 72, cv = 0.36, gmr_t_us = 0.98, gmr_t_eu = 0.99, nsim = 5000) {\n  sd_log <- sqrt(log(1 + cv^2))\n  pass <- replicate(nsim, {\n    y_t  <- rnorm(n_arm, log(1.00), sd_log)\n    y_us <- rnorm(n_arm, log(1.00 / gmr_t_us), sd_log)\n    y_eu <- rnorm(n_arm, log(1.00 / gmr_t_eu), sd_log)\n    check_be <- function(a, b) {\n      ci <- exp(t.test(a, b, conf.level = 0.90, var.equal = TRUE)$conf.int)\n      ci[1] >= 0.80 && ci[2] <= 1.25\n    }\n    check_be(y_t, y_us) && check_be(y_t, y_eu) && check_be(y_us, y_eu)\n  })\n  mean(pass) * 100\n}\n\ncat(sprintf(\"Unscreened Lot (7%% drift, GMR=0.93) Joint Power: %.1f%%\\n\",\n            sim_3arm_power(gmr_t_us = 0.93, gmr_t_eu = 0.98)))\ncat(sprintf(\"Lot-Matched   (2%% drift, GMR=0.98) Joint Power: %.1f%%\\n\",\n            sim_3arm_power(gmr_t_us = 0.98, gmr_t_eu = 0.99)))"
+        "code": "set.seed(2026)\nsim_3arm_power <- function(n_arm = 72, cv = 0.36, gmr_t_us = 0.98, gmr_t_eu = 0.99, nsim = 5000) {\n  sd_log <- sqrt(log(1 + cv^2))\n  pass <- replicate(nsim, {\n    y_t  <- rnorm(n_arm, log(1.00), sd_log)\n    y_us <- rnorm(n_arm, log(1.00 / gmr_t_us), sd_log)\n    y_eu <- rnorm(n_arm, log(1.00 / gmr_t_eu), sd_log)\n    check_be <- function(a, b) {\n      ci <- exp(t.test(a, b, conf.level = 0.90, var.equal = TRUE)$conf.int)\n      ci[1] >= 0.80 && ci[2] <= 1.25\n    }\n    check_be(y_t, y_us) && check_be(y_t, y_eu) && check_be(y_us, y_eu)\n  })\n  mean(pass) * 100\n}\n\ncat(sprintf(\"One endpoint (T/US=0.93, T/EU=0.98) Joint Power: %.1f%%\\n\",\n            sim_3arm_power(gmr_t_us = 0.93, gmr_t_eu = 0.98)))\ncat(sprintf(\"One endpoint (T/US=0.98, T/EU=0.99) Joint Power: %.1f%%\\n\",\n            sim_3arm_power(gmr_t_us = 0.98, gmr_t_eu = 0.99)))"
       }
     ],
     "simulatorPreset": {

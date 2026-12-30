@@ -183,7 +183,7 @@ export const courseArtifacts: Record<string, CourseArtifact> = {
   C113: python('P_passive P_oatp_max Tsi_s Rsi_cm', '吸收分数与随时间变化的比值', ['numpy']),
   C114: python('R_inf k_fast k_slow dose_po_mg dose_iv_ug', '累积回收率、清除率和提取率', ['numpy']),
   C115: python('n_isr orig ada_pos repeat', '重复测定通过率、偏差与 Deming 斜率', ['numpy']),
-  C116: r('n_sim alpha n1 n2_init n2_max', '样本量重估下的模拟拒绝率和把握度'),
+  C116: r('n_sim alpha n1 n2_init delta sd', '四个情景的误拒率、模拟标准误、正确拒绝率和扩样比例'),
   C117: python('N CL_pop V_pop ka_pop ss_doses', '模拟峰谷浓度与越界比例', ['numpy']),
   C118: python('N dose_mgkg kd_base ild_rate rdi_mean', '模拟 TSR、反应代理值、事件比例及 HR', ['numpy']),
 };
