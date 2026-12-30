@@ -171,6 +171,9 @@ def run(browser, site, width, height, theme, out, simulators=None):
         errors.clear()
         if out:
             page.screenshot(path=out / f'{label}.png', animations='disabled')
+            if simulators:
+                # A hash change can keep the scroll position from the previous screenshot.
+                page.evaluate('window.scrollTo(0, 0)')
         if issues:
             failures += 1
             print(label, ', '.join(issues), flush=True)

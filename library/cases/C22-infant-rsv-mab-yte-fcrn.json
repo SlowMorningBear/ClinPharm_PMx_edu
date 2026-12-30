@@ -239,8 +239,8 @@
       {
         "language": "mrgsolve (R)",
         "title": "含新生儿时变体重生长与心脏体外循环（CPB）急性失药的 YTE 单抗模型（mrgsolve）",
-        "purposeZh": "用于模拟出生 4.9 kg 婴儿注射 50 mg IM 后 150 天快速长胖稀释下的谷浓，及第 60 天体外循环手术急性丢失 50% 单抗后的补种验证。",
-        "code": "$PARAM WT0 = 4.9, GAIN_KG_DAY = 0.024, KA = 0.35, F_IM = 0.84, CL_REF = 0.0034, V_REF = 0.35, CPB_DAY = 60, CPB_LOSS = 0.50\n$CMT DEPOT CENT\n$MAIN\nF_DEPOT = F_IM;\n$ODE\ndouble WT_ODE = WT0 + GAIN_KG_DAY * SOLVERTIME; // Time-varying infant growth over 150 days\ndouble CL_T   = CL_REF * pow(WT_ODE / 5.0, 0.75); // L/day (~71d t1/2 at 5 kg)\ndouble V_ODE  = V_REF  * pow(WT_ODE / 5.0, 1.0);  // L (volume expands as infant grows)\ndouble K_CPB  = (SOLVERTIME >= CPB_DAY && SOLVERTIME < CPB_DAY + 0.1) ? (-log(1.0 - CPB_LOSS) / 0.1) : 0.0;\ndxdt_DEPOT = -KA * DEPOT;\ndxdt_CENT  =  KA * DEPOT - (CL_T / V_ODE + K_CPB) * CENT;\n$TABLE\ndouble WT_T      = WT0 + GAIN_KG_DAY * TIME;\ndouble V_T       = V_REF * pow(WT_T / 5.0, 1.0);\ndouble CONC_UGML = CENT / V_T; // mg/L == ug/mL (target Day-150 > 6.8 ug/mL)\n$CAPTURE WT_T CONC_UGML"
+        "purposeZh": "随体重改变的浓度以及第 60 天起持续 0.1 天的额外清除示例。事件和取样另设。补充给药的效果与安全性需独立评价。",
+        "code": "$PARAM WT0 = 4.9, GAIN_KG_DAY = 0.024, KA = 0.35, F_IM = 0.84, CL_REF = 0.0034, V_REF = 0.35, CPB_DAY = 60, CPB_LOSS = 0.50\n$CMT DEPOT CENT\n$SET hmax = 0.01\n$MAIN\nF_DEPOT = F_IM;\n$ODE\ndouble WT_ODE = WT0 + GAIN_KG_DAY * SOLVERTIME; // Time-varying infant growth over 150 days\ndouble CL_T   = CL_REF * pow(WT_ODE / 5.0, 0.75); // L/day (~71d t1/2 at 5 kg)\ndouble V_ODE  = V_REF  * pow(WT_ODE / 5.0, 1.0);  // L (volume expands as infant grows)\ndouble K_CPB  = (SOLVERTIME >= CPB_DAY && SOLVERTIME < CPB_DAY + 0.1) ? (-log(1.0 - CPB_LOSS) / 0.1) : 0.0;\ndxdt_DEPOT = -KA * DEPOT;\ndxdt_CENT  =  KA * DEPOT - (CL_T / V_ODE + K_CPB) * CENT;\n$TABLE\ndouble WT_T      = WT0 + GAIN_KG_DAY * TIME;\ndouble V_T       = V_REF * pow(WT_T / 5.0, 1.0);\ndouble CONC_UGML = CENT / V_T; // mg/L == ug/mL (target Day-150 > 6.8 ug/mL)\n$CAPTURE WT_T CONC_UGML"
       }
     ],
     "simulatorPreset": {

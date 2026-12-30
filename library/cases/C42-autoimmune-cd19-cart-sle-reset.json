@@ -227,7 +227,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "自免 SLE CD19 CAR-T 细胞动力学与记忆/幼稚 B 细胞免疫重置耦合模型（mrgsolve）",
-        "purposeZh": "模拟 1×10^6 cells/kg 在减低强度清淋 vs 无清淋下的 CAR-T 扩增峰值、组织记忆 B 细胞清零深度及第 90–120 天幼稚 B 细胞重建曲线。",
+        "purposeZh": "示例比较清淋系数对细胞扩增和 B 细胞重建的影响。需另给初始细胞量和时间网格。模型没有独立组织室。",
         "code": "$PARAM RHO = 0.65, FLD = 1.0, KB = 20.0, DELTA_E = 0.11, KKILL = 0.00018,\n       KDEG_B = 0.03, BMEM0 = 80.0, BNAIVE0 = 120.0\n$CMT CART BMEM BNAIVE\n$MAIN\ndouble KSYN_NAIVE = KDEG_B * BNAIVE0; // Equilibrium steady-state baseline naive B-cells\nBMEM_0   = BMEM0;   // Autoreactive memory B-cells & tissue plasmablasts (cells/uL equiv)\nBNAIVE_0 = BNAIVE0; // Bone-marrow derived healthy naive B-cells\n$ODE\ndouble BTOT_ODE = BMEM + BNAIVE;\ndouble EXPAND   = RHO * FLD * (BTOT_ODE / (KB + BTOT_ODE));\ndxdt_CART   = (EXPAND - DELTA_E) * CART;\ndxdt_BMEM   = -KKILL * CART * BMEM;\ndxdt_BNAIVE =  KSYN_NAIVE - (KDEG_B + KKILL * CART) * BNAIVE;\n$TABLE\ndouble BTOT = BMEM + BNAIVE;\n$CAPTURE BTOT"
       }
     ],

@@ -227,7 +227,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "罕见病长半衰期 ERT + 中和性 ADA 清除加速 + Lyso-Gb3/GL-3 底物周转模型（mrgsolve）",
-        "purposeZh": "定量模拟 1 mg/kg Q2W 在 NAb 阴性 vs 经典型男性 NAb 阳性（AUC -68%）患者中的血浆酶活与底物清除/反弹轨迹。",
+        "purposeZh": "模拟 NAb 出现前后的酶活和底物变化。清除倍数与抑制比例为假设，需另设给药与采样。",
         "code": "$PARAM CL0 = 0.776, VC = 3.5, NAB_CL_FOLD = 3.1, NAB_INH = 0.40, NAB_ONSET = 90.0,\n       KSYN_S = 2.0, KDEG0 = 0.02, EMAX = 0.14, EC50 = 1.2\n// All rates standardized to /day: CL0=0.776 L/day & VC=3.5 L -> t1/2 = 3.125 days (75 h)\n$CMT CENT SUBSTRATE\n$MAIN\nSUBSTRATE_0 = KSYN_S / KDEG0; // Baseline Lyso-Gb3 = 100 (normalized %)\n$ODE\ndouble NAB_ACTIVE = (SOLVERTIME >= NAB_ONSET) ? 1.0 : 0.0;\ndouble CL   = CL0 * (1.0 + NAB_ACTIVE * (NAB_CL_FOLD - 1.0));\ndouble C_O  = CENT / VC;\ndouble A_O  = C_O * (1.0 - NAB_ACTIVE * NAB_INH);\ndouble KEL_S = KDEG0 + EMAX * A_O / (EC50 + A_O);\ndxdt_CENT      = -(CL / VC) * CENT;\ndxdt_SUBSTRATE =  KSYN_S - KEL_S * SUBSTRATE;\n$TABLE\ndouble NAB_T = (TIME >= NAB_ONSET) ? 1.0 : 0.0;\ndouble CENZ  = CENT / VC;\ndouble AEFF  = CENZ * (1.0 - NAB_T * NAB_INH);\n$CAPTURE CENZ AEFF"
       }
     ],

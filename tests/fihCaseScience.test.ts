@@ -5,14 +5,14 @@ import { CaseModuleSchema } from '../library/schema/schemas';
 
 const paths = readdirSync('library/cases');
 function lesson(n: number) {
-  const path = paths.find(f => f.startsWith('C' + n + '-'));
+  const path = paths.find(f => f.startsWith('C' + String(n).padStart(2, '0') + '-'));
   return CaseModuleSchema.parse(JSON.parse(readFileSync('library/cases/' + path, 'utf8')));
 }
 
-it('parses all 26 FIH case records and typesets each formula', () => {
-  for (let i = 69; i <= 94; i++) {
+it('typesets every published formula across the 118 lessons', () => {
+  for (let i = 1; i <= 118; i++) {
     for (const formula of lesson(i).act3Quantitative.formulas) {
-      expect(katex.renderToString(formula.latex, { throwOnError: true })).toContain('katex');
+      expect(katex.renderToString(formula.latex, { throwOnError: true, strict: 'ignore' })).toContain('katex');
     }
   }
 });

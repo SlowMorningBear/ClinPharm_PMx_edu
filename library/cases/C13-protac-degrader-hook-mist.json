@@ -222,7 +222,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "PROTAC 催化降解 + 钩状效应 PK/PD 耦合模型（mrgsolve）",
-        "purposeZh": "用于模拟不同口服剂量、食物效应倍数及靶蛋白再合成半衰期下的稳态靶蛋白降解谷值与钩状风险。",
+        "purposeZh": "游离浓度、三元复合物指数和蛋白周转示例。稳态峰谷需另设重复给药和收敛判据。",
         "code": "$PARAM KA = 0.6, KEL = 0.0578, VF = 300.0, FU = 0.05, FOOD = 1.5, KDT = 10.0, KDE3 = 250.0, KDEG = 0.0144, KCAT = 0.45\n$CMT GUT CENT TARGET\n$MAIN\nTARGET_0 = 100.0;\nF_GUT = FOOD;\n$ODE\ndouble cu_ode   = (CENT / VF) * (1000.0 / 0.75) * FU; // Unbound plasma nM (MW=750 Da)\ndouble tern_ode = cu_ode / (KDT + cu_ode + (cu_ode * cu_ode) / KDE3); // Bell-shaped Hook Effect\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_TARGET =  KDEG * 100.0 - (KDEG + KCAT * tern_ode) * TARGET;\n$TABLE\ndouble CONC_U = (CENT / VF) * (1000.0 / 0.75) * FU;\ndouble TERN   = CONC_U / (KDT + CONC_U + (CONC_U * CONC_U) / KDE3);\n$CAPTURE CONC_U TERN"
       }
     ],

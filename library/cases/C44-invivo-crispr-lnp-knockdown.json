@@ -235,7 +235,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "体内 LNP-CRISPR 瞬时药代 + 永久肝细胞编辑 + 靶蛋白敲降模型（mrgsolve）",
-        "purposeZh": "用于比较 mg/kg 与 55 mg 固定剂量在不同体重（45–130 kg）患者中的肝内 LNP 峰值暴露及永久靶蛋白敲降分布。",
+        "purposeZh": "观察肝内 LNP、未编辑比例和靶蛋白轨迹。需另设体重、剂量和个体间变异才能比较人群分布。",
         "code": "$PARAM WT = 70, CL_LNP = 4.5, V_LIVER_70 = 1.5, KEDIT = 0.85, EC50_L = 4.0, KDEG_P = 0.25\n$CMT LNP_LIV UNEDITED PROT\n$MAIN\ndouble LIV_MASS = V_LIVER_70 * pow(WT / 70.0, 0.55); // Sub-linear adult liver scaling (time in days)\nUNEDITED_0 = 1.0;   // 100% functional wild-type target alleles\nPROT_0     = 100.0; // Baseline serum target protein (%)\n$ODE\ndouble C_ODE   = LNP_LIV / LIV_MASS; // mg/kg-liver transient exposure\ndouble RATE_ED = KEDIT * (C_ODE / (EC50_L + C_ODE));\ndxdt_LNP_LIV   = -(CL_LNP / LIV_MASS) * LNP_LIV; // t1/2 ~5.5 h on day scale\ndxdt_UNEDITED  = -RATE_ED * UNEDITED;            // Irreversible DNA editing\ndxdt_PROT      =  KDEG_P * 100.0 * UNEDITED - KDEG_P * PROT;\n$TABLE\ndouble C_LIV = LNP_LIV / LIV_MASS;\n$CAPTURE C_LIV"
       }
     ],

@@ -239,8 +239,8 @@
       {
         "language": "mrgsolve (R)",
         "title": "GLP-1 胃排空延迟与 4 周快速耐受对口服避孕药（EE）Cmax/Tmax 冲击模拟（mrgsolve）",
-        "purposeZh": "用于对比基线、首剂 5 mg GLP-1（Worst-Case）与稳定 4 周耐受期合用炔雌醇（EE）的 Cmax、AUC 及 Tmax 变化。",
-        "code": "$PARAM KGE_BASE = 1.4, KEL = 0.08, VF = 120.0, F_ABS = 1.0, DELAY_FAC = 0.20, F_DROP = 0.79\n$CMT STOMACH CENT\n$MAIN\n// Baseline: DELAY_FAC=1.0, F_DROP=1.0\n// Week 1 GLP-1 Shock: DELAY_FAC=0.20 (5x slower gastric emptying), F_DROP=0.79\n// Week 4 Tachyphylaxis: DELAY_FAC=0.68, F_DROP=0.92\nF_STOMACH = F_DROP;\n$ODE\ndouble KGE = KGE_BASE * DELAY_FAC;\ndxdt_STOMACH = -KGE * STOMACH;\ndxdt_CENT    =  KGE * STOMACH - KEL * CENT;\n$TABLE\ndouble CONC_PGML = (CENT / VF) * 1e6; // Ethinyl estradiol pg/mL for 0.035 mg dose\n$CAPTURE CONC_PGML"
+        "purposeZh": "通过参数分别设置胃排空和相对吸收程度。给药事件与时间网格另设，模型本身不随周数自动改变参数。",
+        "code": "$PARAM KGE_BASE = 1.4, KEL = 0.08, VF = 120.0, F_ABS = 1.0, DELAY_FAC = 0.20, F_DROP = 0.79\n$CMT STOMACH CENT\n$MAIN\n// Baseline: DELAY_FAC=1.0, F_DROP=1.0\n// Week 1 GLP-1 Shock: DELAY_FAC=0.20 (5x slower gastric emptying), F_DROP=0.79\n// Week 4 Tachyphylaxis: DELAY_FAC=0.68, F_DROP=0.92\nF_STOMACH = F_ABS * F_DROP;\n$ODE\ndouble KGE = KGE_BASE * DELAY_FAC;\ndxdt_STOMACH = -KGE * STOMACH;\ndxdt_CENT    =  KGE * STOMACH - KEL * CENT;\n$TABLE\ndouble CONC_PGML = (CENT / VF) * 1e6; // Ethinyl estradiol pg/mL for 0.035 mg dose\n$CAPTURE CONC_PGML"
       }
     ],
     "simulatorPreset": {

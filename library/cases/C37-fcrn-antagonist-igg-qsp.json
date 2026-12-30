@@ -233,7 +233,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "FcRn 拮抗剂 TMDD + 内源性 IgG 清除 + 伴随单抗 DDI 联动 QSP 模型（mrgsolve）",
-        "purposeZh": "对比 IV 15 mg/kg QW×4 与 SC 1,000 mg QW×4 的第 29 天总 IgG 降幅非劣效，并量化伴随 IgG1 单抗 AUC 跌幅。",
+        "purposeZh": "示例比较 FcRn 阻断与 IgG 周转。比较给药途径或伴随单抗 AUC 时需补充相应给药事件和积分。没有非劣效检验。",
         "code": "$PARAM KA = 0.25, FSC = 0.52, CL = 0.35, VC = 3.2, VMAX = 18.0, KM = 2.5,\n       KCAT = 0.13, FSALV = 0.72, IC50_FCRN = 1.8, IGG0 = 10.0, COMAB_CL0 = 0.22\n$CMT DEPOT CENT IGG COMAB\n$MAIN\nF_DEPOT = FSC;\nIGG_0 = IGG0; // g/L baseline serum IgG\n$ODE\ndouble C_ODE    = CENT / VC;\ndouble BLK_ODE  = C_ODE / (IC50_FCRN + C_ODE);\ndouble KEFF_IGG = KCAT * (1.0 - FSALV * (1.0 - BLK_ODE));\ndouble KSYN_IGG = KCAT * (1.0 - FSALV) * IGG0;\ndouble CL_TMDD  = VMAX / (KM + C_ODE);\ndouble COMAB_CL = COMAB_CL0 * (1.0 - FSALV * (1.0 - BLK_ODE)) / (1.0 - FSALV);\ndxdt_DEPOT = -KA * DEPOT;\ndxdt_CENT  =  KA * DEPOT - ((CL + CL_TMDD) / VC) * CENT;\ndxdt_IGG   =  KSYN_IGG - KEFF_IGG * IGG;\ndxdt_COMAB = -(COMAB_CL / VC) * COMAB;\n$TABLE\ndouble CDRUG = CENT / VC;\ndouble BLOCK = CDRUG / (IC50_FCRN + CDRUG);\n$CAPTURE CDRUG BLOCK"
       }
     ],

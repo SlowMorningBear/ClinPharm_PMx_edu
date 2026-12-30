@@ -228,7 +228,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "肝/肠双酶池动态 MBI + PXR 自诱导耦合模型（mrgsolve）",
-        "purposeZh": "定量模拟 VIR-842 连续 14 天给药及停药 7 天内，肝脏与肠道 CYP3A4 酶活性演变以及自身非单调蓄积曲线。",
+        "purposeZh": "示例同时描述肝肠酶活和暴露变化。另设给药与观察时点以比较蓄积和恢复。",
         "code": "$PARAM KA = 0.8, CL0 = 25.0, VC = 180.0, FM3A = 0.80, FU = 0.08, MW = 550.0,\n       KDEG_H = 0.0193, KDEG_G = 0.0289, KINACT = 2.7, KIU = 0.35,\n       EMAX = 12.0, EC50U = 0.80, FG0 = 0.55\n$CMT GUT CENT ENZH ENZG\n$MAIN\nENZH_0 = 1.0;\nENZG_0 = 1.0;\n$ODE\ndouble CU_H_ODE = (CENT / VC) * (1000.0 / MW) * FU;\ndouble CU_G_ODE = CU_H_ODE * 8.0 + (KA * GUT / 18.0) * (1000.0 / MW) * FU;\ndouble FG_ODE   = FG0 / (FG0 + (1.0 - FG0) * ENZG);\ndouble CL_ODE   = CL0 * (FM3A * ENZH + (1.0 - FM3A));\ndxdt_GUT  = -KA * GUT;\ndxdt_CENT =  KA * GUT * FG_ODE - (CL_ODE / VC) * CENT;\ndxdt_ENZH =  KDEG_H * (1.0 + EMAX * CU_H_ODE / (EC50U + CU_H_ODE)) - (KDEG_H + KINACT * CU_H_ODE / (KIU + CU_H_ODE)) * ENZH;\ndxdt_ENZG =  KDEG_G * (1.0 + 0.5 * EMAX * CU_G_ODE / (EC50U + CU_G_ODE)) - (KDEG_G + KINACT * CU_G_ODE / (KIU + CU_G_ODE)) * ENZG;\n$TABLE\ndouble CU_H = (CENT / VC) * (1000.0 / MW) * FU;\ndouble FG   = FG0 / (FG0 + (1.0 - FG0) * ENZG);\ndouble CL   = CL0 * (FM3A * ENZH + (1.0 - FM3A));\n$CAPTURE CU_H FG CL"
       }
     ],

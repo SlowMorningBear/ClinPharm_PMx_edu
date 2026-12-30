@@ -227,7 +227,7 @@
       {
         "language": "mrgsolve (R)",
         "title": "外周血 PBMC vs 肿瘤淋巴结双组织共价 BTK 占有率周转 PK/PD 模型（mrgsolve）",
-        "purposeZh": "同步模拟 160 mg QD、320 mg QD 与 160 mg BID 下血浆游离脉冲、PBMC 占有率及快周转肿瘤淋巴结谷值占有率。",
+        "purposeZh": "比较游离浓度和不同周转速率下的占有率。需另设给药时点、观察窗和给药前读数。",
         "code": "$PARAM KA = 1.5, KEL = 0.231, VF = 180.0, FU = 0.06, MW = 471.5, KINACT = 3.6, KI = 120.0, KDEG_PBMC = 0.0193, KDEG_LN = 0.0385\n$CMT GUT CENT E_PBMC E_LN\n$MAIN\nE_PBMC_0 = 1.0; // Normalized baseline free BTK in PBMC (t1/2 ~36h)\nE_LN_0   = 1.0; // Normalized baseline free BTK in Lymph Node (t1/2 ~18h)\n$ODE\ndouble CU_ODE = (CENT / VF) * (1000.0 / MW) * FU * 1000.0; // Unbound plasma nM\ndouble KCOV   = (KINACT * CU_ODE) / (KI + CU_ODE);\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_E_PBMC =  KDEG_PBMC * (1.0 - E_PBMC) - KCOV * E_PBMC;\ndxdt_E_LN   =  KDEG_LN   * (1.0 - E_LN)   - KCOV * E_LN;\n$TABLE\ndouble CU_NM       = (CENT / VF) * (1000.0 / MW) * FU * 1000.0;\ndouble TO_PBMC_PCT = (1.0 - E_PBMC) * 100.0;\ndouble TO_LN_PCT   = (1.0 - E_LN)   * 100.0;\n$CAPTURE CU_NM TO_PBMC_PCT TO_LN_PCT"
       }
     ],
