@@ -388,8 +388,17 @@ async function run() {
       if (!fs.existsSync(active)) return false;
       const port = Number(fs.readFileSync(active, 'utf-8').split('\n')[0]);
       if (!port) return false;
-      const response = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(2000) });
-      return (await response.json()).find((t) => t.type === 'page');
+      // The active port file can precede a responsive DevTools HTTP endpoint on cold runners.
+      // Only retry discovery, within until's startup deadline. Never replay page actions.
+      try {
+        const response = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(3000) });
+        if (!response.ok) throw new Error(`Chrome target discovery returned HTTP ${response.status}`);
+        return (await response.json()).find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+      } catch (error) {
+        if (error.name !== 'TimeoutError' && !['ECONNREFUSED', 'ECONNRESET'].includes(error.cause?.code)) throw error;
+        console.warn('Chrome target discovery still pending:', error.cause?.code ?? error.name);
+        return false;
+      }
     });
     client = new CdpClient(target.webSocketDebuggerUrl, baseUrl);
     await client.connect();
@@ -419,6 +428,6 @@ async function run() {
 }
 
 run().catch((err) => {
-  console.error('E2E failed:', err.message || err);
+  console.error('E2E failed:', err.stack || err);
   process.exitCode = 1;
 });
