@@ -7,7 +7,7 @@ import type { Worksheet } from '../web/src/utils/assignmentWork';
 const client = String.raw`
 'use strict';
 const byId = id => document.getElementById(id);
-const { id, mode, version, title, format, goal, brief, table, questions } = JSON.parse(byId('data').textContent);
+const { id, mode, version, edition, title, format, goal, brief, table, questions } = JSON.parse(byId('data').textContent);
 document.title = title + ' · PMx_edu';
 byId('code').textContent = id + ' · v' + version + ' · ' + (mode === 'main' ? '主作业' : '迁移题');
 for (const [key, value] of Object.entries({ title, goal, format, brief })) byId(key).textContent = value;
@@ -52,7 +52,7 @@ byId('form').addEventListener('submit', event => {
     const first = validate();
     if (first) return first.focus();
     const work = {
-      id, mode, version, title, format, goal, brief, table,
+      id, mode, version, edition, title, format, goal, brief, table,
       confidence: Number(confidence.value), submittedAt: new Date().toISOString(),
       responses: questions.map(({dimension, prompt}, i) => ({dimension, prompt, answer: answers[i].value.trim()})),
     };
@@ -113,7 +113,9 @@ function hash(value: string) {
   return "'sha256-" + createHash('sha256').update(value).digest('base64') + "'";
 }
 
-export function renderWorksheet(sheet: Worksheet): string {
+export function renderWorksheet(sheet: Worksheet, edition?: string): string {
+  if ((edition !== undefined || /^F[0-9]{2,3}$/.test(sheet.id)) &&
+      (typeof edition !== 'string' || !/^[0-9a-f]{64}$/.test(edition))) throw new Error('缺少有效题版摘要');
   const { id, mode, version, title, format, goal, brief, table, prompts } = sheet;
   const text = (value: string) => {
     if (typeof value !== 'string') throw new TypeError('作业字段必须为字符串');
@@ -126,7 +128,7 @@ export function renderWorksheet(sheet: Worksheet): string {
   }
   // Copy only whitelisted primitives, even when the caller passes a larger source object.
   const payload = JSON.stringify({
-    id: text(id), mode, version, title: text(title), format: text(format), goal: text(goal), brief: text(brief),
+    id: text(id), mode, version, edition, title: text(title), format: text(format), goal: text(goal), brief: text(brief),
     table: Array.from(table, row => Array.from(row, text)),
     questions: dimensions.map((dimension, i) => ({ dimension, prompt: text(prompts[i]) })),
   }).replaceAll('<', '\\u003c');

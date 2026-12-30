@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { renderWorksheet } from './offline_worksheet';
-import { loadBank, worksheet } from './review_material';
+import { editionFor, loadBank, worksheet } from './review_material';
 
 // The instructor's bank never belongs in the web app, the output, or the two participant folders.
 export function exportWorksheets(bankFile: string, dest: string) {
@@ -14,7 +14,7 @@ export function exportWorksheets(bankFile: string, dest: string) {
     for (const item of Object.values(bank)) {
       const sheet = worksheet(item, mode);
       writeFileSync(join(dest, mode, item.id + '-v' + item.version + '.html'),
-        renderWorksheet(sheet), { mode: 0o600, flag: 'wx' });
+        renderWorksheet(sheet, editionFor(item)), { mode: 0o600, flag: 'wx' });
     }
   }
   return Object.keys(bank).length;

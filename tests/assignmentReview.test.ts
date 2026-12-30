@@ -261,6 +261,26 @@ it('keeps a separately supplied form out of its counterpart and checks the origi
   const report = join(folder, 'report');
   expect(run(output, report).status).toBe(0);
   expect(read(join(report, 'summary.md'))).toContain('单独发放的离线题');
+  // Unchanged visible fields, version and ID cannot hide swapped grading references.
+  const swapped = structuredClone(task);
+  [swapped.main.reference, swapped.transfer.reference] = [task.transfer.reference, task.main.reference];
+  write(file, { F99: swapped });
+  const mismatch = join(folder, 'mismatch');
+  for (const allow of [false, true]) expect(() => prepare(batch, mismatch, file, allow)).toThrow(/题版/);
+  expect(existsSync(mismatch)).toBe(false);
+  write(file, { F99: task });
+  for (const filename of ['A-main', 'A-transfer', 'B-main']) {
+    const path = join(folder, 'source', filename + '.json');
+    const work = json(path);
+    expect(work.edition).toMatch(/^[0-9a-f]{64}$/);
+    expect(first).toContain(work.edition);
+    expect(follow).toContain(work.edition);
+    delete work.edition;
+    write(path, work);
+    if (filename === 'A-main') expect(() => prepare(batch, mismatch, file, true)).toThrow(/混用/);
+  }
+  expect(() => prepare(batch, mismatch, file)).toThrow(/题版/);
+  expect(prepare(batch, join(folder, 'legacy'), file, true)).toBe(3);
   task.transfer.brief = 'changed after handout';
   write(file, { F99: task });
   expect(() => prepare(batch, join(folder, 'wrong'), file)).toThrow();
