@@ -1,3 +1,4 @@
+import { exportDraft, MAX_DRAFT_BYTES, readDraft, type DraftAnswers } from '@web/utils/worksheetDraft';
 import React, { useEffect, useRef, useState } from 'react';
 import { assignmentCatalog, dimensions, goals, type AssignmentId } from '@library/assignments/catalog';
 import { assignments } from '@library/assignments/tasks';
@@ -15,6 +16,66 @@ function download(name: string, text: string, type: string) {
 const quiet = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-pharma-800 hover:bg-pharma-50';
 const primary = 'rounded-lg bg-pharma-800 px-4 py-2 text-sm font-semibold text-white hover:bg-pharma-900';
 const empty = () => dimensions.map(() => '');
+
+function DraftControls({ id, mode, answers, confidence, restore }: DraftAnswers & {
+  id: AssignmentId; mode: Mode; restore: (data: DraftAnswers) => void;
+}) {
+  const [message, setMessage] = useState('');
+  const [incoming, setIncoming] = useState<DraftAnswers | null>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const ticket = useRef(0);
+  const assignment = assignments[id];
+  const started = !!confidence || answers.some(s => s.trim());
+  function save() {
+    const text = exportDraft(id, mode, assignment, { answers, confidence });
+    if (!text) return setMessage('草稿超过 2 MB，请先自行复制保留。');
+    try {
+      download(id + '-' + mode + '-v' + assignment.version + '.draft.json', text, 'application/json');
+      setMessage('请确认草稿已下载。交作业时，请另行提交并下载作品。');
+    } catch {
+      setMessage('无法下载草稿，请先复制保留回答。');
+    }
+  }
+  async function load(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    const request = ++ticket.current;
+    setIncoming(null);
+    setMessage('');
+    if (file.size > MAX_DRAFT_BYTES) return setMessage('文件超过 2 MB，未导入。');
+    try {
+      const parsed = readDraft(id, mode, assignment, await file.text());
+      if (request !== ticket.current) return;
+      if (parsed) setIncoming(parsed);
+      else setMessage('草稿不匹配，请核对案例、题型和题版。当前回答未变。');
+    } catch {
+      if (request === ticket.current) setMessage('无法读取草稿。当前回答未变。');
+    }
+  }
+  return <details className="text-sm">
+    <summary className="cursor-pointer py-2 font-semibold text-blue-800">保存或恢复草稿</summary>
+    <div className="space-y-2 rounded-xl bg-slate-50 p-3">
+      <p>仅在本机读写当前{modes[mode]}，草稿不能交作业。</p>
+      <div className="flex flex-wrap gap-2">
+        {started && <button type="button" className={quiet} onClick={save}>下载草稿</button>}
+        <button type="button" className={quiet} onClick={() => picker.current?.click()}>选择草稿</button>
+        <input ref={picker} type="file" accept=".json,application/json" hidden onChange={load} />
+      </div>
+      <div aria-live="polite">{message}{incoming &&
+        <p>草稿已填 {incoming.answers.filter(s => s.trim()).length} / 4 项。{started && '恢复会替换本题当前回答和信心。'}</p>}
+      </div>
+      {incoming && <div className="flex flex-wrap gap-2">
+        <button type="button" className={primary} onClick={() => {
+          restore(incoming);
+          setIncoming(null);
+          setMessage('已恢复草稿，可继续作答。');
+        }}>确认恢复</button>
+        <button type="button" className={quiet} onClick={() => setIncoming(null)}>取消恢复</button>
+      </div>}
+    </div>
+  </details>;
+}
 
 function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active: boolean }) {
   const assignment = assignments[id];
@@ -111,6 +172,15 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
         {missing === answers.length && error}
         {!work && <button type="submit" className={primary}>在本页提交并锁定</button>}
       </form>
+      {!work && active && <DraftControls id={id} mode={mode} answers={answers} confidence={confidence}
+        restore={next => {
+          setRejections(0);
+          setAnswers(next.answers);
+          setConfidence(next.confidence);
+          const i = next.answers.findIndex(value => !value.trim());
+          const target = form.current?.querySelectorAll<HTMLElement>('textarea,select')[i < 0 ? dimensions.length : i];
+          target?.focus();
+        }} />}
       {work && <>
         <p id={key + '-locked'} role="status">{modes[mode]}已在本页锁定。请先下载作品，文件不含参考答案和自评分。</p>
         <div className="flex flex-wrap gap-2">
@@ -163,10 +233,10 @@ export default function AssignmentStudio({ id }: { id: AssignmentId }) {
       <h2 className="text-lg font-bold">{title}</h2>
       <p>学习目标　{goals[id]}<br />提交格式　{format}，按下列四项组织。</p>
       <div className="space-y-2 rounded-lg bg-slate-50 p-3">
-        <p>NA 表示缺失。请勿填写个人信息。回答只在本页保留，切换题型不会丢失，离开本幕或刷新会清除。</p>
+        <p>NA 表示缺失。请勿填写个人信息。切换题型会保留回答。离开或刷新前，请在题末下载草稿或已锁定的作品。</p>
         <details>
           <summary className="cursor-pointer font-semibold text-[#0b57d0]">怎样提交给老师？</summary>
-          <p className="mt-2">可直接阅读数据或下载 CSV。填写四项回答并选择信心，点击“在本页提交并锁定”。锁定后才能下载 JSON 文件，请按老师指定的方式交回。网页不会自动上传，文件不含参考答案和自评分。</p>
+          <p className="mt-2">可直接阅读数据或下载 CSV。填写四项回答并选择信心，点击“在本页提交并锁定”。锁定后才能下载正式作品 JSON，请按老师指定的方式交回。网页不会自动上传，文件不含参考答案和自评分。</p>
         </details>
         <p className="text-xs text-slate-600">参加延迟评价时，请等到约定日期再打开迁移题。</p>
       </div>

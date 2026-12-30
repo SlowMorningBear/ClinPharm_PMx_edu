@@ -7,6 +7,7 @@ import { assignmentSchema, validateAssignments } from '../library/assignments/va
 import AssignmentStudio from '../web/src/components/AssignmentStudio';
 import { CASE_SUMMARIES } from '../web/src/data/libraryMeta';
 import { CURRICULUM_TRACKS } from '../web/src/data/curriculumTracks';
+import { exportDraft, readDraft } from '../web/src/utils/worksheetDraft';
 import { displayTable, observationsCsv, submitWork } from '../web/src/utils/assignmentWork';
 
 const ids = Object.keys(assignmentCatalog).filter(hasAssignment);
@@ -88,4 +89,31 @@ it('quotes CSV cells, preserves missing values and distinguishes precision from 
   const csv = observationsCsv(displayTable('C113', 'transfer', assignments.C113));
   expect(csv).toContain('"Q","1.80","1.8"');
   expect(csv).toContain('"R","1.81","1.8"');
+});
+
+
+it.each(ids)('%s round-trips partial drafts only in the exact worksheet', id => {
+  const task = assignments[id];
+  const draft = { answers: ['  内容  ', '', '0', '=1,2\n第三行'], confidence: '' };
+  for (const mode of ['main', 'transfer'] as const) {
+    const text = exportDraft(id, mode, task, draft)!;
+    const raw = JSON.parse(text);
+    expect(readDraft(id, mode, task, text)).toEqual(draft);
+    expect(readDraft(id, mode, task, '\uFEFF' + JSON.stringify({ ...raw, confidence: '5' })))
+      .toEqual({ ...draft, confidence: '5' });
+    expect(readDraft(id, mode === 'main' ? 'transfer' : 'main', task, text)).toBeNull();
+    expect(readDraft(id, mode, task, '{')).toBeNull();
+    expect(text).not.toMatch(/reference|ratings|submittedAt/);
+    for (const answer of [...task.main.reference, ...task.transfer.reference]) expect(text).not.toContain(answer);
+    for (const patch of [{ format: 'work' }, { id: 'C999' }, { version: task.version + 1 }, { table: [] },
+      { prompts: [] }, { brief: '已修改' }, { submittedAt: '2026-01-01' }, { answers: ['单项'] },
+      { answers: ['a', 2, 'c', 'd'] }, { answers: ['', ' ', '', ''] }, { confidence: '0' }, { confidence: 1 }]) {
+      expect(readDraft(id, mode, task, JSON.stringify({ ...raw, ...patch }))).toBeNull();
+    }
+  }
+});
+
+it('does not offer an oversized draft that could never be restored', () => {
+  expect(exportDraft('C105', 'main', assignments.C105,
+    { answers: ['字'.repeat(800000), '', '', ''], confidence: '5' })).toBeNull();
 });

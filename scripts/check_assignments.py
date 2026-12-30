@@ -71,6 +71,7 @@ def submit(sheet, mode):
     submit_button.press('Enter')
     export = button(sheet, '下载作品 JSON')
     expect(export).to_be_focused()
+    assert not sheet.locator('input[type=file]').count()
     expect(export).to_have_accessible_description(sheet.get_by_role('status').inner_text())
     assert fields.evaluate_all('xs => xs.every(x => x.readOnly)') and confidence.is_disabled()
     assert not submit_button.count() and not review.count()
@@ -147,9 +148,28 @@ def exercise(page, cid, title):
     # A partly completed answer must stay in its own worksheet.
     main = choose('main')
     main.locator('textarea').first.fill('未提交草稿')
+    main.locator('summary').click()
+    draft = download(page, main, '下载草稿', '.draft.json')
+    assert json.loads(draft)['answers'] == ['未提交草稿', '', '', '']
+    file = {'name': 'test.draft.json', 'mimeType': 'application/json', 'buffer': draft.encode('utf-8')}
     transfer = choose('transfer')
     assert not transfer.locator('textarea').first.input_value()
     transfer.locator('textarea').first.fill('迁移题草稿')
+    transfer.locator('summary').click()
+    transfer.locator('input[type=file]').set_input_files(file)
+    expect(transfer.get_by_text('草稿不匹配', exact=False)).to_be_visible()
+    assert transfer.locator('textarea').first.input_value() == '迁移题草稿'
+    main = choose('main')
+    main.locator('textarea').first.fill('尚未替换')
+    main.locator('summary').click()
+    picker = main.locator('input[type=file]')
+    picker.set_input_files(file)
+    button(main, '取消恢复').click()
+    assert main.locator('textarea').first.input_value() == '尚未替换'
+    picker.set_input_files(file)
+    button(main, '确认恢复').press('Enter')
+    expect(main.locator('textarea').nth(1)).to_be_focused()
+    check_layout(main)
     saved = {}
     for mode in MODES:
         sheet = choose(mode)
