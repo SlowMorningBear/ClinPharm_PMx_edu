@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { CaseModuleSchema, type CaseModule } from '../library/schema/schemas';
+import { reviewPage } from './offline_foundation_review';
 import { questionRevision, shuffledOptions, visibleOptionLabel } from '../web/src/utils/assessment';
 
 const usage = '用法  npx tsx scripts/foundation_review.ts --out <新目录> --seed <负责人保留的种子>';
@@ -50,11 +51,11 @@ function buildPacket(seed: string) {
   // Reuse the UI's Fisher-Yates shuffle with a repeatable sequence, independent of the verdicts.
   let draw = 0;
   const random = () => createHash('sha256').update(JSON.stringify([seed, draw++])).digest().readUInt32BE() / 2 ** 32;
-  const pages: string[] = [];
+  const items: Parameters<typeof reviewPage>[2] = [];
   const questions = shuffledOptions(source, random).map((q, index) => {
     const number = 'Q' + String(index + 1).padStart(2, '0');
     const choices = shuffledOptions(q.choices, random);
-    pages.push(['## ' + number, q.promptZh, choices.map((c, i) => (i + 1) + '. ' + c.text).join('\n')].join('\n\n'));
+    items.push({ number, promptZh: q.promptZh, choices: choices.map(c => c.text) });
     return {
       number, caseId: q.caseId, issueId: q.issueId, revision: q.revision,
       choices: choices.map((c, i) => ({
@@ -63,8 +64,15 @@ function buildPacket(seed: string) {
     };
   });
 
-  const body = pages.join('\n\n');
-  const packetId = 'R-' + digest(body).slice(0, 16);
+  const body = items.map(({ number, promptZh, choices }) => [
+    '## ' + number, promptZh, choices.map((text, i) => (i + 1) + '. ' + text).join('\n'),
+  ].join('\n\n')).join('\n\n');
+  const sourceSha256 = digest(JSON.stringify(source));
+  const bookletSha256 = digest(body);
+  // Fixed field order shared with compare_foundation_reviews.py, independent of JSON key order.
+  const mapping = questions.map(q => [q.number, q.caseId, q.issueId, q.revision,
+    q.choices.map(c => [c.position, c.optionId, c.verdict, c.correct])]);
+  const packetId = 'R-' + digest(JSON.stringify([bookletSha256, sourceSha256, mapping])).slice(0, 16);
   const booklet = [
     '# 定量药理基础课 · 独立评阅题册',
     '册号 ' + packetId + '　共 ' + questions.length + ' 题',
@@ -76,11 +84,12 @@ function buildPacket(seed: string) {
     '册号,评阅代号,题号,所选序号或待核,判断依据,其他可能成立的序号,缺失信息或歧义,改写建议,是否见过原题',
     ...questions.map(q => [packetId, reviewer, q.number, '', '', '', '', '', ''].join(',')),
   ].join('\r\n') + '\r\n';
+  const html = ['甲', '乙'].map(code => reviewPage(packetId, code, items));
   const key = {
-    formatVersion: 1, reviewStatus: 'pending', seed, packetId,
-    sourceSha256: digest(JSON.stringify(source)), questions,
+    formatVersion: 2, reviewStatus: 'pending', seed, packetId, sourceSha256, bookletSha256, questions,
+    htmlSha256: html.map(digest),
   };
-  return { booklet, form, key };
+  return { booklet, form, html, key };
 }
 
 function main() {
@@ -90,15 +99,17 @@ function main() {
   if (values.help) return console.log(usage);
   if (!values.out?.trim() || !values.seed?.trim()) throw new Error(usage);
   const dest = resolve(values.out);
-  const { booklet, form, key } = buildPacket(values.seed);
+  const { booklet, form, html, key } = buildPacket(values.seed);
 
   // Claim a new directory atomically. Never merge into an existing folder or follow an existing symlink.
   mkdirSync(dest, { mode: 0o700 });
   const write = (file: string, content: string) => writeFileSync(join(dest, file), content, { flag: 'wx', mode: 0o600 });
   mkdirSync(join(dest, 'owner'), { mode: 0o700 });
   write('owner/key.json', JSON.stringify(key, null, 2) + '\n');
-  for (const [name, code] of [['reviewer-1', '甲'], ['reviewer-2', '乙']]) {
+  for (const [index, code] of ['甲', '乙'].entries()) {
+    const name = 'reviewer-' + (index + 1);
     mkdirSync(join(dest, name), { mode: 0o700 });
+    write(name + '/review.html', html[index]);
     write(name + '/questions.md', booklet);
     write(name + '/review.csv', form(code));
   }

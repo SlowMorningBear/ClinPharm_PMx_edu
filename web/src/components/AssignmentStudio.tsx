@@ -26,14 +26,30 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
   const [work, setWork] = useState<ReturnType<typeof submitWork>>(null);
   const [review, setReview] = useState(false);
   const [ratings, setRatings] = useState(empty);
-  const [attempted, setAttempted] = useState(false);
+  const [rejections, setRejections] = useState(0);
+  const form = useRef<HTMLFormElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const firstAnswer = useRef<HTMLTextAreaElement>(null);
   const resetButton = useRef<HTMLButtonElement>(null);
   const downloadButton = useRef<HTMLButtonElement>(null);
   const wasLocked = useRef(false);
-  const invalid = attempted && [...answers, confidence].some(value => !value.trim());
+  const missing = rejections ? [...answers, confidence].findIndex(value => !value.trim()) : -1;
+  const invalid = missing >= 0;
+  const error = <p id={key + '-error'} className="mt-1 text-sm font-medium text-red-800">
+    {missing === answers.length ? '请选择作答信心。' : '请填写这一项，不能只写空格。'}
+  </p>;
   const scored = ratings.every(Boolean);
+
+  // Focus after descriptions are attached. A simultaneous alert would announce the error twice.
+  useEffect(() => {
+    if (!rejections) return;
+    const frame = requestAnimationFrame(() => {
+      const field = form.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ block: 'center' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [rejections]);
 
   // The submit and clear buttons disappear. Focus their replacements after React
   // commits the lock state, without moving focus when a worksheet first mounts.
@@ -64,37 +80,35 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
         </table>
       </div>
       <button className={quiet} onClick={() => download(key + '.csv', observationsCsv(table), 'text/csv')}>下载原始表格 CSV</button>
-      <form aria-label={modes[mode] + '回答'} className="space-y-4" noValidate onSubmit={event => {
+      <form ref={form} aria-label={modes[mode] + '回答'} className="space-y-4" noValidate onSubmit={event => {
         event.preventDefault();
         if (work) return;
         const snapshot = submitWork(id, mode, assignment, answers, confidence);
-        setAttempted(!snapshot);
+        setRejections(n => snapshot ? 0 : n + 1);
         if (snapshot) setWork(snapshot);
-        else event.currentTarget.querySelectorAll<HTMLElement>('textarea, select')[
-          [...answers, confidence].findIndex(value => !value.trim())
-        ]?.focus();
       }}>
         {dimensions.map((dimension, i) => (
           <div key={dimension}>
             <label htmlFor={key + '-a' + i}><strong>{i + 1} · {dimension}</strong>　{problem.prompts[i]}</label>
             <textarea ref={i === 0 ? firstAnswer : undefined} id={key + '-a' + i} required rows={3} readOnly={!!work} value={answers[i]}
               aria-invalid={invalid && !answers[i].trim()}
-              aria-describedby={invalid && !answers[i].trim() ? key + '-error' : undefined}
+              aria-describedby={missing === i ? key + '-error' : undefined}
               onChange={e => {
                 const value = e.target.value;
                 setAnswers(prev => prev.map((v, n) => n === i ? value : v));
               }} className="mt-1 block w-full rounded-lg border border-slate-300 p-2 read-only:bg-slate-50 aria-invalid:border-red-700" />
+            {missing === i && error}
           </div>
         ))}
         <label className="flex flex-wrap items-center gap-2">作答信心（1 最低，5 最高）
           <select required disabled={!!work} value={confidence} aria-invalid={invalid && !confidence}
-            aria-describedby={invalid && !confidence ? key + '-error' : undefined}
+            aria-describedby={missing === answers.length ? key + '-error' : undefined}
             onChange={e => setConfidence(e.target.value)} className={quiet}>
             <option value="">请选择</option>
             {[1, 2, 3, 4, 5].map(n => <option key={n}>{n}</option>)}
           </select>
         </label>
-        {invalid && <p id={key + '-error'} role="alert" className="text-red-800">请填写四项回答并选择信心，不能只写空格。</p>}
+        {missing === answers.length && error}
         {!work && <button type="submit" className={primary}>在本页提交并锁定</button>}
       </form>
       {work && <>

@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GuidedTask } from '@library/schema/schemas';
 
+function parseReading(input: string) {
+  const text = input.trim().replaceAll('−', '-');
+  const parts = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE][+-]?\d+)?$/.exec(text);
+  if (!parts) return;
+  const reading = Number(text);
+  if (!Number.isFinite(reading) || (reading === 0 && /[1-9]/.test(parts[1]))) return;
+  return reading;
+}
+
 export function matchesReading(input: string, { value, tolerance }: GuidedTask['checks'][number]): boolean {
-  if (!input.trim()) return false;
-  const reading = Number(input);
-  if (!Number.isFinite(reading)) return false;
+  const reading = parseReading(input);
+  if (reading === undefined) return false;
   if (tolerance === 0) return reading === value;
   // A decimal right on the accepted boundary can round outward in binary.
   const rounding = Number.EPSILON * Math.max(Math.abs(value), Math.abs(reading), tolerance);
@@ -51,7 +59,8 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
               <div key={id} className="rounded-xl bg-white p-2.5">
                 <label htmlFor={id} className="block font-medium">{check.labelZh}（{check.unit}）{context}</label>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
-                  <input type="number" step="any" id={id} required
+                  {/* Chromium exposes an empty numeric spinbutton to Orca as 0. Keep an unanswered field empty. */}
+                  <input type="text" inputMode="decimal" autoComplete="off" spellCheck={false} id={id} required
                     className="min-h-10 w-32 scroll-my-24 rounded border border-slate-400 bg-white p-2 text-slate-900"
                     aria-describedby={id + '-hint'} aria-invalid={feedback[i] === false}
                     value={answers[i] ?? ''} onChange={event => {
@@ -62,7 +71,7 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
                     }} />
                   <span id={id + '-hint'} className="text-xs">
                     {check.tolerance === 0 ? '须完全一致' : '允许误差 ±' + check.tolerance}
-                    {feedback[i] !== undefined && (feedback[i] ? ' · 正确' : answers[i] ? ' · 请复算' : ' · 请填写数字')}
+                    {feedback[i] !== undefined && (feedback[i] ? ' · 正确' : parseReading(answers[i] ?? '') === undefined ? ' · 请填写数字' : ' · 请复算')}
                   </span>
                 </div>
               </div>

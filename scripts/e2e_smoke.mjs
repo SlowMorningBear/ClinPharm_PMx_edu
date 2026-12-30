@@ -72,7 +72,6 @@ class CdpClient {
     this.pending = new Map();
     this.requests = new Map();
     this.errors = new Set();
-    this.fontWarnings = new Set();
   }
 
   async connect() {
@@ -91,6 +90,10 @@ class CdpClient {
         else call.resolve(result);
       } else if (method === 'Network.requestWillBeSent') {
         this.requests.set(params.requestId, params.request.url);
+        const url = URL.parse(params.request.url);
+        if (url && ['http:', 'https:'].includes(url.protocol) && url.origin !== this.origin) {
+          this.errors.add('Unexpected external resource from ' + url.origin);
+        }
       } else if (method === 'Network.responseReceived' && params.response.status >= 400) {
         this.networkError(params.response.url, `HTTP ${params.response.status}`);
       } else if (method === 'Network.loadingFailed') {
@@ -113,15 +116,8 @@ class CdpClient {
   }
 
   networkError(url, message) {
-    // Keep certificate verification enabled. Only the two external font hosts
-    // may produce a certificate warning. App failures always remain fatal.
     const origin = URL.parse(url)?.origin;
-    const certificateError = message.match(/net::ERR_CERT_\w+/)?.[0];
-    if (certificateError && ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'].includes(origin)) {
-      this.fontWarnings.add(`${url} ${certificateError}`);
-    } else {
-      this.errors.add(`${origin === this.origin ? 'site' : 'resource'} ${url ?? '(unknown URL)'} ${message}`);
-    }
+    this.errors.add(`${origin === this.origin ? 'site' : 'resource'} ${url ?? '(unknown URL)'} ${message}`);
   }
 
   assertClean() {
@@ -335,7 +331,8 @@ async function checkApp(client) {
   await route('#/case/C105/act5', '专题独立作业', '下载原始表格 CSV');
   await client.eval(() => document.querySelector('#C105-main-v1 button[type=submit]').click());
   await wait('Assignment rejects blank answers before revealing references', () =>
-    document.querySelector('#C105-main-v1 [role=alert]') &&
+    document.querySelector('#C105-main-v1-error') &&
+    document.activeElement.id === 'C105-main-v1-a0' &&
     !document.querySelector('#assignment [aria-label="参考答案与自评"]'));
   await client.eval(() => {
     const sheet = document.getElementById('C105-main-v1');
@@ -460,7 +457,6 @@ async function run() {
     }
     throw err;
   } finally {
-    for (const warning of client?.fontWarnings ?? []) console.warn('External font certificate warning:', warning);
     client?.ws.close();
     chrome.kill('SIGTERM');
     await Promise.race([stopped, delay(2500, undefined, { ref: false })]);

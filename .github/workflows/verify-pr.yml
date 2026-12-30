@@ -43,6 +43,8 @@ jobs:
         run: python scripts/check_assignments.py dist
       - name: Check local HTML export and blinded review intake with a synthetic batch
         run: python scripts/check_offline_forms.py --file-url
+      - name: Check blind review drafts and CSV returns in two offline browser sessions
+        run: python scripts/check_foundation_review.py --file-url
       - name: Check all case presets, readings and resets
         run: python scripts/check_exercises.py dist
       - name: Preserve failed browser check

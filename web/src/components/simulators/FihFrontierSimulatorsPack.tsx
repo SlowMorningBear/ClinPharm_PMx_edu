@@ -260,6 +260,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
   const [halfLife, setHalfLife] = useState(() => p.num('halfLife', 24));
   const [tau, setTau] = useState(() => p.num('tau', 24));
   const [cap, setCap] = useState(() => p.num('cap', 350));
+  const metricCard = 'grid grid-cols-[1fr_auto] items-center gap-x-2 rounded-2xl border border-[#dadce0] bg-white p-3 sm:block';
 
   const res = useMemo(
     () =>
@@ -321,45 +322,50 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
         </div>
 
         <div className="space-y-3 lg:col-span-8">
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+          <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className={metricCard}>
               <div className="text-[11px] text-[#5f6368]">MAD 理论蓄积比 R_ac</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1967d2]">{res.accumulationRatioRac}×</div>
-              <div className="text-[10px] text-[#5f6368]">t1/2={halfLife}h, Q{tau}H</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">t1/2={halfLife}h, Q{tau}H</div>
             </div>
-            <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+            <div className={metricCard}>
               <div className="text-[11px] text-[#5f6368]">首个超限队列</div>
               <div className={`mt-1 font-mono text-lg font-semibold ${res.capStatus === 'ALL_WITHIN' ? 'text-[#137333]' : 'text-[#c5221f]'}`}>
                 {res.stoppingCohortIndex === null ? '未超限' : `Cohort ${res.stoppingCohortIndex}`}
               </div>
-              <div className="text-[10px] text-[#5f6368]">AUC &gt; {cap} µg·h/mL</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">AUC &gt; {cap} µg·h/mL</div>
             </div>
-            <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+            <div className={metricCard}>
               <div className="text-[11px] text-[#5f6368]">未超限队列中的最高剂量</div>
               {res.maxSafeCohortDose_mg === null ? (
                 <div className="mt-1 text-sm font-semibold text-[#c5221f]">无符合条件的队列</div>
               ) : (
                 <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.maxSafeCohortDose_mg} mg</div>
               )}
-              <div className="text-[10px] text-[#5f6368]">仅比较图中队列</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">仅比较图中队列</div>
             </div>
           </div>
 
-          <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">Cohort 1–6 单次 SAD vs 稳态 MAD AUC 及 NOAEL 红线</div>
-            <ResponsiveContainer width="100%" height="90%">
-              <LineChart data={res.cohorts}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
-                <XAxis dataKey="cohort" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 10 }} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 10 }} />
-                <ReferenceLine y={cap} stroke="#c5221f" strokeDasharray="4 4" label={{ value: 'NOAEL Cap', fontSize: 10, fill: '#c5221f' }} />
-                <Line type="monotone" dataKey="sdAuc" name="SAD 单次 AUC" stroke="#1a73e8" strokeWidth={2} />
-                <Line type="monotone" dataKey="madAucSs" name="MAD 稳态 AUC_ss" stroke="#b06000" strokeWidth={2.5} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+          <figure className="flex h-64 flex-col rounded-2xl border border-[#dadce0] bg-white p-3">
+            <figcaption className="mb-1 text-xs font-medium text-[#5f6368]">
+              Cohort 1–6 · 单次 SAD 与稳态 MAD AUC
+              <span className="block text-red-800">虚线为 NOAEL 上限 {cap} µg·h/mL</span>
+            </figcaption>
+            <div className="min-h-0 flex-1">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.cohorts}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
+                  <XAxis dataKey="cohort" tick={{ fontSize: 10 }} />
+                  <YAxis tick={{ fontSize: 10 }} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 10 }} />
+                  <ReferenceLine y={cap} ifOverflow="extendDomain" className="text-red-800" stroke="currentColor" strokeDasharray="4 4" />
+                  <Line type="monotone" dataKey="sdAuc" name="SAD 单次 AUC" stroke="#1a73e8" strokeWidth={2} />
+                  <Line type="monotone" dataKey="madAucSs" name="MAD 稳态 AUC_ss" stroke="#b06000" strokeWidth={2.5} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </figure>
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>

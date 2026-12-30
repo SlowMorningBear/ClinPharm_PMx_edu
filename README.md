@@ -114,7 +114,7 @@ npm run test:e2e
 1. [评估基线](docs/reviews/bdc95a9/README.md)记录首轮检查范围与已知问题。文献元数据、全文对结论的支持程度和教学情景的真实性分别核对。历史台账含条目和批次记录。
 2. `npm run verify:math` 执行 Python 与 TypeScript 数值对照及性质检查。各项输入与容差见 [验证脚本](scripts/verify_math_models.py)。模拟盘与工坊的回归用例见 [tests](tests)。
 3. 先运行 `npm run validate:library` 生成资料分块和目录，再运行 `npm test`。构建清单包含 118 个案例、40 套模拟器、12 道排错题、85 项数值对照和 552 条引文记录。检查数仅反映脚本的对照范围，当前测试通过情况见对应提交的 CI。
-4. PR 使用只读工作流校验。除生产构建和浏览器冒烟测试外，逐一检查沙盒无障碍、专题作品下载、离线题回收以及全部案例练习与复原。只有受信任的 main 推送或手动运行发布工作流才部署 Pages。浏览器测试单独报告 Google Fonts 的证书告警，站内资源、运行时和控制台错误仍使测试失败。设置 `PMX_E2E_ARTIFACTS` 可保存失败截图。
+4. PR 使用只读工作流校验。除生产构建和浏览器冒烟测试外，逐一检查沙盒无障碍、专题作品下载、离线题回收以及全部案例练习与复原。只有受信任的 main 推送或手动运行发布工作流才部署 Pages。页面使用本机字体，首次打开无需向外部字体服务发送请求。冒烟测试遇到额外的站外资源请求、资源错误、运行时或控制台错误时会失败。设置 `PMX_E2E_ARTIFACTS` 可保存失败截图。
 
 [离线分卷与双评](docs/teaching/double-review.md) · [无障碍复测](docs/engineering/accessibility.md) · [参数和练习检查](docs/engineering/presets.md)
 

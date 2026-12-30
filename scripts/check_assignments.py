@@ -17,7 +17,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 sys.dont_write_bytecode = True
-from measure_routes import serve
+from measure_routes import local_only, serve
 
 EXPECTED = set('C105 C70 C01 C90 C104 C02 C113 C06 C38 C117 C47 C52 C61'.split())
 MODES = {'main': '主作业', 'transfer': '迁移题'}
@@ -33,13 +33,17 @@ def submit(sheet, mode):
     confidence = sheet.locator('form select')
     submit_button = button(sheet, '在本页提交并锁定')
     review = sheet.get_by_role('region', name='参考答案与自评')
-    alert = sheet.get_by_role('alert')
+    error = sheet.locator('p[id$="-error"]')
 
     def reject(field):
         submit_button.press('Enter')
         expect(field).to_be_focused()
         expect(field).to_have_attribute('aria-invalid', 'true')
-        expect(field).to_have_accessible_description(alert.inner_text())
+        expect(field).to_be_in_viewport()
+        expect(error).to_be_in_viewport()
+        expect(error).to_have_text('请选择作答信心。' if field is confidence else '请填写这一项，不能只写空格。')
+        expect(field).to_have_accessible_description(error.inner_text())
+        assert not sheet.get_by_role('alert').count(), 'Duplicate feedback on focus'
         assert not button(sheet, '下载作品 JSON').count() and not review.count()
 
     assert fields.count() == 4 and not confidence.input_value() and not review.count()
@@ -59,11 +63,11 @@ def submit(sheet, mode):
     reject(confidence)
     level = 1 if mode == 'main' else 5
     confidence.select_option(str(level))
-    assert not alert.count()
+    assert not error.count()
     fields.nth(2).fill(' \n  ')
     reject(fields.nth(2))
     fields.nth(2).fill(responses[2]['answer'])
-    assert not alert.count() and not sheet.locator('[aria-invalid=true]').count()
+    assert not error.count() and not sheet.locator('[aria-invalid=true]').count()
     submit_button.press('Enter')
     export = button(sheet, '下载作品 JSON')
     expect(export).to_be_focused()
@@ -197,7 +201,7 @@ def main():
         page.set_default_timeout(10000)
         errors = []
         page.on('pageerror', lambda error: errors.append(f'{page.url}: {error}'))
-        page.route('https://fonts.googleapis.com/**', lambda r: r.fulfill(content_type='text/css', body=''))
+        local_only(page, origin, errors)
         completed = []
         for index in range(len(EXPECTED)):
             page.goto(origin + '#/map', wait_until='domcontentloaded')

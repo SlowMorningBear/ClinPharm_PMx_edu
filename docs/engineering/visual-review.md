@@ -58,3 +58,15 @@ python3 scripts/measure_routes.py dist --rounds 2
 
 - [#15](https://github.com/SlowMorningBear/PMx_edu/issues/15) 还需依据[听测清单](accessibility.md)记录真实读屏器的播报、单位和错误反馈。浏览器无障碍树与键盘测试不能确认播报时机。
 - [#6](https://github.com/SlowMorningBear/PMx_edu/issues/6) 和 [#19](https://github.com/SlowMorningBear/PMx_edu/issues/19) 还需独立专业评阅、经同意的学员试点和第 14 天随访。按[双评流程](../teaching/double-review.md)记录。公开站内题不具备未见题保密性，脚本通过不能证明教学效果。
+
+## 320 像素下的模拟结果和缺项提示
+
+在 C105 第三幕把结果滚到屏幕中央，等待图表动画结束，再检查首个超限队列。旧版虽然没有整页溢出，三栏结果仍把 `Cohort 4` 拆成了三行，图内上限文字还与曲线相交。现在小屏逐行显示结果，图外注明虚线的数值和单位。把上限滑块按 End、Home，图注和虚线随之变化。[自动检查](../../scripts/check_accessibility.py)核对队列编号的文字行数、图注和图内参考线位置。
+
+在第五幕空交主作业，屏幕会定位第一项并就近说明原因。填写后若仍有缺项，只在首个缺项旁显示一条消息。四项回答都填完而缺少信心时，提示移到选择框旁。[作业回归](../../scripts/check_assignments.py)逐题检查输入框和错误提示均在视口内，且焦点控件可读出该提示。
+
+| C105 第三幕 · 显示上限 | 第五幕 · 空交后 |
+|---|---|
+| ![320 像素深色界面中，三项指标逐行显示，NOAEL 虚线上限位于图外](visual/narrow-cards.png) | ![320 像素深色界面中，缺项提示位于第一个作答框下方](visual/narrow-submission.png) |
+
+另在 390 像素和 1366 像素亮色界面复看这两处及参数输入错误、空读数和填零状态。两种主题均使用本机字体。设备未安装首选字体时，字宽与换行位置可能不同。

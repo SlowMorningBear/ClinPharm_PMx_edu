@@ -5,6 +5,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 DIMS = ['数据判断', '定量推理', '证据使用', '决策沟通']
 FIELDS = [*DIMS, '重大方向错误', '判断依据']
@@ -13,6 +14,11 @@ DECISIONS = ['批号', '作品号', '甲原判', '乙原判', *FIELDS, '复核�
 COHORTS = {'demo': '虚构演练', 'pilot': '试点', 'rollout': '扩展批次'}
 MISSING = {'absent': '未完成', 'technical': '技术原因', 'pending': '尚未到期', 'other': '其他'}
 PHASES = {'main': '首测', 'transfer': '迁移'}
+
+
+class Ruling(NamedTuple):
+    grade: tuple
+    revise: bool
 
 
 def require(ok, message):
@@ -73,6 +79,7 @@ def read_sheet(file, packet, expected, reviewer=None, originals=None):
                 grades[wid] = rating(cells[4:10], location)
                 if grades[wid]:
                     require(cells[10] and cells[11] in ('是', '否'), location + ' 缺复核人或量表修订标记')
+                    grades[wid] = Ruling(grades[wid], cells[11] == '是')
                 else:
                     require(not any(cells[10:]), location + ' 裁决不完整')
     require(set(grades) == expected, '作品行缺失，未评时应保留空白行')
@@ -84,7 +91,59 @@ def describe(values):
     return '、'.join(f'{v} 共 {counts[v]} 份' for v in sorted(counts)) or '无可用记录'
 
 
-def summarize(data, a, b, final):
+def pairing(people, a, b, final):
+    # Give each consenting person exactly one outcome, even with several exclusion reasons.
+    reasons = dict.fromkeys(['两次未交齐', '间隔非 14 天', '提前见题', '使用提示', '接触史或提示未知',
+                             '尚缺评分', '尚待裁决'], 0)
+    pairs = []
+    for person in people:
+        x, y = rows = person['main'], person['transfer']
+        if any('missing' in r for r in rows):
+            reason = '两次未交齐'
+        elif y['day'] != 14:
+            reason = '间隔非 14 天'
+        elif any(r['seen'] for r in rows):
+            reason = '提前见题'
+        elif any(r['hinted'] for r in rows):
+            reason = '使用提示'
+        elif any(r[k] is None for r in rows for k in ('seen', 'hinted')):
+            reason = '接触史或提示未知'
+        elif any(not a[r['work']] or not b[r['work']] for r in rows):
+            reason = '尚缺评分'
+        elif any(not final[r['work']] for r in rows):
+            reason = '尚待裁决'
+        else:
+            pairs.append((final[x['work']], final[y['work']]))
+            continue
+        reasons[reason] += 1
+    n = len(people)
+    complete = n - reasons['两次未交齐']
+    day14 = complete - reasons['间隔非 14 天']
+    eligible = len(pairs) + reasons['尚缺评分'] + reasons['尚待裁决']
+    lines = [
+        '## 第 14 天配对',
+        f'两次均交回 {complete}/{n}，其中第 14 天 {day14}，两次均明确未提前见题且未用提示 {eligible}，'
+        f'有两份定稿可配对 {len(pairs)}。',
+        '以下按顺序只计每人首个不符合条件的原因。分母为当前同意人数。', '',
+        '| 配对状态 | 人数 / 当前同意 |', '|---|---|',
+        *(f'| {name} | {number}/{n} |' for name, number in reasons.items()),
+        f'| 可配对 | {len(pairs)}/{n} |', '',
+        '同一学员迁移总分减首测总分的差值分布　' +
+        describe(sum(y[:4]) - sum(x[:4]) for x, y in pairs),
+    ]
+    if pairs:
+        lines.extend(['', '| 定稿配对 | 迁移较低 | 相同 | 迁移较高 |', '|---|---|---|---|'])
+        for i, name in enumerate(DIMS):
+            count = Counter((y[i] > x[i]) - (y[i] < x[i]) for x, y in pairs)
+            lines.append(f'| {name} | {count[-1]} | {count[0]} | {count[1]} |')
+        errors = Counter((x[4], y[4]) for x, y in pairs)
+        lines.extend(['', '重大方向错误（首测 → 迁移）　' + '、'.join(
+            f'{x} → {y} 共 {errors[x, y]} 人' for x in ('否', '是') for y in ('否', '是')) + '。'])
+    lines.append('重大方向错误单列，不因合计分数而自动通过。0/0 表示没有可比较的记录。')
+    return lines
+
+
+def summarize(data, a, b, final, disputes, ruled):
     people = data['people']
     n = len(people)
     lines = [
@@ -121,18 +180,13 @@ def summarize(data, a, b, final):
         if phase == 'transfer':
             lines.append('实际间隔天数分布　' + describe(r['day'] for r in rows if 'work' in r))
 
-    complete = [(p['main'], p['transfer']) for p in people if 'work' in p['main'] and 'work' in p['transfer']]
-    day14 = [(x, y) for x, y in complete if y['day'] == 14]
-    eligible = [(x, y) for x, y in day14 if all(r[k] is False for r in (x, y) for k in ('seen', 'hinted'))]
-    pairs = [(final[x['work']], final[y['work']]) for x, y in eligible if final[x['work']] and final[y['work']]]
     lines.extend([
-        '## 第 14 天配对',
-        f'两次均交回 {len(complete)}/{n}，其中第 14 天 {len(day14)}，两次均明确未提前见题且未用提示 {len(eligible)}，'
-        f'有两份定稿可配对 {len(pairs)}。',
-        '同一学员迁移总分减首测总分的差值分布　' +
-        describe(sum(y[:4]) - sum(x[:4]) for x, y in pairs),
-        '重大方向错误单列，不因合计分数而自动通过。0/0 表示没有可比较的记录。',
+        '## 裁决与量表复核',
+        f'已裁决 {len(ruled)}/{len(disputes)} 份分歧作品，'
+        f'其中建议修订量表 {sum(r.revise for r in ruled.values())}/{len(ruled)}。'
+        '有关依据回查封存表。',
     ])
+    lines.extend(pairing(people, a, b, final))
     return '\n'.join(('\n' + s + '\n') if s.startswith('#') else s for s in lines).lstrip() + '\n'
 
 
@@ -144,8 +198,10 @@ def report(root, dest, decisions):
     disputes = {i: ['/'.join(map(str, sheet[i])) for sheet in (a, b)]
                 for i in sorted(works) if a[i] and b[i] and a[i] != b[i]}
     rulings = read_sheet(decisions, packet, set(disputes), originals=disputes) if decisions else {}
-    final = {i: a[i] if a[i] == b[i] else rulings.get(i) for i in works}
-    text = summarize(data, a, b, final)
+    ruled = {wid: ruling for wid, ruling in rulings.items() if ruling is not None}
+    final = {i: a[i] if a[i] == b[i] else None for i in works}
+    final.update({wid: ruling.grade for wid, ruling in ruled.items()})
+    text = summarize(data, a, b, final, disputes, ruled)
     dest.mkdir(mode=0o700)
     (dest / 'summary.md').write_text(text, encoding='utf-8')
     with (dest / 'decisions.csv').open('x', encoding='utf-8-sig', newline='') as stream:
