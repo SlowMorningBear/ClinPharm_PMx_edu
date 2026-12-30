@@ -261,7 +261,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 label={`HCES (${cqtcIn.supratherapeuticMultiplier}×) 90% 上限`}
                 value={`${cqtcRes.upper90AtSupra_ms} ms`}
                 tone={cqtcRes.upper90AtSupra_ms < 10 ? 'emerald' : 'rose'}
-                sub={cqtcRes.upper90AtSupra_ms < 10 ? '低于 10 ms 红线' : '已突破 10 ms！'}
+                sub={cqtcRes.upper90AtSupra_ms < 10 ? '低于 10 ms 红线' : '达到或超过 10 ms'}
               />
             </div>
 

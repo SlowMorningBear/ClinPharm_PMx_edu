@@ -1,3 +1,5 @@
+import { roundAtCutoff } from './displayPrecision';
+
 /**
  * PMx_edu Quantitative Pharmacology & Pharmacometrics Simulation Engine
  *
@@ -641,12 +643,12 @@ export function evaluateIchM12Ddi(input: DdiStaticInput): DdiStaticResult {
   const r1Gut = 1 + igut_uM / input.kiU_uM;
 
   return {
-    objectAucr: Number(objectAucr.toFixed(2)),
+    objectAucr: roundAtCutoff(objectAucr, 2, 2),
     objectClinicalStudyNeeded,
-    r1Systemic: Number(r1Systemic.toFixed(3)),
+    r1Systemic: roundAtCutoff(r1Systemic, 3, 1.02),
     r1SystemicTriggersEvaluation: r1Systemic >= 1.02, // ICH M12 cutoff
     igut_uM: Number(igut_uM.toFixed(1)),
-    r1Gut: Number(r1Gut.toFixed(2)),
+    r1Gut: roundAtCutoff(r1Gut, 2, 11),
     r1GutTriggersEvaluation: r1Gut >= 11.0, // ICH M12 gut cutoff
   };
 }
@@ -716,15 +718,15 @@ export function evaluateCqtcWaiver(input: CqtcInput): CqtcResult {
       conc_ngMl: Number(c.toFixed(1)),
       meanDdQtc_ms: Number(pt.mean.toFixed(2)),
       lower90_ms: Number(pt.lower.toFixed(2)),
-      upper90_ms: Number(pt.upper.toFixed(2)),
+      upper90_ms: roundAtCutoff(pt.upper, 2, 10),
     });
   }
 
   return {
     predAtTherapeutic_ms: Number(atTher.mean.toFixed(2)),
-    upper90AtTherapeutic_ms: Number(atTher.upper.toFixed(2)),
+    upper90AtTherapeutic_ms: roundAtCutoff(atTher.upper, 2, 10),
     predAtSupra_ms: Number(atSupra.mean.toFixed(2)),
-    upper90AtSupra_ms: Number(atSupra.upper.toFixed(2)),
+    upper90AtSupra_ms: roundAtCutoff(atSupra.upper, 2, 10),
     tqtWaiverStatus,
     curve,
   };

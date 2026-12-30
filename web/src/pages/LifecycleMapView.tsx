@@ -56,7 +56,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
           </p>
           <p className="mt-1 text-pretty text-sm leading-relaxed text-[#444746]">
             {target.label === '继续学习'
-              ? `回到第 ${target.act} 幕。仅恢复学习位置，模拟参数和作业草稿不会保留。`
+              ? `回到第 ${target.act} 幕。仅记住本标签页的学习位置，模拟参数和作业草稿不会自动保存。`
               : `先做判断，再用模拟和证据核对结论。约 ${lesson.estimatedMinutes} 分钟。`}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">

@@ -1,6 +1,6 @@
 # 基础课第二版决策题 · 编辑与试点评估
 
-对应 [#6](https://github.com/SlowMorningBear/PMx_edu/issues/6)。对照版本为 [0c7a22c](https://github.com/SlowMorningBear/PMx_edu/tree/0c7a22c1db48ee000775f4ee8754afbcb4a324a6/library/cases)。本批修订了 8 道主决策和 32 道微决策，共 128 个选项。稳定标识为案例 ID、主决策或议题 ID、选项 ID。原题与新版按这些键一一对应，未改动评分等级。界面随机排序，记录仍按 ID 读取。首次与最近作答各有题版，旧档中无题版的作答按第一版处理。C65 也因同步修订了统计解释和选项进入第二版。
+对应 [#6](https://github.com/SlowMorningBear/PMx_edu/issues/6)。对照版本为 [0c7a22c](https://github.com/SlowMorningBear/PMx_edu/tree/0c7a22c1db48ee000775f4ee8754afbcb4a324a6/library/cases)。本批修订了 8 道主决策和 32 道微决策，共 128 个选项。稳定标识为案例 ID、主决策或议题 ID、选项 ID。原题与新版按这些键一一对应，未改动评分等级。界面随机排序，记录仍按 ID 读取。首次与最近作答各有题版，旧档中无题版的作答按第一版处理。另有 C65（统计解释）、C38（桥接依据和把握度）与 C116（选量、多重比较和扩样）因修订题干或选项进入第二版，均不计入本批基础课试点。历史首答保留，当前成绩和错题只统计现行题版。
 
 ## 逐题复核
 

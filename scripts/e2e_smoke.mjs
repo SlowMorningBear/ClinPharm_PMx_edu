@@ -161,8 +161,13 @@ async function checkApp(client) {
   const route = async (hash, ...markers) => {
     const { errorText } = await client.send('Page.navigate', { url: client.origin + '/' + hash });
     if (errorText) throw new Error(`${hash} ${errorText}`);
-    await wait(`${hash} ${markers.join(' / ')}`, (hash, markers) =>
-      location.hash === hash && markers.every((s) => document.body?.innerText.includes(s)), hash, markers);
+    await wait(`${hash} ${markers.join(' / ')}`, (hash, markers) => {
+      if (location.hash !== hash || !markers.every(s => document.body?.innerText.includes(s))) return false;
+      // Changing the hash can leave the previous case (and its identical controls) visible briefly.
+      const act3 = hash.match(/^#\/case\/(C\d+)\/act3$/);
+      return !act3 || (document.getElementById(act3[1] + '-E1') &&
+        !document.body.innerText.includes('正在按需加载定量模拟引擎'));
+    }, hash, markers);
   };
   const click = (text) => client.eval((text) => {
     const button = [...document.querySelectorAll('button')].find((b) => b.innerText.includes(text) && !b.disabled);
@@ -185,7 +190,9 @@ async function checkApp(client) {
     document.querySelectorAll('#assignments button').length === 13 &&
     !performance.getEntriesByType('resource').some(e => e.name.includes('/AssignmentStudio-')));
   await route('#/case/C105/act3', '已载入本案专属参数');
-  await wait('C105 has a three-reading exercise', () => document.querySelectorAll('#C105-E1 input').length === 3);
+  await wait('C105 exercise and half-life control are ready', () =>
+    document.querySelectorAll('#C105-E1 input').length === 3 &&
+    Boolean(document.querySelector('input[type=number][aria-label*="消除半衰期"]:enabled')));
   await click('核对读数');
   await wait('Blank readings rejected', () => document.querySelector('#C105-E1 [role=status]').innerText.includes('0 / 3'));
   await client.eval(() => {
@@ -217,10 +224,16 @@ async function checkApp(client) {
   await wait('Slider updates the precise value', () =>
     document.querySelector('input[type=number][aria-label*="消除半衰期"]').value === '24');
   await route('#/case/C103/act3', 'MAD Q168H');
+  // The preset description can be visible before the lazy simulator has mounted.
+  const madSelected = (label, interval) => wait(label, interval =>
+    document.querySelector('select[aria-label="快速切换案例"]')?.value === 'C103' &&
+    [...document.querySelectorAll('button[aria-pressed=true]:enabled')].some(b =>
+      b.getClientRects().length && b.innerText === interval), interval);
+  await madSelected('Weekly preset is active after the controls mount', 'MAD Q168H');
   await click('MAD Q24H');
+  await madSelected('Daily interval replaces weekly preset', 'MAD Q24H');
   await click('MAD Q168H');
-  await wait('Weekly preset can be selected again', () =>
-    [...document.querySelectorAll('button[aria-pressed=true]')].some(b => b.innerText === 'MAD Q168H'));
+  await madSelected('Weekly preset can be selected again', 'MAD Q168H');
   await wait('Act 3 defers vault resources', () => performance.getEntriesByType('resource')
     .every((r) => !/(guidances|precedents)-/.test(r.name)));
   await route('#/case/C106', '中文场景导读与核心矛盾');

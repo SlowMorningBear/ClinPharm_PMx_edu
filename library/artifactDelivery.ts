@@ -42,7 +42,7 @@ export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
       instructions = artifact.language === 'Python'
         ? '首次运行需联网下载运行时和依赖。每次使用独立环境，可取消或下载 .py 在本地运行。'
         : artifact.gap === 'missing-object'
-        ? '需要先准备下列外部对象，再在本地 R 会话中检查片段。'
+        ? '已内置虚构练习数据。请在新的 R 会话中运行完整脚本，勿代入个人资料。'
         : '在干净的本地 R 会话中按顺序执行。未显式打印的结果请在控制台查看返回值。';
   }
   return { artifact, source, template, instructions };
@@ -80,6 +80,10 @@ export function validateCourseArtifacts(
     } else {
       const missing = fields.filter(f => !new RegExp(`\\b${f}\\b`).test(code));
       if (missing.length) errors.push(`${id} unknown artifact fields: ${missing.join(', ')}`);
+    }
+    if (language === 'R (nlme/lme4)' && (mode !== 'local' ||
+      (gap === 'missing-object' && (!code.startsWith('# Synthetic classroom data only.') || !code.includes('set.seed('))))) {
+      errors.push(id + ' missing reproducible R teaching inputs');
     }
     if (language === 'mrgsolve (R)') {
       const bare = code.trimStart().startsWith('$PARAM');

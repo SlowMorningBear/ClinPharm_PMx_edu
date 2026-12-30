@@ -28,6 +28,7 @@ const storage = (raw?: string) => {
     data,
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => { data.set(k, v); },
+    removeItem: (k: string) => { data.delete(k); },
   };
 };
 
@@ -112,6 +113,25 @@ describe('Local profiles and imports', () => {
     expect(pending.profile).toEqual(wrong);
     expect(persistProfile(pending, wrong, 'save', db).error).toBeUndefined();
     expect(readProfile(db).profile).toEqual(wrong);
+  });
+
+  it.each([false, true])('restores the exact backup if only the second write fails (existing %s)', hasBackup => {
+    const db = storage(JSON.stringify(wrong));
+    if (hasBackup) db.setItem('pmx_edu_before_import', JSON.stringify(createEmptyProfile(), null, 2));
+    const before = new Map(db.data);
+    const initial = readProfile(db);
+    const full = { ...db, setItem(key: string, value: string) {
+      if (key === PROFILE_KEY) throw Error('quota');
+      db.setItem(key, value);
+    } };
+    const next = recordMainDecision(wrong, 'C69', 'OPT_A', 'OPTIMAL');
+    const failed = persistProfile(initial, next, 'replace', full);
+    expect(failed.error).toBeTruthy();
+    expect(failed.profile).toEqual(initial.profile);
+    expect(db.data).toEqual(before);
+    expect(readProfile(db)).toEqual(initial);
+    expect(persistProfile(failed, next, 'replace', db).error).toBeUndefined();
+    expect(readProfile(db).backup).toEqual(initial.profile);
   });
 
   it('deduplicates by run ID, retaining distinct same-score runs and the newest 30', () => {

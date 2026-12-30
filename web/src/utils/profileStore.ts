@@ -4,7 +4,7 @@ import { createEmptyProfile, exportLearningProfileJson, importLearningProfileJso
 export const PROFILE_KEY = 'pmx_edu_learning_profile_v1';
 const PREVIOUS = 'pmx_edu_before_import';
 const LEGACY = 'pmx_edu_completed_cases_v1';
-type StoragePort = Pick<Storage, 'getItem' | 'setItem'>;
+type StoragePort = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export interface ProfileSnapshot {
   profile: LearningProfile;
@@ -49,8 +49,24 @@ export function persistProfile(
     }
     const raw = JSON.stringify(next);
     if (!importLearningProfileJson(raw)) return failure('档案未通过校验，已保留原文件。');
-    if (mode === 'replace') db.setItem(PREVIOUS, JSON.stringify(previous.profile));
-    db.setItem(PROFILE_KEY, raw);
+    if (mode === 'replace') {
+      // A quota failure on the second key must not discard the only pre-import copy.
+      const before = db.getItem(PREVIOUS);
+      const backup = JSON.stringify(previous.profile);
+      db.setItem(PREVIOUS, backup);
+      try {
+        db.setItem(PROFILE_KEY, raw);
+      } catch {
+        try {
+          if (db.getItem(PREVIOUS) !== backup) return failure('另一页面修改了备份，请刷新后核对档案。');
+          if (before === null) db.removeItem(PREVIOUS);
+          else db.setItem(PREVIOUS, before);
+        } catch {
+          return failure('替换未完成，无法还原旧备份。请先下载本页记录并核对存储权限。');
+        }
+        return failure(unavailable);
+      }
+    } else db.setItem(PROFILE_KEY, raw);
     return { profile: next, raw, backup: mode === 'replace' ? previous.profile : previous.backup };
   } catch {
     return failure(unavailable);

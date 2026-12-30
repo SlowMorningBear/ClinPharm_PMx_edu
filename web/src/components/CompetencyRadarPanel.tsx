@@ -163,7 +163,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
       {incoming && changes && (
         <div role="region" aria-label="档案变更预览" className="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
           <p className="font-bold">将替换当前学习档案 · 新增 {changes.added} 项，移除 {changes.removed} 项，覆盖 {changes.changed} 项</p>
-          <p>替换后共 {incoming.completedCaseIds.length} 课已完成，{getDecisionStats(incoming).totalAttempted} 题已答，{incoming.campaignRuns.length} 局战报。仅在本设备保留一份导入前备份。</p>
+          <p>替换后共 {incoming.completedCaseIds.length} 课已完成，{getDecisionStats(incoming).lifetimeAttempted} 题已答，{incoming.campaignRuns.length} 局战报。仅在本设备保留一份导入前备份。</p>
           <p>旧版档案若只有首次对错记录，将保留该结果，无法补回原选项与作答时间。</p>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="rounded-lg bg-amber-900 px-3 py-2 font-bold text-white" onClick={() => {
@@ -183,15 +183,31 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         </div>
       )}
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-12">
+      <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: 6-Dimension Radar Chart */}
         <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-4 lg:col-span-5">
-          <div className="mb-2 flex items-center justify-between text-xs">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-1 text-xs">
             <span className="font-semibold text-[#1f1f1f]">六维练习记录 (0–100)</span>
             <span className="font-mono text-[11px] text-[#5f6368]">
-              盲审决策 {decisionStats.totalAttempted}/{totalDecisionPool}
+              当前题版 {decisionStats.totalAttempted}/{totalDecisionPool}
             </span>
           </div>
+          {decisionStats.earlierFirstAttempts > 0 && <p className="mb-2 text-xs leading-relaxed text-slate-600">
+            首答率包含 {decisionStats.earlierFirstAttempts} 道旧版首答。最近成绩、错题与雷达的作答部分只看当前题版。
+          </p>}
+          {decisionStats.outdated.length > 0 && <details className="rounded-lg bg-white p-2 text-xs">
+            <summary className="cursor-pointer py-1 font-semibold text-blue-800">
+              {decisionStats.outdated.length} 道题已更新，重新练习
+            </summary>
+            <div className="mt-1 flex max-h-44 flex-wrap gap-1 overflow-y-auto">
+              {decisionStats.outdated.map(({ caseId, question }) => (
+                <button key={caseId + question} className="min-h-10 rounded-lg px-2 text-blue-800 hover:bg-blue-50"
+                  onClick={() => onOpenCase(caseId, 2, question)}>
+                  {question === 'main' ? caseId + ' 主决策' : question}
+                </button>
+              ))}
+            </div>
+          </details>}
           <dl aria-label="六维练习摘要" className="mt-4 space-y-2 text-xs">
             {dimensions.map(d => (
               <div className="flex items-center justify-between gap-2" key={d.id}>
@@ -210,7 +226,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
               <div className="text-[10px] text-[#5f6368]">练习首答最优率</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#137333]">
-                {decisionStats.totalAttempted > 0 ? `${decisionStats.firstAttemptAccuracyPct}%` : '—'}
+                {decisionStats.lifetimeAttempted > 0 ? `${decisionStats.firstAttemptAccuracyPct}%` : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
@@ -266,10 +282,10 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                       key={cid}
                       type="button"
                       onClick={() => onOpenCase(cid, 1)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-left text-xs transition hover:border-[#1a73e8] hover:bg-[#e8f0fe]/40"
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-left text-xs transition hover:border-[#1a73e8] hover:bg-[#e8f0fe]/40"
                     >
                       <span className="font-mono font-bold text-[#1967d2]">{cid}</span>
-                      <span className="max-w-[200px] truncate text-[#444746]">
+                      <span className="min-w-0 max-w-[200px] truncate text-[#444746]">
                         {summary?.titleZh ?? cid}
                       </span>
                     </button>

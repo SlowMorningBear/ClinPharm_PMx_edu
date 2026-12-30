@@ -1,8 +1,9 @@
 import { RUN_LIMIT } from './profileCodec';
 export { importLearningProfileJson } from './profileCodec';
 import { questionRevision } from './assessment';
+import { archetypes, clinicIds } from './registry';
 import type { CaseSummary } from '@web/data/libraryMeta';
-import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
+import { CURRICULUM_TRACKS, getTrackForCase, type TrackId } from '@web/data/curriculumTracks';
 
 export type DecisionVerdict = 'OPTIMAL' | 'SUBOPTIMAL' | 'HIGH_RISK';
 
@@ -183,37 +184,42 @@ export function recordCampaignRun(profile: LearningProfile, input: CampaignRunIn
   return { ...profile, campaignRuns: [entry, ...profile.campaignRuns].slice(0, RUN_LIMIT) };
 }
 
-export function getDecisionStats(profile: LearningProfile): {
-  totalAttempted: number;
-  totalOptimal: number;
-  firstAttemptOptimalCount: number;
-  accuracyPct: number;
-  firstAttemptAccuracyPct: number;
-} {
+// Old answers stay in the portable record for lifetime first-attempt statistics.
+// They cannot lock a revised question, reveal its solution or count as new work.
+export function currentDecisions(caseId: string, rec?: CaseDecisionRecord): CaseDecisionRecord {
+  const current = (answer: RecordedDecision) => (answer.questionRevision ?? 1) === questionRevision(caseId);
+  return {
+    main: rec?.main && current(rec.main) ? rec.main : undefined,
+    mini: Object.fromEntries(Object.entries(rec?.mini ?? {}).filter(([, answer]) => current(answer))),
+  };
+}
+
+export function getDecisionStats(profile: LearningProfile) {
   let totalAttempted = 0;
   let totalOptimal = 0;
+  let lifetimeAttempted = 0;
   let firstAttemptOptimalCount = 0;
-
-  for (const rec of Object.values(profile.caseDecisions)) {
-    if (rec.main) {
+  let earlierFirstAttempts = 0;
+  const outdated: { caseId: string; question: string }[] = [];
+  for (const [caseId, rec] of Object.entries(profile.caseDecisions)) {
+    const revision = questionRevision(caseId);
+    for (const [question, answer] of Object.entries({ main: rec.main, ...rec.mini })) {
+      if (!answer) continue;
+      lifetimeAttempted++;
+      if (answer.firstAttemptOptimal) firstAttemptOptimalCount++;
+      if ((answer.firstQuestionRevision ?? 1) < revision) earlierFirstAttempts++;
+      if ((answer.questionRevision ?? 1) < revision) {
+        outdated.push({ caseId, question });
+        continue;
+      }
       totalAttempted++;
-      if (rec.main.verdict === 'OPTIMAL') totalOptimal++;
-      if (rec.main.firstAttemptOptimal) firstAttemptOptimalCount++;
-    }
-    for (const mini of Object.values(rec.mini ?? {})) {
-      totalAttempted++;
-      if (mini.verdict === 'OPTIMAL') totalOptimal++;
-      if (mini.firstAttemptOptimal) firstAttemptOptimalCount++;
+      if (answer.verdict === 'OPTIMAL') totalOptimal++;
     }
   }
-
   return {
-    totalAttempted,
-    totalOptimal,
-    firstAttemptOptimalCount,
-    accuracyPct: totalAttempted > 0 ? Math.round((totalOptimal / totalAttempted) * 100) : 0,
-    firstAttemptAccuracyPct:
-      totalAttempted > 0 ? Math.round((firstAttemptOptimalCount / totalAttempted) * 100) : 0,
+    totalAttempted, totalOptimal, lifetimeAttempted, firstAttemptOptimalCount, earlierFirstAttempts, outdated,
+    accuracyPct: totalAttempted ? Math.round((totalOptimal / totalAttempted) * 100) : 0,
+    firstAttemptAccuracyPct: lifetimeAttempted ? Math.round((firstAttemptOptimalCount / lifetimeAttempted) * 100) : 0,
   };
 }
 
@@ -224,7 +230,8 @@ export function getWrongDecisionItems(
   const titleMap = new Map(caseSummaries.map((c) => [c.id, c.titleZh]));
   const items: WrongDecisionItem[] = [];
 
-  for (const [caseId, rec] of Object.entries(profile.caseDecisions)) {
+  for (const [caseId, saved] of Object.entries(profile.caseDecisions)) {
+    const rec = currentDecisions(caseId, saved);
     const title = titleMap.get(caseId) ?? caseId;
     if (rec.main && rec.main.verdict !== 'OPTIMAL') {
       items.push({
@@ -251,7 +258,7 @@ export function getWrongDecisionItems(
     }
   }
 
-  return items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return items.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 }
 
 const COMPETENCY_GROUPS: Array<{
@@ -311,8 +318,8 @@ export function computeCompetencyRadar(
     let optimalDecisions = 0;
 
     for (const cid of caseIds) {
-      const rec = profile.caseDecisions[cid];
-      if (!rec) continue;
+      if (!profile.caseDecisions[cid]) continue;
+      const rec = currentDecisions(cid, profile.caseDecisions[cid]);
       if (rec.main) {
         attemptedDecisions++;
         if (rec.main.verdict === 'OPTIMAL') optimalDecisions++;
@@ -327,7 +334,7 @@ export function computeCompetencyRadar(
     const decisionRate = attemptedDecisions > 0 ? optimalDecisions / attemptedDecisions : 0;
     const clinicBonus =
       grp.id === 'pmx_modeling'
-        ? Math.min(25, Math.round(((profile.completedClinicIds ?? []).length / 12) * 25))
+        ? Math.min(25, Math.round(((profile.completedClinicIds ?? []).length / clinicIds.length) * 25))
         : 0;
     const baseScore = Math.round(completionRate * 50 + decisionRate * 50);
     const score = Math.min(100, baseScore + clinicBonus);
@@ -343,7 +350,7 @@ export function computeCompetencyRadar(
       totalCases: caseIds.length,
       optimalDecisions,
       attemptedDecisions,
-      recommendedTrackId: grp.trackIds[0],
+      recommendedTrackId: uncompleted.length ? getTrackForCase(uncompleted[0]).id : grp.trackIds[0],
       recommendedCaseIds: uncompleted.length > 0 ? uncompleted : caseIds.slice(0, 3),
     };
   });
@@ -364,7 +371,7 @@ export function computeCompetencyRadar(
     shortLabelZh: '模拟盘实战',
     score: warRoomScore,
     completedCases: uniqueArchetypes,
-    totalCases: 9,
+    totalCases: archetypes.length,
     optimalDecisions: runs.filter((r) => r.letterGrade === 'S' || r.letterGrade === 'A').length,
     attemptedDecisions: runs.length,
     recommendedCaseIds: [],

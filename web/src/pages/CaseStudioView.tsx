@@ -1,3 +1,5 @@
+import { CopyButton } from '@web/components/CopyButton';
+import { currentDecisions } from '@web/utils/learningProfile';
 import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -5,13 +7,10 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Check,
   CheckCircle2,
-  Clipboard,
   Code2,
   ExternalLink,
   FileText,
-  Link2,
   ShieldCheck,
 } from 'lucide-react';
 import type { CaseModule, Guidance, Precedent } from '@library/schema/schemas';
@@ -78,7 +77,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   initialAct = 1,
   initialQuestion,
   completedCaseIds,
-  savedCaseDecision,
+  savedCaseDecision: history,
   onSelectCase,
   onActChange,
   onToggleComplete,
@@ -120,6 +119,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     return () => { active = false; };
   }, [act, item, refRetries]);
 
+  const savedCaseDecision = currentDecisions(caseId, history);
+  const earlierAnswers = Number(!!history?.main && !savedCaseDecision.main) +
+    Object.keys(history?.mini ?? {}).length - Object.keys(savedCaseDecision.mini).length;
   const mainOptions = useMemo(() => shuffledOptions(item?.act2Decision.options ?? []), [item]);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
@@ -129,7 +131,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     Boolean(savedCaseDecision?.main)
   );
   const [showBlindSpotsEarly, setShowBlindSpotsEarly] = useState<boolean>(false);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [issueSelections, setIssueSelections] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       Object.entries(savedCaseDecision?.mini ?? {}).map(([k, v]) => [k, v.optionId])
@@ -209,12 +210,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const isCompleted = completedCaseIds.includes(item.id);
   const selectedOption = item.act2Decision.options.find((o) => o.id === selectedOptionId);
 
-  const handleCopy = (id: string, text: string) => {
-    navigator.clipboard?.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1800);
-  };
-
   const nextId = nextLessonId(completedCaseIds, item.id);
   const steps = hasAssignment(item.id)
     ? [...ACTS.slice(0, 4), { label: '写作业', guide: '独立作答并锁定，下载作品后再对照参考答案。' }]
@@ -245,14 +240,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <strong className="font-mono text-sm text-[#0b57d0]">{item.id}</strong>
             {item.scenarioProvenance === 'ILLUSTRATIVE_COMPOSITE_SCENARIO' ? '虚构教学情景' : '教学案例'}
           </span>
-          <div className="flex items-center gap-1 text-xs">
-            <button type="button" title="复制直达链接" aria-label="复制直达链接"
-              onClick={() => handleCopy('share-case', buildAbsoluteShareUrl({
-                tab: 'studio', caseId: item.id, act, question: initialQuestion,
-              }))}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-50">
-              {copiedId === 'share-case' ? <Check className="h-4 w-4 text-emerald-600" /> : <Link2 className="h-4 w-4" />}
-            </button>
+          <div className="flex min-w-0 flex-wrap items-center gap-1 text-xs">
+            <CopyButton compact link label="复制直达链接" success="已复制直达链接"
+              text={buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act, question: initialQuestion })}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-50" />
             <button onClick={() => onToggleComplete(item.id)} aria-pressed={isCompleted}
               className="inline-flex min-h-10 items-center gap-1 rounded-lg px-1 font-semibold text-[#0b57d0] hover:bg-slate-50">
               <CheckCircle2 className="h-4 w-4" />{isCompleted ? '已完成' : '标记完成'}
@@ -393,6 +384,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {/* ACT 2: STAKEHOLDERS & DECISION */}
       {act === 2 && (
         <div className="space-y-6">
+          {earlierAnswers > 0 && <p className="text-sm text-slate-700">
+            {earlierAnswers} 道题已更新，请按新版作答。原首答记录保留。
+          </p>}
           {/* Stakeholder Consultation Room */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -485,6 +479,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 return (
                   <button
                     key={opt.id}
+                    aria-pressed={chosen}
                     onClick={() => setSelectedOptionId(opt.id)}
                     className={`rounded-xl border p-4 text-left transition ${
                       decisionLocked
@@ -500,6 +495,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-bold text-slate-900">{cleanLabel}</span>
+                      {decisionLocked && savedCaseDecision.main?.optionId === opt.id && (
+                        <span className="text-xs font-semibold text-pharma-800">你的提交</span>
+                      )}
                       {decisionLocked && (
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
@@ -870,24 +868,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 </div>
                 <div className="text-sm font-bold">{item.act5Playbook.workplaceTemplate.title}</div>
               </div>
-              <button
-                onClick={() =>
-                  handleCopy('tpl', item.act5Playbook.workplaceTemplate.contentEn)
-                }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
-              >
-                {copiedId === 'tpl' ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" />
-                    已复制到剪贴板
-                  </>
-                ) : (
-                  <>
-                    <Clipboard className="h-3.5 w-3.5" />
-                    一键复制英文工作模板
-                  </>
-                )}
-              </button>
+              <CopyButton text={item.act5Playbook.workplaceTemplate.contentEn}
+                label="一键复制英文工作模板" success="已复制到剪贴板"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800" />
             </div>
             <pre className="whitespace-pre-wrap bg-slate-50 p-5 font-mono text-xs leading-relaxed text-slate-800">
               {item.act5Playbook.workplaceTemplate.contentEn}
