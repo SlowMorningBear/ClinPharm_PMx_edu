@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { C117Diary } from './C117Diary';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
   Area,
@@ -115,7 +116,7 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
 // ============================================================================
 // 18. Long-Acting Injectable Flip-Flop Kinetics & Resistance Tail Simulator
 // ============================================================================
-export const LaiFlipFlopSimulator: React.FC = () => {
+export const LaiFlipFlopSimulator: React.FC<{ showDiary?: boolean }> = ({ showDiary = false }) => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge({
     dose_mg: 600,
@@ -131,6 +132,8 @@ export const LaiFlipFlopSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {showDiary && <C117Diary />}
+      {showDiary && <h3 className="text-sm font-bold text-slate-900">独立对照 · 固定间隔长效注射</h3>}
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <Slider label="长效肌注剂量 (Q8W)" value={inp.dose_mg} min={120} max={900} step={10} unit="mg" onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
@@ -145,7 +148,12 @@ export const LaiFlipFlopSimulator: React.FC = () => {
             <KpiCard label="停药后模拟长尾窗口" value={`${res.daysInResistanceTail} 天`} tone="amber" sub="300 天内处于 [0.5, 4) × PA-IC90 的天数" />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-1 text-xs font-semibold text-slate-700">长效注射 Q8W×{inp.nDosesBeforeStop} 后停药（第 {inp.nDosesBeforeStop * 56} 天起不再给药）</div>
+            <div className="mb-1 text-xs font-semibold text-slate-700">长效注射 Q8W×{inp.nDosesBeforeStop} 后停药（第 {inp.nDosesBeforeStop * 56} 天起不再给药） · 吸收半衰期 {inp.absorptionHalfLife_days} 天</div>
+            {showDiary && (
+              <p className="mb-2 text-xs text-slate-600">
+                第 0 天首次注射，末次在第 {(inp.nDosesBeforeStop - 1) * 56} 天。长尾指标统计第 {inp.nDosesBeforeStop * 56 + 1} 至 {inp.nDosesBeforeStop * 56 + 300} 天的逐日读数。曲线每 7 天显示一个点，不用于直接计数。
+              </p>
+            )}
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={res.series}>

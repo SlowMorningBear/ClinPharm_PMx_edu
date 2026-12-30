@@ -152,7 +152,7 @@
     "simulatorTitleZh": "模型适用范围练习 · 区分每日口服事件与长效注射停药",
     "simulatorPreset": {
       "labelZh": "独立对照情景 · 长效注射每 56 天一次，共 7 次",
-      "targetHintZh": "本引擎只模拟固定间隔注射。每日口服问题请用下方事件记录单独分析，不能用这条曲线决定漏服后的处置。",
+      "targetHintZh": "先比较口服日记的两种假设，再看独立的长效注射曲线。该曲线只模拟固定间隔注射，不能推断日记中的服药时间或漏服后的处置。",
       "params": {
         "dose_mg": 300,
         "absorptionHalfLife_days": 3,
@@ -163,14 +163,118 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1　区分电子开盒、报告服药与未知事件",
-        "instructionZh": "以每日 08:00 为计划时点。虚构记录中，周一 08:05 开盒并自报服药，周二无开盒记录但自报使用备用盒，周三 08:10 开盒后自报未服，周四缺少两种记录。按天列出器械事件、自报事件和待核事实。能否据此计算实际漏服后的低暴露时长？",
-        "takeawayZh": "周二和周三两种来源不一致，周四缺失。开盒不证明摄入，缺少记录也不能直接视为漏服。尚无可靠给药历史与个体参数，无法计算实际低暴露时长。"
+        "title": "实验 1 · 同一份日记允许几种服药历史？",
+        "instructionZh": "把四天的计划、开盒、自报与假设服药时间分开。比较周四的两种假设，再补入周二备用盒记录，观察哪一项计数改变。",
+        "takeawayZh": "周二的备用盒记录只能补充一次开盒观测。周三开盒后自报未服，周四两种观测均缺。原始记录与假设 A、B 都相容，对应的漏服天数却不同。缺少真实时间和个体参数时，无法从这份日记求出低暴露时长。",
+        "task": {
+          "id": "C117-E1",
+          "simulatorType": "lai_flipflop_tail",
+          "startZh": "载入本案参数，在「每日口服事件练习」点「重置日记」。确认处于「仅看观测」，未合并备用盒。",
+          "stepsZh": [
+            "按每天 08:00 的计划逐行核对。数出有开盒记录的天数，以及既无开盒也无自报的天数。注意填表时间与服药时间的区别。",
+            "切换到「假设 A · 周四已服」，记录漏服天数、已服但设备漏记的天数。再切换到「假设 B · 周四漏服」，记录漏服天数。",
+            "回到假设 A，勾选「补入周二 08:12 的备用盒开盒记录」。重新统计已服但设备漏记的天数，判断假设中的给药事件是否改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原始观测中有开盒记录",
+              "value": 2,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "原始观测中开盒与自报均缺",
+              "value": 1,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "假设 A 的漏服天数",
+              "value": 1,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "假设 A 补入前已服但设备漏记",
+              "value": 2,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "假设 B 的漏服天数",
+              "value": 2,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "假设 A 补入后已服但设备漏记",
+              "value": 1,
+              "tolerance": 0,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "用周三、周四各举一例，说明有开盒不保证摄入，缺少开盒也不能确认漏服。",
+            "区分设备补录与给药事件。指出两种假设的观测相同，说明还缺什么证据才能计算实际低暴露时长。"
+          ]
+        }
       },
       {
-        "title": "实验 2　检验模型的时间尺度",
-        "instructionZh": "在上方独立长效注射情景中，保留 7 次给药、消除半衰期 1 天和示例阈值 120 ng/mL。将吸收半衰期从 3 天调到 14 天，再调到 42 天。记录末次给药前浓度与停药观察窗内的长尾天数，说明能否用于实验 1。",
-        "takeawayZh": "三个情景的末次给药前浓度显示为 0.0、128.2、399.6 ng/mL，首项已舍入。模型从第 392 天起观察 300 天，处于指定浓度带的天数为 0、15、115。固定 56 天注射间隔无法代表每日口服，浓度带天数也不能解释为临床保护时长。"
+        "title": "实验 2 · 长效注射曲线能解释每日口服吗？",
+        "instructionZh": "单独改变注射模型的吸收半衰期，记录末次给药前浓度和长尾窗口的天数。区分末次注射日、首次不再注射的计划日和指标统计起点。",
+        "takeawayZh": "长效模型在第 0 天开始，每隔 56 天注射一次。第 336 天完成第 7 次，第 392 天不再注射。指标只计第 393 至 692 天范围内落入指定浓度带的逐日读数。0.0 为显示精度下的舍入值。带内天数不能解释为临床保护时间，也无法替代每日口服的事件记录。",
+        "task": {
+          "id": "C117-E2",
+          "simulatorType": "lai_flipflop_tail",
+          "startZh": "点「载入本案参数」。确认图题为 Q8W×7，吸收半衰期为 3 天。保持消除半衰期 1 天和示例 PA-IC90 为 120 ng/mL。",
+          "stepsZh": [
+            "在「独立对照 · 固定间隔长效注射」记录「末次给药前浓度」和「停药后模拟长尾窗口」两项读数。核对图题下的末次注射日。",
+            "只把「储库慢释放半衰期」调到 14 天，再调到 42 天。每次核对图题和这两项读数。",
+            "保持 42 天，切换上方日记的假设 A 和 B，检查注射曲线读数是否改变。写下观察窗包含的首日和末日。"
+          ],
+          "checks": [
+            {
+              "labelZh": "吸收半衰期 3 天的末次给药前浓度",
+              "value": 0,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "吸收半衰期 3 天的长尾窗口",
+              "value": 0,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "吸收半衰期 14 天的末次给药前浓度",
+              "value": 128.2,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "吸收半衰期 14 天的长尾窗口",
+              "value": 15,
+              "tolerance": 0,
+              "unit": "天"
+            },
+            {
+              "labelZh": "吸收半衰期 42 天的末次给药前浓度",
+              "value": 399.6,
+              "tolerance": 0.05,
+              "unit": "ng/mL"
+            },
+            {
+              "labelZh": "吸收半衰期 42 天的长尾窗口",
+              "value": 115,
+              "tolerance": 0,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "从第 0 天起推算末次注射日和首次不再注射的计划日，核对随后 300 个逐日读数的统计边界。",
+            "说明切换口服日记为何不影响注射曲线，并解释为什么长尾窗口不能当作口服漏服后的保护时间。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -178,19 +282,19 @@
         "title": "药物漏服宽容度（Drug Forgiveness）与相对宽容度指标（Assawasuwannakit & Duffull）",
         "latex": "\\text{Forgiveness} = d_{\\text{eff}} - \\tau, \\qquad d_{\\text{eff}} = \\tau + \\frac{t_{1/2}}{\\ln 2} \\cdot \\ln\\!\\left(\\frac{C_{\\min,\\text{ss}}}{\\text{PA-IC}_{90}}\\right), \\qquad \\text{RF} = \\frac{P(\\text{Success} \\mid \\text{Imperfect Adherence}) / [1 - P(\\cdot)]}{P(\\text{Success} \\mid \\text{Perfect}) / [1 - P(\\cdot)]}",
         "variablesZh": [
-          "d_{\\text{eff}}：稳态末次给药后血药浓度维持在有效靶阈 PA-IC90 之上的总药效持续时间；本案 C_{\\min,\\text{ss}} / \\text{PA-IC}_{90} = 260/120 = 2.17，代入 t_{1/2} = 22\\text{ h} 得 d_{\\text{eff}} \\approx 24 + 31.7 \\times \\ln(2.17) \\approx 48.6\\text{ h}",
-          "\\text{Forgiveness} = d_{\\text{eff}} - \\tau \\approx 24.6\\text{ h}：意味着中位患者偶发漏服 1 剂（间隔 48 h）时刚好守住防线，但考虑 32% 群体变异下高清除亚群在 36–40 h 即触线，连漏 2 剂（72 h）则几乎全员跌穿！",
-          "\\text{RF}（Relative Forgiveness）：Assawasuwannakit & Duffull（2015）提出的相对宽容度优势比，量化给定真实世界 MEMS 依从分布下药物抗漏服的群体鲁棒性"
+          "在单指数衰减的虚构情景中，用 260/120 作为稳态谷浓度与模型阈值之比。以小时为单位，24 + 22 × ln(260/120) / ln(2) 约为 48.54。",
+          "额外时间约为 24.54 小时。单条典型曲线不能给出人群越界概率，也不能证明临床保护时长。",
+          "RF 为不完全依从与完全依从时成功优势的比值，需分别定义结局、观察时间和事件分布。"
         ],
         "interpretationZh": "本式是单指数终末衰减的口服情景近似，需要已知的阈值、稳态谷浓度及半衰期。它没有用到上方的长效注射模型，也无法从开盒数据单独得出补服规则。"
       },
       {
-        "title": "补服截止窗口 t_cut 双向越界优化准则（Pareto 权衡方程）",
+        "title": "假设截点下两种越界概率的加权比较",
         "latex": "t_{\\text{cut}}^* = \\arg\\min_{t_{\\text{cut}} \\in [2, 20]} \\Big[ w_{\\text{tox}} \\cdot P\\!\\left(C_{\\max}(\\text{makeup at } t_{\\text{cut}} \\& \\text{ next at } 24\\text{h}) > C_{\\text{safe}}\\right) + w_{\\text{res}} \\cdot P\\!\\left(C_{\\min}(\\text{skip if } > t_{\\text{cut}}) < \\text{PA-IC}_{90}\\right) \\Big]",
         "variablesZh": [
-          "t_{\\text{cut}}：距离原定服药时刻允许补服的最大延迟小时数（超过 t_{\\text{cut}} 则直接跳过本剂，等到 24 h 按原计划服下剂）",
-          "P(C_{\\max} > C_{\\text{safe}})：在 t_{\\text{cut}} 补服一剂紧接着在 24 h 服下一剂时，群体中双峰叠加突破 1,650 ng/mL 安全天花板的比例（随 t_{\\text{cut}} 增大急剧攀升）",
-          "P(C_{\\min} < \\text{PA-IC}_{90})：因错过 t_{\\text{cut}} 跳过本剂导致谷浓跌穿 120 ng/mL 耐药线的比例（随 t_{\\text{cut}} 减小而上升）"
+          "t_cut 为待比较的假设截点。公式比较两种越界事件的加权和，需预先定义各自的情景、概率分母及权重。",
+          "第一项描述假设延迟输入后峰值超过给定模型阈值的概率。",
+          "第二项描述假设跳过一次输入后谷值低于给定阈值的概率。若只模拟每个截点前的最低浓度，不能直接把结果当作这一概率。"
         ],
         "interpretationZh": "这是一种待验证的权衡准则。需明确模拟人群、用药事件、参数分布和风险权重，并评估敏感性。上方的注射情景未执行该优化。"
       }
@@ -198,9 +302,9 @@
     "codeSnippets": [
       {
         "language": "Python",
-        "title": "PopPK + MEMS 不完全依从性网格仿真：寻找 INF-117 USPI 黄金补服截止窗口（4 h vs 8 h vs 12 h vs 16 h vs 20 h）",
-        "purposeZh": "基于 1,000 例含个体间变异（IIV）的一室口服稳态 PopPK 模型，逐一扫描补服截点 4–20 h 的双峰叠加超 Cmax 安全红线概率与跳过服药跌穿 PA-IC90 概率，并评估单次漏服与周末双漏宽容度。",
-        "code": "import numpy as np\n\nrng = np.random.default_rng(117)\nN = 2000\n# PopPK parameters for INF-117 300 mg QD (1-cpt oral, t1/2 ~ 22h, Cmax,ss ~ 1080, Cmin,ss ~ 260 ng/mL)\nCL_pop, V_pop, ka_pop = 15.6, 495.0, 0.90  # L/h, L, 1/h\nCL = CL_pop * np.exp(rng.normal(0, 0.24, N))\nV  = V_pop  * np.exp(rng.normal(0, 0.18, N))\nka = ka_pop * np.exp(rng.normal(0, 0.25, N))\nke = CL / V\nDose_ng = 300.0 * 1e6  # 300 mg in ng -> divide by 1000 for ng/mL\n\ndef conc_profile(dose_times, t_grid, ke_i, ka_i, V_i):\n    \"\"\"Superposition of oral 1-cpt doses for vectorized population.\"\"\"\n    C = np.zeros((len(ke_i), len(t_grid)))\n    coeff = (Dose_ng / 1000.0) * ka_i / (V_i * (ka_i - ke_i))\n    for td in dose_times:\n        dt = t_grid - td\n        mask = dt > 0\n        if np.any(mask):\n            dt_pos = dt[mask][None, :]\n            C[:, mask] += coeff[:, None] * (np.exp(-ke_i[:, None] * dt_pos) - np.exp(-ka_i[:, None] * dt_pos))\n    return C\n\n# Steady state (Days 0-9 at 0, 24, ..., 216 h); Day 10 scheduled at 240 h, Day 11 at 264 h\nss_doses = [24.0 * d for d in range(10)]\nt_eval = np.linspace(240.0, 288.0, 193)\npa_ic90, cmax_cap = 120.0, 1650.0\n\nprint(\"=== Missed-Dose Cutoff Grid (Makeup AT cutoff t_cut, next dose at +24h) ===\")\nfor t_cut in [4, 8, 12, 16, 20]:\n    doses_makeup = ss_doses + [240.0 + t_cut, 264.0]\n    C_mat = conc_profile(doses_makeup, t_eval, ke, ka, V)\n    cmax_post = C_mat.max(axis=1)\n    cmin_pre  = C_mat[:, t_eval <= (240.0 + t_cut)].min(axis=1)\n    p_tox = np.mean(cmax_post > cmax_cap) * 100.0\n    p_res = np.mean(cmin_pre < pa_ic90) * 100.0\n    print(f\"  Cutoff <= {t_cut:2d}h late (gap to next={24-t_cut:2d}h) | Med Cmax={np.median(cmax_post):6.0f} | P(>1650)={p_tox:5.1f}% | P(<120)={p_res:5.1f}%\")\n\n# Single Missed Dose (48h gap) vs Weekend 2-Day Holiday (72h gap)\nfor label, skip_doses, t_end in [(\"Skip 1 Dose (48h gap)\", ss_doses + [264.0], 264.0), (\"Skip 2 Doses (72h gap)\", ss_doses + [288.0], 288.0)]:\n    t_gap = np.linspace(216.0, t_end, 145)\n    C_gap = conc_profile(skip_doses, t_gap, ke, ka, V)\n    cmin_nadir = C_gap[:, -1]\n    print(f\"\\n{label:24s} -> Median Nadir = {np.median(cmin_nadir):5.0f} ng/mL | % Below PA-IC90 (120): {np.mean(cmin_nadir < pa_ic90)*100:5.1f}%\")"
+        "title": "独立 Python 例题 · 比较预设时间表下的模拟峰值和低浓度比例",
+        "purposeZh": "以 2,000 个虚构个体和预设的一室口服历史做情景比较。网格段计算各延迟时点之前的最低浓度和观察窗峰值，末段单独比较两种间断后的末时点浓度。代码没有读取上方日记、模拟临床结局或求解最优截点。",
+        "code": "import numpy as np\n\nrng = np.random.default_rng(117)\nN = 2000\n# Independent fictional example. The worksheet concentrations are not calibration targets.\nCL_pop, V_pop, ka_pop = 15.6, 495.0, 0.90  # L/h, L, 1/h\nCL = CL_pop * np.exp(rng.normal(0, 0.24, N))\nV  = V_pop  * np.exp(rng.normal(0, 0.18, N))\nka = ka_pop * np.exp(rng.normal(0, 0.25, N))\nke = CL / V\nDose_ng = 300.0 * 1e6  # 300 mg in ng -> divide by 1000 for ng/mL\n\ndef conc_profile(dose_times, t_grid, ke_i, ka_i, V_i):\n    \"\"\"Superposition of oral 1-cpt doses for vectorized population.\"\"\"\n    C = np.zeros((len(ke_i), len(t_grid)))\n    coeff = (Dose_ng / 1000.0) * ka_i / (V_i * (ka_i - ke_i))\n    for td in dose_times:\n        dt = t_grid - td\n        mask = dt > 0\n        if np.any(mask):\n            dt_pos = dt[mask][None, :]\n            C[:, mask] += coeff[:, None] * (np.exp(-ke_i[:, None] * dt_pos) - np.exp(-ka_i[:, None] * dt_pos))\n    return C\n\n# Finite history (Days 0-9 at 0, 24, ..., 216 h); Day 10 scheduled at 240 h, Day 11 at 264 h\nss_doses = [24.0 * d for d in range(10)]\nt_eval = np.linspace(240.0, 288.0, 193)\npa_ic90, cmax_cap = 120.0, 1650.0\n\nprint(\"=== Missed-Dose Cutoff Grid (Makeup AT cutoff t_cut, next dose at +24h) ===\")\nfor t_cut in [4, 8, 12, 16, 20]:\n    doses_makeup = ss_doses + [240.0 + t_cut, 264.0]\n    C_mat = conc_profile(doses_makeup, t_eval, ke, ka, V)\n    cmax_post = C_mat.max(axis=1)\n    cmin_pre  = C_mat[:, t_eval <= (240.0 + t_cut)].min(axis=1)\n    p_tox = np.mean(cmax_post > cmax_cap) * 100.0\n    p_res = np.mean(cmin_pre < pa_ic90) * 100.0\n    print(f\"  Delay = {t_cut:2d}h late (gap to next={24-t_cut:2d}h) | Med Cmax={np.median(cmax_post):6.0f} | P(>1650)={p_tox:5.1f}% | P(<120)={p_res:5.1f}%\")\n\n# Single Missed Dose (48h gap) vs Weekend 2-Day Holiday (72h gap)\nfor label, skip_doses, t_end in [(\"Skip 1 Dose (48h gap)\", ss_doses + [264.0], 264.0), (\"Skip 2 Doses (72h gap)\", ss_doses + [288.0], 288.0)]:\n    t_gap = np.linspace(216.0, t_end, 145)\n    C_gap = conc_profile(skip_doses, t_gap, ke, ka, V)\n    cmin_nadir = C_gap[:, -1]\n    print(f\"\\n{label:24s} -> Median endpoint = {np.median(cmin_nadir):5.0f} ng/mL | % Below PA-IC90 (120): {np.mean(cmin_nadir < pa_ic90)*100:5.1f}%\")"
       }
     ]
   },
