@@ -1,6 +1,6 @@
 # PMx_edu 深度评估与持续开发计划
 
-评估基线为 [main · bdc95a9](https://github.com/SlowMorningBear/PMx_edu/commit/bdc95a9f7b3589b56fb9e777d9b8d57f89645394)。本目录记录该版本的检查结果、复核材料与后续建议。提交范围仅包含本目录下的 Markdown 与 CSV。**文中所列问题仍待产品修复和回归验收。**
+评估基线为 [main · bdc95a9](https://github.com/SlowMorningBear/PMx_edu/commit/bdc95a9f7b3589b56fb9e777d9b8d57f89645394)。本目录记录该版本的检查结果、复核材料与后续建议。提交范围仅包含本目录下的 Markdown 与 CSV。**历史记录**　文中的缺陷与任务状态以评估当日为准。当前使用方法与验证范围见[文档目录](../../README.md)，后续修订见[合并后的复核记录](../ac8f37f/README.md)。
 
 ## 维护者先读
 
