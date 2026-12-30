@@ -340,7 +340,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   <span className="font-semibold text-slate-500">Subject: </span>
                   <span className="font-bold text-slate-900">{item.act1Trigger.subject}</span>
                 </div>
-                <div className="font-mono text-[11px] text-slate-400">
+                <div className="font-mono text-[11px] text-slate-500">
                   {item.act1Trigger.timestamp}
                 </div>
               </div>
@@ -887,7 +887,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 onClick={() =>
                   handleCopy('tpl', item.act5Playbook.workplaceTemplate.contentEn)
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
               >
                 {copiedId === 'tpl' ? (
                   <>
@@ -939,7 +939,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               if (nextId) onSelectCase(nextId);
               else onBackToMap();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-500"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800"
           >
             <CheckCircle2 className="h-4 w-4" />
             {nextId ? `完成并学习 ${nextId}` : '完成并返回案例库'}

@@ -210,7 +210,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               </div>
 
               <h3 className="mt-2.5 text-sm font-bold text-slate-900">{g.titleZh}</h3>
-              <p className="font-mono text-[11px] text-slate-400">{g.titleEn}</p>
+              <p className="font-mono text-[11px] text-slate-500">{g.titleEn}</p>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">{g.summaryZh}</p>
 
               <div className="mt-3 space-y-2">
@@ -386,7 +386,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                     </td>
                     <td className="px-3 py-2.5 text-slate-600">
                       <div>{entry.auditor}</div>
-                      <div className="font-mono text-[10px] text-slate-400">{entry.auditDate}</div>
+                      <div className="font-mono text-[10px] text-slate-500">{entry.auditDate}</div>
                     </td>
                     <td className="px-3 py-2.5 text-slate-700">
                       <div>{entry.checksPerformed.join(' · ')}</div>
