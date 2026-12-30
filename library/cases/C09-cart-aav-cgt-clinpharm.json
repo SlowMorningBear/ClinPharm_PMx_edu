@@ -236,8 +236,8 @@
       {
         "language": "NONMEM",
         "title": "CAR-T 分段扩增-收缩-持久群体细胞动力学（PopCK）模型（$PRED 片段）",
-        "purposeZh": "用于定量评估基线肿瘤负荷、清淋方案与托珠单抗对 CAR-T Cmax、AUC0-28d 及记忆持久期的影响（Stein et al. 经典结构）。",
-        "code": "$PROBLEM CAR-T Piecewise Expansion-Contraction-Persistence PopCK Model\n$PRED\n  ; Stein et al. Cmax parameterization (numerically stable vs estimating C0 directly)\n  ; Parameters: Tmax (days), expansion rate rho, peak Cmax (copies/ug), contraction alpha, persistence beta\n  TMAX  = THETA(1) * EXP(ETA(1))\n  RHO   = THETA(2) * (1 + THETA(6)*LD_ADEQ) * EXP(ETA(2))\n  CMAX  = THETA(3) * ((TUMOR_BURDEN / MED_TB)**THETA(7)) * EXP(ETA(3))\n  ALPHA = THETA(4) * EXP(ETA(4))\n  BETA  = THETA(5) * EXP(ETA(5))\n  FMEM  = 0.08\n  IF (TIME.LE.TMAX) THEN\n    IPRED = CMAX * EXP(-RHO * (TMAX - TIME))\n  ELSE\n    DT    = TIME - TMAX\n    IPRED = CMAX * ((1.0 - FMEM)*EXP(-ALPHA*DT) + FMEM*EXP(-BETA*DT))\n  ENDIF\n  Y = IPRED * EXP(EPS(1)) ; Log-normal / proportional residual error under FOCE"
+        "purposeZh": "用峰值参数化描述 CAR-T 扩增与双相衰减。时间从输注日起按天计。建模前将阳性定量结果（copies/μg DNA）取自然对数作为 DV；Y 在对数尺度，IPRED 为原尺度条件中位数。片段仅示范清淋与肿瘤负荷的关联，未估计托珠单抗效应。需另配数据、参数与方差。",
+        "code": "$PROBLEM CAR-T Piecewise Expansion-Contraction-Persistence PopCK Model\n$PRED\n  ; Before fitting, set DV = natural log of positive copies/ug DNA.\n  ; TIME >= 0 days, LD_ADEQ = 0/1, TUMOR_BURDEN and MED_TB positive in like units.\n  ; THETA(1:5) positive, THETA(6) > -1, ALPHA > BETA for fast/slow interpretation.\n  TMAX  = THETA(1) * EXP(ETA(1))\n  RHO   = THETA(2) * (1 + THETA(6)*LD_ADEQ) * EXP(ETA(2))\n  CMAX  = THETA(3) * (TUMOR_BURDEN / MED_TB)**THETA(7) * EXP(ETA(3))\n  ALPHA = THETA(4) * EXP(ETA(4))\n  BETA  = THETA(5) * EXP(ETA(5))\n  FMEM  = 0.08\n  DT    = TIME - TMAX\n  IF (DT.LE.0) THEN\n    LPRED = LOG(CMAX) + RHO * DT\n  ELSE\n    ; Factor out slow decay before taking the log.\n    LPRED = LOG(CMAX) - BETA*DT + LOG(FMEM + (1-FMEM)*EXP(-(ALPHA-BETA)*DT))\n  ENDIF\n  IPRED = EXP(LPRED)\n  Y = LPRED + EPS(1)"
       }
     ],
     "simulatorPreset": {

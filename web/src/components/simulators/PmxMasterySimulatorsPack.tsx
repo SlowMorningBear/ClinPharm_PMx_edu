@@ -332,9 +332,9 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
               <YAxis domain={[2.5, 8]} fontSize={11} />
               <Tooltip />
               <Legend wrapperStyle={{ fontSize: 11 }} />
-              <ReferenceLine x={12} stroke="#0f172a" strokeDasharray="4 4" label={{ value: 'M12 切换活性药', fontSize: 10 }} />
+              <ReferenceLine x={12} stroke="#64748b" strokeDasharray="4 4" />
               <Line type="monotone" dataKey="purePlaceboScore" name="纯自然病程参考" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} />
-              <Line type="monotone" dataKey="delayedStartScore" name="延迟启动组 (M12 切药)" stroke="#f59e0b" strokeWidth={2.4} />
+              <Line type="monotone" dataKey="delayedStartScore" name="延迟启动组（第 12 月开始）" stroke="#f59e0b" strokeWidth={2.4} />
               <Line type="monotone" dataKey="activeScore" name="早期持续治疗组" stroke="#0284c7" strokeWidth={2.6} />
             </ComposedChart>
           </ResponsiveContainer>

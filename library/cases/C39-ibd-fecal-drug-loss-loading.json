@@ -226,9 +226,9 @@
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "IBD 单抗时变白蛋白/粪便丢失清除 PopPK 控制流片段（NONMEM）",
-        "purposeZh": "在 $PK 中以时变血清白蛋白（ALB）、基线 CRP 及 ADA 刻画重度 UC 诱导期高清除与愈合期 CL 回落。",
-        "code": "$PROBLEM IBD mAb Time-Varying Albumin & Fecal Drug-Loss PopPK Model\n$SUBROUTINE ADVAN3 TRANS4\n$PK\n  ; Reference: WT = 70 kg, Time-varying ALB = 4.0 g/dL, Baseline CRP = 5 mg/L (IV 2-cmt)\n  TVCL  = THETA(1) * (WT/70)**0.75 * (ALB/4.0)**THETA(5) * (CRP0/5.0)**THETA(6)\n  IF (ADA.EQ.1) TVCL = TVCL * (1 + THETA(7))\n  ; Optional empirical fecal-loss surge flag for severe endoscopic Mayo = 3 & ALB < 3.0\n  IF (MAYO3.EQ.1 .AND. ALB.LT.3.0) TVCL = TVCL * (1 + THETA(8))\n  CL    = TVCL * EXP(ETA(1))\n  V1    = THETA(2) * (WT/70) * EXP(ETA(2))\n  Q     = THETA(3) * (WT/70)**0.75\n  V2    = THETA(4) * (WT/70) * EXP(ETA(3))\n  S1    = V1\n$THETA\n  (0, 0.25)   ; 1 CL (L/day) typical healed UC\n  (0, 3.2)    ; 2 V1 (L)\n  (0, 0.55)   ; 3 Q (L/day)\n  (0, 2.8)    ; 4 V2 (L)\n  (-2, -1.3, 0) ; 5 Power exponent for time-varying ALB (low ALB -> high CL)\n  (0, 0.12)   ; 6 Baseline CRP effect\n  (0, 0.45)   ; 7 ADA positive CL increase\n  (0, 0.25)   ; 8 Extra severe mucosal/fecal loss surge\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
+        "title": "IBD 单抗清除率与白蛋白、炎症及 ADA 的关系",
+        "purposeZh": "按记录提供 ALB（g/dL）、基线 CRP（mg/L）与 ADA。仅在 Mayo 3 且 ALB < 3.0 时额外放大清除率，作为重症丢失的经验近似。时间用天，静脉剂量用 mg，输出用 µg/mL。",
+        "code": "$PROBLEM IBD mAb Time-Varying Albumin & Empirical Loss Proxy PopPK Model\n$SUBROUTINE ADVAN3 TRANS4\n$PK\n  ; Reference: WT = 70 kg, Time-varying ALB = 4.0 g/dL, Baseline CRP = 5 mg/L (IV 2-cmt)\n  TVCL  = THETA(1) * (WT/70)**0.75 * (ALB/4.0)**THETA(5) * (CRP0/5.0)**THETA(6)\n  IF (ADA.EQ.1) TVCL = TVCL * (1 + THETA(7))\n  ; Optional empirical fecal-loss surge flag for severe endoscopic Mayo = 3 & ALB < 3.0\n  IF (MAYO3.EQ.1 .AND. ALB.LT.3.0) TVCL = TVCL * (1 + THETA(8))\n  CL    = TVCL * EXP(ETA(1))\n  V1    = THETA(2) * (WT/70) * EXP(ETA(2))\n  Q     = THETA(3) * (WT/70)**0.75\n  V2    = THETA(4) * (WT/70) * EXP(ETA(3))\n  S1    = V1\n$THETA\n  (0, 0.25)   ; 1 CL (L/day) typical healed UC\n  (0, 3.2)    ; 2 V1 (L)\n  (0, 0.55)   ; 3 Q (L/day)\n  (0, 2.8)    ; 4 V2 (L)\n  (-2, -1.3, 0) ; 5 Power exponent for time-varying ALB (low ALB -> high CL)\n  (0, 0.12)   ; 6 Baseline CRP effect\n  (0, 0.45)   ; 7 ADA positive CL increase\n  (0, 0.25)   ; 8 Extra severe mucosal/fecal loss surge\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ],
     "simulatorPreset": {

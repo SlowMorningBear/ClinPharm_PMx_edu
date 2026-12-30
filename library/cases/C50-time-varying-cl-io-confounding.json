@@ -226,9 +226,9 @@
     "codeSnippets": [
       {
         "language": "NONMEM",
-        "title": "免疫检查点单抗时变清除率（Sigmoid Emax Time-Varying CL）NONMEM 核心代码",
-        "purposeZh": "在 NONMEM PopPK 模型中准确刻画清除率随治疗时间动态下降（Imax, T50, Hill）并允许 Imax 存在个体间变异以分离缓解者 vs 进展者。",
-        "code": "$PROBLEM Checkpoint Inhibitor Time-Varying CL PopPK Model (ADVAN3)\n$SUBROUTINE ADVAN3 TRANS4\n$PK\n  ; Baseline CL0 driven by weight and cachexia/catabolic covariates (ALB, LDH, TUMOR)\n  TVCL0 = THETA(1) * (WT/70)**0.55 * (ALB/40)**(-0.85) * (LDH/220)**0.20\n  CL0   = TVCL0 * EXP(ETA(1))\n\n  ; Time-varying clearance shift (Imax < 0 represents CL decrease over time; evaluated at event times)\n  IMAX  = THETA(5) + ETA(4)          ; Typical Imax ~ -0.25 (additive on log-scale)\n  T50   = THETA(6)                   ; Half-maximal time ~ 50-80 days\n  HILL  = THETA(7)\n  TSAFE = TIME + 1E-6\n  CL    = CL0 * EXP(IMAX * (TSAFE**HILL) / (T50**HILL + TSAFE**HILL))\n\n  V1    = THETA(2) * (WT/70)**0.50 * EXP(ETA(2))\n  Q     = THETA(3)\n  V2    = THETA(4) * EXP(ETA(3))\n  S1    = V1\n\n; Note for E-R OS analysis:\n; ALWAYS test Dose (randomized) + baseline CL0 + ALB/ECOG/Tumor in Cox PH;\n; NEVER rely on unadjusted steady-state Cmin,ss quartiles!\n$ERROR\n  IPRED = F\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
+        "title": "免疫检查点单抗连续时变清除率模型（ADVAN13）",
+        "purposeZh": "用连续治疗时间 T（天）和基线 WT（kg）、ALB（g/L）、LDH（U/L）模拟二室单抗浓度（mg 给药，µg/mL 输出）。IMAX 描述个体对数清除率的渐近变化。此片段只计算 PK，不拟合生存风险或判定疗效。",
+        "code": "$PROBLEM Checkpoint Inhibitor Time-Varying CL PopPK Model (ADVAN13)\n$SUBROUTINES ADVAN13 TOL=8\n$MODEL COMP=(CENT) COMP=(PERIPH)\n$PK\n  ; Baseline CL0 driven by weight and cachexia/catabolic covariates (ALB, LDH)\n  TVCL0 = THETA(1) * (WT/70)**0.55 * (ALB/40)**(-0.85) * (LDH/220)**0.20\n  CL0   = TVCL0 * EXP(ETA(1))\n\n  ; Time-varying clearance shift (Imax < 0 represents CL decrease over time)\n  IMAX  = THETA(5) + ETA(4)          ; Typical Imax ~ -0.25 (additive on log-scale)\n  T50   = THETA(6)                   ; Half-maximal time ~ 50-80 days\n  HILL  = THETA(7)\n  V1    = THETA(2) * (WT/70)**0.50 * EXP(ETA(2))\n  Q     = THETA(3)\n  V2    = THETA(4) * EXP(ETA(3))\n  S1    = V1\n$DES\n  ; T is time since treatment start, not time since the last dose\n  FRAC = 0\n  IF (T.GT.0) FRAC = 1 / (1 + (T50/T)**HILL)\n  CL = CL0 * EXP(IMAX * FRAC)\n  FLOW = Q * (A(1)/V1 - A(2)/V2)\n  DADT(1) = -CL * A(1)/V1 - FLOW\n  DADT(2) = FLOW\n$ERROR\n  IPRED = A(1) / V1\n  Y = IPRED * (1 + EPS(1)) + EPS(2)"
       }
     ],
     "simulatorPreset": {
