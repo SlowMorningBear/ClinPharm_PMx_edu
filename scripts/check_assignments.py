@@ -24,7 +24,8 @@ MODES = {'main': '主作业', 'transfer': '迁移题'}
 
 def check_layout(sheet):
     assert sheet.evaluate("""s => [document.documentElement, document.querySelector('#assignment'),
-      s, ...s.querySelectorAll('form, textarea, p, button, section')].every(
+      s, ...s.querySelectorAll('form, textarea, p, button, section, summary')]
+      .filter(el => !el.closest('details:not([open]) > :not(summary)')).every(
       el => el.clientWidth > 0 && el.scrollWidth <= el.clientWidth + 1)"""), 'horizontal overflow'
 
 
@@ -158,6 +159,7 @@ def exercise(page, cid, title):
     transfer.locator('summary').click()
     transfer.locator('input[type=file]').set_input_files(file)
     expect(transfer.get_by_text('草稿不匹配', exact=False)).to_be_visible()
+    check_layout(transfer)
     assert transfer.locator('textarea').first.input_value() == '迁移题草稿'
     main = choose('main')
     main.locator('textarea').first.fill('尚未替换')

@@ -96,7 +96,7 @@ export const ScRhuph20Simulator: React.FC = () => {
               sub={`90% CI 下限 = ${res.ctroughLower90}`}
             />
             <KpiCard
-              label="FDA 0.80 护栏"
+              label="本例非劣效界值"
               value={res.passesCoPrimaryNi ? 'PASS (双达标)' : 'FAIL (<0.80)'}
               tone={res.passesCoPrimaryNi ? 'emerald' : 'rose'}
               sub="Cavg & Ctrough 下限均 ≥0.80"
@@ -111,23 +111,26 @@ export const ScRhuph20Simulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              SC / IV 几何均值比（GMR）与 90% 置信区间下限 vs FDA 非劣效门槛（0.80）
+              SC / IV 几何均值比与 90% 置信区间下限（本例界值 0.80）
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={res.metrics} layout="vertical" margin={{ top: 10, right: 24, left: 20, bottom: 5 }}>
+                <BarChart data={res.metrics} layout="vertical" margin={{ top: 22, right: 12, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis type="number" domain={[0, 2.5]} fontSize={11} />
-                  <YAxis type="category" dataKey="endpoint" width={125} fontSize={11} />
-                  <Tooltip />
+                  <YAxis type="category" dataKey="endpoint" width={76} fontSize={11}
+                    tickFormatter={value => String(value).split(' ')[0]} />
+                  <Tooltip contentStyle={{ fontSize: 12, padding: 6, maxWidth: 144, whiteSpace: 'normal',
+                    backgroundColor: 'var(--md-surface-card)', color: 'var(--md-on-surface)' }}
+                    itemStyle={{ color: 'var(--md-on-surface)' }} />
                   <ReferenceLine
                     x={0.8}
                     stroke="#dc2626"
                     strokeDasharray="4 4"
-                    label={{ value: 'NI 下限 0.80', position: 'top', fontSize: 10, fill: '#dc2626' }}
+                    label={{ value: '界值 0.80', position: 'top', fontSize: 10, fill: '#dc2626' }}
                   />
                   <ReferenceLine x={1.0} stroke="#64748b" strokeDasharray="3 3" />
-                  <Bar dataKey="lower90" name="90% CI 下限 (关键判定值)" barSize={18} radius={[0, 4, 4, 0]}>
+                  <Bar dataKey="lower90" name="90% CI 下限" barSize={18} radius={[0, 4, 4, 0]}>
                     {res.metrics.map((m, idx) => (
                       <Cell key={idx} fill={m.lower90 >= 0.8 ? '#059669' : '#e11d48'} />
                     ))}

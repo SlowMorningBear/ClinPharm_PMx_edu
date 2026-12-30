@@ -183,10 +183,10 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         </div>
       )}
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-12">
+      <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: 6-Dimension Radar Chart */}
         <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-4 lg:col-span-5">
-          <div className="mb-2 flex items-center justify-between text-xs">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-x-1 text-xs">
             <span className="font-semibold text-[#1f1f1f]">六维练习记录 (0–100)</span>
             <span className="font-mono text-[11px] text-[#5f6368]">
               当前题版 {decisionStats.totalAttempted}/{totalDecisionPool}
@@ -282,10 +282,10 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                       key={cid}
                       type="button"
                       onClick={() => onOpenCase(cid, 1)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-left text-xs transition hover:border-[#1a73e8] hover:bg-[#e8f0fe]/40"
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-left text-xs transition hover:border-[#1a73e8] hover:bg-[#e8f0fe]/40"
                     >
                       <span className="font-mono font-bold text-[#1967d2]">{cid}</span>
-                      <span className="max-w-[200px] truncate text-[#444746]">
+                      <span className="min-w-0 max-w-[200px] truncate text-[#444746]">
                         {summary?.titleZh ?? cid}
                       </span>
                     </button>
