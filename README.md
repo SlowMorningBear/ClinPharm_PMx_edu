@@ -58,6 +58,8 @@ npm run verify:all
 npm run test:e2e
 ```
 
-`verify:all` 校验资料库，执行 93 项数值对照、单元测试、类型检查和生产构建。`test:e2e` 在浏览器中检查构建产物。更多命令见[视觉与交互复测](docs/engineering/visual-review.md)。课件的运行环境和验证范围见[课件说明](docs/teaching/course-artifacts.md)。
+`verify:all` 校验资料库，执行 93 项跨语言数值对照、21 份 NONMEM 教学片段的开源复算、单元测试、类型检查和生产构建。`test:e2e` 在浏览器中检查构建产物。更多命令见[视觉与交互复测](docs/engineering/visual-review.md)。课件的运行环境和验证范围见[课件说明](docs/teaching/course-artifacts.md)。
+
+单独运行 `npm run verify:nonmem` 可用合成数据核对教学方程并复算 C58 的群体参数。详见[逐案方法、估计差异与复跑命令](docs/reviews/5db3801/README.md)。本次未使用 NONMEM 编译或拟合。
 
 [PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)
