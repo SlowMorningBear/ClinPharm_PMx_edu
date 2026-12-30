@@ -1,11 +1,12 @@
-# Rscript --vanilla scripts/nonmem/check_c109.R DATA_DIR OUT_DIR [all|fixed|fit|alternate]
+# Rscript --vanilla scripts/nonmem/check_c109.R DATA_DIR OUT_DIR [all|fixed|fit|alternate|refine|polish] [history]
 # Tested with nlmixr2est 7.2.1 and rxode2 5.1.8. Requires a C toolchain.
 suppressPackageStartupMessages(library(nlmixr2est))
 options(rxode2.cores=1L)
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args) %in% 2:3)
-mode <- if (length(args)==3L) args[3] else "all"
-stopifnot(mode %in% c("all","fixed","fit","alternate"))
+stopifnot(length(args) %in% 2:4, length(args)<4L || args[4]=="history")
+history_requested <- length(args)==4L
+mode <- if (length(args)>=3L) args[3] else "all"
+stopifnot(mode %in% c("all","fixed","fit","alternate","refine","polish"))
 out <- args[2]
 dir.create(out, recursive=TRUE, showWarnings=FALSE)
 save_csv <- function(x, label) {
@@ -97,8 +98,17 @@ if (mode %in% c("all","fixed")) check_fixed()
 # Work in log coordinates for positive structural parameters. The estimator
 # nudges exact zero starts. Shifting log(KA), AGE and SEX up by one and
 # undoing it in the model keeps the requested physical starts unchanged.
-make_model <- function(alt) {
-  initial <- if (alt) {
+make_model <- function(alt, start=NULL) {
+  initial <- if (!is.null(start)) {
+    stopifnot(identical(start$parameter, c("CL","V2","Q","V3","KA","AGE","SEX","PROP",
+                                          "ADD","OMEGA_CL","OMEGA_V2","OMEGA_V3","OMEGA_KA")),
+              all(is.finite(start$estimate)), all(start$estimate[-(6:7)]>0),
+              abs(start$estimate[6])<=1, abs(start$estimate[7])<=.5, start$estimate[9]>=.0001)
+    p <- start$estimate
+    p[6:7] <- 1+p[6:7]
+    names(p) <- c("CL","V2","Q","V3","KA","AGE1","SEX1","PROP","ADD","OM1","OM2","OM3","OM4")
+    as.list(p)
+  } else if (alt) {
     list(CL=10,V2=75,Q=3,V3=105,KA=2,AGE1=1.1,SEX1=.9,PROP=.11,ADD=.35,
          OM1=.06,OM2=.07,OM3=.09,OM4=.25)
   } else {
@@ -179,18 +189,85 @@ check_fit <- function(fit, label, inner) {
   p
 }
 
+outer_history <- function(fit, label) {
+  h <- fit$parHist
+  opt <- fit$env$optReturn
+  last <- nrow(h)
+  best <- tail(which(h$objf==min(h$objf)),1)
+  x <- as.matrix(h[,-(1:2)])
+  same <- which(apply(x,1,function(z) all(z==x[last,])))
+  # Diagonal Omega, square-root transform of the inverse Cholesky diagonal.
+  stopifnot(fit$control$diagXform=="sqrt", ncol(x)==13L,
+            identical(colnames(x),c(names(fit$theta),paste0("o",1:4))))
+  final <- c(fit$theta,diag(fit$omega)^(-.25))
+  distance <- apply(x,1,function(z) max(abs(z-final)))
+  before <- if (label=="polish") last-1L else last
+  data.frame(run=label, maxfun=fit$control$maxOuterIterations,
+             feval=opt$feval, restarts=opt$nStationaryRestart,
+             gap_after=paste(h$iter[which(diff(h$iter)>1)],collapse="|"),
+             first_at_last=h$iter[same[1]], first_value=h$objf[same[1]],
+             lowest_iter=h$iter[best], lowest_objf=h$objf[best],
+             last_iter=h$iter[last], last_objf=h$objf[last],
+             last_minus_lowest=h$objf[last]-h$objf[best],
+             same_as_best=best %in% same, optimizer_objf=opt$value,
+             reported_objf=fit$objf, reported_minus_lowest=fit$objf-h$objf[best],
+             max_abs_final_vs_last=unname(distance[last]),
+             final_at=paste(h$iter[distance<1e-10],collapse="|"),
+             search_last=h$iter[before], search_last_minus_lowest=h$objf[before]-min(h$objf[1:before]),
+             message=paste(fit$message,collapse=" | "), run_info=paste(fit$runInfo,collapse=" | "))
+}
+
+# Restore the initial inner state after each call, including stationarity probes.
+# This callback is supplied to custom outer optimizers by nlmixr2est 7.2.1.
+cold_bobyqa <- function(par, fn, gr, lower, upper, control, ...) {
+  hold <- control$outerHold
+  stopifnot(is.function(hold))
+  score <- function(x) {
+    hold(TRUE)
+    on.exit(hold(FALSE))
+    fn(x)
+  }
+  # A single hold is available. Do not nest the usual group hold around probes.
+  control$outerHold <- NULL
+  bobyqa <- foceiControl(outerOpt="bobyqa")$outerOptFun
+  ans <- bobyqa(par, score, gr, lower, upper, control)
+  score(ans$x) # Recorded in parHist and checked after the audit CSV is saved.
+  ans
+}
+
 fit_one <- function(label) {
   alt <- label=="alternate"
-  c109 <- make_model(alt)
+  local <- label %in% c("refine","polish")
+  start <- if (local) read.csv(file.path(args[1],"R_C109_fit.csv"))
+  c109 <- make_model(alt,start)
   inner <- if (alt) "trust" else "n1qn1"
-  ctl <- foceiControl(sigdig=if (alt) 5 else 4, print=20, interaction=TRUE,
-                      addProp="combined2", resetEtaP=0, rhobeg=.12,
-                      covMethod="", calcTables=TRUE, seed=109,
-                      maxOuterIterations=2000, innerOpt=inner)
+  ctl <- if (local) {
+    foceiControl(sigdig=5, epsilon=1e-8, print=20, interaction=TRUE,
+                 addProp="combined2", resetEtaP=0, rhobeg=.0001,
+                 covMethod="", calcTables=TRUE, seed=109,
+                 maxOuterIterations=5000, innerOpt=inner,
+                 outerOpt=if (label=="polish") cold_bobyqa else "bobyqa")
+  } else {
+    foceiControl(sigdig=if (alt) 5 else 4, print=20, interaction=TRUE,
+                 addProp="combined2", resetEtaP=0, rhobeg=.12,
+                 covMethod="", calcTables=TRUE, seed=109,
+                 maxOuterIterations=2000, innerOpt=inner)
+  }
   fit <- nlmixr2(c109, d, est="focei", control=ctl)
+  if (history_requested || local) {
+    audit <- outer_history(fit,label)
+    save_csv(audit,paste0(label,"_history"))
+    if (label=="polish") {
+      # Allow small numerical differences across builds. Keep all run_info.
+      stopifnot(abs(audit$last_objf-audit$optimizer_objf)<1e-6,
+                audit$search_last_minus_lowest<1e-5, audit$last_minus_lowest<1e-5,
+                abs(audit$reported_minus_lowest)<1e-5, audit$max_abs_final_vs_last<1e-10)
+    }
+  }
   check_fit(fit,label,inner)
 }
 
+if (mode %in% c("refine","polish")) local_fit <- fit_one(mode)
 if (mode %in% c("all","fit")) first <- fit_one("fit")
 if (mode %in% c("all","alternate")) second <- fit_one("alternate")
 if (mode=="all") {

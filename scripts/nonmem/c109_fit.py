@@ -161,7 +161,7 @@ def objective(data, integration):
     return evaluate
 
 
-def optimize(fn, start):
+def optimize(fn, start, fixed=None):
     # Approximate optimization scales; neither centers nor bounds use simulation draws.
     scale = np.array([.025, .03, .007, .03, .03, .05, .05, .02, .05, .1, .1, .1, .1])
     low = internal([1, 10, .5, 10, .1, -1, -.5, .01, .01, *([.001]*4)])
@@ -170,11 +170,17 @@ def optimize(fn, start):
     def criterion(x):
         cost, score = fn(start+scale*x)
         return cost, scale*score
+    bounds = list(zip((low-start)/scale, (high-start)/scale))
+    if fixed is not None:
+        if not low[fixed] <= start[fixed] <= high[fixed]:
+            raise ValueError('Profile target outside C109 bounds')
+        bounds[fixed] = (0., 0.)
     fit = minimize(criterion, np.zeros(len(start)), jac=True, method='L-BFGS-B',
-                   bounds=list(zip((low-start)/scale, (high-start)/scale)),
+                   bounds=bounds,
                    options={'ftol': 1.e-12, 'gtol': 1.e-5, 'maxls': 40})
-    if not fit.success or not np.max(abs(fit.jac)) < .001:
-        raise ArithmeticError(f'C109 {fit.message}, scaled gradient {fit.jac}')
+    gradient = fit.jac if fixed is None else np.delete(fit.jac, fixed)
+    if not fit.success or not np.max(abs(gradient)) < .001:
+        raise ArithmeticError(f'C109 {fit.message}, free scaled gradient {gradient}')
     return start+fit.x*scale, fit
 
 
