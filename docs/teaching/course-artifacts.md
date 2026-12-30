@@ -8,7 +8,7 @@
 | 需本地环境 | 53 | 46 份 R 课件与 7 份含 R 入口的 mrgsolve 课件，均为 `.R`。逐条执行以便查看未显式打印的返回值。 |
 | 教学骨架 | 40 | 5 份需预置对象的 R 片段、14 份 mrgsolve 裸模型、21 份 NONMEM 片段。先读缺失条件和字段映射。 |
 
-「可在线运行」表示提供执行入口。其余 Python 课件只做过 Python 3.12 语法和依赖清单核对。R 4.4、mrgsolve 1.5.2 与 NONMEM 7.5 为目标环境，这次仅做静态核对，未在这些环境编译、拟合或校验输出。网页模拟器的数值测试不覆盖课件的执行结果。
+「可在线运行」表示提供执行入口。Python 课件的逐案执行检查见[浏览器复跑](#25-份-python-课件的浏览器复跑)。R 4.4、mrgsolve 1.5.2 与 NONMEM 7.5 为目标环境，这次仅做静态核对，未在这些环境编译、拟合或校验输出。网页模拟器的数值测试不覆盖课件的执行结果。
 
 ## 原审计发现的 41 处缺口
 
@@ -45,6 +45,20 @@ NONMEM 的 21 份 `.ctl` 均与 CSV 分开交付。CSV 只有一行表头，不�
 在 Chromium 156 中用生产构建打开第三幕，核对 C01、C29、C58、C03、C06、C52 的源文件下载及 C58、C03 的两种 CSV 表头，八份文件的名称和字节均符合预期。另测了取消、离线和切案后清空旧输出。
 
 测试机的 Chromium 直连 jsDelivr 时拒绝该环境的证书，页面如期提示改用本地运行。另用系统证书验证后取得同版 Pyodide 资源，按锁文件校验依赖包摘要，由 Playwright 对对应 CDN 请求回放原始资源。实际 WebAssembly Worker 执行 C52 得到折外 R² 0.695、留出 R² 0.676 和留出 MAE 0.303。pandas 2.2.0 会先输出未来版本的 PyArrow 依赖提醒。此测试验证了缓存资源下的代码执行，未证明所有用户网络均可连接 CDN。
+
+## 25 份 Python 课件的浏览器复跑
+
+在 Chromium 156.0.8078.79、Playwright 1.62.0、Pyodide 0.26.4 下，25 份固定课件均在各自的 Web Worker 中运行成功，逐案输出检查通过（25/25）。检查覆盖 C35、C48、C52、C62、C67、C71、C72、C74、C76、C79、C80、C94、C96、C98、C99、C101、C103、C104、C110、C112、C113、C114、C115、C117 和 C118。
+
+[复跑脚本](../../scripts/check_course_python.py)依次打开各案第三幕，点击运行前定位对应的下载按钮。向 Worker 提交时比对仓库 JSON 中的源码和预期的 Pyodide 地址，仅将运行时资源地址换成本机缓存。检查要求 Worker 返回成功、页面与返回文本一致、输出含本案指标标签及小数，并排查独立的 NaN、Inf、Infinity 和 RuntimeWarning。通过表示固定输入能走完执行流程，未独立验证公式、数值精度、临床阈值或 CDN 可用性。
+
+复跑前准备可信的本地生产构建和浏览器。在仓库外的同一缓存目录放入 [Pyodide 0.26.4 full](https://cdn.jsdelivr.net/pyodide/v0.26.4/full/) 下的 `pyodide.js`、`pyodide.asm.js`、`pyodide.asm.wasm`、`python_stdlib.zip`、`pyodide-lock.json`，以及锁文件中 numpy、scipy、pandas、scikit-learn 和递归 `depends` 所列各包的 `file_name` 文件。脚本校验核心文件和依赖包的 SHA-256，在 127.0.0.1 提供资源，拦截页面向其他地址的请求，缺少缓存时直接报错。请先审阅课件和构建来源。
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install chromium  # 已有系统 chromium 时可省略
+python scripts/check_course_python.py --cache /path/to/pyodide-cache --dist dist
+```
 
 ## C97 的 R 脚本抽查
 
