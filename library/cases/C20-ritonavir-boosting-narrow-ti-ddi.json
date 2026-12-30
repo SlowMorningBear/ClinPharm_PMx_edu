@@ -264,7 +264,7 @@
         "deliverable": "ICH M12 Verified PBPK DDI Report & Draft USPI Section 7 Table"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照真实里程碑先例 「Paxlovid (nirmatrelvir/ritonavir, NDA 217188)」：FDA 审评官深知利托那韦增效带来的巨额门诊 DDI 风险，因此几乎必然要求设立醒目的 「Boxed Warning」 并逐条审定 USPI 第 7 节合药管理表；同时 FDA 高度赞赏基于“酶阻断后肾清除切换”机制设计的专减主药肾损方案（300/100 → 150/100 BID，及重度肾损首日负荷 + QD）与防错泡罩包装，这是 PK Boosting 产品能否安全落地社区医疗的决定性筹码。",
+    "fdaNegotiationDynamicsZh": "Paxlovid（nirmatrelvir/ritonavir，NDA 217188）标签设有重大药物相互作用的黑框警告。该先例提示要评估强 CYP3A 抑制下的并用风险，以及肾功能下降时两种成分的暴露。对 VIR-304 需逐项说明哪些药应避免合用、哪些可暂停或监测，验证不同肾功能档的包装和复药指引。警告等级与调整方案取决于本品数据。",
     "relatedPrecedentIds": [
       "P20-PAXLOVID-RITONAVIR"
     ],
@@ -280,21 +280,21 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "果断纠偏“两药一并减半”直觉，守住 100 mg 利托那韦阻断底线",
-        "whatToSayEn": "Once ritonavir shuts down CYP3A4, renal excretion becomes >75% of VIR-304's clearance—which explains the 2.1-fold exposure jump in moderate renal impairment. We MUST cut VIR-304 to 150 mg BID while keeping ritonavir at full 100 mg BID so CYP3A4 stays locked down, exactly as FDA approved for Paxlovid.",
+        "whatToSayEn": "In this case, moderate renal impairment increased VIR-304 exposure 2.1-fold. Under dose-proportional PK with unchanged boosting, halving the dose predicts 1.05 times the reference AUC. Let's check trough coverage, ritonavir exposure and safety before recommending a regimen.",
         "whyItWorksZh": "一针见血解释了为何只能减主药不能减增效剂，并用 Paxlovid 既成事实消除医学团队顾虑。",
         "pitfallToAvoidZh": "切勿遗忘告知研究者：强效 CYP3A4 诱导剂（如利福平、圣约翰草）因酶诱导消退更慢，即使停用诱导剂也不可立即启用本品，必须直接列为禁忌。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "将静态 R-value 升级为动态 TDI 酶周转 PBPK 模型，量化停药后逐日恢复表",
-        "whatToSayEn": "Static DDI equations fail completely after stopping a mechanism-based inhibitor like ritonavir. Let's run our dynamic Simcyp CYP3A4 turnover model across Days 1–10 so the DSMB and FDA see exact enzyme recovery trajectories and why narrow-TI drugs like tacrolimus require a multi-day TDM-guided restart.",
+        "whatToSayEn": "A static interaction estimate cannot describe recovery after ritonavir stops. Let's simulate CYP3A turnover across days 1–10, compare with clinical observations and show how monitoring can guide the restart of narrow-therapeutic-index drugs.",
         "whyItWorksZh": "精准命中监管审评官在 ICH M12 与 PBPK 指南中最看重的机制动力学论证。",
         "pitfallToAvoidZh": "别忘了同步纳入利托那韦对肠道/肾脏 P-gp 与 OATP1B1 的抑制效应（影响直接口服抗凝药 DOAC 与瑞舒伐他汀）。"
       },
       {
         "group": "Commercial / Medical Affairs",
         "objectiveZh": "将复杂的临床药理 DDI 与肾损规则提前固化为“防错泡罩 + 交互式查药工具”",
-        "whatToSayEn": "A Boxed Warning for CYP3A4 interactions is almost guaranteed for a ritonavir-boosted outpatient antiviral. Partnering early with CMC on color-coded moderate/severe renal blister packs and launching an evidence-based drug-interaction checklist will turn a regulatory hurdle into clinical trust.",
+        "whatToSayEn": "The Paxlovid boxed warning illustrates the severity of some CYP3A interactions. We should test renal dosing packs and medication checklists with outpatient teams and document how they handle contraindications and restarts.",
         "whyItWorksZh": "从上市后真实世界处方安全视角赢得医学事务与商业团队全力支持。",
         "pitfallToAvoidZh": "不可等到 NDA 审评末期才设计肾损独立包装，CMC 稳定性批生产周期往往需要 9–12 个月。"
       }
@@ -350,7 +350,7 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "50 mg vs 100 mg 利托那韦 BID 对肝脏与肠道 CYP3A4 酶池的灭活百分率曲线，以及在何种最低利托那韦剂量下可使 >95% 感染者稳态游离 Ctrough ≥4× EC90？",
           "clinicalBurdenSavedZh": "通过动态 TDI-PBPK 仿真快速否决 50 mg 伪减负方案并锁定 300/100 mg BID 国际成熟共包装规格，免除开发非标准 50 mg 利托那韦专属剂型（节省 12 个月 CMC 周期）。",
-          "residualRiskZh": "100 mg 利托那韦 BID 会彻底锁死 CYP3A4（>95% 灭活），必然要求下游全生命周期构建最高等级的伴随用药风险管理体系。"
+          "residualRiskZh": "利托那韦 100 mg BID 可显著抑制 CYP3A。实际抑制程度和停药后恢复速度存在个体差异，需按合并用药的治疗窗、代谢途径和监测条件设计风险管理措施。"
         },
         "miniDecision": {
           "promptZh": "面对临床团队呼吁改用 50 mg 利托那韦以期绕过强效 DDI 警示的提议，临床药理如何基于 TDI 机理定锤？",
@@ -408,7 +408,7 @@
               "id": "OPT_A",
               "label": "向 DSMB 解释他克莫司中毒属分中心医生失误的孤立事件，维持现有方案不变仅通告各中心加强警惕",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "忽视不可逆 TDI 酶再生滞后 3–5 天的核心药理机制必然导致更多中心重蹈覆辙，DSMB 与 FDA 会直接下达临床暂停（Clinical Hold）。"
+              "rationaleZh": "停用利托那韦后 CYP3A 活性恢复需要时间。只在治疗期停用高风险合并药可能遗漏复药后的暴露升高。应按具体底物、停药时长和可用监测结果设置复药规则。"
             },
             {
               "id": "OPT_B",
@@ -567,7 +567,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your moderate renal impairment blister pack reduces VIR-304 to 150 mg BID while maintaining ritonavir at 100 mg BID. Clarify why ritonavir is not reduced, and address the dosing gap for patients with severe renal impairment (eGFR <30 mL/min) who are at highest risk of hospitalization.",
         "reviewerConcernZh": "EMA 核查“单减主药、保留利托那韦”的药理合理性，并质疑为何不从首轮上市就覆盖住院死亡风险最高的重度慢性肾病（CKD Stage 4–5）人群。",
-        "rebuttalStrategyZh": "提供药理机制与实测数据：利托那韦几乎 100% 经肝代谢，肾损不增加其暴露，维持 100 mg BID 是保住 CYP3A4 完全增效的必要条件，而主药减半至 150 mg 恰好抵消 fe>75% 导致的 2.1× 肾损蓄积；同时呈交基于 PopPK 设计的重度肾损专用方案（D1 300/100 mg QD → D2–5 150/100 mg QD）及正在加速入组的重度肾损桥接研究时间表。",
+        "rebuttalStrategyZh": "本案中度肾损时主药 AUC 约升至 2.1 倍。若剂量与暴露成比例且增效不变，300 mg 减至 150 mg 后预计约为参照 AUC 的 1.05 倍。还需核实两种成分的暴露和谷浓度。重度肾损的首日及后续方案需单独评价，不能直接从中度结果外推。",
         "fallbackPlanZh": "若首轮 MAA 审评结束前重度肾损实测数据尚未锁定，先在初始 SmPC 明确覆盖 eGFR ≥30 mL/min 并以 Variation 承诺在获批后 12 个月内增补重度肾损专用方案与包装。"
       },
       {

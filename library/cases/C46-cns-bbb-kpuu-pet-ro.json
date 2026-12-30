@@ -2,9 +2,9 @@
   "id": "C46",
   "order": 46,
   "wave": 8,
-  "titleZh": "CNS 小分子血脑屏障穿透陷阱：Kp,uu,brain vs 脑脊液 CSF 误判与脑 PET 受体占有率（RO）精准定标",
-  "titleEn": "CNS Small Molecule BBB Translation: Kp,uu,brain vs CSF Surrogate Trap & Human PET Receptor Occupancy Dose Selection",
-  "subtitleZh": "抗抑郁/神经精神小分子（CNS-502）腰穿 CSF 浓度高达血浆游离浓度的 85%，医学团队据此坚信 20 mg QD 已达 85% 脑受体占有率；但 DMPK 发现其为中等 P-gp/BCRP 外排底物（真实脑组织 Kp,uu 仅 0.25）——不做人体 PET 成像直接冲 II 期会掉进怎样的百亿级陷阱？",
+  "titleZh": "中枢药物剂量选择：脑脊液浓度、Kp,uu,brain 与 PET 受体占有率",
+  "titleEn": "CNS dose selection using CSF, unbound brain partitioning and PET receptor occupancy",
+  "subtitleZh": "当 CSF 和脑实质暴露不一致时，如何结合游离浓度与 PET 占有率缩小候选剂量范围？",
   "difficulty": "Advanced",
   "estimatedMinutes": 22,
   "phases": [
@@ -64,7 +64,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对 250 万美元/4 个月 PET 成像投入 vs 4,500 万美元 II 期假阴性风险，以及腰穿 CSF 严重高估脑实质暴露的经典 P-gp 陷阱，临床药理应如何拍板？",
+    "promptZh": "当 CSF 浓度与脑实质暴露可能不同，怎样评估 PET 能否改善 II 期剂量选择？",
     "stakeholders": [
       {
         "group": "Preclinical / DMPK / Tox",
@@ -94,12 +94,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：在与 II 期伦理及中心筹备完全并行的 14 周窗口内，开展 12–16 例自适应 D-最优（峰/谷扫描）人体脑 PET 受体占有率研究，直接标定人类血浆游离 EC50,RO 后精准锁定覆盖 60%–85% 稳态 RO 靶窗的 II 期剂量",
-        "summaryZh": "以 250 万美元并行化精简人体 PET 成像测定人体受体占有率并结合游离血浆浓度估计表观 EC50 与滞后，摆脱 CSF 替代误差与猴/人外排种属差异，近乎零延误护航 4,500 万美元 II 期 PoC。",
+        "label": "方案 A：结合峰谷 PET 占有率和血浆游离浓度，评估 60%–85% 假设靶窗的剂量覆盖",
+        "summaryZh": "用候选 PET 子研究检验占有率与血浆浓度关系，检查测量误差、滞后和个体差异。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完美契合 FDA MIDD / ICH M15 靶点参与（Target Engagement）定量转化金标准，并同步为 ICH M12 下 P-gp 抑制剂 DDI 对脑内暴露影响评估奠定坚实基线。",
-        "scientificCritiqueZh": "PET 可在人体估计脑内占有率及其与血浆游离浓度的关系。CSF 与脑间质暴露可能不同。需核查配体选择性、平衡假设和滞后，才能讨论跨物种外推。",
-        "crossFunctionalImpactZh": "以 250 万美元并行投入为 4,500 万美元 II 期及整个 CNS 管线买下最高确定性科学保险。"
+        "regulatoryRiskZh": "占有率目标和扫描时点需有独立依据，说明哪些决策会受结果影响。",
+        "scientificCritiqueZh": "观测的占有率还取决于结合、游离浓度和测量误差。需要评估峰谷覆盖与滞后。",
+        "crossFunctionalImpactZh": "比较新增扫描的费用、招募时间和可能减少的选量风险。"
       },
       {
         "id": "OPT_B",
@@ -249,7 +249,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理团队凭借清晰的 BBB/BCSFB 解剖外排机制与 4,500 万美元 II 期假阴性 ROI 测算，成功推动在 II 期中心筹备期并行完成 14 例自适应人体脑 PET RO 研究，精准测出人类体内表观 EC50 并将 II 期剂量锁定在 60%–85% 稳态 RO 靶窗，同时前瞻性评估了强效 P-gp 抑制剂 DDI 对脑内暴露上冲的安全边界。",
+    "executiveSummaryZh": "CSF、脑实质游离药物与 PET 受体占有率反映不同过程。PET 能支持靶点结合评估，不能直接测得 Kp,uu 或证实该靶窗有临床获益。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 并行执行 D-最优 12–16 例自适应人体脑 PET RO 研究",
@@ -267,7 +267,7 @@
         "deliverable": "BBB Efflux Transporter DDI & CNS Safety Margin Assessment"
       }
     ],
-    "fdaNegotiationDynamicsZh": "在 FDA 神经与精神药物审评实践中，大量历代 CNS 小分子折戟 II 期并非靶点无效，而是因为误信脑脊液 CSF 浓度或缺乏人体 PET 靶点占有率验证导致剂量偏低（<50% RO）或偏高引发耐受性崩盘。FDA 临床药理与 MIDD 团队高度认可“人体 PET RO 桥接 + PopPK/RO 模拟定标 II/III 期剂量”的科学路径，且在 ICH M12（2024）下特别关注血脑屏障外排底物在合用转运体抑制剂时的中枢特异性暴露放大风险。",
+    "fdaNegotiationDynamicsZh": "先论证示踪剂适用性和测量重现性，再比较加入 PET 前后的决策不确定性和实际进度。",
     "relatedPrecedentIds": [
       "P07-LECANEMAB",
       "P35-TOFERSEN-QALSODY-ASO"
@@ -306,7 +306,7 @@
     "workplaceTemplate": {
       "title": "Executive Portfolio Gate Memo — Human Brain PET RO Study Justification Over CSF Surrogate",
       "templateType": "Internal Development Governance Memo",
-      "contentEn": "Decision Request: Approve a 14-subject adaptive Human Brain PET Receptor Occupancy study ($2.5M, ~14 weeks, executed in parallel with Phase 2 startup) prior to locking Phase 2 PoC doses for CNS-502.\n\nScientific Rationale:\n1. CSF Surrogate Trap: CNS-502 is a moderate P-gp substrate (ER = 4.2). Because P-gp efflux polarities oppose each other at the BBB vs choroid plexus, NHP CSF/Cu,plasma (0.80) overestimated true brain parenchyma Kp,uu,brain (0.25) by >3-fold.\n2. Phase 2 Underdosing / Overdosing Risk: Relying on human CSF (predicting 86% RO at 20 mg QD) risks <45% true trough brain RO and a false-negative $45M Phase 2 PoC; conversely, blind 4× upward escalation risks >90% peak RO sedation/EPS.\n3. Deliverable: Direct estimation of human apparent EC50,plasma,u and hysteresis dynamics to lock Phase 2 doses squarely within the 60%–85% brain RO therapeutic window.",
+      "contentEn": "Decision question — Is the information from PET worth the study burden? We will estimate occupancy versus unbound plasma concentration, examine hysteresis and compare predicted peak and trough occupancy. The 60% to 85% window is a working assumption. We will show how alternative windows change the choice of dose.",
       "usageNotesZh": "适用于 CNS 小分子在 Phase 1 转 Phase 2 决策会上向管线委员会争取人体脑 PET 成像预算的标准立项备忘录。"
     }
   },

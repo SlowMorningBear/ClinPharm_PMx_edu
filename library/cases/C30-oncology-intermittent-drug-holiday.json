@@ -124,7 +124,7 @@
         "label": "方案 D：在两项试验中均采用更宽容的 14 天给药 / 14 天停药（14/14）方案配合 800 mg 高剂量，以加倍停药恢复时间并维持总周期剂量强度不变",
         "summaryZh": "保持每 28 天周期总药量与 600 mg 21/7 相近（约 11.2 g vs 12.6 g），通过将停药窗拉长至整整两周彻底消除骨髓累积毒性，同时以 800 mg 强化给药期抑瘤深度。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "800 mg 单日高剂量在给药第 14 天稳态峰浓度飙升 33% 以上，直接将浓度驱动的 ΔΔQTcF 推向 >28–30 ms 极高危尖端扭转型室速（TdP）红线，必然触发 ICH E14/S7B 心脏安全否决！",
+        "regulatoryRiskZh": "提高单日剂量可能增加峰浓度和 QTc 延长。应核查浓度范围、模型不确定性、基线风险和个体异常值。平均 ΔΔQTcF 的预测值不能直接换算成尖端扭转型室速发生率。",
         "scientificCritiqueZh": "违背两个底层药理机制：（1）C-QTc 延长是瞬时峰浓度（Cmax）驱动的急性离子通道阻断，延长后两周停药根本救不了前两周 800 mg 稳态峰期猝死风险；（2）长达 14 天的无药空白期给残留肿瘤细胞留出过多脱离 G1 阻滞进入 S 期增殖的逃逸窗口。",
         "crossFunctionalImpactZh": "心脏安全事件随时可能触发临床暂停，且 14 天空窗增加肿瘤耐药逃逸风险。"
       }
@@ -262,7 +262,7 @@
         "deliverable": "Protocol Cardiac Safety Monitoring Plan & Draft USPI Section 2/5"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照两大真实里程碑先例 「Kisqali (ribociclib, NDA 209092: 晚期 600 mg 21/7 → 2024 NATALEE 早期辅助 400 mg 21/7)」 与 「Sutent (sunitinib, NDA 021938: 4/2 间歇 vs 37.5 mg 连续)」：FDA OCE 与心脏安全审评团队高度支持基于机制性骨髓（Friberg）与 C-QTc 模型的“给药节拍工程”，尤其在早期辅助治愈场景中，主动前瞻下调起始剂量（如 600 → 400 mg 21/7）换取极低 QTcF >500 ms（~0.3%）与 3 年高依从性，正是 FDA Project Optimus 最乐见的典范范式！",
+    "fdaNegotiationDynamicsZh": "Ribociclib（Kisqali，NDA 209092）在晚期和早期辅助治疗中采用不同起始剂量。NATALEE 评价了 400 mg、服 21 天停 7 天的辅助方案联合内分泌治疗，相对照组为单用内分泌治疗。该试验不能回答 400 与 600 mg 起始剂量是否等效。对新产品需分别评价疾病阶段、疗程、长期耐受性和临床获益。",
     "relatedPrecedentIds": [
       "P26-RIBOCICLIB-SUNITINIB-INT"
     ],
@@ -278,14 +278,14 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用三联模型打消医生对早期辅助 400 mg“会不会剂量不够”的担忧，坚定支持 400 mg 21/7",
-        "whatToSayEn": "In a 3-year curative adjuvant trial, toxicity-driven discontinuation destroys iDFS far faster than a modest dose step-down. At 400 mg (21-on/7-off), steady-state free exposure remains >3× cellular G1-arrest IC50 while cutting QTcF >500 ms events below 0.4% and dramatically reducing recurrent neutropenia—directly mirroring Kisqali's landmark NATALEE 400 mg FDA approval!",
+        "whatToSayEn": "In a three-year adjuvant setting, we should evaluate whether 400 mg on a 21/7 schedule reduces discontinuations while preserving activity. Compare exposure, QTc, neutrophil recovery and recurrence outcomes. NATALEE did not randomize patients between 400 and 600 mg.",
         "whyItWorksZh": "以 NATALEE 真实成功获批案例加细胞阻滞靶倍数双保险，让临床高管安心拥抱早期辅助降量优化。",
         "pitfallToAvoidZh": "务必在方案中写明为何要在第 1 周期第 14 天（而非第 1 天）查 ECG——因为 42 小时半衰期需 7–10 天才达 3 倍稳态蓄积峰值，第 1 天查根本测不出真实 QTc 峰风险！"
       },
       {
         "group": "Biostatistics",
         "objectiveZh": "避免在数千例早期辅助 III 期里被迫多开一个冗余剂量臂，用模型与晚期桥接单刀直入",
-        "whatToSayEn": "We don't need an extra 2,000-patient adjuvant arm comparing 600 vs 400 mg. Our metastatic Phase 2 dose-reduction exposure-response data combined with Friberg myelosuppression and C-QTc modeling gives FDA OCE a rock-solid quantitative bridge supporting 400 mg 21/7 directly for the adjuvant Phase 3—saving years and $150M+.",
+        "whatToSayEn": "We can use metastatic dose histories and neutrophil and QTc models to select candidate adjuvant doses. We should identify which efficacy and long-term safety uncertainties still need prospective testing before settling on the Phase 3 design.",
         "whyItWorksZh": "为早期辅助试验直接省下海量样本量与时间，赢得统计和财务团队最高赞誉。",
         "pitfallToAvoidZh": "别忘了在转移性 Phase 2 中做好基线协变量校正，防止因毒性减量至 400 mg 的患者由于“先存活够久才减量”造成不朽时间偏倚（Immortal Time Bias）误导 400 vs 600 mg E-R 分析！"
       },
@@ -548,7 +548,7 @@
         "decisionQuestionZh": "在校正不朽时间偏倚并结合术前短窗 Ki-67 抑制 PD 等效性后，400 mg 21/7 相对 600 mg 21/7 在早期辅助 36 个月治疗中能否实现同等防复发效力与压倒性心脏/骨髓耐受优势？",
         "clinicalBurdenReducedZh": "免除在早期辅助人群耗费 5 年开展 1,800 例 400 vs 600 mg 双剂量 iDFS 对比试验，直接以 400 mg 21/7 冲刺全球辅助 III 期（对标 NATALEE）。",
         "dataInputsAndAssumptionsZh": "输入转移瘤 III 期纵向减量/时间依赖暴露 PFS 数据、术前窗 400 vs 600 mg 配对 Ki-67 活检及 C-QTcF / 中性粒细胞减少发生率。",
-        "ichM15CredibilityRiskZh": "极高监管与商业影响力；FDA 审评员必然严格审查转移瘤减量亚组的不朽时间偏倚校正方法，必须有前瞻随机术前窗 Ki-67 PD 数据作为独立无偏锚点。",
+        "ichM15CredibilityRiskZh": "转移瘤减量组可能受到在治时间和病情选择偏倚。核查时间起点、实际给药史和时变混杂后，仍需评价这些结果对辅助治疗人群的可迁移性。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
@@ -566,7 +566,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "You propose advancing 400 mg QD (21/7 for 36 months) in early adjuvant disease based largely on dose-reduced patients in the metastatic 600 mg trial. Address immortal-time bias in your E-R analysis and justify why a randomized 400 vs 600 mg adjuvant dose-optimization arm is not needed.",
         "reviewerConcernZh": "FDA OCE 与定量药理审评团队高度警惕单纯借转移瘤“减量后仍有效”回顾数据外推早期辅助降量（因存活越久越容易发生减量导致不朽时间偏倚），担心 400 mg 在治愈性人群中疗效打折。",
-        "rebuttalStrategyZh": "呈报三重无偏证据闭环：（1）采用时间依赖剂量强度 Cox 模型与边缘结构模型彻底消除不朽时间偏倚，证实 400 mg 暴露已处 PFS 平台；（2）呈交前瞻性随机术前短窗（21 天，N=60）400 vs 600 mg 配对肿瘤活检数据，证明核心细胞周期 PD 终点 Ki-67 降幅与完全细胞周期停滞率（CCCA）高度一致；（3）援引 Kisqali NATALEE（400 mg 21/7 × 3 年，QTcF >500 ms 压至 ~0.3%）成功先例，量化证明 400 mg 在 36 个月无症状人群中极大压低心脏与骨髓弃治率，净 ITT 获益显著占优。",
+        "rebuttalStrategyZh": "将实际剂量作为时变协变量，必要时用边缘结构模型处理受既往治疗影响的混杂因素，检查权重稳定性和未测量混杂。拟在术前 21 天随机比较 400 与 600 mg（N=60），分别报告 Ki-67 变化和 CCCA 比例及区间。短期 PD 相近不能证明长期疗效等效，仍需前瞻评价复发和停药。",
         "fallbackPlanZh": "若 FDA 要求进一步确保高危淋巴结阳性亚群不欠暴露，在早期辅助 III 期前 100 例中嵌入动态 ctDNA 清除率监测与早期耐受性/依从性 DMC 核查。"
       },
       {

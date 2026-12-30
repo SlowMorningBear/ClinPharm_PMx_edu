@@ -47,7 +47,7 @@ describe('PMx models 25–32 · reference calculations and boundary decisions', 
       drugEffectPct: 25, delayedStartSwitchMonth: 12, baselineAnnualEventRate: 16 });
     expect(out.month12Delta).toBe(0.25);
     expect(out.month24DelayedStartDelta).toBe(0.25);
-    expect(out.trueDiseaseModificationProven).toBe(true);
+    expect(out.meetsExerciseCutoff).toBe(true);
     expect(out.activeAnnualEventRate).toBe(10.2);
   });
 

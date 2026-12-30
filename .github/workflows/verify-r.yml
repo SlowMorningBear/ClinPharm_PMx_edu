@@ -1,0 +1,71 @@
+name: Verify R courses and population fits
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-r.yml'
+      - 'library/cases/**'
+      - 'library/courseArtifacts.ts'
+      - 'library/artifactDelivery.ts'
+      - 'public/nonmem/**'
+      - 'scripts/check_course_*'
+      - 'scripts/nonmem/**'
+      - 'scripts/requirements-c52.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pmx-r-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.0'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::dplyr
+            any::MASS
+            any::survival
+            any::lme4
+            any::nlme
+            any::mrgsolve
+            any::rxode2
+            any::nlmixr2est
+          cache-version: 1
+      - name: Record package versions and prepare the course runner
+        run: |
+          Rscript -e 'print(sapply(c("nlme", "mrgsolve", "rxode2", "nlmixr2est"), function(p) as.character(packageVersion(p))))'
+          npm ci
+          python -m pip install --only-binary=:all: -r scripts/requirements-c52.txt
+      - name: Run the R and mrgsolve lessons, compartment cross-checks and nlme comparison
+        run: npm run verify:r
+      - name: Refit C58 with nlmixr2est and independently score all three estimates
+        run: |
+          out=$(mktemp -d)
+          cp public/nonmem/C58_synthetic.csv "$out/synthetic_C58.csv"
+          script="$PWD/scripts/nonmem/check_nlmixr2.R"
+          (cd "$out" && Rscript --vanilla "$script" ci-foce && Rscript --vanilla "$script" ci-smooth)
+          python -B -m scripts.nonmem.saem_stability live --out "$out"

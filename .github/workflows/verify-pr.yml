@@ -37,6 +37,8 @@ jobs:
       # Reuse the runner's Chrome, as in the smoke test. Each suite serves only dist on loopback.
       - name: Check the learning journey and responsive layouts in light and dark themes
         run: python scripts/check_visual.py dist --out artifacts/layouts
+      - name: Check simulator layouts and clipped chart labels
+        run: python scripts/check_visual.py dist --simulators --out artifacts/simulators
       - name: Check the 21 NONMEM cards, controls and paired CSV downloads
         run: python scripts/check_nonmem_downloads.py dist --out artifacts/nonmem
       - name: Check all sandbox controls and keyboard navigation

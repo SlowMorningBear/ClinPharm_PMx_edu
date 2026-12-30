@@ -121,7 +121,7 @@
         "label": "方案 B：按管理层初衷立即在无靶点结合的食蟹猴中开展 4 周 100 mg/kg GLP 毒理研究，直接将食蟹猴 100 mg/kg NOAEL 除以 10 倍安全系数得出 10 mg/kg（700 mg）作为 FIH 起始剂量递交 IND",
         "summaryZh": "在非药理相关种属硬做毒理凑数并拿「假高 NOAEL」直接推导超高人体起始剂量。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "公然违背 ICH S6(R1) 核心条文！无靶点结合的食蟹猴 100 mg/kg 无法检出任何靶点介导毒性，且 700 mg 起始剂量已高达人源体外 IC90 的 200 倍以上，FDA 必予立即 Clinical Hold！",
+        "regulatoryRiskZh": "食蟹猴缺乏靶点结合时，100 mg/kg 下未见毒性无法排除人类靶点介导风险。评价 700 mg 方案应先换算成人体活性浓度，再与体外效应区间比较。",
         "scientificCritiqueZh": "将「无药理活性导致的无毒性」错误解读为「人类安全窗极大」，彻底丧失临床前安全预警价值并严重浪费珍贵非人灵长类动物资源。",
         "crossFunctionalImpactZh": "白烧 $1.2M 与 6 个月时间做一份 FDA 完全拒收的无效毒理报告，IND 遭遇迎头痛击。"
       },
@@ -130,7 +130,7 @@
         "label": "方案 C：不等待 hKI 小鼠繁育，仅用鼠源替代抗体 mXCR-890 在野生型小鼠中开展 4 周 GLP 毒理测得 NOAEL = 50 mg/kg，直接按小鼠 BSA 换算除数（12.3）和 10 倍安全系数算出 0.4 mg/kg（28 mg）作为 XCR-890 人体起始剂量",
         "summaryZh": "跳过候选分子自身体内毒理，且违规拿鼠源替代抗体的 NOAEL 做定量数学换算来定人起始剂量。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "ICH S6(R1) 明确规定：替代抗体与临床候选分子并非同一实体（亲和力、Fc 效应、脱靶谱与杂质谱全不同），严禁用于定量安全系数外推 MRSD，FDA 必发重大缺陷质疑！",
+        "regulatoryRiskZh": "替代抗体能帮助识别通路相关风险，但亲和力、Fc 功能和脱靶谱可能不同。若没有定量可比性依据，不能把替代抗体的 NOAEL 直接换算成临床候选物的 MRSD。",
         "scientificCritiqueZh": "28 mg 对应首剂人 Cmax ≈ 9.3 μg/mL（约 62 nM），早已超过人源体外 IC90（6.5 nM）近 10 倍，远超 MABEL 与最小药理活性起点。",
         "crossFunctionalImpactZh": "虽看似抢快了 10 周，却因违反 ICH S6(R1) 基本定标原则在 Pre-IND 或 IND 审查中被勒令返工补做 hKI 毒理或重设 MABEL。"
       },
@@ -321,7 +321,7 @@
       {
         "group": "Bioanalytical",
         "objectiveZh": "提前堵死 hKI 小鼠 4 周毒理中鼠抗人 ADA 清除药物制造「假阴性 NOAEL」的暗坑",
-        "whatToSayEn": "Human IgG1 in hKI mice almost always triggers anti-human ADA by Day 14. Let's co-design a high-dose loading TK schedule with validated free XCR-890 and mouse-anti-human ADA assays so we can prove sustained exposure across all 28 days and satisfy FDA's exposure verification check.",
+        "whatToSayEn": "Human IgG1 may elicit ADA in knock-in mice. Collect paired TK and ADA samples throughout the 28-day study and verify assay drug tolerance. If exposure falls, identify the period with interpretable target coverage.",
         "whyItWorksZh": "把生物分析团队拉入 hKI 毒理前期设计，避免 4 周实验跑完才发现第 15 天起小鼠血里根本没药的惨剧。",
         "pitfallToAvoidZh": "不要等到毒理报告写完才临时补测 TK 或忽略 ADA 阳性动物暴露归零的剔除评估。"
       },
@@ -370,7 +370,7 @@
               "id": "OPT_A",
               "label": "把低、中、高三组数据混在一起按名义给药剂量汇报 15 mg/kg 与 100 mg/kg 均为无毒 NOAEL，不单列 ADA 失暴露剔除分析",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "用无药物暴露的动物证明药物安全是 ICH S6(R1) 明令禁止的严重审评缺陷，必然遭到 FDA 药理毒理审评员猛烈驳回。"
+              "rationaleZh": "缺乏暴露时未见毒性无法说明持续给药安全。应结合 TK 和 ADA 确认哪些动物在哪段时间具有可解释的暴露。"
             },
             {
               "id": "OPT_B",
@@ -466,7 +466,7 @@
               "id": "OPT_A",
               "label": "继续强行用人源 XCR-890 在 hKI 小鼠打满 6 个月，哪怕后 5 个月全部因 ADA 零暴露也如实提交",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "后 5 个月零暴露的 6 个月毒理研究毫无监管效力，FDA 会直接拒绝批准 >4 周的长期临床给药。"
+              "rationaleZh": "若后 5 个月药物暴露不可测，6 个月研究不能单独支持长期靶点覆盖下的安全性。仍可分析早期暴露期与停药后的变化，并讨论其他相关模型。"
             },
             {
               "id": "OPT_B",

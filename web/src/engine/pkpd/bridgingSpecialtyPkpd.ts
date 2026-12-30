@@ -332,6 +332,9 @@ export interface TgiOsResult {
 }
 
 export function simulateTgiOsJoint(input: TgiOsInput): TgiOsResult {
+  if (!Number.isFinite(input.baselineTumor_mm) || input.baselineTumor_mm <= 0) {
+    throw new RangeError("Tumor change requires a positive finite baseline");
+  }
   const evalSize = (t: number, kg: number, kd: number, lam: number) =>
     input.baselineTumor_mm * Math.exp(kg * t - kd * (lam === 0 ? t : -Math.expm1(-lam * t) / lam));
 

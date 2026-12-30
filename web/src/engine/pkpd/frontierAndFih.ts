@@ -1,3 +1,5 @@
+import { roundAtCutoff } from './displayPrecision';
+
 // ============================================================================
 // 33. Phase 2 MCP-Mod Dose-Finding (Bretz et al. 2005; FDA Fit-for-Purpose 2016)
 // ============================================================================
@@ -119,13 +121,13 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
   const doseCurve = gridDoses.map((d) => ({
     dose_mg: d,
     trueResponse: Number(evalTrue(d).toFixed(2)),
-    modelAvgPred: Number(evalModAvg(d).toFixed(2)),
+    modelAvgPred: roundAtCutoff(evalModAvg(d), 2, input.targetDelta),
     targetLine: Number(input.targetDelta.toFixed(1)),
   }));
 
   const candidateStats = rawStats.map((r) => ({
     name: r.name,
-    tStat: Number(r.tStat.toFixed(2)),
+    tStat: roundAtCutoff(r.tStat, 2, contrastReference),
     weightPct: Number(((weightMap.get(r.name) ?? 0) * 100).toFixed(1)),
     reachesReference: r.tStat >= contrastReference,
   }));
@@ -137,9 +139,9 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
       : `最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`;
 
   return {
-    maxMcpTStat: Number(maxMcpTStat.toFixed(2)),
+    maxMcpTStat: roundAtCutoff(maxMcpTStat, 2, contrastReference),
     contrastReference,
-    maxPairwiseTStat: Number(maxPairwiseTStat.toFixed(2)),
+    maxPairwiseTStat: roundAtCutoff(maxPairwiseTStat, 2, pairwiseReference),
     pairwiseReference,
     reachesReference,
     winningCandidate: bestCand.name,
@@ -237,7 +239,8 @@ export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): Neonatal
     naiveOverpredictionFold: Number(naiveOverpredictionFold.toFixed(2)),
     predictedAuc24_mgHrL: Number(predictedAuc24.toFixed(1)),
     adultTargetAuc24_mgHrL: Number(adultTargetAuc24.toFixed(1)),
-    exposureRatioVsAdult: Number(exposureRatioVsAdult.toFixed(2)),
+    exposureRatioVsAdult: exposureRatioVsAdult > 1.25
+      ? -roundAtCutoff(-exposureRatioVsAdult, 2, -1.25) : roundAtCutoff(exposureRatioVsAdult, 2, 0.8),
     withinTeachingWindow,
     recommendedDose_mgKg: Number(recommendedDose_mgKg.toFixed(1)),
     maturationCurve,
@@ -316,18 +319,18 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
     series.push({
       month: m,
       effTiter: Number(effTiter.toFixed(3)),
-      veSympPct: Number(veSymp.toFixed(1)),
+      veSympPct: roundAtCutoff(veSymp, 1, 50),
       veSeverePct: Number(veSev.toFixed(1)),
     });
   }
 
-  const boosterVerdictZh = '第 12 月模型输出为防症状 ' + veSympMonth12Pct.toFixed(1) +
+  const boosterVerdictZh = '第 12 月模型输出为防症状 ' + roundAtCutoff(veSympMonth12Pct, 1, 50) +
     '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
     '%。衰减和保护曲线均为假设，无法据此确定接种时间或豁免临床终点试验。';
 
   return {
-    veSympMonth6Pct: Number(veSympMonth6Pct.toFixed(1)),
-    veSympMonth12Pct: Number(veSympMonth12Pct.toFixed(1)),
+    veSympMonth6Pct: roundAtCutoff(veSympMonth6Pct, 1, 50),
+    veSympMonth12Pct: roundAtCutoff(veSympMonth12Pct, 1, 50),
     veSevereMonth12Pct: Number(veSevereMonth12Pct.toFixed(1)),
     monthsAbove50PctSymp,
     boosterVerdictZh,
@@ -723,7 +726,7 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
       cohort: `C${idx + 1}`,
       dose_mg: dose,
       sdAuc: Number(sdAuc.toFixed(1)),
-      madAucSs: Number(madAucSs.toFixed(1)),
+      madAucSs: breachesCap ? -roundAtCutoff(-madAucSs, 1, -input.noaelAucCap_ugHrMl) : Number(madAucSs.toFixed(1)),
       capLine: input.noaelAucCap_ugHrMl,
       breachesCap,
     };

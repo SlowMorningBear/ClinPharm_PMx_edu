@@ -64,7 +64,8 @@ it('renders every published case and checks each initial slider against the actu
   console.info(`Rendered ${files.length} cases, ${types.size} types, ${count} visible sliders`);
   expect(files.length).toBeGreaterThanOrEqual(118);
   expect(types.size).toBeGreaterThanOrEqual(40);
-  expect(count).toBeGreaterThanOrEqual(498);
+  // The C58 and C59 lesson views omit one unrelated slider each.
+  expect(count).toBe(496);
   expect(failures).toEqual([]);
 }, 30000);
 
@@ -153,4 +154,28 @@ it('keeps conditional days and dosing intervals consistent with the visible cont
   }
   const pbpk = acts.find(a => a.simulatorType === 'pbpk_tdi_autoinduction')!;
   expect(parseAct(pbpk, { ...pbpk.simulatorPreset!.params, ki: 1.5 }).success).toBe(true);
+});
+
+it('shows just the two relevant controls in each lesson and keeps both outputs in the lab', async () => {
+  const lesson = (id: string) => {
+    const name = readdirSync('library/cases').find(f => f.startsWith(id + '-'));
+    return CaseModuleSchema.parse(JSON.parse(readFileSync('library/cases/' + name, 'utf8')));
+  };
+  const progression = lesson('C58');
+  const slope = await renderLesson(progression);
+  const events = await renderLesson(lesson('C59'));
+  const lab = await renderLesson({ ...progression, id: '' });
+  for (const [html, fields] of [
+    [slope, ['slope', 'effect']],
+    [events, ['effect', 'baseRate']],
+    [lab, ['slope', 'effect', 'baseRate']],
+  ] as const) {
+    expect([...html.matchAll(/type="range"[^>]*data-parameter="([^"]+)"/g)].map(m => m[1])).toEqual(fields);
+  }
+  expect(slope).toContain('0.48 分');
+  expect(slope).not.toMatch(/RTTE|baseRate=/);
+  expect(events).toContain('3.12/yr (0.13)');
+  expect(events).not.toMatch(/残余差值|进展斜率|slope=|mech=/);
+  expect(lab).toContain('残余差值');
+  expect(lab).toContain('6.78/yr (0.565)');
 });

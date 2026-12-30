@@ -42,7 +42,7 @@
     "timestamp": "Wed 2:15 PM EST • FIH SAD Cohort 2 SRC Prep",
     "urgencyTag": "NCA Method Audit",
     "bodyEn": "Hi ClinPharm,\n\nWe need to lock the SAD Cohort 1 (10 mg) and Cohort 2 (20 mg) NCA tables tonight ahead of tomorrow's Safety Review Committee (SRC) meeting to approve escalating to 40 mg and finalizing the MAD QD dosing interval.\n\nOur CRO ran default software settings (Linear Trapezoidal Rule, automated 3-point lambda_z starting from 6 hr) on the 0–48 hr sampling schedule:\n- Reported t1/2 = 19.2 hr (Wait: our preclinical allometry predicted ~34–38 hr!)\n- Reported AUC_0-48 = 1,420 ng*hr/mL, AUC_0-inf = 2,150 ng*hr/mL -> %AUC_extrap = 34.0%!\n- Individual subject plots on semi-log scale show concentration is still curving downward between 6 hr and 12 hr (distribution phase), and the 48 hr concentration is still 38% of Cmax (well above LLOQ = 0.5 ng/mL).\n- Clinical Operations asks: 'Can we just accept these NCA numbers for SRC and keep the 48 hr clinic stay for Cohort 3–6 so we don't pay for outpatient Day 4–7 blood draws?'\n\nPlease advise immediately before we distribute the SRC deck!",
-    "walkthroughZh": "心血管代谢小分子 NCA-105 完成了 FIH SAD 前两个队列（10 mg 与 20 mg），明早就要开安全审评会（SRC）决定是否爬坡至 40 mg 并敲定 MAD 给药间隔。但 CRO 交来的默认 NCA 报告暗藏三重经典新人地雷：① 采样在 48 小时就匆忙截止，此时血药浓度仍高达峰浓的 38%，导致外推面积占比 %AUC_extrap 飙至 34%（超过本案 20% 复核线）；② 软件默认用了「纯线性梯形法」，在指数衰减且间隔拉宽的 12–48 h 区间把凹曲线连成直线，人为高估 AUC_0-48 约 10%–12%；③ 自动选点算法把仍处于分布相的 6 h 与 12 h 混进了终末 λz 回归，硬生生把真实 ~36 h 的终末半衰期错算成 19.2 h！如果直接放行这份报告，MAD 稳态蓄积比将被严重低估！",
+    "walkthroughZh": "首两个 SAD 队列拟由 10、20 mg 递增至 40 mg。报告的 48 h 浓度为峰值的 38%，外推面积占比为 34%，两者分母不同。下降段若呈指数衰减，浓度对时间为凸函数，线性梯形法会高估该段面积，偏差需按实际采样点计算。若 6 h 和 12 h 仍在分布相，纳入终末回归可能缩短表观半衰期。应比较 19.2 h 与 36 h 两种假设对蓄积预测的影响。",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -79,7 +79,7 @@
         "quoteEn": "Extending outpatient PK visits to Day 5 and Day 7 means re-consenting subjects and paying $1,200 extra per volunteer. Why can't we just use AUC_0-inf from the 48-hour samples?",
         "subtextZh": "运营经理希望尽量压缩受试者随访天数与单人成本，尚未意识到 48 小时截断会导致整套 AUC_0-inf 与 CL/F 失去审评可信度。",
         "validConcernZh": "控制早期 FIH 临床住院成本与门诊回访依从性确实是运营团队的核心考核指标。",
-        "blindSpotZh": "忽视了仅需增加 3 次 10 分钟的门诊抽血（72 h、120 h、168 h，无需延长住院），就能把 %AUC_extrap 从 34% 压到 <10%，避免整个 Phase 1 PK 数据在 NDA 时被 FDA 判无效。"
+        "blindSpotZh": "可评估以门诊采样补足终末段的可行性。延长采样窗能否降低外推比例，还取决于定量下限、依从性和真实终末半衰期。"
       },
       {
         "group": "Biostatistics",
@@ -278,7 +278,7 @@
       },
       {
         "stepTitle": "第三步：在 Cohort 3–6 实施 168 小时门诊尾血补采并建立初步 PopPK 模型",
-        "detailZh": "通过快速方案行政修订（或预设弹性采血条款）在 Cohort 3–6 增加 72、120、168 h 门诊采血，在不增加住院天数的情况下把 %AUC_extrap 压降至 <10%，并利用混合效应 PopPK 回收 Cohort 1–2 截断数据进行全队列联合分析。",
+        "detailZh": "按方案和适用审批程序考虑在后续队列增加 72、120、168 h 门诊采样。按个体核查终末段拟合，另用 PopPK 联合分析早期队列的实测浓度，并说明共享清除率假设。",
         "deliverable": "Amended Cohort 3–6 Sampling Schedule & Interim FIH PK Report"
       }
     ],
@@ -298,7 +298,7 @@
       {
         "group": "Clinical Operations",
         "objectiveZh": "用极低成本的门诊抽血替代住院延期，化解运营团队对延长采血窗口的预算抵触",
-        "whatToSayEn": "We do not need to keep volunteers confined in the Phase 1 unit for 7 days. Subjects can still be discharged at 48 hours and return for three quick 10-minute outpatient blood draws at 72, 120, and 168 hours. Spending ~$30K now ensures our %AUC_extrap drops below 10% so we never have to repeat a $500K Phase 1 PK study before NDA filing.",
+        "whatToSayEn": "If safety permits discharge at 48 hours, consider outpatient sampling at 72, 120 and 168 hours. With a 36-hour terminal half-life, the additional 120 hours would reduce the remaining terminal area by about 90% under monoexponential decay. Check quantifiability and recalculate the extrapolated fraction for each participant.",
         "whyItWorksZh": "把「延长住院」的误解拆解为「48 h 照常出院 + 3 次短时门诊抽血」，并用 3 万美元对比 50 万美元返工成本，运营经理立刻全力配合。",
         "pitfallToAvoidZh": "切忌在未测算采样窗口成本前笼统要求「把受试者多留院 5 天」，这会引发不必要的预算冲突。"
       },
@@ -551,7 +551,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In your FIH SAD Cohorts 1 and 2, mean %AUC_extrap exceeded 30%. Clarify why these cohorts were retained in the clinical summary and demonstrate that your reported CL/F and terminal half-life are not biased by the 48-hour truncation.",
         "reviewerConcernZh": "FDA 审评员高度警觉 %AUC_extrap > 20% 污染全研究 CL/F 与 t1/2 汇总均值，并审查是否透明排除不可靠外推值。",
-        "rebuttalStrategyZh": "清晰呈递双轨合规证据：① 在 NCA 总结表中已严格按 PK-SAP 将 Cohort 1–2 的 AUC_0-inf、CL/F 与 t1/2 标注为 NRE 并排除于汇总均值之外，仅报告无外推依赖的 Cmax 与 AUC_0-48；② 在 Cohort 3–6 中采样延至 168 h 后，所有受试者 %AUC_extrap 均 <10%，稳健确立 t1/2 = 36.2 h；③ 呈递全队列 PopPK 融合分析证明 10–160 mg 清除率完全一致。",
+        "rebuttalStrategyZh": "报告前两队列可解释的 Cmax 和 AUC₀–₄₈，标记终末相不可靠者及受影响参数。延长采样后按个体列出可定量点数、拟合范围和外推比例。用全队列模型比较清除率随剂量变化的假设，报告估计精度。",
         "fallbackPlanZh": "如审评员仍要求独立呈现不含 Cohort 1–2 的剂量比例性检验，即刻补交基于 Cohort 3–6 完整 0–168 h AUC_0-inf 的敏感性功率模型分析。"
       },
       {
@@ -560,7 +560,7 @@
         "questionEn": "Provide justification for changing the NCA integration algorithm from linear trapezoidal to linear-up/log-down between interim Cohort 2 review and final CSR lock, and quantify the impact on AUC.",
         "reviewerConcernZh": "EMA 严审试验进行中变更统计/NCA 方法的透明性，确保并非为了美化某组结果而临时改算法。",
         "rebuttalStrategyZh": "提交 PK-SAP 修订时间戳与盲态变更审计链：证明该修订发生在最终数据库锁库前且统一应用于全部 SAD/MAD 队列；同时呈递敏感性对照表，量化纯线性法在凸形消除段相对对数梯形法的 +10.8% 差异及 Linear-Up/Log-Down 对精度的客观改善。",
-        "fallbackPlanZh": "在 CSR 附录中同时提供纯线性法与 Linear-Up/Log-Down 法的并行汇总表，证明所有剂量比例性与安全边际结论完全稳健。"
+        "fallbackPlanZh": "在 CSR 中并列展示两种积分法的 AUC、剂量比例性估计及暴露边际。若结论改变，定位贡献最大的采样间隔，说明主分析选择依据。"
       },
       {
         "agency": "NMPA (China)",

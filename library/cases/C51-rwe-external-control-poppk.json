@@ -64,7 +64,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对超罕见病单臂试验外挂外部对照臂（ECA）被揪出的不朽时间偏倚、终点不对称与患者级核查权限缺口，跨部门应如何构建真正过审的 RWE + 临床药理组合拳？",
+    "promptZh": "外部对照的入组条件、随访起点和终点定义均不一致。如何重建可比较的分析？",
     "stakeholders": [
       {
         "group": "Biostatistics",
@@ -94,12 +94,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：重构可 BIMO 溯源的患者级 OS 外部对照（对齐 28 天时间零点并预锁 IPTW/E-value SAP），叠加经混杂校正的内部 PopPK–PD–OS 梯度",
-        "summaryZh": "打通患者级源数据与 BIMO 核查权限，对齐入组资格、时间起点和终点定义，以内部 PopPK/PD/E-R 关联补充外部对照分析，并量化残余混杂提交 FDA Pre-BLA。",
+        "label": "方案 A：明确目标试验和估计目标，对齐时间零点并检查重叠、结局获取和未测混杂",
+        "summaryZh": "先核查患者级资料权限和基线可比性。比较加权前后协变量、有效样本量、删失及敏感性结果。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "全面满足 FDA 2023 年 2 月外部对照草案（21 CFR 314.126 数据可靠性与 SAP 预锁定）、Blincyto/Ibrance RWE 审评范式及 ICH M15 因果 E-R 增信原则。",
-        "scientificCritiqueZh": "同时解决 ECA 最大三大方法学死穴（不朽时间偏倚、测量不对称、BIMO 不可溯源），并用“内部暴露-PD-OS 梯度”抵消任何外部对照无法彻底根除的残留未测混杂质疑。",
-        "crossFunctionalImpactZh": "虽然需耗时数周重签患者级数据协议与对齐 SAP，但将 BLA 过审概率从高危拒收跃升至高把握获批。"
+        "regulatoryRiskZh": "若资料不可追溯或权重极端，应限制外推并考虑其他对照方案。",
+        "scientificCritiqueZh": "记录治疗起点前存活才能入组的规则，检查各臂进入风险集与删失的时刻。",
+        "crossFunctionalImpactZh": "医学和数据团队需对齐终点与随访，统计团队报告重叠和有效样本量。"
       },
       {
         "id": "OPT_B",
@@ -237,14 +237,14 @@
     ],
     "formulas": [
       {
-        "title": "目标试验模拟 IPTW 倾向加权风险比与 E-value 未测混杂稳健边界",
+        "title": "针对已治疗者的倾向评分权重和风险比尺度的 E-value",
         "latex": "w_i = \\begin{cases} 1 & \\text{if } Z_i = 1\\text{ (单臂试验)} \\\\ \\dfrac{\\hat{e}(X_i)}{1 - \\hat{e}(X_i)} & \\text{if } Z_i = 0\\text{ (时间零点对齐后 ECA)} \\end{cases}, \\quad E\\text{-value} = \\text{RR}^* + \\sqrt{\\text{RR}^*(\\text{RR}^* - 1)}",
         "variablesZh": [
           "\\hat{e}(X_i) = P(Z_i = 1 \\mid X_i)：基于对齐后基线协变量 X_i 估计的倾向评分（采用 ATT 权重将外部对照分布精准映射至单臂试验人群）",
           "w_i：逆概率治疗权重（IPTW-ATT），须检验加权后所有关键协变量标准化均值差 |\\text{SMD}| < 0.10",
           "E\\text{-value}：推翻观察到的高发结局（>15% 死亡率）生存风险比所需的未测混杂最小强度（按 VanderWeele & Ding 2017 常见结局转换 \\text{RR}^* \\approx (1 - 0.5^{\\sqrt{1/\\text{HR}}})/(1 - 0.5^{\\sqrt{\\text{HR}}})，当 HR = 0.30 时 \\text{RR}^* \\approx 2.27，E\\text{-value} \\approx 4.0，表明常规未测混杂极难推翻结论）"
         ],
-        "interpretationZh": "将严格的 28 天时间零点对齐、IPTW-ATT 协变量平衡（|SMD|<0.10）、常见结局严格校准的 E-value（≈4.0）与试验内部 PopPK–PD–OS 暴露梯度叠加，构成极难被推翻的双支柱注册证据。"
+        "interpretationZh": "该权重针对已治疗者的平均效应（ATT）。检查极端权重、有效样本量和加权后平衡。E-value 计算以 RR* ≥1 为前提，保护效应需换向，常见结局下 HR 换算只是近似。"
       }
     ],
     "codeSnippets": [
@@ -270,7 +270,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "先统一入组资格、时间零点、随访和结局定义，避免把等待治疗的时间错误计入暴露组。外部对照有未测混杂风险，E-value 等敏感性指标不能证明其消失。",
+    "executiveSummaryZh": "时间零点需同时对齐入组资格、治疗分配和随访起点。按第 28 天做里程碑分析会改变目标人群，不能据此恢复全部患者的效果。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 重签患者级源数据与 BIMO 审计协议并向 FDA 预锁 SAP",
@@ -278,8 +278,8 @@
         "deliverable": "BIMO-Ready Patient-Level ECA Data Governance & Pre-Specified SAP"
       },
       {
-        "stepTitle": "2. 执行时间零点对齐（消除 28 天不朽时间偏倚）+ IPTW + E-value 敏感性矩阵",
-        "detailZh": "主分析严格剔除外部队列前 28 天早期死亡并重设时间零点，展示加权后全部核心协变量 |SMD| < 0.10、校正后生存获益仍具大效应量且常见结局 E-value ≈ 4.0，同时开展阴性对照结局与留一中心敏感性验证。",
+        "stepTitle": "2. 对齐时间零点并评估残余偏倚",
+        "detailZh": "明确进入风险集的资格、治疗策略与随访起点。若在第 28 天设置里程碑，报告此前事件和被排除人数，另行定义估计目标。",
         "deliverable": "Aligned Target-Trial Emulation ECA Efficacy & Bias-Sensitivity Report"
       },
       {
@@ -288,7 +288,7 @@
         "deliverable": "Internal Single-Arm PopPK/PD/E-R Causal Reinforcement & Post-Marketing Registry Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照 Blincyto（BLA 125557，单臂 + 历史外部对照获加速批准再经 TOWER 确证）与 Ibrance（NDA 207103，利用 Flatiron EHR/IQVIA 理赔 RWE + PK/安全跨性别一致性成功拓展男性乳腺癌标签）两大先例，FDA 在 2023 年 2 月外部对照草案中传达了极清晰的审评底线：面对极罕见致死疾病，FDA 愿意接纳 ECA，但前提是（1）效应量大到足以压倒残留混杂；（2）彻底消除不朽时间与测量偏倚且 SAP 预锁定；（3）具备患者级 BIMO 核查权；（4）最好配有强有力的内部临床药理机制（PK–PD–临床结局）佐证形成双重互锁。",
+    "fdaNegotiationDynamicsZh": "倾向加权依赖可交换性、重叠和正确建模。E-value 可描述特定尺度的敏感性，不能诊断选择偏倚或证明不存在未测混杂。",
     "relatedPrecedentIds": [
       "P40-BLINCYTO-IBRANCE-RWE",
       "P35-TOFERSEN-QALSODY-ASO"
@@ -304,10 +304,10 @@
     "talkingPoints": [
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "在 Pre-BLA 主动透明纠偏 28 天不朽时间偏倚并亮出 BIMO 患者级数据权限",
-        "whatToSayEn": "Per FDA's February 2023 Externally Controlled Trials Draft Guidance, we upgraded to a BIMO-auditable patient-level registry, anchored our primary comparison on objective OS, eliminated the 28-day screening immortal time bias via landmark target-trial emulation, and pre-specified IPTW-ATT with E-value sensitivity analyses prior to outcome lock.",
-        "whyItWorksZh": "把可能被审评官抓包的三大隐患主动转化为极高监管素养的加分项。",
-        "pitfallToAvoidZh": "务必在签署协议前核查外部登记库关键基线协变量（如器官评分、既往治疗线数）的缺失比例，若缺失率 >30% 需预先在 SAP 中设定多重插补（MI）及缺失机制敏感性分析。"
+        "objectiveZh": "说明对照构建的关键假设",
+        "whatToSayEn": "We aligned eligibility, treatment assignment and follow-up. We will report early exclusions and explain whose survival the day-28 analysis estimates.",
+        "whyItWorksZh": "让两组进入风险集的过程可核查。",
+        "pitfallToAvoidZh": "客观终点也可能受缺失、删失或随访方式影响。"
       },
       {
         "group": "Biostatistics",
@@ -318,16 +318,16 @@
       },
       {
         "group": "Commercial / Medical Affairs",
-        "objectiveZh": "说服管理层接受数周延迟重签患者级 BIMO 协议，避免 60 天 Refuse-to-File 灾难",
-        "whatToSayEn": "Filing on summary-level EHR tables without FDA patient-level BIMO audit rights almost guarantees a Day 60 Refuse-to-File under FDA's 2023 ECA guidance — costing us a full year! Taking 6 weeks now to execute patient-level source access and clean 28-day index alignment protects our first-cycle BLA approval.",
-        "whyItWorksZh": "用“现在花 6 周避开 12 个月 RTF 返工”的明确商业算账瞬间统一高管意见。",
-        "pitfallToAvoidZh": "同步提前对接欧洲 EMA 与支付方（HTA），高质量患者级对齐 ECA 在上市后医保定价谈判中同样价值连城。"
+        "objectiveZh": "明确患者级数据的核查范围",
+        "whatToSayEn": "We need to document source access and resolve gaps in follow-up before relying on the external cohort.",
+        "whyItWorksZh": "区分数据质量、资料访问与可比性。",
+        "pitfallToAvoidZh": "不能由合同缺口推断确定的监管决定或日期。"
       }
     ],
     "workplaceTemplate": {
       "title": "FDA Type C / Pre-BLA Briefing — Patient-Level External Control Arm & Internal PopPK/PD Co-Evidence Plan",
       "templateType": "FDA RWE / ECA Pre-Submission SAP Excerpt",
-      "contentEn": "Question 1 (Alignment of External Control Arm Design & Pre-Specified SAP):\nIn accordance with FDA's February 2023 Draft Guidance on Externally Controlled Trials, Sponsor has secured contractual access to patient-level source records (including FDA BIMO inspection rights) from an established rare-disease registry (N=210). Prior to accessing aligned outcomes, Sponsor requests Agency alignment on:\n1. Primary Endpoint: Objective Overall Survival (OS) to eliminate assessment-schedule asymmetry inherent to rwPFS.\n2. Index-Date Alignment: Landmark target-trial emulation requiring ECA subjects to survive the identical 28-day screening window prior to Time Zero, eliminating immortal time bias.\n3. Statistical & Pharmacometric Co-Evidence: Propensity-score IPTW-ATT weighting (targeting |SMD| <0.10 across all baseline prognostic covariates) plus E-value and negative-control sensitivity analyses, reinforced by an internal single-arm PopPK–target pathway inhibition–OS exposure-response model across 4 and 10 mg/kg Q2W cohorts.",
+      "contentEn": "Proposed external comparison. Define eligibility, treatment assignment and start of follow-up at the same time in both arms. Report who is excluded before Day 28 and assess sensitivity to the handling of the screening period. Show overlap, covariate balance, effective sample size, missing outcomes and sensitivity to unmeasured confounding. An internal exposure-response analysis cannot repair a noncomparable control group.",
       "usageNotesZh": "适用于超罕见病或高未满足需求单臂注册项目，在查看最终对齐结局前向 FDA 提交 ECA 统计计划与临药协同增信框架的标准模板。"
     }
   },

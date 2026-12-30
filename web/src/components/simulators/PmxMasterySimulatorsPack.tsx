@@ -265,7 +265,9 @@ export const DOptimalFimSimulator: React.FC = () => {
 };
 
 /* 28. Disease Progression (Symptomatic vs Disease-Modifying) & RTTE Hazard */
-export const DiseaseProgRtteSimulator: React.FC = () => {
+export const DiseaseProgRtteSimulator: React.FC<{
+  view?: 'progression' | 'events' | 'both';
+}> = ({ view = 'both' }) => {
   const p = useSimulatorPreset();
   const [mech, setMech] = useState<DiseaseProgRtteInput['mechanism']>(() => p.str('mech', 'DISEASE_MODIFYING_SLOPE'));
   const [slope, setSlope] = useState(() => p.num('slope', 1.6));
@@ -284,21 +286,40 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
     [mech, slope, effect, baseRate]
   );
 
+  const eventRate = <Kpi label="RTTE 年化事件率 (HR)" value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />;
+  const eventBaseline = <Slider label="RTTE 基线年发作/出血率" value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />;
+  const rateHint = 'HR = 1 − 1.45 × 效应比例，年化率 = 基线率 × HR。';
+
+  if (view === 'events') {
+    return (
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-3">
+          {eventRate}
+          <p className="text-xs leading-relaxed text-slate-600">
+            {rateHint}这里假设 HR 恒定，无法判断一次给药周期内的风险变化。
+          </p>
+        </div>
+        <div className="space-y-3">
+          <Slider label="药物效应强度" value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
+          {eventBaseline}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className={view === 'both' ? 'grid gap-3 sm:grid-cols-4' : 'grid gap-3 sm:grid-cols-3'}>
         <Kpi label="12 月双盲期末差值 Δ" value={`${res.month12Delta} 分`} />
         <Kpi
           label="24 月延迟启动后残余 Δ"
           value={`${res.month24DelayedStartDelta} 分`}
-          tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
         />
         <Kpi
           label="残余差值判读 (Delayed-Start)"
-          value={res.trueDiseaseModificationProven ? '残余差值 ≥ 0.25 分' : '残余差值 < 0.25 分'}
-          tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
+          value={res.meetsExerciseCutoff ? '残余差值 ≥ 0.25 分' : '残余差值 < 0.25 分'}
         />
-        <Kpi label="RTTE 年化事件率 (HR)" value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />
+        {view === 'both' && eventRate}
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
@@ -318,10 +339,10 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
           </div>
           <Slider label="自然疾病进展斜率 α" value={slope} {...sliderDomains.disease_prog_rtte.slope} onChange={setSlope} />
           <Slider label={mech === 'DISEASE_MODIFYING_SLOPE' ? '药物效应强度（斜率减缓）' : '对症强度（30% 对应 0.55 分偏移）'} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
-          <Slider label="RTTE 基线年发作/出血率" value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />
+          {view === 'both' && eventBaseline}
           <p className="text-xs text-slate-600">
-            残余差值是延迟组减早治组，0.25 分为练习阈值。另以同一效应比例计算年化率，假设 HR = 1 − 1.45 × 效应比例，
-            未拟合复发事件数据。
+            残余差值为延迟组减早治组。0.25 分仅是练习阈值，不能证明疾病修饰。
+            {view === 'both' && rateHint}
           </p>
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">

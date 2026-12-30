@@ -16,9 +16,18 @@ const revisedMini = new Set([
   'C03-ISS-3', 'C21-ISS-01', 'C22-ISS-02', 'C23-ISS-01', 'C46-ISS-1', 'C49-ISS-1', 'C58-ISS-1', 'C62-ISS-1', 'C65-ISS-3', 'C67-ISS-3', 'C105-ISS-4',
   'C114-ISS-4',
 ]);
+// The clinical review changed 19 main prompts and five follow-up decisions.
+const clinicalMain = new Set([
+  'C31', 'C33', 'C43', 'C44', 'C45', 'C46', 'C47', 'C48', 'C49', 'C50',
+  'C51', 'C52', 'C53', 'C54', 'C55', 'C56', 'C57', 'C58', 'C59',
+]);
+const clinicalMini = new Set(['C58-ISS-1', 'C59-ISS-1', 'C59-ISS-2', 'C59-ISS-3', 'C59-ISS-4']);
+
 export function questionRevision(caseId: string, question = 'main') {
   const prior = revisionTwo.has(caseId) ? 2 : 1;
-  return (question === 'main' ? revisedMain.has(caseId) : revisedMini.has(question)) ? prior + 1 : prior;
+  const main = question === 'main';
+  return prior + Number(main ? revisedMain.has(caseId) : revisedMini.has(question))
+    + Number(main ? clinicalMain.has(caseId) : clinicalMini.has(question));
 }
 
 export function visibleOptionLabel(label: string) {

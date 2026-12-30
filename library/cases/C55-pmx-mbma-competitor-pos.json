@@ -71,7 +71,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对 36 小时后的 $250M 投委会表决，定量药理团队应如何基于纵向 MBMA 与 Phase 3 预测成功概率（PoS）给出硬核决策建议？",
+    "promptZh": "模型对竞品校正后，如何判断 100 mg 的 III 期成功概率及是否追加剂量比较？",
     "stakeholders": [
       {
         "group": "Commercial / Medical Affairs",
@@ -101,12 +101,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：呈递 Logit 尺度安慰剂校正 MBMA 证明 100 mg 胜率 <25%，建议否决盲目单剂 III 期并改采 100 vs 150 mg 无缝适应性 Phase 2b/3 或转向高生物制剂经治亚组",
-        "summaryZh": "在 38 项试验纵向 MBMA 中对安慰剂基线、既往生物制剂暴露与基线 PASI 做协变量回归，检查可交换性、异质性及共同对照后，以安慰剂校正 Logit 效应估计 100 mg 在头对头 III 期击败 SOC/TPP 的后验预测概率（Assurance），并以模拟 150 mg 爬坡增益与 eNPV 引导投委会避免 $250M 沉没成本。",
+        "label": "方案 A：报告安慰剂校正后的预测分布，比较直接推进与先探索其他剂量的风险",
+        "summaryZh": "检查共同对照、人群、背景治疗和终点时点，评估研究间异质性及方案假设对预测的影响。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "高度符合 FDA MIDD 与 Project Optimus/Dose-Finding 科学精神：在投入大型确证试验前用定量证据消除跨试验偏倚与剂量未充分探索风险。",
-        "scientificCritiqueZh": "在 Logit 尺度校正安慰剂漂移（22% → 8%）后，100 mg 真实头对头预期应答跌回 ~49%–52%，不仅无法击败 56% SOC，反而面临劣效风险；MBMA 整合 τ² 与参数不确定性后可精准判定 150 mg 是否值得无缝探索或果断 No-Go。",
-        "crossFunctionalImpactZh": "替公司避免了一场 2.5 亿美元的必然惨败，同时用量化 PoS/eNPV 曲线说服商业与高管在 150 mg 无缝验证与资产重定位之间做出理性抉择。"
+        "regulatoryRiskZh": "模型预测用于项目决策，优效主张仍需适当临床比较。",
+        "scientificCritiqueZh": "安慰剂校正不能消除跨研究效应修饰，需核对研究人群与目标人群的重叠。",
+        "crossFunctionalImpactZh": "投委会可比较继续投入、追加研究和终止项目的风险。"
       },
       {
         "id": "OPT_B",
@@ -269,7 +269,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "按研究人群、背景治疗、终点定义和观察时长检查跨试验可比性。报告异质性和参数不确定性，模型的预测概率不能替代随机头对头比较。",
+    "executiveSummaryZh": "不同试验的原始应答率不能直接相减来推断优效。预测成功概率取决于效应分布、样本量和预设成功规则。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 系统文献建库与协变量清洗",
@@ -287,7 +287,7 @@
         "deliverable": "Executive Portfolio Go/No-Go Simulation Deck"
       }
     ],
-    "fdaNegotiationDynamicsZh": "虽然 MBMA 最常用于药企内部 $100M–$500M 级 Go/No-Go 与竞品定位决策，但在 FDA MIDD Paired Meeting 与 ICH M15 框架下，高质量 MBMA 同样被广泛用于支撑：（1）非劣效界值（M1/M2）的历史对照论证；（2）罕见病/儿科自然病程安慰剂轨迹构建；（3）在缺乏直接头对头试验时定量论证新剂量/新机制的临床意义。",
+    "fdaNegotiationDynamicsZh": "报告对照可交换性的依据、异质性和剔除研究的敏感性。间接比较不能取代头对头证据。对照疗效和安全性提出下一阶段的证据需求。",
     "relatedPrecedentIds": [
       "P44-KISUNLA-DONANEMAB-DISEASE-PROG",
       "P32-DEUCRAVACITINIB-SOTYKTU"

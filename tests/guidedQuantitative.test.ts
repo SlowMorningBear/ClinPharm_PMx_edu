@@ -124,7 +124,7 @@ function replay({ id, act3Quantitative: act }: CaseModule): [number[], number[]]
       if (id === 'C58') {
         const offset = run(input({ mech: 'SYMPTOMATIC_OFFSET' }));
         const weak = run(input({ effect: 15 }));
-        expect(weak.trueDiseaseModificationProven).toBe(false);
+        expect(weak.meetsExerciseCutoff).toBe(false);
         return [[a.month12Delta, offset.month12Delta, offset.month24DelayedStartDelta],
           [a.month24DelayedStartDelta, weak.month12Delta, weak.month24DelayedStartDelta]];
       }

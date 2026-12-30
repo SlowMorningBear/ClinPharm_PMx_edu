@@ -43,7 +43,7 @@
     "timestamp": "Tue 04:00 PM EST • Phase 1b/2 Expansion Decision",
     "urgencyTag": "Autoimmune CAR-T Paradigm",
     "bodyEn": "Phase 1 Cellular Kinetics & Immunophenotyping Readout — CAR-SLE1 (Autologous 4-1BB CD19 CAR-T for Severe Refractory SLE with Lupus Nephritis):\n\n1. Cohort 1 (1.0 × 10^6 CAR+ T cells/kg after reduced-intensity Flu/Cy lymphodepletion, N=6):\n   - Rapid expansion peaking at Day 9–12 (median Cmax = 18,500 copies/µg DNA; lower than oncology B-ALL/DLBCL due to far smaller physiological B-cell burden!), zero Grade ≥2 CRS or ICANS!\n   - Deep B-cell aplasia achieved by Day 7 in blood AND confirmed by Day 28 lymph-node fine-needle biopsy (>98% tissue B-cell depletion); anti-dsDNA normalized and 5/6 patients reached drug-free DORIS remission!\n   - HOWEVER, peripheral CAR-T dropped below LLOQ by Month 3, and B-cells reconstituted at median Day 110 (~3.7 months) — >90% showing a NAIVE phenotype (CD19+IgD+CD27-, depleted of memory B-cells/plasmablasts)!\n\n2. Cohort 2 Debate (Oncology-Trained Consultants vs Rheumatology Team):\n   - Oncology CAR-T consultants are alarmed: 'CAR-T disappeared at Month 3 and B-cells came back! That means poor persistence — we MUST escalate to 5.0 × 10^6 cells/kg and full-intensity oncology Flu/Cy to force ≥12-month CAR-T persistence and chronic B-cell aplasia!'\n   - Meanwhile, Rheumatology wants to eliminate Flu/Cy lymphodepletion completely in young female SLE patients to preserve fertility — without testing whether CAR-T can still expand!",
-    "walkthroughZh": "用于重度难治性狼疮性肾炎（SLE）的自体 CD19 CAR-T（CAR-SLE1）在 Cohort 1（1×10^6 cells/kg + 减低强度 Flu/Cy 清淋）交出梦幻般的临床缓解（5/6 无药达 DORIS 缓解、零 ≥2 级 CRS/ICANS），却因为第 3 个月 CAR-T 消退、第 110 天重新长出 B 细胞而在项目组引爆两派极端碰撞：有肿瘤背景的 CAR-T 顾问把“第 3 个月消退 + B 细胞恢复”当成了重大“持久性失败”，极力主张把剂量猛翻 5 倍并加回肿瘤级高强度清淋以维持 1 年以上 B 细胞缺如；而风湿科医生则走向另一极端，要求为保护年轻女性生育力彻底取消清淋预处理却不顾 CAR-T 扩增失败风险！自免 CAR-T 真正的细胞动力学与 CBER 监管黄金解在哪里？",
+    "walkthroughZh": "本例 6 名难治性 SLE 患者接受 CAR-SLE1 后有 5 名达到拟定的停药后缓解标准，未观察到 ≥2 级 CRS 或 ICANS。第 3 个月外周 CAR-T 下降、第 110 天 B 细胞重现，既不自动表示复发，也不能证明组织内自身反应性细胞已被清除。应随访 B 细胞亚群、抗体、器官活动和用药。",
     "assetProfile": [
       {
         "label": "Asset & Construct",
@@ -124,7 +124,7 @@
         "label": "方案 D：锁定 1×10^6 cells/kg + 减低强度清淋推进扩展，但以“自免 CAR-T 第 3 个月即外周 BLQ、无长期体内残留”为由向 FDA CBER 申请将整合型慢病毒载体的 15 年长期随访（LTFU）缩减至 2 年常规免疫随访",
         "summaryZh": "在剂量与清淋方案上采用 1×10^6 cells/kg 减低强度清淋，同时借助外周 CAR-T 迅速消退至 BLQ 的特征申请豁免繁重的 15 年 LTFU 负担以加速商业化落地。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "直接撞上 FDA CBER 不可妥协的基因治疗法定红线！根据 FDA CBER 2020 LTFU 终稿指南与 2024 CAR-T 终稿指南，只要采用「整合型逆转录/慢病毒载体（Integrating Vector）」，无论外周血是否跌破 qPCR 定量下限（少量整合克隆仍可潜伏于组织或淋巴器官），均「强制要求 15 年长期随访（LTFU）」及继发 T 细胞恶性肿瘤风险监测，申请缩减至 2 年必遭 CBER 断然驳回！",
+        "regulatoryRiskZh": "整合型载体存在迟发不良事件风险。应说明长期随访的年限、检测项目、失访管理和可疑恶性肿瘤调查流程。短期血液样本低于定量下限不能替代这些措施。",
         "scientificCritiqueZh": "混淆了“外周血检测低于 LLOQ”与“体内零整合载体克隆残留”，低估了 CBER 对非肿瘤年轻患者远期插入突变风险的极度审慎。",
         "crossFunctionalImpactZh": "在 IND/EOP2 沟通中浪费数月审评时间并令 CBER 质疑申办方对基因治疗安全法规的专业素养。"
       }
@@ -218,9 +218,9 @@
         "variablesZh": [
           "T_{\\text{eff}}(t)：扩增期效应 CD19 CAR-T 细胞（自免患者因正常 B 细胞靶负荷远小于白血病/淋巴瘤，Cmax 温和且 CRS 极低）",
           "f_{\\text{LD}}(\\text{IL-7/15})：清淋预处理释放的稳态扩增细胞因子驱动因子（完全撤除清淋会令扩增速率断崖下跌）",
-          "B_{\\text{mem}} \\to 0,\\; B_{\\text{naive}}(t > 90\\text{d}) \\uparrow：深层组织记忆 B 细胞/浆母细胞彻底清零后，随 CAR-T 收缩而由骨髓重新分化出无致病性的 CD19+IgD+CD27- 幼稚 B 细胞"
+          "B_{\\text{mem}} 表示模型中的记忆 B 细胞。外周血未检出不等同于组织清零。幼稚 B 细胞重建需另以流式表型追踪，当前方程未描述其生成。"
         ],
-        "interpretationZh": "与肿瘤学不同，自免 CAR-T 的临床药理胜利标志是“足够高的早期 AUC0-28d 将淋巴结与靶器官记忆 B 细胞压至零”+“随后干净收缩让骨髓幼稚 B 细胞在 3–4 个月健康重建”！"
+        "interpretationZh": "给定早期效应细胞暴露，该简化方程预测记忆 B 细胞按指数比例下降。有限暴露不能推出组织细胞数量严格为零，也不能预测重建细胞是否仍具自身反应性。"
       }
     ],
     "codeSnippets": [
@@ -243,7 +243,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "自身免疫病 CD19 CAR-T 彻底改写了肿瘤细胞治疗的临床药理法则：它不再追求长达数年的持久化 B 细胞缺如，而是以精准温和的 1×10^6 cells/kg 扩增深度清空组织自身反应性记忆 B 细胞，随后优雅退场迎接健康幼稚（Naive）B 细胞重建，实现真正意义上的无药免疫重置。通过坚守该基准方案、以受控探索队列优化清淋、同步部署 ddPCR+多色流式免疫重建追踪及严格合规的 CBER 15 年 LTFU 体系，团队将在自免细胞治疗赛道稳操胜券。",
+    "executiveSummaryZh": "重度难治性 SLE 的早期病例系列提示，B 细胞重建与缓解可同时出现。仍需区分外周 B 细胞减少、组织清除、临床缓解和停药后持续缓解。分别测量 CAR-T 扩增、B 细胞表型、疾病活动和合并用药，另行评价清淋毒性、感染及迟发风险。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 以“深层组织清零 + 幼稚 B 细胞重建”重定义自免细胞动力学目标并锁定 1×10^6 cells/kg",
@@ -279,7 +279,7 @@
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "迅速扭转肿瘤顾问对“第 3 个月消退”的误判，统一全队对自免“免疫重置”细胞动力学的共识",
         "whatToSayEn": "In oncology B-ALL, Month-3 CAR-T contraction is a warning sign; in SLE, it is our exact biological victory! Our 1×10^6 cells/kg dose eradicated >98% of tissue lymph-node B-cells with zero Grade ≥2 CRS, then contracted cleanly so healthy naive (IgD+CD27-) B-cells could reconstitute at Day 110 — achieving true drug-free Immune Reset without condemning 25-year-old women to permanent hypogammaglobulinemia!",
-        "whyItWorksZh": "一句话点透肿瘤与自免 CAR-T 细胞动力学的底层反转逻辑，彻底终结盲目往 5×10^6 爬坡的争论。",
+        "whyItWorksZh": "把细胞动力学指标与停药后的临床结局分开，便于检验早期扩增是否与持久缓解相关。",
         "pitfallToAvoidZh": "务必用淋巴结/组织 B 细胞深层清除与记忆 B 细胞/抗 dsDNA 持久转阴数据作铁证，证明外周清零不是表面现象。"
       },
       {
@@ -415,19 +415,19 @@
               "id": "OPT_A",
               "label": "锚定多线难治器官威胁重度 SLE，严控 VCN/RCL 并落地 15 年混合 LTFU 与生育保护",
               "verdict": "OPTIMAL",
-              "rationaleZh": "正面迎合 FDA CBER 2024 终稿指南与 LTFU 核心关切：先以“多线难治性狼疮肾炎极高终末期肾病/死亡率及长期高剂量激素毒性”夯实压倒性获益-风险基础，再从源头 CMC 严控 VCN 与克隆多样性，配套务实高效的 15 年 LTFU（含异常克隆 ISA 测序与避孕/生育力咨询），赢得 CBER 监管绿灯。"
+              "rationaleZh": "限定多线治疗后仍有器官威胁的患者，比较既往治疗风险和细胞治疗新增风险。载体拷贝数与克隆监测可辅助风险管理，不能据此确认长期净获益。"
             },
             {
               "id": "OPT_B",
               "label": "以第 3 个月外周血 CAR-T 已转阴（BLQ）为由向 CBER 申请将 15 年 LTFU 压缩至 2 年",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA CBER 明确规定所有整合型慢病毒载体产品无论外周血是否迅速 BLQ，均强制要求长达 15 年的 LTFU 监测（不能以短暂外周 BLQ 豁免）；讨价还价缩短 LTFU 只会被 CBER 秒拒并质疑合规意识。"
+              "rationaleZh": "对整合型载体，应依据产品风险制定长期监测计划。美国相关指南建议的随访可达 15 年，不能因外周血短期低于定量下限而直接缩短。"
             },
             {
               "id": "OPT_C",
               "label": "在首项关键注册试验中直接纳入轻度皮疹初治 SLE 患者以最大化上市后潜在目标市场",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "轻度 SLE 可通过羟氯喹等极安全廉价药物良好控制，在尚未确立长期 CAR-T 安全性前即向轻症一线扩张，在 CBER 获益-风险审查中绝对无法过关。"
+              "rationaleZh": "轻症患者可选治疗较多，接受清淋和细胞治疗的预期增量获益可能有限，应独立论证其风险与获益。"
             }
           ]
         },
@@ -470,13 +470,13 @@
               "id": "OPT_B",
               "label": "以 F-ara-A PopPK 确立 eGFR 分层减量清淋锚定安全 AUC 并实测 IL-7/15 校验扩增",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用经过血液移植/CAR-T 大量临床验证的 F-ara-A 目标 AUC PopPK 精准匹配肾功能（既把严重神经毒性风险压回零，又确保淋巴细胞清除与内源性 IL-7/IL-15 稳态激发驱动 CAR-SLE1 达峰清零），同步在 Phase 1b 采集 F-ara-A PK 与 IL-7/15 数据闭环验证。"
+              "rationaleZh": "移植或肿瘤研究的 F-ara-A 暴露范围可用于初步模拟。需在狼疮肾炎患者中验证肾功能、暴露、淋巴细胞变化和神经毒性之间的关系。"
             },
             {
               "id": "OPT_C",
               "label": "彻底取消氟达拉滨与环磷酰胺清淋预处理并直接把 CAR-SLE1 裸输注给狼疮肾炎患者",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "无清淋预处理时内源性淋巴细胞占据细胞因子生态位（缺乏 IL-7/IL-15 激发），自体 CAR-T 体内扩增常萎缩 >10 倍，无法清除深层淋巴结与肾间质致病 B 细胞，几乎必然导致疗效失败。"
+              "rationaleZh": "减少清淋可能改变细胞因子环境和 CAR-T 扩增，但影响幅度取决于患者与产品。应在有安全监测的比较中评价，不能直接断言疗效消失。"
             }
           ]
         },
@@ -566,7 +566,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Unlike relapsed/refractory hematologic malignancies, SLE affects young childbearing-age women with decades of life expectancy. Given the integrating lentiviral vector's secondary T-cell malignancy risk and Flu/Cy gonadotoxicity, justify the benefit-risk profile and specify your 15-year LTFU, RCL, and VCN risk-mitigation framework.",
         "reviewerConcernZh": "FDA CBER 对将整合型慢病毒 CAR-T 跨界应用于非致死性年轻育龄自身免疫病极其审慎，核心聚焦远期插入致癌、生育力损伤与 15 年 LTFU 落地可行性。",
-        "rebuttalStrategyZh": "首先将注册人群严格限定为多线标准疗法及生物制剂难治、伴活跃器官威胁（如 III/IV 型狼疮肾炎）的高危患者，量化呈现其传统方案下极高的肾衰率与长期高剂量激素/环磷酰胺累积致癌及致命感染风险；其次展示减低强度清淋（Cy 总量仅传统冲击疗法的几分之一）、0% ≥2 级 CRS/ICANS 以及 5/6 无药 DORIS 缓解带来的压倒性净获益；最后提交严苛 CMC 放行标准（VCN ≤3–5、RCL 阴性、克隆多样性核查）、全流程生育力保护与对接 CIBMTR 登记网的 15 年 LTFU 含异常克隆 ISA 测序闭环。",
+        "rebuttalStrategyZh": "在本例 6 人中有 5 人达到拟定的停药后缓解标准，样本不足以确立比较获益。DORIS 缓解本身允许特定维持治疗，须另列停用药物和持续时间。既往 15 人混合疾病病例系列报告过 2 级 CRS，不能将本例零事件推广到其他人群。",
         "fallbackPlanZh": "同意接受 CBER 要求的类黑框警示（继发 T 细胞恶性肿瘤与 CRS/ICANS 常规监测）及上市后前瞻性 15 年登记队列追踪长期无药缓解持久性、疫苗应答恢复及妊娠/子代安全性。"
       },
       {
@@ -582,7 +582,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Activity-threatening lupus nephritis patients often present with eGFR 30–59 mL/min. Justify your reduced-intensity fludarabine dosing adjustment to prevent F-ara-A neurotoxicity while maintaining sufficient lymphodepletion and homeostatic cytokine (IL-7/IL-15) induction for CAR-T expansion.",
         "reviewerConcernZh": "CDE 临床药理与细胞治疗审评高度重视中国高发的狼疮肾炎肾损人群接受氟达拉滨清淋时的蓄积神经毒性及清淋减量后的扩增保障。",
-        "rebuttalStrategyZh": "提交基于成熟 F-ara-A 肾功能 PopPK 模型的 eGFR 三档精准减量模拟（确保 eGFR 30–59 mL/min 累积 F-ara-A AUC 严密锚定在 14–20 mg·h/L 最佳安全有效窗，杜绝 >25 mg·h/L 神经毒性），并配套 Phase 1b/2 实测 F-ara-A PK、淋巴细胞谷底、IL-7/IL-15 峰值与 CAR-SLE1 体内扩增 Cmax 闭环验证数据。",
+        "rebuttalStrategyZh": "按连续肾功能及不同剂量情景模拟 F-ara-A 的暴露分布。14–20 mg·h/L 仅为本案候选范围，需检查其在狼疮肾炎患者中的适用性，并结合实测 PK、神经系统监测与感染情况更新判断。",
         "fallbackPlanZh": "针对 eGFR 30–40 mL/min 极端肾损边缘患者，在方案中预留无肾蓄积清淋替代选项（如苯达莫司汀单药清淋队列）作为安全兜底。"
       }
     ],
@@ -590,8 +590,8 @@
       "studyTitle": "CARSLE1-RESET-P2: Phase 1b/2 Seamless Commercial Cryopreserved Comparability Run-In & Pivotal Single-Arm Efficacy/Cellular Kinetics Study in Refractory SLE / Lupus Nephritis With eGFR-Stratified Lymphodepletion",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "先行验证商业化集中冻存工艺（含 eGFR 分层减低强度 Flu/Cy 清淋与精细单采洗脱规程）的体内细胞动力学可比性与安全性，再无缝转入关键单臂队列确证 12–24 个月无药 DORIS 缓解与免疫重置持久性。",
-      "designSummaryZh": "多中心、开放标签、两阶段无缝设计：Part A（商业工艺与肾损清淋导入，N=12，含 ≥6 例 eGFR 30–59 mL/min 狼疮肾炎患者）校验冻存产物 Cmax/AUC0-28d、F-ara-A 暴露及 0% 重度 CRS/ICANS；通过 DSMB 门控后无缝进入 Part B（关键注册扩展，N=48，单次输注 1.0 × 10^6 CAR+ viable T cells/kg），全员转入 15 年 LTFU 追踪。",
-      "cohortsAndSampleSizeZh": "总样本量 N=60 例多线难治性重度 SLE/狼疮肾炎成人患者（Part A N=12 + Part B N=48，确保狼疮肾炎占比 ≥60% 且涵盖 eGFR 30–59 mL/min 亚组）；假设历史标准挽救疗法无药 DORIS 缓解率 ≤15%，N=60 对确证 12 个月无药 DORIS 缓解率 ≥55%（95% CI 下限 >35%）具备 >95% 把握度。",
+      "designSummaryZh": "拟开展多中心、开放标签两阶段研究。Part A 纳入 12 例，含至少 6 例肾功能受损者，评估细胞动力学、F-ara-A 暴露、CRS 与 ICANS。即使 12 例中未见重度事件，按二项分布单侧 95% 上限仍约为 22%。经独立安全审查后考虑 Part B 扩展 48 例，按整合型载体风险拟随访 15 年。",
+      "cohortsAndSampleSizeZh": "拟纳入 60 名多线难治性重度 SLE 成人，计划狼疮肾炎患者至少占 60%。历史 15% 与预期 55% 是规划假设。需统一缓解定义、停药标准及随访起点，论证能否合并两阶段数据并报告精确区间。",
       "pkSamplingAndBioanalysisZh": "CAR-SLE1 输注后 Day 0、1、3、5、7、10、14、21、28、Month 2、3、6、9、12、18、24 采外周血行经验证 qPCR（copies/µg gDNA）与多色流式（CAR+ CD4/CD8 及记忆/幼稚 B 细胞 IgD+CD27-）；Part A 同步于清淋期间采 3 点血测 F-ara-A LC-MS/MS 暴露及 Day 0/3/7/10 血清 IL-7/IL-15、IL-6、IFN-γ 细胞因子谱；按 CBER 规范监测抗 CAR 免疫原性与 RCL。",
       "goNoGoCriteriaZh": "Part A→Part B Go 标准：（1）商业冻存产物中位 Cmax 落入新鲜批基准（~18,500 copies/µg）的 0.65–1.50 倍内且外周 B 细胞清零达 >99%、Day ~90–140 启动幼稚 B 细胞重建；（2）eGFR 分层清淋 F-ara-A 实测 AUC 落于 12–22 mg·h/L、0% 氟达拉滨神经毒性与 Grade ≥3 CRS/ICANS <10%；（3）单采制造成功率 ≥90%。关键成功标准：12 个月达到 DORIS 缓解且停用全部免疫抑制剂（含激素）的比例（停药是本案额外条件） ≥55% 且肾脏蛋白尿 UPCR 显著下降。",
       "timelineAndCostImpactZh": "无缝导入设计将商业工艺桥接与关键注册压缩至 24–28 个月完成 12 个月主要终点读出（预算约 3,800–4,500 万美元），避免单设重复 Phase 1 延误 18 个月，并同步奠定 15 年 LTFU 长期合规架构。"

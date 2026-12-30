@@ -88,7 +88,7 @@
         "quoteEn": "If you put multi-step inpatient dosing in Cohort 1, our Phase 1 oncology sites will push back on hospital bed costs and IRB delays. Also, can we cut PK sampling to pre-dose only?",
         "subtextZh": "ClinOps 面临医院床位费、站点谈判压力和快速 FPI（首例入组）KPI。",
         "validConcernZh": "住院观察会占用床位。观察地点与时长应根据首剂 CRS 的可能时窗、应急处置能力及新增临床数据确定。",
-        "blindSpotZh": "如果因为图省事导致首位患者发生致死性 4 级 CRS，整个 IND 会被 FDA Clinical Hold 停摆 6–12 个月，远比前期多花几周设计方案代价惨重。"
+        "blindSpotZh": "首例出现危及生命的 4 级 CRS 时，应立即按方案救治并暂停后续给药，复核风险及报告要求。监管是否采取临床暂停措施和持续时间取决于具体事件与整改情况。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -123,7 +123,7 @@
         "label": "方案 C：坚守 9 µg MABEL 起步配合全队列标准 3+3（每级 2 倍）递增，并自队列 1 起统一执行 48 小时住院监测与固定双阶梯给药",
         "summaryZh": "为在 Pre-IND 阶段提供最高安全冗余并完整刻画全暴露区间的细胞因子动力学基线，坚持 9 µg 起始后全程采用成熟稳健的标准 3+3 经典爬坡设计（每队列 3–6 例、2 倍步长），同时从队列 1 即统一标准化实施 48 小时住院留观、12 点密集 PK/IL-6 采血与固定阶梯方案。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "IND 安全性审查过关，几乎不会引发 Clinical Hold，但审评官亦认可亚药理区采用 ATD 以减少晚期肿瘤患者暴露于无效剂量的伦理负担。",
+        "regulatoryRiskZh": "保守起点有助于控制首剂风险，仍需论证递增、观察和暂停规则。早期加速滴定可减少低剂量层入组人数，前提是前一层已提供足够的安全信息。",
         "scientificCritiqueZh": "科学上安全但严重过度保守：在远低于药理活性阈值的 9–100 µg 区间执行 3+3 与 48 小时住院无法产出有意义的 CRS 信号，反而稀释了有效暴露区的样本资源。",
         "crossFunctionalImpactZh": "会导致 30+ 例晚期患者在无效剂量消耗宝贵治疗窗口，站点因高昂住院床位费抵触入组，系列融资里程碑将面临超过 12 个月延误。"
       },
@@ -289,14 +289,14 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "打消其对“入组慢、拖累融资里程碑”的焦虑，同时赢得对 MABEL 起始的全力支持",
-        "whatToSayEn": "Marcus, I completely agree we cannot spend 14 months crawling through subtherapeutic cohorts. Starting at 500 µg exceeds human PBMC EC50 by 4-fold and carries an almost certain FDA Clinical Hold — which would cost us 9 months immediately. Instead, let's anchor on 9 µg MABEL to sail through IND clearance, and pair it with single-patient Accelerated Titration (3× steps) so we cross 9 µg → 30 → 100 → 300 → 1,000 µg in just 5 patients instead of 25.",
-        "whyItWorksZh": "先共情对方的时间线压力，再把“Clinical Hold 延误 9 个月”的商业风险具象化，最后给出能把 25 例压减到 5 例的建设性方案（ATD）。",
+        "whatToSayEn": "A 500 µg dose gives an estimated initial concentration about four times the human PBMC EC50 under our assumptions. Let's discuss a 9 µg MABEL-based starting dose and review each sentinel patient's safety, PK and cytokine data before deciding whether to escalate or expand.",
+        "whyItWorksZh": "将候选剂量换算为同一量纲的预测浓度，说明与人源细胞活性范围的关系，再用哨兵观察结果决定递增速度。",
         "pitfallToAvoidZh": "切忌只念 FDA 指南条文说“法规规定必须用 MABEL”，却不提供加速抵达有效剂量的路径。"
       },
       {
         "group": "Clinical Operations",
         "objectiveZh": "在保护关键 PK/细胞因子数据的前提下，减轻早期低剂量队列的医院床位与采血负担",
-        "whatToSayEn": "We don't need 48-hour inpatient stays during the sub-pharmacologic ATD cohorts (9–100 µg). Let's reserve mandatory 24–48h hospitalization strictly for cohorts reaching the projected CRS threshold or Step-Up transition, and align our IL-6/PK draws at 0, 2, 6, 24h post-infusion with standard safety labs so nurses don't do extra venipunctures.",
+        "whatToSayEn": "Let's match observation time to the predicted onset and duration of CRS, the uncertainty in our first human dose and access to emergency care. We can coordinate the 0, 2, 6 and 24 hour PK and IL-6 draws with routine safety labs.",
         "whyItWorksZh": "把住院监测资源精准聚焦到高风险窗口，并将采血点与安全实验室化验合并，显著降低站点阻力。",
         "pitfallToAvoidZh": "切忌把全套密集采血与 48 小时住院无差别铺在所有早期微剂量队列上。"
       },
@@ -381,13 +381,13 @@
               "id": "OPT_B",
               "label": "以食蟹猴 HNSTD 3.0 mg/kg 的 1/10（约 300 µg/kg）结合 9 倍 CD3 亲和力校正系数直接从 250 µg 起步",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "食蟹猴 9 倍亲和力差异伴随下游信号激活非线性放大，单纯线性除以 9 仍使首剂血药峰浓度远超人 PBMC IL-6 EC50（0.25 nM），在 FDA OCE Pre-IND 审评中几乎必然遭遇 Clinical Hold 风险。"
+              "rationaleZh": "亲和力相差 9 倍不能直接换算成活性或安全剂量相差 9 倍。应核对校正后浓度与人源 PBMC 的 EC10、EC50 以及供者间差异，并评估体外到人体外推的不确定性。"
             },
             {
               "id": "OPT_C",
               "label": "从 9 µg 起步并在全部 10 个递增剂量层坚持经典 3+3 设计与固定 28 天观察期，待确定 MTD 后再补做 Step-Up",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "虽能避免 Clinical Hold，但在毫无药效潜力的亚纳摩尔剂量层强制入组过多患者并锁死 28 天 DLT 队列等待，导致爬坡耗时长达 24 个月且丧失晚期肿瘤受试者伦理获益与商业窗口。"
+              "rationaleZh": "降低起始剂量仍需论证首剂安全性。在毫无药效潜力的亚纳摩尔剂量层强制入组过多患者并锁死 28 天 DLT 队列等待，导致爬坡耗时长达 24 个月且丧失晚期肿瘤受试者伦理获益与商业窗口。"
             }
           ]
         },
@@ -534,7 +534,7 @@
               "id": "OPT_C",
               "label": "为规避任何桥接争议，在每个目标实体瘤适应症中分别开展独立的 SC vs IV 双盲 PFS 非劣效 III 期试验",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "多瘤种重复大型疗效非劣效 III 期将耗资数亿美元并延误 4 年以上，完全错失 FDA 认可的 PK 非劣效 + 临床安全/活性验证跨适应症外推红利。"
+              "rationaleZh": "各瘤种重复疗效试验可能增加时间和样本负担。先核查暴露可比性、作用机制、联合用药与安全性，确定哪些人群仍需直接验证。"
             }
           ]
         },

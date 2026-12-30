@@ -1,3 +1,5 @@
+import { roundAtCutoff } from './displayPrecision';
+
 // ============================================================================
 // 25. Model-Based Meta-Analysis (MBMA) Competitor Benchmarking & Phase 3 PoS
 // ============================================================================
@@ -81,8 +83,8 @@ export function simulateMbmaBenchmarkPos(input: MbmaBenchmarkInput): MbmaBenchma
     predictedCandidatePct: Number(predCand.toFixed(1)),
     deltaVsSocPct: Number(deltaVsSoc.toFixed(1)),
     predictiveSdPct: Number(predSd.toFixed(2)),
-    probBeatSocPct: Number(probBeatSoc.toFixed(1)),
-    probBeatTppPct: Number(probBeatTpp.toFixed(1)),
+    probBeatSocPct: roundAtCutoff(probBeatSoc, 1, 70),
+    probBeatTppPct: roundAtCutoff(probBeatTpp, 1, probBeatTpp < 35 ? 35 : 60),
     goNoGoDecision,
     doseCurve,
   };
@@ -127,6 +129,8 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
   let t3 = input.baselineAnc;
   let circ = input.baselineAnc;
 
+  // Preserve each grade boundary and the 0.75 decision boundary on both views.
+  const displayAnc = (anc: number) => roundAtCutoff(anc, 2, anc < 0.5 ? 0.5 : anc < 0.75 ? 0.75 : 1);
   let nadirAnc = input.baselineAnc;
   let timeToNadirHr = 0;
   let hrsBelowG4 = 0;
@@ -143,7 +147,7 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
     if (hr % 12 === 0) {
       series.push({
         day: Number((hr / 24).toFixed(1)),
-        anc: Number(circ.toFixed(2)),
+        anc: displayAnc(circ),
         grade4Line: 0.5,
         grade3Line: 1.0,
       });
@@ -208,10 +212,10 @@ export function simulateFribergMyelosuppression(input: FribergMyeloInput): Fribe
   const grade4RiskPct = normalCdf(zG4) * 100;
 
   return {
-    nadirAnc: Number(nadirAnc.toFixed(2)),
+    nadirAnc: displayAnc(nadirAnc),
     timeToNadir_days: Number((timeToNadirHr / 24).toFixed(1)),
     daysBelowGrade4: Number((hrsBelowG4 / 24).toFixed(1)),
-    grade4RiskPct: Number(grade4RiskPct.toFixed(1)),
+    grade4RiskPct: -roundAtCutoff(-grade4RiskPct, 1, grade4RiskPct <= 30 ? -15 : -30),
     scheduleSafe: grade4RiskPct <= 15 && nadirAnc >= 0.75,
     series,
   };
@@ -381,7 +385,7 @@ export interface DiseaseProgRtteInput {
 export interface DiseaseProgRtteResult {
   month12Delta: number; // Delayed minus early treatment at Month 12
   month24DelayedStartDelta: number; // Separation remaining at Month 24 AFTER switch!
-  trueDiseaseModificationProven: boolean;
+  meetsExerciseCutoff: boolean;
   activeAnnualEventRate: number;
   rtteHazardRatio: number;
   series: Array<{ month: number; activeScore: number; delayedStartScore: number; purePlaceboScore: number }>;
@@ -396,8 +400,18 @@ export function simulateDiseaseProgAndRtte(input: DiseaseProgRtteInput): Disease
   const kOn = 0.55; // 1/month onset for symptomatic effect
 
   const series: DiseaseProgRtteResult['series'] = [];
-  let m12Delta = 0;
-  let m24Delta = 0;
+  // For a slope effect the separation stops growing at the switch.
+  // Computing it directly avoids cancellation at half-centipoint ties.
+  const gap = (month: number) => {
+    const before = Math.min(month, switchMo);
+    if (input.mechanism === 'DISEASE_MODIFYING_SLOPE') {
+      return Number((input.naturalSlopePerYear * input.drugEffectPct * before / 1200).toFixed(12));
+    }
+    return sympOffset * (Math.exp(-kOn * (month - before)) - Math.exp(-kOn * month));
+  };
+  const m12Delta = gap(12);
+  const m24Delta = gap(24);
+  const digits = input.mechanism === 'DISEASE_MODIFYING_SLOPE' ? 3 : 2;
 
   for (let mo = 0; mo <= 24; mo += 2) {
     const purePbo = s0 + alphaPerMo * mo;
@@ -416,8 +430,6 @@ export function simulateDiseaseProgAndRtte(input: DiseaseProgRtteInput): Disease
           ? purePbo
           : purePbo - sympOffset * (1 - Math.exp(-kOn * (mo - switchMo)));
     }
-    if (mo === 12) m12Delta = del - act;
-    if (mo === 24) m24Delta = del - act;
     series.push({
       month: mo,
       activeScore: Number(act.toFixed(2)),
@@ -427,15 +439,17 @@ export function simulateDiseaseProgAndRtte(input: DiseaseProgRtteInput): Disease
   }
 
   // RTTE proportional hazard reduction (e.g., emicizumab / CGRP mAb)
-  const rtteHr = Math.max(0.08, 1 - fracSlow * 1.45);
-  const activeAnnualRate = input.baselineAnnualEventRate * rtteHr;
+  // The effect slider moves in 5% increments. Preserve all four HR decimals
+  // and round the expected count only once, at the final hundredth.
+  const hrUnits = Math.max(800, 10000 - 145 * input.drugEffectPct);
+  const activeAnnualRate = Math.round(input.baselineAnnualEventRate * hrUnits / 100) / 100;
 
   return {
-    month12Delta: Number(m12Delta.toFixed(2)),
-    month24DelayedStartDelta: Number(m24Delta.toFixed(2)),
-    trueDiseaseModificationProven: m24Delta >= 0.25,
-    activeAnnualEventRate: Number(activeAnnualRate.toFixed(2)),
-    rtteHazardRatio: Number(rtteHr.toFixed(2)),
+    month12Delta: roundAtCutoff(m12Delta, digits, 0.25),
+    month24DelayedStartDelta: roundAtCutoff(m24Delta, digits, 0.25),
+    meetsExerciseCutoff: m24Delta >= 0.25,
+    activeAnnualEventRate: activeAnnualRate,
+    rtteHazardRatio: hrUnits / 10000,
     series,
   };
 }
@@ -692,6 +706,8 @@ export function simulatePbpkTdiAutoInduction(input: PbpkTdiIndInput): PbpkTdiInd
     return 1 / (clRatio * inverseFgRatio);
   };
 
+  const displayAucr = (x: number) => x > 0.5 && x < 1
+    ? -roundAtCutoff(-x, 2, -0.5) : roundAtCutoff(x, 2, x < 2 ? 2 : 5);
   const day14Aucr = aucr(dosingEndHr);
   const day14Hepatic = hepatic(dosingEndHr);
   // Calculate the crossing even when it occurs beyond the 10 days plotted.
@@ -704,7 +720,7 @@ export function simulatePbpkTdiAutoInduction(input: PbpkTdiIndInput): PbpkTdiInd
       day: hr / 24,
       hepaticCypPct: Number((hepatic(hr) * 100).toFixed(1)),
       gutCypPct: Number((gut(hr) * 100).toFixed(1)),
-      victimAucr: Number(aucr(hr).toFixed(2)),
+      victimAucr: displayAucr(aucr(hr)),
     });
   }
 
@@ -718,10 +734,10 @@ export function simulatePbpkTdiAutoInduction(input: PbpkTdiIndInput): PbpkTdiInd
       : 'NET_NEUTRAL';
 
   return {
-    day14Aucr: Number(day14Aucr.toFixed(2)),
+    day14Aucr: displayAucr(day14Aucr),
     day14ActiveHepaticCypPct: Number((day14Hepatic * 100).toFixed(1)),
     day14ActiveGutCypPct: Number((gut(dosingEndHr) * 100).toFixed(1)),
-    washoutDay3Aucr: Number(aucr(dosingEndHr + 72).toFixed(2)),
+    washoutDay3Aucr: displayAucr(aucr(dosingEndHr + 72)),
     daysTo80PctRecovery: Number((recoveryHr / 24).toFixed(1)),
     netRegime,
     series,
@@ -869,10 +885,10 @@ export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput): LocalPbbmIv
   return {
     aucCiPass,
     jmaxPass,
-    jmaxGmr: Number(jmaxGmr.toFixed(3)),
+    jmaxGmr: jmaxGmr > 1.22 ? -roundAtCutoff(-jmaxGmr, 3, -1.22) : roundAtCutoff(jmaxGmr, 3, 0.82),
     aucDermisGmr: Number(aucDermisGmr.toFixed(3)),
-    aucCiLow: Number(aucCiLow.toFixed(3)),
-    aucCiHigh: Number(aucCiHigh.toFixed(3)),
+    aucCiLow: roundAtCutoff(aucCiLow, 3, 0.8),
+    aucCiHigh: -roundAtCutoff(-aucCiHigh, 3, -1.25),
     vbePass,
     vbeVerdictZh,
     fluxCurve,

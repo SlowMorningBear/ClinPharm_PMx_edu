@@ -64,7 +64,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对高管热情追捧的“R² = 0.96 AI 模型”却暗藏数据泄露与外推失控的棘手局面，定量药理应如何依据 FDA 2025 AI 草案与 ICH M15 既守住监管红线又真正发挥 AI/SciML 价值？",
+    "promptZh": "训练指标很高，却有同一受试者跨集合和域外预测异常。如何按模型用途重新评估？",
     "stakeholders": [
       {
         "group": "Biostatistics",
@@ -97,7 +97,7 @@
         "label": "方案 A：修复交叉验证为严格按受试者 ID 分层切分并对神经网络输出施加 ReLU 非负约束（杜绝负浓度），继续以该纯深度学习模型向 FDA 申请豁免肝损伤研究与桥接 Q12H",
         "summaryZh": "迅速修补代码层面的数据泄露与负浓度漏洞，保留深度学习端到端预测框架冲刺高风险监管豁免。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "仅加 ReLU 非负约束和修复 CV 切分，完全无法解决训练集中仅 4 例肝损患者导致的分布外（OOD）外推盲区；在 FDA 2025 AI 草案的高风险 COU 下，缺乏独立外部研究验证与质量守恒生理边界的纯黑盒必然被拒。",
+        "regulatoryRiskZh": "若缺少独立验证及目标人群数据，很难量化高风险用途下预测失效的后果。",
         "scientificCritiqueZh": "忽略了统计机器学习的根本数学局限：无质量守恒/微分方程结构约束的纯数据驱动模型无法对未观测生理状态（Child-Pugh B/C）或未观测给药频次（Q12H）进行可靠因果外推。",
         "crossFunctionalImpactZh": "在 FDA Type C 会议遭全面驳回，不仅浪费宝贵审评窗口，还延误必要肝损伤临床研究启动。"
       },
@@ -112,12 +112,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：按 FDA 2025 AI 草案与 ICH M15 实施风险分级混合 SciML——去泄露 ML/SHAP 负责高维特征发现，机理 PopPK 与 PBPK+精简肝损队列承担高风险桥接",
-        "summaryZh": "清晰拆分不同决策的风险等级与使用情景（COU），让去泄露 ML 干最擅长的特征发现与风险预警，让质量守恒机理 PopPK/PBPK 扛起未测试 Q12H 与肝损伤外推的高风险重担。",
+        "label": "方案 C：按受试者拆分并独立验证，区分探索分析和支持给药决策的证据",
+        "summaryZh": "在训练折内完成预处理和调参，按受试者、中心或时期验证。比较校准、外推偏差与机理约束。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完美落实 FDA 2025 年 1 月 AI 监管决策草案（风险分级 COU + 严格外部验证 + 防漂移）、ICH M15 MIDD 原则、FDA 2018 PBPK 及 2026 肝损伤指南，可直接通过 FDA MIDD/Type C 联席会议达成共识。",
-        "scientificCritiqueZh": "代表现代定量药理最高水准的“Hybrid SciML”范式：ML 拓展高维假设生成（经 SHAP 可解释性与 Study-level 外部验证把关），ODE/PBPK 守住质量守恒与生理外推底线。",
-        "crossFunctionalImpactZh": "既用精简肝损队列 + PBPK 和机理 PopPK Q12H 桥接省下大笔临床成本，又保护团队免于黑盒翻车，树立企业合规 AI 标杆。"
+        "regulatoryRiskZh": "按预定用途独立验证，记录适用人群和失败情景。",
+        "scientificCritiqueZh": "随机拆分记录可能在训练和测试中重复同一人的特征。留出整个人才能评估新受试者预测。",
+        "crossFunctionalImpactZh": "明确模型版本、数据来源和外推时需补充的临床证据。"
       },
       {
         "id": "OPT_D",
@@ -214,7 +214,7 @@
           "g_{\\text{ML}}(\\mathbf{X}_i;\\,\\phi)：经严格受试者/研究级外部验证与正则化约束的 ML/SHAP 协变量模块（自动捕捉高维基线特征非线性交互，输出严格经 \\exp(\\cdot) 保证正定清除率）",
           "\\frac{dC}{dt}：底层质量守恒药代微分方程（确保无论外推至 Q12H 还是不同剂量，血药浓度永远满足物理守恒与非负单调性）"
         ],
-        "interpretationZh": "Hybrid SciML 把机器学习限制在“正定参数协变量映射”内，而把给药动力学和剂量外推牢牢锁在物理守恒 ODE/PBPK 中——既有 AI 的高维发现力，又具备 FDA 认可的机理外推可信度！"
+        "interpretationZh": "这是用来讨论模型用途和错误决策后果的示意关系。七步框架没有规定这种数值评分。需按实际情景评估数据代表性、独立验证和模型失效的后果。"
       }
     ],
     "codeSnippets": [
@@ -236,7 +236,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理与数据科学团队依循 FDA 2025 年 1 月 AI 监管决策草案七步框架与 ICH M15 原则，迅速纠偏受试者级数据泄露，构建“低/中风险 COU 用去泄露 ML/SHAP 筛选高维毒性因子 + 高风险 COU 用质量守恒 PopPK 桥接 Q12H 与 CYP3A4 PBPK + 精简肝损队列外推肝功能不全”的混合 SciML 架构，成功通过 FDA MIDD/AI 联席沟通。",
+    "executiveSummaryZh": "同一人的重复采样跨集合会高估泛化性能。物理约束可排除部分不合理结果，不能弥补目标人群资料不足。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 严格界定各任务 COU 与风险等级（FDA 2025 AI 七步框架第 1–3 步）",
@@ -254,7 +254,7 @@
         "deliverable": "Type C MIDD/PBPK Briefing for Q12H Bridging & Lean Hepatic Impairment Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 于 2025 年 1 月发布的《AI 支持药物与生物制品监管决策草案指南》向业界释放了非常清晰且务实的信号：FDA 绝不排斥 AI/ML，甚至鼓励用于生物标志物发现、临床试验富集与混合建模，但绝不允许用缺乏物理外推边界和受试者隔离验证的“黑盒高 R²”替代高风险临床药理决策。将 FDA 2025 AI 七步可信度框架与 ICH M15 MIDD 证据矩阵无缝对接，是当前在 FDA 审评中成功落地 AI/SciML 的唯一通行证。",
+    "fdaNegotiationDynamicsZh": "本课采用 FDA 2025 年 1 月 AI 指南草案作为讨论框架。按使用情景和决策风险说明数据、性能及监测方案，避免将草案写成固定审批条件。",
     "relatedPrecedentIds": [
       "P06-PEMBROLIZUMAB-Q6W",
       "P01-SOTORASIB"

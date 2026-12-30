@@ -44,7 +44,7 @@
     "timestamp": "Wed 4:00 PM EST • FDA OCE Strategic Alignment Minutes",
     "urgencyTag": "OCE FrontRunner + Pragmatica",
     "bodyEn": "Sponsor,\n\nWe reviewed your Phase 1b monotherapy data for ADC-118 (topoisomerase-I payload ADC) in heavily pretreated 3L+ NSCLC (ORR = 52% at 6.4 mg/kg Q3W, 48% at 4.8 mg/kg Q3W; Grade >=3 ILD/pneumonitis 9% at 6.4 mg/kg vs 2% at 4.8 mg/kg).\n\nRegarding your proposal to pursue a single-arm 3L+ Accelerated Approval (AA) trial at 6.4 mg/kg Q3W first, then wait 3 years to initiate a randomized 1L confirmatory trial, OCE provides the following strong strategic guidance:\n1. Project FrontRunner: Single-arm late-line AA trials carry severe confounding from prior therapies, delayed confirmatory enrollment, and high withdrawal risk. Because ADC-118 has compelling activity and a manageable safety profile at lower exposure, we strongly recommend moving directly into a randomized 1L/earlier-line controlled trial using a 'One-Trial Approach' (supporting AA on interim ORR/PFS and regular approval on OS within the SAME randomized study).\n2. Project Optimus Dose Optimization: You have NOT justified 6.4 mg/kg over 4.8 mg/kg (48% vs 52% ORR but 4.5x higher severe ILD!). Randomized dose optimization must occur BEFORE locking the 1L confirmatory dose.\n3. Project Pragmatica: To accelerate 1L enrollment and reflect real-world patients (including ECOG 2 and controlled brain metastases), consider incorporating pragmatic trial elements—broad eligibility, streamlined safety collection focusing on Grade >=3 / ILD / dose modifications, and minimal clinic burden.\n\nInternal reaction is polarized: ClinOps wants to strip ALL PK and biomarker sampling to make the trial '100% Pragmatica', while Commercial fears jumping straight to 1L will delay first approval. How should Clinical Pharmacology architect an integrated FrontRunner + Optimus + Pragmatica master strategy?",
-    "walkthroughZh": "下一代靶向拓朴异构酶 I 载荷 ADC 药物 ADC-118 在末线（3L+）NSCLC 取得惊艳 52% ORR，但细看剂量数据暗藏杀机：4.8 mg/kg 与 6.4 mg/kg 疗效几乎打平（48% vs 52%），但 6.4 mg/kg 的重度致命间质性肺病（ILD）风险竟暴涨 4.5 倍（9% vs 2%）！当团队想按老套路拿 6.4 mg/kg 先冲末线单臂加速批准时，FDA 肿瘤卓越中心（OCE）直接亮出三大王牌组合拳：① Project FrontRunner：劝阻高撤市风险的末线单臂 AA，强推直接进军一线随机对照「一试验双终点（One-Trial Approach）」兼顾早期 AA 与 OS 确证；② Project Optimus：严正质询 6.4 vs 4.8 mg/kg 必须在一线确证前完成随机剂量优化；③ Project Pragmatica：鼓励采用宽入组、精简安全收集的实用型高效三期设计！内部瞬间撕裂：ClinOps 趁机提议把全部 PK 和生物标志物采血一刀砍光变成「零 PK 实用试验」，商业部担忧直奔一线会耽误首个获批。临床药理如何运筹帷幄，用 TGI-OS 联立建模 + 2-in-1 选量 + 极简高信息量稀采 PK 打通 FDA 肿瘤新范式？",
+    "walkthroughZh": "ADC-118 的末线 NSCLC 数据显示，4.8 与 6.4 mg/kg 的 ORR 为 48% 与 52%，≥3 级 ILD 为 2% 与 9%。≥3 级包含重度、危及生命及死亡事件，不能将 9% 解读为死亡率。转向一线时，应重新比较剂量，预设对照和随访，并判断哪些数据可以精简而不影响安全监测。",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -114,8 +114,8 @@
         "label": "方案 A：拒绝 FDA Project FrontRunner 建议，坚持以 6.4 mg/kg 高剂量优先推进单臂末线（3L+）NSCLC 加速批准，并在末线获批后再单独规划一线三期试验",
         "summaryZh": "顶风逆行违背 FDA OCE Project Optimus 与 FrontRunner 双重明确反馈，自撞撤市与拒审南墙。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA 已在书面纪要中明确指出 6.4 mg/kg 未获剂量优化论证（ILD 暴涨 4.5 倍且 ORR 仅多 4%）且不鼓励末线单臂 AA；强推该方案极高概率面临部分临床暂停（Partial Clinical Hold）或 BLA 审评拒批/强行要求重做剂量优化。",
-        "scientificCritiqueZh": "在一线体质较好、预期生存较长患者中，高剂量诱发的 9% 致命 ILD 风险将严重抵消微小缩瘤增量；末线单臂也无法剥离既往多线治疗混杂。",
+        "regulatoryRiskZh": "本例中两组 ≥3 级 ILD 的观察比例为 9% 与 2%，相差 7 个百分点，比值为 4.5。ORR 相差 4 个百分点。缺少精度和可比性评估时，不能单凭这些点估计支持高剂量，也不能据此预判审评结果。",
+        "scientificCritiqueZh": "末线队列的 ≥3 级 ILD 比例不能当成一线患者的致死风险。需核对基线肺部疾病、既往治疗、观察时长和死亡原因，单臂数据难以分离这些影响。",
         "crossFunctionalImpactZh": "既失去一线 5 倍商业蓝海，又因忽视 FDA 明确指导导致整个项目陷入漫长监管拉锯战。"
       },
       {
@@ -123,7 +123,7 @@
         "label": "方案 B：实施 FrontRunner + Optimus + 精准实用化三合一 1L 一试验方案：Part 1 三臂随机优化 4.8 vs 6.4 mg/kg（借 TGI-OS、ctDNA 与载荷-ILD 选定 4.8 mg/kg），Part 2 宽入组实用确证兼顾双终点 AA+OS 并留 3 管顺带稀采 PK/ADA",
         "summaryZh": "用随机对照的一线研究先比较 4.8 和 6.4 mg/kg 的活性、ILD 和长期耐受性，再按预设选择与多重性规则推进确证阶段。把 TGI、ctDNA 及暴露模型用于支持选量。扩大入组时保留必要安全监测、分层 PK 和 ADA，并提前讨论中期终点能支持何种申报。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 精准呼应 FDA OCE Project FrontRunner、Project Optimus（2024 终稿）、Project Pragmatica 及 FDA ADC 临床药理终稿指南（2024）全部监管期望，极易获得快速通道/实时肿瘤审评（RTOR）优先支持。",
+        "regulatoryRiskZh": "随机比较剂量、一线研究和有选择地精简采集分别回应不同证据需求。是否适用快速通道或 RTOR 另有条件，需与审评团队讨论。",
         "scientificCritiqueZh": "用纵向 TGI-OS 联立模型在 12 周即精准映射长期 OS 获益（避免高剂量 ILD 拖累远期生存），并科学区隔了「已上市老药极简实用（S2302）」与「首次申报 NME 精准实用化（Lean D-Optimal PK）」的临床药理底线。",
         "crossFunctionalImpactZh": "商业直攻 5 倍一线大市场，运营借实用化大幅削减中心负担与入组时长，临床药理以极简稀采守住全部特殊人群与 ILD 安全定标！"
       },
@@ -132,7 +132,7 @@
         "label": "方案 C：完全照搬 PRAGMATICA-LUNG（S2302）极简模板开展 ADC-118 一线试验，直接砍掉全部 PK 采血、游离载荷定量、ADA 免疫原性检测与所有非致死 AE 收集，仅以 6.4 mg/kg 单剂量直奔 OS 终点",
         "summaryZh": "生搬硬套已上市老药的极简实用模板套用于首次申报 NME ADC，酿成注册临床药理数据全线真空。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "PRAGMATICA-LUNG 针对的是已获批成熟药物；对于 NME ADC，完全缺失多分析物 PK（完整 ADC + 游离载荷）、ADA 与剂量优化数据必遭 FDA OCP 拒绝受理（RTF），且隐匿的 Gr 2–3 早期 ILD 若不采集监测将酿成致死安全事故！",
+        "regulatoryRiskZh": "成熟疗法的简化经验不能直接移用于新 ADC。应保留多分析物 PK、ADA、剂量调整和各级 ILD 监测，才能分析暴露、耐受性与给药方案之间的关系。",
         "scientificCritiqueZh": "没有 4.8 vs 6.4 mg/kg 优化直接把 9% ILD 的高剂量推向一线，且零 PK 采集导致无法完成肝肾不全、体重分层与载荷 E-R 说明书定标。",
         "crossFunctionalImpactZh": "看似入组飞快，实则建起一座没有地基的空中楼阁，BLA 递交日即全面崩塌。"
       },
@@ -327,7 +327,7 @@
     "workplaceTemplate": {
       "title": "FDA OCE/OCP Type B Strategic Proposal — ADC-118 FrontRunner 1L One-Trial + Pragmatica Master Architecture",
       "templateType": "FDA OCE / OCP Joint Type B Meeting Executive Summary",
-      "contentEn": "EXECUTIVE SUMMARY — ADC-118 INTEGRATED FRONTRUNNER, OPTIMUS & PRAGMATICA 1L STRATEGY\n\n1. Project FrontRunner (1L One-Trial Approach): Replaces late-line single-arm AA with a single randomized 1L NSCLC controlled study supporting Accelerated Approval on interim ORR/PFS (~22 months) and Regular Approval on mature OS (~36 months) under strict alpha-splitting and firewall controls.\n2. Project Optimus Frontline Dose Optimization (Part 1): Randomizes N=150 1L patients (1:1:1 to 4.8 mg/kg, 6.4 mg/kg Q3W, and SOC) with multi-analyte PK (intact ADC, total mAb, unconjugated Topo-I payload), Week 4/8 ctDNA, and longitudinal 12-week TGI-OS joint modeling + payload-ILD E-R to definitively select the optimal dose before Part 2 expansion.\n3. Fit-for-Purpose Project Pragmatica Elements (Part 2): Expands eligibility to real-world ECOG 0–2, stable brain metastases, and mild/moderate organ impairment; streamlines safety reporting to Grade >=3 AEs, ALL-grade ILD/pneumonitis monitoring, SAEs, and dose modifications; embeds 3 opportunistic clinic-visit PK/ADA draws (C1D1 EOI, C1D21 trough, C4D1 steady-state trough) to satisfy FDA 2024 ADC NME labeling requirements with minimal site burden.",
+      "contentEn": "EXECUTIVE SUMMARY — ADC-118 FIRST-LINE STRATEGY\n\n1. Discuss a randomized NSCLC trial with regulators. Interim ORR and PFS at approximately 22 months and OS at approximately 36 months are planning assumptions. Specify estimands, multiplicity control, interim access and follow-up before considering either approval pathway.\n2. Randomize 150 patients across 4.8 mg/kg, 6.4 mg/kg every three weeks and standard care. Compare response, duration, dose modifications and ILD alongside multi-analyte PK. Use ctDNA and tumor dynamics as exploratory evidence. Prespecify how to proceed if no dose has an acceptable benefit-risk profile.\n3. Assess eligibility and monitoring for patients with ECOG 0–2, stable brain metastases or organ impairment. Maintain required safety reporting and active surveillance for ILD of every grade. Validate sampling times, analyte stability and the adequacy of sparse PK and ADA data before expanding to community sites.",
       "usageNotesZh": "用于 FDA OCE 与 OCP 联合 Type B 战略沟通包首页摘要，完美融合 FrontRunner、Optimus、Pragmatica 与 2024 ADC 指南四大监管主线。"
     }
   },
@@ -437,7 +437,7 @@
         "provenanceBasisZh": "基于 Project Pragmatica 精简实用型设计中「基层社区肿瘤医院（Community Oncology Sites）」采血处理条件有限的真实运营挑战。",
         "titleZh": "基层社区肿瘤中心缺乏 -80°C 超低温冰箱与专业实验室技术员——如何确保 3 管实用稀采 PK 样本不因操作失误报废？",
         "titleEn": "Community Oncology Sites Lack -80°C Freezers — Designing Foolproof Pragmatic PK Collection Kits",
-        "triggerContextZh": "为了兑现 Project Pragmatica「让社区基层医院无缝参研」的目标，Part 2 新纳入了 45 家缺乏 I 期临床药理中心配置的小型社区肿瘤诊所——这些中心既没有 -80°C 冰箱，也没有专职采血计时员！如果套用传统精密 ADC 生物分析 SOP（冰浴 15 分钟离心、分装 4 管、-80°C 冻存），社区中心必然爆发大面积方案违背与样本报废！",
+        "triggerContextZh": "本例拟新增 45 家社区中心，部分缺少超低温冰箱或专职采样人员。应把采血至分离的时间、储运条件和各分析物的稳定性要求与现场能力逐项比较，先验证替代流程再扩大入组。",
         "downstreamCascadeZh": "若社区中心 PK 采血时间记录混乱或因 -20°C 存放导致载荷脱落（Linker Cleavage），不仅会污染 PopPK 游离载荷真实浓度，还会引发 FDA OSIS 数据完整性核查质疑。",
         "involvedGroups": [
           "Bioanalytical",
@@ -557,7 +557,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Part 1 dose optimization relies on 12-week TGI-OS modeling and early ctDNA alongside ORR and ILD safety to select 4.8 mg/kg over 6.4 mg/kg before OS matures. How do you address uncertainty that higher dose intensity at 6.4 mg/kg might yield superior long-term OS in high-tumor-burden subgroups?",
         "reviewerConcernZh": "FDA OCE 与 OCP 核查 4.8 mg/kg 选量是否会在高肿瘤负荷（TMDD 抗原沉没或高扩散风险）亚群中错失额外生存获益。",
-        "rebuttalStrategyZh": "呈递按基线肿瘤负荷四分位分层的完整 ADC/游离载荷暴露-TGI-OS 敏感性分析：① 在全部肿瘤负荷分位（包括最高 25% 负荷亚群），4.8 mg/kg 均已达靶点饱和与缩瘤斜率平台（kd 0.170 vs 0.184/wk 差异 <8%）；② 相反，6.4 mg/kg 导致实际相对剂量强度（RDI）因毒降至 78%（4.8 mg/kg 为 94%）且 9% 致命 ILD 直接拉高早期死亡风险，跨全亚群预测 OS HR 均为 4.8 mg/kg 占优（0.68 vs 0.75）！",
+        "rebuttalStrategyZh": "以 4.8 mg/kg 为参照，缩瘤参数从 0.170 增至 0.184/周，增幅约 8.2%。相对剂量强度分别为 94% 和 78%。应按肿瘤负荷检查估计区间、停药与随访差异。模型预测 HR 0.68 和 0.75 取决于对照与关联假设，不能确证生存获益或靶点饱和。",
         "fallbackPlanZh": "在 Part 1 数据监测中保留 iDMC 预设核查门槛：若高肿瘤负荷亚群出现明显剂量-缩瘤分离且 ILD 经早期激素管控显著下降，可按预案启动基于肿瘤负荷或体重封顶的精准暴露调整。"
       },
       {
@@ -580,7 +580,7 @@
     "studyDesignBlueprint": {
       "studyTitle": "ADC-118-FRONTIER-01: Integrated Project FrontRunner 1L One-Trial Seamless Optimus + Fit-for-Purpose Pragmatica Master Study",
       "provenanceTag": "TEACHING_ADAPTATION",
-      "objectiveZh": "在单一一线随机对照主方案中，依次完成 Project Optimus 随机双剂量优化（4.8 vs 6.4 mg/kg）、一线中期 ORR/PFS 加速批准与成熟 OS 常规确证，同时借实用型宽入组与极简 3 管稀采 PK 加速招募并 100% 达标 FDA 2024 ADC NME 注册要求。",
+      "objectiveZh": "在一线随机研究中比较 4.8 和 6.4 mg/kg，评价获益与风险后再决定是否扩展。预设 ORR、PFS 和 OS 分析，并评估稀疏采样是否足以支持多分析物 PK 和免疫原性评价。",
       "designSummaryZh": "全球多中心、开放标签（盲态独立中心影像/统计防火墙）、2-in-1 无缝一线随机对照 NSCLC 试验。Part 1（Optimus 优化期，N=150）：1:1:1 随机入 4.8 mg/kg、6.4 mg/kg Q3W 与 SOC，7 个月内依 ORR、12 周 TGI-OS 预测、ctDNA 清零与载荷-ILD E-R 锁定优胜剂量；Part 2（Pragmatica 实用确证期，N=430）：1:1 续扩优胜剂量 vs SOC，放宽纳入 ECOG 0–2、稳定脑转移及轻中度肝肾损，采用 ICH E19 分层安全收集 + 3 管顺带稀采 PK，于全员 100% 随机完毕后对前 240 例行中期 AA 分析，继续随访至 36 个月 OS 最终分析。",
       "cohortsAndSampleSizeZh": "总样本量 N = 580 例（Part 1 150 例 + Part 2 430 例）；优胜剂量组与 SOC 组各纳入 ~265 例用于最终 OS 确证（90% 把握度检出 HR = 0.72，alpha 拆分 0.005 中期 AA + 0.020 最终 OS）。",
       "pkSamplingAndBioanalysisZh": "Part 1 采集 7 点精炼多分析物 PK + Week 4/8 ctDNA；Part 2 仅在常规给药日顺带抽取 3 管（C1D1 输液结束峰、C1D21 谷、C4D1 稳态谷+ADA），采用社区诊所友好型抗水解 -20°C 预制扫码采血盒，经 ICH M10 验证同步定量完整 ADC、总抗体与游离载荷。",
