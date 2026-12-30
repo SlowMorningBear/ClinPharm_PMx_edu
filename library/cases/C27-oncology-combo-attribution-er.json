@@ -135,14 +135,98 @@
     "simulatorTitleZh": "肿瘤联合剂量优化（Project Optimus）二维暴露-疗效 vs 重叠毒性治疗窗模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：定位双药高暴露叠加的“毒性悬崖”——为何降量反而提升长期获益",
-        "instructionZh": "在 Project Optimus 暴露-效应治疗窗模拟器中，先将暴露推至高剂量区间（对应 400 mg KRS + 60 mg SHP 伴 1.7× CYP3A 增敏），观察疗效已处于平台但 Grade ≥3 毒性概率冲破 50%，导致大量患者停药/减量；再将暴露回调 ~35%（模拟 KRS 回调至 250 mg 暴露匹配），观察疗效几乎无损而 3 级以上毒性大幅回落！",
-        "takeawayZh": "在联合疗法中，高暴露重叠区往往位于疗效曲线的饱和平坦段、却正中安全曲线的陡峭爬升段——主动回调暴露可显著提高长期相对剂量强度（RDI）！"
+        "title": "实验 1 · 从名义输入回调到实际暴露差",
+        "instructionZh": "载入本案参数。保留 D50,abs 200 mg、EC50,eff 30 µg·h/mL。使用单药曲线作对照。记录候选剂量 400 mg 的 AUCss、ORR 和 Grade ≥3 AE。将候选剂量降低 35% 到 260 mg，再读三项。比较 AUC 的相对降幅是否也为 35%。",
+        "takeawayZh": "单药滑块没有第二种药的浓度或相互作用参数。不能用这两点验证联用时的毒性或协同。",
+        "task": {
+          "id": "C27-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保留 D50,abs 200 mg、EC50,eff 30 µg·h/mL。使用单药曲线作对照。",
+          "stepsZh": [
+            "记录候选剂量 400 mg 的 AUCss、ORR 和 Grade ≥3 AE。",
+            "将候选剂量降低 35% 到 260 mg，再读三项。比较 AUC 的相对降幅是否也为 35%。"
+          ],
+          "checks": [
+            {
+              "labelZh": "400 mg 的AUCss",
+              "value": 80,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "400 mg 的ORR",
+              "value": 47.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "400 mg 的Grade ≥3 AE",
+              "value": 57,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "260 mg 的AUCss",
+              "value": 67.83,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "260 mg 的ORR",
+              "value": 44.8,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "260 mg 的Grade ≥3 AE",
+              "value": 40.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "AUC 从 80 降到 67.83，降幅约 15.2%。",
+            "ORR 与 AE 的百分点变化也不同。"
+          ]
+        }
       },
       {
-        "title": "实验 2：利用两档暴露梯度确立二维 E-R 辨识度",
-        "instructionZh": "对比仅单一高暴露点 vs 拉开中/高两档暴露梯度的 E-R 曲线覆盖范围，体会为何至少需要两组不同暴露水平才能可靠估计 Emax/EC50 并向 FDA 证明已选定最优联合剂量。",
-        "takeawayZh": "没有剂量/暴露梯度就没有可辨识的 E-R 归因模型——这是 FDA 2024 Project Optimus 强制要求早期随机多剂量对比的底层统计原因。"
+        "title": "实验 2 · 单药梯度能识别第二种药的贡献吗？",
+        "instructionZh": "载入本案参数。候选剂量先设为 200 mg。另作手算，假设共同暴露因子为 1.7。记录 200 和 400 mg 两个单药点的 AUCss。只在纸上把 200 mg 的 AUC 乘以 1.7，与 400 mg 单药点比较。核对界面有无联合效应项。",
+        "takeawayZh": "区分 PK 引起的暴露改变与同等暴露下的额外反应，需要组分对照和联合观测。",
+        "task": {
+          "id": "C27-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。候选剂量先设为 200 mg。另作手算，假设共同暴露因子为 1.7。",
+          "stepsZh": [
+            "记录 200 和 400 mg 两个单药点的 AUCss。",
+            "只在纸上把 200 mg 的 AUC 乘以 1.7，与 400 mg 单药点比较。核对界面有无联合效应项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "200 mg 的单药 AUCss",
+              "value": 60,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "400 mg 的单药 AUCss",
+              "value": 80,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "低输入点的假想联用 AUC",
+              "value": 102,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            }
+          ],
+          "rubricZh": [
+            "低输入点在这个假设下反而有更高暴露。",
+            "不能把名义输入较低且反应较强直接解释为药效协同。"
+          ]
+        }
       }
     ],
     "formulas": [

@@ -150,14 +150,86 @@
     "simulatorTitleZh": "Pre-IND Redfern 30× hERG 游离安全边际与种属蛋白结合（fu）漂移诊断引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：还原 CMX-750 的「14× hERG 红灯 + 3.3× 种属 fu 漂移」双重陷阱",
-        "instructionZh": "将「体外 hERG IC50」调至 4.5 µM、「预测人治疗总 Cmax」调至 3.0 µM、「人血浆游离分数 fu_human」调至 0.10、「毒理动物游离分数 fu_tox」调至 0.03（并将代谢物比例暂保持 <10%）。观察上方卡片：人游离峰浓 Cmax,u = 0.30 µM，Redfern 边际仅 15×（红灯告警！），而「种属 fu 漂移倍率」亮起 3.33× 黄色警示！",
-        "takeawayZh": "动物血浆结合越紧（fu_tox 远小于 fu_human），按「总血浆浓度」算出来的动物安全窗就越虚高！Pre-IND 心脏安全与毒理覆盖必须一律剥离蛋白结合，按游离浓度 Cmax,u 硬核对齐。"
+        "title": "实验 1 · 把总峰值换成游离峰值再比较",
+        "instructionZh": "载入本案参数。设 IC50 4.5 µM、人体 fu 0.10、动物 fu 0.03，保留总 Cmax 3 µM。读取人 Cmax,u、Redfern hERG 边际和种属 fu 漂移倍率。另用总峰值作分母手算 IC50 / Cmax，把这个错误口径与卡片并列。",
+        "takeawayZh": "病理风险不能直接从一个比值推出。体外试验条件和体内游离暴露都需确认。",
+        "task": {
+          "id": "C75-E1",
+          "simulatorType": "fih_safety_margin_mist",
+          "startZh": "载入本案参数。设 IC50 4.5 µM、人体 fu 0.10、动物 fu 0.03，保留总 Cmax 3 µM。",
+          "stepsZh": [
+            "读取人 Cmax,u、Redfern hERG 边际和种属 fu 漂移倍率。",
+            "另用总峰值作分母手算 IC50 / Cmax，把这个错误口径与卡片并列。"
+          ],
+          "checks": [
+            {
+              "labelZh": "游离峰值",
+              "value": 0.3,
+              "tolerance": 5e-05,
+              "unit": "µM"
+            },
+            {
+              "labelZh": "按游离峰值的边际",
+              "value": 15,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fu 漂移倍率",
+              "value": 3.33,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "误用总峰值的商",
+              "value": 1.5,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "按游离峰值计算为 15 倍。",
+            "用总峰值只得 1.5 倍，相差人体游离分数的倒数。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟 37°C 最佳实践复测 + 缓释降峰（Peak-to-Trough 削峰）如何跨过 30× 红线",
-        "instructionZh": "保持 fu_human = 0.10，先将「体外 hERG IC50」上调至 7.5 µM（模拟 37°C 实测槽液浓度消除低温与吸附假象后效价修正），再将「预测人治疗总 Cmax」从 3.0 µM 降至 2.2 µM（模拟 BID 分次或缓释削峰保持相同 AUC 但降低 Cmax）。观察 Redfern 边际跃升至 34.1× 变绿！",
-        "takeawayZh": "QTc 延长由峰浓度 Cmax,u 驱动而非 AUC 驱动：当游离边际处于 10–30× 灰区时，最佳实践 hERG 复测、缓释/分次削峰与早期 SAD C-QTc 建模构成最具威力的定量降险组合拳。"
+        "title": "实验 2 · 分别改变效价和暴露，追踪边际来源",
+        "instructionZh": "载入本案参数。令人体 fu 0.10、动物 fu 0.03、总 Cmax 3 µM，IC50 先用 4.5 µM。记录边际，再单独把 IC50 改为 7.5 µM，记录第二次边际。保留 IC50 7.5，把总 Cmax 改为 2.2 µM。第三次读边际，判断哪一步跨过 30 倍教学线。",
+        "takeawayZh": "手调 IC50 没有验证温度或吸附假说。越过经验参考线也不能排除 QTc 风险。",
+        "task": {
+          "id": "C75-E2",
+          "simulatorType": "fih_safety_margin_mist",
+          "startZh": "载入本案参数。令人体 fu 0.10、动物 fu 0.03、总 Cmax 3 µM，IC50 先用 4.5 µM。",
+          "stepsZh": [
+            "记录边际，再单独把 IC50 改为 7.5 µM，记录第二次边际。",
+            "保留 IC50 7.5，把总 Cmax 改为 2.2 µM。第三次读边际，判断哪一步跨过 30 倍教学线。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原边际",
+              "value": 15,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "只改 IC50 后",
+              "value": 25,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "再改总峰值后",
+              "value": 34.1,
+              "tolerance": 0.05,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "三次分别为 15、25 和 34.1 倍。",
+            "第一步改变分子，第二步改变分母。"
+          ]
+        }
       }
     ],
     "formulas": [

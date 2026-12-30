@@ -142,14 +142,80 @@
     "simulatorTitleZh": "Pre-IND FIH 起始剂量三角互证（FDA 2005 NOAEL MRSD vs MABEL vs 暴露封顶）引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：演练 SPL-980 从食蟹猴 NOAEL（Km=12）换算成人起始剂量 MRSD，并区分「起始安全底线」与「单剂爬坡暴露封顶」",
-        "instructionZh": "选择「非肿瘤小分子」与「食蟹猴 (Km=12)」，将「动物 NOAEL」设为 3.0 mg/kg（对应 4,000 ng·h/mL 稳态 AUC）、「FDA 2005 安全系数 SF」设为 10×、「人源体外 MABEL EC20」设为 15 nM、「人/动物靶点亲和力敏化比」设为 1.0×、「预测人清除率 CL」设为 5.0 L/hr：观察右侧柱状图中的「HED」「NOAEL MRSD」与「药理 MABEL」对比，确认健康成人 SAD 的稳妥起跑点（远低于 4,000 ng·h/mL 视网膜红线）！",
-        "takeawayZh": "FDA 2005 指南的 SF ≥ 10 用于锁定「保守起始剂量（MRSD）」，而健康人单剂 SAD 在实时 PK 门控与眼科 OCT 监测下，可从保守 MRSD 平稳向上递增至 50% 慢性视网膜 NOAEL 封顶（2,000 ng·h/mL），精准绘出全血 mRNA 剪接 EC50！"
+        "title": "实验 1 · 体表面积与视网膜暴露是同一种量吗？",
+        "instructionZh": "载入本案参数。选择非肿瘤小分子和食蟹猴。用另一组教学假设，动物输入 3 mg/kg，SF 10。保留 MW 420 Da，调 EC20 为 15 nM、敏化比为 1、CL 为 5 L/h。记录 HED 及 MRSD 左值。记录药理 MABEL，逐项列出单位。查看工具是否输出视网膜 AUC。",
+        "takeawayZh": "不能把一个质量数值和以 ng·h/mL 表示的暴露上限直接排序。还缺少系统到组织的分布证据。",
+        "task": {
+          "id": "C98-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。选择非肿瘤小分子和食蟹猴。用另一组教学假设，动物输入 3 mg/kg，SF 10。",
+          "stepsZh": [
+            "保留 MW 420 Da，调 EC20 为 15 nM、敏化比为 1、CL 为 5 L/h。记录 HED 及 MRSD 左值。",
+            "记录药理 MABEL，逐项列出单位。查看工具是否输出视网膜 AUC。"
+          ],
+          "checks": [
+            {
+              "labelZh": "体表面积 HED",
+              "value": 58.38,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 10 的 MRSD",
+              "value": 5.838,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "EC20 药理量",
+              "value": 0.756,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "这三个结果均以 mg 表示。",
+            "局部 AUC 还需浓度和时间维度，工具没有该终点。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟「人/动物靶点亲和力敏化比」升高或切换「高风险激动生物药」模式，体会不同模态的 FIH 风险分级",
-        "instructionZh": "保持其他参数不变，将「人/动物靶点亲和力敏化比」从 1.0× 拖高至 5.0× 或切换至「高风险激动生物药」模式：观察「推荐 FIH 起始剂量」如何立刻由毒理 NOAEL MRSD 自动切换为药理 MABEL 主导，思考为何不同药物模态（可逆小分子 vs 不可逆 AAV 基因疗法 vs 免疫激动剂）必须采取截然不同的 FIH 路径！",
-        "takeawayZh": "FIH 路径与起始剂量从无一刀切模板：必须综合药物模态可逆性、靶点亲和力种属差、毒理可监测性及健康人 PD 标志物可得性做出个体化定量决策。"
+        "title": "实验 2 · 敏化比能替代入组人群的选择吗？",
+        "instructionZh": "载入本案参数。恢复食蟹猴 12 mg/kg、SF 15、EC20 3.5 nM 及 CL 14 L/h。把敏化比设为 1，记录药理量和 MRSD。将敏化比改为 5，核对 MABEL 及 MRSD 左值。列出决定患者或健康人研究可行性还要考虑的证据。",
+        "takeawayZh": "外周剪接信号、视网膜风险和潜在获益回答不同问题。调节敏化比不能证明某一人群会获益。",
+        "task": {
+          "id": "C98-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。恢复食蟹猴 12 mg/kg、SF 15、EC20 3.5 nM 及 CL 14 L/h。",
+          "stepsZh": [
+            "把敏化比设为 1，记录药理量和 MRSD。",
+            "将敏化比改为 5，核对 MABEL 及 MRSD 左值。列出决定患者或健康人研究可行性还要考虑的证据。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 1 的 MABEL",
+              "value": 0.49392,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的 MABEL",
+              "value": 0.098784,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的 MRSD",
+              "value": 15.568,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "说明药理量变为原来的五分之一，毒理输入未变。",
+            "两个情景的变化都不涉及病程。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -184,7 +250,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "SPL-980 罕见病 First-in-Patient 审慎起点（SF=15 + 视网膜安全窗）",
-      "targetHintZh": "针对不可跳过视网膜信号的罕见病，比较患者安全起点与有效药理浓度的距离。",
+      "targetHintZh": "核对体表面积与药理换算的单位。工具无法判断视网膜风险、入组人群或病程相关的获益。",
       "params": {
         "modalityMode": "NON_ONC_SMALL_MOL",
         "toxSpecies": "CYNO",

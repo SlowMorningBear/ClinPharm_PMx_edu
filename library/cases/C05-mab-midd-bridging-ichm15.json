@@ -140,14 +140,86 @@
     "simulatorTitleZh": "等日均输入量下的稳态暴露比较（Q3W 与 Q6W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1 · 均值相同，峰谷也相同吗？",
+        "title": "实验 1 · 均值匹配能保证峰谷匹配吗？",
         "instructionZh": "重置到案例预设，保留体重 75 kg 和典型清除率 0.22 L/day。按桥接组除以参考组，核对稳态 Cavg 比值 100%、Ctrough 比值 66.7%、Cmax 比值 155.9%。",
-        "takeawayZh": "两组单位时间的输入量相同，谷浓度比值却低于练习下限 75%。单看均值无法判断峰谷是否都匹配，也不能据此判定临床等效。"
+        "takeawayZh": "相同平均暴露可以对应更低的谷值和更高的峰值。课堂阈值不足以证明疗效相同或免除研究。没有受体占有率或疾病结局数据。",
+        "task": {
+          "id": "C05-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。保留体重 75 kg、典型 CL 0.22 L/天，参考 200 mg 每 21 天，桥接 400 mg 每 42 天。",
+          "stepsZh": [
+            "按各自单次输入量除以间隔，比较两组日均输入。",
+            "以参考为分母读稳态 Cavg、Ctrough、Cmax 比值。对照课堂标准，找出未通过的一项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "稳态 Cavg 比值",
+              "value": 100,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "稳态 Ctrough 比值",
+              "value": 66.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "稳态 Cmax 比值",
+              "value": 155.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "日均输入相同，Cavg 比值为 100%。",
+            "谷值比低于 75%，峰值比仍低于 220%。"
+          ]
+        }
       },
       {
-        "title": "实验 2 · 清除率变化会改变哪一项判断？",
+        "title": "实验 2 · 清除率较高时，比例和绝对值怎样变化？",
         "instructionZh": "重置后仅把「典型清除率 CL」调到 0.35 L/day。比较两次读数，桥接组稳态谷浓度从 18.84 降至 7.07 µg/mL，Ctrough 比值降至 51.3%，Cavg 比值仍为 100%。",
-        "takeawayZh": "清除率同时影响两组，均值比值保持不变。谷浓度比值在两种情景下都低于练习下限。模型没有受体占有率数据，不能推断靶点覆盖。"
+        "takeawayZh": "在较高 CL 下只核对平均值比例，会漏掉绝对暴露与谷值比例的下降。",
+        "task": {
+          "id": "C05-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。维持 75 kg 和预设两组间隔。稳态卡片下方两数中，前者为桥接组。",
+          "stepsZh": [
+            "读出典型 CL 0.22 L/天的桥接组稳态谷浓度。",
+            "仅把典型 CL 改为 0.35 L/天，读取桥接组谷浓度及 Ctrough 和 Cavg 比值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原桥接组谷浓度",
+              "value": 18.84,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "调整后桥接组谷浓度",
+              "value": 7.07,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "调整后 Ctrough 比值",
+              "value": 51.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "调整后 Cavg 比值",
+              "value": 100,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "两组采用相同 CL，所以平均浓度之比消去了 CL。",
+            "谷浓度比仍会随消除速度改变。"
+          ]
+        }
       }
     ],
     "formulas": [

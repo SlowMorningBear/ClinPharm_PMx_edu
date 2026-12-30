@@ -135,14 +135,92 @@
     "simulatorTitleZh": "固定体重下的全身暴露代理模型（Q30D 与 Q12W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1 · 相同单次输入量，不同间隔",
+        "title": "实验 1 · 相同单次输入量为什么得到不同均值？",
         "instructionZh": "重置到案例预设。比较参考组每 30 天与桥接组每 84 天的理论稳态均值，分别为 81.01 和 28.93 µg/mL。用 30 ÷ 84 核对 Cavg 比值 35.7%，再读出 Ctrough 比值 20%。",
-        "takeawayZh": "拉长间隔会降低单位时间输入量。第 168 天恰好是桥接组的周期末，参考组仍在周期内，曲线终点不能当作两组稳态谷浓度。"
+        "takeawayZh": "这里的固定体重与间隔只是对照。未模拟婴儿成熟、5 kg 分层或体外循环导致的突然丢失。",
+        "task": {
+          "id": "C22-E1",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。采用模型的 40 kg 固定体重、典型 CL 0.06 L/天。此处不代表婴幼儿体重。",
+          "stepsZh": [
+            "比较参考 100 mg 每 30 天与桥接 100 mg 每 84 天。读 Cavg 卡下方两项，左为桥接、右为参考。",
+            "用 100 × 30 ÷ 84 核对 Cavg 百分比，再读 Ctrough 比值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "参考稳态均值",
+              "value": 81.01,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "桥接稳态均值",
+              "value": 28.93,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "Cavg 比值",
+              "value": 35.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "Ctrough 比值",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "单次量相同但间隔拉长，日均输入降低。",
+            "谷浓度比又比均值比更小。"
+          ]
+        }
       },
       {
-        "title": "实验 2 · 分清固定体重与随时间生长",
+        "title": "实验 2 · 改变固定体重能模拟生长吗？",
         "instructionZh": "重置后仅把「患者体重」从 40 kg 调到 75 kg。桥接组稳态均值从 28.93 降至 19.84 µg/mL，Cavg 比值仍为 35.7%，Ctrough 比值变为 19.2%。",
-        "takeawayZh": "这是两次独立的固定体重模拟。下方代码另含动态生长模型，不能把滑块的两端连成婴儿生长曲线或据此确定体重分档。"
+        "takeawayZh": "两次独立的固定体重计算无法代表同一儿童的生长历程。也不能把入参范围外的体重代入界面解读。",
+        "task": {
+          "id": "C22-E2",
+          "simulatorType": "mab_regimen_bridge",
+          "startZh": "载入本案参数。参考和桥接的单次输入均为 100 mg。先保留体重 40 kg。",
+          "stepsZh": [
+            "读 Cavg 卡下方左侧桥接组均值。",
+            "只把体重调到 75 kg。记录桥接均值、Cavg 比值与 Ctrough 比值，检查曲线中是否有体重轨迹。"
+          ],
+          "checks": [
+            {
+              "labelZh": "40 kg 桥接均值",
+              "value": 28.93,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "75 kg 桥接均值",
+              "value": 19.84,
+              "tolerance": 0.005,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "75 kg 的 Cavg 比值",
+              "value": 35.7,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "75 kg 的 Ctrough 比值",
+              "value": 19.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "固定体重较大的情景中桥接均值变小，但两组平均值相除仍为 35.7%。",
+            "区分两次固定体重的独立比较和同一婴儿生长过程中的连续变化。"
+          ]
+        }
       }
     ],
     "formulas": [

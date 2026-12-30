@@ -150,14 +150,92 @@
     "simulatorTitleZh": "FIH SAD/MAD 爬坡步长、超比例非线性（β）与 EMA 暴露封顶实时演练引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：还原 CNX-770 超比例非线性（β = 1.35）叠加 24h 半衰期蓄积的 MAD 越界悬崖",
-        "instructionZh": "保持默认「2× 标准翻倍」、Cohort 1 = 10 mg、「剂量比例幂指数 β」= 1.35、「消除半衰期 t1/2」= 24 hr、「MAD Q24H」及「GLP NOAEL 暴露红线 Cap」= 350 µg·h/mL。观察曲线：蓝线（SAD 单次 AUC）在 Cohort 4（80 mg）仍在 350 红线下方看似完全安全，但橙线（MAD 稳态 AUC_ss）因 R_ac = 2.0× 叠加 β = 1.35 飙升，早在 Cohort 4 即猛烈击穿 NOAEL 红线触发停药警示！",
-        "takeawayZh": "这就是为什么绝不能凭「SAD 80 mg 单次安全」就贸然开跑 MAD 80 mg QD！实测 SAD 单剂暴露必须覆盖拟定 MAD 稳态预测暴露（且叠加非线性系数），才具备交错启动资格。"
+        "title": "实验 1 · 单次观察能替代重复输入审查吗？",
+        "instructionZh": "载入本案参数。选择 2× 标准翻倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。读 R_ac 和首个超限队列编号。按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。",
+        "takeawayZh": "模型没有首名受试者的观察、事件时点或审查等待期，不能用数值越线代替哨兵观察。",
+        "task": {
+          "id": "C77-E1",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。选择 2× 标准翻倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。",
+          "stepsZh": [
+            "读 R_ac 和首个超限队列编号。",
+            "按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。"
+          ],
+          "checks": [
+            {
+              "labelZh": "R_ac",
+              "value": 2,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "首次超限队列",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "第三队列首个间隔",
+              "value": 261.85,
+              "tolerance": 0.05,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "第三队列稳态间隔",
+              "value": 523.7,
+              "tolerance": 0.05,
+              "unit": "µg·h/mL"
+            }
+          ],
+          "rubricZh": [
+            "第 3 个队列的首个间隔低于 350，稳态间隔却高于它。",
+            "首个间隔不等于单次总 AUC。"
+          ]
+        }
       },
       {
-        "title": "实验 2：切换「改良斐波那契（Modified Fibonacci）」并测试实时收紧步长如何保全最大安全剂量",
-        "instructionZh": "保持 β = 1.35、t1/2 = 24 hr、Cap = 350 µg·h/mL，点击上方将爬坡策略从「2× 标准翻倍」切换为「改良斐波那契」；观察随着高剂量步长由 2× 逐步收敛至 1.67× -> 1.5× -> 1.33×，MAD 曲线平稳逼近而不至于一脚踩空大幅冲穿 NOAEL 红线！",
-        "takeawayZh": "当实时 PK 揭示幂指数 β > 1.25 时，按 EMA 2017 指南立刻自动将爬坡步长由 2× 收紧至 ≤1.5×（或改良斐波那契）并用实时暴露封顶护航，是防止非线性暴露爆炸的最有效量化护栏。"
+        "title": "实验 2 · 收窄步长后应重读哪两张卡？",
+        "instructionZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。按预设「改良斐波那契」读首个超限队列及未超限最高量。仅切到「2× 标准翻倍」并重读。指出两个方案中的第 4 队列能否直接配对。",
+        "takeawayZh": "方案中各部分的启动条件还取决于实际数据。换一组剂量点并没有模拟食物效应或老年亚组。",
+        "task": {
+          "id": "C77-E2",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。",
+          "stepsZh": [
+            "按预设「改良斐波那契」读首个超限队列及未超限最高量。",
+            "仅切到「2× 标准翻倍」并重读。指出两个方案中的第 4 队列能否直接配对。"
+          ],
+          "checks": [
+            {
+              "labelZh": "改良序列首次超限队列",
+              "value": 5,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "改良序列未超限最高量",
+              "value": 25,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "翻倍首次超限队列",
+              "value": 4,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "翻倍未超限最高量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "在第 4 个队列，改良序列输入 25 mg，翻倍序列输入 40 mg。",
+            "此时只有后者超过课堂上限。"
+          ]
+        }
       }
     ],
     "formulas": [

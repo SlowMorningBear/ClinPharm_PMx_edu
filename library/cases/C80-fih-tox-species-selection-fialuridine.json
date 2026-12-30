@@ -150,14 +150,86 @@
     "simulatorTitleZh": "跨种属敏感性假设 · 比较模型输入与独立安全证据",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1 · 哪一项是输入假设？",
-        "instructionZh": "加载本案预设，记录人/动物靶点亲和力敏化比与安全系数。只改变敏化比，比较界面各读数，并指出哪些输入需要额外证据。",
-        "takeawayZh": "敏化比是模型输入。Lee 等讨论的转运体定位不能直接给出这项参数，更不能据此推定肝损伤发生率。"
+        "title": "实验 1 · 种属敏感性是观测还是假设？",
+        "instructionZh": "载入本案参数。确认食蟹猴、SF 30、EC20 1.5 nM、敏化比 10。记录「药理 MABEL」和「人等效剂量 HED」。仅把敏化比调到 1，再读同两项。找出界面中关于人源转运和 mtDNA 的直接观测。",
+        "takeawayZh": "输入设为 10 并未验证物种特异机制。这个模型不能用来复现 FIAU 的临床肝损伤。",
+        "task": {
+          "id": "C80-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。确认食蟹猴、SF 30、EC20 1.5 nM、敏化比 10。",
+          "stepsZh": [
+            "记录「药理 MABEL」和「人等效剂量 HED」。",
+            "仅把敏化比调到 1，再读同两项。找出界面中关于人源转运和 mtDNA 的直接观测。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 10 的 MABEL",
+              "value": 0.01368,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "原 HED",
+              "value": 291.89,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 1 的 MABEL",
+              "value": 0.1368,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "调整后 HED",
+              "value": 291.89,
+              "tolerance": 0.005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "说明 HED 未变，MABEL 增为十倍。工具中找不到这两类直接观测。",
+            "解释靶点结合与细胞内转运的区别，指出敏化比不能代表线粒体内药物浓度。"
+          ]
+        }
       },
       {
-        "title": "实验 2 · 算术保守性与证据缺口",
-        "instructionZh": "恢复预设，只改变安全系数。查看缩放读数是否改变，再检查界面有没有反映临床肝损伤或 mtDNA 观测的输入。",
-        "takeawayZh": "改变安全系数会影响算术结果，不能解决物种相关性或终点可复现性问题。模拟器没有拟合 FIAU 的临床或动物结局。"
+        "title": "实验 2 · 安全系数能补足缺失的肝毒性证据吗？",
+        "instructionZh": "载入本案参数。恢复敏化比 10，使用 15 mg/kg 的食蟹猴输入。读取 SF 30 时的 MRSD 左值。只将 SF 改为 60。对照 MRSD 和「药理 MABEL」，判断哪些原始证据随之增加。",
+        "takeawayZh": "缩小课堂换算值不能填补肝毒性终点、长期观察和跨研究可重复性的证据缺口。",
+        "task": {
+          "id": "C80-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。恢复敏化比 10，使用 15 mg/kg 的食蟹猴输入。",
+          "stepsZh": [
+            "读取 SF 30 时的 MRSD 左值。",
+            "只将 SF 改为 60。对照 MRSD 和「药理 MABEL」，判断哪些原始证据随之增加。"
+          ],
+          "checks": [
+            {
+              "labelZh": "SF 30 的 MRSD",
+              "value": 9.73,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 60 的 MRSD",
+              "value": 4.865,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 60 的 MABEL",
+              "value": 0.01368,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "解释 MRSD 减半而药理量未变，证据数量也未变。",
+            "区分未复现明显急性肝毒性和观察到线粒体毒性分子标志物，两者可以同时成立。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -192,7 +264,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "NUC-800 毒理种属相关性论证与人独有靶器官毒性（放大安全系数 SF=30）",
-      "targetHintZh": "观察当传统动物缺少人独有线粒体转运体时，收紧安全系数 SF=30 与药理底线定标。",
+      "targetHintZh": "检查种属敏化与安全系数假设。人独有的转运机制尚属假说，工具没有肝损伤、转运或线粒体观测。",
       "params": {
         "modalityMode": "NON_ONC_SMALL_MOL",
         "toxSpecies": "CYNO",

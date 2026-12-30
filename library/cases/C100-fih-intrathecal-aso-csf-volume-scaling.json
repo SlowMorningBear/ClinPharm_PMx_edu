@@ -142,14 +142,86 @@
     "simulatorTitleZh": "FIH 起始剂量三角互证引擎：演示常规 BSA/NOAEL 与局部隔室/高敏安全系数边界差异",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比食蟹猴 NOAEL 在常规 10× 与 DRG 不可逆神经毒高戒备安全系数（30×）下的起始剂量落差",
-        "instructionZh": "选择「非肿瘤小分子」（用于演示 FDA 2005 MRSD 框架）与「食蟹猴 (Km=12)」，将「动物 NOAEL」调至 2.5 mg/kg（对应 4.5–5 kg 猴 10–12 mg），先看「FDA 2005 安全系数 SF = 10×」与调高至「SF = 30×」时柱状图中 NOAEL MRSD 的剧烈收紧，思考为何局部隔室（CSF 10× 容积比）与全身 BSA（Km 折扣）给出截然不同的 HED 基线！",
-        "takeawayZh": "常规 BSA 缩放假设药物均匀分布并受全身基础代谢清除控制，而鞘内 ASO 局限在 140 mL 脑脊液隔室中；面对不可逆 DRG 神经元毒性，必须先换用正确的「CSF 容积标尺（10×）」算出 100 mg 人等效 NOAEL，再施加严格安全系数（≥10× NOAEL / 30× LOAEL）锁死 10 mg 起点！"
+        "title": "实验 1 · 全身换算与脑脊液尺度为何不同？",
+        "instructionZh": "载入本案参数。保留食蟹猴，将动物输入改为 2.5 mg/kg。本题只读全身体表面积换算。记录 SF 10 下的 HED 和 MRSD 左值。再把 SF 改为 30，只记录 MRSD。独立手算两个虚构腔室的容积比，较大者 150 mL、较小者 15 mL。核对界面是否有这两个输入。",
+        "takeawayZh": "全身 BSA 换算没有刻画 CSF 流动、局部分布和背根神经节暴露。局部风险不能通过加大 SF 自动解决。",
+        "task": {
+          "id": "C100-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留食蟹猴，将动物输入改为 2.5 mg/kg。本题只读全身体表面积换算。",
+          "stepsZh": [
+            "记录 SF 10 下的 HED 和 MRSD 左值。再把 SF 改为 30，只记录 MRSD。",
+            "独立手算两个虚构腔室的容积比，较大者 150 mL、较小者 15 mL。核对界面是否有这两个输入。"
+          ],
+          "checks": [
+            {
+              "labelZh": "全身 HED",
+              "value": 48.65,
+              "tolerance": 0.005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 10 的 MRSD",
+              "value": 4.865,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 30 的 MRSD",
+              "value": 1.622,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "大腔室与小腔室的容积比",
+              "value": 10,
+              "tolerance": 0,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "SF 从 10 提高至 30 只改变 MRSD 的除数，分别对应同一个 HED 的十分之一和三十分之一。",
+            "容积比是另算的无量纲量，不能直接同 HED 的 mg 比较。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动「人源体外 MABEL EC20」与「人/动物靶点亲和力敏化比」，验证序列特异性物种差异对起始剂量的二次约束",
-        "instructionZh": "保持食蟹猴参数不变，将「人/动物靶点亲和力敏化比」从 1× 拉升至 5×（模拟 ASO 反义序列与人源靶 mRNA 100% 匹配但与食蟹猴存在 1 个碱基错配导致人源药理更强），观察右侧「药理 MABEL」柱与「推荐 FIH 起始剂量」如何自动切换为 MABEL 主导！",
-        "takeawayZh": "对于序列高度特异性的鞘内 ASO，若人源序列亲和力显著高于食蟹猴（甚至为人类特异性突变等位基因），必须叠加「靶点药理 MABEL」与「CSF 容积毒理 NOAEL」双轨取小值，绝不可只看动物毒理！"
+        "title": "实验 2 · 一个序列错配能确定敏化倍数吗？",
+        "instructionZh": "载入本案参数。恢复本案高风险模式，保留 EC20 4 nM、CL 0.04 L/h 和分子量 7200 Da。把敏化比设为 1，记录药理 MABEL。只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。",
+        "takeawayZh": "即使已知存在一个碱基错配，也不能由错配数推出五倍差异。还需独立的功能效应和局部组织证据。",
+        "task": {
+          "id": "C100-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。恢复本案高风险模式，保留 EC20 4 nM、CL 0.04 L/h 和分子量 7200 Da。",
+          "stepsZh": [
+            "把敏化比设为 1，记录药理 MABEL。",
+            "只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。"
+          ],
+          "checks": [
+            {
+              "labelZh": "敏化比 1 的药理量",
+              "value": 0.027648,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的药理量",
+              "value": 0.0055296,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "敏化比 5 的 HED",
+              "value": 194.59,
+              "tolerance": 0.005,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "在模型里敏化比位于分母。",
+            "HED 只依赖动物输入和物种换算，没有读取 ASO 序列。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -184,7 +256,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ASO-100 鞘内（IT）ASO 按脑脊液容积缩放（非体重）FIH 定标",
-      "targetHintZh": "以高风险大分子/局部分布逻辑复核食蟹猴 10 mg IT NOAEL 向人 CSF 容积缩放的安全起点。",
+      "targetHintZh": "仅演示全身体表面积换算和药理敏感性。模型不支持脑脊液（CSF）容积缩放、鞘内分布或背根神经节毒性计算。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",

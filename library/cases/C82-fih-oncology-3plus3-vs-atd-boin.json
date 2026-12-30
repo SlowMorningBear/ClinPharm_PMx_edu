@@ -142,14 +142,92 @@
     "simulatorTitleZh": "FIH SAD/MAD 爬坡策略、幂模型非线性（β）与暴露封顶模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：目睹 β = 1.35 超比例非线性 + 24h 半衰期蓄积如何引爆 MAD 稳态越界！",
-        "instructionZh": "保持起始剂量 10 mg、半衰期 t1/2 = 24 hr、MAD Q24H（R_ac ≈ 2.0×）、NOAEL Cap = 350 µg·h/mL、β = 1.35：先切换「2× 标准翻倍」，观察红线（NOAEL Cap）在哪一队列被 MAD 稳态橙线猛烈击穿（触顶停药队列提示）；再将 β 调回 1.00（线性），对比线性与超比例非线性在 Cohort 5–6 造成的巨大暴露落差！",
-        "takeawayZh": "当 β = 1.35 且存在 2 倍稳态蓄积时，高剂量继续盲目 2× 翻倍会使稳态 AUC 单步暴涨 2.55×，瞬间击穿毒理暴露上限；唯有实时监测 β 并在非线性区间主动降速方能化险为夷。"
+        "title": "实验 1 · 先排除剂量比例性的影响",
+        "instructionZh": "载入本案参数。保留起始 10 mg、2× 标准翻倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。把 β 调到 1.35，读取首个超限队列及未超限最高量。仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。",
+        "takeawayZh": "这里没有 DLT 计数。超限队列编号不能当作 3+3 或 BOIN 确定的最大耐受剂量。",
+        "task": {
+          "id": "C82-E1",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。保留起始 10 mg、2× 标准翻倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。",
+          "stepsZh": [
+            "把 β 调到 1.35，读取首个超限队列及未超限最高量。",
+            "仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "β 1.35 首次超限队列",
+              "value": 3,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "β 1.35 未超限最高量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "β 1 首次超限队列",
+              "value": 5,
+              "tolerance": 0,
+              "unit": "号"
+            },
+            {
+              "labelZh": "β 1 未超限最高量",
+              "value": 80,
+              "tolerance": 0.05,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "半衰期与输入间隔均为 24 h，R_ac 都为 2，不受 β 改变影响。",
+            "首次超限位置相差两个队列，来自同一输入下的暴露响应差异。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比「改良斐波那契」vs「ATD → BOIN」的爬坡节奏与安全封顶边界",
-        "instructionZh": "保持 β = 1.35、NOAEL Cap = 350 µg·h/mL，依次切换顶部按钮「改良斐波那契」与「ATD → BOIN」，并尝试把「MAD 给药间隔」从 Q24H 切换为 Q12H（观察蓄积比 R_ac 从 2.0× 飙升至 3.4× 后最大安全稳态剂量如何急剧收缩！）。",
-        "takeawayZh": "「ATD → BOIN」前期高速穿越安全低剂量、后期在非线性与蓄积高危区切换精细步长并严守暴露红线，是兼顾爬坡速度与患者安全的量化最优解。"
+        "title": "实验 2 · 策略名称和间隔分别改变了什么？",
+        "instructionZh": "载入本案参数。设起始 10 mg、β 1.35、半衰期 24 h、Cap 350 µg·h/mL，先选 Q24H。先选「改良斐波那契」，再选「ATD → BOIN」，分别记下未超限最高量。保留第二种序列，只切到 MAD Q12H，读 R_ac 和未超限最高量。",
+        "takeawayZh": "按钮切换的是预设倍率序列。没有按观察到的毒性更新分配，无法比较 BOIN 与其他设计的选择概率。",
+        "task": {
+          "id": "C82-E2",
+          "simulatorType": "fih_sad_mad_escalation",
+          "startZh": "载入本案参数。设起始 10 mg、β 1.35、半衰期 24 h、Cap 350 µg·h/mL，先选 Q24H。",
+          "stepsZh": [
+            "先选「改良斐波那契」，再选「ATD → BOIN」，分别记下未超限最高量。",
+            "保留第二种序列，只切到 MAD Q12H，读 R_ac 和未超限最高量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "改良序列 Q24H 最高未超限量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "ATD 序列 Q24H 最高未超限量",
+              "value": 20,
+              "tolerance": 0.05,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "Q12H 的 R_ac",
+              "value": 3.41,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "ATD 序列 Q12H 最高未超限量",
+              "value": 10,
+              "tolerance": 0.05,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "两种 Q24H 序列虽然不同，最高未超限量相同。",
+            "改间隔后 R_ac 增大，该读数降低。"
+          ]
+        }
       }
     ],
     "formulas": [

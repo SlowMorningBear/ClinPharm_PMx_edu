@@ -142,14 +142,110 @@
     "simulatorTitleZh": "Project Optimus 吸收饱和、暴露-疗效/安全与临床效用指数（CUI）交互实验室",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：探索吸收饱和下的边际收益递减",
-        "instructionZh": "将候选剂量滑块依次拖至 240 mg、480 mg 与 960 mg（保持 D50_abs = 140 mg），观察 AUC、ORR、Grade ≥3 AE 以及每日片剂数的同步变化。",
-        "takeawayZh": "从 480 mg 翻倍到 960 mg 时，系统 AUC 仅微增约 12%、ORR 几乎不再上升（平台期），但未吸收的药物留在胃肠道叠加局部毒性，使 Grade ≥3 AE 飙升、临床效用指数（CUI）明显恶化！"
+        "title": "实验 1 · 两次翻倍，边际收益相同吗？",
+        "instructionZh": "载入本案参数。保持 D50,abs 140 mg、EC50,eff 35 µg·h/mL 和 120 mg/片。把「评估候选剂量」从 240 调至 480，再到 960 mg，每次记录 AUCss 和 ORR。比较相邻两次 ORR 的百分点增量，再读每日片数和 Grade ≥3 AE 的变化方向。",
+        "takeawayZh": "吸收饱和与效应饱和分属两层。即使剂量翻倍，AUC 与 ORR 也未翻倍。",
+        "task": {
+          "id": "C02-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保持 D50,abs 140 mg、EC50,eff 35 µg·h/mL 和 120 mg/片。",
+          "stepsZh": [
+            "把「评估候选剂量」从 240 调至 480，再到 960 mg，每次记录 AUCss 和 ORR。",
+            "比较相邻两次 ORR 的百分点增量，再读每日片数和 Grade ≥3 AE 的变化方向。"
+          ],
+          "checks": [
+            {
+              "labelZh": "240 mg 的AUCss",
+              "value": 60,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "240 mg 的ORR",
+              "value": 31.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "480 mg 的AUCss",
+              "value": 73.55,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "480 mg 的ORR",
+              "value": 33.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "960 mg 的AUCss",
+              "value": 82.91,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "960 mg 的ORR",
+              "value": 35.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "两次 ORR 约增加 2.8 和 1.4 个百分点，片数为 2、4、8，AE 没有随收益增量一同缩小。",
+            "用 480 到 960 mg 的结果说明，暴露增长减缓并不意味着每日片数也会停止增长。"
+          ]
+        }
       },
       {
-        "title": "实验 2：为什么盲目降到 180–240 mg 也有掉疗效风险？",
-        "instructionZh": "将候选剂量降至 180 mg 并适当提高 EC50_eff（例如拖至 50 µg·h/mL 模拟耐药克隆需要更高谷浓度），观察 240 mg 与 480 mg 之间的 ORR 落差。",
-        "takeawayZh": "这正是 Sotorasib PMR 中 240 mg ORR 数值低于 960 mg 的定量映射——选定随机对比的两个剂量臂时，低剂量臂不能选在陡峭爬坡段下方，而应卡在平台肩部！"
+        "title": "实验 2 · 提高半数效应暴露后，低输入段如何变化？",
+        "instructionZh": "载入本案参数。保留吸收参数，先将评估候选剂量设为 240 mg。记录 EC50,eff 35 时的 ORR。只把 EC50,eff 改为 50 µg·h/mL，再读 ORR 和 AUCss。保持 EC50,eff 50，将候选剂量依次调到 180、480 mg，记录 ORR。检查哪一项输入改变吸收。",
+        "takeawayZh": "改变效应参数不能证明存在耐药克隆。本页也没有稳态谷浓度或基因型观测。",
+        "task": {
+          "id": "C02-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保留吸收参数，先将评估候选剂量设为 240 mg。",
+          "stepsZh": [
+            "记录 EC50,eff 35 时的 ORR。只把 EC50,eff 改为 50 µg·h/mL，再读 ORR 和 AUCss。",
+            "保持 EC50,eff 50，将候选剂量依次调到 180、480 mg，记录 ORR。检查哪一项输入改变吸收。"
+          ],
+          "checks": [
+            {
+              "labelZh": "240 mg 的基线 ORR",
+              "value": 31.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "240 mg 的调整后 ORR",
+              "value": 25.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "240 mg 的调整后 AUCss",
+              "value": 60,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "180 mg 的调整后 ORR",
+              "value": 23.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "480 mg 的调整后 ORR",
+              "value": 28.8,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "仅升高 EC50 会降低同一 AUC 下的反应。240 mg 时 AUC 仍为 60。",
+            "180 mg 的片数向上取整只表示负担，模型并未按两整片重新算 AUC。"
+          ]
+        }
       }
     ],
     "formulas": [

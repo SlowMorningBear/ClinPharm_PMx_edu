@@ -150,14 +150,92 @@
     "simulatorTitleZh": "无交叉反应单抗 MABEL 主导 FIH 起始剂量三角互证引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比「无效猴 100 mg/kg 假 NOAEL」与「人源全血 STAT6 MABEL」的千倍风险落差",
-        "instructionZh": "选择「高风险激动生物药」（触发严格 MABEL 主导模式）、毒理种属选「食蟹猴 (Km=12)」，将动物 NOAEL 拉满至 100 mg/kg、SF = 10×、人源体外 MABEL EC20 设为 0.15 nM、亲和力敏化比设为 10×、预测人 CL = 0.01 L/hr（约 0.24 L/d）、MW = 150000 Da。观察「NOAEL MRSD」高达数百毫克而「药理 MABEL」严控于极低微/毫克量级的悬殊反差。",
-        "takeawayZh": "在无交叉反应种属中，表观 NOAEL 毫无靶点毒性含义；唯有以人源原代细胞 IC10–IC20（MABEL）锚定首剂浓度，才能把未知人类在体靶点风险牢牢锁死在安全可控范围内！"
+        "title": "实验 1 · 没有靶点交叉结合时，换算会停止吗？",
+        "instructionZh": "载入本案参数。使用高风险激动生物药、食蟹猴 100 mg/kg、敏化比 25 和 EC20 0.20 nM。记录 MRSD 左值与 MABEL。注意敏化比滑块最大值。把动物输入改为 50 mg/kg，再读两项。检查是否存在「完全不结合」选项。",
+        "takeawayZh": "即使种属与靶点不相关，算术仍能返回数字。替代抗体的结合和功能可比性需要另行评价。",
+        "task": {
+          "id": "C89-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。使用高风险激动生物药、食蟹猴 100 mg/kg、敏化比 25 和 EC20 0.20 nM。",
+          "stepsZh": [
+            "记录 MRSD 左值与 MABEL。注意敏化比滑块最大值。",
+            "把动物输入改为 50 mg/kg，再读两项。检查是否存在「完全不结合」选项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "100 mg/kg 的 MRSD",
+              "value": 194.595,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "100 mg/kg 的 MABEL",
+              "value": 0.000340992,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "50 mg/kg 的 MRSD",
+              "value": 97.297,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "50 mg/kg 的 MABEL",
+              "value": 0.000340992,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "MRSD 随输入减半，MABEL 未变。",
+            "比值 25 是有限假设，界面不能表达靶点完全不结合。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验典型人 IgG1 清除率（0.15–0.35 L/d）不确定性对 MABEL 起始剂量的影响",
-        "instructionZh": "将「预测人清除率 CL」在合理人 IgG1 区间微调，并把「人源体外 MABEL EC20」从 0.15 nM（IC20）切换至 0.80 nM（IC50）进行比对，观察推荐起始剂量的敏感区间。",
-        "takeawayZh": "对于经典非激动/Fc 沉默型拮抗单抗（如 XCR-890），由于人 IgG1 初始血浆容积 V1 高度守恒（~3.0 L，CV < 25%），即便缺乏食蟹猴 PK 数据，基于先验人 IgG1 PK 与体外 IC20–IC50 亦可精准可靠地锚定首剂 Cmax 而不受跨种属缩放误差困扰！"
+        "title": "实验 2 · 低清除率下的单位和效应定义",
+        "instructionZh": "载入本案参数。保留 MW 148000 Da、敏化比 25 和体外 EC20 0.20 nM。先记录 CL 0.012 L/h 时的药理量，把 CL 换算成 L/天。将 CL 改为 0.014 L/h，记录 MABEL。再将 EC20 改为 0.80 nM，保持 CL 不变并重读。",
+        "takeawayZh": "把 EC20 数字改为 0.80 不会自动变成 IC50。抑制与激活终点、反应幅度及其测量条件应单独说明。",
+        "task": {
+          "id": "C89-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留 MW 148000 Da、敏化比 25 和体外 EC20 0.20 nM。",
+          "stepsZh": [
+            "先记录 CL 0.012 L/h 时的药理量，把 CL 换算成 L/天。",
+            "将 CL 改为 0.014 L/h，记录 MABEL。再将 EC20 改为 0.80 nM，保持 CL 不变并重读。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原始 MABEL",
+              "value": 0.000340992,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "原 CL 换算为每天",
+              "value": 0.288,
+              "tolerance": 0.0005,
+              "unit": "L/天"
+            },
+            {
+              "labelZh": "只改 CL 后的 MABEL",
+              "value": 0.000397824,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "再改 EC20 后的 MABEL",
+              "value": 0.0015913,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "先把初始 CL 乘以 24 换成 L/天。单独把 CL 改到 0.014 L/h 会把药理量放大到原来的 7/6。",
+            "后一步将药理量放大四倍。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -192,7 +270,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "XCR-890 无种属交叉反应（ICH S6(R1)）纯人源药理 MABEL 定标",
-      "targetHintZh": "由于动物无靶点结合（NOAEL 无毒理意义），以人源 EC20=0.2 nM 药理 MABEL 锁定 FIH 起点。",
+      "targetHintZh": "在假设动物缺乏靶点结合时，辨别仍能计算的数字和缺乏依据的种属外推。敏化比只作情景输入。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",

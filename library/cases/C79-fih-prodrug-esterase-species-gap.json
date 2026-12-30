@@ -150,14 +150,92 @@
     "simulatorTitleZh": "临床前→人 PK 预测与跨种属酶学断层诊断引擎（异速缩放 vs 食蟹猴校正 vs 人肝细胞 IVIVE）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比「啮齿类主导的朴素异速缩放」与「食蟹猴/人肝细胞 IVIVE」在种属酶学断层下的巨大分歧！",
-        "instructionZh": "将「大鼠清除率 CL (0.25 kg)」拉高至 75 mL/min/kg（模拟大鼠血浆高表达 Ces1c 驱动的超快前药水解清除），将「食蟹猴清除率 CL (5 kg)」调至 5.5 mL/min/kg、「比格犬清除率 CL (10 kg)」调至 6.0 mL/min/kg，并将「人肝细胞 CL_int,u」调低至 4 µL/min/10^6（模拟人肝 CES1 对大位阻酯基极差的水解活性）。观察上方卡片：异速缩放指数 b 出现严重偏移告警，而「人肝细胞 IVIVE」预测的真实人水解清除率远低于啮齿类异速缩放结果！",
-        "takeawayZh": "当大鼠/小鼠存在人源缺失的血浆高活性酶（如 Ces1c）或人源独有高表达非 CYP 酶（如醛氧化酶 AO）时，多物种异速缩放会被啮齿类极端端点彻底拉偏！此时必须以「人源原代肝细胞/肠 S9 IVIVE + 最接近人类酶谱的食蟹猴」作为主预测锚点。"
+        "title": "实验 1 · 大鼠单位体重清除率很高，指数就会很大吗？",
+        "instructionZh": "载入本案参数。把大鼠、食蟹猴和比格犬 CL 分别设为 75、5.5、6 mL/min/kg。保留 fu 比 1.3。设人肝细胞 CL_int,u 为 4，AO 设为 0。读取 b 和 RoE 卡片下的朴素值。分别读食蟹猴 fu 校正及肝细胞 IVIVE。比较三种结果的排序。",
+        "takeawayZh": "前药消失还可能来自其他途径。表中的 CL 分歧无法定位 CES 水解，更不能直接推断活性母药暴露。",
+        "task": {
+          "id": "C79-E1",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。把大鼠、食蟹猴和比格犬 CL 分别设为 75、5.5、6 mL/min/kg。保留 fu 比 1.3。",
+          "stepsZh": [
+            "设人肝细胞 CL_int,u 为 4，AO 设为 0。读取 b 和 RoE 卡片下的朴素值。",
+            "分别读食蟹猴 fu 校正及肝细胞 IVIVE。比较三种结果的排序。"
+          ],
+          "checks": [
+            {
+              "labelZh": "回归指数 b",
+              "value": 0.26,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "朴素 CL",
+              "value": 4.56,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "猴校正 CL",
+              "value": 15.52,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "IVIVE CL",
+              "value": 7.16,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "指数约 0.26，未触发 b 大于 1 时的脑重校正。朴素值低于肝细胞预测。",
+            "小体重物种单位体重 CL 偏高可使总清除率对体重的斜率变平。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟切换到 CES1 优化备份前药 PRX-791（人肝细胞水解速率提升 25 倍）后的转化收敛",
-        "instructionZh": "将「人肝细胞 CL_int,u」从 4 µL/min/10^6 拉升至 95 µL/min/10^6（模拟 PRX-791 精准契合人肝 CES1 催化口袋后的高速首过激活），同时保持食蟹猴清除率 16 mL/min/kg、fu 比值 1.0×。观察「肝细胞 IVIVE」与「食蟹猴 fu 校正」预测值高度收敛，预示人类首过转化高效且可预测！",
-        "takeawayZh": "真正优秀的口服前药绝不靠大鼠血浆测出来的「假高利用度」，而是必须在人原代肝细胞/肠 S9（验证 CES1/2 高效水解）与低血浆 CES 的食蟹猴模型中同时实现快速、完全的定向母药释放！"
+        "title": "实验 2 · 提高内在清除能让两种预测收敛吗？",
+        "instructionZh": "载入本案参数。将食蟹猴 CL 设为 16 mL/min/kg、fu 比设为 1、AO 占比设为 0。把肝细胞 CL_int,u 设为 4，记录 IVIVE 和食蟹猴 fu 校正 CL。只改 CL_int,u 至 95 µL/min/10⁶ 细胞，重新读取两项。比较两种估计的相对位置。",
+        "takeawayZh": "提高的是总体内在清除参数。要判断前药转化效率，还需区分生成活性物的比例和母药自身清除。",
+        "task": {
+          "id": "C79-E2",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。将食蟹猴 CL 设为 16 mL/min/kg、fu 比设为 1、AO 占比设为 0。",
+          "stepsZh": [
+            "把肝细胞 CL_int,u 设为 4，记录 IVIVE 和食蟹猴 fu 校正 CL。",
+            "只改 CL_int,u 至 95 µL/min/10⁶ 细胞，重新读取两项。比较两种估计的相对位置。"
+          ],
+          "checks": [
+            {
+              "labelZh": "输入 4 的 IVIVE",
+              "value": 7.16,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 4 的猴校正值",
+              "value": 34.74,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 95 的 IVIVE",
+              "value": 60.51,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 95 的猴校正值",
+              "value": 34.74,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "内在清除增加至 23.75 倍。",
+            "IVIVE 从低于猴校正值变为高于它，两次都没有重合。"
+          ]
+        }
       }
     ],
     "formulas": [

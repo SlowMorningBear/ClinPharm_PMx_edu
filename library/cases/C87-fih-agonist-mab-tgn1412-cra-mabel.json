@@ -150,14 +150,92 @@
     "simulatorTitleZh": "FIH 起始剂量三角互证引擎（NOAEL MRSD vs ICH S9 vs 人源 MABEL）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：还原 TGN1412 / AGN-401「毒理 NOAEL vs 药理 MABEL」逾百倍致命落差",
-        "instructionZh": "将模式切换至「高风险激动生物药」、毒理种属选「食蟹猴 (Km=12)」，设定动物 NOAEL = 30 mg/kg、安全系数 SF = 60×、人源体外 MABEL EC20 = 1.7 nM（~0.25 μg/mL）、人/动物靶点亲和力敏化比 = 8×、预测人 CL = 0.05 L/hr、MW = 150000 Da。对比柱状图中「NOAEL MRSD」与「药理 MABEL (EC20)」的悬殊倍差及系统推荐的最终主导规则。",
-        "takeawayZh": "对于激动型单抗，即便将毒理安全系数调高至 60×，NOAEL 推导的起始剂量依然远高于人源体外 MABEL 阈值；一旦存在 8 倍人/猴亲和力或 FcγR 敏化差，MABEL 必须一票否决 NOAEL 成为主导规则！"
+        "title": "实验 1 · 极小的药理量怎样读？",
+        "instructionZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。用 EC20 0.05 nM、敏化比 15 的预设读出 MABEL，保留小数点后的零。记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。",
+        "takeawayZh": "模型以一个浓度代表药理效应。大倍差不能用来重建某次历史事件，也不能预测细胞因子释放。",
+        "task": {
+          "id": "C87-E1",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。",
+          "stepsZh": [
+            "用 EC20 0.05 nM、敏化比 15 的预设读出 MABEL，保留小数点后的零。",
+            "记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。"
+          ],
+          "checks": [
+            {
+              "labelZh": "预设 MABEL",
+              "value": 0.00018,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 10 的 MRSD",
+              "value": 58.378,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 60 的 MRSD",
+              "value": 9.73,
+              "tolerance": 0.0005,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "SF 60 的 MABEL",
+              "value": 0.00018,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            }
+          ],
+          "rubricZh": [
+            "将 0.00018 mg 换为 0.18 µg，说明为何不能把微克的数值直接填入毫克栏。",
+            "SF 改变了毒理换算，未改变 EC20 的实验来源。"
+          ]
+        }
       },
       {
-        "title": "实验 2：敏感性演练——当 CRA EC20 从 1.7 nM 漂移至 0.5 nM 时的起始剂量重定标",
-        "instructionZh": "保持其余参数不变，将「人源体外 MABEL EC20」从 1.7 nM 逐步下调至 0.5 nM，观察推荐 FIH 起始剂量如何线性收缩，以及 MRSD/MABEL 倍差卡片如何跃升。",
-        "takeawayZh": "证明精准构建「生理相关人源交联 CRA」（而非粗糙干包被或盲目液相试验）对 FIH 起始剂量量级起决定性作用，直接决定了 Phase 1 需要多爬几个队列。"
+        "title": "实验 2 · 人源响应读数变化会怎样传播？",
+        "instructionZh": "载入本案参数。沿用食蟹猴与高风险激动生物药。改 SF 为 60、敏化比为 8、CL 为 0.05 L/h。把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。",
+        "takeawayZh": "若 EC20 来自两种不同的呈递条件，还需确认终点能否比较。仅凭这两个数不能代替全血或固相功能证据。",
+        "task": {
+          "id": "C87-E2",
+          "simulatorType": "fih_starting_dose_translator",
+          "startZh": "载入本案参数。沿用食蟹猴与高风险激动生物药。改 SF 为 60、敏化比为 8、CL 为 0.05 L/h。",
+          "stepsZh": [
+            "把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。",
+            "只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。"
+          ],
+          "checks": [
+            {
+              "labelZh": "1.70 nM 的药理量",
+              "value": 0.03825,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "1.70 nM 的 MRSD/MABEL",
+              "value": 254.372,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "0.50 nM 的药理量",
+              "value": 0.01125,
+              "tolerance": 5e-07,
+              "unit": "mg"
+            },
+            {
+              "labelZh": "0.50 nM 的 MRSD/MABEL",
+              "value": 864.865,
+              "tolerance": 0.05,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "药理量缩为原来的 0.50/1.70，MRSD/MABEL 增至 3.4 倍。",
+            "比较基于卡片，避免用已舍入的 MRSD 反推。"
+          ]
+        }
       }
     ],
     "formulas": [
@@ -192,7 +270,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "AGN-401 免疫激动单抗（TGN1412 教训）高敏 MABEL 强制接管",
-      "targetHintZh": "在 30 mg/kg 食蟹猴 NOAEL 与 0.05 nM 人源 MABEL 间，见证 MABEL 规则强制下调起始剂量 >1000×。",
+      "targetHintZh": "比较猴 NOAEL 的算术换算和人源 EC20 药理代理量。工具没有细胞因子反应或受体占有率数据。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",

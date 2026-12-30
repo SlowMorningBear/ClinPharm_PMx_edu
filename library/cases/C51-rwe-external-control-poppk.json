@@ -135,14 +135,104 @@
     "simulatorTitleZh": "单臂内部剂量/暴露–靶点压制–临床获益与安全性权衡（内部因果增信）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化 4 mg/kg vs 10 mg/kg 两档剂量在单臂内部的暴露-效应因果梯度",
-        "instructionZh": "对比低剂量暴露（模拟 4 mg/kg 处于 E-R 爬坡段，靶点抑制不足 70%）与高剂量暴露（模拟 10 mg/kg 稳居 ≥90% 靶点压制平台且毒性可控），观察有效缓解率/获益指标随暴露清晰攀升的梯度。",
-        "takeawayZh": "当外部对照臂天然面临未测混杂质疑时，单臂试验内部清晰且经基线严重度校正的“暴露 → 机制靶点压制 → 临床结局”单调梯度，是 FDA 审评官极其看重的独立因果铁证！"
+        "title": "实验 1 · 如何把按体重输入映射到固定量模型？",
+        "instructionZh": "载入本案参数。独立设定虚构体重 60 kg，模型中没有体重滑块。保留 D50,abs 240 mg。先按 4 和 10 mg/kg 分别乘 60 kg，得到两个固定输入值。把候选剂量依次设为这两个值，记录 AUCss 和 ORR。判断模型能否观测靶点抑制率。",
+        "takeawayZh": "若暴露和预后都受基线病情影响，单臂内的梯度可能有混杂。模型没有外部对照、索引日或倾向权重。",
+        "task": {
+          "id": "C51-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。独立设定虚构体重 60 kg，模型中没有体重滑块。保留 D50,abs 240 mg。",
+          "stepsZh": [
+            "先按 4 和 10 mg/kg 分别乘 60 kg，得到两个固定输入值。",
+            "把候选剂量依次设为这两个值，记录 AUCss 和 ORR。判断模型能否观测靶点抑制率。"
+          ],
+          "checks": [
+            {
+              "labelZh": "240 mg 的AUCss",
+              "value": 55,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "240 mg 的ORR",
+              "value": 52.8,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "600 mg 的AUCss",
+              "value": 78.57,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "600 mg 的ORR",
+              "value": 59.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "两个输入为 240 和 600 mg。",
+            "ORR 仅由预设曲线产生，不能用作靶点抑制率。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验过高剂量推升毒性的边界，锁定 10 mg/kg 最佳获益-风险点",
-        "instructionZh": "继续向更高剂量推演，观察疗效进入平台后安全性事件（3 级以上毒性）加速上扬的拐点，确认 10 mg/kg 位于最佳效毒平衡点。",
-        "takeawayZh": "即使在罕见病加速/外部对照路径下，仍须遵循剂量优化逻辑，证明所选注册剂量既充分压制致病通路又未过度放大安全负担。"
+        "title": "实验 2 · 平台段的额外反应能抵消不良事件吗？",
+        "instructionZh": "载入本案参数。保持疗效上限 72%、EC50,eff 28 µg·h/mL，比较两个固定输入。将候选剂量设为 600 mg，记录 ORR、Grade ≥3 AE 和负担卡下方的 CUI。改到 900 mg，再读三项。比较 ORR 与 AE 的百分点增量。",
+        "takeawayZh": "比较两个偏高输入不能证明其中任意一个全局最优，也不能修复外部对照中随访起点不一致造成的偏倚。",
+        "task": {
+          "id": "C51-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数。保持疗效上限 72%、EC50,eff 28 µg·h/mL，比较两个固定输入。",
+          "stepsZh": [
+            "将候选剂量设为 600 mg，记录 ORR、Grade ≥3 AE 和负担卡下方的 CUI。",
+            "改到 900 mg，再读三项。比较 ORR 与 AE 的百分点增量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "600 mg 的ORR",
+              "value": 59.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "600 mg 的Grade ≥3 AE",
+              "value": 52.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "600 mg 的CUI",
+              "value": -3.3,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "900 mg 的ORR",
+              "value": 60.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "900 mg 的Grade ≥3 AE",
+              "value": 67.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "900 mg 的CUI",
+              "value": -20.7,
+              "tolerance": 0.05,
+              "unit": "分"
+            }
+          ],
+          "rubricZh": [
+            "ORR 增加约 1.5 个百分点，AE 增加约 15.7 个百分点。",
+            "两点的 CUI 均为负值，较高输入的 CUI 更低。说明为什么权重 1.2 会让 AE 的增加影响排序。"
+          ]
+        }
       }
     ],
     "formulas": [

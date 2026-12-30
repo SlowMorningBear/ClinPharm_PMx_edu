@@ -142,14 +142,86 @@
     "simulatorTitleZh": "临床前→人 PK 预测引擎（肝细胞 IVIVE 低估与非 CYP 醛氧化酶 AO 清除陷阱）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 ONC-715 醛氧化酶（AO）清除黑洞——看朴素肝细胞 IVIVE 如何低估真实人体清除率 4–6 倍！",
-        "instructionZh": "将滑块调至「大鼠 CL = 16 mL/min/kg」、「食蟹猴 CL = 22 mL/min/kg」、「比格犬 CL = 5 mL/min/kg」、「血浆游离分数比 fu_人/fu_猴 = 1.0×」、「人肝细胞 CL_int,u = 15 µL/min/10^6」。先看「非 CYP 醛氧化酶（AO）占比 = 0」时的朴素预测，再把「AO 占比」逐步向右拉到 0.70–0.80！观察顶部卡片「肝细胞 IVIVE vs AO 真值」及柱状图中「朴素 IVIVE」与「AO 真值 CL」的断崖式撕裂！",
-        "takeawayZh": "即便常规大鼠/犬异速缩放与无 AO 校正的肝细胞 IVIVE 看似把人体 CL 稳稳压在 ~10 L/hr，只要非 CYP 醛氧化酶贡献超过 60–75%，人体真实全身清除率瞬间飙破 50–70 L/hr，口服生物利用度直接崩盘！"
+        "title": "实验 1 · AO 占比会等比例放大清除率吗？",
+        "instructionZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。把 AO 占比改为 0，记录卡片左值和右值。将 AO 占比改为 0.75，再读右值并与左值比较。检查放大倍数能否达到四倍。",
+        "takeawayZh": "工具用 1 + 2.2 × AO 占比放大内在清除项，再经过肝血流模型。情景输出不能当作实测人体真值。",
+        "task": {
+          "id": "C71-E1",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。",
+          "stepsZh": [
+            "把 AO 占比改为 0，记录卡片左值和右值。",
+            "将 AO 占比改为 0.75，再读右值并与左值比较。检查放大倍数能否达到四倍。"
+          ],
+          "checks": [
+            {
+              "labelZh": "无 AO 的 IVIVE",
+              "value": 20.9,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "无 AO 的情景 CL",
+              "value": 20.9,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "AO 0.75 的情景 CL",
+              "value": 40.04,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "无 AO 时两者相等。",
+            "改到 0.75 时约为原来的 1.92 倍，未达四倍。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察肝细胞 CL_int,u 在 Well-Stirred 肝脏模型下的非线性提取饱和与首过逃逸坍塌",
-        "instructionZh": "保持 AO 占比 = 0.75，将人肝细胞基础 CL_int,u 从 5 拖到 50 µL/min/10^6，对比高提取率下预测人 CL 逼近人体肝血流量（QH ≈ 87–90 L/hr）的趋势。",
-        "takeawayZh": "对于高 AO 清除底物，肝脏首过逃逸率 F_H = 1 - CL_H/Q_H 会跌破 0.25，不仅导致 FIH 口服暴露较预测暴跌 5–10 倍，还会因个体间人肝脏 AO 表达变异高达 10 倍以上造成失控的 PK 变异（CV > 100%）！"
+        "title": "实验 2 · 内在清除提高十倍，肝清除也提高十倍吗？",
+        "instructionZh": "载入本案参数。将 AO 占比固定为 0.75，模型的肝血流量设定为 90 L/h。人肝细胞 CL_int,u 先设 5，记录 IVIVE 和 AO 情景两个 CL。把同一输入改为 50 µL/min/10⁶ 细胞。重新记录，比较相对增幅及与 90 的距离。",
+        "takeawayZh": "高提取时血流限制更明显。模型没有肠道代谢或完整吸收过程，不能把肝提取率直接解释为总口服生物利用度。",
+        "task": {
+          "id": "C71-E2",
+          "simulatorType": "human_pk_ivive_allometry",
+          "startZh": "载入本案参数。将 AO 占比固定为 0.75，模型的肝血流量设定为 90 L/h。",
+          "stepsZh": [
+            "人肝细胞 CL_int,u 先设 5，记录 IVIVE 和 AO 情景两个 CL。",
+            "把同一输入改为 50 µL/min/10⁶ 细胞。重新记录，比较相对增幅及与 90 的距离。"
+          ],
+          "checks": [
+            {
+              "labelZh": "输入 5 的 IVIVE",
+              "value": 8.77,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 5 的 AO 情景",
+              "value": 20.03,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 50 的 IVIVE",
+              "value": 46.73,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            },
+            {
+              "labelZh": "输入 50 的 AO 情景",
+              "value": 66.7,
+              "tolerance": 0.005,
+              "unit": "L/h"
+            }
+          ],
+          "rubricZh": [
+            "输入扩大十倍，右侧情景 CL 只增加至约 3.3 倍。",
+            "两次结果均小于给定肝血流。"
+          ]
+        }
       }
     ],
     "formulas": [
