@@ -39,6 +39,8 @@ jobs:
         run: python scripts/check_accessibility.py dist
       - name: Check both worksheets and downloads for all tracks
         run: python scripts/check_assignments.py dist
+      - name: Check local HTML export and blinded review intake with a synthetic batch
+        run: python scripts/check_offline_forms.py --file-url
       - name: Check all case presets, readings and resets
         run: python scripts/check_exercises.py dist
       - name: Preserve failed browser check
