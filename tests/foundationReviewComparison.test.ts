@@ -190,3 +190,58 @@ it('accepts original version 1 sheets only by explicit opt-in with a visible war
   expect(compare('--allow-legacy').status).toBe(0);
   expect(read(join(output, 'summary.md'))).toContain('无法用册号验证评分映射');
 });
+
+function followUp() {
+  for (const i of [1, 2]) edit(i, rows => {
+    const qs = questions();
+    rows.forEach((row, n) => {
+      row[3] = String(qs[n].choices.find(c => c.correct)!.position);
+      row[4] = secret;
+      row[8] = '否';
+    });
+    if (i === 1) {
+      rows[0][3] = '待核';
+      rows[1][8] = '是';
+      rows[2][4] = '无';
+    }
+  });
+  expect(compare().status).toBe(0);
+  const file = join(packet, 'follow-up.csv');
+  const [header, ...rows] = read(join(output, 'differences.csv')).trim().split('\r\n');
+  rows[0] = rows[0].slice(0, -4) + ',证据,"结论,含逗号\n' + secret + '",保留原题,v1';
+  const save = () => writeFileSync(file, [header, ...rows].join('\r\n') + '\r\n');
+  const after = join(packet, 'owner/after');
+  return { rows, file, save, after, rerun: () => compare('--follow-up', file, '--out', after) };
+}
+
+it('tracks complete follow-up separately without copying private evidence or changing original totals', () => {
+  const { rows, file, save, after, rerun } = followUp();
+  rows.reverse();
+  save();
+  const original = read(file);
+  const run = rerun();
+  expect(run.status, run.stderr).toBe(0);
+  const summary = read(join(after, 'summary.md'));
+  expect(summary).toContain('有复核事项 3/40，其中已登记四栏 1/3。全册已登记 1/40');
+  expect(summary).toContain('尚待登记的标记题　Q02、Q03\n');
+  expect(summary).toContain('双方都选序号 | 39/40');
+  expect(summary).toContain('且双方均填依据并明确未见 | 37/40');
+  expect(summary + read(join(after, 'differences.csv')) + run.stderr + run.stdout).not.toContain(secret);
+  expect(read(file)).toBe(original);
+});
+
+it.each(['duplicate', 'missing', 'original', 'partial', 'reason', 'stamp'])('rejects invalid follow-up before writing (%s)', kind => {
+  const { rows, save, after, rerun } = followUp();
+  if (kind === 'duplicate') rows.push(rows[1]);
+  if (kind === 'missing') rows.pop();
+  if (kind === 'original') rows[0] = rows[0].replace(',待核,', ',1,');
+  if (kind === 'partial') rows[0] = rows[0].replace('保留原题', '　');
+  if (kind === 'reason') writeFileSync(sheet(1), read(sheet(1)).replace(secret, secret + '补充'));
+  if (kind === 'stamp') rows[3] = rows[3].replace('S-', 'X-');
+  save();
+  const run = rerun();
+  expect(run.status).not.toBe(0);
+  expect(run.stderr).toContain('复核表');
+  expect(run.stderr).not.toContain(secret);
+  expect(existsSync(after)).toBe(false);
+});

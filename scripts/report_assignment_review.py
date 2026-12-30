@@ -1,6 +1,7 @@
 """Summarize one offline assignment review batch. Never copy free-text answers or reviewer notes."""
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -10,7 +11,7 @@ from typing import NamedTuple
 DIMS = ['数据判断', '定量推理', '证据使用', '决策沟通']
 FIELDS = [*DIMS, '重大方向错误', '判断依据']
 SCORES = ['批号', '评阅人', '作品号', *FIELDS]
-DECISIONS = ['批号', '作品号', '甲原判', '乙原判', *FIELDS, '复核人代号', '量表需修订']
+DECISIONS = ['批号', '作品号', '甲原判', '乙原判', '原表摘要', *FIELDS, '复核人代号', '量表需修订']
 COHORTS = {'demo': '虚构演练', 'pilot': '试点', 'rollout': '扩展批次'}
 MISSING = {'absent': '未完成', 'technical': '技术原因', 'pending': '尚未到期', 'other': '其他'}
 PHASES = {'main': '首测', 'transfer': '迁移'}
@@ -26,9 +27,31 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def roster(root):
+def verify_material(root, data, works, allow_legacy):
+    seal = root / 'owner/checksums.json'
+    if data['schema'] == 1:
+        require(not seal.exists() and allow_legacy, '旧版批次无法验证配对归属，请核对原件后使用 --allow-legacy')
+        books = [(root / f'reviewer-{i}/works.txt').read_text(encoding='utf-8-sig') for i in (1, 2)]
+        require(books[0] == books[1] and books[0].startswith(data['packet'] + ' · '), '旧版作品册错配')
+        return
+    require(seal.is_file(), '缺少封存摘要，无法验证配对和作品册')
+    checksums = json.loads(seal.read_text(encoding='utf-8-sig'))
+    expected = {'owner/roster.json', 'reviewer-1/works.txt', 'reviewer-2/works.txt'}
+    if works:
+        expected.update({'reviewer-1/scores.html', 'reviewer-2/scores.html'})
+    require(isinstance(checksums, dict) and set(checksums) == expected, '封存文件清单不完整')
+    for name in sorted(expected):
+        path = root / name
+        require(path.is_file() and not path.is_symlink(), name + ' 缺少封存原件')
+        text = path.read_text(encoding='utf-8-sig')
+        require(hashlib.sha256(text.encode()).hexdigest() == checksums[name],
+                name + ' 与封存摘要不符，请核对配对与发放原件')
+
+
+def roster(root, allow_legacy):
     data = json.loads((root / 'owner/roster.json').read_text(encoding='utf-8'))
-    require(data['schema'] == 1 and data['cohort'] in COHORTS and re.fullmatch(r'B-[a-f0-9-]{18}', data['packet'])
+    require(type(data['schema']) is int and data['schema'] in (1, 2) and data['cohort'] in COHORTS
+            and re.fullmatch(r'B-[a-f0-9-]{18}', data['packet'])
             and re.fullmatch(r'[CF][0-9]{2,3}', data['caseId']) and data['people'], '批次信息有误')
     for key in ('declined', 'withdrawn', 'version'):
         require(type(data[key]) is int and data[key] >= int(key == 'version'), '人数或题版无效')
@@ -48,6 +71,7 @@ def roster(root):
             require(all(type(row[k]) is bool or row[k] is None for k in ('seen', 'hinted')), '接触史有误')
             if phase == 'transfer':
                 require(type(row['day']) is int and row['day'] >= 0, '间隔无效')
+    verify_material(root, data, works, allow_legacy)
     return data, works
 
 
@@ -60,7 +84,7 @@ def rating(cells, location):
 
 
 def read_sheet(file, packet, expected, reviewer=None, originals=None):
-    grades = {}
+    grades, stamps = {}, {}
     with file.open(encoding='utf-8-sig', newline='') as stream:
         rows = csv.reader(stream, strict=True)
         header = SCORES if reviewer else DECISIONS
@@ -74,16 +98,18 @@ def read_sheet(file, packet, expected, reviewer=None, originals=None):
             if reviewer:
                 require(cells[1] == reviewer, location + ' 评阅人不符')
                 grades[wid] = rating(cells[3:], location)
+                # Keep only a digest of the original row. A changed rationale needs a fresh ruling.
+                stamps[wid] = hashlib.sha256(json.dumps(cells, ensure_ascii=False).encode()).hexdigest()
             else:
-                require(cells[2:4] == originals[wid], location + ' 原判已变，请重新生成分歧表')
-                grades[wid] = rating(cells[4:10], location)
+                require(cells[2:5] == originals[wid], location + ' 原判或依据已变，请重新生成分歧表')
+                grades[wid] = rating(cells[5:11], location)
                 if grades[wid]:
-                    require(cells[10] and cells[11] in ('是', '否'), location + ' 缺复核人或量表修订标记')
-                    grades[wid] = Ruling(grades[wid], cells[11] == '是')
+                    require(cells[11] and cells[12] in ('是', '否'), location + ' 缺复核人或量表修订标记')
+                    grades[wid] = Ruling(grades[wid], cells[12] == '是')
                 else:
-                    require(not any(cells[10:]), location + ' 裁决不完整')
+                    require(not any(cells[11:]), location + ' 裁决不完整')
     require(set(grades) == expected, '作品行缺失，未评时应保留空白行')
-    return grades
+    return (grades, stamps) if reviewer else grades
 
 
 def describe(values):
@@ -154,6 +180,10 @@ def summarize(data, a, b, final, disputes, ruled):
         f"曾同意 {n + data['withdrawn']} 人，撤回 {data['withdrawn']} 人，当前同意 {n} 人，未同意 {data['declined']} 人。",
         '未评、未完成和待裁决均不填零。下表的原始一致数只取双方均已独立给分的作品。',
     ]
+    if data['schema'] == 1:
+        lines.append('旧版批次未封存配对映射，无法验证作品归属。')
+    if data.get('legacyCount') or (data['schema'] == 1 and data['caseId'].startswith('F')):
+        lines.append('旧版外部作品没有题版摘要，无法自动核对原评分依据。')
     for phase, label in PHASES.items():
         rows = [p[phase] for p in people]
         ids = [r['work'] for r in rows if 'work' in r]
@@ -190,13 +220,16 @@ def summarize(data, a, b, final, disputes, ruled):
     return '\n'.join(('\n' + s + '\n') if s.startswith('#') else s for s in lines).lstrip() + '\n'
 
 
-def report(root, dest, decisions):
-    data, works = roster(root)
+def report(root, dest, decisions, allow_legacy=False):
+    data, works = roster(root, allow_legacy)
     packet = data['packet']
-    a, b = [read_sheet(root / f'reviewer-{i}/scores.csv', packet, works, reviewer)
-            for i, reviewer in enumerate(('甲', '乙'), 1)]
+    (a, stamp_a), (b, stamp_b) = [
+        read_sheet(root / f'reviewer-{i}/scores.csv', packet, works, reviewer)
+        for i, reviewer in enumerate(('甲', '乙'), 1)]
     disputes = {i: ['/'.join(map(str, sheet[i])) for sheet in (a, b)]
                 for i in sorted(works) if a[i] and b[i] and a[i] != b[i]}
+    for wid, original in disputes.items():
+        original.append('S-' + hashlib.sha256((stamp_a[wid] + stamp_b[wid]).encode()).hexdigest()[:20])
     rulings = read_sheet(decisions, packet, set(disputes), originals=disputes) if decisions else {}
     ruled = {wid: ruling for wid, ruling in rulings.items() if ruling is not None}
     final = {i: a[i] if a[i] == b[i] else None for i in works}
@@ -223,9 +256,10 @@ if __name__ == '__main__':
     cli.add_argument('packet', type=Path)
     cli.add_argument('--out', type=Path, required=True)
     cli.add_argument('--decisions', type=Path)
+    cli.add_argument('--allow-legacy', action='store_true', help='仅用于已人工核对原件的旧版评阅批次')
     args = cli.parse_args()
     try:
-        report(args.packet, args.out, args.decisions)
+        report(args.packet, args.out, args.decisions, args.allow_legacy)
     except FileExistsError:
         cli.error('目标已存在，拒绝覆盖')
     except (OSError, KeyError, TypeError, csv.Error, UnicodeError, json.JSONDecodeError):

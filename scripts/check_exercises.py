@@ -104,6 +104,9 @@ async ({tasks, params, categorical}) => {
       counts.incorrect++;
       for (const [i, input] of inputs.entries()) await edit(input, task.checks[i].value);
       await click(submit);
+      await frame();
+      check(!details.open && details.querySelector('summary').getAttribute('aria-describedby') === status.id,
+        'success is not linked to the closed self-assessment');
       check(status.textContent.includes('全部读数正确')
         && inputs.every(el => el.getAttribute('aria-invalid') === 'false'), 'answer key rejected');
       counts.readings += inputs.length;

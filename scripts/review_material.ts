@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // This module is for offline instructors. No bank is read by Vite or copied to dist.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
@@ -28,6 +29,15 @@ export function materialFor(id: string, bankFile?: string): Material {
   if (!hasAssignment(id)) throw new Error('未知作业，离线题请另指定 --bank');
   const [title, format] = assignmentCatalog[id];
   return { ...assignments[id], id, title, format, goal: goals[id] };
+}
+
+// Bind both handouts to the exact instructor material, including the private rubric.
+// No answer text or other-stage content is serialized into a student's worksheet.
+export function editionFor(item: Material) {
+  if (!item.id.startsWith('F')) return undefined;
+  const { id, version, title, format, goal } = item;
+  const parts = [item.main, item.transfer].map(p => [p.brief, p.table, p.prompts, p.reference]);
+  return createHash('sha256').update(JSON.stringify([id, version, title, format, goal, parts])).digest('hex');
 }
 
 export function worksheet(item: Material, mode: Mode) {

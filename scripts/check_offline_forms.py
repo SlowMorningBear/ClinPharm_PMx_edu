@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -26,7 +27,12 @@ def check(page, base, directory, key, revision, file_url):
             page.goto('about:blank')
             page.set_content(html.read_text(encoding='utf-8'))
         payload = json.loads(page.locator('#data').text_content())
-        assert set(payload) == {'id', 'mode', 'version', 'title', 'format', 'goal', 'brief', 'table', 'questions'}
+        assert set(payload) == {'id', 'mode', 'version', 'edition', 'title', 'format', 'goal', 'brief', 'table', 'questions'}
+        assert re.fullmatch('[a-f0-9]{64}', payload['edition'])
+        if mode == 'main':
+            edition = payload['edition']
+        else:
+            assert payload['edition'] == edition
         assert (payload['id'], payload['mode']) == (key, mode)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         submit = page.locator('#save')
