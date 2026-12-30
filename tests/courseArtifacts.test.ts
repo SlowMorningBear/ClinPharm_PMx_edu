@@ -1,0 +1,181 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import { artifactFiles, nonmemFields, validateCourseArtifacts } from '../library/artifactDelivery';
+import { courseArtifacts } from '../library/courseArtifacts';
+import type { CaseModule } from '../library/schema/schemas';
+import { PYTHON_TIMEOUT_MS, startCoursePython, type PythonJob } from '../web/src/utils/coursePython';
+
+const cases: CaseModule[] = readdirSync('library/cases').filter(name => name.endsWith('.json'))
+  .map(name => JSON.parse(readFileSync(`library/cases/${name}`, 'utf8')));
+const snippet = (id: string) => cases.find(c => c.id === id)!.act3Quantitative.codeSnippets[0];
+const ids = Object.keys(courseArtifacts);
+const python = ids.filter(id => courseArtifacts[id].language === 'Python');
+const byGap = (gap: string) => ids.filter(id => courseArtifacts[id].gap === gap).sort();
+
+describe('course artifact delivery', () => {
+  it('reconciles all 41 original gaps against the review CSV', () => {
+    expect(cases).toHaveLength(118);
+    expect(ids).toHaveLength(118);
+    expect(validateCourseArtifacts(cases)).toEqual([]);
+    const reviewed = readFileSync('docs/reviews/bdc95a9/data/cases.csv', 'utf8').split(/\r?\n/);
+    const gaps = {
+      'bare-model': '裸模型，下载为 .R',
+      'missing-object': '需预置外部数据对象',
+      'missing-csv': '控制流引用外部 CSV',
+      'missing-data-block': '控制流片段，缺 $DATA',
+      'missing-df': '需提供 df',
+    };
+    for (const [gap, label] of Object.entries(gaps)) {
+      const baseline = reviewed.filter(line => line.includes(label)).map(line => line.split(',')[0]).sort();
+      expect(byGap(gap)).toEqual(baseline);
+    }
+    expect(ids.filter(id => courseArtifacts[id].gap)).toHaveLength(41);
+    expect(['browser', 'local', 'skeleton'].map(mode => ids.filter(id => courseArtifacts[id].mode === mode).length))
+      .toEqual([25, 53, 40]);
+    for (const id of byGap('missing-object')) {
+      expect(courseArtifacts[id].mode).toBe('skeleton');
+      expect(courseArtifacts[id].note).toContain('未附');
+    }
+  });
+
+  it('keeps the exact source for each language, including both mrgsolve formats', () => {
+    const counts: Record<string, number> = {};
+    for (const id of ids) {
+      const snip = snippet(id);
+      const { source, instructions, template, artifact } = artifactFiles(id, snip, 0);
+      const ext = snip.language === 'NONMEM' ? 'ctl' : snip.language === 'Python' ? 'py'
+        : snip.code.startsWith('$PARAM') ? 'cpp' : 'R';
+      counts[ext] = (counts[ext] || 0) + 1;
+      expect(source.filename).toBe(`${id}_model_1.${ext}`);
+      expect(source.body).toBe(snip.code);
+      if (ext === 'cpp') expect(instructions).toContain(`mrgsolve::mread("${id}_model_1"`);
+      if (ext !== 'ctl') {
+        expect(template).toBeUndefined();
+        continue;
+      }
+      expect(template?.body).toBe(artifact.fields.join(',') + '\r\n');
+      for (const key of artifact.fields) expect(nonmemFields[key]).toBeTruthy();
+      const csv = snip.code.match(/^\$DATA (\S+)/m)?.[1];
+      expect(template?.filename).toBe(csv ?? `${id}_model_1_draft.csv`);
+      if (csv) {
+        expect(template?.body.trim().split(',')).toEqual(snip.code.match(/^\$INPUT (.+)$/m)?.[1].split(/\s+/));
+      } else {
+        expect(instructions).toContain('草拟');
+      }
+    }
+    expect(counts).toEqual({ py: 25, R: 58, cpp: 14, ctl: 21 });
+  });
+
+  it('rejects drift in coverage, filenames, column order, dependencies and model types', () => {
+    const { C52, C01, C58, C59, ...others } = courseArtifacts;
+    const bad = {
+      ...others, C01: { ...C01, gap: undefined }, C58: { ...C58, csv: 'wrong.csv' },
+      C59: { ...C59, fields: [...C59.fields].reverse() },
+      C99: { ...others.C99, packages: [] }, C999: C52,
+    };
+    expect(validateCourseArtifacts(cases, bad).map(e => e.split(' ')[0]).sort())
+      .toEqual(['C01', 'C52', 'C58', 'C59', 'C99', 'C999']);
+  });
+
+  it('parses all Python sources and verifies imports without running them', () => {
+    const data = python.map(id => ({ id, code: snippet(id).code, packages: courseArtifacts[id].packages }));
+    const result = spawnSync('python3', ['-I', '-c', `
+import ast, json, sys
+for row in json.load(sys.stdin):
+    packages = set()
+    for node in ast.walk(ast.parse(row["code"], filename=row["id"])):
+        if isinstance(node, ast.Import):
+            packages.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            packages.add(node.module.split(".")[0])
+    required = {"scikit-learn" if x == "sklearn" else x for x in packages - sys.stdlib_module_names}
+    assert required == set(row["packages"]), row["id"]
+`], { input: JSON.stringify(data), encoding: 'utf8', timeout: 5000 });
+    expect(result.status, result.stderr).toBe(0);
+  });
+
+  // Bare CI images still exercise the AST and Worker paths. Never install packages during tests.
+  const hasML = spawnSync('python3', ['-I', '-c', `
+import importlib.util as u, sys
+sys.exit(0 if all(u.find_spec(k) for k in ["numpy", "pandas", "sklearn"]) else 1)
+`]).status === 0;
+  it.skipIf(!hasML)('runs C52 from clean, repeated and switched Python sessions (requires numpy, pandas, sklearn)', () => {
+    const result = spawnSync('python3', ['-I', '-c', `
+import contextlib, io, math, sys
+script = compile(sys.stdin.read(), "C52", "exec")
+def run(ns):
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        exec(script, ns)
+    assert ns["df"].shape == (300, 11)
+    assert ns["df"].groupby("SUBJID").size().eq(2).all()
+    assert len(ns["cv"]) == 100 and len(ns["held_out"]) == 50
+    assert set(ns["cv"].index).isdisjoint(ns["held_out"].index)
+    rows = log.getvalue().splitlines()
+    assert len(rows) == 3 and all(math.isfinite(float(r.split()[-1])) for r in rows)
+    assert float(rows[-1].split()[-1]) >= 0
+    return rows
+session = {}
+first = run(session)
+session["df"] = object()
+assert first == run(session)
+assert first == run({"df": "previous course", "features": []})
+`], {
+      input: snippet('C52').code, encoding: 'utf8', timeout: 30000,
+      env: { ...process.env, OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' },
+    });
+    expect(result.status, result.stderr).toBe(0);
+  }, 35000);
+});
+
+describe('isolated Python jobs', () => {
+  function fakeWorker() {
+    const send = vi.fn<(message: PythonJob) => void>();
+    const worker = { postMessage: send, terminate: vi.fn() } as unknown as Worker;
+    const job = () => send.mock.calls[0][0];
+    return {
+      worker, job,
+      reply: (id = job().id) => worker.onmessage?.(new MessageEvent('message', { data: { id, ok: true, text: 'output' } })),
+    };
+  }
+
+  it('isolates reruns, ignores stale responses and terminates on navigation', () => {
+    const result = vi.fn();
+    const first = fakeWorker(), retry = fakeWorker(), switched = fakeWorker();
+    const start = (id: string, w: Worker) =>
+      startCoursePython(id + ':0', snippet(id).code, courseArtifacts[id].packages, result, () => w);
+    const cancel = start('C52', first.worker);
+    expect(first.job().packages).toEqual(['numpy', 'pandas', 'scikit-learn']);
+    expect(first.job().code).toBe(snippet('C52').code);
+    cancel();
+    start('C52', retry.worker);
+    expect(first.job().id).not.toBe(retry.job().id);
+    first.reply();
+    retry.reply(first.job().id);
+    expect(result).not.toHaveBeenCalled();
+    retry.reply();
+    const leave = start('C35', switched.worker);
+    leave();
+    switched.reply();
+    expect(result).toHaveBeenCalledTimes(1);
+    for (const w of [first, retry, switched]) expect(w.worker.terminate).toHaveBeenCalledTimes(1);
+  });
+
+  it('times out stalled downloads and reports unavailable Worker support', () => {
+    vi.useFakeTimers();
+    try {
+      const result = vi.fn(), w = fakeWorker();
+      startCoursePython('C52:0', '', [], result, () => w.worker);
+      vi.advanceTimersByTime(PYTHON_TIMEOUT_MS);
+      w.reply();
+      expect(w.worker.terminate).toHaveBeenCalledTimes(1);
+      expect(result).toHaveBeenCalledTimes(1);
+      expect(result).toHaveBeenCalledWith(expect.objectContaining({ ok: false, text: expect.stringContaining('超') }));
+      startCoursePython('C52:0', '', [], result, () => { throw new Error('offline'); });
+      expect(result).toHaveBeenLastCalledWith(expect.objectContaining({ ok: false, text: expect.stringContaining('offline') }));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

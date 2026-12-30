@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { validateCourseArtifacts } from '../library/artifactDelivery';
 import {
   CaseModuleSchema,
   GuidanceSchema,
@@ -68,6 +69,7 @@ function main() {
   const ledgerItemIds = new Set(ledger.entries.map((e) => e.itemId));
 
   const errors: string[] = [];
+  errors.push(...validateCourseArtifacts(cases));
 
   for (const p of precedents) {
     for (const gid of p.relatedGuidanceIds) {

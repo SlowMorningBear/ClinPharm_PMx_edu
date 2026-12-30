@@ -10,14 +10,12 @@ import {
   CheckCircle2,
   Clipboard,
   Code2,
-  Download,
   ExternalLink,
   FileText,
   FlaskConical,
   Link2,
   Mail,
   MessageSquare,
-  Play,
   Scale,
   ShieldCheck,
   Users,
@@ -28,6 +26,7 @@ import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLo
 import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { MathFormula } from '@web/components/MathFormula';
+import { CourseArtifactCard } from '@web/components/CourseArtifactCard';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import {
   MiddStrategyMatrixPanel,
@@ -82,12 +81,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [item, setItem] = useState<CaseModule | null>(null);
   const [guidancesList, setGuidancesList] = useState<Guidance[]>([]);
   const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
-  const [pyOutputByIdx, setPyOutputByIdx] = useState<Record<number, { running: boolean; text: string }>>({});
 
   useEffect(() => {
     let active = true;
     setItem(null);
-    setPyOutputByIdx({});
     loadCaseById(caseId).then((loaded) => {
       if (active) setItem(loaded);
     });
@@ -214,97 +211,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     navigator.clipboard?.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1800);
-  };
-
-  const handleDownloadSnippet = (caseCode: string, language: string, idx: number, code: string) => {
-    const ext =
-      language === 'NONMEM'
-        ? 'ctl'
-        : language.startsWith('Python')
-        ? 'py'
-        : 'R';
-    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${caseCode}_model_${idx + 1}.${ext}`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleRunPythonInBrowser = async (idx: number, code: string) => {
-    setPyOutputByIdx((p) => ({
-      ...p,
-      [idx]: { running: true, text: '正在按需加载 Pyodide Python WebAssembly 运行环境并执行脚本...' },
-    }));
-    try {
-      const win = window as unknown as {
-        loadPyodide?: (opts?: { indexURL?: string }) => Promise<{
-          runPythonAsync: (src: string) => Promise<unknown>;
-          loadPackage?: (pkgs: string[]) => Promise<void>;
-        }>;
-        __pmxPyodideInstance?: {
-          runPythonAsync: (src: string) => Promise<unknown>;
-          loadPackage?: (pkgs: string[]) => Promise<void>;
-        };
-      };
-      if (!win.loadPyodide) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error('无法连接 Pyodide CDN，请下载 .py 文件到本地运行。'));
-          document.head.appendChild(script);
-        });
-      }
-      if (!win.__pmxPyodideInstance && win.loadPyodide) {
-        win.__pmxPyodideInstance = await win.loadPyodide({
-          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/',
-        });
-      }
-      const py = win.__pmxPyodideInstance!;
-      if (
-        (code.includes('numpy') ||
-          code.includes('scipy') ||
-          code.includes('sklearn') ||
-          code.includes('pandas')) &&
-        py.loadPackage
-      ) {
-        const pkgs: string[] = [];
-        if (code.includes('numpy')) pkgs.push('numpy');
-        if (code.includes('scipy')) pkgs.push('scipy');
-        if (code.includes('pandas')) pkgs.push('pandas');
-        if (code.includes('sklearn')) pkgs.push('scikit-learn');
-        await py.loadPackage(pkgs);
-      }
-      const wrapped = `
-import io, sys
-_buf = io.StringIO()
-_old = sys.stdout
-sys.stdout = _buf
-try:
-${code
-  .split('\n')
-  .map((line) => '    ' + line)
-  .join('\n')}
-finally:
-    sys.stdout = _old
-_buf.getvalue()
-`;
-      const out = String(await py.runPythonAsync(wrapped));
-      setPyOutputByIdx((p) => ({
-        ...p,
-        [idx]: { running: false, text: out.trim() || '✅ 脚本执行完毕（无控制台标准输出）。' },
-      }));
-    } catch (err) {
-      setPyOutputByIdx((p) => ({
-        ...p,
-        [idx]: {
-          running: false,
-          text: `运行提示：${err instanceof Error ? err.message : String(err)}（可点击“下载脚本”在本地 Python 运行）`,
-        },
-      }));
-    }
   };
 
   return (
@@ -854,81 +760,20 @@ _buf.getvalue()
             </div>
           </div>
 
-          {/* NONMEM / mrgsolve / R Code Snippets */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center gap-2">
+          <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Code2 className="h-4 w-4 text-pharma-600" />
-              <h3 className="text-sm font-bold text-slate-900">
-                定量药理工业界实操代码参考（NONMEM / mrgsolve / R）
-              </h3>
-            </div>
-            <div className="mt-4 space-y-4">
-              {item.act3Quantitative.codeSnippets.map((snip, idx) => (
-                <div key={idx} className="overflow-hidden rounded-xl border border-slate-200">
-                  <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-2.5 text-xs text-white">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-sky-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-300">
-                        {snip.language}
-                      </span>
-                      <span className="font-semibold">{snip.title}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      {snip.language.startsWith('Python') && (
-                        <button
-                          type="button"
-                          disabled={pyOutputByIdx[idx]?.running}
-                          onClick={() => handleRunPythonInBrowser(idx, snip.code)}
-                          className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/40 hover:bg-emerald-500/30 disabled:opacity-50"
-                        >
-                          <Play className="h-3 w-3" />
-                          {pyOutputByIdx[idx]?.running ? '运行中...' : '浏览器在线运行 (WASM)'}
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleDownloadSnippet(item.id, snip.language, idx, snip.code)}
-                        className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
-                      >
-                        <Download className="h-3 w-3" />
-                        下载脚本
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(`code-${idx}`, snip.code)}
-                        className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-[11px] hover:bg-white/20"
-                      >
-                        {copiedId === `code-${idx}` ? (
-                          <>
-                            <Check className="h-3 w-3 text-emerald-300" />
-                            已复制
-                          </>
-                        ) : (
-                          <>
-                            <Clipboard className="h-3 w-3" />
-                            复制代码
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="bg-slate-50 px-4 py-2 text-xs text-slate-600 border-b border-slate-200">
-                    {snip.purposeZh}
-                  </div>
-                  <pre className="overflow-x-auto bg-slate-950 p-4 font-mono text-xs leading-relaxed text-sky-100">
-                    <code>{snip.code}</code>
-                  </pre>
-                  {pyOutputByIdx[idx] && (
-                    <div className="border-t border-slate-800 bg-slate-900 p-3 font-mono text-[11px] text-emerald-300">
-                      <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Pyodide WebAssembly 实时输出
-                      </div>
-                      <pre className="whitespace-pre-wrap">{pyOutputByIdx[idx].text}</pre>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+              课件代码与运行条件
+            </h3>
+            {item.act3Quantitative.codeSnippets.map((snippet, index) => (
+              <CourseArtifactCard
+                key={`${item.id}-${index}`}
+                caseId={item.id}
+                index={index}
+                snippet={snippet}
+              />
+            ))}
+          </section>
         </div>
       )}
 
