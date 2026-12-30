@@ -14,7 +14,10 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:

@@ -33,6 +33,15 @@ def check(page, site, case, code, theme, out):
     assert card.locator('pre code').text_content() == code
     assert '未在 NONMEM 中编译或拟合' in card.inner_text()
     assert card.get_by_role('button', name='浏览器在线运行').count() == 0
+    if case in ('C58', 'C109'):
+        title = '区间复核' if case == 'C58' else '完整拟合'
+        review = card.get_by_role('link', name=title, exact=True)
+        assert review.evaluate("a => a.getClientRects().length === 1"), (case, theme, 'split link')
+        target = f'docs/reviews/a4a058e/{case.lower()}.md'
+        assert review.get_attribute('href') == 'https://github.com/SlowMorningBear/PMx_edu/blob/main/' + target
+        assert (Path(__file__).resolve().parents[1] / target).is_file()
+        if case == 'C109':
+            assert '300 人合成数据' in card.inner_text() and 'MAXEVAL=0' in card.inner_text()
     assert card.evaluate("""e => [...e.querySelectorAll('button:not(details button),a,summary,h4,p')].every(x => {
       const box = x.getBoundingClientRect(), parent = e.getBoundingClientRect();
       return box.width && box.left >= parent.left && box.right <= parent.right
