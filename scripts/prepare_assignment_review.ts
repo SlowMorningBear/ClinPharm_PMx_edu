@@ -1,0 +1,156 @@
+// Offline only. Prepare one case, revision and cohort at a time, after collection.
+import { randomInt, randomUUID } from 'node:crypto';
+import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { z } from 'zod';
+import { assignmentCatalog, dimensions, hasAssignment, type AssignmentId } from '../library/assignments/catalog';
+import { assignments } from '../library/assignments/tasks';
+import { displayTable, modes, observationsCsv, submitWork, type Mode } from '../web/src/utils/assignmentWork';
+
+const absent = z.strictObject({ missing: z.enum(['pending', 'absent', 'technical', 'other']) });
+const submitted = z.strictObject({
+  file: z.string().regex(/^[a-zA-Z0-9_-]+\.json$/),
+  seen: z.boolean().nullable(), hinted: z.boolean().nullable(),
+});
+const count = z.number().int().nonnegative();
+const manifest = z.strictObject({
+  caseId: z.string(), version: z.number().int().positive(),
+  cohort: z.enum(['demo', 'pilot', 'rollout']),
+  withdrawn: count, declined: count,
+  people: z.array(z.strictObject({
+    code: z.string().regex(/^P[0-9]{3,8}$/), consent: z.literal(true),
+    main: z.union([absent, submitted]),
+    transfer: z.union([absent, submitted.extend({ day: count })]),
+  })).min(1),
+});
+
+function save(path: string, text: string) {
+  writeFileSync(path, text, { flag: 'wx', mode: 0o600 });
+}
+
+function readJson(file: string): unknown {
+  if (!lstatSync(file).isFile()) throw new Error('需要本地普通 JSON 文件');
+  return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+}
+
+function responses(file: string, id: AssignmentId, mode: Mode) {
+  const raw = readJson(file);
+  const fields = z.object({
+    submittedAt: z.iso.datetime(), confidence: z.number().int().min(1).max(5),
+    responses: z.array(z.object({ answer: z.string().trim().min(1) })).length(dimensions.length),
+  }).parse(raw);
+  // Rebuild from the checked-in revision instead of trusting user-supplied prompts or tables.
+  const answers = fields.responses.map(r => r.answer);
+  const expected = submitWork(id, mode, assignments[id], answers, String(fields.confidence));
+  if (!expected || !isDeepStrictEqual(raw, { ...expected, submittedAt: fields.submittedAt })) {
+    throw new Error('作品与本版题表、题型、问题或导出字段不符');
+  }
+  return answers;
+}
+
+const phases = ['main', 'transfer'] as const;
+
+export function prepare(input: string, dest: string) {
+  const batch = manifest.parse(readJson(input));
+  const { version, cohort, declined, withdrawn } = batch;
+  const caseId = batch.caseId;
+  if (!hasAssignment(caseId) || version !== assignments[caseId].version) throw new Error('未知案例或题版');
+  const codes = new Set<string>();
+  const files = new Set<string>();
+  const works: { work: string; phase: Mode; answers: string[] }[] = [];
+  const people = batch.people.map(person => {
+    if (codes.has(person.code)) throw new Error('同批重复编号');
+    codes.add(person.code);
+    const collect = (phase: Mode) => {
+      const record = person[phase];
+      if ('missing' in record) return record;
+      if (files.has(record.file)) throw new Error('同一文件重复分配');
+      files.add(record.file);
+      const work = 'W-' + randomUUID().slice(0, 18);
+      try {
+        works.push({ work, phase, answers: responses(join(dirname(input), record.file), caseId, phase) });
+      } catch {
+        throw new Error(person.code + ' ' + phase + ' 请检查作品文件、题版和输入字段');
+      }
+      const { file: _, ...flags } = record;
+      return { work, ...flags };
+    };
+    return { code: person.code, main: collect('main'), transfer: collect('transfer') };
+  });
+  // Do not disclose which main and transfer scripts came from the same person.
+  for (let i = works.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [works[i], works[j]] = [works[j], works[i]];
+  }
+  works.sort((a, b) => phases.indexOf(a.phase) - phases.indexOf(b.phase));
+  const packet = 'B-' + randomUUID().slice(0, 18);
+  const roster = { schema: 1, packet, cohort, caseId, version, declined, withdrawn, people };
+  const lines = [
+    packet + ' · ' + caseId + ' · v' + version + ' · ' + assignmentCatalog[caseId][0],
+    cohort === 'demo' ? '演练材料，所有作品均为虚构。' : '仅供本批次独立评阅，请勿转发。',
+    '每项按 0、1、2 评分。缺失或方向错误为 0，方向正确但依据不全为 1，可复核且说明局限为 2。',
+    '重大方向错误单列填是或否，另填写判断依据。整行评分留空表示未评。独立完成前请勿对照他人评分。',
+  ];
+  for (const phase of phases) {
+    if (!works.some(w => w.phase === phase)) continue;
+    const problem = assignments[caseId][phase];
+    lines.push('', '【' + modes[phase] + '】', problem.brief,
+      ...displayTable(caseId, phase, assignments[caseId]).map(row => row.join('　|　')));
+    dimensions.forEach((d, i) => lines.push(d + '　' + problem.prompts[i], '评阅要点　' + problem.reference[i]));
+    for (const entry of works.filter(w => w.phase === phase)) {
+      lines.push('', '作品 ' + entry.work);
+      // Keep free text out of the spreadsheet and escape line breaks in the text booklet.
+      entry.answers.forEach((a, i) => lines.push(dimensions[i] + '　' + JSON.stringify(a)));
+    }
+  }
+  mkdirSync(dest, { mode: 0o700 });
+  mkdirSync(join(dest, 'owner'), { mode: 0o700 });
+  save(join(dest, 'owner', 'roster.json'), JSON.stringify(roster, null, 2) + '\n');
+  for (const reviewer of ['甲', '乙']) {
+    const dir = join(dest, reviewer === '甲' ? 'reviewer-1' : 'reviewer-2');
+    mkdirSync(dir, { mode: 0o700 });
+    save(join(dir, 'works.txt'), lines.join('\n') + '\n');
+    save(join(dir, 'scores.csv'), observationsCsv([
+      ['批号', '评阅人', '作品号', ...dimensions, '重大方向错误', '判断依据'],
+      ...works.map(({ work }) => [packet, reviewer, work, '', '', '', '', '', '']),
+    ]));
+  }
+  return works.length;
+}
+
+export function example(dest: string, id: string) {
+  if (!hasAssignment(id)) throw new Error('没有对应专题作业');
+  mkdirSync(dest, { mode: 0o700 });
+  const sample = (code: string, mode: Mode) => {
+    const file = code + '-' + mode + '.json';
+    const answers = dimensions.map(d => '虚构作答 · ' + d + ' · ' + modes[mode]);
+    save(join(dest, file), JSON.stringify(submitWork(id, mode, assignments[id], answers, '3'), null, 2));
+    return { file, seen: false, hinted: false };
+  };
+  save(join(dest, 'batch.json'), JSON.stringify({
+    cohort: 'demo', caseId: id, version: assignments[id].version, declined: 0, withdrawn: 0,
+    people: [
+      { code: 'P001', consent: true, main: sample('A', 'main'), transfer: { ...sample('A', 'transfer'), day: 14 } },
+      { code: 'P002', consent: true, main: sample('B', 'main'), transfer: { missing: 'absent' } },
+    ],
+  }, null, 2) + '\n');
+}
+
+if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const { values: { input, out, demo } } = parseArgs({ options: {
+      input: { type: 'string' }, out: { type: 'string' }, demo: { type: 'string' },
+    } });
+    if (!out || !!demo === !!input) throw new Error('请指定 --demo C105 或 --input batch.json，并指定 --out 新目录');
+    if (demo) example(out, demo);
+    else console.log('已准备 ' + prepare(input!, out) + ' 份作品。请检查自由文本并分开发放两个评阅目录。');
+  } catch (err) {
+    // Never log responses or decoded input on a validation failure.
+    console.error(err instanceof z.ZodError ? '清单字段无效 ' + err.issues.map(i => i.path.join('.')).join('、')
+      : err instanceof SyntaxError ? 'JSON 格式不正确' : (err as NodeJS.ErrnoException).code === 'EEXIST'
+      ? '目标已存在，拒绝覆盖。' : (err as Error).message);
+    process.exitCode = 1;
+  }
+}
