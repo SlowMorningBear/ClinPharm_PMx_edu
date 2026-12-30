@@ -139,10 +139,10 @@
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "单抗二房室 PopPK 稳态蓄积、峰谷比与 Q2W → Q4W 改频模拟器",
+    "simulatorTitleZh": "全身二房室模型的平均浓度与峰谷波动（Q2W 与 Q4W）",
     "simulatorPreset": {
-      "labelZh": "CMP-106 自免单抗二房室（V1=3.2 L, V2=2.9 L, Q=0.75 L/d, CL=0.20 L/d）Q2W vs Q4W",
-      "targetHintZh": "观察 200 mg Q2W 24 周达稳曲线中 Cmax 蓄积远小于 Ctrough 蓄积的特征，再对比 400 mg Q4W 峰谷波动。",
+      "labelZh": "CMP-106 全身二房室模型 · Q2W 与 Q4W",
+      "targetHintZh": "在固定的两种间隔下比较等日均输入量和等单次输入量。图中显示前 168 天，卡片单独报告理论周期稳态。",
       "params": {
         "refDose_mg": 200,
         "refInterval_days": 14,
@@ -157,14 +157,14 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直观验证二房室单抗「Cmax 蓄积缓、Ctrough 蓄积快、Q2W 6–8 周即接近稳态」",
-        "instructionZh": "加载预设参数（refDose = 200 mg Q14D vs testDose = 400 mg Q28D；CL = 0.20 L/d、V1 = 3.2 L、Q = 0.75 L/d、V2 = 2.9 L），观察 24 周浓度-时间锯齿曲线：比较第 1 剂峰浓与第 12 剂稳态峰浓的比值（约 1.5×），再对比第 1 剂谷浓与稳态谷浓的爬升幅度。",
-        "takeawayZh": "因为每次给药后药物先在中央室 V1 达峰再迅速向 V2 分布回落，二房室单抗的 Cmax 蓄积比（~1.5×）永远显著低于 AUC 蓄积比（~2.1×）和 1-CMT 终末半衰期预测值（2.8×）！切不可拿一个 R_ac 概括所有暴露指标！"
+        "title": "实验 1 · 固定日均输入量",
+        "instructionZh": "重置到案例预设。参考组每 14 天输入 200 mg，桥接组每 28 天输入 400 mg。核对稳态 Cavg 比值 100%、Ctrough 比值 78.7%、Cmax 比值 144.1%。",
+        "takeawayZh": "均值相同仍可伴随峰值升高和谷值降低。卡片比较的是两个方案的稳态指标，不能直接读成同一方案相对首剂的蓄积比。"
       },
       {
-        "title": "实验 2：压力测试室间分布速率 Q 与给药间隔 τ（Q2W → Q4W）如何放大峰谷比",
-        "instructionZh": "保持总日均剂量一致（200 mg Q14D vs 400 mg Q28D），查看右侧 KPI 卡片中 Cavg、Cmax 与 Ctrough 的变化百分比；再尝试把室间清除率 Q 从 0.75 L/d 降至 0.1 L/d 或把外周室 V2 调至极小，观察曲线如何逐渐退化为一房室形态。",
-        "takeawayZh": "当 Q2W 改为等日均剂量的 Q4W（400 mg Q28D）时，Cavg 保持 100% 匹配，但受二房室中央室 V1 瞬时承载与更长间隔影响，Cmax 显著抬升而 Ctrough 回落——因此改频桥接必须同时核验 Cmax 安全上限与 Ctrough 疗效下限！"
+        "title": "实验 2 · 固定单次输入量",
+        "instructionZh": "重置后仅把「桥接方案剂量」调到 200 mg。核对稳态 Cavg 比值 50%、Ctrough 比值 39.4%、Cmax 比值 72%，查看哪些比值离开了练习范围。",
+        "takeawayZh": "两组单次输入量相同后，间隔加倍使周期均值减半，均值和谷浓度比值均低于练习下限。室间清除率和外周容积固定，无法由此比较一房室和二房室的拟合优劣。"
       }
     ],
     "formulas": [

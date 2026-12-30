@@ -137,17 +137,17 @@
   },
   "act3Quantitative": {
     "simulatorType": "mab_regimen_bridge",
-    "simulatorTitleZh": "单抗 PopPK 暴露量匹配桥接模拟器（200 mg Q3W vs 400 mg Q6W）",
+    "simulatorTitleZh": "等日均输入量下的稳态暴露比较（Q3W 与 Q6W）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：标准体重（75 kg）下的三护栏匹配验证",
-        "instructionZh": "使用默认参数（参考 200 mg Q3W vs 试验 400 mg Q6W，体重 75 kg，CL = 0.22 L/day），查看稳态 Cavg 比值（~100%）、Ctrough 比值（~82–86%）以及 Cmax 比值（~160–175%）。",
-        "takeawayZh": "总单位时间剂量相同确保了稳态 Cavg 几乎 100% 精确重合；虽然 Q6W 的峰值抬高 ~1.7 倍、谷值略降 ~15%，但 Cmax 远低于历史上已验证安全的 10 mg/kg Q2W（约 750 mg Q2W），而 Ctrough 仍稳居 2 mg/kg Q3W 有效下限之上！"
+        "title": "实验 1 · 均值相同，峰谷也相同吗？",
+        "instructionZh": "重置到案例预设，保留体重 75 kg 和典型清除率 0.22 L/day。按桥接组除以参考组，核对稳态 Cavg 比值 100%、Ctrough 比值 66.7%、Cmax 比值 155.9%。",
+        "takeawayZh": "两组单位时间的输入量相同，谷浓度比值却低于练习下限 75%。单看均值无法判断峰谷是否都匹配，也不能据此判定临床等效。"
       },
       {
-        "title": "实验 2：压力测试极端高体重（115 kg）或高清除率患者的谷浓度底线",
-        "instructionZh": "将体重滑块拉至 115 kg 或将典型清除率 CL 提高至 0.35 L/day（模拟恶液质/高肿瘤负荷亚组），观察 400 mg Q6W 稳态谷浓度 Ctrough 的跌落幅度与匹配判定状态变化。",
-        "takeawayZh": "这正是 FDA 审评官在 MIDD 会议上最爱盯的敏感性分析：验证体重第 95 百分位和高清除率患者的谷浓度是否依然覆盖 PD-1 受体饱和（>90–95% RO）阈值！"
+        "title": "实验 2 · 清除率变化会改变哪一项判断？",
+        "instructionZh": "重置后仅把「典型清除率 CL」调到 0.35 L/day。比较两次读数，桥接组稳态谷浓度从 18.84 降至 7.07 µg/mL，Ctrough 比值降至 51.3%，Cavg 比值仍为 100%。",
+        "takeawayZh": "清除率同时影响两组，均值比值保持不变。谷浓度比值在两种情景下都低于练习下限。模型没有受体占有率数据，不能推断靶点覆盖。"
       }
     ],
     "formulas": [
@@ -171,8 +171,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "IMX-200 抗 PD-1 单抗 200 mg Q3W → 400 mg Q6W 改频桥接",
-      "targetHintZh": "验证 Cavg 100% 匹配的同时，检查 Ctrough 下降与 Cmax 抬升是否落在历史暴露安全窗内。",
+      "labelZh": "IMX-200 全身二房室模型 · Q3W 与 Q6W",
+      "targetHintZh": "先检查均值，再分别核对峰、谷。本练习固定清除率，未引入下方公式和代码中的时变项。",
       "params": {
         "refDose_mg": 200,
         "refInterval_days": 21,
