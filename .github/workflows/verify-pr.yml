@@ -26,14 +26,21 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install the C52 regression environment
+      - name: Install the C52 and browser regression dependencies
         run: |
-          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0
+          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 playwright==1.62.0
       - run: npm ci
       - run: npm run verify:all
       - run: npm run test:e2e
         env:
           PMX_E2E_ARTIFACTS: artifacts
+      # Reuse the runner's Chrome, as in the smoke test. Each suite serves only dist on loopback.
+      - name: Check all sandbox controls and keyboard navigation
+        run: python scripts/check_accessibility.py dist
+      - name: Check both worksheets and downloads for all tracks
+        run: python scripts/check_assignments.py dist
+      - name: Check all case presets, readings and resets
+        run: python scripts/check_exercises.py dist
       - name: Preserve failed browser check
         if: failure()
         uses: actions/upload-artifact@v4
