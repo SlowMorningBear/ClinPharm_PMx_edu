@@ -444,11 +444,11 @@ export const BlqM3TvcSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
             <KpiCard label="M1 丢弃 BLQ 误估 t1/2" value={`${res.m1DropHalfLife_hr} h`} tone="rose" sub={`高估偏差 +${res.m1BiasPct}%!`} />
-            <KpiCard label="Beal M3 似然法 t1/2" value={`${res.m3LikelihoodHalfLife_hr} h`} tone="emerald" sub={`真值 ${inp.trueHalfLife_hr} h（无偏）`} />
-            <KpiCard label="朴素 vs 校正 OS HR" value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub="消除基线 CL 假性陡坡！" />
+            <KpiCard label="Beal M3 似然法 t1/2" value={`${res.m3LikelihoodHalfLife_hr} h`} tone="emerald" sub={`真值 ${inp.trueHalfLife_hr} h（公式演示，未拟合）`} />
+            <KpiCard label="朴素 vs 校正 OS HR" value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub="校正值为教学设定" />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-1 text-xs font-semibold text-slate-700">免疫治疗暴露四分位中位 OS：未校正假象（蓝）vs 校正基线 CL 后真实平台（绿）</div>
+            <div className="mb-1 text-xs font-semibold text-slate-700">免疫治疗暴露四分位中位 OS：未校正假象（蓝）vs 校正基线 CL 后的假设平台（绿）</div>
             <div className="h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={res.quartileChart}>

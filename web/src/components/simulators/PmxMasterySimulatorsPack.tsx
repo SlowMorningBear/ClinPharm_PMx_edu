@@ -280,8 +280,8 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
           tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
         />
         <Kpi
-          label="疾病修饰判定 (Delayed-Start)"
-          value={res.trueDiseaseModificationProven ? '疾病修饰 (斜率不可逆)' : '纯对症偏移 (切换后收敛)'}
+          label="残余差值判读 (Delayed-Start)"
+          value={res.trueDiseaseModificationProven ? '残余差值 ≥ 0.25 分' : '残余差值 < 0.25 分'}
           tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
         />
         <Kpi label="RTTE 年化事件率 (HR)" value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />

@@ -172,6 +172,7 @@ export interface NeonatalOntogenyResult {
   predictedAuc24_mgHrL: number;
   adultTargetAuc24_mgHrL: number;
   exposureRatioVsAdult: number;
+  withinTeachingWindow: boolean;
   recommendedDose_mgKg: number;
   maturationCurve: Array<{ pma_wk: number; renalMatPct: number; hepaticMatPct: number; combinedPct: number }>;
   safetyVerdictZh: string;
@@ -222,12 +223,10 @@ export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): Neonatal
     };
   });
 
-  const safetyVerdictZh =
-    exposureRatioVsAdult > 1.35
-      ? `🚨 严重过量警报！当前方案新生儿 AUC24 达成人目标 ${exposureRatioVsAdult.toFixed(2)}×（朴素 WT^0.75 高估清除率 ${naiveOverpredictionFold.toFixed(2)}×），须按 PMA 成熟度减量至约 ${recommendedDose_mgKg.toFixed(1)} mg/kg Q${input.dosingInterval_hr}H！`
-      : exposureRatioVsAdult < 0.75
-      ? `⚠️ 暴露不足风险（成人目标 ${exposureRatioVsAdult.toFixed(2)}×），建议按成熟度函数上调至约 ${recommendedDose_mgKg.toFixed(1)} mg/kg Q${input.dosingInterval_hr}H 以防治疗失败。`
-      : `✅ 暴露精准对齐成人目标窗（${exposureRatioVsAdult.toFixed(2)}×，落在 0.80–1.25 区间），符合 FDA 2022 新生儿临床药理指南按 PMA 与体重联合分层定标原则！`;
+  const withinTeachingWindow = exposureRatioVsAdult >= 0.8 && exposureRatioVsAdult <= 1.25;
+  const safetyVerdictZh = '按未舍入的 AUC24 比值判断，' +
+    (withinTeachingWindow ? '位于' : exposureRatioVsAdult < 0.8 ? '低于' : '高于') +
+    '课堂比较区间 [0.80, 1.25]。等暴露反算假设线性清除，未评估安全性，不能用作新生儿用药建议。';
 
   return {
     fMatRenalPct: Number((fRen * 100).toFixed(1)),
@@ -239,6 +238,7 @@ export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): Neonatal
     predictedAuc24_mgHrL: Number(predictedAuc24.toFixed(1)),
     adultTargetAuc24_mgHrL: Number(adultTargetAuc24.toFixed(1)),
     exposureRatioVsAdult: Number(exposureRatioVsAdult.toFixed(2)),
+    withinTeachingWindow,
     recommendedDose_mgKg: Number(recommendedDose_mgKg.toFixed(1)),
     maturationCurve,
     safetyVerdictZh,
@@ -321,12 +321,9 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
     });
   }
 
-  const boosterVerdictZh =
-    veSympMonth12Pct >= 65
-      ? `✅ 第 12 个月症状保护力维持 ${veSympMonth12Pct.toFixed(1)}%（重症保护 ${veSevereMonth12Pct.toFixed(1)}%）：可支持年度或更长间隔加强针，并借助免疫桥接（CoP）豁免重复万人终点 III 期！`
-      : veSevereMonth12Pct >= 75
-      ? `⚠️ 第 12 个月防感染保护跌至 ${veSympMonth12Pct.toFixed(1)}%（但重症保护仍高居 ${veSevereMonth12Pct.toFixed(1)}%）：典型 Khoury 双阈值分化现象，建议在第 6–9 个月启动变异株适配加强针！`
-      : `🚨 变异株逃逸（${input.variantFoldDrop.toFixed(1)}×）叠加快衰减导致 12 个月重症保护亦跌破 75%（${veSevereMonth12Pct.toFixed(1)}%），必须更新抗原株并提前加强接种！`;
+  const boosterVerdictZh = '第 12 月模型输出为防症状 ' + veSympMonth12Pct.toFixed(1) +
+    '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
+    '%。衰减和保护曲线均为假设，无法据此确定接种时间或豁免临床终点试验。';
 
   return {
     veSympMonth6Pct: Number(veSympMonth6Pct.toFixed(1)),

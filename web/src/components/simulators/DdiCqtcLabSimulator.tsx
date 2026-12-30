@@ -77,7 +77,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Part B: ICH E14/S7B C-QTc 10 ms 红线豁免器
+            Part B: ICH E14/S7B C-QTc 10 ms 区间判读
           </button>
         </div>
         <button
@@ -228,11 +228,11 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                 )}
                 {cqtcRes.tqtWaiverStatus === 'WAIVER_LIKELY_DIRECT' &&
-                  '直接满足 C-QTc 豁免 TQT 条件（HCES UB90 < 10 ms）'}
+                  '高暴露情景的 90% 区间上限低于 10 ms。仍需评价暴露覆盖、试验灵敏度及模型适用性。'}
                 {cqtcRes.tqtWaiverStatus === 'WAIVER_VIA_S7B_DOUBLE_NEG' &&
-                  '可通过 ICH E14/S7B Q&A 双阴性整合路径争取豁免'}
+                  '治疗暴露上限低于 10 ms，高暴露未达到该条件。双阴性是输入假设，仍需综合审查。'}
                 {cqtcRes.tqtWaiverStatus === 'TQT_OR_LABEL_RISK' &&
-                  '高风险：UB90 越过 10 ms 红线，面临补做 TQT 或标签警示'}
+                  '高暴露区间上限达到或超过 10 ms，现有设定不足以排除关注幅度。'}
               </div>
             </div>
           </div>

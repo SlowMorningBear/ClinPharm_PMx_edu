@@ -32,3 +32,26 @@ describe('Dimensions of the FIH teaching proxy', () => {
     expect(result.verdictZh).not.toMatch(/须以|起步！/);
   });
 });
+
+import { simulateNeonatalOntogeny, simulateVaccinePersistence } from '../web/src/engine/pkpd/frontierAndFih';
+
+describe('Interpreting a model readout', () => {
+  const infant = { postmenstrualAge_wk: 38, bodyWeight_kg: 3, fractionRenal: 0.8,
+    proposedDose_mgKg: 10, dosingInterval_hr: 8 };
+  it.each([0.76, 0.7999, 0.8001, 1, 1.2499, 1.2501, 1.34])('uses the unrounded ratio %s', ratio => {
+    const x = simulateNeonatalOntogeny(infant);
+    const ref = x.adultTargetAuc24_mgHrL;
+    // Derive the unrounded clearance directly from the specified maturation equations.
+    const renal = 1 / (1 + (47.7 / 38) ** 3.4);
+    const hepatic = 0.08 + 0.92 / (1 + (20.5 / 14) ** 2.6);
+    const clearance = 6 * (3 / 70) ** 0.75 * (0.8 * renal + 0.2 * hepatic);
+    const out = simulateNeonatalOntogeny({ ...infant, proposedDose_mgKg: ref * ratio * clearance / 9 });
+    expect(out.withinTeachingWindow).toBe(ratio >= 0.8 && ratio <= 1.25);
+    expect(out.safetyVerdictZh).toContain(out.withinTeachingWindow ? '位于' : ratio < 0.8 ? '低于' : '高于');
+  });
+  it('does not infer vaccination schedules from the persistence curve', () => {
+    const result = simulateVaccinePersistence({ peakTiterRatioVsConv: 3.2, llpcFraction: 0.15, slpcHalfLife_days: 55,
+      llpcHalfLife_days: 730, variantFoldDrop: 3.5, boosterMonth: 0 });
+    expect(result.boosterVerdictZh).toContain('无法据此确定接种时间');
+  });
+});

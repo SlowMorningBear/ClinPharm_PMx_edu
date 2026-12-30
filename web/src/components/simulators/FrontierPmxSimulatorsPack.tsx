@@ -227,15 +227,15 @@ export const NeonatalOntogenySimulator: React.FC = () => {
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">朴素 WT^0.75 高估倍率</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.naiveOverpredictionFold}×</div>
-              <div className="text-[10px] text-slate-500">忽视成熟度将过量给药</div>
+              <div className="text-[10px] text-slate-500">与含成熟度的模型对照</div>
             </div>
-            <div className={`rounded-xl border p-3 ${res.exposureRatioVsAdult >= 0.8 && res.exposureRatioVsAdult <= 1.25 ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
+            <div className={`rounded-xl border p-3 ${res.withinTeachingWindow ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
               <div className="text-[11px] font-medium text-slate-600">相对成人 AUC24 比值</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.exposureRatioVsAdult}×</div>
               <div className="text-[10px] text-slate-500">{res.predictedAuc24_mgHrL} vs {res.adultTargetAuc24_mgHrL}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">推荐等暴露剂量</div>
+              <div className="text-[11px] font-medium text-slate-600">等暴露反算值</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-700">{res.recommendedDose_mgKg} mg/kg</div>
               <div className="text-[10px] text-slate-500">匹配 Q{intervalHr}H</div>
             </div>
