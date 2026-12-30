@@ -74,7 +74,7 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
             <strong>核验范围　</strong>{verificationScope(artifact)}
             {(caseId === 'C58' || caseId === 'C109') && (
               <a className="whitespace-nowrap font-semibold text-pharma-700 underline" target="_blank" rel="noopener noreferrer"
-                href={`https://github.com/SlowMorningBear/PMx_edu/blob/main/docs/reviews/a4a058e/${caseId.toLowerCase()}.md`}>
+                href={`https://github.com/SlowMorningBear/PMx_edu/blob/main/docs/reviews/${caseId === 'C58' ? 'a4a058e/c58.md' : '4204924/README.md'}`}>
                 {caseId === 'C58' ? '区间复核' : '完整拟合'}
               </a>
             )}
