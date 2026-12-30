@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import TimeoutError, expect, sync_playwright
 
 sys.dont_write_bytecode = True
-from measure_routes import new_page, serve
+from measure_routes import local_only, new_page, serve
 
 SIZES = [(320, 640), (375, 812), (390, 844), (768, 1024), (1366, 850), (1440, 900)]
 ROUTES = {
@@ -106,12 +106,11 @@ CONTRAST = r"""
 
 def run(browser, site, width, height, theme, out):
     page = new_page(browser, throttle=False)
-    page.route('**/*', lambda r: r.fallback() if r.request.url.startswith(
-        (site, 'https://fonts.googleapis.com/')) else r.abort())
     page.set_viewport_size(dict(width=width, height=height))
     page.emulate_media(color_scheme=theme, reduced_motion='reduce')
     page.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1', '{theme}')")
     errors = []
+    local_only(page, site, errors)
     page.on('pageerror', lambda e: errors.append(str(e)))
     failures = 0
     for route, marker in ROUTES.items():
@@ -157,6 +156,7 @@ def check_journey(browser, site):
     page = new_page(browser, throttle=False)
     page.set_viewport_size(dict(width=375, height=812))
     errors = []
+    local_only(page, site, errors)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(site + '#/map')
     start = page.locator('[data-start-lesson]')

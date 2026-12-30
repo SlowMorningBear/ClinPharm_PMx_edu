@@ -17,7 +17,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 sys.dont_write_bytecode = True
-from measure_routes import serve
+from measure_routes import local_only, serve
 
 EXPECTED = set('C105 C70 C01 C90 C104 C02 C113 C06 C38 C117 C47 C52 C61'.split())
 MODES = {'main': '主作业', 'transfer': '迁移题'}
@@ -198,7 +198,7 @@ def main():
         page.set_default_timeout(10000)
         errors = []
         page.on('pageerror', lambda error: errors.append(f'{page.url}: {error}'))
-        page.route('https://fonts.googleapis.com/**', lambda r: r.fulfill(content_type='text/css', body=''))
+        local_only(page, origin, errors)
         completed = []
         for index in range(len(EXPECTED)):
             page.goto(origin + '#/map', wait_until='domcontentloaded')

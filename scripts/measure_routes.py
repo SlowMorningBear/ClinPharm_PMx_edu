@@ -86,10 +86,25 @@ def serve(directory):
             server.shutdown()
 
 
-def new_page(browser, *, throttle=True):
+def local_only(page, site, errors):
+    """Require tests of the current build to use only the loopback server."""
+    def handle(route):
+        url = route.request.url
+        if url.startswith(site):
+            return route.continue_()
+        errors.append('Unexpected external resource from ' + urlsplit(url).netloc)
+        route.abort()
+
+    page.route('http://**/*', handle)
+    page.route('https://**/*', handle)
+
+
+def new_page(browser, *, throttle=True, legacy_fonts=False):
     p = browser.new_page(viewport={'width': 1280, 'height': 900})
     p.set_default_timeout(15000)
-    p.route('https://fonts.googleapis.com/**', lambda r: r.fulfill(content_type='text/css', body=''))
+    if legacy_fonts:
+        # Historical benchmark builds requested this stylesheet. Keep that comparison reproducible.
+        p.route('https://fonts.googleapis.com/**', lambda r: r.fulfill(content_type='text/css', body=''))
     if throttle:
         session = p.context.new_cdp_session(p)
         session.send('Network.enable')
@@ -109,7 +124,7 @@ def check_resources(rows, route):
 
 
 def sample(browser, site, route, baseline):
-    p = new_page(browser)
+    p = new_page(browser, legacy_fonts=True)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda e: errors.append(e.text) if e.type == 'error' else None)
@@ -139,7 +154,7 @@ def radar_and_revisit(browser, site):
         data['caseDecisions'][cid] = dict(main=answer, mini={})
 
     # Keep CDP throttling separate from Playwright's offline emulation.
-    p = new_page(browser, throttle=False)
+    p = new_page(browser, throttle=False, legacy_fonts=True)
     p.goto(site + ROUTES['home'])
     profile = "localStorage.getItem('pmx_edu_learning_profile_v1')"
     p.evaluate("d => localStorage.setItem('pmx_edu_learning_profile_v1', JSON.stringify(d))", data)

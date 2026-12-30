@@ -17,7 +17,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.dont_write_bytecode = True
-from measure_routes import new_page, serve
+from measure_routes import local_only, new_page, serve
 
 ROOT = Path(__file__).resolve().parents[1]
 # Most pages expose every parameter by default. These four have a second view.
@@ -191,6 +191,7 @@ def main():
         page = new_page(browser, throttle=False)
         page.set_viewport_size({'width': 390, 'height': 844})
         errors = []
+        local_only(page, url, errors)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('requestfailed', lambda r: errors.append(r.url))
         cdp = page.context.new_cdp_session(page)

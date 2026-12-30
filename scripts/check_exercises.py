@@ -16,7 +16,7 @@ from pathlib import Path
 from playwright.sync_api import Error, sync_playwright
 
 sys.dont_write_bytecode = True
-from measure_routes import serve
+from measure_routes import local_only, serve
 
 CASES = Path(__file__).resolve().parents[1] / 'library' / 'cases'
 
@@ -186,7 +186,7 @@ def main():
         browser = pw.chromium.launch(executable_path=binary)
         page = browser.new_page(viewport={'width': args.width, 'height': 820}, reduced_motion='reduce')
         page.set_default_timeout(12000)
-        page.route('https://fonts.googleapis.com/**', lambda route: route.fulfill(content_type='text/css', body=''))
+        local_only(page, origin, errors)
         page.on('pageerror', lambda error: errors.append(f'{page.url}: {error}'))
         for index, lesson in enumerate(lessons, 1):
             try:
