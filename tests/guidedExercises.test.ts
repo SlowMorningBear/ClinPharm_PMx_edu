@@ -49,10 +49,24 @@ describe('Guided exercise contract', () => {
     }));
     task.checks.forEach((check, i) => {
       expect(html).toContain('for="' + task.id + '-reading-' + i + '"');
+      expect(html).toContain('aria-describedby="' + task.id + '-reading-' + i + '-hint"');
       expect(html).toContain(check.labelZh + '（' + check.unit + '）');
     });
     expect(html).toMatch(/<details[ >]/);
     expect(html).toContain('role="status"');
     expect(html).not.toContain('全部读数正确');
+  });
+
+  it('distinguishes repeated reading labels and actions by exercise, even with the same title', () => {
+    for (const n of [1, 2]) {
+      const html = renderToStaticMarkup(createElement(GuidedExercise, {
+        task: { ...task, id: 'C105-E' + n, checks: [check] },
+        title: '读数练习', takeaway: exercise.takeawayZh, onReset: () => {},
+      }));
+      expect(html).toContain('aria-label="实验 ' + n + ' 的读数"');
+      for (const text of [check.labelZh + '（' + check.unit + '）', '核对读数', '推理自评与参考解答', '恢复本案参数并重做本题']) {
+        expect(html).toContain(text + '<span class="sr-only">，实验 ' + n + '</span>');
+      }
+    }
   });
 });

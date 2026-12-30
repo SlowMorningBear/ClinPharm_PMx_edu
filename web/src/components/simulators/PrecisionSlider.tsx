@@ -12,14 +12,23 @@ interface SliderProps extends SliderRange {
 
 export function PrecisionSlider({ label, value, min, max, step, unit, parameter, onChange }: SliderProps) {
   const range = useSliderLabel(label, value, unit);
-  const [draft, setDraft] = useState<{ previous: number; text: string }>();
-  const text = draft?.previous === value ? draft.text : String(value);
+  const [entry, setEntry] = useState<{ value: number; draft?: string; notice?: string }>();
+  const active = entry?.value === value ? entry : undefined;
+  const text = active?.draft ?? String(value);
   const valid = text.trim() !== '' && isSliderValue(Number(text), { min, max, step });
   const hintId = range.id + '-limits';
+  const withUnit = (n: number) => `${n} ${unit.trim()}`.trim();
+  const limits = `${min}–${withUnit(max)}，步长 ${step}。`;
+  const error = `输入无效，仍按 ${withUnit(value)} 计算。按 Esc 还原。`;
   const commit = () => {
-    if (!valid) return;
-    if (Number(text) !== value) onChange(Number(text));
-    setDraft(undefined);
+    if (active?.draft === undefined) return;
+    if (!valid) {
+      setEntry({ ...active, notice: label + '，' + limits + error });
+      return;
+    }
+    const next = Number(text);
+    setEntry({ value: next, notice: `${label} 已应用 ${withUnit(next)}。` });
+    if (next !== value) onChange(next);
   };
   return (
     <div className="min-w-0 space-y-1 rounded-lg text-xs">
@@ -30,23 +39,27 @@ export function PrecisionSlider({ label, value, min, max, step, unit, parameter,
             <span aria-hidden="true" className="font-mono font-semibold text-pharma-700">{value} {unit}</span>
           </span>
           <input {...range} type="range" data-parameter={parameter} min={min} max={max} step={step} value={value}
-            onChange={event => { setDraft(undefined); onChange(event.target.valueAsNumber); }}
+            onChange={event => { setEntry(undefined); onChange(event.target.valueAsNumber); }}
             className="mt-1 h-5 w-full cursor-pointer accent-pharma-600" />
         </label>
         <input type="number" data-parameter={parameter} min={min} max={max} step={step} required value={text}
-          className="w-24 max-w-[45%] rounded-lg border border-slate-400 bg-white px-1.5 py-2 font-mono text-slate-900 invalid:border-rose-600"
-          aria-label={label + ' 精确输入 ' + unit.trim()} aria-invalid={!valid} aria-describedby={hintId}
-          onChange={event => setDraft({ previous: value, text: event.target.value })}
+          className="w-24 max-w-[45%] scroll-my-24 rounded-lg border border-slate-400 bg-white px-1.5 py-2 font-mono text-slate-900 invalid:border-rose-600"
+          aria-label={(label + ' 精确输入 ' + unit).trim()} aria-invalid={!valid} aria-describedby={hintId}
+          onChange={event => setEntry({ value, draft: event.target.value })}
           onBlur={commit}
           onKeyDown={event => {
             if (event.key === 'Enter') { event.preventDefault(); commit(); }
-            if (event.key === 'Escape') { event.preventDefault(); setDraft(undefined); }
+            if (event.key === 'Escape' && active?.draft !== undefined) {
+              event.preventDefault();
+              setEntry({ value, notice: `${label} 已还原为 ${withUnit(value)}。` });
+            }
           }} />
       </div>
-      <p id={hintId} className={valid && !draft ? 'sr-only' : valid ? 'text-slate-600' : 'text-rose-800'}
-        role={valid ? undefined : 'alert'}>
-        {min}–{max} {unit.trim()}，步长 {step}。{valid ? '回车或离开输入框后应用。' : '输入无效，仍按 ' + value + ' 计算。按 Esc 还原。'}
+      <p id={hintId} className={active?.draft === undefined ? 'sr-only' : valid ? 'text-slate-600' : 'text-rose-800'}>
+        {limits}{valid ? '回车或离开输入框后应用。按 Esc 还原。' : error}
       </p>
+      {/* Keep the live region mounted. Announce a commit or cancellation, not each partial number. */}
+      <span className="sr-only" role="status" aria-atomic="true">{active?.notice}</span>
     </div>
   );
 }

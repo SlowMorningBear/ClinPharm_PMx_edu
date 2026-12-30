@@ -86,6 +86,70 @@ def keyboard(page, group):
     assert tabs.last.evaluate('t => document.activeElement === t'), group
 
 
+def lesson_keyboard(page, cdp, url):
+    def tree():
+        return [n for n in cdp.send('Accessibility.getFullAXTree')['nodes'] if not n['ignored']]
+
+    def invalid_focus(label, message):
+        nodes = [n for n in tree() if n['role']['value'] == 'spinbutton'
+                 and label in n['name']['value']]
+        assert len(nodes) == 1, label
+        field = nodes[0]
+        props = {p['name']: p['value'].get('value') for p in field['properties']}
+        assert props.get('focused') and props.get('invalid') == 'true', (label, props)
+        assert message in field['description']['value'], (label, field['description'])
+
+    page.goto(url + '#/case/C105/act3')
+    slider = page.get_by_role('slider', name='消除半衰期')
+    precise = page.get_by_role('spinbutton', name='消除半衰期')
+    slider.press('Tab')
+    assert precise.evaluate('t => document.activeElement === t')
+    page.keyboard.press('Control+a')
+    page.keyboard.type('72.5')
+    notice = page.get_by_role('status').filter(has_text='消除半衰期')
+    assert not notice.count(), 'announced a partial edit'
+    page.keyboard.press('Enter')
+    invalid_focus('消除半衰期', '仍按 36 hr 计算')
+    assert '按 Esc 还原' in notice.text_content() and slider.input_value() == '36'
+    page.keyboard.press('Escape')
+    assert precise.input_value() == '36' and '已还原为 36 hr' in notice.text_content()
+    for number, key in [('72', 'Enter'), ('19', 'Tab')]:
+        precise.fill(number)
+        page.keyboard.press(key)
+        assert slider.input_value() == number and f'已应用 {number} hr' in notice.text_content()
+
+    root = page.locator('#C105-E1')
+    submit = root.get_by_role('button', name='核对读数')
+    inputs = root.get_by_role('spinbutton')
+    status = root.get_by_role('status')
+    submit.press('Enter')
+    page.locator('#C105-E1-reading-0:focus').wait_for()
+    invalid_focus('线性梯形总面积', '请填写数字')
+    assert '0 / 3' in status.text_content()
+    page.keyboard.type('8')
+    assert not status.text_content() and root.locator('[aria-invalid=true]').count() == 2
+    inputs.nth(1).fill('7')
+    submit.press('Enter')
+    page.locator('#C105-E1-reading-1:focus').wait_for()
+    invalid_focus('下降段改用对数梯形', '请复算')
+    inputs.nth(1).fill('7.771')
+    inputs.last.fill('2.7')
+    submit.press('Enter')
+    assert '全部读数正确' in status.text_content() and not root.locator('[aria-invalid=true]').count()
+    root.get_by_role('button', name='恢复本案参数').press('Enter')
+    assert page.locator('#lesson-simulator:focus').count() and slider.input_value() == '36'
+    assert not status.text_content() and not inputs.first.input_value()
+
+    # These two tasks share labels and units. Ensure they can be distinguished outside their sections.
+    page.goto(url + '#/case/C90/act3')
+    page.locator('#C90-E2').wait_for()
+    names = [n['name']['value'] for n in tree() if n['role']['value'] in
+             ('form', 'spinbutton', 'button', 'DisclosureTriangle')]
+    for label in ['桥接理论谷值（µg/mL）', '稳态谷值比（%）', '核对读数', '推理自评与参考解答', '恢复本案参数']:
+        for i in (1, 2):
+            assert sum(label in name and f'实验 {i}' in name for name in names) == 1, (label, i)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('dist', type=Path, nargs='?', default=Path('dist'))
@@ -109,6 +173,7 @@ def main():
         page.on('requestfailed', lambda r: errors.append(r.url))
         cdp = page.context.new_cdp_session(page)
         cdp.send('Accessibility.enable')
+        lesson_keyboard(page, cdp, url)
         sandbox = url + '#/sandbox/'
         page.goto(sandbox + 'pmx_clinic')
         page.get_by_text('QC-01', exact=True).first.wait_for()
@@ -136,7 +201,8 @@ def main():
             total += len(seen)
         assert defaults >= 166 and total >= 178 and not errors, (defaults, total, errors)
         print(f'Chromium {browser.version}: {len(cards)} routes, {defaults} default / {total} total '
-              'slider/number pairs, 2 keyboard tab groups passed (automated AX checks only).')
+              'slider/number pairs, C105 keyboard feedback, C90 names, 2 keyboard tab groups '
+              'passed (automated AX checks only).')
         browser.close()
 
 

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GuidedTask } from '@library/schema/schemas';
 
 export function matchesReading(input: string, { value, tolerance }: GuidedTask['checks'][number]): boolean {
@@ -20,10 +20,18 @@ interface ExerciseProps {
 
 export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps) {
   const [answers, setAnswers] = useState<string[]>([]);
-  const [submitted, setSubmitted] = useState(false);
+  const [feedback, setFeedback] = useState<(boolean | undefined)[]>([]);
+  const form = useRef<HTMLFormElement>(null);
   const reference = useRef<HTMLDetailsElement>(null);
-  const results = task.checks.map((check, i) => matchesReading(answers[i] ?? '', check));
-  const correct = results.filter(Boolean).length;
+  const submitted = feedback.length > 0 && !feedback.includes(undefined);
+  const correct = feedback.filter(Boolean).length;
+  const exercise = '实验 ' + task.id.split('-E')[1];
+  const context = <span className="sr-only">，{exercise}</span>;
+
+  // Move only on submission, after the individual descriptions have updated.
+  useEffect(() => {
+    if (submitted) form.current?.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
+  }, [submitted, feedback]);
   return (
     <section id={task.id} aria-labelledby={task.id + '-title'}
       className="min-w-0 space-y-3 rounded-2xl border border-pharma-200 bg-pharma-50/50 p-4 text-sm leading-relaxed text-slate-800">
@@ -33,41 +41,41 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
         {task.stepsZh.map((step, i) => <li key={i}>{step}</li>)}
       </ol>
       {task.checks.length > 0 && (
-        <form className="space-y-2" noValidate onSubmit={event => {
+        <form ref={form} aria-label={exercise + ' 的读数'} className="space-y-2" noValidate onSubmit={event => {
           event.preventDefault();
-          setSubmitted(true);
+          setFeedback(task.checks.map((check, i) => matchesReading(answers[i] ?? '', check)));
         }}>
           {task.checks.map((check, i) => {
             const id = task.id + '-reading-' + i;
             return (
               <div key={id} className="rounded-xl bg-white p-2.5">
-                <label htmlFor={id} className="block font-medium">{check.labelZh}（{check.unit}）</label>
+                <label htmlFor={id} className="block font-medium">{check.labelZh}（{check.unit}）{context}</label>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   <input type="number" step="any" id={id} required
-                    className="min-h-10 w-32 rounded border border-slate-400 bg-white p-2 text-slate-900"
-                    aria-describedby={id + '-hint'} aria-invalid={submitted && !results[i]}
+                    className="min-h-10 w-32 scroll-my-24 rounded border border-slate-400 bg-white p-2 text-slate-900"
+                    aria-describedby={id + '-hint'} aria-invalid={feedback[i] === false}
                     value={answers[i] ?? ''} onChange={event => {
                       const next = answers.slice();
                       next[i] = event.target.value;
                       setAnswers(next);
-                      setSubmitted(false);
+                      setFeedback(prev => prev.map((result, j) => j === i ? undefined : result));
                     }} />
                   <span id={id + '-hint'} className="text-xs">
                     {check.tolerance === 0 ? '须完全一致' : '允许误差 ±' + check.tolerance}
-                    {submitted && (results[i] ? ' · 正确' : answers[i] ? ' · 请复算' : ' · 请填写数字')}
+                    {feedback[i] !== undefined && (feedback[i] ? ' · 正确' : answers[i] ? ' · 请复算' : ' · 请填写数字')}
                   </span>
                 </div>
               </div>
             );
           })}
-          <button className="rounded-lg bg-blue-800 px-4 py-2 font-semibold text-white" type="submit">核对读数</button>
-          <p role="status" className="font-medium">{submitted && (
-            correct === results.length ? '全部读数正确，请继续自评推理。' : '已答对 ' + correct + ' / ' + results.length + ' 项，请核对单位和操作顺序。'
+          <button className="rounded-lg bg-blue-800 px-4 py-2 font-semibold text-white" type="submit">核对读数{context}</button>
+          <p role="status" aria-atomic="true" className="font-medium">{submitted && (
+            correct === feedback.length ? '全部读数正确，请继续自评推理。' : '已答对 ' + correct + ' / ' + feedback.length + ' 项，请核对单位和操作顺序。'
           )}</p>
         </form>
       )}
       <details ref={reference} className="rounded-lg bg-white p-3">
-        <summary className="cursor-pointer font-semibold">推理自评与参考解答</summary>
+        <summary className="cursor-pointer font-semibold">推理自评与参考解答{context}</summary>
         <ul className="my-2 list-disc space-y-1 pl-5">
           {task.rubricZh.map((criterion, i) => <li key={i}>{criterion}</li>)}
         </ul>
@@ -76,10 +84,10 @@ export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps
       <button type="button" className="min-h-10 rounded-lg border border-blue-700 px-3 font-medium text-blue-800"
         onClick={() => {
           setAnswers([]);
-          setSubmitted(false);
+          setFeedback([]);
           if (reference.current) reference.current.open = false;
           onReset();
-        }}>恢复本案参数并重做本题</button>
+        }}>恢复本案参数并重做本题{context}</button>
     </section>
   );
 }
