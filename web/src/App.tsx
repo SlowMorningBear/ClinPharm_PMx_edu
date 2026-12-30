@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookMarked,
   Compass,
@@ -56,13 +56,14 @@ const LazyFallback: React.FC = () => (
 );
 
 export const App: React.FC = () => {
-  const [route, setRoute] = useState(() => parseHashRoute(typeof window === 'undefined' ? '' : window.location.hash));
+  const [currentHash, setCurrentHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash);
+  const route = useMemo(() => parseHashRoute(currentHash), [currentHash]);
   const [lastView, setLastView] = useState<Partial<Record<NavTab, AppRouteState>>>({});
   const { tab } = route;
   const [catalogQuery, setCatalogQuery] = useState('');
 
   useEffect(() => {
-    const onHashChange = () => setRoute(parseHashRoute(window.location.hash));
+    const onHashChange = () => setCurrentHash(window.location.hash);
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -94,6 +95,9 @@ export const App: React.FC = () => {
   const go = useCallback((state: Partial<AppRouteState> & { tab: NavTab }, scroll = false) => {
     const hash = buildHashUrl(state);
     if (window.location.hash !== hash) window.location.hash = hash;
+    // Controlled filters must reflect the click before the browser's asynchronous
+    // hashchange. Back/forward still go through that listener, with identical hashes deduplicated.
+    setCurrentHash(window.location.hash);
     if (scroll) window.scrollTo({ top: 0 });
   }, []);
 
