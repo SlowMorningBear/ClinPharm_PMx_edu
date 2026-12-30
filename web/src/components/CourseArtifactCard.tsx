@@ -72,7 +72,9 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
           <p><strong>{artifact.mode === 'skeleton' ? '模型目标' : '预期输出'}　</strong>{artifact.expected}</p>
           <p><strong>核验范围　</strong>{artifact.mode === 'browser'
             ? `已用缓存依赖在 Chromium 中试跑并检查输出。模型假设仍需核对。${artifact.gap === 'missing-df' ? '本例已在 CPython 3.12.14 中独立复跑。' : ''}`
-            : '仅静态核对交付条件，未在本地专业工具中实跑。'}</p>
+            : artifact.language === 'R (nlme/lme4)'
+              ? '已在 R 4.5.0 中试跑并检查输出。版本差异见课件文档。'
+              : '仅静态核对交付条件，未在本地专业工具中实跑。'}</p>
         </div>
         <p>{instructions}</p>
         {artifact.note && <p className="font-medium text-amber-900">{artifact.note}</p>}

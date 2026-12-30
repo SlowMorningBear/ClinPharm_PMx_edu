@@ -32,10 +32,18 @@ describe('course artifact delivery', () => {
     }
     expect(ids.filter(id => courseArtifacts[id].gap)).toHaveLength(41);
     expect(['browser', 'local', 'skeleton'].map(mode => ids.filter(id => courseArtifacts[id].mode === mode).length))
-      .toEqual([25, 53, 40]);
+      .toEqual([25, 58, 35]);
     for (const id of byGap('missing-object')) {
-      expect(courseArtifacts[id].mode).toBe('skeleton');
-      expect(courseArtifacts[id].note).toContain('未附');
+      expect(courseArtifacts[id].mode).toBe('local');
+      expect(courseArtifacts[id].note).toContain('虚构');
+      const { source, instructions } = artifactFiles(id, snippet(id), 0);
+      expect(source.body).toMatch(/^# Synthetic classroom data only\./);
+      expect(source.body).toContain('stopifnot(');
+      expect(instructions).toContain('已内置虚构练习数据');
+      const broken = cases.map(c => c.id === id ? { ...c, act3Quantitative: {
+        ...c.act3Quantitative, codeSnippets: [{ ...snippet(id), code: source.body.replace('set.seed(', 'abs(') }],
+      } } : c);
+      expect(validateCourseArtifacts(broken)).toEqual([id + ' missing reproducible R teaching inputs']);
     }
   });
 
