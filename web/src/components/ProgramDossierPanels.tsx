@@ -1,3 +1,4 @@
+import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useState } from 'react';
 import {
   AlertTriangle,
@@ -310,6 +311,9 @@ export const MultiIssueDecisionWorkbench: React.FC<{
     dossier.lifecycleIssues.find((i) => i.issueId === activeIssueId) ??
     dossier.lifecycleIssues[0];
 
+  const orderedByIssue = React.useMemo(() => new Map(
+    dossier.lifecycleIssues.map(({ issueId, miniDecision }) => [issueId, shuffledOptions(miniDecision.options)])
+  ), [dossier]);
   const totalIssues = dossier.lifecycleIssues.length;
   const lockedCount = dossier.lifecycleIssues.filter((i) => locked[i.issueId]).length;
   const optimalCount = dossier.lifecycleIssues.filter((i) => {
@@ -410,9 +414,9 @@ export const MultiIssueDecisionWorkbench: React.FC<{
         </div>
 
         <div className="mt-3 grid gap-2.5">
-          {issue.miniDecision.options.map((opt) => {
+          {orderedByIssue.get(issue.issueId)?.map((opt) => {
             const selected = chosenId === opt.id;
-            const cleanLabel = opt.label.replace(/[（(]最优解[）)]/g, '').trim();
+            const cleanLabel = visibleOptionLabel(opt.label);
             const lockedStyle =
               opt.verdict === 'OPTIMAL'
                 ? 'border-emerald-400 bg-emerald-50/60'
@@ -469,7 +473,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
             <span className="text-xs text-slate-600">
               {chosenOpt
-                ? `已暂选「${chosenOpt.label.slice(0, 34)}...」，点击右侧锁定并查看全选项深度评审。`
+                ? `已暂选「${visibleOptionLabel(chosenOpt.label).slice(0, 34)}...」，点击右侧锁定并查看全选项深度评审。`
                 : '请选择 1 个方案后锁定（提交前不剧透对错与推理）。'}
             </span>
             <button

@@ -1,3 +1,4 @@
+import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -99,6 +100,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     };
   }, [caseId]);
 
+  const mainOptions = useMemo(() => shuffledOptions(item?.act2Decision.options ?? []), [item]);
   const [act, setAct] = useState<number>(initialAct);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
@@ -626,9 +628,9 @@ _buf.getvalue()
             <p className="mt-1 text-sm text-slate-600">{item.act2Decision.promptZh}</p>
 
             <div className="mt-4 grid gap-3">
-              {item.act2Decision.options.map((opt) => {
+              {mainOptions.map((opt) => {
                 const chosen = selectedOptionId === opt.id;
-                const cleanLabel = opt.label.replace(/[（(]最优解[）)]/g, '').trim();
+                const cleanLabel = visibleOptionLabel(opt.label);
                 const verdictStyle =
                   opt.verdict === 'OPTIMAL'
                     ? 'border-emerald-400 bg-emerald-50/50'
@@ -663,7 +665,7 @@ _buf.getvalue()
                               : 'bg-rose-600 text-white'
                           }`}
                         >
-                          {opt.verdict === 'OPTIMAL' && '✓ 行业最优解 (OPTIMAL)'}
+                          {opt.verdict === 'OPTIMAL' && '✓ 本题最优 (OPTIMAL)'}
                           {opt.verdict === 'SUBOPTIMAL' && '△ 似是而非 / 次优 (SUBOPTIMAL)'}
                           {opt.verdict === 'HIGH_RISK' && '✕ 高监管/科学风险 (HIGH RISK)'}
                         </span>
@@ -679,7 +681,7 @@ _buf.getvalue()
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5 border border-slate-200">
                 <span className="text-xs text-slate-600">
                   {selectedOption
-                    ? `已暂选「${selectedOption.label.replace(/[（(]最优解[）)]/g, '').slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`
+                    ? `已暂选「${visibleOptionLabel(selectedOption.label).slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`
                     : '请先审慎阅读全部 4 个备选方案并点选你的战略决策（点击前不会剧透对错）。'}
                 </span>
                 <button
@@ -710,7 +712,7 @@ _buf.getvalue()
                     ) : (
                       <AlertTriangle className="h-5 w-5 text-amber-400" />
                     )}
-                    深度评估复盘：{selectedOption.label.replace(/[（(]最优解[）)]/g, '').trim()}
+                    深度评估复盘：{visibleOptionLabel(selectedOption.label)}
                   </div>
                   <span className="text-[11px] text-slate-400">
                     提示：点击上方任意其他方案即可逐一对比为什么其余备选暗藏陷阱

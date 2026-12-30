@@ -1,3 +1,4 @@
+import { questionRevision } from './assessment';
 import type { CaseSummary } from '@web/data/libraryMeta';
 import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
 
@@ -7,6 +8,9 @@ export interface RecordedDecision {
   optionId: string;
   verdict: DecisionVerdict;
   firstAttemptOptimal: boolean;
+  // Missing on pre-revision records. Preserve their first answer as revision 1.
+  firstQuestionRevision?: number;
+  questionRevision?: number;
   attempts: number;
   updatedAt: string;
 }
@@ -145,6 +149,8 @@ export function recordMainDecision(
   const nextMain: RecordedDecision = {
     optionId,
     verdict,
+    firstQuestionRevision: prevMain ? prevMain.firstQuestionRevision ?? 1 : questionRevision(caseId),
+    questionRevision: questionRevision(caseId),
     firstAttemptOptimal: prevMain ? prevMain.firstAttemptOptimal : verdict === 'OPTIMAL',
     attempts: (prevMain?.attempts ?? 0) + 1,
     updatedAt: new Date().toISOString(),
@@ -173,6 +179,8 @@ export function recordMiniDecision(
   const nextMini: RecordedDecision = {
     optionId,
     verdict,
+    firstQuestionRevision: prevMini ? prevMini.firstQuestionRevision ?? 1 : questionRevision(caseId),
+    questionRevision: questionRevision(caseId),
     firstAttemptOptimal: prevMini ? prevMini.firstAttemptOptimal : verdict === 'OPTIMAL',
     attempts: (prevMini?.attempts ?? 0) + 1,
     updatedAt: new Date().toISOString(),

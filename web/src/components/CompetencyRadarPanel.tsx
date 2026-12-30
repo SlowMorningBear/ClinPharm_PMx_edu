@@ -109,7 +109,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             临床药理 / PMx 六维能力雷达与盲审错题本
           </h2>
           <p className="mt-0.5 text-xs text-[#5f6368]">
-            自动持久化 {totalDecisionPool} 轮盲审决策记录、首答最优率、PMx 排错工坊通关进度（{(profile.completedClinicIds ?? []).length}/12）与模拟盘战绩；支持 JSON 跨设备导出/导入学习档案。
+            记录 {totalDecisionPool} 道决策题、工坊进度（{(profile.completedClinicIds ?? []).length}/12）与模拟盘战绩。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         {/* Left: 6-Dimension Radar Chart */}
         <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-4 lg:col-span-5">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#1f1f1f]">六维实战能力图谱 (0–100)</span>
+            <span className="font-semibold text-[#1f1f1f]">六维练习记录 (0–100)</span>
             <span className="font-mono text-[11px] text-[#5f6368]">
               盲审决策 {decisionStats.totalAttempted}/{totalDecisionPool}
             </span>
@@ -178,13 +178,13 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
 
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">首次盲审最优率</div>
+              <div className="text-[10px] text-[#5f6368]">练习首答最优率</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#137333]">
                 {decisionStats.totalAttempted > 0 ? `${decisionStats.firstAttemptAccuracyPct}%` : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">当前正确率</div>
+              <div className="text-[10px] text-[#5f6368]">最近作答最优率</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#1967d2]">
                 {decisionStats.totalAttempted > 0 ? `${decisionStats.accuracyPct}%` : '—'}
               </div>

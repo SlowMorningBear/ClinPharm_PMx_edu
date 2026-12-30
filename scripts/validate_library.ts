@@ -109,8 +109,22 @@ function main() {
     if (!allowDraft && !ledgerItemIds.has(c.id)) {
       errors.push(`Case ${c.id} has no audit entry in verification_ledger.json`);
     }
+    const main = c.act2Decision.options;
+    if (main.filter((o) => o.verdict === 'OPTIMAL').length !== 1) {
+      errors.push(`Case ${c.id} must have exactly 1 OPTIMAL main option`);
+    }
+    if (new Set(main.map((o) => o.id)).size !== main.length) {
+      errors.push(`Case ${c.id} has duplicate main option IDs`);
+    }
+    const issues = c.programDossier.lifecycleIssues;
+    if (new Set(issues.map((i) => i.issueId)).size !== issues.length) {
+      errors.push(`Case ${c.id} has duplicate issue IDs`);
+    }
     const spoilerRe = /(最优解|推荐方案|最佳方案|正确答案|（推荐）|\(推荐\)|（最优）|\(最优\)|错误方案|灾难性)/;
     for (const iss of c.programDossier.lifecycleIssues) {
+      if (new Set(iss.miniDecision.options.map((o) => o.id)).size !== iss.miniDecision.options.length) {
+        errors.push(`Case ${c.id} issue ${iss.issueId} has duplicate option IDs`);
+      }
       const optimals = iss.miniDecision.options.filter((o) => o.verdict === 'OPTIMAL');
       if (optimals.length !== 1) {
         errors.push(`Case ${c.id} issue ${iss.issueId} must have exactly 1 OPTIMAL option (found ${optimals.length})`);
