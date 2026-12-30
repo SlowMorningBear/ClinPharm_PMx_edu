@@ -46,7 +46,7 @@ beforeAll(() => {
 
 it('round-trips all 8 main decisions, 32 mini decisions and 128 option IDs to the original verdicts', () => {
   const key = loadKey('batch');
-  expect(key).toMatchObject({ seed, formatVersion: 1, reviewStatus: 'pending' });
+  expect(key).toMatchObject({ seed, formatVersion: 2, reviewStatus: 'pending' });
   expect(key.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
   const pages = read('batch', 'reviewer-1/questions.md').split('\n\n## ').slice(1);
   expect(pages).toHaveLength(40);
@@ -84,7 +84,7 @@ it('separates the owner key from two blank response sheets with the same booklet
   expect(booklet).toContain(key.packetId);
   expect(booklet).toContain('待核');
   for (const [folder, code] of [['reviewer-1', '甲'], ['reviewer-2', '乙']]) {
-    expect(readdirSync(join(root, 'batch', folder)).sort()).toEqual(['questions.md', 'review.csv']);
+    expect(readdirSync(join(root, 'batch', folder)).sort()).toEqual(['questions.md', 'review.csv', 'review.html']);
     expect(read('batch', folder + '/questions.md')).toBe(booklet);
     const form = read('batch', folder + '/review.csv');
     const [header, ...rows] = form.trim().split('\r\n');
@@ -92,7 +92,10 @@ it('separates the owner key from two blank response sheets with the same booklet
     expect(rows.map(row => row.split(','))).toEqual(
       key.questions.map(q => [key.packetId, code, q.number, '', '', '', '', '', ''])
     );
-    const material = booklet + form;
+    const page = read('batch', folder + '/review.html');
+    expect(page).toContain(key.packetId);
+    expect(page).toContain('"reviewer":"' + code + '"');
+    const material = booklet + form + page;
     expect(material).not.toMatch(/OPT_|OPTIMAL|HIGH_RISK|verdict|rationaleZh|C1(?:0[5-9]|1[012])\b|正确答案|最优解/);
     for (const secret of [seed, key.sourceSha256]) expect(material).not.toContain(secret);
     for (const { decision } of source) {
@@ -111,7 +114,7 @@ it('replays the same seed byte for byte and changes both permutations with a new
     expect(result.status, result.stderr).toBe(0);
   }
   for (const file of ['owner/key.json', 'reviewer-1/questions.md', 'reviewer-1/review.csv',
-    'reviewer-2/questions.md', 'reviewer-2/review.csv']) {
+    'reviewer-2/questions.md', 'reviewer-2/review.csv', 'reviewer-1/review.html', 'reviewer-2/review.html']) {
     expect(read('same', file)).toBe(read('batch', file));
   }
   const a = loadKey('batch'), b = loadKey('other');

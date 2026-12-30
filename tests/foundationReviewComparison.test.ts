@@ -149,3 +149,44 @@ it('preserves the owner’s follow-up fields when the same path is requested twi
   expect(compare().stderr).toContain('拒绝覆盖');
   expect(read(path)).toBe(secret);
 });
+
+it.each(['order', 'origin', 'version', 'source'])('rejects a plausible but shifted mapping (%s)', field => {
+  const key = JSON.parse(read(keyPath()));
+  const q = key.questions[0];
+  if (field === 'order') [q.choices[0].position, q.choices[1].position] = [2, 1];
+  if (field === 'origin') {
+    const other = key.questions.slice(1).find((row: Question) => row.choices.length === q.choices.length);
+    [q.caseId, other.caseId] = [other.caseId, q.caseId];
+    [q.issueId, other.issueId] = [other.issueId, q.issueId];
+  }
+  if (field === 'version') q.revision += 1;
+  if (field === 'source') key.sourceSha256 = '0'.repeat(64);
+  writeFileSync(keyPath(), JSON.stringify(key));
+  expect(compare('--allow-legacy').stderr).toContain('评分映射与册号不符');
+  expect(existsSync(output)).toBe(false);
+});
+
+it.each(['reviewer-1/questions.md', 'reviewer-2/review.html'])('checks the distributed copy of %s', file => {
+  const path = join(packet, file);
+  writeFileSync(path, read(path).replace('Q01', 'Q03'));
+  expect(compare().stderr).toContain('封存摘要不符');
+  expect(existsSync(output)).toBe(false);
+});
+
+it('accepts original version 1 sheets only by explicit opt-in with a visible warning', () => {
+  const key = JSON.parse(read(keyPath()));
+  const oldId = 'R-' + key.bookletSha256.slice(0, 16);
+  for (const i of [1, 2]) {
+    for (const file of [sheet(i), join(packet, 'reviewer-' + i, 'questions.md')]) {
+      writeFileSync(file, read(file).replaceAll(key.packetId, oldId));
+    }
+    rmSync(join(packet, 'reviewer-' + i, 'review.html'));
+  }
+  delete key.htmlSha256;
+  delete key.bookletSha256;
+  writeFileSync(keyPath(), JSON.stringify({ ...key, formatVersion: 1, packetId: oldId }));
+  expect(compare().stderr).toContain('--allow-legacy');
+  expect(existsSync(output)).toBe(false);
+  expect(compare('--allow-legacy').status).toBe(0);
+  expect(read(join(output, 'summary.md'))).toContain('无法用册号验证评分映射');
+});
