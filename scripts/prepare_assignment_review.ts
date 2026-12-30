@@ -1,10 +1,11 @@
 // Offline only. Prepare one case, revision and cohort at a time, after collection.
-import { randomInt, randomUUID } from 'node:crypto';
+import { createHash, randomInt, randomUUID } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { z } from 'zod';
+import { scoringPage } from './offline_scoring';
 import { dimensions } from '../library/assignments/catalog';
 import { editionFor, materialFor, worksheet, type Material } from './review_material';
 import { displayTable, modes, observationsCsv, snapshot, type Mode } from '../web/src/utils/assignmentWork';
@@ -104,37 +105,53 @@ export function prepare(input: string, dest: string, bank?: string, allowLegacy 
   }
   works.sort((a, b) => phases.indexOf(a.phase) - phases.indexOf(b.phase));
   const packet = 'B-' + randomUUID().slice(0, 18);
-  const roster = { schema: 1, packet, cohort, caseId, version, declined, withdrawn, people, legacyCount };
+  const roster = { schema: 2, packet, cohort, caseId, version, declined, withdrawn, people, legacyCount };
+  const title = caseId + ' · v' + version + ' · ' + item.title;
   const lines = [
-    packet + ' · ' + caseId + ' · v' + version + ' · ' + item.title,
+    packet + ' · ' + title,
     cohort === 'demo' ? '演练材料，所有作品均为虚构。' : '仅供本批次独立评阅，请勿转发。',
     '每项按 0、1、2 评分。缺失或方向错误为 0，方向正确但依据不全为 1，可复核且说明局限为 2。',
     '重大方向错误单列填是或否，另填写判断依据。整行评分留空表示未评。独立完成前请勿对照他人评分。',
   ];
+  const sections: Parameters<typeof scoringPage>[3] = [];
   for (const phase of phases) {
-    if (!works.some(w => w.phase === phase)) continue;
+    const entries = works.filter(w => w.phase === phase).map(({ work, answers }) => ({ work, answers }));
+    if (!entries.length) continue;
     const problem = item[phase];
-    lines.push('', '【' + modes[phase] + '】', problem.brief,
-      ...displayTable(caseId, phase, item).map(row => row.join('　|　')));
+    const table = displayTable(caseId, phase, item);
+    sections.push({ label: modes[phase], brief: problem.brief, table, works: entries,
+      prompts: [...problem.prompts], reference: [...problem.reference] });
+    lines.push('', '【' + modes[phase] + '】', problem.brief, ...table.map(row => row.join('　|　')));
     dimensions.forEach((d, i) => lines.push(d + '　' + problem.prompts[i], '评阅要点　' + problem.reference[i]));
-    for (const entry of works.filter(w => w.phase === phase)) {
+    for (const entry of entries) {
       lines.push('', '作品 ' + entry.work);
       // Keep free text out of the spreadsheet and escape line breaks in the text booklet.
       entry.answers.forEach((a, i) => lines.push(dimensions[i] + '　' + JSON.stringify(a)));
     }
   }
+  const pages = ['甲', '乙'].map(reviewer => works.length
+    ? scoringPage(packet, reviewer, title + (cohort === 'demo' ? ' · 虚构演练' : ''), sections) : null);
   mkdirSync(dest, { mode: 0o700 });
   mkdirSync(join(dest, 'owner'), { mode: 0o700 });
-  save(join(dest, 'owner', 'roster.json'), JSON.stringify(roster, null, 2) + '\n');
-  for (const reviewer of ['甲', '乙']) {
-    const dir = join(dest, reviewer === '甲' ? 'reviewer-1' : 'reviewer-2');
+  // Only the scores are edited after distribution. Keep an inventory of all fixed files.
+  const checksums: Record<string, string> = {};
+  const seal = (path: string, text: string) => {
+    save(join(dest, path), text);
+    checksums[path] = createHash('sha256').update(text.replace(/\r\n?/g, '\n')).digest('hex');
+  };
+  seal('owner/roster.json', JSON.stringify(roster, null, 2) + '\n');
+  for (const [index, reviewer] of ['甲', '乙'].entries()) {
+    const folder = 'reviewer-' + (index + 1);
+    const dir = join(dest, folder);
     mkdirSync(dir, { mode: 0o700 });
-    save(join(dir, 'works.txt'), lines.join('\n') + '\n');
+    seal(folder + '/works.txt', lines.join('\n') + '\n');
+    if (pages[index]) seal(folder + '/scores.html', pages[index]);
     save(join(dir, 'scores.csv'), observationsCsv([
       ['批号', '评阅人', '作品号', ...dimensions, '重大方向错误', '判断依据'],
       ...works.map(({ work }) => [packet, reviewer, work, '', '', '', '', '', '']),
     ]));
   }
+  save(join(dest, 'owner', 'checksums.json'), JSON.stringify(checksums, null, 2) + '\n');
   return works.length;
 }
 
@@ -166,7 +183,11 @@ if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     if (!out || !!demo === !!input) throw new Error('请指定 --demo C105 或 --input batch.json，并指定 --out 新目录');
     if (legacy) console.warn('旧卷无法核对评分依据。仅可在人工核对出卷原件后继续。');
     if (demo) example(out, demo, bank);
-    else console.log('已准备 ' + prepare(input!, out, bank, legacy) + ' 份作品。请检查自由文本并分开发放两个评阅目录。');
+    else {
+      const count = prepare(input!, out, bank, legacy);
+      console.log(count ? '已准备 ' + count + ' 份作品。请检查自由文本，核对封存文件后分开发放两个评阅目录。'
+        : '尚无交回作品。可汇总缺失情况，无需发放评阅页。');
+    }
   } catch (err) {
     // Never log responses or decoded input on a validation failure.
     console.error(err instanceof z.ZodError ? '清单字段无效 ' + err.issues.map(i => i.path.join('.')).join('、')

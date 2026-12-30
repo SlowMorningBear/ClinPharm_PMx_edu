@@ -86,17 +86,20 @@ it('rejects altered questions, tables, answer keys and wrong revisions rather th
   }
 });
 
-function reviewed() {
+function reviewed(transfer: Record<string, unknown> = {}, cohort = 'pilot', missingGrade = false) {
   const { dir, batch, packet } = demo();
-  write(batch, { ...json(batch), declined: 1, withdrawn: 2, cohort: 'pilot' });
+  const source = json(batch);
+  Object.assign(source.people[0].transfer, transfer);
+  write(batch, { ...source, declined: 1, withdrawn: 2, cohort });
   prepare(batch, packet);
   const owner = json(join(packet, 'owner/roster.json'));
   const first = owner.people[0];
   const blank = owner.people[1].main.work;
   for (const [i, r] of ['甲', '乙'].entries()) {
+    const main = missingGrade ? ['', '', '', '', '', ''] : ['0', '1', '2', '0', '否', '原始依据，禁止转录'];
     writeFileSync(join(packet, 'reviewer-' + (i + 1), 'scores.csv'), observationsCsv([
       ['批号', '评阅人', '作品号', '数据判断', '定量推理', '证据使用', '决策沟通', '重大方向错误', '判断依据'],
-      [owner.packet, r, first.main.work, '0', '1', '2', '0', '否', '原始依据，禁止转录'],
+      [owner.packet, r, first.main.work, ...main],
       [owner.packet, r, first.transfer.work, '2', '1', '2', String(i), i ? '是' : '否', '依据,含逗号\n和换行'],
       [owner.packet, r, blank, '', '', '', '', '', ''],
     ]));
@@ -137,6 +140,18 @@ it('keeps both original grades, distinguishes a real zero from a missing assessm
   expect(run(packet, join(dir, 'stale'), '--decisions', decisions).status).not.toBe(0);
 });
 
+it('refuses stale adjudication when only the supporting notes changed', () => {
+  const { dir, packet } = reviewed();
+  const draft = join(dir, 'before');
+  expect(run(packet, draft).status).toBe(0);
+  const scores = join(packet, 'reviewer-2/scores.csv');
+  writeFileSync(scores, read(scores).replace('依据,含逗号', '依据已修改'));
+  const stale = run(packet, join(dir, 'after'), '--decisions', join(draft, 'decisions.csv'));
+  expect(stale.stderr).toContain('原判或依据已变');
+  expect(stale.stderr).not.toContain('依据已修改');
+  expect(existsSync(join(dir, 'after'))).toBe(false);
+});
+
 it('requires the post-scoring decision sheet even when both total scores match', () => {
   const { dir, packet, batch } = demo();
   prepare(batch, packet);
@@ -173,11 +188,8 @@ it('requires the post-scoring decision sheet even when both total scores match',
 });
 
 it('does not count early, exposed, hinted or unknown cases as independent D14 pairs', () => {
-  const { dir, packet, owner, first } = reviewed();
   for (const [i, patch] of [{ day: 13 }, { day: 15 }, { seen: true }, { hinted: true }, { seen: null }].entries()) {
-    const copy = structuredClone(owner);
-    copy.people[0].transfer = { ...first.transfer, ...patch };
-    write(join(packet, 'owner/roster.json'), copy);
+    const { dir, packet } = reviewed(patch);
     const dest = join(dir, 'disqualify-' + i);
     expect(run(packet, dest).status).toBe(0);
     expect(read(join(dest, 'summary.md'))).toContain('两次均明确未提前见题且未用提示 0');
@@ -186,21 +198,12 @@ it('does not count early, exposed, hinted or unknown cases as independent D14 pa
 
 it.each([['pilot', '试点'], ['rollout', '扩展批次']] as const)(
   'accounts once for every %s member, even with overlapping exclusions and missing marks', (cohort, title) => {
-    const { dir, packet, owner } = reviewed();
-    const second = owner.people[1];
     const cases = [
       { day: 13, seen: true, hinted: true }, { day: 14, seen: true, hinted: true },
       { day: 14, seen: null, hinted: true }, { day: 14, hinted: null }, { day: 14 },
     ];
     for (const [index, patch] of cases.entries()) {
-      const updated = structuredClone(owner);
-      updated.cohort = cohort;
-      updated.people[0].transfer = { ...updated.people[0].transfer, ...patch };
-      if (index === 4) {
-        // The incomplete grade takes priority over an unresolved disagreement in the other phase.
-        [updated.people[0].main, updated.people[1].main] = [second.main, owner.people[0].main];
-      }
-      write(join(packet, 'owner/roster.json'), updated);
+      const { dir, packet } = reviewed(patch, cohort, index === 4);
       const dest = join(dir, 'reasons-' + index);
       const status = run(packet, dest);
       expect(status.status, status.stderr).toBe(0);
@@ -214,6 +217,51 @@ it.each([['pilot', '试点'], ['rollout', '扩展批次']] as const)(
       expect(summary).not.toMatch(/P00|W-|复核证据|原始依据/);
     }
   });
+
+it('stops if a same-batch roster is edited or the distributed review copies get mixed up', () => {
+  const { packet, dir, owner } = reviewed();
+  const dest = join(dir, 'report');
+  const roster = join(packet, 'owner/roster.json');
+  const original = read(roster);
+  const [a, b] = owner.people;
+  [a.main, b.main] = [b.main, a.main];
+  writeFileSync(roster, JSON.stringify(owner, null, 2) + '\n');
+  expect(run(packet, dest, '--allow-legacy').stderr).toContain('与封存摘要不符');
+  expect(existsSync(dest)).toBe(false);
+  writeFileSync(roster, original);
+  const other = reviewed();
+  for (const file of ['reviewer-2/works.txt', 'reviewer-1/scores.html']) {
+    const path = join(packet, file);
+    const saved = read(path);
+    writeFileSync(path, read(join(other.packet, file)));
+    expect(run(packet, dest).stderr).toContain('与封存摘要不符');
+    expect(existsSync(dest)).toBe(false);
+    writeFileSync(path, saved.replaceAll('\n', '\r\n'));
+  }
+  expect(run(packet, dest).status).toBe(0);
+});
+
+it('reports an all-missing batch without asking graders to open empty pages', () => {
+  const { packet, batch, dir } = demo();
+  const input = json(batch);
+  input.people = [{ code: 'P001', consent: true, main: { missing: 'absent' }, transfer: { missing: 'pending' } }];
+  write(batch, input);
+  expect(prepare(batch, packet)).toBe(0);
+  expect(existsSync(join(packet, 'reviewer-1/scores.html'))).toBe(false);
+  const dest = join(dir, 'report');
+  expect(run(packet, dest).status).toBe(0);
+  expect(read(join(dest, 'summary.md'))).toContain('| 两次未交齐 | 1/1 |');
+});
+
+it('requires explicit legacy review and marks the missing pairing check', () => {
+  const { dir, packet, owner } = reviewed();
+  const dest = join(dir, 'legacy');
+  write(join(packet, 'owner/roster.json'), { ...owner, schema: 1 });
+  rmSync(join(packet, 'owner/checksums.json'));
+  expect(run(packet, dest).stderr).toContain('--allow-legacy');
+  expect(run(packet, dest, '--allow-legacy').status).toBe(0);
+  expect(read(join(dest, 'summary.md'))).toContain('无法验证作品归属');
+});
 
 it('rejects mixed packets, missing rows, repeated rows and incomplete grades', () => {
   const { packet, dir, owner } = reviewed();

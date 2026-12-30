@@ -57,8 +57,11 @@ python3 scripts/check_offline_forms.py --bank ../bank.json
 ## 评分、裁决与解释
 
 1. 分别给甲、乙发放 `reviewer-1` 和 `reviewer-2`。作品按阶段打乱，重新编号，评阅目录不含配对关系、原文件名、提交时间和信心。小组很小时仍有被识别的可能。`owner/roster.json` 仅供负责人保管。
-2. 评阅人读 `works.txt`，独立填写同目录 `scores.csv`。保留表头、批号、评阅人和作品号。每项填 0、1 或 2，重大方向错误填「是」或「否」，写明依据。未评时保留该行并留空所有评分栏。使用 UTF-8 CSV 原样交回。
-3. 先封存两份独立原表，再将副本放入对应目录。重新运行报告脚本，`pending.csv` 标记未评作品，`decisions.csv` 只列两人均已评分且存在分歧的作品。即使总分相同，逐项判定或重大方向错误不同也须裁决。
+2. 有作品时，评阅人打开本人的 `scores.html`，核对批号和代号，逐份独立评分。每项选 0、1 或 2，重大方向错误选「是」或「否」，写明依据。页面离线运行，不自动保存。中途离开前导出草稿，重开后导入本人的 JSON，勿交给另一评阅人。「首个未完成」可查漏。每份全部留空表示未评，零分须明确选 0。只填了一部分的作品会阻止导出。
+3. 在页尾导出并确认下载，只交回 `scores.csv`。设备无法运行页面时可阅读 `works.txt` 并独立填写原空表。保留 UTF-8 编码、表头、批号、评阅代号、作品号和未评空行。无交回作品时不生成页面，用原空表核对缺失情况。
+4. 先封存两份独立原表，再将副本放入对应目录。重新运行报告脚本，`pending.csv` 标记未评作品，`decisions.csv` 只列两人均已评分且存在分歧的作品。即使总分相同，逐项判定或重大方向错误不同也须裁决。
+
+负责人须留存原始目录，包括两份文本册、评分页、配对清单和 `owner/checksums.json`。汇总前自动核对这些固定文件。只替换两个目录下的评分 CSV。若误换作品册、交换配对关系或更改接触史，工具会停止。需要更正时从原始清单重建，重新核实对应作品及评分。摘要用于检查意外改动，不能验证评阅人身份。第 1 版批次没有封存配对关系，须先人工核对配对原件、两份文本册和评分表，才可在报告命令末加 `--allow-legacy`。报告会注明局限。这个参数与回收旧版外部作品的授权分开。
 
 演练时，先独立填完两份评分表。可以让甲乙在同一份迁移作品上分别给出 2、0、1、1 和 0、2、1、1，均填「否」并写依据。其他作品给出一致判定。以下命令应生成一行分歧。此前的 `demo-first` 只核对了空表，不能用于裁决。
 
@@ -67,7 +70,7 @@ python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-scored
 cp -n ../demo-scored/decisions.csv ../demo-decisions.csv
 ```
 
-在新副本 `demo-decisions.csv` 登记裁决后的四项分数、重大错误、依据、复核人代号及量表是否需修订。保留原判和未处理行。若还有分歧，继续在同一完整副本追加，勿用只含剩余事项的表替代完整副本。原始评分变更后须重新生成分歧表，并另用新文件名保存副本。
+在新副本 `demo-decisions.csv` 登记裁决后的四项分数、重大错误、依据、复核人代号及量表是否需修订。保留原判、原表摘要和未处理行。只改了判断依据也会使相关作品的原表摘要失效。旧表缺少摘要时，须用封存评分表重新生成裁决模板并逐项核对。若还有分歧，继续在同一完整副本追加，勿用只含剩余事项的表替代完整副本。原始评分变更后须重新生成分歧表，并另用新文件名保存副本。
 
 ```bash
 python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-after --decisions ../demo-decisions.csv
@@ -84,8 +87,9 @@ python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-after -
 ## 验证入口
 
 ```bash
-npm test -- tests/assignmentReview.test.ts tests/offlineWorksheet.test.ts
+npm test -- tests/assignmentReview.test.ts tests/offlineWorksheet.test.ts tests/offlineScoring.test.ts
 python3 scripts/check_offline_forms.py
+python3 scripts/check_scoring.py
 ```
 
-未指定题库时，浏览器检查只用公开作业构造的临时测试材料。CI 不需要也不接触本地题库、真实作品或评阅记录。
+`check_scoring.py` 在独立的桌面亮色和 320 像素暗色会话中完成两份草稿、跨评阅人拒收、评分表回收、同分分歧与裁决前后的配对检查。允许访问本机文件时可加 `--file-url`，加 `--out` 和新目录名保存演练截图。未指定题库时，浏览器检查只用公开作业构造的临时测试材料。CI 不需要也不接触本地题库、真实作品或评阅记录。
