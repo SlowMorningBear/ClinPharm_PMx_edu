@@ -115,6 +115,13 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
     [playbooks, q]
   );
 
+  const search = {
+    guidances: { label: '搜索指南编号或关键词', count: filteredGuidances.length },
+    precedents: { label: '搜索药名、适应症或申请号', count: filteredPrecedents.length },
+    playbooks: { label: '搜索职能部门或手册', count: filteredPlaybooks.length },
+    audit: null,
+  }[tab];
+
   if (failed) return <ResourceRecovery message="档案资源加载失败。" retry={retries < 2 ? () => setRetries(r => r + 1) : undefined} />;
 
   if (activeTabLoading) {
@@ -127,7 +134,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
+      <div className="rounded-2xl border border-[#dadce0] bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-xl font-semibold text-[#1f1f1f]">
@@ -138,44 +145,51 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
             </p>
           </div>
 
-          <div className="relative w-full sm:w-80">
+          {search && <div className="relative w-full sm:w-80">
             <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-[#5f6368]" />
             <input
-              type="text"
+              type="search" aria-label={search.label}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="检索指南、药名、BLA/NDA 或关键词..."
+              placeholder={search.label}
               className="w-full rounded-full border border-[#dadce0] bg-[#f0f4f9] py-2 pl-10 pr-4 text-xs text-[#1f1f1f] outline-none transition focus:border-[#1a73e8] focus:bg-white focus:ring-2 focus:ring-[#1a73e8]/20"
             />
-          </div>
+          </div>}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-[#e8eaed] pt-4" role="tablist" aria-label="Knowledge Vault Sections">
+        <nav className="mt-4 grid grid-cols-2 gap-2 border-t border-[#e8eaed] pt-4 sm:flex sm:flex-wrap" aria-label="法规档案分类">
           <VaultTabBtn
             active={tab === 'guidances'}
             onClick={() => setTab('guidances')}
             icon={Scale}
+            shortLabel="监管指南"
             label={`EMA / FDA / ICH 指南 (${LIBRARY_COUNTS.guidances})`}
           />
           <VaultTabBtn
             active={tab === 'precedents'}
             onClick={() => setTab('precedents')}
             icon={BookOpen}
+            shortLabel="审评先例"
             label={`审评与历史先例 (${LIBRARY_COUNTS.precedents})`}
           />
           <VaultTabBtn
             active={tab === 'playbooks'}
             onClick={() => setTab('playbooks')}
             icon={Users}
+            shortLabel="协作手册"
             label={`跨部门实战手册 (${LIBRARY_COUNTS.playbooks})`}
           />
           <VaultTabBtn
             active={tab === 'audit'}
             onClick={() => setTab('audit')}
             icon={FileCheck2}
+            shortLabel="复核台账"
             label={`复核台账 (${LIBRARY_COUNTS.auditEntries})`}
           />
-        </div>
+        </nav>
+        {search && q && <p role="status" className="mt-3 text-sm text-slate-600">
+          {search.count ? `本分类找到 ${search.count} 项` : '本分类没有匹配项，请尝试其他关键词或清空搜索。'}
+        </p>}
       </div>
 
       {/* TAB 1: GUIDANCES */}
@@ -398,16 +412,19 @@ const VaultTabBtn: React.FC<{
   onClick: () => void;
   icon: React.FC<{ className?: string }>;
   label: string;
-}> = ({ active, onClick, icon: Icon, label }) => (
+  shortLabel: string;
+}> = ({ active, onClick, icon: Icon, label, shortLabel }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+    aria-current={active ? 'page' : undefined}
+    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-xs sm:px-3.5 font-semibold transition ${
       active
         ? 'bg-pharma-700 text-white shadow-sm'
         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
     }`}
   >
-    <Icon className="h-3.5 w-3.5" />
-    {label}
+    <Icon className="hidden h-3.5 w-3.5 sm:block" />
+    <span className="sm:hidden">{shortLabel}</span>
+    <span className="hidden sm:inline">{label}</span>
   </button>
 );
