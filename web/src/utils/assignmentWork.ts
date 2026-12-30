@@ -1,0 +1,29 @@
+import { assignmentCatalog, dimensions, goals, type Assignment, type AssignmentId } from '@library/assignments/catalog';
+
+export type Mode = 'main' | 'transfer';
+export const modes: Record<Mode, string> = { main: '主作业', transfer: '迁移题' };
+
+export function displayTable(id: AssignmentId, mode: Mode, assignment: Assignment) {
+  return assignment[mode].table.map(row => row.map((cell, i) =>
+    id === 'C113' && typeof cell === 'number' ? cell.toFixed(i === 1 ? 2 : 1) : String(cell)));
+}
+
+// CSV contains authored cells only. Free text is kept in JSON to preserve line breaks and quoting.
+export function observationsCsv(rows: string[][]) {
+  return '\uFEFF' + rows.map(row => row.map(cell => {
+    const escaped = /^[\s]*[=+@-]/.test(cell) && !Number.isFinite(Number(cell)) ? "'" + cell : cell;
+    return '"' + escaped.replaceAll('"', '""') + '"';
+  }).join(',')).join('\r\n') + '\r\n';
+}
+
+export function submitWork(id: AssignmentId, mode: Mode, assignment: Assignment, answers: string[], confidence: string) {
+  if (answers.length !== dimensions.length || answers.some(a => !a.trim()) || !/^[1-5]$/.test(confidence)) return null;
+  const [title, format] = assignmentCatalog[id];
+  const { brief, prompts } = assignment[mode];
+  // Explicit allowlist so reference answers and self-ratings never enter the work sent to a reviewer.
+  return {
+    id, mode, version: assignment.version, title, format, goal: goals[id], brief,
+    table: displayTable(id, mode, assignment), confidence: Number(confidence), submittedAt: new Date().toISOString(),
+    responses: dimensions.map((dimension, i) => ({ dimension, prompt: prompts[i], answer: answers[i].trim() })),
+  };
+}

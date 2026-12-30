@@ -185,6 +185,9 @@ async function checkApp(client) {
       el.innerText === '网格 MED' && el.nextElementSibling?.innerText === mg + ' mg'), mg);
 
   await route('#/map', '六维能力雷达');
+  await wait('Assignment catalogue does not fetch the worksheets on the map', () =>
+    document.querySelectorAll('#assignments button').length === 13 &&
+    !performance.getEntriesByType('resource').some(e => e.name.includes('/AssignmentStudio-')));
   await route('#/case/C105/act3', '已载入本案专属参数');
   await wait('C105 has a three-reading exercise', () => document.querySelectorAll('#C105-E1 input').length === 3);
   await click('核对读数');
@@ -318,6 +321,36 @@ async function checkApp(client) {
   await click('锁定 PopPK 模型');
   await wait('Campaign locked review', () => document.body.innerText.includes('不触发 M3 规则')
     && document.body.innerText.includes('未达教学阈值') && document.querySelectorAll('input[type=checkbox]:disabled').length >= 6);
+
+  await route('#/case/C105/act5', '专题独立作业', '下载原始表格 CSV');
+  await client.eval(() => document.querySelector('#C105-main-v1 button[type=submit]').click());
+  await wait('Assignment rejects blank answers before revealing references', () =>
+    document.querySelector('#C105-main-v1 [role=alert]') &&
+    !document.querySelector('#assignment [aria-label="参考答案与自评"]'));
+  await client.eval(() => {
+    const sheet = document.getElementById('C105-main-v1');
+    sheet.querySelectorAll('textarea').forEach((field, i) => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(field, '复核 ' + i);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const confidence = sheet.querySelector('select');
+    confidence.value = '3';
+    confidence.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await client.eval(() => document.querySelector('#C105-main-v1 button[type=submit]').click());
+  await wait('Assignment locked with a separate reference action', () =>
+    document.querySelectorAll('#C105-main-v1 textarea[readonly]').length === 4 &&
+    !document.querySelector('#assignment [aria-label="参考答案与自评"]'));
+  await click('查看参考答案与自评');
+  await wait('Four rubric dimensions and independent calculation', () =>
+    document.querySelectorAll('#C105-main-v1 section select').length === 4 &&
+    document.querySelector('#C105-main-v1 section').innerText.includes('7.771'));
+  await client.eval(() => document.querySelector('#assignment button[aria-pressed=false]').click());
+  await wait('Transfer starts empty, with no reference in view', () => {
+    const sheet = document.getElementById('C105-transfer-v1');
+    return sheet.offsetWidth > 0 && [...sheet.querySelectorAll('textarea')].every(f => !f.value && !f.readOnly)
+      && !sheet.querySelector('section') && !document.getElementById('C105-main-v1').offsetWidth;
+  });
 
   await route('#/vault?tab=audit', '本版来源与教学内容索引', '历史复核与更正记录');
   await client.eval(() => {

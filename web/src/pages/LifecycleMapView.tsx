@@ -8,6 +8,7 @@ import {
   Layers,
   ShieldCheck,
 } from 'lucide-react';
+import { assignmentCatalog, hasAssignment } from '@library/assignments/catalog';
 import type { DevelopmentPhase } from '@library/schema/schemas';
 import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { CURRICULUM_TRACKS, type TrackId } from '@web/data/curriculumTracks';
@@ -192,7 +193,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
         onLaunchCampaign={onLaunchCampaign}
       />
 
-      {/* Twelve Curated Learning Tracks — Calm Editorial Grid */}
+      {/* Curated Learning Tracks — Calm Editorial Grid */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -211,6 +212,23 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
+
+        <details id="assignments" className="rounded-2xl border border-slate-200 bg-white p-4">
+          <summary className="cursor-pointer font-semibold text-pharma-800">
+            专题独立作业 · {CURRICULUM_TRACKS.length} 份主作业与迁移题
+          </summary>
+          <p className="my-3 text-sm text-slate-600">选择专题进入第五幕，下载数据、完成作品，再对照参考答案自评。</p>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {CURRICULUM_TRACKS.map(track => {
+              const id = track.caseIds.find(hasAssignment);
+              return id && <button key={id} className="rounded-lg bg-pharma-50 p-3 text-left text-sm text-pharma-900 hover:bg-pharma-100"
+                onClick={() => onOpenCase(id, 5)}>
+                <span className="block text-xs">{track.shortTitleZh}</span>
+                <strong>{id} · {assignmentCatalog[id][0]}</strong>
+              </button>;
+            })}
+          </div>
+        </details>
 
         <div className="grid gap-4 md:grid-cols-2">
           {CURRICULUM_TRACKS.map((track) => {

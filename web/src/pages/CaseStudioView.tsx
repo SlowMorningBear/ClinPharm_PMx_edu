@@ -28,6 +28,7 @@ import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/component
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { MathFormula } from '@web/components/MathFormula';
 import { GuidanceSources } from '@web/components/GuidanceSources';
+import { hasAssignment } from '@library/assignments/catalog';
 import { GuidedExercise } from '@web/components/GuidedExercise';
 import { CourseArtifactCard } from '@web/components/CourseArtifactCard';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
@@ -59,6 +60,8 @@ interface CaseStudioViewProps {
   ) => void;
   onBackToMap: () => void;
 }
+
+const AssignmentStudio = React.lazy(() => import('@web/components/AssignmentStudio'));
 
 const ACTS = [
   { num: 1, label: 'Act 1 · 触发 & 问题链', icon: Mail },
@@ -908,6 +911,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {/* ACT 5: CROSS-FUNCTIONAL PLAYBOOK, STUDY BLUEPRINT & WORKPLACE TEMPLATE */}
       {act === 5 && (
         <div className="space-y-6">
+          {hasAssignment(item.id) && (
+            <React.Suspense fallback={<p role="status">正在载入专题独立作业…</p>}>
+              <AssignmentStudio key={item.id} id={item.id} />
+            </React.Suspense>
+          )}
           {dossier && <StudyDesignBlueprintPanel dossier={dossier} />}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">
