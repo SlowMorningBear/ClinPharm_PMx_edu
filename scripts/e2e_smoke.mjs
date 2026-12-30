@@ -1,15 +1,8 @@
 #!/usr/bin/env node
-/**
- * Zero-dependency Real-Browser Headless Chrome CDP E2E Smoke Suite for PMx_edu.
- * Serves ./dist locally and verifies:
- *  1. Home Overview + 6-Dimension Competency Radar + 13 Curriculum Tracks render with 0 errors
- *  2. Hash Deep-Link #/case/C105/act3 loads Track 0 case + Case-Specific Simulator Preset Banner
- *  3. Hash Deep-Link #/case/C113/act1 loads BCS III Negative Food Effect case cleanly
- *  4. Sandbox Lab + PMx Dirty-Data & NONMEM .lst Clinic Workbench interactive switch
- *  5. Campaign War Room deep-link #/campaign?archetype=AUTOIMMUNE_MAB&seed=202604
- *  6. Knowledge Vault split-chunk loading (Guidances + Precedents)
- *  7. Material Light <-> Dark theme toggle persists cleanly
- */
+// Node 22+ and local Chrome/Chromium. Run after building dist.
+// Set CHROME_PATH for another browser binary, PMX_E2E_ARTIFACTS for a failure screenshot.
+import os from 'node:os';
+import { setTimeout as delay } from 'node:timers/promises';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,20 +30,19 @@ const MIME = {
 };
 
 function startStaticServer() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
-      const cleanUrl = (req.url || '/').split('?')[0];
-      const rel = cleanUrl === '/' ? '/index.html' : cleanUrl.replace(/^\/PMx_edu/, '') || '/index.html';
-      const filePath = path.join(DIST_DIR, rel);
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-        const ext = path.extname(filePath);
-        res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-        fs.createReadStream(filePath).pipe(res);
-      } else {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        fs.createReadStream(path.join(DIST_DIR, 'index.html')).pipe(res);
+      const pathname = new URL(req.url, 'http://localhost').pathname;
+      const filePath = path.join(DIST_DIR, pathname === '/' ? 'index.html' : pathname);
+      // A missing chunk must be visible to CDP as a 404, never a 200 SPA fallback.
+      if (!filePath.startsWith(DIST_DIR + path.sep) || !fs.statSync(filePath, { throwIfNoEntry: false })?.isFile()) {
+        res.writeHead(404).end();
+        return;
       }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
+      fs.createReadStream(filePath).pipe(res);
     });
+    server.on('error', reject);
     server.listen(0, '127.0.0.1', () => {
       const { port } = server.address();
       resolve({ server, baseUrl: `http://127.0.0.1:${port}` });
@@ -58,148 +50,270 @@ function startStaticServer() {
   });
 }
 
-async function waitForJson(url, timeoutMs = 15000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    try {
-      const r = await fetch(url);
-      if (r.ok) return await r.json();
-    } catch {}
-    await new Promise((r) => setTimeout(r, 200));
+async function until(label, check) {
+  const deadline = Date.now() + 15000;
+  while (Date.now() < deadline) {
+    const result = await check();
+    if (result) return result;
+    await delay(75);
   }
-  throw new Error(`Timed out waiting for CDP endpoint ${url}`);
+  throw new Error(`Timed out waiting for ${label}`);
+}
+
+function exceptionText(details) {
+  return details?.exception?.description || details?.text || 'Unknown browser exception';
 }
 
 class CdpClient {
-  constructor(wsUrl) {
-    this.ws = new WebSocket(wsUrl);
+  constructor(url, origin) {
+    this.ws = new WebSocket(url);
+    this.origin = origin;
     this.id = 0;
     this.pending = new Map();
-    this.consoleErrors = [];
-    this.pageErrors = [];
+    this.requests = new Map();
+    this.errors = new Set();
+    this.fontWarnings = new Set();
   }
+
   async connect() {
     await new Promise((resolve, reject) => {
       this.ws.addEventListener('open', resolve);
-      this.ws.addEventListener('error', reject);
+      this.ws.addEventListener('error', () => reject(new Error('Chrome CDP connection failed')));
     });
     this.ws.addEventListener('message', (ev) => {
-      const msg = JSON.parse(String(ev.data));
-      if (msg.id && this.pending.has(msg.id)) {
-        const { resolve, reject } = this.pending.get(msg.id);
-        this.pending.delete(msg.id);
-        if (msg.error) reject(new Error(msg.error.message));
-        else resolve(msg.result);
-      } else if (msg.method === 'Runtime.exceptionThrown') {
-        this.pageErrors.push(msg.params?.exceptionDetails?.text || 'Uncaught exception');
-      } else if (msg.method === 'Log.entryAdded' && msg.params?.entry?.level === 'error') {
-        const txt = msg.params.entry.text || '';
-        if (!txt.includes('favicon')) this.consoleErrors.push(txt);
+      const { id, method, params, error, result } = JSON.parse(String(ev.data));
+      if (id) {
+        const call = this.pending.get(id);
+        if (!call) return;
+        this.pending.delete(id);
+        clearTimeout(call.timer);
+        if (error) call.reject(new Error(error.message));
+        else call.resolve(result);
+      } else if (method === 'Network.requestWillBeSent') {
+        this.requests.set(params.requestId, params.request.url);
+      } else if (method === 'Network.responseReceived' && params.response.status >= 400) {
+        this.networkError(params.response.url, `HTTP ${params.response.status}`);
+      } else if (method === 'Network.loadingFailed') {
+        this.networkError(this.requests.get(params.requestId), params.errorText);
+        this.requests.delete(params.requestId);
+      } else if (method === 'Network.loadingFinished') {
+        this.requests.delete(params.requestId);
+      } else if (method === 'Runtime.exceptionThrown') {
+        this.errors.add(exceptionText(params.exceptionDetails));
+      } else if (method === 'Runtime.consoleAPICalled' && ['error', 'assert'].includes(params.type)) {
+        const message = params.args.map((arg) => arg.value ?? arg.description ?? arg.type).join(' ');
+        this.errors.add(`console.${params.type}: ${message}`);
+      } else if (method === 'Log.entryAdded' && params.entry.level === 'error') {
+        const { source, text, url, networkRequestId } = params.entry;
+        if (source === 'network') this.networkError(url || this.requests.get(networkRequestId), text);
+        else this.errors.add(`${source}: ${text}`);
       }
     });
+    for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await this.send(`${domain}.enable`);
   }
+
+  networkError(url, message) {
+    // Keep certificate verification enabled. Only the two external font hosts
+    // may produce a certificate warning. App failures always remain fatal.
+    const origin = URL.parse(url)?.origin;
+    const certificateError = message.match(/net::ERR_CERT_\w+/)?.[0];
+    if (certificateError && ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'].includes(origin)) {
+      this.fontWarnings.add(`${url} ${certificateError}`);
+    } else {
+      this.errors.add(`${origin === this.origin ? 'site' : 'resource'} ${url ?? '(unknown URL)'} ${message}`);
+    }
+  }
+
+  assertClean() {
+    if (this.errors.size) throw new Error([...this.errors].join('\n'));
+  }
+
   send(method, params = {}) {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`CDP timeout: ${method}`));
+      }, 15000);
+      this.pending.set(id, { resolve, reject, timer });
       this.ws.send(JSON.stringify({ id, method, params }));
     });
   }
-  async eval(expression) {
-    const res = await this.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-    if (res.exceptionDetails) throw new Error(res.exceptionDetails.text);
+
+  async eval(fn, ...args) {
+    const expression = `(${fn})(...${JSON.stringify(args)})`;
+    const res = await this.send('Runtime.evaluate', { expression, returnByValue: true });
+    if (res.exceptionDetails) throw new Error(exceptionText(res.exceptionDetails));
     return res.result?.value;
-  }
-  close() {
-    try { this.ws.close(); } catch {}
   }
 }
 
+async function checkApp(client) {
+  const wait = async (label, check, ...args) => {
+    await until(label, async () => {
+      client.assertClean();
+      try {
+        return await client.eval(check, ...args);
+      } catch (err) {
+        if (/Execution context was destroyed|Cannot find context/.test(err.message)) return false;
+        throw err;
+      }
+    });
+    client.assertClean();
+    console.log(`PASS ${label}`);
+  };
+  const route = async (hash, ...markers) => {
+    const { errorText } = await client.send('Page.navigate', { url: client.origin + '/' + hash });
+    if (errorText) throw new Error(`${hash} ${errorText}`);
+    await wait(`${hash} ${markers.join(' / ')}`, (hash, markers) =>
+      location.hash === hash && markers.every((s) => document.body?.innerText.includes(s)), hash, markers);
+  };
+  const click = (text) => client.eval((text) => {
+    const button = [...document.querySelectorAll('button')].find((b) => b.innerText.includes(text) && !b.disabled);
+    if (!button) throw new Error(`Missing enabled button: ${text}`);
+    button.click();
+  }, text);
+  const slider = (name, value) => client.eval((name, value) => {
+    const label = [...document.querySelectorAll('label')].find((l) => l.innerText.includes(name));
+    const input = label?.querySelector('input[type=range]');
+    if (!input) throw new Error(`Missing range: ${name}`);
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, name, value);
+  const med = (mg) => wait(`Grid MED ${mg} mg`, (mg) =>
+    [...document.querySelectorAll('div')].some((el) =>
+      el.innerText === '网格 MED' && el.nextElementSibling?.innerText === mg + ' mg'), mg);
+
+  await route('#/map', '六维能力雷达');
+  await route('#/case/C105/act3', '已载入本案专属参数');
+  await route('#/case/C113/act1', 'BCS III');
+  await route('#/case/C113/act3', '已载入本案专属参数');
+  await wait('C113 simulated meal windows', () => [...document.querySelectorAll('[role=status]')].some((el) => {
+    const text = el.innerText.replace(/\s/g, '');
+    return text.includes('低脂餐和高脂餐中仅一种在窗内') && text.includes('低脂餐商业片暴露0.72×在窗内')
+      && text.includes('高脂餐商业片暴露0.48×低于下限');
+  }));
+  await route('#/case/C65/act3', 'IMX-650', '网格 MED');
+  await med(70);
+  await slider('效应尺度', 16);
+  await slider('临床相关阈值', 11);
+  await med(62);
+  await route('#/case/C116/act3', 'IMM-116', '网格 MED');
+  await med(100);
+  await slider('终点残差标准差', 34);
+  await med(102);
+  await slider('每剂量臂样本量', 95);
+  await med(98);
+
+  await route('#/campaign?archetype=AUTOIMMUNE_MAB&seed=202604', 'PMX-AUT', '#202604');
+  await route('#/sandbox/mcp_mod_dose_finding', '设计情景与候选模型');
+  await route('#/sandbox/pmx_clinic', 'QC-01');
+  await click('NONMEM .lst 报错诊所');
+  await wait('Clinic .lst tab selected and diagnostic output rendered', () =>
+    document.querySelector('[aria-label="PMx Clinic Modes"] [role=tab][aria-selected=true]')?.innerText.includes('.lst')
+    && document.body.innerText.includes('LST-01') && !document.body.innerText.includes('QC-01')
+    && [...document.querySelectorAll('pre code')].some((el) => el.innerText.includes('ERROR=134')));
+
+  await route('#/campaign?archetype=CD3_TCE&seed=202604', 'Campaign War Room', 'PMX-CD3', '#202604');
+  await click('空降 Stage 3 PopPK');
+  await click('启动 8 阶段');
+  await wait('Campaign BLQ count and M3 eligibility', () =>
+    document.body.innerText.includes('全时段 BLQ 0/180') && document.body.innerText.includes('无 M3 加分'));
+  await click('锁定 PopPK 模型');
+  await wait('Campaign locked review', () => document.body.innerText.includes('不触发 M3 规则')
+    && document.body.innerText.includes('未达教学阈值') && document.querySelectorAll('input[type=checkbox]:disabled').length >= 6);
+
+  await route('#/vault', 'FDA / ICH 指南', '常见踩坑');
+  await click('审评与历史先例');
+  await wait('Precedent cards', () => document.body.innerText.includes('申办方立场'));
+  const toggle = () => client.eval(() => document.querySelector('button[aria-label="Toggle color theme"]').click());
+  await wait('Initial light theme', () => document.documentElement.dataset.theme === 'light');
+  await toggle();
+  await wait('Dark theme', () => document.documentElement.dataset.theme === 'dark');
+  const timeOrigin = await client.eval(() => performance.timeOrigin);
+  await client.send('Page.reload', { ignoreCache: true });
+  await wait('Dark theme persisted in a fresh document', (previous) => performance.timeOrigin !== previous
+    && document.readyState === 'complete' && document.body.innerText.includes('FDA / ICH 指南')
+    && document.documentElement.dataset.theme === 'dark', timeOrigin);
+  await toggle();
+  await wait('Light theme restored', () => document.documentElement.dataset.theme === 'light');
+
+  await route('#/campaign?archetype=ORAL_KINASE&seed=202604', 'PMX-ORA', '#202604');
+  await click('空降 Stage 5');
+  await click('启动 8 阶段');
+  await wait('Campaign negative effect has no recommended N', () => {
+    const low = document.querySelector('table tbody tr')?.innerText ?? '';
+    return low.includes('31.28%') && low.includes('模型下不可达') && !low.includes('N=')
+      && document.body.innerText.includes('每组') && document.body.innerText.includes('回代');
+  });
+  await until('site resources to finish loading', () => {
+    client.assertClean();
+    return ![...client.requests.values()].some((url) => URL.parse(url)?.origin === client.origin);
+  });
+  client.assertClean();
+}
+
 async function run() {
-  if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
-    throw new Error('dist/index.html not found — run `npm run build` first.');
-  }
+  if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) throw new Error('Run npm run build first.');
   const chromePath = CHROME_CANDIDATES.find((p) => fs.existsSync(p));
-  if (!chromePath) {
-    throw new Error('No Chrome/Chromium binary found for E2E smoke test.');
-  }
+  if (!chromePath) throw new Error('Set CHROME_PATH to a local Chrome or Chromium binary.');
 
   const { server, baseUrl } = await startStaticServer();
-  const cdpPort = 9333 + Math.floor(Math.random() * 400);
-  const chrome = spawn(
-    chromePath,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-sandbox',
-      `--remote-debugging-port=${cdpPort}`,
-      '--window-size=1440,900',
-      'about:blank',
-    ],
-    { stdio: 'ignore' }
-  );
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'pmx-e2e-'));
+  const profile = path.join(home, 'profile');
+  const chrome = spawn(chromePath, [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run',
+    '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1440,900', 'about:blank',
+  ], {
+    stdio: ['ignore', 'ignore', 'pipe'],
+    env: { ...process.env, HOME: home, XDG_CONFIG_HOME: path.join(home, 'config'), XDG_CACHE_HOME: path.join(home, 'cache') },
+  });
+  let diagnostics = '';
+  chrome.stderr.on('data', (data) => { diagnostics = (diagnostics + data).slice(-2000); });
+  const stopped = new Promise((resolve) => chrome.once('close', resolve));
+  let startupError;
+  chrome.on('error', (err) => { startupError = err; });
 
   let client;
   try {
-    const targets = await waitForJson(`http://127.0.0.1:${cdpPort}/json`);
-    const pageTarget = targets.find((t) => t.type === 'page') || targets[0];
-    client = new CdpClient(pageTarget.webSocketDebuggerUrl);
+    const target = await until('isolated browser CDP target', async () => {
+      if (startupError) throw startupError;
+      if (chrome.exitCode !== null || chrome.signalCode) throw new Error(`Chrome exited: ${diagnostics}`);
+      const active = path.join(profile, 'DevToolsActivePort');
+      if (!fs.existsSync(active)) return false;
+      const port = Number(fs.readFileSync(active, 'utf-8').split('\n')[0]);
+      if (!port) return false;
+      const response = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(2000) });
+      return (await response.json()).find((t) => t.type === 'page');
+    });
+    client = new CdpClient(target.webSocketDebuggerUrl, baseUrl);
     await client.connect();
-    await client.send('Page.enable');
-    await client.send('Runtime.enable');
-    await client.send('Log.enable');
-
-    const checkRoute = async (hash, expectedSubstr, label) => {
-      await client.send('Page.navigate', { url: `${baseUrl}/${hash}` });
-      await new Promise((r) => setTimeout(r, 1100));
-      const bodyText = await client.eval('document.body.innerText');
-      if (!bodyText || !bodyText.includes(expectedSubstr)) {
-        throw new Error(`E2E FAIL [${label}]: expected text "${expectedSubstr}" not found at ${hash}`);
+    await checkApp(client);
+    console.log('E2E passed with no site resource, runtime or console errors.');
+  } catch (err) {
+    if (client && process.env.PMX_E2E_ARTIFACTS) {
+      try {
+        const dir = process.env.PMX_E2E_ARTIFACTS;
+        const { data } = await client.send('Page.captureScreenshot', { format: 'png' });
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'e2e-failure.png'), data, 'base64');
+      } catch (captureError) {
+        console.warn('Failure screenshot unavailable:', captureError.message);
       }
-      console.log(`✅ E2E PASS [${label}] (${hash})`);
-    };
-
-    await checkRoute('#/map', '六维能力雷达', 'Home Overview + Competency Radar');
-    await checkRoute('#/case/C105/act3', '已载入本案专属参数', 'Case Deep-Link C105 Act 3 + Preset Banner');
-    await checkRoute('#/case/C113/act1', 'BCS III', 'Case Deep-Link C113 Negative Food Effect');
-    await checkRoute('#/sandbox/mcp_mod_dose_finding', 'MCP-Mod', 'Sandbox Deep-Link MCP-Mod');
-    await checkRoute('#/sandbox/pmx_clinic', 'QC-01', 'PMx Clinic Hash Deep-Link (#/sandbox/pmx_clinic)');
-
-    // Verify interactive Dirty-Data QC lab inside PMx Clinic + NONMEM .lst switch
-    const clinicText = await client.eval('document.body.innerText');
-    if (!clinicText.includes('NONMEM .lst 报错诊所')) {
-      throw new Error('E2E FAIL [PMx Clinic Workbench]: NONMEM clinic tab did not render');
     }
-    const tabCount = await client.eval(`document.querySelectorAll('[role="tab"]').length`);
-    if (tabCount < 2) {
-      throw new Error(`E2E FAIL [ARIA Tabs]: expected >=2 [role="tab"], got ${tabCount}`);
-    }
-    console.log(`✅ E2E PASS [PMx Dirty-Data & NONMEM .lst Clinic Workbench + ARIA tabs (${tabCount})]`);
-
-    await checkRoute('#/campaign?archetype=AUTOIMMUNE_MAB&seed=202604', 'Campaign War Room', 'War Room Deep-Link');
-    await checkRoute('#/vault', 'FDA / ICH 指南 (56)', 'Knowledge Vault Split-Chunk Load');
-
-    // Toggle Material Dark theme and verify data-theme="dark"
-    await client.eval(`document.querySelector('button[aria-label="Toggle color theme"]')?.click()`);
-    await new Promise((r) => setTimeout(r, 200));
-    const themeAttr = await client.eval(`document.documentElement.getAttribute('data-theme')`);
-    if (themeAttr !== 'dark') throw new Error(`E2E FAIL [Theme Toggle]: expected dark, got ${themeAttr}`);
-    console.log('✅ E2E PASS [Material Light <-> Dark Theme Toggle]');
-
-    if (client.pageErrors.length > 0 || client.consoleErrors.length > 0) {
-      throw new Error(
-        `E2E FAIL: runtime errors detected! pageErrors=${JSON.stringify(client.pageErrors)} consoleErrors=${JSON.stringify(client.consoleErrors)}`
-      );
-    }
-    console.log('\n🎉 All 8 real-browser Headless Chrome E2E smoke assertions PASSED with 0 console/page errors!');
+    throw err;
   } finally {
-    client?.close();
+    for (const warning of client?.fontWarnings ?? []) console.warn('External font certificate warning:', warning);
+    client?.ws.close();
     chrome.kill('SIGTERM');
+    await Promise.race([stopped, delay(2500, undefined, { ref: false })]);
+    if (chrome.exitCode === null && !chrome.signalCode) chrome.kill('SIGKILL');
     server.close();
+    fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
   }
 }
 
 run().catch((err) => {
-  console.error('❌', err.message || err);
-  process.exit(1);
+  console.error('E2E failed:', err.message || err);
+  process.exitCode = 1;
 });

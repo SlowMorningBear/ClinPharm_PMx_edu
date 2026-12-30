@@ -1,0 +1,41 @@
+name: Verify PMx_edu pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pmx-verify-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run verify:all
+      - run: npm run test:e2e
+        env:
+          PMX_E2E_ARTIFACTS: artifacts
+      - name: Preserve failed browser check
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmx-browser-failure
+          path: artifacts/e2e-failure.png
+          if-no-files-found: ignore
+          retention-days: 5

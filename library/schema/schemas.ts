@@ -374,7 +374,7 @@ export const CaseModuleSchema = z.object({
       .object({
         labelZh: z.string().min(4),
         targetHintZh: z.string().min(6).optional(),
-        params: z.record(z.union([z.number(), z.string(), z.boolean()])),
+        params: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])),
       })
       .optional(),
     guidedExperimentsZh: z
