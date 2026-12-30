@@ -113,6 +113,23 @@ def lesson_keyboard(page, cdp, url):
       range.selectNodeContents(el);
       return range.getClientRects().length === 1 && el.scrollWidth <= el.clientWidth + 1;
     }'''), 'Cohort number wraps within the result card'
+    figure = page.locator('figure').filter(has_text='虚线为 NOAEL 上限')
+    cap = page.get_by_role('slider', name='GLP NOAEL')
+    initial_cap = cap.input_value()
+    for key in ('End', 'Home'):
+        cap.press(key)
+        assert f'{cap.input_value()} µg·h/mL' in figure.locator('figcaption').inner_text()
+        line = figure.locator('.recharts-reference-line-line')
+        line.wait_for(state='attached')
+        assert line.evaluate('''line => {
+          const box = line.getBoundingClientRect(), chart = line.ownerSVGElement.getBoundingClientRect();
+          return box.width > 0 && box.top >= chart.top && box.bottom <= chart.bottom
+            && !line.closest('.recharts-reference-line').querySelector('text');
+        }'''), 'Missing or overlapping NOAEL reference'
+    exact = page.get_by_role('spinbutton', name='GLP NOAEL')
+    exact.fill(initial_cap)
+    exact.press('Enter')
+    assert cap.input_value() == initial_cap
     page.set_viewport_size({'width': 390, 'height': 844})
     slider = page.get_by_role('slider', name='消除半衰期')
     precise = page.get_by_role('spinbutton', name='消除半衰期')

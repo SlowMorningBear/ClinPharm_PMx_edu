@@ -346,21 +346,26 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             </div>
           </div>
 
-          <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">Cohort 1–6 单次 SAD vs 稳态 MAD AUC 及 NOAEL 红线</div>
-            <ResponsiveContainer width="100%" height="90%">
-              <LineChart data={res.cohorts}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
-                <XAxis dataKey="cohort" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 10 }} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 10 }} />
-                <ReferenceLine y={cap} stroke="#c5221f" strokeDasharray="4 4" label={{ value: 'NOAEL Cap', fontSize: 10, fill: '#c5221f' }} />
-                <Line type="monotone" dataKey="sdAuc" name="SAD 单次 AUC" stroke="#1a73e8" strokeWidth={2} />
-                <Line type="monotone" dataKey="madAucSs" name="MAD 稳态 AUC_ss" stroke="#b06000" strokeWidth={2.5} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+          <figure className="flex h-64 flex-col rounded-2xl border border-[#dadce0] bg-white p-3">
+            <figcaption className="mb-1 text-xs font-medium text-[#5f6368]">
+              Cohort 1–6 · 单次 SAD 与稳态 MAD AUC
+              <span className="block text-red-800">虚线为 NOAEL 上限 {cap} µg·h/mL</span>
+            </figcaption>
+            <div className="min-h-0 flex-1">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={res.cohorts}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
+                  <XAxis dataKey="cohort" tick={{ fontSize: 10 }} />
+                  <YAxis tick={{ fontSize: 10 }} />
+                  <Tooltip />
+                  <Legend wrapperStyle={{ fontSize: 10 }} />
+                  <ReferenceLine y={cap} ifOverflow="extendDomain" className="text-red-800" stroke="currentColor" strokeDasharray="4 4" />
+                  <Line type="monotone" dataKey="sdAuc" name="SAD 单次 AUC" stroke="#1a73e8" strokeWidth={2} />
+                  <Line type="monotone" dataKey="madAucSs" name="MAD 稳态 AUC_ss" stroke="#b06000" strokeWidth={2.5} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </figure>
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>

@@ -26,7 +26,7 @@
 
 ## Orca 读屏抽测记录
 
-2026-12-30 UTC 用 [bb1ef47](https://github.com/SlowMorningBear/PMx_edu/commit/bb1ef47) 的生产构建在 Debian 13、Chromium 156.0.8078.79、Orca 48.1、AT-SPI2 2.56.2、Speech Dispatcher 0.12.0 下复测。使用单独的 D-Bus 会话和 Xvfb 显示，浏览器视口 1280 × 900，默认缩放，开启 Chromium 的 `--force-renderer-accessibility`。在临时用户目录内运行读屏器，合成输出接至静音设备。
+2026-12-30 UTC 用 [bb1ef47](https://github.com/SlowMorningBear/PMx_edu/commit/bb1ef47) 和 [28813ed](https://github.com/SlowMorningBear/PMx_edu/commit/28813ed) 的生产构建在 Debian 13、Chromium 156.0.8078.79、Orca 48.1、AT-SPI2 2.56.2、Speech Dispatcher 0.12.0 下复测。使用单独的 D-Bus 会话和 Xvfb 显示，浏览器视口 1280 × 900，默认缩放，开启 Chromium 的 `--force-renderer-accessibility`。在临时用户目录内运行读屏器，合成输出接至静音设备。
 
 复测通过浏览器定位起始控件，再用键盘操作。对照真实读屏器调试日志中的 `SPEECH OUTPUT` 和发送到 Speech Dispatcher 的文本。下表节选页面公开内容，保留读屏器英文角色名。没有收集受试者或个人桌面日志。
 
@@ -39,7 +39,7 @@
 | C90 第三幕两项实验的首个读数 | `桥接理论谷值（µg/mL） ，实验 1 entry required.` 和 `桥接理论谷值（µg/mL） ，实验 2 entry required.` |
 | C65 第三幕，选择经典 Emax 后定位 ED50、Tab | 原先隐藏。切换后为 `设定 ED50 horizontal slider 35 mg 25 percent.`，再为 `设定 ED50 精确输入 mg spin button 35 required.` |
 | 排错工坊，外层 End、Home、End、Tab、Shift+Tab，内层右方向键和 Tab | 依次可区分 `模拟器 (40) page tab.`、`排错工坊 (0/12) page tab.`、`NM-TRAN 质检 page tab.`、`NONMEM .lst 报错诊所 page tab.`。读出数据表、问题控制流和诊断摘要区域。Tab 可离开局部滚动区 |
-| C105 第五幕空交主作业 | 定位首个缺项，读出数据判断、`invalid entry.` 和 `请填写四项回答并选择信心，不能只写空格。`。移除重复警报，错误描述挂载后再聚焦，末次记录中该句出现一次 |
+| C105 第五幕空交主作业 | 定位首个缺项，提示移到对应输入框下，读出数据判断、`invalid entry.` 和 `请填写这一项，不能只写空格。`。移除重复警报，错误描述挂载后再聚焦，末次记录中该句出现一次 |
 
 复现时在测试账号的图形会话中开启 Orca 的 `--debug-file`，用本机浏览器访问本地构建，按上表逐项操作。原始日志可能包含窗口名称、焦点和输入信息，测试只用虚构作答，原件不上传。自动化脚本把三个值瞬间写入并立刻触发核对时，有一轮在页面状态区出现正确提示，但没有捕获对应的 Orca 语音请求。逐项用键盘填写、Tab 移入按钮再回车时已捕获。仍需在真实使用节奏下检查播报被打断或重复的情况。
 
