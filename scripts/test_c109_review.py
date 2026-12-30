@@ -51,6 +51,14 @@ class CohortTests(unittest.TestCase):
         self.assertIn(f'{(1/(1+t[6])-1):.2%}', text[0]['interpretationZh'])
         self.assertIn('后向保留', text[1]['variablesZh'][2])
         self.assertIn('backward retention', lesson['act5Playbook']['workplaceTemplate']['contentEn'])
+        issues = lesson['programDossier']['lifecycleIssues']
+        for key in ('titleZh', 'triggerContextZh'):
+            self.assertIn('中央室 V2', issues[0][key])
+            self.assertIn('52%', issues[0][key])
+        renal = issues[1]
+        self.assertIn('OFV(删项) − OFV(全模型) = 11.5', renal['miniDecision']['promptZh'])
+        self.assertIn(f'{1/(1-.04):.3f}', renal['quantitativeDesignSpecZh'])
+        self.assertIn('固定比值', issues[3]['quantitativeDesignSpecZh'])
 
     def test_constrained_optimizer_refits_the_other_parameters(self):
         center = internal(START)

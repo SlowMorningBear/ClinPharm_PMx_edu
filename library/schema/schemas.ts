@@ -288,6 +288,7 @@ export type MiddStrategyItem = z.infer<typeof MiddStrategyItemSchema>;
 
 export const RegulatoryPushbackQASchema = z.object({
   agency: z.enum([
+    'FDA CDER',
     'FDA CDER / OCE',
     'FDA CBER',
     'EMA CHMP',

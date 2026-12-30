@@ -76,10 +76,10 @@
       {
         "group": "Biostatistics",
         "personaTitle": "Director Pharmacometrics & Statistics",
-        "quoteEn": "With 3,600 observations, even a tiny 4% noise effect easily crosses p < 0.05. Plus, without fixing the 2-compartment structure and proportional error first, our OFV chi-square test is mathematically invalid!",
-        "subtextZh": "统计与建模总监一针见血指出：在残差失配与结构欠拟合基础上算出的 ΔOFV 已经严重膨胀，根本不能用于严谨协变量假设检验。",
+        "quoteEn": "We have 3,600 observations from 420 participants. Could the residual trend be distorting the estimated effect of sex? Let us compare structural and error models before screening covariates.",
+        "subtextZh": "同一受试者的重复采样不能当作独立个体。结构或误差失配会影响参数估计和似然比检验，偏差方向需要复核。",
         "validConcernZh": "应先检查结构模型和残差假设。本例前向 p<0.01、后向 p<0.001 是筛选规则，不能消除多重比较或选择后偏倚，仍需评估共线性和参数稳定性。",
-        "blindSpotZh": "还需要把冷冰冰的 ΔOFV 数字翻译成监管与临床秒懂的「森林图暴露比值（Forest Plot）」来最终敲定说明书语言。"
+        "blindSpotZh": "即便改善了拟合，还要解释效应大小、估计区间和预期临床后果。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -92,9 +92,9 @@
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Regulatory Affairs",
-        "quoteEn": "In Section 12.3 of the USPI, FDA loves a clean Forest Plot showing each intrinsic factor's geometric mean AUC ratio and 90% CI relative to the reference patient. Can we deliver that?",
-        "subtextZh": "法规 VP 非常清楚 FDA 审评员最青睐的递交交付物：结构清晰的协变量暴露影响森林图 + 明确无需调剂的定量结论。",
-        "validConcernZh": "Pre-NDA PopPK 报告必须完整遵循 FDA 2022 指南格式，从基础模型诊断、协变量筛选标准到仿真森林图环环相扣。",
+        "quoteEn": "For the clinical pharmacology section of the label, can we show the exposure ratios, their uncertainty and the evidence supporting each dosing recommendation?",
+        "subtextZh": "法规团队希望通过森林图说明各亚组相对于参考个体的暴露变化，明确哪些结论有数据支持。",
+        "validConcernZh": "报告中应交代模型选择、诊断结果、各亚组的数据覆盖和不确定性，并说明如何支持说明书中的建议。",
         "blindSpotZh": "对如何设定先验体重异速缩放指数（固定 0.75/1.0 vs 自由估计）及应对极端体重尾部细节需要临床药理把关。"
       }
     ],
@@ -211,7 +211,7 @@
       {
         "title": "实验 2 · 区间排除 1 就说明临床影响大吗？",
         "instructionZh": "分开判断区间是否包含 1、是否完全落在示例参考带内，以及表格中 p 值所代表的证据。",
-        "takeawayZh": "年龄行的 90% 区间排除 1，但仍在示例带内。相同假设下，双侧 90% 区间排除 1 对应 p < 0.10，不能推出 p < 0.01。是否具有临床意义还需结合暴露反应与治疗窗。 这里的固定示例用 75 kg、55 岁为参照。课件控制流以 70 kg、45 岁为参照，不能直接套用图中的比值。",
+        "takeawayZh": "年龄行的 90% 区间排除 1，但仍在示例带内。相同假设下，双侧 90% 区间排除 1 对应 p < 0.10，不能推出 p < 0.01。是否具有临床意义还需结合暴露反应与治疗窗。这里的固定示例用 75 kg、55 岁为参照。课件控制流以 70 kg、45 岁为参照，不能直接套用图中的比值。",
         "task": {
           "id": "C109-E2",
           "simulatorType": "poppk_gof_diagnostics",
@@ -344,14 +344,14 @@
     "lifecycleIssues": [
       {
         "issueId": "C109-ISS-1",
-        "stage": "Phase 1b / 2",
+        "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于稀疏采血 Phase 3 试验中个体 EBE η-shrinkage 高达 48% 时，用 η-协变量散点图误判协变量缺失或伪相关的经典 PopPK 方法学陷阱（参考 FDA 2022 PopPK 指南与 Mould & Upton 2013）。",
-        "titleZh": "Phase 3 稀疏采血导致外周室与吸收参数 η-shrinkage 高达 52%，仅靠 η-协变量散点图漏筛真实协变量",
-        "titleEn": "High EBE η-Shrinkage (52%) in Sparse Phase 3 Data Masks Covariates on Empirical Bayes Plots",
-        "triggerContextZh": "考虑一个更稀疏的采样方案。假设 320 名后期患者每人只有两个谷浓度，CL 和中央室 V2 的 η 收缩率分别为 16% 和 52%。建模员看到 V2 的个体后验估计与体重没有明显趋势，想取消对体重效应的检验。",
-        "downstreamCascadeZh": "当 η-shrinkage > 30% 时，个体 EBE 会严重向群体均值 0 坍缩，仅凭 η 散点图初筛会漏掉真实协变量（假阴性）或错误把 V2 的效应硬挤到 CL 上导致参数偏倚。",
+        "provenanceBasisZh": "参考 Mould 与 Upton（2013）及 FDA 2022 年群体药代指南，讨论稀疏采样时个体估计的局限。此处的采样安排和收缩率均为教学假设。",
+        "titleZh": "仅有谷浓度时，中央室 V2 的 η 收缩率为 52%，能否靠散点图排除体重效应？",
+        "titleEn": "Assessing weight effects when central volume has 52% eta shrinkage",
+        "triggerContextZh": "假设 320 名后期患者每人只有两个谷浓度。按 1 − SD(个体 η 估计) / √Ω 计算，CL 和中央室 V2 的 η 收缩率分别为 16% 和 52%。建模员看到 V2 的个体估计与体重没有明显趋势，想取消体重效应检验。",
+        "downstreamCascadeZh": "当数据对个体参数的信息有限时，估计会向群体均值收缩，散点图可能掩盖或夸大趋势。收缩率取决于参数、采样设计和计算口径。",
         "involvedGroups": [
           "Biostatistics",
           "Preclinical / DMPK / Tox",
@@ -360,8 +360,8 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "面对稀疏 Phase 3 数据带来的高 V2 收缩率，应采用何种方法避免漏筛或误筛协变量？",
-          "clinicalBurdenSavedZh": "避免因高收缩率错建协变量模型而遭 FDA 审评要求重跑全部 PopPK 递交代码。",
-          "residualRiskZh": "须持续汇报所有随机效应的 η-shrinkage 与残差 ε-shrinkage 供审评核验。"
+          "clinicalBurdenSavedZh": "先比较备选采样方案的信息量，再决定是否需要增加早期观测。",
+          "residualRiskZh": "同一模型在密集和稀疏采样人群中的收缩程度可以不同，应分别报告并核对。"
         },
         "miniDecision": {
           "promptZh": "面对 Phase 3 稀疏采样导致 V2 的 η-shrinkage 达 52%，应如何科学开展 V2 与 CL 上的协变量建模？",
@@ -396,10 +396,10 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于小样本/弱效应场景下 SCM 逐步筛选易发生「选择偏倚（Selection Bias，高估入选弱协变量效应幅度）」的方法学研究（Ribbing & Jonsson 2004, PMID 15379381）。",
-        "titleZh": "如何防止 SCM 在探索性亚组（如 N=18 例中度肾损）中把随机噪音高估成虚假大效应？",
+        "titleZh": "18 人肾功能亚组出现较大暴露差异，如何区分选择偏倚、混杂和真实效应？",
         "titleEn": "Preventing SCM Selection Bias & Effect-Size Inflation in Small Covariate Subgroups (N = 18 Moderate Renal Impairment)",
-        "triggerContextZh": "420 例数据中仅有 18 例中度肾功能不全患者（eGFR 30–59 mL/min），其中恰好 3 例合并低体重和慢代谢，结果 SCM 一跑出来报出「中度肾损使 AUC 飙升 +58%（ΔOFV = −11.5）」，尽管体外与人体质量平衡试验已明确 PKC-109 肾脏原形排泄占比 fe 仅为 4%！",
-        "downstreamCascadeZh": "若盲从 SCM 机械输出而忽视肾排泄仅 4% 的机理常识，将错误在说明书上强加毫无根据的肾损减量条款，甚至被迫补做昂贵的专设肾损试验。",
+        "triggerContextZh": "420 人中有 18 人的 eGFR 为 30–59 mL/min/1.73 m²，其中 3 人同时存在低体重和慢代谢。加入肾功能分组后 OFV 下降 11.5，估计 AUC 增加 58%。假设正常肾功能下，原形药经肾清除占总清除率的 4%。",
+        "downstreamCascadeZh": "只看 OFV 可能高估筛选出的效应。只看肾清除占比又可能遗漏非肾清除、蛋白结合或生物利用度变化。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Biostatistics",
@@ -407,12 +407,12 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "为何肾排泄仅 4% 的药物会在小样本肾损亚组跑出显著 ΔOFV？如何通过机理合理性与 FFEM/敏感性排查证伪？",
-          "clinicalBurdenSavedZh": "避免因 3 例离群受试者引发虚假肾损减量标签或 ~$1.2M 不必要临床肾损研究。",
+          "questionAnsweredZh": "肾清除占比为 4% 时，单靠肾清除变化能否解释 AUC 增加 58%？需要核对哪些替代解释？",
+          "clinicalBurdenSavedZh": "核实已有观测能解释多少差异，再判断是否需要补充肾功能受损人群研究。",
           "residualRiskZh": "须同时排查尿毒症毒素是否通过下调肝 CYP 酶或改变蛋白结合（fu）间接影响非肾清除。"
         },
         "miniDecision": {
-          "promptZh": "面对肾原形排泄仅 4% 的药物却在 N=18 例中度肾损亚组中跑出 ΔOFV = −11.5（看似 +58% AUC）的异常信号，应如何专业处置？",
+          "promptZh": "18 人肾功能亚组估计 AUC 增加 58%，D = OFV(删项) − OFV(全模型) = 11.5。正常肾清除占比仅 4%，下一步应做什么？",
           "options": [
             {
               "id": "OPT_A",
@@ -434,7 +434,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "对小样本亚组（N < 25）强制执行 Cook's Distance / 逐例剔除影响诊断（Case Deletion Diagnostics）与连续 eGFR 函数拟合（对比分类截断），同时核对是否合并隐性 CYP 抑制剂或低白蛋白。",
+        "quantitativeDesignSpecZh": "在同剂量、线性药代、生物利用度和非肾清除不变的假设下，即使肾清除降到零，AUC 比也至多为 1 / 0.96 ≈ 1.042。保留这 18 人做主分析，逐例评估影响，比较连续 eGFR 与分组模型，核查共用药、白蛋白和非肾清除变化。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Preclinical / DMPK / Tox 与 Biostatistics 联合出具肾功能机制与 PopPK 离群诊断核查备忘录。",
         "referenceAnchor": "Ribbing & Jonsson (2004, PMID 15379381); FDA PopPK Guidance (2022)"
       },
@@ -443,10 +443,10 @@
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于体重异速缩放指数究竟应固定为生理理论值（0.75 / 1.0）还是由成人数据自由估计（例如自由估出 0.62）的常见监管审评讨论（参考 Anderson & Holford 2008 与 FDA 2022 PopPK 指南）。",
+        "provenanceBasisZh": "参考 Anderson 与 Holford（2008）及 FDA 2022 年群体药代指南，比较预设体重缩放与成人样本估计的指数。下列数值为教学情境假设。",
         "titleZh": "自由估计成人体重指数得到 CL ∝ WT^0.61（95% CI：0.45–0.77），该固定 0.75 还是保留 0.61？",
         "titleEn": "Estimated Adult Weight Exponent (0.61, 95% CI 0.45–0.77) vs Fixed Theoretical 0.75 Allometry",
-        "triggerContextZh": "在敏感性检验中，若放开体重指数自由估计，420 例成人数据得出 CL 指数为 0.61（95% CI：0.45–0.77），仅比固定 0.75 降低了 2.1 的 OFV（p = 0.15，无统计学差异）。建模团队争论最终模型究竟该固定 0.75 还是使用自由估计的 0.61——且后续还将用该模型外推青少年（35–55 kg）儿科剂量！",
+        "triggerContextZh": "假设 420 名成人数据估出的 CL 体重指数为 0.61，重抽样 95% 区间为 0.45–0.77。与固定 0.75 相比，放开指数后 OFV 降低 2.1。团队还需要评估模型能否外推至 35–60 kg 的青少年。",
         "downstreamCascadeZh": "当体重离参考值越来越远时，两个指数给出的预测也逐渐分离。成人拟合差异很小仍需验证低体重外推，并考虑成熟度与体成分。",
         "involvedGroups": [
           "Biostatistics",
@@ -491,11 +491,11 @@
         "stage": "Phase 2b / 3",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于 NDA 森林图（Forest Plot）构建中常见的错误做法——仅用群体点估计模拟或把 100% 个体间随机变异（IIV）混入协变量不确定性条带导致森林图宽得毫无意义（参考 FDA 2022 PopPK 指南）。",
-        "titleZh": "森林图横条画得奇宽（0.45–2.10），原来是把个体随机变异（IIV）误画成了协变量均值 90% CI",
-        "titleEn": "Misplotting Inter-Individual Variability (IIV) Instead of Parameter Uncertainty Destroys Forest Plot Interpretation",
+        "provenanceBasisZh": "参考 FDA 2022 年群体药代指南，用假设数据练习区分典型效应的不确定性与个体预测的分布。",
+        "titleZh": "森林图上的区间表示典型效应的精度，还是个体暴露的差异？",
+        "titleEn": "Distinguishing interval estimates for typical effects from individual exposure distributions",
         "triggerContextZh": "初版森林图把不同个体的随机效应也用于计算各协变量水平的区间。示例中年龄行的典型 AUC 比约为 1.09，横条却从 0.45 延伸到 2.10。这样的横条混合了个体差异与固定效应的不确定性，不能解释为典型比值的 90% 置信区间。",
-        "downstreamCascadeZh": "把 IIV 预测区间混当成协变量均值 90% CI 呈交监管，会让审评员误以为模型对年龄、性别效应的估计极不稳定，平白惹来一轮又一轮澄清质询。",
+        "downstreamCascadeZh": "混用两种区间会让读者误判协变量估计的精度，也不利于发现个体暴露超出安全范围的风险。",
         "involvedGroups": [
           "Biostatistics",
           "Regulatory Affairs / FDA",
@@ -503,12 +503,12 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "规范的 FDA 协变量森林图应当如何区分「典型协变量效应的参数不确定性（90% CI）」与「人群个体间随机变异（IIV 参考带）」？",
-          "clinicalBurdenSavedZh": "一次画出符合 FDA OCP 审评审美的标准森林图，避免 NDA 审评返工重绘。",
-          "residualRiskZh": "确保用于抽样的方差-协方差矩阵（$COVARIANCE）成功收敛或改用 SIR / Bootstrap（N=500–1000）获取准确不确定性。"
+          "questionAnsweredZh": "如何分别报告典型协变量效应的 90% 置信区间和人群中的个体变异？",
+          "clinicalBurdenSavedZh": "注明区间的计算方法与适用对象，方便临床团队判断哪些数据还需补充。",
+          "residualRiskZh": "检查参数协方差矩阵是否可靠。若按受试者重抽样，记录失败次数并检查结果对这些失败的敏感性。"
         },
         "miniDecision": {
-          "promptZh": "针对 NDA 说明书支撑森林图横条把 28% 个体随机变异（IIV）混入其中导致全部横条冲出 0.80–1.25 边界的绘图错误，应如何规范修正？",
+          "promptZh": "如果把个体间变异也混入了典型 AUC 比的区间，应如何修正森林图？",
           "options": [
             {
               "id": "OPT_A",
@@ -530,18 +530,18 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "通过 $COVARIANCE 协方差矩阵（或 1,000 次非参数 Bootstrap）抽取固定效应 θ 向量，固定 η = 0 计算各协变量极值（如体重第 5/95 百分位、75 岁、女性）相对参考患者（70 kg、45 岁、男性）的稳态 AUC 比值中位数与第 5–95 百分位（90% CI），并在首行单列 IIV 第 5–95 百分位参考条。",
+        "quantitativeDesignSpecZh": "按受试者重抽样并重新拟合。每次固定 η = 0，用同一组参数计算亚组与参考个体（70 kg、45 岁男性）的典型 AUC 比，取第 5 和 95 百分位构成近似 90% 区间。固定指数时单独改变体重得到的是固定比值，需另做指数敏感性分析。个体预测分布另列。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Biostatistics 与 Regulatory Affairs / FDA 审定 NDA 2.7.2 与 USPI 12.3 森林图终稿。",
-        "referenceAnchor": "FDA PopPK Guidance (2022); FDA Labeling Guidance (2016)"
+        "referenceAnchor": "FDA Population Pharmacokinetics (2022)"
       }
     ],
     "middStrategyMatrix": [
       {
         "pillar": "PopPK",
-        "decisionQuestionZh": "在修正 2-CMT 结构与比例合并残差、先验固定体重异速缩放后，哪些内在因素（年龄、性别、体重、肝肾功能）真正具有临床调剂意义？",
+        "decisionQuestionZh": "比较结构与混合误差模型，加入预设体重缩放后，哪些亚组的暴露差异可能需要调整剂量？",
         "clinicalBurdenReducedZh": "根据暴露区间和临床风险识别可能需要增加证据的亚组。",
         "dataInputsAndAssumptionsZh": "核心模型工具：2-CMT Oral PopPK with Theory-Based WT^0.75/WT^1.0 Allometry & Stringent SCM/FFEM；输入：Phase 1–3 合并 420 例受试者 3,600 份 PK 观测与完整基线协变量。",
-        "ichM15CredibilityRiskZh": "高监管影响 NDA 核心标签模型，须完整提交 GOF、pcVPC、Bootstrap/SIR 不确定性、收缩率表及案例剔除敏感性分析。",
+        "ichM15CredibilityRiskZh": "若模型将影响给药建议，报告残差和预测检验、收缩率、参数不确定性及关键观测的敏感性分析。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       },
       {
@@ -549,13 +549,13 @@
         "decisionQuestionZh": "在线性药代假设下，50 kg 和 105 kg 相对 70 kg 的典型 AUC 比约为 1.287 和 0.738。需要哪些疗效和安全性数据来判断这两个变化的临床意义？",
         "clinicalBurdenReducedZh": "核实示例范围 0.65–1.60 能否获得暴露–反应数据支持，再讨论统一剂量的适用人群。",
         "dataInputsAndAssumptionsZh": "核心模型工具：PopPK-Linked CNS Efficacy & Somnolence/Dizziness Safety E-R；输入：Phase 2/3 个体稳态 AUC、临床量表评分与中枢神经 AE。",
-        "ichM15CredibilityRiskZh": "高监管影响免调剂支撑证据，须在森林图上叠加 E-R 确立的安全上限与疗效下限参考带。",
+        "ichM15CredibilityRiskZh": "核查疗效和安全界值的证据、估计精度与适用人群。缺乏支持时标明假设范围，避免作为处方界值。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       },
       {
         "pillar": "Clinical Trial Simulation",
         "decisionQuestionZh": "基于固定理论异速指数（0.75/1.0）的成人 PopPK 模型，外推至 12–17 岁青少年（35–60 kg）应如何选定首探剂量？",
-        "clinicalBurdenReducedZh": "直接支持 FDA iPSP 与 ICH E11A 儿科桥接剂量选型，免去青少年探索性爬坡队列",
+        "clinicalBurdenReducedZh": "用成人模型比较候选方案，结合发育、疾病与安全性证据确定仍需收集的青少年数据。",
         "dataInputsAndAssumptionsZh": "核心模型工具：Allometric Pediatric Bridging PK Simulator；输入：最终成人 2-CMT PopPK 异速主干与 CDC 青少年体重分布。",
         "ichM15CredibilityRiskZh": "中等监管影响儿科外推模型，结合青少年稀疏 PK 实测完成验证闭环。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
@@ -563,12 +563,12 @@
     ],
     "regulatoryPushbackQA": [
       {
-        "agency": "FDA CDER / OCE",
+        "agency": "FDA CDER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "With a fixed clearance exponent of 0.75, the predicted AUC at 50 kg is about 1.29 times the value at 70 kg. How sensitive is this comparison to the exponent, and what clinical evidence supports the proposed dose?",
         "reviewerConcernZh": "森林图越过 0.80–1.25 参考区间时，应结合效应估计精度、治疗窗和暴露–反应关系判断临床意义。该区间不自动决定是否调量。",
         "rebuttalStrategyZh": "同剂量且其他协变量相同，典型 AUC 比为 (50/70)⁻⁰·⁷⁵ ≈ 1.287。若固定体重指数并仅改变体重，参考清除率在比值中相消，单靠抽样其余参数不会产生体重效应区间。另报告自由指数模型的预测，检查低体重人群的覆盖及疗效和安全性数据。",
-        "fallbackPlanZh": "若审评员对极端低体重（<45 kg）合并轻度肝损的双重叠加人群仍有顾虑，可在说明书中补充临床监测提示。"
+        "fallbackPlanZh": "若低体重合并肝功能受损的资料有限，说明外推限制，评估需要补充的观测和风险控制措施。"
       },
       {
         "agency": "EMA CHMP",
@@ -595,7 +595,7 @@
       "cohortsAndSampleSizeZh": "总计 N=420 例（3,600 份血浆浓度），覆盖体重 45–125 kg、年龄 18–82 岁、男女各半及轻度肝肾功能异常亚群。",
       "pkSamplingAndBioanalysisZh": "早期研究覆盖吸收、分布和消除阶段。后期研究错开给药前后采样时间，核实实际给药和取样记录。先用模拟评估各设计下 CL 与 V2 的精度和收缩率，再解释稀疏数据。",
       "goNoGoCriteriaZh": "综合检查残差、预测区间、重抽样收敛情况及估计稳定性。将亚组暴露的区间与有临床依据的疗效及安全界值比较。若决策对模型假设敏感或关键亚组样本不足，应说明不确定性并补充证据。",
-      "timelineAndCostImpactZh": "分析与复核周期约 8 周，依托既有 Phase 1–3 数据零额外临床费用，直接免去 2–3 项冗余特殊人群试验与复杂多规格片剂开发（节省 >$3M 与 12 个月）。"
+      "timelineAndCostImpactZh": "可先利用已有数据复核模型。后续预算和周期取决于亚组覆盖与预测精度，不能由本例推算可减免的试验数量或节省的费用。"
     }
   },
   "citations": [
