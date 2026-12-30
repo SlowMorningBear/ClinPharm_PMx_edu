@@ -428,6 +428,8 @@ export const MultiIssueDecisionWorkbench: React.FC<{
             return (
               <button
                 key={opt.id}
+                aria-pressed={selected}
+                aria-disabled={isLocked}
                 onClick={() => !isLocked && onChooseOption(issue.issueId, opt.id)}
                 className={`rounded-xl border p-3.5 text-left transition ${
                   isLocked
@@ -445,6 +447,9 @@ export const MultiIssueDecisionWorkbench: React.FC<{
                   <span className="text-xs font-bold text-slate-900">
                     {cleanLabel}
                   </span>
+                  {isLocked && selected && (
+                    <span className="text-xs font-semibold text-pharma-800">你的提交</span>
+                  )}
                   {isLocked && (
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${

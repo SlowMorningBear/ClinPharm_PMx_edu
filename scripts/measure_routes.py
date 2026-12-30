@@ -147,7 +147,8 @@ def radar_and_revisit(browser, site):
     data = dict(schemaVersion=1, completedCaseIds=[], caseDecisions={}, campaignRuns=[dict(
         id='sample', timestamp=stamp, archetypeId='CD3_TCE', codeName='sample', difficulty='STANDARD',
         overallScore=97, letterGrade='S', verdict='APPROVAL_WITH_LIMITATIONS', pmrCount=0, seed=202604)])
-    for cid in ('C105', 'C02', 'C03', 'C05', 'C18'):
+    # Use an unchanged first-edition lesson for the foundations/FIH dimension.
+    for cid in ('C13', 'C02', 'C03', 'C05', 'C18'):
         lesson = json.loads(next(Path('library/cases').glob(cid + '-*.json')).read_text(encoding='utf-8'))
         key = next(o for o in lesson['act2Decision']['options'] if o['verdict'] == 'OPTIMAL')
         answer = dict(optionId=key['id'], verdict='OPTIMAL', firstAttemptOptimal=True, attempts=1, updatedAt=stamp)

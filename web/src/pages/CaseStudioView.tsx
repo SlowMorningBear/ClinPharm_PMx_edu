@@ -1,3 +1,4 @@
+import { currentDecisions } from '@web/utils/learningProfile';
 import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -78,7 +79,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   initialAct = 1,
   initialQuestion,
   completedCaseIds,
-  savedCaseDecision,
+  savedCaseDecision: history,
   onSelectCase,
   onActChange,
   onToggleComplete,
@@ -120,6 +121,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     return () => { active = false; };
   }, [act, item, refRetries]);
 
+  const savedCaseDecision = currentDecisions(caseId, history);
+  const earlierAnswers = Number(!!history?.main && !savedCaseDecision.main) +
+    Object.keys(history?.mini ?? {}).length - Object.keys(savedCaseDecision.mini).length;
   const mainOptions = useMemo(() => shuffledOptions(item?.act2Decision.options ?? []), [item]);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
@@ -393,6 +397,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {/* ACT 2: STAKEHOLDERS & DECISION */}
       {act === 2 && (
         <div className="space-y-6">
+          {earlierAnswers > 0 && <p className="text-sm text-slate-700">
+            {earlierAnswers} 道题已更新，请按新版作答。原首答记录保留。
+          </p>}
           {/* Stakeholder Consultation Room */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -485,6 +492,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 return (
                   <button
                     key={opt.id}
+                    aria-pressed={chosen}
                     onClick={() => setSelectedOptionId(opt.id)}
                     className={`rounded-xl border p-4 text-left transition ${
                       decisionLocked
@@ -500,6 +508,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-bold text-slate-900">{cleanLabel}</span>
+                      {decisionLocked && savedCaseDecision.main?.optionId === opt.id && (
+                        <span className="text-xs font-semibold text-pharma-800">你的提交</span>
+                      )}
                       {decisionLocked && (
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${

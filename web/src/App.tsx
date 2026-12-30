@@ -31,6 +31,7 @@ import {
 } from './utils/learningProfile';
 
 import { useLearningProfile } from './utils/useLearningProfile';
+import { recentLesson, rememberLesson } from './utils/recentLesson';
 import { downloadProfile } from './utils/profileStore';
 
 const CampaignSimulatorView = lazy(() =>
@@ -58,7 +59,7 @@ const LazyFallback: React.FC = () => (
 export const App: React.FC = () => {
   const [currentHash, setCurrentHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash);
   const route = useMemo(() => parseHashRoute(currentHash), [currentHash]);
-  const [lastView, setLastView] = useState<Partial<Record<NavTab, AppRouteState>>>({});
+  const [lastView, setLastView] = useState<Partial<Record<NavTab, AppRouteState>>>(() => ({ studio: recentLesson() }));
   const { tab } = route;
   const [catalogQuery, setCatalogQuery] = useState('');
 
@@ -68,6 +69,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
   useEffect(() => {
+    if (route.tab === 'studio') rememberLesson(route);
     if (!route.error) setLastView(previous => ({ ...previous, [route.tab]: route }));
   }, [route]);
 
@@ -239,7 +241,12 @@ export const App: React.FC = () => {
             target={target}
             completedCaseIds={completedCaseIds}
             profile={profile}
-            onImportProfile={replace}
+            onImportProfile={next => {
+              if (!replace(next)) return false;
+              rememberLesson();
+              setLastView(previous => ({ ...previous, studio: undefined }));
+              return true;
+            }}
             backup={backup}
             onOpenCase={handleOpenCase}
             onOpenCatalog={handleOpenCatalog}
