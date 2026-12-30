@@ -6,7 +6,6 @@ import {
   Database,
   RotateCcw,
   Terminal,
-  Wrench,
 } from 'lucide-react';
 import {
   CartesianGrid,
@@ -101,46 +100,41 @@ export const PmxClinicWorkbench: React.FC<{
   };
 
   return (
-    <div className="space-y-6">
-      {/* Mode Selector Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dadce0] bg-white p-3 sm:p-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1967d2]">
-            <Wrench className="h-4 w-4" />
-            Hands-On PMx Data Wrangling & NONMEM Debugging Clinic
-          </div>
-          <h2 className="mt-1 font-display text-lg font-semibold text-[#1f1f1f]">
-            PMx 实战动手排错工坊：NM-TRAN 脏数据质检 & NONMEM .lst 报错诊所
-          </h2>
+          <h2 className="text-base font-semibold">排错工坊</h2>
           <p className="mt-1 text-xs text-[#5f6368]">
-            练习使用模拟记录和日志节选。质检模块根据你的处置重算观测指标，排错模块提供固定教学对照，不调用 NONMEM。
+            {mode === 'NMTRAN_QC'
+              ? '处置后会重算观测指标。对照原表，检查改动对结果的影响。'
+              : '阅读日志节选，定位错误并选择修复方法。此处提供固定教学对照，不调用 NONMEM。'}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="PMx Clinic Modes">
+        <div className="grid w-full grid-cols-2 gap-2 sm:w-auto" role="tablist" aria-label="PMx Clinic Modes">
           <button
             type="button"
             {...tabProps('NMTRAN_QC')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition ${
+            className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-1 text-xs font-medium transition sm:px-4 ${
               mode === 'NMTRAN_QC'
                 ? 'bg-[#1a73e8] text-white shadow-sm'
                 : 'border border-[#dadce0] bg-white text-[#444746] hover:bg-[#f0f4f9]'
             }`}
           >
-            <Database className="h-3.5 w-3.5" />
-            NM-TRAN 脏数据质检 (6 案)
+            <Database className="hidden h-3.5 w-3.5 sm:block" />
+            NM-TRAN 质检
           </button>
           <button
             type="button"
             {...tabProps('NONMEM_LST')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition ${
+            className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-1 text-xs font-medium transition sm:px-4 ${
               mode === 'NONMEM_LST'
                 ? 'bg-[#1a73e8] text-white shadow-sm'
                 : 'border border-[#dadce0] bg-white text-[#444746] hover:bg-[#f0f4f9]'
             }`}
           >
-            <Terminal className="h-3.5 w-3.5" />
-            NONMEM .lst 报错诊所 (6 案)
+            <Terminal className="hidden h-3.5 w-3.5 sm:block" />
+            NONMEM .lst 报错诊所
           </button>
         </div>
       </div>

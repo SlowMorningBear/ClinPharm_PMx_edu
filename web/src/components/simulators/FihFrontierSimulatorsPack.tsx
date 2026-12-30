@@ -135,7 +135,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
             <div className="rounded-2xl border border-[#a8c7fa] bg-[#e8f0fe]/60 p-3">
               <div className="text-[11px] text-[#0b57d0]">FIH 课堂比较值</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#041e49]">{res.recommendedStartDose_mg} mg</div>
-              <div className="text-[10px] text-[#1967d2]">{res.governingRule}</div>
+              <div className="text-[10px] text-[#1967d2] [overflow-wrap:anywhere]">{res.governingRule}</div>
             </div>
           </div>
 

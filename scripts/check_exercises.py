@@ -145,6 +145,7 @@ async ({tasks, params, categorical}) => {
     'return to case failed');
   counts.roundTrips = 1;
   ensure(!document.querySelector('.katex-error'), 'invalid equation');
+  ensure(document.documentElement.scrollWidth <= innerWidth, 'lesson overflows the viewport');
   return counts;
 }
 """

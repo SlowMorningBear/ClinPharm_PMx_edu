@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, FlaskConical, Link2, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, Check, FlaskConical, Link2, Wrench } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
 import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
@@ -110,7 +110,14 @@ export const SandboxLabView: React.FC<{
   };
   const { tabProps, panelProps } = useModeTabs(['SIMULATORS', 'PMX_CLINIC'], labMode, handleModeSwitch);
 
+  const picker = React.useRef<HTMLDetailsElement>(null);
   const handleChoose = (sim: SimulatorType) => {
+    if (picker.current) {
+      picker.current.open = false;
+      const summary = picker.current.querySelector('summary');
+      summary?.focus({ preventScroll: true });
+      summary?.scrollIntoView({ block: 'start' });
+    }
     setActive(sim);
     onSelectSimulator?.(sim);
   };
@@ -124,51 +131,41 @@ export const SandboxLabView: React.FC<{
   const linkedCase = CASE_SUMMARIES.find((c) => c.id === current.caseId);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dadce0] bg-white p-3 sm:p-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1967d2]">
-            <FlaskConical className="h-4 w-4" />
-            Quantitative Pharmacology Interactive Sandbox
-          </div>
-          <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
-            定量药理与药代动力学交互模拟实验室（{LIBRARY_COUNTS.simulators} 套教学模拟器）
-          </h1>
+          <h1 className="text-xl font-semibold">定量实验室</h1>
           <p className="mt-1 text-xs text-[#5f6368]">
-            覆盖 Pre-IND/FIH 起始剂量三角互证、多物种异速缩放/IVIVE-AO、SAD/MAD 暴露封顶、hERG/MIST 核查，以及 MCP-Mod、新生儿成熟度、疫苗 CoP、经口吸入 PBBM、PopPK GOF、TDI-PBPK 与纵横联合 OS 全谱引擎。
+            {labMode === 'SIMULATORS'
+              ? '选择模型，调整一个参数，观察结果如何变化。'
+              : '先选质检或日志排错，再选一份模拟记录，判断如何处置。'}
           </p>
         </div>
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <div className="inline-flex min-w-0 flex-wrap rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-1 sm:rounded-full" role="tablist" aria-label="Sandbox Mode">
-            <button
-              type="button"
-              {...tabProps('SIMULATORS')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                labMode === 'SIMULATORS'
-                  ? 'bg-[#1a73e8] text-white shadow-sm'
-                  : 'text-[#444746] hover:text-[#1f1f1f]'
-              }`}
-            >
-              <FlaskConical className="h-3.5 w-3.5" />
-              {LIBRARY_COUNTS.simulators} 套定量模拟器
-            </button>
-            <button
-              type="button"
-              {...tabProps('PMX_CLINIC')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                labMode === 'PMX_CLINIC'
-                  ? 'bg-[#1a73e8] text-white shadow-sm'
-                  : 'text-[#444746] hover:text-[#1f1f1f]'
-              }`}
-            >
-              <Wrench className="h-3.5 w-3.5" />
-              NM-TRAN 脏数据 & NONMEM 排错工坊 ({completedClinicIds.length}/{LIBRARY_COUNTS.clinic})
-            </button>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
-            <ShieldCheck className="h-4 w-4 text-[#137333]" />
-            {LIBRARY_COUNTS.numericalChecks} 项 Python ↔ TS 数值对照 · {LIBRARY_COUNTS.clinic} 套实战排错题
-          </div>
+        <div className="grid w-full grid-cols-2 rounded-full bg-[#f0f4f9] p-1 sm:w-auto" role="tablist" aria-label="Sandbox Mode">
+          <button
+            type="button"
+            {...tabProps('SIMULATORS')}
+            className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1 text-xs font-medium transition sm:px-4 ${
+              labMode === 'SIMULATORS'
+                ? 'bg-[#1a73e8] text-white shadow-sm'
+                : 'text-[#444746] hover:text-[#1f1f1f]'
+            }`}
+          >
+            <FlaskConical className="h-3.5 w-3.5" />
+            模拟器 ({LIBRARY_COUNTS.simulators})
+          </button>
+          <button
+            type="button"
+            {...tabProps('PMX_CLINIC')}
+            className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-1 text-xs font-medium transition sm:px-4 ${
+              labMode === 'PMX_CLINIC'
+                ? 'bg-[#1a73e8] text-white shadow-sm'
+                : 'text-[#444746] hover:text-[#1f1f1f]'
+            }`}
+          >
+            <Wrench className="h-3.5 w-3.5" />
+            排错工坊 ({completedClinicIds.length}/{LIBRARY_COUNTS.clinic})
+          </button>
         </div>
       </div>
 
@@ -184,49 +181,55 @@ export const SandboxLabView: React.FC<{
       {labMode === 'SIMULATORS' && (
         <>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => setCat(c.id)}
-            className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-              cat === c.id
-                ? 'bg-[#d3e3fd] text-[#041e49]'
-                : 'border border-[#dadce0] bg-white text-[#444746] hover:bg-[#f0f4f9]'
-            }`}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {visibleCards.map((card) => {
-          const isSel = card.type === active;
-          return (
+      <details ref={picker} className="space-y-3 rounded-2xl border border-[#dadce0] bg-white p-3 sm:p-4">
+        <summary className="cursor-pointer scroll-mt-24 py-1.5 text-sm font-semibold text-[#0b57d0]">
+          切换模拟器 · {LIBRARY_COUNTS.simulators} 个模型
+        </summary>
+        <div className="flex flex-wrap items-center gap-2">
+          {CATEGORIES.map((c) => (
             <button
-              key={card.type}
-              onClick={() => handleChoose(card.type)}
-              className={`rounded-2xl border p-4 text-left transition ${
-                isSel
-                  ? 'border-[#1a73e8] bg-[#e8f0fe]/60 shadow-sm'
-                  : 'border-[#dadce0] bg-white hover:border-[#a8c7fa] hover:shadow-m3-1'
+              key={c.id}
+              aria-pressed={cat === c.id}
+              onClick={() => setCat(c.id)}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                cat === c.id
+                  ? 'bg-[#d3e3fd] text-[#041e49]'
+                  : 'border border-[#dadce0] bg-white text-[#444746] hover:bg-[#f0f4f9]'
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-[#1967d2]">
-                  {card.caseId}
-                </span>
-                <ModalityPill modality={card.modality} />
-              </div>
-              <div className="mt-2 text-xs font-semibold text-[#1f1f1f]">{card.titleZh}</div>
-              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#5f6368]">{card.descZh}</p>
+              {c.label}
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      <div className="rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleCards.map((card) => {
+            const isSel = card.type === active;
+            return (
+              <button
+                key={card.type}
+                aria-pressed={isSel}
+                onClick={() => handleChoose(card.type)}
+                className={`rounded-2xl border p-4 text-left transition ${
+                  isSel
+                    ? 'border-[#1a73e8] bg-[#e8f0fe]/60 shadow-sm'
+                    : 'border-[#dadce0] bg-white hover:border-[#a8c7fa] hover:shadow-m3-1'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold text-[#1967d2]">
+                    {card.caseId}
+                  </span>
+                  <ModalityPill modality={card.modality} />
+                </div>
+                <div className="mt-2 text-xs font-semibold text-[#1f1f1f]">{card.titleZh}</div>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#5f6368]">{card.descZh}</p>
+              </button>
+            );
+          })}
+        </div>
+      </details>
+      <div className="rounded-2xl border border-[#dadce0] bg-white p-3 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-semibold text-[#1f1f1f]">{current.titleZh}</h2>
           <div className="flex flex-wrap items-center gap-2">
@@ -258,13 +261,15 @@ export const SandboxLabView: React.FC<{
                 onClick={() => onOpenCase(linkedCase.id)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f0fe] px-4 py-1.5 text-xs font-medium text-[#1967d2] transition hover:bg-[#d3e3fd]"
               >
-                进入完整实战案例 {linkedCase.id}
+                查看案例 {linkedCase.id}
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
         </div>
+        <p className="mb-3 text-sm text-slate-600">{current.descZh}</p>
         <SimulatorHost type={active} />
+        <p className="mt-4 text-xs text-slate-500">教学模拟。全库 {LIBRARY_COUNTS.numericalChecks} 项数值对照仅覆盖测试列出的条件。</p>
       </div>
         </>
       )}

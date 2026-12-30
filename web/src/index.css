@@ -161,6 +161,21 @@ html[data-theme='dark'] .bg-\[\#f3e8fd\] {
   background-color: rgba(197, 138, 249, 0.14) !important;
 }
 
+/* Keep keyboard targets visible below the desktop navigation. */
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 4.5rem; }
+}
+:where(button, a, summary, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+html[data-theme='dark'] :is(.text-pharma-900, .text-pharma-950, .text-pharma-600) {
+  color: #aecbfa;
+}
+html[data-theme='dark'] :is(.bg-pharma-50\/50, .bg-pharma-50\/60, .bg-\[\#e8f0fe\]\/60) {
+  background-color: rgba(138, 180, 248, 0.12);
+}
+
 /* Google Material 3 Refined Range Sliders */
 input[type='range'] {
   -webkit-appearance: none;
