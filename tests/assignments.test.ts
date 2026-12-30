@@ -68,6 +68,20 @@ it('rejects partial or blank answers and missing or malformed confidence', () =>
   for (const value of ['', '0', '6', '12', '0.2', '1 ']) expect(submit(['a', 'b', 'c', 'd'], value)).toBeNull();
 });
 
+it('associates each mode with a distinct named form and starts without errors or a lock', () => {
+  const html = renderToStaticMarkup(createElement(AssignmentStudio, { id: 'C105' }));
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  expect(new Set(ids).size).toBe(ids.length);
+  for (const [mode, title] of [['main', '主作业'], ['transfer', '迁移题']]) {
+    const target = 'assignment-' + mode;
+    const toggle = html.match(new RegExp('<button[^>]+aria-controls="' + target + '"[^>]*>'))?.[0];
+    expect(toggle).toContain('aria-pressed="' + (mode === 'main') + '"');
+    expect(ids).toContain(target);
+    expect(html).toContain('aria-label="' + title + '回答"');
+  }
+  expect(html).not.toMatch(/role="alert"|aria-invalid="true"|aria-describedby="[^"]+-(locked|error)"/);
+});
+
 it('quotes CSV cells, preserves missing values and distinguishes precision from the visual label', () => {
   expect(observationsCsv([['x,y', 'a"b', '=1+2', '-1']])).toBe('\uFEFF"x,y","a""b","\'=1+2","-1"\r\n');
   expect(observationsCsv(displayTable('C105', 'transfer', assignments.C105))).toContain('"8","NA"');

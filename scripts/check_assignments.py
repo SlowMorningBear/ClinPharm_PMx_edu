@@ -14,7 +14,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 sys.dont_write_bytecode = True
 from measure_routes import serve
@@ -22,70 +22,78 @@ from measure_routes import serve
 EXPECTED = set('C105 C70 C01 C90 C104 C02 C113 C06 C38 C117 C47 C52 C61'.split())
 MODES = {'main': '主作业', 'transfer': '迁移题'}
 
-# Dispatch native edits for React's controlled fields, allowing a render between
-# actions. Downloads, map navigation and mode changes use Playwright directly.
-SUBMIT = r"""
-async (sheet, mode) => {
-  const check = (ok, msg) => { if (!ok) throw new Error(sheet.id + ' ' + msg); };
-  const all = s => [...sheet.querySelectorAll(s)];
-  const click = async e => { e.click(); await Promise.resolve(); };
-  const edit = async (e, text) => {
-    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, text);
-    e.dispatchEvent(new Event(e.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
-    await Promise.resolve();
-  };
-  const fields = all('textarea'), confidence = sheet.querySelector('form select');
-  const submit = sheet.querySelector('button[type=submit]');
-  const review = () => sheet.querySelector('section[aria-label="参考答案与自评"]');
-  const button = label => all('button').find(e => e.textContent === label);
-  const fits = el => el.clientWidth > 0 && el.scrollWidth <= el.clientWidth + 1;
-  const layout = () => check([document.documentElement, document.querySelector('#assignment'),
-    sheet, ...all('form, textarea, p, button, section')].every(fits), 'horizontal overflow');
-  const reject = async field => {
-    await click(submit);
-    check(sheet.querySelector('[role=alert]') && document.activeElement === field &&
-      field.getAttribute('aria-invalid') === 'true' && !button('下载作品 JSON') && !review(), 'invalid work accepted');
-  };
-  check(fields.length === 4 && fields.every(f => !f.value && !f.readOnly)
-    && !confidence.value && !review() && !button('查看参考答案与自评'), 'dirty initial state');
-  layout();
-  await reject(fields[0]);
-  const responses = [];
-  for (const [i, field] of fields.entries()) {
-    const label = field.labels[0], dimension = label.querySelector('strong').textContent.split(' · ')[1];
-    const answer = '=' + sheet.id + ',' + i + '\n"复核"';
-    responses.push({ dimension, prompt: label.lastChild.textContent.trim(), answer });
-    await edit(field, '  ' + answer + '  ');
-  }
-  await reject(confidence);
-  const level = mode === 'main' ? '1' : '5';
-  await edit(confidence, level);
-  await edit(fields[2], ' \n  ');
-  await reject(fields[2]);
-  await edit(fields[2], responses[2].answer);
-  await click(submit);
-  check(fields.every(f => f.readOnly) && confidence.disabled && !submit.isConnected
-    && !review() && !sheet.querySelector('[role=alert]'), 'submit did not lock');
-  await click(button('查看参考答案与自评'));
-  const scores = [...review().querySelectorAll('select')], marks = mode === 'main' ? [0, 0, 0, 0] : [0, 1, 2, 2];
-  check(scores.length === 4 && scores.every(s => !s.value) &&
-    [...review().querySelectorAll('p strong')].every(e => e.parentElement.textContent.length > e.textContent.length),
-    'missing reference or scores');
-  for (const [i, field] of scores.entries()) {
-    check(!review().textContent.includes('自评合计'), 'premature total');
-    await edit(field, String(marks[i]));
-  }
-  const total = '自评合计 ' + marks.reduce((a, b) => a + b) + ' / 8';
-  check(review().textContent.includes(total), 'zero or mixed ratings not counted');
-  await click(button('收起参考答案与自评'));
-  check(!review(), 'review not collapsed');
-  await click(button('查看参考答案与自评'));
-  check(review().textContent.includes(total), 'ratings lost');
-  layout();
-  return { responses, total, confidence: Number(level), brief: sheet.querySelector('p').textContent,
-    table: all('table tr').map(row => [...row.cells].map(cell => cell.textContent)) };
-}
-"""
+def check_layout(sheet):
+    assert sheet.evaluate("""s => [document.documentElement, document.querySelector('#assignment'),
+      s, ...s.querySelectorAll('form, textarea, p, button, section')].every(
+      el => el.clientWidth > 0 && el.scrollWidth <= el.clientWidth + 1)"""), 'horizontal overflow'
+
+
+def submit(sheet, mode):
+    fields = sheet.locator('textarea')
+    confidence = sheet.locator('form select')
+    submit_button = button(sheet, '在本页提交并锁定')
+    review = sheet.get_by_role('region', name='参考答案与自评')
+    alert = sheet.get_by_role('alert')
+
+    def reject(field):
+        submit_button.press('Enter')
+        expect(field).to_be_focused()
+        expect(field).to_have_attribute('aria-invalid', 'true')
+        expect(field).to_have_accessible_description(alert.inner_text())
+        assert not button(sheet, '下载作品 JSON').count() and not review.count()
+
+    assert fields.count() == 4 and not confidence.input_value() and not review.count()
+    assert not button(sheet, '查看参考答案与自评').count()
+    check_layout(sheet)
+    reject(fields.first)
+    responses = []
+    for index in range(4):
+        field = fields.nth(index)
+        dimension, prompt = field.evaluate("""el => {
+          const label = el.labels[0];
+          return [label.querySelector('strong').textContent.split(' · ')[1], label.lastChild.textContent.trim()];
+        }""")
+        answer = f'={sheet.get_attribute("id")},{index}\n"复核"'
+        responses.append(dict(dimension=dimension, prompt=prompt, answer=answer))
+        field.fill('  ' + answer + '  ')
+    reject(confidence)
+    level = 1 if mode == 'main' else 5
+    confidence.select_option(str(level))
+    assert not alert.count()
+    fields.nth(2).fill(' \n  ')
+    reject(fields.nth(2))
+    fields.nth(2).fill(responses[2]['answer'])
+    assert not alert.count() and not sheet.locator('[aria-invalid=true]').count()
+    submit_button.press('Enter')
+    export = button(sheet, '下载作品 JSON')
+    expect(export).to_be_focused()
+    expect(export).to_have_accessible_description(sheet.get_by_role('status').inner_text())
+    assert fields.evaluate_all('xs => xs.every(x => x.readOnly)') and confidence.is_disabled()
+    assert not submit_button.count() and not review.count()
+    export.press('Tab')
+    show = button(sheet, '查看参考答案与自评')
+    expect(show).to_be_focused()
+    show.press('Enter')
+    scores = review.locator('select')
+    references = review.locator('p:has(strong)')
+    assert references.count() == scores.count() == 4
+    marks = [0, 0, 0, 0] if mode == 'main' else [0, 1, 2, 2]
+    for i, score in enumerate(marks):
+        field = scores.nth(i)
+        ref = ' '.join(references.nth(i).text_content().split())
+        expect(field).to_have_accessible_description(ref)
+        assert not field.input_value() and '自评合计' not in review.inner_text()
+        field.select_option(str(score))
+    total = f'自评合计 {sum(marks)} / 8'
+    assert total in review.get_by_role('status').inner_text()
+    button(sheet, '收起参考答案与自评').press('Enter')
+    expect(show).to_be_focused()
+    assert not review.count()
+    show.press('Space')
+    assert total in review.inner_text()
+    check_layout(sheet)
+    return dict(responses=responses, total=total, confidence=level, brief=sheet.locator('p').first.inner_text(),
+                table=sheet.locator('tr').evaluate_all('rows => rows.map(r => [...r.cells].map(c => c.textContent))'))
 
 
 def button(root, label):
@@ -123,16 +131,28 @@ def exercise(page, cid, title):
 
     def choose(mode):
         toggle = button(studio, MODES[mode])
-        toggle.click()
+        toggle.press('Enter')
+        expect(toggle).to_be_focused()
         assert toggle.get_attribute('aria-pressed') == 'true'
-        sheet = studio.locator(f'div[id^="{cid}-{mode}-v"]')
+        panel = page.locator('#' + toggle.get_attribute('aria-controls'))
+        sheet = panel.locator(':scope > div')
+        expect(sheet.get_by_role('form', name=MODES[mode] + '回答')).to_be_visible()
         assert sheet.is_visible() and studio.locator('form:visible').count() == 1
         return sheet
 
+    # A partly completed answer must stay in its own worksheet.
+    main = choose('main')
+    main.locator('textarea').first.fill('未提交草稿')
+    transfer = choose('transfer')
+    assert not transfer.locator('textarea').first.input_value()
+    transfer.locator('textarea').first.fill('迁移题草稿')
     saved = {}
     for mode in MODES:
         sheet = choose(mode)
-        saved[mode] = sheet.evaluate(SUBMIT, mode)
+        field = sheet.locator('textarea').first
+        assert field.input_value() == ('未提交草稿' if mode == 'main' else '迁移题草稿')
+        field.fill('')
+        saved[mode] = submit(sheet, mode)
         check_files(page, sheet, saved[mode], cid, mode, title)
     assert saved['main']['table'] != saved['transfer']['table']
     # Reset the main worksheet before revisiting the transfer submission.
@@ -141,11 +161,23 @@ def exercise(page, cid, title):
         assert [s.strip() for s in sheet.locator('textarea').evaluate_all('xs => xs.map(x => x.value)')] == [
             r['answer'] for r in expected['responses']]
         assert expected['total'] in sheet.inner_text()
-        button(sheet, '重做本题').click()
-        button(sheet, '取消').click()
+        restart = button(sheet, '重做本题')
+        restart.press('Enter')
+        cancel = button(sheet, '取消')
+        expect(cancel).to_be_focused()
+        expect(sheet.get_by_role('group')).to_have_accessible_name('将清除' + MODES[mode] + '的回答及自评。')
+        cancel.press('Escape' if mode == 'main' else 'Enter')
+        expect(restart).to_be_focused()
         assert expected['total'] in sheet.inner_text()
-        button(sheet, '重做本题').click()
-        button(sheet, '确认清除').click()
+        restart.press('Enter')
+        choose('transfer' if mode == 'main' else 'main')
+        choose(mode)
+        assert not cancel.count() and expected['total'] in sheet.inner_text()
+        restart.press('Enter')
+        cancel.press('Tab')
+        expect(button(sheet, '确认清除')).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(sheet.locator('textarea').first).to_be_focused()
         assert sheet.locator('textarea, select').evaluate_all(
             'xs => xs.length === 5 && xs.every(x => !x.value && !x.disabled && !x.readOnly)')
         assert button(sheet, '在本页提交并锁定').is_visible() and not sheet.locator('section').count()
