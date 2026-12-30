@@ -104,6 +104,7 @@ export const CitationSchema = z.object({
   sourceType: z.enum([
     'FDA_GUIDANCE',
     'ICH_GUIDELINE',
+    'EMA_GUIDELINE',
     'FDA_REVIEW',
     'USPI_LABEL',
     'PEER_REVIEWED',
