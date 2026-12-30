@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Compare the two original foundation review sheets offline. Keep free text in the originals."""
+import argparse
+import csv
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from typing import NamedTuple
+
+
+HEADER = '册号,评阅代号,题号,所选序号或待核,判断依据,其他可能成立的序号,缺失信息或歧义,改写建议,是否见过原题'.split(',')
+SEEN = {'是': '是', '见过': '是', '否': '否', '未见过': '否', '没见过': '否',
+        '': '未知', '未知': '未知', '不确定': '未知'}
+
+
+class InvalidReview(Exception):
+    pass
+
+
+class Answer(NamedTuple):
+    choice: str = '缺行'
+    seen: str = '未知'
+    reason: bool = False
+    notes: bool = False
+
+    def comparison(self, key):
+        if not self.choice.isdigit():
+            return '不比较'
+        return '一致' if self.choice == key else '不同'
+
+
+def read_key(root):
+    key = json.loads((root / 'owner/key.json').read_text(encoding='utf-8-sig'))
+    if (key['formatVersion'] != 1 or not re.fullmatch(r'R-[0-9a-f]{16}', key['packetId'])
+            or not re.fullmatch(r'[0-9a-f]{64}', key['sourceSha256'])):
+        raise InvalidReview('映射表版本、册号或来源摘要无效')
+    expected = {(f'C{i}', issue) for i in range(105, 113)
+                for issue in [None, *(f'C{i}-ISS-{j}' for j in range(1, 5))]}
+    questions = {}
+    for q in key['questions']:
+        number, origin = q['number'], (q['caseId'], q['issueId'])
+        if number in questions or origin not in expected or type(q['revision']) is not int or q['revision'] < 1:
+            raise InvalidReview('映射表的题号、来源或题版重复或无效')
+        expected.remove(origin)
+        options = q['choices']
+        letters = 'ABCD' if q['issueId'] is None else 'ABC'
+        if (len(options) != len(letters)
+                or {c['optionId'] for c in options} != {'OPT_' + x for x in letters}
+                or any(type(c['position']) is not int for c in options)
+                or sorted(c['position'] for c in options) != list(range(1, len(letters) + 1))
+                or any(c['verdict'] not in ('OPTIMAL', 'SUBOPTIMAL', 'HIGH_RISK')
+                       or c['correct'] is not (c['verdict'] == 'OPTIMAL') for c in options)
+                or sum(c['correct'] for c in options) != 1):
+            raise InvalidReview('映射表的选项编号或判定无效')
+        questions[number] = q
+    if expected or set(questions) != {f'Q{i:02}' for i in range(1, 41)}:
+        raise InvalidReview('映射表必须覆盖 Q01 至 Q40')
+    return key['packetId'], key['sourceSha256'], questions
+
+
+def read_sheet(path, reviewer, packet, questions):
+    answers = {}
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader, None) != HEADER:
+            raise InvalidReview(f'{reviewer}的表头与原表不符')
+        for row in reader:
+            if not row:
+                continue
+            at = f'{reviewer}表第 {reader.line_num} 行'
+            if len(row) != len(HEADER):
+                raise InvalidReview(at + '列数不符')
+            batch, code, number, choice, reason, other, gap, suggestion, seen = (s.strip() for s in row)
+            if batch != packet or code != reviewer:
+                raise InvalidReview(at + '册号或评阅代号不符')
+            if number not in questions or number in answers:
+                raise InvalidReview(at + '题号未知或重复')
+            allowed = {str(c['position']) for c in questions[number]['choices']}
+            alternatives = [] if other in ('', '无') else re.split(r'[,，、;；/\s]+', other)
+            if choice not in allowed | {'', '待核'} or not set(alternatives) <= allowed:
+                raise InvalidReview(at + '选项序号无效或超出范围')
+            if seen not in SEEN:
+                raise InvalidReview(at + '是否见过原题须填是、否、未知或留空')
+            answers[number] = Answer(choice or '缺答', SEEN[seen], bool(reason),
+                                     bool(alternatives or gap or suggestion))
+    if not answers:
+        raise InvalidReview(f'{reviewer}表没有可核对册号的题行')
+    return answers
+
+
+def compare(root, out):
+    packet, source, questions = read_key(root)
+    n = len(questions)
+    sheets = [read_sheet(root / f'reviewer-{i}/review.csv', name, packet, questions)
+              for i, name in enumerate('甲乙', 1)]
+    summary = ['# 基础课评阅对照（负责人留存）', '', f'册号 {packet}　共 {n} 题', '',
+               f'来源摘要 {source}', '',
+               '仅对照封存表中的选择。此报告不能证明评阅已独立完成，也不评价学习者能力。', '',
+               '## 每份表的记录', '',
+               '| 代号 | 选序号 | 待核 | 缺答（含缺行） | 缺行 / 全册 | 缺依据 / 已填判断 | 见过 / 明确填报 | 接触未知 |',
+               '|---|---|---|---|---|---|---|---|']
+    for name, sheet in zip('甲乙', sheets):
+        filled = [a for a in sheet.values() if a.choice != '缺答']
+        pending = sum(a.choice == '待核' for a in filled)
+        declared = [a for a in sheet.values() if a.seen != '未知']
+        summary.append(f'| {name} | {len(filled) - pending}/{n} | {pending}/{n} | {n-len(filled)}/{n} | '
+                       f'{n-len(sheet)}/{n} | {sum(not a.reason for a in filled)}/{len(filled)} | '
+                       f'{sum(a.seen == "是" for a in declared)}/{len(declared)} | {n-len(declared)}/{n} |')
+
+    rows = [['册号', '题号', '原题', '题版', '题库序号', '甲原判', '乙原判', '两人比较', '甲对题库', '乙对题库',
+             '甲见过', '乙见过', '复核事项', '证据定位', '复核结论', '修订理由', '修订版本']]
+    counts = Counter()
+    paired = []
+    for number, q in sorted(questions.items()):
+        key = str(next(c['position'] for c in q['choices'] if c['correct']))
+        a, b = pair = [sheet.get(number, Answer()) for sheet in sheets]
+        flags = []
+        for name, answer in zip('甲乙', pair):
+            if not answer.choice.isdigit():
+                flags.append(name + answer.choice)
+            if answer.choice not in ('缺行', '缺答') and not answer.reason:
+                flags.append(name + '缺依据')
+            if answer.notes:
+                flags.append(name + '有补充')
+        counts['待核'] += any(v.choice == '待核' for v in pair)
+        counts['缺答'] += any(v.choice in ('缺行', '缺答') for v in pair)
+        counts['见过'] += any(v.seen == '是' for v in pair)
+        counts['未知'] += any(v.seen == '未知' for v in pair)
+        comparison = '不比较'
+        if all(v.choice.isdigit() for v in pair):
+            agree = a.choice == b.choice
+            both_differ = key not in (a.choice, b.choice)
+            comparison = '一致' if agree else '分歧'
+            paired.append((agree, both_differ, all(v.reason and v.seen == '否' for v in pair)))
+            if not agree or both_differ:
+                flags.append('核查分歧' if not agree else '共同异于题库')
+        rows.append([packet, number, q['issueId'] or q['caseId'] + ' 主决策', q['revision'], key,
+                     a.choice, b.choice, comparison, a.comparison(key), b.comparison(key),
+                     a.seen, b.seen, '、'.join(flags), '', '', '', ''])
+
+    summary += ['', '## 逐题统计', '',
+                '| 可比范围 | 可比题 / 全册 | 两人一致 | 两人分歧 | 两人与题库均不一致 | 同选且异于题库 |',
+                '|---|---|---|---|---|---|']
+    for label, group in [('双方都选序号', paired), ('且双方均填依据并明确未见', [p for p in paired if p[2]])]:
+        size = len(group)
+        same = sum(p[0] for p in group)
+        different = sum(p[1] for p in group)
+        joint = sum(agree and differ for agree, differ, _ in group)
+        summary.append(f'| {label} | {size}/{n} | {same}/{size} | {size-same}/{size} | {different}/{size} | {joint}/{size} |')
+    summary += ['', '下列各项均按全册计数，同题可重复归类。', '']
+    for label, field in [('任一人待核', '待核'), ('任一人缺答或缺行', '缺答'),
+                         ('任一人明确见过原题', '见过'), ('任一人未说明是否见过', '未知')]:
+        summary.append(f'- {label} {counts[field]}/{n}')
+    summary += ['', '已填判断包括序号和待核。待核、缺答、缺行均不参与选项比较。0/0 表示无可比记录。',
+                '两人与题库均不一致包括各选不同项的情况。逐题表保留原判，另栏供复核及修订登记，依据与补充内容回原表查阅。']
+    out.mkdir(mode=0o700)
+    with (out / 'summary.md').open('x', encoding='utf-8') as report:
+        report.write('\n'.join(summary) + '\n')
+    with (out / 'differences.csv').open('x', encoding='utf-8-sig', newline='') as table:
+        csv.writer(table).writerows(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description='离线对照两份基础课评阅表，不改动原件。')
+    parser.add_argument('packet', type=Path, help='生成器创建的批次目录')
+    parser.add_argument('--out', type=Path, help='新目录，默认位于批次的 owner/comparison')
+    args = parser.parse_args()
+    try:
+        compare(args.packet, args.out or args.packet / 'owner/comparison')
+    except InvalidReview as error:
+        parser.error(str(error))
+    except FileExistsError:
+        parser.error('输出目录已存在，拒绝覆盖')
+    except (KeyError, TypeError, ValueError, OSError, csv.Error):
+        parser.error('无法读取映射表或评阅表，或无法写入新目录。请检查格式及文件权限。')
+    print('已生成负责人对照表，原始记录未修改。')
+
+
+if __name__ == '__main__':
+    main()
