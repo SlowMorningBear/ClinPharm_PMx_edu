@@ -515,10 +515,12 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartin
   const ichS9Divisor = input.toxSpecies === 'RAT' ? 10 : 6;
   const ichS9Dose_mg = hed_mg / ichS9Divisor;
 
-  // MABEL dose for 24h average unbound exposure at human EC20 adjusted for species potency shift
+  // Teaching proxy: effective target × nominal volume cleared in 24 h.
+  // nmol/L × (g/mol) × 1e-9 mol/nmol × 1e3 mg/g = mg/L.
+  // No bioavailability, binding or route-specific adjustment is inferred.
   const effConc_nM = input.humanEc20_nM / Math.max(input.humanVsToxAffinityRatio, 0.1);
-  const conc_mgL = (effConc_nM * input.mw_Da) / 1e9;
-  const mabelDose_mg = Math.max(0.001, conc_mgL * input.predHumanCl_Lhr * 24);
+  const conc_mgL = (effConc_nM * input.mw_Da) / 1e6;
+  const mabelDose_mg = conc_mgL * input.predHumanCl_Lhr * 24;
   const padDose_mg = mabelDose_mg * 3.0;
 
   let recommendedStartDose_mg = noaelMrsd_mg;
@@ -545,29 +547,29 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartin
     }
   }
 
-  const noaelToMabelFold = noaelMrsd_mg / Math.max(mabelDose_mg, 1e-6);
-  const verdictZh =
-    governingRule === 'EMA_MABEL_PHARMACOLOGY'
-      ? `🚨 药理学 MABEL 主导起始剂量！NOAEL MRSD (${noaelMrsd_mg.toFixed(2)} mg) 高出 MABEL (${mabelDose_mg.toFixed(3)} mg) 达 ${noaelToMabelFold.toFixed(1)}×，若按传统毒理起始将面临严重靶点激活/细胞因子风暴风险（TGN1412 教训），须以 ${recommendedStartDose_mg.toFixed(3)} mg 起步！`
-      : governingRule === 'ICH_S9_STD10_HNSTD'
-      ? `✅ 肿瘤 ICH S9 路径生效：采用 ${input.toxSpecies === 'RAT' ? '1/10 啮齿类 STD10' : '1/6 非啮齿类 HNSTD'} 定标起始剂量 ${recommendedStartDose_mg.toFixed(2)} mg，在严控不可逆毒性下尽量减少晚期肿瘤患者暴露于无效超低剂量。`
-      : `✅ FDA 2005 健康志愿者 NOAEL/HED 路径主导：HED = ${hed_mg.toFixed(1)} mg ÷ SF ${input.safetyFactor} → MRSD = ${recommendedStartDose_mg.toFixed(2)} mg（同时核验高于 MABEL 下的药理安全余量）。`;
+  const noaelToMabelFold = noaelMrsd_mg / mabelDose_mg;
+  const rule = governingRule === 'EMA_MABEL_PHARMACOLOGY' ? '药理情景'
+    : governingRule === 'ICH_S9_STD10_HNSTD' ? '肿瘤毒理情景' : 'NOAEL 换算情景';
+  const verdictZh = '示例采用' + rule +
+    '。药理量按 EC20 除以敏化比，再乘分子量、清除率与 24 小时计算。2 倍、3 倍等分支为课堂假设。' +
+    '未刻画给药途径、局部分布或生物利用度，不能据此制定人体给药方案。';
+  const display = (value: number) => Number(value.toPrecision(6));
 
   return {
     hed_mg: Number(hed_mg.toFixed(2)),
     noaelMrsd_mg: Number(noaelMrsd_mg.toFixed(3)),
     ichS9Dose_mg: Number(ichS9Dose_mg.toFixed(3)),
-    mabelDose_mg: Number(mabelDose_mg.toFixed(4)),
-    padDose_mg: Number(padDose_mg.toFixed(3)),
-    recommendedStartDose_mg: Number(recommendedStartDose_mg.toFixed(3)),
-    noaelToMabelFold: Number(noaelToMabelFold.toFixed(1)),
+    mabelDose_mg: display(mabelDose_mg),
+    padDose_mg: display(padDose_mg),
+    recommendedStartDose_mg: display(recommendedStartDose_mg),
+    noaelToMabelFold: display(noaelToMabelFold),
     governingRule,
     verdictZh,
     bars: [
       { method: 'NOAEL MRSD', dose_mg: Number(noaelMrsd_mg.toFixed(3)) },
       { method: 'ICH S9 (1/10 or 1/6)', dose_mg: Number(ichS9Dose_mg.toFixed(3)) },
-      { method: 'PAD (EC50)', dose_mg: Number(padDose_mg.toFixed(3)) },
-      { method: 'MABEL (EC20)', dose_mg: Number(mabelDose_mg.toFixed(4)) },
+      { method: '3 × MABEL 情景', dose_mg: display(padDose_mg) },
+      { method: 'MABEL (EC20)', dose_mg: display(mabelDose_mg) },
     ],
   };
 }
@@ -652,12 +654,10 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
   const aoAdjustedTrueCl_Lhr = (90 * 0.15 * clIntAoTrue) / (90 + 0.15 * clIntAoTrue);
 
   const verticalAllometryAlert = simple.b > 1.0;
-  const verdictZh =
-    input.nonCypAoFraction >= 0.3
-      ? `🚨 非 CYP / 醛氧化酶（AO）高占比警报（${(input.nonCypAoFraction * 100).toFixed(0)}%）：常规肝细胞 IVIVE（${naiveIviveCl_Lhr.toFixed(1)} L/h）严重低估真实人体清除率（${aoAdjustedTrueCl_Lhr.toFixed(1)} L/h），必须用人肝胞质/S9 补测 AO 并优先参考食蟹猴！`
-      : verticalAllometryAlert
-      ? `⚠️ 触发垂直异速偏移（b = ${simple.b.toFixed(2)} > 1.0）：朴素异速缩放（${simpleAllometryCl_Lhr.toFixed(1)} L/h）严重高估人 CL，遵循 Mahmood 1996 指数法则应切换脑重校正（${roeCorrectedCl_Lhr.toFixed(1)} L/h）并与 fu 校正食蟹猴（${cynoFuScaledCl_Lhr.toFixed(1)} L/h）三角互证！`
-      : `✅ 跨物种指数 b = ${simple.b.toFixed(2)} 表现稳健：建议将 Mahmood RoE（${roeCorrectedCl_Lhr.toFixed(1)} L/h）、fu 校正食蟹猴（${cynoFuScaledCl_Lhr.toFixed(1)} L/h）与人肝细胞 IVIVE（${naiveIviveCl_Lhr.toFixed(1)} L/h）综合定标人首次清除率！`;
+  const verdictZh = '模型比较基于给定的物种与清除率。' +
+    (verticalAllometryAlert ? '异速指数超过 1，请比较校正前后的预测。' : '') +
+    '常规 IVIVE 估计为 ' + naiveIviveCl_Lhr.toFixed(1) + ' L/h，AO 情景为 ' + aoAdjustedTrueCl_Lhr.toFixed(1) +
+    ' L/h。这里用假设系数模拟额外清除，缺少人体实测值时无法确定哪项预测更准确。';
 
   return {
     allometricExponentB: Number(simple.b.toFixed(2)),
@@ -674,7 +674,7 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
       { method: 'Mahmood RoE', cl_Lhr: Number(roeCorrectedCl_Lhr.toFixed(2)) },
       { method: '食蟹猴 fu 缩放', cl_Lhr: Number(cynoFuScaledCl_Lhr.toFixed(2)) },
       { method: '肝细胞 IVIVE', cl_Lhr: Number(naiveIviveCl_Lhr.toFixed(2)) },
-      { method: 'AO 校正真值', cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
+      { method: 'AO 校正情景', cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
     ],
   };
 }
@@ -786,24 +786,15 @@ export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMi
   const hergSafetyMargin = input.hergIc50_uM / Math.max(humanCmaxUnbound_uM, 1e-6);
   const passesRedfern30x = hergSafetyMargin >= 30;
   const unboundShiftFactor = input.fuHuman / Math.max(input.fuToxSpecies, 1e-4);
-  // FDA 2020 MIST Guidance: >=10% of total drug-related exposure AND disproportionately higher in human (<0.5x in tox species)
+  // Classroom screen only. The exposure cutoffs here do not define regulatory sufficiency.
   const mistTriggered = input.metabolitePctHumanAuc >= 10 && input.animalToHumanMetabRatio < 0.5;
 
   const flags: string[] = [];
-  if (!passesRedfern30x) {
-    flags.push(`hERG 安全边际仅 ${hergSafetyMargin.toFixed(1)}×（低于 Redfern 30× 红线，须在 SAD/MAD 嵌入密集 Holter C-QTc 监测）`);
-  }
-  if (unboundShiftFactor > 2.0) {
-    flags.push(`人/动物游离分数漂移 ${unboundShiftFactor.toFixed(2)}×（总浓度安全窗严重虚高，须按游离 AUC_u 重算 NOAEL 起始剂量）`);
-  }
-  if (mistTriggered) {
-    flags.push(`触发 FDA 2020 MIST 红线（人代谢物占 ${input.metabolitePctHumanAuc}% ≥10% 且动物覆盖仅 ${input.animalToHumanMetabRatio}×，须补做代谢物独立毒理覆盖）`);
-  }
-
-  const verdictZh =
-    flags.length === 0
-      ? `✅ Pre-IND 安全药理与代谢覆盖全绿灯：hERG 边际 ${hergSafetyMargin.toFixed(1)}× (≥30×)、种属 fu 匹配 (${unboundShiftFactor.toFixed(2)}×) 且满足 FDA MIST 要求，可按期递交 IND！`
-      : `🚨 发现 ${flags.length} 项 FIH 关键放行警示：${flags.join('；')}。`;
+  if (!passesRedfern30x) flags.push('hERG 边际 < 30×');
+  if (unboundShiftFactor > 2.0) flags.push('游离分数比 > 2×');
+  if (mistTriggered) flags.push('人代谢物占比 ≥ 10% 且动物覆盖 < 0.5×');
+  const verdictZh = (flags.length ? '触发课堂复核条件 · ' + flags.join('、') : '未触发本例的三项规则') +
+    '。阈值用于敏感性练习。仍需核实暴露定义、代谢物身份和研究质量，不能判断申报是否充分。';
 
   return {
     humanCmaxUnbound_uM: Number(humanCmaxUnbound_uM.toFixed(4)),

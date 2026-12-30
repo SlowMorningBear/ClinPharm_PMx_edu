@@ -580,7 +580,9 @@ def verify_fih_start_dose_py(inp):
     mrsd = hed / inp["safetyFactor"]
     s9 = hed / (10.0 if inp["toxSpecies"] == "RAT" else 6.0)
     eff_nm = inp["humanEc20_nM"] / inp["humanVsToxAffinityRatio"]
-    mabel = max(0.001, ((eff_nm * inp["mw_Da"]) / 1e9) * inp["predHumanCl_Lhr"] * 24.0)
+    # Integrate in nmol first. One nmol of a compound of mass M Da weighs M ng.
+    nmol = eff_nm * (24.0 * inp["predHumanCl_Lhr"])
+    mabel = nmol * inp["mw_Da"] * 1e-6
     return {"hed": hed, "mrsd": mrsd, "s9": s9, "mabel": mabel}
 
 
@@ -1086,7 +1088,7 @@ console.log(JSON.stringify({{
     py_fd = verify_fih_start_dose_py(test_vectors["fih_dose"])
     checks.append(("75. FIH Starting Dose Cyno HED (mg)", ts_out["fih_dose"]["hed_mg"], py_fd["hed"], 0.05))
     checks.append(("76. FIH Starting Dose ICH S9 1/6 HNSTD (mg)", ts_out["fih_dose"]["ichS9Dose_mg"], py_fd["s9"], 0.05))
-    checks.append(("77. FIH Starting Dose MABEL EC20 (mg)", ts_out["fih_dose"]["mabelDose_mg"], py_fd["mabel"], 0.002))
+    checks.append(("77. FIH Starting Dose MABEL EC20 (mg)", ts_out["fih_dose"]["mabelDose_mg"], py_fd["mabel"], 1e-9))
 
     # 38. Human PK Prediction (Allometry / Cyno fu / IVIVE-AO)
     py_pkp = verify_human_pk_ivive_py(test_vectors["pk_pred"])

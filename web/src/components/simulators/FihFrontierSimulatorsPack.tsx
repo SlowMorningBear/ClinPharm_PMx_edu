@@ -163,7 +163,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
               <div className="text-[10px] text-[#5f6368]">MRSD/MABEL = {res.noaelToMabelFold}×</div>
             </div>
             <div className="rounded-2xl border border-[#a8c7fa] bg-[#e8f0fe]/60 p-3">
-              <div className="text-[11px] text-[#0b57d0]">推荐 FIH 起始剂量</div>
+              <div className="text-[11px] text-[#0b57d0]">FIH 课堂比较值</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#041e49]">{res.recommendedStartDose_mg} mg</div>
               <div className="text-[10px] text-[#1967d2]">{res.governingRule}</div>
             </div>
@@ -246,10 +246,10 @@ export const HumanPkPredictionSimulator: React.FC = () => {
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
               <div className="text-[11px] text-[#5f6368]">食蟹猴 fu 校正 CL</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.cynoFuScaledCl_Lhr} L/h</div>
-              <div className="text-[10px] text-[#5f6368]">单物种黄金校验</div>
+              <div className="text-[10px] text-[#5f6368]">单物种外推</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">肝细胞 IVIVE vs AO 真值</div>
+              <div className="text-[11px] text-[#5f6368]">肝细胞 IVIVE vs AO 情景</div>
               <div className="mt-1 font-mono text-sm font-semibold text-[#b06000]">
                 {res.naiveIviveCl_Lhr} / {res.aoAdjustedTrueCl_Lhr} L/h
               </div>
@@ -335,9 +335,10 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
           <SliderRow label="消除半衰期 t1/2" value={halfLife} min={4} max={144} step={1} unit=" hr" onChange={setHalfLife} />
           <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} min={50} max={1000} step={5} unit=" µg·h/mL" onChange={setCap} />
           <div className="grid grid-cols-2 gap-1.5">
-            {[12, 24].map((t) => (
+            {[12, 24, 168].map((t) => (
               <button
                 key={t}
+                aria-pressed={tau === t}
                 onClick={() => setTau(t)}
                 className={`rounded-full py-1.5 text-xs font-medium transition ${
                   tau === t ? 'bg-[#d3e3fd] text-[#041e49]' : 'border border-[#dadce0] bg-white text-[#444746]'
@@ -445,7 +446,7 @@ export const FihSafetyMistSimulator: React.FC = () => {
             <div className={`rounded-2xl border p-3 ${res.passesRedfern30x ? 'border-[#81c995] bg-[#e6f4ea]/60' : 'border-[#f28b82] bg-[#fce8e6]/60'}`}>
               <div className="text-[11px] text-[#5f6368]">Redfern hERG 边际</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1f1f1f]">{res.hergSafetyMargin}×</div>
-              <div className="text-[10px] text-[#5f6368]">红线 ≥ 30×</div>
+              <div className="text-[10px] text-[#5f6368]">课堂参照 ≥ 30×</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
               <div className="text-[11px] text-[#5f6368]">人游离峰浓 Cmax,u</div>
@@ -458,9 +459,9 @@ export const FihSafetyMistSimulator: React.FC = () => {
               <div className="text-[10px] text-[#5f6368]">fu_human / fu_tox</div>
             </div>
             <div className={`rounded-2xl border p-3 ${res.mistTriggered ? 'border-[#f28b82] bg-[#fce8e6]/60' : 'border-[#81c995] bg-[#e6f4ea]/60'}`}>
-              <div className="text-[11px] text-[#5f6368]">FDA 2020 MIST 判定</div>
+              <div className="text-[11px] text-[#5f6368]">MIST 教学筛查</div>
               <div className="mt-1 font-mono text-base font-semibold text-[#1f1f1f]">
-                {res.mistTriggered ? '触发独立毒理' : '覆盖达标'}
+                {res.mistTriggered ? '触发复核' : '未触发'}
               </div>
               <div className="text-[10px] text-[#5f6368]">≥10% 且覆盖&lt;50%</div>
             </div>
@@ -475,8 +476,8 @@ export const FihSafetyMistSimulator: React.FC = () => {
                 <YAxis tick={{ fontSize: 10 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <Bar dataKey="value" name="当前实测值" fill="#1a73e8" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="threshold" name="FDA/Redfern 阈值" fill="#dadce0" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" name="当前输入或计算值" fill="#1a73e8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="threshold" name="课堂比较阈值" fill="#dadce0" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
