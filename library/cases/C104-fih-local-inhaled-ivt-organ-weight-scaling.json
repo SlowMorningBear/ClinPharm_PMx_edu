@@ -142,14 +142,80 @@
     "simulatorTitleZh": "经口吸入（OIP）区域肺部沉积、溶出-MCC 竞争与活性炭阻断（Charcoal-Block）PBBM 引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：切换「Charcoal Block 活性炭阻断」开关，亲眼揭穿未阻断血浆 PK 中的胃肠吞咽混杂假象！",
-        "instructionZh": "保持默认参数（MMAD = 3.2 µm、PIFR = 60 L/min、k_diss = 0.35 /hr、F_oral = 15%），点击按钮在「已启用 Charcoal Block」与「未启用 Charcoal Block」间来回切换，对比右侧「吞咽 GI 混杂贡献」百分比与折线图中蓝线（纯肺部 PK）vs 橙虚线（含吞咽 GI 总血浆 PK）的显著偏离！",
-        "takeawayZh": "即便口服生物利用度仅 12%–15%，因 >50% 吸入干粉撞击口咽后被吞咽，未启用活性炭阻断时胃肠吸收会大幅扭曲血浆 AUC 与表观半衰期！在 FIH 中高剂量嵌入精简 Charcoal-Block 亚组是校验真实肺部驻留与区域 PBBM 的金钥匙！"
+        "title": "实验 1 · 口服贡献很小时，阻断前后还有差异吗？",
+        "instructionZh": "读取阻断状态下的 AUC24，再关闭 Charcoal Block，重读 AUC24。求两项之差，再除以未阻断 AUC24 并转成百分数，核对右侧 GI 贡献卡。",
+        "takeawayZh": "保留小差异的单位和方向，避免用近似相等代替证据。",
+        "task": {
+          "id": "C104-E1",
+          "simulatorType": "pulmonary_oip_pbbm",
+          "startZh": "载入本案参数，保持 F_oral 为 3%，先核对阻断已开启。",
+          "stepsZh": [
+            "读取阻断状态下的 AUC24，再关闭 Charcoal Block，重读 AUC24。",
+            "求两项之差，再除以未阻断 AUC24 并转成百分数，核对右侧 GI 贡献卡。"
+          ],
+          "checks": [
+            {
+              "labelZh": "未阻断 AUC24",
+              "value": 3977.9,
+              "tolerance": 0.05,
+              "unit": "pg·h/mL"
+            },
+            {
+              "labelZh": "AUC24 差额",
+              "value": 135.6,
+              "tolerance": 0.1,
+              "unit": "pg·h/mL"
+            },
+            {
+              "labelZh": "GI 贡献",
+              "value": 3.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "未阻断总量仍包含正的额外贡献。F_oral 和血浆面积贡献的分母不同。",
+            "贡献较小也不表示可以直接证明局部等效，页面没有产品间差异的置信区间。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动调节「MMAD 粒径」「PIFR 吸气流速」与「肺液溶出速率 k_diss」，演练软药肺局部高滞留与中央气道刺激权衡",
-        "instructionZh": "启用 Charcoal Block 后，先将「MMAD」从 3.2 µm 拉大至 5.2 µm 并提高「PIFR」至 85 L/min（观察中央气道沉积与口咽吞咽飙升、深部肺泡沉积暴跌）；再把「k_diss」从 1.2 /hr 调低至 0.15 /hr（模拟慢溶出高滞留局部软药），观察「真实肺部生物利用度」因中央气道黏液纤毛清除（MCC）竞争而下降的物理规律！",
-        "takeawayZh": "气溶胶粒径（MMAD）与吸气流速（PIFR）直接控制口咽/中央/肺泡三区沉积比（C/P Ratio）：FIH 必须对受试者做标准化 PIFR 吸气训练，并用 PBBM 平衡「慢溶出保肺局部长效」与「过慢溶出被 MCC 扫除浪费」的黄金窗口！"
+        "title": "实验 2 · 相同的中央与肺泡比能隐藏什么？",
+        "instructionZh": "读取区域沉积卡的两项百分比与 C/P，求两项百分比之和。仅将 PIFR 改为 30 L/min，再求和并记录 C/P。比较区域构成和总沉积。",
+        "takeawayZh": "同时报告区域构成和总体规模，才能发现只看比例遗漏的变化。",
+        "task": {
+          "id": "C104-E2",
+          "simulatorType": "pulmonary_oip_pbbm",
+          "startZh": "载入本案参数，恢复阻断，固定 MMAD 为 2.6 µm，起始 PIFR 为 60 L/min。",
+          "stepsZh": [
+            "读取区域沉积卡的两项百分比与 C/P，求两项百分比之和。",
+            "仅将 PIFR 改为 30 L/min，再求和并记录 C/P。比较区域构成和总沉积。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点沉积合计",
+              "value": 50.5,
+              "tolerance": 0.1,
+              "unit": "%"
+            },
+            {
+              "labelZh": "第二次沉积合计",
+              "value": 57.3,
+              "tolerance": 0.1,
+              "unit": "%"
+            },
+            {
+              "labelZh": "第二次 C/P",
+              "value": 0.6,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "两次 C/P 都约为 0.60，合计比例却不同，说明比值忽略了总规模。",
+            "模型没有刺激反应终点，也没有软药局部代谢测量，不能由沉积比例推出这些结论。"
+          ]
+        }
       }
     ],
     "formulas": [

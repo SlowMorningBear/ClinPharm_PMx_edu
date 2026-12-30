@@ -142,14 +142,92 @@
     "simulatorTitleZh": "交互式 PopPK 结构排错与 GOF 诊断实验室（CWRES 微笑 · |IWRES| 喇叭口 · $MIX 双峰 · FFEM 森林图）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲手逐一排查四重模型误设，实时目击 OFV 断崖与 GOF 图形“魔术般拉平”",
-        "instructionZh": "从默认 4 项全误设状态（1-CMT + 普通一阶 + 纯加和 + 单峰 η）出发：① 先切 2-CMT 观察 GOF-1 24h 微笑偏倚归零；② 再切比例+加和残差观察 GOF-2 喇叭口比从 >2.5× 骤降至 ~1.0×；③ 再切 $MIX 观察 GOF-3 双峰左侧次峰彻底融入正态单峰！",
-        "takeawayZh": "每一种视觉 GOF 异常背后都有精准对应的数学机制：结构误设看 CWRES vs TIME，残差模型看 |IWRES| vs IPRED，未测遗传/亚群看 η 直方图多峰！"
+        "title": "实验 1 · 残差模式和目标函数是否共同改善？",
+        "instructionZh": "记录起点的喇叭口比，再依次选择 2-CMT、比例+加和、ALAG / Transit、$MIX 慢代谢亚群，保留每一步选择。读末次喇叭口比和 CWRES 偏倚，用末次 OFV 减基准 OFV 核对 ΔOFV。",
+        "takeawayZh": "残差图、局部指标和目标函数提供不同的诊断线索。",
+        "task": {
+          "id": "C61-E1",
+          "simulatorType": "poppk_gof_diagnostics",
+          "startZh": "载入本案参数，恢复单房室、普通一阶、纯加和、单峰的基准模型。",
+          "stepsZh": [
+            "记录起点的喇叭口比，再依次选择 2-CMT、比例+加和、ALAG / Transit、$MIX 慢代谢亚群，保留每一步选择。",
+            "读末次喇叭口比和 CWRES 偏倚，用末次 OFV 减基准 OFV 核对 ΔOFV。"
+          ],
+          "checks": [
+            {
+              "labelZh": "原喇叭口比",
+              "value": 5.17,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "末次喇叭口比",
+              "value": 1.09,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "末次 CWRES 偏倚",
+              "value": 0.02,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "末次 ΔOFV",
+              "value": -4051.4,
+              "tolerance": 0.05,
+              "unit": "目标函数单位"
+            }
+          ],
+          "rubricZh": [
+            "喇叭口比趋近 1，时间偏倚趋近 0，末次目标函数较低。",
+            "同批模拟观测上的固定参数比较不是重新拟合。不能因最后一步改善就声称每一步都单调改善。"
+          ]
+        }
       },
       {
-        "title": "实验 2：研读底部 FFEM 协变量森林图，破除“唯 p 值论”",
-        "instructionZh": "对比表中「Mild Renal Impairment（p=0.0004, GMR 1.09 [1.04, 1.15]）」与「CYP2D6 PM（GMR 2.78 [2.38, 3.24]）」，理解为何前者虽极度统计显著却无需调量。",
-        "takeawayZh": "监管调量看的是 90% CI 是否越过临床无差异等效带 [0.80, 1.25]，绝不是看大样本制造的极小 p 值！"
+        "title": "实验 2 · 很小的 p 值足以判定区间越界吗？",
+        "instructionZh": "读取轻度肾损行的示例 p 值及 90% 区间上界，检查全区间与 0.80–1.25 的关系。记录 50 kg 行的区间下界和上界，区分跨过上界与整个区间都高于上界。",
+        "takeawayZh": "将统计证据、差异大小与实际意义分开陈述。",
+        "task": {
+          "id": "C61-E2",
+          "simulatorType": "poppk_gof_diagnostics",
+          "startZh": "载入本案参数，在固定教学森林图定位 Mild Renal Impairment 和 Body Weight 50 kg。",
+          "stepsZh": [
+            "读取轻度肾损行的示例 p 值及 90% 区间上界，检查全区间与 0.80–1.25 的关系。",
+            "记录 50 kg 行的区间下界和上界，区分跨过上界与整个区间都高于上界。"
+          ],
+          "checks": [
+            {
+              "labelZh": "轻度肾损行 p 值",
+              "value": 0.0004,
+              "tolerance": 0.00005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "肾损行上界",
+              "value": 1.15,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "50 kg 行下界",
+              "value": 1.24,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "50 kg 行上界",
+              "value": 1.45,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "轻度肾损行 p 值很小但区间在参考带内。50 kg 行区间跨过 1.25。",
+            "50 kg 行下限仍低于 1.25，不能称整个区间在带外。固定示例也未检验因果关系。"
+          ]
+        }
       }
     ],
     "formulas": [

@@ -135,14 +135,86 @@
     "simulatorTitleZh": "单抗儿科异速缩放与体重分段给药暴露量匹配模拟器（15–90 kg）",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：验证 Dupixent 式三段体重阶梯（300 Q4W / 200 Q2W / 300 Q2W）如何实现 100% 匹配",
-        "instructionZh": "使用默认参数（15–<30 kg: 300 mg Q4W；30–<60 kg: 200 mg Q2W；≥60 kg: 300 mg Q2W；异速指数 0.75），观察从 15 kg 到 90 kg 所有体重点的稳态 Cavg 柱状图是否 100% 稳稳落在成人 5th–95th 百分位参考带内！",
-        "takeawayZh": "只需 200 mg 与 300 mg 两款现成注射笔配合 Q4W/Q2W 频次切换，就能完美驯服 6 倍体重跨度下的单抗暴露变异！"
+        "title": "实验 1 · 匹配率的分母是人群还是体重点？",
+        "instructionZh": "记录成人中位 Cavg、窗口下界和上界，在柱状图中统计落在窗内的柱数。图中共 12 个等权体重点，用符合条件的个数除以 12，核对匹配率。",
+        "takeawayZh": "全网格覆盖不提供真实患者的个体预测保证。",
+        "task": {
+          "id": "C10-E1",
+          "simulatorType": "pediatric_allometry",
+          "startZh": "载入本案参数，保留清除率异速缩放指数 0.75，核对成人参考窗。",
+          "stepsZh": [
+            "记录成人中位 Cavg、窗口下界和上界，在柱状图中统计落在窗内的柱数。",
+            "图中共 12 个等权体重点，用符合条件的个数除以 12，核对匹配率。"
+          ],
+          "checks": [
+            {
+              "labelZh": "参考中位 Cavg",
+              "value": 98,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "窗口下界",
+              "value": 53.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "窗口上界",
+              "value": 171.4,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "匹配点数",
+              "value": 12,
+              "tolerance": 0,
+              "unit": "个"
+            }
+          ],
+          "rubricZh": [
+            "12 个点全部在范围内，等权匹配率为 100%。",
+            "各点没有按真实体重分布加权。模型窗口由固定倍数构造，不能当作观察到的百分位数。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察为什么 30 kg 临界点和 6 岁以下 15 kg 边缘最容易超标",
-        "instructionZh": "尝试把 Tier 1（15–<30 kg）剂量误设为 300 mg Q2W（即把 Q4W 改成 600 mg 等效），或将异速指数调整至 0.90（模拟强体重依赖清除），观察 15 kg 与 20 kg 暴露突破成人第 95 百分位上限的报警！",
-        "takeawayZh": "精准展示了为什么 FDA 在审核儿科体重分段时永远死盯分段下边界（15 kg、30 kg、60 kg），以及为何 6 个月–5 岁低体重婴幼儿（Dupixent USPI）需要下调至 200 mg Q4W 且取消负荷剂量！"
+        "title": "实验 2 · 分层边界的跳变与窗外读数相同吗？",
+        "instructionZh": "查看 29 kg 与 30 kg 两根相邻柱的提示，分别记录 Cavg，并与窗口上界比较。把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。",
+        "takeawayZh": "检查分段函数时要分别记录不连续性和是否越界。",
+        "task": {
+          "id": "C10-E2",
+          "simulatorType": "pediatric_allometry",
+          "startZh": "载入本案参数，保持三段输入不动，先核对 θ_allom 为 0.75。",
+          "stepsZh": [
+            "查看 29 kg 与 30 kg 两根相邻柱的提示，分别记录 Cavg，并与窗口上界比较。",
+            "把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。"
+          ],
+          "checks": [
+            {
+              "labelZh": "29 kg 的 Cavg",
+              "value": 99.9,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "30 kg 的 Cavg",
+              "value": 129.8,
+              "tolerance": 0.05,
+              "unit": "µg/mL"
+            },
+            {
+              "labelZh": "调整后匹配率",
+              "value": 83,
+              "tolerance": 0,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "分段交界使相邻两点发生跳变，但起点下两者都在窗内。",
+            "改指数后越界的是 15 kg 和 20 kg。体重点不等于年龄组，不能据此推出年龄界限。"
+          ]
+        }
       }
     ],
     "formulas": [

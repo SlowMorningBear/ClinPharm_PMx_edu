@@ -135,14 +135,80 @@
     "simulatorTitleZh": "强效 CYP3A4 机制抑制（Ritonavir Boosting）DDI 暴露倍率与心脏/窄窗安全窗评估实验室",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：量化强效 CYP3A4 抑制对高 fm,CYP3A4 窄窗合药的指数级暴击",
-        "instructionZh": "将底物「CYP3A4 代谢贡献分数 fm」拉高至 0.85–0.95（模拟他克莫司/咪达唑仑/辛伐他汀），观察合用强效抑制剂（利托那韦，抑制率 >95%）时底物 AUC 暴涨倍数如何呈现剧烈非线性飙升（1/(1−fm) 悬崖效应）！",
-        "takeawayZh": "当底物 fm,CYP3A4 从 0.5 升到 0.95 时，强效抑制剂导致的 AUCR 会从 2 倍瞬间飙升至 20 倍！这就是为何高 fm 窄窗药在利托那韦方案下必须严格禁忌或 TDM 严密管控。"
+        "title": "实验 1 · 为什么相同的抑制效率产生不同倍数？",
+        "instructionZh": "用 1 − fm × 0.95 算出起点 fm 为 0.92 时的分母，取倒数与 AUCR 卡核对。把 fm 降至 0.50，重读 AUCR，检查抑制剂一侧的系统 R1 是否联动。",
+        "takeawayZh": "曲线来自倒数关系。把它称作指数增长会误解模型结构。",
+        "task": {
+          "id": "C20-E1",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，在 Part A 固定抑制效率 0.95。",
+          "stepsZh": [
+            "用 1 − fm × 0.95 算出起点 fm 为 0.92 时的分母，取倒数与 AUCR 卡核对。",
+            "把 fm 降至 0.50，重读 AUCR，检查抑制剂一侧的系统 R1 是否联动。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点分母",
+              "value": 0.126,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "起点 AUCR",
+              "value": 7.94,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "第二次 AUCR",
+              "value": 1.9,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "说明分母靠近零时，倒数对相同幅度的输入变化更敏感。",
+            "两种 fm 下 R1 不变，不能用抑制剂指标代替底物的 AUCR。"
+          ]
+        }
       },
       {
-        "title": "实验 2：联动评估 DDI 暴露翻倍后对 C-QTc 心脏安全边界的冲击",
-        "instructionZh": "针对同时具有 QTc 延长潜力的窄窗合药（如胺碘酮或特定抗精神病药），提高暴露倍数并观察 ΔΔQTcF 上限突破 10 ms 乃至 20 ms 红线的风险跃迁。",
-        "takeawayZh": "ICH M12 与 ICH E14/S7B 在实战中高度联动：强效 PK Boosting 不仅引发肾/骨髓毒性，更会通过底物 Cmax 飙升引爆尖端扭转型室速（TdP）黑框风险！"
+        "title": "实验 2 · 暴露面积比可以直接传给峰浓度模型吗？",
+        "instructionZh": "核对 HCES 的允许范围 1–3×。将 HCES 调至 2×，记录 90% 上限。把 HCES 改到 3×，记录均值和 90% 上限。比较它们与 10 ms 的关系。",
+        "takeawayZh": "此处只比较假设的峰浓度变化，不能推算合用时的真实心电效应。",
+        "task": {
+          "id": "C20-E2",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，先在 Part A 记录 AUCR，再切换到 Part B。",
+          "stepsZh": [
+            "核对 HCES 的允许范围 1–3×。将 HCES 调至 2×，记录 90% 上限。",
+            "把 HCES 改到 3×，记录均值和 90% 上限。比较它们与 10 ms 的关系。"
+          ],
+          "checks": [
+            {
+              "labelZh": "2× 上限",
+              "value": 9.76,
+              "tolerance": 0.005,
+              "unit": "ms"
+            },
+            {
+              "labelZh": "3× 均值",
+              "value": 8.9,
+              "tolerance": 0.005,
+              "unit": "ms"
+            },
+            {
+              "labelZh": "3× 上限",
+              "value": 14.08,
+              "tolerance": 0.005,
+              "unit": "ms"
+            }
+          ],
+          "rubricZh": [
+            "指出 3× 时均值低于 10 ms，区间上限却高于它。",
+            "Part A 的面积比超出滑块范围，且面积比不等于峰浓度比。两个情景独立输入。"
+          ]
+        }
       }
     ],
     "formulas": [

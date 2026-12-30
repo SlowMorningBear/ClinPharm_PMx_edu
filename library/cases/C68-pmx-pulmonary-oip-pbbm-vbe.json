@@ -143,14 +143,80 @@
     "simulatorTitleZh": "经口吸入（OIP/DPI）6 室区域肺部沉积、溶出-MCC 竞争与活性炭阻断 PBBM 引擎",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲手揭穿 INH-680 的「假等效骗局」——开关 Charcoal Block 对比 MMAD 2.8 µm vs 4.2 µm！",
-        "instructionZh": "先设「F_oral」= 20%、「k_diss」= 0.30 /hr、「k_MCC」= 0.35 /hr、关闭「Charcoal Block」，分别查看 MMAD = 2.8 µm 与 4.2 µm 时的「未阻断总血浆 AUC24」（你会惊奇地发现吞咽 GI 混杂高达 ~30%–45%，严重钝化了粒径暴涨对总 AUC 的跌幅！）；随后点击开启「Charcoal Block（屏蔽胃肠吸收）」，亲眼看 4.2 µm 下的纯肺部 Cmax/AUC 与外周肺泡沉积惨遭腰斩！",
-        "takeawayZh": "对于吞咽口服生物利用度 >5% 的吸入药，不加活性炭阻断的血浆 PK 极易制造「假等效」；只有开启 Charcoal Block 才能让纯肺部血浆 PK 高敏反映区域肺部沉积！"
+        "title": "实验 1 · 两条血浆曲线的差额如何归一化？",
+        "instructionZh": "读取 Cmax / AUC24 卡的第二项。关闭 Charcoal Block 后再次读取第二项。用两者之差除以未阻断总量并乘 100，与「吞咽 GI 混杂贡献」卡比较。",
+        "takeawayZh": "区分血浆暴露来源时要先注明参照情景。",
+        "task": {
+          "id": "C68-E1",
+          "simulatorType": "pulmonary_oip_pbbm",
+          "startZh": "载入本案参数，确认 MMAD 为 4.2 µm、Charcoal Block 已启用。",
+          "stepsZh": [
+            "读取 Cmax / AUC24 卡的第二项。关闭 Charcoal Block 后再次读取第二项。",
+            "用两者之差除以未阻断总量并乘 100，与「吞咽 GI 混杂贡献」卡比较。"
+          ],
+          "checks": [
+            {
+              "labelZh": "阻断 AUC24",
+              "value": 2339.8,
+              "tolerance": 0.05,
+              "unit": "pg·h/mL"
+            },
+            {
+              "labelZh": "未阻断 AUC24",
+              "value": 3543.5,
+              "tolerance": 0.05,
+              "unit": "pg·h/mL"
+            },
+            {
+              "labelZh": "未阻断总量中 GI 占比",
+              "value": 34,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "指出分母为未阻断总量。若以阻断读数作分母，计算的是相对增量。",
+            "切换只影响模拟血浆贡献，不能从血浆总量相似推断区域沉积等效。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证 Hochhaus 肺部溶出-MCC 竞争法则——慢溶出激素（k_diss=0.15）vs 快溶出支扩剂（k_diss=2.0）",
-        "instructionZh": "保持 MMAD = 4.0 µm（中央沉积偏高）并开启 Charcoal Block，把「肺液溶出速率 k_diss」从 2.0 /hr 一路拉低至 0.15 /hr：观察「真实肺部生物利用度」因中央气道未溶出颗粒被纤毛（MCC）大量扫入咽喉吞咽而断崖式下跌！",
-        "takeawayZh": "深部肺泡没有纤毛清除（MCC），慢溶出颗粒也能 100% 溶出吸收；而中央气道存在强烈 MCC 竞争——因此对于低水溶性吸入激素（如丙酸氟替卡松），血浆 AUC 与 Cmax 天然就是极其灵敏的肺部区域沉积（C/P 比）探测器！"
+        "title": "实验 2 · 沉积比例固定时吸收读数会变化吗？",
+        "instructionZh": "把肺液溶出速率 k_diss 调至每小时 0.15，记录肺部生物利用度和 C/P。仅把该速率调至每小时 2.00，复查同两项。计算利用度变化的百分点数。",
+        "takeawayZh": "说明哪一项是区域比例，哪一项是输入总量中的吸收比例。",
+        "task": {
+          "id": "C68-E2",
+          "simulatorType": "pulmonary_oip_pbbm",
+          "startZh": "载入本案参数，保持粒径与流速不变，确认已启用阻断。",
+          "stepsZh": [
+            "把肺液溶出速率 k_diss 调至每小时 0.15，记录肺部生物利用度和 C/P。",
+            "仅把该速率调至每小时 2.00，复查同两项。计算利用度变化的百分点数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "慢溶出情景利用度",
+              "value": 22.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "快溶出情景利用度",
+              "value": 34.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "利用度变化",
+              "value": 12.5,
+              "tolerance": 0.05,
+              "unit": "个百分点"
+            }
+          ],
+          "rubricZh": [
+            "C/P 保持 1.49，但模拟利用度变化，提示模型分开计算沉积和沉积后过程。",
+            "相同沉积比并不保证相同的吸收结果。这里只比较模型敏感性。"
+          ]
+        }
       }
     ],
     "formulas": [

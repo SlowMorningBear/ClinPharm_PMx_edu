@@ -150,14 +150,80 @@
     "simulatorTitleZh": "肝肠动态 CYP3A4 酶周转 PBPK 引擎：TDI 自抑制 vs PXR 自诱导动态净效应与停药洗脱诊断",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：点击「预设 3（TDI + 诱导混合净效应）」复现 AVX-780 的「先强抑制后拉锯」时间依赖蓄积曲线",
-        "instructionZh": "先点击顶部按钮「预设 3：TDI + 诱导混合净效应（先抑后诱博弈）」，再将「游离抑制/诱导浓度 I_u」调至 1.2 µM、「TDI 最大灭活速率 k_inact」调至 0.65 /h、「TDI 半数灭活常数 K_I」调至 1.5 µM、「最大转录诱导倍数 E_max,ind」调至 5×、「诱导半数浓度 EC50,ind」调至 2.0 µM、「底物肝 CYP3A4 占比 fm」保持 0.85。观察 Day 1–14 肝/肠活性 CYP3A4 暴跌与底物 AUCR（对应自身清除下降后的 R_ss 蓄积）飙升至 >3× 的动态全过程！",
-        "takeawayZh": "即便分子同时具备 5 倍 PXR 转录诱导，当 TDI 灭活速率远快于新酶合成速度时，肝肠净活性 CYP3A4 仍被深度压制，从而在 FIH MAD 中直接表现为高达 3×–4× 的自抑制异常蓄积（R_ss >> 1）！"
+        "title": "实验 1 · 底物暴露变化能代表自身蓄积吗？",
+        "instructionZh": "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。仅把最大转录诱导倍数调至 6×，重读 Day 14 和 D17。保持其他参数，避免多项预设同时改变。",
+        "takeawayZh": "混合机制的净效应可被比较，具体机制贡献仍不可由两个时点唯一识别。",
+        "task": {
+          "id": "C78-E1",
+          "simulatorType": "pbpk_tdi_autoinduction",
+          "startZh": "载入本案参数，确认本案 Fg,0 为 0.60，最大转录诱导倍数为 0。",
+          "stepsZh": [
+            "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。",
+            "仅把最大转录诱导倍数调至 6×，重读 Day 14 和 D17。保持其他参数，避免多项预设同时改变。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 Day 14 AUCR",
+              "value": 9.13,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "混合情景 Day 14 AUCR",
+              "value": 6.03,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "混合情景 D17 AUCR",
+              "value": 1.28,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "与起点相比，混合情景两个时点均降低，但仍大于基线比 1。",
+            "卡片报告的是底物比值，没有给出本品首剂与多次暴露，不能据此求自身蓄积比。"
+          ]
+        }
       },
       {
-        "title": "实验 2：观察停药 Day 14 后的「72 小时残余抑制拖尾」并对比「预设 2（纯自诱导 R_ss < 0.3）」",
-        "instructionZh": "在上述参数下查看下方卡片「停药 72h 后残余 AUCR (D17)」与「停药后酶活恢复至 80% 耗时（通常需 4–5 天）」，体会为何单剂半衰期虽仅 7h，但停药 3 天后肝 CYP3A4 活性仍远未复原；接着点击顶部「预设 2：纯强诱导（Rifampin 型）」，对比当自诱导占绝对主导时，Day 14 AUCR（R_ss）会骤降至 <0.25×（与本案 R_ss = 3.25× 截然相反！）。",
-        "takeawayZh": "时间线性指数 R_ss = AUC_tau,ss / AUC_0-inf,SD 是 FIH MAD 现场的一秒分水岭：R_ss >> 1 指向 TDI 自抑制或清除饱和（需防暴露爆炸与停药 3–5 天酶洗脱拖尾），R_ss << 1 指向 CYP 自诱导（需防第 2 周药效掉底失效）。"
+        "title": "实验 2 · 第 17 天的残余变化朝哪个方向？",
+        "instructionZh": "点击「预设 2」切换至纯诱导演示，核对最大灭活速率为 0。记录 Day 14 和 D17 的 AUCR。以 1 为参照，判断两个情景在 D17 的偏离方向是否相同。",
+        "takeawayZh": "报告偏离基线的方向比单独报告距离更有信息。",
+        "task": {
+          "id": "C78-E2",
+          "simulatorType": "pbpk_tdi_autoinduction",
+          "startZh": "载入本案参数，保留本案起点，先读取 D17 残余倍数。",
+          "stepsZh": [
+            "点击「预设 2」切换至纯诱导演示，核对最大灭活速率为 0。",
+            "记录 Day 14 和 D17 的 AUCR。以 1 为参照，判断两个情景在 D17 的偏离方向是否相同。"
+          ],
+          "checks": [
+            {
+              "labelZh": "本案 D17 AUCR",
+              "value": 1.32,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "预设 2 Day 14 AUCR",
+              "value": 0.06,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "预设 2 D17 AUCR",
+              "value": 0.39,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "纯诱导情景的比值从低于 1 向 1 回升，本案起点下的残余倍数仍高于 1。",
+            "预设改变多个输入，差异不能全归给一个参数。残余效应也未必表现为暴露升高。"
+          ]
+        }
       }
     ],
     "formulas": [

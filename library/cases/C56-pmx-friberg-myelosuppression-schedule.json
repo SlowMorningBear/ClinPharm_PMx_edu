@@ -143,14 +143,86 @@
     "simulatorTitleZh": "Friberg 5 室半机理骨髓抑制 PK/PD 与给药间隔优化模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：亲眼见证 Q14D 如何在第 2 周期引爆骨髓累积崩塌",
-        "instructionZh": "设剂量 180 mg、MTT=110 h、γ=0.18、Slope=0.26，先选 Q14D 观察 Cycle 2 谷值 ANC 与 Grade 4 风险，再一键切换至 Q21D 与 Q28D。",
-        "takeawayZh": "仅把间隔从 Q14D 拉长到 Q21D（单次剂量 180 mg 纹丝不动！），ANC 谷值立刻大幅抬升、Grade 4 风险骤降一半以上——这就是时间动力学错峰恢复的魔力！"
+        "title": "实验 1 · 双周期谷值出现在第几个周期？",
+        "instructionZh": "选 Q14D，读取全窗口最低 ANC 和达谷日，判断达谷日在第 14 天之前还是之后。改选 Q21D，重读两项，并与第 21 天比较。仅讨论时间索引和模拟值。",
+        "takeawayZh": "先用情景各自的周期分界定位，再比较两个相对时点。",
+        "task": {
+          "id": "C56-E1",
+          "simulatorType": "friberg_myelosuppression",
+          "startZh": "载入本案参数，保留起点 MTT 120 h 和反馈指数 0.16。",
+          "stepsZh": [
+            "选 Q14D，读取全窗口最低 ANC 和达谷日，判断达谷日在第 14 天之前还是之后。",
+            "改选 Q21D，重读两项，并与第 21 天比较。仅讨论时间索引和模拟值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "Q14D 最低 ANC",
+              "value": 0.95,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "Q14D 达谷日",
+              "value": 23.7,
+              "tolerance": 0.05,
+              "unit": "天"
+            },
+            {
+              "labelZh": "Q21D 最低 ANC",
+              "value": 1.06,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "Q21D 达谷日",
+              "value": 11.2,
+              "tolerance": 0.05,
+              "unit": "天"
+            }
+          ],
+          "rubricZh": [
+            "第一种情景的最低点在第二个周期，后一种在第一个周期。",
+            "全窗口最低值没有给出每个周期的发生率。单次轨迹不能证明临床安全性。"
+          ]
+        }
       },
       {
-        "title": "实验 2：检验 MTT 成熟延迟与低反馈 γ 对脆性患者的影响",
-        "instructionZh": "将 MTT 从 100 h 拉长至 135 h 并降低 γ 至 0.13（模拟多线化疗后骨髓储备受损患者），观察达谷时间后移与恢复变慢。",
-        "takeawayZh": "既往多线化疗患者的 MTT 延长且反馈 γ 减弱，PMx 可据此在 USPI Section 2 制定精准的延迟给药与减量护栏。"
+        "title": "实验 2 · 反馈参数会改变谷值与风险的对应关系吗？",
+        "instructionZh": "将 MTT 调到 140 h，记录最低 ANC 和 Grade 4 模拟风险。保持 MTT 不变，把 γ 改为 0.10，再读两项。检查最低值是否低于 0.5。",
+        "takeawayZh": "区分单条轨迹与按假设生成的概率指标。",
+        "task": {
+          "id": "C56-E2",
+          "simulatorType": "friberg_myelosuppression",
+          "startZh": "载入本案参数，保留 Q14D，确认反馈指数为 0.16。",
+          "stepsZh": [
+            "将 MTT 调到 140 h，记录最低 ANC 和 Grade 4 模拟风险。",
+            "保持 MTT 不变，把 γ 改为 0.10，再读两项。检查最低值是否低于 0.5。"
+          ],
+          "checks": [
+            {
+              "labelZh": "第一步最低 ANC",
+              "value": 0.97,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "第二步最低 ANC",
+              "value": 0.63,
+              "tolerance": 0.005,
+              "unit": "×10⁹/L"
+            },
+            {
+              "labelZh": "第二步模拟风险",
+              "value": 29.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "反馈改变后风险从 6% 升高，而模拟轨迹的谷值仍大于 0.5。",
+            "典型轨迹和模型给出的风险分数不是同一统计量，不能由一项为另一项作临床背书。"
+          ]
+        }
       }
     ],
     "formulas": [

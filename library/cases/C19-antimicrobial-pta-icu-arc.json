@@ -135,14 +135,80 @@
     "simulatorTitleZh": "重症 ICU 抗菌药蒙特卡洛 PTA（%fT>MIC）与肾功能亢进（ARC）模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：复现 Phase 2b ICU ARC 崩盘，再用 3h 延长输注逆转胜局",
-        "instructionZh": "将「肌酐清除率 CLcr」拉到 150 mL/min（典型 ICU ARC），「目标病原菌 MIC」设为 8 mg/L，「药效目标 %fT>MIC」设为 50%–60%。先将「输注时长」调至 0.5 hr，观察 PTA 惨跌；再把「输注时长」拖到 3.0 hr，观察典型 %fT>MIC 与目标 MIC PTA 如何跃升突破 90% 绿线！",
-        "takeawayZh": "总剂量一毫克未加，仅靠把 0.5h 尖峰压平成 3h 输注平台，就能大幅拓宽游离药浓停留在 MIC 之上的时间窗，同时削减高 Cmax 神经毒性。"
+        "title": "实验 1 · 单条曲线与群体百分比用同一分母吗？",
+        "instructionZh": "读出典型情景下的时间占比与群体 PTA。指出一项数时间点，另一项数达标的模拟个体。此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。",
+        "takeawayZh": "先辨认百分比是针对时间还是针对群体，再解释差异。此题不比较治疗方案。",
+        "task": {
+          "id": "C19-E1",
+          "simulatorType": "antimicrobial_pta",
+          "startZh": "载入本案参数，保持所有虚构输入不变，先识别两张百分比卡。",
+          "stepsZh": [
+            "读出典型情景下的时间占比与群体 PTA。指出一项数时间点，另一项数达标的模拟个体。",
+            "此演示取 99 个等权分位点。用 PTA 乘 99 并取最近整数，估计达标的分位点数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "典型情景的时间占比",
+              "value": 45,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "群体 PTA",
+              "value": 16.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "达标的分位点数",
+              "value": 16,
+              "tolerance": 0,
+              "unit": "个"
+            }
+          ],
+          "rubricZh": [
+            "说明 45% 与 16.2% 的分母不同，不能直接相减解释疗效。",
+            "分位点为模型构造，16 个分位点不能当作真实研究中的 16 例。"
+          ]
+        }
       },
       {
-        "title": "实验 2：挑战更严苛的 75% fT>MIC 杀菌靶值与高 MIC 折点",
-        "instructionZh": "保持 CLcr = 160 mL/min（重度 ARC）与 3.0 hr 输注，将「药效目标 %fT>MIC」拉升至 70%–80%，观察 MIC = 8 mg/L 下 PTA 是否再度失守；对比提高剂量/缩短间隔（模拟 Q6H 更高日暴露）如何重新拉回 PTA ≥ 90%。",
-        "takeawayZh": "对于高危 VABP 1-log10 杀菌高靶值（如 cefiderocol 75% fT>MIC），单靠 3h 延长输注在极端 ARC 下仍不够，必须叠加 Q6H 缩短给药间隔！"
+        "title": "实验 2 · 检验不可选的 75% 判据",
+        "instructionZh": "确认滑块每格为 10 个百分点，先调到 70%，记录 PTA 和典型情景时间占比。再调到 80%，记录同两项。在达标集合随判据收紧只会缩小的假定下，给出 75% 时 PTA 的上下界。",
+        "takeawayZh": "当控件不支持指定值时，可以用单调性报告可核对的界限。",
+        "task": {
+          "id": "C19-E2",
+          "simulatorType": "antimicrobial_pta",
+          "startZh": "载入本案参数，保留全部过程参数，只改「药效目标」这一统计判据。",
+          "stepsZh": [
+            "确认滑块每格为 10 个百分点，先调到 70%，记录 PTA 和典型情景时间占比。",
+            "再调到 80%，记录同两项。在达标集合随判据收紧只会缩小的假定下，给出 75% 时 PTA 的上下界。"
+          ],
+          "checks": [
+            {
+              "labelZh": "75% 判据下 PTA 的下界",
+              "value": 2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "75% 判据下 PTA 的上界",
+              "value": 6.1,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "未变的时间占比",
+              "value": 45,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "80% 判据提供下界，70% 提供上界。提高判据不改变原始曲线。",
+            "达标率是阶梯函数，不能把两端均值当作 75% 时的精确结果。"
+          ]
+        }
       }
     ],
     "formulas": [

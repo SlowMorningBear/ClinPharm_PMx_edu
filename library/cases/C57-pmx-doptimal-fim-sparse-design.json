@@ -143,14 +143,86 @@
     "simulatorTitleZh": "D-Optimal 3×3 Fisher 信息矩阵（FIM / PopED）稀疏采血精度优化器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比 Naive 3 点 vs D-Optimal 4 点的参数 RSE 天壤之别",
-        "instructionZh": "设 N=24、残差 CV=18%，先后点击「Naive 3 点 (2, 4, 6 h)」与「D-Optimal 4 点 (0.5, 2.5, 8, 24 h)」，对比柱状图中 CL、V、Ka 的 RSE%。",
-        "takeawayZh": "Naive 3 点仅因漏掉 0.5h 与 24h，导致 Ka RSE 暴涨且 D-效率崩塌；仅仅多加 1 针并把时间摆到 D-Optimal 支点，全参数 RSE 瞬间压至 <10%！"
+        "title": "实验 1 · 多一个点，哪些参数获益？",
+        "instructionZh": "在 Naive 3 点下找出 RSE 最大的参数，记录其 RSE 和 D-效率。切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。",
+        "takeawayZh": "D-效率相对于密集参照计算，不能替代各参数精度的逐项检查。",
+        "task": {
+          "id": "C57-E1",
+          "simulatorType": "doptimal_fim_design",
+          "startZh": "载入本案参数，保留 N 为 24、残差 CV 为 18%。",
+          "stepsZh": [
+            "在 Naive 3 点下找出 RSE 最大的参数，记录其 RSE 和 D-效率。",
+            "切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。"
+          ],
+          "checks": [
+            {
+              "labelZh": "三点 Ka RSE",
+              "value": 41.2,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "三点 D-效率",
+              "value": 3.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "四点 Ka RSE",
+              "value": 6.9,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "四点 D-效率",
+              "value": 46.3,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "两种设计中 Ka 的 RSE 都最大，四点设计的三项 RSE 均低于 20%。",
+            "点数和位置同时变化，无法把全部改善归于多加一个点。"
+          ]
+        }
       },
       {
-        "title": "实验 2：验证“靠堆样本量”能否拯救糟糕的采血设计",
-        "instructionZh": "选中 Naive 3 点后将 N 从 24 一路拉满到 60，观察其 Ka RSE 是否仍逊于 N=16 的 D-Optimal 4 点设计。",
-        "takeawayZh": "最优时间点设计的信息增益远超盲目堆人数——这就是为什么顶级 PMx 科学家在方案写第一行之前就能替公司省下数百万元和一年入组时间！"
+        "title": "实验 2 · 样本量能弥补时间覆盖不足吗？",
+        "instructionZh": "记录 N 为 24 时的 Ka RSE，按 RSE 与 1/√N 成比例估算 N 为 60 时的读数。把 N 调到上限 60，记录 Ka、CL 的 RSE 和 D-效率，再对照 20% 的练习标准。",
+        "takeawayZh": "复制相同观测结构可增加信息量，但不会自动补齐时间覆盖。",
+        "task": {
+          "id": "C57-E2",
+          "simulatorType": "doptimal_fim_design",
+          "startZh": "载入本案参数，选 Naive 3 点，保持 CV 18%。",
+          "stepsZh": [
+            "记录 N 为 24 时的 Ka RSE，按 RSE 与 1/√N 成比例估算 N 为 60 时的读数。",
+            "把 N 调到上限 60，记录 Ka、CL 的 RSE 和 D-效率，再对照 20% 的练习标准。"
+          ],
+          "checks": [
+            {
+              "labelZh": "N 为 60 的 Ka RSE",
+              "value": 26,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "N 为 60 的 CL RSE",
+              "value": 17.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "N 为 60 的 D-效率",
+              "value": 3.5,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "指出 CL 已低于 20%，Ka 仍然高于 20%，用舍入后的起点推算可能差约 0.1 个百分点。",
+            "在相同人数下比较设计时 D-效率不变，不能推出单个参数精度不变。"
+          ]
+        }
       }
     ],
     "formulas": [

@@ -135,14 +135,80 @@
     "simulatorTitleZh": "OCT2/MATE1 肌酐分泌阻断（假性 eGFR 下降）vs 真实肾功能受损暴露模拟对比",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比低肾排泄药物（fe < 5%）在“假性 eGFR 降至 60”与“真实中度肾损”下的真实暴露变化",
-        "instructionZh": "在模拟器中设定药物经肾脏原形排泄比例极低（fe ≈ 0.03，主要经肝 CYP3A4 清除），观察即便 eGFR 从 90 降至 60 甚至 45 mL/min，系统暴露（AUC）变化微乎其微——与仅凭血肌酐误减剂量的危害形成鲜明对照！",
-        "takeawayZh": "对于主要经肝脏清除的小分子抗肿瘤药，不仅血肌酐升高本身是 OCT2/MATE1 假象，即便存在轻中度真实肾损也无需减量；盲目按 SCr 降剂量纯属双重失误！"
+        "title": "实验 1 · 区分检测指标变化与真实清除变化",
+        "instructionZh": "把真实清除不变的假想情景与 Normal 行对应，记录 Total Ratio。再读 Mild RI、Moderate RI 的同一列，指出哪种情景实际修改了清除参数。",
+        "takeawayZh": "生物标志物的表观变化与药物清除改变需要分别验证。",
+        "task": {
+          "id": "C33-E1",
+          "simulatorType": "organ_impairment_label",
+          "startZh": "载入本案参数，将 fe 调到可选下限 0.05。题中的更低占比无法直接设置。",
+          "stepsZh": [
+            "把真实清除不变的假想情景与 Normal 行对应，记录 Total Ratio。",
+            "再读 Mild RI、Moderate RI 的同一列，指出哪种情景实际修改了清除参数。"
+          ],
+          "checks": [
+            {
+              "labelZh": "清除不变的参照比",
+              "value": 1,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "轻度 RI 总暴露比",
+              "value": 1.01,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "中度 RI 总暴露比",
+              "value": 1.08,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "解释即使肾排占比较低，题设的中度损害仍可改变总暴露比。",
+            "模型没有肌酐分泌或检测误差变量，仅凭 eGFR 读数改变不能选定真实清除行。"
+          ]
+        }
       },
       {
-        "title": "实验 2：模拟高肾排泄合并用药（如二甲双胍 fe ≈ 1.0 且高度依赖 OCT2/MATE1 分泌）的真实 DDI 暴露风险",
-        "instructionZh": "将模拟器切至高肾排泄药物特征（fe ≈ 0.90–1.0），观察当肾小管主动分泌清除被抑制 50%–60% 时，受害药物系统 AUC 的真实大幅爬升。",
-        "takeawayZh": "肌酐升高虽为“假性肾毒”，但它却是体内强效 OCT2/MATE1 抑制的“真实活体警报”——提示必须高度防范二甲双胍（乳酸性酸中毒）与多非利特（心律失常）的真实 DDI！"
+        "title": "实验 2 · 高肾排占比是否足以证明分泌抑制？",
+        "instructionZh": "记录 Moderate RI 的游离暴露比。再把 fe 调到滑块上限 0.90。在同一行分别记录总暴露比和游离暴露比。判断两列是否都越过 2.2×。",
+        "takeawayZh": "这里检验的是清除路径权重，不能将肾损场景直接用于判定合用风险。",
+        "task": {
+          "id": "C33-E2",
+          "simulatorType": "organ_impairment_label",
+          "startZh": "载入本案参数，保留 2.2× 上限，先将 fe 调到 0.05。",
+          "stepsZh": [
+            "记录 Moderate RI 的游离暴露比。再把 fe 调到滑块上限 0.90。",
+            "在同一行分别记录总暴露比和游离暴露比。判断两列是否都越过 2.2×。"
+          ],
+          "checks": [
+            {
+              "labelZh": "低 fe 游离暴露比",
+              "value": 1.24,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "高 fe 总暴露比",
+              "value": 2,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "高 fe 游离暴露比",
+              "value": 2.3,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "仅高 fe 的游离暴露比超限。即使总暴露比未超线也要核对游离量。",
+            "最高刻度为 0.90，模型也未分解滤过与分泌，不能估计特定转运体的相互作用。"
+          ]
+        }
       }
     ],
     "formulas": [

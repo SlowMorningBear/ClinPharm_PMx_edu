@@ -143,14 +143,68 @@
     "simulatorTitleZh": "CD3 双抗 MABEL vs NOAEL 计算器 & Step-Up Dosing IL-6 削峰模拟器",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：直击 NOAEL 与 MABEL 的 200 倍鸿沟",
-        "instructionZh": "保持默认参数（MABEL EC10 = 0.02 nM，MW = 150 kDa，V1 = 3.0 L，食蟹猴 NOAEL = 1.0 mg/kg），对比右侧输出的 MABEL 剂量（9 µg）与 NOAEL MRSD（1,935 µg），并观察三聚体曲线的钟形钩状效应（Bell-shaped Hook Effect）。",
-        "takeawayZh": "NOAEL 换算值比 MABEL 高出 215 倍！且因为三聚体在几何均值 √(Kd_tumor × Kd_CD3) 处达峰，过高浓度反而会因各自单臂饱和抑制突触形成。"
+        "title": "实验 1 · 核查摘要中的倍数说法",
+        "instructionZh": "找到以 µg 为共同单位的前两张卡，用第二张数值除以第一张，核对差距卡。把两项都换成 mg 后再相除。假设一份待核摘要写成 200 倍，计算实际倍数与 200 的差。",
+        "takeawayZh": "这里只复核虚构卡片的一致性，不能据此选择真实起始剂量。",
+        "task": {
+          "id": "C01-E1",
+          "simulatorType": "tce_mabel_sud",
+          "startZh": "载入本案参数，打开 Part A，保留全部参数，只做单位与比值核查。",
+          "stepsZh": [
+            "找到以 µg 为共同单位的前两张卡，用第二张数值除以第一张，核对差距卡。",
+            "把两项都换成 mg 后再相除。假设一份待核摘要写成 200 倍，计算实际倍数与 200 的差。"
+          ],
+          "checks": [
+            {
+              "labelZh": "同单位下的差距",
+              "value": 430.1,
+              "tolerance": 0.05,
+              "unit": "×"
+            },
+            {
+              "labelZh": "实算倍数减去 200",
+              "value": 230.1,
+              "tolerance": 0.05,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "解释共同换算因子相消。只转换分子会制造千倍误差。",
+            "起点并非约 200 倍，两个换算结果的距离也不代表实际风险倍率。"
+          ]
+        }
       },
       {
-        "title": "实验 2：用 Step-Up Dosing 将 IL-6 峰值削平 >60%",
-        "instructionZh": "切换到 Step-Up 模拟面板：对比直接首剂给予 10 mg vs Day 1 给予 1 mg 脱敏剂量 → Day 4 给予 5 mg → Day 8 达到 10 mg 目标剂量，观察 IL-6 峰值变化与第 21 天目标药浓是否受损。",
-        "takeawayZh": "低剂量 priming 耗竭/脱敏了初始 T 细胞爆发性细胞因子释放池，使后续进入 10 mg 全剂量时 IL-6 峰值大幅下降，同时稳态有效暴露完全保留！"
+        "title": "实验 2 · 核对峰值降幅的分母",
+        "instructionZh": "从两张 IL-6 峰值卡读取数值，用第一项减第二项。将差额除以第一项转成百分数，核对是否达到本题设定的 60% 比较线。",
+        "takeawayZh": "模型指标只能描述这两条演示曲线，不能用于判定人群安全性。",
+        "task": {
+          "id": "C01-E2",
+          "simulatorType": "tce_mabel_sud",
+          "startZh": "载入本案参数，切换到 Part B，保留本页初始曲线，勿改任何输入。",
+          "stepsZh": [
+            "从两张 IL-6 峰值卡读取数值，用第一项减第二项。",
+            "将差额除以第一项转成百分数，核对是否达到本题设定的 60% 比较线。"
+          ],
+          "checks": [
+            {
+              "labelZh": "两个模拟峰值之差",
+              "value": 193.6,
+              "tolerance": 0.1,
+              "unit": "pg/mL"
+            },
+            {
+              "labelZh": "相对第一个峰值的降幅",
+              "value": 41.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            }
+          ],
+          "rubricZh": [
+            "说明以第一张卡为分母时，模拟降幅不足 60%。",
+            "两个峰值未必位于相同时间，降幅不等于不良事件发生率的降幅。"
+          ]
+        }
       }
     ],
     "formulas": [
