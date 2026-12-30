@@ -74,35 +74,60 @@ export interface FoodRbaInput {
   efficacyFloorRatio: number; // Min effective AUC ratio (e.g., 1.8)
 }
 
+export type FoodWindowStatus = 'BELOW' | 'WITHIN' | 'ABOVE' | 'INVALID';
+
 export interface FoodRbaResult {
-  recommendedLabelStrategy: 'TAKE_FASTED' | 'TAKE_WITH_MEAL' | 'NO_FOOD_RESTRICTION' | 'REFORMULATE_OR_DOSE_ADJUST';
+  // Legacy IDs describe the simulated tablet scenarios only, not clinical label recommendations.
+  recommendedLabelStrategy:
+    | 'TAKE_FASTED'
+    | 'TAKE_WITH_MEAL'
+    | 'NO_FOOD_RESTRICTION'
+    | 'REFORMULATE_OR_DOSE_ADJUST'
+    | 'MEAL_DEPENDENT'
+    | 'INVALID_WINDOW';
   scenarios: Array<{
     scenario: string;
     aucRatio: number;
+    status: FoodWindowStatus;
     withinWindow: boolean;
   }>;
 }
 
 export function evaluateFoodAndFormulationBridge(input: FoodRbaInput): FoodRbaResult {
-  const fastedFfp = 1.0;
-  const fastedTab = input.tabletFrelVsFfp;
-  const lowFatTab = input.tabletFrelVsFfp * input.lowFatFoodFactor;
-  const highFatTab = input.tabletFrelVsFfp * input.highFatFoodFactor;
+  const { efficacyFloorRatio: floor, safetyCeilingRatio: ceiling, tabletFrelVsFfp: fasted } = input;
+  const validWindow = Number.isFinite(floor) && Number.isFinite(ceiling) && floor >= 0 && ceiling >= floor;
+
+  function classify(aucRatio: number): FoodWindowStatus {
+    if (!validWindow || !Number.isFinite(aucRatio) || aucRatio < 0) return 'INVALID';
+    // Accept equality to within floating-point multiplication error, not display precision.
+    if (floor - aucRatio > Number.EPSILON * floor) return 'BELOW';
+    if (aucRatio - ceiling > Number.EPSILON * aucRatio) return 'ABOVE';
+    return 'WITHIN';
+  }
+
+  const assess = (scenario: string, aucRatio: number) => {
+    const status = classify(aucRatio);
+    return { scenario, aucRatio, status, withinWindow: status === 'WITHIN' };
+  };
 
   const scenarios = [
-    { scenario: 'FFP Capsule (Fasted Ref)', aucRatio: Number(fastedFfp.toFixed(2)), withinWindow: fastedFfp >= input.efficacyFloorRatio && fastedFfp <= input.safetyCeilingRatio },
-    { scenario: 'Commercial Tablet (Fasted)', aucRatio: Number(fastedTab.toFixed(2)), withinWindow: fastedTab >= input.efficacyFloorRatio && fastedTab <= input.safetyCeilingRatio },
-    { scenario: 'Commercial Tablet (Low-Fat Meal)', aucRatio: Number(lowFatTab.toFixed(2)), withinWindow: lowFatTab >= input.efficacyFloorRatio && lowFatTab <= input.safetyCeilingRatio },
-    { scenario: 'Commercial Tablet (High-Fat Meal)', aucRatio: Number(highFatTab.toFixed(2)), withinWindow: highFatTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio },
+    assess('FFP Capsule (Fasted Ref)', 1),
+    assess('Commercial Tablet (Fasted)', fasted),
+    assess('Commercial Tablet (Low-Fat Meal)', fasted * input.lowFatFoodFactor),
+    assess('Commercial Tablet (High-Fat Meal)', fasted * input.highFatFoodFactor),
   ];
 
-  let strategy: FoodRbaResult['recommendedLabelStrategy'] = 'REFORMULATE_OR_DOSE_ADJUST';
-  if (fastedTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio && highFatTab / fastedTab <= 1.25) {
-    strategy = 'NO_FOOD_RESTRICTION';
-  } else if (lowFatTab >= input.efficacyFloorRatio && highFatTab <= input.safetyCeilingRatio && lowFatTab / Math.max(fastedTab, 0.1) > 1.5) {
-    strategy = 'TAKE_WITH_MEAL';
-  } else if (fastedTab >= input.efficacyFloorRatio && fastedTab <= input.safetyCeilingRatio && highFatTab > input.safetyCeilingRatio) {
-    strategy = 'TAKE_FASTED';
+  // The capsule only sets the reference scale. Neither meal is assumed to yield the highest AUC.
+  const [, tablet, lowFat, highFat] = scenarios;
+  let strategy: FoodRbaResult['recommendedLabelStrategy'];
+  if (scenarios.some((s) => s.status === 'INVALID')) {
+    strategy = 'INVALID_WINDOW';
+  } else if (lowFat.withinWindow !== highFat.withinWindow) {
+    strategy = 'MEAL_DEPENDENT';
+  } else if (lowFat.withinWindow && highFat.withinWindow) {
+    strategy = tablet.withinWindow ? 'NO_FOOD_RESTRICTION' : 'TAKE_WITH_MEAL';
+  } else {
+    strategy = tablet.withinWindow ? 'TAKE_FASTED' : 'REFORMULATE_OR_DOSE_ADJUST';
   }
 
   return {

@@ -352,16 +352,20 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
               <div className="text-[10px] text-[#5f6368]">t1/2={halfLife}h, Q{tau}H</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">触顶停药队列</div>
-              <div className="mt-1 font-mono text-lg font-semibold text-[#c5221f]">
-                {res.stoppingCohortIndex ? `Cohort ${res.stoppingCohortIndex}` : '未越界'}
+              <div className="text-[11px] text-[#5f6368]">首个超限队列</div>
+              <div className={`mt-1 font-mono text-lg font-semibold ${res.capStatus === 'ALL_WITHIN' ? 'text-[#137333]' : 'text-[#c5221f]'}`}>
+                {res.stoppingCohortIndex === null ? '未超限' : `Cohort ${res.stoppingCohortIndex}`}
               </div>
-              <div className="text-[10px] text-[#5f6368]">EMA 2017 暴露封顶</div>
+              <div className="text-[10px] text-[#5f6368]">AUC &gt; {cap} µg·h/mL</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">最大安全稳态队列剂量</div>
-              <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.maxSafeCohortDose_mg} mg</div>
-              <div className="text-[10px] text-[#5f6368]">≤ NOAEL AUC 上限</div>
+              <div className="text-[11px] text-[#5f6368]">未超限队列中的最高剂量</div>
+              {res.maxSafeCohortDose_mg === null ? (
+                <div className="mt-1 text-sm font-semibold text-[#c5221f]">无符合条件的队列</div>
+              ) : (
+                <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.maxSafeCohortDose_mg} mg</div>
+              )}
+              <div className="text-[10px] text-[#5f6368]">仅比较图中队列</div>
             </div>
           </div>
 
@@ -381,8 +385,9 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             </ResponsiveContainer>
           </div>
 
-          <div className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
-            {res.verdictZh}
+          <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
+            <p>{res.verdictZh}</p>
+            <p className="mt-1">教学模型以单次暴露指标乘以理论蓄积比，按未舍入值比较上限。结果仅用于情景对比，不能据此判断实际用药安全。</p>
           </div>
         </div>
       </div>

@@ -698,7 +698,8 @@ export interface FihSadMadInput {
 export interface FihSadMadResult {
   accumulationRatioRac: number;
   stoppingCohortIndex: number | null; // 1..6 if breached
-  maxSafeCohortDose_mg: number;
+  capStatus: 'NONE_WITHIN' | 'SOME_WITHIN' | 'ALL_WITHIN';
+  maxSafeCohortDose_mg: number | null; // Highest tested value within the model cap, if any
   cohorts: Array<{
     cohort: string;
     dose_mg: number;
@@ -720,20 +721,11 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
   const ke = Math.LN2 / Math.max(input.halfLife_hr, 1);
   const rAc = 1 / (1 - Math.exp(-ke * input.dosingInterval_hr));
 
-  let stoppingCohortIndex: number | null = null;
-  let maxSafeCohortDose_mg = input.startDose_mg;
-
   const cohorts = mults[input.escalationScheme].map((m, idx) => {
     const dose = Number((input.startDose_mg * m).toFixed(1));
     const sdAuc = 1.8 * Math.pow(dose, input.powerBeta);
     const madAucSs = sdAuc * rAc;
-    const breachesCap = madAucSs > input.noaelAucCap_ugHrMl;
-    if (breachesCap && stoppingCohortIndex === null) {
-      stoppingCohortIndex = idx + 1;
-    }
-    if (!breachesCap) {
-      maxSafeCohortDose_mg = dose;
-    }
+    const breachesCap = madAucSs - input.noaelAucCap_ugHrMl > Number.EPSILON * madAucSs;
     return {
       cohort: `C${idx + 1}`,
       dose_mg: dose,
@@ -744,21 +736,26 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
     };
   });
 
-  const verdictZh =
-    input.powerBeta > 1.25 && stoppingCohortIndex !== null
-      ? `🚨 超比例非线性暴露暴增警报（β = ${input.powerBeta.toFixed(2)}，BIA 10-2474 警示）：MAD 稳态蓄积（R_ac = ${rAc.toFixed(2)}×）在 Cohort ${stoppingCohortIndex} 即击穿 GLP NOAEL 暴露红线（${input.noaelAucCap_ugHrMl} µg·hr/mL），必须立即缩减爬坡步长并执行 PK 指导停药！`
-      : input.powerBeta < 0.80
-      ? `⚠️ 亚比例溶解度受限平台（β = ${input.powerBeta.toFixed(2)} < 0.80）：继续堆高剂量无法线性推升暴露，须尽早切换 SDD/LBF 使能制剂或评估餐后增溶效应。`
-      : stoppingCohortIndex !== null
-      ? `⚠️ 按 EMA 2017 暴露封顶原则，MAD 稳态暴露将于 Cohort ${stoppingCohortIndex} 触及 NOAEL 上限（安全封顶剂量 ${maxSafeCohortDose_mg} mg），须实时审阅前序 SAD PK 后再放行下一队列。`
-      : `✅ 全部 6 个计划队列稳态暴露（R_ac = ${rAc.toFixed(2)}×）均严守 GLP NOAEL 安全红线内，可顺畅推进 SAD→MAD 无缝衔接。`;
+  const firstBreach = cohorts.findIndex((c) => c.breachesCap);
+  const stoppingCohortIndex = firstBreach === -1 ? null : firstBreach + 1;
+  const qualifying = cohorts.filter((c) => !c.breachesCap);
+  const maxSafeCohortDose_mg = qualifying.at(-1)?.dose_mg ?? null;
+  const capStatus = qualifying.length === 0 ? 'NONE_WITHIN' : firstBreach === -1 ? 'ALL_WITHIN' : 'SOME_WITHIN';
+  const cap = `${input.noaelAucCap_ugHrMl} µg·h/mL`;
+  const summary = {
+    NONE_WITHIN: `全部 ${cohorts.length} 个模拟队列均超过设定上限 ${cap}，没有符合条件的队列。`,
+    SOME_WITHIN: `第 ${stoppingCohortIndex} 个模拟队列首次超过设定上限 ${cap}，共 ${qualifying.length} 个队列符合条件。`,
+    ALL_WITHIN: `全部 ${cohorts.length} 个模拟队列的暴露均未超过设定上限 ${cap}。`,
+  };
+  const trend = input.powerBeta > 1.25 ? '暴露呈超比例增长。' : input.powerBeta < 0.8 ? '暴露呈亚比例增长。' : '';
 
   return {
     accumulationRatioRac: Number(rAc.toFixed(2)),
     stoppingCohortIndex,
+    capStatus,
     maxSafeCohortDose_mg,
     cohorts,
-    verdictZh,
+    verdictZh: summary[capStatus] + trend,
   };
 }
 
