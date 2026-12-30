@@ -152,7 +152,7 @@ export default function AssignmentStudio({ id }: { id: AssignmentId }) {
         <p>NA 表示缺失。请勿填写个人信息。回答只在本页保留，切换题型不会丢失，离开本幕或刷新会清除。</p>
         <details>
           <summary className="cursor-pointer font-semibold text-[#0b57d0]">怎样提交给老师？</summary>
-          <p className="mt-2">可直接阅读数据或下载 CSV。填写四项回答并选择信心，点击“在本页提交并锁定”。下载作品 JSON，按老师指定的方式交回。网页不会自动上传，文件不含参考答案和自评分。</p>
+          <p className="mt-2">可直接阅读数据或下载 CSV。填写四项回答并选择信心，点击“在本页提交并锁定”。锁定后才能下载 JSON 文件，请按老师指定的方式交回。网页不会自动上传，文件不含参考答案和自评分。</p>
         </details>
         <p className="text-xs text-slate-600">参加延迟评价时，请等到约定日期再打开迁移题。</p>
       </div>
