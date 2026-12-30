@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Run python3 scripts/check_accessibility.py dist after building (npm ci, Python Playwright, Chromium).
+
+Checks Chromium's accessibility tree and keyboard focus. This cannot verify
+what a person hears or how they navigate with a particular screen reader.
+"""
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+sys.dont_write_bytecode = True
+from measure_routes import new_page, serve
+
+ROOT = Path(__file__).resolve().parents[1]
+# Most pages expose every parameter by default. These four have a second view.
+ALTERNATE = {
+    'tce_mabel_sud': 'Part B: Step-Up Dosing',
+    'ddi_cqtc_lab': 'Part A: ICH M12',  # C-QTc is initially selected.
+    'cns_aria_sc_bridge': 'SC Autoinjector',
+    'mcp_mod_dose_finding': '经典 Emax',
+}
+# Read visible labels and native values independently of the browser's AX tree.
+PAIRS = """() => [...document.querySelectorAll('input[type=range]')].map(r => {
+  const label = r.labels[0], text = label.cloneNode(true);
+  const number = label.parentElement.querySelector('input[type=number]');
+  const shown = text.querySelector('[aria-hidden=true]');
+  const display = shown.textContent.trim();
+  shown.remove();
+  const valid = r.id && label.htmlFor === r.id && document.getElementById(r.id) === r
+    && r.dataset.parameter === number.dataset.parameter && r.validity.valid && number.validity.valid
+    && r.valueAsNumber === number.valueAsNumber && r.valueAsNumber === Number(r.getAttribute('value'));
+  return [r.dataset.parameter, text.textContent.trim(), display, r.value, !!valid];
+})"""
+
+
+def controls(page, cdp, route, fields):
+    pairs = page.evaluate(PAIRS)
+    tree = cdp.send('Accessibility.getFullAXTree')['nodes']
+    nodes = [n for n in tree if n['role']['value'] in ('slider', 'spinbutton') and not n['ignored']]
+    by_name = {n['name']['value'].strip(): n for n in nodes}
+    assert len(nodes) == len(by_name) == 2 * len(pairs) and '' not in by_name, (route, list(by_name))
+    seen = set()
+    for key, label, display, value, valid in pairs:
+        assert valid and label and key not in seen and key in fields, (route, key, label)
+        seen.add(key)
+        unit = fields[key]['unit'].strip()
+        expected = f'{value} {unit}'.strip()
+        assert display == expected, (route, key, display, expected)
+        for role, name in [('slider', label), ('spinbutton', f'{label} 精确输入 {unit}'.strip())]:
+            node = by_name.get(name)
+            assert node and node['role']['value'] == role, (route, key, role, name)
+            props = {p['name']: p['value'].get('value') for p in node['properties']}
+            # CDP can return float32 numbers and a numeric-only valuetext.
+            actual = node['value']['value']
+            assert math.isclose(actual, float(value), rel_tol=1e-7), (route, name, actual, value)
+            if unit and role == 'slider':
+                description = node.get('description', {}).get('value', '')
+                assert (f'({unit})' in name or description == '单位 ' + unit
+                        or props.get('valuetext') == expected), (route, name, unit, description)
+    return seen
+
+
+def keyboard(page, group):
+    tabs = page.get_by_role('tablist', name=group).get_by_role('tab')
+    assert tabs.count() == 2, group
+    tabs.first.focus()
+    for key, index in [('Home', 0), ('ArrowLeft', 1), ('ArrowRight', 0), ('End', 1)]:
+        page.keyboard.press(key)
+        assert tabs.evaluate_all("""(ts, i) => ts.every((t, j) => {
+          const p = document.getElementById(t.getAttribute('aria-controls'));
+          return (document.activeElement === t) === (i === j) && t.tabIndex === (i === j ? 0 : -1)
+            && t.getAttribute('aria-selected') === String(i === j) && p?.getAttribute('role') === 'tabpanel'
+            && t.id === p.getAttribute('aria-labelledby') && p.hidden === (i !== j);
+        })""", index), (group, key)
+    page.keyboard.press('Tab')
+    assert tabs.last.evaluate("t => document.activeElement.id === t.getAttribute('aria-controls')"), group
+    page.keyboard.press('Shift+Tab')
+    assert tabs.last.evaluate('t => document.activeElement === t'), group
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('dist', type=Path, nargs='?', default=Path('dist'))
+    args = cli.parse_args()
+    if not __debug__:
+        cli.error('Run without -O to enable assertions')
+    source = (ROOT / 'web/src/pages/SandboxLabView.tsx').read_text(encoding='utf-8')
+    cards = re.findall(r"type: '(\w+)', caseId: 'C\d+', category: '\w+', titleZh: '([^']+)'", source)
+    domains = json.loads(subprocess.check_output([
+        'node', '--import', 'tsx', '--input-type=module', '-e',
+        "import {sliderDomains} from './library/schema/sliderDomains.ts'; console.log(JSON.stringify(sliderDomains))",
+    ], cwd=ROOT))
+    assert len(cards) == len(domains) == 40 and dict(cards).keys() == domains.keys(), 'Sandbox card/domain mismatch'
+    with serve(args.dist) as url, sync_playwright() as pw:
+        binary = os.getenv('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
+        browser = pw.chromium.launch(executable_path=binary)
+        page = new_page(browser, throttle=False)
+        page.set_viewport_size({'width': 390, 'height': 844})
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('requestfailed', lambda r: errors.append(r.url))
+        cdp = page.context.new_cdp_session(page)
+        cdp.send('Accessibility.enable')
+        sandbox = url + '#/sandbox/'
+        page.goto(sandbox + 'pmx_clinic')
+        page.get_by_text('QC-01', exact=True).first.wait_for()
+        keyboard(page, 'Sandbox Mode')
+        keyboard(page, 'PMx Clinic Modes')
+        page.get_by_text('LST-01', exact=True).first.wait_for()
+        defaults = total = 0
+        for route, title in cards:
+            page.goto(sandbox + route, wait_until='domcontentloaded')
+            page.get_by_role('heading', level=2, name=title, exact=True).wait_for()
+            page.wait_for_function("() => !document.body.textContent.includes('正在按需加载定量模拟引擎')")
+            fields = domains[route]
+            seen = controls(page, cdp, route, fields)
+            assert bool(seen) == bool(fields), (route, seen)
+            defaults += len(seen)
+            if route == 'tce_mabel_sud':
+                first = page.get_by_role('slider').first
+                value = first.input_value()
+                first.press('ArrowRight')
+                assert first.input_value() != value and controls(page, cdp, route, fields) == seen
+            if route in ALTERNATE:
+                page.get_by_role('button', name=ALTERNATE[route]).click()
+                seen.update(controls(page, cdp, route, fields))
+            assert seen == fields.keys(), (route, 'missing controls', fields.keys() - seen)
+            total += len(seen)
+        assert defaults >= 166 and total >= 178 and not errors, (defaults, total, errors)
+        print(f'Chromium {browser.version}: {len(cards)} routes, {defaults} default / {total} total '
+              'slider/number pairs, 2 keyboard tab groups passed (automated AX checks only).')
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()
