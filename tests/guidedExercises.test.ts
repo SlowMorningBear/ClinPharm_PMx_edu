@@ -10,8 +10,11 @@ const task = GuidedTaskSchema.parse(exercise.task);
 const check = { ...task.checks[0], value: -1.2, tolerance: 0.1 };
 
 describe('Guided exercise contract', () => {
-  it('allows gradual migration but never mismatched IDs or simulators', () => {
+  it('requires a structured task with the matching case, order and simulator', () => {
     expect(CaseModuleSchema.safeParse(lesson).success).toBe(true);
+    const missing = structuredClone(lesson);
+    Reflect.deleteProperty(missing.act3Quantitative.guidedExperimentsZh[0], 'task');
+    expect(CaseModuleSchema.safeParse(missing).success).toBe(false);
     for (const patch of [{ id: 'C105-E2' }, { id: 'C106-E1' }, { simulatorType: 'mcp_mod_dose_finding' }]) {
       const invalid = structuredClone(lesson);
       Object.assign(invalid.act3Quantitative.guidedExperimentsZh[0].task, patch);

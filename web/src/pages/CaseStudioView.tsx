@@ -739,25 +739,13 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Guided Experiments */}
           <div className="grid gap-4 md:grid-cols-2">
-            {item.act3Quantitative.guidedExperimentsZh.map((exp, idx) => exp.task ? (
+            {item.act3Quantitative.guidedExperimentsZh.map(exp => (
               <GuidedExercise key={exp.task.id} title={exp.title} task={exp.task} takeaway={exp.takeawayZh}
                 onReset={() => {
                   setSimulatorVersion(version => version + 1);
                   document.getElementById('lesson-simulator')?.focus();
                 }}
               />
-            ) : (
-              <div key={idx} className="rounded-2xl border border-pharma-200 bg-pharma-50/50 p-4">
-                <div className="text-xs font-bold text-pharma-800">{exp.title}</div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
-                  <strong>操作指引：</strong>
-                  {exp.instructionZh}
-                </p>
-                <p className="mt-2 rounded-lg bg-white p-2.5 text-xs leading-relaxed text-slate-800 ring-1 ring-pharma-100">
-                  <strong>核心洞见：</strong>
-                  {exp.takeawayZh}
-                </p>
-              </div>
             ))}
           </div>
 

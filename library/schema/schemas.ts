@@ -400,7 +400,7 @@ export const CaseModuleSchema = z.object({
           title: z.string(),
           instructionZh: z.string(),
           takeawayZh: z.string(),
-          task: GuidedTaskSchema.optional(),
+          task: GuidedTaskSchema,
         })
       )
       .min(2),
@@ -467,7 +467,7 @@ export const CaseModuleSchema = z.object({
 }).superRefine((lesson, ctx) => {
   const { simulatorType, guidedExperimentsZh } = lesson.act3Quantitative;
   guidedExperimentsZh.forEach(({ task }, index) => {
-    if (task && (task.id !== lesson.id + '-E' + (index + 1) || task.simulatorType !== simulatorType)) {
+    if (task.id !== lesson.id + '-E' + (index + 1) || task.simulatorType !== simulatorType) {
       ctx.addIssue({
         code: 'custom',
         path: ['act3Quantitative', 'guidedExperimentsZh', index, 'task'],

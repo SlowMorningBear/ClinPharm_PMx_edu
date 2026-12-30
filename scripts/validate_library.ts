@@ -79,14 +79,10 @@ function main() {
   for (const warning of structure.warnings) console.warn(warning);
   errors.push(...validateCourseArtifacts(cases));
   const exercises = cases.flatMap(c => c.act3Quantitative.guidedExperimentsZh);
-  const migrated = exercises.filter(e => e.task).length;
-  console.log('Guided tasks:', migrated, 'of', exercises.length, 'structured,', exercises.length - migrated, 'legacy.');
-  for (const lesson of cases) {
-    if (/^C(97|10[5-9]|11[0-2]|117)$/.test(lesson.id) &&
-        lesson.act3Quantitative.guidedExperimentsZh.some(e => !e.task)) {
-      errors.push(lesson.id + ' must retain all structured exercises');
-    }
-  }
+  const taskIds = new Set(exercises.map(e => e.task.id));
+  if (taskIds.size !== exercises.length) errors.push('Duplicate guided exercise IDs');
+  const readings = exercises.reduce((total, e) => total + e.task.checks.length, 0);
+  console.log('Guided tasks:', exercises.length, 'structured,', readings, 'numeric readings.');
 
   for (const p of precedents) {
     for (const gid of p.relatedGuidanceIds) {
@@ -257,7 +253,8 @@ export const LIBRARY_COUNTS = {
   numericalChecks: ${numericalChecks.count},
   citations: ${evidence.citations.length},
   exercises: ${exercises.length},
-  structured: ${migrated},
+  structured: ${taskIds.size},
+  readings: ${readings},
   cases: ${cases.length},
   guidances: ${guidances.length},
   precedents: ${precedents.length},
