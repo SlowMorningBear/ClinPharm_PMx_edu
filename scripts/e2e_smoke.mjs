@@ -299,6 +299,15 @@ async function checkApp(client) {
   await wait('Campaign locked review', () => document.body.innerText.includes('不触发 M3 规则')
     && document.body.innerText.includes('未达教学阈值') && document.querySelectorAll('input[type=checkbox]:disabled').length >= 6);
 
+  await route('#/vault?tab=audit', '本版来源与教学内容索引', '历史复核与更正记录');
+  await client.eval(() => {
+    const input = document.querySelector('section input[type=search]');
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, '34289755');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await wait('Reverse source lookup by PMID', () => document.body.innerText.includes('关联 1 课')
+    && [...document.querySelectorAll('summary')].some(s => s.innerText.includes('C97')));
+  await route('#/case/C97/act4', '本案引文与适用范围', 'Hauge C', 'PubMed 摘要');
   await route('#/vault', 'FDA / ICH 指南', '常见踩坑');
   await click('审评与历史先例');
   await wait('Precedent cards', () => document.body.innerText.includes('申办方立场'));
