@@ -140,6 +140,11 @@ const SimLoadingFallback: React.FC = () => (
   </div>
 );
 
+// The shared lab shows both examples. Each lesson uses only its own endpoints.
+function diseaseView(caseId?: string) {
+  return caseId === 'C58' ? 'progression' : caseId === 'C59' ? 'events' : 'both';
+}
+
 function renderSimulator(type: SimulatorType, caseId?: string): React.ReactNode {
   switch (type) {
     case 'tce_mabel_sud':
@@ -197,7 +202,7 @@ function renderSimulator(type: SimulatorType, caseId?: string): React.ReactNode 
     case 'doptimal_fim_design':
       return <DOptimalFimSimulator />;
     case 'disease_prog_rtte':
-      return <DiseaseProgRtteSimulator />;
+      return <DiseaseProgRtteSimulator view={diseaseView(caseId)} />;
     case 'poppk_gof_diagnostics':
       return <PopPkGofDiagnosticsSimulator />;
     case 'pbpk_tdi_autoinduction':
@@ -239,7 +244,12 @@ export const SimulatorHost: React.FC<{
   }, [type, caseId, preset]);
 
   const activeParams = useCasePreset && preset ? preset.params : undefined;
-  const paramEntries = preset ? Object.entries(preset.params).slice(0, 6) : [];
+  const view = type === 'disease_prog_rtte' ? diseaseView(caseId) : 'both';
+  const paramEntries = Object.entries(preset?.params ?? {}).filter(([name]) => {
+    if (view === 'events') return name === 'effect' || name === 'baseRate';
+    if (view === 'progression') return name === 'slope' || name === 'effect';
+    return true;
+  }).slice(0, 6);
 
   return (
     <div className="space-y-3">

@@ -44,4 +44,4 @@ npm run test:e2e
 
 C58 的同一份输入仍能复现 nlme 与求积解的差距（ΔNLL 约 12.98）。更换 SAEM 种子可以检查算法波动。重新抽样后，独立 Python 实现的名义 95% 区间对 FDM 和斜率个体间方差仅覆盖 90/100 和 88/100。需要更充分的区间校准依据，不能将这些覆盖率移用于 R 或 NONMEM。C109 只估计参考清除率、年龄幂指数和清除率个体间方差，其余参数固定。未运行专有 NONMEM 或 NM-TRAN。开源复算与原生软件验证的差别见[21 份片段的范围说明](../2db1de5/README.md)。
 
-浏览器验证见[界面检查命令](../../engineering/visual-review.md)。[数值回归](../../../tests/delayedStart.test.ts)另查全部 231 组斜率和效应组合，以及 231 组基线率和效应组合。[引用检查](../../../tests/referenceCoverage.test.ts)会阻止漏项、跨课错配和 URL 漂移，不能自动判定文献解释正确。
+C58 与 C59 各只显示本课需要的两个滑块。C58 保留病程图，C59 直接展示年化率和 HR。共用模拟器仍能在模拟器库查看。每次 PR 额外检查 C59 手机深色和桌面浅色页面。浏览器验证见[界面检查命令](../../engineering/visual-review.md)。[数值回归](../../../tests/delayedStart.test.ts)另查全部 231 组斜率和效应组合，以及 231 组基线率和效应组合。[引用检查](../../../tests/referenceCoverage.test.ts)会阻止漏项、跨课错配和 URL 漂移，不能自动判定文献解释正确。

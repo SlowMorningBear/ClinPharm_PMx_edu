@@ -107,7 +107,7 @@ CONTRAST = r"""
 
 def simulator_routes():
     # Exercise each distinct calculator in its first lesson, plus additional
-    # antimicrobial and pulmonary presets and the last case in the catalog.
+    # RTTE, antimicrobial and pulmonary views and the last case in the catalog.
     cases = Path(__file__).resolve().parents[1] / 'library' / 'cases'
     items = sorted((json.loads(p.read_bytes()) for p in cases.glob('C*.json')),
                    key=lambda item: item['order'])
@@ -115,7 +115,7 @@ def simulator_routes():
     for item in items:
         examples.setdefault(item['act3Quantitative']['simulatorType'], item['id'])
     return {f'case/{case}/act3': '已载入本案专属参数'
-            for case in [*examples.values(), 'C95', 'C104', 'C118']}
+            for case in [*examples.values(), 'C59', 'C95', 'C104', 'C118']}
 
 
 def run(browser, site, width, height, theme, out, simulators=None):
