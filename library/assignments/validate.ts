@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { assignmentCatalog, hasAssignment } from './catalog';
 
 const text = z.string().trim().min(1);
-const four = z.array(text).length(4).refine(a => new Set(a).size === 4, 'Duplicate rubric entries');
+const four = z.tuple([text, text, text, text]).refine(a => new Set(a).size === 4, 'Duplicate rubric entries');
 const problem = z.strictObject({
   brief: text,
   table: z.array(z.array(z.union([text, z.number().finite()])).min(2)).min(2),

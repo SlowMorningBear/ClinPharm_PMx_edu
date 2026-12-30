@@ -3,7 +3,7 @@ import { assignmentCatalog, dimensions, goals, type Assignment, type AssignmentI
 export type Mode = 'main' | 'transfer';
 export const modes: Record<Mode, string> = { main: '主作业', transfer: '迁移题' };
 
-export function displayTable(id: AssignmentId, mode: Mode, assignment: Assignment) {
+export function displayTable(id: string, mode: Mode, assignment: Assignment) {
   return assignment[mode].table.map(row => row.map((cell, i) =>
     id === 'C113' && typeof cell === 'number' ? cell.toFixed(i === 1 ? 2 : 1) : String(cell)));
 }
@@ -17,13 +17,30 @@ export function observationsCsv(rows: string[][]) {
 }
 
 export function submitWork(id: AssignmentId, mode: Mode, assignment: Assignment, answers: string[], confidence: string) {
-  if (answers.length !== dimensions.length || answers.some(a => !a.trim()) || !/^[1-5]$/.test(confidence)) return null;
   const [title, format] = assignmentCatalog[id];
   const { brief, prompts } = assignment[mode];
+  return snapshot({ id, mode, version: assignment.version, title, format, goal: goals[id], brief,
+    table: displayTable(id, mode, assignment), prompts }, answers, confidence);
+}
+
+export interface Worksheet {
+  id: string;
+  mode: Mode;
+  version: number;
+  title: string;
+  format: string;
+  goal: string;
+  brief: string;
+  table: string[][];
+  prompts: string[];
+}
+
+export function snapshot(sheet: Worksheet, answers: string[], confidence: string) {
+  if (answers.length !== dimensions.length || answers.some(a => !a.trim()) || !/^[1-5]$/.test(confidence)) return null;
+  const { id, mode, version, title, format, goal, brief, table, prompts } = sheet;
   // Explicit allowlist so reference answers and self-ratings never enter the work sent to a reviewer.
   return {
-    id, mode, version: assignment.version, title, format, goal: goals[id], brief,
-    table: displayTable(id, mode, assignment), confidence: Number(confidence), submittedAt: new Date().toISOString(),
+    id, mode, version, title, format, goal, brief, table, confidence: Number(confidence), submittedAt: new Date().toISOString(),
     responses: dimensions.map((dimension, i) => ({ dimension, prompt: prompts[i], answer: answers[i].trim() })),
   };
 }

@@ -147,3 +147,43 @@ it('rejects mixed packets, missing rows, repeated rows and incomplete grades', (
     expect(existsSync(target)).toBe(false);
   }
 });
+
+it('keeps a separately supplied form out of its counterpart and checks the original private revision on return', async () => {
+  const { exportWorksheets } = await import('../scripts/export_worksheets');
+  const { assignments } = await import('../library/assignments/tasks');
+  const folder = mkdtempSync(join(root, 'offline-'));
+  const file = join(folder, 'input.json');
+  const dest = join(folder, 'pages');
+  const task = { title: '演练题', format: '复核表', goal: '数值检查', ...structuredClone(assignments.C105) };
+  task.version = 2;
+  task.main.brief = 'FirstBrief';
+  task.transfer.brief = 'SecondBrief';
+  task.main.reference[0] = 'OnlyInInstructorBank';
+  write(file, { F99: task });
+  expect(exportWorksheets(file, dest)).toBe(1);
+  const first = read(join(dest, 'main/F99-v2.html'));
+  const follow = read(join(dest, 'transfer/F99-v2.html'));
+  expect(first).toContain('FirstBrief');
+  expect(follow).toContain('SecondBrief');
+  expect(first).not.toContain('SecondBrief');
+  expect(follow).not.toContain('FirstBrief');
+  expect(first + follow).not.toContain('OnlyInInstructorBank');
+  expect(() => exportWorksheets(file, dest)).toThrow(/EEXIST/);
+  example(join(folder, 'source'), 'F99', file);
+  const batch = join(folder, 'source/batch.json');
+  const output = join(folder, 'packet');
+  expect(() => prepare(batch, output)).toThrow();
+  expect(prepare(batch, output, file)).toBe(3);
+  expect(read(join(output, 'reviewer-1/works.txt'))).toContain('OnlyInInstructorBank');
+  const report = join(folder, 'report');
+  expect(run(output, report).status).toBe(0);
+  expect(read(join(report, 'summary.md'))).toContain('单独发放的离线题');
+  task.transfer.brief = 'changed after handout';
+  write(file, { F99: task });
+  expect(() => prepare(batch, join(folder, 'wrong'), file)).toThrow();
+  for (const bad of [{}, { C105: task }, { '../x': task }, { F99: { ...task, transfer: task.main } }]) {
+    write(file, bad);
+    expect(() => exportWorksheets(file, join(folder, 'unsafe'))).toThrow();
+    expect(existsSync(join(folder, 'unsafe'))).toBe(false);
+  }
+});

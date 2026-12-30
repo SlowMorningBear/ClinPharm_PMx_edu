@@ -1,0 +1,37 @@
+// This module is for offline instructors. No bank is read by Vite or copied to dist.
+import { readFileSync } from 'node:fs';
+import { z } from 'zod';
+import { assignmentCatalog, goals, hasAssignment, type Assignment } from '../library/assignments/catalog';
+import { assignments } from '../library/assignments/tasks';
+import { assignmentSchema } from '../library/assignments/validate';
+import { displayTable, type Mode } from '../web/src/utils/assignmentWork';
+
+export type Material = Assignment & { id: string; title: string; format: string; goal: string };
+
+const text = z.string().trim().min(1);
+const bankSchema = z.record(z.string().regex(/^F[0-9]{2,3}$/), assignmentSchema.safeExtend({
+  title: text, format: text, goal: text,
+})).refine(bank => Object.keys(bank).length > 0);
+
+export function loadBank(file: string): Record<string, Material> {
+  const result = bankSchema.safeParse(JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')));
+  if (!result.success) throw new Error('离线题库无效，请核对 F 编号、题版、表格、问题及评分依据。');
+  return Object.fromEntries(Object.entries(result.data).map(([id, data]) => [id, { id, ...data }]));
+}
+
+export function materialFor(id: string, bankFile?: string): Material {
+  if (bankFile) {
+    const bank = loadBank(bankFile);
+    if (!Object.hasOwn(bank, id)) throw new Error('离线题库没有该题目');
+    return bank[id];
+  }
+  if (!hasAssignment(id)) throw new Error('未知作业，离线题请另指定 --bank');
+  const [title, format] = assignmentCatalog[id];
+  return { ...assignments[id], id, title, format, goal: goals[id] };
+}
+
+export function worksheet(item: Material, mode: Mode) {
+  const { id, title, format, goal, version } = item;
+  return { id, mode, version, title, format, goal, brief: item[mode].brief,
+    table: displayTable(id, mode, item), prompts: item[mode].prompts };
+}

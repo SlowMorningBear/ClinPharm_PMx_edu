@@ -23,7 +23,7 @@ def require(ok, message):
 def roster(root):
     data = json.loads((root / 'owner/roster.json').read_text(encoding='utf-8'))
     require(data['schema'] == 1 and data['cohort'] in COHORTS and re.fullmatch(r'B-[a-f0-9-]{18}', data['packet'])
-            and re.fullmatch(r'C\d{2,3}', data['caseId']) and data['people'], '批次信息有误')
+            and re.fullmatch(r'[CF][0-9]{2,3}', data['caseId']) and data['people'], '批次信息有误')
     for key in ('declined', 'withdrawn', 'version'):
         require(type(data[key]) is int and data[key] >= int(key == 'version'), '人数或题版无效')
     works, people = set(), set()
@@ -90,7 +90,8 @@ def summarize(data, a, b, final):
     lines = [
         '# 专题作品双评记录 · ' + COHORTS[data['cohort']],
         f"批号 {data['packet']} · {data['caseId']} · v{data['version']}",
-        '本报告只描述本批公开题版。无法证明此前未见，不据此推断教学效果。',
+        ('公开练习' if data['caseId'].startswith('C') else '单独发放的离线题') +
+        '。本报告只能描述本批数据，不能证明此前未见，不据此推断教学效果。',
         f"曾同意 {n + data['withdrawn']} 人，撤回 {data['withdrawn']} 人，当前同意 {n} 人，未同意 {data['declined']} 人。",
         '未评、未完成和待裁决均不填零。下表的原始一致数只取双方均已独立给分的作品。',
     ]

@@ -5,9 +5,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { z } from 'zod';
-import { assignmentCatalog, dimensions, hasAssignment, type AssignmentId } from '../library/assignments/catalog';
-import { assignments } from '../library/assignments/tasks';
-import { displayTable, modes, observationsCsv, submitWork, type Mode } from '../web/src/utils/assignmentWork';
+import { dimensions } from '../library/assignments/catalog';
+import { materialFor, worksheet, type Material } from './review_material';
+import { displayTable, modes, observationsCsv, snapshot, type Mode } from '../web/src/utils/assignmentWork';
 
 const absent = z.strictObject({ missing: z.enum(['pending', 'absent', 'technical', 'other']) });
 const submitted = z.strictObject({
@@ -35,15 +35,15 @@ function readJson(file: string): unknown {
   return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 }
 
-function responses(file: string, id: AssignmentId, mode: Mode) {
+function responses(file: string, item: Material, mode: Mode) {
   const raw = readJson(file);
   const fields = z.object({
     submittedAt: z.iso.datetime(), confidence: z.number().int().min(1).max(5),
     responses: z.array(z.object({ answer: z.string().trim().min(1) })).length(dimensions.length),
   }).parse(raw);
-  // Rebuild from the checked-in revision instead of trusting user-supplied prompts or tables.
+  // Rebuild from the specified revision instead of trusting user-supplied prompts or tables.
   const answers = fields.responses.map(r => r.answer);
-  const expected = submitWork(id, mode, assignments[id], answers, String(fields.confidence));
+  const expected = snapshot(worksheet(item, mode), answers, String(fields.confidence));
   if (!expected || !isDeepStrictEqual(raw, { ...expected, submittedAt: fields.submittedAt })) {
     throw new Error('作品与本版题表、题型、问题或导出字段不符');
   }
@@ -52,11 +52,12 @@ function responses(file: string, id: AssignmentId, mode: Mode) {
 
 const phases = ['main', 'transfer'] as const;
 
-export function prepare(input: string, dest: string) {
+export function prepare(input: string, dest: string, bank?: string) {
   const batch = manifest.parse(readJson(input));
   const { version, cohort, declined, withdrawn } = batch;
   const caseId = batch.caseId;
-  if (!hasAssignment(caseId) || version !== assignments[caseId].version) throw new Error('未知案例或题版');
+  const item = materialFor(caseId, bank);
+  if (version !== item.version) throw new Error('未知案例或题版');
   const codes = new Set<string>();
   const files = new Set<string>();
   const works: { work: string; phase: Mode; answers: string[] }[] = [];
@@ -70,7 +71,7 @@ export function prepare(input: string, dest: string) {
       files.add(record.file);
       const work = 'W-' + randomUUID().slice(0, 18);
       try {
-        works.push({ work, phase, answers: responses(join(dirname(input), record.file), caseId, phase) });
+        works.push({ work, phase, answers: responses(join(dirname(input), record.file), item, phase) });
       } catch {
         throw new Error(person.code + ' ' + phase + ' 请检查作品文件、题版和输入字段');
       }
@@ -88,16 +89,16 @@ export function prepare(input: string, dest: string) {
   const packet = 'B-' + randomUUID().slice(0, 18);
   const roster = { schema: 1, packet, cohort, caseId, version, declined, withdrawn, people };
   const lines = [
-    packet + ' · ' + caseId + ' · v' + version + ' · ' + assignmentCatalog[caseId][0],
+    packet + ' · ' + caseId + ' · v' + version + ' · ' + item.title,
     cohort === 'demo' ? '演练材料，所有作品均为虚构。' : '仅供本批次独立评阅，请勿转发。',
     '每项按 0、1、2 评分。缺失或方向错误为 0，方向正确但依据不全为 1，可复核且说明局限为 2。',
     '重大方向错误单列填是或否，另填写判断依据。整行评分留空表示未评。独立完成前请勿对照他人评分。',
   ];
   for (const phase of phases) {
     if (!works.some(w => w.phase === phase)) continue;
-    const problem = assignments[caseId][phase];
+    const problem = item[phase];
     lines.push('', '【' + modes[phase] + '】', problem.brief,
-      ...displayTable(caseId, phase, assignments[caseId]).map(row => row.join('　|　')));
+      ...displayTable(caseId, phase, item).map(row => row.join('　|　')));
     dimensions.forEach((d, i) => lines.push(d + '　' + problem.prompts[i], '评阅要点　' + problem.reference[i]));
     for (const entry of works.filter(w => w.phase === phase)) {
       lines.push('', '作品 ' + entry.work);
@@ -120,17 +121,17 @@ export function prepare(input: string, dest: string) {
   return works.length;
 }
 
-export function example(dest: string, id: string) {
-  if (!hasAssignment(id)) throw new Error('没有对应专题作业');
+export function example(dest: string, id: string, bank?: string) {
+  const item = materialFor(id, bank);
   mkdirSync(dest, { mode: 0o700 });
   const sample = (code: string, mode: Mode) => {
     const file = code + '-' + mode + '.json';
     const answers = dimensions.map(d => '虚构作答 · ' + d + ' · ' + modes[mode]);
-    save(join(dest, file), JSON.stringify(submitWork(id, mode, assignments[id], answers, '3'), null, 2));
+    save(join(dest, file), JSON.stringify(snapshot(worksheet(item, mode), answers, '3'), null, 2));
     return { file, seen: false, hinted: false };
   };
   save(join(dest, 'batch.json'), JSON.stringify({
-    cohort: 'demo', caseId: id, version: assignments[id].version, declined: 0, withdrawn: 0,
+    cohort: 'demo', caseId: id, version: item.version, declined: 0, withdrawn: 0,
     people: [
       { code: 'P001', consent: true, main: sample('A', 'main'), transfer: { ...sample('A', 'transfer'), day: 14 } },
       { code: 'P002', consent: true, main: sample('B', 'main'), transfer: { missing: 'absent' } },
@@ -140,12 +141,12 @@ export function example(dest: string, id: string) {
 
 if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { values: { input, out, demo } } = parseArgs({ options: {
-      input: { type: 'string' }, out: { type: 'string' }, demo: { type: 'string' },
+    const { values: { input, out, demo, bank } } = parseArgs({ options: {
+      input: { type: 'string' }, out: { type: 'string' }, demo: { type: 'string' }, bank: { type: 'string' },
     } });
     if (!out || !!demo === !!input) throw new Error('请指定 --demo C105 或 --input batch.json，并指定 --out 新目录');
-    if (demo) example(out, demo);
-    else console.log('已准备 ' + prepare(input!, out) + ' 份作品。请检查自由文本并分开发放两个评阅目录。');
+    if (demo) example(out, demo, bank);
+    else console.log('已准备 ' + prepare(input!, out, bank) + ' 份作品。请检查自由文本并分开发放两个评阅目录。');
   } catch (err) {
     // Never log responses or decoded input on a validation failure.
     console.error(err instanceof z.ZodError ? '清单字段无效 ' + err.issues.map(i => i.path.join('.')).join('、')
