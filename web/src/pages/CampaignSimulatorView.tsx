@@ -306,8 +306,7 @@ const CampaignSession: React.FC<{
 
   return (
     <div className="space-y-6">
-      {/* Persistent Executive War Room Header & HUD — Google Cloud Telemetry Surface */}
-      <div className="rounded-[24px] border border-[#dadce0] bg-[#f0f4f9] p-6 shadow-m3-1">
+      <div className="rounded-2xl border border-[#dadce0] bg-[#f0f4f9] p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0]">
@@ -325,7 +324,7 @@ const CampaignSession: React.FC<{
               </span>
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={rollNewSeed}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#1a73e8] px-4 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-[#1557b0]"
@@ -379,13 +378,23 @@ const CampaignSession: React.FC<{
             <input readOnly onFocus={(e) => e.target.select()} value={manualShareUrl} className="block w-full rounded border p-2" />
           </label>
         )}
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <HudStat icon={Clock} label="累计研发耗时" value={`${hud.months} 月`} tone="sky" />
-          <HudStat icon={DollarSign} label="累计临药/临床经费" value={`$${hud.budget}M`} tone="amber" />
-          <HudStat icon={ShieldCheck} label="FDA 监管信任度" value={`${hud.regTrust}/100`} tone={hud.regTrust >= 70 ? 'emerald' : hud.regTrust >= 50 ? 'amber' : 'rose'} />
-          <HudStat icon={Users} label="跨部门协作信任" value={`${hud.opsTrust}/100`} tone={hud.opsTrust >= 70 ? 'emerald' : 'amber'} />
-          <HudStat icon={FlaskConical} label="PopPK 模型可信度" value={`${hud.modelCred}/100`} tone={hud.modelCred >= 70 ? 'emerald' : hud.modelCred >= 50 ? 'amber' : 'rose'} />
-        </div>
+        {step === 'SETUP' ? (
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#dadce0] pt-3 text-sm">
+            <p>初次体验可沿用当前设置，或在下方更换分子和起始阶段。</p>
+            <button className="min-h-10 font-semibold text-[#0b57d0] hover:underline"
+              onClick={() => document.getElementById('campaign-start')?.focus()}>
+              跳到开局确认 ↓
+            </button>
+          </div>
+        ) : (
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <HudStat icon={Clock} label="累计研发耗时" value={`${hud.months} 月`} tone="sky" />
+            <HudStat icon={DollarSign} label="累计临药/临床经费" value={`$${hud.budget}M`} tone="amber" />
+            <HudStat icon={ShieldCheck} label="FDA 监管信任度" value={`${hud.regTrust}/100`} tone={hud.regTrust >= 70 ? 'emerald' : hud.regTrust >= 50 ? 'amber' : 'rose'} />
+            <HudStat icon={Users} label="跨部门协作信任" value={`${hud.opsTrust}/100`} tone={hud.opsTrust >= 70 ? 'emerald' : 'amber'} />
+            <HudStat icon={FlaskConical} label="PopPK 模型可信度" value={`${hud.modelCred}/100`} tone={hud.modelCred >= 70 ? 'emerald' : hud.modelCred >= 50 ? 'amber' : 'rose'} />
+          </div>
+        )}
 
         {/* Cross-Stage Compounding Evidence Strip */}
         {step !== 'SETUP' && (
@@ -420,7 +429,7 @@ const CampaignSession: React.FC<{
           {start.first === 5 && portfolioMode && '组合事件仅在 Stage 4 生效，本局不计组合结果。'}
         </p>
         {/* 9-Step Progress Strip */}
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        {step !== 'SETUP' && <div className="mt-4 flex flex-wrap gap-1.5">
           {STEPS_NAV.map((s) => (
             <div
               key={s.id}
@@ -436,7 +445,7 @@ const CampaignSession: React.FC<{
               {s.label}
             </div>
           ))}
-        </div>
+        </div>}
         {actions.length > 0 && (
           <details className="mt-3 text-xs text-slate-700">
             <summary className="cursor-pointer font-semibold">重做已锁定的阶段</summary>
@@ -462,7 +471,7 @@ const CampaignSession: React.FC<{
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  第一步：选择 9 大真实市场竞品开发原型（覆盖全部 7 大药物模态 + 肿瘤/自免/CNS/心代/感染）
+                  选择开发原型和难度
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
                   数据由原型参数与随机种子生成。剂量选项、模型指标、监管反馈、预算和评分均服务于教学推演，不用于实际用药或研究设计。
@@ -629,7 +638,7 @@ const CampaignSession: React.FC<{
             <div className="flex flex-col justify-between rounded-2xl border border-pharma-200 bg-pharma-50/50 p-5 shadow-sm lg:col-span-5">
               <div className="space-y-1.5 text-xs text-slate-700">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-pharma-700">
-                  候选分子的模拟设定
+                  开局确认 · Stage {start.first} · {difficulty === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
                 </div>
                 <div>
                   <strong>候选代号：</strong>
@@ -648,11 +657,12 @@ const CampaignSession: React.FC<{
                 </div>
               </div>
               <button
+                id="campaign-start"
                 onClick={startCampaign}
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-pharma-800"
               >
                 <Play className="h-4 w-4" />
-                启动 8 阶段深度定量模拟盘
+                {start.first === 1 ? '启动 8 阶段模拟' : `从 Stage ${start.first} 开始模拟`}
               </button>
             </div>
           </div>
