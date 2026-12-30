@@ -689,7 +689,7 @@ export interface FihSadMadInput {
   startDose_mg: number; // Cohort 1 starting dose (1 - 50 mg)
   escalationScheme: FihEscalationScheme;
   powerBeta: number; // Dose-proportionality exponent beta (0.55 - 1.55)
-  halfLife_hr: number; // Terminal half-life (4 - 120 hr)
+  halfLife_hr: number; // Terminal half-life (4 - 144 hr)
   dosingInterval_hr: number; // MAD dosing interval tau (12 or 24 hr)
   noaelAucCap_ugHrMl: number; // Preclinical GLP NOAEL exposure stopping cap (50 - 1000)
 }

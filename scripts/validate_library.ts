@@ -82,7 +82,7 @@ function main() {
   const migrated = exercises.filter(e => e.task).length;
   console.log('Guided tasks:', migrated, 'of', exercises.length, 'structured,', exercises.length - migrated, 'legacy.');
   for (const lesson of cases) {
-    if (/^C(10[5-9]|11[0-2]|117)$/.test(lesson.id) &&
+    if (/^C(97|10[5-9]|11[0-2]|117)$/.test(lesson.id) &&
         lesson.act3Quantitative.guidedExperimentsZh.some(e => !e.task)) {
       errors.push(lesson.id + ' must retain all structured exercises');
     }

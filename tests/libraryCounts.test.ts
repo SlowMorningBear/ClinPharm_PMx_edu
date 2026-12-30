@@ -10,6 +10,7 @@ it('keeps current curriculum and coverage claims tied to the build manifest', ()
   for (const label of [
     counts.cases + ' 个案例', counts.simulators + ' 套模拟器', counts.clinic + ' 道排错题',
     counts.numericalChecks + ' 项数值对照', counts.citations + ' 条引文记录', counts.exercises + ' 项练习',
+    counts.structured + ' 项已提供分步操作', (counts.exercises - counts.structured) + ' 项保留文字指引',
     CURRICULUM_TRACKS.length + ' Curated Tracks', counts.guidances + ' FDA/ICH/EMA guidances',
     counts.precedents + ' regulatory and historical cases', counts.auditEntries + ' review ledger entries',
   ]) expect(readme).toContain(label);

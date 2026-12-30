@@ -46,6 +46,15 @@ NONMEM 的 21 份 `.ctl` 均与 CSV 分开交付。CSV 只有一行表头，不�
 
 测试机的 Chromium 直连 jsDelivr 时拒绝该环境的证书，页面如期提示改用本地运行。另用系统证书验证后取得同版 Pyodide 资源，按锁文件校验依赖包摘要，由 Playwright 对对应 CDN 请求回放原始资源。实际 WebAssembly Worker 执行 C52 得到折外 R² 0.695、留出 R² 0.676 和留出 MAE 0.303。pandas 2.2.0 会先输出未来版本的 PyArrow 依赖提醒。此测试验证了缓存资源下的代码执行，未证明所有用户网络均可连接 CDN。
 
+## C97 的 R 脚本抽查
+
+在 WebR 的 R 4.6.0 环境中单独运行修订后的 C97 片段。用 56 天虚构输入，固定组与阶梯组的末日浓度分别为 170.8 与 152.2 ng/mL，峰值偏差分别为 46.5 与 38.3 ng/mL。两列都是浓度量，不能解释为发生呕吐的概率。可以在片段末尾加入以下断言复算。此项抽查未覆盖原定的 R 4.4 环境或其他课件。
+
+```r
+stopifnot(length(days) == 56,
+          isTRUE(all.equal(c(round(t(results), 1)), c(170.8, 46.5, 152.2, 38.3))))
+```
+
 ## 在线执行与故障处理
 
 - 浏览器使用 [Pyodide 0.26.4 的锁定环境](https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json)，按清单加载依赖。C52 使用 Python 3.12.1、NumPy 1.26.4、pandas 2.2.0、scikit-learn 1.4.2。首次加载含间接依赖约 127 MB 的资源文件（含压缩包），网络或浏览器策略限制时可直接下载源码。

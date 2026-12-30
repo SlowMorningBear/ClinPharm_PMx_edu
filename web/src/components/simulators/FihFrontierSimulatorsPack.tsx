@@ -332,7 +332,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
           </div>
           <SliderRow label="Cohort 1 起始剂量" value={startDose} min={1} max={50} step={1} unit=" mg" onChange={setStartDose} />
           <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} min={0.55} max={1.55} step={0.01} onChange={setBeta} />
-          <SliderRow label="消除半衰期 t1/2" value={halfLife} min={4} max={120} step={1} unit=" hr" onChange={setHalfLife} />
+          <SliderRow label="消除半衰期 t1/2" value={halfLife} min={4} max={144} step={1} unit=" hr" onChange={setHalfLife} />
           <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} min={50} max={1000} step={5} unit=" µg·h/mL" onChange={setCap} />
           <div className="grid grid-cols-2 gap-1.5">
             {[12, 24].map((t) => (
@@ -392,7 +392,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>
-            <p className="mt-1">教学模型以单次暴露指标乘以理论蓄积比，按未舍入值比较上限。结果仅用于情景对比，不能据此判断实际用药安全。</p>
+            <p className="mt-1">图中以首个给药间隔的模拟 AUC 乘以理论蓄积比，按未舍入值比较上限。这个倍率不能直接用于单次 AUC₀–∞。各队列独立比较，模型未模拟个体内滴定或耐受性，不能据此判断实际用药安全。</p>
           </div>
         </div>
       </div>
