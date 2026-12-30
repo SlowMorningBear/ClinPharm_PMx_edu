@@ -26,7 +26,7 @@ python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-first
 
 ## 分两次发放外部题库
 
-负责人将另行命制的题库保存在仓库外的 `bank.json`。顶层是按 `F01` 之类编号组织的对象，F 后接两或三位数字。每项含 `title`、`format`、`goal` 三个非空文本、正整数 `version`、`main` 和 `transfer`。两阶段的内部结构参照[作业数据](../../library/assignments/tasks.ts)。每题有题干 `brief`、首行含唯一列名的矩形 `table`、四项 `prompts` 和四项 `reference`。四项按数据判断、定量推理、证据使用、决策沟通排列。迁移题的数据、问题和答案须分别区别于首测。表头标清单位，缺失值使用明确的文字标记。修改题面或评分依据时增加题版并保留原文件。
+负责人将另行命制的题库保存在仓库外的 `bank.json`。顶层是按 `F01` 之类编号组织的对象，F 后接两或三位数字。每项含 `title`、`format`、`goal` 三个非空文本、正整数 `version`、`main` 和 `transfer`。两阶段的内部结构参照[作业数据](../../library/assignments/tasks.ts)。每题有题干 `brief`、首行含唯一列名的矩形 `table`、四项 `prompts` 和四项 `reference`。四项按数据判断、定量推理、证据使用、决策沟通排列。迁移题的数据、问题和答案须分别区别于首测。只把数值换成相同文本仍视为重复。检查通过后仍需人工核查内容与难度。表头标清单位，缺失值使用明确的文字标记。修改题面或评分依据时增加题版并保留原文件。
 
 ```bash
 npx tsx scripts/export_worksheets.ts --bank ../bank.json --out ../handouts
@@ -52,17 +52,25 @@ python3 scripts/check_offline_forms.py --bank ../bank.json
 | `seen`、`hinted` | 分别表示提前看过题和使用过提示。填 true、false 或 null。未知须填 null |
 | 缺失 | 整个阶段对象改成仅有 `missing` 的对象。尚未到期填 `pending`，未完成填 `absent`，技术问题填 `technical`，其他填 `other` |
 
-批次工具用实际题面重建导出结构，拒绝错题、错版、额外字段、错误题表和空白回答。它不验证学员身份或设备时钟。负责人在发放前检查自由文本中的自报身份信息，另行保管联系表。撤回后按同意协议删除对应资料并重建批次，旧的评阅包及报告一并按约定处理。
+批次工具用实际题面重建导出结构，拒绝错题、错版、额外字段、错误题表和空白回答。同一文件改名或重排 JSON 字段，同阶段的提交时间、信心及四项回答仍全部相同时，工具会停止，请核对原件。它不验证学员身份或设备时钟。负责人在发放前检查自由文本中的自报身份信息，另行保管联系表。撤回后按同意协议删除对应资料并重建批次，旧的评阅包及报告一并按约定处理。
 
 ## 评分、裁决与解释
 
 1. 分别给甲、乙发放 `reviewer-1` 和 `reviewer-2`。作品按阶段打乱，重新编号，评阅目录不含配对关系、原文件名、提交时间和信心。小组很小时仍有被识别的可能。`owner/roster.json` 仅供负责人保管。
 2. 评阅人读 `works.txt`，独立填写同目录 `scores.csv`。保留表头、批号、评阅人和作品号。每项填 0、1 或 2，重大方向错误填「是」或「否」，写明依据。未评时保留该行并留空所有评分栏。使用 UTF-8 CSV 原样交回。
-3. 先封存两份独立原表，再将副本放入对应目录。运行报告脚本，`pending.csv` 标记未评作品，`decisions.csv` 只列两人均已评分且存在分歧的作品。即使总分相同，逐项判定或重大方向错误不同也须裁决。
-4. 在分歧表副本登记裁决后的四项分数、重大错误、依据、复核人代号及量表是否需修订。保留原判和未处理行。若还有分歧，继续在同一完整副本追加，勿用只含剩余事项的表替代完整副本。原始评分变更后须重新生成分歧表。
+3. 先封存两份独立原表，再将副本放入对应目录。重新运行报告脚本，`pending.csv` 标记未评作品，`decisions.csv` 只列两人均已评分且存在分歧的作品。即使总分相同，逐项判定或重大方向错误不同也须裁决。
+
+演练时，先独立填完两份评分表。可以让甲乙在同一份迁移作品上分别给出 2、0、1、1 和 0、2、1、1，均填「否」并写依据。其他作品给出一致判定。以下命令应生成一行分歧。此前的 `demo-first` 只核对了空表，不能用于裁决。
 
 ```bash
-python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-after --decisions ../demo-first/decisions.csv
+python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-scored
+cp -n ../demo-scored/decisions.csv ../demo-decisions.csv
+```
+
+在新副本 `demo-decisions.csv` 登记裁决后的四项分数、重大错误、依据、复核人代号及量表是否需修订。保留原判和未处理行。若还有分歧，继续在同一完整副本追加，勿用只含剩余事项的表替代完整副本。原始评分变更后须重新生成分歧表，并另用新文件名保存副本。
+
+```bash
+python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-after --decisions ../demo-decisions.csv
 ```
 
 `summary.md` 分别列出入组、退出、回收、未评和已定稿的分母。原判一致性只对双方均打分的记录统计。只有四项和重大错误都一致，或分歧得到有效裁决，才进入定稿分布。第 14 天配对只取两次都有定稿、实际间隔恰为 14 天、两次均明确未提前见题且未用提示的记录。其他间隔和未知接触史仍在总体报告中列出。配对差值为迁移总分减首测总分。不可从该差值推断因果、题目等难或学习成效。

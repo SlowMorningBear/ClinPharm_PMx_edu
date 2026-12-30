@@ -47,7 +47,8 @@ function responses(file: string, item: Material, mode: Mode) {
   if (!expected || !isDeepStrictEqual(raw, { ...expected, submittedAt: fields.submittedAt })) {
     throw new Error('作品与本版题表、题型、问题或导出字段不符');
   }
-  return answers;
+  // Within a case and revision the remaining fields are fixed. Ignore JSON key order and whitespace.
+  return { answers, identity: JSON.stringify([mode, fields.submittedAt, fields.confidence, answers]) };
 }
 
 const phases = ['main', 'transfer'] as const;
@@ -60,6 +61,7 @@ export function prepare(input: string, dest: string, bank?: string) {
   if (version !== item.version) throw new Error('未知案例或题版');
   const codes = new Set<string>();
   const files = new Set<string>();
+  const snapshots = new Set<string>();
   const works: { work: string; phase: Mode; answers: string[] }[] = [];
   const people = batch.people.map(person => {
     if (codes.has(person.code)) throw new Error('同批重复编号');
@@ -69,12 +71,16 @@ export function prepare(input: string, dest: string, bank?: string) {
       if ('missing' in record) return record;
       if (files.has(record.file)) throw new Error('同一文件重复分配');
       files.add(record.file);
-      const work = 'W-' + randomUUID().slice(0, 18);
+      let submission: ReturnType<typeof responses>;
       try {
-        works.push({ work, phase, answers: responses(join(dirname(input), record.file), item, phase) });
+        submission = responses(join(dirname(input), record.file), item, phase);
       } catch {
         throw new Error(person.code + ' ' + phase + ' 请检查作品文件、题版和输入字段');
       }
+      if (snapshots.has(submission.identity)) throw new Error(person.code + ' ' + phase + ' 作品副本重复，请核对原件');
+      snapshots.add(submission.identity);
+      const work = 'W-' + randomUUID().slice(0, 18);
+      works.push({ work, phase, answers: submission.answers });
       const { file: _, ...flags } = record;
       return { work, ...flags };
     };
@@ -126,7 +132,8 @@ export function example(dest: string, id: string, bank?: string) {
   mkdirSync(dest, { mode: 0o700 });
   const sample = (code: string, mode: Mode) => {
     const file = code + '-' + mode + '.json';
-    const answers = dimensions.map(d => '虚构作答 · ' + d + ' · ' + modes[mode]);
+    const answers = dimensions.map(d => '虚构作答 · ' + d + ' · ' + modes[mode] +
+      (code === 'B' ? ' · 请复核单位' : ''));
     save(join(dest, file), JSON.stringify(snapshot(worksheet(item, mode), answers, '3'), null, 2));
     return { file, seen: false, hinted: false };
   };

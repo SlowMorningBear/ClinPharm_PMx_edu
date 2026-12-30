@@ -60,6 +60,17 @@ it('rejects non-consent, invalid dates, unsafe paths, duplicate people and dupli
   }
 });
 
+it('catches renamed duplicate snapshots but accepts identical answers submitted at different times', () => {
+  const { src, batch, packet } = demo();
+  const original = json(join(src, 'A-main.json'));
+  const other = join(src, 'B-main.json');
+  write(other, Object.fromEntries(Object.entries(original).reverse()));
+  expect(() => prepare(batch, packet)).toThrow(/P002 main 作品副本重复/);
+  expect(existsSync(packet)).toBe(false);
+  write(other, { ...original, submittedAt: new Date(Date.parse(original.submittedAt) + 1000).toISOString() });
+  expect(prepare(batch, packet)).toBe(3);
+});
+
 it('rejects altered questions, tables, answer keys and wrong revisions rather than passing them to reviewers', () => {
   const { src, batch, packet } = demo();
   const file = join(src, 'A-main.json');
@@ -118,6 +129,37 @@ it('keeps both original grades, distinguishes a real zero from a missing assessm
   expect(resolved).not.toContain('复核证据');
   writeFileSync(decisions, signed.replace('2/1/2/0/否', '2/1/2/1/否'));
   expect(run(packet, join(dir, 'stale'), '--decisions', decisions).status).not.toBe(0);
+});
+
+it('requires the post-scoring decision sheet even when both total scores match', () => {
+  const { dir, packet, batch } = demo();
+  prepare(batch, packet);
+  const initial = join(dir, 'before-scoring');
+  expect(run(packet, initial).status).toBe(0);
+  const owner = json(join(packet, 'owner/roster.json'));
+  const target = owner.people[0].transfer.work;
+  for (const i of [1, 2]) {
+    const path = join(packet, 'reviewer-' + i, 'scores.csv');
+    const scores = read(path).trim().split('\r\n').map((line, n) => {
+      if (!n) return line;
+      const marks = line.includes(target) && i === 2 ? [0, 2, 1, 1] : [2, 0, 1, 1];
+      return line.split(',').slice(0, 3).join(',') + ',' + marks.join(',') + ',否,虚构依据';
+    });
+    writeFileSync(path, scores.join('\r\n') + '\r\n');
+  }
+  const after = join(dir, 'after');
+  const stale = run(packet, after, '--decisions', join(initial, 'decisions.csv'));
+  expect(stale.stderr).toContain('作品行缺失');
+  expect(existsSync(after)).toBe(false);
+  const scored = join(dir, 'scored');
+  expect(run(packet, scored).status).toBe(0);
+  const template = read(join(scored, 'decisions.csv'));
+  expect(template).toContain(target + ',2/0/1/1/否,0/2/1/1/否');
+  const copy = join(dir, 'decisions.csv');
+  writeFileSync(copy, template.replace(/,{8}\r?\n$/, ',1,1,1,1,否,复核证据,R2,是\n'));
+  expect(run(packet, after, '--decisions', copy).status).toBe(0);
+  expect(read(join(after, 'summary.md'))).toContain('差值分布　0 共 1 份');
+  expect(read(join(scored, 'decisions.csv'))).toBe(template);
 });
 
 it('does not count early, exposed, hinted or unknown cases as independent D14 pairs', () => {
@@ -181,7 +223,9 @@ it('keeps a separately supplied form out of its counterpart and checks the origi
   task.transfer.brief = 'changed after handout';
   write(file, { F99: task });
   expect(() => prepare(batch, join(folder, 'wrong'), file)).toThrow();
-  for (const bad of [{}, { C105: task }, { '../x': task }, { F99: { ...task, transfer: task.main } }]) {
+  const duplicate = { ...task, main: { ...task.main, table: [['时间', '数量'], [1, 2]] },
+    transfer: { ...task.transfer, table: [['时间', '数量'], ['1', ' 2 ']] } };
+  for (const bad of [{}, { F99: duplicate }, { C105: task }, { '../x': task }, { F99: { ...task, transfer: task.main } }]) {
     write(file, bad);
     expect(() => exportWorksheets(file, join(folder, 'unsafe'))).toThrow();
     expect(existsSync(join(folder, 'unsafe'))).toBe(false);

@@ -24,8 +24,11 @@ export const assignmentSchema = z.strictObject({
   main: problem,
   transfer: problem,
 }).superRefine(({ main, transfer }, ctx) => {
+  // An external worksheet renders numeric and string cells with the same text.
+  const visible = (part: typeof main, field: 'table' | 'prompts' | 'reference') =>
+    JSON.stringify(field === 'table' ? part.table.map(row => row.map(String)) : part[field]);
   for (const field of ['table', 'prompts', 'reference'] as const) {
-    if (JSON.stringify(main[field]) === JSON.stringify(transfer[field])) {
+    if (visible(main, field) === visible(transfer, field)) {
       ctx.addIssue({ code: 'custom', path: ['transfer', field], message: 'Repeated main assignment' });
     }
   }
