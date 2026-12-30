@@ -50,8 +50,8 @@ function startStaticServer() {
   });
 }
 
-async function until(label, check) {
-  const deadline = Date.now() + 15000;
+async function until(label, check, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     const result = await check();
     if (result) return result;
@@ -435,6 +435,7 @@ async function run() {
   chrome.on('error', (err) => { startupError = err; });
 
   let client;
+  let discovery = 'waiting for DevToolsActivePort';
   try {
     const target = await until('isolated browser CDP target', async () => {
       if (startupError) throw startupError;
@@ -443,23 +444,27 @@ async function run() {
       if (!fs.existsSync(active)) return false;
       const port = Number(fs.readFileSync(active, 'utf-8').split('\n')[0]);
       if (!port) return false;
+      discovery = 'waiting for the local target list';
       // The active port file can precede a responsive DevTools HTTP endpoint on cold runners.
       // Only retry discovery, within until's startup deadline. Never replay page actions.
       try {
         const response = await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(3000) });
         if (!response.ok) throw new Error(`Chrome target discovery returned HTTP ${response.status}`);
-        return (await response.json()).find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
+        const targets = await response.json();
+        discovery = 'waiting for a page among ' + targets.length + ' targets';
+        return targets.find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
       } catch (error) {
         if (error.name !== 'TimeoutError' && !['ECONNREFUSED', 'ECONNRESET'].includes(error.cause?.code)) throw error;
         console.warn('Chrome target discovery still pending:', error.cause?.code ?? error.name);
         return false;
       }
-    });
+    }, 45000); // Allow cold Chrome startup on CI. Page checks still have 15 seconds each.
     client = new CdpClient(target.webSocketDebuggerUrl, baseUrl);
     await client.connect();
     await checkApp(client);
     console.log('E2E passed with no site resource, runtime or console errors.');
   } catch (err) {
+    if (!client) console.warn('Chrome startup stopped while', discovery);
     if (client && process.env.PMX_E2E_ARTIFACTS) {
       try {
         const dir = process.env.PMX_E2E_ARTIFACTS;
