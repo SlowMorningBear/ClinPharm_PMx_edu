@@ -35,7 +35,7 @@ export const OptimusErSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          拖动候选剂量（对比 240 / 480 / 960 mg）与胃肠道局部毒性斜率，实时观察吸收饱和与效用权衡
+          请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_OPT))}
@@ -89,11 +89,11 @@ export const OptimusErSimulator: React.FC = () => {
           />
           <div className="rounded-lg border border-indigo-100 bg-indigo-50/60 p-3 text-xs text-indigo-900">
             <div className="font-semibold">
-              模型建议最优效用剂量：{res.optimalDose_mg} mg QD
+              本演示网格中 CUI 最高的输入为 {res.optimalDose_mg} mg
             </div>
             <p className="mt-1 text-[11px] text-indigo-800/80">
-              当前所选 {inp.selectedDose_mg} mg 需每日吞服{' '}
-              <strong>{res.selectedPoint.tabletsPerDay} 片</strong>（120 mg/片），AUC 已达饱和上限的{' '}
+              按 {inp.tabletStrength_mg} mg/片向上取整为{' '}
+              <strong>{res.selectedPoint.tabletsPerDay} 片</strong>，仅用于表示负担。模型按输入的 {inp.selectedDose_mg} mg 计算，AUC 达饱和上限的{' '}
               <strong>{Math.round((res.selectedPoint.auc_ugHrMl / inp.aucMax_ugHrMl) * 100)}%</strong>。
             </p>
           </div>

@@ -141,8 +141,8 @@
     "simulatorType": "ddi_cqtc_lab",
     "simulatorTitleZh": "ICH M12 静态 DDI 机制实验室（受害者 fm / AUCR 与肇事者 R1 / R1,gut 红线引擎）",
     "simulatorPreset": {
-      "labelZh": "DDI-110 双轨实算：受害者 fm=0.78（AUCR=3.36×）& 肇事者 R1=1.056 / R1,gut=967",
-      "targetHintZh": "在 DDI 标签页核验 fm=0.78 下强抑制剂 AUCR，并对比 Imax,u=0.10 μM 推出的 R1 与 200 mg 推出的 R1,gut 数量级悬殊！",
+      "labelZh": "DDI-110 底物暴露倍数与系统、肠道抑制指标",
+      "targetHintZh": "选择 Part A。先固定抑制效率比较 fm，再分开改变 Dose 与 Ki,u。题内阈值仅供静态模型筛查。",
       "params": {
         "tab": "ddi",
         "fmCyp3a4": 0.78,
@@ -155,14 +155,112 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：探索受害者 AUCR 对 fm 的非线性雪崩效应——看懂为何 fm ≥ 0.80 极度危险",
-        "instructionZh": "加载默认预设（tab = ddi，fmCyp3a4 = 0.78，inhibitorEfficiency = 0.90），记下受害者 AUCR（约 3.36×）；随后将 fmCyp3a4 分别拖至 0.25（ICH M12 触发门槛）、0.50、0.78 与 0.95，观察 AUCR 随 fm 趋近 1.0 如何呈双曲线暴涨。",
-        "takeawayZh": "受害者 AUCR = 1 / (1 − fm·InhibEff) 是高度非线性的双曲线！当 fm = 0.25 时完全封锁也仅令 AUC 增至 1.33×；当 fm = 0.78 时 AUCR 跃升至 3.4–4.5×（中至强效敏感）；而一旦 fm = 0.95，强抑制剂即可令暴露暴涨 10–20 倍！"
+        "title": "实验 1 · 代谢占比的相同增量会带来相同影响吗？",
+        "instructionZh": "在固定抑制效率下比较底物理论暴露倍数 AUCR。观察 fm 增大时分母怎样变化。",
+        "takeawayZh": "本演示使用 AUCR = 1 / (1 − fm × f_inh)。fm 上升时，分母变小，相同的 fm 增量带来的 AUCR 增量逐渐增大。即使 fm 为 0.95，本题的抑制效率仍为 0.90。",
+        "task": {
+          "id": "C110-E1",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，选择 Part A，保留抑制效率 f_inh 为 0.90。",
+          "stepsZh": [
+            "记录 fm 为 0.78 时的「Object 理论暴露倍数 AUCR」，按 1 / (1 − fm × 0.90) 手算复核。",
+            "把「Object Drug CYP3A4 代谢占比 fm」依次调到 0.25、0.50、0.75 和 0.95，逐一记录 AUCR。",
+            "比较 0.25 到 0.50 与 0.50 到 0.75 两段的 AUCR 增量。"
+          ],
+          "checks": [
+            {
+              "labelZh": "fm 为 0.78 的 AUCR",
+              "value": 3.36,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.25 的 AUCR",
+              "value": 1.29,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.50 的 AUCR",
+              "value": 1.82,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.75 的 AUCR",
+              "value": 3.08,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fm 为 0.95 的 AUCR",
+              "value": 6.9,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "用相同的 0.25 增量比较，指出第二段上升更快。",
+            "区分抑制效率 0.90 与完全抑制。AUCR 只表达这个静态情景的倍数。"
+          ]
+        }
       },
       {
-        "title": "实验 2：对比血浆 R1（1.056）与肠腔 R1,gut（967）的千倍落差，测试剂量与 Ki,u 的敏感性",
-        "instructionZh": "保持 Ki,u = 1.8 μM、Imax,u = 0.10 μM 不变，查看顶部 R1（1.056 ≥ 1.02 触发）与 R1,gut（967 ≥ 11 剧烈触发）；尝试把口服剂量从 200 mg 降至 10 mg 或把 Ki,u 上调至 50 μM，观察何时 R1,gut 才最终回落到 11 安全线以下。",
-        "takeawayZh": "高剂量口服药（200 mg）溶解在 250 mL 胃肠液中形成的 Igut 可达 1,739 μM（比血浆游离峰浓高出 17,000 倍！），因此即使血浆 R1 看起来温顺（1.056），肠道 CYP3A4 首过抑制风险 R1,gut 仍可震天响——绝不可只看血浆浓度忘了算 R1,gut！"
+        "title": "实验 2 · 哪种操作能使 R1,gut 低于练习阈值？",
+        "instructionZh": "分别只改 Dose、只改 Ki,u 和同时改变两者，核对系统与肠道指标的响应。",
+        "takeawayZh": "本演示中 Dose 改变肠道估计浓度，系统游离峰浓则是独立输入。只改一项时肠道指标均未低于 11，联合改变时才低于 11。筛查结果不能单独判定真实风险。",
+        "task": {
+          "id": "C110-E2",
+          "simulatorType": "ddi_cqtc_lab",
+          "startZh": "载入本案参数，选择 Part A，确认 Dose 为 200 mg、Ki,u 为 1.8 µM、Imax,u 为 0.10 µM。",
+          "stepsZh": [
+            "记录起点的「系统抑制指标 R1」和「肠道抑制指标 R1,gut」。只把「口服最高单次剂量 Dose」调到 20 mg，记录两项。",
+            "按「重置」返回起点，只把「CYP3A4 可逆抑制常数 Ki,u」调到 20 µM，再读两项。",
+            "保持 Ki,u 为 20 µM，再把 Dose 调到 20 mg。对照 1.02 和 11 两个筛查阈值。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 R1",
+              "value": 1.056,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "起点 R1,gut",
+              "value": 967.18,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "只改 Dose 的 R1,gut",
+              "value": 97.62,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "只改 Ki,u 的 R1,gut",
+              "value": 87.96,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "同时改变的 R1",
+              "value": 1.005,
+              "tolerance": 0.0005,
+              "unit": "无量纲"
+            },
+            {
+              "labelZh": "同时改变的 R1,gut",
+              "value": 9.7,
+              "tolerance": 0.005,
+              "unit": "无量纲"
+            }
+          ],
+          "rubricZh": [
+            "列出三种改动各自的输入组合，指出仅联合改动让 R1,gut 低于 11。",
+            "说明 Imax,u 固定时单改 Dose 不改变 R1，不能据此推断真实系统暴露不随剂量变化。"
+          ]
+        }
       }
     ],
     "formulas": [

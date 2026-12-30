@@ -27,6 +27,7 @@ import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { MathFormula } from '@web/components/MathFormula';
+import { GuidedExercise } from '@web/components/GuidedExercise';
 import { CourseArtifactCard } from '@web/components/CourseArtifactCard';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import {
@@ -84,6 +85,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
 
   const [act, setAct] = useState<number>(initialAct);
+  const [simulatorVersion, setSimulatorVersion] = useState(0);
   const [caseFailed, setCaseFailed] = useState(false);
   const [caseRetries, setCaseRetries] = useState(0);
   const [references, setReferences] = useState<'idle' | 'loading' | 'error' | 'ready'>('idle');
@@ -714,7 +716,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 id="lesson-simulator" tabIndex={-1} className="scroll-mt-24 text-base font-bold text-slate-900">
                   {item.act3Quantitative.simulatorTitleZh}
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -727,6 +729,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               </span>
             </div>
             <SimulatorHost
+              key={simulatorVersion}
               type={item.act3Quantitative.simulatorType}
               preset={item.act3Quantitative.simulatorPreset}
               caseId={item.id}
@@ -735,7 +738,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Guided Experiments */}
           <div className="grid gap-4 md:grid-cols-2">
-            {item.act3Quantitative.guidedExperimentsZh.map((exp, idx) => (
+            {item.act3Quantitative.guidedExperimentsZh.map((exp, idx) => exp.task ? (
+              <GuidedExercise key={exp.task.id} title={exp.title} task={exp.task} takeaway={exp.takeawayZh}
+                onReset={() => {
+                  setSimulatorVersion(version => version + 1);
+                  document.getElementById('lesson-simulator')?.focus();
+                }}
+              />
+            ) : (
               <div key={idx} className="rounded-2xl border border-pharma-200 bg-pharma-50/50 p-4">
                 <div className="text-xs font-bold text-pharma-800">{exp.title}</div>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-700">

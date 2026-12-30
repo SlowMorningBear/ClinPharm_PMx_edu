@@ -186,6 +186,22 @@ async function checkApp(client) {
 
   await route('#/map', '六维能力雷达');
   await route('#/case/C105/act3', '已载入本案专属参数');
+  await wait('C105 has a three-reading exercise', () => document.querySelectorAll('#C105-E1 input').length === 3);
+  await click('核对读数');
+  await wait('Blank readings rejected', () => document.querySelector('#C105-E1 [role=status]').innerText.includes('0 / 3'));
+  await client.eval(() => {
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    document.querySelectorAll('#C105-E1 input').forEach((input, i) => {
+      setValue.call(input, [8, 7.771, 2.7][i]);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  });
+  await click('核对读数');
+  await wait('Numeric result independent of reasoning', () => document.querySelector('#C105-E1 [role=status]')
+    .innerText.includes('全部读数正确') && !document.querySelector('#C105-E1 details').open);
+  await click('恢复本案参数并重做本题');
+  await wait('Exercise reset', () => [...document.querySelectorAll('#C105-E1 input')].every(el => el.value === '')
+    && document.activeElement.id === 'lesson-simulator');
   await wait('Act 3 defers vault resources', () => performance.getEntriesByType('resource')
     .every((r) => !/(guidances|precedents)-/.test(r.name)));
   await route('#/case/C106', '中文场景导读与核心矛盾');

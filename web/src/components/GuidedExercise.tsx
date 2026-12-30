@@ -1,0 +1,85 @@
+import { useRef, useState } from 'react';
+import type { GuidedTask } from '@library/schema/schemas';
+
+export function matchesReading(input: string, { value, tolerance }: GuidedTask['checks'][number]): boolean {
+  if (!input.trim()) return false;
+  const reading = Number(input);
+  if (!Number.isFinite(reading)) return false;
+  if (tolerance === 0) return reading === value;
+  // A decimal right on the accepted boundary can round outward in binary.
+  const rounding = Number.EPSILON * Math.max(Math.abs(value), Math.abs(reading), tolerance);
+  return Math.abs(reading - value) <= tolerance + rounding;
+}
+
+interface ExerciseProps {
+  title: string;
+  task: GuidedTask;
+  takeaway: string;
+  onReset: () => void;
+}
+
+export function GuidedExercise({ title, task, takeaway, onReset }: ExerciseProps) {
+  const [answers, setAnswers] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const reference = useRef<HTMLDetailsElement>(null);
+  const results = task.checks.map((check, i) => matchesReading(answers[i] ?? '', check));
+  const correct = results.filter(Boolean).length;
+  return (
+    <section id={task.id} aria-labelledby={task.id + '-title'}
+      className="min-w-0 space-y-3 rounded-2xl border border-pharma-200 bg-pharma-50/50 p-4 text-sm leading-relaxed text-slate-800">
+      <h3 id={task.id + '-title'} className="font-bold text-pharma-800">{title}</h3>
+      <p><strong>起点　</strong>{task.startZh}</p>
+      <ol className="list-decimal space-y-1 pl-5">
+        {task.stepsZh.map((step, i) => <li key={i}>{step}</li>)}
+      </ol>
+      {task.checks.length > 0 && (
+        <form className="space-y-2" noValidate onSubmit={event => {
+          event.preventDefault();
+          setSubmitted(true);
+        }}>
+          {task.checks.map((check, i) => {
+            const id = task.id + '-reading-' + i;
+            return (
+              <div key={id} className="rounded-xl bg-white p-2.5">
+                <label htmlFor={id} className="block font-medium">{check.labelZh}（{check.unit}）</label>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <input type="number" step="any" id={id} required
+                    className="min-h-10 w-32 rounded border border-slate-400 bg-white p-2 text-slate-900"
+                    aria-describedby={id + '-hint'} aria-invalid={submitted && !results[i]}
+                    value={answers[i] ?? ''} onChange={event => {
+                      const next = answers.slice();
+                      next[i] = event.target.value;
+                      setAnswers(next);
+                      setSubmitted(false);
+                    }} />
+                  <span id={id + '-hint'} className="text-xs">
+                    {check.tolerance === 0 ? '须完全一致' : '允许误差 ±' + check.tolerance}
+                    {submitted && (results[i] ? ' · 正确' : answers[i] ? ' · 请复算' : ' · 请填写数字')}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+          <button className="rounded-lg bg-blue-800 px-4 py-2 font-semibold text-white" type="submit">核对读数</button>
+          <p role="status" className="font-medium">{submitted && (
+            correct === results.length ? '全部读数正确，请继续自评推理。' : '已答对 ' + correct + ' / ' + results.length + ' 项，请核对单位和操作顺序。'
+          )}</p>
+        </form>
+      )}
+      <details ref={reference} className="rounded-lg bg-white p-3">
+        <summary className="cursor-pointer font-semibold">推理自评与参考解答</summary>
+        <ul className="my-2 list-disc space-y-1 pl-5">
+          {task.rubricZh.map((criterion, i) => <li key={i}>{criterion}</li>)}
+        </ul>
+        <p>{takeaway}</p>
+      </details>
+      <button type="button" className="min-h-10 rounded-lg border border-blue-700 px-3 font-medium text-blue-800"
+        onClick={() => {
+          setAnswers([]);
+          setSubmitted(false);
+          if (reference.current) reference.current.open = false;
+          onReset();
+        }}>恢复本案参数并重做本题</button>
+    </section>
+  );
+}

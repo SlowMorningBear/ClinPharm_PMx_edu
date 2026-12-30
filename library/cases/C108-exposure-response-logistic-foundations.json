@@ -141,8 +141,8 @@
     "simulatorType": "optimus_er_tradeoff",
     "simulatorTitleZh": "Exposure-Response（E-R）疗效平台 vs 毒性陡坡与临床净效用权衡模拟器",
     "simulatorPreset": {
-      "labelZh": "ERX-108 150 mg vs 300 mg vs 450 mg 疗效平台期与毒性陡坡净效用反转",
-      "targetHintZh": "拖动候选剂量依次对比 150 mg、300 mg 与 450 mg，观察 ORR 已近平台而毒性概率与净临床效用如何发生显著反转。",
+      "labelZh": "ERX-108 三个模拟输入点的响应与效用比较",
+      "targetHintZh": "用指标卡比较 180、300、480 mg 三个连续模型输入点。折线只采样预设网格，片数是按本题片规向上取整的演示。",
       "params": {
         "selectedDose_mg": 300,
         "d50Abs_mg": 160,
@@ -155,14 +155,99 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：对比 150 mg、300 mg 与 450 mg——亲眼见证「疗效几乎不涨、毒性一路飙升」的净效用反转",
-        "instructionZh": "加载默认预设（selectedDose = 300 mg，EC50 = 28 μg·h/mL，Emax = 48%，毒性斜率 = 0.25），记录 300 mg 下的预测 ORR、毒性概率与净效用；随后分别将剂量向右拖至 450 mg（商业冲动方案）和向左拖至 150–225 mg（优化方案），观察三条曲线的相对位移。",
-        "takeawayZh": "一旦稳态暴露超过 1.5–2× EC50 进入疗效上肩平台，继续把剂量从 150–225 mg 翻倍拉到 300–450 mg 仅换来微乎其微的 ORR 边际增量，却要付出毒性概率与片剂负担成倍攀升的沉重代价，净临床效用（CUI）不升反降！"
+        "title": "实验 1 · 把疗效变化和不良事件变化放在一起读",
+        "instructionZh": "比较三个模拟输入点的预测客观缓解率、预测 Grade ≥3 AE 和效用指数。只用上方指标卡读取当前值。",
+        "takeawayZh": "从 180 到 480 mg，模型的 ORR 上升 4.8 个百分点，Grade ≥3 AE 上升 27.2 个百分点。CUI 为 ORR 减去 1.2 倍 AE 百分数，结果取决于这项权重。",
+        "task": {
+          "id": "C108-E1",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数，确认疗效半数暴露 EC50,eff 为 28 µg·h/mL，胃肠道毒性斜率为 0.25。",
+          "stepsZh": [
+            "先记录预设 300 mg 的 ORR、Grade ≥3 AE 和「每日服药负担」卡下方的 CUI。",
+            "把「评估候选剂量」调到 180 mg，再调到 480 mg，各记录同样三项。用两个端点的百分数相减。",
+            "核对三个 CUI 的大小顺序。手算时注意卡片中的百分数已经舍入。"
+          ],
+          "checks": [
+            {
+              "labelZh": "180 mg 的 CUI",
+              "value": 3.2,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "300 mg 的 CUI",
+              "value": -7.6,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "480 mg 的 CUI",
+              "value": -24.7,
+              "tolerance": 0.05,
+              "unit": "分"
+            },
+            {
+              "labelZh": "从 180 到 480 mg 的 ORR 变化",
+              "value": 4.8,
+              "tolerance": 0.1,
+              "unit": "个百分点"
+            },
+            {
+              "labelZh": "从 180 到 480 mg 的 AE 变化",
+              "value": 27.2,
+              "tolerance": 0.1,
+              "unit": "个百分点"
+            }
+          ],
+          "rubricZh": [
+            "用百分点报告两个端点的差异，说明效用下降的原因。",
+            "指出 CUI 是题设权重形成的比较指标，不能把网格最高分当作个体治疗建议。"
+          ]
+        }
       },
       {
-        "title": "实验 2：改变疗效 EC50 与毒性斜率，辨识何时该降剂、何时绝不可盲目降剂",
-        "instructionZh": "将毒性斜率保持在 0.25，把疗效 EC50 从 28 μg·h/mL 上调至 60 μg·h/mL，再对比 150 mg 与 300 mg 的净效用；体会为何必须依据真实无混杂 E-R 参数（而非主观拍脑袋）决定最优剂量。",
-        "takeawayZh": "只有当暴露已经跨过真实 EC50 进入平台区（如随机双剂量证实 150 mg 与 300 mg 疗效持平）时，降剂才能收获「疗效不减、毒性减半」的红利；若尚未进入平台，盲目降剂反而会折损疗效。"
+        "title": "实验 2 · 改变 EC50 后，哪个输出不动？",
+        "instructionZh": "只改变疗效半数暴露，检查药动、疗效和不良事件三项读数，说明模型中哪些关系彼此独立。",
+        "takeawayZh": "固定输入下，EC50 升高使相同 AUC 对应的 ORR 降低。该参数未进入本模型的吸收或不良事件方程，AUC 和 AE 概率因此不变。",
+        "task": {
+          "id": "C108-E2",
+          "simulatorType": "optimus_er_tradeoff",
+          "startZh": "载入本案参数，保留评估候选剂量 300 mg 和胃肠道毒性斜率 0.25。",
+          "stepsZh": [
+            "记录 EC50,eff 为 28 µg·h/mL 时的 AUCss、ORR、Grade ≥3 AE 和 CUI。",
+            "只将「疗效半数暴露 EC50,eff」调到 60 µg·h/mL，再次记录四项，找出不变的两项。"
+          ],
+          "checks": [
+            {
+              "labelZh": "EC50 为 60 时的 AUCss",
+              "value": 58.7,
+              "tolerance": 0.005,
+              "unit": "µg·h/mL"
+            },
+            {
+              "labelZh": "EC50 为 60 时的 ORR",
+              "value": 23.6,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "EC50 为 60 时的 Grade ≥3 AE",
+              "value": 36.4,
+              "tolerance": 0.05,
+              "unit": "%"
+            },
+            {
+              "labelZh": "EC50 为 60 时的 CUI",
+              "value": -20.1,
+              "tolerance": 0.05,
+              "unit": "分"
+            }
+          ],
+          "rubricZh": [
+            "指出 ORR 从 36.1% 降到 23.6%，CUI 下降，AUCss 和 AE 概率保持不变。",
+            "能说明这是当前方程的结构性假设，不能直接证明真实人群存在同样的独立关系。"
+          ]
+        }
       }
     ],
     "formulas": [

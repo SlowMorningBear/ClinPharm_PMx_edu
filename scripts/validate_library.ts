@@ -70,6 +70,15 @@ function main() {
 
   const errors: string[] = [];
   errors.push(...validateCourseArtifacts(cases));
+  const exercises = cases.flatMap(c => c.act3Quantitative.guidedExperimentsZh);
+  const migrated = exercises.filter(e => e.task).length;
+  console.log('Guided tasks:', migrated, 'of', exercises.length, 'structured,', exercises.length - migrated, 'legacy.');
+  for (const lesson of cases) {
+    if (/^C(10[5-9]|11[0-2])$/.test(lesson.id) &&
+        lesson.act3Quantitative.guidedExperimentsZh.some(e => !e.task)) {
+      errors.push(lesson.id + ' must retain all structured foundation exercises');
+    }
+  }
 
   for (const p of precedents) {
     for (const gid of p.relatedGuidanceIds) {

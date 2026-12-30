@@ -151,46 +151,44 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 label="Object 理论暴露倍数 AUCR"
                 value={`${ddiRes.objectAucr}×`}
                 tone={ddiRes.objectAucr >= 2 ? 'rose' : ddiRes.objectClinicalStudyNeeded ? 'amber' : 'emerald'}
-                sub={ddiRes.objectClinicalStudyNeeded ? 'fm ≥ 0.25：触发临床/PBPK 评估' : 'fm < 0.25：通常可豁免'}
+                sub={ddiRes.objectClinicalStudyNeeded ? 'fm ≥ 0.25，达到题设阈值' : 'fm < 0.25，低于题设阈值'}
               />
               <KpiCard
                 label="系统抑制指标 R1"
                 value={`${ddiRes.r1Systemic}`}
                 tone={ddiRes.r1SystemicTriggersEvaluation ? 'rose' : 'emerald'}
-                sub="ICH M12 阈值：≥ 1.02"
+                sub="本演示筛查阈值为 R1 ≥ 1.02"
               />
               <KpiCard
                 label="肠道抑制指标 R1,gut"
                 value={`${ddiRes.r1Gut}`}
                 tone={ddiRes.r1GutTriggersEvaluation ? 'rose' : 'emerald'}
-                sub={`Igut = ${ddiRes.igut_uM} µM (阈值 ≥ 11)`}
+                sub={`Igut = ${ddiRes.igut_uM} µM，筛查阈值为 R1,gut ≥ 11`}
               />
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-700">
-              <h5 className="font-bold text-slate-900">ICH M12（2024）自动化监管决策解读</h5>
+              <h5 className="font-bold text-slate-900">静态模型筛查演示</h5>
               <ul className="mt-2 space-y-2">
                 <li className="flex items-start gap-2">
                   <span className={`mt-0.5 inline-block h-2 w-2 rounded-full ${ddiRes.objectClinicalStudyNeeded ? 'bg-rose-500' : 'bg-emerald-500'}`} />
                   <span>
-                    <strong>作为 Object Drug（底物）：</strong>
+                    <strong>Object Drug（底物）</strong>{' '}
                     当前 fm = {ddiIn.fmCyp3a4} {ddiRes.objectClinicalStudyNeeded ? '≥ 0.25' : '< 0.25'}。
-                    {ddiRes.objectClinicalStudyNeeded
-                      ? ` 强效抑制剂下预测 AUCR = ${ddiRes.objectAucr}×，须以强效抑制剂（如伊曲康唑）临床研究锚定 Simcyp/PK-Sim PBPK 模型，再由 PBPK 外推中效抑制剂以豁免多余临床试验。`
-                      : ' 代谢途径分散，无需针对该单一酶开展专门临床 DDI 研究。'}
+                    在抑制效率 {ddiIn.inhibitorEfficiency} 下，模型预测 AUCR 为 {ddiRes.objectAucr}×。
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className={`mt-0.5 inline-block h-2 w-2 rounded-full ${ddiRes.r1SystemicTriggersEvaluation || ddiRes.r1GutTriggersEvaluation ? 'bg-amber-500' : 'bg-emerald-500'}`} />
                   <span>
-                    <strong>作为 Precipitant Drug（抑制剂）：</strong>
-                    系统 R1 = {ddiRes.r1Systemic}（红线 1.02），肠道 R1,gut = {ddiRes.r1Gut}（红线 11）。
-                    {ddiRes.r1SystemicTriggersEvaluation || ddiRes.r1GutTriggersEvaluation
-                      ? ' 已触发警戒线，需进入动态 PBPK 模型评估或以敏感 CYP3A 底物（咪达唑仑）开展临床验证。'
-                      : ' 未触发抑制红线，可免除可逆抑制临床评估。'}
+                    <strong>Precipitant Drug（抑制剂）</strong>{' '}
+                    系统 R1 {ddiRes.r1SystemicTriggersEvaluation ? '达到' : '低于'}题设阈值 1.02，
+                    肠道 R1,gut {ddiRes.r1GutTriggersEvaluation ? '达到' : '低于'}题设阈值 11。
+                    本演示独立设定 Imax,u 和 Dose，按舍入前的数值比较阈值。
                   </span>
                 </li>
               </ul>
+              <p className="mt-2">本演示用于比较模型输入的影响，不能据此决定研究豁免或用药方案。</p>
             </div>
           </div>
         </div>

@@ -148,10 +148,10 @@
   },
   "act3Quantitative": {
     "simulatorType": "organ_impairment_label",
-    "simulatorTitleZh": "器官功能不全（fe 肾排占比 + 游离分数 fu 漂移）暴露比与 USPI 减量定标仿真器",
+    "simulatorTitleZh": "肾排占比 fe 和游离分数 fu 对总暴露比与游离暴露比的影响",
     "simulatorPreset": {
-      "labelZh": "CARD-112 肾排 fe=0.62 + 肝损低白蛋白 fu 0.05→0.08 游离暴露越界核验",
-      "targetHintZh": "对比不同肾功能下由 fe=0.62 缓冲后的总暴露比，并观察肝损 fu 漂移令游离 AUCu 突破 2.0× 安全上限。",
+      "labelZh": "CARD-112 肾排占比与游离分数对两种暴露比的影响",
+      "targetHintZh": "先看 Moderate RI 行中总暴露与游离暴露的差异。重置后比较两行 HI，核对重度游离分数滑块影响的是哪一行。",
       "params": {
         "standardDose_mg": 100,
         "feRenal": 0.62,
@@ -163,14 +163,104 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1：用 fe = 0.62 打破「eGFR 降 50% 就必须减半剂量」的直觉陷阱",
-        "instructionZh": "保持默认预设（标准剂量 100 mg、fe_renal = 0.62、安全上限 2.0×、疗效下限 0.65×）。观察中度肾损（肾功能降至正常 45%–50%）时，因仍有 38% 经肝脏非肾途径清除，总清除率衰减因子 Q = 1 - 0.62 × (1 - 0.50) = 0.69，AUC 仅上升约 1.45×（未突破 2.0× 安全上限），而若此时贸然减半至 50 mg 则暴露跌至 0.72× 逼近疗效边缘；再拖动 fe 滑块升至 0.90，观察高肾排药物（如头孢类）为何在中度肾损就必须立刻阶梯减量。",
-        "takeawayZh": "肾损暴露增幅不是由肾功能单独决定，而是由「肾功能残余比 × 肾排占比 fe」共同决定！fe 越高，肾损暴露放大越剧烈；fe < 0.30 的非肾排药即便重度肾损往往也变动温和。"
+        "title": "实验 1 · 总暴露恰好到线时，游离暴露在哪里？",
+        "instructionZh": "固定游离分数和题设上限，只改变肾排占比。记录中度肾损场景下的两列暴露比。",
+        "takeawayZh": "本演示给中度肾损场景设置了固定的游离分数倍率。总暴露比恰好到线时，游离暴露比可能已越过上限。",
+        "task": {
+          "id": "C112-E1",
+          "simulatorType": "organ_impairment_label",
+          "startZh": "载入本案参数，核对 fe,renal 为 0.62，上限为 2×。只读表格中缩放前的两列比值。",
+          "stepsZh": [
+            "在 Moderate RI（eGFR 30–59）行，抄下 Total Ratio 和 Unbound Ratio。用两者相除估计游离分数倍率。",
+            "把「肾脏原形排泄占比 fe,renal」移至 0.90，再读同一行。分别比较两列与 2× 的大小，说明本题用哪一列判断越界。"
+          ],
+          "checks": [
+            {
+              "labelZh": "fe 为 0.62 时的 Moderate RI 总暴露比",
+              "value": 1.56,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fe 为 0.62 时的 Moderate RI 游离暴露比",
+              "value": 1.8,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fe 为 0.90 时的 Moderate RI 总暴露比",
+              "value": 2,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "fe 为 0.90 时的 Moderate RI 游离暴露比",
+              "value": 2.3,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "指出总暴露比恰好到达 2×，而判断所用的游离暴露比超过 2×。本行游离暴露比约为总暴露比的 1.15 倍。",
+            "本演示假定中度肾损时肾清除保留 45%，其他清除保留 95%。增加肾排占比会降低加权清除比例，升高总暴露比。"
+          ]
+        }
       },
       {
-        "title": "实验 2：揭开高蛋白结合药物在肝损低白蛋白下的「总 AUC 假安全 vs 游离 AUCu 真超标」",
-        "instructionZh": "保持 fu_normal = 0.05，将 fu_impaired 设为 0.08（还原 Child-Pugh B 患者白蛋白从 4.2 降至 2.9 g/dL 时的游离分数上升 1.60×）。对比图表中「总暴露比（1.35×，看似绿灯）」与「游离暴露比 AUCu（1.35 × 1.60 = 2.16×，红灯越过 2.0× 安全上限）」，验证为何必须将中度肝损剂量下调至 50 mg QD（使游离 AUCu 回调至 1.08×，完美落回安全有效甜点窗）。",
-        "takeawayZh": "对于血浆蛋白结合率 ≥80%（fu ≤ 0.20）的药物，肝损与重度肾损定标必须看游离暴露 AUCu = AUC_total × fu；忽略 fu 漂移是最常见的新手致错雷区！"
+        "title": "实验 2 · 重度游离分数滑块会改变哪些肝损读数？",
+        "instructionZh": "比较中度与重度肝损行，核对游离分数变化能否单独解释两列比值的差异。",
+        "takeawayZh": "本演示只让重度行响应游离分数滑块。中度行固定的倍率属于题设，不能据此推断真实人群的结合率。",
+        "task": {
+          "id": "C112-E2",
+          "simulatorType": "organ_impairment_label",
+          "startZh": "载入本案参数，确认 fe,renal 为 0.62，fu,normal 为 0.05，fu,impaired 为 0.08。",
+          "stepsZh": [
+            "分别记录 Moderate HI（Child-Pugh B）和 Severe HI（Child-Pugh C）两行的 Total Ratio 与 Unbound Ratio。找出哪一行游离暴露比超过 2×。",
+            "只把「重度肝/肾损游离分数 fu,impaired」降到 0.05。重读两行，检查总暴露比是否变化、哪一行的游离暴露比与总暴露比相等。"
+          ],
+          "checks": [
+            {
+              "labelZh": "起点 Moderate HI 总暴露比",
+              "value": 1.23,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "起点 Moderate HI 游离暴露比",
+              "value": 1.6,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "起点 Severe HI 总暴露比",
+              "value": 1.46,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "起点 Severe HI 游离暴露比",
+              "value": 2.34,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后 Moderate HI 游离暴露比",
+              "value": 1.6,
+              "tolerance": 0.005,
+              "unit": "×"
+            },
+            {
+              "labelZh": "调整后 Severe HI 游离暴露比",
+              "value": 1.46,
+              "tolerance": 0.005,
+              "unit": "×"
+            }
+          ],
+          "rubricZh": [
+            "起点只有重度肝损行的游离暴露比超过上限。调整后两行总暴露比均不变，重度行的游离分数倍率从 1.6 变为 1。",
+            "中度肝损行使用固定倍率 1.3，因此其游离暴露比不随该滑块改变。本练习不能用于确定患者剂量。"
+          ]
+        }
       }
     ],
     "formulas": [
