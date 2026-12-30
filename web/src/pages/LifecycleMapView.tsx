@@ -65,9 +65,9 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
 
             <p className="max-w-2xl text-[14.5px] leading-relaxed text-[#444746]">
               整合 <strong className="font-semibold text-[#1f1f1f]">{LIBRARY_COUNTS.cases} 个分类分级旗舰实战案例（含 8 课 Track 0 入门阶梯与 45 课 Pre-IND/FIH 专题）</strong>、
-              <strong className="font-semibold text-[#1f1f1f]">40 套双重数学校验交互模拟器 + 12 套 PMx 脏数据/NONMEM 排错工坊</strong>、
+              <strong className="font-semibold text-[#1f1f1f]">{LIBRARY_COUNTS.simulators} 套交互模拟器与 {LIBRARY_COUNTS.clinic} 套 PMx 脏数据/NONMEM 排错工坊</strong>、
               <strong className="font-semibold text-[#1f1f1f]">
-                {LIBRARY_COUNTS.guidances} 份权威 FDA/ICH/EMA 指南与 {LIBRARY_COUNTS.precedents} 项真实审评先例
+                {LIBRARY_COUNTS.guidances} 份权威 FDA/ICH/EMA 指南与 {LIBRARY_COUNTS.precedents} 项审评与历史案例
               </strong>
               ，以及 <strong className="font-semibold text-[#1f1f1f]">9 原型 × 8 阶段新药研发定量模拟盘（Campaign War Room）</strong>——从入门基石到 FDA 上市申报一站贯通。
             </p>
@@ -93,7 +93,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-full border border-[#dadce0] bg-white px-5 py-2.5 text-sm font-medium text-[#1f1f1f] transition hover:bg-[#f8f9fa]"
               >
                 <FlaskConical className="h-4 w-4 text-[#1967d2]" />
-                定量实验室 (40 引擎)
+                定量实验室 ({LIBRARY_COUNTS.simulators} 引擎)
               </button>
             </div>
           </div>
@@ -101,9 +101,9 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
           {/* Clean Google Cloud-style Flat Metric Tiles */}
           <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
             <StatTile label="分类旗舰案例" value={`${LIBRARY_COUNTS.cases}`} sub={`${CURRICULUM_TRACKS.length} 大路线 · 入门至 Principal`} accent="text-[#1a73e8]" />
-            <StatTile label="交互定量引擎" value="40+12" sub="85 项 Python 校验 · 12 排错" accent="text-[#007b83]" />
-            <StatTile label="FDA / ICH / EMA 指南" value={`${LIBRARY_COUNTS.guidances}`} sub="274 条一手引用 0 死链" accent="text-[#137333]" />
-            <StatTile label="真实审评先例" value={`${LIBRARY_COUNTS.precedents}`} sub={`${LIBRARY_COUNTS.playbooks} 大职能协作剧本`} accent="text-[#7627bb]" />
+            <StatTile label="交互定量引擎" value={String(LIBRARY_COUNTS.simulators)} sub={String(LIBRARY_COUNTS.numericalChecks) + " 项数值对照 · " + LIBRARY_COUNTS.clinic + " 道排错题"} accent="text-[#007b83]" />
+            <StatTile label="FDA / ICH / EMA 指南" value={`${LIBRARY_COUNTS.guidances}`} sub={"全库 " + LIBRARY_COUNTS.citations + " 条引文记录"} accent="text-[#137333]" />
+            <StatTile label="审评与历史先例" value={`${LIBRARY_COUNTS.precedents}`} sub={`${LIBRARY_COUNTS.playbooks} 大职能协作剧本`} accent="text-[#7627bb]" />
           </div>
         </div>
 

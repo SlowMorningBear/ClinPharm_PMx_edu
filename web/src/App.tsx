@@ -151,7 +151,7 @@ export const App: React.FC = () => {
               <div className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight text-[#1f1f1f]">
                 PMx_edu
                 <span className="rounded-full bg-[#e6f4ea] px-2 py-0.5 text-[10px] font-medium text-[#137333]">
-                  Verified
+                  教学版
                 </span>
               </div>
               <div className="text-[11px] text-[#5f6368]">
@@ -312,11 +312,11 @@ export const App: React.FC = () => {
           <div className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-[#137333]" />
             <span>
-              PMx_edu · 本地权威知识库驱动 · {LIBRARY_COUNTS.auditEntries} 项独立核查记录保障（仅供临床药理教学与培训）
+              PMx_edu · {LIBRARY_COUNTS.auditEntries} 条历史台账记录，含批次记录（仅供临床药理教学与培训）
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">
-            {LIBRARY_COUNTS.cases} Programs · 40 Simulators · Campaign War Room · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
+            {LIBRARY_COUNTS.cases} Programs · {LIBRARY_COUNTS.simulators} Simulators · Campaign War Room · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
           </span>
         </div>
       </footer>

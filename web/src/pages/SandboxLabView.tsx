@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, FlaskConical, Link2, ShieldCheck, Wrench } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
-import { CASE_SUMMARIES } from '@web/data/libraryMeta';
+import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
 import { PmxClinicWorkbench } from '@web/components/PmxClinicWorkbench';
 import { useModeTabs } from '@web/components/useModeTabs';
@@ -66,7 +66,7 @@ const SIM_CARDS: Array<{
 ];
 
 const CATEGORIES: Array<{ id: SimCategory; label: string }> = [
-  { id: 'ALL', label: '全部模拟器 (40)' },
+  { id: 'ALL', label: '全部模拟器 (' + SIM_CARDS.length + ')' },
   { id: 'FIH_NOVEL', label: 'Pre-IND / FIH 与前沿模态 (9)' },
   { id: 'ONC_DOSE', label: '肿瘤剂量/Friberg/联合OS (6)' },
   { id: 'BRIDGE_BIOPHARM', label: '桥接、发育、吸入与局部 VBE (8)' },
@@ -132,7 +132,7 @@ export const SandboxLabView: React.FC<{
             Quantitative Pharmacology Interactive Sandbox
           </div>
           <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
-            定量药理与药代动力学交互模拟实验室（40 套双语言校验引擎）
+            定量药理与药代动力学交互模拟实验室（{LIBRARY_COUNTS.simulators} 套教学模拟器）
           </h1>
           <p className="mt-1 text-xs text-[#5f6368]">
             覆盖 Pre-IND/FIH 起始剂量三角互证、多物种异速缩放/IVIVE-AO、SAD/MAD 暴露封顶、hERG/MIST 核查，以及 MCP-Mod、新生儿成熟度、疫苗 CoP、经口吸入 PBBM、PopPK GOF、TDI-PBPK 与纵横联合 OS 全谱引擎。
@@ -150,7 +150,7 @@ export const SandboxLabView: React.FC<{
               }`}
             >
               <FlaskConical className="h-3.5 w-3.5" />
-              40 套定量模拟器
+              {LIBRARY_COUNTS.simulators} 套定量模拟器
             </button>
             <button
               type="button"
@@ -162,12 +162,12 @@ export const SandboxLabView: React.FC<{
               }`}
             >
               <Wrench className="h-3.5 w-3.5" />
-              NM-TRAN 脏数据 & NONMEM 排错工坊 ({completedClinicIds.length}/12)
+              NM-TRAN 脏数据 & NONMEM 排错工坊 ({completedClinicIds.length}/{LIBRARY_COUNTS.clinic})
             </button>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-4 py-2 text-xs font-medium text-[#137333]">
             <ShieldCheck className="h-4 w-4 text-[#137333]" />
-            85 项 Python ↔ TS 校验 · 12 套实战排错题
+            {LIBRARY_COUNTS.numericalChecks} 项 Python ↔ TS 数值对照 · {LIBRARY_COUNTS.clinic} 套实战排错题
           </div>
         </div>
       </div>
