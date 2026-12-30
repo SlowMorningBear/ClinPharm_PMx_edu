@@ -23,7 +23,7 @@ export function verificationScope(artifact: CourseArtifact): string {
         return '已用合成数据核对 SAEM 精修前后的区间覆盖率，未在 NONMEM 中编译或拟合。';
       }
       if (artifact.csv === 'C109_synthetic.csv') {
-        return '另用 300 人合成数据核对四个随机效应的群体拟合，未在 NONMEM 中编译或拟合。';
+        return '另用 300 人合成数据对照四个随机效应的 FOCEI 和 SAEM 拟合，未在 NONMEM 中编译或拟合。';
       }
       return '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
     case 'mrgsolve (R)':

@@ -37,11 +37,16 @@ def check(page, site, case, code, theme, out):
         title = '区间复核' if case == 'C58' else '完整拟合'
         review = card.get_by_role('link', name=title, exact=True)
         assert review.evaluate("a => a.getClientRects().length === 1"), (case, theme, 'split link')
-        target = f'docs/reviews/a4a058e/{case.lower()}.md'
+        target = 'docs/reviews/' + ('a4a058e/c58.md' if case == 'C58' else '4204924/README.md')
         assert review.get_attribute('href') == 'https://github.com/SlowMorningBear/PMx_edu/blob/main/' + target
         assert (Path(__file__).resolve().parents[1] / target).is_file()
         if case == 'C109':
-            assert '300 人合成数据' in card.inner_text() and 'MAXEVAL=0' in card.inner_text()
+            assert all(label in card.inner_text() for label in ('300 人合成数据', 'MAXEVAL=0', 'FOCEI', 'SAEM'))
+            page.evaluate('document.fonts.ready')
+            assert not page.locator('main .katex-error').count()
+            assert page.locator('main .katex-display').evaluate_all("""els =>
+              els.length === 2 && els.every(e => e.clientWidth > 0 && e.scrollWidth <= e.clientWidth + 1)
+            """), (case, theme, 'formula needs horizontal scrolling')
     assert card.evaluate("""e => [...e.querySelectorAll('button:not(details button),a,summary,h4,p')].every(x => {
       const box = x.getBoundingClientRect(), parent = e.getBoundingClientRect();
       return box.width && box.left >= parent.left && box.right <= parent.right

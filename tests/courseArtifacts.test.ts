@@ -54,7 +54,7 @@ describe('course artifact delivery', () => {
         expect(text).toContain('合成数据');
         expect(text).toContain('未在 NONMEM 中编译或拟合');
         if (artifact.csv === 'C58_synthetic.csv') expect(text).toContain('区间覆盖率');
-        if (artifact.csv === 'C109_synthetic.csv') expect(text).toContain('四个随机效应');
+        if (artifact.csv === 'C109_synthetic.csv') expect(text).toMatch(/四个随机效应.*FOCEI.*SAEM/);
         expect(artifact.mode).toBe('local');
       } else if (artifact.language === 'mrgsolve (R)') {
         expect(text).toContain(artifact.gap === 'bare-model' ? '单位脉冲' : '运行脚本');
