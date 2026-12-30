@@ -14,6 +14,7 @@ from measure_routes import local_only, new_page, serve, sync_playwright
 
 
 def download(page, button, filename, payload):
+    print(f'Checking {filename}', flush=True)
     with page.expect_download() as task:
         button.click()
     file = task.value
@@ -68,17 +69,21 @@ def main():
         binary = os.getenv('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
         browser = pw.chromium.launch(executable_path=binary)
         for width, height, theme in ((320, 700, 'dark'), (1366, 850, 'light')):
-            errors = []
-            page = new_page(browser, throttle=False)
-            local_only(page, site, errors)
-            page.on('pageerror', lambda e: errors.append(str(e)))
-            page.set_viewport_size(dict(width=width, height=height))
-            page.emulate_media(color_scheme=theme, reduced_motion='reduce')
-            page.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1','{theme}')")
             for case, code in codes.items():
-                check(page, site, case, code, theme, args.out)
-                assert not errors, (case, errors)
-            page.close()
+                # Isolate each three-file exercise. A single tab downloading 63
+                # files in rapid succession can hit Chrome's download limiter.
+                errors = []
+                page = new_page(browser, throttle=False)
+                try:
+                    local_only(page, site, errors)
+                    page.on('pageerror', lambda e: errors.append(str(e)))
+                    page.set_viewport_size(dict(width=width, height=height))
+                    page.emulate_media(color_scheme=theme, reduced_motion='reduce')
+                    page.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1','{theme}')")
+                    check(page, site, case, code, theme, args.out)
+                    assert not errors, (case, errors)
+                finally:
+                    page.close()
             print(f'{theme} {width}px: {len(codes)} cards and {3*len(codes)} downloads passed')
         browser.close()
 
