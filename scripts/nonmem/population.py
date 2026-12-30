@@ -62,13 +62,20 @@ def _objective(t, dv, weighted, onset, start, order):
     return nll
 
 
-def fit_population(rows, truth, kon, alternate=None):
+def observations(rows, kon):
+    if len(rows) != 4950 or any(r['ID'] != 1+i//11 for i, r in enumerate(rows)):
+        raise ValueError('Expected the ordered 450 x 11 synthetic dataset')
+
     def matrix(name):
         return np.array([row[name] for row in rows]).reshape(450, 11)
 
     time, dv, arm = map(matrix, ('TIME', 'DV', 'TRT'))
     duration = np.where(arm == 1, time, np.where(arm == 2, np.maximum(0, time-matrix('TSW')), 0))
-    obs = (time, dv, duration*matrix('PETCL'), -np.expm1(-kon*duration))
+    return time, dv, duration*matrix('PETCL'), -np.expm1(-kon*duration)
+
+
+def fit_population(rows, truth, kon, alternate=None):
+    obs = observations(rows, kon)
     start = np.array([np.log(3), np.log(.1), .15, .2, *np.log([.1, .2, .4])])
     for order in (9, 15, 21, 29, 39):
         objective = _objective(*obs, start, order)

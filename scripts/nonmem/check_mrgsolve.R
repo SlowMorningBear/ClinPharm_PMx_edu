@@ -1,4 +1,4 @@
-# Optional third check for all 18 compartment models. Run via check_course_nonmem.py.
+# Optional third check for all 19 compartment models. Run via check_course_nonmem.py.
 # We share the PK block's individual values. Events, derivatives, solver and
 # initialization are separate. Only active states are compared, never padded zeros.
 suppressPackageStartupMessages(library(mrgsolve))
@@ -22,7 +22,7 @@ if (lesson==88) X3_0 = R0;
 
 $ODE
 dxdt_X1 = dxdt_X2 = dxdt_X3 = dxdt_X4 = dxdt_X5 = dxdt_X6 = 0;
-if (lesson==11 || lesson==17 || lesson==21 || lesson==59) {
+if (lesson==11 || lesson==17 || lesson==21 || lesson==49 || lesson==59) {
   dxdt_X1 = -KA*X1;
   dxdt_X2 = KA*X1 - (CL/V)*X2;
   if (lesson==59) dxdt_X3 = H0*(1-EMAX*X2/(EC50*V+X2));

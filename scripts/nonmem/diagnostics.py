@@ -11,6 +11,10 @@ from .design import Trial
 from .linear import reference
 from .replay import predict
 
+# Freeze the data-generating design, independently of control-stream starts.
+C58_TRUTH = (3.2, .13, .30, .05, .5)
+C58_VARIANCES = (.09, .25, .36)
+
 
 def check_mixture(runs):
     """One latent class per subject. Compare log-sum-exp with the direct joint density."""
@@ -36,15 +40,16 @@ def recover(model, group):
     """Recover two known fixed effects from noiseless, independently generated predictions."""
     case = group[0][0].case
     if case == 'C58':
-        indices, guess, bounds = (2, 3), (.1, .25), ([0., -2.], [.95, 5.])
+        indices, guess, bounds = (2, 3), model.theta[2:4], ([0., -2.], [.95, 5.])
+        group = [(replace(t, theta=C58_TRUTH), ref) for t, ref in group]
     else:  # C109 reference subject
         group = group[:1]
         indices, guess, bounds = (0, 4), (5., .7), (.01, np.inf)
-    truth = np.take(model.theta, indices)
+    truth = np.take(group[0][0].theta, indices)
     target = [r['IPRED'] for trial, ref in group for r in ref(trial)]
 
     def residual(pair):
-        theta = list(model.theta)
+        theta = list(group[0][0].theta)
         for index, value in zip(indices, pair, strict=True):
             theta[index] = value
         fitted = [r['IPRED'] for t, _ in group for r in predict(model, replace(t, theta=tuple(theta)))]
@@ -65,9 +70,9 @@ def progression_population(model):
     for i in range(450):
         arm = i % 3
         cov = dict(TRT=arm, TSW=12., PETCL=rng.uniform(.6, 1.) if arm else 0.)
-        eta = tuple(rng.normal(size=2)*np.sqrt(model.variances['OMEGA']))
-        noise = rng.normal(0., np.sqrt(model.variances['SIGMA'][0]), size=len(times))
-        person = Trial('C58', 'synthetic-population', model.theta, cov, times, eta=eta,
+        eta = tuple(rng.normal(size=2)*np.sqrt(C58_VARIANCES[:2]))
+        noise = rng.normal(0., np.sqrt(C58_VARIANCES[2]), size=len(times))
+        person = Trial('C58', 'synthetic-population', C58_TRUTH, cov, times, eta=eta,
                        rows=tuple({'EPS(1)': value} for value in noise))
         for row in predict(model, person):
             fields = dict(ID=i+1, TIME=row['TIME'], DV=row['Y'], **cov)

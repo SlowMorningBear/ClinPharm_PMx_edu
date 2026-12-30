@@ -68,7 +68,7 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
         <p>{snippet.purposeZh}</p>
         <div className="space-y-1 rounded-lg border border-slate-200 bg-white p-3">
           <p><strong>目标环境　</strong>{artifact.environment}</p>
-          <p><strong>{template ? '模板列序' : '主要输入'}　</strong><code>{artifact.fields.join(template ? ', ' : ' · ')}</code></p>
+          <p><strong>{template ? '数据列序' : '主要输入'}　</strong><code>{artifact.fields.join(template ? ', ' : ' · ')}</code></p>
           <p><strong>{artifact.mode === 'skeleton' ? '模型目标' : '预期输出'}　</strong>{artifact.expected}</p>
           <p><strong>核验范围　</strong>{verificationScope(artifact)}</p>
         </div>
@@ -76,10 +76,11 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
         {artifact.note && <p className="font-medium text-amber-900">{artifact.note}</p>}
         {template && (
           <details>
-            <summary className="cursor-pointer font-semibold text-pharma-700">字段映射 · 仅表头，无观测数据</summary>
+            <summary className="cursor-pointer font-semibold text-pharma-700">字段说明与空白表头</summary>
             <ol className="mt-1 grid list-inside list-decimal gap-1 sm:grid-cols-2">
               {artifact.fields.map(field => <li key={field}><code>{field}</code>　{nonmemFields[field]}</li>)}
             </ol>
+            <button type="button" className="mt-2 underline" onClick={() => download(template)}>下载空白表头</button>
           </details>
         )}
         <p className="text-slate-600">脚本中的判断仅供课堂讨论。运行成功不代表模型已验证，不能据此作临床决策。</p>
@@ -91,9 +92,9 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
           <button type="button" className={action} onClick={() => download(source)}>
             <Download size={13} />下载 {source.filename}
           </button>
-          {template && <button type="button" className={action} onClick={() => download(template)}>
-            <Download size={13} />下载 {artifact.csv ? 'CSV 列头' : '草拟列头'}
-          </button>}
+          {artifact.csv && <a className={action} href={`./nonmem/${artifact.csv}`} download={artifact.csv}>
+            <Download size={13} />下载合成 CSV
+          </a>}
           <button type="button" className={action} onClick={copy}><Clipboard size={13} />复制代码</button>
         </div>
         {feedback && <p role="status">{feedback}</p>}

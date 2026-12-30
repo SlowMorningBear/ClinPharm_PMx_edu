@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the NONMEM cards, source downloads and empty CSV templates in a local build."""
+"""Check the NONMEM cards, source downloads, synthetic data and blank headers in a local build."""
 import argparse
 import os
 import re
@@ -32,7 +32,7 @@ def check(page, site, case, code, theme, out):
     assert card.locator('pre code').text_content() == code
     assert '未在 NONMEM 中编译或拟合' in card.inner_text()
     assert card.get_by_role('button', name='浏览器在线运行').count() == 0
-    assert card.evaluate("""e => [...e.querySelectorAll('button,summary,h4,p')].every(x => {
+    assert card.evaluate("""e => [...e.querySelectorAll('button:not(details button),a,summary,h4,p')].every(x => {
       const box = x.getBoundingClientRect(), parent = e.getBoundingClientRect();
       return box.width && box.left >= parent.left && box.right <= parent.right
         && x.scrollWidth <= x.clientWidth + 1;
@@ -42,14 +42,17 @@ def check(page, site, case, code, theme, out):
         page.screenshot(path=out / f'{case}-{theme}.png', animations='disabled')
     fields = card.locator('p code').inner_text().replace(', ', ',')
     csv = re.search(r'^\$DATA\s+(\S+)', code, re.M)
-    if csv:
-        header = re.search(r'^\$INPUT\s+([^\n;]+)', code, re.M)[1]
-        assert fields == ','.join(header.split())
+    assert csv and csv[1] == f'{case}_synthetic.csv'
+    header = re.search(r'^\$INPUT\s+([^\n;]+)', code, re.M)[1]
+    assert fields == ','.join(header.split())
+    payload = (Path(__file__).resolve().parents[1] / 'public/nonmem' / csv[1]).read_bytes()
+    assert len(payload.splitlines()) > 2 and payload.splitlines()[0].decode() == fields
+    download(page, card.get_by_role('link', name='下载合成 CSV'), csv[1], payload)
     card.locator('summary').click()
     assert fields.split(',') == card.locator('li code').all_text_contents()
     download(page, button, source, code.encode())
-    download(page, card.get_by_role('button', name=re.compile('下载 .*列头')),
-             csv[1] if csv else f'{case}_model_1_draft.csv', (fields+'\r\n').encode())
+    download(page, card.get_by_role('button', name='下载空白表头'),
+             f'{case}_header.csv', (fields+'\r\n').encode())
 
 
 def main():
@@ -76,7 +79,7 @@ def main():
                 check(page, site, case, code, theme, args.out)
                 assert not errors, (case, errors)
             page.close()
-            print(f'{theme} {width}px: {len(codes)} cards and {2*len(codes)} downloads passed')
+            print(f'{theme} {width}px: {len(codes)} cards and {3*len(codes)} downloads passed')
         browser.close()
 
 

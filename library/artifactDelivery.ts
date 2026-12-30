@@ -19,7 +19,9 @@ export const nonmemFields: Record<string, string> = {
 export function verificationScope(artifact: CourseArtifact): string {
   switch (artifact.language) {
     case 'NONMEM':
-      return '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
+      return artifact.csv === 'C58_synthetic.csv'
+        ? '已用合成数据对比 nlmixr2、nlme 与数值积分，未在 NONMEM 中编译或拟合。'
+        : '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
     case 'mrgsolve (R)':
       return artifact.gap === 'bare-model'
         ? '已用 mrgsolve 1.5.2 编译并检查单位脉冲响应。'
@@ -40,7 +42,7 @@ export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
     : artifact.language === 'Python' ? 'py' : 'R';
   const source: DownloadFile = { filename: `${stem}.${extension}`, body: snippet.code };
   const template: DownloadFile | undefined = artifact.language === 'NONMEM' ? {
-    filename: artifact.csv ?? `${stem}_draft.csv`,
+    filename: `${caseId}_header.csv`,
     body: artifact.fields.join(',') + '\r\n',
   } : undefined;
   let instructions: string;
@@ -49,10 +51,10 @@ export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
       instructions = `裸模型已改为 .cpp。将文件放在 R 工作目录，使用 mrgsolve::mread("${stem}", project = ".") 尝试编译。另需 R 入口、事件表与时间网格。预期列来自 $CAPTURE。`;
       break;
     case 'missing-data-block':
-      instructions = '未定义 $INPUT 或 $DATA。草拟列头仅供梳理输入，需核对变量、单位、记录类型及其余缺失控制段。';
-      break;
     case 'missing-csv':
-      instructions = `未附 ${artifact.csv} 的观测记录。模板按 $INPUT 原序列出表头，需自行核对单位、编码、控制段及缺失值规则。`;
+      instructions = '把控制流和合成 CSV 放到同一目录，保留文件名。' + (caseId === 'C58'
+        ? '本例用 450 个合成个体练习 FOCEI 拟合，固定起效速率。'
+        : '本例用 MAXEVAL=0 检查初值下的模型输出，不优化群体参数。');
       break;
     default:
       instructions = artifact.language === 'Python'
@@ -87,11 +89,12 @@ export function validateCourseArtifacts(
     if (language === 'NONMEM') {
       const input = code.match(/^\$INPUT[ \t]+([^\n;]+)/m)?.[1].trim().split(/\s+/);
       const filename = code.match(/^\$DATA[ \t]+(\S+)/m)?.[1];
-      if (mode !== 'skeleton' || fields.some(f => !nonmemFields[f]) ||
-        (gap === 'missing-csv'
-          ? !csv || filename !== csv || input?.join(',') !== fields.join(',')
-          : gap !== 'missing-data-block' || input || filename || csv)) {
-        errors.push(`${id} NONMEM template does not match $INPUT / $DATA`);
+      if (mode !== 'local' || !['missing-csv', 'missing-data-block'].includes(gap ?? '') ||
+          fields.some(f => !nonmemFields[f]) || csv !== `${id}_synthetic.csv` ||
+          filename !== csv || input?.join(',') !== fields.join(',') ||
+          !['PROBLEM', 'THETA', 'OMEGA', 'ESTIMATION', 'TABLE'].every(tag => code.includes('$' + tag + ' ') ||
+            code.includes('$' + tag + '\n')) || (code.includes('EPS(') && !code.includes('$SIGMA'))) {
+        errors.push(`${id} incomplete NONMEM control stream or mismatched data file`);
       }
     } else {
       const missing = fields.filter(f => !new RegExp(`\\b${f}\\b`).test(code));

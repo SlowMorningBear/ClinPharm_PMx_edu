@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import shutil
 import subprocess
 import sys
 from collections import defaultdict
@@ -14,7 +15,9 @@ from tempfile import TemporaryDirectory
 sys.dont_write_bytecode = True
 
 from nonmem import likelihood, linear, nonlinear
-from nonmem.diagnostics import check_mixture, recover, progression_population
+from nonmem.benchmark import NAMES, benchmark
+from nonmem.diagnostics import C58_TRUTH, C58_VARIANCES, check_mixture, recover
+from nonmem.examples import DIRECTORY, c58_variants, check_examples
 from nonmem.equations import read_model
 from nonmem.population import fit_population
 from nonmem.replay import predict
@@ -51,7 +54,9 @@ def compare(model, trial, reference):
         fields = set().union(trial.cov, *trial.rows)
         if fields.difference(model.inputs):
             raise ValueError(f'{trial.case}: scenario uses fields outside INPUT')
-    if model.theta and trial.theta != model.theta:
+    changed = tuple(i for i, (a, b) in enumerate(zip(model.theta, trial.theta, strict=True), 1)
+                    if a != b)
+    if changed != trial.changed_theta:
         raise ValueError(f'{trial.case}: starting values differ from the control stream')
     actual = list(predict(model, trial))
     checks = []
@@ -101,13 +106,16 @@ def run_mrgsolve(series):
                        cwd=folder, check=True, timeout=180)
 
 
-def run_population(model, out, nlme):
-    rows = list(progression_population(model))
-    theta = model.theta
-    variances = (*model.variances['OMEGA'], *model.variances['SIGMA'])
+def run_population(model, out, nlme, r_results):
+    # Fit the downloadable observations, already checked against a fresh PRED replay.
+    with (DIRECTORY / 'C58_synthetic.csv').open(encoding='ascii') as source:
+        rows = [{k: float(v) if k not in ('ID', 'TRT') else int(v) for k, v in row.items()}
+                for row in csv.DictReader(source)]
+    theta, variances = C58_TRUTH, C58_VARIANCES
+    if model.theta[4] != theta[4] or not model.fixed['THETA'][4]:
+        raise ValueError('All C58 estimators must use the same fixed KON')
     truth = (*theta[:4], *variances)
-    names = ('S0', 'ALPHA', 'FDM', 'ESYMP', 'IIV_S0', 'IIV_ALPHA', 'RESIDUAL')
-    results = [dict(parameter=k, simulated=v) for k, v in zip(names, truth, strict=True)]
+    results = [dict(parameter=k, simulated=v) for k, v in zip(NAMES, truth, strict=True)]
     alternate = None
     if nlme:
         with TemporaryDirectory() as directory:
@@ -124,8 +132,10 @@ def run_population(model, out, nlme):
     estimates, score = fit_population(rows, truth, theta[4], alternate)
     for r, estimate, z in zip(results, estimates, score, strict=True):
         r.update(quadrature=estimate, quadrature_z=z)
+    methods = benchmark(rows, theta[4], estimates, alternate, r_results)
     if out:
-        table(out / 'synthetic_C58.csv', rows)
+        table(out / 'methods_C58.csv', methods)
+        shutil.copyfile(DIRECTORY / 'C58_synthetic.csv', out / 'synthetic_C58.csv')
         table(out / 'fit_C58.csv', results)
 
 
@@ -136,7 +146,13 @@ def main():
     parser.add_argument('--mrgsolve', action='store_true', help='also compare compartment trajectories in R')
     parser.add_argument('--population', action='store_true', help='fit the synthetic C58 population')
     parser.add_argument('--nlme', action='store_true', help='also fit a synthetic C58 population in R')
+    parser.add_argument('--r-estimates', type=Path, action='append',
+                        help='score an nlmixr2est result CSV (repeat for extra runs)')
+    parser.add_argument('--write-examples', action='store_true',
+                        help='regenerate the checked-in synthetic CSV files before verifying')
     args = parser.parse_args()
+    if args.r_estimates:
+        args.population = True
     if (args.nlme or args.population) and args.case not in (None, 'C58'):
         parser.error('Population checks require C58')
     codes, groups = lessons(), scenarios()
@@ -144,11 +160,14 @@ def main():
         raise ValueError(f'{len(codes)} lessons. Coverage mismatch: {groups.keys() ^ codes.keys()}')
     if args.case and args.case not in codes:
         parser.error('unknown NONMEM case')
+    selected = {args.case: codes[args.case]} if args.case else codes
+    counts = check_examples(selected, groups, write=args.write_examples)
+    print(f'Validated {len(counts)} downloadable CSVs, {sum(counts.values())} synthetic rows')
     summary, inputs, results, series = [], [], [], []
-    for case in sorted(codes, key=lambda s: int(s[1:])):
-        if args.case and args.case != case:
-            continue
+    for case in sorted(selected, key=lambda s: int(s[1:])):
         model = read_model(codes[case])
+        if not any(t.theta == model.theta for t, _ in groups[case]):
+            raise ValueError(f'{case}: no baseline scenario for published THETA')
         records, checks, runs = 0, [], []
         for trial, reference in groups[case]:
             actual, compared = compare(model, trial, reference)
@@ -160,7 +179,7 @@ def main():
                 series.append((trial, model.size, actual))
         results.extend(checks)
         maximum = max(c['scaled'] for c in checks)
-        summary.append(dict(case=case, scenarios=len(runs), records=records, values=len(checks),
+        summary.append(dict(case=case, csv_rows=counts[case], scenarios=len(runs), records=records, values=len(checks),
                             max_abs='%.4g' % max(c['absolute'] for c in checks),
                             max_scaled='%.4g' % maximum))
         print(f'{case}: {len(runs)} scenarios, {records} records, {len(checks)} checks, '
@@ -173,12 +192,20 @@ def main():
         run_mrgsolve(series)
     if args.export:
         args.export.mkdir(exist_ok=True, parents=True)
+        models = args.export / 'lessons'
+        models.mkdir(exist_ok=True)
+        for case, code in selected.items():
+            (models / f'{case}_model_1.ctl').write_text(code, encoding='ascii')
+            shutil.copyfile(DIRECTORY / f'{case}_synthetic.csv', models / f'{case}_synthetic.csv')
+            if case == 'C58':
+                for filename in c58_variants(code):
+                    shutil.copyfile(DIRECTORY / filename, models / filename)
         table(args.export / 'summary.tsv', summary)
         table(args.export / 'comparisons.csv', results)
         (args.export / 'synthetic.json').write_text(json.dumps(inputs, indent=2, allow_nan=False)
                                                     + '\n', encoding='utf8')
     if args.population or args.nlme:
-        run_population(read_model(codes['C58']), args.export, args.nlme)
+        run_population(read_model(codes['C58']), args.export, args.nlme, args.r_estimates)
     print(f"Passed {len(summary)} lessons, {len(inputs)} synthetic scenarios, "
           f"{sum(s['records'] for s in summary)} records, {len(results)} comparisons")
 

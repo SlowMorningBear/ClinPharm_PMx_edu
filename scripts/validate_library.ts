@@ -7,6 +7,7 @@ import sourcePins from '../library/evidence/versions.json';
 import { assignments } from '../library/assignments/tasks';
 import { validateAssignments } from '../library/assignments/validate';
 import { CURRICULUM_TRACKS } from '../web/src/data/curriculumTracks';
+import { courseArtifacts } from '../library/courseArtifacts';
 import { validateCourseArtifacts } from '../library/artifactDelivery';
 import { validateLibraryStructure } from '../library/validation';
 import {
@@ -81,6 +82,16 @@ function main() {
   errors.push(...structure.errors);
   for (const warning of structure.warnings) console.warn(warning);
   errors.push(...validateCourseArtifacts(cases));
+  for (const [id, artifact] of Object.entries(courseArtifacts)) {
+    if (artifact.language !== 'NONMEM') continue;
+    const file = path.join(ROOT, 'public', 'nonmem', `${id}_synthetic.csv`);
+    const [header, ...rows] = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trimEnd().split(/\r?\n/) : [];
+    if (header !== artifact.fields.join(',') || !rows.length ||
+        rows.some(row => row.split(',').length !== artifact.fields.length ||
+          row.split(',').some(cell => !cell.trim() || !Number.isFinite(Number(cell))))) {
+      errors.push(`${id} missing or invalid NONMEM synthetic CSV`);
+    }
+  }
   errors.push(...validateAssignments(assignments, cases, CURRICULUM_TRACKS));
   const exercises = cases.flatMap(c => c.act3Quantitative.guidedExperimentsZh);
   const taskIds = new Set(exercises.map(e => e.task.id));
