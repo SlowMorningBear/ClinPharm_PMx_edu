@@ -44,6 +44,12 @@ export function buildEvidenceIndex(edition: Edition, pins: SourcePins) {
     const dependencies = Array.from(new Set([lesson.id, ...relatedGuidanceIds, ...relatedPrecedentIds,
       ...relatedPrecedentIds.flatMap(id => precedents.get(id)?.relatedGuidanceIds ?? []),
     ]));
+    const { citations: ownCitations, ...body } = lesson;
+    const inText = new Set(Array.from(JSON.stringify(body).matchAll(/PMID[\s:：]*(\d{6,9})/gi), m => m[1]));
+    const available = new Set(citations.filter(c => dependencies.includes(c.parent)).map(c => c.key));
+    for (const pmid of inText) {
+      if (!available.has('PMID ' + pmid)) throw new Error(lesson.id + ' missing linked citation for PMID ' + pmid);
+    }
     const changes = dependencies.filter(key => !pins[key] || pins[key] !== versions[key]);
     return { id: lesson.id, dependencies, changes, items: statements(lesson) };
   });

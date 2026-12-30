@@ -36,6 +36,13 @@ describe('Historical tags and current source dependencies', () => {
       expect(index.find(c => c.id === id)?.items.some(s => s.pmids.includes(pmid))).toBe(true);
     });
 
+  it('requires in-text PMIDs to be reachable from that lesson even if they occur elsewhere', () => {
+    const cases = structuredClone(edition.cases);
+    const lesson = cases.find(c => c.id === 'C106')!;
+    lesson.citations = lesson.citations.filter(c => c.identifier !== 'PMID 23887688');
+    expect(() => buildEvidenceIndex({ ...edition, cases }, pins)).toThrow('C106 missing linked citation for PMID 23887688');
+  });
+
   it('marks direct and transitive dependents without changing the status of unrelated materials', () => {
     const { cases, ...rest } = edition;
     const changed = structuredClone(rest);
