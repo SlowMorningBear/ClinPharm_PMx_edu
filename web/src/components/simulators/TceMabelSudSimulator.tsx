@@ -15,7 +15,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { RotateCcw, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { simulateTceMabel, simulateTceStepUpDosing } from '@web/engine/pkpdEngine';
 
 const DEFAULT_MABEL = {
@@ -70,7 +70,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Part B: Step-Up Dosing (SUD) IL-6 削峰模拟
+            Part B: Step-Up Dosing (SUD) IL-6 峰值比较
           </button>
         </div>
         <button
@@ -243,15 +243,11 @@ export const TceMabelSudSimulator: React.FC = () => {
             />
             <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-600">
               <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-                {sudRes.peakReductionPct >= 40 ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                ) : (
-                  <AlertTriangle className="h-4 w-4 text-amber-500" />
-                )}
-                IL-6 峰值削峰效果：{sudRes.peakReductionPct}%
+                IL-6 峰值相对降幅 {sudRes.peakReductionPct}%
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                调小 Step 1 起始剂量并拉出 3–4 天免疫脱敏窗口，可大幅削平首次达到目标剂量时的细胞因子风暴峰值。
+                比较两条曲线在 21 天模拟窗内各自的最高点。以直接全剂量峰值为基准，正值表示阶梯曲线峰值较低，负值表示较高。
+                这项模型比较不能预测临床 CRS 风险。
               </p>
             </div>
           </div>
@@ -261,17 +257,17 @@ export const TceMabelSudSimulator: React.FC = () => {
               <KpiCard
                 label="直接全剂量 IL-6 峰值"
                 value={`${sudRes.peakIl6Direct_pgMl} pg/mL`}
-                tone="rose"
-                sub="高发 Grade ≥3 CRS 风险"
+                tone="slate"
+                sub="相对降幅的比较基准"
               />
               <KpiCard
                 label="Step-Up 后 IL-6 峰值"
                 value={`${sudRes.peakIl6Sud_pgMl} pg/mL`}
-                tone="emerald"
-                sub={`峰值降低 ${sudRes.peakReductionPct}%`}
+                tone="indigo"
+                sub="阶梯曲线的模拟峰值"
               />
               <KpiCard
-                label="Day 21 稳态血药浓度"
+                label="Day 21 模拟血药浓度"
                 value={`${sudRes.day21ConcSud_nM} nM`}
                 tone="indigo"
                 sub={`对照组 ${sudRes.day21ConcDirect_nM} nM`}
@@ -280,7 +276,7 @@ export const TceMabelSudSimulator: React.FC = () => {
 
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="mb-2 text-xs font-semibold text-slate-700">
-                Cycle 1 血浆 IL-6 细胞因子风暴动态对比（直接全剂量 vs Step-Up Dosing）
+                Cycle 1 血浆 IL-6 模拟曲线（直接全剂量 vs Step-Up Dosing）
               </div>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -290,7 +286,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                     <YAxis fontSize={11} label={{ value: 'IL-6 (pg/mL)', angle: -90, position: 'insideLeft', fontSize: 11 }} />
                     <Tooltip formatter={(val: number, name: string) => [`${val} pg/mL`, name]} labelFormatter={(d) => `Day ${d}`} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <ReferenceLine y={500} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '高 CRS 警戒线', fill: '#d97706', fontSize: 10 }} />
+                    <ReferenceLine y={500} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: '教学参考线', fill: '#d97706', fontSize: 10 }} />
                     <Area
                       type="monotone"
                       dataKey="il6Direct_pgMl"

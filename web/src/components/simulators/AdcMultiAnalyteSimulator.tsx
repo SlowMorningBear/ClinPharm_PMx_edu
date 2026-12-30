@@ -23,6 +23,8 @@ const DEFAULT_ADC = {
   linkerDeconjRate_perDay: 0.035,
 };
 
+export const ADC_DDI_EXAMPLE = { ...DEFAULT_ADC, ddiAucFactor: 1.2 };
+
 export const AdcMultiAnalyteSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_ADC));
@@ -74,10 +76,10 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
           />
           <div className="flex flex-wrap gap-1.5 pt-1">
             <button
-              onClick={() => setInp({ ...DEFAULT_ADC, dose_mgKg: 5.4, ddiAucFactor: 1.22, renalFactor: 1.0 })}
+              onClick={() => setInp(ADC_DDI_EXAMPLE)}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
             >
-              预设：Enhertu + 强 CYP3A (+22%)
+              教学预设 · DDI 倍数 {ADC_DDI_EXAMPLE.ddiAucFactor.toFixed(2)}×
             </button>
             <button
               onClick={() => setInp({ ...DEFAULT_ADC, dose_mgKg: 6.4, ddiAucFactor: 1.0, renalFactor: 0.65 })}
