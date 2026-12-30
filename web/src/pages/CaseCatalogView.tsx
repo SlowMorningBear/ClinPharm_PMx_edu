@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import type { CatalogFilters } from '@web/utils/hashRouter';
 import {
   ArrowRight,
   CheckCircle2,
@@ -36,25 +37,20 @@ const MODALITIES: Modality[] = [
 
 interface CaseCatalogViewProps {
   completedCaseIds: string[];
-  initialTrack?: TrackId | 'ALL';
-  initialPhase?: DevelopmentPhase | 'ALL';
+  filters: CatalogFilters;
+  onFiltersChange: (filters: CatalogFilters) => void;
+  searchQuery: string;
+  onSearch: (value: string) => void;
   onSelectCase: (caseId: string) => void;
 }
 
 export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
-  completedCaseIds,
-  initialTrack = 'ALL',
-  initialPhase = 'ALL',
-  onSelectCase,
+  completedCaseIds, filters, onFiltersChange, searchQuery, onSearch, onSelectCase,
 }) => {
-  const [groupBy, setGroupBy] = useState<CatalogGroupBy>(
-    initialPhase !== 'ALL' ? 'PHASE' : 'TRACK'
-  );
-  const [selectedTrack, setSelectedTrack] = useState<TrackId | 'ALL'>(initialTrack);
-  const [selectedPhase, setSelectedPhase] = useState<DevelopmentPhase | 'ALL'>(initialPhase);
-  const [selectedModality, setSelectedModality] = useState<Modality | 'ALL'>('ALL');
-  const [onlyIncomplete, setOnlyIncomplete] = useState<boolean>(false);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const { track: selectedTrack = 'ALL', phase: selectedPhase = 'ALL',
+    modality: selectedModality = 'ALL', onlyIncomplete = false } = filters;
+  const groupBy = filters.group ?? (selectedPhase !== 'ALL' ? 'PHASE' : 'TRACK');
+  const update = (patch: CatalogFilters) => onFiltersChange({ ...filters, group: groupBy, ...patch });
 
   const filteredCases = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -158,7 +154,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
             ).map((btn) => (
               <button
                 key={btn.id}
-                onClick={() => setGroupBy(btn.id)}
+                onClick={() => update({ group: btn.id })}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                   groupBy === btn.id
                     ? 'bg-[#1a73e8] text-white shadow-sm'
@@ -178,7 +174,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => onSearch(e.target.value)}
               placeholder="检索案例关键词（MCP-Mod、Rhodin、Khoury、OIP、PROTAC、UGT1A1...）"
               className="w-full rounded-full border border-[#dadce0] bg-[#f0f4f9] py-2 pl-10 pr-4 text-xs text-[#1f1f1f] outline-none transition focus:border-[#1a73e8] focus:bg-white focus:ring-2 focus:ring-[#1a73e8]/20"
             />
@@ -187,7 +183,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 md:col-span-7">
             <select
               value={selectedTrack}
-              onChange={(e) => setSelectedTrack(e.target.value as TrackId | 'ALL')}
+              onChange={(e) => update({ track: e.target.value as TrackId | 'ALL' })}
               className="rounded-full border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#444746] outline-none focus:border-[#1a73e8]"
             >
               <option value="ALL">全部专题路线 ({CURRICULUM_TRACKS.length})</option>
@@ -200,7 +196,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
 
             <select
               value={selectedPhase}
-              onChange={(e) => setSelectedPhase(e.target.value as DevelopmentPhase | 'ALL')}
+              onChange={(e) => update({ phase: e.target.value as DevelopmentPhase | 'ALL' })}
               className="rounded-full border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#444746] outline-none focus:border-[#1a73e8]"
             >
               <option value="ALL">全部研发阶段 (6)</option>
@@ -213,7 +209,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
 
             <select
               value={selectedModality}
-              onChange={(e) => setSelectedModality(e.target.value as Modality | 'ALL')}
+              onChange={(e) => update({ modality: e.target.value as Modality | 'ALL' })}
               className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 outline-none focus:border-pharma-500"
             >
               <option value="ALL">全部模态 (7)</option>
@@ -228,7 +224,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               <input
                 type="checkbox"
                 checked={onlyIncomplete}
-                onChange={(e) => setOnlyIncomplete(e.target.checked)}
+                onChange={(e) => update({ onlyIncomplete: e.target.checked })}
                 className="h-3.5 w-3.5 rounded accent-pharma-600"
               />
               仅看未完成
@@ -237,11 +233,8 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
             {hasFilters && (
               <button
                 onClick={() => {
-                  setSelectedTrack('ALL');
-                  setSelectedPhase('ALL');
-                  setSelectedModality('ALL');
-                  setOnlyIncomplete(false);
-                  setSearchQuery('');
+                  onFiltersChange({});
+                  onSearch('');
                 }}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-600 hover:text-pharma-800"
               >

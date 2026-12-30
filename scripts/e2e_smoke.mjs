@@ -186,6 +186,11 @@ async function checkApp(client) {
 
   await route('#/map', '六维能力雷达');
   await route('#/case/C105/act3', '已载入本案专属参数');
+  await wait('Act 3 defers vault resources', () => performance.getEntriesByType('resource')
+    .every((r) => !/(guidances|precedents)-/.test(r.name)));
+  await route('#/case/C106', '中文场景导读与核心矛盾');
+  await route('#/case/C999/act1', '链接无效', '未找到该案例');
+  await wait('Unknown cases do not fall back to a lesson', () => !document.body.innerText.includes('中文场景导读与核心矛盾'));
   await route('#/case/C113/act1', 'BCS III');
   await route('#/case/C113/act3', '已载入本案专属参数');
   await wait('C113 simulated meal windows', () => [...document.querySelectorAll('[role=status]')].some((el) => {
@@ -257,6 +262,18 @@ async function checkApp(client) {
     && document.body.innerText.includes('LST-01') && !document.body.innerText.includes('QC-01')
     && [...document.querySelectorAll('pre code')].some((el) => el.innerText.includes('ERROR=134')));
 
+  await route('#/campaign?archetype=CD3_TCE&seed=0', 'PMX-CD3', '#0');
+  await click('随机新分子');
+  await wait('Campaign exposes its new seed', () => {
+    const seed = new URLSearchParams(location.hash.split('?')[1]).get('seed');
+    return Number(seed) > 0 && document.body.innerText.includes('#' + seed);
+  });
+  const randomConfig = await client.eval(() => location.hash);
+  await client.eval(() => history.back());
+  await wait('History restores seed zero', () => location.hash.endsWith('seed=0') && document.body.innerText.includes('#0'));
+  await client.eval(() => history.forward());
+  await wait('History restores the random configuration', (hash) => location.hash === hash
+    && document.body.innerText.includes('#' + new URLSearchParams(hash.split('?')[1]).get('seed')), randomConfig);
   await route('#/campaign?archetype=CD3_TCE&seed=202604', 'Campaign War Room', 'PMX-CD3', '#202604');
   await click('空降 Stage 3 PopPK');
   await click('启动 8 阶段');
@@ -276,7 +293,7 @@ async function checkApp(client) {
   const timeOrigin = await client.eval(() => performance.timeOrigin);
   await client.send('Page.reload', { ignoreCache: true });
   await wait('Dark theme persisted in a fresh document', (previous) => performance.timeOrigin !== previous
-    && document.readyState === 'complete' && document.body.innerText.includes('FDA / ICH 指南')
+    && document.readyState === 'complete' && location.hash === '#/vault?tab=precedents' && document.body.innerText.includes('申办方立场')
     && document.documentElement.dataset.theme === 'dark', timeOrigin);
   await toggle();
   await wait('Light theme restored', () => document.documentElement.dataset.theme === 'light');

@@ -10,16 +10,14 @@ import {
   ShieldCheck,
   Sun,
 } from 'lucide-react';
-import type { DevelopmentPhase, SimulatorType } from '@library/schema/schemas';
+import { PageBoundary } from './components/ResourceRecovery';
 import { LIBRARY_COUNTS } from './data/libraryMeta';
-import type { TrackId } from './data/curriculumTracks';
-import type { CampaignArchetypeId } from './engine/campaignEngine';
 import { LifecycleMapView } from './pages/LifecycleMapView';
 import { CaseCatalogView } from './pages/CaseCatalogView';
 import {
   buildHashUrl,
   parseHashRoute,
-  type NavTab,
+  type NavTab, type AppRouteState, type CatalogFilters,
 } from './utils/hashRouter';
 import {
   recordCampaignRun,
@@ -30,6 +28,9 @@ import {
   type CampaignRunInput,
   type DecisionVerdict,
 } from './utils/learningProfile';
+
+import { useLearningProfile } from './utils/useLearningProfile';
+import { downloadProfile } from './utils/profileStore';
 
 const CampaignSimulatorView = lazy(() =>
   import('./pages/CampaignSimulatorView').then((m) => ({ default: m.CampaignSimulatorView }))
@@ -44,9 +45,6 @@ const KnowledgeVaultView = lazy(() =>
   import('./pages/KnowledgeVaultView').then((m) => ({ default: m.KnowledgeVaultView }))
 );
 
-import { useLearningProfile } from './utils/useLearningProfile';
-import { downloadProfile } from './utils/profileStore';
-
 type ThemeMode = 'light' | 'dark';
 const THEME_KEY = 'pmx_edu_theme_v1';
 
@@ -57,29 +55,20 @@ const LazyFallback: React.FC = () => (
 );
 
 export const App: React.FC = () => {
-  const initialRoute = parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '');
+  const [route, setRoute] = useState(() => parseHashRoute(typeof window === 'undefined' ? '' : window.location.hash));
+  const [lastView, setLastView] = useState<Partial<Record<NavTab, AppRouteState>>>({});
+  const { tab } = route;
+  const activeCaseId = (tab === 'studio' ? route.caseId : lastView.studio?.caseId) ?? 'C01';
+  const [catalogQuery, setCatalogQuery] = useState('');
 
-  const [tab, setTab] = useState<NavTab>(initialRoute.tab);
-  const [activeCaseId, setActiveCaseId] = useState<string>(initialRoute.caseId || 'C01');
-  const [question, setQuestion] = useState(initialRoute.question);
-  const [activeAct, setActiveAct] = useState<number>(initialRoute.act ?? 1);
-  const [catalogInitTrack, setCatalogInitTrack] = useState<TrackId | 'ALL'>(
-    initialRoute.track ?? 'ALL'
-  );
-  const [catalogInitPhase, setCatalogInitPhase] = useState<DevelopmentPhase | 'ALL'>(
-    initialRoute.phase ?? 'ALL'
-  );
-  const [catalogKey, setCatalogKey] = useState<number>(0);
-  const [activeSimulator, setActiveSimulator] = useState<SimulatorType | undefined>(
-    initialRoute.simulator
-  );
-  const [sandboxMode, setSandboxMode] = useState<'SIMULATORS' | 'PMX_CLINIC'>(
-    initialRoute.sandboxMode ?? 'SIMULATORS'
-  );
-  const [campaignArchetype, setCampaignArchetype] = useState<CampaignArchetypeId | undefined>(
-    initialRoute.archetype
-  );
-  const [campaignSeed, setCampaignSeed] = useState<number | undefined>(initialRoute.seed);
+  useEffect(() => {
+    const onHashChange = () => setRoute(parseHashRoute(window.location.hash));
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  useEffect(() => {
+    if (!route.error) setLastView(previous => ({ ...previous, [route.tab]: route }));
+  }, [route]);
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -102,80 +91,20 @@ export const App: React.FC = () => {
 
   const { profile, save: setProfile, replace, error: storageError, raw, backup } = useLearningProfile();
 
-  const pushHash = useCallback((nextHash: string) => {
-    if (typeof window === 'undefined') return;
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    }
+  const go = useCallback((state: Partial<AppRouteState> & { tab: NavTab }, scroll = false) => {
+    const hash = buildHashUrl(state);
+    if (window.location.hash !== hash) window.location.hash = hash;
+    if (scroll) window.scrollTo({ top: 0 });
   }, []);
 
-  // Listen for browser Back/Forward or pasted deep links
-  useEffect(() => {
-    const onHashChange = () => {
-      const parsed = parseHashRoute(window.location.hash);
-      setTab(parsed.tab);
-      if (parsed.tab === 'studio') {
-        setActiveCaseId(parsed.caseId);
-        setActiveAct(parsed.act ?? 1);
-        setQuestion(parsed.question);
-      } else if (parsed.tab === 'catalog') {
-        setCatalogInitTrack(parsed.track ?? 'ALL');
-        setCatalogInitPhase(parsed.phase ?? 'ALL');
-        setCatalogKey((k) => k + 1);
-      } else if (parsed.tab === 'sandbox') {
-        setSandboxMode(parsed.sandboxMode ?? 'SIMULATORS');
-        if (parsed.simulator) setActiveSimulator(parsed.simulator);
-      } else if (parsed.tab === 'campaign') {
-        if (parsed.archetype) setCampaignArchetype(parsed.archetype);
-        if (parsed.seed) setCampaignSeed(parsed.seed);
-      }
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  const navigateTab = (nextTab: NavTab) => {
-    setTab(nextTab);
-    if (nextTab === 'studio') {
-      pushHash(buildHashUrl({ tab: 'studio', caseId: activeCaseId, act: activeAct }));
-    } else if (nextTab === 'sandbox') {
-      pushHash(buildHashUrl({ tab: 'sandbox', simulator: activeSimulator, sandboxMode }));
-    } else if (nextTab === 'campaign') {
-      pushHash(
-        buildHashUrl({ tab: 'campaign', archetype: campaignArchetype, seed: campaignSeed })
-      );
-    } else {
-      pushHash(buildHashUrl({ tab: nextTab }));
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+  const navigateTab = (next: NavTab) => go(lastView[next] ?? { tab: next }, true);
   const handleOpenCase = (caseId: string, act = 1, question?: string) => {
-    setQuestion(question);
-    setActiveCaseId(caseId);
-    setActiveAct(act);
-    setTab('studio');
-    setProfile((p) => ({ ...p, lastVisitedCaseId: caseId }));
-    pushHash(buildHashUrl({ tab: 'studio', caseId, act, question }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    go({ tab: 'studio', caseId, act, question }, true);
   };
-
-  const handleActChange = (nextAct: number) => {
-    setActiveAct(nextAct);
-    pushHash(buildHashUrl({ tab: 'studio', caseId: activeCaseId, act: nextAct }));
+  const handleOpenCatalog = (filters: CatalogFilters = {}) => {
+    setCatalogQuery('');
+    go({ tab: 'catalog', ...filters }, true);
   };
-
-  const handleOpenCatalog = (opts?: { track?: TrackId | 'ALL'; phase?: DevelopmentPhase | 'ALL' }) => {
-    const tr = opts?.track ?? 'ALL';
-    const ph = opts?.phase ?? 'ALL';
-    setCatalogInitTrack(tr);
-    setCatalogInitPhase(ph);
-    setCatalogKey((k) => k + 1);
-    setTab('catalog');
-    pushHash(buildHashUrl({ tab: 'catalog', track: tr, phase: ph }));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleToggleComplete = (caseId: string) => {
     setProfile((prev) => toggleCaseCompleted(prev, caseId));
   };
@@ -197,32 +126,12 @@ export const App: React.FC = () => {
     (run: CampaignRunInput) => {
       setProfile((prev) => recordCampaignRun(prev, run));
     },
-    []
+    [setProfile]
   );
-
-  const handleSelectSimulator = (sim: SimulatorType) => {
-    setSandboxMode('SIMULATORS');
-    setActiveSimulator(sim);
-    pushHash(buildHashUrl({ tab: 'sandbox', simulator: sim, sandboxMode: 'SIMULATORS' }));
-  };
-
-  const handleSandboxModeChange = (mode: 'SIMULATORS' | 'PMX_CLINIC') => {
-    setSandboxMode(mode);
-    pushHash(buildHashUrl({ tab: 'sandbox', simulator: activeSimulator, sandboxMode: mode }));
-  };
 
   const handleCompleteClinicLab = useCallback((labId: string) => {
     setProfile((prev) => recordClinicLabCompleted(prev, labId));
-  }, []);
-
-  const handleCampaignConfigChange = useCallback(
-    (archetype: CampaignArchetypeId, seed: number) => {
-      setCampaignArchetype(archetype);
-      setCampaignSeed(seed);
-      pushHash(buildHashUrl({ tab: 'campaign', archetype, seed }));
-    },
-    [pushHash]
-  );
+  }, [setProfile]);
 
   const completedCaseIds = profile.completedCaseIds;
 
@@ -261,7 +170,7 @@ export const App: React.FC = () => {
               />
               <NavButton
                 active={tab === 'catalog'}
-                onClick={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
+                onClick={() => navigateTab('catalog')}
                 icon={FolderKanban}
                 label={`分类案例库 (${LIBRARY_COUNTS.cases})`}
               />
@@ -320,7 +229,17 @@ export const App: React.FC = () => {
 
       {/* Main Content Container */}
       <main className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-9">
-        {tab === 'map' && (
+        <PageBoundary routeKey={buildHashUrl(route) + (route.error ?? '')}>
+        {route.error ? (
+          <section role="alert" className="rounded-2xl border border-amber-300 bg-white p-6 text-sm">
+            <h1 className="mb-2 font-bold">链接无效</h1>
+            <p>{route.error}</p>
+            <div className="mt-4 flex gap-4 font-semibold text-blue-800">
+              <button onClick={() => handleOpenCatalog()}>返回案例库</button>
+              <button onClick={() => navigateTab('map')}>返回概览</button>
+            </div>
+          </section>
+        ) : tab === 'map' && (
           <LifecycleMapView
             completedCaseIds={completedCaseIds}
             profile={profile}
@@ -334,50 +253,58 @@ export const App: React.FC = () => {
         )}
         {tab === 'catalog' && (
           <CaseCatalogView
-            key={catalogKey}
             completedCaseIds={completedCaseIds}
-            initialTrack={catalogInitTrack}
-            initialPhase={catalogInitPhase}
+            filters={route}
+            onFiltersChange={next => go({ ...next, tab: 'catalog' })}
+            searchQuery={catalogQuery}
+            onSearch={setCatalogQuery}
             onSelectCase={(cid) => handleOpenCase(cid, 1)}
           />
         )}
         <Suspense fallback={<LazyFallback />}>
           {tab === 'campaign' && (
             <CampaignSimulatorView
-              initialArchetype={campaignArchetype}
-              initialSeed={campaignSeed}
-              onConfigChange={handleCampaignConfigChange}
+              initialArchetype={route.archetype}
+              initialSeed={route.seed}
+              initialDifficulty={route.difficulty}
+              initialStartStage={route.startStage}
+              initialPortfolioMode={route.portfolioMode}
+              onConfigChange={(archetype, seed, difficulty, startStage, portfolioMode) =>
+                go({ tab: 'campaign', archetype, seed, difficulty, startStage, portfolioMode })}
               onCampaignComplete={handleRecordCampaignRun}
             />
           )}
           {tab === 'studio' && (
             <CaseStudioView
+              key={activeCaseId}
               caseId={activeCaseId}
-              initialAct={activeAct}
-              initialQuestion={question}
+              initialAct={route.act}
+              initialQuestion={route.question}
               completedCaseIds={completedCaseIds}
               savedCaseDecision={profile.caseDecisions[activeCaseId]}
               onSelectCase={(cid) => handleOpenCase(cid, 1)}
-              onActChange={handleActChange}
+              onActChange={(act, question) => go({ tab: 'studio', caseId: activeCaseId, act, question })}
               onToggleComplete={handleToggleComplete}
               onRecordMainDecision={handleRecordMainDecision}
               onRecordMiniDecision={handleRecordMiniDecision}
-              onBackToMap={() => handleOpenCatalog({ track: 'ALL', phase: 'ALL' })}
+              onBackToMap={() => navigateTab('catalog')}
             />
           )}
           {tab === 'sandbox' && (
             <SandboxLabView
-              initialSimulator={activeSimulator}
-              initialMode={sandboxMode}
+              initialSimulator={route.simulator}
+              initialMode={route.sandboxMode}
               completedClinicIds={profile.completedClinicIds ?? []}
-              onSelectSimulator={handleSelectSimulator}
-              onModeChange={handleSandboxModeChange}
+              onSelectSimulator={simulator => go({ tab: 'sandbox', simulator })}
+              onModeChange={(sandboxMode, simulator) => go({ tab: 'sandbox', simulator, sandboxMode })}
               onCompleteClinicLab={handleCompleteClinicLab}
               onOpenCase={(cid) => handleOpenCase(cid, 1)}
             />
           )}
-          {tab === 'vault' && <KnowledgeVaultView />}
+          {tab === 'vault' && <KnowledgeVaultView tab={route.vaultTab ?? 'guidances'}
+            setTab={vaultTab => go({ tab: 'vault', vaultTab })} />}
         </Suspense>
+        </PageBoundary>
       </main>
 
       <footer className="mt-16 border-t border-[#dadce0] bg-white py-6 text-xs text-[#5f6368]">

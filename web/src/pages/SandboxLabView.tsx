@@ -79,7 +79,7 @@ export const SandboxLabView: React.FC<{
   initialMode?: 'SIMULATORS' | 'PMX_CLINIC';
   completedClinicIds?: string[];
   onSelectSimulator?: (sim: SimulatorType) => void;
-  onModeChange?: (mode: 'SIMULATORS' | 'PMX_CLINIC') => void;
+  onModeChange?: (mode: 'SIMULATORS' | 'PMX_CLINIC', simulator: SimulatorType) => void;
   onCompleteClinicLab?: (labId: string) => void;
   onOpenCase: (caseId: string) => void;
 }> = ({
@@ -101,15 +101,12 @@ export const SandboxLabView: React.FC<{
   }, [initialMode]);
 
   useEffect(() => {
-    if (initialSimulator) {
-      setLabMode('SIMULATORS');
-      setActive(initialSimulator);
-    }
-  }, [initialSimulator]);
+    if (initialMode === 'SIMULATORS') setActive(initialSimulator ?? 'fih_starting_dose_translator');
+  }, [initialMode, initialSimulator]);
 
   const handleModeSwitch = (nextMode: 'SIMULATORS' | 'PMX_CLINIC') => {
     setLabMode(nextMode);
-    onModeChange?.(nextMode);
+    onModeChange?.(nextMode, active);
   };
   const { tabProps, panelProps } = useModeTabs(['SIMULATORS', 'PMX_CLINIC'], labMode, handleModeSwitch);
 

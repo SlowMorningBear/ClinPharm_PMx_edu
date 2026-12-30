@@ -18,7 +18,8 @@ import type { Citation, Guidance, Playbook, Precedent, VerificationLedger } from
 import { LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 
-type VaultTab = 'guidances' | 'precedents' | 'playbooks' | 'audit';
+import type { VaultTab } from '@web/utils/hashRouter';
+import { ResourceRecovery } from '@web/components/ResourceRecovery';
 
 function sourceLabel(citation: Citation) {
   if (citation.sourceType === 'PEER_REVIEWED') {
@@ -47,8 +48,10 @@ export const GuidanceSources: React.FC<{ citations: Citation[] }> = ({ citations
   </ul>
 );
 
-export const KnowledgeVaultView: React.FC = () => {
-  const [tab, setTab] = useState<VaultTab>('guidances');
+export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTab) => void }> = ({ tab, setTab }) => {
+  const [failed, setFailed] = useState(false);
+  const [retries, setRetries] = useState(0);
+  useEffect(() => { setRetries(0); setQuery(''); }, [tab]);
   const [query, setQuery] = useState('');
   const [guidances, setGuidances] = useState<Guidance[] | null>(null);
   const [precedents, setPrecedents] = useState<Precedent[] | null>(null);
@@ -58,19 +61,21 @@ export const KnowledgeVaultView: React.FC = () => {
   // Split lazy-load strictly per active tab
   useEffect(() => {
     let active = true;
+    setFailed(false);
+    const onError = () => { if (active) setFailed(true); };
     if (tab === 'guidances' && !guidances) {
-      loadGuidances().then((d) => active && setGuidances(d));
+      loadGuidances().then((d) => active && setGuidances(d), onError);
     } else if (tab === 'precedents' && !precedents) {
-      loadPrecedents().then((d) => active && setPrecedents(d));
+      loadPrecedents().then((d) => active && setPrecedents(d), onError);
     } else if (tab === 'playbooks' && !playbooks) {
-      loadPlaybooks().then((d) => active && setPlaybooks(d));
+      loadPlaybooks().then((d) => active && setPlaybooks(d), onError);
     } else if (tab === 'audit' && !ledger) {
-      loadLedger().then((d) => active && setLedger(d));
+      loadLedger().then((d) => active && setLedger(d), onError);
     }
     return () => {
       active = false;
     };
-  }, [tab, guidances, precedents, playbooks, ledger]);
+  }, [tab, guidances, precedents, playbooks, ledger, retries]);
 
   const vault = {
     guidances: guidances ?? [],
@@ -124,6 +129,8 @@ export const KnowledgeVaultView: React.FC = () => {
       ),
     [playbooks, q]
   );
+
+  if (failed) return <ResourceRecovery message="档案资源加载失败。" retry={retries < 2 ? () => setRetries(r => r + 1) : undefined} />;
 
   if (activeTabLoading) {
     return (

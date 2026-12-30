@@ -25,6 +25,7 @@ import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLoader';
 import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
+import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { MathFormula } from '@web/components/MathFormula';
 import { CourseArtifactCard } from '@web/components/CourseArtifactCard';
 import { SimulatorHost } from '@web/components/simulators/SimulatorHost';
@@ -45,7 +46,7 @@ interface CaseStudioViewProps {
   completedCaseIds: string[];
   savedCaseDecision?: CaseDecisionRecord;
   onSelectCase: (id: string) => void;
-  onActChange?: (act: number) => void;
+  onActChange?: (act: number, question?: string) => void;
   onToggleComplete: (id: string) => void;
   onRecordMainDecision?: (caseId: string, optionId: string, verdict: DecisionVerdict) => void;
   onRecordMiniDecision?: (
@@ -82,25 +83,35 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [guidancesList, setGuidancesList] = useState<Guidance[]>([]);
   const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
 
+  const [act, setAct] = useState<number>(initialAct);
+  const [caseFailed, setCaseFailed] = useState(false);
+  const [caseRetries, setCaseRetries] = useState(0);
+  const [references, setReferences] = useState<'idle' | 'loading' | 'error' | 'ready'>('idle');
+  const [refRetries, setRefRetries] = useState(0);
   useEffect(() => {
     let active = true;
+    setCaseFailed(false);
     setItem(null);
-    loadCaseById(caseId).then((loaded) => {
+    loadCaseById(caseId).then(loaded => {
       if (active) setItem(loaded);
-    });
+    }, () => { if (active) setCaseFailed(true); });
+    return () => { active = false; };
+  }, [caseId, caseRetries]);
+
+  useEffect(() => {
+    if (act !== 4 || !item) return;
+    let active = true;
+    setReferences('loading');
     Promise.all([loadGuidances(), loadPrecedents()]).then(([g, p]) => {
-      if (active) {
-        setGuidancesList(g);
-        setPrecedentsList(p);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [caseId]);
+      if (!active) return;
+      setGuidancesList(g);
+      setPrecedentsList(p);
+      setReferences('ready');
+    }, () => { if (active) setReferences('error'); });
+    return () => { active = false; };
+  }, [act, item, refRetries]);
 
   const mainOptions = useMemo(() => shuffledOptions(item?.act2Decision.options ?? []), [item]);
-  const [act, setAct] = useState<number>(initialAct);
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
     savedCaseDecision?.main?.optionId ?? null
@@ -184,6 +195,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         : [],
     [item, guidancesList]
   );
+
+  if (caseFailed) return <ResourceRecovery message={`案例 ${caseId} 加载失败。`}
+    retry={caseRetries < 2 ? () => setCaseRetries(n => n + 1) : undefined} />;
 
   if (!item) {
     return (
@@ -286,7 +300,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               onClick={() =>
                 handleCopy(
                   'share-case',
-                  buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act })
+                  buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act, question: initialQuestion })
                 )
               }
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
@@ -457,6 +471,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               dossier={dossier}
               onJumpToIssueDecision={(issId) => {
                 setActiveIssueId(issId);
+                onActChange?.(2, issId);
                 setAct(2);
               }}
             />
@@ -669,7 +684,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <MultiIssueDecisionWorkbench
               dossier={dossier}
               activeIssueId={effectiveIssueId}
-              onSelectIssue={(issId) => setActiveIssueId(issId)}
+              onSelectIssue={(issId) => { setActiveIssueId(issId); onActChange?.(2, issId); }}
               selections={issueSelections}
               locked={issueLocked}
               onChooseOption={(issId, optId) =>
@@ -808,6 +823,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {dossier && <RegulatoryPushbackQAPanel dossier={dossier} />}
 
+          {references === 'error' && (
+            <ResourceRecovery message="关联资料加载失败，本课内容仍可阅读。"
+              retry={refRetries < 2 ? () => setRefRetries(r => r + 1) : undefined} />
+          )}
+          {references === 'loading' && <p role="status">正在加载关联资料…</p>}
           {/* Linked Verified FDA Precedents */}
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
@@ -972,7 +992,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       <div className="flex items-center justify-between border-t border-slate-200 pt-4">
         <button
           disabled={act <= 1}
-          onClick={() => setAct((a) => Math.max(1, a - 1))}
+          onClick={() => handleSetAct(Math.max(1, act - 1))}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -981,7 +1001,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
         {act < 5 ? (
           <button
-            onClick={() => setAct((a) => Math.min(5, a + 1))}
+            onClick={() => handleSetAct(Math.min(5, act + 1))}
             className="inline-flex items-center gap-1.5 rounded-lg bg-pharma-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-pharma-600"
           >
             进入 Act {act + 1}
