@@ -11,6 +11,7 @@
 | 运行第三幕的 Python、R 课件，区分本地脚本与教学骨架 | [课件运行条件](teaching/course-artifacts.md) |
 | 检查文献、指南版本及模拟问答的依据 | [课程出处与复核范围](teaching/source-review.md) |
 | 按课程或模拟器追溯公式、数值和引文 | [118 个案例与 40 套模拟器复核](reviews/ee9abce/README.md) |
+| 查清 C109 方差偏低、性别效应变号及优化警告 | [抽样、剖面区间和 SAEM 交叉验证](reviews/4204924/README.md) |
 | 核对 C58 区间和 C109 的四个随机效应 | [群体估计、重复模拟与 R 交叉验证](reviews/a4a058e/README.md) |
 | 查阅核心主张、边界校验、C58 稳定性和 C109 参数恢复 | [逐案证据与群体估计](reviews/193e243/README.md) |
 | 下载 NONMEM 合成数据，比较 C58 的 nlme、FOCE 和 SAEM | [21 份控制流与 C58 估计诊断](reviews/2db1de5/README.md) · [首轮方程复算](reviews/5db3801/README.md) |
