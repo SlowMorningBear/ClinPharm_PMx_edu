@@ -25,7 +25,6 @@ import {
   Users,
 } from 'lucide-react';
 import {
-  Area,
   Bar,
   CartesianGrid,
   ComposedChart,
@@ -42,6 +41,8 @@ import {
 } from 'recharts';
 import {
   ARCHETYPE_CATALOG,
+  PHASE3_RULES,
+  STAGE3_RULES,
   buildCampaignReplaySnapshot,
   computeCampaignScorecard,
   deriveEvidenceState,
@@ -71,6 +72,7 @@ import {
   type CmcCrisisChoice,
   type DoseTierV2,
   type ExtraCrisisChoice,
+  type Phase3Plan,
   type PopPkEstimationMethod,
   type PopPkModelSpec,
   type PortfolioAllocationChoice,
@@ -127,6 +129,40 @@ const EMPTY_POPPK_SPEC: PopPkModelSpec = {
 };
 
 const clampScore = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
+
+function displayPct(pct: number | null): string {
+  if (pct == null || !Number.isFinite(pct)) return '—';
+  const rounded = Number(pct.toFixed(2));
+  // Keep just-missed targets distinguishable from exact equality.
+  for (const edge of [PHASE3_RULES.targetPct, PHASE3_RULES.comparatorPct]) {
+    if (rounded === edge && pct !== edge) return `${pct < edge ? '<' : '>'}${edge}%`;
+  }
+  return `${rounded}%`;
+}
+
+function Phase3Result({ plan }: { plan: Phase3Plan }) {
+  const { phase3PlanStatus, expectedIttPct, recommendedPhase3N, assuranceAtRecommendedNPct } = plan;
+  if (phase3PlanStatus === 'REACHED' && recommendedPhase3N != null && assuranceAtRecommendedNPct != null) {
+    return (
+      <span className="font-bold text-emerald-700">
+        达标 · 总 N={recommendedPhase3N}（每组 {recommendedPhase3N / 2}） · 回代 {displayPct(assuranceAtRecommendedNPct)}
+      </span>
+    );
+  }
+  if (phase3PlanStatus === 'OUT_OF_RANGE') {
+    return <span>范围内未达标 · 总 N={PHASE3_RULES.maxTotalN} 时为 {displayPct(plan.assuranceAtMaxNPct)}</span>;
+  }
+  if (phase3PlanStatus === 'UNREACHABLE' && expectedIttPct != null) {
+    return (
+      <span>
+        模型下不可达 · {expectedIttPct <= PHASE3_RULES.comparatorPct
+          ? 'ITT 响应未超过对照'
+          : `保留不确定性后的概率极限为 ${displayPct(plan.assuranceLimitPct)}`}
+      </span>
+    );
+  }
+  return <span>输入不足或无效，无法计算</span>;
+}
 
 export interface CampaignSimulatorViewProps {
   initialArchetype?: CampaignArchetypeId;
@@ -475,13 +511,13 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0]">
               <Gamepad2 className="h-3.5 w-3.5" />
-              Campaign War Room · 9 大原型 × 8 阶段 · 因果叠加 + PMx 诊断/CTS + USPI 标审 + 组合博弈
+              Campaign War Room · 9 大原型 × 8 阶段 · 教学规则模拟
             </div>
             <h1 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-[#1f1f1f] sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
             </h1>
             <p className="mt-1 text-xs text-[#5f6368]">
-              {asset.physics.competitorBenchmark} · 随机物理种子{' '}
+              {asset.physics.competitorBenchmark} · 随机种子{' '}
               <span className="font-mono font-semibold text-[#1967d2]">#{seed}</span> · 难度：
               <span className="font-semibold text-[#1f1f1f]">
                 {difficulty === 'PRINCIPAL_HARDCORE' ? 'VP/Principal 硬核模式' : '标准实战模式'}
@@ -544,7 +580,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-[11px] text-[#444746]">
             <span className="font-semibold text-[#1967d2]">实时因果证据链：</span>
             <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
-              ICH M15：{evidenceState.middCredibilityTier}
+              模拟可信度等级 {evidenceState.middCredibilityTier}
             </span>
             <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
               暴露偏倚：{evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
@@ -596,7 +632,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   第一步：选择 9 大真实市场竞品开发原型（覆盖全部 7 大药物模态 + 肿瘤/自免/CNS/心代/感染）
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  所有临床前 PK、GLP 毒理 TK、SAD/MAD 幂模型非线性、3 队列 180 点 PopPK 双隐藏混杂因子与随机部门危机均由隐藏物理内核实时运算生成！
+                  数据由原型参数与随机种子生成。剂量选项、模型指标、监管反馈、预算和评分均服务于教学推演，不用于实际用药或研究设计。
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -717,7 +753,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   {
                     id: 'STAGE_3_POPPK_LAB' as CampaignStartStage,
                     title: '空降 Stage 3 PopPK 工坊',
-                    desc: '直面 180 观测点 + 双隐藏协变量偏移 + VPC 诊断，紧接 CMC/ClinOps 危机与 FDA 申报！',
+                    desc: '直面 180 观测点 + 双隐藏协变量偏移 + 模拟残差诊断，紧接 CMC/ClinOps 危机与 FDA 申报！',
                   },
                   {
                     id: 'STAGE_5_OPTIMUS_FILING' as CampaignStartStage,
@@ -744,7 +780,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             <div className="flex flex-col justify-between rounded-2xl border border-pharma-200 bg-pharma-50/50 p-5 shadow-sm lg:col-span-5">
               <div className="space-y-1.5 text-xs text-slate-700">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-pharma-700">
-                  已生成的候选分子物理内核（隐藏真值加密锁定）
+                  候选分子的模拟设定
                 </div>
                 <div>
                   <strong>候选代号：</strong>
@@ -759,7 +795,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   {asset.cmcProfile.bcsOrModalityClass}
                 </div>
                 <div className="text-amber-800 font-semibold">
-                  🔒 双隐藏队列混杂真因（Cohort B & C）与随机部门突发事件已随种子 #{seed} 加密生成！
+                  种子 #{seed} 决定两个队列的隐藏因素与部门事件。
                 </div>
               </div>
               <button
@@ -783,7 +819,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-900">
-                  1A. 多物种临床前 PK & 异速缩放回归（Allometry）
+                  1A. 模拟多物种 PK 与基于表中数据的对数线性回归
                 </h2>
                 <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700">
                   Pred CL = {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr (R²={asset.allometricPrediction.rSquared})
@@ -832,7 +868,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-sm font-bold text-slate-900">
-                1B. GLP 4 周毒理毒代动力学（TK）— 与动物 PK 严格数学自洽
+                1B. 模拟 TK 表（暴露由模拟 PK 与设定倍率计算，分级预设）
               </h2>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -869,15 +905,18 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 space-y-4">
             <h2 className="text-sm font-bold text-slate-900">1C. IND / FIH 临床药理决策台</h2>
+            <p className="text-xs leading-relaxed text-slate-600">
+              候选数值来自本局隐藏目标值、固定倍率和下限。表中 PK 与 TK 数据仅提供情景背景，未用于反推这些候选值。
+            </p>
             <DecisionGroup
-              title={`FIH 起始剂量（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
+              title={`FIH 情景选项（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
               shuffleKey={seed + 101}
               value={s1Dec.startingDoseStrategy}
               onChange={(v) => setS1Dec((p) => ({ ...p, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] }))}
               options={[
-                { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: '以体外人源靶细胞 EC20/受体占有率推算，极低起始暴露、可能需要更多低剂量队列。' },
-                { id: 'ALLOMETRIC_BALANCED', label: `多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '基于 GLP 最敏感种属 NOAEL 除以 10 倍安全系数并结合异速 CL 预测。' },
-                { id: 'AGGRESSIVE_HNSTD', label: `ICH S9 肿瘤 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '直接按 ICH S9 1/6 HNSTD 或 1/10 STD10 起步，最大化减少亚治疗暴露队列。' },
+                { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: '模拟 MABEL 取向的选项，未进行体外推算。' },
+                { id: 'ALLOMETRIC_BALANCED', label: `多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '模拟 NOAEL 取向的选项，未从表中计算安全系数。' },
+                { id: 'AGGRESSIVE_HNSTD', label: `ICH S9 肿瘤 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '模拟 HNSTD/STD10 取向的选项，具体数值由关卡预设。' },
               ]}
             />
             <DecisionGroup
@@ -931,7 +970,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6 space-y-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
-                2A. SAD / MAD 剂量比例性幂模型检验（Power Model: AUC = α·Dose^β）
+                2A. SAD / MAD 幂模型生成示例（AUC = α·Dose^β）
               </h2>
               <p className="mt-1 rounded-lg bg-sky-50 p-2.5 text-xs text-sky-900">
                 {asset.sadMadData.interpretationZh}
@@ -945,7 +984,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   <YAxis fontSize={10} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="aucObserved" name="实测 AUC（相对标尺）" fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="aucObserved" name="模拟 AUC（相对标尺）" fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
                   <Line type="monotone" dataKey="aucLinearExpected" name="理想线性预期 AUC" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -1020,21 +1059,21 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
                   <FlaskConical className="h-4 w-4" />
-                  Stage 3 · 交互式 NONMEM 风格多协变量 PopPK 建模工坊（180 个虚拟患者观测点 · 含双隐藏混杂因子！）
+                  Stage 3 · PopPK 规则模拟（{liveS3.observationCount} 条虚拟观测）
                 </div>
                 <p className="mt-0.5 text-xs text-slate-600">
-                  同时存在 <strong>Cohort B</strong> 与 <strong>Cohort C</strong> 两个不同来源的系统偏移！请对照元数据法医线索，自由勾选/剔除下方 6 项候选协变量，实时观察 OFV、ΔOFV（p&lt;0.001 需 ≤ −10.83）、ω_CL 变异收敛及 VPC 预测带！
+                  对照元数据，识别 B、C 的预设因素。ΔOFV 代理值须 ≤ {STAGE3_RULES.deltaOfv} 才满足本关数值条件。此处未运行 NONMEM，不能据此推断统计显著性。
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 font-mono text-xs">
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  ΔOFV: <span className={liveS3.deltaOfv <= -20 ? 'text-emerald-700' : 'text-rose-700'}>{liveS3.deltaOfv}</span>
+                  ΔOFV 代理值 <span className={liveS3.ofvRuleMet ? 'text-emerald-700' : 'text-rose-700'}>{liveS3.deltaOfv}（{liveS3.ofvRuleMet ? '达到' : '未达'}阈值）</span>
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  ω_CL: <span className="text-indigo-700">{liveS3.omegaClPct}%</span>
+                  模拟 ω_CL <span className="text-indigo-700">{liveS3.omegaClPct}%</span>
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  B/C CWRES:{' '}
+                  B/C 标准化残差均值{' '}
                   <span className={Math.abs(liveS3.cohortBMeanCwres) < 0.45 && Math.abs(liveS3.cohortCMeanCwres) < 0.45 ? 'text-emerald-700' : 'text-rose-700'}>
                     {liveS3.cohortBMeanCwres} / {liveS3.cohortCMeanCwres}
                   </span>
@@ -1070,7 +1109,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
 
                 <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
                   <div className="text-xs font-bold text-slate-800">
-                    勾选纳入 PopPK 模型结构（切勿过度塞入无关因子！）
+                    {s3Locked ? '已锁定 PopPK 模型结构' : '勾选纳入 PopPK 模型的协变量'}
                   </div>
                   {(
                     [
@@ -1084,7 +1123,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   ).map((item) => (
                     <label
                       key={item.key}
-                      className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
+                      className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition ${s3Locked ? '' : 'cursor-pointer'} ${
                         s3Spec[item.key]
                           ? 'border-pharma-600 bg-pharma-50 text-pharma-950'
                           : 'border-slate-200 bg-white text-slate-700'
@@ -1092,6 +1131,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                     >
                       <input
                         type="checkbox"
+                        disabled={s3Locked}
                         checked={Boolean(s3Spec[item.key])}
                         onChange={(e) =>
                           setS3Spec((p) => ({ ...p, [item.key]: e.target.checked }))
@@ -1102,24 +1142,25 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                     </label>
                   ))}
 
-                  {/* NONMEM Estimation Method Toggle: FOCE-I (M1) vs SAEM+IMP (Beal M3) */}
                   <div className="mt-2 border-t border-slate-200 pt-2.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-800">
-                      <span>NONMEM 估计算法 & BLQ 删失处理</span>
+                      <span>BLQ 教学情景</span>
                       <span className={`font-mono ${liveS3.m3Required ? 'text-amber-700' : 'text-slate-500'}`}>
-                        实测尾相 BLQ: {liveS3.blqFractionPct}%
+                        全时段 BLQ {liveS3.blqCount}/{liveS3.observationCount}（约 {liveS3.blqFractionPct}%）
                       </span>
                     </div>
                     <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                       {(
                         [
-                          { id: 'FOCE_I_M1_DROP' as PopPkEstimationMethod, label: 'FOCE-I (M1 丢弃 BLQ)' },
-                          { id: 'SAEM_IMP_M3_BLQ' as PopPkEstimationMethod, label: 'SAEM+IMP (Beal M3 似然)' },
+                          { id: 'FOCE_I_M1_DROP' as PopPkEstimationMethod, label: 'M1 规则模拟' },
+                          { id: 'SAEM_IMP_M3_BLQ' as PopPkEstimationMethod, label: 'M3 规则模拟' },
                         ]
                       ).map((m) => (
                         <button
                           key={m.id}
                           type="button"
+                          disabled={s3Locked}
+                          aria-pressed={s3Spec.estimationMethod === m.id}
                           onClick={() => setS3Spec((p) => ({ ...p, estimationMethod: m.id }))}
                           className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
                             (s3Spec.estimationMethod ?? 'FOCE_I_M1_DROP') === m.id
@@ -1134,30 +1175,43 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   </div>
                 </div>
 
-                {/* Live PMx Model Diagnostics Strip (κ Condition Number · Shrinkage · NPDE · pcVPC) */}
+                <div className="space-y-2 text-xs leading-relaxed text-slate-700">
+                  <p>
+                    按所有队列和时点的 BLQ 标记计数。原始比例
+                    {liveS3.m3Required
+                      ? ` ≥ ${STAGE3_RULES.blqPct}%，本关要求选择 M3。`
+                      : ` < ${STAGE3_RULES.blqPct}%，两种选择均无 M3 加分。`}
+                  </p>
+                  <details>
+                    <summary className="cursor-pointer font-semibold">这些数字如何产生？</summary>
+                    <p>两种情景都保留所有记录。高 BLQ 时，M1 将末次预测值上调 8.4%，M3 从目标函数代理值扣减 11.4。此处没有执行真实删失估计。</p>
+                    <p>残差为观测减预测后除以 max(0.28 × 预测值, 1)。目标函数汇总残差平方与对数方差项，每个冗余参数加 3.8。ΔOFV 为当前值减基线值。</p>
+                    <p>ω、κ 与收缩率按选项、冗余参数数目及前序情景模拟。覆盖率按每条预测的模拟区间计数，图中曲线围绕各时点的中位预测绘制。</p>
+                  </details>
+                </div>
                 <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-900 p-3 text-white sm:grid-cols-4">
                   <div>
-                    <div className="text-[10px] text-slate-400">条件数 κ (&lt;1000)</div>
+                    <div className="text-[10px] text-slate-400">模拟条件数 κ</div>
                     <div className={`font-mono text-xs font-bold ${liveS3.conditionNumber > 1000 ? 'text-rose-400' : liveS3.conditionNumber > 400 ? 'text-amber-300' : 'text-emerald-400'}`}>
                       {liveS3.conditionNumber}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">CL η / ε Shrink</div>
+                    <div className="text-[10px] text-slate-400">模拟 η / ε 收缩率</div>
                     <div className={`font-mono text-xs font-bold ${liveS3.clEtaShrinkagePct > 25 ? 'text-amber-300' : 'text-sky-300'}`}>
                       {liveS3.clEtaShrinkagePct}% / {liveS3.epsShrinkagePct}%
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">NPDE 均值/SD</div>
-                    <div className={`font-mono text-xs font-bold ${Math.abs(liveS3.npdeMean) < 0.3 ? 'text-emerald-400' : 'text-amber-300'}`}>
-                      {liveS3.npdeMean} / {liveS3.npdeSd}
+                    <div className="text-[10px] text-slate-400">标准化残差均值 / SD</div>
+                    <div className={`font-mono text-xs font-bold ${Math.abs(liveS3.residualMean) < 0.3 ? 'text-emerald-400' : 'text-amber-300'}`}>
+                      {liveS3.residualMean} / {liveS3.residualSd}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">pcVPC 90% 覆盖</div>
-                    <div className={`font-mono text-xs font-bold ${liveS3.pcVpcCoveragePct >= 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {liveS3.pcVpcCoveragePct}%
+                    <div className="text-[10px] text-slate-400">模拟 90% 区间覆盖</div>
+                    <div className={`font-mono text-xs font-bold ${liveS3.coveragePct >= 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {liveS3.inside90Count}/{liveS3.observationCount}（{liveS3.coveragePct}%）
                     </div>
                   </div>
                 </div>
@@ -1165,16 +1219,16 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                 {s3Locked ? (
                   <div
                     className={`rounded-xl border p-3 text-xs leading-relaxed ${
-                      liveS3.foundCohortB && liveS3.foundCohortC && !liveS3.overParameterized
+                      liveS3.reviewPassed
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
                         : 'border-amber-200 bg-amber-50 text-amber-900'
                     }`}
                   >
-                    <strong>模型锁定评审回执：</strong> {liveS3.summaryZh}
+                    <strong>模型锁定评审回执</strong> {liveS3.summaryZh}
                   </div>
                 ) : (
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
-                    🔬 <strong>盲审建模提示：</strong>请自行对照上方元数据表（含无关干扰项！）与右侧 CWRES / VPC / ΔOFV 数值迭代筛选协变量。确认残差收敛且无多余冗余参数后点击“锁定最终 PopPK 模型”！
+                    本关分别检查预设因素、ΔOFV、冗余参数和 BLQ 规则。即使识别出全部因素，数值改善也可能不足。锁定后显示综合判定。
                   </div>
                 )}
               </div>
@@ -1183,14 +1237,14 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               <div className="space-y-4 lg:col-span-7">
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="mb-1 text-xs font-semibold text-slate-700">
-                    实时 GOF 图 1：三队列条件加权残差 CWRES vs Time（蓝=A，红=B，紫=C；理想应均匀围绕 0 线 ±2 内）
+                    图 1 · 标准化残差随时间变化（蓝=A，红=B，紫=C）
                   </div>
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis type="number" dataKey="time_hr" name="Time" unit="h" fontSize={10} />
-                        <YAxis type="number" dataKey="cwresUpdated" name="CWRES" domain={[-4, 5]} fontSize={10} />
+                        <YAxis type="number" dataKey="cwresUpdated" name="标准化残差" domain={[-4, 5]} fontSize={10} />
                         <ZAxis range={[20, 20]} />
                         <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
@@ -1207,7 +1261,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
 
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="mb-1 text-xs font-semibold text-slate-700">
-                    实时 GOF 图 2：Visual Predictive Check (VPC) — 观测中位线 vs 模型 5th–95th 预测置信带
+                    图 2 · 虚拟观测中位数、预测中位数与模拟 90% 区间上下界（相对标尺）
                   </div>
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
@@ -1217,9 +1271,9 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                         <YAxis fontSize={10} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <Area type="monotone" dataKey="predP95" name="模型 95th 预测上界" stroke="#93c5fd" fill="#dbeafe" fillOpacity={0.5} />
+                        <Line type="monotone" dataKey="predP95" name="模型 95th 预测上界" stroke="#93c5fd" strokeWidth={1.5} />
                         <Line type="monotone" dataKey="predP50" name="模型 50th 中位预测" stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
-                        <Line type="monotone" dataKey="obsP50" name="实测 50th 中位观测" stroke="#0f172a" strokeWidth={2.6} />
+                        <Line type="monotone" dataKey="obsP50" name="虚拟观测中位数" stroke="#0f172a" strokeWidth={2.6} />
                         <Line type="monotone" dataKey="predP05" name="模型 5th 预测下界" stroke="#93c5fd" strokeWidth={1.5} />
                       </ComposedChart>
                     </ResponsiveContainer>
@@ -1237,7 +1291,7 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   }}
                   className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
                 >
-                  🔒 锁定最终 PopPK 模型并查看 OCP 诊断评分
+                  🔒 锁定 PopPK 模型并查看本关评审
                 </button>
               ) : (
                 <button
@@ -1407,11 +1461,11 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900">
-                5A. 虚拟 Phase 2b 四方案 E-R 疗效、累积毒性与 III 期 PTRS 成功率预测
+                5A. 虚拟 Phase 2b 四方案比较与 III 期教学推演
               </h2>
               <span className="text-[11px] text-slate-500">
                 前序叠加有符号暴露偏倚 {evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
-                {evidenceState.signedExposureBiasPct}% · 综合 ω={evidenceState.effectiveUncertaintyOmegaPct}% · Backfill={evidenceState.backfillEvidenceStrength}
+                {displayPct(evidenceState.signedExposureBiasPct)} · 综合 ω={displayPct(evidenceState.effectiveUncertaintyOmegaPct)} · Backfill={evidenceState.backfillEvidenceStrength}
               </span>
             </div>
             <div className="h-64 w-full">
@@ -1424,42 +1478,50 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Bar dataKey="efficacyPct" name="主疗效响应 (%)" fill="#0284c7" barSize={24} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="grade3ToxPct" name="累积 3 级毒性 (%)" fill="#e11d48" barSize={24} radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="ptrsPct" name="III 期注册成功率 PTRS (%)" stroke="#059669" strokeWidth={2.6} />
+                  <Line type="monotone" dataKey="ptrsPct" name="PTRS 模拟分数" stroke="#6366f1" strokeWidth={2.6} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <div className="space-y-1 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs leading-relaxed text-indigo-950">
+              <strong>III 期规则模拟 · 两组 1∶1 分配</strong>
+              <p>对照响应率为 {PHASE3_RULES.comparatorPct}%。从总 N={PHASE3_RULES.minTotalN} 到 {PHASE3_RULES.maxTotalN}，每次增加 {PHASE3_RULES.step} 人，取预测概率首次达到 {PHASE3_RULES.targetPct}% 的总人数。按未舍入的概率判定。</p>
+              <details>
+                <summary className="cursor-pointer font-semibold">查看假设与概率口径</summary>
+                <p>疗效、毒性和退出率来自关卡设定。ITT 响应为模拟疗效乘以（1 − 0.35 × 退出比例）。PTRS 是规则积分，未参与样本量计算。</p>
+                <p>Δ 为 ITT 与对照之差（百分点）。SE 为两组独立比例差的标准误，仅在计算方差时将 ITT 限制在 8% 至 95% 之间。</p>
+                <p>固定效应把握度用 Φ(Δ/SE − 1.96)。预测概率用 Φ((Δ − 1.96 × SE) / √(SE² + σ² + 4²))，σ = max(2.5, (ω − 14) × 0.28)，Φ 为标准正态分布函数。</p>
+                <p>两列均按总 N=400 计算。随着总 N 增加，SE 趋近于零，其他不确定性仍保留。结果仅用于本局规则演示。</p>
+              </details>
+            </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[650px] text-left text-xs">
                 <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                   <tr>
-                    <th className="px-2 py-1.5">候选给药方案</th>
-                    <th className="px-2 py-1.5">疗效%</th>
-                    <th className="px-2 py-1.5">Gr3 毒%</th>
-                    <th className="px-2 py-1.5">PTRS%</th>
-                    <th className="px-2 py-1.5">Ph3 Power(400)</th>
-                    <th className="px-2 py-1.5">CTS 贝叶斯确信度</th>
-                    <th className="px-2 py-1.5">推荐 Ph3 N</th>
+                    <th className="px-2 py-1.5">候选方案</th>
+                    <th className="px-2 py-1.5">模拟疗效</th>
+                    <th className="px-2 py-1.5">Gr3 毒性</th>
+                    <th className="px-2 py-1.5">PTRS 分</th>
+                    <th className="px-2 py-1.5">ITT 响应</th>
+                    <th className="px-2 py-1.5">把握度 (400)</th>
+                    <th className="px-2 py-1.5">预测概率 (400)</th>
+                    <th className="min-w-40 px-2 py-1.5">总 N 搜索结果</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono">
                   {stage5Arms.map((a) => (
                     <tr key={a.tier} className={s5Dec.selectedTier === a.tier ? 'bg-pharma-50/80' : ''}>
                       <td className="px-2 py-1.5 font-sans font-bold text-slate-900">{a.doseLabel}</td>
-                      <td className="px-2 py-1.5 text-sky-700 font-semibold">{a.efficacyPct}%</td>
-                      <td className="px-2 py-1.5 text-rose-700 font-semibold">{a.grade3ToxPct}%</td>
-                      <td className="px-2 py-1.5 text-emerald-700 font-bold">{a.ptrsPct}%</td>
-                      <td className="px-2 py-1.5 text-slate-700">{a.phase3PowerAtN400Pct}%</td>
-                      <td className={`px-2 py-1.5 font-bold ${a.bayesianAssurancePct >= 75 ? 'text-emerald-700' : a.bayesianAssurancePct >= 55 ? 'text-amber-700' : 'text-rose-700'}`}>
-                        {a.bayesianAssurancePct}%
-                      </td>
-                      <td className="px-2 py-1.5 font-bold text-indigo-700">N={a.recommendedPhase3N}</td>
+                      <td className="px-2 py-1.5 text-sky-700 font-semibold">{displayPct(a.efficacyPct)}</td>
+                      <td className="px-2 py-1.5 text-rose-700 font-semibold">{displayPct(a.grade3ToxPct)}</td>
+                      <td className="px-2 py-1.5 text-slate-700">{Number.isFinite(a.ptrsPct) ? a.ptrsPct : '—'}</td>
+                      <td className="px-2 py-1.5 text-slate-700">{displayPct(a.expectedIttPct)}</td>
+                      <td className="px-2 py-1.5 text-slate-700">{displayPct(a.phase3PowerAtN400Pct)}</td>
+                      <td className="px-2 py-1.5 text-slate-700">{displayPct(a.bayesianAssurancePct)}</td>
+                      <td className="px-2 py-1.5 font-sans text-slate-700"><Phase3Result plan={a} /></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
-            <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-[11px] leading-relaxed text-indigo-950">
-              <strong>Virtual Phase 3 CTS 洞见：</strong>对比传统固定点估计把握度（Ph3 Power@N=400）与传播上游 PMx 综合不确定度（ω={evidenceState.effectiveUncertaintyOmegaPct}%）后的<strong>真实贝叶斯确信度（Bayesian Assurance）</strong>——上游 PopPK/采样越扎实，推荐 III 期样本量 N 越精简、直接为公司省下 100–200 例患者与 $15M+！
             </div>
           </div>
 
@@ -1472,7 +1534,9 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
               options={stage5Arms.map((a) => ({
                 id: a.tier,
                 label: `[${a.tier}] ${a.doseLabel}`,
-                desc: `疗效 ${a.efficacyPct}% | Gr3 毒 ${a.grade3ToxPct}% | PTRS ${a.ptrsPct}% | 净效用 ${a.netUtility}`,
+                desc: a.phase3PlanStatus === 'INVALID_INPUT'
+                  ? '输入不足或无效'
+                  : `模拟疗效 ${displayPct(a.efficacyPct)} | Gr3 毒 ${displayPct(a.grade3ToxPct)} | PTRS ${a.ptrsPct} 分 | 净效用 ${a.netUtility}`,
               }))}
             />
             <DecisionGroup
@@ -1506,7 +1570,8 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
         <div className="space-y-5">
           {s5Out && (
             <div className="rounded-xl border border-pharma-200 bg-pharma-50/70 p-3.5 text-xs text-pharma-950">
-              <strong>Stage 5 回执：</strong> {s5Out.summaryZh}
+              <strong>Stage 5 回执</strong> {s5Out.summaryZh}
+              <p className="mt-1">III 期样本量推演 · <Phase3Result plan={s5Out.selectedArm} /></p>
             </div>
           )}
 
@@ -1847,13 +1912,13 @@ export const CampaignSimulatorView: React.FC<CampaignSimulatorViewProps> = ({
             <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm lg:col-span-5 space-y-2.5">
               <div className="flex items-center gap-2 text-sm font-bold text-indigo-950">
                 <Eye className="h-4 w-4 text-indigo-700" />
-                上帝视角隐藏物理真值揭秘（#{seed}）
+                回顾本局预设参数（#{seed}）
               </div>
-              <RevealRow label="真实人体 CL / V" value={`CL = ${asset.physics.humanCl_Lhr} L/hr (预测 ${asset.allometricPrediction.predictedHumanCl_Lhr}) · V = ${asset.physics.humanV_L} L`} />
-              <RevealRow label="SAD/MAD 真实幂斜率 β" value={`β = ${asset.physics.dosePropBetaTrue}`} />
+              <RevealRow label="预设人体 CL / V" value={`CL = ${asset.physics.humanCl_Lhr} L/hr (预测 ${asset.allometricPrediction.predictedHumanCl_Lhr}) · V = ${asset.physics.humanV_L} L`} />
+              <RevealRow label="SAD/MAD 生成参数 β" value={`β = ${asset.physics.dosePropBetaTrue}`} />
               <RevealRow label="Stage 3 Cohort B 隐藏真因" value={`${CONFOUNDER_ZH[asset.physics.cohortBConfounder]} (${asset.physics.cohortBMagnitude}×)`} />
               <RevealRow label="Stage 3 Cohort C 隐藏真因" value={`${CONFOUNDER_ZH[asset.physics.cohortCConfounder]} (${asset.physics.cohortCMagnitude}×)`} />
-              <RevealRow label="最优目标剂量 vs 你的选择" value={`真值最优 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`} />
+              <RevealRow label="最优目标剂量 vs 你的选择" value={`预设目标 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`} />
               <RevealRow label="总耗时 / 经费 / PMR" value={`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`} />
 
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
