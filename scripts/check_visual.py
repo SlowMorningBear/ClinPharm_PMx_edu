@@ -223,6 +223,18 @@ def check_journey(browser, site):
     page.locator('header nav button').last.click()
     page.get_by_role('searchbox').fill('zz-unmatched-guidance')
     expect(page.get_by_role('status')).to_contain_text('本分类没有匹配项')
+    # C105 was marked complete above. Resume a question in an unfinished lesson.
+    for question in ('C106-ISS-2', 'main'):
+        link = site + '#/case/C106/act2?question=' + question
+        target = page.locator('#decision-' + question)
+        page.goto(link)
+        expect(target).to_be_focused()
+        expect(target).to_be_in_viewport()
+        page.locator('header nav button').first.click()
+        start.press('Enter')
+        expect(page).to_have_url(link)
+        expect(target).to_be_focused()
+        expect(target).to_be_in_viewport()
     if errors:
         raise RuntimeError(errors)
     page.context.close()

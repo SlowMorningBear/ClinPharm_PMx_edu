@@ -130,7 +130,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   );
   const [showBlindSpotsEarly, setShowBlindSpotsEarly] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [activeIssueId, setActiveIssueId] = useState<string>('');
   const [issueSelections, setIssueSelections] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       Object.entries(savedCaseDecision?.mini ?? {}).map(([k, v]) => [k, v.optionId])
@@ -155,7 +154,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   useEffect(() => {
     setSelectedStakeholderIdx(0);
     setShowBlindSpotsEarly(false);
-    setActiveIssueId('');
     setSelectedOptionId(savedCaseDecision?.main?.optionId ?? null);
     setDecisionLocked(Boolean(savedCaseDecision?.main));
     setIssueSelections(
@@ -172,11 +170,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
   useEffect(() => {
     if (!initialQuestion || act !== 2 || item?.id !== caseId) return;
-    if (initialQuestion !== 'main') setActiveIssueId(initialQuestion);
-    const frame = requestAnimationFrame(() => {
-      focusLessonSection('decision-' + initialQuestion);
-    });
-    return () => cancelAnimationFrame(frame);
+    // The URL selects the panel during render, so its focus target already exists.
+    focusLessonSection('decision-' + initialQuestion);
   }, [initialQuestion, act, caseId, item]);
 
   const relatedPrecedents = useMemo(
@@ -206,11 +201,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   }
 
   const dossier = item.programDossier;
-  const effectiveIssueId =
-    activeIssueId && dossier?.lifecycleIssues.some((i) => i.issueId === activeIssueId)
-      ? activeIssueId
-      : dossier?.lifecycleIssues[0]?.issueId ?? '';
-
   const totalDecisionPoints = 1 + (dossier?.lifecycleIssues.length ?? 0);
   const completedDecisionPoints =
     (decisionLocked ? 1 : 0) +
@@ -394,10 +384,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {dossier && (
             <ProgramCascadeMap
               dossier={dossier}
-              onJumpToIssueDecision={(issId) => {
-                setActiveIssueId(issId);
-                onActChange(2, issId);
-              }}
+              onJumpToIssueDecision={issId => onActChange(2, issId)}
             />
           )}
         </div>
@@ -607,8 +594,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {dossier && (
             <MultiIssueDecisionWorkbench
               dossier={dossier}
-              activeIssueId={effectiveIssueId}
-              onSelectIssue={(issId) => { setActiveIssueId(issId); onActChange(2, issId); }}
+              activeIssueId={initialQuestion ?? ''}
+              onSelectIssue={issId => onActChange(2, issId)}
               selections={issueSelections}
               locked={issueLocked}
               onChooseOption={(issId, optId) =>
