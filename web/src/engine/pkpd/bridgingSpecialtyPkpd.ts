@@ -1,3 +1,5 @@
+import { roundAtCutoff } from './displayPrecision';
+
 // ============================================================================
 // 15. C15: Oncology rHuPH20 SC Bridging — Ctrough & Cavg Non-Inferiority (≥0.80)
 // ============================================================================
@@ -41,21 +43,21 @@ export function evaluateScRhuph20Bridge(input: ScRhuph20Input): ScRhuph20Result 
 
   return {
     cavgGmr: Number(cavgGmr.toFixed(3)),
-    cavgLower90: Number(cavgLower90.toFixed(3)),
+    cavgLower90: roundAtCutoff(cavgLower90, 3, 0.8),
     ctroughGmr: Number(ctroughGmr.toFixed(3)),
-    ctroughLower90: Number(ctroughLower90.toFixed(3)),
+    ctroughLower90: roundAtCutoff(ctroughLower90, 3, 0.8),
     passesCoPrimaryNi: cavgLower90 >= 0.8 && ctroughLower90 >= 0.8,
     metrics: [
       {
         endpoint: 'Cavg,d28 (SC / IV)',
         gmr: Number(cavgGmr.toFixed(3)),
-        lower90: Number(cavgLower90.toFixed(3)),
+        lower90: roundAtCutoff(cavgLower90, 3, 0.8),
         upper90: Number(cavgUpper90.toFixed(3)),
       },
       {
         endpoint: 'Ctrough,ss (SC / IV)',
         gmr: Number(ctroughGmr.toFixed(3)),
-        lower90: Number(ctroughLower90.toFixed(3)),
+        lower90: roundAtCutoff(ctroughLower90, 3, 0.8),
         upper90: Number(ctroughUpper90.toFixed(3)),
       },
     ],
