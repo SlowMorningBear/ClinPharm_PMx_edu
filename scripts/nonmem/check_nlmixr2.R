@@ -5,7 +5,9 @@
 # Rscript /path/to/check_nlmixr2.R schedule   -> nlmixr2_schedule.csv
 # Rscript /path/to/check_nlmixr2.R 400        -> nlmixr2_400.csv
 # Rscript /path/to/check_nlmixr2.R smooth     -> nlmixr2_smooth.csv
-# Each run also writes a *_trace.csv with every 50th SAEM iteration.
+# Rscript /path/to/check_nlmixr2.R stability  -> saem_extended.csv (seeds 61 to 66)
+# ci-foce fits FOCE and FOCEI. ci-smooth runs one transformed SAEM fit (seed 58).
+# Each SAEM run also writes a *_trace.csv with every 50th iteration.
 suppressPackageStartupMessages(library(nlmixr2est))
 options(rxode2.cores=1L)
 d <- read.csv("synthetic_C58.csv")
@@ -27,9 +29,11 @@ trials <- data.frame(
   burn=c(200L,200L,300L,400L,400L), em=c(300L,300L,100L,100L,100L),
   every=c(1L,1L,2L,1L,1L),
   row.names=c("base","warm","schedule","400","smooth"), stringsAsFactors=FALSE)
-stopifnot(mode %in% rownames(trials))
-trial <- trials[mode, ]
-prefix <- if (mode=="base") "nlmixr2" else paste0("nlmixr2_", mode)
+extended <- mode=="stability"
+configuration <- switch(mode, stability="smooth", "ci-smooth"="smooth", "ci-foce"="base", mode)
+stopifnot(configuration %in% rownames(trials))
+trial <- trials[configuration, ]
+prefix <- switch(mode, base="nlmixr2", stability="saem_extended", paste0("nlmixr2_", mode))
 start <- data.frame(S0=3, ALPHA=.1, FDM=.15, ESYMP=.2,
                     IIV_S0=.1, IIV_ALPHA=.2, RESIDUAL=.4)
 if (mode=="warm") {
@@ -55,7 +59,7 @@ c58 <- eval(substitute(function() {
   })
 }, as.list(start)))
 
-if (mode=="smooth") {
+if (configuration=="smooth") {
   # Same starting values as 400. Logits enforce the FDM and ESYMP ranges
   # inside the prediction. Dividing by four moderates ESYMP's local slope.
   # Keep the two log means linear in the ETAs and check their final ranges.
@@ -82,7 +86,7 @@ if (mode=="smooth") {
 
 # Apply the same inverse links to the final estimates and the trace.
 restore_effects <- function(x) {
-  if (mode=="smooth") {
+  if (configuration=="smooth") {
     x[["ufdm"]] <- .95*plogis(x[["ufdm"]])
     x[["usymp"]] <- -2 + 7*plogis(x[["usymp"]]/4)
     names(x)[names(x)=="ufdm"] <- "fdm"
@@ -93,7 +97,8 @@ restore_effects <- function(x) {
 
 estimates <- function(fit, method, seed) {
   theta <- restore_effects(fit$theta)
-  if (mode=="smooth") {
+  # Retain every extended fit for the separate bounds and likelihood audit.
+  if (configuration=="smooth" && !extended) {
     stopifnot(exp(theta[["lb"]])>=.5, exp(theta[["lb"]])<=10,
               exp(theta[["lslope"]])>=.01, exp(theta[["lslope"]])<=1)
   }
@@ -149,11 +154,34 @@ run_fit <- function(method, seed) {
 cat(sprintf("nlmixr2est %s, rxode2 %s, %d people, %d observations\n",
             packageVersion("nlmixr2est"), packageVersion("rxode2"),
             length(unique(d$ID)), nrow(d)))
-methods <- c(if (mode=="base") c("foce","focei"), rep("saem",3))
-seeds <- c(if (mode=="base") c(42L,42L), 58:60)
-fits <- Map(run_fit, methods, seeds)
+if (mode=="ci-foce") {
+  fits <- list(run_fit("foce", 42L), run_fit("focei", 42L))
+} else if (mode=="ci-smooth") {
+  fits <- list(run_fit("saem", 58L))
+} else if (extended) {
+  # Only this additional cohort of seeds gets a status column. Keep the
+  # original CSV schemas intact for the three-seed regression benchmark.
+  fits <- lapply(61:66, function(seed) {
+    tryCatch({
+      res <- run_fit("saem", seed)
+      res$row$status <- "ok"
+      res
+    }, error=function(e) {
+      message("Seed ", seed, " failed: ", conditionMessage(e))
+      row <- data.frame(method=trial$method, seed=seed, S0=NA_real_, ALPHA=NA_real_,
+                        FDM=NA_real_, ESYMP=NA_real_, IIV_S0=NA_real_,
+                        IIV_ALPHA=NA_real_, RESIDUAL=NA_real_,
+                        status=paste("error", conditionMessage(e)))
+      list(row=row, trace=NULL)
+    })
+  })
+} else {
+  methods <- c(if (mode=="base") c("foce","focei"), rep("saem",3))
+  seeds <- c(if (mode=="base") c(42L,42L), 58:60)
+  fits <- Map(run_fit, methods, seeds)
+}
 result <- do.call(rbind, lapply(fits, "[[", "row"))
 history <- do.call(rbind, lapply(fits, "[[", "trace"))
 print(result, row.names=FALSE)
 write.csv(result, paste0(prefix, ".csv"), row.names=FALSE)
-write.csv(history, paste0(prefix, "_trace.csv"), row.names=FALSE)
+if (!is.null(history)) write.csv(history, paste0(prefix, "_trace.csv"), row.names=FALSE)

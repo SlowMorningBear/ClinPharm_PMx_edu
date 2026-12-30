@@ -12,7 +12,9 @@
     "test:e2e": "node scripts/e2e_smoke.mjs",
     "validate:library": "npx tsx scripts/validate_library.ts",
     "verify:math": "python3 scripts/verify_math_models.py && npm run verify:nonmem",
-    "verify:nonmem": "python3 -B scripts/test_course_nonmem.py && python3 -B scripts/check_course_nonmem.py --population",
+    "verify:nonmem": "python3 -B scripts/test_course_nonmem.py && python3 -B scripts/check_course_nonmem.py --population && npm run verify:population",
+    "verify:population": "python3 -B scripts/check_secondary_population.py && python3 -B -m scripts.nonmem.saem_stability check --out docs/reviews/193e243",
+    "verify:r": "node --import tsx scripts/check_course_r.ts && node --import tsx scripts/check_course_mrgsolve.ts && python3 -B scripts/check_course_nonmem.py --mrgsolve --nlme",
     "verify:all": "npm run validate:library && npm run verify:math && npm run test && npm run build"
   },
   "dependencies": {
