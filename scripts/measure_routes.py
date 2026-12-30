@@ -170,7 +170,7 @@ def radar_and_revisit(browser, site):
     assert sum('CompetencyRadarChart-' in r['path'] for r in rows) == 1
     for _ in range(2):
         p.goto(site + ROUTES['act4'])
-        p.get_by_text('查看官方来源', exact=True).first.wait_for()
+        p.get_by_text('Sponsor Position', exact=False).first.wait_for()
         p.goto(site + ROUTES['home'])
         show.wait_for()
     check_resources(p.evaluate(WATERFALL), 'act4')
