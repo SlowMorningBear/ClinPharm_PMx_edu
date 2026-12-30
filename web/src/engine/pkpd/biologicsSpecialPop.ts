@@ -503,6 +503,9 @@ export interface OrganImpairmentResult {
 export function evaluateOrganImpairmentLabeling(
   input: OrganImpairmentInput
 ): OrganImpairmentResult {
+  if (!Number.isFinite(input.standardDose_mg) || input.standardDose_mg <= 0) {
+    throw new RangeError("Dose adjustment requires a positive finite reference dose");
+  }
   // Hepatic + Renal impairment scenarios illustrating why FDA evaluates UNBOUND exposure!
   const scenarios = [
     { group: 'Normal (eGFR ≥90 / CP-A-)', renalRetain: 1.0, hepaticRetain: 1.0, fuRatio: 1.0 },

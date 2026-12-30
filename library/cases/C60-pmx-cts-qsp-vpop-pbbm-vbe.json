@@ -87,7 +87,7 @@
         "quoteEn": "Our GastroPlus PBBM model reproduces the 15 µm clinical batch Cmax and AUC within 5%! Why can't we just run 10 virtual 24-subject crossover VBE trials on the 35 µm batch and tell FDA ONDP we don't need a human BE study?",
         "subtextZh": "CMC 觉得拟合好一个批次就足够用 PBBM 虚拟生物等效（VBE）免除临床 BE。",
         "validConcernZh": "避免 6 个月、$2.5M 的人体 BE 研究对加快上市确实极具吸引力。",
-        "blindSpotZh": "FDA 2020 PBBM 指南与 Pepin et al. (2021) 明确铁律：高影响 PBBM-VBE 必须验证溶出度-体内吸收的分辨力（通常要求以至少一个慢溶出/边缘非等效批或变异性跨度批校准安全空间 Safe Space），仅凭单一快释批外推至 35 μm 必遭 ONDP 退回！"
+        "blindSpotZh": "单个快释批次无法检验模型对溶出变慢的分辨力。应比较接近拟定粒径上限的批次，说明模型能否区分会影响吸收的差异。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -359,7 +359,7 @@
               "id": "OPT_A",
               "label": "认可单次虚拟交叉结果，把该固定随机种子写进附录以确保 FDA 审评官复现出完全一样的数字",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "只跑 1 次挑一个碰巧通过的种子属于典型“挑选种子（Seed Cherry-Picking）”，必遭 FDA ONDP 严厉驳回。"
+              "rationaleZh": "单次运行可能受随机波动影响。应预先规定重复次数和汇总方法，报告通过比例和蒙特卡洛误差，避免按结果挑选随机种子。"
             },
             {
               "id": "OPT_B",
@@ -413,7 +413,7 @@
               "id": "OPT_B",
               "label": "从 3 套机制解中挑出最符合商业预期的那 1 套作为唯一标准模型递交，隐藏另外 2 套分歧结果",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "隐瞒结构不确定性违背 ICH M15 透明度准则，一旦 FDA 要求提交模型代码与敏感性检查就会当场穿帮。"
+              "rationaleZh": "选择性披露会掩盖不同结构对决策的影响。应说明结构选择依据，展示替代结构下的预测区间及决策是否改变。"
             },
             {
               "id": "OPT_C",
@@ -503,7 +503,7 @@
               "id": "OPT_A",
               "label": "认为 4% 差异不影响定性结论，直接只递交 PDF 报告而不随包提交可运行模型脚本以省事",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA eCTD 指南明确强制要求随 PopPK/PBPK/高影响 QSP 报告提交完整输入数据集与可执行控制文件，拒交必吃立即发补甚至 RTF。"
+              "rationaleZh": "若缺少输入数据、参数来源和可复核运行流程，审阅者难以验证关键预测。提交范围需按模型用途、适用指南和具体沟通要求确定。"
             },
             {
               "id": "OPT_B",
@@ -557,7 +557,7 @@
         "questionEn": "Your PBBM-VBE biowaiver request covers commercial tablets up to D90 = 40 µm. Provide mechanistic validation using a slower-dissolving variant batch demonstrating model sensitivity to dissolution-limited absorption, plus WSV-calibrated multi-trial VBE pass rates.",
         "reviewerConcernZh": "FDA ONDP 严查 PBBM 是否真能识别出非等效慢溶出批次，防止“怎么算都等效”的假阴性安全空间。",
         "rebuttalStrategyZh": "递交 N=16 三周期（15/30/50 µm）临床溶出变体校准结果（证明模型准确预测了 50 µm 批 Cmax 下降 26% 触及非等效边界），并汇报真实 WSV 下 100 次虚拟 N=24 交叉 VBE 对 35 µm 批 94% 通过率。",
-        "fallbackPlanZh": "若 40 µm 边界接近 0.80 下限，主动将商业粒径放行上限收紧至 32 µm 以确保 100% 落在已验证安全空间核心。"
+        "fallbackPlanZh": "若 40 µm 边界预测接近下限，可评估 32 µm 的备选放行限度。应检查实际批次分布、测量误差与吸收预测区间。"
       },
       {
         "agency": "EMA CHMP",

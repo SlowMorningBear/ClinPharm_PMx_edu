@@ -4,7 +4,7 @@
   "wave": 9,
   "titleZh": "NDA 审评第 7 个月突发生物分析 CRO Form 483 危机：OSIS BIMO 核查、ISR 偏离隔离与 PopPK/NCA 敏感性救援实战",
   "titleEn": "NDA Month-7 Bioanalytical Form 483 War Room: FDA OSIS/BIMO Audit, ICH M10 ISR Quarantine & Quantitative PK Sensitivity Rescue",
-  "subtitleZh": "重磅心血管新药（CV-920）距 PDUFA 仅剩 3 个月，FDA OSIS 对外包生物分析 CRO 现场 BIMO 核查开出 3 条 Form 483（部分批次无 SOP 依据手动重积分、1 项食物效应研究 ISR 通过率仅 61% 且未查根因）！高管恐慌拟主动撤回 NDA 重做临床——如何 7 天内启动定量敏感性影响救援保住 PDUFA 按期获批？",
+  "subtitleZh": "如何用原始记录、批次调查和预设敏感性分析，判断实验室检查发现对关键 PK 结论的影响？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -32,7 +32,7 @@
   "learningObjectivesZh": [
     "精准区分生物分析数据完整性危机中的“系统性故意造假（不可挽救，如 Cetero/Semler 模式）”与“局部流程/批次合规缺陷（可隔离量化救援）”，防止在 NDA 冲刺期做出过度恐慌撤案或侥幸隐瞒的灾难决策。",
     "精通 ICH M10（2022）实测样本再分析（ISR：≤1,000 抽 10% + 超出抽 5%，至少三分之二的差值相对两次均值在 ±20% 内）与 21 CFR Part 11 色谱手动积分审计追踪的合规红线及根因调查方法（如排查酰基葡萄糖醛酸苷代谢物逆向转化）。",
-    "掌握 FDA OSIS + OCP 联合审评认可的“三步定量敏感性救援法”：批次级精确隔离（Run Quarantine）→ 独立合规实验室备份样桥接复测 → 全量 vs 剔除受影响批次的 NCA/BE/DDI/PopPK/E-R 敏感性影响评估，证明所有 USPI 剂量与标签结论稳健不变。"
+    "说明批次调查、敏感性分析与有依据的复测各能回答什么问题。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -63,7 +63,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "PDUFA 倒计时 90 天、FDA 10 个工作日限期答复：面对非故意造假但确凿触碰 ICH M10 红线的 3 条 Form 483，临床药理、生物分析与 QA 联合作战室应如何精准拆弹？",
+    "promptZh": "Form 483 列出实验室观察项，如何评估受影响的数据、复测可行性与申报结论？",
     "stakeholders": [
       {
         "group": "Bioanalytical",
@@ -111,12 +111,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：启动独立第三方原始日志审计与批次隔离，提交 DDI/PopPK 三轨敏感性重算并由洁净实验室 Y 复测 Study 104 稳定窗内 Tube B 备份样",
-        "summaryZh": "彻底透明承认并隔离 CRO X 缺陷，用三轨敏感性重算证明 DDI 与 PopPK/E-R 标签结论完全不变，同时针对餐后乳糜血 ISR 失败的 Study 104 立即用备份样于洁净实验室复测根治，力保原期获批或仅局部补交。",
+        "label": "方案 C：独立审查原始轨迹、隔离受影响批次，按预设规则重算并评估备份样本",
+        "summaryZh": "比较原分析、排除可疑批次及有依据的复测结果。先核验样本身份、保存链和稳定期。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "严格契合 ICH M10（2022）与 FDA OSIS/OCP 联合应急救援黄金范式：独立第三方审计恢复数据信任度，批次隔离 + 敏感性重算保住 DDI 与 PopPK 核心板块，洁净实验室备份样复测根治食物效应乳糜血根因。",
-        "scientificCritiqueZh": "精准做到“对症下药”：证明 6 批 DDI 重积分与 18% PopPK 剔除均不改变任何说明书数字，同时对真正存在餐后乳糜血系统偏差的 Study 104 给出科学根因调查与合规备份样重测。",
-        "crossFunctionalImpactZh": "极大概率彻底避免 CRL 并守住 PDUFA 节点（或最多触发可控 3 个月审评时钟顺延以审核 Lab Y 复测报告），为公司挽回超过一年上市窗口。"
+        "regulatoryRiskZh": "优先确认受影响记录能否追溯以及存档样本能否用于复测。",
+        "scientificCritiqueZh": "相近的总体效应可能掩盖批次或亚组偏差。应保留原始结果与完整调查记录。",
+        "crossFunctionalImpactZh": "由质量、分析和统计团队明确责任，评估无法复测时的补救方案。"
       },
       {
         "id": "OPT_D",
@@ -219,7 +219,7 @@
           "\\text{GMR}_{\\text{full}}, \\text{GMR}_{\\text{quarantined}}：全量提交数据 vs 彻底隔离受 483 影响批次（及还原原始自动积分）后的核心几何均值比（如 CYP3A4 DDI AUC 比 2.45 vs 2.42）",
           "\\Delta_{\\text{GMR}} < 5\\%\\text{ 且不改变标签决策}：向 FDA OCP 证实局部生物分析缺陷未撼动任何剂量或说明书建议的定量判据"
         ],
-        "interpretationZh": "三轨对照（原报值 vs 原始自动积分重算 vs 剔除受影响批次净值）配合备份样复测，让 FDA 审评官一眼看穿全部影响边界，彻底消除“暗箱不确定性”。"
+        "interpretationZh": "不同分析间结果稳定可帮助评估影响范围，但不能代替原始数据完整性调查。复测前需核实样品身份、样本稳定性与方法适用性。"
       }
     ],
     "codeSnippets": [
@@ -241,7 +241,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临药、生物分析与 QA 联合作战室在 10 个工作日内向 FDA OSIS 与 OCP 交付了无懈可击的透明救援数据包：第三方 100% 审计追踪核查排除造假，三轨定量敏感性重算证实 DDI 107 与 Phase 3 PopPK/E-R 结论偏移均 <2.5% 且完全稳健，同时在洁净 Tier-1 实验室 Y 用有效稳定窗内 Tube B 备份样完成防乳糜血基质优化复测（ISR 达 92%），成功化解 CRL 危机保住上市获批。",
+    "executiveSummaryZh": "Form 483 记录检查观察项。需评估根因、影响范围与整改措施。即使敏感性结果相近，也不能据此恢复缺失的原始记录。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 72 小时第三方独立 QA 审计追踪全检与精确批次隔离",
@@ -259,7 +259,7 @@
         "deliverable": "Clean-Lab Backup Aliquot Re-Assay & Root-Cause Lipemic Matrix Resolution Report"
       }
     ],
-    "fdaNegotiationDynamicsZh": "从历史 Cetero（2011）、Semler（2016）、Synchron Research（2021–2022）数据完整性风暴到 2022 年 11 月 ICH M10 全球终稿全面落地，FDA OSIS 与 OCP 审评官对 Form 483 救援形成两条铁律：（1）零容忍隐瞒、狡辩或由涉事 CRO 自查过关；（2）高度认可“第一时间透明披露 + 独立第三方原档溯源 + 三轨定量敏感性重算 + 合规备份样闭环复测”的专业救援路径。临床药理负责人平时就应在合同中强制留存双管备份样（Tube B）并在关键试验锁库前预审 ISR 与手动积分率，把危机制止在申报之前！",
+    "fdaNegotiationDynamicsZh": "保存所有处理版本，不按结果选择性替换。无法确认的数据应明确列出，并评估补做研究的必要性。",
     "relatedPrecedentIds": [
       "P42-BIOANALYTICAL-ISR-AUDIT",
       "P14-ABIRATERONE-ZYTIGA"
@@ -298,7 +298,7 @@
     "workplaceTemplate": {
       "title": "FDA OSIS / OCP Joint IR Response — Bioanalytical Form 483 Quarantine, Sensitivity Impact & Backup Re-Assay Plan",
       "templateType": "FDA NDA BIMO / Clinical Pharmacology Crisis Response Excerpt",
-      "contentEn": "Executive Summary — Response to FDA OSIS/OCP Joint IR (CV-920 NDA, Contract Lab X Form 483):\n1. Independent Third-Party Data Integrity Audit: An independent QA audit of 100% of raw instrument files (.wiff) and electronic audit trails confirmed NO intentional sample substitution, run deletion, or systemic falsification. All 6 manually re-integrated runs in DDI Study 107 and the lipemic fed-state ISR deviation (61%) in Food-Effect Study 104 have been fully quarantined.\n2. Three-Track Quantitative Sensitivity Impact Assessment (Studies 107 & Phase 3 PopPK):\n   - CYP3A4 DDI Study 107: Comparing As-Submitted vs Unmodified Raw Auto-Integration vs Quarantined Clean Runs (52/58 runs), strong CYP3A4 inhibitor AUCinf GMR remains virtually invariant (2.45 vs 2.43 vs 2.42; all 90% CIs identical in labeling implication).\n   - Phase 3 PopPK & E-R: Excluding all 18% of sparse samples analyzed at Lab X shifts population CL/F by <2.1% with zero change to any covariate forest plot or E-R efficacy/safety conclusion.\n3. Root-Cause Resolution & Clean-Lab Backup Re-Assay (Food-Effect Study 104): Root-cause testing linked the 61% ISR failure to lipemic matrix ion suppression in fed-state plasma. Intact Tube B backup aliquots (within validated 24-month frozen stability) are undergoing immediate ICH M10 re-assay using phospholipid-depletion LC-MS/MS at audited Tier-1 Lab Y, with full report delivery within 21 calendar days.",
+      "contentEn": "The investigation will preserve original records, identify affected runs and compare the submitted analysis with prespecified exclusions. Backup material will be reassayed only if sample integrity and stability are documented. We will provide all results, the root-cause analysis and a plan for data that remain unusable.",
       "usageNotesZh": "适用于 NDA/BLA 审评中后期突遇外包生物分析 CRO 收到 FDA OSIS Form 483 时，在 10 个工作日内向 OSIS 与 OCP 联席回复的标准战情应答模板。"
     }
   },

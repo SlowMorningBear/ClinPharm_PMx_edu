@@ -73,7 +73,7 @@
         "quoteEn": "Going from 700 mg (10 mL) up to 1,200 mg (15 mL) increases API cost of goods per vial and adds ~90 seconds to push time — why overdose by 50% above theoretical 1:1 equivalence?",
         "subtextZh": "制剂团队从生产成本与注射体积出发追求“刚好 1:1 匹配”。",
         "validConcernZh": "确实要确保 15 mL 皮下注射在 rHuPH20 辅助下局部耐受性良好（临床如 Darzalex Faspro 15 mL、Tecentriq Hybreza 15 mL 以及 Opdivo Qvantig 10 mL 均已证明 3–5 分钟皮下推注耐受极佳！）。",
-        "blindSpotZh": "抗 PD-1 单抗上方安全窗极宽（既往验证至 10 mg/kg Q2W 无剂量依赖毒性！），而下方一旦 90% CI 跌破 0.80 就是「零分出局」！因为这是一场非对称赌局（下限 0.80 硬一票否决，上限宽容度极大），故意将目标 GMR 设在 ~1.25–1.50 是免疫肿瘤皮下桥接的顶级智慧！"
+        "blindSpotZh": "本案将 0.80 作为预设非劣效下限。目标 GMR 要结合变异、样本量和预计区间选择，较高暴露还需核查安全性，不能只追求越过下限。"
       },
       {
         "group": "Biostatistics",
@@ -99,7 +99,7 @@
         "summaryZh": "兼顾 CMC 10 mL 轻便推注体验与单瓶 API 成本控制，按 Phase 1b 生物利用度点估计（72%）精准锚定理论 1.05× 等效暴露，并以经典 80%–125% 双侧 BE 标准快速入组 160 例受试者完成桥接读出，抢在专利到期前递交全适应症 BLA。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "双重统计与监管失手风险：（1）一旦 III 期真实 F 落向 64%–65% 且伴随 40% Ctrough 变异，700 mg 在 n=80/组下的统计把握度骤降，极易跌破 FDA 法定 0.80 非劣效下限直接翻盘；（2）肿瘤单抗皮下桥接不仅无需套用死板的 125% 双侧上界，而且 FDA 通常要求同研究收集支持性 ORR 与充分 SC 安全/ADA 数据库，n=80/组难以过关。",
-        "scientificCritiqueZh": "忽视了抗 PD-1 单抗“下限 0.80 一票否决、上方安全窗极宽（经 10 mg/kg Q2W 验证）”的非对称暴露风险结构，把剂量死卡在 1.0 理论均值边缘毫无容错率。",
+        "scientificCritiqueZh": "GMR 为 1.0 时，是否通过取决于置信下限、变异及样本量。提高目标暴露可降低未达下限的概率，也可能增加峰值及局部不良反应，需分别论证。",
         "crossFunctionalImpactZh": "看似省了原料药和试验人数，却拿年销 40 亿美元的核心产品专利悬崖生命周期升级去赌小概率边缘胜算。"
       },
       {
@@ -398,7 +398,7 @@
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在 F（64%–80%）、时变清除与体重分布联合不确定性下，900 mg vs 1,200 mg Q4W 达成双共同主要 PK 非劣效（下限 ≥0.80）的把握度（PoS）与上限安全余量分别是多少？",
           "clinicalBurdenSavedZh": "以 1,200 mg Q4W 赢得约 1.15–1.35× 的 Ctrough 安全垫，将试验总样本量控制在 N≈420–480（相比 900 mg 需 N>800 才能抗住 F 下漂），直接缩短 10 个月入组期并把 PoS 从 66% 拉升至 >95%。",
-          "residualRiskZh": "1,200 mg SC 虽然 Cmax 仍低于 IV（吸收平缓），但稳态 Ctrough 与总暴露可能高出 IV 约 20%–35%，必须以既有 10 mg/kg IV 历史安全数据证明平坦 E-R 安全性，消除 FDA 对过高暴露引发 irAE 的质疑。"
+          "residualRiskZh": "历史高剂量静脉暴露只能支持相应范围内的系统安全性评估。皮下浓度时程、局部反应、免疫相关事件和低体重患者的高暴露仍需核查。"
         },
         "miniDecision": {
           "promptZh": "专利悬崖倒计时仅剩 30 个月，面对财务力推 900 mg 省原料药与临药预警失败风险的尖锐冲突，应如何决策？",
@@ -413,7 +413,7 @@
               "id": "OPT_B",
               "label": "锁定 1,200 mg Q4W 赢得 Ctrough 安全垫，以 10 mg/kg IV 安全宽窗背书实现 >95% PoS",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美复刻 Opdivo Qvantig（1,200 mg SC Q4W 桥接 480 mg IV Q4W）与 PALOMA-3（Ctrough GMR 1.43）策略：用平坦安全窗换取绝对稳妥的 PK 非劣效安全垫，同步大幅压低样本量并加速上市。"
+              "rationaleZh": "提高目标 GMR 可增加越过预设非劣效下限的概率。应同时考察 Cmax 的上尾、注射体积、局部耐受性和免疫原性，再用模拟确定样本量。"
             },
             {
               "id": "OPT_C",
@@ -432,7 +432,7 @@
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于多项肿瘤单抗皮下 rHuPH20 桥接审评中（如 Darzalex Faspro、Tecentriq Hybreza、Opdivo Qvantig），FDA 必然重点审查 SC 途径相对 IV 途径的抗药抗体（ADA）及抗 rHuPH20 抗体发生率升高是否引发稳态谷浓下降与疗效折损推导。",
+        "provenanceBasisZh": "参考含 rHuPH20 的皮下制剂开发经验，分别检测主药 ADA 和抗 rHuPH20 抗体，说明取样、检测能力及对暴露、疗效和安全性的潜在影响。",
         "titleZh": "皮下途径 ADA 升高（SC 18% vs IV 4%）与时变清除混杂的定量解耦",
         "titleEn": "Decoupling Elevated SC Immunogenicity (ADA 18% vs IV 4%) from Time-Varying Clearance",
         "triggerContextZh": "关键桥接试验中期免疫原性盲态汇总预警：SC 组抗主药抗体（ADA）阳性率升至 18%（IV 组仅 4%），且另有 6% 受试者检出抗 rHuPH20 抗体；医学团队高度紧张，担心 ADA 加速清除会在 Cycle 4–6 拉垮稳态谷浓 Cmin,ss，导致 FDA 质疑 SC 长期维持疗效并拒绝跨瘤种外推。",
@@ -468,7 +468,7 @@
               "id": "OPT_C",
               "label": "在关键 PK 非劣效统计分析计划中，预先规定将全部治疗诱导 ADA 阳性受试者从符合方案集（PP）中剔除",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "ADA 是给药后伴发事件（Intercurrent Event），直接剔除会破坏随机化平衡并掩盖真实皮下暴露损失，FDA 审评必然坚持以全分析集（含 ADA+ 患者）考核主要终点。"
+              "rationaleZh": "剔除给药后出现 ADA 的患者会改变比较人群，可能掩盖暴露下降。按预设估计目标和 PK 可评价规则定义分析集，同时给出保留 ADA 阳性者的分析与敏感性结果。"
             }
           ]
         },

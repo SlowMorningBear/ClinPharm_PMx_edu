@@ -97,7 +97,7 @@
         "label": "方案 A：直接递交现有 24 例预试验数据（Cmax GMR = 0.96, 90% CI = 74.2%–124.1%），结合 Phase 2/3 宽治疗窗 E-R 安全性分析向 FDA 与 EMA 申请豁免关键 BE 试验",
         "summaryZh": "以预试验 0.96 优异点估计搭配宽治疗窗 E-R 证据直接向美欧监管机构论证 74.2% 下限无临床意义，力争零额外费用按时递交 Q4 NDA/MAA。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "极高概率触发美欧双双拒收或审评期要求补做关键 BE！尽管创新药相对生物利用度（rBA）偶可借 E-R 论证轻微偏离，但 24 例预试验（仅 2×2 非重复设计、未测实测 s_WR）样本量极小、下限跌至 74.2% 且用于最终商业片桥接关键 III 期批，EMA 与 FDA 生物药剂学审评团队通常不会直接凭一个统计效力严重不足的 24 例小试放行核心商业片桥接。",
+        "regulatoryRiskZh": "24 例普通交叉试验的区间下限为 74.2%，未达到题设等效标准。每人仅接受一次参比制剂，无法从该设计直接估计参比制剂个体内变异。应复核制剂和分析数据，再论证后续设计。",
         "scientificCritiqueZh": "24 例 2×2 无法提供 s_WR 独立估计，无法区分“高噪声导致下限 74.2%”还是“真实剂型吸收速率偏差”。",
         "crossFunctionalImpactZh": "一旦在 NDA 审评第 6 个月被发补要求重做 BE，上市将直接延误 12–15 个月，损失远大于立刻启动 48 例重复交叉研究。"
       },
@@ -106,7 +106,7 @@
         "label": "方案 B：采用 3 周期部分重复交叉设计（RTR/TRR/RRT，N=54）以节省 1 周住院期，但在 SAP 中预设对 Cmax 与 AUC 均按无封顶标度界值评估并采用 EMA 常数 k=0.760 统一申报美欧",
         "summaryZh": "借助 3 周期部分重复压缩临床住院周期和脱落率，并用单一标度常数同时评估 Cmax 与 AUC 以简化美欧双报统计报告。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "踩中三项美欧监管法规硬伤：（1）EMA 严禁对 AUC 使用参考标度（仅限 Cmax，且 Cmax 在 CV_WR=50% 封顶至 69.84%–143.19%）；（2）实测 AUC 变异仅 26%（s_WR < 0.294），美欧双双强制要求 AUC 走常规 80.00%–125.00%；（3）FDA RSABE 采用线性化 Howe 95% 置信上限（θ_s ≈ 0.7967）而非 EMA 扩展区间 k=0.760，混用公式必遭 FDA OGD/ONDP 统计驳回！",
+        "regulatoryRiskZh": "本例拟按常规界限评价 AUC。若符合欧盟高变异 Cmax 标度条件，可按实测参比变异扩宽区间，最大至 69.84%–143.19%，仍有点估计限制。美国 RSABE 另有统计判据，不能直接复用同一界限。",
         "scientificCritiqueZh": "未按监管辖区分别预设合规 SAP，且 3 周期部分重复无法估算受试制剂个体内变异 s_WT 以核查商业片质量稳定性。",
         "crossFunctionalImpactZh": "关键桥接试验因 SAP 方法学违规导致审评受阻或重新分析失败。"
       },
@@ -115,7 +115,7 @@
         "label": "方案 C：采用 4 周期完全重复交叉设计（TRTR/RTRT，N=48 完赛 ≥42 例）+ 美欧双标预设 SAP（FDA 线性化 RSABE + EMA 50% 封顶 ABEL 双分析，AUC 守常规 80%–125%，Cmax 点估计严格锁死 80%–125%），并附宽治疗窗 E-R 排除 NTI 证明",
         "summaryZh": "在半衰期短、洗脱仅 5–7 天的条件下选用高统计效能 4 周期完全重复设计，一次研究产出两套严格预设的美欧合规分析，同时质控商业片 s_WT 稳定性并附上多介质溶出一致性与非 NTI 论证。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "一套临床数据 100% 满足 FDA 2026 年 5 月生物等效性统计学终稿指南（RSABE）与 EMA BE 指南双重审评标准，零 I 类错误争议，确保 NDA/MAA 同步通关。",
+        "regulatoryRiskZh": "完全重复设计可为两套分析提供资料，但仍应按产品和辖区预先论证适用条件，分别计算美国 RSABE 和欧盟 ABEL 的判定结果。",
         "scientificCritiqueZh": "精准区分高变异 Cmax（48%）与低变异 AUC（26%），通过 4 周期完全重复将样本量从 168 压缩至 48（>90% 联合把握度）并直接验证 s_WT/s_WR 比值，杜绝商业片自身异常变异。",
         "crossFunctionalImpactZh": "将预算从 380 万降至 ~110 万、提前 5 个月准时捍卫 Q4 全球同步递交节点。"
       },
@@ -252,11 +252,11 @@
       },
       {
         "stepTitle": "3. 联动 CMC 核验体外溶出一致性确保真实 GMR 逼近 1.00",
-        "detailZh": "在受试者入组前复核商业片与 III 期临床批的多介质溶出曲线（f2 ≥ 50），确保真实几何均值比靠近 0.95–1.05，充分发挥 RSABE 高效能优势。",
+        "detailZh": "比较商业片与临床批在各溶出条件下的差异。即使 f2 达到相似性参考值，也要在多种真实 GMR 和方差假设下评估把握度。",
         "deliverable": "Pre-BE Multi-Media Dissolution Similarity Report (f2 ≥ 50)"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照 FDA 2026 年 5 月正式定稿的《Statistical Approaches to Establishing Bioequivalence》与《Bioequivalence Studies With PK Endpoints for ANDAs》及多款高变异药物审评实践：FDA 对宽治疗窗高变异创新药采用重复交叉 RSABE 持高度开放与支持态度，但审评官必定严查三点：（1）是否提前在方案/SAP 锁定混合标度切换阈值（s_WR = 0.294）；（2）点估计 GMR 是否严格落在 80.00%–125.00%；（3）是否提供了充分的 E-R 证据排除 NTI 风险，且商业片未出现远超参比片的异常高变异（s_WT >> s_WR）。",
+    "fdaNegotiationDynamicsZh": "先确认商业制剂桥接是否适用标度方法，再在 SAP 中说明参比变异估计、标度切换、点估计约束及常规分析分支。重复设计的价值在于测量参比个体内变异，不能保证两地同时接受。",
     "relatedPrecedentIds": [
       "P14-ABIRATERONE-ZYTIGA",
       "P15-VENETOCLAX-VENCLEXTA"
@@ -281,13 +281,13 @@
         "objectiveZh": "解释为何选用 4 周期完全重复（N=48）而非 3 周期（N=60+）或 2×2（N=168）",
         "whatToSayEn": "With a 5-day washout, a 4-period full replicate (TRTR/RTRT) enrolls only 48 subjects instead of 168 — cutting screening burden by 70%, giving us clean test-vs-reference variance ratios for FDA/EMA, and keeping total clinic duration under 4 weeks per cohort.",
         "whyItWorksZh": "把统计自由度优势翻译成招募筛选工作量和总工期缩短，运营立刻全力配合。",
-        "pitfallToAvoidZh": "提前预留 ~12%–15% 的 4 周期脱落冗余（招募 48 例以确保 ≥42 例完赛），防止后期差 2 例丢效能。"
+        "pitfallToAvoidZh": "若招募 48 例且脱落率 12%–15%，预期完成约 41–42 例。应另评估完成例数不足的概率及缺失数据处理。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "确保单次研究的 SAP 同步覆盖 FDA RSABE 与 EMA ABEL 差异，避免二次补试",
         "whatToSayEn": "We are pre-specifying dual regulatory analyses in the SAP prior to dosing: FDA linearized RSABE (sWR ≥ 0.294, 95% UCB ≤ 0 + GMR 80–125%) for NDA, and EMA ABEL capped at 50% CV (69.84%–143.19% + GMR 80–125%) for MAA, with unscaled 80–125% for AUC in both regions.",
-        "whyItWorksZh": "一鱼两吃、滴水不漏的全球双报统计设计，法规部无需担心欧美审评标准打架。",
+        "whyItWorksZh": "复用采样数据可减少重复研究。预先分别规定两地分析方法，便于解释不同判据导致的结论差异。",
         "pitfallToAvoidZh": "务必附上临床 E-R 宽治疗窗摘要，防止审评官质疑药物是否属于禁用 RSABE 的 NTI 范畴。"
       }
     ],
@@ -349,7 +349,7 @@
               "id": "OPT_A",
               "label": "核查单粒溶出均一性并复盘历史参比变异确认本征 HVD（CV_WR≈48%），放弃传统 2×2 改用 4 周期重复交叉",
               "verdict": "OPTIMAL",
-              "rationaleZh": "先科学排除制剂工艺缺陷，确证 CAR-910 属于宽治疗窗本征高变异药（s_WR≈0.455 ≥0.294），顺理成章切入 FDA RSABE / EMA ABEL 黄金路径，把样本量从 168 例断崖式压至 48 例。"
+              "rationaleZh": "先核查制剂和操作差异。若把合并 CV 当作规划假设，可模拟重复试验的把握度；实际启用标度须依据重复参比给药数据，不能用普通两周期交叉的合并变异替代。"
             },
             {
               "id": "OPT_B",
@@ -388,7 +388,7 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在真实 GMR = 0.94–1.06、Cmax CV_WR = 45%–52%、AUC CV_WR = 26% 联合空间下，4 周期完全重复交叉（TRTR/RTRT，N=44–48）同时满足 FDA RSABE 与 EMA ABEL（含 GMR 80%–125% 双约束及 AUC 未标度 80%–125%）的联合把握度是多少？",
-          "clinicalBurdenSavedZh": "以 1 项 N=48 四周期完全重复交叉试验实现“一试双报（FDA + EMA 同步过关）”，既省去美欧分别做两次 BE，又比传统 2×2 少招 120 例受试者、净省 270 万美元与 5 个月。",
+          "clinicalBurdenSavedZh": "一项完全重复交叉研究可同时估计受试和参比制剂个体内变异。能否复用取决于两地对设计、分析和产品桥接的具体要求。",
           "residualRiskZh": "若实测参比片 Cmax CV_WR 意外落在 28.5%（刚好低于 30% / s_WR 0.294 标度门槛），SAP 必须预设“无缝回退至标准未标度 ABE（80%–125%）”，此时 N=48 仍有 >92% 把握度通过！"
         },
         "miniDecision": {
@@ -410,7 +410,7 @@
               "id": "OPT_C",
               "label": "采用 N=48 四周期全重复交叉，SAP 预设 FDA RSABE 与 EMA ABEL 双模块并报 s_WT/s_WR",
               "verdict": "OPTIMAL",
-              "rationaleZh": "一试双报的行业黄金标杆：4 周期完全重复设计样本量最省、能同步检验受试片变异度 s_WT/s_WR（打消工艺疑虑），且预定义双监管分析模块 100% 合规避免事后统计争议。"
+              "rationaleZh": "完全重复设计可分别估计两制剂个体内变异，但多一个周期也增加脱落和执行负担。需比较完成例数、总给药次数和联合把握度。"
             }
           ]
         },
@@ -453,7 +453,7 @@
               "id": "OPT_B",
               "label": "严守合规红线完整保留全部无呕吐数据执行主分析（同步核查实验室无差错），并输出完整 4 周期/全集双敏感性表",
               "verdict": "OPTIMAL",
-              "rationaleZh": "100% 严守 FDA/EMA BE 指南铁律；奇妙的是，该异常点出现在参比周期（R），合规保留不仅完全经得起 BIMO 审计，还会使参比 s_WR 更稳健地落在 HVD 标度区间内，不会误杀等效性，同时双敏感性表让审评官彻底信服。"
+              "rationaleZh": "数据是否排除应依据预设标准及可核查的技术或方案原因。不能因某个参比观测值有利于增大标度界限而决定保留，需报告原始记录和敏感性分析。"
             },
             {
               "id": "OPT_C",
@@ -574,7 +574,7 @@
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "以单一精简 4 周期完全重复交叉试验，同时满足 FDA RSABE 与 EMA ABEL 双重监管标准，确证商业化 100 mg 片剂与 Phase 3 临床批的生物等效性并验证受试制剂变异均一性（s_WT/s_WR）。",
       "designSummaryZh": "单中心、开放标签、随机、2 序列（TRTR / RTRT）、4 周期完全重复交叉研究；空腹过夜 ≥10 小时后以 240 mL 常温水标准化吞服，每周期洗脱期 7 天（>5 倍消除半衰期）。",
-      "cohortsAndSampleSizeZh": "计划入组 N=48 例健康成人（按 12% 脱落率确保 ≥42 例完成全部 4 周期）；按 Cmax CV_WR=48%、AUC CV_WR=26%、真实 GMR=0.95 计算，同时满足 FDA RSABE 与 EMA ABEL（含 50% 封顶）的联合把握度 >90%。",
+      "cohortsAndSampleSizeZh": "计划招募 48 例健康成人。若脱落率为 12%，预期约 42 例完成。应联合模拟两指标及参比变异未达标度门槛时的常规分析，报告各辖区的把握度。",
       "pkSamplingAndBioanalysisZh": "每周期给药前及给药后 0.25、0.5、0.75、1、1.25、1.5、2、2.5、3、4、6、8、12、24、36、48 h 密集采血（前 3 小时加密捕获高变异 Cmax 峰值）；经 ICH M10 验证 LC-MS/MS 盲法测定（LLOQ 0.5 ng/mL）。",
       "goNoGoCriteriaZh": "同时满足：1）FDA 准则：Cmax 线性化 RSABE 95% 上界 ≤0 且 GMR 0.80–1.25，AUC 未标度 90% CI 80%–125%；2）EMA 准则：Cmax ABEL（50% 封顶最宽 69.84%–143.19%）90% CI 达标且 GMR 80%–125%，AUC 90% CI 80%–125%；3）s_WT/s_WR 90% CI 不显著超标。",
       "timelineAndCostImpactZh": "总临床与报告周期 14 周、预算约 110 万美元；相比传统 2×2 交叉（N=168，380 万美元，9 个月）节省 270 万美元与 5 个月，且实现美欧一试双报无缝冲刺 NDA/MAA。"

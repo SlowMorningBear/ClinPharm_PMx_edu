@@ -223,7 +223,7 @@ export const presetSchemas = {
     tabletStrength_mg: positive,
   }),
   organ_impairment_label: z.strictObject({
-    standardDose_mg: nonnegative,
+    standardDose_mg: positive,
     feRenal: onGrid(sliderDomains.organ_impairment_label.feRenal),
     fuNormal: onGrid(sliderDomains.organ_impairment_label.fuNormal),
     fuImpaired: onGrid(sliderDomains.organ_impairment_label.fuImpaired),
@@ -311,7 +311,7 @@ export const presetSchemas = {
     path: ['targetDay'], message: 'Target day must follow step 2 by at least two days',
   }),
   tgi_os_joint: z.strictObject({
-    baselineTumor_mm: nonnegative,
+    baselineTumor_mm: positive,
     growthRateKg_perWeek: onGrid(sliderDomains.tgi_os_joint.growthRateKg_perWeek),
     killRateKd_perWeek: onGrid(sliderDomains.tgi_os_joint.killRateKd_perWeek),
     resistanceLambda_perWeek: onGrid(sliderDomains.tgi_os_joint.resistanceLambda_perWeek),

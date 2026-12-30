@@ -291,12 +291,10 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
         <Kpi
           label="24 月延迟启动后残余 Δ"
           value={`${res.month24DelayedStartDelta} 分`}
-          tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
         />
         <Kpi
           label="残余差值判读 (Delayed-Start)"
-          value={res.trueDiseaseModificationProven ? '残余差值 ≥ 0.25 分' : '残余差值 < 0.25 分'}
-          tone={res.trueDiseaseModificationProven ? 'good' : 'warn'}
+          value={res.meetsExerciseCutoff ? '残余差值 ≥ 0.25 分' : '残余差值 < 0.25 分'}
         />
         <Kpi label="RTTE 年化事件率 (HR)" value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />
       </div>
@@ -320,8 +318,7 @@ export const DiseaseProgRtteSimulator: React.FC = () => {
           <Slider label={mech === 'DISEASE_MODIFYING_SLOPE' ? '药物效应强度（斜率减缓）' : '对症强度（30% 对应 0.55 分偏移）'} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
           <Slider label="RTTE 基线年发作/出血率" value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />
           <p className="text-xs text-slate-600">
-            残余差值是延迟组减早治组，0.25 分为练习阈值。另以同一效应比例计算年化率，假设 HR = 1 − 1.45 × 效应比例，
-            未拟合复发事件数据。
+            残余差值为延迟组减早治组。0.25 分仅是练习阈值，不能证明疾病修饰。另设 HR = 1 − 1.45 × 效应比例，年化率 = 基线率 × HR。
           </p>
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">

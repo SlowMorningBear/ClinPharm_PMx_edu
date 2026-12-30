@@ -2,9 +2,9 @@
   "id": "C44",
   "order": 44,
   "wave": 8,
-  "titleZh": "体内 LNP-CRISPR 基因编辑临床药理：24 小时载体清零 vs 永久靶蛋白敲降、剂量饱和与脱靶/LTFU 定策",
-  "titleEn": "In Vivo CRISPR-LNP Gene Editing Clinical Pharmacology: Transient LNP PK vs Permanent Knockdown, Dose Saturation & CBER Off-Target/LTFU",
-  "subtitleZh": "单次静脉输注肝靶向 LNP-CRISPR（EDIT-201）后，Cas9 mRNA 与可电离脂质 48 小时内血药清零，但血清致病蛋白 28 天骤降 92% 并持续稳定 18 个月——如何在不可逆单次给药下锁定最优固定剂量并应对 CBER 2024 基因编辑指南？",
+  "titleZh": "体内基因编辑的临床药理：载体暴露、药效持续性与长期安全随访",
+  "titleEn": "Clinical pharmacology of in vivo gene editing, duration of response and long-term follow-up",
+  "subtitleZh": "给药后 48 小时内载体相关读数低于定量下限。第 28 天的蛋白下降持续至 18 个月。现有随访能支持多长时间的推断？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -33,9 +33,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的体内肝靶向 LNP-CRISPR 资产 EDIT-201 及内部剂量/体重缩放争议为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握体内 LNP-CRISPR 基因编辑的极端 PK/PD 解耦特征：瞬时 LNP/Cas9 mRNA 血浆峰值暴露（数小时）驱动不可逆肝细胞 DNA 双链断裂与永久等位基因编辑，彻底重塑“血药谷浓”传统思维。",
-    "学会基于非临床食蟹猴肝活检等位基因编辑率与临床血清蛋白稳态敲降曲线，定量决策“mg/kg 体重给药 vs 固定毫克剂量（fixed dose）”并防范高剂量 LNP 输注反应、补体激活与肝酶升高。",
-    "全面落实 FDA CBER 2024 基因组编辑终稿指南：人群 SNP 特异性原代人肝细胞脱靶评估、靶位大片段缺失/易位筛查、生殖细胞分布排除及 15 年长期随访（LTFU）合规框架。"
+    "区分短期可测的载体暴露和持续的药效终点，识别低于定量下限的含义。",
+    "评估固定剂量和按体重给药时不同人群的暴露与安全性。",
+    "说明随访期限、检测能力和模型结构对长期风险判断的影响。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -66,7 +66,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对一次给药不可逆、0.3 vs 1.0 mg/kg 药效已饱和但高 LNP 负荷毒性倍增、以及 CBER 针对体重缩放/补打/SNP 脱靶的三大灵魂追问，临床药理团队应如何定策？",
+    "promptZh": "单次给药后载体短时暴露与长期药效如何区分？如何评估不同体重人群的风险？",
     "stakeholders": [
       {
         "group": "Preclinical / DMPK / Tox",
@@ -96,12 +96,12 @@
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：以肝脏亚线性异速生长（WT^0.55）与不可逆等位基因编辑机理 PopPK/PD 模型锁定单次固定剂量（55 mg IV），定位单次治愈不设常规复打，并全面补齐多族裔 SNP 原代肝细胞脱靶 NGS 与 15 年 LTFU 登记",
-        "summaryZh": "用生理异速生长模型取代线性 mg/kg 以显著压低高体重患者 LNP 脂质负荷与肝酶/补体毒性，在 45–130 kg 各体重层验证 ≥85% 血清靶蛋白敲降的达标率及持久性，另行评估脱靶并开展长期随访。18 个月的药效观察无法证明终身维持。",
+        "label": "方案 A：对照体重给药与候选固定剂量，评估目标蛋白变化、暴露和长期安全性",
+        "summaryZh": "检验体重缩放假设，比较预测区间和安全边界。将风险评估和长期随访纳入决策。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "全面满足 FDA CBER 2024 年 1 月人类基因组编辑终稿指南、Casgevy（BLA 125787）人群 SNP 脱靶与 15 年 LTFU 审评先例及剂量优化原则。",
-        "scientificCritiqueZh": "将成年肝脏质量亚线性缩放（WT^0.55）、瞬时 LNP 药代与不可逆肝细胞 DNA 编辑 Emax 动力学深度融合，精准命中单次永久编辑的最佳效毒甜蜜点。",
-        "crossFunctionalImpactZh": "消除床旁体重换算误差、节省 40% 商业化 LNP 弃液浪费，并大幅提升高体重人群安全性。"
+        "regulatoryRiskZh": "需解释不同体重层的暴露尾部及长期风险监测依据。",
+        "scientificCritiqueZh": "短期载体动力学与长期效应使用不同时间尺度。平台假设需对照较低剂量和长期观测。",
+        "crossFunctionalImpactZh": "临床与安全团队需预设效应衰减和迟发事件的跟踪方式。"
       },
       {
         "id": "OPT_B",
@@ -226,9 +226,9 @@
         "variablesZh": [
           "E_{\\text{unedited}}(t)：未被编辑的功能性肝细胞等位基因比例（初值 1.0，随 LNP 瞬时肝内暴露单调不可逆下降至稳态残余比例）",
           "C_{\\text{LNP,liver}}(t)：瞬时肝内 LNP/Cas9 浓度（48 小时内清零，但在成人中因肝脏质量 \\propto \\text{WT}^{0.55} 而对体重呈亚线性依赖）",
-          "P(t)：循环靶蛋白浓度（在编辑完成后按自身半衰期 \\ln 2 / k_{\\text{deg}} 衰减并永久锁定于新稳态 P_{\\text{ss}} = P_0 \\cdot E_{\\text{unedited},\\infty}）"
+          "P(t) 表示循环靶蛋白。若未编辑比例保持不变并假定生成和降解恒定，P(t) 逐渐趋于相应稳态。"
         ],
-        "interpretationZh": "因为肝细胞在成年期更新极慢，单次 24 小时内的瞬时 Cas9 脉冲即可将 E_unedited 永久拉低至 ~10%，进而将下游致病蛋白长期锁定在 ~90% 敲降稳态。"
+        "interpretationZh": "这里未表示细胞更替或效应丧失，长期平台来自模型结构。18 个月观察不能验证终身持续性，需报告外推假设与其他可能轨迹。"
       }
     ],
     "codeSnippets": [
@@ -252,7 +252,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "针对体内 LNP-CRISPR“瞬时载体 PK + 不可逆永久编辑”特性，临床药理以肝脏亚线性异速生长机理模型成功将 mg/kg 转化为 55 mg 固定单次剂量，大幅消减高体重患者 LNP 补体与肝酶毒性，并按 FDA CBER 2024 基因组编辑终稿指南全面补齐多族裔 SNP 脱靶与 15 年 LTFU 体系。",
+    "executiveSummaryZh": "载体低于检测限不能解释为浓度为零。蛋白水平持续下降也不能单独证明终身有效或一次治愈。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立肝脏亚线性缩放–不可逆编辑 PopPK/PD 仿真锁定固定剂量",
@@ -270,7 +270,7 @@
         "deliverable": "Immunogenicity, IRR Premedication & 15-Year LTFU Clinical Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA CBER 在 2024 年 1 月《含人类基因组编辑技术基因治疗产品终稿指南》与 Casgevy（BLA 125787，2023 年 12 月批准）审评中展现出高度一致的监管逻辑：第一，对永久性基因编辑绝不姑息“过量给药”，积极鼓励以肝脏生理异速生长模型替代粗暴 mg/kg 以降低高体重 LNP 毒性；第二，脱靶评估必须纳入人群真实遗传 SNP 多样性；第三，对于体内 LNP-CRISPR，重复给药在免疫原性（抗 PEG / 抗 Cas9 细胞毒性 T 细胞）未完全阐明前属于高审评门槛，因此首剂精准锁定有效编辑平台至关重要。",
+    "fdaNegotiationDynamicsZh": "固定剂量、是否再次给药及随访年限分别需要暴露、安全性与持久性证据。适用的长期随访安排取决于产品风险和具体监管要求。",
     "relatedPrecedentIds": [
       "P36-CASGEVY-CRISPR-EDITING",
       "P08-INCLISIRAN"
@@ -309,7 +309,7 @@
     "workplaceTemplate": {
       "title": "FDA CBER EOP1 Briefing — In Vivo CRISPR-LNP Flat Dose Selection & Off-Target/LTFU Strategy",
       "templateType": "FDA CBER EOP1 Clinical Pharmacology Excerpt",
-      "contentEn": "Question 1 (Transition from mg/kg to Flat IV Dose for Pivotal Study):\nPhase 1 PK/PD data across 0.1–1.0 mg/kg demonstrate rapid LNP/Cas9 mRNA clearance (<48 h) coupled with durable ≥89% serum target knockdown plateauing at ≥0.3 mg/kg through 18 months. Because adult hepatic mass scales sub-linearly with body weight (WT^0.55), linear mg/kg dosing resulted in excessive total lipid burden and elevated complement-mediated IRR/transaminase elevations in patients >100 kg without incremental PD benefit. Population PK–irreversible hepatic editing simulations confirm a single flat 55 mg IV dose maintains ≥85% durable knockdown across 45–130 kg while substantially improving hepatic/infusion safety. Does CBER agree with advancing the flat 55 mg single dose into Phase 3?\n\nQuestion 2 (Off-Target SNP Diversity & 15-Year LTFU):\nPer the January 2024 CBER Genome Editing Final Guidance, Sponsor has expanded primary human hepatocyte off-target NGS verification to include population-level SNP diversity and on-target structural variant characterization, paired with a 15-year LTFU registry. Does CBER concur that this framework supports pivotal initiation?",
+      "contentEn": "We will report the detection limit and timing of carrier measurements separately from the duration of the pharmacodynamic response. Follow-up is limited. We propose comparing dose strategies across body weights and documenting late safety outcomes. Which uncertainties should be resolved before extending follow-up or evaluating another dose?",
       "usageNotesZh": "适用于体内 LNP-CRISPR、碱基编辑（Base Editing）或先导编辑（Prime Editing）项目向 FDA CBER 递交 EOP1/EOP2 剂量定标与安全性对齐简报。"
     }
   },

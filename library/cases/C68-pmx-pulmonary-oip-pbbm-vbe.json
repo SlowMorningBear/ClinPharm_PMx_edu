@@ -86,7 +86,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Director Complex Inhalation Regulatory",
         "quoteEn": "FDA product-specific guidances for inhaled drugs with >5% oral bioavailability ALWAYS require Charcoal-Block PK (plus unblocked PK for systemic safety), multi-flow APSD (30/60/90 L/min), and increasingly mechanistic regional lung PBBM! Submitting 4.2 um vs 2.8 um unblocked PK alone is an instant Refuse-to-File / CRL!",
-        "subtextZh": "法规部直接拉响警报：凡 F_oral >5% 的吸入剂，FDA 必查活性炭阻断 PK 与多流速 APSD 匹配，靠无阻断 0.94 蒙混过关必遭退审！",
+        "subtextZh": "口服吸收可能掩盖肺部递送差异。应依据具体产品评估多流速 APSD 和活性炭阻断的必要性，不能把 5% 当作通用触发线，也不能仅凭无阻断比值 0.94 判断等效。",
         "validConcernZh": "必须在提交 sNDA/ANDA 前消除体外粒径失配并补齐活性炭阻断 PK 证据。",
         "blindSpotZh": "需要量化界定新装置 MMAD 与多流速 APSD 必须回调至何种安全空间（Safe Space）才能在活性炭阻断 PK 与区域肺部 C/P 比上双双稳过 [0.80, 1.25]。"
       },
@@ -105,7 +105,7 @@
         "label": "方案 A：直接凭现有无阻断健康人 PK 试验的 GMR = 0.94（90% CI 0.86–1.03）递交装置变更申报，主张血浆总暴露等效即代表肺部临床等效",
         "summaryZh": "隐蔽回避 MMAD 失配与 20% 吞咽 GI 吸收混杂，直接拿无阻断 0.94 结果硬闯 FDA。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "100% 必吃 FDA 审评驳回/CRL！MMAD 4.2 µm vs 2.8 µm 导致体外 NGI 细颗粒分数（FPF）严重失配，且无活性炭阻断无法分离肺部吸收与 20% 口服吞咽吸收！",
+        "regulatoryRiskZh": "MMAD 为 4.2 与 2.8 µm，需进一步比较各流速下的粒径分布。单凭中位径无法算出细颗粒分数。吞咽部分的口服生物利用度若为 20%，也不等于其贡献全身 AUC 的 20%。",
         "scientificCritiqueZh": "这是一个教科书级的「胃肠吸收掩盖肺部沉积暴跌」假等效陷阱——新装置真实肺泡有效递送已下跌 >30%，上市后将导致哮喘/COPD 患者急性加重失控。",
         "crossFunctionalImpactZh": "不仅申报惨败，还会引发严重的患者疗效丧失与商业召回风险。"
       },
@@ -534,7 +534,7 @@
       {
         "pillar": "Clinical Trial Simulation",
         "decisionQuestionZh": "纯肺部吸收（Charcoal-Block）、全身安全（未阻断）及哮喘/COPD 狭窄气道局部暴露是否全面等效？",
-        "clinicalBurdenReducedZh": "免除 $18M 1,200 例低灵敏度 FEV1 临床终点试验，一次获 FDA 批准",
+        "clinicalBurdenReducedZh": "若递送、局部可用性和全身暴露证据充分，可讨论是否仍需拟议的 1,200 例 FEV1 试验。",
         "dataInputsAndAssumptionsZh": "核心模型工具：Dual Charcoal-Block & Unblocked Crossover PK + Virtual Patient VBE；关键输出与假设：双交叉 PK 90% CI 严守 [0.80, 1.25] + 病理生理虚拟患者 VBE 外推报告。",
         "ichM15CredibilityRiskZh": "按 ICH M15 风险导向评估属中高监管影响模型，须提交完整验证脚本、外部/内部校验与关键参数敏感性分析。",
         "provenanceTag": "TEACHING_ADAPTATION"
@@ -554,7 +554,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Under EMA's stepwise OIP guideline, if your in vitro APSD and charcoal-blocked PK pass 80–125%, justify why a separate pharmacodynamic (PD) bronchoprovocation or FEV1 study in asthma patients can be waived.",
         "reviewerConcernZh": "EMA 口服吸入药物指南允许阶梯式豁免（Stepwise Approach）：若体外 + 肺部 PK 全面达标即可免除 PD 临床试验，但须严证无未捕获差异。",
-        "rebuttalStrategyZh": "严格按 EMA Stepwise 路径呈递：① 多流速全级联 APSD 逐级匹配；② 活性炭阻断 PK 证明肺部吸收速率（Cmax，反映外周肺泡）与程度（AUC，反映总有效肺部递送）双双落入 [0.80, 1.25]；③ 无阻断 PK 证明全身安全等效；④ 肺部 PBBM 验证患者病理生理无偏移，完全满足 Step 2 豁免 PD 试验标准。",
+        "rebuttalStrategyZh": "按具体产品比较多流速 APSD 和装置性能，验证活性炭阻断的充分性，再报告阻断条件下 Cmax 和 AUC 的比值及区间。Cmax 不能单独定位外周沉积。无阻断 PK 用于比较全身暴露，另需分析患者吸气能力和病理变化，说明是否仍需 PD 或临床终点研究。",
         "fallbackPlanZh": "若任一阶段出现边缘结果，启动高效单剂乙酰甲胆碱支气管激发或短程 eNO 药效桥接而非大型 12 周 FEV1 试验。"
       },
       {

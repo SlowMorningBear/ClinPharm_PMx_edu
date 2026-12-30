@@ -78,7 +78,7 @@
         "personaTitle": "Director Pharmacometrics & Statistics",
         "quoteEn": "With 3,600 observations, even a tiny 4% noise effect easily crosses p < 0.05. Plus, without fixing the 2-compartment structure and proportional error first, our OFV chi-square test is mathematically invalid!",
         "subtextZh": "统计与建模总监一针见血指出：在残差失配与结构欠拟合基础上算出的 ΔOFV 已经严重膨胀，根本不能用于严谨协变量假设检验。",
-        "validConcernZh": "修好基础模型（2-CMT + 比例合并残差）并采用严谨 SCM 门槛（前向 p<0.01 / 后向 p<0.001）是保证统计推断有效的绝对前提。",
+        "validConcernZh": "应先检查结构模型和残差假设。本例前向 p<0.01、后向 p<0.001 是筛选规则，不能消除多重比较或选择后偏倚，仍需评估共线性和参数稳定性。",
         "blindSpotZh": "还需要把冷冰冰的 ΔOFV 数字翻译成监管与临床秒懂的「森林图暴露比值（Forest Plot）」来最终敲定说明书语言。"
       },
       {
@@ -566,7 +566,7 @@
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your final PopPK Forest Plot shows that a 50 kg patient has a geometric mean AUC ratio of 1.24 (90% CI: 1.18–1.30), slightly exceeding the upper 1.25 bioequivalence boundary. Justify why no dose reduction is required for low-body-weight patients.",
-        "reviewerConcernZh": "FDA 审评员必然盯住森林图上任何一丝越过 0.80–1.25 默认参考线的横条，核查其是否触及真实安全性风险。",
+        "reviewerConcernZh": "森林图越过 0.80–1.25 参考区间时，应结合效应估计精度、治疗窗和暴露–反应关系判断临床意义。该区间不自动决定是否调量。",
         "rebuttalStrategyZh": "立即调用 E-R 治疗窗辩护：清晰阐明 0.80–1.25 仅是无 E-R 信息时的默认生物等效性参考线，而非不可逾越的临床调剂红线；我们的 Phase 2/3 剂量-反应与安全 E-R 数据（已涵盖 50 mg 与 75 mg 组，暴露高出 +50%）证实 1.30× 暴露下嗜睡/头晕等 CNS 不良事件发生率与 1.0× 几乎无差异（安全上限 ≥1.60×），且 +24% 暴露增量完全淹没在正常人群 28% CV 的随机波动内，因此无需针对低体重患者调剂。",
         "fallbackPlanZh": "若审评员对极端低体重（<45 kg）合并轻度肝损的双重叠加人群仍有顾虑，可在说明书中补充临床监测提示。"
       },

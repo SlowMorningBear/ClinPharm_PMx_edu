@@ -95,7 +95,7 @@
         "group": "Biostatistics",
         "personaTitle": "Director Pharmacometrics & Biostatistics",
         "quoteEn": "For the LBA vs LC-MS bias (+34%), ICH M10 actually does NOT force a naive ±15% pass/fail rule when two platforms intentionally measure different biological moieties (Free vs Total mAb)! Instead, we should apply Bland-Altman and Deming regression on incurred patient samples—and better yet, model the soluble-target/ADA binding equilibrium explicitly inside our PopPK-TMDD framework so both assays inform the same underlying free concentration!",
-        "subtextZh": "定量药理统计总监给出破局高招：LBA（测游离药）和抗 Fc LC-MS（测总药）本来测的就是不同分子形态，强求两者零偏倚本身就是错的！用 Deming 回归 + 机理型游离/总药物联立 PopPK-TMDD 模型，能把跨期偏倚转化为精准识别靶点结合率的宝贵信息！",
+        "subtextZh": "先验证 LBA 与抗 Fc LC-MS 实际测量的分子形态，包括稀释解离及复合物回收。若分析物不同，Deming 回归只能描述关联。仅凭跨期偏差不能区分靶点结合与方法误差，需配对样品和独立靶点信息。",
         "validConcernZh": "防止把未校正的总药物 LC-MS 浓度与游离药物 LBA 浓度直接混进同一个 PopPK 观测值列导致清除率参数严重失真。",
         "blindSpotZh": "前提是 Phase 3 观测数据本身的 ISR 复现性必须先获根因修复，否则建立在不可靠 Phase 3 读数上的任何转换模型都是空中楼阁。"
       },
@@ -311,7 +311,7 @@
       {
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "抢先在 Pre-BLA 向 FDA OCP 与 OSIS 透明通报 CAPA 调查、备份重测计划及小分子酸化桥接方案",
-        "whatToSayEn": "Per ICH M10 and FDA OSIS expectations, we will archive and transparently report all original CRO-B data and the 54% ISR root-cause investigation alongside our backup re-assay dataset (91.4% ISR pass). Proactive disclosure with Bland-Altman/Deming bridging and a clear dose-impact sensitivity analysis eliminates any BIMO integrity surprise during BLA review.",
+        "whatToSayEn": "Retain the original CRO-B results, the investigation of the 54% ISR pass rate and the backup results (91.4%). Document sample selection, stability and the rules for reporting repeat values. Compare methods on paired samples where the analytes are comparable, then show how each dataset affects the dose decision.",
         "whyItWorksZh": "主动坦诚披露并拿出完整闭环证据，把被动挨查的 OSIS 雷区变成展现高合规水准的信任锚点。",
         "pitfallToAvoidZh": "严禁在未获得 QA 与统计预先签字的调查方案（Investigation Protocol）前擅自零星重测几份样本「试试水」！这会被 OSIS 直接定性为违规试测（Testing into Compliance）。"
       },

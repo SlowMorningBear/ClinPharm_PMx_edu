@@ -114,7 +114,7 @@
         "label": "方案 A：基于 NDA 验证 PopPK 执行 MEMS 真实世界不完全依从网格仿真，定量锁定最优「12 小时补服窗口」（≤12 h 补服、>12 h 跳过、严禁双倍剂量），并同步界定单次与连续 2 天漏服宽容边界",
         "summaryZh": "用口服 PopPK 和 MEMS 构造迟服、漏服及连续漏服情景，对照多个截点下的峰浓超限和谷浓不足风险。在给定假设下优先核查 12 小时方案，明确不得双倍补服，并评估低体重、肝损与记录误差的敏感性。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 临床药理说明书指导原则（G17）与 FDA PopPK 指南（G12）对模型驱动用法用量定标的最高标准，零补做临床试验即可一次性获批精准 USPI 第 2 节标签。",
+        "regulatoryRiskZh": "模型可比较补服后峰值过高和漏服后谷值过低的风险。能否形成说明书建议还取决于依从性数据质量、吸收假设及临床安全窗。",
         "scientificCritiqueZh": "同时把控了「峰浓毒性越界（左尾截点过宽）」与「谷浓耐药跌底（右尾截点过严）」双重非对称风险，并将 Assawasuwannakit & Duffull 药物宽容度量化框架与真实世界 MEMS 马尔可夫链无缝落地。",
         "crossFunctionalImpactZh": "既守护了患者心血管/中枢安全与抗病毒耐药屏障，又为医师与患者交付了极其简洁直观的「12 小时规则」，零延误护航 NDA 准时获批！"
       },
@@ -555,7 +555,7 @@
               "id": "OPT_C",
               "label": "通过 PopPK 依从-耐药仿真对比口服每周一次缓释（覆 3 天假期且洗脱快）与配停针口服收尾的月注 LAI，锁定最优下代 TPP",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既用长效药代力学彻底消除 3 天周末漏服盲区，又清醒前置了停药耐药长尾（PK Tail）与不良事件洗脱管理，是抗病毒生命周期管理的顶层战略思维！"
+              "rationaleZh": "长效方案可能减少每日漏服造成的波动。仍需比较延迟注射、停药长尾、耐药风险与不良反应持续时间，不能用固定间隔注射曲线直接推断口服漏服后果。"
             }
           ]
         },
@@ -568,7 +568,7 @@
       {
         "pillar": "PopPK",
         "decisionQuestionZh": "在 2,000 例含真实 IIV 的虚拟人群中，不同补服截点（4–20 h）与服药后呕吐时限下的 Cmax 越界与 Cmin 跌底精确概率是多少？",
-        "clinicalBurdenReducedZh": "零新增临床试验直接交付 FDA 认可的 USPI 第 2 节精准补服与呕吐处理窗口，节省 9 个月研发时间",
+        "clinicalBurdenReducedZh": "可优先筛选需要验证的漏服情景。补服或呕吐后的处理还需吸收时程、暴露安全窗和临床数据支持。",
         "dataInputsAndAssumptionsZh": "核心模型工具：Phase 3 Validated PopPK Superposition & Irregular-Dosing Engine；关键输出：12 h 补服截点（P(>1650)<3.2%, P(<120)<9%）与 1 h 呕吐重服截点。",
         "ichM15CredibilityRiskZh": "高监管影响（直接写入 USPI 第 2 节用法用量），须用 Phase 3 完整精采/稀采 VPC 校验峰浓度与谷浓度尾部精度。",
         "provenanceTag": "TEACHING_ADAPTATION"

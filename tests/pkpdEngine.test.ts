@@ -521,9 +521,9 @@ describe('PMx_edu Wave 10 Core PMx Mastery Simulators (25–28)', () => {
       delayedStartSwitchMonth: 12,
       baselineAnnualEventRate: 15,
     });
-    expect(dm.trueDiseaseModificationProven).toBe(true);
+    expect(dm.meetsExerciseCutoff).toBe(true);
     expect(dm.month24DelayedStartDelta).toBeGreaterThan(0.4);
-    expect(symp.trueDiseaseModificationProven).toBe(false);
+    expect(symp.meetsExerciseCutoff).toBe(false);
     expect(symp.month24DelayedStartDelta).toBeLessThan(0.05);
     expect(dm.activeAnnualEventRate).toBeLessThan(10);
   });

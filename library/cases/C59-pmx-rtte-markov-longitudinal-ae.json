@@ -2,9 +2,9 @@
   "id": "C59",
   "order": 59,
   "wave": 10,
-  "titleZh": "重复事件风险（RTTE）与马尔可夫离散毒性状态（Markov AE）模型：直接跨过传统 II 期剂量探索（对标 Hemlibra）",
-  "titleEn": "Repeated Time-to-Event (RTTE) & Discrete-State Markov AE Modeling: Skipping Conventional Phase 2 Dose-Finding (Hemlibra Paradigm)",
-  "subtitleZh": "在血友病出血、偏头痛发作、癫痫与肿瘤多周期手足综合征/皮疹中，只看“总发生率 Logistic 回归”丢失了全部时间动态与个体易感性——PMx 如何用 RTTE 脆弱度模型直接跳级锁定 III 期多间隔给药（Hemlibra 先例），并用连续时间马尔可夫模型（mCTMM）精准量化停药减量后的 AE 转移概率？",
+  "titleZh": "重复出血事件与分级毒性模型（RTTE / Markov AE）：小样本如何支持候选方案比较？",
+  "titleEn": "Recurrent bleeding and graded adverse events (RTTE and Markov models) in dose selection",
+  "subtitleZh": "从 18 人的出血时间和无事件随访出发，判断哪些给药方案值得继续研究。再用独立的肿瘤案例分析分级毒性在停药后的变化。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,19 +31,19 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案借鉴 Hemlibra 的公开资料。团队邮件、个体轨迹和决策情景为教学推演，不能作为监管原话或用药依据。",
   "learningObjectivesZh": [
-    "掌握重复事件风险模型（RTTE：带个体脆弱度 η_i 的非齐次泊松/Weibull 风险函数 h_i(t)）如何从极小罕见病 I/II 期队列（N=18）中压榨出全部纵向事件时间戳信息，直接取代耗时 2 年的传统 II 期剂量探索。",
-    "学会区分静态“任意时刻最高级别毒性 Logistic 回归”与动态“一阶/最小连续时间马尔可夫模型（mCTMM）”，理解为何前者完全无法预测多周期剂量下调或 1 周给药假期（Drug Holiday）后的毒性恢复轨迹。",
-    "能够用完整 NONMEM RTTE + Frailty 与 Markov 状态转移代码直接交付监管级剂量间隔外推（QW → Q2W → Q4W）及安全性减量模拟（Labeling Section 2.2）。"
+    "区分事件时点、无事件区间和独立受试者数对重复事件时间（RTTE）模型的贡献，判断小样本下的外推风险。",
+    "比较每人最高毒性级别和纵向状态转移，说明连续时间马尔可夫模型如何处理不等长访视。",
+    "解释本课 NONMEM 片段中的事件强度和随访末积分。分级毒性模型仅给出方程示例，需另行实现与验证。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
     "sender": "Head of Rare Disease Development",
     "recipient": "Principal Pharmacometrician (PMx) & VP Biostatistics",
-    "subject": "HEMA-301 (FVIII-Mimetic BsAb): Can PMx Replace a 2-Year Phase 2 Dose-Finding Trial with RTTE Modeling?",
+    "subject": "HEMA-301 • What can 18 participants tell us about dose intervals?",
     "timestamp": "Wed 11:05 AM EST • Portfolio Acceleration Gate",
-    "urgencyTag": "Phase 2 Skip / FDA EOP1 Gate",
-    "bodyEn": "Team,\n\nOur Factor VIIIa-mimetic bispecific antibody HEMA-301 just completed a 12-week Phase 1/2 study in ONLY 18 severe hemophilia A patients across 3 SC weekly cohorts (0.3, 1.0, and 3.0 mg/kg QW). Bleeding events dropped dramatically, and PK half-life is ~28 days!\n\nHere is our massive commercial and regulatory dilemma:\n1. Running a traditional 3-dose randomized Phase 2 dose-finding trial in rare hemophilia A patients will take 24+ months and delay launch behind two competitors.\n2. Commercial urgently needs not only QW (1.5 mg/kg), but also Q2W (3 mg/kg) and Q4W (6 mg/kg) maintenance regimens to dominate patient adherence.\n3. Meanwhile, in our sister oncology program, FDA just rejected a static Logistic E-R model of Grade 2–3 dermatologic toxicity because it couldn't predict recovery after a 7-day dose hold!\n\nPMx: Can we follow the Hemlibra (emicizumab) precedent — using a Repeated Time-to-Event (RTTE) bleeding hazard model on these 18 patients to skip traditional Phase 2 and jump straight into pivotal Phase 3 (QW/Q2W/Q4W)? And what exact modeling architecture do we need so FDA accepts both our RTTE efficacy extrapolation AND our longitudinal discrete-state AE recovery predictions?",
-    "walkthroughZh": "罕见病双抗 HEMA-301（模拟凝血因子 VIIIa 机制，半衰期 ~28 天）仅完成了 18 例重度血友病 A 患者的 I/II 期研究。若按传统套路再做 24 个月的随机 II 期剂量探索，将直接丢掉先发优势；商业部还希望 III 期同步验证 QW、Q2W 与 Q4W 三种超便捷给药方案！与此同时，兄弟肿瘤管线的静态 Logistic 毒性模型刚因“算不出停药 7 天后皮疹多久降级”被 FDA 打回。PMx 必须拿出工业界含金量最高的两大离散事件模型——RTTE（重复时间-事件脆弱度模型）与 mCTMM（最小连续时间马尔可夫状态转移模型）——给出无懈可击的监管定案！",
+    "urgencyTag": "Dose selection review",
+    "bodyEn": "Team,\n\nOur fictional HEMA-301 study followed 18 patients with severe hemophilia A for 12 weeks at 0.3, 1.0 or 3.0 mg/kg weekly. The estimated half-life is about 28 days. We have bleed dates, individual dosing records and historical data of varying quality.\n\nHow much can we learn about loading and longer intervals? Identify combinations that need more data before we design the next trial. A separate oncology team wants to estimate recovery after a seven-day hold using irregular skin toxicity assessments. Please distinguish the two questions.",
+    "walkthroughZh": "三组均只观察了每周给药。要比较每两周或每四周给药，需联结个体暴露和出血时点，并评估未实测间隔的预测误差。另一项肿瘤研究关心毒性恢复，需要单独的纵向数据。",
     "assetProfile": [
       {
         "label": "Asset & Precedent Class",
@@ -55,7 +55,7 @@
       },
       {
         "label": "Observed Bleeding Rate",
-        "value": "Pre-study ABR ≈ 15.2 bleeds/yr → dropped to 4.4 / 1.8 / 0.6 bleeds/yr across low/mid/high cohorts"
+        "value": "Illustrative annual rates for modeling, 15.2 before treatment and 4.4 / 1.8 / 0.6 across cohorts. These are scenario inputs."
       },
       {
         "label": "Target Phase 3 Regimens",
@@ -67,65 +67,65 @@
       },
       {
         "label": "Strategic Value",
-        "value": "Skipping conventional Phase 2 saves 24 months & ~$45M while unlocking Q2W/Q4W label dominance"
+        "value": "Assess whether additional dose exploration would change regimen selection."
       }
     ]
   },
   "act2Decision": {
-    "promptZh": "仅凭 18 例罕见病 I/II 期纵向出血时间戳数据，PMx 应采用何种建模与监管策略支撑直接跨过传统 II 期并同步锁定 QW/Q2W/Q4W III 期给药方案？",
+    "promptZh": "仅有 18 人、12 周的每周给药资料。选择下一步研究方案时，如何评估不同给药间隔的出血风险和证据缺口？",
     "stakeholders": [
       {
         "group": "Biostatistics",
         "personaTitle": "VP Rare Disease Biostatistics",
-        "quoteEn": "N = 18 is tiny! If we just summarize each patient into a single annualized bleeding rate (ABR) and run a negative binomial regression across 3 dose groups, our confidence intervals on EC50 will be huge and we'll have zero basis to predict Q4W trough breakthroughs!",
-        "subtextZh": "统计 VP 指出把纵向数据压缩成每人一个 ABR 均值会白白扔掉海量浓度-时间动态信息。",
-        "validConcernZh": "每人汇总成单一 ABR 无法利用给药初期爬坡、稳态谷值与每次精确出血时刻对应的瞬时血药浓度 C(t)。",
-        "blindSpotZh": "RTTE 模型利用的是“每一条精确到天的事件时间戳 + 实时连续浓度轨迹 C_i(t) + 个体脆弱度随机效应 η_i”，18 名患者长达 1 年的数百次出血/无出血区间蕴含远超表面样本量的极高 Fisher 信息量！"
+        "quoteEn": "How much information would we lose by summarizing each patient with one count and a follow-up time?",
+        "subtextZh": "统计团队希望保留暴露随时间的变化。",
+        "validConcernZh": "带随访时间偏置项的计数模型可估年化率，但每人一个计数无法定位周期末出血。",
+        "blindSpotZh": "同一人的多个事件可能相关，18 人的资料对个体差异和药效曲率的约束仍然有限。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Executive Director Hematology Regulatory",
-        "quoteEn": "Remember Hemlibra (emicizumab): FDA accepted Yoneyama et al.'s PopPK-RTTE bleeding count model from only 18 Phase 1/2 patients to bypass conventional Phase 2 AND later approved Q2W and Q4W regimens! But FDA will scrutinize our trough-bleeding E-R and VPC diagnostics ruthlessly.",
-        "subtextZh": "法规部确认 Hemlibra 是 FDA MIDD 跳过传统 II 期的封神先例，但要求诊断与外推逻辑绝对硬核。",
-        "validConcernZh": "Q4W 给药虽保持 Cavg 不变，但 Cmin 谷浓明显更低，必须经 RTTE 积分风险证实谷浓仍在 Emax 平台区（EC90 以上）。",
-        "blindSpotZh": "需要 PMx 明确设置前 4 周负荷剂量（3 mg/kg QW ×4）快速把浓度推过 ~45 μg/mL 平台，防止第一月爆发突破性出血。"
+        "quoteEn": "What did the emicizumab simulation target measure? What evidence would support a longer interval here?",
+        "subtextZh": "法规团队要求说明外推依据。",
+        "validConcernZh": "即使平均暴露接近，给药间隔延长也可能改变谷浓度和风险分布。",
+        "blindSpotZh": "比较有无负荷的早期暴露。论文的 45 µg/mL 目标不能直接移植给 HEMA-301。"
       },
       {
         "group": "Commercial / Medical Affairs",
         "personaTitle": "VP Hematology Commercial",
-        "quoteEn": "If we only test QW in Phase 3 and wait 3 years after launch for Q2W/Q4W, patients will pick a once-monthly competitor. Can PMx predict exact Q2W and Q4W doses NOW so we lock all three into our pivotal HAVEN-style Phase 3 program?",
-        "subtextZh": "商业部迫切希望在首轮 III 期就同时拿齐 QW、Q2W、Q4W 全部便利间隔。",
-        "validConcernZh": "在罕见病领域，每月一针（Q4W）对依从性和市场份额具有压倒性优势。",
-        "blindSpotZh": "若不对 Q4W 谷浓下降导致的出血风险反弹做精确 RTTE 积分仿真，盲目等比例放大间隔会导致第 4 周末出血突破！"
+        "quoteEn": "Would less frequent dosing reduce treatment burden without increasing late-interval bleeding?",
+        "subtextZh": "团队希望评估给药便利性。",
+        "validConcernZh": "减少注射次数可能降低负担，实际依从性需要数据。",
+        "blindSpotZh": "比较末周及高风险亚组，报告不确定性，不能仅凭总剂量推断保护程度。"
       }
     ],
     "options": [
       {
         "id": "OPT_A",
-        "label": "方案 A：认为 N=18 绝对无法支撑剂量定标，坚持耗费 24 个月先做一项 90 例传统 3 臂随机 II 期剂量探索试验",
-        "summaryZh": "出于保守稳妥，放弃 MIDD 跳级机会，先按传统路径完整开展 2 年随机 II 期剂量摸索后再启动 III 期。",
+        "label": "方案 A：预先固定再做 90 人三臂试验，不先分析个体出血时间",
+        "summaryZh": "继续探索剂量，但没有评估现有资料能排除哪些候选方案。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽无监管驳回风险，但在罕见重度血友病群体中招募 90 例患者做纯剂量探索违背 FDA 罕见病 MIDD 加速原则。",
-        "scientificCritiqueZh": "完全忽视了 18 例患者数百天纵向出血时间戳与 28 天长半衰期叠加所蕴含的精确瞬时浓度-风险信息。",
-        "crossFunctionalImpactZh": "延误上市 2 年、多烧 $45M 研发经费并让竞品抢占全部血友病市场份额。"
+        "regulatoryRiskZh": "新增试验需要明确比较目标、对照选择与样本量依据。",
+        "scientificCritiqueZh": "如外推不确定性过大，追加队列有价值。事前固定规模难以保证回答最重要的问题。",
+        "crossFunctionalImpactZh": "先比较备选设计的精度与招募可行性，可减少不必要的负担。"
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：仅对 18 例患者做静态每组平均 ABR 对比，按月总剂量守恒直接拍板把 QW/Q2W/Q4W 同步推进 III 期而不加前 4 周负荷剂量",
-        "summaryZh": "跳过复杂时间-事件建模，直接凭总暴露量 Cavg 等效换算 1.5 QW / 3 Q2W / 6 Q4W 并省略第 1 个月负荷剂。",
+        "label": "方案 B：按相同月总剂量外推三种间隔，仅用平均 ABR 判断风险",
+        "summaryZh": "以各组年化出血率比较代替对初期暴露和给药末期风险的评估。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "缺乏瞬时浓度-风险模型与 VPC 诊断，FDA EOP1 极易质疑 Q4W 第 4 周谷浓突破出血风险并拒绝批准跳级！",
-        "scientificCritiqueZh": "28 天长半衰期不打负荷剂需要 ~14–16 周才达稳态，患者前 3 个月长期暴露在亚治疗谷浓区将爆发大量严重出血！",
-        "crossFunctionalImpactZh": "引发 III 期前 12 周高出血失败率与严重安全伦理危机。"
+        "regulatoryRiskZh": "缺少未实测间隔的外推依据，需解释个体差异及不确定性。",
+        "scientificCritiqueZh": "即使线性 PK 下平均暴露相同，谷浓度也会变化。半衰期约 28 天时，还需评估早期累积。",
+        "crossFunctionalImpactZh": "团队可能低估初期和末周的保护缺口。"
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：构建带个体脆弱度的 PopPK-RTTE 瞬时出血模型，设计 4 周负荷速达平台并验证 QW/Q2W/Q4W 谷浓越过 EC90，同步用 mCTMM 建模纵向分级 AE",
-        "summaryZh": "复刻 Hemlibra (BLA 761083) 黄金范式：用 18 例完整纵向出血时间戳拟合非齐次 RTTE 风险函数 h_i(t) = h0·exp(η_i)·(1 − Emax·C(t)/(EC50+C(t)))，经 Kaplan-Meier VPC 核验后，设计前 4 周负荷剂速达 ~45 μg/mL 稳态平台，比较 QW (1.5)、Q2W (3.0) 与 Q4W (6.0 mg/kg) 的谷浓和预期出血率，评估能否支持进入 III 期；同时对分级毒性采用最小连续时间马尔可夫模型（mCTMM）精确预测减量恢复概率。",
+        "label": "方案 C：联合 PopPK 与 RTTE 比较负荷和间隔，按预测不确定性决定补充队列",
+        "summaryZh": "将个体浓度轨迹与出血时间相连，纳入脆弱度并检查可识别性。按风险比较每周、每两周和每四周方案。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 罕见病 MIDD 标杆先例（Hemlibra, BLA 761083）与 ICH M15 高可信度建模要求，获得 EOP1 跳级与多方案绿灯。",
-        "scientificCritiqueZh": "RTTE 模型在连续时间上逐小时积分风险 Λ_i(t) = ∫h_i(u)du，精准捕捉 Q4W 末周谷浓对应的瞬时突破概率，同时负荷剂量彻底封死前 4 周爬坡空窗；mCTMM 仅需极少参数即可精确刻画 Grade 0↔1↔2↔3 状态转移与停药假期恢复动态。",
-        "crossFunctionalImpactZh": "立省 24 个月与 ~$45M 传统 II 期成本，首轮 III 期即同步锁定 QW/Q2W/Q4W 商业护城河！"
+        "regulatoryRiskZh": "候选方案仍需临床验证。当模型间的结论不一致时，优先收集能区分方案的资料。",
+        "scientificCritiqueZh": "在风险区间积分事件强度，结合参数与个体差异预测出血时间和次数。评估末周风险并与简单计数模型交叉核对。",
+        "crossFunctionalImpactZh": "临床和统计团队可共同制定负荷、谷浓度采样与追加研究的触发条件。"
       },
       {
         "id": "OPT_D",
@@ -221,25 +221,25 @@
     ],
     "formulas": [
       {
-        "title": "带个体脆弱度的非齐次 RTTE 对数似然函数（Hemlibra / Yoneyama 2018 框架）",
-        "latex": "h_i(t) = h_0\\,e^{\\eta_i}\\!\\left(1 - \\frac{E_{\\max}\\,C_i(t)}{EC_{50} + C_i(t)}\\right), \\quad \\mathcal{L}_i = \\left[\\prod_{j=1}^{n_i} h_i(t_{ij})\\right]\\exp\\!\\left(-\\int_0^{T_i} h_i(u)\\,du\\right)",
+        "title": "带个体脆弱度的 RTTE 条件似然（连续在险的教学示例）",
+        "latex": "h_i(t) = h_0\\,e^{\\eta_i}\\!\\left(1 - \\frac{E_{\\max}\\,C_i(t)}{EC_{50} + C_i(t)}\\right), \\quad \\mathcal{L}_i(\\eta_i) = \\left[\\prod_{j=1}^{n_i} h_i(t_{ij})\\right]\\exp\\!\\left(-\\int_0^{T_i} h_i(u)\\,du\\right)",
         "variablesZh": [
           "h0：群体基线瞬时风险率（如 15 次/年 ≈ 0.041 /天）",
           "exp(η_i)：个体脆弱度（Frailty）随机效应，解释患者间基线出血/偏头痛/癫痫频率的巨大差异",
-          "C_i(t)：由 PopPK 模型连续预测的 t 时刻实时血药浓度（可精确反映 QW vs Q4W 峰谷波动）",
-          "∫h_i(u)du：累计风险（Cumulative Hazard），同时利用了事件发生时刻 t_ij 与全部无事件存活区间信息"
+          "C_i(t) 由 PopPK 模型预测。未观测的给药间隔有额外不确定性。",
+          "积分项覆盖实际在险时间。出现失访、暂停观察或事件后非风险期时需相应修正。"
         ],
-        "interpretationZh": "RTTE 的数学魔力在于：即便某患者 12 周一次也没出血，其整个无事件积分 exp(−∫h_i(u)du) 依然为参数估计贡献完整的似然信息，这就是仅凭 18 例患者就能精准锁定 EC50 与 Q4W 方案的根本原因！"
+        "interpretationZh": "12 周内无出血者的乘积项为 1，仍贡献 exp(−∫h)。估计群体参数还要对个体随机效应积分。事件稀少时，18 人的资料可能无法同时识别基线、脆弱度和药效曲率。网页使用固定 HR 的简化关系，不拟合此似然。"
       },
       {
-        "title": "连续时间马尔可夫模型（mCTMM）纵向分级 AE 状态转移微分方程（Schindler & Karlsson 2017）",
+        "title": "连续时间马尔可夫模型的相邻状态转移示例",
         "latex": "\\frac{d\\mathbf{P}(t)}{dt} = \\mathbf{P}(t)\\,\\mathbf{Q}\\!\\left(C_i(t)\\right), \\quad Q_{k,k+1}(t) = \\lambda_{\\text{up},k}\\!\\left(1 + \\beta_{\\text{drug}}\\,C_i(t)\\right), \\quad Q_{k,k-1} = \\lambda_{\\text{down},k}",
         "variablesZh": [
           "P(t) = [P0(t), P1(t), P2(t), P3(t)]：患者在 t 时刻处于 CTCAE Grade 0/1/2/3 毒性的概率向量（之和恒为 1）",
           "Q_{k,k+1}：由轻向重恶化的瞬时转移速率，受实时药物浓度 C_i(t) 驱动",
-          "Q_{k,k-1}：自发或停药减量后的降级恢复速率；一旦给药假期（C=0），系统沿 Q_{k,k-1} 指数级自动回落至 Grade 0/1"
+          "Q_{k,k−1} 为恢复速率。边界不允许越级出界，各行对角元为其他元素之和的相反数。停药后浓度按 PK 下降。"
         ],
-        "interpretationZh": "传统 Logistic 回归假设今天 Grade 2 与昨天是不是 Grade 2 毫无关系（独立同分布），完全违背医学常识；马尔可夫转移矩阵 Q(t) 精确刻画了毒性的时间自相关性与停药假期后的真实康复速度！"
+        "interpretationZh": "每人仅取最高级别会丢失发生和恢复时间。Logistic 模型也可加入既往状态或随机效应。这里用实际访视间隔传播状态概率，并检验既往毒性、累积暴露和症状触发加访的影响。"
       }
     ],
     "codeSnippets": [
@@ -262,25 +262,25 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "针对罕见病复发性临床事件与多周期分级毒性，PMx 通过 PopPK-RTTE（带个体 Frailty）与连续时间马尔可夫模型（mCTMM）彻底突破小样本与静态分类回归的瓶颈：仅用 18 例血友病患者的完整纵向时间戳即可跳过 24 个月传统 II 期、以 3 mg/kg QW ×4 负荷剂 + QW/Q2W/Q4W 三方案直冲 III 期（完美复刻 Hemlibra 传奇）；并同步用 Markov 状态转移矩阵精准支撑说明书停药减量规则。",
+    "executiveSummaryZh": "用 12 周随访筛选候选间隔，分别报告早期与末周的出血风险。若参数不稳定或选项排序随假设改变，应先补充信息。独立的肿瘤案例用状态转移分析毒性恢复。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立 PopPK-RTTE 脆弱度模型并完成 Kaplan-Meier VPC 校验",
-        "detailZh": "利用全部 18 例患者治疗前 24 周历史出血基线与治疗期逐日时间戳估计 h0、Frailty ω² 与 EC50，并通过第 1/2/3 次出血 Kaplan-Meier VPC 证明模拟分布覆盖实测。",
+        "detailZh": "核验治疗前 24 周记录与治疗期的出血定义、预防措施和观察时间。按受试者重采样，检查首发及后续出血时间、人数和次数分布，报告拟合失败与参数相关性。",
         "deliverable": "PopPK-RTTE Model & Multi-Event KM-VPC Report"
       },
       {
         "stepTitle": "2. 仿真负荷剂量（Loading）与 QW/Q2W/Q4W 全年出血分布",
-        "detailZh": "执行 1,000 名虚拟患者蒙特卡洛仿真，确定 3 mg/kg QW ×4 周负荷速达 ~45 μg/mL 稳态平台，并证明 Q4W 谷浓下中位 ABR 与零出血比例仍稳居临床目标区。",
+        "detailZh": "比较有无负荷及三种间隔。传播参数与个体差异，列出全程和末周的预期出血次数、一年无出血概率及区间。评估超出 12 周的预测对依从性和基线变化的敏感性。",
         "deliverable": "Phase 3 Regimen Bridge & Loading Justification"
       },
       {
-        "stepTitle": "3. 对多周期离散分级毒性部署 mCTMM 减量假期仿真",
-        "detailZh": "在肿瘤/慢病项目中以 4 状态连续时间马尔可夫模型量化“出现 Grade 2/3 后停药 7 天 → 降一档剂量重启”的复发率与相对剂量强度（RDI），直接写入 USPI Section 2.2。",
-        "deliverable": "mCTMM Dose-Modification & Label Simulation Package"
+        "stepTitle": "3. 用连续时间模型比较毒性恢复情景",
+        "detailZh": "另用分级毒性记录建立相邻转移模型。检查状态占比和停留时间，模拟暂停 7 天及重启后的恢复和复发，并用独立资料验证。",
+        "deliverable": "Recovery and recurrence predictions with uncertainty"
       }
     ],
-    "fdaNegotiationDynamicsZh": "Hemlibra（emicizumab, BLA 761083）是 FDA 临床药理与定量药理历史上最经典的 MIDD 标杆之一：FDA 审评报告明确肯定了申办方以 18 例 I/II 期患者的 PopPK-RTTE 模型替代传统 II 期剂量探索的科学严谨性，并后续基于同一 PopPK-RTTE 模型框架批准了 Q2W（HAVEN 3）与 Q4W（HAVEN 4）拓展维持方案，将研发周期整整压缩 2 年以上！",
+    "fdaNegotiationDynamicsZh": "Yoneyama 等（2018）以模拟中至少半数患者一年无出血为目标，提出待验证方案。P43 所列三种维持方案见 2018 年 10 月版说明书。论文没有为其他产品提供豁免，也没有规定所有人的最低谷浓度。",
     "relatedPrecedentIds": [
       "P43-HEMLIBRA-EMICIZUMAB-RTTE",
       "P45-IBRANCE-FRIBERG-NEUTROPENIA"
@@ -294,31 +294,31 @@
     "talkingPoints": [
       {
         "group": "Biostatistics",
-        "objectiveZh": "解释为何 RTTE 在 N=18 下比传统负二项 ABR 回归具备数量级更高的信息效率",
-        "whatToSayEn": "Negative binomial ABR regression collapses 365 days of dynamic PK exposure and exact bleed timing into one summary count per patient. By integrating instantaneous hazard h_i(t) against continuous C_i(t) across every bleed AND every bleed-free day with a Frailty random effect, RTTE recovers the full EC50 curve from just 18 patients — exactly as FDA endorsed for Hemlibra!",
-        "whyItWorksZh": "用清晰的似然信息量对比让统计师理解 RTTE 不是“黑箱魔法”，而是严格遵循泊松过程全信息极大似然原理。",
-        "pitfallToAvoidZh": "切忌忘记纳入个体脆弱度 η_i（否则会因过度离散 Overdispersion 严重低估标准误、夸大显著性）。"
+        "objectiveZh": "解释事件时间何时有用",
+        "whatToSayEn": "Event dates link each bleed to predicted exposure. Event-free follow-up also contributes to the likelihood. How sensitive are our estimates to the baseline model?",
+        "whyItWorksZh": "当暴露随时间改变时，可以利用事件在周期内的位置。",
+        "pitfallToAvoidZh": "不要把重复事件当作独立患者，也不要承诺固定的信息增益。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "在 EOP1 会上锁定跳过传统 II 期与多间隔 III 期同步推进的 FDA 共识",
-        "whatToSayEn": "Following the Hemlibra BLA 761083 precedent, our PopPK-RTTE model demonstrates that 3 mg/kg QW x4 loading achieves >45 µg/mL (>30x EC50) by Week 5, keeping even Q4W trough concentrations firmly on the flat Emax plateau (predicted median ABR <1.5). We propose proceeding directly to pivotal Phase 3 evaluating QW, Q2W, and Q4W.",
-        "whyItWorksZh": "直接对标 FDA 亲手批准的 Hemlibra 标杆案例，同时把负荷剂与 Q4W 谷浓安全性解释得滴水不漏。",
-        "pitfallToAvoidZh": "切忌只拿平均浓度 Cavg 论证 Q4W 等效性而不展示最坏情况（第 28 天谷浓 + 高脆弱度第 90 百分位患者）的出血仿真。"
+        "objectiveZh": "提出间隔外推的验证计划",
+        "whatToSayEn": "We will report the distribution of bleeding in the last week of each interval and identify what additional data could change our choice.",
+        "whyItWorksZh": "把平均暴露以外的风险和追加队列的触发条件写清楚。",
+        "pitfallToAvoidZh": "不将先例的模拟目标作为本项目的硬性阈值。"
       },
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用 mCTMM 马尔可夫毒性模型将 USPI Section 2.2 减量规则从“拍脑袋”升级为精准预测",
-        "whatToSayEn": "Unlike static Logistic regression, our continuous-time Markov model tracks daily Grade 0-to-3 transition probabilities — predicting that a 7-day dose hold followed by a 25% dose reduction cuts recurrent Grade 3 flares from 34% to <8% while keeping median relative dose intensity above 85%.",
-        "whyItWorksZh": "直接给出临床医生最关心的两个数字：停几天能退烧/消疹、降档重启后还会不会再复发！",
-        "pitfallToAvoidZh": "切忌拿只能算“全周期总发生率”的 Logistic 回归去强行编造停药 7 天还是 14 天的说明书规则。"
+        "objectiveZh": "解释毒性恢复预测需要的数据",
+        "whatToSayEn": "We need dated grades, dosing changes and follow-up after a hold. We will check whether prior toxicity still predicts recovery given the current grade.",
+        "whyItWorksZh": "给出访视间隔与既往病史对预测的影响。",
+        "pitfallToAvoidZh": "不能用全周期最高级别直接推算停药后恢复概率。"
       }
     ],
     "workplaceTemplate": {
-      "title": "FDA EOP1 MIDD Briefing — Skipping Phase 2 via PopPK-RTTE Bleeding Hazard Modeling",
+      "title": "HEMA-301 • Briefing on dose interval selection",
       "templateType": "FDA EOP1 MIDD Request",
-      "contentEn": "MIDD PROPOSAL: MODEL-INFORMED PHASE 3 DOSE SELECTION (QW / Q2W / Q4W) WITHOUT CONVENTIONAL PHASE 2\n\n1. MODELING BASIS (N = 18 PHASE 1/2 LONGITUDINAL DATA):\n   - PopPK (1-cmt SC absorption, t1/2 = 28 d) linked to a Repeated Time-to-Event (RTTE) bleeding hazard model with log-normal individual Frailty (ω_Frailty = 92%) and inhibitory Emax drug effect (Emax = 92%, EC50 = 1.5 µg/mL).\n   - Multi-event Kaplan-Meier VPC (1st, 2nd, 3rd bleed curves) and bleed-count distribution VPC assessed model fit across the three cohorts. Report uncertainty in recurrent-event predictions.\n\n2. PHASE 3 REGIMEN JUSTIFICATION (HEMLIBRA BLA 761083 PRECEDENT):\n   - Loading: 3.0 mg/kg SC QW × 4 weeks rapidly achieves steady-state protective plateau (>45 µg/mL by Week 5).\n   - Maintenance Simulation (N = 1,000 virtual patients): Compare 1.5 mg/kg QW, 3.0 mg/kg Q2W and 6.0 mg/kg Q4W. At a constant 35 µg/mL, Emax 0.92 and EC50 1.5 µg/mL imply a residual hazard fraction of 0.118. For a baseline of 15.2 bleeds/year and zero log-frailty, that gives about 1.79 expected bleeds/year. Integrate over individual trajectories and simulate counts before assessing annualized bleeding and zero-bleed targets.",
-      "usageNotesZh": "可直接用于罕见病（血友病、HAE、PNH、神经发作性疾病）向 FDA 申请免除传统 II 期剂量探索的 EOP1 MIDD 沟通包。"
+      "contentEn": "ILLUSTRATIVE MODEL PLAN\n\nUse the 18 participants’ dose histories and bleed dates to compare candidate loading and maintenance regimens. Assess baseline sensitivity, individual frailty and uncertainty in the exposure-response curve. Check recurrent-event times and bleed counts by cohort.\n\nFor a numerical check only, compare 1.5 mg/kg weekly, 3 mg/kg every two weeks and 6 mg/kg every four weeks under the proposed PK model. At a constant 35 µg/mL, Emax 0.92 and EC50 1.5 µg/mL imply a residual hazard fraction of 0.118. For a baseline of 15.2 bleeds/year and zero log-frailty, that gives about 1.79 expected bleeds/year. Integrate over individual trajectories and simulate counts before assessing annualized bleeding and zero-bleed targets.",
+      "usageNotesZh": "仅作教学模板。示例参数用于恒定浓度下的手算，不代表实测疗效、已完成的模拟或监管意见。"
     }
   },
   "programDossier": {
@@ -328,11 +328,11 @@
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Hemlibra (emicizumab, BLA 761083; Yoneyama et al., Clin Pharmacokinet 2018, PMID 29214439) 真实建模实践：I/II 期 18 例患者均包含入组前 24 周回顾性出血史，PMx 在 RTTE 模型中用患者自身治疗前出血速率锚定基线风险 h0 与个体脆弱度 η_i，大幅压缩了 EC50 估计不确定性。",
-        "titleZh": "利用“自身治疗前历史出血期”锚定 RTTE 基线风险与个体脆弱度（Frailty）",
-        "titleEn": "Anchoring RTTE Baseline Hazard & Individual Frailty Using Pre-Treatment Natural History",
-        "triggerContextZh": "仅用 12 周给药期数据拟合 RTTE 时，由于中/高剂量组出血极少，基线风险 h0 与药物 Emax 发生严重共线（RSE >65%），模型根本分不清“原本就很少出血”还是“药效极强”！",
-        "downstreamCascadeZh": "若 h0 与 Emax 共线无法解耦，FDA OCP 审评官在检查协方差矩阵与条件数（κ >2,000）后会直接质疑你的 EC50 不可靠，驳回跳过 II 期的申请。",
+        "provenanceBasisZh": "参考 Yoneyama 等的模型选量思路。24 周历史记录、参数相关性和相对标准误均为本案设定。",
+        "titleZh": "治疗前出血史能帮助区分基线和药效吗？",
+        "titleEn": "Using pretreatment records to estimate baseline bleeding",
+        "triggerContextZh": "治疗 12 周内事件稀少，h0 与 Emax 高度相关，部分参数相对标准误超过 65%。",
+        "downstreamCascadeZh": "如果治疗前后记录标准不同，基线选择会改变药效估计和候选方案排序。",
         "involvedGroups": [
           "Biostatistics",
           "Clinical Development (MD)",
@@ -340,35 +340,35 @@
         ],
         "modelingLeverage": {
           "modelType": "E-R / TGI-OS",
-          "questionAnsweredZh": "把每位受试者入组前 24 周经医学核验的零药物出血记录（C=0）并入 RTTE 似然函数，能否彻底打破 h0 与 Emax 的共线性？",
-          "clinicalBurdenSavedZh": "无需额外招募平行安慰剂对照队列即可在单臂 I/II 期中精准锁定 h0、Frailty ω² 与 Emax（RSE <18%）！",
-          "residualRiskZh": "回顾性出血日志可能存在漏记（Recall Bias），需在敏感性分析中检验前瞻性非干预观察期（NIS）与回顾性基线的差异。"
+          "questionAnsweredZh": "经核验的治疗前记录能否减少基线与药效间的混淆？",
+          "clinicalBurdenSavedZh": "利用现有随访可帮助设计补充观察队列。",
+          "residualRiskZh": "既往预防治疗、漏报和研究期观察强度可能不同。"
         },
         "miniDecision": {
           "promptZh": "18 例无安慰剂对照组导致 RTTE 的 h0 与 Emax 高度共线、RSE 飙超 65%，PMx 应如何破局？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "将 Emax 主观固定为 100% 且删除 Frailty 随机效应以强行压低协方差矩阵条件数",
+              "label": "将 Emax 固定为 100% 并删除个体差异",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "删除 Frailty 会违背个体过度离散现实导致置信区间虚假变窄，固定 Emax=100% 属于拍脑袋硬编码，过不了 FDA 审查。"
+              "rationaleZh": "可能人为缩小不确定性，且未解决历史基线偏差。"
             },
             {
               "id": "OPT_B",
-              "label": "放弃建模，改在 I/II 期补招 18 例纯安慰剂重度血友病患者观察 24 周",
+              "label": "不评估已有病史，先提出增加 18 人安慰剂队列",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "让重度血友病患者停用预防治疗纯吃安慰剂面临巨大伦理与招募障碍且延误 1 年以上。"
+              "rationaleZh": "对照设计须论证伦理与精度，仍需评估可用基线资料。"
             },
             {
               "id": "OPT_C",
-              "label": "把每位受试者入组前经核验的 24 周零暴露（C=0）历史/非干预观察期（NIS）出血事件并入 RTTE 似然函数，并做回忆偏倚敏感性校验",
+              "label": "核验 24 周治疗前资料，分期建模并检查关键参数对历史记录的敏感性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "Hemlibra HAVEN/NIS 真实封神策略：用自身零暴露期精准锁定个体基线风险 h0·exp(η_i)，彻底解耦 h0 与 Emax 共线性！"
+              "rationaleZh": "回顾资料可补充基线信息。若假设改变后结果不稳，应补充前瞻数据。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 RTTE 数据集中为每名受试者拼接 [-168d, 0d] 零浓度基线区间与 [0d, +T] 治疗区间，核查 h0/Emax 相关系数 |r| < 0.6 且条件数 κ < 150。",
-        "crossFunctionalAlignmentZh": "PMx 与 Clinical 同步启动前瞻性非干预研究（NIS）采集高质量基线出血日记，为 III 期自身前后对照提供无缝支撑。",
+        "quantitativeDesignSpecZh": "先核验在险时间、既往用药和出血定义。仅对无研究药暴露的时期设 C=0，比较联合、分期和不使用历史资料的拟合。",
+        "crossFunctionalAlignmentZh": "临床团队复核记录可比性，统计团队量化候选方案对历史数据的敏感性。",
         "referenceAnchor": "Yoneyama K et al., Clin Pharmacokinet 2018 (PMID 29214439); Hemlibra BLA 761083"
       },
       {
@@ -376,11 +376,11 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Schindler & Karlsson (AAPS J 2017, PMID 28634883) 与 Hénin et al. (CPT 2009, PMID 19078948) 真实文献：在多周期肿瘤分级 AE（如手足综合征、腹泻、皮疹）中，连续时间马尔可夫模型（mCTMM）比传统离散比例优势模型减少参数 50% 以上，且能精准处理不等长访视间隔（Irregular Visit Times）。",
-        "titleZh": "不等长随访下的最小连续时间马尔可夫模型（mCTMM）：告别离散转移矩阵的时间步长陷阱",
-        "titleEn": "Minimal Continuous-Time Markov Modeling (mCTMM) for Irregularly Sampled Longitudinal AEs",
-        "triggerContextZh": "兄弟肿瘤管线拟用传统“1 阶离散时间马尔可夫模型（DTMM）”分析 Grade 0→3 皮疹，但临床真实访视间隔极其混乱（第 1 周期每周访视、第 2 周期每 3 周、出现 AE 时随时加访），导致离散一步转移矩阵彻底失效！",
-        "downstreamCascadeZh": "在不等长访视间隔上硬套固定步长 DTMM 会严重歪曲转移概率，导致模拟“停药 7 天恢复概率”出现 >2 倍误差，最终遭到 FDA OCP 质疑。",
+        "provenanceBasisZh": "参考 Schindler 与 Karlsson 的连续时间模型及 Hénin 等的毒性研究。访视安排为教学设定。",
+        "titleZh": "不等长访视下如何估计毒性恢复概率？",
+        "titleEn": "Modeling recovery with irregular visits",
+        "triggerContextZh": "本例的皮肤毒性记录包括每周、每三周的计划访视和症状触发的加访。目标是估计停药七天后的恢复率。",
+        "downstreamCascadeZh": "固定一步转移概率会混淆不同时间跨度的变化，从而扭曲短期恢复概率。",
         "involvedGroups": [
           "Biostatistics",
           "Clinical Operations",
@@ -388,35 +388,35 @@
         ],
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
-          "questionAnsweredZh": "采用连续时间 ODE 转移矩阵（mCTMM）替代固定步长离散矩阵，如何在任意不规则随访时间点上无偏估计每日恶化与恢复速率？",
-          "clinicalBurdenSavedZh": "完美复用真实临床不规则访视记录，无需为了迁就统计模型而强迫患者每 3 天来医院打卡！",
-          "residualRiskZh": "若患者在两次访视之间发生短暂 Grade 2 随后自行消退且未记录，连续模型仍受区间截尾观测粒度限制。"
+          "questionAnsweredZh": "如何让连续时间模型反映实际访视间隔？",
+          "clinicalBurdenSavedZh": "可保留不等间隔的观察，帮助确定哪些时段需要加密随访。",
+          "residualRiskZh": "严重症状可能触发更多访视，引入信息性观察。"
         },
         "miniDecision": {
           "promptZh": "真实肿瘤临床 AE 访视间隔极度不规则（3 天、7 天、21 天混杂），应选何种马尔可夫架构准确预测停药 7 天恢复率？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "强制把所有非计划加访记录全部丢弃，只保留每 21 天整点访视再套用离散时间马尔可夫模型",
+              "label": "删除所有非计划加访，仅用每 21 天的状态外推 7 天恢复率",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "非计划加访恰恰记录了最关键的急性恶化与停药恢复瞬间，丢弃这些点将彻底抹杀急性动力学信息。"
+              "rationaleZh": "删去加访可能漏掉短暂加重或恢复，外推需要额外假设。"
             },
             {
               "id": "OPT_B",
-              "label": "采用最小连续时间马尔可夫模型（mCTMM，基于 NONMEM $DES 连续积分状态概率向量 P(t)），天然兼容任意不规则时间间隔并按实测瞬时浓度驱动",
+              "label": "用连续时间转移模型处理实际间隔，评估症状触发加访的偏差",
               "verdict": "OPTIMAL",
-              "rationaleZh": "Schindler & Karlsson (2017) 工业界金标准：连续时间 ODE 自动积分任意 Δt，且仅用相邻转移速率大幅减少待估参数、极易收敛！"
+              "rationaleZh": "按间隔计算转移概率，还需检验停留时间和历史依赖。"
             },
             {
               "id": "OPT_C",
-              "label": "退回到静态序数比例优势 Logistic 回归（Proportional Odds Model），忽略时间自相关性",
+              "label": "只对每人最高级别做序数 Logistic 回归",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "静态序数模型无法捕捉今天 Grade 2 明天大概率仍是 Grade 2 的强烈状态粘性，完全算不出 7 天停药恢复曲线。"
+              "rationaleZh": "仅记录最高级别没有恢复时间信息，无法从中读出停药后的分级变化。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 NONMEM ADVAN13 设立 4 个状态概率隔室（P0–P3），每次观测后按实际观察到的分级状态重置隔室初值（如观到 Grade 2 则重置 P2=1, 其余=0）继续积分至下一任意时刻。",
-        "crossFunctionalAlignmentZh": "PMx 与 DM/ClinOps 确认保留所有 Unscheduled Visit 精确日期与停药/减量日期，实现 100% 连续时间驱动。",
+        "quantitativeDesignSpecZh": "在访视间按实际间隔积分转移率，按计划访视与加访分层核对预测，并检验既往状态的影响。",
+        "crossFunctionalAlignmentZh": "联合确定恢复定义，检查停药后资料是否足以验证预测。",
         "referenceAnchor": "Schindler E & Karlsson MO, AAPS J 2017 (PMID 28634883); Hénin E et al., CPT 2009 (PMID 19078948)"
       },
       {
@@ -424,11 +424,11 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Hemlibra (emicizumab, BLA 761083) 真实免疫原性审评经验：极少数患者（<1%）产生中和性抗药抗体（ADA）引发血药浓度断崖跌落与突破性出血，并在说明书中写入“出现无法解释的出血增加时应疑诊中和性 ADA 并及时评估疗效丧失”。",
-        "titleZh": "罕见中和性 ADA 引发 RTTE 突破性出血：区分“Q4W 谷浓不足”与“免疫原性清除崩塌”",
-        "titleEn": "Neutralizing ADA-Driven PK Collapse vs Q4W Trough Breakthrough in RTTE Surveillance",
-        "triggerContextZh": "III 期 Q4W 臂中第 20 周突然有 2 名患者在连续零出血 4 个月后突发关节重度出血！DSMB 紧急质疑“是不是 Q4W 间隔太长导致谷浓失守”，威胁叫停 Q4W 队列！",
-        "downstreamCascadeZh": "若未立刻用 PopPK-RTTE 联查这 2 名患者的实时血药浓度与 ADA 滴度，就会把极其罕见（<1%）的中和性 ADA 清除加速冤枉成 Q4W 给药间隔设计失败，白白砍掉最具商业价值的 Q4W 方案！",
+        "provenanceBasisZh": "假设 HEMA-301 出现两例事件。P43 的检测干扰提示来自真实产品，研究药需要独立的方法验证。",
+        "titleZh": "突破性出血后如何区分间隔效应、漏用和免疫原性？",
+        "titleEn": "Investigating breakthrough bleeds during Q4W dosing",
+        "triggerContextZh": "第 20 周两名受试者发生关节出血，独立安全监查委员会要求评估给药间隔和其他原因。",
+        "downstreamCascadeZh": "只关注间隔或单次 ADA 阳性，可能忽略个体异常与全组风险。",
         "involvedGroups": [
           "Bioanalytical",
           "Clinical Development (MD)",
@@ -436,47 +436,47 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "对比这 2 名突破出血者的实测谷浓（跌至 <2 μg/mL 且 ADA 强阳性）与其余 98% Q4W 患者谷浓（稳居 35–48 μg/mL），是否证实为独立 ADA 事件而非 Q4W 间隔缺陷？",
-          "clinicalBurdenSavedZh": "力挽狂澜保住 Q4W 队列继续入组并顺利获批，同时在 USPI 中建立清晰临床监测警示！",
-          "residualRiskZh": "若总中和性 ADA 率超过 3%–5%，需评估皮下给药途径或工艺杂质对免疫原性的潜在影响。"
+          "questionAnsweredZh": "出血与剂量记录、暴露及抗药抗体（ADA）的变化如何对应？",
+          "clinicalBurdenSavedZh": "先复核现有资料可指导有针对性的补采。",
+          "residualRiskZh": "ADA 阳性不能单独证明中和作用或因果关系。"
         },
         "miniDecision": {
           "promptZh": "III 期 Q4W 臂 2 例患者第 20 周突发关节出血、DSMB 质疑 Q4W 间隔过长，PMx 应如何迅速定量定性？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "立刻拉取全部 Q4W 患者谷浓与抗药抗体（ADA）联查，若证实 2 例系高滴度中和 ADA 致 PK 骤降至 <2 μg/mL 而其余患者稳居 >35 μg/mL，向 DSMB 呈交个体 PK-RTTE 溯源报告保住 Q4W 臂",
+              "label": "按方案处置并报告，联查给药、PK 和 ADA，比较全组末周风险",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用铁板钉钉的个体 PK + ADA 证据瞬间澄清“极罕见 ADA 清除崩塌”与“Q4W 谷浓不足”的本质区别，保住核心商业方案。"
+              "rationaleZh": "兼顾个体和群体解释，需要时间顺序、中和试验和合适的检测方法。"
             },
             {
               "id": "OPT_B",
-              "label": "立即响应 DSMB 担忧，将 Q4W 臂全部患者一刀切改回 Q2W 以息事宁人",
+              "label": "仅凭这两例就认定间隔过长，要求全组改为 Q2W",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "对中和性 ADA 患者加密给药根本无效（反而应换药），同时白白毁掉其余 98% 患者安全有效的 Q4W 确证队列。"
+              "rationaleZh": "需立即评估安全性，但两例事件不足以区分病因。"
             },
             {
               "id": "OPT_C",
-              "label": "把 2 例出血归为随机偶然事件直接回复 DSMB 无需测 PK 或 ADA",
+              "label": "将事件归为随机波动，不做补充评估",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "不核查 PK 与 ADA 盲目搪塞 DSMB 极其危险，既可能漏掉真实 ADA 患者安全处置，又无法打消监管对 Q4W 谷浓的疑虑。"
+              "rationaleZh": "未经调查就排除关联，可能漏掉重要的药物暴露异常和安全信号。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 III 期建立实时“突破性出血 → 强制加采 PK + ADA + aPTT 凝血活性”联动触发 SOP，在 PopPK 模型中以时间依赖协变量（CL_ADA = CL·θ_ADA）单独刻画。",
-        "crossFunctionalAlignmentZh": "PMx、Bioanalytical 与 Medical 48 小时内联合向 DSMB 交付个体轨迹图与全队列谷浓分布图，赢得继续推进 Q4W 的一致决议。",
-        "referenceAnchor": "Hemlibra (emicizumab) BLA 761083 Immunogenicity & Clinical Pharmacology Review"
+        "quantitativeDesignSpecZh": "优先按方案处置和报告事件。核查给药、创伤、暴露、ADA 及中和活性，比较全组周期内风险。评估检测干扰，Hemlibra 说明书第 5.3 节明确不应用 aPTT 监测其活性。",
+        "crossFunctionalAlignmentZh": "医学团队和安全监查委员会根据事件严重程度及整体证据决定是否调整研究。",
+        "referenceAnchor": "Hemlibra USPI (October 2018), `` 5.3, 6.2, 12.3 • P43"
       },
       {
         "issueId": "C59-ISS-4",
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Hemlibra BLA 761083 儿科及低龄婴幼儿外推实践：基于已验证的 PopPK 体重异速缩放模型与 RTTE 浓度-出血关系，FDA 允许对 1 岁以下婴幼儿及不同体重儿童直接沿用与成人完全一致的 mg/kg 负荷+维持方案，大幅精简儿科临床样本量。",
-        "titleZh": "用 PopPK-RTTE 暴露匹配打通全年龄儿科（含婴幼儿）同步获批标签",
-        "titleEn": "Pediatric & Infant Extrapolation via PopPK-RTTE Exposure Matching at Initial BLA",
-        "triggerContextZh": "成人与青少年（≥12 岁）III 期已达标，商业部与患者组织强烈呼吁首轮 BLA 同步覆盖 1–11 岁儿童甚至新生儿——但传统观点认为必须等 50 例以上大型儿科独立对照试验做完。",
-        "downstreamCascadeZh": "若未将 PopPK 体重/成熟度缩放与 RTTE 浓度-出血一致性外推证据前置写入 iPSP，儿科批准将被迫延后 3 年，错失儿科专利独占期与临床救治窗口。",
+        "provenanceBasisZh": "参考 P43 的体重和年龄因素。两组谷浓度及样本量为教学假设。",
+        "titleZh": "儿科暴露差异何时需要补充数据？",
+        "titleEn": "Assessing uncertainty in pediatric exposure matching",
+        "triggerContextZh": "团队希望了解成人和青少年的结果能否向更低年龄组外推，尤其关注按体重给药后预测谷浓度偏低的儿童。",
+        "downstreamCascadeZh": "仅比较成人和儿童的平均浓度会忽略发育差异，可能低估儿童的暴露变异。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Clinical Development (MD)",
@@ -484,61 +484,61 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "儿童在相同 mg/kg 剂量下是否因异速缩放（指数 0.75 < 1.0）导致血药浓度略低于成人？低出 ~20% 后其谷浓是否依然稳稳处在 RTTE 出血保护平台（>30 μg/mL）？",
-          "clinicalBurdenSavedZh": "仅需极小单臂儿科 PK/安全确认队列（N≈20）即可借暴露-RTTE 一致性拿下全年龄儿科适应症（对齐 ICH E11A）！",
-          "residualRiskZh": "1 岁以下婴幼儿皮下吸收速率与 FcRn 成熟度存在额外变异，需在最幼龄亚组采集确认性谷浓。"
+          "questionAnsweredZh": "不同体重下暴露分布的差异是否影响出血风险？",
+          "clinicalBurdenSavedZh": "根据不确定性安排分龄 PK 和安全随访，减少低信息量采样。",
+          "residualRiskZh": "年龄、疾病、应答、免疫原性和依从性未必可比。"
         },
         "miniDecision": {
           "promptZh": "异速缩放预测 15 kg 幼儿在相同 mg/kg 维持剂量下稳态谷浓比成人低 ~25%（33 vs 44 μg/mL），PMx 应如何制定儿科剂量与申报策略？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "机械要求把幼儿 mg/kg 剂量上调 33% 以追求与成人血药浓度绝对 1:1 相等，增加临床配药差错风险",
+              "label": "按谷浓度比例直接提高幼儿剂量以匹配成人均值",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "只盯着 PK 数值机械拉齐而忽视 E-R 平台宽容度：33 μg/mL 已超 EC50 二十余倍，硬改 mg/kg 规则反而极易引发儿科给药计算错误。"
+              "rationaleZh": "相同均值未必对应相同风险，忽略了变异和安全性。"
             },
             {
               "id": "OPT_B",
-              "label": "因谷浓低 25% 判定儿科暴露不足，全面暂停儿科递交并重开 60 例儿科随机剂量探索研究",
+              "label": "仅根据谷浓度低 25% 停止全部外推并要求固定规模试验",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "完全忽视 RTTE 浓度-效应在 >30 μg/mL 已高度平坦的定量事实，白白耽误患儿数年用药。"
+              "rationaleZh": "应先判断差异是否会改变临床结局，再设计必要研究。"
             },
             {
               "id": "OPT_C",
-              "label": "以 PopPK-RTTE 模型定量证明 33 μg/mL 仍深处于出血抑制平台（预计 ABR 差异 <0.1 次/年），维持全年龄统一简洁 mg/kg 方案并以精简儿科 PK 确认队列同步申报",
+              "label": "评估暴露与出血风险的分布和不确定性，分龄验证预测后再决定方案",
               "verdict": "OPTIMAL",
-              "rationaleZh": "将 PK 异速差异无缝映射到 RTTE 临床终点：证明暴露差 25% 带来的疗效变化微乎其微，既保住全年龄统一给药极简防错优势又实现儿科同步获批！"
+              "rationaleZh": "33 与 44 µg/mL 的比较不能单独证明等效。需结合儿科反应相似性、PK 和安全性资料。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 PopPK-RTTE 仿真中对比 10–15 kg、15–40 kg、≥40 kg 体重段的 Ctrough、中位 ABR 与零出血比例，证实全年龄组均处于 Emax 平台（ABR 差 <0.2 次/年）。",
-        "crossFunctionalAlignmentZh": "PMx 与儿科临床及 Regulatory 协同递交 ICH E11A 儿科外推论证包，实现全年龄统一 mg/kg 说明书极简落地。",
-        "referenceAnchor": "Hemlibra BLA 761083 Pediatric Clinical Pharmacology Review; ICH E11A (2024)"
+        "quantitativeDesignSpecZh": "比较体重分层的暴露、ABR 与无出血比例及其区间。对低龄组另查成熟度假设，预设补充队列的条件。",
+        "crossFunctionalAlignmentZh": "临床与法规团队按年龄段讨论外推可行性，列出需要补充的安全资料。",
+        "referenceAnchor": "Hemlibra USPI (October 2018), `` 5.3, 6.2, 12.3 • P43"
       }
     ],
     "middStrategyMatrix": [
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "能否仅凭 18 例罕见病 I/II 期数据跳过传统 II 期并同时锁定 QW/Q2W/Q4W III 期给药方案？",
-        "clinicalBurdenReducedZh": "直接免除耗时 24 个月、斥资 ~$45M 的传统随机 II 期剂量探索试验。",
-        "dataInputsAndAssumptionsZh": "18 例自身 24 周零暴露历史基线 + 治疗期精确出血时间戳 + PopPK 连续浓度轨迹（RTTE + Frailty）。",
-        "ichM15CredibilityRiskZh": "低–中：已获 FDA Hemlibra BLA 761083 历史性直接批准，关键在于 KM-VPC 与 Q4W 谷浓安全边界验证。",
+        "decisionQuestionZh": "哪些给药间隔可以进入下一步验证？",
+        "clinicalBurdenReducedZh": "筛选优先验证方案，必要时保留剂量探索。",
+        "dataInputsAndAssumptionsZh": "早期 PK、在险时间和出血记录，检验历史资料的可比性。",
+        "ichM15CredibilityRiskZh": "高。样本小且缺少长间隔观察，需报告外推风险。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
-        "decisionQuestionZh": "多周期肿瘤/慢病分级毒性发生后，停药 7 天再降档重启的康复与复发概率是多少？",
-        "clinicalBurdenReducedZh": "以连续时间马尔可夫模型（mCTMM）精准定标 USPI Section 2.2 减量规则，避免额外探索性安全队列。",
-        "dataInputsAndAssumptionsZh": "含全部非计划加访与停药日期的纵向 CTCAE Grade 0–3 序列，采用 $DES 连续状态转移积分。",
-        "ichM15CredibilityRiskZh": "低：状态转移 VPC 与滞留时间（Sojourn Time）核验透明可控。",
+        "decisionQuestionZh": "如何估计暂停和重启后的恢复与复发？",
+        "clinicalBurdenReducedZh": "用于设计随访和验证队列。",
+        "dataInputsAndAssumptionsZh": "纵向分级、加访、暂停和重启记录。",
+        "ichM15CredibilityRiskZh": "检验转移率、观察过程与既往状态的影响。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
-        "decisionQuestionZh": "幼儿在相同 mg/kg 下谷浓低 ~25% 是否仍足以维持全年龄统一给药？",
-        "clinicalBurdenReducedZh": "将儿科临床验证压缩至精简 N≈20 单臂确认队列，同步覆盖全年龄标签。",
-        "dataInputsAndAssumptionsZh": "异速缩放 + 婴儿成熟度函数耦合 RTTE 平台曲率仿真。",
-        "ichM15CredibilityRiskZh": "低：符合 ICH E11A 疾病/反应相似性外推框架。",
+        "decisionQuestionZh": "儿童暴露偏低会改变保护效果吗？",
+        "clinicalBurdenReducedZh": "按年龄层证据安排确认研究。",
+        "dataInputsAndAssumptionsZh": "年龄、体重、发育、暴露和反应相似性。",
+        "ichM15CredibilityRiskZh": "低龄数据有限，不能只匹配平均暴露。",
         "provenanceTag": "TEACHING_ADAPTATION"
       }
     ],
@@ -547,36 +547,36 @@
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 3 QW, Q2W, and Q4W regimens are selected solely from an RTTE model built on N = 18 Phase 1/2 patients. Demonstrate via VPC and parameter uncertainty propagation that Q4W trough concentrations will not experience late-interval bleeding breakthrough.",
-        "reviewerConcernZh": "FDA OCP 重点核查小样本外推至未在 I/II 期实测过的 Q4W 间隔时，参数不确定性与高脆弱度患者是否会导致第 4 周末突破出血。",
-        "rebuttalStrategyZh": "递交多事件 Kaplan-Meier VPC（第 1/2/3 次出血）+ 含参数不确定性（SIR/Bootstrap）的 1,000 例虚拟患者仿真，量化证明 Q4W 第 28 天第 5 百分位谷浓仍 >20× EC50，第 4 周与第 1 周瞬时出血风险差 <0.15 次/年。",
-        "fallbackPlanZh": "在 HAVEN-4 式 III 期 Q4W 臂前 10 例患者中设置第 12 周前瞻性 PK 谷浓与出血中期复核门控。"
+        "reviewerConcernZh": "如何评估高风险患者的周期末出血？",
+        "rebuttalStrategyZh": "检查各次出血时间与事件数的预测分布，传播参数不确定性并比较第 1 周与第 4 周的积分强度。",
+        "fallbackPlanZh": "如区间过宽或末周风险升高，先补充受监测的探索队列。"
       },
       {
         "agency": "EMA CHMP",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "In your longitudinal dermatologic AE Markov model, justify the assumption of first-order Markov memorylessness and evaluate whether cumulative exposure increases late-cycle transition rates.",
-        "reviewerConcernZh": "EMA 审评官常考问马尔可夫模型的“一阶无记忆假设”是否遗漏了多周期累积毒性或既往高级别毒性留下的易感性。",
-        "rebuttalStrategyZh": "在 mCTMM 中显式测试累计暴露（Cumulative AUC）与既往 Grade 2+ 历史作为状态转移速率协变量，展示引入前后的 ΔOFV 与多周期状态占比 VPC 对比。",
-        "fallbackPlanZh": "若存在显著累计效应，将效应隔室（Effect-Site Cumulative Exposure）耦合进上升转移速率 Q_{k,k+1}。"
+        "reviewerConcernZh": "累积暴露和既往毒性是否改变转移速率？",
+        "rebuttalStrategyZh": "加入既往高级别事件和累积暴露，比较停留时间与恢复预测。",
+        "fallbackPlanZh": "若存在历史依赖，考虑扩展状态或半马尔可夫模型。"
       },
       {
         "agency": "PMDA (Japan)",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Confirm that Japanese patients in the Phase 1/2 RTTE dataset exhibit consistent exposure-bleeding EC50 and Frailty distributions compared with non-Japanese patients in global Phase 3.",
-        "reviewerConcernZh": "PMDA 关注 I/II 期中日本患者与全球 III 期非日裔患者的出血基线或凝血机制是否存在种族差异。",
-        "rebuttalStrategyZh": "Hemlibra 原研 I/II 期即含日本中心高质量数据；呈递按种族分层的 PopPK 与 RTTE 残差/VPC 对比，证实 EC50 与保护平台零种族偏移。",
-        "fallbackPlanZh": "在 III 期全球试验中确保日本受试者覆盖 QW/Q2W/Q4W 各核心队列并做亚组 PK/ABR 一致性核查。"
+        "reviewerConcernZh": "不同地区的基线与暴露资料能否支持跨地区外推？",
+        "rebuttalStrategyZh": "如有足够资料，分层比较基线、暴露与疗效并报告区间。无法估计的亚组列为证据缺口。",
+        "fallbackPlanZh": "在后续研究中增加目标地区代表性并预设亚组分析。"
       }
     ],
     "studyDesignBlueprint": {
-      "studyTitle": "HEMA-301-RTTE-301: Model-Informed Pivotal Phase 3 Program (QW / Q2W / Q4W) Bypassing Conventional Phase 2",
+      "studyTitle": "HEMA-301 • Prospective evaluation of candidate prophylaxis intervals",
       "provenanceTag": "TEACHING_ADAPTATION",
-      "objectiveZh": "直接验证经 PopPK-RTTE 锁定的 3 mg/kg QW ×4 负荷 + QW/Q2W/Q4W 维持方案在重度血友病 A 患者中的年化出血率（ABR）压倒性优效性。",
-      "designSummaryZh": "先期完成非干预观察研究（NIS）锁定精准基线 ABR，随后免除传统 II 期直接启动多臂确证性 III 期（成人/青少年随机对照 QW vs 无预防、Q2W 臂、Q4W 单臂桥接 + 精简儿科 PK/ABR 确认队列）。",
-      "cohortsAndSampleSizeZh": "成人/青少年核心对照臂 N=100 + Q4W 确证臂 N=40 + 儿科暴露匹配队列 N=20；经 RTTE 蒙特卡洛 CTS 校验具备 >99% 把握度证实 ABR 降幅 >80%。",
-      "pkSamplingAndBioanalysisZh": "稳态前（W1/W4）及稳态维持期每 4 周谷浓采样 + 突破性出血强制加采 PK/ADA/aPTT 联动包；采用经 ICH M10 验证的桥联 ELISA 法。",
-      "goNoGoCriteriaZh": "QW/Q2W/Q4W 全部实现较基线 ABR 降幅 >80%（中位 ABR <1.5），Q4W 稳态中位谷浓 ≥35 μg/mL 且中和性 ADA 致 PK 失效发生率 <2%。",
-      "timelineAndCostImpactZh": "跳过 24 个月传统 II 期立省 ~$45M 与 2 年上市时间窗，首轮即以多间隔超便捷标签抢占全球 $4B+ 市场。"
+      "objectiveZh": "比较有依据的候选方案与适当对照的年化出血率、无出血比例和安全性。",
+      "designSummaryZh": "前瞻观察基线，核查现行预防与出血定义。对有足够资料的方案设计随机比较，长间隔证据不足时先补充探索队列。",
+      "cohortsAndSampleSizeZh": "以成人及青少年 100 人、长间隔 40 人和儿科 20 人为设计起点。根据过度离散、脱落、精度与多重性重新模拟样本量。",
+      "pkSamplingAndBioanalysisZh": "记录给药时刻，覆盖起始、维持和间隔末期 PK。突破出血时核查暴露与 ADA，按预定方法评估分析干扰。",
+      "goNoGoCriteriaZh": "预先约定疗效界值与安全监查规则，结合估计区间和末周风险决定是否继续。谷浓度不能单独作为通过条件。",
+      "timelineAndCostImpactZh": "比较追加探索队列与直接进入验证阶段的预计入组时间、费用和选错方案的风险。"
     }
   },
   "citations": [

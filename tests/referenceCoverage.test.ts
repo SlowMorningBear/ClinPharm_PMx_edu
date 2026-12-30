@@ -54,7 +54,7 @@ it('covers every active citation ID once across both reviewed tables', () => {
   expect(pinned.sort()).toEqual(sources.map(c => c.id).sort());
   expect(byId.size).toEqual(sources.length);
   expect(new Set(papers.map(x => x.pmid)).size).toBe(190);
-  expect(new Set(regulatory.map(x => x.url)).size).toBe(140);
+  expect(new Set(regulatory.map(x => x.url)).size).toBe(142);
   for (const { citations, ...body } of items) {
     const local = citations.map(c => c.identifier);
     for (const match of JSON.stringify(body).matchAll(/PMID[ :：#]*(\d{6,9})/gi)) {
@@ -120,4 +120,17 @@ it('maps the individual science notes to the correct lesson, simulator and local
   const table = readFileSync(dir + 'models.md', 'utf8');
   const types = [...table.matchAll(/^\| \d+ \| \x60(\w+)\x60<br>/gm)].map(m => m[1]);
   expect(types.sort()).toEqual([...new Set(cases.map(x => x.simulator))].sort());
+});
+
+it('pairs one bounded scientific claim per case with a citation from that same lesson', () => {
+  const ledger = rows('../193e243/claims');
+  expect(ledger.map(r => r.case)).toEqual(lessons.map(c => c.id).sort((a, b) => +a.slice(1) - +b.slice(1)));
+  for (const entry of ledger) {
+    const item = lessons.find(c => c.id === entry.case)!;
+    const source = item.citations.find(c => c.id === entry.citation);
+    expect(source?.url, entry.case).toBe(entry.url);
+    expect(entry.scope.trim().length, entry.case).toBeGreaterThan(0);
+    expect(entry.limit.trim().length, entry.case).toBeGreaterThan(0);
+    expect(entry.scope, entry.case).not.toEqual(entry.limit);
+  }
 });

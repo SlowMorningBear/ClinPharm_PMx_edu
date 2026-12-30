@@ -97,7 +97,7 @@
         "label": "方案 A：基于 PopPK 5,000 例虚拟模拟确立“BMI ≥ 30 采用 2 英寸针头 + M0/M1 双负荷起始 + ±7 天宽容窗/口服桥接/超期 1 个月重负荷表 + 停药 2 个月内切口服警示”",
         "summaryZh": "通过含 BMI 与针头深度协变量的 PopPK 模型论证 2 英寸深层臀肌针头叠加 Month-0/Month-1 双负荷可使高 BMI 第 5 百分位谷浓稳超 4×PA-IC90（664 ng/mL）；精准划定 ±7 天窗口、计划延误时将口服 30 mg QD 纳入完整抑制性 ART 桥接及超期 >1 个月重负荷决策表，并明确停针后 2 个月内启接口服 ART 及残余长尾期 DDI 警示。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全对标 FDA 已核准的 Cabenuva (NDA 212888) 与 Sunlenca (NDA 215973) 标签金标准，零处方返工即可在 7 天内高质量回复 Mid-Cycle IR 并保住全人群获批。",
+        "regulatoryRiskZh": "Cabenuva 和 Sunlenca 的漏针管理可作为设计参考。需用本制剂的吸收时程、个体差异、病毒学结局及口服桥接资料论证宽限期和重新负荷规则。",
         "scientificCritiqueZh": "将 Flip-Flop 动力学方程（ka << kel）与高 BMI 皮下脂肪沉积机制彻底转化为可验证、基层 10 秒查表的器械与给药综合控制方案。",
         "crossFunctionalImpactZh": "免去耗时 2 年的 CMC 处方返工，完整保住全 BMI 适应症与诊所可执行便利性。"
       },
@@ -106,7 +106,7 @@
         "label": "方案 B：在 USPI 中将高 BMI（≥30 kg/m²）人群统一改为 900 mg Q8W 高剂量给药，并允许所有非计划漏针患者复诊时直接恢复常规维持针以简化临床流程",
         "summaryZh": "不改变现有 1.5 英寸标配针头，通过给高 BMI 亚组提高 50% 注射剂量（需增加注射容积至 4.5 mL）拉高谷浓度，同时省略复杂的重新负荷规则以降低门诊培训成本。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "900 mg 对应的 4.5 mL 单次臀肌注射容积远超临床耐受上限（常需拆成双侧臀部注射且未经 III 期安全验证），而允许超期数月漏针后直接恢复单维持针会令第 5 百分位血浓连续 8 周跌入 1–4×PA-IC90 耐药选择窗，必然遭 FDA DAV 驳回。",
+        "regulatoryRiskZh": "900 mg 对应 4.5 mL。应验证注射部位、单次体积及分次注射的耐受性。漏针数月后直接恢复维持量可能造成覆盖不足，需评估低暴露分位数及耐药风险。",
         "scientificCritiqueZh": "试图用暴力加量弥补浅层脂肪注射导致的慢 ka，不仅造成严重注射部位反应，还会把高 BMI 患者本就更长的停药耐药长尾进一步拉长数月。",
         "crossFunctionalImpactZh": "高容积疼痛损害患者留存率，且耐药毒株风险危及整体品牌声誉。"
       },
@@ -125,7 +125,7 @@
         "summaryZh": "认为当前纳米混悬处方在脂肪层释放过慢且终末长尾过长属于 CMC 根源缺陷，决定重新研发更窄粒径分布处方并通过临床桥接试验后再行申报。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "新处方将触发重新开展人体 BE/PK 桥接、长期稳定性及甚至补充临床病毒学验证，至少延误上市 2–3 年，且在物理定律上加快释放 ka 会直接削弱 Q8W 维持谷浓，反而可能失去每 2 个月给药一次的可能！",
-        "scientificCritiqueZh": "忽略了 Flip-Flop 缓释针剂的固有权衡定律（T_tail = 2·t1/2,abs）：缩短长尾必然同步缩短给药间隔，因此长尾只能通过临床口服桥接与标签管理控制，而非靠改短 ka 消除。",
+        "scientificCritiqueZh": "若终末相由一级吸收主导，从 4 倍 PA-IC90 降至 1 倍约需两个吸收半衰期。该关系仅适用于这一浓度区间。改变释放速率还会改变早期峰值和稳态谷值，需重新模拟可行的给药间隔。",
         "crossFunctionalImpactZh": "损失数亿美元前期临床投入与 2 年以上宝贵专利独占期。"
       }
     ]
@@ -355,7 +355,7 @@
         "titleZh": "翻转动力学耐药长尾（PK Tail）建模：定标 ±7 天给药窗、漏针口服桥接与停药转轨规则",
         "titleEn": "Flip-Flop PK Resistance Tail Modeling: Defining ±7-Day Window, Oral Bridging & Discontinuation Algorithms",
         "triggerContextZh": "LAI-600（600 mg IM Q8W，储库吸收半衰期 42 天 vs 系统消除半衰期 2 天）进入 NDA 审评，FDA 抗病毒部指出：一旦患者漏针或停药，血药浓度将长达 4–9 个月滞留于耐药选择窗口（166–664 ng/mL，即 1× 至 4× PA-IC90）。审评官要求用定量模拟精确回答：最多允许晚打几天？计划延误 2 个月如何用 30 mg QD 口服片桥接？未计划漏针超过多久必须重新给予双倍负荷注射？",
-        "downstreamCascadeZh": "若 USPI Section 2 的漏针管理算法存在漏洞或缺乏严谨 PopPK 暴露支撑，现实世界中 HIV 患者漏针将迅速诱发耐药突变株（如整合酶/衣壳耐药），不仅摧毁药物临床口碑，还可能招致 FDA 强制要求加设 REMS 风险管控计划。",
+        "downstreamCascadeZh": "漏针后覆盖不足可能增加病毒反弹和耐药风险。应结合两次注射的间隔、桥接用药和病毒学监测设计恢复方案，并测试处方人员能否正确使用。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Clinical Development (MD)",

@@ -4,7 +4,7 @@
   "wave": 10,
   "titleZh": "Friberg 5 室半机理骨髓抑制 PK/PD 模型：拯救 Grade 4 粒缺危机与多周期给药间隔重构",
   "titleEn": "Friberg Semi-Mechanistic Myelosuppression PK/PD: Rescuing Grade 4 Neutropenia via Schedule Optimization",
-  "subtitleZh": "Phase 1b 肿瘤药在 180 mg Q14D 方案下第 2 周期突发 38% Grade 4 中性粒细胞减少与 12% 发热性粒缺——PMx 用 Friberg 5 室反馈模型精准破解“110 小时骨髓成熟延迟”与间歇给药周期密码！",
+  "subtitleZh": "180 mg Q14D 组第 2 周期出现严重中性粒细胞减少。如何区分骨髓恢复、发热风险与抗肿瘤疗效所需的证据？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -72,7 +72,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "24 小时后直面 SRC 复会：如何在保住 180 mg 高峰值抗肿瘤活性的同时，从机理上根治 Cycle 2 累积性 Grade 4 中性粒细胞减少？",
+    "promptZh": "发生多周期重度粒缺后，怎样评估延长间隔或减量的风险和潜在获益？",
     "stakeholders": [
       {
         "group": "Clinical Development (MD)",
@@ -111,12 +111,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：基于 Friberg 5 室 PK/PD 仿真保留 180 mg 活性峰值但将间隔延长至 Q21D（或验证 160 mg Q21D 双臂），让骨髓增殖池经 MTT 完整恢复后再给药",
-        "summaryZh": "以实测 ANC 轨迹拟合 Friberg 5 室模型，评估 Q14D 第二剂与骨髓恢复期重叠的可能性。模拟 180 mg Q21D 下的 ANC 恢复及重度粒缺风险。单剂峰值相近时平均剂量强度仍下降三分之一，须验证抗肿瘤活性，随即以 160 vs 180 mg Q21D 精简随机队列向 SRC 与 FDA 申请解禁。",
+        "label": "方案 B：比较 180 mg Q14D、180 mg Q21D 和减量情景，验证 ANC 恢复与疗效",
+        "summaryZh": "报告各周期最低 ANC、低值持续时间和下一剂前恢复比例，另行评价给药强度与抗肿瘤效应。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完美契合 FDA Project Optimus 2024 终稿关于“给药间隔/排程优化优先于被动支持用药”的核心理念，一次赢得 SRC 解禁与 EOP1 认可。",
-        "scientificCritiqueZh": "精准命中 Friberg 动力学本质：MTT ≈ 112 h 使谷值落在 Day 10–12、恢复反跳落在 Day 15–19；拉长至 Q21D 既避开二次叠加杀伤又保全 180 mg 峰值抗肿瘤暴露。",
-        "crossFunctionalImpactZh": "避免全员强制昂贵 G-CSF，同时兼顾安全部（Grade 4 <11%、FN <2%）、临床部（保住 ~45% ORR）与统计部（定量预测区间清晰）。"
+        "regulatoryRiskZh": "任何恢复给药的决定都需要安全性资料和预先规定的监查流程。",
+        "scientificCritiqueZh": "最低计数相同的两条轨迹可以有不同的低值持续时间，不能只比较最低点。",
+        "crossFunctionalImpactZh": "把延迟给药、支持治疗、就诊负担及疗效验证作为独立事项。"
       },
       {
         "id": "OPT_C",
@@ -258,7 +258,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "比较 Q14D 和 Q21D 的最低中性粒细胞数及低值持续时间。模型未模拟感染、发热或抗肿瘤疗效，不能仅据此证明延长间隔保留获益。",
+    "executiveSummaryZh": "延长间隔可能减少骨髓抑制叠加。相同单次剂量不保证相同峰值或疗效，ANC 模型也不能单独预测发热、感染或支持治疗需求。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 序列 PK–ANC 拟合与模型校验",
@@ -271,12 +271,12 @@
         "deliverable": "Multi-Schedule Safety-RDI Tradeoff Matrix"
       },
       {
-        "stepTitle": "3. SRC 解禁与随机排程桥接",
-        "detailZh": "向 SRC 与 FDA 呈递模型证据，获批重启 160 vs 180 mg Q21D 队列，并在协议中嵌入基于基线 ANC 的精准减量护栏。",
+        "stepTitle": "3. 提交安全审阅和后续验证设计",
+        "detailZh": "报告严重事件与恢复随访，按方案提交独立安全评估。只有在安全条件允许时，再考虑验证候选剂量和间隔。",
         "deliverable": "Protocol Amendment & SRC Restart Memo"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 肿瘤审评（OCE）与定量药理部（OCP）对 Friberg 模型极为熟悉且高度认可（已广泛应用于 Palbociclib、Ribociclib、Docetaxel、ADC 载荷等数十项 NDA/BLA 审评）。在 Project Optimus 框架下，若申办方能用半机理骨髓模型前瞻论证排程优化而非盲目靠 G-CSF 硬扛，审评团队通常会直接采纳模型支撑的减量规则写入 USPI Section 2。",
+    "fdaNegotiationDynamicsZh": "用多周期观测验证恢复分布和延迟给药风险。对照疗效、感染和安全监查资料后再提出方案。",
     "relatedPrecedentIds": [
       "P45-IBRANCE-FRIBERG-NEUTROPENIA",
       "P04-TRASTUZUMAB-DERUXTECAN"
@@ -297,10 +297,10 @@
       },
       {
         "group": "Clinical Operations",
-        "objectiveZh": "说服运营团队支持 Q21D 访视修订而非强制 G-CSF",
-        "whatToSayEn": "Switching to Q21D cuts patient clinic infusions by 33% per year and eliminates universal prophylactic pegfilgrastim procurement and reimbursement friction across global sites.",
-        "whyItWorksZh": "强调 Q21D 反而减少 1/3 访视频次并免除 G-CSF 供应链与报销难题，化阻力为支持。",
-        "pitfallToAvoidZh": "忽视对现有患者平滑过渡至 Q21D 的方案修订窗口操作指引。"
+        "objectiveZh": "比较候选排程的安全性证据",
+        "whatToSayEn": "Compare ANC nadir, time below the threshold and recovery before the next dose. Infection rates and the need for supportive care require additional clinical evidence.",
+        "whyItWorksZh": "区分血细胞计数和临床并发症。",
+        "pitfallToAvoidZh": "不能由模拟 ANC 直接决定是否需要预防治疗。"
       },
       {
         "group": "Biostatistics",

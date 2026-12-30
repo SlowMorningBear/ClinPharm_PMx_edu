@@ -99,14 +99,14 @@
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完全契合 FDA 1997 IVIVC 终稿、1997 SUPAC-MR 终稿与 2020 生物药剂学 PBBM 指南，精准回应 FDA 发补函全部要求，兼具最高豁免成功率与永久放宽商业溶出标准的战略红利。",
         "scientificCritiqueZh": "以机理卷积/反卷积把现有“高区分力介质（f2=43）”变废为宝，定量证实新商业批（T80=11.8h）稳居 Fast–Slow 临床等效安全空间中央（预测 Cmax GMR 92.4%、AUC GMR 97.8%）。",
-        "crossFunctionalImpactZh": "30 天内彻底化解全球供应链断货危机、省去百万美元临床 BE，并为未来十年商业工艺波动赢得宽裕安全空间。"
+        "crossFunctionalImpactZh": "若历史研究可用，模型论证可与备选人体桥接并行准备。供应计划仍需覆盖补充数据和审评延迟。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：基于 Fast/Medium/Slow 三个时间点（4h、8h 溶出百分率）与实测 Cmax 建立多点 Level C（Multiple Level C）线性回归相关性，并改用 90% Bootstrap f2 置信区间论证新批与原批溶出相似",
         "summaryZh": "采用建模更快、无需反卷积或脉冲响应数据的 Multiple Level C 相关性叠加 Bootstrap f2 统计重抽样，在 15 天内快速答复 FDA 申请 Level 3 生物豁免。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "双重审评硬伤：（1）根据 FDA 1997 IVIVC 终稿指南，虽然 Multiple Level C 可辅助设定某些质控限度，但对超过 ±10% 释放辅料调整的 「SUPAC-MR Level 3 重大变更申请生物豁免」，FDA 明确要求「经点对点验证的 Level A IVIVC 或验证 PBBM」，单纯 Multiple Level C 几乎必然遭 ONDP/DB 拒收！（2）当均值 f2 本身仅 43（远低于 50）时，Bootstrap f2 置信区间下限只会更低，绝不可能翻盘至 ≥50！",
+        "regulatoryRiskZh": "多点 Level C 的可用性取决于溶出时点、PK 指标和预测能力。f2 为 43 提示未达到常用相似性判据，不能单凭该值断定人体不等效，也不能以较高相关系数替代预测验证。",
         "scientificCritiqueZh": "手握现成 IR 口服液单位脉冲响应却不用最权威的 Level A 点对点卷积，反而选用降级的 Multiple Level C 与数学上必败的 Bootstrap f2。",
         "crossFunctionalImpactZh": "30 天答复被驳回，直接错过商业补货窗口并被迫启动 8 个月人体 BE。"
       },
@@ -264,7 +264,7 @@
       },
       {
         "stepTitle": "3. 30 天内答复 FDA ONDP/DB 并同步申请临床相关溶出标准（CRDS）",
-        "detailZh": "提交完整 IVIVC/PBBM 模型代码、验证包及多 pH/酒精倾泻体外数据，证明新商业批稳居安全空间内部以获取 SUPAC-MR Level 3 生物豁免，并将安全空间上下边界转化为新版商业化放行质控规范。",
+        "detailZh": "提交建模数据、代码、独立验证误差和多 pH 及乙醇溶出结果。比较拟议批次与已验证范围，再论证本次变更能否免做人体试验，说明哪些偏差会触发补充桥接。",
         "deliverable": "30-Day PAS IR Response & Clinically Relevant Dissolution Spec (CRDS)"
       }
     ],
@@ -285,7 +285,7 @@
       {
         "group": "CMC / Biopharmaceutics",
         "objectiveZh": "坚决制止“改介质刷 f2”的投机做法，联手挖出历史三档速率数据建立硬核安全空间",
-        "whatToSayEn": "Don't touch the QC medium to force f2 > 50 — FDA ONDP will reject a non-discriminating method immediately! Instead, our existing QC medium already discriminates our Phase 1 Fast, Medium, and Slow ER variants cleanly. Let's plug those three batches plus our IR solution into a Level A IVIVC convolution model and prove our new commercial batch sits right inside a validated Dissolution Safe Space!",
+        "whatToSayEn": "Keep a discriminatory dissolution method. Changing the medium merely to raise f2 would obscure the formulation difference. Use independent batches to test whether our model predicts exposure across the proposed release range.",
         "whyItWorksZh": "把原本被嫌弃的“过于敏感的溶出介质（f2=43）”变废为宝，转化为 FDA 最赞赏的“高区分力 IVIVC 基础”。",
         "pitfallToAvoidZh": "务必确认历史留样批与当前批采用完全一致的溶出仪器转速（如 USP II 50 rpm）与沉降篮配置。"
       },
@@ -352,7 +352,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "利用早年 Phase 1 留存的 4 周期交叉金矿档案（IR 口服液 + 快 T80=6h、中 T80=10h、慢 T80=16h 三档缓释片），能否建成经内部与外部验证双达标的 Level A 点对点 IVIVC，定量证明新厂批（T80≈11.5h）与原商业批（T80=10h）预测 Cmax/AUC 差值 <6% 稳落 BE 窗内？",
-          "clinicalBurdenSavedZh": "30 天内以经验证 Level A IVIVC 响应 FDA PAS IR，直接豁免空腹体内 BE 试验，节省 180 万美元并彻底消除 1.8 亿美元商业断货危机。",
+          "clinicalBurdenSavedZh": "若外部验证充分且新批次位于已验证范围，可提交豁免论证。30 天是拟议答复周期，需另准备人体桥接备选方案。",
           "residualRiskZh": "若历史 4 臂档案使用的溶出仪器转速（如 50 rpm）或介质与现行 QC 方法不同，必须将当年保留样本或同等工艺复现批在现行 QC 条件下补齐完整溶出曲线并证明区分力（Discriminatory Power）。"
         },
         "miniDecision": {
@@ -466,13 +466,13 @@
               "id": "OPT_B",
               "label": "本轮 PAS IR 答复中先不主动提及乙醇剂量倾泻与餐后机械剪切，待 FDA 审评员若确有追问再花 2 个月安排补测",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "库存只剩 5 个月经不起第二轮 IR 折腾，被动等待审评官发问几乎必然触发商业断货危机。"
+              "rationaleZh": "在库存有限时，应尽早评估乙醇相关突释风险，以便为补充体外证据或处方调整预留时间。"
             },
             {
               "id": "OPT_C",
               "label": "为追求审评绝对万无一失，主动申请增开一项 N=36 健康志愿者饮用烈酒叠加新厂缓释片的人体临床剂量倾泻试验",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "FDA 规定仅当体外乙醇溶出显示突释风险时才需考虑体内研究；在体外 40% 乙醇溶出高度稳定（f2 >65）时主动做人体饮酒试验既耗时 6 个月又无伦理必要。"
+              "rationaleZh": "体外乙醇试验应比较不同浓度和早期释放曲线。单个 40% 乙醇条件的 f2 不能排除全部风险，是否需要额外研究应兼顾现有证据与受试者安全。"
             }
           ]
         },

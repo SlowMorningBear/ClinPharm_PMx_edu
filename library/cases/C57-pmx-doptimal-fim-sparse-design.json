@@ -2,8 +2,8 @@
   "id": "C57",
   "order": 57,
   "wave": 10,
-  "titleZh": "D-Optimal 最优试验设计（FIM / PopED / PFIM）：用 4 点稀疏采血拯救儿科与 III 期参数可识别性",
-  "titleEn": "D-Optimal Experimental Design (FIM / PopED): Proving Sparse Pediatric & Phase 3 PK Identifiability",
+  "titleZh": "D-最优试验设计（FIM / PopED / PFIM）：稀疏采样与参数估计精度",
+  "titleEn": "D-optimal design and parameter precision with sparse PK sampling",
   "subtitleZh": "儿科 IRB 严格限制每名婴幼儿最多采血 4 次，临床运营随手拍板“2、4、6 小时方便窗口”——PMx 算出 3×3 Fisher 信息矩阵发现 Ka 估计误差飙到 >75%，如何用 D-Optimal 精准布点让 4 针媲美 10 针？",
   "difficulty": "Principal",
   "estimatedMinutes": 30,
@@ -72,7 +72,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对 72 小时方案锁版压力与 $420M 儿科独占期红线，PMx 应如何基于 Fisher 信息矩阵（FIM / PopED）重构采血方案？",
+    "promptZh": "在可行的门诊时间窗内，如何评估稀疏采样对吸收、分布和消除参数的支持？",
     "stakeholders": [
       {
         "group": "Clinical Operations",
@@ -120,12 +120,12 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：用 PopED/FIM 锁定 D-Optimal 4 点交错采血窗（0.5h 吸收、2–3h 峰区、6–8h 消除中段 + 稳态给药前 24h 谷值），评估无需住院时能否达到预设精度",
-        "summaryZh": "以 3×3 Fisher 信息矩阵评估 2/4/6 h 方案的估计精度，并设计无需住院的 4 针 D-Optimal 方案（稳态访视日：给药前 0h 即 24h 消除相、服药后 0.5h 吸收相、2.5h 峰值、6–8h 门诊离院前），或分为两组交错时间窗，满足 IRB ≤4 针上限，按参数分别评估 RSE。",
+        "label": "方案 C：比较峰区集中与交错采样，结合 FIM 和模拟重估选择可行采血窗",
+        "summaryZh": "在稳态给药前和给药后早、中、晚时段取样，检查先验参数、漏采、时间误差和 BLQ 的影响。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "精准命中 FDA 儿科临床药理指南与 ICH E11A 对 PopED/PFIM 最优稀疏设计的明确推荐，为 6 个月儿科独占期筑起铁壁护城河。",
-        "scientificCritiqueZh": "稳态给药前（Pre-dose = 24h post previous dose）零住院拿到最宝贵的消除相信息，0.5h 精准锁住混悬液 Ka，3×3 FIM 实算 CL/V/Ka RSE 全部压在 10% 以下！",
-        "crossFunctionalImpactZh": "无需过夜住院让 ClinOps 与家长完全满意、严格遵守 IRB 4 针上限、且为 Bioanalytical 留出宽裕 LLOQ 校验。"
+        "regulatoryRiskZh": "采样设计需报告可行时间窗及错过关键样本的后果。",
+        "scientificCritiqueZh": "在相同模型与参数尺度下比较信息量，并用模拟重估检查推断是否受先验支配。",
+        "crossFunctionalImpactZh": "临床运营团队可据此评估访视可行性和记录实际给药时间的要求。"
       },
       {
         "id": "OPT_D",
@@ -265,7 +265,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "2/4/6 h 集中在峰区附近，缺少早期吸收和晚期消除信息。比较给药前、0.5、2.5、8 h 与交错设计的 FIM，并模拟采样偏移、个体差异与模型失配。给药前样本代表上一剂的 24 h 谷值，前提是 QD 稳态、给药规律且实际时间可核查。",
+    "executiveSummaryZh": "FIM 描述给定模型、参数和设计下的局部信息。条件数受尺度影响，精度不足与结构不可识别需分别核查。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 成人模型异速/成熟度缩放建先验",
@@ -283,7 +283,7 @@
         "deliverable": "FDA Pediatric Protocol Alignment Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "在儿科计划中说明体重和年龄覆盖、采血量、参数精度目标以及放宽采样窗口的影响。用仿真评估预设的 60%–140% 精度目标，核查对先验和模型结构的敏感性，不能仅凭一次 FIM 结果预判独占期。",
+    "fdaNegotiationDynamicsZh": "报告参数尺度、候选设计、置信区间和实际采样偏差。4 个时间点是否足够需要重估与外部约束支持。",
     "relatedPrecedentIds": [
       "P09-DUPILUMAB-PEDIATRIC",
       "P22-NIRSEVIMAB-BEYFORTUS"

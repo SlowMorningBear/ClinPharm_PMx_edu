@@ -101,7 +101,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Global Regulatory Affairs",
         "quoteEn": "Any IND submission for an immune agonist that starts above MABEL without a rigorous solid-phase or co-culture CRA will trigger an automatic 30-day Clinical Hold. Let's align on a defensible MABEL starting dose, sentinel dosing, and clear escalation triggers before we file.",
-        "subtextZh": "法规 VP 明确表态：在免疫激动剂领域硬顶 FDA 走 NOAEL/60 必遭 Clinical Hold，反而延误 6–12 个月。",
+        "subtextZh": "法规团队担心只将 NOAEL 除以固定系数会忽视免疫激动的种属差异，要求同时比较人源功能信号和预期活性浓度。",
         "validConcernZh": "确保 IND 30 天内一次无暂停放行，避免公开披露 Clinical Hold 打击公司融资估值。",
         "blindSpotZh": "需要定量药理将 MABEL 与后续加速滴定（Accelerated Titration）的衔接逻辑写透进 IND Module 2.4 与 2.7.2。"
       }
@@ -139,7 +139,7 @@
         "label": "方案 D：放弃静脉给药直接改为 5 mg 皮下注射（SC）作为 FIH 起始剂量，借皮下缓慢吸收将首剂峰值 Cmax 压低 4 倍以避开急性细胞因子风暴，同时继续保留食蟹猴 30 mg/kg NOAEL 论证主线",
         "summaryZh": "企图通过改换皮下途径降低 Cmax 绕开 MABEL 重新定标，未解决总激活暴露与局部免疫风暴隐患。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "5 mg SC 吸收达峰后系统浓度仍约 0.5–0.8 μg/mL（超生理 CRA EC20 数倍），且一旦发生持续 3–5 天延迟释放的 CRS 无法像停掉静脉输注那样立即中断给药，FDA 会更强烈拒批！",
+        "regulatoryRiskZh": "本例预计 5 mg 皮下给药峰浓度为 0.5–0.8 μg/mL。需比较与 CRA 测定相符的活性浓度。皮下药物库无法像静脉输注那样随时停输，须评估持续吸收及延迟 CRS。",
         "scientificCritiqueZh": "皮下注射将高浓度激动剂直接递送至富含树突状细胞与 FcγR+ 巨噬细胞的引流淋巴结，反而可能放大局部及延迟全身细胞因子激活，且不可逆中断风险远高于可控 IV 慢速输注。",
         "crossFunctionalImpactZh": "额外引爆 CMC 皮下制剂变更与毒理桥接返工，导致 IND 至少延误半年以上。"
       }
@@ -320,7 +320,7 @@
       },
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "与临床总监共同设计兼顾受试者绝对安全与爬坡速度的混合加速 FIH 方案",
+        "objectiveZh": "与临床团队设计分阶段递增方案，明确哪些观察结果允许加速，哪些信号要求暂停。",
         "whatToSayEn": "Our current exposure assumptions imply roughly 49% occupancy at 0.35 mg. Please hold the proposed accelerated sequence while we check this discrepancy.",
         "whyItWorksZh": "用独立的浓度与 KD 估计区间复算占有率。10% 占有率和 CRA EC10 对应的量相差九倍。",
         "pitfallToAvoidZh": "切忌在未向临床解释清楚 6 小时/24 小时快速细胞因子和全血 RO 采样操作的前提下，贸然把实时门控写进方案导致中心无法落地。"
@@ -351,7 +351,7 @@
         "titleZh": "液相 PBMC 细胞因子释放试验出现假阴性，掩盖 FcγR 交联驱动风暴风险",
         "titleEn": "Aqueous-Phase PBMC CRA False Negative Masking FcgammaR-Driven Cytokine Storm",
         "triggerContextZh": "临床前外包 CRO 仅提交了标准 96 孔板液相 PBMC 细胞因子检测，结果显示直至 100 μg/mL 均无 IL-6/TNF-α 升高。然而将同一批次 AGN-401 置于 FcγRIIB 共培养体系或湿包被微孔板后，10 例供体中有 8 例在 0.25 μg/mL 即触发 >15 倍 IFN-γ 与 IL-6 飙升。",
-        "downstreamCascadeZh": "若盲目采信液相假阴性结果申报高起始剂量，不仅必遭 FDA IND Clinical Hold，一旦侥幸入组更可能在首例健康受试者引发危及生命的 3–4 级 CRS 与永久终止管线。",
+        "downstreamCascadeZh": "液相试验阴性可能源于交联条件不足。若据此提高起点，可能低估首剂细胞因子释放风险，应先比较不同试验体系的敏感性与生理相关性。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Bioanalytical",
@@ -514,7 +514,7 @@
               "id": "OPT_A",
               "label": "结合三元交联机制模型解释高浓度「钩状下折（Hook Effect）」，主动停止无意义的 MTD 追逐，在 3 mg 与 9 mg（及可选 15 mg）启动随机 PD 回填扩展以确立最佳生物有效剂量（OBD）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "激动单抗的二价/FcγR 三元交联在超高游离抗体浓度下必然形成无活性二元复合物导致钟形效应；及时转向 OBD 随机对比完全契合现代 FDA 剂量优化哲学！"
+              "rationaleZh": "高浓度下交联效率下降可形成钟形效应，但受受体密度和 FcγR 环境影响。先排查测定干扰和靶点变化，再比较候选剂量的功能读出与耐受性。"
             },
             {
               "id": "OPT_B",

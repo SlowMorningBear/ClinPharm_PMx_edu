@@ -78,7 +78,7 @@
         "personaTitle": "Executive Director Oncology Biostatistics",
         "quoteEn": "That Day-0 responder KM plot is textbook Immortal Time Bias! If we send HR = 0.38 to FDA OCE, their statistical reviewer will tear our BTD package to shreds in 5 minutes. We could do a simple 6-month Landmark analysis — OR can PMx run a full Joint Model that uses ALL patients without throwing away early deaths?",
         "subtextZh": "统计总监一眼识破永生时间偏倚，同时指出传统 6 个月 Landmark 分析会丢弃前 6 个月死亡病例浪费信息。",
-        "validConcernZh": "既要彻底消除永生时间偏倚，又不能因简单 6 个月 Landmark 剔除前 6 个月 25% 早期死亡患者导致效能大跌。",
+        "validConcernZh": "需避免按未来应答从基线分组产生永生时间偏倚。6 个月里程碑分析仅回答存活至该时点者的问题，本例 25% 的早期死亡者不在该分析人群内。",
         "blindSpotZh": "非线性纵横联合模型（Joint Modeling）将每个时刻真实无噪声 M-蛋白轨迹 M_i(t) 与实时生存风险 h_i(t) 联立求解，保留 100% 患者（包括前 6 个月死亡者）且彻底杜绝永生时间与测量误差偏倚！"
       },
       {
@@ -421,7 +421,7 @@
           ]
         },
         "quantitativeDesignSpecZh": "在 NONMEM `$ERROR` DVID=1 分支对 `BLQ=1` 启用 `F_FLAG=1` 与 `Y=PHI((LLOQ-IPRED)/W)`，VPC 同步核对实测 vs 模拟 BLQ（CR）占比随时间演变曲线。",
-        "crossFunctionalAlignmentZh": "PMx 与转化医学协同验证 SPEP M-蛋白 M3 模拟深缓解率与 FDA 认可的骨髓 MRD 阴性率（ODAC 2024 替代终点）高度一致。",
+        "crossFunctionalAlignmentZh": "PMx 与转化医学团队应在同一患者和可比时间窗内核对血清 M 蛋白深缓解与骨髓 MRD 阴性结果，报告缺测和不一致比例。二者测量对象不同，不能互作替代终点。",
         "referenceAnchor": "Beal M3 Left-Censoring Inside SAEM Joint Models (Derived)"
       },
       {
@@ -452,7 +452,7 @@
               "id": "OPT_A",
               "label": "把所有接受后线挽救治疗的患者在换药当天强制右删失（Censoring at Subsequent Therapy），只算理想无挽救 OS",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "换药恰恰发生在进展/恶化节点，属于严重信息性删失，违反 ICH E9(R1) Treatment Policy Estimand 且不被 FDA 接受。"
+              "rationaleZh": "换药常与进展相关。换药时简单删失可能引入信息性删失，也无法直接回答治疗策略估计目标下包含换药后结局的问题。"
             },
             {
               "id": "OPT_B",
@@ -500,7 +500,7 @@
               "id": "OPT_A",
               "label": "只报全人群均值 Q2W 谷浓达标，回避对高基线 M-蛋白第 90 百分位亚群做分层展示",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "掩盖高危亚群数据必遭 FDA OCP 自行切分子集复核并签发更严厉的标签限定。"
+              "rationaleZh": "应单列高危亚群的事件数、风险估计和不确定性，并标明分析是否预设。总体平均获益可能掩盖亚群差异。"
             },
             {
               "id": "OPT_B",
@@ -524,7 +524,7 @@
     "middStrategyMatrix": [
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "如何彻底消除肿瘤应答者 KM 曲线中的永生时间偏倚并精准预测假设情景 OS HR？",
+        "decisionQuestionZh": "如何避免利用未来应答定义基线组别？给定纵向指标与风险的关联假设，OS 预测如何随模型设定变化？",
         "clinicalBurdenReducedZh": "避免按虚夸 HR 欠把握度立项酿成 $220M III 期失败，保留 100% 早期事件信息。",
         "dataInputsAndAssumptionsZh": "SAEM 非线性纵横联合模型（M-蛋白 ODE + 实时值/斜率耦合 OS 风险 + Beal M3 深缓解截尾）。",
         "ichM15CredibilityRiskZh": "低–中：须通过纵向分位数 VPC + KM 生存 VPC 双重校验。",

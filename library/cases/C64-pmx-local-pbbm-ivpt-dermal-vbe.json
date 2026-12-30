@@ -80,7 +80,7 @@
         "quoteEn": "Re-matching the carbomer viscosity from 1.55× back to ~1.05× takes only 6 weeks of lab formulation tweaking! Tell us quantitatively via Dermal PBPK: does 1.55× viscosity actually kill our local dermis AUC VBE, or can we pass as-is?",
         "subtextZh": "CMC 愿意花 6 周微调配方，只要 PBPK 能定量证明 1.55× 黏度确实会导致真皮层暴露不达标。",
         "validConcernZh": "需要明确可执行的 Q3 黏度与热力学活度安全空间（Safe Space）范围指导工艺微调。",
-        "blindSpotZh": "黏度 1.55×（扩散系数下降 ~15%）叠加溶解度 0.92×（驱动力下降 ~7%），使 J_max 与真皮层 AUC 点估计直接跌落至 ~0.80–0.83 悬崖边缘——在 38% 供体变异下 90% CI 下限必然跌破 0.72 惨败！"
+        "blindSpotZh": "本例黏度比 1.55、溶解度比 0.92，按课堂公式算得峰值通量比约 0.810、真皮 AUC 比约 0.831。点估计接近边界，还需计入供体变异。"
       },
       {
         "group": "Biostatistics",
@@ -106,7 +106,7 @@
         "summaryZh": "不改 CMC 配方直接报批，试图通过模型调参抹平 1.55× 黏度差异。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "人为篡改皮肤参数掩盖 Q3 配方差异严重违背 FDA 2022 IVPT 指南与 Tsakalozou (2022) PBPK 审评准则，直接吃 CRL！",
-        "scientificCritiqueZh": "1.55× 黏度叠加 0.92× 活度将真皮层 AUC 点估计拉低至 ~0.82 边缘，且 N=12 高变异供体 90% CI 必然跌穿 0.80 下限。",
+        "scientificCritiqueZh": "设 12 名配对供体、CV 38%、配对相关系数 0.45，按本例对数正态近似，真皮 AUC 比约为 0.831，90% 区间约为 0.692–0.998，低于下限。实际区间取决于供体数据及配对设计。",
         "crossFunctionalImpactZh": "白白浪费 IVPT 经费与 1 年审评周期后被迫推倒重来。"
       },
       {
@@ -123,7 +123,7 @@
         "label": "方案 C：改用超灵敏 LC-MS/MS 测定 <0.5 ng/mL 的全身血浆 PK 做常规 N=24 健康人交叉 BE 试验，以血浆等效直接宣称真皮层靶组织等效",
         "summaryZh": "放弃局部建模与 IVPT，仅靠压低生物分析 LLOQ 测痕量全身血药浓度申领生物等效。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "对于主要在皮肤/滑膜局部起效的外用凝胶，全身血药浓度滞后且受系统清除支配，FDA 明确指出单一血浆 PK 不足以直接证明局部靶组织生物等效（必须叠加局部 Q3/IVPT/PBPK 证据）！",
+        "regulatoryRiskZh": "全身 PK 受吸收和系统清除共同影响。若未证明其能反映局部可用性，应按具体产品和适用指南评估微观结构、体外透皮或其他局部证据。",
         "scientificCritiqueZh": "系统血浆暴露不能区分真皮层药物蓄积动力学差异与毛囊旁路吸收，存在显著靶组织误判风险。",
         "crossFunctionalImpactZh": "遭 FDA 审评退回要求补齐 Q3/IVPT 与局部组织暴露桥接。"
       },
@@ -477,7 +477,7 @@
         "stage": "Post-Marketing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：当产品获批上市后发生多次工艺变更（如辅料卡波姆换供应商或包装管变更引发 Q3 黏度在 0.85×–1.20× 间微调），如果此前已建立经 FDA 认可的局部皮肤 PBPK Safe Space，即可在全生命周期（LCM）中持续免除重复 IVPT 与临床桥接。",
+        "provenanceBasisZh": "变更情景：更换卡波姆供应商或包装后，黏度比仍在 0.85–1.20。先核对新工艺的微观结构、释放和透皮特征是否在模型验证范围内，再论证能否减少重复试验。仅凭黏度无法覆盖所有变更风险。",
         "titleZh": "上市后生命周期管理（LCM）：用 FDA 认证的 Q3 皮肤 PBPK Safe Space 解锁未来辅料/场地变更豁免",
         "titleEn": "Post-Approval LCM: Leveraging an FDA-Verified Dermal PBPK Q3 Safe Space for Future SUPAC-SS Changes",
         "triggerContextZh": "产品获批 2 年后，全球供应链需要新增第二家卡波姆增稠剂供应商（SUPAC-SS Level 2/3 变更），流变黏度波动范围为 0.90×–1.18×——工厂运营担心每次换供应商都要重新花 9 个月重做离体人皮 IVPT！",
@@ -512,7 +512,7 @@
               "id": "OPT_C",
               "label": "只要一换辅料供应商，无论流变指标是否落入安全空间，一律默认重做 800 例临床终点 BE",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "完全浪费了已获 FDA 认可的局部 PBBM Safe Space，严重拖垮全球商业供货弹性。"
+              "rationaleZh": "未利用已验证范围内的模型预测为变更分层。对于超出验证范围的变更，仍需补充实验或临床桥接。"
             }
           ]
         },
