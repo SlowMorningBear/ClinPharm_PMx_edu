@@ -161,3 +161,21 @@ export function getTrackForCase(caseId: string): CurriculumTrack {
     CURRICULUM_TRACKS.find((t) => t.caseIds.includes(caseId)) ?? CURRICULUM_TRACKS[0]
   );
 }
+
+// The lesson numbers follow publication order. Learners follow the track order.
+const syllabus = CURRICULUM_TRACKS.flatMap(track => track.caseIds);
+
+export function nextLessonId(completed: string[], after?: string): string | undefined {
+  const start = after ? syllabus.indexOf(after) + 1 : 0;
+  return [...syllabus.slice(start), ...syllabus.slice(0, start)]
+    .find(id => id !== after && !completed.includes(id));
+}
+
+export function learningTarget(completed: string[], recent?: { caseId: string; act?: number; question?: string }) {
+  if (recent && !completed.includes(recent.caseId)) {
+    return { caseId: recent.caseId, act: recent.act ?? 1, question: recent.question, label: '继续学习' };
+  }
+  const next = nextLessonId(completed, recent?.caseId);
+  if (!next) return { caseId: recent?.caseId ?? syllabus[0], act: 1, label: '复习案例' };
+  return { caseId: next, act: 1, label: completed.length ? '学习下一课' : '开始第一课' };
+}

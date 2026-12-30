@@ -1,7 +1,6 @@
 import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AlertCircle,
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
@@ -12,18 +11,13 @@ import {
   Code2,
   ExternalLink,
   FileText,
-  FlaskConical,
   Link2,
-  Mail,
-  MessageSquare,
-  Scale,
   ShieldCheck,
-  Users,
 } from 'lucide-react';
 import type { CaseModule, Guidance, Precedent } from '@library/schema/schemas';
 import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLoader';
-import { CURRICULUM_TRACKS, getTrackForCase } from '@web/data/curriculumTracks';
+import { CURRICULUM_TRACKS, nextLessonId } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { MathFormula } from '@web/components/MathFormula';
@@ -49,7 +43,7 @@ interface CaseStudioViewProps {
   completedCaseIds: string[];
   savedCaseDecision?: CaseDecisionRecord;
   onSelectCase: (id: string) => void;
-  onActChange?: (act: number, question?: string) => void;
+  onActChange: (act: number, question?: string) => void;
   onToggleComplete: (id: string) => void;
   onRecordMainDecision?: (caseId: string, optionId: string, verdict: DecisionVerdict) => void;
   onRecordMiniDecision?: (
@@ -63,13 +57,21 @@ interface CaseStudioViewProps {
 
 const AssignmentStudio = React.lazy(() => import('@web/components/AssignmentStudio'));
 
+const lessonTitles = new Map(CASE_SUMMARIES.map(c => [c.id, c.titleZh]));
+
 const ACTS = [
-  { num: 1, label: 'Act 1 · 触发 & 问题链', icon: Mail },
-  { num: 2, label: 'Act 2 · 多议题决策', icon: Users },
-  { num: 3, label: 'Act 3 · 模拟 & MIDD', icon: FlaskConical },
-  { num: 4, label: 'Act 4 · FDA 攻防', icon: Scale },
-  { num: 5, label: 'Act 5 · 蓝图 & 模板', icon: MessageSquare },
-] as const;
+  { label: '读案例', guide: '先读项目来信或会议材料，找出团队必须解决的问题。' },
+  { label: '做判断', guide: '先独立选择方案，锁定后再对照反馈，复盘每个议题。' },
+  { label: '跑模拟', guide: '按练习步骤调整参数，再把模拟结果填回练习。' },
+  { label: '查证据', guide: '对照申办方与审评方的观点，核查引文和适用范围。' },
+  { label: '做应用', guide: '用本案证据写出建议，再与沟通话术和工作模板对照。' },
+];
+
+function focusLessonSection(id: string) {
+  const section = document.getElementById(id);
+  section?.focus({ preventScroll: true });
+  section?.scrollIntoView({ block: 'start' });
+}
 
 export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   caseId,
@@ -88,7 +90,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const [guidancesList, setGuidancesList] = useState<Guidance[]>([]);
   const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
 
-  const [act, setAct] = useState<number>(initialAct);
+  const act = initialAct;
+  const previousAct = React.useRef(act);
   const [simulatorVersion, setSimulatorVersion] = useState(0);
   const [caseFailed, setCaseFailed] = useState(false);
   const [caseRetries, setCaseRetries] = useState(0);
@@ -127,7 +130,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   );
   const [showBlindSpotsEarly, setShowBlindSpotsEarly] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [activeIssueId, setActiveIssueId] = useState<string>('');
   const [issueSelections, setIssueSelections] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       Object.entries(savedCaseDecision?.mini ?? {}).map(([k, v]) => [k, v.optionId])
@@ -139,15 +141,19 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     )
   );
 
-  // Sync act / saved state when caseId or initialAct changes via URL or navigation
+  // Keep the next step in view even when it was opened from the bottom of a long lesson.
   useEffect(() => {
-    setAct(initialAct);
-  }, [initialAct, caseId]);
+    if (!item || act === previousAct.current) return;
+    previousAct.current = act;
+    if (!initialQuestion) {
+      document.querySelector<HTMLButtonElement>('#lesson-steps [aria-current="step"]')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    }
+  }, [act, item, initialQuestion]);
 
   useEffect(() => {
     setSelectedStakeholderIdx(0);
     setShowBlindSpotsEarly(false);
-    setActiveIssueId('');
     setSelectedOptionId(savedCaseDecision?.main?.optionId ?? null);
     setDecisionLocked(Boolean(savedCaseDecision?.main));
     setIssueSelections(
@@ -164,28 +170,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
   useEffect(() => {
     if (!initialQuestion || act !== 2 || item?.id !== caseId) return;
-    if (initialQuestion !== 'main') setActiveIssueId(initialQuestion);
-    const frame = requestAnimationFrame(() => {
-      const section = document.getElementById('decision-' + initialQuestion);
-      section?.focus({ preventScroll: true });
-      section?.scrollIntoView({ block: 'start' });
-    });
-    return () => cancelAnimationFrame(frame);
+    // The URL selects the panel during render, so its focus target already exists.
+    focusLessonSection('decision-' + initialQuestion);
   }, [initialQuestion, act, caseId, item]);
-
-  const handleSetAct = (nextAct: number) => {
-    setAct(nextAct);
-    onActChange?.(nextAct);
-  };
-
-  // Reset interactive state when switching cases
-  const switchCase = (newId: string) => {
-    onSelectCase(newId);
-    setAct(1);
-    setSelectedStakeholderIdx(0);
-    setShowBlindSpotsEarly(false);
-    setActiveIssueId('');
-  };
 
   const relatedPrecedents = useMemo(
     () =>
@@ -214,11 +201,6 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   }
 
   const dossier = item.programDossier;
-  const effectiveIssueId =
-    activeIssueId && dossier?.lifecycleIssues.some((i) => i.issueId === activeIssueId)
-      ? activeIssueId
-      : dossier?.lifecycleIssues[0]?.issueId ?? '';
-
   const totalDecisionPoints = 1 + (dossier?.lifecycleIssues.length ?? 0);
   const completedDecisionPoints =
     (decisionLocked ? 1 : 0) +
@@ -233,159 +215,86 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     setTimeout(() => setCopiedId(null), 1800);
   };
 
+  const nextId = nextLessonId(completedCaseIds, item.id);
+  const steps = hasAssignment(item.id)
+    ? [...ACTS.slice(0, 4), { label: '写作业', guide: '独立作答并锁定，下载作品后再对照参考答案。' }]
+    : ACTS;
+
   return (
-    <div className="space-y-6">
-      {/* Top Case Selector Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          onClick={onBackToMap}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          返回分类案例库
+    <div className="space-y-4 [overflow-wrap:anywhere]">
+      <div className="flex items-center justify-between gap-2">
+        <button onClick={onBackToMap} aria-label="返回分类案例库"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1 px-1 text-sm font-medium text-[#0b57d0] hover:underline">
+          <ArrowLeft className="h-4 w-4" /> 案例库
         </button>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={item.id}
-            onChange={(e) => switchCase(e.target.value)}
-            aria-label="快速切换案例"
-            className="max-w-xs sm:max-w-md rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm outline-none focus:border-pharma-500"
-          >
-            {CURRICULUM_TRACKS.map((track) => {
-              const trackCases = CASE_SUMMARIES.filter((c) => track.caseIds.includes(c.id));
-              if (trackCases.length === 0) return null;
-              return (
-                <optgroup key={track.id} label={track.shortTitleZh}>
-                  {trackCases.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {completedCaseIds.includes(c.id) ? '✓ ' : ''}
-                      {c.id} · {c.titleZh.slice(0, 34)}
-                    </option>
-                  ))}
-                </optgroup>
-              );
-            })}
-          </select>
-
-          <div className="hidden lg:flex items-center gap-1">
-            {CASE_SUMMARIES.filter((c) => getTrackForCase(item.id).caseIds.includes(c.id)).map((c) => (
-              <button
-                key={c.id}
-                onClick={() => switchCase(c.id)}
-                className={`rounded-md px-2 py-1 font-mono text-[11px] font-bold transition ${
-                  c.id === item.id
-                    ? 'bg-pharma-700 text-white shadow-sm'
-                    : completedCaseIds.includes(c.id)
-                    ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
-                    : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
-                }`}
-                title={c.titleZh}
-              >
-                {c.id}
-              </button>
-            ))}
-          </div>
-        </div>
+        <select value={item.id} onChange={e => onSelectCase(e.target.value)} aria-label="快速切换案例"
+          className="min-h-10 min-w-0 max-w-md truncate rounded-lg border border-slate-200 bg-white px-2 text-sm">
+          {CURRICULUM_TRACKS.map(track => (
+            <optgroup key={track.id} label={track.shortTitleZh}>
+              {track.caseIds.map(id => (
+                <option key={id} value={id}>{completedCaseIds.includes(id) ? '✓ ' : ''}{id} · {lessonTitles.get(id)}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
       </div>
 
-      {/* Case Header Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg bg-pharma-700 px-2.5 py-1 font-mono text-xs font-bold text-white">
-              {item.id}
-            </span>
-            <ModalityPill modality={item.modality} />
-            <ProvenanceBadge tag={item.scenarioProvenance} />
-            <VerificationBadge status={item.verificationStatus} date={item.lastVerified} />
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                handleCopy(
-                  'share-case',
-                  buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act, question: initialQuestion })
-                )
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
-            >
-              {copiedId === 'share-case' ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
-                  已复制直达链接
-                </>
-              ) : (
-                <>
-                  <Link2 className="h-3.5 w-3.5" />
-                  复制直达链接
-                </>
-              )}
+      <section className="rounded-2xl border border-slate-200 bg-white px-3 pb-3 pt-2 sm:px-5 sm:pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#5f6368]">
+            <strong className="font-mono text-sm text-[#0b57d0]">{item.id}</strong>
+            {item.scenarioProvenance === 'ILLUSTRATIVE_COMPOSITE_SCENARIO' ? '虚构教学情景' : '教学案例'}
+          </span>
+          <div className="flex items-center gap-1 text-xs">
+            <button type="button" title="复制直达链接" aria-label="复制直达链接"
+              onClick={() => handleCopy('share-case', buildAbsoluteShareUrl({
+                tab: 'studio', caseId: item.id, act, question: initialQuestion,
+              }))}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-50">
+              {copiedId === 'share-case' ? <Check className="h-4 w-4 text-emerald-600" /> : <Link2 className="h-4 w-4" />}
             </button>
-            <button
-              onClick={() => onToggleComplete(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                isCompleted
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                  : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              {isCompleted ? '已掌握本案例' : '标记为已掌握'}
+            <button onClick={() => onToggleComplete(item.id)} aria-pressed={isCompleted}
+              className="inline-flex min-h-10 items-center gap-1 rounded-lg px-1 font-semibold text-[#0b57d0] hover:bg-slate-50">
+              <CheckCircle2 className="h-4 w-4" />{isCompleted ? '已完成' : '标记完成'}
             </button>
           </div>
         </div>
-
-        <h1 className="mt-3 text-xl font-bold text-slate-900 sm:text-2xl">{item.titleZh}</h1>
-        <p className="mt-0.5 font-mono text-xs text-slate-500">{item.titleEn}</p>
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.subtitleZh}</p>
-
-        {/* Disclaimer strip separating illustrative scenario vs verified precedents */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 ring-1 ring-slate-200/80">
-          <div className="flex items-start gap-2">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-pharma-600" />
-            <span>{item.scenarioDisclaimerZh}</span>
-          </div>
-          {dossier && (
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-              <span className="rounded-md bg-pharma-100 px-2 py-0.5 text-pharma-800">
-                全周期档案：1 核心 + {dossier.lifecycleIssues.length} 级联议题
-              </span>
-              <span className="rounded-md bg-white px-2 py-0.5 text-slate-700 ring-1 ring-slate-200">
-                决策进度：{completedDecisionPoints} / {totalDecisionPoints}
-              </span>
+        <h1 className="text-base font-bold leading-snug text-slate-900 sm:text-xl">{item.titleZh}</h1>
+        <details id="case-context" className="my-1 text-xs leading-relaxed text-slate-600">
+          <summary className="cursor-pointer py-2">
+            案例背景与来源说明 <span className="ml-2">已答 {completedDecisionPoints} / {totalDecisionPoints} 题</span>
+          </summary>
+          <div className="mb-3 space-y-2 rounded-xl bg-slate-50 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <ModalityPill modality={item.modality} />
+              <ProvenanceBadge tag={item.scenarioProvenance} />
+              <VerificationBadge status={item.verificationStatus} date={item.lastVerified} />
             </div>
+            <p>{item.titleEn}</p>
+            <p className="text-sm">{item.subtitleZh}</p>
+            <p>{item.scenarioDisclaimerZh}</p>
+          </div>
+        </details>
+        <nav id="lesson-steps" aria-label="案例学习步骤" className="grid grid-cols-5 gap-1 sm:gap-2">
+          {steps.map(({ label }, index) => (
+            <button key={index} aria-current={act === index + 1 ? 'step' : undefined}
+              onClick={() => onActChange(index + 1)}
+              className={`flex min-h-11 flex-col items-center justify-center rounded-lg py-1 text-xs font-semibold sm:flex-row sm:gap-2 sm:text-sm ${
+                act === index + 1 ? 'bg-[#0b57d0] text-white' : 'bg-[#f0f4f9] text-[#444746] hover:bg-[#e8f0fe]'
+              }`}>
+              <span className="font-mono">{index + 1}</span>{label}
+            </button>
+          ))}
+        </nav>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 text-sm leading-relaxed">
+          <p id="step-guide" aria-live="polite">{steps[act - 1].guide}</p>
+          {act === 3 && (
+            <button className="min-h-9 font-semibold text-[#0b57d0] hover:underline" onClick={() => focusLessonSection('lesson-exercises')}>
+              查看 {item.act3Quantitative.guidedExperimentsZh.length} 组练习 ↓
+            </button>
           )}
         </div>
-
-        {/* 5-Act Stepper */}
-        <div
-          role="tablist"
-          aria-label="Case 5-Act Navigation"
-          className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-5"
-        >
-          {ACTS.map(({ num, label, icon: Icon }) => {
-            const active = act === num;
-            return (
-              <button
-                key={num}
-                role="tab"
-                aria-selected={active}
-                onClick={() => handleSetAct(num)}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
-                  active
-                    ? 'border-pharma-600 bg-pharma-600 text-white shadow-sm'
-                    : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-white'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      </section>
 
       {/* ACT 1: THE TRIGGER + FULL-LIFECYCLE CASCADE MAP */}
       {act === 1 && (
@@ -421,7 +330,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   <span className="font-semibold text-slate-500">Subject: </span>
                   <span className="font-bold text-slate-900">{item.act1Trigger.subject}</span>
                 </div>
-                <div className="font-mono text-[11px] text-slate-400">
+                <div className="font-mono text-[11px] text-slate-500">
                   {item.act1Trigger.timestamp}
                 </div>
               </div>
@@ -475,11 +384,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {dossier && (
             <ProgramCascadeMap
               dossier={dossier}
-              onJumpToIssueDecision={(issId) => {
-                setActiveIssueId(issId);
-                onActChange?.(2, issId);
-                setAct(2);
-              }}
+              onJumpToIssueDecision={issId => onActChange(2, issId)}
             />
           )}
         </div>
@@ -689,8 +594,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {dossier && (
             <MultiIssueDecisionWorkbench
               dossier={dossier}
-              activeIssueId={effectiveIssueId}
-              onSelectIssue={(issId) => { setActiveIssueId(issId); onActChange?.(2, issId); }}
+              activeIssueId={initialQuestion ?? ''}
+              onSelectIssue={issId => onActChange(2, issId)}
               selections={issueSelections}
               locked={issueLocked}
               onChooseOption={(issId, optId) =>
@@ -742,11 +647,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Guided Experiments */}
           <div className="grid gap-4 md:grid-cols-2">
+            <div className="col-span-full flex items-center justify-between">
+              <h2 id="lesson-exercises" tabIndex={-1} className="scroll-mt-24 text-base font-bold">引导练习</h2>
+              <button onClick={() => focusLessonSection('lesson-simulator')} className="min-h-10 text-sm font-semibold text-[#0b57d0] hover:underline">
+                回到模拟器 ↑
+              </button>
+            </div>
             {item.act3Quantitative.guidedExperimentsZh.map(exp => (
               <GuidedExercise key={exp.task.id} title={exp.title} task={exp.task} takeaway={exp.takeawayZh}
                 onReset={() => {
                   setSimulatorVersion(version => version + 1);
-                  document.getElementById('lesson-simulator')?.focus();
+                  focusLessonSection('lesson-simulator');
                 }}
               />
             ))}
@@ -963,7 +874,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 onClick={() =>
                   handleCopy('tpl', item.act5Playbook.workplaceTemplate.contentEn)
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
               >
                 {copiedId === 'tpl' ? (
                   <>
@@ -993,7 +904,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       <div className="flex items-center justify-between border-t border-slate-200 pt-4">
         <button
           disabled={act <= 1}
-          onClick={() => handleSetAct(Math.max(1, act - 1))}
+          onClick={() => onActChange(act - 1)}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -1002,27 +913,23 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
         {act < 5 ? (
           <button
-            onClick={() => handleSetAct(Math.min(5, act + 1))}
+            onClick={() => onActChange(act + 1)}
             className="inline-flex items-center gap-1.5 rounded-lg bg-pharma-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-pharma-600"
           >
-            进入 Act {act + 1}
+            下一步 · {steps[act].label}
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         ) : (
           <button
             onClick={() => {
               if (!isCompleted) onToggleComplete(item.id);
-              const nextIdx = CASE_SUMMARIES.findIndex((c) => c.id === item.id) + 1;
-              if (nextIdx < CASE_SUMMARIES.length) {
-                switchCase(CASE_SUMMARIES[nextIdx].id);
-              } else {
-                onBackToMap();
-              }
+              if (nextId) onSelectCase(nextId);
+              else onBackToMap();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-500"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800"
           >
             <CheckCircle2 className="h-4 w-4" />
-            完成本案例并继续下一课
+            {nextId ? `完成并学习 ${nextId}` : '完成并返回案例库'}
           </button>
         )}
       </div>

@@ -4,12 +4,11 @@ import { PageBoundary, ResourceRecovery } from './ResourceRecovery';
 import {
   AlertTriangle,
   ArrowRight,
-  Award,
   Download,
   Target,
   Upload,
 } from 'lucide-react';
-import { CASE_SUMMARIES } from '@web/data/libraryMeta';
+import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import type { TrackId } from '@web/data/curriculumTracks';
 import {
   computeCompetencyRadar,
@@ -119,19 +118,13 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   return (
     <section
       aria-label="个人能力雷达与错题复盘"
-      className="rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1"
+      className="border-t border-[#dadce0] p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8eaed] pb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1967d2]">
-            <Award className="h-4 w-4" />
-            Personal Competency Profile & Adaptive Remediation
-          </div>
-          <h2 className="mt-0.5 font-display text-lg font-semibold text-[#1f1f1f]">
-            临床药理 / PMx 六维能力雷达与盲审错题本
-          </h2>
+          <h2 className="text-base font-semibold">我的练习档案</h2>
           <p className="mt-0.5 text-xs text-[#5f6368]">
-            记录 {totalDecisionPool} 道决策题、工坊进度（{(profile.completedClinicIds ?? []).length}/12）与模拟盘战绩。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。
+            记录 {totalDecisionPool} 道决策题、工坊进度（{(profile.completedClinicIds ?? []).length}/{LIBRARY_COUNTS.clinic}）与模拟盘战绩。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。
           </p>
         </div>
 

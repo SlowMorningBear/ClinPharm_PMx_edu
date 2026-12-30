@@ -65,6 +65,7 @@ html[data-theme='dark'] .bg-white\/90 {
 html[data-theme='dark'] .bg-slate-50,
 html[data-theme='dark'] .bg-slate-50\/70,
 html[data-theme='dark'] .bg-slate-50\/60,
+html[data-theme='dark'] .bg-slate-50\/50,
 html[data-theme='dark'] .bg-\[\#f8f9fa\],
 html[data-theme='dark'] .bg-\[\#f0f4f9\],
 html[data-theme='dark'] .bg-gSurface-canvas,
@@ -102,12 +103,16 @@ html[data-theme='dark'] .text-\[\#5f6368\],
 html[data-theme='dark'] .text-gSurface-subtle {
   color: #9aa0a6 !important;
 }
+html[data-theme='dark'] :is(.text-pharma-600, .text-pharma-900, .text-pharma-950,
+  .text-blue-600, .text-blue-700, .text-blue-800, .text-\[\#041e49\]),
 html[data-theme='dark'] .text-pharma-700,
 html[data-theme='dark'] .text-pharma-800,
 html[data-theme='dark'] .text-\[\#0b57d0\],
 html[data-theme='dark'] .text-\[\#1a73e8\] {
   color: #8ab4f8 !important;
 }
+html[data-theme='dark'] :is(.bg-pharma-100, .bg-pharma-50\/40, .bg-pharma-50\/50, .bg-pharma-50\/60,
+  .bg-pharma-50\/75, .bg-pharma-50\/80, .bg-\[\#e8f0fe\]\/40, .bg-\[\#e8f0fe\]\/50, .bg-\[\#e8f0fe\]\/60),
 html[data-theme='dark'] .bg-pharma-50,
 html[data-theme='dark'] .bg-pharma-50\/70,
 html[data-theme='dark'] .bg-\[\#e8f0fe\],
@@ -115,33 +120,39 @@ html[data-theme='dark'] .bg-\[\#d3e3fd\] {
   background-color: rgba(138, 180, 248, 0.16) !important;
   color: #d3e3fd !important;
 }
+html[data-theme='dark'] :is(.bg-emerald-100, .bg-emerald-50\/30, .bg-emerald-50\/50, .bg-emerald-50\/60,
+  .bg-\[\#e6f4ea\]\/60, .bg-\[\#e6f4ea\]\/70),
 html[data-theme='dark'] .bg-emerald-50,
 html[data-theme='dark'] .bg-emerald-50\/70,
 html[data-theme='dark'] .bg-\[\#e6f4ea\] {
   background-color: rgba(129, 201, 149, 0.14) !important;
 }
+html[data-theme='dark'] :is(.text-emerald-600, .text-emerald-700, .text-emerald-900, .text-emerald-950, .text-emerald-950\/85, .text-emerald-950\/90),
 html[data-theme='dark'] .text-emerald-800,
-html[data-theme='dark'] .text-emerald-700,
 html[data-theme='dark'] .text-\[\#137333\] {
   color: #81c995 !important;
 }
+html[data-theme='dark'] :is(.bg-amber-100, .bg-amber-50\/50, .bg-amber-50\/60, .bg-amber-50\/80,
+  .bg-\[\#fef7e0\]\/60, .bg-\[\#fef7e0\]\/70),
 html[data-theme='dark'] .bg-amber-50,
 html[data-theme='dark'] .bg-amber-50\/70,
 html[data-theme='dark'] .bg-\[\#fef7e0\] {
   background-color: rgba(253, 214, 99, 0.14) !important;
 }
+html[data-theme='dark'] :is(.text-amber-600, .text-amber-700, .text-amber-900, .text-amber-950, .text-amber-950\/85, .text-amber-950\/90),
 html[data-theme='dark'] .text-amber-800,
-html[data-theme='dark'] .text-amber-900,
 html[data-theme='dark'] .text-\[\#b06000\] {
   color: #fdd663 !important;
 }
+html[data-theme='dark'] :is(.bg-rose-100, .bg-rose-50\/40, .bg-rose-50\/50, .bg-rose-50\/60,
+  .bg-\[\#fce8e6\]\/60, .bg-\[\#fce8e6\]\/70),
 html[data-theme='dark'] .bg-rose-50,
 html[data-theme='dark'] .bg-rose-50\/70,
 html[data-theme='dark'] .bg-\[\#fce8e6\] {
   background-color: rgba(242, 139, 130, 0.14) !important;
 }
+html[data-theme='dark'] :is(.text-rose-600, .text-rose-700, .text-rose-900, .text-rose-950, .text-rose-950\/85, .text-rose-950\/90),
 html[data-theme='dark'] .text-rose-800,
-html[data-theme='dark'] .text-rose-700,
 html[data-theme='dark'] .text-\[\#c5221f\] {
   color: #f28b82 !important;
 }
@@ -152,13 +163,44 @@ html[data-theme='dark'] .text-\[\#7627bb\] {
   color: #c58af9 !important;
 }
 html[data-theme='dark'] .text-\[\#1967d2\] {
-  color: #8ab4f8 !important;
+  color: #a8c7fa !important;
 }
 html[data-theme='dark'] .bg-\[\#e4f7fb\] {
   background-color: rgba(120, 217, 236, 0.14) !important;
 }
 html[data-theme='dark'] .bg-\[\#f3e8fd\] {
   background-color: rgba(197, 138, 249, 0.14) !important;
+}
+
+/* Keep keyboard targets visible below the desktop navigation. */
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 4.5rem; }
+}
+:where(button, a, summary, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+html[data-theme='dark'] :is(.bg-indigo-50, .bg-indigo-50\/40, .bg-indigo-50\/50, .bg-indigo-50\/60) {
+  background-color: #292940;
+}
+html[data-theme='dark'] :is(.text-indigo-600, .text-indigo-700, .text-indigo-800, .text-indigo-800\/80,
+  .text-indigo-900, .text-indigo-950, .text-indigo-950\/85) {
+  color: #c7d2fe;
+}
+html[data-theme='dark'] .text-red-800 {
+  color: #fda4af;
+}
+html[data-theme='dark'] .recharts-cartesian-axis-tick-value {
+  fill: var(--md-on-surface-variant);
+}
+.recharts-legend-item-text {
+  color: var(--md-on-surface) !important;
+}
+html[data-theme='light'] .text-\[\#b06000\] {
+  color: #935000;
+}
+html[data-theme='light'] .text-slate-500 {
+  color: #56657a;
 }
 
 /* Google Material 3 Refined Range Sliders */

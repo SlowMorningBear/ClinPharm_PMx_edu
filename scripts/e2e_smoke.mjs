@@ -255,12 +255,22 @@ async function checkApp(client) {
   await foodControls('Reload C113 inputs', [1, 0.72, 0.48, 0.7, 1.8]);
   await route('#/case/C48/act3', '已载入本案专属参数');
   await foodControls('Switch between lessons using the same simulator', [1, 0.65, 0.35, 0.7, 2.5]);
-  await route('#/case/C65/act3', 'IMX-650', '网格 MED');
+  const checkBackground = async (id, compound) => {
+    await route('#/case/' + id + '/act3', '网格 MED');
+    await wait('Correct lesson loaded: ' + id, id =>
+      document.querySelector('select[aria-label="快速切换案例"]')?.value === id, id);
+    await client.eval(() => document.querySelector('#case-context summary').click());
+    await wait('Scenario and provenance visible for ' + compound, compound => {
+      const details = document.querySelector('#case-context');
+      return details.open && details.innerText.includes(compound);
+    }, compound);
+  };
+  await checkBackground('C65', 'IMX-650');
   await med(70);
   await slider('效应尺度', 16);
   await slider('临床相关阈值', 11);
   await med(62);
-  await route('#/case/C116/act3', 'IMM-116', '网格 MED');
+  await checkBackground('C116', 'IMM-116');
   await med(100);
   await slider('终点残差标准差', 34);
   await med(102);
@@ -315,7 +325,7 @@ async function checkApp(client) {
     && document.body.innerText.includes('#' + new URLSearchParams(hash.split('?')[1]).get('seed')), randomConfig);
   await route('#/campaign?archetype=CD3_TCE&seed=202604', 'Campaign War Room', 'PMX-CD3', '#202604');
   await click('空降 Stage 3 PopPK');
-  await click('启动 8 阶段');
+  await click('从 Stage 3 开始模拟');
   await wait('Campaign BLQ count and M3 eligibility', () =>
     document.body.innerText.includes('全时段 BLQ 0/180') && document.body.innerText.includes('无 M3 加分'));
   await click('锁定 PopPK 模型');
@@ -378,7 +388,7 @@ async function checkApp(client) {
 
   await route('#/campaign?archetype=ORAL_KINASE&seed=202604', 'PMX-ORA', '#202604');
   await click('空降 Stage 5');
-  await click('启动 8 阶段');
+  await click('从 Stage 5 开始模拟');
   await wait('Campaign negative effect has no recommended N', () => {
     const low = document.querySelector('table tbody tr')?.innerText ?? '';
     return low.includes('31.28%') && low.includes('模型下不可达') && !low.includes('N=')

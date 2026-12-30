@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Clock,
   Filter,
-  FolderKanban,
   Search,
   Users,
 } from 'lucide-react';
@@ -80,10 +79,11 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
     if (groupBy === 'TRACK') {
       return CURRICULUM_TRACKS.map((track) => ({
         key: track.id,
-        title: track.titleZh,
+        title: track.shortTitleZh,
         subtitle: `${track.titleEn} — ${track.descriptionZh}`,
         badgeClass: track.badgeColor,
-        cases: filteredCases.filter((c) => track.caseIds.includes(c.id)),
+        cases: filteredCases.filter(c => track.caseIds.includes(c.id))
+          .sort((a, b) => track.caseIds.indexOf(a.id) - track.caseIds.indexOf(b.id)),
       })).filter((sec) => sec.cases.length > 0);
     }
 
@@ -91,7 +91,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
       return PHASES.map((phase, idx) => ({
         key: phase,
         title: `Stage 0${idx + 1} · ${phase}`,
-        subtitle: `覆盖处于 ${phase} 关键节点的核心临床药理与定量药理决策场景`,
+        subtitle: '',
         badgeClass: 'bg-sky-100 text-sky-800 ring-sky-200',
         cases: filteredCases.filter((c) => c.phases.includes(phase)),
       })).filter((sec) => sec.cases.length > 0);
@@ -101,7 +101,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
       return MODALITIES.map((mod) => ({
         key: mod,
         title: `药物模态 · ${mod}`,
-        subtitle: `针对 ${mod} 特有生物机制与 FDA 审评要点的深度案例集合`,
+        subtitle: '',
         badgeClass: 'bg-emerald-100 text-emerald-800 ring-emerald-200',
         cases: filteredCases.filter((c) => c.modality === mod),
       })).filter((sec) => sec.cases.length > 0);
@@ -112,7 +112,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
     return tas.map((ta) => ({
       key: ta,
       title: `治疗领域 · ${ta}`,
-      subtitle: `${ta} 领域典型美企临床药理与监管博弈实战案例`,
+      subtitle: '',
       badgeClass: 'bg-amber-100 text-amber-800 ring-amber-200',
       cases: filteredCases.filter((c) => c.therapeuticArea === ta),
     }));
@@ -123,68 +123,55 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
     selectedPhase !== 'ALL' ||
     selectedModality !== 'ALL' ||
     onlyIncomplete ||
-    searchQuery.trim() !== '';
+    searchQuery.trim() !== '' || filters.group !== undefined;
 
   return (
-    <div className="space-y-6">
-      {/* Header & Grouping Controls — Google Material 3 */}
-      <div className="space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-6 shadow-m3-1">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1967d2]">
-              <FolderKanban className="h-4 w-4" />
-              Structured Case Curriculum · 全 {CASE_SUMMARIES.length} 课分类课程库
-            </div>
-            <h1 className="mt-1 font-display text-xl font-semibold text-[#1f1f1f]">
-              分类实战案例目录（{CURRICULUM_TRACKS.length} 大专题路线 · {PHASES.length} 研发阶段 · {MODALITIES.length} 药物模态）
-            </h1>
-            <p className="mt-1 text-xs text-[#5f6368]">
-              共 {CASE_SUMMARIES.length} 个教学案例，覆盖小分子、PROTAC、共价抑制剂、环肽、单抗、FcRn、生物类似药、ADC、CD3 双抗、β/α 核药、siRNA、鞘内 ASO、mRNA-LNP、CRISPR 与 CAR-T/AAV。
-            </p>
-          </div>
-
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f0f4f9] p-1">
-            {(
-              [
-                { id: 'TRACK', label: '按专题' },
-                { id: 'PHASE', label: '按阶段' },
-                { id: 'MODALITY', label: '按模态' },
-                { id: 'TA', label: '按治疗领域' },
-              ] as Array<{ id: CatalogGroupBy; label: string }>
-            ).map((btn) => (
-              <button
-                key={btn.id}
-                onClick={() => update({ group: btn.id })}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                  groupBy === btn.id
-                    ? 'bg-[#1a73e8] text-white shadow-sm'
-                    : 'text-[#444746] hover:text-[#1f1f1f]'
-                }`}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
+    <div className="space-y-5 [overflow-wrap:anywhere]">
+      <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-white p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-xl font-semibold">
+            分类案例库 <span className="text-sm font-normal text-[#5f6368]" role="status">匹配 {filteredCases.length} / {CASE_SUMMARIES.length} 课</span>
+          </h1>
+          {hasFilters && (
+            <button onClick={() => { onFiltersChange({}); onSearch(''); }}
+              className="min-h-9 text-sm font-semibold text-[#0b57d0] hover:underline">
+              重置筛选
+            </button>
+          )}
         </div>
-
-        {/* Search + Filter Controls */}
-        <div className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute left-3.5 top-2.5 h-4 w-4 text-[#5f6368]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearch(e.target.value)}
-              placeholder="检索案例关键词（MCP-Mod、Rhodin、Khoury、OIP、PROTAC、UGT1A1...）"
-              className="w-full rounded-full border border-[#dadce0] bg-[#f0f4f9] py-2 pl-10 pr-4 text-xs text-[#1f1f1f] outline-none transition focus:border-[#1a73e8] focus:bg-white focus:ring-2 focus:ring-[#1a73e8]/20"
-            />
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative min-w-0 basis-full sm:flex-1">
+            <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-[#5f6368]" />
+            <input type="search" aria-label="搜索案例" value={searchQuery} onChange={e => onSearch(e.target.value)}
+              placeholder="输入编号或关键词，如 C105、NCA"
+              className="min-h-11 w-full rounded-xl border border-[#dadce0] bg-[#f0f4f9] pl-9 pr-2 text-sm" />
           </div>
-
-          <div className="flex flex-wrap items-center gap-2 md:col-span-7">
+          <select value={groupBy} aria-label="案例分组" onChange={e => update({ group: e.target.value as CatalogGroupBy })}
+            className="min-h-11 rounded-xl border border-[#dadce0] bg-white px-2 text-sm">
+            <option value="TRACK">按专题</option>
+            <option value="PHASE">按阶段</option>
+            <option value="MODALITY">按模态</option>
+            <option value="TA">按治疗领域</option>
+          </select>
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-1 text-sm">
+            <input type="checkbox" checked={onlyIncomplete} onChange={e => update({ onlyIncomplete: e.target.checked })}
+              className="h-4 w-4" />
+            仅看未完成
+          </label>
+        </div>
+        <details>
+          <summary className="cursor-pointer py-1.5 text-sm font-semibold text-[#0b57d0]">
+            <Filter className="mr-1 inline-block h-4 w-4" />
+            {[selectedTrack === 'ALL' ? '' : CURRICULUM_TRACKS.find(t => t.id === selectedTrack)?.shortTitleZh,
+              selectedPhase === 'ALL' ? '' : selectedPhase, selectedModality === 'ALL' ? '' : selectedModality]
+              .filter(Boolean).join(' · ') || '筛选专题、阶段或模态'}
+          </summary>
+          <div className="mt-2 grid gap-2 sm:grid-cols-[2fr_1fr_1fr]">
             <select
+              aria-label="专题路线"
               value={selectedTrack}
               onChange={(e) => update({ track: e.target.value as TrackId | 'ALL' })}
-              className="rounded-full border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#444746] outline-none focus:border-[#1a73e8]"
+              className="min-h-11 w-full min-w-0 rounded-xl border border-[#dadce0] bg-white px-2 text-sm"
             >
               <option value="ALL">全部专题路线 ({CURRICULUM_TRACKS.length})</option>
               {CURRICULUM_TRACKS.map((t) => (
@@ -195,9 +182,10 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
             </select>
 
             <select
+              aria-label="研发阶段"
               value={selectedPhase}
               onChange={(e) => update({ phase: e.target.value as DevelopmentPhase | 'ALL' })}
-              className="rounded-full border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#444746] outline-none focus:border-[#1a73e8]"
+              className="min-h-11 w-full min-w-0 rounded-xl border border-[#dadce0] bg-white px-2 text-sm"
             >
               <option value="ALL">全部研发阶段 ({PHASES.length})</option>
               {PHASES.map((p) => (
@@ -208,9 +196,10 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
             </select>
 
             <select
+              aria-label="药物模态"
               value={selectedModality}
               onChange={(e) => update({ modality: e.target.value as Modality | 'ALL' })}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 outline-none focus:border-pharma-500"
+              className="min-h-11 w-full min-w-0 rounded-xl border border-[#dadce0] bg-white px-2 text-sm"
             >
               <option value="ALL">全部模态 ({MODALITIES.length})</option>
               {MODALITIES.map((m) => (
@@ -220,30 +209,8 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               ))}
             </select>
 
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700">
-              <input
-                type="checkbox"
-                checked={onlyIncomplete}
-                onChange={(e) => update({ onlyIncomplete: e.target.checked })}
-                className="h-3.5 w-3.5 rounded accent-pharma-600"
-              />
-              仅看未完成
-            </label>
-
-            {hasFilters && (
-              <button
-                onClick={() => {
-                  onFiltersChange({});
-                  onSearch('');
-                }}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-600 hover:text-pharma-800"
-              >
-                <Filter className="h-3 w-3" />
-                重置筛选
-              </button>
-            )}
           </div>
-        </div>
+        </details>
       </div>
 
       {/* Grouped Case Sections */}
@@ -259,15 +226,20 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               <section key={sec.key} className="space-y-3">
                 <div className="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-2.5">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-base font-bold text-slate-900">{sec.title}</h2>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ${sec.badgeClass}`}
                       >
-                        {sec.cases.length} 课 · 已掌握 {doneCount}/{sec.cases.length}
+                        已完成 {doneCount} / {sec.cases.length} 课
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-500">{sec.subtitle}</p>
+                    {sec.subtitle && (
+                      <details className="mt-1 text-sm text-slate-600">
+                        <summary className="cursor-pointer py-1 text-[#0b57d0]">查看专题介绍</summary>
+                        <p className="mt-1 leading-relaxed">{sec.subtitle}</p>
+                      </details>
+                    )}
                   </div>
                 </div>
 
@@ -295,16 +267,12 @@ const CatalogCaseCard: React.FC<{
   completed: boolean;
   onOpen: () => void;
 }> = ({ item, completed, onOpen }) => (
-  <div
-    onClick={onOpen}
-    role="button"
-    tabIndex={0}
-    onKeyDown={(e) => e.key === 'Enter' && onOpen()}
-    className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-pharma-300 hover:shadow-md"
+  <button type="button" onClick={onOpen}
+    className="group flex min-w-0 cursor-pointer text-left flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-pharma-300 hover:shadow-md"
   >
     <div>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="inline-flex h-6 w-8 items-center justify-center rounded-md bg-pharma-50 font-mono text-[11px] font-bold text-pharma-700 ring-1 ring-pharma-200">
             {item.id}
           </span>
@@ -350,7 +318,7 @@ const CatalogCaseCard: React.FC<{
       </div>
     </div>
 
-    <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs text-slate-500">
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs text-slate-500">
       <div className="flex items-center gap-3 text-[11px]">
         <span className="inline-flex items-center gap-1">
           <Clock className="h-3 w-3 text-slate-400" />
@@ -366,5 +334,5 @@ const CatalogCaseCard: React.FC<{
         <ArrowRight className="h-3.5 w-3.5" />
       </span>
     </div>
-  </div>
+  </button>
 );

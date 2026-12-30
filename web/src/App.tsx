@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookMarked,
   Compass,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PageBoundary } from './components/ResourceRecovery';
 import { LIBRARY_COUNTS } from './data/libraryMeta';
+import { learningTarget } from './data/curriculumTracks';
 import { LifecycleMapView } from './pages/LifecycleMapView';
 import { CaseCatalogView } from './pages/CaseCatalogView';
 import {
@@ -55,14 +56,14 @@ const LazyFallback: React.FC = () => (
 );
 
 export const App: React.FC = () => {
-  const [route, setRoute] = useState(() => parseHashRoute(typeof window === 'undefined' ? '' : window.location.hash));
+  const [currentHash, setCurrentHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash);
+  const route = useMemo(() => parseHashRoute(currentHash), [currentHash]);
   const [lastView, setLastView] = useState<Partial<Record<NavTab, AppRouteState>>>({});
   const { tab } = route;
-  const activeCaseId = (tab === 'studio' ? route.caseId : lastView.studio?.caseId) ?? 'C01';
   const [catalogQuery, setCatalogQuery] = useState('');
 
   useEffect(() => {
-    const onHashChange = () => setRoute(parseHashRoute(window.location.hash));
+    const onHashChange = () => setCurrentHash(window.location.hash);
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -94,10 +95,17 @@ export const App: React.FC = () => {
   const go = useCallback((state: Partial<AppRouteState> & { tab: NavTab }, scroll = false) => {
     const hash = buildHashUrl(state);
     if (window.location.hash !== hash) window.location.hash = hash;
+    // Controlled filters must reflect the click before the browser's asynchronous
+    // hashchange. Back/forward still go through that listener, with identical hashes deduplicated.
+    setCurrentHash(window.location.hash);
     if (scroll) window.scrollTo({ top: 0 });
   }, []);
 
-  const navigateTab = (next: NavTab) => go(lastView[next] ?? { tab: next }, true);
+  const target = learningTarget(profile.completedCaseIds, lastView.studio);
+  const activeCaseId = tab === 'studio' ? route.caseId : lastView.studio?.caseId ?? target.caseId;
+  const navigateTab = (next: NavTab) => go(lastView[next] ?? (next === 'studio'
+    ? { tab: next, caseId: target.caseId, act: target.act }
+    : { tab: next }), true);
   const handleOpenCase = (caseId: string, act = 1, question?: string) => {
     go({ tab: 'studio', caseId, act, question }, true);
   };
@@ -137,81 +145,68 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-[#1f1f1f]">
-      {/* Google Workspace / Material 3 Top App Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#dadce0] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          <button
-            onClick={() => navigateTab('map')}
-            className="group flex items-center gap-3 text-left"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1a73e8] font-display text-xs font-bold tracking-tight text-white shadow-sm transition group-hover:bg-[#1557b0]">
-              PMx
-            </div>
-            <div>
-              <div className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight text-[#1f1f1f]">
-                PMx_edu
-                <span className="rounded-full bg-[#e6f4ea] px-2 py-0.5 text-[10px] font-medium text-[#137333]">
-                  教学版
-                </span>
-              </div>
-              <div className="text-[11px] text-[#5f6368]">
-                Clinical Pharmacology & Pharmacometrics
-              </div>
-            </div>
+      <header className="z-30 border-b border-[#dadce0] bg-white lg:sticky lg:top-0">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-[1fr_auto] items-center gap-x-3 px-3 pb-1.5 sm:px-6 lg:grid-cols-[1fr_auto_auto] lg:py-2">
+          <button onClick={() => navigateTab('map')} className="inline-flex min-h-12 items-center gap-2 justify-self-start text-left">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0b57d0] text-xs font-bold text-white">PMx</span>
+            <span className="font-display text-base font-bold tracking-tight">PMx_edu</span>
+            <span className="text-xs text-[#5f6368]">教学版</span>
           </button>
+          <nav className="col-span-full row-start-2 grid grid-cols-6 gap-0.5 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:flex lg:gap-1" aria-label="Primary Navigation">
+            <NavButton
+              shortLabel="概览"
+              active={tab === 'map'}
+              onClick={() => navigateTab('map')}
+              icon={Compass}
+              label="概览"
+            />
+            <NavButton
+              shortLabel="案例库"
+              active={tab === 'catalog'}
+              onClick={() => navigateTab('catalog')}
+              icon={FolderKanban}
+              label="分类案例库"
+            />
+            <NavButton
+              shortLabel="模拟盘"
+              active={tab === 'campaign'}
+              onClick={() => navigateTab('campaign')}
+              icon={Gamepad2}
+              label="定量模拟盘"
+            />
+            <NavButton
+              shortLabel="工坊"
+              active={tab === 'studio'}
+              onClick={() => navigateTab('studio')}
+              icon={GraduationCap}
+              label={`实战工坊 (${activeCaseId})`}
+            />
+            <NavButton
+              shortLabel="实验室"
+              active={tab === 'sandbox'}
+              onClick={() => navigateTab('sandbox')}
+              icon={FlaskConical}
+              label="定量实验室"
+            />
+            <NavButton
+              shortLabel="法规"
+              active={tab === 'vault'}
+              onClick={() => navigateTab('vault')}
+              icon={BookMarked}
+              label="法规档案库"
+            />
+          </nav>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <nav className="flex flex-wrap items-center gap-1" aria-label="Primary Navigation">
-              <NavButton
-                active={tab === 'map'}
-                onClick={() => navigateTab('map')}
-                icon={Compass}
-                label="概览"
-              />
-              <NavButton
-                active={tab === 'catalog'}
-                onClick={() => navigateTab('catalog')}
-                icon={FolderKanban}
-                label={`分类案例库 (${LIBRARY_COUNTS.cases})`}
-              />
-              <NavButton
-                active={tab === 'campaign'}
-                onClick={() => navigateTab('campaign')}
-                icon={Gamepad2}
-                label="定量模拟盘"
-              />
-              <NavButton
-                active={tab === 'studio'}
-                onClick={() => navigateTab('studio')}
-                icon={GraduationCap}
-                label={`实战工坊 (${activeCaseId})`}
-              />
-              <NavButton
-                active={tab === 'sandbox'}
-                onClick={() => navigateTab('sandbox')}
-                icon={FlaskConical}
-                label="定量实验室"
-              />
-              <NavButton
-                active={tab === 'vault'}
-                onClick={() => navigateTab('vault')}
-                icon={BookMarked}
-                label="法规档案库"
-              />
-            </nav>
-
-            <div className="mx-1 hidden h-5 w-px bg-[#dadce0] sm:block" />
-
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              title={theme === 'light' ? '切换深色主题 (Material Dark)' : '切换浅色主题 (Material Light)'}
-              aria-label="Toggle color theme"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#444746] transition hover:bg-[#f0f4f9]"
-            >
-              {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+            title={theme === 'light' ? '切换深色主题' : '切换浅色主题'}
+            aria-label="Toggle color theme"
+            aria-pressed={theme === 'dark'}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#444746] hover:bg-[#f0f4f9]"
+          >
+            {theme === 'light' ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}
+          </button>
         </div>
       </header>
 
@@ -228,7 +223,7 @@ export const App: React.FC = () => {
       )}
 
       {/* Main Content Container */}
-      <main className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-9">
+      <main className="mx-auto max-w-[1280px] px-3 py-4 sm:px-6 sm:py-6">
         <PageBoundary routeKey={buildHashUrl(route) + (route.error ?? '')}>
         {route.error ? (
           <section role="alert" className="rounded-2xl border border-amber-300 bg-white p-6 text-sm">
@@ -241,6 +236,7 @@ export const App: React.FC = () => {
           </section>
         ) : tab === 'map' && (
           <LifecycleMapView
+            target={target}
             completedCaseIds={completedCaseIds}
             profile={profile}
             onImportProfile={replace}
@@ -329,18 +325,21 @@ const NavButton: React.FC<{
   onClick: () => void;
   icon: React.FC<{ className?: string }>;
   label: string;
-}> = ({ active, onClick, icon: Icon, label }) => (
+  shortLabel: string;
+}> = ({ active, onClick, icon: Icon, label, shortLabel }) => (
   <button
     onClick={onClick}
+    aria-label={label}
     aria-current={active ? 'page' : undefined}
-    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
+    className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium transition lg:flex-row lg:gap-1.5 lg:rounded-full lg:px-3 lg:text-[13px] ${
       active
         ? 'bg-[#d3e3fd] text-[#041e49]'
         : 'text-[#444746] hover:bg-[#f0f4f9] hover:text-[#1f1f1f]'
     }`}
   >
-    <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#0b57d0]' : 'text-[#5f6368]'}`} />
-    <span>{label}</span>
+    <Icon className={`h-4 w-4 ${active ? 'text-[#0b57d0]' : 'text-[#5f6368]'}`} />
+    <span className="sm:hidden">{shortLabel}</span>
+    <span className="hidden sm:inline">{label}</span>
   </button>
 );
 

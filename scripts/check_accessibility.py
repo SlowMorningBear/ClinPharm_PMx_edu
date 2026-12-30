@@ -180,11 +180,13 @@ def main():
         keyboard(page, 'Sandbox Mode')
         keyboard(page, 'PMx Clinic Modes')
         page.get_by_text('LST-01', exact=True).first.wait_for()
+        page.set_viewport_size({'width': 320, 'height': 720})
         defaults = total = 0
         for route, title in cards:
             page.goto(sandbox + route, wait_until='domcontentloaded')
             page.get_by_role('heading', level=2, name=title, exact=True).wait_for()
             page.wait_for_function("() => !document.body.textContent.includes('正在按需加载定量模拟引擎')")
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (route, 'page overflow')
             fields = domains[route]
             seen = controls(page, cdp, route, fields)
             assert bool(seen) == bool(fields), (route, seen)

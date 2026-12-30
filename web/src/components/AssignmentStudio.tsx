@@ -148,7 +148,14 @@ export default function AssignmentStudio({ id }: { id: AssignmentId }) {
       <p className="font-semibold text-pharma-800">专题独立作业 · {id} · v{assignments[id].version}</p>
       <h2 className="text-lg font-bold">{title}</h2>
       <p>学习目标　{goals[id]}<br />提交格式　{format}，按下列四项组织。</p>
-      <p className="rounded-lg bg-slate-50 p-3">虚构教学材料，NA 表示缺失。请勿填写个人信息。回答仅留在本页，切换题型保留，离开本幕或刷新会清除。参加延迟评价时请等到约定日期再打开迁移题。</p>
+      <div className="space-y-2 rounded-lg bg-slate-50 p-3">
+        <p>NA 表示缺失。请勿填写个人信息。回答只在本页保留，切换题型不会丢失，离开本幕或刷新会清除。</p>
+        <details>
+          <summary className="cursor-pointer font-semibold text-[#0b57d0]">怎样提交给老师？</summary>
+          <p className="mt-2">可直接阅读数据或下载 CSV。填写四项回答并选择信心，点击“在本页提交并锁定”。锁定后才能下载 JSON 文件，请按老师指定的方式交回。网页不会自动上传，文件不含参考答案和自评分。</p>
+        </details>
+        <p className="text-xs text-slate-600">参加延迟评价时，请等到约定日期再打开迁移题。</p>
+      </div>
       <div className="flex flex-wrap gap-2">
         {(['main', 'transfer'] as const).map(m => <button key={m} aria-pressed={m === mode} aria-controls={'assignment-' + m}
           className={m === mode ? primary : quiet} onClick={() => setMode(m)}>{modes[m]}</button>)}

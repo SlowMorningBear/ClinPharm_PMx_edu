@@ -32,8 +32,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies including the C52 regression
+        run: |
+          python -m pip install --only-binary=:all: -r scripts/requirements-c52.txt
+          npm ci
 
       - name: Validate knowledge library & run unit tests + math cross-checks
         run: npm run validate:library && npm run verify:math && npm run test

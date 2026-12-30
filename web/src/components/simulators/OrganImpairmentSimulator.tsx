@@ -38,14 +38,14 @@ export const OrganImpairmentSimulator: React.FC = () => {
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ORG))}
-          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           重置
         </button>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             清除路径、蛋白结合与安全窗参数
@@ -76,7 +76,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
               各特殊人群总暴露倍数 vs 游离暴露倍数（红虚线 = 安全上限 {inp.safetyCeilingMultiplier}×）
@@ -85,8 +85,11 @@ export const OrganImpairmentSimulator: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={res.rows} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="group" tick={{ fontSize: 10 }} interval={0} />
-                  <YAxis fontSize={11} unit="×" />
+                  <XAxis dataKey="group" tick={{ fontSize: 10 }} interval={0}
+                    tickFormatter={(group: string) => group.split(' (')[0]
+                      .replace('Mild RI', '轻肾损').replace('Moderate RI', '中肾损').replace('Severe RI', '重肾损')
+                      .replace('Moderate HI', '中肝损').replace('Severe HI', '重肝损')} />
+                  <YAxis width={32} fontSize={11} unit="×" />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine y={inp.safetyCeilingMultiplier} stroke="#e11d48" strokeDasharray="4 4" label={{ value: '安全红线', fill: '#be123c', fontSize: 10 }} />
@@ -97,8 +100,9 @@ export const OrganImpairmentSimulator: React.FC = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full text-left text-xs">
+          <div role="region" aria-label="各人群暴露比和模拟档位，可横向滚动" tabIndex={0}
+            className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table className="w-full min-w-[36rem] text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                 <tr>
                   <th className="px-3 py-2">人群分组</th>

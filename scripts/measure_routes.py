@@ -146,6 +146,7 @@ def radar_and_revisit(browser, site):
     stored = p.evaluate(profile)
     p.reload()
     show = p.get_by_role('button', name='展开完整雷达图')
+    p.locator('#practice summary').first.click()
     show.wait_for()
     summary = p.locator('dl[aria-label="六维练习摘要"] dd')
     assert len(summary.all_text_contents()) == 6 and all('/ 100' in s for s in summary.all_text_contents())
@@ -157,6 +158,7 @@ def radar_and_revisit(browser, site):
     p.context.set_offline(False)
     with p.expect_navigation(wait_until='domcontentloaded'):
         p.get_by_role('button', name='刷新获取最新版本').click()
+    p.locator('#practice summary').first.click()
     show.wait_for()
     before = p.evaluate(WATERFALL)
     check_resources(before, 'home')
@@ -172,6 +174,7 @@ def radar_and_revisit(browser, site):
         p.goto(site + ROUTES['act4'])
         p.get_by_text('Sponsor Position', exact=False).first.wait_for()
         p.goto(site + ROUTES['home'])
+        p.locator('#practice summary').first.click()
         show.wait_for()
     check_resources(p.evaluate(WATERFALL), 'act4')
     assert stored == p.evaluate(profile)
