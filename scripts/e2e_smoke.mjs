@@ -255,12 +255,22 @@ async function checkApp(client) {
   await foodControls('Reload C113 inputs', [1, 0.72, 0.48, 0.7, 1.8]);
   await route('#/case/C48/act3', '已载入本案专属参数');
   await foodControls('Switch between lessons using the same simulator', [1, 0.65, 0.35, 0.7, 2.5]);
-  await route('#/case/C65/act3', 'IMX-650', '网格 MED');
+  const checkBackground = async (id, compound) => {
+    await route('#/case/' + id + '/act3', '网格 MED');
+    await wait('Correct lesson loaded: ' + id, id =>
+      document.querySelector('select[aria-label="快速切换案例"]')?.value === id, id);
+    await client.eval(() => document.querySelector('#case-context summary').click());
+    await wait('Scenario and provenance visible for ' + compound, compound => {
+      const details = document.querySelector('#case-context');
+      return details.open && details.innerText.includes(compound);
+    }, compound);
+  };
+  await checkBackground('C65', 'IMX-650');
   await med(70);
   await slider('效应尺度', 16);
   await slider('临床相关阈值', 11);
   await med(62);
-  await route('#/case/C116/act3', 'IMM-116', '网格 MED');
+  await checkBackground('C116', 'IMM-116');
   await med(100);
   await slider('终点残差标准差', 34);
   await med(102);
