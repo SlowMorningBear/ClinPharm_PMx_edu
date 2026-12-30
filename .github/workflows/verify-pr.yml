@@ -28,13 +28,15 @@ jobs:
           python-version: '3.12'
       - name: Install the C52 and browser regression dependencies
         run: |
-          python -m pip install --only-binary=:all: numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 playwright==1.62.0
+          python -m pip install --only-binary=:all: -r scripts/requirements-c52.txt playwright==1.62.0
       - run: npm ci
       - run: npm run verify:all
       - run: npm run test:e2e
         env:
           PMX_E2E_ARTIFACTS: artifacts
       # Reuse the runner's Chrome, as in the smoke test. Each suite serves only dist on loopback.
+      - name: Check the learning journey and responsive layouts in light and dark themes
+        run: python scripts/check_visual.py dist --out artifacts/layouts
       - name: Check all sandbox controls and keyboard navigation
         run: python scripts/check_accessibility.py dist
       - name: Check both worksheets and downloads for all tracks
@@ -48,6 +50,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pmx-browser-failure
-          path: artifacts/e2e-failure.png
+          path: artifacts/**/*.png
           if-no-files-found: ignore
           retention-days: 5
