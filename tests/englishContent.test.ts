@@ -6,7 +6,59 @@ import type { CaseModule } from '../library/schema/schemas';
 import { compileEnglish, verifyEnglish } from '../scripts/validate_english';
 import { visibleOptionLabel } from '../web/src/utils/assessment';
 
+// Numbers inside teaching prose do not share the typed simulator parameters.
+// Check explicit amounts in the source, allowing English to group doses
+// ("10 mg 与 30 mg" → "10 and 30 mg") or normalize the micro sign.
+function quantities(text: string, groupAmounts = false): Set<string> {
+  const normalized = text.replaceAll('μ', 'µ').replace(/(?<=\d),(?=\d{3}(?!\d))/g, '');
+  const unit = /(?<![a-zA-Zµ])(?:[µmnp]g(?:\/(?:kg|mL|L|h))?|[nµp]M|mL\/min|L\/h)(?![a-zA-Z])/g;
+  const result = new Set<string>();
+  for (const { 0: symbol, index } of normalized.matchAll(unit)) {
+    result.add(symbol);
+    let prefix = normalized.slice(0, index).trimEnd();
+    while (prefix) {
+      const amount = prefix.match(/(\d+(?:\.\d+)?)$/);
+      if (!amount) break;
+      result.add(Number(amount[0]) + ' ' + symbol);
+      if (!groupAmounts) break;
+      prefix = prefix.slice(0, amount.index).trimEnd();
+      const join = prefix.match(/(?:and|or|to|vs\.?|versus|[→–,/-])$/);
+      if (!join) break;
+      prefix = prefix.slice(0, join.index).trimEnd();
+    }
+  }
+  return result;
+}
+
+function checkProse(zh: unknown, en: unknown, path: string, problems: string[]) {
+  if (zh === en) return;
+  if (typeof zh === 'string' && typeof en === 'string') {
+    const translated = quantities(en, true);
+    for (const value of quantities(zh)) {
+      if (!translated.has(value)) problems.push(path + ' missing ' + value);
+    }
+    if (/双剂量/.test(zh) && /\bdouble[- ]dos(?:e|es|ing)\b/i.test(en)) {
+      problems.push(path + ' check comparison of two doses vs doubling a dose');
+    }
+    if (/耐药/.test(zh) && /\bADA (?:assay )?resistance\b|\bdrug resistance ADA\b/i.test(en)) {
+      problems.push(path + ' check drug tolerance of the ADA assay');
+    }
+  } else if (zh && typeof zh === 'object' && en && typeof en === 'object') {
+    for (const [key, child] of Object.entries(zh)) {
+      checkProse(child, (en as Record<string, unknown>)[key], path + '.' + key, problems);
+    }
+  }
+}
+
 describe('bilingual teaching content', () => {
+  it('distinguishes grouped doses, wrong units and detached concentrations', () => {
+    const issues: string[] = [];
+    checkProse('10 mg 和 30 mg，1,200 μg/mL', '10 and 30 mg, 1200 µg/mL', 'valid', issues);
+    checkProse('给药 9 µg', 'Give 9 mg', 'units', issues);
+    checkProse('谷浓度 6.8 µg/mL', 'Trough 6.8. µg/mL', 'value', issues);
+    expect(issues).toEqual(['units missing µg', 'units missing 9 µg', 'value missing 6.8 µg/mL']);
+  });
+
   it('rejects stale, missing, empty, untranslated and non-text overrides', () => {
     const source = { input: [{ id: 'A', label: '原文' }], value: 10 };
     const strings = { 'input.0.label': 'Original text' };
@@ -37,9 +89,11 @@ describe('bilingual teaching content', () => {
     let questions = 0;
     let readings = 0;
     const simulators = new Set<string>();
+    const issues: string[] = [];
     for (const name of cases) {
       const raw: CaseModule = JSON.parse(readFileSync('library/cases/' + name, 'utf8'));
       const en = compileEnglish(raw, 'cases/' + raw.id);
+      checkProse(raw, en, raw.id, issues);
       const serialized = JSON.stringify(en);
       expect(/[\u3400-\u9fff]|Pending translation\./u.test(serialized), raw.id).toBe(false);
       const decisions = (c: CaseModule) => [c.act2Decision, ...c.programDossier.lifecycleIssues.map(q => q.miniDecision)];
@@ -59,6 +113,7 @@ describe('bilingual teaching content', () => {
       expect(answers(en)).toEqual(answers(raw));
       readings += answers(en).length;
     }
+    expect(issues).toEqual([]);
     expect([cases.length, questions, readings, simulators.size]).toEqual([118, 590, 810, 40]);
   }, 30000);
 });

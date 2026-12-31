@@ -10,7 +10,7 @@ React keeps the current page mounted. The selected and submitted choices, simula
 
 ## Scope and provenance
 
-The source for the English course was the public Chinese library. [Google Translate](https://translate.google.com/) assisted with first drafts of the teaching text. The interface, case titles and introductions, primary decision prompts and choices, guided exercises, variable descriptions, assignment materials and guidance summaries received separate editorial passes. Checks covered missing text, units, selected numeric statements and wording that could reveal an answer. This work is not a line-by-line independent expert review. Some long case narratives and reference summaries remain machine-assisted. Refer to the linked, dated sources for scientific or regulatory interpretation.
+The source for the English course was the public Chinese library. [Google Translate](https://translate.google.com/) assisted with first drafts of the teaching text. The interface, case titles, learning objectives, opening scenarios, primary decision prompts and choices, guided exercises, variable descriptions, assignment materials and guidance summaries received separate editorial passes. Checks covered missing text, units, selected numeric statements and wording that could reveal an answer. This work is not a line-by-line independent expert review. Some long case narratives and reference summaries remain machine-assisted. Refer to the linked, dated sources for scientific or regulatory interpretation.
 
 The text ships as static assets, with no translation service at runtime. Learner records, answer files and draft text were never used as translation inputs. The source pins in `library/evidence/versions.json` track the original cases and source records. They do not certify translations. Most archived engineering reports and source-review records remain in Chinese.
 
@@ -45,7 +45,7 @@ do
 done
 ```
 
-The browser checks cover the English default, saved preference, blocked storage, answers and scores, completion, simulator changes, in-progress readings, worksheet text, campaign stage, reference search and invalid links. Layout checks exercise mobile through desktop widths and both color themes. Numerical checks use the original case values and tolerances in both languages. A passing test cannot establish that every interpretation is correct.
+The browser checks cover the English default, saved preference, blocked storage, answers and scores, completion, simulator changes, in-progress readings, worksheet text, campaign stage, reference search and invalid links. Layout checks exercise mobile through desktop widths and both color themes. Numerical checks use the original case values and tolerances in both languages. The English content test also compares common PK units and explicit value–unit pairs within the same paragraph, including doses, concentrations and clearance. It accepts grouped English doses such as “10 and 30 mg”. It flags specific terminology errors, including confusing a randomized comparison of two doses with doubling a dose or ADA assay drug tolerance with clinical drug resistance. The checks do not confirm the direction of an effect, all mathematical notation, or which study arm a number belongs to. Review these against the source when editing.
 
 ## Source corrections made during localization
 
