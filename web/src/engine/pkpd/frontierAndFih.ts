@@ -323,7 +323,7 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
 
   const boosterVerdictZh = '第 12 月模型估计防感染 ' + roundAtCutoff(veInfectionMonth12Pct, 1, 50) +
     '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
-    '%。防感染指预防可检出感染。课堂曲线不能确定接种时间或替代临床试验。';
+    '%。防感染指预防可检出感染。无法据此确定接种时间，模型也不能替代临床试验。';
 
   return {
     veInfectionMonth6Pct: roundAtCutoff(veInfectionMonth6Pct, 1, 50),
