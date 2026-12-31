@@ -110,7 +110,7 @@ class EquationChecks(unittest.TestCase):
 
     def test_archived_c58_fits_rescore_from_the_public_observations(self):
         # Re-score the actual R runs without requiring R on the CI host.
-        folder = ROOT / 'docs/reviews/2db1de5'
+        folder = ROOT / 'tests/fixtures/nonmem/c58/fits'
 
         def rows(path):
             with path.open(encoding='utf8') as f:

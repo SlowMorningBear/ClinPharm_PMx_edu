@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare built sites in Chromium. See docs/teaching/route-performance.md."""
+"""Compare page loads for locally built sites in Chromium."""
 import argparse
 import gzip
 import json

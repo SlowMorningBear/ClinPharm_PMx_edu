@@ -16,12 +16,13 @@ export function EvidenceRegister({ data }: { data: EvidenceIndex }) {
     <section className="mb-6 space-y-3 border-b border-slate-200 pb-5 text-sm text-slate-700">
       <h2 className="font-bold">{t("本版来源与教学内容索引", "Sources and teaching materials")}</h2>
       <p>{t(
-        `共 ${data.index.length} 课、${data.citations.length} 条引文。${total.length} 项议题、问答、策略及方案中，${total.filter(s => s.kind === '教学改写').length} 项按教学改写展示，其余为假设推演。历史版本 ${data.baseline.slice(0, 7)} 中标为真实的 ${total.filter(s => s.historical).length} 项议题与问答已逐项列出。`,
-        `${data.index.length} cases and ${data.citations.length} citations. Of ${total.length} questions, exchanges, strategies and plans, ${total.filter(s => s.kind === '教学改写').length} are teaching adaptations. The rest are hypothetical. The list identifies all ${total.filter(s => s.historical).length} questions and exchanges previously labeled as authentic in version ${data.baseline.slice(0, 7)}.`
+        `共 ${data.index.length} 课、${data.citations.length} 条引文。${total.length} 项议题、问答、策略及方案中，${total.filter(s => s.kind === '教学改写').length} 项按教学改写展示，其余为假设推演。`,
+        `${data.index.length} cases and ${data.citations.length} citations. Of ${total.length} questions, exchanges, strategies and plans, ${total.filter(s => s.kind === '教学改写').length} are teaching adaptations. The rest are hypothetical.`
       )}</p>
+      {changes > 0 && <p>{t(`有 ${changes} 课需重新核对内容或来源。`, `Cases awaiting a new source check · ${changes}`)}</p>}
       <p>{t(
-        `有 ${changes} 课的内容或关联资料自比对基线后发生变化，需复核。来源关联表示可能受影响的范围。全部教学条目均未按原文或忠实转述认证。`,
-        `${changes} cases have changes to content or sources since the baseline and need review. Links identify potentially affected material. No teaching item has been certified as a quotation or faithful paraphrase.`
+        '请查阅原始资料核对依据。模拟问答和教学情景均未经认定为原文摘录或忠实转述。',
+        'Follow the links to check the evidence. No teaching item has been certified as a quotation or faithful paraphrase.'
       )}</p>
       <label className="block">{t("按案例、条目、指南、先例、引文编号、PMID 或网址反查", "Search case, item, guidance, precedent or citation IDs, PMIDs and URLs")}
         <input type="search" className="mt-2 block w-full rounded-xl border border-slate-400 px-3 py-2" value={query}
@@ -37,7 +38,7 @@ export function EvidenceRegister({ data }: { data: EvidenceIndex }) {
             <p>{t("关联资料与内容版本（SHA-256 前 12 位）", "Linked sources and content versions (first 12 digits of SHA-256)")}</p>
             <ul>{row.dependencies.map(id => <li key={id}>{id} · {data.versions[id]?.slice(0, 12)}</li>)}</ul>
             <ul className="my-2">{row.items.map(item => <li key={item.id}>
-              {item.id} · {t(item.kind, item.kind === '教学改写' ? 'Teaching adaptation' : 'Hypothetical scenario')}{item.historical ? t(' · 历史真实标签已降级', " \u00b7 Previously labeled as authentic") : ''}
+              {item.id} · {t(item.kind, item.kind === '教学改写' ? 'Teaching adaptation' : 'Hypothetical scenario')}
               {item.pmids.length > 0 && ' · PMID ' + item.pmids.join(t('、', ', '))}
             </li>)}</ul>
             {data.citations.filter(c => row.dependencies.includes(c.parent)).map(c => (

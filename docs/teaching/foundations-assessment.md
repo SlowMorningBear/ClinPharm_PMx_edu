@@ -1,96 +1,50 @@
-# 基础课第二版决策题 · 选项检查与评分示例
+# Foundations classroom exercises and question review
 
-对照版本为 [0c7a22c](https://github.com/SlowMorningBear/PMx_edu/tree/0c7a22c1db48ee000775f4ee8754afbcb4a324a6/library/cases)。本批修订了 8 道主决策和 32 道微决策，共 128 个选项。稳定标识为案例 ID、主决策或议题 ID、选项 ID。原题与新版按这些键一一对应，未改动评分等级。界面随机排序，记录仍按 ID 读取。首次与最近作答各有题版，旧档中无题版的作答按第一版处理。另有 C65（统计解释）、C38（桥接依据和把握度）与 C116（选量、多重比较和扩样）因修订题干或选项进入第二版，均不计入这 40 道基础题。历史首答保留，当前成绩和错题只统计现行题版。
+[简体中文](foundations-assessment.zh-CN.md) · [Documentation](../README.md)
 
-## 逐题复核
+## Practice explaining a decision
 
-各行后四列按原始议题编号排列。每题的具体误解和对应反馈可由 ID 定位到同一条选项的科学评析或理由。评阅人应先隐藏判定和理由，仅看题干与选项作答，然后检查误区是否与反馈一致。
+Use these two public, fictional scenarios in class. Allow one point each for locating source data, recalculating or justifying why an estimate is unavailable, explaining the evidence and stating the limits of the conclusion. Each scenario is worth four points.
 
-| 案例 | 主决策需要区分什么 | ISS-1 | ISS-2 | ISS-3 | ISS-4 |
-|---|---|---|---|---|---|
-| C105 | 末端采样与外推可靠性 | BLQ 截尾与饱和 | 名义与实际采样时间 | 稳态与固定天数 | 残留浓度的处理 |
-| C106 | 双指数曲线与峰谷蓄积 | 给药途径可辨识性 | 均值与亚组 | 时变机制与依从性 | 洗脱与有效半衰期 |
-| C107 | 风险与超比例机制 | 首过和排泄 | 分次与单剂 | 相互作用风险 | 差异检验与等效判据 |
-| C108 | 随机证据与组内关联 | 事件后暴露偏倚 | 共线性与模型选择 | 尾部个体风险 | 低剂量证据缺口 |
-| C109 | 先检查基础模型 | 收缩与散点 | 小亚组高杠杆点 | 成人指数外推 | 置信区间与个体变异 |
-| C110 | 分开两种相互作用方向 | 高结合测量误差 | 肠壁与首过 | 诱导和抑制 | 转运体交叉风险 |
-| C111 | 制剂桥接与食物效应 | 持续抑酸 | 拟用餐态 | 餐食标准化 | 达峰时间与药效 |
-| C112 | 器官功能与游离暴露 | 非肾清除 | 重度肝损样本缺口 | 肌酐分泌与滤过 | 并联清除与结合率 |
+1. Two analysts report identical pharmacokinetic parameters. One used scheduled sample times and the other used actual times that differed substantially. Which raw fields would you check? What could you recalculate? What cannot be inferred from the summaries?
+2. A typical exposure ratio is 1.08 with a 90% interval of 1.02–1.14. No exposure–response data are available. Explain what the interval supports, what evidence is missing and where your conclusion applies.
 
-## 可复核的线索检查
+## Arrange an independent review of the questions
 
-运行 `npm test -- tests/assessmentQuality.test.ts`。按原库顺序选择最长可见文本，最长并列时取第一项。显示时打乱选项，未改变审计规则。主摘要由原 8/8 变为 2/8，主标题为 2/8。微题标题由原 32/32 变为 11/32。主摘要和微题命中的 Wilson 95% 区间分别约为 7.1%–59.1% 和 20.4%–51.7%。题目经过针对性编辑且同一课内有关联，区间仅描述本批样本。测试另列全库成绩，其他课程仍需改写。超出随机基线 10 个百分点触发人工复查，不能以此认定学习成效。
+The Chinese-language offline tool covers eight main decisions and 32 shorter decisions across C105–C112, with 128 options in total. To score learners’ written work, use [Offline distribution and double review](double-review.md).
 
-## 课堂评分示例
-
-以下两道公开样题用于练习解释依据和表述局限。它们不具备未见题的保密性。
-
-1. 虚构场景 A 中，两名分析员报告相同的药代参数，一人使用名义采样时间，另一人使用偏差明显的实际时间。写出需要核对的原始字段、可重算的量和不能由当前汇总结果断定的结论。
-2. 虚构场景 B 中，典型暴露比 1.08，90% 区间 1.02–1.14，尚未提供暴露反应资料。解释区间能支持什么，哪些证据仍缺失，并写出适用范围。
-
-每题可按四项各给 1 分。看作答者能否定位原始数据、复算或合理拒绝估算、解释判断依据、说明适用边界。选项线索的变化不能证明学员能力提高。
-
-## 可选工具 · 生成两份离线盲审材料
-
-运行 `npm ci` 后，在仓库根目录执行下列示例。父目录须已存在，目标目录必须是新路径。正式评阅使用专用批次种子，材料存放于仓库之外。
+From the repository root, install dependencies and generate a packet in a new directory under an existing parent. For classroom use, choose a separate seed for the batch and keep the files outside the repository in access-controlled storage. Shuffling cannot prevent prior exposure to public questions and answers.
 
 ```bash
+npm ci
 npx tsx scripts/foundation_review.ts --out ../pmx-review-demo --seed demo
-npm test -- tests/foundationReview.test.ts tests/offlineFoundationReview.test.ts
 ```
 
-[生成器](../../scripts/foundation_review.ts)按相同种子打乱题序及每题的选项，题册仅显示题干、可见选项和新序号。两名评阅人使用相同的题册和选项顺序，各自的页面及空表带不同代号。四十题与一百二十八个选项可按负责人映射表还原。生成器拒绝覆盖已有目录。示例种子公开，不能作为保密措施。
+Give each reviewer only their own folder, `reviewer-1` or `reviewer-2`. Both see the same shuffled questions and options with different reviewer codes. Keep `owner/key.json` private and consult it only after archiving both independent returns.
 
-| 文件 | 持有人 | 用法 |
-|---|---|---|
-| 各自目录内的 `review.html` | 甲或乙 | 推荐直接打开，一次一题，按页内提示操作。可全程断网 |
-| `reviewer-1/questions.md` 与 `reviewer-1/review.csv` | 甲 | 独立填写选项序号、理由、歧义和是否见过原题 |
-| `reviewer-2/questions.md` 与 `reviewer-2/review.csv` | 乙 | 独立填写，首次判断前不查看甲的记录 |
-| `owner/key.json` | 负责人 | 保留册号、种子、题版、源内容摘要、原选项 ID 和判定。待两份原表封存后才用于核对 |
+### Reviewers
 
-### 评阅人如何使用
+1. Open `review.html` locally and check the packet and reviewer codes. If local HTML is blocked, use `questions.md` and `review.csv`.
+2. Work independently without looking up the course. Select one option number or **待核** (needs review) if context is missing, several answers fit or none fits. Give your reasoning and indicate prior exposure. Use **补充说明** for alternative choices, ambiguities or suggested wording. Each text field allows 4,000 characters.
+3. Use **首个未完成** to find the first incomplete item. There is no autosave. Before leaving, choose **导出草稿** to save a JSON draft. Use **导入草稿** to resume with the same packet and reviewer code.
+4. After all 40 items, select **导出评阅表 CSV**. Check the codes and return only the downloaded CSV securely. If you must stop early, notify the organizer of missing responses instead of guessing.
 
-1. 只接收自己的目录。核对页面上方的册号和代号。用本机浏览器打开 `review.html`，不必安装软件或登录。设备不允许打开页面时，使用同目录的 Markdown 题册和 CSV 空表。
-2. 选择序号或「待核」，写明判断依据，并说明是否见过原题。可在「补充说明」中登记其他可能成立的序号、歧义和改写建议。每个文本框最多 4,000 字符。可暂时跳过，稍后用「首个未完成」返回。
-3. 页面不联网、不自动保存。中断前点「导出草稿」，确认 JSON 已下载。下次在同一册、同一代号页面点「导入草稿」。草稿只供本人续填。误选其他册号或代号会拒绝导入，已有填写不会被覆盖。
-4. 完成 40 题后点「导出评阅表 CSV」。确认下载文件里的代号和题号，按约定渠道只交回这份 CSV。若浏览器自动重命名，注意区分下载结果与原来的空表。确需提前退出时，和负责人登记缺失情况，切勿为凑齐记录猜选。
+### Organizer
 
-### 负责人如何复核
-
-先核对册号和题号。评阅人对题干缺背景、多项可成立或无合适选项时填「待核」。负责人分别记录两人一致、两人与当前答案不一致、任一人待核及已见过原题的数量和分母。分歧按题记录原判、证据、复核结论和修订版本。不要将待核当作答错，也不要将事后讨论结果回填成独立原判。
-
-公开仓库含原题和答案。分开发放文件能减少无意提示，不能排除事先接触。此工具仅用于现有题的内容审阅。如需演练独立出题与评分，可参考[离线分卷与双评手册](double-review.md)。
-
-## 封存后离线对照两份评阅表
-
-封存下载原表，保留生成的完整目录，再将两份回收件的副本分别放到对应的 `reviewer-1/review.csv` 和 `reviewer-2/review.csv`。使用 UTF-8 编码。保留原表头、册号、代号和题号。主选择填本题的一个数字序号或「待核」，空白记为缺答。其他可能成立的序号可填「1、2」等，或留空。「是否见过原题」填「是」「否」或「未知」，空白按未知处理。
-
-负责人在仓库根目录运行[对照脚本](../../scripts/compare_foundation_reviews.py)。脚本只用 Python 3 标准库，按题号配对。册号或代号错误、出现未知或重复的题号、序号越界时停止。单题缺行会记录，整表无题行时无法核对册号，会停止。
-
-新版册号同时关联题面、来源摘要、题版、原题和选项映射。对照时校验两份原题册及离线页，防止错发文件或改动映射后误报分歧。请勿删除或编辑批次内的 `questions.md` 和 `review.html`。这些检查用于发现意外错配，不能鉴定文件来源。第 1 版册号只能核对题面。旧批次请先人工对照封存原件和来源题版，确认后在下列对照命令末加 `--allow-legacy`，报告会注明限制。新批次无需该参数。
+Archive both returns, then place copies at `reviewer-1/review.csv` and `reviewer-2/review.csv`. Preserve UTF-8, headers and identifiers. For manual entry use one option number or `待核`. A blank choice counts as missing. Record prior exposure as `是` (yes), `否` (no) or `未知` (unknown). Keep the booklets, HTML pages and key intact.
 
 ```bash
 python3 scripts/compare_foundation_reviews.py ../pmx-review-demo
-npm test -- tests/foundationReviewComparison.test.ts
 ```
 
-结果仅供负责人保管。脚本新建 `owner/comparison`，也可加 `--out ../pmx-review-demo/owner/comparison-02` 指定父目录已存在的新路径。已有目录不会被覆盖。脚本不改动原件，不转录判断依据或补充意见等原文。
+Keep `owner/comparison` private. Its `summary.md` lists missing responses, unresolved questions and prior exposure. Agreement uses only questions where both reviewers chose a number. They may agree with each other and still differ from the key. Check the subset where both gave reasons and explicitly reported no prior exposure. `0/0` means there are no comparable records.
 
-- `summary.md` 按 40 题统计缺答、待核和原题接触情况。个人见过比例以明确填报是或否的题为分母，缺依据比例以选序号或待核的题为分母。两人一致、分歧和两人都异于题库的比例以双方都选了序号的题为分母，另列双方均有依据且明确未见原题的子集。两人同选也可能都异于题库。0/0 表示没有可比记录。
-- `differences.csv` 保留全部 40 题的原判及与题库的比较。逐题标记缺答或缺行、待核、缺依据（空白或只填「无」）、补充意见、接触史异常、分歧和共同异于题库的情况。回查两份封存原表后，在副本末四栏登记证据定位、复核结论、修订理由和修订版本。保留原题时写明保留理由及现有题版，尚未核对的行四栏均留空。
-
-### 跟踪复核进度
-
-首次登记前复制一次完整模板。每轮都在同一份负责人副本上继续登记，保留全部题行，顺序可以改变。可在本机重新统计。
+The `differences.csv` file contains all 40 questions. Consult the archived returns and enter the evidence location, conclusion, rationale and question version in the last four columns of a complete copy. For retained questions record why and give the current version. Keep unresolved items separate from errors and preserve the independent decisions.
 
 ```bash
 cp -n ../pmx-review-demo/owner/comparison/differences.csv ../pmx-review-demo/owner/follow-up.csv
-# 在 follow-up.csv 中填写复核记录后运行
+# Run after filling in follow-up.csv
 python3 scripts/compare_foundation_reviews.py ../pmx-review-demo --follow-up ../pmx-review-demo/owner/follow-up.csv --out ../pmx-review-demo/owner/checked-01
 ```
 
-对照工具根据题号核对末四栏以外的内容。原表摘要覆盖两份表的全部字段，评阅依据改变时也会拒绝旧的复核副本。原表更正或模板缺少原表摘要时，须重新生成对照表并核实既有记录。每轮用新的输出目录。`summary.md` 单列有复核事项的题数、已登记数和待登记题号。新生成的 `differences.csv` 仍为空白模板，不转录负责人填写的内容。登记齐全仅代表四栏均有内容，无法证明复核质量，也不抵消缺答、原题接触或意见分歧。
-
-安装 Python Playwright 和 Chromium 后，可运行 `python3 scripts/check_foundation_review.py`。允许浏览器访问本地文件时加 `--file-url`。脚本临时生成演练题册，在两个独立浏览器会话中核对题干与选项，模拟断点续填、误导入及两份 CSV 回收，再运行对照脚本。可用 `--out` 指定新目录，保存演练页桌面和手机空表截图。
-
-测试使用生成器空表和合成记录，只验证流程、统计与文件处理。批次校验不能证明评阅人身份、独立性或原件未被改动。
+Keep working in the same complete copy and select a fresh output directory each time. If a return is corrected, regenerate the template and reconcile previous entries. File checks can detect mismatches but cannot establish reviewer identity or independence.

@@ -1,41 +1,30 @@
-# 课程出处与复核范围
+# How to check a claim
 
-在资料库打开 `#/vault?tab=audit`，输入 PMID、引文 ID、案例或指南编号。展开结果可查看受影响的课程、条目、来源版本和第四幕链接。例如输入 `34289755`，打开 C97，核对单用辅料与合用口服司美格鲁肽的不同对照。
+[中文版](source-review.zh-CN.md) · [Course guides](../README.md) · [Search the reference library](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)
 
-## 哪些内容经过了什么检查
+**Did the absorption enhancer alone increase thyroxine exposure?** Search for `34289755`, expand C97 and open [step 4](https://slowmorningbear.github.io/PMx_edu/#/case/C97/act4). Compare the study arms in the [Hauge et al. abstract](https://pubmed.ncbi.nlm.nih.gov/34289755/) before deciding.
 
-[案例、课件与模拟器对照](../reviews/a4489df/README.md)、[逐案主张与推断边界](../reviews/193e243/README.md)及[复算索引](../reviews/ee9abce/README.md)列出 118 课的判断边界、40 套模拟器的复算点、191 个 PMID 和 143 个监管网址。可按引文 ID 反查同一来源在哪些课程、先例或指南中使用。
+Among 45 healthy participants, total T4 exposure was 33% higher with levothyroxine plus oral semaglutide than with levothyroxine alone. Adding the absorption enhancer SNAC alone did not produce that increase. A separate comparison concerned the effect of five additional placebo tablets on semaglutide exposure. It cannot establish equivalence between tablet strengths.
 
-[首轮报告](../reviews/bdc95a9/04-evidence.md)基于 [bdc95a9](https://github.com/SlowMorningBear/PMx_edu/commit/bdc95a9f7b3589b56fb9e777d9b8d57f89645394)。原 250 条历史台账包括 238 份资料及 12 条批次或引擎记录。沿用原日期和责任人，不把后续改动归于历史审阅者。
+## Follow the evidence
 
-- [历史清单](../../library/evidence/historical.json)保留当时标为真实事件的 233 个议题 ID 和 180 个问答位置。问答编号按原始顺序从 1 开始，顺序变更时必须复核映射。此前已有 5 条改为假设推演，其余 408 条统一按教学改写展示。连同策略矩阵及方案，当前 1,305 个条目包括 630 项教学改写和 675 项假设推演。分类表示可引用范围，不代表对每个句子的独立事实认定。
-- **教学改写**可用于讨论文献或先例背景。**假设推演**用于练习情境，标签不说明发生概率。两类都不能直接作为机构立场或具体项目的真实公告。
-- **原文摘录**需要文件版本、页码或段落及原文逐字核对。**忠实转述**还要记录原文在何种人群、比较组、终点和条件下支持转述。目前没有按这两类发布的教学对话。仅有出处、标题或摘要不能自动升级。
-- 577 条结构化引文覆盖案例、指南及审评资料，按引文 ID 计数，可能指向同一篇文献。G35 的产品目录、G46 的机构介绍、G49 的项目页可用于继续检索。引用具体要求时仍需取得带版本的原文。G23 与 G47、G32 与 G44 各有共享链接，不按独立证据累加。
+1. Search by case, guidance or precedent ID, citation ID, PMID or URL. A match can come from the case itself or a related document. Open the case and check the note beside the reference.
+2. Identify the population, intervention, comparator, endpoint and time window. For a regulatory requirement, also check the issuing agency, edition, draft or final status and exact section. A product directory or program home page can help locate a document.
+3. Separate the source from the exercise. A **teaching adaptation** draws on a publication or precedent. A **hypothetical scenario** asks you to reason under stated assumptions. Neither label certifies a quotation or an agency position.
 
-## 补录的五条文献
+The library has 577 citation records. Multiple records can refer to the same paper or guidance. For example, [C106](https://slowmorningbear.github.io/PMx_edu/#/case/C106/act4) and [C109](https://slowmorningbear.github.io/PMx_edu/#/case/C109/act4) both cite [Mould and Upton](https://pubmed.ncbi.nlm.nih.gov/23887688/). Count that paper once.
 
-核对 PubMed 书目信息和摘要，未对全文、监管审评资料或真实临床建议签署认定。每条引文的 note 字段在第四幕显示。表中范围限定到相应摘要的研究目的与结果。
+## Practice with four abstracts
 
-| 课程与文献 | 可用于解释 | 不能据此推断 |
-|---|---|---|
-| C75 [Ferber 2018](https://pubmed.ncbi.nlm.nih.gov/29420838/) | SAD 设计、QT 变异和暴露覆盖影响仿真效能 | 本案采集时序错误真实发生 |
-| C78 [Ye 2025](https://pubmed.ncbi.nlm.nih.gov/40074933/) | 奈韦拉平自诱导及相互作用的 PBPK 情景 | 虚构候选药的诱导时间与暴露降幅 |
-| C80 [Aslamkhan 2024](https://pubmed.ncbi.nlm.nih.gov/38223529/) | 两次研究未复现明显急性肝毒性，观察到线粒体相关标志物 | 标志物等同临床肝衰竭，或可直接给出人体安全剂量 |
-| C94 [Weber 2018](https://pubmed.ncbi.nlm.nih.gov/29298417/) | 特定分子构型减弱外周 Fc 相互作用 | 虚构分子的临床溶血阈值 |
-| C97 [Hauge 2021](https://pubmed.ncbi.nlm.nih.gov/34289755/) | 口服司美格鲁肽合用时总 T4 暴露增加 33%，SNAC 单独合用未见该增加 | 归因于 SNAC，或把另一组五片安慰剂比较当作片剂等效性试验 |
+| Case and source | What the abstract supports | What needs separate evidence |
+| --- | --- | --- |
+| C75 · [Ferber et al.](https://pubmed.ncbi.nlm.nih.gov/29420838/) | Exposure range and QT variability affect the power to detect a drug effect. | The timing of meals, ECGs and blood draws at the fictional study site. |
+| C78 · [Ye et al.](https://pubmed.ncbi.nlm.nih.gov/40074933/) | A physiologically based pharmacokinetic model can illustrate nevirapine autoinduction. | The induction time course and exposure change for the fictional candidate. |
+| C80 · [Aslamkhan et al.](https://pubmed.ncbi.nlm.nih.gov/38223529/) | Two studies found early mitochondrial toxicity markers without reproducing overt acute hepatotoxicity. | A prediction of clinical liver failure or a safe human dose. |
+| C94 · [Weber et al.](https://pubmed.ncbi.nlm.nih.gov/29298417/) | A particular molecular design reduced peripheral Fc interactions. | A clinical threshold for hemolysis with a different molecule. |
 
-在五条新增文献之外，C106 正文引用了 C109 已收录的 [Mould 与 Upton 2013](https://pubmed.ncbi.nlm.nih.gov/23887688/)。C106 另补一条同源引文，保证从本课可以直接定位。构建时检查每个正文 PMID 都出现在本课或关联资料中。
+## Read a guidance document in context
 
-## 维护与复测
+In [C38](https://slowmorningbear.github.io/PMx_edu/#/case/C38/act4), compare G31 and G37 with sections III.D, IV.A–D and IV.I of the [FDA’s 2016 clinical pharmacology guidance](https://www.fda.gov/media/88622/download). Check the assay, design and rationale for bridging to a comparator licensed outside the US. The 80%–125% limits are a starting point in that document. The three-arm exercise sets its own assumptions about protein content adjustment and which comparisons must pass. The power for one comparison cannot tell you the probability that all will pass.
 
-1. 运行 `npm run validate:library`，构建脚本从原始 JSON 生成按课程排列的出处索引。依赖包括本课、直接关联的指南与先例、先例关联的指南。命中说明需要复查该课程，不能证明文献逐句支持全部条目。
-2. [版本文件](../../library/evidence/versions.json)保存经 schema 解析后内容的 SHA-256。变更或缺失的记录会触发待核提示，原始链接未变而远端页面内容更新需另行比对。检查变更与引用范围后，仅更新经比对的版本值，在提交中保留依据。常规构建不覆盖基线。比对一致不授予专业审批。
-3. 运行 `npm test -- tests/libraryValidation.test.ts tests/evidenceRegister.test.ts tests/sourceAttribution.test.ts tests/sourceIntegrity.test.ts`。结构错误阻止生成。临时不可用由外部检查结果单列，默认离线测试不证明链接实时可达。
-
-
-## 历史版本与跨案例来源复查
-
-- 对照 [FDA 2016 年临床药理终稿](https://www.fda.gov/media/88622/download) III.D（第 6–7 页）、IV.A–D（第 9–11 页）和 IV.I（第 13 页）。G31 说明共同测定方法、不同设计适用条件、非美国许可对照的科学相关性与桥接理由。80%–125% 是界值起点。C38 和 G37 中的三臂设计、蛋白含量校正主次及多项同时通过的目标属于教学设定。单项比较的把握度不能代替联合把握度。这里只说明该历史版本。
-- C116 与 C118 的议题分别引用了 G24 与 G32，第四幕已补相应入口。P50 正文提到的 [PMID 33768368](https://pubmed.ncbi.nlm.nih.gov/33768368/) 现可从 C68 和 C104 两条路径追溯。新增的引文与 C68 指向同一文献。
-- 构建时从规范的 PubMed 文章链接补充索引编号，核对显式 PMID 与链接的一致性，检查指南、先例及案例中的 PMID 和议题引用的 G/P 编号。离线测试还对照书目字段、申请号、案卷号及部分版本年份。版本摘要变化与历史复核日期分开记录。
+A dated source check applies only to the items listed. Some checks are automated. Check the full text and the current regulatory position before applying a conclusion outside the lesson.

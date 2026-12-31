@@ -12,7 +12,7 @@ from .c58_inference import Z95, FOCUS
 from .c58_study import FINE, parameters
 from .saem_stability import ROOT, TRUTH, check, read, write
 
-OUTPUT = ROOT/'docs/reviews/a4a058e'
+OUTPUT = ROOT/'tests/fixtures/nonmem/c58'
 TARGET = coordinates(TRUTH)
 
 

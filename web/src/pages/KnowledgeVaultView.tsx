@@ -192,8 +192,8 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
             active={tab === 'audit'}
             onClick={() => setTab('audit')}
             icon={FileCheck2}
-            shortLabel={t("复核台账", "Reviews")}
-            label={`${t('复核台账', 'Review log')} (${LIBRARY_COUNTS.auditEntries})`}
+            shortLabel={t("资料核查", "Sources")}
+            label={`${t('资料核查', 'Source checks')} (${LIBRARY_COUNTS.auditEntries})`}
           />
         </nav>
         {search && q && <p role="status" className="mt-3 text-sm text-slate-600">
@@ -363,24 +363,24 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
             <div>
               <div className="flex items-center gap-2 text-sm font-bold text-emerald-800">
                 <ShieldCheck className="h-5 w-5 text-emerald-600" />
-                {t("历史复核与更正记录", "Review and correction history")}
+                {t("资料核查与更正", "Source checks and corrections")}
               </div>
               <p className="mt-1 text-xs text-slate-600">{vault.ledger.policySummary}</p>
             </div>
             <span className="font-mono text-xs text-slate-500">
-              Last Updated: {vault.ledger.lastUpdated}
+              {t('更新日期', 'Last updated')} · {vault.ledger.lastUpdated}
             </span>
           </div>
 
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[52rem] text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase text-slate-500">
                 <tr>
-                  <th className="px-3 py-2.5">Item ID</th>
-                  <th className="px-3 py-2.5">Type</th>
+                  <th className="min-w-32 px-3 py-2.5">{t('资料编号', 'Item ID')}</th>
+                  <th className="px-3 py-2.5">{t('类别', 'Type')}</th>
                   <th className="px-3 py-2.5">{t("历史状态", "Status at review")}</th>
-                  <th className="px-3 py-2.5">Auditor & Date</th>
-                  <th className="px-3 py-2.5">Checks & Corrections</th>
+                  <th className="min-w-40 px-3 py-2.5">{t('核查方式与日期', 'Review method and date')}</th>
+                  <th className="px-3 py-2.5">{t('核查内容与更正', 'Checks and corrections')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -389,8 +389,8 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                     <td className="px-3 py-2.5 font-mono font-bold text-slate-900">
                       {entry.itemId}
                     </td>
-                    <td className="px-3 py-2.5 text-slate-600">{entry.itemType}</td>
-                    <td className="px-3 py-2.5">
+                    <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{entry.itemType}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5">
                       <VerificationBadge status={entry.status} />
                     </td>
                     <td className="px-3 py-2.5 text-slate-600">
