@@ -16,6 +16,8 @@ it('renders every lesson formula and inline command without exposing raw TeX in 
         const html = renderToStaticMarkup(createElement(FormulaText, { text }));
         const plain = html.replace(/<annotation\b[^>]*>.*?<\/annotation>/g, '').replace(/<[^>]*>/g, '');
         expect(plain, c.id + ' ' + text).not.toMatch(/\\[a-zA-Z%,;!]|_[a-zA-Z0-9]/);
+        // KaTeX may emit a literal caret for a hat accent.
+        if (!html.includes('katex')) expect(plain, c.id + ' ' + text).not.toContain('^');
         expect(html, c.id).not.toContain('katex-error');
       }
     }
@@ -33,4 +35,10 @@ it('keeps ordinary text and invalid input as escaped React text', () => {
 it('keeps multi-letter indices together in plain variable labels', () => {
   const label = renderToStaticMarkup(createElement(FormulaText, { text: 'k_inact / K_I 和 F_g,0' }));
   expect(label).toBe('k<sub>inact</sub> / K<sub>I</sub> 和 F<sub>g,0</sub>');
+});
+
+it('renders the complete exponent in plain labels, rates and decay factors', () => {
+  const text = 'J_k^T、WT^0.55、h^-1、2^(−24/144)、(Circ0/Circ)^γ';
+  const html = renderToStaticMarkup(createElement(FormulaText, { text }));
+  expect(html).toBe('J<sub>k</sub><sup>T</sup>、WT<sup>0.55</sup>、h<sup>-1</sup>、2<sup>(−24/144)</sup>、(Circ0/Circ)<sup>γ</sup>');
 });

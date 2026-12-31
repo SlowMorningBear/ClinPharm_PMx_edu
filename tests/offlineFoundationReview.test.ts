@@ -70,6 +70,8 @@ it('validates before exporting BOM-prefixed CSV in booklet order', async () => {
 
 it.each(['1', '待核'])('requires evidence for %s even in saved drafts', async choice => {
   const { nodes, input, save, load, downloaded } = openPage();
+  let focusCount = 0;
+  nodes.reason.focus = () => { focusCount++; };
   input('choice', choice);
   input('seen', '否');
   for (const reason of [' ', '无', '  无　']) {
@@ -80,6 +82,7 @@ it.each(['1', '待核'])('requires evidence for %s even in saved drafts', async 
     expect(nodes.status.textContent).toContain('Q01 未完成');
     expect(downloaded().type).toContain('json');
   }
+  expect(focusCount).toBe(3);
   input('reason', '无对照组，需核对。');
   expect(nodes.progress.textContent).toBe('已完成 1 / 2');
 });

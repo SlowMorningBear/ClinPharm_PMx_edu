@@ -117,7 +117,9 @@ export function importLearningProfileJson(raw: string): LearningProfile | null {
       completedCaseIds: [...new Set(data.completedCaseIds)],
       completedClinicIds: [...new Set(data.completedClinicIds)],
       caseDecisions: data.caseDecisions ?? {},
-      campaignRuns: [...runs.values()],
+      // The next completed run evicts the last entry. Imported records may
+      // arrive out of order or with ISO timestamps using different offsets.
+      campaignRuns: [...runs.values()].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)),
       lastVisitedCaseId: data.lastVisitedCaseId,
     };
   } catch {

@@ -365,7 +365,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                 </p>
               ) : (
                 <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
-                  {profile.campaignRuns.slice(0, 5).map((run) => (
+                  {profile.campaignRuns.map((run) => (
                     <div
                       key={run.id}
                       className="flex items-center justify-between rounded-xl border border-[#e8eaed] bg-[#f8f9fa] px-2.5 py-1.5 text-[11px]"

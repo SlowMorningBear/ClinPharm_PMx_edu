@@ -135,6 +135,15 @@ describe('Local profiles and imports', () => {
     expect(readProfile(db).profile).toEqual(wrong);
   });
 
+  it('refuses a stale import when only the backup changed after preview', () => {
+    const db = storage(JSON.stringify(wrong));
+    const initial = readProfile(db);
+    db.setItem('pmx_edu_before_import', JSON.stringify(recordMainDecision(wrong, 'C69', 'OPT_A', 'OPTIMAL')));
+    const before = new Map(db.data);
+    expect(persistProfile(initial, createEmptyProfile(), 'replace', db).error).toContain('另一个页面');
+    expect(db.data).toEqual(before);
+  });
+
   it('recovers from disabled storage and failed writes, including failed imports', () => {
     const db = storage();
     const limited = { ...db, setItem: () => { throw Error('quota'); } };
@@ -238,6 +247,22 @@ describe('Local profiles and imports', () => {
       expect(computeCompetencyRadar(restored, CASE_SUMMARIES).find(d => d.id === 'war_room_campaign'))
         .toMatchObject({ attemptedDecisions: Math.min(i, 30), completedCases: i <= 30 ? 2 : 1, score: i <= 30 ? 80 : 51 });
     }
+  });
+
+  it('shows all retained runs and evicts the oldest after an unordered import', () => {
+    const campaignRuns = Array.from({ length: 30 }, (_, i) => ({
+      ...run, id: 'r' + i, codeName: 'case-' + i,
+      timestamp: i === 0 ? '2024-02-01T00:00:00+08:00' : new Date(Date.UTC(2024, 0, i + 1)).toISOString(),
+    }));
+    const p = parse({ ...createEmptyProfile(), campaignRuns })!;
+    expect(p.campaignRuns[0].id).toBe('r0');
+    expect(p.campaignRuns.at(-1)?.id).toBe('r1');
+    const html = renderToStaticMarkup(createElement(CompetencyRadarPanel, {
+      profile: p, onImportProfile: () => true, onOpenCase: () => {}, onLaunchCampaign: () => {}, onOpenTrack: () => {},
+    }));
+    expect(html.match(/case-\d+/g)).toEqual(p.campaignRuns.map(r => r.codeName));
+    const next = recordCampaignRun(p, { ...run, runId: 'new' });
+    expect(next.campaignRuns.map(r => r.id)).toEqual(['new', ...p.campaignRuns.slice(0, 29).map(r => r.id)]);
   });
 
   it('deduplicates by run ID, retaining distinct same-score runs and the newest 30', () => {
