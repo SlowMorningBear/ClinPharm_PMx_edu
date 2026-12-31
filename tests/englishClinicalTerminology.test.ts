@@ -46,12 +46,16 @@ function checkPair(zh: string, en: string): string[] {
     /(?:BLA|NDA)\s*[#:]?\s*(\d{5,6})/gi,
     /ICH\s+([MQES]\d{1,2}[A-Z]?)\b/gi,
     /(?:FDA|EMA|PMDA|ICH|CDE|NMPA|CBER)\s*(?:[A-Z]\d{1,2}[A-Z]?)?[(\s]*(20[012]\d)/g,
+    /\b([A-Z]{2,}-\d{3,4})\b/g,
     /(NCT\d{8})/gi,
     /(10\.\d{4,6}\/[a-z0-9._/()-]+)/gi,
   ]) {
     for (const [, id] of source.matchAll(pattern)) {
       const token = id.toUpperCase().replace(/[.)]+$/, '');
-      if (!target.includes(token) || (/^\d+$/.test(token) && !new RegExp('(?<![0-9])' + token + '(?![0-9])').test(target))) {
+      const exactCode = /^(?:[A-Z]{2,}-|NCT)\d+$/.test(token);
+      if (!target.includes(token)
+        || (/^\d+$/.test(token) && !new RegExp('(?<![0-9])' + token + '(?![0-9])').test(target))
+        || (exactCode && !new RegExp('\\b' + token + '\\b').test(target))) {
         problems.push('citation ' + token);
       }
     }
@@ -82,6 +86,8 @@ describe('clinical terminology and references in the English edition', () => {
   });
 
   it('detects changed identifiers and partial numerical matches', () => {
+    expect(checkPair('VTX-301 起始剂量', 'Initial dose of VTX-302')).toEqual(['citation VTX-301']);
+    expect(checkPair('VTX-301', 'VTX-3014')).toEqual(['citation VTX-301']);
     expect(checkPair('NATALEE 试验', 'NATALE trial')).toEqual(['NATALEE']);
     expect(checkPair('PMID：29451320，ICH M12', 'PMID 294513201 and ICH M13'))
       .toEqual(['citation 29451320', 'citation M12']);

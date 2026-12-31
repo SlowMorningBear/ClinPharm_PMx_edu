@@ -6,12 +6,12 @@ This review compares the English edition with the Chinese course at [0ae29d9](ht
 
 | Material | Fields compared | English fields revised |
 | --- | ---: | ---: |
-| 118 cases, including teaching notes and simulator exercises | 21,717 | 9,194 |
+| 118 cases, including teaching notes and simulator exercises | 21,717 | 9,321 |
 | 56 guidance documents | 651 | 591 |
 | 58 regulatory precedents | 749 | 742 |
 | 6 team playbooks | 90 | 43 |
 | Review log | 20 | 20 |
-| **Total** | **23,227** | **10,590** |
+| **Total** | **23,227** | **10,717** |
 
 The comparison covered all fields. Editorial work concentrated on scientific meaning, clinical terminology, interpretation of model outputs, study designs, regulatory questions and cited evidence. The team also checked labels, charts, units and explanations across the 40 simulator types. The calculations, answer tolerances and code samples retain their existing values. The English teaching text includes machine-assisted drafts. Long narratives and some alternative responses received automated checks and selective editing. This review does not certify every sentence independently or revalidate every external publication.
 
@@ -58,6 +58,6 @@ The review changed 50 Chinese fields across sixteen cases and updated their Engl
 
 ## Repeating the review
 
-Run `npm run validate:library` and `npx vitest run tests/englishContent.test.ts tests/englishClinicalTerminology.test.ts`. The tests check source alignment, selected drug names, trough terminology, dose units, citation identifiers, graded choices, code and numerical examples. C25 integrates the two normal tails. C56 uses an exact binomial sum. C88 compares the predicted peak with the protocol limit. C96 checks occupancy against current total target. For a change to a translated field, read the entire source and its English rendering together and check which population, arm and time point each number describes. The presence of a number in both paragraphs cannot establish that relationship.
+Run `npm run validate:library` and `npx vitest run tests/englishContent.test.ts tests/englishClinicalTerminology.test.ts`. The tests check source alignment, selected drug names, trough terminology, dose units, citation identifiers, investigational drug codes, graded choices, code and numerical examples. C25 integrates the two normal tails. C56 uses an exact binomial sum. C88 compares the predicted peak with the protocol limit. C96 checks occupancy against current total target. For a change to a translated field, read the entire source and its English rendering together and check which population, arm and time point each number describes. The presence of a number in both paragraphs cannot establish that relationship.
 
 Follow the [release checks](localization.md#changing-a-lesson) for both languages. Test an unanswered question, a selected option, graded feedback, an edited simulator and an unfinished worksheet. The language switch should preserve the URL, selection, score, readings and draft. Avoid converting learner-entered text or changing the shared progress keys.
