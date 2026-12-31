@@ -22,6 +22,8 @@ interface LifecycleMapViewProps {
   profile: LearningProfile;
   onImportProfile: (next: LearningProfile) => boolean;
   backup?: LearningProfile;
+  unreadable?: 'corrupt' | 'protected';
+  original?: string | null;
   onOpenCase: (caseId: string, act?: number, question?: string) => void;
   onOpenCatalog: (opts?: { track?: TrackId | 'ALL'; phase?: DevelopmentPhase | 'ALL' }) => void;
   onLaunchCampaign: () => void;
@@ -34,6 +36,8 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   profile,
   onImportProfile,
   backup,
+  unreadable,
+  original,
   onOpenCase,
   onOpenCatalog,
   onLaunchCampaign,
@@ -82,6 +86,8 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
             profile={profile}
             onImportProfile={onImportProfile}
             backup={backup}
+            unreadable={unreadable}
+            original={original}
             onOpenCase={onOpenCase}
             onOpenTrack={(trackId) => onOpenCatalog({ track: trackId, phase: 'ALL' })}
             onLaunchCampaign={onLaunchCampaign}

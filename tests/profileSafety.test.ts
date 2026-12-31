@@ -168,6 +168,78 @@ describe('Local profiles and imports', () => {
     expect(readProfile(db).backup).toEqual(initial.profile);
   });
 
+  it.each(['{', '', '{"schemaVersion":2}'])('restores only on confirmation and preserves both originals: %s', raw => {
+    const db = storage();
+    db.setItem(PROFILE_KEY, raw);
+    const valid = JSON.stringify(wrong, null, 2);
+    db.setItem('pmx_edu_before_import', valid);
+    const start = readProfile(db);
+    expect(start.unreadable).toBe('corrupt');
+    expect(start.backup).toEqual(wrong);
+    expect(persistProfile(start, wrong, 'save', db).error).toBeTruthy();
+    expect(db.getItem(PROFILE_KEY)).toBe(raw);
+    expect(persistProfile(start, start.backup!, 'replace', db).error).toBeUndefined();
+    expect(readProfile(db)).toMatchObject({ profile: wrong, original: raw, backupRaw: valid });
+  });
+
+  it('accepts a validated external recovery when the local backup is invalid', () => {
+    const db = storage('broken');
+    db.setItem('pmx_edu_before_import', 'broken too');
+    const start = readProfile(db);
+    expect(start.backup).toBeUndefined();
+    expect(persistProfile(start, wrong, 'replace', db).error).toBeUndefined();
+    expect(readProfile(db)).toMatchObject({ profile: wrong, original: 'broken' });
+  });
+
+  it.each([{ schemaVersion: 3 }, { schemaVersion: 'next' },
+    { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, questionRevision: 42 } } } },
+  ])('refuses to overwrite an unsupported version %i even with a valid backup', value => {
+    const db = storage(JSON.stringify(value));
+    db.setItem('pmx_edu_before_import', JSON.stringify(wrong));
+    const start = readProfile(db);
+    expect(start.unreadable).toBe('protected');
+    expect(persistProfile(start, start.backup!, 'replace', db).error).toBeTruthy();
+    expect(db.getItem(PROFILE_KEY)).toBe(JSON.stringify(value));
+  });
+
+  it.each([PROFILE_KEY, 'pmx_edu_before_import', 'pmx_edu_before_recovery'])('checks for changes to %s during recovery', key => {
+    const db = storage('broken');
+    const start = readProfile(db);
+    db.setItem(key, 'other tab');
+    const before = new Map(db.data);
+    expect(persistProfile(start, wrong, 'replace', db).error).toContain('另一个页面');
+    expect(db.data).toEqual(before);
+  });
+
+  it.each([PROFILE_KEY, 'pmx_edu_before_recovery'])('rolls back recovery on quota error writing %s and keeps autosave blocked', blocked => {
+    const db = storage('broken');
+    db.setItem('pmx_edu_before_import', JSON.stringify(wrong));
+    db.setItem('pmx_edu_before_recovery', 'prior');
+    const before = new Map(db.data);
+    const full = { ...db, setItem(key: string, value: string) {
+      if (key === blocked) throw Error('quota');
+      db.setItem(key, value);
+    } };
+    const failed = persistProfile(readProfile(db), wrong, 'replace', full);
+    expect(failed.error).toBeTruthy();
+    expect(persistProfile(failed, wrong, 'save', db).error).toBeTruthy();
+    expect(db.data).toEqual(before);
+    expect(persistProfile(failed, wrong, 'replace', db).error).toBeUndefined();
+  });
+
+  it('scores and exports only the latest 30 finished campaigns', () => {
+    let p = recordCampaignRun(createEmptyProfile(), { ...run, runId: 'r1', overallScore: 90 });
+    for (let i = 2; i <= 31; i++) {
+      p = recordCampaignRun(p, { ...run, runId: 'r' + i, archetypeId: 'TOPO1_ADC', overallScore: 60 });
+      if (i < 29) continue;
+      const restored = importLearningProfileJson(exportLearningProfileJson(p))!;
+      expect(restored).toEqual(p);
+      expect(Math.max(...restored.campaignRuns.map(r => r.overallScore))).toBe(i <= 30 ? 90 : 60);
+      expect(computeCompetencyRadar(restored, CASE_SUMMARIES).find(d => d.id === 'war_room_campaign'))
+        .toMatchObject({ attemptedDecisions: Math.min(i, 30), completedCases: i <= 30 ? 2 : 1, score: i <= 30 ? 80 : 51 });
+    }
+  });
+
   it('deduplicates by run ID, retaining distinct same-score runs and the newest 30', () => {
     let p = createEmptyProfile();
     for (let i = 1; i <= 35; i++) p = recordCampaignRun(p, { ...run, runId: 'r' + i });
@@ -185,6 +257,7 @@ describe('Local profiles and imports', () => {
     }));
     const empty = createEmptyProfile();
     expect(render(empty)).toContain('暂无数据');
+    expect(render(empty)).toContain('模拟盘统计和导出只取最近 30 局');
     expect(computeCompetencyRadar(empty, CASE_SUMMARIES).every(d => !d.hasEvidence)).toBe(true);
     expect(render(empty)).toContain('暂无待复盘错题');
     expect(render(wrong)).toContain('错题 (1)');

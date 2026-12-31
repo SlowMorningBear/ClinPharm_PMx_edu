@@ -1,3 +1,4 @@
+import { hasUnknownVersion } from './profileCodec';
 import { createEmptyProfile, exportLearningProfileJson, importLearningProfileJson, type LearningProfile } from './learningProfile';
 
 // Preserve the existing storage key so a V1 profile can be read in place.
@@ -11,23 +12,34 @@ export interface ProfileSnapshot {
   raw: string | null;
   error?: string;
   backup?: LearningProfile;
+  backupRaw?: string | null;
+  original?: string | null;
+  unreadable?: 'corrupt' | 'protected';
 }
 const unavailable = '浏览器限制了本地存储，或可用空间不足。请下载当前档案，恢复存储权限或清理空间后重试。';
+const conflict = '另一个页面已修改档案。请先下载本页记录，再刷新读取最新版本。';
+const ORIGINAL = 'pmx_edu_before_recovery';
 
 export function readProfile(storage?: StoragePort): ProfileSnapshot {
   try {
     const db = storage ?? window.localStorage;
     const raw = db.getItem(PROFILE_KEY);
+    const backupRaw = db.getItem(PREVIOUS);
+    const backup = backupRaw ? importLearningProfileJson(backupRaw) ?? undefined : undefined;
+    const original = db.getItem(ORIGINAL);
     const legacy = raw === null ? db.getItem(LEGACY) : null;
-    let data = raw;
-    if (legacy !== null) data = '{"completedCaseIds":' + legacy + '}';
+    const data = legacy === null ? raw : '{"completedCaseIds":' + legacy + '}';
     const profile = data === null ? createEmptyProfile() : importLearningProfileJson(data);
-    if (!profile) return {
-      profile: createEmptyProfile(), raw,
-      error: '已保存的档案损坏或来自更高版本。已停止自动保存，原文件保持不变。',
+    const files = { raw, backupRaw, backup, original };
+    if (profile) return { ...files, profile };
+    if (raw === null || hasUnknownVersion(raw)) return {
+      ...files, profile: createEmptyProfile(), unreadable: 'protected',
+      error: '档案版本不兼容，已停止写入。请使用兼容版本打开原档案。',
     };
-    const before = db.getItem(PREVIOUS);
-    return { profile, raw, backup: before ? importLearningProfileJson(before) ?? undefined : undefined };
+    return {
+      ...files, profile: createEmptyProfile(), unreadable: 'corrupt',
+      error: '档案损坏，已停止自动保存。请在概览的「六维练习记录」中恢复备份或导入档案。',
+    };
   } catch {
     return { profile: createEmptyProfile(), raw: null, error: unavailable };
   }
@@ -36,38 +48,55 @@ export function readProfile(storage?: StoragePort): ProfileSnapshot {
 export function persistProfile(
   previous: ProfileSnapshot, next: LearningProfile, mode: 'save' | 'replace' | 'undo', storage?: StoragePort,
 ): ProfileSnapshot {
-  // An import is transactional from the UI's point of view. Ordinary work
-  // remains available for download/retry even if the device is full.
   const failure = (error: string) => ({
     ...previous, profile: mode === 'save' ? next : previous.profile, error,
   });
-  if (previous.error && previous.error !== unavailable) return failure(previous.error);
+  const recovering = previous.unreadable === 'corrupt' && mode === 'replace';
+  if (previous.unreadable && !recovering) return failure(previous.error!);
+  if (!recovering && previous.error && previous.error !== unavailable) return failure(previous.error);
   try {
     const db = storage ?? window.localStorage;
-    if (db.getItem(PROFILE_KEY) !== previous.raw) {
-      return failure('另一个页面已修改档案。请先下载本页记录，再刷新读取最新版本。');
-    }
+    const stale = () => db.getItem(PROFILE_KEY) !== previous.raw
+      || (recovering && db.getItem(PREVIOUS) !== previous.backupRaw);
+    if (stale()) return failure(conflict);
     const raw = JSON.stringify(next);
     if (!importLearningProfileJson(raw)) return failure('档案未通过校验，已保留原文件。');
-    if (mode === 'replace') {
-      // A quota failure on the second key must not discard the only pre-import copy.
-      const before = db.getItem(PREVIOUS);
-      const backup = JSON.stringify(previous.profile);
-      db.setItem(PREVIOUS, backup);
-      try {
+    if (mode !== 'replace') {
+      db.setItem(PROFILE_KEY, raw);
+      return { ...previous, profile: next, raw, error: undefined };
+    }
+
+    // Keep the last valid backup intact during recovery. Archive the exact
+    // unreadable string separately, including an empty or truncated file.
+    const key = recovering ? ORIGINAL : PREVIOUS;
+    const before = db.getItem(key);
+    if (recovering && before !== previous.original) return failure(conflict);
+    const copy = recovering ? previous.raw! : JSON.stringify(previous.profile);
+    db.setItem(key, copy);
+    let changed = false;
+    try {
+      changed = stale();
+      if (db.getItem(key) !== copy) return failure(conflict);
+      if (!changed) {
         db.setItem(PROFILE_KEY, raw);
-      } catch {
-        try {
-          if (db.getItem(PREVIOUS) !== backup) return failure('另一页面修改了备份，请刷新后核对档案。');
-          if (before === null) db.removeItem(PREVIOUS);
-          else db.setItem(PREVIOUS, before);
-        } catch {
-          return failure('替换未完成，无法还原旧备份。请先下载本页记录并核对存储权限。');
-        }
-        return failure(unavailable);
+        return {
+          profile: next, raw,
+          backup: recovering ? previous.backup : previous.profile,
+          backupRaw: recovering ? previous.backupRaw : copy,
+          original: recovering ? copy : previous.original,
+        };
       }
-    } else db.setItem(PROFILE_KEY, raw);
-    return { profile: next, raw, backup: mode === 'replace' ? previous.profile : previous.backup };
+    } catch {
+      // Roll back only our own write, even if the final setItem exceeded quota.
+    }
+    try {
+      if (db.getItem(key) !== copy) return failure(conflict);
+      if (before === null) db.removeItem(key);
+      else db.setItem(key, before);
+    } catch {
+      return failure('替换未完成，无法还原旧备份。请先下载本页记录并核对存储权限。');
+    }
+    return failure(changed ? conflict : unavailable);
   } catch {
     return failure(unavailable);
   }

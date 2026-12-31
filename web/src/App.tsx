@@ -92,7 +92,7 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
-  const { profile, save: setProfile, replace, error: storageError, raw, backup } = useLearningProfile();
+  const { profile, save: setProfile, replace, error: storageError, raw, backup, unreadable, original } = useLearningProfile();
 
   const go = useCallback((state: Partial<AppRouteState> & { tab: NavTab }, scroll = false) => {
     const hash = buildHashUrl(state);
@@ -217,8 +217,8 @@ export const App: React.FC = () => {
           <p>当前更改未保存。{storageError}</p>
           <div className="mt-2 flex flex-wrap gap-4 font-medium underline">
             <button onClick={() => downloadProfile(profile)}>下载本页记录</button>
-            {raw && <button onClick={() => downloadProfile(raw)}>下载原档案</button>}
-            <button onClick={() => setProfile(p => p)}>重试保存</button>
+            {raw !== null && <button onClick={() => downloadProfile(raw)}>下载原档案</button>}
+            {!unreadable && <button onClick={() => setProfile(p => p)}>重试保存</button>}
             <button onClick={() => window.location.reload()}>刷新并读取已存档案</button>
           </div>
         </div>
@@ -248,6 +248,8 @@ export const App: React.FC = () => {
               return true;
             }}
             backup={backup}
+            unreadable={unreadable}
+            original={original}
             onOpenCase={handleOpenCase}
             onOpenCatalog={handleOpenCatalog}
             onLaunchCampaign={() => navigateTab('campaign')}
