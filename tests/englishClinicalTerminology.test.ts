@@ -12,6 +12,9 @@ const records = (name: string) => readdirSync('library/' + name)
 function checkPair(zh: string, en: string): string[] {
   const problems: string[] = [];
   const terms: [RegExp, RegExp, string][] = [
+    [/DeLLphi-301/, /\bDeLLphi-301\b/, 'DeLLphi-301'],
+    [/NATALEE/i, /\bNATALEE\b/, 'NATALEE'],
+    [/DEVOTE/, /\bDEVOTE\b/, 'DEVOTE'],
     [/谷浓/, /trough|\bC_?(?:min|τ|tr)|minimum/i, 'trough concentration'],
     [/酮康唑/, /\bketoconazole\b/i, 'ketoconazole'],
     [/利托那韦/, /\britonavir\b/i, 'ritonavir'],
@@ -79,6 +82,7 @@ describe('clinical terminology and references in the English edition', () => {
   });
 
   it('detects changed identifiers and partial numerical matches', () => {
+    expect(checkPair('NATALEE 试验', 'NATALE trial')).toEqual(['NATALEE']);
     expect(checkPair('PMID：29451320，ICH M12', 'PMID 294513201 and ICH M13'))
       .toEqual(['citation 29451320', 'citation M12']);
     expect(checkPair('BLA 761195，ICH M10', 'ICH M10 and BLA #761195')).toEqual([]);
@@ -135,6 +139,35 @@ describe('case calculations in both languages', () => {
       expect(issue.provenanceBasisZh).toContain('2.3');
       expect(issue.quantitativeDesignSpecZh).toContain('2.2');
       expect(issue.quantitativeDesignSpecZh).not.toContain('ADC-free MMAE');
+    }
+  });
+
+  it('distinguishes labeled NATALEE data and the US high-dose nusinersen revision', () => {
+    for (const dossier of dossiers('C30')) {
+      const source = dossier.lifecycleIssues[2].provenanceBasisZh;
+      for (const value of ['NATALEE', '2,494', '>500 ms', (8 / 2494 * 100).toFixed(1) + '%']) {
+        expect(source).toContain(value);
+      }
+    }
+    for (const dossier of dossiers('C43')) {
+      const source = dossier.lifecycleIssues[0].provenanceBasisZh;
+      expect(source).toMatch(/2026 年 3 月|March 2026/);
+      expect(source).toMatch(/DEVOTE.*50 mg.*28 mg/);
+      expect(source).not.toContain('2024–2025');
+    }
+  });
+
+  it('C96 uses the current total target as the denominator for occupancy', () => {
+    const fractionFreeAtDay15 = (1 - 0.58) / 1.8;
+    const occupancy = (100 * (1 - fractionFreeAtDay15)).toFixed(1);
+    for (const dossier of dossiers('C96')) {
+      const issue = dossier.lifecycleIssues[0];
+      for (const value of ['58%', '42%', 'Free(t)/Total(t)', '0.42/1.8', occupancy + '%']) {
+        expect(issue.triggerContextZh).toContain(value);
+      }
+      const example = issue.miniDecision.options[1].rationaleZh;
+      expect(example).toContain('91%');
+      expect(example).toContain(Math.round((1 - 0.91) * 2 * 100) + '%');
     }
   });
 
