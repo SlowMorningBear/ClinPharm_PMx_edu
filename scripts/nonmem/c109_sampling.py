@@ -12,7 +12,7 @@ import numpy as np
 from .c109_data import DESIGN, OUTPUT, SEED, TIMES, course, write
 from .c109_fit import NAMES, START, grid, internal, location, natural, objective, optimize, profile
 
-HERE = OUTPUT.parent/'4204924'
+HERE = OUTPUT/'sampling'
 FRESH = range(109000, 109256)
 CROSSED = FRESH[:48]
 FINE = FRESH[::16]

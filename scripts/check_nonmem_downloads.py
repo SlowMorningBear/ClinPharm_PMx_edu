@@ -37,7 +37,7 @@ def check(page, site, case, code, theme, out):
         title = '区间复核' if case == 'C58' else '完整拟合'
         review = card.get_by_role('link', name=title, exact=True)
         assert review.evaluate("a => a.getClientRects().length === 1"), (case, theme, 'split link')
-        target = 'docs/reviews/' + ('a4a058e/c58.md' if case == 'C58' else '4204924/README.md')
+        target = f'docs/models/{case.lower()}.zh-CN.md'
         assert review.get_attribute('href') == 'https://github.com/SlowMorningBear/PMx_edu/blob/main/' + target
         assert (Path(__file__).resolve().parents[1] / target).is_file()
         if case == 'C109':

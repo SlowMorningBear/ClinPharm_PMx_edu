@@ -90,5 +90,10 @@ it('translates every code card and leaves all scripts, data headers and examples
     const snippet = { ...raw, title: caseId, purposeZh: 'Example' };
     const card = english(createElement(CourseArtifactCard, { caseId, index: 0, snippet }));
     expect(card, caseId).not.toMatch(han);
+    if (caseId === 'C58' || caseId === 'C109') {
+      const guide = 'docs/models/' + caseId.toLowerCase() + '.md';
+      expect(card).toContain('href="https://github.com/SlowMorningBear/PMx_edu/blob/main/' + guide + '"');
+      expect(readFileSync(guide, 'utf8')).toContain('# ' + caseId);
+    }
   }
 });

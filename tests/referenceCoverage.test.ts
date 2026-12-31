@@ -3,9 +3,9 @@ import { expect, it } from 'vitest';
 
 // The reviewed metadata lives outside the web bundle. No external service is
 // needed in CI. A source change requires checking the corresponding row again.
-const dir = 'docs/reviews/ee9abce/';
-function rows(file: string, folder = dir): Record<string, string>[] {
-  const [head, ...lines] = readFileSync(folder + file + '.tsv', 'utf8').trimEnd().split(/\r?\n/);
+const dir = 'tests/fixtures/evidence/';
+function rows(file: string): Record<string, string>[] {
+  const [head, ...lines] = readFileSync(dir + file + '.tsv', 'utf8').trimEnd().split(/\r?\n/);
   const keys = head.split('\t');
   return lines.map(line => {
     const fields = line.split('\t');
@@ -117,13 +117,19 @@ it('maps the individual science notes to the correct lesson, simulator and local
     expect(row.citations.split(' '), item.id).toEqual(item.citations.map(x => x.id));
     expect(row.finding.trim().length, item.id).toBeGreaterThan(0);
   }
-  const table = readFileSync(dir + 'models.md', 'utf8');
-  const types = [...table.matchAll(/^\| \d+ \| \x60(\w+)\x60<br>/gm)].map(m => m[1]);
-  expect(types.sort()).toEqual([...new Set(cases.map(x => x.simulator))].sort());
+  for (const name of ['README.md', 'README.zh-CN.md']) {
+    const table = readFileSync('docs/models/' + name, 'utf8');
+    const models = [...table.matchAll(/^\| \d+ \| \x60(\w+)\x60<br>([^|]+)\|/gm)];
+    expect(models.map(m => m[1]).sort()).toEqual([...new Set(cases.map(x => x.simulator))].sort());
+    for (const [, type, ids] of models) {
+      expect(ids.trim().split(/\s+/).sort(), name + ' ' + type)
+        .toEqual(cases.filter(row => row.simulator === type).map(row => row.case).sort());
+    }
+  }
 });
 
 it('pairs one bounded scientific claim per case with a citation from that same lesson', () => {
-  const ledger = rows('../193e243/claims');
+  const ledger = rows('claims');
   expect(ledger.map(r => r.case)).toEqual(lessons.map(c => c.id).sort((a, b) => +a.slice(1) - +b.slice(1)));
   for (const entry of ledger) {
     const item = lessons.find(c => c.id === entry.case)!;
@@ -136,9 +142,8 @@ it('pairs one bounded scientific claim per case with a citation from that same l
 });
 
 it('links every lesson, downloaded language and source list to the correct simulator review', () => {
-  const folder = 'docs/reviews/a4489df/';
-  const notes = rows('lessons', folder);
-  const simulations = rows('simulators', folder);
+  const notes = rows('lessons');
+  const simulations = rows('simulators');
   expect(notes.map(n => n.case).sort()).toEqual(lessons.map(l => l.id).sort());
   expect(simulations.map(m => m.simulator).sort()).toEqual([...new Set(notes.map(n => n.simulator))].sort());
   for (const row of notes) {

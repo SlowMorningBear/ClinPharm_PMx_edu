@@ -11,7 +11,7 @@ import {
   type PopPkModelSpec,
 } from '../web/src/engine/campaignEngine';
 
-// Same input convention as campaignEngine.test.ts and the bdc95a9 review.
+// Same input convention as campaignEngine.test.ts.
 // These tests check the simulator's own teaching rules, not regulatory criteria.
 function reviewSpec({ physics }: CampaignAsset): PopPkModelSpec {
   const has = (cause: CohortConfounderCause) =>
@@ -26,7 +26,7 @@ function reviewSpec({ physics }: CampaignAsset): PopPkModelSpec {
   };
 }
 
-describe('Campaign teaching consistency (review bdc95a9)', () => {
+describe('Campaign teaching consistency', () => {
   it.each([
     { label: 'original seeds, M1', count: 100, holdout: false },
     { label: 'held-out seeds, M3', count: 20, holdout: true },

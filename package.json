@@ -13,7 +13,7 @@
     "validate:library": "npx tsx scripts/validate_library.ts",
     "verify:math": "python3 scripts/verify_math_models.py && node --import tsx scripts/check_display_sweeps.ts && npm run verify:nonmem",
     "verify:nonmem": "python3 -B scripts/test_course_nonmem.py && python3 -B scripts/check_course_nonmem.py --population && npm run verify:population",
-    "verify:population": "python3 -B scripts/check_secondary_population.py && python3 -B -m scripts.nonmem.saem_stability check --out docs/reviews/193e243 && python3 -B -m scripts.nonmem.c58_review && python3 -B scripts/test_c58_inference.py && python3 -B scripts/test_c109.py && npm run verify:c109",
+    "verify:population": "python3 -B scripts/check_secondary_population.py && python3 -B -m scripts.nonmem.saem_stability check --out tests/fixtures/nonmem/c58/saem && python3 -B -m scripts.nonmem.c58_review && python3 -B scripts/test_c58_inference.py && python3 -B scripts/test_c109.py && npm run verify:c109",
     "verify:c109": "python3 -B -m scripts.nonmem.c109_check && python3 -B -m scripts.nonmem.c109_review && python3 -B -m scripts.nonmem.c109_compare && python3 -B scripts/test_c109_review.py",
     "verify:r": "node --import tsx scripts/check_course_r.ts && node --import tsx scripts/check_course_mrgsolve.ts && python3 -B scripts/check_course_nonmem.py --mrgsolve --nlme",
     "verify:all": "npm run validate:library && npm run verify:math && npm run test && npm run build"

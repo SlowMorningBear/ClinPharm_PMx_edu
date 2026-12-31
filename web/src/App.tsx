@@ -360,7 +360,7 @@ function Workspace({ switchLanguage }: { switchLanguage: () => void }) {
           <div className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-[#137333]" />
             <span>
-              PMx_edu · {t(`${LIBRARY_COUNTS.auditEntries} 条历史台账记录，含批次记录（仅供临床药理教学与培训）`, 'For education only. Do not use for clinical decisions.')}
+              PMx_edu · {t('仅供教学，不能用于临床决策。', 'For education only. Do not use for clinical decisions.')}
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">

@@ -10,7 +10,7 @@ from .population import observations, _objective
 from .saem import fit_saem
 
 ROOT = Path(__file__).resolve().parents[2]
-OLD = ROOT / 'docs/reviews/2db1de5'
+OLD = ROOT / 'tests/fixtures/nonmem/c58/fits'
 TRUTH = np.array([3.2, .13, .30, .05, .09, .25, .36])
 
 

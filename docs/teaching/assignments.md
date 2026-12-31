@@ -1,56 +1,48 @@
-# 专题独立作业与评分示例
+# Independent assignments and scoring examples
 
-在概览页展开「专题独立作业」，或点击下表中的案例编号直接打开第五幕。每个专题有一份主作业和一份替换数据、问题与答案的迁移题。两份均为版本 1。先下载 CSV，按题面写出可核对的中间步骤和判断理由，选择信心，再在本页提交。作业是教学材料。数据均为虚构，书目核对用的引文 ID 可以在资料库查到。
+[简体中文](assignments.zh-CN.md) · [Documentation](../README.md)
 
-## 从学习目标到作品
+Expand **Assignments** on the home page or use a case link below to open step 5. Each track pairs a main assignment with a transfer task that asks you to apply the same skill to new data and questions. For a delayed assessment, wait until the agreed date to open the transfer task.
 
-| 专题 | 入口 | 主作业与交付格式 | 迁移题专查的误区 |
+## Complete and submit your work
+
+1. Choose **Main assignment** or **Transfer task**. Read the table or select **Download data (CSV)**. The data are fictional. `NA` means missing.
+2. Answer all four prompts. Show intermediate calculations, evidence and limits. Select your confidence from 1 (lowest) to 5 (highest). Omit personal information.
+3. To pause, expand **Save or restore a draft** and select **Download draft**. Switching tasks keeps both sets of answers in memory. Download each separately before leaving or refreshing. To resume, select **Choose draft** on the matching task, open your `.draft.json` and select **Restore draft**. This replaces your answers and confidence. Drafts must match the case, task, version and worksheet and be at most 2 MB.
+4. Select **Submit and lock**, then **Download work (JSON)**. Send the final JSON through the secure channel specified by your instructor. Drafts cannot be submitted. The site neither uploads your answers nor adds them to your progress record.
+5. After downloading, select **Show answer key and self-assessment**. Both JSON files exclude the key and self-ratings. Confirming **Start over** clears this task’s answers and ratings.
+
+## Choose a track
+
+| Track | Step 5 | Main assignment | Mistake to watch for in the transfer task |
 |---|---|---|---|
-| 0 基础 | [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | 积分复算记录，比较两种插值 | 缺末点当零 |
-| 1 小分子转化 | [C70](https://slowmorningbear.github.io/PMx_edu/#/case/C70/act5) | 假设审阅表，统一清除率单位 | 体重缺失仍换算总量 |
-| 2 肿瘤早期 | [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act5) | 出处核对单，区分会议剧本与书目 | 转发同一来源被重复计数 |
-| 3 生物药 | [C90](https://slowmorningbear.github.io/PMx_edu/#/case/C90/act5) | 模型对照表，比较递推读数与极限 | 复用不适用的保留比例 |
-| 4 新模态 | [C104](https://slowmorningbear.github.io/PMx_edu/#/case/C104/act5) | 方法适用性说明，定位比较分母 | 由血浆值推断局部结果 |
-| 5 肿瘤优化 | [C02](https://slowmorningbear.github.io/PMx_edu/#/case/C02/act5) | 双视角简报，分别报告获益和事件 | 按可评价人数排序忽略缺失 |
-| 6 生物药剂学 | [C113](https://slowmorningbear.github.io/PMx_edu/#/case/C113/act5) | 决策备忘录，核对原始读数和方向 | 先舍入再判边界 |
-| 7 相互作用与安全 | [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act5) | 统计复核记录，检查上限判据 | 混用 SD 和 SE 或放宽严格不等式 |
-| 8 免疫与罕见病 | [C38](https://slowmorningbear.github.io/PMx_edu/#/case/C38/act5) | 来源更正单，核实标识与年份 | 混同底层来源和二手解读 |
-| 9 感染与特殊人群 | [C117](https://slowmorningbear.github.io/PMx_edu/#/case/C117/act5) | 敏感性分析记录，区分记录与行为 | 多个设备事件被当成多次服药 |
-| 10 中枢与上市后 | [C47](https://slowmorningbear.github.io/PMx_edu/#/case/C47/act5) | 风险沟通简报，复核重复报告 | 按事件数代替按人年比较 |
-| 11 治理与申报 | [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act5) | 模型验证审阅单，排查人员交叉 | 按行与按人加权的估计目标不同 |
-| 12 建模 | [C61](https://slowmorningbear.github.io/PMx_edu/#/case/C61/act5) | 跨专题排错表，串联 QC-03、C49 和 C61 | 比较两模型时使用不同观测子集 |
+| 0 | [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | AUC calculation log comparing two interpolation methods | Treating a missing endpoint as zero |
+| 1 | [C70](https://slowmorningbear.github.io/PMx_edu/#/case/C70/act5) | Assumptions review using consistent clearance units | Calculating total clearance without body weight |
+| 2 | [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act5) | Source checklist separating fictional dialogue from citations | Counting a forwarded citation twice |
+| 3 | [C90](https://slowmorningbear.github.io/PMx_edu/#/case/C90/act5) | Model comparison of finite values and a long-run limit | Reusing a retention fraction after assumptions change |
+| 4 | [C104](https://slowmorningbear.github.io/PMx_edu/#/case/C104/act5) | Method applicability statement identifying the denominator | Inferring local exposure from plasma values |
+| 5 | [C02](https://slowmorningbear.github.io/PMx_edu/#/case/C02/act5) | Briefing on benefits and adverse events separately | Ranking by evaluable cases alone |
+| 6 | [C113](https://slowmorningbear.github.io/PMx_edu/#/case/C113/act5) | Decision memo checking raw ratios and direction | Rounding before applying a cutoff |
+| 7 | [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act5) | Statistical review of an upper bound | Confusing SD with SE or accepting equality at a strict cutoff |
+| 8 | [C38](https://slowmorningbear.github.io/PMx_edu/#/case/C38/act5) | Source correction sheet checking identifiers and dates | Treating commentary as an independent source |
+| 9 | [C117](https://slowmorningbear.github.io/PMx_edu/#/case/C117/act5) | Sensitivity analysis of device records and dosing | Counting multiple device events as multiple doses |
+| 10 | [C47](https://slowmorningbear.github.io/PMx_edu/#/case/C47/act5) | Risk communication brief checking duplicate reports | Comparing counts without person-time |
+| 11 | [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act5) | Model validation review checking participant overlap | Treating row and participant weighting as equivalent |
+| 12 | [C61](https://slowmorningbear.github.io/PMx_edu/#/case/C61/act5) | Troubleshooting checklist linking QC-03, C49 and C61 | Comparing models on different subsets |
 
-## 教师核对示例
+## Score the work
 
-先请学员导出 JSON。教师可用题目 ID、题型、题版和题表核对原始作品。每份作品含四项回答、信心和本地提交时间。提交后可单独展开参考答案。每项独立给 0、1 或 2 分，缺失或方向错误给 0，方向正确但依据不全给 1，可复算且交代局限给 2。不得用总分抵消方向性错误。信心不计分。
+Check the case, task, version and table in the submitted JSON. It includes four responses, confidence and the local submission timestamp. Score each response independently. Give **0** for missing or incorrect reasoning, **1** for a sound approach with incomplete support and **2** for verifiable evidence with explicit limits. Confidence contributes no points. Flag a conclusion in the wrong direction separately, regardless of the total out of 8.
 
-| 维度 | C105 可给 2 分的证据 | C113 可给 2 分的证据 |
+| Dimension | Full credit on C105 | Full credit on C113 |
 |---|---|---|
-| 数据判断 | 范围 0–3，首段含零，峰后仅一个点 | 写清情景与参照的比值，闭区间两端均包含 |
-| 定量推理 | 线性分段 2、6，总和 8。下降段用对数梯形，总和为 2 + 4 / ln(2) ≈ 7.771 | 1.00 与 0.72 在窗内，0.48 比下限低 0.22 |
-| 证据使用 | 两份摘要的观测积分可以复算，可靠外推没有足够末端点。迁移题填零会多出 8 mg·h/L | 高脂行同时推翻两份摘要。迁移题 1.80 和 1.81 均显示 1.8，结论相反 |
-| 决策沟通 | 报插值与观测窗，说明缺晚期读数对外推的限制 | 点估计不足以判定等效，列出设计、样本量和变异等信息缺口 |
+| Data interpretation | The window is 0–3. The first interval includes zero and only one reading follows the peak. | Divide scenario exposure by reference exposure. Include both endpoints of [0.70, 1.80]. |
+| Quantitative reasoning | Linear areas of 2 and 6 total 8. Log interpolation on the decline gives a total of 2 + 4 / ln(2) ≈ 7.771. | 1.00 and 0.72 fall inside. The signed difference for 0.48 is 0.48 − 0.70 = −0.22. |
+| Use of evidence | Both observed areas can be reproduced. One post-peak point cannot establish the terminal slope. In the transfer task, substituting zero adds 8 mg·h/L. | The high-fat row refutes both summaries. In the transfer task, 1.80 and 1.81 both display as 1.8 but fall on opposite sides of the decision rule. |
+| Decision communication | Report the window and interpolation method. Explain why extrapolation needs more late samples. | Point estimates alone cannot establish equivalence. Request the design, sample size and variability. |
 
-C61 跨专题例中，事件行不计入观测分母，三次计划观测中一次 BLQ。可计算的两个残差相消，平均绝对残差仍为 1。迁移题按共同的 p、r 两行计算，A 与 B 分别为 1 和 1.5。要求分开报告数据缺口与模型表现。
+In **C61**, exclude the event row from the observation count. One of three scheduled observations falls below the quantification limit. Residuals of +1 and −1 cancel, but their mean absolute value is 1. In the transfer task, rows p and r give mean absolute residuals of 1 for A and 1.5 for B. Report the missing prediction separately from the comparison.
 
-## 作业文件与边界
+## Classroom use
 
-- 原始材料、问题和评阅要点见 [tasks.ts](../../library/assignments/tasks.ts)。[目录与目标](../../library/assignments/catalog.ts)给出交付格式。变更数据、提问口径或评分依据时递增对应题版，同步更新复算用例，保留旧版提交的原始题表。
-- 页面只在内存中保留当前第五幕的两份回答。切换题型互不覆盖。刷新或离开前，在题末展开“保存或恢复草稿”，下载当前题型的 .draft.json。续写时选择同一案例、同一题型的草稿，确认恢复后替换当前回答与信心。题版、题干、题表或问题不匹配时会拒绝恢复。草稿上限 2 MB，不能交作业。交卷前请锁定并下载正式作品。两类 JSON 均不含参考答案与自评，CSV 只含题表。页面不会把回答发送给教师或写入学习档案。重做前会要求确认。
-- 题库开源，答案随作业组件下载。界面隐藏答案只服务于练习。不能据此认定闭卷、独立完成或迁移题此前未见。正式评价应另备未公开题版，确认接触史后再发题。
-- [自动复算](../../tests/assignmentCalculations.test.ts)覆盖 26 套表内材料和参考答案。C01、C38 核对本地引文记录，未据此认定外部全文已复核。[结构与导出测试](../../tests/assignments.test.ts)核对专题映射、表宽、量表完整性、输入和答案隔离。
-
-## 可选的离线教学工具
-
-课堂自评只需要上述作业页。教师如需演练分卷、作品校验、独立评分和分歧裁决，可使用[离线分卷与双评手册](double-review.md)中的合成材料。请勿将真实作业或个人资料上传到公开仓库。自动化测试只验证软件流程，无法衡量学员的学习效果。
-
-## 本地复测
-
-先运行 `npm ci` 与 `npm run verify:all`，再运行 `npm run test:e2e`。浏览器测试只填写虚构回答。安装 Python Playwright 和 Chromium 后可运行下列全量检查。可用 `CHROME_PATH` 指定浏览器路径。
-
-```bash
-python3 scripts/check_assignments.py dist
-python3 scripts/check_exercises.py dist
-```
-
-第一次全量交互复测使用 Chromium 156、360 × 820 视口。逐一点击 13 个地图入口，26 套作业分别验证空白拦截、锁定、切题、包含零分的自评及重做。检查了 26 个 CSV 和 26 个 JSON 的实际内容。第三幕另测 236 项练习，方法见[参数与控件复测](../engineering/presets.md)。
+The [English](../../library/assignments/english.ts) and [Chinese](../../library/assignments/tasks.ts) questions are public. Answer keys load with the page. Locking an answer cannot establish independent work or prior exposure. For private, staged handouts or two independent reviewers, see [Offline distribution and double review](double-review.md).

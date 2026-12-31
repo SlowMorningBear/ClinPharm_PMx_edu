@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { expect, it } from 'vitest';
 import { CASE_SUMMARIES, LIBRARY_COUNTS as counts } from '../web/src/data/libraryMeta';
 import { CURRICULUM_TRACKS } from '../web/src/data/curriculumTracks';
@@ -22,4 +23,28 @@ it('keeps current curriculum and coverage claims tied to the build manifest', ()
     counts.precedents + ' regulatory and historical cases', counts.auditEntries + ' review ledger entries',
   ]) expect(readme).toContain(label);
   expect(readFileSync('index.html', 'utf-8')).not.toMatch(/68 flagship|36 cross-verified|War Room v4/);
+});
+
+it('opens the course and guides in English and keeps local documentation links usable', () => {
+  expect(readFileSync('index.html', 'utf8')).toContain('<html lang="en">');
+  const files = [
+    ...readdirSync('.'),
+    ...readdirSync('docs', { recursive: true }).map(file => join('docs', file)),
+  ].filter(file => file.endsWith('.md'));
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    if (file.endsWith('.zh-CN.md')) {
+      const english = file.replace('.zh-CN.md', '.md');
+      expect(text, file).toContain('](' + basename(english) + ')');
+      expect(readFileSync(english, 'utf8'), english).toContain('](' + basename(file) + ')');
+    } else {
+      const heading = text.split('\n')[0];
+      expect(heading, file).toMatch(/^# .*[A-Za-z]/);
+      expect(heading, file).not.toMatch(/\p{Script=Han}/u);
+    }
+    for (const [, target] of text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+      if (/^\w+:/.test(target)) continue;
+      expect(existsSync(join(dirname(file), decodeURIComponent(target))), file + ' → ' + target).toBe(true);
+    }
+  }
 });

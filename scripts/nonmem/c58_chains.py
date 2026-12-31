@@ -8,7 +8,7 @@ from .benchmark import NAMES, natural, in_bounds
 from .saem import fit_saem
 from .saem_stability import design, read, simulate, write
 
-ARCHIVE = Path(__file__).resolve().parents[2] / 'docs/reviews/193e243/saem_replicates.csv'
+ARCHIVE = Path(__file__).resolve().parents[2] / 'tests/fixtures/nonmem/c58/saem/saem_replicates.csv'
 VALIDATION = [(582000+i, 583000+i) for i in range(500)]
 # First 25 original cohorts, with three additional streams each, regardless of old results.
 REPEATS = [(580100+i, 584000+3*i+j) for i in range(25) for j in range(3)]

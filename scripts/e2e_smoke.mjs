@@ -375,7 +375,7 @@ async function checkApp(client) {
       && !sheet.querySelector('section') && !document.getElementById('C105-main-v1').offsetWidth;
   });
 
-  await route('#/vault?tab=audit', '本版来源与教学内容索引', '历史复核与更正记录');
+  await route('#/vault?tab=audit', '本版来源与教学内容索引', '资料核查与更正');
   await client.eval(() => {
     const input = document.querySelector('section input[type=search]');
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, '34289755');

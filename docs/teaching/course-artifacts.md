@@ -1,127 +1,49 @@
-# 第三幕课件的运行条件与复核方法
+# Running the code examples
 
-第三幕的「课件代码与运行条件」卡片列出每一课的主要输入、目标版本、预期输出及核验范围。118 个案例的[逐案清单](../../library/courseArtifacts.ts)和[下载及校验逻辑](../../library/artifactDelivery.ts)均使用案例编号。原案例仍是代码的唯一来源。下载和复制保留源码原文。课件提供课堂讨论材料，脚本中的阈值和建议不能直接用于临床决策。
+[中文版](course-artifacts.zh-CN.md) · [Course guides](../README.md) · [Simulator guide](../models/README.md)
 
-| 交付条件 | 数量 | 课堂用法 |
+Open step 3 of a case and expand the code section. Check the required software, inputs, units and expected output before running the example. The script and the interactive simulator may illustrate different questions. Compare values only when the datasets, parameter values, time grids and units match.
+
+| Format | Cases | How to run it |
 | --- | ---: | --- |
-| 可在线运行 | 25 | Python，下载为 `.py`。仅在点击运行后加载 Pyodide。其余语言没有在线执行按钮。 |
-| 需本地环境 | 79 | 51 份常规 R 与 7 份含 R 入口的 mrgsolve 课件提供 `.R`。另有 21 份 NONMEM 控制流提供 `.ctl` 和合成 CSV。 |
-| 教学骨架 | 14 | mrgsolve 原模型可下载为 `.cpp`。选择「下载 R 运行示例」可单独运行内置单位脉冲。 |
+| Python | 25 | Select **Run in browser (WASM)** or download the `.py` file. |
+| R | 51 | Download the `.R` file and run it locally with the listed packages. |
+| mrgsolve with an R script | 7 | Run the `.R` file with mrgsolve and a working C++ toolchain. |
+| mrgsolve model | 14 | Download the `.cpp` model or select **Download R example** for a complete unit-pulse example. |
+| NONMEM | 21 | Download the `.ctl` file and its synthetic CSV together. See the instructions below. |
 
-「可在线运行」表示提供执行入口。Python 课件的逐案执行检查见[浏览器复跑](#25-份-python-课件的浏览器复跑)。R 课件已用 R 4.5.0 复跑，未验证建议的 R 4.4 组合。mrgsolve 1.5.2 的运行范围见下文。21 份 NONMEM 教学片段已用合成数据复算，未在 NONMEM 7.5 中编译或拟合。网页模拟器的数值测试不覆盖课件的执行结果。
+## Python in the browser
 
-## 原审计发现的 41 处缺口
+Try [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act3). The first run fetches Pyodide 0.26.4 and dependencies on demand. Each run starts a fresh worker. The 90-second limit includes downloads. If the network blocks the runtime or the job times out, download the script and run it locally. Only run files you trust.
 
-[基线表](../reviews/bdc95a9/data/cases.csv)中的每个缺口都在清单中保留了原因。`tests/courseArtifacts.test.ts` 按组逐一比较案例 ID。补了输入或修正交付方式的片段仍保留其历史标记。
+**Check for participant overlap.** C52 generates two rows per participant for 150 fictional people. Five-fold cross-validation groups the first 100 by participant. The remaining 50 form a separate study. Predictions are averaged per participant before scoring. Splitting at the row level could put the same person in both training and validation sets. The synthetic outcome cannot establish performance in patients.
 
-| 案例 | 原因及当前处理 |
-| --- | --- |
-| C52 | 原缺 `df`。已内置虚构输入，保留分组交叉验证和梯度提升回归。见下节。 |
-| C06 | 已生成虚构的重复测量，计算给定浓度相对安慰剂的模型对比，使用完整协方差矩阵给出双侧 90% Wald 区间。 |
-| C27 | 内置两项暴露均为正的三组数据。第二项暴露和交互项一起进入模型，似然比检验有两个自由度，不能单凭它断言协同。 |
-| C46 | 生成按受试者分组的虚构重复测量。对数尺度拟合 EC50，在目标低于拟合上限时反算游离浓度。脚本检查代回误差及不可达目标。 |
-| C51 | 两个虚构队列均从第 28 天仍在随访且未发生事件者开始比较，报告有效样本量和近似 E-value。暴露未参与生成生存时间。即使出现显著关联，也不能解释为因果效应。 |
-| C54 | 内置虚构的重复测定、配对 AUC 和事先指定的 6 个批次。比较三个分析情景的 GMR 与区间，保留所有原始记录。 |
-| C01、C08、C13、C20、C22、C24、C26、C30、C31、C37、C40、C42、C44、C68 | 原模型保留 `.cpp`，另提供 `_example.R`，包含同一模型、合成事件和输出时间网格。 |
-| C03、C05、C09、C11、C17、C19、C21、C25、C28、C39、C43、C49、C50、C56 | 原缺 `$INPUT` 和 `$DATA`。已补字段、数据文件、参数初值、方差、估计和输出段。C49 补入口服给药模型和 BLQ 样例。 |
-| C58、C59、C61、C63、C66、C88、C109 | 原引用的 CSV 未随课件提供。现已逐案配套合成数据、校正事件字段，并补上 C88 的初值与估计段。 |
+## R and mrgsolve
 
-下载 `.ctl` 和「合成 CSV」后保留文件名，放在同一目录。「字段说明与空白表头」可另存列名。合成文件没有真实受试者记录，请勿上传个人数据。C75 虽不在原缺口中，也注明了其默认只打印诊断值，额外调用拟合函数需要自备数据。
+Start in a clean R session. Match package versions when comparing numerical results. The R lessons have been run with R 4.5.0. Some cards suggest R 4.4. See the [package list](../../.github/workflows/verify-r.yml) if you need a local setup.
 
-## 21 份 NONMEM 片段的开源复算
+- In [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act3), use the full covariance matrix to calculate the two-sided 90% Wald interval for the contrast with placebo.
+- In [C27](https://slowmorningbear.github.io/PMx_edu/#/case/C27/act3), the likelihood ratio test adds a second exposure term and an interaction together. A significant two-degree-of-freedom test alone cannot establish synergy.
+- In [C75](https://slowmorningbear.github.io/PMx_edu/#/case/C75/act3), the script prints diagnostic values. Calling the fitting function separately requires additional data.
+- In [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act3), the R example supplies a synthetic unit pulse to the first compartment. Use it to inspect the model response. It does not define a clinical regimen.
 
-`npm run verify:nonmem` 直接读取第三幕的控制流，核对 21 份 CSV 和 54 个数值场景。可按[复跑说明](../reviews/2db1de5/README.md)导出控制流、配套数据和逐点对照，或用 R 和 mrgsolve 交叉核对 19 份房室模型。20 份小样例设置 `MAXEVAL=0`，用于检查给药时序、初值下的预测、删失或事件似然。请勿用这些小样例推断群体参数。
+## NONMEM controls and synthetic data
 
-C58 提供 450 个合成个体，默认练习 FOCEI，固定起效速率为每月 0.5。症状偏移生成值为 0.05 分，积分估计为 0.078 分，nlmixr2 的 FOCE 和 FOCEI 约为 0.075 和 0.076 分，nlme 为 0.305 分。可对照[梯度诊断和多种子 SAEM 试验](../reviews/2db1de5/README.md)，讨论近似误差、初值与约束。
+Use **Download synthetic CSV** and keep the original filename in the same directory as the control stream. Compare the column order with `$INPUT` and the filename with `$DATA`. **Field definitions and blank header** provides a header template without observations. Never substitute patient data.
 
-讲解区间时可使用 [C58 的配对实验](../reviews/a4a058e/c58.md)，对比固定队列更换随机链与重新抽样的差别。在同一份课堂数据上，斜率减缓系数的剖面似然 95% 区间约为 0.244 到 0.401。这里的斜率减缓还要乘以个体 PET 清除比例。
+Twenty examples use `MAXEVAL=0` to illustrate initial predictions or likelihood contributions. They do not estimate population parameters. The [C58 example](../models/c58.md) uses 450 synthetic participants to study disease progression. The [full C109 fit](../models/c109.md) uses a separate cohort of 300 people. The short C109 download remains an initial-value exercise.
 
-C109 网页下载的小样例保留 `MAXEVAL=0`。讲解群体估计时请使用[完整拟合报告](../reviews/a4a058e/c109.md)配套的 [300 人数据](../reviews/a4a058e/c109_data.csv)。用[重复模拟与 R 的 FOCEI、SAEM 对照](../reviews/4204924/README.md)区分抽样波动与优化误差。可让学员先比较种子 109 和 110 的真实个体清除率，再查看浓度拟合结果。
+The browser displays the control streams. The open-source calculations check selected equations and estimation methods. These files have not been compiled or fitted in NONMEM.
 
-## C52 的虚构数据与结果
+## Reproduce the numerical examples locally
 
-固定随机种子 52，构造 150 个不同编号、每个编号两行的表。前两个研究共 100 个编号，做 5 折 GroupKFold。第三个研究整组留出 50 个编号。每一折检查训练和验证编号互斥，最终按编号平均两行预测，再计算误差。三项指标反映对指定生成规则的拟合和研究间偏移，不能证明模型具有真实人群的外部有效性。
+From the repository root, use Node.js 24 and a Python 3.12 virtual environment. The export command writes controls and data to a temporary directory.
 
-| 列 | 定义 |
-| --- | --- |
-| SUBJID、STUDYID | 合成编号、模拟研究组别。两个标识符均不进入预测特征。 |
-| WT、ALB、BILI、AST、ALT、EGFR、AGE、GENOMIC_SCORE | 八个无量纲随机特征，借用常见变量名。ALB 在两行间添加小扰动。 |
-| LOG_CL_EBE | 人工生成的受试者级回归目标。同一编号两行相同，留出研究引入固定偏移。未从真实 PK 数据估算。 |
-
-本机 CPython 3.12.14、NumPy 2.3.5、pandas 2.2.3、scikit-learn 1.8.0 的一次复核得到折外 R² 0.697、留出 R² 0.676、留出 MAE 0.303。测试比较空会话、覆盖旧变量后的重跑和模拟切课的结果，同时检查分组及数值有限性。不同版本的分折或优化结果可能变化，以上数值不作跨版本硬阈值。
-
-### 浏览器抽查
-
-用 `python3 scripts/check_nonmem_downloads.py dist` 在 320 像素深色与 1366 像素浅色布局打开全部 21 张 NONMEM 课件卡，逐一核对控制流、合成 CSV、空白表头的下载名称和字节。此前也检查过 C01、C29、C06、C52 的源码下载，以及取消、离线和切案后清空旧输出。
-
-测试机的 Chromium 直连 jsDelivr 时拒绝该环境的证书，页面如期提示改用本地运行。另用系统证书验证后取得同版 Pyodide 资源，按锁文件校验依赖包摘要，由 Playwright 对对应 CDN 请求回放原始资源。实际 WebAssembly Worker 执行 C52 得到折外 R² 0.695、留出 R² 0.676 和留出 MAE 0.303。pandas 2.2.0 会先输出未来版本的 PyArrow 依赖提醒。此测试验证了缓存资源下的代码执行，未证明所有用户网络均可连接 CDN。
-
-## 25 份 Python 课件的浏览器复跑
-
-在 Chromium 156.0.8078.79、Playwright 1.62.0、Pyodide 0.26.4 下，25 份固定课件均在各自的 Web Worker 中运行成功，逐案输出检查通过（25/25）。检查覆盖 C35、C48、C52、C62、C67、C71、C72、C74、C76、C79、C80、C94、C96、C98、C99、C101、C103、C104、C110、C112、C113、C114、C115、C117 和 C118。
-
-[复跑脚本](../../scripts/check_course_python.py)逐课比对 Worker 收到的源码与运行时版本，将依赖地址指向本地校验过的缓存，拦截外部请求。25 份原始代码各自运行。C35、C48、C110、C114、C118 还会在独立 Worker 运行变参对照，分别核查阈值、每日输入无变异时的累积、游离分数、观察窗内未达标和两臂相同的情况。
-
-运行 `npm run build` 后，使用下列命令复跑。[缓存准备脚本](../../scripts/prepare_pyodide.py)只下载缺少的文件，按源代码中锁定的 SHA-256 核对 Pyodide 0.26.4 核心文件，再用锁文件核对依赖。已有缓存也必须通过校验。缓存可放在仓库外，真正执行课件时只使用本机资源。
-
-```sh
-python -m pip install playwright==1.62.0
-python -m playwright install chromium  # 已有系统 chromium 时可省略
-python -B scripts/prepare_pyodide.py --cache ../pyodide-cache
-python -B scripts/check_course_python.py --cache ../pyodide-cache --dist dist
+```bash
+npm ci
+python3 -m pip install --only-binary=:all: -r scripts/requirements-c52.txt
+out=$(mktemp -d)
+python3 -B scripts/check_course_nonmem.py --export "$out"
 ```
 
-## C97 的 R 脚本抽查
-
-在 WebR 的 R 4.6.0 环境中单独运行修订后的 C97 片段。用 56 天虚构输入，固定组与阶梯组的末日浓度分别为 170.8 与 152.2 ng/mL，峰值偏差分别为 46.5 与 38.3 ng/mL。两列都是浓度量，不能解释为发生呕吐的概率。可以在片段末尾加入以下断言复算。此项抽查未覆盖原定的 R 4.4 环境或其他课件。
-
-```r
-stopifnot(length(days) == 56,
-          isTRUE(all.equal(c(round(t(results), 1)), c(170.8, 46.5, 152.2, 38.3))))
-```
-
-## 在线执行与故障处理
-
-- 浏览器使用 [Pyodide 0.26.4 的锁定环境](https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json)，按清单加载依赖。C52 使用 Python 3.12.1、NumPy 1.26.4、pandas 2.2.0、scikit-learn 1.4.2。首次加载含间接依赖约 127 MB 的资源文件（含压缩包），网络或浏览器策略限制时可直接下载源码。
-- 每次运行创建独立 Worker。任务标识包含案例编号、片段序号与本次运行序号。离开第三幕、切案、取消、执行完成或超过 90 秒均会销毁 Worker。切案后不会显示上一次运行的输出。Worker 用于隔离状态，不保证可安全执行任意来源的代码。
-- 只用项目内的固定片段做测试。空白浏览器会话进入 C52 第三幕，检查首次运行、重复运行和切换至 C35 再返回的三项结果。另在执行中取消或切案，核对新页面没有旧输出。离线时应能看到本地运行提示。
-- 在 Node 24、Python 3.12 且已安装项目依赖的环境中运行下列命令。C52 的本机执行测试另需上述 Python 科学计算包。若缺少这些包，只跳过该项集成测试，语法检查和 Worker 行为测试仍运行。
-
-```sh
-npm run validate:library
-npm test -- tests/courseArtifacts.test.ts
-npm run build
-```
-
-## 21 份 mrgsolve 模型的编译和输出检查
-
-在第三幕选择「下载 R 运行示例」，在已安装 mrgsolve 和 C++ 编译工具的 R 环境中运行，例如 `Rscript --vanilla C01_model_1_example.R`。单个文件已内嵌本课模型。输出 `time` 和课件列出的捕获变量，单位沿用各模型的定义。事件量 1、时间 0 至 1、间隔 0.25 仅用于检查软件是否能正常返回数据，不代表临床剂量或给药时间。要自行编辑模型可另取原始 `.cpp` 文件。
-
-从可信的仓库副本执行 `node --import tsx scripts/check_course_mrgsolve.ts`。测试使用与网页下载相同的源文件，在临时目录分别调用 Rscript。复核环境为 Linux x86_64、R 4.5.0、mrgsolve 1.5.2 和 g++ 14.2。运行前需安装这些工具和相应 R 包。默认的 Vitest 测试另行检查输出列，不要求编译器。
-
-- 14 个运行示例通过 `mcode` 编译原模型并逐份核对内嵌源码，给第一个房室一个合成单位脉冲，检查短时间内的结果有限且包含预定输出列。C22 另比较第 60 天短暂增加清除前后两种情景，限制最大积分步长以免跳过 0.1 天的变化窗口。
-- 7 份含 R 入口的脚本按各自的给药事件和时间网格运行。C78 由房室直接返回 ENZ，按观察时点重新计算浓度并积分。独立数值积分在相同半小时网格上得到两个 AUC 比值约 2.373155 和 2.504695。前者为 100 mg 第 14 天与第 1 天之比，后者为第 14 天 200 mg 与 100 mg 之比。
-- C08 用 9 小时的剩余量核对总清除。C29 对照首周期双指数解，C30 检查无药时的基线，C45 在输入近乎消失后检查 11 天内的蛋白衰减。
-- C83 显式输出完整 ADC、总抗体和游离载荷浓度。两种脱偶联速率下的采样网格峰值约为 0.084 和 0.188 ng/mL。C47 固定剂量示例不执行超声引导调量。
-
-这些检查覆盖课件在上述环境的可执行性、部分极限和输出关系。裸模型没有配套的临床给药数据或拟合流程。
-
-## 51 份 R 课件的独立运行
-
-使用可信的仓库副本，在安装 Node.js 依赖后运行 `node --import tsx scripts/check_course_r.ts`。本地需能调用 `Rscript`，并预先安装课件使用的 R 包。本次实际环境为 Linux x86_64、R 4.5.0、dplyr 1.1.4、nlme 3.1-168、MASS 7.3-65、survival 3.8-3 和 lme4 1.1-37。界面所列 R 4.4 及配套包是建议版本，需另行验证。
-
-[复跑脚本](../../scripts/check_course_r.ts)使用与网页下载相同的文件生成函数。在临时目录逐份开启独立 R 进程，打印返回值，把警告当成错误，核对输出标签、小数和非有限值。C90 只在第 150 天判断目标是否达到，其他日该列的九个 NA 为预设占位。C75 只运行示例中实际调用的计算，未用外部数据拟合其函数。 [定量检查](../../scripts/check_course_r_values.R)另核对入窗人数、区间、阈值反例与独立公式，覆盖[首批 12 课](../reviews/6ded3f9/README.md)及[追加复核](../reviews/a4489df/README.md)的 C07、C15、C41、C57、C73、C91、C107。
-
-五份新练习固定种子，各自重复运行两次并比较控制台输出。目录中的 `missing-object` 仅标记最初审计时发现的缺口。现在这五份下载均内含数据生成代码和边界断言。清单中全部 51 份常规 R 课件在上述环境中执行完成，不涵盖另需编译的 mrgsolve 和 NONMEM 文件。输出检查不能替代独立的模型验证。
-
-### C116 的四个仿真情景
-
-每种情景模拟 20,000 次。第一阶段每组 55 例，第二阶段原定每组 85 例。假定已知共同标准差、正态增量和独立的第二阶段新数据。三剂量场景共享对照组，按第一阶段最大 Z 值择优。三种检验使用相同的扩样规则和模拟数据。下表是 R 4.5.0 固定种子的一次误拒率估计，括号内为蒙特卡洛标准误，均以百分点计。
-
-| 空假设情景 | 按实际样本量合并 | 固定阶段权重 | 固定权重加 Bonferroni |
-|---|---:|---:|---:|
-| 单个预设比较 | 2.50 (0.11) | 2.58 (0.11) | 2.58 (0.11) |
-| 三个剂量均无效 | 4.69 (0.15) | 4.91 (0.15) | 1.84 (0.10) |
-| 两个无效，一个有效 | 0.72 (0.06) | 0.73 (0.06) | 0.28 (0.04) |
-
-另设单个有效比较，用于观察正确拒绝率。误拒率按所有重复试验中错误拒绝某个真实零假设的比例计算。固定权重不能消除择优的影响。Bonferroni 是便于复算的参照，脚本没有执行案例方案的完整封闭检验。四个情景无法证明所有配置均控制错误率，点估计也会随模拟种子波动。
+Open `summary.tsv` and `comparisons.csv` in that directory. Run `npm run verify:population` to explore the C58 and C109 comparisons. With R and the required packages installed, `npm run verify:r` also runs the R and mrgsolve examples.

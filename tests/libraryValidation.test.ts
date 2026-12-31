@@ -30,7 +30,9 @@ function copyCase() {
 }
 
 describe('Offline publication checks', () => {
-  it('accepts the real sources alongside historical batch and engine records', () => {
+  it('publishes one reference record per course item', () => {
+    const materials = [...source.cases, ...source.guidances, ...source.precedents, ...source.playbooks];
+    expect(source.ledger.entries.map(e => e.itemId).sort()).toEqual(materials.map(item => item.id).sort());
     expect(validateLibraryStructure(source)).toEqual({ errors: [], warnings: [] });
   });
 

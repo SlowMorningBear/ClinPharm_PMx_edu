@@ -1,22 +1,14 @@
-# 离线分卷与双评操作手册
+# Offline distribution and double review
 
-这是教师可选的本地工具。使用[在线课程](../../README.md)和完成[专题作业](assignments.md)均无需分卷、双评或随访。
+[简体中文](double-review.zh-CN.md) · [Documentation](../README.md)
 
-课程负责人可在本机完成分卷、校验回收文件、组织两位评阅人独立评分、登记裁决和汇总配对结果。工具不收集身份或发送文件。它无法确认本人作答、同意的真实性、评阅是否独立或材料此前是否见过。所有示例均为虚构演练。
+Use this optional workflow for two independent ratings of the same written work. It accepts final JSON exports from [public assignments](assignments.md) in either language or from private worksheets you supply. The offline interfaces and reports are in Chinese. For a review of the questions themselves, use [Foundations question review](foundations-assessment.md).
 
-## 选择材料
+The tools process files locally. They cannot verify identity, consent, independent work or prior exposure. Keep submissions, private questions, batch files and results in access-controlled storage outside the repository. Store contact details separately. Never post these files in public issues or commits.
 
-| 用途 | 材料 | 发放范围 |
-|---|---|---|
-| 核对现有基础题的质量 | [40 题盲审包](foundations-assessment.md) | 两名评阅人分别收到各自的离线页面、题册和空表。比较选择与题库原判 |
-| 公开课堂练习 | [13 个专题的第五幕](assignments.md) | 学员自行打开主作业或迁移题，可查看参考解答。无法视为未见题 |
-| 分两次发放的书面评价 | 负责人保管的外部题库和本页的离线 HTML | 首测仅发 main 下对应文件。第 14 天另发 transfer 下对应文件。两份页面均不含参考答案 |
+## Try a fictional batch
 
-本页的双评指两位评阅人给同一份作品评分。与原题盲审使用不同文件，不混用分母或表格。
-
-## 先用虚构数据演练
-
-在仓库根目录运行 `npm ci`，使用 Node 24 和 Python 3.12。示例默认在仓库的上级目录写入新文件夹，拒绝覆盖。实际作业、批次清单、联系信息、评阅结果和单独命题材料应留在有访问控制的本地位置，勿提交到 Git 或上传到 Issue。
+Use Node.js 24 and Python 3.12. Run `npm ci` at the repository root, then run the commands below from there. Each output directory must be new. These examples write next to the repository.
 
 ```bash
 npx tsx scripts/prepare_assignment_review.ts --demo C105 --out ../demo-input
@@ -24,74 +16,70 @@ npx tsx scripts/prepare_assignment_review.ts --input ../demo-input/batch.json --
 python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-first
 ```
 
-演练清单有两名虚构学员，两份首测，一份第 14 天的迁移作品和一次未完成。两张空表应当得到三份待评作品、零个可比较的原判和零个可用配对。报告中 0/0 表示没有可比记录，和两位评阅人都给 0 分含义不同。
+The example has two learners, two main submissions and one day-14 transfer submission. The second transfer task is missing. With blank score sheets you should see three submissions awaiting review, no comparable ratings and no eligible pairs. A fraction of `0/0` means there were no comparable records. Two explicit zero scores would count as ratings.
 
-## 分两次发放外部题库
+## Distribute private worksheets in two stages
 
-负责人将另行命制的题库保存在仓库外的 `bank.json`。顶层是按 `F01` 之类编号组织的对象，F 后接两或三位数字。每项含 `title`、`format`、`goal` 三个非空文本、正整数 `version`、`main` 和 `transfer`。两阶段的内部结构参照[作业数据](../../library/assignments/tasks.ts)。每题有题干 `brief`、首行含唯一列名的矩形 `table`、四项 `prompts` 和四项 `reference`。四项按数据判断、定量推理、证据使用、决策沟通排列。迁移题的数据、问题和答案须分别区别于首测。只把数值换成相同文本仍视为重复。检查通过后仍需人工核查内容与难度。表头标清单位，缺失值使用明确的文字标记。修改题面或评分依据时增加题版并保留原文件。
+Public assignments include accessible answer keys. For a separate assessment, keep your own `bank.json` outside the repository. Use keys such as `F01` (F plus two or three digits). Each entry needs nonempty `title`, `format` and `goal` strings, a positive integer `version`, and `main` and `transfer` objects. Follow the [task examples](../../library/assignments/tasks.ts) for each stage.
+
+- Supply a `brief` and a rectangular `table` with at least two columns and one data row. Use unique text headers, label units and mark missing values explicitly.
+- Provide four distinct `prompts` and four distinct `reference` entries in the same order as the rubric in [Assignments](assignments.md).
+- Change the data, questions and answers for the transfer task. Replacing numbers with identical text does not count. Check content and difficulty yourself.
 
 ```bash
 npx tsx scripts/export_worksheets.ts --bank ../bank.json --out ../handouts
-python3 scripts/check_offline_forms.py --bank ../bank.json
 ```
 
-- 生成的两个子目录各含每个编号的一份独立 HTML。新版外部作业和下载的 JSON 含同一份题版摘要，覆盖两个阶段的题面及评分依据。仅调换参考答案或更改其中一个阶段，也须重新出卷。按阶段和学员安排分开发放。题库和评阅要点仅限负责人及相应评阅人。页面不含另一阶段的题面，没有联网、自动保存或计时解锁。负责人负责分发时间和接触史确认。
-- 学员在允许打开本地 HTML 的浏览器中填写四项并选择信心，点击锁定并下载。再次下载保留同一提交时间。按约定的受保护渠道交回 JSON。若设备限制打开本地文件，请使用获准的教学设备。
-- 上述检查通过浏览器离线载入 HTML 内容，使用虚构回答验证下载和回收。允许本地文件访问时加 `--file-url` 直接导航。自动检查不确定题目等难、测量有效性或临床正确性。
-- 用外部题库练习本页工作流时，给两个准备命令均加 `--bank ../bank.json`，将演练编号换成题库中的编号，如 `--demo F01`。
+Give each learner only the assigned HTML file from `main/` initially. Send the corresponding `transfer/` file on day 14. Neither file contains the key or the other task. The organizer controls release dates. Archive the exact bank used. Both forms carry an identifier covering both stages and the rubric. If either stage or the rubric changes, increase the version and regenerate both forms.
 
-## 记录实际批次
+Learners open the file in a browser that allows local HTML. The form works offline with no autosave. Answer all four prompts, choose confidence and click **锁定并下载作品 JSON** (lock and download). Downloading again preserves the submission time. Return only the JSON by the agreed secure channel.
 
-负责人先取得同意并说明用途、退出、保存和删除安排。一次只处理一个阶段范围、一套题版和一个批次。首测和迁移作品放在同一批次内。用演练生成的 `batch.json` 作为结构样例。真实批次须另建目录，避免混入演练文件。
+To rehearse with this bank, replace `--demo C105` with `--demo F01` using an actual bank ID. Add `--bank ../bank.json` to both preparation commands.
 
-| 字段 | 记录方法 |
+## Collect a batch
+
+Explain the purpose, withdrawal process, retention and deletion arrangements before obtaining consent. Start a separate directory for each real batch. Use the generated `batch.json` as a template. Keep both stages together for one cohort, case and version.
+
+| Field | What to record |
 |---|---|
-| `cohort` | 演练用 `demo`，试点用 `pilot`，扩展批次用 `rollout`。分别生成报告 |
-| `caseId`、`version` | 必须匹配发放题版。站内作业用 C 编号，外部题用 F 编号 |
-| `declined`、`withdrawn` | 未同意人数与曾同意后撤回人数。只记合计，不保留对应作品和个人行 |
-| `people` | 每名仍同意者一行。随机编号 `code` 形如 P001，P 后接 3 至 8 位数字。`consent` 必须为 true。无同意者时不生成评阅包 |
-| `main`、`transfer` | 交回时填写 `file`、`seen`、`hinted`。文件与清单同目录，使用唯一的字母数字、短横或下划线文件名和 .json 扩展名。迁移另填 `day`，按负责人记录的实际间隔天数填写 |
-| `seen`、`hinted` | 分别表示提前看过题和使用过提示。填 true、false 或 null。未知须填 null |
-| 缺失 | 整个阶段对象改成仅有 `missing` 的对象。尚未到期填 `pending`，未完成填 `absent`，技术问题填 `technical`，其他填 `other` |
+| `cohort` | Choose `demo`, `pilot` or `rollout` and report each separately. |
+| `caseId`, `version` | Match the distributed material. Public cases use C identifiers and private cases use F identifiers. |
+| `declined`, `withdrawn` | Counts only. Omit individual rows and submissions for these people. |
+| `people` | One row per current participant, with `consent` set to `true` and a unique random `code` such as `P001` (P plus 3–8 digits). At least one row is required. |
+| `main`, `transfer` | For each submission record `file`, `seen` and `hinted`. Include the actual elapsed days as `day` for transfer. Put files beside the manifest. Give each a unique name using letters, digits, underscores or hyphens plus `.json`. |
+| `seen`, `hinted` | Prior exposure and use of hints respectively. Use `true`, `false` or `null` for unknown. |
+| Missing stage | Replace the entire stage with an object containing only `missing`. Use `pending`, `absent`, `technical` or `other`. |
 
-批次工具用实际题面重建导出结构，拒绝错题、错版、额外字段、错误题表和空白回答。同一文件改名或重排 JSON 字段，同阶段的提交时间、信心及四项回答仍全部相同时，工具会停止，请核对原件。没有题版摘要的旧版外部作品默认停止。只有在负责人对照出卷时封存的题库和评分依据后，才可在回收命令中加 `--allow-legacy`。此参数不能绕过摘要不一致，也不能混入新版作品。摘要用于检查意外错配。工具不验证学员身份或设备时钟。负责人在发放前检查自由文本中的自报身份信息，另行保管联系表。撤回后按同意协议删除对应资料并重建批次，旧的评阅包及报告一并按约定处理。
+Run the `--input` command above with the actual manifest and a fresh output path. Include `--bank ../bank.json` for private forms. Preparation checks the worksheet, version, answers and export fields. Identical stage, timestamp, confidence and answers trigger a duplicate check even if filenames differ. Check originals if preparation stops. Device clocks are unverified.
 
-## 评分、裁决与解释
+Check free text for identifying information before distribution. Small groups can still be recognizable. On withdrawal, remove the records under the consent agreement, rebuild the batch and apply the same retention rules to earlier packets and reports.
 
-1. 分别给甲、乙发放 `reviewer-1` 和 `reviewer-2`。作品按阶段打乱，重新编号，评阅目录不含配对关系、原文件名、提交时间和信心。小组很小时仍有被识别的可能。`owner/roster.json` 仅供负责人保管。
-2. 有作品时，评阅人打开本人的 `scores.html`，核对批号和代号，逐份独立评分。每项选 0、1 或 2，重大方向错误选「是」或「否」，写明依据。页面离线运行，不自动保存。中途离开前导出草稿，重开后导入本人的 JSON，勿交给另一评阅人。「首个未完成」可查漏。每份全部留空表示未评，零分须明确选 0。只填了一部分的作品会阻止导出。
-3. 在页尾导出并确认下载，只交回 `scores.csv`。设备无法运行页面时可阅读 `works.txt` 并独立填写原空表。保留 UTF-8 编码、表头、批号、评阅代号、作品号和未评空行。无交回作品时不生成页面，用原空表核对缺失情况。
-4. 先封存两份独立原表，再将副本放入对应目录。重新运行报告脚本，`pending.csv` 标记未评作品，`decisions.csv` 只列两人均已评分且存在分歧的作品。即使总分相同，逐项判定或重大方向错误不同也须裁决。
+## Score independently
 
-负责人须留存原始目录，包括两份文本册、评分页、配对清单和 `owner/checksums.json`。汇总前自动核对这些固定文件。只替换两个目录下的评分 CSV。若误换作品册、交换配对关系或更改接触史，工具会停止。需要更正时从原始清单重建，重新核实对应作品及评分。摘要用于检查意外改动，不能验证评阅人身份。第 1 版批次没有封存配对关系，须先人工核对配对原件、两份文本册和评分表，才可在报告命令末加 `--allow-legacy`。报告会注明局限。这个参数与回收旧版外部作品的授权分开。
+1. Send each reviewer only their own folder, `reviewer-1` or `reviewer-2`. The packet shuffles work within each stage and omits pairings, original filenames, timestamps and confidence. Keep `owner/roster.json` and `owner/checksums.json` private.
+2. Open `scores.html` and check the batch and reviewer codes. Score each dimension 0, 1 or 2. Flag a major error in the direction of the conclusion with `是` (yes) or `否` (no) and explain the rating. Leave all rating fields blank for unreviewed work. Enter zero explicitly. A partial rating blocks export.
+3. There is no autosave. Use **导出草稿** to export a draft and **导入草稿** to resume your own JSON. **首个未完成** finds the first unfinished item. Select **导出评分表 CSV** and return only the downloaded `scores.csv`.
+4. If HTML is blocked, read `works.txt` and fill out the supplied CSV independently. Preserve UTF-8, headers, identifiers and all rows. When no submissions were returned, the tool omits the HTML and the organizer can report missing work using the blank sheets.
 
-演练时，先独立填完两份评分表。可以让甲乙在同一份迁移作品上分别给出 2、0、1、1 和 0、2、1、1，均填「否」并写依据。其他作品给出一致判定。以下命令应生成一行分歧。此前的 `demo-first` 只核对了空表，不能用于裁决。
+## Resolve disagreements
+
+Archive both original ratings. Replace only `scores.csv` in each corresponding reviewer directory with a copy of the return. Keep the other files intact for verification. If the pairing or exposure information needs correction, rebuild from the corrected manifest and reconcile the ratings.
+
+For the demo, give one transfer submission scores of 2, 0, 1, 1 and 0, 2, 1, 1 respectively. Both reviewers mark `否` and give reasons. Agree on all other work. The equal totals still leave one disagreement.
 
 ```bash
 python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-scored
 cp -n ../demo-scored/decisions.csv ../demo-decisions.csv
 ```
 
-在新副本 `demo-decisions.csv` 登记裁决后的四项分数、重大错误、依据、复核人代号及量表是否需修订。保留原判、原表摘要和未处理行。只改了判断依据也会使相关作品的原表摘要失效。旧表缺少摘要时，须用封存评分表重新生成裁决模板并逐项核对。若还有分歧，继续在同一完整副本追加，勿用只含剩余事项的表替代完整副本。原始评分变更后须重新生成分歧表，并另用新文件名保存副本。
+Check `pending.csv` for missing ratings. The `decisions.csv` template contains submissions where both reviewers scored the work but differed on any dimension or major error flag. In the complete copy record the four adjudicated scores, major error flag, rationale, adjudicator code and whether the rubric needs revision (`是` or `否`). Keep original ratings, checksums and all unresolved rows. Continue in the same copy. If an original rating or reason changes, regenerate the template and reconcile previous decisions.
 
 ```bash
 python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-after --decisions ../demo-decisions.csv
 ```
 
-`summary.md` 分别列出入组、退出、回收、未评和已定稿的分母。原判一致性只对双方均打分的记录统计。只有四项和重大错误都一致，或分歧得到有效裁决，才进入定稿分布。第 14 天配对只取两次都有定稿、实际间隔恰为 14 天、两次均明确未提前见题且未用提示的记录。其他间隔和未知接触史仍在总体报告中列出。配对差值为迁移总分减首测总分。不可从该差值推断因果、题目等难或学习成效。
+## Interpret the report
 
-### 如何核对分母与下一步
+Read `summary.md` for counts of participants, withdrawals, returns, outstanding reviews and final ratings. Agreement uses only work rated by both reviewers. Final scores require full agreement or a completed adjudication. Keep reports from successive runs separate to avoid counting the same people twice.
 
-每个报告只含一个批次、一个题号和一个题版。分别保存试点与扩展批次的报告，不能把同一批次的多轮裁决报告相加。核对时先看未评与原判分歧，再看已裁决份数和其中建议修订量表的份数。需要修订时回查完整裁决副本，保留原始量表和修订理由。
-
-第 14 天表按行顺序给每名当前同意者归类一次，各行人数相加应等于当前同意人数。例如同一人提前见题且使用提示，配对表只计入提前见题，两个阶段的接触史统计仍分别保留。尚缺评分先查 `pending.csv`，尚待裁决查完整分歧表。仅对有效配对列出四项分别下降、持平和上升的人数，以及重大方向错误的四种变化。总分没变时也要检查是否有分项变差或新增重大错误。
-
-## 验证入口
-
-```bash
-npm test -- tests/assignmentReview.test.ts tests/offlineWorksheet.test.ts tests/offlineScoring.test.ts
-python3 scripts/check_offline_forms.py
-python3 scripts/check_scoring.py
-```
-
-`check_scoring.py` 在独立的桌面亮色和 320 像素暗色会话中完成两份草稿、跨评阅人拒收、评分表回收、同分分歧与裁决前后的配对检查。允许访问本机文件时可加 `--file-url`，加 `--out` 和新目录名保存演练截图。未指定题库时，浏览器检查只用公开作业构造的临时测试材料。CI 不需要也不接触本地题库、真实作品或评阅记录。
+The day-14 table counts each current participant once, using the first applicable exclusion. Pairs require two final scores exactly 14 days apart and explicit confirmation of no prior exposure and no hints at either stage. Other intervals and unknown exposure remain in the overall report. The paired difference is the transfer total minus the main total. Check individual dimensions and new major errors even when totals match. These differences cannot establish equal task difficulty, causality or learning gains.

@@ -14,21 +14,19 @@ const python = ids.filter(id => courseArtifacts[id].language === 'Python');
 const byGap = (gap: string) => ids.filter(id => courseArtifacts[id].gap === gap).sort();
 
 describe('course artifact delivery', () => {
-  it('reconciles all 41 original gaps against the review CSV', () => {
+  it('pins the 41 lessons that require model wrappers, synthetic data or control blocks', () => {
     expect(cases).toHaveLength(118);
     expect(ids).toHaveLength(118);
     expect(validateCourseArtifacts(cases)).toEqual([]);
-    const reviewed = readFileSync('docs/reviews/bdc95a9/data/cases.csv', 'utf8').split(/\r?\n/);
-    const gaps = {
-      'bare-model': '裸模型，下载为 .R',
-      'missing-object': '需预置外部数据对象',
-      'missing-csv': '控制流引用外部 CSV',
-      'missing-data-block': '控制流片段，缺 $DATA',
-      'missing-df': '需提供 df',
+    const requiredInputs = {
+      'bare-model': ['C01', 'C08', 'C13', 'C20', 'C22', 'C24', 'C26', 'C30', 'C31', 'C37', 'C40', 'C42', 'C44', 'C68'],
+      'missing-object': ['C06', 'C27', 'C46', 'C51', 'C54'],
+      'missing-csv': ['C109', 'C58', 'C59', 'C61', 'C63', 'C66', 'C88'],
+      'missing-data-block': ['C03', 'C05', 'C09', 'C11', 'C17', 'C19', 'C21', 'C25', 'C28', 'C39', 'C43', 'C49', 'C50', 'C56'],
+      'missing-df': ['C52'],
     };
-    for (const [gap, label] of Object.entries(gaps)) {
-      const baseline = reviewed.filter(line => line.includes(label)).map(line => line.split(',')[0]).sort();
-      expect(byGap(gap)).toEqual(baseline);
+    for (const [gap, ids] of Object.entries(requiredInputs)) {
+      expect(byGap(gap)).toEqual(ids);
     }
     expect(ids.filter(id => courseArtifacts[id].gap)).toHaveLength(41);
     expect(['browser', 'local', 'skeleton'].map(mode => ids.filter(id => courseArtifacts[id].mode === mode).length))

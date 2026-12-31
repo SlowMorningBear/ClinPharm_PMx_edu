@@ -13,7 +13,7 @@ from .replay import indexed
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / 'docs/reviews/a4a058e'
+OUTPUT = ROOT / 'tests/fixtures/nonmem/c109'
 TIMES = (.125, .25, .5, 1, 2, 4, 8, 12, 24, 48, 72, 120, 168)
 DESIGN = list(product((50, 70, 90), (20, 30, 45, 60, 75), (0, 1), (5, 50))) * 5
 SEED = 109
