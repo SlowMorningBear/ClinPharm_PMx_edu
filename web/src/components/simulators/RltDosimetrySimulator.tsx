@@ -33,7 +33,7 @@ export const RltDosimetrySimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('教学模型假设正常肾功能时肾脏吸收剂量系数为 0.43 Gy/GBq。下方快捷按钮只改变 CLcr。', 'Normal renal function assumes a renal absorbed dose coefficient of 0.43 Gy/GBq. Presets change CLcr only.')}
         </span>

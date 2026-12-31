@@ -36,7 +36,7 @@ export const OptimusErSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。', 'Use the cards for the selected dose. The chart samples a fixed grid and may skip doses between grid points.')}
         </span>

@@ -33,7 +33,7 @@ export const SirnaPkPdSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('360 天模拟中，右轴表示血浆浓度，左轴表示 LDL-C 相对基线的变化。 每次输入的血浆脉冲只计算到第 5 天。图中每 3 天和输入日取点，不能由曲线判断何时低于定量限。', 'Over 360 days, the right axis shows plasma concentration and the left shows LDL-C change from baseline. Plasma pulses are modeled for only 5 days per dose. The plot samples every third day and on dosing days, so it cannot establish when levels fall below the limit of quantification.')}
         </span>

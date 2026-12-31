@@ -31,7 +31,7 @@ export const CartCkSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('90 天 CAR-T 活细胞动力学：观察效应细胞爆发扩增 → 收缩 → 记忆细胞持久期', 'CAR-T kinetics over 90 days. Follow effector expansion, contraction and memory cell persistence.')}
         </span>

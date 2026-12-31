@@ -34,7 +34,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）', 'Three doses at 3-week intervals. Read intact ADC and total antibody on the left axis (µg/mL) and free payload on the right (ng/mL).')}
         </span>

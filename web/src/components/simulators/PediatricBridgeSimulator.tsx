@@ -35,7 +35,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('绿色区域为题设成人 300 mg Q2W 参考窗，范围取成人参考值的 55% 至 175%。各体重点权重相同。', 'Green marks the assumed adult range for 300 mg every 2 weeks, from 55% to 175% of the reference value. Each modeled body weight counts equally.')}
         </span>

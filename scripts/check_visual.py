@@ -62,6 +62,18 @@ route => {
   }
   const overflow = document.documentElement.scrollWidth - width;
   if (overflow > 0) issues.push('overflow ' + overflow + 'px');
+  // A flex item can fit inside the page while splitting a short label into
+  // individual letters. Measure the text, excluding the icon and padding.
+  for (const button of document.querySelectorAll('main button')) {
+    if (!['Reset', 'Reset parameters', '重置', '重置参数'].includes(button.textContent.trim())) continue;
+    for (const node of button.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rows = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)));
+      if (rows.size > 1) issues.push('wrapped reset label: ' + node.textContent.trim());
+    }
+  }
   checkNav('header nav[aria-label="Primary Navigation"]', 6, 'page');
   if (route.startsWith('case/')) checkNav('#lesson-steps', 5, 'step');
   const height = document.querySelector('header')?.getBoundingClientRect().height;

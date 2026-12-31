@@ -32,7 +32,7 @@ export const AdaImpactSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('52 周纵向监测。模型每两周按时变清除率累积药物，假设 150 mg 皮下输入中的 65% 即刻吸收。', 'Follow 150 mg SC doses every 2 weeks for 52 weeks. The model assumes immediate absorption of 65% of each dose and time-varying clearance.')}
         </span>

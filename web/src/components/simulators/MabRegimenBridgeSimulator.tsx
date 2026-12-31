@@ -42,7 +42,7 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('二房室 PopPK 模拟 ·', 'Two-compartment PopPK ·')} {refLabel} {t('与', 'vs')} {testLabel}
         </span>
