@@ -117,21 +117,37 @@ def drafts(p, site, snap):
 def replace(p, site):
     p.goto(site + '#/map')
     p.locator('#practice > summary').click()
+    upload = p.locator('#practice input[type=file]')
+    incoming = dict(name='profile.json', mimeType='application/json', buffer=b'{"completedCaseIds":["C105"]}')
+    confirm = button(p, '备份并确认替换')
+    upload.set_input_files(incoming)
+    expect(confirm).to_be_visible()
+
+    # Simulate another tab replacing only the backup while the preview is open.
     saved = p.evaluate("""([key, backup]) => {
         localStorage.setItem(backup, '{ "completedCaseIds": ["C13"] }')
+        return [localStorage.getItem(key), localStorage.getItem(backup)]
+    }""", [PROFILE, BACKUP])
+    confirm.click()
+    expect(p.get_by_text('另一个页面已修改档案', exact=False)).to_be_visible()
+    assert saved == p.evaluate('keys => keys.map(k => localStorage.getItem(k))', [PROFILE, BACKUP])
+
+    # Read the new backup before testing quota rollback, otherwise the stale
+    # snapshot guard would reject the operation before either write.
+    p.reload()
+    p.locator('#practice > summary').click()
+    upload.set_input_files(incoming)
+    p.evaluate("""key => {
         const write = Storage.prototype.setItem
         window.restoreWrites = () => { Storage.prototype.setItem = write }
         Storage.prototype.setItem = function (name, value) {
             if (name === key) throw new DOMException("Full", "QuotaExceededError")
             write.call(this, name, value)
         }
-        return [localStorage.getItem(key), localStorage.getItem(backup)]
-    }""", [PROFILE, BACKUP])
-    p.locator('#practice input[type=file]').set_input_files(dict(
-        name='profile.json', mimeType='application/json', buffer=b'{"completedCaseIds":["C105"]}'))
-    confirm = button(p, '备份并确认替换')
+    }""", PROFILE)
     confirm.click()
     expect(p.get_by_text('未能保存新档案', exact=False)).to_be_visible()
+    expect(p.get_by_text('可用空间不足', exact=False)).to_be_visible()
     assert saved == p.evaluate('keys => keys.map(k => localStorage.getItem(k))', [PROFILE, BACKUP])
     p.evaluate('window.restoreWrites()')
     confirm.click()
@@ -213,7 +229,7 @@ def run(browser, site, width, theme, out):
     bridge(p, site, snap)
     assert not errors, errors
     p.context.close()
-    print('PASS', width, theme, 'revision, resume, clipboard, draft, quota rollback and bridge cutoff')
+    print('PASS', width, theme, 'revision, resume, clipboard, draft, stale backup, quota rollback and bridge cutoff')
 
 
 if __name__ == '__main__':
