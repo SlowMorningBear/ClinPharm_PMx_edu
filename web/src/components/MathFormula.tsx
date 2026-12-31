@@ -34,7 +34,14 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
 const runs = /((?:\\text\{[^{}]*\}|[^\p{Script=Han}，。！？：、；（）“”《》【】\r\n])+)/gu;
 export function FormulaText({ text }: { text: string }) {
   return <>{text.split(runs).map((part, i) => {
-    if (!/\\|[_^]\{/.test(part)) return part;
+    if (!/\\|[_^]\{/.test(part)) {
+      if (!part.includes('_')) return part;
+      // Plain labels such as k_inact and F_g,0 use the entire suffix as an index.
+      return <React.Fragment key={i}>
+        {part.split(/_([A-Za-z0-9]+(?:,[a-z0-9]+)?)/).map((piece, j) =>
+          j % 2 ? <sub key={j}>{piece}</sub> : piece)}
+      </React.Fragment>;
+    }
     return <React.Fragment key={i}>
       {part.match(/^\s*/)?.[0]}
       <MathFormula latex={part.trim()} displayMode={false} />

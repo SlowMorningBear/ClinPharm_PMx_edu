@@ -15,7 +15,7 @@ it('renders every lesson formula and inline command without exposing raw TeX in 
       for (const text of [...f.variablesZh, f.interpretationZh]) {
         const html = renderToStaticMarkup(createElement(FormulaText, { text }));
         const plain = html.replace(/<annotation\b[^>]*>.*?<\/annotation>/g, '').replace(/<[^>]*>/g, '');
-        expect(plain, c.id + ' ' + text).not.toMatch(/\\[a-zA-Z%,;!]/);
+        expect(plain, c.id + ' ' + text).not.toMatch(/\\[a-zA-Z%,;!]|_[a-zA-Z0-9]/);
         expect(html, c.id).not.toContain('katex-error');
       }
     }
@@ -28,4 +28,9 @@ it('keeps ordinary text and invalid input as escaped React text', () => {
   expect(html).toContain('普通文本 &lt;img src=x&gt; 和 3%');
   expect(html).not.toContain('katex');
   expect(renderToStaticMarkup(createElement(MathFormula, { latex: '\\badinput{ <img src=x>' }))).not.toContain('<img');
+});
+
+it('keeps multi-letter indices together in plain variable labels', () => {
+  const label = renderToStaticMarkup(createElement(FormulaText, { text: 'k_inact / K_I 和 F_g,0' }));
+  expect(label).toBe('k<sub>inact</sub> / K<sub>I</sub> 和 F<sub>g,0</sub>');
 });
