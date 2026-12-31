@@ -29,7 +29,7 @@ it('opens the course and guides in English and keeps local documentation links u
   expect(readFileSync('index.html', 'utf8')).toContain('<html lang="en">');
   const files = [
     ...readdirSync('.'),
-    ...readdirSync('docs', { recursive: true }).map(file => join('docs', file)),
+    ...readdirSync('docs', { recursive: true, encoding: 'utf8' }).map(file => join('docs', file)),
   ].filter(file => file.endsWith('.md'));
   for (const file of files) {
     const text = readFileSync(file, 'utf8');

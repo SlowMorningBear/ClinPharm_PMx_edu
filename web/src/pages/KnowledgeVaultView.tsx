@@ -373,13 +373,13 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
           </div>
 
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[52rem] text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase text-slate-500">
                 <tr>
-                  <th className="px-3 py-2.5">{t('资料编号', 'Item ID')}</th>
+                  <th className="min-w-32 px-3 py-2.5">{t('资料编号', 'Item ID')}</th>
                   <th className="px-3 py-2.5">{t('类别', 'Type')}</th>
                   <th className="px-3 py-2.5">{t("历史状态", "Status at review")}</th>
-                  <th className="px-3 py-2.5">{t('核查方式与日期', 'Review method and date')}</th>
+                  <th className="min-w-40 px-3 py-2.5">{t('核查方式与日期', 'Review method and date')}</th>
                   <th className="px-3 py-2.5">{t('核查内容与更正', 'Checks and corrections')}</th>
                 </tr>
               </thead>
@@ -389,8 +389,8 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                     <td className="px-3 py-2.5 font-mono font-bold text-slate-900">
                       {entry.itemId}
                     </td>
-                    <td className="px-3 py-2.5 text-slate-600">{entry.itemType}</td>
-                    <td className="px-3 py-2.5">
+                    <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{entry.itemType}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5">
                       <VerificationBadge status={entry.status} />
                     </td>
                     <td className="px-3 py-2.5 text-slate-600">
