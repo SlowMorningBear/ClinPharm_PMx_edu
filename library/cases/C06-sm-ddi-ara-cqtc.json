@@ -35,7 +35,7 @@
   "learningObjectivesZh": [
     "精通 ICH M12（2024 终稿）Object/Precipitant 评估阈值，学会用临床强抑制剂数据验证 PBPK 模型从而豁免中效抑制剂与诱导剂临床试验。",
     "掌握弱碱口服小分子面对 PPI（奥美拉唑）暴露暴跌时的系统化化解路径（食物效应耦合 + 法莫替丁/抗酸剂错峰给药 + 与 CMC 协同盐型/剂型优化）。",
-    "掌握如何通过 Phase 1 SAD/MAD 配对高质量 ECG + C-QTc 混合效应模型结合 ICH S7B 双阴性非临床数据赢得 TQT 豁免，并从容应对 FDA IRT 问询。"
+    "比较临床浓度与 QTc 的配对结果及 S7B 非临床资料，判断最高临床暴露覆盖是否充分、哪些不确定性可能要求进一步研究。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -82,14 +82,14 @@
         "quoteEn": "If we run one clinical itraconazole (strong inhibitor) + one midazolam (substrate) study to anchor our Simcyp PBPK model, ICH M12 explicitly allows us to simulate moderate CYP3A inhibitors/inducers and waive 3–4 separate clinical DDI trials!",
         "subtextZh": "DMPK/PBPK 团队指出了 ICH M12 最具经济价值的“临床锚定 + PBPK 外推”路径。",
         "validConcernZh": "强效抑制剂（伊曲康唑）和敏感底物（咪达唑仑）做临床锚定，再用经验证的 PBPK 模型模拟中效抑制剂（氟康唑/红霉素）和中效诱导剂（依法韦仑），直接省下 3 个临床 DDI 试验。",
-        "blindSpotZh": "必须与 C-QTc 团队联动！如果最终说明书直接“禁止合用强效 CYP3A4 抑制剂（或强制减量 50%）”，那么最高临床相关暴露场景（High Clinical Exposure Scenario）就会从 2.5–3.5× 大幅回落到 ~1.5–1.8×，直接挽救 C-QTc 豁免 TQT！"
+        "blindSpotZh": "合用药管理可能改变预期最高临床暴露。仍需分别核对器官损害、实际用药、依从性和合并风险，不能凭标签假设判定已覆盖。"
       },
       {
         "group": "Clinical Operations",
         "personaTitle": "Director, Clinical Pharmacology Operations",
         "quoteEn": "A standalone 4-way crossover moxifloxacin TQT study will cost $3.5M and take 9 months. Can we save the C-QTc waiver instead?",
         "subtextZh": "ClinOps 迫切希望保住 TQT 豁免，把预算和人力集中到关键 Phase 3 启动上。",
-        "validConcernZh": "只要合理界定“说明书限制强 CYP3A 抑制剂后的实际最高临床暴露场景”并提交高质量 ICH S7B 双阴性包，完全有机会依 ICH E14/S7B Q&A 5.1/6.1 拿下 TQT 豁免！",
+        "validConcernZh": "若临床证据覆盖修订后的最高临床暴露，双阴性可支持检测灵敏度论证。仍需核实模型适用性和临床信号。",
         "blindSpotZh": "如果单靠旧 SAD 数据仍差一口气（例如缺乏明确 2× 覆盖或存在心率干扰），也可以在即将开展的伊曲康唑 DDI 研究中低成本嵌入配对三联 Holter ECG 扩宽浓度上限，一石二鸟！"
       }
     ],
@@ -105,12 +105,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：强效临床锚定 DDI + PBPK 外推、6 周快检随餐/法莫替丁 ARA 缓解，并以限强 CYP3A + S7B 双阴性（DDI 嵌 ECG）豁免 TQT",
-        "summaryZh": "以伊曲康唑、利福平及咪达唑仑精简 DDI 锚定 PBPK 模型，依 ICH M12 外推豁免中效试验并在标签限制强效 CYP3A 抑制剂；6 周完成随餐+奥美拉唑及法莫替丁/抗酸剂错峰快检化解 PPI 降幅；借标签管控压低 HCES，结合 S7B 双阴性包并在伊曲康唑 DDI 中嵌入三联 Holter ECG 评估能否安全覆盖高暴露并支持免做独立 TQT。",
+        "label": "方案 B：以临床 DDI 校准 PBPK，比较随餐与错峰对 ARA 的影响。在 DDI 研究中配对 ECG 与 PK，复核最高临床暴露",
+        "summaryZh": "用强抑制剂、诱导剂和敏感底物数据检查 PBPK 外推能力，另行验证 ARA 缓解选项。按可预见合用药与器官损害界定最高临床暴露。在安全可行时采集配对 ECG，结合 S7B 证据判断是否需要专门 QT 研究。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "高度展现资深美国药企临药专家的系统全局观：将 DDI 标签管理、ARA 随餐缓解与 C-QTc 最高临床暴露场景（HCES）三大模块精准咬合，完全契合 ICH M12、FDA ARA 2023 与 ICH E14/S7B Q&A。",
-        "scientificCritiqueZh": "在伊曲康唑 DDI 研究中顺带配对采三联 ECG 不仅零额外受试者招募成本，还能把实测 C-QTc 浓度覆盖面直接拓展至 2.5–3× 治疗 Cmax，彻底封死 IRT 的外推质疑。",
-        "crossFunctionalImpactZh": "总计省下 >$5M 预算与 9+ 个月研发工期，并帮 Commercial 保住了 >40% 长期合用 PPI 的核心类风湿关节炎患者市场。"
+        "regulatoryRiskZh": "临床锚点有助于检查模型外推。需报告最高临床暴露及区间、限制用药的可行性和未覆盖的风险。独立 TQT 的必要性仍待整合评估。",
+        "scientificCritiqueZh": "在 DDI 研究中采集 ECG 可能扩展浓度范围。需预先评估合用药本身的 QT 影响、混杂、采样时间与分析灵敏度，不能把目标浓度范围当作实测结果。",
+        "crossFunctionalImpactZh": "可合并部分访视，但应预留临床暴露覆盖不足时补充研究的时间和预算。"
       },
       {
         "id": "OPT_C",
@@ -134,7 +134,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "ddi_cqtc_lab",
-    "simulatorTitleZh": "ICH M12 静态 DDI 风险引擎 & ICH E14/S7B C-QTc 10 ms 红线豁免诊断实验室",
+    "simulatorTitleZh": "ICH M12 静态 DDI 与 C-QTc 区间判读",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 底物与抑制剂指标会同时过线吗？",
@@ -232,7 +232,7 @@
           "t_{0.95,\\,df}：双侧 90% 置信区间（单侧 95% 上限）对应有限样本 Student-t 分位数（Kenward-Roger / Satterthwaite 自由度，按 Garnett et al. 2018；大样本渐近近似 z_{0.95} = 1.6449）",
           "10\\text{ ms}：FDA 与 ICH E14 排除临床显著 QTc 延长效应的法定红线"
         ],
-        "interpretationZh": "除了斜率本身要平缓，降低 SE（即通过高质量中心化三联 ECG 降低测量噪声、扩宽浓度跨度）对把 UB90 压在 10 ms 以下同样生死攸关！"
+        "interpretationZh": "先核对暴露范围和模型假设，再比较预设浓度的双侧 90% 区间上限与 10 ms。双阴性信息可支持整合评估，不能改变临床区间或消除已出现的信号。"
       }
     ],
     "codeSnippets": [
@@ -244,7 +244,7 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "IMN-410 (fm=0.80) ICH M12 静态 DDI & C-QTc 10 ms 豁免",
+      "labelZh": "IMN-410 静态 DDI 与 C-QTc 10 ms 参考线",
       "targetHintZh": "先核查 fm=0.80 下的强抑制剂 AUCR 与 R1,gut 触发线，再切至 C-QTc 核验 2× 超治疗浓度上限。",
       "params": {
         "tab": "ddi",
@@ -274,12 +274,12 @@
         "deliverable": "Fed-State PPI & Staggered H2RA/Antacid Mitigation Study Protocol"
       },
       {
-        "stepTitle": "3. 锁定 ICH E14/S7B C-QTc 豁免（并顺带在 DDI 研究中嵌入 Holter ECG）",
+        "stepTitle": "3. 评估浓度与 QTc 的关系及高暴露覆盖",
         "detailZh": "预设浓度-QTc 混合效应模型并检查滞后、心率干扰和线性假设。在安全可行的 DDI 研究中加入时间匹配三联 ECG，核查实际 Cmax 对最高临床暴露的覆盖。若覆盖不足或双侧 90% CI 上限达到 10 ms，须补充论证或研究。S7B 双阴性可提供支持，不能保证豁免 TQT。",
         "deliverable": "FDA IRT Type C C-QTc Waiver Request & Pre-Specified Cardiac Safety SAP"
       }
     ],
-    "fdaNegotiationDynamicsZh": "美国药企最成熟的省钱妙招之一就是在强效抑制剂（如伊曲康唑）临床 DDI 研究中“顺手挂靠”高质量中心化三联 ECG 采集！因为伊曲康唑天然把受试者体内药物暴露推高 2–3 倍，恰好免费补齐了 Phase 1 SAD 没能爬到的超治疗浓度窗口（High Clinical Exposure Scenario）。在 ICH E14/S7B Q&A 与 ICH M12（2024）双双落地的今天，FDA OCP 与 IRT 高度认可这种“临床锚定 + 机制建模 + 跨研究集成”的现代精益开发策略。",
+    "fdaNegotiationDynamicsZh": "说明如何界定最高临床暴露，核查 ECG 与 PK 配对、合用药效应、模型假设及 S7B 证据质量。若最高临床暴露的区间上限达到或超过 10 ms，现有结果不足以排除关注幅度。另需评估未覆盖的情形。",
     "relatedPrecedentIds": [
       "P01-SOTORASIB",
       "P04-TRASTUZUMAB-DERUXTECAN"
@@ -301,15 +301,15 @@
       },
       {
         "group": "Clinical Operations",
-        "objectiveZh": "通过在伊曲康唑 DDI 研究中零新增受试者嵌入三联 ECG，帮团队直接省下 350 万美元独立 TQT 试验",
-        "whatToSayEn": "We can avoid the $3.5M standalone TQT study! Since we already need an itraconazole DDI study for ICH M12 anyway, adding centralized triplicate Holter ECGs at matched PK timepoints in that exact same study costs ~$180K, naturally pushes human plasma concentrations above 2.5× therapeutic Cmax, and gives FDA's Cardiac Safety IRT bulletproof C-QTc coverage.",
+        "objectiveZh": "讨论能否利用 DDI 研究补足 ECG 证据，以及何时需要独立研究。",
+        "whatToSayEn": "Can we obtain time-matched ECGs and PK samples safely? We should assess exposure coverage, potential confounding by the co-medication and the need for additional QT assessment before revising the budget.",
         "whyItWorksZh": "用 18 万美元的“顺风车”省掉 350 万美元与 9 个月工期，ClinOps 与 CFO 都会拍手称快。",
         "pitfallToAvoidZh": "务必提醒 ClinOps：ECG 必须在抽血前安静仰卧 10 分钟采集（ECG before PK blood draw！），避免穿刺疼痛诱发交感兴奋和心率飙升污染 QTcF！"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "在 EOP2 同步向 OCP 与 Cardiac Safety IRT 提交系统联动的临床药理路线图",
-        "whatToSayEn": "Rather than treating DDI, ARA, and QTc as three isolated hurdles, our integrated EOP2 briefing package demonstrates how ICH M12 PBPK-informed strong CYP3A4 restriction bounds our High Clinical Exposure Scenario, while piggybacking triplicate ECGs into the itraconazole study + best-practice ICH S7B double-negative data secures a definitive TQT waiver.",
+        "whatToSayEn": "We propose to quantify the effect of likely co-medications and organ impairment on exposure, check the ECG data against that range and discuss residual QT uncertainty with the review team.",
         "whyItWorksZh": "让 FDA 审评官一眼看到严谨的全局系统设计，极大提升整个 NDA 临床药理包的信任度。",
         "pitfallToAvoidZh": "向 Cardiac Safety IRT 提交 C-QTc 申请前必须确保已包含 Garnett 白皮书规定的全套诊断图（滞后环、心率中性、线性假设检验与模型拟合优度）。"
       }
@@ -317,8 +317,8 @@
     "workplaceTemplate": {
       "title": "FDA Cardiac Safety IRT — Integrated ICH E14/S7B TQT Waiver Justification Summary",
       "templateType": "FDA Type C / EOP2 C-QTc Waiver Request Excerpt",
-      "contentEn": "Request for Waiver of Dedicated Thorough QT (TQT) Study Under ICH E14/S7B Q&A Framework:\n\n1. Nonclinical Integrated Risk Assessment (ICH S7B Best Practices):\n   • Automated/manual patch-clamp hERG IC50 > 100× unbound therapeutic Cmax (double-negative criterion met).\n   • In vivo conscious telemetered dog study demonstrated no QTc prolongation up to >15× unbound clinical Cmax.\n2. Clinical Concentration-QTc Modeling (Pre-Specified Linear Mixed-Effects Model):\n   • Pooled Phase 1 SAD/MAD triplicate Holter ECG dataset (N = 72 active, N = 24 placebo) confirmed absence of concentration-QTc hysteresis and heart-rate effect (ΔΔHR < 5 bpm).\n   • Predicted ΔΔQTcF upper 90% CI at therapeutic Cmax (600 ng/mL) = 6.2 ms (<10 ms threshold).\n3. High Clinical Exposure Scenario (HCES) Coverage:\n   • Strong CYP3A4 inhibitors will be prohibited (or dose-reduced 50%) in Phase 3 and USPI Section 7, capping clinical HCES at ~1.8× therapeutic Cmax (UB90 = 8.9 ms < 10 ms).\n   • Furthermore, time-matched triplicate ECGs will be prospectively collected in the upcoming itraconazole DDI study to confirm negative ΔΔQTcF across >2.5× therapeutic Cmax.",
-      "usageNotesZh": "直接可用于向 FDA Cardiac Safety IRT 递交的 TQT 豁免申请书摘要；注意同步提交完整的独立统计学分析计划（SAP）与非临床 S7B 最佳实践合规自查表。"
+      "contentEn": "Integrated QT assessment for discussion under ICH E14/S7B\n\nThe model gives upper bounds of 6.2 ms and 9.8 ms at one and two times therapeutic Cmax. Identify the highest clinically relevant exposure, including realistic co-medication and organ impairment scenarios. Assess the measured concentration range, ECG quality, sensitivity and model assumptions before interpreting these bounds.\n\nReview the quality and coverage of the two nonclinical studies separately. Neither a proposed label restriction nor a double-negative package can change the clinical confidence interval. If the data do not cover high clinical exposure or the upper bound reaches 10 ms, discuss additional evidence or study options.",
+      "usageNotesZh": "供课堂讨论。区分治疗暴露与最高临床暴露，列出尚缺资料及可能的后续研究。"
     }
   },
   "citations": [
@@ -467,10 +467,10 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于 ICH E14/S7B Q&A（2022）对“双阴性非临床 + 高临床暴露场景（HCES）2 倍覆盖”豁免全面 QT（TQT）试验的严格要求，结合强效 CYP3A4 抑制剂将 HCES 推高至 4.5× Cmax 从而威胁 C-QTc 豁免的经典 FDA IRT 审评联动机制推导。",
-        "titleZh": "DDI 标签联动拯救 C-QTc 豁免 TQT：化解 FDA IRT 2× HCES 覆盖缺口",
-        "titleEn": "Saving C-QTc TQT Waiver via DDI Labeling: Closing the FDA IRT 2× HCES Coverage Gap",
-        "triggerContextZh": "IMN-410 拥有极佳的 ICH S7B 最佳实践非临床心脏数据（hERG 安全窗 >100×、犬遥测阴性），SAD/MAD 阶段 C-QTc 分析显示 1× 临床 Cmax 下 ΔΔQTcF 90% CI 上限为 6.2 ms，2× Cmax 下为 9.8 ms（刚好 <10 ms）。但 FDA QT-IRT 在 EOP2 质疑：由于 fm,CYP3A4 = 0.80，合用强效 CYP3A4 抑制剂时真实 HCES 可能达 3.5× 临床 Cmax，现有 MAD 最高剂量（2× Cmax）未覆盖 HCES，拟驳回 TQT 豁免并要求补做耗资 350 万美元的莫西沙星阳性对照 TQT 试验！",
+        "provenanceBasisZh": "ICH E14 问答 5.1 讨论暴露覆盖和灵敏度。符合标准的非临床证据可支持整合论证，不能替代对最高临床暴露处临床区间的核查。",
+        "titleZh": "标签限制能否改变最高临床暴露的估计？",
+        "titleEn": "Evaluating clinical exposure coverage and the role of nonclinical evidence",
+        "triggerContextZh": "本案在治疗 Cmax 的 2 倍处预测区间上限为 9.8 ms。合用强抑制剂可能使暴露升至 2.5 倍以上。请核对实测覆盖范围、用药限制的可执行性及其他升暴露原因。",
         "downstreamCascadeZh": "若被迫补做标准 4 周期 TQT 试验，不仅增加 350 万美元直接费用和 10 个月延迟，还可能因单剂超治疗剂量耐受性受限而无法达到 3.5× Cmax，陷入“必须加用酮康唑做复杂 TQT”的昂贵死循环。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
@@ -480,24 +480,24 @@
         ],
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
-          "questionAnsweredZh": "如果说明书明确“禁止合用强效 CYP3A4 抑制剂”并对中效抑制剂减半至 100 mg QD，修正后的真实最高临床暴露场景（HCES）是否降至 ≤1.6× 正常 Cmax，从而使现有 2× Cmax 的双阴性 C-QTc 数据合法满足 ICH E14/S7B 豁免条件？",
-          "clinicalBurdenSavedZh": "成功保住 C-QTc 替代 TQT 豁免路径，直接省去 1 项 N=60 四周期全面 QT 试验（节省 ~350 万美元与 10 个月）。",
+          "questionAnsweredZh": "在纳入可预见的合用药和器官损害后，最高临床暴露是否仍处于实测范围？该处区间上限是多少？",
+          "clinicalBurdenSavedZh": "若已有资料充分，可能减少重复采样或避免额外试验。须保留补充研究选项。",
           "residualRiskZh": "若重度肝损或高脂餐+中效抑制剂叠加场景的 Cmax 仍超过 2.0×，FDA IRT 仍可能要求在肝损或高剂量单臂中补充密集 Triplicate ECG 验证。"
         },
         "miniDecision": {
-          "promptZh": "面对 FDA QT-IRT 以强 CYP3A 抑制剂推高 HCES 为由拟驳回 TQT 豁免，如何制定最高性价比的联合反击策略？",
+          "promptZh": "如何回应审评员对强 CYP3A 抑制剂可能提高最高临床暴露的疑问？",
           "options": [
             {
               "id": "OPT_A",
               "label": "立刻启动 N=64 四周期莫西沙星阳性对照 TQT 试验并联合伊曲康唑推高至 4× Cmax，彻底消除 IRT 争议",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "未利用 ICH E14/S7B Q&A 5.1 的“标签限制降低 HCES”与“双阴性非临床免除 2× 超治疗余量”规则即仓促做最昂贵 TQT，造成严重资源浪费。"
+              "rationaleZh": "尚未审阅现有数据的覆盖、灵敏度与合并用药风险。额外试验是否必要及其安全性要分别论证。"
             },
             {
               "id": "OPT_B",
-              "label": "借标签禁用强抑制剂及中效减半将法定 HCES 压至 ≤1.6× Cmax，联动双阴性 ICH S7B 保住 TQT 豁免",
+              "label": "核实用药限制与其他增暴露因素，检查最高临床暴露处的区间及覆盖，再结合 S7B 资料判断是否补充研究",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准运用 ICH E14/S7B Q&A（2022）5.1 与 6.1 条款：当临床前 hERG 与体内 QTc 均呈高质量“双阴性”时，只要 C-QTc 覆盖法定标签下的 1× HCES（且已覆盖至 2× 正常 Cmax，UB90 = 9.8 ms <10 ms），即可依法免除莫西沙星阳性对照 TQT。"
+              "rationaleZh": "先评估限制措施能否执行、暴露覆盖和区间上限。非临床双阴性可支持灵敏度论证。若临床区间上限达到或超过 10 ms，不能因此排除关注幅度。"
             },
             {
               "id": "OPT_C",
@@ -507,7 +507,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "整理完整的 ICH S7B 最佳实践质量核查表（室温校正 hERG patch-clamp、阳性对照验证、犬遥测 QTc 敏感度分析）与全量 SAD/MAD C-QTc 预定义白皮书（含血浆游离浓度迟滞检验、心率校正 QT 检查及 1.0×/1.6×/2.0× Cmax 预测 ΔΔQTcF 与 90% CI）；明确 USPI Section 7 强 CYP3A 抑制剂禁忌及中效减半后的实测/PBPK 最大游离 Cmax 上界。",
+        "quantitativeDesignSpecZh": "分别报告治疗暴露和最高临床暴露下的预测值与双侧 90% 区间，以及与实测范围的关系。治疗 Cmax 的 2 倍不能直接当成最高临床暴露的 2 倍。独立评价非临床资料与可能混杂。",
         "crossFunctionalAlignmentZh": "与 Nonclinical Safety 逐项核对 hERG 与遥测原始 GLPs 数据以满足 ICH S7B 最佳实践清单；与 Regulatory 申请向 FDA QT-IRT 提交专项 C-QTc 豁免预审问询（QT-IRT Consult）。",
         "referenceAnchor": "ICH E14/S7B Q&As (Feb 2022, Q5.1 & Q6.1) — Integrated Nonclinical/Clinical QT Risk Assessment"
       },
@@ -572,8 +572,8 @@
       },
       {
         "pillar": "QSP / Mechanistic PK-PD",
-        "decisionQuestionZh": "整合 ICH S7B 双阴性非临床数据与 SAD/MAD 游离浓度-ΔΔQTcF 模型，论证在法定 DDI 标签约束下 HCES 已被 2× Cmax 充分覆盖，合法豁免 TQT。",
-        "clinicalBurdenReducedZh": "豁免 N=64 四周期莫西沙星阳性对照全面 QT（TQT）试验，直接节省约 350 万美元与 10 个月。",
+        "decisionQuestionZh": "核查 2 倍治疗 Cmax 能否覆盖实测及预期的最高临床暴露，并讨论临床与非临床资料能回答的问题。",
+        "clinicalBurdenReducedZh": "若满足整合评估条件，可能避免额外试验。费用节约为项目假设。",
         "dataInputsAndAssumptionsZh": "GLP hERG 安全窗 >100×、犬遥测阴性数据、SAD/MAD 密集 Triplicate ECG 与同步血浆游离浓度。",
         "ichM15CredibilityRiskZh": "中等风险：2× Cmax 下 90% CI 上限（9.8 ms）逼近 10 ms 红线，必须确保心率校正无偏倚且 DDI/肝损标签将真实 HCES 严格限制在 ≤1.6× Cmax。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
@@ -593,7 +593,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Your C-QTc analysis shows an upper bound of the 90% CI of 9.8 ms at 2× clinical Cmax. However, because IMN-410 is a sensitive CYP3A4 substrate (fm=0.80), coadministration with strong CYP3A4 inhibitors could yield >3.5× Cmax. Explain why a dedicated TQT study is not required.",
         "reviewerConcernZh": "FDA QT-IRT 怀疑申请人用“标签禁用强抑制剂”绕开高暴露心脏安全测试，且 9.8 ms 距离 10 ms 阈值仅有 0.2 ms 缓冲，容错率极低。",
-        "rebuttalStrategyZh": "严格援引 ICH E14/S7B Q&A（2022）5.1 与 6.1：1）递交经核查的“双阴性”最佳实践 hERG（>100×）与犬遥测数据，依法将覆盖要求锁定在 1× 法定 HCES 而非 2× HCES；2）基于强 CYP3A 抑制剂明确禁忌 + 中效抑制剂减半至 100 mg QD，证明法定临床 HCES 为 1.55× Cmax（对应 ΔΔQTcF 上限仅 7.8 ms，留有 2.2 ms 充足余量）。",
+        "rebuttalStrategyZh": "分别说明暴露场景、上限 9.8 ms 的适用范围、实际心电采样和模型诊断。若限制用药后仍存在未覆盖风险，或在最高临床暴露处无法排除关注幅度，提出补充证据方案。",
         "fallbackPlanZh": "若 IRT 对中度肝损叠加暴露仍存疑，承诺在正在进行的 Child-Pugh B 肝损专研中增加 24 小时同步 Triplicate Holter ECG 监测以提供实测高暴露心电安全兜底。"
       },
       {
