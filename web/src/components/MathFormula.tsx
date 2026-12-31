@@ -16,19 +16,29 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
   const html = useMemo(() => {
     try {
       return katex.renderToString(latex, {
-        displayMode,
-        throwOnError: false,
-        strict: false,
+        displayMode, throwOnError: true, strict: false, trust: false,
       });
     } catch {
-      return latex;
+      return null;
     }
   }, [latex, displayMode]);
 
-  return (
-    <div
-      className={`overflow-x-auto ${className}`}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  if (html === null) return <span>{latex}</span>;
+  const Element = displayMode ? 'div' : 'span';
+  const layout = displayMode ? 'overflow-x-auto' : 'inline-block max-w-full overflow-x-auto align-middle';
+  return <Element className={`${layout} ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 };
+
+// The lesson bank mixes unmarked TeX with Chinese prose. Keep Chinese inside
+// \text{...} in the formula, and leave surrounding words and punctuation alone.
+const runs = /((?:\\text\{[^{}]*\}|[^\p{Script=Han}，。！？：、；（）“”《》【】\r\n])+)/gu;
+export function FormulaText({ text }: { text: string }) {
+  return <>{text.split(runs).map((part, i) => {
+    if (!/\\|[_^]\{/.test(part)) return part;
+    return <React.Fragment key={i}>
+      {part.match(/^\s*/)?.[0]}
+      <MathFormula latex={part.trim()} displayMode={false} />
+      {part.match(/\s*$/)?.[0]}
+    </React.Fragment>;
+  })}</>;
+}
