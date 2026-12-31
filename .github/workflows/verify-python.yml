@@ -1,0 +1,52 @@
+name: Verify browser Python lessons
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-python.yml'
+      - 'scripts/prepare_pyodide.py'
+      - 'scripts/check_course_python.py'
+      - 'library/cases/**'
+      - 'library/courseArtifacts.ts'
+      - 'library/artifactDelivery.ts'
+      - 'web/src/workers/coursePython.worker.ts'
+      - 'web/src/utils/coursePython.ts'
+      - 'web/src/components/CourseArtifactCard.tsx'
+      - 'web/src/pages/CaseStudioView.tsx'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pmx-python-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pyodide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: playwright==1.62.0
+      - run: npm ci && npm run build
+      - uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/pyodide
+          key: pyodide-${{ hashFiles('scripts/check_course_python.py', 'scripts/prepare_pyodide.py') }}
+      - name: Fetch missing files and validate checksums
+        run: python -B scripts/prepare_pyodide.py --cache "$RUNNER_TEMP/pyodide"
+      - name: Run all browser lessons with local assets and block network fallbacks
+        run: python -B scripts/check_course_python.py --cache "$RUNNER_TEMP/pyodide" --dist dist

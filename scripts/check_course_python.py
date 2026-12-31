@@ -46,9 +46,13 @@ def check_output(case, output):
         raise ValueError(f'{case}: check numerical results: {output}')
 
 
-def resources(cache):
+def resources(cache, *, fetch_missing=None):
     def checked(name, digest):
+        if Path(name).name != name or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+-]*', name):
+            raise ValueError(f'Unexpected runtime filename: {name}')
         path = cache / name
+        if fetch_missing and not path.exists():
+            fetch_missing(path, digest)
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f'Invalid SHA-256 for {path}')
         return path
@@ -151,7 +155,7 @@ def main():
             route.abort()
 
     with serve(files) as site, sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        browser = pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'))
         print('Chromium', browser.version, flush=True)
         context = browser.new_context(service_workers='block')
         context.route('**/*', local_only)
