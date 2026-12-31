@@ -76,7 +76,7 @@
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP, Regulatory Affairs",
-        "quoteEn": "Some executives are panicking and suggesting we voluntarily withdraw the NDA today to avoid a public CRL! Wait — if we withdraw, we burn 12+ months automatically! Conversely, if we try to argue the 61% ISR is 'close enough to 67%', OSIS will crush us! We need a surgical, quantitative rescue package in 10 business days!",
+        "quoteEn": "Some executives are panicking and suggesting we voluntarily withdraw the NDA today to avoid a public CRL! Wait — if we withdraw, we burn 12+ months automatically! Conversely, if we try to argue the 61% ISR is 'close enough to two thirds', OSIS will crush us! We need a surgical, quantitative rescue package in 10 business days!",
         "subtextZh": "注册负责人坚决反对“恐慌自撤”与“狡辩硬扛”两个极端，锁定“10 天外科手术式定量救援”保住原定 PDUFA 或最多触发一次可控 3 个月时钟延长（Major Amendment）。",
         "validConcernZh": "FDA OSIS 极其看重申办方的绝对透明、第三方独立审计及迅速隔离止损能力。",
         "blindSpotZh": "须提前评估若 Study 104 需在实验室 Y 复测备份样，如何与 FDA 沟通提交窗口（利用现有 82% 洁净 PopPK 支撑无食物效应趋势或快速补交复测报告，避免触碰 CRL）。"
@@ -102,10 +102,10 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：由 CRO X 内部 QA 补写说明函，论证 42 个低浓度峰手动重积分仅影响 AUCinf 不足 3%、且 61% ISR 仅略低于 67% 门槛属“微小技术偏离”，请求 FDA 原样接受全部已提交数据免做复测",
+        "label": "方案 B：由 CRO X 内部 QA 补写说明函，论证 42 个低浓度峰手动重积分仅影响 AUCinf 不足 3%、且 61% ISR 仅略低于 三分之二的标准属“微小技术偏离”，请求 FDA 原样接受全部已提交数据免做复测",
         "summaryZh": "坚持主审评数据包完整性，以总体均值偏差微小为由游说 FDA 放行，避免引入额外备份样复测打破原审评节奏。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "ICH M10（2022）规定的 ISR 至少三分之二合格标准 与禁止无 SOP 依据手动重积分是 OSIS 的绝对合规红线；由涉事 CRO 自证清白且试图把未查根因的 ISR 失败轻描淡写成“微小偏离”，几乎 100% 激怒 OSIS 并直接招致 CRL！",
+        "regulatoryRiskZh": "ISR 未达到至少三分之二的标准，且未授权的重积分缺乏依据。仅凭 AUC 差异小不能免除根因调查和影响评估。",
         "scientificCritiqueZh": "食物效应 104 研究的 ISR 失败恰恰集中在餐后乳糜血高脂样本，存在系统性基质离子抑制偏倚，绝非随机微小误差，不查明根因直接采信会直接扭曲餐后/空腹比值（Food Effect 标签失真）。",
         "crossFunctionalImpactZh": "丧失 FDA 审评信任，引发更严厉的全面核查波及本应洁净的其他研究。"
       },
@@ -131,7 +131,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "blq_m3_tvc_bias",
-    "simulatorTitleZh": "受影响分析批偏差敏感性检验（原始全量 vs 隔离可疑批次/偏差纠偏）模拟器",
+    "simulatorTitleZh": "BLQ 删失偏差与批次隔离的区别",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 改动低值比例能解释复核差异吗？",
@@ -215,7 +215,7 @@
         "title": "ICH M10 实测样本再分析（ISR）偏差判据与 NDA 敏感性影响评估指标",
         "latex": "\\%\\text{Diff}_{\\text{ISR}} = \\frac{C_{\\text{repeat}} - C_{\\text{initial}}}{(C_{\\text{repeat}} + C_{\\text{initial}})/2} \\times 100\\%, \\quad \\Delta_{\\text{GMR}} = \\left|\\frac{\\text{GMR}_{\\text{quarantined}} - \\text{GMR}_{\\text{full}}}{\\text{GMR}_{\\text{full}}}\\right| < 5\\%",
         "variablesZh": [
-          "\\%\\text{Diff}_{\\text{ISR}}：ICH M10 法定公式（注意分母为两次测定的「均值」而非初测值！LC-MS/MS 须至少三分之二落在 ±20% 内）",
+          "\\%\\text{Diff}_{\\text{ISR}}：本例采用 ICH M10 色谱法判据（注意分母为两次测定的「均值」而非初测值！LC-MS/MS 须至少三分之二落在 ±20% 内）",
           "\\text{GMR}_{\\text{full}}, \\text{GMR}_{\\text{quarantined}}：全量提交数据 vs 彻底隔离受 483 影响批次（及还原原始自动积分）后的核心几何均值比（如 CYP3A4 DDI AUC 比 2.45 vs 2.42）",
           "\\Delta_{\\text{GMR}} < 5\\%\\text{ 且不改变标签决策}：向 FDA OCP 证实局部生物分析缺陷未撼动任何剂量或说明书建议的定量判据"
         ],
@@ -231,8 +231,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "CV-920 CRO Form 483 生物分析失真与删失污染敏感性核查",
-      "targetHintZh": "模拟受污染批次引入 30% 数据剔除/删失偏倚对核心 PK 参数估计的稳健性冲击。",
+      "labelZh": "删失偏差对照练习",
+      "targetHintZh": "BLQ 删失不同于隔离可疑批次。网页只演示前者，后者需保留原始记录并按预设规则作敏感性分析。",
       "params": {
         "blqFractionPct": 30,
         "trueHalfLife_hr": 20,
@@ -365,9 +365,9 @@
             },
             {
               "id": "OPT_B",
-              "label": "全力替 CRO X 申辩 61% ISR 距 67% 红线仅差 6% 且 42 个低浓度峰微不足道，恳请 FDA 审评团队宽容放行全部原数据",
+              "label": "以 61% 接近三分之二且重积分涉及低浓度样本为由，请求直接接受原数据",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ICH M10 的 ISR 至少三分之二标准 与 21 CFR Part 11 审计追踪属于监管不可协商的刚性红线，缺乏独立法证核查与定量敏感性重算的求情必将直接招致 FDA OSIS 否决与 CRL。"
+              "rationaleZh": "接近标准仍未达标。需复核审计追踪、积分依据和 ISR 失败原因，评估影响范围与补救措施。"
             },
             {
               "id": "OPT_C",

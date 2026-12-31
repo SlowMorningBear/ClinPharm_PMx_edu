@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "tmdd_qss_sink",
-    "simulatorTitleZh": "IBD 重度肠黏膜渗漏/高靶点负荷加速清除与时变 CL（诱导 → 维持愈合）模拟器",
+    "simulatorTitleZh": "固定清除容量与谷浓度",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 分别考察两个暴露不足的解释",
@@ -220,7 +220,7 @@
           "X_{\\text{base}}：基线疾病严重度混杂向量（基线白蛋白、CRP、内镜 Mayo 评分、既往抗 TNF 失败史）",
           "\\beta_1：仅在纳入 X_{\\text{base}} 并跨多随机剂量臂联合拟合后，\\beta_1 才反映真实的因果暴露-效应斜率（否则将混入严重反向因果偏倚！）"
         ],
-        "interpretationZh": "当患者基线病重时，低白蛋白既直接拉低 P_rem，又通过高 CL 和粪便丢失拉低 C_trough；若模型漏掉 X_base 且只看单剂量，会把疾病严重度全部错算到 β1 头上，制造“加倍剂量即可冲到 44% 缓解”的致命海市蜃楼。"
+        "interpretationZh": "疾病严重度可同时影响清除率与缓解概率，愈合也可能反过来改变暴露。谷浓度分组的 8% 对 44% 不能直接解释为提高剂量的获益。"
       }
     ],
     "codeSnippets": [
@@ -232,8 +232,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "IBD-712 重度溃结粪便漏药与高炎症沉没（Vmax 升高）",
-      "targetHintZh": "提高非线性清除 Vmax=28 mg/d 模拟高 TNF/黏膜漏药导致低剂量谷浓塌陷的暴露-疗效假象。",
+      "labelZh": "非线性清除对照练习",
+      "targetHintZh": "固定最大清除容量，观察两周给药前的暴露。面板没有粪便丢失、黏膜愈合或缓解率模型。",
       "params": {
         "dose_mg": 200,
         "clLinear_Lday": 0.35,

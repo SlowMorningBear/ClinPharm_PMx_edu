@@ -6,19 +6,33 @@
   "agency": "ICH / FDA",
   "status": "Final",
   "effectiveDate": "2026-06",
-  "phases": ["Pre-IND / FIH", "Phase 1b / 2", "Phase 2b / 3", "NDA / BLA Filing", "Post-Marketing"],
-  "modalities": ["Small Molecule", "mAb", "ADC", "BsAb / TCE", "Radiopharmaceutical", "Oligonucleotide", "Cell & Gene Therapy"],
-  "summaryZh": "全球首个跨监管机构（FDA/EMA/PMDA）统一的 MIDD 纲领性指南（2024 年 12 月草案、2026 年初 ICH 采纳、2026 年 6 月 FDA 定稿）。引入基于风险的可信度评估框架：明确 Context of Use (CoU)、Model Influence 与 Decision Consequence，按风险等级匹配模型验证深度与申报文档结构。",
+  "phases": [
+    "Pre-IND / FIH",
+    "Phase 1b / 2",
+    "Phase 2b / 3",
+    "NDA / BLA Filing",
+    "Post-Marketing"
+  ],
+  "modalities": [
+    "Small Molecule",
+    "mAb",
+    "ADC",
+    "BsAb / TCE",
+    "Radiopharmaceutical",
+    "Oligonucleotide",
+    "Cell & Gene Therapy"
+  ],
+  "summaryZh": "ICH M15 将模型证据放在具体决策中评价。先界定问题和使用情境，评估模型对决策的影响、错误决策的后果及模型风险，再制定相称的评价计划。",
   "keyThresholds": [
     {
-      "metric": "Context of Use (CoU)",
-      "threshold": "必须先定义模型解决的具体决策问题，而非事后找用途",
-      "implicationZh": "例如“替代新的 III 期疗效试验直接外推 400 mg Q6W 方案”属于 High Model Influence + High Decision Consequence，需要最高级别验证证据。"
+      "metric": "使用情境",
+      "threshold": "事先说明模型要回答的问题、拟支持的决策和其他可用证据。",
+      "implicationZh": "同一模型用于探索采样设计或替代一项临床比较，影响程度可能不同。"
     },
     {
-      "metric": "MIDD 证据评估框架",
-      "threshold": "风险等级 = Model Influence × Decision Consequence",
-      "implicationZh": "高风险应用需提供完整的外部验证、灵敏度分析、代码与数据集可复现包，并强烈建议通过 FDA MIDD Paired Meeting 提前对齐。"
+      "metric": "模型风险",
+      "threshold": "综合模型对决策的影响及决策错误的后果进行评估。",
+      "implicationZh": "风险分级需要说明判断依据。二者没有通用的数值乘法公式。根据用途和风险选择独立检验、敏感性分析和不确定性评估。"
     }
   ],
   "practicalPitfallsZh": [

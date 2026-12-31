@@ -238,7 +238,7 @@
           "k_{el} = \\ln 2 / t_{1/2,\\text{el}}：药物固有系统消除速率（如 0.347 day^{-1}）",
           "T_{\\text{tail}}：血浓从 4\\times\\text{PA-IC}_{90} 滑落至 1\\times\\text{PA-IC}_{90} 所经历的高危耐药选择时间窗（仅跌 4 倍浓度就耗时整整 2 个吸收半衰期！）"
         ],
-        "interpretationZh": "因为终末相按 e^{-k_a t} 衰减，每多延长一倍储库半衰期以换取更长给药间隔，停药后的耐药选择窗口便等比例拉长一倍！"
+        "interpretationZh": "纯吸收限速终末段从 664 降至 166 ng/mL 约需 2 个吸收半衰期，即 84 天。网页统计 83 至不足 664 ng/mL，跨度为 8 倍，约需 126 天。有限观察窗可能截短计数。"
       }
     ],
     "codeSnippets": [
@@ -251,7 +251,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "LAI-600 IM Q8W 表观 t1/2=42 天 Flip-Flop 停药耐药长尾",
-      "targetHintZh": "观察停针后血药浓度穿越 PA-IC90 (166 ng/mL) 至亚治疗耐药长尾的持续天数。",
+      "targetHintZh": "从首次漏针日后计数 300 天，统计 83 至不足 664 ng/mL 的天数。网页 V 为 12 L，NONMEM 的参考 V/F 为 120 L。",
       "params": {
         "dose_mg": 600,
         "absorptionHalfLife_days": 42,

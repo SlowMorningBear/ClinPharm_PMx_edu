@@ -14,22 +14,22 @@
   "modalities": [
     "Small Molecule"
   ],
-  "summaryZh": "FDA CDER 于 1997 年 9 月发布（与 IVIVC 终稿指南同期配套），系统规范了缓控释及肠溶等改良释放（MR）口服固体制剂在处方组成、生产场地、批量放大（>10 倍）及工艺设备发生上市后变更时的风险分级（Level 1/2/3）、申报路径、多介质体外溶出曲线对比（f2 相似因子）及体内生物等效性豁免条件。在现代监管科学中，该框架与生理药剂学模型（PBBM）深度融合，通过确立“溶出安全空间（Dissolution Safe Space）”突破僵化的经验 f2 束缚。",
+  "summaryZh": "SUPAC-MR 按变更类型和产品特征讨论缓释制剂的变更分级、溶出与体内资料。有关 PBBM 的 2020 年文件为草案，不能据此自动获得体内研究豁免。",
   "keyThresholds": [
     {
-      "metric": "模型无关溶出相似因子 f2",
-      "threshold": "f2 ∈ [50, 100]（相当于两曲线平均绝对差异 ≤ 10%），且需在多介质（如水、0.1N HCl、pH 4.5 与 pH 6.8）中评估",
-      "implicationZh": "对 Level 2 变更（如释放控制辅料用量变化 ≤ ±10% 或 >10 倍批量放大），满足多介质 f2 ≥ 50 即可免除人体 BE 试验。"
+      "metric": "溶出曲线相似因子",
+      "threshold": "在满足适用前提时，f₂ 为 50 至 100 支持曲线相似。",
+      "implicationZh": "按常用等权公式，f₂ = 50 对应均方根差 √99，约 9.95 个百分点。平均绝对差相同的曲线仍可能有不同的 f₂。"
     },
     {
-      "metric": "释放控制辅料变更分级（SUPAC-MR）",
-      "threshold": "Level 1：≤ ±5% w/w（年报）；Level 2：±5% 至 ±10% w/w（CBE-30/PAS + 多介质溶出）；Level 3：> ±10% w/w（PAS + 体内 BE 或经验证 Level A IVIVC 豁免）",
-      "implicationZh": "清晰界定了 CMC 变更对临药资源的需求边界；若提前建好 Level A IVIVC 或 PBBM 安全空间，甚至可豁免 Level 3 变更的体内 BE。"
+      "metric": "控释辅料用量变更",
+      "threshold": "指南举例中的 5% 和 10% 是相对于原批准处方的控释辅料总量，并有限定条件。",
+      "implicationZh": "须同时核对剂型、治疗范围、变更性质和多项变更。更换黏度等级不能直接按重量变化百分比分级。"
     },
     {
-      "metric": "现代 PBBM 溶出安全空间（Dissolution Safe Space）",
-      "threshold": "即使两批商业产品体外 f2 跌破 50（如 f2 = 42），只要机制型 PBBM 证明其体内预测 Cmax/AUC 90% CI 仍在 80%–125% 内，仍可论证临床生物等效",
-      "implicationZh": "有效化解“过度区分溶出介质”导致的假阳性批放行失败，成为 FDA 生物药剂学（ONDP/DB）审评的新常态。"
+      "metric": "体内证据",
+      "threshold": "检查拟议变更是否在已验证的模型用途、处方和释放范围内。",
+      "implicationZh": "f₂ 低于 50 后可以补充研究或提交建模依据。仅有虚拟暴露比或模拟区间不能保证豁免。"
     }
   ],
   "practicalPitfallsZh": [

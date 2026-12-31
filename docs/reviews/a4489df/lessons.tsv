@@ -1,0 +1,119 @@
+case	simulator	language	citations	reviewedPoint
+C01	tce_mabel_sud	mrgsolve (R)	CIT-C01-1 CIT-C01-2 CIT-C01-3	10 与 20 pM 分别对应 4.5 与 9 µg，按 NOAEL 换算的首剂比分别约 430 与 215。
+C02	optimus_er_tradeoff	R (nlme/lme4)	CIT-C02-1 CIT-C02-2 CIT-C02-3	960 mg 时饱和模型 AUC 为 95×960/1100≈82.91，网格最大效用不保证片规可行。
+C03	adc_multianalyte	NONMEM	CIT-C03-1 CIT-C03-2 CIT-C03-3	第 3 周期载荷 AUC 25.92 ng·天/mL 不等于已达稳态，需核对生成和清除。
+C04	rlt_dosimetry	R (nlme/lme4)	CIT-C04-1 CIT-C04-2 CIT-C04-3	CLcr 45 时生物半衰期 75 h，有效半衰期 51 h，六周期肾吸收剂量约 29.3 Gy。
+C05	mab_regimen_bridge	NONMEM	CIT-C05-1 CIT-C05-2 CIT-C05-3	固定 CL 下两组均值 43.29 µg/mL，谷值比 66.7%，时变 CL 需另行积分。
+C06	ddi_cqtc_lab	R (nlme/lme4)	CIT-C06-1 CIT-C06-2 CIT-C06-3 CIT-C06-4	项目系统 R1=1.048 已达 1.02，肠道 R1=641。面板另设 MW 与 Ki。
+C07	cns_aria_sc_bridge	R (nlme/lme4)	CIT-C07-1 CIT-C07-2 CIT-C07-3	14 天 SC/IV AUC 比 0.9984，模型峰值 150/223.5，下降约 33%。
+C08	sirna_pkpd_decouple	mrgsolve (R)	CIT-C08-1 CIT-C08-2	默认非摄取与摄取速率之和 1.84839/天，对应 9 小时血浆半衰期。
+C09	cart_cellular_kinetics	NONMEM	CIT-C09-1 CIT-C09-2 CIT-C09-3	扩增与收缩以峰值连续衔接，模拟达峰日为第 10 天，未拟合托珠单抗效应。
+C10	pediatric_allometry	R (nlme/lme4)	CIT-C10-1 CIT-C10-2	12 个体重点均入窗不能推出模拟儿童个体入窗率为 100%。
+C11	ada_clearance_impact	NONMEM	CIT-C11-1 CIT-C11-2 CIT-C11-3	第 12 周阴性组谷浓度 18.95 µg/mL 超过耐受值 5，只能提示干扰。
+C12	organ_impairment_label	R (nlme/lme4)	CIT-C12-1 CIT-C12-2 CIT-C12-3 CIT-C12-4	CP-B 游离比 1.67×1.30=2.171，CP-C 按总量比估计相对低估 37.5%。
+C13	protac_degrader_pkpd	mrgsolve (R)	CIT-C13-1 CIT-C13-2	几何均值 50 nM 为驱动峰位，代码另乘游离分数 0.05。
+C14	alpha_tat_recoil	R (nlme/lme4)	CIT-C14-1 CIT-C14-2	RBE=5 时肾脏物理量 5.09 Gy 对应约 25.4 Gy(RBE)，需避免重复加权子体反冲。
+C15	sc_rhuph20_ni_bridge	R (nlme/lme4)	CIT-C15-1 CIT-C15-2	1200×0.72/480=1.80，非劣效下限过线仍可能高于等效上限。R 为单终点功效。
+C16	optimus_er_tradeoff	R (nlme/lme4)	CIT-C16-1 CIT-C16-2 CIT-C16-3 CIT-C16-4	减量 42% 与中断 54% 可重叠，毒性 OR 2.9 不是风险比。区分 PI3K 委员会议题与 EXCLAIM-2 的 PFS 结果。
+C17	food_formulation_rba	NONMEM	CIT-C17-1 CIT-C17-2 CIT-C17-3 CIT-C17-4	项目低脂、高脂比 3.24、5.13，预设则为 2.624、4.10，比较窗口也不同。
+C18	adc_multianalyte	R (nlme/lme4)	CIT-C18-1 CIT-C18-2 CIT-C18-3	地区、弱代谢表型与 AUC 的回归不能直接估计清除率或证明地区等效。
+C19	antimicrobial_pta	NONMEM	CIT-C19-1 CIT-C19-2	MIC 8、输注 0.5 h 时典型达标时间比例 44.8%，群体 PTA 15.2%。
+C20	ddi_cqtc_lab	mrgsolve (R)	CIT-C20-1 CIT-C20-2	保留其他通路 3%，CYP3A 完全阻断时主药肾排占比 80%、静态 AUCR 上限 6.67。
+C21	lai_flipflop_tail	NONMEM	CIT-C21-1 CIT-C21-2	664→166 ng/mL 约 84 天，面板下界改为 83 则约 126 天。
+C22	mab_regimen_bridge	mrgsolve (R)	CIT-C22-1 CIT-C22-2	4.9 kg、50 mg 的代码基线 AUC 12.54 mg·天/mL，不能保证 90% 联合达标。
+C23	organ_impairment_label	R (nlme/lme4)	CIT-C23-1 CIT-C23-2	0.42×0.11/0.08=0.5775，孕晚期游离暴露下降约 42%，器官损伤表不能直接用于调量。
+C24	food_formulation_rba	mrgsolve (R)	CIT-C24-1 CIT-C24-2	胃排空减慢可推迟达峰，F 和 CL 固定时不改变总 AUC。
+C25	tgi_os_joint	NONMEM	CIT-C25-1 CIT-C25-2	面板第 8 周变化 −50.6% 与预测 HR 0.62 均为情景输出，未拟合生存数据。
+C26	covalent_to_turnover	mrgsolve (R)	CIT-C26-1 CIT-C26-2	96 小时残留 0.36 nM，谷占有率 76.2%，持续结合时不能套用纯恢复近似。
+C27	optimus_er_tradeoff	R (nlme/lme4)	CIT-C27-1 CIT-C27-2	联用后 300×1.35/400≈1.01、250×1.70/400≈1.06，网页未纳入第二种药物。
+C28	tmdd_qss_sink	NONMEM	CIT-C28-1 CIT-C28-2	Kss 3 µg/mL 时 99% 占有率需要 297 µg/mL，230 对应约 98.7%。
+C29	adc_multianalyte	mrgsolve (R)	CIT-C29-1 CIT-C29-2	UGT 通路保留 55% 时，加权总清除保留 79.75%，不能将平行清除系数相乘。
+C30	tgi_os_joint	mrgsolve (R)	CIT-C30-1 CIT-C30-2	无药且 ANC 为 4.2 时各细胞池导数应为零，网页未输入停药日历。
+C31	ddi_cqtc_lab	mrgsolve (R)	CIT-C31-1 CIT-C31-2	静态 fm 0.85 与主药 0.80 分开。日间 AUC 比还涉及蓄积及酶周转。
+C32	ddi_cqtc_lab	R (nlme/lme4)	CIT-C32-1 CIT-C32-2	100 mg、MW 463、250 mL、IC50 18 µM 得比值约 48，不能套用 CYP3A 的 R1。
+C33	organ_impairment_label	R (nlme/lme4)	CIT-C33-1 CIT-C33-2	分泌占 20% 时完全阻断使肌酐升至 1.25 倍，不能解释 38% 升幅。
+C34	food_formulation_rba	R (nlme/lme4)	CIT-C34-1 CIT-C34-2	课堂 FDA 附录 G 按 sWR≥0.294，EMA 的 Cmax 扩展要求 CV 严格大于 30% 并另行论证。
+C35	lai_flipflop_tail	Python	CIT-C35-1 CIT-C35-2	f₂=50 对应均方根差约 9.95 个百分点。Q8W 注射不能代替缓释片卷积。
+C36	mab_regimen_bridge	mrgsolve (R)	CIT-C36-1 CIT-C36-2 CIT-C36-3	四倍剂量延长两个半衰期，题设约 17 天，代码速率下约 14.6 天。
+C37	fcrn_igg_qsp	mrgsolve (R)	CIT-C37-1 CIT-C37-2 CIT-C37-3 CIT-C37-4	最大 IgG 降幅 65.8%，第 56 天仅 41.4%，不能用最低点代表固定日。
+C38	sc_rhuph20_ni_bridge	R (nlme/lme4)	CIT-C38-1 CIT-C38-2 CIT-C38-3 CIT-C38-4	三组单终点联合通过概率需同时核查三对完整区间，面板仅提供两组下限。
+C39	tmdd_qss_sink	NONMEM	CIT-C39-1 CIT-C39-2	谷浓度四分位缓解率 8% 与 44% 的差不能直接归因于剂量。
+C40	fcrn_igg_qsp	mrgsolve (R)	CIT-C40-1 CIT-C40-2 CIT-C40-3	酶半衰期约 75 小时，代码只有单个底物池，不能验证肾保护阈值。
+C41	covalent_to_turnover	R (nlme/lme4)	CIT-C41-1 CIT-C41-2	24 小时平均抑制按梯形积分，15 分钟网格峰值不能判定黑框警告。
+C42	cart_cellular_kinetics	mrgsolve (R)	CIT-C42-1 CIT-C42-2 CIT-C42-3	肿瘤模型预设重度 CRS 概率 28.1%，不能当作狼疮队列事件率。
+C43	cns_bbb_pet_ro	NONMEM	CIT-C43-1 CIT-C43-2 CIT-C43-3	CSF 与脑内游离浓度代理比较不能估计 ASO 组织滞留及 NfL。
+C44	sirna_pkpd_decouple	mrgsolve (R)	CIT-C44-1 CIT-C44-2	半衰期 4 小时时，24 小时尚余 1.56%。siRNA 效应衰减不能代表永久编辑。
+C45	ada_clearance_impact	mrgsolve (R)	CIT-C45-1 CIT-C45-2 CIT-C45-3	非摄取清除提高 4.5 倍时 LNP AUC 比约 0.381，编码蛋白半衰期 11 天。
+C46	cns_bbb_pet_ro	R (nlme/lme4)	CIT-C46-1 CIT-C46-2 CIT-C46-3	给定 40 nM 与 Kp,uu 0.15，脑内和 CSF 估计 RO 相差 32.7 个百分点。
+C47	covalent_to_turnover	mrgsolve (R)	CIT-C47-1 CIT-C47-2 CIT-C47-3	23 天半衰期下第 28 次每日给药约达稳态 57%，共价模型不能替代可逆抑制。
+C48	food_formulation_rba	Python	CIT-C48-1 CIT-C48-2 CIT-C48-3	2 万条独立轨迹 CV 18.20%，解析值 18.06%，持续低输入仍使均值同比下降。
+C49	blq_m3_tvc_bias	NONMEM	CIT-C49-1 CIT-C49-2 CIT-C49-3	网页假设 18 小时，NONMEM 约 16 小时。方法交叉验证不能照搬 ISR 标准。
+C50	blq_m3_tvc_bias	NONMEM	CIT-C50-1 CIT-C50-2 CIT-C50-3	模拟 HR 从 0.52 改至 0.94，校正不能单独证明平台或因果关系。
+C51	optimus_er_tradeoff	R (nlme/lme4)	CIT-C51-1 CIT-C51-2 CIT-C51-3	第 28 天共同起点仍需检查 ATT 平衡与选择偏倚，效用模型未模拟外部对照。
+C52	blq_m3_tvc_bias	Python	CIT-C52-1 CIT-C52-2 CIT-C52-3	按受试者分组和整项研究留出分别检验跨折泄漏与外推，BLQ 模拟不能验证 ML。
+C53	pediatric_allometry	R (nlme/lme4)	CIT-C53-1 CIT-C53-2 CIT-C53-3	(78/50)^0.55≈1.28 是两点 AUC 比，不能解释为区域分布重叠率。
+C54	blq_m3_tvc_bias	R (nlme/lme4)	CIT-C54-1 CIT-C54-2 CIT-C54-3	色谱 ISR 相对两次均值计算，至少三分之二落在 ±20%，独立于批次敏感性分析。
+C55	mbma_benchmark_pos	R (nlme/lme4)	CIT-C55-1 CIT-C55-2	每组 150 人，8 个百分点差要求至少多 12 例应答。避免浮点减法丢失恰好达标者。
+C56	friberg_myelosuppression	NONMEM	CIT-C56-1 CIT-C56-2	面板 MTT 120 h、反馈 0.16 与项目 112 h、0.18 分开，单曲线不能推断 FN。
+C57	doptimal_fim_design	R (nlme/lme4)	CIT-C57-1 CIT-C57-2	24 人三点至四点 Ka RSE 41.2%→6.9%，固定设计比较未搜索最优时点。
+C58	disease_prog_rtte	NONMEM	CIT-C58-1 CIT-C58-2 CIT-C58-3	斜率 1.6 分/年降低 30% 得首年组差 0.48 分。网页 12 月切换与方案 18 月切换分开。
+C59	disease_prog_rtte	NONMEM	CIT-C59-1 CIT-C59-2 CIT-C59-3	网页 HR=1−1.45×0.60=0.13。基线 24 次/年对应 3.12 次/年，年均值不能定位谷期风险。
+C60	mbma_benchmark_pos	R (nlme/lme4)	CIT-C60-1 CIT-C60-2 CIT-C60-3	抽样误差趋零后仍有 √(6.5²+3²)≈7.16 个百分点的预测标准差。另区分显著与达标。
+C61	poppk_gof_diagnostics	NONMEM	CIT-C61-1 CIT-C61-2	合并残差方差为加和项与比例项方差之和。混合分布的低清除组分不能直接确认为代谢表型。
+C62	pbpk_tdi_autoinduction	Python	CIT-C62-1 CIT-C62-2	撤药 72 小时相当于肝、肠酶分别经历 2、3 个半衰期，残余活性缺口为撤药时的 1/4、1/8。
+C63	joint_biomarker_survival	NONMEM	CIT-C63-1 CIT-C63-2	生存至 t 的人群需按更新后的随机效应分布平均 S(u|b)/S(t|b)。累计风险比不能代替瞬时 HR。
+C64	local_pbbm_ivpt	R (nlme/lme4)	CIT-C64-1 CIT-C64-2 CIT-C64-3	配对标准误随供体数平方根的倒数下降。供体内多片重复不能等同于新增供体。
+C65	mcp_mod_dose_finding	R (nlme/lme4)	CIT-C65-1 CIT-C65-2 CIT-C65-3	经典 Emax 达到目标差 9 分时剂量为 3×ED50，35 mg 对应 105 mg。与模型平均网格解分开。
+C66	neonatal_ontogeny_pbpk	NONMEM	CIT-C66-1 CIT-C66-2 CIT-C66-3 CIT-C66-4 CIT-C66-5	肾成熟度在 PMA 47.7 周为 50%。混合清除率还要加权肝成熟度，不能直接按肾项反推总暴露。
+C67	vaccine_immune_persistence	Python	CIT-C67-1 CIT-C67-2 CIT-C67-3	0–24 月含 25 个观测点，12 月加强在当月生效。达标点数不能当作连续保护月数。
+C68	pulmonary_oip_pbbm	mrgsolve (R)	CIT-C68-1 CIT-C68-2 CIT-C68-3 CIT-C68-4	中央肺沉积后先溶出的比例为 0.30/(0.30+0.35)≈46.2%，经纤毛清除的部分还会进入胃肠道。
+C69	fih_starting_dose_translator	R (nlme/lme4)	CIT-C69-1 CIT-C69-2 CIT-C69-3 CIT-C69-4	猴 10 mg/kg 按 12/37 和 60 kg 折算为 194.59 mg，除以 10 得 19.46 mg。亲和力调整另证。
+C70	human_pk_ivive_allometry	R (nlme/lme4)	CIT-C70-1 CIT-C70-2 CIT-C70-3 CIT-C70-4 CIT-C70-5	先换算各动物每小时清除总量再拟合。案例异速指数约 1.10，人体游离分数不参与动物回归。
+C71	human_pk_ivive_allometry	Python	CIT-C71-1 CIT-C71-2 CIT-C71-3 CIT-C71-4	每百万肝细胞与每毫克胞质蛋白须分别放大。叠加 AO 贡献前先排除肝细胞中已计入的部分。
+C72	fih_safety_margin_mist	Python	CIT-C72-1 CIT-C72-2 CIT-C72-3 CIT-C72-4	猴/人总 AUC 比为 12，乘游离分数比 0.02/0.20 得游离暴露比 1.2。
+C73	food_formulation_rba	R (nlme/lme4)	CIT-C73-1 CIT-C73-2 CIT-C73-3 CIT-C73-4 CIT-C73-5	400 mg 的剂量数为 400。四点和末两点斜率约 0.455、0.288，暴露倍率不能线性折成旧制剂剂量。
+C74	fih_sad_mad_escalation	Python	CIT-C74-1 CIT-C74-2 CIT-C74-3 CIT-C74-4	剂量翻倍在 β=1.45 时对应 AUC 约 2.73 倍。单剂总 AUC 不再乘首间隔蓄积比。
+C75	fih_safety_margin_mist	R (nlme/lme4)	CIT-C75-1 CIT-C75-2 CIT-C75-3 CIT-C75-4 CIT-C75-5	原案与面板的 hERG 边际分别为 14 和 22.2 倍。两者均不能单独推断 QTc 区间上界。
+C76	fih_safety_margin_mist	Python	CIT-C76-1 CIT-C76-2 CIT-C76-3 CIT-C76-4	M4 占总药物相关暴露约 18%，按相对效价加权占游离活性当量约 28%。鼠、猴均有暴露。
+C77	fih_sad_mad_escalation	R (nlme/lme4)	CIT-C77-1 CIT-C77-2 CIT-C77-3 CIT-C77-4	半衰期与间隔相等时单指数峰值蓄积比为 2。启动重复给药还需分别核查峰值、总量和观察时间。
+C78	pbpk_tdi_autoinduction	mrgsolve (R)	CIT-C78-1 CIT-C78-2 CIT-C78-3 CIT-C78-4 CIT-C78-5	脚本仅有一个酶活池。第 14 日间隔 AUC 相对首间隔和相对首剂总 AUC 的比值分母不同。
+C79	human_pk_ivive_allometry	Python	CIT-C79-1 CIT-C79-2 CIT-C79-3 CIT-C79-4	肠肝首过水解与血浆后续转化分别计算。未转化的摩尔分数不能用作前药循环 AUC 占比。
+C80	fih_starting_dose_translator	Python	CIT-C80-1 CIT-C80-2 CIT-C80-3 CIT-C80-4 CIT-C80-5 CIT-C80-6	归一化周转半衰期为 12 天，持续 88% 抑制时渐近值为基线的 12%，不能预测临床肝损伤率。
+C81	fih_starting_dose_translator	R (nlme/lme4)	CIT-C81-1 CIT-C81-2 CIT-C81-3 CIT-C81-4	大鼠 STD10 与犬 HNSTD 分别按 1/10、1/6 折算，候选量约 58.38、16.22 mg。仍需比较游离暴露。
+C82	fih_sad_mad_escalation	R (nlme/lme4)	CIT-C82-1 CIT-C82-2 CIT-C82-3 CIT-C82-4 CIT-C82-5	目标毒性率 25% 且 6 人可评估时，0–1 例和至少 2 例分属升降区。网页预设序列不使用 DLT。
+C83	adc_multianalyte	mrgsolve (R)	CIT-C83-1 CIT-C83-2 CIT-C83-3 CIT-C83-4	60 kg×0.15 mg/kg=9 mg，按 150 kDa 折合 60 nmol。总抗体与完整 ADC 的初值记录同一输入。
+C84	tce_mabel_sud	R (nlme/lme4)	CIT-C84-1 CIT-C84-2 CIT-C84-3 CIT-C84-4 CIT-C84-5	掩蔽倍数 100、泄漏 1% 时有效活性分数 0.0199，等效增益仅约 50.3 倍。
+C85	rlt_dosimetry	R (nlme/lme4)	CIT-C85-1 CIT-C85-2 CIT-C85-3 CIT-C85-4 CIT-C85-5	有效半衰期按物理和生物半衰期的倒数相加后取倒数。单肾剂量限制不能代表全部器官约束。
+C86	optimus_er_tradeoff	R (nlme/lme4)	CIT-C86-1 CIT-C86-2 CIT-C86-3 CIT-C86-4 CIT-C86-5	先按未舍入净效用比较剂量，再展示一位小数。网格排序没有模拟回填患者或 BF-BOIN 分配。
+C87	fih_starting_dose_translator	R (nlme/lme4)	CIT-C87-1 CIT-C87-2 CIT-C87-3 CIT-C87-4 CIT-C87-5 CIT-C87-6	KD=0.12 µg/mL、V1=3 L 时 10% 占有率对应 0.040 mg，CRA EC10 对应 0.36 mg。
+C88	tmdd_qss_sink	NONMEM	CIT-C88-1 CIT-C88-2 CIT-C88-3 CIT-C88-4	低浓度时 Vmax/Kss=9.6 L/天，加线性清除为 9.82 L/天。高浓度饱和的是单位时间清除量。
+C89	fih_starting_dose_translator	R (nlme/lme4)	CIT-C89-1 CIT-C89-2 CIT-C89-3 CIT-C89-4	Hill 系数 1、IC50 为 0.80 nM 时推得 IC20 为 0.20 nM，与独立的 0.15 nM 体外参照分开。
+C90	mab_regimen_bridge	R (nlme/lme4)	CIT-C90-1 CIT-C90-2 CIT-C90-3 CIT-C90-4	半衰期 75 天的单指数曲线在第 150 天仍有 25% 面积待外推。超出方法耐受限仅提示 ADA 干扰风险。
+C91	sc_rhuph20_ni_bridge	R (nlme/lme4)	CIT-C91-1 CIT-C91-2 CIT-C91-3	按一室一级吸收稳态解析解，300 mg 每 28 天一次、F 为 52% 和 84% 时谷浓度约为 16.7、27.0 µg/mL。
+C92	tmdd_qss_sink	mrgsolve (R)	CIT-C92-1 CIT-C92-2 CIT-C92-3	总靶点增至 85 倍且结合率超过 99% 时，按本案浓度反算游离靶点仍为基线的 13.6%。
+C93	cns_bbb_pet_ro	R (nlme/lme4)	CIT-C93-1 CIT-C93-2 CIT-C93-3 CIT-C93-4 CIT-C93-5 CIT-C93-6	脑间质游离浓度 6 nM 对应占有率 50%，改用脑脊液 24 nM 得 80%，差 30 个百分点。
+C94	cns_aria_sc_bridge	Python	CIT-C94-1 CIT-C94-2 CIT-C94-3 CIT-C94-4 CIT-C94-5	静态 Hill 曲线按本案 30% 参照比较。猴与人 KD 比为 3，不能直接验证人体毒性 EC50 或恢复时程。
+C95	antimicrobial_pta	R (nlme/lme4)	CIT-C95-1 CIT-C95-2 CIT-C95-3	总药浓度阈值为 MIC/fu=8/0.45≈17.78 mg/L，按稳态输注上穿和下穿时点计算达标时间。
+C96	covalent_to_turnover	Python	CIT-C96-1 CIT-C96-2 CIT-C96-3 CIT-C96-4	假设全部灭活瞬时发生，周转半衰期 24 小时且间隔 24 小时时，稳态谷占有率上限为 50%。
+C97	fih_sad_mad_escalation	R (nlme/lme4)	CIT-C97-1 CIT-C97-2 CIT-C97-3 CIT-C97-4 CIT-C97-5	56 天固定与递增输入的末日浓度约为 170.8、152.2 ng/mL，末日剂量相同仍受既往输入影响。
+C98	fih_starting_dose_translator	Python	CIT-C98-1 CIT-C98-2 CIT-C98-3 CIT-C98-4	口服 CL/F 乘目标间隔 AUC 后换算为 mg，成人 2.5 L/h 与 1,800 ng·h/mL 对应 4.5 mg。
+C99	sirna_pkpd_decouple	Python	CIT-C99-1 CIT-C99-2 CIT-C99-3 CIT-C99-4	体重等比例与肝重缩放分别对应 2,100、2,250 mg。单次 Lp(a) 模拟不能验证网页 LDL-C 长期间隔。
+C100	fih_starting_dose_translator	R (nlme/lme4)	CIT-C100-1 CIT-C100-2 CIT-C100-3 CIT-C100-4 CIT-C100-5	脑脊液容积比 140/14=10。四次负荷的终末分量应用有限项求和，不能按稳态无限级数处理。
+C101	cart_cellular_kinetics	Python	CIT-C101-1 CIT-C101-2 CIT-C101-3 CIT-C101-4	同基因组数下空壳率从 12% 增至 45%，总衣壳数乘 0.88/0.55=1.6，风险指数不等于 TMA 概率。
+C102	cart_cellular_kinetics	R (nlme/lme4)	CIT-C102-1 CIT-C102-2 CIT-C102-3 CIT-C102-4 CIT-C102-5	扩增与双相收缩按达峰时点分段积分至第 28 天。清淋及肿瘤负荷均会改变扩增。
+C103	fih_sad_mad_escalation	Python	CIT-C103-1 CIT-C103-2 CIT-C103-3 CIT-C103-4 CIT-C103-5	0.30 mg/kg、脂质比 20、输注 120 分钟得到 0.05 mg 脂质/(kg·min)。假设指数不能证明首剂安全。
+C104	pulmonary_oip_pbbm	Python	CIT-C104-1 CIT-C104-2 CIT-C104-3 CIT-C104-4 CIT-C104-5	犬肺沉积 10 µg/g 乘人体肺重 1,000 g 并除以 50，按完全沉积上界得到 200 µg。
+C105	fih_sad_mad_escalation	R (nlme/lme4)	CIT-C105-1 CIT-C105-2 CIT-C105-3 CIT-C105-4	按末浓度 18.5 和半衰期 19.2 小时，外推量 512.45，总量 1,932.45，外推占 26.52%。
+C106	mab_regimen_bridge	R (nlme/lme4)	CIT-C106-1 CIT-C106-2 CIT-C106-3 CIT-C106-4 CIT-C106-5	二室模型下 200 mg 每两周稳态峰谷约为 116.0 和 53.5 µg/mL。400 mg 首次瞬时输入峰值为 125。
+C107	fih_sad_mad_escalation	R (nlme/lme4)	CIT-C107-1 CIT-C107-2 CIT-C107-3 CIT-C107-4	跨度 8 时斜率区间 1.24–1.52 整体高于严格窗，跨探索窗上界。单靠斜率不能判定饱和机制。
+C108	optimus_er_tradeoff	R (nlme/lme4)	CIT-C108-1 CIT-C108-2 CIT-C108-3 CIT-C108-4	脚本调整后斜率 95% 区间约为 −0.0066 至 0.0561，未整体落入 ±0.01，不能因不显著认定平台。
+C109	poppk_gof_diagnostics	NONMEM	CIT-C109-1 CIT-C109-2 CIT-C109-3 CIT-C109-4	嵌套模型检验用简化模型 OFV 减完整模型 OFV。与网页按基线计算的变化量核对方向。
+C110	ddi_cqtc_lab	Python	CIT-C110-1 CIT-C110-2 CIT-C110-3 CIT-C110-4	系统 R1=1+0.1/1.8≈1.0556。肠道筛查先将剂量除以 250 mL，再统一分子量和浓度单位。
+C111	food_formulation_rba	R (nlme/lme4)	CIT-C111-1 CIT-C111-2 CIT-C111-3 CIT-C111-4	商业片空腹比 0.92 乘低脂及高脂系数得 1.2696、1.4904。另核查 Cmax 的 90% 区间。
+C112	organ_impairment_label	Python	CIT-C112-1 CIT-C112-2 CIT-C112-3 CIT-C112-4	残余肾功能为 45% 与 50% 时，按 fe=0.62 的总 AUC 比为 1.52 和 1.45。肝损游离比另算。
+C113	food_formulation_rba	Python	CIT-C113-1 CIT-C113-2 CIT-C113-3 CIT-C113-4	脚本空腹吸收分数约 0.766，独立于案情的 0.58。指数恢复抑制比与直接恢复吸收分数不同。
+C114	fih_safety_margin_mist	Python	CIT-C114-1 CIT-C114-2 CIT-C114-3 CIT-C114-4	M7 包含在已鉴定的 68% 血浆暴露内。排泄物回收与血浆表征分开，实测与插值分列。
+C115	ada_clearance_impact	Python	CIT-C115-1 CIT-C115-2 CIT-C115-3 CIT-C115-4	逆转化使母药相对真实值偏高约 29.3%，若原测无偏，按配对均值计算 ISR 差异约为 25.5%。
+C116	mcp_mod_dose_finding	R (nlme/lme4)	CIT-C116-1 CIT-C116-2 CIT-C116-3 CIT-C116-4	共享对照下按最大 Z 选量会产生多重性。预设固定阶段权重仍须另行控制总体误拒率。
+C117	lai_flipflop_tail	Python	CIT-C117-1 CIT-C117-2 CIT-C117-3 CIT-C117-4	补服前低谷、补服后高峰与漏服终点分别统计。口服日记不能由每 56 天注射的独立模型验证。
+C118	tgi_os_joint	Python	CIT-C118-1 CIT-C118-2 CIT-C118-3 CIT-C118-4	三周周期下第二、第四次给药前分别为 C2D1、C4D1。第四周期是否达到稳态须核查。

@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "lai_flipflop_tail",
-    "simulatorTitleZh": "缓释制剂翻转型（Flip-Flop）释放速率漂移与体内暴露安全空间模拟器",
+    "simulatorTitleZh": "长效注射的吸收限速对照",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 快慢释放如何改变一个固定时点的读数？",
@@ -226,7 +226,7 @@
           "F_{\\text{abs}}(t) = f\\big(F_{\\text{diss}}(\\alpha_1 + \\alpha_2 t)\\big)：经时间标度（Time-Scaling）映射后的体内累积吸收分数",
           "\\%PE：分别对照实测 Cmax 和 AUC。按 FDA 1997 IVIVC 指南，内部验证平均绝对预测误差不超过 10%，每个处方不超过 15%。外部验证绝对预测误差不超过 10% 支持可预测性。"
         ],
-        "interpretationZh": "Level A IVIVC 的预测误差用于评价可预测性。超出所验证的释放机制、制剂或溶出范围时，不能仅凭体外曲线确认生物等效或免除人体研究。"
+        "interpretationZh": "溶出相似因子 f₂ 取决于各时点差值的平方均值。按无权重公式，f₂=50 对应均方根差约 9.95 个百分点，不能解释为平均绝对差 10%。IVIVC 预测误差另用实测 PK 验证，不能仅凭溶出曲线判定生物等效。"
       }
     ],
     "codeSnippets": [
@@ -238,8 +238,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "NEU-520 ER 缓释片 Level A IVIVC 吸收限速窗口仿真",
-      "targetHintZh": "通过调节表观吸收半衰期对比缓释片溶出变慢对稳态谷浓及峰谷波动的敏感性。",
+      "labelZh": "长效注射吸收限速对照",
+      "targetHintZh": "网页为 Q8W 长效注射，时间用天。读取末次给药前浓度，不能替代每日缓释片的溶出曲线或验证 IVIVC。",
       "params": {
         "dose_mg": 120,
         "absorptionHalfLife_days": 14,

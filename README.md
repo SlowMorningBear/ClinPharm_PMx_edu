@@ -32,7 +32,7 @@
 - **选课**　从[分类案例库](https://slowmorningbear.github.io/PMx_edu/#/catalog)按专题、阶段或模态筛选。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
 - **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/PMx_edu/#/sandbox)比较模型结果。[排错工坊](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
 - **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段，比较不同决策的后果。此链接只指定项目原型和随机种子。
-- **追溯引文**　在[资料库](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)按 PMID 或编号检索 574 条引文记录。同一来源可能被多次引用，可按[逐案主张与证据边界](docs/reviews/193e243/README.md)核对出处、数值与适用范围。
+- **追溯引文**　在[资料库](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)按 PMID 或编号检索 577 条引文记录。同一来源可能被多次引用，可按[逐案主张与证据边界](docs/reviews/193e243/README.md)核对出处、数值与适用范围。
 
 <details>
 <summary>English overview · 13 Curated Tracks</summary>
@@ -64,6 +64,6 @@ npm run test:e2e
 
 21 份 NONMEM 课件均配有合成 CSV。20 份供初值检查，[C58](https://slowmorningbear.github.io/PMx_edu/#/case/C58/act3) 可练习群体估计。`npm run verify:nonmem` 复算方程与 C58 参数。详见[数据导出、nlme 偏差诊断与 FOCE、SAEM 对照](docs/reviews/2db1de5/README.md)。未使用 NONMEM 编译或拟合。
 
-[逐案复核](docs/reviews/193e243/README.md)覆盖 118 个案例的核心主张和 40 套模拟器的边界。`npm run verify:population` 复核 [C58 的区间覆盖率](docs/reviews/a4a058e/c58.md)，并在 300 人合成队列上重拟合 [C109 的四个随机效应和 9 个固定参数](docs/reviews/a4a058e/c109.md)。[C109 专项复核](docs/reviews/4204924/README.md)用重复模拟分析方差偏低和效应变号，并对照 R 的 FOCEI、SAEM 与 Python 边际似然。具备 R 依赖后可用 `npm run verify:r` 检查 R 与 mrgsolve 课件。
+[逐案复核与复算](docs/reviews/a4489df/README.md)列出 118 个案例的科学依据、教学代码和 40 套模拟器的适用边界。`npm run verify:population` 复核 [C58 的区间覆盖率](docs/reviews/a4a058e/c58.md)，并在 300 人合成队列上重拟合 [C109 的四个随机效应和 9 个固定参数](docs/reviews/a4a058e/c109.md)。[C109 专项复核](docs/reviews/4204924/README.md)用重复模拟分析方差偏低和效应变号，并对照 R 的 FOCEI、SAEM 与 Python 边际似然。具备 R 依赖后可用 `npm run verify:r` 检查 R 与 mrgsolve 课件。
 
 [课件复算、边界与题版修订](docs/reviews/6ded3f9/README.md) · [浏览器 Python 回归](.github/workflows/verify-python.yml) · [PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [R 数值复核](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-r.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)

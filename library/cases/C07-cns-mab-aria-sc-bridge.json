@@ -73,7 +73,7 @@
         "quoteEn": "If both IV and SC deliver the same total antibody into the brain over 18 months, I'm skeptical SC lowers ARIA-E — and won't FDA demand another 18-month CDR-SB cognitive Phase 3 anyway?",
         "subtextZh": "神经科医生直觉把“总暴露相同”等同于“疗效与毒性全部相同”，低估了 Cmax 峰值动力学对血脑屏障微血管急性炎症的冲击。",
         "validConcernZh": "皮下剂型绝不能为了压低 Cmax 而把 AUC 砍得太低导致淀粉样蛋白清除不足。",
-        "blindSpotZh": "正如 Leqembi (BLA 761269/761375) 临床药理审评所揭示的：ARIA-E 风险与血浆 Cmax 高度正相关，而斑块清除与稳态 Cavg/AUC 相关！SC QW 缓慢吸收将峰谷比（Cmax/Ctrough）从 IV Q2W 的 ~2.5× 压平到 ~1.1×，Cmax 骤降 >35% 而 Cavg 完全持平！"
+        "blindSpotZh": "本案假设斑块清除与平均暴露相关，ARIA-E 风险与峰浓度及 APOE ε4 相关。面板中峰谷比由约 2.6 降至 1.1，峰浓度下降约 33%。仍需 MRI 和临床事件数据检验假设。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -114,7 +114,7 @@
       {
         "id": "OPT_C",
         "label": "方案 C：以 AUC/Cavg 匹配（720 mg SC QW 起始 / 360 mg 维持）+ 6 个月 PET SUVR、MRI 安全与 SC ADA 桥接队列申报独立 SC BLA",
-        "summaryZh": "基于“Cavg 驱动斑块清除、Cmax 叠加 APOE ε4 驱动 ARIA-E”解耦模型，用 720 mg SC QW（初始 2 笔）匹配 IV Q2W 稳态 AUC 同时将 Cmax 削平 >35%（斑块清除后转 360 mg QW 单笔维持）；以 150–300 例开放标签 PK、6 个月 PET SUVR、MRI 及 SC ADA 桥接队列替代认知 III 期并申报独立 SC BLA。",
+        "summaryZh": "拟用 720 mg SC QW（每次 2 笔）匹配 750 mg IV Q2W 的稳态 14 天 AUC，预计峰浓度下降约三分之一。以 150–300 例开放标签队列比较 PK、6 个月 PET SUVR、MRI 及 ADA，与监管方讨论认知结局证据需求。另行评估斑块清除后 360 mg QW 维持的充分性。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "完全契合 Leqembi IQLIK（BLA 761375）SC 获批逻辑及 ICH M15 高可信度桥接标准，无需重复 1,800 例认知 III 期即可拿下独立 SC BLA。",
         "scientificCritiqueZh": "精准驾驭“Cavg 管疗效、Cmax 管 ARIA-E”的药理学红利，将皮下剂型从单纯的居家便利性升级转化为“便利性 + 更优峰值安全窗”的双重临床价值。",
@@ -227,20 +227,20 @@
           "C_{\\max,\\text{ss}}：稳态峰浓度（SC 吸收速率常数 k_a 慢且每周给药，Cmax 远低于 IV Q2W）",
           "\\gamma_{\\text{APOE4}}：APOE \\varepsilon4 等位基因数（0 / 1 / 2）对血管淀粉样变性与 ARIA-E 易感性的强效应项"
         ],
-        "interpretationZh": "当疗效依赖 Cavg 而急性微血管水肿依赖 Cmax 时，高给药频率的缓释/皮下剂型天然打开更宽的治疗窗。"
+        "interpretationZh": "相同清除率下，14 天 AUC 比为 2×720×0.52/750 = 0.9984。IV 给药后第一周的 AUC 通常不等于全周期的一半。相近的平均暴露不能证明认知疗效或安全性相同。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "CNS 单抗 ARIA-E 暴露-安全逻辑回归（对比 Cmax vs Cavg AIC 优劣）",
-        "purposeZh": "在 FDA BLA 临床药理审评中定量甄别究竟是 Cmax 还是 Cavg 驱动 ARIA-E，为皮下剂型桥接奠定统计学铁证。",
-        "code": "# CNS Anti-Abeta mAb ARIA-E Exposure-Safety Logistic Regression: Cmax vs Cavg AIC Comparison\nset.seed(2026)\nn <- 240\n# Half IV Q2W (high Cmax peak) vs half SC QW (matched Cavg, ~35% lower Cmax)\nroute <- rep(c(\"IV_Q2W\", \"SC_QW\"), each = n / 2)\napoe4 <- sample(c(0, 1, 2), n, replace = TRUE, prob = c(0.35, 0.45, 0.20))\ncavg  <- 145 * exp(rnorm(n, 0, 0.25))\ncmax  <- ifelse(route == \"IV_Q2W\", cavg * 2.15, cavg * 1.32) * exp(rnorm(n, 0, 0.12))\n\n# True ARIA-E risk driven by Cmax + APOE e4 allele burden\nlin_pred <- -4.25 + 0.0085 * cmax + 0.95 * (apoe4 == 1) + 1.85 * (apoe4 == 2)\naria_e   <- rbinom(n, 1, plogis(lin_pred))\ndat <- data.frame(ROUTE = route, APOE4 = factor(apoe4), CMAX = cmax, CAVG = cavg, ARIA_E = aria_e)\n\nfit_cmax <- glm(ARIA_E ~ CMAX + APOE4, data = dat, family = binomial())\nfit_cavg <- glm(ARIA_E ~ CAVG + APOE4, data = dat, family = binomial())\n\ncat(sprintf(\"Model Comparison -> Cmax AIC: %.1f | Cavg AIC: %.1f | Delta AIC = %.1f\\n\",\n            AIC(fit_cmax), AIC(fit_cavg), AIC(fit_cavg) - AIC(fit_cmax)))\n\n# Predict ARIA-E probability in APOE e4 homozygotes: IV Q2W vs SC QW at matched Cavg\npred_grid <- data.frame(\n  ROUTE = c(\"IV_Q2W\", \"SC_QW\"),\n  CMAX  = c(312, 191),\n  CAVG  = c(145, 145),\n  APOE4 = factor(c(2, 2), levels = c(\"0\", \"1\", \"2\"))\n)\npred_grid$Pred_ARIA_E_Pct <- round(100 * predict(fit_cmax, newdata = pred_grid, type = \"response\"), 1)\nprint(pred_grid)\n"
+        "purposeZh": "按预设的峰浓度和基因型效应生成事件，比较两个候选模型的 AIC。生成机制已指定，AIC 不能独立验证峰浓度与 ARIA-E 的因果关系。",
+        "code": "# CNS Anti-Abeta mAb ARIA-E Exposure-Safety Logistic Regression: Cmax vs Cavg AIC Comparison\nset.seed(2026)\nn <- 240\n# Half IV Q2W (high Cmax peak) vs half SC QW (matched Cavg, ~33% lower Cmax)\nroute <- rep(c(\"IV_Q2W\", \"SC_QW\"), each = n / 2)\napoe4 <- sample(c(0, 1, 2), n, replace = TRUE, prob = c(0.35, 0.45, 0.20))\ncavg  <- 145 * exp(rnorm(n, 0, 0.25))\n# Vary the positive peak excess so that every peak remains above its own average.\nexcess <- ifelse(route == \"IV_Q2W\", 223.5 / 144.8 - 1, 150 / 144.6 - 1)\ncmax <- cavg * (1 + excess * exp(rnorm(n, 0, 0.12)))\nstopifnot(all(cmax >= cavg))\n\n# True ARIA-E risk driven by Cmax + APOE e4 allele burden\nlin_pred <- -3.35 + 0.0068 * cmax + c(-0.45, 0.55, 1.75)[apoe4 + 1]\naria_e   <- rbinom(n, 1, plogis(lin_pred))\ndat <- data.frame(ROUTE = route, APOE4 = factor(apoe4), CMAX = cmax, CAVG = cavg, ARIA_E = aria_e)\n\nfit_cmax <- glm(ARIA_E ~ CMAX + APOE4, data = dat, family = binomial())\nfit_cavg <- glm(ARIA_E ~ CAVG + APOE4, data = dat, family = binomial())\n\ncat(sprintf(\"Model Comparison -> Cmax AIC: %.1f | Cavg AIC: %.1f | Delta AIC = %.1f\\n\",\n            AIC(fit_cmax), AIC(fit_cavg), AIC(fit_cavg) - AIC(fit_cmax)))\n\n# Predict ARIA-E probability in APOE e4 homozygotes: IV Q2W vs SC QW at matched Cavg\npred_grid <- data.frame(\n  ROUTE = c(\"IV_Q2W\", \"SC_QW\"),\n  CMAX  = c(223.5, 150),\n  CAVG  = c(144.8, 144.6),\n  APOE4 = factor(c(2, 2), levels = c(\"0\", \"1\", \"2\"))\n)\npred_grid$Pred_ARIA_E_Pct <- round(100 * predict(fit_cmax, newdata = pred_grid, type = \"response\"), 1)\nprint(pred_grid)\n"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "NEU-520 抗 Aβ 单抗 APOE ε4 纯合子 SC QW 削峰降 ARIA-E",
-      "targetHintZh": "对比 SC 720 mg QW 与 IV 750 mg Q2W 在匹配 Cavg 下的 Cmax 削峰与 ARIA-E 风险降幅。",
+      "labelZh": "NEU-520 两种给药途径的峰浓度与假设 ARIA-E 风险",
+      "targetHintZh": "比较稳态 14 天内两针 SC 与一针 IV。网页单室模型的峰浓度为 150 与 223.5 µg/mL，区别于项目初估的 155 与 240 µg/mL。",
       "params": {
         "route": "SC_QW",
         "dose_mg": 720,
@@ -283,14 +283,14 @@
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用 Cmax vs Cavg 暴露解耦说服神经科总监全力支持皮下剂型战略",
-        "whatToSayEn": "Matching weekly AUC does NOT mean matching ARIA-E! Our exposure-safety model shows amyloid clearance tracks Cavg, whereas ARIA-E spikes with IV Cmax — especially in APOE ε4 homozygotes. Weekly SC flattens peak-to-trough ratio from ~2.5× down to ~1.1×, cutting Cmax by >35% while preserving the exact same plaque-clearing AUC.",
+        "whatToSayEn": "Compare exposure over 14 days. Our model predicts similar average concentrations and a roughly one-third lower SC peak. The hypothesized effect on ARIA-E needs MRI and clinical assessment within APOE strata.",
         "whyItWorksZh": "把抽象的药代动力学峰谷比直接翻译成临床医生最关心的“降脑水肿、保斑块清除”。",
         "pitfallToAvoidZh": "切忌在未获得真实 SC 开放标签 MRI 安全数据前对外过度宣称“SC 已证实显著降低 ARIA-E”——监管标签声称必须由真实临床数据背书。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "objectiveZh": "确保器械团队按 AUC 匹配而非传统 Cmax BE 锁定自动注射器剂量规格",
-        "whatToSayEn": "For IV-to-SC mAb bridging, we are NOT aiming for Cmax bioequivalence — a lower Cmax is our safety win! We need the autoinjector strength sized so SC weekly AUC matches IV Q2W AUC (accounting for F ≈ 52%), with clean PK comparability between pre-filled syringe and autoinjector.",
+        "whatToSayEn": "Two weekly SC doses deliver an estimated 748.8 mg systemically versus 750 mg from one IV dose. Verify the bioavailability assumption and compare the syringe and autoinjector before drawing conclusions about safety.",
         "whyItWorksZh": "提前规避了器械规格选型错误，并提醒团队同步做好预充注射器（PFS）向自动注射笔（AI）的器械 PK 桥接。",
         "pitfallToAvoidZh": "不要忘记临床前/早期常先用预充针或西林瓶做试验，商业化换用自动注射器时仍需确认器械间 PK 可比性。"
       },
@@ -305,7 +305,7 @@
     "workplaceTemplate": {
       "title": "FDA Type B / MIDD Briefing — IV-to-SC Bridging Criteria for Anti-Aβ mAb",
       "templateType": "FDA SC Bridging Strategy Justification",
-      "contentEn": "Question 2 (Clinical Pharmacology — IV-to-SC Regimen Bridging): Does the Agency agree that demonstrating comparable steady-state AUC (and non-inferior amyloid PET SUVR reduction at 6 months) between weekly SC administration and approved IV 10 mg/kg Q2W — coupled with dedicated MRI ARIA safety and SC immunogenicity characterization — is sufficient to bridge efficacy without a new 18-month clinical cognitive trial?\n\nSponsor Rationale:\n• Exposure-response modeling from the pivotal IV program confirms that amyloid plaque clearance is driven by Cavg/AUC, whereas ARIA-E risk is associated with Cmax and APOE ε4 status.\n• The proposed weekly SC regimen matches IV steady-state AUC while reducing Cmax by >35%, preserving efficacy with an expected favorable peak-exposure safety margin.",
+      "contentEn": "Question 2 (Clinical Pharmacology — IV-to-SC Regimen Bridging): Does the Agency agree that demonstrating comparable steady-state 14-day AUC (and non-inferior amyloid PET SUVR reduction at 6 months) between weekly SC administration and approved IV 10 mg/kg Q2W — coupled with dedicated MRI ARIA safety and SC immunogenicity characterization — is sufficient to bridge efficacy without a new 18-month clinical cognitive trial?\n\nSponsor Rationale:\n• Exposure-response modeling from the pivotal IV program suggests that amyloid plaque clearance is associated with Cavg/AUC, whereas ARIA-E risk is associated with Cmax and APOE ε4 status.\n• The proposed weekly SC regimen is predicted to match IV steady-state 14-day AUC with a roughly one-third lower peak. The impact on clinical outcomes remains uncertain.",
       "usageNotesZh": "适用于大分子 IV 转 SC 生命周期桥接（CNS、自免及肿瘤皮下剂型均可参照调整生物标志物与终点）。"
     }
   },
@@ -435,7 +435,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "SC 桥接要求稳态周均暴露 AUC0-168h,ss（对比 10 mg/kg IV Q2W 的半周期 AUC）几何均值比 90% CI 落入 80%–125%，同时实测 Cmax,ss 较 IV 降低 30%–40%；健康人装置桥接采用平行设计（N≈60/组，按体重与腹部/大腿部位分层）评估 AUC0-inf 与 Cmax。",
+        "quantitativeDesignSpecZh": "SC 桥接要求稳态 14 天 AUC（SC 两个周期对比 IV 一个完整周期）几何均值比 90% CI 落入 80%–125%，同时实测 Cmax,ss 较 IV 降低 30%–40%；健康人装置桥接采用平行设计（N≈60/组，按体重与腹部/大腿部位分层）评估 AUC0-inf 与 Cmax。",
         "crossFunctionalAlignmentZh": "临床药理提前 12 个月与 CMC 装置团队、人因工程（HFE）及 FDA DMEPA 对齐两支 360 mg 自动注射器同日序贯注射规范与说明书图示，确保 SC 维持与起始方案无缝衔接。",
         "referenceAnchor": "Leqembi IQLIK (lecanemab SC, BLA 761375, FDA Aug 2025)"
       },

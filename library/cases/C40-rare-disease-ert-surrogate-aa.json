@@ -220,13 +220,13 @@
           "A_{\\text{eff}}(t)：扣除中和性抗体（NAb）催化抑制与清除加速后的真实有效溶酶体酶活性暴露",
           "\\text{临床桥接链路}：\\Delta S(t) \\xrightarrow{\\text{组织病理验证}} \\Delta\\text{GL-3}_{\\text{renal}} \\xrightarrow{\\text{长期自然史/头对头}} \\Delta\\text{eGFR Slope (mL/min/1.73m}^2\\text{/yr)}"
         ],
-        "interpretationZh": "罕见病 ERT 审评成败不在于把血浆 PK 曲线画得多好看，而在于用数学模型定量证明：即使在存在部分 ADA 的真实人群中，有效酶活 A_eff(t) 仍能把组织 GL-3 与血浆 Lyso-Gb3 长期压在阻止肾小球硬化与 eGFR 加速衰退的保护阈值之下。"
+        "interpretationZh": "模型将 NAb 对清除和活性的影响分别表示。代码只有一个归一化底物池，不能同时预测多组织 GL-3、血浆 Lyso-Gb3 和 eGFR，更不能验证肾保护阈值。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
-        "title": "罕见病长半衰期 ERT + 中和性 ADA 清除加速 + Lyso-Gb3/GL-3 底物周转模型（mrgsolve）",
+        "title": "NAb 对酶清除、活性及单一底物池的影响",
         "purposeZh": "模拟 NAb 出现前后的酶活和底物变化。清除倍数与抑制比例为假设，需另设给药与采样。",
         "code": "$PARAM CL0 = 0.776, VC = 3.5, NAB_CL_FOLD = 3.1, NAB_INH = 0.40, NAB_ONSET = 90.0,\n       KSYN_S = 2.0, KDEG0 = 0.02, EMAX = 0.14, EC50 = 1.2\n// All rates standardized to /day: CL0=0.776 L/day & VC=3.5 L -> t1/2 = 3.125 days (75 h)\n$CMT CENT SUBSTRATE\n$MAIN\nSUBSTRATE_0 = KSYN_S / KDEG0; // Baseline Lyso-Gb3 = 100 (normalized %)\n$ODE\ndouble NAB_ACTIVE = (SOLVERTIME >= NAB_ONSET) ? 1.0 : 0.0;\ndouble CL   = CL0 * (1.0 + NAB_ACTIVE * (NAB_CL_FOLD - 1.0));\ndouble C_O  = CENT / VC;\ndouble A_O  = C_O * (1.0 - NAB_ACTIVE * NAB_INH);\ndouble KEL_S = KDEG0 + EMAX * A_O / (EC50 + A_O);\ndxdt_CENT      = -(CL / VC) * CENT;\ndxdt_SUBSTRATE =  KSYN_S - KEL_S * SUBSTRATE;\n$TABLE\ndouble NAB_T = (TIME >= NAB_ONSET) ? 1.0 : 0.0;\ndouble CENZ  = CENT / VC;\ndouble AEFF  = CENZ * (1.0 - NAB_T * NAB_INH);\n$CAPTURE CENZ AEFF"
       }

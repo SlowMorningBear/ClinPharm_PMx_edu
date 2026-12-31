@@ -252,13 +252,13 @@
       },
       {
         "title": "用 Fisher 信息比较稀疏采样方案",
-        "latex": "\\text{FIM}(\\xi) = \\sum_{i=1}^{N_{\\text{prag}}} J_i(\\xi)^T \\Sigma_i^{-1} J_i(\\xi), \\qquad \\xi_{\\text{prag}}^* = \\{ \\text{C1D1 EOI (Peak)},\\; \\text{C1D21 Pre-dose (Trough)},\\; \\text{C4D1 Pre-dose (SS Trough + ADA)} \\}",
+        "latex": "\\text{FIM}(\\xi) = \\sum_{i=1}^{N_{\\text{prag}}} J_i(\\xi)^T \\Sigma_i^{-1} J_i(\\xi), \\qquad \\xi_{\\text{example}} = \\{ \\text{C1D1 EOI (Peak)},\\; \\text{C2D1 Pre-dose},\\; \\text{C4D1 Pre-dose + ADA} \\}",
         "variablesZh": [
           "J_i(\\xi)：第 i 人在采样方案 ξ 下预测值对参数的导数矩阵。",
           "\\Sigma_i：该人的观测协方差。上式用固定协方差近似均值部分的信息。",
           "\\det(\\text{FIM})：可在同一模型和参数化下比较设计。还需核对每个参数的相对标准误及估计偏差。"
         ],
-        "interpretationZh": "用 Fisher 信息评估精简采血相对于指定参照的效率，另查各参数精度和采样偏移影响。信息效率不能换算成满足指南要求的百分比。"
+        "interpretationZh": "每 21 天给药一次，首次输注开始记作第 0 天。按计划第二次给药前为 C2D1（第 21 天），第四次给药前为 C4D1（第 63 天）。C4D1 是否已达稳态仍需检验。这里仅列候选时点，未计算相对信息效率或证明设计最优。"
       }
     ],
     "codeSnippets": [

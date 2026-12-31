@@ -32,9 +32,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "MAB-115 及偏倚、复测结果均为课堂设定。ICH M10 提供监管背景，Fjording 等（PMID 39506370）、Gu 等（PMID 40021612）与 Taur 等（PMID 36859483）列作延伸阅读。文献的书目信息已核对，本案推论与原文的一致性仍需专业复核。",
   "learningObjectivesZh": [
-    "精确掌握 ICH M10（2022）核心定量硬门槛：实测样本再分析（ISR）在 LBA 方法中 至少三分之二的样本复测偏差须在 ±30% 内、色谱/LC-MS 方法中 至少三分之二的样本须在 ±20% 内；并理解为何 QC 全部过关但真实患者样本 ISR 依然惨败（抗药抗体 ADA 干扰、游离/靶点结合态动态解离、代谢物管内逆转化）。",
-    "彻底厘清大分子药物从 Phase 1/2 配体结合法（LBA，常测游离/活性表位药物）切换至 Phase 3 免疫亲和-酶切 LC-MS/MS（常测总药物或全长肽段）引发的交叉验证系统偏倚本质，学会运用 Bland-Altman 偏倚图、Deming 回归与 PopPK 方法学协变量/转换方程拯救跨期汇总数据。",
-    "掌握高危不稳定代谢物（尤其是酰基葡糖醛酸、酯类与 N-oxide）在采血、冻融与进样中逆转化回母药导致 ISR 假性飙升的排查逻辑与 ICH M10 酸化/冰浴/低温控制规范，从容应对 FDA OSIS/BIMO 生物分析数据完整性核查。"
+    "用原测与复测的均值计算相对差异。至少三分之二的样本对需落在限度内，色谱法为 ±20%，配体结合法为 ±30%。",
+    "区分同一方法的 ISR 与不同方法的比较。检验分析对象差异、浓度依赖偏倚和 ADA 相关干扰。",
+    "对伴随小分子评估处理温度、酸碱度、冻融和时间对逆转化的影响。稳定化措施须经方法验证。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -151,8 +151,8 @@
     "simulatorType": "ada_clearance_impact",
     "simulatorTitleZh": "抗药抗体（ADA）加速清除、检测药物耐受盲区与游离 vs 总单抗暴露分化仿真器",
     "simulatorPreset": {
-      "labelZh": "MAB-115 Phase 3 ADA 复合物干扰：清除加速 2.8× 与高谷浓 8 µg/mL 药物耐受盲区",
-      "targetHintZh": "观察 Week 8 出现 ADA 后游离活性浓度崩塌，理解为何抗 Fc 总药 LC-MS 仍测得虚高复合物信号并诱发 ISR 惨败。",
+      "labelZh": "MAB-115 · 清除率倍率 2.8 与 ADA 检测的药物耐受限 8 µg/mL",
+      "targetHintZh": "比较第 8 周前后游离与总药浓度，并检查药物浓度是否超过 ADA 方法的耐受限。面板没有复测数据，不能判断 ISR 是否合格或推断失败原因。",
       "params": {
         "adaClMultiplier": 2.8,
         "adaOnsetWeek": 8,
@@ -253,9 +253,9 @@
         "title": "酰基葡糖醛酸体外逆转化（Back-Conversion）导致的母药虚高动力学方程",
         "latex": "C_{\\text{parent,obs}}(t_{\\text{bench}}) = C_{\\text{parent,true}} + C_{\\text{AG}} \\cdot \\left(1 - e^{-k_{\\text{hyd}}(\\text{pH}, T) \\cdot t_{\\text{bench}}}\\right), \\qquad \\text{Bias\\%} = \\frac{C_{\\text{AG}}}{C_{\\text{parent,true}}} \\cdot \\left(1 - e^{-k_{\\text{hyd}} t_{\\text{bench}}}\\right) \\times 100\\%",
         "variablesZh": [
-          "C_{\\text{AG}} / C_{\\text{parent,true}}：患者真实血浆中酰基葡糖醛酸代谢物与母药的摩尔浓度比（在肾功能下降或消除尾部可高达 5:1–10:1！）",
-          "k_{\\text{hyd}}(\\text{pH}, T)：酰基葡糖醛酸在血浆 pH 7.4、室温（25°C）下极快的水解逆转化速率常数；将血浆酸化至 pH 4–5 并全程冰浴可使 k_{\\text{hyd}} 骤降 >50 倍",
-          "t_{\\text{bench}}：从采血离心、室温放置、冻融解冻到进样前等待的累计暴露时间——ISR 复测多经历一次冻融与室温解冻，因此母药读数系统性飙升 +28%！"
+          "脚本假设代谢物与母药的起始摩尔浓度比为 6，且每摩尔代谢物水解释放一摩尔母药。",
+          "未缓冲和低温酸化情景的假设速率分别为 0.025 和 0.0005/小时。相差 50 倍的设定须经样本稳定性试验验证。",
+          "两种条件的处理时长分别为 2 和 0.5 小时。若初测无水解，复测未缓冲 2 小时，则母药偏高约 29.3%，按两次均值计算的 ISR 差异约为 25.5%。来信的 +28% 是独立案情。"
         ],
         "interpretationZh": "若代谢物与母药摩尔比为 6，且有 5% 水解，母药相对真实值增加 30%。若初测无水解而复测增加 30%，按两次均值作分母的 ISR 差异为 30/115≈26.1%，超过色谱法配对限度。两次都同等水解时，ISR 可能无法揭示共同偏差。"
       }
@@ -265,7 +265,7 @@
         "language": "Python",
         "title": "ISR 合格率、分层偏差与方法比较",
         "purposeZh": "计算 ISR 合格率，按 ADA 状态描述平均偏差，不做单侧检验。用 Bland–Altman 偏差摘要和 Deming 回归比较两种测量，再模拟样本处理引入的逆转化偏差。",
-        "code": "import numpy as np\n\n# 1. ICH M10 ISR Audit (LC-MS tolerance +/-20%, LBA tolerance +/-30%, pass at least two-thirds)\nrng = np.random.default_rng(115)\nn_isr = 140\norig = rng.uniform(5.0, 120.0, size=n_isr)\nada_pos = rng.random(n_isr) < 0.45\n# Systematic negative drift (-28%) in ADA+ samples during CRO-B repeat run\nrepeat = np.where(ada_pos, orig * rng.normal(0.72, 0.08, n_isr), orig * rng.normal(0.99, 0.07, n_isr))\npct_diff = (repeat - orig) / (0.5 * (orig + repeat)) * 100.0\npass_rate = np.mean(np.abs(pct_diff) <= 20.0) * 100.0\nprint(f\"Phase 3 CRO-B ISR Pass Rate (+/-20%): {pass_rate:.1f}% (ICH M10 at least two-thirds: {'PASS' if 3 * np.count_nonzero(np.abs(pct_diff) <= 20.0) >= 2 * n_isr else 'FAIL'})\")\nprint(f\"  Mean %Diff in ADA- samples: {pct_diff[~ada_pos].mean():+.1f}% | ADA+ samples: {pct_diff[ada_pos].mean():+.1f}%\")\n\n# 2. Cross-Validation (CRO-A Free LBA vs CRO-B Total LC-MS) via Bland-Altman & Deming Slope\nfree_lba = np.array([4.2, 8.5, 14.0, 22.5, 38.0, 55.0, 78.0, 110.0])\n# Target + ADA complex adds ~5.5 ug/mL baseline + 18% proportional positive bias\ntotal_lcms = free_lba * 1.18 + 5.5\nba_pct_bias = (total_lcms - free_lba) / (0.5 * (total_lcms + free_lba)) * 100.0\n# Simple orthogonal Deming regression (lambda = 1 assuming equal CV% on log scale)\nx, y = np.log(free_lba), np.log(total_lcms)\nsxx, syy, sxy = np.var(x, ddof=1), np.var(y, ddof=1), np.cov(x, y, ddof=1)[0, 1]\ndeming_slope = (syy - sxx + np.sqrt((syy - sxx)**2 + 4 * sxy**2)) / (2 * sxy)\ndeming_intercept = y.mean() - deming_slope * x.mean()\nprint(f\"\\nLBA vs LC-MS Cross-Val Mean Bland-Altman Bias: {ba_pct_bias.mean():+.1f}% (Range {ba_pct_bias.min():+.1f}% to {ba_pct_bias.max():+.1f}%)\")\nprint(f\"Log-Log Deming Fit: ln(Total_LCMS) = {deming_intercept:.3f} + {deming_slope:.3f} * ln(Free_LBA)\")\n\n# 3. Acyl Glucuronide Ex Vivo Back-Conversion Bias (Unbuffered pH 7.4 vs Acidified pH 4.5)\nratio_ag_to_parent = 6.0  # Elimination phase ratio\nfor label, k_hyd_per_h, t_bench_h in [(\"Unbuffered pH 7.4 (25C, 2h)\", 0.025, 2.0), (\"Acidified pH 4.5 (Ice, 0.5h)\", 0.0005, 0.5)]:\n    hydrolyzed_frac = 1.0 - np.exp(-k_hyd_per_h * t_bench_h)\n    parent_bias_pct = ratio_ag_to_parent * hydrolyzed_frac * 100.0\n    print(f\"  {label:30s} -> Hydrolyzed AG={hydrolyzed_frac*100:.2f}% -> Parent Bias = +{parent_bias_pct:.1f}%\")"
+        "code": "import numpy as np\n\n# 1. ICH M10 ISR Audit (LC-MS tolerance +/-20%, LBA tolerance +/-30%, pass at least two-thirds)\nrng = np.random.default_rng(115)\nn_isr = 140\norig = rng.uniform(5.0, 120.0, size=n_isr)\nada_pos = rng.random(n_isr) < 0.45\n# Systematic negative drift (-28%) in ADA+ samples during CRO-B repeat run\nrepeat = np.where(ada_pos, orig * rng.normal(0.72, 0.08, n_isr), orig * rng.normal(0.99, 0.07, n_isr))\npct_diff = (repeat - orig) / (0.5 * (orig + repeat)) * 100.0\npass_rate = np.mean(np.abs(pct_diff) <= 20.0) * 100.0\nprint(f\"Phase 3 CRO-B ISR Pass Rate (+/-20%): {pass_rate:.1f}% (ICH M10 at least two-thirds: {'PASS' if 3 * np.count_nonzero(np.abs(pct_diff) <= 20.0) >= 2 * n_isr else 'FAIL'})\")\nprint(f\"  Mean %Diff in ADA- samples: {pct_diff[~ada_pos].mean():+.1f}% | ADA+ samples: {pct_diff[ada_pos].mean():+.1f}%\")\n\n# 2. Cross-Validation (CRO-A Free LBA vs CRO-B Total LC-MS) via Bland-Altman & Deming Slope\nfree_lba = np.array([4.2, 8.5, 14.0, 22.5, 38.0, 55.0, 78.0, 110.0])\n# Target + ADA complex adds ~5.5 ug/mL baseline + 18% proportional positive bias\ntotal_lcms = free_lba * 1.18 + 5.5\nba_pct_bias = (total_lcms - free_lba) / (0.5 * (total_lcms + free_lba)) * 100.0\n# Simple orthogonal Deming regression (lambda = 1 assuming equal CV% on log scale)\nx, y = np.log(free_lba), np.log(total_lcms)\nsxx, syy, sxy = np.var(x, ddof=1), np.var(y, ddof=1), np.cov(x, y, ddof=1)[0, 1]\ndeming_slope = (syy - sxx + np.sqrt((syy - sxx)**2 + 4 * sxy**2)) / (2 * sxy)\ndeming_intercept = y.mean() - deming_slope * x.mean()\nprint(f\"\\nLBA vs LC-MS Cross-Val Mean Bland-Altman Bias: {ba_pct_bias.mean():+.1f}% (Range {ba_pct_bias.min():+.1f}% to {ba_pct_bias.max():+.1f}%)\")\nprint(f\"Log-Log Deming Fit: ln(Total_LCMS) = {deming_intercept:.3f} + {deming_slope:.3f} * ln(Free_LBA)\")\n\n# 3. Acyl Glucuronide Ex Vivo Back-Conversion Bias (Unbuffered pH 7.4 vs Acidified pH 4.5)\nratio_ag_to_parent = 6.0  # Elimination phase ratio\nfor label, k_hyd_per_h, t_bench_h in [(\"Unbuffered pH 7.4 (25C, 2h)\", 0.025, 2.0), (\"Acidified pH 4.5 (Ice, 0.5h)\", 0.0005, 0.5)]:\n    hydrolyzed_frac = 1.0 - np.exp(-k_hyd_per_h * t_bench_h)\n    parent_bias_pct = ratio_ag_to_parent * hydrolyzed_frac * 100.0\n    # Compare with a hypothetical original measurement without back-conversion.\n    isr_diff_pct = parent_bias_pct / (1.0 + parent_bias_pct / 200.0)\n    print(f\"  {label:30s} -> Hydrolyzed AG={hydrolyzed_frac*100:.2f}% -> Parent Bias = +{parent_bias_pct:.1f}% | Hypothetical ISR difference = +{isr_diff_pct:.1f}%\")"
       }
     ]
   },
@@ -288,7 +288,7 @@
         "deliverable": "Cross-Validation Statistical Bridge, Acyl Glucuronide Impact Assessment & OSIS Inspection Binder"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理（OCP）与科学研究完整性办公室（OSIS/BIMO）在审查生物分析危机时最看重两条铁律：① 绝对透明诚信（严禁藏匿失败 ISR 或偷偷重测挑好结果——「Test into Compliance」是最高压线）；② 根因机制与临床决策冲击定量化（讲清差异到底会不会改变推荐剂量、安全窗或免疫原性标签）。当申办方主动在 Pre-BLA 中摊开 CAPA 根因、呈现未动用备份管合规重测通过的 91.4% ISR 以及严谨的敏感性影响分析，FDA 通常会给予高度赞赏并顺畅推进审评。",
+    "fdaNegotiationDynamicsZh": "保留失败记录、原始结果及审计追踪，说明取样依据、复测方案、根因调查及纠正预防措施。对新方法仍需核查稳定性、样本代表性和结果差异对临床判断的影响。",
     "relatedPrecedentIds": [
       "P42-BIOANALYTICAL-ISR-AUDIT",
       "P12-BOCOCIZUMAB-SPIRE"
@@ -452,21 +452,21 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "既然总通过率 78% 已在纸面上超过 67% 且研究已锁库，就不要去惊动这份旧 ISR 报告",
+              "label": "总通过率约为 78%，已超过三分之二，研究也已锁库，因此不再调查。",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA OSIS 核查员必看 ISR 样本浓度与时间点分布散点图；90% 集中于 Cmax 而谷浓 6/8 失败属于典型违规抽样，一旦被查出将连带怀疑全公司生物分析治理体系！"
+              "rationaleZh": "80 份样本中 72 份集中在峰浓度附近，8 份谷浓中有 6 份失败。整体结果不能排除消除相的系统偏差。"
             },
             {
               "id": "OPT_B",
               "label": "把那 6 份失败的谷浓样本从 ISR 名单中以「疑似临床标签贴错」为由事后剔除，使谷浓通过率变成 100%",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "毫无实证依据就事后剔除失败样本属于赤裸裸的数据造假（Data Manipulation），将直接触发 FDA 诚信执法制裁。"
+              "rationaleZh": "未经调查和记录不能事后排除失败样本。选择性剔除会掩盖偏差。"
             },
             {
               "id": "OPT_C",
-              "label": "按 ICH M10 启动合规增补 ISR，从峰浓、消除相与 ADA+ 谷浓均衡抽取足量样本重测，同步排查谷浓失效根因并完整归档",
+              "label": "保留原记录，调查谷浓失败原因，按预设增补方案覆盖峰浓度附近与消除相，并分析 ADA 相关性。",
               "verdict": "OPTIMAL",
-              "rationaleZh": "主动纠偏并严格执行 ICH M10「峰浓 + 消除相双覆盖」与透明根因调查，是唯一能经得起 FDA OSIS/BIMO 显微镜级现场审计的正确操作。"
+              "rationaleZh": "应复核样本代表性并调查聚集性偏差。补充分析不能覆盖原有失败记录，也不能靠反复重测提高通过率。"
             }
           ]
         },

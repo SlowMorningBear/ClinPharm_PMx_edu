@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "pediatric_allometry",
-    "simulatorTitleZh": "跨体重/种族与儿科异速生长缩放（WT^0.55–0.75）稳态暴露桥接模拟器",
+    "simulatorTitleZh": "固定体重点的暴露匹配",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 相同输入下，两处体重的比值如何复算？",
@@ -220,7 +220,7 @@
           "\\theta_{\\text{Asian}} \\approx 1.00：IgG 单抗不经 CYP 代谢酶清除，在校正体重与基线白蛋白后东亚 vs 高加索种族清除率比值落在 0.90–1.10 无差异区间",
           "1.28\\times：50 kg 轻体重患者在统一 400 mg 固定剂量下的暴露增幅，远低于 I 期已验证无 DLT 的 800 mg（2.0×）安全上限"
         ],
-        "interpretationZh": "该方程同时解答了 NMPA（轻体重 +28% 处于宽安全窗内且无内在种族差异）和 FDA/EMA（≥40 kg 青少年直通 400 mg，低龄儿童按 WT^0.55 分层精准匹配成人中位 AUC）两大核心全球桥接问题。"
+        "interpretationZh": "同剂量下，50 kg 相对 78 kg 的典型 AUC 高约 28%。这是两点比较。地区无独立影响是代码设定，不能据此排除真实地区差异或认定儿童剂量匹配。"
       }
     ],
     "codeSnippets": [
@@ -232,8 +232,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "GLB-520 美欧日中四局联审全球统一固定剂量 vs 体重分层验证",
-      "targetHintZh": "校验亚洲低体重段（45–55 kg）与欧美高体重段在统一固定剂量下的暴露重叠率。",
+      "labelZh": "异速缩放 · 固定体重点入窗率",
+      "targetHintZh": "网页按指数 0.75 和固定体重点计算，R 另按 0.55 抽样。面板入窗率不是两地区的暴露分布重叠率。",
       "params": {
         "tier1Dose_mg": 300,
         "tier2Dose_mg": 300,

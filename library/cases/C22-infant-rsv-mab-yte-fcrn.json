@@ -113,7 +113,7 @@
       {
         "id": "OPT_C",
         "label": "方案 C：构建时变体重生长 + 月龄成熟度 PopPK 验证 5 kg 双档预充针（50/100 mg）+ 按 ICH E11A 外推第 2 季（200 mg）与体外循环术后精准补种规则 + 追踪抗 YTE ADA",
-        "summaryZh": "在 PopPK 中引入 WHO 婴儿时变生长轨迹 W(t) 与校正胎龄（PMA）成熟函数，证实 <5 kg 50 mg 与 ≥5 kg 100 mg 预充针可使 >90% 婴儿（含 4.5–4.99 kg 临界高生长亚组）全季维持 AUC > 12.8 mg·day/mL；依据 ICH E11A 通过稀疏 PK 外推第 2 季（200 mg）并建立体外循环 50% 急性失药子模型确立术后补种规则，同时监测至 Day 361 抗 YTE ADA 对复种 CL 的影响。",
+        "summaryZh": "按生长轨迹和成熟度模拟两档预充针（<5 kg 50 mg、≥5 kg 100 mg）。检验基线 AUC 与第 150 天浓度的联合达标率，单列 4.5–4.99 kg 亚组。用稀疏 PK 核查第二季 200 mg 和体外循环后补充剂量的假设，追踪抗 YTE 抗体。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "精准复刻 FDA 全票核准的 Beyfortus (nirsevimab-alip, BLA 761328) 与 ICH E11A 儿科外推黄金先例，一次性斩获足月儿、早产儿、先心病与第 2 流行季全覆盖标签。",
         "scientificCritiqueZh": "全面攻克时变生长稀释、FcRn YTE 延寿动力学、体外循环急性清除及抗 YTE 免疫原性四大儿科生物制剂定量药理高地。",
@@ -230,9 +230,9 @@
         "variablesZh": [
           "\\text{WT}_i(t)：随出生后时间动态增长的婴儿体重（0–5 个月可由 3.5 kg 增至 7.5 kg，同步扩张 V_c(t) 与 \\text{CL}(t)）",
           "\\text{PMA}_i(t)：校正胎龄（Postmenstrual Age，用于刻画早产儿与足月新生儿 FcRn 与分解代谢的动态成熟度）",
-          "\\text{AUC}_{\\text{baseline}} = \\text{Dose} \\cdot F / \\text{CL}_{\\text{baseline}}：Beyfortus 暴露-效应核心预测因子（保护阈值 > 12.8 mg·day/mL）"
+          "\\text{AUC}_{\\text{baseline}} = \\text{Dose} \\cdot F / \\text{CL}_{\\text{baseline}}：用基线清除率计算的指标，区别于时变清除下的实际积分"
         ],
-        "interpretationZh": "忽视 WT(t) 随时间增长会严重高估第 150 天血药谷浓度；唯有引入时变生长方程才能准确验证 4.5–4.99 kg 临界婴儿在 50 mg 下的全季保护力。"
+        "interpretationZh": "代码仅按体重缩放，未加入成熟项。以 4.9 kg、50 mg、F=0.84 计算，基线 CL 为 0.0034×(4.9/5)^0.75 L/天，对应基线 AUC 约 12.54 mg·天/mL，低于题设 12.8。单条曲线无法验证群体达标率。"
       }
     ],
     "codeSnippets": [
@@ -260,11 +260,11 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理团队构建了融合时变婴儿生长曲线、月龄成熟度与心脏体外循环失药的动态 PopPK 体系，成功为 50 mg（<5 kg）/ 100 mg（≥5 kg）极简预充针护航，并凭 ICH E11A 暴露外推同步拿下高危先心病与第 2 流行季 200 mg 适应症。",
+    "executiveSummaryZh": "检验两档预充针能否覆盖临界体重和高危婴儿。第二季外推还需暴露与反应关系、安全性及免疫原性证据。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 动态生长 PopPK 证实 5 kg 双档预充针全季保护率 >90%",
-        "detailZh": "模拟 1.5–12 kg（重点剖析 4.5–4.99 kg 临界高生长率婴儿）150 天完整浓度曲线，证明 50 mg / 100 mg 分档同时满足早产儿安全余量与临界体重婴儿季末谷浓保护，彻底平息 FDA 顾虑。",
+        "detailZh": "按体重分层模拟第 150 天浓度，分别报告早产儿的高暴露和临界体重儿的低暴露风险。若覆盖不足，重新评估分界和剂量。",
         "deliverable": "Time-Varying Pediatric Growth PopPK & Weight-Tiered Justification Report"
       },
       {
@@ -317,7 +317,7 @@
     "workplaceTemplate": {
       "title": "FDA Pediatric BLA Briefing — YTE Weight-Tiered Prefilled Syringes & ICH E11A Extrapolation",
       "templateType": "FDA Pre-BLA Clinical Pharmacology Summary",
-      "contentEn": "Pediatric Clinical Pharmacology & Extrapolation Summary (RSV-880 YTE mAb):\n1. Weight-Tiered Fixed Dosing (Season 1): Incorporating time-varying WHO infant weight growth and PMA maturation into PopPK simulations confirms that 50 mg IM (<5 kg) and 100 mg IM (≥5 kg) achieve protective season-long exposure (AUCbaseline > 12.8 mg·day/mL; Day-150 Ctrough > 6.8 μg/mL) in >90% of infants—including boundary weights (4.5–4.99 kg)—while eliminating bedside mg/kg dosing errors.\n2. ICH E11A Exposure Extrapolation (High-Risk & Season 2): If comparable exposure-response across populations is supported by the data, matching efficacious AUC with 200 mg IM (two 100 mg injections) in vulnerable children ≤24 months entering Season 2 supports efficacy extrapolation.\n3. Cardiopulmonary Bypass (CPB) Supplemental Dose (Season 1): After clinical stabilization, assess 50 or 100 mg by current weight if surgery occurs ≤90 days after the initial dose, or 50 mg if later. Model Season 2 separately.",
+      "contentEn": "Pediatric Clinical Pharmacology & Extrapolation Summary (RSV-880 YTE mAb):\n1. Season 1: Evaluate the joint exposure target for the proposed 50 mg and 100 mg tiers. Report uncertainty separately for infants weighing 4.5–4.99 kg. The current example cannot establish 90% coverage.\n2. ICH E11A Exposure Extrapolation (High-Risk & Season 2): If comparable exposure-response across populations is supported by the data, matching efficacious AUC with 200 mg IM (two 100 mg injections) in vulnerable children ≤24 months entering Season 2 supports efficacy extrapolation.\n3. Cardiopulmonary Bypass (CPB) Supplemental Dose (Season 1): After clinical stabilization, assess 50 or 100 mg by current weight if surgery occurs ≤90 days after the initial dose, or 50 mg if later. Model Season 2 separately.",
       "usageNotesZh": "适用于长效儿科单抗/FcRn 工程抗体在 FDA EOP2/Pre-BLA 沟通体重分层与 ICH E11A 外推的标准模板。"
     }
   },
@@ -378,9 +378,9 @@
             },
             {
               "id": "OPT_B",
-              "label": "用动态生长成熟度 PopPK 锁定 5 kg 双档预充针并以 AUC 靶标外推高危儿",
+              "label": "用生长与成熟模型检验 5 kg 分界并评估外推条件",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全对标 Beyfortus（BLA 761328）经 FDA 全票通过的临床药理架构：动态生长模型精确计入生后 150 天体重增长对分布容积与清除率的连续推升，证明 5 kg 单一分界即可让健康、早产及高危婴儿均达成 >90% 目标暴露覆盖，无需重复安慰剂对照终点试验。"
+              "rationaleZh": "模型允许按体重和生长轨迹核查暴露。两项指标分别达标率均超过 90% 时，同时达标率仍可能低于 90%。需按个体联合计算，并核实临床外推假设。"
             },
             {
               "id": "OPT_C",
@@ -390,7 +390,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 PopPK 模型中耦合 WHO 新生儿纵向生长曲线 WT(t) 及经后月龄（PMA）清除成熟度 Hill 函数，对 10,000 例虚拟婴儿（覆盖早产儿、4.5–5.0 kg 边界儿及 CHD/CLD 高危儿）模拟单针肌注后 150 天暴露，验证 AUCbaseline >12.8 mg·day/mL 及 Day-150 Ctrough >6.8 µg/mL 达标率均 >90%；第 2 流行季（≤24 月龄高危儿）模拟单次 200 mg IM 匹配同一暴露靶标。",
+        "quantitativeDesignSpecZh": "在 PopPK 模型中耦合 WHO 新生儿纵向生长曲线 WT(t) 及经后月龄（PMA）清除成熟度 Hill 函数，对 10,000 例虚拟婴儿（覆盖早产儿、4.5–5.0 kg 边界儿及 CHD/CLD 高危儿）模拟单针肌注后 150 天暴露，验证 AUCbaseline >12.8 mg·day/mL 及 Day-150 Ctrough >6.8 µg/mL 同时达标率是否 >90%；第 2 流行季（≤24 月龄高危儿）模拟单次 200 mg IM 匹配同一暴露靶标。",
         "crossFunctionalAlignmentZh": "与儿科临床、生物统计及 FDA 抗病毒/儿科团队在 EOP2 会议前即敲定以 AUCbaseline >12.8 mg·day/mL 作为高危儿科暴露桥接主要终点，确保 MEDLEY 式高危开放对照研究一次性支撑全人群获批。",
         "referenceAnchor": "Nirsevimab (Beyfortus) BLA 761328 (Jul 2023) YTE Dynamic Growth PopPK & High-Risk Exposure Extrapolation Precedent"
       },
@@ -573,7 +573,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Infants weighing 4.8–4.99 kg at dosing receive 50 mg and rapidly gain weight over the next 150 days. Demonstrate that their Day-150 trough concentrations remain above the protective EC90 (6.8 µg/mL), and provide mechanistic justification for your proposed cardiopulmonary bypass (CPB) supplemental dosing cutoff at 90 days.",
         "reviewerConcernZh": "FDA 审评官紧盯 5 kg 下边界快速增重婴儿季末失保护风险，并严格核查 CPB 术后以 90 天为界分层追加剂量的暴露依据。",
-        "rebuttalStrategyZh": "展示耦合 WHO 动态体重生长曲线的精细分箱（4.5–4.99 kg 专箱）PopPK 模拟，证实 >90% 边界婴儿同时满足 AUCbaseline >12.8 mg·day/mL 且 Day-150 Ctrough >6.8 µg/mL，并与 Phase 3 实测 4.5–5.0 kg 婴儿零突破重症数据交叉印证；对 CPB 展示 50% 清除模拟曲线，评估首季距首针 ≤90 天按当前体重追加 50 或 100 mg、>90 天追加 50 mg 后的暴露与峰值。50 mg 对原 50 mg 组并非半量，第二季需分别论证。",
+        "rebuttalStrategyZh": "对 4.5–4.99 kg 单独报告两项指标同时达标的比例及区间，与实测 PK 和突破感染数据对照。对 CPB 展示 50% 清除模拟曲线，评估首季距首针 ≤90 天按当前体重追加 50 或 100 mg、>90 天追加 50 mg 后的暴露与峰值。50 mg 对原 50 mg 组并非半量，第二季需分别论证。",
         "fallbackPlanZh": "同意在上市后多中心监测注册研究中重点追踪出生体重 4.5–5.0 kg 及接受 CPB 术后补种婴儿的真实世界 RSV 住院率与病毒逃逸突变监测。"
       },
       {

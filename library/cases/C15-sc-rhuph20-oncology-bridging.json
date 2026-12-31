@@ -33,7 +33,7 @@
   "scenarioDisclaimerZh": "本案例中的项目 IO-SC01 专利悬崖皮下桥接设计会为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "比较具体 SC/IV 桥接研究的 PK 终点和置信区间。平均浓度、谷浓度和 0.80 下界在本案中预设，其他产品需另行论证。",
-    "学会联合 Biostatistics 根据皮下 PK 变异（CV ≈ 35–45%）与绝对生物利用度（F ≈ 65–75%）精准选定 SC 毫克剂量（确保 GMR 稳居 ~1.05–1.30 留足安全余量，而非卡在 1.00 边缘冒失手风险！）。",
+    "结合生物利用度、PK 变异和样本量评估不同皮下剂量的非劣效把握度与高暴露风险。",
     "理解为何仅需在单一代表瘤种开展随机 PK 非劣效试验即可依托 PopPK 外推至全部已获批成人实体瘤，并防范 SC 途径 ADA 升高带来的潜在审评挑战。"
   ],
   "act1Trigger": {
@@ -228,8 +228,8 @@
       {
         "language": "R (nlme/lme4)",
         "title": "肿瘤单抗 rHuPH20 SC/IV 非劣效 GMR 与 90% CI 统计把握度计算",
-        "purposeZh": "在关键皮下桥接方案锁版前，对真实生物利用度 F（0.60–0.75）与每组样本量做二维敏感性把握度矩阵。",
-        "code": "# Oncology rHuPH20 SC vs IV PK Non-Inferiority Bridging Power & 90% CI Simulator (CheckMate-67T style)\nset.seed(2026)\neval_sc_ni_bridge <- function(gmr_true = 1.05, cv_pct = 40, n_per_arm = 200, n_sim = 5000) {\n  sigma_ln <- sqrt(log(1 + (cv_pct / 100)^2))\n  se_diff  <- sigma_ln * sqrt(2 / n_per_arm)\n  df       <- 2 * n_per_arm - 2\n  t_crit   <- qt(0.95, df = df)\n\n  log_gmr_hat <- rnorm(n_sim, mean = log(gmr_true), sd = se_diff)\n  ci90_lo     <- exp(log_gmr_hat - t_crit * se_diff)\n  ci90_hi     <- exp(log_gmr_hat + t_crit * se_diff)\n\n  c(N_Per_Arm = n_per_arm, CV_Pct = cv_pct, True_GMR = gmr_true,\n    Expected_Lo90 = round(exp(log(gmr_true) - t_crit * se_diff), 3),\n    Power_NI_080_Pct = round(100 * mean(ci90_lo >= 0.80), 1),\n    Power_BE_080_125_Pct = round(100 * mean(ci90_lo >= 0.80 & ci90_hi <= 1.25), 1))\n}\n\ngrid <- expand.grid(N = c(100, 150, 200, 250), CV = c(35, 45))\nres  <- do.call(rbind, mapply(function(n, cv) eval_sc_ni_bridge(1.05, cv, n), grid$N, grid$CV, SIMPLIFY = FALSE))\nprint(res)\n"
+        "purposeZh": "假定平行两组对数暴露等方差，真实 GMR 固定为 1.05。改变 CV 和样本量，模拟单终点区间与通过概率。规划下限用假设标准误，重复试验用抽样标准误。未估计双终点联合把握度。",
+        "code": "# Oncology rHuPH20 SC vs IV PK Non-Inferiority Bridging Power & 90% CI Simulator (CheckMate-67T style)\nset.seed(2026)\neval_sc_ni_bridge <- function(gmr_true = 1.05, cv_pct = 40, n_per_arm = 200, n_sim = 5000) {\n  sigma_ln <- sqrt(log(1 + (cv_pct / 100)^2))\n  se_diff  <- sigma_ln * sqrt(2 / n_per_arm)\n  df       <- 2 * n_per_arm - 2\n  t_crit   <- qt(0.95, df = df)\n\n  log_gmr_hat <- rnorm(n_sim, mean = log(gmr_true), sd = se_diff)\n  se_hat      <- se_diff * sqrt(rchisq(n_sim, df) / df)\n  ci90_lo     <- exp(log_gmr_hat - t_crit * se_hat)\n  ci90_hi     <- exp(log_gmr_hat + t_crit * se_hat)\n\n  c(N_Per_Arm = n_per_arm, CV_Pct = cv_pct, True_GMR = gmr_true,\n    Planning_Lo90 = round(exp(log(gmr_true) - t_crit * se_diff), 3),\n    Power_NI_080_Pct = round(100 * mean(ci90_lo >= 0.80), 1),\n    Power_BE_080_125_Pct = round(100 * mean(ci90_lo >= 0.80 & ci90_hi <= 1.25), 1))\n}\n\ngrid <- expand.grid(N = c(100, 150, 200, 250), CV = c(35, 45))\nres  <- do.call(rbind, mapply(function(n, cv) eval_sc_ni_bridge(1.05, cv, n), grid$N, grid$CV, SIMPLIFY = FALSE))\nprint(res)\n"
       }
     ],
     "simulatorPreset": {

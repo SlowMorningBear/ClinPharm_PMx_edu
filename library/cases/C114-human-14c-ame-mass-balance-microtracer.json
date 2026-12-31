@@ -33,8 +33,8 @@
   "scenarioDisclaimerZh": "本案例中的靶向抗肿瘤小分子 ONC-114 在人体 [14C]-AME 研究中出现 74.2% 偏低放射性回收率并结合 IV 微示踪 AMS 破局的场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解 FDA 2024 终稿建议。理想情况下尿粪总回收超过给药量 90%，连续两个采集日各 24 h 排泄低于给药量 1%。排泄物回收的放射性宜鉴定超过 80%，另需表征占血浆总药物相关暴露超过 10% 的代谢物。",
-    "系统掌握总放射性回收率 <85% 时的五大根因排查树：长半衰期代谢物或深组织共价/脂溶性滞留（采样提前终止）、[14C] 标记位点位于易代谢脱羧/挥发官能团（经呼出 14CO2 散失）、粪便排泄不规则/便秘遗漏、容器吸附损失及排泄物匀浆提取不完全。",
-    "精通「同步口服治疗剂量 + 静脉 [14C] 微示踪（≤100 µg / ≤1 µCi）+ 加速器质谱（AMS）」双联设计的核心价值：彻底绕开难溶性药物静脉处方与 GLP IV 毒理瓶颈，在单周期无非线性 PK 偏倚下精准锁定绝对生物利用度 F、真实系统清除率 CL、分布容积 Vss 及肝肠首过提取拆分（Fa·Fg vs Fh）。"
+    "排查收集时长、漏收、标记位置、容器吸附、提取和其他排出途径。",
+    "评估口服治疗量与静脉微示踪估计 F 和 CL 的条件，核查制剂、给药回收、非临床支持和非线性。仅凭 AUC 不能估计 Vss。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -43,8 +43,8 @@
     "subject": "Pre-NDA Advice / IR — Deficient Human [14C] Mass Balance Recovery (74.2%) & Missing Absolute Bioavailability (F)",
     "timestamp": "Tue 3:45 PM EST • Pre-NDA Clinical Pharmacology Meeting Feedback",
     "urgencyTag": "FDA 2024 Mass Balance Alert",
-    "bodyEn": "Sponsor,\n\nWe reviewed the top-line summary of your human [14C]-ONC-114 mass balance study (Study ONC-114-105, N=6 healthy males, 100 uCi oral dose, 10-day confinement). We have two major deficiencies that must be addressed prior to NDA submission per FDA's 2024 Final Guidance on Clinical Pharmacology Considerations for Human Radiolabeled Mass Balance Studies:\n\n1. Unacceptable Total Radioactivity Recovery: Mean cumulative recovery over Days 1–10 was only 74.2% (18.4% urine, 55.8% feces; range 63%–81%), well below the >=90% target. Notably, total radioactivity half-life in plasma (t1/2_TRA = 148 h) was nearly 5-fold longer than unchanged parent ONC-114 (t1/2_parent = 28 h), and Day 10 daily excretion was still 2.4% of dose when subjects were prematurely discharged!\n2. Unresolved Metabolite Identification & Missing Absolute BA: Only 68% of plasma total radioactivity AUC was accounted for by parent + identified metabolites (including a long-lived circulating metabolite M7 at ~14% of TRA!), and no absolute bioavailability (F) or true systemic CL/Vss data were provided because an IV clinical formulation failed solubility development.\n\nPlease propose a scientifically sound remediation strategy to resolve the missing 25.8% radioactivity, definitively quantify M7 under MIST, and characterize absolute bioavailability without delaying your planned Q4 NDA filing.",
-    "walkthroughZh": "抗肿瘤小分子 ONC-114 临近 NDA 递交前夕，FDA 临床药理审评中心依据 2024 年最新发布的《人体放射性标记物质平衡研究临床药理考量终稿指南》一针见血抛出两记重击：① 10 天住院收集的总放射性回收率仅 74.2%（远低于 ≥90% 目标），关键线索是血浆总放射性半衰期高达 148 小时（母药仅 28 小时），且第 10 天出院时每日仍在排出 2.4% 剂量（明显提前出院！）；② 血浆总放射性中仍有 32% 未被鉴定（其中长半衰期循环代谢物 M7 已占 14% 触发 MIST 红线！），且因分子难溶做不出传统静脉制剂而缺失绝对生物利用度 F 与真实 CL/Vss。如何以最精巧高效的现代放射分析与 IV 微示踪 AMS 方案一次通关？",
+    "bodyEn": "Sponsor,\n\nWe reviewed the top-line summary of your human [14C]-ONC-114 mass balance study (Study ONC-114-105, N=6 healthy males, 100 uCi oral dose, 10-day confinement). We have two major deficiencies that must be addressed prior to NDA submission per FDA's 2024 Final Guidance on Clinical Pharmacology Considerations for Human Radiolabeled Mass Balance Studies:\n\n1. Unacceptable Total Radioactivity Recovery: Mean cumulative recovery over Days 1–10 was only 74.2% (18.4% urine, 55.8% feces; range 63%–81%), well below the >90% target. Notably, total radioactivity half-life in plasma (t1/2_TRA = 148 h) was about 5.3 times that of unchanged parent ONC-114 (t1/2_parent = 28 h), and Day 10 daily excretion was still 2.4% of dose when subjects were prematurely discharged!\n2. Unresolved Metabolite Identification & Missing Absolute BA: Only 68% of plasma total radioactivity AUC was accounted for by parent + identified metabolites (including a long-lived circulating metabolite M7 at ~14% of TRA!), and no absolute bioavailability (F) or true systemic CL/Vss data were provided because an IV clinical formulation failed solubility development.\n\nPlease propose a scientifically sound remediation strategy to resolve the missing 25.8% radioactivity, definitively quantify M7 under MIST, and characterize absolute bioavailability without delaying your planned Q4 NDA filing.",
+    "walkthroughZh": "第 10 天尿粪累计回收 74.2%，当日仍排出给药量的 2.4%。这提示需调查采集时长和其他损失。另看血浆总放射性 AUC，已鉴定的 68% 包含 M7 的 14%，余下 32% 未鉴定。两类百分比的分母不同。",
     "assetProfile": [
       {
         "label": "Asset & Clinical Stage",
@@ -52,7 +52,7 @@
       },
       {
         "label": "Mass Balance Recovery Deficit",
-        "value": "74.2% Total Recovery over 10 Days (18.4% Urine, 55.8% Feces) vs FDA 2024 Target >=90%"
+        "value": "74.2% Total Recovery over 10 Days (18.4% Urine, 55.8% Feces) vs FDA 2024 Target >90%"
       },
       {
         "label": "Critical Kinetic Clue",
@@ -60,7 +60,7 @@
       },
       {
         "label": "Metabolite & MIST Gap",
-        "value": "Only 68% Plasma TRA Identified (project target ≥80%); Long-Lived M7 = 14% TRA (MIST Trigger >10%)"
+        "value": "68% of plasma TRA AUC identified, including M7 at 14%. Confirm steady-state exposure and compare relevant toxicology species."
       },
       {
         "label": "Formulation Bottleneck",
@@ -95,14 +95,14 @@
         "group": "Clinical Operations",
         "personaTitle": "Senior Director Clinical Pharmacology Ops",
         "quoteEn": "Keeping 6 healthy volunteers locked inside a Phase 1 unit for 35 continuous days is an enrollment nightmare and costs over $1.2M. Can we confine them for Days 1–10 and switch to intermittent 48-hour outpatient home collections on Days 14, 21, 28, and 35?",
-        "subtextZh": "ClinOps 总监提出极其务实的运营优化：按 FDA 2024 物质平衡终稿指南明确认可的「早期连续住院 + 后期周期性门诊居家采样（Intermittent Outpatient Collection）」结合尾部指数插值积分，既达成 >90% 实测/验证回收率，又大幅降低住院成本与脱组率！",
+        "subtextZh": "先连续住院收集，再评估间歇门诊收集是否可行。未采集的时段只能估算。",
         "validConcernZh": "确保受试者在居家采样期严格遵守排泄物完整收集与冷链回传 SOP。",
         "blindSpotZh": "FDA 2024 终稿建议尽量满足尿粪累计回收 >90% 且连续两个采集日每天 <1%。长半衰期可论证替代采样，但须区分实测与插值。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Regulatory Affairs",
-        "quoteEn": "FDA's 2024 Mass Balance Guidance explicitly states that low recovery (<90%) requires documented root-cause investigation and scientific justification, and emphasizes timely MIST coverage for any metabolite >=10% of total drug-related exposure. If we close all three gaps in one lean integrated study before NDA submission, we completely avoid a Refusal-to-File or Clinical Pharmacology PMR.",
+        "quoteEn": "Please investigate low recovery and characterize metabolites exceeding 10% of total drug-related plasma exposure. How will we distinguish the excreta collection target from the assessment of M7 exposure?",
         "subtextZh": "回收率 74.2% 且 M7 占血浆总放射性的 14%，需分别核查未回收部分和循环代谢物身份，补充采集计划不能替代结构鉴定。",
         "validConcernZh": "确保同步满足 FDA 2024 物质平衡终稿指南、FDA 2020 MIST 与 FDA 2022 生物利用度指南三套标准。",
         "blindSpotZh": "需在 Pre-NDA 书面复函中获得 FDA 对「AMS 微示踪 + 间歇门诊收集」设计的预先背书。"
@@ -120,12 +120,12 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：先深挖原留样补全血浆代谢物鉴定与 M7 毒理覆盖，同步开展双期集成 AMS 微示踪研究（期 1 同步口服+IV 微示踪测绝对 F/CL；期 2 延长至 35 天间歇门诊采样达成 ≥90% 回收）",
+        "label": "方案 B：复核留样和 M7 动物暴露，评估两期研究。首期以口服治疗量配合静脉微示踪估计 F 和 CL，另一期延长排泄物收集并比较实测与插值结果。",
         "summaryZh": "先复核历史样本、M7 的结构与动物暴露，再评估口服治疗剂量配合静脉放射性微示踪测定绝对 F 与系统清除率的可行性。核查制剂和非临床支持及非线性影响。另一周期延长口服放射性标记后的排泄物收集，分别报告实测与插值回收。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "整合研究有助于回答绝对生物利用度与回收不足两个问题。静脉微量给药仍需论证给药途径、药学和安全支持，不保证免做其他研究。",
-        "scientificCritiqueZh": "同步口服治疗量 + IV 微示踪 AMS 彻底根除了传统两周期跨期绝对 BA 的非线性清除/时间变异偏倚；间歇门诊收集 + AMS 完美攻克 148 h 超长半衰期放射性尾部定量难题，将辐射剂量压低百倍。",
-        "crossFunctionalImpactZh": "仅需 ~4 个月、预算可控即在原定 NDA 窗口前全盘拆弹，为 CMC（无需开发商业级难溶 IV 制剂）、ClinOps（无需 35 天连续住院）与法规团队实现三赢。"
+        "scientificCritiqueZh": "同步示踪可减少周期间变异。若清除随时间或浓度变化，静脉输入与口服吸收的时序仍可能影响 AUC 比。AMS 可提高检测灵敏度，不能补回未采集的排泄物。",
+        "crossFunctionalImpactZh": "实施前须评估放射剂量、样本处理、给药回收和伦理可行性，并预设回收不足时的处理。"
       },
       {
         "id": "OPT_C",
@@ -149,10 +149,10 @@
   },
   "act3Quantitative": {
     "simulatorType": "fih_safety_margin_mist",
-    "simulatorTitleZh": "长半衰期循环代谢物 M7（14% TRA）FDA MIST 覆盖度与安全边际核查引擎",
+    "simulatorTitleZh": "循环代谢物 M7 的暴露占比与动物覆盖筛查",
     "simulatorPreset": {
-      "labelZh": "ONC-114 [14C]-AME 检出长半衰期代谢物 M7（占总放射性 14%，动物覆盖仅 0.25×）",
-      "targetHintZh": "核验 M7 占总药物相关暴露 14%（>10% MIST 红线）且动物毒理覆盖仅 0.25×（<0.50×）时的红灯告警与补足覆盖阈值。",
+      "labelZh": "ONC-114 · M7 占比 14% 与假设动物覆盖 0.25 倍",
+      "targetHintZh": "面板仅在占比 ≥10% 且动物覆盖 <0.5 倍时提示复核。预设 0.25 倍与后续犬数据 0.72 倍分开。未触发课堂提示仍需核查代谢物来源、活性和毒理证据。",
       "params": {
         "herg": 35,
         "cmax": 1.6,
@@ -267,7 +267,7 @@
         "title": "长半衰期放射性截断收集亏损率计算与总回收率对账模型",
         "latex": "R_{\\text{cum}}(T) = R_{\\infty} \\cdot \\left(1 - \\sum_{i} w_i e^{-k_i T}\\right), \\qquad \\Delta R_{\\text{daily}}(T) = R_{\\text{cum}}(T) - R_{\\text{cum}}(T-1) < 1\\% \\text{ for 2 consecutive days}",
         "variablesZh": [
-          "R_{\\text{cum}}(T)：截至第 T 天的累计尿+粪总放射性回收率（FDA 2024 终稿目标 ≥90%）",
+          "R_{\\text{cum}}(T)：截至第 T 天的累计尿+粪总放射性回收率（FDA 2024 终稿理想目标 >90%）",
           "w_i, k_i：母药快排相（t1/2 = 28 h）与长半衰期代谢物慢排相（t1/2 = 148 h）各自的权重与消除速率常数",
           "\\Delta R_{\\text{daily}}(T) < 1\\%：理想情况下连续两个采集日各低于 1%，并核查尿粪累计回收超过 90%。这是收集目标，不能直接用作出院标准。"
         ],
@@ -302,7 +302,7 @@
         "deliverable": "Complete NDA Module 2.7.2 ADME/BA Summary & USPI Section 12.3 Final Text"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 2024 年终稿分别讨论尿粪回收、连续采集日的排泄量、排泄物鉴定及循环代谢物。长半衰期可考虑其他采集安排，需评估未采集区间及一级消除假设对估计的影响。不能把插值或外推部分计为实测。",
+    "fdaNegotiationDynamicsZh": "FDA 2024 年终稿分别讨论尿粪回收、连续采集日的排泄量、排泄物鉴定及循环代谢物。长半衰期可考虑其他采集安排，需评估未采集区间及一级消除假设对估计的影响。不能把插值或外推部分计为实测。 M7 的单次占比提示需要进一步表征。应复核稳态占比、是否为人特有或人体暴露显著高于所有毒理种属，以及是否已有至少一个相关种属充分覆盖。",
     "relatedPrecedentIds": [
       "P32-DEUCRAVACITINIB-SOTYKTU",
       "P53-FIALURIDINE-SPECIES-TOX"
@@ -325,8 +325,8 @@
       {
         "group": "Clinical Operations",
         "objectiveZh": "打消 ClinOps 对「35 天超长住院招募难、费用炸」的焦虑，落地间歇门诊采样模式",
-        "whatToSayEn": "Per FDA's 2024 Mass Balance Final Guidance, we do NOT need 35 consecutive days of Phase 1 confinement. Because AMS lets us dose just ~1 uCi (ultra-low radiation, zero special home disposal hazard), volunteers only stay in-house Days 1–10 and return 48-hour outpatient kits on Days 14, 21, 28, and 35 to cleanly cross the 90% recovery threshold.",
-        "whyItWorksZh": "微示踪 ~1 µCi 几乎接近自然环境本底辐射，无需高放射性病房隔离或居家辐射废物管制，大大简化伦理审批与受试者依从性！",
+        "whatToSayEn": "We propose continuous collection on days 1–10 and four additional 48-hour windows through day 35. Report measured recovery separately from the model-based estimate and check collection completeness, radiation safety and local waste requirements.",
+        "whyItWorksZh": "AMS 可降低所需示踪活度。实际受照剂量取决于体内分布和滞留，居家收集与废物处置仍须按当地要求评估。",
         "pitfallToAvoidZh": "务必在居家采样包中配备精准电子秤与详细尿粪全量收集核对表，防止漏收单次排便导致回收率跳水。"
       },
       {
@@ -340,8 +340,8 @@
     "workplaceTemplate": {
       "title": "FDA Pre-NDA Response — ONC-114 Mass Balance Low-Recovery Root Cause & Integrated IV Microtracer AMS Plan",
       "templateType": "FDA Information Request Response & Protocol Synopsis",
-      "contentEn": "RESPONSE TO FDA PRE-NDA CLINICAL PHARMACOLOGY COMMENTS — ONC-114\n\n1. Low-Recovery Root-Cause Analysis (74.2%): Comprehensive audit ruled out 14CO2 exhalation (core aryl [14C] label stable) and extraction loss. Early truncation may have contributed to the 25.8% deficit despite a 148-hour plasma TRA half-life and 2.4% residual daily excretion.\n2. Metabolite Identification & MIST Resolution: Archived sample re-profiling increased plasma TRA identification from 68% to 88%; LC-MS/MS with an authentic standard supported M7 identification (14% TRA). Assess pharmacological activity independently and justify the relevance of the dog-to-human exposure ratio of 0.72.\n3. Integrated 2-Period AMS Microtracer Remediation Study (N=6, population subject to safety review): Period 1 administers 120 mg unlabeled oral ONC-114 followed by a 50 ug (~1 uCi) IV [14C]-ONC-114 microtracer at Tmax to determine absolute bioavailability (F), true CL, and Vss via LC+AMS. Period 2 conducts an extended oral [14C] microtracer mass balance (10-day confinement + intermittent 48-h outpatient collections through Day 35) targeting >=90% total recovery and <1% daily excretion over two consecutive days per FDA's 2024 Final Guidance.",
-      "usageNotesZh": "直接作为 Pre-NDA 审评意见回复及快速补充研究方案核心摘要，覆盖物质平衡、MIST 与绝对生物利用度三大模块。"
+      "contentEn": "RESPONSE TO FDA PRE-NDA CLINICAL PHARMACOLOGY COMMENTS — ONC-114\n\n1. Low-Recovery Root-Cause Analysis (74.2%): Comprehensive audit ruled out 14CO2 exhalation (core aryl [14C] label stable) and extraction loss. Early truncation may have contributed to the 25.8% deficit despite a 148-hour plasma TRA half-life and 2.4% residual daily excretion.\n2. Metabolite Identification & MIST Resolution: Archived sample re-profiling increased plasma TRA identification from 68% to 88%; LC-MS/MS with an authentic standard supported M7 identification (14% TRA). Assess pharmacological activity independently and justify the relevance of the dog-to-human exposure ratio of 0.72.\n3. Integrated 2-Period AMS Microtracer Remediation Study (N=6, population subject to safety review): Period 1 administers 120 mg unlabeled oral ONC-114 followed by a 50 ug (~1 uCi) IV [14C]-ONC-114 microtracer at Tmax to determine absolute bioavailability (F), true CL, and Vss via LC+AMS. Period 2 conducts an extended oral [14C] microtracer mass balance (10-day confinement + intermittent 48-h outpatient collections through Day 35) reporting observed and interpolated recovery separately and targeting >90% total recovery and <1% daily excretion over two consecutive days per FDA's 2024 Final Guidance.",
+      "usageNotesZh": "模板中复检后血浆鉴定达到 88% 及犬覆盖 0.72 倍均为假设的后续结果。只有取得相应数据后才可使用这些陈述。"
     }
   },
   "programDossier": {
@@ -544,14 +544,14 @@
         "pillar": "PBPK",
         "decisionQuestionZh": "利用同步 IV 微示踪测得的真实 CL、Vss、F 与完整 [14C]-AME 代谢谱拆出准确 fm 与 fe 后，强效 CYP3A4/UGT 抑制剂与中重度肝损下的暴露预测如何更新？",
         "clinicalBurdenReducedZh": "以黄金标准人体 ADME 参数锚定 PBPK，直接支撑中弱效 DDI 临床豁免与肝损标签定量论证",
-        "dataInputsAndAssumptionsZh": "核心模型工具：Full ADME-Calibrated PBPK（整合绝对 F=46%、Fh=0.59、Fa·Fg=0.78、全血 Rb 与精确 fm/fe 拆分）；关键输出：各代谢途径 DDI 预测比值与肝损游离暴露倍增。",
+        "dataInputsAndAssumptionsZh": "主线用 F≈0.46、血浆 CL≈8.06 L/h、肾清除占比 18%、血液与血浆浓度比 0.90 及肝血流 90 L/h，估计 Fh≈0.918、Fa·Fg≈0.501。另设 Fh=0.59 的敏感性情景。",
         "ichM15CredibilityRiskZh": "高监管影响，所有输入均来自直接人体实测而非体外猜测，ICH M15 置信度跃升至最高层级。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
       {
         "pillar": "PopPK",
-        "decisionQuestionZh": "在 10 天住院 + 第 14/21/28/35 天间歇门诊采样的 [14C]-AME 研究中，如何用双指数/房室模型精确内插非采样日排泄量以验证累计总回收 ≥90%？",
-        "clinicalBurdenReducedZh": "免除 35 天全封闭住院，同时在统计学上严格把控间歇采样积分误差 <2%",
+        "decisionQuestionZh": "如何估算未采样日的排泄量，并评估漏收、插值方法和终末相假设带来的误差？",
+        "clinicalBurdenReducedZh": "权衡连续住院负担和间歇采样的不确定性。分别报告实测和插值后的回收率。",
         "dataInputsAndAssumptionsZh": "核心模型工具：Nonlinear Mixed-Effects Excretion Rate Interpolation Model；关键输出：单日排泄速率连续曲线、实测+内插累计总回收率及其 95% 置信区间。",
         "ichM15CredibilityRiskZh": "中等监管影响，需以第 1–10 天连续全收数据及 4 个门诊 48 h 实测窗口进行严格交叉验证。",
         "provenanceTag": "TEACHING_ADAPTATION"
@@ -594,7 +594,7 @@
     "studyDesignBlueprint": {
       "studyTitle": "ONC-114-CP-109: Integrated 2-Period Simultaneous Oral/IV [14C] Microtracer Absolute BA & Extended Outpatient AMS Mass Balance Study",
       "provenanceTag": "TEACHING_ADAPTATION",
-      "objectiveZh": "在一项超低辐射（~1 µCi/期）精简研究中，同步锁定难溶性 ONC-114 的绝对生物利用度 F、真实系统 CL/Vss，并通过 35 天间歇门诊 AMS 采样实现 ≥90% 累计总放射性回收率与 ≥80% 代谢物鉴定覆盖。",
+      "objectiveZh": "评价静脉微示踪测定绝对 F 和系统 CL 的可行性。另一期延长排泄物收集，核查累计回收和排泄物鉴定比例，区分直接测量与模型插值。",
       "designSummaryZh": "单中心、开放标签、2 期固定顺序研究（N = 6 健康男性）。Period 1：口服 120 mg 未标记商业片，于 Tmax（2.0 h）静注 50 µg（1 µCi）[14C]-ONC-114 微示踪液（15 min 滴注，测定淋洗管路残留扣减真实净剂量），精采血浆 0–168 h；清洗 21 天后进入 Period 2：口服 120 mg 含 1 µCi [14C]-ONC-114 溶液，住院全收尿粪 10 天 + 第 14、21、28、35 天各 48 h 居家尿粪全收集。",
       "cohortsAndSampleSizeZh": "N = 6 例健康成人男性受试者（符合 FDA 2024 物质平衡终稿指南至少 6 例可评估受试者标准，预算备选 2 例以防脱落）。",
       "pkSamplingAndBioanalysisZh": "未标记母药与 M7 采用 ICH M10 验证 LC-MS/MS 定量；静脉微示踪 [14C]-母药与延长尾部尿粪/血浆/全血总放射性采用液相分馏 + 加速器质谱（LC+AMS）定量（灵敏度达 fg/mL 级）；同步完成代谢物结构鉴定（≥85% TRA）。",

@@ -140,7 +140,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "doptimal_fim_design",
-    "simulatorTitleZh": "D-Optimal 3×3 Fisher 信息矩阵（FIM / PopED）稀疏采血精度优化器",
+    "simulatorTitleZh": "三种固定采血方案的局部信息与 RSE",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 多一个点，哪些参数获益？",
@@ -234,7 +234,7 @@
           "σ²_k = (CV · C(t_k))² + σ²_add：第 k 个采样点的测定残差方差",
           "Cov(θ̂) ≥ FIM⁻¹：Cramér-Rao 下界给出各参数最优可达到的理论最小方差与 RSE%"
         ],
-        "interpretationZh": "每个时间点只对灵敏度梯度最大的参数贡献信息：0.5h 锚定 Ka、峰区锚定 V、24h 尾相锚定 CL；三者正交才能让 det(FIM) 最大化、避免矩阵病态求逆爆炸！"
+        "interpretationZh": "单个时间点的梯度通常包含多个参数的灵敏度，外积同时贡献对角与交叉项。独立残差、局部固定方差近似下，互补的梯度有助于提高精度，不要求各时点严格正交。"
       },
       {
         "title": "D-效率（D-Efficiency）对比基准密集方案",
@@ -249,14 +249,14 @@
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "PopED 风格 1-室口服 PK D-Optimal 稀疏采血时间点优化与 RSE 预测（R）",
-        "purposeZh": "工业界儿科与 Phase 2/3 方案锁版前标准 PopED 评估脚本，直接对比 Naive 窗口与 D-Optimal 4 点交错窗口的参数 RSE% 与 D-效率。",
-        "code": "# Analytical 3x3 Fisher Information Matrix (FIM) evaluator (PopED/PFIM core logic)\nconc_1cmt <- function(t, cl, v, ka, dose = 100) {\n  ke <- cl / v\n  (dose * ka / (v * (ka - ke))) * (exp(-ke * t) - exp(-ka * t))\n}\n\neval_fim <- function(times, n_subj = 24, cl = 5, v = 50, ka = 1.0, cv = 0.18) {\n  fim <- matrix(0, 3, 3)\n  eps <- 1e-4\n  for (t in times) {\n    c0  <- max(conc_1cmt(t, cl, v, ka), 1e-4)\n    var_k <- (cv * c0)^2 + 0.002^2\n    d_cl <- (conc_1cmt(t, cl*(1+eps), v, ka) - conc_1cmt(t, cl*(1-eps), v, ka)) / (2*cl*eps)\n    d_v  <- (conc_1cmt(t, cl, v*(1+eps), ka) - conc_1cmt(t, cl, v*(1-eps), ka)) / (2*v*eps)\n    d_ka <- (conc_1cmt(t, cl, v, ka*(1+eps)) - conc_1cmt(t, cl, v, ka*(1-eps))) / (2*ka*eps)\n    J <- c(d_cl, d_v, d_ka)\n    fim <- fim + (n_subj / var_k) * tcrossprod(J)\n  }\n  cov_mat <- solve(fim)\n  rse <- sqrt(diag(cov_mat)) / c(cl, v, ka) * 100\n  list(det = det(fim), rse_pct = round(setNames(rse, c('CL', 'V', 'Ka')), 1))\n}\n\nnaive <- eval_fim(c(2, 4, 6))\ndopt  <- eval_fim(c(0.5, 2.5, 8, 24))\ndense <- eval_fim(c(0.25, 0.5, 1, 2, 3, 4, 6, 8, 12, 24))\nprint(rbind(Naive_3pt = naive$rse_pct, DOpt_4pt = dopt$rse_pct, Dense_10pt = dense$rse_pct))\ncat(sprintf('D-Efficiency (DOpt 4-pt vs Dense 10-pt): %.1f%%\\n', (dopt$det / dense$det)^(1/3) * 100))"
+        "title": "一室口服模型的局部信息矩阵与三种固定采血方案",
+        "purposeZh": "固定三个时间表，用中心差分计算局部灵敏度，按名义残差方差加权。没有调用 PopED 或搜索最优设计，也未纳入个体间变异及采样偏差。",
+        "code": "# Local weighted 3x3 information matrix with finite differences\nconc_1cmt <- function(t, cl, v, ka, dose = 100) {\n  ke <- cl / v\n  gap <- abs(ka - ke)\n  transfer <- if (gap == 0) t else -expm1(-gap * t) / gap\n  dose * ka / v * exp(-min(ke, ka) * t) * transfer\n}\n\neval_fim <- function(times, n_subj = 24, cl = 5, v = 50, ka = 1.0, cv = 0.18) {\n  fim <- matrix(0, 3, 3)\n  eps <- 1e-4\n  for (t in times) {\n    c0  <- max(conc_1cmt(t, cl, v, ka), 1e-4)\n    var_k <- (cv * c0)^2 + 0.002^2\n    d_cl <- (conc_1cmt(t, cl*(1+eps), v, ka) - conc_1cmt(t, cl*(1-eps), v, ka)) / (2*cl*eps)\n    d_v  <- (conc_1cmt(t, cl, v*(1+eps), ka) - conc_1cmt(t, cl, v*(1-eps), ka)) / (2*v*eps)\n    d_ka <- (conc_1cmt(t, cl, v, ka*(1+eps)) - conc_1cmt(t, cl, v, ka*(1-eps))) / (2*ka*eps)\n    J <- c(d_cl, d_v, d_ka)\n    fim <- fim + (n_subj / var_k) * tcrossprod(J)\n  }\n  if (rcond(fim) < 1e-12) stop(\"Insufficient local information for this parameterization\")\n  cov_mat <- solve(fim)\n  rse <- sqrt(diag(cov_mat)) / c(cl, v, ka) * 100\n  list(det = det(fim), rse_pct = round(setNames(rse, c('CL', 'V', 'Ka')), 1))\n}\n\nnaive <- eval_fim(c(2, 4, 6))\ndopt  <- eval_fim(c(0.5, 2.5, 8, 24))\ndense <- eval_fim(c(0.25, 0.5, 1, 2, 3, 4, 6, 8, 12, 24))\nprint(rbind(Naive_3pt = naive$rse_pct, DOpt_4pt = dopt$rse_pct, Dense_10pt = dense$rse_pct))\ncat(sprintf('D-Efficiency (DOpt 4-pt vs Dense 10-pt): %.1f%%\\n', (dopt$det / dense$det)^(1/3) * 100))"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "PED-210 儿科 4 点 D-Optimal FIM 采血对比 Naive 3 点（Ka 不可辨识）",
-      "targetHintZh": "切换 NAIVE_SPARSE_3PT 与 D_OPTIMAL_4PT，对比 Ka RSE% 从 >45% 骤降至 <15%。",
+      "labelZh": "固定采血方案的局部信息与参数精度",
+      "targetHintZh": "比较固定三点和四点方案。N=24、CV=18% 时 Ka RSE 从 41.2% 降至 6.9%。未搜索所有可能的时点。",
       "params": {
         "designPreset": "NAIVE_SPARSE_3PT",
         "nSubj": 24,

@@ -257,7 +257,7 @@
           "D_{50,\\text{abs}}：达到最大吸收暴露一半时的剂量（mg），反映胃肠道溶解度/渗透性饱和阈值",
           "\\text{AUC}_{\\max}：受溶解度限制的系统暴露渐近上限（µg·h/mL）"
         ],
-        "interpretationZh": "当 D >> D50,abs 时，增加剂量几乎不再转化为更高的血浆暴露，多余药量滞留于胃肠道诱发腹泻与高片剂负担。"
+        "interpretationZh": "剂量远大于吸收半饱和剂量时，继续增加剂量带来的 AUC 增量变小。该方程未测量胃肠道局部浓度，不能单凭暴露平台判断腹泻机制。"
       },
       {
         "title": "暴露-疗效（Hill Emax）与双源毒性逻辑回归 + 临床效用指数",
@@ -280,7 +280,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ORX-812 (Sotorasib 类) 吸收饱和与 Optimus 效用",
-      "targetHintZh": "对比 960 mg（8 片/日）与 240/480 mg 在 D50,abs=140 mg 饱和曲线下的 AUC 与净临床效用。",
+      "targetHintZh": "在假设的效用权重下比较 240、480 和 960 mg。网格最优值可能不符合片规，模型毒性概率也不同于队列观察比例。",
       "params": {
         "selectedDose_mg": 960,
         "d50Abs_mg": 140,

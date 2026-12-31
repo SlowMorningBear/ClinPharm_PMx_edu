@@ -41,7 +41,7 @@
     "subject": "RED ALERT — FIH MAD Day 14 Metabolite Scouting Found 18% Human Metabolite M4 (Active!) With <25% Animal Tox Coverage",
     "timestamp": "Thu 4:20 PM EST • FIH MAD Readout Review",
     "urgencyTag": "FDA MIST Coverage Crisis",
-    "bodyEn": "Team,\n\nThank goodness Clinical Pharmacology insisted on running early metabolite scouting on Day 14 steady-state Hamilton-pooled plasma from our FIH MAD 150 mg QD cohort! Here is the bad news:\n\n1. A previously minor N-oxide/hydroxylated metabolite M4 (formed specifically by human CYP2C9/FMO3) accounts for ~18% of TOTAL drug-related material AUC at steady state (and ~26% relative to parent IMX-760!). Worse yet, our in vitro kinase assay just confirmed M4 is pharmacologically ACTIVE (IC50 = 12 nM, 60% as potent as parent, and unbound fu_M4 is 2.5x higher than parent!).\n2. Retrospective semi-quantitative profiling of Day 28 GLP tox plasma showed M4 exposure at rat NOAEL is only 18% of human steady-state AUC, and in cynomolgus monkey NOAEL is only 22% of human steady-state AUC (both far below the 50% FDA MIST coverage threshold!).\n3. Commercial & Clinical Dev want to ignore M4 for now, launch our 300-patient Phase 2b immediately, and 'deal with MIST only after human [14C]-ADME before Phase 3'. Meanwhile, Tox says we must halt ALL clinical dosing immediately until we run a 6-month direct M4 dosing tox study in two species.\n\nWe need Clinical Pharmacology to chart the exact FDA 2020 MIST regulatory path before tomorrow's Executive Committee!",
+    "bodyEn": "Team,\n\nThank goodness Clinical Pharmacology insisted on running early metabolite scouting on Day 14 steady-state Hamilton-pooled plasma from our FIH MAD 150 mg QD cohort! Here is the bad news:\n\n1. A previously minor N-oxide/hydroxylated metabolite M4 (formation in humans attributed to CYP2C9/FMO3) accounts for ~18% of TOTAL drug-related material AUC at steady state (and ~26% relative to parent IMX-760!). Worse yet, our in vitro kinase assay just confirmed M4 is pharmacologically ACTIVE (IC50 = 12 nM, 60% as potent as parent, and unbound fu_M4 is 2.5x higher than parent!).\n2. Retrospective semi-quantitative profiling of Day 28 GLP tox plasma showed M4 exposure at rat NOAEL is only 18% of human steady-state AUC, and in cynomolgus monkey NOAEL is only 22% of human steady-state AUC (both below the 50% classroom reference).\n3. Commercial & Clinical Dev want to ignore M4 for now, launch our 300-patient Phase 2b immediately, and 'deal with MIST only after human [14C]-ADME before Phase 3'. Meanwhile, Tox says we must halt ALL clinical dosing immediately until we run a 6-month direct M4 dosing tox study in two species.\n\nWe need Clinical Pharmacology to chart the exact FDA 2020 MIST regulatory path before tomorrow's Executive Committee!",
     "walkthroughZh": "读信时先核对以下问题。核查稳态采样窗及 M4 在全部相关物质中的占比，注明早期估值和正式定量的区别。对比实测动物覆盖、毒理终点和有效时长，按活性与潜在危害决定补充资料的优先顺序。",
     "assetProfile": [
       {
@@ -58,7 +58,7 @@
       },
       {
         "label": "GLP Tox Species Coverage",
-        "value": "Rat NOAEL = 0.18× Human AUC_ss; Cyno NOAEL = 0.22× Human AUC_ss (Both <0.50× MIST Threshold)"
+        "value": "Rat and monkey M4 AUC at the parent NOAEL are 0.18 and 0.22 times human M4 steady-state AUC, respectively."
       },
       {
         "label": "Regulatory Benchmark",
@@ -71,7 +71,7 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "在 IMX-760 执委会紧急决策会上，面对 FIH MAD 检出 18% 人独有活性代谢物 M4 且鼠/猴毒理覆盖仅 18%–22% 的危局，临床药理总监应主导推动哪一项综合策略？",
+    "promptZh": "M4 约占人体稳态总药物相关暴露的 18%。在母药 NOAEL 下，大鼠与猴的 M4 暴露分别为人体的 18% 与 22%。如何评估覆盖和后续研究？",
     "stakeholders": [
       {
         "group": "Clinical Development (MD)",
@@ -112,8 +112,8 @@
         "label": "方案 A：仅凭现有半定量 HRMS 估算的 18% 结果立即无限期冻结全部人体临床开发并叫停 Phase 2 筹备，先花费 14 个月完成 M4 合成及双种属 6 个月慢性直接给药 GLP 毒理后再重启后续人体研究",
         "summaryZh": "在尚未用标准品确证真实暴露占比前就过度反应，一刀切停摆整个临床开发路径。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "超出 FDA 2020 MIST 与 ICH M3(R2) 的实际时间要求（明确要求在大型 Phase 3 启动前完成非临床覆盖验证，而非凭半定量筛查即全面冻结短期 Phase 2a）。",
-        "scientificCritiqueZh": "质谱离子化效率差异极易令未标定峰面积偏差 2–4 倍（真实占比可能 <10% 或高达 30%），且跳过高剂量毒理复核与第三种属（如犬/小鼠）筛选直接做双种属直接给药毒理是巨大资源浪费。",
+        "regulatoryRiskZh": "应先评估已有安全信息能否支持拟议的受试人群、剂量和持续时间。不能仅按试验分期决定一律停药或继续。",
+        "scientificCritiqueZh": "未经校准的质谱响应可能有偏。应先用标准品复核暴露，再检查相关毒理研究中的覆盖。",
         "crossFunctionalImpactZh": "白白拖慢项目竞争窗口超 1 年，引发临床、投资方与合作方对 DMPK 团队过度保守的强烈不满。"
       },
       {
@@ -121,9 +121,9 @@
         "label": "方案 B：暂不合成 M4 对照品也不开发验证生物分析方法，直接以母药 IMX-760 单一浓度启动 300 例 Phase 2b 剂量探索，待 Phase 2b 读出阳性后再补做人体 [14C]-hADME 决定是否需要补毒理",
         "summaryZh": "无视 18% 高游离活性代谢物信号，带着巨大毒理与 E-R 盲区直接冲入大型 Phase 2b。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "若 Phase 2b 后 [14C]-hADME 坐实 M4 为 18% 未覆盖人体特有代谢物，启动 Phase 3 前将被迫紧急补做独立毒理，延误上市 12–18 个月；且若 M4 具遗传毒性则存在严重受试者伦理风险。",
-        "scientificCritiqueZh": "M4 具备 60% 母药效价且游离分数高出 2.5 倍，按游离活性当量核算竟贡献了约 30%–40% 的临床药效！不测 M4 将令 Phase 2b 暴露-效应分析彻底失真，尤其在 CYP2C9 慢代谢亚群中错判剂量。",
-        "crossFunctionalImpactZh": "把本可在 Phase 1 低成本拆弹的 MIST 危机硬生生拖成了 Phase 3 前的致命延迟炸弹。"
+        "regulatoryRiskZh": "鼠和猴均检出 M4，需核实其暴露是否足以支持拟议的人体试验。忽略活性或潜在危害可能低估风险。",
+        "scientificCritiqueZh": "按脚本的摩尔 AUC、游离分数和相对效价计算，M4 占游离活性当量的 65.4/(168+65.4)≈28.0%。这是假设效应可加的暴露指标，不能当作临床药效占比。",
+        "crossFunctionalImpactZh": "应同步评估母药和 M4，避免遗漏影响暴露的个体因素。"
       },
       {
         "id": "OPT_C",
@@ -139,7 +139,7 @@
         "label": "方案 D：先确认 M4 的稳态总药物相关暴露占比和跨种属覆盖，再按活性、毒性和开发阶段决定是否补充非临床研究",
         "summaryZh": "动物暴露为人体的 0.2 倍说明已有动物信号，宜称覆盖不足。还需核实毒理剂量、暴露时长、代谢物活性和已有安全资料。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "FDA 2020 指南讨论稳态总药物相关暴露超过 10% 的代谢物及其种属差异。0.5 倍不构成通用安全分界，是否单独试验须结合风险证据。",
+        "regulatoryRiskZh": "超过 10% 的稳态占比提示需核查种属差异。关注人特有或人体暴露明显高于所有相关毒理种属的代谢物。若至少一个相关种属已有充分覆盖，应先评价该证据。面板的 0.5 倍不构成通用安全分界。",
         "scientificCritiqueZh": "18% 的分母应包含所有药物相关物质，并统一为摩尔或放射性当量。相对母药的 26% 不能直接和 10% 的参考值比较。",
         "crossFunctionalImpactZh": "估计游离活性当量时统一为摩尔量，并检验两个分析物效价比和可加性假设。"
       }
@@ -290,7 +290,7 @@
         "deliverable": "Integrated Active-Moiety PopPK/PD & CYP2C9 PGx Dose Justification Report"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 2020 指南讨论稳态总药物相关暴露超过 10% 的代谢物及其种属差异。0.5 倍不构成通用安全分界，是否单独试验须结合风险证据。",
+    "fdaNegotiationDynamicsZh": "超过 10% 的稳态占比提示需核查种属差异。关注人特有或人体暴露明显高于所有相关毒理种属的代谢物。若至少一个相关种属已有充分覆盖，应先评价该证据。面板的 0.5 倍不构成通用安全分界。",
     "relatedPrecedentIds": [
       "P32-DEUCRAVACITINIB-SOTYKTU",
       "P53-FIALURIDINE-SPECIES-TOX"
@@ -584,7 +584,7 @@
       "designSummaryZh": "三轨并行：① 6 例健康男性单次口服 [14C]-IMX-760 质量平衡（采样延至 240h 覆盖长半衰期 M4）；② 体外 M4 Ames/微核/hERG/ICH M12 DDI 筛查 + 14 天比格犬 M4 覆盖探针；③ Phase 2a/2b 全员双分析物定量 + CYP2C9 基因分型。",
       "cohortsAndSampleSizeZh": "[14C]-hADME N = 6 例健康受试者（辐射剂量 <100 µCi，必要时联用 AMS）；Phase 2a PoC N = 90 例（3 臂），100% 采集稳态母药+M4 稀采 PK 与 CYP2C9 基因型。",
       "pkSamplingAndBioanalysisZh": "全血冰浴 ≤30 min 离心、-80°C 冻存；ICH M10 验证母药+M4 色谱基线分离（Rs ≥2.0）同步 LC-MS/MS 定量；稳态 Day 14/Week 8 评估母药与 M4 游离分数。",
-      "goNoGoCriteriaZh": "Go：M4 体外基因毒与 hERG 阴性、比格犬（或单种属直接给药）实现 ≥50%–100% 人稳态 M4 覆盖且无新靶器官毒性、母药+M4 总游离活性当量 E-R 清晰；No-Go：M4 呈阳性遗传毒性或不可逆人独有靶器官毒性。",
+      "goNoGoCriteriaZh": "核查 M4 的遗传毒性、心脏安全性和相关毒理研究中至少一个种属的暴露及持续时间。若覆盖不足、存在未解释的毒性信号或人体暴露不确定，重新评估后续试验。犬探索性数据不足以单独完成评价。",
       "timelineAndCostImpactZh": "6 周完成标准品确证与基因毒初筛（~$25 万），与 Phase 2a 同步并行完成 [14C]-hADME 与比格犬/单种属 MIST 毒理（~$180 万），彻底规避 Phase 3 前延误 12–18 个月的致命停摆。"
     }
   },

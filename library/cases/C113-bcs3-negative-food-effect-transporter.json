@@ -152,7 +152,7 @@
     "simulatorTitleZh": "BCS III 负向食物/果汁效应暴露偏移与安全/疗效甜点窗仿真器",
     "simulatorPreset": {
       "labelZh": "IMM-113 BCS III 高脂餐 0.48× 低于下限，低脂餐 0.72× 接近下限",
-      "targetHintZh": "观察高脂餐（0.48×）如何把暴露直接打穿 0.70× 疗效下限，而空腹清水服药（1.0×）稳居 0.70×–1.80× 甜点窗内。",
+      "targetHintZh": "比较空腹、低脂和高脂三个点估计与 0.70–1.80 课堂区间。另用 0.80–1.25 检查残余餐食效应，说明两种比较的目的。",
       "params": {
         "tabletFrelVsFfp": 1.0,
         "lowFatFoodFactor": 0.72,
@@ -256,29 +256,29 @@
         "title": "小肠 OATP2B1 摄取转运体竞争抑制与负向食物/果汁生物利用度模型",
         "latex": "F_{\\text{oral}} = F_a \\cdot F_g \\cdot F_h, \\qquad F_a = 1 - \\exp\\!\\left(-2 \\cdot P_{\\text{eff,total}} \\cdot \\frac{T_{\\text{si}}}{R_{\\text{si}}}\\right), \\qquad P_{\\text{eff,total}} = P_{\\text{passive}} + \\frac{P_{\\text{OATP2B1}}}{1 + \\sum_j \\frac{I_{\\text{gut},j}}{K_{i,j}}}",
         "variablesZh": [
-          "P_{\\text{passive}}：BCS III 药物极低的被动跨膜有效渗透系数（本案仅占总摄取的 ~25%）",
-          "P_{\\text{OATP2B1}}：肠上皮刷状缘 OATP2B1 介导的主动摄取渗透贡献（占总摄取 ~75%）",
-          "I_{\\text{gut},j} / K_{i,j}：高脂餐组分及果汁黄酮（柚皮苷、橙皮苷、根皮苷）在肠腔内的局部浓度与其对 OATP2B1 的抑制常数之比；240 mL 橙汁中 I_{\\text{gut}}/K_i 可高达 15–40，几乎彻底关闭主动摄取通道"
+          "脚本假设被动和主动渗透系数分别为 0.22 和 0.85（单位均为 10⁻⁴ cm/s）。未受抑时两者占比约为 20.6% 和 79.4%，并非实测吸收分数。",
+          "抑制项为肠腔浓度与抑制常数的比值。脚本另将有效渗透系数除以各情景的相对黏度因子。",
+          "只有肠壁逃逸、肝逃逸和系统清除不变时，同剂量 AUC 比才等于吸收分数比。"
         ],
         "interpretationZh": "本案假设主动摄取占较大比例，摄取受抑时有效渗透和吸收可能降低。BCS III 分类本身不能证明特定转运体机制，果汁与食物也可能通过其他途径改变暴露。"
       },
       {
-        "title": "胃排空滞留与餐后空腹窗口恢复动力学（2 小时恢复判据）",
+        "title": "进餐或饮用果汁后吸收恢复的两种假设",
         "latex": "F_{a,\\text{post}}(\\Delta t) = F_{a,\\text{fasted}} - \\left(F_{a,\\text{fasted}} - F_{a,\\text{fed}}\\right) \\cdot e^{-k_{\\text{clear}} \\cdot \\Delta t}, \\qquad \\text{Target: } \\frac{\\text{AUC}(\\Delta t)}{\\text{AUC}_{\\text{fasted}}} \\in [0.80,\\; 1.25]",
         "variablesZh": [
           "\\Delta t：进餐或饮用果汁结束至服药的时间间隔（小时）",
-          "k_{\\text{clear}}：胃排空清除餐食脂质/黏度及肠腔果汁黄酮冲刷的速率常数（果汁 OATP 抑制恢复半衰期通常约 1.5–2.0 小时，高脂餐胃排空半衰期约 1.2–1.8 小时）",
+          "恢复速率须说明对应哪个量。脚本的抑制比速率常数为 0.95/小时，对应半衰期约 0.73 小时。",
           "\\text{Target } [0.80, 1.25]：本案预设的残余食物效应筛查范围，须结合区间及药物特异的临床界限解释。"
         ],
-        "interpretationZh": "该指数模型描述先进餐或饮用果汁、随后服药的假设情景。餐前给药的时序不同，需单独测定。暴露恢复程度应结合实测置信区间判断。"
+        "interpretationZh": "上式让吸收分数直接恢复。脚本另让抑制比按指数下降，再经渗透模型计算吸收分数。两者通常不等价。餐前给药须另作研究，不能从点预测确定安全间隔。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
-        "title": "BCS III 肠腔 OATP2B1 抑制模拟、果汁/高脂餐暴露预测与空腹给药窗口仿真脚本",
-        "purposeZh": "基于主动摄取 OATP2B1 与被动渗透拆分模型，定量重现 IMM-113 空腹/低脂/高脂/橙汁下的生物利用度崩塌，并计算餐后与饮用果汁后的安全恢复间隔。",
-        "code": "import numpy as np\n\n# Mechanistic BCS III intestinal absorption model (OATP2B1 active influx + low passive)\nP_passive = 0.22e-4   # cm/s (low passive permeability)\nP_oatp_max = 0.85e-4  # cm/s (dominant OATP2B1 active uptake)\nTsi_s = 3.3 * 3600.0  # small intestinal transit time (s)\nRsi_cm = 1.75         # intestinal radius (cm)\n\ndef calc_fa(p_passive: float, p_active: float, i_over_ki: float, viscosity_factor: float = 1.0) -> float:\n    p_eff = (p_passive + p_active / (1.0 + i_over_ki)) / viscosity_factor\n    an = (2.0 * p_eff * Tsi_s) / Rsi_cm\n    return 1.0 - np.exp(-an)\n\nfa_fasted = calc_fa(P_passive, P_oatp_max, i_over_ki=0.0, viscosity_factor=1.0)\nscenarios = [\n    (\"Fasted (240 mL Water)\", 0.0, 1.00),\n    (\"Low-Fat Meal\", 0.65, 1.15),\n    (\"High-Fat FDA Meal\", 1.80, 1.55),\n    (\"Orange Juice (240 mL)\", 18.0, 1.05),\n    (\"1h Before Meal\", 0.08, 1.02),\n    (\"2h After Meal\", 0.22, 1.08),\n    (\"4h After Orange Juice\", 0.35, 1.00),\n]\n\nprint(f\"Reference Fasted Fa = {fa_fasted:.3f} (Efficacy Floor = 0.70x, Safety Ceiling = 1.80x)\\n\")\nfor name, inh_ratio, visc in scenarios:\n    fa = calc_fa(P_passive, P_oatp_max, inh_ratio, visc)\n    gmr = fa / fa_fasted\n    status = \"PASS (>=0.80x)\" if gmr >= 0.80 else (\"BORDERLINE\" if gmr >= 0.70 else \"FAIL (<0.70x Floor!)\")\n    print(f\"{name:24s} | Fa={fa:.3f} | GMR vs Fasted={gmr:.2f}x | {status}\")\n\n# Simulate washout recovery curve after 240 mL orange juice (k_clear = 0.95 /h)\nt_grid = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 6.0])\nprint(\"\\n--- Orange Juice OATP2B1 Washout Recovery ---\")\nfor dt in t_grid:\n    i_ki_t = 18.0 * np.exp(-0.95 * dt)\n    gmr_t = calc_fa(P_passive, P_oatp_max, i_ki_t) / fa_fasted\n    print(f\"  +{dt:.1f} h post-juice -> I_gut/Ki = {i_ki_t:5.2f} -> GMR = {gmr_t:.2f}x\")"
+        "title": "肠道摄取与果汁抑制消退的独立情景",
+        "purposeZh": "脚本中空腹吸收分数约为 0.766，区别于案情的 0.58。低脂、高脂和橙汁情景的相对暴露约为 0.76、0.48 和 0.38。另在黏度因子为 1 时模拟饮用果汁后的变化。结果不能确认转运机制或给药间隔。",
+        "code": "import numpy as np\n\n# Mechanistic BCS III intestinal absorption model (OATP2B1 active influx + low passive)\nP_passive = 0.22e-4   # cm/s (low passive permeability)\nP_oatp_max = 0.85e-4  # cm/s (dominant OATP2B1 active uptake)\nTsi_s = 3.3 * 3600.0  # small intestinal transit time (s)\nRsi_cm = 1.75         # intestinal radius (cm)\n\ndef calc_fa(p_passive: float, p_active: float, i_over_ki: float, viscosity_factor: float = 1.0) -> float:\n    p_eff = (p_passive + p_active / (1.0 + i_over_ki)) / viscosity_factor\n    an = (2.0 * p_eff * Tsi_s) / Rsi_cm\n    return 1.0 - np.exp(-an)\n\nfa_fasted = calc_fa(P_passive, P_oatp_max, i_over_ki=0.0, viscosity_factor=1.0)\nscenarios = [\n    (\"Fasted (240 mL Water)\", 0.0, 1.00),\n    (\"Low-Fat Meal\", 0.65, 1.15),\n    (\"High-Fat FDA Meal\", 1.80, 1.55),\n    (\"Orange Juice (240 mL)\", 18.0, 1.05),\n    (\"1h Before Meal\", 0.08, 1.02),\n    (\"2h After Meal\", 0.22, 1.08),\n]\n\nprint(f\"Reference Fasted Fa = {fa_fasted:.3f} (Efficacy Floor = 0.70x, Safety Ceiling = 1.80x)\\n\")\nfor name, inh_ratio, visc in scenarios:\n    fa = calc_fa(P_passive, P_oatp_max, inh_ratio, visc)\n    gmr = fa / fa_fasted\n    status = f\"Case window: {0.70 <= gmr <= 1.80} | Residual effect screen: {0.80 <= gmr <= 1.25}\"\n    print(f\"{name:24s} | Fa={fa:.3f} | GMR vs Fasted={gmr:.2f}x | {status}\")\n\n# Independent washout scenario: viscosity factor = 1, inhibitor ratio decays at 0.95 /h.\nt_grid = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 6.0])\nprint(\"\\n--- Orange Juice OATP2B1 Washout Recovery ---\")\nfor dt in t_grid:\n    i_ki_t = 18.0 * np.exp(-0.95 * dt)\n    gmr_t = calc_fa(P_passive, P_oatp_max, i_ki_t) / fa_fasted\n    print(f\"  +{dt:.1f} h post-juice -> I_gut/Ki = {i_ki_t:5.2f} -> GMR = {gmr_t:.2f}x\")"
       }
     ]
   },

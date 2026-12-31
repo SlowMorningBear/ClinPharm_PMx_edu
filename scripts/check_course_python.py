@@ -54,6 +54,16 @@ EXPECTED = {
 
 
 def counterexample(case, source):
+    if case == 'C48':
+        # Zero daily variation gives an exact finite geometric sum, including the last dose.
+        return source + """
+import math
+m, cv = simulate_steady_state(0.007, iov_cv=0)
+r = 2 ** (-24 / 155)
+expected = 14 * 0.007 * 1000 / 12 * sum(r ** j for j in range(120))
+assert math.isclose(m, expected, rel_tol=1e-10) and cv < 1e-10
+assert abs(mean_opt / expected - 1) < 0.005 and abs(cv_opt - 78 * math.sqrt((1-r)/(1+r))) < 0.5
+""", ('drop = 45%', 'drop = 92%')
     if case == 'C35':
         code = source.replace('f2 = 50.0', 'new_site = ref_med.copy()\nf2 = 50.0').replace('conv_pk(7.2)', 'conv_pk(16)')
         return code + """

@@ -226,13 +226,13 @@
           "t_{1/2,\\text{vit}} \\approx 5\\text{–}10\\text{ days}：眼内向房水/体循环外排的表观半衰期，完全主导眼底药效持续期",
           "\\text{OINDP 类比}：经口吸入剂同理受肺部溶解/沉积限速，PK 桥接必须用活性炭阻断吞咽吸收（Charcoal Block）并配套体外 APSD/SAC 群体生物等效（PBE）"
         ],
-        "interpretationZh": "无论是眼底玻璃体腔大分子还是肺部经口吸入剂，体循环浓度都只是局部滞留药库的微弱下游回声；决定成败的永远是靶器官局部有效滞留时间与体外装置精准交付特性。"
+        "interpretationZh": "在相同容积、一级消除且两组起始浓度均超过同一阈值时，四倍剂量增加两个半衰期的阈上时间。按题设 8.5 天算为 17 天，代码取速率 0.095/天，约为 14.6 天。不能据此推出临床给药间隔。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
-        "title": "玻璃体腔 → 房水 → 体循环（FcRn-null 快清除）三房室眼底 PK/PD 模型（mrgsolve）",
+        "title": "玻璃体、房水与体循环三室模型及抑制率示例",
         "purposeZh": "分别模拟单次 2.5 mg 与 10 mg 后的总浓度，按示例 IC50 算第 112 天抑制率。未单独建模游离 VEGF 或受试者异质性。",
         "code": "# Intravitreal (IVT) -> Aqueous Humor -> Systemic (FcRn-Null Fast CL) 3-CMT Ocular PK/PD Model\nlibrary(mrgsolve)\n\nocular_code <- '\n$PARAM\n  V_VIT   = 4.0    // Human vitreous humor volume (mL)\n  V_AQ    = 0.25   // Aqueous humor volume (mL)\n  V_SYS   = 3000.0 // Systemic plasma volume (mL)\n  K_VA    = 0.095  // Vitreous -> Aqueous transfer (1/day, ocular t1/2 ~7.3d)\n  K_AS    = 1.80   // Aqueous -> Systemic outflow (1/day)\n  CL_SYS  = 650.0  // Fast systemic clearance for FcRn-null construct (mL/day)\n  IC50_UG = 0.15   // Ocular VEGF suppression IC50 (ug/mL)\n\n$CMT VIT AQ SYS\n$ODE\n  dxdt_VIT = -K_VA * VIT;\n  dxdt_AQ  =  K_VA * VIT - K_AS * AQ;\n  dxdt_SYS =  K_AS * AQ - (CL_SYS / V_SYS) * SYS;\n\n$TABLE\n  double C_VIT_ugmL = VIT / V_VIT;\n  double C_SYS_ngmL = (SYS / V_SYS) * 1000.0;\n  double VEGF_INH_PCT = 100.0 * C_VIT_ugmL / (IC50_UG + C_VIT_ugmL);\n$CAPTURE C_VIT_ugmL C_SYS_ngmL VEGF_INH_PCT\n'\n\nmod <- mcode(\"ivt_ocular\", ocular_code)\n# Compare 2.5 mg (standard) vs 10 mg (4x high molar dose) Q16W (112 days) durability\nsim_25 <- mrgsim(mod, events = ev(amt = 2500, cmt = 1), end = 112, delta = 1)\nsim_10 <- mrgsim(mod, events = ev(amt = 10000, cmt = 1), end = 112, delta = 1)\ncat(\"Day 112 Vitreous VEGF Inhibition (%) -> 2.5 mg:\", round(tail(sim_25$VEGF_INH_PCT, 1), 1),\n    \"| 10 mg:\", round(tail(sim_10$VEGF_INH_PCT, 1), 1), \"\\n\")\n"
       }
@@ -327,11 +327,12 @@
     },
     {
       "id": "CIT-C36-2",
-      "title": "FDA Product-Specific Guidances & Weight-of-Evidence Framework for Orally Inhaled and Locally Acting Drug Products",
+      "title": "FDA Product-Specific Guidances for Generic Drug Development",
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
       "year": 2022,
-      "url": "https://www.fda.gov/drugs/guidances-drugs/product-specific-guidances-generic-drug-development"
+      "url": "https://www.fda.gov/drugs/guidances-drugs/product-specific-guidances-generic-drug-development",
+      "note": "产品目录。须检索具体成分、剂型和规格，并核对对应文件的修订日期及状态。目录本身不规定某一产品的试验要求。"
     },
     {
       "id": "CIT-C36-3",
