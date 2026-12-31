@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CompetencyRadarPanel } from '../web/src/components/CompetencyRadarPanel';
 import {
-  createEmptyProfile, recordMainDecision, recordMiniDecision, getWrongDecisionItems, recordCampaignRun,
+  createEmptyProfile, currentDecisions, getDecisionStats, recordMainDecision, recordMiniDecision, getWrongDecisionItems, recordCampaignRun,
   importLearningProfileJson, exportLearningProfileJson, computeCompetencyRadar, type LearningProfile,
 } from '../web/src/utils/learningProfile';
 import { persistProfile, PROFILE_KEY, profileChanges, readProfile } from '../web/src/utils/profileStore';
@@ -84,6 +84,40 @@ describe('Local profiles and imports', () => {
     expect(retry.caseDecisions.C69.main).toMatchObject({ attempts: 2, firstAttemptOptimal: false,
       attemptId: 'C69/main/2', firstAnswer: main.firstAnswer, verdict: 'OPTIMAL' });
     expect(getWrongDecisionItems(retry, CASE_SUMMARIES)).toHaveLength(0);
+  });
+
+  it('expires exactly the eight rewritten C80/C97 decisions and preserves first answers through retries', () => {
+    const original = createEmptyProfile();
+    const changed = ['C80/main', 'C80/C80-ISS-2', 'C80/C80-ISS-4',
+      'C97/main', 'C97/C97-ISS-1', 'C97/C97-ISS-2', 'C97/C97-ISS-3', 'C97/C97-ISS-4'];
+    for (const id of ['C80', 'C97', 'C109']) {
+      const lesson = CASE_SUMMARIES.find(c => c.id === id)!;
+      const response = (key: string) => ({
+        optionId: 'OPT_' + 'ABCD'[key.indexOf('O')], verdict: 'OPTIMAL' as const,
+        attempts: 1, firstAttemptOptimal: true, updatedAt: main.updatedAt,
+        questionRevision: id === 'C109' ? 2 : 1, firstQuestionRevision: id === 'C109' ? 2 : 1,
+      });
+      original.caseDecisions[id] = {
+        main: response(lesson.answerKeys[0]),
+        mini: Object.fromEntries(lesson.issueIds.map((issue, i) => [issue, response(lesson.answerKeys[i + 1])])),
+      };
+    }
+    let restored = parse({ ...original, schemaVersion: 1 })!;
+    const stats = getDecisionStats(restored);
+    expect(stats.outdated.map(q => q.caseId + '/' + q.question)).toEqual(changed);
+    expect(stats.totalAttempted).toBe(7);
+    for (const { caseId, question } of stats.outdated) {
+      const rec = restored.caseDecisions[caseId];
+      const visible = currentDecisions(caseId, rec);
+      const isMain = question === 'main';
+      expect(isMain ? visible.main : visible.mini[question]).toBeUndefined();
+      const first = (isMain ? rec.main! : rec.mini[question]).firstAnswer!;
+      restored = isMain ? recordMainDecision(restored, caseId, first.optionId, first.verdict)
+        : recordMiniDecision(restored, caseId, question, first.optionId, first.verdict);
+      const retry = restored.caseDecisions[caseId];
+      expect(isMain ? retry.main : retry.mini[question]).toMatchObject({ attempts: 2, firstAnswer: first, questionRevision: 2 });
+    }
+    expect(getDecisionStats(parse(restored)!)).toMatchObject({ totalAttempted: 15, earlierFirstAttempts: 8, outdated: [] });
   });
 
   it('keeps one recoverable backup and reports conflicts without writing stale data', () => {
