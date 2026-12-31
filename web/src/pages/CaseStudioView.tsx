@@ -60,10 +60,10 @@ const AssignmentStudio = React.lazy(() => import('@web/components/AssignmentStud
 
 const lessonSteps = (t: ReturnType<typeof useText>) => [
   { label: t('读案例', 'Read'), guide: t('先读项目来信或会议材料，找出团队必须解决的问题。', 'Read the project brief and identify the decision the team needs to make.') },
-  { label: t('做判断', 'Decide'), guide: t('先独立选择方案，锁定后再对照反馈，复盘每个议题。', 'Choose an option, submit your decision and review the feedback for each issue.') },
+  { label: t('做判断', 'Decide'), guide: t('先独立选择方案，提交后查看各议题的解析。', 'Choose an option, submit your decision and review the feedback for each issue.') },
   { label: t('跑模拟', 'Model'), guide: t('按练习步骤调整参数，再把模拟结果填回练习。', 'Adjust the parameters as instructed, then enter the results in the exercises.') },
   { label: t('查证据', 'Review'), guide: t('对照申办方与审评方的观点，核查引文和适用范围。', 'Compare the sponsor’s and reviewer’s views. Check what the sources support.') },
-  { label: t('做应用', 'Apply'), guide: t('用本案证据写出建议，再与沟通话术和工作模板对照。', 'Use the evidence to draft your recommendation, then compare it with the examples.') },
+  { label: t('做应用', 'Apply'), guide: t('根据本案证据写出建议，再与沟通示例和工作模板对照。', 'Use the evidence to draft your recommendation, then compare it with the examples.') },
 ];
 
 function focusLessonSection(id: string) {
@@ -208,7 +208,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   if (!item) {
     return (
       <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
-        {t(`正在按需加载实战案例 ${caseId} 全周期项目档案与定量引擎...`, `Loading case ${caseId} and its model…`)}
+        {t(`正在加载案例 ${caseId} 和模型…`, `Loading case ${caseId} and its model…`)}
       </div>
     );
   }
@@ -356,7 +356,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                {t('项目分子档案 (Asset Profile)', 'Drug profile')}
+                {t('药物概况', 'Drug profile')}
               </h3>
               <dl className="mt-3 divide-y divide-slate-100">
                 {item.act1Trigger.assetProfile.map((row) => (
@@ -370,7 +370,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                {t('本案例核心学习目标', 'Learning objectives')}
+                {t('学习目标', 'Learning objectives')}
               </h3>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700">
                 {item.learningObjectivesZh.map((obj, idx) => (
@@ -451,16 +451,16 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   {(decisionLocked || showBlindSpotsEarly) ? (
                     <>
                       <p className="mt-3 text-xs leading-relaxed text-slate-700">
-                        <strong>{t('潜台词解析：', 'Underlying concern · ')}</strong>
+                        <strong>{t('主要顾虑 · ', 'Underlying concern · ')}</strong>
                         {st.subtextZh}
                       </p>
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
                         <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-xs text-emerald-900">
-                          <div className="font-bold">{t('合理关切 (Valid Concern)', 'Valid concern')}</div>
+                          <div className="font-bold">{t('合理关切', 'Valid concern')}</div>
                           <p className="mt-1 leading-relaxed">{st.validConcernZh}</p>
                         </div>
                         <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-                          <div className="font-bold">{t('专业盲区 (Blind Spot)', 'Blind spot')}</div>
+                          <div className="font-bold">{t('可能忽略的问题', 'Blind spot')}</div>
                           <p className="mt-1 leading-relaxed">{st.blindSpotZh}</p>
                         </div>
                       </div>
@@ -523,8 +523,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                           }`}
                         >
                           {opt.verdict === 'OPTIMAL' && t('✓ 本题最优 (OPTIMAL)', '✓ Best choice')}
-                          {opt.verdict === 'SUBOPTIMAL' && t('△ 似是而非 / 次优 (SUBOPTIMAL)', '△ Suboptimal')}
-                          {opt.verdict === 'HIGH_RISK' && t('✕ 高监管/科学风险 (HIGH RISK)', '✕ High risk')}
+                          {opt.verdict === 'SUBOPTIMAL' && t('△ 次优 (SUBOPTIMAL)', '△ Suboptimal')}
+                          {opt.verdict === 'HIGH_RISK' && t('✕ 高风险 (HIGH RISK)', '✕ High risk')}
                         </span>
                       )}
                     </div>
@@ -538,8 +538,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5 border border-slate-200">
                 <span className="text-xs text-slate-600">
                   {selectedOption
-                    ? t(`已暂选「${visibleOptionLabel(selectedOption.label).slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`, 'Choice selected. Submit it to reveal the review.')
-                    : t('请先审慎阅读全部 4 个备选方案并点选你的战略决策（点击前不会剧透对错）。', 'Read all four options before choosing one. Feedback appears after you submit.')}
+                    ? t(`已选“${visibleOptionLabel(selectedOption.label).slice(0, 32)}…”。提交后查看本题解析。`, 'Choice selected. Submit to see the reasoning.')
+                    : t('请读完 4 个方案后选择一项。提交后即可查看解析。', 'Read all four options before choosing one. Feedback appears after you submit.')}
                 </span>
                 <button
                   disabled={!selectedOption}
@@ -555,7 +555,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                       : 'cursor-not-allowed bg-slate-200 text-slate-400'
                   }`}
                 >
-                  {t('🔒 确认提交决策并揭晓评审', 'Submit and see feedback')}
+                  {t('确认提交决策并查看解析', 'Submit and see feedback')}
                 </button>
               </div>
             )}
@@ -579,23 +579,23 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     ) : (
                       <AlertTriangle className="h-5 w-5 text-amber-400" />
                     )}
-                    {t('深度评估复盘：', 'Review · ')}{visibleOptionLabel(selectedOption.label)}
+                    {t('方案解析 · ', 'Review · ')}{visibleOptionLabel(selectedOption.label)}
                   </div>
                   <span className="text-[11px] text-slate-400">
-                    {t('提示：点击上方任意其他方案即可逐一对比为什么其余备选暗藏陷阱', 'Select any option above to compare the reasoning.')}
+                    {t('选择上方其他方案，比较各方案的理由。', 'Select any option above to compare the reasoning.')}
                   </span>
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3 text-xs leading-relaxed">
                   <div className="rounded-lg bg-white/10 p-3">
-                    <div className="font-bold text-sky-300">{t('FDA 监管评估', 'FDA review considerations')}</div>
+                    <div className="font-bold text-sky-300">{t('FDA 审评关注点', 'FDA review considerations')}</div>
                     <p className="mt-1 text-slate-200">{selectedOption.regulatoryRiskZh}</p>
                   </div>
                   <div className="rounded-lg bg-white/10 p-3">
-                    <div className="font-bold text-emerald-300">{t('科学定量剖析', 'Quantitative reasoning')}</div>
+                    <div className="font-bold text-emerald-300">{t('定量分析依据', 'Quantitative reasoning')}</div>
                     <p className="mt-1 text-slate-200">{selectedOption.scientificCritiqueZh}</p>
                   </div>
                   <div className="rounded-lg bg-white/10 p-3">
-                    <div className="font-bold text-amber-300">{t('跨部门落地影响', 'Impact on the team')}</div>
+                    <div className="font-bold text-amber-300">{t('对团队的影响', 'Impact on the team')}</div>
                     <p className="mt-1 text-slate-200">{selectedOption.crossFunctionalImpactZh}</p>
                   </div>
                 </div>
@@ -680,7 +680,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {/* Mathematical Formulas (KaTeX) */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-1">
-              <h3 className="text-sm font-bold text-slate-900">{t('核心定量公式推导与量纲说明', 'Equations and units')}</h3>
+              <h3 className="text-sm font-bold text-slate-900">{t('公式与单位', 'Equations and units')}</h3>
               <span className="text-xs text-slate-500">{t('长公式可横向滚动', 'Scroll long equations horizontally')}</span>
             </div>
             <div className="mt-4 space-y-4">
@@ -699,7 +699,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     ))}
                   </ul>
                   <p className="mt-2 text-xs font-medium text-pharma-800">
-                    {t('物理/药理意义　', 'Interpretation · ')}<FormulaText text={f.interpretationZh} />
+                    {t('解读 · ', 'Interpretation · ')}<FormulaText text={f.interpretationZh} />
                   </p>
                 </div>
               ))}
@@ -727,7 +727,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {act === 4 && (
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900">{t('权威监管解题总览', 'Proposed regulatory strategy')}</h2>
+            <h2 className="text-base font-bold text-slate-900">{t('拟议的监管策略', 'Proposed regulatory strategy')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               {item.act4Resolution.executiveSummaryZh}
             </p>
@@ -789,7 +789,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
                 <div className="mt-4 grid gap-3 md:grid-cols-3 text-xs leading-relaxed">
                   <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200/70">
-                    <div className="font-bold text-slate-800">{t('申办方主张 (Sponsor Position)', 'Sponsor position')}</div>
+                    <div className="font-bold text-slate-800">{t('申办方立场', 'Sponsor position')}</div>
                     <p className="mt-1 text-slate-600">{p.sponsorPositionZh}</p>
                   </div>
                   <div className="rounded-xl bg-rose-50/60 p-3 ring-1 ring-rose-200/70">
@@ -866,11 +866,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   </blockquote>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2 text-xs">
                     <div className="rounded-lg bg-emerald-50/70 p-2.5 text-emerald-900">
-                      <strong>{t('为什么有效：', 'Why it works · ')}</strong>
+                      <strong>{t('建议理由 · ', 'Rationale · ')}</strong>
                       {tp.whyItWorksZh}
                     </div>
                     <div className="rounded-lg bg-rose-50/70 p-2.5 text-rose-900">
-                      <strong>{t('避坑警示：', 'Watch for · ')}</strong>
+                      <strong>{t('注意事项 · ', 'Watch for · ')}</strong>
                       {tp.pitfallToAvoidZh}
                     </div>
                   </div>
