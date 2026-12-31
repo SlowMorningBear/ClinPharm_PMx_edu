@@ -196,7 +196,19 @@ def exercise(page, cid, title):
         expect(restart).to_be_focused()
         assert expected['total'] in sheet.inner_text()
         restart.press('Enter')
+        expect(cancel).to_be_focused()
+        if cid == 'C113':
+            # Changing the language keeps the active task and its pending choice.
+            # Leaving the task must discard only the pending reset.
+            switch = page.locator('[data-language-switch]')
+            switch.click()
+            expect(button(sheet, 'Confirm reset')).to_be_visible()
+            expect(sheet).to_contain_text('Self-assessment total')
+            switch.click()
+            expect(cancel).to_be_visible()
+            assert expected['total'] in sheet.inner_text()
         choose('transfer' if mode == 'main' else 'main')
+        assert not sheet.locator('[role=group]').count()
         choose(mode)
         assert not cancel.count() and expected['total'] in sheet.inner_text()
         restart.press('Enter')
