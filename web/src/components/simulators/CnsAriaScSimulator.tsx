@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -24,6 +25,7 @@ const DEFAULT_CNS: CnsAriaInput = {
 };
 
 export const CnsAriaScSimulator: React.FC = () => {
+  const t = useText();
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_CNS));
   const res = useMemo(() => simulateCnsAriaScBridge(inp), [inp]);
@@ -54,17 +56,17 @@ export const CnsAriaScSimulator: React.FC = () => {
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置
+          {t('重置', 'Reset')}
         </button>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            给药途径、基因型与 PK 参数
+            {t('给药途径、基因型与 PK 参数', 'Route, genotype and PK')}
           </h4>
           <div>
-            <div className="mb-1 text-xs font-medium text-slate-700">APOE ε4 基因型分层</div>
+            <div className="mb-1 text-xs font-medium text-slate-700">{t('APOE ε4 基因型分层', 'APOE ε4 genotype')}</div>
             <div className="grid grid-cols-3 gap-1">
               {(['NON_CARRIER', 'HETEROZYGOTE', 'HOMOZYGOTE'] as const).map((g) => (
                 <button
@@ -76,27 +78,27 @@ export const CnsAriaScSimulator: React.FC = () => {
                       : 'bg-white text-slate-600 ring-1 ring-slate-200'
                   }`}
                 >
-                  {g === 'NON_CARRIER' ? '非携带' : g === 'HETEROZYGOTE' ? '杂合子' : '纯合子'}
+                  {g === 'NON_CARRIER' ? t('非携带', 'Noncarrier') : g === 'HETEROZYGOTE' ? t('杂合子', 'Heterozygous') : t('纯合子', 'Homozygous')}
                 </button>
               ))}
             </div>
           </div>
           <Slider
-            label={inp.route === 'IV_Q2W' ? 'IV 单次剂量 (Q2W)' : 'SC 单次剂量 (QW)'}
+            label={inp.route === 'IV_Q2W' ? t('IV 单次剂量 (Q2W)', 'IV dose (Q2W)') : t('SC 单次剂量 (QW)', 'SC dose (QW)')}
             value={inp.dose_mg}
             {...sliderDomains.cns_aria_sc_bridge.dose_mg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))}
           />
           {inp.route === 'SC_QW' && (
             <Slider
-              label="SC 绝对生物利用度 F"
+              label={t('SC 绝对生物利用度 F', 'Absolute SC bioavailability F')}
               value={inp.scBioavailability}
               {...sliderDomains.cns_aria_sc_bridge.scBioavailability}
               onChange={(v) => setInp((p) => ({ ...p, scBioavailability: v }))}
             />
           )}
           <Slider
-            label="典型清除率 CL"
+            label={t('典型清除率 CL', 'Typical clearance CL')}
             value={inp.cl_Lday}
             {...sliderDomains.cns_aria_sc_bridge.cl_Lday}
             onChange={(v) => setInp((p) => ({ ...p, cl_Lday: v }))}
@@ -106,46 +108,46 @@ export const CnsAriaScSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard
-              label="稳态峰值 Cmax,ss"
+              label={t('稳态峰值 Cmax,ss', 'Steady-state peak Cmax,ss')}
               value={`${res.cmaxSs_ugMl} µg/mL`}
               tone={res.cmaxSs_ugMl > 200 ? 'rose' : 'emerald'}
-              sub={`峰谷比 ${res.peakToTroughRatio}×`}
+              sub={t(`峰谷比 ${res.peakToTroughRatio}×`, `Peak/trough ${res.peakToTroughRatio}×`)}
             />
             <KpiCard
-              label="稳态均值 Cavg,ss"
+              label={t('稳态均值 Cavg,ss', 'Steady-state mean Cavg,ss')}
               value={`${res.cavgSs_ugMl} µg/mL`}
               tone="indigo"
-              sub="主导 PET 斑块清除"
+              sub={t('主导 PET 斑块清除', 'Drives PET plaque clearance')}
             />
             <KpiCard
-              label="模型 ARIA-E 风险"
+              label={t('模型 ARIA-E 风险', 'Modeled ARIA-E risk')}
               value={`${res.ariaEProbabilityPct}%`}
               tone={res.ariaEProbabilityPct > 22 ? 'rose' : res.ariaEProbabilityPct > 12 ? 'amber' : 'emerald'}
-              sub="Cmax + APOE ε4 驱动"
+              sub={t('Cmax + APOE ε4 驱动', 'Driven by Cmax and APOE ε4')}
             />
             <KpiCard
-              label="18 个月斑块清除"
+              label={t('18 个月斑块清除', '18-month plaque clearance')}
               value={`-${res.amyloidReduction18mPct}%`}
               tone="emerald"
-              sub="按稳态均值估算相对降幅"
+              sub={t('按稳态均值估算相对降幅', 'Relative decline from mean steady-state exposure')}
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              前 16 周血浆浓度（左轴）与斑块负荷（右轴）。斑块曲线按 18 个月（540 天）的终点做指数插值，稳态浓度单独计算。
+              {t('前 16 周血浆浓度（左轴）与斑块负荷（右轴）。斑块曲线按 18 个月（540 天）的终点做指数插值，稳态浓度单独计算。', 'First 16 weeks of plasma concentration (left) and plaque burden (right). Plaque values use exponential interpolation to the 18-month endpoint (540 days). Steady-state concentrations are calculated separately.')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="day" unit="d" fontSize={11} />
-                  <YAxis yAxisId="left" fontSize={11} label={{ value: '血清浓度 (µg/mL)', angle: -90, position: 'insideLeft', fontSize: 10 }} />
+                  <YAxis yAxisId="left" fontSize={11} label={{ value: t('血清浓度 (µg/mL)', 'Serum concentration (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 10 }} />
                   <YAxis yAxisId="right" orientation="right" domain={[40, 105]} unit="%" fontSize={11} />
                   <Tooltip labelFormatter={(d) => `Day ${d}`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line yAxisId="left" type="monotone" dataKey="conc_ugMl" name="血药浓度 (µg/mL)" stroke="#006ec7" strokeWidth={2.2} dot={false} />
-                  <Line yAxisId="right" type="monotone" dataKey="amyloidPlaquePct" name="残余斑块负荷 (%)" stroke="#10b981" strokeWidth={2.2} strokeDasharray="4 4" dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="conc_ugMl" name={t('血药浓度 (µg/mL)', 'Plasma concentration (µg/mL)')} stroke="#006ec7" strokeWidth={2.2} dot={false} />
+                  <Line yAxisId="right" type="monotone" dataKey="amyloidPlaquePct" name={t('残余斑块负荷 (%)', 'Plaque remaining (%)')} stroke="#10b981" strokeWidth={2.2} strokeDasharray="4 4" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

@@ -49,3 +49,37 @@ export const goals: Record<AssignmentId, string> = {
   C52: '识别受试者泄漏并比较不同加权方法的误差。',
   C61: '分开记录问题与模型偏差，在相同观测集合上比较预测。',
 };
+
+// Keep these labels in the route index so the answer keys stay in Act 5.
+export const englishDimensions = ['Data interpretation', 'Quantitative reasoning', 'Use of evidence', 'Decision communication'] as const;
+export const englishCatalog: Record<AssignmentId, readonly [string, string]> = {
+  C105: ['Observed data and extrapolation', 'AUC calculation log'],
+  C70: ['Clearance units and extrapolation', 'Assumptions review'],
+  C01: ['Fictional meetings and public records', 'Source checklist'],
+  C90: ['Finite follow-up and the limiting value', 'Model comparison'],
+  C104: ['Denominators for local and systemic measures', 'Method applicability statement'],
+  C02: ['Benefits and harms in one dataset', 'Two-perspective briefing'],
+  C113: ['Food effects and boundary decisions', 'Decision memo'],
+  C06: ['Upper confidence bounds and uncertainty', 'Statistical review'],
+  C38: ['Document versions and secondary interpretations', 'Source correction sheet'],
+  C117: ['Device events and dosing history', 'Sensitivity analysis'],
+  C47: ['Postmarketing reports and denominators', 'Risk communication brief'],
+  C52: ['Grouped validation and data leakage', 'Model validation review'],
+  C61: ['From event records to model diagnostics', 'Integrated troubleshooting checklist'],
+};
+
+export const englishGoals: Record<AssignmentId, string> = {
+  C105: 'Recalculate the area under a time series in two ways and determine how far the available observations support reporting.',
+  C70: 'Compare clearance using consistent units and denominators. Identify further evidence needed for extrapolation.',
+  C01: 'Trace references to their sources and identify fictional dialogue and duplicate citations.',
+  C90: 'Compare finite observations with the long-run limit and check the assumptions behind the recurrence.',
+  C104: 'Choose the denominator that fits the question. Assess whether systemic data identify local exposure.',
+  C02: 'Calculate response and event proportions separately. Explain how unevaluated participants affect the conclusion.',
+  C113: 'Check unrounded values against an inclusive range. Identify claims that lack uncertainty estimates.',
+  C06: 'Verify the error measure and strict inequality. Explain when an interval cannot be reconstructed.',
+  C38: 'Check identifiers, years and attribution. Detect duplicate sources.',
+  C117: 'Distinguish device events from actual doses and compare missing-data assumptions.',
+  C47: 'Check duplicate reports and exposure denominators. Define limits on risk interpretation.',
+  C52: 'Identify participant overlap and compare error estimates under different weighting schemes.',
+  C61: 'Separate data issues from model bias. Compare predictions on the same observations.',
+};

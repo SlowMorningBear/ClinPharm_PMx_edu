@@ -1,3 +1,4 @@
+import { type Language } from '../i18n';
 // Both live play and imported reports reduce the same ordered, validated decisions.
 // Draft fields are deliberately absent from the score and from the portable log.
 import { z } from 'zod';
@@ -131,10 +132,10 @@ interface Deltas {
   clinOpsTrustDelta?: number; modelCredibilityDelta?: number;
 }
 
-export function runCampaign(config: CampaignConfig, actions: CampaignAction[]) {
+export function runCampaign(config: CampaignConfig, actions: CampaignAction[], language: Language = 'zh') {
   validateOrder(config, actions);
   const { archetype, seed, difficulty, startStage } = config;
-  const asset = generateCampaignAsset(archetype, seed, difficulty);
+  const asset = generateCampaignAsset(archetype, seed, difficulty, language);
   const a1 = actions.find((a) => a.stage === 1);
   const a2 = actions.find((a) => a.stage === 2);
   const a3 = actions.find((a) => a.stage === 3);
@@ -142,19 +143,19 @@ export function runCampaign(config: CampaignConfig, actions: CampaignAction[]) {
   const a5 = actions.find((a) => a.stage === 5);
   const a6 = actions.find((a) => a.stage === 6);
   const a7 = actions.find((a) => a.stage === 7);
-  const stage1 = a1 ? evaluateStage1Fih(asset, a1.decision) : null;
-  const stage2 = a2 ? evaluateStage2SadMad(asset, a2.choice, a2.backfill) : null;
-  const stage3 = a3 ? evaluateStage3PopPkLab(asset, a3.decision, { stage1, stage2 }) : null;
-  const stage4 = a4 ? evaluateStage4Crises(asset, a4.decision) : null;
-  const portfolioOutcome = a4?.portfolio ? evaluatePortfolioTradeoff(a4.portfolio) : null;
+  const stage1 = a1 ? evaluateStage1Fih(asset, a1.decision, language) : null;
+  const stage2 = a2 ? evaluateStage2SadMad(asset, a2.choice, a2.backfill, language) : null;
+  const stage3 = a3 ? evaluateStage3PopPkLab(asset, a3.decision, { stage1, stage2 }, language) : null;
+  const stage4 = a4 ? evaluateStage4Crises(asset, a4.decision, language) : null;
+  const portfolioOutcome = a4?.portfolio ? evaluatePortfolioTradeoff(a4.portfolio, language) : null;
   const early = { asset, stage1, stage2, stage3, stage4 };
-  const stage5 = a5 ? evaluateStage5Optimus(asset, a5.decision, deriveEvidenceState(early)) : null;
-  const stage6 = a6 ? evaluateStage6ClinPharm(asset, a6.decision, deriveEvidenceState({ ...early, stage5 })) : null;
-  const evidenceState = deriveEvidenceState({ ...early, stage5, stage6 });
-  const stage7Irs = stage5 && stage6 ? generateStage7FdaIrs({ ...early, stage5, stage6, evidence: evidenceState }) : [];
-  const uspiClauses = stage5 ? generateUspiRedlineClauses(asset, stage5) : [];
-  const stage7 = a7 ? evaluateStage7FdaIrs(a7.responses, stage7Irs) : null;
-  const uspiAudit = a7 ? evaluateUspiRedlineAudit(uspiClauses, a7.uspi) : null;
+  const stage5 = a5 ? evaluateStage5Optimus(asset, a5.decision, deriveEvidenceState(early, language), language) : null;
+  const stage6 = a6 ? evaluateStage6ClinPharm(asset, a6.decision, deriveEvidenceState({ ...early, stage5 }, language), language) : null;
+  const evidenceState = deriveEvidenceState({ ...early, stage5, stage6 }, language);
+  const stage7Irs = stage5 && stage6 ? generateStage7FdaIrs({ ...early, stage5, stage6, evidence: evidenceState }, language) : [];
+  const uspiClauses = stage5 ? generateUspiRedlineClauses(asset, stage5, language) : [];
+  const stage7 = a7 ? evaluateStage7FdaIrs(a7.responses, stage7Irs, language) : null;
+  const uspiAudit = a7 ? evaluateUspiRedlineAudit(uspiClauses, a7.uspi, language) : null;
 
   const start = CAMPAIGN_STARTS[startStage];
   const hard = difficulty === 'PRINCIPAL_HARDCORE';
@@ -172,15 +173,15 @@ export function runCampaign(config: CampaignConfig, actions: CampaignAction[]) {
     ...early, startStage, stage5, stage6, stage7, portfolioOutcome, uspiAudit,
     totalMonths: hud.months, totalBudgetM: hud.budget, regulatoryTrust: hud.regTrust,
     clinOpsTrust: hud.opsTrust, modelCredibility: hud.modelCred,
-  }) : null;
+  }, language) : null;
   return {
     ...early, stage5, stage6, stage7, uspiAudit, portfolioOutcome, evidenceState,
     stage7Irs, uspiClauses, scorecard, hud,
   };
 }
 
-export function exportCampaignRun(config: CampaignConfig, actions: CampaignAction[], exportedAt = new Date().toISOString()) {
-  const run = runCampaign(config, actions);
+export function exportCampaignRun(config: CampaignConfig, actions: CampaignAction[], exportedAt = new Date().toISOString(), language: Language = 'zh') {
+  const run = runCampaign(config, actions, language);
   if (!run.scorecard) throw new Error('动作不完整，无法重演终局。');
   const summary = buildCampaignReplaySnapshot({
     asset: run.asset, difficulty: config.difficulty, startStage: config.startStage,
@@ -188,7 +189,8 @@ export function exportCampaignRun(config: CampaignConfig, actions: CampaignActio
     uspiAudit: run.uspiAudit, portfolioOutcome: run.portfolioOutcome,
   });
   return {
-    ...summary, schemaVersion: 'WAR_ROOM_V5' as const, exportedAt,
+    // Keep the original field names for V5. Untagged reports use the original Chinese text.
+    ...summary, ...(language === 'en' ? { language } : {}), schemaVersion: 'WAR_ROOM_V5' as const, exportedAt,
     engineVersion: CAMPAIGN_ENGINE_VERSION, actions, pmrEvents: run.scorecard.pmrEvents,
     holdEvents: run.evidenceState.holdEvents,
   };
@@ -220,7 +222,32 @@ export function importCampaignRun(json: string): ImportedCampaign {
   if (!config.success || !actions.success || !z.iso.datetime().safeParse(raw.exportedAt).success) {
     throw new Error('战报配置或动作参数无效。');
   }
-  const verified = exportCampaignRun(config.data, actions.data, raw.exportedAt);
+  const verified = exportCampaignRun(config.data, actions.data, raw.exportedAt, raw.language === 'en' ? 'en' : 'zh');
   if (canonical(verified) !== canonical(raw)) throw new Error('重演结果与战报不一致，请检查原文件。');
   return verified;
+}
+
+const runErrors: Record<string, string> = {
+  '动作顺序与开局不符，存在缺失、重复或乱序阶段。': 'Actions contain missing, duplicate or out-of-order stages for this setup.',
+  '组合模式与 Stage 4 组合选择不符。': 'Portfolio mode does not match the Stage 4 choice.',
+  '无法重做未锁定或跳过的阶段。': 'Only a completed, locked stage can be reopened.',
+  '动作不完整，无法重演终局。': 'Incomplete actions. The final outcome cannot be replayed.',
+  '战报超出大小限制。': 'Run report exceeds the size limit.',
+  '无法读取 JSON 战报。': 'Could not read the JSON run report.',
+  '旧战报格式不完整。': 'Incomplete legacy report.',
+  '战报格式或引擎版本不兼容，无法重演。': 'Unsupported report format or engine version. Replay is unavailable.',
+  '战报配置或动作参数无效。': 'Invalid setup or action parameters.',
+  '重演结果与战报不一致，请检查原文件。': 'Replay results differ from the report. Check the original file.',
+  '战报读取失败。': 'Could not read the run report.',
+};
+
+export function campaignErrorText(message: string, language: Language) {
+  const known = Object.hasOwn(runErrors, message) ? message : '战报读取失败。';
+  return language === 'en' ? runErrors[known] : known;
+}
+
+// Recreate the display text from verified actions. Legacy V4 snapshots have no actions.
+export function displayCampaignReplay(report: ImportedCampaign, language: Language): ImportedCampaign {
+  if (report.schemaVersion === 'WAR_ROOM_V4' || (report.language ?? 'zh') === language) return report;
+  return exportCampaignRun(report, report.actions, report.exportedAt, language);
 }

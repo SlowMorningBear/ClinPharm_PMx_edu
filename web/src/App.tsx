@@ -1,3 +1,5 @@
+import { initialLanguage, LANGUAGE_KEY, LanguageContext, useLanguage, useText } from './i18n';
+import { errorText } from './i18n/errors';
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookMarked,
@@ -52,11 +54,45 @@ const THEME_KEY = 'pmx_edu_theme_v1';
 
 const LazyFallback: React.FC = () => (
   <div className="flex min-h-[280px] items-center justify-center rounded-3xl border border-[#dadce0] bg-white p-10 text-sm font-medium text-[#5f6368]">
-    正在按需加载模块数据与定量计算引擎...
+    {useText()('正在按需加载模块数据与定量计算引擎...', 'Loading course materials…')}
   </div>
 );
 
 export const App: React.FC = () => {
+  const [language, setLanguage] = useState(initialLanguage);
+  // Preserve the visible paragraph or control when the other language reflows
+  // a long lesson. A raw scroll offset can otherwise land several screens away.
+  const readingAnchor = React.useRef<{ element: Element; top: number } | null>(null);
+  React.useLayoutEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+    document.title = language === 'zh' ? 'PMx_edu · 临床药理与定量药理' : 'PMx_edu — Clinical Pharmacology & Pharmacometrics Studio';
+    const anchor = readingAnchor.current;
+    readingAnchor.current = null;
+    if (anchor?.element.isConnected && anchor.element.getClientRects().length) {
+      window.scrollBy(0, anchor.element.getBoundingClientRect().top - anchor.top);
+    }
+  }, [language]);
+  const switchLanguage = () => {
+    if (window.scrollY > 0) {
+      const header = document.querySelector('header');
+      const y = (header?.getBoundingClientRect().bottom ?? 0) + 48;
+      const element = document.elementsFromPoint(window.innerWidth * 0.33, y)
+        .find(el => el.closest('main') && el.getBoundingClientRect().height < window.innerHeight);
+      if (element) readingAnchor.current = { element, top: element.getBoundingClientRect().top };
+    }
+    const next = language === 'zh' ? 'en' : 'zh';
+    setLanguage(next);
+    try { localStorage.setItem(LANGUAGE_KEY, next); } catch { /* Keep the in-memory preference. */ }
+  };
+  // Keep the router, lessons and simulations mounted across language changes.
+  return <LanguageContext.Provider value={language}>
+    <Workspace switchLanguage={switchLanguage} />
+  </LanguageContext.Provider>;
+};
+
+function Workspace({ switchLanguage }: { switchLanguage: () => void }) {
+  const language = useLanguage();
+  const t = useText();
   const [currentHash, setCurrentHash] = useState(() => typeof window === 'undefined' ? '' : window.location.hash);
   const route = useMemo(() => parseHashRoute(currentHash), [currentHash]);
   const [lastView, setLastView] = useState<Partial<Record<NavTab, AppRouteState>>>(() => ({ studio: recentLesson() }));
@@ -147,79 +183,86 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-[#1f1f1f]">
-      <header className="z-30 border-b border-[#dadce0] bg-white lg:sticky lg:top-0">
+      <header className="z-30 border-b border-[#dadce0] bg-white sticky top-0">
         <div className="mx-auto grid max-w-[1280px] grid-cols-[1fr_auto] items-center gap-x-3 px-3 pb-1.5 sm:px-6 lg:grid-cols-[1fr_auto_auto] lg:py-2">
           <button onClick={() => navigateTab('map')} className="inline-flex min-h-12 items-center gap-2 justify-self-start text-left">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0b57d0] text-xs font-bold text-white">PMx</span>
             <span className="font-display text-base font-bold tracking-tight">PMx_edu</span>
-            <span className="text-xs text-[#5f6368]">教学版</span>
+            <span className="hidden text-xs text-[#5f6368] sm:inline">{t('教学版', 'Studio')}</span>
           </button>
           <nav className="col-span-full row-start-2 grid grid-cols-6 gap-0.5 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:flex lg:gap-1" aria-label="Primary Navigation">
             <NavButton
-              shortLabel="概览"
+              shortLabel={t("概览", "Home")}
               active={tab === 'map'}
               onClick={() => navigateTab('map')}
               icon={Compass}
-              label="概览"
+              label={t("概览", "Home")}
             />
             <NavButton
-              shortLabel="案例库"
+              shortLabel={t("案例库", "Cases")}
               active={tab === 'catalog'}
               onClick={() => navigateTab('catalog')}
               icon={FolderKanban}
-              label="分类案例库"
+              label={t("分类案例库", "Case library")}
             />
             <NavButton
-              shortLabel="模拟盘"
+              shortLabel={t("模拟盘", "Sim")}
               active={tab === 'campaign'}
               onClick={() => navigateTab('campaign')}
               icon={Gamepad2}
-              label="定量模拟盘"
+              label={t("定量模拟盘", "Campaign")}
             />
             <NavButton
-              shortLabel="工坊"
+              shortLabel={t("工坊", "Studio")}
               active={tab === 'studio'}
               onClick={() => navigateTab('studio')}
               icon={GraduationCap}
-              label={`实战工坊 (${activeCaseId})`}
+              label={t(`实战工坊 (${activeCaseId})`, `Studio (${activeCaseId})`)}
             />
             <NavButton
-              shortLabel="实验室"
+              shortLabel={t("实验室", "Lab")}
               active={tab === 'sandbox'}
               onClick={() => navigateTab('sandbox')}
               icon={FlaskConical}
-              label="定量实验室"
+              label={t("定量实验室", "Model lab")}
             />
             <NavButton
-              shortLabel="法规"
+              shortLabel={t("法规", "Refs")}
               active={tab === 'vault'}
               onClick={() => navigateTab('vault')}
               icon={BookMarked}
-              label="法规档案库"
+              label={t("法规档案库", "References")}
             />
           </nav>
 
+          <div className="inline-flex items-center justify-end gap-1">
+          <button type="button" data-language-switch onClick={switchLanguage}
+            aria-label={t('切换至英文 · English', 'Switch to Chinese · 中文')}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-semibold text-[#0b57d0] hover:bg-[#f0f4f9]">
+            <span lang={t('en', 'zh-CN')}>{t('English', '中文')}</span>
+          </button>
           <button
             type="button"
             onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            title={theme === 'light' ? '切换深色主题' : '切换浅色主题'}
+            title={theme === 'light' ? t('切换深色主题', 'Use dark theme') : t('切换浅色主题', 'Use light theme')}
             aria-label="Toggle color theme"
             aria-pressed={theme === 'dark'}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#444746] hover:bg-[#f0f4f9]"
           >
             {theme === 'light' ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}
           </button>
+          </div>
         </div>
       </header>
 
       {storageError && (
         <div role="alert" className="mx-auto mt-4 max-w-5xl rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-          <p>当前更改未保存。{storageError}</p>
+          <p>{t('当前更改未保存。', 'Changes were not saved. ')}{errorText(storageError, language)}</p>
           <div className="mt-2 flex flex-wrap gap-4 font-medium underline">
-            <button onClick={() => downloadProfile(profile)}>下载本页记录</button>
-            {raw !== null && <button onClick={() => downloadProfile(raw)}>下载原档案</button>}
-            {!unreadable && <button onClick={() => setProfile(p => p)}>重试保存</button>}
-            <button onClick={() => window.location.reload()}>刷新并读取已存档案</button>
+            <button onClick={() => downloadProfile(profile)}>{t("下载本页记录", "Download this record")}</button>
+            {raw !== null && <button onClick={() => downloadProfile(raw)}>{t("下载原档案", "Download original")}</button>}
+            {!unreadable && <button onClick={() => setProfile(p => p)}>{t("重试保存", "Retry save")}</button>}
+            <button onClick={() => window.location.reload()}>{t("刷新并读取已存档案", "Reload saved record")}</button>
           </div>
         </div>
       )}
@@ -229,11 +272,11 @@ export const App: React.FC = () => {
         <PageBoundary routeKey={buildHashUrl(route) + (route.error ?? '')}>
         {route.error ? (
           <section role="alert" className="rounded-2xl border border-amber-300 bg-white p-6 text-sm">
-            <h1 className="mb-2 font-bold">链接无效</h1>
-            <p>{route.error}</p>
+            <h1 className="mb-2 font-bold">{t("链接无效", "Invalid link")}</h1>
+            <p>{errorText(route.error, language)}</p>
             <div className="mt-4 flex gap-4 font-semibold text-blue-800">
-              <button onClick={() => handleOpenCatalog()}>返回案例库</button>
-              <button onClick={() => navigateTab('map')}>返回概览</button>
+              <button onClick={() => handleOpenCatalog()}>{t("返回案例库", "Case library")}</button>
+              <button onClick={() => navigateTab('map')}>{t("返回概览", "Home")}</button>
             </div>
           </section>
         ) : tab === 'map' && (
@@ -317,11 +360,11 @@ export const App: React.FC = () => {
           <div className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-[#137333]" />
             <span>
-              PMx_edu · {LIBRARY_COUNTS.auditEntries} 条历史台账记录，含批次记录（仅供临床药理教学与培训）
+              PMx_edu · {t(`${LIBRARY_COUNTS.auditEntries} 条历史台账记录，含批次记录（仅供临床药理教学与培训）`, 'For education only. Do not use for clinical decisions.')}
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">
-            {LIBRARY_COUNTS.cases} Programs · {LIBRARY_COUNTS.simulators} Simulators · Campaign War Room · {LIBRARY_COUNTS.guidances} Guidances · {LIBRARY_COUNTS.precedents} Precedents
+            {LIBRARY_COUNTS.cases} {t('案例', 'cases')} · {LIBRARY_COUNTS.simulators} {t('模拟器', 'simulators')} · {LIBRARY_COUNTS.guidances} {t('指南', 'guidance documents')} · {LIBRARY_COUNTS.precedents} {t('先例', 'precedents')}
           </span>
         </div>
       </footer>
@@ -340,7 +383,7 @@ const NavButton: React.FC<{
     onClick={onClick}
     aria-label={label}
     aria-current={active ? 'page' : undefined}
-    className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium transition lg:flex-row lg:gap-1.5 lg:rounded-full lg:px-3 lg:text-[13px] ${
+    className={`inline-flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] sm:text-xs font-medium transition lg:flex-row lg:gap-1.5 lg:rounded-full lg:px-2 xl:px-3 lg:text-[13px] ${
       active
         ? 'bg-[#d3e3fd] text-[#041e49]'
         : 'text-[#444746] hover:bg-[#f0f4f9] hover:text-[#1f1f1f]'

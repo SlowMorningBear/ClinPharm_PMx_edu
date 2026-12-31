@@ -1,3 +1,5 @@
+import { useText } from '../i18n';
+import { useLocalized } from '../i18n/content';
 import { RUN_LIMIT } from '@web/utils/profileCodec';
 import { downloadProfile, profileChanges } from '@web/utils/profileStore';
 import React, { useMemo, useRef, useState } from 'react';
@@ -9,7 +11,7 @@ import {
   Target,
   Upload,
 } from 'lucide-react';
-import { CASE_SUMMARIES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
+import { CASE_SUMMARIES as SOURCE_CASES, LIBRARY_COUNTS } from '@web/data/libraryMeta';
 import type { TrackId } from '@web/data/curriculumTracks';
 import {
   computeCompetencyRadar,
@@ -19,11 +21,29 @@ import {
   type LearningProfile,
 } from '@web/utils/learningProfile';
 
+const feedback: Record<string, string> = {
+  "导入失败。请核对版本、题号、选项、成绩及战报格式。现有档案未变。": "Import failed. Check the version, questions, options, scores and campaign format. Your current record is unchanged.",
+  "两份档案内容相同，未重复写入。": "These records match. No changes made.",
+  "无法读取文件，原档案未变。": "Could not read the file. Your record is unchanged.",
+  "已恢复档案，损坏原文可下载。": "Record restored. You can download the damaged original.",
+  "已替换并保存。可从导入前的备份恢复。": "Record replaced and saved. You can restore the previous backup.",
+  "未能保存新档案，原记录未替换。": "Could not save the new record. Your previous record is unchanged."
+};
+const dimensionsEn: Record<string, [string, string]> = {
+  fih_translation: ['Foundations and first-in-human translation', 'FIH'],
+  dose_biopharm: ['Dose optimization, formulation and food effects', 'Dose'],
+  ddi_special_pop: ['Interactions, QTc, organ impairment and special populations', 'DDI'],
+  biologics_frontier: ['Biologics, CNS and emerging modalities', 'Biologics'],
+  pmx_modeling: ['Pharmacometrics and global oversight', 'PMx'],
+  war_room_campaign: ['Drug development campaigns', 'Campaign'],
+};
+
 const RadarChart = React.lazy(() => import('./CompetencyRadarChart').catch(() => ({
-  default: () => <ResourceRecovery message="雷达图加载失败，仍可查看上方摘要。" />,
+  default: () => <ResourceRecovery message={useText()('雷达图加载失败，仍可查看上方摘要。', 'Chart unavailable. The summary above is still available.')} />,
 })));
 
 function RadarDisclosure({ dimensions }: { dimensions: ReturnType<typeof computeCompetencyRadar> }) {
+  const t = useText();
   const [expanded, setExpanded] = useState(false);
   const id = React.useId();
   return (
@@ -35,12 +55,12 @@ function RadarDisclosure({ dimensions }: { dimensions: ReturnType<typeof compute
         aria-controls={id}
         onClick={() => setExpanded(open => !open)}
       >
-        {expanded ? '收起雷达图' : '展开完整雷达图'}
+        {expanded ? t('收起雷达图', "Hide chart") : t('展开完整雷达图', "Show radar chart")}
       </button>
       <div id={id} hidden={!expanded}>
         {expanded && (
           <PageBoundary routeKey={id}>
-            <React.Suspense fallback={<p role="status" className="my-3 text-xs">正在加载雷达图…</p>}>
+            <React.Suspense fallback={<p role="status" className="my-3 text-xs">{t("正在加载雷达图…", "Loading chart\u2026")}</p>}>
               <RadarChart dimensions={dimensions} />
             </React.Suspense>
           </PageBoundary>
@@ -71,6 +91,8 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   onOpenTrack,
   onLaunchCampaign,
 }) => {
+  const t = useText();
+  const CASE_SUMMARIES = useLocalized(SOURCE_CASES);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
 
@@ -78,13 +100,17 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   const changes = useMemo(() => incoming && profileChanges(profile, incoming), [profile, incoming]);
   const reading = useRef(0);
   const dimensions = useMemo(
-    () => computeCompetencyRadar(profile, CASE_SUMMARIES),
-    [profile]
+    () => computeCompetencyRadar(profile, CASE_SUMMARIES).map(d => ({
+      ...d,
+      labelZh: t(d.labelZh, dimensionsEn[d.id][0]),
+      shortLabelZh: t(d.shortLabelZh, dimensionsEn[d.id][1]),
+    })),
+    [profile, CASE_SUMMARIES, t]
   );
   const decisionStats = useMemo(() => getDecisionStats(profile), [profile]);
   const wrongItems = useMemo(
     () => getWrongDecisionItems(profile, CASE_SUMMARIES),
-    [profile]
+    [profile, CASE_SUMMARIES]
   );
 
   const results = dimensions.filter(d => d.hasEvidence);
@@ -123,14 +149,17 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
 
   return (
     <section
-      aria-label="个人能力雷达与错题复盘"
+      aria-label={t("个人能力雷达与错题复盘", "Skills and review")}
       className="border-t border-[#dadce0] p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8eaed] pb-4">
         <div>
-          <h2 className="text-base font-semibold">我的练习档案</h2>
+          <h2 className="text-base font-semibold">{t("我的练习档案", "Practice record")}</h2>
           <p className="mt-0.5 text-xs text-[#5f6368]">
-            记录 {totalDecisionPool} 道决策题、工坊进度（{(profile.completedClinicIds ?? []).length}/{LIBRARY_COUNTS.clinic}）与模拟盘战绩。模拟盘统计和导出只取最近 {RUN_LIMIT} 局。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。
+            {t(
+              `记录 ${totalDecisionPool} 道决策题、工坊进度（${(profile.completedClinicIds ?? []).length}/${LIBRARY_COUNTS.clinic}）与模拟盘战绩。模拟盘统计和导出只取最近 ${RUN_LIMIT} 局。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。`,
+              `Tracks ${totalDecisionPool} decisions, workshop progress (${(profile.completedClinicIds ?? []).length}/${LIBRARY_COUNTS.clinic}) and campaign results. Statistics and exports include the last ${RUN_LIMIT} campaigns. Practice scores alone cannot establish proficiency in unfamiliar situations.`
+            )}
           </p>
         </div>
 
@@ -141,7 +170,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]"
           >
             <Download className="h-3.5 w-3.5" />
-            导出档案 JSON
+            {t("导出档案 JSON", "Export JSON")}
           </button>
           <button
             type="button"
@@ -150,18 +179,18 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]"
           >
             <Upload className="h-3.5 w-3.5" />
-            导入档案
+            {t("导入档案", "Import record")}
           </button>
           {original != null && (
             <button type="button" className="rounded-full border px-3 py-1.5 text-xs"
-              onClick={() => downloadProfile(original)}>下载上次恢复前的原档案</button>
+              onClick={() => downloadProfile(original)}>{t("下载上次恢复前的原档案", "Download the original record before recovery")}</button>
           )}
           {backup && unreadable !== 'protected' && (
             <button type="button" className="rounded-full border px-3 py-1.5 text-xs"
-              onClick={() => { reading.current++; preview(backup); }}>恢复上次导入前的档案</button>
+              onClick={() => { reading.current++; preview(backup); }}>{t("恢复上次导入前的档案", "Restore the backup from before import")}</button>
           )}
           <input
-            aria-label="选择学习档案 JSON"
+            aria-label={t("选择学习档案 JSON", "Choose a progress JSON file")}
             ref={fileInputRef}
             type="file"
             accept="application/json"
@@ -172,27 +201,27 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
       </div>
 
       {incoming && changes && (
-        <div role="region" aria-label="档案变更预览" className="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
-          <p className="font-bold">将替换当前学习档案 · 新增 {changes.added} 项，移除 {changes.removed} 项，覆盖 {changes.changed} 项</p>
-          <p>替换后共 {incoming.completedCaseIds.length} 课已完成，{getDecisionStats(incoming).lifetimeAttempted} 题已答，{incoming.campaignRuns.length} 局战报。{recovering
-            ? '将保留最近一份损坏原文和现有导入备份。'
-            : '仅在本设备保留一份导入前备份。'}</p>
-          <p>旧版档案若只有首次对错记录，将保留该结果，无法补回原选项与作答时间。</p>
+        <div role="region" aria-label={t("档案变更预览", "Preview changes to your record")} className="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
+          <p className="font-bold">{t('将替换当前学习档案 · 新增', 'Replace your record · Add')} {changes.added}{t(' 项，移除', ', remove')} {changes.removed}{t(' 项，覆盖', ', overwrite')} {changes.changed}{t(' 项', '')}</p>
+          <p>{t('替换后共', 'New totals ·')} {incoming.completedCaseIds.length} {t('课已完成，', 'completed cases, ')}{getDecisionStats(incoming).lifetimeAttempted} {t('题已答，','questions answered, ')}{incoming.campaignRuns.length} {t('局战报。', 'campaigns. ')}{recovering
+            ? t('将保留最近一份损坏原文和现有导入备份。', "The most recent damaged record and current import backup will be retained.")
+            : t('仅在本设备保留一份导入前备份。', "One pre-import backup will be kept on this device.")}</p>
+          <p>{t("旧版档案若只有首次对错记录，将保留该结果，无法补回原选项与作答时间。", "For older records that stored only first-attempt correctness, the result is preserved. The choice and time cannot be recovered.")}</p>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="rounded-lg bg-amber-900 px-3 py-2 font-bold text-white" onClick={() => {
               if (onImportProfile(incoming)) {
                 setImportFeedback(recovering ? '已恢复档案，损坏原文可下载。' : '已替换并保存。可从导入前的备份恢复。');
                 setIncoming(null);
               } else setImportFeedback('未能保存新档案，原记录未替换。');
-            }}>{recovering ? '确认恢复并替换损坏档案' : '备份并确认替换'}</button>
-            <button type="button" onClick={() => setIncoming(null)}>取消导入</button>
+            }}>{recovering ? t('确认恢复并替换损坏档案', "Restore and replace damaged record") : t('备份并确认替换', "Back up and replace")}</button>
+            <button type="button" onClick={() => setIncoming(null)}>{t("取消导入", "Cancel import")}</button>
           </div>
         </div>
       )}
 
       {importFeedback && (
         <div role="status" className="mt-3 rounded-xl border border-[#a8c7fa] bg-[#e8f0fe] px-3.5 py-2 text-xs font-medium text-[#1967d2]">
-          {importFeedback}
+          {t(importFeedback, feedback[importFeedback])}
         </div>
       )}
 
@@ -200,23 +229,23 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         {/* Left: 6-Dimension Radar Chart */}
         <div className="rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-4 lg:col-span-5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-x-1 text-xs">
-            <span className="font-semibold text-[#1f1f1f]">六维练习记录 (0–100)</span>
+            <span className="font-semibold text-[#1f1f1f]">{t("六维练习记录 (0–100)", "Six skills (0\u2013100)")}</span>
             <span className="font-mono text-[11px] text-[#5f6368]">
-              当前题版 {decisionStats.totalAttempted}/{totalDecisionPool}
+              {t("当前题版", "Current versions")} {decisionStats.totalAttempted}/{totalDecisionPool}
             </span>
           </div>
           {decisionStats.earlierFirstAttempts > 0 && <p className="mb-2 text-xs leading-relaxed text-slate-600">
-            首答率包含 {decisionStats.earlierFirstAttempts} 道旧版首答。最近成绩、错题与雷达的作答部分只看当前题版。
+            {t('首答率包含', 'First attempts include')} {decisionStats.earlierFirstAttempts} {t('道旧版首答。最近成绩、错题与雷达的作答部分只看{t("当前题版", "Current versions")}。','answers from previous versions. Recent scores, missed questions and radar results use answers to current versions only.')}
           </p>}
           {decisionStats.outdated.length > 0 && <details className="rounded-lg bg-white p-2 text-xs">
             <summary className="cursor-pointer py-1 font-semibold text-blue-800">
-              {decisionStats.outdated.length} 道题已更新，重新练习
+              {decisionStats.outdated.length} {t("道题已更新，重新练习", "updated questions to revisit")}
             </summary>
             <div className="mt-1 flex max-h-44 flex-wrap gap-1 overflow-y-auto">
               {decisionStats.outdated.map(({ caseId, question }) => (
                 <button key={caseId + question} className="min-h-10 rounded-lg px-2 text-blue-800 hover:bg-blue-50"
                   onClick={() => onOpenCase(caseId, 2, question)}>
-                  {question === 'main' ? caseId + ' 主决策' : question}
+                  {question === 'main' ? caseId + t(' 主决策', " Main decision") : question}
                 </button>
               ))}
             </div>
@@ -225,33 +254,33 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             {dimensions.map(d => (
               <div className="flex items-center justify-between gap-2" key={d.id}>
                 <dt>{d.shortLabelZh}</dt>
-                <dd className="font-mono text-slate-600">{d.hasEvidence ? d.score + ' / 100' : '暂无数据'}</dd>
+                <dd className="font-mono text-slate-600">{d.hasEvidence ? d.score + ' / 100' : t('暂无数据', "No data")}</dd>
               </div>
             ))}
           </dl>
           {results.length === dimensions.length ? (
             <RadarDisclosure dimensions={dimensions} />
           ) : (
-            <p className="mt-2 text-[11px] text-slate-500">每个维度有练习记录后可展开完整雷达图。仅勾选完成的课程不计为作答。</p>
+            <p className="mt-2 text-[11px] text-slate-500">{t("每个维度有练习记录后可展开完整雷达图。仅勾选完成的课程不计为作答。", "Practice all six skills to unlock the radar chart. Marking a case complete does not count as answering a question.")}</p>
           )}
 
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">练习首答最优率</div>
+              <div className="text-[10px] text-[#5f6368]">{t("练习首答最优率", "Best choice on first attempt")}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#137333]">
                 {decisionStats.lifetimeAttempted > 0 ? `${decisionStats.firstAttemptAccuracyPct}%` : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">最近作答最优率</div>
+              <div className="text-[10px] text-[#5f6368]">{t("最近作答最优率", "Best choice on latest attempt")}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#1967d2]">
                 {decisionStats.totalAttempted > 0 ? `${decisionStats.accuracyPct}%` : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">模拟盘完赛（最近 {RUN_LIMIT} 局）</div>
+              <div className="text-[10px] text-[#5f6368]">{t('模拟盘完赛（最近', 'Campaigns completed (last')} {RUN_LIMIT}{t(' 局）', ')')}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#7627bb]">
-                {profile.campaignRuns.length} 局
+                {profile.campaignRuns.length} {t('局', 'runs')}
               </div>
             </div>
           </div>
@@ -264,8 +293,8 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1967d2]">
                 <Target className="h-4 w-4" />
-                {focusDim.hasEvidence ? '已练习维度中的复习建议' : '建议起点'} · {focusDim.labelZh}
-                {focusDim.hasEvidence && `（当前 ${focusDim.score}/100）`}
+                {focusDim.hasEvidence ? t('已练习维度中的复习建议', "Suggested review") : t('建议起点', "Start here")} · {focusDim.labelZh}
+                {focusDim.hasEvidence && t(`（当前 ${focusDim.score}/100）`, ` (${focusDim.score}/100)`)}
               </div>
               {focusDim.recommendedTrackId ? (
                 <button
@@ -273,7 +302,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                   onClick={() => onOpenTrack(focusDim.recommendedTrackId!)}
                   className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0] hover:bg-[#e8f0fe]"
                 >
-                  进入对应路线 <ArrowRight className="h-3 w-3" />
+                  {t("进入对应路线", "Open track")} <ArrowRight className="h-3 w-3" />
                 </button>
               ) : (
                 <button
@@ -281,7 +310,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                   onClick={onLaunchCampaign}
                   className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0] hover:bg-[#e8f0fe]"
                 >
-                  开启模拟盘实战 <ArrowRight className="h-3 w-3" />
+                  {t("开启模拟盘实战", "Start a campaign")} <ArrowRight className="h-3 w-3" />
                 </button>
               )}
             </div>
@@ -307,7 +336,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               </div>
             ) : (
               <p className="mt-2 text-xs text-[#444746]">
-                建议在 Campaign War Room 中尝试不同模态竞品（如 CD3_TCE、GALNAC_SIRNA、RADIOLIGAND）并锁定终局战报以点亮第 6 维实战雷达。
+                {t("建议在 Campaign War Room 中尝试不同模态竞品（如 CD3_TCE、GALNAC_SIRNA、RADIOLIGAND）并锁定终局战报以点亮第 6 维实战雷达。", "Try different modalities in a campaign, such as CD3_TCE, GALNAC_SIRNA or RADIOLIGAND. Finalize a report to record the sixth skill.")}
               </p>
             )}
           </div>
@@ -318,12 +347,12 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1f1f1f]">
                   <AlertTriangle className="h-3.5 w-3.5 text-[#b06000]" />
-                  盲审待复盘错题 ({wrongItems.length})
+                  {t("盲审待复盘错题", "Questions to review")} ({wrongItems.length})
                 </span>
               </div>
               {wrongItems.length === 0 ? (
                 <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
-                  当前暂无待复盘错题。在任意案例 Act 2 提交主决策或 4 项级联微决策后，非最优选项将自动收录于此便于定向回看。
+                  {t("当前暂无待复盘错题。在任意案例 Act 2 提交主决策或 4 项级联微决策后，非最优选项将自动收录于此便于定向回看。", "No questions to review yet. If you miss the best choice on the main decision or any of the four follow-up questions in step 2, it will appear here.")}
                 </p>
               ) : (
                 <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
@@ -337,7 +366,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                       <div className="min-w-0">
                         <span className="font-mono font-bold text-[#b06000]">{w.caseId}</span>{' '}
                         <span className="text-[#444746]">
-                          {w.scope === 'MAIN' ? '主决策' : `议题 ${w.issueId}`}
+                          {w.scope === 'MAIN' ? t('主决策', "Main decision") : `${t('议题', 'Question')} ${w.issueId}`}
                         </span>
                       </div>
                       <span
@@ -347,7 +376,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                             : 'bg-[#fef7e0] text-[#b06000]'
                         }`}
                       >
-                        {w.verdict === 'HIGH_RISK' ? '高风险' : '次优'}
+                        {w.verdict === 'HIGH_RISK' ? t('高风险', "High risk") : t('次优', "Suboptimal")}
                       </span>
                     </button>
                   ))}
@@ -357,11 +386,11 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
 
             <div className="rounded-2xl border border-[#e8eaed] bg-white p-4">
               <div className="text-xs font-semibold text-[#1f1f1f]">
-                最近模拟盘战绩 ({profile.campaignRuns.length})
+                {t("最近模拟盘战绩", "Recent campaigns")} ({profile.campaignRuns.length})
               </div>
               {profile.campaignRuns.length === 0 ? (
                 <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
-                  完成任意一局 Campaign War Room 终局评审后，将在此自动记录评分等级、原型、PMR 数与随机种子。
+                  {t("完成任意一局 Campaign War Room 终局评审后，将在此自动记录评分等级、原型、PMR 数与随机种子。", "Complete a final campaign review to record the grade, archetype, PMR count and seed.")}
                 </p>
               ) : (
                 <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
@@ -375,7 +404,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                         <span className="ml-1.5 text-[#5f6368]">Seed {run.seed}</span>
                       </div>
                       <span className="shrink-0 font-mono font-bold text-[#1967d2]">
-                        {run.letterGrade} · {run.overallScore}分
+                        {run.letterGrade} · {run.overallScore}{t('分',' pts')}
                       </span>
                     </div>
                   ))}

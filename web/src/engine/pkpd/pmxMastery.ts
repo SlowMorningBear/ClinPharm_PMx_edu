@@ -1,3 +1,4 @@
+import { sourceText } from './displayText';
 import { roundAtCutoff } from './displayPrecision';
 
 // ============================================================================
@@ -845,7 +846,7 @@ export interface LocalPbbmIvptResult {
   fluxCurve: Array<{ hour: number; rldFlux_ngCm2Hr: number; testFlux_ngCm2Hr: number }>;
 }
 
-export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput): LocalPbbmIvptResult {
+export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput, t = sourceText): LocalPbbmIvptResult {
   // Fickian dermal permeation: higher Q3 viscosity impedes release diffusivity (∝ visc^-0.32),
   // while higher thermodynamic activity raises driving force (∝ sol^0.85)
   const diffFactor = Math.pow(input.testViscosityRatio, -0.32);
@@ -878,9 +879,14 @@ export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput): LocalPbbmIv
     });
   }
 
-  const vbeVerdictZh = `按未舍入值，Jmax 点估计${jmaxPass ? '位于' : '超出'} [0.82, 1.22]，` +
-    `真皮 AUC 的 90% 区间${aucCiPass ? '位于' : '超出'} [0.80, 1.25]。` +
-    '此处假定供体内相关系数为 0.45，采用正态近似。两项课堂标准不能决定临床试验豁免。';
+  const vbeVerdictZh = t(
+    `按未舍入值，Jmax 点估计${jmaxPass ? '位于' : '超出'} [0.82, 1.22]，` +
+      `真皮 AUC 的 90% 区间${aucCiPass ? '位于' : '超出'} [0.80, 1.25]。` +
+      '此处假定供体内相关系数为 0.45，采用正态近似。两项课堂标准不能决定临床试验豁免。',
+    `Using unrounded values, the Jmax point estimate is ${jmaxPass ? 'within' : 'outside'} [0.82, 1.22] ` +
+    `and the 90% CI for dermal AUC is ${aucCiPass ? 'within' : 'outside'} [0.80, 1.25]. ` +
+    'This exercise uses a normal approximation with a within-donor correlation of 0.45. These two criteria cannot establish eligibility for a clinical trial waiver.',
+  );
 
   return {
     aucCiPass,

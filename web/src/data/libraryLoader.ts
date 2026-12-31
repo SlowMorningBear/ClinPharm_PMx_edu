@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+import type { EnglishOverlay } from '@library/englishContent';
+import { registerEnglish } from '../i18n/content';
 import type {
   CaseModule,
   Guidance,
@@ -19,6 +21,11 @@ const caseModules = import.meta.glob('./cases/*.json') as Record<
   () => Promise<{ default: CaseModule }>
 >;
 
+const overlays = import.meta.glob<EnglishOverlay>('../../../library/english/**/*.json', { import: 'default' });
+function english(name: string) {
+  return overlays['../../../library/english/' + name + '.json']();
+}
+
 const caseCache = new Map<string, CaseModule>();
 let guidancesCache: Guidance[] | null = null;
 let precedentsCache: Precedent[] | null = null;
@@ -34,38 +41,39 @@ export async function loadCaseById(caseId: string): Promise<CaseModule> {
   if (!loader) {
     throw new Error(`Case chunk not found for ${caseId}`);
   }
-  const mod = await loader();
+  const [mod, overlay] = await Promise.all([loader(), english('cases/' + caseId)]);
   const data = mod.default;
   if (data.id !== caseId) throw new Error('Case resource does not match the requested ID');
+  registerEnglish(data, overlay);
   caseCache.set(data.id, data);
   return data;
 }
 
 export async function loadGuidances(): Promise<Guidance[]> {
   if (guidancesCache) return guidancesCache;
-  const mod = (await import('./vault/guidances.json')) as { default: Guidance[] };
-  guidancesCache = mod.default;
+  const [mod, overlay] = await Promise.all([import('./vault/guidances.json'), english('guidances')]);
+  guidancesCache = registerEnglish(mod.default as Guidance[], overlay);
   return guidancesCache;
 }
 
 export async function loadPrecedents(): Promise<Precedent[]> {
   if (precedentsCache) return precedentsCache;
-  const mod = (await import('./vault/precedents.json')) as { default: Precedent[] };
-  precedentsCache = mod.default;
+  const [mod, overlay] = await Promise.all([import('./vault/precedents.json'), english('precedents')]);
+  precedentsCache = registerEnglish(mod.default as Precedent[], overlay);
   return precedentsCache;
 }
 
 export async function loadPlaybooks(): Promise<Playbook[]> {
   if (playbooksCache) return playbooksCache;
-  const mod = (await import('./vault/playbooks.json')) as { default: Playbook[] };
-  playbooksCache = mod.default;
+  const [mod, overlay] = await Promise.all([import('./vault/playbooks.json'), english('playbooks')]);
+  playbooksCache = registerEnglish(mod.default as Playbook[], overlay);
   return playbooksCache;
 }
 
 export async function loadLedger(): Promise<VerificationLedger> {
   if (ledgerCache) return ledgerCache;
-  const mod = (await import('./vault/ledger.json')) as { default: VerificationLedger };
-  ledgerCache = mod.default;
+  const [mod, overlay] = await Promise.all([import('./vault/ledger.json'), english('ledger')]);
+  ledgerCache = registerEnglish(mod.default as VerificationLedger, overlay);
   return ledgerCache;
 }
 

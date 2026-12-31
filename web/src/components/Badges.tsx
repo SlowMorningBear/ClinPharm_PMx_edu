@@ -1,3 +1,4 @@
+import { useText } from '../i18n';
 import React from 'react';
 import { ShieldCheck, FlaskConical, BookOpen, Sparkles } from 'lucide-react';
 import type {
@@ -10,18 +11,19 @@ export const IssueProvenanceBadge: React.FC<{
   tag: IssueProvenance;
   compact?: boolean;
 }> = ({ tag, compact = false }) => {
+  const t = useText();
   if (tag === 'TEACHING_ADAPTATION') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ea] px-2.5 py-0.5 text-[11px] font-medium text-[#137333]">
         <ShieldCheck className="h-3 w-3 shrink-0" />
-        {compact ? '教学改写' : '教学改写 · 详见背景资料'}
+        {compact ? t('教学改写', 'Teaching adaptation') : t('教学改写 · 详见背景资料', 'Teaching adaptation · See background')}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[#fef7e0] px-2.5 py-0.5 text-[11px] font-medium text-[#b06000]">
       <Sparkles className="h-3 w-3 shrink-0" />
-      {compact ? '假设推演' : '假设推演 · 课堂情景'}
+      {compact ? t('假设推演', 'Hypothetical') : t('假设推演 · 课堂情景', 'Hypothetical classroom scenario')}
     </span>
   );
 };
@@ -30,11 +32,12 @@ export const VerificationBadge: React.FC<{
   status: VerificationStatus;
   date?: string;
 }> = ({ status, date }) => {
+  const t = useText();
   if (status === 'VERIFIED') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#e6f4ea] px-2.5 py-0.5 text-xs font-medium text-[#137333]">
         <ShieldCheck className="h-3.5 w-3.5" />
-        历史复核{date ? ` · ${date}` : ''}
+        {t('历史复核', 'Previously reviewed')}{date ? ` · ${date}` : ''}
       </span>
     );
   }
@@ -46,11 +49,12 @@ export const VerificationBadge: React.FC<{
 };
 
 export const ProvenanceBadge: React.FC<{ tag: ProvenanceTag }> = ({ tag }) => {
+  const t = useText();
   if (tag === 'VERIFIED_FDA_PRECEDENT') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#e8f0fe] px-2.5 py-0.5 text-xs font-medium text-[#1967d2]">
         <BookOpen className="h-3.5 w-3.5" />
-        审评与历史资料
+        {t('审评与历史资料', 'Regulatory reviews and historical sources')}
       </span>
     );
   }

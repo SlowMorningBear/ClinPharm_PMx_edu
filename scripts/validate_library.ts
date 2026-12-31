@@ -1,3 +1,4 @@
+import { compileEnglish } from './validate_english';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DIRTY_DATA_LABS, NONMEM_CLINIC_CASES } from '../web/src/engine/pmxClinicEngine';
@@ -204,6 +205,15 @@ function main() {
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'playbooks.json'), JSON.stringify(playbooks), 'utf-8');
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'evidence.json'), JSON.stringify(evidence), 'utf-8');
   fs.writeFileSync(path.join(OUT_VAULT_DIR, 'ledger.json'), JSON.stringify(ledger), 'utf-8');
+
+  const englishCatalog = Object.fromEntries(cases.map(c => {
+    const { titleZh, subtitleZh, tags } = compileEnglish(c, 'cases/' + c.id);
+    return [c.id, { titleZh, subtitleZh, tags }];
+  }));
+  for (const [name, data] of Object.entries({ guidances, precedents, playbooks, ledger })) {
+    compileEnglish(data, name);
+  }
+  fs.writeFileSync(path.join(OUT_VAULT_DIR, 'englishCatalog.json'), JSON.stringify(englishCatalog), 'utf-8');
 
   // Write lightweight synchronous metadata index (~50 KB) for instant Home/Catalog/Sandbox load
   // Keep only a compact verdict key for local progress validation. Content

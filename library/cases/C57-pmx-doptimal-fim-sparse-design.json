@@ -129,11 +129,11 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：保留 2h/4h/6h 方便采血窗不变，但将儿科总入组样本量从 N=24 翻倍至 N=60 以靠大样本压低 RSE",
+        "label": "方案 D：保留 2h/4h/6h 方便采血窗不变，但将儿科总入组样本量从 N=24 增至 N=60 以靠大样本压低 RSE",
         "summaryZh": "不动家长友好的 2/4/6 h 窗口，通过扩大入组规模至 60 名患儿提升总观测点数，试图用样本量弥补单点信息量不足。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "招募过多罕见病患儿却采用低信息设计违背儿科临床研究伦理，且极难完成 60 例罕见病招募。",
-        "scientificCritiqueZh": "FIM 矩阵结构性病态时，样本量翻倍仅使 RSE 按 1/√N 缓慢缩小（√2.5 ≈ 1.58×），2/4/6 h 缺失吸收与消除支导致 Ka RSE 依然超标！",
+        "scientificCritiqueZh": "若每名患儿的设计相同、信息独立且 FIM 可逆，样本量由 24 增至 60 时，RSE 约降至原值的 √(24/60) ≈ 63%。增加人数本身不改善 FIM 条件数，2/4/6 h 仍可能缺少吸收与消除阶段的信息。",
         "crossFunctionalImpactZh": "入组周期拉长 18 个月、预算翻倍，远不如科学优化采血时间点立竿见影。"
       }
     ]
@@ -344,7 +344,7 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在 N=24 含 38% IIV、15% 脱落与 ±20 min 真实采样抖动下，达到 FDA 60%–140% 儿科精密度标准的真实把握度是多少？",
-          "clinicalBurdenSavedZh": "精准将样本量微调至 N=28（而非盲目翻倍至 N=50），确保一次达标拿满 6 个月专利独占期。",
+          "clinicalBurdenSavedZh": "用模拟评估将样本量调至 N=28 的可行性，避免直接增至 N=50。能否获得 6 个月儿科独占期仍取决于是否满足书面要求等条件。",
           "residualRiskZh": "若婴幼儿真实变异（ω_CL）因发育成熟差异高于成人先验（如 55% vs 38%），把握度会进一步下探。"
         },
         "miniDecision": {
@@ -364,7 +364,7 @@
             },
             {
               "id": "OPT_C",
-              "label": "直接把儿科样本量从 24 翻倍至 56 例而不做 SSE 敏感性分析",
+              "label": "直接把儿科样本量从 24 增至 56 例而不做 SSE 敏感性分析",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "在罕见病儿童人群盲目多招 32 例既违背最小负担伦理，又将入组拖延超过 1 年。"
             }

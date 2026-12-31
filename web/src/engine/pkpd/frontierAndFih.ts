@@ -1,3 +1,4 @@
+import { sourceText } from './displayText';
 import { roundAtCutoff, roundPreservingSide, snapToCutoff } from './displayPrecision';
 
 // ============================================================================
@@ -28,7 +29,7 @@ export interface McpModResult {
   verdictZh: string;
 }
 
-export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
+export function evaluateMcpModDoseFinding(input: McpModInput, t = sourceText): McpModResult {
   const doses = [0, 10, 30, 100, 300];
   const evalTrue = (d: number): number => {
     if (d <= 0) return 0;
@@ -130,10 +131,10 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
   }));
 
   const verdictZh = !reachesReference
-    ? '最大理论对比未达演示参考线。仅展示信号最高的候选曲线，未启动剂量网格搜索。'
+    ? t('最大理论对比未达演示参考线。仅展示信号最高的候选曲线，未启动剂量网格搜索。', 'The largest theoretical contrast falls below the illustrative reference. Only the candidate curve with the strongest signal is shown. The dose grid was not searched.')
     : estimatedMed_mg === null
-      ? '最大理论对比达到演示参考线，但模型平均曲线在 2–300 mg 网格内未达到目标差异。'
-      : `最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`;
+      ? t('最大理论对比达到演示参考线，但模型平均曲线在 2–300 mg 网格内未达到目标差异。', 'The largest theoretical contrast reaches the illustrative reference, but the model-averaged curve never reaches the target difference on the 2–300 mg grid.')
+      : t(`最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`, `The largest theoretical contrast reaches the illustrative reference. The model-averaged curve first reaches the target difference at ${estimatedMed_mg} mg on the dose grid.`);
 
   return {
     maxMcpTStat: roundAtCutoff(maxMcpTStat, 2, contrastReference),
@@ -177,7 +178,7 @@ export interface NeonatalOntogenyResult {
   safetyVerdictZh: string;
 }
 
-export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): NeonatalOntogenyResult {
+export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput, t = sourceText): NeonatalOntogenyResult {
   const adultCl70 = 6.0; // L/hr for mature 70 kg adult
   // Adult reference regimen: 15 mg/kg Q8H (45 mg/kg/day = 3150 mg/day -> AUC24 = 525 mg*hr/L)
   const adultTargetAuc24 = (15 * 70 * (24 / 8)) / adultCl70;
@@ -223,9 +224,13 @@ export function simulateNeonatalOntogeny(input: NeonatalOntogenyInput): Neonatal
   });
 
   const withinTeachingWindow = exposureRatioVsAdult >= 0.8 && exposureRatioVsAdult <= 1.25;
-  const safetyVerdictZh = '按未舍入的 AUC24 比值判断，' +
-    (withinTeachingWindow ? '位于' : exposureRatioVsAdult < 0.8 ? '低于' : '高于') +
-    '课堂比较区间 [0.80, 1.25]。等暴露反算假设线性清除，未评估安全性，不能用作新生儿用药建议。';
+  const safetyVerdictZh = t(
+    '按未舍入的 AUC24 比值判断，' +
+      (withinTeachingWindow ? '位于' : exposureRatioVsAdult < 0.8 ? '低于' : '高于') +
+      '课堂比较区间 [0.80, 1.25]。等暴露反算假设线性清除，未评估安全性，不能用作新生儿用药建议。',
+    `The unrounded AUC24 ratio is ${withinTeachingWindow ? 'within' : exposureRatioVsAdult < 0.8 ? 'below' : 'above'} the teaching interval [0.80, 1.25]. ` +
+    'Exposure matching assumes linear clearance. It does not assess safety or establish a neonatal dose.',
+  );
 
   return {
     fMatRenalPct: Number((fRen * 100).toFixed(1)),
@@ -267,7 +272,7 @@ export interface VaccinePersistenceResult {
   series: Array<{ month: number; effTiter: number; veInfectionPct: number; veSeverePct: number }>;
 }
 
-export function simulateVaccinePersistence(input: VaccinePersistenceInput): VaccinePersistenceResult {
+export function simulateVaccinePersistence(input: VaccinePersistenceInput, t = sourceText): VaccinePersistenceResult {
   const ln2 = Math.LN2;
   const kSlpc = ln2 / Math.max(input.slpcHalfLife_days, 10);
   const kLlpc = ln2 / Math.max(input.llpcHalfLife_days, 180);
@@ -321,9 +326,13 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
     });
   }
 
-  const boosterVerdictZh = '第 12 月模型估计防感染 ' + roundAtCutoff(veInfectionMonth12Pct, 1, 50) +
-    '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
-    '%。防感染指预防可检出感染。无法据此确定接种时间，模型也不能替代临床试验。';
+  const boosterVerdictZh = t(
+    '第 12 月模型估计防感染 ' + roundAtCutoff(veInfectionMonth12Pct, 1, 50) +
+      '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
+      '%。防感染指预防可检出感染。无法据此确定接种时间，模型也不能替代临床试验。',
+    `At month 12 the model estimates ${roundAtCutoff(veInfectionMonth12Pct, 1, 50)}% protection against detectable infection ` +
+    `and ${veSevereMonth12Pct.toFixed(1)}% against severe disease. These estimates cannot determine vaccination timing or replace clinical trials.`,
+  );
 
   return {
     veInfectionMonth6Pct: roundAtCutoff(veInfectionMonth6Pct, 1, 50),
@@ -361,7 +370,7 @@ export interface PulmonaryOipResult {
   pkSeries: Array<{ hour: number; blockedConc_pgML: number; unblockedConc_pgML: number }>;
 }
 
-export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOipResult {
+export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput, t = sourceText): PulmonaryOipResult {
   const dose_ug = 500; // Standard 500 ug inhaled DPI dose (e.g., Fluticasone Propionate)
   const impaction = input.mmad_um * input.mmad_um * input.pifr_Lmin;
   const fSwallow = Math.max(0.20, Math.min(0.85, 0.25 + 0.55 * (impaction / (impaction + 950))));
@@ -449,9 +458,14 @@ export function simulatePulmonaryOipPbbm(input: PulmonaryOipInput): PulmonaryOip
     unblockedConc_pgML: Number(unblocked.concs[hr].toFixed(1)),
   }));
 
-  const beInsightZh = `在未阻断情景中，胃肠吸收占 AUC₀–₂₄ 的 ${giContributionPct.toFixed(1)}%。` +
-    '本例假设活性炭完全阻断吞咽药物的吸收，中央气道清除的药物也进入胃肠道。' +
-    '两条曲线用于分辨吸收途径，不能据此判断局部等效性或研究要求。';
+  const beInsightZh = t(
+    `在未阻断情景中，胃肠吸收占 AUC₀–₂₄ 的 ${giContributionPct.toFixed(1)}%。` +
+      '本例假设活性炭完全阻断吞咽药物的吸收，中央气道清除的药物也进入胃肠道。' +
+      '两条曲线用于分辨吸收途径，不能据此判断局部等效性或研究要求。',
+    `Without charcoal blockade, gastrointestinal absorption accounts for ${giContributionPct.toFixed(1)}% of AUC₀–₂₄. ` +
+    'The model assumes charcoal completely blocks absorption of swallowed drug, including drug cleared from central airways. ' +
+    'The curves help distinguish absorption pathways. They cannot establish local equivalence or determine study requirements.',
+  );
 
   return {
     swallowedPct: Number((fSwallow * 100).toFixed(1)),
@@ -498,7 +512,7 @@ export interface FihStartingDoseResult {
   bars: Array<{ method: string; dose_mg: number }>;
 }
 
-export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartingDoseResult {
+export function evaluateFihStartingDose(input: FihStartingDoseInput, t = sourceText): FihStartingDoseResult {
   // FDA 2005 Guidance exact Km factors: Human=37, Rat=6, Dog=20, Cyno=12
   const kmMap: Record<FihToxSpecies, number> = { RAT: 6, DOG: 20, CYNO: 12 };
   const kmRatio = kmMap[input.toxSpecies] / 37;
@@ -542,11 +556,16 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartin
   }
 
   const noaelToMabelFold = noaelMrsd_mg / mabelDose_mg;
-  const rule = governingRule === 'EMA_MABEL_PHARMACOLOGY' ? '药理情景'
-    : governingRule === 'ICH_S9_STD10_HNSTD' ? '肿瘤毒理情景' : 'NOAEL 换算情景';
-  const verdictZh = '示例采用' + rule +
-    '。药理量按 EC20 除以敏化比，再乘分子量、清除率与 24 小时计算。2 倍、3 倍等分支为课堂假设。' +
-    '未刻画给药途径、局部分布或生物利用度，不能据此制定人体给药方案。';
+  const rule = governingRule === 'EMA_MABEL_PHARMACOLOGY' ? t('药理情景', 'pharmacology')
+    : governingRule === 'ICH_S9_STD10_HNSTD' ? t('肿瘤毒理情景', 'oncology toxicology') : t('NOAEL 换算情景', 'NOAEL conversion');
+  const verdictZh = t(
+    '示例采用' + rule +
+      '。药理量按 EC20 除以敏化比，再乘分子量、清除率与 24 小时计算。2 倍、3 倍等分支为课堂假设。' +
+      '未刻画给药途径、局部分布或生物利用度，不能据此制定人体给药方案。',
+    `This example uses the ${rule} scenario. The pharmacology calculation divides EC20 by the sensitization ratio, ` +
+    'then multiplies by molecular weight, clearance and 24 hours. Factors such as 2 and 3 are teaching assumptions. ' +
+    'Route, local distribution and bioavailability are omitted. These calculations cannot establish a human dosing regimen.',
+  );
   const display = (value: number) => Number(value.toPrecision(6));
 
   return {
@@ -562,7 +581,7 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput): FihStartin
     bars: [
       { method: 'NOAEL MRSD', dose_mg: Number(noaelMrsd_mg.toFixed(3)) },
       { method: 'ICH S9 (1/10 or 1/6)', dose_mg: Number(ichS9Dose_mg.toFixed(3)) },
-      { method: '3 × MABEL 情景', dose_mg: display(padDose_mg) },
+      { method: t('3 × MABEL 情景', '3 × MABEL scenario'), dose_mg: display(padDose_mg) },
       { method: 'MABEL (EC20)', dose_mg: display(mabelDose_mg) },
     ],
   };
@@ -594,7 +613,7 @@ export interface HumanPkPredResult {
   comparison: Array<{ method: string; cl_Lhr: number }>;
 }
 
-export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredResult {
+export function simulateHumanPkPrediction(input: HumanPkPredInput, t = sourceText): HumanPkPredResult {
   const wts = [0.25, 5.0, 10.0]; // Rat, Cyno, Dog (kg)
   const cls_mLmin = [
     input.ratCl_mLminKg * 0.25,
@@ -649,10 +668,16 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
   const aoAdjustedTrueCl_Lhr = (90 * 0.15 * clIntAoTrue) / (90 + 0.15 * clIntAoTrue);
 
   const verticalAllometryAlert = exponent > 1.0;
-  const verdictZh = '模型比较基于给定的物种与清除率。' +
-    (verticalAllometryAlert ? '异速指数超过 1，请比较校正前后的预测。' : '') +
-    '常规 IVIVE 估计为 ' + naiveIviveCl_Lhr.toFixed(1) + ' L/h，AO 情景为 ' + aoAdjustedTrueCl_Lhr.toFixed(1) +
-    ' L/h。这里用假设系数模拟额外清除，缺少人体实测值时无法确定哪项预测更准确。';
+  const verdictZh = t(
+    '模型比较基于给定的物种与清除率。' +
+      (verticalAllometryAlert ? '异速指数超过 1，请比较校正前后的预测。' : '') +
+      '常规 IVIVE 估计为 ' + naiveIviveCl_Lhr.toFixed(1) + ' L/h，AO 情景为 ' + aoAdjustedTrueCl_Lhr.toFixed(1) +
+      ' L/h。这里用假设系数模拟额外清除，缺少人体实测值时无法确定哪项预测更准确。',
+    'Predictions depend on the supplied species and clearance values. ' +
+    (verticalAllometryAlert ? 'The allometric exponent exceeds 1. Compare adjusted and unadjusted predictions. ' : '') +
+    `Standard IVIVE gives ${naiveIviveCl_Lhr.toFixed(1)} L/h versus ${aoAdjustedTrueCl_Lhr.toFixed(1)} L/h with AO. ` +
+    'Additional clearance is hypothetical. Human measurements are needed to compare accuracy.',
+  );
 
   return {
     allometricExponentB: roundPreservingSide(exponent, 2, 0.71, 1),
@@ -665,11 +690,11 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
     verticalAllometryAlert,
     verdictZh,
     comparison: [
-      { method: '朴素异速缩放', cl_Lhr: Number(simpleAllometryCl_Lhr.toFixed(2)) },
+      { method: t('朴素异速缩放', 'Simple allometry'), cl_Lhr: Number(simpleAllometryCl_Lhr.toFixed(2)) },
       { method: 'Mahmood RoE', cl_Lhr: Number(roeCorrectedCl_Lhr.toFixed(2)) },
-      { method: '食蟹猴 fu 缩放', cl_Lhr: Number(cynoFuScaledCl_Lhr.toFixed(2)) },
-      { method: '肝细胞 IVIVE', cl_Lhr: Number(naiveIviveCl_Lhr.toFixed(2)) },
-      { method: 'AO 校正情景', cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
+      { method: t('食蟹猴 fu 缩放', 'Cynomolgus fu'), cl_Lhr: Number(cynoFuScaledCl_Lhr.toFixed(2)) },
+      { method: t('肝细胞 IVIVE', 'Hepatocyte IVIVE'), cl_Lhr: Number(naiveIviveCl_Lhr.toFixed(2)) },
+      { method: t('AO 校正情景', 'AO adjustment'), cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
     ],
   };
 }
@@ -706,7 +731,7 @@ export interface FihSadMadResult {
   verdictZh: string;
 }
 
-export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadResult {
+export function simulateFihSadMadEscalation(input: FihSadMadInput, t = sourceText): FihSadMadResult {
   const mults: Record<FihEscalationScheme, number[]> = {
     MODIFIED_FIBONACCI: [1, 2, 3.3, 5, 7, 9.3],
     TWO_FOLD_STANDARD: [1, 2, 4, 8, 16, 32],
@@ -749,11 +774,11 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
   const capStatus = qualifying.length === 0 ? 'NONE_WITHIN' : firstBreach === -1 ? 'ALL_WITHIN' : 'SOME_WITHIN';
   const cap = `${input.noaelAucCap_ugHrMl} µg·h/mL`;
   const summary = {
-    NONE_WITHIN: `全部 ${cohorts.length} 个模拟队列均超过设定上限 ${cap}，没有符合条件的队列。`,
-    SOME_WITHIN: `第 ${stoppingCohortIndex} 个模拟队列首次超过设定上限 ${cap}，共 ${qualifying.length} 个队列符合条件。`,
-    ALL_WITHIN: `全部 ${cohorts.length} 个模拟队列的暴露均未超过设定上限 ${cap}。`,
+    NONE_WITHIN: t(`全部 ${cohorts.length} 个模拟队列均超过设定上限 ${cap}，没有符合条件的队列。`, `All ${cohorts.length} simulated cohorts exceed the cap of ${cap}. None qualify.`),
+    SOME_WITHIN: t(`第 ${stoppingCohortIndex} 个模拟队列首次超过设定上限 ${cap}，共 ${qualifying.length} 个队列符合条件。`, `Cohort ${stoppingCohortIndex} is the first to exceed the cap of ${cap}. Qualifying cohorts · ${qualifying.length}.`),
+    ALL_WITHIN: t(`全部 ${cohorts.length} 个模拟队列的暴露均未超过设定上限 ${cap}。`, `All ${cohorts.length} simulated cohorts stay at or below the exposure cap of ${cap}.`),
   };
-  const trend = input.powerBeta > 1.25 ? '暴露呈超比例增长。' : input.powerBeta < 0.8 ? '暴露呈亚比例增长。' : '';
+  const trend = input.powerBeta > 1.25 ? t('暴露呈超比例增长。', ' Exposure increases more than proportionally with dose.') : input.powerBeta < 0.8 ? t('暴露呈亚比例增长。', ' Exposure increases less than proportionally with dose.') : '';
 
   return {
     accumulationRatioRac: Number(rAc.toFixed(2)),
@@ -788,7 +813,7 @@ export interface FihSafetyMistResult {
   metrics: Array<{ item: string; value: number; threshold: number }>;
 }
 
-export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMistResult {
+export function evaluateFihSafetyAndMist(input: FihSafetyMistInput, t = sourceText): FihSafetyMistResult {
   const humanCmaxUnbound_uM = input.humanCmaxTotal_uM * input.fuHuman;
   const hergSafetyMargin = input.hergIc50_uM / Math.max(humanCmaxUnbound_uM, 1e-6);
   // Decimal slider inputs such as 4.5 / (1.5 × 0.1) can land one ulp below 30.
@@ -798,11 +823,15 @@ export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMi
   const mistTriggered = input.metabolitePctHumanAuc >= 10 && input.animalToHumanMetabRatio < 0.5;
 
   const flags: string[] = [];
-  if (!passesRedfern30x) flags.push('hERG 边际 < 30×');
-  if (unboundShiftFactor > 2.0) flags.push('游离分数比 > 2×');
-  if (mistTriggered) flags.push('人代谢物占比 ≥ 10% 且动物覆盖 < 0.5×');
-  const verdictZh = (flags.length ? '触发课堂复核条件 · ' + flags.join('、') : '未触发本例的三项规则') +
-    '。阈值用于敏感性练习。仍需核实暴露定义、代谢物身份和研究质量，不能判断申报是否充分。';
+  if (!passesRedfern30x) flags.push(t('hERG 边际 < 30×', 'hERG margin <30×'));
+  if (unboundShiftFactor > 2.0) flags.push(t('游离分数比 > 2×', 'unbound fraction ratio >2×'));
+  if (mistTriggered) flags.push(t('人代谢物占比 ≥ 10% 且动物覆盖 < 0.5×', 'human metabolite fraction ≥10% and animal coverage <0.5×'));
+  const verdictZh = t(
+    (flags.length ? '触发课堂复核条件 · ' + flags.join('、') : '未触发本例的三项规则') +
+      '。阈值用于敏感性练习。仍需核实暴露定义、代谢物身份和研究质量，不能判断申报是否充分。',
+    (flags.length ? 'Review triggered by ' + flags.join(', ') : 'None of the three rules triggered a review') +
+    '. These thresholds are for sensitivity analysis. Verify exposure definitions, metabolite identity and study quality separately. This exercise cannot establish submission readiness.',
+  );
 
   const displayedMargin = Number(hergSafetyMargin.toFixed(Math.abs(hergSafetyMargin - 30) < 0.05 ? 3 : 1));
   return {
@@ -813,9 +842,9 @@ export function evaluateFihSafetyAndMist(input: FihSafetyMistInput): FihSafetyMi
     mistTriggered,
     verdictZh,
     metrics: [
-      { item: 'hERG 边际 (目标≥30×)', value: displayedMargin, threshold: 30 },
-      { item: '代谢物占比 % (MIST≥10%)', value: Number(input.metabolitePctHumanAuc.toFixed(1)), threshold: 10 },
-      { item: '动物覆盖 % (目标≥50%)', value: Number((input.animalToHumanMetabRatio * 100).toFixed(1)), threshold: 50 },
+      { item: t('hERG 边际 (目标≥30×)', 'hERG margin (≥30×)'), value: displayedMargin, threshold: 30 },
+      { item: t('代谢物占比 % (MIST≥10%)', 'Metabolite % (MIST ≥10%)'), value: Number(input.metabolitePctHumanAuc.toFixed(1)), threshold: 10 },
+      { item: t('动物覆盖 % (目标≥50%)', 'Animal coverage % (≥50%)'), value: Number((input.animalToHumanMetabRatio * 100).toFixed(1)), threshold: 50 },
     ],
   };
 }

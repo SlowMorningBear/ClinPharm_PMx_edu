@@ -1,6 +1,20 @@
+import { useText } from '@web/i18n';
 import { useEffect, useState } from 'react';
 import { isSliderValue, type SliderRange } from '@library/schema/sliderRanges';
 import { useSliderLabel } from './useSliderLabel';
+
+// Slider domains are shared with preset validation. Translate only the displayed unit.
+const displayUnits: Record<string, string> = {
+  '周': 'weeks',
+  '周期': 'cycles',
+  '月': 'months',
+  '天': 'days',
+  '人': 'participants',
+  '例': 'participants',
+  '分/年': 'points/year',
+  '次/年': 'events/year',
+  '(1=正常)': '(1 = normal)',
+};
 
 interface SliderProps extends SliderRange {
   label: string;
@@ -10,9 +24,11 @@ interface SliderProps extends SliderRange {
   onChange: (next: number) => void;
 }
 
-export function PrecisionSlider({ label, value, min, max, step, unit, parameter, onChange }: SliderProps) {
+export function PrecisionSlider({ label, value, min, max, step, unit: sourceUnit, parameter, onChange }: SliderProps) {
+  const t = useText();
+  const unit = t(sourceUnit, displayUnits[sourceUnit] ?? sourceUnit);
   const range = useSliderLabel(label, value, unit);
-  const [entry, setEntry] = useState<{ value: number; draft?: string; notice?: string }>();
+  const [entry, setEntry] = useState<{ value: number; draft?: string; notice?: 'invalid' | 'applied' | 'restored' }>();
   const active = entry?.value === value ? entry : undefined;
   // A Tab commit changes focus and can update simulation results in the same render.
   // Publish the confirmation after that frame, cancelling it on another edit or unmount.
@@ -28,16 +44,23 @@ export function PrecisionSlider({ label, value, min, max, step, unit, parameter,
   const hintId = range.id + '-limits';
   const rejected = !valid && !!active?.notice;
   const withUnit = (n: number) => `${n} ${unit.trim()}`.trim();
-  const limits = `${min}–${withUnit(max)}，步长 ${step}。`;
-  const error = `输入无效，仍按 ${withUnit(value)} 计算。按 Esc 还原。`;
+  const limits = t(`${min}–${withUnit(max)}，步长 ${step}。`, `${min}–${withUnit(max)}, step ${step}.`);
+  const error = t(`输入无效，仍按 ${withUnit(value)} 计算。按 Esc 还原。`, ` Invalid input. Still using ${withUnit(value)}. Press Esc to restore.`);
+  const notice = active?.notice === 'invalid'
+    ? label + t('，', ', ') + limits + error
+    : active?.notice === 'applied'
+      ? t(`${label} 已应用 ${withUnit(value)}。`, `${label} updated to ${withUnit(value)}.`)
+      : active?.notice === 'restored'
+        ? t(`${label} 已还原为 ${withUnit(value)}。`, `${label} restored to ${withUnit(value)}.`)
+        : undefined;
   const commit = () => {
     if (active?.draft === undefined) return;
     if (!valid) {
-      setEntry({ ...active, notice: label + '，' + limits + error });
+      setEntry({ ...active, notice: 'invalid' });
       return;
     }
     const next = Number(text);
-    setEntry({ value: next, notice: `${label} 已应用 ${withUnit(next)}。` });
+    setEntry({ value: next, notice: 'applied' });
     if (next !== value) onChange(next);
   };
   return (
@@ -54,7 +77,7 @@ export function PrecisionSlider({ label, value, min, max, step, unit, parameter,
         </label>
         <input type="number" data-parameter={parameter} min={min} max={max} step={step} required value={text}
           className="w-24 max-w-[45%] scroll-my-24 rounded-lg border border-slate-400 bg-white px-1.5 py-2 font-mono text-slate-900 invalid:border-rose-600"
-          aria-label={(label + ' 精确输入 ' + unit).trim()} aria-invalid={rejected}
+          aria-label={(label + t(' 精确输入 ', ' exact input ') + unit).trim()} aria-invalid={rejected}
           aria-describedby={hintId} aria-errormessage={rejected ? range.id + '-notice' : undefined}
           onChange={event => setEntry({ value, draft: event.target.value })}
           onBlur={commit}
@@ -62,16 +85,16 @@ export function PrecisionSlider({ label, value, min, max, step, unit, parameter,
             if (event.key === 'Enter') { event.preventDefault(); commit(); }
             if (event.key === 'Escape' && active?.draft !== undefined) {
               event.preventDefault();
-              setEntry({ value, notice: `${label} 已还原为 ${withUnit(value)}。` });
+              setEntry({ value, notice: 'restored' });
             }
           }} />
       </div>
       <p id={hintId} className={active?.draft === undefined || rejected ? 'sr-only' : 'text-slate-600'}>
-        {limits}回车或离开输入框后应用。按 Esc 还原。
+        {limits}{t('回车或离开输入框后应用。按 Esc 还原。', ' Press Enter or leave the field to apply. Esc restores the value.')}
       </p>
       {/* Keep the live region mounted. Announce a commit or cancellation, not each partial number. */}
       <span id={range.id + '-notice'} className={rejected ? 'block text-rose-800' : 'sr-only'}
-        role="status" aria-atomic="true">{rejected || active === confirmation ? active?.notice : undefined}</span>
+        role="status" aria-atomic="true">{rejected || active === confirmation ? notice : undefined}</span>
     </div>
   );
 }

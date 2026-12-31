@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -25,6 +26,7 @@ const DEFAULT_RLT = {
 };
 
 export const RltDosimetrySimulator: React.FC = () => {
+  const t = useText();
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_RLT));
   const res = useMemo(() => simulateRltDosimetry(inp), [inp]);
@@ -33,42 +35,42 @@ export const RltDosimetrySimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          教学模型假设正常肾功能时肾脏吸收剂量系数为 0.43 Gy/GBq。下方快捷按钮只改变 CLcr。
+          {t('教学模型假设正常肾功能时肾脏吸收剂量系数为 0.43 Gy/GBq。下方快捷按钮只改变 CLcr。', 'Normal renal function assumes a renal absorbed dose coefficient of 0.43 Gy/GBq. Presets change CLcr only.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_RLT))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置
+          {t('重置', 'Reset')}
         </button>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            核素活度、周期与肾功能参数
+            {t('核素活度、周期与肾功能参数', 'Activity, cycles and renal function')}
           </h4>
           <Slider
-            label="患者肌酐清除率 CLcr"
+            label={t('患者肌酐清除率 CLcr', 'Creatinine clearance CLcr')}
             value={inp.clcr_mLMin}
             {...sliderDomains.rlt_dosimetry.clcr_mLMin}
             onChange={(v) => setInp((p) => ({ ...p, clcr_mLMin: v }))}
           />
           <Slider
-            label="单周期给药活度 (Activity)"
+            label={t('单周期给药活度 (Activity)', 'Activity per cycle')}
             value={inp.activityPerCycle_GBq}
             {...sliderDomains.rlt_dosimetry.activityPerCycle_GBq}
             onChange={(v) => setInp((p) => ({ ...p, activityPerCycle_GBq: v }))}
           />
           <Slider
-            label="累计给药周期数 (Cycles)"
+            label={t('累计给药周期数 (Cycles)', 'Total cycles')}
             value={inp.cycles}
             {...sliderDomains.rlt_dosimetry.cycles}
             onChange={(v) => setInp((p) => ({ ...p, cycles: v }))}
           />
           <Slider
-            label="正常肾生物清除半衰期"
+            label={t('正常肾生物清除半衰期', 'Normal renal biological half-life')}
             value={inp.tHalfBiolNormal_hr}
             {...sliderDomains.rlt_dosimetry.tHalfBiolNormal_hr}
             onChange={(v) => setInp((p) => ({ ...p, tHalfBiolNormal_hr: v }))}
@@ -79,19 +81,19 @@ export const RltDosimetrySimulator: React.FC = () => {
               onClick={() => setInp(p => ({ ...p, clcr_mLMin: 100 }))}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
             >
-              正常肾功能 (100)
+              {t('正常肾功能 (100)', 'Normal (100)')}
             </button>
             <button
               onClick={() => setInp(p => ({ ...p, clcr_mLMin: 45 }))}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200 hover:bg-amber-50"
             >
-              中度肾损 (45)
+              {t('中度肾损 (45)', 'Moderate impairment (45)')}
             </button>
             <button
               onClick={() => setInp(p => ({ ...p, clcr_mLMin: 25 }))}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-rose-700 ring-1 ring-rose-200 hover:bg-rose-50"
             >
-              重度肾损 (25)
+              {t('重度肾损 (25)', 'Severe impairment (25)')}
             </button>
           </div>
 
@@ -109,11 +111,11 @@ export const RltDosimetrySimulator: React.FC = () => {
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               )}
               {res.exceedsEbrtKidneyLimit
-                ? `肾脏累计 ${res.kidneyTotalDose_Gy} Gy 越过 EBRT 23 Gy 参考线`
-                : `肾脏累计 ${res.kidneyTotalDose_Gy} Gy 未超过 EBRT 23 Gy 参考线`}
+                ? t(`肾脏累计 ${res.kidneyTotalDose_Gy} Gy 越过 EBRT 23 Gy 参考线`, `Cumulative kidney dose ${res.kidneyTotalDose_Gy} Gy exceeds the 23 Gy EBRT reference.`)
+                : t(`肾脏累计 ${res.kidneyTotalDose_Gy} Gy 未超过 EBRT 23 Gy 参考线`, `Cumulative kidney dose ${res.kidneyTotalDose_Gy} Gy is within the 23 Gy EBRT reference.`)}
             </div>
             <p className="mt-1 text-[11px] opacity-85">
-              外照射参考值仅用于比较。本模型未考虑剂量率、组织修复和个体分布，无法确定核药耐受限值或减量方案。
+              {t('外照射参考值仅用于比较。本模型未考虑剂量率、组织修复和个体分布，无法确定核药耐受限值或减量方案。', 'External-beam values are for comparison only. This model omits dose rate, tissue repair and individual distribution, so it cannot determine tolerance limits or dose reductions.')}
             </p>
           </div>
         </div>
@@ -121,34 +123,34 @@ export const RltDosimetrySimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard
-              label="有效半衰期 T1/2,eff"
+              label={t('有效半衰期 T1/2,eff', 'Effective half-life')}
               value={`${res.tHalfEff_hr} hr`}
               tone="indigo"
-              sub={`生物 ${res.tHalfBiolPatient_hr}h | 物理 ${inp.tHalfPhys_hr}h`}
+              sub={t(`生物 ${res.tHalfBiolPatient_hr}h | 物理 ${inp.tHalfPhys_hr}h`, `Biological ${res.tHalfBiolPatient_hr} h | Physical ${inp.tHalfPhys_hr} h`)}
             />
             <KpiCard
-              label="肾脏累计吸收剂量"
+              label={t('肾脏累计吸收剂量', 'Cumulative renal dose')}
               value={`${res.kidneyTotalDose_Gy} Gy`}
               tone={res.kidneyTotalDose_Gy > 28 ? 'rose' : res.exceedsEbrtKidneyLimit ? 'amber' : 'emerald'}
-              sub={`单周期 ${res.kidneyDosePerCycle_Gy} Gy`}
+              sub={t(`单周期 ${res.kidneyDosePerCycle_Gy} Gy`, `${res.kidneyDosePerCycle_Gy} Gy per cycle`)}
             />
             <KpiCard
-              label="红骨髓累计剂量"
+              label={t('红骨髓累计剂量', 'Cumulative marrow dose')}
               value={`${res.redMarrowTotalDose_Gy} Gy`}
               tone={res.exceedsMarrowLimit ? 'rose' : 'emerald'}
-              sub="传统参考限值 ~2.0 Gy"
+              sub={t('传统参考限值 ~2.0 Gy', 'Historical reference ~2.0 Gy')}
             />
             <KpiCard
-              label="唾液腺累计剂量"
+              label={t('唾液腺累计剂量', 'Cumulative salivary dose')}
               value={`${res.salivaryTotalDose_Gy} Gy`}
               tone="slate"
-              sub="口干症 (Xerostomia) 来源"
+              sub={t('口干症 (Xerostomia) 来源', 'Associated with xerostomia')}
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              肾脏残余放射性活度时间曲线（物理衰变 vs 正常有效清除 vs 当前患者有效清除）
+              {t('肾脏残余放射性活度时间曲线（物理衰变 vs 正常有效清除 vs 当前患者有效清除）', 'Renal activity vs time for physical decay, normal effective clearance and current effective clearance')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -158,9 +160,9 @@ export const RltDosimetrySimulator: React.FC = () => {
                   <YAxis domain={[0, 100]} unit="%" fontSize={11} />
                   <Tooltip formatter={(val: number, name: string) => [`${val}%`, name]} labelFormatter={(h) => `${h} hours post-dose`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="physicalOnlyPct" name="纯物理衰变 (Lu-177 159.5h)" stroke="#94a3b8" strokeDasharray="5 5" strokeWidth={1.8} dot={false} />
-                  <Line type="monotone" dataKey="effectiveNormalPct" name="正常肾功能有效残余 (CLcr 100)" stroke="#10b981" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="effectivePatientPct" name={`当前患者有效残余 (CLcr ${inp.clcr_mLMin})`} stroke="#e11d48" strokeWidth={2.5} dot={false} />
+                  <Line type="monotone" dataKey="physicalOnlyPct" name={t('纯物理衰变 (Lu-177 159.5h)', 'Lu-177 decay (159.5 h)')} stroke="#94a3b8" strokeDasharray="5 5" strokeWidth={1.8} dot={false} />
+                  <Line type="monotone" dataKey="effectiveNormalPct" name={t('正常肾功能有效残余 (CLcr 100)', 'Normal (CLcr 100)')} stroke="#10b981" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="effectivePatientPct" name={t(`当前患者有效残余 (CLcr ${inp.clcr_mLMin})`, `Current (CLcr ${inp.clcr_mLMin})`)} stroke="#e11d48" strokeWidth={2.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

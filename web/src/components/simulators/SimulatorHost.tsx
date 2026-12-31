@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import type { SimulatorType } from '@library/schema/schemas';
@@ -136,7 +137,7 @@ const HumanPkPredictionSimulator = lazy(() =>
 
 const SimLoadingFallback: React.FC = () => (
   <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] text-xs font-medium text-[#5f6368]">
-    正在按需加载定量模拟引擎...
+    {useText()('正在按需加载定量模拟引擎...', 'Loading simulation engine…')}
   </div>
 );
 
@@ -235,13 +236,16 @@ export const SimulatorHost: React.FC<{
   preset?: SimulatorPresetConfig;
   caseId?: string;
 }> = ({ type, preset, caseId }) => {
+  const t = useText();
   const [useCasePreset, setUseCasePreset] = useState<boolean>(Boolean(preset));
   const [resetNonce, setResetNonce] = useState<number>(0);
 
+  // Localized preset labels must not reset a live simulation.
+  const presetValues = JSON.stringify(preset?.params);
   useEffect(() => {
-    setUseCasePreset(Boolean(preset));
+    setUseCasePreset(Boolean(presetValues));
     setResetNonce((n) => n + 1);
-  }, [type, caseId, preset]);
+  }, [type, caseId, presetValues]);
 
   const activeParams = useCasePreset && preset ? preset.params : undefined;
   const view = type === 'disease_prog_rtte' ? diseaseView(caseId) : 'both';
@@ -252,7 +256,7 @@ export const SimulatorHost: React.FC<{
   }).slice(0, 6);
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3 [overflow-wrap:anywhere]">
       {preset && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#a8c7fa] bg-[#f0f4f9] px-4 py-3">
           <div className="min-w-0 space-y-1">
@@ -260,8 +264,8 @@ export const SimulatorHost: React.FC<{
               <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
               <span>
                 {useCasePreset
-                  ? `已载入本案专属参数：${preset.labelZh}`
-                  : `当前处于通用基线模式（可一键切回 ${caseId ?? '本案'} 参数）`}
+                  ? t(`已载入本案专属参数：${preset.labelZh}`, `Case settings loaded · ${preset.labelZh}`)
+                  : t(`当前处于通用基线模式（可一键切回 ${caseId ?? '本案'} 参数）`, `Using general defaults. Switch back to ${caseId ?? 'this case'} settings at any time.`)}
               </span>
             </div>
             {preset.targetHintZh && (
@@ -293,7 +297,7 @@ export const SimulatorHost: React.FC<{
                   : 'border border-[#dadce0] bg-white text-[#1967d2] hover:bg-[#e8f0fe]'
               }`}
             >
-              载入本案参数
+              {t('载入本案参数', 'Load case settings')}
             </button>
             <button
               type="button"
@@ -308,7 +312,7 @@ export const SimulatorHost: React.FC<{
               }`}
             >
               <RotateCcw className="h-3 w-3" />
-              通用默认
+              {t('通用默认', 'General defaults')}
             </button>
           </div>
         </div>

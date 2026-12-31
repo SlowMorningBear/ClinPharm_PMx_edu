@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -31,6 +32,7 @@ import {
 // 37. Pre-IND FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / EMA MABEL)
 // ============================================================================
 export const FihStartingDoseSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [modalityMode, setModalityMode] = useState<FihModalityMode>(() => p.str('modalityMode', 'NON_ONC_SMALL_MOL'));
   const [toxSpecies, setToxSpecies] = useState<FihToxSpecies>(() => p.str('toxSpecies', 'CYNO'));
@@ -52,8 +54,8 @@ export const FihStartingDoseSimulator: React.FC = () => {
         humanVsToxAffinityRatio: affinityRatio,
         predHumanCl_Lhr: clLhr,
         mw_Da: mwDa,
-      }),
-    [modalityMode, toxSpecies, noael, sf, ec20, affinityRatio, clLhr, mwDa]
+      }, t),
+    [modalityMode, toxSpecies, noael, sf, ec20, affinityRatio, clLhr, mwDa, t]
   );
 
   return (
@@ -61,14 +63,14 @@ export const FihStartingDoseSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            FIH 起始剂量三角互证参数（FDA 2005 / ICH S9 / MABEL）
+            {t('FIH 起始剂量三角互证参数（FDA 2005 / ICH S9 / MABEL）', 'First-in-human starting dose (FDA 2005 / ICH S9 / MABEL)')}
           </div>
           <div className="grid grid-cols-3 gap-1">
             {(
               [
-                ['NON_ONC_SMALL_MOL', '非肿瘤小分子'],
-                ['ONCOLOGY_ICH_S9', '肿瘤 ICH S9'],
-                ['HIGH_RISK_BIOLOGIC', '高风险激动生物药'],
+                ['NON_ONC_SMALL_MOL', t('非肿瘤小分子', 'Non-oncology small molecule')],
+                ['ONCOLOGY_ICH_S9', t('肿瘤 ICH S9', 'Oncology (ICH S9)')],
+                ['HIGH_RISK_BIOLOGIC', t('高风险激动生物药', 'High-risk biologic agonist')],
               ] as const
             ).map(([id, lbl]) => (
               <button
@@ -87,9 +89,9 @@ export const FihStartingDoseSimulator: React.FC = () => {
           <div className="grid grid-cols-3 gap-1">
             {(
               [
-                ['RAT', '大鼠 (Km=6)'],
-                ['DOG', '比格犬 (Km=20)'],
-                ['CYNO', '食蟹猴 (Km=12)'],
+                ['RAT', t('大鼠 (Km=6)', 'Rat (Km=6)')],
+                ['DOG', t('比格犬 (Km=20)', 'Beagle (Km=20)')],
+                ['CYNO', t('食蟹猴 (Km=12)', 'Cynomolgus monkey (Km=12)')],
               ] as const
             ).map(([id, lbl]) => (
               <button
@@ -105,49 +107,49 @@ export const FihStartingDoseSimulator: React.FC = () => {
               </button>
             ))}
           </div>
-          <SliderRow label="动物 NOAEL / STD10 / HNSTD" value={noael} {...sliderDomains.fih_starting_dose_translator.noael} onChange={setNoael} />
-          <SliderRow label="FDA 2005 安全系数 SF" value={sf} {...sliderDomains.fih_starting_dose_translator.sf} onChange={setSf} />
-          <SliderRow label="人源体外 MABEL EC20" value={ec20} {...sliderDomains.fih_starting_dose_translator.ec20} onChange={setEc20} />
-          <SliderRow label="人/动物靶点亲和力敏化比" value={affinityRatio} {...sliderDomains.fih_starting_dose_translator.affinityRatio} onChange={setAffinityRatio} />
-          <SliderRow label="预测人清除率 CL" value={clLhr} {...sliderDomains.fih_starting_dose_translator.clLhr} onChange={setClLhr} />
-          <SliderRow label="分子量 MW" value={mwDa} {...sliderDomains.fih_starting_dose_translator.mwDa} onChange={setMwDa} />
+          <SliderRow label={t('动物 NOAEL / STD10 / HNSTD', 'Animal NOAEL / STD10 / HNSTD')} value={noael} {...sliderDomains.fih_starting_dose_translator.noael} onChange={setNoael} />
+          <SliderRow label={t('FDA 2005 安全系数 SF', 'FDA 2005 safety factor SF')} value={sf} {...sliderDomains.fih_starting_dose_translator.sf} onChange={setSf} />
+          <SliderRow label={t('人源体外 MABEL EC20', 'In vitro human MABEL EC20')} value={ec20} {...sliderDomains.fih_starting_dose_translator.ec20} onChange={setEc20} />
+          <SliderRow label={t('人/动物靶点亲和力敏化比', 'Human/animal target affinity ratio')} value={affinityRatio} {...sliderDomains.fih_starting_dose_translator.affinityRatio} onChange={setAffinityRatio} />
+          <SliderRow label={t('预测人清除率 CL', 'Predicted human clearance CL')} value={clLhr} {...sliderDomains.fih_starting_dose_translator.clLhr} onChange={setClLhr} />
+          <SliderRow label={t('分子量 MW', 'Molecular weight MW')} value={mwDa} {...sliderDomains.fih_starting_dose_translator.mwDa} onChange={setMwDa} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">人等效剂量 HED (60 kg)</div>
+              <div className="text-[11px] text-[#5f6368]">{t('人等效剂量 HED (60 kg)', 'Human equivalent dose (60 kg)')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1f1f1f]">{res.hed_mg} mg</div>
-              <div className="text-[10px] text-[#5f6368]">FDA 2005 BSA 缩放</div>
+              <div className="text-[10px] text-[#5f6368]">{t('FDA 2005 BSA 缩放', 'FDA 2005 BSA scaling')}</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
               <div className="text-[11px] text-[#5f6368]">NOAEL MRSD / ICH S9</div>
               <div className="mt-1 font-mono text-sm font-semibold text-[#1f1f1f]">
                 {res.noaelMrsd_mg} / {res.ichS9Dose_mg} mg
               </div>
-              <div className="text-[10px] text-[#5f6368]">同一输入的两种换算假设</div>
+              <div className="text-[10px] text-[#5f6368]">{t('同一输入的两种换算假设', 'Two assumptions for the same input')}</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">MABEL 课堂估算 (EC20)</div>
+              <div className="text-[11px] text-[#5f6368]">{t('MABEL 课堂估算 (EC20)', 'Illustrative MABEL (EC20)')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#b06000]">{res.mabelDose_mg} mg</div>
               <div className="text-[10px] text-[#5f6368]">MRSD/MABEL = {res.noaelToMabelFold}×</div>
             </div>
             <div className="rounded-2xl border border-[#a8c7fa] bg-[#e8f0fe]/60 p-3">
-              <div className="text-[11px] text-[#0b57d0]">FIH 课堂比较值</div>
+              <div className="text-[11px] text-[#0b57d0]">{t('FIH 课堂比较值', 'FIH comparison value')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#041e49]">{res.recommendedStartDose_mg} mg</div>
               <div className="text-[10px] text-[#1967d2] [overflow-wrap:anywhere]">{res.governingRule}</div>
             </div>
           </div>
 
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">四种 FIH 起始剂量方法对比（mg）</div>
+            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('四种 FIH 起始剂量方法对比（mg）', 'Four approaches to first-in-human dose estimation (mg)')}</div>
             <ResponsiveContainer width="100%" height="90%">
               <BarChart data={res.bars}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
                 <XAxis dataKey="method" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} unit=" mg" />
                 <Tooltip />
-                <Bar dataKey="dose_mg" name="情景换算量 (mg)" fill="#1a73e8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="dose_mg" name={t('情景换算量 (mg)', 'Scenario estimate (mg)')} fill="#1a73e8" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -165,6 +167,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
 // 38. Preclinical-to-Human PK Prediction (Mahmood RoE / Cyno fu / IVIVE)
 // ============================================================================
 export const HumanPkPredictionSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [ratCl, setRatCl] = useState(() => p.num('ratCl', 25));
   const [dogCl, setDogCl] = useState(() => p.num('dogCl', 14));
@@ -182,8 +185,8 @@ export const HumanPkPredictionSimulator: React.FC = () => {
         fuHumanToCynoRatio: fuRatio,
         hepClint_uLmin1e6: hepClint,
         nonCypAoFraction: aoFrac,
-      }),
-    [ratCl, dogCl, cynoCl, fuRatio, hepClint, aoFrac]
+      }, t),
+    [ratCl, dogCl, cynoCl, fuRatio, hepClint, aoFrac, t]
   );
 
   return (
@@ -191,54 +194,54 @@ export const HumanPkPredictionSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            多物种异速缩放（Mahmood RoE）与肝细胞 IVIVE 参数
+            {t('多物种异速缩放（Mahmood RoE）与肝细胞 IVIVE 参数', 'Multispecies allometry (Mahmood RoE) and hepatocyte IVIVE')}
           </div>
-          <SliderRow label="大鼠清除率 CL (0.25 kg)" value={ratCl} {...sliderDomains.human_pk_ivive_allometry.ratCl} onChange={setRatCl} />
-          <SliderRow label="食蟹猴清除率 CL (5 kg)" value={cynoCl} {...sliderDomains.human_pk_ivive_allometry.cynoCl} onChange={setCynoCl} />
-          <SliderRow label="比格犬清除率 CL (10 kg)" value={dogCl} {...sliderDomains.human_pk_ivive_allometry.dogCl} onChange={setDogCl} />
-          <SliderRow label="血浆游离分数比 fu_人/fu_猴" value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
-          <SliderRow label="人肝细胞 CL_int,u" value={hepClint} {...sliderDomains.human_pk_ivive_allometry.hepClint} onChange={setHepClint} />
-          <SliderRow label="醛氧化酶（AO）情景系数" value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
+          <SliderRow label={t('大鼠清除率 CL (0.25 kg)', 'Rat clearance (0.25 kg)')} value={ratCl} {...sliderDomains.human_pk_ivive_allometry.ratCl} onChange={setRatCl} />
+          <SliderRow label={t('食蟹猴清除率 CL (5 kg)', 'Cynomolgus clearance (5 kg)')} value={cynoCl} {...sliderDomains.human_pk_ivive_allometry.cynoCl} onChange={setCynoCl} />
+          <SliderRow label={t('比格犬清除率 CL (10 kg)', 'Beagle clearance (10 kg)')} value={dogCl} {...sliderDomains.human_pk_ivive_allometry.dogCl} onChange={setDogCl} />
+          <SliderRow label={t('血浆游离分数比 fu_人/fu_猴', 'Unbound ratio fu,human / fu,monkey')} value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
+          <SliderRow label={t('人肝细胞 CL_int,u', 'Human hepatocyte CL_int,u')} value={hepClint} {...sliderDomains.human_pk_ivive_allometry.hepClint} onChange={setHepClint} />
+          <SliderRow label={t('醛氧化酶（AO）情景系数', 'Aldehyde oxidase (AO) factor')} value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className={`rounded-2xl border p-3 ${res.verticalAllometryAlert ? 'border-[#f28b82] bg-[#fce8e6]/60' : 'border-[#dadce0] bg-white'}`}>
-              <div className="text-[11px] text-[#5f6368]">异速缩放指数 b</div>
+              <div className="text-[11px] text-[#5f6368]">{t('异速缩放指数 b', 'Allometric exponent b')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1f1f1f]">{res.allometricExponentB}</div>
               <div className="text-[10px] text-[#5f6368]">
-                {{ SIMPLE_ALLOMETRY: '朴素缩放 · b ≤ 0.71', MLP_CORRECTION: 'MLP 校正 · 0.71 < b ≤ 1',
-                   BRAIN_WEIGHT_CORRECTION: '脑重校正 · b > 1' }[res.roeMethodUsed]}
+                {{ SIMPLE_ALLOMETRY: t('朴素缩放 · b ≤ 0.71', 'Simple scaling · b ≤ 0.71'), MLP_CORRECTION: t('MLP 校正 · 0.71 < b ≤ 1', 'MLP adjustment · 0.71 < b ≤ 1'),
+                   BRAIN_WEIGHT_CORRECTION: t('脑重校正 · b > 1', 'Brain weight adjustment · b > 1') }[res.roeMethodUsed]}
               </div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">Mahmood RoE 预测 CL</div>
+              <div className="text-[11px] text-[#5f6368]">{t('Mahmood RoE 预测 CL', 'Mahmood RoE clearance')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1967d2]">{res.roeCorrectedCl_Lhr} L/h</div>
-              <div className="text-[10px] text-[#5f6368]">朴素缩放 {res.simpleAllometryCl_Lhr} L/h</div>
+              <div className="text-[10px] text-[#5f6368]">{t('朴素缩放', 'Simple scaling')} {res.simpleAllometryCl_Lhr} L/h</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">食蟹猴 fu 校正 CL</div>
+              <div className="text-[11px] text-[#5f6368]">{t('食蟹猴 fu 校正 CL', 'Cynomolgus fu-adjusted CL')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.cynoFuScaledCl_Lhr} L/h</div>
-              <div className="text-[10px] text-[#5f6368]">单物种外推</div>
+              <div className="text-[10px] text-[#5f6368]">{t('单物种外推', 'Single-species extrapolation')}</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">肝细胞 IVIVE vs AO 情景</div>
+              <div className="text-[11px] text-[#5f6368]">{t('肝细胞 IVIVE vs AO 情景', 'Hepatocyte IVIVE vs AO scenario')}</div>
               <div className="mt-1 font-mono text-sm font-semibold text-[#b06000]">
                 {res.naiveIviveCl_Lhr} / {res.aoAdjustedTrueCl_Lhr} L/h
               </div>
-              <div className="text-[10px] text-[#5f6368]">Well-Stirred 肝脏模型</div>
+              <div className="text-[10px] text-[#5f6368]">{t('Well-Stirred 肝脏模型', 'Well-stirred liver model')}</div>
             </div>
           </div>
 
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">人清除率情景比较（L/h，IVIVE 仅估计肝清除）</div>
+            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('人清除率情景比较（L/h，IVIVE 仅估计肝清除）', 'Predicted human clearance (L/h). IVIVE estimates hepatic clearance only.')}</div>
             <ResponsiveContainer width="100%" height="90%">
               <BarChart data={res.comparison}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
                 <XAxis dataKey="method" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} unit=" L/h" />
                 <Tooltip />
-                <Bar dataKey="cl_Lhr" name="预测人 CL (L/hr)" fill="#007b83" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="cl_Lhr" name={t('预测人 CL (L/hr)', 'Human CL (L/h)')} fill="#007b83" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -256,6 +259,7 @@ export const HumanPkPredictionSimulator: React.FC = () => {
 // 39. FIH SAD/MAD Escalation, Power Proportionality & Exposure Cap Simulator
 // ============================================================================
 export const FihSadMadEscalationSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [startDose, setStartDose] = useState(() => p.num('startDose', 10));
   const [scheme, setScheme] = useState<FihEscalationScheme>(() => p.str('scheme', 'TWO_FOLD_STANDARD'));
@@ -274,8 +278,8 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
         halfLife_hr: halfLife,
         dosingInterval_hr: tau,
         noaelAucCap_ugHrMl: cap,
-      }),
-    [startDose, scheme, beta, halfLife, tau, cap]
+      }, t),
+    [startDose, scheme, beta, halfLife, tau, cap, t]
   );
   const reference = res.cohorts[0].fixedTotalReference;
   const intervalNoteId = React.useId();
@@ -285,14 +289,14 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            FIH SAD/MAD 爬坡策略与幂模型非线性参数
+            {t('FIH SAD/MAD 爬坡策略与幂模型非线性参数', 'FIH SAD/MAD escalation and dose nonlinearity')}
           </div>
           <div className="grid grid-cols-3 gap-1">
             {(
               [
-                ['MODIFIED_FIBONACCI', '改良斐波那契'],
-                ['TWO_FOLD_STANDARD', '2× 标准翻倍'],
-                ['ATD_THEN_BOIN', 'ATD → BOIN 示意'],
+                ['MODIFIED_FIBONACCI', t('改良斐波那契', 'Modified Fibonacci')],
+                ['TWO_FOLD_STANDARD', t('2× 标准翻倍', 'Standard doubling')],
+                ['ATD_THEN_BOIN', t('ATD → BOIN 示意', 'ATD → BOIN example')],
               ] as const
             ).map(([id, lbl]) => (
               <button
@@ -306,10 +310,10 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
               </button>
             ))}
           </div>
-          <SliderRow label="Cohort 1 起始剂量" value={startDose} {...sliderDomains.fih_sad_mad_escalation.startDose} onChange={setStartDose} />
-          <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} {...sliderDomains.fih_sad_mad_escalation.beta} onChange={setBeta} />
-          <SliderRow label="消除半衰期 t1/2" value={halfLife} {...sliderDomains.fih_sad_mad_escalation.halfLife} onChange={setHalfLife} />
-          <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} {...sliderDomains.fih_sad_mad_escalation.cap} onChange={setCap} />
+          <SliderRow label={t('Cohort 1 起始剂量', 'Cohort 1 starting dose')} value={startDose} {...sliderDomains.fih_sad_mad_escalation.startDose} onChange={setStartDose} />
+          <SliderRow label={t('剂量比例幂指数 β (1.0=线性)', 'Power exponent β (1.0 = linear)')} value={beta} {...sliderDomains.fih_sad_mad_escalation.beta} onChange={setBeta} />
+          <SliderRow label={t('消除半衰期 t1/2', 'Elimination half-life t1/2')} value={halfLife} {...sliderDomains.fih_sad_mad_escalation.halfLife} onChange={setHalfLife} />
+          <SliderRow label={t('GLP NOAEL 暴露红线 Cap', 'GLP NOAEL exposure cap')} value={cap} {...sliderDomains.fih_sad_mad_escalation.cap} onChange={setCap} />
           <div className="grid grid-cols-3 gap-1.5">
             {[12, 24, 168].map((t) => (
               <button
@@ -326,39 +330,39 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             ))}
           </div>
           <p id={intervalNoteId} className="text-xs text-[#444746]">
-            图中切换间隔时固定首间隔 AUC，隐含的单次总 AUC 随之改变，不能当作同一药物仅改间隔。
+            {t('图中切换间隔时固定首间隔 AUC，隐含的单次总 AUC 随之改变，不能当作同一药物仅改间隔。', 'Changing the interval holds first-interval AUC fixed and changes the implied total single-dose AUC. The graph does not isolate the effect of interval alone.')}
           </p>
         </div>
 
         <div className="space-y-3 lg:col-span-8">
           <div className="grid gap-2.5 sm:grid-cols-3">
             <div className={metricCard}>
-              <div className="text-[11px] text-[#5f6368]">MAD 理论蓄积比 R_ac</div>
+              <div className="text-[11px] text-[#5f6368]">{t('MAD 理论蓄积比 R_ac', 'Theoretical MAD accumulation R_ac')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1967d2]">{res.accumulationRatioRac}×</div>
               <div className="col-span-2 text-[10px] text-[#5f6368]">t1/2={halfLife}h, Q{tau}H</div>
             </div>
             <div className={metricCard}>
-              <div className="text-[11px] text-[#5f6368]">首个超限队列</div>
+              <div className="text-[11px] text-[#5f6368]">{t('首个超限队列', 'First cohort above cap')}</div>
               <div className={`mt-1 font-mono text-lg font-semibold ${res.capStatus === 'ALL_WITHIN' ? 'text-[#137333]' : 'text-[#c5221f]'}`}>
-                {res.stoppingCohortIndex === null ? '未超限' : `Cohort ${res.stoppingCohortIndex}`}
+                {res.stoppingCohortIndex === null ? t('未超限', 'None above cap') : `Cohort ${res.stoppingCohortIndex}`}
               </div>
               <div className="col-span-2 text-[10px] text-[#5f6368]">AUC &gt; {cap} µg·h/mL</div>
             </div>
             <div className={metricCard}>
-              <div className="text-[11px] text-[#5f6368]">未超限队列中的最高剂量</div>
+              <div className="text-[11px] text-[#5f6368]">{t('未超限队列中的最高剂量', 'Highest dose within cap')}</div>
               {res.maxSafeCohortDose_mg === null ? (
-                <div className="mt-1 text-sm font-semibold text-[#c5221f]">无符合条件的队列</div>
+                <div className="mt-1 text-sm font-semibold text-[#c5221f]">{t('无符合条件的队列', 'No eligible cohort')}</div>
               ) : (
                 <div className="mt-1 font-mono text-lg font-semibold text-[#137333]">{res.maxSafeCohortDose_mg} mg</div>
               )}
-              <div className="col-span-2 text-[10px] text-[#5f6368]">仅比较图中队列</div>
+              <div className="col-span-2 text-[10px] text-[#5f6368]">{t('仅比较图中队列', 'Among plotted cohorts')}</div>
             </div>
           </div>
 
           <figure className="flex h-64 flex-col rounded-2xl border border-[#dadce0] bg-white p-3">
             <figcaption className="mb-1 text-xs font-medium text-[#5f6368]">
-              Cohort 1–6 · 首间隔与稳态间隔 AUC
-              <span className="block text-red-800">虚线为 NOAEL 上限 {cap} µg·h/mL</span>
+              {t('Cohort 1–6 · 首间隔与稳态间隔 AUC', 'Cohorts 1–6 · First-interval and steady-state AUC')}
+              <span className="block text-red-800">{t('虚线为 NOAEL 上限', 'Dashed line at NOAEL cap')} {cap} µg·h/mL</span>
             </figcaption>
             <div className="min-h-0 flex-1">
               <ResponsiveContainer width="100%" height="100%">
@@ -369,8 +373,8 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 10 }} />
                   <ReferenceLine y={cap} ifOverflow="extendDomain" className="text-red-800" stroke="currentColor" strokeDasharray="4 4" />
-                  <Line type="monotone" dataKey="sdAuc" name="SAD 首间隔 AUC" stroke="#1a73e8" strokeWidth={2} />
-                  <Line type="monotone" dataKey="madAucSs" name="MAD 稳态间隔 AUC" stroke="#b06000" strokeWidth={2.5} />
+                  <Line type="monotone" dataKey="sdAuc" name={t('SAD 首间隔 AUC', 'SAD first-interval AUC')} stroke="#1a73e8" strokeWidth={2} />
+                  <Line type="monotone" dataKey="madAucSs" name={t('MAD 稳态间隔 AUC', 'MAD steady-state interval AUC')} stroke="#b06000" strokeWidth={2.5} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -378,11 +382,11 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>
-            <p className="mt-1">图中用首间隔 AUC × R_ac 与上限比较，计算前不舍入。单次 AUC₀–∞ 不能再乘 R_ac。固定阶梯未模拟 BOIN 决策、个体滴定或耐受性。</p>
+            <p className="mt-1">{t('图中用首间隔 AUC × R_ac 与上限比较，计算前不舍入。单次 AUC₀–∞ 不能再乘 R_ac。固定阶梯未模拟 BOIN 决策、个体滴定或耐受性。', 'The chart compares first-interval AUC × R_ac with the cap before rounding. Do not multiply single-dose AUC₀–∞ by R_ac. Fixed dose steps omit BOIN decisions, individual titration and tolerability.')}</p>
             {reference && (
               <p className="mt-1">
-                第 1 队列的线性对照按 Q24H 校准。若剂量、F、CL 不变，稳态间隔 AUC 固定为 {reference.steadyIntervalAuc} µg·h/mL。
-                Q{tau}H 时首间隔 AUC 为 {reference.firstIntervalAuc} µg·h/mL，稳态平均浓度为 {reference.averageConc} µg/mL。
+                {t('第 1 队列的线性对照按 Q24H 校准。若剂量、F、CL 不变，稳态间隔 AUC 固定为', 'The linear reference for cohort 1 is calibrated to Q24H. Holding dose, F and CL constant fixes steady-state interval AUC at')} {reference.steadyIntervalAuc} µg·h/mL{t('。', '. At')}
+                Q{tau}{t('H 时首间隔 AUC 为', 'H, first-interval AUC is')} {reference.firstIntervalAuc} {t('µg·h/mL，稳态平均浓度为', 'µg·h/mL and mean steady-state concentration is')} {reference.averageConc} µg/mL{t('。', '.')}
               </p>
             )}
           </div>
@@ -396,6 +400,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 // 40. Pre-IND Safety Margin (Redfern hERG 30x, Species fu Shift & FDA MIST)
 // ============================================================================
 export const FihSafetyMistSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [herg, setHerg] = useState(() => p.num('herg', 8));
   const [cmax, setCmax] = useState(() => p.num('cmax', 3.5));
@@ -413,8 +418,8 @@ export const FihSafetyMistSimulator: React.FC = () => {
         fuToxSpecies: fuA,
         metabolitePctHumanAuc: metPct,
         animalToHumanMetabRatio: metCov,
-      }),
-    [herg, cmax, fuH, fuA, metPct, metCov]
+      }, t),
+    [herg, cmax, fuH, fuA, metPct, metCov, t]
   );
 
   return (
@@ -422,44 +427,44 @@ export const FihSafetyMistSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            Pre-IND hERG / 种属 fu 漂移 / FDA 2020 MIST 核查
+            {t('Pre-IND hERG / 种属 fu 漂移 / FDA 2020 MIST 核查', 'Pre-IND hERG, species differences in fu and MIST (FDA 2020)')}
           </div>
-          <SliderRow label="体外 hERG IC50" value={herg} {...sliderDomains.fih_safety_margin_mist.herg} onChange={setHerg} />
-          <SliderRow label="预测人治疗总 Cmax" value={cmax} {...sliderDomains.fih_safety_margin_mist.cmax} onChange={setCmax} />
-          <SliderRow label="人血浆游离分数 fu_human" value={fuH} {...sliderDomains.fih_safety_margin_mist.fuH} onChange={setFuH} />
-          <SliderRow label="毒理动物游离分数 fu_tox" value={fuA} {...sliderDomains.fih_safety_margin_mist.fuA} onChange={setFuA} />
-          <SliderRow label="人代谢物占总相关暴露 %" value={metPct} {...sliderDomains.fih_safety_margin_mist.metPct} onChange={setMetPct} />
-          <SliderRow label="毒理动物/人代谢物覆盖比" value={metCov} {...sliderDomains.fih_safety_margin_mist.metCov} onChange={setMetCov} />
+          <SliderRow label={t('体外 hERG IC50', 'In vitro hERG IC50')} value={herg} {...sliderDomains.fih_safety_margin_mist.herg} onChange={setHerg} />
+          <SliderRow label={t('预测人治疗总 Cmax', 'Predicted human total therapeutic Cmax')} value={cmax} {...sliderDomains.fih_safety_margin_mist.cmax} onChange={setCmax} />
+          <SliderRow label={t('人血浆游离分数 fu_human', 'Human plasma unbound fraction')} value={fuH} {...sliderDomains.fih_safety_margin_mist.fuH} onChange={setFuH} />
+          <SliderRow label={t('毒理动物游离分数 fu_tox', 'Toxicology species unbound fraction')} value={fuA} {...sliderDomains.fih_safety_margin_mist.fuA} onChange={setFuA} />
+          <SliderRow label={t('人代谢物占总相关暴露 %', 'Metabolite share of human drug-related exposure')} value={metPct} {...sliderDomains.fih_safety_margin_mist.metPct} onChange={setMetPct} />
+          <SliderRow label={t('毒理动物/人代谢物覆盖比', 'Animal/human metabolite coverage')} value={metCov} {...sliderDomains.fih_safety_margin_mist.metCov} onChange={setMetCov} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className={`rounded-2xl border p-3 ${res.passesRedfern30x ? 'border-[#81c995] bg-[#e6f4ea]/60' : 'border-[#f28b82] bg-[#fce8e6]/60'}`}>
-              <div className="text-[11px] text-[#5f6368]">Redfern hERG 边际</div>
+              <div className="text-[11px] text-[#5f6368]">{t('Redfern hERG 边际', 'Redfern hERG margin')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1f1f1f]">{res.hergSafetyMargin}×</div>
-              <div className="text-[10px] text-[#5f6368]">课堂参照 ≥ 30×</div>
+              <div className="text-[10px] text-[#5f6368]">{t('课堂参照 ≥ 30×', 'Exercise reference ≥30×')}</div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
-              <div className="text-[11px] text-[#5f6368]">人游离峰浓 Cmax,u</div>
+              <div className="text-[11px] text-[#5f6368]">{t('人游离峰浓 Cmax,u', 'Human unbound peak Cmax,u')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1967d2]">{res.humanCmaxUnbound_uM} µM</div>
               <div className="text-[10px] text-[#5f6368]">Cmax × fu_human</div>
             </div>
             <div className={`rounded-2xl border p-3 ${res.unboundShiftFactor > 2 ? 'border-[#fdd663] bg-[#fef7e0]/70' : 'border-[#dadce0] bg-white'}`}>
-              <div className="text-[11px] text-[#5f6368]">种属 fu 漂移倍率</div>
+              <div className="text-[11px] text-[#5f6368]">{t('种属 fu 漂移倍率', 'Interspecies fu ratio')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1f1f1f]">{res.unboundShiftFactor}×</div>
               <div className="text-[10px] text-[#5f6368]">fu_human / fu_tox</div>
             </div>
             <div className={`rounded-2xl border p-3 ${res.mistTriggered ? 'border-[#f28b82] bg-[#fce8e6]/60' : 'border-[#81c995] bg-[#e6f4ea]/60'}`}>
-              <div className="text-[11px] text-[#5f6368]">MIST 教学筛查</div>
+              <div className="text-[11px] text-[#5f6368]">{t('MIST 教学筛查', 'MIST screening exercise')}</div>
               <div className="mt-1 font-mono text-base font-semibold text-[#1f1f1f]">
-                {res.mistTriggered ? '触发复核' : '未触发'}
+                {res.mistTriggered ? t('触发复核', 'Review triggered') : t('未触发', 'No trigger')}
               </div>
-              <div className="text-[10px] text-[#5f6368]">≥10% 且覆盖&lt;50%</div>
+              <div className="text-[10px] text-[#5f6368]">{t('≥10% 且覆盖<50%', '≥10% and coverage <50%')}</div>
             </div>
           </div>
 
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">安全药理与 MIST 课堂阈值（倍数或百分比）</div>
+            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('安全药理与 MIST 课堂阈值（倍数或百分比）', 'Safety pharmacology and MIST exercise thresholds (ratios or percentages)')}</div>
             <ResponsiveContainer width="100%" height="90%">
               <BarChart data={res.metrics}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
@@ -467,8 +472,8 @@ export const FihSafetyMistSimulator: React.FC = () => {
                 <YAxis tick={{ fontSize: 10 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <Bar dataKey="value" name="当前输入或计算值" fill="#1a73e8" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="threshold" name="课堂比较阈值" fill="#dadce0" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" name={t('当前输入或计算值', 'Input or estimate')} fill="#1a73e8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="threshold" name={t('课堂比较阈值', 'Exercise threshold')} fill="#dadce0" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

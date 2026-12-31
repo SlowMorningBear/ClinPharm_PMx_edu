@@ -10,6 +10,11 @@ import { questionRevision } from '../web/src/utils/assessment';
 // Exceptions are bound to the precise before/after pair. A later edit requires
 // fresh review. Never waive scoring changes, which need legacy key handling.
 const wordingOnly = new Map<string, string>([
+  ['C57/C57-ISS-1 8c91f619960460a0→9bf0a91563bab626', 'An increase from 24 to 56 is more than double. Same sample sizes and SSE choice.'],
+  ['C70/main ec7ed8edd7f4777a→b0258f729b2e6624', 'Attribute conflicting clearance estimates to the project email. Remove incorrect ratio.'],
+  ['C69/main 1c174f8de0dda3e5→080ed805ac71bb78', '19.4 divided by 4 rounds to 5 from 4.85. Same starting dose and rationale.'],
+  ['C57/main 2f67dbaf49da645b→dff6eaab868bd224', '24 to 60 increases enrollment by a factor of 2.5. Same sampling schedule and sizes.'],
+  ['C56/main 12b4bddba649e91c→8df80a380a417831', '13 mg daily over 14 days is 182 mg, close to 180 mg. The continuous regimen is unchanged.'],
   ['C109/C109-ISS-2 82ad09901b6c132f→e18945a753301a15', 'OFV subtraction order and sign reversed together'],
   ['C109/C109-ISS-4 03d20562b5063750→464be92e6311ce73', 'Same IIV vs CI decision in a shorter prompt'],
 ]);

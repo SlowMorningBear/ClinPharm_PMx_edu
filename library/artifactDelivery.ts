@@ -1,4 +1,5 @@
 import { courseArtifacts, type CourseArtifact } from './courseArtifacts';
+import { englishCourseArtifact } from './courseArtifactsEnglish';
 import type { CaseModule } from './schema/schemas';
 
 export type Snippet = CaseModule['act3Quantitative']['codeSnippets'][number];
@@ -16,25 +17,46 @@ export const nonmemFields: Record<string, string> = {
   BASEM: '基线 M 蛋白', PMA: '月经后年龄（周）', PNA: '出生后年龄', GA: '胎龄', SCR: '血清肌酐',
 };
 
-export function verificationScope(artifact: CourseArtifact): string {
+export const englishNonmemFields: Record<string, string> = {
+  ID: 'Subject ID', TIME: 'Model time', DV: 'Observation or event value', EVID: 'Record type',
+  MDV: 'Missing observation flag', AMT: 'Input amount', RATE: 'Input rate', CMT: 'Compartment number',
+  DVID: 'Observation type', WT: 'Body weight', ALB: 'Albumin', DDIFLG: 'Drug interaction flag',
+  MODRI: 'Renal function group flag', LD_ADEQ: 'Conditioning group', TUMOR_BURDEN: 'Baseline tumor burden',
+  MED_TB: 'Reference tumor burden', ADA_HIGH: 'High titer indicator', ADA_LOW: 'Low titer indicator',
+  FORM: 'Formulation group', FOOD: 'Food status group', ICU: 'Intensive care group',
+  CRCL: 'Creatinine clearance', BMI: 'Body mass index', SEX: 'Sex code', N2IN: 'Needle length group',
+  TRT: 'Treatment group', FLAG: 'Event indicator', IGG_TYPE: 'IgG type', CRP0: 'Baseline CRP',
+  MAYO3: 'Mayo group', ADA: 'Anti-drug antibody flag', LDH: 'Lactate dehydrogenase',
+  BLQ: 'Below quantification limit flag', TSW: 'Switch time', PETCL: 'PET clearance fraction',
+  AGE: 'Age', EGFR: 'Estimated glomerular filtration rate', BASEM: 'Baseline M protein',
+  PMA: 'Postmenstrual age (weeks)', PNA: 'Postnatal age', GA: 'Gestational age', SCR: 'Serum creatinine',
+};
+
+type Locale = 'en' | 'zh';
+function textFor(locale: Locale) {
+  return (zh: string, en: string) => locale === 'en' ? en : zh;
+}
+
+export function verificationScope(artifact: CourseArtifact, locale: Locale = 'zh'): string {
+  const t = textFor(locale);
   switch (artifact.language) {
     case 'NONMEM':
       if (artifact.csv === 'C58_synthetic.csv') {
-        return '已用合成数据核对 SAEM 精修前后的区间覆盖率，未在 NONMEM 中编译或拟合。';
+        return t('已用合成数据核对 SAEM 精修前后的区间覆盖率，未在 NONMEM 中编译或拟合。', 'Interval coverage was checked with synthetic data before and after SAEM refinement. The control stream has not been compiled or fitted in NONMEM.');
       }
       if (artifact.csv === 'C109_synthetic.csv') {
-        return '另用 300 人合成数据对照四个随机效应的 FOCEI 和 SAEM 拟合，未在 NONMEM 中编译或拟合。';
+        return t('另用 300 人合成数据对照四个随机效应的 FOCEI 和 SAEM 拟合，未在 NONMEM 中编译或拟合。', 'FOCEI and SAEM fits with four random effects were compared separately using 300 synthetic participants. The control stream has not been compiled or fitted in NONMEM.');
       }
-      return '已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。';
+      return t('已用 Python 和合成数据复算方程，未在 NONMEM 中编译或拟合。', 'The equations were checked in Python with synthetic data. The control stream has not been compiled or fitted in NONMEM.');
     case 'mrgsolve (R)':
       return artifact.gap === 'bare-model'
-        ? '已用 mrgsolve 1.5.2 编译并检查单位脉冲响应。'
-        : '已用 mrgsolve 1.5.2 运行脚本并检查输出。';
+        ? t('已用 mrgsolve 1.5.2 编译并检查单位脉冲响应。', 'Compiled in mrgsolve 1.5.2 and checked using a unit impulse.')
+        : t('已用 mrgsolve 1.5.2 运行脚本并检查输出。', 'The script ran in mrgsolve 1.5.2 and its output was checked.');
     case 'R (nlme/lme4)':
-      return '已在 R 4.5.0 中试跑并检查输出。版本差异见课件文档。';
+      return t('已在 R 4.5.0 中试跑并检查输出。版本差异见课件文档。', 'Tested in R 4.5.0 with output checks. See the course materials for version differences.');
     case 'Python':
-      return '已用缓存依赖在 Chromium 中试跑并检查输出。模型假设仍需核对。'
-        + (artifact.gap === 'missing-df' ? '本例已在 CPython 3.12.14 中独立复跑。' : '');
+      return t('已用缓存依赖在 Chromium 中试跑并检查输出。模型假设仍需核对。', 'Tested in Chromium with cached dependencies and output checks. Model assumptions still require review.')
+        + (artifact.gap === 'missing-df' ? t('本例已在 CPython 3.12.14 中独立复跑。', ' This example was also run independently in CPython 3.12.14.') : '');
   }
 }
 
@@ -58,8 +80,10 @@ print(res[, columns, drop = FALSE], row.names = FALSE)
   };
 }
 
-export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
-  const artifact = courseArtifacts[caseId];
+export function artifactFiles(caseId: string, snippet: Snippet, index: number, locale: Locale = 'zh') {
+  const t = textFor(locale);
+  const original = courseArtifacts[caseId];
+  const artifact = locale === 'en' ? englishCourseArtifact(caseId, original) : original;
   const stem = `${caseId}_model_${index + 1}`;
   const extension = artifact.gap === 'bare-model' ? 'cpp'
     : artifact.language === 'NONMEM' ? 'ctl'
@@ -73,21 +97,21 @@ export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
   let example: DownloadFile | undefined;
   switch (artifact.gap) {
     case 'bare-model':
-      example = modelExample(stem, source.body, artifact.expected);
-      instructions = `运行示例只需下载 .R 文件。内含模型与合成单位脉冲，仅检查输出列和有限值。若单独下载 .cpp，可在文件所在目录使用 mrgsolve::mread("${stem}", project = ".")。`;
+      example = modelExample(stem, source.body, original.expected);
+      instructions = t(`运行示例只需下载 .R 文件。内含模型与合成单位脉冲，仅检查输出列和有限值。若单独下载 .cpp，可在文件所在目录使用 mrgsolve::mread("${stem}", project = ".")。`, `To run the example, download the .R file alone. It includes the model and a synthetic unit impulse and checks only output columns and finite values. For the separate .cpp file, run mrgsolve::mread("${stem}", project = ".") in its directory.`);
       break;
     case 'missing-data-block':
     case 'missing-csv':
-      instructions = '把控制流和合成 CSV 放到同一目录，保留文件名。' + (caseId === 'C58'
-        ? '本例用 450 个合成个体练习 FOCEI 拟合，固定起效速率。'
-        : '本例用 MAXEVAL=0 检查初值下的模型输出，不优化群体参数。');
+      instructions = t('把控制流和合成 CSV 放到同一目录，保留文件名。', 'Keep the control stream and synthetic CSV together in one directory with their original filenames. ') + (caseId === 'C58'
+        ? t('本例用 450 个合成个体练习 FOCEI 拟合，固定起效速率。', 'Practice fitting with FOCEI on 450 synthetic subjects while keeping the onset rate fixed.')
+        : t('本例用 MAXEVAL=0 检查初值下的模型输出，不优化群体参数。', 'MAXEVAL=0 checks model output at the initial values without optimizing population parameters.'));
       break;
     default:
       instructions = artifact.language === 'Python'
-        ? '首次运行需联网下载运行时和依赖。每次使用独立环境，可取消或下载 .py 在本地运行。'
+        ? t('首次运行需联网下载运行时和依赖。每次使用独立环境，可取消或下载 .py 在本地运行。', 'Connect to the internet on the first run to download the runtime and dependencies. Each run uses a fresh environment. You can cancel or download the .py file to run locally.')
         : artifact.gap === 'missing-object'
-        ? '已内置虚构练习数据。请在新的 R 会话中运行完整脚本，勿代入个人资料。'
-        : '在干净的本地 R 会话中按顺序执行。未显式打印的结果请在控制台查看返回值。';
+        ? t('已内置虚构练习数据。请在新的 R 会话中运行完整脚本，勿代入个人资料。', 'Synthetic practice data are included. Run the full script in a fresh R session and omit personal data.')
+        : t('在干净的本地 R 会话中按顺序执行。未显式打印的结果请在控制台查看返回值。', 'Run in sequence in a fresh local R session. Inspect return values in the console for any results that are not printed.');
   }
   return { artifact, source, template, example, instructions };
 }

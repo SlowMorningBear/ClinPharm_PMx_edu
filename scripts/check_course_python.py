@@ -232,6 +232,7 @@ def main():
         context = browser.new_context(service_workers='block')
         context.route('**/*', local_only)
         page = context.new_page()
+        page.add_init_script("localStorage.setItem('pmx_edu_language_v1', 'zh')")
         page.set_default_timeout(10000)
         page.on('pageerror', lambda error: errors.append(str(error)))
         for case in sorted(sources, key=lambda key: int(key[1:])):

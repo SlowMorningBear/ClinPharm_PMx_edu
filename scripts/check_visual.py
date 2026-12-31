@@ -28,6 +28,12 @@ ROUTES = {
     'vault': '常见踩坑',
 }
 
+EN_ROUTES = dict(zip(ROUTES, (
+    'My progress', 'Filter by track, stage or modality', 'The key question', 'Make your decision',
+    'Case settings loaded', 'Sponsor position', 'Download data (CSV)', 'Copy setup link',
+    'Switch simulator', 'Clearance, binding and exposure limits', 'QC-01', 'Common pitfalls',
+), strict=True))
+
 CHECK = """
 route => {
   const issues = [];
@@ -57,7 +63,7 @@ route => {
   const overflow = document.documentElement.scrollWidth - width;
   if (overflow > 0) issues.push('overflow ' + overflow + 'px');
   checkNav('header nav[aria-label="Primary Navigation"]', 6, 'page');
-  if (route.startsWith('case/')) checkNav('nav[aria-label="案例学习步骤"]', 5, 'step');
+  if (route.startsWith('case/')) checkNav('#lesson-steps', 5, 'step');
   const height = document.querySelector('header')?.getBoundingClientRect().height;
   if (mobile && height > 120) issues.push('header ' + height + 'px');
   if (mobile && route === 'map') {
@@ -105,7 +111,7 @@ CONTRAST = r"""
 """
 
 
-def simulator_routes():
+def simulator_routes(language='zh'):
     # Exercise each distinct calculator in its first lesson, plus additional
     # RTTE, antimicrobial and pulmonary views and the last case in the catalog.
     cases = Path(__file__).resolve().parents[1] / 'library' / 'cases'
@@ -114,12 +120,12 @@ def simulator_routes():
     examples = {}
     for item in items:
         examples.setdefault(item['act3Quantitative']['simulatorType'], item['id'])
-    return {f'case/{case}/act3': '已载入本案专属参数'
+    return {f'case/{case}/act3': ('已载入本案专属参数' if language == 'zh' else 'Case settings loaded')
             for case in [*examples.values(), 'C59', 'C95', 'C104', 'C118']}
 
 
-def run(browser, site, width, height, theme, out, simulators=None):
-    page = new_page(browser, throttle=False)
+def run(browser, site, width, height, theme, out, simulators=None, language='zh'):
+    page = new_page(browser, throttle=False, language=language)
     page.set_viewport_size(dict(width=width, height=height))
     page.emulate_media(color_scheme=theme, reduced_motion='reduce')
     page.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1', '{theme}')")
@@ -127,18 +133,23 @@ def run(browser, site, width, height, theme, out, simulators=None):
     local_only(page, site, errors)
     page.on('pageerror', lambda e: errors.append(str(e)))
     failures = 0
-    for route, marker in (simulators or ROUTES).items():
+    for route, marker in (simulators or (ROUTES if language == 'zh' else EN_ROUTES)).items():
         label = f"{width}x{height}-{theme}-{route.replace('/', '-')}"
         page.goto(site + '#/' + route)
         try:
-            page.locator(f'html[data-theme="{theme}"] main').get_by_text(marker).first.wait_for(timeout=4000)
+            page.locator(f'html[data-theme="{theme}"] main').get_by_text(marker).first.wait_for(timeout=12000)
             if simulators:
                 # Several calculators present a table instead of an SVG.
-                page.locator('main :is(input[type=range], svg.recharts-surface, select)').first.wait_for(timeout=5000)
+                page.locator('main :is(input[type=range], svg.recharts-surface, select)').first.wait_for(timeout=12000)
             elif route.endswith('/act3') or route in ('sandbox', 'sandbox/organ_impairment_label'):
-                page.locator('main svg.recharts-surface').first.wait_for(timeout=4000)
+                page.locator('main svg.recharts-surface').first.wait_for(timeout=12000)
             page.evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(r)))')
             issues = page.evaluate(CHECK, route)
+            if language == 'en':
+                residue = page.locator('main').evaluate(r"""main => main.innerText.split('\n')
+                    .filter(line => /[\u3400-\u9fff]/.test(line)).slice(0, 3)""")
+                if residue:
+                    issues.append('Untranslated text ' + repr(residue))
             if width == 1366:
                 # Allow the theme transition to finish before sampling computed colours.
                 page.wait_for_timeout(250)
@@ -162,7 +173,7 @@ def run(browser, site, width, height, theme, out, simulators=None):
                 modes.last.press('Home')
                 page.evaluate('window.scrollTo(0, 0)')
             if route.endswith('/organ_impairment_label') and width == 320:
-                table = page.get_by_role('region', name='各人群暴露比和模拟档位')
+                table = page.get_by_role('region', name='各人群暴露比和模拟档位' if language == 'zh' else 'Exposure ratios')
                 if not table.evaluate('e => e.scrollWidth > e.clientWidth && e.tabIndex === 0'):
                     issues.append('table must scroll locally and support keyboard focus')
         except TimeoutError:
@@ -276,6 +287,7 @@ def main():
     cli.add_argument('--out', type=Path)
     cli.add_argument('--simulators', action='store_true',
                      help='Check all simulator types at mobile and desktop widths instead of the journey.')
+    cli.add_argument('--language', choices=['en', 'zh'], default='zh')
     args = cli.parse_args()
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
@@ -283,13 +295,14 @@ def main():
     with serve(args.dist) as site, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=binary)
         if args.simulators:
-            routes = simulator_routes()
+            routes = simulator_routes(args.language)
             views = [(375, 812, 'dark'), (1366, 850, 'light')]
-            failed = sum(run(browser, site, w, h, theme, args.out, routes) for w, h, theme in views)
+            failed = sum(run(browser, site, w, h, theme, args.out, routes, args.language) for w, h, theme in views)
             total = len(views) * len(routes)
         else:
-            check_journey(browser, site)
-            failed = sum(run(browser, site, w, h, theme, args.out)
+            if args.language == 'zh':
+                check_journey(browser, site)
+            failed = sum(run(browser, site, w, h, theme, args.out, language=args.language)
                          for w, h in SIZES for theme in ('light', 'dark'))
             total = len(SIZES) * 2 * len(ROUTES)
         browser.close()

@@ -99,8 +99,11 @@ def local_only(page, site, errors):
     page.route('https://**/*', handle)
 
 
-def new_page(browser, *, throttle=True, legacy_fonts=False):
+def new_page(browser, *, throttle=True, legacy_fonts=False, language='zh'):
     p = browser.new_page(viewport={'width': 1280, 'height': 900})
+    # Existing benchmark and locale-specific journeys use Chinese text markers.
+    if language == 'zh':
+        p.add_init_script("localStorage.setItem('pmx_edu_language_v1', 'zh')")
     p.set_default_timeout(15000)
     if legacy_fonts:
         # Historical benchmark builds requested this stylesheet. Keep that comparison reproducible.
@@ -117,7 +120,8 @@ def check_resources(rows, route):
     paths = [r['path'] for r in rows]
     assert all(r['encoded'] > 0 for r in rows) and len(paths) == len(set(paths)), rows
     for name in ['guidances-', 'precedents-']:
-        assert sum('/' + name in f for f in paths) == int(route == 'act4'), paths
+        # The current build lazy-loads the source and translation together.
+        assert sum('/' + name in f for f in paths) == (2 if route == 'act4' else 0), paths
     if route == 'home':
         assert all(not any(key in f for key in ['RadarChart-', 'generateCategoricalChart-', 'charts-vendor-'])
                    for f in paths), paths

@@ -1,3 +1,4 @@
+import { useLanguage, useText } from '../i18n';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -40,7 +41,7 @@ import {
   ZAxis,
 } from 'recharts';
 import {
-  ARCHETYPE_CATALOG,
+  campaignArchetypes,
   PHASE3_RULES,
   STAGE3_RULES,
   CAMPAIGN_STARTS,
@@ -71,7 +72,7 @@ import {
 } from '@web/engine/campaignEngine';
 
 import {
-  exportCampaignRun, importCampaignRun, initialCampaignDrafts, lockCampaignStage, reopenCampaignStage, runCampaign,
+  campaignErrorText, displayCampaignReplay, exportCampaignRun, importCampaignRun, initialCampaignDrafts, lockCampaignStage, reopenCampaignStage, runCampaign,
   type CampaignAction, type CampaignConfig, type CampaignDrafts, type ImportedCampaign, type StageNumber,
 } from '@web/engine/campaignRun';
 import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
@@ -88,15 +89,6 @@ type ActiveStep =
   | 'STAGE_7'
   | 'STAGE_8';
 
-const CONFOUNDER_ZH: Record<string, string> = {
-  FORMULATION_SHIFT: '商业剂型/工艺批切换引起 F_rel 相对生物利用度偏移',
-  FOOD_EFFECT_FED: '临床站点改为餐后服药引发强正食物效应',
-  METABOLIC_OR_ADA_CL_SHIFT: 'CYP3A4 抑制 / UGT1A1 弱代谢 / 高滴度 ADA 引发清除率偏移',
-  WEIGHT_OR_RENAL_CL_SHIFT: '显著体重/肾功能（中度肾损或 ICU ARC）改变清除率',
-  BIOANALYTICAL_ASSAY_DRIFT: '未交叉验证的区域 CRO 生物分析实验室系统测定偏倚',
-  NONLINEAR_SAT_OR_TMDD: '低剂量 TMDD 靶点介导非线性清除/高剂量饱和',
-};
-
 function displayPct(pct: number | null): string {
   if (pct == null || !Number.isFinite(pct)) return '—';
   const rounded = Number(pct.toFixed(2));
@@ -108,27 +100,28 @@ function displayPct(pct: number | null): string {
 }
 
 function Phase3Result({ plan }: { plan: Phase3Plan }) {
+  const t = useText();
   const { phase3PlanStatus, expectedIttPct, recommendedPhase3N, assuranceAtRecommendedNPct } = plan;
   if (phase3PlanStatus === 'REACHED' && recommendedPhase3N != null && assuranceAtRecommendedNPct != null) {
     return (
       <span className="font-bold text-emerald-700">
-        达标 · 总 N={recommendedPhase3N}（每组 {recommendedPhase3N / 2}） · 回代 {displayPct(assuranceAtRecommendedNPct)}
+        {t('达标 · 总 N=', 'Target met · Total N=')}{recommendedPhase3N}{t('（每组', ' (per arm')} {recommendedPhase3N / 2}{t('） · 回代', ') · Verified probability')} {displayPct(assuranceAtRecommendedNPct)}
       </span>
     );
   }
   if (phase3PlanStatus === 'OUT_OF_RANGE') {
-    return <span>范围内未达标 · 总 N={PHASE3_RULES.maxTotalN} 时为 {displayPct(plan.assuranceAtMaxNPct)}</span>;
+    return <span>{t('范围内未达标 · 总 N=', 'Target missed · Total N=')}{PHASE3_RULES.maxTotalN} {t('时为', 'gives')} {displayPct(plan.assuranceAtMaxNPct)}</span>;
   }
   if (phase3PlanStatus === 'UNREACHABLE' && expectedIttPct != null) {
     return (
       <span>
-        模型下不可达 · {expectedIttPct <= PHASE3_RULES.comparatorPct
-          ? 'ITT 响应未超过对照'
-          : `保留不确定性后的概率极限为 ${displayPct(plan.assuranceLimitPct)}`}
+        {t('模型下不可达 ·', 'Unattainable in this model ·')} {expectedIttPct <= PHASE3_RULES.comparatorPct
+          ? t('ITT 响应未超过对照', 'ITT response does not exceed control')
+          : t(`保留不确定性后的概率极限为 ${displayPct(plan.assuranceLimitPct)}`, `Probability limit with residual uncertainty is ${displayPct(plan.assuranceLimitPct)}`)}
       </span>
     );
   }
-  return <span>输入不足或无效，无法计算</span>;
+  return <span>{t('输入不足或无效，无法计算', 'Insufficient or invalid inputs')}</span>;
 }
 
 export interface CampaignSimulatorViewProps {
@@ -168,12 +161,23 @@ const CampaignSession: React.FC<{
   changeConfig: (patch: Partial<CampaignConfig>) => void;
   onCampaignComplete?: CampaignSimulatorViewProps['onCampaignComplete'];
 }> = ({ config, changeConfig, onCampaignComplete }) => {
+  const t = useText();
+  const language = useLanguage();
+  const confounders: Record<string, string> = {
+    FORMULATION_SHIFT: t('商业剂型/工艺批切换引起 F_rel 相对生物利用度偏移', 'Commercial formulation or process change shifts relative bioavailability (Frel)'),
+    FOOD_EFFECT_FED: t('临床站点改为餐后服药引发强正食物效应', 'Dosing after meals at the site causes a strong positive food effect'),
+    METABOLIC_OR_ADA_CL_SHIFT: t('CYP3A4 抑制 / UGT1A1 弱代谢 / 高滴度 ADA 引发清除率偏移', 'CYP3A4 inhibition, poor UGT1A1 metabolism or high ADA titers alter clearance'),
+    WEIGHT_OR_RENAL_CL_SHIFT: t('显著体重/肾功能（中度肾损或 ICU ARC）改变清除率', 'Body weight or renal function (moderate impairment or ICU ARC) affects clearance'),
+    BIOANALYTICAL_ASSAY_DRIFT: t('未交叉验证的区域 CRO 生物分析实验室系统测定偏倚', 'Systematic assay bias at a regional CRO laboratory without cross-validation'),
+    NONLINEAR_SAT_OR_TMDD: t('低剂量 TMDD 靶点介导非线性清除/高剂量饱和', 'Nonlinear target-mediated clearance at low doses and saturation at high doses'),
+  };
   const { archetype, seed, difficulty, startStage, portfolioMode } = config;
   const start = CAMPAIGN_STARTS[startStage];
   const [step, setStep] = useState<ActiveStep>('SETUP');
   const [copiedWarRoomUrl, setCopiedWarRoomUrl] = useState(false);
   const [manualShareUrl, setManualShareUrl] = useState('');
-  const [importedReplay, setImportedReplay] = useState<ImportedCampaign | null>(null);
+  const [savedReplay, setImportedReplay] = useState<ImportedCampaign | null>(null);
+  const importedReplay = useMemo(() => savedReplay && displayCampaignReplay(savedReplay, language), [savedReplay, language]);
   const [importErrorZh, setImportErrorZh] = useState('');
   const [runId, setRunId] = useState('');
   const lastRecordedKeyRef = useRef('');
@@ -183,7 +187,7 @@ const CampaignSession: React.FC<{
     asset, stage1: s1Out, stage2: s2Out, stage3: s3Out, stage4: s4Out, stage5: s5Out,
     stage6: s6Out, stage7: s7Out, uspiAudit: uspiOut, portfolioOutcome: portfolioOut,
     stage7Irs, uspiClauses, evidenceState, hud, scorecard: finalScorecard,
-  } = useMemo(() => runCampaign(config, actions), [config, actions]);
+  } = useMemo(() => runCampaign(config, actions, language), [config, actions, language]);
 
   const defaults = () => initialCampaignDrafts(portfolioMode, asset.physics.fmMajorPathway);
   const [draft, setDraft] = useState<CampaignDrafts>(defaults);
@@ -208,20 +212,20 @@ const CampaignSession: React.FC<{
   const s3Locked = Boolean(s3Out);
   const s4Locked = Boolean(s4Out);
   const liveS3 = useMemo(
-    () => s3Out ?? evaluateStage3PopPkLab(asset, s3Spec, { stage1: s1Out, stage2: s2Out }),
-    [s3Out, asset, s3Spec, s1Out, s2Out]
+    () => s3Out ?? evaluateStage3PopPkLab(asset, s3Spec, { stage1: s1Out, stage2: s2Out }, language),
+    [s3Out, asset, s3Spec, s1Out, s2Out, language]
   );
-  const liveS4 = useMemo(() => s4Out ?? evaluateStage4Crises(asset, s4Dec), [s4Out, asset, s4Dec]);
+  const liveS4 = useMemo(() => s4Out ?? evaluateStage4Crises(asset, s4Dec, language), [s4Out, asset, s4Dec, language]);
   const stage5Arms = useMemo(() => s5Out?.arms ?? simulateStage5DoseArms(asset, evidenceState),
     [s5Out, asset, evidenceState]);
 
-  const stage2Shock = useMemo(() => getStage2ShockInfo(asset), [asset]);
-  const stage4CmcCopy = useMemo(() => getStage4CmcCrisisCopy(asset), [asset]);
+  const stage2Shock = useMemo(() => getStage2ShockInfo(asset, language), [asset, language]);
+  const stage4CmcCopy = useMemo(() => getStage4CmcCrisisCopy(asset, language), [asset, language]);
   const stage4ExtraCopy = useMemo(
-    () => getStage4ExtraCrisisCopy(asset.physics.stage4ExtraCrisisId),
-    [asset]
+    () => getStage4ExtraCrisisCopy(asset.physics.stage4ExtraCrisisId, language),
+    [asset, language]
   );
-  const stage6PillarCopy = useMemo(() => getStage6ModalityPillarCopy(asset), [asset]);
+  const stage6PillarCopy = useMemo(() => getStage6ModalityPillarCopy(asset, language), [asset, language]);
 
   useEffect(() => {
     if (step !== 'STAGE_8' || !finalScorecard || !onCampaignComplete || !runId) return;
@@ -245,7 +249,7 @@ const CampaignSession: React.FC<{
 
   const handleExportReplay = () => {
     if (!finalScorecard) return;
-    const snap = exportCampaignRun(config, actions);
+    const snap = exportCampaignRun(config, actions, undefined, language);
     const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -293,15 +297,15 @@ const CampaignSession: React.FC<{
   );
 
   const STEPS_NAV: Array<{ id: ActiveStep; label: string; done: boolean }> = [
-    { id: 'SETUP', label: '0. 资产建档', done: step !== 'SETUP' },
-    { id: 'STAGE_1', label: '1. FIH 转化', done: !!s1Out },
-    { id: 'STAGE_2', label: '2. SAD/MAD 冲击', done: !!s2Out },
-    { id: 'STAGE_3', label: '3. PopPK 协变量工坊', done: !!s3Out },
-    { id: 'STAGE_4', label: '4. 跨部门三联危机', done: !!s4Out },
-    { id: 'STAGE_5', label: '5. 虚拟 Ph2b & PTRS', done: !!s5Out },
-    { id: 'STAGE_6', label: '6. 六大临药支柱', done: !!s6Out },
-    { id: 'STAGE_7', label: '7. FDA 48h IR 博弈', done: !!s7Out },
-    { id: 'STAGE_8', label: '8. 终审与 USPI 揭晓', done: !!finalScorecard },
+    { id: 'SETUP', label: t('0. 资产建档', '0. Asset setup'), done: step !== 'SETUP' },
+    { id: 'STAGE_1', label: t('1. FIH 转化', '1. FIH translation'), done: !!s1Out },
+    { id: 'STAGE_2', label: t('2. SAD/MAD 冲击', '2. SAD/MAD event'), done: !!s2Out },
+    { id: 'STAGE_3', label: t('3. PopPK 协变量工坊', '3. PopPK covariates'), done: !!s3Out },
+    { id: 'STAGE_4', label: t('4. 跨部门三联危机', '4. Three team decisions'), done: !!s4Out },
+    { id: 'STAGE_5', label: t('5. 虚拟 Ph2b & PTRS', '5. Phase IIb & PTRS'), done: !!s5Out },
+    { id: 'STAGE_6', label: t('6. 六大临药支柱', '6. Clinical pharmacology'), done: !!s6Out },
+    { id: 'STAGE_7', label: t('7. FDA 48h IR 博弈', '7. FDA 48 h requests'), done: !!s7Out },
+    { id: 'STAGE_8', label: t('8. 终审与 USPI 揭晓', '8. Decision & USPI'), done: !!finalScorecard },
   ];
 
   return (
@@ -311,16 +315,16 @@ const CampaignSession: React.FC<{
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0]">
               <Gamepad2 className="h-3.5 w-3.5" />
-              Campaign War Room · 9 大原型 × 8 阶段 · 教学规则模拟
+              {t('Campaign War Room · 9 大原型 × 8 阶段 · 教学规则模拟', 'Campaign War Room · 9 archetypes × 8 stages · Teaching simulation')}
             </div>
             <h1 className="mt-2.5 font-display text-xl font-semibold tracking-tight text-[#1f1f1f] sm:text-2xl">
               {asset.physics.codeName} · {asset.physics.modalityLabel} ({asset.physics.taLabel})
             </h1>
             <p className="mt-1 text-xs text-[#5f6368]">
-              {asset.physics.competitorBenchmark} · 随机种子{' '}
-              <span className="font-mono font-semibold text-[#1967d2]">#{seed}</span> · 难度：
+              {asset.physics.competitorBenchmark} {t('· 随机种子', '· Seed')}{' '}
+              <span className="font-mono font-semibold text-[#1967d2]">#{seed}</span> {t('· 难度：', '· Difficulty ')}
               <span className="font-semibold text-[#1f1f1f]">
-                {difficulty === 'PRINCIPAL_HARDCORE' ? 'VP/Principal 硬核模式' : '标准实战模式'}
+                {difficulty === 'PRINCIPAL_HARDCORE' ? t('VP/Principal 硬核模式', 'VP/Principal') : t('标准实战模式', 'Standard')}
               </span>
             </p>
           </div>
@@ -330,7 +334,7 @@ const CampaignSession: React.FC<{
               className="inline-flex items-center gap-1.5 rounded-full bg-[#1a73e8] px-4 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-[#1557b0]"
             >
               <Dices className="h-3.5 w-3.5" />
-              随机新分子
+              {t('随机新分子', 'Random compound')}
             </button>
             <button
               type="button"
@@ -351,12 +355,12 @@ const CampaignSession: React.FC<{
               {copiedWarRoomUrl ? (
                 <>
                   <Check className="h-3.5 w-3.5 text-[#137333]" />
-                  已复制开局链接
+                  {t('已复制开局链接', 'Setup link copied')}
                 </>
               ) : (
                 <>
                   <Link2 className="h-3.5 w-3.5" />
-                  复制开局链接
+                  {t('复制开局链接', 'Copy setup link')}
                 </>
               )}
             </button>
@@ -366,7 +370,7 @@ const CampaignSession: React.FC<{
                 className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] bg-white px-4 py-2 text-xs font-medium text-[#444746] transition hover:bg-[#f8f9fa]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                重新建档
+                {t('重新建档', 'New setup')}
               </button>
             )}
           </div>
@@ -374,59 +378,58 @@ const CampaignSession: React.FC<{
 
         {manualShareUrl && (
           <label className="mt-3 block text-xs">
-            浏览器未允许自动复制，请手动复制开局链接。
+            {t('浏览器未允许自动复制，请手动复制开局链接。', 'Your browser blocked automatic copying. Copy the setup link manually.')}
             <input readOnly onFocus={(e) => e.target.select()} value={manualShareUrl} className="block w-full rounded border p-2" />
           </label>
         )}
         {step === 'SETUP' ? (
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#dadce0] pt-3 text-sm">
-            <p>初次体验可沿用当前设置，或在下方更换分子和起始阶段。</p>
+            <p>{t('初次体验可沿用当前设置，或在下方更换分子和起始阶段。', 'Start with the current settings or change the compound and starting stage below.')}</p>
             <button className="min-h-10 font-semibold text-[#0b57d0] hover:underline"
               onClick={() => document.getElementById('campaign-start')?.focus()}>
-              跳到开局确认 ↓
+              {t('跳到开局确认 ↓', 'Review setup ↓')}
             </button>
           </div>
         ) : (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            <HudStat icon={Clock} label="累计研发耗时" value={`${hud.months} 月`} tone="sky" />
-            <HudStat icon={DollarSign} label="累计临药/临床经费" value={`$${hud.budget}M`} tone="amber" />
-            <HudStat icon={ShieldCheck} label="FDA 监管信任度" value={`${hud.regTrust}/100`} tone={hud.regTrust >= 70 ? 'emerald' : hud.regTrust >= 50 ? 'amber' : 'rose'} />
-            <HudStat icon={Users} label="跨部门协作信任" value={`${hud.opsTrust}/100`} tone={hud.opsTrust >= 70 ? 'emerald' : 'amber'} />
-            <HudStat icon={FlaskConical} label="PopPK 模型可信度" value={`${hud.modelCred}/100`} tone={hud.modelCred >= 70 ? 'emerald' : hud.modelCred >= 50 ? 'amber' : 'rose'} />
+            <HudStat icon={Clock} label={t('累计研发耗时', 'Development time')} value={t(`${hud.months} 月`, `${hud.months} mo`)} tone="sky" />
+            <HudStat icon={DollarSign} label={t('累计临药/临床经费', 'Clinical spending')} value={`$${hud.budget}M`} tone="amber" />
+            <HudStat icon={ShieldCheck} label={t('FDA 监管信任度', 'FDA trust')} value={`${hud.regTrust}/100`} tone={hud.regTrust >= 70 ? 'emerald' : hud.regTrust >= 50 ? 'amber' : 'rose'} />
+            <HudStat icon={Users} label={t('跨部门协作信任', 'Team trust')} value={`${hud.opsTrust}/100`} tone={hud.opsTrust >= 70 ? 'emerald' : 'amber'} />
+            <HudStat icon={FlaskConical} label={t('PopPK 模型可信度', 'PopPK credibility')} value={`${hud.modelCred}/100`} tone={hud.modelCred >= 70 ? 'emerald' : hud.modelCred >= 50 ? 'amber' : 'rose'} />
           </div>
         )}
 
         {/* Cross-Stage Compounding Evidence Strip */}
         {step !== 'SETUP' && (
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-[11px] text-[#444746]">
-            <span className="font-semibold text-[#1967d2]">实时因果证据链：</span>
+            <span className="font-semibold text-[#1967d2]">{t('实时因果证据链：', 'Evidence so far ')}</span>
             <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
-              模拟可信度等级 {evidenceState.middCredibilityTier}
+              {t('模拟可信度等级', 'Credibility tier')} {evidenceState.middCredibilityTier}
             </span>
             <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
-              暴露偏倚：{evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
+              {t('暴露偏倚：', 'Exposure bias ')}{evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
               {evidenceState.signedExposureBiasPct}%
             </span>
             <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
-              综合不确定度 ω：{evidenceState.effectiveUncertaintyOmegaPct}%
+              {t('综合不确定度 ω：', 'Overall uncertainty ω ')}{evidenceState.effectiveUncertaintyOmegaPct}%
             </span>
             <span className="rounded-full bg-[#f0f4f9] px-2.5 py-0.5 font-mono text-[#1f1f1f]">
-              Backfill：{evidenceState.backfillEvidenceStrength}
+              {t('Backfill：', 'Backfill ')}{evidenceState.backfillEvidenceStrength}
             </span>
             {evidenceState.activeDeficiencies.length > 0 && (
               <span className="rounded-full bg-[#fce8e6] px-2.5 py-0.5 font-semibold text-[#c5221f]">
-                携带上游隐患：{evidenceState.activeDeficiencies.length} 项
+                {t('携带上游隐患：', 'Open issues ')}{evidenceState.activeDeficiencies.length} {t('项', ' total')}
               </span>
             )}
           </div>
         )}
 
         <p className="mt-3 text-xs leading-relaxed text-slate-600">
-          本局从 Stage {start.first} 开始。面板含开局前已耗用的 {start.months} 月和 ${start.budget}M，
-          效率分仅比较剩余阶段（基准 {start.remainingMonths} 月、${start.remainingBudget}M）。
-          {start.first > 1 && '跳过的阶段没有已完成的评审记录，也不计奖励。'}
-          {start.first === 5 && '未提供 Stage 3 模型依据，本局不授予高可信度或模型强辩资格。'}
-          {start.first === 5 && portfolioMode && '组合事件仅在 Stage 4 生效，本局不计组合结果。'}
+          {t('本局从 Stage', 'Starting at Stage')} {start.first} {t('开始。面板含开局前已耗用的', '. Totals include')} {start.months} {t('月和 $', 'mo and $')}{start.budget}{t('M， 效率分仅比较剩余阶段（基准', 'M already spent. Efficiency covers only the remaining stages (benchmark')} {start.remainingMonths} {t('月、$', 'mo and $')}{start.remainingBudget}{t('M）。', 'M).')}
+          {start.first > 1 && t('跳过的阶段没有已完成的评审记录，也不计奖励。', ' Skipped stages have no review record and earn no bonus.')}
+          {start.first === 5 && t('未提供 Stage 3 模型依据，本局不授予高可信度或模型强辩资格。', ' No Stage 3 evidence is available for high credibility or a strong model-based defense.')}
+          {start.first === 5 && portfolioMode && t('组合事件仅在 Stage 4 生效，本局不计组合结果。', ' The portfolio event applies only to Stage 4 and is excluded from this run.')}
         </p>
         {/* 9-Step Progress Strip */}
         {step !== 'SETUP' && <div className="mt-4 flex flex-wrap gap-1.5">
@@ -448,13 +451,13 @@ const CampaignSession: React.FC<{
         </div>}
         {actions.length > 0 && (
           <details className="mt-3 text-xs text-slate-700">
-            <summary className="cursor-pointer font-semibold">重做已锁定的阶段</summary>
-            <p className="my-2">选择后会解除该阶段的锁定，清除后续选择和得分。已完成的战绩会保留。</p>
+            <summary className="cursor-pointer font-semibold">{t('重做已锁定的阶段', 'Reopen a locked stage')}</summary>
+            <p className="my-2">{t('选择后会解除该阶段的锁定，清除后续选择和得分。已完成的战绩会保留。', 'Reopening a stage clears later choices and scores. Completed run records are retained.')}</p>
             <div className="flex flex-wrap gap-2">
               {actions.map((action) => (
                 <button key={action.stage} type="button" onClick={() => redo(action)}
                   className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 hover:bg-slate-50">
-                  重做 Stage {action.stage}
+                  {t('重做 Stage', 'Reopen Stage')} {action.stage}
                 </button>
               ))}
             </div>
@@ -471,10 +474,10 @@ const CampaignSession: React.FC<{
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  选择开发原型和难度
+                  {t('选择开发原型和难度', 'Choose an archetype and difficulty')}
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  数据由原型参数与随机种子生成。剂量选项、模型指标、监管反馈、预算和评分均服务于教学推演，不用于实际用药或研究设计。
+                  {t('数据由原型参数与随机种子生成。剂量选项、模型指标、监管反馈、预算和评分均服务于教学推演，不用于实际用药或研究设计。', 'Archetype parameters and a random seed generate the data. Doses, metrics, regulatory responses, budgets and scores are educational. Do not use them for dosing or study design.')}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -487,7 +490,7 @@ const CampaignSession: React.FC<{
                       : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                   }`}
                 >
-                  {portfolioMode ? '🏢 双管线组合博弈：已开启' : '🏢 开启双管线组合模式'}
+                  {portfolioMode ? t('🏢 双管线组合博弈：已开启', '🏢 Portfolio mode on') : t('🏢 开启双管线组合模式', '🏢 Enable portfolio mode')}
                 </button>
                 <div className="flex items-center gap-1 rounded-full bg-[#f0f4f9] p-1">
                   {(['STANDARD', 'PRINCIPAL_HARDCORE'] as CampaignDifficulty[]).map((d) => (
@@ -498,13 +501,13 @@ const CampaignSession: React.FC<{
                         difficulty === d ? 'bg-[#1a73e8] text-white shadow-sm' : 'text-[#444746] hover:text-[#1f1f1f]'
                       }`}
                     >
-                      {d === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
+                      {d === 'STANDARD' ? t('标准实战', 'Standard') : t('Principal 硬核', 'Principal')}
                     </button>
                   ))}
                 </div>
                 <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                   <Upload className="h-3.5 w-3.5 text-pharma-700" />
-                  导入历史战报 JSON
+                  {t('导入历史战报 JSON', 'Import run JSON')}
                   <input
                     type="file"
                     accept="application/json"
@@ -521,7 +524,7 @@ const CampaignSession: React.FC<{
 
             {importErrorZh && (
               <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
-                {importErrorZh}
+                {campaignErrorText(importErrorZh, language)}
               </div>
             )}
 
@@ -529,35 +532,38 @@ const CampaignSession: React.FC<{
               <div className="mt-3 rounded-xl border border-emerald-300 bg-emerald-50/70 p-4 text-xs text-emerald-950 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <strong>
-                    📂 已载入历史战报快照：{importedReplay.codeName} (#{importedReplay.seed}) · 评级 {importedReplay.letterGrade} ({importedReplay.overallScore}/100) · {importedReplay.verdictTitleZh}
+                    {t('📂 已载入历史战报快照：', '📂 Loaded run · ')}{importedReplay.codeName} (#{importedReplay.seed}{t(') · 评级', ') · Grade')} {importedReplay.letterGrade} ({importedReplay.overallScore}/100) · {importedReplay.schemaVersion === 'WAR_ROOM_V4' && language === 'en' ? importedReplay.verdict.replaceAll('_', ' ') : importedReplay.verdictTitleZh}
                   </strong>
                   <button
                     type="button"
                     onClick={() => setImportedReplay(null)}
                     className="rounded bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200"
                   >
-                    关闭回放
+                    {t('关闭回放', 'Close replay')}
                   </button>
                 </div>
                 <div className="font-mono text-[11px]">
-                  假设获批后的模拟峰值销售 ${importedReplay.peakSalesEstimateB}B/yr · 总耗时 {importedReplay.totalMonths} 月 · 经费 ${importedReplay.totalBudgetM}M · PMR {importedReplay.pmrCount} 项
+                  {t('假设获批后的模拟峰值销售 $', 'Simulated peak sales if approved — $')}{importedReplay.peakSalesEstimateB}{t('B/yr · 总耗时', 'B/yr · Time')} {importedReplay.totalMonths} {t('月 · 经费 $', 'mo · Cost $')}{importedReplay.totalBudgetM}M · PMR {importedReplay.pmrCount} {t('项', ' total')}
                 </div>
                 {importedReplay.schemaVersion === 'WAR_ROOM_V4' ? (
-                  <p>V4 历史快照仅供查看，缺少有序动作，无法重演。导入不会新增战绩。</p>
+                  <p>{t('V4 历史快照仅供查看，缺少有序动作，无法重演。导入不会新增战绩。', 'V4 reports are read-only snapshots without ordered actions. Importing adds no new result.')}</p>
                 ) : (
                   <div className="space-y-1">
-                    <p>引擎 {importedReplay.engineVersion} 已按顺序重演 {importedReplay.actions.length} 个阶段，结果一致。导入不会新增战绩。</p>
-                    <p>{importedReplay.difficulty} · {importedReplay.startStage} · {importedReplay.portfolioMode ? '组合模式' : '单管线'}</p>
+                    <p>{t('引擎', 'Engine')} {importedReplay.engineVersion} {t('已按顺序重演', 'verified')} {importedReplay.actions.length} {t('个阶段，结果一致。导入不会新增战绩。', 'stages in order. Results match. Importing adds no new result.')}</p>
+                    <p>{importedReplay.difficulty} · {importedReplay.startStage} · {importedReplay.portfolioMode ? t('组合模式', 'Portfolio mode') : t('单管线', 'Single program')}</p>
                     <ReplaySteps key={importedReplay.exportedAt} replay={importedReplay} />
                   </div>
                 )}
                 <details>
-                  <summary className="cursor-pointer">查看事件轨迹</summary>
+                  <summary className="cursor-pointer">{importedReplay.schemaVersion === 'WAR_ROOM_V4'
+                    ? t('查看原始战报记录', 'View original report text in its saved language')
+                    : t('查看事件轨迹', 'View event history')}</summary>
                   {importedReplay.causalChainTrace.map((event, i) => (
                     <p key={i}>{event.stage} · {event.eventZh} · {event.downstreamImpactZh}</p>
                   ))}
+                  {importedReplay.schemaVersion === 'WAR_ROOM_V4' && importedReplay.uspiAuditSummaryZh}
                 </details>
-                {importedReplay.uspiAuditSummaryZh && (
+                {importedReplay.schemaVersion !== 'WAR_ROOM_V4' && importedReplay.uspiAuditSummaryZh && (
                   <div className="text-[11px]">{importedReplay.uspiAuditSummaryZh}</div>
                 )}
                 <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg bg-slate-950 p-2.5 font-mono text-[11px] text-slate-200">
@@ -567,7 +573,7 @@ const CampaignSession: React.FC<{
             )}
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {ARCHETYPE_CATALOG.map((item) => {
+              {campaignArchetypes(language).map((item) => {
                 const selected = archetype === item.id;
                 return (
                   <button
@@ -600,23 +606,23 @@ const CampaignSession: React.FC<{
 
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
-              <h2 className="text-sm font-bold text-slate-900">第二步：选择模拟切入阶段</h2>
+              <h2 className="text-sm font-bold text-slate-900">{t('第二步：选择模拟切入阶段', 'Choose a starting stage')}</h2>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
                 {[
                   {
                     id: 'STAGE_1_FIH' as CampaignStartStage,
-                    title: '全 8 阶段完整战役',
-                    desc: 'Pre-IND/FIH → SAD/MAD → 3 队列 PopPK 工坊 → 跨部门三联危机 → Ph2b → 6 支柱 → 48h FDA IR → 终审！',
+                    title: t('全 8 阶段完整战役', 'Full eight-stage campaign'),
+                    desc: t('Pre-IND/FIH → SAD/MAD → 3 队列 PopPK 工坊 → 跨部门三联危机 → Ph2b → 6 支柱 → 48h FDA IR → 终审！', 'Pre-IND/FIH → SAD/MAD → PopPK in three cohorts → team decisions → Phase IIb → clinical pharmacology → FDA requests → final decision.'),
                   },
                   {
                     id: 'STAGE_3_POPPK_LAB' as CampaignStartStage,
-                    title: '空降 Stage 3 PopPK 工坊',
-                    desc: '直面 180 观测点 + 双隐藏协变量偏移 + 模拟残差诊断，紧接 CMC/ClinOps 危机与 FDA 申报！',
+                    title: t('空降 Stage 3 PopPK 工坊', 'Stage 3 · PopPK workshop'),
+                    desc: t('直面 180 观测点 + 双隐藏协变量偏移 + 模拟残差诊断，紧接 CMC/ClinOps 危机与 FDA 申报！', 'Explore 180 observations, two hidden covariate shifts and simulated residuals. Continue to CMC, ClinOps and FDA submission.'),
                   },
                   {
                     id: 'STAGE_5_OPTIMUS_FILING' as CampaignStartStage,
-                    title: '空降 Stage 5 注册冲刺',
-                    desc: '直击 4 方案 PTRS 剂量优化 → 6 大临药支柱 → 48h FDA IR 标审谈判 → USPI 揭晓！',
+                    title: t('空降 Stage 5 注册冲刺', 'Stage 5 · Registration'),
+                    desc: t('直击 4 方案 PTRS 剂量优化 → 6 大临药支柱 → 48h FDA IR 标审谈判 → USPI 揭晓！', 'Compare four dosing strategies by PTRS, address clinical pharmacology and FDA requests, then review USPI.'),
                   },
                 ].map((opt) => (
                   <button
@@ -638,22 +644,22 @@ const CampaignSession: React.FC<{
             <div className="flex flex-col justify-between rounded-2xl border border-pharma-200 bg-pharma-50/50 p-5 shadow-sm lg:col-span-5">
               <div className="space-y-1.5 text-xs text-slate-700">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-pharma-700">
-                  开局确认 · Stage {start.first} · {difficulty === 'STANDARD' ? '标准实战' : 'Principal 硬核'}
+                  {t('开局确认 · Stage', 'Review setup · Stage')} {start.first} · {difficulty === 'STANDARD' ? t('标准实战', 'Standard') : t('Principal 硬核', 'Principal')}
                 </div>
                 <div>
-                  <strong>候选代号：</strong>
+                  <strong>{t('候选代号：', 'Candidate ')}</strong>
                   <span className="font-mono font-bold text-slate-900">{asset.physics.codeName}</span> ({asset.physics.modalityLabel})
                 </div>
                 <div>
-                  <strong>异速预测人 CL：</strong>
-                  {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr (斜率 b={asset.allometricPrediction.exponent}, R²={asset.allometricPrediction.rSquared})
+                  <strong>{t('异速预测人 CL：', 'Predicted human CL ')}</strong>
+                  {asset.allometricPrediction.predictedHumanCl_Lhr} {t('L/hr (斜率 b=', 'L/h (exponent b=')}{asset.allometricPrediction.exponent}, R²={asset.allometricPrediction.rSquared})
                 </div>
                 <div>
-                  <strong>制剂/给药：</strong>
+                  <strong>{t('制剂/给药：', 'Formulation/route ')}</strong>
                   {asset.cmcProfile.bcsOrModalityClass}
                 </div>
                 <div className="text-amber-800 font-semibold">
-                  种子 #{seed} 决定两个队列的隐藏因素与部门事件。
+                  {t('种子 #', 'Seed #')}{seed} {t('决定两个队列的隐藏因素与部门事件。', 'sets the hidden factors for two cohorts and the team events.')}
                 </div>
               </div>
               <button
@@ -662,7 +668,7 @@ const CampaignSession: React.FC<{
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-pharma-800"
               >
                 <Play className="h-4 w-4" />
-                {start.first === 1 ? '启动 8 阶段模拟' : `从 Stage ${start.first} 开始模拟`}
+                {start.first === 1 ? t('启动 8 阶段模拟', 'Start all eight stages') : t(`从 Stage ${start.first} 开始模拟`, `Start at Stage ${start.first}`)}
               </button>
             </div>
           </div>
@@ -678,7 +684,7 @@ const CampaignSession: React.FC<{
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-900">
-                  1A. 模拟多物种 PK 与基于表中数据的对数线性回归
+                  {t('1A. 模拟多物种 PK 与基于表中数据的对数线性回归', '1A. Simulated multispecies PK and log-linear regression on the table values')}
                 </h2>
                 <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-700">
                   Pred CL = {asset.allometricPrediction.predictedHumanCl_Lhr} L/hr (R²={asset.allometricPrediction.rSquared})
@@ -688,7 +694,7 @@ const CampaignSession: React.FC<{
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                     <tr>
-                      <th className="px-2 py-1.5">物种</th>
+                      <th className="px-2 py-1.5">{t('物种', 'Species')}</th>
                       <th className="px-2 py-1.5">BW (kg)</th>
                       <th className="px-2 py-1.5">CL (L/hr)</th>
                       <th className="px-2 py-1.5">Vss (L)</th>
@@ -719,7 +725,7 @@ const CampaignSession: React.FC<{
                     <XAxis type="number" dataKey="logBw" name="log10(BW)" fontSize={10} />
                     <YAxis type="number" dataKey="logCl" name="log10(CL)" fontSize={10} />
                     <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                    <Scatter name="物种 CL vs BW" data={asset.allometricPrediction.plotPoints} fill="#0284c7" />
+                    <Scatter name={t('物种 CL vs BW', 'CL vs body weight by species')} data={asset.allometricPrediction.plotPoints} fill="#0284c7" />
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
@@ -727,18 +733,18 @@ const CampaignSession: React.FC<{
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-sm font-bold text-slate-900">
-                1B. 模拟 TK 表（暴露由模拟 PK 与设定倍率计算，分级预设）
+                {t('1B. 模拟 TK 表（暴露由模拟 PK 与设定倍率计算，分级预设）', '1B. Simulated TK using preset grades and exposure multiples derived from PK')}
               </h2>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                     <tr>
-                      <th className="px-2 py-1.5">物种</th>
+                      <th className="px-2 py-1.5">{t('物种', 'Species')}</th>
                       <th className="px-2 py-1.5">mg/kg</th>
                       <th className="px-2 py-1.5">AUC</th>
-                      <th className="px-2 py-1.5">游离 AUCu</th>
-                      <th className="px-2 py-1.5">分级</th>
-                      <th className="px-2 py-1.5">关键发现</th>
+                      <th className="px-2 py-1.5">{t('游离 AUCu', 'Unbound AUC')}</th>
+                      <th className="px-2 py-1.5">{t('分级', 'Grade')}</th>
+                      <th className="px-2 py-1.5">{t('关键发现', 'Key findings')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -763,44 +769,44 @@ const CampaignSession: React.FC<{
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900">1C. IND / FIH 临床药理决策台</h2>
+            <h2 className="text-sm font-bold text-slate-900">{t('1C. IND / FIH 临床药理决策台', '1C. IND and first-in-human decisions')}</h2>
             <p className="text-xs leading-relaxed text-slate-600">
-              候选数值来自本局隐藏目标值、固定倍率和下限。表中 PK 与 TK 数据仅提供情景背景，未用于反推这些候选值。
+              {t('候选数值来自本局隐藏目标值、固定倍率和下限。表中 PK 与 TK 数据仅提供情景背景，未用于反推这些候选值。', 'These options use hidden targets, fixed multiples and lower limits. The PK and TK tables provide context only. They do not determine the dose options.')}
             </p>
             <DecisionGroup
               disabled={!!s1Out}
-              title={`FIH 情景选项（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`}
+              title={t(`FIH 情景选项（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`, `FIH scenarios (MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`)}
               shuffleKey={seed + 101}
               value={s1Dec.startingDoseStrategy}
               onChange={(v) => update(1, { decision: { ...s1Dec, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] } })}
               options={[
-                { id: 'MABEL_CONSERVATIVE', label: `人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, desc: '模拟 MABEL 取向的选项，未进行体外推算。' },
-                { id: 'ALLOMETRIC_BALANCED', label: `多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, desc: '模拟 NOAEL 取向的选项，未从表中计算安全系数。' },
-                { id: 'AGGRESSIVE_HNSTD', label: `ICH S9 肿瘤 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, desc: '模拟 HNSTD/STD10 取向的选项，具体数值由关卡预设。' },
+                { id: 'MABEL_CONSERVATIVE', label: t(`人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, `Human in vitro MABEL approach (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`), desc: t('模拟 MABEL 取向的选项，未进行体外推算。', 'Simulates MABEL-based selection without an in vitro calculation.') },
+                { id: 'ALLOMETRIC_BALANCED', label: t(`多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, `Multispecies allometry and NOAEL exposure (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`), desc: t('模拟 NOAEL 取向的选项，未从表中计算安全系数。', 'Simulates a NOAEL-based choice without deriving a safety factor from the table.') },
+                { id: 'AGGRESSIVE_HNSTD', label: t(`ICH S9 肿瘤 HNSTD/STD10 贴顶起步 (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`, `ICH S9 oncology HNSTD/STD10 approach (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`), desc: t('模拟 HNSTD/STD10 取向的选项，具体数值由关卡预设。', 'The scenario sets the HNSTD/STD10-based value.') },
               ]}
             />
             <DecisionGroup
               disabled={!!s1Out}
-              title="剂量递增设计"
+              title={t('剂量递增设计', 'Dose escalation design')}
               shuffleKey={seed + 102}
               value={s1Dec.escalationDesign}
               onChange={(v) => update(1, { decision: { ...s1Dec, escalationDesign: v as Stage1Decisions['escalationDesign'] } })}
               options={[
-                { id: 'ATD_TO_BOIN', label: '加速滴定（ATD）→ BOIN 贝叶斯递增', desc: '早期单人快速爬坡，触发 2 级毒性后转入贝叶斯最优区间（BOIN）控靶。' },
-                { id: 'STEP_UP_PRIMING', label: 'Cycle 1 阶梯脱敏递增 (Step-Up Priming)', desc: '在周期 1 引入 1–2 次低剂量诱导预激后再跃升至目标维持剂量。' },
-                { id: 'TRADITIONAL_3_PLUS_3', label: '经典 3+3 规则递增', desc: '行业传统标准、无需实时统计模型更新、中心研究者最熟悉。' },
+                { id: 'ATD_TO_BOIN', label: t('加速滴定（ATD）→ BOIN 贝叶斯递增', 'Accelerated titration (ATD) → BOIN'), desc: t('早期单人快速爬坡，触发 2 级毒性后转入贝叶斯最优区间（BOIN）控靶。', 'Start with single-patient cohorts and switch to Bayesian optimal interval (BOIN) escalation after grade 2 toxicity.') },
+                { id: 'STEP_UP_PRIMING', label: t('Cycle 1 阶梯脱敏递增 (Step-Up Priming)', 'Cycle 1 step-up priming'), desc: t('在周期 1 引入 1–2 次低剂量诱导预激后再跃升至目标维持剂量。', 'Give one or two low priming doses in Cycle 1 before reaching the target maintenance dose.') },
+                { id: 'TRADITIONAL_3_PLUS_3', label: t('经典 3+3 规则递增', 'Conventional 3+3 escalation'), desc: t('行业传统标准、无需实时统计模型更新、中心研究者最熟悉。', 'Familiar rule-based design requiring no real-time model updates.') },
               ]}
             />
             <DecisionGroup
               disabled={!!s1Out}
-              title="Phase 1 PK 采样策略"
+              title={t('Phase 1 PK 采样策略', 'Phase I PK sampling')}
               shuffleKey={seed + 103}
               value={s1Dec.samplingStrategy}
               onChange={(v) => update(1, { decision: { ...s1Dec, samplingStrategy: v as Stage1Decisions['samplingStrategy'] } })}
               options={[
-                { id: 'D_OPTIMAL_BALANCED', label: 'D-Optimal 混合采样（密集子队列 + 稀疏扩展）', desc: '仅在首剂与稳态采集 6 个关键信息点，平衡参数可识别度与站点负荷。' },
-                { id: 'STRICT_INTENSIVE', label: '全员 12 点严格密集采样', desc: '完整刻画每位受试者吸收与消除相，便于非房室分析（NCA）直接出值。' },
-                { id: 'SPARSE_MINIMAL', label: '极简 3 点稀疏采样（谷+峰+随机）', desc: '最大限度减轻患者采血负担与 CRO 生物分析费用，加快入组速度。' },
+                { id: 'D_OPTIMAL_BALANCED', label: t('D-Optimal 混合采样（密集子队列 + 稀疏扩展）', 'D-optimal hybrid design with a dense subset and sparse expansion'), desc: t('仅在首剂与稳态采集 6 个关键信息点，平衡参数可识别度与站点负荷。', 'Collect six informative samples at first dose and steady state to balance identifiability and site workload.') },
+                { id: 'STRICT_INTENSIVE', label: t('全员 12 点严格密集采样', 'Dense 12-point sampling for every participant'), desc: t('完整刻画每位受试者吸收与消除相，便于非房室分析（NCA）直接出值。', 'Characterize individual absorption and elimination profiles for direct noncompartmental analysis (NCA).') },
+                { id: 'SPARSE_MINIMAL', label: t('极简 3 点稀疏采样（谷+峰+随机）', 'Sparse three-point sampling (trough, peak and random)'), desc: t('最大限度减轻患者采血负担与 CRO 生物分析费用，加快入组速度。', 'Reduce blood draws and bioanalysis costs and speed up enrollment.') },
               ]}
             />
             <button
@@ -808,7 +814,7 @@ const CampaignSession: React.FC<{
               onClick={() => lock(1)}
               className="w-full rounded-xl bg-pharma-700 py-2.5 text-xs font-bold text-white hover:bg-pharma-800"
             >
-              运行 IND 审评与 Phase 1 队列模拟
+              {t('运行 IND 审评与 Phase 1 队列模拟', 'Simulate IND review and Phase I cohorts')}
             </button>
             {s1Out && (
               <div className={`rounded-xl border p-3.5 text-xs ${s1Out.verdictTone === 'rose' ? 'border-rose-300 bg-rose-50 text-rose-900' : s1Out.verdictTone === 'emerald' ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-amber-300 bg-amber-50 text-amber-900'}`}>
@@ -817,7 +823,7 @@ const CampaignSession: React.FC<{
                   onClick={() => setStep('STAGE_2')}
                   className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 py-2 text-xs font-bold text-white hover:bg-slate-800"
                 >
-                  进入 Stage 2：SAD/MAD 非线性诊断 & 早研突发事件 <ArrowRight className="h-3.5 w-3.5" />
+                  {t('进入 Stage 2：SAD/MAD 非线性诊断 & 早研突发事件', 'Stage 2 · SAD/MAD nonlinearity and unexpected events')} <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
@@ -833,7 +839,7 @@ const CampaignSession: React.FC<{
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6 space-y-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
-                2A. SAD / MAD 幂模型生成示例（AUC = α·Dose^β）
+                {t('2A. SAD / MAD 幂模型生成示例（AUC = α·Dose^β）', '2A. SAD/MAD power model example (AUC = α·Dose^β)')}
               </h2>
               <p className="mt-1 rounded-lg bg-sky-50 p-2.5 text-xs text-sky-900">
                 {asset.sadMadData.interpretationZh}
@@ -847,8 +853,8 @@ const CampaignSession: React.FC<{
                   <YAxis fontSize={10} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="aucObserved" name="模拟 AUC（相对标尺）" fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="aucLinearExpected" name="理想线性预期 AUC" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
+                  <Bar dataKey="aucObserved" name={t('模拟 AUC（相对标尺）', 'Simulated AUC (relative)')} fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
+                  <Line type="monotone" dataKey="aucLinearExpected" name={t('理想线性预期 AUC', 'Expected linear AUC')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -857,39 +863,39 @@ const CampaignSession: React.FC<{
           <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm lg:col-span-6 space-y-4">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
               <AlertTriangle className="h-3.5 w-3.5" />
-              早研突发部门事件 · 来自 {stage2Shock.department}
+              {t('早研突发部门事件 · 来自', 'Early development event · ')} {stage2Shock.department}
             </div>
             <h2 className="text-sm font-bold text-slate-900">{stage2Shock.titleZh}</h2>
             <p className="rounded-xl bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-950">
               {stage2Shock.alertZh}
             </p>
             <DecisionGroup
-              title="1. 早研突发部门事件处置（选项顺序已随机打乱）"
+              title={t('1. 早研突发部门事件处置（选项顺序已随机打乱）', '1. Respond to the event (choices shuffled)')}
               shuffleKey={seed + 201}
               value={s2Choice}
               onChange={(v) => update(2, { choice: v as CampaignDrafts[2]['choice'] })}
               options={stage2Shock.options}
             />
             <DecisionGroup
-              title="2. Phase 1 Backfill 队列与转化 PD 生物标志物策略（FDA 2024 Project Optimus）"
+              title={t('2. Phase 1 Backfill 队列与转化 PD 生物标志物策略（FDA 2024 Project Optimus）', '2. Phase I backfill and translational PD biomarkers (FDA Project Optimus, 2024)')}
               shuffleKey={seed + 202}
               value={s2Backfill}
               onChange={(v) => update(2, { backfill: v as Stage2BackfillChoice })}
               options={[
                 {
                   id: 'BACKFILL_LOWER_DOSES_PD',
-                  label: '在已通过安全门的低/中剂量同步开启 Backfill（n=10–12 + 配对靶点占有率/PD 活检）',
-                  desc: '在剂量继续上爬同时充实低暴露区 ORR 与 PD 曲线，需额外 1.5 月与 $1.4M。',
+                  label: t('在已通过安全门的低/中剂量同步开启 Backfill（n=10–12 + 配对靶点占有率/PD 活检）', 'Backfill cleared low and middle doses in parallel (n=10–12 with paired target occupancy/PD biopsies)'),
+                  desc: t('在剂量继续上爬同时充实低暴露区 ORR 与 PD 曲线，需额外 1.5 月与 $1.4M。', 'Add low-exposure ORR and PD data during escalation at a cost of 1.5 months and $1.4M.'),
                 },
                 {
                   id: 'NO_BACKFILL_FAST_MTD',
-                  label: '暂不开启低剂量 Backfill，集中全中心资源最快速度爬坡锁定 MTD 进入扩展期',
-                  desc: '避免低剂量患者竞争入组拖慢爬坡进度，把样本量全部留到 II 期单臂扩展队列。',
+                  label: t('暂不开启低剂量 Backfill，集中全中心资源最快速度爬坡锁定 MTD 进入扩展期', 'Defer low-dose backfill and prioritize MTD escalation and expansion'),
+                  desc: t('避免低剂量患者竞争入组拖慢爬坡进度，把样本量全部留到 II 期单臂扩展队列。', 'Avoid competing enrollment at lower doses and reserve participants for a single-arm Phase II expansion.'),
                 },
                 {
                   id: 'OVER_SIZED_EXPANSION',
-                  label: '按研究者偏好在 3 个剂量各非随机扩招 n=30 例大型 Phase 1 队列收集大样本数据',
-                  desc: '无需随机化流程即可积累 90 例数据，耗时约 5 个月、投入约 $4.5M。',
+                  label: t('按研究者偏好在 3 个剂量各非随机扩招 n=30 例大型 Phase 1 队列收集大样本数据', 'Enroll 30 more participants per dose at three doses by investigator preference'),
+                  desc: t('无需随机化流程即可积累 90 例数据，耗时约 5 个月、投入约 $4.5M。', 'Obtain 90 nonrandomized observations in about 5 months for $4.5M.'),
                 },
               ]}
             />
@@ -900,7 +906,7 @@ const CampaignSession: React.FC<{
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
             >
-              提交 Stage 2 双项决策并进入 Stage 3：3 队列 PopPK 协变量工坊 <ArrowRight className="h-4 w-4" />
+              {t('提交 Stage 2 双项决策并进入 Stage 3：3 队列 PopPK 协变量工坊', 'Submit both decisions and open Stage 3 · PopPK in three cohorts')} <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -913,7 +919,7 @@ const CampaignSession: React.FC<{
         <div className="space-y-5">
           {s2Out && (
             <div className="rounded-xl border border-pharma-200 bg-pharma-50/70 p-3.5 text-xs text-pharma-950">
-              <strong>Stage 2 回执：</strong> {s2Out.summaryZh}
+              <strong>{t('Stage 2 回执：', 'Stage 2 results')}</strong> {s2Out.summaryZh}
             </div>
           )}
 
@@ -922,21 +928,21 @@ const CampaignSession: React.FC<{
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700">
                   <FlaskConical className="h-4 w-4" />
-                  Stage 3 · PopPK 规则模拟（{liveS3.observationCount} 条虚拟观测）
+                  {t('Stage 3 · PopPK 规则模拟（', 'Stage 3 · PopPK simulation (')}{liveS3.observationCount} {t('条虚拟观测）', 'simulated observations)')}
                 </div>
                 <p className="mt-0.5 text-xs text-slate-600">
-                  对照元数据，识别 B、C 的预设因素。ΔOFV 代理值须 ≤ {STAGE3_RULES.deltaOfv} 才满足本关数值条件。此处未运行 NONMEM，不能据此推断统计显著性。
+                  {t('对照元数据，识别 B、C 的预设因素。ΔOFV 代理值须 ≤', 'Use the metadata to identify the factors in cohorts B and C. The required ΔOFV proxy is ≤')} {STAGE3_RULES.deltaOfv} {t('才满足本关数值条件。此处未运行 NONMEM，不能据此推断统计显著性。', '. This exercise does not run NONMEM or establish statistical significance.')}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 font-mono text-xs">
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  ΔOFV 代理值 <span className={liveS3.ofvRuleMet ? 'text-emerald-700' : 'text-rose-700'}>{liveS3.deltaOfv}（{liveS3.ofvRuleMet ? '达到' : '未达'}阈值）</span>
+                  {t('ΔOFV 代理值', 'ΔOFV proxy')} <span className={liveS3.ofvRuleMet ? 'text-emerald-700' : 'text-rose-700'}>{liveS3.deltaOfv}{t('（', ' (')}{liveS3.ofvRuleMet ? t('达到', 'meets') : t('未达', 'misses')}{t('阈值）', ' threshold)')}</span>
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  模拟 ω_CL <span className="text-indigo-700">{liveS3.omegaClPct}%</span>
+                  {t('模拟 ω_CL', 'Simulated ω_CL')} <span className="text-indigo-700">{liveS3.omegaClPct}%</span>
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  B/C 标准化残差均值{' '}
+                  {t('B/C 标准化残差均值', 'Mean standardized residuals in B/C')}{' '}
                   <span className={Math.abs(liveS3.cohortBMeanCwres) < 0.45 && Math.abs(liveS3.cohortCMeanCwres) < 0.45 ? 'text-emerald-700' : 'text-rose-700'}>
                     {liveS3.cohortBMeanCwres} / {liveS3.cohortCMeanCwres}
                   </span>
@@ -951,7 +957,7 @@ const CampaignSession: React.FC<{
                   <table className="w-full text-left text-[11px]">
                     <thead className="bg-slate-100 text-slate-600">
                       <tr>
-                        <th className="px-2 py-1.5">法医比对维度</th>
+                        <th className="px-2 py-1.5">{t('法医比对维度', 'Compare by')}</th>
                         <th className="px-2 py-1.5">Cohort A</th>
                         <th className="px-2 py-1.5">Cohort B</th>
                         <th className="px-2 py-1.5">Cohort C</th>
@@ -972,16 +978,16 @@ const CampaignSession: React.FC<{
 
                 <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
                   <div className="text-xs font-bold text-slate-800">
-                    {s3Locked ? '已锁定 PopPK 模型结构' : '勾选纳入 PopPK 模型的协变量'}
+                    {s3Locked ? t('已锁定 PopPK 模型结构', 'Locked PopPK structure') : t('勾选纳入 PopPK 模型的协变量', 'Select PopPK covariates')}
                   </div>
                   {(
                     [
-                      { key: 'includeWtAllometry', label: '体重异速缩放 (WT/70)^0.75 on CL' },
-                      { key: 'includeFormulationF1', label: '剂型/工艺批相对生物利用度 (FORM on F1)' },
-                      { key: 'includeFoodF1', label: '进餐状态食物效应 (FOOD on F1/Ka)' },
-                      { key: 'includeMetabolicOrAdaCl', label: '代谢抑制 / UGT1A1 PGx / 高滴度 ADA on CL' },
-                      { key: 'includeRenalOrWeightCl', label: '肾功能 (eGFR/ARC) / 极端低体重 on CL' },
-                      { key: 'includeCroAssayOffset', label: '区域 CRO 生物分析跨实验室校准偏倚修正' },
+                      { key: 'includeWtAllometry', label: t('体重异速缩放 (WT/70)^0.75 on CL', 'Allometric weight scaling (WT/70)^0.75 on CL') },
+                      { key: 'includeFormulationF1', label: t('剂型/工艺批相对生物利用度 (FORM on F1)', 'Relative bioavailability by formulation/batch (FORM on F1)') },
+                      { key: 'includeFoodF1', label: t('进餐状态食物效应 (FOOD on F1/Ka)', 'Food effect (FOOD on F1/Ka)') },
+                      { key: 'includeMetabolicOrAdaCl', label: t('代谢抑制 / UGT1A1 PGx / 高滴度 ADA on CL', 'Metabolic inhibition, UGT1A1 PGx or high ADA titers on CL') },
+                      { key: 'includeRenalOrWeightCl', label: t('肾功能 (eGFR/ARC) / 极端低体重 on CL', 'Renal function (eGFR/ARC) or very low body weight on CL') },
+                      { key: 'includeCroAssayOffset', label: t('区域 CRO 生物分析跨实验室校准偏倚修正', 'Cross-lab calibration for regional CRO assay bias') },
                     ] as Array<{ key: Exclude<keyof PopPkModelSpec, 'estimationMethod'>; label: string }>
                   ).map((item) => (
                     <label
@@ -1007,16 +1013,16 @@ const CampaignSession: React.FC<{
 
                   <div className="mt-2 border-t border-slate-200 pt-2.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-800">
-                      <span>BLQ 教学情景</span>
+                      <span>{t('BLQ 教学情景', 'BLQ scenario')}</span>
                       <span className={`font-mono ${liveS3.m3Required ? 'text-amber-700' : 'text-slate-500'}`}>
-                        全时段 BLQ {liveS3.blqCount}/{liveS3.observationCount}（约 {liveS3.blqFractionPct}%）
+                        {t('全时段 BLQ', 'Overall BLQ')} {liveS3.blqCount}/{liveS3.observationCount}{t('（约', ' (about')} {liveS3.blqFractionPct}{t('%）', '%)')}
                       </span>
                     </div>
                     <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                       {(
                         [
-                          { id: 'FOCE_I_M1_DROP' as PopPkEstimationMethod, label: 'M1 规则模拟' },
-                          { id: 'SAEM_IMP_M3_BLQ' as PopPkEstimationMethod, label: 'M3 规则模拟' },
+                          { id: 'FOCE_I_M1_DROP' as PopPkEstimationMethod, label: t('M1 规则模拟', 'Simulate M1') },
+                          { id: 'SAEM_IMP_M3_BLQ' as PopPkEstimationMethod, label: t('M3 规则模拟', 'Simulate M3') },
                         ]
                       ).map((m) => (
                         <button
@@ -1040,41 +1046,41 @@ const CampaignSession: React.FC<{
 
                 <div className="space-y-2 text-xs leading-relaxed text-slate-700">
                   <p>
-                    按所有队列和时点的 BLQ 标记计数。原始比例
+                    {t('按所有队列和时点的 BLQ 标记计数。原始比例', 'Count BLQ flags across all cohorts and times. Raw proportion')}
                     {liveS3.m3Required
-                      ? ` ≥ ${STAGE3_RULES.blqPct}%，本关要求选择 M3。`
-                      : ` < ${STAGE3_RULES.blqPct}%，两种选择均无 M3 加分。`}
+                      ? t(` ≥ ${STAGE3_RULES.blqPct}%，本关要求选择 M3。`, ` ≥ ${STAGE3_RULES.blqPct}%, so this stage requires M3.`)
+                      : t(` < ${STAGE3_RULES.blqPct}%，两种选择均无 M3 加分。`, ` < ${STAGE3_RULES.blqPct}%, so neither option earns an M3 bonus.`)}
                   </p>
                   <details>
-                    <summary className="cursor-pointer font-semibold">这些数字如何产生？</summary>
-                    <p>两种情景都保留所有记录。高 BLQ 时，M1 将末次预测值上调 8.4%，M3 从目标函数代理值扣减 11.4。此处没有执行真实删失估计。</p>
-                    <p>残差为观测减预测后除以 max(0.28 × 预测值, 1)。目标函数汇总残差平方与对数方差项，每个冗余参数加 3.8。ΔOFV 为当前值减基线值。</p>
-                    <p>ω、κ 与收缩率按选项、冗余参数数目及前序情景模拟。覆盖率按每条预测的模拟区间计数，图中曲线围绕各时点的中位预测绘制。</p>
+                    <summary className="cursor-pointer font-semibold">{t('这些数字如何产生？', 'How are these metrics calculated?')}</summary>
+                    <p>{t('两种情景都保留所有记录。高 BLQ 时，M1 将末次预测值上调 8.4%，M3 从目标函数代理值扣减 11.4。此处没有执行真实删失估计。', 'Both scenarios retain every record. At high BLQ rates, M1 raises the final prediction by 8.4% and M3 subtracts 11.4 from the objective function proxy. No censored model is fitted.')}</p>
+                    <p>{t('残差为观测减预测后除以 max(0.28 × 预测值, 1)。目标函数汇总残差平方与对数方差项，每个冗余参数加 3.8。ΔOFV 为当前值减基线值。', 'Residuals equal (observed − predicted) / max(0.28 × predicted, 1). The objective sums squared residuals and log variance terms, adding 3.8 per redundant parameter. ΔOFV equals the current value minus baseline.')}</p>
+                    <p>{t('ω、κ 与收缩率按选项、冗余参数数目及前序情景模拟。覆盖率按每条预测的模拟区间计数，图中曲线围绕各时点的中位预测绘制。', 'Choices, redundant parameter count and earlier stages determine simulated ω, κ and shrinkage. Coverage counts observations in their simulated intervals. The chart shows bands around median predictions by time.')}</p>
                   </details>
                 </div>
                 <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-900 p-3 text-white sm:grid-cols-4">
                   <div>
-                    <div className="text-[10px] text-slate-400">模拟条件数 κ</div>
+                    <div className="text-[10px] text-slate-400">{t('模拟条件数 κ', 'Simulated condition number κ')}</div>
                     <div className={`font-mono text-xs font-bold ${liveS3.conditionNumber > 1000 ? 'text-rose-400' : liveS3.conditionNumber > 400 ? 'text-amber-300' : 'text-emerald-400'}`}>
                       {liveS3.conditionNumber}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">模拟 η / ε 收缩率</div>
+                    <div className="text-[10px] text-slate-400">{t('模拟 η / ε 收缩率', 'Simulated η / ε shrinkage')}</div>
                     <div className={`font-mono text-xs font-bold ${liveS3.clEtaShrinkagePct > 25 ? 'text-amber-300' : 'text-sky-300'}`}>
                       {liveS3.clEtaShrinkagePct}% / {liveS3.epsShrinkagePct}%
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">标准化残差均值 / SD</div>
+                    <div className="text-[10px] text-slate-400">{t('标准化残差均值 / SD', 'Standardized residual mean / SD')}</div>
                     <div className={`font-mono text-xs font-bold ${Math.abs(liveS3.residualMean) < 0.3 ? 'text-emerald-400' : 'text-amber-300'}`}>
                       {liveS3.residualMean} / {liveS3.residualSd}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">模拟 90% 区间覆盖</div>
+                    <div className="text-[10px] text-slate-400">{t('模拟 90% 区间覆盖', 'Simulated 90% coverage')}</div>
                     <div className={`font-mono text-xs font-bold ${liveS3.coveragePct >= 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {liveS3.inside90Count}/{liveS3.observationCount}（{liveS3.coveragePct}%）
+                      {liveS3.inside90Count}/{liveS3.observationCount}{t('（', ' (')}{liveS3.coveragePct}{t('%）', '%)')}
                     </div>
                   </div>
                 </div>
@@ -1087,11 +1093,11 @@ const CampaignSession: React.FC<{
                         : 'border-amber-200 bg-amber-50 text-amber-900'
                     }`}
                   >
-                    <strong>模型锁定评审回执</strong> {liveS3.summaryZh}
+                    <strong>{t('模型锁定评审回执', 'Model review')}</strong> {liveS3.summaryZh}
                   </div>
                 ) : (
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600">
-                    本关分别检查预设因素、ΔOFV、冗余参数和 BLQ 规则。即使识别出全部因素，数值改善也可能不足。锁定后显示综合判定。
+                    {t('本关分别检查预设因素、ΔOFV、冗余参数和 BLQ 规则。即使识别出全部因素，数值改善也可能不足。锁定后显示综合判定。', 'This stage checks the preset factors, ΔOFV, redundant parameters and BLQ handling separately. Identifying all factors may still leave insufficient numerical improvement. Lock the model to see the combined assessment.')}
                   </div>
                 )}
               </div>
@@ -1100,14 +1106,14 @@ const CampaignSession: React.FC<{
               <div className="space-y-4 lg:col-span-7">
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="mb-1 text-xs font-semibold text-slate-700">
-                    图 1 · 标准化残差随时间变化（蓝=A，红=B，紫=C）
+                    {t('图 1 · 标准化残差随时间变化（蓝=A，红=B，紫=C）', 'Figure 1 · Standardized residuals over time (A blue, B red, C purple)')}
                   </div>
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis type="number" dataKey="time_hr" name="Time" unit="h" fontSize={10} />
-                        <YAxis type="number" dataKey="cwresUpdated" name="标准化残差" domain={[-4, 5]} fontSize={10} />
+                        <YAxis type="number" dataKey="cwresUpdated" name={t('标准化残差', 'Standardized residual')} domain={[-4, 5]} fontSize={10} />
                         <ZAxis range={[20, 20]} />
                         <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
@@ -1124,7 +1130,7 @@ const CampaignSession: React.FC<{
 
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="mb-1 text-xs font-semibold text-slate-700">
-                    图 2 · 虚拟观测中位数、预测中位数与模拟 90% 区间上下界（相对标尺）
+                    {t('图 2 · 虚拟观测中位数、预测中位数与模拟 90% 区间上下界（相对标尺）', 'Figure 2 · Median observations and predictions with simulated 90% bounds (relative)')}
                   </div>
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
@@ -1134,10 +1140,10 @@ const CampaignSession: React.FC<{
                         <YAxis fontSize={10} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <Line type="monotone" dataKey="predP95" name="模型 95th 预测上界" stroke="#93c5fd" strokeWidth={1.5} />
-                        <Line type="monotone" dataKey="predP50" name="模型 50th 中位预测" stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
-                        <Line type="monotone" dataKey="obsP50" name="虚拟观测中位数" stroke="#0f172a" strokeWidth={2.6} />
-                        <Line type="monotone" dataKey="predP05" name="模型 5th 预测下界" stroke="#93c5fd" strokeWidth={1.5} />
+                        <Line type="monotone" dataKey="predP95" name={t('模型 95th 预测上界', 'Predicted 95th percentile')} stroke="#93c5fd" strokeWidth={1.5} />
+                        <Line type="monotone" dataKey="predP50" name={t('模型 50th 中位预测', 'Median prediction')} stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
+                        <Line type="monotone" dataKey="obsP50" name={t('虚拟观测中位数', 'Median simulated observation')} stroke="#0f172a" strokeWidth={2.6} />
+                        <Line type="monotone" dataKey="predP05" name={t('模型 5th 预测下界', 'Predicted 5th percentile')} stroke="#93c5fd" strokeWidth={1.5} />
                       </ComposedChart>
                     </ResponsiveContainer>
                   </div>
@@ -1153,14 +1159,14 @@ const CampaignSession: React.FC<{
                   }}
                   className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
                 >
-                  🔒 锁定 PopPK 模型并查看本关评审
+                  {t('🔒 锁定 PopPK 模型并查看本关评审', '🔒 Lock PopPK model and view review')}
                 </button>
               ) : (
                 <button
                   onClick={() => setStep('STAGE_4')}
                   className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold text-white hover:bg-slate-800"
                 >
-                  进入 Stage 4：跨部门三联突发危机 <ArrowRight className="h-4 w-4" />
+                  {t('进入 Stage 4：跨部门三联突发危机', 'Stage 4 · Three cross-functional decisions')} <ArrowRight className="h-4 w-4" />
                 </button>
               )}
             </div>
@@ -1196,7 +1202,7 @@ const CampaignSession: React.FC<{
               />
               {s4Locked && (
                 <div className="rounded-lg bg-slate-100 p-2.5 text-[11px] text-slate-800">
-                  <strong>仿真结果（偏倚 {liveS4.residualExposureBiasPct}%）：</strong> {liveS4.crisisBSummaryZh}
+                  <strong>{t('仿真结果（偏倚', 'Simulation (bias')} {liveS4.residualExposureBiasPct}{t('%）：', '%)')}</strong> {liveS4.crisisBSummaryZh}
                 </div>
               )}
             </div>
@@ -1204,26 +1210,26 @@ const CampaignSession: React.FC<{
             {/* ClinOps Sampling Tolerance */}
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
               <div className="text-xs font-bold text-indigo-700">
-                危机 C：ClinOps 要求放宽采血窗 ±30 min 并砍半采血点！
+                {t('危机 C：ClinOps 要求放宽采血窗 ±30 min 并砍半采血点！', 'C. ClinOps wants a ±30 min window and half as many samples')}
               </div>
               <p className="rounded-lg bg-indigo-50 p-2.5 text-[11px] leading-relaxed text-indigo-950">
-                站点频发 ±5 min 方案偏离，ClinOps 要求放宽至 ±30 min、10 点砍至 5 点，并提议“由护士统一按计划时间（Nominal Time）入表以减少数据质疑（Query）”。
+                {t('站点频发 ±5 min 方案偏离，ClinOps 要求放宽至 ±30 min、10 点砍至 5 点，并提议“由护士统一按计划时间（Nominal Time）入表以减少数据质疑（Query）”。', 'Sites frequently miss the ±5 min window. ClinOps proposes ±30 min, reducing 10 samples to 5 and asking nurses to enter nominal times to reduce data queries.')}
               </p>
               <DecisionGroup
                 disabled={s4Locked}
-                title="ClinOps 采血窗博弈"
+                title={t('ClinOps 采血窗博弈', 'ClinOps sampling windows')}
                 shuffleKey={seed + 402}
                 value={s4Dec.clinOpsChoice}
                 onChange={(v) => update(4, { decision: { ...s4Dec, clinOpsChoice: v as ClinOpsToleranceChoice } })}
                 options={[
-                  { id: 'D_OPTIMAL_ACTUAL_TIME', label: '同意精简至 D-Optimal 5 点并放宽至 ±30 min，但 eCRF 强校验精确实际时间', desc: '放宽方案偏离判定窗，但要求精确到分钟记录给药与采血真实时间戳。' },
-                  { id: 'ALLOW_NOMINAL_TIME', label: '同意放宽至 ±30 min 与 5 点采血，并允许按计划时间（Nominal Time）入表', desc: '最大化压缩 DM 数据清理成本、将站点采血 Query 降至零，加速月度锁库。' },
-                  { id: 'REFUSE_KEEP_STRICT', label: '维持原 ±5 min 严格采血窗与 10 点密集方案不妥协', desc: '确保全部患者时间轴高度一致，便于直接进行非房室分析（NCA）均值绘图。' },
+                  { id: 'D_OPTIMAL_ACTUAL_TIME', label: t('同意精简至 D-Optimal 5 点并放宽至 ±30 min，但 eCRF 强校验精确实际时间', 'Allow five D-optimal samples within ±30 min and require actual times in the eCRF'), desc: t('放宽方案偏离判定窗，但要求精确到分钟记录给药与采血真实时间戳。', 'Relax the window for protocol deviations but record actual dosing and sampling times to the minute.') },
+                  { id: 'ALLOW_NOMINAL_TIME', label: t('同意放宽至 ±30 min 与 5 点采血，并允许按计划时间（Nominal Time）入表', 'Allow five samples within ±30 min and accept nominal times'), desc: t('最大化压缩 DM 数据清理成本、将站点采血 Query 降至零，加速月度锁库。', 'Reduce data cleaning, eliminate sampling queries and accelerate monthly database locks.') },
+                  { id: 'REFUSE_KEEP_STRICT', label: t('维持原 ±5 min 严格采血窗与 10 点密集方案不妥协', 'Keep the ±5 min window and all 10 samples'), desc: t('确保全部患者时间轴高度一致，便于直接进行非房室分析（NCA）均值绘图。', 'Align participant schedules for direct plots of mean NCA results.') },
                 ]}
               />
               {s4Locked && (
                 <div className="rounded-lg bg-slate-100 p-2.5 text-[11px] text-slate-800">
-                  <strong>规则模拟</strong> · Cmax 偏倚 <strong>{liveS4.cmaxBiasPct}%</strong> | CL η-Shrinkage{' '}
+                  <strong>{t('规则模拟', 'Simulation')}</strong> {t('· Cmax 偏倚', '· Cmax bias')} <strong>{liveS4.cmaxBiasPct}%</strong> | CL η-Shrinkage{' '}
                   <strong className={liveS4.etaShrinkagePct > 25 ? 'text-rose-700' : 'text-emerald-700'}>
                     {liveS4.etaShrinkagePct}%
                   </strong>{' '}
@@ -1240,14 +1246,14 @@ const CampaignSession: React.FC<{
               </p>
               <DecisionGroup
                 disabled={s4Locked}
-                title="专项跨部门定策"
+                title={t('专项跨部门定策', 'Team decision')}
                 shuffleKey={seed + 403}
                 value={s4Dec.extraChoice}
                 onChange={(v) => update(4, { decision: { ...s4Dec, extraChoice: v as ExtraCrisisChoice } })}
                 options={[
-                  { id: 'STRATEGIC_QUANT', label: stage4ExtraCopy.optBest, desc: '投入定向定量验证与机制拆分，争取在方案层面一劳永逸闭环。' },
-                  { id: 'COMPROMISE_PASSIVE', label: stage4ExtraCopy.optMid, desc: '采纳跨部门折中方案，分阶段补足证据以平衡短期时间表。' },
-                  { id: 'IGNORE_PUSH_THROUGH', label: stage4ExtraCopy.optBad, desc: '优先锁定当前临床进度与商业宣称，不额外触发方案修订。' },
+                  { id: 'STRATEGIC_QUANT', label: stage4ExtraCopy.optBest, desc: t('投入定向定量验证与机制拆分，争取在方案层面一劳永逸闭环。', 'Invest in targeted quantitative validation and mechanistic analysis to resolve the issue in the protocol.') },
+                  { id: 'COMPROMISE_PASSIVE', label: stage4ExtraCopy.optMid, desc: t('采纳跨部门折中方案，分阶段补足证据以平衡短期时间表。', 'Compromise with other teams and build evidence in stages to protect the near-term schedule.') },
+                  { id: 'IGNORE_PUSH_THROUGH', label: stage4ExtraCopy.optBad, desc: t('优先锁定当前临床进度与商业宣称，不额外触发方案修订。', 'Protect the clinical timeline and product claims without a protocol amendment.') },
                 ]}
               />
               {s4Locked && (
@@ -1261,29 +1267,29 @@ const CampaignSession: React.FC<{
           {portfolioMode && (
             <div className="rounded-2xl border border-amber-300 bg-amber-50/60 p-5 shadow-sm space-y-3">
               <div className="text-xs font-bold text-amber-900">
-                🏢 VP 双管线组合资源争夺事件（Portfolio Contention）：兄弟 Phase 2 管线 PMX-SISTER 同时爆发中心实验室与生物分析拥堵！
+                {t('🏢 VP 双管线组合资源争夺事件（Portfolio Contention）：兄弟 Phase 2 管线 PMX-SISTER 同时爆发中心实验室与生物分析拥堵！', '🏢 Portfolio decision · Phase II program PMX-SISTER needs the same central lab and bioanalysis capacity')}
               </div>
               <DecisionGroup
                 disabled={s4Locked}
-                title="如何统筹本管线与兄弟管线的 CRO / 生物分析产能？"
+                title={t('如何统筹本管线与兄弟管线的 CRO / 生物分析产能？', 'How will you allocate CRO and bioanalysis resources between programs?')}
                 shuffleKey={seed + 455}
                 value={portfolioChoice ?? ''}
                 onChange={(v) => update(4, { portfolio: v as PortfolioAllocationChoice })}
                 options={[
                   {
                     id: 'QUANT_MIDD_SHARE',
-                    label: '双管线同步切入 D-Optimal 稀疏交错采样 + PopPK 借力，削减 40% 血样通量实现双管线零延误双赢',
-                    desc: '用定量药理设计直接解放共享实验室瓶颈，同步守护组合两项核心 PDUFA 里程碑。',
+                    label: t('双管线同步切入 D-Optimal 稀疏交错采样 + PopPK 借力，削减 40% 血样通量实现双管线零延误双赢', 'Use staggered D-optimal sparse sampling and PopPK to cut sample volume by 40% and keep both programs on time'),
+                    desc: t('用定量药理设计直接解放共享实验室瓶颈，同步守护组合两项核心 PDUFA 里程碑。', 'Use pharmacometric design to free shared lab capacity and protect both PDUFA milestones.'),
                   },
                   {
                     id: 'HOARD_FOR_LEAD',
-                    label: '行使优先权将全部生物分析与 ClinOps 团队集中至本管线，允许兄弟管线延误 9 个月',
-                    desc: '确保当前主资产单线全速冲刺，承担公司整体研发组合估值与跨部门声誉代价。',
+                    label: t('行使优先权将全部生物分析与 ClinOps 团队集中至本管线，允许兄弟管线延误 9 个月', 'Claim priority for all bioanalysis and ClinOps resources, delaying the other program by 9 months'),
+                    desc: t('确保当前主资产单线全速冲刺，承担公司整体研发组合估值与跨部门声誉代价。', 'Protect this asset’s timeline at the expense of portfolio value and trust across teams.'),
                   },
                   {
                     id: 'SPLIT_EVENLY_DELAY_BOTH',
-                    label: '按原密集方案将有限实验室产能 50/50 均分，双管线各顺延 4 个月排队交付',
-                    desc: '避免部门政治摩擦，但牺牲两条管线的上市先发窗口与额外 $2M 维持开销。',
+                    label: t('按原密集方案将有限实验室产能 50/50 均分，双管线各顺延 4 个月排队交付', 'Split capacity equally, retain dense sampling and delay both programs by 4 months'),
+                    desc: t('避免部门政治摩擦，但牺牲两条管线的上市先发窗口与额外 $2M 维持开销。', 'Avoid internal conflict but lose market timing for both programs and spend $2M in extra overhead.'),
                   },
                 ]}
               />
@@ -1303,14 +1309,14 @@ const CampaignSession: React.FC<{
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
               >
-                🔒 锁定三联危机{portfolioMode ? ' + 双管线组合' : ''}决策并运行蒙特卡洛/暴露仿真
+                {t('🔒 锁定三联危机', '🔒 Lock team')}{portfolioMode ? t(' + 双管线组合', ' and portfolio') : ''}{t('决策并运行蒙特卡洛/暴露仿真', ' decisions and simulate exposure')}
               </button>
             ) : (
               <button
                 onClick={() => setStep('STAGE_5')}
                 className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold text-white hover:bg-slate-800"
               >
-                进入 Stage 5：虚拟 Phase 2b 剂量优化与 PTRS <ArrowRight className="h-4 w-4" />
+                {t('进入 Stage 5：虚拟 Phase 2b 剂量优化与 PTRS', 'Stage 5 · Phase IIb dose optimization and PTRS')} <ArrowRight className="h-4 w-4" />
               </button>
             )}
           </div>
@@ -1325,11 +1331,11 @@ const CampaignSession: React.FC<{
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900">
-                5A. 虚拟 Phase 2b 四方案比较与 III 期教学推演
+                {t('5A. 虚拟 Phase 2b 四方案比较与 III 期教学推演', '5A. Four simulated Phase IIb regimens and a Phase III exercise')}
               </h2>
               <span className="text-[11px] text-slate-500">
-                前序叠加有符号暴露偏倚 {evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
-                {displayPct(evidenceState.signedExposureBiasPct)} · 综合 ω={displayPct(evidenceState.effectiveUncertaintyOmegaPct)} · Backfill={evidenceState.backfillEvidenceStrength}
+                {t('前序叠加有符号暴露偏倚', 'Cumulative signed exposure bias')} {evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
+                {displayPct(evidenceState.signedExposureBiasPct)} {t('· 综合 ω=', '· Overall ω=')}{displayPct(evidenceState.effectiveUncertaintyOmegaPct)} · Backfill={evidenceState.backfillEvidenceStrength}
               </span>
             </div>
             <div className="h-64 w-full">
@@ -1340,35 +1346,35 @@ const CampaignSession: React.FC<{
                   <YAxis unit="%" fontSize={11} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="efficacyPct" name="主疗效响应 (%)" fill="#0284c7" barSize={24} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="grade3ToxPct" name="累积 3 级毒性 (%)" fill="#e11d48" barSize={24} radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="ptrsPct" name="PTRS 模拟分数" stroke="#6366f1" strokeWidth={2.6} />
+                  <Bar dataKey="efficacyPct" name={t('主疗效响应 (%)', 'Primary efficacy response (%)')} fill="#0284c7" barSize={24} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="grade3ToxPct" name={t('累积 3 级毒性 (%)', 'Cumulative grade 3 toxicity (%)')} fill="#e11d48" barSize={24} radius={[4, 4, 0, 0]} />
+                  <Line type="monotone" dataKey="ptrsPct" name={t('PTRS 模拟分数', 'Simulated PTRS score')} stroke="#6366f1" strokeWidth={2.6} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
             <div className="space-y-1 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs leading-relaxed text-indigo-950">
-              <strong>III 期规则模拟 · 两组 1∶1 分配</strong>
-              <p>对照响应率为 {PHASE3_RULES.comparatorPct}%。从总 N={PHASE3_RULES.minTotalN} 到 {PHASE3_RULES.maxTotalN}，每次增加 {PHASE3_RULES.step} 人，取预测概率首次达到 {PHASE3_RULES.targetPct}% 的总人数。按未舍入的概率判定。</p>
+              <strong>{t('III 期规则模拟 · 两组 1∶1 分配', 'Phase III simulation · Two arms randomized 1∶1')}</strong>
+              <p>{t('对照响应率为', 'Control response is')} {PHASE3_RULES.comparatorPct}{t('%。从总 N=', '%. Search total N from ')}{PHASE3_RULES.minTotalN} {t('到', 'to')} {PHASE3_RULES.maxTotalN}{t('，每次增加', ' in steps of')} {PHASE3_RULES.step} {t('人，取预测概率首次达到', ' for the first predictive probability ≥')} {PHASE3_RULES.targetPct}{t('% 的总人数。按未舍入的概率判定。', '% using unrounded probabilities.')}</p>
               <details>
-                <summary className="cursor-pointer font-semibold">查看假设与概率口径</summary>
-                <p>疗效、毒性和退出率来自关卡设定。ITT 响应为模拟疗效乘以（1 − 0.35 × 退出比例）。PTRS 是规则积分，未参与样本量计算。</p>
-                <p>Δ 为 ITT 与对照之差（百分点）。SE 为两组独立比例差的标准误，仅在计算方差时将 ITT 限制在 8% 至 95% 之间。</p>
-                <p>固定效应把握度用 Φ(Δ/SE − 1.96)。预测概率用 Φ((Δ − 1.96 × SE) / √(SE² + σ² + 4²))，σ = max(2.5, (ω − 14) × 0.28)，Φ 为标准正态分布函数。</p>
-                <p>两列均按总 N=400 计算。随着总 N 增加，SE 趋近于零，其他不确定性仍保留。结果仅用于本局规则演示。</p>
+                <summary className="cursor-pointer font-semibold">{t('查看假设与概率口径', 'Assumptions and probability definitions')}</summary>
+                <p>{t('疗效、毒性和退出率来自关卡设定。ITT 响应为模拟疗效乘以（1 − 0.35 × 退出比例）。PTRS 是规则积分，未参与样本量计算。', 'Efficacy, toxicity and dropout use preset rules. ITT response equals simulated efficacy × (1 − 0.35 × dropout fraction). PTRS is a score and does not enter the sample size calculation.')}</p>
+                <p>{t('Δ 为 ITT 与对照之差（百分点）。SE 为两组独立比例差的标准误，仅在计算方差时将 ITT 限制在 8% 至 95% 之间。', 'Δ is ITT minus control in percentage points. SE is the standard error of the difference between independent proportions. ITT is limited to 8–95% only for computing variance.')}</p>
+                <p>{t('固定效应把握度用 Φ(Δ/SE − 1.96)。预测概率用 Φ((Δ − 1.96 × SE) / √(SE² + σ² + 4²))，σ = max(2.5, (ω − 14) × 0.28)，Φ 为标准正态分布函数。', 'Fixed-effect power is Φ(Δ/SE − 1.96). Predictive probability is Φ((Δ − 1.96 × SE) / √(SE² + σ² + 4²)), where σ = max(2.5, (ω − 14) × 0.28) and Φ is the standard normal CDF.')}</p>
+                <p>{t('两列均按总 N=400 计算。随着总 N 增加，SE 趋近于零，其他不确定性仍保留。结果仅用于本局规则演示。', 'Both columns use total N=400. As N grows, SE approaches zero while other uncertainty remains. Results apply only to this teaching simulation.')}</p>
               </details>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[650px] text-left text-xs">
                 <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                   <tr>
-                    <th className="px-2 py-1.5">候选方案</th>
-                    <th className="px-2 py-1.5">模拟疗效</th>
-                    <th className="px-2 py-1.5">Gr3 毒性</th>
-                    <th className="px-2 py-1.5">PTRS 分</th>
-                    <th className="px-2 py-1.5">ITT 响应</th>
-                    <th className="px-2 py-1.5">把握度 (400)</th>
-                    <th className="px-2 py-1.5">预测概率 (400)</th>
-                    <th className="min-w-40 px-2 py-1.5">总 N 搜索结果</th>
+                    <th className="px-2 py-1.5">{t('候选方案', 'Regimen')}</th>
+                    <th className="px-2 py-1.5">{t('模拟疗效', 'Efficacy')}</th>
+                    <th className="px-2 py-1.5">{t('Gr3 毒性', 'Gr 3 toxicity')}</th>
+                    <th className="px-2 py-1.5">{t('PTRS 分', 'PTRS')}</th>
+                    <th className="px-2 py-1.5">{t('ITT 响应', 'ITT response')}</th>
+                    <th className="px-2 py-1.5">{t('把握度 (400)', 'Power (400)')}</th>
+                    <th className="px-2 py-1.5">{t('预测概率 (400)', 'Predictive probability (400)')}</th>
+                    <th className="min-w-40 px-2 py-1.5">{t('总 N 搜索结果', 'Total N search')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-mono">
@@ -1390,28 +1396,28 @@ const CampaignSession: React.FC<{
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900">5B. 锁定注册给药方案与 Project Optimus 架构</h2>
+            <h2 className="text-sm font-bold text-slate-900">{t('5B. 锁定注册给药方案与 Project Optimus 架构', '5B. Choose the registration regimen and Project Optimus design')}</h2>
             <DecisionGroup
-              title="选择推进至注册性 III 期的目标方案"
+              title={t('选择推进至注册性 III 期的目标方案', 'Select a regimen for pivotal Phase III')}
               value={s5Dec.selectedTier}
               onChange={(v) => update(5, { decision: { ...s5Dec, selectedTier: v as DoseTierV2 } })}
               options={stage5Arms.map((a) => ({
                 id: a.tier,
                 label: `[${a.tier}] ${a.doseLabel}`,
                 desc: a.phase3PlanStatus === 'INVALID_INPUT'
-                  ? '输入不足或无效'
-                  : `模拟疗效 ${displayPct(a.efficacyPct)} | Gr3 毒 ${displayPct(a.grade3ToxPct)} | PTRS ${a.ptrsPct} 分 | 净效用 ${a.netUtility}`,
+                  ? t('输入不足或无效', 'Insufficient or invalid inputs')
+                  : t(`模拟疗效 ${displayPct(a.efficacyPct)} | Gr3 毒 ${displayPct(a.grade3ToxPct)} | PTRS ${a.ptrsPct} 分 | 净效用 ${a.netUtility}`, `Efficacy ${displayPct(a.efficacyPct)} | Gr 3 toxicity ${displayPct(a.grade3ToxPct)} | PTRS ${a.ptrsPct} | Net utility ${a.netUtility}`),
               }))}
             />
             <DecisionGroup
-              title="EOP2 注册试验架构"
+              title={t('EOP2 注册试验架构', 'EOP2 pivotal trial design')}
               shuffleKey={seed + 501}
               value={s5Dec.optimusDesign}
               onChange={(v) => update(5, { decision: { ...s5Dec, optimusDesign: v as Stage5Decisions['optimusDesign'] } })}
               options={[
-                { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: '无缝随机双剂量 II/III 期（Seamless Phase 2/3）', desc: '先期随机 2 剂量评估纵向耐受与 ORR，期中定型后无缝并入确证性 III 期。' },
-                { id: 'SINGLE_ARM_MTD', label: '单臂加速批准路径 + 承诺上市后剂量 PMR', desc: '以最高表面 ORR 最快速度递交 AA 抢占先发窗口，上市后再行低剂量验证。' },
-                { id: 'STANDALONE_3_DOSE', label: '独立三剂量随机 II 期后再启动确证性 III 期', desc: '完整勾勒低/中/高三档剂量-反应全貌后再单独锁版 III 期方案。' },
+                { id: 'RANDOMIZED_2_DOSE_SEAMLESS', label: t('无缝随机双剂量 II/III 期（Seamless Phase 2/3）', 'Seamless randomized two-dose Phase II/III'), desc: t('先期随机 2 剂量评估纵向耐受与 ORR，期中定型后无缝并入确证性 III 期。', 'Randomize between two doses to assess longitudinal tolerability and ORR. Select at interim and continue into confirmatory Phase III.') },
+                { id: 'SINGLE_ARM_MTD', label: t('单臂加速批准路径 + 承诺上市后剂量 PMR', 'Single-arm accelerated approval with a dose optimization PMR'), desc: t('以最高表面 ORR 最快速度递交 AA 抢占先发窗口，上市后再行低剂量验证。', 'File early using the highest apparent ORR and verify lower doses after approval.') },
+                { id: 'STANDALONE_3_DOSE', label: t('独立三剂量随机 II 期后再启动确证性 III 期', 'Separate randomized three-dose Phase II before confirmatory Phase III'), desc: t('完整勾勒低/中/高三档剂量-反应全貌后再单独锁版 III 期方案。', 'Characterize the low, middle and high dose response before finalizing a separate Phase III protocol.') },
               ]}
             />
             <button
@@ -1421,7 +1427,7 @@ const CampaignSession: React.FC<{
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
             >
-              锁定注册方案，进入 Stage 6：6 大临床药理申报支柱 <ArrowRight className="h-4 w-4" />
+              {t('锁定注册方案，进入 Stage 6：6 大临床药理申报支柱', 'Lock the regimen and open Stage 6 · Clinical pharmacology')} <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -1434,15 +1440,15 @@ const CampaignSession: React.FC<{
         <div className="space-y-5">
           {s5Out && (
             <div className="rounded-xl border border-pharma-200 bg-pharma-50/70 p-3.5 text-xs text-pharma-950">
-              <strong>Stage 5 回执</strong> {s5Out.summaryZh}
-              <p className="mt-1">III 期样本量推演 · <Phase3Result plan={s5Out.selectedArm} /></p>
+              <strong>{t('Stage 5 回执', 'Stage 5 results')}</strong> {s5Out.summaryZh}
+              <p className="mt-1">{t('III 期样本量推演 ·', 'Phase III sample size ·')} <Phase3Result plan={s5Out.selectedArm} /></p>
             </div>
           )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-slate-900">
-                Stage 6：NDA / BLA 六大临床药理与全球同步申报支柱矩阵
+                {t('Stage 6：NDA / BLA 六大临床药理与全球同步申报支柱矩阵', 'Stage 6 · Six clinical pharmacology and global filing decisions for NDA/BLA')}
               </h2>
               <div className="flex flex-wrap gap-2 font-mono text-xs">
                 <span className="rounded bg-slate-100 px-2 py-1">fm={asset.physics.fmMajorPathway}</span>
@@ -1473,8 +1479,8 @@ const CampaignSession: React.FC<{
                 value={s6Dec.renalStrategy}
                 onChange={(v) => update(6, { decision: { ...s6Dec, renalStrategy: v as Stage6Decisions['renalStrategy'] } })}
                 options={[
-                  { id: 'UNBOUND_RENAL_POPPK', label: 'PopPK 群体入组 + 游离暴露评估覆盖中重度肾损', desc: '在 III 期主动纳入中度肾损并测定游离浓度支撑全谱 Section 8.6 标签。' },
-                  { id: 'EXCLUDE_MOD_SEVERE_RI', label: '排除中重度肾损，仅凭常规健康肾功能申报', desc: '保持 Phase 3 人群纯净、降低非药物相关肾脏 AE 噪音。' },
+                  { id: 'UNBOUND_RENAL_POPPK', label: t('PopPK 群体入组 + 游离暴露评估覆盖中重度肾损', 'Use PopPK and unbound exposure to assess moderate to severe renal impairment'), desc: t('在 III 期主动纳入中度肾损并测定游离浓度支撑全谱 Section 8.6 标签。', 'Include moderate renal impairment in Phase III and measure unbound concentrations to support broad Section 8.6 labeling.') },
+                  { id: 'EXCLUDE_MOD_SEVERE_RI', label: t('排除中重度肾损，仅凭常规健康肾功能申报', 'Exclude moderate to severe impairment and file with normal renal function data alone'), desc: t('保持 Phase 3 人群纯净、降低非药物相关肾脏 AE 噪音。', 'Limit renal adverse event variability unrelated to the drug in Phase III.') },
                 ]}
               />
               <DecisionGroup
@@ -1483,28 +1489,28 @@ const CampaignSession: React.FC<{
                 value={s6Dec.hepaticStrategy}
                 onChange={(v) => update(6, { decision: { ...s6Dec, hepaticStrategy: v as Stage6Decisions['hepaticStrategy'] } })}
                 options={[
-                  { id: 'UNBOUND_HEPATIC_2026', label: '实测游离分数 fu 并按游离 AUC_u 定标商业片规格', desc: '针对 Child-Pugh B/C 低白蛋白血症直接测量游离暴露比决定调量。' },
-                  { id: 'TOTAL_EXPOSURE_ONLY', label: '按总血浆暴露 Total AUC 几何均值比制定调量规则', desc: '沿用传统总浓度 LC-MS/MS 数据直接对比正常组与肝损组 AUC。' },
+                  { id: 'UNBOUND_HEPATIC_2026', label: t('实测游离分数 fu 并按游离 AUC_u 定标商业片规格', 'Measure fu and use unbound AUC to select commercial tablet strengths'), desc: t('针对 Child-Pugh B/C 低白蛋白血症直接测量游离暴露比决定调量。', 'Use measured unbound exposure ratios to guide dose adjustment in Child–Pugh B/C hypoalbuminemia.') },
+                  { id: 'TOTAL_EXPOSURE_ONLY', label: t('按总血浆暴露 Total AUC 几何均值比制定调量规则', 'Adjust by the geometric mean ratio of total plasma AUC'), desc: t('沿用传统总浓度 LC-MS/MS 数据直接对比正常组与肝损组 AUC。', 'Use LC-MS/MS total concentrations to compare AUC in normal and impaired hepatic function.') },
                 ]}
               />
               <DecisionGroup
-                title="5. 儿科外推（ICH E11A iPSP/PIP）"
+                title={t('5. 儿科外推（ICH E11A iPSP/PIP）', '5. Pediatric extrapolation (ICH E11A iPSP/PIP)')}
                 shuffleKey={seed + 605}
                 value={s6Dec.pediatricStrategy}
                 onChange={(v) => update(6, { decision: { ...s6Dec, pediatricStrategy: v as Stage6Decisions['pediatricStrategy'] } })}
                 options={[
-                  { id: 'ICH_E11A_ALLOMETRY_IPSP', label: 'EOP2 前置提交异速缩放体重分段 iPSP/PIP 计划', desc: '提前与 FDA/EMA 对齐暴露匹配外推，争取 6 个月儿科专利独占期。' },
-                  { id: 'DEFER_PEDIATRIC_LATE', label: '申请推迟儿科开发（Deferral），聚焦成人首轮获批', desc: '集中全部临药与临床资源冲刺成人适应症上市，之后再启动儿科。' },
+                  { id: 'ICH_E11A_ALLOMETRY_IPSP', label: t('EOP2 前置提交异速缩放体重分段 iPSP/PIP 计划', 'Submit an allometric weight-band iPSP/PIP early at EOP2'), desc: t('提前与 FDA/EMA 对齐暴露匹配外推，争取 6 个月儿科专利独占期。', 'Align exposure-matching plans with FDA and EMA and seek 6 months of pediatric exclusivity.') },
+                  { id: 'DEFER_PEDIATRIC_LATE', label: t('申请推迟儿科开发（Deferral），聚焦成人首轮获批', 'Request pediatric deferral to focus on initial adult approval'), desc: t('集中全部临药与临床资源冲刺成人适应症上市，之后再启动儿科。', 'Prioritize all clinical resources for the adult launch before starting pediatric work.') },
                 ]}
               />
               <DecisionGroup
-                title="6. 全球 MRCT/PGx（ICH E17）"
+                title={t('6. 全球 MRCT/PGx（ICH E17）', '6. Global MRCT/PGx (ICH E17)')}
                 shuffleKey={seed + 606}
                 value={s6Dec.mrctStrategy}
                 onChange={(v) => update(6, { decision: { ...s6Dec, mrctStrategy: v as Stage6Decisions['mrctStrategy'] } })}
                 options={[
-                  { id: 'ICH_E17_UNIFIED_PGX', label: '全球统一起始剂量 + 全员前瞻双位点 PGx 与统一支持治疗', desc: '以协变量拆分内在/外在种族因素，维持全球 III 期主终点池化一致。' },
-                  { id: 'REGIONAL_SPLIT_DOSE', label: '为东亚/日本单设低一档起始剂量并独立桥接', desc: '优先满足亚洲研究者对低体重人群耐受性的担忧，分区管理剂量。' },
+                  { id: 'ICH_E17_UNIFIED_PGX', label: t('全球统一起始剂量 + 全员前瞻双位点 PGx 与统一支持治疗', 'Use one global starting dose with prospective two-locus PGx and consistent supportive care'), desc: t('以协变量拆分内在/外在种族因素，维持全球 III 期主终点池化一致。', 'Use covariates to explore intrinsic and extrinsic ethnic factors and support pooled Phase III primary endpoints.') },
+                  { id: 'REGIONAL_SPLIT_DOSE', label: t('为东亚/日本单设低一档起始剂量并独立桥接', 'Start one dose level lower in East Asia, including Japan, and bridge separately'), desc: t('优先满足亚洲研究者对低体重人群耐受性的担忧，分区管理剂量。', 'Address local investigator concerns about tolerability in lower-weight patients through regional dosing.') },
                 ]}
               />
             </div>
@@ -1517,7 +1523,7 @@ const CampaignSession: React.FC<{
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
               >
-                递交 NDA / BLA，进入 Stage 7：48 小时 FDA IR 实战应答 <ArrowRight className="h-4 w-4" />
+                {t('递交 NDA / BLA，进入 Stage 7：48 小时 FDA IR 实战应答', 'Submit NDA/BLA and open Stage 7 · 48-hour FDA requests')} <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -1532,7 +1538,7 @@ const CampaignSession: React.FC<{
           <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 text-xs text-rose-950">
             <div className="flex items-center gap-2 font-bold">
               <Mail className="h-4 w-4 text-rose-700" />
-              NDA/BLA Day 180 紧急战报：FDA 根据你前 6 个阶段的真实表现动态签发了 3 封 48 小时 Information Request（IR）！
+              {t('NDA/BLA Day 180 紧急战报：FDA 根据你前 6 个阶段的真实表现动态签发了 3 封 48 小时 Information Request（IR）！', 'NDA/BLA Day 180 · FDA has issued three information requests based on earlier decisions. Each response is due within 48 hours.')}
             </div>
           </div>
 
@@ -1548,7 +1554,7 @@ const CampaignSession: React.FC<{
                 <div className="font-mono text-xs font-bold text-slate-900">{ir.subjectEn}</div>
                 <p className="text-xs leading-relaxed text-slate-600">{ir.bodyZh}</p>
                 <DecisionGroup
-                  title="选择你的 48 小时 FDA 官方书面回复策略"
+                  title={t('选择你的 48 小时 FDA 官方书面回复策略', 'Choose a written FDA response')}
                   shuffleKey={seed + 700 + ir.id.length}
                   value={s7Resp[ir.id as keyof typeof s7Resp]}
                   onChange={(v) =>
@@ -1565,10 +1571,10 @@ const CampaignSession: React.FC<{
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900">
                 <FileText className="h-4 w-4 text-indigo-700" />
-                Stage 7B · 美国药品说明书（USPI）交互式红线挑错审校（含隐藏定量缺陷与洁净条款！）
+                {t('Stage 7B · 美国药品说明书（USPI）交互式红线挑错审校（含隐藏定量缺陷与洁净条款！）', 'Stage 7B · Review draft US prescribing information (USPI) for quantitative errors')}
               </div>
               <p className="mt-0.5 text-xs text-slate-600">
-                FDA 标审前夕，医学写作团队递交了 3 条核心 USPI 草案条款（Section 2.1 / 7.1 / 8.6-8.7）。请核对本分子真实物理参数（<span className="font-mono">fm={asset.physics.fmMajorPathway} · fe={asset.physics.feRenal} · fu={asset.physics.humanFu}</span>），逐条裁定<strong>直接核准</strong>还是<strong>标红修正定量错误</strong>！
+                {t('FDA 标审前夕，医学写作团队递交了 3 条核心 USPI 草案条款（Section 2.1 / 7.1 / 8.6-8.7）。请核对本分子真实物理参数（', 'The writing team drafted USPI Sections 2.1, 7.1 and 8.6–8.7. Check the compound parameters (')}<span className="font-mono">fm={asset.physics.fmMajorPathway} · fe={asset.physics.feRenal} · fu={asset.physics.humanFu}</span>{t('），逐条裁定', ') and decide whether to ')}<strong>{t('直接核准', 'approve')}</strong>{t('还是', ' or ')}<strong>{t('标红修正定量错误', 'flag a quantitative error')}</strong>{t('！', '.')}
               </p>
             </div>
             <div className="grid gap-3 lg:grid-cols-3">
@@ -1583,8 +1589,8 @@ const CampaignSession: React.FC<{
                   <div className="grid grid-cols-2 gap-1.5">
                     {(
                       [
-                        { id: 'APPROVE_AS_WRITTEN' as UspiAuditAction, label: '核准原稿 (无误)' },
-                        { id: 'REDLINE_FIX_ERROR' as UspiAuditAction, label: '标红纠错 (有缺陷)' },
+                        { id: 'APPROVE_AS_WRITTEN' as UspiAuditAction, label: t('核准原稿 (无误)', 'Approve as written') },
+                        { id: 'REDLINE_FIX_ERROR' as UspiAuditAction, label: t('标红纠错 (有缺陷)', 'Flag an error') },
                       ]
                     ).map((btn) => (
                       <button
@@ -1617,7 +1623,7 @@ const CampaignSession: React.FC<{
               className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
             >
               <Sparkles className="h-4 w-4" />
-              提交全部 48h FDA IR + USPI 标审意见并揭晓终审 Action Letter！
+              {t('提交全部 48h FDA IR + USPI 标审意见并揭晓终审 Action Letter！', 'Submit FDA responses and USPI review for the final action letter')}
             </button>
           </div>
         </div>
@@ -1641,7 +1647,7 @@ const CampaignSession: React.FC<{
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
                   <Award className="h-4 w-4" />
-                  FDA PDUFA Action Letter · 终审战绩与商业价值裁决
+                  {t('FDA PDUFA Action Letter · 终审战绩与商业价值裁决', 'FDA PDUFA action letter · Final results and commercial value')}
                 </div>
                 <h2 className="mt-1 text-2xl font-extrabold">{finalScorecard.verdictTitleZh}</h2>
                 <p className="mt-1 max-w-3xl text-xs leading-relaxed opacity-90">
@@ -1651,12 +1657,12 @@ const CampaignSession: React.FC<{
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <div className="inline-flex items-center gap-1 text-[11px] font-semibold">
-                    <TrendingUp className="h-3.5 w-3.5" /> 假设获批后的模拟峰值销售
+                    <TrendingUp className="h-3.5 w-3.5" /> {t('假设获批后的模拟峰值销售', 'Simulated peak sales if approved')}
                   </div>
                   <div className="font-mono text-2xl font-black">${finalScorecard.peakSalesEstimateB}B / yr</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[11px] font-semibold">综合总分</div>
+                  <div className="text-[11px] font-semibold">{t('综合总分', 'Total score')}</div>
                   <div className="font-mono text-2xl font-black">{finalScorecard.overallScore}/100</div>
                 </div>
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 font-mono text-3xl font-black text-amber-300 shadow">
@@ -1666,11 +1672,11 @@ const CampaignSession: React.FC<{
             </div>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-5">
-              <AxisBar label="科学/定量建模" score={finalScorecard.axes.scientificAccuracy} />
-              <AxisBar label="FDA 监管合规" score={finalScorecard.axes.regulatoryCompliance} />
-              <AxisBar label="跨部门领导力" score={finalScorecard.axes.crossFunctionalLeadership} />
-              <AxisBar label="时间预算效率" score={finalScorecard.axes.efficiencyScore} />
-              <AxisBar label="商业标签价值" score={finalScorecard.axes.commercialValue} />
+              <AxisBar label={t('科学/定量建模', 'Science and modeling')} score={finalScorecard.axes.scientificAccuracy} />
+              <AxisBar label={t('FDA 监管合规', 'FDA compliance')} score={finalScorecard.axes.regulatoryCompliance} />
+              <AxisBar label={t('跨部门领导力', 'Team leadership')} score={finalScorecard.axes.crossFunctionalLeadership} />
+              <AxisBar label={t('时间预算效率', 'Time and budget')} score={finalScorecard.axes.efficiencyScore} />
+              <AxisBar label={t('商业标签价值', 'Label value')} score={finalScorecard.axes.commercialValue} />
             </div>
           </div>
 
@@ -1678,7 +1684,7 @@ const CampaignSession: React.FC<{
           <div className="rounded-2xl border border-slate-200 bg-slate-950 p-5 text-slate-100 shadow-sm">
             <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
               <FileText className="h-4 w-4" />
-              USPI 模拟审阅记录（Sections 2, 7, 8.6/8.7 & 12.3）
+              {t('USPI 模拟审阅记录（Sections 2, 7, 8.6/8.7 & 12.3）', 'Simulated USPI review (Sections 2, 7, 8.6/8.7 and 12.3)')}
             </div>
             <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-200">
               {finalScorecard.uspiLabelSnippetEn}
@@ -1689,7 +1695,7 @@ const CampaignSession: React.FC<{
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7 space-y-3">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                 <BarChart3 className="h-4 w-4 text-pharma-700" />
-                模拟审评意见与商业情景分析
+                {t('模拟审评意见与商业情景分析', 'Simulated review and commercial scenario')}
               </div>
               {finalScorecard.disciplineReviews.map((rev) => (
                 <div key={rev.discipline} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
@@ -1705,7 +1711,7 @@ const CampaignSession: React.FC<{
               {s7Out && (
                 <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700 space-y-2">
                   <div>
-                    <strong>Stage 7 48h IR 谈判总评：</strong> {s7Out.summaryZh}
+                    <strong>{t('Stage 7 48h IR 谈判总评：', 'Stage 7 · 48-hour responses')}</strong> {s7Out.summaryZh}
                   </div>
                   {s7Out.irAudits.map((aud) => (
                     <div
@@ -1727,7 +1733,7 @@ const CampaignSession: React.FC<{
               {uspiOut && (
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 text-xs text-indigo-950 space-y-1.5">
                   <div>
-                    <strong>Stage 7B USPI 标审挑错成绩（{uspiOut.correctCount}/{uspiOut.totalClauses}）：</strong> {uspiOut.summaryZh}
+                    <strong>{t('Stage 7B USPI 标审挑错成绩（', 'Stage 7B · USPI review (')}{uspiOut.correctCount}/{uspiOut.totalClauses}{t('）：', ')')}</strong> {uspiOut.summaryZh}
                   </div>
                   {uspiOut.clauseAudits.map((ca) => (
                     <div
@@ -1736,20 +1742,20 @@ const CampaignSession: React.FC<{
                         ca.isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'
                       }`}
                     >
-                      <strong>{ca.sectionLabel}：</strong> {ca.verdictZh}
+                      <strong>{ca.sectionLabel}{t('：', ' · ')}</strong> {ca.verdictZh}
                     </div>
                   ))}
                 </div>
               )}
 
               <div className="space-y-1 rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800">
-                <h3 className="font-bold">模拟事件明细 · 共 {finalScorecard.pmrCount} 项 PMR</h3>
+                <h3 className="font-bold">{t('模拟事件明细 · 共', 'Simulation events ·')} {finalScorecard.pmrCount} {t('项 PMR', ' PMRs')}</h3>
                 {finalScorecard.pmrEvents.map((event) => (
-                  <p key={event.source}>{event.source} · {event.reasonZh}（{event.count} 项）</p>
+                  <p key={event.source}>{event.source} · {event.reasonZh}{t('（', ' (')}{event.count} {t('项）', ')')}</p>
                 ))}
-                <p>已记录暂停事件 {evidenceState.holdEvents.length} 次
+                <p>{t('已记录暂停事件', 'Recorded holds')} {evidenceState.holdEvents.length} {t('次', ' total')}
                   {evidenceState.holdEvents.map((event) => (
-                    <span key={event}> · {event === 'STAGE1_CLINICAL_HOLD' ? 'Stage 1 临床暂停' : 'Stage 5 补充数据暂停'}</span>
+                    <span key={event}> · {event === 'STAGE1_CLINICAL_HOLD' ? t('Stage 1 临床暂停', 'Stage 1 clinical hold') : t('Stage 5 补充数据暂停', 'Stage 5 hold for more data')}</span>
                   ))}
                 </p>
               </div>
@@ -1758,7 +1764,7 @@ const CampaignSession: React.FC<{
               {finalScorecard.evidenceState.causalChainTrace.length > 0 && (
                 <div className="rounded-xl border border-pharma-200 bg-pharma-50/40 p-3.5 space-y-2">
                   <div className="text-xs font-bold text-pharma-950">
-                    本局证据链复盘（Stage {start.first} → Stage 8）
+                    {t('本局证据链复盘（Stage', 'Evidence review (Stage')} {start.first} {t('→ Stage 8）', '→ Stage 8)')}
                   </div>
                   {finalScorecard.evidenceState.causalChainTrace.map((tr, idx) => (
                     <div
@@ -1772,9 +1778,9 @@ const CampaignSession: React.FC<{
                       }`}
                     >
                       <div className="font-bold">
-                        {tr.stage}：{tr.eventZh}
+                        {tr.stage}{t('：', ' · ')}{tr.eventZh}
                       </div>
-                      <div className="mt-0.5 opacity-90">↳ 下游传导效应：{tr.downstreamImpactZh}</div>
+                      <div className="mt-0.5 opacity-90">{t('↳ 下游传导效应：', '↳ Downstream impact ')}{tr.downstreamImpactZh}</div>
                     </div>
                   ))}
                 </div>
@@ -1784,14 +1790,14 @@ const CampaignSession: React.FC<{
             <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-sm lg:col-span-5 space-y-2.5">
               <div className="flex items-center gap-2 text-sm font-bold text-indigo-950">
                 <Eye className="h-4 w-4 text-indigo-700" />
-                回顾本局预设参数（#{seed}）
+                {t('回顾本局预设参数（#', 'Run parameters (#')}{seed}{t('）', ')')}
               </div>
-              <RevealRow label="预设人体 CL / V" value={`CL = ${asset.physics.humanCl_Lhr} L/hr (预测 ${asset.allometricPrediction.predictedHumanCl_Lhr}) · V = ${asset.physics.humanV_L} L`} />
-              <RevealRow label="SAD/MAD 生成参数 β" value={`β = ${asset.physics.dosePropBetaTrue}`} />
-              <RevealRow label="Stage 3 Cohort B 隐藏真因" value={`${CONFOUNDER_ZH[asset.physics.cohortBConfounder]} (${asset.physics.cohortBMagnitude}×)`} />
-              <RevealRow label="Stage 3 Cohort C 隐藏真因" value={`${CONFOUNDER_ZH[asset.physics.cohortCConfounder]} (${asset.physics.cohortCMagnitude}×)`} />
-              <RevealRow label="最优目标剂量 vs 你的选择" value={`预设目标 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`} />
-              <RevealRow label="总耗时 / 经费 / PMR" value={`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`} />
+              <RevealRow label={t('预设人体 CL / V', 'Preset human CL / V')} value={t(`CL = ${asset.physics.humanCl_Lhr} L/hr (预测 ${asset.allometricPrediction.predictedHumanCl_Lhr}) · V = ${asset.physics.humanV_L} L`, `CL = ${asset.physics.humanCl_Lhr} L/h (predicted ${asset.allometricPrediction.predictedHumanCl_Lhr}) · V = ${asset.physics.humanV_L} L`)} />
+              <RevealRow label={t('SAD/MAD 生成参数 β', 'SAD/MAD exponent β')} value={`β = ${asset.physics.dosePropBetaTrue}`} />
+              <RevealRow label={t('Stage 3 Cohort B 隐藏真因', 'Stage 3 · Hidden factor in cohort B')} value={`${confounders[asset.physics.cohortBConfounder]} (${asset.physics.cohortBMagnitude}×)`} />
+              <RevealRow label={t('Stage 3 Cohort C 隐藏真因', 'Stage 3 · Hidden factor in cohort C')} value={`${confounders[asset.physics.cohortCConfounder]} (${asset.physics.cohortCMagnitude}×)`} />
+              <RevealRow label={t('最优目标剂量 vs 你的选择', 'Target dose vs your choice')} value={t(`预设目标 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`, `Target ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · Selected ${s5Out?.selectedArm.doseLabel}`)} />
+              <RevealRow label={t('总耗时 / 经费 / PMR', 'Time / budget / PMRs')} value={t(`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`, `${finalScorecard.totalMonths} mo · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} PMRs`)} />
 
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 <button
@@ -1800,14 +1806,14 @@ const CampaignSession: React.FC<{
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-pharma-700 py-3 text-xs font-bold text-white hover:bg-pharma-800"
                 >
                   <Download className="h-4 w-4" />
-                  导出战报 JSON
+                  {t('导出战报 JSON', 'Export run JSON')}
                 </button>
                 <button
                   onClick={rollNewSeed}
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-3 text-xs font-bold text-white hover:bg-slate-800"
                 >
                   <Dices className="h-4 w-4 text-amber-300" />
-                  开启新一局
+                  {t('开启新一局', 'New run')}
                 </button>
               </div>
             </div>
@@ -1819,9 +1825,11 @@ const CampaignSession: React.FC<{
 };
 
 const ReplaySteps: React.FC<{ replay: Extract<ImportedCampaign, { schemaVersion: 'WAR_ROOM_V5' }> }> = ({ replay }) => {
+  const t = useText();
+  const language = useLanguage();
   const [index, setIndex] = useState(0);
   const action = replay.actions[index];
-  const run = useMemo(() => runCampaign(replay, replay.actions.slice(0, index + 1)), [replay, index]);
+  const run = useMemo(() => runCampaign(replay, replay.actions.slice(0, index + 1), language), [replay, index, language]);
   const feedback = [
     '', run.stage1?.summaryZh, run.stage2?.summaryZh, run.stage3?.summaryZh,
     [run.stage4?.crisisBSummaryZh, run.stage4?.crisisCSummaryZh, run.stage4?.extraCrisisSummaryZh,
@@ -1840,8 +1848,8 @@ const ReplaySteps: React.FC<{ replay: Extract<ImportedCampaign, { schemaVersion:
         ))}
       </div>
       <p className="my-2">{feedback}</p>
-      <p>累计 {run.hud.months} 月 · ${run.hud.budget}M · 模型可信度积分 {run.hud.modelCred}</p>
-      <details><summary className="cursor-pointer">查看原始选择</summary>
+      <p>{t('累计', 'Total')} {run.hud.months} {t('月 · $', 'mo · $')}{run.hud.budget}{t('M · 模型可信度积分', 'M · Model credibility')} {run.hud.modelCred}</p>
+      <details><summary className="cursor-pointer">{t('查看原始选择', 'View original choices')}</summary>
         <pre className="overflow-x-auto">{JSON.stringify(action, null, 2)}</pre>
       </details>
     </div>

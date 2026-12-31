@@ -1,3 +1,5 @@
+import { useLanguage, useText } from '../i18n';
+import { useLocalized, localizeContent } from '../i18n/content';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
@@ -28,6 +30,8 @@ import type { EvidenceIndex } from '@library/evidence';
 export { GuidanceSources };
 
 export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTab) => void }> = ({ tab, setTab }) => {
+  const t = useText();
+  const language = useLanguage();
   const [failed, setFailed] = useState(false);
   const [retries, setRetries] = useState(0);
   useEffect(() => { setRetries(0); setQuery(''); }, [tab]);
@@ -63,10 +67,10 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
   }, [tab, guidances, precedents, playbooks, ledger, retries]);
 
   const vault = {
-    guidances: guidances ?? [],
-    precedents: precedents ?? [],
-    playbooks: playbooks ?? [],
-    ledger: ledger ?? { schemaVersion: '', entries: [], lastUpdated: '', policySummary: '' },
+    guidances: useLocalized(guidances) ?? [],
+    precedents: useLocalized(precedents) ?? [],
+    playbooks: useLocalized(playbooks) ?? [],
+    ledger: useLocalized(ledger) ?? { schemaVersion: '', entries: [], lastUpdated: '', policySummary: '' },
   };
   const activeTabLoading =
     (tab === 'guidances' && !guidances) ||
@@ -79,69 +83,74 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
   const filteredGuidances = useMemo(
     () =>
       vault.guidances.filter(
-        (g) =>
+        (g, index) =>
           !q ||
           g.code.toLowerCase().includes(q) ||
           g.titleEn.toLowerCase().includes(q) ||
-          g.titleZh.toLowerCase().includes(q) ||
-          g.summaryZh.toLowerCase().includes(q)
+          guidances![index].titleZh.toLowerCase().includes(q) ||
+          localizeContent(guidances![index], 'en').titleZh.toLowerCase().includes(q) ||
+          guidances![index].summaryZh.toLowerCase().includes(q) ||
+          localizeContent(guidances![index], 'en').summaryZh.toLowerCase().includes(q)
       ),
-    [guidances, q]
+    [vault.guidances, guidances, q]
   );
 
   const filteredPrecedents = useMemo(
     () =>
       vault.precedents.filter(
-        (p) =>
+        (p, index) =>
           !q ||
           p.drugName.toLowerCase().includes(q) ||
           p.brandName.toLowerCase().includes(q) ||
           p.applicationNumber.toLowerCase().includes(q) ||
-          p.indication.toLowerCase().includes(q) ||
+          precedents![index].indication.toLowerCase().includes(q) ||
+          localizeContent(precedents![index], 'en').indication.toLowerCase().includes(q) ||
           p.modality.toLowerCase().includes(q)
       ),
-    [precedents, q]
+    [vault.precedents, precedents, q]
   );
 
   const filteredPlaybooks = useMemo(
     () =>
       vault.playbooks.filter(
-        (pb) =>
+        (pb, index) =>
           !q ||
           pb.group.toLowerCase().includes(q) ||
-          pb.titleZh.toLowerCase().includes(q) ||
-          pb.missionOverlapZh.toLowerCase().includes(q)
+          playbooks![index].titleZh.toLowerCase().includes(q) ||
+          localizeContent(playbooks![index], 'en').titleZh.toLowerCase().includes(q) ||
+          playbooks![index].missionOverlapZh.toLowerCase().includes(q) ||
+          localizeContent(playbooks![index], 'en').missionOverlapZh.toLowerCase().includes(q)
       ),
-    [playbooks, q]
+    [vault.playbooks, playbooks, q]
   );
 
   const search = {
-    guidances: { label: '搜索指南编号或关键词', count: filteredGuidances.length },
-    precedents: { label: '搜索药名、适应症或申请号', count: filteredPrecedents.length },
-    playbooks: { label: '搜索职能部门或手册', count: filteredPlaybooks.length },
+    guidances: { label: t('搜索指南编号或关键词', "Search by guidance ID or keyword"), count: filteredGuidances.length },
+    precedents: { label: t('搜索药名、适应症或申请号', "Search drugs, indications or application numbers"), count: filteredPrecedents.length },
+    playbooks: { label: t('搜索职能部门或手册', "Search teams or playbooks"), count: filteredPlaybooks.length },
     audit: null,
   }[tab];
 
-  if (failed) return <ResourceRecovery message="档案资源加载失败。" retry={retries < 2 ? () => setRetries(r => r + 1) : undefined} />;
+  if (failed) return <ResourceRecovery message={t("档案资源加载失败。", "Could not load these references.")} retry={retries < 2 ? () => setRetries(r => r + 1) : undefined} />;
 
   if (activeTabLoading) {
     return (
       <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
-        正在按需加载对应档案分块数据...
+        {t("正在按需加载对应档案分块数据...", "Loading references\u2026")}
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 [overflow-wrap:anywhere]">
       <div className="rounded-2xl border border-[#dadce0] bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-xl font-semibold text-[#1f1f1f]">
-              知识库、监管档案与复核记录
+              {t("知识库、监管档案与复核记录", "Reference library")}
             </h1>
             <p className="mt-1 text-xs text-[#5f6368]">
-              历史复核标记仅对应当时的检查范围。书目信息核对与原文对教学结论的支持程度需要分别评估。
+              {t("历史复核标记仅对应当时的检查范围。书目信息核对与原文对教学结论的支持程度需要分别评估。", "Review labels reflect the checks performed at the time. Check the citation and the evidence for each teaching claim separately.")}
             </p>
           </div>
 
@@ -157,44 +166,44 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
           </div>}
         </div>
 
-        <nav className="mt-4 grid grid-cols-2 gap-2 border-t border-[#e8eaed] pt-4 sm:flex sm:flex-wrap" aria-label="法规档案分类">
+        <nav className="mt-4 grid grid-cols-2 gap-2 border-t border-[#e8eaed] pt-4 sm:flex sm:flex-wrap" aria-label={t("法规档案分类", "Reference categories")}>
           <VaultTabBtn
             active={tab === 'guidances'}
             onClick={() => setTab('guidances')}
             icon={Scale}
-            shortLabel="监管指南"
-            label={`EMA / FDA / ICH 指南 (${LIBRARY_COUNTS.guidances})`}
+            shortLabel={t("监管指南", "Guidance")}
+            label={`${t('EMA / FDA / ICH 指南', 'EMA / FDA / ICH guidance')} (${LIBRARY_COUNTS.guidances})`}
           />
           <VaultTabBtn
             active={tab === 'precedents'}
             onClick={() => setTab('precedents')}
             icon={BookOpen}
-            shortLabel="审评先例"
-            label={`审评与历史先例 (${LIBRARY_COUNTS.precedents})`}
+            shortLabel={t("审评先例", "Precedents")}
+            label={`${t('审评与历史先例', 'Regulatory precedents')} (${LIBRARY_COUNTS.precedents})`}
           />
           <VaultTabBtn
             active={tab === 'playbooks'}
             onClick={() => setTab('playbooks')}
             icon={Users}
-            shortLabel="协作手册"
-            label={`跨部门实战手册 (${LIBRARY_COUNTS.playbooks})`}
+            shortLabel={t("协作手册", "Playbooks")}
+            label={`${t('跨部门实战手册', 'Cross-functional playbooks')} (${LIBRARY_COUNTS.playbooks})`}
           />
           <VaultTabBtn
             active={tab === 'audit'}
             onClick={() => setTab('audit')}
             icon={FileCheck2}
-            shortLabel="复核台账"
-            label={`复核台账 (${LIBRARY_COUNTS.auditEntries})`}
+            shortLabel={t("复核台账", "Reviews")}
+            label={`${t('复核台账', 'Review log')} (${LIBRARY_COUNTS.auditEntries})`}
           />
         </nav>
         {search && q && <p role="status" className="mt-3 text-sm text-slate-600">
-          {search.count ? `本分类找到 ${search.count} 项` : '本分类没有匹配项，请尝试其他关键词或清空搜索。'}
+          {search.count ? t(`本分类找到 ${search.count} 项`, `Matches in this section · ${search.count}`) : t('本分类没有匹配项，请尝试其他关键词或清空搜索。', "No matches. Try another keyword or clear your search.")}
         </p>}
       </div>
 
       {/* TAB 1: GUIDANCES */}
       {tab === 'guidances' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {filteredGuidances.map((g) => (
             <div key={g.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -209,8 +218,8 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                 <VerificationBadge status={g.verificationStatus} date={g.lastVerified} />
               </div>
 
-              <h3 className="mt-2.5 text-sm font-bold text-slate-900">{g.titleZh}</h3>
-              <p className="font-mono text-[11px] text-slate-500">{g.titleEn}</p>
+              <h3 className="mt-2.5 text-sm font-bold text-slate-900">{t(g.titleZh, g.titleEn)}</h3>
+              {language === 'zh' && <p className="font-mono text-[11px] text-slate-500">{g.titleEn}</p>}
               <p className="mt-2 text-xs leading-relaxed text-slate-600">{g.summaryZh}</p>
 
               <div className="mt-3 space-y-2">
@@ -231,7 +240,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               </div>
 
               <div className="mt-3 rounded-lg bg-amber-50/60 p-2.5 text-[11px] text-amber-900">
-                <strong>常见踩坑：</strong> {g.practicalPitfallsZh.join('；')}
+                <strong>{t("常见踩坑：", "Common pitfalls.")}</strong> {g.practicalPitfallsZh.join(t('；', '. '))}
               </div>
 
               <div className="mt-3 border-t border-slate-100 pt-3">
@@ -273,15 +282,15 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
 
               <div className="mt-3 grid gap-3 md:grid-cols-3 text-xs leading-relaxed">
                 <div className="rounded-xl bg-slate-50 p-3">
-                  <div className="font-bold text-slate-800">申办方立场</div>
+                  <div className="font-bold text-slate-800">{t("申办方立场", "Sponsor position")}</div>
                   <p className="mt-1 text-slate-600">{p.sponsorPositionZh}</p>
                 </div>
                 <div className="rounded-xl bg-rose-50/60 p-3">
-                  <div className="font-bold text-rose-900">FDA 质疑与挑战</div>
+                  <div className="font-bold text-rose-900">{t("FDA 质疑与挑战", "FDA concerns")}</div>
                   <p className="mt-1 text-rose-950/85">{p.fdaChallengeZh}</p>
                 </div>
                 <div className="rounded-xl bg-emerald-50/60 p-3">
-                  <div className="font-bold text-emerald-900">最终结局与标签影响</div>
+                  <div className="font-bold text-emerald-900">{t("最终结局与标签影响", "Outcome and labeling implications")}</div>
                   <p className="mt-1 text-emerald-950/85">{p.regulatoryResolutionZh}</p>
                 </div>
               </div>
@@ -317,13 +326,13 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               <div className="mt-4 space-y-3">
                 {pb.commonFrictionPoints.map((fp, idx) => (
                   <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
-                    <div className="font-bold text-rose-800">高频摩擦：{fp.conflictZh}</div>
+                    <div className="font-bold text-rose-800">{t("高频摩擦：", "Common disagreement \u00b7 ")}{fp.conflictZh}</div>
                     <p className="mt-1 text-slate-600">
-                      <strong>对方动机：</strong>
+                      <strong>{t("对方动机：", "What matters to this team \u00b7 ")}</strong>
                       {fp.theirIncentiveZh}
                     </p>
                     <p className="mt-1 text-slate-800">
-                      <strong>临药破局：</strong>
+                      <strong>{t("临药破局：", "Clinical pharmacology strategy \u00b7 ")}</strong>
                       {fp.cpStrategyZh}
                     </p>
                     <blockquote className="mt-2 rounded bg-white p-2.5 font-sans italic text-slate-700 ring-1 ring-slate-200">
@@ -334,7 +343,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               </div>
 
               <div className="mt-4 rounded-xl bg-pharma-50/60 p-3 text-xs">
-                <div className="font-bold text-pharma-900">跨部门合作黄金法则</div>
+                <div className="font-bold text-pharma-900">{t("跨部门合作黄金法则", "Working across teams")}</div>
                 <ul className="mt-1.5 space-y-1 text-slate-700">
                   {pb.goldenRulesZh.map((r, idx) => (
                     <li key={idx}>• {r}</li>
@@ -354,7 +363,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
             <div>
               <div className="flex items-center gap-2 text-sm font-bold text-emerald-800">
                 <ShieldCheck className="h-5 w-5 text-emerald-600" />
-                历史复核与更正记录
+                {t("历史复核与更正记录", "Review and correction history")}
               </div>
               <p className="mt-1 text-xs text-slate-600">{vault.ledger.policySummary}</p>
             </div>
@@ -369,7 +378,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                 <tr>
                   <th className="px-3 py-2.5">Item ID</th>
                   <th className="px-3 py-2.5">Type</th>
-                  <th className="px-3 py-2.5">历史状态</th>
+                  <th className="px-3 py-2.5">{t("历史状态", "Status at review")}</th>
                   <th className="px-3 py-2.5">Auditor & Date</th>
                   <th className="px-3 py-2.5">Checks & Corrections</th>
                 </tr>
@@ -392,7 +401,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                       <div>{entry.checksPerformed.join(' · ')}</div>
                       {entry.correctionsMade.length > 0 && (
                         <div className="mt-1 text-[11px] font-medium text-amber-800">
-                          审计修正：{entry.correctionsMade.join('；')}
+                          {t("审计修正：", "Corrections \u00b7 ")}{entry.correctionsMade.join(t('；', '. '))}
                         </div>
                       )}
                     </td>
