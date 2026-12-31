@@ -32,7 +32,7 @@
   "learningObjectivesZh": [
     "掌握二分类临床终点（如 ORR 疗效缓解与 Grade ≥3 不良事件）的基础 E-R 分析三步法：暴露四分位探索图（Quartile Plot）→ 连续型 Logistic 回归概率曲线 → 置信带与临床净效用权衡。",
     "深刻识破「单剂量组内 E-R 混杂（Single-Dose E-R Confounding）」的底层因果陷阱：为何高病情负荷/恶病质患者往往同时具有更高的药物清除率（暴露落入 Q1）与更差的天然预后，从而制造虚假的陡峭正相关 E-R 幻觉。",
-    "学会运用多变量 Logistic 协变量校正、交叉比对随机双剂量（150 mg vs 300 mg）去混杂证据及安全-疗效双曲线叠图，按照 FDA 2003 与 2024 Project Optimus 锁定真正高净效用的 Phase 3 剂量。"
+    "比较多变量 Logistic 回归、随机剂量组与安全性结果，区分混杂校正、无显著差异和有证据支持的临床无关差异。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -257,7 +257,7 @@
         "variablesZh": [
           "P_i：第 i 例患者发生目标临床事件（如客观缓解 ORR 或 Grade ≥3 不良事件）的概率，严格被 S 型 Logistic 函数约束在 (0, 1) 区间",
           "\\beta_{\\text{exp}}：暴露斜率参数，每单位暴露增量对应的优势比（Odds Ratio）为 \\text{OR} = e^{\\beta_{\\text{exp}}}",
-          "\\sum_{k} \\gamma_k X_{ik}：关键基线预后协变量校正项（如 ECOG 评分、基线血清白蛋白、肿瘤基线负荷），用于剥离单剂量组内的恶病质/清除混杂效应"
+          "\\sum_{k} \\gamma_k X_{ik}：已测基线预后因素的校正项，仍可能存在残余混杂。"
         ],
         "interpretationZh": "预后因素若同时影响暴露和结局，单因素斜率可能混入预后差异。校正基线协变量并与随机剂量比较相互核查，仍不能把随机分配剂量理解为随机分配暴露。"
       },
@@ -265,11 +265,11 @@
         "title": "疗效-安全性双 Logistic 概率联合临床净效用指标（CUI）",
         "latex": "\\text{CUI}(D) = w_{\\text{eff}} \\cdot P_{\\text{ORR}}(D) - w_{\\text{tox}} \\cdot P_{\\text{Gr}\\ge 3\\,\\text{AE}}(D)",
         "variablesZh": [
-          "P_{\\text{ORR}}(D),\\; P_{\\text{Gr}\\ge 3\\,\\text{AE}}(D)：经去混杂验证后，在候选剂量 D 下预测的人群疗效缓解概率与重度毒性发生概率",
-          "w_{\\text{eff}},\\; w_{\\text{tox}}：临床团队与监管共同设定的获益-风险权重（如疗效与 3 级毒性按 1.0 : 0.8 或 1.0 : 1.0 权衡）",
-          "最优剂量：位于 \\text{CUI}(D) 峰值平台而非传统毒性极限 MTD 处的甜点剂量"
+          "P_{\\text{ORR}}(D),\\; P_{\\text{Gr}\\ge 3\\,\\text{AE}}(D)：候选剂量 D 下的预测缓解概率和重度不良事件概率。",
+          "w_{\\text{eff}},\\; w_{\\text{tox}}：示例中预设的疗效、毒性权重，需做敏感性分析。",
+          "候选剂量需结合疗效、毒性、停药和估计不确定性比较。"
         ],
-        "interpretationZh": "将去混杂后的疗效 Logistic 曲线与安全 Logistic 曲线绘制在同一暴露横轴上，能够让非定量背景的临床、商业与监管决策者一眼看清治疗窗的黄金甜点。"
+        "interpretationZh": "权重变化可能改变剂量排序。即使两种剂量的效用接近，也应检查差值区间和临床可接受范围。对数优势斜率检验不能代替这一步。"
       }
     ],
     "codeSnippets": [

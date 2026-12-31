@@ -44,4 +44,17 @@ describe('Scope of regulatory claims in teaching feedback', () => {
     expect(duration).toMatch(/表 1.*两周至六个月.*相应时长/);
     expect(duration).not.toMatch(/>1 个月.*(?:必须|即须).*3 个月/);
   });
+
+  it('keeps simulated ranges and model scores separate from clinical validation', () => {
+    const tier = lesson('C10').act3Quantitative.formulas[0];
+    expect(tier.latex).toContain('InBand');
+    expect(tier.interpretationZh).toContain('组中位数入窗不能保证全组达标');
+    expect(lesson('C111').act3Quantitative.formulas[0].latex).toContain('t_{0.95');
+    const c = lesson('C118');
+    const design = c.programDossier!.studyDesignBlueprint!;
+    expect(design.goNoGoCriteriaZh).toContain('两种剂量都不合适时停止扩展');
+    expect(design.goNoGoCriteriaZh).not.toContain('目标 4.8');
+    expect(JSON.stringify(c.act3Quantitative.formulas)).not.toContain('RSE 全部');
+    expect(questionRevision('C118', 'C118-ISS-2')).toBe(2);
+  });
 });

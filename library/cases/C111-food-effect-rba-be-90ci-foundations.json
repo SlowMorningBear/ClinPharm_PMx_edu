@@ -232,11 +232,11 @@
     "formulas": [
       {
         "title": "生物等效性（BE）双单侧检验（TOST）与对数尺度 90% 置信区间宽度公式",
-        "latex": "\\text{GMR} = \\exp\\!\\left(\\bar{Y}_T - \\bar{Y}_R\\right), \\qquad 90\\%\\,\\text{CI} = \\exp\\!\\left((\\bar{Y}_T - \\bar{Y}_R) \\pm t_{0.05,\\,df} \\cdot \\sqrt{\\frac{2\\,\\sigma_w^2}{N}}\\right) \\subset [0.80,\\; 1.25]",
+        "latex": "\\text{GMR} = \\exp\\!\\left(\\bar{Y}_T - \\bar{Y}_R\\right), \\qquad 90\\%\\,\\text{CI} = \\exp\\!\\left((\\bar{Y}_T - \\bar{Y}_R) \\pm t_{0.95,\\,df} \\cdot \\sqrt{\\frac{2\\,\\sigma_w^2}{N}}\\right)",
         "variablesZh": [
           "\\bar{Y}_T - \\bar{Y}_R：2×2 交叉方差分析（ANOVA）中对数转换后试验制剂（Test）与参比制剂（Reference）的最小二乘均值差",
           "\\sigma_w^2 = \\ln(1 + \\text{CV}_{\\text{intra}}^2)：个体内对数方差（当 \\text{CV}_{\\text{intra}} = 34\\% 时，\\sigma_w \\approx 0.331，属 FDA 高变异药物 HVD ≥ 30% 范畴）",
-          "t_{0.05,\\,df}：双单侧各取 \\alpha = 0.05（等效于双侧 90% CI，确保消费者风险 ≤ 5%）；可见样本量 N 过小（如 N=12）会直接令 \\sqrt{2/N} 放大、扯爆 90% CI！"
+          "t_{0.95,\\,df}：t 分布的第 95 百分位数。平衡两周期交叉设计下，区间宽度取决于个体内方差、总完成例数和自由度。常规 ABE 要求整个 90% 置信区间落在预设等效范围内。"
         ],
         "interpretationZh": "平衡两周期交叉中，N 为总完成例数。设 CV=34%、N=12、GMR=1.08，用 df=10 的 t 分布复算，90% CI 约为 0.85–1.38，不能重现报告的 0.78–1.49。需核对实际残差方差、完成例数及分析模型。两种区间都未证明 Cmax 等效，不能单归因于样本量。"
       },
@@ -246,9 +246,9 @@
         "variablesZh": [
           "F_{\\text{rel,tablet}}：商业片相对早期临床胶囊的空腹相对生物利用度（本例为 0.92）",
           "R_{\\text{food}}：低脂餐（1.38×）或高脂餐（1.62×）相对空腹的暴露放大因子",
-          "R_{\\text{efficacy,floor}},\\; R_{\\text{safety,ceiling}}：经临床暴露-反应（E-R）确立的最小有效暴露底线（1.2×）与最大安全暴露天花板（2.8×）"
+          "R_{\\text{efficacy,floor}},\\; R_{\\text{safety,ceiling}}：本题假设的下限 1.20 倍和上限 2.80 倍，两端均计入。"
         ],
-        "interpretationZh": "NDA 说明书起草的最高心法不是机械死守 0.80–1.25，而是将剂型变化与餐态变化相乘后放进真实的临床 E-R 治疗窗里做净获益裁决！"
+        "interpretationZh": "餐态倍数以商业片空腹为参照。乘以相对生物利用度，得到相对早期胶囊空腹的净暴露比。判窗前保留原始精度。这个模拟窗不能单独决定临床用药要求。"
       }
     ],
     "codeSnippets": [

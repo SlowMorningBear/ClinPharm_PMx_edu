@@ -2,9 +2,9 @@
   "id": "C35",
   "order": 35,
   "wave": 6,
-  "titleZh": "Level A IVIVC 与 PBBM 溶出安全空间实战：突破 f2 < 50 死锁，拿下 SUPAC-MR Level 3 生物豁免！",
-  "titleEn": "Level A IVIVC & PBBM Dissolution Safe Space: Securing a SUPAC-MR Level 3 Biowaiver Despite f2 < 50",
-  "subtitleZh": "CNS 一日一次缓释片剂商业化转厂并更换 HPMC 黏度规格（SUPAC-MR Level 3 变更），溶出对比 f2 = 43 落败！如何用三档速率（慢/中/快）建立经内部/外部验证的 Level A IVIVC 与溶出安全空间，成功豁免体内 BE？",
+  "titleZh": "Level A IVIVC 与 PBBM 溶出安全空间：f₂ 低于 50 时能否申请 SUPAC-MR Level 3 体内研究豁免？",
+  "titleEn": "Level A IVIVC and PBBM: Assessing a SUPAC-MR Level 3 Biowaiver When f2 Is Below 50",
+  "subtitleZh": "缓释制剂拟转厂并变更 HPMC 黏度规格。比较溶出相似性与模型预测的暴露比，找出还需要哪些体内外证据才能支持豁免申请。",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -97,7 +97,7 @@
         "label": "方案 A：基于 IR 脉冲响应与快/中/慢三档缓释批建 Level A IVIVC 及 PBBM 安全空间，经外部批验证（%PE ≤ 10%）申请生物豁免与 CRDS",
         "summaryZh": "充分挖掘既有 Phase 1 四交叉档案，在现有高区分力 pH 6.8 介质下建立经内部（平均 ≤10%、单批 ≤15%）与独立外部批（≤10%）双重验证的 Level A IVIVC 与虚拟 BE 溶出安全空间，配套多 pH 与酒精倾泻体外数据答复 ONDP/DB。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA 1997 IVIVC 终稿、1997 SUPAC-MR 终稿与 2020 生物药剂学 PBBM 指南，精准回应 FDA 发补函全部要求，兼具最高豁免成功率与永久放宽商业溶出标准的战略红利。",
+        "regulatoryRiskZh": "可提交验证后的 IVIVC、变更范围和不确定性分析供审评。若临床批次、释放机制或预测性能不足以支持拟议变更，仍需补充体内研究。",
         "scientificCritiqueZh": "以机理卷积/反卷积把现有“高区分力介质（f2=43）”变废为宝，定量证实新商业批（T80=11.8h）稳居 Fast–Slow 临床等效安全空间中央（预测 Cmax GMR 92.4%、AUC GMR 97.8%）。",
         "crossFunctionalImpactZh": "若历史研究可用，模型论证可与备选人体桥接并行准备。供应计划仍需覆盖补充数据和审评延迟。"
       },
@@ -224,7 +224,7 @@
         "variablesZh": [
           "C_{\\delta}(t)：由静脉或速释口服溶液（IR）测得的单位脉冲响应函数（Unit Impulse Response, UIR）",
           "F_{\\text{abs}}(t) = f\\big(F_{\\text{diss}}(\\alpha_1 + \\alpha_2 t)\\big)：经时间标度（Time-Scaling）映射后的体内累积吸收分数",
-          "\\text{FDA 1997 验证红线}：内部验证平均 \\%PE \\le 10\\% 且各处方 \\%PE \\le 15\\%（Cmax 与 AUC 均须达标）；外部验证 \\%PE \\le 10\\%"
+          "\\%PE：分别对照实测 Cmax 和 AUC。按 FDA 1997 IVIVC 指南，内部验证平均绝对预测误差不超过 10%，每个处方不超过 15%。外部验证绝对预测误差不超过 10% 支持可预测性。"
         ],
         "interpretationZh": "Level A IVIVC 的预测误差用于评价可预测性。超出所验证的释放机制、制剂或溶出范围时，不能仅凭体外曲线确认生物等效或免除人体研究。"
       }
@@ -259,7 +259,7 @@
       },
       {
         "stepTitle": "2. 完成独立外部验证并界定虚拟人群溶出安全空间（Safe Space）",
-        "detailZh": "利用未参与建模的 Phase 3 临床注册批（或中慢变体）完成外部预测误差验证（%PE ≤ 10%），随后开展蒙特卡洛虚拟人群 BE 模拟，划定保证 Cmax/AUC 90% CI 落入 80%–125% 的溶出上下界安全空间。",
+        "detailZh": "用未参与拟合的临床批次对照实测 Cmax 和 AUC，计算绝对预测误差。检查制剂与释放机制是否处于已验证范围，另做虚拟试验敏感性分析。",
         "deliverable": "External Validation & PBBM Dissolution Safe Space Qualification"
       },
       {
@@ -268,7 +268,7 @@
         "deliverable": "30-Day PAS IR Response & Clinically Relevant Dissolution Spec (CRDS)"
       }
     ],
-    "fdaNegotiationDynamicsZh": "根据 FDA 1997 IVIVC 终稿、1997 SUPAC-MR 终稿与 2020 生物药剂学 PBPK/PBBM 指南，FDA ONDP 生物药剂学部（Division of Biopharmaceutics）近年来大力推广“溶出安全空间（Dissolution Safe Space）”取代机械的 f2 门槛。审评官核心核查三大要素：（1）建模处方释放速率跨度是否足够宽以双边包络目标变更批；（2）是否采用具生理区分力的溶出条件而非过度增溶介质；（3）预测误差是否严格满足平均 ≤10%、个体 ≤15%（含独立外部验证）以及是否排除了结肠吸收截断或酒精倾泻风险。",
+    "fdaNegotiationDynamicsZh": "先核实变更类型和适用的 SUPAC-MR 条件。说明所用处方、溶出方法的区分能力、体内外关联范围及独立预测误差，并就证据能否替代拟议的体内研究与审评方沟通。",
     "relatedPrecedentIds": [
       "P14-ABIRATERONE-ZYTIGA",
       "P15-VENETOCLAX-VENCLEXTA"
@@ -590,7 +590,7 @@
       "cohortsAndSampleSizeZh": "建模内部集 N=24（4 臂共 96 人次密集 PK 曲线）；独立外部验证集 N=24；体外溶出与 AIDD 每批次各测 n=12 片确保均值与离散度统计学代表性；虚拟 BE 仿真 10 次 × N=36 交叉群体。",
       "pkSamplingAndBioanalysisZh": "复用经历史 QA 核验的历史密集血浆浓度（0–48h 16 点，LC-MS/MS）；新补测的体外溶出按 USP II（50 rpm，pH 1.2/4.5/6.8 及 FeSSIF）、0–40% 乙醇 AIDD（0–2h 每 15 min）及 USP III（20 dpm）经验证 HPLC 测定。",
       "goNoGoCriteriaZh": "本案拟议评价标准，需逐项论证，不能据此保证豁免：1）内部平均绝对 %PE ≤10% 且单档 ≤15%；2）独立外部批 Cmax 与 AUC 的绝对预测误差各 ≤10%；3）新厂商业批相对原批预测 Cmax/AUC 差异 <10% 且虚拟 BE 10/10 全部落入 80%–125%；4）40% 乙醇 f2 ≥60 为内部筛查目标，另检查各乙醇浓度下早期绝对释放量和个别单位异常，避免仅凭 f2 判定无剂量倾泻。",
-      "timelineAndCostImpactZh": "30 天内完整交付 FDA PAS IR 答复卷宗，体外补测与建模总成本约 18 万美元；直接豁免耗资 180 万美元、历时 9 个月的空腹+餐后人体 BE 试验，并成功挽救 1.8 亿美元商业断货损失。"
+      "timelineAndCostImpactZh": "本案假设有 30 天准备答复。模型验证与溶出补测需有可用的临床批数据。如需补做人体 BE 研究，另估成本和交付时间。"
     }
   }
 }

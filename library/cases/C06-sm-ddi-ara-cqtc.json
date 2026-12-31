@@ -218,11 +218,11 @@
         "title": "ICH M12（2024）静态 DDI 评估核心方程（附等价 R1 记法）",
         "latex": "\\text{AUCR} = \\frac{1}{1 - f_m \\cdot f_{\\text{inh}}}, \\quad \\frac{C_{\\max,u}}{K_{i,u}} \\ge 0.02\\ (\\Leftrightarrow R_1 \\ge 1.02), \\quad \\frac{I_{\\text{gut}}}{K_{i,u}} \\ge 10\\ (\\Leftrightarrow R_{1,\\text{gut}} \\ge 11)",
         "variablesZh": [
-          "f_m：目标代谢酶（如 CYP3A4）占药物总消除的比例（ICH M12 临床评估阈值 f_m \\ge 0.25）",
-          "I_{\\max,u}：抑制剂在临床最高剂量下的稳态血浆游离峰浓度（µM）",
+          "f_m：目标酶介导的清除占总清除的比例。AUCR 公式假设仅该途径受抑制，其他清除与生物利用度不变。",
+          "C_{\\max,u}：抑制剂在临床最高剂量下的稳态血浆游离峰浓度（µM）",
           "I_{\\text{gut}}：按口服剂量溶于 250 mL 肠道液体估算的肠道局部浓度（µM）"
         ],
-        "interpretationZh": "R1 与 R1,gut 是保守的第一层筛网；一旦越线，应使用机制静态模型/PBPK 或临床指数底物（如咪达唑仑）做精确定量。"
+        "interpretationZh": "系统与肠道筛查分别比较游离峰浓度或肠道估计浓度与抑制常数的比值。达到阈值时不能排除相互作用，可结合机制模型和临床证据进一步评估。"
       },
       {
         "title": "ICH E14/S7B 浓度-QTc 线性混合效应模型及双侧 90% 置信区间上限",
@@ -230,7 +230,7 @@
         "variablesZh": [
           "\\Delta\\Delta\\text{QTcF}：经基线校正且经安慰剂校正的 Fridericia 校正 QT 间期变化（ms）",
           "t_{0.95,\\,df}：双侧 90% 置信区间（单侧 95% 上限）对应有限样本 Student-t 分位数（Kenward-Roger / Satterthwaite 自由度，按 Garnett et al. 2018；大样本渐近近似 z_{0.95} = 1.6449）",
-          "10\\text{ ms}：FDA 与 ICH E14 排除临床显著 QTc 延长效应的法定红线"
+          "10\\text{ ms}：本练习按 ICH E14 评估高暴露下能否排除关注幅度的比较值。等于 10 ms 时仍不能排除。"
         ],
         "interpretationZh": "先核对暴露范围和模型假设，再比较预设浓度的双侧 90% 区间上限与 10 ms。双阴性信息可支持整合评估，不能改变临床区间或消除已出现的信号。"
       }

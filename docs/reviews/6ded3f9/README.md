@@ -19,7 +19,7 @@
 | A11 | C25 | 区分探索性标志物、合理可能预测临床获益的替代终点和已验证替代终点。具体用途取决于人群、疾病和证据，模型给出的肿瘤再生长速率本身不足以支持加速批准。 |
 | A12 | C53 | 初始 iPSP 通常在 EOP2 会议后 60 天内提交。另列 FDA 审阅、申办方修订、FDA 回复的 90、90、30 天节点及另有约定、无 EOP2 的处理。 |
 | A13 | C44、C80 | 区分基因编辑产品最长 15 年的随访建议与本案选择。按 ICH M3(R2) 表 1 说明临床试验支持期限，超过 2 周至 6 个月通常匹配试验时长，另列例外和上市支持条件。 |
-| A14 | 题目版本 | C80 的 3 题、C97 的 5 题补升版，另有 C06、C10、C23、C110、C118 共 6 题随实质修订升版。保留历史首答，待重答后再纳入当前成绩。C109 两处等义勘误保留题版。PR 比对基线 590 题的题干、选项、评分和版本。 |
+| A14 | 题目版本 | C80 的 3 题、C97 的 5 题补升版，另有 C06、C10、C23、C110、C118 共 7 题随实质修订升版。保留历史首答，待重答后再纳入当前成绩。C109 两处等义勘误保留题版。PR 比对基线 590 题的题干、选项、评分和版本。 |
 
 监管依据见 [ICH M12 第 2.1.2.1、7.2 节](https://database.ich.org/sites/default/files/ICH_M12_Step4_Guideline_2024_0521.pdf#page=11)、[FDA 药品开发和审批](https://www.fda.gov/drugs/development-approval-process-drugs)、[FDA 儿科计划](https://www.fda.gov/media/160734/download#page=20)、[FDA 基因编辑产品指南](https://www.fda.gov/media/156894/download#page=16)及 [ICH M3(R2) 表 1](https://database.ich.org/sites/default/files/M3_R2__Guideline.pdf#page=12)。指南中的条件和例外随相应课件阅读。
 

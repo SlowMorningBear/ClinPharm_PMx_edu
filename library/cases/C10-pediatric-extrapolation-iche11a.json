@@ -220,13 +220,13 @@
     "formulas": [
       {
         "title": "单抗儿科异速缩放与体重分段稳态暴露匹配方程",
-        "latex": "\\text{CL}_i = \\text{CL}_{75\\text{kg}} \\cdot \\left(\\frac{\\text{WT}_i}{75}\\right)^{\\theta_{\\text{allom}}}, \\quad C_{\\text{avg,ss}}(\\text{WT}_i) = \\frac{F \\cdot \\text{Dose}_{\\text{tier}}}{\\text{CL}_i \\cdot \\tau_{\\text{tier}}} \\in [P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]",
+        "latex": "\\text{CL}_i = \\text{CL}_{75\\text{kg}} \\cdot \\left(\\frac{\\text{WT}_i}{75}\\right)^{\\theta_{\\text{allom}}}, \\quad C_{\\text{avg,ss}}(\\text{WT}_i) = \\frac{F \\cdot \\text{Dose}_{\\text{tier}}}{\\text{CL}_i \\cdot \\tau_{\\text{tier}}},\\quad \\text{InBand}_i = \\mathbf{1}\\!\\left\\{ C_{\\text{avg,ss},i} \\in [P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]\\right\\}",
         "variablesZh": [
           "\\theta_{\\text{allom}}：体重异速缩放指数（典型单抗清除率指数约 0.75；分布容积约 1.0）",
           "\\text{Dose}_{\\text{tier}},\\,\\tau_{\\text{tier}}：各体重分段对应的固定预充笔剂量与给药间隔（Q4W = 28 天或 Q2W = 14 天）",
-          "[P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]：成人已验证有效且安全的稳态暴露目标匹配窗"
+          "[P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]：成人稳态平均浓度的第 5 至 95 百分位参照窗。本例由模拟得到。"
         ],
-        "interpretationZh": "儿科暴露量匹配的艺术在于最小化分段边界的“锯齿跳变（Sawtooth Jumps）”，让最轻和最重边界儿童都在安全有效窗内。"
+        "interpretationZh": "每名儿童按自身浓度判定，入窗指示取 1，窗外取 0。按层求平均得到个体入窗比例。组中位数入窗不能保证全组达标，暴露匹配也不能单独证明安全性或疗效。"
       }
     ],
     "codeSnippets": [
