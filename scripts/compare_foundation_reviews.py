@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import NamedTuple
 
 
+MISSING_REASONS = json.loads(Path(__file__).with_name('foundation_review_rules.json').read_text(
+    encoding='utf-8'))['missingReasons']
 HEADER = '册号,评阅代号,题号,所选序号或待核,判断依据,其他可能成立的序号,缺失信息或歧义,改写建议,是否见过原题'.split(',')
 SEEN = {'是': '是', '见过': '是', '否': '否', '未见过': '否', '没见过': '否',
         '': '未知', '未知': '未知', '不确定': '未知'}
@@ -118,7 +120,7 @@ def read_sheet(path, reviewer, packet, questions):
             if seen not in SEEN:
                 raise InvalidReview(at + '是否见过原题须填是、否、未知或留空')
             records[number] = [cell.strip() for cell in row]
-            answers[number] = Answer(choice or '缺答', SEEN[seen], reason not in ('', '无'),
+            answers[number] = Answer(choice or '缺答', SEEN[seen], reason not in MISSING_REASONS,
                                      bool(alternatives or gap or suggestion))
     if not answers:
         raise InvalidReview(f'{reviewer}表没有可核对册号的题行')

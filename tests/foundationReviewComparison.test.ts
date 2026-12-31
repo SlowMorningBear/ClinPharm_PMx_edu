@@ -56,6 +56,20 @@ it('reports blank generated sheets without inventing wrong answers or a complete
   expect(rows.every(row => row.includes(',缺答,缺答,不比较,不比较,不比较,'))).toBe(true);
 });
 
+it('flags whitespace and standalone 无 as missing evidence, including pending decisions', () => {
+  for (const reviewer of [1, 2]) edit(reviewer, rows => {
+    rows.forEach((row, i) => {
+      row[3] = i === 1 ? '待核' : '1';
+      row[4] = [' ', '无', '  无　'][i] ?? '无对照组，需核对。';
+      row[8] = '否';
+    });
+  });
+  const run = compare();
+  expect(run.status, run.stderr).toBe(0);
+  const report = read(join(output, 'summary.md'));
+  for (const name of ['甲', '乙']) expect(report).toContain('| ' + name + ' | 39/40 | 1/40 | 0/40 | 0/40 | 3/40 |');
+});
+
 it('pairs by question number, isolates prior exposure and absent reasons, and never copies reviewer prose', () => {
   const qs = questions();
   for (const i of [1, 2]) {
