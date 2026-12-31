@@ -2,9 +2,9 @@
   "id": "C72",
   "order": 72,
   "wave": 13,
-  "titleZh": "FIH 前种属间血浆蛋白结合（fu）10 倍漂移：游离暴露安全窗（NOAEL AUC_u）重算与毒理覆盖重估",
-  "titleEn": "10-Fold Cross-Species Plasma Protein Binding (fu) Shift Ahead of FIH: Recalculating Unbound Safety Margins (NOAEL AUC_u) & Toxicology Coverage",
-  "subtitleZh": "按相同暴露窗重算游离与总暴露边际，分别评估分次给药对峰值和 AUC 的影响，并用实测 PK 与心电结果核实。原案用 8 µM 除以 0.4 µM 得 20 倍。只有游离峰浓确实下降 45% 时，边际才升至 36.4 倍。",
+  "titleZh": "血浆游离分数相差 10 倍时的跨物种安全窗外推",
+  "titleEn": "A tenfold difference in the unbound fraction between species and its effect on the safety margin",
+  "subtitleZh": "在相同时间窗内比较总暴露和游离暴露。原案中，hERG IC50 为 8 µM，游离峰浓度为 0.4 µM，安全倍数为 20。只有当峰浓度确实下降 45% 时，该值才增至约 36.4。面板采用 25 µM 的 IC50，需将两种假设分开，再用 PK 和心电图数据核实分次给药对峰浓度与 AUC 的影响。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板用 IC50 25 µM，原案用 8 µM。两组均取人猴 fu 比 10，比较相同及不同的输出。",
   "learningObjectivesZh": [
-    "逐物种列出总暴露与游离暴露，标注采样窗口和游离分数测量范围。",
-    "比较分次给药的峰浓和日总暴露，检查假设的 45% 降幅是否与吸收和消除相符。",
-    "在同一时间轴核对浓度、心电与耐受性，分析暴露覆盖不足是否源于测定或制剂限制。"
+    "分物种列出总暴露与游离暴露，注明采样时间窗和测定游离分数（fu）时的药物浓度范围。",
+    "比较分次给药时的峰浓度和每日总暴露，检验峰浓度下降 45% 的假设是否符合吸收和消除动力学。",
+    "在同一时间轴上核对药物浓度、心电图和耐受性结果，评估检测方法或制剂的局限能否解释暴露覆盖不足。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -42,7 +42,7 @@
     "timestamp": "Fri 4:20 PM EST • Pre-IND Integrated Summary of Safety Review",
     "urgencyTag": "Unbound Margin Collapse",
     "bodyEn": "Team,\n\nWhile finalizing the IMX-720 Pre-IND package (oral small-molecule JAK/IRAK pathway modulator for moderate-to-severe atopic dermatitis), our definitive GLP-compliant equilibrium dialysis (RED + dilution/ultracentrifugation cross-check) just returned a bombshell:\n- Earlier discovery screening assumed similar ~95% protein binding across species.\n- Definitive assay confirms: fu_human = 0.20 (80% bound), fu_rat = 0.04 (96% bound), and fu_cyno = 0.02 (98% bound) — a 10-fold higher unbound fraction in humans than in our pivotal non-rodent GLP species (cynomolgus monkey)!\n\nLook at what this 10x shift does to our safety margins at the projected human therapeutic exposure (Total AUC_ss = 10 ug*hr/mL, Total Cmax = 2.0 uM):\n1. Cyno 28-day GLP NOAEL Total AUC = 120 ug*hr/mL -> Total Exposure Margin looked like a comfortable 12x, BUT Unbound AUC_u Margin (120*0.02 vs 10*0.20 = 2.4 vs 2.0 ug*hr/mL) COLLAPSES TO 1.2x!\n2. Rat 28-day GLP NOAEL Total AUC = 90 ug*hr/mL -> Unbound AUC_u = 3.6 ug*hr/mL (only 1.8x margin!).\n3. In vitro hERG IC50 = 8.0 uM -> Based on total Cmax = 2.0 uM and fu_human = 0.20, unbound Cmax_u = 0.40 uM, giving a Redfern hERG margin of only 20x (BELOW the 30x safety threshold!).\n\nToxicology insists FDA only looks at total AUC in many older INDs and wants to submit on Monday. How must Clinical Pharmacology respond?",
-    "walkthroughZh": "读信时先核对以下问题。逐物种列出总暴露与游离暴露，标注采样窗口和游离分数测量范围。比较分次给药的峰浓和日总暴露，检查假设的 45% 降幅是否与吸收和消除相符。",
+    "walkthroughZh": "按物种列出总暴露和游离暴露，同时注明采样时间窗与游离分数 fu 的测定范围。评估分次给药时，分别比较峰浓度和每日总 AUC。假设峰浓度降低 45%，这一幅度与药物的吸收和消除特征是否相符？",
     "assetProfile": [
       {
         "label": "Asset & Indication",
@@ -86,14 +86,14 @@
         "personaTitle": "Director of DMPK & Bioanalysis",
         "quoteEn": "We ran both Rapid Equilibrium Dialysis (RED) with 6-hour time-course and ultracentrifugation — the 10-fold species shift is 100% real (human albumin site II binds IMX-720 far weaker than cyno albumin). It is NOT an assay artifact.",
         "subtextZh": "生物分析总监通过平衡透析时间曲线与超速离心双正交法，铁板钉钉排除实验伪影。",
-        "validConcernZh": "数据经得起 OSIS/BIMO 审计，绝不可在 IND 中篡改或隐瞒终版 PPB 数值。",
+        "validConcernZh": "数据经得起 OSIS/BIMO 审计，不可在 IND 中篡改或隐瞒终版 PPB 数值。",
         "blindSpotZh": "需要临床药理把真实的 10× fu 漂移定量转化为「FIH 实际允许探索的游离暴露上限」以及「如何通过药效靶标核验/制剂降峰（Cmax 削峰保 AUC）解套 hERG 30×」。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "Medical Director Immunology",
         "quoteEn": "Wait — if our unbound NOAEL margin is only 1.2x at projected therapeutic exposure and hERG margin is 20x, we have zero headroom for Phase 1 SAD escalation above therapeutic dose OR for a food effect / DDI!",
-        "subtextZh": "免疫临床医学总监瞬间看穿真相：即使勉强获批进 FIH，1.2× 游离上限也意味着根本爬不到治疗暴露上方，稍微吃顿高脂餐或遇慢代谢者就直接击穿 NOAEL 与 QT 延长红线！",
+        "subtextZh": "免疫临床医学总监瞬间看穿真相：即使勉强获批进 FIH，1.2× 游离上限也意味着根本爬不到治疗暴露上方，稍微吃顿高脂餐或遇慢代谢者就直接击穿 NOAEL 与 QT 延长红线。",
         "validConcernZh": "缺乏足够的游离暴露安全边际将令整个 Phase 1b/2 失去剂量探索空间与商业安全性。",
         "blindSpotZh": "需区分「FIH 起始剂量安全核验（仍可安全低起）」与「预期治疗暴露上方的毒理游离覆盖缺口（须评估大鼠/猴更高剂量耐受性或改用缓释/BID 降 Cmax_u）」。"
       }
@@ -104,8 +104,8 @@
         "label": "方案 A：维持周一 Pre-IND 递交计划不变，在摘要表格中统一以血浆总浓度（Total AUC 12× 安全窗）论证 FIH 起始与最高爬坡剂量，将终版 10 倍种属 fu 漂移报告仅附在非临床药代附录中不作游离重算",
         "summaryZh": "掩耳盗铃用总浓度粉饰太平，指望 FDA 审评员不把 2.6.4 模块的 fu 乘进 2.6.6 模块的毒代 AUC。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA 临床药理与毒理审评员审阅 IND 的第一动作就是把 PPB 表的 fu 乘以毒代 NOAEL AUC 核对游离安全窗！隐瞒游离重算几乎 100% 触发 IND Clinical Hold 并引发监管诚信危机。",
-        "scientificCritiqueZh": "严重违背游离药物假说（Smith et al. 2010），在人游离暴露高 10 倍的情况下按总浓度爬坡等同于让健康受试者直接暴露在毒理上限的 8–10 倍游离浓度下，极度危险！",
+        "regulatoryRiskZh": "FDA 审评时可结合 PPB 表中的 fu 与毒代 NOAEL AUC 核对游离安全边际。隐瞒重要差异可能引发数据完整性质疑，增加 IND 临床暂停风险。",
+        "scientificCritiqueZh": "严重违背游离药物假说（Smith et al. 2010），在人游离暴露高 10 倍的情况下按总浓度爬坡等同于让健康受试者直接暴露在毒理上限的 8–10 倍游离浓度下，极度危险。",
         "crossFunctionalImpactZh": "不仅周一抢跑失败反而因 Clinical Hold 延误一年，更将健康受试者暴露于严重心脏 QT 延长与器官毒性威胁下。"
       },
       {
@@ -113,7 +113,7 @@
         "label": "方案 B：立即无限期终止 IMX-720 全部临床前与临床开发并解散项目组，直接依据食蟹猴游离 NOAEL 安全窗仅 1.2× 且 hERG 游离边际仅 20× 判定该分子完全丧失成药价值，不再评估任何剂量或制剂挽救手段",
         "summaryZh": "未核查食蟹猴/大鼠 GLP 试验中更高剂量组（LOAEL/MTD）是否仅因轻微可逆变化设了偏低 NOAEL，也未评估 BID/缓释削峰能否挽救 hERG 边际，盲目一刀切砍项目。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽无监管安全违规风险，但属于过早非理性弃药——若猴 28 天 GLP 中更高剂量（如 3× NOAEL）仅是轻度可逆转氨酶波动、且改 BID 给药可把 Cmax_u 砍半令 hERG 边际跃升至 40×，草率砍项目将白白葬送核心管线。",
+        "regulatoryRiskZh": "虽无监管安全违规风险，但属于过早非理性弃药——若猴 28 天 GLP 中更高剂量（如 3× NOAEL）仅是轻度可逆转氨酶波动、且改 BID 给药可把 Cmax_u 砍半令 hERG 边际跃升至 40×，草率砍项目将葬送核心管线。",
         "scientificCritiqueZh": "未能系统拆解「总暴露驱动（AUC_u）」与「峰浓驱动（Cmax_u，如 hERG）」的不同挽救杠杆，也未复核毒理研究最高剂量的限制因素究竟是溶解度吸收平台还是不可逆器官毒性。",
         "crossFunctionalImpactZh": "直接令数百万美元临床前投入打水漂，研发管理层难以接受缺乏定量挽救评估的草率终止结论。"
       },
@@ -318,7 +318,7 @@
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "让毒理 VP 明白主动呈递游离安全窗重算不是否定 GLP 报告，而是避免 IND 被直接 Clinical Hold 的唯一出路",
         "whatToSayEn": "Our projected total AUC margin of 12 falls to 1.2 after accounting for binding in monkeys and humans. We should verify binding across the concentration range, set exposure limits for the first cohorts and review observed unbound PK before escalation.",
-        "whyItWorksZh": "直接指出「主动按游离封顶反而能保住现有 28 天 GLP 报告顺利进 FIH」，瞬间打消毒理部门害怕重跑 GLP 的焦虑！",
+        "whyItWorksZh": "说明按游离暴露设上限能否支持沿用现有的 28 天 GLP 数据开展 FIH，回应毒理团队对重复研究的顾虑。",
         "pitfallToAvoidZh": "不要把 10× 漂移归咎于毒理选错了动物，而应共同探讨 13 周 GLP 时如何用使能制剂把猴游离暴露再拉高 4 倍。"
       },
       {
@@ -333,7 +333,7 @@
         "objectiveZh": "在 Pre-IND Briefing Book 中用教科书级透明口径一次赢得 FDA 毒理与心脏安全审评信任",
         "whatToSayEn": "We should proactively highlight the 10-fold human-to-cyno fu shift in our Executive Summary, present orthogonal RED and ultracentrifugation validation, lock our FIH escalation cap strictly to unbound NOAEL AUC_u, and propose BID dosing with intensive cQTc monitoring to maintain a >30x unbound hERG margin.",
         "whyItWorksZh": "把最可能被 FDA 挑刺的弱点转化为展现顶级科学治理水平的亮点，极大降低审评发补概率。",
-        "pitfallToAvoidZh": "切勿把终版 PPB 报告藏在附录里而正文继续写 12× 安全窗，信息割裂是 FDA 审评的大忌。"
+        "pitfallToAvoidZh": "核对正文所列的 12× 安全窗与附录中的终版血浆蛋白结合（PPB）报告，更新不一致之处。"
       }
     ],
     "workplaceTemplate": {
@@ -351,8 +351,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自高亲脂性低 fu 化合物在平衡透析中因未达平衡或膜非特异性吸附造成虚假 5–10 倍种属 fu 偏差的常见实务陷阱（Smith, Di & Kerns 2010, PMID 21119731；Trainor 2007, PMID 23496037）。",
-        "titleZh": "强亲脂性分子（fu < 0.02）在 4 小时平衡透析中未达平衡，引发虚假种属 fu 漂移误判",
-        "titleEn": "Incomplete Dialysis Equilibrium in High-Binding Compounds (fu < 0.02) Fabricates False fu Shifts",
+        "titleZh": "游离分数低于 0.02 的亲脂性药物透析 4 小时能否达到平衡？",
+        "titleEn": "Does four-hour dialysis reach equilibrium for a lipophilic drug with fu <0.02, or are species differences artifactual?",
         "triggerContextZh": "对于蛋白结合率 ≥98%（fu ≤ 0.02）的亲脂性化合物，传统 4 小时快速平衡透析（RED）往往远未达到跨膜扩散平衡，且化合物极易吸附在聚丙烯孔板壁上，导致同一化合物在不同实验室测出的 fu 可差 5–10 倍！若未先做正交确认就贸然重做毒理或改方案，将造成巨大误判。",
         "downstreamCascadeZh": "若把未达平衡的实验伪影当成真实 10 倍种属漂移，会不必要地压死 FIH 暴露上限甚至误杀好药；反之若把真实漂移错当伪影，又会酿成严重安全事故。",
         "involvedGroups": [
@@ -399,8 +399,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 Benet & Hoener (CPT 2002, PMID 11907485) 与 Smith et al. (2010) 揭示的血浆蛋白结合变化对低提取率口服药总浓度 vs 游离浓度的经典药代动力学规律。",
-        "titleZh": "低提取率口服药因人 fu 高 10 倍导致人体表观总清除率（CL/F）同步升高，需防错用总浓度估算剂量",
-        "titleEn": "Higher Human fu (10x) Increases Total Oral Clearance Without Changing Unbound AUC at Fixed Intrinsic Clearance",
+        "titleZh": "人体游离分数为动物的 10 倍时，如何评估对 CL/F 和剂量选择的影响？",
+        "titleEn": "How a tenfold higher unbound fraction in humans affects CL/F and dose selection for a low-extraction oral drug",
         "triggerContextZh": "研发团队中有人提出质疑：「既然人血浆 fu 高了 10 倍，那 IMX-720 在人体内的游离暴露是不是就会凭空暴涨 10 倍？」临床药理需要用 Benet & Hoener (2002) 经典游离药代动力学方程澄清：对于低提取率口服药物，AUC_u = Dose / (F_a·F_g·CL_int,u)，游离暴露实际取决于游离固有清除率而非 fu，变化的是总浓度 AUC_total 下降 10 倍！",
         "downstreamCascadeZh": "若混淆「总清除率变化」与「游离暴露变化」，在利用动物总清除率外推人体总 AUC 时就会出现 10 倍系统错估，进一步搅乱安全窗与药效剂量的计算。",
         "involvedGroups": [
@@ -447,8 +447,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA 2020 MIST 指南对人体主要代谢物（≥10% 总药物相关暴露）在毒理动物中覆盖度及游离暴露比对的核心要求。",
-        "titleZh": "FIH MAD 稳态血浆检出活性代谢物 M2 占总相关暴露 16%，且大鼠/猴仅覆盖 25% 触发 FDA MIST",
-        "titleEn": "Human Active Metabolite M2 Exceeds 10% Total Drug-Related Exposure With Only 25% Animal Coverage (MIST Trigger)",
+        "titleZh": "M2 占稳态暴露的 16%，大鼠暴露仅为人体的 25%，如何评估覆盖程度？",
+        "titleEn": "M2 accounts for 16% of steady-state exposure with only 25% coverage in rats and monkeys. Assess the MIST implications",
         "triggerContextZh": "IMX-720 顺利进入 FIH MAD 后，第 14 天稳态混合血浆代谢物鉴定（MetID）发现氧化代谢物 M2 占人体总药物相关暴露的 16%（超过 FDA 2020 MIST 10% 红线），且食蟹猴和大鼠 28 天 GLP 毒理中 M2 的游离暴露仅为人体的 25%（远低于至少 50% 覆盖门槛）！团队正筹备启动 Phase 2a。",
         "downstreamCascadeZh": "根据 FDA 2020 MIST 修订指南与 ICH M3(R2)，在启动大规模临床试验（Phase 3）前必须完成不对称人主要代谢物的非临床安全性确证；若 M2 具药理活性或特殊结构警示，甚至在 Phase 2 前就会遭 FDA 质询。",
         "involvedGroups": [
@@ -475,7 +475,7 @@
               "id": "OPT_B",
               "label": "因为 M2 是氧化产物而非直接毒性反应性代谢物，直接忽略 16% 占比不向 FDA 汇报",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "任何稳态暴露 ≥10% 总药物相关暴露且动物覆盖不足的非谷胱甘肽/非葡糖醛酸代谢物均强制落入 FDA 2020 MIST 管辖，隐瞒将导致 EOP2 或 NDA 重大缺陷。"
+              "rationaleZh": "参考 FDA 2020 年 MIST 指南，重点评估稳态暴露超过总药物相关暴露 10% 且动物覆盖不足的代谢物。谷胱甘肽或葡萄糖醛酸结合物需结合反应性等特征判断。应在 EOP2 或 NDA 资料中说明依据。"
             },
             {
               "id": "OPT_C",
@@ -495,10 +495,10 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA 肝/肾损伤指南对高蛋白结合药物在低白蛋白血症患者中游离分数升高、必须报告游离暴露 CL_u/AUC_u 的核心审评要求。",
-        "titleZh": "重度特应性皮炎/肝损伤患者血清白蛋白偏低导致人 fu 进一步漂移至 0.32，需以游离暴露指导调量",
-        "titleEn": "Hypoalbuminemia in Severe Disease / Hepatic Impairment Shifts Human fu From 0.20 to 0.32",
+        "titleZh": "低白蛋白使游离分数升至 0.32 时，如何根据游离暴露评估剂量？",
+        "titleEn": "Using unbound exposure to assess dosing when low albumin raises fu to 0.32 in severe atopic dermatitis or hepatic impairment",
         "triggerContextZh": "IMX-720 进入 Phase 1b/2 后，临床发现部分伴有低白蛋白血症（血清白蛋白 <3.0 g/dL）或轻中度肝损伤的患者总血药浓度比健康人低 35%，但实测血浆 fu 升高至 0.32！若团队仅看总血药浓度误以为患者「暴露不足」而贸然加倍给药，将导致患者游离峰浓 Cmax_u 冲破 hERG 30× 安全红线！",
-        "downstreamCascadeZh": "以总血药浓度指导低白蛋白/肝肾损患者调量是临床药理的经典致命错误，极易诱发本可避免的心律失常与器官毒性。",
+        "downstreamCascadeZh": "低白蛋白或肝肾功能受损可能改变蛋白结合。仅凭总血药浓度调整剂量，可能增加心律失常或器官毒性风险。",
         "involvedGroups": [
           "Clinical Development (MD)",
           "Bioanalytical",
@@ -507,7 +507,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "在 PopPK 模型中引入血清白蛋白驱动的 fu 协变量模型后，低白蛋白患者真实游离 AUC_u 与 Cmax_u 究竟有无显著变化？",
-          "clinicalBurdenSavedZh": "避免对低白蛋白或肝损患者错误加量，同时为 FDA 肝/肾损专项研究提前锁死游离暴露评价终点。",
+          "clinicalBurdenSavedZh": "避免仅因低白蛋白或肝损就增加剂量。与 FDA 讨论肝、肾损专项研究时预先确定游离暴露评价终点。",
           "residualRiskZh": "须在肝/肾损专项研究及 Phase 2 关键人群中保留实测游离浓度亚组验证白蛋白-fu 预测方程。"
         },
         "miniDecision": {
@@ -523,7 +523,7 @@
               "id": "OPT_B",
               "label": "按总血药浓度下降 35% 的表观数据，建议临床医生对所有低白蛋白患者将剂量上调 50% 以补齐总暴露",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "游离暴露本来完全正常，贸然加量 50% 会直接将游离峰浓推高 50%，击穿 hERG 安全红线酿成严重医疗事故！"
+              "rationaleZh": "游离暴露已在参考范围内。若药代动力学保持剂量比例性，加量 50% 会使游离峰浓度升高 50%，可能缩小 hERG 安全余量。"
             },
             {
               "id": "OPT_C",

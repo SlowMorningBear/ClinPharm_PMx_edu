@@ -2,9 +2,9 @@
   "id": "C12",
   "order": 12,
   "wave": 2,
-  "titleZh": "NDA/BLA 申报作战室压轴实战：48 小时 FDA IR 回复、游离暴露肝肾损调量与 USPI 谈判",
-  "titleEn": "NDA Filing War Room Capstone: 48-Hour FDA IR, Unbound Organ Impairment Exposure & USPI Labeling",
-  "subtitleZh": "距离 PDUFA 审评中期会议仅剩 48 小时，FDA OCP 发来急件质疑：重度肝损高蛋白结合药物游离 AUC 飙升 4.1 倍却只按总 AUC 2.6 倍拟定减量、Module 5.3.3.5 缺少可复现代码——如何打赢申报收官战？",
+  "titleZh": "在 48 小时内答复 FDA 关于游离药物暴露与肝功能不全的问询",
+  "titleEn": "Responding to FDA questions on unbound exposure and organ impairment in 48 hours",
+  "subtitleZh": "在重度肝功能不全患者中，一款高蛋白结合药物的总 AUC 为参照组的 2.56 倍，游离 AUC 却为 4.1 倍。如何在 48 小时内向 FDA 解释减量依据、补齐模块 5.3.3.5 中缺失的复现代码并提出说明书修改建议？",
   "difficulty": "Principal",
   "estimatedMinutes": 30,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的 NDA 审评第 6 个月 48 小时 FDA Information Request 作战室（CVX-200）为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "精通高蛋白结合药物在肝/肾功能不全下因低白蛋白血症引发的“游离分数（fu）飙升陷阱”，学会以「游离暴露比（AUCu_ratio）」而非总浓度比精准定标 USPI Section 2 & 8.6/8.7。",
-    "掌握 FDA 48 小时 Information Request（IR）的黄金三段式应答法则（BLUF 结论先行 + 精准图数 + eCTD 可复现代码交付），避免因答非所问拖慢 PDUFA 时钟或招致上市后 PMR。",
-    "学会在 USPI 说明书最终谈判中将临床药理定量暴露表（Section 12.3）与商业药片规格、Section 2/7/8 可操作减量指令严密咬合。"
+    "解释肝肾功能损害伴低白蛋白血症时，高蛋白结合药物的游离分数（fu）为何可能升高。用游离 AUC 比值支持 USPI 第 2、8.6 和 8.7 节的用药建议。",
+    "在 48 小时内答复 FDA 的补充资料要求，先给出结论和定量证据，再通过 eCTD 提交可复现分析的代码，减少不必要的审评延误和上市后补充研究要求。",
+    "核对 USPI 第 12.3 节的暴露估计值、现有片剂规格及第 2、7、8 节的给药说明，确保剂量调整建议切实可行。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -43,7 +43,7 @@
     "timestamp": "Wed 03:40 PM EST • Response Due Friday 03:00 PM EST (48 Hours!)",
     "urgencyTag": "48-Hour FDA IR",
     "bodyEn": "FDA Information Request (Response Requested Within 48 Hours):\n\n1. Unbound Exposure in Hepatic Impairment (Child-Pugh B & C): CVX-200 is 95% plasma protein bound (fu = 0.05 in healthy subjects) and ~80% hepatically cleared. In your dedicated hepatic impairment study, Child-Pugh C (Severe HI) showed a 2.56-fold increase in TOTAL AUC — on which you proposed a 50% dose reduction to 100 mg QD. However, Table 14 of your CSR shows fu rose to 0.08 in Child-Pugh C due to hypoalbuminemia, yielding a 4.1-fold increase in UNBOUND AUC (AUCu)! Even at 100 mg QD, unbound exposure remains >2.0× normal (above your 2.0× safety ceiling). Justify your proposed 100 mg QD dose OR revise USPI Sections 2, 8.7, and 12.3 to recommend 'Avoid use in severe hepatic impairment' (or a supported lower dose).\n\n2. Tablet Strength Mismatch in Moderate HI (Child-Pugh B): You proposed 150 mg QD for Child-Pugh B, yet CMC Module 3 only lists 200 mg and 100 mg film-coated tablets (cannot be split)!\n\n3. PopPK Reproducibility (Module 5.3.3.5): Our DPM reviewer could not reproduce Table 8 of your PopPK report because the submitted NONMEM control stream references an external covariate file missing from Module 5.3.3.5. Provide the complete runnable NONMEM script, dataset (.xpt), and define.xml immediately.",
-    "walkthroughZh": "NDA 审评第 6 个月周三下午突发 48 小时 FDA 紧急 Information Request，堪称美国药企临床药理申报期最经典、最惊心动魄的“三连暴击”：（1）总暴露 vs 游离暴露大坑：重度肝损（Child-Pugh C）总 AUC 只增 2.56 倍，但因低白蛋白导致游离分数 fu 从 0.05 升至 0.08，真实游离暴露 AUCu 暴增 4.1 倍！原提议减半到 100 mg 后游离暴露仍高达 2.05×，突破 2.0× 安全红线；（2）说明书与商业规格脱节：中度肝损拟定 150 mg QD，但 CMC 商业药片根本只有 200 mg 和 100 mg 且不可掰开！（3）Module 5.3.3.5 可复现性掉链子：FDA 定量审评官亲自重跑 NONMEM 时报错缺文件！",
+    "walkthroughZh": "NDA 审评第 6 个月的一个周三下午，FDA 要求在 48 小时内答复三项问题。重度肝损（Child-Pugh C）患者的总 AUC 为参照值的 2.56 倍。低白蛋白使游离分数 fu 从 0.05 升至 0.08，游离 AUC 因此达到参照值的 4.1 倍。即使剂量减半至 100 mg，仍为 2.05 倍，高于本案 2.0 倍的安全上限。中度肝损（Child-Pugh B）拟用 150 mg QD，但商业片只有 100 mg 和 200 mg，且均不可掰开。此外，Module 5.3.3.5 缺少文件，审评团队无法复跑 NONMEM。",
     "assetProfile": [
       {
         "label": "Asset & Commercial Strengths",
@@ -71,14 +71,14 @@
         "personaTitle": "VP, Clinical Development",
         "quoteEn": "Wait — if we accept 'Avoid use in Child-Pugh C' in USPI Section 8.7, will FDA slap us with a post-marketing PMR? And for Child-Pugh B, does 100 mg QD still keep patients above our efficacy floor?",
         "subtextZh": "临床负责人最担心两件事：一是修改标签会不会惹来额外 PMR，二是把中度肝损从 150 mg 降到 100 mg 会不会丢疗效。",
-        "validConcernZh": "立刻心算中度肝损（Child-Pugh B）：游离 AUCu 倍数 = 2.17×，使用现成商业片剂 「100 mg QD」（50% 剂量）后，调整后游离暴露 = `2.17 × 0.50 = 1.09×`（几乎完美 1:1 匹配正常人 1.0×，远高于 0.65× 疗效底线且远低于 2.0× 安全上限）！",
-        "blindSpotZh": "重度肝损（Child-Pugh C）在总目标人群中占比极低（<1%），主动写入“Avoid use in severe hepatic impairment (Child-Pugh C)”不仅完全保护患者免受 4.1× 游离暴露毒性，还彻底避免了被要求开发 50 mg 特殊规格或补做重度肝损安全性 PMR！"
+        "validConcernZh": "立刻心算中度肝损（Child-Pugh B）：游离 AUCu 倍数 = 2.17×，使用现成商业片剂 「100 mg QD」（50% 剂量）后，调整后游离暴露 = `2.17 × 0.50 = 1.09×`（几乎完美 1:1 匹配正常人 1.0×，远高于 0.65× 疗效底线且远低于 2.0× 安全上限）。",
+        "blindSpotZh": "重度肝损（Child-Pugh C）在总目标人群中占比极低（<1%），主动写入“Avoid use in severe hepatic impairment (Child-Pugh C)”不仅完全保护患者免受 4.1× 游离暴露毒性，还彻底避免了被要求开发 50 mg 特殊规格或补做重度肝损安全性 PMR。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "personaTitle": "Director, Commercial Drug Product",
         "quoteEn": "Thank goodness FDA caught that 150 mg mismatch before approval — developing a new 50 mg or 150 mg tablet strength right now would trigger a 3-month Major Amendment and push back our PDUFA launch date!",
-        "subtextZh": "CMC 绝无可能在 NDA 第 6 个月凭空变出 50 mg 或 150 mg 商业片剂。",
+        "subtextZh": "CMC 团队难以在 NDA 审评第 6 个月临时增加 50 mg 或 150 mg 商业片剂。",
         "validConcernZh": "USPI Section 2 的每一条剂量调整指令必须 100% 匹配 Module 3 现有商业规格（200 mg 与 100 mg）。",
         "blindSpotZh": "今后立项之初（EOP2）就必须把临床药理的 DDI/肝肾损减量需求同步给 CMC，提前锁定商业规格阶梯。"
       },
@@ -88,7 +88,7 @@
         "quoteEn": "Our #1 rule for a 48-hour FDA IR: Bottom Line Up Front (BLUF), zero defensiveness, crystal-clear tracked-changes USPI wording for Sections 2, 8.7, and 12.3, and a self-contained runnable Module 5.3.3.5 zip that runs cleanly on the FDA reviewer's server on the first click!",
         "subtextZh": "48 小时 IR 考验的是整个临药团队的反应速度、专业诚意与工程纪律。",
         "validConcernZh": "坚决不要在错误的数据（2.56× 总暴露）上和 FDA 硬辩，那样只会引发第二轮 IR 甚至 Late-Cycle Meeting 僵局。",
-        "blindSpotZh": "需由定量药理团队在本地新建干净沙盒目录重跑一遍提交的 NONMEM 脚本，确保零路径硬编码、100% 复现 Table 8 每一个小数位再上传 eCTD！"
+        "blindSpotZh": "需由定量药理团队在本地新建干净沙盒目录重跑一遍提交的 NONMEM 脚本，确保零路径硬编码、100% 复现 Table 8 每一个小数位再上传 eCTD。"
       }
     ],
     "options": [
@@ -97,8 +97,8 @@
         "label": "方案 A：以肝损临床耐受性为主线技术申辩，坚持按总暴露（2.56×）保留 Child-Pugh C 100 mg QD，并对 Child-Pugh B 改用 200 mg / 100 mg 隔日交替实现日均 150 mg，同时申请延后 14 天补交代码",
         "summaryZh": "结合单次给药肝损研究的良好急性耐受表现，论证 100 mg QD 在 Child-Pugh C 中接近 2.0× 安全边界尚属可接受；针对无 150 mg 商业片剂的问题，提出在 USPI 中采用 200 mg 与 100 mg 隔日交替的等效日均 150 mg 方案，并向 DPM 申请两周宽限期以完整整理外部协变量脚本。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "正面违背 FDA 2026 肝损草案及高蛋白结合药物（95% 结合）必须以游离暴露（AUCu）定标的硬性原则；且 Child-Pugh C 在 100 mg 下仍超 2.0× 红线，叠加拖延 Module 5.3.3.5 代码交付，极易引发多轮 IR 僵局甚至 Late-Cycle Meeting 负面结论。",
-        "scientificCritiqueZh": "对于高蛋白结合药物，低白蛋白血症导致的游离分数跃升（0.05→0.08）直接决定组织靶点与脱靶毒性；此外，在 Child-Pugh B（AUCu 2.17×）上强推隔日交替 150 mg（AUCu 1.63×）远不如直接用 100 mg QD（1.09×）精准且极易引发患者服药混乱。",
+        "regulatoryRiskZh": "本品蛋白结合率为 95%，应参照 FDA 2026 年肝损草案评估游离暴露（AUCu）。Child-Pugh C 患者即使用 100 mg 仍超过 2.0× 安全上限。延后提交 Module 5.3.3.5 代码可能引发多轮 IR，并影响审评后期沟通。",
+        "scientificCritiqueZh": "对于高蛋白结合药物，低白蛋白血症导致的游离分数跃升（0.05→0.08）直接决定组织靶点与脱靶毒性；此外，在 Child-Pugh B（AUCu 2.17×）上强推隔日交替 150 mg（AUCu 1.63×）远不如直接用 100 mg QD（1.09×）精准且容易引发患者服药混乱。",
         "crossFunctionalImpactZh": "消耗与 FDA 审评团队的互信，增加审评延期及上市后附加 PMR 的风险。"
       },
       {
@@ -106,7 +106,7 @@
         "label": "方案 B：向 CMC 紧急提交新增 50 mg 与 150 mg 商业片剂规格的 Major Amendment 承诺，以保留 Child-Pugh B（150 mg）与 Child-Pugh C（50 mg，AUCu 1.03×）全人群标签，并随 48 小时回复补齐代码",
         "summaryZh": "在 48 小时内迅速交付可运行的 Module 5.3.3.5 NONMEM 代码包，同时尊重 FDA 对游离暴露的科学评估，主动向 CMC 申请补充开发 50 mg 与 150 mg 商业规格，力争将 Child-Pugh C 游离暴露精准拉回 1.03× 并完整覆盖所有肝损亚组。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "在 NDA 审评第 6 个月新增未报批的商业片剂规格将直接触发 FDA 3 个月 Major Amendment 时钟延长（若缺乏稳定性与溶出桥接数据甚至面临 CMC 发补或 CRL）。",
+        "regulatoryRiskZh": "在 NDA 审评第 6 个月增加未经审评的商业规格，可能构成重大修订，使审评延长 3 个月。稳定性和溶出桥接资料不足也可能引发 CMC 补充问询或 CRL。",
         "scientificCritiqueZh": "虽解决了 Child-Pugh C 游离暴露计算（4.10 × 0.25 = 1.03×），但忽略了 Child-Pugh B 现有 100 mg 片剂即已给出更优的 1.09× 匹配（优于 150 mg 的 1.63×），完全无需为 <1% 终末期肝硬化人群强上新规格。",
         "crossFunctionalImpactZh": "为极窄的 <1% 亚群牺牲全市场至少 3 个月 PDUFA 首发窗口，造成数亿美元首季销售额损失。"
       },
@@ -124,7 +124,7 @@
         "label": "方案 D：48 小时 BLUF 闭环 — 依游离暴露将 Child-Pugh C 改为 Avoid Use、Child-Pugh B 定为现有 100 mg QD（AUCu 1.09×），并沙盒验完补交完整 Module 5.3.3.5",
         "summaryZh": "开篇 BLUF 认同游离暴露评估：USPI Sec 2/8.7 将 Child-Pugh C 修订为 Avoid Use 并在 Sec 12.3 同步披露总与游离比；Child-Pugh B 锁定现成 100 mg QD 商业片使 AUCu 归位 1.09×（零 CMC 变更）；12 小时内以相对路径打包完整 `.ctl` + `.xpt` + `define.xml` 沙盒复现后上传。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 契合 FDA 2026 肝损草案、FDA 2016 Section 12 终稿与 FDA 2022 PopPK eCTD 交付标准，极大概率一次结清全部三条 IR 且免除上市后肝损 PMR，稳守 PDUFA 按期获批日。",
+        "regulatoryRiskZh": "答复参考 FDA 2026 年肝损草案、2016 年 Section 12 终稿及 2022 年 PopPK 提交建议，可回应三条 IR。是否需要 PMR、能否按 PDUFA 目标日期完成审评仍有待确认。",
         "scientificCritiqueZh": "以游离暴露（AUCu）为核心标尺，既保护了 <1% 重度肝损患者免受 4.1× 活性暴露毒性，又把中度肝损 100 mg 精准锚定在 1.09×（居 0.65×–2.0× 治疗窗正中），并用端到端沙盒复现消除 DPM 全部疑虑。",
         "crossFunctionalImpactZh": "彻底规避 3 个月 Major Amendment 延期与数亿美元先发价值损失，实现临药、CMC、医学与注册的无缝收官。"
       }
@@ -213,7 +213,7 @@
     ],
     "formulas": [
       {
-        "title": "肝/肾功能不全总暴露与游离暴露（Unbound AUC）精确换算方程",
+        "title": "肝肾功能不全时总 AUC 与游离 AUC 的换算",
         "latex": "\\frac{\\text{AUC}_{\\text{total,imp}}}{\\text{AUC}_{\\text{total,norm}}} = \\frac{1}{f_{e,\\text{renal}}\\cdot R_{\\text{renal}} + (1-f_{e,\\text{renal}})\\cdot R_{\\text{hepatic}}}, \\quad \\frac{\\text{AUC}_{u,\\text{imp}}}{\\text{AUC}_{u,\\text{norm}}} = \\frac{\\text{AUC}_{\\text{total,imp}}}{\\text{AUC}_{\\text{total,norm}}} \\cdot \\frac{f_{u,\\text{imp}}}{f_{u,\\text{norm}}}",
         "variablesZh": [
           "f_{e,\\text{renal}}：药物经肾脏原形排泄占总清除的比例（1 - f_{e,\\text{renal}} 为肝脏代谢/胆汁清除占比）",
@@ -233,7 +233,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "CVX-200 重度肝损 Child-Pugh C 游离分数 fu 0.05→0.08 漂移",
-      "targetHintZh": "Child-Pugh C 的游离比比总量比高 60%，反过来以游离比为分母，低估 37.5%。面板的四分之一剂量仅供比较，本案没有 50 mg 规格。",
+      "targetHintZh": "Child-Pugh C 组的游离 AUC 比值比总 AUC 比值高 60%。若以游离 AUC 比值为分母，则总 AUC 比值低估了 37.5%。面板中的四分之一剂量仅供比较，本案没有 50 mg 规格。",
       "params": {
         "standardDose_mg": 200,
         "feRenal": 0.2,
@@ -296,7 +296,7 @@
         "group": "CMC / Biopharmaceutics",
         "objectiveZh": "建立长期跨部门机制，把商业片剂规格核查前置到 EOP2 而非 NDA 第 6 个月",
         "whatToSayEn": "We fixed the Child-Pugh B mismatch cleanly using the 100 mg tablet with zero Major Amendment risk. Going forward on our next assets, let's lock a joint ClinPharm-CMC Tablet Strength Checklist at EOP2 so every future DDI and organ-impairment dose reduction maps 1:1 to commercial strengths.",
-        "whyItWorksZh": "既当场化解了危机，又沉淀了组织级防错流程。",
+        "whyItWorksZh": "处理当前问题，并记录可供其他项目使用的防错流程。",
         "pitfallToAvoidZh": "别忘了同步核对 Section 7（中效/强效 CYP 抑制剂减量）是否同样与 200/100 mg 规格兼容！"
       }
     ],
@@ -351,9 +351,9 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "依据 FDA《肝功能损伤患者药代动力学指南》对高蛋白结合药物（fu <0.10，白蛋白/AAG 随肝硬化显著下降）强制要求以“游离药物暴露（AUCu）”而非总暴露（AUCtotal）拟定剂量调整的核心监管原则，推导 CVX-200 审评中期危机的上游根因。",
-        "titleZh": "高蛋白结合药（95% 结合）肝损游离分数漂移漏报与重度肝损 4.1× AUCu 危机溯源",
-        "titleEn": "High Protein-Binding (95%) Unbound Fraction Shift & Child-Pugh C 4.1× AUCu Crisis Root Cause",
+        "provenanceBasisZh": "本案借助 FDA 肝功能损害 PK 指南分析 CVX-200 审评中的分歧。对于高蛋白结合药物（fu <0.10），肝硬化引起的白蛋白或 AAG 变化可能改变游离分数。应比较游离暴露（AUCu）与总暴露（AUCtotal），再判断调量依据。",
+        "titleZh": "蛋白结合率为 95% 的药物在重度肝功能不全时游离 AUC 达参照值的 4.1 倍，游离分数变化能否解释？",
+        "titleEn": "Could a missed change in the unbound fraction explain a 4.1-fold rise in unbound AUC in severe hepatic impairment for a drug with 95% protein binding?",
         "triggerContextZh": "CVX-200 肝损专研试验（Study CP-08）原 CSR 撰写团队按常规只以总药浓度 AUCtotal 计算比值（Child-Pugh B 1.67×、Child-Pugh C 2.56×），据此起草 USPI 提议 Child-Pugh B 免调量、Child-Pugh C 减半至 100 mg QD。但在 NDA Review Month 6，FDA OCP 审评官自己从原始 bioanalytical 附录提取平衡透析数据（正常 fu=0.05、CP-B fu=0.065、CP-C fu=0.08），重新算出真实游离暴露竟高达 CP-B 2.17× 与 CP-C 4.10×（双双突破 2.0× 安全天花板！），连夜下发 48 小时紧急 IR。",
         "downstreamCascadeZh": "若不能在 48 小时内用游离暴露重新校准 USPI 剂量建议并解释商业规格约束，FDA 可能判定申办方肝损安全性评估存在重大科学失误，直接下发严苛黑框警告甚至推迟 PDUFA 审批周期（Major Amendment +3 个月）。",
         "involvedGroups": [
@@ -401,8 +401,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 FDA OCP/DPM（Division of Pharmacometrics）在 NDA Module 5.3.3.5 审评中针对 NONMEM/R 脚本缺失、路径硬编码导致无法一键复现（Reproducibility）而高频下发 48–72 小时 IR 的真实审评实务推导。",
-        "titleZh": "Module 5.3.3.5 定量药理代码包复现失败与 48 小时 eCTD 紧急补交战",
-        "titleEn": "Module 5.3.3.5 Pharmacometrics Code Reproducibility Failure & 48-Hour eCTD Remediation",
+        "titleZh": "在 48 小时内复现模块 5.3.3.5 的分析并更正 eCTD 申报资料",
+        "titleEn": "Reproducing the analysis in module 5.3.3.5 and correcting the eCTD submission within 48 hours",
         "triggerContextZh": "同一份 48 小时 IR 的第二项缺陷直指 NDA Module 5.3.3.5（PopPK & E-R Report）：FDA 定量药理审评官试图复现关键肝损与肾损模拟表时，发现递交的 `.xpt` 数据集缺少 `FU`（游离分数）与 `CP_CLASS` 派生变量定义，且 NONMEM 控制流（`.ctl`）与 R 后处理脚本混杂了内网绝对路径、缺少 `define.pdf` 字段说明，运行直接报错崩溃。",
         "downstreamCascadeZh": "FDA DPM 审评员若无法独立复现申办方的 PopPK/E-R 模型，将暂停信任所有基于模型的剂量外推与说明书声明，不仅拖延标签谈判，还可能触发官方审计记录并直接冲击 10 个月标准审评周期。",
         "involvedGroups": [
@@ -424,13 +424,13 @@
               "id": "OPT_A",
               "label": "重建相对路径洁净代码包（补全 `.xpt`/`define.pdf`/固定种子），洁净机验算后补交",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全符合 FDA《群体药代动力学指南》对数据可复现性的要求，通过独立的洁净环境（Clean-Room QC）验证确保审评官开箱即跑且每个小数位与 IR 复函表格 100% 吻合。"
+              "rationaleZh": "参照 FDA 群体药代动力学指南，在独立的干净环境中复跑分析，检查脚本能否直接执行，并核实 IR 答复表中 100% 的数值能否复现至所报告的小数位。"
             },
             {
               "id": "OPT_B",
               "label": "向 FDA 解释内网计算集群脚本涉密无法导出，改递高分辨率仿真图表 PDF 与详细 Word 方法学说明文档",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "拒绝提供可执行脚本与源数据直接违背 FDA OCP/DPM 提交规范，将立刻触发审评暂停或完全拒绝采纳申办方模型。"
+              "rationaleZh": "若不提供可执行脚本和源数据，FDA OCP/DPM 难以复现分析结果，可能要求补交资料或限制模型用于决策。"
             },
             {
               "id": "OPT_C",
@@ -450,8 +450,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：参考 Sotorasib（NDA 214665）、Enhertu（BLA 761139）及 Pluvicto（NDA 215833）等近年 FDA 批准标签中关于特殊人群（中重度肝损/重度肾损）数据不足时，申办方与 FDA 在“上市前延迟 vs 上市后 PMR 承诺 + 初始保守标签”之间的标准谈判范式。",
-        "titleZh": "USPI 谈判与重度肾损/重度肝损上市后要求（PMR）防线划定",
-        "titleEn": "USPI Labeling Negotiation & Severe Organ Impairment PMR Containment",
+        "titleZh": "重度肝肾功能不全的美国处方信息与可能的上市后研究要求",
+        "titleEn": "US labeling and possible postmarketing requirements for severe renal or hepatic impairment",
         "triggerContextZh": "在回复完 48 小时 IR 后，FDA OCP 在 Labeling Negotiation 阶段进一步追问：CVX-200 虽以 80% 肝清除为主，但有 20% 经肾排泄（fe = 0.20）且心代谢目标群体中不乏慢性肾病患者；由于 Phase 3 排除了 eGFR <30 mL/min 患者，FDA 拟同时下发 2 项强制性 PMR：1）重度肾损（eGFR <30）专研；2）研发 50 mg 新片剂并重做 Child-Pugh C 肝损剂量验证。",
         "downstreamCascadeZh": "若全盘接受“为极小众 Child-Pugh C 患者强行开发 50 mg 商业新规格 + 重做肝损研究”的 PMR，将耗费超 800 万美元 CMC/BE/临床资源且 50 mg 商业片面临极低销量与高过期报废风险。",
         "involvedGroups": [
@@ -499,8 +499,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 NDA 获批后迅速面临的欧洲 EMA MAA 审评及日本 PMDA 同步申报中，三大监管机构对高蛋白结合药物游离暴露呈现格式、Child-Pugh B 减量阈值及重度肾损标签宽严差异推导。",
-        "titleZh": "欧美日三地监管标签一致性维护：EMA SmPC 对游离浓度与老年复合并发症的二次拷问",
-        "titleEn": "Global Label Harmonization: EMA CHMP & PMDA Scrutiny on Unbound Exposure & Multi-Organ Comorbidity",
+        "titleZh": "EMA 关注老年患者游离暴露和多病共存时，如何协调美欧日说明书？",
+        "titleEn": "Harmonizing US, EU and Japanese labeling when EMA asks about unbound exposure and multiple conditions in older adults",
         "triggerContextZh": "FDA 准点批准 CVX-200 后第 4 个月，EMA CHMP 在 Day 120 List of Questions（LoQ）中提出新挑战：在老年心代谢真实世界患者中，常同时存在“轻度肝损（Child-Pugh A）+ 中度肾损（eGFR 35）+ 合用中效 CYP 抑制剂”多重叠加因素（Complex Patient Scenario），要求申办方定量证明 200 mg QD 在多重轻中度协变量叠加时不会突破 2.0× 游离 AUCu 安全天花板。",
         "downstreamCascadeZh": "若未能给出多重协变量叠加的定量边界，EMA 可能在 SmPC Section 4.2 强制写入“>75 岁合并中度肾损患者一律减半至 100 mg QD”，导致欧美核心处方剂量分裂并削弱欧洲市场疗效渗透率。",
         "involvedGroups": [
@@ -528,7 +528,7 @@
               "id": "OPT_B",
               "label": "直接援引 FDA 已批准的 USPI 结论书面回复 EMA，指出 FDA 未质疑复合场景因此无需额外开展仿真分析",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "EMA CHMP 独立审评且高度关注老年复合并发症，敷衍援引 FDA 结论将直接升级为 Day 180 重大异议（Major Objection）。"
+              "rationaleZh": "EMA 的 CHMP 会独立评估老年患者合并多种疾病时的风险。仅援引 FDA 结论，可能无法解决 Day 180 的重大异议。"
             },
             {
               "id": "OPT_C",

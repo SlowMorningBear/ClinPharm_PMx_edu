@@ -2,9 +2,9 @@
   "id": "C93",
   "order": 93,
   "wave": 15,
-  "titleZh": "CNS 新药 FIH 首次人体脑靶点占有率确认：腰穿 CSF 采样局限 vs 探索性 IND / Phase 1b [11C]/[18F] PET 占位显像决策",
-  "titleEn": "CNS FIH Brain Target Engagement Strategy: Lumbar CSF Surrogate Limitations vs Exploratory IND & Phase 1b [11C]/[18F] PET Receptor Occupancy",
-  "subtitleZh": "评估 PET 示踪剂适用性，按峰谷时点配对血浆与脑占有率，检验 CSF 替代假设并复核暴露与不良反应。同一血浆暴露与 PET 曲线可由不同的脑分配和亲和力组合产生。仅在受体平衡、亲和力可移植及无明显时滞等条件下才能由 EC50 反推分配系数。",
+  "titleZh": "首次人体研究中用脑脊液采样和 PET 验证脑内靶点占有率",
+  "titleEn": "Assessing brain target occupancy with CSF sampling and PET in a first-in-human study",
+  "subtitleZh": "评估 ¹¹C 或 ¹⁸F 示踪剂用于探索性 IND 或 Ib 期 PET 的可行性。在峰、谷时点配对测量血浆浓度和脑内靶点占有率，检验脑脊液作为替代指标的适用性，并复核不良事件。由 EC50 反推脑分配系数需要受体结合达到平衡、亲和力可外推且时滞可忽略。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板使用假设分配系数，不从外排比 ER=3.8 推算。请分开报告浓度倍数与占有率百分点差。",
   "learningObjectivesZh": [
     "检查示踪剂特异性、参考区、非特异结合与重复测量误差。",
-    "配对峰谷 PET 与血浆游离浓度，核对 CSF 采样时间和可能的分布时滞。",
-    "拟合血浆浓度与占有率的关系，并独立评价镇静、耐受和药效，明确哪些参数仍不可识别。"
+    "将峰、谷时点的 PET 结果与同期血浆游离药物浓度配对，核查脑脊液（CSF）采样时间及可能的分布时滞。",
+    "拟合血浆浓度与受体占有率的关系，分别评估镇静作用、耐受性和药效，指出现有数据仍无法辨识的参数。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 9:30 AM EST • Pre-IND Governance Committee",
     "urgencyTag": "Pre-IND / FIH Strategy Lock",
     "bodyEn": "Governance Team,\n\nNEU-930 is our first-in-class oral small-molecule CNS modulator (brain receptor Ki = 5.0 nM; required trough brain receptor occupancy [RO] = 60%–80% for efficacy, while >90% peak RO carries dose-limiting sedation/motor impairment). We are finalizing the Pre-IND briefing package and FIH protocol.\n\nKey Preclinical Translation Tension:\n1. BBB Efflux vs CSF Paradox: NEU-930 is a moderate P-gp/BCRP substrate (MDCK-MDR1 ER = 3.8). In NHP brain microdialysis and homogenate assays, true unbound brain-to-plasma ratio Kp,uu,brain is only 0.22 — yet lumbar CSF-to-unbound plasma ratio in the same monkeys is 0.84 (3.8-fold overestimation!).\n2. Backup Candidate Comparison: We also have a structurally distinct backup (NEU-931, lower P-gp ER = 1.6, higher predicted human CL) and an already-validated [11C]-PET orthosteric radioligand at our partner academic imaging center.\n3. Three Competing Proposals:\n   • Clinical Ops wants a classic lean FIH SAD/MAD with serial lumbar puncture (LP) CSF catheters in 2 cohorts ('cheaper, faster, zero cyclotron logistics').\n   • Discovery Chemistry argues for an FDA 2006 Exploratory IND (<=100 ug microdose PET biodistribution only) to compare brain uptake of NEU-930 vs NEU-931 before committing to 28-day GLP tox.\n   • Translational PMx proposes an integrated full-IND FIH SAD/MAD with an adaptive Phase 1b [11C]-PET receptor occupancy arm (N=12–16 across 3 exposure tiers, paired arterial/reference-tissue kinetics) once human PK linearity and safety are established — or using Phase 0 microdose strictly for tracer/brain-entry screening while recognizing microdose cannot measure therapeutic RO!\n\nHow should Clinical Pharmacology & Pharmacometrics architect the FIH CNS target engagement roadmap?",
-    "walkthroughZh": "读信时先核对以下问题。检查示踪剂特异性、参考区、非特异结合与重复测量误差。配对峰谷 PET 与血浆游离浓度，核对 CSF 采样时间和可能的分布时滞。",
+    "walkthroughZh": "示踪剂的选择性如何，参考区信号和非特异性结合是否稳定？先评估重复扫描的误差，再将峰、谷时点的 PET 结果与同期血浆游离药物浓度配对。脑脊液（CSF）的采样时点是否可能掩盖药物分布的时滞？",
     "assetProfile": [
       {
         "label": "Lead & Target Window",
@@ -131,8 +131,8 @@
         "label": "方案 D：在传统 IND 的 FIH SAD 爬坡中直接跳过所有中枢靶点生物标志物（既不做腰穿也不做 PET），先按 2 倍步长将健康志愿者剂量一路爬升至 GLP 毒理 NOAEL 暴露封顶或出现显著中枢镇静/锥体外系不良反应，再以健康人最大耐受剂量（MTD）的一半作为 Phase 2 探索起点",
         "summaryZh": "抛弃全部中枢药理占位与暴露监测，沿用传统肿瘤式「爬到中枢 MTD 再打折」的盲目爬坡策略。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重违背 EMA 2017 FIH 指南与 BIA 10-2474 惨案后的全球监管底线：在健康志愿者中无靶点饱和封顶地盲目逼近中枢毒性阈值极易触发临床暂停（Clinical Hold）及伦理审查否决。",
-        "scientificCritiqueZh": "中枢镇静或锥体外系症状往往源自脱靶或 >90% 过饱和，以「MTD/2」拍脑袋定标完全无法界定 60%–80% 谷值有效窗，极易引发不可逆中枢安全性事件。",
+        "regulatoryRiskZh": "结合 EMA 2017 年 FIH 指南及 BIA 10-2474 的教训，健康人试验应考虑靶点饱和与停止条件。持续递增至接近中枢毒性阈值可能引发伦理质疑或临床暂停。",
+        "scientificCritiqueZh": "中枢镇静或锥体外系症状往往源自脱靶或 >90% 过饱和，以「MTD/2」凭经验定标完全无法界定 60%–80% 谷值有效窗，容易引发不可逆中枢安全性事件。",
         "crossFunctionalImpactZh": "临床安全委员会与伦理委员会均将否决该方案，并可能重创公司声誉与管线估值。"
       }
     ]
@@ -143,15 +143,15 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 用预设值核对“3.8 倍”究竟指什么",
-        "instructionZh": "查脑内模型浓度及卡片下方的 CSF 估算浓度，计算后者与前者的比。读取组织和 CSF 两种 RO，再用各自浓度除以浓度加 Ki 复核。",
+        "instructionZh": "查脑内模型浓度及卡片下方的 CSF 估算浓度，计算后者与前者的比。读取脑组织模型和 CSF 替代估算的两项占有率。分别用对应的浓度 C 代入 100 × C/(C + Ki)，核对百分数。",
         "takeawayZh": "组织浓度刚好等于 Ki，因而模型占有率为一半。CSF 估计高出 30 个百分点。",
         "task": {
           "id": "C93-E1",
           "simulatorType": "cns_bbb_pet_ro",
-          "startZh": "载入本案参数，保持 NEU-930 的 30 nM、脑组织比 0.20、CSF 比 0.80 和 Ki 6 nM。",
+          "startZh": "载入本案参数，保持 NEU-930 血浆游离浓度 30 nM、脑组织分配比 0.20、CSF 替代比 0.80 和 Ki 6 nM。",
           "stepsZh": [
             "查脑内模型浓度及卡片下方的 CSF 估算浓度，计算后者与前者的比。",
-            "读取组织和 CSF 两种 RO，再用各自浓度除以浓度加 Ki 复核。"
+            "读取脑组织模型和 CSF 替代估算的两项占有率。分别用对应的浓度 C 代入 100 × C/(C + Ki)，核对百分数。"
           ],
           "checks": [
             {
@@ -181,15 +181,15 @@
       },
       {
         "title": "实验 2 · 等宽浓度区间的占有率增量",
-        "instructionZh": "将血浆游离浓度分别设为 75 和 120 nM，记录脑内 RO。用三张读数计算两个相隔 45 nM 区间的增量，分别按百分点作答。",
-        "takeawayZh": "这个模型展示饱和趋势，没有模拟脱靶事件。边际占有率变化不能直接换成毒性变化。",
+        "instructionZh": "将血浆游离浓度分别设为 75 和 120 nM，记录脑内 RO。根据三次读数，分别计算从 30 到 75 nM、从 75 到 120 nM 时占有率提高了多少个百分点。两段浓度都增加 45 nM。",
+        "takeawayZh": "该模型演示占有率趋于饱和的过程，未模拟脱靶不良事件。不能据占有率的增量推算毒性变化。",
         "task": {
           "id": "C93-E2",
           "simulatorType": "cns_bbb_pet_ro",
-          "startZh": "载入本案参数，保持 Kp,uu 0.20、Ki 6 nM，先读 30 nM 时的 PET 模型 RO。",
+          "startZh": "载入本案参数，保持 Kp,uu 为 0.20、Ki 为 6 nM。先在血浆游离浓度为 30 nM 时读取模型脑受体占有率。",
           "stepsZh": [
             "将血浆游离浓度分别设为 75 和 120 nM，记录脑内 RO。",
-            "用三张读数计算两个相隔 45 nM 区间的增量，分别按百分点作答。"
+            "根据三次读数，分别计算从 30 到 75 nM、从 75 到 120 nM 时占有率提高了多少个百分点。两段浓度都增加 45 nM。"
           ],
           "checks": [
             {
@@ -298,8 +298,8 @@
         "group": "Clinical Operations",
         "objectiveZh": "化解运营对 PET 预算与排期的抵触，以精准小样本设计换取最高 ROI",
         "whatToSayEn": "We are not running PET in every SAD cohort. By embedding a 12-to-16 subject adaptive PET occupancy arm triggered only after SAD Cohort 3 confirms human plasma PK, we spend ~$2.2M once to de-risk a $50M Phase 2 trial — instead of letting a 3.8-fold CSF overestimation push us into an underdosed PoC failure.",
-        "whyItWorksZh": "把昂贵的影像学成本框定在仅 12–16 例精准触发队列，用清晰的 Phase 2 沉没成本对比赢得运营与管理层支持。",
-        "pitfallToAvoidZh": "避免一上来就在所有 SAD 队列绑定 PET，那样会因盲目扫描无占位低剂量组而既烧钱又拖延爬坡。"
+        "whyItWorksZh": "估算按预设条件选取 12–16 例开展影像检查的费用，并与 Phase 2 失败可能造成的损失比较。",
+        "pitfallToAvoidZh": "优先选择能提供有效信息的 SAD 队列开展 PET。若低剂量组预计几乎没有靶点占有，逐组扫描可能增加成本并延误递增。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -331,8 +331,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自神经药理血脑屏障转运体极性与腰穿 CSF 替代偏差的大量实证文献（Saleh et al. 2021, PMID 34142308；Yamamoto et al. 2017, PMID 28281195）。",
-        "titleZh": "多候选分子早期筛选阶段何时真正适用 FDA 2006 探索性 IND 微剂量 PET？",
-        "titleEn": "Defining Exact Trigger Criteria for FDA Exploratory IND Microdose PET Screening",
+        "titleZh": "根据 FDA 2006 年探索性 IND 指南，何时适合用微剂量 PET 筛选候选药物？",
+        "titleEn": "When is microdose PET appropriate for screening candidates under FDA’s 2006 exploratory IND guidance?",
         "triggerContextZh": "若主候选 NEU-930 在 PET 占位中意外暴露人脑外排远超预期（Kp,uu,brain < 0.08），团队手头尚有 3 个未启动 28 天 GLP 毒理的二代低外排备选化合物，高层询问能否借 FDA 探索性 IND 一次性在人体筛选出脑穿透最佳分子。通过仅需扩展单次给药大鼠毒理与 ≤100 µg 微剂量 [11C] 标记显像，可在 4 个月内直接获取 3 个备选分子的人脑标准化摄取值（VT/SUV）与人血浆清除率，淘汰入脑失败分子后再投入完整 GLP 毒理。",
         "downstreamCascadeZh": "若在多分子早期阶段盲目对全部 3 个备选均投入完整 28 天双物种 GLP 毒理与传统 FIH，将耗费超 1,200 万美元与 18 个月周期；而错误把探索性 IND 微剂量当成治疗占位验证又会导致开发返工。",
         "involvedGroups": [
@@ -353,7 +353,7 @@
               "id": "OPT_A",
               "label": "提交单份 FDA 探索性 IND 对 3 个候选分子各做 ≤100 µg 微剂量 [11C]-PET 人脑摄取与超灵敏 PK 平行筛选，确认高入脑胜出者后再启动 28 天 GLP 毒理与传统 IND 治疗剂量占位试验",
               "verdict": "OPTIMAL",
-              "rationaleZh": "这正是 FDA 2006 探索性 IND 的精准发力点：在投入高昂双物种 28 天 GLP 毒理前用极低成本直接拿到人脑渗透实测排序，再对唯一胜出分子走完整传统 IND 测治疗占位！"
+              "rationaleZh": "按 FDA 2006 年探索性 IND 框架，可在充分论证后，先比较候选分子的人脑穿透能力，再为入选分子投入计划中的双种属 28 天 GLP 毒理研究。治疗剂量下的受体占有率仍需在常规开发阶段验证。"
             },
             {
               "id": "OPT_B",
@@ -379,8 +379,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于真实 CNS PET 临床药理显像中常见的血浆-脑内药效滞后现象（Matthews et al. 2012, PMID 21838787）与间接响应模型实践推导。",
-        "titleZh": "FIH PET 实测呈现显著「逆时针滞后环」：24h 谷值血药浓度极低而脑内 RO 仍高达 72%",
-        "titleEn": "Plasma-Brain PET RO Counterclockwise Hysteresis Driven by Slow k_off",
+        "titleZh": "PET 曲线呈逆时针滞后，如何解释 24 小时后脑内占有率仍为 72%？",
+        "titleEn": "Counterclockwise hysteresis in PET data. Brain occupancy remains 72% at 24 hours despite a low plasma trough",
         "triggerContextZh": "Part B 精简 PET 子研究读出后发现：给药后 2 小时（Tmax）实测脑 RO 为 68%，而给药后 24 小时血浆游离浓度已跌去 75%，但 24 小时复扫脑 PET 占位却反而维持在 72%！临床团队一度怀疑 PET 显像读数出错或核素失稳。定量药理经动力学解耦发现，NEU-930 具有极慢的受体解离速率（k_off 对应靶点驻留半衰期 ~18 小时），导致血浆浓度与脑内占位呈现典型逆时针滞后环。",
         "downstreamCascadeZh": "若误将 24 小时高占位当成测量噪声而仅按 2 小时直接 Emax 模型外推，团队将误判需采用 BID 每日两次给药甚至盲目加倍日剂量，平白放大峰浓度镇静不良反应。",
         "involvedGroups": [
@@ -407,7 +407,7 @@
               "id": "OPT_B",
               "label": "建立结合靶点解离动力学（k_on/k_off）或效应室滞后（k_e0）的动态 PK-PET RO 模型，同步排查血浆/CSF 活性代谢物并增补 2–3 例 48h 延迟洗脱扫描，证实慢解离后顺势锁定更低剂量 QD 方案",
               "verdict": "OPTIMAL",
-              "rationaleZh": "动态 PK-RO 模型 + 延迟洗脱复扫 + 活性代谢物排查三管齐下，既确保机理无懈可击，又把慢解离优势转化为低剂量 QD 的黄金商业差异化！"
+              "rationaleZh": "结合动态 PK–受体占有率模型、洗脱期延迟复扫和活性代谢物测定，检验慢解离能否支持较低剂量每日一次给药。"
             },
             {
               "id": "OPT_C",
@@ -427,8 +427,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 2016 年 BIA 10-2474 不可逆中枢酶抑制剂 FIH 致死惨案与 EMA 2017 FIH 修订指南的强制性药理封顶监管变革（Kerbrat et al., NEJM 2016, PMID 27806235；van Gerven & Bonelli 2018, PMID 29451320）。",
-        "titleZh": "MAD 爬坡已达 88% 人脑 PET 占位，但尚未出现明显 AE——是否继续翻倍爬至 GLP NOAEL 上限？",
-        "titleEn": "Pharmacologic Saturation Stopping Cap vs Escalating to GLP NOAEL in Healthy Volunteers",
+        "titleZh": "占有率达 88% 且未见明显不良事件时，是否还应继续按倍数递增？",
+        "titleEn": "At 88% occupancy with no apparent adverse events, is further dose doubling toward the NOAEL limit justified?",
         "triggerContextZh": "在 MAD Cohort 3（60 mg QD），受试者耐受性极佳且稳态暴露仍仅为食蟹猴 GLP NOAEL 暴露的 1/4；但 Part B PET 模型结合实测血浆游离浓度确认脑靶点峰占有率已达 88%、谷值达 76%。部分临床团队成员主张按原计划继续翻倍爬至 120 mg 与 240 mg QD，「探索出健康人最大耐受剂量以扩大未来 Phase 2 调整余地」。",
         "downstreamCascadeZh": "在脑靶点几乎完全饱和后强行向健康人施加 2–4 倍超饱和高暴露，不会带来任何靶向增益，反而会急剧激活低亲和力中枢脱靶受体/酶，重演类似 BIA 10-2474 的灾难性急性中枢神经损伤。",
         "involvedGroups": [
@@ -439,7 +439,7 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "当 MAD 60 mg QD 已证实人脑峰值 RO 达 88% 且谷值 76% 时，安全审查委员会（SRC）应如何决策后续爬坡？",
-          "clinicalBurdenSavedZh": "省去 2 个无治疗价值的超高剂量 MAD 队列（16 例健康人、$1.2M 与 8 周），彻底杜绝健康人超饱和脱靶毒性风险。",
+          "clinicalBurdenSavedZh": "若有依据省略 2 个超高剂量 MAD 队列，可减少 16 名健康志愿者的不必要暴露，预计节省 120 万美元和 8 周。",
           "residualRiskZh": "须确认患者群体中是否存在疾病相关蛋白结合率变化或强 CYP 抑制剂 DDI 导致暴露升高，必要时以模型支撑而非盲目在健康人试毒。"
         },
         "miniDecision": {
@@ -449,7 +449,7 @@
               "id": "OPT_A",
               "label": "继续按 2 倍步长将健康人爬坡至 240 mg QD 直至触及 GLP NOAEL 或出现明显中枢不良反应以明确 MTD",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在靶点已近完全饱和时于健康人盲目追求 MTD 是 BIA 10-2474 惨案的直接翻版，严重违反 EMA 2017 FIH 指南红线。"
+              "rationaleZh": "靶点接近饱和后，继续在健康志愿者中探索 MTD 的药理学依据有限。应结合 BIA 10-2474 事件的教训与 EMA 2017 年 FIH 指南设定暴露上限。"
             },
             {
               "id": "OPT_B",
@@ -461,7 +461,7 @@
               "id": "OPT_C",
               "label": "严格执行方案预置的药理饱和封顶规则：在 60 mg QD 完整收官并最多仅小幅探索 1 个安全边际校验档（如 90 mg QD，覆盖潜在中度 CYP DDI 暴露），坚决停止向 240 mg 无意义超饱和攀升",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既充分保障了临床治疗窗与未来 DDI/亚群暴露冗余度的安全验证，又严格恪守 EMA 2017 药理饱和停药铁律，杜绝健康人无益涉险！"
+              "rationaleZh": "评估临床剂量范围、相关 DDI 和患者亚组的暴露安全边际。按 EMA 2017 年指南的思路，将靶点饱和程度纳入判断，评估健康志愿者继续递增的必要性。"
             }
           ]
         },
@@ -475,8 +475,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于血脑屏障临床前转运体（P-gp/BCRP）种属差异与患者血脑屏障通透性改变的真实 CNS 研发转化难题推导（Saleh et al. 2021, PMID 34142308）。",
-        "titleZh": "健康成人 PET 占位如何向「血脑屏障轻度受损的老年/神经退行患者」安全外推？",
-        "titleEn": "Translating Healthy Volunteer PET RO to Elderly Patients with Altered BBB Integrity",
+        "titleZh": "从健康成人向有神经退行性病变及血脑屏障改变的老年患者外推 PET 占有率",
+        "titleEn": "Extrapolating PET occupancy from healthy adults to older patients with neurodegeneration and altered blood–brain barrier function",
         "triggerContextZh": "健康年轻成人（平均年龄 32 岁）PET 占位确立了 60 mg QD 为最佳剂量；但目标 Phase 2 人群为 65–80 岁老年患者，文献显示老龄化与神经炎症常伴随脑毛细血管 P-gp 活性下降 20%–35%，可能导致同血浆浓度下患者脑内实际 Kp,uu,brain 升高而逼近 >90% 镇静阈值。",
         "downstreamCascadeZh": "若未经老年/患者桥接校正就直接把年轻健康人高档剂量全量用于老年 Phase 2，高龄患者可能因脑内暴露偏高而爆发高跌倒/嗜睡停药率，拖垮 ITT 疗效。",
         "involvedGroups": [

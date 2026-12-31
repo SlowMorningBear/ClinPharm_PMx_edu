@@ -2,9 +2,9 @@
   "id": "C110",
   "order": 110,
   "wave": 14,
-  "titleZh": "基础 DDI 静态机制模型实算：ICH M12 fm 占比、AUCR、R1 与 R1,gut 触发线及临床 DDI 决策树",
-  "titleEn": "Foundational Static DDI Risk Assessment: ICH M12 fm Fraction, AUCR, R1 & R1,gut Cutoffs, and Clinical DDI Decision Tree",
-  "subtitleZh": "DDI-110 每日口服 200 mg。CYP3A4 参与其清除，它也可抑制 CYP3A4。系统指标 R1 为 1.056，肠道指标约为 967。如何区分两类风险，选择后续研究？",
+  "titleZh": "依据 ICH M12 用静态模型筛查药物相互作用",
+  "titleEn": "Screening for drug interactions with static models under ICH M12",
+  "subtitleZh": "DDI-110 每日口服 200 mg，既是 CYP3A4 的底物，也是其抑制剂。全身抑制筛查指标 R1 为 1.056，肠道抑制指标 R1,gut 约为 967。分别评估这两种角色下的相互作用风险，确定后续研究的优先顺序。",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -31,7 +31,7 @@
   "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 DDI-110 及其 ICH M12 静态 DDI 受害者/肇事者双轨实算情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "区分 DDI 的两个方向。用 fm 和抑制效率估算本药作为底物时的 AUCR，另评估本药对合用底物的影响。",
-    "用 ICH M12 的可逆抑制初筛方法，分开核对 CYP3A 的系统与肠道指标，说明低游离分数的测定可靠性如何影响计算。",
+    "按 ICH M12 分别筛查体循环和肠道的 CYP3A 可逆抑制风险，说明游离分数极低时测定的不确定性如何影响计算。",
     "结合合用场景、测定精度与模型可信度，判断是否需要进一步建模或临床探针研究。"
   ],
   "act1Trigger": {
@@ -42,7 +42,7 @@
     "timestamp": "Mon 1:30 PM EST • Phase 2 Protocol & DDI Strategy Lock",
     "urgencyTag": "ICH M12 Static DDI Gate",
     "bodyEn": "Hi ClinPharm,\n\nWe are locking our Phase 2 cardiometabolic protocol for DDI-110 (oral small molecule, 200 mg QD, MW = 460 g/mol, steady-state total Cmax = 1,150 ng/mL, plasma fu = 0.04 -> Imax,u = 0.10 uM).\n\nOur in vitro ADME/DMPK package just arrived:\n1. Victim Profile (Reaction Phenotyping): CYP3A4 accounts for fm = 0.78 of total elimination (UGT/renal make up the remaining 22%).\n2. Perpetrator Profile (Reversible CYP Inhibition): Competitive reversible CYP3A4 Ki,u = 1.8 uM (no time-dependent inhibition TDI; no CYP induction).\n\nClinical Operations wants to keep Phase 2 enrollment fast by allowing common cardiometabolic co-meds — including simvastatin/atorvastatin (CYP3A4 substrates) and diltiazem/clarithromycin (moderate/strong CYP3A4 inhibitors) — and waiting until late Phase 3 to run clinical DDI studies. Someone on the team glanced at Imax,u / Ki,u = 0.10 / 1.8 = 0.056 (R1 = 1.056) and said: 'That's barely above 1.0 — surely clinically negligible!'\n\nPlease run the official ICH M12 (2024) static calculations for BOTH victim and perpetrator risk today and tell us which co-meds must be restricted and which clinical DDI studies we must prioritize!",
-    "walkthroughZh": "总峰浓度 1,150 ng/mL 除以分子量 460 得 2.5 μM。乘以游离分数 0.04 后，系统游离峰浓度为 0.10 μM。口服 200 mg 全溶于 250 mL 时，肠道估计浓度约为 1,739 μM。两处均需进一步评估。肠道指标约 967 不能当作合用药 AUC 倍数。另按 fm=0.78 和抑制效率 90% 估算，DDI-110 自身 AUCR 约为 3.36。",
+    "walkthroughZh": "DDI-110 的总峰浓度为 1,150 ng/mL，按分子量 460 换算为 2.5 µM。乘以游离分数 0.04，得到体循环游离峰浓度 0.10 µM。若口服的 200 mg 完全溶于 250 mL 液体，估算肠道浓度约为 1,739 µM。体循环和肠道的抑制风险都需进一步评估。肠道筛查指标约为 967，不能据此推断合用药的 AUC 升高倍数。另考虑 DDI-110 作为底物的情景。假设 fm = 0.78，相关代谢途径被抑制 90%，则 DDI-110 自身的 AUC 比值（AUCR）约为 3.36。",
     "assetProfile": [
       {
         "label": "Asset & Regimen",
@@ -78,7 +78,7 @@
         "personaTitle": "Phase 2 Clinical Operations Manager",
         "quoteEn": "Over 65% of our cardiometabolic patients take a statin! If you ban all statins in Phase 2, our recruitment rate will collapse by half!",
         "subtextZh": "运营经理一听到「CYP3A4 底物风险」就担心要把全部他汀一刀切禁掉，导致心血管患者招不进来。",
-        "validConcernZh": "保障心血管代谢试验中他汀背景治疗的入组可行性确实极其关键。",
+        "validConcernZh": "心血管代谢试验需考虑能否顺利招募正在接受他汀治疗的患者。",
         "blindSpotZh": "换用较少依赖 CYP3A4 的药物时，仍需检查转运体相互作用和个体风险。"
       },
       {
@@ -87,7 +87,7 @@
         "quoteEn": "Our Ki,u of 1.8 uM is pretty modest compared to ketoconazole, and Igut assumes 100% instant dissolution of 200 mg in 250 mL! Wouldn't a mechanistic PBPK model shrink that scary R1,gut of 967?",
         "subtextZh": "基础模型采用保守的肠道浓度假设。可进一步建模，若仍不能排除风险，再考虑临床验证。",
         "validConcernZh": "初筛用于判断能否排除可逆抑制风险，不能量化实际相互作用幅度。",
-        "blindSpotZh": "即使考虑溶解度与肠壁未结合分数，Igut 达到数百微摩尔时对 Ki,u = 1.8 μM 的肠壁 CYP3A4 仍可能产生显著临床首过抑制（使辛伐他汀 AUC 翻倍以上），绝不能在未验证前放任高危 CYP3A4 他汀入组。"
+        "blindSpotZh": "即使考虑溶解度与肠壁未结合分数，Igut 达到数百微摩尔时对 Ki,u = 1.8 μM 的肠壁 CYP3A4 仍可能产生显著临床首过抑制（使辛伐他汀 AUC 翻倍以上），在验证前不应放任高危 CYP3A4 他汀入组。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "ddi_cqtc_lab",
-    "simulatorTitleZh": "ICH M12 静态 DDI 机制实验室（受害者 fm / AUCR 与肇事者 R1 / R1,gut 红线引擎）",
+    "simulatorTitleZh": "ICH M12 静态 DDI 筛查（底物药 fm 与 AUCR，抑制剂 R1 与 R1,gut）",
     "simulatorPreset": {
       "labelZh": "DDI-110 底物暴露倍数与系统、肠道抑制指标",
       "targetHintZh": "选择 Part A。先固定抑制效率比较 fm，再分开改变 Dose 与 Ki,u。题内阈值仅供静态模型筛查。",
@@ -331,7 +331,7 @@
         "objectiveZh": "与运营团队评估替代他汀、受试者筛选损失及提前开展探针研究的可行性。",
         "whatToSayEn": "We can review alternative statins after checking their transporter and enzyme pathways. An oral probe study could help quantify CYP3A inhibition if uncertainty remains.",
         "whyItWorksZh": "说明可评估替代药物，同时保留对代谢与转运体风险的核查。",
-        "pitfallToAvoidZh": "切忌在方案里含糊写「禁止所有他汀类降脂药」，必须列出清晰的允许替代清单方便研究中心研究者执行。"
+        "pitfallToAvoidZh": "在方案中列明可替代的他汀类药物，避免笼统禁止整个药物类别。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -363,8 +363,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "依据 ICH M12（2024）第 2.1.2.1 节，血浆游离分数低于 1% 时，取值取决于测定的准确度和精密度。另见第 7.2 节。",
-        "titleZh": "游离分数测得 0.002，系统初筛该用哪个值？",
-        "titleEn": "Assessing a Measured Plasma Unbound Fraction of 0.002 Under ICH M12",
+        "titleZh": "全身抑制初筛应采用哪个游离分数？",
+        "titleEn": "Which unbound fraction should be used in the initial systemic screen when the measured value is 0.002?",
         "triggerContextZh": "复测报告给出 fu,p = 0.002，但尚未提供低值测定的准确度和精密度资料。其他参数沿用原题。团队想直接用这次测量排除相互作用。",
         "downstreamCascadeZh": "低值若不可靠，可能低估游离浓度。只看系统指标还会漏掉口服用药的肠道风险。",
         "involvedGroups": [
@@ -411,9 +411,9 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于口服与静脉咪达唑仑分别测定「肠道+肝脏总抑制」vs「纯肝脏抑制」的经典临床 DDI 设计要点（参考 ICH M12 2024 与 Vieira et al. 2014）。",
-        "titleZh": "临床运营提议用「静脉咪达唑仑」替代「口服咪达唑仑」以减少吸收变异，差点漏测高达 967 的肠道首过抑制！",
-        "titleEn": "Using IV Instead of Oral Midazolam Misses Gut Wall CYP3A4 Inhibition Triggered by R1,gut = 967",
-        "triggerContextZh": "在筹备肇事者探针试验时，临床运营建议采用静脉注射（IV）咪达唑仑，理由是静脉给药没有口服吸收个体变异、样本量可以省 4 个人。然而 DDI-110 最大的抑制信号正是肠道 R1,gut = 967（血浆 R1 仅 1.056）——静脉咪达唑仑直接绕过了肠道首过！",
+        "titleZh": "肠道抑制筛查比值为 967 时，静脉咪达唑仑能否检出肠道首过抑制？",
+        "titleEn": "Could IV midazolam miss intestinal first-pass inhibition indicated by a screening ratio of 967?",
+        "triggerContextZh": "拟评估 DDI-110 对其他药物代谢的抑制作用时，团队提议静脉注射咪达唑仑，以避免口服吸收变异并少入组 4 人。DDI-110 的肠道 R1,gut 为 967，全身 R1 为 1.056，而静脉给药绕过了肠道首过代谢。",
         "downstreamCascadeZh": "若误用静脉咪达唑仑，实测 AUCR 可能仅 1.08×（假阴性！），一旦以此错判 DDI-110 无 CYP3A4 抑制并在 Phase 3 放开口服辛伐他汀，将酿成严重临床事故并遭 FDA 退回重做口服探针研究。",
         "involvedGroups": [
           "Clinical Operations",
@@ -423,7 +423,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "口服咪达唑仑（同时经历肠壁 Fg ≈ 0.51 与肝脏 Fh ≈ 0.55 首过）与静脉咪达唑仑对肠道高浓度抑制剂的敏感度差异有多大？",
-          "clinicalBurdenSavedZh": "一次选对口服咪达唑仑探针，避免浪费 ~$400K 做出毫无用处的假阴性静脉 DDI 报告。",
+          "clinicalBurdenSavedZh": "口服咪达唑仑可反映肠道途径的影响，有望避免在可能漏检重要相互作用的静脉给药研究上花费约 40 万美元。",
           "residualRiskZh": "须控制口服咪达唑仑给药时间与 DDI-110 达峰时间同步，以捕捉最大肠道+肝脏抑制窗口。"
         },
         "miniDecision": {
@@ -459,8 +459,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于受害者 fm = 0.78 药物除评估强抑制剂外，还必须同步评估强效 CYP3A4 诱导剂（如利福平/卡马西平）引发暴露暴跌 70%–85% 导致疗效彻底失效的 ICH M12 双侧要求。",
-        "titleZh": "团队只做了伊曲康唑强抑制剂试验，却忘了 fm = 0.78 同样意味着合用利福平/圣约翰草等强诱导剂会令疗效归零！",
-        "titleEn": "Overlooking Strong CYP3A4 Inducer Risk (75%–85% AUC Loss) for High-fm (0.78) Victim Asset",
+        "titleZh": "fm 为 0.78 时，利福平或圣约翰草可能如何影响疗效？",
+        "titleEn": "With fm = 0.78, what could rifampin or St John’s wort do to efficacy after only itraconazole was studied?",
         "triggerContextZh": "做完伊曲康唑强抑制剂研究（AUCR = 3.2×）后，团队以为受害者 DDI 任务全部完工。然而在 Pre-Phase 3 审校时发现，DDI-110 的 fm,CYP3A4 = 0.78 同样使其高度易受 CYP3A4 诱导剂（如卡马西平、苯妥英、圣约翰草、利福平）攻击——强诱导剂可将肝脏与肠道 CYP3A4 活性拉升 5–10 倍，使 DDI-110 稳态 AUC 断崖式暴跌 80%！",
         "downstreamCascadeZh": "若未评估强/中效诱导剂影响并在说明书写明避免合用，临床患者一旦合并抗癫痫药或草药补充剂将陷入长达数周的完全无效暴露。",
         "involvedGroups": [
@@ -497,7 +497,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "先用已通过伊曲康唑（AUCR = 3.2×）校验 fm = 0.78 的 PBPK 模型模拟利福平（预测 AUCR ≈ 0.22×）与依法韦仑（预测 AUCR ≈ 0.45×）；在 EOP2 与 FDA 对齐是否需补做单次卡马西平/利福平临床确认或直接以 PBPK 支撑避免合用标签。",
+        "quantitativeDesignSpecZh": "用伊曲康唑研究（AUCR = 3.2 倍）评估假设 fm = 0.78 的 PBPK 模型，模拟合用利福平（预计 AUCR ≈ 0.22）和依法韦仑（≈0.45）的情景。在 EOP2 会议上与 FDA 讨论，提出避免合用的建议前，是否需要用多次给药的卡马西平或利福平开展临床验证。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Preclinical / DMPK / Tox 与 Regulatory Affairs / FDA 在 EOP2 达成诱导剂 PBPK 豁免或临床确认共识。",
         "referenceAnchor": "ICH M12 Guideline (2024); Grimstein et al. (2019, PMID 30385284)"
       },
@@ -507,8 +507,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于心血管药物经常需核查的转运体（如 OATP1B1/1B3、P-gp）静态评估，避免放行瑞舒伐他汀时忽略 OATP1B1 抑制风险的常见实务补漏（参考 ICH M12 2024 与 P28 瑞舒伐他汀先例）。",
-        "titleZh": "放行瑞舒伐他汀前补查转运体报告：需确认 DDI-110 不抑制 OATP1B1 与 BCRP！",
-        "titleEn": "Verifying OATP1B1 & BCRP Transporter Clearance Before Permitting Rosuvastatin in Phase 2",
+        "titleZh": "允许合用瑞舒伐他汀前，如何评估 DDI-110 对 OATP1B1 和 BCRP 的抑制？",
+        "titleEn": "Checking OATP1B1 and BCRP inhibition by DDI-110 before allowing concomitant rosuvastatin",
         "triggerContextZh": "就在团队把辛伐他汀替换成瑞舒伐他汀以规避 CYP3A4 风险时，DMPK 专家及时提醒：瑞舒伐他汀虽然几乎不走 CYP3A4，但它是极其敏感的肠道 BCRP 与肝脏 OATP1B1/1B3 转运体底物！必须核验 DDI-110 对 OATP1B1（R 因子 < 1.1）与 BCRP（Igut/IC50 < 10）的体外抑制数据，才能真正安全放行瑞舒伐他汀。",
         "downstreamCascadeZh": "若 DDI-110 恰好是强 OATP1B1 或 BCRP 抑制剂，放行瑞舒伐他汀同样会令其血浆暴露飙升 2–5 倍引发肌毒性，等于刚躲开 CYP3A4 的坑又掉进转运体的坑。",
         "involvedGroups": [

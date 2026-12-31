@@ -34,7 +34,7 @@
   ],
   "practicalPitfallsZh": [
     "提交 NDA/BLA 时只交 PDF 报告，未按 FDA 要求在 eCTD Module 5.3.3.5 中规范提交 NONMEM 控制流（.ctl）、输出文件、分析数据集（.xpt/.csv）及 define 文件，直接收到 FDA 48 小时 IR 补件通知。",
-    "在时间依赖清除率（Time-Varying Clearance，如免疫检查点抑制剂随肿瘤缓解/白蛋白回升导致 CL 下降）场景下仍用稳态暴露强行做 ORR 逻辑回归，产生严重的“反向因果混淆”假象！"
+    "免疫检查点抑制剂的清除率可随肿瘤缓解或白蛋白回升而下降。此时用稳态暴露对 ORR 做逻辑回归，可能把疗效带来的暴露升高误作疗效的原因。"
   ],
   "citations": [
     {

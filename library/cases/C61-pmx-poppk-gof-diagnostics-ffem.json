@@ -2,9 +2,9 @@
   "id": "C61",
   "order": 61,
   "wave": 11,
-  "titleZh": "PopPK 模型诊断：残差、混合分布与协变量解释",
-  "titleEn": "PopPK Structural Diagnostics & Troubleshooting Lab: GOF Smile Curves, Heteroscedasticity, $MIX Bimodality & SCM vs FFEM Forest Plots",
-  "subtitleZh": "PMX-610 的拟合已收敛，但残差仍有结构。轻度肾损组效应的 p 值很小，团队需要判断这会不会改变剂量决策。",
+  "titleZh": "群体药代动力学模型诊断、混合分布与协变量解读",
+  "titleEn": "PopPK diagnostics, mixture distributions and covariate interpretation",
+  "subtitleZh": "PMX-610 的模型拟合已收敛，但残差仍呈现系统性变化。轻度肾功能不全这一协变量的 p 值很小，其影响是否足以改变给药方案？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,8 +30,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部口服神经药物项目 PMX-610 及其 NDA 前 PopPK 内部技术审稿冲突为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "残差图提示候选问题。应先检查采样、剂量和时间记录，再用预测检验比较不同结构、残差与亚群假设。",
-    "残差扇形、CWRES 弯曲或个体参数双峰都不能唯一确定模型。混合组分缺少基因型数据时不能直接命名为代谢表型。",
+    "根据残差图提出假设。先核查采样、给药及时间记录，再用预测检验比较不同的模型结构、残差模型和亚群模型。",
+    "解释为何仅凭残差呈扇形、CWRES 呈曲线趋势或个体参数估计值呈双峰分布，无法唯一确定模型。缺乏基因型证据时，不宜把混合模型的各组分直接解释为特定代谢表型。",
     "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。"
   ],
   "act1Trigger": {
@@ -42,7 +42,7 @@
     "timestamp": "Thu 4:45 PM EST • Pre-NDA QC Gate",
     "urgencyTag": "NDA PopPK Technical Audit",
     "bodyEn": "Hi Principal PMx,\n\nI've finished the final NDA PopPK report for PMX-610 (N = 680 across Ph1–Ph3). The 1-compartment first-order oral model with additive residual error achieved MINIMIZATION SUCCESSFUL with $COV complete!\n\nTwo quick highlights before we freeze the eCTD tables:\n1. Our Stepwise Covariate Model (SCM, forward p<0.01 / backward p<0.001) picked up Mild Renal Impairment (eGFR 65 vs 95) with p = 0.0004 (+9% AUC) and Age 75 with p = 0.018 (+7% AUC) — Medical Affairs is asking if we should add dose-adjustment cautions for elderly and mild-RI patients.\n2. You might notice a slight 'smile' in CWRES vs Time at 24h, larger |IWRES| spread at high Cmax, and a weird left shoulder on the η_CL histogram (~15% of patients have 60% lower CL even without CYP2D6 genotyping in Ph3) — but since $COV ran cleanly, I assume we're ready to submit?",
-    "walkthroughZh": "NDA 锁版前夕，内部 PopPK 技术复核桌摆着一份标榜“MINIMIZATION SUCCESSFUL + $COV 通过”的 1 房室加和残差模型报告！但定睛一看诊断图暗藏四大连环雷：24h CWRES 上扬（典型 1-CMT 误设微笑曲线）、高浓度 |IWRES| 呈喇叭口爆炸（加和残差误设）、η_CL 左侧冒出 15% 慢代谢次峰（未建 $MIX 混合模型），更离谱的是 SCM 因为 N=680 大样本抓出轻度肾损 p=0.0004（AUC 仅 +9%）就要往说明书里塞调量警告！首席 PMx 必须立刻叫停返工并重构模型与 FFEM 森林图！",
+    "walkthroughZh": "NDA 递交前，团队复核一份采用加性残差模型的一室 PopPK 分析报告。模型已收敛，$COV 步骤也已完成，但有四点值得检查。24 h 时 CWRES 上扬，高浓度区的 |IWRES| 呈扇形扩散，η_CL 分布在低清除率一侧出现约占 15% 受试者的次峰。此外，680 例受试者的逐步协变量筛选（SCM）显示，轻度肾损的 p 值为 0.0004，但 AUC 仅升高 9%。提出说明书中的剂量调整建议前，请比较结构模型、残差模型和混合模型（$MIX）等备选方案，并用全固定效应模型（FFEM）森林图展示协变量效应。",
     "assetProfile": [
       {
         "label": "Asset & Dataset",
@@ -77,7 +77,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Regulatory Affairs",
         "quoteEn": "FDA OCP reviewers ALWAYS inspect CWRES vs TIME, |IWRES| vs IPRED, and η histograms on Day 14 of NDA review! If we submit an obvious 1-CMT smile and additive megaphone funnel, they'll send an immediate IR forcing a full model rebuild mid-review.",
-        "subtextZh": "法规部深知 FDA OCP 审评官第一眼必查 GOF 诊断图，绝不允许带着明显结构误设闯关。",
+        "subtextZh": "法规部深知 FDA OCP 审评官会关注 GOF 诊断图，不应带着明显结构误设闯关。",
         "validConcernZh": "审评中途被迫重建核心 PopPK 模型会直接触发审评时钟延长 3 个月（Major Amendment）。",
         "blindSpotZh": "不清楚具体如何在 Ph3 缺基因型时用 NONMEM `$MIX` 混合模型定量挽救慢代谢亚群，以及如何用 FFEM 森林图优雅免除轻度肾损调量。"
       },
@@ -87,7 +87,7 @@
         "quoteEn": "Wait — if Mild Renal Impairment has p = 0.0004, won't FDA force us to put a warning in Section 8.6? And why did 15% of patients have nearly 3× higher exposure without any obvious clinical covariate?",
         "subtextZh": "医学总监容易被极小 p 值吓住，同时迫切想知道 15% 高暴露离群患者的真实机理。",
         "validConcernZh": "15% 患者出现 2.8 倍高暴露若未在模型与标签中阐明，可能隐藏严重中枢不良反应风险。",
-        "blindSpotZh": "大样本下 p=0.0004 仅代表 90% CI 很窄（[1.04, 1.15]），全区间远在 [0.80, 1.25] 临床无差异窗内，根本无需调量；而 15% 左侧次峰正是未测基因型的 CYP2D6 慢代谢（PM）混合分布！"
+        "blindSpotZh": "大样本下 p=0.0004 仅代表 90% CI 很窄（[1.04, 1.15]），全区间远在 [0.80, 1.25] 临床无差异窗内，根本无需调量；而 15% 左侧次峰正是未测基因型的 CYP2D6 慢代谢（PM）混合分布。"
       },
       {
         "group": "Biostatistics",
@@ -95,7 +95,7 @@
         "quoteEn": "Stepwise selection (SCM) with p<0.001 is standard in our SAP! Why are you recommending a Full Fixed Effect Model (FFEM) forest plot instead of trusting the SCM p-values?",
         "subtextZh": "统计总监习惯按 p 值门槛做逐步变量筛选。",
         "validConcernZh": "需要确保所有临床相关协变量（体重、肾功能、年龄、性别、代谢型）的估计都无选择偏倚且具可复现性。",
-        "blindSpotZh": "正如 Ribbing & Jonsson (2004) 与 Gastonguay 所证明：SCM 既会在小样本中夸大入选协变量效应（Selection Bias），又会在大样本中把毫无临床意义的 +7–9% 波动捧成“显著因子”；FFEM 同时估计全部预设协变量并以 [0.80, 1.25] 临床等效带一锤定音！"
+        "blindSpotZh": "正如 Ribbing & Jonsson (2004) 与 Gastonguay 所证明：SCM 既会在小样本中夸大入选协变量效应（Selection Bias），又会在大样本中把毫无临床意义的 +7–9% 波动捧成“显著因子”；FFEM 同时估计全部预设协变量并以 [0.80, 1.25] 临床等效带一锤定音。"
       }
     ],
     "options": [
@@ -113,7 +113,7 @@
         "label": "方案 B：仅把纯加和残差改为比例残差并直接递交 1-CMT 模型，同时接受 SCM 结果将轻度肾损与 75 岁以上高龄写入 USPI 减量警示以示保守安全",
         "summaryZh": "为赶 NDA 时间表仅修补残差喇叭口，保留 1-CMT 并将所有 SCM p<0.05 因子一概写入说明书注意事项。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "1-CMT 残留的 24h CWRES 微笑曲线与未处理的 15% 慢代谢次峰仍会在 OCP 初审即遭质疑，且对 15% 真正高暴露亚群毫无标签保护！",
+        "regulatoryRiskZh": "1-CMT 模型的 24 h CWRES 仍呈 U 形，且未解释占 15% 的慢代谢次峰。OCP 可能质疑模型能否为这 15% 高暴露患者提供充分的标签依据。",
         "scientificCritiqueZh": "对仅 +7–9% 暴露变化的老年和轻度肾损胡乱减量反而制造欠暴露疗效下降，同时放任 2.78× 慢代谢暴露风险裸奔。",
         "crossFunctionalImpactZh": "商业部因无端限制老年与轻度肾损适应症惨失 35% 目标处方人群。"
       },
@@ -122,7 +122,7 @@
         "label": "方案 C：把左侧次峰的 15% 高暴露患者判定为“依从性异常离群值（Outliers）”从建模集中剔除，使 1-CMT 单峰模型呈现完美正态残差",
         "summaryZh": "以 |CWRES|>3 为由将 ~100 名高暴露慢代谢受试者作为离群值踢出数据集，换取表面平滑的单峰诊断图。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "无生理依据大面积剔除 15% 真实患者数据严重违反 FDA PopPK 指南，一旦被 OCP 核查原始数据流将引发重大数据诚信质询！",
+        "regulatoryRiskZh": "若无生理或数据质量依据就剔除 15% 的真实患者数据，可能引入偏倚。应按 FDA PopPK 指南记录排除理由，并供 OCP 核查原始数据。",
         "scientificCritiqueZh": "这 15% 根本不是测量错误，而是真实存在的遗传慢代谢亚群（CYP2D6 PM），剔除他们等于人为掩盖临床最关键的安全风险亚群。",
         "crossFunctionalImpactZh": "上市后慢代谢患者频发中枢毒性事件，触发黑框警告甚至撤市危机。"
       },
@@ -131,7 +131,7 @@
         "label": "方案 D：既然 NONMEM $COV 已成功运行且未报终止错误，保持原 1-CMT 模型原封不动直接递交，只在报告讨论段落口头提及“存在轻微残差趋势”",
         "summaryZh": "把软件成功收敛与协方差步骤完成等同于模型充分性，不花 2 周时间重构 2-CMT 与混合模型。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "“MINIMIZATION SUCCESSFUL”绝不等于模型正确！FDA OCP 审评官用实测 VPC 与 GOF 复核后极高概率签发重新建模 IR 延误审批。",
+        "regulatoryRiskZh": "“MINIMIZATION SUCCESSFUL”只说明优化过程报告成功。若 VPC 与 GOF 仍有系统偏差，FDA OCP 可能要求重新建模，延长审评时间。",
         "scientificCritiqueZh": "1-CMT 错估分布相与终末消除半衰期，导致稳态峰谷比、停药洗脱与漏服补救仿真全部系统性偏倚。",
         "crossFunctionalImpactZh": "省下递交前 2 周返工，却换来审评中途 3 个月 Major Amendment 延期。"
       }
@@ -143,15 +143,15 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 残差模式和目标函数是否共同改善？",
-        "instructionZh": "记录起点的喇叭口比，再依次选择 2-CMT、比例+加和、ALAG / Transit、$MIX 慢代谢亚群，保留每一步选择。读末次喇叭口比和 CWRES 偏倚，用末次 OFV 减基准 OFV 核对 ΔOFV。",
+        "instructionZh": "记录初始漏斗比。依次选择二房室、「比例+加和」残差、ALAG / Transit 和 $MIX 慢代谢亚群。每步都保留之前的选择。记录最终的漏斗比和 CWRES 均值差近似值。用最终 OFV 减去起始 OFV，核对 ΔOFV。",
         "takeawayZh": "残差图、局部指标和目标函数提供不同的诊断线索。",
         "task": {
           "id": "C61-E1",
           "simulatorType": "poppk_gof_diagnostics",
           "startZh": "载入本案参数，恢复单房室、普通一阶、纯加和、单峰的基准模型。",
           "stepsZh": [
-            "记录起点的喇叭口比，再依次选择 2-CMT、比例+加和、ALAG / Transit、$MIX 慢代谢亚群，保留每一步选择。",
-            "读末次喇叭口比和 CWRES 偏倚，用末次 OFV 减基准 OFV 核对 ΔOFV。"
+            "记录初始漏斗比。依次选择二房室、「比例+加和」残差、ALAG / Transit 和 $MIX 慢代谢亚群。每步都保留之前的选择。",
+            "记录最终的漏斗比和 CWRES 均值差近似值。用最终 OFV 减去起始 OFV，核对 ΔOFV。"
           ],
           "checks": [
             {
@@ -246,7 +246,7 @@
         "latex": "CL_i = \\theta_{CL}\\left(\\frac{WT_i}{75}\\right)^{\\theta_{WT}}\\left(\\frac{eGFR_i}{95}\\right)^{\\theta_{RI}}\\left(\\frac{AGE_i}{55}\\right)^{\\theta_{AGE}}\\theta_{SEX}^{I_{\\text{fem}}}\\,\\theta_{PM}^{I_{\\text{PM}}}\\,e^{\\eta_i}",
         "variablesZh": [
           "FFEM：预先基于生理机理同步纳入全部关键内在协变量，一次估计所有效应点值及 90% CI（无需 p 值逐步剔除）",
-          "临床相关性标准：若某协变量极端分位（如 5th/95th 或轻度肾损）的暴露比 90% CI 完整落入 [0.80, 1.25]，即证无需调量"
+          "本例的临床相关性比较标准。检查协变量第 5、第 95 百分位或轻度肾功能不全时，暴露比的 90% 置信区间是否完全落入 [0.80, 1.25]。实际调量仍需结合临床证据。"
         ],
         "interpretationZh": "本页展示预设图形和目标函数变化。协变量的临床相关性需结合暴露–反应和估计精度，不能照搬生物等效性的 80%–125% 区间。"
       }
@@ -338,8 +338,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Karlsson & Savic (CPT 2007, PMID 17571070) 经典论断：当 η-Shrinkage 或 ε-Shrinkage 超过 25%–30% 时，基于个体经验贝叶斯估计（EBE）的 DV vs IPRED、IWRES 与 η vs 协变量散点图会严重失真（掩盖真实协变量趋势或制造虚假相关），必须改用 NPDE、pcVPC 与条件分布采样（Conditional Distribution Sampling）诊断。",
-        "titleZh": "高 η-Shrinkage（>35%）下 EBE 诊断图失真陷阱：为何绝不能盲信 DV vs IPRED 与 η 散点图",
-        "titleEn": "EBE Diagnostic Failure Under High η-Shrinkage (>35%): Moving to NPDE & pcVPC",
+        "titleZh": "η 收缩率超过 35% 如何影响观测值与个体预测值的比较及经验贝叶斯估计？",
+        "titleEn": "How η-shrinkage above 35% can distort DV versus IPRED plots and empirical Bayes diagnostics",
         "triggerContextZh": "Phase 3 稀疏采样队列的 V2 与 Ka 的 η-Shrinkage 高达 42%！建模师看了眼 DV vs IPRED（紧密贴合 45° 对角线）和 η_CL vs 体重散点图（看似毫无相关性），得出结论“模型完美且体重不影响清除率”！",
         "downstreamCascadeZh": "高 ε-Shrinkage 让 IPRED 过度贴近实测 DV 制造虚假完美拟合假象，而高 η-Shrinkage 把所有稀疏受试者的个体 η 强行拉回 0，直接抹杀了真实体重协变量信号！",
         "involvedGroups": [
@@ -386,8 +386,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Ribbing & Jonsson (JPKPD 2004, PMID 15379381) 与 Gastonguay FFEM 文献：在全固定效应模型（FFEM）中若同时纳入高度共线的体格指标（WT, BMI, BSA, LBW）或高度相关的肾/年龄指标（eGFR 与 Age），会导致协变量系数标准误膨胀、条件数 κ 飙升及森林图 90% CI 异常宽大。",
-        "titleZh": "FFEM 森林图的共线性防线：拆解“体重 vs BSA”与“eGFR vs 年龄”的协变量纠缠",
-        "titleEn": "Preventing Multicollinearity in Full Fixed Effect Models (WT vs BSA & eGFR vs Age)",
+        "titleZh": "体重与体表面积和 eGFR 相关时，如何解读全固定效应模型的森林图？",
+        "titleEn": "Interpreting full fixed-effects model forest plots when weight correlates with BSA and eGFR with age",
         "triggerContextZh": "建模师把体重（WT）、体表面积（BSA）、年龄（Age）、肌酐清除率（CrCL）与估算肾小球滤过率（eGFR）全部同时塞进 FFEM，结果条件数 κ 瞬间飙至 4,800，森林图所有 90% CI 横跨 [0.4, 2.5] 彻底失去判别力！",
         "downstreamCascadeZh": "严重共线性让 FFEM 森林图无法证明任何协变量落在 [0.80, 1.25] 内，FDA 审评官反而会因“不确定性过大无法排除暴露风险”要求追加专专项研究！",
         "involvedGroups": [
@@ -434,8 +434,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：口服药物在真实世界临床中常见“吸收相双峰或长滞后（Transit Absorption / 餐后胃排空延迟）”，若仅用固定 ALAG1 强行截断时间，在梯度优化（FOCE-I）中常因非平滑导数引发 $COV 失败，而 Savic (2007) 连续过渡隔室模型（Transit Compartment）可平滑求解且大幅改善吸收相拟合。",
-        "titleZh": "吸收滞后 ALAG1 导致梯度求导失败：用连续 Transit 隔室平滑解决 $COV 报错",
-        "titleEn": "Replacing Non-Smooth ALAG1 with Continuous Transit-Compartment Absorption for Robust Covariance",
+        "titleZh": "连续转运室能否解决 ALAG1 不连续引起的协方差估计失败？",
+        "titleEn": "Can continuous transit compartments resolve a $COV failure caused by an ALAG1 discontinuity?",
         "triggerContextZh": "加入固定吸收滞后 `ALAG1` 后 OFV 大降 85 点，但 NONMEM `$COV` 步骤频繁报 `R MATRIX ALGORITHMICALLY SINGULAR`——排查发现 `ALAG1` 在某些受试者的 0.5h 采血点附近产生了分段不连续导数！",
         "downstreamCascadeZh": "没有成功的 `$COV` 步骤（或 SIR/Bootstrap），就无法给出标准误差与 FFEM 森林图 90% CI，拖延 NDA 交付。",
         "involvedGroups": [
@@ -482,10 +482,10 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "情景推演：未测基因型时，混合模型估计的 15% 高暴露组（2.78 倍）不能直接等同于 CYP2D6 慢代谢者。应核查合并用药、依从性和 AE 分布，争取基因型验证后再讨论检测或调量。",
-        "titleZh": "将 $MIX 后验慢代谢概率映射至安全暴露-效应（E-R）与 USPI Section 2/12.5 遗传药理标签",
-        "titleEn": "Linking $MIX Posterior PM Probability to Exposure-Safety & USPI Section 12.5 Pharmacogenomics",
-        "triggerContextZh": "FDA OCP 审评官非常赞赏你用 `$MIX` 发现 15% 慢代谢亚群（AUC 2.78×），但紧接着签发 IR：要求立即按个体后验归属（EM vs PM）复核 III 期中枢神经嗜睡/头晕 3 级 AE 发生率，并定夺是否需要强制伴随诊断（CDx）！",
-        "downstreamCascadeZh": "若能以清晰 E-R 证明已知 CYP2D6 PM 减量 50% 即可回落至安全窗、且常规患者无需强制伴随诊断，就能避免被硬加昂贵 CDx 准入门槛拖垮上市放量！",
+        "titleZh": "如何将 $MIX 得到的慢代谢者后验概率用于安全性暴露应答模型和美国处方信息？",
+        "titleEn": "Using posterior poor-metabolizer probabilities from $MIX in safety exposure–response models and US labeling sections 2 and 12.5",
+        "triggerContextZh": "本例 $MIX 模型识别出占 15% 的疑似慢代谢亚群（AUC 为参照的 2.78 倍）。FDA OCP 在模拟信息请求（IR）中要求按个体后验归属（EM 与 PM）复核 III 期 3 级嗜睡及头晕发生率。判断是否需要伴随诊断（CDx）前，应考虑分类不确定性。",
+        "downstreamCascadeZh": "用暴露–效应分析评估已知 CYP2D6 慢代谢者（PM）减量 50% 后能否回到安全暴露范围，再判断全员检测的临床获益能否支持要求伴随诊断（CDx）。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Clinical Development (MD)",
@@ -495,7 +495,7 @@
           "modelType": "E-R / TGI-OS",
           "questionAnsweredZh": "在 $MIX 识别出的 15% 高暴露亚群中，3 级中枢 AE 是否随 AUC 升高，且将已知 PM（或合用强 CYP2D6 抑制剂者）剂量减半后，暴露与 AE 风险能否完全回归 EM 水平？",
           "clinicalBurdenSavedZh": "以 E-R 桥梁证明“已知 PM 减半剂量”写入 USPI Section 2.3/12.5 即可，无需强制全人群先测基因才开药（CDx）！",
-          "residualRiskZh": "若 PM 群体出现不可逆严重毒性（如致死心律失常），FDA 仍可能要求强制上市前基因检测。"
+          "residualRiskZh": "若慢代谢者（PM）面临不可逆的严重毒性，例如致命性心律失常，FDA 可能要求在开始治疗前进行基因检测。"
         },
         "miniDecision": {
           "promptZh": "FDA 就 $MIX 发现的 15% 高暴露 PM 亚群追问安全风险与是否需强制基因检测（CDx），PMx 应提交何种定量闭环？",
@@ -504,7 +504,7 @@
               "id": "OPT_A",
               "label": "将 $MIX 个体暴露接入安全性 E-R 模型量化可逆中枢 AE 增量，模拟证明已知 CYP2D6 PM 减量 50% 可精准匹配 EM 暴露窗，提议写入 USPI Section 2.3/12.5 而非强制全员 CDx",
               "verdict": "OPTIMAL",
-              "rationaleZh": "参考 FDA 大量口服神经/精神药物先例（如 eliglustat/aripiprazole/atomoxetine 分级逻辑）：对可逆非致死 AE，以精准减量标签取代全员强制 CDx 是最科学且兼顾可及性的监管正解。"
+              "rationaleZh": "比较 eliglustat、aripiprazole 和 atomoxetine 的 CYP2D6 相关用药规定，注意不同产品的检测要求并不相同。若不良事件可逆且非致死，可评估按已知基因型调量和监测能否充分控制风险，再判断是否需要全员伴随诊断（CDx）。"
             },
             {
               "id": "OPT_B",

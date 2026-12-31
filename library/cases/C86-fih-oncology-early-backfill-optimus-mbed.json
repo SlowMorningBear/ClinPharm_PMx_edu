@@ -2,9 +2,9 @@
   "id": "C86",
   "order": 86,
   "wave": 14,
-  "titleZh": "肿瘤 FIH 早期 Backfill 回填与无缝扩展（FDA 2022 扩展指南 + BOIN Backfill + KEYNOTE-001 经验）：在爬坡阶段即捕获最小生物有效剂量（MBED）",
-  "titleEn": "Early Backfill & Seamless Expansion in Oncology FIH Trials (FDA 2022 Expansion Guidance + BF-BOIN + KEYNOTE-001): Capturing MBED During Escalation",
-  "subtitleZh": "预设回填开放与暂停条件，处理回填及递增队列的毒性冲突，再比较两个具有临床依据的随机扩展剂量。选择扩展剂量时同时比较暴露平台、疗效、长期耐受及片数负担，并对临床效用权重进行敏感性分析。",
+  "titleZh": "用 BOIN 回填与随机扩展探索最低生物有效剂量",
+  "titleEn": "Estimating the minimum biologically effective dose using backfill and expansion cohorts",
+  "subtitleZh": "参考 FDA 2022 年扩展队列指南和 KEYNOTE-001 的经验，预设回填队列的开放与暂停条件，处理回填和递增队列间的毒性信号差异。选择两个有依据的剂量开展随机扩展，比较暴露平台、疗效、长期耐受性与服药负担，并评估结论对效用权重的敏感性。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -32,8 +32,8 @@
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板比较净效用，给定片规 80 mg。案情的 120 mg 片规与曲线参数另作情景，不能读成回填数据。",
   "learningObjectivesZh": [
     "记录回填与递增队列各自的入组资格、毒性评估窗和暂停条件。",
-    "核对低剂量的 PK、药效和治疗持续时间，分层呈现人群差异与毒性冲突。",
-    "先论证随机扩展剂量的临床区分度，预设比较终点与独立审阅流程。"
+    "核查低剂量下的药代动力学、药效和治疗持续时间，按患者特征分层分析相互矛盾的毒性信号。",
+    "判断随机扩展阶段各剂量间的差异是否足以提供有临床意义的信息，预设比较终点和独立审查流程。"
   ],
   "act1Trigger": {
     "artifactType": "EOP2_MINUTES",
@@ -43,7 +43,7 @@
     "timestamp": "Fri 1:30 PM EST • Phase 1/1b Seamless Governance Board",
     "urgencyTag": "FIH Expansion Lock",
     "bodyEn": "Team,\n\nONC-866 (oral QD targeted kinase inhibitor, 120 mg commercial tablet) is entering FIH escalation from 60 mg -> 120 -> 240 -> 480 -> 960 mg QD. Early translational PBPK/PK-PD flags a classic Sotorasib-like trap:\n- Gut absorption saturates around D50,abs = 140 mg (AUC_ss climbs steeply up to 240–480 mg, then nearly flattens toward 960 mg).\n- Target PD inhibition hits >=80% and predicted ORR plateaus around 240–480 mg (EC50,eff = 35 ug*h/mL), whereas GI local toxicity (diarrhea/nausea Grade >=3 and chronic Grade 2) and pill burden (8 tablets/day at 960 mg!) rise relentlessly with administered dose.\n\nThree factions are deadlocked on our FIH-to-Expansion architecture:\n1. Commercial & Clinical MD want to race straight to 960 mg MTD with 3 patients/cohort, then immediately launch a 100-patient single-arm seamless expansion at 960 mg to 'copy KEYNOTE-001's 3.5-year BLA sprint!'\n2. Conservative Biostats wants to complete escalation entirely, pause recruitment for 6 months to analyze final MTD, and then launch a completely separate traditional Phase 2 dose-ranging study.\n3. Clinical Pharmacology & Translational Stats propose embedding Backfill-BOIN (BF-BOIN) right into FIH escalation (backfilling 6–10 biomarker-enriched patients at cleared active doses 240 & 480 mg once PD >=75% or PR is observed) to pinpoint MBED in real time, then rolling seamlessly into an FDA 2022 Expansion Guidance + Project Optimus randomized 2-dose expansion (240 vs 480 mg QD) under an Independent Safety Review Committee.\n\nPlease quantify the exposure-utility tradeoff and align the executive board.",
-    "walkthroughZh": "读信时先核对以下问题。记录回填与递增队列各自的入组资格、毒性评估窗和暂停条件。核对低剂量的 PK、药效和治疗持续时间，分层呈现人群差异与毒性冲突。",
+    "walkthroughZh": "剂量递增期间，哪些患者可以进入低剂量回填队列？比较两类队列的入组条件、毒性观察窗和暂停规则。再核对低剂量下的药物暴露、药效和治疗持续时间，评估患者构成的差异能否解释看似矛盾的毒性信号。",
     "assetProfile": [
       {
         "label": "Asset & Tablet Strength",
@@ -80,13 +80,13 @@
         "quoteEn": "KEYNOTE-001 took pembrolizumab from FIH straight to FDA approval in 3.5 years using seamless expansion cohorts! Why don't we sprint to 960 mg MTD and open a 100-patient single-arm expansion right away so we beat our competitor to market?",
         "subtextZh": "商业 VP 迷信 KEYNOTE-001 闪电路径，误以为单臂高剂量无缝扩展就能直接拿加速批准。",
         "validConcernZh": "无缝 FIH 扩展确实是压缩肿瘤研发周期、抢占同类最优（Best-in-Class）窗口的强大武器。",
-        "blindSpotZh": "严重误读了 KEYNOTE-001 与现代 FDA 审评红线：KEYNOTE-001 之所以能凭 Phase 1 获批，恰恰因为它在无缝扩展里嵌入了「2 vs 10 mg/kg 随机双剂量比较」证实 2 mg/kg 已在平台！今天若搞 960 mg 单臂大扩展，不仅会被 FDA 2024 Project Optimus 强制发补/下达 PMR（参考 Sotorasib 960 vs 240 mg PMR），每天吞 8 片的高腹泻率还会毁掉商业口碑！"
+        "blindSpotZh": "KEYNOTE-001 在 Phase 1 扩展中随机比较了 2 与 10 mg/kg，评估 2 mg/kg 时疗效是否已达平台。参照 FDA 2024 年剂量优化指南和 Sotorasib 960 vs 240 mg PMR，单臂扩展 960 mg 可能仍无法回答选量问题。每日 8 片和高腹泻率也可能影响依从性。"
       },
       {
         "group": "Biostatistics",
         "personaTitle": "Senior Director Biostatistics",
         "quoteEn": "Backfilling patients at lower doses during escalation can bias toxicity estimation if done ad hoc — OR if we pause completely for 6 months after MTD, we lose the seamless speed advantage. With Zhao & Yuan's BF-BOIN design, backfill triggers are mathematically prespecified, backfill toxicities formally update the BOIN boundary in real time, and we roll straight into randomized 2-dose expansion with zero downtime!",
-        "subtextZh": "统计总监指出「随意回填」确实危险，而 2024 年发表的 BF-BOIN 框架完美解决了统计严谨性与无缝提速的矛盾。",
+        "subtextZh": "统计总监指出「随意回填」确实危险，而 2024 年发表的 BF-BOIN 框架有助于协调统计严谨性与无缝提速的矛盾。",
         "validConcernZh": "回填患者若不纳入安全性实时更新，可能漏判低/中剂量的真实毒性，同时无缝扩展必须设立清晰样本量与统计学无效/安全停止界。",
         "blindSpotZh": "单靠回填 ORR 与 DLT 计数仍可能因 6–10 例小样本噪声难以区分 240 与 480 mg，必须由 PMx 实时整合游离暴露、配对活检 PD（靶点抑制）与临床效用指数（CUI）共同筛选进入随机扩展的双剂量。"
       },
@@ -96,7 +96,7 @@
         "quoteEn": "The March 2022 FDA FIH Expansion Cohorts Final Guidance sets strict governance rules for seamless trials: an Independent Safety Assessment Committee, real-time cross-site safety alerts, prespecified expansion gates, and — paired with August 2024 Project Optimus — randomized comparison of at least two active doses before pivotal initiation.",
         "subtextZh": "法规 VP 把 FDA 2022 扩展指南与 2024 Project Optimus 两大最终指南并置，勾勒出唯一能无缝冲刺加速审批的合规跑道。",
         "validConcernZh": "超大型无缝 FIH 最怕治理失控引发 FDA 临床暂停，或因单臂高剂量扩展在 EOP1 被打回重做随机双剂量。",
-        "blindSpotZh": "需要明确向管理层量化：无缝嵌入随机双剂量扩展其实只多花 2–3 个月，却能省掉整个独立 Phase 2 的 14 个月！"
+        "blindSpotZh": "需要明确向管理层量化：无缝嵌入随机双剂量扩展其实只多花 2–3 个月，却能省掉整个独立 Phase 2 的 14 个月。"
       }
     ],
     "options": [
@@ -123,18 +123,18 @@
         "label": "方案 C：放弃无缝扩展与任何爬坡期回填，先用传统 3+3 完成 60 至 960 mg 全部爬坡，结束后全线暂停入组 6 个月完成数据库锁库与全部 PK/PD 终极分析，再另行撰写全新 IND 方案启动独立多臂 Phase 2 剂量探索研究",
         "summaryZh": "彻底放弃无缝衔接与回填机制，回归传统串行 I 期停顿后再另起炉灶开 Phase 2 模式。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "流程完全合法合规，但白白放弃了 FDA 2022 最终指南明确赋予具备突破信号肿瘤新药的无缝加速红利。",
+        "regulatoryRiskZh": "流程完全合法合规，但放弃了 FDA 2022 最终指南明确赋予具备突破信号肿瘤新药的无缝加速红利。",
         "scientificCritiqueZh": "爬坡期低/中剂量仅各 3 例患者导致锁库时 E-R 依然稀疏，且 6 个月入组冻结会造成顶级肿瘤中心团队流失与重启漫长伦理审批。",
-        "crossFunctionalImpactZh": "整体上市时间推迟 14–18 个月、多耗费 $12M 以上独立试验启动成本，在高度内卷的靶向肿瘤赛道极易痛失首创与先发份额。"
+        "crossFunctionalImpactZh": "整体上市时间推迟 14–18 个月、多耗费 $12M 以上独立试验启动成本，在高度内卷的靶向肿瘤赛道容易痛失首创与先发份额。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：允许研究中心在爬坡期间对任意已完成剂量的患者进行无上限自由回填（不设预设回填触发门槛，也不把回填队列出现的迟发毒性或减量计入 BOIN 递增规则），待随机凑齐 50 例后按回顾性非随机对比挑出 ORR 最高剂量直推 Phase 3",
         "summaryZh": "开放无门控、不入主安全更新的自由回填，并以非随机事后 ORR 排名替代随机双剂量扩展。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重违背 FDA 2022 扩展指南（缺乏预设触发门控、样本上限与实时安全整合）及 FDA 2024 Project Optimus（禁止用存在严重入组时间/基线偏倚的非随机回填对比代替随机多剂量优化）。",
+        "regulatoryRiskZh": "按 FDA 2022 年扩展队列指南，应明确启动条件、人数上限和实时安全评估。回填队列的入组时间和基线可能不同，不能直接替代 FDA 2024 年剂量优化框架下的随机比较。",
         "scientificCritiqueZh": "将回填患者毒性剥离出爬坡决策会系统性低估真实 DLT 与多周期减量率，而早期回填与后期队列的基线肿瘤负荷差异会令非随机 ORR 对比产生严重混杂偏倚。",
-        "crossFunctionalImpactZh": "极易触发 FDA 临床暂停或 EOP1 全面否决，迫使项目在后期耗费更长时间返工补做随机双剂量研究。"
+        "crossFunctionalImpactZh": "容易触发 FDA 临床暂停或 EOP1 全面否决，迫使项目在后期耗费更长时间返工补做随机双剂量研究。"
       }
     ]
   },
@@ -200,14 +200,14 @@
       },
       {
         "title": "实验 2 · 改变饱和参数会移动网格最高点吗？",
-        "instructionZh": "载入本案参数。固定当前候选剂量 240 mg。区分左侧网格最高 CUI 对应输入和右侧当前 CUI。先记录预设的网格最高点。将 D50,abs 从 160 调至 80 mg，再记录最高点及当前 CUI。保持 D50,abs 80，将 β_GI 从 0.24 调到 0.35。再读最高点及当前 CUI。",
+        "instructionZh": "载入本案参数，固定当前候选剂量为 240 mg。区分网格上 CUI 最高的剂量和每日服药负担卡上当前剂量的 CUI。先记录网格中 CUI 最高的剂量。将 D50,abs 从 160 调至 80 mg，再记录网格中 CUI 最高的剂量和当前 240 mg 的 CUI。保持 D50,abs 80，将 β_GI 从 0.24 调到 0.35。再读最高点及当前 CUI。",
         "takeawayZh": "当最高点落在网格下边界，无法从该网格判断更低输入的表现。网格排序不能代替回填的实测证据。",
         "task": {
           "id": "C86-E2",
           "simulatorType": "optimus_er_tradeoff",
-          "startZh": "载入本案参数。固定当前候选剂量 240 mg。区分左侧网格最高 CUI 对应输入和右侧当前 CUI。",
+          "startZh": "载入本案参数，固定当前候选剂量为 240 mg。区分网格上 CUI 最高的剂量和每日服药负担卡上当前剂量的 CUI。",
           "stepsZh": [
-            "先记录预设的网格最高点。将 D50,abs 从 160 调至 80 mg，再记录最高点及当前 CUI。",
+            "先记录网格中 CUI 最高的剂量。将 D50,abs 从 160 调至 80 mg，再记录网格中 CUI 最高的剂量和当前 240 mg 的 CUI。",
             "保持 D50,abs 80，将 β_GI 从 0.24 调到 0.35。再读最高点及当前 CUI。"
           ],
           "checks": [
@@ -277,7 +277,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "ONC-866 · 吸收饱和与疗效、毒性及片数的权衡",
-      "targetHintZh": "面板比较净效用，给定片规 80 mg。案情的 120 mg 片规与曲线参数另作情景，不能读成回填数据。",
+      "targetHintZh": "面板按每片 80 mg 比较净效用。案例背景另用每片 120 mg 和不同的曲线参数。面板数值并非用该项目数据拟合所得。",
       "params": {
         "selectedDose_mg": 240,
         "d50Abs_mg": 160,
@@ -324,23 +324,23 @@
     "talkingPoints": [
       {
         "group": "Commercial / Medical Affairs",
-        "objectiveZh": "用 KEYNOTE-001 真实历史与 Sotorasib 教训纠偏「单臂 960 mg 大扩展快获批」幻想",
+        "objectiveZh": "参考 KEYNOTE-001 和 sotorasib 的经历，评估以 960 mg 单臂扩展能否加快批准。",
         "whatToSayEn": "KEYNOTE-001 actually embedded a randomized 2 vs 10 mg/kg comparison inside its seamless FIH expansion — that is why FDA approved it in 3.5 years without a dose PMR. By contrast, sprinting to 960 mg (8 tablets/day!) in a single-arm expansion risks a Sotorasib-style FDA dose-optimization hold or PMR. BF-BOIN backfill plus seamless randomized 240 vs 480 mg gets us to pivotal just as fast with a best-in-class 2-tablet profile!",
-        "whyItWorksZh": "用真实历史纠正对 KEYNOTE-001 的误解，同时把「每天仅吃 2 片、低腹泻、零 FDA 返工」精准翻译成商业团队最心动的 Best-in-Class 卖点。",
-        "pitfallToAvoidZh": "切勿把 Project Optimus 说成「拖慢上市的监管绊脚石」，要展示无缝随机双剂量反而比传统分期快了整整 1 年！"
+        "whyItWorksZh": "结合 KEYNOTE-001 说明历史比较的局限，评估每日 2 片及较低腹泻发生率能否成为实际优势。仍需考虑 FDA 要求补充研究的可能。",
+        "pitfallToAvoidZh": "比较无缝随机双剂量与传统分期设计的时间表，说明本例预计节省 1 年所依赖的假设。"
       },
       {
         "group": "Biostatistics",
         "objectiveZh": "联合统计团队将 BF-BOIN 回填规则与无缝双剂量随机扩展写入同一份主方案与 SAP",
         "whatToSayEn": "Let's implement Zhao & Yuan's formal BF-BOIN rules so every backfill patient's Cycle 1 and multi-cycle tolerability feeds cleanly back into BOIN safety boundaries, and let's pre-specify our seamless transition into a randomized 240 vs 480 mg expansion (N=30/arm) sized for CUI and E-R confirmation rather than underpowered pairwise p-values.",
-        "whyItWorksZh": "强调不强求在 30 例/臂里拼传统 p<0.05 优效检验（符合 Project Optimus 指南对估计与综合全证据的务实要求），极大减轻统计师样本量膨胀顾虑。",
-        "pitfallToAvoidZh": "务必严守回填与主爬坡的清晰数据分层标记，确保随机双剂量扩展仅纳入同期随机化患者以杜绝历史偏倚。"
+        "whyItWorksZh": "每臂 30 例时，结合 Project Optimus 讨论估计精度及整体证据，说明为何不必按 p<0.05 的优效性检验确定样本量。",
+        "pitfallToAvoidZh": "分别标记回填和主递增队列，随机双剂量比较仅纳入同期随机化患者，以减少历史偏倚。"
       },
       {
         "group": "Clinical Operations",
         "objectiveZh": "提前搭建满足 FDA 2022 扩展指南的跨中心实时安全速报与 ISRC 运营机制",
         "whatToSayEn": "Seamless FIH expansion under FDA's 2022 guidance only stays fast if our safety governance scales with enrollment. Setting up an electronic 72-hour cross-site SAE alert dashboard and an Independent Safety Review Committee before expanding past 30 patients costs under $200K and completely shields our seamless trial from an FDA Clinical Hold.",
-        "whyItWorksZh": "明确点出 2022 扩展指南最易触发暂停的运营短板（安全沟通滞后与 IB 更新不及时），用极小成本买断全速推进的安全阀。",
+        "whyItWorksZh": "参考 FDA 2022 年扩展队列指南，核查安全信息通报和研究者手册更新流程，处理可能影响入组的延误。",
         "pitfallToAvoidZh": "不要等到队列已经扩到 80 例、多家中心出现严重毒性后才临时拼凑安全委员会。"
       }
     ],
@@ -348,7 +348,7 @@
       "title": "Seamless FIH BF-BOIN Backfill & FDA 2022 / Project Optimus Two-Dose Expansion Master Charter",
       "templateType": "Phase 1/1b Seamless Master Protocol Charter",
       "contentEn": "ONC-866 · Backfill and expansion proposal\n\nDocument who can enter each backfill cohort, how pending toxicities will be handled, and how conflicting signals affect escalation.\n\nCompare exposure, tolerability and activity by dose before selecting randomized expansion arms. The illustrative utility weights and the pooled adverse-event fraction cannot implement a BF-BOIN design.",
-      "usageNotesZh": "直接用于肿瘤 FIH 早期回填与无缝扩展主方案（Master Protocol）立项及 FDA EOP1 / Type C 会议沟通蓝图。"
+      "usageNotesZh": "可据此起草肿瘤 FIH 早期回填和无缝扩展的主方案，准备 FDA EOP1 或 Type C 会议材料。"
     }
   },
   "programDossier": {
@@ -359,8 +359,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Zhao, Yuan, Korn & Freidlin 2024 BF-BOIN（Clin Cancer Res, PMID 38048044）对低/中剂量回填触发延迟毒性及回填患者抢占主爬坡槽位两难的系统解析。",
-        "titleZh": "低剂量 240 mg 开启回填后大量患者涌入，导致主爬坡 480 mg 队列入组停滞且回填中突发 2 例 DLT",
-        "titleEn": "240 mg Backfill Competes for Main Escalation Slots & Reveals 2 Unexpected Backfill DLTs",
+        "titleZh": "240 mg 扩充队列延迟了 480 mg 入组并出现 2 例剂量限制性毒性，如何应对？",
+        "titleEn": "Backfill enrollment at 240 mg delays the 480 mg cohort and two DLTs emerge. How should enrollment proceed?",
         "triggerContextZh": "240 mg 在主爬坡 0/3 DLT 并出现 1 例 PR 后开放 10 例回填。多家临床中心因习惯熟手，把新筛入患者全数塞入 240 mg 回填导致主线 480 mg 爬坡卡壳 6 周；与此同时，240 mg 回填前 6 例中意外冒出 2 例 3 级转氨酶升高 DLT（合计 2/9 = 22%）。",
         "downstreamCascadeZh": "若未设定主爬坡优先槽位规则，回填将反客为主拖垮爬坡进度；若忽视回填出现的 2 例 DLT 强行放任 480 mg 爬坡，则会引发更高级别肝毒暴雷。",
         "involvedGroups": [
@@ -387,7 +387,7 @@
               "id": "OPT_B",
               "label": "因回填抢占了入组且出现 2 例 DLT，立即永久关闭全部回填机制并强制宣布 120 mg 为 MTD",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "240 mg 合计 2/9（22.2%）仍低于目标毒性率 25% 且完全在 BOIN 安全滞留区间内，过早退回 120 mg 会白白放弃强效活性档。"
+              "rationaleZh": "240 mg 组累计 2/9 例发生 DLT（22.2%），低于 25% 的目标值，且落在 BOIN 的维持区间。按当前规则应维持 240 mg，尚无须退至 120 mg。"
             },
             {
               "id": "OPT_C",
@@ -407,8 +407,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2024 Project Optimus 最终指南与 Shah/Pazdur NEJM 2021（PMID 34623789）对早期双剂量随机扩展样本量与非优效检验口径的官方阐述。",
-        "titleZh": "240 vs 480 mg 无缝随机扩展该设每臂 N=30 还是按传统优效检验设每臂 N=150？",
-        "titleEn": "Sizing Seamless Randomized Two-Dose Expansion: Practical N=30/Arm Estimation vs N=150/Arm Hypothesis Testing",
+        "titleZh": "随机扩展阶段比较 240 mg 与 480 mg，每组 30 人是否足够？",
+        "titleEn": "Comparing 240 and 480 mg in a randomized expansion. Should each arm include 30 or 150 patients?",
         "triggerContextZh": "准备从爬坡无缝切入 240 vs 480 mg 随机双剂量扩展时，部分资深统计师提出：「要证明 240 mg 非劣于 480 mg（Δ = 10% ORR），传统频率学检验每臂得要 150 例（共 300 例）！」。若真做 300 例扩展，无缝 FIH 速度优势将荡然无存。",
         "downstreamCascadeZh": "若误将 Project Optimus 随机双剂量优化曲解为「必须做 300 例三期级非劣效检验」，会令研发预算翻三倍、周期拖长 2 年；反之若完全取消随机化仅做单臂比较又过不了 FDA 审评。",
         "involvedGroups": [
@@ -429,7 +429,7 @@
               "id": "OPT_A",
               "label": "严格遵循 FDA 2024 Project Optimus 最终指南精神（明确不要求做三期级正式假设检验！），设计每臂 N=30（总 60 例）随机 1:1 扩展，基于全证据（随机 ORR/DoR 点估计与置信区间、长期多周期减量率/PRO 耐受、PopPK 暴露重叠、活检 PD 及 ctDNA 清除率）综合锁死注册剂量",
               "verdict": "OPTIMAL",
-              "rationaleZh": "FDA 2024 最终指南明确指出随机剂量优化旨在结合 PK/PD/安全/疗效全证据排除明显次优剂量，每臂 20–40 例随机设计正是监管与工业界公认的黄金平衡！"
+              "rationaleZh": "FDA 2024 年最终指南强调综合 PK、PD、安全性和疗效证据优化剂量。本例拟随机分组，每组 20–40 例。该样本量需结合比较目的、估计精度和可行性论证。"
             },
             {
               "id": "OPT_B",
@@ -455,8 +455,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2022《肿瘤 FIH 无缝扩展最终指南》（G56）总结的多起超百例无缝试验因跨中心安全沟通脱节触发临床暂停的真实监管案例。",
-        "titleZh": "无缝扩展队列在 18 家跨国中心迅速扩至 90 例，出现 2 例迟发间质性肺病（ILD）但 3 周后才通知各中心引发 FDA 警告",
-        "titleEn": "Rapid 90-Patient Multi-Site Seamless Expansion Suffers Delayed ILD Safety Alert Across Sites",
+        "titleZh": "18 家中心的 90 名患者中出现 2 例迟发性间质性肺病，有何影响？",
+        "titleEn": "Two late ILD events in 90 patients across 18 sites. What are the consequences of a three-week reporting delay?",
         "triggerContextZh": "随着 240 vs 480 mg 随机双剂量与特定生物标志物扩展队列并行入组，全试验在 4 个月内迅速突破 90 例患者。西班牙和美国中心先后发生 2 例 3 级疑似药物相关间质性肺病（ILD），但传统季度安全汇总模式令其他 16 家中心延迟 3 周才知情，触动 FDA 2022 扩展指南严厉合规红线。",
         "downstreamCascadeZh": "若在无缝扩张期缺乏实时安全通讯与独立安全委员会（ISRC）集中裁决，极易被 FDA 立即下发部分临床暂停（Partial Clinical Hold），瞬间中断全部队列入组。",
         "involvedGroups": [
@@ -503,8 +503,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA 2024 Project Optimus 指南与患者报告结局（PRO-CTCAE）在低级别慢性毒性（持续 2 级腹泻/乏力）区分 240 vs 480 mg 优劣的现代审评实践。",
-        "titleZh": "随机扩展读出显示 240 mg 与 480 mg 的 ORR 几乎持平（38% vs 40%），但 480 mg 持续 2 级慢性腹泻高达 42%！",
-        "titleEn": "Randomized Expansion Shows Equivalent ORR (38% vs 40%) While 480 mg Doubles Chronic Grade 2 Diarrhea",
+        "titleZh": "240 mg 与 480 mg 的客观缓解率接近（38% 与 40%）时，如何权衡耐受性差异？",
+        "titleEn": "ORR is similar at 240 and 480 mg (38% and 40%), but 42% have persistent grade 2 diarrhea at 480 mg",
         "triggerContextZh": "N=30/臂随机扩展读出惊人清晰：240 mg QD（2 片/天）ORR = 38%、中位缓解持续时间良好、Grade ≥3 AE 仅 14%、持续 2 级腹泻仅 16%、因毒减量率 10%；而 480 mg QD（4 片/天）ORR = 40%、但 Grade ≥3 AE 达 32%、持续 2 级慢性腹泻高达 42%、减量率 37%。部分临床团队仍纠结是否选「数字上多 2% ORR 的 480 mg」。",
         "downstreamCascadeZh": "若被 2% 无统计意义的表面 ORR 差值诱惑而选定 480 mg 推进 Phase 3，将导致关键研究高达 37% 减量停药并被 FDA 在 EOP2 质询为何放着更优耐受的 240 mg 不用。",
         "involvedGroups": [
@@ -537,7 +537,7 @@
               "id": "OPT_C",
               "label": "整合 PopPK 暴露饱和证据（240 mg 已达平台 >85%）、ctDNA 深度清除一致性、PRO-CTCAE 生活质量大幅领先及 3.7 倍更低减量率，果断锁定 240 mg QD（2 片/天）直推关键 Phase 3 并在 EOP2 一次获 FDA 书面背书",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美兑现 FDA 2024 Project Optimus「当较低剂量提供相当疗效且显著降低慢性低级别毒性与减量负担时，坚决选定较低剂量」的核心法规导向！"
+              "rationaleZh": "按 FDA 2024 年指南体现的 Project Optimus 思路，若疗效相近且较低剂量能减轻长期低级别毒性、减少减量需求，证据更支持较低剂量。仍需考虑各项估计的不确定性。"
             }
           ]
         },

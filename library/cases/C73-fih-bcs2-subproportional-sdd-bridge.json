@@ -2,9 +2,9 @@
   "id": "C73",
   "order": 73,
   "wave": 13,
-  "titleZh": "低溶解度分子出现亚比例暴露后的制剂选择与桥接",
-  "titleEn": "BCS Class II/IV Subproportional Exposure Plateau (β < 0.65) in FIH Escalation: Early SDD/LBF Enabling Formulation & Food-Effect Bridging Crisis",
-  "subtitleZh": "停止按原晶型直接加量，比较增溶制剂及餐食效应，核查受试人群适宜性后设计相对生物利用度桥接。100 mg 新制剂若使单位剂量暴露升至三倍，可能超过 200 mg 旧制剂的暴露。需同时比较 AUC、Cmax 和制剂间的剂量依赖性。",
+  "titleZh": "暴露增幅低于剂量增幅时的制剂选择与桥接",
+  "titleEn": "Formulation bridging after less-than-dose-proportional exposure",
+  "subtitleZh": "暂缓原晶型的剂量递增，比较增溶制剂和食物效应，并评估哪些人适合参加相对生物利用度研究。若新制剂的单位剂量暴露达到原来的 3 倍，100 mg 新制剂的暴露就可能超过 200 mg 旧制剂。还需分别比较 AUC、Cmax 及其随剂量的变化。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板只比较给定制剂和餐食倍率。请将剂量校正后的相对生物利用度与同剂量食物效应分别报告。",
   "learningObjectivesZh": [
-    "对比区间剂量斜率与全范围斜率，检查溶出与非线性的位置。",
-    "在可接受的暴露范围内比较新旧制剂的剂量校正暴露和餐食敏感性。",
-    "按实测暴露区间和个体差异更新候选剂量，另行评价制剂稳定性与片数负担。"
+    "比较各剂量区间与整个剂量范围的剂量–暴露曲线斜率，识别何时出现溶出受限及非线性。",
+    "在可接受的暴露范围内，比较新旧制剂经剂量归一化的暴露及进食对暴露的影响。",
+    "根据实测暴露范围与个体差异调整候选剂量，另行评估制剂稳定性及每次需服用的片数。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 1:45 PM EST • Oncology FIH SRC & Formulation Strategy Meeting",
     "urgencyTag": "Absorption Plateau Crisis",
     "bodyEn": "Team,\n\nWe just unblinded Cohort 5 (800 mg QD fasted) of our ONC-730 FIH trial (oral BCS Class II / DCS Class IIb small-molecule kinase inhibitor, FaSSIF solubility = 4 ug/mL, Dose Number Do = 400 at 400 mg in 250 mL, formulated as fast-to-clinic crystalline Powder-in-Capsule, PIC):\n\n- Exposure has flatlined! Going from 100 -> 200 -> 400 -> 800 mg fasted produced AUC values of 185, 270, 385 and 470 ng*h/mL (power-model beta = 0.455) (doubling from 400 mg to 800 mg only increased AUC by 22%, while patients had to swallow EIGHT 100-mg capsules!).\n- At 800 mg fasted, geometric mean steady-state AUC is still only 55% of our predicted tumor-regression target exposure (IC90), and inter-subject PK CV% exploded to 78%!\n- Even trickier: our sentinel food-effect arm at 200 mg showed a 4.2x AUC jump with a high-fat meal (2.6x with low-fat meal), suggesting a role for solubility!\n\nClinical wants to just keep escalating crystalline PIC to 1,600 mg fasted (16 capsules/day!) OR blindly tell patients to take 400 mg PIC with a high-fat breakfast. Meanwhile, CMC has a prototype HPMCAS Spray-Dried Dispersion (SDD) tablet ready that showed 2.8x higher bioavailability and near-flat food effect (1.25x) in pentagastrin-treated dogs. How should Clinical Pharmacology rescue this FIH program?",
-    "walkthroughZh": "先算剂量数。4 µg/mL × 250 mL 可溶解 1 mg，400 mg 时 Do=400。分别估计全范围和末两点的幂模型斜率，再核对 200 mg 的餐食数据能否外推到其他剂量。",
+    "walkthroughZh": "先计算剂量数（Do）。溶解度为 4 µg/mL 时，250 mL 介质可溶解 1 mg 药物，因此给药 400 mg 时 Do = 400。分别用全部观测点和最后两个观测点估计幂模型斜率，再判断 200 mg 的食物效应数据能否支持其他剂量下的预测。",
     "assetProfile": [
       {
         "label": "Asset & Biopharmaceutics Class",
@@ -78,16 +78,16 @@
         "personaTitle": "VP CMC & Formulation Sciences",
         "quoteEn": "Crystalline micronization won't fix a DCS Class IIb solubility wall — the gut lumen is saturated! Our HPMCAS SDD amorphous tablet maintains supersaturation for 3 hours in FaSSIF, boosts exposure ~2.5–3x, cuts pill burden from 8 capsules to 2 tablets, and slashes the 4.2x food effect down to ~1.3x. We can deliver GMP clinical supply in 12 weeks.",
         "subtextZh": "CMC 制剂 VP 胸有成竹，但需要临床药理用定量桥接方案证明花 12 周切入 SDD 远比拿晶型胶囊硬耗快且稳。",
-        "validConcernZh": "若一直拖到 Phase 2/3 再换 SDD 商业片，不仅前期剂量探索数据全部作废，还将面临灾难性晚期桥接延期。",
-        "blindSpotZh": "犬中 2.8× rBA 未必 1:1 等同人体实测倍数，必须由临床药理设计低剂量安全起步的「人体 rBA + 食物效应」嵌套桥接防线防止一上来超量！"
+        "validConcernZh": "若到 Phase 2/3 才换成商业 SDD 片，早期剂量探索数据的适用性可能受限，补充桥接也可能延误后期开发。",
+        "blindSpotZh": "犬中 2.8× rBA 未必 1:1 等同人体实测倍数，必须由临床药理设计低剂量安全起步的「人体 rBA + 食物效应」嵌套桥接防线防止一上来超量。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Oncology Clinical Development",
         "quoteEn": "Switching formulations takes 12 weeks! What if we just tell patients to take 400 mg crystalline PIC with a high-fat breakfast right now so we hit target AUC tomorrow without waiting for CMC?",
-        "subtextZh": "肿瘤临床 VP 急于明天就看到肿瘤缩小（ORR），幻想靠「强制高脂早餐」把低溶解度缺陷当成免费助推器。",
+        "subtextZh": "肿瘤临床负责人希望尽早看到肿瘤缓解（ORR），提出用高脂早餐改善低溶解度药物的暴露。",
         "validConcernZh": "害怕暂停 12 周换制剂会拖慢 Phase 1 首次临床疗效读出节点。",
-        "blindSpotZh": "晚期实体瘤患者普遍恶心、厌食、进餐量极不稳定！依赖 4.2× 食物效应维持疗效意味着患者少吃两口饭暴露腰斩失控、多吃一顿油腻大餐又直逼 4.5× 安全红线，且极易引发 FDA Project Optimus 强烈质疑与商业竞争惨败！"
+        "blindSpotZh": "晚期实体瘤患者普遍恶心、厌食、进餐量极不稳定。依赖 4.2× 食物效应维持疗效意味着患者少吃两口饭暴露腰斩失控、多吃一顿油腻大餐又直逼 4.5× 安全红线，且容易引发 FDA Project Optimus 强烈质疑与商业竞争失败。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -333,10 +333,10 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Pouton (Eur J Pharm Sci 2006, PMID 16815001) 与 Newman et al. (J Pharm Sci 2012, PMID 22213468) 关于 SDD 无定形分散体 vs LBF 脂质制剂按理化特征（高熔点晶格能 vs 极高脂溶性 logP > 5）选型的行业准则。",
-        "titleZh": "如何科学抉择无定形固体分散体（SDD）vs 脂质制剂（LBF / SEDDS）？",
-        "titleEn": "Selecting Between Spray-Dried Dispersion (SDD) vs Lipid-Based Formulation (LBF) for DCS IIb",
+        "titleZh": "喷雾干燥无定形分散体、脂质制剂与自乳化制剂的选择",
+        "titleEn": "Choosing between a spray-dried amorphous dispersion and a lipid-based or self-emulsifying formulation",
         "triggerContextZh": "对于难溶性分子，制剂团队同时提出了两条路线：一是 HPMCAS 喷雾干燥无定形固体分散体（SDD）压片，二是自微乳化脂质软胶囊（LBF Type IIIB）。ONC-730 熔点极高（Tm = 248°C，“砖尘”晶格能高）但脂溶性适中（logP = 3.2，在长/中链甘油三酯中溶解度仅 3 mg/mL）。团队需选定商业化可行性最高的唯一路线。",
-        "downstreamCascadeZh": "若把高熔点、低脂溶解度的「砖尘（Brick Dust）」分子错塞进脂质软胶囊（LBF），200 mg 剂量需要高达 65 mL 油脂（数十粒巨型软胶囊），完全无法成药！",
+        "downstreamCascadeZh": "高熔点、脂质溶解度低的“砖尘型”（Brick Dust）化合物可能不适合脂质制剂（LBF）。本例 200 mg 剂量需要 65 mL 油相，相当于数十粒大软胶囊，临床使用困难。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
           "Preclinical / DMPK / Tox",
@@ -381,8 +381,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA 2023 抑酸剂（ARA）指南对弱碱性抗肿瘤口服药（及肠溶聚合物 HPMCAS 载体）胃内 pH 敏感性的真实审评高发问题。",
-        "titleZh": "肿瘤患者逾 50% 长期服用质子泵抑制剂（PPI），HPMCAS 肠溶基质遇高胃内 pH 是否提前释药？",
-        "titleEn": "Impact of Chronic PPI Use (Gastric pH > 5) on HPMCAS-Based SDD Premature Release & Absorption",
+        "titleZh": "胃内 pH 升高时，HPMCAS 是否可能导致药物提前释放？",
+        "titleEn": "Could HPMCAS release drug prematurely at higher gastric pH when more than 50% of patients use PPIs?",
         "triggerContextZh": "ONC-730 既是弱碱性分子（pKa = 4.6），又采用了 pH 响应型肠溶聚合物 HPMCAS-M（pH > 6.0 溶胀释放）制备 SDD。肿瘤临床团队提醒：超过一半晚期癌症患者长期服用奥美拉唑等质子泵抑制剂（PPI，胃内 pH 升至 5.5–6.5）！晶型 PIC 在 PPI 下预计暴露暴跌 60%，但 HPMCAS SDD 在高胃 pH 下的表现究竟是「完全免疫 PPI」还是「胃内提前释药重结晶」？",
         "downstreamCascadeZh": "若未在 Phase 1 桥接期验证 PPI 影响，进入 Phase 2/3 时要么被迫禁用 PPI 令半数肿瘤患者无法入组，要么放任 PPI 导致隐匿性暴露腰斩拖垮 OS/PFS！",
         "involvedGroups": [
@@ -403,13 +403,13 @@
               "id": "OPT_A",
               "label": "直接把 PPI 影响评估拖到 Phase 3 结束后再做独立 DDI 试验，Phase 1/2 期间允许所有患者自由联用 PPI",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "若存在严重胃 pH 依赖性暴露暴跌，放任 Phase 2 患者自由联用 PPI 将直接拉低整体 ORR 并摧毁暴露-效应分析！"
+              "rationaleZh": "若胃内 pH 升高导致暴露明显下降，Phase 2 不限制 PPI 合用可能降低总体 ORR，干扰暴露–效应分析。"
             },
             {
               "id": "OPT_B",
               "label": "在整个肿瘤开发与未来上市说明书中永久全面禁用所有 PPI、H2RA 与抗酸药",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "对于 HPMCAS 无定形 SDD，药物已呈无定形态分散在肠道高 pH 才释放，往往天然具备极佳的抗 PPI 能力！未测先禁等于白白放弃核心差异化标签优势。"
+              "rationaleZh": "HPMCAS 无定形喷雾干燥分散体（SDD）可能在较高肠道 pH 下释药，仍需实测 PPI 对暴露的影响，再判断是否有必要限制合用。"
             },
             {
               "id": "OPT_C",
@@ -429,8 +429,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA Project Optimus（2024）与 Sotorasib / Venetoclax 等肿瘤口服药在突破吸收饱和平台后精准开展随机双剂量优化的真实监管范式。",
-        "titleZh": "切入 SDD 突破吸收平台后，如何避免把「新发现的高暴露」一路猛推到 MTD 违背 Project Optimus？",
-        "titleEn": "Avoiding MTD Over-Escalation After SDD Breaks the Absorption Ceiling Under FDA Project Optimus",
+        "titleZh": "喷雾干燥分散体提高暴露后，如何重新评估剂量？",
+        "titleEn": "How should dose optimization proceed when a spray-dried dispersion raises exposure beyond the previous plateau?",
         "triggerContextZh": "后续虚构情景中，SDD 的幂模型斜率为 0.96，接近 1。200 mg 的暴露已达预设 IC90 相关目标，初步客观缓解率为 45%。300 mg 暴露约增加 50%，25% 的患者出现 2 级腹泻或皮疹。研究者希望继续升至 450–600 mg 寻找 MTD。",
         "downstreamCascadeZh": "若 450 mg 增加毒性但暴露增益有限，需明确与较低剂量相比的持续获益、耐受性及减量情况，避免把 MTD 直接当成注册剂量。",
         "involvedGroups": [
@@ -441,7 +441,7 @@
         "modelingLeverage": {
           "modelType": "E-R / TGI-OS",
           "questionAnsweredZh": "基于 100–300 mg SDD 实测暴露-靶点磷酸化抑制（PD）与安全-耐受性 E-R 模型，哪两个剂量最适合作为 Project Optimus 随机双剂量优化臂？",
-          "clinicalBurdenSavedZh": "以 200 mg vs 300 mg（或 150 vs 300 mg）两臂随机优化一步过关 EOP2，避免上市后强制 PMR 减量重做。",
+          "clinicalBurdenSavedZh": "在 EOP2 讨论 200 mg 与 300 mg（或 150 mg 与 300 mg）的双臂随机比较。补充选量依据有望降低获批后再做剂量研究（PMR）的可能。",
           "residualRiskZh": "须确保随机双剂量优化臂覆盖足够样本量（约 N=25–30/臂）以评估持续给药周期内的累计耐受性与剂量中断率。"
         },
         "miniDecision": {
@@ -477,8 +477,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "参照 FDA 2020 年 9 月 PBBM 草案讨论商业放大后溶出差异的临床相关性。是否补充体内研究需另行评估。",
-        "titleZh": "SDD 商业规模喷雾干燥放大后溶出速率略微变慢，如何借 PBBM 溶出安全空间免做额外大型 BE？",
-        "titleEn": "Leveraging PBBM Dissolution Safe Space During Commercial SDD Scale-Up to Avoid Redundant BE",
+        "titleZh": "商业化放大后溶出变慢，PBBM 确定的溶出范围能否支持研究豁免？",
+        "titleEn": "Can a PBBM-based dissolution range support a biowaiver when dissolution slows after commercial scale-up?",
         "triggerContextZh": "进入 Phase 3 商业工艺放大时，喷雾干燥塔放大 20 倍导致 SDD 商业片 30 分钟溶出度比 Phase 2 临床批略慢 12%（但 60 分钟最终过饱和度完全一致），且两批药物 f2 相似因子落至 46（略低于传统 50 门槛）。常规思路将被迫额外开展 48 例健康人关键 BE 试验（耗资 $1.2M、拖慢 NDA 6 个月）。",
         "downstreamCascadeZh": "若未在早中期积累多变体溶出与人体 PK 校验数据构建 PBBM 安全空间，哪怕毫厘之间的体外 f2 偏差都会迫使项目在 NDA 冲刺关头背上昂贵 BE 返工。",
         "involvedGroups": [

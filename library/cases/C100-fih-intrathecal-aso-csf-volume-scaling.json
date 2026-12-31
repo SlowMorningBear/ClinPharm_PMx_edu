@@ -2,9 +2,9 @@
   "id": "C100",
   "order": 100,
   "wave": 15,
-  "titleZh": "鞘内 ASO 的脑脊液容积缩放与延迟神经毒性",
-  "titleEn": "Intrathecal ASO Scaling and Uncertainty in Local Neurotoxicity",
-  "subtitleZh": "ASO-100 的动物研究出现背根神经节异常。脑脊液容积与脊髓重量给出不同的等效量，需判断哪种更能代表局部风险。",
+  "titleZh": "鞘内给药 ASO 的剂量外推与迟发性神经毒性",
+  "titleEn": "Intrathecal ASO dose scaling and delayed neurotoxicity",
+  "subtitleZh": "ASO-100 的动物研究发现背根神经节异常。按脑脊液容积和脊髓重量推算的等效剂量不同。哪种依据更能反映局部风险？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的鞘内注射 2'-MOE 嵌合体（Gapmer）反义寡核苷酸 ASO-100（靶向成人遗传性神经退行性疾病中枢致病基因）Pre-IND 起始剂量计算争议与 DRG 神经毒监控方案为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "按总量与局部容积比计算等效输入。",
-    "比较脊髓重量与脑脊液容积缩放结果。",
-    "区分快慢分布、终末蓄积与背根神经节毒性。"
+    "根据局部腔室容积之比换算等效给药总量。",
+    "比较按脊髓重量和脑脊液（CSF）容积换算的剂量。",
+    "区分快速分布、缓慢分布和终末相蓄积，评估潜在的背根神经节（DRG）毒性。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 3:45 PM EST • Pre-IND Readiness Review",
     "urgencyTag": "Pre-IND Clinical Hold Risk",
     "bodyEn": "Pre-IND Dry-Run Audit — ASO-100 (Intrathecal 2'-MOE/PS Gapmer ASO for Adult Neurodegenerative Disorder):\n\n1. Nonclinical GLP Study Findings (Cynomolgus Monkey, 4.5 kg, CSF volume ~12–14 mL, 6-month repeat IT dosing Q4W):\n   - 10 mg IT (2 mL bolus): NOAEL — minimal reversible mononuclear cell infiltration in meninges, zero DRG neuron necrosis, 55% target mRNA knockdown in lumbar spinal cord and 35% in frontal cortex.\n   - 30 mg IT (2 mL bolus): Minimal-to-moderate dorsal root ganglion (DRG) sensory neuron degeneration/satellitosis in lumbar segments + transient hindlimb ataxia/hyporeflexia and 2.8x CSF total protein elevation.\n   - Tissue half-life in cyno spinal cord/cortex is ~95 days (CSF terminal t1/2 ~80 days); systemic plasma exposure is <0.5% of local CSF AUC.\n\n2. Internal Pre-IND Starting Dose Dispute:\n   - Option proposed by Tox/Ops: Scale 10 mg cyno NOAEL (2.22 mg/kg) by FDA 2005 BSA (HED = 0.72 mg/kg = 50 mg) or simple body weight (14x -> 140 mg), then apply SF=3–5 to start FIH at 20–30 mg IT in patients, claiming 'we need fast CNS target engagement'.\n   - Wait: 10 mg in a 14 mL cyno CSF compartment equals 714 ug/mL nominal CSF concentration! In a 140 mL human CSF compartment (10x volume), the true CSF-volume-scaled human NOAEL equivalent is 100 mg (NOT 140 mg!). Worse, because DRG neurodegeneration is irreversible/poorly monitorable at 30 mg (only 3x above cyno NOAEL!), should SF be 10x (giving 10 mg FIH start) or even tighter, and how must we monitor DRG/CSF inflammation in FIH?",
-    "walkthroughZh": "神经系统鞘内注射反义寡核苷酸（IT ASO）ASO-100 在 Pre-IND 模拟审评中撞上两大致命监管红线：一是团队有人按体重（14×）把食蟹猴 10 mg NOAEL 换算成 140 mg 人等效剂量，还有人仅用 3–5 倍安全系数就想以 20–30 mg 起步——殊不知 FDA 2005 FIH 指南明确规定鞘内局部给药必须按「脑脊液（CSF）解剖容积比（人 140 mL / 猴 14 mL ≈ 10×）」缩放（即人等效 NOAEL 仅 100 mg！），且食蟹猴在仅高 3 倍的 30 mg 便出现了不可逆风险极高的腰段背根神经节（DRG）感觉神经元变性与下肢共济失调；二是团队尚未建立针对 DRG 感觉神经毒与无菌性脑膜炎的临床电生理及 CSF 生物标志物监测闭环！定量药理必须立正纠偏，避免直接吃下 FDA Pre-IND 临床暂停（Clinical Hold）！",
+    "walkthroughZh": "ASO-100 是一种鞘内注射的反义寡核苷酸。食蟹猴 NOAEL 为每次 10 mg。一项提案按人猴体重比 14 倍换算，得到人体等效剂量 140 mg。另一项拟采用 3–5 倍的安全系数，从 20–30 mg 起步。FDA 2005 年指南中的方法适用于评估鞘内局部暴露吗？若按本例设定的人、猴脑脊液（CSF）容积 140 mL 和 14 mL 换算，容积比为 10，等效总量为 100 mg。食蟹猴在 30 mg（NOAEL 的 3 倍）已出现腰段背根神经节（DRG）感觉神经元变性和后肢共济失调，需关注不可逆损伤的风险。哪些电生理检查、CSF 生物标志物和随访安排有助于发现感觉神经毒性或无菌性脑膜炎？",
     "assetProfile": [
       {
         "label": "Asset & Route",
@@ -78,7 +78,7 @@
         "personaTitle": "VP Nonclinical Toxicology & Neuropathology",
         "quoteEn": "DRG sensory neuron degeneration at 30 mg IT is a classic class-associated local concentration hazard for phosphorothioate ASOs, and unlike liver enzymes, lost sensory neurons do not readily regenerate. Even a 10x safety factor on CSF volume scaling is mandatory — not negotiable!",
         "subtextZh": "神经毒理 VP 对 30 mg 出现的 DRG 变性高度警觉，强调缺乏无创早期预警指标时必须守死 ≥10 倍安全系数。",
-        "validConcernZh": "DRG 神经毒性在常规临床体检中极易漏诊，一旦发展到共济失调或感觉缺失往往恢复缓慢甚至不可逆。",
+        "validConcernZh": "DRG 神经毒性在常规临床体检中容易漏诊，一旦发展到共济失调或感觉缺失往往恢复缓慢甚至不可逆。",
         "blindSpotZh": "尚未把食蟹猴腰段脊髓组织浓度（µg/g）和注射容积占 CSF 比例（bolus volume / V_CSF）纳入人腰穿操作标准化规范。"
       },
       {
@@ -94,7 +94,7 @@
         "personaTitle": "VP Regulatory Strategy (Neurology Division)",
         "quoteEn": "FDA's Division of Neurology consistently scrutinizes three things on every IT ASO IND: exact CSF-volume scaling vs spinal-weight scaling, explicit DRG electrophysiology (sural/radial SNAP) + CSF pleocytosis/protein stopping rules, and isovolumetric injection SOPs.",
         "subtextZh": "法规 VP 直接点出 FDA 神经审评部（DN1/DN2）审批鞘内 ASO IND 的三大必考清单。",
-        "validConcernZh": "只要起始剂量还用全身 BSA/体重瞎算，或者缺少 DRG 神经电生理（SNAP）与脑脊液白细胞/蛋白停药标准，必收 IND Clinical Hold。",
+        "validConcernZh": "仅按全身 BSA 或体重计算首剂，可能引发 IND 临床暂停。应明确基于感觉神经动作电位（SNAP）的 DRG 监测，以及脑脊液白细胞和蛋白的停药标准。",
         "blindSpotZh": "需要定量模型论证为何按 10 mg IT 起步不仅满足 10× CSF 容积安全边际，还能无缝衔接到 30/60/100 mg 的治疗窗爬坡。"
       }
     ],
@@ -105,7 +105,7 @@
         "summaryZh": "按全身体重比缩放并压缩安全系数至 5×，以 30 mg 高起点加高频 4 针负荷开局，仅靠常规神经查体监控。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "本例 CSF 容积比为 10，换成 14 会将等效量高估 40%。对于不可逆 DRG 损伤，应同时审查脊髓标尺、局部暴露、随访及神经系统暂停标准。",
-        "scientificCritiqueZh": "30 mg 在成人 CSF 中相当于食蟹猴 3 mg，经过 Q4W × 4 快速重复负荷蓄积后脊髓组织浓度极易逼近食蟹猴 10–30 mg 毒性阈值，且常规查体对早期亚临床 DRG 损伤毫无灵敏度。",
+        "scientificCritiqueZh": "30 mg 在成人 CSF 中相当于食蟹猴 3 mg，经过 Q4W × 4 快速重复负荷蓄积后脊髓组织浓度容易逼近食蟹猴 10–30 mg 毒性阈值，且常规查体对早期亚临床 DRG 损伤毫无灵敏度。",
         "crossFunctionalImpactZh": "IND 遭暂停返工将直接令临床中心停摆、损失 6–12 个月窗口期并重挫管理层与患者社区信任。"
       },
       {
@@ -113,16 +113,16 @@
         "label": "方案 B：按 FDA 2005 常规小分子体表面积（BSA，Km=3.1）把食蟹猴 10 mg 折算为 50 mg 人等效剂量，再取 10 倍安全系数定为 5 mg 在健康成年志愿者中先完成 6 个月单次腰穿 SAD 爬坡，确认无 DRG 感觉损伤后再正式转入目标患者队列",
         "summaryZh": "套用全身 BSA 换算并在健康志愿者中实施多次腰穿单剂爬坡，待 6 个月洗脱确认安全后再进患者。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "在存在明确非临床 DRG 神经元变性及超长 CNS 滞留（>4 个月不可洗脱）的前提下，于无临床获益的健康志愿者中实施侵入性腰穿鞘内给药极易遭 IRB 与 FDA 伦理质询；且 BSA 缩放缺乏鞘内局部隔室生理学依据。",
-        "scientificCritiqueZh": "体表面积反映全身基础代谢与肝肾清除，与蛛网膜下腔脑脊液容积毫无因果关联，用错缩放标尺会令后续儿科与成人桥接逻辑彻底混乱。",
-        "crossFunctionalImpactZh": "健康人招募困难、伦理审核受阻，且健康人缺乏疾病特异性脑脊液靶标/NfL 变化信号，白白浪费 12 个月以上研发周期。"
+        "regulatoryRiskZh": "在存在明确非临床 DRG 神经元变性及超长 CNS 滞留（>4 个月不可洗脱）的前提下，于无临床获益的健康志愿者中实施侵入性腰穿鞘内给药容易遭 IRB 与 FDA 伦理质询；且 BSA 缩放缺乏鞘内局部隔室生理学依据。",
+        "scientificCritiqueZh": "体表面积主要反映全身尺度，不能可靠代表蛛网膜下腔脑脊液容积。用它缩放鞘内剂量，可能影响成人与儿童的桥接。",
+        "crossFunctionalImpactZh": "健康人招募困难、伦理审核受阻，且健康人缺乏疾病特异性脑脊液靶标/NfL 变化信号，浪费 12 个月以上研发周期。"
       },
       {
         "id": "OPT_C",
         "label": "方案 C：按脑脊液容积缩放（10×）并额外施加 50 倍安全系数定为 2 mg IT 起始剂量，在患者中仅做单次腰穿给药观察 180 天，同时通过大幅提高推注体积至 20 mL（不做等容 CSF 抽取置换）来人为稀释腰段局部药物浓度以保护腰骶 DRG",
         "summaryZh": "以过度保守的 2 mg 单剂起步，并试图靠不抽液直接推注 20 mL 大容积来稀释腰段局部浓度。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "未经等容脑脊液抽取而向蛛网膜下腔强行推注 20 mL 液体会引发急性颅内压飙升、剧烈头痛甚至脑疝风险，严重违反神经科鞘内给药安全红线！同时 2 mg 远低于药效起点且单次观察 180 天才爬坡极度低效。",
+        "regulatoryRiskZh": "未经等容脑脊液抽取而向蛛网膜下腔直接推注 20 mL 液体会引发急性颅内压飙升、剧烈头痛甚至脑疝风险，严重违反神经科鞘内给药安全红线。同时 2 mg 远低于药效起点且单次观察 180 天才爬坡极度低效。",
         "scientificCritiqueZh": "标准鞘内注射须严格执行等容置换（如先抽 10–15 mL CSF 再推注同等或略少体积药液，典型 5–15 mL），靠超容推注稀释局部浓度是致命操作错误。",
         "crossFunctionalImpactZh": "神经临床中心与 IRB 将立即拒绝执行非等容 20 mL 鞘内推注方案。"
       },
@@ -338,8 +338,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Spinraza（P41）与多款临床期 IT ASO 因推注体积与穿刺后体位不统一导致头端大脑皮层药物覆盖差异高达 3–5 倍的真实临床经验。",
-        "titleZh": "多中心腰穿推注体积不统一（2 mL vs 15 mL）导致脑室/皮层靶标敲降变异高达 4 倍",
-        "titleEn": "Inter-Site Variability in IT Injection Volume (2 mL vs 15 mL) Causes 4-Fold Cortical Target Knockdown Variability",
+        "titleZh": "鞘内注射体积为 2 mL 与 15 mL 能否解释脑室暴露相差 4 倍？",
+        "titleEn": "Could intrathecal injection volumes of 2 and 15 mL explain fourfold variation in ventricular and cortical target knockdown?",
         "triggerContextZh": "FIH 扩展至 6 家神经中心后，部分站点习惯按 Spinraza 经验只推注 5 mL 药液，而另一些站点用 15 mL 等容置换给药；药效中期读出发现 5 mL 站点在 60 mg 下大脑皮层源性 CSF 靶蛋白仅下降 22%，远低于 15 mL 站点的 54%，且腰段背痛发生率反而更高！",
         "downstreamCascadeZh": "若未将注射容积、推注流速与管路冲洗体积写死进统一药学操作手册，极高的中枢递送变异会直接摧毁 Phase 1b/2 剂量-效应信号并放大局部腰段 DRG 高峰暴露。",
         "involvedGroups": [
@@ -350,7 +350,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "推注体积（占总 CSF 容积 4% vs 11%）如何通过脑脊液对流动力学改变头端大脑皮层与尾端腰椎 DRG 的暴露比值？",
-          "clinicalBurdenSavedZh": "无需提高总剂量即可将皮层靶标敲降翻倍并降低腰段局部刺激，直接拯救 Phase 2 功效。",
+          "clinicalBurdenSavedZh": "本例预计无需增加总剂量，皮层靶蛋白敲降幅度即可达到原来的 2 倍，并可能减轻腰段局部刺激。两项预测都需验证，尚不能据此判断 2 期疗效。",
           "residualRiskZh": "须同步验证高稀释体积下输液器/注射器内的药物吸附回收率（≥95%）。"
         },
         "miniDecision": {
@@ -386,8 +386,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Tofersen（Qalsody, Miller NEJM 2020, PMID 32640130）与多款高剂量鞘内 ASO 临床试验中出现无症状 CSF 淋巴细胞增多与总蛋白升高的真实监管事件。",
-        "titleZh": "100 mg MAD 队列出现无症状 CSF 白细胞轻度升高（35 cells/µL）与总蛋白翻倍，同时伴 NfL 短暂反跳！",
-        "titleEn": "Asymptomatic CSF Pleocytosis, Protein Elevation and Transient NfL Bump at 100 mg MAD",
+        "titleZh": "100 mg 后无症状的脑脊液变化，白细胞 35 个/µL 和总蛋白翻倍有何意义？",
+        "titleEn": "Asymptomatic CSF changes at 100 mg. Assess 35 white cells/µL, doubled total protein and a transient NfL rise",
         "triggerContextZh": "在 100 mg Q4W × 3 负荷后，60% 患者出现无症状 CSF 单个核细胞升高（25–45 cells/µL）及总蛋白升高至 1.8× ULN，其中 2 例在第 3 针后出现轻度神经根痛及血浆/CSF NfL（神经丝轻链）较基线短暂上扬 30%（随后随靶蛋白深度敲降回落）。",
         "downstreamCascadeZh": "若忽视无菌性脑膜炎/神经根炎早期信号继续高强度 Q4W 重复推注，可能进展为症状性脊髓炎、视乳头水肿或颅内压升高（Qalsody 说明书警示事件）而被迫暂停整个临床项目！",
         "involvedGroups": [
@@ -420,7 +420,7 @@
               "id": "OPT_C",
               "label": "用暴露-炎性反应模型区分「负荷高峰期炎性刺激」与「稳态维持耐受」，将 100 mg 负荷由 3 针缩短/拉长间隔并及时切换至 Q3M 维持（同步比较 60 mg Q3M），增设症状性神经根痛/视乳头水肿的 MRI 及短程激素干预路径并向 FDA 透明报备",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准对标 Tofersen/Spinraza 风险管控经验：通过拉长维持间隔释放超长 CNS 半衰期优势，既压低 CSF 炎性反应又稳守中枢靶标敲降深度。"
+              "rationaleZh": "参考托夫生和 Spinraza 的风险管理经验，结合中枢半衰期较长的特点，评估延长维持间隔能否减轻脑脊液炎性反应并维持靶蛋白敲降。"
             }
           ]
         },
@@ -434,8 +434,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Spinraza（P41, NDA 209531）以脑脊液容积早熟生理学支撑跨年龄固定剂量的 FDA 里程碑先例。",
-        "titleZh": "拓展至儿童/青少年亚组：按体重缩减剂量还是依据 CSF 容积发育采用全年龄段固定 IT 剂量？",
-        "titleEn": "Pediatric Expansion Scaling: Body-Weight Reduction vs CSF-Volume-Anchored Fixed IT Dose",
+        "titleZh": "随年龄变化的脑脊液容积如何影响儿童与青少年的固定剂量或按体重给药选择？",
+        "titleEn": "Choosing weight-based or fixed intrathecal doses in children and adolescents as CSF volume changes with age",
         "triggerContextZh": "该遗传性神经病亦累及 6–17 岁青少年及儿童患者（体重仅 20–45 kg）；儿科顾问团队按惯例提议把成人 60 mg IT 剂量按体重等比例砍半为 20–30 mg。",
         "downstreamCascadeZh": "人类脑脊液容积早在 2–3 岁便已达到成人的 85%–95%（~120–140 mL）；若机械按体重把 25 kg 儿童剂量砍至成人 1/3，将导致患儿脊髓与大脑靶区严重欠暴露而错失救命疗效！",
         "involvedGroups": [
@@ -456,7 +456,7 @@
               "id": "OPT_A",
               "label": "援引 Spinraza 先例与 CSF 容积早熟生理学，通过半机制 CNS PopPK 模型证明 ≥6 岁儿童 CSF 容积已与成人相当（~130–140 mL），采用与成人一致的固定 60 mg IT 剂量（仅需微调等容抽取体积以适配患儿体格）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美运用器官/隔室生理学第一性原理：鞘内药理看的是脑脊液容积而非外周骨骼肌肉体重，保证患儿获得与成人同等的救命级中枢暴露！"
+              "rationaleZh": "鞘内给药初步换算时，脑脊液容积可能比体重更有参考价值。仍需核实儿童的脑脊液暴露、药物分布和安全性，再判断能否与成人比较。"
             },
             {
               "id": "OPT_B",
@@ -482,8 +482,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Spinraza（P41）与 Qalsody（P35）以及 FDA 2024 寡核苷酸指南对鞘内低系统暴露 ASO 豁免传统系统 DDI 与肾损研究但保留血小板/凝血/尿蛋白类毒理监测的真实规范。",
-        "titleZh": "系统血浆暴露极低（<0.5% CSF AUC）：哪些全身临床药理研究可豁免，哪些类毒性监测绝不能省？",
-        "titleEn": "Minimal Systemic Exposure (<0.5% CSF AUC): Waiving Systemic DDI/TQT While Retaining Class Safety Monitoring",
+        "titleZh": "血浆 AUC 不及脑脊液 AUC 的 0.5%，哪些研究可考虑豁免？",
+        "titleEn": "Plasma AUC is <0.5% of CSF AUC. Which studies might be waived, and what class-specific monitoring is still needed?",
         "triggerContextZh": "FIH 实测显示 100 mg 鞘内注射后血浆 Cmax 仅 18 ng/mL（比静脉/皮下系统 ASO 低两个数量级）。项目总监顺势提出「既然入血这么少，就把 CYP DDI、独立 TQT、肾功能不全及给药前血小板/凝血/尿蛋白监测统统砍掉省钱」。",
         "downstreamCascadeZh": "虽然 CYP DDI 与独立 TQT 确可依据 FDA 2024 寡核苷酸指南申请精简/豁免，但硫代磷酸酯（PS）骨架 ASO 特有的凝血/血小板减少（腰穿硬膜外血肿致命风险！）与肾小管蛋白尿监测是 FDA 写入所有 IT ASO 说明书的硬性安全底线。",
         "involvedGroups": [
@@ -504,13 +504,13 @@
               "id": "OPT_A",
               "label": "按传统小分子模板全套开展临床 CYP 探针 DDI、独立 TQT、重度肝/肾损与 14C 物质平衡研究以求绝对稳妥",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "白白耗费数百万美元和大量健康人腰穿/放射性暴露，完全背离 FDA 2024 寡核苷酸指南的科学精简原则。"
+              "rationaleZh": "若缺乏明确的科学问题，这一方案可能花费数百万美元，并让健康志愿者承担不必要的腰穿和辐射风险。可参考 FDA 2024 年寡核苷酸指南，按实际风险确定研究重点。"
             },
             {
               "id": "OPT_B",
               "label": "依据极低全身暴露与体外阴性证据，向 FDA 论证豁免临床 CYP DDI、独立 TQT 及独立肝损研究；但严格保留每次腰穿前必查的血小板计数、凝血功能（PT/aPTT）及定量尿蛋白监测（严防腰穿出血与 PS-ASO 肾小管类毒性）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美复刻 Spinraza 与 Qalsody 的精准监管剪裁：把钱花在刀刃上，绝不在腰穿凝血安全红线上省一分钱！"
+              "rationaleZh": "可参考 Spinraza 和 Qalsody，按分子特性和给药途径选择评价项目，同时保留腰穿相关凝血检查及其他必要的安全措施。"
             },
             {
               "id": "OPT_C",

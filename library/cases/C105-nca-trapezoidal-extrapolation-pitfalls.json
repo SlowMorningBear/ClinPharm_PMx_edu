@@ -2,9 +2,9 @@
   "id": "C105",
   "order": 105,
   "wave": 14,
-  "titleZh": "NCA 非房室分析核心实战：线性 vs 线性-对数梯形法、%AUC_extrap > 20% 陷阱与终末 λz 选点偏差",
-  "titleEn": "Noncompartmental Analysis (NCA) Core Pitfalls: Linear vs Linear-Up/Log-Down Trapezoidal Rule, %AUC_extrap > 20%, and Terminal λz Selection Bias",
-  "subtitleZh": "待审报告称半衰期为 19.2 h、线性梯形面积偏高 11%、外推占比为 34%。哪些数字可以复算？还需索取哪些原始记录？",
+  "titleZh": "非房室分析中的梯形积分、终末相 λz 选点与 AUC 外推",
+  "titleEn": "Noncompartmental analysis, terminal slope selection and AUC extrapolation",
+  "subtitleZh": "报告草稿称半衰期为 19.2 小时，线性梯形法算出的面积偏高 11%，外推面积占总 AUC 的 34%。比较全程线性梯形法与上升段线性、下降段对数梯形法。哪些数字能复算？还需索取哪些原始记录？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 NCA-105 及其 FIH SAD 非房室分析排错情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "透彻理解纯线性梯形法与「上升线性-下降对数（Linear-Up / Log-Down）」梯形法的数学差异，能够定量解释为何纯线性梯形在稀疏消除相会系统性高估 AUC（可达 8%–15%）。",
-    "区分 BA 研究的采样建议与本案质控规则。对可可靠估计 AUC∞ 的个体，观测面积占比 80% 对应外推比例 20%。结合目的、终末相覆盖和估计精度解释结果。",
-    "按项目预设标准筛查 λz（本例至少 3 个可定量终末点、调整后 R² ≥0.80、跨度至少 1.5 个估计半衰期），核查图形、选点敏感性和实际时间。"
+    "比较全程线性梯形法与上升段线性、下降段对数梯形法。分析指数衰减期的采样间隔如何影响偏差，判断何时线性梯形法可能高估 AUC 达 8%–15%。",
+    "区分生物利用度研究的采样建议与本例质控标准。若个体 AUC∞ 估计可靠，实测面积占 80% 对应外推面积占 20%。结合研究目的、终末相采样覆盖程度和估计精度解读这两个比例。",
+    "按本例标准筛查终末相速率常数 λz。至少有 3 个可定量的终末相观测值，调整后 R² ≥0.80，时间跨度至少为估计半衰期的 1.5 倍。核查曲线、实际采样时间及结果对选点的敏感性。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 2:15 PM EST • FIH SAD Cohort 2 SRC Prep",
     "urgencyTag": "NCA Method Audit",
     "bodyEn": "Hi ClinPharm,\n\nWe need to lock the SAD Cohort 1 (10 mg) and Cohort 2 (20 mg) NCA tables tonight ahead of tomorrow's Safety Review Committee (SRC) meeting to approve escalating to 40 mg and finalizing the MAD QD dosing interval.\n\nOur CRO ran default software settings (Linear Trapezoidal Rule, automated 3-point lambda_z starting from 6 hr) on the 0–48 hr sampling schedule:\n- Reported t1/2 = 19.2 hr (Wait: our preclinical allometry predicted ~34–38 hr!)\n- Reported AUC_0-48 = 1,420 ng*hr/mL, AUC_0-inf = 2,150 ng*hr/mL -> %AUC_extrap = 34.0%!\n- Individual subject plots on semi-log scale show concentration is still curving downward between 6 hr and 12 hr (distribution phase), and the 48 hr concentration is still 38% of Cmax (well above LLOQ = 0.5 ng/mL).\n- Clinical Operations asks: 'Can we just accept these NCA numbers for SRC and keep the 48 hr clinic stay for Cohort 3–6 so we don't pay for outpatient Day 4–7 blood draws?'\n\nPlease advise immediately before we distribute the SRC deck!",
-    "walkthroughZh": "首两个 SAD 队列拟由 10、20 mg 递增至 40 mg。报告的 48 h 浓度为峰值的 38%，外推面积占比为 34%，两者分母不同。下降段若呈指数衰减，浓度对时间为凸函数，线性梯形法会高估该段面积，偏差需按实际采样点计算。若 6 h 和 12 h 仍在分布相，纳入终末回归可能缩短表观半衰期。应比较 19.2 h 与 36 h 两种假设对蓄积预测的影响。",
+    "walkthroughZh": "单次递增剂量（SAD）研究的前两个队列分别接受了 10 mg 和 20 mg，团队拟将下一队列的剂量增至 40 mg。报告中，48 小时浓度为峰浓度的 38%，外推 AUC 占总 AUC 的 34%。请注意这两个百分比的分母不同。若浓度呈指数衰减，浓度–时间曲线在该段为凸函数，线性梯形法会高估面积，偏差大小取决于实际采样时间。若第 6 和第 12 小时仍处于分布相，将这些观测纳入终末相回归可能使表观半衰期偏短。请比较半衰期为 19.2 小时和 36 小时两种假设下的蓄积预测。",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -79,7 +79,7 @@
         "quoteEn": "Extending outpatient PK visits to Day 5 and Day 7 means re-consenting subjects and paying $1,200 extra per volunteer. Why can't we just use AUC_0-inf from the 48-hour samples?",
         "subtextZh": "运营经理希望尽量压缩受试者随访天数与单人成本，尚未意识到 48 小时截断会导致整套 AUC_0-inf 与 CL/F 失去审评可信度。",
         "validConcernZh": "控制早期 FIH 临床住院成本与门诊回访依从性确实是运营团队的核心考核指标。",
-        "blindSpotZh": "可评估以门诊采样补足终末段的可行性。延长采样窗能否降低外推比例，还取决于定量下限、依从性和真实终末半衰期。"
+        "blindSpotZh": "可考虑通过门诊采样补充终末相数据。延长采样能否减少外推比例，还取决于定量下限、依从性和实际终末半衰期。"
       },
       {
         "group": "Biostatistics",
@@ -87,7 +87,7 @@
         "quoteEn": "If we switch from linear trapezoidal to linear-up/log-down and manually exclude the 6-hour point from lambda_z, won't reviewers accuse us of cherry-picking PK parameters?",
         "subtextZh": "统计师担心临时更改算法或手动删点违背统计分析计划（SAP）预先设定原则。",
         "validConcernZh": "任何 NCA 计算规则与 λz 选点标准确实必须有透明、客观、可复现的 SOP 依据，严禁事后随意挑点。",
-        "blindSpotZh": "把「预先规定积分和终末选点规则，并复核外推比例 >20% 的资料」误等同于主观挑点；在 FIH 早期修订 PK-SAP 完全合规且被监管鼓励。"
+        "blindSpotZh": "把「预先规定积分和终末选点规则，并复核外推比例 >20% 的资料」误等同于主观挑点；在 FIH 早期修订 PK-SAP 可行且被监管鼓励。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -238,7 +238,7 @@
         "latex": "\\text{AUC}_{i,i+1}^{\\text{lin}} = \\frac{C_i + C_{i+1}}{2}(t_{i+1} - t_i), \\qquad \\text{AUC}_{i,i+1}^{\\text{log}} = \\frac{C_i - C_{i+1}}{\\ln(C_i / C_{i+1})}(t_{i+1} - t_i)\\;\\;(C_{i+1} < C_i)",
         "variablesZh": [
           "\\text{AUC}_{i,i+1}^{\\text{lin}}：纯线性梯形面积，适用于浓度上升段（C_{i+1} \\ge C_i）或峰顶平台段",
-          "\\text{AUC}_{i,i+1}^{\\text{log}}：对数梯形面积，严格契合单指数消除曲线 C(t)=C_i e^{-k(t-t_i)} 的精确积分，消除稀疏下降段的正偏倚",
+          "\\text{AUC}_{i,i+1}^{\\text{log}}：对数梯形面积。对于正浓度、单指数下降的区间 C(t)=C_i e^{-k(t-t_i)}，它等于该段的精确积分，可避免线性梯形的正偏倚。",
           "C_i, C_{i+1}：相邻采样时刻 t_i 与 t_{i+1} 的实测血药浓度（当 C_{i+1}=0 或 BLQ 时须回退线性法或截断至 t_{\\text{last}}）"
         ],
         "interpretationZh": "单指数衰减曲线为凸函数，端点连线位于曲线上方，线性梯形会高估此段面积。正浓度且区间内对数线性时，对数梯形是精确积分。多相变化、噪声和 BLQ 仍需另行评估。"
@@ -332,8 +332,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于早期 FIH 临床试验常见 LLOQ 设定过高导致终末消除相丢失的真实实务场景（参考 ICH M10 2022 与 FDA 2022 BA 指南）。",
-        "titleZh": "低剂量组 120 h 与 168 h 尾血大面积 BLQ，导致表观半衰期被人为截短",
-        "titleEn": "Premature Terminal BLQ in Low-Dose Cohorts Truncates Apparent Half-Life",
+        "titleZh": "120 和 168 小时的样本常低于定量下限，为何低剂量组的表观半衰期会偏短？",
+        "titleEn": "Frequent BLQ results at 120 and 168 h shorten the apparent low-dose half-life",
         "triggerContextZh": "在延长采样至 168 h 后，低剂量组（10 mg）虽然在 72 h 浓度仍可测，但 120 h 与 168 h 因部分受试者浓度跌破 0.5 ng/mL LLOQ 被记为 BLQ。CRO 按默认规则把所有 BLQ 当作缺失值丢弃，结果 10 mg 组算出的表观 t1/2 只有 24 h，而 80 mg 组却高达 37 h，团队一度误以为出现了非线性清除饱和！",
         "downstreamCascadeZh": "若把「低剂量尾血灵敏度不足导致的表观半衰期假象」误判为清除饱和，将错误触发不必要的非线性安全警示，甚至误导后续剂量爬坡决策。",
         "involvedGroups": [
@@ -380,8 +380,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于临床药理实务中计划采样时间（Nominal Time）与实际采血时间（Actual Time）偏差影响 Cmax 与梯形面积的常见稽查要点（参考 FDA 2022 BA 指南）。",
-        "titleZh": "实际采血时间偏离计划时间达 25 分钟，CRO 误用计划时间跑 NCA 引发吸收相失真",
-        "titleEn": "Nominal vs Actual Sampling Time Deviations Distort Early-Phase NCA AUC",
+        "titleZh": "采血延迟最多 25 分钟时，按计划时间进行非房室分析如何影响吸收估计？",
+        "titleEn": "Sampling delays of up to 25 minutes distort absorption estimates when NCA uses nominal times",
         "triggerContextZh": "在核查 Cohort 3 原始电子病例报告表（eCRF）时发现，3 名受试者在给药后 0.5 h 与 1.0 h 峰浓区间的实际采血时间因采血护士交接延误了 18–25 分钟，而 CRO 在 NCA 软件中直接调用了计划时间（Nominal Time）而非实际采血时间（Actual Elapsed Time）进行面积积分。",
         "downstreamCascadeZh": "在浓度急剧上升或下降的 0–2 h 吸收峰段，20 分钟的时间轴错位会令个体 AUC_0-4 与表观 Tmax 产生显著偏差，若被 FDA BIMO 稽查发现将质疑整份 NCA 数据可追溯性。",
         "involvedGroups": [
@@ -428,8 +428,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于口服长半衰期小分子在 MAD 多剂量研究中评估稳态达稳与时间线性（Linearity Index）的经典药理实践（参考 FDA 2022 BA 指南）。",
-        "titleZh": "MAD 拟定 7 天给药期，但 36 小时半衰期在第 7 天尚未完全达到稳态（仅达 96%）且忽略了线性指数检验",
-        "titleEn": "7-Day MAD Duration Risks Incomplete Steady State & Unchecked Time-Linearity for 36-hr Half-Life",
+        "titleZh": "半衰期 36 小时时，给药 7 天达到约 96% 稳态水平的推算依赖哪些线性假设？",
+        "titleEn": "A 7-day MAD study reaches about 96% of steady state with a 36-hour half-life but lacks a linearity check",
         "triggerContextZh": "修正终末半衰期为 36 h 后，临床团队仍希望维持原定 7 天（168 h）MAD 给药期以节省成本。然而 36 h 半衰期的 5 个半衰期高达 180 h（7.5 天），若存在个体慢代谢（t1/2 = 48–54 h），第 7 天谷浓度仅达稳态的 88%–91%！且团队未设计单次 AUC_0-inf 与稳态 AUC_tau 的线性指数比对。",
         "downstreamCascadeZh": "若未达稳态就测算 Day 7 AUC_tau，不仅会低估真实稳态蓄积比，还无法区分「尚未达稳」与「时间依赖性自抑制/自诱导」。",
         "involvedGroups": [
@@ -440,7 +440,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "在半衰期 36 h（个体上限 54 h）下，MAD 给药期需要延长至几天才能保证 ≥95% 受试者达到真稳态并校验时间线性？",
-          "clinicalBurdenSavedZh": "一次性把 MAD 设为 10–14 天并嵌入 Day 5/7/9/10 连续谷浓监测，避免 MAD 数据因未达稳态而被迫重做。",
+          "clinicalBurdenSavedZh": "拟将 MAD 给药期设为 10–14 天，在第 5、7、9、10 天监测谷浓度。根据实测变化判断是否接近稳态、是否需要继续采样。",
           "residualRiskZh": "须同步监控多次给药后是否出现 CYP 自诱导（AUC_tau,ss < AUC_0-inf,SD）或机制性自抑制（AUC_tau,ss > AUC_0-inf,SD）。"
         },
         "miniDecision": {
@@ -476,8 +476,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "本案参考交叉 BA 研究携带效应的处理思路，在分析计划中采用给药前浓度相对当期 Cmax 的 5% 筛查值。实际处置取决于研究设计和适用指南。",
-        "titleZh": "交叉队列洗脱期仅设 5 天，第二周期 2 名受试者给药前血药浓度超过 Cmax 的 8%",
-        "titleEn": "Insufficient 5-Day Washout Causes Predose Carryover > 5% of Cmax in Crossover Period 2",
+        "titleZh": "洗脱 5 天后，2 名受试者第二周期给药前的浓度仍超过 Cmax 的 8%，如何处理？",
+        "titleEn": "After a 5-day washout, two participants enter Period 2 with predose levels above 8% of Cmax",
         "triggerContextZh": "为顺带评估食物效应，临床在 Cohort 4 安排了空腹/随餐两周期交叉设计，却沿用了旧半衰期（19 h）设定的 5 天洗脱期。结果第二周期给药前（0 h），2 名慢消除受试者的残留浓度高达第二周期 Cmax 的 8.5%，团队困惑是否可以直接扣除基线继续纳入统计。",
         "downstreamCascadeZh": "若盲目保留 Carryover > 5% Cmax 的受试者，高残留基底会人为抬高第二周期 AUC 与 Cmax 并破坏交叉设计的无偏方差估计，导致 FDA 直接判定该食物效应研究存在系统携带效应（Carryover Effect）。",
         "involvedGroups": [
@@ -488,7 +488,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "在 36 h 真实半衰期下，两周期交叉研究的最短合规洗脱期需要几天？已出现 >5% Cmax 残留时适用哪项预设规则？",
-          "clinicalBurdenSavedZh": "提前按 ≥5×t1/2（≥8–10 天）锁死交叉洗脱期，避免整个食物效应或 rBA 交叉队列因携带效应作废。",
+          "clinicalBurdenSavedZh": "交叉试验拟预留至少 5 个半衰期的洗脱期（本例约 8–10 天）。食物效应或相对生物利用度研究仍应核查给药前浓度并评估残留影响。",
           "residualRiskZh": "须通过灵敏度分析对比排除前与排除后的几何均值比（GMR）与 90% CI 一致性。"
         },
         "miniDecision": {

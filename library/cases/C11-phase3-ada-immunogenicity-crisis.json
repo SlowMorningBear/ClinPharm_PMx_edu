@@ -2,9 +2,9 @@
   "id": "C11",
   "order": 11,
   "wave": 2,
-  "titleZh": "Phase 3 突发高免疫原性（ADA/NAb）危机：药物耐受性排查、清除加速拆解与标签应对",
-  "titleEn": "Phase 3 Immunogenicity (ADA/NAb) Crisis: Drug Tolerance Blind Spots, CL Acceleration & USPI Sec 12.6",
-  "subtitleZh": "Phase 2 宣称“ADA 仅 4%”的重磅单抗，在 Phase 3 第 52 周却爆发 38% 高滴度 ADA 与 25% 患者疗效断崖衰减——生物分析与临床药理如何破案并挽救 BLA 审评？",
+  "titleZh": "III 期免疫原性信号、清除加快与说明书修订",
+  "titleEn": "Unexpected Phase III immunogenicity, accelerated clearance and labeling",
+  "subtitleZh": "II 期 12 周内的抗药抗体（ADA）阳性率为 4%。III 期至第 52 周的 ADA 阳性率为 38%，约 25% 的患者疗效明显下降。如何评估检测方法的药物耐受性、中和抗体和清除率变化对结果的影响？",
   "difficulty": "Advanced",
   "estimatedMinutes": 25,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的项目 IMM-707 Phase 3 揭盲危机为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "彻底看懂为何 Phase 2 报出的“极低 ADA 发生率”常常是「检测方法药物耐受性（Drug Tolerance）不足」制造的假阴性幻觉！",
-    "学会按“滴度（High vs Low Titer）× 持续性（Persistent vs Transient）× 中和活性（NAb）”精细分层建模，定量拆分 ADA 对清除率（CL）和长期临床疗效的真实侵蚀。",
-    "掌握 FDA 2022 免疫原性标签指南（USPI Section 12.6）的四维透明披露规范，以及在 BLA 面临免疫原性危机时的科学挽救路径。"
+    "说明检测方法对药物的耐受性不足为何可能导致假阴性，进而低估 II 期抗药抗体（ADA）发生率。",
+    "按滴度、持续性和中和活性对 ADA 分层，量化其与清除率及长期疗效的关联。",
+    "参考 FDA 2022 年指南草案对美国处方信息第 12.6 节的建议，在提交 BLA 前制定如实披露和回应免疫原性问题的方案。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Fri 06:15 PM EST • Phase 3 Topline Data Readout Crisis",
     "urgencyTag": "Phase 3 Unblinding Crisis",
     "bodyEn": "All,\n\nWe just unblinded our 52-week Phase 3 trial for IMM-707 (humanized anti-cytokine mAb, 150 mg SC Q2W). While Week 12 primary endpoint hit statistical significance cleanly (60% response vs 18% placebo, p<0.0001), Week 52 maintenance efficacy dropped sharply in ~25% of patients — and our newly upgraded acid-dissociation ADA assay just flagged 38% ADA-positive (22% NAb-positive) by Week 52!\n\nThe CEO is furious and asking two immediate questions before Monday's Board Call:\n1. How on earth did our 12-week Phase 2 report only 4% ADA, while Phase 3 jumped to 38%? Did manufacturing change something in Phase 3 drug substance?\n2. Are we facing a Bococizumab-style disaster, or can we quantitatively separate who actually loses efficacy and still build a defensible FDA BLA package (USPI Section 12.6)?\n\nEmergency War Room tomorrow 9 AM.\n— Claire",
-    "walkthroughZh": "周五晚 6 点 Phase 3 揭盲突爆红色警报：自免人源化单抗 IMM-707（150 mg SC Q2W）在第 12 周主要终点大获全胜，但到第 52 周却有约 25% 患者出现明显疗效衰减，且升级版酸解离 ADA 方法检出高达 38% ADA（含 22% NAb）！CEO 震怒质问：为什么 12 周 Phase 2 只报了 4% ADA、是不是 Phase 3 生产工艺出事故了？以及这是否会重演 Bococizumab 惨剧导致整个项目报废？",
+    "walkthroughZh": "周五晚 6 点，IMM-707 的 III 期试验揭盲。150 mg SC Q2W 达到第 12 周主要终点，但到第 52 周，约 25% 的患者出现明显疗效减弱。改进后的酸解离法检出 38% 的患者抗药抗体（ADA）阳性，其中包括中和抗体（NAb）阳性者，占全部患者的 22%。为什么此前为期 12 周的 II 期试验仅报告 4% 的 ADA 阳性率？CEO 希望查明生产工艺是否改变，以及本品是否面临与 bococizumab 相似的风险。",
     "assetProfile": [
       {
         "label": "Asset & Regimen",
@@ -69,25 +69,25 @@
         "group": "Bioanalytical",
         "personaTitle": "VP, Bioanalytical Sciences",
         "quoteEn": "CMC didn't break the drug! Look at the numbers: our Phase 2 assay only tolerated 5 µg/mL of free drug while patients' Week 12 trough was 16 µg/mL — so Phase 2 suffered massive drug-interference false negatives, PLUS 12 weeks was too short to see late-maturing high-titer ADAs!",
-        "subtextZh": "真相大白：不是 Phase 3 工艺翻车，而是 Phase 2 旧方法“药物耐受性（5 µg/mL）远低于血药谷浓度（16 µg/mL）”导致大量 ADA 被血中游离药物掩盖成假阴性，叠加上 12 周随访过短！",
-        "validConcernZh": "如 FDA 2019 ADA 检测验证指南严正警告的：只有药物耐受性覆盖临床实际谷浓度的检测方法，产出的 ADA 发生率才可信！",
-        "blindSpotZh": "为了向 CEO 和 FDA 彻底排除“Phase 3 工艺变更致免疫原性上升”的嫌疑，最好用升级后的 50 µg/mL 高耐受方法「复测冻存的 Phase 2 留样（Retest archived Phase 2 samples）」！"
+        "subtextZh": "Phase 3 与 Phase 2 的差异可能来自早期 ADA 漏检。Phase 2 旧方法的药物耐受上限为 5 µg/mL，低于谷浓度 16 µg/mL，且随访仅 12 周。",
+        "validConcernZh": "如 FDA 2019 ADA 检测验证指南严正警告的：只有药物耐受性覆盖临床实际谷浓度的检测方法，产出的 ADA 发生率才可信。",
+        "blindSpotZh": "为了向 CEO 和 FDA 彻底排除“Phase 3 工艺变更致免疫原性上升”的嫌疑，最好用升级后的 50 µg/mL 高耐受方法「复测冻存的 Phase 2 留样（Retest archived Phase 2 samples）」。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "SVP, Immunology Development",
         "quoteEn": "Wait — if 80% of our patients (62% ADA-negative PLUS 18% low-titer/transient ADA) maintain rock-solid 52-week remission, this is NOT Bococizumab (which had a crowded fully-human PCSK9 market and killed CV outcomes). Can we still get approved cleanly?",
-        "subtextZh": "医学负责人抓住了生机：如果整体人群主要终点显著胜出且 80% 患者持久有效，高免疫原性未必等于枪毙，关键看获益-风险与说明书透明度！",
-        "validConcernZh": "在自免领域（如阿达木单抗/英夫利昔单抗等许多重磅药本身就有 20–50% ADA），只要能清晰识别受影响亚组并给出临床管理策略（如联用甲氨蝶呤降低免疫原性或丧失应答时换药），产品依然能成功获批！",
+        "subtextZh": "医学负责人抓住了生机：如果整体人群主要终点显著胜出且 80% 患者持久有效，高免疫原性未必等于枪毙，关键看获益-风险与说明书透明度。",
+        "validConcernZh": "在自免领域（如阿达木单抗/英夫利昔单抗等许多重磅药本身就有 20–50% ADA），只要能清晰识别受影响亚组并给出临床管理策略（如联用甲氨蝶呤降低免疫原性或丧失应答时换药），产品依然能成功获批。",
         "blindSpotZh": "需要临药立即拿出按滴度/持续性/NAb 拆分的 PopPK-PD 定量模型，向 FDA 证明 80% 人群暴露与疗效完全不受影响，且安全性（过敏/输注反应）可控。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP, Biologics Regulatory Affairs",
         "quoteEn": "Under FDA's 2022 Immunogenicity Labeling Draft Guidance (USPI Section 12.6), trying to hide or downplay 38% ADA will destroy our credibility at BLA review. FDA will demand a crystal-clear quantitative breakdown of ADA impact on PK, PD, Efficacy, and Hypersensitivity.",
-        "subtextZh": "面对 FDA 审评，绝对透明 + 硬核分层定量拆分才是唯一出路。",
+        "subtextZh": "团队主张向 FDA 透明披露结果，并按亚组定量分析差异。",
         "validConcernZh": "BLA 必须系统回答四个问题：发生率与时间、对 PK 清除率倍数、对疗效衰减幅度、以及对过敏/注射部位反应的影响。",
-        "blindSpotZh": "同时应评估 Phase 3 中合并使用免疫抑制剂（如甲氨蝶呤 MTX）的患者 ADA 发生率是否显著更低——若如此，可成为说明书中极具价值的临床缓解策略！"
+        "blindSpotZh": "同时应评估 Phase 3 中合并使用免疫抑制剂（如甲氨蝶呤 MTX）的患者 ADA 发生率是否显著更低——若如此，可成为说明书中极具价值的临床缓解策略。"
       }
     ],
     "options": [
@@ -96,7 +96,7 @@
         "label": "方案 A：以跨期生物分析方法一致性为由，采用 Phase 2 验证过的原检测方法（5 µg/mL 药物耐受）统一复测 Phase 3 样本，并按历史口径申报可比 ADA 发生率",
         "summaryZh": "为消除 Phase 2 与 Phase 3 检测平台切换造成的跨研究数据割裂，建议在 BLA 桥接包中以经过 GLP 验证的 Phase 2 历史方法作为统一主分析口径，将升级版酸解离法列为探索性灵敏度方法，以保持全研发周期免疫原性报表口径一致。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重触碰 FDA 2019 ADA 检测验证终稿红线！临床第 12 周血药谷浓度达 16 µg/mL，远超旧方法 5 µg/mL 的药物耐受上限，用存在系统性药物干扰假阴性的旧方法替代新方法作为主口径，在 OBP 与 BIMO 审评中将引发重大合规信任危机甚至直接 Refuse-to-File。",
+        "regulatoryRiskZh": "第 12 周谷浓度为 16 µg/mL，高于旧方法的药物耐受上限 5 µg/mL。若以旧方法为主，药物干扰可能造成系统性假阴性。应参照 FDA 2019 年 ADA 检测验证终稿，在 OBP 和 BIMO 审评中说明方法选择与数据可靠性。",
         "scientificCritiqueZh": "压低表面 ADA 阳性率无法抹去第 52 周真实发生的 25% 疗效衰减与高滴度组谷浓度崩塌，反而制造了“无 ADA 却莫名清除加速 3.5 倍”的严重药动学自相矛盾。",
         "crossFunctionalImpactZh": "彻底透支企业在 FDA 审评团队中的科学公信力，令原本可获批的 BLA 陷入审评僵局。"
       },
@@ -105,7 +105,7 @@
         "label": "方案 B：按升级方法如实申报 38% 整体 ADA 与 22% NAb 汇总数据，并在 BLA 中提议将第 12 周后全人群维持剂量翻倍至 300 mg SC Q2W 以抵消清除加速",
         "summaryZh": "在充分透明披露 38% 总 ADA 阳性率的前提下，不另行复测 Phase 2 留样，而是直接基于高滴度组清除加速 3.5 倍的观测结果，通过 PopPK 模拟外推提议在 USPI 中采用 300 mg SC Q2W 高剂量维持策略，以拉高全人群第 52 周谷浓度覆盖率。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "存在双重审评漏洞：（1）未用高耐受方法复测 Phase 2 留样，FDA OBP 仍会发补质询 Phase 3 商业化工艺变更/蛋白聚集体是否诱发了免疫原性跃升；（2）300 mg Q2W 未在 Phase 3 临床验证安全性与疗效，FDA 不会仅凭外推批准未验证的翻倍维持剂量。",
+        "regulatoryRiskZh": "未用高药物耐受方法复测 Phase 2 留样，就难以排除 Phase 3 商业工艺变更及聚集体对免疫原性的影响。300 mg Q2W 维持剂量翻倍，缺乏 Phase 3 安全性和疗效验证，仅凭外推依据不足。",
         "scientificCritiqueZh": "将无害的低滴度一过性 ADA（18%）与高滴度持续性 NAb（20%）混为一谈；对高滴度中和抗体而言，单纯加倍给药往往难以逆转表观 EC50 抬升与免疫复合物加速清除，反而让 80% 持久获益患者承受不必要的双倍暴露与超敏风险。",
         "crossFunctionalImpactZh": "不仅招致昂贵的 CMC 工艺可比性发补，还可能因缺乏 300 mg 安全性数据被迫重做额外临床桥接。"
       },
@@ -114,8 +114,8 @@
         "label": "方案 C：高耐受法复测 Phase 2 留样并核查 CMC 批间差异 + 三层时变 PopPK/PD 拆分 ADA 影响 + 按 FDA 2022 指南起草分层 USPI Sec 12.6",
         "summaryZh": "以 50 µg/mL 升级酸解离法复测冻存 Phase 2 留样评估方法变化对“4%→38%”的贡献，同步核查随访时间和工艺批次；建立滴度/持续性/NAb 三层模型证明 80% 患者 52 周疗效稳固、仅 20% 高滴度持续 NAb 致 CL 升 ~3.5×，并结合 MTX 联用效应透明撰写 USPI Sec 12.6。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "全面契合 FDA 2019 ADA 验证终稿与 2022 免疫原性标签草案（USPI Section 12.6）四维透明披露要求，一次性打消 OBP 工艺可比性质疑并以清晰亚组获益-风险护航 BLA 获批。",
-        "scientificCritiqueZh": "精准还原“药物干扰假阴性 + 晚发滴度成熟”的生物分析真相，并把临床药理建模聚焦于真正受影响的 20% 高滴度持续性 NAb 亚群，避免误伤 80% 持久应答人群。",
+        "regulatoryRiskZh": "可参照 FDA 2019 年 ADA 验证终稿与 2022 年免疫原性标签草案（USPI Section 12.6）。透明披露检测结果和亚组获益–风险分析，有助于回应 OBP 对工艺可比性的疑问并支持 BLA 审评。",
+        "scientificCritiqueZh": "区分药物干扰造成的假阴性和抗体滴度迟发升高，重点分析占 20% 的持续高滴度 NAb 亚组，避免将该组风险外推至其余 80% 持续应答者。",
         "crossFunctionalImpactZh": "周一董事会即可交付科学闭环的 BLA 递交路线图，稳住高管信心并将危机转化为跨部门专业协作标杆。"
       },
       {
@@ -125,7 +125,7 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "监管层面虽高度保守，但过度套用了 Bococizumab 的特定历史语境：IMM-707 已在第 12 周主终点以显著优势胜出（60% vs 18%，p<0.0001）且占 80% 的 ADA 阴性或低滴度亚组 52 周应答率较稳定，符合自免生物药（如多个已获批的 20%–50% ADA 抗 TNF/细胞因子单抗）以透明 Section 12.6 获批的标准。",
         "scientificCritiqueZh": "忽略了适应症竞争格局与获益-风险的本质差异——Bococizumab 败在心血管结局领域面对零衰减全人源竞品丧失优势，而非所有高 ADA 单抗均不具备临床与监管可行性。",
-        "crossFunctionalImpactZh": "白白延误 BLA 申报 3–5 年、耗费数亿美元追加研发投入，错失重磅自免适应症的关键上市窗口期。"
+        "crossFunctionalImpactZh": "延误 BLA 申报 3–5 年、耗费数亿美元追加研发投入，错失重磅自免适应症的关键上市窗口期。"
       }
     ]
   },
@@ -135,14 +135,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 延迟出现的变化如何影响长期读数？",
-        "instructionZh": "依次读 ADA+ 的 W12 与 W52 药效降幅，取卡片正数。求早期减晚期的百分点差，核对两个谷浓度卡片各属于哪组。",
-        "takeawayZh": "比较同一 ADA+ 路径可见药效代理量变化。跨组、跨时间的两张浓度卡不能直接估计纵向衰减。",
+        "instructionZh": "读取 ADA 阳性组第 12 周和第 52 周的生物标志物降幅，两项百分数均填正数。求早期减晚期的百分点差，核对两个谷浓度卡片各属于哪组。",
+        "takeawayZh": "应在 ADA 阳性组内比较生物标志物变化。两张谷浓度卡对应不同组别和时间，不能用来估算同一组的纵向降幅。",
         "task": {
           "id": "C11-E1",
           "simulatorType": "ada_clearance_impact",
           "startZh": "载入本案参数，确认 ADA 起始周 8、加速倍数 3.5，勾选中和活性。",
           "stepsZh": [
-            "依次读 ADA+ 的 W12 与 W52 药效降幅，取卡片正数。",
+            "读取 ADA 阳性组第 12 周和第 52 周的生物标志物降幅，两项百分数均填正数。",
             "求早期减晚期的百分点差，核对两个谷浓度卡片各属于哪组。"
           ],
           "checks": [
@@ -216,8 +216,8 @@
         "latex": "\\text{CL}_i(t) = \\text{CL}_{\\text{base}} \\cdot \\big[1 + (\\theta_{\\text{ADA}} - 1)\\cdot f_{\\text{onset}}(t)\\big], \\quad E(t) = \\frac{E_{\\max}\\cdot C_{\\text{trough}}(t)}{\\text{EC}_{50}\\cdot(1 + \\theta_{\\text{NAb}}\\cdot f_{\\text{onset}}(t)) + C_{\\text{trough}}(t)}",
         "variablesZh": [
           "\\theta_{\\text{ADA}}：免疫复合物介导的清除率加速倍数（高滴度持续性 ADA 常达 2–5×）",
-          "\\theta_{\\text{NAb}}：中和抗体直接空间阻断抗原结合位点导致的表观 EC50 抬升因子",
-          "\\text{Drug Tolerance Limit}：ADA 检测方法在存在游离药物时仍能检出阳性对照抗体的最高药物浓度；若 C_{\\text{trough}} > \\text{Drug Tolerance}，将产生大量假阴性！"
+          "\\theta_{\\text{NAb}}：中和抗体阻碍抗原结合时，表观 EC50 升高的倍数。",
+          "\\text{Drug Tolerance Limit}：在给定阳性对照抗体浓度下，ADA 检测方法仍能检出该抗体的最高药物浓度。若 C_{\\text{trough}} > \\text{Drug Tolerance}，可能出现假阴性。"
         ],
         "interpretationZh": "网页按时间逐步提高 CL，并以 EC50 上移模拟中和作用。第 12 周阴性组谷浓度超过耐受上限仅提示可能存在检测干扰，不能据此判定某个样本为假阴性。代码用分层标记和一阶吸收，未估计中和效应。"
       }
@@ -232,7 +232,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "IMM-707 Phase 3 高滴度 NAb 清除 3.5× 加速与 5 µg/mL 耐受盲区",
-      "targetHintZh": "观察 Week 8 出现中和抗体后的 Week 52 谷浓崩塌及传统 5 µg/mL 检测法的假阴性警报。",
+      "targetHintZh": "假设第 8 周出现中和抗体，读取第 52 周 ADA 阳性组的谷浓度。干扰提示另用第 12 周 ADA 阴性组的参考谷浓度，与检测方法的药物耐受限 5 µg/mL 比较。",
       "params": {
         "adaClMultiplier": 3.5,
         "adaOnsetWeek": 8,
@@ -298,7 +298,7 @@
       "title": "USPI Section 12.6 (Immunogenicity) — FDA 2022 Draft Guidance Compliant Template",
       "templateType": "USPI Section 12.6 Labeling Draft",
       "contentEn": "12.6 Immunogenicity\nThe observed incidence of anti-drug antibodies (ADA) is highly dependent on the sensitivity and specificity of the assay. Differences in assay methods preclude meaningful comparisons of the incidence of ADA in the studies described below with the incidence of ADA in other studies.\n\nDuring the 52-week treatment period in Study 1 (150 mg SC Q2W), 38% (114/300) of IMM-707-treated patients developed anti-IMM-707 antibodies, and 22% (66/300) developed neutralizing antibodies (NAb).\n• Effect on Pharmacokinetics: Compared with ADA-negative patients, persistent high-titer ADA/NAb-positive patients (20% of treated cohort) exhibited an ~3.5-fold increase in clearance and >65% lower Week 52 steady-state trough concentrations; low-titer/transient ADAs (18%) had no clinically meaningful effect on PK.\n• Effect on Efficacy: Persistent high-titer NAb-positive patients experienced attenuated Week 52 clinical response relative to ADA-negative and low-titer ADA-positive patients.\n• Effect on Safety: No clinically meaningful increase in serious hypersensitivity or anaphylaxis was observed in ADA-positive patients.",
-      "usageNotesZh": "完全按 FDA 2022 年 2 月免疫原性标签草案指南（Section 12.6）四维结构起草，可直接用于 BLA 申报。"
+      "usageNotesZh": "本模板参考 FDA 2022 年 2 月免疫原性说明书指南草案第 12.6 节的四项内容。用于 BLA 前需核对产品数据与现行指南。"
     }
   },
   "citations": [
@@ -338,8 +338,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Bococizumab（SPIRE III 期项目，Ridker et al., NEJM 2017, PMID 28304227）真实行业教训及 FDA 2019 免疫原性检测验证终稿指南：短期 12 周 Phase 2 读数与低药物耐受性 ADA 检测极易掩盖 24–52 周爆发的持续性高滴度 ADA/NAb（SPIRE 52 周达 48% ADA / 29% NAb）及其引发的清除加速与疗效崩溃。",
-        "titleZh": "Phase 2 药物耐受盲区复盘与 Phase 3 52 周高滴度 ADA/NAb 暴发溯源",
-        "titleEn": "Unmasking the Phase 2 Low Drug-Tolerance Blind Spot Behind the Phase 3 Week-52 ADA/NAb Surge",
+        "titleZh": "II 期检测方法对药物干扰的耐受性不足，是否漏检了 III 期第 52 周出现的高滴度 ADA 和中和抗体？",
+        "titleEn": "Did limited assay drug tolerance in phase 2 obscure high-titer ADA and neutralizing antibodies seen at week 52 in phase 3?",
         "triggerContextZh": "IMM-707（150 mg SC Q2W）在 12 周 Phase 2 试验中报告 ADA 阳性率仅 4%，管理层据此批准了耗资 2 亿美元的 52 周 Phase 3 试验。但 Phase 3 升级酸解离 ECL 检测（药物耐受 50 µg/mL，覆盖 16 µg/mL 稳态谷浓）后，52 周总体 ADA 骤升至 38%，其中 20% 出现持续高滴度 NAb+ 且 24–52 周疗效大幅回落，引发董事会紧急问责。",
         "downstreamCascadeZh": "若不能迅速用历史留存样本复测证明“Phase 2 并非零免疫原性而是被 5 µg/mL 药物耐受上限假阴性屏蔽”，研发团队将误判为 Phase 3 生产工艺灾难并盲目暂停全部临床供药，甚至在 FDA 审评中丧失数据诚信。",
         "involvedGroups": [
@@ -361,7 +361,7 @@
               "id": "OPT_A",
               "label": "向 FDA 申请退回 Phase 2 低耐受旧法重测 Phase 3 样本以压低阳性率",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "人为退回药物耐受性远低于稳态谷浓（5 vs 16 µg/mL）的缺陷方法制造假阴性，严重违背 FDA 2019 免疫原性指南与科学诚信底线，将在 BLA 审评与生物分析核查（BIMO）中直接招致拒绝受理（RTF）。"
+              "rationaleZh": "方法的药物耐受上限为 5 µg/mL，低于 16 µg/mL 的稳态谷浓度。改回该方法可能增加假阴性。应参照 FDA 2019 年免疫原性指南说明方法选择，避免在 BLA 审评和 BIMO 核查时引发数据可靠性质疑。"
             },
             {
               "id": "OPT_B",
@@ -386,11 +386,11 @@
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 FDA 2022 年《临床免疫原性说明书撰写指南（Immunogenicity Information in Human Prescription Therapeutic Protein and Select Drug Product Labeling — Section 12.6）》的真实监管标准：禁止仅报告笼统的“总 ADA 阳性率”，必须定量拆解高滴度/持续性/NAb+ 对 PK、PD、疗效及超敏反应的差异化影响。",
-        "titleZh": "USPI Section 12.6 定量免疫原性标签保卫战：剥离无害一过性 ADA，精准界定高滴度风险",
-        "titleEn": "USPI Section 12.6 Quantitative Immunogenicity Defense: Separating Benign Transient ADA from NAb Loss of Efficacy",
+        "provenanceBasisZh": "参照 FDA 2022 年免疫原性标签指南草案（Section 12.6），除报告 ADA 总阳性率，还应结合可用数据，分别评估高滴度、持续性 ADA 和 NAb 阳性对 PK、PD、疗效及超敏反应的影响。",
+        "titleZh": "在美国处方信息第 12.6 节分别报告高滴度和一过性 ADA",
+        "titleEn": "Quantifying high-titer and transient ADA separately in US prescribing information section 12.6",
         "triggerContextZh": "在 Pre-BLA 沟通中，FDA 临床药理审评官紧盯 38% 的总体 ADA 阳性率，认为“近四成患者产生免疫原性”可能严重损害长期疗效与安全性，甚至暗示需要设置严苛的限制性二线标签。但数据显示 18% 的低滴度/一过性 ADA+ 患者清除率几乎不变且疗效与 ADA- 一致。",
-        "downstreamCascadeZh": "若申办方在 BLA 中未能以极具说服力的滴度分级定量图表说服 FDA，说明书 Section 12.6 笼统写上“38% 患者产生 ADA 并伴随疗效丧失”，将直接把医生推向竞品并毁掉商业前景。",
+        "downstreamCascadeZh": "若 BLA 未提供按滴度分层的分析，Section 12.6 中笼统表述“38% 患者产生 ADA 并伴随疗效丧失”可能使医生误认为所有 ADA 阳性患者都失去疗效。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Biostatistics",
@@ -410,19 +410,19 @@
               "id": "OPT_A",
               "label": "按 FDA 2022 指南定量剥离无害一过性 ADA 与高滴度 NAb 亚组影响写入 12.6",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全契合 FDA 2022 Section 12.6 指南的“临床相关性分层”精神：透明承认 20% 持续高滴度 NAb+ 的清除加速与疗效衰减（赢得审评官信任），同时用硬数据证明其余 80% 患者的持久获益（58%）及总体人群净获益优势，将标签损害精准隔离在可识别亚组内。"
+              "rationaleZh": "参照 FDA 2022 年 Section 12.6 指南草案，按临床相关性报告结果。20% 持续高滴度 NAb 阳性患者出现清除加速及疗效衰减。另需报告其余 80% 患者的持续应答（58%）和总体净获益，避免将亚组结果外推至全体。"
             },
             {
               "id": "OPT_B",
               "label": "仅在标签重点呈现 12 周总体 ITT 疗效并淡化 52 周高滴度 NAb 暴露崩塌",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 临床药理审评官一定会独立核查 52 周纵贯 PK/ADA 数据集；淡化已知的长期疗效衰减将被视为误导性申报，触发严厉的 CRL 或强制性黑框/警告升级。"
+              "rationaleZh": "FDA 可能复核 52 周纵向 PK/ADA 数据。低估长期疗效衰减会影响获益–风险判断，可能引发 CRL 或加强警示的要求。"
             },
             {
               "id": "OPT_C",
               "label": "在说明书中强制要求全体患者于第 24 周停药以规避后续持久免疫原性衰减",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "慢性自身免疫病需长期维持治疗，一刀切在 24 周强制停药会剥夺 80% 持久获益患者的疾病控制，完全丧失临床与商业价值。"
+              "rationaleZh": "慢性自身免疫病需要长期维持治疗。若所有患者均在 24 周停药，可能影响本案 80% 持续获益患者的疾病控制。"
             }
           ]
         },
@@ -436,8 +436,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于生物药从 Phase 2（200 L 临床规模）放大至 Phase 3（2,000 L 商业规模）过程中，蛋白聚集体/亚可见颗粒（2–10 µm）、宿主细胞蛋白（HCP）或聚山梨酯-80 降解诱发批次特异性免疫原性飙升的高概率 CMC-临床药理联合排查情景。",
-        "titleZh": "商业化放大工艺“隐形推手”排查：批间亚可见颗粒与聚山梨酯降解关联分析",
-        "titleEn": "Commercial Scale-Up Forensics: Linking Lot-Specific Subvisible Aggregates & PS80 Degradation to ADA Spikes",
+        "titleZh": "生产放大后的批间差异、亚可见颗粒与聚山梨酯降解",
+        "titleEn": "Investigating subvisible particles and polysorbate degradation across batches after scale-up",
         "triggerContextZh": "在按 Phase 3 临床供药批次（Lot 301–304）拆解数据时，临床药理团队意外发现一个震撼信号：接受 2,000 L 商业化放大新批次 Lot 303/304 的患者中，高滴度 NAb+ 发生率高达 28%，而接受沿用 Phase 2 工艺批次 Lot 301/302 的患者仅 12%！CMC 初步放行检验却显示所有批次 SEC-HPLC 单体纯度均 >98%。",
         "downstreamCascadeZh": "工艺改变若影响聚集物或其他关键质量属性，可能改变免疫原性。应分析批次与患者风险因素，按批准前后所处阶段分别评估补充资料、变更管理和上市后安全监测需求。",
         "involvedGroups": [
@@ -485,9 +485,9 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高免疫原性自免单抗（如抗 TNF 单抗或人源化单抗）临床挽救实战的高概率衍生情景：面对 20% 持续高滴度 NAb+ 患者，“提高负荷/维持剂量强行打穿（Dosing Through）”与“小剂量免疫调节剂联用”或“二线低免疫原性全人源迭代”的定量优劣常引发医学与商业部门激烈争论。",
-        "titleZh": "高滴度 NAb+ 亚组挽救方案定量评估：“加量打穿” vs 联用免疫调节剂 vs 迭代分子",
-        "titleEn": "Quantitative Salvage Evaluation for High-Titer NAb+: Dosing Through vs Methotrexate Co-Therapy vs Next-Gen Asset",
-        "triggerContextZh": "商业部担心 20% 持续高滴度 NAb+ 导致的继发失应答会拖累慢病患者留存率，医学团队提议在上市后临床中探索“一旦出现失应答即从 150 mg Q2W 加倍至 300 mg Q2W 强行打穿 ADA”或“起始联合小剂量甲氨蝶呤（MTX）诱导免疫耐受”。临床药理被要求评估这两种挽救路径的真实可行性。",
+        "titleZh": "高滴度中和抗体出现后，如何权衡增加剂量、免疫调节和重新设计分子？",
+        "titleEn": "Options for patients with high neutralizing antibody titers include dose escalation, immunomodulation and molecule redesign",
+        "triggerContextZh": "商业团队担心，占 20% 的持续高滴度 NAb 阳性患者可能因继发失应答而停药。医学团队提出上市后探索两种策略：失应答时将 150 mg Q2W 增至 300 mg Q2W，或起始即合用低剂量甲氨蝶呤（MTX）以诱导免疫耐受。临床药理团队需评估这两项建议。",
         "downstreamCascadeZh": "若盲目对已产生高滴度中和抗体（NAb+）的患者加倍剂量，不但无法恢复游离有效暴露（抗药抗体同步结合并中和多余药物），反而可能因大量抗原-抗体免疫复合物沉积诱发 III 型超敏反应/血清病样事件，危及患者安全。",
         "involvedGroups": [
           "Clinical Development (MD)",

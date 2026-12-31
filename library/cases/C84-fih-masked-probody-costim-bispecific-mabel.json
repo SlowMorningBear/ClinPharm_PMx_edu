@@ -2,9 +2,9 @@
   "id": "C84",
   "order": 84,
   "wave": 14,
-  "titleZh": "新一代肿瘤微环境激活掩蔽双抗（Probody / Co-stim CD28）FIH 起始剂量：MABEL 边界、外周蛋白酶脱掩蔽泄漏与 CRS 安全窗",
-  "titleEn": "Next-Gen Tumor-Activated Masked Bispecifics (Probody / Co-Stim CD28) FIH Starting Dose: MABEL Boundary, Peripheral Protease Unmasking Leakage & CRS Safety Window",
-  "subtitleZh": "以未掩蔽活性分子的体外效应为参照，分开估计残余活性与外周解掩蔽，评估泄漏不确定性及双态监测。用 3 L、155 kDa 与 0.02 nM 计算，未掩蔽当量为 9.3 µg。按上述混合假设除以 0.0595 得 156.3 µg，未考虑时变解掩蔽和信号放大。",
+  "titleZh": "肿瘤激活型 CD28 双特异性抗体的 MABEL 与外周解掩蔽",
+  "titleEn": "MABEL and peripheral unmasking of a tumor-activated CD28 bispecific",
+  "subtitleZh": "以未掩蔽分子的活性评估细胞因子释放综合征风险，并分别监测两种形态。原案按 3 L、155 kDa 和 0.02 nM 算得未掩蔽当量 9.3 µg。在固定混合比例假设下，除以 0.0595 得到 156.3 µg，尚未考虑解掩蔽随时间变化和信号放大。面板另设 V1 为 3.2 L。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -30,8 +30,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板 V1 为 3.2 L，先计算未掩蔽当量。泄漏比例在课件公式中另算，不能将面板读数当作掩蔽增益。",
   "learningObjectivesZh": [
-    "用不同外周泄漏比例重算等效活性，标明固定混合假设的适用时段。",
-    "分别核查完整与活性分子的检测、采后稳定性和细胞功能信号。",
+    "在不同外周泄漏比例下重新估算等效活性，说明哪些时段可假设各组分的比例保持不变。",
+    "分别核查完整分子和活性分子的检测方法、采样后的稳定性及细胞功能测定结果。",
     "在进入下一队列前复核患者间差异、迟发反应和监测能力。是否采用阶梯给药须另行论证。"
   ],
   "act1Trigger": {
@@ -42,7 +42,7 @@
     "timestamp": "Wed 4:50 PM EST • Pre-IND Risk Review",
     "urgencyTag": "Clinical Hold Prevention",
     "bodyEn": "Team,\n\nWe are 4 weeks from submitting the Pre-IND briefing book for PRO-844, our 155 kDa protease-activatable masked IgG-like bispecific (masked TAA arm + conditional CD28/CD3 T-cell activation; 100-fold affinity masking in vitro; activated by tumor-enriched MMP-9/uPA proteases; planned single-agent & anti-PD-1 combo).\n\nAn acute scientific dispute just erupted over the FIH starting dose:\n1. Discovery Engineering argues: 'Our mask works! GLP Cynomolgus HNSTD is 3.0 mg/kg IV (1/6 HNSTD = 10 mg flat dose), and intact masked EC20 is 2.0 nM (~930 ug). Why waste 6 cohorts at microgram doses? Let's start FIH at 3,000 ug (3 mg) IV flat dose!'\n2. Translational Bioanalytics & Safety just revealed two red flags:\n   - Ex vivo incubation in plasma from metastatic solid-tumor patients shows 2%–5% systemic peripheral unmasking leakage (higher in patients with necrotic inflammation/elevated circulating proteases).\n   - Once unmasked, active PRO-844 triggers human PBMC cytokine release (IL-6/IFN-gamma) and T-cell activation with a potent MABEL EC10 of 0.02 nM (~9 ug active species in V1 = 3.0 L) — and CD28 co-stimulation carries classic TGN1412-class superagonist CRS amplification risk when combined with endogenous TCR/PD-1 signaling!\n   - At 3,000 ug intact dose, even 3%–5% peripheral unmasking generates 90–150 ug of circulating active species (~0.20–0.32 nM = 10x to 16x above unmasked MABEL EC10!).\n\nHow do we quantitatively resolve the FIH starting dose, bioanalytical assay strategy, and CRS mitigation architecture before FDA sees this?",
-    "walkthroughZh": "读信时先核对以下问题。用不同外周泄漏比例重算等效活性，标明固定混合假设的适用时段。分别核查完整与活性分子的检测、采后稳定性和细胞功能信号。",
+    "walkthroughZh": "若部分药物分子在外周提前脱去遮蔽结构，循环中的等效活性会有多高？改变泄漏比例重新估算，并说明在哪段时间内可假设各组分的比例不变。检测方法能否区分完整分子和活性分子？采样后的处理是否影响分子稳定性或细胞功能测定结果？",
     "assetProfile": [
       {
         "label": "Asset & Construct",
@@ -79,7 +79,7 @@
         "quoteEn": "If we start at 10 ug like an unmasked BiTE, what was the entire point of spending 3 years engineering a 100-fold protease mask? Investors expect our masked Probody to start at milligram doses and fly through Phase 1!",
         "subtextZh": "蛋白工程 VP 把「高起始剂量」当成掩蔽平台技术优越性的面子指标，试图直接从 3 mg 起步。",
         "validConcernZh": "掩蔽设计确实理应比裸 CD3 双抗（常 1–10 µg 起步）显著拓宽治疗窗并允许更高起点。",
-        "blindSpotZh": "混淆了「100 倍体外静态掩蔽」与「人体复杂炎症外周泄漏」：健康食蟹猴外周几乎没有活化肿瘤蛋白酶，一旦进入高肿瘤负荷患者，5% 外周泄漏就会把有效安全掩蔽倍数从 100× 骤降至仅 15–20×！"
+        "blindSpotZh": "混淆了「100 倍体外静态掩蔽」与「人体复杂炎症外周泄漏」：健康食蟹猴外周几乎没有活化肿瘤蛋白酶，一旦进入高肿瘤负荷患者，5% 外周泄漏就会把有效安全掩蔽倍数从 100× 骤降至仅 15–20×。"
       },
       {
         "group": "Bioanalytical",
@@ -93,7 +93,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Oncology Regulatory Strategy",
         "quoteEn": "Remember Saber's 2017 FDA review of CD3 bispecifics and TGN1412's CD28 catastrophe: FDA NEVER allows 1/6 HNSTD or healthy-monkey NOAEL to override a human PBMC MABEL for immune-activating bispecifics. Showing FDA that we explicitly modeled worst-case 5% peripheral unmasking into our MABEL dose is the surest way to avoid a Clinical Hold AND justify starting 15-fold higher than an unmasked TCE!",
-        "subtextZh": "法规 VP 一针见血：主动把 5% 最坏脱掩蔽泄漏算进 MABEL，既能彻底规避 FDA Clinical Hold，又能合理合法地拿到比裸双抗高 15 倍的体面起点（~150–180 µg）！",
+        "subtextZh": "法规负责人建议将最不利情况下 5% 的脱掩蔽泄漏计入 MABEL，以降低临床暂停风险。拟议起始剂量约 150–180 µg，约为未掩蔽双抗估算值的 15 倍。",
         "validConcernZh": "CD28 共刺激和 CD3 激动的风险取决于交联、细胞环境及活性体暴露。3 mg 方案需先解释为何没有超出人源功能测定所提示的范围。",
         "blindSpotZh": "需要定量明确后续单药爬坡与联用抗 PD-1 时如何对冲 CD28 共刺激协同风暴。"
       }
@@ -122,7 +122,7 @@
         "label": "方案 C：以完整掩蔽态体外 EC20（约 930 µg）直接定锚 1,000 µg（1 mg）IV 起步，主张外周 2–5% 泄漏仅存在于体外静态孵育实验而不反映体内循环清除，待人体观察到首次 2 级 CRS 后再临时开发脱掩蔽态生物分析方法",
         "summaryZh": "仅按完整掩蔽态 EC20 定锚 1 mg 起步，将外周脱掩蔽风险与双态生物分析全数后置。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "1 mg 下 5% 外周泄漏即可产生 50 µg 活性体（约 0.11 nM，超脱掩蔽 MABEL EC10 5.5 倍），无验证级脱掩蔽检测支撑直接报 1 mg 极易收到 FDA 强硬 Clinical Hold 质询。",
+        "regulatoryRiskZh": "1 mg 下若外周泄漏 5%，可释放 50 µg 活性体（约 0.11 nM，为本案脱掩蔽 MABEL EC10 的 5.5 倍）。若缺少经验证的脱掩蔽检测，直接以 1 mg 起始可能增加临床暂停风险。",
         "scientificCritiqueZh": "若完整组分占 95%，其残余贡献为 95% × 1% = 0.95%。再加上 5% 已脱掩蔽组分，等效活性为 5.95%。只按完整药的 1% 残余活性计算会低估外周作用。",
         "crossFunctionalImpactZh": "一旦首队列突发非预期 CRS 而手上连脱掩蔽浓度检测方法都未建立，团队将完全无法向 FDA 解释原因与设计修正剂量。"
       },
@@ -148,7 +148,7 @@
         "task": {
           "id": "C84-E1",
           "simulatorType": "tce_mabel_sud",
-          "startZh": "载入本案参数，进入 Part A，保持本案预设。只核对字段和量纲。",
+          "startZh": "载入本案参数，进入 Part A，保留全部预设，用相同单位比较两种剂量估计。",
           "stepsZh": [
             "核对前两张卡的质量单位。先按原单位求两者之差，再以较小值为分母求两者的倍数。",
             "检查页面有无独立的总量与活性体时间序列。用原单位差额除以较小值，核对它与两者倍数之差。"
@@ -175,15 +175,15 @@
       },
       {
         "title": "实验 2 · 第 21 天读数能否说明整个周期？",
-        "instructionZh": "在 Day 21 卡区分主值与对照值，依次记录两项浓度。主值减去对照值，检查差值的符号，再与 IL-6 峰值变化方向比较。",
+        "instructionZh": "在第 21 天浓度卡上，先记录阶梯给药组的给药前浓度，再记录直接全剂量对照组的给药前浓度。用阶梯给药组的浓度减去直接全剂量组的浓度。根据差值的正负，比较浓度变化方向与 IL-6 峰值变化方向。",
         "takeawayZh": "不要把一个演示窗口内的浓度差或峰值差当作临床风险预测。",
         "task": {
           "id": "C84-E2",
           "simulatorType": "tce_mabel_sud",
           "startZh": "载入本案参数，打开 Part B，沿用独立的默认演示，不修改曲线。",
           "stepsZh": [
-            "在 Day 21 卡区分主值与对照值，依次记录两项浓度。",
-            "主值减去对照值，检查差值的符号，再与 IL-6 峰值变化方向比较。"
+            "在第 21 天浓度卡上，先记录阶梯给药组的给药前浓度，再记录直接全剂量对照组的给药前浓度。",
+            "用阶梯给药组的浓度减去直接全剂量组的浓度。根据差值的正负，比较浓度变化方向与 IL-6 峰值变化方向。"
           ],
           "checks": [
             {
@@ -300,14 +300,14 @@
         "objectiveZh": "在方案中前瞻性嵌入 SUD 触发器与抗 PD-1 联合用药降级安全导引",
         "whatToSayEn": "Because CD28 co-stimulation can synergize powerfully with endogenous TCR or anti-PD-1 blockade, let's pre-build a trigger in the protocol so that the moment we see Grade 2 CRS or IL-6 > 500 pg/mL in monotherapy escalation, we pivot straight into 2-step Step-Up Dosing without waiting 4 months for a protocol amendment.",
         "whyItWorksZh": "把预防 CD28 联用风暴和免去 4 个月方案大修绑定，临床总监立刻拍手称赞。",
-        "pitfallToAvoidZh": "切勿允许抗 PD-1 联合臂直接从单药最高安全剂量起步，必须回退至少 1–2 个剂量级做联合安全导引。"
+        "pitfallToAvoidZh": "抗 PD-1 联合用药的安全导入可考虑从单药最高耐受剂量下调 1–2 个剂量级起步，具体依据需结合联合用药证据。"
       },
       {
         "group": "Bioanalytical",
         "objectiveZh": "确保完整态与脱掩蔽活性态双检测方法在 IND 前即完成验证并具备 pg/mL 级灵敏度",
         "whatToSayEn": "Our regulatory credibility hinges on proving in human Cohort 1–3 that peripheral unmasking stays under 5%. We need the unmasked-specific assay validated down to low pg/mL with protease inhibitors in the blood collection tubes so ex vivo cleavage never fabricates fake peripheral leakage.",
         "whyItWorksZh": "直接点出「采血管加蛋白酶抑制剂防离体裂解」这一专业痛点，瞬间赢得生物分析团队高度共振。",
-        "pitfallToAvoidZh": "切忌使用普通肝素/EDTA 采血管常温处理，离体蛋白酶激活会制造外周大量脱掩蔽的致命假阳性！"
+        "pitfallToAvoidZh": "普通肝素或 EDTA 管在室温下处理可能引起离体蛋白酶激活，造成循环中大量脱掩蔽的假象。"
       }
     ],
     "workplaceTemplate": {
@@ -325,8 +325,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 TGN1412 CD28 悲剧（Suntharalingam NEJM 2006, PMID 16908486）及后续发现常规静置 PBMC 漏检 CD28 激动的免疫毒理教训。",
-        "titleZh": "常规新鲜 PBMC 液相测定漏检 CD28 共刺激超激动，高密度预孵育（RESTORE）测定令 EC10 骤降 5 倍！",
-        "titleEn": "Standard Aqueous PBMC Assay Misses CD28 Superagonism; High-Density Preculture Drops EC10 5-Fold",
+        "titleZh": "新鲜外周血单个核细胞悬液检测为何可能漏检 CD28 超激动作用？",
+        "titleEn": "Why might a fresh PBMC suspension assay miss CD28 superagonism when high-density preincubation lowers EC10 fivefold?",
         "triggerContextZh": "毒理 CRO 最初采用标准新鲜人 PBMC 液相共孵育测得脱掩蔽 PRO-844 细胞因子 EC10 = 0.10 nM。但资深免疫毒理学家要求补做模拟体内淋巴结 T 细胞密度的「高密度预孵育（High-Density Preculture / RESTORE）」叠加抗 CD3 弱信号测试后，真实细胞因子 EC10 骤降至 0.02 nM（敏化 5 倍！）。",
         "downstreamCascadeZh": "若仅凭常规低敏液相 PBMC 测定定标（虚高 5 倍），将重演 TGN1412 体外漏检体内暴雷的历史悲剧并在 FDA 审评中遭强硬质疑。",
         "involvedGroups": [
@@ -347,7 +347,7 @@
               "id": "OPT_A",
               "label": "严格遵循 FDA Saber（2017）与 TGN1412 教训，采用最灵敏且最具生理相关性的高密度预孵育/微信号共刺激测定（EC10 = 0.02 nM）作为 MABEL 锚点，并完整呈递全套测定矩阵",
               "verdict": "OPTIMAL",
-              "rationaleZh": "FDA 审评铁律规定多套体外免疫测定出现差异时必须锚定最灵敏相关体系（除非能机制证明其非生理假阳性），此举彻底杜绝 TGN1412 类漏检风险！"
+              "rationaleZh": "多种免疫测定结果不一致时，应重点核查生物学相关且灵敏度最高的结果。若要降低其权重，需解释可能的非生理性假阳性机制。TGN1412 的教训说明了漏判细胞因子释放风险的后果。"
             },
             {
               "id": "OPT_B",
@@ -373,8 +373,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于已上市 CD3 双抗（Tarlatamab P02、Teclistamab P03）与 CD28 共刺激双抗临床爬坡中 2 级 CRS 削峰实践。",
-        "titleZh": "单药爬坡至 6 mg 出现 2 例 2 级 CRS 伴 IL-6 峰值 850 pg/mL，如何安全跨越至 20 mg 肿瘤有效窗？",
-        "titleEn": "Grade 2 CRS & IL-6 Surge (850 pg/mL) at 6 mg Blocks Direct Escalation to 20 mg Active Window",
+        "titleZh": "6 mg 组出现 2 例 2 级 CRS，IL-6 峰值达 850 pg/mL，哪些证据可支持向 20 mg 递增？",
+        "titleEn": "Two grade 2 CRS events at 6 mg and peak IL-6 of 850 pg/mL. What evidence would support escalation toward 20 mg?",
         "triggerContextZh": "PRO-844 单药从 150 µg 平稳爬升至 6 mg，实测外周脱掩蔽稳定在 2.4%，但 6 mg 首剂输注后 12 小时出现 2 例 2 级 CRS（发热、一过性低血压、IL-6 峰值 850 pg/mL）。活检显示肿瘤完全脱掩蔽与强浸润尚需 15–20 mg，直接盲爬 12 mg 极可能引爆 3–4 级 CRS。",
         "downstreamCascadeZh": "若就此停步于 6 mg 将丧失抗肿瘤疗效；若强行直冲 12–20 mg 将引发重度 CRS/ICANS 停摆，必须激活药理削峰手段。",
         "involvedGroups": [
@@ -395,7 +395,7 @@
               "id": "OPT_A",
               "label": "直接把 6 mg 宣告为最终 MTD 并永久放弃向 12–20 mg 有效窗探索",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "首剂 CRS 是典型的「首剂效应（First-Dose Effect）」，可通过阶梯脱敏大幅缓解，过早停在 6 mg 会白白葬送药物疗效。"
+              "rationaleZh": "CRS 可能在首剂后最明显，阶梯给药有望减轻反应。若未评估缓解措施便将剂量上限定为 6 mg，可能错过对潜在有效剂量的探索。"
             },
             {
               "id": "OPT_B",
@@ -421,8 +421,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 CD28 共刺激双抗联合抗 PD-1 在实体瘤早期临床中协同诱发重度 CRS 与免疫相关不良事件（irAE）的真实前沿教训（Lotze/Skokos, Nat Rev Immunol 2024, PMID 39054343）。",
-        "titleZh": "启动「PRO-844 + 抗 PD-1」联合扩展臂时，CD28 共刺激与 PD-1 解除刹车产生剧烈协同 CRS 放大",
-        "titleEn": "Combining Masked CD28 Bispecific with Anti-PD-1 Triggers Synergistic CRS & irAE Amplification",
+        "titleZh": "PRO-844 研究中 CD28 共刺激联合 PD-1 阻断是否会增加 CRS 风险？",
+        "titleEn": "Assessing whether CD28 costimulation and PD-1 blockade together amplify CRS risk in the PRO-844 expansion cohort",
         "triggerContextZh": "单药 SUD 成功确立 20 mg 目标剂量后，临床团队拟开启与帕博利珠单抗（Anti-PD-1）联用队列以放大抗肿瘤应答，且打算直接把单药 20 mg 拿来与标准 200 mg 帕博利珠单抗联用。体外共培养提示抗 PD-1 解除 T 细胞抑制后，使 CD28 路径细胞因子 EC50 左移 4 倍！",
         "downstreamCascadeZh": "若联用臂不回退剂量直接套用单药 20 mg，极可能在首批联合患者中诱发致命暴发性心肌炎、重度细胞因子风暴或 4 级免疫性肝炎，重创全球管线。",
         "involvedGroups": [
@@ -433,7 +433,7 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "联合抗 PD-1 使 T 细胞激活阈值左移 4 倍时，联合安全导引队列应从单药目标剂量的几分之一回退重启？",
-          "clinicalBurdenSavedZh": "规避联合用药突发致死级 irAE 暂停，快速锁定安全高效的联合优化剂量。",
+          "clinicalBurdenSavedZh": "评估联合用药剂量的活性与耐受性，降低严重或致死性免疫相关不良事件及试验中断的风险。",
           "residualRiskZh": "须将联用安全观察窗延长至至少 2 个周期（42–56 天），以捕获迟发性自身免疫毒性（心肌炎/肺炎）。"
         },
         "miniDecision": {
@@ -443,7 +443,7 @@
               "id": "OPT_A",
               "label": "直接以单药确立的 20 mg 全剂量与 200 mg 抗 PD-1 同步联用，省去联合爬坡时间",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "漠视 CD28 共刺激 + PD-1 阻断的强协同免疫毒性放大极易导致致命心肌炎或 4 级 CRS，属重大临床安全红线。"
+              "rationaleZh": "CD28 共刺激与 PD-1 阻断可能共同放大免疫毒性，造成致死性心肌炎或 4 级 CRS 等严重后果。"
             },
             {
               "id": "OPT_B",
@@ -469,8 +469,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 CX-072（Pacmilimab Probody, Naing et al. JITC 2021, PMID 34301809）真实临床转化中肿瘤蛋白酶活度异质性与生物标志物分层经验。",
-        "titleZh": "实体瘤患者间肿瘤蛋白酶（MMP/uPA）表达差异 10 倍，导致部分患者瘤内脱掩蔽不足而疗效分化",
-        "titleEn": "10-Fold Inter-Patient Tumor Protease Heterogeneity Drives Variable Intratumoral Unmasking & Efficacy",
+        "titleZh": "肿瘤蛋白酶表达量相差 10 倍，能否解释解蔽不完全和应答差异？",
+        "titleEn": "Could tenfold variability in tumor protease expression explain incomplete unmasking and heterogeneous response?",
         "triggerContextZh": "Phase 1b 扩展队列配对肿瘤活检显示：头颈鳞癌与部分三阴乳腺癌瘤内脱掩蔽激活率达 65–80% 且 ORR 高达 35%，而低蛋白酶冷肿瘤亚型瘤内激活不足 15% 且几乎无应答。同时临床组对「是否继续做无筛选全瘤种扩展」产生分歧。",
         "downstreamCascadeZh": "若盲目推进未筛选全人群关键 Phase 3，低蛋白酶无应答患者将严重稀释总人群 ORR/PFS，拖垮关键试验统计功效。",
         "involvedGroups": [
@@ -491,7 +491,7 @@
               "id": "OPT_A",
               "label": "将外周双态 PK 与配对活检瘤内脱掩蔽数据耦合进机制 PK/PD 模型，聚焦高蛋白酶活度优势瘤种（并验证组织蛋白酶/TAA 富集评分），避免在低激活冷肿瘤浪费入组与稀释功效",
               "verdict": "OPTIMAL",
-              "rationaleZh": "Probody 平台的核心成败在于「靶点表达 × 蛋白酶活度」双门控匹配，以早期配对活检定量指导适应症富集是决定 Phase 2/3 生死的关键一步！"
+              "rationaleZh": "Probody 的作用取决于靶点表达和局部蛋白酶活性。早期配对活检有助于判断在 2、3 期应优先纳入哪些适应症或患者亚群。"
             },
             {
               "id": "OPT_B",

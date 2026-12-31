@@ -2,9 +2,9 @@
   "id": "C66",
   "order": 66,
   "wave": 12,
-  "titleZh": "新生儿清除率外推：区分体重、成熟度与药物清除途径",
-  "titleEn": "Neonatal & Preterm Developmental Maturation (Rhodin GFR & CYP3A4 Ontogeny) PopPK/PBPK Dosing & FDA Label Stratification",
-  "subtitleZh": "比较仅按体重缩放和加入成熟度后的清除率。评估年龄定义、肾功能与采血限制对外推可信度的影响。",
+  "titleZh": "新生儿清除率、体型与生理成熟度",
+  "titleEn": "Neonatal clearance, body size and maturation",
+  "subtitleZh": "比较仅按体重缩放与加入成熟度校正后的清除率预测。年龄定义、消除途径、肾功能和采血限制会如何影响外推？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的广谱静脉抗革兰阴性菌新药 NEO-660 新生儿败血症 PREA/iPSP 临床开发情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "以月经后年龄 PMA（胎龄加出生后年龄，统一为周）描述肾脏成熟度。根据药物消除途径确定肾脏和肝脏贡献，比较实测预测误差。",
-    "Rhodin 的 47.7 周和 Hill 系数 3.40 描述按体重标准化的 GFR。药物总清除率还取决于非滤过和非肾途径，高估倍数不能视为中毒概率。",
-    "肝脏成熟度是示例函数。样本数、血量和复核时点取决于人群、伦理与分析灵敏度，单个文献或模型不能确定新生儿剂量。"
+    "将胎龄与出生后年龄相加，按周计算月经后年龄（PMA）。建立肾功能成熟模型，依据消除途径区分肾脏与肝脏的贡献，用实测数据比较预测误差。",
+    "解释 Rhodin 模型中 47.7 周的半成熟年龄和 3.40 的 Hill 系数如何描述体重标准化的 GFR。药物清除还可涉及非滤过和非肾脏途径，清除率的高估倍数不能换算为中毒概率。",
+    "本案的肝功能成熟曲线仅作示例。结合研究人群、伦理要求和检测灵敏度确定采血次数、采血量及复核时点。不能只凭一篇文献或一个模型确定新生儿剂量。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -43,7 +43,7 @@
     "timestamp": "Tue 11:30 AM EST • FDA Written Response to Neonatal Protocol",
     "urgencyTag": "Neonatal Clinical Hold Warning",
     "bodyEn": "FDA Clinical Pharmacology Review Comment:\n\nWe reviewed your proposed Phase 2 neonatal sepsis PK/safety protocol for NEO-660 (85% renally excreted unchanged via GFR, 15% CYP3A4 metabolized; adult regimen 15 mg/kg IV Q8H, target steady-state AUC24 = 525 mg*h/L).\n\nYour protocol proposes a uniform 20 mg/kg IV Q8H regimen across all infants <3 months (down to 28 weeks gestational age / 1.2 kg) derived solely from weight-based allometric scaling (WT/70)^0.75 without incorporating renal GFR or hepatic CYP3A4 maturation functions.\n\nOur preliminary calculation indicates that at PMA = 30–34 weeks, naive WT^0.75 scaling overestimates NEO-660 clearance by 3.0- to 4.5-fold, projecting neonatal AUC24 >1,600 mg*h/L — exceeding your preclinical juvenile CNS seizure NOAEL ceiling! In addition, your protocol schedules 7 blood draws of 0.5 mL each (3.5 mL total), which violates institutional blood volume limits in 1.2 kg preterm neonates.\n\nBefore initiating neonatal enrollment, revise your dosing regimen using quantitative maturation modeling (PMA + weight) and redesign PK sampling to align with FDA's 2022 Neonatal Clinical Pharmacology Guidance.",
-    "walkthroughZh": "刚拿到成人抗感染批准、正在履行 PREA 新生儿承诺的静脉新药 NEO-660（85% 经肾清除）险些撞上 FDA 临床暂停红线！团队里有人直接套用大童异速缩放 (WT/70)^0.75 推算出「全新生儿统一 20 mg/kg Q8H」，还机械照搬成人 7 点共 3.5 mL 密集采血！FDA 审评员一眼识破：在 30–34 周早产儿里肾小球滤过成熟度仅剩 20%–30%，朴素异速缩放高估清除率超过 3 倍，会把早产儿暴露直接推爆幼龄动物惊厥安全上限，而且 3.5 mL 采血量对 1.2 kg 早产儿几乎抽干 4% 总血容量！PMx 必须立即用 Rhodin 成熟度模型与超微稀采彻底重构方案！",
+    "walkthroughZh": "静脉抗感染药 NEO-660 获批用于成人后，团队着手履行 PREA 新生儿研究承诺。初步方案仅按体重进行异速缩放 (WT/70)^0.75，建议所有新生儿每 8 小时给药 20 mg/kg，采血 7 次，共 3.5 mL。该药 85% 的清除经肾脏完成。对于月经后年龄（PMA）为 30–34 周的早产儿，本例假定肾小球滤过率（GFR）成熟度为 20%–30%。若仅按体重推算，预测清除率可能超过实际值的 3 倍，给药后的暴露可能高于幼龄动物惊厥相关 NOAEL 对应的水平。对体重 1.2 kg 的早产儿，3.5 mL 接近总血容量的 4%。请用 Rhodin 成熟度模型和稀疏微量采血策略重新评估方案。",
     "assetProfile": [
       {
         "label": "Asset & Clearance Pathway",
@@ -79,7 +79,7 @@
         "personaTitle": "Pediatric Infectious Disease Medical Director",
         "quoteEn": "NICU nurses cannot compute a continuous Hill equation at the bedside for every baby! Whatever maturation model you build MUST collapse into a crystal-clear 3- or 4-tier GA/PNA dosing table just like Meropenem, while keeping every subgroup safely inside 0.80–1.25× of adult AUC24!",
         "subtextZh": "儿科医学总监支持成熟度建模，但强调最终处方必须转化为 NICU 护士零出错的简洁分层给药表。",
-        "validConcernZh": "复杂的连续公式极易在 NICU 抢救现场引发人为给药差错。",
+        "validConcernZh": "复杂的连续公式容易在 NICU 抢救现场引发人为给药差错。",
         "blindSpotZh": "不知道如何经 PopPK 蒙特卡洛仿真验证 3–4 格简化表在极低出生体重儿（1.0 kg）与 2 月龄足月儿间能否全覆盖达标。"
       },
       {
@@ -123,7 +123,7 @@
         "label": "方案 C：向 FDA 申请豁免（Waiver）全部 3 个月以下新生儿临床研究，仅以成人及大童数据外推写进儿科说明书",
         "summaryZh": "试图跳过新生儿临床试验直接申请 PREA 豁免。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "新生儿革兰阴性菌败血症属于高发致命临床需求，FDA 绝不可能签发 PREA 豁免；不仅无法免试，还会丧失宝贵的 6 个月儿科专利独占期（价值数亿美元）！",
+        "regulatoryRiskZh": "新生儿革兰阴性菌败血症有重要临床需求，不能预设可获 PREA 豁免。还应单独评估对 6 个月儿科独占期的影响，本案估计其价值为数亿美元。",
         "scientificCritiqueZh": "缺乏真实新生儿 PK 实测数据支撑，无法验证早产儿肾小管分泌、血脑屏障通透性与蛋白结合率漂移。",
         "crossFunctionalImpactZh": "直接丧失 PREA 合规性与商业专利延长回报。"
       },
@@ -132,8 +132,8 @@
         "label": "方案 D：改用「仅靠单点血清肌酐（SCr）」按成人 Cockcroft-Gault 公式估算新生儿肾功能来个体化调量，无需引入胎龄 PMA 成熟度模型",
         "summaryZh": "试图把成人肌酐公式直接搬进 NICU 替代 PMA 发育成熟度函数。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重违背新生儿生理学常识：新生儿出生后前 5–7 天的血清肌酐主要反映「母亲经胎盘传入的母体肌酐」而非婴儿自身 GFR，且新生儿肌肉量极低导致 Cockcroft-Gault 彻底失效！",
-        "scientificCritiqueZh": "Rhodin et al. (2009) 与 FDA 2022 指南明确证实 PMA 远优于早期单点肌酐，盲用母源肌酐将导致灾难性给药误差。",
+        "regulatoryRiskZh": "出生后最初 5–7 天，血清肌酐仍受母体肌酐影响，不能充分反映新生儿自身 GFR。新生儿肌肉量也很低，不宜直接使用 Cockcroft-Gault 公式。",
+        "scientificCritiqueZh": "可结合 Rhodin 等（2009）与 FDA 2022 年指南评估 PMA 对肾功能成熟的预测价值。出生早期单次肌酐受母体影响，用于计算剂量可能产生偏差。",
         "crossFunctionalImpactZh": "遭到 NICU 儿科专家与 FDA 临床药理审评严厉批评。"
       }
     ]
@@ -144,14 +144,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 成熟度倒数与暴露比的分母相同吗？",
-        "instructionZh": "读取综合成熟度 F_mat，转成小数后求倒数，核对「朴素 WT^0.75 高估倍率」。独立读取相对成人 AUC24 比值，说明它与第一项倍率分别在比较什么。",
+        "instructionZh": "记录综合成熟度 F_mat 的百分数。先换成小数，再取倒数，与仅按 WT^0.75 缩放时清除率的高估倍数比较。独立读取相对成人 AUC24 比值，说明它与第一项倍率分别在比较什么。",
         "takeawayZh": "先写清两项比值的分子和分母，再判断能否互换。",
         "task": {
           "id": "C66-E1",
           "simulatorType": "neonatal_ontogeny_pbpk",
           "startZh": "载入本案参数，保持虚构样例的 PMA 为 32 周，不改变任何给药输入。",
           "stepsZh": [
-            "读取综合成熟度 F_mat，转成小数后求倒数，核对「朴素 WT^0.75 高估倍率」。",
+            "记录综合成熟度 F_mat 的百分数。先换成小数，再取倒数，与仅按 WT^0.75 缩放时清除率的高估倍数比较。",
             "独立读取相对成人 AUC24 比值，说明它与第一项倍率分别在比较什么。"
           ],
           "checks": [
@@ -323,8 +323,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（FDA Neonatal ClinPharm Guidance (2022); Rhodin 2009 (PMID 18846389); Merrem NDA 050706）。",
-        "titleZh": "新生儿体液占比高达 80% 导致表观分布容积（V/kg）显著高于成人！",
-        "titleEn": "Elevated Neonatal Extracellular Water Expands Apparent V/kg by 45%",
+        "titleZh": "新生儿体内水分占比为 80% 时，分布容积为何可能增大？",
+        "titleEn": "Why a neonatal body water fraction of 80% can increase volume of distribution per kilogram relative to adults",
         "triggerContextZh": "前 12 例实测中期 PopPK 发现：水溶性静脉药 NEO-660 在早产儿体内的峰浓度 Cmax 竟然比按 (WT/70)^1.0 线性缩放预测低了 32%！ 新生儿细胞外液占体重比例高达 40%–45%（成人仅 ~20%），导致亲水性 β-内酰胺类药物每公斤体重分布容积 V/kg 达到成人的 1.4–1.6 倍。",
         "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
         "involvedGroups": [
@@ -370,9 +370,9 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自已验证 FDA/EMA 真实审评先例与权威同行评审文献（FDA Neonatal ClinPharm Guidance (2022); Rhodin 2009 (PMID 18846389); Merrem NDA 050706）。",
-        "titleZh": "NICU 残余血机会采样出现 18% 样本未记录准确输液结束时间或取自给药同一管路！",
-        "titleEn": "NICU Scavenged Sampling Line Contamination & Missing Timestamp Control",
-        "triggerContextZh": "数据清洗发现 5 例残余血样本浓度高达 400 mg/L（理论峰值的 8 倍），疑似护士直接从输注 NEO-660 的 PICC 管路抽取了污染血样。 核查 NICU 护理记录发现上述极端高点全部来自单腔脐静脉导管同管路采样，若直接纳入 NONMEM 将把群体 V 估计值拉偏 40%。",
+        "titleZh": "新生儿重症监护室 18% 的剩余样本存在输注结束时间缺失或采血问题，如何处理？",
+        "titleEn": "In 18% of NICU residual samples, infusion end times are missing or blood came from the infusion line. Can the data be used?",
+        "triggerContextZh": "数据核查发现 5 份残余血样浓度为 400 mg/L，达到预测峰值的 8 倍。最初怀疑经输注 NEO-660 的 PICC 采血造成污染。核对 NICU 护理记录后发现，实际均为单腔脐静脉导管输注与采血共用管路。本例直接纳入这些样本可能使 NONMEM 群体 V 估计偏移 40%。",
         "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
         "involvedGroups": [
           "Clinical Operations",
@@ -417,8 +417,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于真实监管审评机制与临床药理规律高概率推导的研发级联情景（参考 FDA Neonatal ClinPharm Guidance (2022); Rhodin 2009 (PMID 18846389); Merrem NDA 050706）。",
-        "titleZh": "高胆红素血症新生儿血浆蛋白结合竞争与核黄疸安全核查",
-        "titleEn": "Neonatal Hyperbilirubinemia Albumin Binding & Kernicterus Safety Assessment",
+        "titleZh": "高胆红素血症新生儿的胆红素置换与核黄疸风险",
+        "titleEn": "Assessing bilirubin displacement and kernicterus risk in neonates with hyperbilirubinemia",
         "triggerContextZh": "临床医学安全官询问：新生儿生理性黄疸（高未结合胆红素）与低白蛋白水平是否会影响 NEO-660 游离浓度（fu）或竞争置换胆红素引发核黄疸风险？ 体外超滤结合实验证实 NEO-660 蛋白结合率仅 12%（低结合药），且在 200 mg/L 高浓度下未观察到胆红素从白蛋白结合位点置换（区别于头孢曲松高风险先例）。",
         "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
         "involvedGroups": [
@@ -445,7 +445,7 @@
               "id": "OPT_B",
               "label": "在新生儿临床试验中直接排除全部血清胆红素升高的婴儿以回避该问题",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "绝大多数新生儿在生后第一周均存在生理性黄疸，排除后既难入组又会导致说明书被迫贴上限制性禁忌警示。"
+              "rationaleZh": "生理性黄疸在生后第一周较常见。排除所有此类新生儿可能增加招募困难，限制说明书可依据的人群数据。"
             },
             {
               "id": "OPT_C",
@@ -465,8 +465,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于真实监管审评机制与临床药理规律高概率推导的研发级联情景（参考 FDA Neonatal ClinPharm Guidance (2022); Rhodin 2009 (PMID 18846389); Merrem NDA 050706）。",
-        "titleZh": "美欧（FDA iPSP vs EMA PIP）儿科外推与成熟度模型审评口径协调",
-        "titleEn": "Aligning FDA iPSP & EMA PIP Extrapolation via ICH E11A & PTA Simulation",
+        "titleZh": "协调 FDA 的 iPSP 与 EMA 的 PIP 中的儿科外推和成熟度模型",
+        "titleEn": "Reconciling pediatric extrapolation and maturation models in the FDA iPSP and EMA PIP",
         "triggerContextZh": "模拟分歧：一方建议在出生体重低于 1 kg 的人群增加 20 例药效观察，另一方考虑以外推辅以 PK 和安全性数据。依据 ICH E11A，应评估两个人群的病原谱、MIC 分布、感染部位及暴露–反应关系。相同的药效指标不代表相同的目标值，增加样本也需说明能缩小哪项不确定性。",
         "downstreamCascadeZh": "若未在此阶段及时通过定量药理手段纠偏，该问题将直接级联放大至下游 Phase 3 剂量失准、关键试验失败或 FDA/EMA 审评重大缺陷（CRL/PMR），延误上市周期 12–24 个月。",
         "involvedGroups": [
@@ -487,7 +487,7 @@
               "id": "OPT_A",
               "label": "干脆为欧洲单独再跑一个耗时 3 年的 20 例极低体重儿临床药效对照试验",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "极低体重儿（<1.0 kg）败血症入组极其缓慢，单独增设随机对照将延误欧盟儿科获批 3 年以上且存在伦理阻力。"
+              "rationaleZh": "体重 <1.0 kg 的新生儿败血症患者入组缓慢。本例若另设随机对照研究，可能面临伦理困难，并使欧盟儿科适应症审批延迟 3 年以上。"
             },
             {
               "id": "OPT_B",

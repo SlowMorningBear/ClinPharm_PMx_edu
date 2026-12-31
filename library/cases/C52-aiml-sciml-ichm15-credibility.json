@@ -2,9 +2,9 @@
   "id": "C52",
   "order": 52,
   "wave": 9,
-  "titleZh": "AI/ML 与科学机器学习（SciML）监管可信度实战：按 FDA 2025 AI 草案与 ICH M15 破解黑盒外推与数据泄露",
-  "titleEn": "AI/ML & SciML Regulatory Credibility: Applying FDA 2025 AI Draft Guidance & ICH M15 to Prevent Data Leakage and Black-Box Extrapolation",
-  "subtitleZh": "数据科学团队用 XGBoost + 深度神经网络在肿瘤小分子（AIX-309）I/II 期数据上跑出“交叉验证 R² = 0.96”的个体 PK/毒性预测模型，提议直接据此替代肝损伤与未测试 Q12H 方案临床试验——但定量药理复核发现严重受试者级数据泄露且外推预测出现负浓度！如何按 FDA 2025 AI 七步框架打造合规 SciML/混合 NLME 模型？",
+  "titleZh": "AI 辅助药物计量学中的数据泄漏与模型可信度",
+  "titleEn": "Data leakage and model credibility under ICH M15 and FDA’s 2025 draft AI guidance",
+  "subtitleZh": "AIX-309 的 XGBoost 与神经网络组合模型交叉验证 R² 为 0.96，但同一受试者的数据出现在训练集和验证集，外推还出现了负浓度。如何参考 FDA 2025 年 AI 指南草案的七步框架和 ICH M15，评估 SciML 与 NLME 混合模型能否用于肝功能不全或尚未研究的每 12 小时给药情景？",
   "difficulty": "Principal",
   "estimatedMinutes": 24,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的肿瘤小分子项目 AIX-309 及内部 AI/ML 替代临床试验申报争论为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "精通 FDA 2025 年 1 月 AI 监管决策草案指南的七步基于风险的可信度评估框架（Question of Interest → COU → Model Risk = Influence × Consequence → Credibility Plan → Execution → Documentation → Lifecycle Drift Management）。",
-    "精准识别药代/药效机器学习中三大高频致命陷阱：观测级切分导致的受试者数据泄露（subject-level data leakage）、纯数据驱动黑盒违背质量守恒导致的跨剂量/跨人群外推崩塌，以及亚组校准失真。",
-    "掌握“混合科学机器学习（Hybrid SciML / ML-assisted NLME）”最佳实践：将 AI/ML 用于高维多组学/电子病历协变量发现与低/中风险富集，而将机理房室 ODE/PBPK 锁定在质量守恒与外推骨架中，实现高可解释性监管过审。"
+    "应用 FDA 2025 年 1 月 AI 指南草案中基于风险的可信度评估框架。明确研究问题和使用情境，评估模型对决策的影响及潜在后果，制定并执行验证计划，记录结果并关注模型漂移。",
+    "识别三类问题，包括同一受试者的数据同时进入训练集和验证集造成的信息泄漏、跨剂量或跨人群外推时违反质量守恒的不合理预测，以及亚组校准偏差。",
+    "评估科学机器学习（SciML）混合模型和机器学习辅助的非线性混合效应模型（NLME）。探索组学与电子病历协变量及低风险的试验人群富集用途，保留房室模型或 PBPK 的机制约束以维持质量守恒、支持外推。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -43,7 +43,7 @@
     "timestamp": "Tue 03:00 PM EST • Cross-Functional MIDD / AI Governance Review",
     "urgencyTag": "FDA AI Credibility Gate",
     "bodyEn": "AI Innovation Proposal — AIX-309 (Oral CYP3A4-Metabolized Kinase Inhibitor, Phase 2b/3 Ongoing):\n\n1. The Pitch: Our AI team trained a Gradient-Boosted Tree (XGBoost) + Neural Network on 4,800 PK/safety records from 240 Phase 1/2 patients (120 clinical, lab, and genomic features) and reported 5-fold cross-validation R² = 0.96 for plasma concentrations and AUROC = 0.94 for Grade 3+ hepatotoxicity!\n2. High-Risk Regulatory Claims Proposed: Based on this model, the AI lead proposes submitting a Type C MIDD/AI package to FDA requesting: (a) a full waiver of the dedicated Child-Pugh B/C hepatic impairment study (only 4 moderate-impairment patients exist in training data!), and (b) approval of an untested 150 mg Q12H split-dosing regimen to cut Cmax-driven toxicity.\n3. Pharmacometrics Technical Audit Findings: Upon inspecting the Python notebook, Pharmacometrics uncovered two critical flaws: (i) the 5-fold CV split rows randomly across timepoints instead of by Subject ID/Study ID — meaning the SAME patient's 2h and 6h concentrations sat in training while their 4h concentration sat in test (massive data leakage!); and (ii) when extrapolating to the untested Q12H schedule or Child-Pugh C liver dysfunction, the unconstrained black-box neural network predicted negative trough concentrations at 48h and non-monotonic exposure-bilirubin curves!",
-    "walkthroughZh": "企业级 AI 团队在肿瘤小分子（AIX-309）NDA 冲刺会上抛出惊艳全场的汇报：用 XGBoost + 深度神经网络在 240 例患者、120 项多维特征上训练出“五折交叉验证 R² = 0.96、毒性 AUROC = 0.94”的预测模型，提议直接申报 FDA 豁免专门肝损伤研究并外推未测试的 150 mg Q12H 拆分方案！然而定量药理一翻代码顿时惊出一身冷汗：第一，交叉验证竟是按观测行随机切分而非按受试者 ID/研究 ID 切分（同一病人的 2h 与 6h 在训练集、4h 在测试集——严重数据泄露！）；第二，训练集里中度肝损病人只有 4 例，纯黑盒模型跨出训练边界外推 Q12H 或重度肝损时竟预测出负浓度与反直觉非单调曲线！",
+    "walkthroughZh": "团队在准备 AIX-309 的 NDA 时，使用 240 例患者的 120 项特征训练 XGBoost 和深度神经网络模型。五折交叉验证得到 R² = 0.96，毒性预测 AUROC = 0.94。团队拟据此申请豁免肝损伤专项研究，并外推至尚未测试的 150 mg 每 12 小时一次方案。核查发现，数据按观测行随机切分，同一患者的 2 h、6 h 样本进入训练集，4 h 样本进入测试集，造成数据泄漏。训练集中仅有 4 例中度肝损患者。外推至重度肝损或每 12 小时给药时，模型出现负浓度和缺乏合理解释的非单调曲线。",
     "assetProfile": [
       {
         "label": "Asset & Metabolism",
@@ -78,7 +78,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Senior Director, Quantitative Regulatory Policy",
         "quoteEn": "Under FDA's January 2025 AI Draft Guidance, waiving a hepatic impairment study or approving an untested Q12H regimen is a MAXIMUM-RISK Context of Use (High Influence × High Consequence). FDA will demand a formal 7-step Credibility Assessment Plan, zero data leakage, external study validation, and mechanistic plausibility!",
-        "subtextZh": "注册政策专家对照 FDA 2025 AI 草案矩阵点明：直接替代肝损伤研究或核准未测试剂量属于最高风险 COU，任何黑盒捷径都会被当场击毙。",
+        "subtextZh": "注册政策专家对照 FDA 2025 AI 草案矩阵点明：直接替代肝损伤研究或核准未测试剂量属于最高风险 COU，任何黑盒捷径都会被击毙。",
         "validConcernZh": "高风险 COU 必须依赖经验证的机理模型（PopPK / PBPK）与必要临床数据，而 AI/ML 应定位于中/低风险辅助 COU（如高维协变量探索、患者安全性分层预警）。",
         "blindSpotZh": "如果全盘否定 AI 而不给出合规的混合 SciML 路线图，可能错失用 AI 加速高维毒性特征识别和数字化病例质控的战略红利。"
       },
@@ -124,9 +124,9 @@
         "label": "方案 D：用合成数据增强（SMOTE / GAN）基于现有 4 例中度肝损患者生成 200 例虚拟肝损样本补足训练集，再用集成深度学习模型重新申请肝损伤研究豁免",
         "summaryZh": "通过生成式过采样技术解决训练集中肝损伤样本极度不平衡问题，提升跨人群验证指标。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "基于 4 例真实患者用 SMOTE/GAN 伪造 200 例样本在 FDA 2025 AI 草案下属于严重的训练数据代表性缺陷与隐性过拟合，根本无法通过监管真实性及独立外部验证审查。",
+        "regulatoryRiskZh": "仅凭 4 例患者用 SMOTE/GAN 生成 200 例合成样本，无法解决代表性不足或过拟合问题。参照 FDA 2025 年 AI 草案，还需说明数据来源并独立验证。",
         "scientificCritiqueZh": "生成算法无法凭空创造 4 例样本之外未观测到的重度肝硬化门体分流、低白蛋白游离分数上升与 CYP3A4 活性骤降生理规律，只会循环放大 4 例个体的抽样偏差。",
-        "crossFunctionalImpactZh": "若据此豁免真实肝损临床评价，上市后极易导致肝功能不全肿瘤患者严重肝衰竭或致命蓄积毒性。"
+        "crossFunctionalImpactZh": "若据此豁免真实肝损临床评价，上市后容易导致肝功能不全肿瘤患者严重肝衰竭或致命蓄积毒性。"
       }
     ]
   },
@@ -211,7 +211,7 @@
         "latex": "\\text{Model Risk} = f\\!\\left(\\text{Model Influence},\\; \\text{Decision Consequence}\\right), \\quad \\frac{dC}{dt} = \\frac{k_a A_g}{V} - \\frac{\\text{CL}_{\\text{pop}} \\cdot \\exp\\!\\big(g_{\\text{ML}}(\\mathbf{X}_i;\\,\\phi)\\big)}{V}\\,C",
         "variablesZh": [
           "\\text{Model Risk}：由模型对监管决策的权重（Model Influence）与误判后果（Decision Consequence）共同界定，决定验证强度",
-          "g_{\\text{ML}}(\\mathbf{X}_i;\\,\\phi)：经严格受试者/研究级外部验证与正则化约束的 ML/SHAP 协变量模块（自动捕捉高维基线特征非线性交互，输出严格经 \\exp(\\cdot) 保证正定清除率）",
+          "g_{\\text{ML}}(\\mathbf{X}_i;\\,\\phi)：正则化机器学习协变量模型，可描述基线特征的非线性关系并用 SHAP 辅助解释。按受试者或研究划分验证数据。经 \\exp(\\cdot) 变换后，预测清除率为正。",
           "\\frac{dC}{dt}：底层质量守恒药代微分方程（确保无论外推至 Q12H 还是不同剂量，血药浓度永远满足物理守恒与非负单调性）"
         ],
         "interpretationZh": "这是用来讨论模型用途和错误决策后果的示意关系。七步框架没有规定这种数值评分。需按实际情景评估数据代表性、独立验证和模型失效的后果。"
@@ -335,8 +335,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "严格锚定 FDA 2025 年 1 月《使用人工智能支持药品与生物制品监管决策的考量》草案指南（七步风险分级可信度评估框架：COU 定义 → 风险分级 = 模型影响力 × 决策后果 → 可信度计划 → 执行 → 评估）及 ICH M15（2026 终稿）MIDD 模型可信度原则。",
-        "titleZh": "拆穿“CV R²=0.96”黑盒数据泄露：按 FDA 2025 AI 草案七步框架重塑高风险 COU 边界",
-        "titleEn": "Exposing Row-Level Data Leakage (R² 0.96→0.58) Under FDA 2025 AI Credibility Framework",
+        "titleZh": "交叉验证 R² 为 0.96 仍存在数据泄漏，如何评估高风险应用中的模型可信度？",
+        "titleEn": "Data leakage despite a cross-validated R² of 0.96. Assess a high-risk context of use under FDA’s 2025 draft AI framework",
         "triggerContextZh": "AIX-309（口服 CYP3A4 清除率占 85% 的激酶抑制剂，存在 Cmax 驱动的 3 级以上转氨酶升高）在 NDA 冲刺会上掀起轩然大波：企业级 AI 团队用 XGBoost + 深度神经网络在 240 例患者、120 项多维特征上跑出“五折交叉验证 R² = 0.96、毒性 AUROC = 0.94”的炫目指标，力主直接向 FDA 申报免做专门 Child-Pugh B/C 肝损伤临床研究，并顺带用黑盒模型外推从未在临床测过的 150 mg Q12H 拆分方案！定量药理团队紧急复查代码后冷汗直冒：第一，五折交叉验证竟是按观测行（row-level）随机切分，导致同一患者的相邻时间点同时出现在训练集和验证集，按受试者 ID/研究 ID 严格切分后外部 R² 瞬间崩塌至 0.58；第二，无质量守恒物理约束的神经网络在分布外（OOD）预测时甚至输出了“负的血药谷浓度”！",
         "downstreamCascadeZh": "若盲目拿存在严重数据泄露且违反质量守恒的黑盒模型冲击“豁免肝损伤试验 + 批准未测 Q12H 剂量”这两个“高模型影响力 × 高决策后果”的顶格高风险 COU，不仅会在 FDA MIDD/AI 联席审查中惨遭全面驳回，还会让整个 NDA 审评陷入严重的信任危机与 CRL 延误。",
         "involvedGroups": [
@@ -384,10 +384,10 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 肝损伤临床药理指南（明确指出当药物肝/胆消除占比 ≥30%——本品高达 85%——且缺乏充分实测中/重度肝损数据时，不可豁免专门肝损伤研究）以及 Ibrutinib/Mavacamten/Pirtobrutinib 等真实 FDA 接受 PBPK 与精简分阶段肝损伤设计（Reduced Study Design）的审评实践推导。",
-        "titleZh": "85% 经 CYP3A4 肝清除小分子的肝损难题：以 PBPK + 精简分阶段（Child-Pugh B 先行）研究替代全套大肝损试验",
-        "titleEn": "85% Hepatic CYP3A4 Clearance: Combining Verified PBPK with a Reduced-Design Hepatic Study",
-        "triggerContextZh": "AI 团队豁免肝损伤研究的提案被否后，项目预算与时间表立刻吃紧：AIX-309 高达 85% 经肝脏 CYP3A4 清除且存在 Cmax 驱动的 3 级以上转氨酶升高，FDA 明确不可凭纯模型全免肝损伤评估；但若按传统“正常 + Child-Pugh A + Child-Pugh B + Child-Pugh C 四组全做（N=36–40）”，仅招募重度肝硬化（Child-Pugh C）患者就可能耗掉 18 个月并面临严重肝毒性伦理隐患！",
-        "downstreamCascadeZh": "若硬拖 18 个月等 Child-Pugh C 收满再报 NDA，会白白错失重磅肿瘤上市先机；反之若完全不做任何肝损伤实测数据直接申报，必将在 NDA 被贴上“中/重度肝损全面禁用”或强加高额上市后 PMR。",
+        "titleZh": "CYP3A4 占清除的 85% 时，如何结合 PBPK 和从 Child-Pugh B 级开始的分阶段肝功能不全研究？",
+        "titleEn": "Assessing an 85% CYP3A4 clearance pathway with PBPK and a staged hepatic impairment study beginning in Child-Pugh B",
+        "triggerContextZh": "本例中，AIX-309 的清除有 85% 经肝脏 CYP3A4，且 Cmax 与 3 级以上转氨酶升高相关。FDA 质疑 AI 团队仅凭模型申请豁免肝损研究的提议。若开展正常对照加 Child–Pugh A、B、C 四组研究（N=36–40），仅招募重度肝硬化患者就可能需要 18 个月，且存在肝毒性相关伦理顾虑。",
+        "downstreamCascadeZh": "等候 18 个月招满 Child–Pugh C 队列可能延迟 NDA 递交。若完全缺少肝损患者实测数据，又可能导致中重度肝损用药受限或需补做上市后研究（PMR）。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Operations",
@@ -433,9 +433,9 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于因 Cmax 驱动 3 级以上转氨酶升高而将 300 mg QD 拆分为未临床测试的 150 mg Q12H 方案时，必然牵动“夜间进食食物效应不对称 + 150 mg 商业片剂规格桥接”的典型临床药理-生物药剂学连锁问题推导。",
-        "titleZh": "150 mg Q12H 拆分降峰方案的隐形盲区：夜间高脂晚餐食物效应与 150 mg 新片剂桥接",
-        "titleEn": "Hidden Pitfalls of Bridging to Untested 150 mg Q12H: Evening High-Fat Meal Effect & Tablet Strength",
-        "triggerContextZh": "当团队用质量守恒 PopPK 模型证实“将 300 mg QD 拆分为 150 mg Q12H 可保持日总 AUC 不变、同时把驱动肝毒的稳态 Cmax 猛降 36%”并满怀信心准备向 FDA 申请免做临床试验证明时，生物药剂学审评专家冷不丁抛出两个灵魂拷问：（1）你们原 300 mg QD 要求清晨空腹服药，改为早晚 Q12H 后，美国患者晚上 8 点服药恰逢高脂晚餐，若高脂餐令 Cmax 上浮 55%，那拆分 Q12H 辛苦省下来的 36% 降峰收益岂不是全被晚餐冲毁了？（2）早期临床只用过 100 mg 片剂，150 mg 新商业规格是否需要证明溶出与食物效应一致？",
+        "titleZh": "高脂晚餐后每 12 小时 150 mg 能否降低峰浓度？如何桥接新方案？",
+        "titleEn": "Will 150 mg Q12H reduce peaks after a high-fat dinner? Bridge the new 150 mg tablet",
+        "triggerContextZh": "符合质量守恒的 PopPK 模型预测，300 mg QD 改为 150 mg Q12H 可维持日总 AUC，并使稳态 Cmax 降低 36%。申请 FDA 研究豁免前需回答两个问题。（1）原方案为清晨空腹服药。改为早晚给药后，若晚 8 点合并高脂晚餐使 Cmax 升高 55%，会否抵消降峰效果？（2）早期试验仅用过 100 mg 片剂，拟上市的 150 mg 片剂在溶出和食物效应方面是否可比？",
         "downstreamCascadeZh": "若忽视早晚 Q12H 给药与真实世界进餐习惯的剧烈冲突，未核实 150 mg 在进食状态下的 Cmax 跃升幅度就直接以纯 PopPK 桥接 Q12H，上市后夜间随餐服药患者将重现 3 级以上转氨酶暴涨，彻底毁掉拆分方案初衷。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
@@ -482,8 +482,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 FDA 2025 年 1 月 AI 监管决策草案中明确要求的“全生命周期可追溯性、代码与模型版本锁定、数据谱系（Data Lineage）审计以及上市后模型漂移/性能监控计划”推导。",
-        "titleZh": "FDA 2025 AI 草案合规审计：混合 SciML 代码锁定、数据谱系溯源与上市后漂移监控计划",
-        "titleEn": "FDA 2025 AI Guidance Audit Readiness: SciML Code Lock, Data Lineage & Lifecycle Drift Monitoring",
+        "titleZh": "依据 FDA 2025 年指南草案审核混合科学机器学习模型",
+        "titleEn": "Auditing a hybrid scientific machine learning model under FDA’s 2025 draft guidance. Review code, data lineage and monitoring for drift",
         "triggerContextZh": "距 NDA 递交仅剩 2 个月，内部 QA 对混合 SciML 包（去泄露 XGBoost/SHAP 毒性筛查 + 质量守恒 NONMEM PopPK + Simcyp PBPK）进行模拟 FDA 审计时暴露出三处现代 AI 监管特有的合规盲点：（1）Python 特征工程脚本未锁定依赖包版本号与随机种子，换台服务器重跑 SHAP 排名前 5 的特征顺序竟有微小波动；（2）训练集中 120 项特征的原始 SDTM/ADaM 映射谱系（Data Lineage）缺乏自动化校验日志；（3）未起草 FDA 2025 AI 草案第七步要求的“模型全生命周期维护与真实世界性能漂移监控计划”。",
         "downstreamCascadeZh": "若在 FDA AI/MIDD 审评官尝试复现 SciML 管道时因环境依赖漂移报错或无法追溯某个输入特征来源，审评官将按 FDA 2025 AI 草案判定模型未通过“可信度评估执行与文档核验”，直接否决该部分辅助证据。",
         "involvedGroups": [

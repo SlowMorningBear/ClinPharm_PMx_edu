@@ -2,9 +2,9 @@
   "id": "C38",
   "order": 38,
   "wave": 7,
-  "titleZh": "351(k) 生物类似药全球开发核心战：3 臂 US/EU PK/PD 桥接、蛋白含量漂移校正与全适应症科学外推",
-  "titleEn": "351(k) Biosimilar Global Development: 3-Arm US/EU PK/PD Bridging, Protein Content Drift & Extrapolation",
-  "subtitleZh": "BIO-501 拟在美国和欧盟申报。已知美国参照药与 BIO-501 的实测蛋白含量分别为标示量的 106% 与 99%。拟用欧洲参照药的临床资料支持美国申报，如何衡量桥接证据、批次差异和预算？",
+  "titleZh": "生物类似药的美欧三组桥接与美国 351(k) 途径下的适应症外推",
+  "titleEn": "Three-arm biosimilar bridging in the US and EU and extrapolation under section 351(k)",
+  "subtitleZh": "BIO-501 拟在美国和欧盟申报。美国参照药和 BIO-501 的实测蛋白含量分别为标示量的 106% 和 99%。如何综合 PK/PD 桥接、批次差异、含量校正及成本，判断欧洲临床数据对美国申报和适应症外推的支持程度？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -33,7 +33,7 @@
   "learningObjectivesZh": [
     "结合历史案例，说明如何在总体证据框架内评估不同参照产品间的可比性，并区分课堂假设与监管要求。",
     "评估批间蛋白含量差异、抗药抗体（ADA）与清除率变异对暴露比较的影响，区分单个置信区间和多项比较的联合把握度。",
-    "学会如何精准选取最具灵敏度人群与剂量段（如 PD 曲线陡峭段而非平台饱和区）并设计体重分层、同源三联生物分析法及全适应症科学外推（Extrapolation）论证包。"
+    "选择能敏感检出差异的人群和剂量范围，如 PD 曲线的陡峭段。规划体重分层和适用于三种制剂的统一检测方法，说明跨适应症外推的科学依据。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Thu 01:40 PM EST • Phase 1 Biosimilar PK Protocol Lock",
     "urgencyTag": "351(k) Bridging Risk",
     "bodyEn": "Team,\n\nWe are finalizing the Phase 1 pivotal PK similarity protocol for BIO-501 (proposed biosimilar to a blockbuster anti-TNF mAb, 40 mg SC, t1/2 ≈ 14 days, healthy volunteer ADA incidence ~55%–65%, inter-subject CV for AUC0-inf ≈ 36%):\n\n1. 3-Arm Bridge Cost Pushback: Finance notes that running a 3-arm parallel study (BIO-501 vs US-RP vs EU-RP, N=216 total, 72/arm) costs $5.2M. They ask: 'Since our Phase 3 trial in Europe uses EU-RP anyway, can't we run a cheap 2-arm PK study (BIO-501 vs US-RP, N=120) and bridge EU-RP purely with analytical chemistry?'\n\n2. Hidden Analytical Lot Drift Alert: CMC just assayed our clinical lots! The commercial US-RP lot we purchased has an measured protein content of 42.4 mg/syringe (+6.0% above nominal 40 mg), whereas our BIO-501 lot measures 39.6 mg/syringe (-1.0%) — a difference of 7 percentage points relative to the labeled amount. How should we account for this in our analysis?\n\n3. Bioanalytical Assay Debate: Our CRO proposes using a standard single anti-idiotype assay calibrated only to BIO-501 to save assay validation time, and running an open-label crossover to cut sample size in half!",
-    "walkthroughZh": "团队需评估省略 EU-RP 臂后的桥接依据、批次含量差异、交叉设计的携带效应和三种制剂的检测可比性。42.4 mg 和 39.6 mg 分别偏离标示量 +6% 和 −1%，相差 7 个百分点。两者含量比 39.6/42.4 约为 0.934，不能直接当作人体暴露比。",
+    "walkthroughZh": "如果省略欧盟参照药（EU-RP）组，现有证据能否支持桥接？请考虑批次间含量差异、交叉设计中的残留效应，以及三种制剂的检测方法是否具有可比性。两批实测含量分别为 42.4 mg 和 39.6 mg，相对标示量的偏差分别为 +6% 和 −1%，相差 7 个百分点。两批含量比为 39.6/42.4 ≈ 0.934，不能直接视为人体暴露量之比。",
     "assetProfile": [
       {
         "label": "Biosimilar Candidate",
@@ -78,7 +78,7 @@
         "group": "Biostatistics",
         "personaTitle": "Senior Director, Biosimilar Biostatistics",
         "quoteEn": "For 72 subjects per arm and a CV of 36%, how sensitive is joint power to a shift in the expected exposure ratio? We need to model all three comparisons and the correlations among endpoints.",
-        "subtextZh": "统计团队希望量化三组比较同时达标的概率，不能用单项比较的把握度代替。",
+        "subtextZh": "统计团队关注三组比较同时达标的概率，单项比较的把握度不能回答这一问题。",
         "validConcernZh": "应事先说明批次代表性、含量匹配范围和分层依据，并评估未匹配批次对结果的影响。",
         "blindSpotZh": "需要同步评估高 ADA 阳性率（>55%）在末端消除期拉大 AUC0-inf 变异的风险，并预留足够的体重分层及样本量冗余。"
       },
@@ -179,7 +179,7 @@
         "task": {
           "id": "C38-E2",
           "simulatorType": "sc_rhuph20_ni_bridge",
-          "startZh": "载入本案参数，恢复比例 1、每组 140，保持两侧输入相同。",
+          "startZh": "载入本案参数。将 F_sc 恢复为 1，每组人数恢复为 140。保持两组剂量相同。",
           "stepsZh": [
             "把 CV 依次改成 28% 和 40%，记录 Cavg 的 90% 下限。",
             "保持 40%，再把每组人数改为 280，复读下限。"
@@ -355,8 +355,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "Zarxio（BLA 125553）与 Amjevita（BLA 761024）是历史背景。BIO-501 的三臂比较和跨区域争议是教学推演，不能从个别产品获批推断其他项目的监管结果。",
-        "titleZh": "三臂 US/EU PK 研究能否支持使用欧洲 III 期数据？",
-        "titleEn": "Evaluating a Three-Arm PK Bridge for the Use of EU Comparator Data Under 351(k)",
+        "titleZh": "美欧参照药与拟申报产品的三组药代比较能否支持使用境外研究数据？",
+        "titleEn": "Can a three-arm PK comparison of US and EU products support use of European phase 3 data?",
         "triggerContextZh": "为节省超过 1 亿美元全球开发成本，公司决定只在斑块状银屑病中开展 1 项采用 EU-RP 作为对照的全球 III 期验证试验，同时申报 FDA 351(k) 与 EMA MAA。但 BIO-501 单剂皮下个体间 AUCinf CV 高达 36% 且健康人单剂 ADA 高达 55%–65%，临床运营试图将 3 臂 PK 桥接样本量压到每臂 45 例（总 N=135）以省钱抢进度。",
         "downstreamCascadeZh": "若任一比较超出预设区间，团队需分析抽样变异、批间差异及 ADA 的影响，并讨论是否补充桥接数据。单项结果无法预判申报结局。",
         "involvedGroups": [
@@ -404,8 +404,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "本案假设 US-RP 与 BIO-501 的实测蛋白含量分别偏离标示量 +6% 和 −1%。含量匹配、分析主次及 ADA 影响是课堂推演，不能归于真实产品的审评结论。",
-        "titleZh": "批次含量匹配与 ADA 对清除率的影响",
-        "titleEn": "Lot protein content and the effect of ADA on clearance",
+        "titleZh": "批次效价匹配与 ADA 对清除率的影响",
+        "titleEn": "Matching batch potency and assessing how ADA affect clearance",
         "triggerContextZh": "研究启动前 3 周，团队复核了商业 US-RP 和 BIO-501 两批产品。两者实测蛋白含量分别为标示量的 106% 和 99%。项目经理提出保留现有批次，依靠统计校正控制差异。现有资料尚不能判断含量差将怎样影响人体暴露。",
         "downstreamCascadeZh": "本案按未校正 PK 进行主分析。含量差异和抽样变异可能影响区间位置，校正分析有助于探索原因，但不能直接替代对实际暴露差异的解释。",
         "involvedGroups": [
@@ -453,10 +453,10 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高浓度无枸橼酸盐抗 TNF 生物类似药（如 40 mg/0.4 mL 高浓度无痛自动注射笔对标老版 40 mg/0.8 mL 含枸橼酸盐原研）商业迭代与 FDA 互换性（Interchangeability）审评演进的高概率衍生情景。",
-        "titleZh": "高浓度无痛处方升级（100 mg/mL 无枸橼酸盐）与自动注射笔 PK/互换性桥接",
-        "titleEn": "High-Concentration Citrate-Free Autoinjector Upgrade: PK Bioequivalence & Interchangeability Readiness",
+        "titleZh": "无枸橼酸盐的 100 mg/mL 制剂及自动注射器桥接时的注射疼痛与药代评估",
+        "titleEn": "Bridging a citrate-free 100 mg/mL formulation and an autoinjector. Assess injection pain, PK and interchangeability",
         "triggerContextZh": "商业部在 Phase 3 中途紧急提出：原研市场已全面转向“高浓度（100 mg/mL，0.4 mL）无枸橼酸盐无痛自动注射笔”，如果 BIO-501 仍按老版 50 mg/mL（0.8 mL）含枸橼酸盐预充针上市将毫无商业份额！CMC 迅速开发出 100 mg/mL 无枸橼酸盐自动注射笔，但临床药理面临两大拷问：高浓度缩体积是否改变皮下吸收速率（Cmax）？若想同步角逐 FDA 互换性（Interchangeable）认定，是否需要额外开展多次切换临床研究？",
-        "downstreamCascadeZh": "高浓度蛋白（100 mg/mL）在皮下间质扩散变慢或局部粘度上升，可能改变 Tmax/Cmax 并使局部注射痛虽下降却在 PK 相似性上出现 8%–10% 漂移；若不提前规划高浓度桥接与互换性策略，产品将在商业化落地即遭淘汰。",
+        "downstreamCascadeZh": "蛋白浓度达 100 mg/mL 时，局部黏度上升或皮下扩散减慢可能影响 Tmax 和 Cmax。即使注射痛减轻，本案仍假设 PK 指标可能偏移 8%–10%，需提前规划高浓度桥接及互换性评估。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
           "Commercial / Medical Affairs",
@@ -502,8 +502,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于抗 TNF 单抗生物类似药全适应症科学外推（由斑块状银屑病外推至炎症性肠病 CD/UC）在 FDA 与 EMA 审评中反复出现的机制焦点（跨膜 TNF 结合、ADCC/CDC 效应功能与 IBD 高炎症清除动力学）的高概率衍生情景。",
-        "titleZh": "从斑块状银屑病向炎症性肠病（IBD）的全适应症科学外推机制攻坚",
-        "titleEn": "Defending Full Scientific Extrapolation from Plaque Psoriasis to IBD (CD/UC) via MoA & PK Similarity",
+        "titleZh": "从斑块状银屑病外推至炎症性肠病需要哪些机制证据？",
+        "titleEn": "What mechanistic evidence supports extrapolation from plaque psoriasis to inflammatory bowel disease?",
         "triggerContextZh": "尽管 3 臂 PK 桥接与斑块状银屑病（PsO）Phase 3 均高度相似，在 351(k) 审评沟通中，胃肠部审评官质疑：抗 TNF 单抗在银屑病中主要依靠中和可溶性 TNFα，但在克罗恩病（CD）与溃疡性结肠炎（UC）中，还高度依赖结合跨膜 TNFα（tmTNF）诱导黏膜 T 细胞凋亡、ADCC/CDC 效应功能以及在低白蛋白高清除状态下的肠道药代动力学。为何不用另做一项 IBD 临床试验？",
         "downstreamCascadeZh": "若外推科学论证包（Extrapolation Justification）仅停留在临床综述层面而缺乏针对 IBD 特有作用机制（tmTNF/FcγRIIIa/ADCC）及 IBD 高清除药代特征的逐条定量映射，FDA 或 EMA 可能扣留高价值的 CD/UC 适应症，令总潜在市场萎缩 >40%。",
         "involvedGroups": [
@@ -516,7 +516,7 @@
           "modelType": "PopPK",
           "questionAnsweredZh": "在 IBD 特有的低白蛋白高分解代谢清除（CL 增高 50%–80%）与高炎症靶点负荷状态下，BIO-501 与原研的 FcRn 结合、线性清除及 TMDD 清除行为是否仍保持完全一致？",
           "clinicalBurdenSavedZh": "评估现有证据能否支持向 CD/UC 外推，并确定是否仍需补充 IBD 临床数据。",
-          "residualRiskZh": "若 BIO-501 糖基化谱中无岩藻糖基化（Afucosylation）比例略偏离原研边界导致体外 FcγRIIIa 结合与 ADCC 活性出现细微差异，将直接成为胃肠审评官狙击 IBD 外推的致命突破口。"
+          "residualRiskZh": "若 BIO-501 的去岩藻糖基化比例偏离参照产品范围，导致体外 FcγRIIIa 结合与 ADCC 活性略有差异，需解释这些变化是否影响向 IBD 外推。"
         },
         "miniDecision": {
           "promptZh": "临床试验来自斑块状银屑病。若拟外推至克罗恩病和溃疡性结肠炎，如何回应对作用机制差异的质疑？",

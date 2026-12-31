@@ -2,9 +2,9 @@
   "id": "C114",
   "order": 114,
   "wave": 14,
-  "titleZh": "人 [14C] AME 物质平衡研究与绝对生物利用度 IV 微示踪（Microtracer）：总放射性回收率 <85% 排查、代谢物谱与 FDA 2024 物质平衡终稿指南",
-  "titleEn": "Human [14C] AME Mass Balance & IV Microtracer Absolute Bioavailability: Troubleshooting <85% Total Radioactivity Recovery, Metabolite Profiling, and FDA 2024 Mass Balance Final Guidance",
-  "subtitleZh": "第 10 天直接回收率为 74.2%（尿 18.4%、粪 55.8%）。如何解释其余 25.8%，设计补充采集，并用静脉微示踪估计绝对生物利用度？",
+  "titleZh": "人体 ¹⁴C 质量平衡研究中的回收率、代谢物谱与静脉微示踪",
+  "titleEn": "Radioactivity recovery, metabolite profiling and IV microtracers in a human ¹⁴C mass balance study",
+  "subtitleZh": "截至第 10 天，累计直接回收给药总放射性的 74.2%（尿 18.4%、粪便 55.8%）。参考 FDA 2024 年指南，分析其余 25.8% 未回收的可能原因，规划补充采集和代谢物鉴定，并设计静脉微示踪研究估计绝对生物利用度。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -33,8 +33,8 @@
   "scenarioDisclaimerZh": "本案例中的靶向抗肿瘤小分子 ONC-114 在人体 [14C]-AME 研究中出现 74.2% 偏低放射性回收率并结合 IV 微示踪 AMS 破局的场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "理解 FDA 2024 终稿建议。理想情况下尿粪总回收超过给药量 90%，连续两个采集日各 24 h 排泄低于给药量 1%。排泄物回收的放射性宜鉴定超过 80%，另需表征占血浆总药物相关暴露超过 10% 的代谢物。",
-    "排查收集时长、漏收、标记位置、容器吸附、提取和其他排出途径。",
-    "评估口服治疗量与静脉微示踪估计 F 和 CL 的条件，核查制剂、给药回收、非临床支持和非线性。仅凭 AUC 不能估计 Vss。"
+    "核查收集时长、样本漏收、标记位置、容器吸附、提取效率和其他排泄途径。",
+    "评估在什么条件下可用口服治疗剂量和静脉微示踪估算绝对生物利用度（F）与清除率（CL）。核查制剂、给药回收率、非临床证据和非线性。仅凭 AUC 无法估算稳态分布容积（Vss）。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -44,7 +44,7 @@
     "timestamp": "Tue 3:45 PM EST • Pre-NDA Clinical Pharmacology Meeting Feedback",
     "urgencyTag": "FDA 2024 Mass Balance Alert",
     "bodyEn": "Sponsor,\n\nWe reviewed the top-line summary of your human [14C]-ONC-114 mass balance study (Study ONC-114-105, N=6 healthy males, 100 uCi oral dose, 10-day confinement). We have two major deficiencies that must be addressed prior to NDA submission per FDA's 2024 Final Guidance on Clinical Pharmacology Considerations for Human Radiolabeled Mass Balance Studies:\n\n1. Unacceptable Total Radioactivity Recovery: Mean cumulative recovery over Days 1–10 was only 74.2% (18.4% urine, 55.8% feces; range 63%–81%), well below the >90% target. Notably, total radioactivity half-life in plasma (t1/2_TRA = 148 h) was about 5.3 times that of unchanged parent ONC-114 (t1/2_parent = 28 h), and Day 10 daily excretion was still 2.4% of dose when subjects were prematurely discharged!\n2. Unresolved Metabolite Identification & Missing Absolute BA: Only 68% of plasma total radioactivity AUC was accounted for by parent + identified metabolites (including a long-lived circulating metabolite M7 at ~14% of TRA!), and no absolute bioavailability (F) or true systemic CL/Vss data were provided because an IV clinical formulation failed solubility development.\n\nPlease propose a scientifically sound remediation strategy to resolve the missing 25.8% radioactivity, definitively quantify M7 under MIST, and characterize absolute bioavailability without delaying your planned Q4 NDA filing.",
-    "walkthroughZh": "第 10 天尿粪累计回收 74.2%，当日仍排出给药量的 2.4%。这提示需调查采集时长和其他损失。另看血浆总放射性 AUC，已鉴定的 68% 包含 M7 的 14%，余下 32% 未鉴定。两类百分比的分母不同。",
+    "walkthroughZh": "截至第 10 天，尿、粪中累计回收的放射性占给药量的 74.2%，第 10 天当天仍排出给药量的 2.4%。请核查采集时间是否足够，以及是否存在其他损失。再看血浆总放射性 AUC。已鉴定成分合计占 68%，其中 M7 占总量的 14%，另有 32% 尚未鉴定。注意区分排泄回收率与血浆成分占比的分母。",
     "assetProfile": [
       {
         "label": "Asset & Clinical Stage",
@@ -81,7 +81,7 @@
         "quoteEn": "Look at the Day 10 excretion rate (2.4%/day) and 148-hour plasma radioactivity half-life! The missing 25.8% wasn't lost in the toilet or expired as 14CO2—the clinical site simply discharged subjects 20 days too early because the protocol capped confinement at Day 10! Also, we need to verify the [14C] label position isn't on a labile methyl group.",
         "subtextZh": "第 10 天仍排出 2.4%，提示可能存在截断。血浆总放射性半衰期 148 h 不能直接换算为排泄物回收率。",
         "validConcernZh": "同步核查 [14C] 标记位置是否存在化学/代谢挥发风险（如脱甲基生成 14CO2），并彻底解析长半衰期循环代谢物 M7 的结构与全血/红细胞分布。",
-        "blindSpotZh": "单靠延长常规 100 µCi 住院收集 35 天不仅伦理/受试者依从性极差，而且常规液闪（LSC）在尾部极低浓度下已跌破定量下限，必须引入高灵敏 AMS + 门诊居家分段收集！"
+        "blindSpotZh": "单靠延长常规 100 µCi 住院收集 35 天不仅伦理/受试者依从性极差，而且常规液闪（LSC）在尾部极低浓度下已跌破定量下限，必须引入高灵敏 AMS + 门诊居家分段收集。"
       },
       {
         "group": "Bioanalytical",
@@ -132,18 +132,18 @@
         "label": "方案 C：花费 12 个月为难溶性 ONC-114 开发环糊精/脂质体静脉治疗剂量制剂并补做 14 天双种属 GLP IV 毒理，随后重做常规两周期交叉绝对生物利用度研究与 35 天全封闭住院 100 µCi 物质平衡研究",
         "summaryZh": "采用笨重的传统开发模式硬刚难溶 IV 处方与 35 天全封闭住院，耗时耗资巨大。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽然最终数据合规，但白白推迟抗肿瘤新药 NDA 申报 12–16 个月，且高浓度环糊精辅料本身可能改变药物血浆分布容积与游离分数，反而扭曲真实 PK。",
+        "regulatoryRiskZh": "虽然最终数据合规，但推迟抗肿瘤新药 NDA 申报 12–16 个月，且高浓度环糊精辅料本身可能改变药物血浆分布容积与游离分数，反而扭曲真实 PK。",
         "scientificCritiqueZh": "在成熟可靠的 IV 微示踪 + AMS 技术（Lappin 2016，已被 FDA 2022/2024 指南广泛认可）面前，为一个纯口服抗癌药专门开发高剂量静脉处方与 GLP IV 毒理完全属于过度工程浪费。",
-        "crossFunctionalImpactZh": "重创项目上市时间表与现金流，且 35 天连续封闭住院极易导致健康受试者中途脱落。"
+        "crossFunctionalImpactZh": "重创项目上市时间表与现金流，且 35 天连续封闭住院容易导致健康受试者中途脱落。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：仅将原研究 10 天的尿粪累计排泄曲线用单指数函数外推至无穷大，将数学外推得到的 93.5% 作为最终「理论回收率」上报，同时用体外 Caco-2 渗透性估算绝对生物利用度替代人体研究",
         "summaryZh": "用纯数学外推伪造回收率并企图以体外估算取代人体绝对 BA，完全回避未知代谢物与首过拆分。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA 2024 物质平衡终稿指南明确禁止用简单曲线外推掩盖低于 90% 的低实测回收率（除非有充分实测尾部数据与明确失踪机理证明），且体外估算无法提供真实系统清除率 CL、Vss 及肝肠首过提取比。",
+        "regulatoryRiskZh": "参照 FDA 2024 年物质平衡终稿，若实测回收率低于 90%，需用末端实测数据和未回收原因支持外推。体外估算也不能直接给出实际 CL、Vss 或肝肠首过提取比。",
         "scientificCritiqueZh": "外推法既无法鉴定血浆中尚未识别的 32% 放射性物质（可能隐藏新的 MIST 活性/毒性代谢物），也无法排除粪便不完全收集或呼出 14CO2 散失等真实质量缺口。",
-        "crossFunctionalImpactZh": "被 FDA 审评员一眼识破后将严重损害申办方 DMPK 数据诚信形象，触发更严厉的全面核查。"
+        "crossFunctionalImpactZh": "被 FDA 审评员识别出后将严重损害申办方 DMPK 数据诚信形象，触发更严厉的全面核查。"
       }
     ]
   },
@@ -258,7 +258,7 @@
         "latex": "F_{\\text{abs}} = \\frac{\\text{AUC}_{0-\\infty,\\text{PO,unlabeled}} / \\text{Dose}_{\\text{PO}}}{\\text{AUC}_{0-\\infty,\\text{IV},^{14}\\text{C-AMS}} / \\text{Dose}_{\\text{IV},\\mu}}, \\qquad \\text{CL}_{\\text{sys}} = \\frac{\\text{Dose}_{\\text{IV},\\mu}}{\\text{AUC}_{0-\\infty,\\text{IV},^{14}\\text{C-AMS}}}, \\qquad F_h = 1 - \\frac{\\text{CL}_{h,b}}{Q_h}, \\quad F_a \\cdot F_g = \\frac{F_{\\text{abs}}}{F_h}",
         "variablesZh": [
           "\\text{Dose}_{\\text{IV},\\mu}：静脉标记母药微示踪量。即使仅 50 µg，若溶解度低于 2 µg/mL，单用该溶媒也需超过 25 mL，须核查无菌制剂、稳定性和给药回收。",
-          "\\text{AUC}_{0-\\infty,\\text{IV},^{14}\\text{C-AMS}}：经液相色谱分离母药峰后通过加速器质谱（AMS）精准测定的静脉标记母药暴露量",
+          "\\text{AUC}_{0-\\infty,\\text{IV},^{14}\\text{C-AMS}}：经液相色谱分离母药峰后，用加速器质谱（AMS）测得的静脉给药标记母药暴露量。",
           "F_a F_g = F_{\\text{abs}}/F_h：估计肝提取率要用扣除肾及其他肝外清除后的肝血液清除率 \\text{CL}_{h,b}，按血液与血浆浓度比校正，不能直接代入全身血浆清除率。"
         ],
         "interpretationZh": "同周期给药可减少周期间变异。剂量归一化 AUC 比仍要求可比较的系统处置，并须区分标记和未标记母药。若存在非线性、时变清除或示踪剂给药时间效应，应另做模型及敏感性分析。"
@@ -352,8 +352,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接基于 FDA 2024 物质平衡终稿指南与经典放射合成经验：若 [14C] 错标在易发生 N-脱甲基、O-脱烷基或脱羧代谢的侧链上，放射性会变成呼出 14CO2 悄然蒸发。",
-        "titleZh": "标记合成预警：把 [14C] 标在 N-甲基侧链上，导致 22% 放射性变身 14CO2 从呼气悄悄逃逸！",
-        "titleEn": "Metabolically Labile [14C] N-Methyl Label Causes 22% Radioactivity Loss as Expired 14CO2",
+        "titleZh": "在 N-甲基位置标记为何可能使 22% 的放射性经呼气排出？",
+        "titleEn": "How an N-methyl radiolabel can lead to loss of 22% of radioactivity in exhaled ¹⁴CO₂",
         "triggerContextZh": "在立项制备第二代分子 ONC-114B 的 [14C] 原料药时，放射化学 CRO 提出：把 [14C] 标在末端 N-甲基上只需 2 步合成、省钱 18 万美元且快 6 周；而标在核心苯环上需要 7 步全合成。然而体外人肝微粒体鉴定早已显示 N-脱甲基是占比 25% 的主要代谢路径！",
         "downstreamCascadeZh": "一旦把 [14C] 标在易脱落的 N-甲基上，脱下来的 [14C]-甲醛迅速氧化成 [14C]-CO2 经肺部呼出，尿粪总回收率注定卡在 70%–75% 无法过关，整场百万美元人体试验彻底作废且必须重做合成！",
         "involvedGroups": [
@@ -364,7 +364,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "在 [14C] 放射合成锁位前，如何以体外人肝细胞代谢谱与大鼠 QWBA/呼气预试验 100% 规避标记位点脱落灾难？",
-          "clinicalBurdenSavedZh": "彻底避免人体物质平衡研究因呼出 14CO2 散失导致回收率 <80% 而被迫全盘返工。",
+          "clinicalBurdenSavedZh": "选择代谢稳定的标记位点，可降低因漏计呼出 14CO2 使表观回收率低于 80%、需要重做物质平衡研究的风险。",
           "residualRiskZh": "若分子存在裂解为两大等重片段的酰胺/酯键，有时甚至需要在人体开展双标记位点评估以确保两半代谢物均可追踪。"
         },
         "miniDecision": {
@@ -374,7 +374,7 @@
               "id": "OPT_A",
               "label": "采用便宜的 N-甲基标记，同时让健康志愿者每天连续佩戴呼吸面罩收集全部呼出气体中的 14CO2 以凑足 90% 回收率",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "呼出 14CO2 不仅在临床上极难连续定量捕集（受试者无法 24 小时戴面罩），更致命的是它丢掉了脱甲基后剩余主体大分子代谢物的全部追踪信号，彻底违背物质平衡查清代谢谱的初衷！"
+              "rationaleZh": "连续 24 小时收集呼出的 14CO2 操作负担较大。更重要的是，脱甲基反应若移除了标记，就无法再用放射性追踪剩余母核衍生的代谢物。"
             },
             {
               "id": "OPT_B",
@@ -400,9 +400,9 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 IV 微示踪 AMS 临床研究中最隐蔽的实操陷阱：微克级（50 µg）疏水小分子极易在静脉输液袋、PVC 管路与注射器表面发生 30%–50% 非特异性吸附，导致实际入血剂量虚低、算出的 F 虚高甚至 >100%！",
-        "titleZh": "IV 微示踪（50 µg）实测绝对生物利用度竟算出 F = 128%——输液管路非特异性吸附酿成惊天乌龙！",
-        "titleEn": "IV Microtracer (50 ug) Yields Impossible F = 128% — Non-Specific Adsorption to Infusion Tubing!",
-        "triggerContextZh": "试跑同步 IV [14C] 微示踪（50 µg）预实验时，按名义配置剂量 50 µg 算出来的绝对生物利用度竟然高达 128%（超过物理极限 100%！）。排查瞬间发现：高度疏水的 ONC-114 在极低浓度（2.5 µg/mL）下，有 34% 的药物静静粘在了普通塑料注射器与延长管内壁上，实际注入受试者静脉的根本不是 50 µg，而是 33 µg！",
+        "titleZh": "静脉给予 50 µg 微示踪剂后表观生物利用度为 128%，如何核查输注管路吸附？",
+        "titleEn": "Apparent bioavailability of 128% after a 50 µg IV microtracer. Check adsorption to the infusion line",
+        "triggerContextZh": "静脉 [14C] 微示踪预实验按名义剂量 50 µg 算得绝对生物利用度为 128%，超过理论上限 100%。核查发现，疏水性较强的 ONC-114 在 2.5 µg/mL 时有 34% 吸附于塑料注射器和管路内壁，实际静脉给药量为 33 µg。",
         "downstreamCascadeZh": "若未做「给药后残留注射器与管路放射性淋洗定量（Residual Dose Assay）」，虚低的实际静脉剂量会令绝对生物利用度 F 与系统清除率 CL 全部系统性虚高 50% 以上，彻底毁掉整套 PBPK 模型！",
         "involvedGroups": [
           "Bioanalytical",
@@ -412,7 +412,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "在微克级疏水 IV 微示踪给药中，如何精准测定「真正进入静脉血管的净剂量」彻底杜绝 F > 100% 假象？",
-          "clinicalBurdenSavedZh": "以简单的配药前兼容性筛选 + 推注后管路淋洗反算，确保一次人体微示踪即可交付绝对精准的 F 与 CL。",
+          "clinicalBurdenSavedZh": "给药前验证材料兼容性，给药后测定管路残留量，可减少剂量误差对 F 和 CL 估计的影响。",
           "residualRiskZh": "须同时控制注射前后配制液的放射化学纯度（≥98%）以防微剂量辐解降解。"
         },
         "miniDecision": {
@@ -434,7 +434,7 @@
               "id": "OPT_C",
               "label": "将算出的 F = 128% 直接按生物利用度上限截尾记作 F = 100% 写入临床总结报告",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "用强行截尾掩盖严重的给药剂量测定偏差，会导致系统清除率 CL 与分布容积 Vss 全部虚高 50%，直接把下游 DDI 与器官损伤 PBPK 模型全盘带偏！"
+              "rationaleZh": "将 F 截至 100% 无法纠正静脉剂量误差。沿用名义剂量可能使 CL 和 Vss 高估约 50%，影响后续 DDI 与器官功能损害的 PBPK 预测。"
             }
           ]
         },
@@ -448,9 +448,9 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "依据 FDA 2024 物质平衡终稿指南对「高全血/血浆分配比（Rb > 2）或红细胞高度亲和药物」必须在物质平衡中同步测定全血总放射性（Whole Blood TRA）的明确警示。",
-        "titleZh": "长半衰期放射性信号在血浆中半衰期 148 h，但全血测定竟暴露红细胞碳酸酐酶高亲和蓄积（全血/血浆比 = 6.5×）！",
-        "titleEn": "Whole Blood vs Plasma Radioactivity Ratio Hits 6.5× — Uncovering Preferential Red Blood Cell Binding",
-        "triggerContextZh": "在延长物质平衡研究中，团队同步测定了全血与血浆总放射性（TRA），意外发现：血浆仅承载了循环总放射性的极小一部分，全血/血浆放射性比值从第 1 天的 1.8 攀升至第 14 天的 6.5！原来长半衰期代谢物 M7 含磺酰胺基团，可逆结合红细胞内高丰度的碳酸酐酶，把红细胞变成了缓慢释放放射性的「巨大储库」！",
+        "titleZh": "血浆半衰期 148 小时、全血与血浆浓度比为 6.5 时，如何评估血细胞中的蓄积？",
+        "titleEn": "A 148-hour plasma half-life and a whole blood-to-plasma ratio of 6.5 suggest accumulation in red cells. Assess carbonic anhydrase binding",
+        "triggerContextZh": "延长物质平衡研究期间，全血与血浆总放射性（TRA）浓度之比由第 1 天的 1.8 升至第 14 天的 6.5。一个可能的解释是，含磺酰胺基团的长半衰期代谢物 M7 可逆结合红细胞中的碳酸酐酶。",
         "downstreamCascadeZh": "若未测定全血 TRA 与全血/血浆比，一方面无法合理解释为何总放射性消除长达 148 小时，另一方面在计算肝提取率 Eh = CL_blood / Q_h 时错用血浆清除率会导致肝首过预测严重失真！",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -476,7 +476,7 @@
               "id": "OPT_B",
               "label": "将红细胞可逆结合机制、全血/血浆比及全血清除率肝提取校正完整写入 NDA 报告，证实无共价加合且临床血液学安全",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既用可逆碳酸酐酶结合彻底打消监管对「反应性代谢物共价结合脏器」的顾虑，又以真实 Rb 精确校正肝首过提取模型，化异常信号为高水准科学加分项！"
+              "rationaleZh": "可逆结合证据有助于解释红细胞内滞留。估计肝提取率时应采用相应分析物的全血与血浆浓度比，并另行评估共价结合的可能性。"
             },
             {
               "id": "OPT_C",
@@ -486,7 +486,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 [14C]-AME 中同步采样全血与血浆测定 Rb(t)；体外验证红细胞洗涤可逆释放率 >92%（排除不可逆共价结合）；PBPK 中采用基于全血的 CL_b 计算真实 Eh 与 Fh。",
+        "quantitativeDesignSpecZh": "在 [14C] AME 研究中同步采集全血和血浆以测定 Rb(t)。红细胞洗涤释放率 >92% 支持以可逆结合为主。在 PBPK 模型中用相应分析物按全血浓度计算的肝清除率（CL_b）估计 Eh 和 Fh。",
         "crossFunctionalAlignmentZh": "DMPK、血液安全评估与临床药理共同在 NDA 2.7.2 阐明红细胞储库机理并核查临床血常规无溶血/贫血趋势。",
         "referenceAnchor": "FDA Human Radiolabeled Mass Balance Guidance (2024 Final); Roffey et al., Drug Metab Rev 2007 (PMID 17364879)"
       },
@@ -496,8 +496,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA 2024 物质平衡终稿指南对「何时用癌症患者替代健康志愿者」以及「如何由粪便原形药反推真实肠道吸收分数 Fa」的审评焦点。",
-        "titleZh": "粪便中测出 32% 原形母药——到底是「未吸收直接拉出」还是「吸收入血后经胆汁/葡糖醛酸水解排回肠道」？",
-        "titleEn": "32% Unchanged Parent in Feces — Unabsorbed Drug or Biliary Excretion Plus Gut Microflora Deconjugation?",
+        "titleZh": "粪便中的原形药占 32%，如何区分吸收不完全、胆汁排泄和葡萄糖醛酸结合物水解？",
+        "titleEn": "Unchanged drug accounts for 32% in feces. Distinguish incomplete absorption from biliary secretion and glucuronide hydrolysis",
         "triggerContextZh": "以下为独立敏感性情景，假设另有证据支持 Fh=0.59，不沿用主线脚本中的肝血液清除率。口服后粪便总放射性占给药量 73%，其中原形母药占给药量 32%。若 F=0.46，如何约束未吸收原形的上限？",
         "downstreamCascadeZh": "若把「吸收入血后经胆汁分泌的葡糖醛酸结合物被肠道菌群水解还原成原形母药」错当成「没吸收」，就会严重低估 UGT 代谢贡献（fm_UGT），进而在 ICH M12 DDI 与肝损评估中漏判关键消除途径！",
         "involvedGroups": [

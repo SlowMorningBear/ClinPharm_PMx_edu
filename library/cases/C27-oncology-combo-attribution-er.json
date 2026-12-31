@@ -2,9 +2,9 @@
   "id": "C27",
   "order": 27,
   "wave": 5,
-  "titleZh": "肿瘤双新药联合同步研发实战：21 CFR 300.50 复方贡献归因、PK 伪协同排雷与二维 E-R 联合剂量优化",
-  "titleEn": "Oncology Novel-Novel Combination Codevelopment: Contribution of Components (21 CFR 300.50), PK Confounding & 2D E-R Optimization",
-  "subtitleZh": "两种均未上市的新靶点小分子（KRAS/SHP2 协同路径）联合在单臂 II 期打出惊艳 52% ORR，却在 EOP2 遭遇 FDA 三连拷问：未证明两药各自贡献、CYP3A4 互相增敏疑为“PK 假协同”、且 3 级毒性叠加导致 48% 患者被迫减量——如何绝处逢生？",
+  "titleZh": "两种在研抗肿瘤药各自的贡献与联合剂量选择",
+  "titleEn": "Component contributions and joint dose selection for two new oncology drugs",
+  "subtitleZh": "KRAS 与 SHP2 抑制剂联合方案在单臂 II 期试验中的 ORR 为 52%，至第 3 周期已有 48% 的患者减量。如何在 II 期结束会议上解释各药的贡献，区分 CYP3A4 相互作用与药效协同，并评估重叠毒性？",
   "difficulty": "Principal",
   "estimatedMinutes": 27,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的双未上市靶向小分子联用项目（KRS-101 + SHP-202）及 EOP2 复方归因审查为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解 FDA 2013 年联合开发指南及固定组合处方药法规 21 CFR ` 300.50 的适用范围，解释为何仅凭联合组数据难以判断两种在研新药各自的贡献。",
-    "学会迅速识别双药联用中最隐蔽的“PK 增敏伪协同”陷阱（A 药抑制 B 药 CYP 清除导致 B 药暴露倍增），并通过游离暴露校准解耦真实药效协同（PD Synergy）与纯 PK 增量。",
-    "掌握二维暴露-疗效与暴露-毒性响应面（2D E-R Surface）及错峰随机析因/剂量优化设计，破解双药 MTD 叠加导致的严重 3 级毒性与相对剂量强度（RDI）崩盘。"
+    "说明 FDA 2013 年联合开发指南和固定组合处方药法规 21 CFR § 300.50 的适用范围，解释为何仅凭联合治疗组数据难以判断两种在研药物各自的贡献。",
+    "识别一种药物抑制另一种药物经 CYP 清除所造成的表观协同。通过匹配游离暴露，区分单纯的 PK 暴露增加与药效学协同。",
+    "当两药剂量均接近各自单药 MTD 时，结合二维暴露–疗效及暴露–毒性响应面，采用错峰给药的随机析因设计或剂量优化设计，处理 3 级毒性和相对剂量强度偏低的问题。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -43,7 +43,7 @@
     "timestamp": "Tue 4:50 PM EST • EOP2 Preliminary Comments",
     "urgencyTag": "FDA EOP2 Combo Clinical Hold Warning",
     "bodyEn": "FDA OCE & OCP EOP2 Comments — Novel-Novel Combination (KRS-101 + SHP-202) in Advanced Solid Tumors:\n\n1. Contribution of Components (2013 Codevelopment Guidance / 21 CFR 300.50): Neither KRS-101 nor SHP-202 is FDA-approved. Your Phase 1b/2 single-arm combo trial (KRS 400 mg QD + SHP 60 mg QD) showed an encouraging 52% ORR, whereas small historical monotherapy cohorts showed 28% ORR (KRS alone) and 6% ORR (SHP alone). Single-arm cross-study comparisons cannot establish SHP-202's independent clinical contribution—nor justify exposing patients to substantial added toxicity.\n\n2. Suspected PK Confounding: Phase 1b sparse PK reveals SHP-202 (a moderate CYP3A4 inhibitor) increased KRS-101 steady-state AUC by ~1.7-fold! Thus, your 52% ORR could merely reflect higher KRS-101 exposure rather than true MAPK-pathway pharmacodynamic synergy.\n\n3. Intolerable Overlapping Toxicity (Project Optimus): Combined Grade ≥3 GI/hepatic/hematologic AEs occurred in 54% of patients, forcing dose reductions in 48% by Cycle 3—yet clinicians have no quantitative guidance on whether to reduce KRS-101 or SHP-202! Provide a randomized factorial/dose-optimization strategy prior to Phase 3.",
-    "walkthroughZh": "两种均未上市的肿瘤靶向新分子（KRS-101 与 SHP-202）联合在单臂 II 期打出耀眼 52% ORR，团队满怀喜悦赴 EOP2，却迎头撞上 FDA OCE 与 OCP 的三记重锤：（1）依据 2013 联合研发指南（21 CFR 300.50），历史单药 SHP-202 仅 6% ORR，单臂联用无法证明 SHP-202 的真实临床贡献；（2）Phase 1b 稀疏 PK 惊现 SHP-202 抑制 CYP3A4 把 KRS-101 暴露推高了 1.7 倍——FDA 怀疑 52% ORR 根本不是通路协同，而是廉价的“PK 增敏假协同”！（3）两药几乎都按近单药 MTD 叠加，导致 54% 患者发生 3 级以上重叠毒性、第 3 周期减量率高达 48%，且完全没有二维 E-R 归因依据告诉医生出毒到底该减哪一个药！",
+    "walkthroughZh": "两款尚未上市的靶向药 KRS-101 和 SHP-202 在单臂 II 期联合治疗中的 ORR 为 52%。鉴于 SHP-202 既往单药 ORR 仅为 6%，FDA 在 EOP2 会议上参照 2013 年联合开发指南及 21 CFR 300.50 对组分贡献的要求，要求说明 SHP-202 对联合疗效的贡献。Ib 期稀疏 PK 数据提示，SHP-202 可能通过抑制 CYP3A4 使 KRS-101 暴露量升至原来的 1.7 倍。单凭这一变化能否解释观察到的缓解率？两药剂量均接近各自单药最大耐受剂量，54% 的患者发生 ≥3 级重叠毒性，到第 3 周期已有 48% 的患者减量。缺少二维暴露–反应分析时，如何判断应先调整哪种药物？",
     "assetProfile": [
       {
         "label": "Novel-Novel Regimen",
@@ -70,16 +70,16 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP, Oncology Clinical Development",
         "quoteEn": "Wait—running a full 4-arm factorial Phase 3 (A+B vs A vs B vs SOC) is ethically impossible and commercially fatal! No IRB or investigator will randomize advanced solid tumor patients to SHP-202 monotherapy when its ORR is only 6%!",
-        "subtextZh": "医学 VP 一针见血指出晚期肿瘤双新药中“完整 4 臂析因设计”的伦理死穴：单药仅 6% ORR 的 SHP-202 绝无可能作为独立对照臂入组 III 期。",
+        "subtextZh": "医学 VP 指出晚期肿瘤双新药中“完整 4 臂析因设计”的伦理死穴：单药仅 6% ORR 的 SHP-202 绝无可能作为独立对照臂入组 III 期。",
         "validConcernZh": "按 FDA 2013 年联合开发指南，若增敏剂的单药活性很低，团队可与审评方讨论是否省略单药组。以 A+B 对比 A 并补充非临床和人体转化 PD 数据，有助于评估 B 的增量价值，仍须说明 A 的贡献和对照的合理性。",
-        "blindSpotZh": "然而，如果直接让 A+B（含 1.7× PK 增敏）去跟常规剂量的 A 单药头对头，FDA 依然会质疑获益来自更高的 A 暴露，必须在设计中通过「暴露匹配（Exposure-Matched）或降档优化剂量」彻底剥离 PK 混杂！"
+        "blindSpotZh": "然而，如果直接让 A+B（含 1.7× PK 增敏）去跟常规剂量的 A 单药头对头，FDA 依然会质疑获益来自更高的 A 暴露，必须在设计中通过「暴露匹配（Exposure-Matched）或降档优化剂量」彻底剥离 PK 混杂。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Senior Director, Clinical DMPK",
         "quoteEn": "Look closely at our exposure-matching math: when paired with SHP-202 (which boosts KRS AUC by 1.35×–1.7×), cutting KRS-101 from 400 mg down to 250 mg QD brings KRS exposure RIGHT BACK to the well-tolerated 400 mg monotherapy level—slashing GI/ALT toxicity while isolating pure SHP-202 pERK-suppression synergy!",
-        "subtextZh": "DMPK 负责人发现了隐藏的“一石二鸟”神来之笔：主动下调联合中 KRS-101 的剂量以抵消 SHP-202 带来的 CYP3A4 增敏！",
-        "validConcernZh": "只要让联合臂中的 KRS 稳态暴露精准匹配单药 400 mg 暴露，不仅立刻大幅削减 54% 叠加毒性，更在科学上铁证如山地剥离了“PK 伪协同”嫌疑！",
+        "subtextZh": "DMPK 负责人发现了隐藏的“一石二鸟”神来之笔：主动下调联合中 KRS-101 的剂量以抵消 SHP-202 带来的 CYP3A4 增敏。",
+        "validConcernZh": "只要让联合臂中的 KRS 稳态暴露精准匹配单药 400 mg 暴露，不仅立刻大幅削减 54% 叠加毒性，更在科学上铁证如山地剥离了“PK 伪协同”嫌疑。",
         "blindSpotZh": "同时还需评估 SHP-202 本身是否也需要从 60 mg 降到 30–40 mg（因为 30 mg 已足以压制 48h pERK 反弹且显著减轻血液毒性）。"
       },
       {
@@ -106,18 +106,18 @@
         "label": "方案 B：直接启动传统 4 臂完整析因 III 期试验（KRS 400 + SHP 60 vs KRS 400 单药 vs SHP 60 单药 vs 标准化疗），以最严苛的统计学析因框架满足 21 CFR 300.50",
         "summaryZh": "严格按经典固定复方析因设计原则纳入全部单药对照臂，试图一步到位在确证性 III 期以最高统计学标准同时证明每一组分贡献及优于标准疗法。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "在晚期实体瘤中将患者随机分入仅有 6% ORR 的 SHP-202 单药臂存在严重伦理障碍（IRB 与 FDA OCE 均不鼓励），且维持未降毒的 400+60 mg 联合方案（48% 减量率）直接触犯 Project Optimus 剂量未优化红线。",
+        "regulatoryRiskZh": "将晚期患者随机分至 ORR 仅 6% 的 SHP-202 单药组需充分的伦理依据。继续使用减量率达 48% 的 400+60 mg 联合方案，也需按 Project Optimus 思路解释剂量优化是否充分。",
         "scientificCritiqueZh": "机械沿用四臂析因设计无法排除 1.7 倍暴露差异的影响。根据 FDA 2013 年联合开发指南，还须结合低单药活性和伦理可行性讨论替代比较。",
-        "crossFunctionalImpactZh": "入组严重受阻（无医生愿签单药 6% 臂），且高脱落率将直接拖垮 III 期总生存/PFS 检验效能。"
+        "crossFunctionalImpactZh": "入组严重受阻（无医生愿签单药 6% 臂），且高脱落率可能影响 III 期总生存/PFS 检验效能。"
       },
       {
         "id": "OPT_C",
         "label": "方案 C：先开展单臂临床前/健康人 CYP3A4 DDI 试验并提高 KRS-101 单药剂量至 680 mg 匹配联用暴露，随后直接以单臂联用加速批准（AA）申报而跳过随机 IIb 期",
         "summaryZh": "通过把单药历史对照扩增至 680 mg 高暴露 KRS 队列来反证非 PK 协同，同时在单臂联用队列中靠更积极的预防性止泻/护肝对症支持压低 48% 减量率，力争直接基于 52% ORR 冲刺加速批准。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "高度违背 FDA 2023 加速批准指南与 2013 联合研发指南：对于非孤儿极罕见肿瘤，FDA OCE 几乎不再接受双未上市新药仅凭非随机历史对照单臂 ORR 获批；且强行把单药推向 680 mg 极易触发难以承受的 3/4 级肝/胃肠毒性。",
+        "regulatoryRiskZh": "参照 FDA 2023 年加速批准指南草案与 2013 年联合开发指南，在非极罕见肿瘤中，仅用历史对照和单臂 ORR 支持两种在研药获批，证据可能不足。将单药增至 680 mg 还可能引起 3/4 级肝脏或胃肠道毒性。",
         "scientificCritiqueZh": "试图用跨研究历史高剂量单药去补救随机对照缺失，无法消除入组基线选择偏倚，也未能给出两药联用二维剂量优化（SHP 30 vs 60 mg）的随机证据。",
-        "crossFunctionalImpactZh": "大概率在 NDA 阶段遭遇 ODAC 惨败或直接收到 Refusal-to-File / CRL。"
+        "crossFunctionalImpactZh": "大概率在 NDA 阶段遭遇 ODAC 失败或直接收到 Refusal-to-File / CRL。"
       },
       {
         "id": "OPT_D",
@@ -126,7 +126,7 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "监管合规路径虽然简单清晰，但 28% 单药 ORR 在现有标准疗法及同类竞品面前缺乏显著临床优势（难以获得加速批准或击败标准化疗 OS），单药独自闯关 III 期失败风险反而极高。",
         "scientificCritiqueZh": "放弃了该通路组合最核心的生物学价值（阻断 SHP2 介导的 48h pERK 反馈耐药逃逸），因噎废食浪费了最强的临床协同信号。",
-        "crossFunctionalImpactZh": "管线价值大幅缩水，延误联合疗法上市 3–4 年以上，彻底错失专利独占期红利。"
+        "crossFunctionalImpactZh": "联合疗法上市可能延误 3–4 年甚至更久，缩短有效专利保护期，降低项目价值。"
       }
     ]
   },
@@ -234,9 +234,9 @@
         "title": "双新药联合二维暴露-疗效（PD Synergy）与独立毒性归因 Logistic 模型",
         "latex": "\\text{logit}\\!\\left(P_{\\text{ORR}}\\right) = \\beta_0 + \\frac{E_{\\max,A}\\cdot \\text{AUC}_A}{\\text{EC}_{50,A}+\\text{AUC}_A} + \\frac{E_{\\max,B}\\cdot \\text{AUC}_B}{\\text{EC}_{50,B}+\\text{AUC}_B} + \\gamma_{\\text{syn}}\\cdot \\text{AUC}_A\\cdot \\text{AUC}_B",
         "variablesZh": [
-          "\\text{AUC}_A：经 SHP-202 CYP3A4 抑制后的实际稳态 KRS-101 暴露（唯有在联合与单药臂保持 \\text{AUC}_A 一致，才能无偏估计 \\gamma_{\\text{syn}} 与 E_{\\max,B}！）",
+          "\\text{AUC}_A：SHP-202 抑制 CYP3A4 后，KRS-101 的稳态暴露。在联合用药与单药组之间匹配 \\text{AUC}_A，有助于区分 PK 相互作用与药效协同，但不能保证 \\gamma_{\\text{syn}} 和 E_{\\max,B} 的估计无偏。",
           "\\gamma_{\\text{syn}}：剥离 PK 增敏后纯粹的通路药效协同项（例如阻断 pERK 反馈重激活的额外缩瘤增益）",
-          "P(\\text{AE}_{\\text{GI/ALT}}) = f(\\text{AUC}_A, \\text{AUC}_B)：分别建立肝酶/腹泻与血小板毒性对两药暴露的偏导斜率，指导临床出现特定毒性时精准减 A 还是减 B！"
+          "P(\\text{AE}_{\\text{GI/ALT}}) = f(\\text{AUC}_A, \\text{AUC}_B)：对腹泻、肝酶升高和血小板毒性分别建模，比较各终点对两药暴露的斜率，为判断应调整哪种药物的剂量提供依据。"
         ],
         "interpretationZh": "若 KRS 与 SHP 暴露高度相关，交互系数可能估计不稳。采用多组配对减少 PK 混杂，报告重叠范围、参数相关性和不确定性。三组均值不足以单独估计含截距、两主效应和交互项的四个参数。"
       }
@@ -301,7 +301,7 @@
         "objectiveZh": "说服医生主动下调联用 KRS 至 250 mg——这不是削弱药效，而是拿掉毒性的“多余暴露”并坐实真实协同",
         "whatToSayEn": "Under dose-proportional PK, 300 mg with 30 mg SHP and 250 mg with 60 mg SHP predict KRS AUC ratios of about 1.01 and 1.06 versus 400 mg alone. We will verify exposure overlap and compare safety and efficacy in the randomized arms.",
         "whyItWorksZh": "把“减量”瞬间反转成“保效、降毒、过 FDA”三全其美的精准工程，临床医生立刻拍手赞成。",
-        "pitfallToAvoidZh": "务必强调：一旦患者在临床中因毒性停用 SHP-202、仅留 KRS-101 单药，CYP3A4 抑制消退后 KRS 需回调至 400 mg 单药剂量，切防意外低暴露！"
+        "pitfallToAvoidZh": "因毒性停用 SHP-202 后，随 CYP3A4 抑制消退重新评估 KRS-101 暴露，并在方案中说明何时可恢复至 400 mg 单药剂量，以免暴露不足。"
       },
       {
         "group": "Biostatistics",
@@ -322,7 +322,7 @@
       "title": "FDA EOP2 Response — Exposure-Matched 3-Arm Randomized Combo Contribution & Optimus Plan",
       "templateType": "FDA EOP2 Novel-Novel Combination Strategy",
       "contentEn": "Sponsor Proposal — Resolving 21 CFR 300.50 Contribution, CYP3A4 PK Confounding & Overlapping Toxicity:\n1. PK confounding. The two combinations target approximate KRS-101 AUC ratios of 1.01 and 1.06 versus 400 mg alone under dose-proportional PK. Confirm individual exposure overlap and residual confounding.\n2. Randomized 3-Arm Phase 2b (N=114, 1:1:1): (Arm 1) KRS-101 400 mg QD monotherapy; (Arm 2) KRS-101 300 mg + SHP-202 30 mg QD; (Arm 3) KRS-101 250 mg + SHP-202 60 mg QD. Per the 2013 Codevelopment Guidance, an inactive SHP-202 monotherapy arm (6% ORR) is omitted based on ethical grounds and mechanistic xenograft/pERK proof-of-concept.\n3. 2D E-R Attribution: Pre-specified 2D logistic E-R models for ORR and organ-specific Grade ≥3 AEs will assess SHP-202 contribution, select the optimal Phase 3 combo dose, and define toxicity-specific single-agent dose reduction rules.",
-      "usageNotesZh": "适用于肿瘤双未上市新药（Novel-Novel Combination）在 FDA EOP2 回复复方贡献法则与剂量优化质询的金牌模板。"
+      "usageNotesZh": "适用于 FDA EOP2 会议，讨论两种在研抗肿瘤药联合使用时各组分的贡献及剂量优化。"
     }
   },
   "citations": [
@@ -353,8 +353,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于肿瘤双新药联合（KRAS/MAPK 抑制剂 + SHP2 抑制剂）同步研发中高频出现的“药代动力学伪协同（PK Pseudo-Synergy）”实战推演：联用药物中效抑制 CYP3A4 使主药暴露虚增 1.7 倍，造成表面 ORR 飙升至 52% 但同步引爆 54% Grade ≥3 重叠毒性与 48% 减量率。",
-        "titleZh": "拆穿“PK 伪协同”陷阱：SHP-202 抑制 CYP3A4 拉升 KRS-101 暴露 1.7 倍的真假协同排雷",
-        "titleEn": "Unmasking PK Pseudo-Synergy: Disentangling SHP-202's 1.7× CYP3A4 Boost on KRS-101 from True PD Synergy",
+        "titleZh": "联用效应来自药效协同，还是 SHP-202 抑制 CYP3A4 后 KRS-101 暴露升高？",
+        "titleEn": "Does the combination show synergy, or does CYP3A4 inhibition by SHP-202 simply raise KRS-101 exposure 1.7-fold?",
         "triggerContextZh": "KRS-101（400 mg QD，CYP3A4 底物，单药 ORR 28%）联合 SHP-202（60 mg QD，中效 CYP3A4 抑制剂，单药 ORR 仅 6%）在单臂 Phase 1b/2 中拿到亮眼的 52% ORR，商业团队欢呼“强强生物协同”！但临床药理检查稳态 PK 后惊出一身冷汗：SHP-202 60 mg QD 将 KRS-101 稳态 AUC 抬高了 1.7 倍（等效于单服 680 mg KRS-101），同步导致 Grade ≥3 重叠 GI/ALT/血细胞减少飙升至 54%、第 3 周期减量率高达 48%。团队必须火速证明这 52% ORR 究竟是真正的 pERK 通路反弹封锁协同，还是昂贵的“CYP3A4 药代助推器（ritonavir-like boosting）”假象！",
         "downstreamCascadeZh": "若未剔除 1.7× PK 助推混杂就盲目以 400+60 mg 推入关键试验，不仅会被 FDA OCE 质疑“多给患者吃一款有毒的 SHP-202 只是为了给 KRS-101 增敏 PK”，而且 54% Grade ≥3 毒性将直接摧毁 III 期治疗持续时间与 PFS。",
         "involvedGroups": [
@@ -402,10 +402,10 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "FDA 2013 年联合开发指南讨论两种或多种新研究药物的共同开发。21 CFR 300.50 涉及固定组合处方药，须单独核对适用性。若单药组缺乏伦理可行性，可结合机制、非临床和人体 PD 证据与 FDA 讨论替代设计，不能假定自动豁免。剂量选择另参照 FDA 2024 年 8 月肿瘤剂量优化终稿指南。",
-        "titleZh": "SHP-202 单药 ORR 为 6%，如何评价各组分贡献及单药组的伦理可行性？",
-        "titleEn": "Satisfying 21 CFR 300.50 Contribution of Components Without an Unethical 6%-ORR SHP-202 Monotherapy Arm",
+        "titleZh": "SHP-202 单药缓解率为 6% 时，如何评估各组分的贡献？",
+        "titleEn": "How can we assess each drug’s contribution when a 6% response rate on SHP-202 alone raises ethical concerns about a monotherapy arm?",
         "triggerContextZh": "KRS-101 与 SHP-202 均为尚未上市的新药。比较 A+B、A 和 B 有助于区分各自贡献，21 CFR 300.50 对固定组合处方药的规定能否直接适用需另行判断。SHP-202 在 I 期单药 ORR 仅 6%，在晚期肺癌或结直肠癌研究中设置该单药组须评估临床均衡、可用治疗和知情同意。",
-        "downstreamCascadeZh": "若未在 EOP1/EOP2 提前以强机理与转化 PD 证据说服 FDA 豁免 SHP-202 临床单药臂，项目要么在 III 期被迫加入昂贵且招不到人的无效单药臂，要么在 NDA 递交时因未能证明 SHP-202 贡献（Contribution of Components）惨遭拒绝批准。",
+        "downstreamCascadeZh": "应在 EOP1/EOP2 讨论机制和转化 PD 证据能否支持省略 SHP-202 单药臂。否则 III 期可能需增加成本高、难招募的单药组，或因组分贡献证据不足影响 NDA 审评。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Preclinical / DMPK / Tox",
@@ -437,7 +437,7 @@
               "id": "OPT_C",
               "label": "坚持在关键 III 期设置完整三臂随机（KRS+SHP vs KRS 单药 vs SHP-202 单药，各 n=180）以满足最字面的析因法则",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "将 180 例晚期肿瘤患者随机分配至已知单药 ORR 仅 6% 的 SHP-202 臂既严重违反赫尔辛基伦理原则，又会导致 IRB 拒批与研究中心拒绝入组。"
+              "rationaleZh": "SHP-202 单药既往 ORR 仅 6%。拟将 180 例晚期肿瘤患者随机分配至该组，需论证临床均衡性及获益–风险，否则可能面临 IRB 质疑和招募困难。"
             }
           ]
         },
@@ -451,8 +451,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自双药联合肿瘤治疗中二维剂量曲面（Dose-Pair Surface）极易引发样本量组合爆炸（3×3=9 组）的经典 Project Optimus 痛点，基于贝叶斯二维剂量发现（BOIN-Comb）与二维暴露-效用曲面（2D E-R CUI）方法推演。",
-        "titleZh": "破解二维剂量曲面组合爆炸：从 9 组析因泥潭收敛至 2 组随机双药配对优化",
-        "titleEn": "Taming 2D Dose-Pair Combinatorial Explosion: Narrowing 9 Factorial Pairs to 2 Randomized Regimens",
+        "titleZh": "用二维剂量应答曲面从 9 种组合中筛选 2 种进行随机比较",
+        "titleEn": "Using a two-dimensional dose–response surface to narrow nine combinations to two randomized dose pairs",
         "triggerContextZh": "即便豁免了 SHP-202 单药臂，两药各自拥有 3 个候选剂量（KRS-101: 200/300/400 mg × SHP-202: 20/30/60 mg）仍构成 3×3 = 9 个二维剂量网格！如果按 Project Optimus 对全部或大半网格开展随机优化，需要超过 300 例患者与 2 年时间。同时两药叠加产生胃肠、肝酶与血细胞减少重叠毒性，需要精准定位二维平面上“高 pERK 持久抑制 + 低重叠毒性”的脊线（ridge）。",
         "downstreamCascadeZh": "若盲目穷举二维网格将耗光公司早期研发预算并错失市场；若草率凭单组小样本主观拍定一组配对进入 III 期，则可能在二维毒效曲面上落入次优区（例如 SHP-202 偏高致肝毒、或 KRS-101 过低致疗效缩水）。",
         "involvedGroups": [
@@ -474,7 +474,7 @@
               "id": "OPT_A",
               "label": "按标准 3×3 析因设计把全部 9 个剂量组合随机各入组 30 例患者（总 N=270）以确保二维曲面零遗漏",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "9 组析因将大量患者暴露于已知过毒（400+60 mg）或欠暴露（200+20 mg）网格中，既不人道又彻底拖垮时间线与研发现金流。"
+              "rationaleZh": "9 组析因设计会让较多患者接受毒性偏高（400+60 mg）或暴露偏低（200+20 mg）的组合，既有伦理风险，也会增加开发时间与成本。"
             },
             {
               "id": "OPT_B",
@@ -500,8 +500,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自双口服新药联合治疗在关键 III 期与 NDA 说明书定稿阶段高频遭遇的实操难题：当出现两药重叠毒性（ALT 升高、腹泻、血细胞减少）时，缺乏基于暴露-毒性归因的“先减哪一个、停一个后另一药暴露骤降怎么办”动态调量算法，导致研究者乱停乱减并引发 FDA 审评质询。",
-        "titleZh": "重叠毒性归因与动态减量联动警报：当停用 SHP-202 导致 KRS-101 暴露意外骤降 30% 时怎么办？",
-        "titleEn": "Overlapping Toxicity Attribution & Dynamic Dose-Modification Cascade When Stopping One Partner Alters the Other's PK",
+        "titleZh": "停用 SHP-202 后 KRS-101 暴露下降 30%，如何区分重叠毒性并调整剂量？",
+        "titleEn": "Attributing overlapping toxicities and adjusting doses when stopping SHP-202 reduces KRS-101 exposure by 30%",
         "triggerContextZh": "在联合 III 期方案与双药 NDA 说明书撰写阶段，临床药理发现一个极易被忽视的“反向 DDI 连锁反应”：按照优化方案，患者常规服用 KRS-101 300 mg + SHP-202 30 mg（此时 SHP-202 使 KRS-101 增幅约 1.35×，折合等效单药 400 mg）。一旦患者出现 SHP-202 特异性视网膜/水肿毒性或重叠 ALT 升高而被迫暂时停用 SHP-202，CYP3A4 抑制解除会在 48–72 小时内令 KRS-101 暴露骤降约 26%（跌回 300 mg 欠暴露区）！反之，如果出现典型 KRS-101 毒性却错减 SHP-202，既未消除主药毒性又丢失了 pERK 防反弹保护。",
         "downstreamCascadeZh": "若 III 期方案与未来两份独立 NDA 说明书（或联合包装）缺乏基于定量 E-R 归因的“分毒性定向减量树”及单药停用后另一药的暴露补偿指引，全球数百家研究中心将陷入混乱随意减停药，严重稀释关键 III 期疗效并拖累 NDA 标签审批。",
         "involvedGroups": [
@@ -529,7 +529,7 @@
               "id": "OPT_B",
               "label": "完全放手由各中心研究者根据个人临床经验自由决定先停或先减哪一款药，不在方案和说明书中做统一规范",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "两款均为全新机制在研药物，研究者根本无法凭直觉判断 1.35× 双向 CYP3A4 解耦后的暴露变化，放任自由调量既会引入巨大中心间变异又会被 FDA 审评拒绝通过第 2 节剂量调整表。"
+              "rationaleZh": "两药均在研，原有的 1.35× 双向 CYP3A4 相互作用解除后，难以凭经验预测暴露。若剂量调整由各中心自行决定，可能增加中心间差异，削弱标签第 2 节调量表的依据。"
             },
             {
               "id": "OPT_C",

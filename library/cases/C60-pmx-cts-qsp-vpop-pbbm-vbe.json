@@ -2,9 +2,9 @@
   "id": "C60",
   "order": 60,
   "wave": 10,
-  "titleZh": "跨试验预测与仿真决策：把握度、确信度与外部验证",
-  "titleEn": "End-to-End PMx Mastery: 1,000-Trial Virtual Phase 3 CTS Assurance, QSP Virtual Populations (VPop) & PBBM Virtual Bioequivalence (VBE)",
-  "subtitleZh": "IMM-900 的团队想把Ⅱ期点估计直接用于Ⅲ期。分别检查参数误差、试验间变异、虚拟人群代表性和制剂外推范围。",
+  "titleZh": "跨试验预测、统计把握度、预测成功概率与外部验证",
+  "titleEn": "Cross-trial prediction, power, assurance and external validation",
+  "subtitleZh": "IMM-900 团队拟将 II 期点估计直接用于 III 期设计。如何评估参数不确定性、试验间变异、虚拟人群代表性和跨制剂外推的适用范围？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部自免口服小分子项目 IMM-900 及其上市前 3 项高风险建模审批关卡为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "固定效应下的设计把握度、预测差值超过目标的概率、统计显著且达到目标的概率是三个不同量。先说明用途，再比较不同样本量。",
-    "确信度是预设成功事件在预测分布上的平均概率。功效曲线并非全域凹函数，传播不确定性可能改变结果的任一方向。",
-    "Rieger 的虚拟人群研究和 FDA 口服 PBBM 草案不规定本案的样本量、成功阈值或统一的虚拟试验次数。"
+    "区分给定效应量下的统计功效、差值超过目标的预测概率，以及结果有统计学显著性且达到目标的概率。先明确用途，再比较样本量。",
+    "解释如何在预测分布下对预设成功事件的概率取平均，得到确信度（assurance）。功效曲线在整个范围内并非凹函数，因此纳入不确定性后估计值可能升高或降低。",
+    "说明 Rieger 等的虚拟人群研究与 FDA 口服制剂 PBBM 指南草案的适用范围。两者均未规定本案的样本量、成功阈值或通用的虚拟试验次数。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 8:30 AM EST • Executive Portfolio Review",
     "urgencyTag": "ICH M15 High-Impact MIDD",
     "bodyEn": "Team,\n\nOur oral TYK2/JAK-pathway small molecule IMM-900 is entering pivotal Phase 3 and commercial scale-up simultaneously. Three modeling deliverables will decide whether we save $28M and 14 months — or get hit by an FDA Refuse-to-File / CRL:\n\n1. Phase 3 Sample Size (CTS): Biostats plugged our Phase 2 point estimate (+18% delta over SOC) into a fixed power formula and told the Board N = 120/arm gives 91% power. Yet our Phase 2 had only N = 40/arm with wide confidence intervals! What is our REAL probability of Phase 3 success once parameter uncertainty and trial heterogeneity are propagated?\n2. QSP Virtual Population (VPop): Our systems biology vendor delivered a 500-patient QSP VPop claiming 100% match to Phase 2 mean cytokine levels to justify a biomarker-selected subpopulation — but we noticed they hand-deleted 80% of simulated trajectories without prevalence weighting or external validation!\n3. Commercial Tablet Scale-Up (PBBM-VBE): CMC widened particle-size D90 spec from 15 µm to 35 µm and wants a PBBM Virtual Bioequivalence (VBE) biowaiver instead of running a $2.5M clinical BE trial — even though our dissolution model has never been tested against a slower/non-BE batch!\n\nAs our Principal PMx lead, give the C-suite an uncompromising ICH M15 credibility triage across all three deliverables!",
-    "walkthroughZh": "口服小分子重磅自免药 IMM-900 同时撞上三大决定 $28M 与 14 个月成败的硬核 PMx 高影响（High-Impact）建模决策：第一，统计部把小样本 II 期点估计直接塞进公式算出了“91% 把握度”，完全无视参数不确定性；第二，外包 QSP 团队手工删掉 80% 轨迹凑出“完美均值匹配”的虚拟人群；第三，CMC 放宽商业片粒径至 35 μm，想在没做过慢溶出批验证的情况下硬申 PBBM 虚拟 BE 豁免！首席 PMx 科学家必须亮出 ICH M15 可信度评估利剑，一针见血给出三大模块的科学真相与落地路线！",
+    "walkthroughZh": "口服小分子药物 IMM-900 的三项建模决策涉及 2,800 万美元和 14 个月的开发周期。第一，统计团队用小样本 II 期的点估计计算出 91% 的把握度，未纳入参数不确定性。第二，外包 QSP 团队为匹配观察均值，剔除了 80% 的模拟轨迹。第三，CMC 团队希望将商业片剂的粒径放宽至 35 µm，在尚未验证慢溶出批次的情况下，用 PBBM 虚拟 BE 结果申请豁免体内试验。请依据 ICH M15，分别评估模型在这三种预期用途下的可信度。",
     "assetProfile": [
       {
         "label": "Asset & Pathway",
@@ -79,7 +79,7 @@
         "quoteEn": "Standard frequentist power at +18% effect size says N = 120/arm hits 91% power. Why is PMx insisting on 1,000-trial Bayesian Assurance simulations that drop our apparent success probability to ~72% and push sample size to N = 175/arm?",
         "subtextZh": "统计 VP 习惯把 II 期点估计当固定真值算样本量，觉得 CTS 贝叶斯确信度过于保守。",
         "validConcernZh": "增加每臂 55 例患者会推高 III 期临床费用约 $14M，需要强有力依据向董事会解释。",
-        "blindSpotZh": "把小样本 II 期（N=40，95% CI 宽达 +5% 至 +31%）的点估计当绝对真值正是药企 III 期惨败率高达 40% 的头号元凶——积分参数不确定性后，N=120/arm 的真实贝叶斯确信度往往不足 72%，远未达到董事会期待的 85% 门槛！"
+        "blindSpotZh": "把小样本 II 期（N=40，95% CI 宽达 +5% 至 +31%）的点估计当绝对真值正是药企 III 期失败率高达 40% 的头号元凶——积分参数不确定性后，N=120/arm 的真实贝叶斯确信度往往不足 72%，远未达到董事会期待的 85% 门槛。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -104,7 +104,7 @@
         "label": "方案 A：全部顺从内部业务诉求——按 N=120/arm 锁定 III 期、直接递交供应商手工筛选的 QSP 虚拟人群、并仅凭 15 µm 单批模型强申 35 µm PBBM-VBE 豁免",
         "summaryZh": "为迎合短线省钱与加速目标，一次性给全部三项高风险模型签字放行递交 FDA。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "三线全线触碰 ICH M15、FDA QM CoE 与 ONDP PBBM 红线，极高概率遭遇 III 期把握度不足失败 + QSP 拒收 + PBBM 豁免被拒强发 CRL！",
+        "regulatoryRiskZh": "按 ICH M15 框架，应分别论证 III 期把握度、QSP 的适用性和 PBBM 豁免依据。证据不足可能引发 FDA QM CoE、ONDP 的质询，甚至导致 CRL。",
         "scientificCritiqueZh": "忽略参数不确定性的条件把握度严重虚高；手工删点 VPop 破坏联合协变量分布；单快释批无法证明 PBBM 对大粒径溶出限速的预测分辨力。",
         "crossFunctionalImpactZh": "短期看似省了 $16M，却把价值 $180M 的 III 期主战与上市窗口推向悬崖。"
       },
@@ -113,7 +113,7 @@
         "label": "方案 B：彻底否定一切高级建模的价值，拒绝 QSP 与 PBBM 投入，所有问题全部改回传统试错型大样本临床试验",
         "summaryZh": "认为 QSP、VPop 与 PBBM 监管风险太高，建议公司全面撤回模型应用，全部改做常规大型人体试验。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽然单个传统试验本身无模型拒收风险，但完全错失 FDA MIDD / QM CoE 明确鼓励的建模减负红利，且仍未解决 III 期样本量不确定性盲点。",
+        "regulatoryRiskZh": "常规试验可以减少对模型的依赖，但仍未解决 III 期样本量的不确定性。可与 FDA MIDD / QM CoE 讨论哪些研究可由模型提供补充证据。",
         "scientificCritiqueZh": "因噎废食放弃了已被 FDA 正式接纳的 CTS 贝叶斯确信度、严谨患病率加权 VPop 与安全空间验证型 PBBM-VBE 工具。",
         "crossFunctionalImpactZh": "浪费数千万美元与 12–18 个月研发周期，大幅削弱公司定量决策竞争力。"
       },
@@ -122,7 +122,7 @@
         "label": "方案 C：只修正 III 期样本量（升级至 N=175/arm），但对 QSP 虚拟人群与 PBBM-VBE 放宽要求，将其标注为“仅供探索性参考”夹带进 NDA",
         "summaryZh": "重点保住 III 期样本量，把有缺陷的 QSP VPop 与未验证 PBBM-VBE 换个温和标题照旧递交 FDA 碰运气。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "把未验证的 PBBM-VBE 递交请求 35 µm 商业规格豁免属于 ICH M15 High-Impact 用途，不可能靠贴“探索性”标签蒙混过关！",
+        "regulatoryRiskZh": "用 PBBM-VBE 申请 35 µm 商业规格豁免，属于 ICH M15 框架下的高影响用途。即使称为探索性研究，也需提供相应验证证据。",
         "scientificCritiqueZh": "未做外部盲态剂量验证的过拟合 QSP 虚拟人群在审评质询（IR）中一问即倒，反而暴露申办方建模质控漏洞。",
         "crossFunctionalImpactZh": "在 NDA 审评中段引爆多轮 ONDP/OCP 密集发补，延误商业放行。"
       },
@@ -181,7 +181,7 @@
       },
       {
         "title": "实验 2 · 样本量加倍能消除异质性吗？",
-        "instructionZh": "将 N 依次调至 120、240，记录每次的 TPP 概率。算概率增加的百分点数。题设中还有 3 个百分点的固定参数标准差，算无抽样误差时的标准差下限 √(6.5² + 3²)。",
+        "instructionZh": "将 N 依次调至 120、240，记录每次的 TPP 概率。参数不确定性的标准差固定为 3 个百分点。假设抽样误差降为零，用 √(6.5² + 3²) 计算剩余的标准差。",
         "takeawayZh": "提高单项研究精度与减少跨试验异质性解决不同问题。",
         "task": {
           "id": "C60-E2",
@@ -189,7 +189,7 @@
           "startZh": "载入本案参数，保持 τ 为 6.5%，只操作「Phase 3 单臂样本量 N」。",
           "stepsZh": [
             "将 N 依次调至 120、240，记录每次的 TPP 概率。",
-            "算概率增加的百分点数。题设中还有 3 个百分点的固定参数标准差，算无抽样误差时的标准差下限 √(6.5² + 3²)。"
+            "参数不确定性的标准差固定为 3 个百分点。假设抽样误差降为零，用 √(6.5² + 3²) 计算剩余的标准差。"
           ],
           "checks": [
             {
@@ -243,7 +243,7 @@
           "f_j(x_i)：关键临床特征与生物标志物的均值、方差及两两相关性矩匹配目标",
           "VBE 示例分别检查 Cmax 和 AUC 的几何均值比区间，另需说明可接受界限、预测误差和适用产品。"
         ],
-        "interpretationZh": "无论是 QSP 虚拟人群加权还是 PBBM-VBE 交叉仿真，其监管可信度的生命线都只有一条：绝不在训练集上自圆其说，必须经受外部未见条件（未见剂量或慢溶出变体批）的严格盲态外推验证！"
+        "interpretationZh": "对 QSP 虚拟人群加权和 PBBM 虚拟生物等效性（VBE）交叉试验模拟，都应使用未参与建模的独立条件检验预测表现，例如在盲态下预测新剂量或溶出较慢批次的结果。"
       }
     ],
     "codeSnippets": [
@@ -337,8 +337,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 FDA PBBM Draft Guidance (Sep 2020) 与 Pepin et al. (J Pharm Sci 2021, PMID 32380182) 行业共识：高影响 PBBM 虚拟生物等效（VBE）用于建立溶出度安全空间（Safe Space）时，必须验证模型对体外溶出变慢如何映射至体内 Cmax/AUC 下降的分辨力（常需临床慢释/非等效变体批验证），且虚拟交叉试验需评估跨多批随机重复（如 ≥10 批）的通过率及个体内部变异（WSV）。",
-        "titleZh": "PBBM 虚拟生物等效（VBE）的“个体内变异（WSV）”与多批重复通过率红线",
-        "titleEn": "Within-Subject Variability (WSV) Calibration & Multi-Trial Pass Rate in PBBM Virtual Bioequivalence",
+        "titleZh": "PBBM 虚拟生物等效性研究的个体内变异与跨批次重复通过率",
+        "titleEn": "Within-subject variability and repeat pass rates across batches in PBBM-based virtual bioequivalence studies",
         "triggerContextZh": "完成溶出变体校准后，CMC 团队仅运行了“1 次” N=24 虚拟交叉仿真（设固定随机种子），得到 Cmax GMR 90% CI 为 [0.82, 1.18]，欢呼通过 VBE 准备直接递交 FDA ONDP！",
         "downstreamCascadeZh": "若未将真实人体交叉试验实测的个体内变异（WSV，如胃排空/肠道 pH 周期波动 CV_intra = 22%）准确输入 PBBM 并运行 ≥10–100 次虚拟重复检验通过率（Power of VBE），FDA ONDP 一复现换个随机种子就可能跌破 0.80 下限！",
         "involvedGroups": [
@@ -371,7 +371,7 @@
               "id": "OPT_C",
               "label": "将虚拟受试者样本量强行放大至 N=200/交叉试验以强行把 90% CI 压进 [0.80, 1.25]",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 明确禁止在 VBE 中虚增不切实际的超大样本量（如 N=200）来掩盖真实点估计漂移；VBE 样本量必须对齐真实标准 BE 试验规模（通常 N=24–36）。"
+              "rationaleZh": "虚拟生物等效性（VBE）试验的样本量需结合目标临床设计论证，本练习参考 N=24–36。扩大至 N=200 可能缩窄区间，却无法纠正点估计偏移或模型偏倚。不能把示例人数视为 FDA 统一规定。"
             }
           ]
         },
@@ -385,9 +385,9 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Rieger et al. (Prog Biophys Mol Biol 2018, PMID 29902482) 与 FDA CDER QM CoE (2024) 虚拟人群评审准则：QSP 虚拟人群（VPop）若未进行全局灵敏度分析（GSA，如 Sobol/PRCC）与未见队列的外部盲态验证，极易陷入高维参数不可识别（Sloppiness）陷阱，在预测新剂量或联合用药时失准。",
-        "titleZh": "QSP 虚拟人群（VPop）的“过度参数化陷阱（Sloppiness）”与盲态外推压力测试",
-        "titleEn": "Diagnosing QSP Parameter Sloppiness via Global Sensitivity Analysis & Blind External Validation",
-        "triggerContextZh": "重构 QSP 虚拟人群时，团队发现模型内有 85 个生物学参数，即便用患病率加权完美匹配了 100 mg 单药 II 期均值与方差，同一套参数却可能存在 3 组完全不同的内部机制权重，对联合用药或 50 mg 低剂量的预测相差高达 25%！",
+        "titleZh": "QSP 虚拟人群的参数可辨识性与盲法预测检验",
+        "titleEn": "Testing parameter identifiability and blinded predictions in a QSP virtual population",
+        "triggerContextZh": "QSP 模型包含 85 个生物学参数。按患病率加权后，模型能重现 II 期 100 mg 单药组的均值与方差。但有 3 组不同的机制权重都能匹配这些数据，对联合治疗或 50 mg 单药的预测却可相差 25%。",
         "downstreamCascadeZh": "如果不先用全局灵敏度分析（GSA）与多条件同时校准收紧关键机理参数，并在未参与拟合的外部队列上做盲态检验，FDA QM CoE 审评官一眼就会看出“多解不可识别”。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -433,8 +433,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：在大型 III 期临床试验仿真（CTS）中，真实世界患者依从性下降（如口服慢性自免药第 24 周漏服率达 15%–20%）与因轻度 AE 引发的提前脱落会实质性削减 ITT 净疗效（Dilution Effect），忽略执行偏离的理想化 CTS 往往高估 III 期把握度 8%–12%。",
-        "titleZh": "将真实世界“不完全依从（Missed Doses）”与脱落机制植入 1,000 次 III 期 CTS",
-        "titleEn": "Embedding Imperfect Medication Adherence & Dropout Dynamics Into 1,000-Trial Virtual Phase 3 CTS",
+        "titleZh": "在 1,000 次 III 期试验模拟中纳入漏服与脱落",
+        "titleEn": "Incorporating missed doses and dropout in 1,000 simulations of phase 3",
         "triggerContextZh": "当团队把 N 提至 175/arm 后，临床运营提醒：同类口服自免药在长期 III 期第 16–52 周平均漏服率达 15%、脱落率达 18%——而此前的 CTS 假设所有患者 100% 每天准时吃药！",
         "downstreamCascadeZh": "如果化合物半衰期偏短（t1/2 ~10 h），连续漏服 2 天就会引发靶点脱抑制与疗效稀释，导致 ITT 净差值从 +18% 缩水至 +14%，把握度再次跌破 80%！",
         "involvedGroups": [
@@ -480,9 +480,9 @@
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：随着 ICH M15 在美/欧/日同步落地，跨国药企递交高影响 CTS/QSP/PBBM 模型时必须交付完整可审计的“代码 + 数据 + 可复现容器/运行说明 + 证据分级声明（MIDD Assessment Summary）”，任何代码不可复现都会导致审评延迟或直接发补。",
-        "titleZh": "ICH M15 全球同步可复现性交付：把 NONMEM/R/GastroPlus 模型打包为 FDA/EMA/PMDA 一键复审资产",
-        "titleEn": "ICH M15 Audit-Ready Reproducibility Packaging Across FDA, EMA & PMDA",
+        "provenanceBasisZh": "对于影响关键决策的 CTS、QSP 或 PBBM 模型，可按 ICH M15 原则准备代码、数据、可复现的运行环境或说明，以及阐述证据的 MIDD Assessment Summary。分别核对美、欧、日的实施要求。结果难以复现可能引发补充资料要求或审评延误。",
+        "titleZh": "为 FDA、EMA 和 PMDA 审评准备可复现的 NONMEM、R 与 GastroPlus 分析",
+        "titleEn": "Preparing reproducible NONMEM, R and GastroPlus analyses for FDA, EMA and PMDA review under ICH M15",
         "triggerContextZh": "距 NDA 递交仅剩 6 周，内部 QA 突击审计发现：供应商交付的 QSP 脚本硬编码了本地 Windows 路径、缺少随机种子，且 PBBM 溶出度拟合与最终报告表格相差 4%！",
         "downstreamCascadeZh": "若带着不可复现的代码与口径不一致的表格递交 eCTD Module 5.3.3.5 / 5.3.4.2，FDA OCP/ONDP 在审评第 30 天就会签发严重技术缺陷 IR，甚至暂停高影响模型审评！",
         "involvedGroups": [

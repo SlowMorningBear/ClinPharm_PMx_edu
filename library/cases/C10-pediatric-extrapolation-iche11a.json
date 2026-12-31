@@ -2,9 +2,9 @@
   "id": "C10",
   "order": 10,
   "wave": 2,
-  "titleZh": "基于 ICH E11A（2024）的儿科外推与体重分段给药设计（免大型儿科三期试验）",
-  "titleEn": "ICH E11A Pediatric Extrapolation: Weight-Tiered SC mAb Exposure Matching & iPSP Strategy",
-  "subtitleZh": "重磅自免单抗需在 FDA EOP2 后 60 天内提交初始儿科研究计划（iPSP）：如何借助 PopPK 异速缩放与体重分段预充笔实现 6–17 岁儿科外推，避免重复 600 例双盲安慰剂对照试验？",
+  "titleZh": "ICH E11A（2024）框架下的儿科外推与分体重段给药",
+  "titleEn": "Pediatric extrapolation and weight-band dosing under ICH E11A (2024)",
+  "subtitleZh": "本项目需在 FDA 的 II 期结束会议后 60 天内提交初始儿科研究计划（iPSP）。异速缩放的 PopPK 模型和分体重段使用的预充式注射笔，能否支持将自身免疫性疾病单抗的疗效证据外推至 6–17 岁患儿，减少重复开展 600 人双盲安慰剂对照试验的必要性？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 20,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的 iPSP 筹备情景（DERM-413）为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握 ICH E11A（2024 终稿）“疾病相似性 × 治疗响应相似性”儿科外推框架，区分完全外推（PK 匹配为主）与部分外推的证据需求。",
-    "精通单抗儿科异速缩放（CL 指数 ~0.75）及如何将连续体重分布离散化为清晰防错的体重分段预充笔方案（Weight-Tiered Dosing），兼顾暴露匹配与商业化器械成本。",
+    "依照 ICH E11A（2024）的儿科外推框架，比较不同人群的疾病特征和治疗反应，区分完全外推与部分外推的证据需求。",
+    "应用儿科单抗异速缩放模型（清除率指数约为 0.75），按体重分段设计预充式注射笔给药方案，兼顾暴露匹配、用药差错风险与器械成本。",
     "核对 PREA 的适用范围与 iPSP 时点。通常在 EOP2 会议后 60 天内提交，另有约定或未召开会议时须核对相应安排。比较低体重儿童的峰值与平均暴露。"
   ],
   "act1Trigger": {
@@ -43,7 +43,7 @@
     "timestamp": "Mon 01:10 PM EST • 30 Days Post-EOP2 (60-Day PREA iPSP Clock)",
     "urgencyTag": "60-Day iPSP Clock",
     "bodyEn": "Hi ClinPharm Team,\n\nPer PREA requirements, our initial Pediatric Study Plan (iPSP) for DERM-413 (anti-IL-4/13 mAb, adult dose 300 mg SC Q2W for moderate-to-severe atopic dermatitis) must be submitted to FDA within 60 days of our EOP2 meeting — that leaves us 30 days!\n\nTwo conflicting proposals are on the table for ages 6 to 17 years (15 kg to ≥60 kg):\n1. Clinical Team's Conservative Option: Run a full 500-patient randomized double-blind placebo-controlled efficacy trial in ages 6–17 using mg/kg weight-based vial dosing.\n2. CMC Device Constraint: Our commercial autoinjectors only exist in TWO fixed strengths — 200 mg and 300 mg. Manufacturing custom pediatric mg/kg vials would add $18M in CMC costs and increase caregiver dosing errors at home.\n\nCan we leverage ICH E11A (finalized Dec 2024) + PopPK allometric exposure matching to propose a streamlined pediatric extrapolation trial using ONLY our existing 200 mg and 300 mg fixed-dose pens across weight tiers?\n— Hannah",
-    "walkthroughZh": "美国 PREA 法规规定初始儿科研究计划（iPSP）须在 EOP2 会议后 60 天内提交 FDA，距截止仅剩 30 天！团队对 6–17 岁（15 至 ≥60 kg）特应性皮炎儿科研发分歧严重：临床团队保守地想做 500 例双盲安慰剂疗效 III 期并用西林瓶按 mg/kg 现场抽药；而 CMC 明确商业化预充注射笔只有 「200 mg 和 300 mg」 两个固定规格，另建西林瓶产线要多花 1,800 万美元且家庭注射极易算错剂量。定量药理能否用 ICH E11A（2024）+ 体重分段暴露量匹配破局？",
+    "walkthroughZh": "按 EOP2 后通常 60 天内提交初始儿科研究计划（iPSP）的安排，距截止还有 30 天。本项特应性皮炎研究面向 6–17 岁儿童和青少年，体重范围从 15 kg 到 ≥60 kg。临床团队拟开展 500 例双盲、安慰剂对照 III 期试验，从西林瓶中按 mg/kg 抽取药液。CMC 现有预充注射笔只有 200 mg 和 300 mg 两种规格，新增西林瓶产线需 1,800 万美元，家庭用药也有剂量换算出错的风险。能否按 ICH E11A（2024）进行儿科外推，并按体重分段匹配暴露？",
     "assetProfile": [
       {
         "label": "Asset & Adult Regimen",
@@ -71,8 +71,8 @@
         "personaTitle": "Pediatric Dermatology Medical Lead",
         "quoteEn": "I don't want to expose hundreds of suffering children to placebo injections if FDA accepts pediatric extrapolation — but I must be sure a 16 kg 6-year-old isn't overdosed on a 300 mg pen!",
         "subtextZh": "儿科医生非常关心低体重儿童使用成人固定规格注射笔是否会出现过度暴露（Safety）或谷浓度跌穿（Efficacy）。",
-        "validConcernZh": "15–<30 kg 儿童如果直接用 300 mg Q2W 会超量 ~2.5 倍！必须通过拉长给药间隔（转为 「Q4W」，即 300 mg Q4W）把平均稳态暴露拉回成人 5th–95th 窗内！",
-        "blindSpotZh": "不一定非要换小剂量规格，调整给药间隔（Q2W → Q4W）同样可以精确折半单位时间给药量！"
+        "validConcernZh": "15–<30 kg 儿童如果直接用 300 mg Q2W 会超量 ~2.5 倍。必须通过拉长给药间隔（转为 「Q4W」，即 300 mg Q4W）把平均稳态暴露拉回成人 5th–95th 窗内。",
+        "blindSpotZh": "不一定非要换小剂量规格，调整给药间隔（Q2W → Q4W）同样可以精确折半单位时间给药量。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -97,7 +97,7 @@
         "label": "方案 A：基于 ICH E11A 儿科外推，仅用现有 200/300 mg 预充笔构建统一 Q2W 两段阶梯（<40 kg 用 200 mg Q2W；≥40 kg 用 300 mg Q2W）+ 精简 PK/安全桥接",
         "summaryZh": "为兼顾零新增器械成本与家庭用药极简防错（避免混用 Q4W 与 Q2W 频次），全年龄段保持与成人一致的 Q2W 给药节拍，以 40 kg 为界切换 200 mg 与 300 mg 现有商业预充笔，并在 iPSP 中依托 ICH E11A 提议单臂精简 PK/安全确认研究（含 52 周扩展随访）。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "极易在低体重边界遭 FDA PeRC 退回修改！按单抗异速缩放（CL ∝ [WT/75]^0.75），15–20 kg 儿童清除率仅为成人的 30%–37%，若继续给予 200 mg Q2W，其稳态 Cavg 将高达 177–220 µg/mL，直接冲破成人第 95 百分位上限（171 µg/mL）。",
+        "regulatoryRiskZh": "按 CL ∝ [WT/75]^0.75 估算，15–20 kg 儿童清除率为成人的 30%–37%。若给予 200 mg Q2W，稳态 Cavg 预计为 177–220 µg/mL，超过成人第 95 百分位（171 µg/mL）。需向 FDA PeRC 说明低体重组的风险。",
         "scientificCritiqueZh": "仅通过剂量规格（300→200 mg，仅降 33%）无法抵消 15–<30 kg 体重骤降带来的清除率折半，必须通过延长给药间隔（Q2W→Q4W）实现等效 50% 单位时间给药量折减。",
         "crossFunctionalImpactZh": "虽短期迎合了“单一 Q2W 频次”的直觉便利，但会被 FDA 要求补充低体重减量规格或重算分层方案，耽误 iPSP Agreed 节点。"
       },
@@ -106,7 +106,7 @@
         "label": "方案 B：基于 ICH E11A 外推，用现有 200/300 mg 笔设三段阶梯（15–<30 kg: 300 Q4W；30–<60 kg: 200 Q2W；≥60 kg: 300 Q2W）+ 精简桥接",
         "summaryZh": "按体重调整规格和给药间隔。面板的 12 个固定体重点均在参考窗内，模拟个体仍有越界。建议在 iPSP 中安排分层 PK、PD 确认和 52 周安全随访。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "精准对标 Dupixent (BLA 761055) 6–17 岁获批方案并严格契合 ICH E11A（2024 年 12 月 FDA 终稿）“疾病与 E-R 相似性驱动暴露匹配”的核心审评标准，极易首轮达成 iPSP Agreed。",
+        "regulatoryRiskZh": "可参考 Dupixent（BLA 761055）6–17 岁方案与 ICH E11A（FDA 2024 年 12 月终稿）。需以疾病及暴露–反应关系的相似性支持 iPSP 中的暴露匹配方案。",
         "scientificCritiqueZh": "以 300 mg Q4W 化解 15–<30 kg 低体重暴露飙升，同时以 200 mg Q2W 承接 30–<60 kg 中间过渡带，在零额外制剂开发的约束下最小化分段边界的锯齿跳变。",
         "crossFunctionalImpactZh": "同步满足 CMC（免建西林瓶产线省 $18M）、儿科临床（大幅削减儿童安慰剂暴露与家庭算量差错）及 FDA PeRC 的伦理与科学双重要求。"
       },
@@ -115,9 +115,9 @@
         "label": "方案 C：≥30 kg 统一沿用成人 300 mg Q2W，15–<30 kg 改由门诊按 4 mg/kg Q2W 现场分装给药，并在 iPSP 中申请以 16 周纯 PK 暴露匹配研究豁免 52 周长期儿科安全随访",
         "summaryZh": "以“高体重段与成人无缝衔接 + 低体重段按 mg/kg 精确滴定”兼顾给药精度与免建商业西林瓶产线，同时援引 ICH E11A 完全外推概念，提议仅靠 16 周稀疏 PK 桥接验证暴露一致性即可直接支撑 6–17 岁 sBLA 获批。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "三重监管硬伤：（1）30–<40 kg 儿童直接用 300 mg Q2W 仍会逼近或突破 171 µg/mL 上限；（2）预充注射笔现场二次分装严重违背 FDA 器械人因工程与无菌给药规范；（3）即便 ICH E11A 支持疗效外推，FDA PeRC 仍强制要求慢性自免儿科药提供 52 周长期安全性、生长发育及疫苗应答数据，纯 16 周 PK 研究必遭否决。",
+        "regulatoryRiskZh": "30–<40 kg 儿童用 300 mg Q2W 时可能接近或超过 171 µg/mL。现场分装预充笔涉及无菌操作和人因风险。即使 ICH E11A 支持疗效外推，单做 16 周 PK 也无法覆盖本案拟议的 52 周安全性、生长发育及疫苗应答评估。",
         "scientificCritiqueZh": "误将 ICH E11A 的“疗效外推（Efficacy Extrapolation）”混同为“安全性豁免”，忽略了儿童生长发育与免疫系统成熟期的特有安全验证需求。",
-        "crossFunctionalImpactZh": "iPSP 被直接驳回重报，且临床中心现场分装方案难以通过医院药房与商业化上市审评。"
+        "crossFunctionalImpactZh": "iPSP 可能需要修改后重报。现场分装也可能引起医院药房和上市审评方的疑问。"
       },
       {
         "id": "OPT_D",
@@ -180,14 +180,14 @@
       },
       {
         "title": "实验 2 · 分层边界的跳变与窗外读数相同吗？",
-        "instructionZh": "查看 29 kg 与 30 kg 两根相邻柱的提示，分别记录 Cavg，并与窗口上界比较。把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。",
+        "instructionZh": "用鼠标悬停或轻触 29 kg 和 30 kg 两根柱，读取 Cavg 并与上界比较。若无法查看提示，可按 0.64 × 剂量（mg）÷ [0.14 × (体重 kg / 75)^0.75 × 间隔天数] 计算 Cavg（µg/mL）。把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。",
         "takeawayZh": "检查分段函数时要分别记录不连续性和是否越界。",
         "task": {
           "id": "C10-E2",
           "simulatorType": "pediatric_allometry",
           "startZh": "载入本案参数，保持三段输入不动，先核对 θ_allom 为 0.75。",
           "stepsZh": [
-            "查看 29 kg 与 30 kg 两根相邻柱的提示，分别记录 Cavg，并与窗口上界比较。",
+            "用鼠标悬停或轻触 29 kg 和 30 kg 两根柱，读取 Cavg 并与上界比较。若无法查看提示，可按 0.64 × 剂量（mg）÷ [0.14 × (体重 kg / 75)^0.75 × 间隔天数] 计算 Cavg（µg/mL）。",
             "把清除率异速缩放指数改到 1.00，记录匹配率并找出红柱所在的两个体重点。"
           ],
           "checks": [
@@ -337,10 +337,10 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Dupixent（dupilumab，BLA 761055，2017 年起陆续获批成人、青少年、6–11 岁及 6 个月–5 岁特应性皮炎）真实 FDA 审批与 USPI Section 2 体重分段给药先例，并结合 ICH E11A（2024 终稿）儿科外推框架：仅用 200 mg 与 300 mg 商业化预充笔即可通过体重分段实现全年龄段精准暴露匹配。",
-        "titleZh": "仅用 200/300 mg 商业化预充笔的体重分段边界优化与 TMDD 谷浓护栏",
-        "titleEn": "Weight-Tiered Dosing Cutoffs & TMDD Trough Guardrails Using Fixed 200/300 mg Commercial Pens",
+        "titleZh": "在谷浓度附近出现靶介导药物处置时，怎样为 200 mg 和 300 mg 注射笔划分体重组？",
+        "titleEn": "Setting weight bands for 200 and 300 mg pens while accounting for TMDD at trough",
         "triggerContextZh": "商业与 CMC 明确表态绝不开发 100 mg 或 150 mg 新规格预充笔，DERM-413 儿科（6–17 岁，15 kg 至 ≥60 kg）只能使用成人已有的 200 mg 与 300 mg 笔。儿科医学团队担心：在 30 kg 边界（例如 29 kg 给 300 mg Q4W vs 31 kg 给 200 mg Q2W）是否存在暴露断崖或非线性 TMDD 谷底跌穿风险？",
-        "downstreamCascadeZh": "若体重切点或给药间隔设计不当，会导致 15–20 kg 儿童暴露远超成人 95 百分位安全上限（171 µg/mL），或使 28–29 kg 儿童在 Q4W 末期进入非线性靶点介导清除区（TMDD）导致皮损复发，触发 FDA 拒绝全外推而要求加做儿科剂量探索试验。",
+        "downstreamCascadeZh": "体重分界或间隔不当时，15–20 kg 儿童的暴露可能超过成人第 95 百分位（171 µg/mL）。28–29 kg 儿童在 Q4W 末期则可能进入非线性靶点介导清除区，出现皮损复发。这可能限制疗效外推并增加补做儿科选量试验的需要。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
           "Clinical Development (MD)",
@@ -385,9 +385,9 @@
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 Dupilumab（BLA 761055）向 6 个月–5 岁婴幼儿（5–<15 kg 及 15–<30 kg）拓展时的真实临床药理调整：FDA 审评与最终 USPI 明确对 6 个月–5 岁婴幼儿取消首剂加倍负荷剂量（直接给予 200 mg Q4W 或 300 mg Q4W），以防极低体重婴幼儿初始峰值暴露过高。",
-        "titleZh": "向 6 个月–5 岁低龄婴幼儿下探：为何必须取消负荷剂量以严控峰值安全窗",
-        "titleEn": "Extending Down to 6 Months–5 Years Infants: Omitting Loading Dose to Guard Peak Exposure Ceiling",
+        "provenanceBasisZh": "以 dupilumab（BLA 761055）特应性皮炎用法为例，美国标签对 6 个月–5 岁儿童未设加倍负荷剂量。5–<15 kg 采用 200 mg Q4W，15–<30 kg 采用 300 mg Q4W。本案以此讨论如何限制低体重患儿的初始峰暴露。",
+        "titleZh": "6 月龄至 5 岁儿童不用负荷剂量时的峰浓度",
+        "titleEn": "Assessing peak exposure without a loading dose in children aged 6 months to 5 years",
         "triggerContextZh": "在锁定 6–17 岁方案后，FDA 儿科审评委员会（PeRC）及 EMA PDCO（PIP 审查）要求在下一阶段补齐 6 个月–5 岁中重度特应性皮炎婴幼儿（体重最低至 5–8 kg）方案。儿科项目组起初机械沿用了 6–17 岁的“双倍负荷剂量”思路，计划对 5–<15 kg 婴幼儿首日给予 400 mg 负荷剂量。",
         "downstreamCascadeZh": "对于体重仅 6–8 kg 的 6 个月婴儿，单次给予 400 mg 负荷剂量（相当于 50–67 mg/kg！）将使首剂 Cmax 与初期 AUC 飙升至成人稳态上限的 2.5 倍以上，不仅触发 PeRC 强烈安全质询，还可能因单次注射两针预充笔造成婴儿剧烈疼痛与家长脱落。",
         "involvedGroups": [
@@ -414,7 +414,7 @@
               "id": "OPT_B",
               "label": "在 6 个月–5 岁低龄段直接放弃外推并向 PeRC/PDCO 申请全面儿科豁免",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "特应性皮炎在 6 个月–5 岁婴幼儿发病率极高且临床未满足需求迫切，FDA PREA 与 EMA PIP 绝不会豁免该年龄段，盲目申请豁免只会导致申报被打回。"
+              "rationaleZh": "6 个月–5 岁儿童中特应性皮炎常见，未满足需求较大。依据美国 PREA 或欧盟 PIP 框架申请该年龄段豁免，需要充分理由。"
             },
             {
               "id": "OPT_C",
@@ -434,8 +434,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 ICH E11A 儿科临床药理执行与欧盟/美国伦理委员会（IRB/EC）严格采血量限制（通常单次 ≤1% 或 4 周内 ≤3% 总血容量）的高概率临床运营与生物分析衍生情景。",
-        "titleZh": "儿科 IRB 采血红线突围：D-最优稀疏微采血与 PK/ADA 样本优先级博弈",
-        "titleEn": "Pediatric IRB Blood-Volume Cap: D-Optimal Sparse Micro-Sampling vs PK/ADA Assay Prioritization",
+        "titleZh": "在儿科采血次数限制下，如何用 D 最优微量采样安排 PK 和 ADA 检测？",
+        "titleEn": "D-optimal microsampling within pediatric IRB limits. Which PK and ADA samples take priority?",
         "triggerContextZh": "儿科临床运营在启动 6–11 岁（15–30 kg）外推 PK/安全性研究时遭遇多家中美欧核心儿科医院 IRB 阻拦：原方案设计单名患儿 16 周内采血 9 次、总计 48 mL（用于 PK、ADA、NAb、TARC/IgE 生物标志物），超出 15 kg 儿童 4 周总血容量 3%（约 36 mL）的伦理上限。",
         "downstreamCascadeZh": "若盲目删减关键吸收峰或稳态谷浓采血点，儿科 PopPK 将无法准确估计 ka、CL 及非线性 TMDD 参数，进而破坏 ICH E11A 暴露匹配证据链；反之若拒绝缩减采血量，伦理审批停滞将直接延误儿科入组 6–9 个月。",
         "involvedGroups": [
@@ -483,8 +483,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于儿科皮下自动注射笔真实世界用药差错（体重跨越 30 kg/60 kg 临界点换档时机不明、预充针 vs 自动注射笔人因工程与生物利用度桥接）的高概率 FDA 审评及标签撰写衍生情景。",
-        "titleZh": "成长中儿童跨体重档位换药规则与自动注射笔人因/PK 桥接标签攻坚",
-        "titleEn": "Mid-Treatment Weight-Tier Transition Rules & Autoinjector Human-Factors / PK Bridging",
+        "titleZh": "随儿童生长更新体重分组，结合人因与药代证据评估自动注射器的桥接",
+        "titleEn": "Updating weight bands as children grow and bridging autoinjector use with human factors and PK evidence",
         "triggerContextZh": "在儿科 sBLA 递交前，FDA DMEPA（用药差错预防与分析部）与临床药理审评官联合提出两项实操隐患：（1）商业部希望 6–11 岁同步上市自动注射笔（AI），但儿科试验用的是预充注射器（PFS），儿童薄皮下脂肪层中 AI 高压注射是否会误入肌层改变 F_SC？（2）长期用药患儿体重从 29 kg 长到 31 kg 时，何时从 300 mg Q4W 切换为 200 mg Q2W 且是否需要再次给予负荷剂量？",
         "downstreamCascadeZh": "若缺乏清晰跨档切换模拟依据，USPI Section 2 极易被临床医生误解为“换档须重给 400 mg 负荷剂量”，引发急性过量或漏药；而自动注射笔若未证明与 PFS 暴露等效，6–11 岁群体将被限用 PFS 从而丧失商业优势。",
         "involvedGroups": [

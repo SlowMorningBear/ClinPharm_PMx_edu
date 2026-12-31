@@ -2,9 +2,9 @@
   "id": "C25",
   "order": 25,
   "wave": 5,
-  "titleZh": "肿瘤 TGI-OS 联合建模实战：如何从 8 周缩瘤轨迹（TSR/kg）预测 III 期总生存风险比与 Go/No-Go 决策",
-  "titleEn": "Oncology TGI-OS Joint Modeling: Predicting Phase 3 Overall Survival HR from Early Tumor Growth Inhibition Dynamics",
-  "subtitleZh": "抗实体瘤新机制单抗在随机 II 期中 ORR 仅比标准疗法高 6%（不具显著性），但肿瘤生长抑制（kg）斜率明显放缓——高管要求在 18 个月 OS 成熟前拍板是否豪赌 2 亿美元 III 期，如何用 Claret/Bruno TGI-OS 联合模型给出严谨 Go/No-Go？",
+  "titleZh": "用前 8 周肿瘤动力学预测 III 期生存结局",
+  "titleEn": "Predicting phase 3 survival from 8 weeks of tumor growth data",
+  "subtitleZh": "一项随机 II 期试验中，新抗体组客观缓解率（ORR）比标准治疗组高 6 个百分点，差异无统计学显著性，但肿瘤生长较慢。18 个月总生存期数据尚未成熟，Claret 和 Bruno 等提出的肿瘤生长抑制与生存模型能否为耗资 2 亿美元的 III 期试验提供决策依据？",
   "difficulty": "Principal",
   "estimatedMinutes": 26,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的免疫调节单抗 ONC-415 及随机 II 期提前 Go/No-Go 投资决策为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解为何实体瘤免疫治疗中传统二分类 RECIST ORR 常低估真实总生存（OS）获益，而连续纵向肿瘤负荷动态（特别是净生长速率 log(kg) 与第 8 周缩瘤率 TSR）拥有显著更高的 OS 预测效能。",
-    "掌握 Claret/Bruno 肿瘤生长抑制（TGI）与参数化/联合生存模型（TGI-OS Joint Model）的数学耦合及常见陷阱（如二阶段法引入的测量误差/不朽时间偏倚 Immortal Time Bias）。",
-    "学会在随机 II 期中期（OS 成熟度仅 25%）通过历史对照校准与外部验证（Posterior Predictive Check）评估 III 期 OS 风险比（HR）后验分布与成功概率（PoS），精准防范“盲目乐观扩研”或“错杀潜在重磅免疫药”。"
+    "解释二分类 RECIST 缓解指标为何可能遗漏免疫治疗对生存的影响。比较其与纵向肿瘤指标（如生长速率的对数 log(kg) 和第 8 周缩瘤率 TSR）预测生存的能力。",
+    "将 Claret/Bruno 肿瘤生长抑制（TGI）模型与参数生存模型结合或开展联合建模。识别两阶段分析中的测量误差和不死时间偏倚。",
+    "在随机 II 期试验的早期期中分析中（OS 成熟度约 25%），通过历史数据校准、外部验证和后验预测检验，估计 III 期 OS 风险比的分布和试验成功概率。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -43,7 +43,7 @@
     "timestamp": "Wed 3:00 PM EST • Portfolio Go/No-Go Gate",
     "urgencyTag": "Phase 3 $220M Go/No-Go Gate",
     "bodyEn": "Portfolio Investment Committee (PIC) Briefing — ONC-415 + Docetaxel vs Docetaxel in 2L NSCLC (N=120, 1:1):\n\nAt the Week-24 interim readout (OS maturity only 28%; median follow-up 7.5 months):\n- Confirmed ORR: 24% (ONC-415) vs 18% (Control) [Δ +6%, p = 0.41]\n- Median PFS: 4.9 vs 4.2 months [HR = 0.86, 95% CI: 0.58–1.28]\n- Immature OS: HR = 0.79 (only 34 deaths; 95% CI: 0.40–1.55 — completely uninformative)\n\nHOWEVER, longitudinal CT tumor sum-of-longest-diameters (SLD) scans through Week 24 show a striking divergence in post-nadir tumor regrowth kinetics: estimated median tumor growth rate kg is 0.028/week on ONC-415 vs 0.049/week on Control (a ~43% slowing of tumor regrowth, even in RECIST Stable Disease patients!).\n\nCompetitor Y starts its Phase 3 next quarter. Waiting 12 more months for mature Phase 2 OS forfeits first-to-market advantage, yet launching a $220M Phase 3 on NS ORR/PFS risks a catastrophic late-stage failure. PIC asks Clinical Pharmacology & Biostatistics for a formal quantitative recommendation within 10 days.",
-    "walkthroughZh": "二线非小细胞肺癌（2L NSCLC）新机制免疫单抗 ONC-415 在 120 例随机 II 期中期读出令人纠结的数据：ORR 仅提升 6%（p=0.41）、PFS HR = 0.86 不显著、OS 仅成熟 28%（34 例死亡，置信区间宽到毫无意义）。按照传统 RECIST 逻辑似乎应该立即叫停或苦等 12 个月；但纵向 CT 瘤体直径扫描揭示了惊人线索——即便在未达 PR 的疾病稳定（SD）患者中，试验组的肿瘤再生长速率 「kg 竟然比对照组足足放缓了 43%」（0.028 vs 0.049 /周）！竞品下季度就要开 III 期，此刻是否动用 TGI-OS 联合模型押注 2.2 亿美元提前启动 III 期，成为药企投资委员会最硬核的定量生死抉择。",
+    "walkthroughZh": "在 120 例接受二线治疗的非小细胞肺癌患者中，ONC-415 随机 II 期试验的期中结果显示，ORR 提高 6 个百分点（p=0.41），PFS 的 HR 为 0.86，差异无统计学意义。OS 数据成熟度仅 28%（34 例死亡），置信区间较宽。按常规，团队可能终止开发或再等 12 个月。但连续 CT 检查提示，即使在未达到部分缓解标准的疾病稳定患者中，试验组肿瘤再生长速率也比对照组低 43%（kg 分别为每周 0.028 和 0.049）。竞品下季度将进入 III 期。TGI–OS 联合模型能否支持提前投入 2.2 亿美元启动 III 期？",
     "assetProfile": [
       {
         "label": "Asset & Trial",
@@ -80,7 +80,7 @@
         "quoteEn": "Remember atezolizumab and nivolumab in 2L NSCLC—modest ORR gains translated into huge OS wins because IO slows tumor growth rate long-term! If our TGI-OS model predicts OS HR 0.72, let's trigger full Phase 3 enrollment immediately!",
         "subtextZh": "临床高管援引经典 PD-1/PD-L1 历史先例，渴望立刻把 kg 放缓转化为全速启动 700 例 III 期试验的通行证。",
         "validConcernZh": "免疫疗法确实屡见“PFS/ORR 平淡但 OS 显著获益”的延迟效应，纵向瘤体增长率 kg 捕捉的正是这种持续免疫制动。",
-        "blindSpotZh": "单靠 120 例 Phase 2 内部估算的 kg 不确定性依然很大（且未验证在非 PD-1 新机制靶点中 log(kg)→OS 的映射斜率是否与历史 IO 完全一致！），一步砸入全量 700 例风险极高。"
+        "blindSpotZh": "单靠 120 例 Phase 2 内部估算的 kg 不确定性依然很大（且未验证在非 PD-1 新机制靶点中 log(kg)→OS 的映射斜率是否与历史 IO 完全一致），一步砸入全量 700 例风险极高。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -97,16 +97,16 @@
         "label": "方案 A：以二阶段法（Two-Stage）将 Phase 2 个体 EBE kg 代入历史 NSCLC 免疫药 Cox OS 模型，预测 OS HR ≤ 0.73 后立即全额批准启动 700 例传统 III 期试验",
         "summaryZh": "利用既有 NSCLC 历史数据库迅速拟合二阶段 TGI-OS 映射并立即启动全规模 III 期抢占市场先发窗口，同时同步推进商业化生产准备。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "虽不直接违反监管规定，但二阶段 EBE 映射忽略了早期死亡信息性删失与新机制外推不确定性，易将真实 OS HR 高估 0.08–0.12，导致 2.2 亿美元 III 期高概率折戟。",
+        "regulatoryRiskZh": "两阶段 EBE 映射忽略早期死亡带来的信息性缺失及跨机制外推的不确定性。本案估计 OS HR 可能被高估 0.08–0.12，误判疗效将影响 2.2 亿美元的 III 期投资决策。",
         "scientificCritiqueZh": "二阶段法把带有误差和收缩（Shrinkage）的个案估计值当真值代入生存方程，且在仅 28% OS 成熟度、120 例小样本下未将新机制（非 PD-1）斜率迁移不确定性纳入后验预测区间。",
-        "crossFunctionalImpactZh": "一旦 III 期中期 futility 失败，将造成公司级现金流与管线信誉重创。"
+        "crossFunctionalImpactZh": "若 III 期在期中分析时因无效而终止，可能影响公司现金流和其他项目的可信度。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：采用防偏倚联合似然（Joint TGI-OS）模型并结合历史 2L NSCLC 外部留一法校准，以“预测 OS HR 后验分布 + 分阶段无缝风险门控（Phase 2/3 适应性启动）”决策",
         "summaryZh": "构建同时拟合纵向 SLD 与死亡事件时间的 Joint TGI-OS 模型，利用 8 项历史 2L NSCLC 试验开展留一法校准（纳入机制外推方差与样本量不确定性）计算 III 期 OS 成功概率（PoS）；若预测 OS HR 90% 预测区间上界可控，则批准“有限资本启动 Phase 3 筹备 + 设定 Phase 2 OS 达 55% 成熟度（约 5 个月后）的前瞻复核门控”再全面放开 700 例入组。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "严格契合 ICH M15 (2026) 可信度框架（Credibility Assessment）与 FDA MIDD 审评理念：诚实量化模型不确定性、消除二阶段偏倚，同时保留 OS 作为 III 期确证性金标准终点。",
+        "regulatoryRiskZh": "可按 ICH M15（2026）可信度框架和 FDA MIDD 思路量化模型不确定性、降低两阶段分析偏倚，保留 OS 作为 III 期确证终点。",
         "scientificCritiqueZh": "联合模型可在假设成立时减轻死亡导致的肿瘤测量中断偏倚，仍需核查退组机制与时间起点；通过历史留一法外部校准并计入跨机制外推方差，将“模型辅助提速”与“短周期 OS 实证复核门控”精准耦合，兼顾竞品时间窗与资本风控。",
         "crossFunctionalImpactZh": "比死等 12 个月抢回 6–7 个月先发时间，却将 2.2 亿美元前期风险敞口压缩至不足 15%，赢得统计、临床与投资委员会全票认可。"
       },
@@ -224,7 +224,7 @@
         "variablesZh": [
           "Y(t)：纵向 CT 测得靶病灶最长径之和（SLD，mm）",
           "k_g：治疗后肿瘤净再生长速率（/week）——在多项跨瘤种大型 TGI-OS 荟萃分析中为最稳健的 OS 预测因子",
-          "k_d \\cdot e^{-\\lambda t}：随耐药演化速率 \\lambda 衰减的药物杀伤率；h_i(t) 为同步联合似然估计的个体瞬时死亡风险函数"
+          "k_d \\cdot e^{-\\lambda t}：随耐药发展而下降的药物杀伤速率，\\lambda 为衰减速率。联合模型中的 h_i(t) 表示个体的瞬时死亡风险。"
         ],
         "interpretationZh": "死亡会终止后续肿瘤测量，应考虑信息性缺失。上式描述个体风险模型。面板单独演示 log(HR)=0.55×[ln(kg治疗/kg对照)+第 8 周两组相对基线变化之差]，差值按比例计。系数为假设值，未拟合生存数据。"
       }
@@ -250,11 +250,11 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理与统计团队采用 Joint TGI-OS 联合似然模型，结合 8 项历史 2L NSCLC 试验的留一法外部校准（明确计入跨机制迁移方差），成功说服投资委员会否决“盲目全速豪赌”与“消极冻结”两个极端，转而采取“有限资金抢跑 III 期筹备 + Phase 2 55% OS 成熟度前瞻复核门控”的最高效风控方案。",
+    "executiveSummaryZh": "临床药理与统计团队联合拟合 TGI–OS 模型，对 8 项既往二线 NSCLC 试验逐项留一校准，并纳入跨机制外推的不确定性。投资委员会同意投入有限资金进行 III 期准备，预设在 Phase 2 的 OS 数据成熟度达到 55% 时复核。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 构建共享随机效应 Joint TGI-OS 模型根除二阶段偏倚",
-        "detailZh": "联合拟合所有 120 例受试者的纵向 CT 瘤径与前 34 例死亡/删失事件，并纳入基线肿瘤负荷、ECOG、肝转移与白蛋白协变量，杜绝早期死亡退组夸大 kg 差异。",
+        "detailZh": "以出现前 34 例死亡时的数据为准，联合分析全部 120 例的纵向 CT 瘤径与生存或删失时间，纳入基线肿瘤负荷、ECOG、肝转移和白蛋白，评估早期死亡或退组是否夸大肿瘤再生长速率 kg 的差异。",
         "deliverable": "Joint TGI-OS Longitudinal & Survival Modeling Report"
       },
       {
@@ -286,8 +286,8 @@
         "group": "Biostatistics",
         "objectiveZh": "主动采纳联合似然（Joint Likelihood）与外部留一法校准，把统计团队从质疑者变成联合署名盟友",
         "whatToSayEn": "You're spot-on that two-stage EBE plug-in models suffer from shrinkage and informative dropout bias. That's why we're running a full shared-random-effects Joint TGI-OS likelihood calibrated via Leave-One-Trial-Out cross-validation across 8 historical 2L NSCLC trials—and propagating mechanism-extrapolation uncertainty directly into our Phase 3 PoS.",
-        "whyItWorksZh": "精准接住统计团队最专业的方法学关切，建立“定量药理 + 生物统计”联合背书的最高公信力。",
-        "pitfallToAvoidZh": "切忌在汇报中只给一个点估计（如“预测 OS HR = 0.72”），必须同时展示含参数与跨机制不确定性的 90% 预测区间（如 0.58–0.89）。"
+        "whyItWorksZh": "逐项回应统计团队的方法学问题，记录统计与定量药理团队达成的共识。",
+        "pitfallToAvoidZh": "同时报告预测的 OS HR（如 0.72）和 90% 预测区间（如 0.58–0.89），纳入参数及跨机制外推的不确定性。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -341,8 +341,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 Roche/Genentech（Claret、Bruno、Chan 等）在超 3,500 例二线 NSCLC 免疫/化疗 III 期临床试验数据库中建立并发表的纵向肿瘤生长抑制-总生存（TGI-OS）联合模型方法论，推演二期中期 ORR 不显著、OS 仅 28% 成熟度下豪赌 $220M III 期的真实 US Pharma 投资委员会（Portfolio Governance）定量 Go/No-Go 博弈。",
-        "titleZh": "不显著 ORR（+6%）与 28% 未成熟 OS 下的 2.2 亿美元豪赌：TGI-OS 联合模型量化 III 期胜率",
-        "titleEn": "De-Risking a $220M Phase 3 Go Decision Amid Non-Significant ORR (+6%) and 28% OS Maturity via TGI-OS",
+        "titleZh": "肿瘤生长与生存模型能否支持一项预算 2.2 亿美元的 III 期试验？",
+        "titleEn": "Is a $220 million phase 3 study justified? Model tumor growth and survival with a nonsignificant ORR difference (+6%) and 28% OS maturity",
         "triggerContextZh": "ONC-415（新机制 IO 单抗）联合多西他赛对比单药多西他赛治疗二线 NSCLC 的随机 II 期中期（N=120）读出令高管陷入两难：传统二分类 ORR 仅 24% vs 18%（p=0.41 不显著），PFS HR 0.86（95% CI 0.58–1.28）跨越 1.0，OS 仅积累 34 例事件（28% 成熟度，HR 0.79 置信区间极宽）。但纵向连续肿瘤负荷测量显示 ONC-415 组肿瘤再生长斜率 kg 暴降 43%（0.028/wk vs 0.049/wk）且第 8 周缩瘤率 TSR 翻倍（-16% vs -7%）。投资委员会要求定量药理在 2 周内回答：这究竟是免疫疗法的经典“缓长延寿”真信号，还是小样本随机噪声？是否立刻砸 $220M 抢启 III 期？",
         "downstreamCascadeZh": "若仅看传统不显著的 ORR/PFS 草率“No-Go 砍项目”，可能错杀重磅延寿免疫单抗（类似早期免疫疗法低 ORR 却强 OS 特征）；若盲目无验证直接拍板 $220M 豪赌 III 期，一旦 kg 下降属于失访/非靶病灶进展假象，公司将在 3 年后遭遇灾难性 III 期阴性崩盘。",
         "involvedGroups": [
@@ -364,7 +364,7 @@
               "id": "OPT_A",
               "label": "用二线 NSCLC 历史数据库外部校验的 TGI-OS 联合模型（纳入基线 LDH/NLR/白蛋白/肝转移）定量算出预测成熟 OS HR 分布与 III 期 PoS，采取“有条件 Go（at-risk 启动 III 期前期筹备）+ 设定 4 个月后 50% OS 事件/盲态独立核查闸门”分阶段解锁 $220M 投入",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既充分释放 TGI-OS 模型对连续肿瘤生长动力学（kg 降 43%）的高灵敏预测价值避免错杀真突破资产，又通过基线预后协变量校正与“前期筹备先动、大额入组待 50% OS/外部校准复核后放行”的实物期权门控严格控制 $220M 资本下行风险。"
+              "rationaleZh": "TGI-OS 模型可利用连续肿瘤测量中观察到的生长速率变化（kg 降低 43%）。校正基线预后因素后可先筹备研究，待 OS 事件达到 50% 并复核外部校准结果，再决定是否大规模入组，控制 $220M 投资风险。"
             },
             {
               "id": "OPT_B",
@@ -390,8 +390,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自肿瘤纵向 TGI-OS 建模实务中最隐蔽的数据质量陷阱：非靶病灶新发转移、免疫假进展（pseudo-progression）及毒性早期脱落导致的信息性删失（informative dropout）会系统性低估试验组 kg 并虚增预测 OS 获益，基于公开定量药理文献与 BICR 影像规范推演。",
-        "titleZh": "纵向肿瘤轨迹的隐形毒药：信息性删失、免疫假进展与新病灶进展对 kg 估计的偏倚排雷",
-        "titleEn": "Debiasing Longitudinal Tumor Kinetics: Informative Dropout, Pseudo-Progression, and New-Lesion Events",
+        "titleZh": "信息性删失、假性进展和新病灶怎样影响肿瘤生长速率估计？",
+        "titleEn": "How informative censoring, pseudoprogression and new lesions can bias tumor growth rate estimates",
         "triggerContextZh": "在复核 ONC-415 二期 120 例原始影像数据时，定量药理团队发现一个惊人隐患：ONC-415 组有 18% 患者在第 6–12 周因出现脑部/肝脏新病灶或免疫性肺炎提前停药并停止后续 CT 扫描（而其原靶病灶总和 SLD 在停药前看似稳定），对照组同类早退仅 8%！若在 TGI 拟合中忽略这部分提前断扫人群（非随机缺失 MNAR）以及 7% 出现先增大后缩小的免疫假进展，朴素两步法 TGI 模型会把 ONC-415 组的中位 kg 人为压低 15%–20%，制造虚假的 OS 乐观预测。",
         "downstreamCascadeZh": "若未将靶病灶外新病灶进展、早期脱落与免疫假进展纳入联合共享参数模型，投资委员会与 FDA 审评团队拿到的是严重乐观偏倚的虚假 kg 信号，最终导致 III 期高估效应量、样本量算少 200 例而以 p=0.07 饮恨败北。",
         "involvedGroups": [
@@ -413,7 +413,7 @@
               "id": "OPT_A",
               "label": "直接把仅有基线和 1 次扫描的早退患者从 TGI 数据集中剔除，仅用完整拥有 ≥3 次 CT 扫描的“可评估人群”重算 kg 以获得平滑曲线",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "剔除因新病灶/快速进展早退的患者属于最严重的“幸存者偏差（survivor bias）”，会把试验组 kg 进一步虚假美化，直接误导 $220M III 期拍板。"
+              "rationaleZh": "剔除因出现新病灶或快速进展而提前退出的患者会引入幸存者偏倚，可能使试验组肿瘤生长速率 kg 被低估，影响 $220M 的 III 期投资决策。"
             },
             {
               "id": "OPT_B",
@@ -438,11 +438,11 @@
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "严格锚定 Pembrolizumab（Keytruda，BLA 125514，2020 年获批 400 mg Q6W 桥接方案）的历史监管里程碑：借 PopPK 模拟证实 400 mg Q6W 稳态 Cavg/Ctrough 覆盖 200 mg Q3W & 2 mg/kg Q3W 下限且 Cmax 低于 10 mg/kg Q2W 安全上限，辅以 KEYNOTE-555 Cohort B 临床锚定队列直接获批全适应症，成为 FDA MIDD Paired Meeting 与 ICH M15（2026）高风险模型替代临床试验的教科书先例。",
-        "titleZh": "化疗停药后的 Q3W→Q6W 维持方案模型桥接：复刻 Keytruda MIDD 路径赢得患者便利与市场壁垒",
-        "titleEn": "Model-Informed Q3W-to-Q6W Maintenance Bridging Post-Docetaxel: Replicating the Keytruda MIDD Precedent",
+        "provenanceBasisZh": "Pembrolizumab（Keytruda，BLA 125514）400 mg Q6W 于 2020 年获批。PopPK 将其稳态 Cavg、Ctrough 与 200 mg Q3W 及 2 mg/kg Q3W 比较，并以 10 mg/kg Q2W 的 Cmax 评估高暴露风险。KEYNOTE-555 队列 B 提供补充临床证据。本课借此讨论 FDA MIDD 配对会议和 ICH M15（2026）的高影响用途，后者并非当年获批依据。",
+        "titleZh": "参照帕博利珠单抗的先例，模拟化疗后维持给药从每 3 周改为每 6 周",
+        "titleEn": "Modeling a Q3W to Q6W maintenance switch after chemotherapy using the pembrolizumab precedent",
         "triggerContextZh": "ONC-415 在联合多西他赛前 4–6 周期必须配合化疗节拍每 3 周静脉输注一次（300 mg Q3W）；但多西他赛因累积神经与骨髓毒性通常在第 4–6 周期停用，患者进入长达 12–24 个月的 ONC-415 单药维持期。此时若仍要求患者每 3 周往返医院输液，依从性与商业竞争力将远逊于已获批 Q6W 给药的竞品 PD-1 单抗。团队亟需在 III 期或上市补充申请中，用模型桥接推出 600 mg Q6W 单药维持方案而无需重做 600 例随机 OS 非劣效试验。",
-        "downstreamCascadeZh": "若未在 Phase 2/3 前瞻采集足够的暴露跨度（覆盖未来 600 mg Q6W 峰值 Cmax 的安全上限）及时间依赖清除数据，届时申报 Q6W 桥接将被 FDA 以“Cmax 安全边界无临床支撑”或“Ctrough 跌破有效阈值”为由要求补做大型临床研究。",
+        "downstreamCascadeZh": "Phase 2/3 应前瞻收集足够范围的暴露及清除率随时间变化的数据。若缺少支持 600 mg Q6W 峰浓度安全性及谷浓度有效性的证据，FDA 可能要求补充临床研究。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Clinical Development (MD)",
@@ -452,7 +452,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "600 mg Q6W 单药维持方案的稳态 Cavg、Cmin,ss（相对 300 mg Q3W）和 Cmax,ss（相对一期已验证最高安全剂量 10 mg/kg Q3W）是否完全落入经监管认可的“桥接安全-有效双边界”？",
-          "clinicalBurdenSavedZh": "以 PopPK 模拟 + 精简 40–50 例临床 PK/安全/活性验证锚定队列（参照 KEYNOTE-555 Cohort B）直接支持全瘤种 Q6W 标签，免除耗资 $100M+、耗时 3 年的独立 III 期非劣效试验。",
+          "clinicalBurdenSavedZh": "参考 KEYNOTE-555 队列 B，以 PopPK 模拟和 40–50 例的 PK、安全性及活性验证队列，评估 Q6W 在不同瘤种中的适用性。若桥接充分，可望减少另做耗资 $100M 以上、历时 3 年的 III 期非劣效研究的需要。",
           "residualRiskZh": "若 ONC-415 在较高剂量存在未预见的峰浓度驱动免疫相关不良事件（irAE）或受体占有率在 6 周末期因高清除亚组（低白蛋白/高恶病质）跌破 90%，FDA 会质疑 Cmin,ss 下限安全性。"
         },
         "miniDecision": {
@@ -488,8 +488,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于肿瘤免疫单抗领域被 FDA 反复核查的两大定量陷阱推演：（1）恶病质（高分解代谢/低白蛋白）导致非应答者单抗清除更快、稳态暴露更低，引发虚假陡峭的“高暴露→长 OS”反向因果 E-R 幻觉（如 nivolumab/pembrolizumab 经典案例）；（2）用生物标志物/TGI 亚组富集设计提升 III 期统计把握度。",
-        "titleZh": "破解单抗“时间依赖清除”反向因果 E-R 假象与 III 期生物标志物分层富集仿真",
-        "titleEn": "Unmasking Time-Varying Clearance Confounding in mAb E-R OS Curves and Phase 3 Biomarker Enrichment",
+        "titleZh": "抗体清除率随时间变化时的反向因果与 III 期生物标志物富集策略",
+        "titleEn": "Examining reverse causality from time-varying antibody clearance and simulating biomarker enrichment in phase 3",
         "triggerContextZh": "二期初步 E-R 分析看似令人振奋：ONC-415 第 4 周期稳态谷浓度最高四分位患者的 OS HR 竟然低至 0.48，而最低四分位患者 OS HR 达 1.12！部分临床高管立刻呼吁把 III 期剂量从 300 mg Q3W 翻倍到 600 mg Q3W 以“把低暴露人群拉进高生存区”。然而临床药理迅速查明：最低暴露四分位全是低白蛋白（<35 g/L）、高炎症（高 NLR/CRP）的恶病质晚期患者，是疾病严重度本身导致单抗分解代谢加快（CL 高 45%）且生存期短，而非剂量不足！",
         "downstreamCascadeZh": "若被稳态暴露-OS 的反向因果假象蒙蔽而贸然在 III 期将剂量翻倍，不仅无法挽救恶病质患者生存，还会白白翻倍 COGS 成本与免疫相关性肺炎/结肠炎风险，甚至因毒性拉低整体 OS；同时若不合理分层基线肿瘤负荷与生物标志物，III 期将面临巨大异质性稀释。",
         "involvedGroups": [
@@ -502,7 +502,7 @@
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在改用首剂暴露（C1 AUC/Cmin）并经基线白蛋白、LDH、肿瘤负荷及时间依赖清除（CL0 vs ΔCLmax）多变量校正后，300 mg Q3W 是否已处于完全平坦的真实 E-R 平台？III 期采用全人群 vs 生物标志物分层双重 α 检验哪套设计 PoS 最高？",
           "clinicalBurdenSavedZh": "以严格的 E-R 混杂拆解一举否定无效的 600 mg Q3W 翻倍提议（单单 III 期药费即省 ~$15M+），并通过 CTS 优化分层/双人群检验策略将 III 期胜率抬高 12–15 个百分点。",
-          "residualRiskZh": "即便改用 C1 首剂暴露，基线严重恶病质仍同时影响首剂清除率（CL0）与 OS，因此必须通过倾向性评分匹配（case-control matching）与跨剂量队列（一期多剂量数据）双重确证平坦的真实剂量-反应关系。"
+          "residualRiskZh": "即使使用 C1 首剂暴露，基线恶病质仍可能同时影响初始清除率 CL0 和 OS。可结合倾向评分匹配及一期多剂量队列比较，检验剂量–反应曲线是否趋平，并评估残余混杂。"
         },
         "miniDecision": {
           "promptZh": "面对高管依据“C4 稳态暴露四分位 OS HR=0.48”要求把 III 期剂量翻倍至 600 mg Q3W 的提议，临床药理应如何定策？",

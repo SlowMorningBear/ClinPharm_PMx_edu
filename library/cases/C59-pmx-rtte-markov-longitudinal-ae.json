@@ -2,9 +2,9 @@
   "id": "C59",
   "order": 59,
   "wave": 10,
-  "titleZh": "重复出血事件与分级毒性模型（RTTE / Markov AE）：小样本如何支持候选方案比较？",
-  "titleEn": "Recurrent bleeding and graded adverse events (RTTE and Markov models) in dose selection",
-  "subtitleZh": "从 18 人的出血时间和无事件随访出发，判断哪些给药方案值得继续研究。再用独立的肿瘤案例分析分级毒性在停药后的变化。",
+  "titleZh": "反复出血事件与毒性分级的马尔可夫模型",
+  "titleEn": "Recurrent bleeding events and Markov models of graded toxicity",
+  "subtitleZh": "根据 18 名受试者的出血事件发生时间和无事件随访时长，判断哪些方案值得继续研究。再用独立的肿瘤案例分析停药后毒性等级如何变化。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -32,8 +32,8 @@
   "scenarioDisclaimerZh": "本案借鉴 Hemlibra 的公开资料。团队邮件、个体轨迹和决策情景为教学推演，不能作为监管原话或用药依据。",
   "learningObjectivesZh": [
     "区分事件时点、无事件区间和独立受试者数对重复事件时间（RTTE）模型的贡献，判断小样本下的外推风险。",
-    "比较每人最高毒性级别和纵向状态转移，说明连续时间马尔可夫模型如何处理不等长访视。",
-    "解释本课 NONMEM 片段中的事件强度和随访末积分。分级毒性模型仅给出方程示例，需另行实现与验证。"
+    "比较每名受试者的最高毒性分级与随时间推移的状态转移，说明连续时间马尔可夫模型如何处理不等长的访视间隔。",
+    "解释 NONMEM 片段中的事件强度及其截至随访结束时的积分。分级毒性示例仅给出方程，需另行实现和验证。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Wed 11:05 AM EST • Portfolio Acceleration Gate",
     "urgencyTag": "Dose selection review",
     "bodyEn": "Team,\n\nOur fictional HEMA-301 study followed 18 patients with severe hemophilia A for 12 weeks at 0.3, 1.0 or 3.0 mg/kg weekly. The estimated half-life is about 28 days. We have bleed dates, individual dosing records and historical data of varying quality.\n\nHow much can we learn about loading and longer intervals? Identify combinations that need more data before we design the next trial. A separate oncology team wants to estimate recovery after a seven-day hold using irregular skin toxicity assessments. Please distinguish the two questions.",
-    "walkthroughZh": "三组均只观察了每周给药。要比较每两周或每四周给药，需联结个体暴露和出血时点，并评估未实测间隔的预测误差。另一项肿瘤研究关心毒性恢复，需要单独的纵向数据。",
+    "walkthroughZh": "三组受试者接受的均是每周一次给药。若要比较每 2 周或每 4 周一次的方案，需将个体暴露与出血事件发生时间关联，并评估未实际研究过的给药间隔下的预测误差。另一项肿瘤研究要评估毒性发生后的恢复过程，需另行收集纵向数据。",
     "assetProfile": [
       {
         "label": "Asset & Precedent Class",
@@ -106,7 +106,7 @@
         "summaryZh": "继续探索剂量，但没有评估现有资料能排除哪些候选方案。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "新增试验需要明确比较目标、对照选择与样本量依据。",
-        "scientificCritiqueZh": "如外推不确定性过大，追加队列有价值。事前固定规模难以保证回答最重要的问题。",
+        "scientificCritiqueZh": "外推不确定性较大时可考虑追加队列。预先固定队列规模未必能回答最重要的问题。",
         "crossFunctionalImpactZh": "先比较备选设计的精度与招募可行性，可减少不必要的负担。"
       },
       {
@@ -329,8 +329,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 Yoneyama 等的模型选量思路。24 周历史记录、参数相关性和相对标准误均为本案设定。",
-        "titleZh": "治疗前出血史能帮助区分基线和药效吗？",
-        "titleEn": "Using pretreatment records to estimate baseline bleeding",
+        "titleZh": "治疗前的出血史能否帮助区分基线风险与药物效应？",
+        "titleEn": "Can pretreatment bleeding history help distinguish baseline risk from the drug effect?",
         "triggerContextZh": "治疗 12 周内事件稀少，h0 与 Emax 高度相关，部分参数相对标准误超过 65%。",
         "downstreamCascadeZh": "如果治疗前后记录标准不同，基线选择会改变药效估计和候选方案排序。",
         "involvedGroups": [
@@ -377,8 +377,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 Schindler 与 Karlsson 的连续时间模型及 Hénin 等的毒性研究。访视安排为教学设定。",
-        "titleZh": "不等长访视下如何估计毒性恢复概率？",
-        "titleEn": "Modeling recovery with irregular visits",
+        "titleZh": "访视间隔不一时，如何估计毒性缓解的概率？",
+        "titleEn": "How should the probability of recovery from toxicity be estimated when visits are unevenly spaced?",
         "triggerContextZh": "本例的皮肤毒性记录包括每周、每三周的计划访视和症状触发的加访。目标是估计停药七天后的恢复率。",
         "downstreamCascadeZh": "固定一步转移概率会混淆不同时间跨度的变化，从而扭曲短期恢复概率。",
         "involvedGroups": [
@@ -425,8 +425,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "假设 HEMA-301 出现两例事件。P43 的检测干扰提示来自真实产品，研究药需要独立的方法验证。",
-        "titleZh": "突破性出血后如何区分间隔效应、漏用和免疫原性？",
-        "titleEn": "Investigating breakthrough bleeds during Q4W dosing",
+        "titleZh": "突破性出血后，如何区分给药间隔与漏服等因素的影响？",
+        "titleEn": "After breakthrough bleeding, how can the team distinguish dose interval effects, missed doses and immunogenicity?",
         "triggerContextZh": "第 20 周两名受试者发生关节出血，独立安全监查委员会要求评估给药间隔和其他原因。",
         "downstreamCascadeZh": "只关注间隔或单次 ADA 阳性，可能忽略个体异常与全组风险。",
         "involvedGroups": [
@@ -473,8 +473,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 P43 的体重和年龄因素。两组谷浓度及样本量为教学假设。",
-        "titleZh": "儿科暴露差异何时需要补充数据？",
-        "titleEn": "Assessing uncertainty in pediatric exposure matching",
+        "titleZh": "何种儿科暴露差异值得补充研究？",
+        "titleEn": "When do pediatric exposure differences warrant additional data?",
         "triggerContextZh": "团队希望了解成人和青少年的结果能否向更低年龄组外推，尤其关注按体重给药后预测谷浓度偏低的儿童。",
         "downstreamCascadeZh": "仅比较成人和儿童的平均浓度会忽略发育差异，可能低估儿童的暴露变异。",
         "involvedGroups": [

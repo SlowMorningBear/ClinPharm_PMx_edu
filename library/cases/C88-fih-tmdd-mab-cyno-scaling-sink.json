@@ -2,9 +2,9 @@
   "id": "C88",
   "order": 88,
   "wave": 14,
-  "titleZh": "靶点介导清除与人群外推，区分线性清除和饱和通路",
-  "titleEn": "Strong TMDD mAb FIH Translation: Scaling Cynomolgus Nonlinear Clearance to Human Receptor Turnover (R0 / k_int) & Avoiding the Low-Dose Sink Black Hole",
-  "subtitleZh": "用多剂量数据区分线性和可饱和清除，分别改变人体靶点丰度与内化速率，评估暴露区间并安排早期验证。高浓度下饱和的是单位时间清除量，表观非线性清除率随浓度升高而下降。低靶点沉没时，同剂量下游离药暴露可能更高。",
+  "titleZh": "区分线性清除与可饱和的靶介导清除并外推至人体",
+  "titleEn": "Extrapolating linear and saturable target-mediated clearance",
+  "subtitleZh": "用多个剂量水平的数据区分两条清除途径。分别改变人体靶点丰度和内化速率，评估暴露范围并安排早期验证。高浓度时，靶介导途径单位时间的消除量趋于饱和，该途径的表观清除率随浓度升高而下降。靶点介导的药物消耗较少时，相同剂量下游离药物暴露可能更高。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。改变 Vmax 与 Kss 比较低浓度清除和高浓度平台。Kss 兼含内化，不可直接当成 KD。",
   "learningObjectivesZh": [
-    "在多剂量 PK 中分开估计线性与饱和清除，检查参数相关性。",
-    "核对 R0、内化率、中央容积和单位转换，比较高低靶点负荷的暴露差异。",
-    "将早期游离药、受体占有率及迟发毒性与预测区间比较，再更新剂量范围。"
+    "利用多次给药的 PK 数据区分线性消除和可饱和消除，检查参数估计值之间的相关性。",
+    "核对基线靶点浓度 R0、内化速率、中央室容积及单位换算，比较高低靶点负荷下的药物暴露。",
+    "将早期游离药物浓度、受体占有率和迟发毒性与各自的预测区间比较，再评估是否调整剂量范围。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 10:30 AM EST • Pre-IND Design Freeze",
     "urgencyTag": "FIH Cohort Design",
     "bodyEn": "Team,\n\nWe need to resolve an alarming 10-fold divergence in our SNK-880 (anti-membrane receptor IgG4 antagonist mAb) human PK projections before locking the FIH SAD protocol and IND Module 2.7.2:\n\n1. In our cynomolgus monkey single-dose PK study (1, 5, 30 mg/kg IV), clearance dropped 11-fold with increasing dose: 45 mL/day/kg at 1 mg/kg (t1/2 = 1.4 days) -> 14 mL/day/kg at 5 mg/kg -> 4.2 mL/day/kg at 30 mg/kg (t1/2 = 14.2 days). Clearly massive TMDD!\n2. DMPK's initial human PK projection took the 30 mg/kg linear cyno CL (scaled with BW^0.85 -> human CL = 0.24 L/day) and recommended FIH SAD cohorts of 3, 10, 30, 100, and 300 mg IV, assuming standard mAb PK sampling (Day 1, 7, 14, 28, 56).\n3. However, Translational Biology just reported that human target-positive myeloid/immune cells express ~2.2-fold higher receptor density (R0) than cynomolgus monkeys, with rapid internalization (t1/2,int ~ 4 hours). If the human antigen sink is that huge, 3, 10, and 30 mg could be wiped out within 12–24 hours (zero PK data on Day 7!) while 300 mg might still fail to saturate the target for 14 days!\n\nCan Pharmacometrics build a cross-species QSS-TMDD model to reconcile linear vs nonlinear scaling, redesign the FIH dose ladder and sampling schedule, and establish our target saturation threshold?",
-    "walkthroughZh": "读信时先核对以下问题。在多剂量 PK 中分开估计线性与饱和清除，检查参数相关性。核对 R0、内化率、中央容积和单位转换，比较高低靶点负荷的暴露差异。",
+    "walkthroughZh": "绘制清除率与浓度的关系图，检查参数间的相关性。多次给药数据能否区分线性消除与可饱和消除？核对基线靶点浓度 R0、内化速率和中央室容积的单位，再比较高低靶点负荷下预测的游离药物暴露。",
     "assetProfile": [
       {
         "label": "Asset & Target Profile",
@@ -79,7 +79,7 @@
         "quoteEn": "Single-species scaling from cyno at saturating doses with exponent 0.85 has <2-fold error across 90% of linear mAbs (Dong et al. 2011). Why complicate IND Module 2.7.2 with speculative human R0 and k_int numbers that could vary 3-fold in patients?",
         "subtextZh": "DMPK 总监习惯经典单物种线性缩放公式，担心把存在不确定性的人体 R0/k_int 放进机制模型会增加 IND 审评解释成本。",
         "validConcernZh": "人体在体 R0 与 k_int 确实存在 2–3 倍不确定性，且线性本底清除（CL_lin）确应按食蟹猴高剂量 0.85 指数缩放。",
-        "blindSpotZh": "把食蟹猴高剂量线性模型直接套在 3–100 mg 低/中剂量区，会高估实际暴露高达 8–20 倍，令整个 FIH 低剂量段颗粒无收且漏掉最关键的靶点饱和拐点！"
+        "blindSpotZh": "把食蟹猴高剂量线性模型直接套在 3–100 mg 低/中剂量区，会高估实际暴露高达 8–20 倍，令整个 FIH 低剂量段颗粒无收且漏掉最关键的靶点饱和拐点。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -87,22 +87,22 @@
         "quoteEn": "If the sink wipes out anything below 100 mg in 24 hours, why not skip all low doses and start FIH directly at 300 mg IV? And if we do have to start low for safety, how do we avoid wasting 9 months in sub-therapeutic cohorts?",
         "subtextZh": "临床 VP 害怕掉进低剂量抗原沉没黑洞，冲动想直接 300 mg 起步以一步打穿沉没池。",
         "validConcernZh": "不希望在毫无药理持续覆盖的低剂量耗掉 4–5 个慢速队列与宝贵时间。",
-        "blindSpotZh": "直接 300 mg 起步既可能因首剂靶细胞快速结合/调变诱发急性输液反应或靶向安全事件遭 FDA 拒绝，又丧失了精确辨识人体实际 Kss/Vmax 非线性拐点的科学机会！"
+        "blindSpotZh": "直接 300 mg 起步既可能因首剂靶细胞快速结合/调变诱发急性输液反应或靶向安全事件遭 FDA 拒绝，又丧失了精确辨识人体实际 Kss/Vmax 非线性拐点的科学机会。"
       },
       {
         "group": "Bioanalytical",
         "personaTitle": "Director Bioanalytical & Flow Cytometry",
         "quoteEn": "Remember that once SNK-880 saturates the receptor, our free-drug ELISA and total-drug ELISA will behave very differently at low doses! Also, if clearance is super fast below 100 mg, Day 7 sampling will miss the entire elimination curve — we need 2h, 6h, 12h, 24h, 48h, and 72h blood draws plus whole-blood RO.",
-        "subtextZh": "生物分析总监一针见血指出强 TMDD 下的双大实操命门：游离药与总药方法口径差异，以及低剂量必须前移密集采血窗。",
-        "validConcernZh": "低剂量半衰期仅 1 天左右，若按常规单抗第 7 天才采第二次血，整条衰减曲线将彻底丢失。",
+        "subtextZh": "生物分析总监指出强 TMDD 下的双大实操关键环节：游离药与总药方法口径差异，以及低剂量必须前移密集采血窗。",
+        "validConcernZh": "低剂量半衰期约 1 天。若到第 7 天才第二次采血，可能遗漏早期浓度下降过程。",
         "blindSpotZh": "需要 PMx 用 QSS-TMDD 模拟算出每个队列刚好跨越沉没转折点的最佳采血时间表（D-Optimal 时窗）。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Senior Director Regulatory Strategy",
         "quoteEn": "FDA OCP reviewers expect mechanistic TMDD projections when cyno PK shows an 11-fold dose-dependent CL shift. Just be sure to present sensitivity envelopes around human R0 (1x to 4x cyno) so our starting dose is safe even if human sink is smaller than predicted, while our top dose is high enough to saturate even if human sink is 4x larger!",
-        "subtextZh": "法规部给出最高阶审评视角：跨种属 TMDD 外推必须双向包络——下限保起始安全（假设无沉没/小沉没），上限保饱和覆盖（假设超大沉没）！",
-        "validConcernZh": "既不能因高估人体沉没而选出过危险的起始剂量，也不能因低估人体沉没而把方案最高剂量封顶定得太低被迫返工修方案。",
+        "subtextZh": "法规部给出最高阶审评视角：跨种属 TMDD 外推必须双向包络——下限保起始安全（假设无沉没/小沉没），上限保饱和覆盖（假设超大沉没）。",
+        "validConcernZh": "高估人体靶点介导的药物消耗，可能使起始剂量偏高。低估则可能使剂量上限过低，需要修改方案。",
         "blindSpotZh": "需要 PMx 输出清晰的双向灵敏度包络表与实时队列 PK 更新流程。"
       }
     ],
@@ -112,8 +112,8 @@
         "label": "方案 A：仅采用食蟹猴 30 mg/kg 线性清除率按 BW^0.85 外推人体（CL=0.24 L/d），维持 3 / 10 / 30 / 100 / 300 mg 队列与常规第 1/7/14/28 天单抗采血，待 FIH 实测出数据后再回溯拟合非线性模型",
         "summaryZh": "放弃临床前机制 TMDD 外推，沿用线性单抗模板硬闯 FIH，指望事后补救。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "明知食蟹猴清除率随剂量变化达 11 倍却仅交线性外推模型，极易遭 FDA OCP 在 Pre-IND 质疑低剂量采样盲区与最高剂量 300 mg 无法实现靶点饱和的方案缺陷。",
-        "scientificCritiqueZh": "在 2.2 倍人体沉没池下，3–30 mg 会在 24–72 小时跌破定量下限导致第 7 天全员 BLQ，而 300 mg 谷值 RO 远低于 85%，被迫中期大修方案补加 600–1200 mg 队列延误 9 个月！",
+        "regulatoryRiskZh": "明知食蟹猴清除率随剂量变化达 11 倍却仅交线性外推模型，容易遭 FDA OCP 在 Pre-IND 质疑低剂量采样盲区与最高剂量 300 mg 无法实现靶点饱和的方案缺陷。",
+        "scientificCritiqueZh": "在 2.2 倍人体沉没池下，3–30 mg 会在 24–72 小时跌破定量下限导致第 7 天全员 BLQ，而 300 mg 谷值 RO 远低于 85%，被迫中期大修方案补加 600–1200 mg 队列延误 9 个月。",
         "crossFunctionalImpactZh": "前端省了两周建模工夫，却让临床运营在无效 BLQ 队列与方案修正（Protocol Amendment）上白烧数百万美元。"
       },
       {
@@ -131,7 +131,7 @@
         "summaryZh": "引入基础非线性模型却忽略了人体 2.2 倍受体密度差异，且仅测总药、不设高剂量封顶与游离药/RO 监测。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "未纳入已知的人体 2.2× 靶点表达差异会令 300 mg 最高剂量仍偏低；且单测总药（含与游离受体/脱落靶点结合的无活性复合物）无法真实刻画有效游离药与沉没耗竭。",
-        "scientificCritiqueZh": "白白浪费了转化团队宝贵的人源 R0/k_int 实测数据，且缺少 1000–1500 mg 预授权高剂量上限导致后续必走方案大修。",
+        "scientificCritiqueZh": "浪费了转化团队宝贵的人源 R0/k_int 实测数据，且缺少 1000–1500 mg 预授权高剂量上限导致后续必走方案大修。",
         "crossFunctionalImpactZh": "在 Phase 1 中段卡死在 300 mg 天花板，既无法确认完整线性过渡段也无法支撑 Phase 2 饱和剂量选择。"
       },
       {
@@ -151,14 +151,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 接近零的谷值还能识别倍数吗？",
-        "instructionZh": "依次在 80 和 120 mg 虚构情景检查 Day 14 谷浓度是否都显示 0。记录 120 mg 的表观总清除率，再用 C 趋近 0 时的极限 CL₀ + Vmax/Kss 核对。",
+        "instructionZh": "依次将剂量设为 80 和 120 mg，检查第 14 天的谷浓度是否均显示为 0。记录 120 mg 的表观总清除率，再用 C 趋近 0 时的极限 CL₀ + Vmax/Kss 核对。",
         "takeawayZh": "极限为 0.22 + 24/2.5。相近的清除率不等于两条浓度曲线处处相同，也不能判定样本均低于定量限。",
         "task": {
           "id": "C88-E1",
           "simulatorType": "tmdd_qss_sink",
           "startZh": "载入本案参数，核对 SNK-880 的 Vmax 24 mg/d、Kss 2.5 μg/mL 和本底 0.22 L/d。",
           "stepsZh": [
-            "依次在 80 和 120 mg 虚构情景检查 Day 14 谷浓度是否都显示 0。",
+            "依次将剂量设为 80 和 120 mg，检查第 14 天的谷浓度是否均显示为 0。",
             "记录 120 mg 的表观总清除率，再用 C 趋近 0 时的极限 CL₀ + Vmax/Kss 核对。"
           ],
           "checks": [
@@ -307,8 +307,8 @@
         "group": "Bioanalytical",
         "objectiveZh": "锁定游离药高敏分析口径与前 72 小时加密采血窗口",
         "whatToSayEn": "Below 100 mg, TMDD drives effective half-life down to ~18–36 hours, so we need dense PK draws at 2h, 6h, 12h, 24h, 48h, and 72h paired with validated free-drug ELISA and whole-blood RO flow cytometry to capture the inflection knee before samples drop BLQ.",
-        "whyItWorksZh": "精确交代低剂量前 72 小时采血为何是反推人体 Vmax 与 Kss 的生命线，让生物分析与临床运营提前布设采血包。",
-        "pitfallToAvoidZh": "切勿把总药与游离药测定混为一谈，必须明确指定支持 QSS-TMDD 模型的游离药捕捉表位方法。"
+        "whyItWorksZh": "说明低剂量给药后前 72 小时的采样如何帮助估计人体 Vmax 和 Kss，便于生物分析与临床运营团队提前准备采血包。",
+        "pitfallToAvoidZh": "区分总药与游离药检测，注明 QSS-TMDD 模型所需的游离药检测方法及捕获表位。"
       }
     ],
     "workplaceTemplate": {
@@ -326,8 +326,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自真实跨种属 TMDD 单抗外推实践与文献基准（Luu et al., JPET 2012, PMID 22414855；Dong et al., Clin Pharmacokinet 2011, PMID 21241072）。",
-        "titleZh": "健康志愿者（HV）与自免患者靶点沉没容量（R0）存在 3 倍病灶表达差",
-        "titleEn": "3-Fold Target Sink Expansion Between Healthy Volunteers and Diseased Patients",
+        "titleZh": "靶点容量 R0 相差 3 倍时，如何将健康志愿者的数据外推至患者？",
+        "titleEn": "How a threefold difference in target capacity (R0) could affect extrapolation from healthy volunteers to patients with autoimmune disease",
         "triggerContextZh": "FIH SAD 在健康志愿者中顺利推进至 300 mg，实测健康人 Vmax 为 14 mg/d（Day 14 谷值 RO 达 88%）。但即将进入中重度自免患者 MAD 队列前，组织活检与外周免疫分型显示炎症患者活化的髓系细胞受体总量（R0）比健康人再高 2.5–3 倍！",
         "downstreamCascadeZh": "若盲目把健康志愿者 300 mg 饱和剂量原封不动搬进患者 Phase 1b/2，患者体内因炎症高表达沉没池扩大 3 倍会导致谷值 RO 跌回 45%，引发假性疗效不足而扼杀极具潜力的管线。",
         "involvedGroups": [
@@ -374,8 +374,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自强 TMDD 单抗早期临床中「快速非线性耗竭 vs 早期 ADA 加速清除」难以肉眼区分的经典审评痛点。",
-        "titleZh": "低剂量队列 Day 10 血药浓度骤降：究竟是 TMDD 沉没拐点还是早期 ADA 免疫原性？",
-        "titleEn": "Abrupt Day 10 Exposure Drop: Distinguishing TMDD Inflection Knee from Early ADA",
+        "titleZh": "低剂量组第 10 天浓度明显下降，源于靶介导清除还是早期免疫应答？",
+        "titleEn": "A sharp day 10 decline at low doses. Is target-mediated clearance or an early ADA response responsible?",
         "triggerContextZh": "在 45 mg 与 150 mg SAD 队列中，多名受试者在第 7–10 天血药浓度呈现经典的「曲棍球杆式骤降（Hockey-Stick Drop）」，临床安全部怀疑发生了高滴度早期抗药抗体（ADA）加速清除，准备暂停爬坡并启动工艺免疫原性排查。",
         "downstreamCascadeZh": "若把纯物理化学的 TMDD 饱和拐点误判为高发 ADA 免疫原性危机，将导致项目无端暂停数月、误改分子序列甚至吓退合作方。",
         "involvedGroups": [
@@ -386,7 +386,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "如何定量区分「浓度降至 Kss 以下引发的经典 TMDD 骤降」与「时间依赖性 ADA 清除加速」？",
-          "clinicalBurdenSavedZh": "避免误判 ADA 危机引发的数月无端停试与错误分子改造。",
+          "clinicalBurdenSavedZh": "区分 ADA 效应与其他非线性清除机制，减少因误判而停试数月或重新改造分子的风险。",
           "residualRiskZh": "须使用高耐药性酸解离 ADA 检测法并在高剂量饱和段复核长期真实 ADA 发生率。"
         },
         "miniDecision": {
@@ -408,7 +408,7 @@
               "id": "OPT_C",
               "label": "将多剂量浓度曲线按时间对齐与浓度阈值对齐双维诊断：若所有受试者均在相同浓度拐点（~3 μg/mL ≈ Kss）出现骤降且出现时间随剂量增大而规律延后，同时高耐药 ADA 阴性、RO 同步脱落，即确认为经典 TMDD 拐点并自信放行高剂量队列",
               "verdict": "OPTIMAL",
-              "rationaleZh": "ADA 骤降是「时间同步（通常 D14–D28）」且仅见于部分阳性受试者，而 TMDD 骤降是「浓度同步（恒在 Kss 拐点）」且全员规律随剂量右移——这是定量药理学家看穿伪 ADA 假象的看家神技！"
+              "rationaleZh": "与 ADA 相关的浓度骤降可能在部分抗体阳性者中集中出现在第 14–28 天。与 TMDD 相关的下降可能常发生在浓度接近 Kss 时，且剂量越高出现越晚。需结合时间、浓度和 ADA 检测结果判断原因。"
             }
           ]
         },
@@ -422,8 +422,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自强 TMDD 单抗多剂给药后靶点下调或细胞耗竭引发「时变非线性清除（Time-Varying TMDD）」的真实研发规律（如 Daratumumab / CD38）。",
-        "titleZh": "MAD 多剂给药 8 周后非线性沉没池萎缩 60%，支持后期无损降频至 Q4W",
-        "titleEn": "60% Antigen Sink Shrinkage After 8 Weeks of MAD Enabling Tapered Q4W Maintenance",
+        "titleZh": "8 周后靶点介导的药物消耗减少 60%，是否支持延长给药间隔？",
+        "titleEn": "Does a 60% decline in the target sink after eight weeks support extending the dosing interval to Q4W?",
         "triggerContextZh": "进入患者 MAD 阶段后，连续 4 剂 600 mg Q2W 强效清除炎症浸润细胞，使得第 8 周患者的表观 Vmax 较基线大幅缩减 60%，第 12 周稳态谷浓度比单剂外推值意外翻倍，远超所需饱和平台。",
         "downstreamCascadeZh": "若商业开发团队死守全程高频 600 mg Q2W，不仅患者输液负担沉重且长期高暴露增加感染风险；若能定量刻画时变沉没衰减，则可设计极具商业竞争力的阶梯降频方案。",
         "involvedGroups": [
@@ -456,7 +456,7 @@
               "id": "OPT_C",
               "label": "担心降频引入监管审查复杂性，全程死守 600 mg Q2W 至 Phase 3 结束",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "白白牺牲了核心产品差异化（Q4W 维持）并让患者长期暴露于不必要的过量蓄积。"
+              "rationaleZh": "在尚未检验可行性时即放弃每 4 周一次的维持方案，可能使患者面临不必要的长期蓄积。"
             }
           ]
         },
@@ -470,8 +470,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自高容量 TMDD 单抗低剂量区存在大面积 BLQ 数据时常规剔除法导致 Vmax 严重低估的经典建模陷阱。",
-        "titleZh": "低剂量队列 45% 样本低于定量下限（BLQ）：直接剔除导致 Vmax 被低估一半",
-        "titleEn": "45% BLQ Observations in Low-Dose Cohorts Biasing Vmax Estimates Under M1 Deletion",
+        "titleZh": "剔除低剂量组 45% 低于定量下限的样本后，为何 Vmax 估计值可能只有原来的一半？",
+        "titleEn": "Excluding 45% of low-dose samples as BLQ leads to a twofold underestimate of Vmax",
         "triggerContextZh": "Phase 1 汇总建模时，初级建模师按默认做法（M1 法）将 15 mg 与 45 mg 队列中全部 45% 跌破 LLOQ（50 ng/mL）的尾段样本直接删除，导致模型拟合出的 Vmax 偏低 42%、错误高估了低剂量维持能力。",
         "downstreamCascadeZh": "低估 Vmax 将直接令 Phase 2 模拟选出偏低的维持剂量，造成高沉没负荷亚群在给药间隔末段反复出现靶点反弹（Target Escape）。",
         "involvedGroups": [
@@ -492,7 +492,7 @@
               "id": "OPT_A",
               "label": "继续采用 M1 剔除法，仅把 15 mg 和 45 mg 两个低剂量队列整组踢出数据集以求模型收敛更平滑",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "低剂量段恰恰是唯一承载 Kss 与 Vmax 可辨识信息的核心区域，整组踢除后非线性参数彻底不可辨识。"
+              "rationaleZh": "低剂量观测有助于区分 Kss 与 Vmax 的影响。剔除整个队列后，剩余信息可能不足以辨识这两个非线性参数。"
             },
             {
               "id": "OPT_B",
@@ -504,7 +504,7 @@
               "id": "OPT_C",
               "label": "把所有 BLQ 样本统一强行替换为 LLOQ/2（25 ng/mL）再走常规 FOCE-I 拟合",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "在 TMDD 垂直塌陷段，真实浓度早已跌至 <1 ng/mL，硬塞 25 ng/mL 会人为制造虚假的「慢速终末平台」严重扭曲 Kss 与 Vmax！"
+              "rationaleZh": "若 TMDD 导致浓度迅速降至 1 ng/mL 以下，统一代入 25 ng/mL 会人为造成终末平台，可能使 Kss 和 Vmax 的估计失真。"
             }
           ]
         },

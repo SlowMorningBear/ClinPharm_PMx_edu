@@ -2,9 +2,9 @@
   "id": "C90",
   "order": 90,
   "wave": 14,
-  "titleZh": "Fc 工程化超长半衰期单抗（YTE / LS 突变）FIH 首次人体：食蟹猴 FcRn 亲和力外推、6 个月超长 SAD 随访与延迟 ADA 免疫原性窗",
-  "titleEn": "Fc-Engineered Half-Life Extended mAb (YTE / LS) FIH Trial: Cyno FcRn Affinity Scaling, 6-Month SAD Follow-Up, and Delayed ADA Immunogenicity Window",
-  "subtitleZh": "将短期安全审阅、终末相估计和延迟免疫原性随访分开，在长期数据成熟前保留清除率与 ADA 的不确定性。FcRn 在酸性条件下结合加强不必然按同倍数延长人体半衰期，还应检查中性 pH 下释放、靶点清除和抗药抗体干扰。",
+  "titleZh": "YTE 或 LS 改造抗体首次人体试验中的迟发免疫原性",
+  "titleEn": "Fc engineering with YTE or LS substitutions and delayed immunogenicity",
+  "subtitleZh": "在为期 6 个月的单次递增给药随访中，区分早期安全性评估、终末相动力学估计和迟发抗药抗体监测。酸性条件下与食蟹猴 FcRn 结合增强，未必能预测人体半衰期的延长幅度。还应核查中性 pH 下的释放、靶介导清除和抗药抗体干扰。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板比较 168 天曲线和理论周期稳态。清除率是敏感性参数，未模拟单剂洗脱或 FcRn 回收过程。",
   "learningObjectivesZh": [
-    "核对酸性结合、中性释放及人体线性清除假设，比较不同终末半衰期。",
-    "分别列出早期审阅可用资料和长期采样才能回答的问题，报告终末相拟合与外推比例。",
-    "结合拟采样时药物残留验证 ADA 检测耐药性，并持续观察延迟免疫信号。"
+    "核查酸性条件下的结合、中性条件下的解离及人体线性清除假设，比较可能的终末半衰期。",
+    "区分早期审查可用的资料和需要延长采样才能回答的问题，报告终末相拟合结果及 AUC 外推比例。",
+    "根据各采样时点预计的药物残留浓度，验证 ADA 检测方法对药物干扰的耐受能力，并持续监测迟发性免疫反应。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 1:40 PM EST • Phase 1 Protocol Finalization",
     "urgencyTag": "FIH Protocol Lock",
     "bodyEn": "Team,\n\nWe are locking the FIH SAD protocol for VRL-900 (anti-RSV/hMPV prefusion F human IgG1 mAb with YTE half-life extension, 50 / 150 / 300 / 600 mg IV & IM). Cynomolgus PK confirmed 3.4-fold slower linear clearance vs wild-type IgG1 (cyno t1/2 = 31 days; predicted human t1/2 = 75–85 days — enough for single-dose 5-month seasonal protection!).\n\nHowever, we hit a major standoff between ClinOps, Bioanalytical, and Regulatory:\n1. Clinical Operations wants to cap the SAD follow-up at 84 days (standard mAb protocol) because 'keeping healthy volunteers on study for 8–12 months triples site costs, increases dropout, and delays our Phase 2 start by a whole viral season!'\n2. Bioanalytical warns that at 300–600 mg, serum VRL-900 at Day 84 will still exceed 25–50 ug/mL — completely blinding our legacy ADA assay (drug tolerance = 5 ug/mL) and missing late-emerging YTE-associated ADA (remember Beyfortus/nirsevimab saw late ADA appear between Days 151 and 361!).\n3. Furthermore, our commercial team insists on deciding Phase 2 dose by Month 6 so we don't miss next winter's viral season.\n\nCan Pharmacometrics design a dual-track FIH follow-up & interim PopPK architecture that satisfies FDA's 3-to-5 half-life PK/ADA rule WITHOUT delaying Phase 2 initiation by a year?",
-    "walkthroughZh": "读信时先核对以下问题。核对酸性结合、中性释放及人体线性清除假设，比较不同终末半衰期。分别列出早期审阅可用资料和长期采样才能回答的问题，报告终末相拟合与外推比例。",
+    "walkthroughZh": "酸性条件下结合增强后，抗体在中性条件下还能充分解离吗？改变人体线性清除率假设，比较终末半衰期、终末相拟合结果和 AUC 外推比例。哪些问题在早期审查时就能回答，哪些需要延长采样和随访？",
     "assetProfile": [
       {
         "label": "Asset & Fc Modification",
@@ -78,8 +78,8 @@
         "personaTitle": "Senior Director Clinical Operations",
         "quoteEn": "Running a 360-day healthy volunteer SAD means chasing subjects for a full year and missing next year's winter enrollment window for Phase 2! If we lock the database at Day 84, we save $1.8M and launch Phase 2 right on time.",
         "subtextZh": "临床运营死守预算和冬季病毒季入组死线，想把 SAD 随访截断在 84 天。",
-        "validConcernZh": "呼吸道病毒预防药一旦错过年度冬季流行季就会白白耽误整整 12 个月，且长期高频回访会拉高健康人失访率。",
-        "blindSpotZh": "把「最终安全/ADA 随访结题日（Day 240–360）」与「爬坡/Phase 2 剂量决策期中锁库日（Day 56–90）」混为一谈——其实完全可以双轨并行、互不阻塞！"
+        "validConcernZh": "呼吸道病毒预防药一旦错过年度冬季流行季就会耽误整整 12 个月，且长期高频回访会拉高健康人失访率。",
+        "blindSpotZh": "把「最终安全/ADA 随访结题日（Day 240–360）」与「爬坡/Phase 2 剂量决策期中锁库日（Day 56–90）」混为一谈——其实完全可以双轨并行、互不阻塞。"
       },
       {
         "group": "Bioanalytical",
@@ -93,7 +93,7 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Director Preclinical PK & Protein Engineering",
         "quoteEn": "Watch out for cynomolgus-to-human FcRn translation too: cyno FcRn binds YTE/LS mutations slightly differently at pH 7.4 than human FcRn. If human t1/2 turns out to be 60 days instead of 85 days, an 84-day sampling window won't even have enough terminal slope precision to distinguish 60 vs 90 days!",
-        "subtextZh": "临床前 PK 总监补刀：仅采 84 天连 60 天还是 90 天半衰期都分辨不清，而这 30 天差别直接决定第 150 天流行季末谷浓度是达标还是崩盘！",
+        "subtextZh": "临床前 PK 总监补刀：仅采 84 天连 60 天还是 90 天半衰期都分辨不清，而这 30 天差别直接决定第 150 天流行季末谷浓度是达标还是崩盘。",
         "validConcernZh": "t1/2 估计偏差 25 天会令 Day 150 保护谷浓度预测相差超过 2 倍。",
         "blindSpotZh": "可用先验信息 + Day 150 远程/简化采血点大幅压缩终末斜率标准误，同时不阻塞前期爬坡决策。"
       },
@@ -112,8 +112,8 @@
         "label": "方案 A：坚持采纳临床运营建议将 SAD 总随访期截断在 84 天，为加快结题仅在 Day 28 与 Day 84 使用现有 5 μg/mL 耐药度 ADA 方法检测，并在 IND 中承诺把长期半衰期和延迟 ADA 留待 Phase 3 再补测",
         "summaryZh": "牺牲终末半衰期精度与延迟 ADA 捕获窗口，强行按普通 21 天半衰期单抗模板 84 天结题。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "84 天仅覆盖 ~1 个半衰期（AUC0-inf 外推占比 >45%，远超 FDA <20% 规范）且 ADA 检测被 25–50 μg/mL 残余药彻底致盲，FDA 抗病毒部几乎必在 IND 审评中勒令修改方案拉长随访！",
-        "scientificCritiqueZh": "无法精准区分人体 t1/2 是 60 天还是 90 天，极易错选 Phase 2 剂量导致流行季第 150 天保护失守，并埋下延迟 ADA 在 Phase 3 暴雷的定时炸弹。",
+        "regulatoryRiskZh": "84 天仅覆盖约 1 个半衰期。AUC0-inf 外推比例 >45%，高于本案 <20% 的目标。25–50 μg/mL 残余药物可能干扰 ADA 检测，审评方可能要求延长随访。",
+        "scientificCritiqueZh": "若难以区分人体 t1/2 是 60 天还是 90 天，Phase 2 选量可能无法维持至流行季第 150 天的保护，迟发 ADA 风险也可能到 Phase 3 才显现。",
         "crossFunctionalImpactZh": "表面省了运营费，实则面临 IND 补正返工与 Phase 2 剂量误判的重大战略风险。"
       },
       {
@@ -132,14 +132,14 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "安全性与合规性虽无挑剔，但 4 个剂量队列串联各等 360 天需要 4 年才跑完 FIH，在抗病毒赛道完全不具备任何现实可行性。",
         "scientificCritiqueZh": "急性安全性与线性分布容积在给药后前 14–28 天已充分显现，根本无需等待 5 个半衰期洗脱才放行下一剂量队列。",
-        "crossFunctionalImpactZh": "直接令项目错过至少 2–3 个冬季病毒流行季并丧失全部商业竞争窗口，管理层与临床运营绝不可能批准。"
+        "crossFunctionalImpactZh": "直接令项目错过至少 2–3 个冬季病毒流行季并丧失全部商业竞争窗口，管理层与临床运营不可能批准。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：为缩短 FIH 随访至 84 天并避开延迟 ADA 风险，主动放弃 YTE 突变改回野生型 IgG1（t1/2 ≈ 21 天）申报 FIH，待 Phase 2 证明病毒学概念后再通过基因改造回切 YTE 做 PK 桥接",
         "summaryZh": "因惧怕长半衰期 FIH 运营复杂度而退回野生型分子，人为割裂临床与商业终产品。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "从野生型 IgG1 改回 YTE 属于改变一级氨基酸序列的全新分子实体（新 BLA/新 IND），无法简单桥接，必须重新做全套非临床毒理与 FIH 临床！",
+        "regulatoryRiskZh": "从野生型 IgG1 改为 YTE 会改变氨基酸序列，简单桥接可能不足。应讨论是否需新的 IND、BLA，以及补充非临床或 FIH 证据。",
         "scientificCritiqueZh": "丢失了单剂覆盖整个 5 个月冬季流行季的核心目标产品特征（TPP），且前期野生型数据完全无法预测 YTE 特异性的 FcRn 延长效率与延迟免疫原性。",
         "crossFunctionalImpactZh": "平白浪费 >$20M 与 2–3 年重复开发，彻底摧毁项目商业价值。"
       }
@@ -306,7 +306,7 @@
         "objectiveZh": "打消临床运营对 360 天随访拖慢 Phase 2 与推高成本的担忧，推动接受双轨极简尾段采血",
         "whatToSayEn": "Extending follow-up to Day 240–360 does NOT delay Phase 2 by a single day! We decouple escalation (Day 14–28 safety review) and Phase 2 dose selection (prespecified Day 90 interim PopPK lock) from final washout, and Days 150, 240, and 360 require only three quick phlebotomy visits or mobile nurse home draws — adding minimal cost while preventing an FDA IND protocol hold.",
         "whyItWorksZh": "把运营最痛的两个词「不延误一天冬季流行季」和「仅加 3 次居家/极简采血」直接落地成可执行方案。",
-        "pitfallToAvoidZh": "千万别按常规门诊全套体格检查、心电图和实验室全套去排 Day 150–360 访视，那会白白把健康人逼退组。"
+        "pitfallToAvoidZh": "按研究需要安排第 150–360 天的随访。每次都做全套体检、心电图和实验室检查，可能增加健康受试者退出的风险。"
       },
       {
         "group": "Bioanalytical",
@@ -338,8 +338,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Fc 工程化（YTE / LS）单抗跨种属 FcRn 亲和力外推差异与人体半衰期实测规律（Robbie et al., AAC 2013, PMID 24080653；Zalevsky et al., Nat Biotechnol 2010, PMID 20081867）。",
-        "titleZh": "食蟹猴与人源 FcRn 在中性 pH 7.4 结合力存细微差异，警惕 pH 7.4 残余黏附反削弱人体半衰期",
-        "titleEn": "Species Difference in pH 7.4 FcRn Release Potentially Blunting Human Half-Life Extension",
+        "titleZh": "猴研究结果良好时，pH 7.4 下残留的人 FcRn 结合仍会缩短半衰期吗？",
+        "titleEn": "Could residual human FcRn binding at pH 7.4 shorten half-life despite favorable monkey data?",
         "triggerContextZh": "候选分子早期筛选发现另一备选突变株在 pH 6.0 与人 FcRn 亲和力强达 30 倍，但 pH 7.4 中性血浆中解离偏慢（KD,pH7.4 ≈ 600 nM），导致其在食蟹猴半衰期虽达 26 天，却在人 FcRn 转基因鼠（Tg32）中因中性血浆仍粘在细胞表面 FcRn 上而被反向加快清除，半衰期反比野生型更短！",
         "downstreamCascadeZh": "若仅看 pH 6.0 亲和力高或食蟹猴单点半衰期而不核查人 FcRn pH 7.4 快速解离特性，将可能在 FIH 遭遇惨痛的「人半衰期不升反降」滑铁卢。",
         "involvedGroups": [
@@ -360,7 +360,7 @@
               "id": "OPT_A",
               "label": "联用人 FcRn 转基因鼠（hFcRn Tg32）、食蟹猴 PK 及人/猴 FcRn 双 pH（6.0 强结合 + 7.4 零残余粘附）SPR 与 FcRn 亲和色谱保留时间，用机制 PBPK 综合界定人体 60–90 天半衰期区间",
               "verdict": "OPTIMAL",
-              "rationaleZh": "FcRn 回收延长取决于「酸性内体抓得牢 + 中性血浆放得快」双门槛！引入人 FcRn Tg32 小鼠与双 pH SPR 可精准避开猴/人 FcRn 差异陷阱！"
+              "rationaleZh": "FcRn 回收需要抗体在酸性内体中结合，并在中性血浆环境中解离。人源 FcRn Tg32 小鼠和两种 pH 下的 SPR 试验有助于评估猴与人之间的差异。"
             },
             {
               "id": "OPT_B",
@@ -386,8 +386,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Nirsevimab（Beyfortus BLA 761328）FDA 审评中发现的第 151–361 天延迟抗 YTE ADA 现象及对下一流行季再给药的审查经验。",
-        "titleZh": "Day 240–360 洗脱期检出 8% 延迟抗 YTE 突变表位 ADA：会影响第 2 流行季复种吗？",
-        "titleEn": "8% Late-Emerging Anti-YTE Epitope ADA at Days 240–360: Impact on Second-Season Redosing",
+        "titleZh": "第 240–360 天有 8% 的受试者出现针对 YTE 表位的迟发抗体，影响有多大？",
+        "titleEn": "Delayed antibodies against the YTE epitope appear in 8% on days 240–360. Could they affect dosing in a second season?",
         "triggerContextZh": "FIH 360 天完整随访收官时，前 150 天 ADA 检出率仅 1%，但在 Day 240–360 低药浓洗脱期检出 8% 受试者产生特异针对 YTE 三点突变表位的持续低-中滴度 ADA（其中 2 例在 Day 240 后终末半衰期由 78 天加速降至 38 天）。",
         "downstreamCascadeZh": "若未在 FIH 表征延迟抗 YTE ADA 的表位特异性、中和活性及清除率影响，在 Phase 3 及 BLA 申报第二流行季复种（Redosing）时将遭 FDA 严厉质询甚至被迫补做大型复种安全/PK 试验。",
         "involvedGroups": [
@@ -420,7 +420,7 @@
               "id": "OPT_C",
               "label": "因出现 8% 抗 YTE 表位 ADA 而立即终止 YTE 管线，耗费 2 年重新改换成 LS 突变从零做起",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "抗 YTE 低滴度延迟 ADA 发生率在 5%–10% 属已上市重磅药（如 Beyfortus）常见可控水平，盲目换分子重做将白白丢掉整个市场窗口。"
+              "rationaleZh": "对 5%–10% 的迟发低滴度抗 YTE ADA，应先评估其对 PK、疗效及超敏反应的影响，再决定是否改造分子。与 Beyfortus 比较时需核对检测灵敏度和采样安排。"
             }
           ]
         },
@@ -434,8 +434,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 Nirsevimab / Evusheld 等长效预防单抗在 FIH 中同期评估 IV 与肌肉注射（IM）绝对生物利用度（F_IM）的真实开发需求。",
-        "titleZh": "预防性长效单抗商业剂型为单针肌注（IM），FIH 是否应嵌入 IV vs IM 生物利用度评估？",
-        "titleEn": "Integrating IV vs IM Absolute Bioavailability Assessment in FIH for Single-Shot Prophylaxis",
+        "titleZh": "长效预防性抗体的首次人体研究应否比较静脉与肌内给药的生物利用度？",
+        "titleEn": "Should the first-in-human study of a long-acting prophylactic antibody compare IV and IM bioavailability?",
         "triggerContextZh": "商业目标产品特征（TPP）要求 VRL-900 最终以 1 mL 预充针单次肌肉注射（IM）在社区诊所广泛接种，但临床前仅在食蟹猴测得 F_IM ≈ 82%，尚不清楚人体 IM 绝对生物利用度及达峰时间（Tmax ≈ 6–10 天）。",
         "downstreamCascadeZh": "若 FIH 全走 IV 而不测 IM，Phase 2 就必须临时猜一个 F_IM 去算肌注剂量；若猜高了（实际人 F_IM 仅 65% 而非 85%），将直接令全组 Phase 2 受试者第 150 天谷浓度跌破保护线！",
         "involvedGroups": [
@@ -482,8 +482,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Nirsevimab（Beyfortus）在儿科/婴幼儿与高危亚群中基于成人 FIH/PopPK 向快速生长婴幼儿动态异速成熟外推的监管里程碑（BLA 761328）。",
-        "titleZh": "从成人 FIH 顺利跨越至新生儿/婴幼儿（iPSP）与高龄脆弱人群的动态成熟度外推",
-        "titleEn": "Bridging Adult FIH YTE PK to Neonates/Infants (iPSP) & Elderly High-Risk Cohorts",
+        "titleZh": "用年龄相关模型将成人药代数据外推至新生儿、婴儿与衰弱老年人",
+        "titleEn": "Extrapolating adult PK to neonates, infants and frail older adults using age-dependent models",
         "triggerContextZh": "成人 FIH 实测 t1/2 = 78 天、F_IM = 84% 表现惊艳！监管团队准备在 EOP1/EOP2 提交初始儿科研究计划（iPSP），但婴幼儿在生后 0–5 个月体重会从 3.5 kg 翻倍猛涨至 7.5 kg——若拿静态体重算剂量，流行季末药物会被急速增长的血容量严重稀释！",
         "downstreamCascadeZh": "若忽视婴幼儿生后 150 天内的动态体重增长稀释效应与 FcRn 成熟度，将导致出生体重 3.5 kg 的新生儿在流行季第 4–5 个月谷浓度跌破保护线发生突破性重症感染。",
         "involvedGroups": [
@@ -504,7 +504,7 @@
               "id": "OPT_A",
               "label": "在成人 YTE PopPK 基础上引入「随时间动态生长的婴幼儿体重曲线 WT(t)」（同步放大 V1/V2/CL 反映 150 天内血容量翻倍稀释）及年龄成熟函数，通过虚拟儿科群体模拟锁定极简防差错体重切点预充针（如 <5 kg vs ≥5 kg）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准捕捉快速成长新生儿 5 个月内「体积膨胀稀释效应」是 Beyfortus 儿科 PopPK 获 FDA 高度赞誉并直接批准 50/100 mg 双档预充针的核心法宝！"
+              "rationaleZh": "模拟婴儿在 5 个月内生长导致的分布容积增加及其对浓度的影响。可参考 Beyfortus 儿科群体 PK 分析及 50/100 mg 两档预充针方案，评估本案给药方案。"
             },
             {
               "id": "OPT_B",
@@ -516,7 +516,7 @@
               "id": "OPT_C",
               "label": "为规避建模复杂度，在婴幼儿中放弃单针长效方案改为每月注射一次（Q4W × 5 针）",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "彻底丧失了 YTE 长效单抗「一针保整季」的核心临床与商业壁垒。"
+              "rationaleZh": "这一选择将放弃用一剂 YTE 长效抗体覆盖整个流行季的潜在优势。"
             }
           ]
         },

@@ -2,9 +2,9 @@
   "id": "C101",
   "order": 101,
   "wave": 15,
-  "titleZh": "AAV 基因治疗首次患者研究中的剂量可比性、免疫风险和随访",
-  "titleEn": "AAV Immunity, Dose Comparability and Safety in a First Patient Study",
-  "subtitleZh": "GT-101 拟用于早发单基因病。初次输入可能限制后续再次给药，团队需权衡潜在获益、跨方法滴度差异、肝损伤和血栓性微血管病（TMA）。",
+  "titleZh": "AAV 基因治疗首次用于患者时的剂量可比性、免疫风险与随访",
+  "titleEn": "Dose comparability, immune risk and follow-up in a first-in-patient AAV trial",
+  "subtitleZh": "GT-101 拟用于早发单基因病。首次输注可能限制再次给药。权衡潜在获益与肝损伤、血栓性微血管病（TMA）等风险，并考虑不同检测方法对滴度测量结果的影响。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的全身静脉输注 AAV9 单基因替代疗法 GT-101（针对致命性早发神经肌肉/代谢单基因病）FDA CBER Pre-IND 起始剂量（vg/kg）定标、抗 AAV9 抗体排除阈值与 TMA/肝毒免疫防控方案为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "区分载体基因组、完整衣壳、部分包装和空衣壳。",
-    "区分结合抗体与功能性中和抗体，解释方法依赖性。",
-    "分别讨论肝损伤和 TMA 的监测边界以及儿童直接获益前景。"
+    "区分载体基因组拷贝数与衣壳数量，分别统计装有完整基因组、部分基因组和未装载基因组的衣壳。",
+    "区分结合抗体与具有中和活性的抗体，解释检测方法如何影响结果解读。",
+    "说明监测可发现哪些肝损伤和血栓性微血管病（TMA）信号，另行评估患儿直接获益的可能性。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -43,7 +43,7 @@
     "timestamp": "Tue 11:00 AM EST • CBER Pre-IND Strategy Council",
     "urgencyTag": "CBER Pre-IND Critical",
     "bodyEn": "CBER Pre-IND Strategy Briefing — GT-101 (Single IV Infusion AAV9 Gene Replacement for Fatal Early-Onset Monogenic Disorder):\n\n1. Nonclinical Pharmacology & GLP Safety Summary (Knockout Mouse + Juvenile Cynomolgus Monkey):\n   - Disease knockout mouse survival/transgene expression ED50 = 4.0e13 vg/kg; full rescue plateau at 1.2e14 vg/kg (measured by validated ddPCR; empty capsid ratio controlled at <15%).\n   - Juvenile cyno GLP study (NAb-negative): 5.0e13 vg/kg well tolerated (transient ALT 2.5x ULN at Day 14); 1.5e14 vg/kg showed ALT 6x ULN + transient C3/C4 consumption and platelet drop (-35%) at Day 5–7 (early complement/TMA warning signal) without clinical morbidity.\n\n2. Sharp Internal Conflict Ahead of CBER INTERACT / Pre-IND:\n   - Traditional Safety Consultant insists on applying a 10-fold safety factor to the 5.0e13 vg/kg cyno tolerability dose and starting Cohort 1 at 5.0e12 vg/kg (a dose that achieved ZERO survival rescue in knockout mice!), arguing 'start low and re-dose those patients later if safe'.\n   - Meanwhile, Clinical Operations wants to dose all 3 patients in Cohort 1 within the same week without mandatory prophylactic steroids ('wait until ALT rises >3x ULN before starting prednisolone so we don't mask true liver safety') and enroll patients with baseline anti-AAV9 titers up to 1:200 to speed up rare-disease recruitment.\n\n3. Core Question for Clinical Pharmacology & Quantitative Translational Lead:\n   How do we architect a CBER-ready FIH protocol that respects the non-redosable biology of AAV9 while neutralizing the acute hepatotoxicity and complement-mediated TMA risks seen at >=1e14 vg/kg?",
-    "walkthroughZh": "静脉输注 AAV9 基因替代疗法 GT-101 冲刺 FDA CBER Pre-IND，内部三位专家的提议却分别踩中了基因治疗首次人体的「三颗核雷」：① 传统毒理顾问把 5×10^13 vg/kg 除以 10 定在 5×10^12 vg/kg，还天真以为「安全后再给这批患儿补打高剂量」——殊不知 AAV 单针即诱发终身中和抗体，给患儿打无效超低剂量等于永久剥夺其一生中唯一一次治愈机会，FDA CBER 绝不放行！② 临床运营为了抢入组想把 3 例患儿一周内齐刷刷全打完、不给预防性激素、还把抗 AAV9 抗体入组线放宽到 1:200——殊不知 Zolgensma（P54）首例未用预防激素即爆出 ALT >30× ULN，且预存抗体 1:200 不仅彻底中和载体失效，还会剧烈诱发免疫复合物型补体激活与致命性血栓性微血管病（TMA）！临床药理必须迅速搭建对标 Zolgensma 的 CBER 黄金 FIH 蓝图！",
+    "walkthroughZh": "静脉输注的 AAV9 基因替代疗法 GT-101 正准备与 FDA CBER 开展 Pre-IND 沟通。毒理顾问建议将 5×10¹³ vg/kg 除以 10，从 5×10¹² vg/kg 起步，若患儿耐受，再追加更大剂量。接触 AAV 后产生的中和抗体可能限制再次给药，这一不确定性如何影响对患儿直接获益的判断？运营团队提议在一周内为 3 名患儿给药，不预防性使用糖皮质激素，并允许抗 AAV9 抗体滴度高达 1:200 的患儿入组。会前资料引用了 Zolgensma 早期研究中未用预防性激素、ALT 超过正常值上限 30 倍的病例。请核查其具体背景，并结合检测方法解释 1:200 的含义。评估监测及错开入组方案时，考虑转导效率、免疫复合物形成、补体激活以及可能致死的血栓性微血管病（TMA）。",
     "assetProfile": [
       {
         "label": "Asset & Vector Platform",
@@ -78,7 +78,7 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Rare Disease Gene Therapy (MD)",
         "quoteEn": "For a fatal monogenic disease, dosing a child with a sub-therapeutic 5e12 vg/kg AAV9 vector immunizes them for life against future gene therapy with zero chance of benefit. Every single cohort — starting from Cohort 1 — must carry a genuine prospect of direct clinical benefit.",
-        "subtextZh": "罕见病医学 VP 死守基因治疗伦理底线（21 CFR 50.52 儿科直接获益原则）：绝不允许给患儿打注定无效的免疫化剂量。",
+        "subtextZh": "罕见病医学 VP 死守基因治疗伦理底线（21 CFR 50.52 儿科直接获益原则）：不应给患儿打注定无效的免疫化剂量。",
         "validConcernZh": "FDA CBER 对致命性罕见病儿童基因治疗严格审查「预期直接临床获益」，Cohort 1 必须锚定在动物有效药理起步区间。",
         "blindSpotZh": "尚未把高剂量空壳载体负荷（Total Capsid Dose = full + empty）及补体 TMA 早期实验室触发干预阈值写入方案。"
       },
@@ -114,8 +114,8 @@
         "label": "方案 B：采纳传统毒理 10 倍安全系数思路，将 Cohort 1 起始剂量压低至无动物药效的 5.0×10^12 vg/kg（N=3 同步入组），待 6 个月后确认无任何肝酶或补体异常，再对同一批受试者再次静脉补打 1.1×10^14 vg/kg 目标治疗剂量",
         "summaryZh": "套用小分子 NOAEL/10 定超低无效起始剂量，并计划 6 个月后对同一患者二次补打高剂量。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "彻底违背 AAV 基因治疗免疫生物学铁律与 FDA CBER 2015 指南：首针 5×10^12 vg/kg 即可诱发 >1:1000 终身抗 AAV9 抗体，6 个月后绝无可能二次补打，等于永久毁掉患者一生唯一治愈机会，CBER 必直接否决！",
-        "scientificCritiqueZh": "忽略了病毒衣壳强免疫原性与不可逆基因转导的本质差异，低剂量组既拿不到任何有效蛋白表达又让受试者承受白白免疫化的伦理伤害。",
+        "regulatoryRiskZh": "本案假设首剂 5×10^12 vg/kg 可诱发持续的抗 AAV9 抗体，滴度 >1:1000，6 个月后再次给药可能无效。应与 CBER 讨论风险，区分题设数值与 FDA 2015 年指南建议。",
+        "scientificCritiqueZh": "忽略了病毒衣壳强免疫原性与不可逆基因转导的本质差异，低剂量组既拿不到任何有效蛋白表达又让受试者承受免疫化的伦理伤害。",
         "crossFunctionalImpactZh": "若没有充分的预期获益依据，家庭和伦理委员会难以权衡不可逆暴露与长期风险。应明确入组依据、知情同意和随访安排。"
       },
       {
@@ -123,16 +123,16 @@
         "label": "方案 C：直接以 1.1×10^14 vg/kg 高剂量单队列起步并在同一周内完成前 3 例患者给药以抢占先机，将入组抗 AAV9 抗体放宽至 ≤1:200，且暂不用预防性激素（仅在 ALT >3× ULN 后被动挽救）以便观测自然肝毒性基线特征",
         "summaryZh": "取消爬坡错峰与预防性激素、放宽预存抗体红线，直接单队列高剂量快速入组。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "同时触犯 CBER 四大红线（无错峰、无预防激素、放宽预存 NAb、高剂量直冲），一旦一周内 3 例患儿同步爆发急性补体 TMA 或暴发性肝衰竭，将酿成灾难性临床死亡事件与全管线永久临床暂停！",
-        "scientificCritiqueZh": "预存抗体 1:200 会引爆经典补体级联与载体失活；Zolgensma 真实临床已证实未给预防激素首例即爆出 ALT >30× ULN，被动事后救火远不如提前 24 h 预防性免疫抑制安全有效。",
-        "crossFunctionalImpactZh": "医学安全与法规团队绝不会签字放行，直接触发 CBER 紧急 Clinical Hold。"
+        "regulatoryRiskZh": "未错峰给药、未预防性使用激素、放宽基线 NAb 标准及高剂量起始可能叠加风险。一周内对 3 例患儿给药，若出现补体介导的 TMA 或暴发性肝衰竭，可能危及生命并引发临床暂停。",
+        "scientificCritiqueZh": "预存抗体 1:200 可能触发经典补体级联与载体失活；Zolgensma 真实临床已证实未给预防激素首例即爆出 ALT >30× ULN，被动事后救火远不如提前 24 h 预防性免疫抑制安全有效。",
+        "crossFunctionalImpactZh": "医学安全和法规团队可能反对放行，CBER 也可能紧急暂停临床研究。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：为规避婴幼儿受试者风险，先在 12 名健康成年男性志愿者中开展 1.0×10^13 至 1.0×10^14 vg/kg 静脉单剂递增，系统评估抗 AAV9 免疫反应、载体脱落与成人肝酶/补体 TMA 安全性后再正式桥接入组罕见病患儿队列",
         "summaryZh": "模仿传统小分子先在健康成年志愿者中做静脉 AAV9 基因治疗爬坡，随后桥接至患者。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "FDA CBER 2015 指南明确指出具有永久/长程基因转导、插入诱变潜在风险及免疫毒性的全身 AAV 载体绝对不适用于健康志愿者，健康人承担不可逆风险且零临床获益严重违背赫尔辛基宣言与 FDA 伦理红线。",
+        "regulatoryRiskZh": "全身给药的 AAV 可产生长期转导，存在插入诱变及免疫毒性风险。健康志愿者缺乏直接获益却可能承担不可逆风险，需按 CBER 2015 年指南和《赫尔辛基宣言》审慎评估。",
         "scientificCritiqueZh": "健康成人既无目标基因缺陷无法评估转基因功能挽救，其高比例自然预存抗 AAV9 阳性率（30%–50%）与较大体重/总载体衣壳负荷也与婴幼儿/儿童患者截然不同。",
         "crossFunctionalImpactZh": "方案在伦理审查与 CBER Pre-IND 阶段即被立即退回，纯属时间与临床批次载体产能的重大浪费。"
       }
@@ -329,8 +329,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Zolgensma（P54）与多款临床期 AAV9 疗法在婴幼儿期因母体经胎盘传递 IgG 抗体导致筛查假阳性延迟入组的真实临床案例。",
-        "titleZh": "4 个月龄危重患儿筛查抗 AAV9 抗体为 1:100，疑似母体经胎盘被动传递 IgG！",
-        "titleEn": "Baseline Anti-AAV9 Titer of 1:100 in a 4-Month-Old Infant Suspected to Be Transient Maternal IgG",
+        "titleZh": "4 月龄危重患儿抗 AAV9 抗体滴度为 1∶100，是否可能来自母体？",
+        "titleEn": "Could an anti-AAV9 titer of 1:100 in a critically ill four-month-old reflect maternally transferred IgG?",
         "triggerContextZh": "Cohort 1 亟待入组的一名 4 月龄重症患儿基线抗 AAV9 结合抗体检出 1:100（高于 ≤1:50 红线），其母亲血清抗 AAV9 滴度为 1:400，高度提示为母体经胎盘被动传递的 IgG（人 IgG 半衰期约 21–28 天），预计 4–6 周后即会自然衰减至 ≤1:50。",
         "downstreamCascadeZh": "若方案把初次筛查 >1:50 写成「终身永久排除」，将白白剥夺大量携带一过性母体抗体的黄金窗婴儿接受救命基因治疗的资格；反之若无视 1:100 直接强行输注，又会触发载体中和失效与 TMA 风险。",
         "involvedGroups": [
@@ -341,7 +341,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "基于婴幼儿母体被动 IgG 一级衰减动力学（t1/2 ≈ 21–28 天），何时复测抗 AAV9 滴度最可能回落至 ≤1:50 安全门槛？",
-          "clinicalBurdenSavedZh": "挽救 15%–25% 原本被误杀的危重婴儿受试者，加速罕见病 FIH 入组同时零妥协守住 TMA 安全红线。",
+          "clinicalBurdenSavedZh": "本例估计复测可使 15%–25% 的危重婴儿获得重新评估入组资格的机会。输注前仍需单独评估 TMA 风险。",
           "residualRiskZh": "须同步建议母亲在等待转阴窗期间暂停母乳喂养（防初乳/母乳抗体干扰）并严密监护患儿基础疾病进展。"
         },
         "miniDecision": {
@@ -351,19 +351,19 @@
               "id": "OPT_A",
               "label": "既然抗体来自母亲而非患儿自身 B 细胞，无需等待直接按原计划输注 5.0×10^13 vg/kg AAV9",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "循环中的母体抗 AAV9 IgG 同样能强力中和静脉输入的 AAV9 载体并激活经典补体途径引发 TMA，绝不能带高滴度强行输注！"
+              "rationaleZh": "母源抗 AAV9 IgG 可中和静脉输注的 AAV9 载体并激活经典补体途径。高滴度时既要考虑疗效降低，也要评估 TMA 风险。"
             },
             {
               "id": "OPT_B",
               "label": "严格将初次筛查 >1:50 判定为永久筛查失败，不再允许该患儿复测入组",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "无视母体 IgG 自然衰减规律，白白剥夺危重罕见病婴儿在 4 周后安全获益的机会。"
+              "rationaleZh": "母源 IgG 可能自然衰减。首次检测后即永久排除，会使婴儿失去 4 周后复测并重新评估的机会。"
             },
             {
               "id": "OPT_C",
               "label": "在方案中前瞻设定「母体抗体衰减复测窗口」：依据 IgG 21–28 天衰减半衰期，4 周后复测患儿滴度降至 ≤1:50 即核准安全入组（参考 Zolgensma USPI 真实处理范式）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既严守 ≤1:50 的病毒中和与 TMA 安全红线，又按抗体清除动力学为婴幼儿开辟科学复测通道，完美平衡速度与安全！"
+              "rationaleZh": "保留本例 ≤1:50 的入组阈值，并根据母源抗体衰减情况安排复测。滴度达标也不能排除载体中和或 TMA 风险。"
             }
           ]
         },
@@ -377,8 +377,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Zolgensma（Chand et al., J Pediatr 2021, PMID 33259859）上市后及早期临床真实发生的 Day 5–9 补体激活血栓性微血管病（TMA）事件。",
-        "titleZh": "Cohort 2 首例患者在输注 1.1×10^14 vg/kg 后第 6 天突发血小板骤降至 38×10^9/L、C3/C4 消耗与 LDH 飙升！",
-        "titleEn": "Day 6 Post-Infusion Acute Thrombocytopenia, Complement C3/C4 Consumption and LDH Surge in Cohort 2 Sentinel",
+        "titleZh": "给药后第 6 天血小板降至 38×10⁹/L 并伴补体消耗，如何评估风险？",
+        "titleEn": "Six days after 1.1×10^14 vg/kg, platelets fall to 38×10^9/L with complement consumption and rising LDH",
         "triggerContextZh": "Cohort 2（1.1×10^14 vg/kg）首例前哨患者虽已按规范服预防性泼尼松龙，但于给药后第 6 天出现呕吐、血小板由 290 骤降至 38×10^9/L、C3 下降 65%、外周血涂片见破碎红细胞、LDH 达 4.5× ULN 且血清肌酐翻倍——典型急性补体激活介导的血栓性微血管病（TMA）！",
         "downstreamCascadeZh": "若临床团队误将其当成一般病毒后血小板减少仅予观察或盲目输注血小板（加重微血栓！），可能在 48 小时内迅速进展为不可逆急性肾衰竭、溶血危象甚至死亡，直接导致整个 IND 遭 FDA CBER 永久叫停！",
         "involvedGroups": [
@@ -425,8 +425,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 Zolgensma（BLA 125694）从早期贴壁工艺向商业悬浮/高纯度工艺升级及 qPCR→ddPCR 滴度校正的真实 CBER 审评经历。",
-        "titleZh": "Phase 1 向关键注册队列放大工艺：商业悬浮工艺纯化后空壳率由 28% 降至 6%，滴度测定改用 ddPCR 引发名义剂量换算争议！",
-        "titleEn": "Process Scale-Up to Pivotal: Empty Capsid Drop (28% to 6%) & qPCR-to-ddPCR Titer Recalibration",
+        "titleZh": "空衣壳比例从 28% 降至 6% 及工艺变更后的桥接",
+        "titleEn": "Bridging a change in empty capsids from 28% to 6% and a switch to ddPCR before the pivotal cohort",
         "triggerContextZh": "GT-101 准备切入注册关键队列，CMC 从早期科研级工艺升级至商业悬浮生物反应器并用超速离心/层析将空壳率压低至 6%，同时标定新 ddPCR 滴度法发现旧批名义 1.1×10^14 vg/kg 实际对应新方法 8.5×10^13 vg/kg。",
         "downstreamCascadeZh": "若未做严格的定量分析桥接直接按「旧名义数值 1.1×10^14」用新方法配药，实际给药有效基因组剂量将暗中暴涨 30%——可能瞬间推翻此前全部安全边际，在关键试验中诱发新一轮肝毒与 TMA 风暴！",
         "involvedGroups": [
@@ -473,8 +473,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Roctavian（P11, AAV5 血友病 A 基因治疗第 1→3 年表达衰减）与 Zolgensma（P54）肝毒减量反弹的长期随访真实规律。",
-        "titleZh": "预防性泼尼松龙第 6 周过快停药诱发「二次反弹转氨酶飙升」并伴转基因蛋白表达腰斩！",
-        "titleEn": "Premature Steroid Taper at Week 6 Triggers Rebound Transaminitis and 50% Transgene Expression Loss",
+        "titleZh": "快速停用泼尼松龙后转氨酶反弹与转基因表达下降 50% 的评估",
+        "titleEn": "Rebound transaminase elevations and a 50% fall in transgene expression after rapid prednisolone withdrawal at week 6",
         "triggerContextZh": "Cohort 1 有 2 例患者在 Day 30 肝酶正常后被研究者按常规哮喘减量节奏在 10 天内迅速撤停泼尼松龙；停药后第 2 周（Week 8）突发 ALT 飙升至 11× ULN、IFN-γ ELISpot 检出强阳性抗 AAV9 衣壳 T 细胞应答，同时外周可测转基因蛋白表达从 45% 骤跌至 21%！",
         "downstreamCascadeZh": "过早撤停激素诱发的二次衣壳 T 细胞反扑会永久摧毁已转导肝细胞；由于 AAV 不可二次补打，一旦转基因表达被杀掉一半便终身无法挽回，直接拖垮整个试验的持久疗效读出！",
         "involvedGroups": [
@@ -507,7 +507,7 @@
               "id": "OPT_C",
               "label": "建立「生物标志物驱动的缓释减量 SOP」：泼尼松龙 1 mg/kg 满 30 天后，仅在 ALT/AST <2× ULN、GGT 稳定且抗衣壳 ELISpot 趋弱时方可历经 ≥4–6 周阶梯缓减；若减量期间 ALT 较个人最低值翻倍或 >3× ULN，立即恢复全量（或联合短期静脉甲泼尼龙/二线免疫调节）直至彻底平稳",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准对标 Chand et al.（J Hepatol 2021）肝毒管理共识：以个体基线反弹与 GGT/ALT 动态轨迹指导阶梯减量，在最短必要疗程内牢牢保住终身转基因表达！"
+              "rationaleZh": "参考 Chand 等（J Hepatol 2021），根据个体基线及 GGT、ALT 趋势指导逐步减量。监测肝酶反弹和转基因表达变化，长期表达能否维持仍需随访。"
             }
           ]
         },

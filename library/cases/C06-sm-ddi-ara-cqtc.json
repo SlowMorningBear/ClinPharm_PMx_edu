@@ -2,9 +2,9 @@
   "id": "C06",
   "order": 6,
   "wave": 1,
-  "titleZh": "NDA 临床药理核心包实战：ICH M12 DDI、弱碱药 PPI 相互作用与 C-QTc 豁免 TQT",
-  "titleEn": "Small Molecule NDA Clinical Pharmacology Package: ICH M12 DDI, ARA/PPI & C-QTc TQT Waiver",
-  "subtitleZh": "非肿瘤自免口服小分子即将进入 Phase 2b/3 与 NDA 规划期，同时撞上强 CYP3A4 DDI、奥美拉唑使暴露腰斩以及 FDA IRT 心脏安全质疑——如何用 PBPK、错峰策略与 ICH E14/S7B 一揽子省下千万研发费？",
+  "titleZh": "口服弱碱性药物申报中的 CYP3A4、抑酸药相互作用和 QT 风险",
+  "titleEn": "CYP3A4 interactions, proton pump inhibitors and QT risk in an NDA",
+  "subtitleZh": "一款治疗自身免疫性疾病的口服药存在明显的 CYP3A4 相互作用，合用奥美拉唑时暴露下降 50%。在 IIb/III 期设计中，如何结合 ICH M12 和 PBPK 模型评估错开给药的可行性？浓度–QTc 分析能否按 ICH E14/S7B 支持免做独立的全面 QT 研究？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 30,
   "phases": [
@@ -33,8 +33,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的口服自免小分子 IMN-410 及 FDA 48 小时 Information Request 为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "精通 ICH M12（2024 终稿）Object/Precipitant 评估阈值，学会用临床强抑制剂数据验证 PBPK 模型从而豁免中效抑制剂与诱导剂临床试验。",
-    "掌握弱碱口服小分子面对 PPI（奥美拉唑）暴露暴跌时的系统化化解路径（食物效应耦合 + 法莫替丁/抗酸剂错峰给药 + 与 CMC 协同盐型/剂型优化）。",
+    "应用 ICH M12（2024）中对受影响药物和引起相互作用药物的评估标准。判断经强抑制剂临床数据验证的 PBPK 模型能否支持豁免中效抑制剂或诱导剂研究。",
+    "当奥美拉唑降低口服弱碱性药物的暴露量时，评估食物效应、与法莫替丁或抗酸剂错时给药以及调整盐型或剂型的可行性。",
     "比较临床浓度与 QTc 的配对结果及 S7B 非临床资料，判断最高临床暴露覆盖是否充分、哪些不确定性可能要求进一步研究。"
   ],
   "act1Trigger": {
@@ -45,7 +45,7 @@
     "timestamp": "Mon 09:05 AM EST • EOP2 Pre-Phase 3 Alignment",
     "urgencyTag": "NDA ClinPharm Package",
     "bodyEn": "FDA Clinical Pharmacology Preliminary Feedback (IMN-410, 200 mg QD Oral Small Molecule for Rheumatoid Arthritis):\n\n1. Enzyme-Mediated DDI (ICH M12): In vitro phenotyping shows CYP3A4 accounts for ~80% of metabolism (fm = 0.80) and IMN-410 has R1 = 1.05 and R1,gut = 641 against CYP3A4. Clarify your clinical DDI + PBPK plan for strong/moderate CYP3A inhibitors/inducers and sensitive CYP3A substrates prior to Phase 3.\n\n2. Gastric pH-Dependent Interaction (ARA Guidance): IMN-410 is a BCS Class II weak base (pKa 5.4) whose aqueous solubility drops 40-fold above pH 4.5. Your fasting Phase 1 PPI study showed omeprazole reduced IMN-410 AUC by 58%! Simply prohibiting all PPIs in rheumatoid arthritis patients (where >40% take chronic PPIs/NSAIDs) is clinically impractical unless mitigated.\n\n3. Cardiac Safety / TQT Waiver Request (ICH E14/S7B): Your SAD/MAD C-QTc model estimates upper 90% CI of ΔΔQTcF = 6.2 ms at therapeutic Cmax (600 ng/mL), but 9.8 ms at 2× Cmax (1,200 ng/mL), and your Phase 1 SAD only achieved 1.8× therapeutic Cmax due to mild GI intolerance. Explain why a dedicated Thorough QT (TQT) study is not required given your worst-case CYP3A4 DDI could push Cmax >2.5×!",
-    "walkthroughZh": "口服小分子自免药 IMN-410（类风湿关节炎，200 mg QD）在 EOP2 一次性收到 FDA 临床药理与心脏安全 IRT 的“三连考题”，几乎囊括了美国药企小分子 NDA 临床药理核心包的全部重头戏：（1）ICH M12 DDI：既是强 CYP3A4 底物（fm=0.80）又触发肠道/系统抑制红线（R1=1.05, R1,gut=641），如何避免做 6 个临床 DDI 试验？（2）弱碱 ARA 危机：空腹合用奥美拉唑使 AUC 暴跌 58%，而 >40% 类风湿患者常年吃 NSAIDs 配 PPI，禁用即死！（3）C-QTc 豁免保卫战：SAD 最高仅打到 1.8× 治疗 Cmax，强 CYP3A4 DDI 最坏场景下暴露可能超 2.5×，90% CI 上限逼近 10 ms 红线，怎样避免被迫补做耗资 350 万美元的独立 TQT 试验？",
+    "walkthroughZh": "口服类风湿关节炎药物 IMN-410 拟用 200 mg QD。EOP2 时，FDA 审评团队提出三个问题。CYP3A4 对代谢的贡献较大（fm=0.80），系统和肠道抑制筛查均为阳性（R1=1.05，R1,gut=641）。按 ICH M12，建模能否减少拟议的 6 项临床 DDI 试验？空腹合用奥美拉唑使 AUC 降低 58%，但超过 40% 的患者经常合用 NSAID 和 PPI，应如何管理？SAD 研究最高仅达到治疗 Cmax 的 1.8 倍，强 CYP3A4 相互作用下暴露可能超过 2.5 倍，QTc 变化的 90% 置信区间上限接近 10 ms。是否还需另做耗资 350 万美元的 TQT 试验？",
     "assetProfile": [
       {
         "label": "Asset & Indication",
@@ -73,8 +73,8 @@
         "personaTitle": "Senior Director, Pharmaceutical Sciences (CMC)",
         "quoteEn": "Wait — we already saw that a standard meal boosts IMN-410 solubility via bile salts! And we have a fumarate salt / amorphous solid dispersion prototype that dissolves well at pH 6.5, though reformulating takes 6 months before Phase 3.",
         "subtextZh": "制剂团队手握两张底牌：一是随餐给药（Fed-state）胆盐增溶可能大幅缓冲 PPI 影响；二是高溶出新盐型/ASD 剂型。",
-        "validConcernZh": "如果在 Phase 3 之前不做任何剂型或随餐研究直接锁定空腹片，上市后被要求禁用 PPI 将造成毁灭性商业打击。",
-        "blindSpotZh": "不一定非要等 6 个月彻底推翻剂型——可以先用 6 周快速开展一项 3 臂健康人研究（随餐 + 奥美拉唑、法莫替丁错开 10h/2h、抗酸剂错开 2h），看“随餐服药”或“法莫替丁错峰”能否直接化解 58% 降幅！"
+        "validConcernZh": "若在 III 期前未研究剂型或进食条件就确定片剂须空腹服用，上市后再限制合用质子泵抑制剂（PPI）可能影响实际用药和市场需求。",
+        "blindSpotZh": "不一定非要等 6 个月彻底推翻剂型——可以先用 6 周快速开展一项 3 臂健康人研究（随餐 + 奥美拉唑、法莫替丁错开 10h/2h、抗酸剂错开 2h），看“随餐服药”或“法莫替丁错峰”能否直接化解 58% 降幅。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -90,7 +90,7 @@
         "quoteEn": "A standalone 4-way crossover moxifloxacin TQT study will cost $3.5M and take 9 months. Can we save the C-QTc waiver instead?",
         "subtextZh": "ClinOps 迫切希望保住 TQT 豁免，把预算和人力集中到关键 Phase 3 启动上。",
         "validConcernZh": "若临床证据覆盖修订后的最高临床暴露，双阴性可支持检测灵敏度论证。仍需核实模型适用性和临床信号。",
-        "blindSpotZh": "如果单靠旧 SAD 数据仍差一口气（例如缺乏明确 2× 覆盖或存在心率干扰），也可以在即将开展的伊曲康唑 DDI 研究中低成本嵌入配对三联 Holter ECG 扩宽浓度上限，一石二鸟！"
+        "blindSpotZh": "如果单靠旧 SAD 数据仍差一口气（例如缺乏明确 2× 覆盖或存在心率干扰），也可以在即将开展的伊曲康唑 DDI 研究中低成本嵌入配对三联 Holter ECG 扩宽浓度上限，一石二鸟。"
       }
     ],
     "options": [
@@ -119,14 +119,14 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "fm=0.80 与 R1,gut=641 分别提示作为底物和肠道抑制剂的风险，不能相互替代。未经临床数据核验的 PBPK 难以同时支持这两项外推。SAD 实测至 1.8× Cmax，2× 的 9.8 ms 属外推，还需考察置信上限与临床高暴露情景。",
         "scientificCritiqueZh": "奥美拉唑等 PPI 对质子泵为不可逆共价抑制，抑酸效应持续超过 24 小时，将其与弱碱药错开 2 小时给药完全无效（错峰策略仅适用于短效抗酸剂或 H2 受体拮抗剂法莫替丁）。",
-        "crossFunctionalImpactZh": "会导致 NDA 审评期间紧急被勒令补做独立 TQT 与临床 DDI 试验，甚至直接触发 Complete Response Letter。"
+        "crossFunctionalImpactZh": "NDA 审评时可能需要补做独立 TQT 和临床 DDI 试验，甚至收到完整回复函。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：执行伊曲康唑/咪达唑仑临床 DDI 与 PBPK 外推，另行补做含止吐预处理的 600 mg 超治疗 SAD 队列拓宽 C-QTc 覆盖，并在说明书全面禁止合用 PPI 及 H2RA",
         "summaryZh": "按 ICH M12 规范开展临床锚定 DDI 与 PBPK 建模以豁免中效试验；为保持心脏安全数据独立纯净，另行启动一组联合止吐药（昂丹司琼）预处理的 600 mg 超治疗剂量 SAD 队列将实测浓度推至 2.5× 治疗 Cmax 满足 IRT 要求；同时在 Phase 3 与标签中统一禁止全部抑酸剂以彻底消除弱碱溶解度波动。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "DDI 模块合规，但 FDA 在 EOP2 意见中已明确提示类风湿患者广泛合并使用 PPI，未经缓解探索即一刀切禁药极难被临床接受；更隐蔽的是，预防性使用昂丹司琼本身具有 QTc 延长效应，会严重污染 C-QTc 独立补测数据的可解释性。",
+        "regulatoryRiskZh": "DDI 模块合规，但 FDA 在 EOP2 意见中已明确提示类风湿患者广泛合并使用 PPI，未经缓解探索即全面禁药极难被临床接受；更隐蔽的是，预防性使用昂丹司琼本身具有 QTc 延长效应，会严重污染 C-QTc 独立补测数据的可解释性。",
         "scientificCritiqueZh": "放着即将开展的伊曲康唑 DDI 研究这一“天然免费高暴露窗口”不用，却去对已有 GI 不耐受的药物硬做高剂量 SAD 补测，既增加受试者不良反应又引入合用药物 QTc 混杂。",
         "crossFunctionalImpactZh": "说明书禁用全部 PPI 与 H2RA 将直接流失 >40% 真实世界类风湿患者处方份额，商业打击巨大。"
       }
@@ -304,7 +304,7 @@
         "objectiveZh": "讨论能否利用 DDI 研究补足 ECG 证据，以及何时需要独立研究。",
         "whatToSayEn": "Can we obtain time-matched ECGs and PK samples safely? We should assess exposure coverage, potential confounding by the co-medication and the need for additional QT assessment before revising the budget.",
         "whyItWorksZh": "用 18 万美元的“顺风车”省掉 350 万美元与 9 个月工期，ClinOps 与 CFO 都会拍手称快。",
-        "pitfallToAvoidZh": "务必提醒 ClinOps：ECG 必须在抽血前安静仰卧 10 分钟采集（ECG before PK blood draw！），避免穿刺疼痛诱发交感兴奋和心率飙升污染 QTcF！"
+        "pitfallToAvoidZh": "提醒临床运营团队先让受试者安静仰卧 10 分钟，记录 ECG 后再采 PK 血样，减少穿刺疼痛及交感兴奋引起的心率变化对 QTcF 的干扰。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -370,8 +370,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Acalabrutinib（Calquence, NDA 216387）原游离碱胶囊因严重 pH 依赖溶解度被迫禁用 PPI；AstraZeneca 成功将其改型为马来酸盐片剂（AMT），经 ELEVATE-PLUS（Study D8220C00018）证实与胶囊生物等效、合用雷贝拉唑 AUC 可比，成功移除 PPI 限制并获批“随餐或空腹均可服用”。",
-        "titleZh": "弱碱药奥美拉唑 AUC 暴跌 58%：随餐/错峰标签补救 vs 盐型/ASD 制剂改型抉择",
-        "titleEn": "Weak-Base PPI AUC Drop (-58%): Meal/Staggering Label Fix vs Maleate Salt/ASD Reformulation",
+        "titleZh": "奥美拉唑使 AUC 降低 58%，调整进餐与给药间隔、换盐或无定形分散体能否改善吸收？",
+        "titleEn": "Omeprazole reduces AUC by 58%. Can meals or dose spacing help, or should the team change the salt or use an amorphous dispersion?",
         "triggerContextZh": "IMN-410（pKa 5.4 弱碱口服小分子，类风湿关节炎适应症）在 Phase 1 抑酸剂（ARA）研究中，空腹合用奥美拉唑 40 mg QD 导致 AUC 暴跌 58%（Cmax -67%）；但类风湿关节炎患者长期合用 NSAIDs 与激素，真实世界 PPI 使用率高达 42%。然而中脂餐可使空腹 AUC 上升 35% 并明显稳定微环境溶解度，同时 CMC 评估若转盐型（如马来酸盐或无定形固体分散体）需额外耗资 450 万美元并推迟 Phase 3 启幕 7 个月。",
         "downstreamCascadeZh": "若未在 Phase 2b/3 前解决 PPI 相互作用，USPI 将被迫写入“避免合用 PPI”，直接丧失超四成目标慢病处方市场；反之，若盲目在未经验证下推迟 III 期做全面改型，则可能错失同类竞品上市窗口。",
         "involvedGroups": [
@@ -419,8 +419,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Ibrutinib、Venetoclax 与 Capivasertib（Truqap）等高 fm,CYP3A4 药物均成功通过 1 项临床强效 CYP3A4 抑制剂研究（如酮康唑/伊曲康唑）锚定 PBPK 模型，获得 FDA 批准豁免全部中效抑制剂（红霉素/地尔硫卓）及诱导剂独立临床研究并直接写入 USPI 分级减量表。",
-        "titleZh": "ICH M12 强/中效 CYP3A4 DDI PBPK 豁免与肠道首过抑制（R1,gut = 641）解耦",
-        "titleEn": "ICH M12 CYP3A4 Victim PBPK Waiver & Gut-Wall Perpetrator Risk (R1,gut = 641) Resolution",
+        "titleZh": "依据 ICH M12 评估 CYP3A4 研究豁免与肠道首过抑制（R1,gut = 641）",
+        "titleEn": "Assessing CYP3A4 study waivers under ICH M12 and separating intestinal first-pass inhibition (R1,gut = 641)",
         "triggerContextZh": "IMN-410 同时面临双重 DDI 红线：作为底物（fm,CYP3A4 = 0.80），强效 CYP3A4 抑制剂预期使 AUC 暴增 4–5 倍；作为施害药，系统 R1 = 1 + 0.12/2.5 = 1.048，达到 1.02 的筛查线，肠道 R1,gut = 641 也超过 11。两者均需进一步评估。开发团队原计划按传统模板开展 5 项独立健康人 DDI 试验（伊曲康唑、氟康唑、利福平、依非韦伦、咪达唑仑），预算高达 620 万美元。",
         "downstreamCascadeZh": "需比较不同试验组合的时间和成本。若缺少肠道 CYP3A 抑制评估，可能无法充分说明与敏感口服底物合用的风险。筛查值本身不能决定禁用或黑框警告。",
         "involvedGroups": [
@@ -468,8 +468,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "ICH E14 问答 5.1 讨论暴露覆盖和灵敏度。符合标准的非临床证据可支持整合论证，不能替代对最高临床暴露处临床区间的核查。",
-        "titleZh": "标签限制能否改变最高临床暴露的估计？",
-        "titleEn": "Evaluating clinical exposure coverage and the role of nonclinical evidence",
+        "titleZh": "限制合并用药会改变对临床最高暴露量的估计吗？",
+        "titleEn": "Can prescribing restrictions change the estimate of highest clinical exposure?",
         "triggerContextZh": "本案在治疗 Cmax 的 2 倍处预测区间上限为 9.8 ms。合用强抑制剂可能使暴露升至 2.5 倍以上。请核对实测覆盖范围、用药限制的可执行性及其他升暴露原因。",
         "downstreamCascadeZh": "若被迫补做标准 4 周期 TQT 试验，不仅增加 350 万美元直接费用和 10 个月延迟，还可能因单剂超治疗剂量耐受性受限而无法达到 3.5× Cmax，陷入“必须加用酮康唑做复杂 TQT”的昂贵死循环。",
         "involvedGroups": [
@@ -517,8 +517,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于非肿瘤慢病口服小分子在 FDA 与 EMA 审评中针对非临床/临床肾损与肝损覆盖范围、以及中效 CYP3A 抑制剂 100 mg 商业片规格一致性产生的常见审评摩擦推导。",
-        "titleZh": "慢病自免药非独立肝肾损豁免边界与 100 mg 商业片减量规格协同",
-        "titleEn": "Chronic Autoimmune Organ Impairment PopPK Waiver Boundaries & 100 mg Tablet Strength Alignment",
+        "titleZh": "何时可豁免器官功能不全专项研究？100 mg 片剂能否满足慢性自身免疫病的减量需求？",
+        "titleEn": "When can separate impairment studies be waived, and can the 100 mg tablet support dose reductions in chronic autoimmune disease?",
         "triggerContextZh": "距 NDA 递交仅 10 个月，CMC 团队为压缩商业化包装 SKU 成本，提议上市初期仅生产 200 mg 单一规格片剂（不可掰分），将 100 mg 规格推迟至上市后增补；同时 Clinical 发现 Phase 3 RA 队列中因排除标准较严，仅入组了 4 例中度肾损（eGFR 30–59）与 0 例中度肝损（Child-Pugh B）患者。",
         "downstreamCascadeZh": "若商业化缺少 100 mg 片剂，前面辛辛苦苦用 PBPK 谈下来的“合用中效 CYP3A 抑制剂减半至 100 mg QD”与“中度肝损减量”将彻底无法落地，迫使 USPI 改为全部禁用；同时由于 Phase 3 缺乏中度肝损数据，FDA 将不会批准 PopPK 豁免肝损试验。",
         "involvedGroups": [
@@ -546,13 +546,13 @@
               "id": "OPT_B",
               "label": "暂不做独立肝损研究且仅报 200 mg 单规格抢跑递交，同步向 FDA 承诺上市后以 PMR 补齐肝损与新规格",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "肝消除占比 >80% 的非肿瘤慢病药在 NDA 申报时缺少任何肝损数据将直接触发 FDA 拒绝受理（RTF）或完全回应函（CRL）。"
+              "rationaleZh": "本案为长期使用的非肿瘤药物，肝消除占比 >80%。NDA 若没有肝损资料，可能影响受理（RTF）或导致完整回复函（CRL）。"
             },
             {
               "id": "OPT_C",
               "label": "锁定 100/200 mg 双规格注册，凭质量平衡+PopPK 豁免肾损并即启阶梯肝损研究",
               "verdict": "OPTIMAL",
-              "rationaleZh": "守住 100 mg 规格让中效 CYP3A 抑制剂与中度肝损减量标签无缝落地；依据 FDA 肝肾损指南精准区分“可豁免的肾损（fe <5%）”与“必做的中度肝损”，在 8 个月内补齐 NDA 关键拼图。"
+              "rationaleZh": "保留 100 mg 规格可支持合用中效 CYP3A 抑制剂或中度肝损时减量。参照 FDA 指南，8 个月内分别论证肾损研究能否豁免（fe <5%）和中度肝损需要哪些数据，以支持 NDA。"
             }
           ]
         },

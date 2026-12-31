@@ -2,9 +2,9 @@
   "id": "C111",
   "order": 111,
   "wave": 14,
-  "titleZh": "食物效应与相对生物利用度（rBA / BE）基础：90% CI（0.80–1.25）、GMR 解读与空腹/随餐说明书起草",
-  "titleEn": "Food Effect & Relative Bioavailability (rBA / BE) Foundations: 90% CI (0.80–1.25), GMR Interpretation, and Fasting vs Fed Labeling",
-  "subtitleZh": "抗感染口服 BCS II 类小分子片剂 FBE-111 在 NDA 前夕交出两份关键生物药剂学读数：① 商业片 vs Phase 1 胶囊 rBA 试验中，AUC 几何均值比 GMR = 0.92（90% CI：0.84–1.01）稳过 0.80–1.25，但 Cmax GMR = 1.08 的 90% CI 竟宽达 [0.78, 1.49]——为何点估计 1.08 离 1.00 很近却依然「BE 失败」？② 食物效应试验显示高脂餐使 AUC 升高 1.62×（90% CI：1.44–1.82）、低脂餐升高 1.38×（90% CI：1.24–1.54）！究竟该按「严格空腹」还是「可随餐或空腹服用」起草说明书？",
+  "titleZh": "食物效应、相对生物利用度与生物等效性判定",
+  "titleEn": "Food effects, relative bioavailability and the criteria for bioequivalence",
+  "subtitleZh": "比较 FBE-111 拟上市片剂与 I 期胶囊，AUC 几何均值比为 0.92（90% CI 0.84–1.01），Cmax 几何均值比为 1.08（0.78–1.49）。为何 Cmax 的点估计接近 1，仍未达到生物等效性标准？高脂餐和低脂餐下的 AUC 分别为空腹时的 1.62 倍（1.44–1.82）和 1.38 倍（1.24–1.54）。据此拟定服药说明。",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的口服抗感染小分子 FBE-111 及其 rBA/BE 90% CI 判定与食物效应说明书起草情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "彻底掌握生物等效性（BE）双单侧检验（TOST）与 90% 置信区间（0.80–1.25）的统计本质：为何判断标准看的是整个 90% CI 落入 [0.80, 1.25]（α = 0.05 单侧 × 2），而非只看点估计 GMR 接近 1.00；并会按个体内变异（CV_intra）反算合规交叉样本量。",
-    "比较高脂高热量餐与低脂餐的暴露结果，区分三种问题：能否排除有意义的食物影响、能否检出与空腹的差异、差异是否需要调整给药说明。",
-    "学会耦合剂型 rBA 偏移、低脂/高脂食物放大倍数与抗感染 E-R 治疗窗（安全上限 2.8×、疗效下限 1.2×），科学决策 USPI 第 2 节究竟写「随餐或空腹均可」「随餐服用（如 Venclexta）」还是「严格空腹（如 Zytiga）」。"
+    "解释为何生物等效性双单侧检验（TOST，每侧 α = 0.05）要求整个 90% 置信区间落在 0.80–1.25 内，不能只看几何均值比（GMR）是否接近 1.00。根据个体内变异估算交叉试验样本量。",
+    "比较高脂高热量餐和低脂餐后的药物暴露，分别判断能否检出与空腹的差异、能否排除有临床意义的食物效应，以及是否需要调整给药说明。",
+    "综合制剂相对生物利用度、餐食效应和本例设定的疗效下限（1.2 倍）与安全上限（2.8 倍），评估美国说明书第 2 节应建议随餐、空腹还是两者均可。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 10:45 AM EST • Pre-NDA Biopharmaceutics & Labeling Lock",
     "urgencyTag": "rBA 90% CI & Food Label Decision",
     "bodyEn": "Hi ClinPharm,\n\nWe just unblinded our pilot 12-subject 2x2 crossover rBA study (commercial film-coated tablet vs Phase 2 clinical capsule) and our FDA high-fat/low-fat food-effect study for FBE-111 (oral BCS Class II antiviral tablet, Phase 3 conducted WITHOUT regard to food, wide safety ceiling = 2.8x typical fasted AUC, efficacy floor = 1.2x fasted AUC):\n\n1. Pilot rBA (N = 12 crossover, Commercial Tablet vs Phase 2 Capsule):\n   - AUC_0-inf: GMR = 0.92 (90% CI: 0.84–1.01) -> PASSES 0.80–1.25!\n   - Cmax: GMR = 1.08 (90% CI: 0.78–1.49; observed intra-subject CV_intra = 34%!) -> FAILS 0.80–1.25 on BOTH ends!\n   - CMC asks: 'GMR is 1.08 — almost identical! Why did we fail BE, and do we have to scrap our commercial tablet?!'\n\n2. Food-Effect Study (Commercial Tablet, N = 24 crossover):\n   - Low-Fat Meal (450 kcal): AUC GMR = 1.38 (90% CI: 1.24–1.54), Cmax GMR = 1.26 (90% CI: 1.11–1.43).\n   - High-Fat Meal (900 kcal): AUC GMR = 1.62 (90% CI: 1.44–1.82), Cmax GMR = 1.48 (90% CI: 1.29–1.70).\n   - Regulatory asks: 'Since both meals exceed 1.25, must we force patients to take FBE-111 strictly fasted (1 hr before / 2 hr after meals) in USPI Section 2?'\n\nPlease explain BOTH results and lay out our NDA biopharmaceutics + labeling strategy!",
-    "walkthroughZh": "12 例先导交叉试验中，商业片与临床胶囊的 AUC 比值为 0.92，90% 区间 0.84–1.01。Cmax 比值为 1.08，区间 0.78–1.49，未达到等效标准。应复核变异估计、完成例数和制剂释放。食物效应研究则以空腹片剂为参照，低脂餐和高脂餐的 AUC 比值分别为 1.38 和 1.62。换算至空腹胶囊参照后再比较课堂窗口，组均值无法保证每位患者达标。",
+    "walkthroughZh": "在 12 人先导交叉试验中，拟上市片剂与临床试验用胶囊的 AUC 比为 0.92（90% CI 0.84–1.01），Cmax 比为 1.08（90% CI 0.78–1.49）。Cmax 未达到等效标准。请复核变异程度、完成试验的人数和制剂释放特性。食物效应研究采用的参照不同。与空腹服用片剂相比，低脂餐和高脂餐后的 AUC 比分别为 1.38 和 1.62。请将两者换算为相对于空腹服用胶囊的比值，再与本例的治疗窗比较。即使组均值在窗内，也不能保证每位患者都达标。",
     "assetProfile": [
       {
         "label": "Asset & BCS Class",
@@ -87,14 +87,14 @@
         "quoteEn": "Wait — FDA's May 2026 Food Effect guidance says 'no food effect' requires the 90% CI to fall within 80%–125%. Since our high-fat AUC is 1.62x, won't FDA force us to label 'Take on an empty stomach'?",
         "subtextZh": "法规总监把「不存在统计学食物效应（0.80–1.25）」和「说明书必须强制空腹」画了等号。",
         "validConcernZh": "准确理解 FDA 2026 年 5 月食物效应指南中统计学判定与临床相关性判断的双层结构至关重要。",
-        "blindSpotZh": "忽视了 FDA 2026 年 5 月食物效应指南的核心精髓：超出 0.80–1.25 仅意味着「存在 PK 食物效应（须在 12.3 节如实报告数字）」，至于第 2 节究竟写空腹、随餐还是不限饮食，完全取决于「结合 E-R 治疗窗与 Phase 3 给药状态判断该 1.62× 变化是否具有临床意义」！"
+        "blindSpotZh": "忽视了 FDA 2026 年 5 月食物效应指南的核心精髓：超出 0.80–1.25 仅意味着「存在 PK 食物效应（须在 12.3 节如实报告数字）」，至于第 2 节究竟写空腹、随餐还是不限饮食，完全取决于「结合 E-R 治疗窗与 Phase 3 给药状态判断该 1.62× 变化是否具有临床意义」。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "Infectious Disease Medical Director",
         "quoteEn": "For an oral antiviral taken twice or once daily by outpatients, forcing strict fasting (1 hr before / 2 hr after meals) tanks adherence and drives viral resistance! In Phase 3, patients took it with or without food and safety was spotless!",
         "subtextZh": "感染科医疗总监深知「严格空腹」条款对真实世界抗感染依从性与耐药防控的杀伤力。",
-        "validConcernZh": "若 Phase 3 就在不限饮食下证实了极佳安全性与疗效，且 1.62× 远低于 2.8× 安全上限，绝无理由给患者套上严格空腹枷锁。",
+        "validConcernZh": "若 Phase 3 在饮食不限时已显示良好的安全性和疗效，且 1.62× 低于 2.8× 安全上限，应进一步说明严格空腹限制的必要性。",
         "blindSpotZh": "需要临床药理把 Phase 3 实测食物/空腹暴露安全窗定量整理成符合 FDA 2026 年 5 月食物效应指南的严谨证据包，并评估「随餐服用」vs「随餐或空腹均可」哪句在疗效下限（1.2×）上更稳妥。"
       }
     ],
@@ -200,7 +200,7 @@
           "startZh": "载入本案参数，保持商业片相对暴露 0.92×、低脂餐倍数 1.38× 和上限 2.8×。",
           "stepsZh": [
             "用 2.8 ÷ 0.92 估算高脂餐的临界倍数。把「高脂餐暴露倍数」调至 3.04×，记录高脂餐商业片暴露及其状态。",
-            "按一次右箭头调至 3.05×，重读高脂餐卡片。再检查空腹和低脂餐卡片，列出全部在窗内的场景。"
+            "用滑块前进一格，或直接输入 3.05× 对应的数值。重读高脂餐、空腹和低脂餐三项暴露，列出所有在窗内的场景。"
           ],
           "checks": [
             {
@@ -312,7 +312,7 @@
         "objectiveZh": "与统计师快速对齐高变异 RSABE 判定标准（S_wr ≥ 0.294 + 点估计约束 0.80–1.25）及两阶段自适应备选",
         "whatToSayEn": "A partial replicate can estimate within-subject variability for the reference product. Simulate the proposed 36-person study under several true ratios and variance assumptions, including the chance of reverting to conventional analysis. Check applicability to this formulation bridge with the agencies.",
         "whyItWorksZh": "用模拟比较各方案同时满足 AUC 和 Cmax 判据的概率，并把额外周期、脱落和样本处理成本纳入比较。",
-        "pitfallToAvoidZh": "切记 FDA RSABE 除满足标度界限外，还强制要求 Cmax 点估计 GMR 必须落在 [0.80, 1.25] 之内，且仅当实测参比制剂 S_wr ≥ 0.294 时方可启用标度！"
+        "pitfallToAvoidZh": "采用 FDA RSABE 方法时，先核对参比制剂 s_WR 是否 ≥0.294。除满足标度判据外，Cmax 的 GMR 点估计也须落在 [0.80, 1.25] 内。"
       }
     ],
     "workplaceTemplate": {
@@ -330,8 +330,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 BCS II 类弱碱性小分子常见胃酸 pH 依赖性溶出瓶颈：食物虽助溶，但合并质子泵抑制剂（PPI，如奥美拉唑）可能令胃内 pH 升至 >5 引发暴露暴跌 50%–70%（参考 FDA 2023 抑酸剂 ARA 指南）。",
-        "titleZh": "BCS II 类弱碱性片剂虽呈正食物效应，但合并奥美拉唑（PPI）抑酸剂可能导致空腹暴露腰斩 60%",
-        "titleEn": "Gastric pH Elevation by PPIs (Omeprazole) Risks 60% Exposure Drop for BCS Class II Weak-Base Tablet",
+        "titleZh": "奥美拉唑会使弱碱性 BCS II 类片剂的空腹暴露降低 60% 吗？",
+        "titleEn": "Could omeprazole lower fasted exposure to a weakly basic BCS II tablet by 60% despite a positive food effect?",
         "triggerContextZh": "FBE-111 呈弱碱性（pKa = 5.4），在低 pH 胃液（pH 1.2–2.0）中溶解度极高，而在 pH 6.0 溶液中溶解度暴跌 80 倍！这意味着尽管食物中胆汁盐能助溶增吸，但如果患者同时服用常见胃药质子泵抑制剂（奥美拉唑、艾司奥美拉唑），胃内 pH 持续升至 5–6，空腹服药的 AUC 极可能暴跌 60% 直接导致抗病毒失败！",
         "downstreamCascadeZh": "若未在 NDA 前按 FDA 2023 抑酸剂（ARA）指南评估胃酸 pH 依赖性 DDI，产品上市后合并常见 PPI 患者的病毒反弹率将飙升，FDA 也会在 NDA 审评期强制发补 ARA 试验。",
         "involvedGroups": [
@@ -342,7 +342,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "在多介质体外溶出曲线（pH 1.2 vs 4.5 vs 6.8）基础上，PBBM/口服吸收 PBPK 预测奥美拉唑对空腹 vs 随餐 FBE-111 的暴露降幅有多大？",
-          "clinicalBurdenSavedZh": "前置验证「随餐服用」能否靠胆汁盐部分抵消 PPI 抑酸负面影响，并在 1 项紧凑奥美拉唑临床试验中精准锁死 PPI/H2RA/抗酸药分层管理标签。",
+          "clinicalBurdenSavedZh": "一项奥美拉唑研究可评估随餐服用 FBE-111 能否减轻抑酸的影响，可能机制包括胆盐助溶。还需分别评估结果能否外推至 H2 受体拮抗剂和抗酸药。",
           "residualRiskZh": "须用实测临床 PPI 研究数据校准 PBBM 肠液沉淀速率参数。"
         },
         "miniDecision": {
@@ -378,8 +378,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 NDA 审评中商业片在食物效应试验测的是随餐（Fed）、却在 rBA 桥接试验只在空腹（Fasted）下做了对比时，需验证「空腹与随餐双状态生物等效性」的常见审评问答（参考 FDA 2022 BA 指南与 2026 年 5 月食物效应指南）。",
-        "titleZh": "若说明书最终锁定「随餐服用」，商业片 vs 临床胶囊的 rBA 桥接只做空腹状态是否足够？",
-        "titleEn": "If USPI Recommends 'Take With Food', Does a Fasted-Only rBA Study Suffice to Bridge Commercial Tablets?",
+        "titleZh": "若拟定说明书要求随餐服用，空腹条件下的片剂与胶囊桥接是否充分？",
+        "titleEn": "Is a fasted tablet-to-capsule bridge sufficient if the final label directs patients to take the product with food?",
         "triggerContextZh": "当团队决定在说明书第 2 节锁定「随餐服用（Take with food）」时，FDA 生物药剂学审评员提出了一个经典问题：你们的商业片 vs Phase 2 临床胶囊确证性 rBA 桥接试验计划只在空腹状态下做——但如果新包衣或辅料在餐后高粘滞胃肠环境中崩解变慢，商业片在「随餐状态下」真的和临床胶囊生物等效吗？",
         "downstreamCascadeZh": "若商业片仅做了空腹 BE 而说明书规定必须随餐服用，FDA 极可能针对 BCS II 类难溶制剂要求补充随餐（Fed）生物等效性证据，拖延 NDA 审评周期。",
         "involvedGroups": [
@@ -390,7 +390,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "针对 BCS II 类随餐服用片剂，应如何在一次紧凑研究中同时满足空腹与随餐（或重点随餐）桥接审评要求？",
-          "clinicalBurdenSavedZh": "在 Pre-NDA 阶段直接把确证性 BE 与临床给药餐态对齐，免去 NDA 审评第 6 个月突发补做 Fed BE 导致延审。",
+          "clinicalBurdenSavedZh": "在 NDA 申报前使确证性研究的餐态与拟定用法一致，可减少在审评第 6 个月被要求补做餐后 BE 研究的风险。",
           "residualRiskZh": "须同步核验 FeSSIF（模拟餐后肠液）体外溶出相似因子 f2 ≥ 50。"
         },
         "miniDecision": {
@@ -426,9 +426,9 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 FDA 2026 年 5 月食物效应指南中对「高脂高热量餐（800–1000 kcal）」与「低脂低热量餐（400–500 kcal）」标准成分配比及给药时间窗的严格执行规范。",
-        "titleZh": "临床研究中心用「普通医院早餐（约 550 kcal，脂肪占比 25%）」冒充 FDA 标准高脂餐，险些令整个食物效应试验作废",
-        "titleEn": "Using Non-Standard Hospital Breakfast (~550 kcal, 25% Fat) Instead of FDA 800–1000 kcal High-Fat Meal Invalidates Worst-Case Assessment",
-        "triggerContextZh": "在审查海外一家 Phase 1 研究中心的食物效应操作手册时，临床药理师惊出一身冷汗：该中心计划给受试者提供标准欧式面包配酸奶早餐（总热量仅 550 kcal、脂肪仅 15 g 占 24%），却打算把它当作 FDA「高脂高热量餐」写入 NDA 报告！而 FDA 2026 年 5 月食物效应指南白纸黑字规定：标准高脂餐必须达到 800–1000 kcal、其中约 50% 热量（500–600 kcal，约 55–65 g 脂肪）来自脂肪，且须在开餐 30 分钟内吃完随即服药！",
+        "titleZh": "医院提供的 550 千卡、脂肪供能占 25% 的早餐能替代规定试验餐吗？",
+        "titleEn": "Can a hospital breakfast of 550 kcal and 25% fat substitute for the specified high-fat meal?",
+        "triggerContextZh": "一家 Phase 1 中心拟将面包和酸奶早餐（550 kcal，脂肪 15 g，约占总热量 24%）作为高脂高热量餐。请对照本例引用的 FDA 2026 年 5 月指南。参考餐总热量为 800–1000 kcal，约 50% 来自脂肪（500–600 kcal，约 55–65 g）。受试者在 30 分钟内用餐完毕，随后服药。",
         "downstreamCascadeZh": "若用低脂/中脂早餐冒充高脂餐递交 NDA，FDA 审评员一核对热量与脂肪克数表就会立刻判定「未测定真实高脂最坏边界」，直接发补要求重做独立高脂餐研究。",
         "involvedGroups": [
           "Clinical Operations",
@@ -474,8 +474,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于抗感染药物（如依赖游离谷浓高于 EC90 抑制病毒复制的抗病毒药或依赖 T>MIC 的抗菌药）解读食物延迟 Tmax 与轻度降低/抬高 Cmax 时必须锚定真实 PK/PD 驱动指标的经典实务（参考 FDA 2026 年 5 月食物效应指南）。",
-        "titleZh": "食物使达峰时间 Tmax 从 1.5 小时延后至 3.5 小时，临床担心是否会拖慢抗病毒起效速度？",
-        "titleEn": "Food Delays Tmax from 1.5 hr to 3.5 hr — Assessing Impact on Antiviral PK/PD Efficacy Driver",
+        "titleZh": "进食使 Tmax 从 1.5 小时延至 3.5 小时，抗病毒作用也会延后吗？",
+        "titleEn": "If food delays Tmax from 1.5 to 3.5 hours, will antiviral activity also start later?",
         "triggerContextZh": "食物效应试验还显示，高脂餐因生理性胃排空延迟，令 FBE-111 中位 Tmax 从空腹的 1.5 小时延后了 2 小时至 3.5 小时。医学事务团队紧张发问：抗病毒药吃下去晚 2 小时达峰，会不会影响退热与病毒载量清除速度？",
         "downstreamCascadeZh": "若未将 Tmax 延迟放回「单剂急症镇痛/催眠药 vs 连续多日抗病毒稳态药」的 PK/PD 语境中澄清，团队可能过度担忧 Tmax 偏移而误加空腹限制。",
         "involvedGroups": [
@@ -512,7 +512,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 12.3 节食物效应表并列汇报 Tmax 中位数及极值范围（空腹 1.5 h [1.0–3.0] vs 高脂 3.5 h [2.0–6.0]），并在 NDA 临床药理综述 2.7.2 中附上稳态 PK/PD 病毒动力学仿真证实 2 h 峰时延后对 Day 5 病毒载量降幅影响 < 0.02 log10 copies/mL。",
+        "quantitativeDesignSpecZh": "在说明书 12.3 节列出空腹和高脂餐后 Tmax 的中位数及范围，分别为 1.5 h [1.0–3.0] 与 3.5 h [2.0–6.0]。在 NDA 2.7.2 节附上稳态病毒动力学模拟。模型预测，达峰延后 2 小时对第 5 天病毒载量降幅的影响 <0.02 log10 copies/mL。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Clinical Development (MD) 与 Commercial / Medical Affairs 统一抗病毒 PK/PD 对外学术沟通口径。",
         "referenceAnchor": "FDA Food Effect Guidance (May 2026); FDA Labeling Guidance (2016)"
       }

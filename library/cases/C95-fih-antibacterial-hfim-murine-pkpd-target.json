@@ -2,9 +2,9 @@
   "id": "C95",
   "order": 95,
   "wave": 15,
-  "titleZh": "抗菌药首次人体研究中如何验证游离药物达标时间与给药方案",
-  "titleEn": "Antibacterial Exposure Targets and Infusion Duration in Early Development",
-  "subtitleZh": "ABX-950 的两组模拟暴露同时改变了剂量和输注时长。如何区分非临床灭菌效应、耐药再生长、健康人体耐受性和患者群体达标概率？",
+  "titleZh": "抗菌药首次人体试验中游离药物浓度超过目标值的时间",
+  "titleEn": "Free-drug time above target in first-in-human antibacterial studies",
+  "subtitleZh": "ABX-950 的两组模拟同时改变了剂量和输注时长。如何区分非临床杀菌作用、耐药菌再生长、健康受试者的耐受性和患者群体的达标概率？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,8 +30,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的新型抗多重耐药革兰阴性菌静脉小分子抗菌药 ABX-950 及其 Pre-IND / FIH SAD/MAD 爬坡上限设定情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "解释抑菌和杀菌靶值的区别及其跨物种不确定性。",
-    "在一室稳态模型中按阈值交点计算游离浓度高于 MIC 的时间。",
+    "区分抑菌和杀菌的 PK/PD 靶值，说明跨物种外推时的不确定性。",
+    "在一房室稳态模型中，根据浓度曲线与 MIC 的交点计算游离药物浓度高于 MIC 的时间。",
     "区分 MIC 分布、群体达标概率和临床折点，评价肾功能与感染部位的影响。"
   ],
   "act1Trigger": {
@@ -42,7 +42,7 @@
     "timestamp": "Wed 10:00 AM EST • Pre-IND Protocol Lock",
     "urgencyTag": "FIH Ceiling & PTA Gate",
     "bodyEn": "Team,\n\nABX-950 is a novel IV small-molecule antibacterial targeting carbapenem-resistant Gram-negative pathogens (CRAB / CRE / MDR P. aeruginosa; global surveillance MIC50 = 2 mg/L, MIC90 = 8 mg/L; human plasma unbound fraction fu = 0.45, predominantly renally cleared, predicted human t1/2 ≈ 2.2 hr).\n\nPreclinical PK/PD Package Just Completed:\n1. Neutropenic Murine Thigh & Lung Models: Dose-fractionation unequivocally identified %fT>MIC as the primary PK/PD driver (R^2 = 0.91 vs 0.62 for fAUC/MIC). Net stasis requires 45% fT>MIC, while 1-log10 CFU kill (FDA benchmark for HABP/VABP & bloodstream infections) requires >= 70% fT>MIC! In murine lung infection, ELF-to-unbound plasma penetration ratio is only 0.48.\n2. 10-Day Hollow-Fiber Infection Model (HFIM, simulating human PK at MIC = 8 mg/L): Regimens mimicking 1.0 g Q8H (0.5-hr infusion) achieved 65% fT>MIC transiently on Day 1, yet resistant subpopulations (MIC shifting from 8 to 32 mg/L) exploded by Day 4! Only simulated 2.0 g Q8H via 3-hour extended infusion (>= 85%–100% fT>MIC) achieved sustained 4-log10 kill with zero resistance emergence over 10 days.\n3. The Protocol Conflict:\n   • Clinical Ops & Safety want to cap FIH MAD at 1.0 g Q8H (0.5h IV) to keep a wide 10× safety margin under the 14-day dog GLP NOAEL (equivalent to ~4.0 g Q8H human exposure) and finish FIH 6 weeks sooner.\n   • Quantitative Clinical Pharm warns that if FIH never establishes human safety and tolerability up to 2.0–3.0 g Q8H (3-hr extended infusion), we will be blocked from dosing ICU Augmented Renal Clearance (ARC, CLcr > 130 mL/min) and HABP/VABP pneumonia patients in Phase 2/3!\n\nHow should we architect the ABX-950 FIH SAD/MAD protocol to guarantee translational PTA >= 90% at MIC 8 mg/L?",
-    "walkthroughZh": "靶向碳青霉烯耐药革兰阴性菌（MIC90 = 8 mg/L）的新型静脉抗菌药 ABX-950 即将锁死健康志愿者 FIH 方案。临床与运营主张按常规 1.0 g Q8H（30 分钟静滴）早早收官以省 6 周时间并留出 10 倍宽裕毒理边际；但定量抗感染团队甩出两份硬核非临床证据：① 中性粒减少小鼠大腿/肺部模型证实 1-log10 杀菌需 ≥70% fT>MIC 且肺泡衬液穿透仅 0.48；② 10 天空心纤维感染模型（HFIM）揭示 1.0 g Q8H 短滴注第 4 天即爆发耐药突变反弹，唯独 2.0 g Q8H 3 小时延长输注才能彻底清菌且零耐药！如果 FIH 没在健康人把高剂量与延长输注耐受性验证到位，后续 ICU 重症与肺炎 III 期将陷入无剂可用的死局！",
+    "walkthroughZh": "ABX-950 是针对碳青霉烯耐药革兰阴性菌的静脉抗菌药，MIC90 为 8 mg/L。临床和运营团队建议，健康志愿者首次人体研究的最高方案为每 8 小时 1.0 g，静滴 30 分钟，预计可节省 6 周并保留 10 倍毒理安全余量。两项非临床结果值得关注。中性粒细胞减少小鼠的大腿和肺部感染模型显示，要使菌量下降 1 log₁₀，游离药物浓度高于 MIC 的时间至少应占给药间隔的 70%。肺上皮衬液穿透比为 0.48。在为期 10 天的空心纤维感染模型中，每 8 小时短时输注 1.0 g 时，耐药突变株在第 4 天再次增殖。所测方案中，仅每 8 小时 2.0 g、每次输注 3 小时的方案清除了细菌且未检出耐药。为支持后续肺炎和 ICU 重症患者试验，首次人体研究需要获得哪些高剂量和延长输注的耐受性与暴露数据？",
     "assetProfile": [
       {
         "label": "Pathogen & MIC Surveillance",
@@ -78,7 +78,7 @@
         "personaTitle": "Director, Nonclinical Microbiology & PK/PD",
         "quoteEn": "Murine thigh models only run 24 hours — they tell you the 1-log10 kill %fT>MIC target (70%), but they cannot see bacterial resistance amplification over a 7-to-14 day clinical course! Our 10-day HFIM proved that 1.0 g Q8H 0.5-hr infusion selects resistant mutants by Day 4. You MUST test 2.0 g Q8H 3-hr infusion in FIH!",
         "subtextZh": "非临床微生物专家精准点出「小鼠 24h 模型」与「10 天 HFIM 模型」的互补价值：只靠 24h 小鼠抑菌标准定标会在临床第 4 天惨遭耐药反扑。",
-        "validConcernZh": "绝不能拿 45% 静态抑菌（Stasis）甚至单凭 MIC50 = 2 mg/L 去设定抗菌药 FIH 封顶。",
+        "validConcernZh": "不应拿 45% 静态抑菌（Stasis）甚至单凭 MIC50 = 2 mg/L 去设定抗菌药 FIH 封顶。",
         "blindSpotZh": "HFIM 属于无宿主免疫系统的极限压力测试，需同步结合人体真实蛋白结合率 fu 与肾功能分布仿真 PTA，避免脱离毒理上限无节制加量。"
       },
       {
@@ -104,8 +104,8 @@
         "label": "方案 A：采纳临床运营建议将健康人 FIH SAD/MAD 上限封顶于 1.0 g Q8H（30 分钟静滴）以提前 6 周完成 I 期并保留 10 倍宽裕毒理安全边际，暂不开展延长输注与肺泡灌洗研究，待 Phase 2 复杂尿路感染读出后再另行申报更高剂量用于肺炎与重症 ICU",
         "summaryZh": "为图 I 期短期省时省力，把 FIH 耐受验证草率封顶在 1.0 g Q8H 30 分钟短滴注，忽视 10 天 HFIM 耐药反弹与 ICU ARC / 肺炎 ELF 折损。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "1.0 g Q8H 短滴注在 MIC=8 mg/L 与 ICU ARC（CLcr >130 mL/min）人群中 PTA 暴跌至 <45%，EOP1 即遭 FDA 抗感染审评部否决进入 HABP/VABP 关键试验，被迫返工补做高剂量 Phase 1 延误 12 个月。",
-        "scientificCritiqueZh": "直接无视 10 天 HFIM 证实的第 4 天耐药突变扩增警报与肺部 0.48 穿透折损，临床实战极易诱发多重耐药菌治疗中耐药突变。",
+        "regulatoryRiskZh": "在 MIC=8 mg/L、ICU 患者存在 ARC（CLcr >130 mL/min）时，1.0 g Q8H 短时输注的预测 PTA <45%。EOP1 时可能难以支持 HABP/VABP 关键研究。若补做高剂量 Phase 1，可能延误 12 个月。",
+        "scientificCritiqueZh": "直接无视 10 天 HFIM 证实的第 4 天耐药突变扩增警报与肺部 0.48 穿透折损，临床实战容易诱发多重耐药菌治疗中耐药突变。",
         "crossFunctionalImpactZh": "看似 I 期省了 6 周，实则把整个抗多重耐药菌核心大适应症（HABP/VABP 与 ICU 脓毒症）推迟一年以上。"
       },
       {
@@ -113,7 +113,7 @@
         "label": "方案 B：直接放弃健康志愿者 3 小时延长输注探索，改将 FIH MAD 暴力加量至 4.0 g Q8H（30 分钟快滴注）以强行压过 MIC=8 mg/L 的 %fT>MIC 门槛，同时凭小鼠 0.48 肺穿透比直接外推人类肺炎剂量而省去人体支气管肺泡灌洗（BAL）研究",
         "summaryZh": "试图靠盲目推高短滴注单次剂量至毒理 NOAEL 极限来硬凑 %fT>MIC，同时放弃人体肺部 ELF 穿透实测。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "4.0 g 30 分钟快滴注瞬间产生极高 Cmax，极大概率触发输注相关毒性、肾小管结晶或 QTc 延长且贴近 NOAEL 红线；同时无人类 ELF 数据支撑 HABP/VABP 审评将直接遭 FDA 质疑。",
+        "regulatoryRiskZh": "4.0 g 30 分钟快滴注瞬间产生极高 Cmax，可能触发输注相关毒性、肾小管结晶或 QTc 延长且贴近 NOAEL 红线；同时无人类 ELF 数据支撑 HABP/VABP 审评将直接遭 FDA 质疑。",
         "scientificCritiqueZh": "对于时间依赖性抗菌药（%fT>MIC 驱动），盲目把短滴注剂量翻倍既不经济又暴增峰毒性，远不如 2.0 g 3 小时延长输注以更低 Cmax 实现近 100% fT>MIC 的药代效率。",
         "crossFunctionalImpactZh": "高 Cmax 毒性风险可能导致项目被误判治疗窗过窄而夭折。"
       },
@@ -131,8 +131,8 @@
         "label": "方案 D：放弃传统健康志愿者 SAD/MAD 路径，直接以 1.5 g Q8H 固定经验剂量启动 ICU 重症碳青霉烯耐药菌感染患者「首次患者试验（First-in-Patient）」，企图通过直接观察患者临床治愈率替代非临床 HFIM 与蒙特卡洛 PTA 剂量论证",
         "summaryZh": "无视抗菌药标准健康人安全/PK 建立流程，跳过 SAD/MAD 与清晰安全边际验证直接向危重 ICU 患者给药。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "非细胞毒小分子抗菌药在无人体基础 PK、蛋白结合率与安全性数据时直接入组危重感染患者严重违背 FDA 伦理与 IND 审评惯例，且重症患者高变异与伴随用药极易掩盖真实 PK/安全信号。",
-        "scientificCritiqueZh": "不先在健康人建立清晰线性 PK、肾清除比例与耐受上限，直接进入危重感染患者既无法准确估算 ARC/肾损调量规则，也极易因经验给药欠量危及患者生命。",
+        "regulatoryRiskZh": "非细胞毒小分子抗菌药在无人体基础 PK、蛋白结合率与安全性数据时直接入组危重感染患者严重违背 FDA 伦理与 IND 审评惯例，且重症患者高变异与伴随用药容易掩盖真实 PK/安全信号。",
+        "scientificCritiqueZh": "不先在健康人建立清晰线性 PK、肾清除比例与耐受上限，直接进入危重感染患者既无法准确估算 ARC/肾损调量规则，也容易因经验给药欠量危及患者生命。",
         "crossFunctionalImpactZh": "IND 审评受阻且重症患者入组缓慢高风险，彻底丧失小分子抗菌药借健康人 PK/PD 快速桥接的核心效率优势。"
       }
     ]
@@ -332,8 +332,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2025 抗严重细菌感染指南（Rev. 1）及抗革兰阴性菌转化药理共识（Bulitta et al., AAC 2019, PMID 30833428）。",
-        "titleZh": "小鼠模型「净抑菌（Stasis, 45%）」与「1-log10 杀菌（70%）」目标混用导致肺炎与菌血症方案欠量",
-        "titleEn": "Misapplying Net Stasis (45% fT>MIC) Instead of 1-log10 Kill (70%) for Pneumonia & Bacteremia",
+        "titleZh": "小鼠肺炎模型中，如何区分抑菌所需的 45% 与菌量下降 1 个对数单位所需的 70%？",
+        "titleEn": "Distinguishing the 45% stasis and 70% one-log kill targets from mouse models of pneumonia and bacteremia",
         "triggerContextZh": "商业团队注意到若以小鼠净抑菌靶值（45% fT>MIC）替代 1-log10 杀菌靶值（70% fT>MIC），1.0 g Q8H 即可在纸面上刷出 >90% PTA，力主用更低成本的 1.0 g Q8H 进军医院获得性肺炎（HABP/VABP）。然而监管先例反复证实：高接种量重症肺炎与免疫受损菌血症仅靠净抑菌远不足以清除病灶，临床死亡率将显著抬升。",
         "downstreamCascadeZh": "按 45% 抑菌靶值低估剂量进入 HABP/VABP 关键试验，在重度感染高菌载量下极易出现临床治愈率不达非劣效（Non-Inferiority）惨败，直接重演历史上多款抗革兰阴性菌药肺炎 III 期滑铁卢。",
         "involvedGroups": [
@@ -354,7 +354,7 @@
               "id": "OPT_A",
               "label": "统一采用最宽松的 45% 净抑菌（Stasis）靶值覆盖所有适应症以最小化给药剂量和药费成本",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 明确指出重症肺炎与菌血症绝不接受仅满足净抑菌的剂量论证，强行推进将面临审评否决或 III 期临床失败。"
+              "rationaleZh": "仅凭净抑菌目标，可能不足以支持重症肺炎或菌血症的选量。进入 3 期前，应说明微生物学终点的选择依据及其与临床结局的关系。"
             },
             {
               "id": "OPT_B",
@@ -366,7 +366,7 @@
               "id": "OPT_C",
               "label": "按适应症风险精准分级：尿路/皮肤软组织感染可参考净抑菌至 1-log10 杀菌，而重症肺炎（HABP/VABP）与血流感染必须严格锚定 ≥1-log10 杀菌（70% fT>MIC）及 HFIM 零耐药门槛，并以此作为 FIH 爬坡上限基准",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准契合 FDA 2025 指南与 Bulitta 2019 共识：以最高挑战适应症（HABP/VABP + ARC）的 1-log10 杀菌门槛反推 FIH 安全验证上限，确保全适应症无短板！"
+              "rationaleZh": "按 HABP/VABP 合并肾清除增强（ARC）情景下的 1-log10 杀菌目标估计所需暴露。结合 FDA 2025 年指南和 Bulitta 等（2019）评估 FIH 安全性数据的覆盖范围，再逐一核查各适应症。"
             }
           ]
         },
@@ -380,8 +380,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于人类支气管肺泡灌洗（BAL）测定抗生素肺泡上皮衬液（ELF）穿透率时常见的尿素稀释校正与滞后采样误差推导。",
-        "titleZh": "人体 BAL 肺泡上皮衬液（ELF）穿透测定：仅采单时点导致穿透比严重误判",
-        "titleEn": "Single-Timepoint BAL Sampling Bias in Human Lung ELF Penetration Estimation",
+        "titleZh": "仅在一个时点做支气管肺泡灌洗，如何影响对肺上皮衬液穿透性的估计？",
+        "titleEn": "How a single bronchoalveolar lavage time point can bias estimates of epithelial lining fluid penetration",
         "triggerContextZh": "Part C 人类 BAL 肺部穿透子研究中，临床运营为简化支气管镜排期，提议所有 12 名健康受试者统一在给药结束后 0.5 小时（血浆 Cmax 瞬间）完成灌洗。但定量药理模拟警示：小分子跨肺泡毛细血管膜进入 ELF 存在明显分布滞后，仅在 Tmax 单点采样会严重低估真实稳态 AUC_ELF / AUC_fPlasma 比值（系统滞后偏差达 40%）。",
         "downstreamCascadeZh": "若因单点 Tmax 采样错误低估人类 ELF 穿透比，将误导团队在肺炎患者中盲目加量引发肾/神经毒，或相反因单点谷值采样虚高穿透比而导致肺炎欠量。",
         "involvedGroups": [
@@ -392,7 +392,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "如何设计人类 BAL 肺泡灌洗采样时点与分析方法，才能无偏估算稳态 ELF/游离血浆暴露穿透比？",
-          "clinicalBurdenSavedZh": "以仅 24 例分时点健康人 BAL 队列精准解耦血浆-肺泡分布动力学，避免重做侵入性支气管镜试验。",
+          "clinicalBurdenSavedZh": "在 24 名健康志愿者中错开 BAL 采样时点，估计血浆至肺部的分布过程，减少重复支气管镜检查的需要。",
           "residualRiskZh": "须同步严控尿素（Urea）内标稀释校正精度与细胞裂解假性升高，并考量重症肺炎炎症期肺部通透性变化。"
         },
         "miniDecision": {
@@ -414,7 +414,7 @@
               "id": "OPT_C",
               "label": "要求同一名健康志愿者在 8 小时内连续接受 4 次支气管镜灌洗以获得个体内完整 ELF 曲线",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "单人多次支气管镜不仅伦理风险高、难以通过 IRB 审批，前一次灌洗残留生理盐水还会彻底破坏后续真实 ELF 浓度。"
+              "rationaleZh": "同一受试者反复接受支气管镜检查会增加负担，需充分论证其伦理合理性。前次灌洗残留的生理盐水还可能稀释后续 ELF 样本。"
             }
           ]
         },
@@ -428,8 +428,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自头孢地尔（Fetroja / Cefiderocol, NDA 209445）因 ICU 肾功能亢进（ARC，CLcr ≥120 mL/min）增设 Q6H 给药档的真实 FDA 获批先例。",
-        "titleZh": "ICU 肾功能亢进（ARC, CLcr > 130 mL/min）患者肾清除翻倍：是否需在 Phase 1 验证 Q6H 加密方案？",
-        "titleEn": "Pre-Validating Q6H Intensified Regimen for ICU Augmented Renal Clearance (ARC)",
+        "titleZh": "重症患者出现肾清除增强（肌酐清除率超过 130 mL/min）时，I 期应评估哪些给药方式？",
+        "titleEn": "With augmented renal clearance (CLcr >130 mL/min) in intensive care, should phase 1 evaluate Q6H dosing?",
         "triggerContextZh": "ABX-950 超过 80% 经肾原型排泄。FIH 健康人（平均 CLcr = 105 mL/min）实测 PK 填入 PopPK 肾清除回归方程后发现：在 ICU 脓毒症高动力循环伴肾功能亢进（CLcr 130–200 mL/min）患者中，即使采用 2.0 g Q8H 3 小时延长输注，MIC = 8 mg/L 的 PTA 仍微滑至 84%（略低于 90% 红线）；而若改为 2.0 g Q6H（3 小时输注，日总量 8 g，总暴露低于已验证的 3.0 g Q8H 日总量 9 g！），ICU ARC 的 PTA 瞬间飙升至 96%！",
         "downstreamCascadeZh": "若忽略 ICU ARC 群体占重症监护感染患者 20%–40% 的临床现实，直接统一推 Q8H 进入关键试验，将在最年轻力壮却高肾清除的 ICU 患者中出现系统性欠量与死亡率失衡。",
         "involvedGroups": [
@@ -456,13 +456,13 @@
               "id": "OPT_B",
               "label": "凭借 FIH MAD 已验证的 3.0 g Q8H（日总量 9 g）更高暴露安全护栏，通过 PopPK 蒙特卡洛桥接为 CLcr ≥120 mL/min 的 ICU ARC 患者直接写入 2.0 g Q6H（3h 输注，日总量 8 g）精准分层方案，实现跨肾功全人群 PTA ≥95%",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美复刻 Cefiderocol（Fetroja）USPI 获批策略：用 FIH 前瞻验证的 9 g/day 安全天花板无痛覆盖 8 g/day Q6H ARC 方案，零额外毒理即保 96% PTA！"
+              "rationaleZh": "可参考头孢地尔（Fetroja）说明书对 ARC 的处理方式。本例拟每 6 小时给药一次，日总量 8 g，模型预测 PTA 为 96%。FIH 虽已研究过 9 g/day，仍需比较实际暴露和安全性，才能判断是否需要补充毒理研究。"
             },
             {
               "id": "OPT_C",
               "label": "给所有肾功能正常和轻度肾损患者也一律上马 2.0 g Q6H，省去按肌酐清除率分层的麻烦",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "让非 ARC 患者平白增加 33% 输液负荷与高暴露毒性风险，违背个体化精准抗感染原则且加重护理负担。"
+              "rationaleZh": "对无 ARC 的患者也使用该方案，会使输注负担增加 33%，增加护理工作量，并可能因暴露升高而增加毒性风险。"
             }
           ]
         },
@@ -476,8 +476,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于抗菌药高剂量健康人 FIH 嵌入 ICH E14 浓度-QTc（cQTc）分析以豁免独立全面 QT（TQT）试验的成熟 MIDD 实践推导。",
-        "titleZh": "在 FIH 高剂量（4.0 g SAD / 3.0 g Q8H MAD）队列嵌入高质量 cQTc 豁免独立 TQT 试验",
-        "titleEn": "Leveraging Supratherapeutic FIH Cohorts for ICH E14 cQTc Waiver of Dedicated TQT Study",
+        "titleZh": "单次 4.0 g 和每 8 小时 3.0 g 重复给药的浓度–QTc 数据能否支持豁免全面 QT 研究？",
+        "titleEn": "Can concentration–QTc data at 4.0 g single doses and 3.0 g Q8H multiple doses support a thorough QT study waiver?",
         "triggerContextZh": "ABX-950 临床前 hERG 安全边际宽裕（IC50 > 300 µM），但临床运营原计划在 Phase 2 结束后再花 180 万美元和 7 个月单开一项独立全面 QT（TQT）莫西沙星阳性对照试验。定量药理指出：FIH SAD 4.0 g 0.5h 输注的实测游离 Cmax 已超过临床最高治疗峰浓度（2.0 g 3h 延长输注）的 3.5 倍（远超 ICH E14 Q&A 要求的 2× 高临床暴露情景覆盖！）。",
         "downstreamCascadeZh": "若未在 FIH 提前布局三联 12 导联数字 Holter 心电图与配对血药采样，白白浪费高达 3.5× 临床峰浓度的黄金超治疗暴露数据，后期被迫额外花钱耗时补做独立 TQT 试验。",
         "involvedGroups": [
@@ -504,7 +504,7 @@
               "id": "OPT_B",
               "label": "不管 FIH 有无超治疗暴露，一律在 Phase 2 后按老办法单独花 180 万美元补做阳性对照 TQT 试验",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "白白放弃 ICH E14 Q&A 赋予 FIH 阶段超治疗暴露队列的高效 MIDD 豁免红利，浪费研发预算与周期。"
+              "rationaleZh": "若 FIH 的超治疗暴露数据已能支持 ICH E14 框架下的浓度–QTc 评估，另做独立 TQT 研究可能增加不必要的成本和时间。"
             },
             {
               "id": "OPT_C",
