@@ -95,6 +95,16 @@ describe('clinical terminology and references in the English edition', () => {
     expect(checkPair('BLA 761195，ICH M10', 'ICH M10 and BLA #761195')).toEqual([]);
   });
 
+  it('shows the same English titles on case pages and in Chinese subtitles', () => {
+    for (const lesson of records('cases')) {
+      const { strings } = read('english/cases/' + lesson.id + '.json');
+      expect(strings.titleZh, lesson.id).toBe(lesson.titleEn);
+      for (const [i, issue] of lesson.programDossier.lifecycleIssues.entries()) {
+        expect(strings[`programDossier.lifecycleIssues.${i}.titleZh`], issue.issueId).toBe(issue.titleEn);
+      }
+    }
+  });
+
   it('checks each localized field across all cases and reference collections', () => {
     const problems: string[] = [];
     const check = (source: unknown, name: string) =>
