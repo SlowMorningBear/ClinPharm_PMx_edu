@@ -151,12 +151,19 @@ def radar_and_revisit(browser, site):
     data = dict(schemaVersion=1, completedCaseIds=[], caseDecisions={}, campaignRuns=[dict(
         id='sample', timestamp=stamp, archetypeId='CD3_TCE', codeName='sample', difficulty='STANDARD',
         overallScore=97, letterGrade='S', verdict='APPROVAL_WITH_LIMITATIONS', pmrCount=0, seed=202604)])
-    # Use an unchanged first-edition lesson for the foundations/FIH dimension.
+    def first_answer(decision):
+        key = next(o for o in decision['options'] if o['verdict'] == 'OPTIMAL')
+        return dict(optionId=key['id'], verdict='OPTIMAL', firstAttemptOptimal=True, attempts=1, updatedAt=stamp)
+
+    # Some first-edition main questions are now historical. Include an unchanged
+    # decision in each skill so the profile also exercises the complete chart.
     for cid in ('C13', 'C02', 'C03', 'C05', 'C18'):
         lesson = json.loads(next(Path('library/cases').glob(cid + '-*.json')).read_text(encoding='utf-8'))
-        key = next(o for o in lesson['act2Decision']['options'] if o['verdict'] == 'OPTIMAL')
-        answer = dict(optionId=key['id'], verdict='OPTIMAL', firstAttemptOptimal=True, attempts=1, updatedAt=stamp)
-        data['caseDecisions'][cid] = dict(main=answer, mini={})
+        issue = lesson['programDossier']['lifecycleIssues'][0]
+        data['caseDecisions'][cid] = dict(
+            main=first_answer(lesson['act2Decision']),
+            mini={issue['issueId']: first_answer(issue['miniDecision'])},
+        )
 
     # Keep CDP throttling separate from Playwright's offline emulation.
     p = new_page(browser, throttle=False, legacy_fonts=True)
@@ -168,6 +175,7 @@ def radar_and_revisit(browser, site):
     show = p.get_by_role('button', name='展开完整雷达图')
     p.locator('#practice summary').first.click()
     show.wait_for()
+    assert '{t(' not in p.locator('#practice').inner_text()
     summary = p.locator('dl[aria-label="六维练习摘要"] dd')
     assert len(summary.all_text_contents()) == 6 and all('/ 100' in s for s in summary.all_text_contents())
     check_resources(p.evaluate(WATERFALL), 'home')

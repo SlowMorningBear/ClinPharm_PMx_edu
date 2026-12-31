@@ -39,6 +39,15 @@ def revisit(p, site, snap):
     p.evaluate('([key, raw]) => localStorage.setItem(key, raw)', [PROFILE, raw])
     p.reload()
     p.locator('#practice > summary').click()
+    practice = p.locator('#practice')
+    expect(practice).to_contain_text('首答最优率包含 2 道旧版题目的首次作答')
+    expect(practice).not_to_contain_text('{t(')
+    switch = p.locator('[data-language-switch]').first
+    switch.click()
+    expect(practice).to_contain_text('First-attempt scores include answers to earlier versions of 2 questions.')
+    switch.click()
+    expect(practice).to_have_attribute('open', '')
+    assert p.evaluate('k => localStorage.getItem(k)', PROFILE) == raw
     p.locator('#practice summary', has_text='2 道题已更新').click()
     target = button(p, ISSUE)
     snap('revision', target)

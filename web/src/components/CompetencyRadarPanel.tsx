@@ -235,7 +235,10 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             </span>
           </div>
           {decisionStats.earlierFirstAttempts > 0 && <p className="mb-2 text-xs leading-relaxed text-slate-600">
-            {t('首答率包含', 'First attempts include')} {decisionStats.earlierFirstAttempts} {t('道旧版首答。最近成绩、错题与雷达的作答部分只看{t("当前题版", "Current versions")}。','answers from previous versions. Recent scores, missed questions and radar results use answers to current versions only.')}
+            {t(
+              `首答最优率包含 ${decisionStats.earlierFirstAttempts} 道旧版题目的首次作答。最近作答最优率、错题记录和雷达图中的答题得分仅统计当前版本的作答。`,
+              `First-attempt scores include answers to earlier versions of ${decisionStats.earlierFirstAttempts} ${decisionStats.earlierFirstAttempts === 1 ? 'question' : 'questions'}. The latest score, missed questions and the decision scores on the radar chart use only answers to current versions.`,
+            )}
           </p>}
           {decisionStats.outdated.length > 0 && <details className="rounded-lg bg-white p-2 text-xs">
             <summary className="cursor-pointer py-1 font-semibold text-blue-800">
