@@ -77,7 +77,7 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Director, Nonclinical Microbiology & PK/PD",
         "quoteEn": "Murine thigh models only run 24 hours — they tell you the 1-log10 kill %fT>MIC target (70%), but they cannot see bacterial resistance amplification over a 7-to-14 day clinical course! Our 10-day HFIM proved that 1.0 g Q8H 0.5-hr infusion selects resistant mutants by Day 4. You MUST test 2.0 g Q8H 3-hr infusion in FIH!",
-        "subtextZh": "非临床微生物专家精准点出「小鼠 24h 模型」与「10 天 HFIM 模型」的互补价值：只靠 24h 小鼠抑菌标准定标会在临床第 4 天惨遭耐药反扑。",
+        "subtextZh": "微生物团队指出，24 小时小鼠模型和 10 天空心纤维感染模型（HFIM）回答的问题不同。仅考察短期抑菌效果，可能漏掉本案 HFIM 中第 4 天出现的耐药亚群再生长。",
         "validConcernZh": "不应拿 45% 静态抑菌（Stasis）甚至单凭 MIC50 = 2 mg/L 去设定抗菌药 FIH 封顶。",
         "blindSpotZh": "HFIM 属于无宿主免疫系统的极限压力测试，需同步结合人体真实蛋白结合率 fu 与肾功能分布仿真 PTA，避免脱离毒理上限无节制加量。"
       },
@@ -334,8 +334,8 @@
         "provenanceBasisZh": "源自 FDA 2025 抗严重细菌感染指南（Rev. 1）及抗革兰阴性菌转化药理共识（Bulitta et al., AAC 2019, PMID 30833428）。",
         "titleZh": "小鼠肺炎模型中，如何区分抑菌所需的 45% 与菌量下降 1 个对数单位所需的 70%？",
         "titleEn": "Distinguishing the 45% stasis and 70% one-log kill targets from mouse models of pneumonia and bacteremia",
-        "triggerContextZh": "商业团队注意到若以小鼠净抑菌靶值（45% fT>MIC）替代 1-log10 杀菌靶值（70% fT>MIC），1.0 g Q8H 即可在纸面上刷出 >90% PTA，力主用更低成本的 1.0 g Q8H 进军医院获得性肺炎（HABP/VABP）。然而监管先例反复证实：高接种量重症肺炎与免疫受损菌血症仅靠净抑菌远不足以清除病灶，临床死亡率将显著抬升。",
-        "downstreamCascadeZh": "按 45% 抑菌靶值低估剂量进入 HABP/VABP 关键试验，在重度感染高菌载量下极易出现临床治愈率不达非劣效（Non-Inferiority）惨败，直接重演历史上多款抗革兰阴性菌药肺炎 III 期滑铁卢。",
+        "triggerContextZh": "在本案模拟中，若将目标从菌量下降 1 log₁₀（70% fT>MIC）改为净抑菌（45% fT>MIC），每 8 小时 1.0 g 的达标概率（PTA）可超过 90%。商业团队据此建议在医院获得性或呼吸机相关细菌性肺炎（HABP/VABP）试验中采用成本较低的方案。对菌量高的重症肺炎或免疫功能受损患者的菌血症，需另行论证净抑菌靶值的适用性。",
+        "downstreamCascadeZh": "若仅按 45% fT>MIC 的抑菌靶值选择 HABP/VABP 关键试验剂量，重症高菌量患者的暴露可能不足，临床治愈率可能达不到预设的非劣效标准。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -382,7 +382,7 @@
         "provenanceBasisZh": "基于人类支气管肺泡灌洗（BAL）测定抗生素肺泡上皮衬液（ELF）穿透率时常见的尿素稀释校正与滞后采样误差推导。",
         "titleZh": "仅在一个时点做支气管肺泡灌洗，如何影响对肺上皮衬液穿透性的估计？",
         "titleEn": "How a single bronchoalveolar lavage time point can bias estimates of epithelial lining fluid penetration",
-        "triggerContextZh": "Part C 人类 BAL 肺部穿透子研究中，临床运营为简化支气管镜排期，提议所有 12 名健康受试者统一在给药结束后 0.5 小时（血浆 Cmax 瞬间）完成灌洗。但定量药理模拟警示：小分子跨肺泡毛细血管膜进入 ELF 存在明显分布滞后，仅在 Tmax 单点采样会严重低估真实稳态 AUC_ELF / AUC_fPlasma 比值（系统滞后偏差达 40%）。",
+        "triggerContextZh": "在 Part C 肺部穿透子研究中，为简化支气管镜排期，运营团队拟让 12 名健康受试者均在输注结束后 0.5 小时接受支气管肺泡灌洗（BAL）。需先确认该时点与血浆达峰时间的关系。模拟提示药物进入肺上皮衬液（ELF）可能存在滞后。仅用该时点的浓度比估算稳态 ELF 与游离血浆药物的 AUC 比，可能低估约 40%。",
         "downstreamCascadeZh": "若因单点 Tmax 采样错误低估人类 ELF 穿透比，将误导团队在肺炎患者中盲目加量引发肾/神经毒，或相反因单点谷值采样虚高穿透比而导致肺炎欠量。",
         "involvedGroups": [
           "Clinical Operations",
@@ -430,7 +430,7 @@
         "provenanceBasisZh": "直接源自头孢地尔（Fetroja / Cefiderocol, NDA 209445）因 ICU 肾功能亢进（ARC，CLcr ≥120 mL/min）增设 Q6H 给药档的真实 FDA 获批先例。",
         "titleZh": "重症患者出现肾清除增强（肌酐清除率超过 130 mL/min）时，I 期应评估哪些给药方式？",
         "titleEn": "With augmented renal clearance (CLcr >130 mL/min) in intensive care, should phase 1 evaluate Q6H dosing?",
-        "triggerContextZh": "ABX-950 超过 80% 经肾原型排泄。FIH 健康人（平均 CLcr = 105 mL/min）实测 PK 填入 PopPK 肾清除回归方程后发现：在 ICU 脓毒症高动力循环伴肾功能亢进（CLcr 130–200 mL/min）患者中，即使采用 2.0 g Q8H 3 小时延长输注，MIC = 8 mg/L 的 PTA 仍微滑至 84%（略低于 90% 红线）；而若改为 2.0 g Q6H（3 小时输注，日总量 8 g，总暴露低于已验证的 3.0 g Q8H 日总量 9 g！），ICU ARC 的 PTA 瞬间飙升至 96%！",
+        "triggerContextZh": "ABX-950 超过 80% 以原形经尿排泄。团队用健康志愿者（平均 CLcr 为 105 mL/min）的 PopPK 模型外推至伴肾清除增强（ARC，CLcr 为 130–200 mL/min）的 ICU 高动力型脓毒症患者。MIC 为 8 mg/L 时，每 8 小时给药 2.0 g、每次输注 3 小时的预测 PTA 为 84%，低于 90% 的目标。将间隔缩至 6 小时后，预测 PTA 为 96%。该方案每日总量为 8 g，预测暴露低于已研究的每 8 小时 3.0 g 方案（每日 9 g）。",
         "downstreamCascadeZh": "若忽略 ICU ARC 群体占重症监护感染患者 20%–40% 的临床现实，直接统一推 Q8H 进入关键试验，将在最年轻力壮却高肾清除的 ICU 患者中出现系统性欠量与死亡率失衡。",
         "involvedGroups": [
           "Clinical Development (MD)",

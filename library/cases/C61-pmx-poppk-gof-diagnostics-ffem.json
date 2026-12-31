@@ -119,7 +119,7 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：把左侧次峰的 15% 高暴露患者判定为“依从性异常离群值（Outliers）”从建模集中剔除，使 1-CMT 单峰模型呈现完美正态残差",
+        "label": "方案 C：将左侧次峰中占比 15% 的高暴露患者视为依从性异常的离群值并剔除，以使单峰一室模型的残差更接近正态分布。",
         "summaryZh": "以 |CWRES|>3 为由将 ~100 名高暴露慢代谢受试者作为离群值踢出数据集，换取表面平滑的单峰诊断图。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "若无生理或数据质量依据就剔除 15% 的真实患者数据，可能引入偏倚。应按 FDA PopPK 指南记录排除理由，并供 OCP 核查原始数据。",
@@ -340,8 +340,8 @@
         "provenanceBasisZh": "锚定 Karlsson & Savic (CPT 2007, PMID 17571070) 经典论断：当 η-Shrinkage 或 ε-Shrinkage 超过 25%–30% 时，基于个体经验贝叶斯估计（EBE）的 DV vs IPRED、IWRES 与 η vs 协变量散点图会严重失真（掩盖真实协变量趋势或制造虚假相关），必须改用 NPDE、pcVPC 与条件分布采样（Conditional Distribution Sampling）诊断。",
         "titleZh": "η 收缩率超过 35% 如何影响观测值与个体预测值的比较及经验贝叶斯估计？",
         "titleEn": "How η-shrinkage above 35% can distort DV versus IPRED plots and empirical Bayes diagnostics",
-        "triggerContextZh": "Phase 3 稀疏采样队列的 V2 与 Ka 的 η-Shrinkage 高达 42%！建模师看了眼 DV vs IPRED（紧密贴合 45° 对角线）和 η_CL vs 体重散点图（看似毫无相关性），得出结论“模型完美且体重不影响清除率”！",
-        "downstreamCascadeZh": "高 ε-Shrinkage 让 IPRED 过度贴近实测 DV 制造虚假完美拟合假象，而高 η-Shrinkage 把所有稀疏受试者的个体 η 强行拉回 0，直接抹杀了真实体重协变量信号！",
+        "triggerContextZh": "III 期稀疏采样队列中，V2 与 Ka 的 η 收缩率达 42%。建模师发现 DV 与 IPRED 的散点紧贴 45° 线，η_CL 与体重的散点图上也看不出明显相关性，于是认为“模型完美且体重不影响清除率”。",
+        "downstreamCascadeZh": "ε 收缩率较高时，个体预测值（IPRED）可能非常接近观测值（DV），使拟合看似很好。若清除率的 η 收缩率也较高，稀疏采样受试者的个体 η 估计值会趋近于零，可能掩盖体重与清除率的关系。",
         "involvedGroups": [
           "Biostatistics",
           "Regulatory Affairs / FDA",
@@ -366,7 +366,7 @@
               "id": "OPT_B",
               "label": "既然 DV vs IPRED 几乎完美落在 45° 线上，证明模型预测极准，无需再测试体重或做 pcVPC",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "高 ε-Shrinkage 本身就会让 IPRED 退化为 DV（完美贴合 45° 线），这是最经典的“过拟合假象”！"
+              "rationaleZh": "ε 收缩率较高时，IPRED 与 DV 即使紧贴 45° 线，也不能据此判断模型的预测准确性。"
             },
             {
               "id": "OPT_C",
@@ -388,7 +388,7 @@
         "provenanceBasisZh": "锚定 Ribbing & Jonsson (JPKPD 2004, PMID 15379381) 与 Gastonguay FFEM 文献：在全固定效应模型（FFEM）中若同时纳入高度共线的体格指标（WT, BMI, BSA, LBW）或高度相关的肾/年龄指标（eGFR 与 Age），会导致协变量系数标准误膨胀、条件数 κ 飙升及森林图 90% CI 异常宽大。",
         "titleZh": "体重与体表面积和 eGFR 相关时，如何解读全固定效应模型的森林图？",
         "titleEn": "Interpreting full fixed-effects model forest plots when weight correlates with BSA and eGFR with age",
-        "triggerContextZh": "建模师把体重（WT）、体表面积（BSA）、年龄（Age）、肌酐清除率（CrCL）与估算肾小球滤过率（eGFR）全部同时塞进 FFEM，结果条件数 κ 瞬间飙至 4,800，森林图所有 90% CI 横跨 [0.4, 2.5] 彻底失去判别力！",
+        "triggerContextZh": "建模师在全固定效应模型（FFEM）中同时纳入体重（WT）、体表面积（BSA）、年龄、肌酐清除率（CrCL）和估算肾小球滤过率（eGFR）。条件数 κ 升至 4,800，森林图中各项 90% CI 均跨越 0.4–2.5，难以区分各协变量的独立效应。",
         "downstreamCascadeZh": "严重共线性让 FFEM 森林图无法证明任何协变量落在 [0.80, 1.25] 内，FDA 审评官反而会因“不确定性过大无法排除暴露风险”要求追加专专项研究！",
         "involvedGroups": [
           "Biostatistics",
@@ -414,7 +414,7 @@
               "id": "OPT_B",
               "label": "基于生理机理与相关矩阵（|r|<0.6）每类维度仅精选 1 个代表协变量（WT + eGFR + Age + Sex + $MIX），使 κ < 150 并输出紧凑 90% CI 森林图",
               "verdict": "OPTIMAL",
-              "rationaleZh": "Gastonguay FFEM 黄金铁律：“Full”指的是预先纳入全部生理正交维度的代表指标，绝非把 5 个共线重复代理指标全堆进方程！"
+              "rationaleZh": "采用 Gastonguay 的全固定效应建模方法时，可为各生理维度预先选定代表性指标。本例中 5 个指标包含相互高度相关的体型和肾功能变量，同时纳入可能导致估计不稳定。"
             },
             {
               "id": "OPT_C",

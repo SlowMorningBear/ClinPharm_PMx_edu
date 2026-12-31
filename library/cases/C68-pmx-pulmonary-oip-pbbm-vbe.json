@@ -350,7 +350,7 @@
               "id": "OPT_A",
               "label": "优化装置气道内阻与解聚网设计，确保 30 / 60 / 90 L/min 全流速段体外 APSD 与参比一致，并用区域肺部 PBBM 仿真验证 PIFR = 30 L/min 重症 COPD 虚拟患者仍稳守肺部等效",
               "verdict": "OPTIMAL",
-              "rationaleZh": "这正是 FDA OIP 指南强制要求多流速（30/60/90 L/min）APSD 与呼吸模拟剖面测试的核心原因——确保最虚弱的 COPD 患者依然能吸出等效细颗粒！"
+              "rationaleZh": "参考 FDA 对口服吸入制剂（OIP）的相关指导，本例在 30、60 和 90 L/min 下测定空气动力学粒径分布（APSD），并模拟不同吸气曲线，评估吸气能力较弱的 COPD 患者能否吸入相近的细颗粒剂量。"
             },
             {
               "id": "OPT_B",
@@ -434,12 +434,12 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "MMAD 与 APSD 完美一致却因肺液溶出变慢导致 Cmax 与 AUC 双跌，应如何建立 CMC 控制标准？",
+          "questionAnsweredZh": "MMAD 与 APSD 相近，但肺液中溶出减慢，Cmax 与 AUC 均下降。应如何制定 CMC 控制标准？",
           "clinicalBurdenSavedZh": "避免不必要的大型返工临床试验或高成本方案修订，显著压缩审评质询周期与研发预算。",
           "residualRiskZh": "须同步完成关键模型假设敏感性检验、外部/内部 VPC 校验及与跨职能团队的操作 SOP 闭环。"
         },
         "miniDecision": {
-          "promptZh": "MMAD 与 APSD 完美一致却因肺液溶出变慢导致 Cmax 与 AUC 双跌，应如何建立 CMC 控制标准？",
+          "promptZh": "两种制剂的 MMAD 和 APSD 一致，但肺液中的溶出减慢，Cmax 与 AUC 均下降。应如何制定 CMC 控制标准？",
           "options": [
             {
               "id": "OPT_A",
@@ -457,7 +457,7 @@
               "id": "OPT_C",
               "label": "将模拟肺液（SLF/DPPC）体外溶出纳入关键质量属性（CQA），通过区域肺部 PBBM 反演确立 k_diss 溶出安全空间并同步锁定原料药微粉化/调质工艺（Conditioning）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美诠释现代吸入 PBBM 的核心工业价值：用体外肺液溶出 + 区域肺部模型锁死 API 表面晶型与微粉化工艺安全空间！"
+              "rationaleZh": "吸入制剂 PBBM 可将体外肺液溶出数据与肺区域模型结合，评估原料药表面晶型与微粉化工艺参数的可接受范围。"
             }
           ]
         },

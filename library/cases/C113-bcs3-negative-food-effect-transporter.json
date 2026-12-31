@@ -81,7 +81,7 @@
         "quoteEn": "Patients hate fasting rules! Since high-fat food cuts exposure in half, why don't we just double the Phase 3 dose to 160 mg QD and instruct everyone to take it with breakfast?",
         "subtextZh": "临床 VP 企图用「剂量翻倍 + 随餐吃」暴力对冲 52% 的负向食物效应，却没算清楚真实世界患者某天没吃早饭（空腹吃 160 mg）或只喝半杯牛奶时的致命安全越界。",
         "validConcernZh": "尽量提升慢性自免疾病长期每日一次口服药的真实世界依从性。",
-        "blindSpotZh": "安全上限仅 1.80× 空腹 80 mg 暴露。如果给患者开 160 mg 随餐，只要患者周末睡懒觉空腹吃药，暴露立刻冲到 2.0×（突破安全红线）；反之某天早饭配了一杯橙汁，暴露又瞬间跌回 0.72× 疗效边缘——双头踏空。"
+        "blindSpotZh": "以空腹服用 80 mg 的暴露为参照，本案安全上限为 1.80 倍。若剂量与暴露成正比且果汁效应不变，拟随餐服用的 160 mg 在空腹时预计达到参照暴露的 2.0 倍，与橙汁同服时约为 0.72 倍。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -139,7 +139,7 @@
       {
         "id": "OPT_D",
         "label": "方案 D：在 Phase 3 方案中不做任何餐食或果汁限制（允许患者自由随餐或空腹服药），仅通过事后收集受试者自报饮食问卷在 PopPK 模型中拟合食物协变量",
-        "summaryZh": "放任超过 50%–64% 的系统性暴露崩塌进入关键三期，寄希望于事后统计补救。",
+        "summaryZh": "在部分条件下暴露量下降 52%–64% 的情况下仍推进关键 III 期试验，拟依靠事后统计调整处理差异。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按 FDA 2026 年 5 月食物效应指南，若进食使暴露降至有效范围以下，关键 Phase 3 方案应预先说明给药与进餐的安排。",
         "scientificCritiqueZh": "自报饮食记录可能有回忆偏倚。本案预测，早餐后用橙汁送服时，超过半数患者的稳态暴露可能低于 0.70 倍的疗效下限。事后 PopPK 分析无法保证恢复主要终点的统计把握度。",
@@ -301,7 +301,7 @@
         "deliverable": "USPI Sections 2, 7 & 12.3 Negative Food & Fruit Juice Labeling Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "FDA 临床药理审评团队非常熟悉 fexofenadine（Allegra）与 bilastine 等 BCS III 类 OATP 摄取底物的负向食物/果汁相互作用先例。当申办方主动识别出小肠 OATP2B1 机制、未犯「只测西柚汁漏测橙汁/苹果汁」的经典错误，且通过前瞻性 6 周窗宽试验用实测数据而非拍脑袋论证「餐前 1 h / 餐后 2 h」时，FDA 不仅会迅速放行 Phase 3 与 NDA 标签，还往往免除额外的果汁品种重复试验。",
+    "fdaNegotiationDynamicsZh": "非索非那定（Allegra）和比拉斯汀的研究提示，食物或果汁可能降低某些依赖 OATP 摄取的 BCS III 类药物的暴露。本案需检验肠道 OATP2B1 的作用，并评估西柚汁、橙汁和苹果汁的影响。可用为期 6 周的前瞻性研究检验餐前 1 小时或餐后 2 小时给药的方案。与 FDA 讨论三期试验、NDA 说明书和申请豁免其他果汁研究分别需要哪些证据。",
     "relatedPrecedentIds": [
       "P14-ABIRATERONE-ZYTIGA",
       "P38-RYBELSUS-ORAL-SNAC"
@@ -318,7 +318,7 @@
         "group": "Clinical Development (MD)",
         "objectiveZh": "讨论随餐加倍剂量和忽略早餐橙汁影响可能给三期试验带来的风险。",
         "whatToSayEn": "Doubling to 160 mg with breakfast creates a double trap: if a patient skips breakfast on a weekend, exposure hits 2.0x and breaches our 1.8x safety ceiling; if they wash it down with orange juice, OATP2B1 inhibition still crashes exposure to the efficacy cliff. A clean '1 hour before or 2 hours after food/juice with water' rule—just like bilastine and fexofenadine—protects both safety and our Phase 3 primary endpoint without delaying launch.",
-        "whyItWorksZh": "用患者真实生活中的「周末空腹误服」与「早餐一杯橙汁」两个极具体场景瞬间戳破随餐加量幻想，同时引用已成功商业化的经典药物打消市场顾虑。",
+        "whyItWorksZh": "以未吃早餐和早餐饮用橙汁两种情景说明，随餐加倍剂量可能使暴露过高或过低。参考已上市药物的给药说明，有助于讨论患者能否遵循进餐限制。",
         "pitfallToAvoidZh": "不要把空腹限制渲染成「极其严苛的 10 小时过夜禁食」，要强调经数据验证的「餐前 1 小时或餐后 2 小时」在日常睡前或晨起极易执行。"
       },
       {
@@ -449,8 +449,8 @@
         "provenanceBasisZh": "基于小肠摄取转运体 OATP2B1 与外排转运体 P-gp（如 bilastine / fexofenadine）双重底物在临床合用强效 P-gp 抑制剂（如酮康唑、环孢素、维拉帕米）时暴露反向上升 2×–3× 的真实机理。",
         "titleZh": "强效抑制肠道 P-gp 会使 IMM-113 的暴露超过 1.80 倍的安全界限吗？",
         "titleEn": "Could strong intestinal P-gp inhibition raise IMM-113 exposure beyond the 1.80-fold safety limit?",
-        "triggerContextZh": "就在团队全力防范食物/果汁导致暴露「过低」的同时，DMPK 完成了 Caco-2 双向转运体复核，显示 IMM-113 外排比 ER = 14.5（强 P-gp 底物，空腹吸收分数 Fa = 0.58 部分受限于肠壁 P-gp 外排）。若患者合用强效 P-gp 抑制剂（如红霉素、维拉帕米、伊曲康唑），Fa 一旦从 0.58 跃升至 0.95–1.00，血药暴露将激增 1.7×–2.2×，直逼甚至刺穿 1.80× 安全红线！",
-        "downstreamCascadeZh": "若忽视这枚「反向爆雷」而不测临床 P-gp DDI，上市后心血管/感染合并用药患者将暴露于超安全窗毒副反应。",
+        "triggerContextZh": "DMPK 团队在 Caco-2 双向转运试验中测得 IMM-113 外排比为 14.5，提示需评估 P-gp 的作用。本案设定空腹吸收分数 Fa 为 0.58。若合用红霉素、维拉帕米或伊曲康唑后 Fa 升至 0.95–1.00，其他因素不变时，AUC 比为给药后与原先 Fa 的比值。核查该变化能否解释提案所称的 1.7–2.2 倍暴露，以及超过 1.80 倍安全上限还需哪些假设。",
+        "downstreamCascadeZh": "若合用的心血管药或抗感染药抑制 P-gp，IMM-113 的暴露可能升高。应评估现有证据能否排除有临床意义的相互作用，再判断是否需要临床 DDI 研究。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",

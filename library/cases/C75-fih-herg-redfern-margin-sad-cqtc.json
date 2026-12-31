@@ -119,7 +119,7 @@
       {
         "id": "OPT_B",
         "label": "方案 B：立即叫停 CMX-750 的 IND 申报并无限期搁置现有先导管线，要求药化团队退回早研发现阶段重新筛选 hERG IC50 大于 30 µM 且完全无离子通道活性的全新备份骨架，彻底放弃现有候选分子及其临床前投入",
-        "summaryZh": "仅凭室温初筛 hERG 边际 14× 一刀切砍掉临床前全部数据优异的先导化合物。",
+        "summaryZh": "仅根据室温下初筛得出的 14 倍 hERG 安全倍数，停止开发其他非临床结果良好的先导化合物。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "30 倍是经验性筛查参考。应按 ICH E14/S7B 问答综合考虑体外试验质量、体内遥测和临床暴露，再判断是否终止。",
         "scientificCritiqueZh": "温度和槽液中的药物吸附都可能影响 hERG 阻滞效价估计，需实测有效浓度。该药还抑制 L 型钙通道 Cav1.2（IC50 约 6.5 µM），应评估对动作电位时程的净影响，不能假定两种作用相互抵消。",
@@ -343,7 +343,7 @@
         "titleZh": "吸附与检测温度如何影响 hERG 安全倍数？",
         "titleEn": "How adsorption and assay temperature can distort the hERG safety margin",
         "triggerContextZh": "CMX-750 为亲脂性小分子（LogP = 4.2），早期高通量自动膜片钳在室温（22°C）下按名义加药浓度测得 hERG IC50 = 4.2 µM，但未测定灌流管路实际游离药物浓度，且未评估 37°C 生理温度下的通道动力学变化。复测 37°C 手动膜片钳并实测槽液后，真实游离 IC50 修正为 7.4 µM。",
-        "downstreamCascadeZh": "若误将未校正吸附和温度的初筛 IC50 当作不可推翻的毒理铁律，项目要么被错杀，要么在 IND 阶段被错误锁死在极低爬坡上限。",
+        "downstreamCascadeZh": "若直接采用未经吸附和温度校正的初筛 IC50，可能过早终止开发，或在 IND 申请中提出过低的剂量递增上限。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Regulatory Affairs / FDA"
@@ -415,7 +415,7 @@
               "id": "OPT_B",
               "label": "强制规定所有配对时间点必须在静卧 10 分钟后由连续 Holter 先完成 5 分钟三联 ECG 提取窗、随后立即采 PK 血，并将午餐严格延后至 4 小时（避开 Tmax 主峰）统一标准化供给",
               "verdict": "OPTIMAL",
-              "rationaleZh": "「静卧 10 分钟 -> 连续 Holter 三联 ECG 提取 -> 立即采 PK 血 -> 餐食错峰标准化」是 FDA IRT 公认将 QTcF 残差 SD 控制在 5–6 ms 内的铁律！"
+              "rationaleZh": "本例安排受试者静卧 10 分钟，从连续 Holter 记录中提取三份 ECG，随即采集 PK 血样，并统一安排进餐时间以避开测量时段。这样有助于减少 QTcF 变异，实际残差标准差能否达到 5–6 ms 的目标仍需用数据核实。"
             },
             {
               "id": "OPT_C",

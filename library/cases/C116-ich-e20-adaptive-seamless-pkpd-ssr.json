@@ -327,7 +327,7 @@
         "group": "Clinical Operations",
         "objectiveZh": "制定盲态供药和信息发布规则，减少因公布样本量调整而间接泄露期中疗效的风险。",
         "whatToSayEn": "Under ICH E20, even announcing that the DMC triggered a sample size increase tells investigators and investors that interim conditional power fell in the Promising Zone (0.35–0.80), which can subconsciously bias investigator scoring! Let's pre-stage blinded IRT supply up to the maximum N and keep exact SSR execution strictly confidential between the iDMC and unblinded IRT vendor.",
-        "whyItWorksZh": "提前识破绝大多数团队忽略的「间接信息泄露（Reverse-Engineering Interim Results）」雷区，大幅提升 FDA 审计好感度。",
+        "whyItWorksZh": "即使未披露期中结果，药品供应量的变化也可能让研究团队推测选量结果。预先检查这些间接泄盲途径，有助于维护试验盲态。",
         "pitfallToAvoidZh": "严禁在上市公司新闻稿中披露「期中分析后 iDMC 决定把样本量增加 50% 以确保把握度」这类等于变相公布期中疗效区间的话术！"
       }
     ],
@@ -396,7 +396,7 @@
         "titleZh": "期中审阅时入组的 48 人应计入哪个阶段？如何维持分析所需的独立性？",
         "titleEn": "Assigning 48 participants enrolled during interim review to a stage while preserving independence in the CHW test",
         "triggerContextZh": "为避免研究中心暂停入组，IMM-116 在第一阶段入组结束后又连续招募了 14 周，等待第 12 周终点数据和独立数据监查委员会的剂量选择。在选量前另有 48 名受试者已随机分组但尚无终点结果，其中包括分入即将停止的 20 mg 和 120 mg 组的受试者。应如何处理这批数据，才能维护 CHW 组合检验所需的独立性？",
-        "downstreamCascadeZh": "若事后随意把流水线患者塞进 Stage 2 却把其中提前看过的早期访视用于期中选量，将直接打破 Z_1 与 Z_2 的统计独立性前提，令整个 CHW 组合检验数学基础瞬间坍塌！",
+        "downstreamCascadeZh": "若某些受试者的早期访视数据已用于期中选量，再将这些受试者事后划入第二阶段，可能使 Z₁ 与 Z₂ 相关，影响 CHW 组合检验的有效性。",
         "involvedGroups": [
           "Biostatistics",
           "Clinical Operations",
@@ -554,7 +554,7 @@
         "decisionQuestionZh": "当 120 mg 相比 60 mg 仅增加 1 分微弱疗效却使胃肠道/实验室不良事件翻倍时，iDMC 宪章中的定量效用函数（CUI）如何自动选出 60 mg 而非盲目追高 120 mg？",
         "clinicalBurdenReducedZh": "防止无缝试验选出「高毒低增量」的次优剂量引发 FDA 上市后减量 PMR 或商业退组",
         "dataInputsAndAssumptionsZh": "核心模型工具：Pre-Specified Quantitative Benefit-Risk CUI Rule（融合 MCP-Mod 疗效预测与安全耐受阈值）；关键输出：各剂量臂 CUI 评分及 60 mg 胜出硬触发逻辑。",
-        "ichM15CredibilityRiskZh": "高监管影响，所有权重与安全红线必须在试验启动前经 FDA 审阅写死入 iDMC 宪章。",
+        "ichM15CredibilityRiskZh": "该决策可能显著影响确证性试验结果。应预先规定权重与安全阈值，在方案、统计分析计划和独立数据监查委员会章程中明确相应职责，并尽早与 FDA 讨论。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       }
     ],
@@ -592,7 +592,7 @@
       "cohortsAndSampleSizeZh": "基础总样本量 N = 390 例（Stage 1 220 例 + Stage 2 初始 170 例），若触发最大有望区 SSR 上限则最高扩展至 N = 560 例（东亚区域占 Stage 2 ≥18%）。",
       "pkSamplingAndBioanalysisZh": "Stage 1 全员采集 Week 2/4/8/12 稳态峰谷稀采 PK 及高信噪比下游细胞因子 PD 生物标志物（ICH M10 验证 LC-MS/MS 与验证 PD 检测）；Stage 2 采集稳态谷浓支撑全库 PopPK/E-R。",
       "goNoGoCriteriaZh": "Stage 1 晋级：预设 MCP-Mod 趋势检验经候选模型多重性调整后支持剂量反应信号（本阶段 p < 0.05），再按 CUI 和安全界值选择剂量（否则无效止损）；最终成功：封闭检验 CHW 逆正态组合统计量单侧 p ≤ 0.025（双侧 0.05）且 MUE 校正疗效具临床意义。",
-      "timelineAndCostImpactZh": "总周期 26 个月（较独立 Phase 2b + Phase 3 串联开发 39 个月净省 13 个月）；预算较分步模式节省约 $850 万启动/建中心重复开销，且以盲态药盒缓冲完美防范供药断档与信息泄密。"
+      "timelineAndCostImpactZh": "本案预计总周期为 26 个月，比依次开展 IIb 期和 III 期研究的 39 个月缩短 13 个月。减少重复启动和中心筹备可节省约 850 万美元。预留盲态药盒有助于降低断供和间接泄盲的风险。"
     }
   },
   "citations": [

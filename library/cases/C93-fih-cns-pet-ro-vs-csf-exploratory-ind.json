@@ -87,7 +87,7 @@
         "quoteEn": "Adding [11C]-PET imaging requires specialized imaging centers with an on-site cyclotron, dosimetry approvals, and ~$2.2M extra spend. Lumbar puncture CSF sampling can run at our standard Phase 1 CRU right inside SAD Cohort 3 with minimal delay.",
         "subtextZh": "临床运营紧盯短期预算与回旋加速器排期难度，倾向在常规 I 期中心做腰穿置管采样。",
         "validConcernZh": "若盲目对所有 SAD 队列做 PET 会严重拖慢爬坡周期且浪费昂贵核素扫查名额。",
-        "blindSpotZh": "未意识到仅在 2–3 个信息最丰富的暴露档位采用 D-Optimal 精简 PET 占位设计（12–16 例）即可一锤定音，相比下游 5,000 万美元 Phase 2 失败风险其 ROI 超过 20 倍。"
+        "blindSpotZh": "可考虑采用 D 最优设计，在 2–3 个信息量较高的暴露水平纳入 12–16 名受试者，估计 PET 受体占有率。按二期失败可能损失 5,000 万美元计算，仍需说明 PET 结果改变决策的概率，才能判断投资回报是否可能超过 20 倍。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -305,7 +305,7 @@
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "对齐微剂量探索性 IND 的真实边界，聚焦传统 IND 下治疗剂量占位实测",
         "whatToSayEn": "An FDA Exploratory IND microdose (<=100 ug) is unbeatable before GLP tox when picking among 3 backup scaffolds for BBB entry, but since NEU-930 finishes 28-day GLP tox in 6 weeks, a microdose study cannot displace the radioligand to measure therapeutic RO. Going straight to traditional IND + adaptive PET RO saves 5 months and gives us true EC50,u,plasma.",
-        "whyItWorksZh": "肯定探索性 IND 在早期化学筛选中的价值，同时用「微剂量无法测冷药竞争占位」的硬核药理事实迅速达成共识。",
+        "whyItWorksZh": "探索性 IND 可支持早期候选物筛选。仅给予微量示踪剂，无法测定治疗剂量的未标记药物通过竞争结合达到的受体占有率。",
         "pitfallToAvoidZh": "不要笼统贬低 Phase 0 探索性 IND，而应精准区分「早于 GLP 毒理的示踪入脑筛选」与「治疗剂量竞争性 RO 定标」。"
       },
       {
@@ -381,7 +381,7 @@
         "provenanceBasisZh": "基于真实 CNS PET 临床药理显像中常见的血浆-脑内药效滞后现象（Matthews et al. 2012, PMID 21838787）与间接响应模型实践推导。",
         "titleZh": "PET 曲线呈逆时针滞后，如何解释 24 小时后脑内占有率仍为 72%？",
         "titleEn": "Counterclockwise hysteresis in PET data. Brain occupancy remains 72% at 24 hours despite a low plasma trough",
-        "triggerContextZh": "Part B 精简 PET 子研究读出后发现：给药后 2 小时（Tmax）实测脑 RO 为 68%，而给药后 24 小时血浆游离浓度已跌去 75%，但 24 小时复扫脑 PET 占位却反而维持在 72%！临床团队一度怀疑 PET 显像读数出错或核素失稳。定量药理经动力学解耦发现，NEU-930 具有极慢的受体解离速率（k_off 对应靶点驻留半衰期 ~18 小时），导致血浆浓度与脑内占位呈现典型逆时针滞后环。",
+        "triggerContextZh": "Part B 的 PET 子研究显示，给药后 2 小时（血浆 Tmax）脑内受体占有率为 68%。至 24 小时，血浆游离药物浓度已降低 75%，脑内占有率仍为 72%。应检查成像误差、示踪剂稳定性及可能的时间滞后。NEU-930 与受体解离缓慢（按 k_off 估计驻留半衰期约 18 小时）是一种待验证的解释。",
         "downstreamCascadeZh": "若误将 24 小时高占位当成测量噪声而仅按 2 小时直接 Emax 模型外推，团队将误判需采用 BID 每日两次给药甚至盲目加倍日剂量，平白放大峰浓度镇静不良反应。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -413,7 +413,7 @@
               "id": "OPT_C",
               "label": "立即暂停全部临床入组，重做临床前大鼠脑匀浆实验验证是否存在分析误差",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "无需一刀切中断整个 FIH 项目；直接在现有自适应 PET 队列增补延迟洗脱时间点与代谢物定量即可在数周内查明真相。"
+              "rationaleZh": "先依据安全性资料和预设暂停标准判断是否需暂停入组。若可继续研究，在现有自适应 PET 队列增加洗脱后期复扫和代谢物测定，数周内可能获得解释占有率滞后的线索。"
             }
           ]
         },
@@ -509,7 +509,7 @@
               "id": "OPT_C",
               "label": "出于极度保守直接在 Phase 2 将所有患者剂量减半至 15 mg QD，不再做任何老年 PK 桥接",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "拍脑袋大幅削减剂量将使大多数血脑屏障尚完好的患者谷值脑 RO 跌破 50%，重演欠量失败。"
+              "rationaleZh": "在血脑屏障功能相对完整的患者中，大幅减量可能使脑内受体谷值占有率低于 50%。应估计发生这种情况的患者比例，并核查与疗效的关系。"
             }
           ]
         },

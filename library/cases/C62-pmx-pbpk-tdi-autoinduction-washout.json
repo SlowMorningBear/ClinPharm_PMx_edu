@@ -120,8 +120,8 @@
       },
       {
         "id": "OPT_C",
-        "label": "方案 C：为求绝对安全，统一规定所有 CYP3A4 底物均须停药长达 14 天洗脱，同时将服用任何 CYP3A4 底物的患者全部排除在 III 期临床试验之外",
-        "summaryZh": "一刀切设置 14 天超长洗脱并将全部合并用药患者拒之门外，省去精细洗脱建模工作。",
+        "label": "方案 C：所有 CYP3A4 底物均需停药洗脱 14 天，同时排除使用任何 CYP3A4 底物的患者参加 III 期试验。",
+        "summaryZh": "用统一的 14 天洗脱期和合并用药排除标准，替代针对不同药物的洗脱期建模。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽短期无中毒事件，但 III 期排除所有合用 CYP3A4 底物患者会导致 USPI 写满大面积禁用条款（Contraindications），重创临床可用性。",
         "scientificCritiqueZh": "假设抑制立即解除且肝 CYP3A4 周转半衰期为 36 小时，停药 3、4 和 7.5 天后，初始活性缺口分别缩小约 75%、84% 和 96.9%。不能直接据此规定统一的 14 天停药期。移植患者还需权衡排斥风险。",
@@ -336,7 +336,7 @@
         "stage": "Phase 1b / 2",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Grimstein et al. (FDA OCP, J Pharm Sci 2019, PMID 30385284) 与 FDA PBPK 审评经验：肝脏 CYP3A4 酶周转半衰期（t1/2,deg）在文献报道中横跨 23–72 小时（常用默认 36 小时），FDA OCP 审评动态 TDI 与诱导 PBPK 时强制要求对 k_deg 进行跨区间灵敏度压力测试。",
+        "provenanceBasisZh": "参考 Grimstein et al. (FDA OCP, J Pharm Sci 2019, PMID 30385284) 及 FDA 的 PBPK 审评经验。文献报道肝脏 CYP3A4 周转半衰期（t1/2,deg）为 23–72 小时，常用默认值为 36 小时。本例在动态 TDI 与诱导 PBPK 模型中改变 k_deg，评估周转速率的不确定性对预测的影响。",
         "titleZh": "肝脏 CYP3A4 半衰期取 24、36 或 72 小时时，洗脱期对降解速率常数有多敏感？",
         "titleEn": "How sensitive is washout to k_deg when the hepatic CYP3A4 half-life is 24, 36 or 72 hours?",
         "triggerContextZh": "FDA OCP 审评官在 MIDD 会上提问：你的 PBPK 假设肝 CYP3A4 半衰期为 36 小时，但如果实际患者（尤其是高龄/炎症患者）酶合成变慢至 t1/2,deg = 72 小时，停药 72 小时后残余 AUCR 会飙升多少？",
@@ -348,7 +348,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "在 24–72h k_deg 灵敏度区间下，引入停药第 3 天（+72h）单点谷浓血药监测（TDM）能否完美覆盖慢酶合成患者而不延长全体洗脱窗？",
+          "questionAnsweredZh": "将酶周转半衰期设为 24–72 小时，考察 k_deg 的敏感性。停药第 3 天（+72 小时）测一次谷浓度（TDM），能否识别酶活性恢复较慢的患者，从而避免延长所有患者的洗脱期？",
           "clinicalBurdenSavedZh": "以“72h 重启 + TDM 兜底”的精细化标签策略兼顾最保守 72h 敏感性边界与移植抗排斥安全！",
           "residualRiskZh": "对无常规 TDM 检测的口服抗凝药（DOAC），仍须采用偏保守的 72–96h 停药重启窗。"
         },
@@ -419,7 +419,7 @@
               "id": "OPT_C",
               "label": "用动态自诱导 PBPK 拟合 Day 1/7/14 完整时变 CL 轨迹，设计“第 1 周标准起始 → 第 2 周酶诱导稳态后上调至目标维持剂量”的渐进补偿方案",
               "verdict": "OPTIMAL",
-              "rationaleZh": "类似卡马西平/经典自诱导药物的精准定量滴定策略：既消除第 1 周超额毒性峰，又完美守住第 2 周起长期稳态有效暴露！"
+              "rationaleZh": "参考卡马西平等具有自诱导作用药物的滴定策略，逐步调整剂量有望降低第 1 周暴露过高的风险，并在第 2 周起维持有效的稳态暴露。"
             }
           ]
         },
@@ -436,7 +436,7 @@
         "titleZh": "直接开展临床研究受限时，如何用 PBPK 联合评估肝功能不全与时间依赖性抑制？",
         "titleEn": "Combining hepatic impairment and time-dependent inhibition in PBPK when a clinical interaction study raises ethical concerns",
         "triggerContextZh": "FDA 询问，中度肝损（Child–Pugh B）患者合用强效 CYP3A4 抑制剂时，游离暴露是否可能超过毒性上限？在肝硬化患者中专门开展联合 DDI 试验存在伦理顾虑，应评估其他证据来源。",
-        "downstreamCascadeZh": "若缺乏肝损+DDI 联合 PBPK 外推论证，FDA 将在 USPI 直接对肝损患者全面禁药或一刀切过度砍半剂量。",
+        "downstreamCascadeZh": "缺少同时考虑肝损害和 DDI 的 PBPK 分析，可能难以判断哪些患者需要减量。说明书若对所有肝损害患者均建议避免使用或将剂量减半，可能使部分患者失去治疗机会或暴露不足。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Regulatory Affairs / FDA",
@@ -492,7 +492,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "把母药 + 长半衰期 M1 的联合灭活项同步植入肝/肠动态酶周转 ODE，能否完美解释实测 2.3× 残余抑制并校准最终安全重启日（Day 4–5）？",
+          "questionAnsweredZh": "在肝脏和肠道酶周转微分方程中同时纳入母药及长半衰期代谢物 M1 的灭活作用，能否解释实测的 2.3 倍残余抑制效应，并为第 4–5 天恢复用药提供依据？",
           "clinicalBurdenSavedZh": "凭借 1 针临床 +72h 验证点及时揪出隐形代谢物 TDI 陷阱，避免上市后爆发严重药物相互作用事故！",
           "residualRiskZh": "若 M1 经肾脏清除，则中度肾损患者 M1 蓄积会进一步拖长洗脱窗，需在标签中一并提示。"
         },

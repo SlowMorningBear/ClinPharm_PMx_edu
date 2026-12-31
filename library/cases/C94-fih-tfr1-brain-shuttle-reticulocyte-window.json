@@ -383,8 +383,8 @@
         "provenanceBasisZh": "基于 TfR1 脑穿梭抗体在 FIH 低-中剂量区外周 TMDD 剧烈非线性清除特性及 trontinemab 非临床-临床 PK 规律推导（Grimm et al., mAbs 2023, PMID 37823690）。",
         "titleZh": "剂量增至 3 倍、AUC 增至 6.5 倍，外周 TfR1 饱和能否解释？",
         "titleEn": "A threefold dose increase raises AUC 6.5-fold. Could peripheral TfR1 saturation explain this?",
-        "triggerContextZh": "SAD Cohort 2（0.6 mg/kg）转入 Cohort 3（1.8 mg/kg，3 倍剂量步长）后，实测人血浆 AUC 暴增 6.5 倍（幂指数 β = 1.70），终末半衰期从 2.8 天跃升至 6.5 天！临床团队原计划下一队列继续按 3 倍步长直跳 5.4 mg/kg，但定量药理立刻拉响警报：外周红系与内皮 TfR1 抗原沉没已在 ~1.5 mg/kg 附近进入饱和拐点。",
-        "downstreamCascadeZh": "若未察觉 TMDD 饱和拐点仍机械按 3 倍步长跳升至 5.4 mg/kg，血浆 Cmax 与 AUC 将同步失控飙升，瞬间击穿网织红细胞安全红线并大幅推高脑血管暴露诱发 ARIA-E。",
+        "triggerContextZh": "单次递增给药研究中，从第 2 队列的 0.6 mg/kg 增至第 3 队列的 1.8 mg/kg 后，剂量增至 3 倍，血浆 AUC 增至 6.5 倍（幂指数 β=1.70），终末半衰期从 2.8 天延长至 6.5 天。临床团队原拟再将剂量增至 3 倍，即 5.4 mg/kg。定量药理团队提出，外周红系和内皮细胞 TfR1 介导的消除可能在约 1.5 mg/kg 时开始趋于饱和。",
+        "downstreamCascadeZh": "靶点介导的消除若趋于饱和，再将剂量增至 3 倍（5.4 mg/kg）可能使 AUC 超比例上升。应另行预测 Cmax，评估网织红细胞计数降幅超出预设界值的风险，并结合脑血管暴露和影像资料评价 ARIA-E 风险。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -403,23 +403,23 @@
               "id": "OPT_A",
               "label": "按原定方案 3 倍步长直接爬升至 5.4 mg/kg，因为 1.8 mg/kg 尚未观察到严重不良反应",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "TMDD 饱和后继续 3 倍递增将使暴露按超线性跃升并叠加半衰期延长，极易直接撞上严重贫血与输注反应悬崖。"
+              "rationaleZh": "在靶点介导的消除趋于饱和且半衰期延长时，继续按 3 倍递增可能使暴露增幅超过剂量增幅。应评估贫血和输注反应风险。"
             },
             {
               "id": "OPT_B",
               "label": "认定分子存在不可控非线性代谢缺陷，直接终止整个脑穿梭抗体项目研发",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "外周 TfR1 TMDD 饱和恰恰是脑穿梭抗体从「快速外周消耗区」进入「高效脑递送治疗窗」的预期正常药代标志，绝非分子缺陷！"
+              "rationaleZh": "外周 TfR1 介导的消除趋于饱和可以解释部分非线性 PK。需结合脑内分布和靶点作用数据，判断这种变化能否改善脑递送。"
             },
             {
               "id": "OPT_C",
               "label": "即刻调用实时更新的非线性 TMDD PopPK 模型缩窄递增步长（仅上调 1.5–2.0 倍至 2.7–3.6 mg/kg），并严格确认预测 Cmax 与 AUC 位于网织红细胞与 GLP 毒理双安全红线之内",
               "verdict": "OPTIMAL",
-              "rationaleZh": "这正是 EMA 2017 实时 PK 驱动爬坡的核心体现：发现 TMDD 饱和拐点后主动收窄剂量步长，稳稳踩进 1.8–3.6 mg/kg 最佳治疗窗口！"
+              "rationaleZh": "结合 EMA 2017 年指南，用更新的 PK 预测评估较小的递增步长。1.8–3.6 mg/kg 是待评价范围，能否支持继续递增取决于血液学安全性、暴露和脑递送证据。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "采用两室 Michaelis-Menten 近似 TMDD 模型（CL_lin + Vmax/(Km + C)）逐队列重估人体 Km 与 Vmax，强制要求预测下一队列第 95 百分位 Cmax 不越过网织红细胞 40% 降幅阈值。",
+        "quantitativeDesignSpecZh": "用二房室模型中的 Michaelis–Menten 清除项近似靶点介导的药物处置（总清除率为 CL_lin + Vmax/(Km + C)），每完成一个队列就更新人体 Km 和 Vmax。根据暴露–反应关系，评估下一队列预测 Cmax 的第 95 百分位数所对应的网织红细胞计数降幅是否超过本案的 40% 界值。",
         "crossFunctionalAlignmentZh": "定量药理在每次 SRC 召开前 48 小时输出最新实测非房室/TMDD 预测暴露对比表，与医学总监共同拍板下一队列精准毫克/公斤剂量。",
         "referenceAnchor": "Grimm et al., mAbs 2023 (PMID 37823690); EMA FIH Guideline (2017)"
       },
@@ -499,7 +499,7 @@
               "id": "OPT_A",
               "label": "将所有 APOE ε4 纯合子彻底排除出后续 Phase 2/3 试验，避免任何 ARIA-E 记录出现",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "APOE ε4 纯合子占 AD 目标患者约 15% 且对低 ARIA-E 脑穿梭新药临床需求最迫切，一刀切排除将大幅削弱商业与医学价值。"
+              "rationaleZh": "本案假设约 15% 的阿尔茨海默病目标患者为 APOE ε4 纯合子。若全部排除，将难以评估该亚组的获益与 ARIA-E 风险。应根据安全性证据论证入组条件和监测措施。"
             },
             {
               "id": "OPT_B",

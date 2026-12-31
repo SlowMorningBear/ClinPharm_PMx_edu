@@ -459,20 +459,20 @@
             },
             {
               "id": "OPT_B",
-              "label": "认为依从性属于 ClinOps 执行问题，建模应只反映 100% 完美服药的纯粹药理效应",
+              "label": "将依从性归为临床运营问题，建模时仅考虑按计划完成 100% 给药时的药理效应。",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA III 期主终点按 ITT（Treatment Policy Estimand）评判而非理想化完美服药集，忽略依从性会直接算错样本量。"
+              "rationaleZh": "本例 III 期研究对意向治疗（ITT）人群开展主要分析，对不依从等事件采用治疗策略估计目标。若忽略漏服的影响，样本量估算可能出现偏差。"
             },
             {
               "id": "OPT_C",
-              "label": "直接把 III 期样本量拍脑袋再加 50% 以覆盖所有潜在运营噪音而不做机理宽容度分析",
+              "label": "为应对潜在的试验执行偏差，直接将 III 期样本量增加 50%，不再分析延迟给药或漏服的影响。",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "若药物本身半衰期长（PD 宽容度极高），15% 偶尔漏服对疗效几乎无影响，盲目再扩 50% 样本量等于白白多花 $30M。"
             }
           ]
         },
         "quantitativeDesignSpecZh": "在 mrgsolve/R 中联合模拟 PopPK/PD 与疾病应答、马尔可夫漏服序列（p_miss=0.15）和信息性脱落。预设意向治疗分析中缺失结局的处理方法，在 N=150–210 范围内重新估计确信度，并考察缺失数据假设的影响。",
-        "crossFunctionalAlignmentZh": "PMx 向 ClinOps 输出“连续漏服 >3 天即丧失药效”的定量红线，指导中心部署电子药盒提醒与患者教育。",
+        "crossFunctionalAlignmentZh": "定量药理团队向临床运营团队说明模拟中连续漏服 >3 天对疗效的影响，供各中心设置电子药盒提醒、开展患者教育时参考。",
         "referenceAnchor": "ICH E9(R1) Treatment Policy Estimand & Trial Execution CTS Framework (Derived)"
       },
       {

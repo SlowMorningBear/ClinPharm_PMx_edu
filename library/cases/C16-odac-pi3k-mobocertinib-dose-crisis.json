@@ -308,7 +308,7 @@
         "objectiveZh": "对齐随机双剂量样本量与暴露区分度，确保无缝 II/III 期既高效又严谨",
         "whatToSayEn": "Let's co-design the randomized 120 mg vs 160 mg QD cohort (n=40/arm) using our PopPK variability estimates so the two arms achieve clear median exposure separation, and pre-specify a totality-of-evidence decision rule combining ORR, relative dose intensity, and Cycle 2–6 Grade ≥2/3 tolerability.",
         "whyItWorksZh": "尊重统计师对 Type I error 与 seamless design 的把控，同时注入药动学暴露分离度约束。",
-        "pitfallToAvoidZh": "不要把随机剂量优化写成要求 p<0.05 优效检验，那会瞬间把样本量撑爆到不可行。"
+        "pitfallToAvoidZh": "若随机比较的目的是筛选剂量，应按估计精度和选错剂量的风险论证样本量。要求优效性检验达到 p<0.05 可能大幅增加入组人数。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -533,11 +533,11 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在优化后的新剂量/节拍下（减量率由 42% 降至 <15%、因 AE 停药率 <8%），通过 TGI-PFS-OS 联合与竞争风险（肿瘤进展 vs 毒性相关死亡）仿真，确证性 III 期在不同样本量与中期分析切点下避免虚假 OS 恶化噪声的把握度有多高？",
-          "clinicalBurdenSavedZh": "以竞争风险仿真精准定标 III 期样本量与中期 OS 安全性信息分数（≥40% OS 事件），避免过早以极少 OS 事件（15% 成熟度）触发无谓的假阳性 OS 恶化警报或因样本不足在 OS 终点翻车。",
+          "clinicalBurdenSavedZh": "模拟不同死因的竞争风险，估算 III 期样本量，比较累计达到计划 OS 事件数的 15% 与 ≥40% 时开展中期安全分析的表现。评估事件过少时误判生存受损的概率和最终 OS 分析的把握度。",
           "residualRiskZh": "若对照组交叉换药（crossover）比例过高或后线挽救治疗在欧美与新兴市场极不均衡，仍可能稀释 OS 真实获益，需要在全球 MRCT 分层与地区分配中预先严控。"
         },
         "miniDecision": {
-          "promptZh": "面向 NDA 加速批准递交与确证性 III 期防 OS 翻车设计，临床药理与生物统计应共同敲定哪套监管防线？",
+          "promptZh": "拟通过 NDA 申请加速批准，并在确证性 III 期试验中评估总生存期（OS）。临床药理和生物统计团队应如何设计分析，以降低 OS 结果难以解释的风险？",
           "options": [
             {
               "id": "OPT_A",
@@ -591,7 +591,7 @@
       },
       {
         "pillar": "Clinical Trial Simulation",
-        "decisionQuestionZh": "在竞争风险框架下（肿瘤死亡 vs 药物毒性诱发感染死亡），确证性 III 期需配置何种样本量与中期 OS 安全边界，才能既及时拦截真实 OS 恶化又避免小事件噪声误杀有效新药？",
+        "decisionQuestionZh": "考虑肿瘤死亡与治疗毒性相关感染死亡之间的竞争风险，确证性 III 期试验需要多大的样本量和怎样的中期 OS 安全界值，才能及时发现生存受损，又减少因事件数过少而过早停试的风险？",
         "clinicalBurdenReducedZh": "科学锁定 III 期样本量与中期分析切点，防止因设计失当在确证性阶段重演 EXCLAIM-2 失败或 PI3K OS 倒挂。",
         "dataInputsAndAssumptionsZh": "耦合 TGI-PFS-OS 预测轨迹、不同方案下的长期 RDI 与毒性停药率以及后线交叉换药假设进行 10,000 次蒙特卡洛模拟。",
         "ichM15CredibilityRiskZh": "中风险；需向 FDA 生物统计审评员完整披露竞争风险死亡率假设与中期恶化截断线的 I/II 类错误权衡。",

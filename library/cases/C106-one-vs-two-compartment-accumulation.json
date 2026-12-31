@@ -300,7 +300,7 @@
         "group": "Clinical Development (MD)",
         "objectiveZh": "比较峰浓度、谷浓度和 AUC 的蓄积比，评估负荷剂量的峰值风险及第 4 周起效的证据。",
         "whatToSayEn": "The fitted model predicts peak accumulation of 1.86 at 200 mg Q2W. The 400 mg loading dose gives an initial peak of 125 µg/mL. Repeated 400 mg Q4W would exceed the peak limit at steady state, so we should evaluate alternatives in simulation first.",
-        "whyItWorksZh": "把抽象的房室数学直接翻译成临床医生最关心的两个具体数字（峰浓 125 < 150 μg/mL 安全、第 2 周谷浓 > 35 μg/mL 起效），一锤定音。",
+        "whyItWorksZh": "结合模型预测与本案参考值讨论负荷剂量。预测峰浓度为 125 μg/mL，低于 150 μg/mL 的上限，第 2 周谷浓度超过 35 μg/mL 的目标。仍需临床资料确认安全性和起效时间。",
         "pitfallToAvoidZh": "不要把临床讨论陷入 k10/k12/k21 微观常数推导，要直接用 0–24 周叠加曲线图说话。"
       },
       {
@@ -383,7 +383,7 @@
         "provenanceBasisZh": "基于单抗 Phase 2 改频（Q2W → Q4W）桥接中低谷浓突破疗效底线与高体重患者暴露衰减的真实临床药理挑战（参考 Pembrolizumab Q6W 桥接先例）。",
         "titleZh": "每 4 周给药 400 mg，体重超过 100 kg 者第 4 周谷浓度低于 35 µg/mL 的原因",
         "titleEn": "Week 4 troughs fall below 35 µg/mL with 400 mg Q4W in patients weighing >100 kg",
-        "triggerContextZh": "尽管 400 mg Q4W 在 75 kg 典型患者中与 200 mg Q2W 完美匹配日均暴露 Cavg，但将二房室模型叠加上体重异速效应（CL ∝ WT^0.75、V ∝ WT^1.0）后发现：对于 >100 kg 重体重自免患者，400 mg Q4W 末段谷浓跌至 26 μg/mL（比 35 μg/mL 疗效底线低 25%），而 200 mg Q2W 仍稳居 37 μg/mL 之上。",
+        "triggerContextZh": "在体重 75 kg 的典型患者中，每 4 周 400 mg 与每 2 周 200 mg 的预测稳态平均浓度（Cavg）相同。二房室模型采用体重异速缩放（CL ∝ WT^0.75，V ∝ WT^1.0）。在体重 >100 kg 的自身免疫性疾病患者示例中，每 4 周 400 mg 的预测谷浓度为 26 μg/mL，比本案 35 μg/mL 的疗效参考值低约 25%。每 2 周 200 mg 的预测谷浓度仍高于 37 μg/mL。",
         "downstreamCascadeZh": "若未提前排查极端体重亚群的谷浓失守而盲目用单一固定剂量 400 mg Q4W 进入 Phase 3，肥胖/重体重患者将在第 3–4 周出现症状反跳（End-of-Dosing-Interval Wearing-Off）。",
         "involvedGroups": [
           "Clinical Development (MD)",
@@ -431,7 +431,7 @@
         "provenanceBasisZh": "基于单抗临床试验中低剂量或抗药抗体（ADA）引发额外非线性清除通道导致半衰期缩短的常见机理（参考 FDA 2019 免疫原性指南）。",
         "titleZh": "第 8 周有 12% 的患者谷浓度下降 70%，如何评估房室模型参数的变化？",
         "titleEn": "Troughs drop 70% in 12% of patients by week 8. Assess changing compartment parameters and ADA-mediated clearance",
-        "triggerContextZh": "在 Phase 1b 200 mg Q2W 队列中，大部分患者稳态谷浓稳定在 45–55 μg/mL，但有 12% 的患者在第 6–8 周谷浓突然断崖式下跌至 <12 μg/mL，同时表观有效半衰期缩短至 5 天。如果直接把这些患者混进线性二房室模型拟合，CL 变异度（IIV）飙升至 68%！",
+        "triggerContextZh": "在 1b 期每 2 周给药 200 mg 的队列中，多数患者的稳态谷浓度维持在 45–55 μg/mL。另有 12% 的患者在第 6–8 周谷浓度降至 12 μg/mL 以下，表观有效半衰期缩短至 5 天。将全部患者的数据合并拟合线性二房室模型时，清除率的个体间变异（IIV）估计值为 68%。",
         "downstreamCascadeZh": "若未将免疫原性（ADA 滴度）纳入协变量剥离，不仅会扭曲总体人群 PK 变异估计，还会掩盖临床疗效丧失的真实原因。",
         "involvedGroups": [
           "Bioanalytical",

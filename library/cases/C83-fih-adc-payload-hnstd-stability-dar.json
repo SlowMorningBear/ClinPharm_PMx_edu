@@ -79,7 +79,7 @@
         "quoteEn": "For naked IgG1 monoclonal antibodies, body-weight mg/kg scaling is standard because central volume scales linearly with weight. Starting at 0.50 mg/kg instead of 0.15 mg/kg saves us two escalation cohorts! Why should we use small-molecule BSA Km factors for a 150 kDa antibody?",
         "subtextZh": "生物药研发 VP 习惯按裸单抗 mg/kg 1:1 缩放，试图跳过 0.15 与 0.30 mg/kg 两档直接从 0.50 mg/kg 起步。",
         "validConcernZh": "完整 IgG1 分子的分布容积确实近似与体重成正比。",
-        "blindSpotZh": "致命混淆了「单抗药动学」与「载荷毒理学」：FDA 审评大数据（Saber & Leighton 2015）铁证如山，MMAE 类 ADC 的致死/不可逆毒性由脱偶联与胞内释放的小分子载荷驱动，盲用 mg/kg 缩放 0.50 mg/kg 叠加人血浆 2.5× 脱偶联加速会瞬间触发 FDA Clinical Hold。"
+        "blindSpotZh": "抗体的 PK 与载荷的毒性需分别评估。Saber 和 Leighton（2015）的分析提示，释放的 MMAE 可能引起严重或不可逆的毒性。本案人血浆脱偶联速率为猴的 2.5 倍，若拟从 0.50 mg/kg 起始，应说明如何评估和控制载荷暴露风险。"
       },
       {
         "group": "Bioanalytical",
@@ -334,7 +334,7 @@
         "provenanceBasisZh": "源自 Kaur et al. 2013 ADC 生物分析综述（PMID 23330562）及 FDA 2024 ADC 最终指南对离体连接子裂解假象的警示。",
         "titleZh": "样本放置 2 小时后游离 MMAE 浓度为初始值的 4 倍，如何排查离体裂解？",
         "titleEn": "A fourfold rise in unconjugated MMAE after samples stand for two hours. Could ex vivo linker cleavage explain it?",
-        "triggerContextZh": "Cohort 1 某研究中心护士将全血样本在室温搁置 2.5 小时后才离心冻存。LC-MS/MS 检测出该中心游离 MMAE 浓度竟比其他严格执行 15 分钟冰浴离心的中心高出 4.2 倍，瞬间引爆团队对「人体连接子灾难性崩解」的恐慌。",
+        "triggerContextZh": "首个队列中，一家中心将全血样本在室温放置 2.5 小时后才离心冻存。该中心用 LC-MS/MS 测得的未偶联 MMAE 浓度是其他中心的 4.2 倍。其他中心将样本置于冰上并在 15 分钟内离心。团队需区分体内连接子降解与采血后脱偶联的影响。",
         "downstreamCascadeZh": "若未识破离体降解假象，SRC 极可能误判连接子在人体彻底失效而贸然终止项目或强行降量，同时破坏整个多分析物 E-R 模型基线。",
         "involvedGroups": [
           "Bioanalytical",
@@ -406,13 +406,13 @@
             },
             {
               "id": "OPT_B",
-              "label": "在方案入排标准中一刀切禁止体重 >95 kg 的肥胖患者入组后续临床试验",
+              "label": "在后续临床试验中排除体重超过 95 kg 的肥胖患者。",
               "verdict": "HIGH_RISK",
               "rationaleZh": "FDA 高度反对在肿瘤试验中无故排斥美国临床常见高体重群体，将导致说明书适用人群受限与审评强烈质疑。"
             },
             {
               "id": "OPT_C",
-              "label": "直接把全人群剂量从 1.8 mg/kg 一刀切下调至 1.2 mg/kg 以迎合 125 kg 患者耐受度",
+              "label": "根据 125 kg 患者的耐受情况，将所有患者的剂量从 1.8 mg/kg 下调至 1.2 mg/kg。",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "为迁就少数高体重患者而令 60–80 kg 主流人群降量 33%，将显著拉低整体 ORR 抗肿瘤活性。"
             }

@@ -129,7 +129,7 @@
       {
         "id": "OPT_D",
         "label": "方案 D：立刻永久终止 CNS-740 整个神经痛研发项目并向监管机构主动撤回 IND，认为 β = 1.45 超比例非线性暴露直接证明该分子在任何临床剂量区间都无法安全用于人体，不再评估低剂量治疗窗",
-        "summaryZh": "因害怕非线性暴露而因噎废食，完全忽视 5–20 mg 低剂量区既处于近线性安全窗（远低于 350 µg·h/mL）又已实现 96% 脑靶点饱和的绝佳成药事实。",
+        "summaryZh": "因高剂量下出现非线性而放弃开发，未进一步评估 5–20 mg 范围内近似线性的暴露量、低于 350 µg·h/mL 的 AUC 以及 20 mg 时观察到的 96% 抑制率。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "仍可评估低剂量方案。20 mg 单次 AUC 为 60 µg·h/mL，低于本案 350 µg·h/mL 上限。还需核实治疗暴露是否低于饱和拐点与安全上限。",
         "scientificCritiqueZh": "混淆了「高剂量越界不可用」与「低剂量治疗窗优异」，未利用 20 mg 96% 靶点抑制数据重构剂量-暴露-效应全景图。",
@@ -303,7 +303,7 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用 BIA 10-2474 历史血案与 96% 靶点饱和事实说服研究者立刻放弃「没症状就继续翻倍」惯性",
+        "objectiveZh": "结合 BIA 10-2474 的经验和本例 96% 的靶点抑制率，讨论为何不能仅凭未出现症状就继续将剂量翻倍。",
         "whatToSayEn": "The half-life changed across cohorts. Please review delayed effects before considering further escalation.",
         "whyItWorksZh": "复算 10、20、40 mg 的单剂总 AUC 并报告幂模型外推的不确定性。",
         "pitfallToAvoidZh": "如需暂停递增，同时提出 5/10/20 mg 低剂量 MAD 备选方案，并说明如何安全推进至 Phase 2。"
@@ -337,7 +337,7 @@
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "源自 2016 年 BIA 10-2474 悲剧后 EMA 2017 FIH 修订指南关于「禁止 SAD 与 MAD 盲目并行重叠、必须审毕完整实测 PK 才能启动下阶梯」的强制规定（van Gerven & Bonelli 2018, PMID 29451320）。",
+        "provenanceBasisZh": "2016 年 BIA 10-2474 事件后，EMA 2017 年修订的 FIH 指南强调，进入下一研究阶段应有充分依据。在递增剂量或安排 SAD 与 MAD 重叠开展前，应审阅足够的实测 PK 与安全性数据（van Gerven & Bonelli 2018, PMID 29451320）。",
         "titleZh": "单次与多次递增剂量队列重叠开展可节约 4 周，会掩盖时间依赖性自抑制吗？",
         "titleEn": "Would overlapping SAD and MAD cohorts to save four weeks obscure time-dependent autoinhibition?",
         "triggerContextZh": "为了在年底前拿到 MAD 顶线结果，临床运营经常推崇所谓「Umbrella 集成 FIH 方案」，在 20 mg SAD 刚给完药、尚无完整 72–120 h PK 数据甚至未排除时间依赖性自抑制（TDI）时，就并行同步启动 20 mg 连续 10 天 MAD！一旦重复给药触发 TDI，多日实际蓄积比（AUC_tau,ss / AUC_inf,SD）会从 1.0 暴增至 2.2，导致 MAD 稳态暴露完全失控！",
@@ -389,7 +389,7 @@
         "titleZh": "20 mg 时靶点饱和度已为 96%，更高浓度是否可能引起脱靶共价结合？",
         "titleEn": "With 96% target saturation at 20 mg, could higher concentrations cause off-target covalent inhibition of serine hydrolases?",
         "triggerContextZh": "本情景设定 CNS-740 在 20 mg 时主靶点抑制率为 96%。若血液或脑组织中的游离浓度达到原来的 5–10 倍，是否可能累积灭活其他酶？须核查时间依赖性抑制与组织暴露。BIA 10-2474 可作背景参考，不能据此认定 CNS-740 的毒性机制。",
-        "downstreamCascadeZh": "这种「主靶点早饱和、高浓度才爆发脱靶共价失活」的毒性在低剂量下完全无声无息（零前驱症状），一旦在重复给药第 5 天跨过阈值便瞬间引发灾难性脑微出血与坏死。",
+        "downstreamCascadeZh": "主靶点可能在低浓度时就达到饱和，而其他蛋白的共价失活可能仅在高暴露时出现。本例假设，早期给药未出现预警症状，重复给药第 5 天暴露超过阈值后仍可能发生脑微出血或坏死。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -414,7 +414,7 @@
               "id": "OPT_B",
               "label": "为了满足传统安全系数心理预期，坚持在健康人中把剂量强推至预期有效剂量的 10 倍（200 mg）看耐受上限",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在超比例非线性（β = 1.45）下强推 10 倍剂量意味着暴露狂飙近 30 倍，直接冲入脱靶共价失活与致命脑损伤雷区！"
+              "rationaleZh": "按幂模型（β = 1.45）外推，将剂量提高至 10 倍时，预测暴露量接近原来的 30 倍，可能增加脱靶共价失活和严重神经损伤风险。"
             },
             {
               "id": "OPT_C",
@@ -437,7 +437,7 @@
         "titleZh": "接近代谢饱和时，中度 CYP 抑制为何可能使暴露达到原来的 6 倍？",
         "titleEn": "How moderate CYP inhibition near metabolic saturation could raise exposure sixfold",
         "triggerContextZh": "即便将 CNS-740 的 Phase 2 目标剂量安全压低至 15 mg QD（单药暴露 45 µg·h/mL，远低于 350 红线），但由于该分子在 20–40 mg 附近即进入主代谢酶（CYP2C19/3A4）饱和区，当患者合用中度 CYP 抑制剂（或自身为慢代谢者）导致表观清除率下降 50% 时，血药浓度推高进入饱和拐点后清除率进一步恶化，触发正反馈令稳态 AUC 暴涨 5–6 倍逼近 300 µg·h/mL！",
-        "downstreamCascadeZh": "若按经典线性 DDI 静态公式（1 / (1 - fm)）低估非线性饱和药物的 DDI 风险，Phase 2 门诊神经痛患者一旦合用常见抗抑郁药（如氟伏沙明、氟西汀）或抗真菌药，便会瞬间滑入脑毒险境！",
+        "downstreamCascadeZh": "清除过程可饱和时，线性近似公式 1 / (1 − fm) 可能低估 DDI 风险。II 期神经痛门诊患者若合用氟伏沙明、氟西汀等抗抑郁药或某些抗真菌药，需评估神经毒性风险是否增加。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -456,7 +456,7 @@
               "id": "OPT_A",
               "label": "直接用最高探索剂量 40 mg CNS-740 联用强抑制剂，以测试最严苛的临床极限情景",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "40 mg 单次本就处于严重饱和区（165 µg·h/mL），再叠加 CYP 抑制剂将令暴露瞬间飙破 1,000 µg·h/mL 酿成致命事故！"
+              "rationaleZh": "单次给予 40 mg 时 AUC 已达 165 µg·h/mL，清除可能接近饱和。若合用 CYP 抑制剂后暴露量增至约 6 倍，AUC 将接近 1,000 µg·h/mL，存在严重毒性风险。"
             },
             {
               "id": "OPT_B",
@@ -468,7 +468,7 @@
               "id": "OPT_C",
               "label": "套用线性公式认为 fm = 0.65 最大 DDI 仅 2.8 倍，不做非线性 PBPK 评估直接允许 Phase 2 患者联用中度 CYP 抑制剂",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "线性公式在 Michaelis-Menten 饱和区彻底失效，真实 DDI 放大常达线性预估的 2 倍以上，放任联用极度危险。"
+              "rationaleZh": "在 Michaelis–Menten 清除接近饱和时，线性近似可能低估 DDI。本例中，模型预测的相互作用倍数可达线性估计的约 2 倍，仅凭线性估计不足以支持合用。"
             }
           ]
         },
@@ -493,8 +493,8 @@
         ],
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
-          "questionAnsweredZh": "在 5,000 例虚拟患者蒙特卡洛仿真下，选定 10 mg QD 还是 15 mg QD 才能确保 >99% 患者的个体稳态 AUC_ss 稳居 350 µg·h/mL 安全红线之下且不失 >85% 靶点抑制？",
-          "clinicalBurdenSavedZh": "在启动 Phase 2 前仅凭模拟即精准下调 5 mg 避开右偏长尾雷区，从源头避免 Phase 3 罕见致命安全停试。",
+          "questionAnsweredZh": "在 5,000 例虚拟患者的蒙特卡洛模拟中，10 mg QD 与 15 mg QD 哪个方案能使 >99% 的患者稳态 AUC_ss 低于 350 µg·h/mL，同时维持 >85% 的靶点抑制率？",
+          "clinicalBurdenSavedZh": "在 II 期前评估减量 5 mg 能否降低模拟分布上尾的暴露量，减少 III 期因罕见致命事件而暂停试验的风险。",
           "residualRiskZh": "须在 Phase 2 前瞻收集全部患者稀采 PK 以验证真实患者群体低清除尾部比例及肝功能协变量。"
         },
         "miniDecision": {
@@ -530,7 +530,7 @@
         "pillar": "PopPK",
         "decisionQuestionZh": "如何实时诊断 SAD 幂指数 β = 1.45 非线性暴增与半衰期延长，并精确外推 MAD 稳态蓄积与 TDI 风险？",
         "clinicalBurdenReducedZh": "在 SRC 当夜精准叫停越界队列，防止重演 BIA 10-2474 致命安全事故与临床停试",
-        "dataInputsAndAssumptionsZh": "核心模型工具：Power-Model + Michaelis-Menten Saturable Clearance PopPK；输入：Cohort 1–3 密集 PK、剂量依赖性 t1/2 及 MAD 中期实测线性比 R_lin。",
+        "dataInputsAndAssumptionsZh": "采用幂模型及含 Michaelis–Menten 饱和清除项的 PopPK 模型，输入第 1–3 队列密集采样的 PK 数据、随剂量变化的 t1/2 和 MAD 期中分析实测线性比 R_lin。",
         "ichM15CredibilityRiskZh": "极高安全影响实时决策模型，须附带预测上限（95% PI）与 TDI 保守缓冲并在 SRC 审计留痕。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },

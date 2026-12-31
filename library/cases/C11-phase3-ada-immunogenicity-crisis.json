@@ -97,7 +97,7 @@
         "summaryZh": "为消除 Phase 2 与 Phase 3 检测平台切换造成的跨研究数据割裂，建议在 BLA 桥接包中以经过 GLP 验证的 Phase 2 历史方法作为统一主分析口径，将升级版酸解离法列为探索性灵敏度方法，以保持全研发周期免疫原性报表口径一致。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "第 12 周谷浓度为 16 µg/mL，高于旧方法的药物耐受上限 5 µg/mL。若以旧方法为主，药物干扰可能造成系统性假阴性。应参照 FDA 2019 年 ADA 检测验证终稿，在 OBP 和 BIMO 审评中说明方法选择与数据可靠性。",
-        "scientificCritiqueZh": "压低表面 ADA 阳性率无法抹去第 52 周真实发生的 25% 疗效衰减与高滴度组谷浓度崩塌，反而制造了“无 ADA 却莫名清除加速 3.5 倍”的严重药动学自相矛盾。",
+        "scientificCritiqueZh": "到第 52 周，约 25% 的患者疗效明显减弱。降低报告的 ADA 阳性率无法解释这一现象，也难以解释高滴度组的清除率升至 3.5 倍和谷浓度明显下降。",
         "crossFunctionalImpactZh": "彻底透支企业在 FDA 审评团队中的科学公信力，令原本可获批的 BLA 陷入审评僵局。"
       },
       {
@@ -276,7 +276,7 @@
         "group": "Bioanalytical",
         "objectiveZh": "第一时间联动复测 Phase 2 留样，帮整个项目排掉“CMC 工艺污染”的头号地雷",
         "whatToSayEn": "Before Monday's Board call, can we pull 40 archived Phase 2 Week 12 samples and run them on our upgraded 50 µg/mL drug-tolerant acid-dissociation assay? Showing that Phase 2's '4%' was purely a 5 µg/mL drug-interference artifact will immediately clear CMC of any manufacturing comparability suspicion with FDA OBP.",
-        "whyItWorksZh": "把生物分析团队从“报坏消息的人”变成“一锤定音排雷的关键英雄”。",
+        "whyItWorksZh": "生物分析团队参与新旧方法比较，有助于识别并解决检测干扰。",
         "pitfallToAvoidZh": "确保留样冻存稳定性（Long-term Stability）已验证，避免复测结果因反复冻融产生偏差。"
       },
       {
@@ -350,7 +350,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "旧法假阴性与随访时长（12 周 vs 52 周）各自贡献了多少 ADA 暴涨，高滴度 NAb+ 何时触发清除率 3.5 倍飙升与谷浓崩塌？",
+          "questionAnsweredZh": "旧方法漏检和随访延长（12 周至 52 周）分别能解释多少 ADA 检出率的升幅？高滴度中和抗体与清除率升至 3.5 倍、谷浓度明显下降在时间上有何关系？",
           "clinicalBurdenSavedZh": "通过 Phase 2 留存冻存血清复测 + PopPK 清除率时变溯源，迅速厘清“检测伪影 vs 真实工艺偏移”，避免错误叫停可挽救的 Phase 3 亚组与浪费数千万美元盲目改工艺。",
           "residualRiskZh": "若 Phase 2 留存样品经过多次冻融或保存超期，复测结果只能作为机制佐证而不能作为正式监管申报数据。"
         },
@@ -414,13 +414,13 @@
             },
             {
               "id": "OPT_B",
-              "label": "仅在标签重点呈现 12 周总体 ITT 疗效并淡化 52 周高滴度 NAb 暴露崩塌",
+              "label": "说明书重点报告第 12 周意向治疗人群的总体疗效，淡化第 52 周高滴度中和抗体患者暴露量明显下降的情况。",
               "verdict": "HIGH_RISK",
               "rationaleZh": "FDA 可能复核 52 周纵向 PK/ADA 数据。低估长期疗效衰减会影响获益–风险判断，可能引发 CRL 或加强警示的要求。"
             },
             {
               "id": "OPT_C",
-              "label": "在说明书中强制要求全体患者于第 24 周停药以规避后续持久免疫原性衰减",
+              "label": "在说明书中要求所有患者于第 24 周停药，以避免持续免疫原性导致后续疗效下降。",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "慢性自身免疫病需要长期维持治疗。若所有患者均在 24 周停药，可能影响本案 80% 持续获益患者的疾病控制。"
             }
@@ -532,7 +532,7 @@
     "middStrategyMatrix": [
       {
         "pillar": "PopPK",
-        "decisionQuestionZh": "不同滴度等级与持续性的 ADA/NAb 究竟使 IMM-707 清除率上升多少倍，何时引发谷浓崩塌？",
+        "decisionQuestionZh": "不同 ADA 和中和抗体滴度及阳性持续时间对应的 IMM-707 清除率相差多少倍？谷浓度从何时开始明显下降？",
         "clinicalBurdenReducedZh": "以连续型时变滴度协变量模型替代额外多臂临床桥接，直接支撑 USPI Section 12.6 精准定量拆解。",
         "dataInputsAndAssumptionsZh": "Phase 3 52 周高耐受 ECL 法（50 µg/mL）纵贯 PK/ADA/NAb 滴度数据集；假设高滴度 NAb 形成免疫复合物经网状内皮系统加速消除，可通过时变 CL 增量准确描述。",
         "ichM15CredibilityRiskZh": "中等至高风险：需剔除高滴度状态下仍可能残余的微量药物干扰对滴度低估的影响，并按时间点执行分层 VPC 验证。",
