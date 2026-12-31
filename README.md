@@ -1,49 +1,43 @@
-# PMx_edu · 临床药理与定量药理
+# PMx_edu
 
-**只采样 48 小时，报告里的半衰期可信吗？** 在第一课里，你会拿到一份虚构的药代动力学报告，判断哪些结论有数据支持，再用模拟和独立复算检验自己的判断。
+**Can you trust a half-life estimate based on just 48 hours of sampling?** In the first case, a draft report gives a half-life of 19.2 hours. Decide what the data support, recalculate exposure and recommend the next sampling schedule.
 
-[开始第一课 · 约 25 分钟](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) ｜ [课程首页](https://slowmorningbear.github.io/PMx_edu/) ｜ [13 个专题](docs/teaching/curriculum.md) ｜ [项目简介](ABOUT.md) ｜ [文档目录](docs/README.md)
+[Start the first case · 25 min](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) · [Open the course](https://slowmorningbear.github.io/PMx_edu/) · [About](ABOUT.md) · [中文版](README.zh-CN.md)
 
-课程面向临床药理和定量药理学习者。118 个案例、40 套模拟器和 236 项练习均可在浏览器中打开，无需注册。内容仅供教学，不可用于患者用药、临床试验决策或监管申报。
+PMx_edu is a free, browser-based course in **clinical pharmacology and pharmacometrics**. Its 13 learning tracks cover 118 cases, 40 interactive simulators and 236 guided exercises. No sign-up is required.
 
-<details>
-<summary>查看课程首页</summary>
+[![Course home with the first lesson, a concentration–time sketch and learning tracks](docs/engineering/visual/homepage.png)](https://slowmorningbear.github.io/PMx_edu/)
 
-![课程首页展示第一课、浓度曲线、学习记录、独立作业与专题入口](docs/engineering/visual/homepage.png)
+The course opens in English. Select **中文** in the header on any page to read it in Chinese, or **English** to switch back. You keep your place, answers, simulator settings and draft in the current session. Both languages use the same progress record.
 
-</details>
+## Try one case
 
-## 用一节课走完五幕
-
-| C105 · 非房室分析 | 动手做什么 |
+| Step | What you do in [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) |
 | --- | --- |
-| [1　读案例](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) | 找到采样截止时间、报告的半衰期和曲线下面积（AUC）的外推比例。 |
-| [2　做判断](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act2) | 先选处理方案，锁定后对照每个选项的理由。 |
-| [3　跑模拟](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act3) | 调整消除半衰期，观察蓄积如何变化。用「查看 2 组练习」和「回到模拟器」往返核对读数。 |
-| [4　查证据](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act4) | 对照申办方与审评方的观点，检查出处能支持哪一部分判断。 |
-| [5　写作业](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | 下载三点数据表，用两种梯形法复算面积，解释为何还不能可靠外推。 |
+| [1 · Read](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) | Identify the last sampling time and how much AUC the report extrapolates. |
+| [2 · Decide](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act2) | Choose a response before reading the scientific and regulatory critique. |
+| [3 · Model](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act3) | Change the elimination half-life and explore accumulation. Check your numeric answers and assumptions separately. |
+| [4 · Review](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act4) | Compare the sponsor’s position with a simulated review and check what each reference supports. |
+| [5 · Submit](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | Download a three-point dataset. Compare linear and linear-up/log-down trapezoids and explain what you still need to estimate a terminal slope. |
 
-**离开前记得保存作业。** 当前标签页可记住学习位置，学习档案保存在本机浏览器。模拟参数和作业回答不会自动保存。续写用「保存或恢复草稿」，交卷用「在本页提交并锁定」和「下载作品 JSON」。页面不会自动把作品发给教师。详见[作业入口与文件说明](docs/teaching/assignments.md)。
+**Save your work before leaving.** The browser saves your learning record locally and remembers your language separately. The current tab remembers your lesson position. Switching language preserves unsaved inputs in place. Reloading or navigating away can discard simulator settings and drafts. Download drafts and completed assignments separately. Use **My progress** on the home page to export or import a record, preview changes or restore the last import backup. There is no automatic sync between devices.
 
-档案损坏时可在概览先下载原文，再确认恢复有效备份或导入有效文件。更高版本档案保持只读。模拟盘统计只覆盖最近 30 局。
+## Choose a starting point
 
-## 按目标练习
+- [Browse cases](https://slowmorningbear.github.io/PMx_edu/#/catalog) by track, development stage, modality or therapeutic area. Search in either language. Each case has two guided exercises, with 810 numeric checks across the course.
+- [Explore the lab](https://slowmorningbear.github.io/PMx_edu/#/sandbox) or try [12 troubleshooting exercises](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic) on NM-TRAN data and NONMEM logs.
+- [Run an eight-stage development campaign](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604). This link fixes the starting archetype and seed. Your decisions determine the outcome.
+- [Look up evidence](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit) by PMID or identifier. The library includes 56 FDA, ICH and EMA guidance documents, 58 regulatory and historical cases, 250 review ledger entries and 577 citation records. A source can occur in multiple records.
 
-- **选课**　从[分类案例库](https://slowmorningbear.github.io/PMx_edu/#/catalog)按专题、阶段或模态筛选。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
-- **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/PMx_edu/#/sandbox)比较模型结果。[排错工坊](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
-- **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段，比较不同决策的后果。此链接只指定项目原型和随机种子。
-- **追溯引文**　在[资料库](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)按 PMID 或编号检索 577 条引文记录。同一来源可能被多次引用，可按[逐案主张与证据边界](docs/reviews/193e243/README.md)核对出处、数值与适用范围。
+## Scope and translation
 
-<details>
-<summary>English overview · 13 Curated Tracks</summary>
+The projects are fictional or composite teaching scenarios. Simulated exchanges do not represent agency statements. Use the cited publications and dated guidance to check claims. Simplified models and example data are for education only. Do not use them for patient care, trial decisions or regulatory submissions. Never enter identifiable patient information or confidential project data.
 
-PMx_edu is a Chinese-language clinical pharmacology and pharmacometrics course. [Start with a sampling problem](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1), test your assumptions in a simulator and explain the limits of your conclusions. The library includes 56 FDA/ICH/EMA guidances, 58 regulatory and historical cases, and 250 review ledger entries. Scenarios and simulated reviews are for education only.
+The English edition uses the public Chinese course as its source. Google Translate assisted with draft passages. Subsequent editing and automated consistency checks do not constitute independent clinical or regulatory review of every sentence. Translations are bundled with the site. The course does not send learner text to a translation service. Original quotations, executable code, learner work and some historical records retain their original language. Most historical technical reports in [the documentation index](docs/README.md) are in Chinese.
 
-</details>
+## Run locally
 
-## 本地运行与验证
-
-使用 Node.js 24，在终端运行以下命令。开发服务器默认使用 [localhost:5173](http://localhost:5173/)。
+Use Node.js 24. Vite normally serves the app at [localhost:5173](http://localhost:5173/).
 
 ```bash
 git clone https://github.com/SlowMorningBear/PMx_edu.git
@@ -52,18 +46,26 @@ npm ci
 npm run dev
 ```
 
-完整验证另需 Python 3.12 和 Chrome 或 Chromium。在已激活的 Python 虚拟环境中执行，可用 `CHROME_PATH` 指定浏览器。
+For verification, use Python 3.12 in a virtual environment and a local installation of Chrome or Chromium. Set `CHROME_PATH` if necessary.
 
 ```bash
 python3 -m pip install --only-binary=:all: -r scripts/requirements-c52.txt playwright==1.62.0
 npm run verify:all
 npm run test:e2e
+python3 scripts/check_languages.py dist
+python3 scripts/check_visual.py dist --language en
+python3 scripts/check_visual.py dist --language zh
 ```
 
-`verify:all` 校验资料库，执行 93 项数值对照（Python 与 TypeScript）、21 份 NONMEM 教学片段的开源复算、单元测试、类型检查和生产构建。`test:e2e` 在浏览器中检查构建产物。更多命令见[视觉与交互复测](docs/engineering/visual-review.md)。课件的运行环境和验证范围见[课件说明](docs/teaching/course-artifacts.md)。
+`verify:all` validates the library and English text, runs 93 numerical comparisons between TypeScript and Python, checks open-source reproductions of the NONMEM examples, runs the unit tests, checks types and builds the site. [Maintaining the English edition](docs/engineering/localization.md) explains coverage, source changes and language-switch tests.
 
-21 份 NONMEM 课件均配有合成 CSV。20 份供初值检查，[C58](https://slowmorningbear.github.io/PMx_edu/#/case/C58/act3) 可练习群体估计。`npm run verify:nonmem` 复算方程与 C58 参数。详见[数据导出、nlme 偏差诊断与 FOCE、SAEM 对照](docs/reviews/2db1de5/README.md)。未使用 NONMEM 编译或拟合。
+<details>
+<summary>Model checks, course code and evidence boundaries</summary>
 
-[逐案复核与复算](docs/reviews/a4489df/README.md)列出 118 个案例的科学依据、教学代码和 40 套模拟器的适用边界。`npm run verify:population` 复核 [C58 的区间覆盖率](docs/reviews/a4a058e/c58.md)，并在 300 人合成队列上重拟合 [C109 的四个随机效应和 9 个固定参数](docs/reviews/a4a058e/c109.md)。[C109 专项复核](docs/reviews/4204924/README.md)用重复模拟分析方差偏低和效应变号，并对照 R 的 FOCEI、SAEM 与 Python 边际似然。具备 R 依赖后可用 `npm run verify:r` 检查 R 与 mrgsolve 课件。
+- All 21 NONMEM teaching examples include synthetic CSVs. Twenty illustrate initial-value checks. [C58](https://slowmorningbear.github.io/PMx_edu/#/case/C58/act3) also covers population estimation. `npm run verify:nonmem` checks the equations and C58 parameters with open-source tools. The project has not compiled or fitted these examples in NONMEM.
+- `npm run verify:population` checks [C58 interval coverage](docs/reviews/a4a058e/c58.md) and refits the [C109 model](docs/reviews/a4a058e/c109.md) with four random effects and nine fixed parameters in 300 synthetic subjects. The [C109 review](docs/reviews/4204924/README.md) compares FOCEI, SAEM and marginal likelihood estimates. With the [R dependencies](.github/workflows/verify-r.yml) installed, run `npm run verify:r` for R and mrgsolve.
+- See the [case and simulator audit](docs/reviews/a4489df/README.md), [claim and source index](docs/reviews/193e243/README.md), [C58 fitting notes](docs/reviews/2db1de5/README.md), [teaching scripts](docs/teaching/course-artifacts.md), [question revisions](docs/reviews/6ded3f9/README.md) and [visual checks](docs/engineering/visual-review.md).
 
-[课件复算、边界与题版修订](docs/reviews/6ded3f9/README.md) · [浏览器 Python 回归](.github/workflows/verify-python.yml) · [PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [R 数值复核](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-r.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)
+</details>
+
+[PR checks](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [Browser Python](.github/workflows/verify-python.yml) · [Pages deployment](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT license](LICENSE)
