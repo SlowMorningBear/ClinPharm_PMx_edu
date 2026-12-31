@@ -19,7 +19,7 @@ import type { CaseModule, Guidance, Precedent } from '@library/schema/schemas';
 import { CASE_SUMMARIES } from '@web/data/libraryMeta';
 import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLoader';
 import { CURRICULUM_TRACKS, nextLessonId } from '@web/data/curriculumTracks';
-import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
+import { GuidanceStatus, ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
 import { FormulaText, MathFormula } from '@web/components/MathFormula';
 import { GuidanceSources } from '@web/components/GuidanceSources';
@@ -777,14 +777,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                       {p.brandName} ({p.drugName})
                     </span>
                     <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700">
-                      {p.applicationNumber} · {p.applicationNumber.includes('Discontinued') ? `Published ${p.approvalYear}` : p.approvalYear}
+                      {p.applicationNumber} · {p.applicationNumber.includes('Discontinued') ? t(`${p.approvalYear} 年发表`, `Published ${p.approvalYear}`) : p.approvalYear}
                     </span>
                     <ProvenanceBadge tag={p.provenanceTag} />
                   </div>
                   <VerificationBadge status={p.verificationStatus} date={p.lastVerified} />
                 </div>
                 <p className="mt-1 text-xs text-slate-500">
-                  Sponsor: {p.sponsor} · Approved Regimen: <strong>{p.approvedRegimen}</strong>
+                  {t('申办方', 'Sponsor')} · {p.sponsor} · {t('方案或核查标准', 'Regimen or review criteria')} · <strong>{p.approvedRegimen}</strong>
                 </p>
 
                 <div className="mt-4 grid gap-3 md:grid-cols-3 text-xs leading-relaxed">
@@ -793,11 +793,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     <p className="mt-1 text-slate-600">{p.sponsorPositionZh}</p>
                   </div>
                   <div className="rounded-xl bg-rose-50/60 p-3 ring-1 ring-rose-200/70">
-                    <div className="font-bold text-rose-900">{t('FDA 审评挑战 (FDA Challenge)', 'FDA concerns')}</div>
+                    <div className="font-bold text-rose-900">{t('审评关注点', 'Review questions')}</div>
                     <p className="mt-1 text-rose-950/85">{p.fdaChallengeZh}</p>
                   </div>
                   <div className="rounded-xl bg-emerald-50/60 p-3 ring-1 ring-emerald-200/70">
-                    <div className="font-bold text-emerald-900">{t('最终监管结局 (Resolution)', 'Outcome')}</div>
+                    <div className="font-bold text-emerald-900">{t('结果与影响', 'Outcome and implications')}</div>
                     <p className="mt-1 text-emerald-950/85">{p.regulatoryResolutionZh}</p>
                   </div>
                 </div>
@@ -817,14 +817,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Linked Official Guidances & Citations */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-slate-900">{t('核心 FDA / ICH 指南依据与一手引用', 'FDA and ICH guidance and primary sources')}</h3>
+            <h3 className="text-sm font-bold text-slate-900">{t('相关指南、机构资料及原始来源', 'Guidance, agency resources and primary sources')}</h3>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               {relatedGuidances.map((g) => (
                 <div key={g.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-bold text-pharma-700">{g.code}</span>
                     <span className="rounded bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600 ring-1 ring-slate-200">
-                      {g.status} · {g.effectiveDate}
+                      <GuidanceStatus status={g.status} /> · {g.effectiveDate}
                     </span>
                   </div>
                   <div className="mt-1 text-xs font-bold text-slate-900">{g.titleZh}</div>
@@ -848,7 +848,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {dossier && <StudyDesignBlueprintPanel dossier={dossier} />}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">
-              {t('跨部门沟通与谈判实战话术（How to Talk to Functional Partners）', 'Discussing the case with your team')}
+              {t('如何与团队讨论本案', 'Discussing the case with your team')}
             </h2>
             <div className="mt-4 space-y-4">
               {item.act5Playbook.talkingPoints.map((tp, idx) => (

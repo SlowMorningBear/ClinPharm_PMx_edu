@@ -205,3 +205,84 @@ describe('case calculations in both languages', () => {
     }
   });
 });
+
+describe('bilingual source summaries and quantitative claims', () => {
+  const zh = records('precedents').map(item => PrecedentSchema.parse(item));
+  const en = compileEnglish(zh, 'precedents');
+  const pair = (id: string) => [zh, en].map(list => list.find(p => p.id.startsWith(id + '-'))!);
+
+  it('localizes the indication and regimen on every card and keeps dose quantities paired', () => {
+    // Keep multiplicity. A second product may use the same strength at a different interval.
+    const quantities = (s: string) => s.replace(/(?<=\d),(?=\d{3}\b)/g, '').normalize('NFKC')
+      .match(/(?:[<>≥≤±]?[0-9]+(?:\.[0-9]+)?(?:–[0-9]+(?:\.[0-9]+)?)?\s*(?:mg|μg|kg|g|mL|GBq|mCi|vg|ng)\b)/gu)
+      ?.map(x => x.replaceAll(' ', '')).sort() ?? [];
+    expect(zh).toHaveLength(58);
+    for (const [i, source] of zh.entries()) {
+      expect(en[i].id).toBe(source.id);
+      for (const field of ['indication', 'approvedRegimen'] as const) {
+        expect(source[field], source.id).toMatch(/\p{Script=Han}/u);
+        expect(en[i][field], source.id).not.toMatch(/\p{Script=Han}/u);
+        expect(quantities(source[field]), source.id).toEqual(quantities(en[i][field]));
+      }
+    }
+  });
+
+  it('keeps the two injection windows and the direction of the CYP3A interaction distinct', () => {
+    const [cn, us] = pair('P21');
+    expect(cn.regulatoryResolutionZh).toMatch(/Cabenuva.*7 天.*Sunlenca.*26 周.*±2 周.*28 周/);
+    expect(us.regulatoryResolutionZh).toMatch(/Cabenuva.*±7 days.*Sunlenca.*26 weeks.*±2 weeks.*28 weeks/);
+    expect(cn.fdaChallengeZh).toMatch(/诱导剂.*9 个月.*底物暴露可能升高/);
+    expect(us.fdaChallengeZh).toMatch(/inducers.*substrates.*9 months.*increase/);
+  });
+
+  it('distinguishes the 2022 mavacamten initiation advice from interruption and discontinuation', () => {
+    const [cn, us] = pair('P37').map(p => p.keyQuantitativeFacts[2].value);
+    expect(cn).toMatch(/<55%.*不建议.*<50%.*暂停.*2.5 mg.*两次.*永久停药/);
+    expect(us).toMatch(/not recommended.*<55%.*Interrupt.*<50%.*permanently.*twice.*2.5 mg/);
+  });
+
+  it('uses the exact M10 fraction of pairs with the pair mean as denominator', () => {
+    for (const p of pair('P42')) {
+      const value = p.keyQuantitativeFacts[0].value;
+      for (const term of ['10%', '1,000', '5%', '2/3', '±20%', '±30%']) expect(value).toContain(term);
+      expect(value).toMatch(/均值|mean/);
+      expect(p.approvedRegimen + value).not.toContain('67%');
+    }
+  });
+
+  it('keeps the week 28 VALOR analysis populations and uncertainty identifiable', () => {
+    for (const p of pair('P35')) {
+      const [, primary, biomarker] = p.clinicalPharmacologyHighlightsZh;
+      expect(primary).toMatch(/mITT.*ALSFRS-R.*1\.2.*−3\.2.*5\.5/);
+      expect(biomarker).toMatch(/ITT.*0\.45.*1\.12.*0\.40.*mITT.*0\.33/);
+    }
+  });
+
+  it('identifies shared source documents and separates program information from guidance', () => {
+    const cards = records('guidances').map(item => GuidanceSchema.parse(item));
+    for (const edition of [cards, compileEnglish(cards, 'guidances')]) {
+      const [first, second, center] = ['G23', 'G47', 'G46'].map(k => edition.find(item => item.id.startsWith(k + '-'))!);
+      expect(first.citations[0].url).toBe(second.citations[0].url);
+      expect(first.effectiveDate).toBe(second.effectiveDate);
+      expect(second.summaryZh).toMatch(/G23.*G47/);
+      expect(center.status).toBe('Program overview');
+      expect(center.citations[0].url).toContain('/about-fda/');
+    }
+  });
+
+  it('keeps bilingual team examples consistent with the study limitations', () => {
+    const source = records('playbooks').map(item => PlaybookSchema.parse(item));
+    const translated = compileEnglish(source, 'playbooks');
+    for (const [i, team] of source.entries()) {
+      for (const [j, scenario] of team.commonFrictionPoints.entries()) {
+        const english = translated[i].commonFrictionPoints[j].examplePhraseEn;
+        expect(scenario.examplePhraseEn).toMatch(/\p{Script=Han}/u);
+        expect(english).not.toMatch(/\p{Script=Han}|100% usable|slope is flat/iu);
+      }
+    }
+    for (const teams of [source, translated]) {
+      expect(teams.find(t => t.id.startsWith('PB06-'))!.commonFrictionPoints[0].examplePhraseEn)
+        .toMatch(/未达到统计学显著性|not statistically significant/);
+    }
+  });
+});

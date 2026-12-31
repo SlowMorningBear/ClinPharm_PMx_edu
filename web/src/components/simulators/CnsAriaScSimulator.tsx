@@ -117,7 +117,7 @@ export const CnsAriaScSimulator: React.FC = () => {
               label={t('稳态均值 Cavg,ss', 'Steady-state mean Cavg,ss')}
               value={`${res.cavgSs_ugMl} µg/mL`}
               tone="indigo"
-              sub={t('主导 PET 斑块清除', 'Drives modeled plaque reduction on PET')}
+              sub={t('用于估算 PET 斑块降幅', 'Drives modeled plaque reduction on PET')}
             />
             <KpiCard
               label={t('模型 ARIA-E 风险', 'Modeled ARIA-E risk')}
@@ -126,7 +126,7 @@ export const CnsAriaScSimulator: React.FC = () => {
               sub={t('Cmax + APOE ε4 驱动', 'Driven by Cmax and APOE ε4')}
             />
             <KpiCard
-              label={t('18 个月斑块清除', 'Plaque reduction at 18 months')}
+              label={t('第 18 个月斑块负荷变化', 'Change in plaque burden at 18 months')}
               value={`-${res.amyloidReduction18mPct}%`}
               tone="emerald"
               sub={t('按稳态均值估算相对降幅', 'Predicted from mean steady-state exposure')}
@@ -142,7 +142,7 @@ export const CnsAriaScSimulator: React.FC = () => {
                 <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="day" unit="d" fontSize={11} />
-                  <YAxis yAxisId="left" fontSize={11} label={{ value: t('血清浓度 (µg/mL)', 'Serum concentration (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 10 }} />
+                  <YAxis yAxisId="left" fontSize={11} label={{ value: t('血浆浓度 (µg/mL)', 'Plasma concentration (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 10 }} />
                   <YAxis yAxisId="right" orientation="right" domain={[40, 105]} unit="%" fontSize={11} />
                   <Tooltip labelFormatter={(d) => `Day ${d}`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />

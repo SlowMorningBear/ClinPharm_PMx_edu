@@ -71,7 +71,7 @@
         "personaTitle": "Pediatric Dermatology Medical Lead",
         "quoteEn": "I don't want to expose hundreds of suffering children to placebo injections if FDA accepts pediatric extrapolation — but I must be sure a 16 kg 6-year-old isn't overdosed on a 300 mg pen!",
         "subtextZh": "儿科医生非常关心低体重儿童使用成人固定规格注射笔是否会出现过度暴露（Safety）或谷浓度跌穿（Efficacy）。",
-        "validConcernZh": "15–<30 kg 儿童如果直接用 300 mg Q2W 会超量 ~2.5 倍。必须通过拉长给药间隔（转为 「Q4W」，即 300 mg Q4W）把平均稳态暴露拉回成人 5th–95th 窗内。",
+        "validConcernZh": "按模型默认指数 0.75，300 mg Q2W 时 15 kg 和 29 kg 的稳态 Cavg 分别约为 75 kg 成人的 3.34 倍和 2.04 倍。改为 300 mg Q4W 会使同一体重下的 Cavg 减半。是否达标要逐点核查，不能把暴露倍数直接解释为过量或毒性。",
         "blindSpotZh": "不一定非要换小剂量规格，调整给药间隔（Q2W → Q4W）同样可以精确折半单位时间给药量。"
       },
       {
@@ -351,7 +351,7 @@
           "modelType": "PopPK",
           "questionAnsweredZh": "在仅限 200 mg 与 300 mg 预充笔的硬约束下，15–<30 kg（300 mg Q4W）、30–<60 kg（200 mg Q2W）、≥60 kg（300 mg Q2W）能否将各体重边界的 Cavg 与 Ctrough 精准锚定在成人 54–171 µg/mL 窗口内？",
           "clinicalBurdenSavedZh": "彻底免除新剂型 CMC 开发（节省 18–24 个月及 >1,500 万美元装置成本）并依据 ICH E11A 避免大型儿科剂量爬坡与安慰剂对照 III 期试验。",
-          "residualRiskZh": "DERM-413 在低谷浓度处存在非线性 IL-4/13 靶点清除（TMDD），25–29.9 kg 患儿在 300 mg Q4W 第 4 周末的谷浓度最接近靶点饱和下限，须以实测儿科 PK 校验。"
+          "residualRiskZh": "若低浓度时靶点介导的清除增大，需重点核查 25–29.9 kg 儿童使用 300 mg Q4W 时第 4 周末的谷浓。面板只计算线性清除下的 Cavg，不能判定谷浓或靶点饱和度。需实测儿科 PK。"
         },
         "miniDecision": {
           "promptZh": "在商业化预充笔规格锁死为 200/300 mg 的前提下，面对 15–<30 kg 患儿 Q4W 末期可能触发 TMDD 清除的担忧，应采取何种定量给药策略？",

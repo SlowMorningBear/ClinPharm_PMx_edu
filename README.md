@@ -27,7 +27,7 @@ The course opens in English. Select **中文** in the header on any page to read
 - [Browse cases](https://slowmorningbear.github.io/PMx_edu/#/catalog) by track, development stage, modality or therapeutic area. Search in either language. Each case has two guided exercises, with 810 numeric checks across the course.
 - [Explore the lab](https://slowmorningbear.github.io/PMx_edu/#/sandbox) or try [12 troubleshooting exercises](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic) on NM-TRAN data and NONMEM logs.
 - [Run an eight-stage development campaign](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604). This link fixes the starting archetype and seed. Your decisions determine the outcome.
-- [Look up evidence](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit) by PMID or identifier. The library includes 56 FDA, ICH and EMA guidance documents, 58 regulatory and historical cases, 238 review ledger entries and 577 citation records. A source can occur in multiple records.
+- [Look up evidence](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit) by PMID or identifier. The library includes 56 entries on FDA, ICH and EMA guidance and programs, 58 regulatory and historical cases, 238 review ledger entries and 577 citation records. A source can occur in multiple records.
 
 ## How to interpret the material
 

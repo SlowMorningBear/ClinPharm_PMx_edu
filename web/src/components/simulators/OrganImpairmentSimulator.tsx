@@ -36,7 +36,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('比较肝肾功能变化时的总暴露比与游离暴露比。仅显示游离暴露比落在', 'Compare total and unbound exposure ratios in hepatic and renal impairment. The table shows the highest dose level with unbound ratio between')} {inp.efficacyFloorMultiplier}{t('× 至', '× and')} {inp.safetyCeilingMultiplier}{t('×（含边界）的最大匹配档位。无匹配仅表示题设档位均在窗外，不能据此判定临床禁忌。', '× inclusive. If none qualifies, all simulated levels are outside the window. This does not establish a contraindication.')}
+          {t('图中按原剂量计算，以功能正常者为参照。表中仅显示游离暴露比落在', 'The chart compares total and unbound AUC at the original dose with normal organ function as the reference. The table shows the highest dose level with unbound ratio between')} {inp.efficacyFloorMultiplier}{t('× 至', '× and')} {inp.safetyCeilingMultiplier}{t('×（含边界）的最大匹配档位。无匹配仅表示题设档位均在窗外，不能据此判定临床禁忌。', '× inclusive. If none qualifies, all simulated levels are outside the window. This does not establish a contraindication.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ORG))}
@@ -94,7 +94,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   <YAxis width={32} fontSize={11} unit="×" />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <ReferenceLine y={inp.safetyCeilingMultiplier} stroke="#e11d48" strokeDasharray="4 4" label={{ value: t('安全红线', 'Upper limit'), fill: '#be123c', fontSize: 10 }} />
+                  <ReferenceLine y={inp.safetyCeilingMultiplier} stroke="#e11d48" strokeDasharray="4 4" label={{ value: t('游离暴露比上限', 'Unbound upper limit'), fill: '#be123c', fontSize: 10 }} />
                   <Bar dataKey="totalAucRatio" name="Total AUC Ratio" fill="#94a3b8" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="unboundAucRatio" name="Unbound AUCu Ratio" fill="#006ec7" radius={[4, 4, 0, 0]} />
                 </BarChart>

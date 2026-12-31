@@ -1,32 +1,32 @@
 {
   "id": "PB02-CLINOPS",
   "group": "Clinical Operations",
-  "titleZh": "与临床运营（Clinical Operations）的协作与落地实战手册",
-  "missionOverlapZh": "再完美的 PK/PD/ECG/剂量学模型，如果一线研究中心护士采错时间点、未及时冰浴离心或因为患者采血负荷过大导致入组停滞，最终得到的都是垃圾数据（Garbage In, Garbage Out）。ClinOps 是将临床药理设计转化为高质量合规数据的生命线。",
+  "titleZh": "与临床运营团队协作",
+  "missionOverlapZh": "PK、PD、心电图和剂量学分析依赖准确的采集时间、及时的样本处理及受试者能够承受的研究负担。临床运营团队协调各中心的操作、培训和招募，帮助落实方案并保障数据质量。",
   "commonFrictionPoints": [
     {
-      "conflictZh": "PK/PD 采血时间点过多、住院时间过长引发站点与患者强烈抵制",
-      "theirIncentiveZh": "ClinOps 的核心 KPI 是快速启动站点（SSU）、按期完成入组（FPI/LPI）、控制单患者费用并减少方案偏离（Protocol Deviations）。",
-      "cpStrategyZh": "采用 D-最优设计，评估能否将 12 个采血点减至信息量较高的 5–6 个。全员稀疏采样，另在质控条件较好的中心选取子队列密集采样。尽量与常规安全性化验同步，减少静脉穿刺次数。",
-      "examplePhraseEn": "Instead of putting 12-timepoint intensive PK across all 100 Phase 3 sites, let's keep 3 sparse pre-dose draws globally and concentrate the intensive/multi-analyte PK in 15 experienced Tier-1 sites."
+      "conflictZh": "如何减轻密集采样和长时间住院给中心与受试者带来的负担",
+      "theirIncentiveZh": "临床运营团队关注中心启动进度、首例和末例受试者能否按时入组、每位受试者的费用以及方案偏离的频率。",
+      "cpStrategyZh": "用 D 最优设计评估能否以 5–6 个信息量较高的时间点替代原定的 12 次采血。所有中心采用稀疏采样，在质量控制能力较强的部分中心增加密集采样。尽量将 PK 采样和常规安全性检查安排在同一时间，减少穿刺次数。",
+      "examplePhraseEn": "能否在全部 100 家中心各安排 3 次给药前采样，再选 15 家有经验的中心开展 12 个时间点的多分析物密集采样？我们先模拟一下这种设计能否达到所需精度。"
     },
     {
-      "conflictZh": "采样时间记录不准确与 ECG/PK 操作顺序颠倒",
-      "theirIncentiveZh": "研究护士在忙碌的临床门诊中常倾向于填“计划时间（Nominal Time）”而非真实采血分钟数，或先抽完血再做心电图。",
-      "cpStrategyZh": "在中心启动访视（SIV）用一页图示说明两点。（1）记录实际给药起止时间和采血时间，精确到分钟。即使晚采 15 分钟，如实记录的样本仍可能用于 PopPK，但不能保证 100% 可用。（2）本例 C-QTc 方案要求先静卧 10 分钟，记录三联 ECG，再采 PK 血样。",
-      "examplePhraseEn": "For PopPK, an accurately recorded 15-minute late draw is 100% usable — what breaks our FDA model is writing down the nominal clock time instead of the actual draw time. And for C-QTc, always ECG before blood draw!"
+      "conflictZh": "采血时间记录不准确，心电图和 PK 采样顺序颠倒",
+      "theirIncentiveZh": "门诊繁忙时，工作人员可能误将计划时间填作实际采血时间，或在记录心电图前采血。",
+      "cpStrategyZh": "在研究中心启动会上用一页图示说明操作顺序。记录实际给药起止时间和采样时间，精确到分钟。晚采 15 分钟的样本仍可能用于 PopPK，需结合实际采样时间和分析计划判断。本例浓度–QTc 方案要求先静卧 10 分钟，连续记录 3 次心电图，再采集 PK 血样。",
+      "examplePhraseEn": "如果晚采了 15 分钟，请记录实际时间并注明偏离情况。我们会评估该样本能否用于 PopPK。本方案要求先记录心电图，再采集 PK 血样。"
     }
   ],
   "sharedDeliverables": [
     "临床试验方案（Protocol）PK/PD/ADA/ECG 采样时间表及容许时间窗（Time Windows）",
     "实验室手册（Lab Manual）样本处理、离心温度、稳定剂与冷链运输 SOP",
-    "SIV 站点临床药理实操培训幻灯片（1-Page Quick Reference Card）",
+    "研究中心启动培训幻灯片及单页临床药理操作速查表",
     "实时数据清洗（PK Reconciliation：核对 eCRF 给药时间与生物分析报告匹配度）"
   ],
   "goldenRulesZh": [
     "确定采样方案前先计算总采血量。尤其对贫血的肿瘤患者和儿童，应核对 IRB 与研究机构规定的采血量上限。",
-    "在设计时间窗（Window）时保持务实：如给药后 24 小时点允许 ±2 小时、第 8 天允许 ±1 天，大幅降低无谓的方案偏离。",
-    "亲自参加核心站点的 SIV 或录制 5 分钟通俗易懂的 PK/ECG 实操短视频，回报率极高。"
+    "在有科学依据的前提下预设可行的时间窗，例如给药后 24 小时采样允许偏差 ±2 小时，第 8 天访视允许偏差 ±1 天，减少不必要的方案偏离。",
+    "参加主要研究中心的启动会，或录制一段 5 分钟的 PK 采样和心电图操作演示。"
   ],
   "verificationStatus": "VERIFIED",
   "lastVerified": "2026-12-26"

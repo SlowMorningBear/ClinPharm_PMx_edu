@@ -80,7 +80,7 @@
         "quoteEn": "Our cyno GLP study was super clean up to 1.0 mg/kg with only mild transient IL-6 elevation at 3.0 mg/kg. Strictly speaking under ICH S9, 1/6 HNSTD is well above 500 µg.",
         "subtextZh": "毒理团队关注 GLP 报告本身是否合规，但往往容易忽略猴与人之间 CD3 亲和力相差 9 倍且猴体无 DLL3 肿瘤抗原负载。",
         "validConcernZh": "GLP 毒理的确提供了脱靶安全边界和免疫病理基线数据。",
-        "blindSpotZh": "健康食蟹猴既没有高表达 DLL3 的肿瘤细胞形成大量免疫突触（Trimer），对 CD3 的亲和力又比人弱 9 倍，导致食蟹猴严重低估人体 CRS 风险。"
+        "blindSpotZh": "VTX-301 对食蟹猴 CD3 的亲和力约为对人 CD3 的九分之一。健康猴也缺少高表达 DLL3 的肿瘤细胞，不能充分反映肿瘤细胞与 T 细胞间免疫突触的形成，可能低估人体 CRS 风险。"
       },
       {
         "group": "Clinical Operations",
@@ -259,7 +259,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立跨物种定量桥接表（消除 Tox 团队盲区）",
-        "detailZh": "并列展示人 vs 食蟹猴的 CD3 Kd（20 nM vs 180 nM）、肿瘤靶点表达缺失及体外 PBMC CRA 曲线，用数据说明为何食蟹猴 NOAEL（1.0 mg/kg）在人体完全不具备安全性外推资格。",
+        "detailZh": "并列比较人和食蟹猴的 CD3 Kd（20 nM 与 180 nM）、肿瘤靶点表达及 PBMC 细胞因子释放曲线，说明为何食蟹猴 NOAEL（1.0 mg/kg）不足以单独确定人体安全起始剂量。",
         "deliverable": "Pre-IND Briefing Book Section: FIH Starting Dose Justification (MABEL vs NOAEL Table)"
       },
       {
@@ -273,7 +273,7 @@
         "deliverable": "Step-Up Dosing & Dose Interruption Re-initiation Matrix + Targeted PK/Cytokine Sampling Schedule"
       }
     ],
-    "fdaNegotiationDynamicsZh": "在 FDA Pre-IND Type B 会议中，审评团队（CDER OND + OCP + Pharm/Tox）对 CD3 双抗最常追问三个问题：（1）你的 MABEL 是基于最敏感的体外终点（如 IFN-γ/IL-6 释放还是杀伤 EC20）？是否考虑了临床患者高肿瘤负荷下的效应放大？（2）ATD 转为标准递增的客观触发条件是否足够保守（通常要求任何 ≥G2 TRAE 或任何级别 CRS 即刻转出 ATD）？（3）低剂量队列的生物分析方法 LLOQ 是否足以定量测出 9 µg 下的 PK 曲线（需提前与 Bioanalytical 对齐高敏 ECL/LC-MS 方法）？",
+    "fdaNegotiationDynamicsZh": "为本案模拟的 FDA Pre-IND Type B 会议准备三个问题。MABEL 是否考虑了最敏感的体外终点（如 IFN-γ 或 IL-6 释放、细胞杀伤 EC20）及高肿瘤负荷下的效应放大？本方案是否在发生任何 ≥2 级治疗相关不良事件或任何级别 CRS 时退出加速滴定？分析方法能否定量描述 9 µg 下的 PK 曲线？提前确认 LLOQ 和高灵敏度 ECL 或 LC-MS 方法。",
     "relatedPrecedentIds": [
       "P02-TARLATAMAB",
       "P03-TECLISTAMAB"
@@ -355,7 +355,7 @@
         "titleZh": "从 9 µg 到目标剂量相差约 1,100 倍，哪些细胞因子信号提示应结束加速滴定？",
         "titleEn": "A 1,100-fold range from 9 µg to the target dose. When should cytokine signals end accelerated titration?",
         "triggerContextZh": "VTX-301 在人 PBMC 体外 CRA 中 IL-6/IFN-γ EC10 仅为 20 pM，MABEL 算出 FIH 起始剂量仅 9 µg，而食蟹猴因 CD3 亲和力弱 9 倍（Kd 180 vs 20 nM）给出误导性的 1.0 mg/kg NOAEL。临床团队担心若全程走 3+3 爬坡需 18 个月以上才触及 10 mg 目标活性窗，但若强行从 500 µg 起步，FDA 极可能下发 IND Clinical Hold。",
-        "downstreamCascadeZh": "若未在前 4–5 个亚治疗剂量层设计经监管认可的加速滴定与患者内递增（intra-patient escalation），将导致晚期肿瘤患者大量暴露于无效剂量、入组速度崩盘，且过早触发未加 Step-Up 的 Grade 3 CRS 会直接冻结整个一期研究。",
+        "downstreamCascadeZh": "若前 4–5 个低剂量层缺少合理的加速滴定与患者内递增方案，更多晚期肿瘤患者可能接受低于治疗水平的剂量，入组也可能放缓。反之，开始阶梯给药前若发生 3 级 CRS，I 期试验可能暂停。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -598,7 +598,7 @@
         "agency": "PMDA (Japan)",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Considering that VTX-301 is a narrow-therapeutic-index T-cell engager carrying CRS and ICANS risks, clarify whether body-weight differences or baseline sAg profiles in Japanese patients require a dedicated Japanese Phase 1 safety cohort prior to global MRCT entry.",
-        "reviewerConcernZh": "尽管 PMDA 于 2023 年 12 月 25 日发布通知（PSB/PED Notification No. 1225-2）取消多数药物的默认独立日本一期，但对窄治疗窗肿瘤药与高 CRS 风险双抗仍重点审查日本患者低体重引发的高固定剂量暴露及人种间细胞因子敏感性。",
+        "reviewerConcernZh": "日本厚生劳动省 2023 年 12 月 25 日通知（PSB/PED No. 1225-2）要求结合已有证据评估加入国际多区域临床试验前是否需要单独开展日本 I 期研究。本案治疗窗窄且 CRS 风险高，如何评估固定剂量下低体重患者的暴露及不同人群对细胞因子的敏感性？",
         "rebuttalStrategyZh": "利用 PopPK 模拟展示 50 kg 日本患者在固定剂量 1 mg 预激→10 mg Q2W 下的 Cmax 仅比 75 kg 欧美患者高约 22%–28%，远低于 30 mg 组的已验证安全上限；结合白人/亚裔 PBMC 体外 CRA 无种族差异数据，提议免除独立日本一期，改在 MRCT 中嵌入 3–6 例日本哨兵安全导入队列（safety run-in）。",
         "fallbackPlanZh": "若 PMDA 审评组坚持在开启全球 III 期随机前先看到日本受试者 C1 完整安全数据，则在 Phase 1b 剂量优化阶段即纳入 6 例日本患者以无缝衔接全球 III 期。"
       }
@@ -608,8 +608,8 @@
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "在确立 1 mg C1D1 预激安全性的基础上，前瞻性随机确定最佳目标剂量（10 mg vs 30 mg Q2W），并同步验证皮下（SC）剂型相对 IV 剂型的 PK 非劣效性与 CRS 削峰获益。",
       "designSummaryZh": "两阶段开放标签多中心无缝设计：Part A（剂量优化）按 1:1 随机分配至 10 mg 或 30 mg Q2W（均经 1 mg C1D1 预激），以综合效用指数选定 RP2D；Part B（SC 桥接子研究）在 RP2D 水平按 1:1 随机对比 SC 与 IV 给药以评估 Cavg/Ctrough 非劣效。",
-      "cohortsAndSampleSizeZh": "Part A 总 N=76（每组 n=38，按基线肿瘤负荷与既往治疗线数分层，含 6 例日本安全导入受试者）；Part B 总 N=140（每组 n=70，在 CV=35%、真 GMR=0.95 假设下提供 >85% 把握度验证 90% CI 下限 ≥0.80）。",
-      "pkSamplingAndBioanalysisZh": "Part A 密集采血（C1D1/D8/D15 给药前、0.5/2/6/24/48/72/168h）及 C2–C6 谷/峰采样；采用经 ICH M10 验证的游离活性双抗法（LLOQ 0.2 ng/mL）、总 sAg、耐药性 ADA 及多因子面板（IL-6/IFN-γ/TNF-α/CXCL10）。Part B 在 C1 与稳态 C3 采集密集 PK 曲线计算 Cavg 与 Ctrough。",
+      "cohortsAndSampleSizeZh": "Part A 共 76 例（每组 38 例，按肿瘤负荷与既往治疗线数分层，含 6 例日本安全导入受试者）。Part B 每组 70 例，共 140 例。假设 CV=35%、真实 GMR=0.95，按独立平行组的对数正态近似，单终点 90% CI 下限 ≥0.80 的概率约为 91%。两项终点同时达标的把握度是否 >85%，需结合相关性和脱落率另行评估。",
+      "pkSamplingAndBioanalysisZh": "Part A 密集采血（C1D1/D8/D15 给药前、0.5/2/6/24/48/72/168h）及 C2–C6 谷/峰采样；采用经 ICH M10 验证的游离活性双抗法（LLOQ 0.2 ng/mL）、总 sAg、采用耐药物干扰方法检测的 ADA 及多因子面板（IL-6/IFN-γ/TNF-α/CXCL10）。Part B 在 C1 与稳态 C3 采集密集 PK 曲线计算 Cavg 与 Ctrough。",
       "goNoGoCriteriaZh": "Part A 选型 Go 判据：10 mg 组确证 ORR ≥35% 且与 30 mg 组差值 ≥-5%，同时 Grade ≥2 CRS/ICANS 发生率较 30 mg 组降低 ≥10 个百分点或停药率更低即锁定 10 mg；Part B SC 桥接 Go 判据：稳态 Cavg 与 Ctrough GMR 90% CI 下限均 ≥0.80 且 Grade ≥2 CRS 未升高。",
       "timelineAndCostImpactZh": "无缝整合剂量优化与 SC 桥接约增加前置时间 7–9 个月与直接费用约 $18M，但避免上市后约 $50M+ 的随机剂量 PMR 以及后续单独开展多瘤种 SC III 期的 3 年延误，净提前商业峰值放量 18 个月以上。"
     }

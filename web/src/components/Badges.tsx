@@ -2,10 +2,23 @@ import { useText } from '../i18n';
 import React from 'react';
 import { ShieldCheck, FlaskConical, BookOpen, Sparkles } from 'lucide-react';
 import type {
+  Guidance,
   VerificationStatus,
   ProvenanceTag,
   IssueProvenance,
 } from '@library/schema/schemas';
+
+const guidanceStatusZh: Record<Guidance['status'], string> = {
+  Final: '终稿',
+  Draft: '草案',
+  'Final Q&A': '问答终稿',
+  'Program overview': '项目简介',
+};
+
+export const GuidanceStatus = ({ status }: { status: Guidance['status'] }) => {
+  const t = useText();
+  return <>{t(guidanceStatusZh[status], status)}</>;
+};
 
 export const IssueProvenanceBadge: React.FC<{
   tag: IssueProvenance;
@@ -43,7 +56,7 @@ export const VerificationBadge: React.FC<{
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[#fef7e0] px-2.5 py-0.5 text-xs font-medium text-[#b06000]">
-      Pending Audit
+      {t('待核查', 'Pending review')}
     </span>
   );
 };
@@ -62,13 +75,13 @@ export const ProvenanceBadge: React.FC<{ tag: ProvenanceTag }> = ({ tag }) => {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#f3e8fd] px-2.5 py-0.5 text-xs font-medium text-[#7627bb]">
         <FlaskConical className="h-3.5 w-3.5" />
-        Illustrative Industry Scenario
+        {t('行业情景示例', 'Illustrative industry scenario')}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[#f0f4f9] px-2.5 py-0.5 text-xs font-medium text-[#444746]">
-      Official Guidance
+      {t('官方指南', 'Official guidance')}
     </span>
   );
 };

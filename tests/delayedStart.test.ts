@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
+import { compileEnglish } from '../scripts/validate_english';
 import { expect, it } from 'vitest';
 import { simulateDiseaseProgAndRtte } from '../web/src/engine/pkpd/pmxMastery';
 import { questionRevision } from '../web/src/utils/assessment';
@@ -7,6 +8,13 @@ import { sliderDomains } from '../library/schema/sliderDomains';
 function read(dir: string, prefix: string) {
   const file = readdirSync(dir).find(name => name.startsWith(prefix + '-'))!;
   return JSON.parse(readFileSync(dir + '/' + file, 'utf8'));
+}
+
+function englishRegimen(prefix: string): string {
+  const dir = 'library/precedents';
+  const records = readdirSync(dir).filter(file => file.endsWith('.json')).sort()
+    .map(file => JSON.parse(readFileSync(dir + '/' + file, 'utf8')));
+  return compileEnglish(records, 'precedents').find(p => p.id.startsWith(prefix + '-')).approvedRegimen;
 }
 
 const run = (delay: number, effect = 30, rate = 12, slope = 1.6) => simulateDiseaseProgAndRtte({
@@ -47,8 +55,11 @@ it('C58/C59 reconstruct the reported annual rate from the HR for every UI settin
 
 it('P44 keeps the PET study switch criteria separate from imaging clearance', () => {
   const prior = read('library/precedents', 'P44');
-  expect(prior.approvedRegimen).toContain('July 2024');
-  expect(prior.approvedRegimen).toContain('Consider stopping');
+  const regimen = englishRegimen('P44');
+  expect(regimen).toContain('July 2024');
+  expect(regimen).toContain('Consider stopping');
+  expect(prior.approvedRegimen).toContain('2024 年 7 月');
+  expect(prior.approvedRegimen).toContain('可考虑停药');
   const cut = prior.keyQuantitativeFacts[0].value;
   expect(cut).toContain('单次 <11 CL');
   expect(cut).toContain('连续两次均为 11 至 <25 CL');
@@ -71,7 +82,8 @@ it('keeps the exact month-12 separation after the switch on all 231 slope settin
 
 it('P44 identifies the changed titration by edition', () => {
   const prior = read('library/precedents', 'P44');
-  expect(prior.approvedRegimen).toMatch(/July 2025.*350 mg, 700 mg, 1,050 mg.*1,400 mg.*July 2024/);
+  expect(prior.approvedRegimen).toMatch(/2025 年 7 月.*350 mg、700 mg、1,050 mg.*1,400 mg.*2024 年 7 月/);
+  expect(englishRegimen('P44')).toMatch(/July 2025.*350 mg, 700 mg, 1,050 mg.*1,400 mg.*July 2024/);
   expect(prior.citations[1].url).toMatch(/2025\/761248s004lbl\.pdf$/);
 });
 

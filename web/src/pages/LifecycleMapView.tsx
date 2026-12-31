@@ -156,7 +156,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-[#1967d2] transition hover:bg-[#e8f0fe]"
           >
             <BookMarked className="h-3.5 w-3.5" />
-            {t('查阅', 'Browse')} {LIBRARY_COUNTS.guidances} {t('份 FDA/ICH 指南与', 'FDA/ICH guidance documents and')} {LIBRARY_COUNTS.precedents} {t('项先例', 'precedents')}
+            {t('查阅', 'Browse')} {LIBRARY_COUNTS.guidances} {t('条指南与项目资料及', 'guidance and program entries and')} {LIBRARY_COUNTS.precedents} {t('项先例', 'precedents')}
           </button>
         </div>
 

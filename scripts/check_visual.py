@@ -25,7 +25,7 @@ ROUTES = {
     'sandbox': '切换模拟器',
     'sandbox/organ_impairment_label': '清除路径、蛋白结合与安全窗参数',
     'sandbox/pmx_clinic': 'QC-01',
-    'vault': '常见踩坑',
+    'vault': '常见误区',
 }
 
 EN_ROUTES = dict(zip(ROUTES, (

@@ -384,7 +384,7 @@ async function checkApp(client) {
   await wait('Reverse source lookup by PMID', () => document.body.innerText.includes('关联 1 课')
     && [...document.querySelectorAll('summary')].some(s => s.innerText.includes('C97')));
   await route('#/case/C97/act4', '本案引文与适用范围', 'Hauge C', 'PubMed 摘要');
-  await route('#/vault', 'FDA / ICH 指南', '常见踩坑');
+  await route('#/vault', 'FDA / ICH 指南', '常见误区');
   await click('审评与历史先例');
   await wait('Precedent cards', () => document.body.innerText.includes('申办方立场'));
   const toggle = () => client.eval(() => document.querySelector('button[aria-label="Toggle color theme"]').click());

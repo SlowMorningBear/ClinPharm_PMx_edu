@@ -11,6 +11,7 @@ it('keeps current curriculum and coverage claims tied to the build manifest', ()
   const chinese = readFileSync('README.zh-CN.md', 'utf-8');
   const readme = readFileSync('README.md', 'utf-8');
   for (const label of [
+    counts.guidances + ' 条 FDA、ICH 和 EMA 指南及项目资料', counts.auditEntries + ' 条核查记录',
     counts.cases + ' 个案例', counts.simulators + ' 套模拟器', counts.clinic + ' 道排错题',
     counts.numericalChecks + ' 项数值对照', counts.citations + ' 条引文记录', counts.exercises + ' 项练习',
     counts.structured + ' 项均提供分步操作', counts.readings + ' 个数值核对项',
@@ -19,7 +20,7 @@ it('keeps current curriculum and coverage claims tied to the build manifest', ()
     counts.cases + ' cases', counts.simulators + ' interactive simulators', counts.clinic + ' troubleshooting exercises',
     counts.numericalChecks + ' numerical comparisons', counts.citations + ' citation records',
     counts.exercises + ' guided exercises', counts.readings + ' numeric checks',
-    CURRICULUM_TRACKS.length + ' learning tracks', counts.guidances + ' FDA, ICH and EMA guidance documents',
+    CURRICULUM_TRACKS.length + ' learning tracks', counts.guidances + ' entries on FDA, ICH and EMA guidance and programs',
     counts.precedents + ' regulatory and historical cases', counts.auditEntries + ' review ledger entries',
   ]) expect(readme).toContain(label);
   expect(readFileSync('index.html', 'utf-8')).not.toMatch(/68 flagship|36 cross-verified|War Room v4/);

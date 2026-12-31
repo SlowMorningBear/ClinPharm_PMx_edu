@@ -51,13 +51,13 @@ export const AdaImpactSimulator: React.FC = () => {
             {t('免疫原性特征与检测药物耐受性', 'Immunogenicity and assay drug tolerance')}
           </h4>
           <Slider
-            label={t('ADA 清除率加速倍数 (高滴度≈3.5×)', 'Clearance multiplier with ADAs (high titer ≈3.5×)')}
+            label={t('ADA 清除率加速倍数（作用充分时）', 'Clearance multiplier at full ADA effect')}
             value={inp.adaClMultiplier}
             {...sliderDomains.ada_clearance_impact.adaClMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, adaClMultiplier: v }))}
           />
           <Slider
-            label={t('ADA 检出起病周次 (Onset)', 'Week ADAs first become detectable')}
+            label={t('ADA 开始起作用的周次', 'Week ADA effects begin')}
             value={inp.adaOnsetWeek}
             {...sliderDomains.ada_clearance_impact.adaOnsetWeek}
             onChange={(v) => setInp((p) => ({ ...p, adaOnsetWeek: v }))}
@@ -75,7 +75,7 @@ export const AdaImpactSimulator: React.FC = () => {
               onChange={(e) => setInp((p) => ({ ...p, isNeutralizing: e.target.checked }))}
               className="h-4 w-4 rounded accent-rose-600"
             />
-            {t('具备中和活性（NAb，直接阻断靶点结合）', 'Neutralizing antibodies block target binding')}
+            {t('具备中和活性（NAb 提高表观 EC50）', 'Neutralizing antibodies increase apparent EC50')}
           </label>
 
           <div
@@ -102,13 +102,13 @@ export const AdaImpactSimulator: React.FC = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('W12 谷浓 (ADA-)', 'Week 12 trough (ADA−)')} value={`${res.week12TroughAdaNeg_ugMl} µg/mL`} tone="indigo" />
             <KpiCard label={t('W52 谷浓 (ADA+)', 'Week 52 trough (ADA+)')} value={`${res.week52TroughAdaPos_ugMl} µg/mL`} tone={res.week52TroughAdaPos_ugMl < 5 ? 'rose' : 'emerald'} />
-            <KpiCard label={t('W12 药效降幅 (ADA+)', 'Week 12 biomarker reduction (ADA+)')} value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub={t('第 12 周相对基线', 'Change from baseline at week 12')} />
-            <KpiCard label={t('W52 药效降幅 (ADA+)', 'Week 52 biomarker reduction (ADA+)')} value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub={t('第 52 周相对基线', 'Change from baseline at week 52')} />
+            <KpiCard label={t('W12 生物标志物降幅 (ADA+)', 'Week 12 biomarker reduction (ADA+)')} value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub={t('第 12 周相对基线', 'Change from baseline at week 12')} />
+            <KpiCard label={t('W52 生物标志物降幅 (ADA+)', 'Week 52 biomarker reduction (ADA+)')} value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub={t('第 52 周相对基线', 'Change from baseline at week 52')} />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              {t('52 周靶标抑制药效曲线（左轴 %）与血药谷浓度（右轴 µg/mL）对比', 'Target inhibition (%, left) and plasma trough concentration (µg/mL, right) over 52 weeks')}
+              {t('52 周内两组的生物标志物降幅（左轴 %）和 ADA+ 组谷浓度（右轴 µg/mL）', 'Biomarker reduction in both groups (%, left) and ADA+ trough concentration (µg/mL, right) over 52 weeks')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

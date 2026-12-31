@@ -83,7 +83,7 @@ export const OptimusErSimulator: React.FC = () => {
               {t('本演示网格中 CUI 最高的输入为', 'Highest CUI on the example grid at')} {res.optimalDose_mg} mg
             </div>
             <p className="mt-1 text-[11px] text-indigo-800/80">
-              {t('网格按未舍入的 CUI 排序。当前输入按', 'Grid ranking uses unrounded CUI. At')} {inp.tabletStrength_mg} {t('mg/片向上取整为', 'mg/tablet, the tablet count rounds up to')}{' '}
+              {t('CUI = ORR (%) − 1.2 × ≥3 级不良事件发生率 (%)。网格按未舍入的 CUI 排序。当前输入按', 'CUI = ORR (%) − 1.2 × grade ≥3 AE rate (%). Grid ranking uses unrounded CUI. At')} {inp.tabletStrength_mg} {t('mg/片向上取整为', 'mg/tablet, the tablet count rounds up to')}{' '}
               <strong>{res.selectedPoint.tabletsPerDay} {t('片', 'tablets')}</strong>{t('，仅用于表示负担。模型按输入的', ' for pill burden only. The model uses')} {inp.selectedDose_mg} {t('mg 计算，AUC 达饱和上限的', 'mg, reaching')}{' '}
               <strong>{Math.round(100 * inp.selectedDose_mg / (inp.d50Abs_mg + inp.selectedDose_mg))}%</strong>{t('。', ' of the AUC ceiling.')}
             </p>

@@ -94,13 +94,13 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub={t('本模型仅调整载荷清除', 'Only payload clearance is adjusted')} />
+            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub={t('DDI 和肾功能仅改变载荷清除率', 'DDI and renal factors affect only payload clearance')} />
             <KpiCard label="Free Payload Cmax" value={`${res.payloadCmax_ngMl} ng/mL`} tone="amber" sub={`C3 AUC: ${res.payloadAucCycle3_ngDayMl} ng·d/mL`} />
             <KpiCard
-              label={t('模型 G≥3 中性粒减少', 'Predicted risk of grade ≥3 neutropenia')}
+              label={t('模型 ≥3 级中性粒细胞减少风险', 'Predicted risk of grade ≥3 neutropenia')}
               value={`${res.neutropeniaG3Pct}%`}
               tone={res.neutropeniaG3Pct > 30 ? 'rose' : 'emerald'}
-              sub={t('主要由游离载荷驱动', 'Driven mainly by free payload')}
+              sub={t('由第 3 周期游离载荷 AUC 驱动', 'Driven by cycle 3 free payload AUC')}
             />
             <KpiCard
               label={t('模型任何级别 ILD 风险', 'Predicted risk of any-grade ILD')}
@@ -112,7 +112,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              {t('三分析物 PK 曲线每半天取点，卡片峰值按连续时间求解。当前 DAR 为', 'The chart samples every 12 h. The cards report continuous-time peaks. Current DAR')} {inp.dar}{t('。', '.')}
+              {t('三条曲线每 12 小时取点。卡片显示第 3 周期的连续时间峰值，AUC 覆盖第 42 至 63 天。当前 DAR 为', 'The chart samples every 12 h. The cards report continuous-time peaks in cycle 3 and payload AUC over days 42–63. Current DAR')} {inp.dar}{t('。', '.')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

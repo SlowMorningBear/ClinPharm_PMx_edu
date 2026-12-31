@@ -35,7 +35,7 @@ export const ScRhuph20Simulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('同一给药间隔下比较稳态平均浓度与谷浓度。谷浓度比和标准误分别按均值模型的 1.12、1.08 倍演示。', 'Compare steady-state averages and troughs over equal dosing intervals. The illustrative trough ratio is 1.12 times the average concentration ratio, and its log-scale SE is 1.08 times the corresponding SE for the average.')}
+          {t('假定清除率和给药间隔相同，比较 SC/IV 稳态浓度比。谷浓度比及其对数尺度标准误分别设为平均浓度相应值的 1.12 和 1.08 倍。', 'Compare steady-state SC/IV ratios assuming equal clearance and dosing intervals. The illustrative trough ratio is 1.12 times the average concentration ratio, and its log-scale SE is 1.08 times the corresponding SE for the average.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_SC))}
@@ -89,13 +89,13 @@ export const ScRhuph20Simulator: React.FC = () => {
               label="Cavg,ss GMR"
               value={`${res.cavgGmr}`}
               tone={res.cavgLower90 >= 0.8 ? 'emerald' : 'rose'}
-              sub={t(`90% CI 下限 = ${res.cavgLower90}`, `Lower 90% bound = ${res.cavgLower90}`)}
+              sub={t(`90% CI 下限 = ${res.cavgLower90}`, `Lower limit of 90% CI = ${res.cavgLower90}`)}
             />
             <KpiCard
               label="Ctrough,ss GMR"
               value={`${res.ctroughGmr}`}
               tone={res.ctroughLower90 >= 0.8 ? 'emerald' : 'rose'}
-              sub={t(`90% CI 下限 = ${res.ctroughLower90}`, `Lower 90% bound = ${res.ctroughLower90}`)}
+              sub={t(`90% CI 下限 = ${res.ctroughLower90}`, `Lower limit of 90% CI = ${res.ctroughLower90}`)}
             />
             <KpiCard
               label={t('本例非劣效界值', 'Exercise NI margin')}
@@ -132,7 +132,7 @@ export const ScRhuph20Simulator: React.FC = () => {
                     label={{ value: t('界值 0.80', 'Margin 0.80'), position: 'top', fontSize: 10, fill: '#dc2626' }}
                   />
                   <ReferenceLine x={1.0} stroke="#64748b" strokeDasharray="3 3" />
-                  <Bar dataKey="lower90" name={t('90% CI 下限', 'Lower 90% bound')} barSize={18} radius={[0, 4, 4, 0]}>
+                  <Bar dataKey="lower90" name={t('90% CI 下限', 'Lower limit of 90% CI')} barSize={18} radius={[0, 4, 4, 0]}>
                     {res.metrics.map((m, idx) => (
                       <Cell key={idx} fill={m.lower90 >= 0.8 ? '#059669' : '#e11d48'} />
                     ))}

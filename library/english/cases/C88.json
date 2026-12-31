@@ -1,5 +1,5 @@
 {
-  "sourceHash": "c99a7028e73245c97a1521b228337a3abe53d47177810c6def0dede3e9fdd230",
+  "sourceHash": "673b9b4f2c73bb840ccb2e0d42e2e73da14f729b65e7f51edd7121e20244a06f",
   "strings": {
     "titleZh": "Extrapolating linear and saturable target-mediated clearance",
     "subtitleZh": "Use multiple dose levels to separate pathways. Vary target abundance and internalization independently to estimate human exposure ranges and plan early verification. At high concentrations the elimination rate saturates while apparent nonlinear clearance falls. A smaller target sink can increase free-drug exposure.",
@@ -76,7 +76,7 @@
     "act3Quantitative.codeSnippets.0.purposeZh": "Solve for free drug concentration from time-varying total target and total drug amount. Use days, nmol for dose and nM for Kss and receptor concentrations. At 150 kDa, 1 mg is approximately 6.67 nmol. IPRED reports free drug in µg/mL. Here, unlike the simulator, kint, total target and central volume determine internalization capacity.",
     "act4Resolution.executiveSummaryZh": "At concentrations well below Kss, nonlinear clearance approaches Vmax/Kss. The panel gives 24/2.5=9.6 L/d, or about 9.82 L/d including linear clearance. At high concentrations, the amount eliminated per unit time approaches saturation while apparent nonlinear clearance decreases. A smaller target sink can increase free drug exposure at the same dose.",
     "act4Resolution.stepByStepStrategyZh.0.stepTitle": "1. Check the underlying evidence",
-    "act4Resolution.stepByStepStrategyZh.0.detailZh": "Linear versus saturating clearance was estimated separately in multiple-dose PK and parameter correlations were examined.",
+    "act4Resolution.stepByStepStrategyZh.0.detailZh": "Use PK data across dose levels to estimate linear and saturable elimination separately. Check correlations between parameter estimates.",
     "act4Resolution.stepByStepStrategyZh.1.stepTitle": "2. Compare quantitative scenarios",
     "act4Resolution.stepByStepStrategyZh.1.detailZh": "Check R0, internalization rate, central volume, and unit conversion to compare exposure differences for high and low target loads.",
     "act4Resolution.stepByStepStrategyZh.2.stepTitle": "3. Specify the conditions for a decision",
@@ -151,7 +151,7 @@
     "programDossier.lifecycleIssues.3.miniDecision.options.0.label": "Continue to use the M1 elimination method, and only remove the two low-dose cohorts of 15 mg and 45 mg from the data set to achieve smoother model convergence.",
     "programDossier.lifecycleIssues.3.miniDecision.options.0.rationaleZh": "Low-dose observations are particularly informative for Kss and Vmax. Removing the entire cohort may leave too little information to identify these nonlinear parameters.",
     "programDossier.lifecycleIssues.3.miniDecision.options.1.label": "Use Beal’s M3 approach, including BLQ observations as P(Y < LLOQ) in the Laplace-approximated likelihood. Fit whole-blood receptor occupancy data jointly and use a visual predictive check of the BLQ fraction to evaluate the terminal decline.",
-    "programDossier.lifecycleIssues.3.miniDecision.options.1.rationaleZh": "The M3 likelihood method completely retains the strong nonlinear clearing information contained in \"the 7th day has fallen below the LLOQ\", and then superimposes RO synchronous fitting to accurately determine the true Vmax and Kss without bias.",
+    "programDossier.lifecycleIssues.3.miniDecision.options.1.rationaleZh": "The M3 likelihood uses the probability that the day 7 concentration was below the LLOQ. Joint fitting of occupancy may help estimate Vmax and Kss. Check identifiability and bias because the exact concentration is unknown.",
     "programDossier.lifecycleIssues.3.miniDecision.options.2.label": "Replace every BLQ result with LLOQ/2 (25 ng/mL), then fit the model using conventional FOCE-I.",
     "programDossier.lifecycleIssues.3.miniDecision.options.2.rationaleZh": "If true concentrations fall below 1 ng/mL during rapid TMDD-related decline, substituting 25 ng/mL creates an artificial terminal plateau and can distort Kss and Vmax estimates.",
     "programDossier.lifecycleIssues.3.quantitativeDesignSpecZh": "Use METHOD=COND LAPLACIAN + F_FLAG=1 in NONMEM to implement Beal M3 likelihood estimation, and output the BLQ measured proportion vs. 95% prediction interval VPC diagnostic map of the sub-cohorts.",

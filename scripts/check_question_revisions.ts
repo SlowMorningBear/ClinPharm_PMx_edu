@@ -10,6 +10,8 @@ import { questionRevision } from '../web/src/utils/assessment';
 // Exceptions are bound to the precise before/after pair. A later edit requires
 // fresh review. Never waive scoring changes, which need legacy key handling.
 const wordingOnly = new Map<string, string>([
+  ['C60/C60-ISS-2 6d2eb5c5bbc4c52e→2c3ada0e729f6901', 'Ask about the same 25% difference in predictions at 50 mg without implying a dedicated QM CoE review. Same calibration data, options and scoring.'],
+  ['C74/main bb6e4257faf91b02→e269893560114516', 'Describe neurological symptoms from day 5 as reported in PMID 27806235. The proposed reduction from 10 to 5 days at 50 mg and its evaluation are unchanged.'],
   ['C33/C33-ISS-3 08426878aaec20cb→7a46e24a5a9663c2', 'Clarify the protocol review with cystatin C and EDC alerts. Distinguish Calvert GFR from the pemetrexed creatinine clearance criterion, as in the rationale.'],
   ['C48/C48-ISS-1 40023153657c1569→e76564f6a32e50c9', 'Keep the same dosing proposals and single-dose data. An increase from 300 to 900 mg is threefold.'],
   ['C48/C48-ISS-2 1798080052d67b50→06450fee95899ccb', 'The 33% increase in total T4 was observed with oral semaglutide. Clarify the comparator and preserve all three PEP-801 study proposals.'],

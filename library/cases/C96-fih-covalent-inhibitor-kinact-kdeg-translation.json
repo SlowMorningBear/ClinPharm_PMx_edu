@@ -42,7 +42,7 @@
     "timestamp": "Tue 3:00 PM EST • Pre-IND Readiness Review",
     "urgencyTag": "15× Dose Prediction Divergence",
     "bodyEn": "Pre-IND Team,\n\nCOV-960 is our oral irreversible covalent inhibitor (selective acrylamide warhead targeting a validated oncology cysteine pocket; biochemical kinact/KI = 4.2 x 10^5 M^-1 s^-1; human plasma fu = 0.08; predicted human oral CL/F = 85 L/hr, plasma t1/2 ≈ 2.8 hr; human target protein resynthesis half-life t1/2,resyn ≈ 24 hr [k_deg = 0.029 hr^-1] in peripheral cells and ~14 hr in proliferating tumor biopsies).\n\nWe have a massive 15-fold discrepancy heading into our FDA Pre-IND meeting:\n1. Classical Discovery Team Estimate: Treating COV-960 like a reversible drug and demanding 24-hour unbound plasma trough C_trough,u > cellular IC90 (12 nM) despite a 2.8-hr plasma t1/2 predicts an absurdly high ~1,500 mg QD human dose! Management nearly killed the asset thinking 'CL is too fast and pill burden is impossible!'\n2. Covalent Mechanistic PK/PD Translation: Because covalent adduct formation integrates the unbound AUC pulse (fractional single-dose inactivation = 1 - exp[-(kinact/KI) * AUC_u]) while recovery depends ONLY on de novo protein synthesis k_deg, PMx predicts that just 80–120 mg QD achieves >=90% steady-state trough target occupancy even when 24h plasma trough is <0.5 nM (BLQ)!\n3. Toxicology & FIH Starting Dose Debate:\n   • Rat 28-day GLP STD10 = 60 mg/kg (ICH S9 1/10 STD10 HED ≈ 58 mg flat human dose), while Dog HNSTD = 15 mg/kg (1/6 HNSTD HED ≈ 80 mg). At 60 mg human dose, PMx predicts single-dose target occupancy ALREADY exceeds 75%!\n   • Oncology MD proposes starting at 60 mg QD ('standard ICH S9 1/10 STD10') and climbing via 3+3 to MTD (potentially 600–960 mg QD) with no Cohort 1 target occupancy assay to save bioanalytical cost.\n\nHow should Pharmacometrics resolve the 15-fold prediction paradox, set the Pre-IND FIH starting dose, and build the Project Optimus-ready Phase 1 escalation blueprint?",
-    "walkthroughZh": "高选择性不可逆共价抗肿瘤药 COV-960 的预测人体血浆半衰期为 2.8 小时。若按可逆抑制剂的思路，要求 24 小时游离谷浓度高于 IC90，估算日剂量为 1,500 mg，发现团队因此考虑放弃该候选物。低浓度下，可用 kinact/KI 与游离药物 AUC 的乘积近似估算累积灭活指数。靶蛋白再合成也限制了作用持续时间，假设其半衰期为 14–24 小时。团队提出，即使 24 小时后血药浓度接近零，每日一次 80–120 mg 仍可达到 ≥90% 的靶点占有率。这里指峰值还是谷值？按 ICH S9 取 STD10 的 1/10 换算得起始剂量 60 mg，请另行核实单次给药后占有率接近 75% 的说法。若不测占有率，按 3+3 设计递增至最大耐受剂量，有哪些风险？索托雷塞（sotorasib）的剂量选择和 BIA 10-2474 研究中的过度抑制问题有哪些可借鉴之处，类比又有何局限？",
+    "walkthroughZh": "高选择性不可逆共价抗肿瘤药 COV-960 的预测人体血浆半衰期为 2.8 小时。若按可逆抑制剂的思路，要求 24 小时游离谷浓度高于 IC90，估算日剂量为 1,500 mg，发现团队因此考虑放弃该候选物。低浓度下，可用 kinact/KI 与游离药物 AUC 的乘积近似估算累积灭活指数。靶蛋白再合成也限制了作用持续时间，假设其半衰期为 14–24 小时。团队提出，即使 24 小时后血药浓度接近零，每日一次 80–120 mg 仍可达到 ≥90% 的靶点占有率。这里指峰值还是谷值？按 ICH S9 取 STD10 的 1/10 换算得起始剂量 60 mg，请另行核实单次给药后占有率接近 75% 的说法。若不测占有率，按 3+3 设计递增至最大耐受剂量，有哪些风险？索托雷塞（sotorasib）的剂量选择和 BIA 10-2474 研究中的非预期神经毒性有哪些可借鉴之处，类比又有何局限？",
     "assetProfile": [
       {
         "label": "Covalent Potency & PK",
@@ -62,7 +62,7 @@
       },
       {
         "label": "Real-World Benchmarks",
-        "value": "Zanubrutinib (t1/2 2–4h, PBMC vs LN TO, Tam 2019) • Sotorasib (KRAS G12C, Hong 2020) • BIA 10-2474 (over-saturation lesson)"
+        "value": "Zanubrutinib (t1/2 2–4h, PBMC vs LN TO, Tam 2019) • Sotorasib (KRAS G12C, Hong 2020) • BIA 10-2474 (neurologic toxicity of unresolved mechanism)"
       },
       {
         "label": "Regulatory Framework",
@@ -114,7 +114,7 @@
         "summaryZh": "按传统细胞毒肿瘤 3+3 思维盲目追逐 MTD，放弃靶点占有率上升支测绘与共价脱靶饱和封顶。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "即便 100 mg 已观察到超过 90% 占位，仍要比较占位持续时间、相关组织的功能抑制、临床活性和累积毒性，解释进一步探索 600–960 mg 的增量价值。",
-        "scientificCritiqueZh": "放弃占位上升支与脱靶蛋白组监控，导致完全无法区分 100 mg 与 600 mg 的药理饱和边界，放大非特异半胱氨酸共价修饰引发的皮疹/腹泻/肝毒/房颤风险。",
+        "scientificCritiqueZh": "若未采集占有率曲线上升段的数据，也未开展脱靶蛋白组监测，就难以评估 600 mg 相较 100 mg 能否增加靶点作用。应调查非特异性半胱氨酸修饰，监测皮疹、腹泻、肝毒性和房颤，避免预设因果关系。",
         "crossFunctionalImpactZh": "看似省了前期几十万美元生物分析费，却在 II/III 期招致高停药率与 FDA 巨额剂量优化返工成本。"
       },
       {
@@ -522,7 +522,7 @@
       {
         "pillar": "QSP / Mechanistic PK-PD",
         "decisionQuestionZh": "如何由体外 kinact/KI 与组织 k_deg 精准预测人体 90% 靶点占有率剂量并纠偏 15 倍可逆公式误判？",
-        "clinicalBurdenReducedZh": "避免错误枪毙明星资产，并精准锚定 25 mg 起点与 80–160 mg 平台期省去冗余低效/高毒爬坡队列",
+        "clinicalBurdenReducedZh": "在放弃候选物前重新评估。对照组织数据核查 25 mg 起点和 80–160 mg 平台的假设，再判断能否减少递增队列。",
         "dataInputsAndAssumptionsZh": "核心模型工具：共价不可逆结合–靶蛋白周转耦合 PK/PD 模型；关键输入：生化/细胞 kinact/KI、人血浆 fu、异速/IVIVE 预测人 CL/F、外周与肿瘤 k_deg。",
         "ichM15CredibilityRiskZh": "属高监管影响（直接支撑 FIH 起始剂量与爬坡目标），在 FIH Cohort 1–3 获取人实测游离+总靶蛋白数据后立即执行外部校准。",
         "provenanceTag": "TEACHING_ADAPTATION"

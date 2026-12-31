@@ -76,16 +76,16 @@ export const SirnaPkPdSimulator: React.FC = () => {
               onChange={(e) => setInp((p) => ({ ...p, includeMonth3Booster: e.target.checked }))}
               className="h-4 w-4 rounded accent-pharma-600"
             />
-            {t('包含第 3 个月（Day 90）加强负荷剂', 'Include the month 3 loading dose (day 90)')}
+            {t('加入 Day 90 负荷针，维持间隔从该日起算', 'Include the month 3 loading dose and count maintenance intervals from day 90')}
           </label>
         </div>
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('血浆峰浓度', 'Peak plasma concentration')} value={`${res.plasmaCmax_ngMl} ng/mL`} tone="slate" sub={t(`模型半衰期 ${inp.plasmaHalfLife_hr} 小时`, `Modeled half-life ${inp.plasmaHalfLife_hr} hours`)} />
-            <KpiCard label={t('Day 180 LDL-C 降幅', 'LDL-C reduction at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Measured against the initial baseline')} />
-            <KpiCard label={t('Day 360 LDL-C 降幅', 'LDL-C reduction at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Measured against the initial baseline')} />
-            <KpiCard label={t('时间平均 LDL-C 降幅', 'Time-averaged LDL-C reduction')} value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub={t('第 30 至 360 天的平均变化', 'Mean change over days 30–360')} />
+            <KpiCard label={t('Day 180 LDL-C 变化', 'LDL-C change at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Measured against the initial baseline')} />
+            <KpiCard label={t('Day 360 LDL-C 变化', 'LDL-C change at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Measured against the initial baseline')} />
+            <KpiCard label={t('LDL-C 时间平均变化', 'Time-averaged LDL-C change')} value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub={t('第 30 至 360 天的平均变化', 'Mean change over days 30–360')} />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">

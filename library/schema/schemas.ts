@@ -124,7 +124,7 @@ export const GuidanceSchema = z.object({
   titleEn: z.string().min(4),
   titleZh: z.string().min(2),
   agency: z.enum(['FDA', 'ICH / FDA', 'FDA OCE', 'FDA CBER', 'EMA']),
-  status: z.enum(['Final', 'Draft', 'Final Q&A']),
+  status: z.enum(['Final', 'Draft', 'Final Q&A', 'Program overview']),
   effectiveDate: z.string().min(4),
   phases: z.array(DevelopmentPhaseSchema).min(1),
   modalities: z.array(ModalitySchema).min(1),

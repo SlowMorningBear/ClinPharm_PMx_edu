@@ -385,7 +385,7 @@
         "stage": "Phase 1",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 EMA 2017 FIH 指南与 BIA 10-2474 非线性暴露骤升教训（P52）构建的高风险防控场景。",
+        "provenanceBasisZh": "本情景参考 EMA 2017 年 FIH 指南与 BIA 10-2474 安全事件（P52）。非线性 PK 为本案假设。",
         "titleZh": "80 mg 时 CYP3A4 首过代谢趋于饱和、幂指数为 1.38，如何预测下一剂量的暴露？",
         "titleEn": "First-pass CYP3A4 saturation at 80 mg raises the power exponent to 1.38. What exposure is likely at 160 mg?",
         "triggerContextZh": "ATD 前三档 10 / 20 / 40 mg 呈近线性上升，但 80 mg 实测 C1D15 稳态 AUC 跃升至 172 µg·h/mL（较 40 mg 暴涨 2.65 倍，β = 1.38）。若按原定 2× 翻倍直上 160 mg，预测稳态 AUC 将飙升至 450 µg·h/mL，远超 350 µg·h/mL 毒理红线。",
@@ -408,7 +408,7 @@
               "id": "OPT_A",
               "label": "既然 80 mg 尚未出现 DLT，仍按 2× 翻倍原则直接推进至 160 mg 以便尽快逼出 MTD",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "忽视 160 mg 预测稳态 AUC 达 450 µg·h/mL（超毒理红线 28%）强行盲跳，与 BIA 10-2474 忽略非线性拐点的悲剧如出一辙。"
+              "rationaleZh": "160 mg 下预测稳态 AUC 为 450 µg·h/mL，超过本案毒理暴露上限约 28%，应重新评估递增幅度。BIA 10-2474 临床报告未证实非线性暴露是神经损伤的原因。"
             },
             {
               "id": "OPT_B",
@@ -426,7 +426,7 @@
         },
         "quantitativeDesignSpecZh": "利用在线非线性 PopPK/Michaelis-Menten 吸收模型拟合 10–80 mg 实测数据，输出 120 mg 与 140 mg 稳态暴露 95% 预测上界并呈递 SRC 批准。",
         "crossFunctionalAlignmentZh": "PMx、DMPK 与医学监查在 80 mg 出数后 48 小时内召开临时 SRC 会议批准启用 120 mg 灵活中间档位。",
-        "referenceAnchor": "EMA FIH Guideline (2017); BIA 10-2474 Nonlinear PK Precedent (P52)"
+        "referenceAnchor": "EMA first-in-human guideline (2017) and BIA 10-2474 clinical safety report (P52)"
       },
       {
         "issueId": "C82-ISS-3",
@@ -530,7 +530,7 @@
         "pillar": "Clinical Trial Simulation",
         "decisionQuestionZh": "在 10–320 mg 宽跨度及潜在非线性毒性场景下，ATD + BOIN 相比传统 3+3 能节省多少亚治疗患者与研发月数？",
         "clinicalBurdenReducedZh": "亚治疗患者减少 >60%、爬坡时间缩短 7–9 个月、MTD 定位准确率由 41% 升至 68%",
-        "dataInputsAndAssumptionsZh": "核心工具：10,000 次蒙特卡洛临床试验模拟（BOIN / mTPI-2 / 3+3 平行基准）；输入：6–8 种代表性真实 DLT 曲线情景，确保过毒概率严控。",
+        "dataInputsAndAssumptionsZh": "在 6–8 种代表性 DLT 曲线情景下开展 10,000 次蒙特卡洛试验模拟，比较 BOIN、mTPI-2 与 3+3 设计，估计将受试者分配至毒性过高剂量的概率。",
         "ichM15CredibilityRiskZh": "属中高监管影响试验设计工具，须在 IND 附录完整递交操作特征对比表与随机种子复现脚本。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
@@ -538,7 +538,7 @@
         "pillar": "PopPK",
         "decisionQuestionZh": "如何实时捕捉首过 CYP3A4 饱和导致的超比例幂指数 β 抬升并提前收缩下一队列步长？",
         "clinicalBurdenReducedZh": "杜绝在非线性拐点盲目 2× 翻倍造成群体性 3–4 级 DLT 与试验暂停",
-        "dataInputsAndAssumptionsZh": "核心工具：实时幂模型与非线性 Michaelis-Menten 吸收 PopPK；输入：C1D1/C1D15 密集 PK 快检数据，输出下级稳态 AUC 90% 预测区间。",
+        "dataInputsAndAssumptionsZh": "利用快速回报的 C1D1/C1D15 密集 PK 数据，比较幂模型和非线性 PopPK 模型的预测，区分首过代谢饱和与吸收受限。报告下一候选剂量稳态 AUC 的 90% 预测区间。",
         "ichM15CredibilityRiskZh": "属高安全决策护栏模型，须将 β > 1.25 与暴露红线门控写入方案及 SRC 章程。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       },

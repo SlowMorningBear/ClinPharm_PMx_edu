@@ -1,20 +1,20 @@
 {
   "id": "PB04-PRECLINICAL",
   "group": "Preclinical / DMPK / Tox",
-  "titleZh": "与临床前、DMPK 及毒理团队（Preclinical / DMPK / Tox）的转化衔接手册",
-  "missionOverlapZh": "Preclinical/DMPK/Tox 构筑了药物进入人体之前的全部定量地基（种属间 PK 缩放、体外酶/转运体表型、hERG/遥测安全边界、GLP 毒代 TK 与 NOAEL/HNSTD）。临床药理在 Pre-IND 阶段提早深度介入，能防止无数“进临床后才发现缺关键体外实验”的致命返工。",
+  "titleZh": "与临床前、药物代谢与药代动力学（DMPK）及毒理团队协作",
+  "missionOverlapZh": "临床前团队通过跨物种 PK 外推、酶和转运体表型研究、hERG 与遥测安全裕度、GLP 毒代动力学及 NOAEL 或 HNSTD 评估，为人体给药提供依据。临床药理团队在 IND 申报前参与讨论，有助于及早发现和补充缺失的体外研究。",
   "commonFrictionPoints": [
     {
-      "conflictZh": "FIH 起始剂量分歧：毒理 NOAEL/HNSTD vs 药理 MABEL",
-      "theirIncentiveZh": "毒理团队基于高昂的 GLP 动物研究得出合规的 NOAEL/HNSTD 安全窗，认为起始剂量应充分利用毒理空间。",
-      "cpStrategyZh": "充分肯定 GLP 毒理对脱靶器官毒性的价值，同时通过跨物种靶点亲和力（Kd）、受体密度与体外人源功能实验（CRA/杀伤）数据，共同建立“GLP 界定上限 + MABEL 界定免疫激活下限”的互补转化框架。",
-      "examplePhraseEn": "Your cyno GLP study establishes our critical off-target safety ceiling, while human PBMC MABEL protects against species-specific CD3 potency differences on Day 1 — let's present both side-by-side in our Pre-IND bridge table."
+      "conflictZh": "如何综合 NOAEL、HNSTD 与 MABEL 选择首次人体试验的起始剂量",
+      "theirIncentiveZh": "毒理团队关注 GLP 动物研究中 NOAEL 或 HNSTD 所对应的暴露裕度，以及这些数据如何支持起始剂量。",
+      "cpStrategyZh": "用 GLP 研究评估器官毒性风险及暴露裕度。结合各物种的靶点亲和力（Kd）、受体密度和人源功能试验数据估算最低预期生物效应水平（MABEL），并说明外推的不确定性。",
+      "examplePhraseEn": "食蟹猴 GLP 研究有助于估计器官毒性的暴露裕度。确定起始剂量前，我们也应考虑人源功能试验提示的药理活性及其不确定性。"
     },
     {
-      "conflictZh": "体外 DDI 与 hERG 实验未按 ICH M12 / ICH S7B 最佳实践执行导致临床无法豁免",
-      "theirIncentiveZh": "早期发现阶段的筛选实验（Non-GLP hERG、单浓度 CYP 抑制、未测未结合分数 fu）以快速筛选分子为目标，往往不达监管豁免标准。",
-      "cpStrategyZh": "在候选分子确定（DC）至 IND 之间即明确拉出“监管级体外数据清单”：按 ICH M12 精准测定 fu（含高蛋白结合处理）、CYP 反应表型 fm、可逆/时间依赖性抑制 Ki/kinact 及转运体底物/抑制；按 ICH S7B 最佳实践做手动膜片钳 hERG 与充分暴露遥测，为未来免除 TQT 与多余临床 DDI 提前埋下伏笔！",
-      "examplePhraseEn": "Investing an extra $80K now to run ICH S7B best-practice hERG and validated unbound fu/Ki under ICH M12 can literally save us a $3.5M TQT study and 3 clinical DDI trials downstream."
+      "conflictZh": "早期 DDI 和 hERG 筛查能否充分支持豁免临床研究的论证",
+      "theirIncentiveZh": "早期筛查强调快速选择候选分子。仅有非 GLP 的 hERG 试验、单浓度 CYP 抑制结果，或缺少游离分数数据，可能不足以支持豁免。",
+      "cpStrategyZh": "在确定候选分子后、申报 IND 前列出所需证据。按 ICH M12 评估游离分数（fu）、CYP 反应表型、代谢分数（fm）、可逆抑制（Ki）、时间依赖性抑制（KI 和 kinact）及转运体相互作用。按 ICH S7B 最佳实践评估 hERG 和遥测数据的暴露覆盖，再判断还需哪些临床 QT 或 DDI 研究。",
+      "examplePhraseEn": "能否先核对 hERG 数据的质量以及酶抑制参数的测量条件，再评估哪些 QT 和药物相互作用问题仍需临床研究回答？"
     }
   ],
   "sharedDeliverables": [
@@ -24,9 +24,9 @@
     "人体放射性标记质量平衡（hADME）与 MIST（活性/主要人体代谢物安全性）评估"
   ],
   "goldenRulesZh": [
-    "越早接入 Preclinical 越省钱：在 IND-enabling 阶段就核对清楚代谢物种属覆盖（MIST >10% 总药物相关暴露），避免 II 期才发现人体特有主要代谢物被迫重补毒理！",
-    "始终以「游离药物浓度（Unbound Concentration, Cu）」作为跨物种药效、毒理暴露边界与 DDI 评估的通用货币，切忌拿总浓度（Total Conc）直接跨物种比较！",
-    "将临床实测人体 PK 及时反馈给 DMPK 团队用于校准 PBPK 模型，形成“临床前 → 临床 → 再校准”的闭环。"
+    "IND 申报前规划代谢物安全性评估。获得人体数据后，比较人体与毒理动物的代谢物暴露，重点关注占人体总药物相关暴露 >10% 且在人体中暴露更高的代谢物。",
+    "比较不同物种的药理活性、毒理暴露裕度或 DDI 风险时，若蛋白结合存在差异且游离浓度可可靠测量，应同时评估游离药物浓度（Cu）。",
+    "将实测人体 PK 数据及时反馈给 DMPK 团队，用于校准 PBPK 模型和修正临床前预测。"
   ],
   "verificationStatus": "VERIFIED",
   "lastVerified": "2026-12-26"

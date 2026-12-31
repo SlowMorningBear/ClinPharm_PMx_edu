@@ -2,13 +2,13 @@
   "id": "G01-FDA-FIH-2005",
   "code": "FDA FIH (2005)",
   "titleEn": "Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers",
-  "titleZh": "成人健康受试者首次临床试验最大安全起始剂量（MRSD）估算指南",
+  "titleZh": "成人健康志愿者首次临床试验最大推荐起始剂量（MRSD）估算",
   "agency": "FDA",
   "status": "Final",
   "effectiveDate": "2005-07",
   "phases": ["Pre-IND / FIH", "Phase 1"],
   "modalities": ["Small Molecule", "mAb", "Oligonucleotide"],
-  "summaryZh": "确立了基于动物 NOAEL（未见不良反应剂量）通过体表面积换算除数（Km_human / Km_animal，其中标准 Km 值为人 37、食蟹猴 12、大鼠 6、小鼠 3 kg/m²）推算人体等效剂量（HED），并施加安全系数（通常 ≥10）计算最大推荐起始剂量（MRSD）的经典流程；同时指出对于高风险生物制剂或激动剂应结合药理活性剂量（PAD/MABEL）取更保守值。",
+  "summaryZh": "FDA 2005 年指南建议从相关动物的未观察到不良反应剂量（NOAEL）推算人体等效剂量（HED），再除以安全系数估算最大推荐起始剂量（MRSD）。还应结合药理活性剂量（PAD）判断是否降低起始剂量。最低预期生物效应水平（MABEL）是另一种方法，参见 G55。",
   "keyThresholds": [
     {
       "metric": "HED 换算除数 (Km_human / Km_animal)",
@@ -17,12 +17,12 @@
     },
     {
       "metric": "默认安全系数 (Safety Factor)",
-      "threshold": "SF ≥ 10",
-      "implicationZh": "若剂量–毒性曲线陡峭、毒性不可逆、靶点亲和力有种属差异或药物具有激动活性，应评估是否增大安全系数或采用 MABEL 等药理学依据。"
+      "threshold": "默认 SF = 10，调整需说明理由。",
+      "implicationZh": "默认安全系数为 10。陡峭的剂量–毒性关系或不可逆毒性可能需要更大的系数。采用较小系数也须说明依据。"
     }
   ],
   "practicalPitfallsZh": [
-    "对于 CD3 双抗或免疫激动剂，直接按 NOAEL/10 推算起始剂量可能明显偏高。在教学情境中，两种估计可相差 100–1000 倍。TGN1412 事件提示应重视严重细胞因子释放风险。",
+    "将动物 NOAEL 直接除以 10 会忽略种属换算和药理活性。对于免疫激动剂，应另行评估相关动物模型的预测能力。",
     "忽略食蟹猴与人之间靶点结合亲和力（Kd）或交叉反应性差异，导致动物 NOAEL 虚高。"
   ],
   "citations": [
