@@ -97,7 +97,7 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
           <p className="text-xs text-slate-600">
-            {t('以百分点表示超安慰剂效应、TPP 差值和试验间标准差。正态近似下，超过 SOC 的概率为', 'Effects above placebo, the TPP margin and between-trial SD are in percentage points. The normal approximation gives a probability of beating SOC of')} {res.probBeatSocPct}{t('%。 按未舍入值，超过 TPP 的概率 ≥60% 为 STRONG_GO，否则超过 SOC 的概率 ≥70% 为 CONDITIONAL_GO。 这里比较观察差值，未检验统计显著性。', '%. Using unrounded values, a probability ≥60% of exceeding TPP gives STRONG_GO. Otherwise ≥70% probability of exceeding SOC gives CONDITIONAL_GO. This compares observed differences without significance testing.')}
+            {t('以百分点表示超安慰剂效应、TPP 差值和试验间标准差。正态近似下，超过 SOC 的概率为', 'Effects above placebo, the TPP margin and between-trial SD are in percentage points. The normal approximation gives a probability of beating SOC of')} {res.probBeatSocPct}{t('%。 按未舍入值，超过 TPP 的概率 ≥60% 为 STRONG_GO，否则超过 SOC 的概率 ≥70% 为 CONDITIONAL_GO。 这里估算预测差值超过目标的概率，未检验统计显著性。', '%. Using unrounded values, a probability ≥60% of exceeding TPP gives STRONG_GO. Otherwise ≥70% probability of exceeding SOC gives CONDITIONAL_GO. These probabilities refer to predicted response differences and do not test statistical significance.')}
           </p>
           <Slider label={t('候选药目标剂量', 'Candidate dose')} value={dose} {...sliderDomains.mbma_benchmark_pos.dose} onChange={setDose} />
           <Slider label={t('候选药 Emax（超安慰剂）', 'Emax above placebo')} value={emax} {...sliderDomains.mbma_benchmark_pos.emax} onChange={setEmax} />
@@ -173,10 +173,10 @@ export const FribergMyeloSimulator: React.FC = () => {
           </div>
           <Slider label={t('单周期剂量', 'Dose per cycle')} value={dose} {...sliderDomains.friberg_myelosuppression.dose} onChange={setDose} />
           <Slider label={t('骨髓成熟平均通过时间 MTT', 'Marrow mean transit time MTT')} value={mtt} {...sliderDomains.friberg_myelosuppression.mtt} onChange={setMtt} />
-          <Slider label={t('内源 G-CSF 反馈指数 γ', 'Endogenous G-CSF feedback γ')} value={gamma} {...sliderDomains.friberg_myelosuppression.gamma} onChange={setGamma} />
+          <Slider label={t('中性粒细胞计数反馈指数 γ', 'ANC feedback exponent γ')} value={gamma} {...sliderDomains.friberg_myelosuppression.gamma} onChange={setGamma} />
           <Slider label={t('药物骨髓抑制斜率 (mL/µg)', 'Myelosuppression slope (mL/µg)')} value={slope} {...sliderDomains.friberg_myelosuppression.slope} onChange={setSlope} />
           <p className="text-xs text-slate-600">
-            {t('课堂标准为谷值 ≥0.75 ×10⁹/L 且 Grade 4 风险 ≤15%。风险按谷值对数标准差 0.43 估算， 未模拟发热性粒缺，也不能据此调整给药间隔。', 'Targets are nadir ≥0.75 ×10⁹/L and grade 4 risk ≤15%. Risk assumes a log-scale nadir SD of 0.43. This model omits febrile neutropenia and cannot guide schedule changes.')}
+            {t('谷值按小时计算，图中每 12 小时取点。课堂标准为谷值 ≥0.75 ×10⁹/L 且 Grade 4 风险 ≤15%。风险按谷值对数标准差 0.43 估算， 未模拟发热性粒缺，也不能据此调整给药间隔。', 'The nadir uses hourly values. The plot samples every 12 hours. Targets are nadir ≥0.75 ×10⁹/L and grade 4 risk ≤15%. Risk assumes a log-scale nadir SD of 0.43. This model omits febrile neutropenia and cannot guide schedule changes.')}
           </p>
         </div>
         <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
@@ -289,7 +289,7 @@ export const DiseaseProgRtteSimulator: React.FC<{
 
   const eventRate = <Kpi label={t('RTTE 年化事件率 (HR)', 'Annualized event rate (HR)')} value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />;
   const eventBaseline = <Slider label={t('RTTE 基线年发作/出血率', 'Baseline events or bleeds per year')} value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />;
-  const rateHint = t('HR = 1 − 1.45 × 效应比例，年化率 = 基线率 × HR。', 'HR = 1 − 1.45 × effect fraction. Annual rate = baseline rate × HR.');
+  const rateHint = t('HR = 1 − 1.45 × 效应比例，年化率 = 基线率 × HR。', ' HR = 1 − 1.45 × effect fraction. Annual rate = baseline rate × HR. ');
 
   if (view === 'events') {
     return (

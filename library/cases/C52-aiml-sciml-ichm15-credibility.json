@@ -250,7 +250,7 @@
       },
       {
         "stepTitle": "3. 推进机理 PopPK Q12H 桥接与 PBPK + 精简肝损研究（FDA 2018/2026 指南）",
-        "detailZh": "以验证后 PopPK 模拟 150 mg Q12H 的 Cmax 降幅与谷浓维持能力；以底部向上 CYP3A4 PBPK 配合精简 Child-Pugh B 肝损伤临床队列科学外推 Child-Pugh C 标签，避免因 4 例训练数据黑盒豁免酿成安全隐患。",
+        "detailZh": "用经验证的 PopPK 评估 150 mg Q12H 时的峰谷暴露。以 Child–Pugh B 数据检验 CYP3A4 PBPK 模型，另评估向 C 级外推的可信度。仅 4 例训练样本不足以支持豁免或给出重度肝功能不全剂量建议。",
         "deliverable": "Type C MIDD/PBPK Briefing for Q12H Bridging & Lean Hepatic Impairment Plan"
       }
     ],
@@ -545,7 +545,7 @@
       },
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "在严格受试者/研究级去泄露验证下，ML/SHAP 筛选出的高维基线特征叠加质量守恒 Cmax,ss 如何精准预测 3 级以上转氨酶升高？",
+        "decisionQuestionZh": "按受试者或研究划分训练集和验证集以防信息泄漏。用机器学习筛选基线特征并结合 SHAP 解释模型时，加入按质量守恒估算的 Cmax,ss 能否改善对 ≥3 级转氨酶升高的预测？",
         "clinicalBurdenReducedZh": "精准界定高危肝毒亚组监测频率与 150 mg Q12H 降峰净安全收益，支撑低/中风险 COU 的监管标签预警。",
         "dataInputsAndAssumptionsZh": "240 例患者去泄露受试者级嵌套 CV（GroupKFold）+ 120 项标准化 ADaM 特征 + PopPK 个体稳态 Cmax,ss。",
         "ichM15CredibilityRiskZh": "中风险 COU：须以 Bootstrap SHAP 排序稳定性与外部队列校准曲线（Brier Score / Calibration Slope）证明非过拟合。",
@@ -557,7 +557,7 @@
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Following our January 2025 AI Draft Guidance, justify the Risk-Based Credibility categorization of your hybrid SciML submission. Specifically, clarify the exact boundary between machine-learning covariate discovery and mechanistic PopPK/PBPK inference for your untested 150 mg Q12H regimen and hepatic impairment labeling.",
-        "reviewerConcernZh": "FDA AI 与定量医学卓越中心（QM CoE）审评官严格防范“借混合 SciML 之名行黑盒高风险外推之实”，必须清晰切割 ML 与物理机理各自承担的决策权重。",
+        "reviewerConcernZh": "审评时需厘清混合科学机器学习（SciML）模型中，哪些预测由机制方程支持，哪些依赖机器学习。说明各部分适用的数据范围及外推风险。",
         "rebuttalStrategyZh": "递交清晰的 COU 风险分层矩阵：严格将去泄露 XGBoost/SHAP 锚定于低/中风险 COU（仅用于辅助识别 3 级肝毒基线协变量并经传统逻辑回归独立复现）；所有高风险标签外推（150 mg Q12H 桥接与中度肝损减量）100% 由满足质量守恒与生理机制的 NONMEM PopPK 与经实测 Child-Pugh B 校验的 Simcyp PBPK 独立支撑，并附完整受试者级外部验证与可复现脚本。",
         "fallbackPlanZh": "若 FDA 要求进一步精简高风险审评包，同意将纯 ML/SHAP 肝毒探索章节移入支持性探索附录，确保核心剂量与肝损决策完全建立在传统高可信度 PopPK/PBPK 之上不受任何拖累。"
       },

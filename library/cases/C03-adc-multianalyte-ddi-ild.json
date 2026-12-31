@@ -112,7 +112,7 @@
         "summaryZh": "为确保 BLA 数据包零缺口，在 Phase 3 全部 600 例受试者中统一配备酸化稳定剂采血管并执行三分析物密集采血，同步开展独立大样本平行组患者 DDI 试验；在入排标准中排除全部 CLcr < 60 mL/min 患者以消除游离载荷蓄积混杂，保障注册主分析的肺部安全性读数。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "120 家基层中心未必都能按要求低温离心和酸化。样本离体后释放载荷可能干扰结果，在 FDA BIMO 核查时需说明数据可靠性。排除中度肾损患者也可能留下需通过 PMR 补充的证据缺口。",
-        "scientificCritiqueZh": "PopPK/E-R 建模并不需要 600 例全员高难度三分析物采血，高噪声全量数据的统计信息量远逊于严格质控的精选子队列。",
+        "scientificCritiqueZh": "PopPK 与暴露–反应建模未必需要全部 600 名受试者均接受三种分析物的密集采血。在有代表性的亚组中严格控制采样质量，有时比全队列中误差较大的数据更有信息价值。",
         "crossFunctionalImpactZh": "生物分析预算失控、ClinOps 深陷海量方案偏离泥潭，且直接放弃了一大块老年中度肾损患者入组与商业市场。"
       },
       {
@@ -458,7 +458,7 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "鉴于完整 ADC 释放游离载荷呈“缓慢生成限速（Formation-Rate Limited）”特征，强效 CYP3A/OATP 抑制剂究竟会将游离载荷稳态 AUC 推高 20% 还是 300%？",
           "clinicalBurdenSavedZh": "以 1 项实体瘤患者双臂抑制剂临床 DDI（伊曲康唑 + 利托那韦，N=16–20/臂）锚定 ADC-PBPK 模型，即可豁免全部中效抑制剂与转运体单独临床研究，并借助 Phase 3 宽入组 PopPK 豁免轻/中度肾损独立专研试验。",
-          "residualRiskZh": "若载荷在肿瘤微环境或肺巨噬细胞内的局部滞留受 OATP1B/P-gp 外排调控，血浆游离载荷 AUC 增幅可能低估肺部局部毒性风险，仍需结合临床 ILD 事件校验。"
+          "residualRiskZh": "OATP1B 介导肝摄取，P-gp 介导外排。血浆游离载荷 AUC 未必能反映肺内局部暴露。外推风险时应核查组织分布与肺巨噬细胞滞留，并结合临床 ILD 事件验证。"
         },
         "miniDecision": {
           "promptZh": "针对 III 期方案中 CYP3A4 抑制剂合用禁令与中度肾损入组门槛，最契合 FDA 2024 ADC 指南的综合策略是？",
@@ -492,7 +492,7 @@
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "结合日本 PMDA 2023 年 12 月 25 日 Phase 1 豁免改革通知（PSB/PED No. 1225-2）对高风险肿瘤药的审慎保留态度，以及多项高 DAR Topo-I ADC 在亚裔/日本人群中观察到的 ILD 发生率偏高历史趋势推导出的全球同步申报与桥接策略。",
+        "provenanceBasisZh": "日本厚生劳动省 2023 年 12 月 25 日通知（PSB/PED No. 1225-2）为评估日本受试者加入全球 MRCT 前的安全资料提供背景。部分 Topo-I ADC 研究报告了地区间 ILD 发生率差异。应核查病例定义、监测强度、基线肺病和暴露，避免将地区差异直接归因于族群。",
         "titleZh": "多区域试验中亚洲及日本受试者的间质性肺病风险与 PMDA 桥接讨论",
         "titleEn": "Assessing ILD susceptibility in Asian and Japanese participants in a multiregional trial and discussing bridging with PMDA",
         "triggerContextZh": "Phase 3 全球多中心临床试验（MRCT）揭盲前，PopPK 中期模拟显示日裔/东亚受试者因平均体重偏低及潜在 CYP/转运体分布差异，经体重标化（5.4 mg/kg）后完整 ADC 暴露与欧美一致，但日本临床专家与 PMDA 咨询指出同类 Topo-I ADC 在日本患者中的 ILD 发生率常为欧美人群的 1.5–2 倍，质疑能否直接豁免日本本土前置安全队列或维持 5.4 mg/kg 统一剂量。",
@@ -593,8 +593,8 @@
       "studyTitle": "HERX-804-CP02: Open-Label, Fixed-Sequence, 2-Cohort Clinical DDI Study with Itraconazole (Strong CYP3A4) and Ritonavir (Strong CYP3A4/OATP1B) in Patients with Advanced Solid Tumors",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "定量评估强效 CYP3A4 抑制剂（伊曲康唑）与双效 CYP3A4/OATP1B 抑制剂（利托那韦）对 HERX-804 完整 ADC 及游离 Topo-I 载荷稳态暴露的影响，为 ADC-PBPK 模型外推与 USPI Section 7 免调量标签提供金标准临床锚点。",
-      "designSummaryZh": "多中心、开放标签、单序列两周期交叉研究（Period 1 周期 1 单用 HERX-804 5.4 mg/kg IV Q3W；Period 2 周期 2 联合抑制剂连服 17 天），避免健康受试者暴露于细胞毒载荷并捕获完整 21 天缓慢释放动力学。",
-      "cohortsAndSampleSizeZh": "共 2 个平行队列（Cohort A：伊曲康唑 200 mg BID D1 后 QD；Cohort B：利托那韦 100 mg BID），每队列计划入组 N=20 例（确保至少 N=16 例可评价受试者），基于游离载荷个体内 CV≈25% 提供 >85% 把握度将 GMR 90% CI 精度锁定在 ±20% 内。",
+      "designSummaryZh": "多中心、开放标签、固定序列两周期研究。患者第 1 周期单用 HERX-804 5.4 mg/kg IV Q3W，第 2 周期合用抑制剂 17 天。末次采样为 408 h（第 17 天），未覆盖 21 天周期的最后 4 天。须评估前周期残留、蓄积与周期效应对 DDI 比值的影响。",
+      "cohortsAndSampleSizeZh": "两个平行队列各入组 20 例，目标各 ≥16 例可评价。A 队列伊曲康唑 200 mg 首日 BID，随后 QD，B 队列利托那韦 100 mg BID。按 16 对完整数据、游离载荷个体内 CV≈25% 和配对对数差 t 近似，单个 90% CI 约为 GMR 的 0.86–1.16 倍。要确认区间落在点估计 ±20% 内的概率 >85%，还需考虑方差估计波动及脱落。",
       "pkSamplingAndBioanalysisZh": "周期 1 与周期 2 均在给药前、输注结束、2h、6h、24h、48h、72h、96h、168h、240h、336h、408h 采血；严格执行冰浴 15 分钟内离心+酸化稳定管 SOP；经验证 LBA 测 Intact ADC（LLOQ 0.5 µg/mL），LC-MS/MS 测 Free Payload（LLOQ 0.02 ng/mL）及抑制剂谷浓以核查依从性。",
       "goNoGoCriteriaZh": "以本案预设的游离载荷 AUC0–17d GMR ≤1.35 且 90% CI 上限 <1.50 作初筛。还须评估完整周期暴露、Cmax、ILD 和骨髓毒性余量。不满足或估计不精确时，补充采样并模拟调量。小幅增量不能单独证实生成限速，也不能自动外推至其他抑制剂。",
       "timelineAndCostImpactZh": "依托 6 家核心肿瘤一期中心在 8–10 个月内完成入组与数据分析，总预算约 280 万美元；成功后可豁免中效 CYP3A 抑制剂及独立 OATP 探针临床试验，净节省约 350 万美元并解除 III 期合用药入组瓶颈。"

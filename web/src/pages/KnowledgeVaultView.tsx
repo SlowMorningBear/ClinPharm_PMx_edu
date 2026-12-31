@@ -18,7 +18,7 @@ import {
 } from '@web/data/libraryLoader';
 import type { Guidance, Playbook, Precedent, VerificationLedger } from '@library/schema/schemas';
 import { LIBRARY_COUNTS } from '@web/data/libraryMeta';
-import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
+import { GuidanceStatus, ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 
 import type { VaultTab } from '@web/utils/hashRouter';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
@@ -172,7 +172,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
             onClick={() => setTab('guidances')}
             icon={Scale}
             shortLabel={t("监管指南", "Guidance")}
-            label={`${t('EMA / FDA / ICH 指南', 'EMA / FDA / ICH guidance')} (${LIBRARY_COUNTS.guidances})`}
+            label={`${t('EMA / FDA / ICH 指南与项目资料', 'EMA / FDA / ICH guidance and programs')} (${LIBRARY_COUNTS.guidances})`}
           />
           <VaultTabBtn
             active={tab === 'precedents'}
@@ -186,7 +186,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
             onClick={() => setTab('playbooks')}
             icon={Users}
             shortLabel={t("协作手册", "Playbooks")}
-            label={`${t('跨部门实战手册', 'Cross-functional playbooks')} (${LIBRARY_COUNTS.playbooks})`}
+            label={`${t('跨部门协作手册', 'Cross-functional playbooks')} (${LIBRARY_COUNTS.playbooks})`}
           />
           <VaultTabBtn
             active={tab === 'audit'}
@@ -212,7 +212,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                     {g.code}
                   </span>
                   <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                    {g.agency} · {g.status} · {g.effectiveDate}
+                    {g.agency} · <GuidanceStatus status={g.status} /> · {g.effectiveDate}
                   </span>
                 </div>
                 <VerificationBadge status={g.verificationStatus} date={g.lastVerified} />
@@ -240,7 +240,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               </div>
 
               <div className="mt-3 rounded-lg bg-amber-50/60 p-2.5 text-[11px] text-amber-900">
-                <strong>{t("常见踩坑：", "Common pitfalls.")}</strong> {g.practicalPitfallsZh.join(t('；', '. '))}
+                <strong>{t("常见误区 · ", "Common pitfalls · ")}</strong> {g.practicalPitfallsZh.join(t('', ' '))}
               </div>
 
               <div className="mt-3 border-t border-slate-100 pt-3">
@@ -267,7 +267,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                     {p.brandName} ({p.drugName})
                   </span>
                   <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-700">
-                    {p.applicationNumber} · {p.applicationNumber.includes('Discontinued') ? `Published ${p.approvalYear}` : p.approvalYear}
+                    {p.applicationNumber} · {p.applicationNumber.includes('Discontinued') ? t(`${p.approvalYear} 年发表`, `Published ${p.approvalYear}`) : p.approvalYear}
                   </span>
                   <ModalityPill modality={p.modality} />
                   <ProvenanceBadge tag={p.provenanceTag} />
@@ -276,8 +276,8 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               </div>
 
               <p className="mt-1.5 text-xs text-slate-600">
-                <strong>Sponsor:</strong> {p.sponsor} · <strong>Indication:</strong> {p.indication}{' '}
-                · <strong>Approved Regimen:</strong> {p.approvedRegimen}
+                <strong>{t('申办方', 'Sponsor')}</strong> · {p.sponsor} · <strong>{t('适用人群或背景', 'Population or context')}</strong> · {p.indication}{' '}
+                · <strong>{t('方案或核查标准', 'Regimen or review criteria')}</strong> · {p.approvedRegimen}
               </p>
 
               <div className="mt-3 grid gap-3 md:grid-cols-3 text-xs leading-relaxed">
@@ -286,11 +286,11 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                   <p className="mt-1 text-slate-600">{p.sponsorPositionZh}</p>
                 </div>
                 <div className="rounded-xl bg-rose-50/60 p-3">
-                  <div className="font-bold text-rose-900">{t("FDA 质疑与挑战", "FDA concerns")}</div>
+                  <div className="font-bold text-rose-900">{t("审评关注点", "Review questions")}</div>
                   <p className="mt-1 text-rose-950/85">{p.fdaChallengeZh}</p>
                 </div>
                 <div className="rounded-xl bg-emerald-50/60 p-3">
-                  <div className="font-bold text-emerald-900">{t("最终结局与标签影响", "Outcome and labeling implications")}</div>
+                  <div className="font-bold text-emerald-900">{t("结果与影响", "Outcome and implications")}</div>
                   <p className="mt-1 text-emerald-950/85">{p.regulatoryResolutionZh}</p>
                 </div>
               </div>
@@ -326,24 +326,24 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
               <div className="mt-4 space-y-3">
                 {pb.commonFrictionPoints.map((fp, idx) => (
                   <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
-                    <div className="font-bold text-rose-800">{t("高频摩擦：", "Common disagreement \u00b7 ")}{fp.conflictZh}</div>
+                    <div className="font-bold text-rose-800">{t("分歧焦点 · ", "Common disagreement \u00b7 ")}{fp.conflictZh}</div>
                     <p className="mt-1 text-slate-600">
-                      <strong>{t("对方动机：", "What matters to this team \u00b7 ")}</strong>
+                      <strong>{t("团队关注点 · ", "What matters to this team \u00b7 ")}</strong>
                       {fp.theirIncentiveZh}
                     </p>
                     <p className="mt-1 text-slate-800">
-                      <strong>{t("临药破局：", "Clinical pharmacology strategy \u00b7 ")}</strong>
+                      <strong>{t("临床药理团队的建议 · ", "Clinical pharmacology strategy \u00b7 ")}</strong>
                       {fp.cpStrategyZh}
                     </p>
                     <blockquote className="mt-2 rounded bg-white p-2.5 font-sans italic text-slate-700 ring-1 ring-slate-200">
-                      "{fp.examplePhraseEn}"
+                      “{fp.examplePhraseEn}”
                     </blockquote>
                   </div>
                 ))}
               </div>
 
               <div className="mt-4 rounded-xl bg-pharma-50/60 p-3 text-xs">
-                <div className="font-bold text-pharma-900">{t("跨部门合作黄金法则", "Working across teams")}</div>
+                <div className="font-bold text-pharma-900">{t("跨团队协作要点", "Working across teams")}</div>
                 <ul className="mt-1.5 space-y-1 text-slate-700">
                   {pb.goldenRulesZh.map((r, idx) => (
                     <li key={idx}>• {r}</li>

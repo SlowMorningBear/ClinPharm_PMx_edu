@@ -24,7 +24,7 @@
     {
       "metric": "η-Shrinkage 警戒线",
       "threshold": "经验贝叶斯估计（EBE）的 η-shrinkage > 20–30% 时需警惕诊断图失真",
-      "implicationZh": "高 Shrinkage 下直接用个体 EBE 暴露量（如 Cmax/AUC）做下游 E-R 回归可能严重低估真实斜率，需联合 PK/PD 建模或补充采样。"
+      "implicationZh": "高收缩率可能使基于个体经验贝叶斯估计的暴露–反应分析产生偏倚。可结合模拟诊断、敏感性分析或补充采样评价。"
     },
     {
       "metric": "协变量效应与临床相关性",
@@ -33,7 +33,7 @@
     }
   ],
   "practicalPitfallsZh": [
-    "提交 NDA/BLA 时只交 PDF 报告，未按 FDA 要求在 eCTD Module 5.3.3.5 中规范提交 NONMEM 控制流（.ctl）、输出文件、分析数据集（.xpt/.csv）及 define 文件，直接收到 FDA 48 小时 IR 补件通知。",
+    "只提交报告而缺少分析数据、模型代码和输出，可能妨碍审评人员复现结果。",
     "免疫检查点抑制剂的清除率可随肿瘤缓解或白蛋白回升而下降。此时用稳态暴露对 ORR 做逻辑回归，可能把疗效带来的暴露升高误作疗效的原因。"
   ],
   "citations": [

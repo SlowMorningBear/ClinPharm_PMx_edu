@@ -195,10 +195,10 @@ export const NeonatalOntogenySimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             {t('Rhodin 2009 肾脏 + CYP3A4 成熟度定标', 'Rhodin 2009 renal maturation and CYP3A4 ontogeny')}
           </div>
-          <SliderRow label={t('胎龄+日龄 PMA (40=足月)', 'Postmenstrual age (term ≈40 weeks)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
+          <SliderRow label={t('经后年龄 PMA（出生胎龄加出生后周龄）', 'Postmenstrual age (term ≈40 weeks)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
           <SliderRow label={t('新生儿/婴幼儿体重 WT', 'Neonatal/infant weight')} value={weightKg} {...sliderDomains.neonatal_ontogeny_pbpk.weightKg} onChange={setWeightKg} />
           <SliderRow label={t('肾脏清除占比 f_renal', 'Renal clearance fraction f_renal')} value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
-          <SliderRow label={t('拟定单次剂量', 'Proposed dose')} value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
+          <SliderRow label={t('每次给药剂量', 'Dose per administration')} value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">{t('给药间隔 τ', 'Dosing interval τ')}</div>
             <div className="grid grid-cols-4 gap-1.5">
@@ -245,7 +245,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
 
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
-              {t('从早产儿 (26 wk) 到 1 岁婴儿 (92 wk) 肾脏 GFR 与肝脏 CYP3A4 成熟度轨迹', 'Renal GFR and hepatic CYP3A4 maturation from 26 to 92 weeks PMA')}
+              {t('经后年龄 26–92 周的肾小球滤过率与 CYP3A4 成熟度', 'Renal GFR and hepatic CYP3A4 maturation from 26 to 92 weeks PMA')}
             </div>
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.maturationCurve}>
@@ -453,7 +453,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">pg/mL · pg·hr/mL</div>
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
-              <div className="text-[11px] font-medium text-slate-600">{t('吞咽 GI 混杂贡献', 'GI contribution from swallowed drug')}</div>
+              <div className="text-[11px] font-medium text-slate-600">{t('胃肠吸收贡献', 'GI contribution from swallowed drug')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.giContributionPct}%</div>
               <div className="text-[10px] text-slate-500">{t('未阻断时占 AUC₀–₂₄', 'Share of unblocked AUC₀–₂₄')}</div>
             </div>
@@ -461,7 +461,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
 
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
-              {t('500 µg DPI 吸入后 24 小时血浆浓度：Charcoal-Block 纯肺部 PK (蓝) vs 未阻断总 PK (橙)', 'Plasma PK for 24 h after a 500 µg DPI dose. Blue shows pulmonary exposure with charcoal, orange shows total exposure without it.')}
+              {t('吸入 500 µg 后的 24 小时血浆浓度。蓝线为阻断胃肠吸收，橙线为未阻断。开关仅切换峰浓度和 AUC 读数。', 'Plasma PK for 24 h after a 500 µg DPI dose. Blue shows pulmonary exposure with charcoal, orange shows total exposure without it. The toggle selects the Cmax and AUC readings.')}
             </div>
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.pkSeries}>

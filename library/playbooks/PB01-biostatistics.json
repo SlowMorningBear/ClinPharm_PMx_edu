@@ -1,32 +1,32 @@
 {
   "id": "PB01-BIOSTATS",
   "group": "Biostatistics",
-  "titleZh": "与生物统计师（Biostatistics）的协作与博弈实战手册",
-  "missionOverlapZh": "临床药理/定量药理与生物统计是药物研发中最紧密的定量盟友：前者擅长机理/房室/连续暴露-效应模型（PopPK/PBPK/QSP/E-R），后者主导试验随机化、I 类错误控制（Alpha Spending）、样本量估算及监管主要疗效统计假设检验。双方合作好能省下数亿美元，割裂则易在剂量探索与因果推断上反复拉扯。",
+  "titleZh": "与生物统计团队协作",
+  "missionOverlapZh": "临床药理与定量药理团队运用房室模型、机制模型和暴露–反应模型（如 PopPK、PBPK 和 QSP）解释药物作用。生物统计团队负责随机化、I 类错误控制、α 消耗计划、样本量估算和主要疗效假设检验。双方尽早明确设计假设，有助于解决剂量探索和因果推断中的分歧。",
   "commonFrictionPoints": [
     {
-      "conflictZh": "Project Optimus 随机双剂量优化样本量分歧",
-      "theirIncentiveZh": "统计师习惯按 III 期优效性/非劣效性 80% power 计算每组 150–250 例，以防假阴性。",
-      "cpStrategyZh": "共同援引 FDA 2024 Project Optimus 终稿中“随机剂量优化通常基于估计精度与 Totality of Evidence，不要求两剂量间正式假设检验”的指导精神，将 Part 1 样本量锁定在每组 25–40 例，并请统计师主导无缝 Phase 2/3（Seamless Expansion）的偏倚控制与 Alpha 分配。",
-      "examplePhraseEn": "Per Project Optimus, we aren't powering Part 1 for formal hypothesis testing between doses — can we size it at n=30/arm for precision on ORR & RDI, and let you architect the operational bias firewall so the selected arm rolls into pivotal?"
+      "conflictZh": "如何确定 Project Optimus 随机剂量比较研究的样本量",
+      "theirIncentiveZh": "为控制假阴性风险，统计团队可能参照 III 期优效性或非劣效性研究，按 80% 把握度提出每组 150–250 人。这个数字取决于本例的设计假设。",
+      "cpStrategyZh": "FDA 2024 年肿瘤药物剂量优化指南建议充分评估各剂量的安全性和抗肿瘤活性，通常无需按注册性优效或非劣效检验确定样本量。本例先评估第 1 部分每组 25–40 人能否达到所需估计精度，再由统计团队规划无缝 II/III 期扩展的偏倚控制和 α 分配。",
+      "examplePhraseEn": "如果每组纳入 30 人，客观缓解率和相对剂量强度能估计到什么精度？若将选定剂量组纳入确证阶段，我们该如何控制操作偏倚？"
     },
     {
-      "conflictZh": "单抗/免疫药暴露-生存分析的混杂偏倚（Confounding）争议",
-      "theirIncentiveZh": "统计师警惕事后 E-R 分析（暴露非随机分配）中混入基线预后偏倚，容易直接否定 E-R 模型。",
-      "cpStrategyZh": "主动使用首周期（Cycle 1）暴露而非受时间依赖清除率污染的稳态暴露，并与统计师联合开展多变量预后协变量校正（白蛋白、ECOG、LDH、肿瘤负荷）及倾向评分/因果推断敏感性分析。",
-      "examplePhraseEn": "You're right to challenge naive steady-state exposure quartiles. Let's switch to Cycle 1 exposure adjusted for baseline prognostic covariates and cross-check against our randomized multi-dose cohorts."
+      "conflictZh": "抗体和免疫治疗药物暴露–生存分析中的混杂因素",
+      "theirIncentiveZh": "药物暴露并非随机分配。基线预后差异可能扭曲事后观察到的暴露–反应关系，限制因果解释。",
+      "cpStrategyZh": "使用首周期暴露，减轻清除率随时间变化对稳态暴露分析的影响。共同校正白蛋白、ECOG 体能状态、LDH 和肿瘤负荷等预后因素，并用倾向评分等方法开展敏感性分析。",
+      "examplePhraseEn": "稳态暴露可能已受治疗反应影响。我们能否用首周期暴露校正基线预后因素，再与随机剂量组的结果对照？"
     }
   ],
   "sharedDeliverables": [
     "Phase 1 剂量递增规则（ATD → BOIN / mTPI-2）联合设计",
-    "Phase 2 剂量优化方案（MCP-Mod 非肿瘤 / Project Optimus 肿瘤）",
+    "II 期剂量优化方案，例如在非肿瘤领域考虑 MCP-Mod、在肿瘤领域参考 Project Optimus",
     "C-QTc 统计分析计划（SAP）与 PopPK/E-R 协变量校正方案",
-    "FDA MIDD Paired Meeting 联合仿真模拟（Clinical Trial Simulation, CTS）"
+    "为 FDA MIDD 配对会议共同开展临床试验模拟（CTS）"
   ],
   "goldenRulesZh": [
-    "在写方案 Synopsis 之前就把 Biostats 拉进讨论，而不是自己跑完模拟才把现成样本量甩给对方。",
-    "尊重统计学的随机化与 I 类错误控制红线——明确区分“探索性定量决策”与“确证性主要终点检验”。",
-    "非肿瘤慢性病剂量探索强烈建议联手使用 MCP-Mod（FDA/EMA 认证方法），将定量剂量-反应建模与统计多重检验完美融合。"
+    "在起草方案摘要前，先与生物统计团队商定模拟假设和样本量。",
+    "维护随机化设计，控制 I 类错误。区分探索性的定量决策与主要终点的确证性检验。",
+    "非肿瘤慢性病的剂量探索可考虑 MCP-Mod，将多重检验与剂量–反应建模相结合。FDA 的适用性认定和 EMA 的资格意见均有明确的适用范围。"
   ],
   "verificationStatus": "VERIFIED",
   "lastVerified": "2026-12-26"

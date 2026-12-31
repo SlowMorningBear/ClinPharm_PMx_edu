@@ -211,7 +211,7 @@ export const TceMabelSudSimulator: React.FC = () => {
               onChange={(v) => setSudIn((p) => ({ ...p, targetDose_mg: v }))}
             />
             <Slider
-              label={t('Day 0 首步脱敏剂量 (Step 1)', 'Day 0 priming dose (step 1)')}
+              label={t('Day 0 首步给药剂量 (Step 1)', 'Day 0 priming dose (step 1)')}
               value={sudIn.step1Dose_mg}
               {...sliderDomains.tce_mabel_sud.step1Dose_mg}
               onChange={(v) => setSudIn((p) => ({ ...p, step1Dose_mg: v }))}
@@ -264,7 +264,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 sub={t('阶梯曲线的模拟峰值', 'Modeled step-up peak')}
               />
               <KpiCard
-                label={t('Day 21 模拟血药浓度', 'Day 21 drug concentration')}
+                label={t('Day 21 阶梯方案血药浓度', 'Day 21 concentration with step-up dosing')}
                 value={`${sudRes.day21ConcSud_nM} nM`}
                 tone="indigo"
                 sub={t(`对照组 ${sudRes.day21ConcDirect_nM} nM`, `Comparator ${sudRes.day21ConcDirect_nM} nM`)}

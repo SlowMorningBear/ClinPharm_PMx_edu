@@ -63,7 +63,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            {t('FIH 起始剂量三角互证参数（FDA 2005 / ICH S9 / MABEL）', 'First-in-human starting dose (FDA 2005 / ICH S9 / MABEL)')}
+            {t('FIH 起始剂量估算参数（FDA 2005 / ICH S9 / MABEL）', 'First-in-human starting dose (FDA 2005 / ICH S9 / MABEL)')}
           </div>
           <div className="grid grid-cols-3 gap-1">
             {(
@@ -142,7 +142,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
           </div>
 
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('四种 FIH 起始剂量方法对比（mg）', 'Four approaches to first-in-human dose estimation (mg)')}</div>
+            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('四个 FIH 剂量情景（mg）', 'Four first-in-human dose scenarios (mg)')}</div>
             <ResponsiveContainer width="100%" height="90%">
               <BarChart data={res.bars}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
@@ -201,7 +201,7 @@ export const HumanPkPredictionSimulator: React.FC = () => {
           <SliderRow label={t('比格犬清除率 CL (10 kg)', 'Beagle clearance (10 kg)')} value={dogCl} {...sliderDomains.human_pk_ivive_allometry.dogCl} onChange={setDogCl} />
           <SliderRow label={t('血浆游离分数比 fu_人/fu_猴', 'Unbound fraction ratio (human/monkey)')} value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
           <SliderRow label={t('人肝细胞 CL_int,u', 'Human hepatocyte CL_int,u')} value={hepClint} {...sliderDomains.human_pk_ivive_allometry.hepClint} onChange={setHepClint} />
-          <SliderRow label={t('醛氧化酶（AO）情景系数', 'Assumed AO correction factor')} value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
+          <SliderRow label={t('醛氧化酶（AO）情景系数 x（CL_int 乘以 1 + 2.2x）', 'AO scenario input x (CL_int multiplier = 1 + 2.2x)')} value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -330,7 +330,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             ))}
           </div>
           <p id={intervalNoteId} className="text-xs text-[#444746]">
-            {t('图中切换间隔时固定首间隔 AUC，隐含的单次总 AUC 随之改变，不能当作同一药物仅改间隔。', 'Changing the interval holds first-interval AUC fixed and changes the implied total single-dose AUC. The graph does not isolate the effect of interval alone.')}
+            {t('图中改变半衰期或给药间隔时固定首间隔 AUC，隐含的单次总 AUC 随之改变，不能当作同一药物仅改间隔。', 'Changing half-life or dosing interval holds first-interval AUC fixed and changes the implied total single-dose AUC. The graph does not isolate the effect of interval alone.')}
           </p>
         </div>
 
@@ -459,7 +459,7 @@ export const FihSafetyMistSimulator: React.FC = () => {
               <div className="mt-1 font-mono text-base font-semibold text-[#1f1f1f]">
                 {res.mistTriggered ? t('触发复核', 'Review triggered') : t('未触发', 'No trigger')}
               </div>
-              <div className="text-[10px] text-[#5f6368]">{t('≥10% 且覆盖<50%', '≥10% and coverage <50%')}</div>
+              <div className="text-[10px] text-[#5f6368]">{t('人体占比 ≥10% 且动物覆盖比 <0.5×', 'Human share ≥10% and animal coverage <0.5×')}</div>
             </div>
           </div>
 

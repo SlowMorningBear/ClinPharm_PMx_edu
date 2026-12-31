@@ -170,7 +170,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                   <span className={`mt-0.5 inline-block h-2 w-2 rounded-full ${ddiRes.r1SystemicTriggersEvaluation || ddiRes.r1GutTriggersEvaluation ? 'bg-amber-500' : 'bg-emerald-500'}`} />
                   <span>
                     <strong>{t('Precipitant Drug（抑制剂）', 'Perpetrator drug (inhibitor)')}</strong>{' '}
-                    {t('系统 R1', 'Systemic R1')} {ddiRes.r1SystemicTriggersEvaluation ? t('达到', 'meets') : t('低于', 'is below')}{t('题设阈值 1.02， 肠道 R1,gut', 'the exercise threshold of 1.02. Gut R1,gut')} {ddiRes.r1GutTriggersEvaluation ? t('达到', 'meets') : t('低于', 'is below')}{t('题设阈值 11。 本演示独立设定 Imax,u 和 Dose，按舍入前的数值比较阈值。', 'the threshold of 11. This example sets Imax,u and dose independently and compares unrounded values.')}
+                    {t('系统 R1', 'Systemic R1')} {ddiRes.r1SystemicTriggersEvaluation ? t('达到', 'meets') : t('低于', 'is below')}{t('题设阈值 1.02， 肠道 R1,gut', ' the exercise threshold of 1.02. Gut R1,gut ')} {ddiRes.r1GutTriggersEvaluation ? t('达到', 'meets') : t('低于', 'is below')}{t('题设阈值 11。 本演示独立设定 Imax,u 和 Dose，按舍入前的数值比较阈值。', ' the threshold of 11. This example sets Imax,u and dose independently and compares unrounded values.')}
                   </span>
                 </li>
               </ul>
@@ -197,7 +197,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               onChange={(v) => setCqtcIn((p) => ({ ...p, slope_msPerNgMl: v }))}
             />
             <Slider
-              label={t('斜率标准误 SE(β1) (反映 ECG 噪声)', 'Standard error of the slope SE(β1)')}
+              label={t('斜率标准误 SE(β1)', 'Standard error of the slope SE(β1)')}
               value={cqtcIn.seSlope_msPerNgMl}
               {...sliderDomains.ddi_cqtc_lab.seSlope_msPerNgMl}
               onChange={(v) => setCqtcIn((p) => ({ ...p, seSlope_msPerNgMl: v }))}
@@ -247,7 +247,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 label={t('治疗 Cmax 90% CI 上限', 'Upper 90% confidence limit at therapeutic Cmax')}
                 value={`${cqtcRes.upper90AtTherapeutic_ms} ms`}
                 tone={cqtcRes.upper90AtTherapeutic_ms < 10 ? 'emerald' : 'rose'}
-                sub={t('监管红线 < 10.0 ms', 'Threshold <10.0 ms')}
+                sub={t('比较阈值 < 10.0 ms', 'Threshold <10.0 ms')}
               />
               <KpiCard
                 label={t(`HCES (${cqtcIn.supratherapeuticMultiplier}×) 均值`, `HCES (${cqtcIn.supratherapeuticMultiplier}×) mean`)}
@@ -265,7 +265,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
 
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="mb-2 text-xs font-semibold text-slate-700">
-                {t('浓度-QTc 预测均值曲线与双侧 90% 置信区间上限（对比 FDA 10 ms 红线）', 'Mean predicted QTc change and upper limit of the two-sided 90% CI vs the 10 ms reference')}
+                {t('各浓度下 ΔΔQTcF 的预测均值、双侧 90% 置信区间上限与 10 ms 参考线', 'Predicted mean ΔΔQTcF and upper limit of its pointwise two-sided 90% CI vs the 10 ms reference')}
               </div>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -275,14 +275,14 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                     <YAxis domain={[-5, 20]} unit=" ms" fontSize={11} />
                     <Tooltip labelFormatter={(c) => t(`血浆浓度 ${c} ng/mL`, `Plasma concentration ${c} ng/mL`)} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <ReferenceLine y={10} stroke="#e11d48" strokeWidth={2} strokeDasharray="5 5" label={{ value: t('FDA 10 ms 排除红线', '10 ms threshold'), fill: '#be123c', fontSize: 10, position: 'insideTopRight' }} />
+                    <ReferenceLine y={10} stroke="#e11d48" strokeWidth={2} strokeDasharray="5 5" label={{ value: t('10 ms 参考线', '10 ms threshold'), fill: '#be123c', fontSize: 10, position: 'insideTopRight' }} />
                     <ReferenceLine
                       x={cqtcIn.therapeuticCmax_ngMl}
                       stroke="#64748b"
                       strokeDasharray="3 3"
                       label={{ value: '1× Cmax', fill: '#475569', fontSize: 10, position: 'insideBottomRight' }}
                     />
-                    <Area type="monotone" dataKey="ciBand" name={t('双侧 90% CI 置信带', 'Two-sided 90% CI')} fill="#bae0fd" stroke="none" fillOpacity={0.55} />
+                    <Area type="monotone" dataKey="ciBand" name={t('逐点双侧 90% CI', 'Pointwise two-sided 90% CI')} fill="#bae0fd" stroke="none" fillOpacity={0.55} />
                     <Line type="monotone" dataKey="upper90_ms" name={t('90% CI 上限 (UB90)', 'Upper 90% bound (UB90)')} stroke="#0284c7" strokeDasharray="3 3" strokeWidth={1.8} dot={false} />
                     <Line type="monotone" dataKey="meanDdQtc_ms" name={t('ΔΔQTcF 预测均值', 'Predicted mean ΔΔQTcF')} stroke="#0b3f6e" strokeWidth={2.5} dot={false} />
                   </ComposedChart>

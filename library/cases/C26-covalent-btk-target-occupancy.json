@@ -446,16 +446,16 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "在临床伊曲康唑（8.5× AUC）与利福平（-85% AUC）锚定后，Simcyp PBPK 能否精准预测地尔硫䓬、氟康唑、红霉素（中效抑制剂）及依法韦仑（中效诱导剂）对 BTK-320 暴露的影响，并推导出维持淋巴结占有率 ≥95% 且压低 Cmax 的精确减量规格（如 80 mg QD / 80 mg BID）？",
           "clinicalBurdenSavedZh": "以 2 项临床锚定研究 + Simcyp PBPK（外加耦合共价 BTK 周转 PD 仿真确认减量后仍保 95% 淋巴结占位）豁免 4 项独立临床 DDI 试验，直接省费 ~$5M 并缩短申报准备 12 个月。",
-          "residualRiskZh": "高首过代谢药物肠道可用度（Fg）与肝脏清除（Fh）的拆分比例对中效抑制剂敏感，若仅用口服伊曲康唑数据而缺静脉绝对生物利用度（微剂量 IV）或葡萄柚汁数据，Fg 拆分存在一定辨识度风险。"
+          "residualRiskZh": "中效抑制剂的预测取决于首过损失在肠道和肝脏间的分配。Fg 和 Fh 分别表示逃逸肠道和肝脏首过提取的比例。仅靠口服伊曲康唑相互作用数据可能无法分别辨识两者。补充静脉微剂量或选择性肠道抑制数据有助于缩小不确定性。"
         },
         "miniDecision": {
           "promptZh": "面对 BTK-320 极高的 CYP3A4 首过 DDI 敏感性（伊曲康唑 8.5× AUC），临床药理应采用哪套 PBPK 建模与标签策略？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "整合静脉微剂量绝对生物利用度（锁定 Fg/Fh 拆分）、伊曲康唑与利福平临床锚定数据校验 Simcyp PBPK + 共价 BTK 占有率模型，经 FDA MIDD 会议申请豁免中效抑制/诱导剂试验并落地 80 mg 低规格精确减量标签",
+              "label": "用静脉微剂量和口服数据估算绝对生物利用度，并在吸收和肝提取假设下评估 Fg 与 Fh。用伊曲康唑和利福平数据检验 Simcyp PBPK 与共价 BTK 占有率联立模型，在 FDA MIDD 会议上讨论中效抑制剂及诱导剂研究豁免和采用 80 mg 规格减量的方案",
               "verdict": "OPTIMAL",
-              "rationaleZh": "把 Ibrutinib 经典的 Simcyp PBPK DDI 豁免路径进一步升级：借微剂量 IV 彻底锁死肠道 Fg 与肝脏 Fh 拆分（化解高首过模型最大审评痛点），并耦合共价 BTK 占有率模拟证实减量至 80 mg BID/QD 后淋巴结占有仍 ≥95% 且 Cmax 落回安全窗。"
+              "rationaleZh": "参考伊布替尼 PBPK 先例，结合静脉微剂量和口服 PK 估计绝对生物利用度 F = Fa × Fg × Fh。区分肠道与肝脏首过损失还需额外的吸收和肝提取数据或假设。结合共价 BTK 模型评估减量至 80 mg BID 或 QD 后，淋巴结占有率能否维持 ≥95% 且 Cmax 在安全范围内。"
             },
             {
               "id": "OPT_B",
@@ -471,7 +471,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在健康受试者开展：（1）14C 微剂量 IV/口服绝对生物利用度研究（n=8）精准分解 Fa、Fg 与 Fh；（2）固定序贯伊曲康唑 200 mg QD 与利福平 600 mg QD 锚定研究（单剂减量 40 mg 防过暴露）；Simcyp PBPK 校验精度控制在 0.85–1.18 后，外推中效抑制剂（预测 AUC 增 ~3.0× → 标签减至 80 mg QD，对应淋巴结谷占有模拟 96%）与强抑制剂（联用泊沙康唑减至 40–80 mg QD 或暂停）；CMC 同步储备 80 mg 商业胶囊/片剂规格。",
+        "quantitativeDesignSpecZh": "在 8 例健康成人中结合口服与 14C 静脉微剂量测定绝对生物利用度，在实测乘积约束下改变 Fa、Fg 和 Fh。分别用伊曲康唑 200 mg QD 和利福平 600 mg QD 开展固定序列研究，BTK-320 采用减量后的单剂 40 mg。核查 Simcyp 预测与观测比（目标 0.85–1.18）。中效抑制剂情景下评估预计约 3 倍的 AUC 比及 80 mg QD 时 96% 的淋巴结谷占有率。合用泊沙康唑时评估 40–80 mg QD 或暂停。同步准备 80 mg 规格。",
         "crossFunctionalAlignmentZh": "DMPK 与定量药理在 Phase 2 通过 FDA MIDD Paired Meeting 提前获得 OCP 对 Simcyp 模型结构与中效抑制剂豁免清单的书面认可；CMC 同步锁定 80 mg 剂量成比例商业规格；医学事务编写面向血液科与心内科会诊的“BTK-320 心血管/抗真菌伴随用药速查卡”。",
         "referenceAnchor": "Ibrutinib (Imbruvica) FDA PBPK DDI Precedent (Ketoconazole 24–29× → Simcyp Moderate CYP3A Waiver); Pirtobrutinib & Venetoclax PBPK Labeling"
       },
@@ -538,7 +538,7 @@
         "pillar": "PBPK",
         "decisionQuestionZh": "如何借助 Simcyp PBPK 与机械吸收模块同步攻克两大战场：（1）高首过 CYP3A4 底物联用中效/强效抑制剂及诱导剂的分档减量矩阵；（2）弱碱盐型商业片剂在 PPI 高胃内 pH 下的无损溶出吸收？",
         "clinicalBurdenReducedZh": "复刻 Ibrutinib 与 Calquence 范式，豁免 4 项独立中效 CYP3A4 抑制/诱导临床试验及额外 H2RA 胃酸交互试验，总省费 >$6M。",
-        "dataInputsAndAssumptionsZh": "输入 14C 微剂量 IV/PO 绝对生物利用度（锁定 Fg/Fh）、临床伊曲康唑（8.5×）与利福平实测数据、盐型片剂多 pH 溶出与拉贝拉唑桥接数据。",
+        "dataInputsAndAssumptionsZh": "用 14C 微剂量 IV/PO 绝对生物利用度约束 Fa × Fg × Fh，纳入临床伊曲康唑（8.5×）与利福平实测数据、盐型片剂多 pH 溶出与拉贝拉唑桥接数据。",
         "ichM15CredibilityRiskZh": "高风险（高首过药物 Fg/Fh 拆分对中效抑制预测极敏感）；需在 FDA MIDD Paired Meeting 展示微剂量 IV 锚定后的严格 Guest 校验与敏感性区间。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
@@ -581,7 +581,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your CYP3A4 moderate-inhibitor dose reduction (80 mg QD with diltiazem/fluconazole) relies on Simcyp PBPK calibrated to itraconazole. Verify how gut vs hepatic extraction (Fg vs Fh) was separated and whether Japanese CYP3A5/body-weight differences affect steady-state safety.",
         "reviewerConcernZh": "PMDA 对高首过 CYP3A4 底物仅靠口服强抑制剂即外推中效抑制剂的 PBPK 预测持高度审慎态度，重点审查肠道首过 Fg 拆分准确性及日本人群体格/CYP3A5 表达差异。",
-        "rebuttalStrategyZh": "呈报专门开展的 14C 微剂量 IV/PO 绝对生物利用度数据以实验性锁死 Fg 与 Fh（消除纯口服拟合的辨识度退化），展示 Simcyp 对伊曲康唑与利福平实测数据的双端高精度校验，并提交体外重组 CYP3A4 vs CYP3A5 代谢比例（证明 CYP3A5 贡献 <10%）及亚裔/欧美 PopPK 无种族差异报告，同时在共价周转模型中证实 80 mg QD 联用中效抑制剂时仍维持 96% 淋巴结占位。",
+        "rebuttalStrategyZh": "呈报专门开展的 14C 微剂量 IV/PO 绝对生物利用度数据以约束 Fg 与 Fh（减少仅用口服数据拟合的不确定性），展示 Simcyp 对伊曲康唑与利福平实测数据的双端高精度校验，并提交体外重组 CYP3A4 vs CYP3A5 代谢比例（证明 CYP3A5 贡献 <10%）及亚裔/欧美 PopPK 无种族差异报告，同时在共价周转模型中证实 80 mg QD 联用中效抑制剂时仍维持 96% 淋巴结占位。",
         "fallbackPlanZh": "若 PMDA 要求对中效 CYP3A 抑制剂提供额外临床实测锚定，可于日本/全球快速补做一项小样本单序列氟康唑（n=12）临床校验研究以彻底巩固 PBPK 可信度。"
       }
     ],
@@ -589,7 +589,7 @@
       "studyTitle": "BTK-320-203: Commercial Salt-Form Tablet BE/PPI/Food + BTK Occupancy Bridge Coupled with Randomized 160 mg BID vs 320 mg QD Lymph-Node Occupancy Optimization",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "一次性打通商业盐型片剂对早期胶囊的 BE、解除 PPI 禁忌、餐食无限制标签，并确立主 III 期 160 mg BID 与备选 320 mg QD 的双方案淋巴结占有率与脱靶安全证据链。",
-      "designSummaryZh": "双研究协同包：Study A 为健康成人多模块交叉生物药剂学研究（盐型片 vs 胶囊 BE、拉贝拉唑 PPI 共服、高脂餐及同步 PBMC BTK 占有率，辅以微剂量 IV 锚定 Fg/Fh）；Study B 为 CLL/MCL 患者 1:1 随机开放 160 mg BID vs 320 mg QD 剂量优化队列（内嵌配对淋巴结活检与血小板聚集 PD 子研究）。",
+      "designSummaryZh": "双研究协同包：Study A 为健康成人多模块交叉生物药剂学研究（盐型片 vs 胶囊 BE、拉贝拉唑 PPI 共服、高脂餐及同步 PBMC BTK 占有率，辅以微剂量 IV 估算绝对生物利用度）；Study B 为 CLL/MCL 患者 1:1 随机开放 160 mg BID vs 320 mg QD 剂量优化队列（内嵌配对淋巴结活检与血小板聚集 PD 子研究）。",
       "cohortsAndSampleSizeZh": "Study A：N=56 健康成人（BE 模块 n=32 四周期重复交叉 + PPI/高脂餐模块 n=24 三周期交叉）+ n=8 微剂量 IV 绝对生物利用度；Study B：N=80 例复发/难治 CLL/MCL 患者（160 mg BID n=40 vs 320 mg QD n=40，其中每臂 n=8 完成基线及 C1D15 谷前配对淋巴结活检）。",
       "pkSamplingAndBioanalysisZh": "Study A 采血 0–48h（LC-MS/MS LLOQ 0.2 ng/mL）并同步测 4/12/24h PBMC 游离/总 BTK；Study B 于 C1D1 与稳态 C1D15 采集 0–12h/24h 密集 PK、冷洗涤防离体结合的配对淋巴结与 PBMC 游离 BTK 探针 ELISA、全血胶原诱导血小板聚集测试及每月 ECG/动态血压。",
       "goNoGoCriteriaZh": "Study A Go：盐型片空腹及联用拉贝拉唑后 AUC GMR 90% CI 落入 80%–125%（或临床等效窗）且餐后/空腹 PBMC BTK 占有率均 ≥98%；Study B Go：160 mg BID 淋巴结谷占有中位数 ≥98% 且 Grade ≥2 出血/房颤率低于 320 mg QD，确认其为主 III 期方案，同时若 320 mg QD 淋巴结谷占有 ≥94% 且安全可控则同步纳入 USPI 双方案申请包。",

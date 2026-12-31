@@ -380,7 +380,7 @@
         "provenanceBasisZh": "源自经口吸入干粉制剂（DPI）在重度哮喘/COPD 患者中因吸气肌力下降导致低 PIFR（30–40 L/min），引发装置解聚变差与 MMAD 变粗的真实临床药理挑战（Wixela Inhub P50 & Drescher 2023）。",
         "titleZh": "哮喘患者吸气流量从 65 降至 35 L/min 时，深肺沉积量会减半吗？",
         "titleEn": "Can lower inspiratory flow in asthma (35 vs 65 L/min) halve deep lung deposition from a dry powder inhaler?",
-        "triggerContextZh": "健康志愿者在 65 L/min 吸气流速下肺部沉积良好，但 CMC 多流速 NGI 体外级联测试显示：当吸气峰流速降至重度哮喘急性期常见的 30–35 L/min 时，当前高阻力 DPI 装置的微粉解聚效率下滑，MMAD 从 3.0 µm 涨至 4.6 µm，深部肺泡沉积（FPF）下降 40%！",
+        "triggerContextZh": "健康志愿者在吸气流速 65 L/min 时肺部沉积良好。在 30–35 L/min 的 NGI 体外试验中，高阻力 DPI 的微粉解聚变差，MMAD 从 3.0 µm 升至 4.6 µm，细颗粒分数（FPF）下降 40%。该结果不能直接量化重度哮喘患者的肺泡沉积。",
         "downstreamCascadeZh": "若未在 Phase 1b/2 前识别并校正低 PIFR 流速依赖性，重度哮喘患者（最需要这款药的核心目标人群！）将实际陷入欠剂量失效与更高口咽沉积（刺激咳嗽/声音嘶哑）的双重困境！",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
@@ -412,7 +412,7 @@
               "id": "OPT_C",
               "label": "不做任何装置优化也不做桥接，直接要求重度哮喘患者每次连吸双倍剂数硬补沉积损失",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "连吸双倍粗颗粒（4.6 µm）会使口咽与中央大气道沉积暴增 2 倍以上，大幅推高吞咽系统吸收、喉刺激与咳嗽支气管痉挛风险！"
+              "rationaleZh": "当 MMAD 为 4.6 µm 时，将吸入剂量加倍可能增加口咽与中央大气道沉积。应检验沉积量超过原来 2 倍的预测，并评估吞咽部分对全身暴露的贡献以及喉部刺激、咳嗽和支气管痉挛风险。"
             }
           ]
         },
@@ -429,7 +429,7 @@
         "titleZh": "能否按体重将兔玻璃体腔给药的 NOAEL 放大 20 倍？",
         "titleEn": "Can an intravitreal rabbit NOAEL be scaled twentyfold by body weight? Assess the injection volume limit before the IND",
         "triggerContextZh": "受 INH-104 局部肺重缩放启发，公司眼科团队紧急请教同一位 Principal PMx：其玻璃体腔（IVT）注射蛋白新药在新西兰白兔（3 kg，玻璃体 1.5 mL）与食蟹猴（4.5 kg，玻璃体 2.0 mL）的 NOAEL 分别为 1.5 mg/眼与 2.0 mg/眼（6 mg/眼见一过性眼内炎与视网膜电图 ERG 波动）；外包 CRO 竟按体重差推算人眼等效 NOAEL 高达 30 mg/眼，且计划单针注射 200 µL 药液！",
-        "downstreamCascadeZh": "成人眼球玻璃体密闭容积仅 4.0 mL（仅比食蟹猴大 2.0 倍、比兔大 2.7 倍！），按体重放大 20 倍会把人眼内瞬时浓度推高 10 倍直接致盲；且单次向 4.0 mL 刚性眼球内注入 200 µL 液体会令眼内压（IOP）瞬间飙升 >50 mmHg 引发视网膜中央动脉阻塞失明！",
+        "downstreamCascadeZh": "成人玻璃体容积约 4.0 mL，约为食蟹猴的 2.0 倍、兔的 2.7 倍。若将猴剂量按体重放大 20 倍，初始眼内浓度可能达到猴的 10 倍。一次注入 200 µL 还可能使眼压短时升至 50 mmHg 以上，影响视网膜灌注并危及视力。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -448,11 +448,11 @@
               "id": "OPT_A",
               "label": "按兔与成人 23 倍体重比换算人等效 NOAEL 为 35 mg/眼，除以 10 倍安全系数以 3.5 mg/眼（200 µL 推注）起步",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "玻璃体为密闭独立隔室，3.5 mg/眼已直逼 4.0 mg/眼真实人局部 NOAEL 边际，且 200 µL 注射体积会引发急性高压性视神经缺血失明！"
+              "rationaleZh": "3.5 mg/眼接近外推参考量 4.0 mg/眼，该参考量并非人体实测 NOAEL。注射 200 µL 还可能引起眼压急剧升高，影响眼部灌注。"
             },
             {
               "id": "OPT_B",
-              "label": "严格按玻璃体解剖容积比缩放（成人 4.0 mL / 食蟹猴 2.0 mL = 2.0×，人局部等效 NOAEL 仅 4.0 mg/眼），叠加 10× 安全系数锁定 0.4–0.5 mg/眼起步（爬坡 0.5 → 1.0 → 2.0 → 4.0 mg/眼），单针体积严控在 50 µL（极限 ≤100 µL）并强制给药后 30 分钟眼压（IOP）+ 裂隙灯/OCT/视网膜电图监控及超严内毒素放行标准",
+              "label": "按玻璃体容积比（成人 4.0 mL，食蟹猴 2.0 mL）折算，局部 NOAEL 对应 4.0 mg/眼。起始剂量 0.4–0.5 mg/眼分别对应 10 倍至 8 倍的安全系数。示例递增方案为 0.5、1.0、2.0、4.0 mg/眼。单次注射 50 µL，上限 100 µL，给药后 30 分钟测眼压，安排裂隙灯、OCT 和视网膜电图检查并严格控制内毒素",
               "verdict": "OPTIMAL",
               "rationaleZh": "本练习假设容积比为 2.0×，注射体积上限为 50–100 µL。需核查眼用内毒素限度和具体产品的局部耐受性。可参考 Eylea HD 与 Vabysmo（P29）向 FDA 说明设计依据。"
             },
@@ -460,7 +460,7 @@
               "id": "OPT_C",
               "label": "为避开眼内压风险，将 200 µL 药液分 4 次在 1 小时内连续 4 针扎进同一只眼睛玻璃体腔",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "连续多次眼球穿刺将成倍放大感染性眼内炎、玻璃体出血与视网膜脱离风险，应通过 CMC 提高制剂浓度把单针体积压入 50–70 µL。"
+              "rationaleZh": "反复眼球穿刺可能增加感染性眼内炎、玻璃体出血和视网膜脱离的风险。可评估提高制剂浓度后能否将单次注射体积控制在 50–70 µL，并核查制剂性质与眼部安全性。"
             }
           ]
         },

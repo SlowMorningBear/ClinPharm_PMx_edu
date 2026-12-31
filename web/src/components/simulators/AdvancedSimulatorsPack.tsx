@@ -95,7 +95,7 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
               </div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-xs font-semibold text-slate-700">{t('不同 MIC 下的群体 PTA (%)', 'Population PTA by MIC (%)')}</div>
+              <div className="mb-1 text-xs font-semibold text-slate-700">{t('不同 MIC（mg/L）下的群体 PTA (%)', 'Population PTA (%) by MIC (mg/L)')}</div>
               <div className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={res.ptaCurve}>
@@ -149,13 +149,13 @@ export const LaiFlipFlopSimulator: React.FC<{ showDiary?: boolean }> = ({ showDi
           <div className="grid gap-3 min-[480px]:grid-cols-3">
             <KpiCard label={t('表观终末半衰期', 'Apparent terminal half-life')} value={t(`${res.apparentHalfLife_days} 天`, `${res.apparentHalfLife_days} days`)} tone="indigo" sub={rateLabel} />
             <KpiCard label={t('末次给药前浓度', 'Concentration before the final injection')} value={`${res.preLastDose_ngMl} ng/mL`} tone="indigo" sub={`4×PA-IC90 = ${4 * inp.paIc90_ngMl} ng/mL`} />
-            <KpiCard label={t('停药后模拟长尾窗口', 'Modeled tail after discontinuation')} value={t(`${res.daysInResistanceTail} 天`, `${res.daysInResistanceTail} days`)} tone="amber" sub={t('300 天内处于 [0.5, 4) × PA-IC90 的天数', 'Days in [0.5, 4) × PA-IC90 over 300 days')} />
+            <KpiCard label={t('停药后模拟长尾窗口', 'Modeled tail after discontinuation')} value={t(`${res.daysInResistanceTail} 天`, `${res.daysInResistanceTail} days`)} tone="amber" sub={t('首次停针后第 1–300 天内落在 [0.5, 4) × PA-IC90 的天数', 'Days in [0.5, 4) × PA-IC90 on days 1–300 after the first omitted injection')} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-xs font-semibold text-slate-700">{t('长效注射 Q8W×', 'Long-acting injections Q8W ×')}{inp.nDosesBeforeStop} {t('后停药（第', 'then stop (no doses from day')} {inp.nDosesBeforeStop * 56} {t('天起不再给药） · 吸收半衰期', 'onward) · Absorption half-life')} {inp.absorptionHalfLife_days} {t('天', 'days')}</div>
             {showDiary && (
               <p className="mb-2 text-xs text-slate-600">
-                {t('第 0 天首次注射，末次在第', 'First dose on day 0, last on day')} {(inp.nDosesBeforeStop - 1) * 56}{t(' 天。长尾指标统计第', '. The tail counts daily readings from day')} {inp.nDosesBeforeStop * 56 + 1} {t('至', 'to')} {inp.nDosesBeforeStop * 56 + 300}{t(' 天的逐日读数。曲线每 7 天显示一个点，不用于直接计数。', '. The curve samples every 7 days, so use the daily series to count.')}
+                {t('第 0 天首次注射，末次在第', 'First dose on day 0, last on day')} {(inp.nDosesBeforeStop - 1) * 56}{t(' 天。长尾指标统计第', '. The tail counts daily readings from day')} {inp.nDosesBeforeStop * 56 + 1} {t('至', 'to')} {inp.nDosesBeforeStop * 56 + 300}{t(' 天的逐日读数。曲线每 7 天显示一个点，不用于直接计数。', '. The weekly plot cannot reproduce the daily count.')}
               </p>
             )}
             <div className="h-56">
@@ -200,13 +200,13 @@ export const TgiOsJointSimulator: React.FC = () => {
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <Slider label={t('治疗组肿瘤杀伤速率 kd', 'Tumor kill rate on treatment (kd)')} value={inp.killRateKd_perWeek} {...sliderDomains.tgi_os_joint.killRateKd_perWeek} onChange={(v) => setInp((p) => ({ ...p, killRateKd_perWeek: v }))} />
           <Slider label={t('治疗组净生长速率 kg', 'Tumor growth rate on treatment (kg)')} value={inp.growthRateKg_perWeek} {...sliderDomains.tgi_os_joint.growthRateKg_perWeek} onChange={(v) => setInp((p) => ({ ...p, growthRateKg_perWeek: v }))} />
-          <Slider label={t('耐药衰减速率 λ', 'Rate of loss of drug effect (λ)')} value={inp.resistanceLambda_perWeek} {...sliderDomains.tgi_os_joint.resistanceLambda_perWeek} onChange={(v) => setInp((p) => ({ ...p, resistanceLambda_perWeek: v }))} />
+          <Slider label={t('药效随耐药衰减的速率 λ', 'Rate of loss of drug effect (λ)')} value={inp.resistanceLambda_perWeek} {...sliderDomains.tgi_os_joint.resistanceLambda_perWeek} onChange={(v) => setInp((p) => ({ ...p, resistanceLambda_perWeek: v }))} />
           <Slider label={t('对照组生长速率 kg,ctrl', 'Control growth rate kg,ctrl')} value={inp.controlKg_perWeek} {...sliderDomains.tgi_os_joint.controlKg_perWeek} onChange={(v) => setInp((p) => ({ ...p, controlKg_perWeek: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
             <KpiCard label={t('Week 8 肿瘤变化', 'Week 8 tumor change')} value={`${res.week8TsrPct}%`} tone={res.week8TsrPct <= -20 ? 'emerald' : 'amber'} sub={t('早期药效预测指标', 'Early response predictor')} />
-            <KpiCard label={t('最佳缩瘤深度 Nadir', 'Maximum shrinkage from baseline')} value={`${res.nadirChangePct}%`} tone="indigo" sub={t(`相对基线 ${inp.baselineTumor_mm} mm`, `From ${inp.baselineTumor_mm} mm at baseline`)} />
+            <KpiCard label={t('最低点相对基线变化', 'Change from baseline at nadir')} value={`${res.nadirChangePct}%`} tone="indigo" sub={t(`相对基线 ${inp.baselineTumor_mm} mm`, `From ${inp.baselineTumor_mm} mm at baseline`)} />
             <KpiCard label={t('OS HR 教学值', 'Illustrative OS HR')} value={`${res.predictedOsHr}`} tone={res.predictedOsHr <= 0.78 ? 'emerald' : 'rose'} sub={t('假设系数，未拟合', 'Assumed coefficients, no fit')} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -400,7 +400,7 @@ export const CnsBbbPetRoSimulator: React.FC = () => {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <Slider label={t('血浆游离浓度 Cu,plasma', 'Free plasma concentration Cu,plasma')} value={inp.unboundPlasmaConc_nM} {...sliderDomains.cns_bbb_pet_ro.unboundPlasmaConc_nM} onChange={(v) => setInp((p) => ({ ...p, unboundPlasmaConc_nM: v }))} />
-          <Slider label={t('脑组织真实分配比 Kp,uu,brain (P-gp外排)', 'Unbound brain partition coefficient (Kp,uu,brain)')} value={inp.kpUuBrain} {...sliderDomains.cns_bbb_pet_ro.kpUuBrain} onChange={(v) => setInp((p) => ({ ...p, kpUuBrain: v }))} />
+          <Slider label={t('脑内与血浆游离浓度比 Kp,uu,brain', 'Unbound brain partition coefficient (Kp,uu,brain)')} value={inp.kpUuBrain} {...sliderDomains.cns_bbb_pet_ro.kpUuBrain} onChange={(v) => setInp((p) => ({ ...p, kpUuBrain: v }))} />
           <Slider label={t('脑脊液 CSF 替代比', 'CSF-to-unbound plasma ratio')} value={inp.csfToPlasmaRatio} {...sliderDomains.cns_bbb_pet_ro.csfToPlasmaRatio} onChange={(v) => setInp((p) => ({ ...p, csfToPlasmaRatio: v }))} />
           <Slider label={t('脑内靶受体 Ki', 'Brain target Ki')} value={inp.receptorKi_nM} {...sliderDomains.cns_bbb_pet_ro.receptorKi_nM} onChange={(v) => setInp((p) => ({ ...p, receptorKi_nM: v }))} />
         </div>
@@ -453,12 +453,12 @@ export const BlqM3TvcSimulator: React.FC = () => {
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
-            <KpiCard label={t('M1 丢弃 BLQ 误估 t1/2', 'M1 half-life after excluding BLQ data')} value={`${res.m1DropHalfLife_hr} h`} tone="rose" sub={t(`高估偏差 +${res.m1BiasPct}%!`, `Overestimate +${res.m1BiasPct}%`)} />
+            <KpiCard label={t('M1 丢弃 BLQ 误估 t1/2', 'Illustrative M1 half-life after excluding BLQ data')} value={`${res.m1DropHalfLife_hr} h`} tone="rose" sub={t(`高估偏差 +${res.m1BiasPct}%!`, `Overestimate +${res.m1BiasPct}%`)} />
             <KpiCard label={t('Beal M3 似然法 t1/2', 'Illustrative M3 half-life')} value={`${res.m3LikelihoodHalfLife_hr} h`} tone="emerald" sub={t(`真值 ${inp.trueHalfLife_hr} h（公式演示，未拟合）`, `True value ${inp.trueHalfLife_hr} h (formula only, no fit)`)} />
-            <KpiCard label={t('朴素 vs 校正 OS HR', 'Naive vs adjusted OS HR')} value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub={t('校正值为教学设定', 'Illustrative adjusted value')} />
+            <KpiCard label={t('OS HR（Q4/Q1）未校正值与假设校正值', 'OS HR (Q4 vs Q1), naive and assumed adjusted')} value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub={t('校正值固定为 0.94，未拟合生存数据', 'Adjusted value fixed at 0.94 without fitting survival data')} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-1 text-xs font-semibold text-slate-700">{t('免疫治疗暴露四分位中位 OS：未校正示意（红）vs 假设平台（绿）', 'Median OS by immunotherapy exposure quartile. Red for unadjusted values, green for the assumed plateau.')}</div>
+            <div className="mb-1 text-xs font-semibold text-slate-700">{t('按免疫治疗暴露四分位分组的中位 OS（月）：未校正示意（红）vs 假设平台（绿）', 'Median OS (months) by immunotherapy exposure quartile. Red for unadjusted values, green for the assumed plateau.')}</div>
             <div className="h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={res.quartileChart}>

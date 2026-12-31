@@ -19,13 +19,13 @@ ROUTES = {
     'case/C105/act1': '中文场景导读与核心矛盾',
     'case/C105/act2': '做出你的战略决策',
     'case/C105/act3': '已载入本案专属参数',
-    'case/C105/act4': 'Sponsor Position',
+    'case/C105/act4': '申办方立场',
     'case/C105/act5': '下载原始表格 CSV',
     'campaign': '复制开局链接',
     'sandbox': '切换模拟器',
     'sandbox/organ_impairment_label': '清除路径、蛋白结合与安全窗参数',
     'sandbox/pmx_clinic': 'QC-01',
-    'vault': '常见踩坑',
+    'vault': '常见误区',
 }
 
 EN_ROUTES = dict(zip(ROUTES, (

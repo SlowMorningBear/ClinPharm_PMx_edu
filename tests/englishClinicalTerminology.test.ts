@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { simulateProtacDegrader } from '../web/src/engine/pkpd/biologicsSpecialPop';
 import { compileEnglish } from '../scripts/validate_english';
 import { GuidanceSchema, PlaybookSchema, PrecedentSchema, VerificationLedgerSchema } from '../library/schema/schemas';
 
@@ -94,6 +95,16 @@ describe('clinical terminology and references in the English edition', () => {
     expect(checkPair('BLA 761195，ICH M10', 'ICH M10 and BLA #761195')).toEqual([]);
   });
 
+  it('shows the same English titles on case pages and in Chinese subtitles', () => {
+    for (const lesson of records('cases')) {
+      const { strings } = read('english/cases/' + lesson.id + '.json');
+      expect(strings.titleZh, lesson.id).toBe(lesson.titleEn);
+      for (const [i, issue] of lesson.programDossier.lifecycleIssues.entries()) {
+        expect(strings[`programDossier.lifecycleIssues.${i}.titleZh`], issue.issueId).toBe(issue.titleEn);
+      }
+    }
+  });
+
   it('checks each localized field across all cases and reference collections', () => {
     const problems: string[] = [];
     const check = (source: unknown, name: string) =>
@@ -114,6 +125,54 @@ describe('case calculations in both languages', () => {
     const source = read('cases/' + file);
     return [source.programDossier, compileEnglish(source, 'cases/' + id).programDossier];
   }
+
+  it('C13 uses the simulator peak and separates food effects by formulation', () => {
+    const source = read('cases/' + readdirSync('library/cases').find(f => f.startsWith('C13-')));
+    const preset = source.act3Quantitative.simulatorPreset.params;
+    const result = simulateProtacDegrader(preset);
+    expect(result.hookPeakConc_nM).toBe(Math.sqrt(preset.kdTarget_nM * preset.kdE3_nM));
+    expect(simulateProtacDegrader({ ...preset, cooperativityAlpha: 1 }).series).toEqual(result.series);
+    for (const { lifecycleIssues: issues } of dossiers('C13')) {
+      const rationale = issues[0].miniDecision.options[0].rationaleZh;
+      expect(rationale).toContain(result.hookPeakConc_nM + ' nM');
+      expect(rationale).toMatch(/归一化|normalization/i);
+      expect(rationale).not.toMatch(/18–50|CRBN[ ]*[/÷][ ]*α/);
+      for (const term of ['4.2', String(preset.foodMultiplier), 'SDD', 'ASD']) {
+        expect(issues[1].triggerContextZh).toContain(term);
+      }
+    }
+  });
+
+  it('C76 separates renal transporter screening ratios from CYP inhibition', () => {
+    for (const { lifecycleIssues: issues } of dossiers('C76')) {
+      const spec = issues[1].quantitativeDesignSpecZh;
+      expect(spec).toMatch(/Cmax,u\/Ki,u[^。]*?0\.02/);
+      expect(spec).toContain('Cmax,u/IC50,u');
+      expect(spec).toMatch(/OAT1\/3.{1,10}OCT2.{1,18}0\.1|0\.1 for OAT1\/3 and OCT2/);
+      expect(spec).toMatch(/MATE1\/MATE2-K.{1,6}0\.02|0\.02 for MATE1\/MATE2-K/);
+    }
+  });
+
+  it('C76 flags the inconsistency between partial and steady-state M4 fractions', () => {
+    // The full denominator cannot be smaller than the first 48 hours of total AUC.
+    const upperBound = 6.5 / 0.46;
+    expect(upperBound).toBeLessThan(16.5);
+    for (const { lifecycleIssues: issues } of dossiers('C76')) {
+      const spec = issues[3].quantitativeDesignSpecZh;
+      for (const term of ['46%', '6.5%', upperBound.toFixed(1) + '%', '16.5%']) expect(spec).toContain(term);
+      expect(spec).toMatch(/无法解释|does not explain/);
+    }
+  });
+
+  it('C104 reports both safety factors for the suggested ocular starting doses', () => {
+    for (const { lifecycleIssues: issues } of dossiers('C104')) {
+      const proposal = issues[2].miniDecision.options[1].label;
+      for (const dose of [0.4, 0.5]) {
+        expect(proposal).toContain(String(dose));
+        expect(proposal.split('0.5')[1]).toContain(String(4 / dose));
+      }
+    }
+  });
 
   it('C25 separates the single-test event approximation from adjusted design power', () => {
     // Schoenfeld, equal allocation. Integrate the shifted normal over both tails.
@@ -202,6 +261,87 @@ describe('case calculations in both languages', () => {
       expect(text).toContain((375 / 720 * 100).toFixed(1) + '%');
       expect(text).toMatch(/超过|exceeds/);
       expect(text).toContain('AUC');
+    }
+  });
+});
+
+describe('bilingual source summaries and quantitative claims', () => {
+  const zh = records('precedents').map(item => PrecedentSchema.parse(item));
+  const en = compileEnglish(zh, 'precedents');
+  const pair = (id: string) => [zh, en].map(list => list.find(p => p.id.startsWith(id + '-'))!);
+
+  it('localizes the indication and regimen on every card and keeps dose quantities paired', () => {
+    // Keep multiplicity. A second product may use the same strength at a different interval.
+    const quantities = (s: string) => s.replace(/(?<=\d),(?=\d{3}\b)/g, '').normalize('NFKC')
+      .match(/(?:[<>≥≤±]?[0-9]+(?:\.[0-9]+)?(?:–[0-9]+(?:\.[0-9]+)?)?\s*(?:mg|μg|kg|g|mL|GBq|mCi|vg|ng)\b)/gu)
+      ?.map(x => x.replaceAll(' ', '')).sort() ?? [];
+    expect(zh).toHaveLength(58);
+    for (const [i, source] of zh.entries()) {
+      expect(en[i].id).toBe(source.id);
+      for (const field of ['indication', 'approvedRegimen'] as const) {
+        expect(source[field], source.id).toMatch(/\p{Script=Han}/u);
+        expect(en[i][field], source.id).not.toMatch(/\p{Script=Han}/u);
+        expect(quantities(source[field]), source.id).toEqual(quantities(en[i][field]));
+      }
+    }
+  });
+
+  it('keeps the two injection windows and the direction of the CYP3A interaction distinct', () => {
+    const [cn, us] = pair('P21');
+    expect(cn.regulatoryResolutionZh).toMatch(/Cabenuva.*7 天.*Sunlenca.*26 周.*±2 周.*28 周/);
+    expect(us.regulatoryResolutionZh).toMatch(/Cabenuva.*±7 days.*Sunlenca.*26 weeks.*±2 weeks.*28 weeks/);
+    expect(cn.fdaChallengeZh).toMatch(/诱导剂.*9 个月.*底物暴露可能升高/);
+    expect(us.fdaChallengeZh).toMatch(/inducers.*substrates.*9 months.*increase/);
+  });
+
+  it('distinguishes the 2022 mavacamten initiation advice from interruption and discontinuation', () => {
+    const [cn, us] = pair('P37').map(p => p.keyQuantitativeFacts[2].value);
+    expect(cn).toMatch(/<55%.*不建议.*<50%.*暂停.*2.5 mg.*两次.*永久停药/);
+    expect(us).toMatch(/not recommended.*<55%.*Interrupt.*<50%.*permanently.*twice.*2.5 mg/);
+  });
+
+  it('uses the exact M10 fraction of pairs with the pair mean as denominator', () => {
+    for (const p of pair('P42')) {
+      const value = p.keyQuantitativeFacts[0].value;
+      for (const term of ['10%', '1,000', '5%', '2/3', '±20%', '±30%']) expect(value).toContain(term);
+      expect(value).toMatch(/均值|mean/);
+      expect(p.approvedRegimen + value).not.toContain('67%');
+    }
+  });
+
+  it('keeps the week 28 VALOR analysis populations and uncertainty identifiable', () => {
+    for (const p of pair('P35')) {
+      const [, primary, biomarker] = p.clinicalPharmacologyHighlightsZh;
+      expect(primary).toMatch(/mITT.*ALSFRS-R.*1\.2.*−3\.2.*5\.5/);
+      expect(biomarker).toMatch(/ITT.*0\.45.*1\.12.*0\.40.*mITT.*0\.33/);
+    }
+  });
+
+  it('identifies shared source documents and separates program information from guidance', () => {
+    const cards = records('guidances').map(item => GuidanceSchema.parse(item));
+    for (const edition of [cards, compileEnglish(cards, 'guidances')]) {
+      const [first, second, center] = ['G23', 'G47', 'G46'].map(k => edition.find(item => item.id.startsWith(k + '-'))!);
+      expect(first.citations[0].url).toBe(second.citations[0].url);
+      expect(first.effectiveDate).toBe(second.effectiveDate);
+      expect(second.summaryZh).toMatch(/G23.*G47/);
+      expect(center.status).toBe('Program overview');
+      expect(center.citations[0].url).toContain('/about-fda/');
+    }
+  });
+
+  it('keeps bilingual team examples consistent with the study limitations', () => {
+    const source = records('playbooks').map(item => PlaybookSchema.parse(item));
+    const translated = compileEnglish(source, 'playbooks');
+    for (const [i, team] of source.entries()) {
+      for (const [j, scenario] of team.commonFrictionPoints.entries()) {
+        const english = translated[i].commonFrictionPoints[j].examplePhraseEn;
+        expect(scenario.examplePhraseEn).toMatch(/\p{Script=Han}/u);
+        expect(english).not.toMatch(/\p{Script=Han}|100% usable|slope is flat/iu);
+      }
+    }
+    for (const teams of [source, translated]) {
+      expect(teams.find(t => t.id.startsWith('PB06-'))!.commonFrictionPoints[0].examplePhraseEn)
+        .toMatch(/未达到统计学显著性|not statistically significant/);
     }
   });
 });

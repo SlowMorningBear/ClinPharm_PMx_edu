@@ -386,7 +386,7 @@
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "依据 ICH M12（2024）对循环活性/高丰度代谢物（≥25% 母药或 ≥10% 总药物相关暴露）必须开展体外 DDI 潜能评价的明确规定。",
+        "provenanceBasisZh": "ICH M12（2024）第 2.3.2 节指出，即使母药不太可能产生临床相关抑制，也应考虑代谢物的抑制作用。实用筛查条件为代谢物总 AUC ≥母药 AUC 的 25%，且占循环中药物相关物质的比例 ≥10%。作为底物的相互作用风险另行评估。",
         "titleZh": "M4 暴露达到原形药的 25% 以上时，如何按 ICH M12 评估相互作用潜力？",
         "titleEn": "Assessing M4 interaction potential under ICH M12 when metabolite exposure reaches ≥25% of parent exposure",
         "triggerContextZh": "M4 稳态暴露达母药的 26%（且极性更高、游离分数为母药 2.5 倍），团队原本只对母药 IMX-760 做了 CYP 和转运体抑制筛查，忽略了极性更高的 M4 可能是肾脏转运体 OAT3 / MATE1 或 CYP2C8 的强效抑制剂！",
@@ -414,17 +414,17 @@
               "id": "OPT_B",
               "label": "因为母药已全部通过体外 DDI 阴性筛查，可直接豁免所有代谢物的体外酶和转运体 DDI 评价",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ICH M12（2024）明确规定：凡活性代谢物或极性低于母药且 ≥25% 母药暴露（或极性高于母药且 ≥100% 母药，但本案 M4 具备强药理活性且游离峰浓显著），均须独立评估其作为抑制剂与底物的 DDI 潜力！"
+              "rationaleZh": "不能仅凭极性判断。按极性分别与母药暴露的 25% 和 100% 比较，不能替代 ICH M12 抑制剂筛查的联合条件。对活性代谢物 M4，另需评估生成与消除途径对相互作用的影响，以及拟开展的临床研究能否覆盖相关 M4 暴露。"
             },
             {
               "id": "OPT_C",
-              "label": "按 ICH M12 立即对 M4 开展全套 CYP 可逆/时间依赖抑制及主要肝肾转运体（OAT1/3、OCT2/MATE、OATP1B）体外筛查，结合 M4 实测 Cmax,u 构建母药+M4 联合 PBPK 模型评价净 DDI 风险",
+              "label": "结合 ICH M12，本项目拟立即筛查 M4 对 CYP 的可逆和时间依赖性抑制以及对主要肝肾转运体（OAT1/3、OCT2、MATE、OATP1B）的抑制。用实测 M4 Cmax,u 和母药与 M4 的联立 PBPK 模型评估净 DDI 风险",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完整契合 ICH M12 对高丰度活性代谢物的双通道 DDI 评价要求，且将母药与 M4 纳入同一 PBPK 框架可同时预测 DDI 对「总游离活性当量」的真实净影响。"
+              "rationaleZh": "分别评估 M4 作为潜在抑制剂和底物的相互作用风险。若相对效价和效应可加性假设有依据，可用母药与 M4 联立 PBPK 模型估计总游离活性当量的净变化。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "按 ICH M12 阈值校验 M4 的 Cmax,u,M4 / Ki,u（CYP ≥0.02、OAT1/3/OCT2/MATE ≥0.1）；并用 PBPK 模拟强效 CYP2C9 抑制剂（如氟康唑）下母药升高与 M4 下降的双向抵消效应。",
+        "quantitativeDesignSpecZh": "按 ICH M12 筛查 M4 的全身 CYP 可逆抑制时，将 Cmax,u/Ki,u 与 0.02 比较。肾转运体采用 Cmax,u/IC50,u，OAT1/3 和 OCT2 的筛查界值为 0.1，MATE1/MATE2-K 为 0.02。用 PBPK 模拟氟康唑抑制 CYP2C9 的情景，核查母药暴露升高能否抵消 M4 暴露降低。",
         "crossFunctionalAlignmentZh": "DMPK 与临床药理联合签发 M4 体外 DDI 补测清单，在 Phase 2 方案锁定伴随用药排除/谨慎合用清单前完成读出。",
         "referenceAnchor": "ICH M12 Drug Interaction Studies (2024); FDA MIST Guidance (2020)"
       },
@@ -485,7 +485,7 @@
         "titleZh": "半衰期为 48 小时的 M4 在单次放射性标记给药后占比为 6.5%，如何与稳态结果比较？",
         "titleEn": "Why M4 with a 48-hour half-life may account for 6.5% after a single radiolabeled dose and 16.5% at steady state",
         "triggerContextZh": "人体单次给药 [14C]-hADME 质量平衡研究中，M4 占 0–48 小时总放射性暴露的 6.5%。不能据此认定稳态下 M4 低于 MIST 的 10% 参考界值。母药半衰期为 10 小时，而 M4 为 48 小时（R_ac ≈3.4 倍）。决定是否取消代谢物毒理研究前，应核查 48 小时后的暴露贡献。",
-        "downstreamCascadeZh": "若盲信单次 [14C]-hADME 截断的 6.5% 而中止 M4 毒理，待 NDA 审评时 FDA 核对稳态 MAD 数据发现稳态占比实为 16.5%，将直接下发拒绝受理（RTF）或完全回复函（CRL）！",
+        "downstreamCascadeZh": "若仅依据单次给药后 48 小时内的 6.5% 就停止评估，可能遗漏稳态占比为 16.5% 的 M4 的安全性问题，并在申报时留下证据缺口。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Regulatory Affairs / FDA",
@@ -493,9 +493,9 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "当长半衰期代谢物在单次 [14C]-hADME 与多次稳态 MAD 中占比显著分化时，FDA MIST 究竟以哪一个口径为准？",
-          "clinicalBurdenSavedZh": "避免因误读单次 hADME 数据贸然取消必要毒理而导致 NDA 阶段遭遇灾难性 CRL。",
-          "residualRiskZh": "须确保单次 hADME 采血时长覆盖 ≥5 个 M4 半衰期（≥240 小时）并用 PopPK 叠加外推精确对账稳态占比。"
+          "questionAnsweredZh": "单次给药后的部分 AUC 与多次给药稳态数据得到不同的 M4 占比，按 FDA 的 MIST 指南应采用哪个时间窗和分母？",
+          "clinicalBurdenSavedZh": "核对两项研究的采样时窗和分析物范围，避免过早停止必要的安全性评价或重复开展试验。",
+          "residualRiskZh": "本题建议采样至少覆盖 M4 的 5 个半衰期（240 小时），评估外推 AUC 的比例，并核对两项研究的分母是否一致。"
         },
         "miniDecision": {
           "promptZh": "单次给药 [14C]-hADME（0–48h）测得 M4 占 6.5%，而连续给药 MAD Day 14 稳态验证定量显示 M4 占 16.5%，团队应如何决策？",
@@ -508,7 +508,7 @@
             },
             {
               "id": "OPT_B",
-              "label": "严格遵循 FDA 2020 MIST 稳态口径：用单次 [14C]-hADME 完整 0–∞ 放射性质量平衡叠加 MAD Day 14 稳态验证数据核准 16.5% 稳态占比，坚定执行既定 M4 非临床毒理覆盖闭环",
+              "label": "按 FDA 2020 年 MIST 指南，以稳态血浆总药物相关暴露为分母。结合单次 [14C] 人体 ADME 研究的血浆 AUC（0 至无穷大）和多次给药第 14 天的数据，复核 16.5% 的稳态占比，继续评估 M4 的非临床安全性覆盖",
               "verdict": "OPTIMAL",
               "rationaleZh": "在线性、时不变的药代动力学条件下，AUC_inf,SD ≈ AUC_tau,SS。截断至 48 h 会遗漏半衰期较长的 M4 的相当一部分晚期暴露。NDA 递交前，按 MIST 评估其占稳态总药物相关物质暴露的比例。"
             },
@@ -520,8 +520,8 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "通过母药-代谢物联立房室 PopPK 核验：单次给药 M4 AUC_0-48h 仅捕获其 AUC_0-inf 的 46%，叠加至 14 天 QD 稳态后 M4 蓄积比 R_ac = 3.4×，稳态占总相关暴露精准吻合实测 16.5%。",
-        "crossFunctionalAlignmentZh": "临床药理与 DMPK 共同撰写《[14C]-hADME 与 MAD 稳态 MIST 对账备忘录》，统一全项目稳态口径并同步写入 IB 与 IND 年度报告。",
+        "quantitativeDesignSpecZh": "若两项研究的剂量、分析物和分母可比，且药代动力学线性、时不变，单次给药的完整 AUC 比值应与稳态给药间隔的比值一致。若前 48 小时已覆盖 M4 完整 AUC 的 46%，则 M4 的完整暴露占比至多为 6.5% ÷ 0.46 ≈ 14.1%。这无法解释观测到的 16.5%。应核查采样、分析物回收、分母和模型假设。",
+        "crossFunctionalAlignmentZh": "临床药理与 DMPK 团队应记录单次 [14C] 研究与多次给药稳态结果的差异，明确采样时窗和分母，并在研究者手册和 IND 年度报告中说明尚存的不确定性。",
         "referenceAnchor": "FDA MIST Guidance (2020 Rev. 2); Schadt et al., Drug Metab Dispos 2018 (PMID 29487142)"
       }
     ],

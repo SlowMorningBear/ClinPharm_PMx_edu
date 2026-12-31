@@ -364,7 +364,7 @@ function Workspace({ switchLanguage }: { switchLanguage: () => void }) {
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">
-            {LIBRARY_COUNTS.cases} {t('案例', 'cases')} · {LIBRARY_COUNTS.simulators} {t('模拟器', 'simulators')} · {LIBRARY_COUNTS.guidances} {t('指南', 'guidance documents')} · {LIBRARY_COUNTS.precedents} {t('先例', 'precedents')}
+            {LIBRARY_COUNTS.cases} {t('案例', 'cases')} · {LIBRARY_COUNTS.simulators} {t('模拟器', 'simulators')} · {LIBRARY_COUNTS.guidances} {t('条指南与项目资料', 'guidance and program entries')} · {LIBRARY_COUNTS.precedents} {t('先例', 'precedents')}
           </span>
         </div>
       </footer>

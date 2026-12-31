@@ -10,6 +10,16 @@ import { questionRevision } from '../web/src/utils/assessment';
 // Exceptions are bound to the precise before/after pair. A later edit requires
 // fresh review. Never waive scoring changes, which need legacy key handling.
 const wordingOnly = new Map<string, string>([
+  ['C102/C102-ISS-3 c2bc4b91355e5a0b→e53de0def9d14bb6', 'Apply ASTCT to grading and attribute the same ICANS treatment proposal to the exercise.'],
+  ['C104/C104-ISS-3 f0e234e58fd199fb→bcfec01276cf12c8', 'At a 4.0 mg/eye reference dose, 0.4 and 0.5 give factors of 10 and 8. Same escalation and safety monitoring.'],
+  ['C13/main 74472db6ee400056→1dc37393215054b7', 'Clarify that 14% and <2% are metabolite fractions, not toxicology coverage. Same 200 mg QD plan and MIST review.'],
+  ['C13/C13-ISS-3 7836f715968d5e15→e975e3d91f14c981', 'Do not call the M1 metabolite human-specific based on exposure fractions. Same 14% and follow-up options.'],
+  ['C26/C26-ISS-3 68ab432860f147f1→9441e19edecb013f', 'Clarify the assumptions needed to separate Fg from Fh. Same IV microdose, DDI studies and dose reduction proposal.'],
+  ['C61/C61-ISS-4 d657dde7f7a79514→67d4c5b58eb0f0c3', 'Clarify the purpose of the same $MIX simulation and 50% dose reduction for CYP2D6 poor metabolizers.'],
+  ['C76/C76-ISS-2 47ef41e76f3143b6→23fcf9cf4a9a3e5b', 'Identify the proposed M4 panel and joint PBPK work as the case strategy. Same assays and DDI evaluation.'],
+  ['C76/C76-ISS-4 a27a57ffc6336ed9→4048b5cc6bc69ee4', 'Specify the plasma AUC denominator for the same 16.5% M4 fraction and day 14 comparison.'],
+  ['C60/C60-ISS-2 6d2eb5c5bbc4c52e→2c3ada0e729f6901', 'Ask about the same 25% difference in predictions at 50 mg without implying a dedicated QM CoE review. Same calibration data, options and scoring.'],
+  ['C74/main bb6e4257faf91b02→e269893560114516', 'Describe neurological symptoms from day 5 as reported in PMID 27806235. The proposed reduction from 10 to 5 days at 50 mg and its evaluation are unchanged.'],
   ['C33/C33-ISS-3 08426878aaec20cb→7a46e24a5a9663c2', 'Clarify the protocol review with cystatin C and EDC alerts. Distinguish Calvert GFR from the pemetrexed creatinine clearance criterion, as in the rationale.'],
   ['C48/C48-ISS-1 40023153657c1569→e76564f6a32e50c9', 'Keep the same dosing proposals and single-dose data. An increase from 300 to 900 mg is threefold.'],
   ['C48/C48-ISS-2 1798080052d67b50→06450fee95899ccb', 'The 33% increase in total T4 was observed with oral semaglutide. Clarify the comparator and preserve all three PEP-801 study proposals.'],

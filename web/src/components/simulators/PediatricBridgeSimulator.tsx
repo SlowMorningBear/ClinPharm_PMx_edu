@@ -97,8 +97,8 @@ export const PediatricBridgeSimulator: React.FC = () => {
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
-            <KpiCard label={t('成人参考中位 Cavg', 'Adult reference median Cavg')} value={`${res.adultRefCavg_ugMl} µg/mL`} tone="indigo" sub="75 kg · 300 mg Q2W" />
-            <KpiCard label={t('成人参考窗（假设 P5–P95）', 'Adult window (assumed P5–P95)')} value={`${p5} – ${p95} µg/mL`} tone="slate" sub={t('题设范围，未拟合人群分布', 'Assumed limits without a population fit')} />
+            <KpiCard label={t('成人参考 Cavg', 'Adult reference Cavg')} value={`${res.adultRefCavg_ugMl} µg/mL`} tone="indigo" sub="75 kg · 300 mg Q2W" />
+            <KpiCard label={t('成人参考窗（55%–175%）', 'Adult window (55–175% of reference)')} value={`${p5} – ${p95} µg/mL`} tone="slate" sub={t('题设范围，未拟合人群分布', 'Assumed limits without a population fit')} />
             <KpiCard
               label={t('体重点匹配率', 'Weight points in range')}
               value={`${res.pediatricMatchRatePct}%`}
@@ -122,7 +122,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
                     labelFormatter={(wt) => t(`体重 ${wt} kg`, `Weight ${wt} kg`)}
                   />
                   <ReferenceArea y1={p5} y2={p95} fill="#dcfce7" fillOpacity={0.55} />
-                  <ReferenceLine y={res.adultRefCavg_ugMl} stroke="#059669" strokeDasharray="4 4" label={{ value: t('成人中位', 'Adult median'), fill: '#047857', fontSize: 10 }} />
+                  <ReferenceLine y={res.adultRefCavg_ugMl} stroke="#059669" strokeDasharray="4 4" label={{ value: t('成人参考值', 'Adult reference'), fill: '#047857', fontSize: 10 }} />
                   <Bar dataKey="cavgSs_ugMl" radius={[4, 4, 0, 0]} barSize={22}>
                     {res.points.map((pt) => (
                       <Cell key={pt.weight_kg} fill={pt.withinAdultBand ? '#006ec7' : '#e11d48'} />

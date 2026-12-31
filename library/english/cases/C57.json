@@ -1,5 +1,5 @@
 {
-  "sourceHash": "217b4e5e8242f6e0d3b5ab484cc4b94b639cc338daa9a9a6fed9764c42d2c2c7",
+  "sourceHash": "3659c3f49e306e6d8df71039c6a6a6022e4135e0d7952e6fcf4700d66c7725c0",
   "strings": {
     "titleZh": "D-optimal sparse sampling and Fisher information in pediatric studies",
     "subtitleZh": "The IRB permits up to four blood draws per child aged 2–11. With 24 participants and an 18% CV in the simulator, sampling at 2, 4 and 6 hours gives a relative standard error of 41.2% for the absorption rate constant Ka. Can a four-sample schedule approach the precision of ten samples?",
@@ -16,7 +16,7 @@
     "act2Decision.stakeholders.1.validConcernZh": "Historically, several pharmaceutical companies have been denied exclusivity periods by the FDA due to design errors in pediatric sparse sampling that resulted in unrecognizable model parameters.",
     "act2Decision.stakeholders.1.blindSpotZh": "It is not clear which time points can save the most stitches and reduce the RSE of CL, V, and Ka to less than 15% at the same time.",
     "act2Decision.stakeholders.2.subtextZh": "Bioanalysis has validated microsampling and can accommodate the proposed timing.",
-    "act2Decision.stakeholders.2.validConcernZh": "If you eliminate phase sampling at 24 hours, you must ensure that the LLOQ is low enough to prevent many BLQs from losing information.",
+    "act2Decision.stakeholders.2.validConcernZh": "For elimination-phase sampling at 24 h, check that the LLOQ is low enough to limit information loss from BLQ observations.",
     "act2Decision.stakeholders.2.blindSpotZh": "The ratio of expected 24-hour trough concentration to LLOQ needs to be checked with PMx (requires >5× LLOQ).",
     "act2Decision.options.0.label": "Approve the convenient 2-, 4- and 6-hour windows proposed by clinical operations. Later fix pediatric Ka to the adult tablet value to ensure convergence.",
     "act2Decision.options.0.summaryZh": "Keep the convenient 2, 4 and 6 h visits for Friday’s protocol deadline. Fix Ka to the adult value after data collection to prevent estimation instability.",
@@ -96,8 +96,8 @@
     "programDossier.lifecycleIssues.0.provenanceBasisZh": "This example draws on FDA’s 2022 pediatric clinical pharmacology guidance and Wang et al. (J Clin Pharmacol, 2012). The proposed simulation criterion is ≥80% probability that the 95% confidence intervals for CL and V fall entirely within 60–140% of their geometric means.",
     "programDossier.lifecycleIssues.0.titleZh": "Moving from the Fisher information matrix to 500 simulation–estimation runs to evaluate the 60%–140% pediatric precision criterion in Wang et al. (2012)",
     "programDossier.lifecycleIssues.0.triggerContextZh": "The FDA OCP reviewer noted that the asymptotic Fisher Information Matrix (FIM) assumes normal approximation in large samples, which is often overly optimistic in small sample pediatric trials with N=24 containing high IIV (ω_CL=38%) and 10% dropout, and requires the submission of 500 stochastic simulation-estimation (SSE) validations.",
-    "programDossier.lifecycleIssues.0.downstreamCascadeZh": "If SSE is not used to check for nonlinear deviation in small samples, only 62% of the actual enrollment of 24 patients may reach the FDA precision standard of 60%–140%, resulting in the pediatric study being forced to expand midway.",
-    "programDossier.lifecycleIssues.0.modelingLeverage.questionAnsweredZh": "What is the true confidence of meeting the FDA pediatric precision standard of 60%–140% at N=24 with 38% IIV, 15% dropout, and ±20 min true sampling jitter?",
+    "programDossier.lifecycleIssues.0.downstreamCascadeZh": "The case assumes that 62% of simulated trials with 24 participants meet the 60%–140% precision criterion. The denominator is simulated trials. Use simulation and re-estimation (SSE) to assess small-sample bias and whether enrollment should increase.",
+    "programDossier.lifecycleIssues.0.modelingLeverage.questionAnsweredZh": "With 24 participants, 38% interindividual variability, 15% dropout and ±20 minutes of sampling jitter, what proportion of simulated trials meet the 60%–140% pediatric precision target?",
     "programDossier.lifecycleIssues.0.modelingLeverage.clinicalBurdenSavedZh": "Use simulations to assess N = 28 before expanding to N = 50. Eligibility for six months of pediatric exclusivity still depends on meeting the written request and other applicable requirements.",
     "programDossier.lifecycleIssues.0.modelingLeverage.residualRiskZh": "If the true variation (ω_CL) of infants and young children is higher than the adult prior (such as 55% vs 38%) due to developmental maturation, the degree of confidence will be further reduced.",
     "programDossier.lifecycleIssues.0.miniDecision.promptZh": "FDA OCP questions the optimistic bias of asymptotic FIM in a small sample of N=24 and requires Wang (2012) 60%–140% standard to be used to review the sample size. Which one should be chosen?",
