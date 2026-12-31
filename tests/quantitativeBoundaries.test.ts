@@ -32,7 +32,7 @@ describe('Display precision at simulator decision thresholds', () => {
       hasNegativeS7bDoubleNegative: true,
     };
     const result = evaluateCqtcWaiver(input);
-    expect(result.tqtWaiverStatus).toBe('WAIVER_LIKELY_DIRECT');
+    expect(result.highExposureStatus).toBe('BELOW_10_MS');
     expect(result.upper90AtSupra_ms).toBe(9.9999);
     expect(result.curve.find(pt => pt.conc_ngMl === 1560)?.upper90_ms).toBe(result.upper90AtSupra_ms);
     const text = renderText(DdiCqtcLabSimulator, input);
@@ -47,7 +47,7 @@ describe('Display precision at simulator decision thresholds', () => {
       hasNegativeS7bDoubleNegative: true,
     };
     expect(evaluateCqtcWaiver(input)).toMatchObject({
-      upper90AtSupra_ms: 10, upper90AtTherapeutic_ms: 10, tqtWaiverStatus: 'TQT_OR_LABEL_RISK',
+      upper90AtSupra_ms: 10, upper90AtTherapeutic_ms: 10, highExposureStatus: 'AT_OR_ABOVE_10_MS',
     });
     expect(renderText(DdiCqtcLabSimulator, input)).toContain('10 ms达到或超过 10 ms');
   });

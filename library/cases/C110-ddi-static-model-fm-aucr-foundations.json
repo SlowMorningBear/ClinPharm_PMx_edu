@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "基础 DDI 静态机制模型实算：ICH M12 fm 占比、AUCR、R1 与 R1,gut 触发线及临床 DDI 决策树",
   "titleEn": "Foundational Static DDI Risk Assessment: ICH M12 fm Fraction, AUCR, R1 & R1,gut Cutoffs, and Clinical DDI Decision Tree",
-  "subtitleZh": "心血管代谢小分子 DDI-110（200 mg QD，MW = 460 Da）刚拿到全套体外 ADME 报告，即将启动 Phase 2 合并他汀/降压药的多药人群试验！体外显示它既是「受害者」（CYP3A4 代谢占比 fm = 0.78），又是「潜在肇事者」（对 CYP3A4 可逆抑制 Ki,u = 1.8 μM、稳态游离峰浓 Imax,u = 0.10 μM）——团队一眼只看到 R1 = 1.056 觉得「才 1.06 哪有多大风险？」，却没算肠道高浓度 R1,gut 竟高达 967（远超 ICH M12 红线 11）且受害者 AUCR 高达 3.36×！如何用 ICH M12 静态基础模型一套手算理清受害者与肇事者双轨临床 DDI 决策树？",
+  "subtitleZh": "DDI-110 每日口服 200 mg。CYP3A4 参与其清除，它也可抑制 CYP3A4。系统指标 R1 为 1.056，肠道指标约为 967。如何区分两类风险，选择后续研究？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的口服心血管代谢小分子 DDI-110 及其 ICH M12 静态 DDI 受害者/肇事者双轨实算情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "清晰区分药物相互作用（DDI）评估的双向视角：作为受害者（Victim，被其他抑制剂/诱导剂改变暴露）由代谢途径占比 fm ≥ 0.25 与理论 AUCR = 1 / (1 − fm·InhibEff) 触发；作为肇事者（Perpetrator，抑制/诱导合用底物）由 R1、R1,gut、R2、R3 触发。",
-    "熟练手算 ICH M12（2024）可逆 CYP 抑制核心静态指标：系统抑制比 R1 = 1 + Imax,u / Ki,u（触发红线 ≥ 1.02）与肠道首过抑制比 R1,gut = 1 + Igut / Ki,u（Igut = Dose / 250 mL，触发红线 ≥ 11），深刻理解为何 200 mg 口服药在肠道浓度可比血浆游离峰浓高出数千倍！",
-    "掌握从「基础静态模型初筛 → 静态机制模型/PBPK 精算 → 临床探针 DDI 试验（伊曲康唑 / 咪达唑仑）→ 说明书分类管理」的 ICH M12 标准决策树，保护心血管多药联用患者免受他汀横纹肌溶解或自身毒性暴涨。"
+    "区分 DDI 的两个方向。用 fm 和抑制效率估算本药作为底物时的 AUCR，另评估本药对合用底物的影响。",
+    "用 ICH M12 的可逆抑制初筛方法，分开核对 CYP3A 的系统与肠道指标，说明低游离分数的测定可靠性如何影响计算。",
+    "结合合用场景、测定精度与模型可信度，判断是否需要进一步建模或临床探针研究。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 1:30 PM EST • Phase 2 Protocol & DDI Strategy Lock",
     "urgencyTag": "ICH M12 Static DDI Gate",
     "bodyEn": "Hi ClinPharm,\n\nWe are locking our Phase 2 cardiometabolic protocol for DDI-110 (oral small molecule, 200 mg QD, MW = 460 g/mol, steady-state total Cmax = 1,150 ng/mL, plasma fu = 0.04 -> Imax,u = 0.10 uM).\n\nOur in vitro ADME/DMPK package just arrived:\n1. Victim Profile (Reaction Phenotyping): CYP3A4 accounts for fm = 0.78 of total elimination (UGT/renal make up the remaining 22%).\n2. Perpetrator Profile (Reversible CYP Inhibition): Competitive reversible CYP3A4 Ki,u = 1.8 uM (no time-dependent inhibition TDI; no CYP induction).\n\nClinical Operations wants to keep Phase 2 enrollment fast by allowing common cardiometabolic co-meds — including simvastatin/atorvastatin (CYP3A4 substrates) and diltiazem/clarithromycin (moderate/strong CYP3A4 inhibitors) — and waiting until late Phase 3 to run clinical DDI studies. Someone on the team glanced at Imax,u / Ki,u = 0.10 / 1.8 = 0.056 (R1 = 1.056) and said: 'That's barely above 1.0 — surely clinically negligible!'\n\nPlease run the official ICH M12 (2024) static calculations for BOTH victim and perpetrator risk today and tell us which co-meds must be restricted and which clinical DDI studies we must prioritize!",
-    "walkthroughZh": "心血管代谢小分子 DDI-110（200 mg QD，MW = 460 Da）即将启动 Phase 2，目标患者普遍长期合用辛伐他汀/阿托伐他汀（敏感 CYP3A4 底物）以及地尔硫䓬/克拉霉素（中/强效 CYP3A4 抑制剂）。团队拿到体外 DMPK 报告后犯了两个新手最经典的错：① 只盯着血浆游离峰浓算 R1 = 1 + 0.10/1.8 = 1.056，觉得「才比 1 大了 0.056 肯定没啥事」，不仅忽略了 R1 = 1.056 已经越过 ICH M12 1.02 触发红线，更完全忘了算口服药在 250 mL 肠液里的惊人浓度 Igut = (200 mg / 460) / 0.25 L = 1,739 μM——由此算出的肠道抑制比 R1,gut = 1 + 1739/1.8 竟然飙至 967（暴穿 ICH M12 红线 11 近 90 倍！）一旦合用辛伐他汀极易封锁肠道首过引发横纹肌溶解！② 作为受害者，DDI-110 自身 CYP3A4 占比高达 fm = 0.78（远超 0.25 红线），合用强抑制剂克拉霉素时理论 AUCR 可飙至 3.3–4.5 倍！临床药理必须立刻用 ICH M12 双轨静态模型拉响警报！",
+    "walkthroughZh": "总峰浓度 1,150 ng/mL 除以分子量 460 得 2.5 μM。乘以游离分数 0.04 后，系统游离峰浓度为 0.10 μM。口服 200 mg 全溶于 250 mL 时，肠道估计浓度约为 1,739 μM。两处均需进一步评估。肠道指标约 967 不能当作合用药 AUC 倍数。另按 fm=0.78 和抑制效率 90% 估算，DDI-110 自身 AUCR 约为 3.36。",
     "assetProfile": [
       {
         "label": "Asset & Regimen",
@@ -79,23 +79,23 @@
         "quoteEn": "Over 65% of our cardiometabolic patients take a statin! If you ban all statins in Phase 2, our recruitment rate will collapse by half!",
         "subtextZh": "运营经理一听到「CYP3A4 底物风险」就担心要把全部他汀一刀切禁掉，导致心血管患者招不进来。",
         "validConcernZh": "保障心血管代谢试验中他汀背景治疗的入组可行性确实极其关键。",
-        "blindSpotZh": "不知道并非所有他汀都走 CYP3A4！辛伐他汀/洛伐他汀极度依赖肠道+肝脏 CYP3A4 首过（高危禁合用），而瑞舒伐他汀或普伐他汀几乎不经 CYP3A4 代谢——只需精准替换或先跑 1 个 6 周的咪达唑仑临床探针试验即可解放全盘入组！"
+        "blindSpotZh": "换用较少依赖 CYP3A4 的药物时，仍需检查转运体相互作用和个体风险。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "ADME / DMPK Team Lead",
         "quoteEn": "Our Ki,u of 1.8 uM is pretty modest compared to ketoconazole, and Igut assumes 100% instant dissolution of 200 mg in 250 mL! Wouldn't a mechanistic PBPK model shrink that scary R1,gut of 967?",
-        "subtextZh": "DMPK 负责人敏锐指出 ICH M12 基础静态 R1,gut 带有高度保守假定，但仍需以临床探针数据验证肠道真实抑制幅度。",
-        "validConcernZh": "确实，基础静态模型（R1 / R1,gut）的设计宗旨是「零假阴性保守初筛」，出现阳性触发后应按决策树推进机制模型或临床探针试验，而非直接判死刑。",
+        "subtextZh": "基础模型采用保守的肠道浓度假设。可进一步建模，若仍不能排除风险，再考虑临床验证。",
+        "validConcernZh": "初筛用于判断能否排除可逆抑制风险，不能量化实际相互作用幅度。",
         "blindSpotZh": "即使考虑溶解度与肠壁未结合分数，Igut 达到数百微摩尔时对 Ki,u = 1.8 μM 的肠壁 CYP3A4 仍可能产生显著临床首过抑制（使辛伐他汀 AUC 翻倍以上），绝不能在未验证前放任高危 CYP3A4 他汀入组。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Director Regulatory Affairs",
         "quoteEn": "Under the harmonized ICH M12 (2024) guideline, any oral drug exceeding R1 >= 1.02 or R1,gut >= 11 for CYP3A4 or fm >= 0.25 must follow a documented escalation path — we can't just wave it away as 'small'!",
-        "subtextZh": "法规总监强调 ICH M12 已在 FDA/EMA/PMDA/NMPA 全面协调落地，跳过触发阈值直接裸奔 Phase 2 会在 IND 安全审查中立即触礁。",
+        "subtextZh": "各路径均应记录筛查依据和后续计划。还需核实适用地区的要求。",
         "validConcernZh": "每一条越界的静态阈值都必须有对应的临床风险隔离措施和明确时间点的临床 DDI / PBPK 解决路线图。",
-        "blindSpotZh": "担心双轨临床 DDI（受害者 + 肇事者）成本太高，其实仅需两项紧凑的健康人单序列交叉试验（伊曲康唑 + 咪达唑仑，共 8–10 周）即可借经验证的 PBPK 一举外推覆盖中效抑制剂、诱导剂及各类他汀标签！"
+        "blindSpotZh": "两项探针结果不能直接验证所有外推。诱导、其他底物和转运体作用需另行评估。"
       }
     ],
     "options": [
@@ -268,7 +268,7 @@
         "title": "受害者（Victim）静态 AUCR 预测方程与 ICH M12 代谢占比触发阈值",
         "latex": "\\text{AUCR}_{\\text{victim}} = \\frac{\\text{AUC}_{\\text{inhibited}}}{\\text{AUC}_{\\text{control}}} = \\frac{1}{1 - f_{m,\\text{CYP}} \\cdot \\text{InhibEff}}, \\qquad \\text{Trigger}:\\; f_{m,\\text{CYP}} \\ge 0.25",
         "variablesZh": [
-          "f_{m,\\text{CYP}}：特定代谢酶（如 CYP3A4）占药物总系统清除的比例；ICH M12 规定当 f_m \\ge 0.25 时须评估临床强抑制剂/诱导剂 DDI",
+          "f_{m,\\text{CYP}}：单一酶介导的清除占比。达到 25% 时应考虑该途径受抑制或诱导的影响，结合临床用途决定评估方式。",
           "\\text{InhibEff}：合用抑制剂对目标酶的实际体内抑制效率（强效 CYP3A4 抑制剂如伊曲康唑/克拉霉素约 0.90–0.95；中效如氟康唑/地尔硫䓬约 0.50–0.75）",
           "DDI 分级：AUCR 1.25–2× 为弱抑制，2–5× 为中效抑制，\\ge 5× 为强效抑制（临床高敏感底物）"
         ],
@@ -278,19 +278,19 @@
         "title": "肇事者（Perpetrator）ICH M12 可逆抑制基础静态指标：R1 与肠道 R1,gut",
         "latex": "R_1 = 1 + \\frac{I_{\\max,u}}{K_{i,u}} \\;\\;(\\text{Cutoff } \\ge 1.02), \\qquad R_{1,\\text{gut}} = 1 + \\frac{I_{\\text{gut}}}{K_{i,u}} \\;\\;(\\text{Cutoff } \\ge 11), \\qquad I_{\\text{gut}} = \\frac{\\text{Dose}}{250\\,\\text{mL}}",
         "variablesZh": [
-          "I_{\\max,u} = C_{\\max,\\text{total}} \\cdot f_{u,p}：临床最高推荐剂量下的稳态血浆最大游离浓度（\\mu\\text{M}；若 f_{u,p} < 0.01，ICH M12 规定保守按 0.01 封底）",
+          "I_{\\max,u} = C_{\\max,\\text{total}} \\cdot f_{u,p}：最高推荐剂量下的稳态血浆游离峰浓度（μM）。游离分数低于 1% 时，若有准确度和精密度支持，可用实测值，否则默认 1%。",
           "K_{i,u}：体外经非特异性微粒体结合校正后的游离可逆抑制常数（\\mu\\text{M}；竞争性抑制常以 \\text{IC}_{50,u}/2 近似）",
           "I_{\\text{gut}}：口服单次剂量溶于标准 250 mL 胃肠液中的摩尔浓度（\\mu\\text{M}），专门用于评估对肠道高表达 CYP3A4 首过代谢的局部封锁风险"
         ],
-        "interpretationZh": "ICH M12 将老版本高估因子简化为统一的游离浓度触发线：只要 R1 ≥ 1.02 或（对口服 CYP3A4 抑制剂）R1,gut ≥ 11，就必须沿决策树进入静态机制模型/PBPK 或临床探针 DDI 研究，绝不可拍脑袋跳过。"
+        "interpretationZh": "按 ICH M12 第 2.1.2.1 和 7.2 节，系统浓度与 Ki,u 之比达到 0.02 或口服药肠道浓度与 Ki,u 之比达到 10 时，不能排除相应的 CYP3A 可逆抑制。两项比值加 1 后对应 R1 和 R1,gut。可进一步用机制静态模型、PBPK 或临床研究评估。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
-        "title": "ICH M12（2024）双向静态 DDI 计算器（受害者 AUCR + 肇事者 R1 / R1,gut + 决策树分级）",
-        "purposeZh": "用 Python 一键复现 DDI-110 的 ICH M12 双轨静态计算、fm 敏感性扫描以及不同合用抑制剂/底物场景的临床触发判定。",
-        "code": "# ICH M12 (2024) Static DDI Calculator: Victim (fm/AUCR) & Perpetrator (R1 / R1_gut)\nimport math\n\ndef ich_m12_static_ddi(\n    dose_mg: float,\n    mw_g_mol: float,\n    cmax_total_ng_ml: float,\n    fu_plasma: float,\n    fm_cyp3a4: float,\n    ki_u_uM: float,\n    inhib_eff_strong: float = 0.90,\n    inhib_eff_mod: float = 0.65,\n):\n    # ICH M12 floor: if measured fu,p < 0.01, use 0.01 conservatively\n    fu_eff = max(fu_plasma, 0.01)\n\n    # 1. Convert Cmax (ng/mL) to unbound molar Imax,u (uM) and compute Igut (uM)\n    cmax_total_uM = (cmax_total_ng_ml / mw_g_mol)\n    imax_u_uM = cmax_total_uM * fu_eff\n    igut_uM = (dose_mg / mw_g_mol) / 0.25 * 1000.0  # mmol / 0.25 L -> mM * 1000 = uM\n\n    # 2. Victim Assessment (fm >= 0.25 trigger)\n    victim_triggered = fm_cyp3a4 >= 0.25\n    aucr_strong = 1.0 / (1.0 - fm_cyp3a4 * inhib_eff_strong)\n    aucr_mod = 1.0 / (1.0 - fm_cyp3a4 * inhib_eff_mod)\n    aucr_max_theoretical = 1.0 / (1.0 - fm_cyp3a4)\n\n    # 3. Perpetrator Reversible CYP3A4 Inhibition Assessment\n    r1 = 1.0 + (imax_u_uM / ki_u_uM)\n    r1_gut = 1.0 + (igut_uM / ki_u_uM)\n    r1_triggered = r1 >= 1.02\n    r1_gut_triggered = r1_gut >= 11.0\n\n    print(f'=== ICH M12 Static DDI Audit (Dose={dose_mg} mg, MW={mw_g_mol}, fu={fu_eff}) ===')\n    print(f'Imax,u = {imax_u_uM:.4f} uM | Igut = {igut_uM:.1f} uM (Igut/Imax,u = {igut_uM/imax_u_uM:,.0f}x!)')\n    print(f'[VICTIM] fm_CYP3A4 = {fm_cyp3a4:.2f} (>=0.25 Trigger: {victim_triggered})')\n    print(f'         AUCR (+Moderate Inhib) = {aucr_mod:.2f}x | (+Strong Inhib) = {aucr_strong:.2f}x | Max = {aucr_max_theoretical:.2f}x')\n    print(f'[PERP]   R1 = {r1:.4f} (Cutoff >=1.02: {r1_triggered}) | R1,gut = {r1_gut:.1f} (Cutoff >=11: {r1_gut_triggered})')\n\n    if victim_triggered:\n        print('-> Victim Action: Conduct clinical strong CYP3A4 inhibitor (itraconazole) DDI study + build PBPK.')\n    if r1_triggered or r1_gut_triggered:\n        print('-> Perpetrator Action: Conduct clinical oral midazolam DDI study; restrict sensitive CYP3A4 statins (simvastatin) until quantified.')\n\n# Run for DDI-110\nich_m12_static_ddi(\n    dose_mg=200.0, mw_g_mol=460.0, cmax_total_ng_ml=1150.0,\n    fu_plasma=0.04, fm_cyp3a4=0.78, ki_u_uM=1.8\n)"
+        "title": "ICH M12 双向 DDI 初筛与 fm 敏感性分析",
+        "purposeZh": "固定抑制效率，比较不同 fm 下的理论 AUCR。再改变游离分数及其测定可靠性，分别核对系统与肠道指标。阳性提示进一步评估，可考虑机制模型、PBPK 或临床研究。",
+        "code": "# ICH M12 (2024), sections 2.1.2.1 and 7.2. Reversible CYP3A inhibition.\ndef inhibition_screen(dose_mg, mw_g_mol, cmax_total_ng_ml, fu_plasma, ki_u_uM,\n                      low_fu_verified=False):\n    # Low fu,p requires evidence of assay accuracy and precision below 1%.\n    fu_eff = 0.01 if fu_plasma < 0.01 and not low_fu_verified else fu_plasma\n    imax_u = cmax_total_ng_ml / mw_g_mol * fu_eff  # uM at steady state\n    igut = (dose_mg / mw_g_mol) / 0.25 * 1000     # uM in 250 mL\n    return fu_eff, imax_u, igut, 1 + imax_u / ki_u_uM, 1 + igut / ki_u_uM\n\ndef aucr(fm_cyp3a4, fraction_inhibited):\n    # Other elimination pathways and bioavailability are held constant.\n    return 1 / (1 - fm_cyp3a4 * fraction_inhibited)\n\nprint(\"Victim AUCR | inhibition assumptions 65%, 90% and complete\")\nfor fm in (0.25, 0.50, 0.75, 0.78, 0.95):\n    print(f\"fm={fm:.2f} | 65%={aucr(fm, 0.65):.3f} | 90%={aucr(fm, 0.90):.3f} | \"\n          f\"100%={aucr(fm, 1):.3f}\")\n\nprint(\"Perpetrator screen | same dose, total Cmax and Ki,u\")\nfor fu, verified in [(0.04, False), (0.002, False), (0.002, True)]:\n    used, imax, igut, r1, gut = inhibition_screen(\n        dose_mg=200, mw_g_mol=460, cmax_total_ng_ml=1150,\n        fu_plasma=fu, ki_u_uM=1.8, low_fu_verified=verified)\n    print(f\"fu={fu:.3f} low_fu_verified={verified} used={used:.3f} | \"\n          f\"Imax,u={imax:.3f} uM Igut={igut:.1f} uM | \"\n          f\"R1={r1:.4f} (>=1.02: {r1 >= 1.02}) | R1,gut={gut:.2f} (>=11: {gut >= 11})\")\nprint(\"A positive screen calls for further assessment, e.g. mechanistic modeling or a clinical study.\")\n"
       }
     ]
   },
@@ -299,21 +299,21 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：在 Phase 2 方案中落地「精准代谢表型分级」合并用药管控表",
-        "detailZh": "暂禁强/中效 CYP3A4 抑制剂（克拉霉素、伊曲康唑、地尔硫䓬、维拉帕米）及窄窗/高肠道首过 CYP3A4 底物（辛伐他汀、洛伐他汀），但明确允许经非 CYP3A4 途径清除的他汀（瑞舒伐他汀、普伐他汀、匹伐他汀），兼顾安全与入组。",
+        "detailZh": "先限制高风险组合，逐项评估替代他汀的代谢、转运体依赖和安全窗。根据新增数据更新入排标准。",
         "deliverable": "Phase 2 Protocol Prohibited & Permitted Co-Medications Table"
       },
       {
-        "stepTitle": "第二步：前置执行两项标准 ICH M12 健康人探针试验（伊曲康唑 + 口服咪达唑仑）",
-        "detailZh": "在 Phase 2 开展同期利用 8–10 周完成 N=16 例固定序列单次/多剂量临床 DDI 试验：① DDI-110 低安全剂量（50 mg）± 伊曲康唑验证受害者 fm = 0.78（实测 AUCR = 3.2×）；② 口服咪达唑仑 ± DDI-110 200 mg 稳态验证肠道+肝脏实际抑制幅度（实测 AUCR = 1.85×，属弱抑制剂，远温和于基础静态最坏值）。",
+        "stepTitle": "第二步：评估模型能否排除风险，必要时安排临床验证",
+        "detailZh": "若机制模型或 PBPK 仍不足以排除风险，本案考虑两项探针研究。假设 DDI-110 合用伊曲康唑时 AUCR 为 3.2，口服咪达唑仑合用 DDI-110 时为 1.85。两者涉及的底物不同。",
         "deliverable": "Clinical Victim & Perpetrator Probe DDI CSRs"
       },
       {
-        "stepTitle": "第三步：用实测探针数据校验 PBPK，豁免中效抑制剂/阿托伐他汀冗余临床试验",
-        "detailZh": "将两项临床探针结果锚定回 PBPK 模型，精准外推中效 CYP3A4 抑制剂（预测 AUCR = 1.9×，减量至 100 mg）与阿托伐他汀（预测 AUCR = 1.35×，无需禁用），在 Phase 3 启动前彻底放宽合并用药并锁定精准 USPI Section 7。",
+        "stepTitle": "第三步：检查 PBPK 的外推范围",
+        "detailZh": "结合探针数据核对模型，评估中效抑制剂和其他底物。对各情景分别报告不确定性，讨论是否需要补充研究。",
         "deliverable": "Verified Mechanistic PBPK DDI Submission Report (ICH M12 / FDA 2018)"
       }
     ],
-    "fdaNegotiationDynamicsZh": "ICH M12（2024）已由 FDA、EMA、PMDA 与 NMPA 全面统一执行：审评员首先核查申办方是否规范套用 R1 ≥ 1.02、R1,gut ≥ 11、fm ≥ 0.25 与 fu,p ≥ 0.01 保底规则；只要申办方对所有阳性触发均通过「最坏情景临床探针试验 + 经验证 PBPK 外推」形成闭环，FDA 极度乐意批准中效抑制剂与次级底物的 PBPK 标签豁免。",
+    "fdaNegotiationDynamicsZh": "按 ICH M12 第 2.1.2.1 节说明低游离分数的测定依据，并按第 7.2 节记录筛查及后续评估。阳性初筛不指定某一种临床试验。模型能否支持外推取决于具体用途和验证数据。",
     "relatedPrecedentIds": [
       "P20-PAXLOVID-RITONAVIR",
       "P28-ROSUVASTATIN-CPI-OATP"
@@ -329,21 +329,21 @@
       {
         "group": "Clinical Operations",
         "objectiveZh": "与运营团队评估替代他汀、受试者筛选损失及提前开展探针研究的可行性。",
-        "whatToSayEn": "We are NOT banning all statins! Only simvastatin and lovastatin rely heavily on gut CYP3A4 first-pass where our R1,gut of 967 poses a real myopathy risk. Patients on rosuvastatin or pravastatin can enroll immediately without interruption, and our compact 8-week oral midazolam probe study will give us real human data to safely unlock broader statin use well before Phase 3.",
-        "whyItWorksZh": "把「全面封杀他汀」转化为「放行最主流的瑞舒伐他汀/普伐他汀 + 8 周快速解锁」，瞬间赢得临床运营全力支持。",
+        "whatToSayEn": "We can review alternative statins after checking their transporter and enzyme pathways. An oral probe study could help quantify CYP3A inhibition if uncertainty remains.",
+        "whyItWorksZh": "说明可评估替代药物，同时保留对代谢与转运体风险的核查。",
         "pitfallToAvoidZh": "切忌在方案里含糊写「禁止所有他汀类降脂药」，必须列出清晰的允许替代清单方便研究中心研究者执行。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
-        "objectiveZh": "认可静态模型保守性，同时阐明为何必须先拿临床探针数据锚定再跑 PBPK 豁免",
-        "whatToSayEn": "You are right that Igut assumes full instantaneous dissolution and overpredicts real gut inhibition. However, under ICH M12, when R1,gut hits 967 and fm is 0.78, FDA requires at least one clinical anchor study (oral midazolam and itraconazole) before accepting PBPK extrapolations for moderate inhibitors or secondary statins. Those two small probe studies will unlock 4–5 PBPK waivers downstream!",
-        "whyItWorksZh": "把前置探针试验定位为「给 DMPK 的 PBPK 模型提供黄金锚点、从而换取 4–5 个下游临床豁免的杠杆」，DMPK 团队立刻积极协作。",
+        "objectiveZh": "讨论静态模型的保守性与进一步验证的条件",
+        "whatToSayEn": "The gut screen assumes complete dissolution in 250 mL. We can refine the estimates with mechanistic modeling and consider probe studies if uncertainty remains clinically important.",
+        "whyItWorksZh": "说明哪些假设可用模型检验，哪些仍需临床资料。",
         "pitfallToAvoidZh": "不要把静态 R1,gut = 967 误宣传成「咪达唑仑 AUC 会涨 967 倍」——R1,gut 只是初筛比值指标，真实临床受制于肠道首过提取率上限 Fg（通常仅放大 1/Fg 倍，约 2–3 倍）。"
       },
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "用具体安全场景（3.4× 自身超暴露 + 辛伐他汀横纹肌溶解）赢得医疗总监对前置 DDI 管控的坚定站台",
-        "whatToSayEn": "With fm_CYP3A4 = 0.78, a single course of clarithromycin for pneumonia can triple or quadruple DDI-110 levels overnight, while our gut CYP3A4 concentration could double or triple simvastatin exposure. Setting clear Phase 2 co-med guardrails and completing our probe DDI studies early protects our patients and avoids an avoidable DDI-driven safety hold.",
+        "whatToSayEn": "With fm of 0.78, inhibiting 90% of that pathway gives an estimated AUCR of 3.36 for DDI-110. We also need to assess effects on co-medications such as simvastatin.",
         "whyItWorksZh": "把抽象公式（fm = 0.78、R1,gut = 967）还原为心血管患者日常门诊高发真实处方场景（肺炎吃克拉霉素、长期吃辛伐他汀），医生一眼秒懂。",
         "pitfallToAvoidZh": "不要等到发生第一例由合用药引起的严重肌酸激酶升高或肝酶异常后才补改方案。"
       }
@@ -351,7 +351,7 @@
     "workplaceTemplate": {
       "title": "ICH M12 Dual-Track Static DDI Risk Assessment & Clinical Escalation Plan",
       "templateType": "IND / Phase 2 Clinical Pharmacology DDI Strategy Memo",
-      "contentEn": "ICH M12 (2024) STATIC DDI RISK ASSESSMENT — DDI-110 (200 mg QD)\n\n1. Key Input Parameters:\n   - Dose = 200 mg QD, MW = 460 g/mol, Steady-State Cmax = 1,150 ng/mL, fu,p = 0.04 (>= 0.01 ICH M12 floor).\n   - Imax,u = 0.10 uM | Igut = Dose / 250 mL = 1,739 uM | CYP3A4 Reversible Ki,u = 1.8 uM | fm,CYP3A4 = 0.78.\n\n2. Static Risk Threshold Evaluation:\n   - Victim Track: fm,CYP3A4 = 0.78 >= 0.25 cutoff -> TRIGGERED (Projected Strong Inhibitor AUCR = 3.4x–4.5x).\n   - Perpetrator Track (Systemic): R1 = 1 + (0.10 / 1.8) = 1.056 >= 1.02 cutoff -> TRIGGERED.\n   - Perpetrator Track (Gut): R1,gut = 1 + (1739 / 1.8) = 967.2 >= 11 cutoff -> MASSIVELY TRIGGERED.\n\n3. Phase 2 Risk Mitigation & Clinical DDI Roadmap:\n   - Phase 2 Co-Meds: Exclude strong/moderate CYP3A4 inhibitors & sensitive gut-extracted CYP3A4 statins (simvastatin, lovastatin); permit non-CYP3A4 statins (rosuvastatin, pravastatin) to preserve enrollment.\n   - Clinical Anchors: Conduct compact fixed-sequence probe studies with itraconazole (victim) and oral midazolam (perpetrator) in healthy volunteers, followed by verified PBPK modeling to waive moderate inhibitor/inducer and secondary statin trials.",
+      "contentEn": "DDI-110 risk assessment under ICH M12 (2024)\n\nAt 200 mg QD and MW 460 g/mol, steady-state total Cmax of 1,150 ng/mL and plasma fu of 0.04 give Imax,u of 0.10 uM. For fu below 0.01, use the measured value if supported by assay accuracy and precision. Otherwise use 0.01.\n\nWith CYP3A4 fm of 0.78, assuming 90% inhibition gives a victim AUCR of 3.36. For reversible inhibition by DDI-110, Ki,u of 1.8 uM gives R1 of 1.056 and an estimated gut concentration of 1,739 uM gives R1,gut of 967.18. Both screens warrant follow-up.\n\nReview co-medications and possible transporter interactions. Consider mechanistic modeling or clinical studies with itraconazole and oral midazolam. Document the evidence supporting each extrapolation.",
       "usageNotesZh": "适用于所有口服小分子进入 Phase 1b/2 前的 ICH M12 静态 DDI 审查与伴随用药策略签核。"
     }
   },
@@ -362,11 +362,11 @@
         "stage": "Phase 1",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 ICH M12（2024）明文规定的极高血浆蛋白结合药物（实测 fu,p < 0.01）计算静态 R1 时必须保守按 fu,p = 0.01 封底的强制监管细则。",
-        "titleZh": "新一批平衡透析测得血浆游离分数极低（fu,p = 0.002），团队企图按 0.002 算 R1 = 1.003 直接跳过临床 DDI",
-        "titleEn": "Using Uncapped Ultra-Low fu,p (0.002) Violates ICH M12 1% Floor Rule and Falsely Clears R1",
-        "triggerContextZh": "另一台实验室复测了某高脂溶性同系物的蛋白结合率，报出 fu,p = 0.002（99.8% 蛋白结合），初级人员把 Imax,u 瞬间缩小 20 倍至 0.005 μM，算出 R1 = 1.003（< 1.02），兴高采烈宣布系统 CYP 抑制彻底豁免！但 ICH M12 白纸黑字规定：由于 >99% 蛋白结合测定误差极大，凡实测 fu,p < 0.01 者在静态初筛中一律按 fu,p = 0.01 封底！",
-        "downstreamCascadeZh": "违规套用未封底的 0.002 逃避系统抑制评估，在 IND/NDA 审评中会被 FDA 审评员第一时间重算 R1 并强制退回补做临床 DDI 或机制评估。",
+        "provenanceBasisZh": "依据 ICH M12（2024）第 2.1.2.1 节，血浆游离分数低于 1% 时，取值取决于测定的准确度和精密度。另见第 7.2 节。",
+        "titleZh": "游离分数测得 0.002，系统初筛该用哪个值？",
+        "titleEn": "Assessing a Measured Plasma Unbound Fraction of 0.002 Under ICH M12",
+        "triggerContextZh": "复测报告给出 fu,p = 0.002，但尚未提供低值测定的准确度和精密度资料。其他参数沿用原题。团队想直接用这次测量排除相互作用。",
+        "downstreamCascadeZh": "低值若不可靠，可能低估游离浓度。只看系统指标还会漏掉口服用药的肠道风险。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Regulatory Affairs / FDA",
@@ -374,18 +374,18 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "在 ICH M12 fu,p = 0.01 封底规则下，R1 究竟是否越过 1.02 红线？且在测定极高蛋白结合药物时需采用何种高精分析方法？",
-          "clinicalBurdenSavedZh": "提前按合规 1% 下限核验并同步升级超灵敏稀释法/预饱和透析测定，避免审评期突发临床 DDI 返工。",
+          "questionAnsweredZh": "分别采用 0.002 和 0.01 时，R1 是否达到 1.02？这会改变肠道筛查吗？",
+          "clinicalBurdenSavedZh": "并列计算可判断结论对测量误差是否敏感，再决定需补充哪些证据。",
           "residualRiskZh": "须同步核验体外微粒体孵化体系中的非特异性结合校正（fu,inc）以防低估真实 Ki,u。"
         },
         "miniDecision": {
-          "promptZh": "针对实测蛋白结合率高达 99.8%（fu,p = 0.002）的候选小分子，按 ICH M12（2024）计算系统静态抑制比 R1 时应如何处理 fu,p？",
+          "promptZh": "实测 fu,p 为 0.002，尚不能证明低值测定的准确度和精密度。按 ICH M12 做系统可逆抑制初筛时，如何选取游离分数？",
           "options": [
             {
               "id": "OPT_A",
               "label": "按测得的 0.002 计算游离峰浓度，以一次筛查排除系统抑制",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "高结合条件下微小测量误差可能明显影响游离浓度，应先评价方法可靠性。"
+              "rationaleZh": "若准确度和精密度有充分支持，可用 0.002。本题尚缺这些证据，且系统结果不能排除肠道作用。"
             },
             {
               "id": "OPT_B",
@@ -397,11 +397,11 @@
               "id": "OPT_C",
               "label": "先用 0.01 保守筛查，核实低游离分数测定的可靠性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "低游离分数需有可靠方法学支持，比较保守与实测情景可定位结论对测量的敏感性。"
+              "rationaleZh": "默认取 0.01 时 R1 约为 1.0139。若低值测定可靠，可用 0.002，R1 约为 1.0028。两者都低于 1.02，但 R1,gut 仍约为 967，需进一步评估。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在所有 DDI 静态评估脚本中硬编码 `fu_eff = max(fu_measured, 0.01)` 保底逻辑，对 >99% 蛋白结合分子强制采用血浆稀释法（Plasma Dilution Method）+ 回收率验证并在报告中并列展示封底前后 R1。",
+        "quantitativeDesignSpecZh": "记录测定方法和低值的准确度、精密度。仅在低于 1% 且可靠性未经证实时用 1% 默认值，并分开报告系统与肠道结果。",
         "crossFunctionalAlignmentZh": "由临床药理牵头联合 Preclinical / DMPK / Tox 与 Regulatory Affairs / FDA 固化 ICH M12 蛋白结合计算 SOP。",
         "referenceAnchor": "ICH M12 Guideline (2024)"
       },
@@ -554,7 +554,7 @@
       {
         "pillar": "PBPK",
         "decisionQuestionZh": "以伊曲康唑（受害者）和口服咪达唑仑（肇事者）两项临床探针数据锚定校准后，如何外推中效抑制剂、中效诱导剂及阿托伐他汀的精准临床 AUCR？",
-        "clinicalBurdenReducedZh": "用 2 项精悍临床探针研究 + 经验证 PBPK 豁免 4–5 项衍生临床 DDI 试验（节省 ~$2.5M 与 12 个月）",
+        "clinicalBurdenReducedZh": "用探针数据评估模型外推能否减少重复研究，具体数量取决于证据覆盖。",
         "dataInputsAndAssumptionsZh": "核心模型工具：Verified Whole-Body Mechanistic CYP3A4 PBPK (Simcyp/PK-Sim)；输入：理化性质、fu,p、fm=0.78、Ki,u=1.8 μM、单/多剂量 PK 及两项临床探针 AUCR 实测值。",
         "ichM15CredibilityRiskZh": "高监管影响标签豁免模型，须严格遵循 FDA 2018 PBPK 格式指南与 ICH M12 验证标准，双探针预测/实测比值落入 Guest 判定窗内。",
         "provenanceTag": "TEACHING_ADAPTATION"
@@ -610,7 +610,7 @@
       "cohortsAndSampleSizeZh": "Part 1（N=16）与 Part 2（N=16），总计 32 例健康成人，足以将主要 GMR（AUC 与 Cmax）的 90% CI 精度控制在 ±15% 以内。",
       "pkSamplingAndBioanalysisZh": "Part 1 采集 DDI-110 给药后 0–96 h 密集 PK（覆盖抑制后延长的终末半衰期，确保 %AUC_extrap < 15%）；Part 2 采集咪达唑仑及 1'-羟基咪达唑仑给药后 0–24 h 密集 PK；同步测定伊曲康唑与羟基伊曲康唑谷浓确认充分抑制暴露。",
       "goNoGoCriteriaZh": "估计伊曲康唑和咪达唑仑研究的 AUCR 及区间。以预测值/实测值落入 0.80–1.25 作为本案校准目标，并另查独立数据、底物特异性及机制覆盖。抑制剂研究不能单独验证诱导情景。",
-      "timelineAndCostImpactZh": "双臂并行执行仅需 10 周、预算 ~$950K；前置执行不仅扫清 Phase 3 全球多药患者入组障碍，更通过 PBPK 豁免省下 4–5 项衍生 DDI 试验（节约 >$2.5M 与 12 个月）。"
+      "timelineAndCostImpactZh": "本案假设两项研究并行共需 10 周、预算约 95 万美元。能否减少后续试验取决于外推范围和审评意见。"
     }
   },
   "citations": [

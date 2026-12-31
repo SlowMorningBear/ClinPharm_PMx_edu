@@ -33,11 +33,11 @@ const checks: Record<string, string> = {
 };
 
 const bare = [
-  'mod <- mread(tools::file_path_sans_ext(file), project=".")',
-  // A synthetic unit pulse exercises the equations without inventing a clinical regimen.
-  'res <- as.data.frame(mrgsim(mod, events=ev(amt=1,cmt=1), end=1, delta=0.25))',
+  'source(args[4])',
+  'stopifnot(identical(trimws(code), trimws(paste(readLines(file), collapse="\\n"))))',
   'stopifnot(nrow(res) >= 5, all(is.finite(as.matrix(res))), all(strsplit(expected," ")[[1]] %in% names(res)))',
   'if (id == "C22") {',
+  '  suppressPackageStartupMessages(library(mrgsolve))',
   '  withLoss <- as.data.frame(mrgsim(mod, events=ev(amt=50), end=61, delta=1))',
   '  noLoss <- as.data.frame(mrgsim(param(mod, CPB_LOSS=0), events=ev(amt=50), end=61, delta=1))',
   '  stopifnot(abs(tail(withLoss$CENT,1) / tail(noLoss$CENT,1) - 0.5) < 1e-5)',
@@ -52,20 +52,24 @@ for (const [id, spec] of Object.entries(courseArtifacts)) {
   const name = files.find(f => f.startsWith(id + '-') && f.endsWith('.json'));
   assert(name, id);
   const lesson = CaseModuleSchema.parse(JSON.parse(readFileSync(join('library/cases', name), 'utf8')));
-  const { source } = artifactFiles(id, lesson.act3Quantitative.codeSnippets[0], 0);
+  const { source, example } = artifactFiles(id, lesson.act3Quantitative.codeSnippets[0], 0);
   const standalone = spec.mode === 'local';
   assert.equal(source.filename, id + '_model_1.' + (standalone ? 'R' : 'cpp'));
   if (standalone) assert(checks[id], id + ': add a check for the downloaded script');
   const cwd = mkdtempSync(join(tmpdir(), 'pmx-mrg-'));
   try {
     writeFileSync(join(cwd, source.filename), source.body + '\n');
+    if (!standalone) {
+      assert(example && example.filename === id + '_model_1_example.R');
+      writeFileSync(join(cwd, example.filename), example.body);
+    }
     const runner = [
       'options(warn=2)',
-      'suppressPackageStartupMessages(library(mrgsolve))',
+      'stopifnot(!"package:mrgsolve" %in% search())',
       'args <- commandArgs(TRUE); file <- args[1]; id <- args[2]; expected <- args[3]',
       standalone ? 'source(file)\n' + checks[id] : bare,
     ].join('\n');
-    const output = execFileSync('Rscript', ['--vanilla', '-e', runner, source.filename, id, spec.expected], {
+    const output = execFileSync('Rscript', ['--vanilla', '-e', runner, source.filename, id, spec.expected, example?.filename ?? ''], {
       cwd, timeout: 180000, encoding: 'utf8', env: { ...process.env, LANGUAGE: 'en' },
     });
     assert(!/(?:NaN|Infinity|\bInf\b|\bNA\b)/.test(output), id + ': non-finite or missing output');

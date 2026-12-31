@@ -64,6 +64,20 @@ describe('course artifact delivery', () => {
     }
   });
 
+  it('offers a self-contained unit-pulse example only for bare mrgsolve downloads', () => {
+    for (const id of ids) {
+      const { example, source } = artifactFiles(id, snippet(id), 0);
+      if (courseArtifacts[id].gap !== 'bare-model') {
+        expect(example).toBeUndefined();
+        continue;
+      }
+      expect(example?.filename).toBe(id + '_model_1_example.R');
+      expect(example?.body).toContain(source.body);
+      expect(example?.body).toContain('mrgsolve::ev(amt = 1, cmt = 1)');
+      expect(example?.body).toContain('all(is.finite(as.matrix(res)))');
+    }
+  });
+
   it('only reads available mrgsolve columns and never captures a compartment twice', () => {
     for (const id of ids.filter(key => courseArtifacts[key].language === 'mrgsolve (R)')) {
       const { code } = snippet(id);

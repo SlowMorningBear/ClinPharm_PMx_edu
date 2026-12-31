@@ -1,0 +1,71 @@
+// Run with node --import tsx scripts/check_question_revisions.ts <trusted base commit>.
+// Read all questions from Git, without keeping another copy of the bank.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import ts from 'typescript';
+import type { CaseModule } from '../library/schema/schemas';
+import { questionRevision } from '../web/src/utils/assessment';
+
+// Exceptions are bound to the precise before/after pair. A later edit requires
+// fresh review. Never waive scoring changes, which need legacy key handling.
+const wordingOnly = new Map<string, string>([
+  ['C109/C109-ISS-2 82ad09901b6c132f→e18945a753301a15', 'OFV subtraction order and sign reversed together'],
+  ['C109/C109-ISS-4 03d20562b5063750→464be92e6311ce73', 'Same IIV vs CI decision in a shorter prompt'],
+]);
+
+function bank(cases: CaseModule[], revision: typeof questionRevision) {
+  const result = new Map<string, { text: string; key: string; revision: number }>();
+  for (const c of cases) {
+    function add(question: string, decision: { promptZh: string; options: {
+      id: string; label: string; summaryZh?: string; verdict: string;
+    }[] }) {
+      const options = [...decision.options].sort((a, b) => a.id.localeCompare(b.id));
+      const content = [decision.promptZh, options.map(o => [o.id, o.label, o.summaryZh])];
+      result.set(c.id + '/' + question, {
+        text: createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 16),
+        key: JSON.stringify(options.map(o => [o.id, o.verdict])),
+        revision: revision(c.id, question),
+      });
+    }
+    add('main', c.act2Decision);
+    for (const i of c.programDossier.lifecycleIssues) add(i.issueId, i.miniDecision);
+  }
+  return result;
+}
+
+const base = process.argv[2] ?? 'HEAD';
+if (!/^[a-f0-9]{7,40}$|^HEAD$/.test(base)) throw Error('Expected a base commit SHA or HEAD');
+const folder = 'library/cases';
+const paths = execFileSync('git', ['ls-tree', '--name-only', base, folder + '/'], { encoding: 'utf8' })
+  .trim().split('\n').filter(path => path.endsWith('.json'));
+if (!paths.length) throw Error('No baseline cases');
+let blobs = execFileSync('git', ['cat-file', '--batch'], {
+  input: paths.map(path => base + ':' + path + '\n').join(''), maxBuffer: 32 * 1024 * 1024,
+});
+const previous = paths.map(() => {
+  const start = blobs.indexOf(10) + 1;
+  const size = Number(blobs.toString('ascii', 0, start).split(' ')[2]);
+  const data = JSON.parse(blobs.toString('utf8', start, start + size));
+  blobs = blobs.subarray(start + size + 1);
+  return data;
+});
+// assessment.ts is a self-contained module in the base branch.
+const source = execFileSync('git', ['show', base + ':web/src/utils/assessment.ts'], { encoding: 'utf8' });
+const js = ts.transpile(source, { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
+const baseline = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+const before = bank(previous, baseline.questionRevision);
+const after = bank(readdirSync(folder).filter(file => file.endsWith('.json'))
+  .map(file => JSON.parse(readFileSync(folder + '/' + file, 'utf8'))), questionRevision);
+for (const [id, old] of before) {
+  const current = after.get(id);
+  const pair = id + ' ' + old.text + '→' + current?.text;
+  if (!current) console.error(id, 'question removed or renamed, check portable records');
+  else if (current.key !== old.key) console.error(id, 'option IDs or scores changed, migrate legacy keys');
+  else if (current.revision < old.revision) console.error(id, 'revision decreased');
+  else if (current.text !== old.text && current.revision === old.revision && !wordingOnly.get(pair)?.trim()) {
+    console.error(pair, 'bump questionRevision or document the wording correction');
+  } else continue;
+  process.exitCode = 1;
+}
+console.log('Compared ' + before.size + ' questions against ' + base);

@@ -79,7 +79,7 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "VP DMPK & Biotransformation",
         "quoteEn": "Look at the Day 10 excretion rate (2.4%/day) and 148-hour plasma radioactivity half-life! The missing 25.8% wasn't lost in the toilet or expired as 14CO2—the clinical site simply discharged subjects 20 days too early because the protocol capped confinement at Day 10! Also, we need to verify the [14C] label position isn't on a labile methyl group.",
-        "subtextZh": "DMPK 副总裁瞬间破案：母药半衰期虽仅 28 小时，但总放射性半衰期长达 148 小时，按 5 个半衰期推算需要约 30 天才能排尽，住院第 10 天每日还排 2.4% 就硬生生停止收集，自然只捞回来 74%！",
+        "subtextZh": "第 10 天仍排出 2.4%，提示可能存在截断。血浆总放射性半衰期 148 h 不能直接换算为排泄物回收率。",
         "validConcernZh": "同步核查 [14C] 标记位置是否存在化学/代谢挥发风险（如脱甲基生成 14CO2），并彻底解析长半衰期循环代谢物 M7 的结构与全血/红细胞分布。",
         "blindSpotZh": "单靠延长常规 100 µCi 住院收集 35 天不仅伦理/受试者依从性极差，而且常规液闪（LSC）在尾部极低浓度下已跌破定量下限，必须引入高灵敏 AMS + 门诊居家分段收集！"
       },
@@ -115,7 +115,7 @@
         "summaryZh": "无视 FDA 2024 终稿指南明文标准与第 10 天仍在日排 2.4% 的明显截断缺陷，强行闯关。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "原试验回收低且末日排泄仍高，需调查未回收原因。M7 占血浆总药物相关暴露 14%，应表征结构并核查动物暴露。排泄物鉴定目标与血浆代谢物评价不可互换。",
-        "scientificCritiqueZh": "第 10 天每日排泄高达 2.4% 且 TRA 半衰期 148 小时，根本不是「不可解释的共价结合」，而是赤裸裸的采样时间严重不足；同时还有 32% 血浆总放射性去向不明，连清除路径占比（fe 与 fm）都无法向审评员交代。",
+        "scientificCritiqueZh": "末日仍排出 2.4%，应核查采样时长和其他损失来源。另需解释血浆中的未鉴定成分，将其与排泄物回收缺口分开。",
         "crossFunctionalImpactZh": "看似省了 4 个月时间，实则在 NDA 审评中后期酿成 12 个月以上的延误甚至完全回复函风险。"
       },
       {
@@ -277,9 +277,9 @@
     "codeSnippets": [
       {
         "language": "Python",
-        "title": "人体 [14C]-AME 回收率截断诊断、间歇门诊延长采样仿真与 IV 微示踪 AMS 绝对 BA 拆算脚本",
-        "purposeZh": "复现 ONC-114 第 10 天 74.2% 提前截断亏损，模拟 35 天延长采样达到 FDA 2024 双重停止标准的时间点，并计算同步口服+IV 微示踪绝对生物利用度 F、真实 CL 及 Fa·Fg 拆分。",
-        "code": "import numpy as np\n\n# 1. Diagnose biphasic radioactivity excretion (Fast parent + Slow M7/deep tissue)\n# Illustrative asymptote only. Investigate incomplete recovery independently.\nR_inf = 95.5\nw_fast, t12_fast_d = 0.56, 28.0 / 24.0   # 1.17 days\nw_slow, t12_slow_d = 0.44, 148.0 / 24.0  # 6.17 days\nk_fast = np.log(2) / t12_fast_d\nk_slow = np.log(2) / t12_slow_d\n\ndays = np.arange(0, 36)\ncum_rec = R_inf * (1.0 - (w_fast * np.exp(-k_fast * days) + w_slow * np.exp(-k_slow * days)))\ndaily_rec = np.diff(cum_rec, prepend=0.0)\n\nprint(\"--- [14C]-AME Cumulative & Daily Excretion Trajectory ---\")\nfor d in [5, 10, 14, 21, 28, 35]:\n    stop_flag = \"MEETS MODEL COLLECTION TARGETS\" if (cum_rec[d] > 90.0 and max(daily_rec[d-1:d+1]) < 1.0) else \"CONTINUE COLLECTION\"\n    print(f\"  Day {d:2d}: Cumulative = {cum_rec[d]:5.1f}% | Daily = {daily_rec[d]:4.2f}%/day -> {stop_flag}\")\n\n# 2. Simultaneous Oral Therapeutic Dose + IV [14C] Microtracer (AMS) Absolute BA & First-Pass Split\ndose_po_mg = 120.0\nauc_po_ngh_ml = 6840.0        # Unlabeled parent by LC-MS/MS\ndose_iv_ug = 50.0             # 50 ug IV [14C] microtracer (0.05 mg, ~1 uCi)\nauc_iv_pgh_ml = 6200.0        # [14C]-parent by LC + AMS (pg*h/mL = 0.001 ng*h/mL)\n\nauc_iv_ngh_ml = auc_iv_pgh_ml / 1000.0\ndose_iv_mg = dose_iv_ug / 1000.0\n\nF_abs = (auc_po_ngh_ml / dose_po_mg) / (auc_iv_ngh_ml / dose_iv_mg)\nCL_plasma_Lh = (dose_iv_mg * 1e6) / (auc_iv_ngh_ml * 1000.0) # L/h\nRb = 0.90                     # Blood-to-plasma ratio\nQh_Lh = 90.0                  # Human hepatic blood flow (L/h)\nCL_blood_Lh = CL_plasma_Lh / Rb\nCL_renal_Lh = 0.18 * CL_plasma_Lh # Assumed renal clearance share, distinct from urinary total radioactivity\nCL_hep_blood_Lh = (CL_plasma_Lh - CL_renal_Lh) / Rb\nEh = CL_hep_blood_Lh / Qh_Lh\nFh = 1.0 - Eh\nFa_Fg = F_abs / Fh\n\nprint(\"\\n--- Simultaneous Oral + IV Microtracer AMS Results ---\")\nprint(f\"  Absolute Bioavailability F  = {F_abs*100:.1f}%\")\nprint(f\"  True Systemic CL_plasma     = {CL_plasma_Lh:.2f} L/h (CL_blood = {CL_blood_Lh:.2f} L/h)\")\nprint(f\"  Hepatic Extraction Eh       = {Eh*100:.1f}% -> Fh = {Fh:.3f} | Gut Fa*Fg = {Fa_Fg:.3f}\")"
+        "title": "放射性回收模拟与静脉微示踪",
+        "purposeZh": "比较第 10 天实测回收率与独立双相模拟。逐日查找累计超过 90% 且连续两日各低于 1% 的首日。另用微示踪估算 F、CL 和 Fa·Fg。",
+        "code": "import numpy as np\n\n# 1. Diagnose biphasic radioactivity excretion (Fast parent + Slow M7/deep tissue)\n# Illustrative asymptote only. Investigate incomplete recovery independently.\nR_inf = 95.5\nw_fast, t12_fast_d = 0.56, 28.0 / 24.0   # 1.17 days\nw_slow, t12_slow_d = 0.44, 148.0 / 24.0  # 6.17 days\nk_fast = np.log(2) / t12_fast_d\nk_slow = np.log(2) / t12_slow_d\n\ndays = np.arange(0, 36)\ncum_rec = R_inf * (1.0 - (w_fast * np.exp(-k_fast * days) + w_slow * np.exp(-k_slow * days)))\ndaily_rec = np.diff(cum_rec, prepend=0.0)\n\n# Classroom rule: cumulative >90% and two consecutive days each <1%.\ndef meets_target(d):\n    return d >= 2 and cum_rec[d] > 90 and max(daily_rec[d-1:d+1]) < 1\n\nfirst_day = next((d for d in days if meets_target(d)), None)\nprint(f\"Day 10 observed=74.2% | model={cum_rec[10]:.1f}% | difference={cum_rec[10]-74.2:+.1f} pp\")\nprint(\"First simulated day meeting both targets:\", first_day if first_day is not None else \"none through day 35\")\nfor d in [5, 10, 14, 18, 19, 21, 28, 35]:\n    stop_flag = \"MEETS MODEL COLLECTION TARGETS\" if meets_target(d) else \"CONTINUE COLLECTION\"\n    print(f\"  Day {d:2d}: Cumulative = {cum_rec[d]:5.1f}% | Daily = {daily_rec[d]:4.2f}%/day -> {stop_flag}\")\n\n# 2. Simultaneous Oral Therapeutic Dose + IV [14C] Microtracer (AMS) Absolute BA & First-Pass Split\ndose_po_mg = 120.0\nauc_po_ngh_ml = 6840.0        # Unlabeled parent by LC-MS/MS\ndose_iv_ug = 50.0             # 50 ug IV [14C] microtracer (0.05 mg, ~1 uCi)\nauc_iv_pgh_ml = 6200.0        # [14C]-parent by LC + AMS (pg*h/mL = 0.001 ng*h/mL)\n\nauc_iv_ngh_ml = auc_iv_pgh_ml / 1000.0\ndose_iv_mg = dose_iv_ug / 1000.0\n\nF_abs = (auc_po_ngh_ml / dose_po_mg) / (auc_iv_ngh_ml / dose_iv_mg)\nCL_plasma_Lh = (dose_iv_mg * 1e6) / (auc_iv_ngh_ml * 1000.0) # L/h\nRb = 0.90                     # Blood-to-plasma ratio\nQh_Lh = 90.0                  # Human hepatic blood flow (L/h)\nCL_blood_Lh = CL_plasma_Lh / Rb\nCL_renal_Lh = 0.18 * CL_plasma_Lh # Assumed renal clearance share, distinct from urinary total radioactivity\nCL_hep_blood_Lh = (CL_plasma_Lh - CL_renal_Lh) / Rb\nEh = CL_hep_blood_Lh / Qh_Lh\nFh = 1.0 - Eh\nFa_Fg = F_abs / Fh\n\nprint(\"\\n--- Simultaneous Oral + IV Microtracer AMS Results ---\")\nprint(f\"  Absolute Bioavailability F  = {F_abs*100:.1f}%\")\nprint(f\"  True Systemic CL_plasma     = {CL_plasma_Lh:.2f} L/h (CL_blood = {CL_blood_Lh:.2f} L/h)\")\nprint(f\"  Hepatic Extraction Eh       = {Eh*100:.1f}% -> Fh = {Fh:.3f} | Gut Fa*Fg = {Fa_Fg:.3f}\")"
       }
     ]
   },
@@ -332,7 +332,7 @@
       {
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "在 Pre-NDA 复函中向 FDA 呈现严谨的根因分析与一步到位的微示踪 AMS 闭环方案",
-        "whatToSayEn": "Our root-cause analysis confirmed the 74.2% recovery was driven solely by premature Day 10 discharge against a 148-hour TRA half-life (2.4% daily excretion remaining). Our proposed 2-period AMS microtracer study simultaneously resolves absolute bioavailability without a high-dose IV formulation, achieves >=90% extended outpatient mass balance recovery, and completes M7 MIST qualification prior to NDA filing.",
+        "whatToSayEn": "Observed recovery was 74.2% through day 10. Continued excretion may explain part of the deficit. We will investigate additional losses, extend collection and report measured recovery separately from estimates. The IV microtracer will inform absolute bioavailability.",
         "whyItWorksZh": "精准对焦 FDA 2024 物质平衡终稿指南逐条拆弹，展现出顶级研发团队的专业透明度与执行力。",
         "pitfallToAvoidZh": "切勿试图用纯数学外推 74.2% 搪塞 FDA 审评员。"
       }

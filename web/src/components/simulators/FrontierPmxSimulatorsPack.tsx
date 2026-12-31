@@ -331,13 +331,13 @@ export const VaccinePersistenceSimulator: React.FC = () => {
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">M6 防感染保护力</div>
-              <div className="mt-1 font-mono text-lg font-bold text-pharma-700">{res.veSympMonth6Pct}%</div>
+              <div className="mt-1 font-mono text-lg font-bold text-pharma-700">{res.veInfectionMonth6Pct}%</div>
               <div className="text-[10px] text-slate-500">IC50 = 20.2% 康复值</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">M12 防感染保护力</div>
-              <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.veSympMonth12Pct}%</div>
-              <div className="text-[10px] text-slate-500">突破感染风险窗口</div>
+              <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.veInfectionMonth12Pct}%</div>
+              <div className="text-[10px] text-slate-500">终点为可检出感染</div>
             </div>
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">M12 防重症保护力</div>
@@ -345,8 +345,8 @@ export const VaccinePersistenceSimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">IC50 = 3.0% 康复值</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">VE≥50% 观测点数</div>
-              <div className="mt-1 font-mono text-lg font-bold text-indigo-700">{res.monthsAbove50PctSymp} / 25 点</div>
+              <div className="text-[11px] font-medium text-slate-600">防感染 VE≥50% 观测点数</div>
+              <div className="mt-1 font-mono text-lg font-bold text-indigo-700">{res.monthsAbove50PctInfection} / 25 点</div>
               <div className="text-[10px] text-slate-500">第 0–24 月，每月一次</div>
             </div>
           </div>
@@ -363,7 +363,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <ReferenceLine y={50} stroke="#dc2626" strokeDasharray="3 3" label={{ value: '50% 演示线', fontSize: 10, fill: '#dc2626' }} />
-                <Line type="monotone" dataKey="veSympPct" name="防感染保护力 VE%" stroke="#0284c7" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="veInfectionPct" name="防感染保护力 VE%" stroke="#0284c7" strokeWidth={2.5} dot={false} />
                 <Line type="monotone" dataKey="veSeverePct" name="防重症保护力 VE%" stroke="#059669" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>

@@ -44,6 +44,24 @@ const stored = z.strictObject({
   })).optional(),
 });
 
+// A newer schema or question bank must never be treated as corruption.
+export function hasUnknownVersion(raw: string) {
+  let data;
+  try { data = JSON.parse(raw); } catch { return false; }
+  if (data?.schemaVersion !== undefined && ![1, 2].includes(data.schemaVersion)) return true;
+  for (const cid of Object.keys(data?.caseDecisions ?? {})) {
+    const record = data.caseDecisions[cid];
+    for (const [question, entry] of Object.entries({ main: record?.main, ...record?.mini })) {
+      if (!entry) continue;
+      const answer = entry as RecordedDecision;
+      const revision = questionRevision(cid, question);
+      if ([answer.questionRevision, answer.firstQuestionRevision, answer.firstAnswer?.questionRevision]
+        .some(v => v !== undefined && v > revision)) return true;
+    }
+  }
+  return false;
+}
+
 function checkDecision(record: RecordedDecision, cid: string, question: string, key: string, legacy: boolean) {
   const revision = questionRevision(cid, question);
   const matches = (a: Pick<RecordedDecision, 'optionId' | 'verdict'>) =>

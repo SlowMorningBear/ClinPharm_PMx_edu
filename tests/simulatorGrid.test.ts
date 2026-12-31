@@ -145,8 +145,8 @@ const runs: { [K in SimulatorType]: (p: Inputs[K]) => void } = {
   vaccine_immune_persistence: p => check(engine.simulateVaccinePersistence({
     peakTiterRatioVsConv: p.peakTiter, llpcFraction: p.llpcFrac, slpcHalfLife_days: p.slpcT12,
     llpcHalfLife_days: p.llpcT12, variantFoldDrop: p.variantDrop, boosterMonth: p.boosterMonth,
-  }), r => r.monthsAbove50PctSymp === r.series.filter(x => x.veSympPct >= 50).length &&
-    r.veSympMonth12Pct === r.series.find(x => x.month === 12)?.veSympPct),
+  }), r => r.monthsAbove50PctInfection === r.series.filter(x => x.veInfectionPct >= 50).length &&
+    r.veInfectionMonth12Pct === r.series.find(x => x.month === 12)?.veInfectionPct),
   pulmonary_oip_pbbm: p => check(engine.simulatePulmonaryOipPbbm({
     mmad_um: p.mmad, pifr_Lmin: p.pifr, dissolutionRate_perHr: p.kDiss,
     mccRate_perHr: p.kMcc, oralBioavailabilityPct: p.oralF, charcoalBlock: p.charcoalBlock,

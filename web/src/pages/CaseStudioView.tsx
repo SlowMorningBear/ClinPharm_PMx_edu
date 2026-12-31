@@ -19,7 +19,7 @@ import { loadCaseById, loadGuidances, loadPrecedents } from '@web/data/libraryLo
 import { CURRICULUM_TRACKS, nextLessonId } from '@web/data/curriculumTracks';
 import { ModalityPill, ProvenanceBadge, VerificationBadge } from '@web/components/Badges';
 import { ResourceRecovery } from '@web/components/ResourceRecovery';
-import { MathFormula } from '@web/components/MathFormula';
+import { FormulaText, MathFormula } from '@web/components/MathFormula';
 import { GuidanceSources } from '@web/components/GuidanceSources';
 import { hasAssignment } from '@library/assignments/catalog';
 import { GuidedExercise } from '@web/components/GuidedExercise';
@@ -665,7 +665,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Mathematical Formulas (KaTeX) */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-slate-900">核心定量公式推导与量纲说明</h3>
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <h3 className="text-sm font-bold text-slate-900">核心定量公式推导与量纲说明</h3>
+              <span className="text-xs text-slate-500">长公式可横向滚动</span>
+            </div>
             <div className="mt-4 space-y-4">
               {item.act3Quantitative.formulas.map((f, idx) => (
                 <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
@@ -675,11 +678,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   </div>
                   <ul className="mt-2 space-y-1 text-xs text-slate-600">
                     {f.variablesZh.map((v, vi) => (
-                      <li key={vi}>• {v}</li>
+                      <li key={vi} className="relative min-w-0 pl-3">
+                        <span aria-hidden="true" className="absolute left-0">•</span>
+                        <FormulaText text={v} />
+                      </li>
                     ))}
                   </ul>
                   <p className="mt-2 text-xs font-medium text-pharma-800">
-                    物理/药理意义：{f.interpretationZh}
+                    物理/药理意义　<FormulaText text={f.interpretationZh} />
                   </p>
                 </div>
               ))}

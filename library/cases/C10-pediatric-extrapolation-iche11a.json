@@ -104,7 +104,7 @@
       {
         "id": "OPT_B",
         "label": "方案 B：基于 ICH E11A 外推，用现有 200/300 mg 笔设三段阶梯（15–<30 kg: 300 Q4W；30–<60 kg: 200 Q2W；≥60 kg: 300 Q2W）+ 精简桥接",
-        "summaryZh": "用 PopPK 异速缩放（CL ∝ [WT/75]^0.75）通过“规格 + 频次”双维调控使 15–90 kg 稳态 Cavg 全面落入成人 54–171 µg/mL 目标窗；在 iPSP 中按 ICH E11A 提议精简 PK/PD 与 52 周长期安全确认研究，零新增器械规格直接省下 $18M CMC 成本。",
+        "summaryZh": "按体重调整规格和给药间隔。面板的 12 个固定体重点均在参考窗内，模拟个体仍有越界。建议在 iPSP 中安排分层 PK、PD 确认和 52 周安全随访。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "精准对标 Dupixent (BLA 761055) 6–17 岁获批方案并严格契合 ICH E11A（2024 年 12 月 FDA 终稿）“疾病与 E-R 相似性驱动暴露匹配”的核心审评标准，极易首轮达成 iPSP Agreed。",
         "scientificCritiqueZh": "以 300 mg Q4W 化解 15–<30 kg 低体重暴露飙升，同时以 200 mg Q2W 承接 30–<60 kg 中间过渡带，在零额外制剂开发的约束下最小化分段边界的锯齿跳变。",
@@ -220,26 +220,26 @@
     "formulas": [
       {
         "title": "单抗儿科异速缩放与体重分段稳态暴露匹配方程",
-        "latex": "\\text{CL}_i = \\text{CL}_{75\\text{kg}} \\cdot \\left(\\frac{\\text{WT}_i}{75}\\right)^{\\theta_{\\text{allom}}}, \\quad C_{\\text{avg,ss}}(\\text{WT}_i) = \\frac{F \\cdot \\text{Dose}_{\\text{tier}}}{\\text{CL}_i \\cdot \\tau_{\\text{tier}}} \\in [P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]",
+        "latex": "\\text{CL}_i = \\text{CL}_{75\\text{kg}} \\cdot \\left(\\frac{\\text{WT}_i}{75}\\right)^{\\theta_{\\text{allom}}}, \\quad C_{\\text{avg,ss}}(\\text{WT}_i) = \\frac{F \\cdot \\text{Dose}_{\\text{tier}}}{\\text{CL}_i \\cdot \\tau_{\\text{tier}}},\\quad \\text{InBand}_i = \\mathbf{1}\\!\\left\\{ C_{\\text{avg,ss},i} \\in [P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]\\right\\}",
         "variablesZh": [
           "\\theta_{\\text{allom}}：体重异速缩放指数（典型单抗清除率指数约 0.75；分布容积约 1.0）",
           "\\text{Dose}_{\\text{tier}},\\,\\tau_{\\text{tier}}：各体重分段对应的固定预充笔剂量与给药间隔（Q4W = 28 天或 Q2W = 14 天）",
-          "[P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]：成人已验证有效且安全的稳态暴露目标匹配窗"
+          "[P_{5,\\text{adult}},\\,P_{95,\\text{adult}}]：成人稳态平均浓度的第 5 至 95 百分位参照窗。本例由模拟得到。"
         ],
-        "interpretationZh": "儿科暴露量匹配的艺术在于最小化分段边界的“锯齿跳变（Sawtooth Jumps）”，让最轻和最重边界儿童都在安全有效窗内。"
+        "interpretationZh": "每名儿童按自身浓度判定，入窗指示取 1，窗外取 0。按层求平均得到个体入窗比例。组中位数入窗不能保证全组达标，暴露匹配也不能单独证明安全性或疗效。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "ICH E11A 儿科虚拟人群（NHANES/CDC 体重分布）体重分段暴露匹配 Monte Carlo 模拟",
-        "purposeZh": "在 FDA iPSP 与儿科 sBLA 中按 CDC 年龄-体重生长曲线抽样 1,000 例虚拟儿童，定量计算各体重分段稳态暴露落入成人 5th–95th 窗的比例。",
-        "code": "# ICH E11A Pediatric Weight-Tiered Exposure Matching Monte Carlo (15-90 kg vs Adult 5th-95th)\nset.seed(2026)\nsim_pediatric_tier <- function(n = 2000, wt_min, wt_max, dose_mg, tau_days, alpha = 0.75) {\n  wt   <- runif(n, wt_min, wt_max)\n  cl   <- 0.14 * (wt / 70)^alpha * exp(rnorm(n, 0, 0.28))  # L/day\n  f_sc <- 0.64\n  cavg <- (dose_mg * f_sc) / (cl * tau_days)               # ug/mL\n  c(Median = median(cavg), P05 = unname(quantile(cavg, 0.05)), P95 = unname(quantile(cavg, 0.95)))\n}\n\n# Adult reference band (300 mg Q2W, 70 kg typical)\nadult_wt   <- rnorm(4000, 76, 14); adult_wt <- pmax(adult_wt, 45)\nadult_cl   <- 0.14 * (adult_wt / 70)^0.75 * exp(rnorm(length(adult_wt), 0, 0.28))\nadult_cavg <- (300 * 0.64) / (adult_cl * 14)\nadult_band <- quantile(adult_cavg, c(0.05, 0.50, 0.95))\ncat(sprintf(\"Adult Reference Cavg,ss (ug/mL): P05=%.1f | Median=%.1f | P95=%.1f\\n\",\n            adult_band[1], adult_band[2], adult_band[3]))\n\n# Evaluate 3 pediatric weight tiers using only commercial 200 mg & 300 mg strengths\ntiers <- list(\n  \"15-30 kg (300 mg Q4W)\" = sim_pediatric_tier(2000, 15, 30, 300, 28),\n  \"30-60 kg (200 mg Q2W)\" = sim_pediatric_tier(2000, 30, 60, 200, 14),\n  \">=60 kg  (300 mg Q2W)\" = sim_pediatric_tier(2000, 60, 90, 300, 14)\n)\nres <- do.call(rbind, tiers)\nin_band <- (res[, \"Median\"] >= adult_band[1]) & (res[, \"Median\"] <= adult_band[3])\nprint(round(cbind(res, Within_Adult_Band = as.numeric(in_band)), 1))\n"
+        "title": "儿科体重分层模拟与成人暴露匹配",
+        "purposeZh": "模拟 4,000 名成人的 Cavg 第 5 至 95 百分位窗。儿童在 15–30、30–60、60–90 kg 三层各均匀抽样 2,000 人。分别看组中位数与个体入窗人数、比例，不外推到真实人群。",
+        "code": "# ICH E11A Pediatric Weight-Tiered Exposure Matching Monte Carlo (15-90 kg vs Adult 5th-95th)\nset.seed(2026)\nsummarize_tier <- function(cavg, band) {\n  inside <- function(x) x >= band[[1]] & x <= band[[3]]\n  hits <- inside(cavg)\n  data.frame(Median = median(cavg), P05 = unname(quantile(cavg, 0.05)),\n             P95 = unname(quantile(cavg, 0.95)), Median_in_band = inside(median(cavg)),\n             In_band = sum(hits), N = length(hits), In_band_pct = 100 * mean(hits))\n}\nsim_pediatric_tier <- function(n, wt_min, wt_max, dose_mg, tau_days, band, alpha = 0.75) {\n  wt   <- runif(n, wt_min, wt_max)\n  cl   <- 0.14 * (wt / 70)^alpha * exp(rnorm(n, 0, 0.28))  # L/day\n  f_sc <- 0.64\n  cavg <- (dose_mg * f_sc) / (cl * tau_days)               # ug/mL\n  summarize_tier(cavg, band)\n}\n\n# Adult reference band (300 mg Q2W, 70 kg scaling reference)\nadult_wt   <- rnorm(4000, 76, 14); adult_wt <- pmax(adult_wt, 45)\nadult_cl   <- 0.14 * (adult_wt / 70)^0.75 * exp(rnorm(length(adult_wt), 0, 0.28))\nadult_cavg <- (300 * 0.64) / (adult_cl * 14)\nadult_band <- quantile(adult_cavg, c(0.05, 0.50, 0.95))\ncat(sprintf(\"Adult Reference Cavg,ss (ug/mL): P05=%.1f | Median=%.1f | P95=%.1f\\n\",\n            adult_band[1], adult_band[2], adult_band[3]))\n\n# Evaluate 3 pediatric weight tiers using only commercial 200 mg & 300 mg strengths\ntiers <- list(\n  \"15-30 kg (300 mg Q4W)\" = sim_pediatric_tier(2000, 15, 30, 300, 28, adult_band),\n  \"30-60 kg (200 mg Q2W)\" = sim_pediatric_tier(2000, 30, 60, 200, 14, adult_band),\n  \"60-90 kg (300 mg Q2W)\" = sim_pediatric_tier(2000, 60, 90, 300, 14, adult_band)\n)\nres <- do.call(rbind, tiers)\nprint(res, digits = 5)\n"
       }
     ],
     "simulatorPreset": {
       "labelZh": "DERM-413 儿科 15–90 kg 体重分段（300/200/300 mg）ICH E11A 匹配",
-      "targetHintZh": "验证 0.75 异速指数下三段固定规格如何实现 100% 落入成人 5th–95th 稳态暴露带。",
+      "targetHintZh": "核对 12 个固定体重点的等权匹配率。R 另抽样模拟个体入窗率，两者的分母和成人参考窗不同。",
       "params": {
         "tier1Dose_mg": 300,
         "tier2Dose_mg": 200,
@@ -522,7 +522,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "构建动态体重增长（纵贯生长曲线）PopPK 过渡模拟，检验 29→31 kg（300 mg Q4W → 200 mg Q2W）与 59→61 kg（200 mg Q2W → 300 mg Q2W）在“无再负荷直接切换”后 12 周内的 Cavg/Ctrough 轨线，证实全程 100% 保持于 54–171 µg/mL 窗口内；同步提交成人 N=120 平行组 AI vs PFS rBA 研究（AUCinf/Cmax GMR 90% CI 落于 0.80–1.25）及儿童捏皮注射深度文献/人因验证。",
+        "quantitativeDesignSpecZh": "模拟体重从 29 到 31 kg、从 59 到 61 kg 跨档后 12 周的暴露，报告 Cavg 与 Ctrough 分布和越界比例。另评估给药器械相对生物利用度、注射深度和人因资料。",
         "crossFunctionalAlignmentZh": "与器械工程（Device/CMC）、人因团队及法规标签组共同打磨 USPI Section 2 分段剂量表与 IFU（使用说明书）“捏皮 45°/90°”图文防错警示，在上市前即消除 DMEPA 疑虑。",
         "referenceAnchor": "Derived Combination-Product & DMEPA Labeling Scenario Anchored to FDA Pediatric Biologic Device Bridging Practice"
       }

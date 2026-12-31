@@ -58,7 +58,7 @@ const SIM_CARDS: Array<{
   { type: 'local_pbbm_ivpt', caseId: 'C64', category: 'BRIDGE_BIOPHARM', titleZh: '局部皮肤 PBPK 与离体透皮（IVPT）虚拟生物等效（VBE）', modality: 'Small Molecule', descZh: '对标 FDA GDUFA 双氯芬酸凝胶先例，测算 Q3 黏度/活度与供体变异对真皮层 AUC 90% CI 影响。' },
   { type: 'mcp_mod_dose_finding', caseId: 'C65', category: 'CNS_ID_CRAFT', titleZh: 'MCP-Mod Phase 2 设计情景', modality: 'Small Molecule', descZh: '从假设均值比较五臂对比信号，观察候选形状和网格剂量对结果的影响。' },
   { type: 'neonatal_ontogeny_pbpk', caseId: 'C66', category: 'BRIDGE_BIOPHARM', titleZh: '新生儿与婴幼儿发育成熟度（Rhodin GFR + CYP3A4）定标', modality: 'Small Molecule', descZh: '对比朴素 WT^0.75 与 PMA 成熟度模型，防止早产儿 2.5–4.5× 清除率高估引发中毒。' },
-  { type: 'vaccine_immune_persistence', caseId: 'C67', category: 'SAFETY_IMMUNO', titleZh: '疫苗体液免疫衰减（SLPC/LLPC）与 Khoury CoP 加强针优化', modality: 'mAb', descZh: '模拟短/长寿浆细胞双指数衰减、变异株逃逸折损与防症状/防重症双阈值分化规律。' },
+  { type: 'vaccine_immune_persistence', caseId: 'C67', category: 'SAFETY_IMMUNO', titleZh: '疫苗体液免疫衰减（SLPC/LLPC）与加强针情景', modality: 'mAb', descZh: '比较抗体衰减与变异株逃逸下，预防可检出感染和重症的两条保护曲线。' },
   { type: 'pulmonary_oip_pbbm', caseId: 'C68', category: 'BRIDGE_BIOPHARM', titleZh: '经口吸入（OIP/DPI）区域肺部沉积、MCC 与活性炭阻断 PBBM', modality: 'Small Molecule', descZh: '6 室耦合 RK4 模拟 MMAD/PIFR 区域沉积、肺泡 vs 气道 MCC 溶出竞争与 Charcoal-Block 血浆 PK。' },
   { type: 'fih_starting_dose_translator', caseId: 'C69', category: 'FIH_NOVEL', titleZh: 'FIH 起始剂量三角互证（FDA 2005 NOAEL / ICH S9 / EMA MABEL）', modality: 'Small Molecule', descZh: '同屏对比 HED/NOAEL MRSD、肿瘤 1/10 STD10 或 1/6 HNSTD 与高敏靶点药理 MABEL 起始剂量。' },
   { type: 'human_pk_ivive_allometry', caseId: 'C70', category: 'FIH_NOVEL', titleZh: '临床前→人 PK 预测（Mahmood 指数法则 / 食蟹猴 fu / 肝细胞 IVIVE-AO）', modality: 'Small Molecule', descZh: '识别 b>1.0 垂直异速偏移（MLP/脑重校正）与非 CYP 醛氧化酶（AO）导致的人清除率低估陷阱。' },

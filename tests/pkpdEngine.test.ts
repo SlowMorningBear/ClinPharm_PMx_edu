@@ -141,7 +141,7 @@ describe('PMx_edu Quantitative Simulation Engine', () => {
       hasNegativeS7bDoubleNegative: true,
     });
     expect(cqtc.upper90AtSupra_ms).toBeLessThan(10);
-    expect(cqtc.tqtWaiverStatus).toBe('WAIVER_LIKELY_DIRECT');
+    expect(cqtc.highExposureStatus).toBe('BELOW_10_MS');
   });
 });
 
@@ -701,8 +701,8 @@ describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
       variantFoldDrop: 3.5,
       boosterMonth: 12,
     });
-    expect(noBoost.veSevereMonth12Pct).toBeGreaterThan(noBoost.veSympMonth12Pct + 25);
-    expect(withBoost.veSympMonth12Pct).toBeGreaterThan(noBoost.veSympMonth12Pct + 25);
+    expect(noBoost.veSevereMonth12Pct).toBeGreaterThan(noBoost.veInfectionMonth12Pct + 25);
+    expect(withBoost.veInfectionMonth12Pct).toBeGreaterThan(noBoost.veInfectionMonth12Pct + 25);
   });
 
   it('exposes swallowed GI masking in unblocked OIP PK vs charcoal-block sensitivity to MMAD shift', () => {

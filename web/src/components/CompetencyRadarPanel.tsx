@@ -1,3 +1,4 @@
+import { RUN_LIMIT } from '@web/utils/profileCodec';
 import { downloadProfile, profileChanges } from '@web/utils/profileStore';
 import React, { useMemo, useRef, useState } from 'react';
 import { PageBoundary, ResourceRecovery } from './ResourceRecovery';
@@ -53,6 +54,8 @@ interface CompetencyRadarPanelProps {
   profile: LearningProfile;
   onImportProfile: (next: LearningProfile) => boolean;
   backup?: LearningProfile;
+  unreadable?: 'corrupt' | 'protected';
+  original?: string | null;
   onOpenCase: (caseId: string, act?: number, question?: string) => void;
   onOpenTrack: (trackId: TrackId) => void;
   onLaunchCampaign: () => void;
@@ -62,6 +65,8 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   profile,
   onImportProfile,
   backup,
+  unreadable,
+  original,
   onOpenCase,
   onOpenTrack,
   onLaunchCampaign,
@@ -86,6 +91,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
   const focusDim = [...results].sort((a, b) => a.score - b.score)[0] ?? dimensions[0];
   const totalDecisionPool = CASE_SUMMARIES.reduce((sum, c) => sum + 1 + c.issueCount, 0);
 
+  const recovering = unreadable === 'corrupt';
   const preview = (parsed: LearningProfile | null) => {
     setIncoming(null);
     if (!parsed) {
@@ -93,7 +99,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
       return;
     }
     const delta = profileChanges(profile, parsed);
-    if (!delta.added && !delta.removed && !delta.changed) {
+    if (!recovering && !delta.added && !delta.removed && !delta.changed) {
       setImportFeedback('两份档案内容相同，未重复写入。');
       return;
     }
@@ -124,7 +130,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
         <div>
           <h2 className="text-base font-semibold">我的练习档案</h2>
           <p className="mt-0.5 text-xs text-[#5f6368]">
-            记录 {totalDecisionPool} 道决策题、工坊进度（{(profile.completedClinicIds ?? []).length}/{LIBRARY_COUNTS.clinic}）与模拟盘战绩。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。
+            记录 {totalDecisionPool} 道决策题、工坊进度（{(profile.completedClinicIds ?? []).length}/{LIBRARY_COUNTS.clinic}）与模拟盘战绩。模拟盘统计和导出只取最近 {RUN_LIMIT} 局。首答率与雷达分数仅描述练习表现，不能据此认定已掌握新情境中的决策。
           </p>
         </div>
 
@@ -139,13 +145,18 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
           </button>
           <button
             type="button"
+            disabled={unreadable === 'protected'}
             onClick={() => fileInputRef.current?.click()}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#dadce0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#444746] transition hover:bg-[#f0f4f9]"
           >
             <Upload className="h-3.5 w-3.5" />
             导入档案
           </button>
-          {backup && (
+          {original != null && (
+            <button type="button" className="rounded-full border px-3 py-1.5 text-xs"
+              onClick={() => downloadProfile(original)}>下载上次恢复前的原档案</button>
+          )}
+          {backup && unreadable !== 'protected' && (
             <button type="button" className="rounded-full border px-3 py-1.5 text-xs"
               onClick={() => { reading.current++; preview(backup); }}>恢复上次导入前的档案</button>
           )}
@@ -163,15 +174,17 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
       {incoming && changes && (
         <div role="region" aria-label="档案变更预览" className="mt-3 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
           <p className="font-bold">将替换当前学习档案 · 新增 {changes.added} 项，移除 {changes.removed} 项，覆盖 {changes.changed} 项</p>
-          <p>替换后共 {incoming.completedCaseIds.length} 课已完成，{getDecisionStats(incoming).lifetimeAttempted} 题已答，{incoming.campaignRuns.length} 局战报。仅在本设备保留一份导入前备份。</p>
+          <p>替换后共 {incoming.completedCaseIds.length} 课已完成，{getDecisionStats(incoming).lifetimeAttempted} 题已答，{incoming.campaignRuns.length} 局战报。{recovering
+            ? '将保留最近一份损坏原文和现有导入备份。'
+            : '仅在本设备保留一份导入前备份。'}</p>
           <p>旧版档案若只有首次对错记录，将保留该结果，无法补回原选项与作答时间。</p>
           <div className="flex flex-wrap gap-3">
             <button type="button" className="rounded-lg bg-amber-900 px-3 py-2 font-bold text-white" onClick={() => {
               if (onImportProfile(incoming)) {
-                setImportFeedback('已替换并保存。可从导入前的备份恢复。');
+                setImportFeedback(recovering ? '已恢复档案，损坏原文可下载。' : '已替换并保存。可从导入前的备份恢复。');
                 setIncoming(null);
               } else setImportFeedback('未能保存新档案，原记录未替换。');
-            }}>备份并确认替换</button>
+            }}>{recovering ? '确认恢复并替换损坏档案' : '备份并确认替换'}</button>
             <button type="button" onClick={() => setIncoming(null)}>取消导入</button>
           </div>
         </div>
@@ -236,7 +249,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">模拟盘完赛</div>
+              <div className="text-[10px] text-[#5f6368]">模拟盘完赛（最近 {RUN_LIMIT} 局）</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#7627bb]">
                 {profile.campaignRuns.length} 局
               </div>

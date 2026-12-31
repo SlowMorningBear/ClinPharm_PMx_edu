@@ -215,11 +215,11 @@ function replay({ id, act3Quantitative: act }: CaseModule): [number[], number[]]
     }
     case 'C67': {
       const read = panel(VaccinePersistenceSimulator, params);
-      const symptom = read(/M12 防感染保护力 ([.\d]+)%/);
+      const infection = read(/M12 防感染保护力 ([.\d]+)%/);
       const severe = read(/M12 防重症保护力 ([.\d]+)%/);
       const count = read(/VE≥50% 观测点数 (\d+) \//);
       const points = 24 + 1;
-      return [[symptom, severe, severe - symptom], [read(/M6 防感染保护力 ([.\d]+)%/), points, points - count]];
+      return [[infection, severe, severe - infection], [read(/M6 防感染保护力 ([.\d]+)%/), points, points - count]];
     }
     case 'C13': {
       const a = models.simulateProtacDegrader(schemas.protac_degrader_pkpd.parse(params));

@@ -68,6 +68,22 @@ it('validates before exporting BOM-prefixed CSV in booklet order', async () => {
     + `"${packet}","甲","Q02","4","' =1+2","","","","否"\r\n`);
 });
 
+it.each(['1', '待核'])('requires evidence for %s even in saved drafts', async choice => {
+  const { nodes, input, save, load, downloaded } = openPage();
+  input('choice', choice);
+  input('seen', '否');
+  for (const reason of [' ', '无', '  无　']) {
+    input('reason', reason);
+    await load(await save());
+    expect(nodes.progress.textContent).toBe('已完成 0 / 2');
+    nodes.csv.onclick();
+    expect(nodes.status.textContent).toContain('Q01 未完成');
+    expect(downloaded().type).toContain('json');
+  }
+  input('reason', '无对照组，需核对。');
+  expect(nodes.progress.textContent).toBe('已完成 1 / 2');
+});
+
 it('resumes only complete, strictly scoped draft structures and rejects bad rows atomically', async () => {
   const page = openPage();
   page.input('reason', markup);

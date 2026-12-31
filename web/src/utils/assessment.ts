@@ -23,11 +23,21 @@ const clinicalMain = new Set([
 ]);
 const clinicalMini = new Set(['C58-ISS-1', 'C59-ISS-1', 'C59-ISS-2', 'C59-ISS-3', 'C59-ISS-4']);
 
+// C80 and C97 changed decisions without a revision in the source review.
+// C109-ISS-2 only reversed the OFV subtraction convention and its sign,
+// and C109-ISS-4 condensed the same IIV vs CI question. Both retain v2.
+const auditQuestions = new Set([
+  'C06/main', 'C06/C06-ISS-3', 'C10/main', 'C23/main', 'C110/C110-ISS-1', 'C118/main', 'C118/C118-ISS-2',
+  'C80/main', 'C80/C80-ISS-2', 'C80/C80-ISS-4',
+  'C97/main', 'C97/C97-ISS-1', 'C97/C97-ISS-2', 'C97/C97-ISS-3', 'C97/C97-ISS-4',
+]);
+
 export function questionRevision(caseId: string, question = 'main') {
   const prior = revisionTwo.has(caseId) ? 2 : 1;
   const main = question === 'main';
   return prior + Number(main ? revisedMain.has(caseId) : revisedMini.has(question))
-    + Number(main ? clinicalMain.has(caseId) : clinicalMini.has(question));
+    + Number(main ? clinicalMain.has(caseId) : clinicalMini.has(question))
+    + Number(auditQuestions.has(caseId + '/' + question));
 }
 
 export function visibleOptionLabel(label: string) {

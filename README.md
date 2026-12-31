@@ -25,6 +25,8 @@
 
 **离开前记得保存作业。** 当前标签页可记住学习位置，学习档案保存在本机浏览器。模拟参数和作业回答不会自动保存。续写用「保存或恢复草稿」，交卷用「在本页提交并锁定」和「下载作品 JSON」。页面不会自动把作品发给教师。详见[作业入口与文件说明](docs/teaching/assignments.md)。
 
+档案损坏时可在概览先下载原文，再确认恢复有效备份或导入有效文件。更高版本档案保持只读。模拟盘统计只覆盖最近 30 局。
+
 ## 按目标练习
 
 - **选课**　从[分类案例库](https://slowmorningbear.github.io/PMx_edu/#/catalog)按专题、阶段或模态筛选。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
@@ -64,4 +66,4 @@ npm run test:e2e
 
 [逐案复核](docs/reviews/193e243/README.md)覆盖 118 个案例的核心主张和 40 套模拟器的边界。`npm run verify:population` 复核 [C58 的区间覆盖率](docs/reviews/a4a058e/c58.md)，并在 300 人合成队列上重拟合 [C109 的四个随机效应和 9 个固定参数](docs/reviews/a4a058e/c109.md)。[C109 专项复核](docs/reviews/4204924/README.md)用重复模拟分析方差偏低和效应变号，并对照 R 的 FOCEI、SAEM 与 Python 边际似然。具备 R 依赖后可用 `npm run verify:r` 检查 R 与 mrgsolve 课件。
 
-[PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [R 数值复核](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-r.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)
+[课件复算、边界与题版修订](docs/reviews/6ded3f9/README.md) · [浏览器 Python 回归](.github/workflows/verify-python.yml) · [PR 检查](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-pr.yml) · [R 数值复核](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/verify-r.yml) · [Pages 发布](https://github.com/SlowMorningBear/PMx_edu/actions/workflows/deploy.yml) · [MIT 许可证](LICENSE)

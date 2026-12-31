@@ -132,9 +132,9 @@ describe('Frontier and FIH models 33–40 · reference calculations and boundary
       llpcHalfLife_days: 720, variantFoldDrop: 1, boosterMonth: 0 };
     const out = simulateVaccinePersistence(input);
     expect(out.series[6].effTiter).toBeCloseTo(6 / 4 + 2 * 2 ** -0.25, 3);
-    expect(out.monthsAbove50PctSymp).toBe(25);
+    expect(out.monthsAbove50PctInfection).toBe(25);
     expect(out.series.at(-1)?.month).toBe(24);
-    expect(out.series.every(row => row.veSeverePct >= row.veSympPct)).toBe(true);
+    expect(out.series.every(row => row.veSeverePct >= row.veInfectionPct)).toBe(true);
   });
 
   it('36 · plasma AUC matches a matrix exponential with systemic concentration as the seventh-state derivative', () => {

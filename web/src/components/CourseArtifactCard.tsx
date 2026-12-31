@@ -9,7 +9,7 @@ const action = 'inline-flex items-center gap-1 rounded border border-slate-300 b
 export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snippet: Snippet }> = ({
   caseId, index, snippet,
 }) => {
-  const { artifact, source, template, instructions } = artifactFiles(caseId, snippet, index);
+  const { artifact, source, template, example, instructions } = artifactFiles(caseId, snippet, index);
   const [feedback, setFeedback] = useState('');
   const [output, setOutput] = useState<{ phase: 'busy' | 'ok' | 'error'; text: string }>();
   const stop = useRef<() => void>();
@@ -100,6 +100,11 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
           <button type="button" className={action} onClick={() => download(source)}>
             <Download size={13} />下载 {source.filename}
           </button>
+          {example && (
+            <button type="button" className={action} onClick={() => download(example)}>
+              <Download size={13} />下载 R 运行示例
+            </button>
+          )}
           {artifact.csv && <a className={action} href={`./nonmem/${artifact.csv}`} download={artifact.csv}>
             <Download size={13} />下载合成 CSV
           </a>}

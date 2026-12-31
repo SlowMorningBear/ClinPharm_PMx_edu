@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import rules from './foundation_review_rules.json' with { type: 'json' };
 
 const client = String.raw`
 'use strict';
@@ -12,7 +13,7 @@ let edited = false;
 const positions = item => item.choices.map((_, i) => String(i + 1));
 const seenValues = ['否', '是', '未知'];
 const missing = a => !a.choice ? '请选择一个序号或待核。'
-  : !a.reason.trim() ? '请填写判断依据。' : !a.seen ? '请说明是否见过原题。' : '';
+  : ${JSON.stringify(rules.missingReasons)}.includes(a.reason.trim()) ? '请填写判断依据，不能只填「无」。' : !a.seen ? '请说明是否见过原题。' : '';
 get('identity').textContent = '册号 ' + packetId + '　评阅人 ' + reviewer;
 document.title = '基础课独立评阅 · ' + reviewer + ' · ' + packetId;
 

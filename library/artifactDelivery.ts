@@ -38,6 +38,26 @@ export function verificationScope(artifact: CourseArtifact): string {
   }
 }
 
+// Embed the original model so the unit-pulse example needs only one download.
+function modelExample(stem: string, code: string, expected: string): DownloadFile {
+  if (code.includes(')---"')) throw new Error('Ambiguous R raw string in ' + stem);
+  const columns = expected.split(' ').map(c => JSON.stringify(c)).join(', ');
+  return {
+    filename: stem + '_example.R',
+    body: `# PMx_edu | ${stem} | R >= 4.0, mrgsolve 1.5.2 and a C++ compiler
+# Synthetic unit pulse in model units. Not a clinical regimen or validation.
+if (!requireNamespace("mrgsolve", quietly = TRUE)) stop("Install mrgsolve and a C++ toolchain first")
+code <- r"---(${code})---"
+mod <- mrgsolve::mcode("${stem}", code, project = tempdir())
+pulse <- mrgsolve::ev(amt = 1, cmt = 1)
+res <- mrgsolve::mrgsim(mod, events = pulse, end = 1, delta = 0.25, output = "df")
+columns <- c("time", ${columns})
+stopifnot(nrow(res) >= 5, all(columns %in% names(res)), all(is.finite(as.matrix(res))))
+print(res[, columns, drop = FALSE], row.names = FALSE)
+`,
+  };
+}
+
 export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
   const artifact = courseArtifacts[caseId];
   const stem = `${caseId}_model_${index + 1}`;
@@ -50,9 +70,11 @@ export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
     body: artifact.fields.join(',') + '\r\n',
   } : undefined;
   let instructions: string;
+  let example: DownloadFile | undefined;
   switch (artifact.gap) {
     case 'bare-model':
-      instructions = `裸模型已改为 .cpp。将文件放在 R 工作目录，使用 mrgsolve::mread("${stem}", project = ".") 尝试编译。另需 R 入口、事件表与时间网格。预期列来自 $CAPTURE。`;
+      example = modelExample(stem, source.body, artifact.expected);
+      instructions = `运行示例只需下载 .R 文件。内含模型与合成单位脉冲，仅检查输出列和有限值。若单独下载 .cpp，可在文件所在目录使用 mrgsolve::mread("${stem}", project = ".")。`;
       break;
     case 'missing-data-block':
     case 'missing-csv':
@@ -67,7 +89,7 @@ export function artifactFiles(caseId: string, snippet: Snippet, index: number) {
         ? '已内置虚构练习数据。请在新的 R 会话中运行完整脚本，勿代入个人资料。'
         : '在干净的本地 R 会话中按顺序执行。未显式打印的结果请在控制台查看返回值。';
   }
-  return { artifact, source, template, instructions };
+  return { artifact, source, template, example, instructions };
 }
 
 // Validate the sidecar against the source before generating any lazy-loaded chunks.

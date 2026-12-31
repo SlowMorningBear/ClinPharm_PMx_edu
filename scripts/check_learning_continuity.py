@@ -142,6 +142,24 @@ def replace(p, site):
     assert backup['caseDecisions'] == json.loads(saved[0])['caseDecisions']
 
 
+def recover(p):
+    raw = '{"completedCaseIds":'
+    backup = p.evaluate("""([key, raw, backup]) => {
+        localStorage.setItem(key, raw)
+        return localStorage.getItem(backup)
+    }""", [PROFILE, raw, BACKUP])
+    p.reload()
+    expect(button(p, '下载原档案')).to_be_visible()
+    p.locator('#practice > summary').click()
+    button(p, '恢复上次导入前的档案').click()
+    assert p.evaluate('k => localStorage.getItem(k)', PROFILE) == raw
+    button(p, '确认恢复并替换损坏档案').click()
+    expect(button(p, '下载上次恢复前的原档案')).to_be_visible()
+    assert p.evaluate('k => localStorage.getItem(k)', BACKUP) == backup
+    assert p.evaluate("localStorage.getItem('pmx_edu_before_recovery')") == raw
+    assert json.loads(p.evaluate('k => localStorage.getItem(k)', PROFILE)) == json.loads(backup)
+
+
 def bridge(p, site, snap):
     p.goto(site + '#/sandbox/sc_rhuph20_ni_bridge')
     copy(p, '复制直达链接', p.url)
@@ -191,6 +209,7 @@ def run(browser, site, width, theme, out):
     expect(p.get_by_text('你的提交', exact=True)).to_have_count(1)
     drafts(p, site, snap)
     replace(p, site)
+    recover(p)
     bridge(p, site, snap)
     assert not errors, errors
     p.context.close()
