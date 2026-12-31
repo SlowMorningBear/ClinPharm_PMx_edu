@@ -145,11 +145,24 @@ describe('M4 · periodic mAb metrics and 24-week observations', () => {
     expect(() => simulateMabRegimenBridge({ ...p, testInterval_days: 0 })).toThrow(RangeError);
   });
 
-  it('distinguishes exact Cavg boundaries from nearby ratios with identical display rounding', () => {
+  it.each([
+    { testDose_mg: 340, bodyWeight_kg: 105, clRef_Lday: 0.07, key: 'ctrough', shown: 74.97 },
+    { testDose_mg: 520, bodyWeight_kg: 55, clRef_Lday: 0.34, key: 'cmax', shown: 220.002 },
+  ] as const)('keeps an out-of-window $key visible on the card', ({ key, shown, ...params }) => {
+    const p = { ...c05.act3Quantitative.simulatorPreset.params, ...params };
+    const result = simulateMabRegimenBridge(p);
+    expect(result.matches[key]).toBe(false);
+    expect(key === 'ctrough' ? result.ratioCtroughPct : result.ratioCmaxPct).toBe(shown);
+    expect(renderText(MabRegimenBridgeSimulator, p)).toContain(shown + '%');
+  });
+
+  it('keeps exact and just-outside Cavg values distinct at display precision', () => {
     const p = c05.act3Quantitative.simulatorPreset.params;
     const check = (dose: number) => simulateMabRegimenBridge({ ...p, testDose_mg: dose });
     for (const [boundary, outside] of [[320, 319.99], [500, 500.01]]) {
-      expect(check(boundary).ratioCavgPct).toBe(check(outside).ratioCavgPct);
+      const limit = boundary === 320 ? 80 : 125;
+      expect(check(boundary).ratioCavgPct).toBe(limit);
+      expect(Math.sign(check(outside).ratioCavgPct - limit)).toBe(Math.sign(outside - boundary));
       expect(check(boundary).matches.cavg).toBe(true);
       expect(check(outside).matches.cavg).toBe(false);
     }

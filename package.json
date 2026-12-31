@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:e2e": "node scripts/e2e_smoke.mjs",
     "validate:library": "npx tsx scripts/validate_library.ts",
-    "verify:math": "python3 scripts/verify_math_models.py && npm run verify:nonmem",
+    "verify:math": "python3 scripts/verify_math_models.py && node --import tsx scripts/check_display_sweeps.ts && npm run verify:nonmem",
     "verify:nonmem": "python3 -B scripts/test_course_nonmem.py && python3 -B scripts/check_course_nonmem.py --population && npm run verify:population",
     "verify:population": "python3 -B scripts/check_secondary_population.py && python3 -B -m scripts.nonmem.saem_stability check --out docs/reviews/193e243 && python3 -B -m scripts.nonmem.c58_review && python3 -B scripts/test_c58_inference.py && python3 -B scripts/test_c109.py && npm run verify:c109",
     "verify:c109": "python3 -B -m scripts.nonmem.c109_check && python3 -B -m scripts.nonmem.c109_review && python3 -B -m scripts.nonmem.c109_compare && python3 -B scripts/test_c109_review.py",

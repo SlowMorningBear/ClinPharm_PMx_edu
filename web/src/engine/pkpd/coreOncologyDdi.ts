@@ -1,4 +1,4 @@
-import { roundAtCutoff, roundPreservingSide } from './displayPrecision';
+import { roundAtCutoff, roundPreservingSide, snapToCutoff } from './displayPrecision';
 
 /**
  * PMx_edu Quantitative Pharmacology & Pharmacometrics Simulation Engine
@@ -546,9 +546,11 @@ export function simulateMabRegimenBridge(input: MabBridgeInput): MabBridgeResult
 
   const ref = sim2Cmt(input.refDose_mg, input.refInterval_days);
   const test = sim2Cmt(input.testDose_mg, input.testInterval_days);
-  const ratioCavgPct = 100 * (input.testDose_mg * input.refInterval_days) / (input.refDose_mg * input.testInterval_days);
-  const ratioCtroughPct = 100 * test.trough / ref.trough;
-  const ratioCmaxPct = 100 * test.peak / ref.peak;
+  const ratioCavgPct = snapToCutoff(
+    100 * (input.testDose_mg * input.refInterval_days) / (input.refDose_mg * input.testInterval_days), 80, 125
+  );
+  const ratioCtroughPct = snapToCutoff(100 * test.trough / ref.trough, 75);
+  const ratioCmaxPct = snapToCutoff(100 * test.peak / ref.peak, 220);
 
   // Illustrative cutoffs for this exercise. Compare before display rounding.
   const matches = {
@@ -572,9 +574,9 @@ export function simulateMabRegimenBridge(input: MabBridgeInput): MabBridgeResult
     ref: metrics(ref),
     test: metrics(test),
     matches,
-    ratioCavgPct: Number(ratioCavgPct.toFixed(1)),
-    ratioCtroughPct: Number(ratioCtroughPct.toFixed(1)),
-    ratioCmaxPct: Number(ratioCmaxPct.toFixed(1)),
+    ratioCavgPct: roundPreservingSide(ratioCavgPct, 1, 80, 125),
+    ratioCtroughPct: roundAtCutoff(ratioCtroughPct, 1, 75),
+    ratioCmaxPct: -roundAtCutoff(-ratioCmaxPct, 1, -220),
     passesExposureMatch,
     series,
   };
@@ -672,10 +674,11 @@ export function evaluateCqtcWaiver(input: CqtcInput): CqtcResult {
   const atTher = evalAt(cTher);
   const atSupra = evalAt(cSupra);
 
-  const maxC = cSupra * 1.2;
+  // Include both card concentrations even when 1× is between grid points.
+  const grid = new Set(Array.from({ length: 25 }, (_, i) => cSupra * (i / 20)));
+  grid.add(cTher);
   const curve: CqtcResult['curve'] = [];
-  for (let i = 0; i <= 24; i++) {
-    const c = (maxC * i) / 24;
+  for (const c of [...grid].sort((a, b) => a - b)) {
     const pt = evalAt(c);
     curve.push({
       conc_ngMl: Number(c.toFixed(1)),

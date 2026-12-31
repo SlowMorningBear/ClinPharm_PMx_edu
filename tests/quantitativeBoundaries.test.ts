@@ -34,6 +34,7 @@ describe('Display precision at simulator decision thresholds', () => {
     const result = evaluateCqtcWaiver(input);
     expect(result.highExposureStatus).toBe('BELOW_10_MS');
     expect(result.upper90AtSupra_ms).toBe(9.9999);
+    expect(result.curve.find(pt => pt.conc_ngMl === 600)?.upper90_ms).toBe(result.upper90AtTherapeutic_ms);
     expect(result.curve.find(pt => pt.conc_ngMl === 1560)?.upper90_ms).toBe(result.upper90AtSupra_ms);
     const text = renderText(DdiCqtcLabSimulator, input);
     expect(text).toContain('9.9999 ms');

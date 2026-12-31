@@ -163,6 +163,16 @@ it('C10 switches dose rates at 30 and 60 kg and counts discrete weights equally'
   expect(r.pediatricMatchRatePct).toBe(83);
 });
 
+it('C10 includes the exact upper limit and rejects a genuine excess', () => {
+  // At 25 kg, (350 / 300) × (14 / 28) × (75 / 25) = 1.75 exactly.
+  const run = (tier1Dose_mg: number) => simulatePediatricWeightTiers({
+    tier1Dose_mg, tier2Dose_mg: 200, tier3Dose_mg: 300, allometricExponent: 1,
+  });
+  expect(run(350).points.find(p => p.weight_kg === 25)?.withinAdultBand).toBe(true);
+  expect(run(350).pediatricMatchRatePct).toBe(83);
+  expect(run(350.000001).points.find(p => p.weight_kg === 25)?.withinAdultBand).toBe(false);
+});
+
 it('C11 integrates only clearance experienced after each dose, including through ADA onset', () => {
   const r = simulateAdaImpact({ adaClMultiplier: 3.5, adaOnsetWeek: 8, isNeutralizing: true,
     assayDrugTolerance_ugMl: 5 });
