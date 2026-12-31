@@ -1,4 +1,4 @@
-import { roundAtCutoff } from './displayPrecision';
+import { roundAtCutoff, roundPreservingSide, snapToCutoff } from './displayPrecision';
 
 // ============================================================================
 // 15. C15: Oncology rHuPH20 SC Bridging — Ctrough & Cavg Non-Inferiority (≥0.80)
@@ -628,7 +628,8 @@ export interface CnsBbbPetResult {
 export function simulateCnsBbbPetRo(input: CnsBbbPetInput): CnsBbbPetResult {
   const trueBrainUnbound = input.unboundPlasmaConc_nM * input.kpUuBrain;
   const csfSurrogate = input.unboundPlasmaConc_nM * input.csfToPlasmaRatio;
-  const calcRo = (c: number) => (100 * c) / (input.receptorKi_nM + c);
+  const calcRo = (c: number) => snapToCutoff((100 * c) / (input.receptorKi_nM + c), 60, 85);
+  const displayRo = (ro: number) => roundPreservingSide(ro, 1, 60, 85);
   const truePetRo = calcRo(trueBrainUnbound);
   const naiveCsfRo = calcRo(csfSurrogate);
 
@@ -637,16 +638,16 @@ export function simulateCnsBbbPetRo(input: CnsBbbPetInput): CnsBbbPetResult {
     const pCu = mult * (input.unboundPlasmaConc_nM / 10);
     roCurve.push({
       plasmaCu_nM: Number(pCu.toFixed(1)),
-      trueBrainRoPct: Number(calcRo(pCu * input.kpUuBrain).toFixed(1)),
-      csfPredRoPct: Number(calcRo(pCu * input.csfToPlasmaRatio).toFixed(1)),
+      trueBrainRoPct: displayRo(calcRo(pCu * input.kpUuBrain)),
+      csfPredRoPct: displayRo(calcRo(pCu * input.csfToPlasmaRatio)),
     });
   }
 
   return {
     trueBrainUnbound_nM: Number(trueBrainUnbound.toFixed(2)),
     csfSurrogate_nM: Number(csfSurrogate.toFixed(2)),
-    truePetRoPct: truePetRo > 85 ? -roundAtCutoff(-truePetRo, 1, -85) : roundAtCutoff(truePetRo, 1, 60),
-    naiveCsfRoPct: Number(naiveCsfRo.toFixed(1)),
+    truePetRoPct: displayRo(truePetRo),
+    naiveCsfRoPct: displayRo(naiveCsfRo),
     inTherapeuticRoWindow: truePetRo >= 60 && truePetRo <= 85,
     roCurve,
   };

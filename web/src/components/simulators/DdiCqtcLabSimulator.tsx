@@ -46,6 +46,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
   const ddiRes = useMemo(() => evaluateIchM12Ddi(ddiIn), [ddiIn]);
   const cqtcRes = useMemo(() => evaluateCqtcWaiver(cqtcIn), [cqtcIn]);
 
+  const belowLimit = cqtcRes.highExposureStatus === 'BELOW_10_MS';
   const cqtcPlotData = useMemo(
     () =>
       cqtcRes.curve.map((pt) => ({
@@ -214,26 +215,24 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               具备 ICH S7B 最佳实践“双阴性”包（hERG + 遥测）
             </label>
 
-            <div
-              className={`rounded-lg border p-3 text-xs ${
-                cqtcRes.tqtWaiverStatus === 'TQT_OR_LABEL_RISK'
-                  ? 'border-rose-200 bg-rose-50 text-rose-900'
-                  : 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              }`}
+            <div role="status" aria-label={belowLimit ? '高暴露 QTc 上限低于 10 ms' : '高暴露 QTc 上限达到或超过 10 ms'}
+              className={`rounded-lg border p-3 text-xs ${belowLimit
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                : 'border-rose-200 bg-rose-50 text-rose-900'}`}
             >
-              <div className="flex items-center gap-1.5 font-semibold">
-                {cqtcRes.tqtWaiverStatus === 'TQT_OR_LABEL_RISK' ? (
-                  <AlertTriangle className="h-4 w-4 text-rose-600" />
+              <p className="flex items-center gap-1.5 font-semibold">
+                {belowLimit ? (
+                  <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-600" />
                 ) : (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0 text-rose-600" />
                 )}
-                {cqtcRes.tqtWaiverStatus === 'WAIVER_LIKELY_DIRECT' &&
-                  '高暴露情景的 90% 区间上限低于 10 ms。仍需评价暴露覆盖、试验灵敏度及模型适用性。'}
-                {cqtcRes.tqtWaiverStatus === 'WAIVER_VIA_S7B_DOUBLE_NEG' &&
-                  '治疗暴露上限低于 10 ms，高暴露未达到该条件。双阴性是输入假设，仍需综合审查。'}
-                {cqtcRes.tqtWaiverStatus === 'TQT_OR_LABEL_RISK' &&
-                  '高暴露区间上限达到或超过 10 ms，现有设定不足以排除关注幅度。'}
-              </div>
+                {belowLimit
+                  ? '高暴露 90% 区间上限低于 10 ms。仍需核查暴露覆盖、试验灵敏度和模型适用性。'
+                  : '高暴露 90% 区间上限达到或超过 10 ms，无法排除关注幅度。'}
+              </p>
+              {cqtcIn.hasNegativeS7bDoubleNegative && (
+                <p className="mt-1">S7B 双阴性仅提供补充证据，不能单独决定 TQT 豁免。</p>
+              )}
             </div>
           </div>
 
@@ -260,8 +259,8 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               <KpiCard
                 label={`HCES (${cqtcIn.supratherapeuticMultiplier}×) 90% 上限`}
                 value={`${cqtcRes.upper90AtSupra_ms} ms`}
-                tone={cqtcRes.upper90AtSupra_ms < 10 ? 'emerald' : 'rose'}
-                sub={cqtcRes.upper90AtSupra_ms < 10 ? '低于 10 ms 红线' : '达到或超过 10 ms'}
+                tone={belowLimit ? 'emerald' : 'rose'}
+                sub={belowLimit ? '低于 10 ms 红线' : '达到或超过 10 ms'}
               />
             </div>
 

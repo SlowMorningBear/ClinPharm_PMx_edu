@@ -100,7 +100,7 @@ export const OptimusErSimulator: React.FC = () => {
               label="预测客观缓解率 ORR"
               value={`${res.selectedPoint.orrPct}%`}
               tone="emerald"
-              sub={`最大可达 ${inp.emaxOrrPct}%`}
+              sub={`Emax 参数 ${inp.emaxOrrPct}%`}
             />
             <KpiCard
               label="预测 Grade ≥3 AE"

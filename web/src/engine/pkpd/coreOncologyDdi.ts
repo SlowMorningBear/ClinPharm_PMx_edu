@@ -1,4 +1,4 @@
-import { roundAtCutoff } from './displayPrecision';
+import { roundAtCutoff, roundPreservingSide } from './displayPrecision';
 
 /**
  * PMx_edu Quantitative Pharmacology & Pharmacometrics Simulation Engine
@@ -639,7 +639,7 @@ export interface CqtcResult {
   upper90AtTherapeutic_ms: number;
   predAtSupra_ms: number;
   upper90AtSupra_ms: number;
-  tqtWaiverStatus: 'WAIVER_LIKELY_DIRECT' | 'WAIVER_VIA_S7B_DOUBLE_NEG' | 'TQT_OR_LABEL_RISK';
+  highExposureStatus: 'BELOW_10_MS' | 'AT_OR_ABOVE_10_MS';
   curve: Array<{
     conc_ngMl: number;
     meanDdQtc_ms: number;
@@ -672,13 +672,6 @@ export function evaluateCqtcWaiver(input: CqtcInput): CqtcResult {
   const atTher = evalAt(cTher);
   const atSupra = evalAt(cSupra);
 
-  let tqtWaiverStatus: CqtcResult['tqtWaiverStatus'] = 'TQT_OR_LABEL_RISK';
-  if (atSupra.upper < 10.0) {
-    tqtWaiverStatus = 'WAIVER_LIKELY_DIRECT';
-  } else if (atTher.upper < 10.0 && input.hasNegativeS7bDoubleNegative) {
-    tqtWaiverStatus = 'WAIVER_VIA_S7B_DOUBLE_NEG';
-  }
-
   const maxC = cSupra * 1.2;
   const curve: CqtcResult['curve'] = [];
   for (let i = 0; i <= 24; i++) {
@@ -688,16 +681,17 @@ export function evaluateCqtcWaiver(input: CqtcInput): CqtcResult {
       conc_ngMl: Number(c.toFixed(1)),
       meanDdQtc_ms: Number(pt.mean.toFixed(2)),
       lower90_ms: Number(pt.lower.toFixed(2)),
-      upper90_ms: roundAtCutoff(pt.upper, 2, 10),
+      upper90_ms: roundPreservingSide(pt.upper, 2, 10),
     });
   }
 
   return {
     predAtTherapeutic_ms: Number(atTher.mean.toFixed(2)),
-    upper90AtTherapeutic_ms: roundAtCutoff(atTher.upper, 2, 10),
+    upper90AtTherapeutic_ms: roundPreservingSide(atTher.upper, 2, 10),
     predAtSupra_ms: Number(atSupra.mean.toFixed(2)),
-    upper90AtSupra_ms: roundAtCutoff(atSupra.upper, 2, 10),
-    tqtWaiverStatus,
+    upper90AtSupra_ms: roundPreservingSide(atSupra.upper, 2, 10),
+    // Nonclinical information does not alter the high-exposure confidence interval.
+    highExposureStatus: atSupra.upper < 10 ? 'BELOW_10_MS' : 'AT_OR_ABOVE_10_MS',
     curve,
   };
 }

@@ -535,8 +535,8 @@ def verify_vaccine_cop_py(inp):
         z = 3.0 * (math.log10(eff) - math.log10(ic50))
         return 100.0 / (1.0 + math.exp(-z))
     return {
-        "ve_symp_m6": ve_at(6, 0.202),
-        "ve_symp_m12": ve_at(12, 0.202),
+        "ve_infection_m6": ve_at(6, 0.202),
+        "ve_infection_m12": ve_at(12, 0.202),
         "ve_sev_m12": ve_at(12, 0.030),
     }
 
@@ -1086,8 +1086,8 @@ console.log(JSON.stringify({{
 
     # 35. Vaccine SLPC/LLPC Persistence & Khoury 2021 CoP
     py_vax = verify_vaccine_cop_py(test_vectors["vaccine"])
-    checks.append(("69. Vaccine Month-6 Symptomatic VE (%)", ts_out["vaccine"]["veSympMonth6Pct"], py_vax["ve_symp_m6"], 0.2))
-    checks.append(("70. Vaccine Month-12 Symptomatic VE (%)", ts_out["vaccine"]["veSympMonth12Pct"], py_vax["ve_symp_m12"], 0.2))
+    checks.append(("69. Vaccine Month-6 Detectable Infection VE (%)", ts_out["vaccine"]["veInfectionMonth6Pct"], py_vax["ve_infection_m6"], 0.2))
+    checks.append(("70. Vaccine Month-12 Detectable Infection VE (%)", ts_out["vaccine"]["veInfectionMonth12Pct"], py_vax["ve_infection_m12"], 0.2))
     checks.append(("71. Vaccine Month-12 Severe Protection VE (%)", ts_out["vaccine"]["veSevereMonth12Pct"], py_vax["ve_sev_m12"], 0.2))
 
     # 36. Pulmonary / OIP 6-Compartment Regional Lung PBBM & Charcoal Block

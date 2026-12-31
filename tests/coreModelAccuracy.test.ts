@@ -97,7 +97,7 @@ it('C06 accounts for correlated intercept and slope in a pointwise mean interval
     supratherapeuticMultiplier: 2, hasNegativeS7bDoubleNegative: true });
   expect(r.upper90AtSupra_ms).toBeCloseTo(7 + 1.644854 * 2, 2);
   expect(r.upper90AtTherapeutic_ms).toBeCloseTo(4 + 1.644854 * Math.hypot(0.5, 1), 2);
-  expect(r.tqtWaiverStatus).toBe('WAIVER_VIA_S7B_DOUBLE_NEG');
+  expect(r.highExposureStatus).toBe('AT_OR_ABOVE_10_MS');
 });
 
 it.each(['IV_Q2W', 'SC_QW'] as const)('C07 separates %s periodic exposure from the 112-day plot', route => {

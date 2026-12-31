@@ -206,7 +206,10 @@ export const HumanPkPredictionSimulator: React.FC = () => {
             <div className={`rounded-2xl border p-3 ${res.verticalAllometryAlert ? 'border-[#f28b82] bg-[#fce8e6]/60' : 'border-[#dadce0] bg-white'}`}>
               <div className="text-[11px] text-[#5f6368]">异速缩放指数 b</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#1f1f1f]">{res.allometricExponentB}</div>
-              <div className="text-[10px] text-[#5f6368]">{res.roeMethodUsed}</div>
+              <div className="text-[10px] text-[#5f6368]">
+                {{ SIMPLE_ALLOMETRY: '朴素缩放 · b ≤ 0.71', MLP_CORRECTION: 'MLP 校正 · 0.71 < b ≤ 1',
+                   BRAIN_WEIGHT_CORRECTION: '脑重校正 · b > 1' }[res.roeMethodUsed]}
+              </div>
             </div>
             <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
               <div className="text-[11px] text-[#5f6368]">Mahmood RoE 预测 CL</div>
@@ -274,6 +277,8 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
       }),
     [startDose, scheme, beta, halfLife, tau, cap]
   );
+  const reference = res.cohorts[0].fixedTotalReference;
+  const intervalNoteId = React.useId();
 
   return (
     <div className="space-y-4">
@@ -305,11 +310,12 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
           <SliderRow label="剂量比例幂指数 β (1.0=线性)" value={beta} {...sliderDomains.fih_sad_mad_escalation.beta} onChange={setBeta} />
           <SliderRow label="消除半衰期 t1/2" value={halfLife} {...sliderDomains.fih_sad_mad_escalation.halfLife} onChange={setHalfLife} />
           <SliderRow label="GLP NOAEL 暴露红线 Cap" value={cap} {...sliderDomains.fih_sad_mad_escalation.cap} onChange={setCap} />
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-3 gap-1.5">
             {[12, 24, 168].map((t) => (
               <button
                 key={t}
                 aria-pressed={tau === t}
+                aria-describedby={intervalNoteId}
                 onClick={() => setTau(t)}
                 className={`rounded-full py-1.5 text-xs font-medium transition ${
                   tau === t ? 'bg-[#d3e3fd] text-[#041e49]' : 'border border-[#dadce0] bg-white text-[#444746]'
@@ -319,6 +325,9 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
               </button>
             ))}
           </div>
+          <p id={intervalNoteId} className="text-xs text-[#444746]">
+            图中切换间隔时固定首间隔 AUC，隐含的单次总 AUC 随之改变，不能当作同一药物仅改间隔。
+          </p>
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -348,7 +357,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 
           <figure className="flex h-64 flex-col rounded-2xl border border-[#dadce0] bg-white p-3">
             <figcaption className="mb-1 text-xs font-medium text-[#5f6368]">
-              Cohort 1–6 · 单次 SAD 与稳态 MAD AUC
+              Cohort 1–6 · 首间隔与稳态间隔 AUC
               <span className="block text-red-800">虚线为 NOAEL 上限 {cap} µg·h/mL</span>
             </figcaption>
             <div className="min-h-0 flex-1">
@@ -360,8 +369,8 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 10 }} />
                   <ReferenceLine y={cap} ifOverflow="extendDomain" className="text-red-800" stroke="currentColor" strokeDasharray="4 4" />
-                  <Line type="monotone" dataKey="sdAuc" name="SAD 单次 AUC" stroke="#1a73e8" strokeWidth={2} />
-                  <Line type="monotone" dataKey="madAucSs" name="MAD 稳态 AUC_ss" stroke="#b06000" strokeWidth={2.5} />
+                  <Line type="monotone" dataKey="sdAuc" name="SAD 首间隔 AUC" stroke="#1a73e8" strokeWidth={2} />
+                  <Line type="monotone" dataKey="madAucSs" name="MAD 稳态间隔 AUC" stroke="#b06000" strokeWidth={2.5} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -369,7 +378,13 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>
-            <p className="mt-1">图中以首个给药间隔的模拟 AUC 乘以理论蓄积比，按未舍入值比较上限。这个倍率不能直接用于单次 AUC₀–∞。按固定倍数生成队列，未执行 BOIN 毒性决策，也未模拟个体内滴定或耐受性，不能据此判断实际用药安全。</p>
+            <p className="mt-1">图中用首间隔 AUC × R_ac 与上限比较，计算前不舍入。单次 AUC₀–∞ 不能再乘 R_ac。固定阶梯未模拟 BOIN 决策、个体滴定或耐受性。</p>
+            {reference && (
+              <p className="mt-1">
+                第 1 队列的线性对照按 Q24H 校准。若剂量、F、CL 不变，稳态间隔 AUC 固定为 {reference.steadyIntervalAuc} µg·h/mL。
+                Q{tau}H 时首间隔 AUC 为 {reference.firstIntervalAuc} µg·h/mL，稳态平均浓度为 {reference.averageConc} µg/mL。
+              </p>
+            )}
           </div>
         </div>
       </div>

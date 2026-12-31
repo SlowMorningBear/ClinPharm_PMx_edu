@@ -1,4 +1,4 @@
-import { roundAtCutoff } from './displayPrecision';
+import { roundAtCutoff, roundPreservingSide, snapToCutoff } from './displayPrecision';
 
 // ============================================================================
 // 33. Phase 2 MCP-Mod Dose-Finding (Bretz et al. 2005; FDA Fit-for-Purpose 2016)
@@ -106,24 +106,21 @@ export function evaluateMcpModDoseFinding(input: McpModInput): McpModResult {
     return val;
   };
 
-  // Search a discrete dose grid (0..300 mg step 2 mg) for estimated Minimum Effective Dose (MED)
+  // Search unrounded responses on the same grid used for the plot.
   let estimatedMed_mg: number | null = null;
-  if (reachesReference) {
-    for (let d = 2; d <= 300; d += 2) {
-      if (evalModAvg(d) >= input.targetDelta) {
-        estimatedMed_mg = d;
-        break;
-      }
+  const doseCurve = Array.from({ length: 151 }, (_, i) => {
+    const dose = i * 2;
+    const prediction = snapToCutoff(evalModAvg(dose), input.targetDelta);
+    if (reachesReference && dose > 0 && estimatedMed_mg === null && prediction >= input.targetDelta) {
+      estimatedMed_mg = dose;
     }
-  }
-
-  const gridDoses = Array.from({ length: 151 }, (_, i) => i * 2);
-  const doseCurve = gridDoses.map((d) => ({
-    dose_mg: d,
-    trueResponse: Number(evalTrue(d).toFixed(2)),
-    modelAvgPred: roundAtCutoff(evalModAvg(d), 2, input.targetDelta),
-    targetLine: Number(input.targetDelta.toFixed(1)),
-  }));
+    return {
+      dose_mg: dose,
+      trueResponse: Number(evalTrue(dose).toFixed(2)),
+      modelAvgPred: roundAtCutoff(prediction, 2, input.targetDelta),
+      targetLine: input.targetDelta,
+    };
+  });
 
   const candidateStats = rawStats.map((r) => ({
     name: r.name,
@@ -262,12 +259,12 @@ export interface VaccinePersistenceInput {
 }
 
 export interface VaccinePersistenceResult {
-  veSympMonth6Pct: number;
-  veSympMonth12Pct: number;
+  veInfectionMonth6Pct: number;
+  veInfectionMonth12Pct: number;
   veSevereMonth12Pct: number;
-  monthsAbove50PctSymp: number; // Count of monthly observations (0 through 24), not duration.
+  monthsAbove50PctInfection: number; // Count of monthly observations (0 through 24), not duration.
   boosterVerdictZh: string;
-  series: Array<{ month: number; effTiter: number; veSympPct: number; veSeverePct: number }>;
+  series: Array<{ month: number; effTiter: number; veInfectionPct: number; veSeverePct: number }>;
 }
 
 export function simulateVaccinePersistence(input: VaccinePersistenceInput): VaccinePersistenceResult {
@@ -276,17 +273,17 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
   const kLlpc = ln2 / Math.max(input.llpcHalfLife_days, 180);
 
   // Khoury et al. (2021) Nature Medicine logistic CoP on log10 scale:
-  // slope k = 3.0, IC50_symp = 0.202, IC50_severe = 0.030 (relative to convalescent mean = 1.0)
+  // slope k = 3.0, IC50_infection = 0.202, IC50_severe = 0.030 (relative to convalescent mean = 1.0)
   const logisticVe = (effTiter: number, ic50: number): number => {
     const safeTiter = Math.max(effTiter, 1e-6);
     const z = 3.0 * (Math.log10(safeTiter) - Math.log10(ic50));
     return 100 / (1 + Math.exp(-z));
   };
 
-  let veSympMonth6Pct = 0;
-  let veSympMonth12Pct = 0;
+  let veInfectionMonth6Pct = 0;
+  let veInfectionMonth12Pct = 0;
   let veSevereMonth12Pct = 0;
-  let monthsAbove50PctSymp = 0;
+  let monthsAbove50PctInfection = 0;
   const series: VaccinePersistenceResult['series'] = [];
 
   for (let m = 0; m <= 24; m++) {
@@ -306,33 +303,33 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput): Vacc
     }
 
     const effTiter = rawTiter / Math.max(input.variantFoldDrop, 0.5);
-    const veSymp = logisticVe(effTiter, 0.202);
+    const veInfection = logisticVe(effTiter, 0.202);
     const veSev = logisticVe(effTiter, 0.030);
 
-    if (m === 6) veSympMonth6Pct = veSymp;
+    if (m === 6) veInfectionMonth6Pct = veInfection;
     if (m === 12) {
-      veSympMonth12Pct = veSymp;
+      veInfectionMonth12Pct = veInfection;
       veSevereMonth12Pct = veSev;
     }
-    if (veSymp >= 50) monthsAbove50PctSymp++;
+    if (veInfection >= 50) monthsAbove50PctInfection++;
 
     series.push({
       month: m,
       effTiter: Number(effTiter.toFixed(3)),
-      veSympPct: roundAtCutoff(veSymp, 1, 50),
+      veInfectionPct: roundAtCutoff(veInfection, 1, 50),
       veSeverePct: Number(veSev.toFixed(1)),
     });
   }
 
-  const boosterVerdictZh = '第 12 月模型输出为防症状 ' + roundAtCutoff(veSympMonth12Pct, 1, 50) +
+  const boosterVerdictZh = '第 12 月模型估计防感染 ' + roundAtCutoff(veInfectionMonth12Pct, 1, 50) +
     '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
-    '%。衰减和保护曲线均为假设，无法据此确定接种时间或豁免临床终点试验。';
+    '%。防感染指预防可检出感染。课堂曲线不能确定接种时间或替代临床试验。';
 
   return {
-    veSympMonth6Pct: roundAtCutoff(veSympMonth6Pct, 1, 50),
-    veSympMonth12Pct: roundAtCutoff(veSympMonth12Pct, 1, 50),
+    veInfectionMonth6Pct: roundAtCutoff(veInfectionMonth6Pct, 1, 50),
+    veInfectionMonth12Pct: roundAtCutoff(veInfectionMonth12Pct, 1, 50),
     veSevereMonth12Pct: Number(veSevereMonth12Pct.toFixed(1)),
-    monthsAbove50PctSymp,
+    monthsAbove50PctInfection,
     boosterVerdictZh,
     series,
   };
@@ -629,11 +626,12 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
   // Mahmood & Balian (1996) Rule of Exponents (RoE)
   let roeMethodUsed: HumanPkPredResult['roeMethodUsed'] = 'SIMPLE_ALLOMETRY';
   let roeCorrectedCl_Lhr = simpleAllometryCl_Lhr;
-  if (simple.b > 1.0) {
+  const exponent = snapToCutoff(simple.b, 0.71, 1);
+  if (exponent > 1.0) {
     roeMethodUsed = 'BRAIN_WEIGHT_CORRECTION';
     const brwFit = olsLogLog(wts, cls_mLmin.map((c, i) => c * brws[i]));
     roeCorrectedCl_Lhr = ((brwFit.a * Math.pow(70, brwFit.b)) / 1.4) * (60 / 1000);
-  } else if (simple.b > 0.71) {
+  } else if (exponent > 0.71) {
     roeMethodUsed = 'MLP_CORRECTION';
     const mlpFit = olsLogLog(wts, cls_mLmin.map((c, i) => c * mlps[i]));
     roeCorrectedCl_Lhr = ((mlpFit.a * Math.pow(70, mlpFit.b)) / 93.4) * (60 / 1000);
@@ -650,14 +648,14 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput): HumanPkPredR
   const clIntAoTrue = clInt_Lhr * (1 + 2.2 * input.nonCypAoFraction);
   const aoAdjustedTrueCl_Lhr = (90 * 0.15 * clIntAoTrue) / (90 + 0.15 * clIntAoTrue);
 
-  const verticalAllometryAlert = simple.b > 1.0;
+  const verticalAllometryAlert = exponent > 1.0;
   const verdictZh = '模型比较基于给定的物种与清除率。' +
     (verticalAllometryAlert ? '异速指数超过 1，请比较校正前后的预测。' : '') +
     '常规 IVIVE 估计为 ' + naiveIviveCl_Lhr.toFixed(1) + ' L/h，AO 情景为 ' + aoAdjustedTrueCl_Lhr.toFixed(1) +
     ' L/h。这里用假设系数模拟额外清除，缺少人体实测值时无法确定哪项预测更准确。';
 
   return {
-    allometricExponentB: Number(simple.b.toFixed(2)),
+    allometricExponentB: roundPreservingSide(exponent, 2, 0.71, 1),
     simpleAllometryCl_Lhr: Number(simpleAllometryCl_Lhr.toFixed(2)),
     roeCorrectedCl_Lhr: Number(roeCorrectedCl_Lhr.toFixed(2)),
     roeMethodUsed,
@@ -687,7 +685,7 @@ export interface FihSadMadInput {
   escalationScheme: FihEscalationScheme;
   powerBeta: number; // Dose-proportionality exponent beta (0.55 - 1.55)
   halfLife_hr: number; // Terminal half-life (4 - 144 hr)
-  dosingInterval_hr: number; // MAD dosing interval tau (12 or 24 hr)
+  dosingInterval_hr: number; // MAD dosing interval tau (12, 24 or 168 hr)
   noaelAucCap_ugHrMl: number; // Preclinical GLP NOAEL exposure stopping cap (50 - 1000)
 }
 
@@ -699,8 +697,9 @@ export interface FihSadMadResult {
   cohorts: Array<{
     cohort: string;
     dose_mg: number;
-    sdAuc: number;
+    sdAuc: number; // First interval, held constant as tau changes.
     madAucSs: number;
+    fixedTotalReference: { firstIntervalAuc: number; steadyIntervalAuc: number; averageConc: number } | null;
     capLine: number;
     breachesCap: boolean;
   }>;
@@ -715,17 +714,28 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput): FihSadMadRes
   };
 
   const ke = Math.LN2 / Math.max(input.halfLife_hr, 1);
-  const rAc = 1 / (1 - Math.exp(-ke * input.dosingInterval_hr));
+  const fractionInInterval = 1 - Math.exp(-ke * input.dosingInterval_hr);
+  const rAc = 1 / fractionInInterval;
+  const fractionIn24h = 1 - Math.exp(-ke * 24);
 
   const cohorts = mults[input.escalationScheme].map((m, idx) => {
     const dose = Number((input.startDose_mg * m).toFixed(1));
     const sdAuc = 1.8 * Math.pow(dose, input.powerBeta);
     const madAucSs = sdAuc * rAc;
+    // Separate linear reference: interpret the dose model as first-24-h AUC.
+    // With F and CL fixed, AUCss,tau = single-dose AUC0-inf for every tau.
+    const totalAuc = sdAuc / fractionIn24h;
+    const fixedTotalReference = input.powerBeta === 1 ? {
+      firstIntervalAuc: Number((totalAuc * fractionInInterval).toFixed(2)),
+      steadyIntervalAuc: Number(totalAuc.toFixed(2)),
+      averageConc: Number((totalAuc / input.dosingInterval_hr).toFixed(2)),
+    } : null;
     const breachesCap = madAucSs - input.noaelAucCap_ugHrMl > Number.EPSILON * madAucSs;
     return {
       cohort: `C${idx + 1}`,
       dose_mg: dose,
       sdAuc: Number(sdAuc.toFixed(1)),
+      fixedTotalReference,
       madAucSs: breachesCap ? -roundAtCutoff(-madAucSs, 1, -input.noaelAucCap_ugHrMl) : Number(madAucSs.toFixed(1)),
       capLine: input.noaelAucCap_ugHrMl,
       breachesCap,

@@ -399,7 +399,7 @@ export const CnsBbbPetRoSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-3 gap-3">
             <KpiCard label="模型脑内游离浓度" value={`${res.trueBrainUnbound_nM} nM`} tone="indigo" sub={`CSF 估计 ${res.csfSurrogate_nM} nM`} />
-            <KpiCard label="模型脑受体占有率" value={`${res.truePetRoPct}%`} tone={res.inTherapeuticRoWindow ? 'emerald' : 'amber'} sub="课堂目标 60–85%" />
+            <KpiCard label="模型脑受体占有率" value={`${res.truePetRoPct}%`} tone={res.inTherapeuticRoWindow ? 'emerald' : 'amber'} sub={res.inTherapeuticRoWindow ? '窗内 · 60–85%' : '窗外 · 目标 60–85%'} />
             <KpiCard label="朴素 CSF 预测 RO" value={`${res.naiveCsfRoPct}%`} tone="indigo" sub={inp.csfToPlasmaRatio === inp.kpUuBrain ? '与脑内模型相同' : inp.csfToPlasmaRatio > inp.kpUuBrain ? '高于脑内模型' : '低于脑内模型'} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -413,7 +413,8 @@ export const CnsBbbPetRoSimulator: React.FC = () => {
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine y={60} stroke="#059669" strokeDasharray="4 4" />
-                  <Line type="monotone" dataKey="trueBrainRoPct" name="真实脑组织 PET RO (%)" stroke="#0284c7" strokeWidth={2.5} dot={false} />
+                  <ReferenceLine y={85} stroke="#059669" strokeDasharray="4 4" />
+                  <Line type="monotone" dataKey="trueBrainRoPct" name="模型脑组织 RO (%)" stroke="#0284c7" strokeWidth={2.5} dot={false} />
                   <Line type="monotone" dataKey="csfPredRoPct" name="脑脊液 CSF 替代预测 RO (%)" stroke="#e11d48" strokeDasharray="4 3" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
