@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { z } from 'zod';
 import { scoringPage } from './offline_scoring';
-import { dimensions } from '../library/assignments/catalog';
+import { englishAssignments } from '../library/assignments/english';
+import { dimensions, hasAssignment } from '../library/assignments/catalog';
 import { editionFor, materialFor, worksheet, type Material } from './review_material';
-import { displayTable, modes, observationsCsv, snapshot, type Mode } from '../web/src/utils/assignmentWork';
+import { displayTable, modes, observationsCsv, snapshot, submitWork, type Mode } from '../web/src/utils/assignmentWork';
 
 const absent = z.strictObject({ missing: z.enum(['pending', 'absent', 'technical', 'other']) });
 const submitted = z.strictObject({
@@ -52,7 +53,12 @@ function responses(file: string, item: Material, mode: Mode, allowLegacy: boolea
   if (legacy && !allowLegacy) throw new LegacyWorksheet();
   const stamp = edition && !legacy ? { edition } : {};
   if (!expected || !isDeepStrictEqual(raw, { ...expected, ...stamp, submittedAt: fields.submittedAt })) {
-    throw new Error('作品与本版题表、题型、问题或导出字段不符');
+    // Check a complete alternate snapshot, never a mix of prompts or translated fields.
+    const english = !edition && hasAssignment(item.id) &&
+      submitWork(item.id, mode, englishAssignments[item.id], answers, String(fields.confidence), 'en');
+    if (!english || !isDeepStrictEqual(raw, { ...english, submittedAt: fields.submittedAt })) {
+      throw new Error('作品与本版题表、题型、问题或导出字段不符');
+    }
   }
   // Within a case and revision the remaining fields are fixed. Ignore JSON key order and whitespace.
   return { answers, legacy, identity: JSON.stringify([mode, fields.submittedAt, fields.confidence, answers]) };

@@ -51,7 +51,8 @@ export function questionRevision(caseId: string, question = 'main') {
 }
 
 export function visibleOptionLabel(label: string) {
-  return label.replace(/^方案\s*[A-D][:：]\s*/, '').replace(/[（(]最优解[）)]/g, '').trim();
+  return label.replace(/^(?:方案|Option|Plan|Choice)\s*[A-D]\s*[:：.—–-]\s*/i, '')
+    .replace(/[（(]\s*(?:最优解|optimal (?:answer|choice|solution)|best answer)\s*[）)]/gi, '').trim();
 }
 
 // The display order must never replace the option ID in a saved answer.

@@ -113,6 +113,9 @@ class CdpClient {
       }
     });
     for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await this.send(`${domain}.enable`);
+    await this.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: "localStorage.setItem('pmx_edu_language_v1', 'zh')",
+    });
   }
 
   networkError(url, message) {
@@ -303,8 +306,8 @@ async function checkApp(client) {
         && panel?.getAttribute('aria-labelledby') === selected.id && !panel.hidden;
     }, group, index);
   };
-  await moveTab('Sandbox Mode', 'Home', 0);
-  await moveTab('Sandbox Mode', 'End', 1);
+  await moveTab('实验室模式', 'Home', 0);
+  await moveTab('实验室模式', 'End', 1);
   await client.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 844, mobile: false, deviceScaleFactor: 1 });
   const checkWidth = (marker) => wait(`${marker} fits a 320px screen`, (marker) =>
     innerWidth === 320 && document.documentElement.scrollWidth <= innerWidth

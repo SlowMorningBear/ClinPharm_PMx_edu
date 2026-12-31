@@ -1,7 +1,9 @@
-import { assignmentCatalog, dimensions, goals, type Assignment, type AssignmentId } from '@library/assignments/catalog';
+import { assignmentCatalog, dimensions, englishCatalog, englishDimensions, englishGoals, goals, type Assignment, type AssignmentId } from '@library/assignments/catalog';
 
 export type Mode = 'main' | 'transfer';
 export const modes: Record<Mode, string> = { main: '主作业', transfer: '迁移题' };
+
+export const englishModes: Record<Mode, string> = { main: 'Main assignment', transfer: 'Transfer task' };
 
 export function displayTable(id: string, mode: Mode, assignment: Assignment) {
   return assignment[mode].table.map(row => row.map((cell, i) =>
@@ -16,11 +18,11 @@ export function observationsCsv(rows: string[][]) {
   }).join(',')).join('\r\n') + '\r\n';
 }
 
-export function submitWork(id: AssignmentId, mode: Mode, assignment: Assignment, answers: string[], confidence: string) {
-  const [title, format] = assignmentCatalog[id];
+export function submitWork(id: AssignmentId, mode: Mode, assignment: Assignment, answers: string[], confidence: string, language: 'en' | 'zh' = 'zh') {
+  const [title, format] = (language === 'en' ? englishCatalog : assignmentCatalog)[id];
   const { brief, prompts } = assignment[mode];
-  return snapshot({ id, mode, version: assignment.version, title, format, goal: goals[id], brief,
-    table: displayTable(id, mode, assignment), prompts }, answers, confidence);
+  return snapshot({ id, mode, version: assignment.version, title, format, goal: (language === 'en' ? englishGoals : goals)[id], brief,
+    table: displayTable(id, mode, assignment), prompts }, answers, confidence, language);
 }
 
 export interface Worksheet {
@@ -35,12 +37,12 @@ export interface Worksheet {
   prompts: string[];
 }
 
-export function snapshot(sheet: Worksheet, answers: string[], confidence: string) {
+export function snapshot(sheet: Worksheet, answers: string[], confidence: string, language: 'en' | 'zh' = 'zh') {
   if (answers.length !== dimensions.length || answers.some(a => !a.trim()) || !/^[1-5]$/.test(confidence)) return null;
   const { id, mode, version, title, format, goal, brief, table, prompts } = sheet;
   // Explicit allowlist so reference answers and self-ratings never enter the work sent to a reviewer.
   return {
     id, mode, version, title, format, goal, brief, table, confidence: Number(confidence), submittedAt: new Date().toISOString(),
-    responses: dimensions.map((dimension, i) => ({ dimension, prompt: prompts[i], answer: answers[i].trim() })),
+    responses: (language === 'en' ? englishDimensions : dimensions).map((dimension, i) => ({ dimension, prompt: prompts[i], answer: answers[i].trim() })),
   };
 }

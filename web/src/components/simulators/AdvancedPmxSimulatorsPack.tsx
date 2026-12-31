@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -42,7 +43,7 @@ const MetricTile: React.FC<{
     bad: 'border-rose-200 bg-rose-50/70 text-rose-900',
   }[tone];
   return (
-    <div className={`rounded-xl border p-3 ${cls}`}>
+    <div className={`min-w-0 rounded-xl border p-3 ${cls}`}>
       <div className="text-[11px] font-medium opacity-75">{label}</div>
       <div className="mt-0.5 font-mono text-base font-extrabold">{value}</div>
     </div>
@@ -53,6 +54,7 @@ const MetricTile: React.FC<{
 // 29. Interactive PopPK GOF Diagnostics, $MIX Subpop & SCM vs FFEM Forest Lab
 // ============================================================================
 export const PopPkGofDiagnosticsSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [spec, setSpec] = useState<PopPkGofInput>(() => p.merge(BASE_POPPK_GOF));
 
@@ -62,42 +64,42 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
     <div className="space-y-5">
       <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
         <div className="text-xs font-bold text-slate-900">
-          交互式 PopPK 结构与残差排错台 · 切换模型假设，比较同一批模拟观测上的残差与目标函数。
+          {t('交互式 PopPK 结构与残差排错台 · 切换模型假设，比较同一批模拟观测上的残差与目标函数。', 'Compare residuals and objective function values for different PopPK assumptions using the same simulated observations.')}
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <TogglePair
-            label="1. 房室结构 (Compartment)"
+            label={t('1. 房室结构 (Compartment)', '1. Compartments')}
             value={spec.structuralModel}
             options={[
-              { id: 'ONE_CMT', label: '1-CMT（欠拟合）' },
-              { id: 'TWO_CMT', label: '2-CMT（双指数）' },
+              { id: 'ONE_CMT', label: t('1-CMT（欠拟合）', 'One (underfit)') },
+              { id: 'TWO_CMT', label: t('2-CMT（双指数）', 'Two (biexponential)') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, structuralModel: v as PopPkGofInput['structuralModel'] }))}
           />
           <TogglePair
-            label="2. 吸收模型 (Absorption)"
+            label={t('2. 吸收模型 (Absorption)', '2. Absorption')}
             value={spec.absorptionModel}
             options={[
-              { id: 'FIRST_ORDER', label: '普通一阶 Ka' },
+              { id: 'FIRST_ORDER', label: t('普通一阶 Ka', 'First-order Ka') },
               { id: 'ALAG_TRANSIT', label: 'ALAG / Transit' },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, absorptionModel: v as PopPkGofInput['absorptionModel'] }))}
           />
           <TogglePair
-            label="3. 残差模型 (Residual Error)"
+            label={t('3. 残差模型 (Residual Error)', '3. Residual error')}
             value={spec.residualModel}
             options={[
-              { id: 'ADDITIVE', label: '纯加和 (Additive)' },
-              { id: 'PROPORTIONAL_COMBINED', label: '比例+加和 (Prop)' },
+              { id: 'ADDITIVE', label: t('纯加和 (Additive)', 'Additive') },
+              { id: 'PROPORTIONAL_COMBINED', label: t('比例+加和 (Prop)', 'Proportional + additive') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, residualModel: v as PopPkGofInput['residualModel'] }))}
           />
           <TogglePair
-            label="4. 亚群分布 ($MIX)"
+            label={t('4. 亚群分布 ($MIX)', '4. Subpopulations ($MIX)')}
             value={spec.subpopModel}
             options={[
-              { id: 'UNIMODAL', label: '单峰正态 η' },
-              { id: 'MIXTURE_PM', label: '$MIX 慢代谢亚群' },
+              { id: 'UNIMODAL', label: t('单峰正态 η', 'Unimodal normal η') },
+              { id: 'MIXTURE_PM', label: t('$MIX 慢代谢亚群', '$MIX slow metabolizers') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, subpopModel: v as PopPkGofInput['subpopModel'] }))}
           />
@@ -105,29 +107,27 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       </div>
 
       <p className="text-xs leading-relaxed text-slate-600">
-        基准 OFV {res.baseOfv}（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数，
-        ΔOFV 按未舍入值相减。ALAG / Transit 仅设 0.8 h 滞后。CWRES 用群体预测和假设方差近似，
-        喇叭口比比较 IPRED &gt;110 与 &lt;45 的绝对残差均值。参数预设，未拟合群体模型。
+        {t('基准 OFV', 'Reference OFV')} {res.baseOfv}{t('（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数， ΔOFV 按未舍入值相减。ALAG / Transit 仅设 0.8 h 滞后。CWRES 用群体预测和假设方差近似， 喇叭口比比较 IPRED >110 与 <45 的绝对残差均值。参数预设，未拟合群体模型。', '(one compartment, first-order absorption, additive error and unimodal η). Both models use a conditional Gaussian objective on the same 240 simulated observations. ΔOFV uses unrounded values. ALAG / Transit adds a 0.8 h lag only. CWRES uses population predictions and assumed variance. The funnel ratio compares mean absolute residuals for IPRED >110 and <45. Parameters are fixed for illustration. No population model was fitted.')}
       </p>
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
-          label="OFV / ΔOFV（当前减基准）"
+          label={t('OFV / ΔOFV（当前减基准）', 'OFV / ΔOFV (current − reference)')}
           value={`${res.ofv} (${res.deltaOfvVsBase > 0 ? '+' : ''}${res.deltaOfvVsBase})`}
           tone={res.allDiagnosticsClean ? 'good' : 'warn'}
         />
         <MetricTile
-          label="近似 CWRES 均值差 (24h−6h)"
+          label={t('近似 CWRES 均值差 (24h−6h)', 'Approx. mean CWRES difference (24 h − 6 h)')}
           value={`${res.cwresSmileBias > 0 ? '+' : ''}${res.cwresSmileBias}`}
           tone={Math.abs(res.cwresSmileBias) < 0.45 ? 'good' : 'bad'}
         />
         <MetricTile
-          label="|IWRES| 喇叭口比 (高/低)"
+          label={t('|IWRES| 喇叭口比 (高/低)', '|IWRES| funnel ratio (high/low)')}
           value={`${res.iwresFunnelRatio}×`}
           tone={res.iwresFunnelRatio < 1.6 ? 'good' : 'bad'}
         />
         <MetricTile
-          label="η_CL 提示与条件数 κ（规则示意）"
-          value={`${res.etaBimodalDetected ? '提示检查双峰' : '已设混合模型'} · κ=${res.conditionNumber}`}
+          label={t('η_CL 提示与条件数 κ（规则示意）', 'η_CL and condition number κ (illustrative)')}
+          value={t(`${res.etaBimodalDetected ? '提示检查双峰' : '已设混合模型'} · κ=${res.conditionNumber}`, `${res.etaBimodalDetected ? 'Check for bimodality' : 'Mixture model selected'} · κ=${res.conditionNumber}`)}
           tone={!res.etaBimodalDetected ? 'good' : 'bad'}
         />
       </div>
@@ -135,7 +135,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            GOF-1 · 近似 CWRES 随时间的变化
+            {t('GOF-1 · 近似 CWRES 随时间的变化', 'GOF 1 · Approximate CWRES over time')}
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -156,7 +156,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            GOF-2 · |IWRES| 与个体预测值 IPRED
+            {t('GOF-2 · |IWRES| 与个体预测值 IPRED', 'GOF 2 · |IWRES| vs individual predictions (IPRED)')}
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -175,7 +175,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            GOF-3 · η_CL 直方图（横轴为分组下界）
+            {t('GOF-3 · η_CL 直方图（横轴为分组下界）', 'GOF 3 · η_CL histogram (lower bin edges)')}
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -184,7 +184,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
                 <XAxis dataKey="bin" fontSize={10} />
                 <YAxis fontSize={10} />
                 <Tooltip />
-                <Bar dataKey="count" name="受试者数" fill={res.etaBimodalDetected ? '#f59e0b' : '#059669'} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" name={t('受试者数', 'Participants')} fill={res.etaBimodalDetected ? '#f59e0b' : '#059669'} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -194,16 +194,16 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       {/* FFEM Full Fixed Effect Covariate Forest Table */}
       <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
         <div className="mb-2 text-xs font-bold text-indigo-950">
-          协变量森林图 · 固定教学示例，数据不随模型切换。分别阅读区间、示例 p 值和临床参考带。
+          {t('协变量森林图 · 固定教学示例，数据不随模型切换。分别阅读区间、示例 p 值和临床参考带。', 'Covariate forest plot. The example stays fixed across models. Compare intervals, illustrative p-values and the clinical reference band separately.')}
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-indigo-200 text-[11px] text-indigo-900">
               <tr>
-                <th className="py-1 pr-2">协变量 (Covariate)</th>
+                <th className="py-1 pr-2">{t('协变量 (Covariate)', 'Covariate')}</th>
                 <th className="py-1 pr-2">AUC GMR (90% CI)</th>
-                <th className="py-1 pr-2">示例 p 值</th>
-                <th className="py-1">区间与示例参考带的关系</th>
+                <th className="py-1 pr-2">{t('示例 p 值', 'Example p-value')}</th>
+                <th className="py-1">{t('区间与示例参考带的关系', 'Interval vs reference band')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-indigo-100 font-mono text-[11px]">
@@ -222,7 +222,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
                           : 'bg-emerald-100 text-emerald-800'
                       }`}
                     >
-                      {row.clinicallyRelevant ? '超出参考带 · 结合暴露反应评估' : '落在 [0.80,1.25] 内 · 仍需结合治疗窗'}
+                      {row.clinicallyRelevant ? t('超出参考带 · 结合暴露反应评估', 'Outside band · Assess exposure–response') : t('落在 [0.80,1.25] 内 · 仍需结合治疗窗', 'Within [0.80, 1.25] · Consider the therapeutic window')}
                     </span>
                   </td>
                 </tr>
@@ -239,6 +239,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 // 30. Whole-Body Hepatic-Gut PBPK + CYP3A4 TDI & Auto-Induction ODE Simulator
 // ============================================================================
 export const PbpkTdiAutoInductionSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [inhibitorConc, setInhibitorConc] = useState(() => p.num('inhibitorConc', 0.8));
   const [kinact, setKinact] = useState(() => p.num('kinact', 0.9));
@@ -277,7 +278,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           }}
           className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 hover:bg-rose-100"
         >
-          预设 1 · 仅 TDI
+          {t('预设 1 · 仅 TDI', '1 · TDI alone')}
         </button>
         <button
           type="button"
@@ -289,7 +290,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           }}
           className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800 hover:bg-sky-100"
         >
-          预设 2 · 仅诱导
+          {t('预设 2 · 仅诱导', '2 · Induction alone')}
         </button>
         <button
           type="button"
@@ -302,47 +303,46 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           }}
           className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100"
         >
-          预设 3 · TDI 与诱导并存
+          {t('预设 3 · TDI 与诱导并存', '3 · TDI and induction')}
         </button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <RangeSlider label="游离抑制/诱导浓度 I_u" value={inhibitorConc} {...sliderDomains.pbpk_tdi_autoinduction.inhibitorConc} onChange={setInhibitorConc} />
-        <RangeSlider label="TDI 最大灭活速率 k_inact" value={kinact} {...sliderDomains.pbpk_tdi_autoinduction.kinact} onChange={setKinact} />
-        <RangeSlider label="TDI 半数灭活常数 K_I" value={ki} {...sliderDomains.pbpk_tdi_autoinduction.ki} onChange={setKi} />
-        <RangeSlider label="最大诱导增量 E_max,ind" value={emaxInd} {...sliderDomains.pbpk_tdi_autoinduction.emaxInd} onChange={setEmaxInd} />
-        <RangeSlider label="诱导半数浓度 EC50,ind" value={ec50Ind} {...sliderDomains.pbpk_tdi_autoinduction.ec50Ind} onChange={setEc50Ind} />
-        <RangeSlider label="肝 CYP3A4 酶周转 t1/2,deg" value={cypT12} {...sliderDomains.pbpk_tdi_autoinduction.cypT12} onChange={setCypT12} />
-        <RangeSlider label="底物肝 CYP3A4 占比 fm" value={fm} {...sliderDomains.pbpk_tdi_autoinduction.fm} onChange={setFm} />
-        <RangeSlider label="底物肠道基线透过率 Fg,0" value={fg0} {...sliderDomains.pbpk_tdi_autoinduction.fg0} onChange={setFg0} />
+        <RangeSlider label={t('游离抑制/诱导浓度 I_u', 'Unbound inhibitor/inducer concentration I_u')} value={inhibitorConc} {...sliderDomains.pbpk_tdi_autoinduction.inhibitorConc} onChange={setInhibitorConc} />
+        <RangeSlider label={t('TDI 最大灭活速率 k_inact', 'Maximum inactivation rate k_inact')} value={kinact} {...sliderDomains.pbpk_tdi_autoinduction.kinact} onChange={setKinact} />
+        <RangeSlider label={t('TDI 半数灭活常数 K_I', 'Half-maximal inactivation constant K_I')} value={ki} {...sliderDomains.pbpk_tdi_autoinduction.ki} onChange={setKi} />
+        <RangeSlider label={t('最大诱导增量 E_max,ind', 'Maximum induction increment E_max,ind')} value={emaxInd} {...sliderDomains.pbpk_tdi_autoinduction.emaxInd} onChange={setEmaxInd} />
+        <RangeSlider label={t('诱导半数浓度 EC50,ind', 'Half-maximal induction concentration EC50,ind')} value={ec50Ind} {...sliderDomains.pbpk_tdi_autoinduction.ec50Ind} onChange={setEc50Ind} />
+        <RangeSlider label={t('肝 CYP3A4 酶周转 t1/2,deg', 'Hepatic CYP3A4 turnover half-life')} value={cypT12} {...sliderDomains.pbpk_tdi_autoinduction.cypT12} onChange={setCypT12} />
+        <RangeSlider label={t('底物肝 CYP3A4 占比 fm', 'Hepatic fraction metabolized by CYP3A4 (fm)')} value={fm} {...sliderDomains.pbpk_tdi_autoinduction.fm} onChange={setFm} />
+        <RangeSlider label={t('底物肠道基线透过率 Fg,0', 'Baseline gut availability Fg,0')} value={fg0} {...sliderDomains.pbpk_tdi_autoinduction.fg0} onChange={setFg0} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
-          label="Day 14 底物 AUCR"
+          label={t('Day 14 底物 AUCR', 'Day 14 substrate AUCR')}
           value={`${res.day14Aucr}×`}
           tone={res.netRegime === 'STRONG_INHIBITION' ? 'bad' : res.netRegime === 'NET_NEUTRAL' ? 'neutral' : 'warn'}
         />
         <MetricTile
-          label="Day 14 肝/肠活性 CYP3A4"
+          label={t('Day 14 肝/肠活性 CYP3A4', 'Day 14 active CYP3A4 (liver/gut)')}
           value={`${res.day14ActiveHepaticCypPct}% / ${res.day14ActiveGutCypPct}%`}
           tone="neutral"
         />
         <MetricTile
-          label="停药 72h 后残余 AUCR (D17)"
+          label={t('停药 72h 后残余 AUCR (D17)', 'Residual AUCR at 72 h off drug (day 17)')}
           value={`${res.washoutDay3Aucr}×`}
           tone={res.washoutDay3Aucr >= 1.5 || res.washoutDay3Aucr <= 0.7 ? 'warn' : 'good'}
         />
         <MetricTile
-          label="停药后肝酶活回到 80%–125% 耗时"
-          value={`${res.daysTo80PctRecovery} 天`}
+          label={t('停药后肝酶活回到 80%–125% 耗时', 'Time to hepatic activity of 80–125% off drug')}
+          value={t(`${res.daysTo80PctRecovery} 天`, `${res.daysTo80PctRecovery} days`)}
           tone={res.daysTo80PctRecovery >= 4 ? 'warn' : 'good'}
         />
       </div>
 
       <p className="text-xs text-slate-600">
-        假设肝、肠浓度分别恒为 I_u 和 4 × I_u，停药时降为零。AUCR 是酶活对应的瞬时估算值。
-        停药后绘图 10 天，恢复耗时按指数回归计算，可超过图示范围。
+        {t('假设肝、肠浓度分别恒为 I_u 和 4 × I_u，停药时降为零。AUCR 是酶活对应的瞬时估算值。 停药后绘图 10 天，恢复耗时按指数回归计算，可超过图示范围。', 'Hepatic and intestinal concentrations are fixed at I_u and 4 × I_u until dosing stops, then drop to zero. AUCR is an instantaneous estimate from enzyme activity. The plot shows 10 days of washout. Exponential recovery may take longer.')}
       </p>
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -353,10 +353,10 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
             <YAxis yAxisId="right" orientation="right" unit="×" fontSize={11} />
             <Tooltip />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <ReferenceLine x={14} yAxisId="left" stroke="#64748b" strokeDasharray="4 4" label={{ value: 'Day 14 停药洗脱开始', position: 'insideTopRight', fontSize: 10 }} />
-            <Line yAxisId="left" type="monotone" dataKey="hepaticCypPct" name="肝脏活性 CYP3A4 (%)" stroke="#0284c7" strokeWidth={2.4} dot={false} />
-            <Line yAxisId="left" type="monotone" dataKey="gutCypPct" name="肠道活性 CYP3A4 (%)" stroke="#7c3aed" strokeDasharray="4 3" strokeWidth={2} dot={false} />
-            <Line yAxisId="right" type="monotone" dataKey="victimAucr" name="底物实时 AUCR (×)" stroke="#e11d48" strokeWidth={2.6} dot={false} />
+            <ReferenceLine x={14} yAxisId="left" stroke="#64748b" strokeDasharray="4 4" label={{ value: t('Day 14 停药洗脱开始', 'Washout starts on day 14'), position: 'insideTopRight', fontSize: 10 }} />
+            <Line yAxisId="left" type="monotone" dataKey="hepaticCypPct" name={t('肝脏活性 CYP3A4 (%)', 'Hepatic CYP3A4 activity (%)')} stroke="#0284c7" strokeWidth={2.4} dot={false} />
+            <Line yAxisId="left" type="monotone" dataKey="gutCypPct" name={t('肠道活性 CYP3A4 (%)', 'Gut CYP3A4 activity (%)')} stroke="#7c3aed" strokeDasharray="4 3" strokeWidth={2} dot={false} />
+            <Line yAxisId="right" type="monotone" dataKey="victimAucr" name={t('底物实时 AUCR (×)', 'Instantaneous substrate AUCR (×)')} stroke="#e11d48" strokeWidth={2.6} dot={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -368,6 +368,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
 // 31. Joint Longitudinal Biomarker–Survival Model & Immortal Time Bias
 // ============================================================================
 export const JointBiomarkerSurvivalSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [m0, setM0] = useState(() => p.num('m0', 35));
   const [kill, setKill] = useState(() => p.num('kill', 0.55));
@@ -392,27 +393,26 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <RangeSlider label="基线血清 M-蛋白 M0" value={m0} {...sliderDomains.joint_biomarker_survival.m0} onChange={setM0} />
-        <RangeSlider label="药物肿瘤杀伤速率 k_d" value={kill} {...sliderDomains.joint_biomarker_survival.kill} onChange={setKill} />
-        <RangeSlider label="耐药衰减速率 λ" value={resRate} {...sliderDomains.joint_biomarker_survival.resRate} onChange={setResRate} />
-        <RangeSlider label="肿瘤自然再生速率 g" value={regrow} {...sliderDomains.joint_biomarker_survival.regrow} onChange={setRegrow} />
-        <RangeSlider label="风险耦合系数 α (L/g)" value={alpha} {...sliderDomains.joint_biomarker_survival.alpha} onChange={setAlpha} />
-        <RangeSlider label="分类窗口（偏倚情景）" value={lmMo} {...sliderDomains.joint_biomarker_survival.lmMo} onChange={setLmMo} />
+        <RangeSlider label={t('基线血清 M-蛋白 M0', 'Baseline serum M-protein M0')} value={m0} {...sliderDomains.joint_biomarker_survival.m0} onChange={setM0} />
+        <RangeSlider label={t('药物肿瘤杀伤速率 k_d', 'Drug-induced tumor kill rate k_d')} value={kill} {...sliderDomains.joint_biomarker_survival.kill} onChange={setKill} />
+        <RangeSlider label={t('耐药衰减速率 λ', 'Loss of drug effect with resistance λ')} value={resRate} {...sliderDomains.joint_biomarker_survival.resRate} onChange={setResRate} />
+        <RangeSlider label={t('肿瘤自然再生速率 g', 'Natural tumor regrowth rate g')} value={regrow} {...sliderDomains.joint_biomarker_survival.regrow} onChange={setRegrow} />
+        <RangeSlider label={t('风险耦合系数 α (L/g)', 'Hazard coupling coefficient α (L/g)')} value={alpha} {...sliderDomains.joint_biomarker_survival.alpha} onChange={setAlpha} />
+        <RangeSlider label={t('分类窗口（偏倚情景）', 'Classification window (bias scenario)')} value={lmMo} {...sliderDomains.joint_biomarker_survival.lmMo} onChange={setLmMo} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
-        <MetricTile label="M-蛋白最低谷值 (Nadir)" value={`${res.nadirMProtein_gL} g/L`} tone={res.nadirMProtein_gL < 10 ? 'good' : 'warn'} />
-        <MetricTile label="24 个月总生存率 (Joint OS)" value={`${res.month24OsPct}%`} tone={res.month24OsPct >= 60 ? 'good' : 'warn'} />
-        <MetricTile label="36 月累积风险函数比 H治疗/H对照" value={`${res.jointUnbiasedHr}`} />
+        <MetricTile label={t('M-蛋白最低谷值 (Nadir)', 'M-protein nadir')} value={`${res.nadirMProtein_gL} g/L`} tone={res.nadirMProtein_gL < 10 ? 'good' : 'warn'} />
+        <MetricTile label={t('24 个月总生存率 (Joint OS)', '24-month overall survival (joint OS)')} value={`${res.month24OsPct}%`} tone={res.month24OsPct >= 60 ? 'good' : 'warn'} />
+        <MetricTile label={t('36 月累积风险函数比 H治疗/H对照', '36-month cumulative hazard ratio Htreatment/Hcontrol')} value={`${res.jointUnbiasedHr}`} />
         <MetricTile
-          label="分类窗口折扣示例"
-          value={`${res.naiveImmortalBiasHr} (降低 ${res.immortalBiasInflationPct}%)`}
+          label={t('分类窗口折扣示例', 'Illustrative window adjustment')}
+          value={t(`${res.naiveImmortalBiasHr} (降低 ${res.immortalBiasInflationPct}%)`, `${res.naiveImmortalBiasHr} (${res.immortalBiasInflationPct}% lower)`)}
           tone="warn"
         />
       </div>
       <p className="text-xs text-slate-600">
-        对照组杀伤速率设为治疗组的 45%，M-蛋白上限为 120 g/L。两组分别积分得到 H(t)，生存率为 exp(−H)。
-        窗口只将比值乘以 exp(−0.075 × 月数)，用于演示潜在偏差。未按应答分组或拟合联合模型，不能解释为无偏 HR。
+        {t('对照组杀伤速率设为治疗组的 45%，M-蛋白上限为 120 g/L。两组分别积分得到 H(t)，生存率为 exp(−H)。 窗口只将比值乘以 exp(−0.075 × 月数)，用于演示潜在偏差。未按应答分组或拟合联合模型，不能解释为无偏 HR。', 'Control kill rate is 45% of the treatment rate. M-protein is capped at 120 g/L. Each arm integrates H(t) separately, with survival exp(−H). The window multiplies the ratio by exp(−0.075 × months) to illustrate bias. No response-based grouping or joint model fitting was performed. This ratio can be biased.')}
       </p>
 
       <div className="h-64 w-full">
@@ -424,9 +424,9 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
             <YAxis yAxisId="right" orientation="right" unit="g/L" fontSize={11} />
             <Tooltip />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Line yAxisId="left" type="monotone" dataKey="jointOsPct" name="治疗组联合模型 OS (%)" stroke="#059669" strokeWidth={2.6} />
-            <Line yAxisId="left" type="monotone" dataKey="controlOsPct" name="对照组 OS (%)" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
-            <Line yAxisId="right" type="monotone" dataKey="mProtein_gL" name="纵向 M-蛋白轨迹 (g/L)" stroke="#0284c7" strokeWidth={2.2} />
+            <Line yAxisId="left" type="monotone" dataKey="jointOsPct" name={t('治疗组联合模型 OS (%)', 'Treatment OS (%)')} stroke="#059669" strokeWidth={2.6} />
+            <Line yAxisId="left" type="monotone" dataKey="controlOsPct" name={t('对照组 OS (%)', 'Control OS (%)')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
+            <Line yAxisId="right" type="monotone" dataKey="mProtein_gL" name={t('纵向 M-蛋白轨迹 (g/L)', 'M-protein over time (g/L)')} stroke="#0284c7" strokeWidth={2.2} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -438,6 +438,7 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
 // 32. FDA GDUFA Locally Acting Dermal PBPK & IVPT Virtual BE (VBE) Simulator
 // ============================================================================
 export const LocalPbbmIvptSimulator: React.FC = () => {
+  const t = useText();
   const p = useSimulatorPreset();
   const [visc, setVisc] = useState(() => p.num('visc', 1.15));
   const [sol, setSol] = useState(() => p.num('sol', 1.02));
@@ -453,29 +454,29 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
         stratumCorneumKp_cmHr: kp,
         ivptInterDonorCvPct: cv,
         nDonorsPerArm: donors,
-      }),
-    [visc, sol, kp, cv, donors]
+      }, t),
+    [visc, sol, kp, cv, donors, t]
   );
 
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <RangeSlider label="Q3 黏度比 (Test/RLD)" value={visc} {...sliderDomains.local_pbbm_ivpt.visc} onChange={setVisc} />
-        <RangeSlider label="热力学活度/溶解度比" value={sol} {...sliderDomains.local_pbbm_ivpt.sol} onChange={setSol} />
-        <RangeSlider label="角质层渗透系数 K_p" value={kp} {...sliderDomains.local_pbbm_ivpt.kp} onChange={setKp} />
-        <RangeSlider label="离体人皮供体间变异 CV" value={cv} {...sliderDomains.local_pbbm_ivpt.cv} onChange={setCv} />
-        <RangeSlider label="配对供体样本量 N" value={donors} {...sliderDomains.local_pbbm_ivpt.donors} onChange={setDonors} />
+        <RangeSlider label={t('Q3 黏度比 (Test/RLD)', 'Q3 viscosity ratio (test/RLD)')} value={visc} {...sliderDomains.local_pbbm_ivpt.visc} onChange={setVisc} />
+        <RangeSlider label={t('热力学活度/溶解度比', 'Thermodynamic activity/solubility ratio')} value={sol} {...sliderDomains.local_pbbm_ivpt.sol} onChange={setSol} />
+        <RangeSlider label={t('角质层渗透系数 K_p', 'Stratum corneum permeability K_p')} value={kp} {...sliderDomains.local_pbbm_ivpt.kp} onChange={setKp} />
+        <RangeSlider label={t('离体人皮供体间变异 CV', 'Ex vivo variability across skin donors (CV)')} value={cv} {...sliderDomains.local_pbbm_ivpt.cv} onChange={setCv} />
+        <RangeSlider label={t('配对供体样本量 N', 'Paired donors N')} value={donors} {...sliderDomains.local_pbbm_ivpt.donors} onChange={setDonors} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
-        <MetricTile label="峰值透皮通量 J_max GMR" value={`${res.jmaxGmr}`} tone={res.jmaxPass ? 'good' : 'bad'} />
-        <MetricTile label="真皮层 AUC_dermis GMR" value={`${res.aucDermisGmr}`} tone="neutral" />
-        <MetricTile label="配对真皮 AUC 90% CI" value={`[${res.aucCiLow}, ${res.aucCiHigh}]`} tone={res.aucCiPass ? 'good' : 'bad'} />
-        <MetricTile label="VBE 课堂联合判定" value={res.vbePass ? '符合两项标准' : '未同时符合'} tone={res.vbePass ? 'good' : 'bad'} />
+        <MetricTile label={t('峰值透皮通量 J_max GMR', 'Peak skin flux J_max GMR')} value={`${res.jmaxGmr}`} tone={res.jmaxPass ? 'good' : 'bad'} />
+        <MetricTile label={t('真皮层 AUC_dermis GMR', 'Dermal AUC GMR')} value={`${res.aucDermisGmr}`} tone="neutral" />
+        <MetricTile label={t('配对真皮 AUC 90% CI', 'Paired dermal AUC 90% CI')} value={`[${res.aucCiLow}, ${res.aucCiHigh}]`} tone={res.aucCiPass ? 'good' : 'bad'} />
+        <MetricTile label={t('VBE 课堂联合判定', 'Combined VBE exercise result')} value={res.vbePass ? t('符合两项标准', 'Both criteria met') : t('未同时符合', 'One or both criteria missed')} tone={res.vbePass ? 'good' : 'bad'} />
       </div>
 
       <div className={`rounded-xl border p-3 text-xs font-medium ${res.vbePass ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-rose-200 bg-rose-50 text-rose-900'}`}>
-        {res.vbeVerdictZh} 真皮 AUC 单独按经验式计算，与图中透皮通量的积分不同。
+        {res.vbeVerdictZh} {t('真皮 AUC 单独按经验式计算，与图中透皮通量的积分不同。', 'Dermal AUC uses a separate empirical equation. Integrating the plotted skin flux gives a different quantity.')}
       </div>
 
       <div className="h-60 w-full">
@@ -486,8 +487,8 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
             <YAxis fontSize={11} />
             <Tooltip />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Line type="monotone" dataKey="rldFlux_ngCm2Hr" name="参比制剂 RLD 透皮通量 (ng/cm²/h)" stroke="#0f172a" strokeWidth={2.5} />
-            <Line type="monotone" dataKey="testFlux_ngCm2Hr" name="受试制剂 Test 透皮通量 (ng/cm²/h)" stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" />
+            <Line type="monotone" dataKey="rldFlux_ngCm2Hr" name={t('参比制剂 RLD 透皮通量 (ng/cm²/h)', 'Reference flux (ng/cm²/h)')} stroke="#0f172a" strokeWidth={2.5} />
+            <Line type="monotone" dataKey="testFlux_ngCm2Hr" name={t('受试制剂 Test 透皮通量 (ng/cm²/h)', 'Test flux (ng/cm²/h)')} stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -507,6 +508,7 @@ const TogglePair: React.FC<{
       {options.map((o) => (
         <button
           key={o.id}
+          aria-pressed={value === o.id}
           type="button"
           onClick={() => onChange(o.id)}
           className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${

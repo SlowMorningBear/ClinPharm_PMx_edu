@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -28,6 +29,7 @@ const DEFAULT_OPT = {
 };
 
 export const OptimusErSimulator: React.FC = () => {
+  const t = useText();
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_OPT));
   const res = useMemo(() => simulateOptimusTradeoff(inp), [inp]);
@@ -36,54 +38,54 @@ export const OptimusErSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。
+          {t('请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。', 'Read the selected dose on the cards. The graph uses a fixed grid and may omit an intermediate input.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_OPT))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置
+          {t('重置', 'Reset')}
         </button>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            剂量优化与药动参数
+            {t('剂量优化与药动参数', 'Dose optimization and PK')}
           </h4>
           <Slider
-            label="评估候选剂量 (QD)"
+            label={t('评估候选剂量 (QD)', 'Candidate daily dose')}
             value={inp.selectedDose_mg}
             {...sliderDomains.optimus_er_tradeoff.selectedDose_mg}
             onChange={(v) => setInp((p) => ({ ...p, selectedDose_mg: v }))}
           />
           <Slider
-            label="吸收饱和半数剂量 D50,abs"
+            label={t('吸收饱和半数剂量 D50,abs', 'Half-saturation dose D50,abs')}
             value={inp.d50Abs_mg}
             {...sliderDomains.optimus_er_tradeoff.d50Abs_mg}
             onChange={(v) => setInp((p) => ({ ...p, d50Abs_mg: v }))}
           />
           <Slider
-            label="疗效半数暴露 EC50,eff"
+            label={t('疗效半数暴露 EC50,eff', 'Half-maximal efficacy exposure EC50,eff')}
             value={inp.ec50Eff_ugHrMl}
             {...sliderDomains.optimus_er_tradeoff.ec50Eff_ugHrMl}
             onChange={(v) => setInp((p) => ({ ...p, ec50Eff_ugHrMl: v }))}
           />
           <Slider
-            label="胃肠道局部剂量毒性斜率 β_GI"
+            label={t('胃肠道局部剂量毒性斜率 β_GI', 'Local GI toxicity slope β_GI')}
             value={inp.giToxSlopePer100mg}
             {...sliderDomains.optimus_er_tradeoff.giToxSlopePer100mg}
             onChange={(v) => setInp((p) => ({ ...p, giToxSlopePer100mg: v }))}
           />
           <div className="rounded-lg border border-indigo-100 bg-indigo-50/60 p-3 text-xs text-indigo-900">
             <div className="font-semibold">
-              本演示网格中 CUI 最高的输入为 {res.optimalDose_mg} mg
+              {t('本演示网格中 CUI 最高的输入为', 'Highest CUI on the example grid at')} {res.optimalDose_mg} mg
             </div>
             <p className="mt-1 text-[11px] text-indigo-800/80">
-              网格按未舍入的 CUI 排序。当前输入按 {inp.tabletStrength_mg} mg/片向上取整为{' '}
-              <strong>{res.selectedPoint.tabletsPerDay} 片</strong>，仅用于表示负担。模型按输入的 {inp.selectedDose_mg} mg 计算，AUC 达饱和上限的{' '}
-              <strong>{Math.round(100 * inp.selectedDose_mg / (inp.d50Abs_mg + inp.selectedDose_mg))}%</strong>。
+              {t('网格按未舍入的 CUI 排序。当前输入按', 'Grid ranking uses unrounded CUI. At')} {inp.tabletStrength_mg} {t('mg/片向上取整为', 'mg/tablet, the tablet count rounds up to')}{' '}
+              <strong>{res.selectedPoint.tabletsPerDay} {t('片', 'tablets')}</strong>{t('，仅用于表示负担。模型按输入的', ' for pill burden only. The model uses')} {inp.selectedDose_mg} {t('mg 计算，AUC 达饱和上限的', 'mg, reaching')}{' '}
+              <strong>{Math.round(100 * inp.selectedDose_mg / (inp.d50Abs_mg + inp.selectedDose_mg))}%</strong>{t('。', ' of the AUC ceiling.')}
             </p>
           </div>
         </div>
@@ -91,34 +93,34 @@ export const OptimusErSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard
-              label="稳态系统暴露 AUCss"
+              label={t('稳态系统暴露 AUCss', 'Steady-state systemic AUCss')}
               value={`${res.selectedPoint.auc_ugHrMl} µg·h/mL`}
               tone="indigo"
-              sub={`饱和上限 ${inp.aucMax_ugHrMl}`}
+              sub={t(`饱和上限 ${inp.aucMax_ugHrMl}`, `Saturation limit ${inp.aucMax_ugHrMl}`)}
             />
             <KpiCard
-              label="预测客观缓解率 ORR"
+              label={t('预测客观缓解率 ORR', 'Predicted response rate (ORR)')}
               value={`${res.selectedPoint.orrPct}%`}
               tone="emerald"
-              sub={`Emax 参数 ${inp.emaxOrrPct}%`}
+              sub={t(`Emax 参数 ${inp.emaxOrrPct}%`, `Emax parameter ${inp.emaxOrrPct}%`)}
             />
             <KpiCard
-              label="预测 Grade ≥3 AE"
+              label={t('预测 Grade ≥3 AE', 'Predicted grade ≥3 AEs')}
               value={`${res.selectedPoint.grade3AePct}%`}
               tone={res.selectedPoint.grade3AePct > 35 ? 'rose' : 'amber'}
-              sub="系统暴露 + 局部 GI 负荷"
+              sub={t('系统暴露 + 局部 GI 负荷', 'Systemic exposure + local GI burden')}
             />
             <KpiCard
-              label="每日服药负担"
-              value={`${res.selectedPoint.tabletsPerDay} 片/天`}
+              label={t('每日服药负担', 'Daily pill burden')}
+              value={t(`${res.selectedPoint.tabletsPerDay} 片/天`, `${res.selectedPoint.tabletsPerDay} tablets/day`)}
               tone={res.selectedPoint.tabletsPerDay >= 6 ? 'rose' : 'slate'}
-              sub={`临床效用指数 CUI: ${res.selectedPoint.utilityIndex}`}
+              sub={t(`临床效用指数 CUI: ${res.selectedPoint.utilityIndex}`, `Clinical utility index ${res.selectedPoint.utilityIndex}`)}
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              吸收饱和 AUC（柱状，右轴）vs ORR 疗效平台 & Grade ≥3 毒性曲线（左轴）
+              {t('吸收饱和 AUC（柱状，右轴）vs ORR 疗效平台 & Grade ≥3 毒性曲线（左轴）', 'Saturable AUC (bars, right) vs ORR and grade ≥3 toxicity (left)')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -135,7 +137,7 @@ export const OptimusErSimulator: React.FC = () => {
                     stroke="#0c8ce9"
                     strokeWidth={2}
                     strokeDasharray="4 4"
-                    label={{ value: `当前 ${inp.selectedDose_mg}mg`, position: 'top', fill: '#006ec7', fontSize: 10 }}
+                    label={{ value: t(`当前 ${inp.selectedDose_mg}mg`, `Selected ${inp.selectedDose_mg} mg`), position: 'top', fill: '#006ec7', fontSize: 10 }}
                   />
                   <Bar yAxisId="right" dataKey="auc_ugHrMl" name="AUCss (µg·h/mL)" fill="#cbd5e1" barSize={18} radius={[4, 4, 0, 0]} />
                   <Line yAxisId="left" type="monotone" dataKey="orrPct" name="ORR (%)" stroke="#059669" strokeWidth={2.5} dot={{ r: 3 }} />

@@ -69,3 +69,38 @@ jobs:
           path: artifacts/**/*.png
           if-no-files-found: ignore
           retention-days: 5
+
+  english:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: npm ci
+      - run: npm run build
+      - name: Check English defaults and live language switching
+        run: python scripts/check_languages.py dist --out artifacts/languages
+      - name: Check English mobile and desktop pages
+        run: python scripts/check_visual.py dist --language en --out artifacts/english
+      - name: Check English case settings, labels, units and numeric grading
+        run: python scripts/check_exercises.py dist --language en
+      - name: Check English simulator layouts
+        run: python scripts/check_visual.py dist --language en --simulators
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pmx-language-failure
+          path: artifacts/**/*.png
+          if-no-files-found: ignore
+          retention-days: 5

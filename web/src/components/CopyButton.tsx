@@ -1,3 +1,4 @@
+import { useText } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Clipboard, Link2 } from 'lucide-react';
 
@@ -12,6 +13,7 @@ interface Props {
 
 // Clipboard access may be absent, blocked or cancelled. Never report success before the write resolves.
 export function CopyButton({ text, label, success, className, link, compact }: Props) {
+  const t = useText();
   const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const pending = useRef(0);
   const timer = useRef<number>();
@@ -47,7 +49,7 @@ export function CopyButton({ text, label, success, className, link, compact }: P
     </button>
     <span className="sr-only" aria-live="polite">{copied && success}</span>
     {state === 'manual' && <label className="block min-w-0 basis-full text-xs font-normal">
-      无法自动复制，请手动复制下方{link ? '链接' : '内容'}。
+      {t(`无法自动复制，请手动复制下方${link ? '链接' : '内容'}。`, `Copy failed. Please copy the ${link ? 'link' : 'text'} below manually.`)}
       <textarea readOnly rows={link ? 2 : 4} value={text}
         onFocus={e => e.currentTarget.select()}
         onKeyDown={e => {

@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -26,6 +27,7 @@ const DEFAULT_ADC = {
 export const ADC_DDI_EXAMPLE = { ...DEFAULT_ADC, ddiAucFactor: 1.2 };
 
 export const AdcMultiAnalyteSimulator: React.FC = () => {
+  const t = useText();
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_ADC));
   const res = useMemo(() => simulateAdcMultiAnalyte(inp), [inp]);
@@ -34,42 +36,42 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）
+          {t('3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）', 'Three Q3W cycles. Intact ADC and total antibody use the left axis (µg/mL), free payload the right (ng/mL).')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ADC))}
           className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置
+          {t('重置', 'Reset')}
         </button>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            ADC 给药、DDI 与肾功能情景
+            {t('ADC 给药、DDI 与肾功能情景', 'ADC dosing, DDIs and renal function')}
           </h4>
           <Slider
-            label="Q3W 静脉剂量"
+            label={t('Q3W 静脉剂量', 'IV dose every 3 weeks')}
             value={inp.dose_mgKg}
             {...sliderDomains.adc_multianalyte.dose_mgKg}
             onChange={(v) => setInp((p) => ({ ...p, dose_mgKg: v }))}
           />
           <Slider
-            label="CYP3A/OATP DDI 载荷暴露倍数"
+            label={t('CYP3A/OATP DDI 载荷暴露倍数', 'Payload exposure multiplier for CYP3A/OATP DDI')}
             value={inp.ddiAucFactor}
             {...sliderDomains.adc_multianalyte.ddiAucFactor}
             onChange={(v) => setInp((p) => ({ ...p, ddiAucFactor: v }))}
           />
           <Slider
-            label="载荷清除相对倍数 (基准 1)"
+            label={t('载荷清除相对倍数 (基准 1)', 'Relative payload clearance (baseline 1)')}
             value={inp.renalFactor}
             {...sliderDomains.adc_multianalyte.renalFactor}
             onChange={(v) => setInp((p) => ({ ...p, renalFactor: v }))}
           />
           <Slider
-            label="血浆接头脱偶联速率 k_dec"
+            label={t('血浆接头脱偶联速率 k_dec', 'Plasma deconjugation rate k_dec')}
             value={inp.linkerDeconjRate_perDay}
             {...sliderDomains.adc_multianalyte.linkerDeconjRate_perDay}
             onChange={(v) => setInp((p) => ({ ...p, linkerDeconjRate_perDay: v }))}
@@ -79,38 +81,38 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
               onClick={() => setInp(ADC_DDI_EXAMPLE)}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
             >
-              教学预设 · DDI 倍数 {ADC_DDI_EXAMPLE.ddiAucFactor.toFixed(2)}×
+              {t('教学预设 · DDI 倍数', 'DDI multiplier presets')} {ADC_DDI_EXAMPLE.ddiAucFactor.toFixed(2)}×
             </button>
             <button
               onClick={() => setInp({ ...DEFAULT_ADC, dose_mgKg: 6.4, ddiAucFactor: 1.0, renalFactor: 0.65 })}
               className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-rose-700 ring-1 ring-rose-200 hover:bg-rose-50"
             >
-              预设：6.4 mg/kg + 中度肾损
+              {t('预设：6.4 mg/kg + 中度肾损', 'Preset · 6.4 mg/kg with moderate renal impairment')}
             </button>
           </div>
         </div>
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub="本模型仅调整载荷清除" />
+            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub={t('本模型仅调整载荷清除', 'Only payload clearance is adjusted')} />
             <KpiCard label="Free Payload Cmax" value={`${res.payloadCmax_ngMl} ng/mL`} tone="amber" sub={`C3 AUC: ${res.payloadAucCycle3_ngDayMl} ng·d/mL`} />
             <KpiCard
-              label="模型 G≥3 中性粒减少"
+              label={t('模型 G≥3 中性粒减少', 'Modeled grade ≥3 neutropenia')}
               value={`${res.neutropeniaG3Pct}%`}
               tone={res.neutropeniaG3Pct > 30 ? 'rose' : 'emerald'}
-              sub="主要由游离载荷驱动"
+              sub={t('主要由游离载荷驱动', 'Driven mainly by free payload')}
             />
             <KpiCard
-              label="模型任何级别 ILD 风险"
+              label={t('模型任何级别 ILD 风险', 'Modeled risk of any-grade ILD')}
               value={`${res.ildAnyGradePct}%`}
               tone={res.ildAnyGradePct > 14 ? 'rose' : 'amber'}
-              sub="由 ADC 峰值和载荷 AUC 驱动"
+              sub={t('由 ADC 峰值和载荷 AUC 驱动', 'Driven by ADC peak and payload AUC')}
             />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              三分析物 PK 曲线每半天取点，卡片峰值按连续时间求解。当前 DAR 为 {inp.dar}。
+              {t('三分析物 PK 曲线每半天取点，卡片峰值按连续时间求解。当前 DAR 为', 'Profiles are sampled every 12 hours. Peak values on the cards are solved in continuous time. Current DAR')} {inp.dar}{t('。', '.')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

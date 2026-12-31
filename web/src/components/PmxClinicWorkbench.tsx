@@ -1,3 +1,4 @@
+import { useLanguage, useText } from '../i18n';
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -20,9 +21,9 @@ import {
 import {
   type NmTranRow,
   computeRowNca,
-  DIRTY_DATA_LABS,
+  dirtyDataLabs,
   evaluateDirtyDataLab,
-  NONMEM_CLINIC_CASES,
+  nonmemClinicCases,
 } from '@web/engine/pmxClinicEngine';
 import { useModeTabs } from './useModeTabs';
 import { ClinicComparison, ClinicLogReview } from './ClinicReview';
@@ -33,23 +34,27 @@ export const PmxClinicWorkbench: React.FC<{
   completedClinicIds?: string[];
   onCompleteLab?: (labId: string) => void;
 }> = ({ completedClinicIds = [], onCompleteLab }) => {
+  const t = useText();
+  const language = useLanguage();
+  const labs = useMemo(() => dirtyDataLabs(language), [language]);
+  const lessons = useMemo(() => nonmemClinicCases(language), [language]);
   const [mode, setMode] = useState<ClinicMode>('NMTRAN_QC');
   const { tabProps, panelProps } = useModeTabs(['NMTRAN_QC', 'NONMEM_LST'], mode, setMode);
 
   // Module 1: NM-TRAN Dirty-Data QC state
-  const [activeLabId, setActiveLabId] = useState<string>(DIRTY_DATA_LABS[0].id);
+  const [activeLabId, setActiveLabId] = useState<string>(labs[0].id);
   const [flaggedRowIds, setFlaggedRowIds] = useState<number[]>([]);
   const [chosenFixId, setChosenFixId] = useState<string>('');
   const [qcLocked, setQcLocked] = useState<boolean>(false);
 
   // Module 2: NONMEM .lst Clinic state
-  const [activeNmId, setActiveNmId] = useState<string>(NONMEM_CLINIC_CASES[0].id);
+  const [activeNmId, setActiveNmId] = useState<string>(lessons[0].id);
   const [chosenNmOptId, setChosenNmOptId] = useState<string>('');
   const [nmLocked, setNmLocked] = useState<boolean>(false);
 
   const activeLab = useMemo(
-    () => DIRTY_DATA_LABS.find((l) => l.id === activeLabId) ?? DIRTY_DATA_LABS[0],
-    [activeLabId]
+    () => labs.find((l) => l.id === activeLabId) ?? labs[0],
+    [activeLabId, labs]
   );
 
   const selectLab = (labId: string) => {
@@ -67,10 +72,10 @@ export const PmxClinicWorkbench: React.FC<{
   };
 
   const qcEval = useMemo(
-    () => qcLocked ? evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId) : null,
-    [qcLocked, activeLab, flaggedRowIds, chosenFixId]
+    () => qcLocked ? evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId, language) : null,
+    [qcLocked, activeLab, flaggedRowIds, chosenFixId, language]
   );
-  const rawNca = qcEval?.rawNca ?? computeRowNca(activeLab.rows, activeLab.dose_mg, activeLab.interval_hr);
+  const rawNca = qcEval?.rawNca ?? computeRowNca(activeLab.rows, activeLab.dose_mg, activeLab.interval_hr, language);
   const chartData = useMemo(() => {
     const profile = (rows: NmTranRow[]) => new Map(rows
       .filter(r => r.evid === 0 && r.mdv === 0)
@@ -88,8 +93,8 @@ export const PmxClinicWorkbench: React.FC<{
   }, [activeLab, qcEval]);
 
   const activeNm = useMemo(
-    () => NONMEM_CLINIC_CASES.find((c) => c.id === activeNmId) ?? NONMEM_CLINIC_CASES[0],
-    [activeNmId]
+    () => lessons.find((c) => c.id === activeNmId) ?? lessons[0],
+    [activeNmId, lessons]
   );
   const chosenNmOpt = activeNm.options.find((o) => o.id === chosenNmOptId);
 
@@ -103,11 +108,11 @@ export const PmxClinicWorkbench: React.FC<{
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dadce0] bg-white p-3 sm:p-5">
         <div>
-          <h2 className="text-base font-semibold">排错工坊</h2>
+          <h2 className="text-base font-semibold">{t('排错工坊', 'Troubleshooting lab')}</h2>
           <p className="mt-1 text-xs text-[#5f6368]">
             {mode === 'NMTRAN_QC'
-              ? '处置后会重算观测指标。对照原表，检查改动对结果的影响。'
-              : '阅读日志节选，定位错误并选择修复方法。此处提供固定教学对照，不调用 NONMEM。'}
+              ? t('处置后会重算观测指标。对照原表，检查改动对结果的影响。', 'NCA metrics update after your action. Compare them with the original results.')
+              : t('阅读日志节选，定位错误并选择修复方法。此处提供固定教学对照，不调用 NONMEM。', 'Read the log, identify the issue and choose a fix. This exercise uses preset comparisons and does not run NONMEM.')}
           </p>
         </div>
 
@@ -122,7 +127,7 @@ export const PmxClinicWorkbench: React.FC<{
             }`}
           >
             <Database className="hidden h-3.5 w-3.5 sm:block" />
-            NM-TRAN 质检
+            {t('NM-TRAN 质检', 'NM-TRAN checks')}
           </button>
           <button
             type="button"
@@ -134,7 +139,7 @@ export const PmxClinicWorkbench: React.FC<{
             }`}
           >
             <Terminal className="hidden h-3.5 w-3.5 sm:block" />
-            NONMEM .lst 报错诊所
+            {t('NONMEM .lst 报错诊所', 'NONMEM .lst errors')}
           </button>
         </div>
       </div>
@@ -147,7 +152,7 @@ export const PmxClinicWorkbench: React.FC<{
         <div className="space-y-5">
           {/* Case Selector Strip */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {DIRTY_DATA_LABS.map((lab) => {
+            {labs.map((lab) => {
               const sel = lab.id === activeLab.id;
               return (
                 <button
@@ -196,27 +201,27 @@ export const PmxClinicWorkbench: React.FC<{
                   className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] px-3 py-1 text-[11px] font-medium text-[#444746] hover:bg-[#f0f4f9]"
                 >
                   <RotateCcw className="h-3 w-3" />
-                  重置勾选
+                  {t('重置勾选', 'Reset selection')}
                 </button>
               </div>
 
               <p className="rounded-xl bg-[#f8f9fa] p-3 text-xs leading-relaxed text-[#444746] ring-1 ring-[#e8eaed]">
-                <strong>任务背景：</strong> {activeLab.scenarioZh}
+                <strong>{t('任务背景：', 'Scenario ')}</strong> {activeLab.scenarioZh}
               </p>
 
               <div className="text-xs font-semibold text-[#1f1f1f]">
-                第一步 · 勾选需要核查的记录行（已勾选 {flaggedRowIds.length} 行）
+                {t('第一步 · 勾选需要核查的记录行（已勾选', '1 · Select records to check (')} {flaggedRowIds.length} {t('行）', ' selected)')}
               </div>
 
-              <div role="region" aria-label="NM-TRAN 数据表" tabIndex={0} className="overflow-x-auto rounded-xl border border-[#dadce0]">
+              <div role="region" aria-label={t('NM-TRAN 数据表', 'NM-TRAN dataset')} tabIndex={0} className="overflow-x-auto rounded-xl border border-[#dadce0]">
                 <table className="w-full border-collapse text-left font-mono text-[11px]">
                   <thead className="bg-[#f0f4f9] text-[#444746]">
                     <tr>
-                      <th className="px-2.5 py-2">标记</th>
-                      <th className="px-2 py-2">行号</th>
+                      <th className="px-2.5 py-2">{t('标记', 'Flag')}</th>
+                      <th className="px-2 py-2">{t('行号', 'Row')}</th>
                       <th className="px-2 py-2">ID</th>
                       <th className="px-2 py-2">TIME(h)</th>
-                      {activeLab.rows.some(r => r.nominalTime_hr !== undefined) && <th className="px-2 py-2">计划(h)</th>}
+                      {activeLab.rows.some(r => r.nominalTime_hr !== undefined) && <th className="px-2 py-2">{t('计划(h)', 'Planned (h)')}</th>}
                       <th className="px-2 py-2">AMT</th>
                       <th className="px-2 py-2">DV</th>
                       <th className="px-2 py-2">UNIT</th>
@@ -282,7 +287,7 @@ export const PmxClinicWorkbench: React.FC<{
               {/* Step 2: Choose Root-Cause Remediation */}
               <div className="space-y-2 pt-1">
                 <div className="text-xs font-semibold text-[#1f1f1f]">
-                  第二步 · 选择与记录证据相符的处置，留意作用范围
+                  {t('第二步 · 选择与记录证据相符的处置，留意作用范围', '2 · Choose an action supported by the records and check its scope')}
                 </div>
                 <div className="space-y-2">
                   {activeLab.fixOptions.map((opt) => {
@@ -307,7 +312,7 @@ export const PmxClinicWorkbench: React.FC<{
                         }`}
                       >
                         <div className="text-xs font-semibold text-[#1f1f1f]">
-                          {selected && '你的选择 · '}{qcLocked && opt.isOptimal && '本题参考 · '}{opt.labelZh}
+                          {selected && t('你的选择 · ', 'Your choice · ')}{qcLocked && opt.isOptimal && t('本题参考 · ', 'Reference · ')}{opt.labelZh}
                         </div>
                         <p className="mt-1 text-[11px] text-[#5f6368]">{opt.descZh}</p>
                         {qcLocked && (
@@ -328,7 +333,7 @@ export const PmxClinicWorkbench: React.FC<{
                     disabled={flaggedRowIds.length === 0 || !chosenFixId}
                     onClick={() => {
                       setQcLocked(true);
-                      const ev = evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId);
+                      const ev = evaluateDirtyDataLab(activeLab, flaggedRowIds, chosenFixId, language);
                       if (ev.rowSelectionExact && ev.fixOptimal) {
                         onCompleteLab?.(activeLab.id);
                       }
@@ -339,7 +344,7 @@ export const PmxClinicWorkbench: React.FC<{
                         : 'cursor-not-allowed bg-[#e8eaed] text-[#5f6368]'
                     }`}
                   >
-                    提交质检定位并核验修复后 NCA
+                    {t('提交质检定位并核验修复后 NCA', 'Submit and check NCA after the fix')}
                   </button>
                 </div>
               )}
@@ -359,15 +364,15 @@ export const PmxClinicWorkbench: React.FC<{
                       ) : (
                         <AlertTriangle className="h-4 w-4" />
                       )}
-                      数据质检得分：{qcEval.score} / 100
+                      {t('数据质检得分：', 'QC score ')}{qcEval.score} / 100
                     </span>
                     <span className="font-mono text-[11px]">
-                      命中 {qcEval.hits}/{qcEval.trueCorruptedIds.length} · 误标 {qcEval.falsePositives}
+                      {t('命中', 'Found')} {qcEval.hits}/{qcEval.trueCorruptedIds.length} {t('· 误标', '· False positives')} {qcEval.falsePositives}
                     </span>
                   </div>
-                  <p role="status" className="mt-1.5">{qcEval.feedbackZh} 参考行号 {qcEval.trueCorruptedIds.join('、')}。</p>
+                  <p role="status" className="mt-1.5">{qcEval.feedbackZh} {t('参考行号', 'Reference rows')} {qcEval.trueCorruptedIds.join(t('、', ', '))}{t('。', '.')}</p>
                   <p className="mt-2 border-t border-current/15 pt-2 text-[11px]">
-                    <strong>复查提示</strong> · {activeLab.pmxRuleTakeawayZh}
+                    <strong>{t('复查提示', 'Review tip')}</strong> · {activeLab.pmxRuleTakeawayZh}
                   </p>
                 </div>
               )}
@@ -376,7 +381,7 @@ export const PmxClinicWorkbench: React.FC<{
             {/* Right: Live Raw vs Repaired PK Profile & NCA Delta */}
             <div className="min-w-0 space-y-4 rounded-[24px] border border-[#dadce0] bg-white p-5 shadow-m3-1 lg:col-span-5">
               <div className="text-xs font-semibold text-[#1f1f1f]">
-                观测曲线与 NCA 汇总 · DV 数值按 ng/mL 读取
+                {t('观测曲线与 NCA 汇总 · DV 数值按 ng/mL 读取', 'Observations and NCA · DV read as ng/mL')}
               </div>
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -386,12 +391,12 @@ export const PmxClinicWorkbench: React.FC<{
                     <YAxis fontSize={11} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Line type="linear" dataKey="rawDv" name="原始 DV" stroke="#5f6368" strokeWidth={2} connectNulls />
+                    <Line type="linear" dataKey="rawDv" name={t('原始 DV', 'Original DV')} stroke="#5f6368" strokeWidth={2} connectNulls />
                     {qcEval && (
-                      <Line type="linear" dataKey="learnerDv" name="你的处置" stroke="#1a73e8" strokeWidth={3} connectNulls />
+                      <Line type="linear" dataKey="learnerDv" name={t('你的处置', 'Your action')} stroke="#1a73e8" strokeWidth={3} connectNulls />
                     )}
                     {qcEval && (
-                      <Line type="linear" dataKey="standardDv" name="标准修复" stroke="#137333" strokeDasharray="4 4" strokeWidth={2} connectNulls />
+                      <Line type="linear" dataKey="standardDv" name={t('标准修复', 'Reference fix')} stroke="#137333" strokeDasharray="4 4" strokeWidth={2} connectNulls />
                     )}
                   </LineChart>
                 </ResponsiveContainer>
@@ -399,7 +404,7 @@ export const PmxClinicWorkbench: React.FC<{
               <ClinicComparison lab={activeLab} raw={rawNca} evaluation={qcEval} />
 
               <div className="rounded-xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5 text-[11px] leading-relaxed text-[#444746]">
-                <strong className="text-[#1f1f1f]">记录与追溯</strong> · {activeLab.regulatoryImpactZh}
+                <strong className="text-[#1f1f1f]">{t('记录与追溯', 'Records and audit trail')}</strong> · {activeLab.regulatoryImpactZh}
               </div>
             </div>
           </div>
@@ -414,7 +419,7 @@ export const PmxClinicWorkbench: React.FC<{
         {mode === 'NONMEM_LST' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {NONMEM_CLINIC_CASES.map((nm) => {
+            {lessons.map((nm) => {
               const sel = nm.id === activeNm.id;
               return (
                 <button
@@ -450,22 +455,22 @@ export const PmxClinicWorkbench: React.FC<{
                 <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-sky-300">
                     <Bug className="h-3.5 w-3.5" />
-                    问题控制流 ({activeNm.code}.ctl)
+                    {t('问题控制流 (', 'Problem control stream (')}{activeNm.code}.ctl)
                   </span>
                   <span className="font-mono text-[11px] text-rose-300">
-                    题设 OFV {activeNm.baselineOfv ?? '不可用'} | κ {activeNm.baselineKappa ?? '不可用'}
+                    {t('题设 OFV', 'Given OFV')} {activeNm.baselineOfv ?? t('不可用', 'Unavailable')} | κ {activeNm.baselineKappa ?? t('不可用', 'Unavailable')}
                   </span>
                 </div>
-                <pre role="region" aria-label="问题控制流" tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-sky-100 focus-visible:-outline-offset-2">
+                <pre role="region" aria-label={t('问题控制流', 'Problem control stream')} tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-sky-100 focus-visible:-outline-offset-2">
                   <code>{activeNm.controlStreamExcerpt}</code>
                 </pre>
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-[#f5c2c0] bg-[#1e1e1f] text-rose-100">
                 <div className="border-b border-rose-900/50 bg-rose-950/60 px-4 py-2 font-mono text-[11px] font-bold text-rose-300">
-                  NONMEM .lst 报错与诊断摘要
+                  {t('NONMEM .lst 报错与诊断摘要', 'NONMEM .lst errors and diagnostics')}
                 </div>
-                <pre role="region" aria-label="NONMEM .lst 报错与诊断摘要" tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-rose-100 focus-visible:-outline-offset-2">
+                <pre role="region" aria-label={t('NONMEM .lst 报错与诊断摘要', 'NONMEM .lst errors and diagnostics')} tabIndex={0} className="overflow-x-auto p-4 font-mono text-[11px] leading-relaxed text-rose-100 focus-visible:-outline-offset-2">
                   <code>{activeNm.lstDiagnosticOutput}</code>
                 </pre>
               </div>
@@ -498,16 +503,16 @@ export const PmxClinicWorkbench: React.FC<{
                       }`}
                     >
                       <div className="text-xs font-semibold text-[#1f1f1f]">
-                        {sel && '你的选择 · '}{nmLocked && opt.isOptimal && '本题参考 · '}{opt.labelZh}
+                        {sel && t('你的选择 · ', 'Your choice · ')}{nmLocked && opt.isOptimal && t('本题参考 · ', 'Reference · ')}{opt.labelZh}
                       </div>
                       {nmLocked && (
                         <div className="mt-2 space-y-2">
                           <div className="flex flex-wrap gap-2 font-mono text-[11px]">
                             <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#dadce0]">
-                              示例 OFV {opt.resultingOfv ?? '不可用'}
+                              {t('示例 OFV', 'Example OFV')} {opt.resultingOfv ?? t('不可用', 'Unavailable')}
                             </span>
                             <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#dadce0]">
-                              示例 κ {opt.resultingKappa ?? '不可用'}
+                              {t('示例 κ', 'Example κ')} {opt.resultingKappa ?? t('不可用', 'Unavailable')}
                             </span>
                             <span
                               className={`rounded px-2 py-0.5 font-bold ${
@@ -516,7 +521,7 @@ export const PmxClinicWorkbench: React.FC<{
                                   : 'bg-[#fce8e6] text-[#c5221f]'
                               }`}
                             >
-                              示例 $COV {opt.covStepStatus}
+                              {t('示例 $COV', 'Example $COV')} {opt.covStepStatus}
                             </span>
                           </div>
                           <p className="text-[11px] leading-relaxed text-[#444746]">{opt.critiqueZh}</p>
@@ -545,7 +550,7 @@ export const PmxClinicWorkbench: React.FC<{
                         : 'cursor-not-allowed bg-[#e8eaed] text-[#5f6368]'
                     }`}
                   >
-                    提交排障选择并查看教学对照
+                    {t('提交排障选择并查看教学对照', 'Submit and compare')}
                   </button>
                 </div>
               ) : (
@@ -554,7 +559,7 @@ export const PmxClinicWorkbench: React.FC<{
                     <ClinicLogReview lesson={activeNm} choice={chosenNmOpt} />
                     <button type="button" onClick={() => selectNmCase(activeNm.id)}
                       className="inline-flex items-center gap-1 rounded-full border border-[#dadce0] px-4 py-2 text-xs font-medium">
-                      <RotateCcw className="h-3.5 w-3.5" />重新作答
+                      <RotateCcw className="h-3.5 w-3.5" />{t('重新作答', 'Try again')}
                     </button>
                   </>
                 )

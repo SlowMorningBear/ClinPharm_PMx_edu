@@ -1,3 +1,4 @@
+import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
 import { useSimulatorPreset } from './SimulatorPresetContext';
@@ -26,6 +27,7 @@ const DEFAULT_ORG = {
 };
 
 export const OrganImpairmentSimulator: React.FC = () => {
+  const t = useText();
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_ORG));
   const res = useMemo(() => evaluateOrganImpairmentLabeling(inp), [inp]);
@@ -34,42 +36,42 @@ export const OrganImpairmentSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          比较肝肾功能变化时的总暴露比与游离暴露比。仅显示游离暴露比落在 {inp.efficacyFloorMultiplier}× 至 {inp.safetyCeilingMultiplier}×（含边界）的最大匹配档位。无匹配仅表示题设档位均在窗外，不能据此判定临床禁忌。
+          {t('比较肝肾功能变化时的总暴露比与游离暴露比。仅显示游离暴露比落在', 'Compare total and unbound exposure ratios in hepatic and renal impairment. The table shows the highest dose level with unbound ratio between')} {inp.efficacyFloorMultiplier}{t('× 至', '× and')} {inp.safetyCeilingMultiplier}{t('×（含边界）的最大匹配档位。无匹配仅表示题设档位均在窗外，不能据此判定临床禁忌。', '× inclusive. If none qualifies, all simulated levels are outside the window. This does not establish a contraindication.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ORG))}
           className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          重置
+          {t('重置', 'Reset')}
         </button>
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            清除路径、蛋白结合与安全窗参数
+            {t('清除路径、蛋白结合与安全窗参数', 'Clearance, binding and exposure limits')}
           </h4>
           <Slider
-            label="肾脏原形排泄占比 fe,renal"
+            label={t('肾脏原形排泄占比 fe,renal', 'Fraction excreted unchanged in urine')}
             value={inp.feRenal}
             {...sliderDomains.organ_impairment_label.feRenal}
             onChange={(v) => setInp((p) => ({ ...p, feRenal: v }))}
           />
           <Slider
-            label="正常血浆游离分数 fu,normal"
+            label={t('正常血浆游离分数 fu,normal', 'Normal plasma unbound fraction')}
             value={inp.fuNormal}
             {...sliderDomains.organ_impairment_label.fuNormal}
             onChange={(v) => setInp((p) => ({ ...p, fuNormal: v }))}
           />
           <Slider
-            label="重度肝/肾损游离分数 fu,impaired"
+            label={t('重度肝/肾损游离分数 fu,impaired', 'Unbound fraction in severe impairment')}
             value={inp.fuImpaired}
             {...sliderDomains.organ_impairment_label.fuImpaired}
             onChange={(v) => setInp((p) => ({ ...p, fuImpaired: v }))}
           />
           <Slider
-            label="游离暴露安全上限 (vs 正常)"
+            label={t('游离暴露安全上限 (vs 正常)', 'Unbound ceiling vs normal')}
             value={inp.safetyCeilingMultiplier}
             {...sliderDomains.organ_impairment_label.safetyCeilingMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, safetyCeilingMultiplier: v }))}
@@ -79,7 +81,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
         <div className="min-w-0 space-y-4 lg:col-span-8">
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              各特殊人群总暴露倍数 vs 游离暴露倍数（红虚线 = 安全上限 {inp.safetyCeilingMultiplier}×）
+              {t('各特殊人群总暴露倍数 vs 游离暴露倍数（红虚线 = 安全上限', 'Total and unbound ratios by population (red dashed ceiling')} {inp.safetyCeilingMultiplier}×{t('）', ')')}
             </div>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -87,12 +89,12 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="group" tick={{ fontSize: 10 }} interval={0}
                     tickFormatter={(group: string) => group.split(' (')[0]
-                      .replace('Mild RI', '轻肾损').replace('Moderate RI', '中肾损').replace('Severe RI', '重肾损')
-                      .replace('Moderate HI', '中肝损').replace('Severe HI', '重肝损')} />
+                      .replace('Mild RI', t('轻肾损', 'Mild renal')).replace('Moderate RI', t('中肾损', 'Moderate renal')).replace('Severe RI', t('重肾损', 'Severe renal'))
+                      .replace('Moderate HI', t('中肝损', 'Moderate hepatic')).replace('Severe HI', t('重肝损', 'Severe hepatic'))} />
                   <YAxis width={32} fontSize={11} unit="×" />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <ReferenceLine y={inp.safetyCeilingMultiplier} stroke="#e11d48" strokeDasharray="4 4" label={{ value: '安全红线', fill: '#be123c', fontSize: 10 }} />
+                  <ReferenceLine y={inp.safetyCeilingMultiplier} stroke="#e11d48" strokeDasharray="4 4" label={{ value: t('安全红线', 'Upper limit'), fill: '#be123c', fontSize: 10 }} />
                   <Bar dataKey="totalAucRatio" name="Total AUC Ratio" fill="#94a3b8" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="unboundAucRatio" name="Unbound AUCu Ratio" fill="#006ec7" radius={[4, 4, 0, 0]} />
                 </BarChart>
@@ -100,16 +102,16 @@ export const OrganImpairmentSimulator: React.FC = () => {
             </div>
           </div>
 
-          <div role="region" aria-label="各人群暴露比和模拟档位，可横向滚动" tabIndex={0}
+          <div role="region" aria-label={t('各人群暴露比和模拟档位，可横向滚动', 'Exposure ratios and simulated levels by population, scroll horizontally')} tabIndex={0}
             className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
             <table className="w-full min-w-[36rem] text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                 <tr>
-                  <th className="px-3 py-2">人群分组</th>
+                  <th className="px-3 py-2">{t('人群分组', 'Population')}</th>
                   <th className="px-3 py-2">Total Ratio</th>
                   <th className="px-3 py-2">Unbound Ratio</th>
-                  <th className="px-3 py-2">模拟输入档位</th>
-                  <th className="px-3 py-2">缩放后游离暴露比</th>
+                  <th className="px-3 py-2">{t('模拟输入档位', 'Simulated level')}</th>
+                  <th className="px-3 py-2">{t('缩放后游离暴露比', 'Scaled unbound ratio')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -121,17 +123,17 @@ export const OrganImpairmentSimulator: React.FC = () => {
                     <td className="px-3 py-2">
                       {r.uspiAction === 'NO_CHANGE' && (
                         <span className="rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                          原输入 {r.recommendedDose_mg} mg
+                          {t('原输入', 'Original input')} {r.recommendedDose_mg} mg
                         </span>
                       )}
                       {r.uspiAction === 'DOSE_REDUCE' && (
                         <span className="rounded bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                          缩放至 {r.recommendedDose_mg} mg
+                          {t('缩放至', 'Scale to')} {r.recommendedDose_mg} mg
                         </span>
                       )}
                       {r.uspiAction === 'AVOID_OR_CONTRAINDICATE' && (
                         <span className="rounded bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
-                          无匹配档位
+                          {t('无匹配档位', 'No match')}
                         </span>
                       )}
                     </td>

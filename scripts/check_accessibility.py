@@ -227,7 +227,7 @@ def main():
     if not __debug__:
         cli.error('Run without -O to enable assertions')
     source = (ROOT / 'web/src/pages/SandboxLabView.tsx').read_text(encoding='utf-8')
-    cards = re.findall(r"type: '(\w+)', caseId: 'C\d+', category: '\w+', titleZh: '([^']+)'", source)
+    cards = re.findall(r"type: '(\w+)', caseId: 'C\d+', category: '\w+', title: t\('([^']+)'", source)
     domains = json.loads(subprocess.check_output([
         'node', '--import', 'tsx', '--input-type=module', '-e',
         "import {sliderDomains} from './library/schema/sliderDomains.ts'; console.log(JSON.stringify(sliderDomains))",
@@ -248,7 +248,7 @@ def main():
         sandbox = url + '#/sandbox/'
         page.goto(sandbox + 'pmx_clinic')
         page.get_by_text('QC-01', exact=True).first.wait_for()
-        keyboard(page, 'Sandbox Mode')
+        keyboard(page, '实验室模式')
         keyboard(page, 'PMx Clinic Modes')
         page.get_by_text('LST-01', exact=True).first.wait_for()
         page.set_viewport_size({'width': 320, 'height': 720})

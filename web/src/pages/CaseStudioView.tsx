@@ -1,3 +1,5 @@
+import { useLanguage, useText } from '@web/i18n';
+import { useLocalized } from '@web/i18n/content';
 import { CopyButton } from '@web/components/CopyButton';
 import { currentDecisions } from '@web/utils/learningProfile';
 import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
@@ -56,14 +58,12 @@ interface CaseStudioViewProps {
 
 const AssignmentStudio = React.lazy(() => import('@web/components/AssignmentStudio'));
 
-const lessonTitles = new Map(CASE_SUMMARIES.map(c => [c.id, c.titleZh]));
-
-const ACTS = [
-  { label: '读案例', guide: '先读项目来信或会议材料，找出团队必须解决的问题。' },
-  { label: '做判断', guide: '先独立选择方案，锁定后再对照反馈，复盘每个议题。' },
-  { label: '跑模拟', guide: '按练习步骤调整参数，再把模拟结果填回练习。' },
-  { label: '查证据', guide: '对照申办方与审评方的观点，核查引文和适用范围。' },
-  { label: '做应用', guide: '用本案证据写出建议，再与沟通话术和工作模板对照。' },
+const lessonSteps = (t: ReturnType<typeof useText>) => [
+  { label: t('读案例', 'Read'), guide: t('先读项目来信或会议材料，找出团队必须解决的问题。', 'Read the project brief and identify the decision the team needs to make.') },
+  { label: t('做判断', 'Decide'), guide: t('先独立选择方案，锁定后再对照反馈，复盘每个议题。', 'Choose an option, submit your decision and review the feedback for each issue.') },
+  { label: t('跑模拟', 'Model'), guide: t('按练习步骤调整参数，再把模拟结果填回练习。', 'Adjust the parameters as instructed, then enter the results in the exercises.') },
+  { label: t('查证据', 'Review'), guide: t('对照申办方与审评方的观点，核查引文和适用范围。', 'Compare the sponsor’s and reviewer’s views. Check what the sources support.') },
+  { label: t('做应用', 'Apply'), guide: t('用本案证据写出建议，再与沟通话术和工作模板对照。', 'Use the evidence to draft your recommendation, then compare it with the examples.') },
 ];
 
 function focusLessonSection(id: string) {
@@ -85,10 +85,18 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   onRecordMiniDecision,
   onBackToMap,
 }) => {
-  const [item, setItem] = useState<CaseModule | null>(null);
-  const [guidancesList, setGuidancesList] = useState<Guidance[]>([]);
-  const [precedentsList, setPrecedentsList] = useState<Precedent[]>([]);
+  const language = useLanguage();
+  const t = useText();
+  const summaries = useLocalized(CASE_SUMMARIES);
+  const tracks = useLocalized(CURRICULUM_TRACKS);
+  const lessonTitles = useMemo(() => new Map(summaries.map(c => [c.id, c.titleZh])), [summaries]);
+  const [rawCase, setItem] = useState<CaseModule | null>(null);
+  const [rawGuidances, setGuidancesList] = useState<Guidance[]>([]);
+  const [rawPrecedents, setPrecedentsList] = useState<Precedent[]>([]);
 
+  const item = useLocalized(rawCase);
+  const guidancesList = useLocalized(rawGuidances);
+  const precedentsList = useLocalized(rawPrecedents);
   const act = initialAct;
   const previousAct = React.useRef(act);
   const [simulatorVersion, setSimulatorVersion] = useState(0);
@@ -107,7 +115,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   }, [caseId, caseRetries]);
 
   useEffect(() => {
-    if (act !== 4 || !item) return;
+    if (act !== 4 || !rawCase) return;
     let active = true;
     setReferences('loading');
     Promise.all([loadGuidances(), loadPrecedents()]).then(([g, p]) => {
@@ -117,12 +125,16 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       setReferences('ready');
     }, () => { if (active) setReferences('error'); });
     return () => { active = false; };
-  }, [act, item, refRetries]);
+  }, [act, rawCase, refRetries]);
 
   const savedCaseDecision = currentDecisions(caseId, history);
   const earlierAnswers = Number(!!history?.main && !savedCaseDecision.main) +
     Object.keys(history?.mini ?? {}).length - Object.keys(savedCaseDecision.mini).length;
-  const mainOptions = useMemo(() => shuffledOptions(item?.act2Decision.options ?? []), [item]);
+  // Shuffle identities once per source lesson. Changing language must not move or reveal choices.
+  const optionOrder = useMemo(
+    () => shuffledOptions(rawCase?.act2Decision.options.map(option => option.id) ?? []),
+    [rawCase],
+  );
   const [selectedStakeholderIdx, setSelectedStakeholderIdx] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(
     savedCaseDecision?.main?.optionId ?? null
@@ -144,13 +156,13 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
   // Keep the next step in view even when it was opened from the bottom of a long lesson.
   useEffect(() => {
-    if (!item || act === previousAct.current) return;
+    if (!rawCase || act === previousAct.current) return;
     previousAct.current = act;
     if (!initialQuestion) {
       document.querySelector<HTMLButtonElement>('#lesson-steps [aria-current="step"]')?.focus({ preventScroll: true });
       window.scrollTo({ top: 0 });
     }
-  }, [act, item, initialQuestion]);
+  }, [act, rawCase, initialQuestion]);
 
   useEffect(() => {
     setSelectedStakeholderIdx(0);
@@ -170,10 +182,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   }, [caseId]);
 
   useEffect(() => {
-    if (!initialQuestion || act !== 2 || item?.id !== caseId) return;
+    if (!initialQuestion || act !== 2 || rawCase?.id !== caseId) return;
     // The URL selects the panel during render, so its focus target already exists.
     focusLessonSection('decision-' + initialQuestion);
-  }, [initialQuestion, act, caseId, item]);
+  }, [initialQuestion, act, caseId, rawCase]);
 
   const relatedPrecedents = useMemo(
     () =>
@@ -190,17 +202,18 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
     [item, guidancesList]
   );
 
-  if (caseFailed) return <ResourceRecovery message={`案例 ${caseId} 加载失败。`}
+  if (caseFailed) return <ResourceRecovery message={t(`案例 ${caseId} 加载失败。`, `Could not load case ${caseId}.`)}
     retry={caseRetries < 2 ? () => setCaseRetries(n => n + 1) : undefined} />;
 
   if (!item) {
     return (
       <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
-        正在按需加载实战案例 {caseId} 全周期项目档案与定量引擎...
+        {t(`正在按需加载实战案例 ${caseId} 全周期项目档案与定量引擎...`, `Loading case ${caseId} and its model…`)}
       </div>
     );
   }
 
+  const mainOptions = optionOrder.map(id => item.act2Decision.options.find(option => option.id === id)!);
   const dossier = item.programDossier;
   const totalDecisionPoints = 1 + (dossier?.lifecycleIssues.length ?? 0);
   const completedDecisionPoints =
@@ -211,20 +224,21 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
   const selectedOption = item.act2Decision.options.find((o) => o.id === selectedOptionId);
 
   const nextId = nextLessonId(completedCaseIds, item.id);
+  const acts = lessonSteps(t);
   const steps = hasAssignment(item.id)
-    ? [...ACTS.slice(0, 4), { label: '写作业', guide: '独立作答并锁定，下载作品后再对照参考答案。' }]
-    : ACTS;
+    ? [...acts.slice(0, 4), { label: t('写作业', 'Submit'), guide: t('独立作答并锁定，下载作品后再对照参考答案。', 'Lock and download your answers before opening the answer key.') }]
+    : acts;
 
   return (
     <div className="space-y-4 [overflow-wrap:anywhere]">
       <div className="flex items-center justify-between gap-2">
-        <button onClick={onBackToMap} aria-label="返回分类案例库"
+        <button onClick={onBackToMap} aria-label={t('返回分类案例库', 'Back to cases')}
           className="inline-flex min-h-10 shrink-0 items-center gap-1 px-1 text-sm font-medium text-[#0b57d0] hover:underline">
-          <ArrowLeft className="h-4 w-4" /> 案例库
+          <ArrowLeft className="h-4 w-4" /> {t('案例库', 'Cases')}
         </button>
-        <select value={item.id} onChange={e => onSelectCase(e.target.value)} aria-label="快速切换案例"
+        <select value={item.id} onChange={e => onSelectCase(e.target.value)} aria-label={t('快速切换案例', 'Switch case')}
           className="min-h-10 min-w-0 max-w-md truncate rounded-lg border border-slate-200 bg-white px-2 text-sm">
-          {CURRICULUM_TRACKS.map(track => (
+          {tracks.map(track => (
             <optgroup key={track.id} label={track.shortTitleZh}>
               {track.caseIds.map(id => (
                 <option key={id} value={id}>{completedCaseIds.includes(id) ? '✓ ' : ''}{id} · {lessonTitles.get(id)}</option>
@@ -238,22 +252,22 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <span className="inline-flex items-center gap-2 text-xs font-medium text-[#5f6368]">
             <strong className="font-mono text-sm text-[#0b57d0]">{item.id}</strong>
-            {item.scenarioProvenance === 'ILLUSTRATIVE_COMPOSITE_SCENARIO' ? '虚构教学情景' : '教学案例'}
+            {item.scenarioProvenance === 'ILLUSTRATIVE_COMPOSITE_SCENARIO' ? t('虚构教学情景', 'Fictional scenario') : t('教学案例', 'Teaching case')}
           </span>
           <div className="flex min-w-0 flex-wrap items-center gap-1 text-xs">
-            <CopyButton compact link label="复制直达链接" success="已复制直达链接"
+            <CopyButton compact link label={t('复制直达链接', 'Copy direct link')} success={t('已复制直达链接', 'Direct link copied')}
               text={buildAbsoluteShareUrl({ tab: 'studio', caseId: item.id, act, question: initialQuestion })}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-50" />
             <button onClick={() => onToggleComplete(item.id)} aria-pressed={isCompleted}
               className="inline-flex min-h-10 items-center gap-1 rounded-lg px-1 font-semibold text-[#0b57d0] hover:bg-slate-50">
-              <CheckCircle2 className="h-4 w-4" />{isCompleted ? '已完成' : '标记完成'}
+              <CheckCircle2 className="h-4 w-4" />{isCompleted ? t('已完成', 'Completed') : t('标记完成', 'Mark complete')}
             </button>
           </div>
         </div>
         <h1 className="text-base font-bold leading-snug text-slate-900 sm:text-xl">{item.titleZh}</h1>
         <details id="case-context" className="my-1 text-xs leading-relaxed text-slate-600">
           <summary className="cursor-pointer py-2">
-            案例背景与来源说明 <span className="ml-2">已答 {completedDecisionPoints} / {totalDecisionPoints} 题</span>
+            {t('案例背景与来源说明', 'Case background and sources')} <span className="ml-2">{t(`已答 ${completedDecisionPoints} / ${totalDecisionPoints} 题`, `${completedDecisionPoints} of ${totalDecisionPoints} answered`)}</span>
           </summary>
           <div className="mb-3 space-y-2 rounded-xl bg-slate-50 p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -261,16 +275,16 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               <ProvenanceBadge tag={item.scenarioProvenance} />
               <VerificationBadge status={item.verificationStatus} date={item.lastVerified} />
             </div>
-            <p>{item.titleEn}</p>
+            {language === 'zh' && <p>{item.titleEn}</p>}
             <p className="text-sm">{item.subtitleZh}</p>
             <p>{item.scenarioDisclaimerZh}</p>
           </div>
         </details>
-        <nav id="lesson-steps" aria-label="案例学习步骤" className="grid grid-cols-5 gap-1 sm:gap-2">
+        <nav id="lesson-steps" aria-label={t('案例学习步骤', 'Case steps')} className="grid grid-cols-5 gap-1 sm:gap-2">
           {steps.map(({ label }, index) => (
             <button key={index} aria-current={act === index + 1 ? 'step' : undefined}
               onClick={() => onActChange(index + 1)}
-              className={`flex min-h-11 flex-col items-center justify-center rounded-lg py-1 text-xs font-semibold sm:flex-row sm:gap-2 sm:text-sm ${
+              className={`flex min-h-11 flex-col items-center justify-center rounded-lg py-1 text-[11px] font-semibold min-[360px]:text-xs sm:flex-row sm:gap-2 sm:text-sm ${
                 act === index + 1 ? 'bg-[#0b57d0] text-white' : 'bg-[#f0f4f9] text-[#444746] hover:bg-[#e8f0fe]'
               }`}>
               <span className="font-mono">{index + 1}</span>{label}
@@ -281,7 +295,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <p id="step-guide" aria-live="polite">{steps[act - 1].guide}</p>
           {act === 3 && (
             <button className="min-h-9 font-semibold text-[#0b57d0] hover:underline" onClick={() => focusLessonSection('lesson-exercises')}>
-              查看 {item.act3Quantitative.guidedExperimentsZh.length} 组练习 ↓
+              {t(`查看 ${item.act3Quantitative.guidedExperimentsZh.length} 组练习 ↓`, `View ${item.act3Quantitative.guidedExperimentsZh.length} exercises ↓`)}
             </button>
           )}
         </div>
@@ -332,7 +346,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             </div>
 
             <div className="rounded-2xl border border-pharma-200 bg-pharma-50/60 p-5">
-              <h3 className="text-sm font-bold text-pharma-950">中文场景导读与核心矛盾</h3>
+              <h3 className="text-sm font-bold text-pharma-950">{t('中文场景导读与核心矛盾', 'The key question')}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">
                 {item.act1Trigger.walkthroughZh}
               </p>
@@ -342,7 +356,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                项目分子档案 (Asset Profile)
+                {t('项目分子档案 (Asset Profile)', 'Drug profile')}
               </h3>
               <dl className="mt-3 divide-y divide-slate-100">
                 {item.act1Trigger.assetProfile.map((row) => (
@@ -356,7 +370,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                本案例核心学习目标
+                {t('本案例核心学习目标', 'Learning objectives')}
               </h3>
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700">
                 {item.learningObjectivesZh.map((obj, idx) => (
@@ -385,17 +399,17 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {act === 2 && (
         <div className="space-y-6">
           {earlierAnswers > 0 && <p className="text-sm text-slate-700">
-            {earlierAnswers} 道题已更新，请按新版作答。原首答记录保留。
+            {t(`${earlierAnswers} 道题已更新，请按新版作答。原首答记录保留。`, `Updated questions (${earlierAnswers}). Answer them again to update your score. Your first attempts are saved.`)}
           </p>}
           {/* Stakeholder Consultation Room */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  第一步　比较各部门的模拟发言
+                  {t('第一步　比较各部门的模拟发言', '1. Compare team perspectives')}
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  先读各方立场，判断还有哪些证据不足。
+                  {t('先读各方立场，判断还有哪些证据不足。', 'Read these simulated statements. Where is the evidence incomplete?')}
                 </p>
               </div>
               {!decisionLocked && (
@@ -403,7 +417,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   onClick={() => setShowBlindSpotsEarly((v) => !v)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100"
                 >
-                  {showBlindSpotsEarly ? '隐藏盲区提示' : '临时查看部门盲区提示'}
+                  {showBlindSpotsEarly ? t('隐藏盲区提示', 'Hide hints') : t('临时查看部门盲区提示', 'Show team blind spots')}
                 </button>
               )}
             </div>
@@ -437,23 +451,23 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   {(decisionLocked || showBlindSpotsEarly) ? (
                     <>
                       <p className="mt-3 text-xs leading-relaxed text-slate-700">
-                        <strong>潜台词解析：</strong>
+                        <strong>{t('潜台词解析：', 'Underlying concern · ')}</strong>
                         {st.subtextZh}
                       </p>
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
                         <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-xs text-emerald-900">
-                          <div className="font-bold">合理关切 (Valid Concern)</div>
+                          <div className="font-bold">{t('合理关切 (Valid Concern)', 'Valid concern')}</div>
                           <p className="mt-1 leading-relaxed">{st.validConcernZh}</p>
                         </div>
                         <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-                          <div className="font-bold">专业盲区 (Blind Spot)</div>
+                          <div className="font-bold">{t('专业盲区 (Blind Spot)', 'Blind spot')}</div>
                           <p className="mt-1 leading-relaxed">{st.blindSpotZh}</p>
                         </div>
                       </div>
                     </>
                   ) : (
                     <p className="mt-2.5 text-[11px] text-slate-500">
-                      提交后自动显示分析，也可提前查看部门盲区。
+                      {t('提交后自动显示分析，也可提前查看部门盲区。', 'See the analysis after submitting, or reveal hints now.')}
                     </p>
                   )}
                 </div>
@@ -463,7 +477,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Decision Point */}
           <div id="decision-main" tabIndex={-1} className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900">第二步　做出你的战略决策</h2>
+            <h2 className="text-base font-bold text-slate-900">{t('第二步　做出你的战略决策', '2. Make your decision')}</h2>
             <p className="mt-1 text-sm text-slate-600">{item.act2Decision.promptZh}</p>
 
             <div className="mt-4 grid gap-3">
@@ -496,7 +510,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-bold text-slate-900">{cleanLabel}</span>
                       {decisionLocked && savedCaseDecision.main?.optionId === opt.id && (
-                        <span className="text-xs font-semibold text-pharma-800">你的提交</span>
+                        <span className="text-xs font-semibold text-pharma-800">{t('你的提交', 'Your answer')}</span>
                       )}
                       {decisionLocked && (
                         <span
@@ -508,9 +522,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                               : 'bg-rose-600 text-white'
                           }`}
                         >
-                          {opt.verdict === 'OPTIMAL' && '✓ 本题最优 (OPTIMAL)'}
-                          {opt.verdict === 'SUBOPTIMAL' && '△ 似是而非 / 次优 (SUBOPTIMAL)'}
-                          {opt.verdict === 'HIGH_RISK' && '✕ 高监管/科学风险 (HIGH RISK)'}
+                          {opt.verdict === 'OPTIMAL' && t('✓ 本题最优 (OPTIMAL)', '✓ Best choice')}
+                          {opt.verdict === 'SUBOPTIMAL' && t('△ 似是而非 / 次优 (SUBOPTIMAL)', '△ Suboptimal')}
+                          {opt.verdict === 'HIGH_RISK' && t('✕ 高监管/科学风险 (HIGH RISK)', '✕ High risk')}
                         </span>
                       )}
                     </div>
@@ -524,8 +538,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3.5 border border-slate-200">
                 <span className="text-xs text-slate-600">
                   {selectedOption
-                    ? `已暂选「${visibleOptionLabel(selectedOption.label).slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`
-                    : '请先审慎阅读全部 4 个备选方案并点选你的战略决策（点击前不会剧透对错）。'}
+                    ? t(`已暂选「${visibleOptionLabel(selectedOption.label).slice(0, 32)}...」，点击右侧按钮正式锁定并揭晓专家盲审结果。`, 'Choice selected. Submit it to reveal the review.')
+                    : t('请先审慎阅读全部 4 个备选方案并点选你的战略决策（点击前不会剧透对错）。', 'Read all four options before choosing one. Feedback appears after you submit.')}
                 </span>
                 <button
                   disabled={!selectedOption}
@@ -541,7 +555,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                       : 'cursor-not-allowed bg-slate-200 text-slate-400'
                   }`}
                 >
-                  🔒 确认提交决策并揭晓评审
+                  {t('🔒 确认提交决策并揭晓评审', 'Submit and see feedback')}
                 </button>
               </div>
             )}
@@ -552,8 +566,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   setSelectedOptionId(null);
                   setDecisionLocked(false);
                   setShowBlindSpotsEarly(false);
-                }}>重新作答主决策</button>
-                <span>提交后更新最近成绩，保留首次结果。查看其他选项不会改变成绩。</span>
+                }}>{t('重新作答主决策', 'Retry main question')}</button>
+                <span>{t('提交后更新最近成绩，保留首次结果。查看其他选项不会改变成绩。', 'Submitting updates your latest score. Your first result is saved. Comparing options does not change your score.')}</span>
               </div>
             )}
             {decisionLocked && selectedOption && (
@@ -565,23 +579,23 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     ) : (
                       <AlertTriangle className="h-5 w-5 text-amber-400" />
                     )}
-                    深度评估复盘：{visibleOptionLabel(selectedOption.label)}
+                    {t('深度评估复盘：', 'Review · ')}{visibleOptionLabel(selectedOption.label)}
                   </div>
                   <span className="text-[11px] text-slate-400">
-                    提示：点击上方任意其他方案即可逐一对比为什么其余备选暗藏陷阱
+                    {t('提示：点击上方任意其他方案即可逐一对比为什么其余备选暗藏陷阱', 'Select any option above to compare the reasoning.')}
                   </span>
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3 text-xs leading-relaxed">
                   <div className="rounded-lg bg-white/10 p-3">
-                    <div className="font-bold text-sky-300">FDA 监管评估</div>
+                    <div className="font-bold text-sky-300">{t('FDA 监管评估', 'FDA review considerations')}</div>
                     <p className="mt-1 text-slate-200">{selectedOption.regulatoryRiskZh}</p>
                   </div>
                   <div className="rounded-lg bg-white/10 p-3">
-                    <div className="font-bold text-emerald-300">科学定量剖析</div>
+                    <div className="font-bold text-emerald-300">{t('科学定量剖析', 'Quantitative reasoning')}</div>
                     <p className="mt-1 text-slate-200">{selectedOption.scientificCritiqueZh}</p>
                   </div>
                   <div className="rounded-lg bg-white/10 p-3">
-                    <div className="font-bold text-amber-300">跨部门落地影响</div>
+                    <div className="font-bold text-amber-300">{t('跨部门落地影响', 'Impact on the team')}</div>
                     <p className="mt-1 text-slate-200">{selectedOption.crossFunctionalImpactZh}</p>
                   </div>
                 </div>
@@ -623,16 +637,16 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 id="lesson-simulator" tabIndex={-1} className="scroll-mt-24 text-base font-bold text-slate-900">
+                <h2 id="lesson-simulator" tabIndex={-1} className="scroll-mt-28 text-base font-bold text-slate-900">
                   {item.act3Quantitative.simulatorTitleZh}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  模拟值取决于本案设定。数值对照只覆盖测试脚本列出的输入与输出。
+                  {t('模拟值取决于本案设定。数值对照只覆盖测试脚本列出的输入与输出。', 'Results depend on the case assumptions. Cross-checks cover only the inputs and outputs tested.')}
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                教学模拟
+                {t('教学模拟', 'Teaching model')}
               </span>
             </div>
             <SimulatorHost
@@ -646,9 +660,9 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {/* Guided Experiments */}
           <div className="grid gap-4 md:grid-cols-2">
             <div className="col-span-full flex items-center justify-between">
-              <h2 id="lesson-exercises" tabIndex={-1} className="scroll-mt-24 text-base font-bold">引导练习</h2>
+              <h2 id="lesson-exercises" tabIndex={-1} className="scroll-mt-28 text-base font-bold">{t('引导练习', 'Guided exercises')}</h2>
               <button onClick={() => focusLessonSection('lesson-simulator')} className="min-h-10 text-sm font-semibold text-[#0b57d0] hover:underline">
-                回到模拟器 ↑
+                {t('回到模拟器 ↑', 'Back to simulator ↑')}
               </button>
             </div>
             {item.act3Quantitative.guidedExperimentsZh.map(exp => (
@@ -666,8 +680,8 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {/* Mathematical Formulas (KaTeX) */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-1">
-              <h3 className="text-sm font-bold text-slate-900">核心定量公式推导与量纲说明</h3>
-              <span className="text-xs text-slate-500">长公式可横向滚动</span>
+              <h3 className="text-sm font-bold text-slate-900">{t('核心定量公式推导与量纲说明', 'Equations and units')}</h3>
+              <span className="text-xs text-slate-500">{t('长公式可横向滚动', 'Scroll long equations horizontally')}</span>
             </div>
             <div className="mt-4 space-y-4">
               {item.act3Quantitative.formulas.map((f, idx) => (
@@ -685,7 +699,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     ))}
                   </ul>
                   <p className="mt-2 text-xs font-medium text-pharma-800">
-                    物理/药理意义　<FormulaText text={f.interpretationZh} />
+                    {t('物理/药理意义　', 'Interpretation · ')}<FormulaText text={f.interpretationZh} />
                   </p>
                 </div>
               ))}
@@ -695,7 +709,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Code2 className="h-4 w-4 text-pharma-600" />
-              课件代码与运行条件
+              {t('课件代码与运行条件', 'Code and requirements')}
             </h3>
             {item.act3Quantitative.codeSnippets.map((snippet, index) => (
               <CourseArtifactCard
@@ -713,7 +727,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {act === 4 && (
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900">权威监管解题总览</h2>
+            <h2 className="text-base font-bold text-slate-900">{t('权威监管解题总览', 'Proposed regulatory strategy')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               {item.act4Resolution.executiveSummaryZh}
             </p>
@@ -724,14 +738,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   <div className="text-xs font-bold text-pharma-800">{st.stepTitle}</div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700">{st.detailZh}</p>
                   <div className="mt-3 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-800 ring-1 ring-slate-200">
-                    关键交付物：{st.deliverable}
+                    {t('关键交付物：', 'Deliverable · ')}{st.deliverable}
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-              <div className="text-xs font-bold text-amber-900">审评要点与案例推演</div>
+              <div className="text-xs font-bold text-amber-900">{t('审评要点与案例推演', 'Review considerations and case analysis')}</div>
               <p className="mt-1.5 text-xs leading-relaxed text-amber-950">
                 {item.act4Resolution.fdaNegotiationDynamicsZh}
               </p>
@@ -741,19 +755,19 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           {dossier && <RegulatoryPushbackQAPanel dossier={dossier} />}
 
           {references === 'error' && (
-            <ResourceRecovery message="关联资料加载失败，本课内容仍可阅读。"
+            <ResourceRecovery message={t('关联资料加载失败，本课内容仍可阅读。', 'Related sources couldn’t load. You can still read this lesson.')}
               retry={refRetries < 2 ? () => setRefRetries(r => r + 1) : undefined} />
           )}
-          {references === 'loading' && <p role="status">正在加载关联资料…</p>}
+          {references === 'loading' && <p role="status">{t('正在加载关联资料…', 'Loading related sources…')}</p>}
           <section className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 className="text-sm font-bold">本案引文与适用范围</h3>
-            <p className="mt-2 text-xs">文献用于理解背景。项目对话和决策均为教学材料，不能作为监管原话引用。</p>
+            <h3 className="text-sm font-bold">{t('本案引文与适用范围', 'Case references and scope')}</h3>
+            <p className="mt-2 text-xs">{t('文献用于理解背景。项目对话和决策均为教学材料，不能作为监管原话引用。', 'The sources provide context. The dialogue and decisions are teaching examples. Do not quote them as regulators’ statements.')}</p>
             <GuidanceSources citations={item.citations} />
           </section>
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <BookOpen className="h-4 w-4 text-blue-600" />
-              关联审评与历史先例
+              {t('关联审评与历史先例', 'Related reviews and precedents')}
             </h3>
             {relatedPrecedents.map((p) => (
               <div key={p.id} className="rounded-2xl border border-blue-200 bg-white p-5 shadow-sm">
@@ -775,15 +789,15 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
                 <div className="mt-4 grid gap-3 md:grid-cols-3 text-xs leading-relaxed">
                   <div className="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200/70">
-                    <div className="font-bold text-slate-800">申办方主张 (Sponsor Position)</div>
+                    <div className="font-bold text-slate-800">{t('申办方主张 (Sponsor Position)', 'Sponsor position')}</div>
                     <p className="mt-1 text-slate-600">{p.sponsorPositionZh}</p>
                   </div>
                   <div className="rounded-xl bg-rose-50/60 p-3 ring-1 ring-rose-200/70">
-                    <div className="font-bold text-rose-900">FDA 审评挑战 (FDA Challenge)</div>
+                    <div className="font-bold text-rose-900">{t('FDA 审评挑战 (FDA Challenge)', 'FDA concerns')}</div>
                     <p className="mt-1 text-rose-950/85">{p.fdaChallengeZh}</p>
                   </div>
                   <div className="rounded-xl bg-emerald-50/60 p-3 ring-1 ring-emerald-200/70">
-                    <div className="font-bold text-emerald-900">最终监管结局 (Resolution)</div>
+                    <div className="font-bold text-emerald-900">{t('最终监管结局 (Resolution)', 'Outcome')}</div>
                     <p className="mt-1 text-emerald-950/85">{p.regulatoryResolutionZh}</p>
                   </div>
                 </div>
@@ -803,7 +817,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Linked Official Guidances & Citations */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-slate-900">核心 FDA / ICH 指南依据与一手引用</h3>
+            <h3 className="text-sm font-bold text-slate-900">{t('核心 FDA / ICH 指南依据与一手引用', 'FDA and ICH guidance and primary sources')}</h3>
             <div className="mt-3 grid gap-3 md:grid-cols-2">
               {relatedGuidances.map((g) => (
                 <div key={g.id} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
@@ -827,24 +841,24 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
       {act === 5 && (
         <div className="space-y-6">
           {hasAssignment(item.id) && (
-            <React.Suspense fallback={<p role="status">正在载入专题独立作业…</p>}>
+            <React.Suspense fallback={<p role="status">{t('正在载入专题独立作业…', 'Loading assignment…')}</p>}>
               <AssignmentStudio key={item.id} id={item.id} />
             </React.Suspense>
           )}
           {dossier && <StudyDesignBlueprintPanel dossier={dossier} />}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900">
-              跨部门沟通与谈判实战话术（How to Talk to Functional Partners）
+              {t('跨部门沟通与谈判实战话术（How to Talk to Functional Partners）', 'Discussing the case with your team')}
             </h2>
             <div className="mt-4 space-y-4">
               {item.act5Playbook.talkingPoints.map((tp, idx) => (
                 <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-md bg-pharma-700 px-2.5 py-1 text-xs font-bold text-white">
-                      对象：{tp.group}
+                      {t('对象：', 'Audience · ')}{tp.group}
                     </span>
                     <span className="text-xs font-semibold text-slate-700">
-                      核心目标：{tp.objectiveZh}
+                      {t('核心目标：', 'Goal · ')}{tp.objectiveZh}
                     </span>
                   </div>
                   <blockquote className="mt-3 rounded-lg border-l-4 border-emerald-500 bg-white p-3.5 text-xs leading-relaxed text-slate-800">
@@ -852,11 +866,11 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                   </blockquote>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2 text-xs">
                     <div className="rounded-lg bg-emerald-50/70 p-2.5 text-emerald-900">
-                      <strong>为什么有效：</strong>
+                      <strong>{t('为什么有效：', 'Why it works · ')}</strong>
                       {tp.whyItWorksZh}
                     </div>
                     <div className="rounded-lg bg-rose-50/70 p-2.5 text-rose-900">
-                      <strong>避坑警示：</strong>
+                      <strong>{t('避坑警示：', 'Watch for · ')}</strong>
                       {tp.pitfallToAvoidZh}
                     </div>
                   </div>
@@ -875,14 +889,14 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 <div className="text-sm font-bold">{item.act5Playbook.workplaceTemplate.title}</div>
               </div>
               <CopyButton text={item.act5Playbook.workplaceTemplate.contentEn}
-                label="一键复制英文工作模板" success="已复制到剪贴板"
+                label={t('一键复制英文工作模板', 'Copy template')} success={t('已复制到剪贴板', 'Copied to clipboard')}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800" />
             </div>
             <pre className="whitespace-pre-wrap bg-slate-50 p-5 font-mono text-xs leading-relaxed text-slate-800">
               {item.act5Playbook.workplaceTemplate.contentEn}
             </pre>
             <div className="border-t border-slate-200 bg-pharma-50/50 px-5 py-3 text-xs text-slate-700">
-              <strong>使用说明：</strong>
+              <strong>{t('使用说明：', 'How to use this template · ')}</strong>
               {item.act5Playbook.workplaceTemplate.usageNotesZh}
             </div>
           </div>
@@ -897,7 +911,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          上一幕
+          {t('上一幕', 'Back')}
         </button>
 
         {act < 5 ? (
@@ -905,7 +919,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             onClick={() => onActChange(act + 1)}
             className="inline-flex items-center gap-1.5 rounded-lg bg-pharma-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-pharma-600"
           >
-            下一步 · {steps[act].label}
+            {t('下一步 · ', 'Next · ')}{steps[act].label}
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         ) : (
@@ -918,7 +932,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800"
           >
             <CheckCircle2 className="h-4 w-4" />
-            {nextId ? `完成并学习 ${nextId}` : '完成并返回案例库'}
+            {nextId ? t(`完成并学习 ${nextId}`, `Finish and open ${nextId}`) : t('完成并返回案例库', 'Finish and return to cases')}
           </button>
         )}
       </div>
