@@ -449,8 +449,8 @@
         "provenanceBasisZh": "源自 FDA 2020 MIST 指南对人体主要代谢物（≥10% 总药物相关暴露）在毒理动物中覆盖度及游离暴露比对的核心要求。",
         "titleZh": "M2 占稳态暴露的 16%，大鼠暴露仅为人体的 25%，如何评估覆盖程度？",
         "titleEn": "M2 accounts for 16% of steady-state exposure with only 25% coverage in rats and monkeys. Assess the MIST implications",
-        "triggerContextZh": "IMX-720 顺利进入 FIH MAD 后，第 14 天稳态混合血浆代谢物鉴定（MetID）发现氧化代谢物 M2 占人体总药物相关暴露的 16%（超过 FDA 2020 MIST 10% 红线），且食蟹猴和大鼠 28 天 GLP 毒理中 M2 的游离暴露仅为人体的 25%（远低于至少 50% 覆盖门槛）！团队正筹备启动 Phase 2a。",
-        "downstreamCascadeZh": "根据 FDA 2020 MIST 修订指南与 ICH M3(R2)，在启动大规模临床试验（Phase 3）前必须完成不对称人主要代谢物的非临床安全性确证；若 M2 具药理活性或特殊结构警示，甚至在 Phase 2 前就会遭 FDA 质询。",
+        "triggerContextZh": "MAD 第 14 天的稳态混合血浆分析提示，M2 占总药物相关暴露的 16%，高于 FDA 2020 年 MIST 指南的 10% 参考值。猴和大鼠 28 天 GLP 毒理研究中的 M2 游离暴露仅为人体的 25%。50% 覆盖目标为案例假设。团队正筹备 Phase 2a。",
+        "downstreamCascadeZh": "参照 FDA 2020 年 MIST 指南与 ICH M3(R2)，计划在大规模 III 期试验前评估人体暴露显著高于动物的代谢物。若 M2 具有药理活性或结构警示，可能需在 II 期前提前评估。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Bioanalytical",
@@ -460,7 +460,7 @@
           "modelType": "PopPK",
           "questionAnsweredZh": "结合 M2 游离分数 fu_M2 与母药/M2 联合暴露，在 13 周 GLP 毒理中是靠提高母药游离暴露拉升内源 M2 覆盖，还是直接外源给药 M2 开展独立毒理？",
           "clinicalBurdenSavedZh": "优先通过 13 周 GLP 使能制剂同步拉高母药与 M2 游离覆盖，省去 $2.5M 独立代谢物合成与全套单药毒理。",
-          "residualRiskZh": "若 13 周 GLP 仍无法令至少一种毒理动物 M2 游离暴露达到人体稳态的 ≥50%，则必须在 Phase 3 前补做 M2 独立毒理包。"
+          "residualRiskZh": "若 13 周 GLP 研究中无相关种属达到本案设定的人体 M2 稳态游离暴露 ≥50% 的覆盖目标，需评估是否应在 III 期前开展独立 M2 毒理研究。"
         },
         "miniDecision": {
           "promptZh": "MAD 稳态血浆检出 M2 占比 16% 且现有 28 天动物毒理覆盖仅 25%，临床药理与毒理应如何高效响应 FDA 2020 MIST？",
@@ -469,7 +469,7 @@
               "id": "OPT_A",
               "label": "立刻叫停正在进行的 FIH MAD 试验并撤回 IND，立即合成公斤级 M2 开展独立遗传毒理与致癌研究",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "过度反应！ICH M3(R2) 与 FDA MIST 明确允许在不中断 Phase 1/2a 探索的前提下，利用 13 周 GLP 或后续毒理补齐 M2 覆盖（非临床确证一般在 Phase 3 前完成，除非具严重结构警示）。"
+              "rationaleZh": "计划中的 13 周 GLP 研究可能补充暴露覆盖。应结合现有安全性资料、M2 活性和结构警示决定 Phase 1/2a 是否继续，并在 Phase 3 前或必要时更早补足关键证据。"
             },
             {
               "id": "OPT_B",
@@ -481,11 +481,11 @@
               "id": "OPT_C",
               "label": "立即建立经验证的 M2 LC-MS/MS 定量方法并测定跨种属 fu_M2 以核实真实游离覆盖比，同步评估大鼠/猴/小鼠在即将启动的 13 周 SDD 使能制剂 GLP 毒理中能否将 M2 游离暴露自然推升至人体稳态的 ≥50%–100%，并在 EOP1/EOP2 前与 FDA 对齐 MIST 覆盖计划",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准拿捏 FDA 2020 MIST 的时间窗口（Phase 3 前确证）与经济杠杆（先测游离 M2 覆盖并用 13 周使能制剂自然拉升覆盖，省去 $2.5M 独立 M2 毒理）！"
+              "rationaleZh": "先核查 M2 游离暴露。若 13 周 GLP 研究通过改进制剂在 Phase 3 前取得充分覆盖，可能省去 $2.5M 的独立 M2 毒理研究。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "测定 M2 在人/大鼠/猴血浆中的游离分数 fu_M2 与靶点 IC50；在 13 周 GLP 毒理 TK 中增设 M2 验证定量通道，确保至少一种毒理种属（优选非啮齿类或啮齿类）M2 游离 AUC_u ≥ 0.5×–1.0× 人体最大推荐剂量稳态 AUC_u。",
+        "quantitativeDesignSpecZh": "测定 M2 靶点 IC50 及人、大鼠和猴血浆中的游离分数。13 周 GLP 毒代动力学研究采用经验证的方法定量 M2。将各动物种属游离 AUC 与人体最大推荐剂量下稳态游离 AUC 比较，考察 0.5×–1.0× 覆盖情景。",
         "crossFunctionalAlignmentZh": "由 DMPK、毒理、生物分析与法规事务共同起草 MIST 覆盖追踪计划并纳入 EOP1 沟通议题。",
         "referenceAnchor": "FDA MIST Guidance Rev. 2 (2020); ICH M3(R2) (2009)"
       },
@@ -597,7 +597,7 @@
       "designSummaryZh": "随机、双盲、安慰剂对照：Part A 为 5 队列单次递增（SAD，覆盖游离 AUC_u 从 0.08 至 2.2 µg·h/mL）；Part B 为 3 队列 14 天 BID 分次多剂量递增（MAD），全程嵌入高精 12 导联 Holter cQTc 与游离分数实测。",
       "cohortsAndSampleSizeZh": "SAD 每队列 N=8（6 活性 : 2 安慰剂，共 40 例）；MAD 每队列 N=10（8 活性 : 2 安慰剂，共 30 例）；总计 70 例健康成人，满足 cQTc 联合分析 >90% 排除 ΔΔQTcF > 10 ms 把握度。",
       "pkSamplingAndBioanalysisZh": "LC-MS/MS 定量母药总浓度及稳态主要代谢物 M2；每队列在 Tmax 与谷值点采用验证 RED 实测人血浆 fu 计算真实 AUC_u 与 Cmax_u；同步采集配对三重 Holter 心电图。",
-      "goNoGoCriteriaZh": "Go：在游离 AUC_u ≤ 2.4 µg·h/mL 与 BID 游离 Cmax_u ≤ 0.25 µM 下实现目标免疫靶点抑制 ≥70% 且 ΔΔQTcF 90% 上限 < 10 ms；Stop：任一队列实测均值 AUC_u 触及食蟹猴游离 NOAEL（2.4 µg·h/mL）或出现显著 QTc 延长信号。",
+      "goNoGoCriteriaZh": "在游离 AUC ≤2.4 µg·h/mL、每日两次给药时游离 Cmax ≤0.25 µM 的条件下，评估免疫靶点抑制率是否 ≥70%、ΔΔQTcF 的 90% 置信上限是否 <10 ms。停止规则优先，任一队列平均游离 AUC 达到食蟹猴 NOAEL 对应暴露 2.4 µg·h/mL 或出现显著 QTc 延长信号时停止。",
       "timelineAndCostImpactZh": "总临床执行约 10 个月、预算 ~$3.9M；成功避免因总浓度误判导致的 FDA Clinical Hold（省 9–12 个月），并通过 FIH 内嵌 cQTc 省下独立 TQT 费用 ~$2.0M。"
     }
   },

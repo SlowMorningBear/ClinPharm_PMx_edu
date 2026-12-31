@@ -65,23 +65,23 @@
     ]
   },
   "act2Decision": {
-    "promptZh": "面对 PROTAC 特有的高剂量钩状效应、QD vs BID 给药频次争议以及 14% 人体特有裂解代谢物 MIST 警报，临床药理应如何一揽子定策？",
+    "promptZh": "高剂量下降解减弱，可能与钩状效应有关。裂解代谢物占人体总药物相关暴露的 14%。临床药理团队应如何选择每日一次或两次给药，并按 MIST 评估该代谢物？",
     "stakeholders": [
       {
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Senior Director, DMPK & Biotransformation",
         "quoteEn": "That 14% linker-cleavage metabolite retains the CRBN-binding glutarimide ring! Under FDA's March 2020 MIST guidance, anything >10% of total drug-related exposure not covered by GLP tox species MUST be investigated before Phase 3 — especially for teratogenic/off-target neo-substrate risk!",
         "subtextZh": "DMPK 敏锐点出 PROTAC 独有的 MIST 地雷：接头裂解产出的戊二酰亚胺片段可能具备独立 CRBN 新底物降解活性（致畸或血液毒性）。",
-        "validConcernZh": "不应把 MIST 覆盖核查拖到 III 期后再补，必须立刻量化大鼠与犬/猴 GLP 毒理留样中的该代谢物稳态暴露。",
-        "blindSpotZh": "若肿瘤适应症为晚期癌症（ICH S9 范畴），非临床代谢物毒理要求可结合 ICH S9 与 FDA 2020 MIST 灵活性与 FDA 沟通，但不容忽视活性/脱靶安全表征。"
+        "validConcernZh": "尽早复测大鼠及犬或猴 GLP 毒理试验留样，估算 M1 稳态暴露，在 III 期前评估毒理研究对人体暴露的覆盖程度。",
+        "blindSpotZh": "对于 ICH S9 适用的晚期癌症，可结合 FDA 2020 年代谢物安全性指南与 FDA 讨论非临床评价范围，并评估 M1 的活性及脱靶风险。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "Medical Director, Oncology",
         "quoteEn": "Wait — if 200 mg QD with food already hits 88% target degradation and beats 600 mg QD, why on earth would we ever switch to BID or escalate further?!",
         "subtextZh": "医学总监希望选定简洁高效、耐受性最佳的 200 mg QD 随餐方案。",
-        "validConcernZh": "事件驱动催化药理意味着只需间歇形成足够三元复合物将靶蛋白清空，此后长达 48 小时的慢速再合成足以支撑 QD 乃至间歇给药。",
-        "blindSpotZh": "需同步确保随餐给药的临床指引（高脂 vs 低脂餐变异可控）及强效 CYP3A4 诱导剂（可降低暴露 ~35–40%）的合用管理。"
+        "validConcernZh": "三元复合物短暂形成后，靶蛋白降解的作用仍可持续。若靶蛋白周转半衰期为 48 小时，可评估每日一次或更长的给药间隔。",
+        "blindSpotZh": "明确随餐给药时低脂餐与高脂餐的影响，并制定合用强 CYP3A4 诱导剂时的应对方案。本案例假设诱导剂可使暴露降低约 35%–40%。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -89,17 +89,17 @@
         "quoteEn": "Because DEG-470 is a 750 Da bRo5 molecule, our spray-dried dispersion (SDD) tablet taken with food gives 1.8× higher and far less variable exposure than fasted. Locking 200 mg QD fed keeps pill burden to 1–2 tablets.",
         "subtextZh": "bRo5 分子极度依赖增溶制剂（SDD/ASD）与随餐协同降低高变异吸收。",
         "validConcernZh": "务必在 Phase 2 前完成商业 SDD 片剂的低脂/高脂餐食物效应确认。",
-        "blindSpotZh": "需要与临药确认若某次漏随餐，是否仍有足够催化降解余量（靶蛋白慢再合成其实自带缓冲垫）。"
+        "blindSpotZh": "请临床药理团队评估偶尔未随餐服药时，靶蛋白较慢的再合成能否减小暴露下降对降解作用的影响。"
       }
     ],
     "options": [
       {
         "id": "OPT_A",
         "label": "方案 A：以催化三元 PK/PD 模型锁定 200 mg QD 随餐（避开钩状区）+ 核查非啮齿类 GLP 留样 MIST 覆盖与新底物活性 + 完成商业 SDD 食物/CYP3A 评估",
-        "summaryZh": "依托三元复合物-靶蛋白周转模型阐明 600 mg 越过钩状峰致降解反降，而 48h 慢靶蛋白再合成使 200 mg QD 随餐维持 >85% 谷值降解；按 FDA 2020 MIST 指南定量犬/猴 GLP 留样中 14% 裂解代谢物覆盖并筛查 CRBN 新底物，同步完成 SDD 食物与 CYP3A 评估。",
+        "summaryZh": "用三元复合物与靶蛋白周转模型检验 600 mg 时是否出现钩状效应，并评估在靶蛋白周转半衰期为 48 小时的假设下，200 mg 每日一次随餐给药能否维持谷值降解率 >85%。按 FDA 2020 年代谢物安全性指南复测犬或猴 GLP 留样，评估占人体暴露 14% 的代谢物的暴露覆盖和 CRBN 新底物活性，同时评估 SDD 片剂的食物效应及 CYP3A 相互作用。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "分别对照 FDA 2020 年代谢物安全性指南、2026 年 5 月食物效应指南与 2024 年肿瘤剂量优化指南，仍需论证代谢物覆盖、进食条件和剂量选择。",
-        "scientificCritiqueZh": "以事件驱动催化药理精准化解高剂量降解反降与短血浆半衰期悖论，并按“至少一种毒理种属覆盖”原则高效排查 PROTAC 特有的 CRBN 裂解代谢物风险。",
+        "scientificCritiqueZh": "催化降解机制有助于解释高剂量下降解率反而降低以及药效持续时间长于血浆半衰期的现象。核查至少一个相关毒理种属的 M1 暴露，并评估该片段与 CRBN 结合后的潜在活性。",
         "crossFunctionalImpactZh": "锁定每日 1–2 片 QD 随餐商业优势剂型，在零多余毒理返工的前提下兼顾耐受性、依从性与开发速度。"
       },
       {
@@ -108,8 +108,8 @@
         "summaryZh": "采用分次给药（100 mg BID）将每次给药峰浓度压低在钩状峰以下并弥补 12 小时血浆半衰期带来的谷浓度回落；同时针对大鼠暴露不足（<2%）的 14% 人体裂解代谢物，前置立项合成标准品开展独立非临床 GLP 毒理研究以彻底消除 MIST 监管不确定性。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "可先按 FDA 2020 年 MIST 指南核查犬、猴等 GLP 毒理留样，判断至少一种毒理种属能否提供足够覆盖。晚期肿瘤还可结合 ICH S9 评估，再决定是否开展独立代谢物毒理研究。",
-        "scientificCritiqueZh": "将传统占有率驱动药物的“维持血浆谷浓度 > Kd”习惯误套于慢周转（T1/2,syn ≈ 48h）催化降解剂；200 mg QD 已维持 88% 谷值降解，切为 BID 随餐徒增用药复杂度而无额外药效增益。",
-        "crossFunctionalImpactZh": "BID 随餐显著削弱肿瘤患者长期依从性与商业竞争力，且盲目启动独立代谢物毒理多耗数百万美元及 9–12 个月周期。"
+        "scientificCritiqueZh": "第 15 天肿瘤活检显示 200 mg 每日一次组靶蛋白降解率为 88%，单次活检不能证明全天维持该水平。靶蛋白周转半衰期约 48 小时，单凭维持谷浓度高于 Kd 的目标不足以支持改为每日两次。",
+        "crossFunctionalImpactZh": "每日两次随餐服药可能影响长期依从性。在核查已有样本前就另行启动代谢物毒理试验，按本案估计可能增加数百万美元成本并延长 9–12 个月。"
       },
       {
         "id": "OPT_C",
@@ -122,12 +122,12 @@
       },
       {
         "id": "OPT_D",
-        "label": "方案 D：鉴于大鼠 MIST 覆盖不足（<2%）且 bRo5 存在 1.8× 正食物效应，暂缓 DEG-470 临床拓展并回炉改造化学接头稳定性与制剂处方以筛选空腹无食物效应的新一代分子",
+        "label": "方案 D：鉴于 M1 在大鼠中的暴露占比低于 2%，且 SDD 片剂随餐暴露为空腹时的 1.8 倍，暂停 DEG-470 临床扩展，重新设计连接子和制剂，筛选空腹给药且无明显食物效应的新一代分子",
         "summaryZh": "从源头药化与药剂学根治风险：通过替换易裂解接头彻底消除 >10% 的 CRBN 活性片段生成，同时优化理化性质以摆脱对高脂/随餐吸收与增溶 SDD 制剂的依赖，待选出更干净的临床前备份分子后再重启临床。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "大鼠覆盖率 <2% 和 1.8× 食物效应不足以单独决定终止开发。可参考口服 bRo5 PROTAC（如 vepdegestrant / ARV-471）的随餐增溶方案，评估食物效应能否管理。",
+        "regulatoryRiskZh": "M1 在大鼠总药物相关暴露中的占比低于 2%，单凭占比无法判断毒理研究是否覆盖人体暴露。SDD 片剂随餐暴露为空腹时的 1.8 倍。评估随餐给药能否控制变异，再决定是否停止开发。",
         "scientificCritiqueZh": "在尚未检测犬/猴非啮齿类 GLP 毒理留样暴露及体外 CRBN 新底物活性的情况下就提前否决已实现 88% 临床肿瘤降解的领先资产，缺乏定量循证依据。",
-        "crossFunctionalImpactZh": "主动放弃数千万美元研发沉淀与至少 2–3 年临床先发优势，令项目在激烈赛道中丧失窗口。"
+        "crossFunctionalImpactZh": "按本案估算，重新设计分子可能使数千万美元的前期投入难以收回，并使项目损失约 2–3 年的研发进度。"
       }
     ]
   },
@@ -244,7 +244,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 以三元催化 PK/PD 模型定标剂量与 QD 给药频率",
-        "detailZh": "整合配对肿瘤活检靶蛋白降解数据与血浆游离浓度，证明 200 mg QD 随餐避开钩状区且借力 48h 慢靶蛋白周转实现 >85% 持续降解，无需 BID。",
+        "detailZh": "结合配对肿瘤活检和血浆游离浓度，评估 200 mg 每日一次随餐给药能否避开钩状效应区间。假设靶蛋白周转半衰期为 48 小时，检验整个给药间隔内的降解率能否保持在 85% 以上，再判断是否需要每日两次给药。",
         "deliverable": "PROTAC Catalytic PK/PD & Hook Effect Dose Justification Report"
       },
       {
@@ -330,7 +330,7 @@
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于口服 CRBN 招募型 PROTAC（超越 Lipinski 五规则 bRo5、三元复合物正向协同 α=8 下的经典钟形 Hook Effect 以及血浆短半衰期 12 h 与靶蛋白慢速再合成 48 h 解耦）的机理药动学/药效学推演。",
+        "provenanceBasisZh": "本题模拟一种可招募 CRBN 的口服 PROTAC，其理化性质超出 Lipinski 成药五规则的范围（bRo5）。假设三元复合物形成具有正协同性（α = 8），血浆消除半衰期为 12 小时，靶蛋白周转半衰期为 48 小时。",
         "titleZh": "钩状效应与催化降解，为什么 600 mg 降解的靶蛋白可能少于 200 mg？",
         "titleEn": "The hook effect and catalytic degradation. Why might 600 mg degrade less target protein than 200 mg?",
         "triggerContextZh": "这项延伸练习改用按给药后时间分层的假设数据，与首封邮件第 15 天的组间比较分开解读。200 mg 每日一次时，血浆游离峰浓度约为 45 nM，肿瘤靶蛋白在 24 和 48 小时的降解率分别为 88% 和 72%。600 mg 每日一次时，游离峰浓度超过 180 nM，降解率为 61%。如何排查样本标记和采样时点的影响？改为 300 mg 每日两次是否有助于维持降解？",
@@ -344,8 +344,8 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "假设靶蛋白与 CRBN 的解离常数分别为 10 nM 和 250 nM，协同性因子 α 为 8，靶蛋白周转半衰期为 48 小时。比较每日一次与隔日一次的游离血浆浓度曲线，哪种方案更有利于维持较高的平均降解率并避开钩状效应区间？",
-          "clinicalBurdenSavedZh": "以机理三元复合物-蛋白周转模型直接排除高剂量 600 mg 与冗余 BID 队列，节省约 2–3 个爬坡/扩展队列（24–36 例患者与 6 个月入组周期）。",
-          "residualRiskZh": "不同实体瘤病灶内游离药物渗透系数（Kp,uu）与肿瘤局部 CRBN 表达丰度存在异质性，外周血浆浓度对应的最优窗口可能与肿瘤组织内真实 Hook 峰值存在 1.5–2 倍偏移。"
+          "clinicalBurdenSavedZh": "若模型预测得到活检与安全性数据支持，可考虑不再扩展 600 mg 组或增设每日两次给药组。本案估计可减少 2–3 个剂量递增或扩展队列，涉及 24–36 名患者和约 6 个月的入组时间。",
+          "residualRiskZh": "不同病灶的肿瘤与血浆游离药物浓度比（Kp,uu）和 CRBN 表达量可有差异。本题假设由血浆浓度推算的峰位与肿瘤内实际峰位可能相差 1.5–2 倍。"
         },
         "miniDecision": {
           "promptZh": "面对 600 mg 靶蛋白降解倒挂及临床团队提出改为 300 mg BID 的建议，临床药理应推动哪套定标方案？",
@@ -354,24 +354,24 @@
               "id": "OPT_A",
               "label": "用三元复合物-靶蛋白周转 QSP 模型量化解析 50 nM Hook 峰值与 48 h 催化后效应，否定 BID 方案并在 100–300 mg QD（辅以探索性 Q2D 模拟）区间锁定最大持续降解窗口",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准命中 PROTAC 催化机理本质：当游离药物远超 √(Kd_POI·Kd_CRBN/α) ≈ 18–50 nM 峰值时二元复合物竞争压低三元复合物效率；而 48 h 缓慢的靶蛋白再合成意味着 QD 甚至脉冲式暴露即可维持 ≥85% 全天降解，无需 BID 维持高谷浓。"
+              "rationaleZh": "模拟器中，三元复合物信号在 √(10 × 250) = 50 nM 时达到峰值。归一化后协同性因子 α 不改变峰位或降解曲线。浓度继续升高时，二元复合物竞争可能减少有效三元复合物的形成。靶蛋白周转半衰期为 48 小时，仍需检验每日一次给药能否维持全天降解率 ≥85%。"
             },
             {
               "id": "OPT_B",
               "label": "接受临床建议改为 300 mg BID，以确保 24 小时谷浓度始终高于 50 nM 进而压制任何靶蛋白反弹",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "改为 300 mg BID 会使全天稳态游离浓度持续停留在 Hook 衰退侧翼（>100 nM），反而进一步削弱三元复合物形成，并叠加 CRBN 脱靶导致的严重中性粒细胞减少。"
+              "rationaleZh": "若 300 mg 每日两次使稳态游离浓度全天超过 100 nM，浓度曲线可能持续处于三元信号峰值右侧。应评估降解作用减弱和中性粒细胞减少的风险。每日一次给药的模拟器无法直接验证该方案。"
             },
             {
               "id": "OPT_C",
               "label": "将 600 mg 降解偏低归咎于肿瘤活检采样误差，直接把耐受最高剂量 600 mg QD 推入 II 期扩展以追求更高临床 ORR",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "忽略体外与临床高度吻合的 Hook 机理信号盲推高剂量，不仅违背 Project Optimus 的 PD 驱动定标原则，更会在关键试验中承受“高毒性低降解”的双重打击。"
+              "rationaleZh": "体外数据和活检结果提示可能存在钩状效应。直接推进高剂量可能在增加毒性风险的同时削弱降解作用。按 Project Optimus 的剂量优化思路，应结合药效和安全性比较多个剂量。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "构建全解析三元复合物均衡方程叠加靶蛋白周转（dP/dt = ksyn - (kdeg + kcat·[Ternary])·P），输入实测人血浆游离分数（fu，采用高难溶 bRo5 专用超速离心/预饱和 TRANSIL 法防非特异性吸附）与配对肿瘤活检靶蛋白 LC-MS/MS 定量数据，推算肿瘤内 Kp,uu 校正后的最优 QD 剂量窗（150–300 mg QD）使 Cmax 紧贴三元复合物峰值而非越界。",
-        "crossFunctionalAlignmentZh": "DMPK 与定量药理团队在团队评审会上用直观三维曲面图（游离浓度 vs 时间 vs 靶蛋白残余率）向临床医学直观演示为何“加量反减效”；生物分析校准超低吸附血浆蛋白结合测定（fu）防止游离浓度偏差 5 倍；临床运营在配对活检中严格锁定给药后 6 h（近峰）与 24 h（谷前）双窗口。",
+        "quantitativeDesignSpecZh": "在扩展分析中，将三元复合物平衡模型与靶蛋白周转模型相连。用低吸附条件下测得的血浆游离分数（fu）、肿瘤 Kp,uu 和配对活检的 LC-MS/MS 定量结果，评估每日一次 150–300 mg 的肿瘤内暴露与降解。区分肿瘤游离浓度与网页模拟器直接使用的模型浓度。",
+        "crossFunctionalAlignmentZh": "DMPK 与定量药理团队展示游离浓度和靶蛋白残余量随时间的变化。生物分析团队复核非特异性吸附对 fu 的影响。临床运营团队记录给药与活检的实际时间，计划在给药后 6 和 24 小时取样。",
         "referenceAnchor": "Mechanistic Ternary Complex & Hook Effect PK/PD Framework (Bartlett & Gilbert; Fisher et al.); FDA Project Optimus PD-Driven Dose Selection"
       },
       {
@@ -379,11 +379,11 @@
         "stage": "Phase 1",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定已验证的“主动拥抱正向食物效应”监管标杆 Venetoclax（Venclexta，NDA 208573，2016）：低脂餐增暴露 ~3.0–3.4×、高脂餐 ~5.1–5.3×，因两餐型差异仅 ~1.5× 且空腹吸收极差，FDA 批准“随餐用水口服”标签；同时结合 bRo5 口服 PROTAC（如 vepdegestrant/bavdegalutamide）临床采用随餐给药与无定形固体分散体（ASD）片剂升级的真实行业实践。",
+        "provenanceBasisZh": "维奈克拉（Venclexta，NDA 208573，2016 年）提供了随餐给药的实例。相对空腹给药，低脂餐和高脂餐时的暴露分别约为空腹时的 3.0–3.4 倍和 5.1–5.3 倍。美国说明书要求随餐用水送服。DEG-470 的无定形固体分散体（ASD）片剂需单独评估餐食影响。",
         "titleZh": "超出成药五规则范围的 PROTAC 如何设计无定形固体分散体并评估随餐给药？",
         "titleEn": "Designing an amorphous solid dispersion and assessing fed dosing for a beyond-rule-of-five PROTAC",
-        "triggerContextZh": "DEG-470 分子量高达 750 Da、LogP 5.2、水溶解度 <1 µg/mL（典型 BCS Class IV bRo5）。一期早期悬液/软胶囊空腹口服生物利用度不足 8% 且个体间变异（CV%）高达 95%，而进食后胆盐微胶束增溶使 AUC 跃升 4.2 倍、CV% 骤降至 38%。CMC 现已研制出商业级热熔挤出/喷雾干燥无定形固体分散体（ASD）片剂，临床药理须决定是死磕“消除食物效应改空腹”，还是主动拥抱“随餐服药”并精准测定低脂 vs 高脂餐差异。",
-        "downstreamCascadeZh": "若盲目要求空腹服药将导致药丸剂量虚高 4 倍、胃肠道析出沉淀加剧变异并可能把高吸收患者推入 Hook 区间；若不做低脂餐 vs 高脂餐对比而直接写“随餐”，一旦高脂餐比低脂餐暴露再高出 3 倍以上，患者日常饮食波动将引发剧烈峰谷漂移。",
+        "triggerContextZh": "本题将 DEG-470 设为 BCS IV 类药物（750 Da，logP 5.2，水溶解度 <1 µg/mL）。早期制剂空腹给药的生物利用度低于 8%，个体间变异系数为 95%。随餐 AUC 为空腹时的 4.2 倍，变异系数降至 38%。主案例的 1.8 倍对应喷雾干燥分散体（SDD）片剂。拟改用商业化 ASD 片剂时，应如何比较低脂餐与高脂餐的影响？",
+        "downstreamCascadeZh": "按空腹暴露估算剂量可能导致剂量偏高，吸收较好的患者可能进入钩状效应区间。若未比较低脂餐和高脂餐，笼统建议随餐服用可能掩盖餐食组成引起的暴露差异。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
           "Clinical Operations",
@@ -393,7 +393,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "ASD 商业片剂相比早期制剂在空腹、低脂餐（~400 kcal, 25% 脂肪）与高脂餐（~900 kcal, 50% 脂肪）下的胆盐胶束增溶、肠道吸收分数（Fa）及跨餐型暴露比值分别是多少？",
-          "clinicalBurdenSavedZh": "以单一健康人四周期交叉 rBA + 低/高脂餐对比试验一次性定稿商业处方与餐食标签，避免昂贵的多轮处方返工及患者中重复餐食试验。",
+          "clinicalBurdenSavedZh": "本案拟用一项四周期交叉试验评估相对生物利用度（rBA）和不同餐食的影响，减少重复研究。纳入健康受试者前，应论证安全性和伦理可行性。",
           "residualRiskZh": "ASD 无定形片剂在长期高温高湿储存下存在重结晶风险，若体外溶出在稳定性中段下降，可能引发体内生物利用度滑坡，需建立具有体内相关性（IVIVC）的生物相关介质质控标准。"
         },
         "miniDecision": {
@@ -428,10 +428,10 @@
         "stage": "Phase 1b / 2",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "依据 FDA 2020 年《Safety Testing of Drug Metabolites (MIST) 终稿指南》（人体稳态暴露 >10% 总药物相关物质且非临床种属暴露不足即须毒理覆盖）与 CRBN 免疫调节亚胺环（glutarimide）裂解代谢物可能保留 IKZF1/3、GSPT1 或致畸 SALL4 新底物降解活性的机制毒理推演。",
-        "titleZh": "CRBN 连接子断裂产物占暴露量的 14%，如何按 MIST 评估动物暴露覆盖与新底物风险？",
+        "provenanceBasisZh": "FDA 2020 年《药物代谢物安全性测试》指南以人体稳态总药物相关暴露的 10% 作为评估参考。若代谢物占比超过 10%，需比较人体与毒理种属的实际暴露。本题还需评估保留 CRBN 结合结构的 M1 是否可诱导 IKZF1/3、GSPT1 或 SALL4 等新底物降解。",
+        "titleZh": "保留 CRBN 结合结构的裂解代谢物占人体暴露的 14%，如何按 MIST 评估暴露覆盖与新底物风险？",
         "titleEn": "A CRBN linker cleavage product accounts for 14% of exposure. Assess species coverage and neosubstrate risks under MIST",
-        "triggerContextZh": "一期患者稳态血浆代谢物鉴定（MetID）与早期人体 [14C] 质量平衡预警显示：DEG-470 在连接子（linker）处发生酰胺/氧化裂解，释放出一个保留完整 CRBN 结合端（戊二酰亚胺环）的代谢物 M1，占人体稳态总药物相关暴露的 14%（远超 FDA MIST 10% 警戒线）！而 GLP 毒理大鼠中 M1 占比不足 2%，若犬或食蟹猴中同样暴露不足，且 M1 具备独立招募 CRBN 降解 IKZF1/3 或致畸靶点 SALL4 的类 IMiD 活性，项目将面临严重临床安全与注册延迟。",
+        "triggerContextZh": "I 期代谢物鉴定提示，连接子裂解生成的 M1 保留可结合 CRBN 的戊二酰亚胺环。M1 约占人体稳态总药物相关暴露的 14%，在大鼠毒理试验中的相应占比低于 2%。需要核实犬或食蟹猴中的实际暴露，并评估 M1 是否诱导 IKZF1/3 或 SALL4 降解。",
         "downstreamCascadeZh": "若 M1 在人体的暴露明显高于毒理物种，且保留 CRBN 结合潜力，应复核游离暴露、降解谱和毒性覆盖。是否单独开展重复给药或生殖毒性评价取决于适应症、开发阶段及已有证据。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -442,11 +442,11 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "裂解代谢物 M1 的生成酶（CYP3A4 vs 酰胺酶）、在人/犬/猴中的稳态蓄积比，以及抑制剂联用时 M1 占比是否会进一步攀升？",
-          "clinicalBurdenSavedZh": "若定量验证犬/猴 GLP 毒理最高耐受剂量下 M1 绝对游离 AUC 已覆盖人体稳态暴露 ≥1× 且体外无额外新底物毒理活性，即可直接豁免耗资数百万美元的独立 M1 给药 GLP 毒理研究。",
-          "residualRiskZh": "CRBN 物种差异极显著（啮齿类 CRBN 序列差异使大鼠/小鼠天然对沙利度胺类 SALL4 致畸与 IKZF1/3 降解不敏感），评估 CRBN 裂解代谢物绝不能依赖大鼠毒理阴性结论。"
+          "clinicalBurdenSavedZh": "若犬或猴毒理试验中 M1 的游离 AUC 达到或超过人体稳态游离 AUC，且体外未发现新的安全性信号，可结合种属敏感性讨论是否还需单独开展 M1 毒理试验。暴露比达到 1 不能自动获得豁免。",
+          "residualRiskZh": "不同种属的 CRBN 序列和新底物敏感性存在差异。大鼠试验阴性不能排除人体内出现 SALL4 或 IKZF1/3 降解的风险。"
         },
         "miniDecision": {
-          "promptZh": "面对 14% 人体特有 CRBN 裂解代谢物 M1 触发 MIST 红灯，临床药理与 DMPK/毒理应立即执行哪项应对方案？",
+          "promptZh": "裂解代谢物 M1 占人体总药物相关暴露的 14%。临床药理、DMPK 和毒理团队应优先采取哪项措施？",
           "options": [
             {
               "id": "OPT_A",
@@ -458,13 +458,13 @@
               "id": "OPT_B",
               "label": "立即合成 M1 标准品，同步定量复测非啮齿类（犬/猴）GLP 毒理留样中的稳态游离 AUC 覆盖度，开展人源细胞全蛋白质组新底物（IKZF1/3/GSPT1/SALL4）活性筛查并提前启动人体 [14C] ADME 精确确证占比",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严格遵循 FDA MIST 终稿指南与 CRBN 降解剂物种敏感性原则：先用已有非啮齿类毒理留样核实覆盖度争取豁免独立毒理，同步排查人源新底物脱靶与致畸风险以提前设计避孕与安全监测标签。"
+              "rationaleZh": "先复测非啮齿类毒理试验留样并评估该种属对 CRBN 介导降解的敏感性，再判断是否需要单独开展 M1 毒理研究。人源细胞中的新底物筛查可帮助评估发育毒性风险，制定避孕与安全监测措施。"
             },
             {
               "id": "OPT_C",
               "label": "立即暂停全部临床入组，直接立项对代谢物 M1 开展全新 13 周大鼠 + 犬独立给药 GLP 毒理试验",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "尚未核实犬/猴已有毒理暴露覆盖与 M1 真实药理活性就草率停摆临床并启动独立 M1 GLP 毒理（尤其是对 CRBN 不敏感的大鼠），会白白损失 12 个月开发时间与巨额资金。"
+              "rationaleZh": "按本案估计，在核查犬或猴的 M1 暴露和药理活性前暂停入组并另做毒理试验，可能延误约 12 个月。还需考虑大鼠对部分 CRBN 介导的效应不敏感。"
             }
           ]
         },
@@ -477,11 +477,11 @@
         "stage": "Phase 1b / 2",
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "结合 FDA 2024 年 8 月 Project Optimus 终稿指南中“前置 Phase 1 回填队列采集配对肿瘤 PD 生物标志物指导随机双剂量选型”的核心精神，针对 PROTAC 催化降解机制设计的定量蛋白质组学驱动剂量优化场景。",
+        "provenanceBasisZh": "本题参考 FDA 2024 年 8 月肿瘤药物剂量优化终稿指南，设计一项随机剂量比较。I 期扩充队列中的配对肿瘤活检和靶向蛋白质组学是本案例提出的研究方法。",
         "titleZh": "结合靶向蛋白质组学与扩充队列，比较每日一次 150 mg 和 300 mg，评估钩状效应对 II 期推荐剂量的影响",
         "titleEn": "Using targeted proteomics, backfill cohorts and a comparison of 150 and 300 mg QD to select an RP2D despite the hook effect",
-        "triggerContextZh": "在排除 600 mg Hook 衰退剂量后，团队在 150 mg QD 与 300 mg QD 之间陷入分歧：150 mg QD 耐受性极佳（Grade ≥3 中性粒细胞减少仅 6%）且外周血 PBMC 降解达 85%，但 300 mg QD 在高表达肿瘤亚群中可能提供更深的病灶渗透与更高 ORR（前提是不跨过肿瘤内 Hook 阈值）。若单凭外周血 PBMC 替代肿瘤活检，极可能因肿瘤/血浆分布差（Kp,uu <0.5）错选欠降解剂量。",
-        "downstreamCascadeZh": "若未在 Phase 1b 回填队列收集配对肿瘤活检靶向蛋白质组（LC-MS/MS/IHC）并开展 150 vs 300 mg QD 随机对比，要么选出肿瘤内降解不足 70% 的 150 mg 导致关键 III 期 PFS 落败，要么在 300 mg 暴露上限触发局部 Hook 与血液毒性双输。",
+        "triggerContextZh": "600 mg 组降解率降低，团队转而比较每日一次 150 mg 和 300 mg。在 150 mg 组，≥3 级中性粒细胞减少发生率为 6%，外周血单个核细胞（PBMC）中靶蛋白降解率为 85%。若肿瘤 Kp,uu <0.5，外周指标可能高估肿瘤内降解程度。在靶蛋白高表达的肿瘤中，300 mg 能否提高客观缓解率（ORR）并避开钩状效应？",
+        "downstreamCascadeZh": "缺少 I b 期扩充队列的配对活检和 150 mg 与 300 mg 的随机比较，可能漏掉两类风险。150 mg 时肿瘤内降解率可能低于 70%，300 mg 时高暴露患者可能出现钩状效应与血液学毒性。",
         "involvedGroups": [
           "Bioanalytical",
           "Clinical Development (MD)",
@@ -490,7 +490,7 @@
         ],
         "modelingLeverage": {
           "modelType": "E-R / TGI-OS",
-          "questionAnsweredZh": "肿瘤内靶蛋白降解深度（Dmax/Davg）达到 80% 还是 90% 时对应肿瘤生长抑制斜率（kg）与客观缓解率（ORR）进入饱和平台？",
+          "questionAnsweredZh": "肿瘤内靶蛋白最大或平均降解率（Dmax 或 Davg）达到 80% 还是 90% 时，肿瘤生长速率（kg）和客观缓解率（ORR）趋于平台？",
           "clinicalBurdenSavedZh": "以每臂 10–12 例配对活检嵌入 1:1 随机双剂量（各 n=35），同步验证肿瘤内未发生 Hook 并锁定最佳 RP2D，避免盲目启动大型 III 期后被迫中途减量或失败。",
           "residualRiskZh": "实体瘤重复穿刺活检（基线 vs C1D15）存在 20%–30% 不可评估率或采样部位坏死异质性，需结合 ctDNA 早期分子响应与 PBMC 降解建立桥接模型补足缺失。"
         },
@@ -501,34 +501,34 @@
               "id": "OPT_A",
               "label": "开展 1:1 随机 150 vs 300 mg QD（每臂 n=35，含 ≥10 例/臂配对肿瘤活检靶向蛋白质组定量 + 纵向 ctDNA），结合肿瘤内降解深度、TGI 斜率与血液学耐受综合定标 RP2D",
               "verdict": "OPTIMAL",
-              "rationaleZh": "将 Project Optimus 随机估计框架与 PROTAC 特有的肿瘤组织靶蛋白降解定量紧密结合：直接实测肿瘤局部是否落入 85%–95% 最优降解窗且避开 Hook 衰减，并用纵向 TGI/ctDNA 放大早期疗效分辨力。"
+              "rationaleZh": "随机比较两个剂量，用配对活检评估肿瘤内靶蛋白降解率是否达到本案设定的 85%–95%，并检查高暴露时降解作用是否减弱。结合肿瘤生长抑制（TGI）和循环肿瘤 DNA（ctDNA）的纵向变化，评估早期疗效信号。"
             },
             {
               "id": "OPT_B",
               "label": "完全以外周血 PBMC 靶蛋白降解 ≥85% 为唯一判据，直接锁定 150 mg QD 跳过双剂量随机直奔 III 期",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "bRo5 分子在实体瘤微环境中的游离组织渗透（Kp,uu）往往显著低于外周血，仅凭 PBMC 达标跳过随机比较可能使肿瘤内降解率停留在 60%–65%，带来极高的 III 期疗效失败风险。"
+              "rationaleZh": "当肿瘤 Kp,uu 较低时，PBMC 中降解率达到 85% 仍可能只对应 60%–65% 的肿瘤内降解率。仅依据外周指标选量可能低估 III 期试验中的疗效风险。"
             },
             {
               "id": "OPT_C",
               "label": "要求全部 70 例受试者均强制完成 3 次肿瘤穿刺活检（基线、C1D7、C1D28）方准入组，否则剔除统计分析",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "全员强制 3 次侵入性活检在伦理审批与临床入组上严重不可行，将导致入组速度暴跌 60% 以上；在代表性亚组（每臂 10–12 例）做高质量双点配对活检配合全员 ctDNA 才是务实平衡之策。"
+              "rationaleZh": "要求全部受试者接受 3 次侵入性活检会增加负担，且剔除未完成者可能引入偏倚。本案估计入组速度可能下降 60% 以上。可在每组 10–12 名有代表性的受试者中获取配对活检，并监测全体受试者的 ctDNA。"
             }
           ]
         },
         "quantitativeDesignSpecZh": "1:1 随机开放双剂量（150 mg vs 300 mg QD 商业 ASD 片随常规餐口服，每臂 n=35），在具有可安全穿刺表浅/肝病灶的亚组（每臂 n≥10）采集基线与 C1D15 给药后 24h 肿瘤活检，采用经验证高灵敏平行反应监测（PRM）靶向质谱定量靶蛋白绝对浓度（fmol/mg 蛋白）；全员监测 C1D1/D15/C2D15 血浆游离 PK、M1 代谢物、PBMC 降解与 ctDNA 清除率。",
-        "crossFunctionalAlignmentZh": "生物分析与转化医学共同校验组织裂解防蛋白酶降解预处理 SOP（液氮 2 分钟内速冻）；生物统计预设以“肿瘤降解 ≥85% 且未现 Hook 衰减 + 确证 ORR/kg 优势 + Grade ≥3 中性粒细胞减少 <15%”为综合决策矩阵；临床运营筛选具备快速病理质控能力的头部中心承担配对活检子队列。",
+        "crossFunctionalAlignmentZh": "生物分析与转化医学团队验证采样后 2 分钟内液氮速冻的流程。统计团队预先规定剂量选择依据，包括肿瘤内降解率 ≥85%、高暴露时降解作用没有减弱、确证 ORR 与肿瘤生长速率（kg）提示获益，以及 ≥3 级中性粒细胞减少发生率 <15%。临床运营团队选择能及时完成病理质控的研究中心。",
         "referenceAnchor": "FDA Project Optimus Final Guidance (Aug 2024); Clinical PROTAC PD Biomarker Precedents (Vepdegestrant / Bavdegalutamide Phase 1/2)"
       }
     ],
     "middStrategyMatrix": [
       {
         "pillar": "QSP / Mechanistic PK-PD",
-        "decisionQuestionZh": "如何定量整合三元复合物正向协同（α=8）、高浓度 Hook 衰减与 48 h 靶蛋白慢速再合成，确定最大化肿瘤内降解深度的 QD 给药窗并排除冗余 BID 方案？",
-        "clinicalBurdenReducedZh": "提前淘汰无效高剂量（600 mg）与高毒 BID 臂，减少 2–3 个爬坡/扩展队列及约 6 个月早期临床周期。",
+        "decisionQuestionZh": "在扩展模型中，如何结合三元复合物的正协同性（α = 8）、高浓度下的钩状效应和 48 小时的靶蛋白周转半衰期，选择每日一次给药的剂量范围，并评估每日两次给药是否有额外获益？",
+        "clinicalBurdenReducedZh": "若药效和安全性结果支持不再考察 600 mg 和每日两次方案，按本案估计可减少 2–3 个剂量递增或扩展队列，缩短约 6 个月的早期临床开发时间。",
         "dataInputsAndAssumptionsZh": "输入体外 SPR/TR-FRET 测得的 Kd_POI、Kd_CRBN、α、靶蛋白周转 kdeg、人血浆超低吸附 fu 及配对活检 PRM 蛋白质组数据；假设肿瘤内游离浓度受 Kp,uu 调控。",
-        "ichM15CredibilityRiskZh": "中-高风险；bRo5 分子极高血浆蛋白结合率（>99.5%）导致 fu 测量微小误差即可成倍偏移预测 Hook 峰值，必须用跨平台蛋白结合实验与肿瘤实测降解交叉校验。",
+        "ichM15CredibilityRiskZh": "本题将风险评为中高。若血浆蛋白结合率高于 99.5%，游离分数（fu）的微小绝对误差可能使游离浓度估计出现较大相对偏差。采用不同方法复核蛋白结合率，并用实测肿瘤降解数据验证预测。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       },
       {
@@ -550,7 +550,7 @@
       {
         "pillar": "E-R / Survival / CUI",
         "decisionQuestionZh": "在 150 vs 300 mg QD 随机对比中，肿瘤内靶蛋白降解深度、游离稳态暴露（及 M1 暴露）与 ORR、肿瘤生长斜率（kg）和中性粒细胞减少的权衡边界在哪里？",
-        "clinicalBurdenReducedZh": "以小样本估计精度随机结合定量 PD 终点精准锁定 III 期剂量，规避上市后 PMR 或 III 期因欠降解折戟。",
+        "clinicalBurdenReducedZh": "随机剂量比较与定量药效指标有助于为 III 期选量。需报告小样本估计的不确定性，说明是否仍需补充剂量研究。",
         "dataInputsAndAssumptionsZh": "以模型预测的肿瘤内平均降解率（Davg）而非单纯血浆 AUC 作为非线性暴露-疗效主自变量，同步用血浆母药+M1 暴露拟合血液学 Friberg 毒性模型。",
         "ichM15CredibilityRiskZh": "高监管关注度；由于存在非单调（钟形）暴露-效应潜质，线性 E-R 回归会失效，必须拟合含高暴露下行分支的非线性/分段模型。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
@@ -562,23 +562,23 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Your Phase 1 biopsy data suggest lower target degradation at 600 mg than at 200 mg QD, which you attribute to a ternary-complex Hook Effect. Provide quantitative evidence ruling out solubility-limited malabsorption or intratumoral sampling bias, and justify your 150 vs 300 mg QD selection.",
         "reviewerConcernZh": "FDA 临床药理审评员希望看到确凿证据区分“真正机理性的三元复合物 Hook Effect”与“难溶 bRo5 高剂量吸收崩盘或活检采样误差”，确保最终选定的剂量窗口稳固。",
-        "rebuttalStrategyZh": "并行呈报 600 mg 组确凿升高的血浆游离暴露（3× 高于 200 mg，彻底排除吸收塌陷）、体外同源肿瘤细胞系精确定标的 50 nM Hook 钟形曲线，以及配对活检中靶蛋白降幅与内参看家蛋白同步质控数据；展示 150 vs 300 mg 随机试验中嵌入的配对靶向蛋白质组与 ctDNA 验证方案。",
+        "rebuttalStrategyZh": "在本次模拟答复中，另假设 600 mg 组的血浆游离暴露为 200 mg 组的 3 倍。首封邮件比较的是血浆 Cmax（2.2 倍）。暴露升高不能排除吸收比例下降。结合体外肿瘤细胞约 50 nM 的三元信号峰值、配对活检内参质控及 150 mg 与 300 mg 随机研究的靶向蛋白质组和 ctDNA 数据，评估钩状效应。",
         "fallbackPlanZh": "若 FDA 要求进一步排除 300 mg 组高暴露亚群逼近 Hook 拐点的担忧，同意在 300 mg 组按实测 Cmax 四分位预先设立肿瘤降解与早期 TGI 分层分析，必要时追加探索间歇给药（如 Q2D）模拟备选。"
       },
       {
         "agency": "EMA CHMP",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "DEG-470 exhibits a 4.2-fold positive food effect and is proposed to be administered 'with food'. Demonstrate that exposure differences between low-fat and high-fat meals are clinically inconsequential and will not push patients into either sub-therapeutic or Hook/toxic ranges.",
-        "reviewerConcernZh": "EMA 对强正向食物效应的口服抗肿瘤药高度关注“日常餐食脂肪含量波动”是否会导致窄治疗窗或 Hook 临界药物在真实世界出现暴露失控。",
-        "rebuttalStrategyZh": "援引 Venetoclax（EU SmPC 亦批准随餐服药）先例，呈报健康受试者四周期交叉试验中 ASD 商业片剂在低脂餐（400 kcal, 25% fat）与高脂餐（900 kcal, 50% fat）下的几何均值比（目标落在 1.15–1.35，远小于空腹对比的 4.2 倍），并用 QSP 模拟证明该微小餐间波动对应靶蛋白降解率稳定在 86%–91% 平台区且远离 Hook 衰减拐点。",
+        "reviewerConcernZh": "日常饮食中脂肪含量的变化是否会使暴露超出治疗窗或进入钩状效应区间？",
+        "rebuttalStrategyZh": "参考欧盟维奈克拉随餐给药的用法，呈报 ASD 片剂四周期交叉试验计划。高脂餐（900 kcal，脂肪供能 50%）与低脂餐（400 kcal，脂肪供能 25%）的目标暴露几何均值比为 1.15–1.35。早期制剂的 4.2 倍比较的是随餐与空腹。用实测数据检验 QSP 模型对 86%–91% 降解率的预测。",
         "fallbackPlanZh": "若高脂餐相对低脂餐暴露比超过 1.6×，则在 SmPC 明确指导“随低脂至中脂常规餐食服用，避免联用极高脂大餐”，并把商业剂量微调至安全平台中段。"
       },
       {
         "agency": "NMPA (China)",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "A human-disproportionate CRBN-containing linker-cleavage metabolite (M1, 14% of total exposure) was under-represented in rats (<2%). Clarify M1's non-rodent toxicological coverage, potential SALL4/IMiD teratogenic risk, and whether Chinese diet/CYP3A4 profiles alter M1 formation.",
-        "reviewerConcernZh": "NMPA CDE 审评中心对人体特有代谢物（>10% MIST 线）及含沙利度胺结构骨架（CRBN 戊二酰亚胺）的生殖毒理与亚洲人种暴露特征极为审慎。",
-        "rebuttalStrategyZh": "提交非啮齿类（犬/猴）稳态游离 M1 毒理覆盖实测报告、人源细胞全蛋白质组 SALL4/IKZF1/3 新底物阴性/量化活性筛查数据及人体 [14C] 质量平衡确证结果；针对中国患者饮食结构（碳水/中脂为主）提交低/中脂餐暴露桥接数据，并在中国同步队列中常规测定母药与 M1 稳态比值以确认无种族差异。",
+        "reviewerConcernZh": "M1 占人体总药物相关暴露的比例超过 10%。如何评估其保留的 CRBN 结合结构可能带来的生殖毒性风险，并比较亚洲与其他研究人群的暴露？",
+        "rebuttalStrategyZh": "呈报犬或猴的稳态游离 M1 暴露、人源细胞中 SALL4 和 IKZF1/3 降解筛查结果，以及人体 [14C] 质量平衡数据。在中国队列中收集低脂餐和中脂餐条件下的数据，比较母药与 M1 的稳态暴露及其比值，评估人群间差异。",
         "fallbackPlanZh": "若 M1 呈现轻微 SALL4 降解活性，主动在兔模型补齐胚胎-胎仔发育毒理，并在中国与全球说明书同步写入严格妊娠预防/双屏障避孕与禁止献血警示。"
       }
     ],
@@ -589,7 +589,7 @@
       "designSummaryZh": "两阶段衔接方案：Stage 1 为健康受试者随机四周期交叉 rBA 及低脂/高脂餐对比研究（外加独立 n=6 人体 [14C] ADME）；Stage 2 为开放标签 1:1 随机双剂量优化（150 mg vs 300 mg QD 随常规餐口服），内嵌配对肿瘤活检靶向质谱子队列。",
       "cohortsAndSampleSizeZh": "Stage 1：N=28 健康成人（4 周期交叉，洗脱 ≥7 天）+ N=6 [14C] 质量平衡；Stage 2：N=70 晚期肿瘤受试者（150 mg n=35 vs 300 mg n=35），其中每臂 ≥10 例完成基线与 C1D15 配对肿瘤穿刺活检。",
       "pkSamplingAndBioanalysisZh": "Stage 1 采集 0–96h 密集 PK（同步定量母药 DEG-470 与裂解代谢物 M1，LC-MS/MS LLOQ 0.5 ng/mL）；Stage 2 于 C1D1/D15 采集半密集 PK、超低吸附血浆蛋白结合（fu）、PBMC 降解与纵向 ctDNA；配对肿瘤活检采用经验证 PRM 靶向质谱定量靶蛋白（POI）及潜在新底物（IKZF1/3）绝对丰度。",
-      "goNoGoCriteriaZh": "Stage 1 Go：ASD 片随低脂餐 vs 高脂餐 AUC GMR 落在 0.70–1.43 且随餐 CV% <40%；Stage 2 选型 Go：肿瘤内靶蛋白平均降解 ≥85% 且高暴露四分位未现 Hook 反弹、同时确证 ORR/8 周 ctDNA 降幅占优且 Grade ≥3 中性粒细胞减少 <15% 的剂量直接晋级关键注册试验。",
+      "goNoGoCriteriaZh": "本案拟定的第一阶段标准为低脂餐相对高脂餐的 ASD 片剂 AUC 几何均值比在 0.70–1.43 之间，随餐暴露变异系数 <40%。第二阶段重点评估肿瘤内平均降解率 ≥85%、最高暴露四分位组未见降解减弱且 ≥3 级中性粒细胞减少发生率 <15% 的剂量。结合确证 ORR 和第 8 周 ctDNA 降幅，判断是否值得进入关键试验。",
       "timelineAndCostImpactZh": "Stage 1（16 周，~$2.2M）与 [14C] ADME 前移同步执行，总计仅延长早期路径 3–4 个月，但彻底封堵 MIST 毒理发补、食物波动与 Hook 错选剂量三大致命隐患，省去后续潜在 $25M+ 返工与 12–18 个月审评延误。"
     }
   }

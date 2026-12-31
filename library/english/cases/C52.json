@@ -1,5 +1,5 @@
 {
-  "sourceHash": "b889a32942f6630d0b0d314a0a0af79327911d1c0677a496343f2f4b87fea792",
+  "sourceHash": "63f73d7d0ae31f300eb8d69ee65ad0c5d76d0d7868b9e0eefaf484a7dd74ddea",
   "strings": {
     "titleZh": "Data leakage and model credibility under ICH M15 and FDA’s 2025 draft AI guidance",
     "subtitleZh": "An XGBoost and neural network model for AIX-309 reports cross-validated R²=0.96 but has participant-level data leakage and predicts negative concentrations. Apply the seven steps in FDA’s 2025 draft AI framework and ICH M15 to assess a hybrid SciML/NLME approach for hepatic impairment or untested 12-hour dosing.",
@@ -161,7 +161,7 @@
     "programDossier.middStrategyMatrix.1.clinicalBurdenReducedZh": "Waiver of mandatory Child-Pugh C recruitment prior to stand-alone Child-Pugh A trial and NDA (shortened 10-month cycle, savings >$2 million).",
     "programDossier.middStrategyMatrix.1.dataInputsAndAssumptionsZh": "Healthy human itraconazole potent CYP3A4 DDI calibration fm, CYP3A4 + paired normal vs Child-Pugh B single dose 75 mg free concentration (fu) measured calibration.",
     "programDossier.middStrategyMatrix.1.ichM15CredibilityRiskZh": "There is high interindividual variability in portosystemic shunting and α1-acid glycoprotein changes in cirrhosis, and models must be anchored at measured individual free fractions fu rather than total concentrations and maintain a conservative “avoid use” label for Child-Pugh C.",
-    "programDossier.middStrategyMatrix.2.decisionQuestionZh": "Under strict subject/study-level de-leakage verification, how can the high-dimensional baseline feature superposition mass conservation Cmax,ss screened out by ML/SHAP accurately predict grade 3 or above elevated transaminases?",
+    "programDossier.middStrategyMatrix.2.decisionQuestionZh": "Split the training and validation sets by participant or study to prevent data leakage. In a machine learning model using selected baseline features and SHAP for interpretation, does adding Cmax,ss estimated by mass balance improve prediction of grade ≥3 transaminase elevations?",
     "programDossier.middStrategyMatrix.2.clinicalBurdenReducedZh": "Accurately define the monitoring frequency of high-risk hepatotoxicity subgroups and the net safety benefit of 150 mg Q12H peak reduction, supporting regulatory label warnings for low/medium risk COU.",
     "programDossier.middStrategyMatrix.2.dataInputsAndAssumptionsZh": "240 patient defiled subject-level nested CV (GroupKFold) + 120 normalized ADaM features + PopPK individual steady-state Cmax,ss.",
     "programDossier.middStrategyMatrix.2.ichM15CredibilityRiskZh": "Medium risk COU: Must prove non-overfitting with Bootstrap SHAP sorting stability and external cohort calibration curve (Brier Score / Calibration Slope).",

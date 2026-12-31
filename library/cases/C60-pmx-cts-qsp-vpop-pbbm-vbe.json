@@ -365,7 +365,7 @@
               "id": "OPT_B",
               "label": "用临床交叉 rBA 实测个体内变异（WSV）校准胃肠生理周期参数，运行 ≥100 次虚拟 N=24 交叉 VBE 检验总体通过率 ≥85% 及边界粒径稳健性后再递交",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严格符合 Pepin et al. (2021) 与 FDA ONDP 对高影响 PBBM-VBE 的双重标准：校准真实 WSV + 汇报多批重复通过率而非单次运气！"
+              "rationaleZh": "用观测数据估计个体内变异，报告多个批次重复虚拟试验的通过率，检验单次有利结果的稳健性。说明 Pepin 等（2021）与 FDA ONDP 审评背景的适用范围。"
             },
             {
               "id": "OPT_C",
@@ -455,7 +455,7 @@
               "id": "OPT_A",
               "label": "将“漏服马尔可夫过程 + AE/无效驱动脱落”耦合进 PK/PD 虚拟 III 期 CTS，评估药物宽容度（Forgiveness）并据此校准最终样本量与依从性管控措施",
               "verdict": "OPTIMAL",
-              "rationaleZh": "把“临床试验执行模型（Trial Execution Model）”与“疾病-药物模型”无缝融合，才是真正的工业级 CTS，直接防止 ITT 疗效稀释酿成 III 期惜败。"
+              "rationaleZh": "将试验执行模型与疾病及药物应答模型结合，可量化依从性不足与脱落可能在多大程度上稀释 III 期意向治疗分析中的组间差异。模拟本身不能防止这些事件发生。"
             },
             {
               "id": "OPT_B",
@@ -471,7 +471,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 mrgsolve/R CTS 引擎中耦合三层子模型：① PopPK/PD 与疾病响应；② 马尔可夫漏服序列（p_miss=0.15）；③ 信息性脱落与 ITT 填补，重新输出 N=150–210 的真实 Assurance 曲线。",
+        "quantitativeDesignSpecZh": "在 mrgsolve/R 中联合模拟 PopPK/PD 与疾病应答、马尔可夫漏服序列（p_miss=0.15）和信息性脱落。预设意向治疗分析中缺失结局的处理方法，在 N=150–210 范围内重新估计确信度，并考察缺失数据假设的影响。",
         "crossFunctionalAlignmentZh": "PMx 向 ClinOps 输出“连续漏服 >3 天即丧失药效”的定量红线，指导中心部署电子药盒提醒与患者教育。",
         "referenceAnchor": "ICH E9(R1) Treatment Policy Estimand & Trial Execution CTS Framework (Derived)"
       },

@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { simulateProtacDegrader } from '../web/src/engine/pkpd/biologicsSpecialPop';
 import { compileEnglish } from '../scripts/validate_english';
 import { GuidanceSchema, PlaybookSchema, PrecedentSchema, VerificationLedgerSchema } from '../library/schema/schemas';
 
@@ -114,6 +115,54 @@ describe('case calculations in both languages', () => {
     const source = read('cases/' + file);
     return [source.programDossier, compileEnglish(source, 'cases/' + id).programDossier];
   }
+
+  it('C13 uses the simulator peak and separates food effects by formulation', () => {
+    const source = read('cases/' + readdirSync('library/cases').find(f => f.startsWith('C13-')));
+    const preset = source.act3Quantitative.simulatorPreset.params;
+    const result = simulateProtacDegrader(preset);
+    expect(result.hookPeakConc_nM).toBe(Math.sqrt(preset.kdTarget_nM * preset.kdE3_nM));
+    expect(simulateProtacDegrader({ ...preset, cooperativityAlpha: 1 }).series).toEqual(result.series);
+    for (const { lifecycleIssues: issues } of dossiers('C13')) {
+      const rationale = issues[0].miniDecision.options[0].rationaleZh;
+      expect(rationale).toContain(result.hookPeakConc_nM + ' nM');
+      expect(rationale).toMatch(/归一化|normalization/i);
+      expect(rationale).not.toMatch(/18–50|CRBN[ ]*[/÷][ ]*α/);
+      for (const term of ['4.2', String(preset.foodMultiplier), 'SDD', 'ASD']) {
+        expect(issues[1].triggerContextZh).toContain(term);
+      }
+    }
+  });
+
+  it('C76 separates renal transporter screening ratios from CYP inhibition', () => {
+    for (const { lifecycleIssues: issues } of dossiers('C76')) {
+      const spec = issues[1].quantitativeDesignSpecZh;
+      expect(spec).toMatch(/Cmax,u\/Ki,u[^。]*?0\.02/);
+      expect(spec).toContain('Cmax,u/IC50,u');
+      expect(spec).toMatch(/OAT1\/3.{1,10}OCT2.{1,18}0\.1|0\.1 for OAT1\/3 and OCT2/);
+      expect(spec).toMatch(/MATE1\/MATE2-K.{1,6}0\.02|0\.02 for MATE1\/MATE2-K/);
+    }
+  });
+
+  it('C76 flags the inconsistency between partial and steady-state M4 fractions', () => {
+    // The full denominator cannot be smaller than the first 48 hours of total AUC.
+    const upperBound = 6.5 / 0.46;
+    expect(upperBound).toBeLessThan(16.5);
+    for (const { lifecycleIssues: issues } of dossiers('C76')) {
+      const spec = issues[3].quantitativeDesignSpecZh;
+      for (const term of ['46%', '6.5%', upperBound.toFixed(1) + '%', '16.5%']) expect(spec).toContain(term);
+      expect(spec).toMatch(/无法解释|does not explain/);
+    }
+  });
+
+  it('C104 reports both safety factors for the suggested ocular starting doses', () => {
+    for (const { lifecycleIssues: issues } of dossiers('C104')) {
+      const proposal = issues[2].miniDecision.options[1].label;
+      for (const dose of [0.4, 0.5]) {
+        expect(proposal).toContain(String(dose));
+        expect(proposal.split('0.5')[1]).toContain(String(4 / dose));
+      }
+    }
+  });
 
   it('C25 separates the single-test event approximation from adjusted design power', () => {
     // Schoenfeld, equal allocation. Integrate the shifted normal over both tails.
