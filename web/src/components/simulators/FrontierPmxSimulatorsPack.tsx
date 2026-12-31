@@ -90,7 +90,7 @@ export const McpModDoseFindingSimulator: React.FC = () => {
           )}
           <SliderRow label={t('每剂量臂样本量 N (5 臂)', 'Sample size per arm (5 arms)')} value={nPerArm} {...sliderDomains.mcp_mod_dose_finding.nPerArm} onChange={setNPerArm} />
           <SliderRow label={t('终点残差标准差 σ', 'Endpoint residual SD σ')} value={residualSd} {...sliderDomains.mcp_mod_dose_finding.residualSd} onChange={setResidualSd} />
-          <SliderRow label={t('临床相关阈值 Δ (MED)', 'Clinically relevant difference Δ (MED)')} value={targetDelta} {...sliderDomains.mcp_mod_dose_finding.targetDelta} onChange={setTargetDelta} />
+          <SliderRow label={t('临床相关阈值 Δ (MED)', 'Target difference for MED (Δ)')} value={targetDelta} {...sliderDomains.mcp_mod_dose_finding.targetDelta} onChange={setTargetDelta} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -124,7 +124,7 @@ export const McpModDoseFindingSimulator: React.FC = () => {
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-[11px] font-semibold text-slate-600">{t('设定曲线与演示拟合', 'Assumed curve and illustrative fit')}</div>
+              <div className="mb-1 text-[11px] font-semibold text-slate-600">{t('设定曲线与演示拟合', 'Assumed and illustrative dose–response curves')}</div>
               <ResponsiveContainer width="100%" height="90%">
                 <LineChart data={res.doseCurve}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -195,7 +195,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             {t('Rhodin 2009 肾脏 + CYP3A4 成熟度定标', 'Rhodin 2009 renal maturation and CYP3A4 ontogeny')}
           </div>
-          <SliderRow label={t('胎龄+日龄 PMA (40=足月)', 'Postmenstrual age (40 weeks at term)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
+          <SliderRow label={t('胎龄+日龄 PMA (40=足月)', 'Postmenstrual age (term ≈40 weeks)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
           <SliderRow label={t('新生儿/婴幼儿体重 WT', 'Neonatal/infant weight')} value={weightKg} {...sliderDomains.neonatal_ontogeny_pbpk.weightKg} onChange={setWeightKg} />
           <SliderRow label={t('肾脏清除占比 f_renal', 'Renal clearance fraction f_renal')} value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
           <SliderRow label={t('拟定单次剂量', 'Proposed dose')} value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
@@ -227,12 +227,12 @@ export const NeonatalOntogenySimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">{t('肾', 'Renal')} {res.fMatRenalPct}{t('% / 肝', '% / hepatic')} {res.fMatHepaticPct}%</div>
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
-              <div className="text-[11px] font-medium text-slate-600">{t('朴素 WT^0.75 高估倍率', 'Overprediction with WT^0.75')}</div>
+              <div className="text-[11px] font-medium text-slate-600">{t('朴素 WT^0.75 高估倍率', 'CL overestimate with WT^0.75 alone')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.naiveOverpredictionFold}×</div>
               <div className="text-[10px] text-slate-500">{t('与含成熟度的模型对照', 'Relative to maturation model')}</div>
             </div>
             <div className={`rounded-xl border p-3 ${res.withinTeachingWindow ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}`}>
-              <div className="text-[11px] font-medium text-slate-600">{t('相对成人 AUC24 比值', 'AUC24 ratio vs adult')}</div>
+              <div className="text-[11px] font-medium text-slate-600">{t('相对成人 AUC24 比值', 'AUC24 relative to the adult reference')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-slate-900">{res.exposureRatioVsAdult}×</div>
               <div className="text-[10px] text-slate-500">{res.predictedAuc24_mgHrL} vs {res.adultTargetAuc24_mgHrL}</div>
             </div>
@@ -256,7 +256,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <ReferenceLine x={pmaWk} stroke="#dc2626" strokeDasharray="3 3" label={{ value: t(`当前 ${pmaWk}w`, `Now ${pmaWk} wk`), fontSize: 10, fill: '#dc2626' }} />
                 <ReferenceLine x={47.7} stroke="#64748b" strokeDasharray="2 4" label={{ value: 'TM50=47.7w', fontSize: 9, fill: '#475569' }} />
-                <Line type="monotone" dataKey="renalMatPct" name={t('Rhodin 肾 GFR%', 'Renal GFR (%)')} stroke="#0284c7" strokeWidth={2} />
+                <Line type="monotone" dataKey="renalMatPct" name={t('Rhodin 肾 GFR%', 'GFR maturation (%)')} stroke="#0284c7" strokeWidth={2} />
                 <Line type="monotone" dataKey="hepaticMatPct" name={t('CYP3A4 肝成熟%', 'CYP3A4 maturation (%)')} stroke="#7c3aed" strokeWidth={2} />
                 <Line type="monotone" dataKey="combinedPct" name={t('本药综合成熟度%', 'Overall maturation (%)')} stroke="#059669" strokeWidth={2.5} />
               </LineChart>
@@ -305,7 +305,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             {t('双指数抗体衰减 + Khoury 2021 CoP 保护模型', 'Biexponential antibody decay and Khoury 2021 correlate of protection')}
           </div>
-          <SliderRow label={t('初免峰值滴度 (相对康复者)', 'Peak primary titer vs convalescent')} value={peakTiter} {...sliderDomains.vaccine_immune_persistence.peakTiter} onChange={setPeakTiter} />
+          <SliderRow label={t('初免峰值滴度 (相对康复者)', 'Primary peak titer relative to convalescent mean')} value={peakTiter} {...sliderDomains.vaccine_immune_persistence.peakTiter} onChange={setPeakTiter} />
           <SliderRow label={t('长寿浆细胞比例 f_LLPC', 'Long-lived plasma cell fraction')} value={llpcFrac} {...sliderDomains.vaccine_immune_persistence.llpcFrac} onChange={setLlpcFrac} />
           <SliderRow label={t('短寿浆母细胞半衰期 t1/2', 'Short-lived plasmablast half-life')} value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
           <SliderRow label={t('长寿浆细胞半衰期 t1/2', 'Long-lived plasma cell half-life')} value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
@@ -335,7 +335,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('M6 防感染保护力', 'Month 6 protection against infection')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-pharma-700">{res.veInfectionMonth6Pct}%</div>
-              <div className="text-[10px] text-slate-500">{t('IC50 = 20.2% 康复值', 'IC50 = 20.2% of convalescent')}</div>
+              <div className="text-[10px] text-slate-500">{t('IC50 = 20.2% 康复值', '50% protection at 20.2% of convalescent mean')}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('M12 防感染保护力', 'Month 12 protection against infection')}</div>
@@ -345,10 +345,10 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('M12 防重症保护力', 'Month 12 protection against severe disease')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-800">{res.veSevereMonth12Pct}%</div>
-              <div className="text-[10px] text-slate-500">{t('IC50 = 3.0% 康复值', 'IC50 = 3.0% of convalescent')}</div>
+              <div className="text-[10px] text-slate-500">{t('IC50 = 3.0% 康复值', '50% protection at 3.0% of convalescent mean')}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-[11px] font-medium text-slate-600">{t('防感染 VE≥50% 观测点数', 'Readings with VE ≥50% against infection')}</div>
+              <div className="text-[11px] font-medium text-slate-600">{t('防感染 VE≥50% 观测点数', 'Months sampled with VE ≥50% against infection')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-indigo-700">{res.monthsAbove50PctInfection} {t('/ 25 点', '/ 25 readings')}</div>
               <div className="text-[10px] text-slate-500">{t('第 0–24 月，每月一次', 'Monthly from month 0 to 24')}</div>
             </div>
@@ -356,7 +356,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
 
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
-              {t('24 个月模型保护力（加强当月为加强后读数）', 'Modeled protection over 24 months. Booster month values include the booster.')}
+              {t('24 个月模型保护力（加强当月为加强后读数）', 'Predicted protection over 24 months. The reading in the booster month includes the booster effect.')}
             </div>
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.series}>
@@ -412,9 +412,9 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
-            {t('经口吸入 OIP 肺部区域 PBBM & 活性炭阻断', 'Regional lung PBBM and charcoal block for orally inhaled products')}
+            {t('经口吸入 OIP 肺部区域 PBBM & 活性炭阻断', 'Regional lung absorption and charcoal blockade after inhalation')}
           </div>
-          <SliderRow label={t('空气动力学粒径 MMAD', 'Aerodynamic diameter MMAD')} value={mmad} {...sliderDomains.pulmonary_oip_pbbm.mmad} onChange={setMmad} />
+          <SliderRow label={t('空气动力学粒径 MMAD', 'Mass median aerodynamic diameter (MMAD)')} value={mmad} {...sliderDomains.pulmonary_oip_pbbm.mmad} onChange={setMmad} />
           <SliderRow label={t('吸气峰流速 PIFR', 'Peak inspiratory flow rate')} value={pifr} {...sliderDomains.pulmonary_oip_pbbm.pifr} onChange={setPifr} />
           <SliderRow label={t('肺液溶出速率 k_diss', 'Dissolution in lung fluid k_diss')} value={kDiss} {...sliderDomains.pulmonary_oip_pbbm.kDiss} onChange={setKDiss} />
           <SliderRow label={t('中央气道纤毛清除 k_MCC', 'Central mucociliary clearance k_MCC')} value={kMcc} {...sliderDomains.pulmonary_oip_pbbm.kMcc} onChange={setKMcc} />
@@ -443,7 +443,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('模型肺部吸收比例', 'Modeled pulmonary fraction')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-800">{res.lungBioavailablePct}%</div>
-              <div className="text-[10px] text-slate-500">{t('最终经肺吸收量 / 吸入剂量', 'Ultimately absorbed via lungs / inhaled dose')}</div>
+              <div className="text-[10px] text-slate-500">{t('最终经肺吸收量 / 吸入剂量', 'Fraction of inhaled dose ultimately absorbed via lungs')}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('血浆 Cmax / AUC24', 'Plasma Cmax / AUC24')}</div>
@@ -453,7 +453,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">pg/mL · pg·hr/mL</div>
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
-              <div className="text-[11px] font-medium text-slate-600">{t('吞咽 GI 混杂贡献', 'Swallowed GI contribution')}</div>
+              <div className="text-[11px] font-medium text-slate-600">{t('吞咽 GI 混杂贡献', 'GI contribution from swallowed drug')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.giContributionPct}%</div>
               <div className="text-[10px] text-slate-500">{t('未阻断时占 AUC₀–₂₄', 'Share of unblocked AUC₀–₂₄')}</div>
             </div>

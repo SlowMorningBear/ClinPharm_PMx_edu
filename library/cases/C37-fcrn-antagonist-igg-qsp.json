@@ -404,11 +404,11 @@
         "stage": "NDA / BLA Filing",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 Vyvgart（BLA 761195，2021 年 12 月获批）USPI Section 7（Drug Interactions）真实监管先例：FDA 首次将“FcRn 机制型生物药-生物药 DDI”正式写入大分子说明书——FcRn 拮抗剂不仅清除致病自身抗体，还会无差别阻断一切含 IgG Fc 段治疗性单抗（如依库珠单抗、瑞利珠单抗、利妥昔单抗、IVIG）的 FcRn 再循环，导致伴随生物药半衰期暴跌与疗效丧失。",
+        "provenanceBasisZh": "Vyvgart（BLA 761195，2021 年 12 月首次获批）美国说明书第 7 节提示，阻断 FcRn 可能降低其他依赖 FcRn 回收的药物的系统暴露与疗效。本案讨论的例子包括依库珠单抗、ravulizumab、利妥昔单抗和 IVIG。说明书未给出与虚构药物 FCR-902 合用的定量结果。",
         "titleZh": "全新生物药-生物药 FcRn DDI 管控：阻断伴随 C5 单抗与 IVIG 清除加速灾难",
         "titleEn": "Mechanistic Biologic-Biologic FcRn DDI: Managing Accelerated Clearance of Concomitant C5 mAbs & IVIG",
-        "triggerContextZh": "流行病学与入组筛查显示，约 20% 难治性全身型重症肌无力（gMG）患者在真实世界中存在与抗 C5 补体单抗（依库珠单抗/瑞利珠单抗）、IVIG 或利妥昔单抗交替/序贯甚至联合用药的场景。FDA 临床药理审评官在审评中直击要害：FCR-902 同时清除全部 IgG，若患者在 FCR-902 给药周期内联用依库珠单抗或抢救性输注 IVIG，伴随单抗半衰期与有效暴露会骤降多少？何时错峰序贯才安全？",
-        "downstreamCascadeZh": "若说明书未建立清晰的 FcRn 生物药 DDI 错峰给药窗与联用警示，真实世界重症肌无力危象患者一旦同周期叠加 IVIG 抢救或无缝联用 C5 单抗，昂贵的伴随单抗与 IVIG 将被迅速导入溶酶体降解失效，甚至诱发致命肌无力危象。",
+        "triggerContextZh": "本案假设，约 20% 的难治性全身型重症肌无力（gMG）筛查患者可能在 FCR-902 给药前后或疗程中使用抗 C5 单抗（依库珠单抗或 ravulizumab）、IVIG 或利妥昔单抗。模拟审评问题是，同周期使用依库珠单抗或抢救性 IVIG 时，阻断 FcRn 可能如何改变合用药物的半衰期和暴露？哪些证据可支持错峰给药？",
+        "downstreamCascadeZh": "如果忽略 FcRn 介导的相互作用，同期使用的 IVIG 或 C5 单抗可能因清除加快而疗效不足。对于存在肌无力危象风险的患者，应评估这种不确定性，并明确说明书警示与监测要求。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Development (MD)",
@@ -417,8 +417,8 @@
         ],
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
-          "questionAnsweredZh": "在竞争性 FcRn 结合 QSP 模型中，FCR-902 周期性给药期间合用瑞利珠单抗（YTE/Xtend 延寿单抗）、常规 IgG1 单抗或大剂量 IVIG 时，伴随药物 AUC 骤降比例是多少？末次给药后间隔几周再启动其他单抗才能规避 >20% 暴露损失？",
-          "clinicalBurdenSavedZh": "以机制型双抗体竞争 FcRn QSP 模拟直接量化联用风险与安全洗脱/错峰窗（如末次 FCR-902 后间隔 ≥2–4 周），免除在危重患者中开展高风险多组生物药-生物药临床 DDI 试验。",
+          "questionAnsweredZh": "在竞争性 FcRn 结合 QSP 模型中，FCR-902 周期性给药期间合用长效抗 C5 单抗（如 ravulizumab）、常规 IgG1 单抗或大剂量 IVIG 时，伴随药物 AUC 可能下降多少？末次给药后间隔几周，模型预测的暴露损失可控制在 20% 以内？",
+          "clinicalBurdenSavedZh": "用 FcRn 竞争结合 QSP 模型比较联用风险与不同给药间隔（例如末次 FCR-902 后 2–4 周）。结果可用于讨论能否减少在危重患者中开展的高风险相互作用试验，不能单独确定安全间隔。",
           "residualRiskZh": "大剂量 IVIG（2 g/kg）反过来也会短暂饱和 FcRn 并微幅加速 FCR-902 自身清除（双向竞争），须在模型中纳入双向结合竞争方程。"
         },
         "miniDecision": {
@@ -440,12 +440,12 @@
               "id": "OPT_C",
               "label": "用双向 FcRn 竞争 QSP 量化联用 AUC 骤降并在标签明确同周期回避与序贯错峰窗",
               "verdict": "OPTIMAL",
-              "rationaleZh": "直接对标 Vyvgart BLA 761195 的监管标准并进一步升级定量指导：模型精确量化不同 Fc 亲和力伴随单抗的清除加速幅度（通常 AUC 降 40%–65%）以及末次 FCR-902 给药后 FcRn 功能恢复时间（约 2–4 周），为临床医生提供清晰可执行的序贯防雷指南且免做不伦理的临床 DDI。"
+              "rationaleZh": "参考 Vyvgart（BLA 761195）说明书对相互作用的提示，比较不同 Fc 亲和力下合并用药的清除变化。本案中 AUC 下降 40%–65%、FcRn 功能约 2–4 周恢复属于模拟假设，不能直接作为临床用药间隔或豁免研究的依据。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 FcRn-IgG QSP 模型中增设外源治疗性单抗室（分别参数化常规 IgG1 如利妥昔单抗及 FcRn 延寿型 C5 单抗瑞利珠单抗）与大剂量 IVIG 脉冲输入，模拟同周联用、延迟 2 周、延迟 4 周序贯时伴随单抗的 AUC/Ctrough 损失比例，确认同周期联用使伴随单抗暴露骤降 >45% 而错峰 ≥4 周可将干扰压至 <15%，形成 USPI Section 7 与医学信息部定量应答依据。",
-        "crossFunctionalAlignmentZh": "联合神经免疫临床专家、医学事务与法规团队编制《FcRn 拮抗剂与伴随单抗/疫苗/IVIG 序贯用药临床问答》，并同步明确治疗周期内禁忌接种减毒活疫苗。",
+        "quantitativeDesignSpecZh": "在 FcRn-IgG QSP 模型中增设合并用药抗体室，分别给利妥昔单抗和长效抗 C5 单抗 ravulizumab 设定参数，再加入大剂量 IVIG 脉冲输入。比较同周、间隔 2 周及 4 周时的 AUC 与 Ctrough，检验本案中同周期暴露损失 >45%、间隔 ≥4 周损失 <15% 的假设。模型用于讨论美国说明书第 7 节和医学问询答复，不能确定临床安全间隔。",
+        "crossFunctionalAlignmentZh": "与神经免疫临床专家、医学事务及法规团队讨论伴随单抗、疫苗和 IVIG 的序贯用药问答。区分治疗期间不建议接种活疫苗的预防措施与正式禁忌。",
         "referenceAnchor": "Efgartigimod (Vyvgart) BLA 761195 (Dec 2021) USPI Section 7 Mechanistic FcRn Biologic-Biologic DDI Warning"
       },
       {

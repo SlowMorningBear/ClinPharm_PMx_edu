@@ -65,7 +65,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, fuNormal: v }))}
           />
           <Slider
-            label={t('重度肝/肾损游离分数 fu,impaired', 'Unbound fraction in severe impairment')}
+            label={t('重度肝/肾损游离分数 fu,impaired', 'Unbound fraction (fu) in severe impairment')}
             value={inp.fuImpaired}
             {...sliderDomains.organ_impairment_label.fuImpaired}
             onChange={(v) => setInp((p) => ({ ...p, fuImpaired: v }))}
@@ -111,7 +111,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   <th className="px-3 py-2">Total Ratio</th>
                   <th className="px-3 py-2">Unbound Ratio</th>
                   <th className="px-3 py-2">{t('模拟输入档位', 'Simulated level')}</th>
-                  <th className="px-3 py-2">{t('缩放后游离暴露比', 'Scaled unbound ratio')}</th>
+                  <th className="px-3 py-2">{t('缩放后游离暴露比', 'Dose-adjusted unbound AUC ratio')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

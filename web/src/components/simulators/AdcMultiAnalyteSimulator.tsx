@@ -36,7 +36,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）', 'Three Q3W cycles. Intact ADC and total antibody use the left axis (µg/mL), free payload the right (ng/mL).')}
+          {t('3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）', 'Three doses at 3-week intervals. Read intact ADC and total antibody on the left axis (µg/mL) and free payload on the right (ng/mL).')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ADC))}
@@ -59,13 +59,13 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, dose_mgKg: v }))}
           />
           <Slider
-            label={t('CYP3A/OATP DDI 载荷暴露倍数', 'Payload exposure multiplier for CYP3A/OATP DDI')}
+            label={t('CYP3A/OATP DDI 载荷暴露倍数', 'CYP3A/OATP interaction multiplier for payload exposure')}
             value={inp.ddiAucFactor}
             {...sliderDomains.adc_multianalyte.ddiAucFactor}
             onChange={(v) => setInp((p) => ({ ...p, ddiAucFactor: v }))}
           />
           <Slider
-            label={t('载荷清除相对倍数 (基准 1)', 'Relative payload clearance (baseline 1)')}
+            label={t('载荷清除相对倍数 (基准 1)', 'Payload clearance relative to baseline (1×)')}
             value={inp.renalFactor}
             {...sliderDomains.adc_multianalyte.renalFactor}
             onChange={(v) => setInp((p) => ({ ...p, renalFactor: v }))}
@@ -97,13 +97,13 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
             <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub={t('本模型仅调整载荷清除', 'Only payload clearance is adjusted')} />
             <KpiCard label="Free Payload Cmax" value={`${res.payloadCmax_ngMl} ng/mL`} tone="amber" sub={`C3 AUC: ${res.payloadAucCycle3_ngDayMl} ng·d/mL`} />
             <KpiCard
-              label={t('模型 G≥3 中性粒减少', 'Modeled grade ≥3 neutropenia')}
+              label={t('模型 G≥3 中性粒减少', 'Predicted risk of grade ≥3 neutropenia')}
               value={`${res.neutropeniaG3Pct}%`}
               tone={res.neutropeniaG3Pct > 30 ? 'rose' : 'emerald'}
               sub={t('主要由游离载荷驱动', 'Driven mainly by free payload')}
             />
             <KpiCard
-              label={t('模型任何级别 ILD 风险', 'Modeled risk of any-grade ILD')}
+              label={t('模型任何级别 ILD 风险', 'Predicted risk of any-grade ILD')}
               value={`${res.ildAnyGradePct}%`}
               tone={res.ildAnyGradePct > 14 ? 'rose' : 'amber'}
               sub={t('由 ADC 峰值和载荷 AUC 驱动', 'Driven by ADC peak and payload AUC')}
@@ -112,7 +112,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              {t('三分析物 PK 曲线每半天取点，卡片峰值按连续时间求解。当前 DAR 为', 'Profiles are sampled every 12 hours. Peak values on the cards are solved in continuous time. Current DAR')} {inp.dar}{t('。', '.')}
+              {t('三分析物 PK 曲线每半天取点，卡片峰值按连续时间求解。当前 DAR 为', 'The chart samples every 12 h. The cards report continuous-time peaks. Current DAR')} {inp.dar}{t('。', '.')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

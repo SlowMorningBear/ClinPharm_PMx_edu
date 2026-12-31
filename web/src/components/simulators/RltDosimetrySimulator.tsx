@@ -112,7 +112,7 @@ export const RltDosimetrySimulator: React.FC = () => {
               )}
               {res.exceedsEbrtKidneyLimit
                 ? t(`肾脏累计 ${res.kidneyTotalDose_Gy} Gy 越过 EBRT 23 Gy 参考线`, `Cumulative kidney dose ${res.kidneyTotalDose_Gy} Gy exceeds the 23 Gy EBRT reference.`)
-                : t(`肾脏累计 ${res.kidneyTotalDose_Gy} Gy 未超过 EBRT 23 Gy 参考线`, `Cumulative kidney dose ${res.kidneyTotalDose_Gy} Gy is within the 23 Gy EBRT reference.`)}
+                : t(`肾脏累计 ${res.kidneyTotalDose_Gy} Gy 未超过 EBRT 23 Gy 参考线`, `Cumulative kidney dose of ${res.kidneyTotalDose_Gy} Gy is at or below the 23 Gy EBRT reference.`)}
             </div>
             <p className="mt-1 text-[11px] opacity-85">
               {t('外照射参考值仅用于比较。本模型未考虑剂量率、组织修复和个体分布，无法确定核药耐受限值或减量方案。', 'External-beam values are for comparison only. This model omits dose rate, tissue repair and individual distribution, so it cannot determine tolerance limits or dose reductions.')}
@@ -150,7 +150,7 @@ export const RltDosimetrySimulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              {t('肾脏残余放射性活度时间曲线（物理衰变 vs 正常有效清除 vs 当前患者有效清除）', 'Renal activity vs time for physical decay, normal effective clearance and current effective clearance')}
+              {t('肾脏残余放射性活度时间曲线（物理衰变 vs 正常有效清除 vs 当前患者有效清除）', 'Renal activity over time · Physical decay alone versus effective decay at normal and current renal function')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

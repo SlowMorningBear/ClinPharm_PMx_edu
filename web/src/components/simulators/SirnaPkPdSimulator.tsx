@@ -83,8 +83,8 @@ export const SirnaPkPdSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('血浆峰浓度', 'Peak plasma concentration')} value={`${res.plasmaCmax_ngMl} ng/mL`} tone="slate" sub={t(`模型半衰期 ${inp.plasmaHalfLife_hr} 小时`, `Modeled half-life ${inp.plasmaHalfLife_hr} hours`)} />
-            <KpiCard label={t('Day 180 LDL-C 降幅', 'LDL-C reduction at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Relative to baseline on day 180')} />
-            <KpiCard label={t('Day 360 LDL-C 降幅', 'LDL-C reduction at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Relative to baseline on day 360')} />
+            <KpiCard label={t('Day 180 LDL-C 降幅', 'LDL-C reduction at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Measured against the initial baseline')} />
+            <KpiCard label={t('Day 360 LDL-C 降幅', 'LDL-C reduction at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Measured against the initial baseline')} />
             <KpiCard label={t('时间平均 LDL-C 降幅', 'Time-averaged LDL-C reduction')} value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub={t('第 30 至 360 天的平均变化', 'Mean change over days 30–360')} />
           </div>
 

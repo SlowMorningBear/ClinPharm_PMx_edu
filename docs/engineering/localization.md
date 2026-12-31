@@ -14,6 +14,8 @@ The source for the English course was the public Chinese library. [Google Transl
 
 The text ships as static assets, with no translation service at runtime. Learner records, answer files and draft text were never used as translation inputs. The source pins in `library/evidence/versions.json` track the original cases and source records. They do not certify translations. Most archived engineering reports and source-review records remain in Chinese.
 
+The [clinical terminology review](english-review.md) records the follow-up comparison, shared source corrections and the scope of the automated checks.
+
 ## Where to edit
 
 | Material | Source and English rendering |

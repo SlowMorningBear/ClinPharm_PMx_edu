@@ -117,7 +117,7 @@ export const CnsAriaScSimulator: React.FC = () => {
               label={t('稳态均值 Cavg,ss', 'Steady-state mean Cavg,ss')}
               value={`${res.cavgSs_ugMl} µg/mL`}
               tone="indigo"
-              sub={t('主导 PET 斑块清除', 'Drives PET plaque clearance')}
+              sub={t('主导 PET 斑块清除', 'Drives modeled plaque reduction on PET')}
             />
             <KpiCard
               label={t('模型 ARIA-E 风险', 'Modeled ARIA-E risk')}
@@ -126,10 +126,10 @@ export const CnsAriaScSimulator: React.FC = () => {
               sub={t('Cmax + APOE ε4 驱动', 'Driven by Cmax and APOE ε4')}
             />
             <KpiCard
-              label={t('18 个月斑块清除', '18-month plaque clearance')}
+              label={t('18 个月斑块清除', 'Plaque reduction at 18 months')}
               value={`-${res.amyloidReduction18mPct}%`}
               tone="emerald"
-              sub={t('按稳态均值估算相对降幅', 'Relative decline from mean steady-state exposure')}
+              sub={t('按稳态均值估算相对降幅', 'Predicted from mean steady-state exposure')}
             />
           </div>
 

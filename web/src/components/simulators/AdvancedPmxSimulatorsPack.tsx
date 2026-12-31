@@ -99,7 +99,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
             value={spec.subpopModel}
             options={[
               { id: 'UNIMODAL', label: t('单峰正态 η', 'Unimodal normal η') },
-              { id: 'MIXTURE_PM', label: t('$MIX 慢代谢亚群', '$MIX slow metabolizers') },
+              { id: 'MIXTURE_PM', label: t('$MIX 慢代谢亚群', '$MIX with a slow-metabolizer subgroup') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, subpopModel: v as PopPkGofInput['subpopModel'] }))}
           />
@@ -107,7 +107,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       </div>
 
       <p className="text-xs leading-relaxed text-slate-600">
-        {t('基准 OFV', 'Reference OFV')} {res.baseOfv}{t('（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数， ΔOFV 按未舍入值相减。ALAG / Transit 仅设 0.8 h 滞后。CWRES 用群体预测和假设方差近似， 喇叭口比比较 IPRED >110 与 <45 的绝对残差均值。参数预设，未拟合群体模型。', '(one compartment, first-order absorption, additive error and unimodal η). Both models use a conditional Gaussian objective on the same 240 simulated observations. ΔOFV uses unrounded values. ALAG / Transit adds a 0.8 h lag only. CWRES uses population predictions and assumed variance. The funnel ratio compares mean absolute residuals for IPRED >110 and <45. Parameters are fixed for illustration. No population model was fitted.')}
+        {t('基准 OFV', 'Reference OFV')} {res.baseOfv}{t('（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数， ΔOFV 按未舍入值相减。ALAG / Transit 仅设 0.8 h 滞后。CWRES 用群体预测和假设方差近似， 喇叭口比比较 IPRED >110 与 <45 的绝对残差均值。参数预设，未拟合群体模型。', ' (one compartment, first-order absorption, additive error and unimodal η). Both models use a conditional Gaussian objective on the same 240 simulated observations. ΔOFV is calculated before rounding. ALAG / Transit adds only a 0.8 h lag. CWRES uses population predictions and an assumed variance. The funnel ratio compares mean absolute residuals at IPRED >110 versus <45. The parameters are fixed. No population model was fitted.')}
       </p>
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
@@ -194,7 +194,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       {/* FFEM Full Fixed Effect Covariate Forest Table */}
       <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
         <div className="mb-2 text-xs font-bold text-indigo-950">
-          {t('协变量森林图 · 固定教学示例，数据不随模型切换。分别阅读区间、示例 p 值和临床参考带。', 'Covariate forest plot. The example stays fixed across models. Compare intervals, illustrative p-values and the clinical reference band separately.')}
+          {t('协变量森林图 · 固定教学示例，数据不随模型切换。分别阅读区间、示例 p 值和临床参考带。', 'This illustrative forest plot stays fixed as you change models. Compare each interval with the clinical reference band and consider p-values separately.')}
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -330,19 +330,19 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
           tone="neutral"
         />
         <MetricTile
-          label={t('停药 72h 后残余 AUCR (D17)', 'Residual AUCR at 72 h off drug (day 17)')}
+          label={t('停药 72h 后残余 AUCR (D17)', 'Residual AUCR 72 h after withdrawal (day 17)')}
           value={`${res.washoutDay3Aucr}×`}
           tone={res.washoutDay3Aucr >= 1.5 || res.washoutDay3Aucr <= 0.7 ? 'warn' : 'good'}
         />
         <MetricTile
-          label={t('停药后肝酶活回到 80%–125% 耗时', 'Time to hepatic activity of 80–125% off drug')}
+          label={t('停药后肝酶活回到 80%–125% 耗时', 'Time for hepatic activity to return to 80–125%')}
           value={t(`${res.daysTo80PctRecovery} 天`, `${res.daysTo80PctRecovery} days`)}
           tone={res.daysTo80PctRecovery >= 4 ? 'warn' : 'good'}
         />
       </div>
 
       <p className="text-xs text-slate-600">
-        {t('假设肝、肠浓度分别恒为 I_u 和 4 × I_u，停药时降为零。AUCR 是酶活对应的瞬时估算值。 停药后绘图 10 天，恢复耗时按指数回归计算，可超过图示范围。', 'Hepatic and intestinal concentrations are fixed at I_u and 4 × I_u until dosing stops, then drop to zero. AUCR is an instantaneous estimate from enzyme activity. The plot shows 10 days of washout. Exponential recovery may take longer.')}
+        {t('假设肝、肠浓度分别恒为 I_u 和 4 × I_u，停药时降为零。AUCR 是酶活对应的瞬时估算值。 停药后绘图 10 天，恢复耗时按指数回归计算，可超过图示范围。', 'Hepatic and intestinal concentrations remain at I_u and 4 × I_u until withdrawal, then fall to zero. AUCR is estimated from enzyme activity at each time point. Recovery can extend beyond the 10-day washout shown.')}
       </p>
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -395,7 +395,7 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <RangeSlider label={t('基线血清 M-蛋白 M0', 'Baseline serum M-protein M0')} value={m0} {...sliderDomains.joint_biomarker_survival.m0} onChange={setM0} />
         <RangeSlider label={t('药物肿瘤杀伤速率 k_d', 'Drug-induced tumor kill rate k_d')} value={kill} {...sliderDomains.joint_biomarker_survival.kill} onChange={setKill} />
-        <RangeSlider label={t('耐药衰减速率 λ', 'Loss of drug effect with resistance λ')} value={resRate} {...sliderDomains.joint_biomarker_survival.resRate} onChange={setResRate} />
+        <RangeSlider label={t('耐药衰减速率 λ', 'Rate of loss of drug effect (λ)')} value={resRate} {...sliderDomains.joint_biomarker_survival.resRate} onChange={setResRate} />
         <RangeSlider label={t('肿瘤自然再生速率 g', 'Natural tumor regrowth rate g')} value={regrow} {...sliderDomains.joint_biomarker_survival.regrow} onChange={setRegrow} />
         <RangeSlider label={t('风险耦合系数 α (L/g)', 'Hazard coupling coefficient α (L/g)')} value={alpha} {...sliderDomains.joint_biomarker_survival.alpha} onChange={setAlpha} />
         <RangeSlider label={t('分类窗口（偏倚情景）', 'Classification window (bias scenario)')} value={lmMo} {...sliderDomains.joint_biomarker_survival.lmMo} onChange={setLmMo} />
@@ -403,8 +403,8 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
 
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile label={t('M-蛋白最低谷值 (Nadir)', 'M-protein nadir')} value={`${res.nadirMProtein_gL} g/L`} tone={res.nadirMProtein_gL < 10 ? 'good' : 'warn'} />
-        <MetricTile label={t('24 个月总生存率 (Joint OS)', '24-month overall survival (joint OS)')} value={`${res.month24OsPct}%`} tone={res.month24OsPct >= 60 ? 'good' : 'warn'} />
-        <MetricTile label={t('36 月累积风险函数比 H治疗/H对照', '36-month cumulative hazard ratio Htreatment/Hcontrol')} value={`${res.jointUnbiasedHr}`} />
+        <MetricTile label={t('24 个月总生存率 (Joint OS)', 'Overall survival at 24 months')} value={`${res.month24OsPct}%`} tone={res.month24OsPct >= 60 ? 'good' : 'warn'} />
+        <MetricTile label={t('36 月累积风险函数比 H治疗/H对照', 'Ratio of cumulative hazards at 36 months (treatment/control)')} value={`${res.jointUnbiasedHr}`} />
         <MetricTile
           label={t('分类窗口折扣示例', 'Illustrative window adjustment')}
           value={t(`${res.naiveImmortalBiasHr} (降低 ${res.immortalBiasInflationPct}%)`, `${res.naiveImmortalBiasHr} (${res.immortalBiasInflationPct}% lower)`)}
@@ -412,7 +412,7 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
         />
       </div>
       <p className="text-xs text-slate-600">
-        {t('对照组杀伤速率设为治疗组的 45%，M-蛋白上限为 120 g/L。两组分别积分得到 H(t)，生存率为 exp(−H)。 窗口只将比值乘以 exp(−0.075 × 月数)，用于演示潜在偏差。未按应答分组或拟合联合模型，不能解释为无偏 HR。', 'Control kill rate is 45% of the treatment rate. M-protein is capped at 120 g/L. Each arm integrates H(t) separately, with survival exp(−H). The window multiplies the ratio by exp(−0.075 × months) to illustrate bias. No response-based grouping or joint model fitting was performed. This ratio can be biased.')}
+        {t('对照组杀伤速率设为治疗组的 45%，M-蛋白上限为 120 g/L。两组分别积分得到 H(t)，生存率为 exp(−H)。 窗口只将比值乘以 exp(−0.075 × 月数)，用于演示潜在偏差。未按应答分组或拟合联合模型，不能解释为无偏 HR。', 'The control kill rate is 45% of the treatment rate. M-protein is capped at 120 g/L. Integrating each arm’s hazard gives H(t) and survival exp(−H). Multiplying the ratio by exp(−0.075 × months) illustrates potential bias. The model neither groups by response nor fits a joint model. The adjusted ratio cannot establish an unbiased HR.')}
       </p>
 
       <div className="h-64 w-full">
@@ -465,13 +465,13 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
         <RangeSlider label={t('热力学活度/溶解度比', 'Thermodynamic activity/solubility ratio')} value={sol} {...sliderDomains.local_pbbm_ivpt.sol} onChange={setSol} />
         <RangeSlider label={t('角质层渗透系数 K_p', 'Stratum corneum permeability K_p')} value={kp} {...sliderDomains.local_pbbm_ivpt.kp} onChange={setKp} />
         <RangeSlider label={t('离体人皮供体间变异 CV', 'Ex vivo variability across skin donors (CV)')} value={cv} {...sliderDomains.local_pbbm_ivpt.cv} onChange={setCv} />
-        <RangeSlider label={t('配对供体样本量 N', 'Paired donors N')} value={donors} {...sliderDomains.local_pbbm_ivpt.donors} onChange={setDonors} />
+        <RangeSlider label={t('配对供体样本量 N', 'Number of paired donors')} value={donors} {...sliderDomains.local_pbbm_ivpt.donors} onChange={setDonors} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
-        <MetricTile label={t('峰值透皮通量 J_max GMR', 'Peak skin flux J_max GMR')} value={`${res.jmaxGmr}`} tone={res.jmaxPass ? 'good' : 'bad'} />
+        <MetricTile label={t('峰值透皮通量 J_max GMR', 'Peak skin flux (Jmax) GMR')} value={`${res.jmaxGmr}`} tone={res.jmaxPass ? 'good' : 'bad'} />
         <MetricTile label={t('真皮层 AUC_dermis GMR', 'Dermal AUC GMR')} value={`${res.aucDermisGmr}`} tone="neutral" />
-        <MetricTile label={t('配对真皮 AUC 90% CI', 'Paired dermal AUC 90% CI')} value={`[${res.aucCiLow}, ${res.aucCiHigh}]`} tone={res.aucCiPass ? 'good' : 'bad'} />
+        <MetricTile label={t('配对真皮 AUC 90% CI', '90% CI for paired dermal AUC ratio')} value={`[${res.aucCiLow}, ${res.aucCiHigh}]`} tone={res.aucCiPass ? 'good' : 'bad'} />
         <MetricTile label={t('VBE 课堂联合判定', 'Combined VBE exercise result')} value={res.vbePass ? t('符合两项标准', 'Both criteria met') : t('未同时符合', 'One or both criteria missed')} tone={res.vbePass ? 'good' : 'bad'} />
       </div>
 

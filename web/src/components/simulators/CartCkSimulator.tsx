@@ -84,8 +84,8 @@ export const CartCkSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('扩增峰 Cmax', 'Expansion peak Cmax')} value={res.cmax_copiesUg.toLocaleString()} tone="indigo" sub={`copies/µg (Tmax D${res.tmax_days})`} />
-            <KpiCard label={t('首月暴露 AUC0-28d', 'First month AUC0–28d')} value={res.auc0to28d_copiesDayUg.toLocaleString()} tone="slate" sub={t(`copies·d/µg，D90 为 ${res.day90Persistence_copiesUg} copies/µg`, `copies·d/µg, day 90 ${res.day90Persistence_copiesUg} copies/µg`)} />
-            <KpiCard label={t('模型 CR 缓解概率', 'Modeled CR probability')} value={`${res.crProbabilityPct}%`} tone="emerald" sub={t('模型假设只改变 CRS 风险', 'Only CRS risk changes in this model')} />
+            <KpiCard label={t('首月暴露 AUC0-28d', 'AUC over days 0–28')} value={res.auc0to28d_copiesDayUg.toLocaleString()} tone="slate" sub={t(`copies·d/µg，D90 为 ${res.day90Persistence_copiesUg} copies/µg`, `copies·d/µg, day 90 ${res.day90Persistence_copiesUg} copies/µg`)} />
+            <KpiCard label={t('模型 CR 缓解概率', 'Modeled CR probability')} value={`${res.crProbabilityPct}%`} tone="emerald" sub={t('模型假设只改变 CRS 风险', 'Tocilizumab changes only CRS risk here')} />
             <KpiCard
               label={t('模型重度 CRS 风险', 'Modeled severe CRS risk')}
               value={`${res.severeCrsRiskPct}%`}

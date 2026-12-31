@@ -37,7 +37,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('绿色区域为题设成人 300 mg Q2W 参考窗，范围取成人参考值的 55% 至 175%。各体重点权重相同。', 'Green shows the assumed adult reference window for 300 mg Q2W, from 55% to 175% of the reference value. Each weight has equal weight in the calculation.')}
+          {t('绿色区域为题设成人 300 mg Q2W 参考窗，范围取成人参考值的 55% 至 175%。各体重点权重相同。', 'Green marks the assumed adult range for 300 mg every 2 weeks, from 55% to 175% of the reference value. Each modeled body weight counts equally.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_PED))}
@@ -98,7 +98,7 @@ export const PediatricBridgeSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
             <KpiCard label={t('成人参考中位 Cavg', 'Adult reference median Cavg')} value={`${res.adultRefCavg_ugMl} µg/mL`} tone="indigo" sub="75 kg · 300 mg Q2W" />
-            <KpiCard label={t('成人参考窗（假设 P5–P95）', 'Adult window (assumed P5–P95)')} value={`${p5} – ${p95} µg/mL`} tone="slate" sub={t('题设范围，未拟合人群分布', 'Assumed range, no population fit')} />
+            <KpiCard label={t('成人参考窗（假设 P5–P95）', 'Adult window (assumed P5–P95)')} value={`${p5} – ${p95} µg/mL`} tone="slate" sub={t('题设范围，未拟合人群分布', 'Assumed limits without a population fit')} />
             <KpiCard
               label={t('体重点匹配率', 'Weight points in range')}
               value={`${res.pediatricMatchRatePct}%`}
