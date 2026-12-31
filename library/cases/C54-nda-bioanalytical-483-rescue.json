@@ -435,7 +435,7 @@
         "stage": "NDA / BLA Filing",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于心血管小分子药物食物效应结果一旦在复测后发生数值偏移（尤其参照 Zytiga 极端正食物效应与 FDA 2022 食物效应指南），直接牵动商业片剂溶出规范、餐后安全窗（Cmax 驱动直立性低血压/QTc）与 USPI Section 2 随餐/空腹给药指示的连锁反应推导。",
+        "provenanceBasisZh": "本案用 FDA 2026 年 5 月食物效应指南讨论复测后暴露差异的临床意义。数值与风险情景均为课堂假设。",
         "titleZh": "复测揭晓真相：纠正乳糜血抑制后高脂餐 Cmax 上浮 28%，重估安全边界保住“随餐或空腹均可”标签",
         "titleEn": "Post-Rescue Reality Check: +28% High-Fat Cmax After Lipemic Correction & Defending 'With or Without Food'",
         "triggerContextZh": "洁净实验室 Y 仅用 19 天便大获全胜，Study 104 复测 ISR 高达 92% 且全部通过 QA 核查！然而新数据揭开了一个此前被乳糜血基质抑制掩盖的真实变化：高脂餐下 CV-920 的 AUC 几乎不变（+6%），但 Cmax 从原来 CRO X 测偏的“+8%”真实还原为“+28%（90% CI 1.15–1.42）”，轻微超出了传统 80%–125% 无食物效应界值！临床安全团队瞬间紧张：心血管药物 Cmax 上升 28% 会不会诱发首剂直立性低血压或触碰 C-QTc 10 ms 红线，进而被迫把极具商业优势的“随餐或空腹均可”标签改成麻烦的“必须空腹服用”？",
@@ -448,7 +448,7 @@
         ],
         "modelingLeverage": {
           "modelType": "E-R / TGI-OS",
-          "questionAnsweredZh": "依据 FDA 2022 食物效应指南“统计界值外的临床相关性论证”条款，用洁净 CRO Y 数据建立的 Cmax–血压降幅与 C-QTc 模型，证明高脂餐 +28% Cmax（AUC 仅 +6%）对应的 ΔΔQTcF 上限仅 4.8 ms（远低于 10 ms）且直立性低血压发生率增量 <1.2%，无临床意义。",
+          "questionAnsweredZh": "题设复测 Cmax 上升 28%、AUC 上升 6%，模型预测的 ΔΔQTcF 区间上限为 4.8 ms、直立性低血压发生率增加不足 1.2 个百分点。结合样本覆盖、估计不确定性和血压变化，这些结果能否支持不限制进食？",
           "clinicalBurdenSavedZh": "以既有 Phase 3（试验中本就允许不限制饮食随餐或空腹服药！）实测安全性与 E-R 暴露模型保住“with or without food”黄金标签，免做任何额外进食安全试验。",
           "residualRiskZh": "若同时合并中效 CYP3A4 抑制剂（AUC/Cmax 升 1.8×）再叠加高脂餐 +28% Cmax，双因素叠加时需在 PBPK/E-R 模型中确认联合峰值仍低于 Phase 1 已验证安全上限。"
         },
@@ -459,13 +459,13 @@
               "id": "OPT_A",
               "label": "因高脂餐 Cmax 90% CI 上限 1.42 超过 1.25 界值，直接主动将拟定 USPI 饮食指示改为餐前 2 小时或餐后 1 小时严格空腹",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "FDA 2022 食物效应指南明确允许在 AUC 无显著变化且 Cmax 增幅无临床安全意义时批准“随餐或空腹均可”（如 Acalabrutinib 马来酸盐片高脂餐 Cmax 降 50% 仍获批随餐/空腹），不加论证直接退让过于保守。"
+              "rationaleZh": "需结合暴露与疗效、安全性的关系论证临床意义。仅凭 AUC 变化较小或其他产品的标签都无法决定本品的进食要求。"
             },
             {
               "id": "OPT_B",
               "label": "整合自由饮食 Phase 3 安全性、洁净 C-QTc 与 Cmax–血压 E-R（含中效 CYP3A 抑酶叠加），论证 +28% 无临床意义保住随餐/空腹标签",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美运用临床相关性（Clinical Relevance）定量药理杠杆：真实坦诚地向 FDA 更新 +28% 洁净 Cmax 数据，同时以硬核 E-R 安全边界与 Phase 3 自由饮食实绩保住最佳商业标签。"
+              "rationaleZh": "应完整报告 Cmax 偏移，结合进食条件、暴露分布、QTc、血压和相互作用评估临床意义。是否可不限制餐态仍取决于数据质量及其不确定性。"
             },
             {
               "id": "OPT_C",
@@ -477,7 +477,7 @@
         },
         "quantitativeDesignSpecZh": "提交更新版 Study 104 洁净 CSR 及《食物效应临床相关性综合评估备忘录》：展示（1）高脂餐 Cmax +28% 在已验证 C-QTc 模型中预测 ΔΔQTcF 90% CI 上限 = 4.8 ms（<<10 ms）；（2）在 Phase 3（N=1,800，自由饮食给药）中，上四分位 Cmax 患者与中位患者在头晕/低血压发生率上无显著差异；（3）叠加中效 CYP3A4 抑制剂后的最高预测峰浓仍低于 Phase 1 最高耐受剂量 Cmax。",
         "crossFunctionalAlignmentZh": "临药、心血管医学、监管与商业团队迅速对齐更新版 USPI Section 12.3 药代数字（如实披露高脂餐 Cmax +28%、AUC +6%）与 Section 2 维持“with or without food”，实现科学诚信与商业价值双赢。",
-        "referenceAnchor": "FDA Assessing the Effects of Food on Drugs in INDs and NDAs Final Guidance (Jun 2022) & Acalabrutinib Precedent"
+        "referenceAnchor": "FDA Assessing the Effects of Food on Drugs in INDs and NDAs, Revision 1 (May 2026)"
       },
       {
         "issueId": "C54-ISS-4",

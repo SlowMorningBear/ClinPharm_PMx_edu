@@ -50,13 +50,27 @@ it('uses the same M10 ISR rule on both cards and distinguishes the two RSABE sou
 });
 
 it('only advances affected main and follow-up decisions, including numerical feedback', () => {
-  for (const c of ['C07', 'C22']) expect(questionRevision(c)).toBe(2);
+  for (const c of ['C07', 'C17', 'C22']) expect(questionRevision(c)).toBe(2);
   for (const c of ['C54', 'C73', 'C76', 'C91', 'C114']) expect(questionRevision(c)).toBe(3);
-  for (const q of ['C01-ISS-3', 'C01-ISS-4', 'C06-ISS-2', 'C22-ISS-01', 'C54-ISS-1',
-    'C73-ISS-1', 'C73-ISS-3', 'C91-ISS-1', 'C115-ISS-3']) {
+  for (const q of ['C01-ISS-3', 'C01-ISS-4', 'C06-ISS-2', 'C17-ISS-1', 'C17-ISS-3',
+    'C22-ISS-01', 'C54-ISS-1', 'C54-ISS-3',
+    'C73-ISS-1', 'C73-ISS-3', 'C73-ISS-4', 'C91-ISS-1', 'C115-ISS-3']) {
     expect(questionRevision(q.split('-')[0], q), q).toBe(2);
   }
   expect(questionRevision('C01')).toBe(1);
   expect(questionRevision('C73', 'C73-ISS-2')).toBe(1);
   expect(questionRevision('C06', 'C06-ISS-3')).toBe(2);
+});
+
+it('separates C17 point estimates from individual coverage across the lesson and memo', () => {
+  const folder = 'library/cases/';
+  const name = readdirSync(folder).find(n => n.startsWith('C17-'));
+  const c = JSON.parse(readFileSync(folder + name, 'utf8'));
+  const answer = c.act2Decision.options.find((o: { verdict: string }) => o.verdict === 'OPTIMAL');
+  for (const meal of [2.4, 3.8]) {
+    expect(answer.scientificCritiqueZh).toContain((300 / 400 * 1.35 * meal).toFixed(2));
+  }
+  expect(JSON.stringify(c.act5Playbook)).toContain('Individual coverage remains unknown');
+  expect(guidance('G21').effectiveDate).toBe('2026-05');
+  expect(JSON.stringify(c)).not.toMatch(/June 2022 Food|2022 食物效应|100% 落窗/);
 });

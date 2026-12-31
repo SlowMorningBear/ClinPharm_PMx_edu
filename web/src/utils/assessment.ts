@@ -34,8 +34,10 @@ const auditQuestions = new Set([
 
 // Include corrected numerical feedback even where the short prompt is unchanged.
 const scienceQuestions = new Set([
-  'C01/C01-ISS-3', 'C01/C01-ISS-4', 'C06/C06-ISS-2', 'C07/main', 'C22/main', 'C22/C22-ISS-01',
-  'C54/main', 'C54/C54-ISS-1', 'C73/main', 'C73/C73-ISS-1', 'C73/C73-ISS-3', 'C76/main',
+  'C01/C01-ISS-3', 'C01/C01-ISS-4', 'C06/C06-ISS-2', 'C07/main',
+  'C17/main', 'C17/C17-ISS-1', 'C17/C17-ISS-3', 'C22/main', 'C22/C22-ISS-01',
+  'C54/main', 'C54/C54-ISS-1', 'C54/C54-ISS-3',
+  'C73/main', 'C73/C73-ISS-1', 'C73/C73-ISS-3', 'C73/C73-ISS-4', 'C76/main',
   'C91/main', 'C91/C91-ISS-1', 'C114/main', 'C115/C115-ISS-3',
 ]);
 

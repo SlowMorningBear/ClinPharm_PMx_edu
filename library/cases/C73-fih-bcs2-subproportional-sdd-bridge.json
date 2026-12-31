@@ -476,7 +476,7 @@
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "源自 FDA 2020 PBBM 指南在无定形 SDD 商业放大、粒径/溶出规格安全空间建立与豁免冗余人体 BE 试验中的前沿监管实践。",
+        "provenanceBasisZh": "参照 FDA 2020 年 9 月 PBBM 草案讨论商业放大后溶出差异的临床相关性。是否补充体内研究需另行评估。",
         "titleZh": "SDD 商业规模喷雾干燥放大后溶出速率略微变慢，如何借 PBBM 溶出安全空间免做额外大型 BE？",
         "titleEn": "Leveraging PBBM Dissolution Safe Space During Commercial SDD Scale-Up to Avoid Redundant BE",
         "triggerContextZh": "进入 Phase 3 商业工艺放大时，喷雾干燥塔放大 20 倍导致 SDD 商业片 30 分钟溶出度比 Phase 2 临床批略慢 12%（但 60 分钟最终过饱和度完全一致），且两批药物 f2 相似因子落至 46（略低于传统 50 门槛）。常规思路将被迫额外开展 48 例健康人关键 BE 试验（耗资 $1.2M、拖慢 NDA 6 个月）。",
@@ -488,9 +488,9 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "经 FIH 晶型 PIC、SDD 空腹/高脂餐与 PPI 全套人体数据校验的机械 PBBM 模型，能否定量界定确保人体 BE（GMR 0.80–1.25）的体外溶出安全空间（Safe Space）？",
-          "clinicalBurdenSavedZh": "以 FDA PBBM 溶出安全空间支撑临床相关溶出规范（CRDS），豁免冗余放大桥接 BE 省下 $1.2M 与 6 个月。",
-          "residualRiskZh": "须按 FDA 2020 PBBM 指南提交含「慢溶出变体」的验证证据（或虚拟人群 VBE 敏感性检验）确保模型对溶出变化具备分辨力。"
+          "questionAnsweredZh": "哪些溶出范围内 Cmax 和 AUC 的几何均值比及其 90% 区间能满足预设标准？模拟外推是否有独立的人体数据支持？",
+          "clinicalBurdenSavedZh": "若模型适用并获认可，可能减少额外研究。是否仍需体内桥接取决于实际差异与证据。",
+          "residualRiskZh": "需核对模型能否区分有临床意义的慢溶出变体。虚拟场景本身不足以证明模型具备分辨力。"
         },
         "miniDecision": {
           "promptZh": "商业放大 SDD 片 f2 = 46 略低于 50 但 60 分钟最终过饱和平台一致时，临床药理与 CMC 应如何高效论证生物等效性？",
@@ -503,9 +503,9 @@
             },
             {
               "id": "OPT_B",
-              "label": "利用前期已获实测人体数据（PIC + SDD 空腹/餐食/PPI）全面校验机械 PBBM 模型，结合虚拟生物等效性（VBE）模拟划定临床相关溶出安全空间（证明 30 分钟溶出偏差 12% 下 Cmax/AUC GMR 90% CI 严落 0.93–1.04），在 Pre-NDA / Type C 会议向 FDA 申请溶出安全空间认可",
+              "label": "用人体数据验证模型，评估溶出变慢时 Cmax、AUC 比值和区间的变化，与审评方讨论可接受的溶出范围",
               "verdict": "OPTIMAL",
-              "rationaleZh": "把早期积累的生物药剂学数据资产化，用 FDA 2020 PBBM 指南背书的溶出安全空间（Safe Space）直接破局 f2 = 46 僵局！"
+              "rationaleZh": "f₂ = 46 未达常用的相似性门槛。模型可以评估差异的临床意义，需区分拟合数据与外部验证数据。2020 年 PBBM 草案不保证豁免人体研究。"
             },
             {
               "id": "OPT_C",
