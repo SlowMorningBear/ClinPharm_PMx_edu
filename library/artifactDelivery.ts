@@ -50,7 +50,7 @@ if (!requireNamespace("mrgsolve", quietly = TRUE)) stop("Install mrgsolve and a 
 code <- r"---(${code})---"
 mod <- mrgsolve::mcode("${stem}", code, project = tempdir())
 pulse <- mrgsolve::ev(amt = 1, cmt = 1)
-res <- as.data.frame(mrgsolve::mrgsim(mod, events = pulse, end = 1, delta = 0.25))
+res <- mrgsolve::mrgsim(mod, events = pulse, end = 1, delta = 0.25, output = "df")
 columns <- c("time", ${columns})
 stopifnot(nrow(res) >= 5, all(columns %in% names(res)), all(is.finite(as.matrix(res))))
 print(res[, columns, drop = FALSE], row.names = FALSE)

@@ -37,6 +37,7 @@ const bare = [
   'stopifnot(identical(trimws(code), trimws(paste(readLines(file), collapse="\\n"))))',
   'stopifnot(nrow(res) >= 5, all(is.finite(as.matrix(res))), all(strsplit(expected," ")[[1]] %in% names(res)))',
   'if (id == "C22") {',
+  '  suppressPackageStartupMessages(library(mrgsolve))',
   '  withLoss <- as.data.frame(mrgsim(mod, events=ev(amt=50), end=61, delta=1))',
   '  noLoss <- as.data.frame(mrgsim(param(mod, CPB_LOSS=0), events=ev(amt=50), end=61, delta=1))',
   '  stopifnot(abs(tail(withLoss$CENT,1) / tail(noLoss$CENT,1) - 0.5) < 1e-5)',
@@ -64,7 +65,7 @@ for (const [id, spec] of Object.entries(courseArtifacts)) {
     }
     const runner = [
       'options(warn=2)',
-      'suppressPackageStartupMessages(library(mrgsolve))',
+      'stopifnot(!"package:mrgsolve" %in% search())',
       'args <- commandArgs(TRUE); file <- args[1]; id <- args[2]; expected <- args[3]',
       standalone ? 'source(file)\n' + checks[id] : bare,
     ].join('\n');
