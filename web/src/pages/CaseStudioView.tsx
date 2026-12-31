@@ -392,10 +392,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  第一步：跨部门听证室（阅读各方原始发言与立场上报）
+                  第一步　比较各部门的模拟发言
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  默认开启<strong>盲审实战模式</strong>：提交最终拍板前隐藏各方“潜台词与专业盲区”，还原真实会议现场。
+                  先读各方立场，判断还有哪些证据不足。
                 </p>
               </div>
               {!decisionLocked && (
@@ -453,7 +453,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                     </>
                   ) : (
                     <p className="mt-2.5 text-[11px] text-slate-500">
-                      🔒 潜台词与专业盲区解析将在你提交战略决策后自动解锁（可点击右上角手动提前查阅）。
+                      提交后自动显示分析，也可提前查看部门盲区。
                     </p>
                   )}
                 </div>
@@ -463,7 +463,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Decision Point */}
           <div id="decision-main" tabIndex={-1} className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900">第二步：做出你的战略决策</h2>
+            <h2 className="text-base font-bold text-slate-900">第二步　做出你的战略决策</h2>
             <p className="mt-1 text-sm text-slate-600">{item.act2Decision.promptZh}</p>
 
             <div className="mt-4 grid gap-3">
@@ -731,7 +731,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             </div>
 
             <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-              <div className="text-xs font-bold text-amber-900">FDA 真实审评博弈与监管动态解析</div>
+              <div className="text-xs font-bold text-amber-900">审评要点与案例推演</div>
               <p className="mt-1.5 text-xs leading-relaxed text-amber-950">
                 {item.act4Resolution.fdaNegotiationDynamicsZh}
               </p>
