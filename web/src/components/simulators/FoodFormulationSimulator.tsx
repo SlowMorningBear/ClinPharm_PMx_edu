@@ -89,7 +89,7 @@ export const FoodFormulationSimulator: React.FC = () => {
             {t('剂型 rBA、餐食影响与治疗窗上下限', 'Formulation, meals and therapeutic window')}
           </h4>
           <Slider
-            label={t('商业片有效相对暴露 (F_rel × 剂量比)', 'Tablet exposure ratio (F_rel × dose ratio)')}
+            label={t('商业片有效相对暴露 (F_rel × 剂量比)', 'Fasted tablet exposure ratio (F_rel × dose ratio)')}
             value={inp.tabletFrelVsFfp}
             {...sliderDomains.food_formulation_rba.tabletFrelVsFfp}
             onChange={(v) => setInp((p) => ({ ...p, tabletFrelVsFfp: v }))}

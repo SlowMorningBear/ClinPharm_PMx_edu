@@ -106,7 +106,13 @@ function DraftControls({ id, mode, answers, confidence, restore }: DraftAnswers 
   </details>;
 }
 
-function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active: boolean }) {
+function Worksheet({ id, mode, active, confirmReset, setConfirmReset }: {
+  id: AssignmentId;
+  mode: Mode;
+  active: boolean;
+  confirmReset: boolean;
+  setConfirmReset: (open: boolean) => void;
+}) {
   const { assignment, dimensions, modes, language, t } = useAssignment(id);
   const problem = assignment[mode];
   const table = displayTable(id, mode, assignment);
@@ -118,7 +124,6 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
   const [ratings, setRatings] = useState(empty);
   const [rejections, setRejections] = useState(0);
   const form = useRef<HTMLFormElement>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
   const firstAnswer = useRef<HTMLTextAreaElement>(null);
   const resetButton = useRef<HTMLButtonElement>(null);
   const downloadButton = useRef<HTMLButtonElement>(null);
@@ -148,9 +153,6 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
     else if (wasLocked.current) firstAnswer.current?.focus();
     wasLocked.current = !!work;
   }, [work]);
-  useEffect(() => {
-    if (!active) setConfirmReset(false);
-  }, [active]);
   function cancelReset() {
     setConfirmReset(false);
     resetButton.current?.focus();
@@ -259,6 +261,14 @@ function Worksheet({ id, mode, active }: { id: AssignmentId; mode: Mode; active:
 
 export default function AssignmentStudio({ id }: { id: AssignmentId }) {
   const [mode, setMode] = useState<Mode>('main');
+  // Answers and ratings belong to each sheet. A reset confirmation belongs
+  // only to the current visit, even if the user immediately switches back.
+  const [resetFor, setResetFor] = useState<Mode | null>(null);
+  function selectMode(next: Mode) {
+    if (next === mode) return;
+    setResetFor(null);
+    setMode(next);
+  }
   const { catalog: [title, format], goal, modes, t } = useAssignment(id);
   return (
     <section id="assignment" className="min-w-0 space-y-4 rounded-2xl border border-pharma-200 bg-white p-4 text-sm leading-relaxed text-slate-800 shadow-sm sm:p-6">
@@ -275,10 +285,11 @@ export default function AssignmentStudio({ id }: { id: AssignmentId }) {
       </div>
       <div className="flex flex-wrap gap-2">
         {(['main', 'transfer'] as const).map(m => <button key={m} aria-pressed={m === mode} aria-controls={'assignment-' + m}
-          className={m === mode ? primary : quiet} onClick={() => setMode(m)}>{modes[m]}</button>)}
+          className={m === mode ? primary : quiet} onClick={() => selectMode(m)}>{modes[m]}</button>)}
       </div>
       {(['main', 'transfer'] as const).map(m => <div key={m} id={'assignment-' + m} hidden={m !== mode}>
-        <Worksheet id={id} mode={m} active={m === mode} />
+        <Worksheet id={id} mode={m} active={m === mode} confirmReset={resetFor === m}
+          setConfirmReset={open => setResetFor(open ? m : null)} />
       </div>)}
     </section>
   );

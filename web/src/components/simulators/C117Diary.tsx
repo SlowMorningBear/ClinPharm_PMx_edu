@@ -29,10 +29,10 @@ export function diarySummary(view: View, includeBackup: boolean, t: Text = sourc
     const opened = backup ? '08:12' : obs.opened;
     const taken = view === 'observed' ? undefined : takenAt[i];
     const interpretation = taken === undefined
-      ? (!opened && !obs.report ? t('两项均缺，无法判断', 'Both missing, status unknown') : t('实际服药待核', 'Dose unconfirmed'))
+      ? (!opened && !obs.report ? t('两项均缺，无法判断', 'Both records missing, dose unknown') : t('实际服药待核', 'Dose unconfirmed'))
       : taken === null
-        ? (opened ? t('开盒但未服', 'Opened without taking') : t('漏服且无记录', 'Missed and unlogged'))
-        : (opened ? t('有开盒记录', 'Opening recorded') : t('已服但设备漏记', 'Taken without opening log'));
+        ? (opened ? t('开盒但未服', 'Opened without taking a dose') : t('漏服且无记录', 'Missed dose without an opening record'))
+        : (opened ? t('有开盒记录', 'Opening recorded') : t('已服但设备漏记', 'Dose taken without an opening record'));
     return { ...obs, opened, backup, taken, interpretation };
   });
   return {
@@ -66,11 +66,11 @@ export const C117Diary: React.FC = () => {
       </div>
       <label className="inline-flex items-center gap-2">
         <input type="checkbox" checked={includeBackup} onChange={e => setIncludeBackup(e.currentTarget.checked)} />
-        {t('补入周二 08:12 的备用盒开盒记录', 'Add Tuesday’s 08:12 spare-box opening')}
+        {t('补入周二 08:12 的备用盒开盒记录', 'Include Tuesday’s 08:12 opening of the spare container')}
       </label>
       <figure>
         <figcaption className="mb-2 font-semibold">
-          {t('口服事件时间线 ·', 'Oral timeline ·')} {labels[view]} · {includeBackup ? t('已合并备用盒', 'Spare box merged') : t('原始记录', 'Original records')}
+          {t('口服事件时间线 ·', 'Oral timeline ·')} {labels[view]} · {includeBackup ? t('已合并备用盒', 'Spare container included') : t('原始记录', 'Original records')}
         </figcaption>
         <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {summary.days.map(d => (
@@ -78,7 +78,7 @@ export const C117Diary: React.FC = () => {
               <strong>{d.day}　<time dateTime={d.date}>{d.date}</time></strong>
               <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-2 gap-y-1">
                 <dt>{t('计划', 'Scheduled')}</dt><dd>08:00</dd>
-                <dt>{t('开盒', 'Opened')}</dt><dd>{d.opened ?? t('无记录', 'No record')}{d.backup && t('（备用盒）', '(spare box)')}</dd>
+                <dt>{t('开盒', 'Opened')}</dt><dd>{d.opened ?? t('无记录', 'No record')}{d.backup && t('（备用盒）', ' (spare container)')}</dd>
                 <dt>{t('自报', 'Self-report')}</dt><dd>{d.report ?? t('无记录', 'No record')}</dd>
                 <dt>{t('服药假设', 'Assumption')}</dt><dd>{d.taken === undefined ? t('未知', 'Unknown') : d.taken ?? t('未服', 'Skipped')}</dd>
               </dl>
@@ -88,9 +88,9 @@ export const C117Diary: React.FC = () => {
         </ol>
       </figure>
       <p aria-live="polite" className="font-semibold">
-        {t('开盒有记录', 'Opening logged on')} {summary.openedDays} {t('天 · 两种观测均缺', 'days · Both missing on')} {summary.missingBoth} {t('天 ·', 'days ·')}
+        {t('开盒有记录', 'Days with an opening record ·')} {summary.openedDays} {t('天 · 两种观测均缺', ' / Days missing both records ·')} {summary.missingBoth} {t('天 ·', ' ·')}
         {summary.missedDoses === null ? t(' 漏服与设备漏记天数未知', ' Missed doses and missing logs unknown')
-          : t(` 假设漏服 ${summary.missedDoses} 天 · 已服但设备漏记 ${summary.missedLogs} 天`, ` Assumed missed doses on ${summary.missedDoses} days · Taken without a device log on ${summary.missedLogs} days`)}
+          : t(` 假设漏服 ${summary.missedDoses} 天 · 已服但设备漏记 ${summary.missedLogs} 天`, ` Assumed missed doses · ${summary.missedDoses} / Doses without an opening record · ${summary.missedLogs}`)}
       </p>
     </section>
   );

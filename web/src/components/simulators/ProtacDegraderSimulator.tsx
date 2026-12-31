@@ -103,10 +103,10 @@ export const ProtacDegraderSimulator: React.FC = () => {
               sub={t(`钩状峰 C_hook = ${res.hookPeakConc_nM} nM`, `Hook peak ${res.hookPeakConc_nM} nM`)}
             />
             <KpiCard
-              label={t('谷值靶蛋白降解', 'Trough degradation')}
+              label={t('谷值靶蛋白降解', 'Minimum degradation')}
               value={`${res.troughTargetDegradationPct}%`}
               tone={res.troughTargetDegradationPct >= 80 ? 'emerald' : 'amber'}
-              sub={t('末 24 小时最低降解率', 'Minimum in final 24 h')}
+              sub={t('末 24 小时最低降解率', 'Lowest value in the final 24 h')}
             />
             <KpiCard
               label={t('峰值靶蛋白降解', 'Peak degradation')}

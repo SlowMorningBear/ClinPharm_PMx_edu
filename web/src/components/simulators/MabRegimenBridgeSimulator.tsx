@@ -42,7 +42,7 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('二房室 PopPK 模拟 ·', 'Two-compartment PopPK ·')} {refLabel} {t('与', 'vs')} {testLabel}
         </span>
@@ -97,7 +97,7 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
                 : t('至少一项比值超出本练习的范围', 'At least one ratio is outside the exercise range')}
             </div>
             <p className="mt-1 text-[11px] opacity-85">
-              {t('桥接与参考的 Cavg 比值须在 80–125%，Ctrough 比值 ≥75%，Cmax 比值 ≤220%。按未舍入值判断，阈值仅用于本练习。', 'Test/reference targets are 80–125% for Cavg, ≥75% for trough and ≤220% for peak. Decisions use unrounded ratios. Thresholds are for this exercise only.')}
+              {t('桥接与参考的 Cavg 比值须在 80–125%，Ctrough 比值 ≥75%，Cmax 比值 ≤220%。按未舍入值判断，阈值仅用于本练习。', 'Exercise limits for test/reference ratios are 80–125% for Cavg, ≥75% for trough and ≤220% for peak. Compare ratios before rounding.')}
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
             <div className="mb-2 text-xs font-semibold text-slate-700">
               {t('前 168 天（24 周）的浓度曲线 ·', 'First 168 days (24 weeks) ·')} {refLabel} {t('与', 'vs')} {testLabel}
             </div>
-            <p className="mb-2 text-xs text-slate-600">{t('从首次给药开始逐日取样，第 168 天不再加入新剂量。曲线末段可能尚未达到周期稳态。', 'Daily samples start at the first dose. No dose is added on day 168. The curve may still be approaching periodic steady state.')}</p>
+            <p className="mb-2 text-xs text-slate-600">{t('从首次给药开始逐日取样，第 168 天不再加入新剂量。曲线末段可能尚未达到周期稳态。', 'The daily series starts at the first dose. There is no dose on day 168. The profile may still be approaching periodic steady state.')}</p>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>

@@ -155,7 +155,7 @@ export const FribergMyeloSimulator: React.FC = () => {
       <div className="grid gap-3 sm:grid-cols-4">
         <Kpi label={t('中性粒细胞谷值 ANC Nadir', 'ANC nadir')} value={`${res.nadirAnc} ×10⁹/L`} tone={res.nadirAnc >= 1.0 ? 'good' : res.nadirAnc >= 0.5 ? 'warn' : 'bad'} />
         <Kpi label={t('达谷时间 (Time to Nadir)', 'Time to nadir')} value={`Day ${res.timeToNadir_days}`} />
-        <Kpi label={t('Grade 4 发生风险 (<0.5)', 'Grade 4 risk (<0.5)')} value={`${res.grade4RiskPct}%`} tone={res.grade4RiskPct <= 15 ? 'good' : res.grade4RiskPct <= 30 ? 'warn' : 'bad'} />
+        <Kpi label={t('Grade 4 发生风险 (<0.5)', 'Grade 4 risk (ANC <0.5 ×10⁹/L)')} value={`${res.grade4RiskPct}%`} tone={res.grade4RiskPct <= 15 ? 'good' : res.grade4RiskPct <= 30 ? 'warn' : 'bad'} />
         <Kpi label={t('双周期 ANC 课堂判定', 'Two-cycle ANC exercise')} value={res.scheduleSafe ? t('达到两项标准', 'Both criteria met') : t('未达到两项标准', 'One or both criteria missed')} tone={res.scheduleSafe ? 'good' : 'bad'} />
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
@@ -224,8 +224,8 @@ export const DOptimalFimSimulator: React.FC = () => {
           <div className="space-y-1.5">
             {(
               [
-                { id: 'NAIVE_SPARSE_3PT', label: t('Naive 3 点 (2, 4, 6 h) — 漏掉吸收与消除相', 'Naive · 3 samples (2, 4, 6 h), misses absorption and elimination phases') },
-                { id: 'D_OPTIMAL_4PT', label: t('D-Optimal 4 点 (0.5, 2.5, 8, 24 h) — 预设方案', 'D-optimal · 4 prespecified samples (0.5, 2.5, 8, 24 h)') },
+                { id: 'NAIVE_SPARSE_3PT', label: t('Naive 3 点 (2, 4, 6 h) — 漏掉吸收与消除相', 'Three samples (2, 4 and 6 h) · Limited early and late coverage') },
+                { id: 'D_OPTIMAL_4PT', label: t('D-Optimal 4 点 (0.5, 2.5, 8, 24 h) — 预设方案', 'D-optimal example · 4 fixed times (0.5, 2.5, 8 and 24 h)') },
                 { id: 'DENSE_REF_10PT', label: t('Dense 10 点基准 (0.25–24 h) — 密集采血', 'Dense reference · 10 samples (0.25–24 h)') },
               ] as const
             ).map((p) => (
@@ -287,8 +287,8 @@ export const DiseaseProgRtteSimulator: React.FC<{
     [mech, slope, effect, baseRate]
   );
 
-  const eventRate = <Kpi label={t('RTTE 年化事件率 (HR)', 'RTTE annual event rate (HR)')} value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />;
-  const eventBaseline = <Slider label={t('RTTE 基线年发作/出血率', 'Baseline annual event/bleeding rate')} value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />;
+  const eventRate = <Kpi label={t('RTTE 年化事件率 (HR)', 'Annualized event rate (HR)')} value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />;
+  const eventBaseline = <Slider label={t('RTTE 基线年发作/出血率', 'Baseline events or bleeds per year')} value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />;
   const rateHint = t('HR = 1 − 1.45 × 效应比例，年化率 = 基线率 × HR。', 'HR = 1 − 1.45 × effect fraction. Annual rate = baseline rate × HR.');
 
   if (view === 'events') {
@@ -311,9 +311,9 @@ export const DiseaseProgRtteSimulator: React.FC<{
   return (
     <div className="space-y-4">
       <div className={view === 'both' ? 'grid gap-3 sm:grid-cols-4' : 'grid gap-3 sm:grid-cols-3'}>
-        <Kpi label={t('12 月双盲期末差值 Δ', 'Month 12 blinded-phase Δ')} value={t(`${res.month12Delta} 分`, `${res.month12Delta} points`)} />
+        <Kpi label={t('12 月双盲期末差值 Δ', 'Group difference at month 12 (blinded)')} value={t(`${res.month12Delta} 分`, `${res.month12Delta} points`)} />
         <Kpi
-          label={t('24 月延迟启动后残余 Δ', 'Month 24 residual Δ')}
+          label={t('24 月延迟启动后残余 Δ', 'Remaining difference at month 24')}
           value={t(`${res.month24DelayedStartDelta} 分`, `${res.month24DelayedStartDelta} points`)}
         />
         <Kpi
@@ -339,7 +339,7 @@ export const DiseaseProgRtteSimulator: React.FC<{
             </button>
           </div>
           <Slider label={t('自然疾病进展斜率 α', 'Natural disease progression α')} value={slope} {...sliderDomains.disease_prog_rtte.slope} onChange={setSlope} />
-          <Slider label={mech === 'DISEASE_MODIFYING_SLOPE' ? t('药物效应强度（斜率减缓）', 'Effect (slowing of slope)') : t('对症强度（30% 对应 0.55 分偏移）', 'Symptom relief (30% shifts 0.55 points)')} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
+          <Slider label={mech === 'DISEASE_MODIFYING_SLOPE' ? t('药物效应强度（斜率减缓）', 'Effect (slowing of slope)') : t('对症强度（30% 对应 0.55 分偏移）', 'Symptom relief (30% gives a 0.55-point shift)')} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
           {view === 'both' && eventBaseline}
           <p className="text-xs text-slate-600">
             {t('残余差值为延迟组减早治组。0.25 分仅是练习阈值，不能证明疾病修饰。', 'Residual Δ equals delayed minus early treatment. The 0.25-point exercise threshold cannot prove disease modification.')}

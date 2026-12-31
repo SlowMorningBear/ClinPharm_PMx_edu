@@ -87,7 +87,7 @@
         "personaTitle": "Director Biopharmaceutics Statistics",
         "quoteEn": "Excised human skin has 35%–42% inter-donor CV! If we only run N = 12 donors in IVPT without paired within-donor matching and proper sample sizing, our 90% CI will be way too wide to ever fit inside [0.80, 1.25]!",
         "subtextZh": "统计总监直指离体皮肤供体间高变异陷阱，警告 12 例供体把握度严重不足。",
-        "validConcernZh": "必须在同一块供体皮肤上成对施加 Test 与 RLD（消除 ~45% 供体间基线渗透率差异），并结合 IVPT 2022 指南精准定标供体数（如 N=24–30）及必要时启用 SABE。",
+        "validConcernZh": "对同一供体的匹配皮片分别施用受试制剂和参比制剂，以减小约 45% 的供体间基线变异对比较的影响。参考 FDA 2022 年 IVPT 指南草案，论证供体数（本案举例 N=24–30）以及是否适合采用标度平均生物等效性方法。",
         "blindSpotZh": "不清楚如何将配对 IVPT 实测通量曲线与多层皮肤 PBPK（角质层→表皮→真皮）双向验证打通。"
       },
       {
@@ -105,7 +105,7 @@
         "label": "方案 A：直接带着 1.55× 高黏度批次做 12 名供体 IVPT 并硬申 Dermal PBPK VBE 豁免，靠调整皮肤扩散拟合参数让预测曲线贴合 RLD",
         "summaryZh": "不改 CMC 配方直接报批，试图通过模型调参抹平 1.55× 黏度差异。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "人为篡改皮肤参数掩盖 Q3 配方差异严重违背 FDA 2022 IVPT 指南与 Tsakalozou (2022) PBPK 审评准则，直接吃 CRL！",
+        "regulatoryRiskZh": "为掩盖 Q3 差异而人为调整皮肤参数会损害模型可信度，可能引发审评质疑。FDA 2022 年 IVPT 指南草案与 Tsakalozou 等（2022）的方法学论文并不能预判具体审评决定。",
         "scientificCritiqueZh": "设 12 名配对供体、CV 38%、配对相关系数 0.45，按本例对数正态近似，真皮 AUC 比约为 0.831，90% 区间约为 0.692–0.998，低于下限。实际区间取决于供体数据及配对设计。",
         "crossFunctionalImpactZh": "白白浪费 IVPT 经费与 1 年审评周期后被迫推倒重来。"
       },
@@ -356,7 +356,7 @@
               "id": "OPT_A",
               "label": "把 IVPT 试验改为贴膜完全密封（闭塞）防止乙醇挥发，强行让实验凑合静态模型假设",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "临床实际涂抹外用凝胶是非闭塞开放的，强行闭塞违背临床真实用法且过不了 FDA 2022 IVPT 指南审查。"
+              "rationaleZh": "本案的凝胶在临床使用时不封闭。采用封闭条件需论证其临床相关性，可参考 FDA 2022 年 IVPT 指南草案讨论。"
             },
             {
               "id": "OPT_B",
@@ -429,7 +429,7 @@
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 FDA 2022 IVPT 指南（G48）：在离体人皮 IVPT 试验中，必须先完成小规模先导试验（Pilot IVPT，n=4–6 供体）检验接收液漏槽条件（Sink Condition）、采样时长覆盖峰后衰减期以及分析方法 LLOQ 灵敏度，再锁定关键确证性 IVPT（Pivotal IVPT）方案。",
+        "provenanceBasisZh": "参考 FDA 2022 年 IVPT 指南草案（G48）。本案例拟先用 4–6 名供体的离体人皮进行先导试验，检查接收液是否满足漏槽条件、采样是否覆盖峰后下降期，以及分析方法的定量下限是否足够低，再确定关键确证性 IVPT 方案。供体数是教学假设。",
         "titleZh": "先导 IVPT（Pilot Study）揪出接收液非漏槽饱和与采样截断隐患，保护核心确证试验",
         "titleEn": "Pilot IVPT Study Preventing Receptor-Solution Sink Failure & Truncated Flux Tails",
         "triggerContextZh": "为赶时间，CRO 提议跳过 6 例先导 IVPT 直接开跑 N=28 关键确证 IVPT（采样仅到 24 小时且接收液用纯 PBS 缓冲液）——但 DERM-640 属亲脂分子，在纯 PBS 中溶解度极低！",
@@ -452,13 +452,13 @@
               "id": "OPT_A",
               "label": "坚持先跑 6 供体 Pilot IVPT（含原 1.55× 负对照批），核验增溶接收液漏槽条件（<10% 饱和度）、屏障完整性与 48h 完整峰-尾通量及实测供体 CV 后再定标 Pivotal 方案",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全遵循 FDA 2022 IVPT 指南的 Pilot → Pivotal 两步铁律：既确认漏槽与 48h 尾部捕获，又用实测 Pilot 变异精准定标最终供体样本量！"
+              "rationaleZh": "先导试验可检查漏槽条件及 48 小时内是否覆盖峰后下降期，用实测变异估计确证试验供体数。参考 FDA 2022 年 IVPT 指南草案，本案设计不代表统一强制要求。"
             },
             {
               "id": "OPT_B",
               "label": "同意跳过 Pilot 直接跑 28 供体关键研究，若 24h 还没达峰就靠数学外推补出后半段曲线",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 2022 IVPT 指南明文要求必须实测捕捉完整峰值 J_max 与下降支，禁止在未达峰的截断数据上硬外推报批！"
+              "rationaleZh": "参考 FDA 2022 年 IVPT 指南草案。未覆盖峰值的截断曲线无法实测 J_max 或描述峰后下降期，仅靠外推不足以支持申报。"
             },
             {
               "id": "OPT_C",

@@ -69,7 +69,7 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, recoilKidneyRedistPct: v }))}
           />
           <Slider
-            label={t('高 LET α 射线相对生物学效应 (RBE)', 'High-LET α relative biological effectiveness (RBE)')}
+            label={t('高 LET α 射线相对生物学效应 (RBE)', 'Relative biological effectiveness of high-LET α radiation')}
             value={inp.rbeFactor}
             {...sliderDomains.alpha_tat_recoil.rbeFactor}
             onChange={(v) => setInp((p) => ({ ...p, rbeFactor: v }))}
@@ -121,7 +121,7 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
                     stroke="#dc2626"
                     strokeDasharray="4 4"
                   />
-                  <Bar isAnimationActive={false} dataKey="parentDose_SvEq" stackId="a" name={t('母核保留或肿瘤净值', 'Retained parent or net tumor dose')} fill="#0284c7" radius={[0, 0, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="parentDose_SvEq" stackId="a" name={t('母核保留或肿瘤净值', 'Retained parent contribution or net tumor dose')} fill="#0284c7" radius={[0, 0, 0, 0]} />
                   <Bar isAnimationActive={false} dataKey="recoilDaughterDose_SvEq" stackId="a" name={t('反冲游离子体贡献', 'Free recoil daughters')} fill="#f43f5e" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

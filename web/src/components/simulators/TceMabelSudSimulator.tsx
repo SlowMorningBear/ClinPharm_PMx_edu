@@ -95,7 +95,7 @@ export const TceMabelSudSimulator: React.FC = () => {
               {t('分子与转化参数调优', 'Molecular and translational parameters')}
             </h4>
             <Slider
-              label={t('体外 MABEL EC10 浓度 (nM)', 'In vitro MABEL EC10 (nM)')}
+              label={t('体外 MABEL EC10 浓度 (nM)', 'In vitro EC10 for MABEL (nM)')}
               value={mabelIn.mabelConc_nM}
               {...sliderDomains.tce_mabel_sud.mabelConc_nM}
               onChange={(v) => setMabelIn((p) => ({ ...p, mabelConc_nM: v }))}
@@ -162,7 +162,7 @@ export const TceMabelSudSimulator: React.FC = () => {
 
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="mb-2 text-xs font-semibold text-slate-700">
-                {t('靶点占有率与三聚体钩状效应（横轴为 nM 浓度的常用对数）', 'Target occupancy and trimer hook effect (x-axis is log10 concentration in nM)')}
+                {t('靶点占有率与三聚体钩状效应（横轴为 nM 浓度的常用对数）', 'Target occupancy and trimer formation versus log10 concentration (nM)')}
               </div>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -244,7 +244,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 {t('IL-6 峰值相对降幅', 'Relative reduction in peak IL-6')} {sudRes.peakReductionPct}%
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                {t('比较两条曲线在 21 天模拟窗内各自的最高点。以直接全剂量峰值为基准，正值表示阶梯曲线峰值较低，负值表示较高。 首剂记作 Day 0，达到目标剂量后每 7 天重复。Day 21 取给药前值。峰值每 0.05 天计算一次，图中每 0.2 天取点。这项比较不能预测临床 CRS 风险。', 'Compare each peak over 21 days against the immediate full-dose peak. A positive value indicates a lower peak with step-up dosing, a negative value a higher one. Dosing starts on day 0 and repeats weekly at target dose. Day 21 is predose. Peaks are evaluated every 0.05 days, with points plotted every 0.2 days. This comparison cannot predict clinical CRS risk.')}
+                {t('比较两条曲线在 21 天模拟窗内各自的最高点。以直接全剂量峰值为基准，正值表示阶梯曲线峰值较低，负值表示较高。 首剂记作 Day 0，达到目标剂量后每 7 天重复。Day 21 取给药前值。峰值每 0.05 天计算一次，图中每 0.2 天取点。这项比较不能预测临床 CRS 风险。', 'Compare IL-6 peaks over 21 days. A positive reduction means a lower peak with step-up dosing than with immediate full dosing. A negative value means a higher peak. Dosing begins on day 0 and continues weekly once the target dose is reached. Day 21 is predose. Peaks use a 0.05-day grid and the plot uses 0.2-day intervals. These results cannot predict clinical CRS risk.')}
               </p>
             </div>
           </div>

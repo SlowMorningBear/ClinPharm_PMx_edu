@@ -109,8 +109,8 @@ export const FihStartingDoseSimulator: React.FC = () => {
           </div>
           <SliderRow label={t('动物 NOAEL / STD10 / HNSTD', 'Animal NOAEL / STD10 / HNSTD')} value={noael} {...sliderDomains.fih_starting_dose_translator.noael} onChange={setNoael} />
           <SliderRow label={t('FDA 2005 安全系数 SF', 'FDA 2005 safety factor SF')} value={sf} {...sliderDomains.fih_starting_dose_translator.sf} onChange={setSf} />
-          <SliderRow label={t('人源体外 MABEL EC20', 'In vitro human MABEL EC20')} value={ec20} {...sliderDomains.fih_starting_dose_translator.ec20} onChange={setEc20} />
-          <SliderRow label={t('人/动物靶点亲和力敏化比', 'Human/animal target affinity ratio')} value={affinityRatio} {...sliderDomains.fih_starting_dose_translator.affinityRatio} onChange={setAffinityRatio} />
+          <SliderRow label={t('人源体外 MABEL EC20', 'Human in vitro EC20 for MABEL')} value={ec20} {...sliderDomains.fih_starting_dose_translator.ec20} onChange={setEc20} />
+          <SliderRow label={t('人/动物靶点亲和力敏化比', 'Human-to-animal sensitivity ratio')} value={affinityRatio} {...sliderDomains.fih_starting_dose_translator.affinityRatio} onChange={setAffinityRatio} />
           <SliderRow label={t('预测人清除率 CL', 'Predicted human clearance CL')} value={clLhr} {...sliderDomains.fih_starting_dose_translator.clLhr} onChange={setClLhr} />
           <SliderRow label={t('分子量 MW', 'Molecular weight MW')} value={mwDa} {...sliderDomains.fih_starting_dose_translator.mwDa} onChange={setMwDa} />
         </div>
@@ -194,14 +194,14 @@ export const HumanPkPredictionSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            {t('多物种异速缩放（Mahmood RoE）与肝细胞 IVIVE 参数', 'Multispecies allometry (Mahmood RoE) and hepatocyte IVIVE')}
+            {t('多物种异速缩放（Mahmood RoE）与肝细胞 IVIVE 参数', 'Multispecies allometry (Mahmood’s rule of exponents) and hepatocyte IVIVE')}
           </div>
           <SliderRow label={t('大鼠清除率 CL (0.25 kg)', 'Rat clearance (0.25 kg)')} value={ratCl} {...sliderDomains.human_pk_ivive_allometry.ratCl} onChange={setRatCl} />
           <SliderRow label={t('食蟹猴清除率 CL (5 kg)', 'Cynomolgus clearance (5 kg)')} value={cynoCl} {...sliderDomains.human_pk_ivive_allometry.cynoCl} onChange={setCynoCl} />
           <SliderRow label={t('比格犬清除率 CL (10 kg)', 'Beagle clearance (10 kg)')} value={dogCl} {...sliderDomains.human_pk_ivive_allometry.dogCl} onChange={setDogCl} />
-          <SliderRow label={t('血浆游离分数比 fu_人/fu_猴', 'Unbound ratio fu,human / fu,monkey')} value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
+          <SliderRow label={t('血浆游离分数比 fu_人/fu_猴', 'Unbound fraction ratio (human/monkey)')} value={fuRatio} {...sliderDomains.human_pk_ivive_allometry.fuRatio} onChange={setFuRatio} />
           <SliderRow label={t('人肝细胞 CL_int,u', 'Human hepatocyte CL_int,u')} value={hepClint} {...sliderDomains.human_pk_ivive_allometry.hepClint} onChange={setHepClint} />
-          <SliderRow label={t('醛氧化酶（AO）情景系数', 'Aldehyde oxidase (AO) factor')} value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
+          <SliderRow label={t('醛氧化酶（AO）情景系数', 'Assumed AO correction factor')} value={aoFrac} {...sliderDomains.human_pk_ivive_allometry.aoFrac} onChange={setAoFrac} />
         </div>
 
         <div className="space-y-3 lg:col-span-8">
@@ -382,7 +382,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
 
           <div role="status" className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
             <p>{res.verdictZh}</p>
-            <p className="mt-1">{t('图中用首间隔 AUC × R_ac 与上限比较，计算前不舍入。单次 AUC₀–∞ 不能再乘 R_ac。固定阶梯未模拟 BOIN 决策、个体滴定或耐受性。', 'The chart compares first-interval AUC × R_ac with the cap before rounding. Do not multiply single-dose AUC₀–∞ by R_ac. Fixed dose steps omit BOIN decisions, individual titration and tolerability.')}</p>
+            <p className="mt-1">{t('图中用首间隔 AUC × R_ac 与上限比较，计算前不舍入。单次 AUC₀–∞ 不能再乘 R_ac。固定阶梯未模拟 BOIN 决策、个体滴定或耐受性。', 'Compare the unrounded product of first-interval AUC and R_ac with the cap. Applying R_ac to single-dose AUC₀–∞ would double-count the tail. The fixed sequence omits BOIN decisions, individual titration and tolerability.')}</p>
             {reference && (
               <p className="mt-1">
                 {t('第 1 队列的线性对照按 Q24H 校准。若剂量、F、CL 不变，稳态间隔 AUC 固定为', 'The linear reference for cohort 1 is calibrated to Q24H. Holding dose, F and CL constant fixes steady-state interval AUC at')} {reference.steadyIntervalAuc} µg·h/mL{t('。', '. At')}

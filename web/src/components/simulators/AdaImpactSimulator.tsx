@@ -32,9 +32,9 @@ export const AdaImpactSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('52 周纵向监测。模型每两周按时变清除率累积药物，假设 150 mg 皮下输入中的 65% 即刻吸收。', 'Over 52 weeks, the model accumulates drug every two weeks with time-varying clearance. It assumes immediate absorption of 65% of each 150 mg SC dose.')}
+          {t('52 周纵向监测。模型每两周按时变清除率累积药物，假设 150 mg 皮下输入中的 65% 即刻吸收。', 'Follow 150 mg SC doses every 2 weeks for 52 weeks. The model assumes immediate absorption of 65% of each dose and time-varying clearance.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ADA))}
@@ -51,19 +51,19 @@ export const AdaImpactSimulator: React.FC = () => {
             {t('免疫原性特征与检测药物耐受性', 'Immunogenicity and assay drug tolerance')}
           </h4>
           <Slider
-            label={t('ADA 清除率加速倍数 (高滴度≈3.5×)', 'ADA clearance multiplier (high titer ≈3.5×)')}
+            label={t('ADA 清除率加速倍数 (高滴度≈3.5×)', 'Clearance multiplier with ADAs (high titer ≈3.5×)')}
             value={inp.adaClMultiplier}
             {...sliderDomains.ada_clearance_impact.adaClMultiplier}
             onChange={(v) => setInp((p) => ({ ...p, adaClMultiplier: v }))}
           />
           <Slider
-            label={t('ADA 检出起病周次 (Onset)', 'Week of ADA detection')}
+            label={t('ADA 检出起病周次 (Onset)', 'Week ADAs first become detectable')}
             value={inp.adaOnsetWeek}
             {...sliderDomains.ada_clearance_impact.adaOnsetWeek}
             onChange={(v) => setInp((p) => ({ ...p, adaOnsetWeek: v }))}
           />
           <Slider
-            label={t('ADA 检测方法药物耐受性上限', 'ADA assay drug tolerance limit')}
+            label={t('ADA 检测方法药物耐受性上限', 'Drug tolerance limit of the ADA assay')}
             value={inp.assayDrugTolerance_ugMl}
             {...sliderDomains.ada_clearance_impact.assayDrugTolerance_ugMl}
             onChange={(v) => setInp((p) => ({ ...p, assayDrugTolerance_ugMl: v }))}
@@ -75,7 +75,7 @@ export const AdaImpactSimulator: React.FC = () => {
               onChange={(e) => setInp((p) => ({ ...p, isNeutralizing: e.target.checked }))}
               className="h-4 w-4 rounded accent-rose-600"
             />
-            {t('具备中和活性（NAb，直接阻断靶点结合）', 'Neutralizing activity (NAb blocks target binding)')}
+            {t('具备中和活性（NAb，直接阻断靶点结合）', 'Neutralizing antibodies block target binding')}
           </label>
 
           <div
@@ -92,7 +92,7 @@ export const AdaImpactSimulator: React.FC = () => {
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               )}
               {res.falseNegativeRiskAtWeek12
-                ? t(`存在药物干扰风险。W12 ADA− 参照谷浓 (${res.week12TroughAdaNeg_ugMl}) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`, `Possible drug interference. The week 12 ADA− reference trough (${res.week12TroughAdaNeg_ugMl}) exceeds assay tolerance (${inp.assayDrugTolerance_ugMl} µg/mL).`)
+                ? t(`存在药物干扰风险。W12 ADA− 参照谷浓 (${res.week12TroughAdaNeg_ugMl}) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`, `Possible drug interference. The week 12 ADA− reference trough (${res.week12TroughAdaNeg_ugMl} µg/mL) exceeds assay tolerance (${inp.assayDrugTolerance_ugMl} µg/mL).`)
                 : t(`W12 ADA− 参照谷浓未超过耐受性上限，仍需验证检测方法。`, 'The week 12 ADA− reference trough is within the tolerance limit. Assay validation is still needed.')}
             </div>
           </div>
@@ -102,13 +102,13 @@ export const AdaImpactSimulator: React.FC = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('W12 谷浓 (ADA-)', 'Week 12 trough (ADA−)')} value={`${res.week12TroughAdaNeg_ugMl} µg/mL`} tone="indigo" />
             <KpiCard label={t('W52 谷浓 (ADA+)', 'Week 52 trough (ADA+)')} value={`${res.week52TroughAdaPos_ugMl} µg/mL`} tone={res.week52TroughAdaPos_ugMl < 5 ? 'rose' : 'emerald'} />
-            <KpiCard label={t('W12 药效降幅 (ADA+)', 'Week 12 reduction (ADA+)')} value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub={t('第 12 周相对基线', 'Change from baseline at week 12')} />
-            <KpiCard label={t('W52 药效降幅 (ADA+)', 'Week 52 reduction (ADA+)')} value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub={t('第 52 周相对基线', 'Change from baseline at week 52')} />
+            <KpiCard label={t('W12 药效降幅 (ADA+)', 'Week 12 biomarker reduction (ADA+)')} value={`${res.week12BiomarkerRedPct}%`} tone="emerald" sub={t('第 12 周相对基线', 'Change from baseline at week 12')} />
+            <KpiCard label={t('W52 药效降幅 (ADA+)', 'Week 52 biomarker reduction (ADA+)')} value={`${res.week52BiomarkerRedPct}%`} tone={res.week52BiomarkerRedPct < 35 ? 'rose' : 'emerald'} sub={t('第 52 周相对基线', 'Change from baseline at week 52')} />
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              {t('52 周靶标抑制药效曲线（左轴 %）与血药谷浓度（右轴 µg/mL）对比', 'Target inhibition (left, %) and plasma trough (right, µg/mL) over 52 weeks')}
+              {t('52 周靶标抑制药效曲线（左轴 %）与血药谷浓度（右轴 µg/mL）对比', 'Target inhibition (%, left) and plasma trough concentration (µg/mL, right) over 52 weeks')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">

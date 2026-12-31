@@ -33,7 +33,7 @@ export const SirnaPkPdSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('360 天模拟中，右轴表示血浆浓度，左轴表示 LDL-C 相对基线的变化。 每次输入的血浆脉冲只计算到第 5 天。图中每 3 天和输入日取点，不能由曲线判断何时低于定量限。', 'Over 360 days, the right axis shows plasma concentration and the left shows LDL-C change from baseline. Plasma pulses are modeled for only 5 days per dose. The plot samples every third day and on dosing days, so it cannot establish when levels fall below the limit of quantification.')}
         </span>
@@ -83,8 +83,8 @@ export const SirnaPkPdSimulator: React.FC = () => {
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('血浆峰浓度', 'Peak plasma concentration')} value={`${res.plasmaCmax_ngMl} ng/mL`} tone="slate" sub={t(`模型半衰期 ${inp.plasmaHalfLife_hr} 小时`, `Modeled half-life ${inp.plasmaHalfLife_hr} hours`)} />
-            <KpiCard label={t('Day 180 LDL-C 降幅', 'LDL-C reduction at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Relative to baseline on day 180')} />
-            <KpiCard label={t('Day 360 LDL-C 降幅', 'LDL-C reduction at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Relative to baseline on day 360')} />
+            <KpiCard label={t('Day 180 LDL-C 降幅', 'LDL-C reduction at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Measured against the initial baseline')} />
+            <KpiCard label={t('Day 360 LDL-C 降幅', 'LDL-C reduction at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Measured against the initial baseline')} />
             <KpiCard label={t('时间平均 LDL-C 降幅', 'Time-averaged LDL-C reduction')} value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub={t('第 30 至 360 天的平均变化', 'Mean change over days 30–360')} />
           </div>
 

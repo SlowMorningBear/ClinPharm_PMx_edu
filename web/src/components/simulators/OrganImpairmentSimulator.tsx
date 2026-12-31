@@ -34,7 +34,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
           {t('比较肝肾功能变化时的总暴露比与游离暴露比。仅显示游离暴露比落在', 'Compare total and unbound exposure ratios in hepatic and renal impairment. The table shows the highest dose level with unbound ratio between')} {inp.efficacyFloorMultiplier}{t('× 至', '× and')} {inp.safetyCeilingMultiplier}{t('×（含边界）的最大匹配档位。无匹配仅表示题设档位均在窗外，不能据此判定临床禁忌。', '× inclusive. If none qualifies, all simulated levels are outside the window. This does not establish a contraindication.')}
         </span>
@@ -65,7 +65,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, fuNormal: v }))}
           />
           <Slider
-            label={t('重度肝/肾损游离分数 fu,impaired', 'Unbound fraction in severe impairment')}
+            label={t('重度肝/肾损游离分数 fu,impaired', 'Unbound fraction (fu) in severe impairment')}
             value={inp.fuImpaired}
             {...sliderDomains.organ_impairment_label.fuImpaired}
             onChange={(v) => setInp((p) => ({ ...p, fuImpaired: v }))}
@@ -111,7 +111,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   <th className="px-3 py-2">Total Ratio</th>
                   <th className="px-3 py-2">Unbound Ratio</th>
                   <th className="px-3 py-2">{t('模拟输入档位', 'Simulated level')}</th>
-                  <th className="px-3 py-2">{t('缩放后游离暴露比', 'Scaled unbound ratio')}</th>
+                  <th className="px-3 py-2">{t('缩放后游离暴露比', 'Dose-adjusted unbound AUC ratio')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

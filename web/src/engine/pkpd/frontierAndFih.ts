@@ -131,10 +131,10 @@ export function evaluateMcpModDoseFinding(input: McpModInput, t = sourceText): M
   }));
 
   const verdictZh = !reachesReference
-    ? t('最大理论对比未达演示参考线。仅展示信号最高的候选曲线，未启动剂量网格搜索。', 'The largest theoretical contrast falls below the illustrative reference. Only the candidate curve with the strongest signal is shown. The dose grid was not searched.')
+    ? t('最大理论对比未达演示参考线。仅展示信号最高的候选曲线，未启动剂量网格搜索。', 'No contrast reaches the reference line. Only the strongest candidate curve is shown. The dose grid was not searched.')
     : estimatedMed_mg === null
-      ? t('最大理论对比达到演示参考线，但模型平均曲线在 2–300 mg 网格内未达到目标差异。', 'The largest theoretical contrast reaches the illustrative reference, but the model-averaged curve never reaches the target difference on the 2–300 mg grid.')
-      : t(`最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`, `The largest theoretical contrast reaches the illustrative reference. The model-averaged curve first reaches the target difference at ${estimatedMed_mg} mg on the dose grid.`);
+      ? t('最大理论对比达到演示参考线，但模型平均曲线在 2–300 mg 网格内未达到目标差异。', 'A contrast reaches the reference line, but the model average misses the target difference at every dose on the 2–300 mg grid.')
+      : t(`最大理论对比达到演示参考线。模型平均曲线首次达到目标差异的网格点为 ${estimatedMed_mg} mg。`, `A contrast reaches the reference line. The model average first reaches the target difference at ${estimatedMed_mg} mg on the dose grid.`);
 
   return {
     maxMcpTStat: roundAtCutoff(maxMcpTStat, 2, contrastReference),
@@ -330,7 +330,7 @@ export function simulateVaccinePersistence(input: VaccinePersistenceInput, t = s
     '第 12 月模型估计防感染 ' + roundAtCutoff(veInfectionMonth12Pct, 1, 50) +
       '%、防重症 ' + veSevereMonth12Pct.toFixed(1) +
       '%。防感染指预防可检出感染。无法据此确定接种时间，模型也不能替代临床试验。',
-    `At month 12 the model estimates ${roundAtCutoff(veInfectionMonth12Pct, 1, 50)}% protection against detectable infection ` +
+    `At month 12, the model estimates ${roundAtCutoff(veInfectionMonth12Pct, 1, 50)}% protection against detectable infection ` +
     `and ${veSevereMonth12Pct.toFixed(1)}% against severe disease. These estimates cannot determine vaccination timing or replace clinical trials.`,
   );
 
@@ -562,7 +562,7 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput, t = sourceT
     '示例采用' + rule +
       '。药理量按 EC20 除以敏化比，再乘分子量、清除率与 24 小时计算。2 倍、3 倍等分支为课堂假设。' +
       '未刻画给药途径、局部分布或生物利用度，不能据此制定人体给药方案。',
-    `This example uses the ${rule} scenario. The pharmacology calculation divides EC20 by the sensitization ratio, ` +
+    `This example uses the ${rule} scenario. The pharmacology calculation divides EC20 by the assumed sensitivity ratio, ` +
     'then multiplies by molecular weight, clearance and 24 hours. Factors such as 2 and 3 are teaching assumptions. ' +
     'Route, local distribution and bioavailability are omitted. These calculations cannot establish a human dosing regimen.',
   );
@@ -692,7 +692,7 @@ export function simulateHumanPkPrediction(input: HumanPkPredInput, t = sourceTex
     comparison: [
       { method: t('朴素异速缩放', 'Simple allometry'), cl_Lhr: Number(simpleAllometryCl_Lhr.toFixed(2)) },
       { method: 'Mahmood RoE', cl_Lhr: Number(roeCorrectedCl_Lhr.toFixed(2)) },
-      { method: t('食蟹猴 fu 缩放', 'Cynomolgus fu'), cl_Lhr: Number(cynoFuScaledCl_Lhr.toFixed(2)) },
+      { method: t('食蟹猴 fu 缩放', 'Monkey fu scaling'), cl_Lhr: Number(cynoFuScaledCl_Lhr.toFixed(2)) },
       { method: t('肝细胞 IVIVE', 'Hepatocyte IVIVE'), cl_Lhr: Number(naiveIviveCl_Lhr.toFixed(2)) },
       { method: t('AO 校正情景', 'AO adjustment'), cl_Lhr: Number(aoAdjustedTrueCl_Lhr.toFixed(2)) },
     ],
@@ -775,7 +775,7 @@ export function simulateFihSadMadEscalation(input: FihSadMadInput, t = sourceTex
   const cap = `${input.noaelAucCap_ugHrMl} µg·h/mL`;
   const summary = {
     NONE_WITHIN: t(`全部 ${cohorts.length} 个模拟队列均超过设定上限 ${cap}，没有符合条件的队列。`, `All ${cohorts.length} simulated cohorts exceed the cap of ${cap}. None qualify.`),
-    SOME_WITHIN: t(`第 ${stoppingCohortIndex} 个模拟队列首次超过设定上限 ${cap}，共 ${qualifying.length} 个队列符合条件。`, `Cohort ${stoppingCohortIndex} is the first to exceed the cap of ${cap}. Qualifying cohorts · ${qualifying.length}.`),
+    SOME_WITHIN: t(`第 ${stoppingCohortIndex} 个模拟队列首次超过设定上限 ${cap}，共 ${qualifying.length} 个队列符合条件。`, `Cohort ${stoppingCohortIndex} is the first to exceed the cap of ${cap}. Cohorts within the limit · ${qualifying.length}.`),
     ALL_WITHIN: t(`全部 ${cohorts.length} 个模拟队列的暴露均未超过设定上限 ${cap}。`, `All ${cohorts.length} simulated cohorts stay at or below the exposure cap of ${cap}.`),
   };
   const trend = input.powerBeta > 1.25 ? t('暴露呈超比例增长。', ' Exposure increases more than proportionally with dose.') : input.powerBeta < 0.8 ? t('暴露呈亚比例增长。', ' Exposure increases less than proportionally with dose.') : '';

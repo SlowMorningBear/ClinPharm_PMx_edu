@@ -57,7 +57,7 @@ python3 scripts/check_visual.py dist --language en
 python3 scripts/check_visual.py dist --language zh
 ```
 
-`verify:all` validates the library and English text, runs 93 numerical comparisons between TypeScript and Python, checks open-source reproductions of the NONMEM examples, runs the unit tests, checks types and builds the site. [Maintaining the English edition](docs/engineering/localization.md) explains coverage, source changes and language-switch tests.
+`verify:all` validates the library and English text, runs 93 numerical comparisons between TypeScript and Python, checks open-source reproductions of the NONMEM examples, runs the unit tests, checks types and builds the site. The [clinical terminology review](docs/engineering/english-review.md) covers drug names, study assumptions and corrections shared by both languages. [Maintaining the English edition](docs/engineering/localization.md) explains coverage, source changes and language-switch tests.
 
 <details>
 <summary>Model checks, course code and evidence boundaries</summary>

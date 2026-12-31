@@ -883,8 +883,8 @@ export function simulateLocalPbbmIvptVbe(input: LocalPbbmIvptInput, t = sourceTe
     `按未舍入值，Jmax 点估计${jmaxPass ? '位于' : '超出'} [0.82, 1.22]，` +
       `真皮 AUC 的 90% 区间${aucCiPass ? '位于' : '超出'} [0.80, 1.25]。` +
       '此处假定供体内相关系数为 0.45，采用正态近似。两项课堂标准不能决定临床试验豁免。',
-    `Using unrounded values, the Jmax point estimate is ${jmaxPass ? 'within' : 'outside'} [0.82, 1.22] ` +
-    `and the 90% CI for dermal AUC is ${aucCiPass ? 'within' : 'outside'} [0.80, 1.25]. ` +
+    `Before rounding, the Jmax point estimate is ${jmaxPass ? 'within' : 'outside'} [0.82, 1.22] ` +
+    `and the 90% CI for the dermal AUC ratio is ${aucCiPass ? 'within' : 'outside'} [0.80, 1.25]. ` +
     'This exercise uses a normal approximation with a within-donor correlation of 0.45. These two criteria cannot establish eligibility for a clinical trial waiver.',
   );
 

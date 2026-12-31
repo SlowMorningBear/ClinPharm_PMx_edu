@@ -36,9 +36,9 @@ export const OptimusErSimulator: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。', 'Read the selected dose on the cards. The graph uses a fixed grid and may omit an intermediate input.')}
+          {t('请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。', 'Use the cards for the selected dose. The chart samples a fixed grid and may skip doses between grid points.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_OPT))}
@@ -67,7 +67,7 @@ export const OptimusErSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, d50Abs_mg: v }))}
           />
           <Slider
-            label={t('疗效半数暴露 EC50,eff', 'Half-maximal efficacy exposure EC50,eff')}
+            label={t('疗效半数暴露 EC50,eff', 'Exposure at half-maximal efficacy (EC50,eff)')}
             value={inp.ec50Eff_ugHrMl}
             {...sliderDomains.optimus_er_tradeoff.ec50Eff_ugHrMl}
             onChange={(v) => setInp((p) => ({ ...p, ec50Eff_ugHrMl: v }))}
@@ -99,13 +99,13 @@ export const OptimusErSimulator: React.FC = () => {
               sub={t(`饱和上限 ${inp.aucMax_ugHrMl}`, `Saturation limit ${inp.aucMax_ugHrMl}`)}
             />
             <KpiCard
-              label={t('预测客观缓解率 ORR', 'Predicted response rate (ORR)')}
+              label={t('预测客观缓解率 ORR', 'Predicted objective response rate (ORR)')}
               value={`${res.selectedPoint.orrPct}%`}
               tone="emerald"
               sub={t(`Emax 参数 ${inp.emaxOrrPct}%`, `Emax parameter ${inp.emaxOrrPct}%`)}
             />
             <KpiCard
-              label={t('预测 Grade ≥3 AE', 'Predicted grade ≥3 AEs')}
+              label={t('预测 Grade ≥3 AE', 'Predicted grade ≥3 AE risk')}
               value={`${res.selectedPoint.grade3AePct}%`}
               tone={res.selectedPoint.grade3AePct > 35 ? 'rose' : 'amber'}
               sub={t('系统暴露 + 局部 GI 负荷', 'Systemic exposure + local GI burden')}
