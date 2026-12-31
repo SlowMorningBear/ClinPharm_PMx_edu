@@ -40,17 +40,17 @@
     "recipient": "Lead Clinical Pharmacologist, Biostatistics Director, Regulatory Affairs Lead",
     "subject": "PKC-109 covariate review for the NDA. Should age and sex influence dosing?",
     "timestamp": "Wed 4:00 PM EST • Pre-NDA PopPK Modeling Freeze",
-    "urgencyTag": "PopPK Covariate & Labeling Decision",
+    "urgencyTag": "群体药代动力学协变量筛选",
     "bodyEn": "Hi ClinPharm,\n\nWe pooled 3,600 PK observations from 420 participants across Phases 1–3 for the oral CNS compound PKC-109 (50 mg once daily). The one-compartment model with additive error shows a U-shaped trend in CWRES over time and increasing residual spread at high concentrations.\n\nWe ran stepwise covariate modeling before resolving those trends. Using nominal p < 0.05 in both directions, we retained five terms on apparent clearance. The reported decreases in OFV were 48 for body weight, 14 for sex, 12 for age, 7.2 for baseline ALT and 5.1 for formulation batch. The model suggests 7% lower CL/F in women and 9% lower CL/F at 75 versus 45 years. Both nominal p values are below 0.001.\n\nCan we defend different doses for women and older adults? Please review the base model, weight adjustment, selection process and the evidence for a clinically meaningful change in exposure.",
     "walkthroughZh": "初筛发现 5 个候选协变量。性别和年龄的名义 p 值均小于 0.001，但基础模型残差随时间和浓度变化。先检查模型结构、吸收过程和残差模型的假设，再评估两组体重分布的重叠程度，以及调整协变量后清除率差异是否稳定。420 人的项目情景、模拟器中的固定森林图和另行生成的 300 人拟合练习使用不同的数据。",
     "assetProfile": [
       {
-        "label": "Asset & Dataset",
+        "label": "Candidate and Dataset",
         "value": "PKC-109 (Oral CNS Small Molecule, 50 mg QD; N = 420 Subjects, 3,600 PK Observations)"
       },
       {
-        "label": "Base Model Defects",
-        "value": "1-CMT + Pure Additive Error -> Clear CWRES Smile & Heteroscedastic Residual Fan"
+        "label": "Base model diagnostics",
+        "value": "One-compartment model with additive error. CWRES show curvature over time and increasing spread across predictions."
       },
       {
         "label": "Naive SCM Settings",
@@ -105,7 +105,7 @@
         "summaryZh": "比较结构和残差假设，引入体重缩放，再按暴露变化与治疗窗复核筛选结果。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "预设筛选规则，保留假设诊断及敏感性分析，避免用显著性代替临床判断。",
-        "scientificCritiqueZh": "结构偏差会被协变量吸收。体重与性别也可能相关，应检查共线性并给出效应区间。",
+        "scientificCritiqueZh": "协变量效应可能部分反映结构模型偏差。体重与性别也可能相关，需检查共线性并报告效应估计区间。",
         "crossFunctionalImpactZh": "由建模团队量化不确定性，临床团队结合暴露反应解释其意义。"
       },
       {
@@ -161,7 +161,7 @@
           "startZh": "载入本案参数，确认起点为 1-CMT、普通一阶 Ka、纯加和残差和单峰 η。",
           "stepsZh": [
             "记下初始 OFV 和 ΔOFV。每次切换都保留上一步的选择。",
-            "先选「2-CMT（双指数）」，再选「比例+加和 (Prop)」。每步记录 OFV 和 ΔOFV，另算当前 OFV 减去上一步 OFV 的差值。",
+            "先选「二房室（双指数）」，再选「比例误差与加和误差」。每步记录 OFV 和 ΔOFV，另算当前 OFV 减去上一步 OFV 的差值。",
             "再依次选择「ALAG / Transit」和「$MIX 慢代谢亚群」，补齐两步的记录。点击「载入本案参数」，检查 ΔOFV 是否归零。"
           ],
           "checks": [
@@ -219,7 +219,7 @@
           "stepsZh": [
             "找出 Age 75 yr、Female Sex 和 CYP2D6 PM 三行。对每一行记录 90% 区间是否包含 1，是否完全在参考带内。",
             "单独读取年龄行的示例 p 值，判断它是否小于 0.01。",
-            "切换到「2-CMT（双指数）」后回看三行，判断表格是否来自本次模型切换。"
+            "切换到「二房室（双指数）」后回看三行，判断表格是否来自本次模型切换。"
           ],
           "checks": [
             {
@@ -280,7 +280,7 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "先检查结构、残差与协变量模型的拟合和预测性，再将各亚群暴露区间与临床相关界值比较。统计显著性和常规生物等效区间都不能单独决定是否调整剂量。",
+    "executiveSummaryZh": "先检查结构模型、残差模型和协变量模型的拟合及预测表现，再将亚组暴露区间与有临床意义的界值比较。单凭统计显著性或常规生物等效性界限均无法决定是否调整剂量。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步　核对基础模型与数据",

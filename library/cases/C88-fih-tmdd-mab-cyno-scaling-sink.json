@@ -38,22 +38,22 @@
     "artifactType": "TEAM_DECK",
     "sender": "Executive Director Preclinical DMPK & FIH Study Lead",
     "recipient": "Principal Pharmacometrician & SNK-880 Development Committee",
-    "subject": "SNK-880 Pre-IND Human PK & FIH Dose Range Conflict: Linear Scaling Predicts 30 mg Saturation vs TMDD Sink Black Hole Below 300 mg",
+    "subject": "SNK-880 exposure projections with linear and target-mediated clearance",
     "timestamp": "Mon 10:30 AM EST • Pre-IND Design Freeze",
-    "urgencyTag": "FIH Cohort Design",
-    "bodyEn": "Team,\n\nWe need to resolve an alarming 10-fold divergence in our SNK-880 (anti-membrane receptor IgG4 antagonist mAb) human PK projections before locking the FIH SAD protocol and IND Module 2.7.2:\n\n1. In our cynomolgus monkey single-dose PK study (1, 5, 30 mg/kg IV), clearance dropped 11-fold with increasing dose: 45 mL/day/kg at 1 mg/kg (t1/2 = 1.4 days) -> 14 mL/day/kg at 5 mg/kg -> 4.2 mL/day/kg at 30 mg/kg (t1/2 = 14.2 days). Clearly massive TMDD!\n2. DMPK's initial human PK projection took the 30 mg/kg linear cyno CL (scaled with BW^0.85 -> human CL = 0.24 L/day) and recommended FIH SAD cohorts of 3, 10, 30, 100, and 300 mg IV, assuming standard mAb PK sampling (Day 1, 7, 14, 28, 56).\n3. However, Translational Biology just reported that human target-positive myeloid/immune cells express ~2.2-fold higher receptor density (R0) than cynomolgus monkeys, with rapid internalization (t1/2,int ~ 4 hours). If the human antigen sink is that huge, 3, 10, and 30 mg could be wiped out within 12–24 hours (zero PK data on Day 7!) while 300 mg might still fail to saturate the target for 14 days!\n\nCan Pharmacometrics build a cross-species QSS-TMDD model to reconcile linear vs nonlinear scaling, redesign the FIH dose ladder and sampling schedule, and establish our target saturation threshold?",
+    "urgencyTag": "靶介导的清除",
+    "bodyEn": "Team,\n\nWe need to resolve a tenfold difference in our SNK-880 (anti-membrane receptor IgG4 antagonist mAb) human PK projections before locking the FIH SAD protocol and IND Module 2.7.2:\n\n1. In our cynomolgus monkey single-dose PK study (1, 5, 30 mg/kg IV), clearance dropped 11-fold with increasing dose: 45 mL/day/kg at 1 mg/kg (t1/2 = 1.4 days) -> 14 mL/day/kg at 5 mg/kg -> 4.2 mL/day/kg at 30 mg/kg (t1/2 = 14.2 days). This suggests target-mediated drug disposition (TMDD).\n2. DMPK's initial human PK projection took the 30 mg/kg linear cyno CL (scaled with BW^0.85 -> human CL = 0.24 L/day) and recommended FIH SAD cohorts of 3, 10, 30, 100, and 300 mg IV, assuming standard mAb PK sampling (Day 1, 7, 14, 28, 56).\n3. However, Translational Biology just reported that human target-positive myeloid/immune cells express ~2.2-fold higher receptor density (R0) than cynomolgus monkeys, with rapid internalization (t1/2,int ~ 4 hours). Check whether concentrations after 3, 10 and 30 mg could fall below quantification within 12–24 hours, before the day 7 sample. Would 300 mg sustain target saturation for 14 days?\n\nCan Pharmacometrics build a cross-species QSS-TMDD model to reconcile linear vs nonlinear scaling, redesign the FIH dose ladder and sampling schedule, and establish our target saturation threshold?",
     "walkthroughZh": "绘制清除率与浓度的关系图，检查参数间的相关性。多次给药数据能否区分线性消除与可饱和消除？核对基线靶点浓度 R0、内化速率和中央室容积的单位，再比较高低靶点负荷下预测的游离药物暴露。",
     "assetProfile": [
       {
-        "label": "Asset & Target Profile",
+        "label": "Candidate and Target Profile",
         "value": "SNK-880 • Anti-Membrane Receptor IgG4 Antagonist mAb (High-Density Myeloid/Immune Sink)"
       },
       {
-        "label": "Cyno Nonlinear PK",
+        "label": "Monkey Nonlinear PK",
         "value": "CL = 45 mL/d/kg (1 mg/kg) → 14 (5 mg/kg) → 4.2 mL/d/kg (30 mg/kg, Linear Floor)"
       },
       {
-        "label": "Human vs Cyno Target Biology",
+        "label": "Human vs Monkey Target Biology",
         "value": "Human R0 ≈ 2.2× Cyno R0 (~18 nM effective pool) • Fast Internalization k_int ≈ 0.17 hr⁻¹ (t1/2 ≈ 4 h)"
       },
       {
@@ -62,7 +62,7 @@
       },
       {
         "label": "Predicted Human Sink Capacity",
-        "value": "Vmax = R0 · k_int · V1 · MW ≈ 18–26 mg/day (Non-Linear Sink Dominates Below ~300 mg!)"
+        "value": "Vmax = R0 · k_int · V1 · MW ≈ 18–26 mg/day (Non-Linear Sink Dominates Below ~300 mg)"
       },
       {
         "label": "Regulatory Benchmark",
@@ -113,8 +113,8 @@
         "summaryZh": "放弃临床前机制 TMDD 外推，沿用线性单抗模板硬闯 FIH，指望事后补救。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "明知食蟹猴清除率随剂量变化达 11 倍却仅交线性外推模型，容易遭 FDA OCP 在 Pre-IND 质疑低剂量采样盲区与最高剂量 300 mg 无法实现靶点饱和的方案缺陷。",
-        "scientificCritiqueZh": "在 2.2 倍人体沉没池下，3–30 mg 会在 24–72 小时跌破定量下限导致第 7 天全员 BLQ，而 300 mg 谷值 RO 远低于 85%，被迫中期大修方案补加 600–1200 mg 队列延误 9 个月。",
-        "crossFunctionalImpactZh": "前端省了两周建模工夫，却让临床运营在无效 BLQ 队列与方案修正（Protocol Amendment）上白烧数百万美元。"
+        "scientificCritiqueZh": "若人体基线靶点丰度为猴的 2.2 倍，需检验 3–30 mg 后浓度是否会在 24–72 h 内低于定量下限、第 7 天能否定量，以及 300 mg 的谷值占有率能否达到 85%。增加 600–1,200 mg 队列的情景可能多耗 9 个月，仍需独立的安全性依据。",
+        "crossFunctionalImpactZh": "节省两周建模时间的代价可能是低剂量样本无法定量、需要修订方案。本案估计相关临床费用可能达数百万美元。"
       },
       {
         "id": "OPT_B",
@@ -122,8 +122,8 @@
         "summaryZh": "把非线性低剂量表观清除误当作恒定线性清除来外推，并贸然跳过低剂量直接 300 mg 高起点起跳。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "将低剂量清除率作为常数，可能低估靶点饱和后的暴露。应对不同饱和浓度和线性清除假设做敏感性分析，再比较预测暴露与毒理覆盖。",
-        "scientificCritiqueZh": "彻底违背 TMDD 饱和动力学规律：低剂量表观清除率不可外推至高剂量，且在未校验人体真实 R0 前直接 300 mg 起步丧失所有安全冗余。",
-        "crossFunctionalImpactZh": "制造极高的急性临床安全事故与 IND 暂停风险，毒理与法规团队坚决否决。"
+        "scientificCritiqueZh": "随着靶点介导的消除趋于饱和，表观清除率会下降。直接用低剂量清除率推算 300 mg 的暴露可能低估首剂风险，需评估人体 R0 的不确定性。",
+        "crossFunctionalImpactZh": "毒理与法规团队需核对 300 mg 下的暴露范围，明确哪些急性风险需要额外监测或调整起始剂量。"
       },
       {
         "id": "OPT_C",
@@ -131,8 +131,8 @@
         "summaryZh": "引入基础非线性模型却忽略了人体 2.2 倍受体密度差异，且仅测总药、不设高剂量封顶与游离药/RO 监测。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "未纳入已知的人体 2.2× 靶点表达差异会令 300 mg 最高剂量仍偏低；且单测总药（含与游离受体/脱落靶点结合的无活性复合物）无法真实刻画有效游离药与沉没耗竭。",
-        "scientificCritiqueZh": "浪费了转化团队宝贵的人源 R0/k_int 实测数据，且缺少 1000–1500 mg 预授权高剂量上限导致后续必走方案大修。",
-        "crossFunctionalImpactZh": "在 Phase 1 中段卡死在 300 mg 天花板，既无法确认完整线性过渡段也无法支撑 Phase 2 饱和剂量选择。"
+        "scientificCritiqueZh": "应纳入人体 R0 和内化速率常数的实测资料。是否需要探索 1,000–1,500 mg 取决于早期 PK、占有率和安全性，不能预先认定该剂量范围可用。",
+        "crossFunctionalImpactZh": "若 300 mg 下靶点介导的消除尚未饱和，一期数据可能难以刻画向线性 PK 的过渡，二期选量仍有不确定性。"
       },
       {
         "id": "OPT_D",
@@ -262,12 +262,12 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "在多剂量 PK 中分开估计线性与饱和清除，检查参数相关性。",
+        "detailZh": "利用多个剂量水平的 PK 数据分别估计线性与可饱和的消除过程，检查参数估计值之间的相关性。",
         "deliverable": "Cynomolgus QSS-TMDD Population PK/RO Model Report"
       },
       {
         "stepTitle": "比较定量情景",
-        "detailZh": "核对 R0、内化率、中央容积和单位转换，比较高低靶点负荷的暴露差异。",
+        "detailZh": "核对 R0、内化速率常数、中央室容积和单位换算，比较高低靶点负荷下的暴露。",
         "deliverable": "Cross-Species Mechanistic TMDD Translation Package (IND Module 2.7.2)"
       },
       {
@@ -298,14 +298,14 @@
       },
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "劝阻临床 VP 直接 300 mg 冒险起步，同时用预授权 1,200 mg 上限与早期加速爬坡打消低剂量耗时的顾虑",
+        "objectiveZh": "比较从 300 mg 起始与早期加速递增的风险，另行论证拟议的 1,200 mg 上限。",
         "whatToSayEn": "Starting at 300 mg leaves us exposed if human R0 turns out lower than in vitro estimates — clearance would drop 10-fold right out of the gate. Instead, starting safely at 15 mg with accelerated 3-fold jumps through the sub-saturation zone and pre-authorizing up to 1,200 mg in Protocol v1.0 gets us to >90% target saturation faster without risking a Hold or a 6-month protocol amendment.",
         "whyItWorksZh": "用「免除 IND 暂停 + 免除中途 6 个月方案大修」的双重时间红利直接说服临床负责人。",
         "pitfallToAvoidZh": "不要只在口头上承诺「以后不够高再修方案」，必须把 1,200 mg 预授权上限一次性写进初版 IND 方案。"
       },
       {
         "group": "Bioanalytical",
-        "objectiveZh": "锁定游离药高敏分析口径与前 72 小时加密采血窗口",
+        "objectiveZh": "明确游离药物检测的灵敏度要求及前 72 小时的密集采样安排。",
         "whatToSayEn": "Below 100 mg, TMDD drives effective half-life down to ~18–36 hours, so we need dense PK draws at 2h, 6h, 12h, 24h, 48h, and 72h paired with validated free-drug ELISA and whole-blood RO flow cytometry to capture the inflection knee before samples drop BLQ.",
         "whyItWorksZh": "说明低剂量给药后前 72 小时的采样如何帮助估计人体 Vmax 和 Kss，便于生物分析与临床运营团队提前准备采血包。",
         "pitfallToAvoidZh": "区分总药与游离药检测，注明 QSS-TMDD 模型所需的游离药检测方法及捕获表位。"
@@ -315,7 +315,7 @@
       "title": "Cross-Species QSS-TMDD Scaling & FIH Bidirectional Sensitivity Envelope Memo",
       "templateType": "Pre-IND Modeling & FIH Protocol Justification",
       "contentEn": "SNK-880 · Target-mediated clearance review\n\nLow concentrations give an apparent clearance close to linear clearance plus Vmax/Kss. As concentrations rise, elimination through the saturable pathway approaches its maximum rate.\n\nEvaluate target expression and internalization separately. Include low-sink scenarios in the upper exposure bound and check early concentration and occupancy results before refining the range.",
-      "usageNotesZh": "用于 Pre-IND 内部决策锁版与 IND Module 2.7.2 提交，清晰展示线性/非线性解耦外推逻辑及上下双向灵敏度护栏。"
+      "usageNotesZh": "为 Pre-IND 讨论和 IND 模块 2.7.2 准备方法摘要。分开说明线性与饱和清除的外推方法，比较参数取值偏高和偏低时的预测。"
     }
   },
   "programDossier": {

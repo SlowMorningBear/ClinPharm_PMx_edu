@@ -40,7 +40,7 @@
     "recipient": "Principal Clinical Pharmacologist & FIH Protocol Team",
     "subject": "CNX-770 Global US/EU FIH Umbrella Protocol Lock: Cutting Sentinel Dosing & Overlapping MAD to Save 10 Weeks",
     "timestamp": "Tue 10:30 AM EST • FIH Protocol Freeze",
-    "urgencyTag": "EU CTA / US IND Sync",
+    "urgencyTag": "整合式 I 期试验",
     "bodyEn": "Team,\n\nTo hit our Series C milestone in 11 months, we designed CNX-770 (first-in-class CNS small molecule with high brain penetration Kp,uu = 0.85, predicted human t1/2 = 24 hr, and suspected saturable CYP elimination at higher doses) as a single Integrated Umbrella FIH Protocol (Part A: SAD; Part B: 14-day MAD; Part C: Food Effect; Part D: Elderly).\n\nTwo major efficiency proposals are on the table for today's freeze:\n1. ClinOps wants to REMOVE sentinel dosing (1 active + 1 placebo staggered by 48h) from all SAD cohorts except Cohort 1, and dose all 8 subjects simultaneously on Day 1 to cut CRU confinement scheduling by 4 weeks.\n2. Clinical Development proposes starting Part B MAD Cohort 1 (30 mg QD) immediately after SAD Cohort 3 (30 mg single dose) completes 72-hour clinical safety observation — WITHOUT waiting for bioanalytical PK turnaround ('if 30 mg single dose had zero AEs, 30 mg QD must be safe!'), and escalating MAD in fixed 2.5x jumps up to the rat/dog NOAEL exposure cap.\n\nWill EMA/EU CTIS and FDA accept these shortcuts, or are we walking straight into a BIA 10-2474-style regulatory rejection and safety catastrophe?",
     "walkthroughZh": "列出潜在不良事件及其可能出现的时段，据此复核哨兵给药的观察间隔。预先规定暂停、恢复和外部复核的条件。启动下一队列前，检查届时实际可获得的安全性、PK 和 PD 数据。若证据不足，应推迟启动。",
     "assetProfile": [
@@ -86,7 +86,7 @@
         "personaTitle": "VP CNS Clinical Development",
         "quoteEn": "Bioanalytical turnaround takes 10 business days! If SAD 30 mg single dose is spotless after 72 hours clinically, let's immediately start MAD 30 mg QD in parallel and keep fixed 2.5x escalation jumps so we don't sit around waiting on PK spreadsheets.",
         "subtextZh": "临床 VP 用「单次无 AE」替代实测 PK 检验，低估了 24h 半衰期蓄积叠加超比例非线性的爆炸威力。",
-        "validConcernZh": "常规生物分析回传过慢（10 个工作日）确实会拖慢 SAD→MAD 的衔接速度。",
+        "validConcernZh": "常规生物分析需 10 个工作日出具结果，可能延迟从 SAD 到 MAD 的过渡。",
         "blindSpotZh": "单次 30 mg 的安全观察不足以支持每日重复 14 天。按面板假设，半衰期和间隔均为 24 h 时，稳态间隔 AUC 是首间隔的 2 倍。仍须核查单剂总暴露和重复给药后的清除变化。"
       },
       {
@@ -94,8 +94,8 @@
         "personaTitle": "Director DMPK",
         "quoteEn": "In cynomolgus monkey we saw clear supra-proportional AUC increases above 15 mg/kg (power exponent beta ~ 1.35) due to CYP3A4 saturation. If human PK behaves similarly, a blind 2.5x MAD dose jump would trigger a 3.5x exposure explosion overnight!",
         "subtextZh": "DMPK 总监亮出食蟹猴高剂量超比例非线性（β ≈ 1.35）的铁证，警示机械 2.5× 阶梯爬坡的巨大悬崖风险。",
-        "validConcernZh": "一旦人体也出现 β > 1.25 的超比例暴露攀升，必须立刻收紧爬坡步长并受控于 GLP NOAEL 暴露封顶。",
-        "blindSpotZh": "需要把 DMPK 的非线性预警翻译成方案正文里白纸黑字、可自动执行的「动态爬坡步长表与停药数学阈值」。"
+        "validConcernZh": "若剂量–暴露幂指数 β 超过本案设定的 1.25，应复核剂量增幅，检查预测暴露是否可能超过按 GLP 研究 NOAEL 设定的上限。",
+        "blindSpotZh": "将非线性 PK 的预警条件写入方案。明确何时缩小剂量增幅、暂停给药或提交安全审查委员会复核。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -103,7 +103,7 @@
         "quoteEn": "Given the experience with BIA 10-2474, I expect close scrutiny of this integrated protocol. We need to explain sentinel dosing, the evidence required before opening each study part and our exposure limits. Otherwise we risk objections during EU review.",
         "subtextZh": "法规负责人认为，集成式方案可通过欧盟 CTIS 提交审评，需清楚预设各部分启动条件、哨兵安排和暴露上限。",
         "validConcernZh": "避免欧盟 CTA 遭拒导致欧美同步申报被迫延期 3–4 个月。",
-        "blindSpotZh": "需要临床药理把四合一各模块（SAD / MAD / Food / Elderly）的精确交错启动门槛画成清晰流程图写入方案。"
+        "blindSpotZh": "在方案中用流程图列出 SAD、MAD、食物效应和老年人队列的启动条件，注明每次审查时必须具备的数据。"
       }
     ],
     "options": [
@@ -131,7 +131,7 @@
         "summaryZh": "出于对欧盟审评的过度恐惧而彻底退回老旧的纯串行单模块申报模式。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "EMA 2017 年指南讨论了集成式 FIH 方案的设计条件。若能充分控制风险，可评估是否有必要拆分为 4 次独立申报。",
-        "scientificCritiqueZh": "放弃交错重叠机制拉长研发周期 7–9 个月，且 4 个独立试验分别建库招募大幅增加跨研究间人群与批次变异。",
+        "scientificCritiqueZh": "本例估计分成 4 项独立试验会延长 7–9 个月。分别招募和使用不同批次也可能增加研究间变异。",
         "crossFunctionalImpactZh": "直接击穿公司 11 个月 Series C 融资里程碑，造成逾 $250 万额外 CRO 运营成本与融资危机。"
       },
       {
@@ -151,12 +151,12 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 单次观察能替代重复输入审查吗？",
-        "instructionZh": "载入本案参数。选择 2× 标准翻倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。读 R_ac 和首个超限队列编号。按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。",
+        "instructionZh": "载入本案参数。选择 剂量逐次加倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。读 R_ac 和首个超限队列编号。按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。",
         "takeawayZh": "模型没有首名受试者的观察、事件时点或审查等待期，不能用数值越线代替哨兵观察。",
         "task": {
           "id": "C77-E1",
           "simulatorType": "fih_sad_mad_escalation",
-          "startZh": "载入本案参数。选择 2× 标准翻倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。",
+          "startZh": "载入本案参数。选择 剂量逐次加倍，起始 10 mg，保留 β 1.35、半衰期 24 h、MAD Q24H、Cap 350 µg·h/mL。",
           "stepsZh": [
             "读 R_ac 和首个超限队列编号。",
             "按第三个输入 40 mg 手算首个间隔指标 1.8 × 40^1.35，再乘 R_ac 得稳态间隔指标。对比两者与 Cap 的位置。"
@@ -195,7 +195,7 @@
       },
       {
         "title": "实验 2 · 收窄步长后应重读哪两张卡？",
-        "instructionZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。按预设「改良斐波那契」读首个超限队列及未超限最高量。仅切到「2× 标准翻倍」并重读。指出两个方案中的第 4 队列能否直接配对。",
+        "instructionZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。按预设「改良斐波那契」读首个超限队列及未超限最高量。仅切到「剂量逐次加倍」并重读。指出两个方案中的第 4 队列能否直接配对。",
         "takeawayZh": "方案中各部分的启动条件还取决于实际数据。换一组剂量点并没有模拟食物效应或老年亚组。",
         "task": {
           "id": "C77-E2",
@@ -203,7 +203,7 @@
           "startZh": "载入本案参数。恢复起始 5 mg、β 1.35、Q24H 和 350 µg·h/mL 上限。",
           "stepsZh": [
             "按预设「改良斐波那契」读首个超限队列及未超限最高量。",
-            "仅切到「2× 标准翻倍」并重读。指出两个方案中的第 4 队列能否直接配对。"
+            "仅切到「剂量逐次加倍」并重读。指出两个方案中的第 4 队列能否直接配对。"
           ],
           "checks": [
             {
@@ -260,7 +260,7 @@
       {
         "language": "R (nlme/lme4)",
         "title": "FIH SRC 实时 72h PK 幂模型非线性诊断与交错式 MAD 准入暴露封顶校验脚本",
-        "purposeZh": "比较每个队列的首间隔及稳态间隔 AUC，检查首个超限位置。面板没有模拟哨兵等待时间。 脚本中的参数为示例，须先核对与面板的差异。",
+        "purposeZh": "R 脚本用 10–80 mg 单剂 AUC₀–∞ 拟合幂模型，按暴露增幅不超过 2 倍和上限 350 µg·h/mL 估算下一剂量的范围。对每日 30 mg，按线性叠加估计稳态间隔 AUC，蓄积比另列。面板则从首间隔 AUC 出发。两者均未模拟哨兵观察时长。",
         "code": "# Real-time FIH SRC Power Model & EMA 2017 Exposure Cap Gate\nsad_dat <- data.frame(\n  dose_mg = c(10, 20, 40, 80),\n  auc_inf = c(18.5, 45.2, 114.0, 288.5),  # ug*h/mL observed mean\n  t_half  = c(22.0, 23.5, 24.5, 26.0)     # hr\n)\n\n# 1. Fit power model log(AUC) = log(alpha) + beta * log(Dose)\nfit <- lm(log(auc_inf) ~ log(dose_mg), data = sad_dat)\nalpha <- exp(coef(fit)[1])\nbeta  <- coef(fit)[2]\nbeta_ci <- confint(fit)[2, ]\n\n# 2. Enforce max 2.0x exposure step & NOAEL Exposure Cap = 350 ug*h/mL\ncap_auc <- 350.0\nlast_dose <- tail(sad_dat$dose_mg, 1)\nlast_auc  <- tail(sad_dat$auc_inf, 1)\nmax_next_dose_by_step <- last_dose * (2.0)^(1 / beta)\nmax_next_dose_by_cap  <- (cap_auc / alpha)^(1 / beta)\nrec_next_sad <- floor(min(max_next_dose_by_step, max_next_dose_by_cap))\n\n# 3. Evaluate staggered MAD Cohort (30 mg QD, tau = 24h)\ntau <- 24.0; mad_dose <- 30.0\nke  <- log(2) / mean(sad_dat$t_half)\nrac_pred <- 1 / (1 - exp(-ke * tau))\npred_mad_auc_ss <- alpha * (mad_dose^beta) # Under linear superposition AUC_tau,ss = AUC_inf,SD\npred_mad_cmax_fold <- rac_pred\n\ncat(sprintf(\"Observed Power Beta = %.2f (95%% CI: %.2f - %.2f)\\n\", beta, beta_ci[1], beta_ci[2]))\ncat(sprintf(\"SAD scenario bound (Cap %.0f): %d mg\\n\", cap_auc, rec_next_sad))\ncat(sprintf(\"MAD %g mg QD: Pred AUC_ss = %.1f (vs Cap %.0f -> %s) | R_ac = %.2fx\\n\",\n            mad_dose, pred_mad_auc_ss, cap_auc,\n            ifelse(pred_mad_auc_ss <= last_auc & pred_mad_auc_ss <= cap_auc, \"BELOW BOTH REFERENCES\", \"HOLD\"),\n            pred_mad_cmax_fold))"
       }
     ],
@@ -396,7 +396,7 @@
         "provenanceBasisZh": "基于 FDA 2026 年食物效应指南及集成式伞形方案中 Part C（食物效应）剂量选择常见越界陷阱推导。",
         "titleZh": "在单次递增剂量研究的最高剂量下开展 C 部分食物效应研究的风险",
         "titleEn": "Part C food study at the highest SAD dose. A high-fat meal raises exposure 3.2-fold above the baseline and exceeds the NOAEL exposure",
-        "triggerContextZh": "CNX-770 属 BCS II 类低溶解高渗透小分子，高脂高热量餐（900 kcal）极可能令其溶解度暴增使 Cmax/AUC 升高 2.5–3.5 倍。项目组原计划在 SAD 爬完 120 mg 后直接拿 120 mg 做 Part C 餐后/空腹交叉试验——一旦出现 3× 正向食物效应，餐后暴露将瞬间飙至 900 µg·h/mL（冲穿 350 µg·h/mL NOAEL 封顶逾 2.5 倍！）",
+        "triggerContextZh": "CNX-770 属于 BCS II 类，溶解度低、渗透性高。本例假设 900 kcal 高脂餐可使峰浓度或 AUC 达空腹时的 2.5–3.5 倍。若按原计划在 SAD 达到 120 mg 后以该剂量开展 C 部分的餐后与空腹交叉研究，需先核实空腹暴露。若空腹 AUC 为 300 µg·h/mL，3 倍食物效应将使餐后 AUC 达 900 µg·h/mL，超过本例 350 µg·h/mL 的上限。",
         "downstreamCascadeZh": "若在未留足正向食物效应缓冲的超高剂量开展高脂餐臂，轻则突发严重中枢急性 SAE 令全试验紧急暂停，重则造成不可逆受试者伤害。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",

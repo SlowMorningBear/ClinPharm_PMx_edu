@@ -41,7 +41,7 @@
     "recipient": "Principal PBPK / PMx Scientist & DMPK Lead",
     "subject": "URGENT Protocol Question on DDI-620: Why Can't Patients Restart Tacrolimus 24 Hours After Stopping Our 5-Day Regimen?",
     "timestamp": "Fri 1:15 PM EST • Phase 2/3 Protocol Safety Lock",
-    "urgencyTag": "TDI Washout Safety Redline",
+    "urgencyTag": "酶周转与停药间隔",
     "bodyEn": "Hi PBPK Team,\n\nDDI-620 is an oral 5-day antiviral co-formulated with a potent CYP3A4 mechanism-based inactivator (TDI: k_inact = 1.1 /hr, K_I = 1.0 µM; plasma half-life = 4 hours). In addition, our next-gen backup molecule DDI-621 shows BOTH moderate CYP3A4 TDI (k_inact = 0.5 /hr) AND strong PXR mRNA induction (Emax = 6-fold) in human hepatocytes!\n\nClinical Operations & transplant physicians are pushing back hard on our draft protocol:\n1. 'DDI-620's plasma half-life is only 4 hours! By 24 hours after the last dose (6 half-lives), 98.5% of the drug is GONE from plasma! Why are you insisting patients wait 3–4 days post-stop before resuming full-dose tacrolimus or midazolam-like CYP3A4 substrates?'\n2. 'For DDI-621, the static ICH M12 R2 formula predicts 9× inhibition while R3 predicts 80% induction — can we just average them and claim net neutral DDI without running a Day-14 steady-state clinical study?'\n\nPlease run the dynamic hepatic-gut PBPK ODE model today so we lock the right washout window and clinical DDI plan!",
     "walkthroughZh": "口服抗病毒方案 DDI-620 的疗程为 5 天，其中一种抑制剂可使 CYP3A4 发生不可逆的时间依赖性失活，血浆半衰期为 4 小时。临床团队建议停药 24 小时后恢复他克莫司等治疗窗窄的底物药物，理由是此时已过 6 个血浆半衰期。另一候选分子 DDI-621 在体外既有 CYP3A4 时间依赖性抑制（TDI），又有 PXR 介导的 6 倍诱导效应，静态指标 R2 与 R3 提示的作用方向相反。请用肝、肠 CYP3A4 周转微分方程，区分血浆药物消除与酶活性恢复的时间过程。",
     "assetProfile": [
@@ -80,7 +80,7 @@
         "quoteEn": "Transplant patients get nervous holding tacrolimus for 8 days total (5 days dosing + 3 days washout)! Show me the exact physiology proving why 24 hours isn't enough when DDI-620 is already undetectable in blood!",
         "subtextZh": "临床医生必须看到直观生理机制，才能向移植科研究者解释停药后的延迟重启护栏。",
         "validConcernZh": "过度延长他克莫司停药窗会增加器官排斥风险，必须精准测算出既安全又不冗余的重启时间点与 TDM 策略。",
-        "blindSpotZh": "不可逆共价灭活（TDI）已将既有 CYP3A4 酶分子永久摧毁。就算抑制剂 24 小时排空，人体必须重新转录翻译合成新酶（肝 t1/2 ≈ 36h），停药 24h 时肝脏活性 CYP3A4 仍不足 40%，此时重启全量他克莫司会暴发 3× 以上肾毒峰。"
+        "blindSpotZh": "不可逆失活后，CYP3A4 的恢复依赖新酶合成。若初始活性接近零、抑制立即解除且肝酶半衰期为 36 小时，24 小时后活性约为基线的 37%。能否恢复他克莫司全剂量仍需结合实测浓度和肾毒性风险评估。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -88,7 +88,7 @@
         "quoteEn": "For DDI-621, our static mechanistic R2 predicts AUCR = 9.0 while R3 predicts AUCR = 0.20. Can we simply multiply 9.0 × 0.20 = 1.8 and tell FDA it's a mild inhibitor without a clinical midazolam study?",
         "subtextZh": "DMPK 希望能用静态公式相乘直接豁免双面分子的临床 DDI 研究。",
         "validConcernZh": "已有体外 k_inact/K_I 与 EC50_ind 数据，团队希望充分利用这些测量值提高建模效率。",
-        "blindSpotZh": "ICH M12 与 FDA 2018 PBPK 指南铁律：对同时具 TDI 与诱导的复合效应分子，体外-体内诱导标定不确定度极高，FDA 不应仅凭静态公式相乘豁免临床锚定研究，必须做 Day 1（捕获急性 TDI）+ Day 14（捕获稳态净效应）临床咪达唑仑锚定后，再用动态 PBPK 外推其他底物。"
+        "blindSpotZh": "时间依赖性抑制和诱导并存时，静态外推的不确定性较大。参考 ICH M12 和 FDA 2018 年 PBPK 指南，可考虑用第 1 天和第 14 天的咪达唑仑研究数据分别检验早期效应和重复给药后的净效应，再评估能否外推到其他底物。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -96,7 +96,7 @@
         "quoteEn": "Look at Paxlovid's USPI: FDA specifically required dynamic PBPK washout modeling AND clinical verification to define the 2–3 day post-treatment restart window for narrow-therapeutic-index CYP3A4 substrates.",
         "subtextZh": "法规部直接对标 Paxlovid NDA 217188 审评经验，强调必须给 FDA 呈递动态洗脱曲线。",
         "validConcernZh": "若说明书洗脱时间写错导致上市后他克莫司中毒住院，可能引发 FDA 安全通告与黑框升级。",
-        "blindSpotZh": "需要 PBPK 精准给出停药后 24h、48h、72h、96h 的分时残余 AUCR 表，供医生分级管理不同底物。"
+        "blindSpotZh": "用 PBPK 比较停药后 24、48、72 和 96 小时给予不同底物时的预测 AUC 比值及其不确定性，说明哪些情景还需要实测浓度。"
       }
     ],
     "options": [
@@ -106,7 +106,7 @@
         "summaryZh": "按传统血浆清除半衰期制定 24 小时洗脱期，并用静态公式乘积省去 DDI-621 临床试验。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按本例预设，停药 24 h 时肝酶活性约为基线的 39.4%，肠酶活性约为 51.7%，模型底物 AUCR 约 2.64。不能把通用底物结果直接用于他克莫司复药，应考虑患者血药浓度和毒性监测。",
-        "scientificCritiqueZh": "混淆了可逆竞争性抑制（随血药浓度同步消退）与不可逆 TDI（受限于 36 小时新酶再合成速率 k_deg）的本质动力学差异。",
+        "scientificCritiqueZh": "可逆竞争性抑制通常随作用部位抑制剂浓度降低而减弱。不可逆失活后的恢复还取决于酶周转。本例的 36 小时是半衰期，k_deg 为 ln(2)/36 h⁻¹。",
         "crossFunctionalImpactZh": "临床期中即爆发重度合并用药中毒 SAE，直接触发 FDA 临床暂停。"
       },
       {
@@ -124,7 +124,7 @@
         "summaryZh": "一刀切设置 14 天超长洗脱并将全部合并用药患者拒之门外，省去精细洗脱建模工作。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽短期无中毒事件，但 III 期排除所有合用 CYP3A4 底物患者会导致 USPI 写满大面积禁用条款（Contraindications），重创临床可用性。",
-        "scientificCritiqueZh": "肝 CYP3A4 半衰期 36h，5 个酶半衰期约 7.5 天即恢复 >97%，停药 3–4 天已恢复 >80%，直接要求停药 14 天毫无生理依据且危及移植抗排斥安全。",
+        "scientificCritiqueZh": "假设抑制立即解除且肝 CYP3A4 周转半衰期为 36 小时，停药 3、4 和 7.5 天后，初始活性缺口分别缩小约 75%、84% 和 96.9%。不能直接据此规定统一的 14 天停药期。移植患者还需权衡排斥风险。",
         "crossFunctionalImpactZh": "商业市场因大面积合并用药禁用缩水超 40%，且临床招募进度大受打击。"
       },
       {
@@ -275,12 +275,12 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 核对时间尺度",
-        "detailZh": "肝酶周转半衰期为 36 h，停药 72 h 后距基线的偏差剩四分之一。肠道按自身速率恢复。",
+        "detailZh": "若抑制立即解除且肝酶周转半衰期为 36 小时，72 小时后肝酶活性与基线的差距剩下原来的四分之一。肠酶应按各自的周转速率计算。",
         "deliverable": "Dynamic TDI Washout PBPK Report & Restart Table"
       },
       {
         "stepTitle": "2. 分开检验机制",
-        "detailZh": "分别比较单次、重复给药和洗脱数据。若出现延迟诱导，需引入能被数据支持的时间过程。",
+        "detailZh": "分别核对单次给药、重复给药和洗脱期的实测数据。若诱导起效存在时滞，评估现有数据能否支持带时滞的模型。",
         "deliverable": "Two-Timepoint Midazolam Anchor Study Protocol"
       },
       {

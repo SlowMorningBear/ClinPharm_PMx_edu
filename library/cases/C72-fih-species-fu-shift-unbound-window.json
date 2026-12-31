@@ -40,7 +40,7 @@
     "recipient": "Principal Clinical Pharmacologist, VP Toxicology, Immunology Medical Director",
     "subject": "CRITICAL PRE-IND AUDIT FINDING — IMX-720 Definitive Plasma Protein Binding Reveals 10-Fold Higher Human Unbound Fraction (fu_human = 0.20 vs fu_cyno = 0.02): Total 12x Margin Collapses to 1.2x Unbound!",
     "timestamp": "Fri 4:20 PM EST • Pre-IND Integrated Summary of Safety Review",
-    "urgencyTag": "Unbound Margin Collapse",
+    "urgencyTag": "游离暴露安全裕度",
     "bodyEn": "Team,\n\nWhile finalizing the IMX-720 Pre-IND package (oral small-molecule JAK/IRAK pathway modulator for moderate-to-severe atopic dermatitis), our definitive GLP-compliant equilibrium dialysis (RED + dilution/ultracentrifugation cross-check) just returned a bombshell:\n- Earlier discovery screening assumed similar ~95% protein binding across species.\n- Definitive assay confirms: fu_human = 0.20 (80% bound), fu_rat = 0.04 (96% bound), and fu_cyno = 0.02 (98% bound) — a 10-fold higher unbound fraction in humans than in our pivotal non-rodent GLP species (cynomolgus monkey)!\n\nLook at what this 10x shift does to our safety margins at the projected human therapeutic exposure (Total AUC_ss = 10 ug*hr/mL, Total Cmax = 2.0 uM):\n1. Cyno 28-day GLP NOAEL Total AUC = 120 ug*hr/mL -> Total Exposure Margin looked like a comfortable 12x, BUT Unbound AUC_u Margin (120*0.02 vs 10*0.20 = 2.4 vs 2.0 ug*hr/mL) COLLAPSES TO 1.2x!\n2. Rat 28-day GLP NOAEL Total AUC = 90 ug*hr/mL -> Unbound AUC_u = 3.6 ug*hr/mL (only 1.8x margin!).\n3. In vitro hERG IC50 = 8.0 uM -> Based on total Cmax = 2.0 uM and fu_human = 0.20, unbound Cmax_u = 0.40 uM, giving a Redfern hERG margin of only 20x (BELOW the 30x safety threshold!).\n\nToxicology insists FDA only looks at total AUC in many older INDs and wants to submit on Monday. How must Clinical Pharmacology respond?",
     "walkthroughZh": "按物种列出总暴露和游离暴露，同时注明采样时间窗与游离分数 fu 的测定范围。评估分次给药时，分别比较峰浓度和每日总 AUC。假设峰浓度降低 45%，这一幅度与药物的吸收和消除特征是否相符？",
     "assetProfile": [
@@ -105,7 +105,7 @@
         "summaryZh": "掩耳盗铃用总浓度粉饰太平，指望 FDA 审评员不把 2.6.4 模块的 fu 乘进 2.6.6 模块的毒代 AUC。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "FDA 审评时可结合 PPB 表中的 fu 与毒代 NOAEL AUC 核对游离安全边际。隐瞒重要差异可能引发数据完整性质疑，增加 IND 临床暂停风险。",
-        "scientificCritiqueZh": "严重违背游离药物假说（Smith et al. 2010），在人游离暴露高 10 倍的情况下按总浓度爬坡等同于让健康受试者直接暴露在毒理上限的 8–10 倍游离浓度下，极度危险。",
+        "scientificCritiqueZh": "依据游离药物假说（Smith 等，2010），若人和猴的总 AUC 相同，且 fu 分别恒定为 0.20 和 0.02，人体游离 AUC 将为猴的 10 倍。实际安全倍数还取决于两者的总暴露比。",
         "crossFunctionalImpactZh": "不仅周一抢跑失败反而因 Clinical Hold 延误一年，更将健康受试者暴露于严重心脏 QT 延长与器官毒性威胁下。"
       },
       {
@@ -123,8 +123,8 @@
         "summaryZh": "只对心脏安全加了心电监测补丁，却依然违规沿用总浓度 12× 爬坡封顶，漠视游离 NOAEL 上限 1.2× 已被击穿的事实。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "若以预测治疗 AUC 的 12 倍作为人体总暴露上限，且游离分数恒定，对应的人体游离暴露可达食蟹猴 NOAEL 游离暴露的 10 倍。应复核暴露定义和停止标准。",
-        "scientificCritiqueZh": "混淆了心脏复极化监测与系统器官毒性覆盖：cQTc 监测只能观测 QT 延长，完全不能提供超出游离 NOAEL 的肝/骨髓/免疫器官安全性保障。",
-        "crossFunctionalImpactZh": "方案设计自相矛盾，FDA 与 IRB 伦理委员会均不会放行。"
+        "scientificCritiqueZh": "浓度–QTc 分析用于评估心脏复极风险，无法弥补肝脏、骨髓或免疫系统毒性研究中游离暴露覆盖不足的问题。",
+        "crossFunctionalImpactZh": "研究团队需分别向 FDA 和伦理委员会说明心电监测及其他器官的安全性依据，必要时修订方案。"
       },
       {
         "id": "OPT_D",
@@ -249,7 +249,7 @@
         "variablesZh": [
           "动物和人体总 AUC 使用相同分析物及积分区间，游离分数假定在各自浓度范围内恒定。"
         ],
-        "interpretationZh": "12×0.02/0.20=1.2 倍，不能写成零。对游离分数跨浓度变化的情况需逐时点积分。"
+        "interpretationZh": "按给定游离分数计算，猴与人的游离 AUC 比为 12 × 0.02/0.20 = 1.2。即猴 NOAEL 下的游离 AUC 比拟议人体暴露高 20%。若结合随浓度变化，需按各时点游离分数积分。"
       },
       {
         "title": "游离峰浓度与 hERG 比值",
@@ -265,7 +265,7 @@
         "language": "Python",
         "title": "种属 fu 漂移游离暴露安全窗重算与 BID 削峰 hERG 挽救 Python 脚本",
         "code": "# IMX-720 Pre-IND Unbound Safety Margin & Redfern hERG Recalculation\nspecies_data = {\n    'Cyno_NOAEL': {'auc_tot': 120.0, 'cmax_tot_uM': 24.0, 'fu': 0.02},\n    'Rat_NOAEL':  {'auc_tot':  90.0, 'cmax_tot_uM': 18.0, 'fu': 0.04},\n}\nhuman_qd = {'auc_tot': 10.0, 'cmax_tot_uM': 2.0, 'fu': 0.20}\nhuman_bid = {'auc_tot': 10.0, 'cmax_tot_uM': 1.1, 'fu': 0.20} # 45% peak shaving at identical daily AUC\nherg_ic50_uM = 8.0\n\n# 1. Total vs Unbound Exposure Margins\nh_auc_u = human_qd['auc_tot'] * human_qd['fu']\nfor sp, vals in species_data.items():\n    sm_tot = vals['auc_tot'] / human_qd['auc_tot']\n    sp_auc_u = vals['auc_tot'] * vals['fu']\n    sm_u = sp_auc_u / h_auc_u\n    print(f'{sp:10s} | Total Margin: {sm_tot:5.1f}x | Unbound AUC_u: {sp_auc_u:.2f} vs {h_auc_u:.2f} -> Unbound Margin: {sm_u:.2f}x')\n\n# 2. Redfern hERG Safety Margin: QD vs BID Peak Shaving\nfor name, reg in [('QD Regimen', human_qd), ('BID Peak-Shaved', human_bid)]:\n    cmax_u = reg['cmax_tot_uM'] * reg['fu']\n    herg_m = herg_ic50_uM / cmax_u\n    status = 'PASS (>=30x)' if herg_m >= 30.0 else 'ALERT (<30x)'\n    print(f'{name:16s} | Human Cmax_u = {cmax_u:.3f} uM | hERG Margin = {herg_m:5.1f}x [{status}]')",
-        "purposeZh": "面板用 IC50 25 µM，原案用 8 µM。两组均取人猴 fu 比 10，比较相同及不同的输出。 脚本中的参数为示例，须先核对与面板的差异。"
+        "purposeZh": "Python 假设分次给药后每日 AUC 不变，峰浓度降低 45%，并用 8 µM 的 hERG IC50 计算安全倍数。面板默认使用 25 µM。两者的人猴 fu 比均为 10，均无法凭这些输入验证分次给药实际降低峰浓度的幅度。"
       }
     ],
     "simulatorPreset": {

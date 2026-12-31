@@ -335,9 +335,9 @@ async function checkApp(client) {
   await client.eval(() => history.forward());
   await wait('History restores the random configuration', (hash) => location.hash === hash
     && document.body.innerText.includes('#' + new URLSearchParams(hash.split('?')[1]).get('seed')), randomConfig);
-  await route('#/campaign?archetype=CD3_TCE&seed=202604', 'Campaign War Room', 'PMX-CD3', '#202604');
-  await click('空降 Stage 3 PopPK');
-  await click('从 Stage 3 开始模拟');
+  await route('#/campaign?archetype=CD3_TCE&seed=202604', '研发模拟 · 9 类药物', 'PMX-CD3', '#202604');
+  await click('阶段 3 · PopPK 分析');
+  await click('从阶段 3 开始模拟');
   await wait('Campaign BLQ count and M3 eligibility', () =>
     document.body.innerText.includes('全时段 BLQ 0/180') && document.body.innerText.includes('无 M3 加分'));
   await click('锁定 PopPK 模型');
@@ -400,8 +400,8 @@ async function checkApp(client) {
   await wait('Light theme restored', () => document.documentElement.dataset.theme === 'light');
 
   await route('#/campaign?archetype=ORAL_KINASE&seed=202604', 'PMX-ORA', '#202604');
-  await click('空降 Stage 5');
-  await click('从 Stage 5 开始模拟');
+  await click('阶段 5 · 剂量选择与申报');
+  await click('从阶段 5 开始模拟');
   await wait('Campaign negative effect has no recommended N', () => {
     const low = document.querySelector('table tbody tr')?.innerText ?? '';
     return low.includes('31.28%') && low.includes('模型下不可达') && !low.includes('N=')

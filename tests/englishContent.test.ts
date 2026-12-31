@@ -4,7 +4,20 @@ import { describe, expect, it } from 'vitest';
 import { projectEnglish } from '../library/englishContent';
 import type { CaseModule } from '../library/schema/schemas';
 import { compileEnglish, verifyEnglish } from '../scripts/validate_english';
+import { CURRICULUM_TRACKS } from '../web/src/data/curriculumTracks';
+import { tracks } from '../web/src/i18n/tracks';
 import { visibleOptionLabel } from '../web/src/utils/assessment';
+
+it('uses the same English track title in both catalogs', () => {
+  for (const track of CURRICULUM_TRACKS) {
+    const en = tracks[track.id];
+    expect(en.titleZh, track.id).toBe(track.titleEn);
+    expect(Object.values(en).join(' '), track.id).not.toMatch(/\p{Script=Han}/u);
+    for (const text of [track.titleZh, track.shortTitleZh, track.descriptionZh]) {
+      expect(text, track.id).toMatch(/\p{Script=Han}/u);
+    }
+  }
+});
 
 // Numbers inside teaching prose do not share the typed simulator parameters.
 // Check explicit amounts in the source, allowing English to group doses
@@ -94,6 +107,9 @@ describe('bilingual teaching content', () => {
       const raw: CaseModule = JSON.parse(readFileSync('library/cases/' + name, 'utf8'));
       const en = compileEnglish(raw, 'cases/' + raw.id);
       checkProse(raw, en, raw.id, issues);
+      expect(raw.act1Trigger.urgencyTag, raw.id).toMatch(/\p{Script=Han}/u);
+      expect(en.act1Trigger.urgencyTag, raw.id).toMatch(/[a-z]/i);
+      expect(en.titleZh, raw.id).toBe(raw.titleEn);
       const serialized = JSON.stringify(en);
       expect(/[\u3400-\u9fff]|Pending translation\./u.test(serialized), raw.id).toBe(false);
       const decisions = (c: CaseModule) => [c.act2Decision, ...c.programDossier.lifecycleIssues.map(q => q.miniDecision)];

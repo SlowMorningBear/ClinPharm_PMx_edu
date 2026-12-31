@@ -64,33 +64,33 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
     <div className="space-y-5">
       <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
         <div className="text-xs font-bold text-slate-900">
-          {t('交互式 PopPK 结构与残差排错台 · 切换模型假设，比较同一批模拟观测上的残差与目标函数。', 'Compare residuals and objective function values for different PopPK assumptions using the same simulated observations.')}
+          {t('改变群体药代动力学（PopPK）模型假设，用同一组模拟观测值比较残差和目标函数值。', 'Compare residuals and objective function values for different PopPK assumptions using the same simulated observations.')}
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <TogglePair
-            label={t('1. 房室结构 (Compartment)', '1. Compartments')}
+            label={t('1. 房室结构', '1. Compartments')}
             value={spec.structuralModel}
             options={[
-              { id: 'ONE_CMT', label: t('1-CMT（欠拟合）', 'One (underfit)') },
-              { id: 'TWO_CMT', label: t('2-CMT（双指数）', 'Two (biexponential)') },
+              { id: 'ONE_CMT', label: t('一房室（拟合不足）', 'One compartment (underfit)') },
+              { id: 'TWO_CMT', label: t('二房室（双指数）', 'Two compartments (biexponential)') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, structuralModel: v as PopPkGofInput['structuralModel'] }))}
           />
           <TogglePair
-            label={t('2. 吸收模型 (Absorption)', '2. Absorption')}
+            label={t('2. 吸收模型', '2. Absorption')}
             value={spec.absorptionModel}
             options={[
-              { id: 'FIRST_ORDER', label: t('普通一阶 Ka', 'First-order Ka') },
+              { id: 'FIRST_ORDER', label: t('一阶吸收（Ka）', 'First-order absorption (Ka)') },
               { id: 'ALAG_TRANSIT', label: 'ALAG / Transit' },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, absorptionModel: v as PopPkGofInput['absorptionModel'] }))}
           />
           <TogglePair
-            label={t('3. 残差模型 (Residual Error)', '3. Residual error')}
+            label={t('3. 残差模型', '3. Residual error')}
             value={spec.residualModel}
             options={[
-              { id: 'ADDITIVE', label: t('纯加和 (Additive)', 'Additive') },
-              { id: 'PROPORTIONAL_COMBINED', label: t('比例+加和 (Prop)', 'Proportional + additive') },
+              { id: 'ADDITIVE', label: t('加和误差', 'Additive') },
+              { id: 'PROPORTIONAL_COMBINED', label: t('比例误差与加和误差', 'Proportional + additive') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, residualModel: v as PopPkGofInput['residualModel'] }))}
           />
@@ -107,7 +107,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
       </div>
 
       <p className="text-xs leading-relaxed text-slate-600">
-        {t('基准 OFV', 'Reference OFV')} {res.baseOfv}{t('（1-CMT、普通一阶吸收、纯加和残差、单峰 η）。两个模型对同一组 240 条模拟观测计算条件高斯目标函数， ΔOFV 按未舍入值相减。ALAG / Transit 仅设 0.8 h 滞后。CWRES 用群体预测和假设方差近似， 喇叭口比为 IPRED >110 组的 |IWRES| 均值除以 IPRED <45 组的均值，分母下限为 0.12。参数预设，未拟合群体模型。', ' (one compartment, first-order absorption, additive error and unimodal η). Both models use a conditional Gaussian objective on the same 240 simulated observations. ΔOFV is calculated before rounding. ALAG / Transit adds only a 0.8 h lag. CWRES uses population predictions and an assumed variance. The funnel ratio divides mean |IWRES| at IPRED >110 by mean |IWRES| at IPRED <45, with a denominator floor of 0.12. The parameters are fixed. No population model was fitted.')}
+        {t('基准 OFV', 'Reference OFV')} {res.baseOfv}{t('（一房室、一阶吸收、加和误差、单峰 η）。两个模型使用相同的 240 条模拟观测值计算条件高斯目标函数。ΔOFV 按未舍入值计算。ALAG / Transit 仅增加 0.8 h 的滞后。CWRES 由群体预测值和假设方差近似计算。喇叭口比为 IPRED >110 组与 IPRED <45 组的绝对 IWRES 均值之比，分母下限为 0.12。参数均为预设值，未拟合群体模型。', ' (one compartment, first-order absorption, additive error and unimodal η). Both models use a conditional Gaussian objective on the same 240 simulated observations. ΔOFV is calculated before rounding. ALAG / Transit adds only a 0.8 h lag. CWRES uses population predictions and an assumed variance. The funnel ratio divides mean |IWRES| at IPRED >110 by mean |IWRES| at IPRED <45, with a denominator floor of 0.12. The parameters are fixed. No population model was fitted.')}
       </p>
       <div className="grid gap-3 sm:grid-cols-4">
         <MetricTile
@@ -141,7 +141,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" dataKey="time_hr" name="Time" unit="h" fontSize={10} />
+                <XAxis type="number" dataKey="time_hr" name={t('时间', 'Time')} unit="h" fontSize={10} />
                 <YAxis type="number" dataKey="cwres" domain={[-4, 4]} fontSize={10} />
                 <ZAxis range={[22, 22]} />
                 <Tooltip />

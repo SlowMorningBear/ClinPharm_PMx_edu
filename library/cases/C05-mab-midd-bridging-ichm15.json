@@ -42,7 +42,7 @@
     "recipient": "Head of Pharmacometrics & Clinical Pharmacology; cc: VP Regulatory, VP Biostats",
     "subject": "Board Directive: We need a 400 mg Q6W sBLA for IMX-200 within 12 months — Can Modeling skip a $180M Phase 3?",
     "timestamp": "Fri 11:15 AM EST • Executive Lifecycle Management Review",
-    "urgencyTag": "Executive MIDD Strategy",
+    "urgencyTag": "给药间隔桥接",
     "bodyEn": "Pharmacometrics Team,\n\nOur lead anti-PD-1 mAb IMX-200 is currently approved at 200 mg IV Q3W across 6 solid tumor indications (with historical Phase 1/2 safety data up to 10 mg/kg Q2W and efficacy established down to 2 mg/kg Q3W). However, our main competitor just launched a Q6W regimen and infusion centers are switching patients to cut chair time in half!\n\nRunning a new non-inferiority Phase 3 trial in even ONE indication costs $180M and takes 3.5 years — by then we lose patent exclusivity window. Can we follow the Keytruda 400 mg Q6W blueprint and submit a modeling-only sBLA across all 6 indications? Wait — our Biostats lead noticed that in our legacy Phase 3 NSCLC study, patients in the lowest steady-state Ctrough quartile had lower OS! Doesn't that mean our E-R curve is steep and FDA will reject Q6W bridging?\n\nPlease bring a clear Go/No-Go strategy and FDA meeting plan on Monday.\n— Sarah",
     "walkthroughZh": "PD-1 单抗 IMX-200 已按 200 mg Q3W 获批用于 6 个实体瘤适应症。竞品采用 Q6W 方案后，IMX-200 在输液中心的使用量下降。另做一项 III 期非劣效试验预计耗资 1.8 亿美元、耗时 3.5 年。管理层希望用 PopPK 模型支持各适应症改用 400 mg Q6W。然而，既往 NSCLC III 期试验中，稳态谷浓度最低四分位组的总生存期较短。这说明暴露–反应曲线陡峭，还是清除率与预后的关联所致？",
     "assetProfile": [
@@ -104,7 +104,7 @@
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "可借鉴 Keytruda 400 mg Q6W 的经验，按 ICH M15（2026）评估模型能否支持本案用途。",
         "scientificCritiqueZh": "既用扎实的因果推断与时间依赖清除率建模解答了 Biostats 的核心质疑，又用最小临床外部验证闭环补足了高风险模型可信度。",
-        "crossFunctionalImpactZh": "将研发成本从 $180M 降至约 $8–12M、时间从 3.5 年压至 12–15 个月，成为定量药理直接创造数亿美元商业价值的标杆方案。"
+        "crossFunctionalImpactZh": "本案预计研究费用可从 1.8 亿美元降至约 800 万–1,200 万美元，开发时间从 3.5 年缩短至 12–15 个月。若需补充临床研究，节省幅度会减小。"
       },
       {
         "id": "OPT_B",
@@ -113,7 +113,7 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "用模型替代 III 期证据属于 ICH M15（2026）中的高影响用途。早期监管沟通（如 MIDD 配对会议）或外部验证不足，可能增加收到完整回复函（CRL）的风险。Keytruda 也有 KEYNOTE-555 队列 B 的临床数据支持。",
         "scientificCritiqueZh": "未在递交前实测 400 mg Q6W 的真实 Cmax 安全性与外部 PK 验证点，且未彻底前置化解稳态 E-R 混淆问题，审评官重跑稳态暴露-生存分析时会立即抛出同等质疑。",
-        "crossFunctionalImpactZh": "一次 CRL 不仅会把时间线打回原点并重创与 FDA 的监管互信，还会让商业团队彻底错过应对竞品的反击窗口。"
+        "crossFunctionalImpactZh": "若收到完整回复函（CRL），补充研究和重新递交可能推迟上市。应预估需要补充的 PK 和安全性资料及时间。"
       },
       {
         "id": "OPT_C",
@@ -314,7 +314,7 @@
     "workplaceTemplate": {
       "title": "FDA MIDD Paired Meeting Request — ICH M15 Context of Use & Credibility Summary",
       "templateType": "FDA MIDD Paired Meeting Application (PDUFA VII / ICH M15)",
-      "contentEn": "MIDD Paired Meeting Proposal — IMX-200 400 mg IV Q6W Regimen Bridging Across Adult Indications\n\n1. Context of Use (CoU per ICH M15): Utilize an established two-compartment PopPK model with time-varying clearance (N = 2,400 across 6 solid tumors) to bridge an alternative 400 mg IV Q6W dosing regimen to approved 200 mg Q3W across all adult indications, supported by a lean single-arm PK/safety anchoring cohort (n = 50), in lieu of dedicated randomized Phase 3 efficacy trials.\n2. Risk Classification: Model Influence = High (primary evidence for pan-tumor extrapolation); Decision Consequence = High (dosing change across 6 indications) → High Credibility Tier.\n3. Pre-Specified Exposure-Matching Criteria:\n   • Geometric mean Cavg,ss within 80%–125% of approved 200 mg Q3W.\n   • Simulated 5th–95th percentile Ctrough,ss maintained above historical clinically efficacious 2 mg/kg Q3W benchmark (including 95th percentile body weight subgroup).\n   • Simulated Cmax,ss well below historical clinically tolerated 10 mg/kg Q2W upper safety ceiling.\n4. Verification & Reproducibility: Full NONMEM control streams, .xpt datasets, pcVPCs, external validation against anchoring cohort PK, and covariate-adjusted Cycle 1 E-R analyses confirming flat E-R.",
+      "contentEn": "MIDD Paired Meeting Proposal — IMX-200 400 mg IV Q6W Regimen Bridging Across Adult Indications\n\n1. Context of Use (CoU per ICH M15): Utilize an established two-compartment PopPK model with time-varying clearance (N = 2,400 across 6 solid tumors) to bridge an alternative 400 mg IV Q6W dosing regimen to approved 200 mg Q3W across all adult indications, supported by a lean single-arm PK/safety anchoring cohort (n = 50), in lieu of dedicated randomized Phase 3 efficacy trials.\n2. Risk Classification: Model Influence = High (primary evidence for pan-tumor extrapolation); Decision Consequence = High (dosing change across 6 indications) → High Credibility Tier.\n3. Pre-Specified Exposure-Matching Criteria:\n   • Geometric mean Cavg,ss within 80%–125% of approved 200 mg Q3W.\n   • Simulated 5th–95th percentile Ctrough,ss maintained above historical clinically efficacious 2 mg/kg Q3W benchmark (including 95th percentile body weight subgroup).\n   • Compare simulated Cmax,ss with historical exposures tolerated at 10 mg/kg Q2W and examine the high-exposure tail.\n4. Verification & Reproducibility: Full NONMEM control streams, .xpt datasets, pcVPCs, external validation against anchoring cohort PK, and covariate-adjusted Cycle 1 E-R analyses to assess the exposure–response slope and its uncertainty.",
       "usageNotesZh": "直接参照 FDA MIDD Paired Meeting 申请表与 2026 年 ICH M15 终稿核心要素撰写，适用于单抗长间隔桥接、固定给药转换或皮下剂型桥接。"
     }
   },
@@ -380,13 +380,13 @@
               "id": "OPT_A",
               "label": "PopPK 双边护栏模拟联合单瘤种百例实测锚定队列跨全瘤种申报",
               "verdict": "OPTIMAL",
-              "rationaleZh": "高度契合 ICH M15 高影响力 CoU 可信度要求与 Keytruda KEYNOTE-555 监管路径：先通过成熟 PopPK 数据库确立 400 mg Q6W 的 Cavg/Ctrough/Cmax 双边护栏，再以单一高敏瘤种（如黑色素瘤）前瞻性单臂队列验证模型预测精度与急性输注/irAE 安全性，从而一次性跨 6 个瘤种获批。"
+              "rationaleZh": "参考 ICH M15 和 Keytruda 的 KEYNOTE-555 研究。先用 PopPK 评估 400 mg Q6W 的平均、谷和峰浓度，再在黑色素瘤等单一瘤种的前瞻性队列中核查预测表现、输注反应和免疫相关不良事件。对 6 个瘤种需分别论证能否外推。"
             },
             {
               "id": "OPT_B",
               "label": "仅提交历史 2,400 例 PopPK 模拟报告申请零临床样本直接跨瘤种获批",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在 ICH M15 高风险监管决策情景下，给药间隔翻倍且 Cmax 近乎翻倍的方案若完全缺乏 400 mg Q6W 实测 PK 与安全性验证，极易遭 FDA 审评团否决并退回补充临床试验，反而延误 12–18 个月。"
+              "rationaleZh": "给药间隔加倍可能抬高峰浓度。若缺少 400 mg Q6W 的实测 PK 和安全性资料，需说明模型为何足以支持该决策。若需补做研究，本案估计延后 12–18 个月。"
             },
             {
               "id": "OPT_C",
@@ -428,13 +428,13 @@
               "id": "OPT_A",
               "label": "直接上调剂量至 500 mg Q6W 强行把稳态谷浓度拉齐至历史 Q3W 水平",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "500 mg Q6W 改变了每 6 周总给药剂量（高于已获批 400 mg/6 周），将导致 Cmax 进一步飙升并彻底失去等总剂量桥接依据，触发 FDA 要求重做安全性与剂量优化试验。"
+              "rationaleZh": "500 mg Q6W 比已获批的 200 mg Q3W 每 6 周多给 100 mg，峰浓度可能进一步升高。按相同总剂量进行桥接的依据不再适用，需重新评估剂量与安全性。"
             },
             {
               "id": "OPT_B",
               "label": "以 Cycle 1 暴露及基线 CL0 校正模型联合多剂量随机组论证平坦 E-R",
               "verdict": "OPTIMAL",
-              "rationaleZh": "使用受肿瘤退缩反馈影响最小的 Cycle 1 Cavg/Ctrough，在 Cox 比例风险与参数化 TGI-OS 模型中同步校正基线白蛋白、LDH、肿瘤负荷及 CL0，再以历史随机 2 mg/kg vs 10 mg/kg 无 OS 差异作为无混杂金标准，即可清晰证明 Q1/Q4 差异属疾病驱动混杂。"
+              "rationaleZh": "用第 1 周期 Cavg 和 Ctrough 减少肿瘤缩小对暴露的反馈影响。Cox 和参数化 TGI–OS 模型均校正基线白蛋白、LDH、肿瘤负荷和 CL0。结合历史 2 与 10 mg/kg 随机比较中未见 OS 差异的结果，判断疾病因素能否解释 Q1 与 Q4 的差异。"
             },
             {
               "id": "OPT_C",
@@ -477,7 +477,7 @@
               "id": "OPT_A",
               "label": "跳过人体生物利用度探索直接锁定 1,200 mg SC Q6W 启动关键非劣效研究",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "食蟹猴 SC 生物利用度外推至人体常存在 15%–25% 偏差；若人体实际 F_SC 仅 55% 或吸收速率 ka 偏快，Q6W 末期 Ctrough 将有极高概率跌破 0.80 非劣效界值，导致数千万美元桥接试验直接折戟。"
+              "rationaleZh": "若按本案假设，食蟹猴与人体皮下生物利用度的外推偏差为 15%–25%，应考察人体 F_SC 仅 55% 或吸收较快时的谷浓度。0.80 是谷浓度比的非劣效界值，需与置信区间下限比较。"
             },
             {
               "id": "OPT_B",
@@ -489,7 +489,7 @@
               "id": "OPT_C",
               "label": "先以 Phase 1b 实测标定人体 F_SC 与 ka 再定标 Q3W/Q4W SC PK 非劣效",
               "verdict": "OPTIMAL",
-              "rationaleZh": "先用 30–40 例人体 SC 数据精准收窄 F_SC 与 ka 不确定性，确认注射体积与推注耐受性，再对标 Opdivo Qvantig（CheckMate-67T）模式开展单一代表瘤种 Cavg/Cmin,ss 非劣效试验并同步 PopPK 外推多种灵活间隔，兼顾成功率与商业竞争力。"
+              "rationaleZh": "先收集 30–40 例人体皮下给药资料，估算 F_SC 和 ka，核查注射体积与局部耐受性。参考 Opdivo Qvantig（CheckMate-67T），在一个代表性瘤种中比较 Cavg 和 Cmin,ss 的非劣效性，再用 PopPK 评估其他间隔。"
             }
           ]
         },
@@ -526,7 +526,7 @@
               "id": "OPT_A",
               "label": "以 10 mg/kg 安全护栏与种族 PopPK 结合锚定队列日本亚组豁免独立 I 期",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用定量模拟直观展示 45 kg 患者 400 mg Q6W 的 Cmax 仍较既往验证安全的 10 mg/kg Q2W 低 30% 以上，同时叠加历史数据中日本 vs 非日本清除率无种族差异的证据，并在全球锚定队列预留日本受试者（符合 PMDA 2023 改革与 ICH E17 精神），一举豁免独立日本 I 期。"
+              "rationaleZh": "模拟中，45 kg 患者接受 400 mg Q6W 的 Cmax 比历史 10 mg/kg Q2W 低 30% 以上。结合日籍与非日籍患者的清除率资料，按 ICH E17 规划全球验证队列中日本患者的入组，与 PMDA 讨论是否还需独立 I 期研究。"
             },
             {
               "id": "OPT_B",
@@ -579,7 +579,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your PopPK simulations predict a 15%–22% decrease in steady-state Ctrough for 400 mg Q6W compared with 200 mg Q3W, particularly in patients >100 kg. Given the observed lower OS in the lowest steady-state Ctrough quartile of your historical database, justify why 400 mg Q6W will not compromise efficacy in high-weight or high-clearance patients.",
         "reviewerConcernZh": "审评官担忧 Q6W 拉长间隔后，高体重/高清除率患者的谷浓度进一步下探，从而落入真实疗效陡降区导致生存期受损。",
-        "rebuttalStrategyZh": "第一，展示 400 mg Q6W 在 >100 kg 亚组中的稳态 Ctrough 仍显著高于历史已验证有效且 PD-1 受体占有率 >90% 的 2 mg/kg Q3W 参考下限；第二，提交校正基线 CL0、白蛋白、LDH 及肿瘤负荷后的 Cycle 1 E-R 模型与历史 2 vs 10 mg/kg 随机无差异证据，定量证伪稳态 Ctrough Q1/Q4 混杂假象。",
+        "rebuttalStrategyZh": "对体重超过 100 kg 的患者，比较 400 mg Q6W 稳态谷浓度与历史 2 mg/kg Q3W 参考值（PD-1 占有率 >90%）。结合首周期校正 CL0、白蛋白、LDH 和肿瘤负荷的分析及 2 与 10 mg/kg 随机比较，评估稳态谷浓度四分位组间的混杂。",
         "fallbackPlanZh": "承诺在单瘤种前瞻性锚定队列中按体重分层（含 ≥100 kg 亚组）补齐 Cycle 1–4 实测 Ctrough 与 ORR/PFS 长期随访数据，必要时以加速批准转全批准 PMR 方式提交最终随访报告。"
       },
       {

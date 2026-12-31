@@ -38,31 +38,31 @@
     "artifactType": "FDA_IR",
     "sender": "VP Protein Engineering & Oncology Early Development",
     "recipient": "Principal Translational Pharmacometrician & Immunotoxicology Lead",
-    "subject": "Pre-IND Showstopper: PRO-844 Masked TAA×CD28/CD3 Bispecific — 3 mg HNSTD Pitch vs 5% Peripheral Unmasking MABEL (~150 ug) & CD28 CRS Hold Risk",
+    "subject": "PRO-844 starting dose and cytokine release risk with peripheral unmasking",
     "timestamp": "Wed 4:50 PM EST • Pre-IND Risk Review",
-    "urgencyTag": "Clinical Hold Prevention",
-    "bodyEn": "Team,\n\nWe are 4 weeks from submitting the Pre-IND briefing book for PRO-844, our 155 kDa protease-activatable masked IgG-like bispecific (masked TAA arm + conditional CD28/CD3 T-cell activation; 100-fold affinity masking in vitro; activated by tumor-enriched MMP-9/uPA proteases; planned single-agent & anti-PD-1 combo).\n\nAn acute scientific dispute just erupted over the FIH starting dose:\n1. Discovery Engineering argues: 'Our mask works! GLP Cynomolgus HNSTD is 3.0 mg/kg IV (1/6 HNSTD = 10 mg flat dose), and intact masked EC20 is 2.0 nM (~930 ug). Why waste 6 cohorts at microgram doses? Let's start FIH at 3,000 ug (3 mg) IV flat dose!'\n2. Translational Bioanalytics & Safety just revealed two red flags:\n   - Ex vivo incubation in plasma from metastatic solid-tumor patients shows 2%–5% systemic peripheral unmasking leakage (higher in patients with necrotic inflammation/elevated circulating proteases).\n   - Once unmasked, active PRO-844 triggers human PBMC cytokine release (IL-6/IFN-gamma) and T-cell activation with a potent MABEL EC10 of 0.02 nM (~9 ug active species in V1 = 3.0 L) — and CD28 co-stimulation carries classic TGN1412-class superagonist CRS amplification risk when combined with endogenous TCR/PD-1 signaling!\n   - At 3,000 ug intact dose, even 3%–5% peripheral unmasking generates 90–150 ug of circulating active species (~0.20–0.32 nM = 10x to 16x above unmasked MABEL EC10!).\n\nHow do we quantitatively resolve the FIH starting dose, bioanalytical assay strategy, and CRS mitigation architecture before FDA sees this?",
+    "urgencyTag": "CD28 双抗的起始剂量",
+    "bodyEn": "Team,\n\nOur pre-IND briefing for PRO-844 is due in 4 weeks. This 155 kDa masked bispecific is designed to bind a tumor-associated antigen and provide CD28 costimulation in the presence of a T-cell receptor signal. Masking reduces apparent binding affinity 100-fold in vitro. Tumor-associated proteases such as MMP-9 and uPA may release the mask. We are considering monotherapy and combination with an anti-PD-1 antibody.\n\nDiscovery proposes 3 mg IV. The monkey HNSTD is 3 mg/kg, with a proposed scaled estimate of about 10 mg after division by 6. The intact masked EC20 of 2.0 nM corresponds to about 930 µg in 3 L.\n\nPlasma from patients with metastatic solid tumors showed 2%–5% cleavage ex vivo. The unmasked molecule has a human PBMC EC10 of 0.02 nM for cytokine release and activation, equivalent to 9.3 µg in 3 L. If 3%–5% of a 3 mg dose were unmasked, the active component alone would be 90–150 µg, or about 0.19–0.32 nM. This estimate omits residual activity of intact drug. What can we infer from the TGN1412 experience about immune activation risk?\n\nPlease examine the starting dose, assumptions about unmasking, assays for each form and measures to reduce cytokine release syndrome risk.",
     "walkthroughZh": "若部分药物分子在外周提前脱去遮蔽结构，循环中的等效活性会有多高？改变泄漏比例重新估算，并说明在哪段时间内可假设各组分的比例不变。检测方法能否区分完整分子和活性分子？采样后的处理是否影响分子稳定性或细胞功能测定结果？",
     "assetProfile": [
       {
-        "label": "Asset & Construct",
-        "value": "PRO-844 • 155 kDa Protease-Masked Bispecific (TAA×CD28/CD3, 100× Affinity Mask)"
+        "label": "Construct",
+        "value": "PRO-844, a 155 kDa masked TAA×CD28 bispecific. Masking reduces apparent affinity 100-fold in vitro."
       },
       {
-        "label": "Unmasked Active MABEL",
-        "value": "Human PBMC Cytokine / Activation EC10 = 0.02 nM (~9 µg Unmasked in V1 = 3.0 L)"
+        "label": "Unmasked activity reference",
+        "value": "Human PBMC cytokine release and activation EC10 = 0.02 nM, equivalent to 9.3 µg of unmasked drug in 3 L."
       },
       {
-        "label": "Peripheral Unmasking Leakage",
-        "value": "2%–5% Ex Vivo Cleavage in Late-Stage Inflamed Solid-Tumor Patient Plasma"
+        "label": "Observed ex vivo cleavage",
+        "value": "2%–5% in plasma samples from patients with advanced solid tumors and inflammation. In vivo unmasking is uncertain."
       },
       {
-        "label": "GLP Cynomolgus Monkey Tox",
-        "value": "Masked HNSTD = 3.0 mg/kg IV (Healthy Monkey Has Low Circulating MMP/uPA!)"
+        "label": "Monkey toxicology",
+        "value": "Masked HNSTD = 3 mg/kg IV. Check whether circulating protease activity in healthy monkeys represents that in patients."
       },
       {
-        "label": "Co-Stimulatory CRS Liability",
-        "value": "CD28 Pathway Amplifies TCR/Cytokine Storm (TGN1412 NEJM 2006 Landmark Warning)"
+        "label": "Cytokine release risk",
+        "value": "CD28 costimulation can amplify T-cell responses. The TGN1412 experience informs risk assessment but cannot set a threshold for this bispecific."
       },
       {
         "label": "Regulatory Benchmark",
@@ -105,7 +105,7 @@
         "summaryZh": "以健康猴 1/6 HNSTD 及理想化 100× 掩蔽倍数直冲 3 mg 起步，企图单靠类固醇压制 CRS。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按本例 5% 脱掩蔽且完整药保留 1% 活性的假设，3 mg 对应约 178.5 µg 未掩蔽当量，约为 9.3 µg 药理参考量的 19.2 倍。这个换算未覆盖个体差异和信号放大。",
-        "scientificCritiqueZh": "健康食蟹猴外周蛋白酶活性远低于晚期癌症患者，且预防性类固醇无法可靠阻断 CD28 共刺激介导的暴发性 T 细胞细胞因子风暴（TGN1412 血的教训）。",
+        "scientificCritiqueZh": "健康食蟹猴的外周蛋白酶活性可能低于晚期肿瘤患者。TGN1412 提示应关注 CD28 激动风险，不能假设预防性糖皮质激素可完全阻断细胞因子释放。",
         "crossFunctionalImpactZh": "若掩蔽在患者血浆中提前解除，首剂就可能产生全身免疫激动。团队需先复核外周裂解和细胞因子数据。"
       },
       {
@@ -113,18 +113,18 @@
         "label": "方案 B：完全忽略掩蔽设计带来的任何外周保护作用，将 PRO-844 视同完全裸露的 CD3/CD28 双抗直接按脱掩蔽态 EC10（9 µg）定锚 9 µg IV 起步，随后严格执行传统 3+3 改良斐波那契爬坡直至百毫克级目标窗",
         "summaryZh": "全盘否定掩蔽结构降低外周暴露的价值，退守至裸双抗 9 µg 起步叠加慢速 3+3 爬坡。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽然 9 µg 极度安全不会遭遇暂停，但完全浪费了已验证的体外 100× 亲和力掩蔽与 ≤5% 外周泄漏定量数据。",
-        "scientificCritiqueZh": "从 9 µg 按 3+3 爬升至潜在毫克级活性剂量需跨越 10–12 个亚治疗队列、耗费 24 个月以上并令数十位晚期患者停留在毫无活性的超微量水平。",
-        "crossFunctionalImpactZh": "既引发研发管理层与投资方对掩蔽平台临床转化效率的严重质疑，也大幅拉长现金消耗周期。"
+        "regulatoryRiskZh": "9 µg 是未掩蔽活性当量的近似参考值，不能据此保证安全。需说明体外亲和力降低至 1/100 及外周脱掩蔽比例 ≤5% 如何影响实际起始剂量的选择。",
+        "scientificCritiqueZh": "按本案的 3+3 方案，从 9 µg 递增至毫克级剂量可能需要 10–12 个队列和超过 24 个月。应评估低剂量队列的药理信息量和患者获益前景。",
+        "crossFunctionalImpactZh": "应将延长研究所需的成本与低剂量阶段有望减少的安全性不确定性一并提交项目组讨论。"
       },
       {
         "id": "OPT_C",
         "label": "方案 C：以完整掩蔽态体外 EC20（约 930 µg）直接定锚 1,000 µg（1 mg）IV 起步，主张外周 2–5% 泄漏仅存在于体外静态孵育实验而不反映体内循环清除，待人体观察到首次 2 级 CRS 后再临时开发脱掩蔽态生物分析方法",
         "summaryZh": "仅按完整掩蔽态 EC20 定锚 1 mg 起步，将外周脱掩蔽风险与双态生物分析全数后置。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "1 mg 下若外周泄漏 5%，可释放 50 µg 活性体（约 0.11 nM，为本案脱掩蔽 MABEL EC10 的 5.5 倍）。若缺少经验证的脱掩蔽检测，直接以 1 mg 起始可能增加临床暂停风险。",
+        "regulatoryRiskZh": "仅考虑脱掩蔽部分时，1 mg 的 5% 为 50 µg，按 3 L、155 kDa 折算约 0.108 nM，为 EC10（0.02 nM）的约 5.4 倍。若缺少经验证的检测方法，难以论证 1 mg 起始剂量。",
         "scientificCritiqueZh": "若完整组分占 95%，其残余贡献为 95% × 1% = 0.95%。再加上 5% 已脱掩蔽组分，等效活性为 5.95%。只按完整药的 1% 残余活性计算会低估外周作用。",
-        "crossFunctionalImpactZh": "一旦首队列突发非预期 CRS 而手上连脱掩蔽浓度检测方法都未建立，团队将完全无法向 FDA 解释原因与设计修正剂量。"
+        "crossFunctionalImpactZh": "若首队列发生非预期细胞因子释放综合征（CRS），缺少脱掩蔽产物的浓度数据会妨碍病因评估和剂量调整。"
       },
       {
         "id": "OPT_D",
@@ -260,7 +260,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "用不同外周泄漏比例重算等效活性，标明固定混合假设的适用时段。",
+        "detailZh": "假设外周脱掩蔽比例不同，重新估算活性等效量，并说明在哪段时间内可近似认为各组分比例恒定。",
         "deliverable": "Pre-IND Leakage-Adjusted MABEL & Human PBMC Cytokine Assay Package"
       },
       {
@@ -314,7 +314,7 @@
       "title": "Pre-IND Masked Bispecific (Probody / CD28) Leakage-Adjusted MABEL & CRS Safety Charter",
       "templateType": "Pre-IND MABEL & Immunotoxicology Memo",
       "contentEn": "PRO-844 · Activity of circulating species\n\nWith 5% fully active drug and a residual activity of 1% in the remaining 95%, the combined activity fraction is 5.95%. At 3 L the unmasked equivalent is 9.3 µg and the static mixture calculation gives 156.3 µg.\n\nTest the assumptions on relative activity, tissue distribution and time-dependent unmasking. This calculation alone cannot establish a safe starting dose.",
-      "usageNotesZh": "直接用于掩蔽双抗/Probody 及 CD28 共刺激激动剂的 FDA Pre-IND 会议简报与 IND 安全性综述核心章节。"
+      "usageNotesZh": "以掩蔽型双特异性抗体为例，练习为 FDA Pre-IND 会议和 IND 安全性综述整理 CD28 共刺激风险及起始剂量依据。"
     }
   },
   "programDossier": {

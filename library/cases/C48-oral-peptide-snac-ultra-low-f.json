@@ -42,7 +42,7 @@
     "recipient": "Clinical Pharmacology Lead, Biopharmaceutics Lead, Endocrinology Medical Director, Regulatory Affairs",
     "subject": "PEP-801 Phase 1b Food & Water Study Shock: 0.7% Bioavailability, 78% Day-to-Day CV, and Fed State Drops AUC by 92%!",
     "timestamp": "Wed 11:20 AM EST • Phase 1b Biopharmaceutics Crisis Review",
-    "urgencyTag": "Ultra-Low F Label Design",
+    "urgencyTag": "口服多肽的给药条件",
     "bodyEn": "Team — Our Phase 1b factorial dosing-condition study for PEP-801 (MW 4.3 kDa dual incretin peptide co-formulated with 300 mg SNAC, plasma t1/2 ≈ 155 hours) just read out:\n\n1. Ultra-Low F & High Single-Dose Variability: Absolute oral bioavailability is only ~0.7% (range 0.4–1.1%) with single-dose within-subject CV of 78%!\n2. Extreme Sensitivity to Water & Food: Taking PEP-801 with a standard 240 mL (8 oz) glass of water cut AUC by 45% vs 120 mL (4 oz); waiting only 15 min before breakfast cut AUC by 38% vs 30 min (waiting 60 min gained +18%); and taking it AFTER breakfast wiped out AUC by >92% (mostly BLQ)!\n3. Two Surprising Clinical Questions:\n   (a) Commercial VP asks: 'Can we let patients take TWO 7 mg tablets instead of one 14 mg tablet, or relax the 30-min fast to 15 min so patients don't hate the label?'\n   (b) A reviewer asks: 'Wait — if SNAC temporarily boosts gastric mucosal permeability, won't it spike exposure of narrow-TI morning pills like levothyroxine if patients take them together?'",
     "walkthroughZh": "PEP-801 每片含 300 mg 促渗剂 SNAC，药物半衰期约为 155 小时。I 期析因研究显示，绝对口服生物利用度为 0.7%，单次给药的个体内日间变异系数为 78%。用 240 mL 水送服时，暴露量降低 45%，早餐后服药时降低 92%。能否将服药后至进餐的间隔缩短到 15 分钟？两片 7 mg 能否替代一片 14 mg？若同时服用左甲状腺素等治疗窗窄的药物，胃黏膜通透性变化会影响其暴露吗？",
     "assetProfile": [
@@ -81,7 +81,7 @@
         "quoteEn": "SNAC works ONLY when a single intact tablet erodes gently on the gastric mucosa creating a localized high-pH, high-SNAC micro-cloud! Two tablets = 600 mg SNAC and altered erosion kinetics, so 2×7 mg is NOT bioequivalent to 1×14 mg! And crushing/splitting the tablet destroys the SNAC micro-environment completely!",
         "subtextZh": "生物药剂学负责人指出 SNAC 片剂的物理化学秘密：必须整片吞服、一片一剂、不应多片叠加替代。",
         "validConcernZh": "需要在说明书中明确写入“整片吞服，不得掰开、碾碎或咀嚼，不得用两片低规格替代一片高规格”。",
-        "blindSpotZh": "需要与临药确认若商业片换代或推出更高剂量规格，必须严格验证固定 SNAC 含量下各规格间的剂量比例性（dose proportionality）。"
+        "blindSpotZh": "与制剂团队核对各规格的 SNAC 含量。若新规格增加多肽剂量而 SNAC 含量不变，应验证暴露是否随剂量成比例增加。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -89,7 +89,7 @@
         "quoteEn": "I'm honestly shocked our Phase 1b HbA1c/weight biomarker looked so consistent despite 78% single-dose PK CV — how did that happen?! And what do we tell millions of hypothyroid diabetes patients who take levothyroxine first thing every morning?",
         "subtextZh": "内分泌科医生关注每日吸收变异对稳态药效的影响，也需要知道如何协调两种均需晨起空腹服用的药物。",
         "validConcernZh": "III 期前应评估与左甲状腺素、奥美拉唑、二甲双胍和华法林等常用药的相互作用风险，确定哪些组合需要专门的临床研究。",
-        "blindSpotZh": "需借助 PopPK 稳态方差衰减模拟向医生、高管及 FDA 讲清：长达 155 小时的半衰期意味着稳态暴露是过去约 10–14 天吸收的移动加权平均，天然把 78% 单日波动压缩至 ~20–25%。"
+        "blindSpotZh": "半衰期为 155 小时时，多次给药后的浓度反映此前各次吸收的加权贡献。用群体 PK 模拟检验每日吸收变异系数为 78% 时，稳态波动对连续多日吸收偏低有多敏感。"
       }
     ],
     "options": [
@@ -98,9 +98,9 @@
         "label": "方案 A：将 III 期与拟定说明书放宽为“空腹以常规饮水吞服、等待 15 分钟即可进食”，通过将片剂标称载药量提高 40%（如 14 mg 改 20 mg）补偿进食提前带来的暴露折损，同时允许两片低规格替代一片高规格",
         "summaryZh": "以增大标称多肽投料量换取患者更友好的 15 分钟晨起窗口与灵活配药规格，提升商业竞争便利性。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "若给药条件导致系统性暴露偏差，需重新论证试验结果在实际用药场景中的适用性。",
-        "scientificCritiqueZh": "把依赖局部胃微环境的 SNAC 促渗片误当作线性剂量比例小分子处理，提高原料投料量无法修复被大口饮水冲散的 SNAC 局部 pH 缓冲屏障。",
-        "crossFunctionalImpactZh": "多肽原料药（API）制造成本飙升 40%，III 期疗效却仍因高变异和暴露滑坡败给竞品。"
+        "regulatoryRiskZh": "若服药条件导致暴露持续偏低，应评估试验结果能否外推到日常用药环境。",
+        "scientificCritiqueZh": "SNAC 的促渗作用依赖局部胃内环境。大量饮水可能稀释 SNAC，增加多肽剂量未必能按比例提高吸收。",
+        "crossFunctionalImpactZh": "本例估计多肽原料药成本将增加 40%。若吸收仍不稳定，III 期疗效可能没有相应改善。"
       },
       {
         "id": "OPT_B",
@@ -108,8 +108,8 @@
         "summaryZh": "遵循经典口服药生物利用度与高变异药（HVD）风险控制底线，避免投入数亿美元 III 期却因吸收波动惨败。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "可参考 Rybelsus（口服司美格鲁肽，NDA 213051）在 F = 0.4%–1% 时获批的先例。生物利用度低本身不足以否定口服开发。",
-        "scientificCritiqueZh": "忽视了 155 小时超长消除半衰期在每日连续给药下形成的强大时间低通滤波效应（稳态方差衰减系数 ~0.23，可将 78% 单日 IOV 压缩至 ~18–22% 平稳稳态）。",
-        "crossFunctionalImpactZh": "主动放弃极具差异化潜力的口服重磅代谢赛道，错失巨大的非注射患者蓝海市场。"
+        "scientificCritiqueZh": "若每日吸收量相互独立且符合一阶消除，半衰期为 155 小时时，稳态同一时点的变异系数约为单日吸收变异系数的 0.23 倍，即从 78% 降至约 18%。0.23 是变异系数之比，方差比需另算。",
+        "crossFunctionalImpactZh": "过早终止开发可能使不愿接受注射的患者失去一种口服治疗选择。"
       },
       {
         "id": "OPT_C",
@@ -117,7 +117,7 @@
         "summaryZh": "以空腹、约 120 mL 清水及餐前 30 分钟为候选条件，比较暴露和执行难度，另查合用药相互作用。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "须验证不同剂型和实际给药条件下的变异能否接受。",
-        "scientificCritiqueZh": "稳态叠加会平滑部分独立波动。系统性吸收偏差可在多次给药后持续存在。",
+        "scientificCritiqueZh": "多次给药可平滑部分独立的日间波动。若每天都在影响吸收的条件下服药，稳态平均暴露仍会偏低。",
         "crossFunctionalImpactZh": "将依从性及合用药安排纳入处方和试验设计。"
       },
       {
@@ -126,8 +126,8 @@
         "summaryZh": "从因子设计研究中挑选吸收均值最高的一组条件锁定临床方案，追求理论极限生物利用度以节省多肽原料用量。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽在受控 I 期住院病房中 AUC 高出 18%，但在长达 52–78 周的门诊 III 期与上市后真实世界中，每天仅用 50 mL 水且空等 60 分钟吃早餐/喝咖啡以及把晨起降压/甲状腺药推迟 2 小时，会导致极高隐性违规率，反而使真实世界暴露与疗效低于 30 分钟方案。",
-        "scientificCritiqueZh": "过度追求边际 +18% 理论均值而破坏临床生态依从性，错失 30 分钟 / 120 mL 这一暴露与依从性的帕累托最优拐点。",
-        "crossFunctionalImpactZh": "在医生与患者端口碑显著劣于竞品（30 分钟规则），直接削弱商业处方份额。"
+        "scientificCritiqueZh": "应将平均 AUC 增加 18% 的潜在收益与更严格服药条件对依从性的影响一并评估，并与用 120 mL 水送服、等待 30 分钟的方案比较。",
+        "crossFunctionalImpactZh": "与需等待 30 分钟的产品相比，更长的等待时间可能降低患者接受度。"
       }
     ]
   },
@@ -249,7 +249,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 提交稳态方差衰减（Variance Damping）PopPK 报告",
-        "detailZh": "定量证明 155 小时超长半衰期可将 78% 单日吸收 IOV 平抑至 ~18%–22% 稳态波动，并量化偶尔漏服或个别日期提前进食对稳态 HbA1c/体重的极微弱冲击。",
+        "detailZh": "按 155 小时半衰期模拟每日吸收变异系数为 78% 时的稳态波动，核查 18%–22% 这一估计。另行评估偶尔漏服或提前进食对 HbA1c 和体重的影响。",
         "deliverable": "Oral Peptide IOV Variance Damping & Adherence Sensitivity Report"
       },
       {

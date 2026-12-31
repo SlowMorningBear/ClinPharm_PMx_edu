@@ -39,14 +39,14 @@
     "artifactType": "TEAM_DECK",
     "sender": "VP Clinical Development & Global Program Head",
     "recipient": "Head of Quantitative Clinical Pharmacology & Head of Biostatistics",
-    "subject": "Board Mandate — Convert IMM-116 Into a Seamless Phase 2/3 Adaptive Trial With Interim SSR (Save 14 Months!)",
+    "subject": "IMM-116 seamless phase 2/3 design and interim sample size re-estimation",
     "timestamp": "Mon 9:00 AM EST • Global Development Governance Deck",
-    "urgencyTag": "ICH E20 Seamless Adaptive Design",
-    "bodyEn": "Colleagues,\n\nA competitor just entered Phase 3 in moderate-to-severe atopic dermatitis, so the Board wants us to collapse our separate Phase 2b and Phase 3 trials into ONE inferentially seamless Phase 2/3 adaptive trial for IMM-116 (oral small molecule, steep Sigmoid-Emax PK/PD).\n\nLeadership drafted the following 'fast-track' concept for FDA EOP1/Type C:\n1. Stage 1 (Dose Selection): Randomize 220 patients across Placebo, 20, 60, and 120 mg QD (55/arm). At Week 12, let the Sponsor Executive Team peek at unblinded Week 12 clinical scores and PK/PD biomarker data to pick the winning dose.\n2. Stage 2 (Confirmatory + SSR): Drop the losing doses, enroll Stage 2 at the winning dose vs Placebo, and allow an unblinded Sample Size Re-Estimation (SSR) mid-way through Stage 2—doubling N if interim conditional power looks shaky—then pool Stage 1 + Stage 2 patients together and run a standard unadjusted Z-test at alpha = 0.025!\n\nBiostats is alarmed that this draft violates ICH E20 (2025 Draft) on Type I error and operational bias. Please co-architect a regulatory-grade seamless Phase 2/3 PK/PD-informed adaptive protocol before we go to FDA!",
+    "urgencyTag": "自适应设计与 I 类错误",
+    "bodyEn": "Colleagues,\n\nA competitor just entered Phase 3 in moderate-to-severe atopic dermatitis, so the Board wants us to collapse our separate Phase 2b and Phase 3 trials into ONE inferentially seamless Phase 2/3 adaptive trial for IMM-116 (oral small molecule, steep Sigmoid-Emax PK/PD).\n\nLeadership drafted the following 'fast-track' concept for FDA EOP1/Type C:\n1. Stage 1 (Dose Selection): Randomize 220 patients across Placebo, 20, 60, and 120 mg QD (55/arm). At Week 12, let the Sponsor Executive Team peek at unblinded Week 12 clinical scores and PK/PD biomarker data to pick the winning dose.\n2. Stage 2 (Confirmatory + SSR): Drop the losing doses, enroll Stage 2 at the winning dose vs Placebo, and allow an unblinded Sample Size Re-Estimation (SSR) mid-way through Stage 2—doubling N if interim conditional power looks shaky—then pool Stage 1 + Stage 2 patients together and run a standard unadjusted Z-test at alpha = 0.025.\n\nBiostats is alarmed that this draft violates ICH E20 (2025 Draft) on Type I error and operational bias. Please co-architect a regulatory-grade seamless Phase 2/3 PK/PD-informed adaptive protocol before we go to FDA.",
     "walkthroughZh": "董事会希望在选定剂量后合并两个阶段的数据，并根据期中趋势调整入组人数。请分别评估剂量选择、多重性、样本量调整和信息泄露带来的风险。第三幕 R 练习将是否扩充样本量的决定移至第一阶段结束时，无法验证邮件中另设期中分析的完整设计。",
     "assetProfile": [
       {
-        "label": "Asset & Indication",
+        "label": "Candidate and Indication",
         "value": "IMM-116 (Oral Immunology Small Molecule) • Moderate-to-Severe Atopic Dermatitis"
       },
       {
@@ -141,8 +141,8 @@
         "summaryZh": "在方案中分别规定选择规则、检验程序、重估范围与非盲权限。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "需明确交集假设检验、阶段统计量和估计方法，并在实施前沟通。",
-        "scientificCritiqueZh": "固定权重本身不解决多重性。需检验阶段间独立增量假设，并评估全空和部分空情景。",
-        "crossFunctionalImpactZh": "统计、药理和运营团队共同复核选择偏倚、区间覆盖率与盲态保护。"
+        "scientificCritiqueZh": "固定阶段权重无法单独控制选量带来的多重性。需检验阶段间独立增量假设，并在所有原假设成立和仅部分原假设成立的情景下评估错误率。",
+        "crossFunctionalImpactZh": "统计、临床药理和运营团队应共同复核选择偏倚、区间覆盖率及维持盲态的措施。"
       }
     ]
   },
@@ -286,12 +286,12 @@
       },
       {
         "stepTitle": "第二步：将 PopPK/PD 生物标志物与 MCP-Mod 效用函数写死入独立 iDMC 宪章",
-        "detailZh": "成立与申办方 100% 信息隔离的独立数据监查委员会（iDMC）与独立统计支持中心（SDAC）；事前固化「MCP-Mod 剂量-效应识别 + Week 4/8 PK/PD 靶点抑制预测模型 + 安全性效用函数 CUI」选量决策树，确保 iDMC 在无需请示申办方高管的前提下精准锁定最优获益-风险剂量（60 mg QD）。",
+        "detailZh": "由独立数据监查委员会（iDMC）和独立统计支持中心（SDAC）审阅非盲资料，限制申办方团队访问。预设选量规则，综合 MCP-Mod 剂量–反应分析、第 4 和第 8 周 PK/PD 靶点抑制预测及包含安全性的临床效用指数（CUI）。本案假设 iDMC 选择 60 mg 每日一次。",
         "deliverable": "Airtight iDMC Adaptive Charter & Pre-Specified PK/PD-MCP-Mod Selection Algorithm"
       },
       {
         "stepTitle": "第三步：与 FDA Type C 会议前置签字并同步部署盲态供药与流水线患者 SOP",
-        "detailZh": "在首例受试者入组前，向 FDA 递交全套自适应仿真报告与防火墙治理文件获得书面认可；ClinOps 与 CMC 提前备足最大 SSR 上限（N = 170/臂）的盲态交互式随机系统（IRT）药盒，并规定期中分析结果对外严格保密「是否触发扩样或具体增幅」，彻底切断运营反推泄密渠道。",
+        "detailZh": "首例入组前，就自适应设计仿真结果和信息隔离措施征求 FDA 书面意见。按每组最多 170 人准备盲态试验用药，通过交互式随机系统（IRT）分配。限制扩样决策及幅度的知情范围，减少运营团队反推期中结果的风险。",
         "deliverable": "FDA Type C Written Agreement & Anti-Leakage Blinded IRT Drug Supply Plan"
       }
     ],
@@ -311,21 +311,21 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "让临床 VP 安心接受「申办方零非盲接触」，用事前写死的 PK/PD + 安全 CUI 宪章替代高管临场拍板",
+        "objectiveZh": "预设 PK/PD 和安全性效用规则，明确申办方管理层如何维持盲态。",
         "whatToSayEn": "You don't lose scientific control by keeping leadership blinded—you actually gain a stronger, FDA-defensible trial! By coding our exact clinical judgment (PK/PD target engagement, MCP-Mod efficacy curve, and safety ceiling thresholds) directly into the iDMC charter BEFORE trial start, the independent committee executes our exact strategy behind an ICH E20 firewall while keeping confirmatory integrity 100% bulletproof.",
         "whyItWorksZh": "把「失去控制感」转化为「把我们的临床智慧提前编码成不可篡改的防火墙决策树」，既打消医学顾虑又死守 ICH E20 零运营偏倚底线。",
         "pitfallToAvoidZh": "即使签署保密协议，也不应安排 CEO 或 CMO 在预设程序外提前查看非盲期中数据。参考 ICH E20 草案，在数据访问方案中管理操作偏倚风险。"
       },
       {
         "group": "Biostatistics",
-        "objectiveZh": "打通临床药理早期 PK/PD 生物标志物模型与生物统计 CHW 封闭检验的协同仿真接口",
+        "objectiveZh": "联合仿真早期 PK/PD 生物标志物模型与 CHW 闭合检验。",
         "whatToSayEn": "Please separate selection from resizing in the simulation report. Show complete and partial nulls, uncertainty in the error estimates, and the rationale for the testing procedure.",
         "whyItWorksZh": "将选量准确性、统计错误和估计偏倚分开核对，有助于发现简化模型遗漏的问题。",
         "pitfallToAvoidZh": "不要把生物标志物和临床主终点混为一谈用于最终假设检验——生物标志物仅用于辅助 Stage 1 选量，最终确证假设检验必须 100% 基于主临床终点与独立两阶段统计量！"
       },
       {
         "group": "Clinical Operations",
-        "objectiveZh": "建立防反向泄密的盲态供药与公告规则，避免「宣布扩样 = 变相泄密疗效在有望区」",
+        "objectiveZh": "制定盲态供药和信息发布规则，减少因公布样本量调整而间接泄露期中疗效的风险。",
         "whatToSayEn": "Under ICH E20, even announcing that the DMC triggered a sample size increase tells investigators and investors that interim conditional power fell in the Promising Zone (0.35–0.80), which can subconsciously bias investigator scoring! Let's pre-stage blinded IRT supply up to the maximum N and keep exact SSR execution strictly confidential between the iDMC and unblinded IRT vendor.",
         "whyItWorksZh": "提前识破绝大多数团队忽略的「间接信息泄露（Reverse-Engineering Interim Results）」雷区，大幅提升 FDA 审计好感度。",
         "pitfallToAvoidZh": "严禁在上市公司新闻稿中披露「期中分析后 iDMC 决定把样本量增加 50% 以确保把握度」这类等于变相公布期中疗效区间的话术！"
@@ -335,7 +335,7 @@
       "title": "ICH E20 Seamless Phase 2/3 PK/PD-Informed Adaptive Design & Firewall Executive Summary",
       "templateType": "FDA Type C / EOP1 Adaptive Design Briefing Summary",
       "contentEn": "EXECUTIVE SUMMARY — IMM-116 ICH E20 SEAMLESS PHASE 2/3 ADAPTIVE ARCHITECTURE\n\n1. Overall Design: Two-stage inferentially seamless Phase 2/3 randomized, double-blind, placebo-controlled trial. Stage 1 evaluates Placebo, 20, 60, and 120 mg QD (N=55/arm) for dose selection via MCP-Mod integrated with Week 4/8 PK/PD biomarker trajectories and safety CUI; Stage 2 continues the selected optimal dose vs Placebo to confirmatory Week 16 primary efficacy.\n2. Type I Error & Multiplicity Control (FWER <= 0.025 one-sided): Closed-testing procedure combined with pre-specified fixed-weight Cui-Hung-Wang (CHW) inverse-normal combination test (w1 = 0.393). Unblinded SSR is restricted strictly to the Mehta-Pocock Promising Zone (CP 0.35–0.80, capped at 2.0x Stage 2 N), preceded by blinded pooled-variance re-estimation.\n3. ICH E20 Firewall & Operational Integrity: All unblinded interim dose-selection and SSR analyses are executed exclusively by an independent SDAC and iDMC under a pre-specified charter. Sponsor personnel, sites, and investigators should remain blinded to interim results and SSR magnitude; IRT drug supply is pre-staged to maximum capacity to prevent indirect information leakage.\n4. Planned evaluation. Assess the full testing procedure under complete and partial nulls. Report Monte Carlo standard errors, selection frequencies, power, bias and interval coverage. The classroom Bonferroni example does not validate the proposed closed test.",
-      "usageNotesZh": "直接作为 FDA Type C 自适应设计预沟通核心概要，完整覆盖 ICH E20（2025 草案）四大合规检查维度。"
+      "usageNotesZh": "供模拟 FDA Type C 会议使用。参照 ICH E20（2025 年草案），从四个方面审查本案自适应设计，区分草案建议和项目拟定的规则。"
     }
   },
   "programDossier": {

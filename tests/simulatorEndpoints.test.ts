@@ -56,8 +56,9 @@ it('the DDI shortcut matches the input grid, the displayed button and the numeri
 
 it('the peak comparison states the time window, reference and interpretation of both signs', () => {
   const html = render(TceMabelSudSimulator, { tab: 'sud' });
-  expect(html).toContain('21 天模拟窗内各自的最高点');
-  expect(html).toContain('直接全剂量峰值为基准');
-  expect(html).toContain('负值表示较高');
+  expect(html).toContain('比较 21 天内的 IL-6 峰值');
+  expect(html).toContain('以起始即用全剂量时的峰值为基准');
+  expect(html).toContain('降幅为正表示阶梯给药时峰值较低，为负表示较高');
+  expect(html).toContain('该比较无法预测临床 CRS 风险');
   expect(html).not.toMatch(/调小 Step 1|可大幅削平|高发 Grade|Day 21 稳态/);
 });

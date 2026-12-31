@@ -1,3 +1,4 @@
+import { categoryZh } from '../i18n/catalogLabels';
 import { useLanguage, useText } from '../i18n';
 import { useLocalized } from '../i18n/content';
 import React from 'react';
@@ -65,7 +66,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
           </p>
           <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{t("临床药理与定量药理", "Clinical pharmacology & pharmacometrics")}</h1>
           <p className="mt-3 max-w-2xl text-balance text-base font-semibold leading-relaxed">
-            {first ? t('只采样 48 小时，半衰期可信吗？', 'Are 48 hours of samples enough to estimate half-life?') : lesson.titleZh}
+            {first ? t('采样 48 小时足以估算终末半衰期吗？', 'Is 48 hours of sampling enough to estimate the terminal half-life?') : lesson.titleZh}
           </p>
           <p className="mt-1 text-pretty text-sm leading-relaxed text-[#444746]">
             {target.label === '继续学习'
@@ -104,9 +105,9 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
         </details>
         <details id="assignments" className="rounded-2xl border border-slate-200 bg-white p-4">
           <summary className="cursor-pointer text-sm font-semibold text-pharma-800">
-            {t("专题独立作业", "Assignments")} · {CURRICULUM_TRACKS.length} {t("组主作业与迁移题", "pairs of core and transfer tasks")}
+            {t("专题独立作业", "Assignments")} · {CURRICULUM_TRACKS.length} {t("组练习", "task pairs")}
           </summary>
-          <p className="my-3 text-sm text-slate-600">{t("选择专题进入第五幕，下载数据、完成作品，再对照参考答案自评。", "Choose a track to open step 5. Download the data, complete the assignment and compare your work with the answer key.")}</p>
+          <p className="my-3 text-sm text-slate-600">{t("每组包含一道主作业和一道迁移题。选择专题进入第 5 幕，下载数据并完成作业，再对照参考答案自评。", "Each pair includes a core task and a chance to apply what you learned to a new problem. Choose a track to open step 5, download the data and check your work against the answer key.")}</p>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {CURRICULUM_TRACKS.map(track => {
               const id = track.caseIds.find(hasAssignment);
@@ -135,7 +136,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
                     <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </span>
                 </span>
-                <span className="mt-2 block text-sm leading-relaxed text-[#444746]">{track.titleZh}</span>
+                <span className="mt-2 block text-pretty text-sm leading-relaxed text-[#444746]">{track.titleZh}</span>
               </button>
             );
           })}
@@ -148,7 +149,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-[#1967d2]" />
             <h2 className="font-display text-sm font-semibold text-[#1f1f1f]">
-              {t("按新药研发全生命周期快速直达", "Explore by development stage")}
+              {t("按研发阶段浏览", "Explore by development stage")}
             </h2>
           </div>
           <button
@@ -170,10 +171,10 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
                 className="group flex flex-col items-start rounded-2xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5 text-left transition hover:border-[#a8c7fa] hover:bg-[#e8f0fe]/50"
               >
                 <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#5f6368]">
-                  Stage 0{idx + 1}
+                  {t('阶段', 'Stage')} 0{idx + 1}
                 </span>
                 <span className="mt-1 text-xs font-semibold text-[#1f1f1f] group-hover:text-[#1967d2]">
-                  {phase}
+                  {t(categoryZh[phase], phase)}
                 </span>
                 <span className="mt-2 inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#444746] ring-1 ring-[#dadce0]">
                   {count} {t('案例', count === 1 ? 'case' : 'cases')}

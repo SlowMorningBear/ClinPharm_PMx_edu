@@ -1,4 +1,5 @@
-import { useLanguage, useText } from '../i18n';
+import { categoryZh } from '../i18n/catalogLabels';
+import { useText } from '../i18n';
 import { useLocalized, localizeContent } from '../i18n/content';
 import React, { useMemo } from 'react';
 import type { CatalogFilters } from '@web/utils/hashRouter';
@@ -56,7 +57,6 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
   completedCaseIds, filters, onFiltersChange, searchQuery, onSearch, onSelectCase,
 }) => {
   const t = useText();
-  const language = useLanguage();
   const CASE_SUMMARIES = useLocalized(SOURCE_CASES);
   const CURRICULUM_TRACKS = useLocalized(SOURCE_TRACKS);
   const { track: selectedTrack = 'ALL', phase: selectedPhase = 'ALL',
@@ -86,7 +86,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
       return CURRICULUM_TRACKS.map((track) => ({
         key: track.id,
         title: track.shortTitleZh,
-        subtitle: language === 'en' ? track.descriptionZh : `${track.titleEn} — ${track.descriptionZh}`,
+        subtitle: track.descriptionZh,
         badgeClass: track.badgeColor,
         cases: filteredCases.filter(c => track.caseIds.includes(c.id))
           .sort((a, b) => track.caseIds.indexOf(a.id) - track.caseIds.indexOf(b.id)),
@@ -96,7 +96,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
     if (groupBy === 'PHASE') {
       return PHASES.map((phase, idx) => ({
         key: phase,
-        title: `Stage 0${idx + 1} · ${phase}`,
+        title: `${t('阶段', 'Stage')} 0${idx + 1} · ${t(categoryZh[phase], phase)}`,
         subtitle: '',
         badgeClass: 'bg-sky-100 text-sky-800 ring-sky-200',
         cases: filteredCases.filter((c) => c.phases.includes(phase)),
@@ -106,7 +106,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
     if (groupBy === 'MODALITY') {
       return MODALITIES.map((mod) => ({
         key: mod,
-        title: `${t('药物模态', 'Modality')} · ${mod}`,
+        title: `${t('药物模态', 'Modality')} · ${t(categoryZh[mod], mod)}`,
         subtitle: '',
         badgeClass: 'bg-emerald-100 text-emerald-800 ring-emerald-200',
         cases: filteredCases.filter((c) => c.modality === mod),
@@ -117,12 +117,12 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
     const tas = Array.from(new Set(filteredCases.map((c) => c.therapeuticArea)));
     return tas.map((ta) => ({
       key: ta,
-      title: `${t('治疗领域', 'Therapeutic area')} · ${ta}`,
+      title: `${t('治疗领域', 'Therapeutic area')} · ${t(categoryZh[ta], ta)}`,
       subtitle: '',
       badgeClass: 'bg-amber-100 text-amber-800 ring-amber-200',
       cases: filteredCases.filter((c) => c.therapeuticArea === ta),
     }));
-  }, [groupBy, filteredCases, language, t, CURRICULUM_TRACKS]);
+  }, [groupBy, filteredCases, t, CURRICULUM_TRACKS]);
 
   const hasFilters =
     selectedTrack !== 'ALL' ||
@@ -169,7 +169,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
           <summary className="cursor-pointer py-1.5 text-sm font-semibold text-[#0b57d0]">
             <Filter className="mr-1 inline-block h-4 w-4" />
             {[selectedTrack === 'ALL' ? '' : CURRICULUM_TRACKS.find(t => t.id === selectedTrack)?.shortTitleZh,
-              selectedPhase === 'ALL' ? '' : selectedPhase, selectedModality === 'ALL' ? '' : selectedModality]
+              selectedPhase === 'ALL' ? '' : t(categoryZh[selectedPhase], selectedPhase), selectedModality === 'ALL' ? '' : t(categoryZh[selectedModality], selectedModality)]
               .filter(Boolean).join(' · ') || t('筛选专题、阶段或模态', 'Filter by track, stage or modality')}
           </summary>
           <div className="mt-2 grid gap-2 sm:grid-cols-[2fr_1fr_1fr]">
@@ -196,7 +196,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               <option value="ALL">{t("全部研发阶段", "All stages")} ({PHASES.length})</option>
               {PHASES.map((p) => (
                 <option key={p} value={p}>
-                  {p}
+                  {t(categoryZh[p], p)}
                 </option>
               ))}
             </select>
@@ -210,7 +210,7 @@ export const CaseCatalogView: React.FC<CaseCatalogViewProps> = ({
               <option value="ALL">{t("全部模态", "All modalities")} ({MODALITIES.length})</option>
               {MODALITIES.map((m) => (
                 <option key={m} value={m}>
-                  {m}
+                  {t(categoryZh[m], m)}
                 </option>
               ))}
             </select>
@@ -307,15 +307,15 @@ const CatalogCaseCard: React.FC<{
               key={p}
               className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600"
             >
-              {p}
+              {t(categoryZh[p], p)}
             </span>
           ))}
           <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
-            {item.therapeuticArea}
+            {t(categoryZh[item.therapeuticArea], item.therapeuticArea)}
           </span>
           {item.issueCount > 0 && (
             <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 ring-1 ring-indigo-200/70">
-              +{item.issueCount} {t("全周期议题", "lifecycle questions")}
+              +{item.issueCount} {t("研发阶段问题", "lifecycle questions")}
             </span>
           )}
         </div>
@@ -325,7 +325,7 @@ const CatalogCaseCard: React.FC<{
         <div className="flex items-center gap-3 text-[11px]">
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3 w-3 text-slate-400" />
-            {item.estimatedMinutes} min
+            {item.estimatedMinutes} {t('分钟', 'min')}
           </span>
           <span className="inline-flex items-center gap-1">
             <Users className="h-3 w-3 text-slate-400" />
@@ -333,7 +333,7 @@ const CatalogCaseCard: React.FC<{
           </span>
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-pharma-600 transition group-hover:translate-x-0.5">
-          {t("进入 5 幕实战", "Open case")}
+          {t("打开案例", "Open case")}
           <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>

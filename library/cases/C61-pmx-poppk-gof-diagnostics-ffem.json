@@ -40,7 +40,7 @@
     "recipient": "Principal Pharmacometrician (Internal NDA QC Reviewer)",
     "subject": "PMX-610 NDA PopPK Report Ready for Sign-off: 1-CMT Converged + Mild Renal Impairment p = 0.0004!",
     "timestamp": "Thu 4:45 PM EST • Pre-NDA QC Gate",
-    "urgencyTag": "NDA PopPK Technical Audit",
+    "urgencyTag": "群体药代动力学模型诊断",
     "bodyEn": "Hi Principal PMx,\n\nI've finished the final NDA PopPK report for PMX-610 (N = 680 across Ph1–Ph3). The 1-compartment first-order oral model with additive residual error achieved MINIMIZATION SUCCESSFUL with $COV complete!\n\nTwo quick highlights before we freeze the eCTD tables:\n1. Our Stepwise Covariate Model (SCM, forward p<0.01 / backward p<0.001) picked up Mild Renal Impairment (eGFR 65 vs 95) with p = 0.0004 (+9% AUC) and Age 75 with p = 0.018 (+7% AUC) — Medical Affairs is asking if we should add dose-adjustment cautions for elderly and mild-RI patients.\n2. You might notice a slight 'smile' in CWRES vs Time at 24h, larger |IWRES| spread at high Cmax, and a weird left shoulder on the η_CL histogram (~15% of patients have 60% lower CL even without CYP2D6 genotyping in Ph3) — but since $COV ran cleanly, I assume we're ready to submit?",
     "walkthroughZh": "NDA 递交前，团队复核一份采用加性残差模型的一室 PopPK 分析报告。模型已收敛，$COV 步骤也已完成，但有四点值得检查。24 h 时 CWRES 上扬，高浓度区的 |IWRES| 呈扇形扩散，η_CL 分布在低清除率一侧出现约占 15% 受试者的次峰。此外，680 例受试者的逐步协变量筛选（SCM）显示，轻度肾损的 p 值为 0.0004，但 AUC 仅升高 9%。提出说明书中的剂量调整建议前，请比较结构模型、残差模型和混合模型（$MIX）等备选方案，并用全固定效应模型（FFEM）森林图展示协变量效应。",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "quoteEn": "FDA OCP reviewers ALWAYS inspect CWRES vs TIME, |IWRES| vs IPRED, and η histograms on Day 14 of NDA review! If we submit an obvious 1-CMT smile and additive megaphone funnel, they'll send an immediate IR forcing a full model rebuild mid-review.",
         "subtextZh": "法规部深知 FDA OCP 审评官会关注 GOF 诊断图，不应带着明显结构误设闯关。",
         "validConcernZh": "审评中途被迫重建核心 PopPK 模型会直接触发审评时钟延长 3 个月（Major Amendment）。",
-        "blindSpotZh": "不清楚具体如何在 Ph3 缺基因型时用 NONMEM `$MIX` 混合模型定量挽救慢代谢亚群，以及如何用 FFEM 森林图优雅免除轻度肾损调量。"
+        "blindSpotZh": "III 期缺少基因型资料时，如何用 NONMEM `$MIX` 评估潜在低清除率亚组？FFEM 森林图能为轻度肾功能损害患者的调量决策提供哪些信息？"
       },
       {
         "group": "Clinical Development (MD)",
@@ -87,7 +87,7 @@
         "quoteEn": "Wait — if Mild Renal Impairment has p = 0.0004, won't FDA force us to put a warning in Section 8.6? And why did 15% of patients have nearly 3× higher exposure without any obvious clinical covariate?",
         "subtextZh": "医学总监容易被极小 p 值吓住，同时迫切想知道 15% 高暴露离群患者的真实机理。",
         "validConcernZh": "15% 患者出现 2.8 倍高暴露若未在模型与标签中阐明，可能隐藏严重中枢不良反应风险。",
-        "blindSpotZh": "大样本下 p=0.0004 仅代表 90% CI 很窄（[1.04, 1.15]），全区间远在 [0.80, 1.25] 临床无差异窗内，根本无需调量；而 15% 左侧次峰正是未测基因型的 CYP2D6 慢代谢（PM）混合分布。"
+        "blindSpotZh": "轻度肾功能损害的 p 值为 0.0004，AUC 比值的 90% 置信区间为 1.04–1.15。即使落在 0.80–1.25 内，也需结合暴露–效应关系判断临床意义。占 15% 的低清除率次峰不能单凭分布归因于 CYP2D6 慢代谢。"
       },
       {
         "group": "Biostatistics",
@@ -95,7 +95,7 @@
         "quoteEn": "Stepwise selection (SCM) with p<0.001 is standard in our SAP! Why are you recommending a Full Fixed Effect Model (FFEM) forest plot instead of trusting the SCM p-values?",
         "subtextZh": "统计总监习惯按 p 值门槛做逐步变量筛选。",
         "validConcernZh": "需要确保所有临床相关协变量（体重、肾功能、年龄、性别、代谢型）的估计都无选择偏倚且具可复现性。",
-        "blindSpotZh": "正如 Ribbing & Jonsson (2004) 与 Gastonguay 所证明：SCM 既会在小样本中夸大入选协变量效应（Selection Bias），又会在大样本中把毫无临床意义的 +7–9% 波动捧成“显著因子”；FFEM 同时估计全部预设协变量并以 [0.80, 1.25] 临床等效带一锤定音。"
+        "blindSpotZh": "结合 Ribbing 与 Jonsson（2004）及 Gastonguay 的讨论，评估逐步协变量筛选（SCM）的选择偏倚。大样本中，7%–9% 的差异也可能有统计学意义。FFEM 可同时估计预设协变量效应，但仍需说明 0.80–1.25 是否适合作为临床判断范围。"
       }
     ],
     "options": [
@@ -114,7 +114,7 @@
         "summaryZh": "为赶 NDA 时间表仅修补残差喇叭口，保留 1-CMT 并将所有 SCM p<0.05 因子一概写入说明书注意事项。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "1-CMT 模型的 24 h CWRES 仍呈 U 形，且未解释占 15% 的慢代谢次峰。OCP 可能质疑模型能否为这 15% 高暴露患者提供充分的标签依据。",
-        "scientificCritiqueZh": "对仅 +7–9% 暴露变化的老年和轻度肾损胡乱减量反而制造欠暴露疗效下降，同时放任 2.78× 慢代谢暴露风险裸奔。",
+        "scientificCritiqueZh": "仅凭 7%–9% 的暴露增幅就给老年或轻度肾功能损害患者减量，可能影响疗效，同时遗漏模型所示暴露为参照值 2.78 倍的亚组。",
         "crossFunctionalImpactZh": "商业部因无端限制老年与轻度肾损适应症惨失 35% 目标处方人群。"
       },
       {
@@ -123,8 +123,8 @@
         "summaryZh": "以 |CWRES|>3 为由将 ~100 名高暴露慢代谢受试者作为离群值踢出数据集，换取表面平滑的单峰诊断图。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "若无生理或数据质量依据就剔除 15% 的真实患者数据，可能引入偏倚。应按 FDA PopPK 指南记录排除理由，并供 OCP 核查原始数据。",
-        "scientificCritiqueZh": "这 15% 根本不是测量错误，而是真实存在的遗传慢代谢亚群（CYP2D6 PM），剔除他们等于人为掩盖临床最关键的安全风险亚群。",
-        "crossFunctionalImpactZh": "上市后慢代谢患者频发中枢毒性事件，触发黑框警告甚至撤市危机。"
+        "scientificCritiqueZh": "将占 15% 的低清除率亚组都视为测量错误并剔除，可能掩盖安全性信号。应核查采样和给药记录、合并用药及可获得的 CYP2D6 基因型。",
+        "crossFunctionalImpactZh": "若漏掉真实的高暴露亚组，临床团队可能低估其中枢神经系统不良反应风险，说明书也可能缺少相应的监测建议。"
       },
       {
         "id": "OPT_D",
@@ -143,14 +143,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 残差模式和目标函数是否共同改善？",
-        "instructionZh": "记录初始漏斗比。依次选择二房室、「比例+加和」残差、ALAG / Transit 和 $MIX 慢代谢亚群。每步都保留之前的选择。记录最终的漏斗比和 CWRES 均值差近似值。用最终 OFV 减去起始 OFV，核对 ΔOFV。",
+        "instructionZh": "记录初始漏斗比。依次选择二房室、「比例误差与加和误差」残差、ALAG / Transit 和 $MIX 慢代谢亚群。每步都保留之前的选择。记录最终的漏斗比和 CWRES 均值差近似值。用最终 OFV 减去起始 OFV，核对 ΔOFV。",
         "takeawayZh": "残差图、局部指标和目标函数提供不同的诊断线索。",
         "task": {
           "id": "C61-E1",
           "simulatorType": "poppk_gof_diagnostics",
           "startZh": "载入本案参数，恢复单房室、普通一阶、纯加和、单峰的基准模型。",
           "stepsZh": [
-            "记录初始漏斗比。依次选择二房室、「比例+加和」残差、ALAG / Transit 和 $MIX 慢代谢亚群。每步都保留之前的选择。",
+            "记录初始漏斗比。依次选择二房室、「比例误差与加和误差」残差、ALAG / Transit 和 $MIX 慢代谢亚群。每步都保留之前的选择。",
             "记录最终的漏斗比和 CWRES 均值差近似值。用最终 OFV 减去起始 OFV，核对 ΔOFV。"
           ],
           "checks": [
@@ -201,7 +201,7 @@
             {
               "labelZh": "轻度肾损行 p 值",
               "value": 0.0004,
-              "tolerance": 0.00005,
+              "tolerance": 5e-05,
               "unit": "无量纲"
             },
             {
@@ -544,7 +544,7 @@
       },
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "15% 隐匿 CYP2D6 慢代谢者的 2.78× 暴露是否需强制伴随诊断，还是已知 PM 减半剂量即可？",
+        "decisionQuestionZh": "模型提示 15% 的患者暴露为参照值的 2.78 倍。需哪些基因型和安全性证据，才能判断是否需要伴随诊断，或评估已知 CYP2D6 慢代谢者减量一半的可行性？",
         "clinicalBurdenReducedZh": "以暴露-安全定量仿真支撑精准减量标签，避免强制全员 CDx 门槛。",
         "dataInputsAndAssumptionsZh": "$MIX 个体后验 AUC_ss 耦合 III 期 AE 记录与 Ph1 基因型验证集。",
         "ichM15CredibilityRiskZh": "中：需核验高暴露下无不可逆重度毒性，并在上市后监测真实世界 PM 安全性。",

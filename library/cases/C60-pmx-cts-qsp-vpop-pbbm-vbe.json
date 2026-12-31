@@ -40,7 +40,7 @@
     "recipient": "Head of Pharmacometrics (PMx) & VP Regulatory Science",
     "subject": "IMM-900 Phase 3 and Pre-NDA Planning: Evidence for Three Modeling Decisions",
     "timestamp": "Mon 8:30 AM EST • Executive Portfolio Review",
-    "urgencyTag": "ICH M15 High-Impact MIDD",
+    "urgencyTag": "跨试验预测",
     "bodyEn": "Team,\n\nOur oral TYK2/JAK-pathway small molecule IMM-900 is entering pivotal Phase 3 and commercial scale-up simultaneously. Three modeling deliverables will decide whether we save $28M and 14 months — or get hit by an FDA Refuse-to-File / CRL:\n\n1. Phase 3 Sample Size (CTS): Biostats plugged our Phase 2 point estimate (+18% delta over SOC) into a fixed power formula and told the Board N = 120/arm gives 91% power. Yet our Phase 2 had only N = 40/arm with wide confidence intervals! What is our REAL probability of Phase 3 success once parameter uncertainty and trial heterogeneity are propagated?\n2. QSP Virtual Population (VPop): Our systems biology vendor delivered a 500-patient QSP VPop claiming 100% match to Phase 2 mean cytokine levels to justify a biomarker-selected subpopulation — but we noticed they hand-deleted 80% of simulated trajectories without prevalence weighting or external validation!\n3. Commercial Tablet Scale-Up (PBBM-VBE): CMC widened particle-size D90 spec from 15 µm to 35 µm and wants a PBBM Virtual Bioequivalence (VBE) biowaiver instead of running a $2.5M clinical BE trial — even though our dissolution model has never been tested against a slower/non-BE batch!\n\nAs our Principal PMx lead, give the C-suite an uncompromising ICH M15 credibility triage across all three deliverables!",
     "walkthroughZh": "口服小分子药物 IMM-900 的三项建模决策涉及 2,800 万美元和 14 个月的开发周期。第一，统计团队用小样本 II 期的点估计计算出 91% 的把握度，未纳入参数不确定性。第二，外包 QSP 团队为匹配观察均值，剔除了 80% 的模拟轨迹。第三，CMC 团队希望将商业片剂的粒径放宽至 35 µm，在尚未验证慢溶出批次的情况下，用 PBBM 虚拟 BE 结果申请豁免体内试验。请依据 ICH M15，分别评估模型在这三种预期用途下的可信度。",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "quoteEn": "Standard frequentist power at +18% effect size says N = 120/arm hits 91% power. Why is PMx insisting on 1,000-trial Bayesian Assurance simulations that drop our apparent success probability to ~72% and push sample size to N = 175/arm?",
         "subtextZh": "统计 VP 习惯把 II 期点估计当固定真值算样本量，觉得 CTS 贝叶斯确信度过于保守。",
         "validConcernZh": "增加每臂 55 例患者会推高 III 期临床费用约 $14M，需要强有力依据向董事会解释。",
-        "blindSpotZh": "把小样本 II 期（N=40，95% CI 宽达 +5% 至 +31%）的点估计当绝对真值正是药企 III 期失败率高达 40% 的头号元凶——积分参数不确定性后，N=120/arm 的真实贝叶斯确信度往往不足 72%，远未达到董事会期待的 85% 门槛。"
+        "blindSpotZh": "II 期仅纳入 40 人，应答率差的 95% 置信区间为 5–31 个百分点。若将点估计当作真值，可能高估成功概率。本情景纳入参数不确定性后，每组 120 人时确信度低于 72%，未达到董事会设定的 85% 目标。"
       },
       {
         "group": "CMC / Biopharmaceutics",
@@ -87,7 +87,7 @@
         "quoteEn": "Our GastroPlus PBBM model reproduces the 15 µm clinical batch Cmax and AUC within 5%! Why can't we just run 10 virtual 24-subject crossover VBE trials on the 35 µm batch and tell FDA ONDP we don't need a human BE study?",
         "subtextZh": "CMC 觉得拟合好一个批次就足够用 PBBM 虚拟生物等效（VBE）免除临床 BE。",
         "validConcernZh": "避免 6 个月、$2.5M 的人体 BE 研究对加快上市确实极具吸引力。",
-        "blindSpotZh": "单个快释批次无法检验模型对溶出变慢的分辨力。应比较接近拟定粒径上限的批次，说明模型能否区分会影响吸收的差异。"
+        "blindSpotZh": "单个溶出较快的批次不能检验模型对溶出变慢的分辨能力。应纳入粒径接近拟定上限的批次，检查模型能否识别影响吸收的差异。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -105,7 +105,7 @@
         "summaryZh": "为迎合短线省钱与加速目标，一次性给全部三项高风险模型签字放行递交 FDA。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按 ICH M15 框架，应分别讨论 III 期把握度、QSP 的适用性和 PBBM 豁免依据。某一模型的验证结果无法替代其他使用情境所需的证据。",
-        "scientificCritiqueZh": "忽略参数不确定性的条件把握度严重虚高；手工删点 VPop 破坏联合协变量分布；单快释批无法证明 PBBM 对大粒径溶出限速的预测分辨力。",
+        "scientificCritiqueZh": "假设的效应偏大时，按固定效应计算的设计把握度可能过于乐观。手工剔除虚拟患者可能改变协变量的联合分布。单个溶出较快的批次不足以检验模型能否识别大粒径导致的溶出限制。",
         "crossFunctionalImpactZh": "短期看似省了 $16M，却把价值 $180M 的 III 期主战与上市窗口推向悬崖。"
       },
       {
@@ -122,7 +122,7 @@
         "label": "方案 C：只修正 III 期样本量（升级至 N=175/arm），但对 QSP 虚拟人群与 PBBM-VBE 放宽要求，将其标注为“仅供探索性参考”夹带进 NDA",
         "summaryZh": "重点保住 III 期样本量，把有缺陷的 QSP VPop 与未验证 PBBM-VBE 换个温和标题照旧递交 FDA 碰运气。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "用 PBBM-VBE 申请 35 µm 商业规格豁免，属于 ICH M15 框架下的高影响用途。即使称为探索性研究，也需提供相应验证证据。",
+        "regulatoryRiskZh": "若拟用 PBBM 虚拟生物等效性结果支持 35 µm 商业制剂的体内试验豁免，应按 ICH M15 评估模型对决策的影响和证据要求。即使称为探索性分析，仍需验证模型对粒径变化的预测能力。",
         "scientificCritiqueZh": "未做外部盲态剂量验证的过拟合 QSP 虚拟人群在审评质询（IR）中一问即倒，反而暴露申办方建模质控漏洞。",
         "crossFunctionalImpactZh": "在 NDA 审评中段引爆多轮 ONDP/OCP 密集发补，延误商业放行。"
       },
@@ -175,7 +175,7 @@
           ],
           "rubricZh": [
             "预测应答率始终为 73.3%。τ 减少时本题的超门槛概率增加。",
-            "最低 τ 仍非零，另有抽样和参数不确定性。这里无法复现去掉全部不确定性的条件把握度。"
+            "面板的 τ 最小值仍大于零，并计入参数和抽样不确定性。它估计差值超过目标的概率，不能直接复现给定效应量下的设计把握度。"
           ]
         }
       },
@@ -278,7 +278,7 @@
       },
       {
         "stepTitle": "2. 检验虚拟人群",
-        "detailZh": "检查边际分布、协方差、极端权重与有效样本量。用未参与加权的队列验证预测。",
+        "detailZh": "检查边际分布、协方差、极端权重和有效样本量。另选未参与权重估计的独立队列验证预测。",
         "deliverable": "QSP Virtual Population Evaluation Report for the Proposed Context of Use"
       },
       {
@@ -528,7 +528,7 @@
       {
         "pillar": "Clinical Trial Simulation",
         "decisionQuestionZh": "在真实 II 期参数后验不确定性、试验间异质性 τ 与 15% 口服漏服下，III 期样本量需定多少才能守住 ≥85% 真实确信度？",
-        "clinicalBurdenReducedZh": "与仅依据 91% 条件功效的设计相比，评估每臂 175 人并采用自适应样本量再估计能否降低耗资 $180M 的 III 期试验失败风险。",
+        "clinicalBurdenReducedZh": "与仅依据固定效应下 91% 设计把握度的方案相比，每组 175 人并采用自适应样本量再估计能否降低耗资 1.8 亿美元的 III 期试验失败风险？",
         "dataInputsAndAssumptionsZh": "1,000 次参数后验抽样 + τ=4% + 马尔可夫漏服与脱落执行子模型。",
         "ichM15CredibilityRiskZh": "低：面向高管与 EOP2 样本量论证，假设全透明且经敏感性压力测试。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"

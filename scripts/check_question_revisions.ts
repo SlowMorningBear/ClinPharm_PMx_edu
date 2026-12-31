@@ -10,6 +10,11 @@ import { questionRevision } from '../web/src/utils/assessment';
 // Exceptions are bound to the precise before/after pair. A later edit requires
 // fresh review. Never waive scoring changes, which need legacy key handling.
 const wordingOnly = new Map<string, string>([
+  ['C22/main 512338e8bc77d396→868e5223d4551dc1', 'Identify supplemental antibody dosing after bypass. Same 5 kg threshold, syringe strengths and follow-up strategies.'],
+  ['C22/C22-ISS-02 c07610d9139744d0→83f9a43a3ed769da', 'Describe supplemental antibody dosing after bypass with the same concentration decline and labeling proposals.'],
+  ['C22/C22-ISS-03 d7ff6186b9a3db97→fada1d5c96a413d7', 'Use antibody administration terminology for the same second-season dose and proposed ADA screening.'],
+  ['C90/C90-ISS-2 be541b41ba2a1920→1143843f2ca302cd', 'Describe assessment of the same late ADA signal and second-season PK and safety subgroup without presuming a mathematically zero effect.'],
+  ['C74/main e269893560114516→27988e39858d0d13', 'Separate the 80 mg single-dose projection from the uncertainty at 50 mg after repeat dosing. The same review of time dependence remains the best answer.'],
   ['C102/C102-ISS-3 c2bc4b91355e5a0b→e53de0def9d14bb6', 'Apply ASTCT to grading and attribute the same ICANS treatment proposal to the exercise.'],
   ['C104/C104-ISS-3 f0e234e58fd199fb→bcfec01276cf12c8', 'At a 4.0 mg/eye reference dose, 0.4 and 0.5 give factors of 10 and 8. Same escalation and safety monitoring.'],
   ['C13/main 74472db6ee400056→1dc37393215054b7', 'Clarify that 14% and <2% are metabolite fractions, not toxicology coverage. Same 200 mg QD plan and MIST review.'],

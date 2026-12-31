@@ -40,7 +40,7 @@
     "recipient": "Principal Clinical Pharmacologist, Medical Director, Regulatory Affairs Lead",
     "subject": "Pre-IND Briefing Book Freeze: IMX-109 FIH Starting Dose Conflict — 19 mg (FDA 2005 NOAEL/10) vs 0.5 mg (Human Whole-Blood MABEL)",
     "timestamp": "Tue 9:30 AM EST • Pre-IND Dose Justification Review",
-    "urgencyTag": "Pre-IND Submission Block",
+    "urgencyTag": "非肿瘤药起始剂量",
     "bodyEn": "Colleagues,\n\nWe need to finalize the First-in-Human (FIH) starting dose for IMX-109 (oral small-molecule innate immune pathway agonist, MW = 500 Da, predicted human CL/F = 12 L/hr) in healthy adult volunteers ahead of our FDA Pre-IND meeting and EU CTA submission.\n\nOur 28-day GLP toxicity studies established NOAELs of 15 mg/kg/day in rats and 10 mg/kg/day in cynomolgus monkeys (most sensitive species; reversible mild leukopenia at 30 mg/kg).\n- Toxicology proposes 15–19 mg as our FIH starting dose, citing FDA 2005 BSA scaling from cyno NOAEL (10 mg/kg x 12/37 x 60 kg = 194.6 mg HED; dividing by SF = 10 gives MRSD = 19.4 mg).\n- However, our Translational Immunology group just delivered human vs cynomolgus PBMC/whole-blood receptor activation assays: human EC20 for downstream cytokine induction is 2.0 nM unbound (EC50 = 7.5 nM), and IMX-109 binds human target with 4-fold higher potency than cynomolgus monkey!\n- Clinical Operations warns that starting at 0.2–0.5 mg with 2x steps would add 5–6 extra SAD cohorts and delay Phase 1b Proof-of-Mechanism by 7 months.\n\nClinical Pharmacology must reconcile NOAEL-MRSD, PAD, and MABEL into a single FDA- and EMA-defensible FIH starting dose and escalation blueprint before Friday's Pre-IND package lock.",
     "walkthroughZh": "先核对猴毒理研究终点和人体等效剂量（HED）的换算。以人全血试验中产生 20% 效应的游离药物浓度（EC20）为体外参考，区分药理敏感性与毒理学不确定性。检查换算为血浆浓度时所用的假设和预测的 CL/F，再分别解读平均浓度与峰浓度。",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "quoteEn": "Our 28-day cyno GLP study was squeaky clean at 10 mg/kg and FDA's 2005 guidance explicitly says SF = 10 is the standard default for small molecules. Why throw away our GLP margin over an in vitro whole-blood assay?",
         "subtextZh": "毒理 VP 习惯以经典非免疫小分子的「NOAEL/10」思路主导 FIH，对免疫激动剂种属效价偏移下的靶点放大效应低估严重。",
         "validConcernZh": "GLP 毒理投入了数百万美元，希望充分体现 28 天大动物安全性数据的定量价值。",
-        "blindSpotZh": "忽视了 FDA 2005 指南第 V 节本身即明确规定：当存在人靶点亲和力更高、激动剂陡峭量效或不可逆免疫级联风险时，必须将默认 SF 放大至 >10 并以 PAD/MABEL 复核，否则健康人直接面临过药理毒性。"
+        "blindSpotZh": "按 FDA 2005 年指南复核默认安全系数 10 是否充分。更高的人源靶点亲和力、陡峭的剂量–效应曲线或不可逆免疫应答风险都可能支持增大安全系数。另用 PAD 和 MABEL 评估药理活性。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -95,7 +95,7 @@
         "quoteEn": "Every additional SAD cohort costs $250K and 5 weeks of SRC turnaround. If you force us to start 30-fold below MRSD using tiny 1.5x steps, we won't reach therapeutic exposure until next year!",
         "subtextZh": "临床运营承受管理层交付时间线高压，担心超低起步令 SAD 队列数失控。",
         "validConcernZh": "需要合理控制队列总数、预算与 SRC 审评周转效率。",
-        "blindSpotZh": "低估了「MABEL 起步 + 早期无药理/无 AE 区间采用半对数（3×）大跨步爬坡 + 哨兵给药」的组合威力：总队列数仅多 1–2 个，却能 100% 避免 Clinical Hold 耽误 12 个月。"
+        "blindSpotZh": "本情景考虑从 MABEL 估计值附近起步，采用哨兵给药，并在早期评估 3 倍递增能否接受。即使预计只增加 1–2 个队列，也应逐次复核暴露和安全性。不能保证避免长达 12 个月的临床暂停。"
       }
     ],
     "options": [
@@ -114,7 +114,7 @@
         "summaryZh": "机械套用传统小分子 NOAEL/10 公式，完全忽略免疫激动剂机制与 4 倍人/猴靶点亲和力偏移。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "人体靶点敏感性高 4×，激动剂量效曲线又较陡。若未说明是否需要额外安全系数及如何核验 MABEL，可能引发重大异议或临床暂停。",
-        "scientificCritiqueZh": "在 19 mg 下预测人体游离峰浓将超出人全血 EC20 数十倍，直逼饱和激动区，一旦激活免疫级联将在健康志愿者中引发严重细胞因子释放综合征。",
+        "scientificCritiqueZh": "按脚本的线性假设，19 mg 对应的游离峰浓度约为人全血 EC20 的 30 倍（19/0.64）。这一差距提示应评估过度免疫激动和细胞因子释放风险，不能直接推算综合征的发生率或严重程度。",
         "crossFunctionalImpactZh": "看似省了 2 个队列时间，实则极可能因 FDA Clinical Hold 延误 6–12 个月，甚至发生致命性安全事故直接终结管线。"
       },
       {
@@ -124,7 +124,7 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽然比 19 mg 略有回撤，但 5 mg 仍远高于人全血 EC20 对应的 MABEL 暴露（高出约 5–10 倍），EMA 2017 审评与 FDA 临床药理审评仍会追问为何起始暴露已超过 PAD/EC50 却未做 MABEL 校验。",
         "scientificCritiqueZh": "仅用 4× 亲和力比修正毒理 NOAEL 忽略了「毒理终点（白细胞轻度下降）滞后于免疫激动级联（细胞因子释放）」的本质差异，缺乏药理暴露锚点。",
-        "crossFunctionalImpactZh": "若起始量下调，现有规格可能无法准确配制。应在沟通前核对低浓度稳定性、配制误差和备选规格。"
+        "crossFunctionalImpactZh": "降低起始剂量后，现有制剂未必能准确量取。应核查低浓度稳定性、配制误差和替代规格。"
       },
       {
         "id": "OPT_D",
@@ -247,7 +247,7 @@
         "language": "R (nlme/lme4)",
         "title": "FDA 2005 NOAEL/HED、PAD 与 MABEL 起始剂量三角互证 R 脚本",
         "code": "# FIH Starting Dose Triangulation: FDA 2005 MRSD vs Exposure-Adjusted NOAEL vs MABEL\nkm_map <- c(MOUSE = 3, RAT = 6, CYNO = 12, DOG = 20, HUMAN = 37)\n\n# IMX-109 Preclinical & Translational Inputs\nnoael_cyno_mgkg <- 10.0     # 28-day GLP cyno NOAEL\nsf_default      <- 10.0     # FDA 2005 baseline SF\naffinity_ratio  <- 4.0      # Human potency / Cyno potency\nhuman_wt_kg     <- 60.0     # FDA 2005 reference adult weight\nec20_u_nM       <- 2.0      # Human whole-blood unbound EC20 (nM)\nmw_da           <- 500.0    # Molecular weight (Da)\ncl_pred_Lhr     <- 12.0     # Predicted human CL/F (L/hr)\nfu_human        <- 0.15     # Human plasma unbound fraction\ntau_eff_hr      <- 24.0     # Effective exposure window (hr)\n\n# 1. FDA 2005 BSA-Scaled HED & MRSD\nhed_mgkg <- noael_cyno_mgkg * (km_map['CYNO'] / km_map['HUMAN'])\nhed_mg   <- hed_mgkg * human_wt_kg\nmrsd_raw <- hed_mg / sf_default\nmrsd_adj <- hed_mg / (sf_default * affinity_ratio)\n\n# 2. MABEL Dose (matching unbound Cavg/Cmax <= EC20 in human whole blood)\nec20_total_ugL <- (ec20_u_nM * mw_da / 1000.0) / fu_human # ng/mL = ug/L\nmabel_auc_mg   <- (ec20_total_ugL * cl_pred_Lhr * tau_eff_hr) / 1000.0\nmabel_cmax_mg  <- mabel_auc_mg / 3.0 # Assumed peak-to-average ratio of 3\n\n# 3. Conservative Triangulation Selection\nfih_start_mg <- min(mrsd_raw, mrsd_adj, mabel_cmax_mg)\ncat(sprintf('HED: %.1f mg | Raw MRSD: %.2f mg | Affinity-Adj MRSD: %.2f mg\\n', hed_mg, mrsd_raw, mrsd_adj))\ncat(sprintf('MABEL (Cavg): %.2f mg | MABEL (Cmax guardrail): %.2f mg\\n', mabel_auc_mg, mabel_cmax_mg))\ncat(sprintf('Lowest scenario estimate: %.2f mg (not a clinical dose)\\n', fih_start_mg))",
-        "purposeZh": "示例面板用 480 Da、12 L/h 和人为敏化比。原案 R 示例用 500 Da、CL/F 与游离分数，分别解释两组结果。 脚本中的参数为示例，须先核对与面板的差异。"
+        "purposeZh": "R 脚本使用分子量 500 Da、CL/F 12 L/h 和人体游离分数 0.15。先按平均浓度估算 1.92 mg，再假设峰均比为 3，得到 0.64 mg。脚本仅在 NOAEL 换算情景中使用 4 倍亲和力校正。面板使用 480 Da 和另设的敏感性比值。"
       }
     ],
     "simulatorPreset": {
@@ -275,7 +275,7 @@
       },
       {
         "stepTitle": "比较定量情景",
-        "detailZh": "以游离全血 EC20 为体外锚点，核对血浆换算和预测 CL/F，不把平均浓度当成峰浓。",
+        "detailZh": "以人全血试验中的游离 EC20 为参考，核查血液与血浆浓度的换算及 CL/F 预测。分别计算平均浓度和峰浓度。",
         "deliverable": "FIH SAD/MAD Protocol & Safety Review Committee (SRC) Charter"
       },
       {

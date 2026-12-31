@@ -40,7 +40,7 @@
     "recipient": "Principal Clinical Pharmacologist & DMPK Lead",
     "subject": "EMERGENCY SRC HOLD? AVX-780 MAD Cohort 1 (100 mg QD) Observed Day 14 R_ac = 3.6x vs Predicted 1.10x!",
     "timestamp": "Fri 5:05 PM EST • FIH MAD Cohort 1 PK Readout",
-    "urgencyTag": "MAD Accumulation Anomaly",
+    "urgencyTag": "多次给药后的蓄积",
     "bodyEn": "Team,\n\nWe just unblinded Day 14 PK from MAD Cohort 1 of AVX-780 (100 mg QD x 14 days, oral antiviral metabolized ~85% by CYP3A4). Something does NOT match our SAD predictions at all:\n\n1. In SAD (50–400 mg), AVX-780 had a clean 7-hour plasma half-life — meaning theoretical QD accumulation R_ac = 1 / (1 - exp(-0.099*24)) should be only 1.10x, and AUC_0-24,Day14 should equal AUC_0-inf,Day1 (linearity index R_ss = 1.0).\n2. Instead, actual MAD Cohort 1 Day 14 AUC_0-24 surged to 3.6x Day 1 AUC_0-24 (R_ss = 3.25x!), terminal t1/2 stretched from 7 hr to 19 hr, and trough C_min was STILL climbing between Day 10 and Day 14! Worse, our Pre-IND hepatocyte assay flagged BOTH moderate CYP3A4 TDI (k_inact = 0.65/h, K_I = 1.5 uM) AND PXR CYP3A4 mRNA induction (Emax = 5x, EC50 = 2.0 uM).\n3. Clinical Ops wants to keep our Monday dosing slot for MAD Cohort 2 (200 mg QD) because Cohort 1 had 'only mild Grade 1 headache'. Meanwhile, our Clinical Lead thinks the 3.6x jump is just a bioanalytical batch drift and wants to re-assay Day 14 samples before changing doses.\n\nWe have 48 hours before Monday morning's SRC. Diagnose what is driving this 3.6x accumulation and tell us whether Cohort 2 (200 mg QD) will breach our GLP NOAEL cap!",
     "walkthroughZh": "解读蓄积现象前，先核对用药依从性、进食和合并用药情况，确认是否达到稳态，以及首日与末日的 AUC 积分区间是否可比。清除率或生物利用度发生哪些变化，才能同时解释观测到的峰浓度、谷浓度、代谢物水平和终末相斜率？",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "quoteEn": "We already screened and confined 8 volunteers for MAD Cohort 2 (200 mg QD) starting Monday morning! Canceling or postponing this cohort will burn $110K in CRU rescheduling fees, and Cohort 1 only had mild headaches!",
         "subtextZh": "ClinOps 心疼已入组待命的 8 名受试者和 11 万美元排床改期费，希望凭「Cohort 1 仅轻度头痛」如期在周一上午放行 200 mg QD。",
         "validConcernZh": "尽量减少 CRU 排床空转损失和 Phase 1 整体工期延误。",
-        "blindSpotZh": "因为 CYP3A4 自灭活具有自放大正反馈（更高剂量 -> 更深肝肠酶失活 -> 清除率进一步骤降），200 mg QD 绝非 2 倍于 100 mg 的暴露，而是可能飙出 3×–4× 暴露跃升直接冲穿 GLP NOAEL 安全红线。"
+        "blindSpotZh": "若 CYP3A4 自抑制加重，清除率可能随剂量增加而进一步降低。应检验从每日 100 mg 增至 200 mg 时，暴露是否可能达原来的 3–4 倍，并与本案 GLP NOAEL 暴露上限比较。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -95,7 +95,7 @@
         "quoteEn": "Wait — if hepatic and gut CYP3A4 are getting inactivated via TDI at 100 mg QD, why didn't our 5x PXR induction cancel it out? And what happens when we go to 200 mg QD or stop dosing on Day 14?",
         "subtextZh": "DMPK 总监追问核心机制真相：为何双面分子在 100 mg QD 呈现强净自抑制（R_ss = 3.25×），高剂量下 PXR 诱导是否会反超？停药后酶恢复又需要几天？",
         "validConcernZh": "必须用机制模型而非静态猜测回答高剂量趋势、强 CYP3A 抑制剂/诱导剂风险及停药洗脱窗口。",
-        "blindSpotZh": "需要在 48 小时内立刻用留存 Day 1/7/14 血浆补测内源 CYP3A4 标志物 4β-HC 与主要 CYP3A 氧化代谢物/母药比值（M/P）完成临床实证闭环。"
+        "blindSpotZh": "评估能否在 48 小时内补测第 1、7、14 天留存血浆的 4β-羟基胆固醇（4β-HC）及主要 CYP3A 氧化代谢物与母药的比值（M/P）。4β-HC 周转较慢，短期结果只能提供辅助信息。"
       },
       {
         "group": "Bioanalytical",
@@ -113,8 +113,8 @@
         "summaryZh": "无视 QC 已验证的真实 3.6× 蓄积与 19h 半衰期拉长铁证，冒着正反馈暴露爆炸风险强行按原计划翻倍至 200 mg QD。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "应参照 EMA 2017 年 FIH 指南，用实时 PK 和暴露上限控制递增风险。若 200 mg QD 因自抑制使暴露非线性增加、超过 GLP NOAEL 并引发 SAE，可能导致临床暂停。",
-        "scientificCritiqueZh": "忽略了半衰期由 7h 明显升高至 19h 这一不可伪造的清除率骤降机制证据；在未定量标定 TDI 正反馈前贸然翻倍剂量，稳态暴露可能猛增至 100 mg 的 3 倍以上。",
-        "crossFunctionalImpactZh": "为了省 $11 万 CRU 改期费而把整批健康志愿者和千万美元抗病毒管线押上赌桌，得不偿失。"
+        "scientificCritiqueZh": "半衰期从 7 小时延长至 19 小时，可能与清除率、分布或吸收变化有关。若自抑制随剂量增强，剂量翻倍后稳态暴露可能超过每日 100 mg 的 3 倍，需用重复给药数据检验。",
+        "crossFunctionalImpactZh": "改期预计增加 11 万美元临床研究中心费用。安排下一队列时，应先解决健康志愿者可能暴露过高的风险。"
       },
       {
         "id": "OPT_B",
@@ -122,7 +122,7 @@
         "summaryZh": "血浆代谢物比及 4β-羟基胆固醇可提供辅助信息。后者响应较慢，短期信号不能独立区分肝肠诱导和灭活。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "动态 DDI 数据可用于评估周转假说，不能仅凭半衰期延长归因于自抑制。演示底物 AUCR 不等于研究药自身第 14 天与首日的 AUC 比。",
-        "scientificCritiqueZh": "实测间隔蓄积比为第 14 天与首日同一间隔 AUC 之比。改以首剂 AUC₀–∞ 为分母得到另一比值，3.6 与约 3.25 可以同时成立。",
+        "scientificCritiqueZh": "以首日相同给药间隔的 AUC 为分母，第 14 天的实测蓄积比为 3.6。改用首剂 AUC₀–∞ 作为分母，所得比值约为 3.25。",
         "crossFunctionalImpactZh": "在抑制与诱导并存时评估停药洗脱及再给药风险，利用独立浓度时间点检验预测。"
       },
       {
@@ -131,7 +131,7 @@
         "summaryZh": "见到时间依赖自抑制信号便直接一刀切判死刑，放弃整个临床前与抗病毒药效优异的管线。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "终止开发可能为时过早。利托那韦增效方案、部分蛋白酶或聚合酶抑制剂以及抗真菌药的经验提示，有时可通过调量和规定洗脱期管理 CYP3A4 抑制风险。",
-        "scientificCritiqueZh": "自抑制令半衰期从 7h 延长至 19h 反而把原本需 BID/TID 给药的短半衰期抗病毒药变成了极便利的 QD 口服药（自动 PK 增效效应），只要稳态暴露可控、DDI 规则清晰且无肝毒，往往可化险为夷。",
+        "scientificCritiqueZh": "半衰期从 7 小时延长至 19 小时，提示可研究每日一次给药能否替代每日 2 或 3 次。需先评估稳态暴露、相互作用管理和肝脏安全性。",
         "crossFunctionalImpactZh": "盲目砍管线直接损失逾 $2,000 万早期投入与 2 年上市先机，容易错杀具有「自增效 QD 便利性」的潜质抗病毒药。"
       },
       {
@@ -139,8 +139,8 @@
         "label": "方案 D：不暂缓爬坡也不做动态 PBPK，仅通过将给药方案从 100 mg QD 改为 50 mg BID（保持每日总剂量 100 mg 不变）并继续在 Cohort 2 推进 100 mg BID，寄希望于降低单次峰浓度就能彻底消除 3.6× 时间依赖蓄积",
         "summaryZh": "错误地以为把 QD 拆成 BID 降峰浓度就能消除由不可逆酶灭活（TDI）驱动的稳态蓄积。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "未查明清除率骤降根因即擅自改频并爬升日总量至 200 mg/day，不仅无法通过 SRC 科学审评，且在每日 200 mg 暴露下仍会触发相同的 NOAEL 越界风险。",
-        "scientificCritiqueZh": "不可逆机制灭活（TDI）的稳态酶损失主要由整个给药周期内的平均游离浓度/总暴露积分（AUC_u）驱动而非仅靠单次 Cmax 决定；将 100 mg QD 拆为 50 mg BID 后谷浓度升高反而令 CYP3A4 全天候持续被灭活，稳态蓄积非但不会消失甚至可能更强。",
+        "regulatoryRiskZh": "将下一队列剂量增至每次 100 mg、每日 2 次时，每日总量达到 200 mg。在尚未明确蓄积机制时，应重新评估暴露超过 NOAEL 对应上限的风险。",
+        "scientificCritiqueZh": "若存在时间依赖性失活，净酶活性取决于整个间隔内的游离浓度变化、灭活速率和酶更新。将每日一次 100 mg 拆为每日两次 50 mg 可能降低峰浓度、提高谷浓度，却未必减轻自抑制。需比较完整的浓度–时间曲线。",
         "crossFunctionalImpactZh": "既增加了患者每日两次服药的依从性负担，又完全没解决暴露越界与合并用药 DDI 危机。"
       }
     ]
@@ -282,7 +282,7 @@
       },
       {
         "stepTitle": "列出决策条件",
-        "detailZh": "在抑制与诱导并存时评估停药洗脱及再给药风险，利用独立浓度时间点检验预测。",
+        "detailZh": "在抑制与诱导并存时，评估停药后残余作用和再次给药的风险。用未参与拟合的浓度观测值检验预测。",
         "deliverable": "Phase 2 Concomitant Medication Guidance & Pre-Clinical/Clinical DDI Strategy (ICH M12)"
       }
     ],

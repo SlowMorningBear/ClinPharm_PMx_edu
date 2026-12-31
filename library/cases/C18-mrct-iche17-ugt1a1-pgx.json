@@ -41,7 +41,7 @@
     "recipient": "Clinical Pharmacology Lead, Global Biostats Lead, Japan/Asia Regulatory Lead, Oncology MD",
     "subject": "ADC-380 Global Phase 3 MRCT Alignment: Asia vs Western Neutropenia Imbalance & UGT1A1*28/*6 Genotyping Debate",
     "timestamp": "Wed 09:00 AM EST / 10:00 PM JST • Global MRCT Design Summit",
-    "urgencyTag": "Global MRCT & PGx Strategy",
+    "urgencyTag": "多区域试验与药物基因组学",
     "bodyEn": "Key Global Alignment Issues Before Phase 3 MRCT Protocol Lock (ADC-380, 10 mg/kg IV Day 1 & Day 8 Q21D):\n\n1. Phase 1/2 Regional Safety Signal: Across US/EU sites (median BW 74 kg), Grade 3–4 neutropenia was 48% and febrile neutropenia 6%. In our small East Asian cohort (n=22, median BW 56 kg), Grade 3–4 neutropenia jumped to 68% and febrile neutropenia to 14%!\n2. Free Payload PGx Finding: Free SN-38-class payload is cleared primarily via UGT1A1 glucuronidation. Patients homozygous for reduced-function alleles (*28/*28 in Westerners; *6/*6 or *28/*6 compound heterozygotes in East Asians!) showed ~1.5–1.8× higher free payload AUC and >65% Grade 4 neutropenia.\n3. Divergent Agency & Regional Demands:\n   - Japan/Asia Regulatory asks: 'Should we reduce the starting dose to 8 mg/kg exclusively in Asia to avoid a separate Japan Phase 1 bridging study?'\n   - US Oncology Commercial pushes back: 'If we mandate pre-treatment UGT1A1 genetic testing before Cycle 1, community oncologists will delay treatment by 2 weeks and lose patients to competitors!'",
     "walkthroughZh": "一款 ADC 的载荷与 Trodelvy 类似，属于 SN-38 类拓扑异构酶 I 抑制剂。全球 III 期多区域试验启动前，团队发现东亚和欧美队列的 3–4 级中性粒细胞减少发生率分别为 68% 和 48%，发热性中性粒细胞减少发生率分别为 14% 和 6%。未偶联载荷主要经 UGT1A1 介导的葡萄糖醛酸化清除。*28 和 *6 均可能影响清除，其中 *6 在东亚人群中更常见。亚洲团队建议本地区以 8 mg/kg 起始，美国商业团队则担心强制基因检测会延误社区患者首次用药。如何结合 ICH E17 和药物基因组学模型评估这些方案？",
     "assetProfile": [
@@ -295,7 +295,7 @@
         "objectiveZh": "确保 PGx 检测试剂盒覆盖 *28 与 *6，并把多分析物稀疏 PK 采血精准嵌入 Phase 3",
         "whatToSayEn": "Please ensure our central PGx panel validates both UGT1A1*28 and UGT1A1*6 (including *28/*6 compound heterozygotes), collected at Cycle 1 baseline without delaying infusion, paired with Cycle 1/2 sparse free-payload PK samples for our PopPK-PGx covariate analysis.",
         "whyItWorksZh": "一步到位解决 FDA 2013 PGx 与 FDA 2024 ADC 指南对载荷基因型暴露验证的双重要求。",
-        "pitfallToAvoidZh": "不要把 UGT1A1 基因样本放在“可选探索性知情同意（Optional ICF）”里——一旦同意率仅 40%，审评时就会因为缺失偏倚被 FDA 批评！"
+        "pitfallToAvoidZh": "基因检测须取得适用的知情同意。若仅 40% 的受试者同意，应评估选择偏倚，比较有无基因型资料者的基线特征和结局。"
       }
     ],
     "workplaceTemplate": {
@@ -365,7 +365,7 @@
               "id": "OPT_A",
               "label": "补测历史留样并前瞻性全球检测 UGT1A1*28/*6，维持 10 mg/kg 统一剂量并配标准化 G-CSF 支持",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用机理 PGx 替代粗放的“按大洲降剂量”：既保住全球野生型患者同等抗肿瘤暴露与 ICH E17 池化一致性，又精准识别欧美 *28/*28 与东亚 *6/*6、*28/*6 高危人群实施预防性保护。"
+              "rationaleZh": "结合 ICH E17，按 UGT1A1 基因型和支持治疗评估风险。应在所有地区识别 *28/*28、*6/*6 和 *28/*6 等高危基因型，不能仅按地区推断个体代谢能力或统一减量。"
             },
             {
               "id": "OPT_B",
@@ -426,7 +426,7 @@
               "id": "OPT_C",
               "label": "以 PGx 队列实测游离载荷 PK 校验 UGT1A1 PBPK 模拟 DDI，并在 Phase 3 嵌入轻/中度肝损双分析物 PK",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全契合 FDA 2024 ADC 指南与 ICH M12：用 UGT1A1 基因型“天然实验”反推 fm,UGT1A1 校准 PBPK 替代不切实际的临床 DDI，同时用实测患者肝损双分析物数据精准锁定肝损标签。"
+              "rationaleZh": "结合 FDA 2024 年 ADC 指南与 ICH M12，利用基因型分层的暴露差异约束 PBPK 模型中的 fm,UGT1A1。检验模型能否支持 DDI 外推。另用肝功能不全患者的双分析物实测数据评估调量。"
             }
           ]
         },
@@ -463,13 +463,13 @@
               "id": "OPT_A",
               "label": "鉴于 DAR 7.6 至 8.1 偏移仍在传统化学分析 ±10% 容差内，直接放行 PPQ 商业批且不做额外临床评估",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "对于高 DAR 可裂解连接子 ADC，游离载荷治疗窗极窄，忽略 DAR 上移对弱代谢亚组游离载荷 AUC 的放大效应极易在上市后爆发毒性聚集。"
+              "rationaleZh": "对采用可裂解连接子的高 DAR 抗体偶联药物，DAR 增加可能提高游离载荷 AUC。应评估 UGT1A1 弱代谢者的暴露分布和毒性。"
             },
             {
               "id": "OPT_B",
               "label": "用多分析物 PopPK–骨髓抑制模型划定安全 DAR 放行窗，并在延展队列用商业批做小样本实测 PK 确认",
               "verdict": "OPTIMAL",
-              "rationaleZh": "将 CMC 关键质量属性（CQA）与临床暴露-安全窗定量挂钩，既科学支撑合理的商业放行规范，又用低成本嵌入式患者实测 PK 彻底打消 FDA 对高 DAR 清除与游离载荷漂移的顾虑。"
+              "rationaleZh": "将 DAR 等关键质量属性与临床暴露和安全性关联，用嵌入试验的患者 PK 资料核查 DAR 升高对清除率和游离载荷的影响，为放行标准提供依据。"
             },
             {
               "id": "OPT_C",
@@ -524,7 +524,7 @@
               "id": "OPT_C",
               "label": "全球主动延期 BLA 递交 12 个月，等待诊断合作伙伴完成 UGT1A1*28/*6 伴随诊断（CDx）PMA 同步获批",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "临床数据已证明通过严密血常规监测与 G-CSF 支持即可安全管理 UGT1A1 弱代谢人群，主动绑定 CDx 将造成严重患者获益延误与商业损失。"
+              "rationaleZh": "在 UGT1A1 弱代谢者中，评估血常规监测与 G-CSF 支持后仍有多少严重毒性。若考虑伴随诊断，应权衡检测对治疗选择的增益与等待结果造成的延迟。"
             }
           ]
         },
@@ -581,7 +581,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "In East Asian populations, UGT1A1*6 is as clinically impactful as UGT1A1*28, and compound heterozygotes (*28/*6) carry equivalent risk to homozygotes. Please present Japan-specific PK and safety outcomes stratified by combined *28/*6 genotypes and clarify your risk-minimization guidance for Japanese oncologists.",
         "reviewerConcernZh": "PMDA 高度警惕欧美申办方照搬仅含 *28 的西方标签，忽视日本患者中高频出现的 *6/*6 与 *28/*6 复合杂合风险。",
-        "rebuttalStrategyZh": "提交覆盖全体日本与东亚 MRCT 患者的 *28/*6 联合基因型分层 PK（游离载荷 AUC 比值）与 ANC/腹泻安全表，明确证明校正 *28/*6 后日本与欧美暴露及疗效 HR（0.69 vs 0.71）完全一致，并在日本附件（J-PI）中明确将 *6/*6 与 *28/*6 并列纳入高危监测与预防性 G-CSF 提示。",
+        "rebuttalStrategyZh": "按 UGT1A1 *28/*6 联合基因型列出日本及其他东亚受试者的游离载荷 AUC 比、ANC 和腹泻数据。校正后日本与欧美患者的暴露和疗效风险比相近（HR 0.69 与 0.71）。建议日本说明书提示 *6/*6 与 *28/*6 携带者加强监测，并评估预防性使用 G-CSF 的需要。",
         "fallbackPlanZh": "在日本全病例上市后调查（PMS）中设立 UGT1A1*28/*6 基因型（临床常规已广泛开展伊立替康同款医保检测）专项安全随访模块，实时监测前 300 例日本患者 FN 发生率。"
       },
       {

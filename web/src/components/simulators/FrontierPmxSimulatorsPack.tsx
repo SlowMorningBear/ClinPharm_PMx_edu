@@ -195,7 +195,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             {t('Rhodin 2009 肾脏 + CYP3A4 成熟度定标', 'Rhodin 2009 renal maturation and CYP3A4 ontogeny')}
           </div>
-          <SliderRow label={t('经后年龄 PMA（出生胎龄加出生后周龄）', 'Postmenstrual age (term ≈40 weeks)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
+          <SliderRow label={t('月经后年龄（PMA，出生时胎龄加出生后年龄）', 'Postmenstrual age (PMA, gestational age at birth plus postnatal age)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
           <SliderRow label={t('新生儿/婴幼儿体重 WT', 'Neonatal/infant weight')} value={weightKg} {...sliderDomains.neonatal_ontogeny_pbpk.weightKg} onChange={setWeightKg} />
           <SliderRow label={t('肾脏清除占比 f_renal', 'Renal clearance fraction f_renal')} value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
           <SliderRow label={t('每次给药剂量', 'Dose per administration')} value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
@@ -227,7 +227,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
               <div className="text-[10px] text-slate-500">{t('肾', 'Renal')} {res.fMatRenalPct}{t('% / 肝', '% / hepatic')} {res.fMatHepaticPct}%</div>
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
-              <div className="text-[11px] font-medium text-slate-600">{t('朴素 WT^0.75 高估倍率', 'CL overestimate with WT^0.75 alone')}</div>
+              <div className="text-[11px] font-medium text-slate-600">{t('仅按体重的 0.75 次方缩放时的清除率高估倍数', 'CL overestimate with WT^0.75 alone')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-amber-800">{res.naiveOverpredictionFold}×</div>
               <div className="text-[10px] text-slate-500">{t('与含成熟度的模型对照', 'Relative to maturation model')}</div>
             </div>
@@ -245,7 +245,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
 
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
-              {t('经后年龄 26–92 周的肾小球滤过率与 CYP3A4 成熟度', 'Renal GFR and hepatic CYP3A4 maturation from 26 to 92 weeks PMA')}
+              {t('月经后年龄 26–92 周的肾小球滤过率与肝脏 CYP3A4 成熟度', 'Maturation of GFR and hepatic CYP3A4 from 26 to 92 weeks PMA')}
             </div>
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.maturationCurve}>
@@ -254,11 +254,11 @@ export const NeonatalOntogenySimulator: React.FC = () => {
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} unit="%" />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <ReferenceLine x={pmaWk} stroke="#dc2626" strokeDasharray="3 3" label={{ value: t(`当前 ${pmaWk}w`, `Now ${pmaWk} wk`), fontSize: 10, fill: '#dc2626' }} />
+                <ReferenceLine x={pmaWk} stroke="#dc2626" strokeDasharray="3 3" label={{ value: t(`当前 ${pmaWk} 周`, `Current age ${pmaWk} wk`), fontSize: 10, fill: '#dc2626' }} />
                 <ReferenceLine x={47.7} stroke="#64748b" strokeDasharray="2 4" label={{ value: 'TM50=47.7w', fontSize: 9, fill: '#475569' }} />
-                <Line type="monotone" dataKey="renalMatPct" name={t('Rhodin 肾 GFR%', 'GFR maturation (%)')} stroke="#0284c7" strokeWidth={2} />
-                <Line type="monotone" dataKey="hepaticMatPct" name={t('CYP3A4 肝成熟%', 'CYP3A4 maturation (%)')} stroke="#7c3aed" strokeWidth={2} />
-                <Line type="monotone" dataKey="combinedPct" name={t('本药综合成熟度%', 'Overall maturation (%)')} stroke="#059669" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="renalMatPct" name={t('肾小球滤过率成熟度（%）', 'GFR maturation (%)')} stroke="#0284c7" strokeWidth={2} />
+                <Line type="monotone" dataKey="hepaticMatPct" name={t('肝脏 CYP3A4 成熟度（%）', 'CYP3A4 maturation (%)')} stroke="#7c3aed" strokeWidth={2} />
+                <Line type="monotone" dataKey="combinedPct" name={t('综合成熟度（%）', 'Overall maturation (%)')} stroke="#059669" strokeWidth={2.5} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -307,8 +307,8 @@ export const VaccinePersistenceSimulator: React.FC = () => {
           </div>
           <SliderRow label={t('初免峰值滴度 (相对康复者)', 'Primary peak titer relative to convalescent mean')} value={peakTiter} {...sliderDomains.vaccine_immune_persistence.peakTiter} onChange={setPeakTiter} />
           <SliderRow label={t('长寿浆细胞比例 f_LLPC', 'Long-lived plasma cell fraction')} value={llpcFrac} {...sliderDomains.vaccine_immune_persistence.llpcFrac} onChange={setLlpcFrac} />
-          <SliderRow label={t('短寿浆母细胞半衰期 t1/2', 'Short-lived plasmablast half-life')} value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
-          <SliderRow label={t('长寿浆细胞半衰期 t1/2', 'Long-lived plasma cell half-life')} value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
+          <SliderRow label={t('短寿命浆母细胞半衰期', 'Short-lived plasmablast half-life')} value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
+          <SliderRow label={t('长寿命浆细胞半衰期', 'Long-lived plasma cell half-life')} value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
           <SliderRow label={t('变异株中和逃逸折损', 'Variant neutralization loss')} value={variantDrop} {...sliderDomains.vaccine_immune_persistence.variantDrop} onChange={setVariantDrop} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">{t('加强针接种时机', 'Booster timing')}</div>

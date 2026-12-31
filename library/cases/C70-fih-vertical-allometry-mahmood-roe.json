@@ -40,7 +40,7 @@
     "recipient": "Principal Pharmacometrician, VP Clinical Development, CMC Lead",
     "subject": "URGENT — CRD-410 Human CL Prediction Discrepancy: Simple Allometry Gives b = 1.12 (CL = 185 L/hr > Hepatic Blood Flow!) vs Cyno SSS = 11 L/hr",
     "timestamp": "Thu 3:40 PM EST • Candidate Selection & Pre-IND PK Modeling Review",
-    "urgencyTag": "15-Fold Human CL Split",
+    "urgencyTag": "清除率的异速缩放",
     "bodyEn": "Team,\n\nWe hit a massive methodological clash while finalizing the human PK and therapeutic dose projection for CRD-410 (oral cardiometabolic small molecule, predominantly hepatic CYP3A4/2C9 cleared, negligible renal excretion, fu_human = 0.015, fu_cyno = 0.030, fu_rat = 0.060, fu_dog = 0.055).\n\nPreclinical IV clearance values are:\n- Rat (0.25 kg): 14 mL/min/kg (0.21 L/hr)\n- Cynomolgus Monkey (5 kg): 12 mL/min/kg (3.60 L/hr)\n- Beagle Dog (10 kg): 26 mL/min/kg (15.6 L/hr)\n\nWhen a junior DMPK scientist ran standard 3-species simple allometry (log CL vs log BW), the fitted exponent came out b = 1.12, extrapolating to a 70 kg human CL of ~185 L/hr — MORE THAN DOUBLE human hepatic blood flow (QH = 87–90 L/hr)! That absurd CL forced the commercial model to project an unfeasible 1,500 mg BID clinical dose and panicked CMC into ordering 50 kg extra API.\n\nMeanwhile, human cryopreserved hepatocyte IVIVE (well-stirred model) predicts human CL = 9.5 L/hr, and cyno single-species scaling (fu-corrected) predicts ~11–14 L/hr. How do we resolve this vertical allometry crisis for our Pre-IND briefing book and lock the real FIH human PK range?",
     "walkthroughZh": "按各物种的体重复算总清除率（CL），检查原始观测点和回归残差。依次去掉一个物种，回归斜率有何变化？按脚本中的脑重参数估计，人体清除率约为 54.6 L/h，高于根据猴血浆游离分数 fu 外推的结果。请保留这两种预测情景，并核对人血浆蛋白结合数据。",
     "assetProfile": [
@@ -87,7 +87,7 @@
         "quoteEn": "If human CL is 80–185 L/hr we need 50 kg of GMP API and a 500 mg tablet; if human CL is 10–15 L/hr we only need 6 kg of API and a 50 mg capsule! Tell me which number is real before I sign the CDMO PO.",
         "subtextZh": "CMC 急需靠谱的人体清除率区间来确定 GMP 原料药投产规模与 Phase 1 规格梯度。",
         "validConcernZh": "多订 44 kg GMP 原料药意味着立刻烧掉 250 万美元与 4 个月排产时间。",
-        "blindSpotZh": "缺乏区分「犬种属特异性高清除 + 人血浆高蛋白结合（fu 仅 0.015）」如何制造虚假垂直偏移的 DMPK 机理洞察。"
+        "blindSpotZh": "犬清除率偏高可能影响动物异速回归的斜率。人体游离分数为 0.015，未参与动物回归，应单独评估其对人体清除率预测的影响。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -105,7 +105,7 @@
         "summaryZh": "简单粗暴地拿人体肝血流量截断 b=1.12 的失真外推值，完全忽视人血浆高蛋白结合与犬种属特异性高代谢根源。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "严重高估人体清除率 6–8 倍会导致严重低估 FIH 预测人体暴露与消除半衰期（t1/2），一旦受试者真实 AUC 高出预期 7 倍且 24 小时采血窗根本测不全末端相，容易在 MAD 中引发蓄积毒性与 FDA 质询。",
-        "scientificCritiqueZh": "违背 Mahmood 指数法则与游离清除率（CL_u）缩放原理，把一个低提取率慢清除药物（E_H ~ 0.12）直接伪装成血流受限高清除药物。",
+        "scientificCritiqueZh": "将预测值直接截在肝血流量处，会把肝清除视为血流限制，可能遗漏低提取率情景（E_H 约为 0.12）。应核对血液和血浆清除率定义、肝外途径及游离分数。",
         "crossFunctionalImpactZh": "不仅浪费 250 万美元冗余原料药，更可能因虚高的临床预期剂量令投资委员会误杀高价值管线。"
       },
       {
@@ -123,7 +123,7 @@
         "summaryZh": "走向另一极端，完全放弃食蟹猴单物种校正与多物种体内校验，孤注一掷押宝单一体外肝细胞点估计。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "人肝细胞 IVIVE 存在普遍系统低估趋势（常低估 2–5 倍），完全抛弃大动物体内校验而仅交单一 IVIVE 点估计，在 Pre-IND 审评中容易被质疑缺乏跨方法互证与敏感性边界。",
-        "scientificCritiqueZh": "虽侥幸避开了 b=1.12 陷阱，却丧失了食蟹猴 fu 校正单物种缩放的体内外互证（IVIVE-Allometry Concordance）校验网，一旦存在肝外代谢或主动摄取转运体将无从察觉。",
+        "scientificCritiqueZh": "仅用 IVIVE 可以避开项目来信中 b=1.12 的争议，但会失去与食蟹猴游离分数校正外推结果比较的机会。两者若不一致，可进一步调查肝外代谢或主动摄取。",
         "crossFunctionalImpactZh": "导致 CMC 规格范围定得过窄（若真实人 CL 为 25 L/hr 将面临高剂量缺药），且无法说服毒理和审评团队对动物体内数据的信心。"
       },
       {
@@ -132,7 +132,7 @@
         "summaryZh": "采用无机制说明的「删点凑数」且忽略人/猴 2 倍 fu 偏移，以 2 个物种强行拟合双参数幂函数。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "无科学依据剔除 GLP 毒理种属比格犬的数据，可能引发选择性报告质疑。应向 FDA/EMA 说明全部种属数据和分析取舍。",
-        "scientificCritiqueZh": "仅用 2 个物种拟合 2 参数异速方程零自由度，对大鼠实验误差极度敏感；且忽略人 fu 比食蟹猴低 2 倍，依然会把人体总清除率系统高估约 2 倍。",
+        "scientificCritiqueZh": "用两个物种拟合双参数异速方程没有残差自由度，难以评估拟合误差。人体 fu 为食蟹猴的一半。仅在清除率与 fu 成正比等假设下，忽略这项校正才可能使预测值约为校正后的 2 倍。",
         "crossFunctionalImpactZh": "削弱团队定量公信力，且在 FIH 实测暴露高于预测 2 倍时引发不必要的 SRC 紧急暂停。"
       }
     ]
@@ -274,7 +274,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。",
+        "detailZh": "将按体重归一化的清除率换算为各物种总 CL，绘制原始数据和回归残差。依次去掉一个物种，检查斜率和人体预测的变化。",
         "deliverable": "Pre-IND Human PK Translation & Vertical Allometry Resolution Report"
       },
       {

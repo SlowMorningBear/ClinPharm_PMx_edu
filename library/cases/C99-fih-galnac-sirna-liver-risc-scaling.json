@@ -38,18 +38,18 @@
     "artifactType": "TEAM_DECK",
     "sender": "VP Preclinical Safety & Early Clinical Lead — SIR-990 Pre-IND Strategy Review",
     "recipient": "Principal Clinical Pharmacologist / Pharmacometrician, Bioanalytical Lead, Regulatory Affairs",
-    "subject": "SIR-990 (ESC+ GalNAc-siRNA targeting LPA) Pre-IND Dose Selection: 60 mg NOAEL-BSA Start vs Hepatic RISC mPBPK-PD Scaling & 28-Day vs 180-Day SAD Follow-Up",
+    "subject": "SIR-990 starting dose and follow-up after a single GalNAc-siRNA dose",
     "timestamp": "Mon 10:30 AM EST • Pre-IND Governance Committee",
-    "urgencyTag": "Pre-IND FIH Freeze",
-    "bodyEn": "Pre-IND Package Review — SIR-990 (Subcutaneous ESC+ GalNAc-siRNA for Elevated Lp(a)):\n\n1. Nonclinical GLP Tox & PK/PD Summary (Cynomolgus Monkey, 5 kg, liver ~100 g):\n   - Single-dose SC GLP tox NOAEL (with 3-month recovery): 30 mg/kg (liver vacuolation and minimal reversible ALT 2.2x ULN observed only at 100 mg/kg). Plasma t1/2 is 5.8 hours; >99% cleared from plasma by 36 hours.\n   - HOWEVER, single-dose cyno pharmacology shows 0.3 mg/kg achieves 48% serum Lp(a) knockdown with nadir at Day 28 and 60-day recovery; 1.0 mg/kg achieves 82% knockdown sustained >120 days! Hepatic Ago2-bound RISC half-life in cyno liver biopsy is 24 days.\n\n2. Internal Pre-IND Disagreement:\n   - Preclinical Toxicology applied FDA 2005 BSA scaling (30 mg/kg / 3.1 = 9.7 mg/kg HED; /10 SF = 0.97 mg/kg -> ~60 mg flat dose in a 60 kg adult) and proposed starting Cohort 1 at 60 mg SC to 'reach commercial 200–300 mg range in just 3 cohorts'.\n   - Clinical Operations insists that because plasma PK is BLQ by 48 hours, a standard 28-day SAD follow-up per cohort is sufficient for dose-escalation SRC review and study closeout.\n\n3. Core Question for Clinical Pharmacology:\n   How does hepatic ASGPR uptake, liver-weight scaling (~20 g/kg liver in both cyno and human, NOT BSA!), and slower human hepatocyte turnover (predicted human t1/2,RISC ~35–42 days) change our safe FIH starting dose and SAD sentinel/follow-up design before our FDA Pre-IND meeting?",
+    "urgencyTag": "按肝脏重量外推剂量",
+    "bodyEn": "Pre-IND Package Review — SIR-990 (Subcutaneous ESC+ GalNAc-siRNA for Elevated Lp(a)):\n\n1. Nonclinical GLP Tox & PK/PD Summary (Cynomolgus Monkey, 5 kg, liver ~100 g):\n   - Single-dose SC GLP tox NOAEL (with 3-month recovery): 30 mg/kg (liver vacuolation and minimal reversible ALT 2.2x ULN observed only at 100 mg/kg). Plasma t1/2 is 5.8 hours; the assay reports concentrations below quantification by 36 hours. This does not establish hepatic washout.\n   - Single-dose monkey pharmacology shows 0.3 mg/kg achieves 48% serum Lp(a) knockdown with nadir at Day 28 and 60-day recovery; 1.0 mg/kg achieves 82% knockdown sustained >120 days. Hepatic Ago2-bound RISC half-life in cyno liver biopsy is 24 days.\n\n2. Internal Pre-IND Disagreement:\n   - Preclinical Toxicology applied FDA 2005 BSA scaling (30 mg/kg / 3.1 = 9.7 mg/kg HED; /10 SF = 0.97 mg/kg -> ~60 mg flat dose in a 60 kg adult) and proposed starting Cohort 1 at 60 mg SC to 'reach commercial 200–300 mg range in just 3 cohorts'.\n   - Clinical Operations insists that because plasma PK is BLQ by 48 hours, a standard 28-day SAD follow-up per cohort is sufficient for dose-escalation SRC review and study closeout.\n\n3. Core Question for Clinical Pharmacology:\n   How should we compare liver weight scaling with BSA scaling? Consider ASGPR-mediated uptake, the projected human hepatic RISC half-life of 35–42 days, sentinel dosing and follow-up when evaluating the proposed starting dose.",
     "walkthroughZh": "SIR-990 采用增强稳定化学修饰（ESC+），是一种靶向肝脏 LPA mRNA 的 GalNAc-siRNA。毒理团队按 FDA 2005 年体表面积法，将食蟹猴 NOAEL 30 mg/kg 除以种属换算系数 3.1，再除以安全系数 10，为 60 kg 成人提出约 60 mg（1.0 mg/kg）的起始剂量。但在食蟹猴中，1.0 mg/kg 已使靶蛋白水平降低 82%，作用持续 4 个月。本例假设人和猴的肝重均约占体重的 2%。人体靶蛋白水平是否可能降低 85%–90% 并持续半年？现有证据能否说明这一作用不可逆？由于血浆浓度在 48 小时内降至定量下限以下，运营团队建议在第 28 天结束随访。按肝重换算，并结合肝内 RISC 活性模型，应如何评估递增剂量前所需的随访时间？",
     "assetProfile": [
       {
-        "label": "Asset & Modality",
+        "label": "Candidate and Modality",
         "value": "SIR-990 • SC ESC+ GalNAc-Conjugated siRNA Targeting Hepatic LPA mRNA (17 kDa)"
       },
       {
-        "label": "Cyno GLP NOAEL vs PD Potency",
+        "label": "Monkey GLP NOAEL vs PD Potency",
         "value": "Cyno NOAEL = 30 mg/kg SC • Cyno PD ED50 = 0.3 mg/kg (48% KD) • 1.0 mg/kg = 82% KD (>120 d)"
       },
       {
@@ -57,8 +57,8 @@
         "value": "Cyno Plasma t1/2 = 5.8 h (BLQ <36 h) vs Hepatic Ago2-RISC t1/2 = 24 d (Human pred 35–42 d)"
       },
       {
-        "label": "Cross-Species Organ Scaling Fact",
-        "value": "Liver Weight Fraction ~20–25 g/kg in BOTH Cyno (100 g / 5 kg) and Human (1500 g / 70 kg)"
+        "label": "Liver weight assumptions",
+        "value": "Approximate liver mass per kg in this exercise is 20 g/kg in monkeys (100 g/5 kg) and 21.4 g/kg in humans (1,500 g/70 kg)."
       },
       {
         "label": "FIH Target Population",
@@ -104,18 +104,18 @@
         "label": "方案 A：直接采纳 FDA 2005 体表面积 NOAEL 换算（30 mg/kg ÷ 3.1 ÷ 10 ≈ 60 mg）作为 Cohort 1 起始剂量，沿用 60 → 150 → 300 mg 三队列快速爬坡，并以 5× 血浆半衰期（48 小时）加缓冲的 28 天总随访窗在每个队列完成后迅速结题推进 Phase 2",
         "summaryZh": "照搬小分子 BSA 缩放与短周期血浆洗脱思路，试图以 3 个高起步队列在半年内速通 SAD。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "可参照 FDA 2024 年寡核苷酸及 EMA 2017 年 FIH 指南，结合 PAD/MABEL 与靶组织缩放论证首剂。按肝重折算，60 mg 接近食蟹猴 80% 敲降暴露。28 天结题可能漏掉第 4–12 周蛋白最低值及迟发肝酶异常。",
-        "scientificCritiqueZh": "混淆了系统分布小分子的 BSA 缩放与 ASGPR 介导的肝脏器官重量 1:1 缩放，直接丢掉了关键的上升支 ED20–ED50 剂量-效应识别区，无法反推人体肝内 RISC 消除速率。",
-        "crossFunctionalImpactZh": "虽然表面看似省下 2 个低剂量队列，但一旦 Cohort 1 出现延迟性 3 级 ALT 升高或遭 FDA 暂停要求降剂量重做，整体项目将至少延期 12 个月。"
+        "regulatoryRiskZh": "参考 FDA 2024 年寡核苷酸指南和 EMA 2017 年 FIH 指南，结合 PAD、MABEL 与靶组织缩放论证首剂。按本案肝重比，猴 1 mg/kg 对应成人 75 mg，60 mg 已接近这一剂量。猴中约 80% 的敲降幅度不能直接外推。随访仅 28 天可能漏掉第 4–12 周的蛋白最低值或迟发性肝酶异常。",
+        "scientificCritiqueZh": "按体表面积和肝重缩放各有假设。若首剂过高，可能错过 ED20–ED50 所在的剂量–效应曲线上升段。仅凭血浆 PK 也难以估计人肝内 RISC 的消除速率。",
+        "crossFunctionalImpactZh": "减少两个低剂量队列可缩短前期试验，但若首队列发生迟发性 3 级 ALT 升高，可能需要暂停和调整剂量。本案预计重大调整可能延误 12 个月。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：坚持保守微剂量起步策略，将食蟹猴最低药理剂量（0.3 mg/kg）额外除以 100 倍安全系数定为 0.2 mg（200 µg）起始剂量，每队列强制串联等待全部受试者 Lp(a) 恢复至基线 90%（约 6 个月）后再启动下一爬坡队列以确保零蓄积",
         "summaryZh": "以 0.2 mg 极端低起点起步，并强制串联等待每次完整 180 天药效洗脱才开下一爬坡队列。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "安全性虽无硬伤，但 0.2 mg 远低于人肝内 RISC 最低有效阈值（血浆与 PD 全呈阴性噪音），且 6 个月串联爬坡意味着 6 个队列需要耗时长达 3 年，违背合理药物开发效率原则。",
-        "scientificCritiqueZh": "把「队列安全爬坡门控（SRC 评审窗，通常 21–28 天）」与「受试者长期药效恢复随访（180 天）」混为一谈，不必要地让两个时间轴串联锁死。",
-        "crossFunctionalImpactZh": "研发管线彻底丧失商业竞争力（比竞品晚 2 年进入 Phase 2），管理层与投资方将直接否决该临床运营计划。"
+        "regulatoryRiskZh": "0.2 mg 能否产生可测的 PK 或药效信号，取决于方法灵敏度。若 6 个队列均依次完成 6 个月随访，全部随访约需 3 年。",
+        "scientificCritiqueZh": "区分递增前安全审查（本案拟在第 21–28 天）与个体药效恢复随访（180 天）。是否需要等到完全恢复取决于效应持续时间、严重程度及可逆性。",
+        "crossFunctionalImpactZh": "本案预计串行随访可能使二期启动晚 2 年。应向管理团队说明额外等待能否减少关键安全风险。"
       },
       {
         "id": "OPT_C",
@@ -131,8 +131,8 @@
         "label": "方案 D：在健康志愿者中启动 30 mg 多剂量 MAD 队列（每周皮下注射一次连打 4 周，QW × 4）以加速肝内 RISC 达稳态，同时按传统小分子标准在全部受试者中同步嵌入密集血浆采样与 CYP3A4 探针鸡尾酒 DDI 亚组打包收集完整临药数据",
         "summaryZh": "跳过单次递增直接采用高频 QW × 4 重复给药强行推高稳态，并捆绑传统小分子 CYP 探针 DDI 亚组。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "GalNAc-siRNA 肝内 RISC 半衰期为 35–42 天。每周给药共 4 针，可能在观察到第 1 针效应峰值前造成肝内蓄积和肝毒性。可参照 FDA 2024 年寡核苷酸指南评估常规 CYP 探针 DDI 试验的价值。",
-        "scientificCritiqueZh": "高频给药违背了长效 RNAi 的生物动力学规律（甚至比 Inclisiran 的 D1/M3 负荷间隔密集 12 倍），且捆绑多余 CYP 探针徒增受试者采血负担与研究成本。",
+        "regulatoryRiskZh": "本案预计人体肝内 RISC 的半衰期为 35–42 天。每周给药一次、共 4 次，可能在首剂药效达到峰值前出现蓄积，需评估肝毒性。可参照 FDA 2024 年寡核苷酸指南讨论 CYP 探针 DDI 研究的价值。",
+        "scientificCritiqueZh": "不能直接套用英克司兰首剂与第 3 个月给药的间隔，也不能用每周给药替代本品的持续药效评估。增加 CYP 探针研究前，应判断其信息价值是否足以支持额外采血和成本。",
         "crossFunctionalImpactZh": "每周重复给药需先评估肝内作用持续时间及延迟毒性。DDI 研究则应由作用机制、体外结果和合并用药情景决定。"
       }
     ]
@@ -148,7 +148,7 @@
         "task": {
           "id": "C99-E1",
           "simulatorType": "sirna_pkpd_decouple",
-          "startZh": "载入本案参数，保留本案 Day 90 未勾选和间隔 180 天。下降幅度均填正数。",
+          "startZh": "载入本案参数，保留本案 第 90 天 未勾选和间隔 180 天。下降幅度均填正数。",
           "stepsZh": [
             "记录第 180 天和第 360 天的 LDL-C 降幅。核对原方案第 180 天是否再次给药。",
             "只把维持间隔改为 360 天，再读两个时间点。"
@@ -187,15 +187,15 @@
       },
       {
         "title": "实验 2 · 两个假设会影响同一时间点吗？",
-        "instructionZh": "只把摄取倍数改为 0.65，分别记录第 180 天的降幅和第 30–360 天的平均降幅。恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。",
+        "instructionZh": "只把摄取倍数改为 0.65，分别记录第 180 天的降幅和第 30–360 天的平均降幅。恢复摄取 1.1，再勾选 第 90 天，读取半年降幅和血浆峰值。",
         "takeawayZh": "平均读数覆盖第 30 至 360 天，单点与平均值不可互换。页面没有提供肝损严重度的校准。",
         "task": {
           "id": "C99-E2",
           "simulatorType": "sirna_pkpd_decouple",
-          "startZh": "载入本案参数，恢复间隔 180 天、相对摄取 1.1 和 Day 90 未勾选。输入降幅的绝对值。",
+          "startZh": "载入本案参数，恢复间隔 180 天、相对摄取 1.1 和 第 90 天 未勾选。输入降幅的绝对值。",
           "stepsZh": [
             "只把摄取倍数改为 0.65，分别记录第 180 天的降幅和第 30–360 天的平均降幅。",
-            "恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。"
+            "恢复摄取 1.1，再勾选 第 90 天，读取半年降幅和血浆峰值。"
           ],
           "checks": [
             {
@@ -277,7 +277,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步 · 比较缩放假设",
-        "detailZh": "将肝重、体重和体表面积折算结果与实际组织和系统暴露并列，分别讨论毒理、药效和模型不确定性。",
+        "detailZh": "将按肝重、体重和体表面积换算的剂量与实测组织和全身暴露对照，分别讨论毒性、药效及模型的不确定性。",
         "deliverable": "Pre-IND Translational PK/PD & FIH Starting Dose Justification Report"
       },
       {

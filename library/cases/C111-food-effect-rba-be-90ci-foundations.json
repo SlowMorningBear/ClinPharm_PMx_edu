@@ -38,14 +38,14 @@
     "artifactType": "EMAIL",
     "sender": "Biopharmaceutics Lead & Regulatory Affairs Director",
     "recipient": "Clinical Pharmacologist, Lead Biostatistician, Infectious Disease Medical Director",
-    "subject": "Pre-NDA Biopharmaceutics Crunch — FBE-111 Cmax 90% CI [0.78, 1.49] Missed BE & High-Fat Food Raised AUC 1.62x! What Goes in USPI Section 2?",
+    "subject": "FBE-111 formulation bridging and the 1.62-fold high-fat meal effect on AUC",
     "timestamp": "Thu 10:45 AM EST • Pre-NDA Biopharmaceutics & Labeling Lock",
-    "urgencyTag": "rBA 90% CI & Food Label Decision",
-    "bodyEn": "Hi ClinPharm,\n\nWe just unblinded our pilot 12-subject 2x2 crossover rBA study (commercial film-coated tablet vs Phase 2 clinical capsule) and our FDA high-fat/low-fat food-effect study for FBE-111 (oral BCS Class II antiviral tablet, Phase 3 conducted WITHOUT regard to food, wide safety ceiling = 2.8x typical fasted AUC, efficacy floor = 1.2x fasted AUC):\n\n1. Pilot rBA (N = 12 crossover, Commercial Tablet vs Phase 2 Capsule):\n   - AUC_0-inf: GMR = 0.92 (90% CI: 0.84–1.01) -> PASSES 0.80–1.25!\n   - Cmax: GMR = 1.08 (90% CI: 0.78–1.49; observed intra-subject CV_intra = 34%!) -> FAILS 0.80–1.25 on BOTH ends!\n   - CMC asks: 'GMR is 1.08 — almost identical! Why did we fail BE, and do we have to scrap our commercial tablet?!'\n\n2. Food-Effect Study (Commercial Tablet, N = 24 crossover):\n   - Low-Fat Meal (450 kcal): AUC GMR = 1.38 (90% CI: 1.24–1.54), Cmax GMR = 1.26 (90% CI: 1.11–1.43).\n   - High-Fat Meal (900 kcal): AUC GMR = 1.62 (90% CI: 1.44–1.82), Cmax GMR = 1.48 (90% CI: 1.29–1.70).\n   - Regulatory asks: 'Since both meals exceed 1.25, must we force patients to take FBE-111 strictly fasted (1 hr before / 2 hr after meals) in USPI Section 2?'\n\nPlease explain BOTH results and lay out our NDA biopharmaceutics + labeling strategy!",
+    "urgencyTag": "食物效应与相对生物利用度",
+    "bodyEn": "Hi ClinPharm,\n\nWe just unblinded our pilot 12-subject 2x2 crossover rBA study (commercial film-coated tablet vs Phase 2 clinical capsule) and our FDA high-fat/low-fat food-effect study for FBE-111 (oral BCS Class II antiviral tablet, Phase 3 conducted WITHOUT regard to food, wide safety ceiling = 2.8x typical fasted AUC, efficacy floor = 1.2x fasted AUC):\n\n1. Pilot rBA (N = 12 crossover, Commercial Tablet vs Phase 2 Capsule):\n   - AUC_0-inf: GMR = 0.92 (90% CI: 0.84–1.01) -> PASSES 0.80–1.25.\n   - Cmax: GMR = 1.08 (90% CI: 0.78–1.49; observed intra-subject CV_intra = 34%) -> FAILS 0.80–1.25 on BOTH ends.\n   - CMC asks: 'GMR is 1.08 — almost identical. Why did we fail BE, and do we have to scrap our commercial tablet?.'\n\n2. Food-Effect Study (Commercial Tablet, N = 24 crossover):\n   - Low-Fat Meal (450 kcal): AUC GMR = 1.38 (90% CI: 1.24–1.54), Cmax GMR = 1.26 (90% CI: 1.11–1.43).\n   - High-Fat Meal (900 kcal): AUC GMR = 1.62 (90% CI: 1.44–1.82), Cmax GMR = 1.48 (90% CI: 1.29–1.70).\n   - Regulatory asks: 'Since both meals exceed 1.25, must we force patients to take FBE-111 strictly fasted (1 hr before / 2 hr after meals) in USPI Section 2?'\n\nPlease explain BOTH results and lay out our NDA biopharmaceutics + labeling strategy.",
     "walkthroughZh": "在 12 人先导交叉试验中，拟上市片剂与临床试验用胶囊的 AUC 比为 0.92（90% CI 0.84–1.01），Cmax 比为 1.08（90% CI 0.78–1.49）。Cmax 未达到等效标准。请复核变异程度、完成试验的人数和制剂释放特性。食物效应研究采用的参照不同。与空腹服用片剂相比，低脂餐和高脂餐后的 AUC 比分别为 1.38 和 1.62。请将两者换算为相对于空腹服用胶囊的比值，再与本例的治疗窗比较。即使组均值在窗内，也不能保证每位患者都达标。",
     "assetProfile": [
       {
-        "label": "Asset & BCS Class",
+        "label": "Candidate and BCS Class",
         "value": "FBE-111 (Oral Antiviral Small Molecule, BCS Class II Low Solubility / High Permeability)"
       },
       {
@@ -58,11 +58,11 @@
       },
       {
         "label": "E-R Therapeutic Window",
-        "value": "Wide Safety Ceiling = 2.8× Fasted AUC; Antiviral Efficacy Floor = 1.2× Fasted AUC (High-Fat 1.62× Is Safe!)"
+        "value": "Wide Safety Ceiling = 2.8× Fasted AUC; Antiviral Efficacy Floor = 1.2× Fasted AUC (High-Fat 1.62× Is Safe)"
       },
       {
-        "label": "Phase 3 Dosing Context",
-        "value": "Pivotal Phase 3 Administered Without Regard to Food (Captures Both Fasted & Fed Safety/Efficacy)"
+        "label": "Phase 3 dosing conditions",
+        "value": "Phase 3 allowed dosing without regard to food. Check observed meal conditions and clinical outcomes before inferring coverage of specific meal types."
       },
       {
         "label": "Regulatory Benchmark",
@@ -132,7 +132,7 @@
         "summaryZh": "根据餐态暴露差异指定固定热量和进餐时点，以控制上市后的服药变异。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "需有临床依据支持限制并评价真实场景中的可执行性。",
-        "scientificCritiqueZh": "限定餐食可能收窄变异，但不等于已证明其他场景有临床风险。",
+        "scientificCritiqueZh": "限定餐食条件可能减少暴露变异，但还需临床证据判断其他进餐条件是否存在风险。",
         "crossFunctionalImpactZh": "严格的餐食要求可能影响长期依从性。"
       }
     ]
@@ -270,12 +270,12 @@
       },
       {
         "stepTitle": "第二步：整合低脂/高脂食物效应与抗病毒 E-R 治疗窗，锁定最优餐态标签",
-        "detailZh": "以治疗窗柱状图清晰呈递商业片空腹（0.92×）、低脂随餐（1.27×）与高脂随餐（1.49×）相对疗效底线（1.2×）与安全上限（2.8×）的落点，同时汇总 Phase 3 中空腹 vs 随餐患者的实测抗病毒应答率与不良事件均衡性。",
+        "detailZh": "以空腹胶囊的 AUC 为参照，比较商业片空腹（0.92 倍）、低脂餐（1.27 倍）和高脂餐（1.49 倍）的 AUC 与本案疗效下限（1.2 倍）和安全上限（2.8 倍）。另按进餐情况汇总三期试验中的抗病毒应答率和不良事件。",
         "deliverable": "Integrated Food-Effect Clinical Relevance & Labeling Justification Memo"
       },
       {
         "stepTitle": "第三步：起草清晰分层的 USPI Section 2（用法用量）与 Section 12.3（食物效应详情）",
-        "detailZh": "在 Section 12.3 报告餐态对 AUC、Cmax 的影响及 90% CI，并描述 Tmax。Section 2 优先评估随餐服用。若要允许空腹，须额外解释空腹暴露低于疗效参考值时的临床覆盖。",
+        "detailZh": "在美国说明书第 12.3 节报告食物对 AUC 和 Cmax 的影响及相应的 90% CI，并描述 Tmax。起草第 2 节时优先评估随餐方案。若拟允许空腹给药，需说明空腹暴露低于疗效参考值时仍能维持疗效的临床依据。",
         "deliverable": "Draft USPI Sections 2 & 12.3 Biopharmaceutics Labeling Text"
       }
     ],
@@ -319,7 +319,7 @@
       "title": "Pre-NDA Commercial rBA/BE Remediation & Food-Effect Labeling Strategy Brief",
       "templateType": "Pre-NDA Briefing Book Biopharmaceutics Section",
       "contentEn": "BIOPHARMACEUTICS & FOOD-EFFECT LABELING STRATEGY — FBE-111 (PRE-NDA)\n\n1. Commercial Tablet vs Phase 2 Capsule Bridge (rBA / BE):\n   - Pilot N=12 crossover demonstrated AUC_0-inf BE (GMR = 0.92, 90% CI: 0.84–1.01) and near-unity Cmax GMR (1.08), with wide Cmax 90% CI [0.78–1.49] requiring verification of the variance estimate and analysis set before using a planning CV of 34%.\n   - Action: Retain validated commercial tablet; execute pivotal 3-period partial-replicate crossover study (TRR/RTR/RRT, N = 36) applying standard ABE (0.80–1.25) for AUC and FDA RSABE (with GMR 0.80–1.25 point constraint) for high-variability Cmax.\n\n2. Food-Effect Clinical Relevance & USPI Labeling (FDA May 2026 Food Effect Guidance):\n   - Section 12.3 Disclosure: Low-fat meal (450 kcal) increased AUC by 38% (GMR 1.38 [1.24–1.54]) and Cmax by 26%; high-fat meal (900 kcal) increased AUC by 62% (GMR 1.62 [1.44–1.82]) and Cmax by 48%.\n   - Therapeutic Window Synthesis: Coupled commercial-tablet fed exposure (1.27x low-fat to 1.49x high-fat) lies squarely inside the E-R established therapeutic window [1.20x efficacy floor, 2.80x safety ceiling].\n   - Proposed Section 2 Labeling: 'Take FBE-111 with food' (maximizing antiviral efficacy margin and reducing fasted variability) — avoiding clinically detrimental strict fasting restrictions.",
-      "usageNotesZh": "直接适用于新药 NDA 前夕商业剂型桥接失败排错及 USPI 第 2 节与第 12.3 节食物效应说明书论证。"
+      "usageNotesZh": "练习分析商业制剂未能证明生物等效性的原因，并分别为美国说明书第 2 节和第 12.3 节起草给药说明和食物效应摘要。"
     }
   },
   "programDossier": {

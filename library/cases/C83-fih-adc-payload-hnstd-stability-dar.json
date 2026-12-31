@@ -38,14 +38,14 @@
     "artifactType": "EMAIL",
     "sender": "VP Translational Sciences & Bioanalytical Head",
     "recipient": "Principal Clinical Pharmacologist & ADC Program Team",
-    "subject": "ADC-833 Pre-IND Crisis: BSA vs mg/kg Starting Dose (0.15 vs 0.50 mg/kg), 2.5× Faster Human Linker Shedding & Ops Pushing to Cut Free-Payload Assay",
+    "subject": "ADC-833 starting dose, species differences in linker stability and payload assays",
     "timestamp": "Tue 9:30 AM EST • ADC-833 Pre-IND Steering Committee",
-    "urgencyTag": "Pre-IND Decision Gate",
-    "bodyEn": "Team,\n\nWe need immediate alignment on three critical FIH issues for ADC-833 (humanized IgG1 + vc-PAB-MMAE stochastic cysteine conjugate, mean DAR = 4.0 [DAR 0/2/4/6/8], IV Q3W for refractory solid tumors):\n\n1. Starting Dose Math: GLP Cynomolgus monkey (target cross-reactive) HNSTD = 3.0 mg/kg Q3W (severe Grade 4 neutropenia and axonal neuropathy at 6.0 mg/kg). Rat (non-cross-reactive) STD10 = 15 mg/kg. Biologics colleagues argue 'mAbs scale 1:1 on mg/kg, so 1/6 Cyno HNSTD = 0.50 mg/kg!' Wait — per Saber & Leighton (FDA 2015), BSA scaling (Km 12/37) gives HED = 0.97 mg/kg -> 1/6 HNSTD = 0.16 mg/kg (~0.15 mg/kg), matching Adcetris's 0.1 mg/kg FIH start!\n2. Linker Stability Warning: Ex vivo incubation at 37C shows maleimide retro-Michael deconjugation in human plasma (k_dec = 0.055/day) is 2.5x faster than in cynomolgus plasma (0.022/day), shifting mean DAR downward faster and potentially elevating circulating free MMAE AUC.\n3. Bioanalytical Budget Cut: Clinical Ops proposes running ONLY Total Antibody ELISA in FIH Cohorts 1–3 to save $600K and deferring Intact ADC + Free MMAE LC-MS/MS until Phase 2.\n\nWhat is our authoritative Clinical Pharmacology recommendation for the Pre-IND package?",
+    "urgencyTag": "ADC 连接子稳定性",
+    "bodyEn": "Team,\n\nWe need immediate alignment on three critical FIH issues for ADC-833 (humanized IgG1 + vc-PAB-MMAE stochastic cysteine conjugate, mean DAR = 4.0 [DAR 0/2/4/6/8], IV Q3W for refractory solid tumors):\n\n1. Starting Dose Math: GLP Cynomolgus monkey (target cross-reactive) HNSTD = 3.0 mg/kg Q3W (severe Grade 4 neutropenia and axonal neuropathy at 6.0 mg/kg). Rat (non-cross-reactive) STD10 = 15 mg/kg. Direct mg/kg scaling gives 0.50 mg/kg after division by 6. BSA scaling (Km ratio 12/37) gives an HED of 0.97 mg/kg and a starting estimate of 0.16 mg/kg, rounded to 0.15 mg/kg. How relevant are Saber & Leighton (2015) and the Adcetris starting dose of 0.1 mg/kg?\n2. Linker Stability Warning: Ex vivo incubation at 37C shows maleimide retro-Michael deconjugation in human plasma (k_dec = 0.055/day) is 2.5x faster than in cynomolgus plasma (0.022/day), shifting mean DAR downward faster and potentially elevating circulating unconjugated MMAE AUC.\n3. Bioanalytical Budget Cut: Clinical Ops proposes measuring only total antibody by ELISA in FIH Cohorts 1–3 to save $600K and deferring LC-MS/MS for intact ADC and unconjugated MMAE until Phase 2.\n\nWhich dose and assays should we propose at the pre-IND meeting?",
     "walkthroughZh": "抗体能与哪些物种的靶点结合？结合各物种的毒性表现，比较两种剂量换算结果。在判断毒性是否主要来自载荷前，先核对各方法对 ADC、总抗体和未偶联载荷的检测定义，检查采样后各分析物的稳定性及药物抗体比（DAR）的分布变化。",
     "assetProfile": [
       {
-        "label": "Asset & Construct",
+        "label": "Candidate and Construct",
         "value": "ADC-833 • IgG1-vc-PAB-MMAE (Stochastic Cys, Mean DAR = 4.0, IV Q3W)"
       },
       {
@@ -53,8 +53,8 @@
         "value": "HNSTD = 3.0 mg/kg Q3W (G4 Neutropenia / Neuropathy at 6.0 mg/kg) • Target Cross-Reactive"
       },
       {
-        "label": "BSA vs mg/kg Scaling Gap",
-        "value": "BSA 1/6 HNSTD = 0.16 mg/kg (Km 12/37) vs Naive mg/kg 1/6 = 0.50 mg/kg (3.1× Risk!)"
+        "label": "BSA and weight scaling",
+        "value": "One-sixth of scaled HNSTD using BSA (Km ratio 12/37) is 0.162 mg/kg. Direct mg/kg scaling gives 0.50 mg/kg, a 3.1-fold dose difference."
       },
       {
         "label": "Human Linker Instability Signal",
@@ -105,8 +105,8 @@
         "summaryZh": "沿用裸单抗 1:1 mg/kg 缩放定 0.50 mg/kg 起步，并推迟首队列游离载荷生物分析。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "可参照 Saber 与 Leighton（2015）的 ADC 载荷 BSA 折算及 FDA 2024 年 ADC 终稿。人血浆脱偶联速率高 2.5×，若起始剂量依据不足，可能增加临床暂停风险。",
-        "scientificCritiqueZh": "0.50 mg/kg 已超 BSA 1/6 HNSTD（0.16 mg/kg）三倍以上，再乘以人血浆 2.5× 脱偶联速率，首剂游离 MMAE 暴露恐逼近食蟹猴毒性边缘，且首队列缺失游离载荷测定可能失去验证体外不稳定预警的唯一窗口。",
-        "crossFunctionalImpactZh": "一旦首队列突发非预期中性粒细胞缺乏或神经毒且无游离载荷 PK 数据溯源，项目将陷入数月停摆与监管信任危机。"
+        "scientificCritiqueZh": "0.50 mg/kg 是按体表面积换算所得 0.16 mg/kg 的约 3.1 倍。不能再乘以体外脱偶联速率比 2.5 来预测未偶联 MMAE 暴露。首队列需测定未偶联载荷，以核查体外稳定性信号。",
+        "crossFunctionalImpactZh": "若首队列出现非预期中性粒细胞减少或神经毒性，缺少未偶联载荷 PK 数据会增加病因判断和后续选量的难度。"
       },
       {
         "id": "OPT_B",
@@ -114,8 +114,8 @@
         "summaryZh": "借不交叉反应啮齿类数据折中起步，并把三分析物监测压缩为仅测首例单人。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按 ICH S9 和 S6(R1)，缺乏靶点交叉反应的啮齿类难以单独支持靶点介导毒性的评估。仅采一名患者的数据也难以支持人群推断。可结合 FDA 2024 年 ADC 指南和 ICH M10 分别核查研究设计及检测方法。",
-        "scientificCritiqueZh": "单例患者数据无法刻画个体间脱偶联变异与跨剂量线性规律，回归单测总抗体后将对连接子在人体反复给药下的蓄积脱载一无所知。",
-        "crossFunctionalImpactZh": "看似省下 60 万美元，实则把致命的载荷暴露盲区与未来重做临床药理桥接的数百万成本全盘转嫁至 Phase 2。"
+        "scientificCritiqueZh": "单例数据不足以评价脱偶联的个体间变异或剂量比例性。仅测总抗体难以追踪重复给药后载荷的脱落。",
+        "crossFunctionalImpactZh": "即使当前节省 60 万美元，二期仍可能因缺少载荷暴露数据而补做成本达数百万美元的临床药理桥接研究。"
       },
       {
         "id": "OPT_C",
@@ -123,8 +123,8 @@
         "summaryZh": "人血浆体外脱偶联速率高 2.5 倍，不等于人体未偶联载荷 AUC 高 2.5 倍。还要考虑抗体分解、载荷消除及各分析物检测定义。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "历史 ADC 汇总分析可用于比较换算方法，不能把一种 BSA 算法推广到全部抗体或据此保证特定起始剂量安全。未偶联载荷还可能与蛋白结合。",
-        "scientificCritiqueZh": "猴 3 mg/kg 按 12/37 再除以 6 得 0.162 mg/kg。直接按 mg/kg 除以 6 得 0.50 mg/kg，两者之比不是毒性风险比。",
-        "crossFunctionalImpactZh": "分别分析载荷和偶联物的暴露与毒性关系，检查清除变化和脱偶联均可能造成的差异。"
+        "scientificCritiqueZh": "将猴 HNSTD 3 mg/kg 乘以 12/37 再除以 6，结果为 0.162 mg/kg。若直接将 3 mg/kg 除以 6，则为 0.50 mg/kg。这两个剂量的比值不能表示毒性风险比。",
+        "crossFunctionalImpactZh": "分别考察未偶联载荷和偶联物的暴露与毒性的关系。评估清除率变化和脱偶联对结果的影响。"
       },
       {
         "id": "OPT_D",
@@ -132,8 +132,8 @@
         "summaryZh": "单凭体外血浆脱偶联 2.5 倍差异立即否决现有候选分子退回临床前重造。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "FDA 并未要求所有 ADC 体外血浆脱偶联速率与猴完全一致；Adcetris 等已上市 vc-PAB-MMAE 药物在人血浆同样存在可测脱偶联，关键在于起始安全窗与人体实测暴露监测。",
-        "scientificCritiqueZh": "体外 37℃ 血浆静态孵育常高估体内实际逆迈克尔（retro-Michael）脱偶联对全身毒性的贡献（因部分白蛋白转偶联仍具缓释缓冲作用），未做 0.15 mg/kg 人体首试三分析物实测就贸然推翻分子属于过度反应。",
-        "crossFunctionalImpactZh": "直接令公司损失 18 个月研发周期与超 $15M 前期 CMC/GLP 沉没投入，彻底丧失靶点首创（First-in-Class）窗口。"
+        "scientificCritiqueZh": "37 ℃ 血浆静态孵育不能直接量化体内逆迈克尔反应对毒性的贡献。若拟评估 0.15 mg/kg，应先论证首剂安全性，并用三种分析物的 PK 区分脱偶联、分解和清除。",
+        "crossFunctionalImpactZh": "本案估计重新设计分子可能增加 18 个月的开发时间。评估方案时需区分已投入的 1,500 多万美元 CMC 和 GLP 费用与后续成本。"
       }
     ]
   },
@@ -267,7 +267,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "依据靶点交叉反应和毒性谱比较两种换算，申明是否由载荷主导仍待验证。",
+        "detailZh": "结合靶点交叉反应性和毒性谱，比较按体表面积和体重换算的剂量。仍需验证毒性是否主要由载荷引起。",
         "deliverable": "Pre-IND ADC Starting Dose & Linker Stability Translation Report"
       },
       {
@@ -277,7 +277,7 @@
       },
       {
         "stepTitle": "列出决策条件",
-        "detailZh": "分别分析载荷和偶联物的暴露与毒性关系，检查清除变化和脱偶联均可能造成的差异。",
+        "detailZh": "分别考察未偶联载荷和偶联物的暴露与毒性的关系。评估清除率变化和脱偶联对结果的影响。",
         "deliverable": "FIH Multi-Analyte PopPK & Weight-Cap Sensitivity Briefing"
       }
     ],
@@ -321,7 +321,7 @@
       "title": "ADC FIH Starting Dose & FDA 2024 3-Analyte Clinical Pharmacology Charter",
       "templateType": "Pre-IND ADC ClinPharm Charter",
       "contentEn": "ADC-833 · Analyte and exposure review\n\nThe BSA-scaled comparison gives 0.162 mg/kg. A direct weight-based calculation gives 0.50 mg/kg. Assess which assumptions match the mechanism of toxicity.\n\nCharacterize the conjugate, total antibody and unconjugated payload. An ex vivo deconjugation-rate ratio does not directly determine the ratio of human payload AUC. Distinguish unconjugated payload from unbound payload.",
-      "usageNotesZh": "用于 ADC Pre-IND 内部决策定稿、生物分析 CRO 招标规格书及 FDA Type B 会议简报核心章节。"
+      "usageNotesZh": "在 ADC 的 Pre-IND 讨论中明确起始剂量与分析物选择的依据。为生物分析 CRO 起草检测要求，并列出拟在 FDA Type B 会议上讨论的问题。"
     }
   },
   "programDossier": {

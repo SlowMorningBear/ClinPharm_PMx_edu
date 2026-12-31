@@ -945,7 +945,7 @@ export function generateCampaignAsset(
       flaggedC: isFlagged(cohortCConfounder, 'WEIGHT_OR_RENAL_CL_SHIFT'),
     },
     {
-      metric: pick(language, '生物分析实验室与质控 (Bioanalytical CRO)', 'Bioanalytical laboratory and quality control (CRO)'),
+      metric: pick(language, '生物分析实验室与质量控制（CRO）', 'Bioanalytical laboratory and quality control (CRO)'),
       cohortA: 'US Central Lab (ISR 96%, Bias +1.1%)',
       cohortB: isFlagged(cohortBConfounder, 'BIOANALYTICAL_ASSAY_DRIFT')
         ? 'Regional CRO Lab B (Cross-Val Pending, ISR N/A)'
@@ -957,7 +957,7 @@ export function generateCampaignAsset(
       flaggedC: isFlagged(cohortCConfounder, 'BIOANALYTICAL_ASSAY_DRIFT'),
     },
     {
-      metric: pick(language, '基线 ECOG / 既往线数 (Clinical Baseline)', 'Baseline ECOG status and prior lines of therapy'),
+      metric: pick(language, '基线 ECOG 体能状态与既往治疗线数', 'Baseline ECOG status and prior lines of therapy'),
       cohortA: 'ECOG 0: 45% | Median 2 prior lines',
       cohortB: 'ECOG 0: 40% | Median 2 prior lines',
       cohortC: 'ECOG 0: 48% | Median 3 prior lines',
@@ -1047,24 +1047,24 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions, la
     budget += 4.5;
     regDelta -= 28;
     notes.push(
-      (language === 'en' ? `Human and monkey CD3 affinity differ by a factor of ${physics.humanVsCynoAffinityRatio}. Starting at the monkey NOAEL/HNSTD-based dose (${startDose} vs MABEL ${physics.mabel_mg} mg) led to severe cohort 1 CRS and an FDA clinical hold.` : `🚨 致命误判：CD3 双抗人/猴亲和力相差 ${physics.humanVsCynoAffinityRatio}×，用食蟹猴 NOAEL/HNSTD 起步（${startDose} vs MABEL ${physics.mabel_mg} mg）触发 Cohort 1 重度 CRS 与 FDA Clinical Hold！`)
+      (language === 'en' ? `Binding affinity for human and cynomolgus monkey CD3 differs by a factor of ${physics.humanVsCynoAffinityRatio}. The starting dose based on monkey toxicology was ${startDose} mg, compared with ${physics.mabel_mg} mg based on MABEL. In this scenario, severe CRS in the first cohort led to an FDA clinical hold.` : `该双抗对人和食蟹猴 CD3 的亲和力相差 ${physics.humanVsCynoAffinityRatio} 倍。按猴毒理数据选择 ${startDose} mg 起始剂量（MABEL 对应 ${physics.mabel_mg} mg）后，模拟中首个队列出现重度 CRS，FDA 暂停了试验。`)
     );
   } else if (!isTce && dec.startingDoseStrategy === 'AGGRESSIVE_HNSTD') {
     dltPct = 26;
     regDelta -= 8;
-    notes.push(pick(language, '起始剂量紧贴 HNSTD 上限，早期队列即出现 DLT，被 FDA 要求追加安全观察窗。', 'Starting close to the HNSTD limit caused early DLTs. FDA requested additional safety observation.'));
+    notes.push(pick(language, '按毒理学指标选择较高的起始剂量后，早期队列出现剂量限制性毒性（DLT）。本情景中 FDA 要求延长安全观察期。', 'Early cohorts had dose-limiting toxicities (DLTs) at the higher toxicology-based starting dose. In this scenario, FDA requested longer safety follow-up.'));
   } else if (!isTce && dec.startingDoseStrategy === 'MABEL_CONSERVATIVE') {
     cohorts += 2;
     months += 2.5;
     budget += 1.2;
     regDelta += 5;
-    notes.push(pick(language, '极保守起始剂量确保零 DLT，但多爬 2 个低亚治疗队列略微拉长耗时。', 'The conservative start avoided DLTs but added two low, subtherapeutic cohorts and a small delay.'));
+    notes.push(pick(language, '采用基于 MABEL 的保守起始剂量，在原计划上增加了 2 个低剂量队列和 2.5 个月。模拟的 DLT 或 CRS 发生率仍为 8%。', 'The conservative MABEL-based start added 2 low-dose cohorts and 2.5 months to the initial plan. The simulated rate of DLT or CRS remained 8%.'));
   } else {
     regDelta += 10;
     notes.push(
       isTce
-        ? (language === 'en' ? `Human in vitro MABEL (${startDose} mg) accounted for species differences. The simulated IND cleared the 30-day review.` : `精准锁定人源体外 MABEL（${startDose} mg），规避食蟹猴盲区，IND 30 天一次性放行！`)
-        : (language === 'en' ? `Multispecies allometry (R²=${asset.allometricPrediction.rSquared}) and the GLP unbound safety margin supported the starting dose. No additional IND questions arose.` : `基于多物种异速缩放（R²=${asset.allometricPrediction.rSquared}）+ GLP 游离安全窗锚定起始剂量，首轮 IND 零发补！`)
+        ? (language === 'en' ? `The MABEL-based dose (${startDose} mg) used human in vitro data to account for species differences. In this scenario, the trial could proceed 30 days after IND submission.` : `根据人源体外数据估算 MABEL 对应的剂量（${startDose} mg），以考虑种属差异。模拟中，IND 提交 30 天后试验可以启动。`)
+        : (language === 'en' ? `Multispecies allometry (R²=${asset.allometricPrediction.rSquared}) and the GLP unbound safety margin supported the starting dose. No additional IND questions arose.` : `多物种异速缩放（R² = ${asset.allometricPrediction.rSquared}）和 GLP 毒理研究中的游离暴露安全裕度支持该起始剂量。模拟中，IND 审评未提出补充问题。`)
     );
   }
 
@@ -1072,10 +1072,10 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions, la
     if (isTce) {
       dltPct = Math.max(6, dltPct - 18);
       regDelta += 12;
-      notes.push(pick(language, 'Cycle 1 阶梯脱敏（Step-Up）削平 IL-6 峰值 >60%，重度 CRS 骤降！', 'Cycle 1 step-up dosing reduced peak IL-6 by >60% and markedly reduced severe CRS.'));
+      notes.push(pick(language, '首周期采用阶梯给药，模拟的 DLT 或 CRS 发生率较原方案下降。', 'Cycle 1 step-up dosing lowered the simulated rate of DLT or CRS relative to the original regimen.'));
     } else {
       months += 1.5;
-      notes.push(pick(language, '非 TCE 分子采用阶梯脱敏略显复杂，但安全性优良。', 'Step-up dosing adds complexity for a non-TCE molecule but performed well on safety.'));
+      notes.push(pick(language, '该分子并非 T 细胞衔接器。阶梯给药增加了 1.5 个月，模拟的 DLT 或 CRS 发生率不变。', 'For this non-TCE molecule, step-up dosing added 1.5 months without changing the simulated rate of DLT or CRS.'));
     }
   } else if (dec.escalationDesign === 'ATD_TO_BOIN') {
     cohorts = Math.max(3, cohorts - 1);
@@ -1083,12 +1083,12 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions, la
     budget -= 0.7;
     regDelta += 6;
     opsDelta += 6;
-    notes.push(pick(language, 'ATD→BOIN 无缝递增减少无效暴露并提速 2 个月。', 'Switching from ATD to BOIN reduced exposure to ineffective doses and saved 2 months.'));
+    notes.push(pick(language, '从加速滴定设计（ATD）过渡到 BOIN 设计，较初始方案减少 1 个队列，节省 2 个月。', 'Switching from accelerated titration (ATD) to BOIN saved 1 cohort and 2 months relative to the initial plan.'));
   } else {
     months += 2;
     budget += 0.8;
     regDelta -= 2;
-    notes.push(pick(language, '传统 3+3 爬坡效率偏低。', 'Conventional 3+3 escalation was slow.'));
+    notes.push(pick(language, '传统 3+3 剂量递增设计比初始方案多用 2 个月。', 'The conventional 3+3 design added 2 months to the initial plan.'));
   }
 
   let clRse = 11;
@@ -1097,18 +1097,18 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions, la
     opsDelta -= 8;
     budget += 1.0;
     modelDelta += 10;
-    notes.push(pick(language, '全密集 12 点采血精度极佳（CL RSE 7.4%），但站点负担重。', 'Dense sampling at 12 points provided high precision (CL RSE 7.4%) but added site burden.'));
+    notes.push(pick(language, '密集采样设 12 个时间点，清除率估计精度较高（CL RSE 7.4%），但研究中心负担较重。', 'Dense sampling at 12 points provided high precision (CL RSE 7.4%) but added site burden.'));
   } else if (dec.samplingStrategy === 'D_OPTIMAL_BALANCED') {
     clRse = 10.2;
     opsDelta += 8;
     modelDelta += 8;
-    notes.push(pick(language, 'D-Optimal 混合采样兼顾高精度（CL RSE 10.2%）与 ClinOps 高依从性。', 'A mixed D-optimal design balanced precision (CL RSE 10.2%) and site adherence.'));
+    notes.push(pick(language, '混合 D 最优采样设计兼顾清除率估计精度（CL RSE 10.2%）和研究中心的执行能力。', 'A mixed D-optimal design balanced precision (CL RSE 10.2%) and site adherence.'));
   } else {
     clRse = 29.0;
     opsDelta += 10;
     modelDelta -= 14;
     regDelta -= 6;
-    notes.push(pick(language, '过度精简采样导致参数共线性（CL RSE 29%），削弱后续 PopPK 底座！', 'Very sparse sampling introduced parameter collinearity (CL RSE 29%) and weakened the PopPK analysis.'));
+    notes.push(pick(language, '采样过于稀疏，清除率估计精度下降（CL RSE 29%），增加了后续群体药代动力学分析的不确定性。', 'Very sparse sampling reduced the precision of the clearance estimate (CL RSE 29%) and increased uncertainty in the subsequent population PK analysis.'));
   }
 
   return {
@@ -1151,11 +1151,11 @@ export function getStage2ShockInfo(asset: CampaignAsset, language: Language = 'z
         id,
         titleZh: pick(language, '早研 MetID 警报：发现占人体总暴露 14% 的 CRBN 裂解代谢物！', 'Metabolite alert — a CRBN cleavage product accounts for 14% of human exposure'),
         department: 'DMPK / Toxicology',
-        alertZh: pick(language, 'Phase 1 MAD 血浆代谢物鉴定检出接头断裂产生的 E3 配体片段占人体总药物相关暴露 14%（大鼠仅 1.8%），瞬间触及 FDA 2020 MIST 指南 >10% 红线！', 'Phase 1 MAD plasma profiling identified an E3 ligand fragment released by linker cleavage. It represents 14% of total drug-related exposure in humans and 1.8% in rats, exceeding the >10% screening threshold in FDA\'s 2020 MIST guidance.'),
+        alertZh: pick(language, 'I 期多次递增给药研究发现，接头裂解释放的 E3 配体片段占人体总药物相关暴露的 14%，大鼠中为 1.8%。人体占比超过 FDA MIST 指南讨论的 10% 水平。还需比较人体与毒理研究动物的实际暴露量。', 'In the phase 1 multiple ascending dose study, an E3 ligase ligand fragment accounted for 14% of total drug-related exposure in humans versus 1.8% in rats. The human fraction exceeds the 10% level discussed in FDA’s MIST guidance. Compare actual metabolite exposures in humans and toxicology species.'),
         options: [
-          { id: 'OPTIMAL', label: pick(language, '核查犬/猴非啮齿类 GLP 留样稳态覆盖 + 体外新底物蛋白组学筛查，提前 EOP1 对齐', 'Check steady-state coverage in archived dog/monkey GLP samples, screen for new substrates by in vitro proteomics and discuss at EOP1'), desc: pick(language, '依据 ICH M3(R2)/FDA MIST 原则先验证现有非啮齿类毒理种属覆盖度，再决定是否补做独立代谢物毒理。', 'Under ICH M3(R2) and FDA MIST principles, assess coverage in the existing nonrodent species before deciding on dedicated metabolite toxicology.') },
-          { id: 'SUBOPTIMAL', label: pick(language, '先基于大鼠 <2% 暴露立即暂停入组，启动 6–9 个月独立合成代谢物 GLP 毒理桥接', 'Pause enrollment based on <2% exposure in rats and start a 6–9-month GLP study with synthesized metabolite'), desc: pick(language, '彻底规避监管质询，不依赖非啮齿类留样验证，优先建立该代谢物的独立动物 NOAEL。', 'Establish a separate animal NOAEL without relying on archived nonrodent samples to address regulatory concerns.') },
-          { id: 'RECKLESS', label: pick(language, '归类为晚期肿瘤 ICH S9 豁免范畴，将代谢物定量与毒理评估并入 Phase 3 hADME 阶段', 'Claim an ICH S9 exemption for advanced cancer and defer quantitation and toxicology until phase 3 hADME'), desc: pick(language, '保持 Phase 1b/2 零中断推进，待 III 期放射性质量平衡研究确认最终占比后再递交。', 'Keep phase 1b/2 on schedule and submit after the phase 3 radiolabeled mass balance study confirms the fraction.') },
+          { id: 'OPTIMAL', label: pick(language, '用犬或猴 GLP 研究留样核对稳态暴露，开展体外蛋白质组学筛查，并在 I 期结束时讨论结果', 'Check steady-state exposure in archived dog or monkey GLP samples, screen for new substrates in vitro and discuss the results at the end of phase 1'), desc: pick(language, '根据 ICH M3(R2) 和 FDA MIST 指南，先评估现有毒理研究的代谢物暴露能否覆盖人体暴露，再决定是否需要单独开展毒理研究。', 'Use ICH M3(R2) and FDA MIST principles to assess whether existing toxicology studies cover human exposure to the metabolite before deciding on a separate study.') },
+          { id: 'SUBOPTIMAL', label: pick(language, '仅根据大鼠中占比低于 2% 的结果暂停入组，用合成的代谢物开展 6–9 个月的 GLP 毒理研究', 'Pause enrollment based on the rat fraction below 2% and start a 6–9 month GLP study with the synthesized metabolite'), desc: pick(language, '优先确定该代谢物在动物中的 NOAEL，暂不核对非啮齿类动物留样。', 'Establish a separate animal NOAEL without relying on archived nonrodent samples to address regulatory concerns.') },
+          { id: 'RECKLESS', label: pick(language, '主张按 ICH S9 晚期肿瘤情形豁免，将定量与毒理评估推迟至 III 期人体物质平衡研究', 'Claim an ICH S9 exemption for advanced cancer and defer quantitation and toxicology until the phase 3 human mass balance study'), desc: pick(language, '按计划推进 Ib/II 期研究，待 III 期放射性标记物质平衡研究确认占比后再提交资料。', 'Keep phase 1b/2 on schedule and submit after the phase 3 radiolabeled mass balance study confirms the fraction.') },
         ],
       };
     case 'BIOANALYTICAL_ISR_FAIL':
@@ -1163,11 +1163,11 @@ export function getStage2ShockInfo(asset: CampaignAsset, language: Language = 'z
         id,
         titleZh: pick(language, '生物分析质控危机：Phase 1 复测（ISR）通过率仅 54%（低于 ICH M10 67% 红线）！', 'Bioanalysis alert — phase 1 ISR passes in just 54% of samples, below the ICH M10 two-thirds criterion'),
         department: 'Bioanalytical / QA',
-        alertZh: pick(language, 'ICH M10 要求至少 67% 复测样本偏差在 ±20% 内，但新 CRO 报告 ISR 仅 54% 通过，疑似葡糖醛酸结合代谢物在冻融过程反向水解为原型药！', 'ICH M10 expects at least two thirds of chromatographic ISR results within ±20%. The new CRO reports 54%. A glucuronide may hydrolyze back to parent during freeze–thaw cycles.'),
+        alertZh: pick(language, '按 ICH M10，本例的色谱法至少应有三分之二的样本对满足以下标准。初测与复测结果之差的绝对值不超过两次测定均值的 20%。新实验室仅有 54% 达标，需排查冻融时葡萄糖醛酸结合物是否水解为原形药。', 'For this chromatographic assay, ICH M10 expects at least two thirds of pairs to have an absolute difference no greater than 20% of the mean of the original and repeat results. Only 54% met this criterion. Investigate whether a glucuronide converts back to the parent drug during freezing and thawing.'),
         options: [
-          { id: 'OPTIMAL', label: pick(language, '立刻启动根因排查（酸化稳定剂 + 冰浴前处理）并按 ICH M10 重新验证方法与复测留样', 'Investigate sample handling, including acid stabilization and cooling, then revalidate under ICH M10 and reanalyze archived samples'), desc: pick(language, '定位酰基葡糖醛酸反向水解机制，建立经重新验证的生物分析方法并复测关键样本。', 'Identify acyl glucuronide back-conversion, revalidate the assay and reanalyze key samples.') },
-          { id: 'SUBOPTIMAL', label: pick(language, '对 46% 偏差超限样本实施离群值标记并剔除，以通过的 54% 样本维持原计划锁库', 'Flag and exclude the 46% outside limits as outliers, then lock the database using the remaining 54%'), desc: pick(language, '保证 EOP1 里程碑不延误，并在方法学报告中附注偏差样本的统计学敏感性说明。', 'Keep EOP1 on schedule and add a statistical sensitivity analysis of discrepant samples to the method report.') },
-          { id: 'RECKLESS', label: pick(language, '在 PopPK 中引入“复测批次比例残差项”吸收差异，待 Phase 2 再切换新 CRO', 'Add batch-specific proportional residual error in PopPK and change CROs in phase 2'), desc: pick(language, '借助混合效应模型残差方差项消化分析波动，保持 Phase 1 队列进度连续性。', 'Use a mixed-effects residual variance term to absorb assay variability and keep phase 1 on schedule.') },
+          { id: 'OPTIMAL', label: pick(language, '调查样本处理过程，评估酸化、低温等措施，并按调查结果确定方法再验证和留样复测范围', 'Investigate sample handling, test acidification and cooling, and use the findings to plan revalidation and reanalysis'), desc: pick(language, '检查是否发生酰基葡萄糖醛酸结合物水解，记录调查结论及复测关键样本的依据。', 'Test for back-conversion of the acyl glucuronide. Document the findings and the rationale for reanalyzing key samples.') },
+          { id: 'SUBOPTIMAL', label: pick(language, '把超限的 46% 标记为离群值并剔除，仅用达标的 54% 按原计划锁库', 'Flag and exclude the 46% outside limits as outliers, then lock the database using the remaining 54%'), desc: pick(language, '维持 I 期结束会议的时间表，在方法学报告中补充对偏差样本的敏感性分析。', 'Keep EOP1 on schedule and add a statistical sensitivity analysis of discrepant samples to the method report.') },
+          { id: 'RECKLESS', label: pick(language, '在 PopPK 模型中加入批次特异的比例残差项，到 II 期再更换实验室', 'Add batch-specific proportional residual error in PopPK and change CROs in phase 2'), desc: pick(language, '用混合效应模型的残差项解释测定波动，维持 I 期队列进度。', 'Use a mixed-effects residual variance term to absorb assay variability and keep phase 1 on schedule.') },
         ],
       };
     case 'PPI_GASTRIC_PH_CRASH':
@@ -1175,11 +1175,11 @@ export function getStage2ShockInfo(asset: CampaignAsset, language: Language = 'z
         id,
         titleZh: pick(language, '胃酸抑制剂（ARA/PPI）暴雷：合并奥美拉唑使弱碱口服药 AUC 暴跌 68%！', 'Acid-reducing agents — omeprazole lowers AUC of the oral weak base by 68%'),
         department: 'CMC / Biopharmaceutics',
-        alertZh: pick(language, 'Phase 1 探索队列显示肿瘤患者高发联用 PPI（奥美拉唑）后，pH 6.8 溶解度塌方导致 AUC 下降 68%（Cmax 降 75%）！', 'In an exploratory phase 1 cohort, PPI use was common in oncology patients. With omeprazole, low solubility at pH 6.8 reduced AUC by 68% and Cmax by 75%.'),
+        alertZh: pick(language, 'I 期探索队列中，肿瘤患者常用质子泵抑制剂（PPI）。合用奥美拉唑时，AUC 下降 68%，Cmax 下降 75%。药物在 pH 6.8 时溶解度低，可能是原因之一。', 'Proton pump inhibitor (PPI) use was common in this exploratory phase 1 oncology cohort. With omeprazole, AUC fell by 68% and Cmax by 75%. Low solubility at pH 6.8 may help explain the difference.'),
         options: [
-          { id: 'OPTIMAL', label: pick(language, '按 FDA 2023 ARA 指南启动“错开给药 / 酸性饮料 / H2RA 替代”缓解队列 + 联动 CMC 评估 SDD 剂型', 'Study dose separation, acidic beverages and H2RA substitution under the 2023 FDA ARA guidance. Evaluate an SDD with CMC.'), desc: pick(language, '探索可落地的临床缓解策略并与 CMC 同步评估 pH 非依赖增溶技术。', 'Test practical mitigation strategies and evaluate pH-independent solubilization with CMC.') },
-          { id: 'SUBOPTIMAL', label: pick(language, '在 Phase 2/3 方案与未来标签中明文禁用一切 PPI/H2RA 抑酸剂，彻底隔离混杂因素', 'Ban all PPIs and H2RAs in phase 2/3 and future labeling to avoid confounding'), desc: pick(language, '从源头确保胃内低 pH 环境与高吸收一致性，免去额外 ARA 缓解队列经费。', 'Maintain low gastric pH and consistent absorption while avoiding the cost of another ARA cohort.') },
-          { id: 'RECKLESS', label: pick(language, '放开患者自由联用 PPI，依靠 Phase 2/3 群体 PK 中将 PPI 设为协变量事后校正', 'Allow PPIs and adjust retrospectively using a PPI covariate in phase 2/3 PopPK'), desc: pick(language, '降低临床入组门槛，计划在 NDA 阶段用群体模型说明胃药影响。', 'Relax enrollment restrictions and address the interaction in a population model for the NDA.') },
+          { id: 'OPTIMAL', label: pick(language, '评估错开给药、酸性饮料或改用 H2 受体拮抗剂的效果，并与制剂团队评估喷雾干燥分散体', 'Test dose separation, acidic beverages or an H2 receptor antagonist as alternatives. Assess a spray-dried dispersion with the formulation team.'), desc: pick(language, '分别验证各方案的效果，并评估能否降低制剂溶出对 pH 的依赖。', 'Check which strategies work for each acid reducer and whether reformulation can reduce pH dependence.') },
+          { id: 'SUBOPTIMAL', label: pick(language, '在 II/III 期方案和拟议说明书中禁止合用 PPI 和 H2 受体拮抗剂', 'Ban all PPIs and H2RAs in phase 2/3 and future labeling to avoid confounding'), desc: pick(language, '限制抑酸剂联用，以减少胃内 pH 变化并节省额外研究费用。', 'Restrict acid reducers to limit changes in gastric pH and avoid the cost of another cohort.') },
+          { id: 'RECKLESS', label: pick(language, '允许合用 PPI，在 II/III 期群体 PK 分析中事后加入 PPI 协变量', 'Allow PPIs and adjust retrospectively using a PPI covariate in phase 2/3 PopPK'), desc: pick(language, '放宽入组条件，计划在 NDA 申报时用群体模型解释抑酸剂的影响。', 'Relax enrollment restrictions and address the interaction in a population model for the NDA.') },
         ],
       };
     case 'EARLY_HIGH_TITER_ADA':
@@ -1187,11 +1187,11 @@ export function getStage2ShockInfo(asset: CampaignAsset, language: Language = 'z
         id,
         titleZh: pick(language, '早研免疫原性突变：MAD 队列第 8 周 ADA 阳性率飙升至 42%！', 'Immunogenicity alert — 42% ADA positivity at week 8 of MAD'),
         department: 'Bioanalytical / Immunology',
-        alertZh: pick(language, '第 8 周检出 42% 患者出现抗药抗体，其中 1/3 为高滴度并伴随谷浓度骤降 65%，且高剂量组疑似因药物耐受不足出现假阴性！', 'At week 8, 42% were ADA positive. One third of these had high titers and a 65% trough decline. Insufficient assay drug tolerance may have caused false negatives at high doses.'),
+        alertZh: pick(language, '第 8 周有 42% 的患者抗药抗体（ADA）阳性，其中三分之一滴度较高，且药物谷浓度下降 65%。高剂量组可能因检测方法的药物耐受性不足而出现假阴性。', 'At week 8, 42% were ADA positive. One third of these had high titers and a 65% trough decline. Insufficient assay drug tolerance may have caused false negatives at high doses.'),
         options: [
-          { id: 'OPTIMAL', label: pick(language, '升级酸解离高药物耐受性 ADA + NAb 确证法，并将滴度分层作为时变协变量纳入 PopPK', 'Use acid dissociation for a drug-tolerant ADA assay, confirm NAbs and model time-varying titer categories in PopPK'), desc: pick(language, '投入 6 周方法学升级以区分一过性低滴度 vs 持久中和性抗体对清除率的真实影响。', 'Spend 6 weeks distinguishing the clearance effects of transient low titers and persistent neutralizing antibodies.') },
-          { id: 'SUBOPTIMAL', label: pick(language, '维持现有已验证试剂盒以保证历史数据可比性，在统计分析中按二元 ADA 阳性/阴性分层', 'Keep the current validated kit for historical comparability and analyze ADA as positive or negative'), desc: pick(language, '避免中途更换分析平台引入跨批次桥接负担，直接按常规二元标签汇报。', 'Avoid cross-batch bridging after a platform change and report binary ADA status.') },
-          { id: 'RECKLESS', label: pick(language, '将 Phase 2 起始剂量上调 50% 以“压过”免疫清除，暂不改造生物分析方法', 'Increase the phase 2 starting dose by 50% to offset immune clearance and defer assay changes'), desc: pick(language, '通过提高给药剂量诱导免疫耐受并维持血浆谷浓度在有效阈值之上。', 'Aim to induce immune tolerance and keep trough concentrations above the efficacy threshold by increasing dose.') },
+          { id: 'OPTIMAL', label: pick(language, '采用酸解离提高 ADA 检测的药物耐受性，检测中和抗体（NAb），并将滴度分层作为时变协变量纳入 PopPK 模型', 'Use acid dissociation for a drug-tolerant ADA assay, confirm NAbs and model time-varying titer categories in PopPK'), desc: pick(language, '用 6 周改进检测方法，分别评估短暂低滴度 ADA 和持续性中和抗体与清除率变化的关系。', 'Spend 6 weeks improving the assay and assess how transient low-titer ADA and persistent neutralizing antibodies relate to changes in clearance.') },
+          { id: 'SUBOPTIMAL', label: pick(language, '维持现有已验证试剂盒以保证历史数据可比性，在统计分析中按二元 ADA 阳性/阴性分层', 'Keep the current validated kit for historical comparability and analyze ADA as positive or negative'), desc: pick(language, '保持分析平台不变，避免方法桥接工作，仅按 ADA 阳性或阴性报告。', 'Avoid cross-batch bridging after a platform change and report binary ADA status.') },
+          { id: 'RECKLESS', label: pick(language, '把 II 期起始剂量提高 50%，尝试补偿清除率升高，暂不更改检测方法', 'Increase the phase 2 starting dose by 50% to offset immune clearance and defer assay changes'), desc: pick(language, '假设增加剂量能诱导免疫耐受，并使谷浓度保持在目标值以上。', 'Assume that a higher dose will induce immune tolerance and maintain trough concentrations above target.') },
         ],
       };
     case 'EX_VIVO_LINKER_DRIFT':
@@ -1199,11 +1199,11 @@ export function getStage2ShockInfo(asset: CampaignAsset, language: Language = 'z
         id,
         titleZh: pick(language, 'ADC 体外断链伪影：采血管室温放置 2 小时导致游离载荷假性飙升 2.4×！', 'ADC processing artifact — 2 hours at room temperature inflate free payload by 2.4-fold'),
         department: 'Bioanalytical / ClinOps',
-        alertZh: pick(language, '部分医院未按要求冰浴离心，ADC 偶联接头在全血中发生 ex-vivo 降解，导致游离载荷实测浓度虚高 2.4 倍，误导安全团队以为已触及骨髓毒性红线！', 'Some hospitals skipped cold centrifugation. Ex vivo linker cleavage in whole blood raised measured free payload 2.4-fold, suggesting a spurious marrow toxicity signal.'),
+        alertZh: pick(language, '部分中心未按要求低温离心。全血中的 ADC 接头在采血后裂解，游离载荷测定值达到规范处理样本的 2.4 倍，可能让人高估骨髓毒性风险。', 'Some sites omitted refrigerated centrifugation. Ex vivo ADC linker cleavage in whole blood raised measured free payload to 2.4 times the level in properly handled samples. This could overstate the risk of myelotoxicity.'),
         options: [
-          { id: 'OPTIMAL', label: pick(language, '下发全中心冰浴离心 + 稳定剂 SOP，验证 ex-vivo 断链动力学并在 PopPK 中隔离违例批次', 'Implement cold centrifugation and stabilizer SOPs, validate ex vivo cleavage kinetics and stratify affected batches in PopPK'), desc: pick(language, '从采血前处理源头止损，并基于受控稳态样本重算真实游离载荷暴露窗。', 'Address sample handling and re-estimate the free payload exposure window from controlled steady-state samples.') },
-          { id: 'SUBOPTIMAL', label: pick(language, '尊重实测游离载荷数据，立即提前封顶当前剂量为 MTD 并转入 Phase 2', 'Accept measured free payload, declare the current dose the MTD and enter phase 2 early'), desc: pick(language, '遵循安全第一保守原则，宁可基于高估的游离载荷锁定较低剂量以确保零骨髓毒性。', 'Favor a lower dose based on potentially inflated free payload to limit marrow toxicity.') },
-          { id: 'RECKLESS', label: pick(language, '停测易受干扰的游离载荷，后续队列仅以稳定的 Total Antibody 作为核心 PK/E-R 指标', 'Stop measuring free payload and use only total antibody as the main PK and exposure–response measure'), desc: pick(language, '大幅简化中心采血操作并降低 CRO 分析成本，聚焦抗体总浓度曲线。', 'Simplify site procedures, reduce CRO assay costs and focus on total antibody profiles.') },
+          { id: 'OPTIMAL', label: pick(language, '统一低温离心和稳定剂操作规程，验证离体裂解动力学，在 PopPK 分析中单独评估偏离规程的批次', 'Standardize cooling and stabilization, characterize ex vivo cleavage and assess affected batches separately in the PopPK analysis'), desc: pick(language, '先控制样本处理引入的偏差，再用规范处理的稳态样本重新估计游离载荷暴露。', 'Address sample handling and re-estimate the free payload exposure window from controlled steady-state samples.') },
+          { id: 'SUBOPTIMAL', label: pick(language, '按现有游离载荷测定值将当前剂量定为最大耐受剂量（MTD），转入 II 期', 'Accept measured free payload, declare the current dose the MTD and enter phase 2 early'), desc: pick(language, '即使测定值可能偏高，仍选择较低剂量以降低骨髓毒性风险。', 'Choose a lower dose to limit the risk of myelotoxicity even if measured concentrations may be biased upward.') },
+          { id: 'RECKLESS', label: pick(language, '停测游离载荷，后续队列仅用总抗体浓度分析 PK 和暴露–反应关系', 'Stop measuring free payload and use only total antibody as the main PK and exposure–response measure'), desc: pick(language, '大幅简化中心采血操作并降低 CRO 分析成本，聚焦抗体总浓度曲线。', 'Simplify site procedures, reduce CRO assay costs and focus on total antibody profiles.') },
         ],
       };
     case 'ICU_ARC_UNDEREXPOSURE':
@@ -1211,11 +1211,11 @@ export function getStage2ShockInfo(asset: CampaignAsset, language: Language = 'z
         id,
         titleZh: pick(language, '重症 ICU 肾功能亢进（ARC）暴雷：CLcr >140 mL/min 患者 %fT>MIC 跌破 45%！', 'ICU augmented renal clearance — %fT>MIC falls below 45% at CLcr >140 mL/min'),
         department: 'Infectious Disease MD / ClinPharm',
-        alertZh: pick(language, '早期危重症感染队列中 30% 年轻创伤/脓毒症患者存在肾功能亢进（ARC），标准 30 分钟快速静滴导致游离浓度掉出 MIC，临床治愈率骤降！', 'In the early critical infection cohort, 30% of young trauma/sepsis patients had ARC. A standard 30-minute infusion left free concentrations below MIC and cure rates fell.'),
+        alertZh: pick(language, '在早期重症感染队列中，30% 的年轻创伤或脓毒症患者出现 ARC。输注 30 分钟时，游离浓度高于 MIC 的时间占给药间隔的比例低于本例设定的 45% 目标，临床治愈率也较低。', 'In this early cohort, 30% of young patients with trauma or sepsis had ARC. With a 30-minute infusion, free concentrations exceeded the MIC for less than the scenario target of 45% of the dosing interval. Clinical cure rates were also lower.'),
         options: [
-          { id: 'OPTIMAL', label: pick(language, '维持原日剂量不变，基于 PTA 模型将 30 分钟静滴改为“3 小时延长输注（Extended Infusion）”', 'Keep the daily dose fixed and use PTA modeling to extend the infusion from 30 minutes to 3 hours'), desc: pick(language, '拉平峰谷波动以最大化游离浓度高于 MIC 的时间占比（%fT>MIC）。', 'Reduce peak-to-trough variation to maximize the fraction of time free concentrations exceed MIC (%fT>MIC).') },
-          { id: 'SUBOPTIMAL', label: pick(language, '维持 30 分钟快速静滴方便 ICU 输液通道，但将所有 ICU 患者剂量翻倍至 4 g Q8H', 'Retain the 30-minute infusion but double the dose for all ICU patients to 4 g Q8H'), desc: pick(language, '以更高 Cmax 与总暴露直接拉高全人群谷值覆盖，避免占用危重患者输液泵 3 小时。', 'Use a higher Cmax and total exposure to raise trough coverage without tying up an infusion pump for 3 hours.') },
-          { id: 'RECKLESS', label: pick(language, '在 Phase 3 入排标准中排除 CLcr > 130 mL/min 的 ARC 人群，聚焦常规肾功能患者', 'Exclude patients with ARC and CLcr >130 mL/min from phase 3 and focus on conventional renal function'), desc: pick(language, '收窄人群异质性以保护 III 期主要临床治愈率终点的统计把握度。', 'Reduce heterogeneity to protect statistical power for the phase 3 clinical cure endpoint.') },
+          { id: 'OPTIMAL', label: pick(language, '维持每日总剂量不变，根据达标概率（PTA）模型将输注时间从 30 分钟延长至 3 小时', 'Keep the daily dose fixed and use PTA modeling to extend the infusion from 30 minutes to 3 hours'), desc: pick(language, '减少峰谷波动，延长游离药物浓度高于 MIC 的时间。', 'Reduce peak-to-trough variation to maximize the fraction of time free concentrations exceed MIC (%fT>MIC).') },
+          { id: 'SUBOPTIMAL', label: pick(language, '保持输注 30 分钟，将所有 ICU 患者的剂量加倍至每 8 小时 4 g', 'Retain the 30-minute infusion but double the dose for all ICU patients to 4 g Q8H'), desc: pick(language, '尝试通过提高峰浓度与总暴露改善谷浓度，同时缩短输液泵占用时间。', 'Use a higher Cmax and total exposure to raise trough coverage without tying up an infusion pump for 3 hours.') },
+          { id: 'RECKLESS', label: pick(language, '在 III 期研究中排除 CLcr >130 mL/min 的患者，聚焦肾功能正常人群', 'Exclude patients with ARC and CLcr >130 mL/min from phase 3 and focus on conventional renal function'), desc: pick(language, '减少人群异质性，以维持 III 期临床治愈率主要终点的统计把握度。', 'Reduce heterogeneity to protect statistical power for the phase 3 clinical cure endpoint.') },
         ],
       };
   }
@@ -1257,21 +1257,21 @@ export function evaluateStage2SadMad(
     regDelta += 10;
     opsDelta += 8;
     modelDelta += 12;
-    notes.push((language === 'en' ? `Resolved — ${info.titleZh}. The early database and bioanalytical results remain reliable.` : `✅ 精准化解【${info.titleZh}】，早研数据库与生物分析质量保持洁净。`));
+    notes.push((language === 'en' ? `Resolved · ${info.titleZh}. No additional data quality risk was assigned in this run.` : `已处理“${info.titleZh}”。本次模拟未因此增加数据质量风险。`));
   } else if (choice === 'SUBOPTIMAL') {
     months += 3.5;
     budget += 1.8;
     regDelta -= 2;
     opsDelta -= 6;
     modelDelta -= 4;
-    notes.push((language === 'en' ? `Conservative response — ${info.titleZh}. You avoided the worst safety outcome at the cost of time and commercial flexibility.` : `⚠️ 保守处置【${info.titleZh}】：规避了最坏安全事故，但额外耗费时间与商业灵活性。`));
+    notes.push((language === 'en' ? `Conservative response · ${info.titleZh}. This reduced risk but took more time and limited later options.` : `对“${info.titleZh}”采取保守方案，降低了风险，但增加了用时，也限制了后续选择。`));
   } else {
     months -= 0.5;
     budget -= 0.6;
     regDelta -= 18;
     opsDelta -= 4;
     modelDelta -= 18;
-    notes.push((language === 'en' ? `Deferred — ${info.titleZh}. Regulatory and data risks carry into stages 3, 5 and 7.` : `🚨 强行搁置【${info.titleZh}】：已向 Stage 3/5/7 注入真实未解决监管与数据隐患！`));
+    notes.push((language === 'en' ? `Deferred · ${info.titleZh}. Data quality and review risks remain in later stages.` : `暂缓处理“${info.titleZh}”。后续阶段仍需应对数据质量和审评风险。`));
   }
 
   // Phase 1 Backfill & Translational PD Biomarker Strategy (FDA 2024 Project Optimus / BF-BOIN-ET)
@@ -1283,7 +1283,7 @@ export function evaluateStage2SadMad(
     opsDelta += 4;
     modelDelta += 8;
     backfillEvidenceStrength = 'STRONG';
-    notes.push(pick(language, '前瞻开启低剂量 Backfill 队列（n=10–12 + 配对靶点 PD 活检/生物标志物）：显著收窄 Stage 5 E-R 置信区间并防患 EOP1/2 发补！', 'Prospective low-dose backfill (n=10–12 plus paired target PD biopsies/biomarkers) narrowed stage 5 exposure–response intervals and reduced the risk of EOP1/2 follow-up questions.'));
+    notes.push(pick(language, '前瞻性补充低剂量队列（10–12 人），采集配对活检样本或测定药效生物标志物，为阶段 5 的低暴露区间分析提供数据。', 'A prospective low-dose backfill cohort of 10–12 participants with paired biopsies or PD biomarkers provides data at lower exposures for stage 5.'));
   } else if (backfillStrategy === 'OVER_SIZED_EXPANSION') {
     months += 5.0;
     budget += 4.5;
@@ -1291,14 +1291,14 @@ export function evaluateStage2SadMad(
     opsDelta -= 8;
     modelDelta += 2;
     backfillEvidenceStrength = 'MODERATE';
-    notes.push(pick(language, '非随机大队列三剂量扩展（n=30/组）：耗费 5 个月与 $4.5M，但因缺乏前瞻随机化仍存在入组选择偏倚（Adagrasib/KRYSTAL-1 教训）。', 'Nonrandomized expansion across three doses (n=30 per arm) cost 5 months and $4.5M. Selection bias remains a concern, as in the adagrasib/KRYSTAL-1 example.'));
+    notes.push(pick(language, '三个剂量组非随机扩展（每组 30 人），耗时 5 个月，花费 450 万美元。非随机分组仍可能引入选择偏倚。', 'Nonrandomized expansion at three doses (30 participants per group) took 5 months and cost $4.5M. Selection bias remains possible.'));
   } else {
     months -= 1.0;
     budget -= 0.8;
     regDelta -= 8;
     modelDelta -= 6;
     backfillEvidenceStrength = 'DEFICIENT';
-    notes.push(pick(language, '跳过低剂量 Backfill 直冲 MTD：短期省时 1 个月，但低暴露区严重缺数据，若 Stage 5 再选单臂 MTD 将叠加触发 FDA EOP2 强制补做延迟！', 'Skipping low-dose backfill to reach the MTD saved 1 month but left limited low-exposure data. A single-arm MTD choice in stage 5 will also trigger a simulated EOP2 delay.'));
+    notes.push(pick(language, '未补充低剂量队列，节省了 1 个月，但低暴露区间的数据有限。如果阶段 5 仍选择单臂 MTD 方案，模拟中将推迟 II 期结束后的下一步研究。', 'Skipping low-dose backfill to reach the MTD saved 1 month but left limited low-exposure data. A single-arm MTD choice in stage 5 will also trigger a simulated EOP2 delay.'));
   }
 
   return {
@@ -1893,31 +1893,31 @@ export function getStage4ExtraCrisisCopy(id: Stage4ExtraCrisisId, language: Lang
     case 'ADA_DRUG_TOLERANCE_BLINDSPOT':
       return {
         titleZh: pick(language, '突发危机 D：生物分析高药物耐受性 ADA 盲区 vs 医学总监质疑', 'Crisis D — could poor assay drug tolerance mask ADA?'),
-        descZh: pick(language, 'Phase 2 现行检测法药物耐受限仅 5 μg/mL，而高剂量谷浓达 28 μg/mL——医学总监欢呼“高剂量 ADA 降到 2%”，但你敏锐察觉可能是严重假阴性！', 'The phase 2 assay tolerates only 5 μg/mL, while high-dose troughs reach 28 μg/mL. The medical director welcomes a 2% ADA rate, but false negatives could explain it.'),
-        optBest: pick(language, '立即切换高耐受酸解离法复测留样并做滴度-清除率 E-R 评估', 'Reanalyze samples with drug-tolerant acid dissociation and assess the titer–clearance relationship'),
+        descZh: pick(language, 'II 期研究的 ADA 检测方法可耐受的药物浓度上限为 5 μg/mL，高剂量组谷浓度却达到 28 μg/mL。该组观察到的 ADA 阳性率为 2%，需评估药物干扰。', 'The phase 2 ADA assay tolerates drug concentrations up to 5 μg/mL. The high-dose trough is 28 μg/mL. Assess whether drug interference could explain the observed 2% ADA positivity rate.'),
+        optBest: pick(language, '改用耐药物干扰能力更强的酸解离法复测留样，评估滴度与清除率的关系', 'Retest stored samples with a more drug-tolerant acid dissociation assay and assess the relationship between titer and clearance'),
         optMid: pick(language, '暂不复测历史样本，在 Phase 3 方案中切换高耐受试剂盒', 'Defer retesting and introduce a drug-tolerant kit in phase 3'),
         optBad: pick(language, '沿用现行已验证方法结果，将低 ADA 率直接写入 EOP2 简报', 'Use the current validated assay and report low ADA incidence in the EOP2 briefing'),
       };
     case 'MRCT_REGIONAL_IMBALANCE':
       return {
         titleZh: pick(language, '突发危机 D：全球 MRCT 东亚队列 3–4 级毒性高出欧美 20%！', 'Crisis D — grade 3–4 toxicity is 20% higher in the East Asian MRCT cohort than in Western cohorts'),
-        descZh: pick(language, '日本/亚洲法规要求把亚洲起始剂量单方面下调 25%；统计师发现东亚平均体重低 18 kg 且 G-CSF 支持治疗率仅为欧美 1/4！', 'Regional regulatory staff propose a 25% lower starting dose in Asia. Mean body weight is 18 kg lower in East Asia and G-CSF use is one quarter of the Western rate.'),
-        optBest: pick(language, '按 ICH E17 拆分体重/PGx 内在因素与 G-CSF 外在因素，维持全球统一起始剂量 + 统一支持治疗护栏', 'Separate intrinsic weight/PGx factors from extrinsic G-CSF use per ICH E17. Keep one starting dose and harmonize supportive care.'),
+        descZh: pick(language, '区域注册团队建议将亚洲受试者的起始剂量降低 25%。东亚队列的平均体重比欧美队列低 18 kg，G-CSF 使用率仅为后者的四分之一。', 'The regional regulatory affairs team proposes a 25% lower starting dose in Asia. Mean weight in the East Asian cohort is 18 kg lower than in the European and US cohorts. G-CSF use is one quarter as frequent.'),
+        optBest: pick(language, '按 ICH E17 的思路区分体重、药物基因组学等内在因素和 G-CSF 使用等外在因素，维持统一起始剂量并统一支持治疗方案', 'Separate intrinsic weight/PGx factors from extrinsic G-CSF use per ICH E17. Keep one starting dose and harmonize supportive care.'),
         optMid: pick(language, '将日本/东亚拆出独立桥接队列评估低剂量耐受性，分区递交注册', 'Use a separate Japanese/East Asian cohort to bridge tolerability at lower doses and file regionally'),
-        optBad: pick(language, '直接将亚洲 III 期起始剂量下调 25% 与欧美并行入组，以快速压低当地 AE 发生率', 'Lower phase 3 starting doses in Asia by 25% and enroll alongside Western cohorts to limit local AEs'),
+        optBad: pick(language, '将亚洲 III 期起始剂量下调 25%，与欧美同步入组，期望降低当地不良事件发生率', 'Lower phase 3 starting doses in Asia by 25% and enroll alongside Western cohorts to limit local AEs'),
       };
     case 'COMMERCIAL_Q6W_SC_PRESSURE':
       return {
         titleZh: pick(language, '突发危机 D：商业部临时要求 Phase 3 同步推出 Q6W/SC 便捷给药方案！', 'Crisis D — the commercial team wants a Q6W or SC option in phase 3'),
-        descZh: pick(language, '竞品刚获批皮下/长间隔剂型，商业 VP 施压要求立刻把所有患者改成便捷给药，否则商业净现值（NPV）暴跌 30%！', 'A competitor just gained approval for SC or longer-interval dosing. The commercial VP forecasts a 30% drop in NPV unless all patients switch now.'),
-        optBest: pick(language, '借 ICH M15 MIDD 桥接护栏（匹配 Cavg & Ctrough ≥0.80 且 Cmax 低于上限）嵌入精简 PK 桥接子队列', 'Embed a small PK cohort using model-informed bridging criteria (Cavg and Ctrough ratios ≥0.80, Cmax below the ceiling)'),
-        optMid: pick(language, '维持原方案冲刺首轮批准，将便捷剂型立项为上市后独立 III 期桥接试验', 'Pursue initial approval on the existing regimen and run a separate postmarketing phase 3 bridge'),
-        optBad: pick(language, '按总月暴露守恒直接把 Phase 3 给药间隔拉长一倍，省略独立 PK 桥接子队列', 'Double the phase 3 dosing interval at constant monthly exposure and omit the PK cohort'),
+        descZh: pick(language, '竞争产品已获批皮下注射或延长给药间隔。商业团队预计，如不立即切换给药方案，项目净现值可能下降 30%。', 'A competing product has gained approval for SC or less frequent dosing. The commercial team forecasts a 30% drop in net present value without an immediate switch.'),
+        optBest: pick(language, '加入小型 PK 桥接队列，采用本情景预设标准（Cavg 与 Ctrough 比值均 ≥0.80，Cmax 低于上限）', 'Embed a small PK bridging cohort. In this exercise both Cavg and Ctrough ratios must be ≥0.80 and Cmax must stay below the upper limit.'),
+        optMid: pick(language, '维持现有方案申报，获批后再开展新方案的独立 III 期桥接试验', 'Pursue initial approval on the existing regimen and run a separate postmarketing phase 3 bridge'),
+        optBad: pick(language, '按每月总暴露相同的假设，将 III 期给药间隔延长至原来的两倍，不另设 PK 桥接队列', 'Double the phase 3 dosing interval at constant monthly exposure and omit the PK cohort'),
       };
     case 'LATE_CYCLE_TOLERABILITY_PUSHBACK':
       return {
         titleZh: pick(language, '突发危机 D：研究者反馈 Cycle 3+ 迟发 2–3 级耐受崩塌，被迫减量率达 38%！', 'Crisis D — delayed grade 2–3 intolerance from cycle 3 requires dose reductions in 38%'),
-        descZh: pick(language, 'Cycle 1 DLT 看似完美，但进入第 3–4 周期后大量患者因持续腹泻/疲劳/皮疹自行停药——商业部仍想用高 MTD 冲刺！', 'Cycle 1 DLTs looked reassuring. By cycles 3–4, persistent diarrhea, fatigue and rash are driving treatment interruptions. The commercial team still favors the MTD.'),
+        descZh: pick(language, '首周期 DLT 结果看似可接受。第 3–4 周期，多名患者因持续腹泻、疲劳或皮疹停药，商业团队仍希望采用最大耐受剂量。', 'Cycle 1 DLTs looked reassuring. By cycles 3–4, persistent diarrhea, fatigue and rash are driving treatment interruptions. The commercial team still favors the MTD.'),
         optBest: pick(language, '量化多周期 RDI、PRO-CTCAE 与暴露四分位迟发毒性，将减量/间歇方案纳入无缝双剂量优化', 'Analyze multicycle RDI, PRO-CTCAE and delayed toxicity by exposure quartile. Include lower or intermittent dosing in a seamless two-dose study.'),
         optMid: pick(language, '保持高起始剂量不变，在方案中扩充允许医师按需减量与预防性支持用药条款', 'Keep the high starting dose and allow more reductions and preventive supportive care'),
         optBad: pick(language, '以 Cycle 1 经典 DLT 窗口零超标为据，向高管与监管维持高剂量单臂推进计划', 'Use cycle 1 DLT results to defend a high-dose single-arm program to management and regulators'),
@@ -1949,7 +1949,7 @@ export function getStage4CmcCrisisCopy(asset: CampaignAsset, language: Language 
       optBlindLabel: pick(language, '维持原标称剂量直接切入 Process 2 / 商业预充针，保持临床盲态连贯', 'Switch to Process 2 or the commercial prefilled syringe at the same nominal dose to maintain blinding'),
       optBlindDesc: pick(language, '假设分析表征相似即可等效替换，计划在 BLA 获批后再视情况补充上市后可比性。', 'Assume analytical similarity permits substitution and consider further comparability work after BLA approval.'),
       optPauseLabel: pick(language, '暂停全球入组，由 CDMO 应急加急重排一批旧 Process 1 临床工艺原液', 'Pause global enrollment and have the CDMO expedite another Process 1 clinical batch'),
-      optPauseDesc: pick(language, '确保 III 期前批次绝对单一，避免任何工艺/糖型差异混入主终点分析。', 'Use one process until phase 3 to avoid confounding the primary endpoint with process or glycoform changes.'),
+      optPauseDesc: pick(language, 'III 期前仅使用一种工艺，避免工艺或糖型差异干扰主要终点分析。', 'Use one process until phase 3 to avoid confounding the primary endpoint with process or glycoform changes.'),
     };
   }
   if (arch === 'TOPO1_ADC') {
@@ -1958,7 +1958,7 @@ export function getStage4CmcCrisisCopy(asset: CampaignAsset, language: Language 
       alertPrefixZh: pick(language, '早期小试偶联批次即将耗尽，商业化放大批次的 DAR 均值与连接子稳定性存在潜在暴露偏移风险。', 'Pilot conjugation batches are nearly exhausted. Differences in mean DAR and linker stability at commercial scale may shift exposure.'),
       groupTitleZh: pick(language, 'ADC 商业放大工艺桥接决策', 'Bridge commercial ADC scale-up'),
       optBridgeLabel: pick(language, '同步采血监测完整 ADC / 游离载荷三分析物 + PopPK 工艺批次协变量桥接池化', 'Monitor three analytes including intact ADC and free payload. Pool PopPK data with a batch covariate.'),
-      optBridgeDesc: pick(language, '平滑切入商业放大批次并精准定量游离载荷偏移，确保 III 期剂量与 ILD 安全窗无缝衔接。', 'Switch to commercial batches, quantify any free payload shift and check the phase 3 dose against the ILD safety margin.'),
+      optBridgeDesc: pick(language, '切换至商业规模生产的批次，量化游离载荷暴露变化，并核查 III 期剂量与间质性肺病相关风险。', 'Switch to commercial batches, quantify any free payload shift and check the phase 3 dose against the ILD safety margin.'),
       optBlindLabel: pick(language, '直接按原 mg/kg 标称剂量盲切商业放大批次，仅保留原稀疏总抗体采血', 'Switch at the same nominal mg/kg dose and keep only sparse total antibody sampling'),
       optBlindDesc: pick(language, '减少中心实验室多分析物检测开销，依赖 CMC 放行标准替代临床 PK 桥接。', 'Reduce multianalyte testing costs and rely on CMC release specifications in place of a clinical PK bridge.'),
       optPauseLabel: pick(language, '暂停临床入组并加急返工小试偶联工艺补产临床样品', 'Pause enrollment and expedite more clinical supply using the pilot conjugation process'),
@@ -1971,7 +1971,7 @@ export function getStage4CmcCrisisCopy(asset: CampaignAsset, language: Language 
       alertPrefixZh: pick(language, '早期临床西林瓶库存见底，商业自动注射笔在皮下注射深度与高浓度溶液黏度上可能影响局部吸收速率。', 'Early clinical vials are running out. Changes in SC injection depth and viscosity with the commercial pen may affect absorption.'),
       groupTitleZh: pick(language, '核酸装置切换桥接决策', 'Bridge an oligonucleotide delivery device'),
       optBridgeLabel: pick(language, '并行开展健康人单剂装置 PK/PD 桥接 + 在患者队列中标记装置协变量联合建模', 'Run a single-dose PK/PD bridge in healthy volunteers and model device use as a patient covariate'),
-      optBridgeDesc: pick(language, '零中断切换商业注射笔，同步锁定皮下吸收速率与 90 天靶蛋白敲低等效性。', 'Maintain supply and assess comparability of SC absorption and target protein knockdown at day 90.'),
+      optBridgeDesc: pick(language, '在维持供应的同时，评估皮下吸收速率和第 90 天靶蛋白水平下降幅度是否具有可比性。', 'Maintain supply and assess comparability of SC absorption and target protein knockdown at day 90.'),
       optBlindLabel: pick(language, '直接无桥接切入商业自动注射笔，仅依赖体外注射推力测试放行', 'Switch to the commercial pen without bridging, relying on in vitro force testing'),
       optBlindDesc: pick(language, '省去健康人装置桥接研究费用，假设皮下注射装置不影响肝内 RISC 终末药效。', 'Save the volunteer study cost and assume the device has no effect on late hepatic RISC activity.'),
       optPauseLabel: pick(language, '暂停患者入组，应急重灌装传统 Phase 1 西林瓶维持试验', 'Pause enrollment and refill the original phase 1 vials'),
@@ -2013,7 +2013,7 @@ export function getStage4CmcCrisisCopy(asset: CampaignAsset, language: Language 
     optBlindLabel: pick(language, '维持原标称毫克数平滑切入新商业剂型，保持中心盲态与给药连贯', 'Switch at the same nominal dose in mg to preserve blinding and continuity'),
     optBlindDesc: pick(language, '避免频繁更改片剂规格引起研究者混淆，计划在 III 期前再补做商业片 BE 验证。', 'Avoid confusion over tablet strengths and test commercial tablet BE before phase 3.'),
     optPauseLabel: pick(language, '暂停入组并由 CDMO 应急加急重产一批 Phase 1 FFP 胶囊', 'Pause enrollment and have the CDMO expedite another batch of phase 1 FFP capsules'),
-    optPauseDesc: pick(language, '彻底杜绝 Phase 2 内部剂型混杂，以最纯粹单一剂型锁定 EOP2 疗效终点。', 'Use a single formulation to avoid confounding phase 2 efficacy at EOP2.'),
+    optPauseDesc: pick(language, '在 II 期仅使用一种剂型，避免剂型差异干扰疗效终点分析。', 'Use a single formulation to avoid confounding phase 2 efficacy at EOP2.'),
   };
 }
 
@@ -2034,15 +2034,15 @@ export function getStage6ModalityPillarCopy(asset: CampaignAsset, language: Lang
   if (isPureBiologic) {
     return {
       ddiTitleZh: isRlt
-        ? pick(language, '1. 核药 DDI 与合用肾保护/螯合机制评估（ICH M12 非 CYP 路径）', '1. Radiopharmaceutical interactions with renal protection and chelation (non-CYP pathways)')
+        ? pick(language, '1. 放射性药物与肾保护措施或螯合剂的相互作用（非 CYP 途径）', '1. Radiopharmaceutical interactions with renal protection and chelation (non-CYP pathways)')
         : isAbx
-        ? pick(language, '1. 肾排抗感染药转运体/非 CYP DDI 策略（ICH M12 低 fm 门槛）', '1. Transporter and non-CYP interactions for a renally cleared antibiotic (low fm)')
-        : pick(language, '1. 生物药/核酸机制 DDI 与细胞因子间接 DDI 策略（ICH M12 Biologics）', '1. Mechanistic and cytokine-mediated interactions for biologics and oligonucleotides'),
+        ? pick(language, '1. 经肾排泄抗感染药的转运体及其他非 CYP 相互作用（低 fm）', '1. Transporter and non-CYP interactions for a renally cleared antibiotic (low fm)')
+        : pick(language, '1. 生物药和寡核苷酸的作用机制与细胞因子介导的相互作用', '1. Mechanistic and cytokine-mediated interactions for biologics and oligonucleotides'),
       ddiOptions: [
         {
           id: 'PBPK_WAIVER_ONLY',
-          label: pick(language, '依托 ICH M12（fm<0.10）科学豁免小分子强抑制剂临床 DDI，提交机制/细胞因子定量评估', 'Request a waiver of a strong-inhibitor study at fm <0.10 and submit a mechanistic/cytokine assessment under ICH M12'),
-          desc: pick(language, '精准规避无科学必要的伊曲康唑/利福平临床试验，省去冗余经费与审评周期。', 'Avoid unnecessary clinical itraconazole/rifampin studies and limit review time and cost.'),
+          label: pick(language, '本情景中 fm <0.10，提交机制及细胞因子相关评估，申请免做强抑制剂临床研究', 'For this scenario with fm <0.10, request a waiver of a clinical strong-inhibitor study and submit a mechanistic and cytokine assessment'),
+          desc: pick(language, '减少不必要的临床相互作用研究，节省时间和费用。', 'Avoid unnecessary clinical interaction studies and reduce time and cost.'),
         },
         {
           id: 'CLINICAL_DDI_PLUS_PBPK',
@@ -2052,20 +2052,20 @@ export function getStage6ModalityPillarCopy(asset: CampaignAsset, language: Lang
         {
           id: 'DEFER_TO_PMR',
           label: pick(language, '未提交机制与细胞因子评估材料，直接推迟至上市后 PMR', 'Defer to a PMR without submitting a mechanistic or cytokine assessment'),
-          desc: pick(language, '缺少 ICH M12 豁免科学论证依据，易引发审评发补或标签警示。', 'Lack of evidence for a waiver may lead to further questions or labeling warnings.'),
+          desc: pick(language, '豁免依据不足，可能收到补充资料要求或需要在说明书中增加警示。', 'Lack of evidence for a waiver may lead to further questions or labeling warnings.'),
         },
       ],
-      qtcTitleZh: pick(language, '2. 非小分子心脏安全与 QTc 豁免策略（ICH E14 Q&A）', '2. Cardiac safety and QTc waivers for other modalities (ICH E14 Q&A)'),
+      qtcTitleZh: pick(language, '2. 心脏安全性与单独开展 TQT 研究的必要性', '2. Cardiac safety and the need for a separate thorough QT (TQT) study'),
       qtcOptions: [
         {
           id: 'CQTC_WAIVER',
           label: pick(language, '依据大分子/低 hERG 风险机制提交高质量 C-QTc / 集中 ECG 科学豁免独立 TQT', 'Use mechanistic risk, high-quality C-QTc and centrally read ECGs to request a waiver of a separate TQT study'),
-          desc: pick(language, '依托上游洁净 PK 与高安全窗，按 ICH E14 Q&A 直接豁免 $2.8M 独立 TQT 试验。', 'Reliable PK and an adequate safety margin can support an ICH E14 waiver and save $2.8M in this exercise.'),
+          desc: pick(language, '在本模拟中，PK 证据和安全裕度满足条件时，基础预算减少 140 万美元。', 'In this simulation, adequate PK evidence and a sufficient safety margin reduce the base budget by $1.4M.'),
         },
         {
           id: 'STANDALONE_TQT',
-          label: pick(language, '额外开展 4 臂阳性对照（莫西沙星）独立 TQT 临床试验', 'Add a four-arm TQT study with a positive control (moxifloxacin)'),
-          desc: pick(language, '绝对稳妥但耗资 $2.8M 且拖慢 2 个月，对大分子/高 hERG 安全窗分子性价比偏低。', 'This costs $2.8M and 2 months and may add little for a large molecule or a drug with a wide hERG margin.'),
+          label: pick(language, '单独开展四臂 TQT 研究，以莫西沙星为阳性对照', 'Add a four-arm TQT study with a positive control (moxifloxacin)'),
+          desc: pick(language, '这会增加 280 万美元和 2 个月。对部分大分子或 hERG 安全裕度较大的药物，额外信息可能有限。', 'This adds $2.8M and 2 months. It may provide little additional information for some large molecules or drugs with a wide hERG margin.'),
         },
         {
           id: 'MINIMAL_ECG',
@@ -2081,17 +2081,17 @@ export function getStage6ModalityPillarCopy(asset: CampaignAsset, language: Lang
   }
 
   return {
-    ddiTitleZh: pick(language, '1. ICH M12 CYP/转运体 DDI 策略（需结合本分子隐藏 fm 占比权衡）', '1. ICH M12 CYP and transporter DDIs. Consider the compound’s hidden fm.'),
+    ddiTitleZh: pick(language, '1. CYP 酶和转运体介导的相互作用（ICH M12）。考虑主要途径的代谢分数 fm。', '1. CYP- and transporter-mediated interactions (ICH M12). Consider the fraction metabolized by the main pathway (fm).'),
     ddiOptions: [
       {
         id: 'CLINICAL_DDI_PLUS_PBPK',
-        label: pick(language, '强抑制剂临床 DDI 锚定 + 验证型 PBPK 外推中弱抑制/诱导（ICH M12 标准闭环）', 'Anchor PBPK in a clinical strong-inhibitor study and extrapolate to weaker inhibitors and inducers'),
+        label: pick(language, '以临床强抑制剂研究为基础，用经过评估的 PBPK 模型预测较弱抑制剂的影响，另行评估诱导作用', 'Use a clinical strong-inhibitor study to inform PBPK predictions for weaker inhibitors. Assess induction separately.'),
         desc: pick(language, '高 fm 通路金标准：以临床强抑制剂锚定模型并一次性覆盖全谱合用药标签。', 'With high fm, a strong-inhibitor study can anchor labeling for a range of concomitant drugs.'),
       },
       {
         id: 'PBPK_WAIVER_ONLY',
         label: pick(language, '仅提交体外数据 + 纯 PBPK 仿真申请豁免全部临床 DDI 试验', 'Request a waiver of all clinical DDI studies using in vitro data and PBPK alone'),
-        desc: pick(language, '仅当 fm 极低（<0.25）且模型可信度极高时方可成立；高 fm 分子直接豁免极易被拒。', 'The simulation requires very low fm (<0.25) and a highly credible model. At high fm, denial is likely.'),
+        desc: pick(language, '仅凭 PBPK 需要充分论证。本情景将 fm ≥0.45 视为主要代谢途径贡献较高，此时缺少临床数据会导致申请被拒。', 'A PBPK-only approach needs justification. In this scenario, fm ≥0.45 denotes a substantial metabolic contribution and the request fails without clinical data.'),
       },
       {
         id: 'DEFER_TO_PMR',
@@ -2103,13 +2103,13 @@ export function getStage6ModalityPillarCopy(asset: CampaignAsset, language: Lang
     qtcOptions: [
       {
         id: 'CQTC_WAIVER',
-        label: pick(language, '高质 C-QTc 联合非临床 S7B 双阴性申报豁免独立 TQT', 'Seek a TQT waiver with high-quality concentration–QTc data and double-negative S7B results'),
-        desc: pick(language, 'hERG 窗宽且上游 PK/采血模型可信度达标时可省 $2.8M；窄窗或低可信模型将被驳回！', 'Saves $2.8M with a wide hERG margin and reliable PK and sampling data. Otherwise, the simulation denies the waiver.'),
+        label: pick(language, '提交高质量浓度–QTc 分析及两项阴性的核心非临床研究结果，申请免做独立 TQT 研究', 'Request a waiver of a separate TQT study using high-quality concentration–QTc data and negative results in both core S7B assays'),
+        desc: pick(language, '在本模拟中，hERG 安全裕度达到 25 倍且 PK 模型依据充分时，基础预算减少 140 万美元。否则申请不获接受。', 'In this simulation, an hERG margin of at least 25-fold and adequate PK model support reduce the base budget by $1.4M. Otherwise the request is denied.'),
       },
       {
         id: 'STANDALONE_TQT',
         label: pick(language, '开展独立 TQT（含莫西沙星阳性对照）彻底消除 QTc 审评争议', 'Run a dedicated TQT study with moxifloxacin as a positive control'),
-        desc: pick(language, '当 hERG 安全边际偏窄（<25×）或 PK 存在偏倚时，独立 TQT 是避免 PMR 的必选项。', 'In this scenario, choose a TQT study to avoid a PMR if the hERG margin is narrow (<25×) or PK estimates are biased.'),
+        desc: pick(language, '本情景中，hERG 安全裕度低于 25 倍或 PK 模型依据不足时，可考虑单独开展 TQT 研究以减少追加研究的风险。', 'In this scenario, choose a TQT study to avoid a PMR if the hERG margin is narrow (<25×) or PK estimates are biased.'),
       },
       {
         id: 'MINIMAL_ECG',
@@ -2159,7 +2159,7 @@ export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions,
     budget += 4.2;
     opsDelta -= 14;
     regDelta += 2;
-    crisisBSummaryZh = pick(language, '停摆 8.5 个月重做旧剂型，耗费 $4.2M 且进 III 期前仍需二次换型！', 'Remaking the old formulation costs $4.2M and 8.5 months, and another switch is still due before Phase III.');
+    crisisBSummaryZh = pick(language, '重新生产旧剂型需 8.5 个月，耗资 420 万美元，进入 III 期前仍需再次更换剂型。', 'Remaking the old formulation costs $4.2M and 8.5 months, and another switch is still due before Phase III.');
   }
 
   // Crisis C: ClinOps Tolerance Monte Carlo
@@ -2175,7 +2175,7 @@ export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions,
     opsDelta += 14;
     modelDelta += 6;
     regDelta += 6;
-    crisisCSummaryZh = (language === 'en' ? `Five D-optimal samples, ±30 min windows and mandatory actual times limit Cmax bias to ${cmaxBiasPct}% and η-shrinkage to 13.8%.` : `D-Optimal 5 点 + ±30 min 宽窗 + 强制精确实际时间（Actual Time）：Cmax 偏倚仅 ${cmaxBiasPct}%、η-Shrinkage 13.8%，双赢典范！`);
+    crisisCSummaryZh = (language === 'en' ? `Five D-optimal samples, ±30 min windows and mandatory actual times limit Cmax bias to ${cmaxBiasPct}% and η-shrinkage to 13.8%.` : `D 最优设计设 5 个采样点，允许 ±30 分钟偏差并记录实际时间。Cmax 偏倚为 ${cmaxBiasPct}%，η 收缩率为 13.8%。`);
   } else if (dec.clinOpsChoice === 'ALLOW_NOMINAL_TIME') {
     let sumErr = 0;
     for (let i = 0; i < 40; i++) {
@@ -2187,14 +2187,14 @@ export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions,
     opsDelta += 10;
     modelDelta -= 20;
     regDelta -= 12;
-    crisisCSummaryZh = (language === 'en' ? `Nominal times misalign samples. Cmax bias reaches ${cmaxBiasPct}% and CL η-shrinkage reaches 37.2%, above the 25% teaching threshold.` : `允许计划时间（Nominal Time）填表导致时间错位：Cmax 偏倚飙至 ${cmaxBiasPct}%，CL η-Shrinkage 爆表 37.2%（>25% 教学阈值）！`);
+    crisisCSummaryZh = (language === 'en' ? `Nominal times misalign samples. Cmax bias reaches ${cmaxBiasPct}% and CL η-shrinkage reaches 37.2%, above the 25% teaching threshold.` : `使用计划采样时间造成时间错位。Cmax 偏倚为 ${cmaxBiasPct}%，清除率的 η 收缩率为 37.2%，超过本例 25% 的阈值。`);
   } else {
     cmaxBiasPct = 1.7;
     etaShrinkagePct = 9.2;
     months += 2.5;
     opsDelta -= 15;
     modelDelta += 4;
-    crisisCSummaryZh = pick(language, '寸步不让死守 ±5 min：数据极完美，但站点偏离激增且入组延误 2.5 个月。', 'Strict ±5 min windows improve data quality but increase site deviations and delay enrollment by 2.5 months.');
+    crisisCSummaryZh = pick(language, '严格限定 ±5 分钟采样窗提高了数据质量，但研究中心的方案偏离增多，入组延迟了 2.5 个月。', 'Strict ±5 min windows improve data quality but increase site deviations and delay enrollment by 2.5 months.');
   }
 
   // Crisis D: Dynamic Extra Cross-Functional Escalation
@@ -2205,16 +2205,16 @@ export function evaluateStage4Crises(asset: CampaignAsset, dec: Stage4Decisions,
     opsDelta += 8;
     modelDelta += 8;
     budget += 0.8;
-    extraCrisisSummaryZh = (language === 'en' ? `✅ Resolved ${extraCopy.titleZh}. Mechanistic evidence and regulatory precedent won support across teams.` : `✅ 定量破局【${extraCopy.titleZh}】：用机理证据与监管先例一次性达成跨部门共识！`);
+    extraCrisisSummaryZh = (language === 'en' ? `Resolved · ${extraCopy.titleZh}. Mechanistic evidence and prior regulatory experience helped the teams agree.` : `已处理“${extraCopy.titleZh}”。机制证据和既往审评经验支持团队达成一致。`);
   } else if (dec.extraChoice === 'COMPROMISE_PASSIVE') {
     months += 2.5;
     regDelta += 1;
     opsDelta -= 2;
-    extraCrisisSummaryZh = (language === 'en' ? `⚠️ Compromise on ${extraCopy.titleZh}. Delays and commercial or regulatory risks remain.` : `⚠️ 被动折中【${extraCopy.titleZh}】：拖延了时间窗口并留下部分商业/监管隐患。`);
+    extraCrisisSummaryZh = (language === 'en' ? `Compromise · ${extraCopy.titleZh}. Delays and commercial or regulatory risks remain.` : `对“${extraCopy.titleZh}”采取折中方案。仍有延期及商业或审评风险。`);
   } else {
     regDelta -= 16;
     modelDelta -= 12;
-    extraCrisisSummaryZh = (language === 'en' ? `🚨 Ignored ${extraCopy.titleZh}. A major evidence gap triggers an FDA information request later.` : `🚨 强行忽视【${extraCopy.titleZh}】：留下重大科学盲区，直接引爆后续 FDA 审评发补！`);
+    extraCrisisSummaryZh = (language === 'en' ? `Unresolved · ${extraCopy.titleZh}. The simulated review will request more information.` : `未处理“${extraCopy.titleZh}”。本次模拟将在后续审评中要求补充资料。`);
   }
 
   return {
@@ -2469,12 +2469,12 @@ export function evaluateStage5Optimus(
   } else if (dec.selectedTier === 'HIGH') {
     regDelta -= 18;
     notes.push(
-      (language === 'en' ? `At the high MTD (${selectedArm.doseLabel}), grade 3 toxicity reaches ${selectedArm.grade3ToxPct}%, dose reductions reach ${selectedArm.doseReductionPct}% and PTRS scores ${selectedArm.ptrsPct}. The decision risks rejection as in PI3K ODAC reviews.` : `选择高 MTD 剂量【${selectedArm.doseLabel}】：3 级毒性飙至 ${selectedArm.grade3ToxPct}%（减量率 ${selectedArm.doseReductionPct}%，PTRS 模拟分 ${selectedArm.ptrsPct}），面临 PI3K ODAC 式审评否决危机！`)
+      (language === 'en' ? `At the maximum tolerated dose (${selectedArm.doseLabel}), the simulated grade 3 toxicity rate is ${selectedArm.grade3ToxPct}%, the dose reduction rate is ${selectedArm.doseReductionPct}% and the PTRS score is ${selectedArm.ptrsPct}.` : `选择最大耐受剂量（${selectedArm.doseLabel}）时，模拟的 3 级毒性发生率为 ${selectedArm.grade3ToxPct}%，减量率为 ${selectedArm.doseReductionPct}%，PTRS 评分为 ${selectedArm.ptrsPct}。`)
     );
   } else {
     regDelta -= 10;
     notes.push(
-      (language === 'en' ? `At the low dose (${selectedArm.doseLabel}), efficacy is only ${selectedArm.efficacyPct}%. Phase III may fail to show superiority.` : `选择偏低剂量【${selectedArm.doseLabel}】：疗效仅 ${selectedArm.efficacyPct}%，III 期优效风险高！`)
+      (language === 'en' ? `At the low dose (${selectedArm.doseLabel}), efficacy is only ${selectedArm.efficacyPct}%. Phase III may fail to show superiority.` : `选择较低剂量（${selectedArm.doseLabel}）时，模拟疗效为 ${selectedArm.efficacyPct}%，III 期可能无法证明优效性。`)
     );
   }
 
@@ -2483,7 +2483,7 @@ export function evaluateStage5Optimus(
     budget = 14.5;
     regDelta += 14;
     opsDelta += 6;
-    notes.push(pick(language, '无缝随机双剂量 II/III 期设计完美契合 FDA 2024 Project Optimus！', 'A seamless randomized two-dose Phase II/III design supports the goals of FDA’s 2024 Project Optimus guidance.'));
+    notes.push(pick(language, '采用两个剂量组的随机无缝 II/III 期设计，有助于比较剂量的获益与风险，符合 Project Optimus 的剂量优化目标。', 'A seamless randomized phase 2/3 design compares benefits and risks at two doses, consistent with the dose optimization goals of Project Optimus.'));
   } else if (dec.optimusDesign === 'SINGLE_ARM_MTD') {
     if (backfillDeficient) {
       // Compounded Causal Failure: Stage 2 skipped backfill + Stage 5 Single-Arm MTD => FDA EOP2 Mandatory Backfill Hold!
@@ -2493,20 +2493,20 @@ export function evaluateStage5Optimus(
       regDelta -= 32;
       opsDelta -= 8;
       notes.push(
-        pick(language, '🚨 因果叠加灾难：因 Stage 2 跳过低剂量 Backfill 且 Stage 5 仍强推单臂 MTD，FDA OCE 在 EOP2 签发强制暂停，责令补做随机双剂量 Backfill（额外延误 +7 月、多花 $5.5M）！', '🚨 Skipping low-dose backfill in Stage 2 and selecting single-arm MTD in Stage 5 trigger an FDA OCE hold at EOP2. Randomized two-dose backfill adds 7 months and $5.5M.')
+        pick(language, '阶段 2 未补充低剂量队列，阶段 5 又选择单臂 MTD 方案。模拟中，II 期结束后需补充两个剂量组的随机比较，增加 7 个月和 550 万美元。', 'Without low-dose backfill in stage 2, the single-arm MTD choice in stage 5 leads to a request for a randomized two-dose comparison at the end of phase 2. This adds 7 months and $5.5M in the simulation.')
       );
     } else {
       months = 8;
       budget = 10.0;
       regDelta -= 22;
-      notes.push(pick(language, '强推单臂 MTD 抢跑：FDA OCE 在 EOP2 发出严肃红牌警告！', 'Fast-tracking a single-arm MTD design prompts a serious FDA OCE warning at EOP2.'));
+      notes.push(pick(language, '单臂 MTD 方案缺乏随机剂量比较，模拟审评在 II 期结束时对剂量依据提出质疑。', 'The single-arm MTD design lacks a randomized dose comparison. Simulated reviewers question dose selection at the end of phase 2.'));
     }
   } else {
     months = 18;
     budget = 21.0;
     regDelta += 8;
     opsDelta -= 6;
-    notes.push(pick(language, '独立三剂量 II 期数据极扎实，但延误 7 个月并多烧 $6.5M。', 'A separate three-dose Phase II trial yields strong evidence but costs 7 months and $6.5M more.'));
+    notes.push(pick(language, '单独开展三个剂量组的 II 期研究可补充剂量选择证据。与无缝设计相比，增加 7 个月和 650 万美元。', 'A separate three-dose phase 2 study adds dose selection evidence at a cost of 7 months and $6.5M relative to the seamless design.'));
   }
 
   return {
@@ -2590,7 +2590,7 @@ export function evaluateStage6ClinPharm(
     months -= 1.5;
     budget -= 2.2;
     regDelta += 5;
-    notes.push(pick(language, '🏆 本局模型可信度达到模拟高等级，获得规则奖励（预算减少 $2.2M、用时缩短 1.5 月）。', '🏆 High model credibility earns a simulation bonus of $2.2M and 1.5 months saved.'));
+    notes.push(pick(language, '本次模拟中，模型可信度评分较高，按规则节省 220 万美元和 1.5 个月。', 'A high model credibility rating saves $2.2M and 1.5 months under the rules of this simulation.'));
   }
 
   // 1. DDI (True modality + fm threshold branching: over-testing pure biologics wastes time/budget!)
@@ -2600,33 +2600,33 @@ export function evaluateStage6ClinPharm(
       budget -= 1.8;
       months -= 1.0;
       npvBonus += 0.2;
-      notes.push(pick(language, '生物药/非 CYP 分子（fm<0.10）精准依据 ICH M12 豁免不必要的小分子强抑剂临床 DDI，省 $1.8M 并提速 1 月。', 'For a biologic or non-CYP drug (fm <0.10), waiving the small-molecule strong-inhibitor study under the ICH M12 scenario saves $1.8M and 1 month.'));
+      notes.push(pick(language, '本情景以 fm <0.10 代表该代谢途径贡献较小。机制评估支持免做强抑制剂研究，模拟中节省 180 万美元和 1 个月。', 'In this scenario, fm <0.10 indicates a minor contribution from the pathway. A mechanistic assessment supports omitting a strong-inhibitor study, saving $1.8M and 1 month in the simulation.'));
     } else if (dec.ddiStrategy === 'CLINICAL_DDI_PLUS_PBPK') {
       budget += 2.5;
       months += 1.5;
       regDelta += 2;
-      notes.push(pick(language, '⚠️ 非 CYP 清除模态强行按小分子模板补做临床强抑制剂 DDI，属于过度开发（多花 $2.5M、拖慢 1.5 月）。', '⚠️ An unnecessary strong-inhibitor study for a non-CYP modality costs an extra $2.5M and 1.5 months.'));
+      notes.push(pick(language, '在本例中额外开展强抑制剂研究，增加 250 万美元和 1.5 个月。', 'An additional strong-inhibitor study costs $2.5M and 1.5 months in this scenario.'));
     } else {
       regDelta -= 6;
       pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: pick(language, '机制论证缺失', 'Missing mechanistic rationale'), count: 1 });
-      notes.push(pick(language, '缺少机制/细胞因子 DDI 科学豁免论证导致审评发补并遗留 PMR。', 'No mechanistic or cytokine-mediated DDI waiver rationale was provided. Reviewers request more information and a PMR.'));
+      notes.push(pick(language, '缺少机制或细胞因子介导的相互作用评估，模拟审评要求补充资料并增加上市后研究要求。', 'No mechanistic or cytokine-mediated DDI waiver rationale was provided. Reviewers request more information and a PMR.'));
     }
   } else {
     if (dec.ddiStrategy === 'CLINICAL_DDI_PLUS_PBPK') {
       regDelta += 10;
       budget += 1.6;
       npvBonus += 0.25;
-      notes.push((language === 'en' ? `A clinical strong-inhibitor study and PBPK extrapolation support the ICH M12 strategy for a high-fm pathway (fm = ${physics.fmMajorPathway}).` : `高 fm=${physics.fmMajorPathway} 通路以强抑制剂临床 DDI + PBPK 外推完美闭环（ICH M12）。`));
+      notes.push((language === 'en' ? `The fraction metabolized by this pathway is ${physics.fmMajorPathway}. A clinical strong-inhibitor study and PBPK extrapolation support the interaction assessment.` : `该代谢途径的 fm 为 ${physics.fmMajorPathway}。以强抑制剂临床研究和 PBPK 外推支持相互作用评估。`));
     } else if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY' && highFm) {
       regDelta -= 10;
       pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: pick(language, '豁免依据不足', 'Insufficient waiver rationale'), count: 1 });
       unanchoredWaiverRejected = true;
-      notes.push(pick(language, '高 fm 分子无临床锚定纯 PBPK 豁免被 FDA 驳回，追加 PMR。', 'FDA denies the PBPK-only waiver for a high-fm drug without clinical data and issues a PMR.'));
+      notes.push(pick(language, '本情景中 fm 较高，仅凭 PBPK 外推不足以支持豁免，增加一项上市后研究要求。', 'With high fm in this scenario, PBPK alone did not support a waiver. The simulation adds one PMR.'));
     } else {
       regDelta -= 16;
       pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: pick(language, '推迟核心相互作用评估', 'Key interaction assessment deferred'), count: 2 });
       npvBonus -= 0.4;
-      notes.push(pick(language, '推迟核心 DDI 导致黑框禁用与多项 PMR！', 'Deferring key DDI studies leads to a boxed warning, a contraindication and multiple PMRs.'));
+      notes.push(pick(language, '关键相互作用证据不足，本模拟增加两项上市后研究要求，并限制说明书中的合用建议。', 'Insufficient evidence on key interactions adds two PMRs and limits coadministration recommendations in this simulation.'));
     }
   }
 
@@ -2636,15 +2636,15 @@ export function evaluateStage6ClinPharm(
       regDelta -= 12;
       pmrEvents.push({ source: 'Stage 6 / QTc', reasonZh: pick(language, '模型依据不足', 'Insufficient model support'), count: 1 });
       unanchoredWaiverRejected = true;
-      notes.push(pick(language, '🚨 上游模型依据不足或未提供模型评审记录，FDA 拒绝 C-QTc 豁免并责令补做心脏安全 PMR！', '🚨 Weak evidence or a missing model review leads FDA to deny the concentration–QTc waiver and require a cardiac safety PMR.'));
+      notes.push(pick(language, '模型依据不足或缺少评审记录。本模拟未接受免做独立 TQT 研究的申请，增加了心脏安全性研究要求。', 'Model evidence is insufficient or the review is missing. This simulation denies the request to omit a separate TQT study and adds a cardiac safety PMR.'));
     } else if (!lowHerg) {
       regDelta += 9;
       budget -= 1.4;
-      notes.push((language === 'en' ? `The hERG margin (${physics.hergMarginRatio}×) and reliable PK support a concentration–QTc waiver of a separate TQT study, saving $2.8M.` : `hERG 安全窗充足（${physics.hergMarginRatio}×）且 PK 模型洁净，C-QTc 成功豁免独立 TQT 省 $2.8M！`));
+      notes.push((language === 'en' ? `With an hERG margin of ${physics.hergMarginRatio}-fold and adequate PK model evidence, the concentration–QTc analysis supports omitting a separate TQT study in this simulation. The base budget falls by $1.4M.` : `hERG 安全裕度为 ${physics.hergMarginRatio} 倍，PK 模型依据充分。按本模拟规则，浓度–QTc 分析支持免做独立 TQT 研究，基础预算减少 140 万美元。`));
     } else {
       regDelta -= 10;
       pmrEvents.push({ source: 'Stage 6 / QTc', reasonZh: pick(language, '模拟安全窗未达到豁免条件', 'Simulated safety margin below waiver threshold'), count: 1 });
-      notes.push((language === 'en' ? `🚨 The narrow hERG margin (${physics.hergMarginRatio}× <25×) limits concentration–QTc assessment. FDA denies the waiver and requires a cardiac safety PMR. A dedicated TQT study was the better choice here.` : `🚨 本分子 hERG 安全窗偏窄（${physics.hergMarginRatio}× < 25×），C-QTc 难以达标，FDA 驳回豁免并追加心脏安全 PMR（本案应选独立 TQT）！`));
+      notes.push((language === 'en' ? `The hERG margin of ${physics.hergMarginRatio}-fold falls below the 25-fold threshold used in this exercise. The simulation denies the request and adds a cardiac safety PMR.` : `hERG 安全裕度为 ${physics.hergMarginRatio} 倍，低于本例设定的 25 倍。按模拟规则，豁免申请未获接受，需增加心脏安全性研究。`));
     }
   } else if (dec.qtcStrategy === 'STANDALONE_TQT') {
     budget += 2.8;
@@ -2652,15 +2652,15 @@ export function evaluateStage6ClinPharm(
     if (lowHerg) {
       regDelta += 12;
       npvBonus += 0.15;
-      notes.push((language === 'en' ? `🎯 You anticipated the narrow hERG margin (${physics.hergMarginRatio}× <25×). A dedicated TQT study resolves the concern.` : `🎯 精准预判窄 hERG 安全窗（${physics.hergMarginRatio}× < 25×），果断部署独立 TQT 彻底消除心脏安全审评风险！`));
+      notes.push((language === 'en' ? `The hERG margin is ${physics.hergMarginRatio}-fold, below the 25-fold threshold in this exercise. A separate TQT study provides additional cardiac safety evidence.` : `hERG 安全裕度为 ${physics.hergMarginRatio} 倍，低于本例设定的 25 倍。单独开展 TQT 研究补充了心脏安全性证据。`));
     } else {
       regDelta += 5;
-      notes.push(pick(language, '独立 TQT 虽可消除争议，但本分子 hERG 安全窗宽裕，若上游 PK 模型洁净本可用 C-QTc 豁免省 $2.8M。', 'The TQT study resolves the concern. With this wide hERG margin and reliable PK, a concentration–QTc waiver could save $2.8M.'));
+      notes.push(pick(language, '独立 TQT 研究增加 280 万美元。本例 hERG 安全裕度较大，如 PK 模型依据充分，采用浓度–QTc 方案可使基础预算减少 140 万美元。', 'The separate TQT study adds $2.8M. With this wide hERG margin and adequate PK model evidence, the concentration–QTc option would reduce the base budget by $1.4M.'));
     }
   } else {
     regDelta -= 16;
     pmrEvents.push({ source: 'Stage 6 / QTc', reasonZh: pick(language, '缺少心脏安全数据', 'Missing cardiac safety data'), count: 1 });
-    notes.push(pick(language, '缺少 ICH E14/S7B QTc 数据引发心脏安全重大发补！', 'Missing ICH E14/S7B QTc data trigger a major cardiac safety information request.'));
+    notes.push(pick(language, 'QTc 证据不足，模拟审评要求补充心脏安全性资料。', 'Missing ICH E14/S7B QTc data trigger a major cardiac safety information request.'));
   }
 
   // 3. Renal (Coupled to PopPK credibility!)
@@ -2669,11 +2669,11 @@ export function evaluateStage6ClinPharm(
       regDelta -= 6;
       pmrEvents.push({ source: 'Stage 6 / Renal', reasonZh: pick(language, '模型依据不足', 'Insufficient model support'), count: 1 });
       unanchoredWaiverRejected = true;
-      notes.push(pick(language, '⚠️ 上游 PopPK 依据不足或未提供模型评审记录，FDA 驳回基于群体模型的肾损豁免，追加中重度肾损独立研究 PMR！', '⚠️ Weak PopPK evidence or missing model review leads FDA to deny the renal study waiver and require a separate PMR study in moderate to severe renal impairment.'));
+      notes.push(pick(language, 'PopPK 依据不足或缺少模型评审记录。本次模拟要求补充一项中重度肾功能不全人群的上市后研究。', 'Insufficient population PK evidence or a missing model review leads to a PMR for a study in moderate to severe renal impairment in this simulation.'));
     } else {
       regDelta += 8;
       npvBonus += 0.2;
-      notes.push(pick(language, '依托 FDA 2024 肾损指南游离暴露 + 验证型 PopPK 覆盖中重度肾损，保住 ~18% 真实世界患者群！', 'Unbound exposure and validated PopPK support coverage of moderate to severe renal impairment under FDA’s 2024 guidance, retaining about 18% of the simulated real-world population.'));
+      notes.push(pick(language, '本例的游离药物暴露和 PopPK 分析支持评估中重度肾功能不全患者。', 'Unbound exposure and population PK analyses support the assessment of patients with moderate to severe renal impairment in this exercise.'));
     }
   } else {
     regDelta -= 8;
@@ -2686,18 +2686,18 @@ export function evaluateStage6ClinPharm(
   if (dec.hepaticStrategy === 'UNBOUND_HEPATIC_2026') {
     regDelta += 8;
     npvBonus += 0.15;
-    notes.push(pick(language, '按 FDA 肝损游离暴露指南基于游离 AUC_u 定标，避免低白蛋白 fu 漂移陷阱！', 'Unbound AUC (AUCᵤ) accounts for changes in fu due to hypoalbuminemia in hepatic impairment.'));
+    notes.push(pick(language, '评估肝功能不全时使用游离药物 AUC，考虑低白蛋白血症对游离分数的影响。', 'The hepatic impairment analysis uses unbound AUC to account for changes in the unbound fraction with hypoalbuminemia.'));
   } else {
     regDelta -= 10;
     pmrEvents.push({ source: 'Stage 6 / Hepatic', reasonZh: pick(language, '暴露评估不完整', 'Incomplete exposure assessment'), count: 1 });
-    notes.push(pick(language, '仅用总暴露评估肝损，遭 FDA OCP 针对 fu 升高发补！', 'Using total exposure alone in hepatic impairment prompts an FDA OCP request about increased fu.'));
+    notes.push(pick(language, '仅评估总暴露量，未说明游离分数升高的影响，模拟审评要求补充资料。', 'Using total exposure alone in hepatic impairment prompts an FDA OCP request about increased fu.'));
   }
 
   // 5. Pediatric
   if (dec.pediatricStrategy === 'ICH_E11A_ALLOMETRY_IPSP') {
     regDelta += 6;
     npvBonus += 0.25;
-    notes.push(pick(language, '前置 ICH E11A 儿科外推 iPSP/PIP，锁定 6 个月儿科专利独占期延长（Pediatric Exclusivity）！', 'Early ICH E11A pediatric extrapolation planning in the iPSP/PIP earns 6 months of pediatric exclusivity in this simulation.'));
+    notes.push(pick(language, '在儿科研究计划中尽早考虑 ICH E11A 的外推原则，本模拟给予评分奖励。提前制定计划本身不能获得儿科独占期。', 'Early planning for pediatric extrapolation under ICH E11A improves the simulation score. Submitting a pediatric plan alone does not confer pediatric exclusivity.'));
   } else {
     regDelta -= 4;
     opsDelta -= 3;
@@ -2710,15 +2710,15 @@ export function evaluateStage6ClinPharm(
     npvBonus += lowEthnicPmdaEligible ? 0.45 : 0.35;
     if (lowEthnicPmdaEligible) {
       months -= 2.0;
-      notes.push(pick(language, 'ICH E17 + 日本 PMDA 2023.12 通知（PSB/PED No. 1225-2）豁免独立日本一期，加速全球同步申报 2 个月！', 'ICH E17 and the December 2023 PMDA notice (PSB/PED No. 1225-2) support waiving a separate Japanese Phase I study. Global filing is 2 months earlier.'));
+      notes.push(pick(language, '根据本情景的种族因素评估，无需单独开展日本 I 期研究，模拟申报时间提前 2 个月。实际决策须结合药物特性和现有证据。', 'In this scenario, the assessment of ethnic factors supports proceeding without a separate Japanese phase 1 study. The simulated filing is 2 months earlier. Actual decisions depend on the product and available evidence.'));
     } else {
-      notes.push(pick(language, 'ICH E17 全球统一剂量 + 前瞻 PGx 与肿瘤日本哨兵安全队列，实现美欧日同步首轮申报！', 'A common global dose under ICH E17, prospective PGx and a Japanese oncology sentinel cohort support simultaneous initial US, EU and Japanese filings.'));
+      notes.push(pick(language, '采用统一剂量，前瞻性评估药物基因组学因素，并设置日本哨兵安全队列，以支持美欧日同步申报。', 'A common dose, prospective pharmacogenomic assessment and a Japanese sentinel safety cohort support simultaneous US, EU and Japanese filings.'));
     }
   } else {
     regDelta -= 10;
     months += 3;
     npvBonus -= 0.3;
-    notes.push(pick(language, '按地区分裂剂量引发 FDA/PMDA 一致性审查质疑并拖慢亚洲上市。', 'Region-specific dosing prompts FDA and PMDA consistency questions and delays launch in Asia.'));
+    notes.push(pick(language, '本例的地区剂量差异引起一致性方面的质疑，模拟中亚洲上市时间推迟。', 'Region-specific dosing prompts FDA and PMDA consistency questions and delays launch in Asia.'));
   }
 
   return {
@@ -2839,8 +2839,8 @@ export function generateStage7FdaIrs(params: {
     options: [
       {
         id: 'STRONG_QUANT',
-        label: pick(language, '呈递减量患者纵向暴露-疗效维持分析（RDI + E-R 平台证明减量后仍覆盖 EC80），锁定清晰阶梯减量标签并拒绝 PMR', 'Submit longitudinal exposure–efficacy data after reductions, using RDI and the E–R plateau to demonstrate EC80 coverage and support stepwise reductions without a PMR'),
-        desc: pick(language, '利用已观测减量亚组的纵向时间依赖 E-R 数据证明减量不损核心疗效，支撑 Section 2.3 定稿。', 'Time-dependent E–R data in the subgroup with dose reductions can support maintained efficacy and final wording in Section 2.3.'),
+        label: pick(language, '提交减量后的纵向暴露–疗效分析，结合相对剂量强度和暴露–反应曲线评估是否仍达到 EC80，支持分级减量方案', 'Submit longitudinal exposure–efficacy data after dose reduction. Use relative dose intensity and the exposure–response curve to assess whether exposure still reaches EC80 and support a stepwise reduction plan'),
+        desc: pick(language, '纵向亚组分析可为说明书第 2.3 节提供依据。解读时需考虑减量原因及时间相关混杂。', 'Longitudinal subgroup data can inform Section 2.3. Consider why doses were reduced and how confounding may change over time.'),
       },
       {
         id: 'CONCEDE_PMR',
@@ -2878,7 +2878,7 @@ export function generateStage7FdaIrs(params: {
       },
       {
         id: 'CONCEDE_PMR',
-        label: pick(language, '接受 FDA 首轮批注的保守“禁用”措辞并承接 sNDA 补强 PMR，确保标审零往复按期锁定批准函', 'Accept FDA’s initial avoidance wording and a PMR supporting an sNDA to minimize labeling delays'),
+        label: pick(language, '接受首轮审评建议的避免合用措辞和上市后研究要求，计划用新证据支持补充申请（sNDA）', 'Accept FDA’s initial avoidance wording and a PMR supporting an sNDA to minimize labeling delays'),
         desc: pick(language, '在证据不足时优先保住首轮批准窗口，后续再通过 sNDA 补充研究逐步放宽限制。', 'When evidence is limited, prioritize first-cycle approval and pursue fewer restrictions through an sNDA with new data.'),
       },
       {
@@ -2935,7 +2935,7 @@ export function evaluateStage7FdaIrs(
         irAudits.push({
           id: irId,
           status: 'WON_QUANT',
-          noteZh: pick(language, '✅ 上游实证完整，定量仿真回复获 FDA OCP/OCE 全盘采纳！', '✅ FDA OCP/OCE accepts the quantitative response backed by evidence from earlier stages.'),
+          noteZh: pick(language, '前期数据支持定量答复，本次模拟审评接受了解释。', 'Earlier evidence supports the quantitative response. Simulated reviewers accept it.'),
         });
       } else {
         // ANTI-BLUFF CAUSAL ENFORCEMENT: You cannot bluff FDA without upstream evidence!
@@ -2946,7 +2946,7 @@ export function evaluateStage7FdaIrs(
         irAudits.push({
           id: irId,
           status: 'REJECTED_UNSUPPORTED_BLUFF',
-          noteZh: (language === 'en' ? `🚨 FDA rejects your quantitative defense. ${meta?.missingEvidenceReasonZh ?? 'Supporting empirical data are missing.'} Two additional PMRs or labeling restrictions apply.` : `🚨 强硬定量辩护被 FDA 当场识破并驳回！原因：${meta?.missingEvidenceReasonZh ?? '缺少上游实证数据支撑'}（追加 2 项 PMR / 标签限制）。`),
+          noteZh: (language === 'en' ? `The simulation adds two PMRs because the quantitative response lacks support. ${meta?.missingEvidenceReasonZh ?? 'Supporting empirical data are missing.'}` : `定量答复缺乏支持，本次模拟新增两项上市后研究要求。${meta?.missingEvidenceReasonZh ?? '缺少前期实证数据。'}`),
         });
       }
     } else if (val === 'CONCEDE_PMR') {
@@ -2957,8 +2957,8 @@ export function evaluateStage7FdaIrs(
         id: irId,
         status: 'CONCEDED_PMR',
         noteZh: canSupport
-          ? pick(language, '⚠️ 本可凭扎实数据硬刚胜出，主动退让虽保审批但平白多背 1 项 PMR。', '⚠️ Your evidence could have supported a stronger defense. The compromise preserves approval but adds one avoidable PMR.')
-          : pick(language, '🛡️ 止损得当：因上游确有实证缺口，坦诚承接定向 PMR 避免了更严厉的 CRL 拒批。', '🛡️ Accepting a targeted PMR addresses real gaps in the evidence and averts a CRL.'),
+          ? pick(language, '现有证据本可支持定量答复。选择妥协增加了一项上市后研究要求。', 'The evidence could have supported a quantitative response. The compromise adds one PMR.')
+          : pick(language, '接受一项针对性上市后研究要求，以补充现有证据。', 'You accepted a targeted PMR to address the evidence gap.'),
       });
     } else {
       regDelta -= 10;
@@ -2968,19 +2968,19 @@ export function evaluateStage7FdaIrs(
       irAudits.push({
         id: irId,
         status: 'WEAK_REJECTED',
-        noteZh: pick(language, '🚨 缺乏定量支撑的笼统答复遭审评团队严厉否决！', '🚨 Reviewers reject a general response with insufficient quantitative support.'),
+        noteZh: pick(language, '答复缺少定量依据，未获模拟审评接受。', 'Simulated reviewers reject the response because it lacks quantitative support.'),
       });
     }
   }
 
   const summaryZh =
     strongWon === 3
-      ? pick(language, '🏆 全部 3 封 48 小时 FDA IR 均依托扎实上游实证与硬核定量仿真漂亮破局，守住洁净商业 USPI 标签并零新增 PMR！', '🏆 Evidence and simulations resolve all three 48-hour FDA requests. No new PMRs or labeling restrictions apply.')
+      ? pick(language, '三项限时 48 小时的问询均已用数据与模拟结果答复。本阶段未新增上市后研究要求。', 'Data and simulations resolved all three 48-hour requests. This stage adds no new PMRs.')
       : bluffRejections > 0
-      ? (language === 'en' ? `🚨 FDA rejects model-only replies that lack supporting data, triggering PMR penalties. Replies affected — ${bluffRejections}.` : `🚨 有 ${bluffRejections} 封 FDA IR 试图在缺少上游实证时强行用纯模型“空手套白狼”，被 FDA 审评官识破驳回并重罚 PMR！`)
+      ? (language === 'en' ? `The following replies relied on modeling without supporting data and led to additional PMRs. Affected requests · ${bluffRejections}.` : `以下回复仅依赖模型，缺少支持数据。本阶段增加了上市后研究要求。涉及的问询为 ${bluffRejections}。`)
       : weakCnt > 0
-      ? (language === 'en' ? `🚨 Inadequate quantitative support undermines confidence and raises CRL and PMR risk. Replies affected — ${weakCnt}.` : `🚨 有 ${weakCnt} 封 FDA IR 回复缺乏定量依据，严重削弱 FDA 审评信任并推高 CRL/PMR 风险！`)
-      : (language === 'en' ? `✅ Quantitative responses resolved ${strongWon} requests. Targeted PMRs address the remainder. Proceed to FDA’s final decision.` : `✅ 审评回复务实稳健（${strongWon} 项定量胜出，其余通过定向 PMR 有效止损），顺利进入 FDA 终审裁决！`);
+      ? (language === 'en' ? `Responses with insufficient quantitative support · ${weakCnt}. This increases the risk of a complete response letter or additional PMRs.` : `有 ${weakCnt} 项答复缺少定量依据，可能增加收到完整回复函或上市后研究要求的风险。`)
+      : (language === 'en' ? `Quantitative responses resolved ${strongWon} requests. Targeted PMRs address the rest. Proceed to the simulated final review.` : `定量答复解决了 ${strongWon} 项问询，其余问题通过针对性上市后研究处理。下一步是模拟最终审评。`);
 
   return {
     regTrustDelta: regDelta,
@@ -3133,7 +3133,7 @@ export function computeCampaignScorecard(params: {
   if (evidenceState.holdEvents.includes('STAGE1_CLINICAL_HOLD') && regulatoryCompliance < 45) {
     verdict = 'CLINICAL_HOLD_FAILURE';
     verdictTitleZh = pick(language, '临床叫停 / 重大研发受挫（Clinical Hold & Major Deficiencies）', 'Clinical hold and major deficiencies');
-    verdictSubtitleZh = pick(language, 'FIH 转化安全红线或核心模型严重失真触发监管强干预，项目被迫停摆复盘。', 'A first-in-human safety issue or serious model misspecification halts the program for review.');
+    verdictSubtitleZh = pick(language, '首次人体试验出现安全问题或模型存在严重设定偏差，项目暂停并接受复核。', 'A first-in-human safety issue or serious model misspecification halts the program for review.');
   } else if (
     overallScore < 58 ||
     regulatoryCompliance < 52 ||
@@ -3206,8 +3206,8 @@ export function computeCampaignScorecard(params: {
       status: stage6.pmrCountAdded === 0 ? 'PASS' : stage6.pmrCountAdded <= 2 ? 'CONDITIONAL' : 'DEFICIENCY',
       commentZh:
         stage6.pmrCountAdded === 0
-          ? pick(language, '6 大临药支柱（ICH M12、C-QTc、游离肾/肝损、ICH E11A 儿科与 ICH E17 全球一致）全线零缺陷通关！', 'All six pillars passed review with no deficiencies — ICH M12, concentration–QTc, unbound exposure in renal and hepatic impairment, ICH E11A pediatrics and ICH E17 global consistency.')
-          : (language === 'en' ? `The six clinical pharmacology pillars generated ${stage6.pmrCountAdded} PMRs or restrictions.` : `临药 6 大支柱累计产生 ${stage6.pmrCountAdded} 项 PMR 或限制条款。`),
+          ? pick(language, '六项临床药理评估均达到本次模拟的要求，涵盖相互作用、QTc、肾功能、肝功能、儿科外推和多区域试验。', 'All six clinical pharmacology assessments met the simulation criteria for interactions, QTc, renal impairment, hepatic impairment, pediatric extrapolation and multiregional trials.')
+          : (language === 'en' ? `The six clinical pharmacology pillars generated ${stage6.pmrCountAdded} PMRs or restrictions.` : `六项临床药理评估共新增 ${stage6.pmrCountAdded} 项上市后研究要求或说明书限制。`),
     },
     {
       discipline: 'Commercial & Global Market Access Impact',

@@ -38,15 +38,15 @@
     "artifactType": "TEAM_DECK",
     "sender": "Phase 1 Medical Director & Lead Oncology Biostatistician",
     "recipient": "Principal Pharmacometrician & FIH Protocol Review Board",
-    "subject": "ONC-822 FIH Protocol Lock: Classic 3+3 Modified Fibonacci vs ATD + FDA Fit-for-Purpose BOIN (10 mg Start -> 240–320 mg Target)",
+    "subject": "ONC-822 escalation from 10 mg. Compare 3+3 with accelerated titration followed by BOIN",
     "timestamp": "Thu 3:40 PM EST • Phase 1 Protocol Governance",
-    "urgencyTag": "Protocol Freeze",
-    "bodyEn": "Colleagues,\n\nWe need to finalize the dose-escalation algorithm for ONC-822 (oral QD targeted kinase inhibitor, FIH starting dose = 10 mg QD per ICH S9 1/6 HNSTD; predicted human active window = 160–320 mg QD; half-life ~24 hr -> MAD accumulation ratio R_ac ≈ 2.0x; preclinical hepatocyte/gut PBPK warns of saturable CYP3A4 first-pass metabolism with power-model exponent beta ≈ 1.30–1.35 above 80 mg, GLP NOAEL steady-state AUC cap = 350 ug*h/mL).\n\nThree conflicting proposals are on the table:\n1. Our Lead Investigator insists on traditional 3+3 with Modified Fibonacci (+100%, +67%, +50%, +40%, +33%): 'Site coordinators know 3+3 by heart — zero statistical black box!'\n2. Our Biotech CEO pushes for aggressive 3x dose jumps in 1-patient cohorts all the way until a Grade 3 DLT occurs so we reach 300 mg in 4 months.\n3. Biostatistics & PMx want a hybrid Accelerated Titration Design (ATD, 1-patient 2x doubling) transitioning smoothly into FDA Fit-for-Purpose BOIN (target DLT = 25%, prespecified decision table + isotonic regression) gated by real-time Cycle 1 PK power-model checks.\n\nPlease bring quantitative operating characteristics and PK exposure projections to align the board tomorrow.",
+    "urgencyTag": "肿瘤药剂量递增设计",
+    "bodyEn": "Colleagues,\n\nWe need to finalize the dose-escalation algorithm for ONC-822 (oral QD targeted kinase inhibitor, proposed starting dose of 10 mg once daily based on one-sixth of the scaled HNSTD; predicted human active window = 160–320 mg QD; half-life ~24 hr -> MAD accumulation ratio R_ac ≈ 2.0x; preclinical hepatocyte/gut PBPK warns of saturable CYP3A4 first-pass metabolism with power-model exponent beta ≈ 1.30–1.35 above 80 mg, GLP NOAEL steady-state AUC cap = 350 µg·h/mL).\n\nThree conflicting proposals are on the table:\n1. Our lead investigator favors the familiar 3+3 design with modified Fibonacci increments (+100%, +67%, +50%, +40%, +33%).\n2. Our CEO proposes tripling doses in 1-patient cohorts all the way until a Grade 3 DLT occurs so we reach 300 mg in 4 months.\n3. Biostatistics & PMx want a hybrid Accelerated Titration Design (ATD, 1-patient 2x doubling) transitioning smoothly into FDA Fit-for-Purpose BOIN (target DLT = 25%, prespecified decision table + isotonic regression) gated by real-time Cycle 1 PK power-model checks.\n\nPlease compare operating characteristics and projected exposures for tomorrow’s board meeting. Distinguish the evidence for BOIN from the proposed hybrid rules.",
     "walkthroughZh": "加速递增阶段应在什么条件下结束？毒性评估窗有多长，尚未完成观察的受试者如何处理？再核对 BOIN 决策表的整数界限。本例有 6 名可评价受试者，发生剂量限制性毒性（DLT）者为 0–1 人时落在升阶区，达到 2 人时即进入降阶区。",
     "assetProfile": [
       {
-        "label": "Asset & Starting Dose",
-        "value": "ONC-822 (Oral QD Kinase Inhibitor) • ICH S9 FIH Start = 10 mg QD"
+        "label": "Candidate and starting dose",
+        "value": "ONC-822, an oral kinase inhibitor. Proposed starting dose of 10 mg once daily using an ICH S9 approach."
       },
       {
         "label": "Therapeutic Window Distance",
@@ -61,8 +61,8 @@
         "value": "Predicted t1/2 ≈ 24 hr • QD Dosing (tau = 24 hr) -> Steady-State R_ac ≈ 2.0×"
       },
       {
-        "label": "GLP Exposure Watchline",
-        "value": "NOAEL Steady-State AUC Cap = 350 µg·h/mL (EMA 2017 Exposure-Gated Escalation)"
+        "label": "Proposed exposure limit",
+        "value": "The case proposes a steady-state AUC limit of 350 µg·h/mL based on the GLP NOAEL."
       },
       {
         "label": "Statistical Benchmark",
@@ -105,7 +105,7 @@
         "summaryZh": "全盘沿用传统 3+3 改良斐波那契规则，把 PK 非线性分析推迟至爬坡结束后回顾处理。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "3+3 设计本身并未被禁止。结合 Project Optimus 及适用性原则，还应评估其效率、回填灵活性及支持剂量选择的能力。",
-        "scientificCritiqueZh": "抵达 220–300 mg 需跨越 9–10 个队列（25–30 例晚期患者在 <100 mg 亚治疗暴露长达 18 个月），且 3+3 无目标 DLT 率，MTD 误判率常超 55%，更无法在爬坡中预警 80 mg 以上 β=1.35 暴露陡升。",
+        "scientificCritiqueZh": "本案估计达到 220–300 mg 需 9–10 个队列，历时约 18 个月，可能有 25–30 人接受低于 100 mg 的剂量。传统 3+3 未明确设定目标 DLT 率。需仿真核查 MTD 误选率是否超过 55%，并另行监测 80 mg 以上 β=1.35 情景下的暴露。",
         "crossFunctionalImpactZh": "临床 PoC 结果可能推迟 8–10 个月，增加数百万美元运营成本，削弱项目竞争力。"
       },
       {
@@ -123,17 +123,17 @@
         "summaryZh": "全程 3 倍激进单人跳级直撞 3 级 DLT，取消中间实时 PK 非线性核查。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "已有 CYP3A4 首过饱和风险（β ≈ 1.35），若不设 PK 审查就按 3× 递增，可能引发 IND 补充问询或临床暂停。可参照 EMA 2017 年 FIH 指南说明递增规则。",
-        "scientificCritiqueZh": "在 β = 1.35 与稳态蓄积 2× 叠加下，剂量 3× 翻升（90 -> 270 mg）意味着稳态 AUC 暴增 3^1.35 ≈ 4.4 倍，容易一步越过 350 µg·h/mL 安全红线酿成危及生命的 4–5 级毒性。",
-        "crossFunctionalImpactZh": "一旦在 270 mg 发生致死或重度群体 SAE，引发的 FDA 临床暂停与研究者信任崩塌将使项目延误 12 个月以上甚至直接终止。"
+        "scientificCritiqueZh": "若 β=1.35 且两档剂量的蓄积比均为 2，90 mg 增至 270 mg 时稳态 AUC 之比约为 3^1.35=4.4。比较两个稳态值时不能再乘以 2。需结合 90 mg 的 AUC 判断是否超过 350 µg·h/mL。",
+        "crossFunctionalImpactZh": "若 270 mg 队列出现严重不良事件，可能需要暂停给药并复核方案。本案估计重大方案修订可能延误项目 12 个月以上。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：放弃前期单人加速滴定阶段，直接从 10 mg 起全线采用参数化连续重评估法（CRM），规定每个队列均须等满 3 例患者完成 28 天 DLT 观察后由中心统计师现场重新拟合逻辑斯蒂剂量-毒性模型再书面审批下一队列剂量",
         "summaryZh": "摒弃前期加速滴定，全线执行高度依赖中心实时重拟合的参数化 CRM 设计。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "CRM 本身合法合规，但参数化骨架（Skeleton）若设定失准在非线性陡升区间易发模型误设偏倚，且审评与中心伦理对黑箱模型质询耗时较长。",
-        "scientificCritiqueZh": "未用 ATD 压缩 10–80 mg 安全低剂量区导致前期仍需耗费 4 个完整 3 人队列（12 例亚治疗暴露），且每次队列切换须等待统计重拟合易造成入组空窗期。",
-        "crossFunctionalImpactZh": "难以赢得一线学术中心 PI 与临床运营团队支持，实际入组周转效率反而劣于操作极简的 ATD + BOIN。"
+        "regulatoryRiskZh": "采用 CRM 时，预设的各剂量毒性概率若与实际毒性曲线相差过大，可能影响选量。应向研究者和伦理委员会说明模型假设及敏感性分析。",
+        "scientificCritiqueZh": "按本案拟定的 CRM 流程，10–80 mg 需 4 个三人队列，共 12 人。评估低剂量阶段的信息价值及重新拟合模型所需时间。",
+        "crossFunctionalImpactZh": "与研究者及运营团队比较两种设计的入组间隔、数据更新频率和决策时效。不能仅凭规则复杂程度判断 CRM 和 ATD 加 BOIN 的效率。"
       }
     ]
   },
@@ -143,12 +143,12 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 先排除剂量比例性的影响",
-        "instructionZh": "载入本案参数。保留起始 10 mg、2× 标准翻倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。把 β 调到 1.35，读取首个超限队列及未超限最高量。仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。",
+        "instructionZh": "载入本案参数。保留起始 10 mg、剂量逐次加倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。把 β 调到 1.35，读取首个超限队列及未超限最高量。仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。",
         "takeawayZh": "这里没有 DLT 计数。超限队列编号不能当作 3+3 或 BOIN 确定的最大耐受剂量。",
         "task": {
           "id": "C82-E1",
           "simulatorType": "fih_sad_mad_escalation",
-          "startZh": "载入本案参数。保留起始 10 mg、2× 标准翻倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。",
+          "startZh": "载入本案参数。保留起始 10 mg、剂量逐次加倍和 Q24H，将半衰期改成 24 h、Cap 改为 350 µg·h/mL。",
           "stepsZh": [
             "把 β 调到 1.35，读取首个超限队列及未超限最高量。",
             "仅把 β 改成 1.00，重复记录并检查 R_ac 有无改变。"
@@ -274,12 +274,12 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "分别设定加速阶段、转段依据、评估窗及未完成观察者的处理。",
+        "detailZh": "明确加速递增阶段的规则、转段条件、毒性评估窗口及随访未完成者的处理方法。",
         "deliverable": "Phase 1 Escalation Operating Characteristics Simulation Report"
       },
       {
         "stepTitle": "比较定量情景",
-        "detailZh": "核对 BOIN 表的整数界限。以 6 人为例，0–1 例 DLT 对应升阶区，2 例及以上进入降阶区。",
+        "detailZh": "按本案的目标毒性率核对 BOIN 决策表。6 名可评价患者中，发生剂量限制性毒性（DLT）者为 0–1 人时升阶，达到 2 人时即进入降阶区。",
         "deliverable": "One-Page BOIN Investigator Decision Card & SRC Charter"
       },
       {
@@ -303,7 +303,7 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "打消资深 PI 对贝叶斯设计「黑箱难懂、卡慢入组」的刻板印象",
+        "objectiveZh": "向主要研究者说明贝叶斯决策规则及其对入组进度的影响。",
         "whatToSayEn": "BOIN is not a black-box CRM model — it is an FDA Fit-for-Purpose model-assisted design whose exact escalate, stay, and de-escalate counts fit on a single pocket table just like 3+3. You get zero wait time for model refitting, flexible cohort sizes if 4 or 5 patients screen together, and your patients skip 12 months of sub-therapeutic dosing via ATD.",
         "whyItWorksZh": "把 BOIN 精准定位为「像 3+3 一样印在 1 页纸上、但允许 4–5 人同时入组且不卡槽」的升级工具，直接解决一线研究者最头疼的槽位排队痛点。",
         "pitfallToAvoidZh": "切勿对着临床医生大讲先验 Beta 分布或后验概率积分，直接把 1 页人数决策表拍在桌上最有说服力。"
@@ -317,7 +317,7 @@
       },
       {
         "group": "Clinical Operations",
-        "objectiveZh": "锁定快速生物分析周转 SLA，保证实时 PK 门控不拖慢 ATD 节奏",
+        "objectiveZh": "与生物分析团队约定报告时限，以便在加速滴定期间及时审查 PK。",
         "whatToSayEn": "To make ATD-to-BOIN save the full 7 months without safety surprises, we only need a 72-hour fast-turnaround LC-MS/MS assay for the first 3 single-patient ATD cohorts. That $40K rush-assay fee prevents a $3M safety hold if beta spikes above 1.3.",
         "whyItWorksZh": "列出前 3 个单人队列的 4 万美元快检费和预计可节省的 7 个月时间。即使采用快检，仍可能因临床暂停产生百万美元级费用。",
         "pitfallToAvoidZh": "切忌要求全部 40 例入组患者都做加急生物分析，造成无谓成本暴涨与 CRO 排期拥堵。"
@@ -327,7 +327,7 @@
       "title": "Hybrid ATD-to-BOIN Protocol Escalation Specification & Real-Time PK Guardrail Card",
       "templateType": "Phase 1 Protocol & SRC Operating Charter",
       "contentEn": "ONC-822 · Escalation design review\n\nSpecify the transition from accelerated titration, DLT assessment windows, pending outcomes, overdose control and stopping rules before enrollment.\n\nCompare simulated operating characteristics under plausible toxicity scenarios. The dose ladder in the panel uses fixed multipliers and cannot estimate the probability of selecting the MTD.",
-      "usageNotesZh": "直接附入 Phase 1 临床方案剂量递增章节及安全评估委员会（SRC）章程，在研究者会（IM）上作为单页操作卡分发。"
+      "usageNotesZh": "对照一期方案和安全审查委员会（SRC）章程，核对递增、降阶和暂停规则。可将规则整理成单页，供研究者会议演练。"
     }
   },
   "programDossier": {

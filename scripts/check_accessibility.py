@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ALTERNATE = {
     'tce_mabel_sud': 'Part B: Step-Up Dosing',
     'ddi_cqtc_lab': 'Part A: ICH M12',  # C-QTc is initially selected.
-    'cns_aria_sc_bridge': 'SC Autoinjector',
+    'cns_aria_sc_bridge': '载入皮下注射笔预设',
     'mcp_mod_dose_finding': '经典 Emax',
 }
 # Read visible labels and native values independently of the browser's AX tree.

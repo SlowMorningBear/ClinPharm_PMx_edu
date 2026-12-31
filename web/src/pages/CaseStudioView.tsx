@@ -311,10 +311,10 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
                 <div className="flex items-center gap-2 text-xs font-semibold">
                   <FileText className="h-4 w-4 text-sky-400" />
                   <span>
-                    {item.act1Trigger.artifactType === 'EMAIL' && 'Internal Pharma Email'}
-                    {item.act1Trigger.artifactType === 'FDA_IR' && 'FDA Information Request / Feedback'}
-                    {item.act1Trigger.artifactType === 'EOP2_MINUTES' && 'FDA Preliminary Written Responses'}
-                    {item.act1Trigger.artifactType === 'TEAM_DECK' && 'Global Development Team Slide'}
+                    {item.act1Trigger.artifactType === 'EMAIL' && t('模拟内部邮件', 'Simulated internal email')}
+                    {item.act1Trigger.artifactType === 'FDA_IR' && t('模拟 FDA 问询与反馈', 'Simulated FDA correspondence')}
+                    {item.act1Trigger.artifactType === 'EOP2_MINUTES' && t('模拟 II 期结束会议反馈', 'Simulated end-of-phase 2 feedback')}
+                    {item.act1Trigger.artifactType === 'TEAM_DECK' && t('模拟研发团队简报', 'Simulated development team briefing')}
                   </span>
                 </div>
                 <span className="rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200 ring-1 ring-rose-400/30">
@@ -324,15 +324,15 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
               <div className="space-y-1.5 border-b border-slate-100 bg-slate-50 px-5 py-3 text-xs">
                 <div>
-                  <span className="font-semibold text-slate-500">From: </span>
+                  <span className="font-semibold text-slate-500">{t('发件人：', 'From: ')}</span>
                   <span className="font-medium text-slate-800">{item.act1Trigger.sender}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-slate-500">To: </span>
+                  <span className="font-semibold text-slate-500">{t('收件人：', 'To: ')}</span>
                   <span className="text-slate-700">{item.act1Trigger.recipient}</span>
                 </div>
                 <div>
-                  <span className="font-semibold text-slate-500">Subject: </span>
+                  <span className="font-semibold text-slate-500">{t('主题：', 'Subject: ')}</span>
                   <span className="font-bold text-slate-900">{item.act1Trigger.subject}</span>
                 </div>
                 <div className="font-mono text-[11px] text-slate-500">
@@ -406,7 +406,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  {t('第一步　比较各部门的模拟发言', '1. Compare team perspectives')}
+                  {t('第一步 比较各团队的观点', '1. Compare team perspectives')}
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
                   {t('先读各方立场，判断还有哪些证据不足。', 'Read these simulated statements. Where is the evidence incomplete?')}
@@ -477,7 +477,7 @@ export const CaseStudioView: React.FC<CaseStudioViewProps> = ({
 
           {/* Decision Point */}
           <div id="decision-main" tabIndex={-1} className="scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900">{t('第二步　做出你的战略决策', '2. Make your decision')}</h2>
+            <h2 className="text-base font-bold text-slate-900">{t('第二步 做出决定', '2. Make your decision')}</h2>
             <p className="mt-1 text-sm text-slate-600">{item.act2Decision.promptZh}</p>
 
             <div className="mt-4 grid gap-3">

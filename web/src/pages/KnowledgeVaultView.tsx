@@ -136,7 +136,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
   if (activeTabLoading) {
     return (
       <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 text-xs font-semibold text-slate-500 shadow-sm">
-        {t("正在按需加载对应档案分块数据...", "Loading references\u2026")}
+        {t("正在加载参考资料…", "Loading references\u2026")}
       </div>
     );
   }
@@ -401,7 +401,7 @@ export const KnowledgeVaultView: React.FC<{ tab: VaultTab; setTab: (tab: VaultTa
                       <div>{entry.checksPerformed.join(' · ')}</div>
                       {entry.correctionsMade.length > 0 && (
                         <div className="mt-1 text-[11px] font-medium text-amber-800">
-                          {t("审计修正：", "Corrections \u00b7 ")}{entry.correctionsMade.join(t('；', '. '))}
+                          {t("更正说明 · ", "Corrections \u00b7 ")}{entry.correctionsMade.join(t('；', '. '))}
                         </div>
                       )}
                     </td>

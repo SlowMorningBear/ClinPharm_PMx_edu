@@ -112,10 +112,23 @@ def check(browser, site, out):
 
         go('campaign?archetype=CD3_TCE&seed=202604', 'Start all eight stages')
         main.get_by_role('button', name='Start all eight stages').click()
-        expect(main).to_contain_text('1C. IND')
-        toggle()
-        expect(main).to_contain_text('1C. IND')
-        toggle()
+        previous_size = page.viewport_size
+        page.set_viewport_size({'width': 320, 'height': 800})
+        for _ in range(2):
+            expect(main).to_contain_text('1C. IND')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'FIH panel overflow'
+            tables = main.locator('[role="region"][tabindex="0"] > table')
+            expect(tables).to_have_count(2)
+            for table in tables.all():
+                assert table.evaluate("""t => t.scrollWidth > t.parentElement.clientWidth &&
+                    getComputedStyle(t.parentElement).overflowX === 'auto' &&
+                    [...t.tBodies[0].rows].every(r => [...r.cells].slice(1, 5).filter(cell => /^[0-9]/.test(cell.innerText)).every(cell => {
+                      const range = document.createRange()
+                      range.selectNodeContents(cell)
+                      return new Set([...range.getClientRects()].map(rect => rect.top)).size <= 1
+                    }))"""), 'A numeric cell wraps or a table has no local scroll area'
+            toggle()
+        page.set_viewport_size(previous_size)
         expect(main).to_contain_text('#202604')
 
         go('sandbox/pmx_clinic', 'QC-01')

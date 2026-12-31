@@ -41,7 +41,7 @@
     "recipient": "Clinical Pharmacology Lead, HIV Franchise Lead, CMC Formulation Director",
     "subject": "Illustrative NDA Filing (LAI-600 IM Q8W Nano-Suspension): Virology Failures in BMI ≥ 30 kg/m² Subgroup, Missed-Dose Reloading Cutoffs & 6-Month PK Resistance Tail",
     "timestamp": "Wed 4:10 PM EST • NDA Day-120 Mid-Cycle IR (7-Day Response)",
-    "urgencyTag": "NDA Mid-Cycle Labeling IR",
+    "urgencyTag": "长效注射剂漏用",
     "bodyEn": "FDA Antiviral Clinical Pharmacology Information Request — Illustrative NDA (LAI-600 IM Q8W):\n\n1. High-BMI First-Dose Trough Deficit: In Phase 3, 5 of 7 confirmed virologic failures (CVF) with integrase resistance mutations occurred in subjects with BMI ≥ 30 kg/m² whose Week 8 trough fell below 4× PA-IC90 (664 ng/mL). PopPK reveals ka is ~45% slower in BMI ≥ 30 kg/m²—likely due to unintentional subcutaneous fat deposition with standard 1.5-inch needles. Justify whether longer needles (2-inch) and/or a Week 4 loading boost are needed.\n\n2. Missed-Dose & Oral Bridging Algorithm: Provide PopPK simulations defining (a) the exact allowable injection window (± days), (b) when a patient who misses a scheduled Q8W injection can simply resume maintenance vs requires reloading, and (c) how to bridge planned missed visits with oral LAI-600 tablets.\n\n3. PK Resistance Tail & Late DDI: Because apparent t1/2 is ~42 days (Flip-Flop), sub-therapeutic concentrations persist >180 days after discontinuation. Provide quantitative labeling guidance on initiating alternative suppressive ART upon stopping and evaluating residual CYP3A/UGT interactions.",
     "walkthroughZh": "抗 HIV 纳米混悬剂 LAI-600 每 8 周肌注一次（Q8W）。NDA 审评期间，FDA 询问 III 期试验中 7 例伴耐药的病毒学失败事件。其中 5 例患者 BMI ≥30 kg/m²，第 8 周谷浓度低于 4×PA-IC90。PopPK 模型估计其吸收速率降低了 45%，可能与使用 1.5 英寸针头时药物注入皮下脂肪有关。说明书应如何界定允许的注射时间窗、口服桥接方案和漏针后重新给予负荷剂量的条件？由于吸收慢于消除，表观半衰期达 42 天，停针后低于治疗浓度的残余暴露可持续 6 个月以上。还需评估何时改用口服治疗以及药物相互作用风险持续多久。",
     "assetProfile": [
@@ -98,7 +98,7 @@
         "summaryZh": "通过含 BMI 与针头深度协变量的 PopPK 模型论证 2 英寸深层臀肌针头叠加 Month-0/Month-1 双负荷可使高 BMI 第 5 百分位谷浓稳超 4×PA-IC90（664 ng/mL）；精准划定 ±7 天窗口、计划延误时将口服 30 mg QD 纳入完整抑制性 ART 桥接及超期 >1 个月重负荷决策表，并明确停针后 2 个月内启接口服 ART 及残余长尾期 DDI 警示。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "Cabenuva 和 Sunlenca 的漏针管理可作为设计参考。需用本制剂的吸收时程、个体差异、病毒学结局及口服桥接资料论证宽限期和重新负荷规则。",
-        "scientificCritiqueZh": "将 Flip-Flop 动力学方程（ka << kel）与高 BMI 皮下脂肪沉积机制彻底转化为可验证、基层 10 秒查表的器械与给药综合控制方案。",
+        "scientificCritiqueZh": "以吸收慢于消除（ka ≪ kel）为模型假设。高 BMI 患者可能因针长不足而将药物注入皮下脂肪，需验证针具选择、注射深度和给药间隔对暴露的影响。",
         "crossFunctionalImpactZh": "免去耗时 2 年的 CMC 处方返工，完整保住全 BMI 适应症与诊所可执行便利性。"
       },
       {
@@ -375,7 +375,7 @@
               "id": "OPT_A",
               "label": "按群体中位数暴露模拟设定 ±21 天宽松错针窗以最大化门诊预约的灵活性",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "抗逆转录病毒治疗必须按暴露分布低尾端（第 5 百分位）兜底而非按中位数定标；±21 天窗口会让 15%–25% 低谷浓患者跌入 166–664 ng/mL 耐药选择区，大幅推高病毒学反弹与耐药突变风险。"
+              "rationaleZh": "本案模拟中，若给药窗口放宽至 ±21 天，约 15%–25% 的患者谷浓度可能落在 166–664 ng/mL。除中位数外还应查看第 5 百分位数，并用病毒学失败和耐药资料验证这一风险区间。"
             },
             {
               "id": "OPT_B",
@@ -473,13 +473,13 @@
               "id": "OPT_A",
               "label": "认可商业批含量纯度 100% 合格并直接放行 265 nm 粒径批次投入 Phase 3 试验",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "LAI 纳米混悬液的体内暴露曲线完全由局部溶出速率 ka 主导；未经验证即接受 +26% 粒径漂移相当于改变了核心缓释引擎，极易导致 Phase 3 早期低暴露失败及 FDA 对商业工艺一致性的严厉质疑。"
+              "rationaleZh": "纳米混悬液的局部溶出可能影响表观吸收速率常数 ka。粒径增大 26% 后，应核查早期暴露及其与 III 期批次的可比性，不能将 ka 直接等同于溶出速率。"
             },
             {
               "id": "OPT_B",
               "label": "以肌注溶出 PBPK 界定临床安全空间回调 210 nm 并用上下限桥接锁定 PSD 规格",
               "verdict": "OPTIMAL",
-              "rationaleZh": "将临床药理暴露底线（第 8 周 Ctrough 不跌破 664 ng/mL、AUC/Cmax 满足 80%–125%）反向映射为 CMC 粒径 D50/D90 与体外加速溶出放行限度，既阻止带病批次污染 Phase 3，又构建了 FDA 高度认可的临床相关性规格（Clinically Relevant Specifications, CRS）。"
+              "rationaleZh": "用本案目标（第 8 周谷浓度 ≥664 ng/mL，AUC 和 Cmax 比值 80%–125%）评估 D50、D90 及加速溶出放行限度。核查模型预测与实测暴露是否一致，再决定批次能否用于 III 期。"
             },
             {
               "id": "OPT_C",
@@ -528,7 +528,7 @@
               "id": "OPT_B",
               "label": "在健康受试者单次肌注后历时一年于第 1/3/6/9 月反复联用探针做实测 DDI",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "健康志愿者暴露于 1 年长尾抗病毒药合并反复利福平诱导不仅伦理负担重、脱落率极高，而且耗时超 18 个月严重延误 NDA 递交，完全违背 MIDD 减负理念。"
+              "rationaleZh": "长效抗病毒药残余暴露可持续一年。若在健康受试者中反复给予利福平，需权衡伦理风险、失访以及超过 18 个月的预计研究时间与新增信息的价值。"
             },
             {
               "id": "OPT_C",

@@ -40,14 +40,14 @@
     "artifactType": "FDA_IR",
     "sender": "FDA CDER Division of Antivirals (DAV) & Office of Clinical Pharmacology",
     "recipient": "Clinical Pharmacology & Labeling Lead — INF-117 NDA Team",
-    "subject": "NDA Labeling Information Request — Quantitative Justification for Proposed USPI Section 2 Missed-Dose Instructions",
+    "subject": "INF-117 evidence for proposed missed-dose instructions in USPI section 2",
     "timestamp": "Thu 11:30 AM EST • NDA Late-Cycle Labeling Negotiation",
-    "urgencyTag": "USPI Missed-Dose Calibration",
-    "bodyEn": "Sponsor,\n\nIn your draft USPI Section 2 (Dosage and Administration) for INF-117 (300 mg QD oral antiviral tablet; t1/2 = 22 h, steady-state Cmin = 260 ng/mL, protein-adjusted IC90 [PA-IC90] = 120 ng/mL, Cmax safety ceiling = 1,650 ng/mL due to reversible QTc/CNS AEs), you proposed a generic boilerplate rule:\n\n'If a dose is missed, take it as soon as remembered unless it is within 4 hours of the next scheduled dose.'\n\nWe have two serious quantitative concerns:\n1. Safety Excursion Risk: Taking a missed 300 mg tablet only 4 hours before the next scheduled 300 mg dose essentially stacks two full doses within 4 hours—our preliminary calculation suggests Cmax could surge to ~1,980 ng/mL, breaching your 1,650 ng/mL safety ceiling!\n2. Real-World Forgiveness & Resistance Risk: Conversely, if we tighten the cutoff too aggressively (e.g., skip after 6 hours), patients with typical real-world adherence patterns (MEMS-documented late dosing and 1- to 2-day weekend holidays) may frequently drop below PA-IC90 (120 ng/mL), triggering viral rebound and resistance mutations.\n\nPlease submit a PopPK-based imperfect-adherence simulation justifying the optimal missed-dose cutoff window (e.g., 8 h, 12 h, or 16 h) and quantifying INF-117's drug forgiveness under single and consecutive missed doses!",
+    "urgencyTag": "漏服后的药物暴露",
+    "bodyEn": "Sponsor,\n\nIn your draft USPI Section 2 (Dosage and Administration) for INF-117 (300 mg QD oral antiviral tablet; t1/2 = 22 h, steady-state Cmin = 260 ng/mL, protein-adjusted IC90 [PA-IC90] = 120 ng/mL, Cmax safety ceiling = 1,650 ng/mL due to reversible QTc/CNS AEs), you proposed a generic boilerplate rule:\n\n'If a dose is missed, take it as soon as remembered unless it is within 4 hours of the next scheduled dose.'\n\nWe have two serious quantitative concerns:\n1. Safety Excursion Risk: Taking a missed 300 mg tablet only 4 hours before the next scheduled 300 mg dose essentially stacks two full doses within 4 hours—our preliminary calculation suggests Cmax could surge to ~1,980 ng/mL, breaching your 1,650 ng/mL safety ceiling.\n2. Real-World Forgiveness & Resistance Risk: Conversely, if we tighten the cutoff too aggressively (e.g., skip after 6 hours), patients with typical real-world adherence patterns (MEMS-documented late dosing and 1- to 2-day weekend holidays) may frequently drop below PA-IC90 (120 ng/mL), triggering viral rebound and resistance mutations.\n\nPlease submit a PopPK-based imperfect-adherence simulation justifying the optimal missed-dose cutoff window (e.g., 8 h, 12 h, or 16 h) and quantifying INF-117's drug forgiveness under single and consecutive missed doses.",
     "walkthroughZh": "口服抗病毒药 INF-117 每日一次 300 mg，稳态谷浓度为 260 ng/mL，经蛋白结合校正的 IC90 为 120 ng/mL，本例设定的峰浓度上限为 1,650 ng/mL。拟议说明书允许在距下次服药超过 4 小时时补服。若接近这一界限，两次 300 mg 给药可能仅相隔约 4 小时，本例预计峰浓度可达约 1,980 ng/mL。反过来，若规定延迟超过 6 小时就跳过该剂，谷浓度可能偏低，增加病毒反弹或耐药风险。结合电子药瓶（MEMS）开瓶记录所提示的迟服和漏服模式，应如何比较不同补服时限下的风险？",
     "assetProfile": [
       {
-        "label": "Asset & Regimen",
+        "label": "Candidate and Regimen",
         "value": "INF-117 (Oral Antiviral Small Molecule, 300 mg QD) • NDA Late-Cycle Labeling"
       },
       {
@@ -63,8 +63,8 @@
         "value": "Cmax Safety Cap = 1,650 ng/mL (QTc / CNS Exposure Ceiling = 1.53× Steady-State Cmax)"
       },
       {
-        "label": "Real-World Adherence Reality",
-        "value": "MEMS Chronic Antiviral Patterns: ~12% Late Doses, ~6% Single Missed Days, Weekend Holidays"
+        "label": "Adherence scenarios",
+        "value": "Electronic bottle opening records inform the case assumptions of 12% late doses, 6% single-day omissions and occasional weekend gaps. Ingestion is unconfirmed."
       },
       {
         "label": "Labeling Deliverable",
@@ -115,8 +115,8 @@
         "summaryZh": "用口服 PopPK 和 MEMS 构造迟服、漏服及连续漏服情景，对照多个截点下的峰浓超限和谷浓不足风险。在给定假设下优先核查 12 小时方案，明确不得双倍补服，并评估低体重、肝损与记录误差的敏感性。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "模型可比较补服后峰值过高和漏服后谷值过低的风险。能否形成说明书建议还取决于依从性数据质量、吸收假设及临床安全窗。",
-        "scientificCritiqueZh": "同时把控了「峰浓毒性越界（左尾截点过宽）」与「谷浓耐药跌底（右尾截点过严）」双重非对称风险，并将 Assawasuwannakit & Duffull 药物宽容度量化框架与真实世界 MEMS 马尔可夫链无缝落地。",
-        "crossFunctionalImpactZh": "既守护了患者心血管/中枢安全与抗病毒耐药屏障，又为医师与患者交付了极其简洁直观的「12 小时规则」，零延误护航 NDA 准时获批。"
+        "scientificCritiqueZh": "补服时限过宽可能增加峰浓度超限的风险，过窄则可能延长谷浓度低于目标的时间。可结合 Assawasuwannakit 与 Duffull 的药物宽容度框架及 MEMS 开瓶记录，检验马尔可夫模型的服药假设。",
+        "crossFunctionalImpactZh": "12 小时规则便于沟通，但仍需权衡心血管和中枢安全性与抗病毒暴露不足的风险。是否支持纳入说明书取决于验证结果。"
       },
       {
         "id": "OPT_B",
@@ -124,8 +124,8 @@
         "summaryZh": "为片面追求谷浓度不跌底而允许临近双服与 600 mg 双倍补服，严重引爆峰浓毒性危机。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "模拟中，单次 600 mg 或相隔 4 小时服两剂，可能使 45%–65% 的患者 Cmax 超过 1,650 ng/mL。QTc 延长和 CNS 不良事件风险可能使审评方反对该方案或要求加强警示。",
-        "scientificCritiqueZh": "INF-117 的半衰期长达 22 小时，单次漏服时稳态剩余浓度仍足以缓冲至约 36–40 小时，根本无需通过危险的 600 mg 双倍冲击来补救。",
-        "crossFunctionalImpactZh": "在真实世界诱发批量补服后头晕、晕厥或心电异常，反而导致患者因畏惧副作用彻底停药（Discontinuation），得不偿失。"
+        "scientificCritiqueZh": "本案假设半衰期为 22 小时，部分患者漏服一次后至上次给药后 36–40 小时仍可能维持目标浓度。个体差异需另行评估，这一估计不能支持一次补服 600 mg。",
+        "crossFunctionalImpactZh": "若补服后峰浓度过高，需评估头晕、晕厥或心电异常及其对持续用药的影响，不能仅由峰浓度预测不良事件发生率。"
       },
       {
         "id": "OPT_C",
@@ -133,8 +133,8 @@
         "summaryZh": "矫枉过正把补服窗口压死在 2 小时，在真实世界迟服场景下人为制造大量亚治疗耐药低谷。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "跳过规则过严可能造成频繁的 48 小时给药间隔。低暴露患者的浓度可能跌至 PA-IC90（120 ng/mL）以下，增加耐药选择风险。",
-        "scientificCritiqueZh": "在延迟 4–10 小时补服时，体内药物已消除 15%–30%，距下次服药尚余 14–20 小时，此时补服完全不会触发 Cmax 超标（P95 < 1,450 ng/mL），无端禁止补服牺牲了大量抗病毒覆盖时间。",
-        "crossFunctionalImpactZh": "给慢性感染患者带来极大的服药时间焦虑，降低真实世界长期维持率。"
+        "scientificCritiqueZh": "按 22 小时半衰期和单指数衰减估算，延迟 4–10 小时期间原有浓度约下降 12%–27%，距下次计划给药尚有 14–20 小时。即使本案模拟的 Cmax 第 95 百分位数低于 1,450 ng/mL，也不能排除个体超限。",
+        "crossFunctionalImpactZh": "补服限制过严可能使患者更难遵循长期方案，需结合患者反馈和实际服药记录评估。"
       },
       {
         "id": "OPT_D",
@@ -142,8 +142,8 @@
         "summaryZh": "放着现成的高精度 Phase 3 PopPK 模型不用，盲目用昂贵耗时且存在伦理隐患的人体蓄意超标给药试验替代模型仿真。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "可参照 FDA PopPK 指南，评估经验证的模拟结果能否支持 USPI 漏服处理规则。若证据充分，可避免因额外试验延误 NDA，减少健康人接受双倍剂量的 QTc 风险。",
-        "scientificCritiqueZh": "对于线性一/二室吸收-消除动力学已完全阐明的小分子，稳态叠合原理结合群体变异仿真完全能够精确预测任意不规则给药时刻的 Cmax 与 Cmin 分布。",
-        "crossFunctionalImpactZh": "延误抗病毒新药上市 9 个月并浪费百万美元临床预算。"
+        "scientificCritiqueZh": "在线性 PK 假设下，可用叠加原理和群体模拟预测不规则给药后的 Cmax 和 Cmin 分布。预测可靠性取决于吸收模型、个体差异和实际给药时间记录的质量。",
+        "crossFunctionalImpactZh": "本案估计补充试验需 9 个月和约 100 万美元。应说明其新增证据能否改善补服规则的安全性判断。"
       }
     ]
   },
@@ -313,17 +313,17 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：执行 PopPK 补服窗口网格仿真（4–20 h）量化双尾越界概率",
-        "detailZh": "调用 NDA 已验证的 Phase 3 PopPK 模型，在 2,000 例虚拟患者上逐一评估补服截点 4 h、8 h、12 h、16 h、20 h 下的 Cmax 越界（>1,650 ng/mL）与谷浓跌底（<120 ng/mL PA-IC90）分布，绘制双目标 Pareto 权衡曲线精准锁死 12 小时黄金截点。",
+        "detailZh": "用本案的三期 PopPK 模型模拟 2,000 名患者，比较 4、8、12、16 和 20 h 补服截点下峰浓度超限（>1,650 ng/mL）和谷浓度低于 PA-IC90（120 ng/mL）的比例。绘制 Pareto 权衡曲线，评估 12 h 候选截点。",
         "deliverable": "PopPK Missed-Dose Cutoff Grid & Pareto Trade-Off Technical Report"
       },
       {
         "stepTitle": "第二步：耦合真实世界 MEMS 依从马尔可夫链评估长期病毒学宽容度",
-        "detailZh": "基于慢性抗病毒药物已发表 MEMS 电子药瓶执行模式（包含 12% 迟服、6% 单日漏服与偶发 2 日周末假期），模拟 90 天连续给药周期中「12 小时补服规则」相比「无规则自由漏服」对累计处于 PA-IC90 以上时间占比的保护增益，并计算 Assawasuwannakit 相对宽容度指标。",
+        "detailZh": "参考电子药瓶（MEMS）的开瓶记录，设定 12% 迟服、6% 单日漏服和偶尔连续 2 天漏服的情景。模拟 90 天内采用与不采用 12 小时补服规则时，浓度高于 PA-IC90 的时间占比，按 Assawasuwannakit 的方法估算相对宽容度。开瓶不等于服药。",
         "deliverable": "MEMS Imperfect-Adherence & Drug Forgiveness Sensitivity Appendix"
       },
       {
         "stepTitle": "第三步：将定量结论翻译为患者零理解门槛的 USPI 第 2 节与患者指南文案",
-        "detailZh": "将原易错的「距下次服药大于 4 小时」改写为正面直观的「若在原定服药时间 12 小时以内想起漏服，请立即补服并按原计划服用下一剂；若已超过 12 小时，请跳过本次漏服剂量，切勿一次服用双倍剂量（600 mg）」，并同步纳入耐药风险患者教育卡。",
+        "detailZh": "在本案说明书和患者教育卡草稿中，用以下待验证的示例替换原 4 小时规则。“若在原定服药时间后 12 小时以内想起漏服，请立即补服，下一剂仍按原计划服用。若已超过 12 小时，请跳过漏服的这一剂。切勿一次服用双倍剂量（600 mg）。”",
         "deliverable": "FDA-Approved USPI Section 2 & Patient Information Missed-Dose Language"
       }
     ],

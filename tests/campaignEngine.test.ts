@@ -592,7 +592,7 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     expect(getStage4CmcCrisisCopy(kinase).titleZh).toContain('FFP 胶囊');
 
     // Modality-native Stage 6 DDI pillar copy
-    expect(getStage6ModalityPillarCopy(mab).ddiTitleZh).toContain('ICH M12 Biologics');
+    expect(getStage6ModalityPillarCopy(mab).ddiTitleZh).toContain('生物药和寡核苷酸');
     expect(getStage6ModalityPillarCopy(kinase).ddiTitleZh).toContain('CYP');
 
     // Anti-formulaic dynamic optimal DDI flip:

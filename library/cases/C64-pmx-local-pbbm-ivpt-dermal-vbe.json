@@ -41,7 +41,7 @@
     "recipient": "Principal PBPK / PMx Scientist & Regulatory CMC Lead",
     "subject": "DERM-640 Topical Gel Scale-Up & Generic Defense: Can Dermal PBPK + IVPT Waive an $14M 800-Patient Clinical Endpoint BE Study?",
     "timestamp": "Mon 10:00 AM EST • FDA Pre-ANDA / sNDA Type C Prep",
-    "urgencyTag": "Complex Locally Acting BE",
+    "urgencyTag": "体外渗透试验",
     "bodyEn": "Team,\n\nWe need to bridge a major manufacturing site & excipient grade change for DERM-640 (1% topical anti-inflammatory gel acting locally in the dermis/synovium; systemic plasma levels are <0.5 ng/mL — 500× below local tissue!).\n\nHere is our dilemma:\n1. Clinical Operations estimates a comparative clinical-endpoint BE study in osteoarthritis/dermatitis patients will require N = 800 patients, 30 months, and $14M (with huge placebo noise!).\n2. CMC measured our new batch: Q1/Q2 composition is identical, but our Q3 viscosity crept up 1.55× higher than the reference lot (RLD) due to a new carbomer supplier, while thermodynamic solubility dropped slightly (0.92×).\n3. Our regulatory consultant mentioned FDA approved the first diclofenac topical gel using Dermal PBPK + Virtual Bioequivalence (VBE) + IVPT — can we submit our 1.55× viscosity batch as-is with a 12-donor IVPT + Dermal PBPK VBE package and waive the $14M clinical trial?",
     "walkthroughZh": "外用抗炎凝胶 DERM-640 拟变更商业化生产场地和辅料。血浆浓度低于 0.5 ng/mL，常规血浆 PK 生物等效性评价较困难。开展 800 例临床终点非劣效性试验预计需 1,400 万美元和 2.5 年。CMC 团队参考双氯芬酸凝胶的经验，提出结合皮肤 PBPK 与体外渗透试验（IVPT）开展虚拟生物等效性（VBE）评价。新批次黏度和溶解度分别为参比批次的 1.55 倍和 0.92 倍，目前仅计划使用 12 名供体的离体皮肤。请评估制剂微观结构（Q3）差异，以及用 VBE 支持豁免临床试验还需哪些证据。",
     "assetProfile": [
@@ -88,7 +88,7 @@
         "quoteEn": "Excised human skin has 35%–42% inter-donor CV! If we only run N = 12 donors in IVPT without paired within-donor matching and proper sample sizing, our 90% CI will be way too wide to ever fit inside [0.80, 1.25]!",
         "subtextZh": "统计总监直指离体皮肤供体间高变异陷阱，警告 12 例供体把握度严重不足。",
         "validConcernZh": "对同一供体的匹配皮片分别施用受试制剂和参比制剂，以减小约 45% 的供体间基线变异对比较的影响。参考 FDA 2022 年 IVPT 指南草案，论证供体数（本案举例 N=24–30）以及是否适合采用标度平均生物等效性方法。",
-        "blindSpotZh": "不清楚如何将配对 IVPT 实测通量曲线与多层皮肤 PBPK（角质层→表皮→真皮）双向验证打通。"
+        "blindSpotZh": "如何用同一供体的配对 IVPT 通量曲线检验多层皮肤 PBPK 模型对角质层、活性表皮和真皮转运的描述？哪些组织暴露预测仍需独立验证？"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -106,7 +106,7 @@
         "summaryZh": "不改 CMC 配方直接报批，试图通过模型调参抹平 1.55× 黏度差异。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "为掩盖 Q3 差异而人为调整皮肤参数会损害模型可信度，可能引发审评质疑。FDA 2022 年 IVPT 指南草案与 Tsakalozou 等（2022）的方法学论文并不能预判具体审评决定。",
-        "scientificCritiqueZh": "设 12 名配对供体、CV 38%、配对相关系数 0.45，按本例对数正态近似，真皮 AUC 比约为 0.831，90% 区间约为 0.692–0.998，低于下限。实际区间取决于供体数据及配对设计。",
+        "scientificCritiqueZh": "按 12 名供体的配对设计、CV 为 38%、供体内相关系数为 0.45 进行对数正态近似，真皮 AUC 比约为 0.831，90% 区间约为 0.692–0.998。点估计高于 0.80，但区间下限低于 0.80。实际区间取决于供体数据和配对设计。",
         "crossFunctionalImpactZh": "浪费 IVPT 经费与 1 年审评周期后被迫推倒重来。"
       },
       {
@@ -115,7 +115,7 @@
         "summaryZh": "走最传统的 800 例患者临床评分非劣效试验，绕开 Q3、IVPT 与 Dermal PBPK。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "传统外用临床终点试验安慰剂效应极高、灵敏度极差，即便配方真等效也常因噪音太大意外失败，反而比高质量 IVPT+PBPK 更冒险。",
-        "scientificCritiqueZh": "FDA OGD 与 GDUFA 明确倡导以高灵敏度 Q3 + IVRT + IVPT + Dermal PBPK 替代低灵敏度临床终点试验。",
+        "scientificCritiqueZh": "结合 FDA OGD 的产品特定指南和 GDUFA 相关研究，评估微观结构（Q3）、体外释放（IVRT）、体外渗透（IVPT）及皮肤 PBPK 能否共同支持等效性，仍需说明免做临床终点研究的依据。",
         "crossFunctionalImpactZh": "多烧 $13M 经费、延误上市整整 2 年半，彻底丧失商业窗口。"
       },
       {
@@ -124,8 +124,8 @@
         "summaryZh": "放弃局部建模与 IVPT，仅靠压低生物分析 LLOQ 测痕量全身血药浓度申领生物等效。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "全身 PK 受吸收和系统清除共同影响。若未证明其能反映局部可用性，应按具体产品和适用指南评估微观结构、体外透皮或其他局部证据。",
-        "scientificCritiqueZh": "系统血浆暴露不能区分真皮层药物蓄积动力学差异与毛囊旁路吸收，存在显著靶组织误判风险。",
-        "crossFunctionalImpactZh": "遭 FDA 审评退回要求补齐 Q3/IVPT 与局部组织暴露桥接。"
+        "scientificCritiqueZh": "血浆暴露相近时，真皮蓄积和毛囊旁路吸收仍可能不同。需另行评估局部组织暴露。",
+        "crossFunctionalImpactZh": "FDA 可能要求补充资料，说明制剂微观结构和 IVPT 结果与局部组织暴露的关系。"
       },
       {
         "id": "OPT_D",
@@ -271,7 +271,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 确定方法分辨力",
-        "detailZh": "对照参比和差异批，考察挥发、析晶、黏度与溶解度变化。",
+        "detailZh": "比较参比批次与特性有差异的批次，考察挥发、析晶、黏度和溶解度的变化。",
         "deliverable": "Q1/Q2/Q3 Characterization & Discriminatory Method Report"
       },
       {

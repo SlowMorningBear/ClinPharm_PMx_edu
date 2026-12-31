@@ -40,7 +40,7 @@
     "recipient": "Clinical Pharmacology Lead, Bioanalytical Lead, VP Biostats, VP Regulatory",
     "subject": "RED ALERT: IMM-707 Phase 3 Week 52 Unblinding — 38% ADA & Efficacy Drop! Why did Phase 2 say 4%?!",
     "timestamp": "Fri 06:15 PM EST • Phase 3 Topline Data Readout Crisis",
-    "urgencyTag": "Phase 3 Unblinding Crisis",
+    "urgencyTag": "免疫原性与清除率",
     "bodyEn": "All,\n\nWe just unblinded our 52-week Phase 3 trial for IMM-707 (humanized anti-cytokine mAb, 150 mg SC Q2W). While Week 12 primary endpoint hit statistical significance cleanly (60% response vs 18% placebo, p<0.0001), Week 52 maintenance efficacy dropped sharply in ~25% of patients — and our newly upgraded acid-dissociation ADA assay just flagged 38% ADA-positive (22% NAb-positive) by Week 52!\n\nThe CEO is furious and asking two immediate questions before Monday's Board Call:\n1. How on earth did our 12-week Phase 2 report only 4% ADA, while Phase 3 jumped to 38%? Did manufacturing change something in Phase 3 drug substance?\n2. Are we facing a Bococizumab-style disaster, or can we quantitatively separate who actually loses efficacy and still build a defensible FDA BLA package (USPI Section 12.6)?\n\nEmergency War Room tomorrow 9 AM.\n— Claire",
     "walkthroughZh": "周五晚 6 点，IMM-707 的 III 期试验揭盲。150 mg SC Q2W 达到第 12 周主要终点，但到第 52 周，约 25% 的患者出现明显疗效减弱。改进后的酸解离法检出 38% 的患者抗药抗体（ADA）阳性，其中包括中和抗体（NAb）阳性者，占全部患者的 22%。为什么此前为期 12 周的 II 期试验仅报告 4% 的 ADA 阳性率？CEO 希望查明生产工艺是否改变，以及本品是否面临与 bococizumab 相似的风险。",
     "assetProfile": [
@@ -284,7 +284,7 @@
         "objectiveZh": "用三层细分数据稳定军心，避免高管恐慌性误判为下一个 Bococizumab",
         "whatToSayEn": "In our study, the ADA-negative and low-titer/transient groups comprise 80% of treated patients. Their group response rates remained stable through Week 52, and primary efficacy won cleanly (p<0.0001). Our job now is transparent quantitative stratification in Section 12.6, not panic.",
         "whyItWorksZh": "用精准的定量分层和历史先例对照，迅速稳住高管与董事会信心。",
-        "pitfallToAvoidZh": "切忌低估超敏反应与注射部位反应分析——若高滴度 ADA 伴随严重过敏性休克（Anaphylaxis），风险性质将完全升级。"
+        "pitfallToAvoidZh": "分析超敏反应和注射部位反应，并单列严重速发过敏反应，考察其与 ADA 滴度及出现时间的关系。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -361,19 +361,19 @@
               "id": "OPT_A",
               "label": "向 FDA 申请退回 Phase 2 低耐受旧法重测 Phase 3 样本以压低阳性率",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "方法的药物耐受上限为 5 µg/mL，低于 16 µg/mL 的稳态谷浓度。改回该方法可能增加假阴性。应参照 FDA 2019 年免疫原性指南说明方法选择，避免在 BLA 审评和 BIMO 核查时引发数据可靠性质疑。"
+              "rationaleZh": "原方法的药物耐受浓度为 5 µg/mL，低于稳态谷浓度 16 µg/mL，可能漏检 ADA。按 FDA 2019 年免疫原性指南报告药物干扰和桥接复测结果，避免因阳性率较低而选用旧方法。"
             },
             {
               "id": "OPT_B",
               "label": "立即终止 IMM-707 全球全部研发管线并不再开展任何滴度与暴露因果拆解",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "虽然 20% 高滴度 NAb+ 确实发生疗效衰减，但仍有 62% ADA- 与 18% 低滴度/一过性 ADA+（合计 80%）维持 58% 持久疗效；未经定量受益-风险与滴度拆解即仓促砍管线可能错杀具备差异化标签潜力的资产。"
+              "rationaleZh": "持续高滴度 NAb 阳性患者占全组 20%，疗效随时间减弱。其余 80%（ADA 阴性占全组 62%，低滴度或一过性阳性占 18%）的持续应答率为 58%。应分层评估获益与风险后再决定是否继续开发。"
             },
             {
               "id": "OPT_C",
               "label": "用高耐受新法复测 Phase 2 留存样排查假阴性并按滴度/NAb 定量拆解 CL",
               "verdict": "OPTIMAL",
-              "rationaleZh": "先通过桥接复测迅速区分“方法灵敏度跃升”与“CMC 工艺免疫原性漂移”，再建立连续型 ADA 滴度-清除率 PopPK/PD 模型，精准锚定高滴度 NAb+（20%）出现清除加速（3.5×）与谷浓崩塌的时间拐点，为监管沟通和临床止损提供硬核定量依据。"
+              "rationaleZh": "桥接复测可帮助区分检测灵敏度提高和工艺变更相关的免疫原性变化。将 ADA 滴度作为连续变量纳入群体 PK/PD 模型，估算高滴度 NAb 阳性组（20%）清除率升至 3.5 倍及谷浓度明显下降的时间。"
             }
           ]
         },
@@ -459,19 +459,19 @@
               "id": "OPT_A",
               "label": "以常规 SEC 单体纯度均 >98% 合格为由认定批间差异系随机波动并继续申报",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "常规 SEC-HPLC 无法检出 0.1–10 µm 亚可见蛋白颗粒与硅油微滴，而这正是皮下注射最强的免疫佐剂；放任批间 NAb 翻倍进入 BLA 将在 CMC 与免疫原性联合审评中引发灾难性 CRL。"
+              "rationaleZh": "常规 SEC-HPLC 难以充分表征 0.1–10 µm 的蛋白颗粒和硅油微滴。应采用互补方法检测，并调查其与批间 NAb 阳性率相差 2 倍是否有关。"
             },
             {
               "id": "OPT_B",
               "label": "开展多变量批次-NAb 回归联合 MFI 亚可见颗粒与 PS80 降解深度排查并收紧 CQA",
               "verdict": "OPTIMAL",
-              "rationaleZh": "将临床药理批间 ADA 比值比（OR）分析与 CMC 高阶表征（微流成像 MFI、DLS、LC-MS HCP 谱及冷链晃动应力测试）直接挂钩，可精准识别亚可见聚集体或表面活性剂降解等非序列免疫原性诱因，既能挽救分子又能向 FDA 证明工艺可控性。"
+              "rationaleZh": "对照各批次 ADA 比值比和微流成像（MFI）、动态光散射、LC-MS 宿主细胞蛋白谱以及冷链振荡应力试验结果。评估亚可见聚集体或表面活性剂降解能否解释批间差异，另行验证因果关系。"
             },
             {
               "id": "OPT_C",
               "label": "在 Phase 3 统计分析中事后剔除高 ADA 批次受试者并仅用早期批次递交 BLA",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "事后剔除已入组批次数据不仅严重破坏 Phase 3 随机化与把握度，还无法绕开 FDA 对“拟上市商业化工艺（To-Be-Marketed）”质量与免疫原性一致性的硬性要求。"
+              "rationaleZh": "事后排除使用特定批次的患者可能破坏组间可比性，降低 III 期分析把握度。仍需说明拟上市工艺的质量和免疫原性与临床试验批次是否可比。"
             }
           ]
         },
@@ -508,7 +508,7 @@
               "id": "OPT_A",
               "label": "直接申请在说明书写入失应答者上调至 300 mg Q2W 以期强行打穿高滴度 NAb",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "针对高滴度中和性抗体（NAb+，CL 增 3.5× 且亲和力高），剂量翻倍不仅仍难以将游离药物拉回稳态谷浓，还会大幅推高循环免疫复合物与超敏反应风险，且缺乏临床验证数据支撑。"
+              "rationaleZh": "高滴度 NAb 阳性患者的清除率升至 3.5 倍。剂量加倍未必能恢复游离药物谷浓度，还需评估免疫复合物和超敏反应风险。缺乏临床数据支持该调量方案。"
             },
             {
               "id": "OPT_B",

@@ -41,7 +41,7 @@
     "recipient": "Clinical Pharmacology Lead, Biostatistics Lead, Analytical CMC Lead, Regulatory VP",
     "subject": "BIO-501 budget review — Is a three-arm PK study needed? How should we address the lot content difference?",
     "timestamp": "Thu 01:40 PM EST • Phase 1 Biosimilar PK Protocol Lock",
-    "urgencyTag": "351(k) Bridging Risk",
+    "urgencyTag": "生物类似药桥接",
     "bodyEn": "Team,\n\nWe are finalizing the Phase 1 pivotal PK similarity protocol for BIO-501 (proposed biosimilar to a blockbuster anti-TNF mAb, 40 mg SC, t1/2 ≈ 14 days, healthy volunteer ADA incidence ~55%–65%, inter-subject CV for AUC0-inf ≈ 36%):\n\n1. 3-Arm Bridge Cost Pushback: Finance notes that running a 3-arm parallel study (BIO-501 vs US-RP vs EU-RP, N=216 total, 72/arm) costs $5.2M. They ask: 'Since our Phase 3 trial in Europe uses EU-RP anyway, can't we run a cheap 2-arm PK study (BIO-501 vs US-RP, N=120) and bridge EU-RP purely with analytical chemistry?'\n\n2. Hidden Analytical Lot Drift Alert: CMC just assayed our clinical lots! The commercial US-RP lot we purchased has an measured protein content of 42.4 mg/syringe (+6.0% above nominal 40 mg), whereas our BIO-501 lot measures 39.6 mg/syringe (-1.0%) — a difference of 7 percentage points relative to the labeled amount. How should we account for this in our analysis?\n\n3. Bioanalytical Assay Debate: Our CRO proposes using a standard single anti-idiotype assay calibrated only to BIO-501 to save assay validation time, and running an open-label crossover to cut sample size in half!",
     "walkthroughZh": "如果省略欧盟参照药（EU-RP）组，现有证据能否支持桥接？请考虑批次间含量差异、交叉设计中的残留效应，以及三种制剂的检测方法是否具有可比性。两批实测含量分别为 42.4 mg 和 39.6 mg，相对标示量的偏差分别为 +6% 和 −1%，相差 7 个百分点。两批含量比为 39.6/42.4 ≈ 0.934，不能直接视为人体暴露量之比。",
     "assetProfile": [
@@ -97,7 +97,7 @@
         "label": "三臂平行，按体重分层。先评估并匹配代表性批次，验证检测方法对三种制剂的适用性，以未校正暴露为主分析。",
         "summaryZh": "按案例方案开展三臂平行研究，预先说明批次选择、体重分层、检测方法和含量校正分析计划。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "按本案假设，该选项同时讨论标示量与实测蛋白含量差异。能否支持桥接仍取决于完整证据，单项比较结果无法决定。",
+        "regulatoryRiskZh": "本方案考虑标示剂量与实测蛋白含量的差异。桥接需综合三组两两比较及质量、功能资料，单项比较无法决定。",
         "scientificCritiqueZh": "比较批次含量和分层随机有助于控制部分变异。联合把握度仍取决于各终点的真实比值、变异、相关性与脱落情况。",
         "crossFunctionalImpactZh": "增加筛批时间和成本，换取更早识别批次差异的机会。团队还需说明所选批次的代表性。"
       },
@@ -384,7 +384,7 @@
               "id": "OPT_B",
               "label": "改用 40 人三周期交叉设计，用个体内变异估算样本量，洗脱期按药物半衰期确定。",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "前一周期诱导的 ADA 可能影响后续清除。根据 2016 年指南 IV.A，本案更适合考虑平行设计，交叉设计需解释免疫反应和洗脱期的关系。"
+              "rationaleZh": "第一周期产生的 ADA 可能在药物洗脱后持续存在，影响下一周期清除率。结合 2016 年指南 IV.A 节，本案优先考虑平行设计。若采用交叉设计，需说明如何评估残留免疫反应。"
             },
             {
               "id": "OPT_C",
@@ -433,7 +433,7 @@
               "id": "OPT_B",
               "label": "保留现有批次和时间表，将含量校正后的 AUCinf 与 Cmax 定为本次主要分析。",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "改用含量校正后的暴露作为主要依据，需要解释为何适合本研究目的，说明校正模型及测量误差，并展示未校正结果。"
+              "rationaleZh": "若以蛋白含量校正后的暴露作为主要依据，需论证其与研究目的的关系，说明校正模型和含量测定误差，并同时报告未校正结果。"
             },
             {
               "id": "OPT_C",
@@ -488,7 +488,7 @@
               "id": "OPT_C",
               "label": "比较新旧制剂的平行组 PK、注射痛和人因表现，另行评估互换性所需证据。",
               "verdict": "OPTIMAL",
-              "rationaleZh": "平行 PK 与人因研究可针对暴露和使用差异提供证据。能否衔接原试验及支持互换性仍需分别论证。"
+              "rationaleZh": "平行组 PK 研究可评估暴露差异，人因研究可评估使用差异。新结果能否与原试验衔接、能否支持互换性是两个需要分别论证的问题。"
             }
           ]
         },
@@ -531,13 +531,13 @@
               "id": "OPT_B",
               "label": "暂缓申报两项肠病适应症，先安排炎症性肠病疗效试验，再据此决定申报范围。",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "暂缓申报可保留补充证据的时间。直接安排疗效试验还没有说明哪些机制差异仍未解决，以及试验能否区分这些差异。"
+              "rationaleZh": "暂缓申报可争取时间补充资料。安排疗效试验前，先明确哪些机制差异仍未解决，以及拟选终点能否识别这些差异。"
             },
             {
               "id": "OPT_C",
               "label": "比较 tmTNF 与 Fc 相关功能，并结合不同疾病及背景治疗下的清除率和免疫原性证据。",
               "verdict": "OPTIMAL",
-              "rationaleZh": "比较 tmTNF 结合、Fc 效应、FcRn 亲和力以及不同背景治疗下的 ADA 和 PK，可定位外推仍存的不确定性。不能由银屑病数据直接断言 IBD 结果相同。"
+              "rationaleZh": "比较跨膜 TNF 结合、Fc 效应、FcRn 亲和力，以及不同背景治疗下的 ADA 和 PK，评估从银屑病外推至 IBD 的剩余不确定性。"
             }
           ]
         },
@@ -579,7 +579,7 @@
         "questionEn": "Your protocol proposes unadjusted PK as the primary analysis. Explain your lot selection given the 7.0 percentage point difference in nominal content deviations. How will you assess ADA incidence and its effect on clearance?",
         "reviewerConcernZh": "模拟提问关注选批依据、校正假设与 ADA 失衡的影响。",
         "rebuttalStrategyZh": "说明批次代表性和预设选择规则，分别报告未校正结果与含量校正结果。比较三组 ADA 发生率、滴度和清除差异，说明分析限制。",
-        "fallbackPlanZh": "若任一比较对的未校正 AUCinf 90% CI 极度贴近边界（因终末期个别高滴度 ADA 异常拉低），同步呈交受 ADA 截尾影响更小的 AUC0-t 与 ADA- 亚组一致性作为补充说明，必要时针对特定参考品补做定向 2 臂平行校验。"
+        "fallbackPlanZh": "若任一组间未校正 AUCinf 比值的 90% CI 接近界值，核查高滴度 ADA 是否影响终末相浓度及外推。补充报告 AUC0–t 和 ADA 阴性亚组的敏感性分析，保留主要分析。必要时针对相关参比制剂开展两组平行验证。"
       },
       {
         "agency": "EMA CHMP",
@@ -595,7 +595,7 @@
         "questionEn": "Clarify whether the 3-arm Western healthy volunteer PK similarity study adequately represents Japanese subjects for your high-concentration 100 mg/mL citrate-free autoinjector, or whether a Japanese bridging PK arm is warranted.",
         "reviewerConcernZh": "PMDA 关注高浓度无枸橼酸盐皮下自动注射笔在皮下脂肪相对较薄的日本人群中的吸收速率与局部耐受性。",
         "rebuttalStrategyZh": "引用抗 TNF 单抗已知的低民族敏感性特征及全球 Phase 3 斑块状银屑病中东亚/日本亚组稳态 Ctrough 与 PASI-75 高度一致的数据，同时在高浓度 100 mg/mL 桥接研究中纳入按体重/BMI 分层的亚裔/日本受试者子集验证低 BMI 下 Cmax 仍严密满足等效边界。",
-        "fallbackPlanZh": "若 PMDA 仍坚持独立本土 PK 证据，可快速开展一项精简日本健康受试者 2 臂（BIO-501 100 mg/mL vs JP-RP）单剂 PK 桥接队列（每臂 N=35–40，仅需 4–5 个月）。"
+        "fallbackPlanZh": "若 PMDA 需要日本本地 PK 数据，可在日本健康受试者中比较 BIO-501 100 mg/mL 与日本参比制剂的单剂量 PK。拟每组 35–40 例，预计需 4–5 个月。"
       }
     ],
     "studyDesignBlueprint": {

@@ -162,7 +162,7 @@ export const TceMabelSudSimulator: React.FC = () => {
 
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="mb-2 text-xs font-semibold text-slate-700">
-                {t('靶点占有率与三聚体钩状效应（横轴为 nM 浓度的常用对数）', 'Target occupancy and trimer formation versus log10 concentration (nM)')}
+                {t('靶点占有率和三聚体形成随浓度的变化（横轴为以 nM 表示的浓度取常用对数）', 'Target occupancy and trimer formation versus log10 of concentration in nM')}
               </div>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -181,8 +181,8 @@ export const TceMabelSudSimulator: React.FC = () => {
                       strokeDasharray="4 4"
                       label={{ value: 'MABEL', position: 'top', fill: '#059669', fontSize: 10 }}
                     />
-                    <Line isAnimationActive={false} type="monotone" dataKey="roTumorPct" name="Tumor Ag RO (%)" stroke="#0ea5e9" strokeWidth={2} dot={false} />
-                    <Line isAnimationActive={false} type="monotone" dataKey="roCd3Pct" name="CD3 RO (%)" stroke="#6366f1" strokeWidth={2} dot={false} />
+                    <Line isAnimationActive={false} type="monotone" dataKey="roTumorPct" name={t('肿瘤抗原占有率（%）', 'Tumor antigen occupancy (%)')} stroke="#0ea5e9" strokeWidth={2} dot={false} />
+                    <Line isAnimationActive={false} type="monotone" dataKey="roCd3Pct" name={t('CD3 占有率（%）', 'CD3 occupancy (%)')} stroke="#6366f1" strokeWidth={2} dot={false} />
                     <Line
                       isAnimationActive={false}
                       type="monotone"
@@ -244,7 +244,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 {t('IL-6 峰值相对降幅', 'Relative reduction in peak IL-6')} {sudRes.peakReductionPct}%
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                {t('比较两条曲线在 21 天模拟窗内各自的最高点。以直接全剂量峰值为基准，正值表示阶梯曲线峰值较低，负值表示较高。 首剂记作 Day 0，达到目标剂量后每 7 天重复。Day 21 取给药前值。峰值每 0.05 天计算一次，图中每 0.2 天取点。这项比较不能预测临床 CRS 风险。', 'Compare IL-6 peaks over 21 days. A positive reduction means a lower peak with step-up dosing than with immediate full dosing. A negative value means a higher peak. Dosing begins on day 0 and continues weekly once the target dose is reached. Day 21 is predose. Peaks use a 0.05-day grid and the plot uses 0.2-day intervals. These results cannot predict clinical CRS risk.')}
+                {t('比较 21 天内的 IL-6 峰值。以起始即用全剂量时的峰值为基准，降幅为正表示阶梯给药时峰值较低，为负表示较高。第 0 天首次给药，达到目标剂量后每 7 天给药一次。第 21 天取给药前值。峰值按 0.05 天的步长计算，图中每 0.2 天取点。该比较无法预测临床 CRS 风险。', 'Compare IL-6 peaks over 21 days. A positive reduction means a lower peak with step-up dosing than with immediate full dosing. A negative value means a higher peak. Dosing begins on day 0 and continues weekly once the target dose is reached. Day 21 is predose. Peaks use a 0.05-day grid and the plot uses 0.2-day intervals. These results cannot predict clinical CRS risk.')}
               </p>
             </div>
           </div>

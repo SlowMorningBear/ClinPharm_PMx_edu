@@ -153,9 +153,9 @@ export const FribergMyeloSimulator: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-4">
-        <Kpi label={t('中性粒细胞谷值 ANC Nadir', 'ANC nadir')} value={`${res.nadirAnc} ×10⁹/L`} tone={res.nadirAnc >= 1.0 ? 'good' : res.nadirAnc >= 0.5 ? 'warn' : 'bad'} />
-        <Kpi label={t('达谷时间 (Time to Nadir)', 'Time to nadir')} value={`Day ${res.timeToNadir_days}`} />
-        <Kpi label={t('Grade 4 发生风险 (<0.5)', 'Grade 4 risk (ANC <0.5 ×10⁹/L)')} value={`${res.grade4RiskPct}%`} tone={res.grade4RiskPct <= 15 ? 'good' : res.grade4RiskPct <= 30 ? 'warn' : 'bad'} />
+        <Kpi label={t('中性粒细胞绝对计数（ANC）最低值', 'ANC nadir')} value={`${res.nadirAnc} ×10⁹/L`} tone={res.nadirAnc >= 1.0 ? 'good' : res.nadirAnc >= 0.5 ? 'warn' : 'bad'} />
+        <Kpi label={t('降至最低值的时间', 'Time to nadir')} value={`Day ${res.timeToNadir_days}`} />
+        <Kpi label={t('4 级中性粒细胞减少风险（ANC <0.5 ×10⁹/L）', 'Risk of grade 4 neutropenia (ANC <0.5 ×10⁹/L)')} value={`${res.grade4RiskPct}%`} tone={res.grade4RiskPct <= 15 ? 'good' : res.grade4RiskPct <= 30 ? 'warn' : 'bad'} />
         <Kpi label={t('双周期 ANC 课堂判定', 'Two-cycle ANC exercise')} value={res.scheduleSafe ? t('达到两项标准', 'Both criteria met') : t('未达到两项标准', 'One or both criteria missed')} tone={res.scheduleSafe ? 'good' : 'bad'} />
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
@@ -224,9 +224,9 @@ export const DOptimalFimSimulator: React.FC = () => {
           <div className="space-y-1.5">
             {(
               [
-                { id: 'NAIVE_SPARSE_3PT', label: t('Naive 3 点 (2, 4, 6 h) — 漏掉吸收与消除相', 'Three samples (2, 4 and 6 h) · Limited early and late coverage') },
-                { id: 'D_OPTIMAL_4PT', label: t('D-Optimal 4 点 (0.5, 2.5, 8, 24 h) — 预设方案', 'D-optimal example · 4 fixed times (0.5, 2.5, 8 and 24 h)') },
-                { id: 'DENSE_REF_10PT', label: t('Dense 10 点基准 (0.25–24 h) — 密集采血', 'Dense reference · 10 samples (0.25–24 h)') },
+                { id: 'NAIVE_SPARSE_3PT', label: t('3 个采样点（2、4、6 h），早期和晚期覆盖有限', 'Three samples (2, 4 and 6 h) · Limited early and late coverage') },
+                { id: 'D_OPTIMAL_4PT', label: t('D 最优设计示例，预设 4 个采样点（0.5、2.5、8、24 h）', 'D-optimal example · 4 fixed times (0.5, 2.5, 8 and 24 h)') },
+                { id: 'DENSE_REF_10PT', label: t('密集采样参照方案，10 个采样点（0.25–24 h）', 'Dense reference · 10 samples (0.25–24 h)') },
               ] as const
             ).map((p) => (
               <button
@@ -239,7 +239,7 @@ export const DOptimalFimSimulator: React.FC = () => {
             ))}
           </div>
           <Slider label={t('入组受试者数 N', 'Participants')} value={nSubj} {...sliderDomains.doptimal_fim_design.nSubj} onChange={setNSubj} />
-          <Slider label={t('比例测定残差 CV', 'Proportional residual CV')} value={cv} {...sliderDomains.doptimal_fim_design.cv} onChange={setCv} />
+          <Slider label={t('比例残差变异系数（CV）', 'Proportional residual CV')} value={cv} {...sliderDomains.doptimal_fim_design.cv} onChange={setCv} />
           <p className="text-xs text-slate-600">
             {t('比较三个单次口服给药的固定采样方案，未搜索最优时间。用局部灵敏度和固定权重近似 FIM，未纳入个体间变异。 三项未舍入的 RSE', 'Compare three fixed sampling schedules after a single oral dose. No sampling time search is performed. The FIM uses local sensitivities and fixed weights and omits between-subject variability. The three unrounded RSEs')} {res.identifiablePass ? t('均低于', 'are all below') : t('未全部低于', 'are not all below')} 20%{t('。', '.')}
           </p>

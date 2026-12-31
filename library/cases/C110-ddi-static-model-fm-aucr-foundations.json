@@ -38,19 +38,19 @@
     "artifactType": "EMAIL",
     "sender": "Cardiometabolic Phase 2 Clinical Lead & DMPK Project Rep",
     "recipient": "Clinical Pharmacologist, Regulatory Affairs Lead, Clinical Operations Manager",
-    "subject": "Phase 2 Concomitant Meds & DDI Plan — Can DDI-110 Patients Keep Taking Simvastatin/Atorvastatin & Diltiazem Without Running Clinical DDI Studies Yet?",
+    "subject": "DDI-110 phase 2 concomitant medications and clinical interaction studies",
     "timestamp": "Mon 1:30 PM EST • Phase 2 Protocol & DDI Strategy Lock",
-    "urgencyTag": "ICH M12 Static DDI Gate",
-    "bodyEn": "Hi ClinPharm,\n\nWe are locking our Phase 2 cardiometabolic protocol for DDI-110 (oral small molecule, 200 mg QD, MW = 460 g/mol, steady-state total Cmax = 1,150 ng/mL, plasma fu = 0.04 -> Imax,u = 0.10 uM).\n\nOur in vitro ADME/DMPK package just arrived:\n1. Victim Profile (Reaction Phenotyping): CYP3A4 accounts for fm = 0.78 of total elimination (UGT/renal make up the remaining 22%).\n2. Perpetrator Profile (Reversible CYP Inhibition): Competitive reversible CYP3A4 Ki,u = 1.8 uM (no time-dependent inhibition TDI; no CYP induction).\n\nClinical Operations wants to keep Phase 2 enrollment fast by allowing common cardiometabolic co-meds — including simvastatin/atorvastatin (CYP3A4 substrates) and diltiazem/clarithromycin (moderate/strong CYP3A4 inhibitors) — and waiting until late Phase 3 to run clinical DDI studies. Someone on the team glanced at Imax,u / Ki,u = 0.10 / 1.8 = 0.056 (R1 = 1.056) and said: 'That's barely above 1.0 — surely clinically negligible!'\n\nPlease run the official ICH M12 (2024) static calculations for BOTH victim and perpetrator risk today and tell us which co-meds must be restricted and which clinical DDI studies we must prioritize!",
+    "urgencyTag": "静态相互作用筛查",
+    "bodyEn": "Hi ClinPharm,\n\nWe are locking our Phase 2 cardiometabolic protocol for DDI-110 (oral small molecule, 200 mg QD, MW = 460 g/mol, steady-state total Cmax = 1,150 ng/mL, plasma fu = 0.04 -> Imax,u = 0.10 µM).\n\nOur in vitro ADME/DMPK package just arrived:\n1. Victim Profile (Reaction Phenotyping): CYP3A4 accounts for fm = 0.78 of total elimination (UGT/renal make up the remaining 22%).\n2. Perpetrator Profile (Reversible CYP Inhibition): Competitive reversible CYP3A4 Ki,u = 1.8 µM (no time-dependent inhibition TDI; no CYP induction).\n\nClinical Operations wants to keep Phase 2 enrollment fast by allowing common cardiometabolic co-meds — including simvastatin/atorvastatin (CYP3A4 substrates) and diltiazem/clarithromycin (moderate/strong CYP3A4 inhibitors) — and waiting until late Phase 3 to run clinical DDI studies. Someone on the team glanced at Imax,u / Ki,u = 0.10 / 1.8 = 0.056 (R1 = 1.056) and said: 'That's barely above 1.0 — surely clinically negligible.'\n\nPlease run the official ICH M12 (2024) static calculations for BOTH victim and perpetrator risk today and tell us which co-meds must be restricted and which clinical DDI studies we must prioritize.",
     "walkthroughZh": "DDI-110 的总峰浓度为 1,150 ng/mL，按分子量 460 换算为 2.5 µM。乘以游离分数 0.04，得到体循环游离峰浓度 0.10 µM。若口服的 200 mg 完全溶于 250 mL 液体，估算肠道浓度约为 1,739 µM。体循环和肠道的抑制风险都需进一步评估。肠道筛查指标约为 967，不能据此推断合用药的 AUC 升高倍数。另考虑 DDI-110 作为底物的情景。假设 fm = 0.78，相关代谢途径被抑制 90%，则 DDI-110 自身的 AUC 比值（AUCR）约为 3.36。",
     "assetProfile": [
       {
-        "label": "Asset & Regimen",
+        "label": "Candidate and Regimen",
         "value": "DDI-110 (Oral Cardiometabolic Small Molecule, 200 mg QD, MW = 460 g/mol)"
       },
       {
         "label": "Unbound Plasma & Gut Conc",
-        "value": "Imax,u = 0.10 uM (Cmax = 1,150 ng/mL, fu = 0.04) vs Igut = Dose/250 mL = 1,739 uM!"
+        "value": "Imax,u = 0.10 uM (Cmax = 1,150 ng/mL, fu = 0.04) vs Igut = Dose/250 mL = 1,739 uM"
       },
       {
         "label": "Victim Pathway (fm)",
@@ -61,8 +61,8 @@
         "value": "Reversible Ki,u = 1.8 uM (No TDI, No Induction)"
       },
       {
-        "label": "ICH M12 Basic Static Scores",
-        "value": "R1 = 1.056 (>= 1.02 TRIGGERED!) | R1,gut = 967.2 (>= 11 MASSIVELY TRIGGERED!)"
+        "label": "Static inhibition screening",
+        "value": "R1 = 1.056 and R1,gut ≈ 967.2. Both exceed the screening thresholds of 1.02 and 11, respectively."
       },
       {
         "label": "High-Risk Target Co-Meds",
@@ -104,8 +104,8 @@
         "label": "基于现有耐受性信号管理合并用药",
         "summaryZh": "结合抑制比接近 1 和既往安全记录，维持入组并沿用常规不良事件监测。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "需要分别说明作为受害药和肇事药的证据。",
-        "scientificCritiqueZh": "系统比值没有概括肠道局部暴露，也未覆盖作为受害药的暴露升高风险。",
+        "regulatoryRiskZh": "分别说明其他药物如何影响 DDI-110 的暴露，以及 DDI-110 如何影响合用药物的暴露。",
+        "scientificCritiqueZh": "全身抑制筛查比值无法反映肠道局部暴露，也不能评估其他抑制剂使 DDI-110 暴露升高的风险。",
         "crossFunctionalImpactZh": "研究者可能低估高风险组合。"
       },
       {
@@ -295,16 +295,16 @@
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "受害药与肇事药问题需分别验证。静态筛查用于识别进一步研究需要，临床相互作用数据只支持已研究的组合。外推到其他强度、底物和人群需要验证。",
+    "executiveSummaryZh": "分别评估 DDI-110 作为底物药物和相互作用施加药物时的风险。静态筛查用于确定哪些相互作用需进一步研究。临床数据直接支持的是已研究的组合，外推至其他抑制强度、底物和人群时仍需验证。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：在 Phase 2 方案中落地「精准代谢表型分级」合并用药管控表",
-        "detailZh": "先限制高风险组合，逐项评估替代他汀的代谢、转运体依赖和安全窗。根据新增数据更新入排标准。",
+        "detailZh": "先限制高风险合并用药，逐项评估备选他汀的代谢途径、对转运体的依赖程度和安全窗。根据新增数据更新入排标准。",
         "deliverable": "Phase 2 Protocol Prohibited & Permitted Co-Medications Table"
       },
       {
         "stepTitle": "第二步：评估模型能否排除风险，必要时安排临床验证",
-        "detailZh": "若机制模型或 PBPK 仍不足以排除风险，本案考虑两项探针研究。假设 DDI-110 合用伊曲康唑时 AUCR 为 3.2，口服咪达唑仑合用 DDI-110 时为 1.85。两者涉及的底物不同。",
+        "detailZh": "如机制模型或 PBPK 模型仍无法排除风险，本案拟开展两项探针研究。合用伊曲康唑时，假设 DDI-110 的 AUC 比为 3.2。合用 DDI-110 时，假设口服咪达唑仑的 AUC 比为 1.85。两项研究的底物药物不同。",
         "deliverable": "Clinical Victim & Perpetrator Probe DDI CSRs"
       },
       {
@@ -342,7 +342,7 @@
       },
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用具体安全场景（3.4× 自身超暴露 + 辛伐他汀横纹肌溶解）赢得医疗总监对前置 DDI 管控的坚定站台",
+        "objectiveZh": "以 DDI-110 暴露达到原来的 3.4 倍和辛伐他汀相关横纹肌溶解风险为例，讨论早期 DDI 管理。",
         "whatToSayEn": "With fm of 0.78, inhibiting 90% of that pathway gives an estimated AUCR of 3.36 for DDI-110. We also need to assess effects on co-medications such as simvastatin.",
         "whyItWorksZh": "把抽象公式（fm = 0.78、R1,gut = 967）还原为心血管患者日常门诊高发真实处方场景（肺炎吃克拉霉素、长期吃辛伐他汀），医生一眼秒懂。",
         "pitfallToAvoidZh": "不要等到发生第一例由合用药引起的严重肌酸激酶升高或肝酶异常后才补改方案。"
@@ -352,7 +352,7 @@
       "title": "ICH M12 Dual-Track Static DDI Risk Assessment & Clinical Escalation Plan",
       "templateType": "IND / Phase 2 Clinical Pharmacology DDI Strategy Memo",
       "contentEn": "DDI-110 risk assessment under ICH M12 (2024)\n\nAt 200 mg QD and MW 460 g/mol, steady-state total Cmax of 1,150 ng/mL and plasma fu of 0.04 give Imax,u of 0.10 uM. For fu below 0.01, use the measured value if supported by assay accuracy and precision. Otherwise use 0.01.\n\nWith CYP3A4 fm of 0.78, assuming 90% inhibition gives a victim AUCR of 3.36. For reversible inhibition by DDI-110, Ki,u of 1.8 uM gives R1 of 1.056 and an estimated gut concentration of 1,739 uM gives R1,gut of 967.18. Both screens warrant follow-up.\n\nReview co-medications and possible transporter interactions. Consider mechanistic modeling or clinical studies with itraconazole and oral midazolam. Document the evidence supporting each extrapolation.",
-      "usageNotesZh": "适用于所有口服小分子进入 Phase 1b/2 前的 ICH M12 静态 DDI 审查与伴随用药策略签核。"
+      "usageNotesZh": "在口服小分子药物进入 1b/2 期前，练习依据 ICH M12 解释静态 DDI 筛查结果，讨论合并用药限制。"
     }
   },
   "programDossier": {

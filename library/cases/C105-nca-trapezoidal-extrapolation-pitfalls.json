@@ -38,14 +38,14 @@
     "artifactType": "EMAIL",
     "sender": "Phase 1 Clinical Trial Manager & Junior PK Analyst",
     "recipient": "Clinical Pharmacologist, Bioanalytical Lead, Biostatistician",
-    "subject": "URGENT SRC PK DECK CHECK — NCA-105 Cohort 1–2 NCA Summary Ready, But Half-Life & %AUC_extrap Look Strange!",
+    "subject": "NCA-105 review of terminal half-life and extrapolated AUC in cohorts 1 and 2",
     "timestamp": "Wed 2:15 PM EST • FIH SAD Cohort 2 SRC Prep",
-    "urgencyTag": "NCA Method Audit",
-    "bodyEn": "Hi ClinPharm,\n\nWe need to lock the SAD Cohort 1 (10 mg) and Cohort 2 (20 mg) NCA tables tonight ahead of tomorrow's Safety Review Committee (SRC) meeting to approve escalating to 40 mg and finalizing the MAD QD dosing interval.\n\nOur CRO ran default software settings (Linear Trapezoidal Rule, automated 3-point lambda_z starting from 6 hr) on the 0–48 hr sampling schedule:\n- Reported t1/2 = 19.2 hr (Wait: our preclinical allometry predicted ~34–38 hr!)\n- Reported AUC_0-48 = 1,420 ng*hr/mL, AUC_0-inf = 2,150 ng*hr/mL -> %AUC_extrap = 34.0%!\n- Individual subject plots on semi-log scale show concentration is still curving downward between 6 hr and 12 hr (distribution phase), and the 48 hr concentration is still 38% of Cmax (well above LLOQ = 0.5 ng/mL).\n- Clinical Operations asks: 'Can we just accept these NCA numbers for SRC and keep the 48 hr clinic stay for Cohort 3–6 so we don't pay for outpatient Day 4–7 blood draws?'\n\nPlease advise immediately before we distribute the SRC deck!",
+    "urgencyTag": "终末相与 AUC 外推",
+    "bodyEn": "Hi ClinPharm,\n\nWe need to lock the SAD Cohort 1 (10 mg) and Cohort 2 (20 mg) NCA tables tonight ahead of tomorrow's Safety Review Committee (SRC) meeting to approve escalating to 40 mg and finalizing the MAD QD dosing interval.\n\nOur CRO ran default software settings (Linear Trapezoidal Rule, automated 3-point lambda_z starting from 6 hr) on the 0–48 hr sampling schedule:\n- Reported t1/2 = 19.2 hr (Wait: our preclinical allometry predicted ~34–38 hr)\n- Reported AUC_0-48 = 1,420 ng·h/mL, AUC_0-inf = 2,150 ng·h/mL -> %AUC_extrap = 34.0%.\n- Individual subject plots on semi-log scale show concentration is still curving downward between 6 hr and 12 hr (distribution phase), and the 48 hr concentration is still 38% of Cmax (well above LLOQ = 0.5 ng/mL).\n- Clinical Operations asks: 'Can we just accept these NCA numbers for SRC and keep the 48 hr clinic stay for Cohort 3–6 so we don't pay for outpatient Day 4–7 blood draws?'\n\nPlease advise immediately before we distribute the SRC deck.",
     "walkthroughZh": "单次递增剂量（SAD）研究的前两个队列分别接受了 10 mg 和 20 mg，团队拟将下一队列的剂量增至 40 mg。报告中，48 小时浓度为峰浓度的 38%，外推 AUC 占总 AUC 的 34%。请注意这两个百分比的分母不同。若浓度呈指数衰减，浓度–时间曲线在该段为凸函数，线性梯形法会高估面积，偏差大小取决于实际采样时间。若第 6 和第 12 小时仍处于分布相，将这些观测纳入终末相回归可能使表观半衰期偏短。请比较半衰期为 19.2 小时和 36 小时两种假设下的蓄积预测。",
     "assetProfile": [
       {
-        "label": "Asset & Modality",
+        "label": "Candidate and Modality",
         "value": "NCA-105 (Oral Cardiometabolic Small Molecule, BCS Class I, Linear Elimination)"
       },
       {
@@ -61,8 +61,8 @@
         "value": "Linear Trapezoidal Rule; %AUC_extrap = 34.0%; Auto λz (6–48 h) -> Apparent t1/2 = 19.2 hr"
       },
       {
-        "label": "True Mechanistic Signal",
-        "value": "Semi-Log Plot Shows Distribution Curvature 6–12 h; True Terminal t1/2 ≈ 34–38 hr (Predicted Accumulation R_ac ≈ 2.6×)"
+        "label": "Terminal phase hypothesis",
+        "value": "Curvature at 6–12 h may reflect distribution. A terminal half-life of 34–38 h is a hypothesis for assessing accumulation pending later samples."
       },
       {
         "label": "Regulatory Benchmark",
@@ -115,7 +115,7 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "仅作脚注披露，没有说明外推误差会如何影响据此作出的判断。",
         "scientificCritiqueZh": "本案的积分、终末选点和截尾问题会分别影响暴露和半衰期估计。若半衰期偏短，预测蓄积也可能偏低。",
-        "crossFunctionalImpactZh": "虽省下少量门诊抽血费，却埋下 MAD 稳态暴露超标与 Phase 1 关键 PK 数据后期返工的巨大隐患。"
+        "crossFunctionalImpactZh": "应比较增加门诊采样的费用与低估 MAD 稳态暴露的风险。若终末相信息不足，后续仍可能需要补充一期 PK 数据。"
       },
       {
         "id": "OPT_C",
@@ -199,7 +199,7 @@
         "task": {
           "id": "C105-E2",
           "simulatorType": "fih_sad_mad_escalation",
-          "startZh": "载入本案参数，确认 β 为 1、上限为 350 µg·h/mL，保留「2× 标准翻倍」。",
+          "startZh": "载入本案参数，确认 β 为 1、上限为 350 µg·h/mL，保留「剂量逐次加倍」。",
           "stepsZh": [
             "选「MAD Q24H」，把「消除半衰期 t1/2」调到 19 h，记录 R_ac 与首个超限队列。",
             "只把半衰期改回 36 h，再读两张卡。",
@@ -273,7 +273,7 @@
       },
       {
         "stepTitle": "第二步：向 SRC 呈递双轨数据视图并平滑推进 Cohort 3 爬坡",
-        "detailZh": "向 SRC 同时展示 Cohort 1–2 实测半对数浓度-时间图（直观暴露 6–12 h 分布相与 48 h 高残留浓度），使用截断 AUC_0-48 核对剂量比例性，按保守 36 h 预测半衰期提前预警 MAD 蓄积比，顺利放行 40 mg 单次爬坡。",
+        "detailZh": "向 SRC 展示前两个队列的个体半对数浓度–时间曲线，标出 6–12 h 可能仍处于分布相及 48 h 浓度仍高的情况。用 AUC₀–₄₈ 初步评估剂量比例性，按 36 h 假设半衰期估算 MAD 蓄积风险。本案经审查后进入 40 mg 单次给药队列。",
         "deliverable": "SRC Cohort 1–2 Corrected PK Diagnostic Package"
       },
       {
@@ -304,7 +304,7 @@
       },
       {
         "group": "Biostatistics",
-        "objectiveZh": "将 Linear-Up/Log-Down 与客观 λz 质控规则固化进 PK-SAP，打消统计师对事后调参的顾虑",
+        "objectiveZh": "在 PK 统计分析计划中预设上升段线性、下降段对数梯形积分法和终末斜率 λz 的质控标准。",
         "whatToSayEn": "Document the proposed integration method, terminal-point selection and review thresholds in the analysis plan before Cohort 3. Compare both methods on existing data and report sensitivity to the terminal fit.",
         "whyItWorksZh": "把方法纠偏锚定在「预先写明、全员统一、可复现的自动化判定规则」上，完全契合生物统计团队的合规底线。",
         "pitfallToAvoidZh": "绝不可对不同受试者随意套用不同积分方法或无理由手动剔除异常点，每条排除项必须留存电子审计追踪。"
@@ -321,7 +321,7 @@
       "title": "Standardized Noncompartmental Analysis (NCA) Quality Control & Protocol Sampling Memo",
       "templateType": "PK-SAP & SRC Technical Addendum",
       "contentEn": "MEMORANDUM — NCA METHODOLOGY & SAMPLING WINDOW REMEDIATION (NCA-105-101)\n\n1. Trapezoidal Integration Standard:\n   - All plasma concentration-time profiles shall be integrated using the Linear-Up / Log-Down trapezoidal method to improve integration over positive, approximately log-linear declines.\n\n2. Terminal Elimination Rate Constant (lambda_z) & Extrapolation QC Rules:\n   - Minimum 3 quantifiable concentrations post-Cmax within the log-linear terminal phase (visually verified on semi-log plots to exclude distribution curvature).\n   - Project screening criteria: Adjusted R2 >= 0.80, terminal span >= 1.5x estimated t1/2, and %AUC_extrap <= 20%.\n   - Any profile with %AUC_extrap > 20% (including Cohort 1-2 truncated at 48 hr) will undergo review of terminal fit, extrapolated parameters and their uncertainty; Cohort 1-2 SRC escalation will rely on truncated AUC_0-48 and Cmax.\n\n3. Cohort 3-6 Adaptive Sampling Extension:\n   - Retain 48-hour inpatient confinement; add outpatient PK draws at 72, 120, and 168 hr (~4.5x true t1/2) to drive %AUC_extrap < 10% and support accurate MAD accumulation forecasting.",
-      "usageNotesZh": "适用于所有 FIH SAD/MAD、BE 与 DDI 研究的 PK-SAP 审校与 CRO NCA 质控签核清单。"
+      "usageNotesZh": "以首次人体 SAD/MAD、BE 或 DDI 研究为例，练习审阅 PK 统计分析计划和核查 CRO 的 NCA 质控结果。"
     }
   },
   "programDossier": {

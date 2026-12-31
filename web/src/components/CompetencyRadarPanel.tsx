@@ -269,19 +269,19 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
 
           <div className="mt-2 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">{t("练习首答最优率", "Best choice on first attempt")}</div>
+              <div className="text-[10px] text-[#5f6368]">{t("首次作答选出最佳答案的比例", "Best answer on first attempt")}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#137333]">
                 {decisionStats.lifetimeAttempted > 0 ? `${decisionStats.firstAttemptAccuracyPct}%` : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">{t("最近作答最优率", "Best choice on latest attempt")}</div>
+              <div className="text-[10px] text-[#5f6368]">{t("最近作答选出最佳答案的比例", "Best answer on latest attempt")}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#1967d2]">
                 {decisionStats.totalAttempted > 0 ? `${decisionStats.accuracyPct}%` : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
-              <div className="text-[10px] text-[#5f6368]">{t('模拟盘完赛（最近', 'Campaigns completed (last')} {RUN_LIMIT}{t(' 局）', ')')}</div>
+              <div className="text-[10px] text-[#5f6368]">{t('研发模拟完成次数（最近', 'Campaigns completed (last')} {RUN_LIMIT}{t(' 局）', ')')}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#7627bb]">
                 {profile.campaignRuns.length} {t('局', 'runs')}
               </div>
@@ -296,7 +296,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1967d2]">
                 <Target className="h-4 w-4" />
-                {focusDim.hasEvidence ? t('已练习维度中的复习建议', "Suggested review") : t('建议起点', "Start here")} · {focusDim.labelZh}
+                {focusDim.hasEvidence ? t('已练习技能的复习建议', "Suggested review") : t('建议起点', "Start here")} · {focusDim.labelZh}
                 {focusDim.hasEvidence && t(`（当前 ${focusDim.score}/100）`, ` (${focusDim.score}/100)`)}
               </div>
               {focusDim.recommendedTrackId ? (
@@ -305,7 +305,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                   onClick={() => onOpenTrack(focusDim.recommendedTrackId!)}
                   className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0] hover:bg-[#e8f0fe]"
                 >
-                  {t("进入对应路线", "Open track")} <ArrowRight className="h-3 w-3" />
+                  {t("打开对应专题", "Open track")} <ArrowRight className="h-3 w-3" />
                 </button>
               ) : (
                 <button
@@ -313,7 +313,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                   onClick={onLaunchCampaign}
                   className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1967d2] ring-1 ring-[#dadce0] hover:bg-[#e8f0fe]"
                 >
-                  {t("开启模拟盘实战", "Start a campaign")} <ArrowRight className="h-3 w-3" />
+                  {t("开始研发模拟", "Start a campaign")} <ArrowRight className="h-3 w-3" />
                 </button>
               )}
             </div>
@@ -339,7 +339,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               </div>
             ) : (
               <p className="mt-2 text-xs text-[#444746]">
-                {t("建议在 Campaign War Room 中尝试不同模态竞品（如 CD3_TCE、GALNAC_SIRNA、RADIOLIGAND）并锁定终局战报以点亮第 6 维实战雷达。", "Try different modalities in a campaign, such as CD3_TCE, GALNAC_SIRNA or RADIOLIGAND. Finalize a report to record the sixth skill.")}
+                {t("在研发模拟中尝试不同类型的药物，如 CD3 双抗、GalNAc 偶联 siRNA 或放射性配体。确认最终报告后，系统会记录第六项技能的练习结果。", "Try a CD3 bispecific antibody, a GalNAc-conjugated siRNA or a radioligand in a campaign. Finalize the report to record your result for the sixth skill.")}
               </p>
             )}
           </div>
@@ -350,12 +350,12 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1f1f1f]">
                   <AlertTriangle className="h-3.5 w-3.5 text-[#b06000]" />
-                  {t("盲审待复盘错题", "Questions to review")} ({wrongItems.length})
+                  {t("待复习题目", "Questions to review")} ({wrongItems.length})
                 </span>
               </div>
               {wrongItems.length === 0 ? (
                 <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
-                  {t("当前暂无待复盘错题。在任意案例 Act 2 提交主决策或 4 项级联微决策后，非最优选项将自动收录于此便于定向回看。", "No questions to review yet. If you miss the best choice on the main decision or any of the four follow-up questions in step 2, it will appear here.")}
+                  {t("暂无待复习的题目。在案例第 2 幕回答主问题或 4 道后续问题时，如果未选出最佳答案，该题就会出现在这里。", "No questions to review yet. Questions appear here when you miss the best answer to the main question or one of the four follow-up questions in step 2.")}
                 </p>
               ) : (
                 <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
@@ -389,11 +389,11 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
 
             <div className="rounded-2xl border border-[#e8eaed] bg-white p-4">
               <div className="text-xs font-semibold text-[#1f1f1f]">
-                {t("最近模拟盘战绩", "Recent campaigns")} ({profile.campaignRuns.length})
+                {t("最近的研发模拟", "Recent campaigns")} ({profile.campaignRuns.length})
               </div>
               {profile.campaignRuns.length === 0 ? (
                 <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
-                  {t("完成任意一局 Campaign War Room 终局评审后，将在此自动记录评分等级、原型、PMR 数与随机种子。", "Complete a final campaign review to record the grade, archetype, PMR count and seed.")}
+                  {t("完成研发模拟的最终评审后，这里会记录成绩、药物类型、上市后研究要求（PMR）数量和随机种子。", "Complete a final campaign review to record the grade, archetype, PMR count and seed.")}
                 </p>
               ) : (
                 <div className="mt-2.5 max-h-36 space-y-1.5 overflow-y-auto pr-1">
@@ -404,7 +404,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
                     >
                       <div className="min-w-0 truncate">
                         <span className="font-mono font-semibold text-[#1f1f1f]">{run.codeName}</span>
-                        <span className="ml-1.5 text-[#5f6368]">Seed {run.seed}</span>
+                        <span className="ml-1.5 text-[#5f6368]">{t("种子", "Seed")} {run.seed}</span>
                       </div>
                       <span className="shrink-0 font-mono font-bold text-[#1967d2]">
                         {run.letterGrade} · {run.overallScore}{t('分',' pts')}

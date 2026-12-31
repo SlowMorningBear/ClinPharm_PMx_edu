@@ -40,7 +40,7 @@
     "recipient": "Principal Pharmacometrician & Phase 2b Protocol Team",
     "subject": "IMX-650 Phase 2b Dose-Finding Protocol Freeze: Pairwise Dunnett vs FDA Fit-for-Purpose MCP-Mod (5 Arms, N=50/arm)",
     "timestamp": "Wed 2:15 PM EST • Protocol Review Committee",
-    "urgencyTag": "Phase 2b SAP Lock",
+    "urgencyTag": "MCP-Mod 剂量探索",
     "bodyEn": "Team,\n\nWe need to lock the IMX-650 Phase 2b dose-ranging design (5 arms: Placebo, 10, 30, 100, 300 mg QD; N = 50/arm; primary endpoint Week 12 symptom score reduction, historical SD = 24 pts, clinically meaningful target delta = 11 pts).\n\nThe team is considering Dunnett comparisons against placebo or a prespecified set of dose-response contrasts. At 300 mg, gastrointestinal intolerance may cause early discontinuation. How sensitive is each design to a potential downturn in response?\n\nThe CMO is also considering a three-arm design with placebo, 100 and 300 mg. Please compare the information available for the rising part of the curve under the two designs. Describe how to calibrate multiplicity, address missing outcomes and quantify uncertainty before selecting a dose.",
     "walkthroughZh": "这项 5 臂试验每臂计划入组 50 例，目标差异为 11 分。若 300 mg 组有患者停药，观察到的疗效下降可能来自药理效应、数据缺失，或两者共同作用。请比较不同假设下各备选设计能识别的信号，并说明还需要哪些试验数据和校准步骤。第三幕先用效应较小的情景练习，再切换至本项目设定。",
     "assetProfile": [
@@ -87,7 +87,7 @@
         "quoteEn": "Why waste 100 patients on 10 mg and 30 mg if they might be sub-therapeutic? Put everyone into Placebo, 100 mg, and 300 mg so we definitely hit p < 0.05!",
         "subtextZh": "CMO 满脑子只想在 100/300 mg 上赢下 p<0.05 证明概念，忽略了 FDA EOP2 必问的「更低剂量是否同样有效」灵魂拷问。",
         "validConcernZh": "不希望在无效超低剂量上浪费过多入组时间与经费。",
-        "blindSpotZh": "若 ED50 在 30–35 mg 附近，仅保留 100 和 300 mg 会削弱对上升段及低剂量获益的识别。两点响应接近时，难以区分平台与折返。"
+        "blindSpotZh": "若 ED50 在 30–35 mg 附近，仅保留 100 和 300 mg 难以描述曲线上升段及低剂量获益。两组应答接近时，平台和高剂量疗效下降也较难区分。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -114,7 +114,7 @@
         "summaryZh": "追求三臂高样本量单点冲刺 p<0.05，放弃低剂量探索与曲线形态刻画。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "缺少 100 mg 以下的剂量数据，难以证明 100 mg 是最低有效或最优剂量。若 EOP2 后需补做 Phase 2b，可能延误 18 个月。",
-        "scientificCritiqueZh": "仅剩 2 个高活性剂量点完全无法拟合 Emax 拐点（ED50 不可辨识）；且若 300 mg 出现伞形下跌，反而会制造“剂量越高越差”的负面信号吓跑投资方。",
+        "scientificCritiqueZh": "若两个活性剂量都接近平台，ED50 的估计可能很不稳定。即使 300 mg 的应答较低，也要检查耐受性和失访情况，才能解释曲线为何下降。",
         "crossFunctionalImpactZh": "看似省了短期心思，实则把致命的剂量选择失误和 FDA 返工雷区埋进了昂贵的 Phase 3。"
       },
       {
@@ -123,7 +123,7 @@
         "summaryZh": "形式上保留 5 臂，却放弃 MCP-Mod 的前瞻主分析地位并改为揭盲后事后挑模型。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "Dunnett 可作为预设的多重比较策略。若在揭盲后选择拟合最佳的形状，需要将这部分标为探索性分析并评估选择偏倚。",
-        "scientificCritiqueZh": "浪费了 5 臂设计的跨剂量趋势信息量，既丢了前瞻功效又毁了统计严谨性。",
+        "scientificCritiqueZh": "逐组比较可能没有充分利用五个剂量组的趋势信息。应在预设候选曲线下比较检验功效和多重性控制。",
         "crossFunctionalImpactZh": "好药容易在 Phase 2b 遭遇假阴性冤死，或陷入冗长的事后分析监管拉锯战。"
       },
       {
@@ -132,8 +132,8 @@
         "summaryZh": "押注单一线性趋势并剔除高剂量不耐受停药受试者来人为拉高 300 mg 均值。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "若采用 ICH E9(R1) 的治疗策略估计目标，排除因毒性停药者会改变分析所回答的问题。若真实剂量–反应曲线呈伞形，线性趋势检验的把握度可能很低。",
-        "scientificCritiqueZh": "把高剂量不耐受脱落者踢出分析会制造虚假的高剂量线性上升幻觉，误导团队选定高毒性的 300 mg 进入 Phase 3 导致大溃败。",
-        "crossFunctionalImpactZh": "临床安全、统计与法规三方全面反对，FDA 审评直接拒绝采纳。"
+        "scientificCritiqueZh": "排除因高剂量不耐受而停药的患者，可能使疗效看起来随剂量持续增加，从而误选耐受性较差的 300 mg 用于 III 期。",
+        "crossFunctionalImpactZh": "临床、安全、统计与法规团队需预先约定如何随访停药者，并评估缺失结局对选量的影响。"
       }
     ]
   },

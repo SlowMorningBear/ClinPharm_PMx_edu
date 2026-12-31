@@ -40,7 +40,7 @@
     "recipient": "Principal Clinical Pharmacologist & CMX-750 IND Team",
     "subject": "URGENT Pre-IND Go/No-Go Gate: CMX-750 hERG Margin Only 14x Unbound (IC50 4.2 uM) — Kill Program or File IND?",
     "timestamp": "Mon 9:40 AM EST • Pre-IND Risk Review",
-    "urgencyTag": "Pre-IND Cardiac Hold Risk",
+    "urgencyTag": "早期心脏安全性",
     "bodyEn": "Team,\n\nWe just received the final manual patch-clamp hERG and PPB reports for CMX-750 (our oral small-molecule cardiometabolic candidate, projected human efficacious Cmax,total = 3.0 uM at 100 mg QD, human fu = 0.10 -> Cmax,u = 0.30 uM):\n\n1. Room-temperature screening hERG IC50 = 4.2 uM -> Unbound Redfern safety margin is only 14x (far below the 30x benchmark!). However, dog fu is 0.03 (3.3x tighter binding than human), and our GLP dog telemetry study showed NO QTc prolongation up to total dog Cmax = 12 uM (dog Cmax,u = 0.36 uM, barely 1.2x human Cmax,u!).\n2. Nonclinical Tox suggests filing the IND as-is and highlighting '4x total exposure coverage in dog telemetry with zero QTc signal', planning to wait until Phase 2b to run a standalone TQT study.\n3. Meanwhile, Portfolio Leadership is threatening to kill CMX-750 tomorrow unless Clinical Pharmacology presents an FDA-defensible quantitative de-risking plan under ICH E14/S7B Q&A that prevents an IND Clinical Hold.\n\nPlease bring a concrete Pre-IND & FIH SAD mitigation strategy to the 2 PM emergency review.",
     "walkthroughZh": "核查离子通道试验的温度、有效浓度和阳性对照，并评估犬体内游离暴露对预期人体暴露的覆盖程度。安排心电图（ECG）与 PK 配对采集，预先规定基线和时间效应的处理、心率校正方法及异常值处理规则。",
     "assetProfile": [
@@ -86,7 +86,7 @@
         "personaTitle": "VP Cardiometabolic Clinical Development",
         "quoteEn": "Our target population has diabetic cardiomyopathy and baseline QTc near 440 ms. If we put healthy volunteers at risk of Torsades in FIH SAD without airtight ECG gating, we could kill the program and hurt subjects.",
         "subtextZh": "临床 VP 对心血管代谢患者的基线 QTc 脆弱性高度警觉，要求 FIH 必须具备可量化的实时心脏安全护栏。",
-        "validConcernZh": "健康受试者没有预期治疗获益。需论证起始暴露、分批给药间隔、心电监测方案与暂停标准。",
+        "validConcernZh": "健康志愿者没有预期治疗获益。应说明选择起始暴露、分批给药间隔、心电监测方案和暂停标准的依据。",
         "blindSpotZh": "生理温度下的 hERG 复核、多通道数据及配对心电与 PK 采样可支持综合评估。能否以早期 C-QTc 分析替代专门 QT 研究，取决于数据质量、暴露覆盖及模型不确定性。"
       },
       {
@@ -94,8 +94,8 @@
         "personaTitle": "Senior Director Clinical Operations",
         "quoteEn": "Adding 24-hour continuous 12-lead Holter monitors with centralized triplicate ECG extraction to every SAD cohort adds $320K and 3 weeks to CRF setup. Can we just use standard bedside single ECGs at pre-dose and Tmax?",
         "subtextZh": "ClinOps 想省去中心化连续 Holter 的费用与建库耗时，提议用常规病房单次床旁心电图应付。",
-        "validConcernZh": "控制 Phase 1 CRO 预算和缩短 FIH 启动前建库周期。",
-        "blindSpotZh": "常规床旁单次 ECG 噪声极大（组内 SD 常达 12–15 ms），完全无法满足 ICH E14 浓度-QTc 建模的统计精度要求，省下 32 万美元的代价是后期被迫补做 350 万美元的独立 TQT 甚至因假阳性被迫退市。"
+        "validConcernZh": "临床运营团队希望控制 I 期外包费用，缩短首次人体试验前的数据库准备时间。",
+        "blindSpotZh": "若单次床旁 ECG 的组内标准差为 12–15 ms，按 ICH E14 开展浓度–QTc 分析时可能缺乏足够精度。评估节省 32 万美元的方案时，应考虑后续补做独立全面 QT 研究（TQT）可能需要的 350 万美元。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -113,7 +113,7 @@
         "summaryZh": "掩盖犬与人 3.3 倍蛋白结合漂移、直接带 14× 缺陷申报 IND 且在 SAD 使用低精度床旁心电图。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按游离暴露换算，犬遥测覆盖仅 1.2×，hERG 安全边际仅 14×。FDA 可能要求降低 FIH 最高剂量或补充证据，存在 IND 临床暂停风险。",
-        "scientificCritiqueZh": "床旁单次 ECG 测量误差大，既无法及时捕捉真实早期 QTc 延长信号，也完全无法产出可供 ICH E14 监管采信的 C-QTc 模型。",
+        "scientificCritiqueZh": "若每个时点只记录一次床旁 ECG，测量变异可能掩盖较小的 QTc 变化。参考 ICH E14，比较单次和重复记录下浓度–QTc 斜率及预测值的精度。",
         "crossFunctionalImpactZh": "看似省了 6 周 Pre-IND 准备时间，实则把整个项目推向临床暂停与数百万美元后期 TQT 返工的双重深渊。"
       },
       {
@@ -122,7 +122,7 @@
         "summaryZh": "仅凭室温初筛 hERG 边际 14× 一刀切砍掉临床前全部数据优异的先导化合物。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "30 倍是经验性筛查参考。应按 ICH E14/S7B 问答综合考虑体外试验质量、体内遥测和临床暴露，再判断是否终止。",
-        "scientificCritiqueZh": "室温筛选往往高估 hERG 阻滞效价且未校正药物槽液吸附；更关键的是忽略了该分子伴随 L 型钙通道 Cav1.2 抑制（IC50 ≈ 6.5 µM）可能产生动作电位时程自平衡（类维拉帕米效应）。",
+        "scientificCritiqueZh": "温度和槽液中的药物吸附都可能影响 hERG 阻滞效价估计，需实测有效浓度。该药还抑制 L 型钙通道 Cav1.2（IC50 约 6.5 µM），应评估对动作电位时程的净影响，不能假定两种作用相互抵消。",
         "crossFunctionalImpactZh": "损失 24 个月先发窗口与逾 $1,200 万临床前投入，团队士气受挫且未必能找到药效同样优异的备份分子。"
       },
       {
@@ -131,7 +131,7 @@
         "summaryZh": "比较高临床暴露时安慰剂校正的 QTc 变化与区间上界，并核查时滞、代谢物、心率校正及浓度覆盖。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "30 倍来自经验性 hERG 筛查，不能单独预测尖端扭转风险。犬遥测的目标覆盖倍数、样本量和随访须依试验灵敏度与药物特性论证。",
-        "scientificCritiqueZh": "原案 4.2/(3×0.10)=14 倍，面板 8/(3×0.12)=22.2 倍。两者均低于经验参照，但筛查试验质量和有效槽液浓度会影响解释。",
+        "scientificCritiqueZh": "原案的 hERG 安全倍数为 4.2/(3×0.10)=14，面板为 8/(3×0.12)≈22.2。两者均低于 30 倍经验参考值。解读时还需核查筛查试验质量和槽液中的有效浓度。",
         "crossFunctionalImpactZh": "报告高临床暴露时双侧 90% 区间上限，结合分析灵敏度和非临床资料解释 10 ms 参照。"
       },
       {
@@ -254,7 +254,7 @@
       {
         "language": "R (nlme/lme4)",
         "title": "ICH E14/S7B FIH SAD 浓度-QTc 线性混合效应建模与 90% CI 上限评估脚本",
-        "purposeZh": "以 8 µM 除以人游离峰浓度，对照 30 倍课堂参照。该面板没有 ECG 数据。 脚本中的参数为示例，须先核对与面板的差异。",
+        "purposeZh": "R 脚本用 4.2 µM 的 IC50 和 0.30 µM 的人体游离峰浓度算出 14 倍的 hERG 安全倍数。浓度–QTc 函数需另提供受试者 ECG 和浓度数据并调用，默认高临床浓度为 6 µM。面板的 IC50 为 8 µM，不能用面板生成 QTc 估计。",
         "code": "library(nlme)\n\n# Prespecified ICH E14/S7B C-QTc Linear Mixed-Effects Model for FIH SAD\n# Required columns: SUBJID, TRT (0=Placebo, 1=Active), TIME (factor), dQTcF, BL_QTcF, CONC_uM\n\nfit_cqtc <- function(dat, hces_conc_uM = 6.0) {\n  stopifnot(is.numeric(dat$TRT), all(dat$TRT %in% c(0, 1)))\n  dat$TIME <- factor(dat$TIME)\n  dat$BL_CEN <- dat$BL_QTcF - mean(dat$BL_QTcF, na.rm = TRUE)\n  \n  mod <- lme(\n    fixed  = dQTcF ~ TRT + TIME + BL_CEN + CONC_uM,\n    random = ~ 1 + CONC_uM | SUBJID,\n    data   = dat,\n    method = \"REML\",\n    control = lmeControl(opt = \"optim\")\n  )\n  \n  beta <- fixef(mod)\n  V    <- vcov(mod)\n  \n  # Delta-Delta QTcF at High Clinical Exposure Scenario (HCES = 2x therapeutic Cmax)\n  # ddQTcF(C) = beta_TRT + beta_CONC * C\n  L <- setNames(rep(0, length(beta)), names(beta))\n  L[\"TRT\"]     <- 1\n  L[\"CONC_uM\"] <- hces_conc_uM\n  \n  est  <- as.numeric(crossprod(L, beta))\n  se   <- sqrt(as.numeric(t(L) %*% V %*% L))\n  ub90 <- est + qnorm(0.95) * se\n  \n  list(\n    slope_ms_per_uM = round(beta[\"CONC_uM\"], 3),\n    ddQTcF_at_HCES  = round(est, 2),\n    UB90_ms         = round(ub90, 2),\n    upper_bound_below_10ms = (ub90 < 10.0)\n  )\n}\n\n# Quick diagnostic check on Redfern unbound safety margin\nherg_ic50_uM <- 4.2; cmax_total_uM <- 3.0; fu_h <- 0.10; fu_dog <- 0.03\ncat(sprintf(\"Human Cmax,u = %.2f uM | Redfern Margin = %.1fx | Unbound fu Shift = %.2fx\\n\",\n            cmax_total_uM * fu_h, herg_ic50_uM / (cmax_total_uM * fu_h), fu_h / fu_dog))"
       }
     ],
@@ -281,7 +281,7 @@
       },
       {
         "stepTitle": "比较定量情景",
-        "detailZh": "同步安排心电和 PK 采样，预先指定基线、时间效应、心率校正和异常值处理。",
+        "detailZh": "将 ECG 与相应的 PK 采样配对，预先规定基线、时间效应、心率校正和异常值处理方法。",
         "deliverable": "FIH SAD Protocol Cardiac Safety Section & Prespecified C-QTc SAP"
       },
       {
@@ -390,7 +390,7 @@
         "titleZh": "心电图前采血及进餐时间不一致对浓度–QTc 分析的影响",
         "titleEn": "Effects of drawing PK samples before ECGs and mismatched meal timing on the concentration–QTc baseline",
         "triggerContextZh": "FIH 第一队列操作演练时发现 CRU 护士计划在 2 h 时间点「先静脉采血、紧接着发放标准午餐、15 分钟后再录心电图」。静脉穿刺应激与进食后副交感神经波动可令心率骤升 12–18 bpm，导致 QTcF 人为漂移 6–9 ms，直接把原本阴性的 C-QTc 90% CI 上限推过 10 ms 红线！",
-        "downstreamCascadeZh": "C-QTc 90% 置信上限因操作噪声突破 10 ms 后，FDA IRT 将裁定 SAD 数据不可靠，强迫申办方在 Phase 2/3 斥资 $350 万补做独立 TQT 试验。",
+        "downstreamCascadeZh": "若测量变异使浓度–QTc 预测的双侧 90% 置信区间上限超过 10 ms，需复核数据质量及暴露覆盖。若证据不足，后续独立 TQT 研究的预计费用为 350 万美元。",
         "involvedGroups": [
           "Clinical Operations",
           "Clinical Development (MD)",

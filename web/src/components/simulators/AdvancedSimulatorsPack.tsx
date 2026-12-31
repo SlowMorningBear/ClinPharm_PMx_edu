@@ -80,7 +80,7 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="mb-1 text-xs font-semibold text-slate-700">{t('稳态游离药浓 vs MIC（1 个给药间隔）', 'Steady-state free concentration vs MIC over one interval')}</div>
+              <div className="mb-1 text-xs font-semibold text-slate-700">{t('一个给药间隔内的稳态游离药物浓度与 MIC', 'Steady-state free concentration vs MIC over one interval')}</div>
               <div className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={res.concSeries}>
@@ -143,7 +143,7 @@ export const LaiFlipFlopSimulator: React.FC<{ showDiary?: boolean }> = ({ showDi
           <Slider label={t('长效肌注剂量 (Q8W)', 'Long-acting IM dose (Q8W)')} value={inp.dose_mg} {...sliderDomains.lai_flipflop_tail.dose_mg} onChange={(v) => setInp((p) => ({ ...p, dose_mg: v }))} />
           <Slider label={t('储库慢释放半衰期 t1/2,abs', 'Depot release half-life t1/2,abs')} value={inp.absorptionHalfLife_days} {...sliderDomains.lai_flipflop_tail.absorptionHalfLife_days} onChange={(v) => setInp((p) => ({ ...p, absorptionHalfLife_days: v }))} />
           <Slider label={t('真实系统消除半衰期 t1/2,el', 'Systemic elimination half-life t1/2,el')} value={inp.eliminationHalfLife_days} {...sliderDomains.lai_flipflop_tail.eliminationHalfLife_days} onChange={(v) => setInp((p) => ({ ...p, eliminationHalfLife_days: v }))} />
-          <Slider label={t('蛋白校正 PA-IC90', 'Protein-adjusted IC90 (PA-IC90)')} value={inp.paIc90_ngMl} {...sliderDomains.lai_flipflop_tail.paIc90_ngMl} onChange={(v) => setInp((p) => ({ ...p, paIc90_ngMl: v }))} />
+          <Slider label={t('蛋白结合校正后的 IC90（PA-IC90）', 'Protein-adjusted IC90 (PA-IC90)')} value={inp.paIc90_ngMl} {...sliderDomains.lai_flipflop_tail.paIc90_ngMl} onChange={(v) => setInp((p) => ({ ...p, paIc90_ngMl: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
@@ -155,7 +155,7 @@ export const LaiFlipFlopSimulator: React.FC<{ showDiary?: boolean }> = ({ showDi
             <div className="mb-1 text-xs font-semibold text-slate-700">{t('长效注射 Q8W×', 'Long-acting injections Q8W ×')}{inp.nDosesBeforeStop} {t('后停药（第', 'then stop (no doses from day')} {inp.nDosesBeforeStop * 56} {t('天起不再给药） · 吸收半衰期', 'onward) · Absorption half-life')} {inp.absorptionHalfLife_days} {t('天', 'days')}</div>
             {showDiary && (
               <p className="mb-2 text-xs text-slate-600">
-                {t('第 0 天首次注射，末次在第', 'First dose on day 0, last on day')} {(inp.nDosesBeforeStop - 1) * 56}{t(' 天。长尾指标统计第', '. The tail counts daily readings from day')} {inp.nDosesBeforeStop * 56 + 1} {t('至', 'to')} {inp.nDosesBeforeStop * 56 + 300}{t(' 天的逐日读数。曲线每 7 天显示一个点，不用于直接计数。', '. The weekly plot cannot reproduce the daily count.')}
+                {t('第 0 天首次注射，末次在第', 'First dose on day 0, last on day')} {(inp.nDosesBeforeStop - 1) * 56}{t(' 天。长尾指标统计第', '. The tail counts daily readings from day')} {inp.nDosesBeforeStop * 56 + 1} {t('至', 'to')} {inp.nDosesBeforeStop * 56 + 300}{t(' 天的逐日读数。图中每 7 天取一个点，无法直接从图上数出天数。', '. The plot shows only weekly values, so you cannot count these days directly from the curve.')}
               </p>
             )}
             <div className="h-56">
@@ -351,7 +351,7 @@ export const FcrnIggQspSimulator: React.FC = () => {
                 onClick={() => setInp((p) => ({ ...p, regimen: r }))}
                 className={`flex-1 rounded-lg px-2 py-2 text-xs font-bold ${inp.regimen === r ? 'bg-pharma-700 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200'}`}
               >
-                {r === 'CYCLIC_4QW_Q8W' ? t('周期性 4QW', '4 weekly doses per 8-week cycle') : t('持续 Q2W 维持', 'Continuous Q2W')}
+                {r === 'CYCLIC_4QW_Q8W' ? t('每 8 周一个周期，前 4 周每周给药一次', '4 weekly doses per 8-week cycle') : t('持续每 2 周给药一次', 'Every 2 weeks without a break')}
               </button>
             ))}
           </div>
@@ -360,8 +360,8 @@ export const FcrnIggQspSimulator: React.FC = () => {
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
-            <KpiCard label={t('最大 IgG 降幅 (Nadir)', 'Maximum IgG reduction')} value={`-${res.nadirIggReductionPct}%`} tone="emerald" sub={t('112 天内最大降幅', 'Largest decline over 112 days')} />
-            <KpiCard label={t('Day 56 IgG 降幅', 'Day 56 IgG reduction')} value={`-${res.day56IggReductionPct}%`} tone="indigo" sub={t('给药前的时间点', 'Pre-dose value')} />
+            <KpiCard label={t('IgG 最大降幅', 'Maximum IgG reduction')} value={`-${res.nadirIggReductionPct}%`} tone="emerald" sub={t('112 天内最大降幅', 'Largest decline over 112 days')} />
+            <KpiCard label={t('第 56 天 IgG 降幅', 'Day 56 IgG reduction')} value={`-${res.day56IggReductionPct}%`} tone="indigo" sub={t('给药前读数', 'Predose value')} />
             <KpiCard label={t('16 周平均 IgG 降幅', '16-week mean IgG reduction')} value={`-${res.timeAveragedReductionPct}%`} tone="emerald" sub={t('总 IgG 降幅的时间均值', 'Time-averaged decline in total IgG')} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -411,7 +411,7 @@ export const CnsBbbPetRoSimulator: React.FC = () => {
             <KpiCard label={t('朴素 CSF 预测 RO', 'Occupancy using CSF as a proxy')} value={`${res.naiveCsfRoPct}%`} tone="indigo" sub={inp.csfToPlasmaRatio === inp.kpUuBrain ? t('与脑内模型相同', 'Matches brain model') : inp.csfToPlasmaRatio > inp.kpUuBrain ? t('高于脑内模型', 'Above brain model') : t('低于脑内模型', 'Below brain model')} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-1 text-xs font-semibold text-slate-700">{t('血浆游离浓度 vs 模型脑 RO（实线）vs CSF 估算 RO（虚线）', 'Brain receptor occupancy by free plasma concentration. Solid line for brain tissue, dashed for CSF.')}</div>
+            <div className="mb-1 text-xs font-semibold text-slate-700">{t('脑受体占有率随血浆游离药物浓度的变化。实线为脑组织模型值，虚线为脑脊液估算值。', 'Brain receptor occupancy versus unbound plasma concentration. The solid line shows the brain model and the dashed line shows the CSF estimate.')}</div>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={res.roCurve}>
@@ -447,15 +447,15 @@ export const BlqM3TvcSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
-          <Slider label={t('终末相 BLQ 缺失比例', 'Terminal observations below the quantification limit')} value={inp.blqFractionPct} {...sliderDomains.blq_m3_tvc_bias.blqFractionPct} onChange={(v) => setInp((p) => ({ ...p, blqFractionPct: v }))} />
-          <Slider label={t('真实消除半衰期 t1/2', 'True elimination half-life t1/2')} value={inp.trueHalfLife_hr} {...sliderDomains.blq_m3_tvc_bias.trueHalfLife_hr} onChange={(v) => setInp((p) => ({ ...p, trueHalfLife_hr: v }))} />
-          <Slider label={t('恶病质-高清除率反向因果混杂强度', 'Confounding by cachexia and high clearance')} value={inp.cachexiaClConfoundingStrength} {...sliderDomains.blq_m3_tvc_bias.cachexiaClConfoundingStrength} onChange={(v) => setInp((p) => ({ ...p, cachexiaClConfoundingStrength: v }))} />
+          <Slider label={t('终末相低于定量下限的观测比例', 'Fraction of terminal observations below the limit of quantification')} value={inp.blqFractionPct} {...sliderDomains.blq_m3_tvc_bias.blqFractionPct} onChange={(v) => setInp((p) => ({ ...p, blqFractionPct: v }))} />
+          <Slider label={t('真实消除半衰期', 'True elimination half-life')} value={inp.trueHalfLife_hr} {...sliderDomains.blq_m3_tvc_bias.trueHalfLife_hr} onChange={(v) => setInp((p) => ({ ...p, trueHalfLife_hr: v }))} />
+          <Slider label={t('恶病质与高清除率所致的混杂程度', 'Confounding by cachexia and high clearance')} value={inp.cachexiaClConfoundingStrength} {...sliderDomains.blq_m3_tvc_bias.cachexiaClConfoundingStrength} onChange={(v) => setInp((p) => ({ ...p, cachexiaClConfoundingStrength: v }))} />
         </div>
         <div className="space-y-4 lg:col-span-8">
           <div className="grid gap-3 min-[480px]:grid-cols-3">
-            <KpiCard label={t('M1 丢弃 BLQ 误估 t1/2', 'Illustrative M1 half-life after excluding BLQ data')} value={`${res.m1DropHalfLife_hr} h`} tone="rose" sub={t(`高估偏差 +${res.m1BiasPct}%!`, `Overestimate +${res.m1BiasPct}%`)} />
-            <KpiCard label={t('Beal M3 似然法 t1/2', 'Illustrative M3 half-life')} value={`${res.m3LikelihoodHalfLife_hr} h`} tone="emerald" sub={t(`真值 ${inp.trueHalfLife_hr} h（公式演示，未拟合）`, `True value ${inp.trueHalfLife_hr} h (formula only, no fit)`)} />
-            <KpiCard label={t('OS HR（Q4/Q1）未校正值与假设校正值', 'OS HR (Q4 vs Q1), naive and assumed adjusted')} value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub={t('校正值固定为 0.94，未拟合生存数据', 'Adjusted value fixed at 0.94 without fitting survival data')} />
+            <KpiCard label={t('M1 剔除 BLQ 数据后的半衰期（示意）', 'Illustrative M1 half-life after excluding BLQ data')} value={`${res.m1DropHalfLife_hr} h`} tone="rose" sub={t(`高估 ${res.m1BiasPct}%`, `Overestimated by ${res.m1BiasPct}%`)} />
+            <KpiCard label={t('M3 似然法的半衰期（示意）', 'Illustrative half-life for the M3 likelihood method')} value={`${res.m3LikelihoodHalfLife_hr} h`} tone="emerald" sub={t(`真值 ${inp.trueHalfLife_hr} h（公式演示，未拟合）`, `True value ${inp.trueHalfLife_hr} h (formula only, no fit)`)} />
+            <KpiCard label={t('总生存期风险比（Q4 对 Q1）的未校正值与假设校正值', 'Overall survival hazard ratio (Q4 vs Q1), unadjusted and assumed adjusted')} value={`${res.naiveQ4VsQ1OsHr} → ${res.adjustedQ4VsQ1OsHr}`} tone="indigo" sub={t('校正值固定为 0.94，未拟合生存数据', 'Adjusted value fixed at 0.94 without fitting survival data')} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-xs font-semibold text-slate-700">{t('按免疫治疗暴露四分位分组的中位 OS（月）：未校正示意（红）vs 假设平台（绿）', 'Median OS (months) by immunotherapy exposure quartile. Red for unadjusted values, green for the assumed plateau.')}</div>

@@ -35,7 +35,7 @@ export const SirnaPkPdSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('360 天模拟中，右轴表示血浆浓度，左轴表示 LDL-C 相对基线的变化。 每次输入的血浆脉冲只计算到第 5 天。图中每 3 天和输入日取点，不能由曲线判断何时低于定量限。', 'Over 360 days, the right axis shows plasma concentration and the left shows LDL-C change from baseline. Plasma pulses are modeled for only 5 days per dose. The plot samples every third day and on dosing days, so it cannot establish when levels fall below the limit of quantification.')}
+          {t('模拟期为 360 天。右轴显示血浆浓度，左轴显示 LDL-C 相对基线的变化。模型仅计算每次给药后 5 天内的血浆浓度脉冲。图中每 3 天及给药当天取点，无法据此判断浓度何时低于定量下限。', 'Over 360 days, the right axis shows plasma concentration and the left shows LDL-C change from baseline. Plasma pulses are modeled for only 5 days per dose. The plot samples every third day and on dosing days, so it cannot establish when levels fall below the limit of quantification.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_SIRNA))}
@@ -76,15 +76,15 @@ export const SirnaPkPdSimulator: React.FC = () => {
               onChange={(e) => setInp((p) => ({ ...p, includeMonth3Booster: e.target.checked }))}
               className="h-4 w-4 rounded accent-pharma-600"
             />
-            {t('加入 Day 90 负荷针，维持间隔从该日起算', 'Include the month 3 loading dose and count maintenance intervals from day 90')}
+            {t('增加第 90 天的负荷剂量，并从当天起计算维持给药间隔', 'Include the day 90 loading dose and count maintenance intervals from that day')}
           </label>
         </div>
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <KpiCard label={t('血浆峰浓度', 'Peak plasma concentration')} value={`${res.plasmaCmax_ngMl} ng/mL`} tone="slate" sub={t(`模型半衰期 ${inp.plasmaHalfLife_hr} 小时`, `Modeled half-life ${inp.plasmaHalfLife_hr} hours`)} />
-            <KpiCard label={t('Day 180 LDL-C 变化', 'LDL-C change at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('第 180 天相对基线', 'Measured against the initial baseline')} />
-            <KpiCard label={t('Day 360 LDL-C 变化', 'LDL-C change at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('第 360 天相对基线', 'Measured against the initial baseline')} />
+            <KpiCard label={t('第 180 天 LDL-C 变化', 'LDL-C change at day 180')} value={`-${res.day180LdlReductionPct}%`} tone="emerald" sub={t('相对初始基线', 'Relative to baseline')} />
+            <KpiCard label={t('第 360 天 LDL-C 变化', 'LDL-C change at day 360')} value={`-${res.day360LdlReductionPct}%`} tone="indigo" sub={t('相对初始基线', 'Relative to baseline')} />
             <KpiCard label={t('LDL-C 时间平均变化', 'Time-averaged LDL-C change')} value={`-${res.timeAveragedLdlReductionPct}%`} tone="emerald" sub={t('第 30 至 360 天的平均变化', 'Mean change over days 30–360')} />
           </div>
 

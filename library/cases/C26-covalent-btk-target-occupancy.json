@@ -41,7 +41,7 @@
     "recipient": "Clinical Pharmacology Lead, Hematology Medical Director, DMPK Lead, Commercial Lead",
     "subject": "BTK-320 Phase 1b/2 Dose & Schedule Selection: 3-Hour Plasma t1/2, 100% PBMC Occupancy, Yet Lymph Node Trough Drops to 86% on 160 mg QD vs 99% on 160 mg BID!",
     "timestamp": "Thu 11:00 AM EST • EOP1 Dose Optimization Review",
-    "urgencyTag": "Project Optimus Schedule Decision",
+    "urgencyTag": "BTK 占有率",
     "bodyEn": "Translational PK/PD Readout — BTK-320 (Covalent Cys481 BTK Inhibitor) in R/R MCL & CLL:\n\n1. Extreme PK/PD Decoupling: Plasma elimination t1/2 is only ~3.0 hours, so pre-dose plasma trough concentrations at 24h (QD) are <1 nM (below cellular IC50!). Yet paired PBMC assays show median 99%–100% covalent BTK occupancy at trough across 160 mg QD, 320 mg QD, and 160 mg BID.\n\n2. Tissue Sanctuary Divergence (Paired Lymph Node Biopsies, N=24): In rapidly proliferating malignant lymph nodes—where de novo BTK protein resynthesis is ~2× faster than quiescent peripheral blood lymphocytes (t1/2,resyn ~18h vs ~36h)—steady-state trough BTK occupancy separated cleanly:\n   • 160 mg QD: Median LN trough occupancy = 86% (range 68%–94%)\n   • 320 mg QD: Median LN trough occupancy = 95% (range 87%–100%), but highest Cmax (+85% vs 160 mg BID) with a mild uptick in Grade 1–2 bruising/rash\n   • 160 mg BID: Median LN trough occupancy = 99% (range 95%–100%), lower Cmax, matching daily AUC of 320 mg QD (~2,100 ng·h/mL)\n\nCommercial wants 160 mg QD (or 320 mg QD) to beat BID adherence; Oncology Medical wonders if we even need 320 mg total daily dose given 100% PBMC occupancy at 160 mg QD!",
     "walkthroughZh": "不可逆共价 BTK 抑制剂 BTK-320 的血浆半衰期为 3 小时，给药 24 小时后血药浓度已接近零，各剂量组外周血单个核细胞（PBMC）中的 BTK 占有率却均达 100%。24 例配对淋巴结活检显示，增殖活跃的肿瘤细胞中 BTK 再合成速度是静息外周血细胞的两倍，半衰期分别为 18 和 36 小时。160 mg QD 时淋巴结 BTK 谷值占有率为 86%，部分患者低至 68%。160 mg BID 和 320 mg QD 时分别为 99% 和 95%，但后者的 Cmax 高出 85%。哪些方案值得开展随机比较？",
     "assetProfile": [
@@ -107,7 +107,7 @@
         "summaryZh": "针对 3 小时短血浆半衰期，通过大幅提高日总剂量延长血浆有效覆盖时长，力求在所有快增殖淋巴结亚组实现血药与占有率双重冗余保障。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "160 mg BID 的淋巴结谷时中位占有率为 99%。继续增量 50% 前，应说明低占有率患者能否获得额外获益，并核查高暴露下的出血、房颤和胃肠道风险。",
-        "scientificCritiqueZh": "把可逆竞争性抑制剂“血浆谷浓度 > IC50”的陈旧教条错误套用在不可逆共价抑制剂上，完全忽视共价灭活的 PK/PD 解耦本质。",
+        "scientificCritiqueZh": "共价结合可使 BTK 抑制作用持续到血药浓度下降之后。应结合靶蛋白再合成速度和组织占有率评价给药间隔，不能仅以血浆谷浓度是否超过 IC50 判断。",
         "crossFunctionalImpactZh": "丧失二代 BTK 抑制剂的核心高选择性低房颤差异化优势。"
       },
       {
@@ -125,7 +125,7 @@
         "summaryZh": "认为 3 小时原生半衰期是方案设计的根本瓶颈，决定先通过口服控释制剂拉平血浆曲线、延长表观消除半衰期后再统一推进每日一次缓释片临床开发。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "监管路径虽可行，但无必要地中断临床研发长达一年以上，且共价药物缓释低峰（极低 Cmax）反而可能削弱单次脉冲驱动的瞬时共价灭活速率（kinact/KI）并增加肠道首过 CYP3A 降解损失。",
-        "scientificCritiqueZh": "未能认识到不可逆共价药其实极度适配“短脉冲高吸收 + 慢靶点周转”的速释（IR）特征；过度拉平缓释曲线不仅多此一举，甚至可能因峰浓过低降低共价结合效率。",
+        "scientificCritiqueZh": "若靶点周转较慢，速释制剂的短暂暴露也可能维持共价抑制。比较缓释和速释时需评估组织暴露、结合速率及靶蛋白再合成，不能单凭峰浓度判断。",
         "crossFunctionalImpactZh": "拖慢管线进度 14–18 个月，丧失竞争窗口。"
       }
     ]
@@ -262,7 +262,7 @@
         "deliverable": "CYP3A DDI & Hepatic Impairment Covalent Dose Adjustment PBPK Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "对照真实先例 「Imbruvica (ibrutinib, NDA 205552)」 与 「Brukinsa (zanubrutinib, NDA 213217)」：FDA 临床药理审评官在审评共价抑制剂（BTK、EGFR、KRAS G12C 等）时，极其看重两点：（1）是否用经淬灭验证的真实病灶组织（如淋巴结活检）而非仅外周血 PBMC 支撑靶点占有率；（2）QD 与 BID 的选择是否用稳态日 AUC、组织谷值占有率及 Cmax 脱靶安全性（如房颤/皮疹）做了充分权衡。只要随机桥接证明 160 mg BID 与 320 mg QD 的临床安全与疗效高度一致，FDA 同样愿意在 USPI 批准灵活的双可选方案！",
+    "fdaNegotiationDynamicsZh": "参考 Imbruvica（ibrutinib，NDA 205552）和 Brukinsa（zanubrutinib，NDA 213217），评估淋巴结等病变组织样本的淬灭方法及占有率测量可靠性。仅用 PBMC 可能不足。比较每日一次和两次给药的稳态日 AUC、组织谷值占有率及可能与峰浓度有关的房颤、皮疹等风险。若随机资料支持 160 mg BID 与 320 mg QD 获益风险相近，可讨论两种方案能否写入说明书。",
     "relatedPrecedentIds": [
       "P24-IBRUTINIB-ZANUBRUTINIB-BTK",
       "P01-SOTORASIB"
@@ -363,13 +363,13 @@
               "id": "OPT_B",
               "label": "建立外周血 vs 增殖淋巴结不对称 BTK 周转共价失活模型，在严格防离体共价结合淬灭 SOP 下用配对淋巴结活检淘汰 160 mg QD，将剂量优化聚焦于稳态淋巴结占有率 ≥95% 的 160 mg BID 与 320 mg QD",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准复刻 Zanubrutinib（NDA 213217）从 PBMC 走向肿瘤淋巴结微环境定标的核心洞见：用机理靶点周转模型定量解释 3 小时短血浆半衰期与组织特异性占位差异，果断放弃 160 mg QD，确保长期深层 BCR 封锁。"
+              "rationaleZh": "参考 Zanubrutinib（NDA 213217），用靶点周转模型解释血浆半衰期仅 3 小时而 BTK 占有仍能维持的原因。比较 PBMC 与淋巴结的谷值占有率，评估 160 mg 每日一次能否持续抑制 B 细胞受体通路。"
             },
             {
               "id": "OPT_C",
               "label": "为了追求血浆谷浓度始终维持在 IC90 以上，把日总剂量加码至 320 mg BID（640 mg/天）或改用 TID 每日三次给药",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "完全误解不可逆共价药物的 PK/PD 解耦本质，160 mg BID 已实现 99% 淋巴结谷值占有率，强行加倍至 640 mg/天毫无靶点增益却急剧拉高脱靶出血、房颤与中性粒细胞减少毒性。"
+              "rationaleZh": "共价抑制剂的血浆浓度与药效可不同步。160 mg 每日两次时淋巴结谷值占有率中位数已达 99%，日剂量增至 640 mg 的额外靶点获益可能有限，却需关注出血、房颤和中性粒细胞减少。"
             }
           ]
         },
@@ -418,7 +418,7 @@
               "id": "OPT_C",
               "label": "在 Phase 1b/2 开展 1:1 随机 160 mg BID vs 320 mg QD 队列（每臂 n≈40，监测淋巴结占有率、Cmax-脱靶安全及早期血压/ECG/出血事件）：选 160 mg BID（最低 Cmax 最佳心脏安全）为主 III 期方案，并在证实 AUC/安全/占有率 ≥94% 匹配后参照 Brukinsa 同步争取 USPI 双方案灵活性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "将科学严谨性与商业灵活性完美统一：主 III 期以 160 mg BID 保住最深淋巴结封锁与最低 Cmax 脱靶心血管安全（赢下头对头核心卖点），同时借随机 PK/TO 桥接复刻 Brukinsa NDA 213217 路径保留 320 mg QD 说明书选项满足依从性需求。"
+              "rationaleZh": "III 期采用 160 mg 每日两次，以维持淋巴结靶点占有率，并降低可能影响心血管安全性的峰浓度。参考 Brukinsa（NDA 213217），通过随机 PK 和占有率比较，评估能否同时提供 320 mg 每日一次的选择。"
             }
           ]
         },
@@ -510,7 +510,7 @@
               "id": "OPT_B",
               "label": "在 NDA 递交前完成盐型商业片剂关键 BE + 拉贝拉唑 PPI 共服 + 高脂餐效应 + PBMC BTK 占有率同步桥接研究，辅以共价 PK/TO 模型证明餐后 Cmax 轻降不影响靶点饱和，直接携无 PPI 禁忌商业片剂申报",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美复刻 Acalabrutinib 马来酸盐片剂（NDA 216387 / ELEVATE-PLUS）的教科书级监管成功，且将改良前置到首轮 NDA 递交前，一次性省去上市后换剂型市场教育成本与潜在用药差错。"
+              "rationaleZh": "参考 Acalabrutinib 马来酸盐片（NDA 216387，ELEVATE-PLUS）。若在首次申报前完成剂型变更，可能减少上市后切换剂型所需的培训和用药差错。"
             },
             {
               "id": "OPT_C",
