@@ -38,14 +38,14 @@
     "artifactType": "TEAM_DECK",
     "sender": "VP Radiopharmaceutical Development & Nuclear Medicine Lead",
     "recipient": "Principal Pharmacometrician & Radiation Dosimetry Strategist",
-    "subject": "RLT-855 Pre-IND Fork: Skip Human Microdosing & Start Directly at Pluvicto-Like 7.4 GBq Lu-177 vs Exploratory IND Theranostic Pb-203/Ga-68 Dosimetry Lead-In",
+    "subject": "RLT-855 organ dosimetry before a proposed 7.4 GBq first dose of Lu-177",
     "timestamp": "Thu 10:15 AM EST • RPT Program Strategy Board",
-    "urgencyTag": "Pre-IND Go/No-Go",
-    "bodyEn": "Colleagues,\n\nWe are finalizing the US Pre-IND package for RLT-855, a novel renal-cleared (~80% renal excretion) tumor-targeting peptide chelator engineered for dual theranostic pairing: Ga-68 / Pb-203 for diagnostic PET/SPECT imaging, and Lu-177 (beta, T1/2,phys = 159.5 hr) followed by Pb-212 (alpha, T1/2,phys = 10.6 hr, RBE ~5) for therapy.\n\nA sharp divide has opened before our FDA meeting:\n1. Commercial & Clinical MD want to skip human microdosing dosimetry completely and jump straight into therapeutic FIH with Lu-177-RLT-855 at 7.4 GBq Q6W x 6 cycles (copying Pluvicto's approved regimen) based on mouse biodistribution predicting 0.38 Gy/GBq kidney dose (~17 Gy total across 6 cycles, below the 23 Gy EBRT kidney benchmark).\n2. Medical Physics & Clinical Pharmacology sound a loud alarm:\n   - Human proximal tubular megalin/cubilin reabsorption and salivary-gland target expression routinely make human renal biological half-life (T1/2,biol) 2x–3x longer than mouse! If true human kidney absorbed dose is 0.80–1.0 Gy/GBq (not 0.38), a blind 7.4 GBq x 6 regimen dumps 35–44 Gy into kidneys — causing delayed irreversible radiation nephropathy at Month 9 that a 28-day Phase 1 DLT window will completely miss!\n   - Worse, many elderly cancer patients have moderate renal impairment (CLcr 40–50 mL/min), prolonging T1/2,eff and pushing red marrow toward the 2.0 Gy cap.\n   - Moreover, our Pb-212 alpha follow-on shares the EXACT same peptide ligand, so human Pb-203 SPECT/CT microdosing (<100 ug cold mass under FDA Exploratory IND) can de-risk BOTH Lu-177 and Pb-212 organ dosimetry in 12 weeks!\n\nWhat quantitative FIH entry strategy should we champion to the board and FDA?",
+    "urgencyTag": "核素显像与剂量学",
+    "bodyEn": "Colleagues,\n\nWe are preparing the US pre-IND package for RLT-855, a tumor-targeting peptide chelator with about 80% renal excretion. We are considering Ga-68 PET and Pb-203 SPECT for imaging, Lu-177 for beta therapy (physical half-life 159.5 h) and a later Pb-212 program (physical half-life 10.6 h, assumed RBE 5).\n\nThe clinical and commercial teams propose starting Lu-177-RLT-855 at 7.4 GBq every 6 weeks for 6 cycles, citing Pluvicto. A mouse-based kidney dose coefficient of 0.38 Gy/GBq predicts approximately 17 Gy in total, below the external beam comparison value of 23 Gy.\n\nMedical physics and clinical pharmacology want to examine tubular reabsorption, salivary gland uptake and delayed injury. What if human renal biological half-life is 2–3 times the mouse estimate? At 0.80–1.0 Gy/GBq, six cycles would deliver about 35–44 Gy to the kidneys. A 28-day DLT window would miss late effects appearing at month 9. Assess the effect of creatinine clearance of 40–50 mL/min on residence time and compare estimated marrow dose with the 2 Gy case benchmark.\n\nThe group proposes a 12-week exploratory Pb-203 SPECT/CT study with <100 µg of ligand. Which findings could inform Pb-212 dosimetry and what additional evidence would Lu-177 require?",
     "walkthroughZh": "在拟用的配体质量和辐射负担下，探索性显像能回答哪些问题？示踪剂能否代表治疗用核素在体内的行为？分别估计各源器官的时间积分活度，选取相应的核素特异性 S 值，并说明对物理半衰期、组织分布和衰变子体的假设。",
     "assetProfile": [
       {
-        "label": "Asset & Theranostic Pair",
+        "label": "Candidate and Theranostic Pair",
         "value": "RLT-855 Peptide Chelator • Imaging: Ga-68 / Pb-203 • Therapy: Lu-177 (β) / Pb-212 (α)"
       },
       {
@@ -53,16 +53,16 @@
         "value": "~80% Renal Excretion + Proximal Tubular Reabsorption (High Kidney Exposure Risk)"
       },
       {
-        "label": "Mouse vs Human Translation Trap",
-        "value": "Mouse Pred = 0.38 Gy/GBq vs Potential Human Megalin Retention = 0.80–1.0 Gy/GBq (2.5×)"
+        "label": "Kidney dose coefficient",
+        "value": "Mouse-based prediction 0.38 Gy/GBq. The case explores 0.80–1.0 Gy/GBq if human tubular retention is higher."
       },
       {
-        "label": "Organ Absorbed Dose Caps",
-        "value": "Kidney EBRT Reference ~23 Gy (Low-Dose-Rate RPT Watchline) • Red Marrow ~2.0 Gy"
+        "label": "Organ dose reference values",
+        "value": "Case benchmarks of 23 Gy to kidneys and 2 Gy to red marrow. Assess applicability to the radionuclide, dose rate and clinical population."
       },
       {
-        "label": "Alpha-Emitter Upgrade Horizon",
-        "value": "Pb-212 (t1/2,phys = 10.6 hr, RBE ≈ 5; Delpassand JNM 2022 Pb-212-DOTAMTATE FIH)"
+        "label": "Pb-212 assumptions",
+        "value": "Physical half-life 10.6 h. An RBE of 5 is illustrative. Compare the Pb-212-DOTAMTATE FIH report (Delpassand, JNM 2022)."
       },
       {
         "label": "Governing Regulatory Frameworks",
@@ -79,7 +79,7 @@
         "quoteEn": "Pluvicto and Lutathera proved 7.4 GBq Q6W works. If we insert a separate imaging microdose lead-in, won't we lose 6 months before treating our first therapeutic patient?",
         "subtextZh": "临床总监担心加做微剂量显像导引拖慢首次治疗给药（FPI）时间表，倾向直接照搬已上市 Lu-177 药物固定活度。",
         "validConcernZh": "研发速度与早期获得初步 PSA/RECIST 抗肿瘤信号对核药融资至关重要。",
-        "blindSpotZh": "忽视了每种多肽配体的肾小管亲和力天差地别——盲搬 Pluvicto 7.4 GBq 一旦导致人实测肾脏 0.9 Gy/GBq，FDA 要么在 IND 阶段直接 Clinical Hold，要么在第 9 个月爆发迟发性不可逆肾衰竭直接判处项目死刑。"
+        "blindSpotZh": "不同肽配体与肾小管的结合能力可能不同。若本品的肾脏吸收剂量系数为 0.9 Gy/GBq，套用 Pluvicto 的 7.4 GBq 给药活度前，需核算累积肾脏剂量，并考虑第 9 个月才出现肾损伤的情景。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -106,7 +106,7 @@
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "探索性 IND 的微剂量显像路径不免除辐射风险评估。肾 23 Gy 和骨髓 2 Gy 是本案比较值，不能把外照射经验直接移作各类放射性药物的耐受上限。",
         "scientificCritiqueZh": "在独立单指数清除下，物理与生物衰变常数相加。以注入活度乘驻留时间得到时间积分活度，再乘相应 S 值才得到 Gy。",
-        "crossFunctionalImpactZh": "按疗程逐次更新肾与骨髓剂量及其不确定性，评估肾功能、既往治疗和累积毒性。"
+        "crossFunctionalImpactZh": "每个疗程后更新肾脏和骨髓吸收剂量及其不确定性估计，结合肾功能、既往治疗和累积毒性评估风险。"
       },
       {
         "id": "OPT_B",
@@ -114,8 +114,8 @@
         "summaryZh": "照搬已上市药物固定 7.4 GBq 活度盲打，跳过人体剂量学并仅靠血肌酐事后兜底。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "参照 FDA 2025 年 RPT 指南草案，需说明新配体的器官吸收剂量和安全依据。缺少充分人体肾脏剂量学就从 7.4 GBq 起始，可能增加 IND 临床暂停风险。",
-        "scientificCritiqueZh": "若人肾小管重吸收使真实吸收剂量达 0.85 Gy/GBq，3 周期内肾脏已吃下近 19 Gy 而血肌酐在第 3 周期仍完全正常，待 9 个月后出现不可逆肾衰竭时一切为时已晚。",
-        "crossFunctionalImpactZh": "一旦在早期临床爆发批量迟发性 3–4 级肾病，不仅毁掉 Lu-177 资产，更会直接封死后续高价值 Pb-212 α 核素管线。"
+        "scientificCritiqueZh": "若肾脏吸收剂量系数为 0.85 Gy/GBq，每周期给药活度为 7.4 GBq，则 3 个周期累计约 18.9 Gy。第 3 周期血肌酐正常也不能排除迟发性肾损伤，现有数据无法断定 9 个月后会发生肾衰竭。",
+        "crossFunctionalImpactZh": "若 Lu-177 研究中出现迟发性 3–4 级肾损伤，团队需复核肾脏剂量学，并单独评估 Pb-212 方案的风险。"
       },
       {
         "id": "OPT_C",
@@ -124,16 +124,16 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "可参照 FDA 2006 年探索性 IND 指南，用微剂量 PET/SPECT 评估人体器官分布。需讨论这些数据能否减少对 12 个月高活度猴毒理研究的依赖，以及仍需哪些非临床证据。",
         "scientificCritiqueZh": "接受高活度放射性药物的食蟹猴需持续管理 12 个月，涉及辐射防护和动物伦理。猴肾小管受体表达数据不能替代人体 SPECT/CT 吸收剂量估计。",
-        "crossFunctionalImpactZh": "拖慢项目 15 个月并烧掉超 $6M 特殊放射性 GLP 经费，彻底错失核药临床窗口。"
+        "crossFunctionalImpactZh": "本案估计，高活度动物研究需增加 15 个月和 600 多万美元 GLP 经费。应明确它能解决哪些人体显像无法回答的问题。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：为规避 Lu-177 肾脏累计辐射超标争议取消 β 核素开发，跳过人体显像直接以高能 α 核素 Pb-212 启动治疗 FIH 爬坡（主张 Pb-212 物理半衰期仅 10.6 小时、器官滞留极短，可豁免人体器官吸收剂量学预测）",
         "summaryZh": "误以为 Pb-212 物理半衰期短即可豁免人体剂量学，跳过显像直冲高 RBE α 核素治疗首试。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "α 粒子射程短、线性能量传递高，需考虑微观分布与子核反冲。RBE 取 5 是本例的情景假设，实际数值取决于组织和终点。显像配对还应说明示踪物能否代表治疗核素及其子体分布。",
-        "scientificCritiqueZh": "子体分布和微观能量沉积可能不同，须按器官和核素分别计算吸收剂量，再讨论生物学权重。",
-        "crossFunctionalImpactZh": "盲目直冲 α 核素首试容易酿成严重急性骨髓抑制与远期肾毁损，可能危及双核素战略。"
+        "regulatoryRiskZh": "α 粒子射程短，传能线密度高，需考虑微观分布和子核反冲。相对生物效应（RBE）取 5 是本案假设，实际值随组织及终点而异。还需核查显像示踪剂能否代表治疗核素及其子体的分布。",
+        "scientificCritiqueZh": "不同核素的子体分布和微观能量沉积可能不同。应按器官和核素分别计算吸收剂量，再讨论是否需要生物学加权。",
+        "crossFunctionalImpactZh": "若直接开展 α 核素首次人体试验，需充分评估急性骨髓抑制和迟发肾损伤风险。两种核素的毒理和剂量学证据不能直接互换。"
       }
     ]
   },
@@ -262,17 +262,17 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "核对探索性显像的研究目的、配体质量、辐射负担与示踪剂的代表性。",
+        "detailZh": "核对探索性显像的目的、配体给药质量、辐射负担，以及示踪剂分布能否代表治疗用药的分布。",
         "deliverable": "Exploratory IND Human Organ Dosimetry & Amino-Acid Nephroprotection Report"
       },
       {
         "stepTitle": "比较定量情景",
-        "detailZh": "分别估计各源器官时间积分活度和核素特异 S 值，列出物理半衰期、组织分布与子体假设。",
+        "detailZh": "估计各源器官的时间积分活度，按核素和源器官–靶器官组合选择 S 值。列明物理半衰期、组织分布和子体核素行为的假设。",
         "deliverable": "Therapeutic IND MIRD Dosimetry & Multi-Isotope Translation Package"
       },
       {
         "stepTitle": "列出决策条件",
-        "detailZh": "按疗程逐次更新肾与骨髓剂量及其不确定性，评估肾功能、既往治疗和累积毒性。",
+        "detailZh": "每个疗程后更新肾脏和骨髓吸收剂量及其不确定性估计，结合肾功能、既往治疗和累积毒性评估风险。",
         "deliverable": "FDA 2025 RPT Dosage Optimization & Long-Term Renal Follow-Up Plan"
       }
     ],
@@ -291,9 +291,9 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "打消临床总监对微剂量显像导引「拖慢 6 个月」的担忧，揭示盲抄 7.4 GBq 的隐形定时炸弹",
+        "objectiveZh": "权衡显像研究可能增加的 6 个月与直接采用 7.4 GBq 的风险。",
         "whatToSayEn": "Delayed radiation nephropathy doesn't show up in a 28-day DLT window — it hits at Month 9 when kidneys are irreversibly damaged. A 10-week Exploratory IND Pb-203 microdose lead-in in 8 patients takes just one simplified IND, lets imaging-positive patients roll straight into therapy, protects us from a 6-month FDA Clinical Hold, and de-risks our Pb-212 alpha program simultaneously.",
-        "whyItWorksZh": "把 10 周显像导引算清为一笔「既防 6 个月 FDA 暂停、又防 9 个月迟发肾衰暴雷、还顺带搞定 Pb-212 α 核素」的三赢账。",
+        "whyItWorksZh": "将前期显像所需的 10 周与试验可能暂停 6 个月的影响进行比较，讨论如何评估第 9 个月才出现的肾损伤，以及哪些显像结果可为 Pb-212 开发提供参考。",
         "pitfallToAvoidZh": "不要把 Exploratory IND 包装成独立漫长的新试验，要强调「仅 8 例、2 家顶级核医学中心、显像阳性患者无缝衔接治疗」。"
       },
       {
@@ -315,7 +315,7 @@
       "title": "Theranostic Microdosing (Exploratory IND) to Lu-177 / Pb-212 Therapeutic FIH Translation Charter",
       "templateType": "Pre-IND RPT Dosimetry Strategy Memo",
       "contentEn": "RLT-855 · Dosimetry review\n\nEstimate organ time-integrated activity from serial imaging and apply the S values for the intended therapeutic radionuclide. Verify tracer comparability, ligand mass and organ kinetics.\n\nProvide separate uncertainty assessments for Lu-177 and Pb-212. Account for daughter redistribution. Report absorbed dose in Gy and state any biological weighting separately. Do not transfer the 23 Gy kidney comparison to an alpha therapy as a 23 Sv limit.",
-      "usageNotesZh": "用于靶向核药 Pre-IND 会议简报与医学物理/临床药理联合方案制定，可同时支撑 Lu-177 与 Pb-212 管线审批。"
+      "usageNotesZh": "由医学物理与临床药理团队共同起草 Pre-IND 讨论提纲，分别论证 Lu-177 和 Pb-212 的显像、剂量学和安全监测方案。"
     }
   },
   "programDossier": {
@@ -346,7 +346,7 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "为绝对安全把微剂量压低至 1 µg 冷配体且不做任何临床前质量递增生物分布对比",
+              "label": "将微剂量降至 1 µg 非放射性配体，不进行不同质量剂量下的非临床生物分布比较。",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "超低 1 µg 冷配体极易在正常低丰度器官发生非比例靶点截留（Mass Effect），反而显著扭曲对治疗态剂量学的预测精度。"
             },
@@ -377,7 +377,7 @@
         "titleZh": "肌酐清除率为 42 mL/min 时，首周期肾脏吸收剂量增加 65%，如何评估？",
         "titleEn": "Kidney absorbed dose rises 65% in cycle 1 at a creatinine clearance of 42 mL/min",
         "triggerContextZh": "治疗 FIH 入组一例伴中度肾损（CLcr = 42 mL/min）的晚期前列腺癌患者，第 1 周期 5.5 GBq 治疗后 SPECT/CT 实测其肾脏吸收剂量达 1.15 Gy/GBq（正常肾功能患者仅 0.70 Gy/GBq），按原定 6 周期打满将累计高达 38 Gy，远超 23 Gy 安全参考线且红骨髓亦逼近 2.0 Gy。",
-        "downstreamCascadeZh": "若盲目对肾损患者套用正常人固定 6 周期方案，极易在随访第 8–12 个月诱发终末期肾病或持续 4 级全血细胞减少；而一刀切排除中度肾损患者又会丢失近 30% 真实世界老年肿瘤人群。",
+        "downstreamCascadeZh": "肾功能损害患者若沿用肾功能正常者的 6 周期方案，需评估累积剂量及迟发风险。本案考虑随访第 8–12 个月出现终末期肾病或持续性 4 级全血细胞减少的情景。若排除所有中度肾功能损害患者，按本案估计，约 30% 的老年肿瘤患者将无法入组。",
         "involvedGroups": [
           "Clinical Development (MD)",
           "Regulatory Affairs / FDA",

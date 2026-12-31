@@ -105,7 +105,7 @@ describe('Foundation tasks replayed from case presets', () => {
   it('C107-E2 locates the first difference between schemes', () => {
     const p = c107.act3Quantitative.simulatorPreset.params;
     const html = controls(FihSadMadEscalationSimulator, p);
-    expect(html).toContain('2× 标准翻倍');
+    expect(html).toContain('剂量逐次加倍');
     expect(html).toContain('改良斐波那契');
     const a = escalation(p);
     const b = escalation({ ...p, scheme: 'MODIFIED_FIBONACCI' });
@@ -140,7 +140,7 @@ describe('Foundation tasks replayed from case presets', () => {
   it('C109-E1 compares cumulative toggles with a common baseline and the previous step', () => {
     const p = c109.act3Quantitative.simulatorPreset.params as PopPkGofInput;
     const html = controls(PopPkGofDiagnosticsSimulator, { ...p });
-    for (const option of ['2-CMT（双指数）', '比例+加和 (Prop)', 'ALAG / Transit', '$MIX 慢代谢亚群']) {
+    for (const option of ['二房室（双指数）', '比例误差与加和误差', 'ALAG / Transit', '$MIX 慢代谢亚群']) {
       expect(html).toContain(option);
     }
     const changes: Partial<PopPkGofInput>[] = [

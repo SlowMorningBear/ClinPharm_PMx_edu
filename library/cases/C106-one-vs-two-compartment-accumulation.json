@@ -38,14 +38,14 @@
     "artifactType": "TEAM_DECK",
     "sender": "Immunology Clinical Development Lead",
     "recipient": "Clinical Pharmacologist, Modeling & Simulation Scientist, Regulatory Lead",
-    "subject": "Phase 1b Protocol Freeze — CMP-106 Q2W vs Q4W Regimen & Loading Dose Debate (1-CMT Predicts 2.8x Cmax Accumulation!)",
+    "subject": "CMP-106 loading dose and accumulation with dosing every 2 or 4 weeks",
     "timestamp": "Mon 10:00 AM EST • Phase 1b Regimen Selection",
-    "urgencyTag": "Regimen & Loading Dose Decision",
-    "bodyEn": "Team,\n\nWe need to finalize the Phase 1b/2 dosing regimen for CMP-106 (humanized IgG1 mAb against an autoimmune cytokine receptor) in moderate-to-severe atopic dermatitis patients before Friday's protocol lock.\n\nFrom our Phase 1 single-dose IV study (200 mg): plasma concentrations dropped rapidly by ~45% during the first 4 days (apparent alpha t1/2 = 1.8 days), followed by a slow log-linear terminal phase from Day 7 to Day 84 with terminal t1/2,beta = 22.0 days (CL = 0.20 L/day, V1 = 3.2 L, V2 = 2.9 L, Q = 0.75 L/day).\n\nHere is our internal conflict:\n1. One group plugged terminal t1/2 = 22 days into the simple 1-compartment accumulation formula R_ac = 1 / (1 - exp(-ln(2)/22 * 14)) = 2.80x. They argue that 200 mg Q2W will accumulate nearly 3-fold at Cmax (threatening our infusion safety margin) AND will take 110 days (16 weeks) to reach steady state — yet they still oppose a loading dose out of Cmax fear!\n2. Meanwhile, our target trough threshold for clinical efficacy is Ctrough >= 35 ug/mL by Week 4 to beat competitor onset speed. Without a loading dose, 200 mg Q2W only reaches ~24 ug/mL at Week 2.\n\nCan Clinical Pharmacology clarify why 1-CMT and 2-CMT disagree so drastically, compute the true effective half-life and accumulation ratios for Cmax/AUC/Ctrough, and recommend an optimal Q2W or Q4W + loading dose regimen?",
+    "urgencyTag": "有效半衰期与稳态",
+    "bodyEn": "Team,\n\nWe need to finalize the Phase 1b/2 dosing regimen for CMP-106 (humanized IgG1 mAb against an autoimmune cytokine receptor) in moderate-to-severe atopic dermatitis patients before Friday's protocol lock.\n\nFrom our Phase 1 single-dose IV study (200 mg): plasma concentrations dropped rapidly by ~45% during the first 4 days (apparent alpha t1/2 = 1.8 days), followed by a slow log-linear terminal phase from Day 7 to Day 84 with terminal t1/2,beta = 22.0 days (CL = 0.20 L/day, V1 = 3.2 L, V2 = 2.9 L, Q = 0.75 L/day).\n\nHere is our internal conflict:\n1. One group plugged terminal t1/2 = 22 days into the simple 1-compartment accumulation formula R_ac = 1 / (1 - exp(-ln(2)/22 * 14)) = 2.80x. They argue that 200 mg Q2W will accumulate nearly 3-fold at Cmax (threatening our infusion safety margin) AND will take 110 days (16 weeks) to reach steady state — yet they still oppose a loading dose out of Cmax fear.\n2. Meanwhile, our target trough threshold for clinical efficacy is Ctrough >= 35 µg/mL by Week 4 to beat competitor onset speed. Without a loading dose, 200 mg Q2W only reaches ~24 µg/mL at Week 2.\n\nCan Clinical Pharmacology clarify why 1-CMT and 2-CMT disagree so drastically, compute the true effective half-life and accumulation ratios for Cmax/AUC/Ctrough, and recommend an optimal Q2W or Q4W + loading dose regimen?",
     "walkthroughZh": "团队正为治疗自身免疫病的 IgG1 单抗 CMP-106 设计 Phase 1b/2 给药方案。单次静脉给药 200 mg 后，药物由血浆（V1 = 3.2 L）向组织间质（V2 = 2.9 L）分布，前 4 天血浆浓度下降约 45%。第 7 天左右开始显现的终末相半衰期初估为 22 天。将 22 天代入一房室公式，每两周给药一次（Q2W）的蓄积比为 2.80。峰浓度也会达到首剂的 2.8 倍吗？达到稳态需要 16 周吗？二房室初步分析估计有效半衰期为 15–16 天，Q2W 的 AUC 和峰浓度蓄积比分别为 2.1 和 1.55。请用拟合参数复核这些初步估计，评估 400 mg 负荷剂量能否满足第 2 周谷浓度目标，并比较每 4 周给药 400 mg 的方案。",
     "assetProfile": [
       {
-        "label": "Asset & Modality",
+        "label": "Candidate and Modality",
         "value": "CMP-106 (Humanized IgG1 mAb, Linear FcRn-Recycled PK at >=100 mg)"
       },
       {
@@ -58,15 +58,15 @@
       },
       {
         "label": "Misleading 1-CMT Projection",
-        "value": "Using t1/2,β = 22 d Predicts R_ac = 2.80× for All Metrics (Severely Overstates Cmax Accumulation!)"
+        "value": "Using t1/2,β = 22 d Predicts R_ac = 2.80× for All Metrics (Severely Overstates Cmax Accumulation)"
       },
       {
-        "label": "True 2-CMT Steady-State Reality",
+        "label": "Two-compartment model predictions",
         "value": "Fitted IV bolus model, Q2W: R_ac,AUC ≈ 2.55×, R_ac,Cmax ≈ 1.86× (AUC-based effective half-life ≈ 19.50 days)"
       },
       {
         "label": "Clinical Efficacy Target",
-        "value": "Ctrough >= 35 ug/mL by Week 4 for Rapid Clinical Onset; Maintain Cmax < 150 ug/mL Safety Ceiling"
+        "value": "Ctrough >= 35 µg/mL by Week 4 for Rapid Clinical Onset; Maintain Cmax < 150 µg/mL Safety Ceiling"
       }
     ]
   },
@@ -122,9 +122,9 @@
         "label": "按分布后的曲线估计四周谷浓度",
         "summaryZh": "以第4天后的曲线拟合一房室模型，四周方案不设负荷，根据第24周谷浓度再调整。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "若主要问题包括首剂峰浓度，就需要解释为什么排除最能体现分布相的观测。",
-        "scientificCritiqueZh": "仅拟合晚期曲线可能适合描述终末下降，却不足以重建早期峰值。四周方案的低谷风险也未得到充分评估。",
-        "crossFunctionalImpactZh": "等待长期数据可以增加观察信息，但不能弥补建模时舍弃的早期分布信息。"
+        "regulatoryRiskZh": "若需预测首剂峰浓度，应说明排除分布相早期观测值的依据及其对预测的影响。",
+        "scientificCritiqueZh": "仅拟合晚期数据可描述终末下降，却不足以重建早期峰值。还需核对每 4 周给药方案的谷浓度能否达标。",
+        "crossFunctionalImpactZh": "延长随访有助于估计终末相，却无法补回建模时剔除的早期分布信息。"
       },
       {
         "id": "OPT_D",
@@ -133,7 +133,7 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "本题的负荷估计应当与首剂峰浓度限制比较，不能只看稳态目标。",
         "scientificCritiqueZh": "按题设的瞬时输入近似，560 mg 除以中央室 3.2 L 得到 175 μg/mL，高于案例中的 150 μg/mL 上限。",
-        "crossFunctionalImpactZh": "按稳态倍数折算虽然便于说明，但忽略了分布开始前的峰值风险。"
+        "crossFunctionalImpactZh": "按稳态蓄积倍数估算负荷剂量，可能忽视药物分布至外周组织前的峰浓度风险。"
       }
     ]
   },
@@ -269,12 +269,12 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：呈递 1-CMT vs 2-CMT 拟合诊断对比与三指标蓄积拆解表",
-        "detailZh": "初步曲线读数与参数拟合结果分开报告。由微观速率常数求得 α、β 相半衰期约 1.32、22.50 天。200 mg Q2W 相对同剂量首个给药间隔，峰浓、AUC、谷浓蓄积比分别为 1.86、2.55、2.85，按 AUC 反推的等效半衰期为 19.50 天。",
+        "detailZh": "分开报告曲线初读结果与模型拟合结果。根据微观速率常数求得 α、β 相半衰期分别约为 1.32 和 22.50 天。200 mg 每两周给药一次时，稳态相对首个给药间隔的峰浓度、AUC 和谷浓度蓄积比分别为 1.86、2.55 和 2.85。按 AUC 反推的有效半衰期为 19.50 天。",
         "deliverable": "CMP-106 Structural PK & Accumulation Diagnostic Memo"
       },
       {
         "stepTitle": "第二步：基于中央室 V1 与稳态谷浓双约束锁定 400 mg 负荷剂量",
-        "detailZh": "按瞬时输入模型，负荷 400 mg 后初始浓度为 125 µg/mL，第 14 天约 37.5 µg/mL，略高于本案 35 µg/mL 目标。核查真实输注时长和个体峰谷分布，不能以典型值预测每位患者起效。",
+        "detailZh": "按瞬时给药模型，400 mg 负荷剂量后的初始浓度为 125 µg/mL，第 14 天约为 37.5 µg/mL，略高于本案的 35 µg/mL 目标。需核查实际输注时长和个体峰谷浓度分布，不能用典型浓度预测每位患者的起效时间。",
         "deliverable": "Phase 1b/2 Loading Dose & Q2W vs Q4W Simulation Report"
       },
       {
@@ -298,9 +298,9 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用三指标 R_ac 拆解消除临床 MD 对负荷剂量引爆峰浓的顾虑，赢得第 4 周快速起效优势",
+        "objectiveZh": "比较峰浓度、谷浓度和 AUC 的蓄积比，评估负荷剂量的峰值风险及第 4 周起效的证据。",
         "whatToSayEn": "The fitted model predicts peak accumulation of 1.86 at 200 mg Q2W. The 400 mg loading dose gives an initial peak of 125 µg/mL. Repeated 400 mg Q4W would exceed the peak limit at steady state, so we should evaluate alternatives in simulation first.",
-        "whyItWorksZh": "把抽象的房室数学直接翻译成临床医生最关心的两个具体数字（峰浓 125 < 150 μg/mL 安全、第 2 周谷浓 > 35 μg/mL 起效），一锤定音。",
+        "whyItWorksZh": "结合模型预测与本案参考值讨论负荷剂量。预测峰浓度为 125 μg/mL，低于 150 μg/mL 的上限，第 2 周谷浓度超过 35 μg/mL 的目标。仍需临床资料确认安全性和起效时间。",
         "pitfallToAvoidZh": "不要把临床讨论陷入 k10/k12/k21 微观常数推导，要直接用 0–24 周叠加曲线图说话。"
       },
       {
@@ -312,7 +312,7 @@
       },
       {
         "group": "Biostatistics",
-        "objectiveZh": "同步锁定 Phase 1b/2 稀疏采血方案以同时支撑二房室分布参数估计与谷浓疗效分析",
+        "objectiveZh": "设计 1b/2 期稀疏采样方案，评估能否估计二房室模型的分布参数和谷浓度与疗效的关系。",
         "whatToSayEn": "To keep our 2-compartment model identifiable in Phase 1b/2 patients without heavy clinic burden, we only need a sparse peak/distribution pair (Day 1 end-of-infusion and Day 3–4) in a 25-patient subset alongside routine pre-dose Ctrough draws across all patients.",
         "whyItWorksZh": "用「小亚组 Day 1+Day 3–4 分布配对采血 + 全人群常规谷浓」的极简方案保证二房室可辨识度，兼顾统计精确性与执行可行性。",
         "pitfallToAvoidZh": "若 Phase 1b/2 仅采给药前谷浓度，缺少给药后第 1–4 天的分布期样本，可能难以辨识分布相、峰浓度和中央室容积 V1。不能据此断定药物符合一室动力学。"
@@ -322,7 +322,7 @@
       "title": "Two-Compartment mAb Effective Half-Life, Accumulation & Loading Dose Justification Brief",
       "templateType": "Phase 1b/2 Protocol & IB Section 5.2",
       "contentEn": "CLINICAL PHARMACOLOGY REGIMEN RATIONALE — CMP-106 PHASE 1B/2 STUDY\n\n1. Structural PK & Compartmental Characterization:\n   - CMP-106 exhibits classic IgG1 bi-exponential disposition well described by a 2-compartment model (CL = 0.20 L/day, V1 = 3.2 L, Q = 0.75 L/day, V2 = 2.9 L; t1/2,alpha = 1.32 days, t1/2,beta = 22.50 days).\n\n2. Effective Half-Life vs Terminal Half-Life & Differential Accumulation (200 mg Q2W):\n   - Effective Half-Life (t1/2,eff): 19.50 days from Q2W AUC accumulation (R_ac,AUC = 2.55x).\n   - Peak vs Trough Accumulation: R_ac,Cmax = 1.86x vs R_ac,Ctrough = 2.85x.\n   - Terminal Half-Life (t1/2,beta): 22.50 days. Five terminal half-lives leave about 3.1% of the terminal component.\n\n3. Selected Regimen & Loading Dose Guardrails:\n   - Primary Arm: 400 mg IV Day 1 loading dose followed by 200 mg Q2W achieves Week 2 Ctrough around 37.5 ug/mL (exceeding 35 ug/mL efficacy threshold) while maintaining Day 1 Cmax (~125 ug/mL) safely below the 150 ug/mL safety ceiling.\n   - Simulation only. Repeated 400 mg Q4W matches average exposure but predicts a steady-state peak of 167.1 µg/mL, above the case limit of 150 µg/mL. Reassess dose and infusion duration before clinical testing.",
-      "usageNotesZh": "直接用于单抗及多房室生物药 Phase 1b/2 方案给药理由章节与监管 EOP1 沟通资料。"
+      "usageNotesZh": "练习为单抗或其他呈多室分布的生物制品撰写 1b/2 期给药方案依据，并列出一期结束会议需讨论的问题。"
     }
   },
   "programDossier": {
@@ -383,7 +383,7 @@
         "provenanceBasisZh": "基于单抗 Phase 2 改频（Q2W → Q4W）桥接中低谷浓突破疗效底线与高体重患者暴露衰减的真实临床药理挑战（参考 Pembrolizumab Q6W 桥接先例）。",
         "titleZh": "每 4 周给药 400 mg，体重超过 100 kg 者第 4 周谷浓度低于 35 µg/mL 的原因",
         "titleEn": "Week 4 troughs fall below 35 µg/mL with 400 mg Q4W in patients weighing >100 kg",
-        "triggerContextZh": "尽管 400 mg Q4W 在 75 kg 典型患者中与 200 mg Q2W 完美匹配日均暴露 Cavg，但将二房室模型叠加上体重异速效应（CL ∝ WT^0.75、V ∝ WT^1.0）后发现：对于 >100 kg 重体重自免患者，400 mg Q4W 末段谷浓跌至 26 μg/mL（比 35 μg/mL 疗效底线低 25%），而 200 mg Q2W 仍稳居 37 μg/mL 之上。",
+        "triggerContextZh": "在体重 75 kg 的典型患者中，每 4 周 400 mg 与每 2 周 200 mg 的预测稳态平均浓度（Cavg）相同。二房室模型采用体重异速缩放（CL ∝ WT^0.75，V ∝ WT^1.0）。在体重 >100 kg 的自身免疫性疾病患者示例中，每 4 周 400 mg 的预测谷浓度为 26 μg/mL，比本案 35 μg/mL 的疗效参考值低约 25%。每 2 周 200 mg 的预测谷浓度仍高于 37 μg/mL。",
         "downstreamCascadeZh": "若未提前排查极端体重亚群的谷浓失守而盲目用单一固定剂量 400 mg Q4W 进入 Phase 3，肥胖/重体重患者将在第 3–4 周出现症状反跳（End-of-Dosing-Interval Wearing-Off）。",
         "involvedGroups": [
           "Clinical Development (MD)",
@@ -431,7 +431,7 @@
         "provenanceBasisZh": "基于单抗临床试验中低剂量或抗药抗体（ADA）引发额外非线性清除通道导致半衰期缩短的常见机理（参考 FDA 2019 免疫原性指南）。",
         "titleZh": "第 8 周有 12% 的患者谷浓度下降 70%，如何评估房室模型参数的变化？",
         "titleEn": "Troughs drop 70% in 12% of patients by week 8. Assess changing compartment parameters and ADA-mediated clearance",
-        "triggerContextZh": "在 Phase 1b 200 mg Q2W 队列中，大部分患者稳态谷浓稳定在 45–55 μg/mL，但有 12% 的患者在第 6–8 周谷浓突然断崖式下跌至 <12 μg/mL，同时表观有效半衰期缩短至 5 天。如果直接把这些患者混进线性二房室模型拟合，CL 变异度（IIV）飙升至 68%！",
+        "triggerContextZh": "在 1b 期每 2 周给药 200 mg 的队列中，多数患者的稳态谷浓度维持在 45–55 μg/mL。另有 12% 的患者在第 6–8 周谷浓度降至 12 μg/mL 以下，表观有效半衰期缩短至 5 天。将全部患者的数据合并拟合线性二房室模型时，清除率的个体间变异（IIV）估计值为 68%。",
         "downstreamCascadeZh": "若未将免疫原性（ADA 滴度）纳入协变量剥离，不仅会扭曲总体人群 PK 变异估计，还会掩盖临床疗效丧失的真实原因。",
         "involvedGroups": [
           "Bioanalytical",

@@ -37,7 +37,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('7 天 QD 催化降解 PK/PD 耦合模型：探索高剂量钩状效应（Hook Effect）与慢靶蛋白再合成（T1/2,syn）', 'Explore the high-dose hook effect and slow target resynthesis in a 7-day, once-daily PROTAC PK/PD model.')}
+          {t('模拟 PROTAC 每日给药一次、连续 7 天的 PK/PD 过程，观察高剂量下的钩状效应和靶蛋白的缓慢再合成。', 'Explore the high-dose hook effect and slow target resynthesis in a 7-day, once-daily PROTAC PK/PD model.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_PROTAC))}
@@ -66,7 +66,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, foodMultiplier: v }))}
           />
           <Slider
-            label={t('靶蛋白内源再合成半衰期 T1/2,syn', 'Target resynthesis half-life')}
+            label={t('靶蛋白再合成半衰期', 'Target resynthesis half-life')}
             value={inp.targetResynthHalfLife_hr}
             {...sliderDomains.protac_degrader_pkpd.targetResynthHalfLife_hr}
             onChange={(v) => setInp((p) => ({ ...p, targetResynthHalfLife_hr: v }))}

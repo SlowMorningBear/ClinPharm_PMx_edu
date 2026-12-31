@@ -182,10 +182,10 @@ export const DdiCqtcLabSimulator: React.FC = () => {
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              {t('C-QTc 模型与 HCES 暴露情景', 'C-QTc model and high clinical exposure')}
+              {t('浓度–QTc 模型与高临床暴露情景', 'Concentration–QTc model and high clinical exposure')}
             </h4>
             <Slider
-              label={t('最高临床暴露倍数 (HCES / 1×Cmax)', 'High clinical exposure multiplier (HCES / Cmax)')}
+              label={t('高临床暴露倍数（HCES / Cmax）', 'High clinical exposure multiplier (HCES / Cmax)')}
               value={cqtcIn.supratherapeuticMultiplier}
               {...sliderDomains.ddi_cqtc_lab.supratherapeuticMultiplier}
               onChange={(v) => setCqtcIn((p) => ({ ...p, supratherapeuticMultiplier: v }))}

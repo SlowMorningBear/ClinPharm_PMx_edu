@@ -41,7 +41,7 @@
     "recipient": "Clinical Pharmacology VP, Pharmacometrics Lead, Biostatistics VP, Regulatory Affairs",
     "subject": "AIX-309 NDA Acceleration Pitch: Our Deep-Learning PK/Toxicity Model Hit CV R² = 0.96 — Proposal to Waive Hepatic Impairment Study & Support Untested Q12H Label Dose!",
     "timestamp": "Tue 03:00 PM EST • Cross-Functional MIDD / AI Governance Review",
-    "urgencyTag": "FDA AI Credibility Gate",
+    "urgencyTag": "数据泄漏与模型可信度",
     "bodyEn": "AI Innovation Proposal — AIX-309 (Oral CYP3A4-Metabolized Kinase Inhibitor, Phase 2b/3 Ongoing):\n\n1. The Pitch: Our AI team trained a Gradient-Boosted Tree (XGBoost) + Neural Network on 4,800 PK/safety records from 240 Phase 1/2 patients (120 clinical, lab, and genomic features) and reported 5-fold cross-validation R² = 0.96 for plasma concentrations and AUROC = 0.94 for Grade 3+ hepatotoxicity!\n2. High-Risk Regulatory Claims Proposed: Based on this model, the AI lead proposes submitting a Type C MIDD/AI package to FDA requesting: (a) a full waiver of the dedicated Child-Pugh B/C hepatic impairment study (only 4 moderate-impairment patients exist in training data!), and (b) approval of an untested 150 mg Q12H split-dosing regimen to cut Cmax-driven toxicity.\n3. Pharmacometrics Technical Audit Findings: Upon inspecting the Python notebook, Pharmacometrics uncovered two critical flaws: (i) the 5-fold CV split rows randomly across timepoints instead of by Subject ID/Study ID — meaning the SAME patient's 2h and 6h concentrations sat in training while their 4h concentration sat in test (massive data leakage!); and (ii) when extrapolating to the untested Q12H schedule or Child-Pugh C liver dysfunction, the unconstrained black-box neural network predicted negative trough concentrations at 48h and non-monotonic exposure-bilirubin curves!",
     "walkthroughZh": "团队在准备 AIX-309 的 NDA 时，使用 240 例患者的 120 项特征训练 XGBoost 和深度神经网络模型。五折交叉验证得到 R² = 0.96，毒性预测 AUROC = 0.94。团队拟据此申请豁免肝损伤专项研究，并外推至尚未测试的 150 mg 每 12 小时一次方案。核查发现，数据按观测行随机切分，同一患者的 2 h、6 h 样本进入训练集，4 h 样本进入测试集，造成数据泄漏。训练集中仅有 4 例中度肝损患者。外推至重度肝损或每 12 小时给药时，模型出现负浓度和缺乏合理解释的非单调曲线。",
     "assetProfile": [
@@ -71,16 +71,16 @@
         "personaTitle": "VP, Data Science & AI Governance",
         "quoteEn": "Ouch — row-level CV leakage on longitudinal PK data is an instant red flag! If we fix the split to strict Subject-ID and Study-ID external validation, XGBoost is still awesome at screening 120 baseline lab/genomic features to rank top toxicity predictors — just don't ask a pure tree model to extrapolate outside its training support!",
         "subtextZh": "数据科学负责人诚恳承认行级切分漏洞，并精准界定了纯 ML 的真正强项（高维特征发现与相关性筛选）与天然短板（外推与质量守恒）。",
-        "validConcernZh": "严禁让树模型或无约束黑盒神经网脱离训练样本分布去外推重度肝损伤（训练样本仅 4 例）或全新给药频次。",
+        "validConcernZh": "训练集中只有 4 名中度肝功能损害患者。现有模型能否外推至重度肝功能损害或新的给药频次，尚缺乏独立验证。",
         "blindSpotZh": "需要与定量药理协作，将 ML 筛出的高维特征转化为机理 PopPK/PBPK 或混合科学机器学习（SciML）中的生理/药理协变量。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Senior Director, Quantitative Regulatory Policy",
         "quoteEn": "Under FDA's January 2025 AI Draft Guidance, waiving a hepatic impairment study or approving an untested Q12H regimen is a MAXIMUM-RISK Context of Use (High Influence × High Consequence). FDA will demand a formal 7-step Credibility Assessment Plan, zero data leakage, external study validation, and mechanistic plausibility!",
-        "subtextZh": "注册政策专家对照 FDA 2025 AI 草案矩阵点明：直接替代肝损伤研究或核准未测试剂量属于最高风险 COU，任何黑盒捷径都会被击毙。",
+        "subtextZh": "根据 FDA 2025 年 AI 指南草案，法规团队认为，用模型替代肝功能损害研究或支持未经测试的剂量后果重大，需要更充分的可信度证据。",
         "validConcernZh": "高风险 COU 必须依赖经验证的机理模型（PopPK / PBPK）与必要临床数据，而 AI/ML 应定位于中/低风险辅助 COU（如高维协变量探索、患者安全性分层预警）。",
-        "blindSpotZh": "如果全盘否定 AI 而不给出合规的混合 SciML 路线图，可能错失用 AI 加速高维毒性特征识别和数字化病例质控的战略红利。"
+        "blindSpotZh": "即使不直接用 AI 外推剂量，机器学习仍可帮助筛选潜在毒性因素并核查电子病例数据质量。这些用途也需要验证。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -88,7 +88,7 @@
         "quoteEn": "For an 85% CYP3A4-cleared drug with only 4 moderate hepatic patients, NO black-box ML model can waive a hepatic study! A validated bottom-up CYP3A4 PBPK model (per FDA 2018 PBPK & 2026 Hepatic guidance) paired with a lean Child-Pugh B cohort is the ONLY mechanistically sound way to bridge liver dysfunction.",
         "subtextZh": "PBPK 负责人指出机理生理模型在跨人群外推（尤其是肝血流、白蛋白、CYP3A4 丰度按 Child-Pugh 分级变化）中的不可替代性。",
         "validConcernZh": "生理机制守恒是跨器官损伤外推的唯一物理基石。",
-        "blindSpotZh": "需与定量药理协同把 Q12H 拆分方案桥接（由机理 PopPK 完成）和肝损伤桥接（由 PBPK + 精简肝损队列完成）统一纳入 ICH M15/FDA AI 可信度框架。"
+        "blindSpotZh": "按 ICH M15 和 FDA 的 AI 指南草案分别评估两种用途。用群体 PK 评估每 12 小时给药，用 PBPK 和精简临床队列评估肝功能损害对暴露的影响。"
       }
     ],
     "options": [
@@ -98,8 +98,8 @@
         "summaryZh": "迅速修补代码层面的数据泄露与负浓度漏洞，保留深度学习端到端预测框架冲刺高风险监管豁免。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "若缺少独立验证及目标人群数据，很难量化高风险用途下预测失效的后果。",
-        "scientificCritiqueZh": "忽略了统计机器学习的根本数学局限：无质量守恒/微分方程结构约束的纯数据驱动模型无法对未观测生理状态（Child-Pugh B/C）或未观测给药频次（Q12H）进行可靠因果外推。",
-        "crossFunctionalImpactZh": "在 FDA Type C 会议遭全面驳回，不仅浪费宝贵审评窗口，还延误必要肝损伤临床研究启动。"
+        "scientificCritiqueZh": "现有数据仅包括 4 名 Child–Pugh B 级患者，未覆盖 C 级和每 12 小时给药。限制模型只能输出非负浓度不能补足这些证据，也不能保证质量守恒。",
+        "crossFunctionalImpactZh": "若 Type C 会议后仍需补充肝功能损害研究，较晚启动可能影响递交时间。"
       },
       {
         "id": "OPT_B",
@@ -107,7 +107,7 @@
         "summaryZh": "出于对 FDA AI 审评不确定性的保守规避，彻底放弃机器学习工具并执行最传统的全套临床研究。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽符合传统合规底线，但未充分利用 FDA 2025 AI 草案与 ICH M15 鼓励的“按风险分级合理使用 AI/MIDD”政策，过度开展冗余临床试验（如在已有充分 PopPK 支撑下重做 Q12H 完整疗效试验）。",
-        "scientificCritiqueZh": "放弃了 ML/SHAP 在 120 维基线多组学/临床特征中高效筛查非线性交互毒性因子（避免传统 SCM 多重检验漏检）的独特科学优势。",
+        "scientificCritiqueZh": "在 120 项基线多组学和临床特征中，机器学习可以探索非线性关系和交互作用。SHAP 可解释模型如何使用这些特征，但筛选结果仍需独立验证。",
         "crossFunctionalImpactZh": "浪费数百万美元与 12–18 个月临床时间，且错失在组织内建立规范 SciML 监管能力的历史契机。"
       },
       {
@@ -116,7 +116,7 @@
         "summaryZh": "在训练折内完成预处理和调参，按受试者、中心或时期验证。比较校准、外推偏差与机理约束。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "按预定用途独立验证，记录适用人群和失败情景。",
-        "scientificCritiqueZh": "随机拆分记录可能在训练和测试中重复同一人的特征。留出整个人才能评估新受试者预测。",
+        "scientificCritiqueZh": "若同一患者的不同样本分别进入训练集和测试集，预测表现可能偏高。应按患者分组切分，评估模型对新患者的预测能力。",
         "crossFunctionalImpactZh": "明确模型版本、数据来源和外推时需补充的临床证据。"
       },
       {
@@ -240,12 +240,12 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 严格界定各任务 COU 与风险等级（FDA 2025 AI 七步框架第 1–3 步）",
-        "detailZh": "将 120 维基线毒性预测/特征发现界定为中/低风险辅助 COU（由去泄露 ML/SHAP 承担）；将未测试 Q12H 剂量桥接与 Child-Pugh B/C 肝损伤外推界定为高风险 COU，交由质量守恒机理 PopPK 与 CYP3A4 PBPK 承担。",
+        "detailZh": "本例将从 120 项基线特征中筛选毒性预测因素列为中低风险辅助用途。按患者分组验证机器学习模型，用 SHAP 解释结果。对每 12 小时给药和 Child–Pugh B/C 级外推，分别采用满足质量守恒的群体 PK 与 CYP3A4 PBPK 模型，并用实测数据检验。",
         "deliverable": "FDA 2025 AI Risk-Based Credibility Assessment Plan (Steps 1–4)"
       },
       {
         "stepTitle": "2. 实施防泄露验证与 Hybrid SciML 机理封装",
-        "detailZh": "全面废弃行级随机切分，采用 Subject-level GroupKFold 与独立跨研究外部验证（External Study Holdout），并将 ML 筛出的关键基线毒性因子正式纳入可解释 NLME 暴露-毒性模型，同时制定上市后漂移监测（drift monitoring）与版本冻结方案。",
+        "detailZh": "按患者分组交叉验证（GroupKFold），另留出整项研究检验外部预测能力。将筛选出的基线特征作为候选协变量纳入非线性混合效应暴露–毒性模型。锁定模型版本并制订上市后漂移监测计划。",
         "deliverable": "Leak-Free External Validation, SHAP Explainability & Hybrid SciML Report"
       },
       {
@@ -337,8 +337,8 @@
         "provenanceBasisZh": "严格锚定 FDA 2025 年 1 月《使用人工智能支持药品与生物制品监管决策的考量》草案指南（七步风险分级可信度评估框架：COU 定义 → 风险分级 = 模型影响力 × 决策后果 → 可信度计划 → 执行 → 评估）及 ICH M15（2026 终稿）MIDD 模型可信度原则。",
         "titleZh": "交叉验证 R² 为 0.96 仍存在数据泄漏，如何评估高风险应用中的模型可信度？",
         "titleEn": "Data leakage despite a cross-validated R² of 0.96. Assess a high-risk context of use under FDA’s 2025 draft AI framework",
-        "triggerContextZh": "AIX-309（口服 CYP3A4 清除率占 85% 的激酶抑制剂，存在 Cmax 驱动的 3 级以上转氨酶升高）在 NDA 冲刺会上掀起轩然大波：企业级 AI 团队用 XGBoost + 深度神经网络在 240 例患者、120 项多维特征上跑出“五折交叉验证 R² = 0.96、毒性 AUROC = 0.94”的炫目指标，力主直接向 FDA 申报免做专门 Child-Pugh B/C 肝损伤临床研究，并顺带用黑盒模型外推从未在临床测过的 150 mg Q12H 拆分方案！定量药理团队紧急复查代码后冷汗直冒：第一，五折交叉验证竟是按观测行（row-level）随机切分，导致同一患者的相邻时间点同时出现在训练集和验证集，按受试者 ID/研究 ID 严格切分后外部 R² 瞬间崩塌至 0.58；第二，无质量守恒物理约束的神经网络在分布外（OOD）预测时甚至输出了“负的血药谷浓度”！",
-        "downstreamCascadeZh": "若盲目拿存在严重数据泄露且违反质量守恒的黑盒模型冲击“豁免肝损伤试验 + 批准未测 Q12H 剂量”这两个“高模型影响力 × 高决策后果”的顶格高风险 COU，不仅会在 FDA MIDD/AI 联席审查中惨遭全面驳回，还会让整个 NDA 审评陷入严重的信任危机与 CRL 延误。",
+        "triggerContextZh": "AIX-309 的清除有 85% 经 CYP3A4，峰浓度与 3 级及以上转氨酶升高相关。团队用 240 名患者的 120 项特征训练 XGBoost 和深度神经网络，五折交叉验证的 R² 为 0.96，毒性预测 AUROC 为 0.94。团队拟据此申请豁免 Child–Pugh B/C 级肝功能损害研究，并外推至每 12 小时 150 mg。复核发现，按观测行切分使同一患者相邻时点的数据分属训练集与验证集。按患者和研究分组后，外部验证 R² 降至 0.58。模型还在训练数据范围外预测出负谷浓度。",
+        "downstreamCascadeZh": "申请豁免肝损害研究和外推未经研究的 Q12H 方案都高度依赖模型，决策失误可能带来严重后果。数据泄漏和质量不守恒削弱了模型对这两种用途的支持。FDA 在评估 MIDD 与 AI 证据时可能质疑模型的可信度，导致 NDA 审评延迟或收到完全回复函。",
         "involvedGroups": [
           "Biostatistics",
           "Regulatory Affairs / FDA",
@@ -347,18 +347,18 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "依据 FDA 2025 AI 草案风险矩阵将不同决策精准分层：把“高维基线毒性协变量筛选”定为低/中风险 COU（由去泄露受试者级 CV 的 ML + SHAP 承担），把“桥接未测 150 mg Q12H”与“肝损伤外推”定为高风险 COU（必须交由满足质量守恒微分方程的 PopPK 与 CYP3A4 PBPK 承担）。",
+          "questionAnsweredZh": "参考 FDA 2025 年 AI 指南草案，按决策后果和模型对决策的影响分别评估风险。探索毒性协变量时可使用按患者分组验证的机器学习和 SHAP。外推到每 12 小时 150 mg 或肝功能损害患者时，群体 PK 或 CYP3A4 PBPK 模型还需哪些证据？",
           "clinicalBurdenSavedZh": "以高可信度物理机理模型（PopPK）依然成功拿下未测 150 mg Q12H 拆分减峰方案标签（免做额外 Q12H 临床试验），同时避免了硬闯黑盒 AI 豁免招致的 NDA 拒收与 18 个月返工。",
           "residualRiskZh": "即便采用混合科学机器学习（SciML，如用 ML 筛出关键协变量再嵌入非线性混合效应 ODE），仍须对特征漂移、随机种子稳定性及未测试分布外区域（Child-Pugh B/C）保持严格保守边界。"
         },
         "miniDecision": {
-          "promptZh": "在 AI 团队高调宣称黑盒模型 R²=0.96 并提议免做肝损伤研究与外推未测 Q12H 方案时，定量药理负责人应如何一锤定音？",
+          "promptZh": "团队报告黑箱模型的 R² 为 0.96，建议据此免做肝功能损害研究，并外推至未经研究的每 12 小时给药方案。定量药理负责人应如何评估这些建议？",
           "options": [
             {
               "id": "OPT_A",
               "label": "直接递交行级 CV R²=0.96 黑盒模型申请肝损全豁免与 Q12H 桥接，仅在神经网络输出层将负浓度预测强行截断为零",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "行级切分属于严重数据泄露，外部泛化崩塌至 R²=0.58；强行截断负浓度无法弥补模型缺乏质量守恒与肝生理清除机制的本质硬伤，必然在 FDA 2025 AI 七步框架下全军覆没。"
+              "rationaleZh": "按观测记录拆分数据会让同一受试者的信息泄漏到测试集中，外部验证的 R² 降至 0.58。将负浓度截断为零，仍无法解决质量不守恒和缺少生理性肝清除机制的问题。按 FDA 2025 年 AI 指南草案的框架评估，这些缺陷会削弱模型的可信度。"
             },
             {
               "id": "OPT_B",
@@ -374,7 +374,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "执行严格嵌套分组交叉验证（GroupKFold by Subject ID & Leave-One-Study-Out 外部留出验证），杜绝任何未来时间点或同一受试者信息泄露；混合 SciML 架构中用去泄露 XGBoost + SHAP 筛出前 5 位转氨酶升高驱动因子（锁定 Cmax,ss、基线 AST/ALT 与合并 CYP3A 抑酶药），随后嵌入质量守恒二室 PopPK（经外部研究 VPC 校验）桥接 150 mg Q12H 压低 Cmax 36% 的安全增益。",
+        "quantitativeDesignSpecZh": "在训练数据内按患者分组做嵌套交叉验证，另留出整项研究，并检查预测时是否已能获得全部特征。用 XGBoost 和 SHAP 筛选与转氨酶升高相关的 5 项候选因素，包括稳态 Cmax、基线 AST/ALT 和合用 CYP3A 抑制剂。用外部研究检验二室群体 PK 模型，再评估每 12 小时 150 mg 能否使 Cmax 降低 36%。",
         "crossFunctionalAlignmentZh": "定量药理、企业级数据科学（AI/ML）与监管团队联合制定《AIX-309 风险分级可信度评估计划（Credibility Assessment Plan）》，并预约 FDA MIDD Paired Meeting + CDER AI 专家联席审阅，化内部冲突为监管亮点。",
         "referenceAnchor": "FDA AI for Regulatory Decision-Making Draft Guidance (Jan 2025, 7-Step Risk-Based Credibility) & ICH M15 (2026)"
       },
@@ -383,7 +383,7 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 FDA 肝损伤临床药理指南（明确指出当药物肝/胆消除占比 ≥30%——本品高达 85%——且缺乏充分实测中/重度肝损数据时，不可豁免专门肝损伤研究）以及 Ibrutinib/Mavacamten/Pirtobrutinib 等真实 FDA 接受 PBPK 与精简分阶段肝损伤设计（Reduced Study Design）的审评实践推导。",
+        "provenanceBasisZh": "本例参考 FDA 肝功能损害临床药理指南及伊布替尼、玛伐凯泰和匹妥布替尼的审评资料，讨论 PBPK 和精简研究设计。肝胆消除占比达到 30% 是评估专门研究必要性的考虑因素。本品假设为 85%，中重度患者的实测数据有限。",
         "titleZh": "CYP3A4 占清除的 85% 时，如何结合 PBPK 和从 Child-Pugh B 级开始的分阶段肝功能不全研究？",
         "titleEn": "Assessing an 85% CYP3A4 clearance pathway with PBPK and a staged hepatic impairment study beginning in Child-Pugh B",
         "triggerContextZh": "本例中，AIX-309 的清除有 85% 经肝脏 CYP3A4，且 Cmax 与 3 级以上转氨酶升高相关。FDA 质疑 AI 团队仅凭模型申请豁免肝损研究的提议。若开展正常对照加 Child–Pugh A、B、C 四组研究（N=36–40），仅招募重度肝硬化患者就可能需要 18 个月，且存在肝毒性相关伦理顾虑。",
@@ -396,8 +396,8 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "利用经临床强效 CYP3A4 抑制剂（伊曲康唑）DDI 校验的 Simcyp PBPK 模型，结合肝脏功能体积、CYP3A4 丰度与血浆蛋白结合（fu）病理变化，精准预测 Child-Pugh A/B/C 游离暴露增幅，指导精简肝损伤试验的安全减量单剂设计与 Child-Pugh A 豁免论证。",
-          "clinicalBurdenSavedZh": "采用 FDA 肝损伤指南认可的“精简分阶段设计（Reduced Design）”：优先用 Phase 2/3 宽泛入组 PopPK 覆盖 Child-Pugh A 轻度肝损（免设独立 A 组），仅开展配对正常 vs Child-Pugh B 单剂低剂量研究（N=16），再以经 B 组实测校准的 PBPK 外推 Child-Pugh C 禁用/慎用边界，缩短 10 个月周期并节省 >200 万美元。",
+          "questionAnsweredZh": "用伊曲康唑相互作用数据检验 Simcyp PBPK 模型。改变功能性肝体积、CYP3A4 丰度和血浆游离分数（fu），估计 Child–Pugh A、B、C 级的游离暴露。评估精简研究的单次剂量和免设 A 级独立队列的依据。",
+          "clinicalBurdenSavedZh": "拟用 II/III 期群体 PK 数据评估 Child–Pugh A 级，另做 B 级与匹配正常对照的低剂量单次给药研究（共 16 人）。以 B 级数据检验 PBPK，单独评估外推到 C 级的不确定性。若方案获接受，预计可缩短 10 个月并节省逾 200 万美元。",
           "residualRiskZh": "肝硬化患者常伴血浆白蛋白与 α1-酸性糖蛋白大幅下降导致游离分数 fu 升高，若仅测总血药浓度而不测个体实测 fu，将严重低估游离 Cmax 肝毒风险。"
         },
         "miniDecision": {
@@ -407,24 +407,24 @@
               "id": "OPT_A",
               "label": "采用精简分阶段肝损策略：PopPK 覆盖 Child-Pugh A，仅做配对正常 vs Child-Pugh B 单剂游离 PK 校验 PBPK 并慎控 C 组",
               "verdict": "OPTIMAL",
-              "rationaleZh": "高度契合 FDA 肝损伤指南精简设计原则与 MIDD 杠杆：在不延误 NDA 关键路径前提下，以最低临床负担拿齐轻/中度肝损硬核实测与游离暴露数据，并科学防护重度肝损患者安全。"
+              "rationaleZh": "参考 FDA 肝损害指南和 MIDD 分析，采用精简研究设计测量轻、中度肝损害患者的游离药物暴露，减少受试者负担，同时为重度肝损害患者设置安全措施，尽量减少对 NDA 进度的影响。"
             },
             {
               "id": "OPT_B",
               "label": "坚持按传统全套设计招募正常及 Child-Pugh A/B/C 四组全剂量（300 mg）受试者，等全部完成后再行递交 NDA",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "在具 Cmax 肝毒性的药物中给 Child-Pugh C 重度肝硬化患者直接上全剂量 300 mg 极具安全风险，且漫长的 Child-Pugh C 招募将把 NDA 拖延逾 1 年。"
+              "rationaleZh": "在峰浓度与肝毒性相关的情况下，给 Child–Pugh C 级患者使用全剂量 300 mg 可能带来较高风险。按本例估计，招募该组还可能使 NDA 推迟一年以上。"
             },
             {
               "id": "OPT_C",
               "label": "仅凭 Phase 3 纳入的 18 例轻度肝损（Child-Pugh A）稀疏 PK 做线性外推，直接主张中/重度肝损均无需调整剂量",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "CYP3A4 活性与肝血流在 Child-Pugh B/C 呈非线性骤降，靠轻度肝损线性外推中/重度肝损违背肝损伤生理学与 FDA 指南底线，必遭严厉驳回。"
+              "rationaleZh": "随肝功能减退，CYP3A4 活性和肝血流的变化可能呈非线性。仅依据轻度肝功能损害患者的数据线性外推，难以支持中重度患者无需调量的结论。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "先以健康人伊曲康唑 DDI（实测 AUC 增幅）反演校准 PBPK 中的 fm,CYP3A4（~85%）与 Fg；精简肝损研究给予安全探针单剂 75 mg（线性 PK 区间），入组 Child-Pugh B（N=8）与匹配正常对照（N=8），全程测定总血药浓度与个体平衡透析游离分数 fu，计算游离 AUCu 与 Cmax,u 几何均值比以锁定中度肝损减量档位。",
-        "crossFunctionalAlignmentZh": "DMPK、临药、临床运营与监管团队在 EOP2/Type C 会议提前向 FDA 呈现精简肝损设计 + PBPK 外推路线图，拿下书面确认免做 Child-Pugh A 独立队列并豁免 NDA 前强制 Child-Pugh C 入组。",
+        "quantitativeDesignSpecZh": "用健康志愿者的伊曲康唑相互作用数据核对 CYP3A4 代谢分数（约 85%）和肠道首过逃逸分数 Fg 的假设。拟在 Child–Pugh B 级和匹配正常对照各 8 人中单次给予 75 mg。测量总浓度，用平衡透析测定个体游离分数 fu，比较游离 AUC 和 Cmax 的几何均值比，评估调量依据。",
+        "crossFunctionalAlignmentZh": "在 EOP2 或 Type C 会议上向 FDA 提交精简研究和 PBPK 外推计划。请 FDA 书面确认能否免设 Child–Pugh A 级独立队列，以及是否可在 NDA 递交前暂不招募 C 级患者。",
         "referenceAnchor": "FDA Hepatic Impairment Guidance & PBPK Reduced-Design Precedents (Ibrutinib / Pirtobrutinib)"
       },
       {
@@ -537,9 +537,9 @@
       },
       {
         "pillar": "PBPK",
-        "decisionQuestionZh": "在 85% 经 CYP3A4 肝清除前提下，如何联合精简 Child-Pugh B 单剂实测研究界定轻/中/重度肝损伤游离暴露与减量标签？",
-        "clinicalBurdenReducedZh": "免除独立 Child-Pugh A 试验与 NDA 前强制 Child-Pugh C 招募（缩短 10 个月周期、节省 >200 万美元）。",
-        "dataInputsAndAssumptionsZh": "健康人伊曲康唑强效 CYP3A4 DDI 校准 fm,CYP3A4 + 配对正常 vs Child-Pugh B 单剂 75 mg 游离浓度（fu）实测校验。",
+        "decisionQuestionZh": "若 CYP3A4 介导 85% 的清除，如何结合 Child–Pugh B 级单次给药数据估计轻、中、重度肝功能损害患者的游离暴露，评估说明书中的调量建议？",
+        "clinicalBurdenReducedZh": "若免设 Child–Pugh A 级独立队列，并获准在 NDA 递交后再招募 C 级患者，预计可缩短 10 个月，节省逾 200 万美元。",
+        "dataInputsAndAssumptionsZh": "用健康志愿者的伊曲康唑相互作用数据核查 CYP3A4 代谢分数。对 Child–Pugh B 级及匹配正常对照单次给予 75 mg 后，测定总浓度和游离分数（fu）以核查游离暴露预测。",
         "ichM15CredibilityRiskZh": "肝硬化门体分流与 α1-酸性糖蛋白变化存在高度个体变异，模型必须以实测个体游离分数 fu 而非总浓度锚定，并对 Child-Pugh C 保持保守“避免使用”标签。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
@@ -574,7 +574,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Your reduced-design hepatic impairment study enrolled only 8 Child-Pugh B subjects (all non-Asian). Justify why your PBPK-based dose reduction recommendation for moderate hepatic impairment is applicable to Japanese patients with lower body weight and differing CYP3A4/albumin profiles.",
         "reviewerConcernZh": "PMDA 关注极小样本西方 Child-Pugh B 数据校验的 PBPK 模型外推至日本肝损患者时的蛋白结合与暴露精度。",
-        "rebuttalStrategyZh": "在 Simcyp 中切换至经验证的日本人群肝硬化生理参数库（调整日本平均肝容积、体表面积与白蛋白分布），模拟证实日本与西方 Child-Pugh B 患者的游离暴露 AUCu 增幅比值高度一致（约 2.1× vs 2.0×），相同减量档位（150 mg QD）可将日本中度肝损游离 Cmax 稳控在正常人群安全上限之内。",
+        "rebuttalStrategyZh": "在 Simcyp 中调整日本人群肝体积、体表面积和白蛋白分布。模型预测 Child–Pugh B 级患者相对各自正常对照的游离 AUC 比值在日本和欧美人群中约为 2.1 和 2.0。结合不确定性和实测数据评估每日 150 mg 时的游离峰浓度是否在拟定范围内。",
         "fallbackPlanZh": "在日本全病例上市后调查（PMS）中对轻/中度肝功能异常患者设立专项肝酶加密监测提示（前 8 周每 2 周查一次 ALT/AST/胆红素）。"
       }
     ],

@@ -120,7 +120,7 @@ const labels: Record<string, string> = {
   affinityRatio: '亲和力敏化比', clLhr: '预测人清除率', mwDa: '分子量 MW',
 };
 const buttons: Record<string, string> = {
-  EMAX: '经典 Emax', DOG: '比格犬', TWO_FOLD_STANDARD: '2× 标准翻倍',
+  EMAX: '经典 Emax', DOG: '比格犬', TWO_FOLD_STANDARD: '剂量逐次加倍',
   MODIFIED_FIBONACCI: '改良斐波那契', ATD_THEN_BOIN: 'ATD → BOIN',
 };
 const files = readdirSync('library/cases');

@@ -2,9 +2,11 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { LanguageContext } from '../web/src/i18n';
+import { campaignDisplayText } from '../web/src/i18n/campaignLabels';
 import { CampaignSimulatorView } from '../web/src/pages/CampaignSimulatorView';
 import { PmxClinicWorkbench } from '../web/src/components/PmxClinicWorkbench';
 import {
+  evaluateStage1Fih, evaluateStage6ClinPharm, generateCampaignAsset, getStage2ShockInfo,
   campaignArchetypes, getStage4CmcCrisisCopy, getStage4ExtraCrisisCopy, getStage6ModalityPillarCopy,
 } from '../web/src/engine/campaignEngine';
 import {
@@ -19,6 +21,43 @@ const expectEnglish = (content: unknown) => {
 };
 
 describe('Campaign and PMx Clinic localization', () => {
+  it('distinguishes ISR pairs from a rounded 67% threshold, including in embedded V5 report titles', () => {
+    const asset = generateCampaignAsset('ORAL_KINASE', 202604);
+    asset.physics.stage2EventId = 'BIOANALYTICAL_ISR_FAIL';
+    for (const language of ['zh', 'en'] as const) {
+      const { titleZh, alertZh } = getStage2ShockInfo(asset, language);
+      const heading = campaignDisplayText(titleZh);
+      expect(heading).toContain('54%');
+      expect(heading).not.toContain('67%');
+      expect(campaignDisplayText('1 · ' + titleZh)).toBe('1 · ' + heading);
+      expect(alertZh).toContain(language === 'zh' ? '三分之二' : 'two thirds');
+      expect(alertZh).toContain(language === 'zh' ? '均值' : 'mean');
+      expect(alertZh).toContain('20%');
+    }
+  });
+
+  it('agrees with the modeled safety rate and separates QT budget changes from study cost', () => {
+    const asset = generateCampaignAsset('ORAL_KINASE', 202604);
+    asset.physics.hergMarginRatio = 25;
+    const choices = initialCampaignDrafts(false, asset.physics.fmMajorPathway);
+    for (const language of ['zh', 'en'] as const) {
+      const first = evaluateStage1Fih(asset, {
+        ...choices[1].decision, startingDoseStrategy: 'MABEL_CONSERVATIVE',
+      }, language);
+      expect(first.dltOrCrsRatePct).toBe(8);
+      expect(first.summaryZh).toContain(first.dltOrCrsRatePct + '%');
+      const evaluate = (qtcStrategy: typeof choices[6]['decision']['qtcStrategy']) =>
+        evaluateStage6ClinPharm(asset, { ...choices[6].decision, qtcStrategy }, undefined, language);
+      const baseline = evaluate('MINIMAL_ECG').budgetSpentM;
+      const waiver = evaluate('CQTC_WAIVER');
+      const study = evaluate('STANDALONE_TQT');
+      expect(baseline - waiver.budgetSpentM).toBeCloseTo(1.4);
+      expect(study.budgetSpentM - baseline).toBeCloseTo(2.8);
+      expect(waiver.summaryZh).toContain(language === 'zh' ? '140 万美元' : '$1.4M');
+      expect(study.summaryZh).toContain(language === 'zh' ? '280 万美元' : '$2.8M');
+    }
+  });
+
   it('renders English setup and clinic controls, including accessible names', () => {
     for (const component of [createElement(CampaignSimulatorView), createElement(PmxClinicWorkbench)]) {
       const render = (value: 'en' | 'zh') =>

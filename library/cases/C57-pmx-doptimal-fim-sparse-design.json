@@ -41,7 +41,7 @@
     "recipient": "Principal Pharmacometrician (PMx) & Pediatric Clinical Pharmacology Lead",
     "subject": "IRB Feedback on PED-210 Pediatric Study: Max 4 Blood Draws — Proposed 2h, 4h, 6h Clinic Window",
     "timestamp": "Thu 10:20 AM EST • Protocol Lock in 72 Hours",
-    "urgencyTag": "Pediatric IRB Constraint",
+    "urgencyTag": "儿科最优采样",
     "bodyEn": "Hi PMx Team,\n\nCentral IRB approved PED-210 pediatric enrollment (2–11 years old, N=24) with a strict cap of 4 PK samples per child (total blood volume <3 mL). To avoid overnight stays and make it super easy for parents, ClinOps proposed drawing 3 samples during the single daytime clinic visit at 2h, 4h, and 6h post-dose, plus 1 optional pre-dose trough if convenient.\n\nFDA's Written Request (WR) for Pediatric Exclusivity strictly requires that our pediatric PopPK model estimate CL/F and V/F with RSE <20% and verify absorption rate (Ka) for our new oral suspension! Can we just sign off on the 2h/4h/6h clinic schedule today so we hit our Friday protocol lock?",
     "walkthroughZh": "PED-210 方案将在 72 小时后定稿。伦理委员会允许每名儿童最多采血 4 次。为避免留院过夜，临床运营团队建议在给药后 2、4、6 小时门诊采血。在本案例中，FDA 书面要求规定 CL/F、V/F 和新混悬液的 Ka 估计值相对标准误均须低于 20%，这关系到能否获得 6 个月的儿科独占期。请用 Fisher 信息矩阵比较可行的采样方案。",
     "assetProfile": [
@@ -78,9 +78,9 @@
         "group": "Clinical Operations",
         "personaTitle": "Director Pediatric Clinical Operations",
         "quoteEn": "Parents of 4-year-olds will NEVER stay overnight for a 24-hour PK draw! If we force a 24-hour inpatient stay, recruitment will collapse and we'll miss the FDA Written Request deadline.",
-        "subtextZh": "运营最怕住院采血吓跑患儿家长导致入组失败。",
-        "validConcernZh": "要求儿童专门为了一针 24 小时采血住院留观确实极不现实且伦理观感极差。",
-        "blindSpotZh": "24 小时末相点根本不需要住院。只要在稳态下“下一剂给药前（Pre-dose Trough = 24 h post previous dose）”或结合次日早间微采血（DBS/VAMS）就能零住院精准拿到消除相关键信息。"
+        "subtextZh": "临床运营团队担心住院采血会降低家长同意孩子参加研究的意愿。",
+        "validConcernZh": "仅为给药后 24 小时采血而要求儿童住院会增加家庭负担，需评估替代方案。",
+        "blindSpotZh": "若稳态下每 24 小时给药一次，次日给药前样本可提供末段消除信息。也可评估次晨干血斑（DBS）或定容吸附微量采血（VAMS），核实实际给药和采样时间及方法可比性。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -88,7 +88,7 @@
         "quoteEn": "Remember FDA's Written Request rules: if our study is 'fairly responded' in enrollment but fails to yield interpretable pediatric PK parameters due to poor sampling design, FDA can DENY the 6-month exclusivity!",
         "subtextZh": "法规部紧盯 FDA 儿科独占期（BPCA）的严苛验收标准。",
         "validConcernZh": "历史上有多个药企因儿科稀疏采样设计失误导致模型参数不可识别而被 FDA 驳回独占期。",
-        "blindSpotZh": "不清楚具体哪几个时间点最省针数又能把 CL、V、Ka 的 RSE 同时压到 15% 以下。"
+        "blindSpotZh": "在每名儿童最多采血 4 次的条件下，哪些时点能使 CL/F、V/F 和 Ka 的相对标准误均低于团队拟定的 15% 目标？本例书面要求的上限为 20%。"
       },
       {
         "group": "Bioanalytical",
@@ -96,7 +96,7 @@
         "quoteEn": "We already validated a 50 µL capillary micro-sampling LC-MS/MS method. Whether you draw at 0.5h or 8h, the blood volume is negligible — just tell us if we need extra early low-concentration sensitivity.",
         "subtextZh": "生物分析团队已完成微量采血验证，对采血时间点完全配合。",
         "validConcernZh": "若在 24 小时消除相采样，必须确保 LLOQ 足够低以防大量 BLQ 反而丢失信息。",
-        "blindSpotZh": "需与 PMx 核对 24 小时谷值预期浓度与 LLOQ 比值（需 >5× LLOQ）。"
+        "blindSpotZh": "检查 24 小时预测谷浓度能否达到本案拟定的检测目标（高于 LLOQ 的 5 倍），并估计低于定量下限的样本比例。"
       }
     ],
     "options": [
@@ -144,7 +144,7 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 多一个点，哪些参数获益？",
-        "instructionZh": "选择三点采样方案（2、4、6 h）。找出最大的相对标准误（RSE），记录该值和 D-效率。切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。",
+        "instructionZh": "选择三点采样方案（2、4、6 h）。找出最大的相对标准误（RSE），记录该值和 D-效率。切换到 D 最优设计的 4 个预设时间点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。",
         "takeawayZh": "D-效率相对于密集参照计算，不能替代各参数精度的逐项检查。",
         "task": {
           "id": "C57-E1",
@@ -152,7 +152,7 @@
           "startZh": "载入本案参数，保留 N 为 24、残差 CV 为 18%。",
           "stepsZh": [
             "选择三点采样方案（2、4、6 h）。找出最大的相对标准误（RSE），记录该值和 D-效率。",
-            "切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。"
+            "切换到 D 最优设计的 4 个预设时间点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。"
           ],
           "checks": [
             {
@@ -269,17 +269,17 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 成人模型异速/成熟度缩放建先验",
-        "detailZh": "将成人 PopPK 模型按体重异速缩放与儿童酶成熟函数外推至 2–11 岁先验参数分布，并纳入参数不确定性（ED-Optimal）。",
+        "detailZh": "根据体重异速缩放和酶成熟函数，将成人群体 PK 模型外推至 2–11 岁儿童。为参数设定先验分布，在期望 D 最优设计中纳入参数不确定性。",
         "deliverable": "Pediatric Prior PopPK Specification"
       },
       {
         "stepTitle": "2. PopED/PFIM 评估与临床可执行时间窗转换",
-        "detailZh": "将精确理论时间点放宽为操作友好的弹性采血窗（0.25–0.75h, 2–3h, 6–8h, Pre-dose），并经 500 次 SSE（随机仿真-估计）核验实测 RSE 与 η-Shrinkage。",
+        "detailZh": "将理论最优时点放宽为给药后 0.25–0.75、2–3、6–8 小时及下次给药前的采血窗。用 500 次随机模拟与重估（SSE）评估相对标准误和 η 收缩程度。",
         "deliverable": "PopED + SSE Power & Identifiability Report"
       },
       {
         "stepTitle": "3. 写入儿科方案与 FDA Written Request 回函",
-        "detailZh": "将 D-Optimal 采血窗、微量采血 SOP 及 Actual Time 强校验写入方案，提前提交 FDA 儿科审评团队确认。",
+        "detailZh": "在方案中写明 D 最优设计建议的采血窗、微量采血操作规程及实际给药与采样时间的核查方法，提前征求 FDA 儿科审评团队意见。",
         "deliverable": "FDA Pediatric Protocol Alignment Package"
       }
     ],
@@ -299,7 +299,7 @@
         "group": "Clinical Operations",
         "objectiveZh": "消除对 24h 采血住院的恐惧，用稳态 Pre-dose 实现零住院",
         "whatToSayEn": "We do NOT need a single overnight stay! By scheduling the PK visit at steady state (Week 2), the pre-dose sample before morning dosing IS our 24-hour elimination point — combined with 0.5h, 2.5h, and 6–8h before discharge, parents go home the same afternoon with only 4 micro-draws.",
-        "whyItWorksZh": "把数学上最难拿的 24h 消除相巧妙转化为诊室进门第一针（稳态给药前谷值），瞬间化解 ClinOps 最大顾虑。",
+        "whyItWorksZh": "稳态下在门诊给药前采集谷浓度样本，可获得距上次给药约 24 小时的消除相数据，减少为采血安排住院的需要。",
         "pitfallToAvoidZh": "切忌坚持要求单剂给药后 24 小时次日返院，白白制造极高失访率。"
       },
       {
@@ -479,7 +479,7 @@
         "titleZh": "检验实际采样时间偏离计划时 D 最优设计的稳健性，准备儿科独占期申请资料",
         "titleEn": "Testing D-optimal designs with deviations in sampling times and preparing the pediatric exclusivity assessment",
         "triggerContextZh": "儿科研究结束后核查发现，由于婴幼儿静脉穿刺困难，35% 的 0.5h 采样实际落在 0.7–1.3h，ClinOps 恐慌这会破坏最优设计并导致 Written Request 验收失败。",
-        "downstreamCascadeZh": "如果数据管理按计划时间（Nominal Time）强行覆盖，Ka 估计将彻底崩塌；而只要保留精确 Actual Time，轻微分散反而在群体层面丰富了吸收曲线时间覆盖！",
+        "downstreamCascadeZh": "用计划采样时间替代实际采样时间可能使吸收速率常数 Ka 的估计产生偏差。准确记录实际时间后，采样时间的小幅差异反而有助于在群体层面覆盖更多吸收时点。",
         "involvedGroups": [
           "Clinical Operations",
           "Bioanalytical",
@@ -496,7 +496,7 @@
           "options": [
             {
               "id": "OPT_A",
-              "label": "判定 35% 样本构成重大方案偏离并从 PopPK 建模集中剔除，仅用完美守窗的 65% 样本建模",
+              "label": "将 35% 的样本判定为重大方案偏离，从群体 PK 建模数据集中剔除，仅使用采样时间在规定窗口内的 65% 的样本。",
               "verdict": "HIGH_RISK",
               "rationaleZh": "白白丢弃 35% 宝贵儿科数据反而大幅推高 RSE，且 0.7–1.3h 恰位于吸收上升支仍蕴含极高 Ka 信息量！"
             },

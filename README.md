@@ -1,6 +1,6 @@
 # PMx_edu
 
-**Can you trust a half-life estimate based on just 48 hours of sampling?** In the first case, a draft report gives a half-life of 19.2 hours. Decide what the data support, recalculate exposure and recommend the next sampling schedule.
+**Is 48 hours of sampling enough to estimate the terminal half-life?** In the first case, a draft report puts it at 19.2 hours. Decide what the data support, recalculate exposure and recommend the next sampling schedule.
 
 [Start the first case · 25 min](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) · [Open the course](https://slowmorningbear.github.io/PMx_edu/) · [Course guides](docs/README.md) · [About](ABOUT.md) · [中文版](README.zh-CN.md)
 
@@ -14,17 +14,20 @@ The course opens in English. Select **中文** in the header on any page to read
 
 | Step | What you do in [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) |
 | --- | --- |
-| [1 · Read](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) | Identify the last sampling time and how much AUC the report extrapolates. |
+| [1 · Read](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) | Find the last sampling time, the reported half-life and the percentage of the total area under the curve (AUC) attributed to extrapolation. |
 | [2 · Decide](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act2) | Choose a response before reading the scientific and regulatory critique. |
-| [3 · Model](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act3) | Change the elimination half-life and explore accumulation. Check your numeric answers and assumptions separately. |
+| [3 · Model](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act3) | Change the assumed elimination half-life and observe how accumulation changes. Check your calculations and assumptions separately. |
 | [4 · Review](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act4) | Compare the sponsor’s position with a simulated review and check what each reference supports. |
-| [5 · Submit](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | Download a three-point dataset. Compare linear and linear-up/log-down trapezoids and explain what you still need to estimate a terminal slope. |
+| [5 · Submit](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | Download a three-point dataset. Compare the linear and linear-up/log-down trapezoidal methods. Explain what additional observations you need to estimate the terminal slope. |
 
-**Save your work before leaving.** The browser saves your learning record locally and remembers your language separately. The current tab remembers your lesson position. Switching language preserves unsaved inputs in place. Reloading or navigating away can discard simulator settings and drafts. Download drafts and completed assignments separately. Use **My progress** on the home page to export or import a record, preview changes or restore the last import backup. There is no automatic sync between devices.
+**Save your work before leaving.** The current tab remembers your place. Switching languages preserves your inputs, but reloading or leaving the page can discard simulator settings and drafts.
+
+- **Assignments.** Use **Save or restore a draft** to continue later. **Submit and lock** finalizes your answers on this device. Select **Download work (JSON)** to keep the completed file. The course does not send it to an instructor.
+- **Learning record.** The browser stores your record and language preference separately. Open **My progress** on the home page to export or import a record, preview changes or restore the last backup. You can download a damaged record before recovery. Records from newer versions open in read-only mode. Records do not sync automatically across devices. Campaign statistics cover the last 30 runs.
 
 ## Choose a starting point
 
-- [Browse cases](https://slowmorningbear.github.io/PMx_edu/#/catalog) by track, development stage, modality or therapeutic area. Search in either language. Each case has two guided exercises, with 810 numeric checks across the course.
+- [Browse cases](https://slowmorningbear.github.io/PMx_edu/#/catalog) by track, development stage or modality. Group cases by therapeutic area or search in either language. Each case has two guided exercises, with 810 numeric checks across the course.
 - [Explore the lab](https://slowmorningbear.github.io/PMx_edu/#/sandbox) or try [12 troubleshooting exercises](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic) on NM-TRAN data and NONMEM logs.
 - [Run an eight-stage development campaign](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604). This link fixes the starting archetype and seed. Your decisions determine the outcome.
 - [Look up evidence](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit) by PMID or identifier. The library includes 56 entries on FDA, ICH and EMA guidance and programs, 58 regulatory and historical cases, 238 review ledger entries and 577 citation records. A source can occur in multiple records.

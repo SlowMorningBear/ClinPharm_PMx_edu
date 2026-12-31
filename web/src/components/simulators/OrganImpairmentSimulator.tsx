@@ -95,8 +95,8 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine y={inp.safetyCeilingMultiplier} stroke="#e11d48" strokeDasharray="4 4" label={{ value: t('游离暴露比上限', 'Unbound upper limit'), fill: '#be123c', fontSize: 10 }} />
-                  <Bar dataKey="totalAucRatio" name="Total AUC Ratio" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="unboundAucRatio" name="Unbound AUCu Ratio" fill="#006ec7" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="totalAucRatio" name={t('总药物 AUC 比', 'Total AUC ratio')} fill="#94a3b8" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="unboundAucRatio" name={t('游离药物 AUC 比', 'Unbound AUC ratio')} fill="#006ec7" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -108,8 +108,8 @@ export const OrganImpairmentSimulator: React.FC = () => {
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                 <tr>
                   <th className="px-3 py-2">{t('人群分组', 'Population')}</th>
-                  <th className="px-3 py-2">Total Ratio</th>
-                  <th className="px-3 py-2">Unbound Ratio</th>
+                  <th className="px-3 py-2">{t('总药物 AUC 比', 'Total AUC ratio')}</th>
+                  <th className="px-3 py-2">{t('游离药物 AUC 比', 'Unbound AUC ratio')}</th>
                   <th className="px-3 py-2">{t('模拟输入档位', 'Simulated level')}</th>
                   <th className="px-3 py-2">{t('缩放后游离暴露比', 'Dose-adjusted unbound AUC ratio')}</th>
                 </tr>

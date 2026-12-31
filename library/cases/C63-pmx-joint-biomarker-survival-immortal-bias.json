@@ -40,7 +40,7 @@
     "recipient": "Principal Pharmacometrician (PMx) & Executive Director Biostatistics",
     "subject": "MM-630 Phase 2 Interim Deck: 'M-Protein Responders Show HR = 0.38 for OS!' — Ready for FDA BTD & Phase 3 Go?",
     "timestamp": "Wed 2:30 PM EST • Portfolio Investment Committee",
-    "urgencyTag": "Immortal Time Bias Alert",
+    "urgencyTag": "不朽时间偏倚",
     "bodyEn": "Hi PMx & Biostats,\n\nGreat news from our Phase 2 study of MM-630 (next-gen anti-CD38 mAb in relapsed/refractory multiple myeloma, N = 140)! Our clinical fellow plotted Kaplan-Meier OS starting from Day 0 comparing patients who achieved ≥50% serum M-protein reduction at any point during the first 6 months ('Responders') vs 'Non-Responders' — the log-rank p-value is <0.0001 with HR = 0.38!\n\nCommercial wants to put this HR = 0.38 slide in our FDA Breakthrough Therapy Designation (BTD) package and launch a $220M Phase 3 trial immediately — AND also asks whether switching from weekly IV dosing (QW) to Q2W or Q4W after Cycle 1 will hurt 24-month OS.\n\nBefore tomorrow's Investment Committee, can PMx verify this HR = 0.38 and tell us our true unbiased OS benefit and optimal maintenance schedule?",
     "walkthroughZh": "多发性骨髓瘤抗体 MM-630 的 II 期期中汇报显示，按 M 蛋白应答分组的 Kaplan–Meier 分析中，应答者相对未应答者的死亡风险比为 0.38（p < 0.0001）。管理层正考虑向 FDA 申请突破性疗法认定（BTD），并投入 2.2 亿美元开展 III 期试验。但该分析用随后 6 个月内的应答情况，从第 0 天起就把患者划入不同组。应答者必须存活到发生应答时，这段时间被错误归入应答组，产生了不死时间偏倚。本例估计表观获益可能被高估 35% 以上。选择维持给药方案前，请评估用 SAEM 拟合非线性纵向–生存联合模型的可行性。",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "quoteEn": "That Day-0 responder KM plot is textbook Immortal Time Bias! If we send HR = 0.38 to FDA OCE, their statistical reviewer will tear our BTD package to shreds in 5 minutes. We could do a simple 6-month Landmark analysis — OR can PMx run a full Joint Model that uses ALL patients without throwing away early deaths?",
         "subtextZh": "统计总监识别出永生时间偏倚，同时指出传统 6 个月 Landmark 分析会丢弃前 6 个月死亡病例浪费信息。",
         "validConcernZh": "需避免按未来应答从基线分组产生永生时间偏倚。6 个月里程碑分析仅回答存活至该时点者的问题，本例 25% 的早期死亡者不在该分析人群内。",
-        "blindSpotZh": "非线性联合模型将潜在 M-蛋白轨迹 M_i(t) 与时变风险 h_i(t) 联系起来，可纳入 100% 的患者，包括前 6 个月死亡者，并处理不朽时间偏倚与测量误差。"
+        "blindSpotZh": "联合模型把潜在的 M 蛋白轨迹 M_i(t) 与时变死亡风险 h_i(t) 联系起来，允许纳入前 6 个月内死亡者的可用数据，并考虑测量误差。能否避免不死时间偏倚取决于时间起点和模型如何使用应答信息。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -87,15 +87,15 @@
         "quoteEn": "Fine, take out the biased slide — but how do we quantitatively answer whether switching to Q2W or Q4W after Cycle 1 preserves 24-month OS when our Phase 2 only tested QW and Q2W?",
         "subtextZh": "临床 VP 需要知道模型能否精准外推未实测过的 Q4W 维持期对 24 个月总生存的影响。",
         "validConcernZh": "多发性骨髓瘤患者需长期输注数年，能否从 QW 切到 Q2W/Q4W 直接决定患者依从性与商业竞争力。",
-        "blindSpotZh": "纵横联合模型天然具备因果外推桥梁：先用 PopPK 预测 Q2W vs Q4W 浓度轨迹 → 驱动 M-蛋白杀伤/再生 ODE → 实时积分预测 24 个月 OS 与中位生存期，直接给出科学定论。"
+        "blindSpotZh": "用群体 PK 预测每 2 周或每 4 周给药的浓度轨迹，再模拟 M 蛋白下降与回升并估计 24 个月 OS 和中位生存期。联合模型的因果解释仍需说明假设和验证依据。"
       },
       {
         "group": "Commercial / Medical Affairs",
         "personaTitle": "VP Hematology Commercial",
         "quoteEn": "If our true unbiased OS HR is 0.60 instead of 0.38, does that mean our drug is weak? How do we explain this to the Investment Committee without killing our $220M Phase 3 funding?",
-        "subtextZh": "商业部担心把 HR 从 0.38 修正回 ~0.60 会吓跑董事会投资委员会。",
+        "subtextZh": "商业团队担心，将 HR 从 0.38 修正为约 0.60 后，投资委员会可能重新考虑是否继续投入。",
         "validConcernZh": "需要把假设 HR = 0.58–0.62 放回多发性骨髓瘤真实标准治疗语境（真实随机 III 期中 OS HR ≈ 0.60–0.70 早已是重磅重塑标准疗法级别）。",
-        "blindSpotZh": "拿着虚夸的 HR = 0.38 去算 Phase 3 样本量（只招 180 例）才会酿成 $220M 失败；用真实联合模型 HR = 0.60 精准定标 Phase 3 样本量才是保住项目的救命稻草。"
+        "blindSpotZh": "若据 HR=0.38 设计仅入组 180 人的 III 期试验，可能低估所需事件数。以 HR=0.60 等情景重新评估把握度和 2.2 亿美元投资风险。联合模型估计仍存在不确定性。"
       }
     ],
     "options": [
@@ -105,8 +105,8 @@
         "summaryZh": "照搬表面最亮眼的 HR = 0.38 推进 FDA 沟通与 III 期立项。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "不朽时间偏倚会削弱疗效证据，可能影响 FDA OCE 对突破性疗法认定（BTD）的评估。",
-        "scientificCritiqueZh": "按严重虚夸的 HR = 0.38 仅招 160 例进 III 期，在真实 HR ≈ 0.60 下 III 期把握度大幅下降至 <45%，可能引发 2 亿美元研发失败。",
-        "crossFunctionalImpactZh": "表面迎合商业部一天，实际把整个管线推入深渊。"
+        "scientificCritiqueZh": "在另一个 160 人的 III 期情景中，若按 HR=0.38 设计而实际 HR 接近 0.60，本例预计把握度可能低于 45%。评估约 2 亿美元的投资风险时，需核对预期死亡事件数、随访和删失假设。",
+        "crossFunctionalImpactZh": "为满足近期商业计划而低估所需事件数，可能使试验无法回答关键的生存获益问题。"
       },
       {
         "id": "OPT_B",
@@ -133,7 +133,7 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "把未来才观测到的 M-蛋白谷值当作第 0 天基线协变量放入 Cox 回归，本质上依然犯了严重的“未来信息泄露 / 永生时间偏倚”错误。",
         "scientificCritiqueZh": "存活时间较长的患者有更多机会观察到较低的 M 蛋白水平。两步法可能忽略死亡引起的信息性截尾，协变量测量误差也可能使效应估计向零偏移。",
-        "crossFunctionalImpactZh": "在 EOP2 审评中被 FDA 统计与 PMx 审评官双双否决。"
+        "crossFunctionalImpactZh": "在 EOP2 会议上，统计和定量药理审评人员可能要求说明如何处理死亡导致的观测中断和协变量测量误差。"
       }
     ]
   },
@@ -242,7 +242,7 @@
           "Y_i(t)：截至当前随访时刻 t 已采集到的全部纵向 M-蛋白观测历史",
           "π_i(u | t)：给定患者已存活至 t 时刻且拥有当前纵向曲线，其未来存活超过 u 时刻的动态更新概率"
         ],
-        "interpretationZh": "已存活至 t 的随机效应后验下应平均个体条件生存比 S(u|b)/S(t|b)。36 月累计风险函数之比不能代替瞬时 HR 或因果效应。"
+        "interpretationZh": "对已存活至 t 的患者，按其截至 t 的标志物记录和生存信息更新随机效应 b 的后验分布，再对条件生存概率 S(u∣b)/S(t∣b) 求后验均值（u>t）。第 36 个月的累积风险函数之比不能替代瞬时风险比或因果效应。"
       }
     ],
     "codeSnippets": [

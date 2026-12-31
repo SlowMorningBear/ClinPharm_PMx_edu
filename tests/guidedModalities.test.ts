@@ -237,7 +237,7 @@ it('C115 signed tolerance margins use the negative comparator', () => {
 });
 
 it('C07 route buttons change both dose and interval', () => {
-  const { run, verify, base } = lesson('C07', aria, { '绝对生物利用度': [0.52, 0.42, 0.65] }, ['IV 10 mg/kg Q2W (750 mg)']);
+  const { run, verify, base } = lesson('C07', aria, { '绝对生物利用度': [0.52, 0.42, 0.65] }, ['载入静脉给药预设（750 mg，每 2 周）']);
   const iv = run({ route: 'IV_Q2W', dose_mg: 750 });
   const [a, b] = [0.42, 0.65].map(scBioavailability => run({ scBioavailability }).cavgSs_ugMl);
   verify([base.cavgSs_ugMl, base.cmaxSs_ugMl, iv.cavgSs_ugMl, iv.cmaxSs_ugMl], [a, b, b / a]);
@@ -245,7 +245,7 @@ it('C07 route buttons change both dose and interval', () => {
 
 it('C94 starts from the actual 500 mg preset', () => {
   const { run, verify, base } = lesson('C94', aria,
-    { 'IV 单次剂量': [500], '典型清除率': [0.65, 0.37, 0.55] }, ['SC Autoinjector QW (720 mg)']);
+    { 'IV 单次剂量': [500], '典型清除率': [0.65, 0.37, 0.55] }, ['载入皮下注射笔预设（720 mg，每周）']);
   const other = run({ route: 'SC_QW', dose_mg: 720 });
   verify([base.cmaxSs_ugMl, base.cavgSs_ugMl, other.cmaxSs_ugMl, other.cavgSs_ugMl],
     [0.37, 0.55, 0.65].map(cl_Lday => run({ cl_Lday }).cavgSs_ugMl));
@@ -253,7 +253,7 @@ it('C94 starts from the actual 500 mg preset', () => {
 
 it('C03 distinguishes different analytes and clearance multipliers', () => {
   const { run, verify, base } = lesson('C03', adc,
-    { 'DDI 载荷': [1.5, 1.2, 2], '载荷清除': [1, 0.7] }, ['Free Payload Cmax', 'C3 AUC']);
+    { 'DDI 载荷': [1.5, 1.2, 2], '载荷清除': [1, 0.7] }, ['游离载荷的 Cmax', 'C3 AUC']);
   const [a, b] = [1.2, 2].map(ddiAucFactor => run({ ddiAucFactor }));
   const c = run({ renalFactor: 0.7 });
   expect(a.adcCmax_ugMl).toBe(b.adcCmax_ugMl);
@@ -285,21 +285,21 @@ it('C83 compares peak and integrated exposure separately', () => {
 });
 
 it('C08 checks the nonzero exponential tail independently', () => {
-  const { run, verify, base } = lesson('C08', ldl, { '相对摄取倍数': [1, 0.65] }, ['Day 90']);
+  const { run, verify, base } = lesson('C08', ldl, { '相对摄取倍数': [1, 0.65] }, ['增加第 90 天的负荷剂量']);
   const low = run({ hepaticUptakeFactor: 0.65 });
   verify([base.plasmaCmax_ngMl, base.plasmaCmax_ngMl * 2 ** (-48 / 9), base.day180LdlReductionPct],
     [run({ includeMonth3Booster: false }).day180LdlReductionPct, low.day180LdlReductionPct, low.timeAveragedLdlReductionPct]);
 });
 
 it('C44 keeps the dimensionless arithmetic separate from the LDL proxy', () => {
-  const { verify, base } = lesson('C44', ldl, {}, ['Day 180 LDL-C', 'Day 360 LDL-C']);
+  const { verify, base } = lesson('C44', ldl, {}, ['第 180 天 LDL-C', '第 360 天 LDL-C']);
   const [x, y] = [3, 9].map(t => 100 * t / (1 + t));
   verify([base.day180LdlReductionPct, base.day360LdlReductionPct, base.day180LdlReductionPct - base.day360LdlReductionPct],
     [x, y, y - x, y / x]);
 });
 
 it('C99 the maintenance interval still matters without the extra event', () => {
-  const { run, verify, base } = lesson('C99', ldl, { '维持给药间隔': [180, 360], '相对摄取倍数': [1.1, 0.65] }, ['Day 90']);
+  const { run, verify, base } = lesson('C99', ldl, { '维持给药间隔': [180, 360], '相对摄取倍数': [1.1, 0.65] }, ['增加第 90 天的负荷剂量']);
   const later = run({ maintenanceInterval_days: 360 });
   const low = run({ hepaticUptakeFactor: 0.65 });
   const extra = run({ includeMonth3Booster: true });
@@ -309,14 +309,14 @@ it('C99 the maintenance interval still matters without the extra event', () => {
 });
 
 it('C37 the two schedules rank differently for maximum and day 56', () => {
-  const { run, verify, base } = lesson('C37', igg, { '加速倍数': [3.5] }, ['周期性 4QW', '持续 Q2W 维持']);
+  const { run, verify, base } = lesson('C37', igg, { '加速倍数': [3.5] }, ['每 8 周一个周期，前 4 周每周给药一次', '持续每 2 周给药一次']);
   const steady = run({ regimen: 'CONTINUOUS_Q2W' });
   verify([base.nadirIggReductionPct, base.day56IggReductionPct, steady.nadirIggReductionPct, steady.day56IggReductionPct],
     [base.timeAveragedReductionPct, 100 / 2, 100 / 4]);
 });
 
 it('C40 does not treat an IgG output as substrate change', () => {
-  const { run, verify, base } = lesson('C40', igg, { '加速倍数': [3.8] }, ['周期性 4QW', '持续 Q2W 维持']);
+  const { run, verify, base } = lesson('C40', igg, { '加速倍数': [3.8] }, ['每 8 周一个周期，前 4 周每周给药一次', '持续每 2 周给药一次']);
   const cyclic = run({ regimen: 'CYCLIC_4QW_Q8W' });
   verify([base.day56IggReductionPct, 100 / 2.5, 100 * (1 - 1 / 2.5)],
     [base.timeAveragedReductionPct, cyclic.timeAveragedReductionPct, cyclic.day56IggReductionPct]);

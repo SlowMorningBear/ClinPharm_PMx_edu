@@ -42,7 +42,7 @@
     "recipient": "Clinical Pharmacology Lead, Clinical Operations Head, Clinical Director, Regulatory Lead",
     "subject": "URGENT SUPPLY ALERT — ORL-520: Phase 1 FFP Capsule Supply Depleted in 10 Weeks; Must Switch Ongoing Phase 2 & Upcoming Phase 3 to Commercial Tablet",
     "timestamp": "Thu 02:30 PM EST • Cross-Functional Supply Crisis",
-    "urgencyTag": "CMC Supply & Food-Effect Crisis",
+    "urgencyTag": "剂型与食物效应",
     "bodyEn": "Team — bad news from our CDMO:\n\nDue to API stability issues in our Phase 1 Drug-in-Capsule (FFP, Fit-for-Purpose) formulation, we CANNOT manufacture another FFP batch. Remaining FFP clinical stock will run out in 10 weeks, while 60 patients are still active in our Phase 2 expansion cohort!\n\nOur new Commercial Film-Coated Tablet (micronized API + surfactant) is ready, BUT our pilot healthy volunteer PK readout just came back with two surprises:\n1. Fasted Relative BA (Commercial Tablet vs FFP Capsule): AUC ratio = 1.35 (90% CI: 1.24–1.47); Cmax ratio = 1.48! So the tablet is NOT bioequivalent (outside 80–125%)!\n2. Food Effect on Commercial Tablet: Low-fat meal boosts AUC 2.4× vs fasted tablet (~3.2× vs fasted FFP!); High-fat meal boosts AUC 3.8× vs fasted tablet (~5.1× vs fasted FFP!). Our pre-defined safety ceiling is 4.5× fasted FFP exposure, while minimum efficacy floor is 1.8× fasted FFP.\n\nClinical Operations asks: 'Can we just hand the commercial tablets to ongoing Phase 2 patients next month at the same 400 mg dose to avoid halting enrollment?'",
     "walkthroughZh": "I 期使用的粉末填充胶囊（FFP）因稳定性问题停产，库存仅够 II 期的 60 名患者再用 10 周。拟上市的微粉化片剂在空腹时的暴露量比 FFP 高 35%，超出常规生物等效性（BE）范围 80%–125%。以空腹服用 FFP 为参照，低脂餐和高脂餐后服用片剂的暴露量分别为其 3.2 倍和 5.1 倍，后者超过本案设定的 4.5 倍安全上限。为避免治疗中断，临床运营团队希望下个月按原剂量换用片剂。",
     "assetProfile": [
@@ -99,7 +99,7 @@
         "summaryZh": "在剂量成比例且制剂与餐态效应可相乘的假设下，按 300 mg 估算低脂餐和高脂餐的相对暴露。记录制剂、餐态及切换时间，比较桥接 PK 和个体差异。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "按 2022 年 4 月 BA 指南与 2026 年 5 月食物效应指南分别论证桥接和餐态范围。能否不限制餐型取决于临床相关性、变异和安全性。",
-        "scientificCritiqueZh": "相对 400 mg 空腹胶囊，300 mg 片剂的低脂餐和高脂餐点估计分别为 0.75 × 1.35 × 2.4 = 2.43 和 0.75 × 1.35 × 3.8 ≈ 3.85。两点均在 1.8–4.5 之间，无法推出所有个体入窗或两批数据可以直接合并。",
+        "scientificCritiqueZh": "以 400 mg 空腹胶囊为参照，假设剂量成比例且剂型与食物效应可相乘，300 mg 片剂随低脂餐和高脂餐服用时的暴露比分别为 0.75 × 1.35 × 2.4 = 2.43 和 0.75 × 1.35 × 3.8 ≈ 3.85。点估计均在 1.8–4.5 内，仍需核查个体差异和两批数据的可比性。",
         "crossFunctionalImpactZh": "需评估在研患者连续供药、修订审批和桥接数据取得的时间。剂量减少 25% 不等于成本同比降低。"
       },
       {
@@ -108,7 +108,7 @@
         "summaryZh": "鉴于高脂餐可使商业片相对空腹 FFP 暴露跃升至 5.13× 突破安全天花板，直接效仿 Zytiga 在方案与未来 USPI 中实施严格空腹限制以彻底杜绝餐食脂肪波动引发的高暴露毒性，同时保持 400 mg 规格不变降低中心操作变更成本。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "商业片空腹暴露为原 FFP 空腹暴露的 1.35×，低于本案设定的 1.8× 有效阈值。空腹用药可能导致暴露不足，BCS II 类药物较大的空腹变异（CV 常 >60%）也可能降低 III 期把握度。",
-        "scientificCritiqueZh": "机械照搬 Zytiga 空腹标签而未核算本品治疗窗几何边界：Zytiga 空腹暴露本身已达有效平台，而 ORL-520 必须借助“随餐增溶 + 剂量微调（300 mg）”才能同时跨越 1.8× 有效底线与守住 4.5× 安全顶线。",
+        "scientificCritiqueZh": "Zytiga 的空腹用药要求不能直接用于 ORL-520。按本案估算，空腹暴露低于 1.8 倍的疗效参考值，可评估 300 mg 随餐方案能否同时满足疗效和 4.5 倍的安全上限要求。",
         "crossFunctionalImpactZh": "严苛的“前 2 后 1”空腹禁食极大损害肿瘤患者生活质量与真实世界依从性，且因暴露不足危及关键疗效读出。"
       },
       {
@@ -287,14 +287,14 @@
         "group": "Clinical Operations",
         "objectiveZh": "给出一套 10 周内可执行、零停摆且不污染数据库的切换方案",
         "whatToSayEn": "We don't need to pause Phase 2! By transitioning ongoing patients to 300 mg of the commercial tablet taken WITH a meal, we keep both low-fat and high-fat exposure squarely inside our 1.8–4.5× therapeutic window. All we need from ClinOps is a rapid CRF update capturing formulation ID, meal timing, and two bridge PK draws.",
-        "whyItWorksZh": "把复杂的生物药剂学问题变成 ClinOps 清晰可执行的 CRF 字段和两条采血指令，零阻力落地。",
+        "whyItWorksZh": "把剂型、用药和进食情况逐项写入病例报告表，明确两次采血的时间要求。",
         "pitfallToAvoidZh": "务必强调不能漏记每一天换药的精确日期（`FORM` 切换时间戳），否则 PopPK 模型把商业片当 FFP 拟合会直接报废！"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "objectiveZh": "锁定商业片 300 mg 规格并联动溶出度曲线（IVIVC/PBPK）支撑 NDA",
         "whatToSayEn": "Your 35% higher tablet bioavailability combined with fed-state solubilization is actually a strategic win — it lets us reduce the target commercial dose from 400 mg to 300 mg QD with food, cutting API demand by 25% while lowering PK variability. Let's align multi-pH dissolution profiles for our PBPK absorption model.",
-        "whyItWorksZh": "把 CMC 的供货危机包装成降低 25% 原料成本与提升商业竞争力的联合成果。",
+        "whyItWorksZh": "若由 400 mg 改为 300 mg，单次原料药用量减少 25%。需另核算制剂和供应成本，评估能否缓解供货压力。",
         "pitfallToAvoidZh": "务必核查 300 mg 规格片剂是否已具备足够稳定性数据及配套 100/150 mg 减量规格。"
       },
       {
@@ -389,7 +389,7 @@
               "id": "OPT_B",
               "label": "维持 400 mg 商业片原剂量不变，在方案与 USPI 照搬 Zytiga 严格规定餐前 2 小时及餐后 1 小时禁止进食",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "400 mg 商业片空腹仅达 1.35× FFP（低于 1.8× 疗效下限），强制空腹反而错失最佳抗肿瘤暴露，且只要患者偶尔违规随高脂餐服药就会飙升至 5.13× 诱发严重毒性。"
+              "rationaleZh": "400 mg 商业片空腹暴露预计为 FFP 的 1.35 倍，低于 1.8 倍的疗效参考值。若与高脂餐同服，估计值为 5.13 倍，超过本案 4.5 倍的上限。需评估进食差异对安全性的影响。"
             },
             {
               "id": "OPT_C",
@@ -432,7 +432,7 @@
               "id": "OPT_A",
               "label": "拒绝评估 200 mg 随餐，仅呈报健康人 rBA 均值换算表回复 FDA 坚持 300 mg 随餐是唯一有效商业剂量",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "违背 FDA 2024 Project Optimus 对多剂量临床探索的核心精神，且健康人餐后吸收不能完全替代肿瘤患者的真实耐受性与 RDI 表现，极易遭遇 EOP2 驳回。"
+              "rationaleZh": "健康受试者的餐后吸收数据无法说明患者能否耐受长期治疗并维持相对剂量强度。结合 FDA 2024 年肿瘤药剂量优化指南，说明比较多个剂量的必要性。"
             },
             {
               "id": "OPT_B",
@@ -491,7 +491,7 @@
             },
             {
               "id": "OPT_C",
-              "label": "在 III 期方案中一刀切全面禁止所有 PPI、H2RA 与抗酸药入组，待 NDA 获批后再以 PMR 补做 ARA 试验",
+              "label": "III 期试验排除所有使用质子泵抑制剂、H₂ 受体拮抗剂或抗酸药的患者，拟在 NDA 获批后再将抑酸药相互作用研究作为上市后要求完成。",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "超过半数接受化疗或激素止吐的晚期癌症患者依赖抑酸药，全面禁用将使 III 期筛选失败率暴增且最终说明书被迫携带严苛 PPI 限制。"
             }
@@ -536,13 +536,13 @@
               "id": "OPT_B",
               "label": "补测模拟餐后 FeSSIF 溶出（证餐后相似）并叠加经校验的 PBBM 虚拟 BE 报告，向 FDA 申请安全空间豁免",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准切中 ORL-520“强制随餐”的临床服用场景：证明非生理 QC 介质中的 f2=46 过度放大了粒径差异，而在模拟餐后 FeSSIF 介质与经验证的 PBBM 虚拟 BE 中 PPQ 批与临床批 GMR 均在 0.94–1.02，一举拿下生物豁免与宽裕 CRDS。"
+              "rationaleZh": "ORL-520 拟随餐服用。常规质控介质中 f₂=46，需结合餐后模拟肠液（FeSSIF）的溶出结果和 PBBM 预测的工艺验证批与临床批暴露比（GMR 0.94–1.02），评估粒径差异的临床意义及豁免依据。"
             },
             {
               "id": "OPT_C",
               "label": "将现有 QC 溶出介质中的表面活性剂 SDS 由 0.5% 调高至 2.0%，拉平两条曲线使 f2 >60 后照常申报",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "为了凑 f2 >50 而人为丧失溶出方法区分力（Over-discriminating → Non-discriminating）是 FDA OND/OBP 质量审评的绝对红线，必遭严重缺陷质询。"
+              "rationaleZh": "若只为使 f₂ 超过 50 而降低溶出方法的区分能力，可能漏掉影响体内暴露的工艺变化。应证明新方法仍能识别重要批间差异。"
             }
           ]
         },

@@ -36,7 +36,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('3 周期 Q3W 给药：对比 Intact ADC/Total Ab（µg/mL，左轴）与游离载荷 Free Payload（ng/mL，右轴）', 'Three doses at 3-week intervals. Read intact ADC and total antibody on the left axis (µg/mL) and free payload on the right (ng/mL).')}
+          {t('每 3 周给药一次，共 3 次。左轴显示完整 ADC 和总抗体浓度（µg/mL），右轴显示游离载荷浓度（ng/mL）。', 'Three doses at 3-week intervals. Read intact ADC and total antibody on the left axis (µg/mL) and free payload on the right (ng/mL).')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_ADC))}
@@ -94,8 +94,8 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
 
         <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <KpiCard label="Intact ADC Cmax" value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub={t('DDI 和肾功能仅改变载荷清除率', 'DDI and renal factors affect only payload clearance')} />
-            <KpiCard label="Free Payload Cmax" value={`${res.payloadCmax_ngMl} ng/mL`} tone="amber" sub={`C3 AUC: ${res.payloadAucCycle3_ngDayMl} ng·d/mL`} />
+            <KpiCard label={t('完整 ADC 的 Cmax', 'Intact ADC Cmax')} value={`${res.adcCmax_ugMl} µg/mL`} tone="indigo" sub={t('DDI 和肾功能仅改变载荷清除率', 'DDI and renal factors affect only payload clearance')} />
+            <KpiCard label={t('游离载荷的 Cmax', 'Free payload Cmax')} value={`${res.payloadCmax_ngMl} ng/mL`} tone="amber" sub={`C3 AUC: ${res.payloadAucCycle3_ngDayMl} ng·d/mL`} />
             <KpiCard
               label={t('模型 ≥3 级中性粒细胞减少风险', 'Predicted risk of grade ≥3 neutropenia')}
               value={`${res.neutropeniaG3Pct}%`}
@@ -119,13 +119,13 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
                 <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="day" unit="d" fontSize={11} />
-                  <YAxis yAxisId="left" fontSize={11} label={{ value: 'ADC / Total Ab (µg/mL)', angle: -90, position: 'insideLeft', fontSize: 10 }} />
-                  <YAxis yAxisId="right" orientation="right" fontSize={11} label={{ value: 'Free Payload (ng/mL)', angle: 90, position: 'insideRight', fontSize: 10 }} />
+                  <YAxis yAxisId="left" fontSize={11} label={{ value: t('ADC 与总抗体（µg/mL）', 'ADC / total Ab (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 10 }} />
+                  <YAxis yAxisId="right" orientation="right" fontSize={11} label={{ value: t('游离载荷（ng/mL）', 'Free payload (ng/mL)'), angle: 90, position: 'insideRight', fontSize: 10 }} />
                   <Tooltip labelFormatter={(d) => `Day ${d}`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line yAxisId="left" type="monotone" dataKey="totalAb_ugMl" name="Total Antibody (µg/mL)" stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
-                  <Line yAxisId="left" type="monotone" dataKey="adc_ugMl" name="Intact ADC (µg/mL)" stroke="#006ec7" strokeWidth={2.2} dot={false} />
-                  <Line yAxisId="right" type="monotone" dataKey="payload_ngMl" name="Free Payload (ng/mL)" stroke="#e11d48" strokeWidth={2.4} dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="totalAb_ugMl" name={t('总抗体（µg/mL）', 'Total antibody (µg/mL)')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="adc_ugMl" name={t('完整 ADC（µg/mL）', 'Intact ADC (µg/mL)')} stroke="#006ec7" strokeWidth={2.2} dot={false} />
+                  <Line yAxisId="right" type="monotone" dataKey="payload_ngMl" name={t('游离载荷（ng/mL）', 'Free payload (ng/mL)')} stroke="#e11d48" strokeWidth={2.4} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

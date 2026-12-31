@@ -1,7 +1,9 @@
+import { categoryZh } from '../i18n/catalogLabels';
 import { useText } from '../i18n';
 import React from 'react';
 import { ShieldCheck, FlaskConical, BookOpen, Sparkles } from 'lucide-react';
 import type {
+  Modality,
   Guidance,
   VerificationStatus,
   ProvenanceTag,
@@ -97,13 +99,14 @@ const MODALITY_COLORS: Record<string, string> = {
   'Cell & Gene Therapy': 'bg-[#e8f0fe] text-[#0b57d0]',
 };
 
-export const ModalityPill: React.FC<{ modality: string }> = ({ modality }) => {
+export const ModalityPill: React.FC<{ modality: Modality }> = ({ modality }) => {
+  const t = useText();
   const cls = MODALITY_COLORS[modality] ?? 'bg-[#f0f4f9] text-[#444746]';
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium ${cls}`}
     >
-      {modality}
+      {t(categoryZh[modality], modality)}
     </span>
   );
 };

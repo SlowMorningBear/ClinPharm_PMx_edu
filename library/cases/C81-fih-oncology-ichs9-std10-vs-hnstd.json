@@ -38,14 +38,14 @@
     "artifactType": "EMAIL",
     "sender": "VP Preclinical Safety & Oncology Clinical Lead",
     "recipient": "Principal Clinical Pharmacologist & Pharmacometrics Lead",
-    "subject": "URGENT Pre-IND Readout: ONC-811 Rat 1/10 STD10 (60 mg) vs Dog 1/6 HNSTD (16 mg) 3.7-Fold Conflict — Lock FIH Dose Before Type B Briefing Book",
+    "subject": "ONC-811 starting dose review for the pre-IND meeting. Rat and dog estimates of 58.4 and 16.2 mg",
     "timestamp": "Mon 11:05 AM EST • Pre-IND Readiness Review",
-    "urgencyTag": "IND Filing - 21 Days",
-    "bodyEn": "Team,\n\nOur 28-day GLP repeat-dose toxicology reports for ONC-811 (oral QD selective cell-cycle kinase inhibitor for advanced solid tumors, MW = 495 Da) just finalized, and we have a sharp cross-species conflict right before the FDA Pre-IND meeting:\n\n1. GLP Rat (Km = 6): STD10 = 60 mg/kg/day (HED = 584 mg for 60 kg adult). Standard ICH S9 1/10 STD10 yields 58.4 mg (~60 mg QD). Rat fu_plasma = 0.04; unbound AUC_0-24 at STD10 = 1.6 ug*h/mL.\n2. GLP Beagle Dog (Km = 20): Severe hemorrhagic enteropathy and Grade 4 neutropenia occurred at 10 mg/kg/day. HNSTD = 3.0 mg/kg/day (HED = 97.3 mg; 1/6 HNSTD = 16.2 mg, ~15 mg QD). NOAEL = 1.0 mg/kg/day (HED = 32.4 mg). Dog fu_plasma = 0.10; unbound AUC_0-24 at HNSTD = 0.92 ug*h/mL.\n3. Human translational DMPK: Predicted human CL/F = 18 L/hr, human fu_plasma = 0.12 (3x higher than rat!), and xenograft PAD (pRB >= 70% inhibition) corresponds to ~40-50 mg QD (unbound AUC ~0.30 ug*h/mL).\n\nClinical Oncology wants 50-60 mg QD ('ICH S9 lets us use 1/10 Rat STD10 and start right at PAD!'), while Regulatory Safety wants to fall back to FDA 2005 non-oncology 1/10 Dog NOAEL (3 mg QD) to guarantee zero Clinical Hold risk. Where do we anchor ONC-811 FIH starting dose?",
+    "urgencyTag": "ICH S9 与起始剂量",
+    "bodyEn": "Team,\n\nOur 28-day GLP repeat-dose toxicology reports for ONC-811 (oral QD selective cell-cycle kinase inhibitor for advanced solid tumors, MW = 495 Da) just finalized, and we have a sharp cross-species conflict right before the FDA Pre-IND meeting:\n\n1. GLP Rat (Km = 6): STD10 = 60 mg/kg/day (HED = 584 mg for 60 kg adult). Standard ICH S9 1/10 STD10 yields 58.4 mg (~60 mg QD). Rat fu_plasma = 0.04; unbound AUC_0-24 at STD10 = 1.6 µg·h/mL.\n2. GLP Beagle Dog (Km = 20): Severe hemorrhagic enteropathy and Grade 4 neutropenia occurred at 10 mg/kg/day. HNSTD = 3.0 mg/kg/day (HED = 97.3 mg; 1/6 HNSTD = 16.2 mg, ~15 mg QD). NOAEL = 1.0 mg/kg/day (HED = 32.4 mg). Dog fu_plasma = 0.10; unbound AUC_0-24 at HNSTD = 0.92 µg·h/mL.\n3. Human translational DMPK: Predicted human CL/F = 18 L/hr, human fu_plasma = 0.12 (three times the rat value), and xenograft PAD (pRB >= 70% inhibition) corresponds to ~40-50 mg QD (unbound AUC ~0.30 µg·h/mL).\n\nClinical Oncology proposes 50–60 mg daily based on the rat STD10 and the projected active range. Regulatory Safety proposes 3 mg daily by applying a tenfold factor to the scaled dog NOAEL, citing FDA’s 2005 guidance for healthy volunteers. Which approach is appropriate for patients with advanced cancer, and what starting dose can we justify?",
     "walkthroughZh": "比较两种起始剂量估计前，先核对大鼠和犬研究中严重毒性的定义、可逆性及给药周期。哪些发现与人体风险最相关？分别列出两种换算结果，对照大鼠、犬和人体的游离药物暴露预测，并考察人体清除率偏低的情景。",
     "assetProfile": [
       {
-        "label": "Asset & Modality",
+        "label": "Candidate and Modality",
         "value": "ONC-811 • Oral QD Selective Cell-Cycle Kinase Inhibitor (MW 495 Da, Solid Tumors)"
       },
       {
@@ -61,8 +61,8 @@
         "value": "Pred CL/F = 18 L/hr • fu_human = 0.12 (3.0× Rat, 1.2× Dog) -> Free Exposure Elevated"
       },
       {
-        "label": "Preclinical PAD Anchor",
-        "value": "Xenograft pRB ≥70% Inhibition ≈ 40–50 mg QD (Unbound AUC_ss ≈ 0.30 µg·h/mL)"
+        "label": "Pharmacologically active dose",
+        "value": "Xenograft pRB inhibition ≥70% at an unbound AUC of about 0.30 µg·h/mL. Proposed human range 40–50 mg once daily."
       },
       {
         "label": "Regulatory Governing Framework",
@@ -106,7 +106,7 @@
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "ICH S9 针对晚期癌症等适用人群讨论两种常用起点。非啮齿类需有适用性依据，未规定必须机械取较小值或维持六倍游离 AUC 边际。",
         "scientificCritiqueZh": "以 60 kg 成人计算，大鼠 60 mg/kg 折算后除以 10 得 58.38 mg，犬 3 mg/kg 折算后除以 6 得 16.22 mg。",
-        "crossFunctionalImpactZh": "结合药效锚点、预期危害和可监测性论证递增及停止条件，不以到达 PAD 为单一目标。"
+        "crossFunctionalImpactZh": "根据药效、预期风险及监测能力说明递增和停止条件。达到药理活性剂量（PAD）只是决策依据之一。"
       },
       {
         "id": "OPT_B",
@@ -115,16 +115,16 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "按 ICH S9，若非啮齿类更敏感或 1/10 STD10 可能引起严重不可逆毒性，应评估以 1/6 HNSTD 为依据是否更合适。论证不足可能在 30 天 IND 审查期内引发临床暂停。",
         "scientificCritiqueZh": "本案中，人体血浆游离分数为大鼠的 3 倍。50 mg 时预测的人体游离暴露约为比格犬最高非严重毒性剂量（HNSTD）下的 36%。若个体暴露达到预测值的 2 倍，安全余量会缩小，需关注出血性肠炎与 4 级中性粒细胞减少。",
-        "crossFunctionalImpactZh": "临床监测无法预防首剂严重骨髓抑制与肠道出血，不仅危害受试者安全，更会因 IND 暂停导致项目整体推迟半年以上。"
+        "crossFunctionalImpactZh": "监测有助于发现首剂后严重骨髓抑制或肠道出血，却无法保证预防这些事件。本案估计，若试验暂停，项目可能延误半年以上。"
       },
       {
         "id": "OPT_C",
         "label": "方案 C：为彻底规避任何 FDA 审评争议，舍弃 ICH S9 肿瘤标准而套用 FDA 2005 健康受试者非肿瘤指南，以比格犬 NOAEL（1.0 mg/kg，HED 32.4 mg）除以 10 倍安全系数定锚 3 mg QD 起步，随后按改良斐波那契 3+3 队列逐级爬坡",
         "summaryZh": "跨适应症机械套用非肿瘤健康人 1/10 NOAEL 起步并采用保守 3+3 逐级爬坡。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "即使较低起始剂量本身不太可能导致临床暂停，也需向 FDA 和 IRB 说明，让多队列晚期肿瘤患者接受低于 PAD 超过 15 倍的剂量是否合理。",
+        "regulatoryRiskZh": "若从 3 mg 起始，而预计药理活性剂量为 45–60 mg，应向 FDA 和伦理委员会说明多个低剂量队列的科学价值和受试者风险。",
         "scientificCritiqueZh": "从 3 mg 爬升至 45–60 mg 活性区需耗费 5–6 个 3+3 队列（15–20 例晚期癌症患者与 10–12 个月临床周期），且超低剂量血药浓度常落入生物分析定量下限附近，丢失早期 PK/PD 信息。",
-        "crossFunctionalImpactZh": "极大消耗肿瘤中心入组资源与研发现金流，令竞品抢占同类靶点先机并引发临床团队与研究者的强烈抵触。"
+        "crossFunctionalImpactZh": "多个低剂量队列会占用肿瘤中心的入组资源。应与研究者讨论预期能获得哪些 PK 和药效信息。"
       },
       {
         "id": "OPT_D",
@@ -132,8 +132,8 @@
         "summaryZh": "对两个敏感性迥异种属的起始剂量取几何均值 30 mg 作为跨部门妥协方案。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "跨种属取平均可能掩盖最敏感相关种属的毒性。需依据 ICH S9 说明选种理由，并准备在 Pre-IND 讨论时重新核算起始剂量。",
-        "scientificCritiqueZh": "30 mg 仍近乎比格犬 1/6 HNSTD 的 2 倍且未针对 fu_human/fu_dog（1.2×）校正，在人体清除率预测存在常规 2 倍不确定性时缺乏足够安全缓冲，不应「先打高剂量不行再降」。",
-        "crossFunctionalImpactZh": "表面看似调和了临床与毒理分歧，实则两头不讨好且在 FDA 面前暴露团队缺乏科学严谨性。"
+        "scientificCritiqueZh": "30 mg 接近按犬 HNSTD 换算后除以 6 所得剂量的 2 倍。需考虑人犬血浆游离分数比（1.2）及清除率预测的两倍不确定性，评估首剂暴露是否有足够的安全余量。",
+        "crossFunctionalImpactZh": "取平均值无法解决物种相关性分歧。临床与毒理团队需要共同说明选种依据和风险缓解措施。"
       }
     ]
   },
@@ -276,17 +276,17 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "核对原始依据",
-        "detailZh": "核实大鼠和犬的严重毒性定义、可逆性、给药周期与人相关性。",
+        "detailZh": "核实大鼠与犬研究中严重毒性的判定标准、毒性的可逆性和给药周期，评估其与人体的相关性。",
         "deliverable": "Pre-IND Cross-Species Toxicity & Unbound Exposure Justification Table"
       },
       {
         "stepTitle": "比较定量情景",
-        "detailZh": "分别报告两种换算量，叠加动物和人体游离暴露预测，检验低清除率情景。",
+        "detailZh": "分别报告按大鼠 STD10 和犬 HNSTD 换算的剂量。比较动物与人体的游离药物暴露，检验人体清除率偏低时的预测。",
         "deliverable": "FIH Escalation & Real-Time PK Gate Protocol Section"
       },
       {
         "stepTitle": "列出决策条件",
-        "detailZh": "结合药效锚点、预期危害和可监测性论证递增及停止条件，不以到达 PAD 为单一目标。",
+        "detailZh": "根据药效、预期风险及监测能力说明递增和停止条件。达到药理活性剂量（PAD）只是决策依据之一。",
         "deliverable": "FDA Pre-IND Type B Briefing Book & Agreed Meeting Minutes"
       }
     ],
@@ -314,7 +314,7 @@
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "统一毒理与 DMPK 在游离暴露（AUC_u）口径及犬种属相关性上的技术叙述",
         "whatToSayEn": "Let's co-author the Module 2.4/2.6 translation section around unbound AUC and Cmax margins rather than total plasma concentrations, highlighting that human fu (0.12) closely matches dog (0.10) and that 15 mg provides a clean 9-fold unbound cushion below Dog HNSTD.",
-        "whyItWorksZh": "把毒理观察到的肠道/骨髓信号与 DMPK 的 fu 数据融合成一条无可辩驳的机制链条，直接满足 FDA 审评双学科要求。",
+        "whyItWorksZh": "结合毒理研究中观察到的胃肠道和骨髓信号以及血浆游离分数（fu），提出可能的暴露与毒性关系，并说明还需哪些数据来检验这一假设。",
         "pitfallToAvoidZh": "避免毒理报告只给 mg/kg 剂量而 DMPK 报告只给总血药浓度，导致两份文档在审评员眼中互相打架。"
       },
       {
@@ -329,7 +329,7 @@
       "title": "Pre-IND ICH S9 Oncology FIH Starting Dose Justification Memo (Module 2.4 / Type B)",
       "templateType": "Pre-IND Regulatory Justification Memo",
       "contentEn": "ONC-811 · Toxicology reference selection\n\nThe rat STD10 calculation gives 58.38 mg and the dog HNSTD calculation gives 16.22 mg. Assess the relevance of each species, target organs, reversibility and exposure measurements.\n\nAt 15 mg, the stated CL/F and human free fraction imply an unbound AUC of 0.10 µg·h/mL. Use measured dog exposure for the comparison. The HNSTD dose divisor alone does not define an exposure margin.",
-      "usageNotesZh": "直接嵌入 Pre-IND Type B 会议简报及 IND Module 2.4/2.7.2 转化药理章节，供毒理、临床与法规三方联签定稿。"
+      "usageNotesZh": "模拟准备 FDA Pre-IND Type B 会议简报。请毒理、临床与法规团队核对拟写入 IND 模块 2.4 和 2.7.2 的起始剂量依据。"
     }
   },
   "programDossier": {

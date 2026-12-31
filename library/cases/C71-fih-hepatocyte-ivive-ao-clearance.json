@@ -40,7 +40,7 @@
     "recipient": "Head of Clinical Pharmacology, VP Oncology Discovery, Toxicology Director",
     "subject": "RED FLAG BEFORE IND SUBMISSION — ONC-715 Shows Near-Zero HLM Turnover (Pred CL = 8 L/hr) But Rapid Disappearance in Human Liver Cytosol (Suspected Aldehyde Oxidase Trap!)",
     "timestamp": "Wed 11:15 AM EST • Pre-IND DMPK Quality Gate",
-    "urgencyTag": "Non-CYP AO Failure Risk",
+    "urgencyTag": "醛氧化酶介导的清除",
     "bodyEn": "Leadership,\n\nWe are 6 weeks from filing the ONC-715 IND (oral aza-heterocyclic kinase inhibitor for solid tumors). Standard discovery ADME looked like a dream:\n- Rat CL = 16 mL/min/kg, Beagle Dog CL = 5 mL/min/kg (very low!), and Human Liver Microsomes (+NADPH) showed almost ZERO turnover (CL_int < 5 uL/min/mg).\n- Based on Rat + Dog allometry and naive hepatocyte IVIVE (CL_int,u = 15 uL/min/10^6 cells), our draft Pre-IND briefing book predicts a pristine human CL of 8–10 L/hr, F = 75%, and a projected Phase 2 dose of 100 mg QD.\n\nHOWEVER, because medicinal chemistry blocked CYP sites by inserting an unsubstituted pyrimidine/quinoline ring, our biotransformation specialist ran an opportunistic Human Liver Cytosol (HLC, no NADPH) check yesterday — and ONC-715 vanished with t1/2 = 12 minutes, forming an insoluble C2-oxo lactam metabolite (M1) that was COMPLETELY ABSENT in Beagle Dogs and barely detectable in Rats!\n\nThis has the exact molecular and species signature of an Aldehyde Oxidase (AO) trap (like SGX523, FK3453, and BIBX1382). If we file this IND as-is using Dog as our non-rodent tox species and 8 L/hr for FIH dosing, what happens in patients — and what must we do right now?",
     "walkthroughZh": "比较母药消失和代谢物形成两方面的证据。除醛氧化酶（AO）介导的代谢外，是否还有其他合理解释？核查毒理研究所用动物能否形成相同代谢物，并比较该代谢物的预期尿中浓度与溶解度范围。",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "quoteEn": "Wait — our board bonus is tied to filing this IND next month! Isn't human liver cytosol an artificial broken-cell system? Maybe intact human hepatocytes are right and clinical clearance will still be ~10 L/hr!",
         "subtextZh": "早期研发 VP 面临年底 IND 里程碑考核，企图用「破碎胞质人工伪影」自我安慰并直接闯关。",
         "validConcernZh": "延期 IND 或更换临床前候选化合物将冲击公司年度管线里程碑与股价预期。",
-        "blindSpotZh": "完全忽视人冻存肝细胞对 AO 底物存在普遍 3–10 倍系统低估（Zientek 2010；Wood 2017），以及当年 SGX523 同样是比格犬毒理干干净净、一进人体 Phase 1 却立刻爆发不可逆肾小管结晶衰竭的血泪教训。"
+        "blindSpotZh": "参考 Zientek（2010）和 Wood（2017），评估冻存人肝细胞对某些 AO 底物清除率低估 3–10 倍的可能性。SGX523 的 I 期肾损伤提示，比格犬毒理结果可能遗漏人体代谢物相关的结晶风险。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -104,14 +104,14 @@
         "label": "方案 A：按原定 6 周倒计时如期递交 IND，将人肝胞质快速代谢标注为非生理破碎体系探索发现，坚持以大鼠/犬异速缩放与朴素肝细胞 IVIVE 得出的 8.5 L/hr 推进 FIH，待肿瘤患者入组后再看实测暴露",
         "summaryZh": "掩耳盗铃强闯 IND，赌人体内 AO 活性不如体外高、且赌难溶氧化代谢物 M1 不会像 SGX523 那样损伤肾小管。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "可能在 FIH 早期爆发不可预测的急性肾结晶/器官毒性（重演 SGX523 惨剧），或因人体清除率明显升高至 60+ L/hr 导致口服暴露归零、被迫尴尬退市重做。",
-        "scientificCritiqueZh": "明知比格犬 AOX1 缺失且人肝胞质 12 分钟代谢殆尽仍无视，彻底背离现代 DMPK 非 CYP 清除与 MIST 安全防线。",
+        "regulatoryRiskZh": "首次人体（FIH）研究早期可能出现与结晶相关的急性肾损伤或其他器官毒性，可参考 SGX523 的经验。若人体清除率超过 60 L/h，口服暴露也可能不足，需要重新评估开发方案。",
+        "scientificCritiqueZh": "人肝胞质中的半衰期为 12 分钟。按一阶动力学，12 分钟后仍剩约一半母药。比格犬缺乏与人相当的肝脏 AO 活性，难以单独据此判断非 CYP 清除和代谢物安全性（MIST）。",
         "crossFunctionalImpactZh": "为了保住 6 周后的短期 IND 里程碑，亲手把整个肿瘤管线推入 2 年失败深渊与患者安全丑闻。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：小幅延后 IND 递交但不做 AO 抑制表型或探针标定，仅将人肝细胞预测清除率乘以经验系数 3 倍（调整为 25 L/hr）更新临床方案，同时保持原大鼠与比格犬 28 天 GLP 毒理包不变继续报批",
-        "summaryZh": "试图靠拍脑袋乘个经验系数搪塞过去，既未查明真实 AO 清除占比，更未解决比格犬零覆盖难溶代谢物 M1 的毒理盲区。",
+        "summaryZh": "使用经验系数校正，未确定醛氧化酶（AO）对清除率的贡献，也未解决比格犬毒理研究对难溶性代谢物 M1 缺乏暴露覆盖的问题。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "尚未确认 M1 在人体和非啮齿类中的覆盖关系。若人体 AO 底物提取率达 0.7–0.9，应重新核对 25 L/hr 的清除率估计，并说明比格犬的种属相关性。",
         "scientificCritiqueZh": "缺乏雷洛昔芬选择性 AO 抑制确证与临床探针标定回归（Zientek 2010 经验标尺），预测人体 CL 仍偏离真值数倍。",
@@ -132,7 +132,7 @@
         "summaryZh": "企图通过改静脉给药绕开口服首过效应，却忽视全身循环依然经肝脏 AO 飞速清除且静脉同样狂产难溶 M1 毒理零覆盖。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "静脉给药后仍可能在肝脏经 AO 生成难溶的 M1。SGX523 的经验提示需关注肾排泄时结晶的风险。比格犬未覆盖 M1，仅改变给药途径不足以支持豁免毒理评估。",
-        "scientificCritiqueZh": "高肝提取率（CL ~ 65 L/hr）即使静脉给药半衰期也极短（<2 小时），每日三次连续输注对实体瘤小分子靶向药毫无临床竞争力。",
+        "scientificCritiqueZh": "若肝清除率约为 65 L/h，本例还需说明分布容积假设，才能推算静脉给药后半衰期是否短于 2 小时。每日 3 次长时间输注也会增加实体瘤患者的治疗负担。",
         "crossFunctionalImpactZh": "毁掉产品商业定位，且未能解除非啮齿类毒理种属失效与肾毒隐患。"
       }
     ]
@@ -247,7 +247,7 @@
         "language": "Python",
         "title": "肝细胞 IVIVE 系统低估与人肝胞质（HLC）醛氧化酶 AO 探针校正预测 Python 脚本",
         "code": "import math\n\n# ONC-715 Human Clearance: Naive HLM/Hepatocyte IVIVE vs Benchmark-Corrected AO Cytosol Model\nQH_Lhr      = 87.0      # Human hepatic blood flow (L/hr)\nfub         = 0.12      # Unbound fraction in blood (fu_p / R_bp)\nhpgl        = 120e6     # Hepatocytes per gram liver\ncyt_mg_g    = 80.7      # Cytosolic protein per gram liver (mg/g)\nliver_wt_g  = 1500.0    # Human liver weight (g)\n\n# 1. Naive Hepatocyte IVIVE (ignoring AO cytosolic degradation & empirical bias)\nclint_hep_u_uLmin1e6 = 15.0\nclint_naive_Lhr = clint_hep_u_uLmin1e6 * 1e-6 * (hpgl / 1e6) * liver_wt_g * 60.0\ncl_naive = (QH_Lhr * fub * clint_naive_Lhr) / (QH_Lhr + fub * clint_naive_Lhr)\nfh_naive = 1.0 - cl_naive / QH_Lhr\n\n# 2. Human Liver Cytosol (HLC) AO Turnover: t1/2 = 12 min at 0.5 mg/mL cytosolic protein\nt_half_min   = 12.0\nprot_mg_mL   = 0.5\nfu_inc       = 0.85\nclint_hlc_u  = (math.log(2) / t_half_min) / prot_mg_mL / fu_inc  # mL/min/mg cytosolic protein\n# Illustrative AO sensitivity factor, not a published calibration\nao_scale_sf  = 3.5\nclint_ao_Lhr = clint_hlc_u * 1e-3 * cyt_mg_g * liver_wt_g * 60.0 * ao_scale_sf\n\nclint_total_Lhr = clint_naive_Lhr + clint_ao_Lhr\ncl_true_ao = (QH_Lhr * fub * clint_total_Lhr) / (QH_Lhr + fub * clint_total_Lhr)\nfh_true_ao = 1.0 - cl_true_ao / QH_Lhr\n\n# Apparent oral clearance (CL/F assuming Fa*Fg = 0.9)\nclf_naive = cl_naive / (0.9 * fh_naive)\nclf_ao    = cl_true_ao / (0.9 * fh_true_ao)\n\nprint(f'Naive IVIVE:   CL_H = {cl_naive:.1f} L/hr | F_H = {fh_naive:.2f} | Oral CL/F = {clf_naive:.1f} L/hr')\nprint(f'AO-Corrected:  CL_H = {cl_true_ao:.1f} L/hr | F_H = {fh_true_ao:.2f} | Oral CL/F = {clf_ao:.1f} L/hr')\nprint(f'Oral Exposure Collapse Factor (AO scenario / baseline CL/F): {clf_ao / clf_naive:.1f}x')",
-        "purposeZh": "面板的 0.65 是经验增量系数，CLint 乘以 1+2.2×0.65，不能读成实测 fm,AO 或尿液结晶概率。 脚本中的参数为示例，须先核对与面板的差异。"
+        "purposeZh": "Python 以胞质半衰期 12 分钟和假设的 3.5 倍校正因子估算 AO 途径，再与肝细胞内在清除率相加。需核查是否重复计入 AO。面板另将 CLint 乘以 1+2.2×0.65，其中 0.65 是经验系数，不能解释为实测 fm,AO 或尿液结晶概率。"
       }
     ],
     "simulatorPreset": {
@@ -300,7 +300,7 @@
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "说服急于冲刺 IND 里程碑的早期发现团队正视非 CYP 醛氧化酶止损价值",
         "whatToSayEn": "Look at SGX523, FK3453, and BIBX1382: every single one sailed through rat/dog ADME and HLM screening, only to implode in Phase 1 from rapid human AO clearance or insoluble 2-oxo kidney crystals. Spending 4 weeks now on raloxifene-inhibited HLC phenotyping and M1 solubility either clears ONC-715 cleanly or saves us $15M and 18 months by pivoting early to our C2-blocked backup.",
-        "whyItWorksZh": "拿 SGX523 与 FK3453 等如雷贯耳的真实历史血案直击痛点，把「推迟 4 周核查」重新定义为「保护 1500 万美元研发资本」。",
+        "whyItWorksZh": "SGX523 与 FK3453 的案例有助于说明，为什么值得用 4 周时间核查风险，再决定是否投入 1,500 万美元研发经费。",
         "pitfallToAvoidZh": "不要空口指责化学团队设计失误，要提出立即可执行的 C2 阻塞/氘代结构优化方案或食蟹猴核验路径。"
       },
       {
@@ -409,7 +409,7 @@
               "id": "OPT_B",
               "label": "继续使用比格犬完成 GLP 毒理，待 Phase 3 前的放射性同位素人体物料平衡（hADME）试验再查 M1 占比",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "等到 Phase 3 才发现人独有难溶肾毒代谢物意味着患者已在 Phase 1/2 承受不可逆肾衰风险，彻底违背 SGX523 后行业安全红线！"
+              "rationaleZh": "若到 III 期才发现人特有的难溶性肾毒性代谢物，I/II 期受试者可能已经面临不可逆肾损伤风险。SGX523 的经验提示应尽早检查人体代谢物的毒理学覆盖情况。"
             },
             {
               "id": "OPT_C",
@@ -432,7 +432,7 @@
         "titleZh": "人和猴的醛氧化酶活性不同时，肝脏人源化小鼠能否帮助估计人体清除率？",
         "titleEn": "Can mice with humanized livers clarify human AO clearance when monkey and human substrate selectivity differ?",
         "triggerContextZh": "对于部分特殊嘧啶杂环底物，即便食蟹猴表达 AOX1，其底物催化效率仍可能比人低 3–5 倍（例如历史分子 FK3453 与某些 AOX1 多态性底物）。临床前团队需在投入 $3M GLP 毒理之前，验证体外人肝胞质预测是否会在完整活体肝脏中重演。",
-        "downstreamCascadeZh": "若盲目假定食蟹猴总能 100% 代表人 AO 活性，在极少数猴低人高底物上仍可能在 FIH 首战遭遇清除率意外翻车。",
+        "downstreamCascadeZh": "食蟹猴与人的醛氧化酶（AO）活性未必一致。少数底物在食蟹猴中代谢慢、在人体中代谢快，单凭猴数据可能低估 FIH 研究中的人体清除率。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Bioanalytical",
@@ -503,7 +503,7 @@
             },
             {
               "id": "OPT_B",
-              "label": "一刀切禁止肿瘤患者使用所有非化疗合并用药（包括止吐药与镇痛药）以消除任何潜在干扰",
+              "label": "为排除潜在干扰，禁止肿瘤患者使用所有非化疗合并用药，包括止吐药和镇痛药。",
               "verdict": "SUBOPTIMAL",
               "rationaleZh": "过度严苛且无靶向性的禁药清单会令晚期实体瘤患者无法入组，违背肿瘤支持治疗基本临床伦理。"
             },
@@ -551,7 +551,7 @@
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your kinase inhibitor contains an electron-deficient aza-heterocyclic scaffold known to be susceptible to human aldehyde oxidase (AO). Provide human liver cytosol (without NADPH) stability data and justify whether beagle dog is a metabolically relevant non-rodent toxicity species.",
-        "reviewerConcernZh": "FDA 吸取 SGX523 惨痛教训后，对氮杂环小分子重点核查非 CYP AO 代谢及 AOX1 缺失的比格犬毒理种属相关性。",
+        "reviewerConcernZh": "参考 SGX523 的经验，该氮杂环化合物有多大比例经非 CYP 途径的醛氧化酶（AO）代谢？缺乏功能性 AOX1 活性的比格犬是否适合作为毒理研究种属？",
         "rebuttalStrategyZh": "若已切换至 C2 氟代封堵后备分子 ONC-715F，直接呈递人肝胞质（无 NADPH ± 雷洛昔芬）零代谢数据（t1/2 > 240 min）及人/猴/犬/大鼠肝细胞代谢物比对表，证明无独有 AO 氧化代谢物，确认比格犬/大鼠均为完全相关毒理种属。",
         "fallbackPlanZh": "若候选分子仍保留显著 AO 代谢，主动提供食蟹猴 28 天 GLP 毒理 M1 暴露覆盖数据与 FIH 肾结晶监测护栏。"
       },

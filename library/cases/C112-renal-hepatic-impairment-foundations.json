@@ -39,14 +39,14 @@
     "artifactType": "EMAIL",
     "sender": "Associate Medical Director, Cardiometabolic Development",
     "recipient": "Clinical Pharmacology Lead — CARD-112 Program",
-    "subject": "CARD-112 Renal & Hepatic Impairment Protocol Sign-Off: CG vs eGFR Cutoffs & Quick Dose Reduction Table",
+    "subject": "CARD-112 renal and hepatic impairment study design and dose adjustment",
     "timestamp": "Mon 10:15 AM EST • Phase 1 Organ Impairment Protocol Review",
-    "urgencyTag": "Organ Impairment Foundations",
-    "bodyEn": "Hi ClinPharm Team,\n\nWe are finalizing the dedicated renal and hepatic impairment protocols for CARD-112 (100 mg QD oral small molecule, renal unchanged excretion fe = 0.62, hepatic CYP3A4/UGT clearance = 0.38, plasma protein binding = 95% [fu = 0.05], safety ceiling 2.0x steady-state unbound AUC).\n\nTwo quick questions before protocol lock on Wednesday:\n1. Our site investigators are split: half want to enroll the renal study using legacy Cockcroft-Gault CLcr (mL/min), while nephrology advisors insist on CKD-EPI 2021 race-free eGFR (mL/min/1.73m2). Can we just use raw BSA-indexed eGFR as reported by the lab and tell doctors to cut the dose by 50% whenever eGFR drops by 50%?\n2. In our pilot hepatic cohort (Child-Pugh B), total plasma AUC only rose 1.35x, so Clinical Dev proposed 'No dose adjustment needed in moderate hepatic impairment.' However, DMPK just noticed serum albumin dropped from 4.2 to 2.9 g/dL and measured fu increased from 0.05 to 0.08! Does that actually change our labeling call?\n\nPlease walk the team through the exact FDA 2024 renal and hepatic calculation logic!",
+    "urgencyTag": "肝肾功能与剂量调整",
+    "bodyEn": "Hi ClinPharm Team,\n\nWe are finalizing the dedicated renal and hepatic impairment protocols for CARD-112 (100 mg QD oral small molecule, renal unchanged excretion fe = 0.62, hepatic CYP3A4/UGT clearance = 0.38, plasma protein binding = 95% [fu = 0.05], safety ceiling 2.0x steady-state unbound AUC).\n\nTwo quick questions before protocol lock on Wednesday:\n1. Our site investigators are split: half want to enroll the renal study using legacy Cockcroft-Gault CLcr (mL/min), while nephrology advisors insist on CKD-EPI 2021 race-free eGFR (mL/min/1.73m2). Can we just use raw BSA-indexed eGFR as reported by the lab and tell doctors to cut the dose by 50% whenever eGFR drops by 50%?\n2. In our pilot hepatic cohort (Child-Pugh B), total plasma AUC only rose 1.35x, so Clinical Dev proposed 'No dose adjustment needed in moderate hepatic impairment.' However, DMPK just noticed serum albumin dropped from 4.2 to 2.9 g/dL and measured fu increased from 0.05 to 0.08. Does that actually change our labeling call?\n\nPlease walk the team through the exact FDA 2024 renal and hepatic calculation logic.",
     "walkthroughZh": "CARD-112 的参照方案为每日一次 100 mg。总清除中，原形药经肾排泄占 62%（fe = 0.62），肝脏代谢占 38%。血浆蛋白结合率为 95%，正常游离分数 fu 为 0.05。本例将参照人群稳态游离暴露的 2.0 倍设为上限。先比较 Cockcroft–Gault 公式与不含种族变量的 2021 CKD-EPI 公式。若直接使用检验报告中按体表面积标准化的 eGFR，并在 eGFR 减半时将剂量也减半，可能出现什么问题？再单独评估 Child–Pugh B 组。总暴露为参照组的 1.35 倍，低白蛋白血症使 fu 从 0.05 升至 0.08。请复核游离 AUC 比值 2.16 的计算过程，并与 2.0 的上限比较。此处使用案例数据，模拟器中的游离分数滑块仅影响重度肾功能损害和重度肝功能损害两组。",
     "assetProfile": [
       {
-        "label": "Asset & Standard Dose",
+        "label": "Candidate and Standard Dose",
         "value": "CARD-112 (Oral Cardiometabolic Small Molecule) • 100 mg QD"
       },
       {
@@ -123,7 +123,7 @@
         "summaryZh": "采用检验报告中的标准化 eGFR 建模，并用总暴露比较各肝功能等级。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "应报告单位和敏感性结果，说明蛋白结合对比较的影响。",
-        "scientificCritiqueZh": "按体表面积标准化的指标与个体绝对滤过能力不同，对极端体型尤其重要。",
+        "scientificCritiqueZh": "实验室常报告按 1.73 m² 体表面积标准化的 eGFR。个体绝对 eGFR 以 mL/min 表示，两者在体型较大或较小时差异尤其明显。",
         "crossFunctionalImpactZh": "实验室报告容易取得，但仍需解释体型和结合率差异。"
       },
       {
@@ -171,7 +171,7 @@
           "simulatorType": "organ_impairment_label",
           "startZh": "载入本案参数，核对 fe,renal 为 0.62，上限为 2×。只读表格中缩放前的两列比值。",
           "stepsZh": [
-            "在 Moderate RI（eGFR 30–59）行，抄下 Total Ratio 和 Unbound Ratio。用两者相除估计游离分数倍率。",
+            "在 Moderate RI（eGFR 30–59）行，抄下 总药物 AUC 比 和 游离药物 AUC 比。用两者相除估计游离分数倍率。",
             "把「肾脏原形排泄占比 fe,renal」移至 0.90，再读同一行。分别比较两列与 2× 的大小，说明本题用哪一列判断越界。"
           ],
           "checks": [
@@ -215,7 +215,7 @@
           "simulatorType": "organ_impairment_label",
           "startZh": "载入本案参数，确认 fe,renal 为 0.62，fu,normal 为 0.05，fu,impaired 为 0.08。",
           "stepsZh": [
-            "分别记录 Moderate HI（Child-Pugh B）和 Severe HI（Child-Pugh C）两行的 Total Ratio 与 Unbound Ratio。找出哪一行游离暴露比超过 2×。",
+            "分别记录 Moderate HI（Child-Pugh B）和 Severe HI（Child-Pugh C）两行的 总药物 AUC 比 与 游离药物 AUC 比。找出哪一行游离暴露比超过 2×。",
             "只把「重度肝/肾损游离分数 fu,impaired」降到 0.05。重读两行，检查总暴露比是否变化、哪一行的游离暴露比与总暴露比相等。"
           ],
           "checks": [
@@ -299,7 +299,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：锁定肾损研究入组标尺与分级设计（Full vs Reduced Study）",
-        "detailZh": "因 CARD-112 的 fe = 0.62（≥0.30，属于主要经肾消除药物），依 FDA 2024 肾损终稿指南必须开展完整多组肾损研究（正常、轻、中、重度各 N=6–8 例），采用 CKD-EPI 2021 经个体 BSA/1.73 去标准化绝对 eGFR（mL/min）作为主指标，同时记录体重以输出 Cockcroft-Gault 敏感性对照表。",
+        "detailZh": "CARD-112 的原形药肾排泄分数为 0.62，高于 0.30。参考 FDA 2024 年肾功能损害指南，本案拟采用完整设计，肾功能正常与轻、中、重度损害组各纳入 6–8 人。将 CKD-EPI 2021 的标准化 eGFR 乘以个体体表面积再除以 1.73 m²，得到绝对 eGFR（mL/min）。另记录体重，用 Cockcroft–Gault 公式进行敏感性分析。",
         "deliverable": "FDA-2024-Aligned Full Renal Impairment Protocol & Regression SAP"
       },
       {
@@ -352,7 +352,7 @@
       "title": "CARD-112 Organ Impairment Quantitative Dosing & USPI Section 8.6/8.7 Justification Memo",
       "templateType": "Internal Protocol & Pre-NDA Dosing Justification Brief",
       "contentEn": "EXECUTIVE SUMMARY — CARD-112 RENAL & HEPATIC IMPAIRMENT DOSING FRAMEWORK\n\n1. Renal Metric & Design (FDA 2024 Final Guidance): Full multi-group renal PK study (Normal, Mild, Moderate, Severe; N=8/group) stratified using race-free CKD-EPI 2021 eGFR de-indexed to individual BSA (mL/min), with Cockcroft-Gault CrCl sensitivity analysis archived.\n2. Renal Fraction (fe = 0.62) Scaling: Assuming constant fu and non-renal clearance, a representative 50% residual renal function yields ~1.45x AUCu (within 2.0x safety ceiling -> 100 mg QD retained). A representative 20% residual renal function yields ~1.98x AUCu -> Dose reduced to 50 mg QD (simulated AUCu ~0.99x normal).\n3. Hepatic Impairment & Unbound Exposure (Child-Pugh A/B/C): Because CARD-112 is 95% bound to albumin (fu = 0.05), all dosing calls are governed by individual measured AUCu. In Child-Pugh B, fu rose to 0.08, driving a 2.16x AUCu increase despite a 1.35x total AUC rise -> Dose reduced to 50 mg QD (simulated AUCu 1.08x normal). Child-Pugh C: Avoid use pending dedicated evaluation.",
-      "usageNotesZh": "用于 Phase 1 肾损/肝损专项研究方案定稿会及 Pre-NDA 临床药理标签对齐会，可直接粘贴为 briefing document 核心章节。"
+      "usageNotesZh": "模拟审阅一期肾功能和肝功能损害研究方案。准备 Pre-NDA 讨论时，区分已获数据支持与仍待验证的剂量调整建议。"
     }
   },
   "programDossier": {

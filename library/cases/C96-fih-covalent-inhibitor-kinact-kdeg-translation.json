@@ -38,10 +38,10 @@
     "artifactType": "TEAM_DECK",
     "sender": "Oncology Discovery & Pre-IND Translation Committee",
     "recipient": "Principal Pharmacometrician, Clinical Pharmacology Director, Oncology Medical Lead, DMPK Head",
-    "subject": "COV-960 Pre-IND Human Dose Prediction Crisis: Reversible Trough Formula Predicts 1,500 mg QD vs Covalent kinact/KI–k_deg Model Predicting 100 mg QD!",
+    "subject": "COV-960 dose projections based on reversible inhibition and covalent binding",
     "timestamp": "Tue 3:00 PM EST • Pre-IND Readiness Review",
-    "urgencyTag": "15× Dose Prediction Divergence",
-    "bodyEn": "Pre-IND Team,\n\nCOV-960 is our oral irreversible covalent inhibitor (selective acrylamide warhead targeting a validated oncology cysteine pocket; biochemical kinact/KI = 4.2 x 10^5 M^-1 s^-1; human plasma fu = 0.08; predicted human oral CL/F = 85 L/hr, plasma t1/2 ≈ 2.8 hr; human target protein resynthesis half-life t1/2,resyn ≈ 24 hr [k_deg = 0.029 hr^-1] in peripheral cells and ~14 hr in proliferating tumor biopsies).\n\nWe have a massive 15-fold discrepancy heading into our FDA Pre-IND meeting:\n1. Classical Discovery Team Estimate: Treating COV-960 like a reversible drug and demanding 24-hour unbound plasma trough C_trough,u > cellular IC90 (12 nM) despite a 2.8-hr plasma t1/2 predicts an absurdly high ~1,500 mg QD human dose! Management nearly killed the asset thinking 'CL is too fast and pill burden is impossible!'\n2. Covalent Mechanistic PK/PD Translation: Because covalent adduct formation integrates the unbound AUC pulse (fractional single-dose inactivation = 1 - exp[-(kinact/KI) * AUC_u]) while recovery depends ONLY on de novo protein synthesis k_deg, PMx predicts that just 80–120 mg QD achieves >=90% steady-state trough target occupancy even when 24h plasma trough is <0.5 nM (BLQ)!\n3. Toxicology & FIH Starting Dose Debate:\n   • Rat 28-day GLP STD10 = 60 mg/kg (ICH S9 1/10 STD10 HED ≈ 58 mg flat human dose), while Dog HNSTD = 15 mg/kg (1/6 HNSTD HED ≈ 80 mg). At 60 mg human dose, PMx predicts single-dose target occupancy ALREADY exceeds 75%!\n   • Oncology MD proposes starting at 60 mg QD ('standard ICH S9 1/10 STD10') and climbing via 3+3 to MTD (potentially 600–960 mg QD) with no Cohort 1 target occupancy assay to save bioanalytical cost.\n\nHow should Pharmacometrics resolve the 15-fold prediction paradox, set the Pre-IND FIH starting dose, and build the Project Optimus-ready Phase 1 escalation blueprint?",
+    "urgencyTag": "共价抑制与靶蛋白周转",
+    "bodyEn": "Pre-IND Team,\n\nCOV-960 is our oral irreversible covalent inhibitor (selective acrylamide warhead targeting a validated oncology cysteine pocket; biochemical kinact/KI = 4.2 x 10^5 M^-1 s^-1; human plasma fu = 0.08; predicted human oral CL/F = 85 L/hr, plasma t1/2 ≈ 2.8 hr; human target protein resynthesis half-life t1/2,resyn ≈ 24 hr [k_deg = 0.029 hr^-1] in peripheral cells and ~14 hr in proliferating tumor biopsies).\n\nPlease review two different dose projections before the FDA pre-IND meeting.\n1. Classical Discovery Team Estimate: Treating COV-960 like a reversible drug and demanding 24-hour unbound plasma trough C_trough,u > cellular IC90 (12 nM) despite a 2.8-hr plasma t1/2 predicts about 1,500 mg once daily. Management is concerned about pill burden.\n2. The pharmacometrics team proposes 80–120 mg once daily and predicts ≥90% steady-state trough occupancy despite a plasma trough below 0.5 nM at 24 h. Check this claim. The low-concentration pulse approximation, 1 − exp[−(kinact/KI) × AUC_u], estimates inactivation during exposure. Occupancy at trough also depends on tissue exposure, recovery and protein turnover.\n3. Toxicology & FIH Starting Dose Debate:\n   • Rat 28-day GLP STD10 = 60 mg/kg (ICH S9 1/10 STD10 HED ≈ 58 mg flat human dose), while Dog HNSTD = 15 mg/kg (1/6 HNSTD HED ≈ 80 mg). At 60 mg human dose, PMx predicts single-dose target occupancy exceeds 75%.\n   • Oncology MD proposes starting at 60 mg QD ('standard ICH S9 1/10 STD10') and climbing via 3+3 to MTD (potentially 600–960 mg QD) with no Cohort 1 target occupancy assay to save bioanalytical cost.\n\nWhich assumptions explain the roughly 15-fold difference between projections? Recommend a first-dose rationale and dose comparisons for phase 1 in light of Project Optimus.",
     "walkthroughZh": "高选择性不可逆共价抗肿瘤药 COV-960 的预测人体血浆半衰期为 2.8 小时。若按可逆抑制剂的思路，要求 24 小时游离谷浓度高于 IC90，估算日剂量为 1,500 mg，发现团队因此考虑放弃该候选物。低浓度下，可用 kinact/KI 与游离药物 AUC 的乘积近似估算累积灭活指数。靶蛋白再合成也限制了作用持续时间，假设其半衰期为 14–24 小时。团队提出，即使 24 小时后血药浓度接近零，每日一次 80–120 mg 仍可达到 ≥90% 的靶点占有率。这里指峰值还是谷值？按 ICH S9 取 STD10 的 1/10 换算得起始剂量 60 mg，请另行核实单次给药后占有率接近 75% 的说法。若不测占有率，按 3+3 设计递增至最大耐受剂量，有哪些风险？索托雷塞（sotorasib）的剂量选择和 BIA 10-2474 研究中的非预期神经毒性有哪些可借鉴之处，类比又有何局限？",
     "assetProfile": [
       {
@@ -57,7 +57,7 @@
         "value": "Reversible trough criterion and covalent pulse approximation give different endpoints. Human dose for sustained tumor occupancy remains unknown."
       },
       {
-        "label": "ICH S9 Tox vs PAD Tension",
+        "label": "ICH S9 toxicology vs PAD Tension",
         "value": "Illustrative scaled rat STD10/10 = 58 mg and dog HNSTD/6 = 80 mg. Off-target covalent binding and human occupancy require separate evaluation."
       },
       {
@@ -104,9 +104,9 @@
         "label": "方案 A：采纳传统发现团队基于可逆抑制谷浓度（C_trough,u > IC90）的 1,500 mg QD 预测结论，认定 COV-960 人体清除率过快且药片负荷不可接受，在 Pre-IND 阶段即刻终止项目开发并退回药物化学重新改造长血浆半衰期分子",
         "summaryZh": "因错误将可逆抑制稳态谷浓度公式套用于不可逆共价分子，把极具竞争力的短半衰期共价先导化合物冤杀在 Pre-IND 门前。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "虽无监管报错，但属于极其严重的转化药理战略误判；历史上伊布替尼与泽布替尼血浆半衰期仅 2–4 小时却成就百亿美元重磅药物。",
-        "scientificCritiqueZh": "完全误解了不可逆共价抑制剂「短血浆暴露脉冲 = 更少全身脱靶毒性，长靶蛋白再合成 = 持久药效」的核心治疗窗优势。",
-        "crossFunctionalImpactZh": "直接抹杀管线核心资产，令数千万美元临床前投入付诸东流。"
+        "regulatoryRiskZh": "伊布替尼和泽布替尼等共价抑制剂提示，血浆半衰期较短并不排除持续靶点作用。本品的作用时程仍需独立验证。",
+        "scientificCritiqueZh": "共价抑制后的效应可持续到靶蛋白重新合成。血浆暴露短不能排除脱靶蛋白也发生持久共价修饰。",
+        "crossFunctionalImpactZh": "仅凭可逆抑制模型停止项目，可能使团队在核实肿瘤组织内作用时程前就放弃已投入数千万美元的候选分子。"
       },
       {
         "id": "OPT_B",
@@ -115,16 +115,16 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "即便 100 mg 已观察到超过 90% 占位，仍要比较占位持续时间、相关组织的功能抑制、临床活性和累积毒性，解释进一步探索 600–960 mg 的增量价值。",
         "scientificCritiqueZh": "若未采集占有率曲线上升段的数据，也未开展脱靶蛋白组监测，就难以评估 600 mg 相较 100 mg 能否增加靶点作用。应调查非特异性半胱氨酸修饰，监测皮疹、腹泻、肝毒性和房颤，避免预设因果关系。",
-        "crossFunctionalImpactZh": "看似省了前期几十万美元生物分析费，却在 II/III 期招致高停药率与 FDA 巨额剂量优化返工成本。"
+        "crossFunctionalImpactZh": "本案估计前期可节省数十万美元的生物分析费用，但二、三期若出现较高停药率，可能仍需补充剂量优化研究。"
       },
       {
         "id": "OPT_C",
         "label": "方案 C：照搬健康人高风险非肿瘤生物药 MABEL 规则，将晚期肿瘤患者起始剂量压低至仅占 5% 靶占位的 2 mg QD 并采用缓慢单人递增，同时放弃所有配对肿瘤活检而仅依靠外周血 PBMC 单点峰值占位推算全瘤种给药方案",
         "summaryZh": "过度套用非肿瘤微剂量 MABEL 拖累晚期肿瘤患者获益，且仅测外周血峰值占位忽略高增殖肿瘤微环境更快的靶蛋白再合成率。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "在晚期实体瘤/血液瘤患者中以明显无效的 2 mg（5% 占位）起步违背 ICH S9 伦理效率初衷，且仅凭 PBMC 峰值占位无法回应 FDA 对肿瘤病灶谷值封锁充分性的审评质询。",
-        "scientificCritiqueZh": "肿瘤增殖细胞 k_deg（t1/2 ~14h）快于静止外周血（t1/2 ~24h），只看 PBMC 峰值占位会高估病灶谷值封锁深度，易导致侵袭性肿瘤复发耐药。",
-        "crossFunctionalImpactZh": "前 4 个爬坡队列延误 6–8 个月且患者缺乏临床获益，同时遗漏了 QD vs BID 病灶周转优化的关键依据。"
+        "regulatoryRiskZh": "若按提案假设 2 mg 仅产生 5% 占有率，应结合 ICH S9 的适用人群论证该剂量的信息价值。PBMC 峰值占有率不能反映肿瘤组织谷值占有率。",
+        "scientificCritiqueZh": "题设中肿瘤和外周血细胞的靶蛋白周转半衰期分别约为 14 h 和 24 h。仅凭 PBMC 峰值占有率可能高估肿瘤谷值占有率，不能据此判断复发或耐药风险。",
+        "crossFunctionalImpactZh": "本案估计前 4 个队列需 6–8 个月。若未测定病灶内靶蛋白周转，仍难比较每日一次与两次给药。"
       },
       {
         "id": "OPT_D",
@@ -275,7 +275,7 @@
       },
       {
         "stepTitle": "第三步 · 比较候选频次",
-        "detailZh": "在总日剂量相同时评估 QD 与 BID 的病灶谷值、峰值、耐受性及活动信号，避免将外周标志物直接等同于肿瘤获益。",
+        "detailZh": "在总日剂量相同时，比较每日一次与每日两次给药的肿瘤靶点谷值占有率、峰值暴露、耐受性和抗肿瘤活性信号。单凭外周标志物无法确认肿瘤获益。",
         "deliverable": "FDA Project Optimus EOP1 Dose Optimization Package"
       }
     ],
@@ -453,9 +453,9 @@
             },
             {
               "id": "OPT_B",
-              "label": "永久在全生命周期说明书里绝对禁止所有强/中度 CYP3A4 抑制剂，永不开发任何减量替代方案",
+              "label": "在说明书中长期禁用所有强效和中效 CYP3A4 抑制剂，不再评估减量合用方案。",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "肿瘤患者（尤其是血液肿瘤）极常需唑类抗真菌预防治疗，一刀切绝对禁用会极大伤害临床可用性与市场份额。"
+              "rationaleZh": "部分肿瘤患者，尤其是血液系统恶性肿瘤患者，可能需要唑类抗真菌药预防感染。若禁用所有强效和中效 CYP3A4 抑制剂，这些患者的治疗选择将受到限制。应评估具体药物的相互作用和可行的替代方案。"
             },
             {
               "id": "OPT_C",

@@ -284,8 +284,8 @@ describe('Local profiles and imports', () => {
     expect(render(empty)).toContain('暂无数据');
     expect(render(empty)).toContain('模拟盘统计和导出只取最近 30 局');
     expect(computeCompetencyRadar(empty, CASE_SUMMARIES).every(d => !d.hasEvidence)).toBe(true);
-    expect(render(empty)).toContain('暂无待复盘错题');
-    expect(render(wrong)).toContain('错题 (1)');
+    expect(render(empty)).toContain('暂无待复习的题目');
+    expect(render(wrong)).toContain('待复习题目 (1)');
     let p = empty;
     for (const c of CASE_SUMMARIES.slice(0, 7)) {
       const idx = c.answerKeys[1].indexOf('H');

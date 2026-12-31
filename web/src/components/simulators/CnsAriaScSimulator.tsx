@@ -40,7 +40,7 @@ export const CnsAriaScSimulator: React.FC = () => {
               inp.route === 'IV_Q2W' ? 'bg-white text-pharma-700 shadow-sm' : 'text-slate-600'
             }`}
           >
-            IV 10 mg/kg Q2W (750 mg)
+            {t('载入静脉给药预设（750 mg，每 2 周）', 'Load IV preset (750 mg every 2 weeks)')}
           </button>
           <button
             onClick={() => setInp((p) => ({ ...p, route: 'SC_QW', dose_mg: 720 }))}
@@ -48,7 +48,7 @@ export const CnsAriaScSimulator: React.FC = () => {
               inp.route === 'SC_QW' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'
             }`}
           >
-            SC Autoinjector QW (720 mg)
+            {t('载入皮下注射笔预设（720 mg，每周）', 'Load SC autoinjector preset (720 mg weekly)')}
           </button>
         </div>
         <button

@@ -1,3 +1,4 @@
+import { categoryZh } from '../i18n/catalogLabels';
 import { useLanguage, useText } from '../i18n';
 import { CopyButton } from './CopyButton';
 import { shuffledOptions, visibleOptionLabel } from '@web/utils/assessment';
@@ -166,7 +167,7 @@ export const ProgramCascadeMap: React.FC<{
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <span className="font-mono text-[10px] font-bold text-slate-500">
-                    #{idx + 1} · {iss.stage}
+                    #{idx + 1} · {t(categoryZh[iss.stage], iss.stage)}
                   </span>
                   <IssueProvenanceBadge tag={iss.provenanceTag} compact />
                 </div>
@@ -196,7 +197,7 @@ export const ProgramCascadeMap: React.FC<{
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
-                  {activeIssue.stage}
+                  {t(categoryZh[activeIssue.stage], activeIssue.stage)}
                 </span>
                 <span
                   className={`rounded px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${
@@ -415,7 +416,7 @@ export const MultiIssueDecisionWorkbench: React.FC<{
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
-              {issue.stage}
+              {t(categoryZh[issue.stage], issue.stage)}
             </span>
             <IssueProvenanceBadge tag={issue.provenanceTag} />
           </div>
@@ -573,7 +574,7 @@ export const MiddStrategyMatrixPanel: React.FC<{ dossier: ProgramDossier }> = ({
           </h3>
         </div>
         <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
-          ICH M15 Credibility Aligned
+          {t('ICH M15 模型可信度评估', 'Model credibility under ICH M15')}
         </span>
       </div>
 

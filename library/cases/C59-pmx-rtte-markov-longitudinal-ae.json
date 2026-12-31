@@ -41,7 +41,7 @@
     "recipient": "Principal Pharmacometrician (PMx) & VP Biostatistics",
     "subject": "HEMA-301 • What can 18 participants tell us about dose intervals?",
     "timestamp": "Wed 11:05 AM EST • Portfolio Acceleration Gate",
-    "urgencyTag": "Dose selection review",
+    "urgencyTag": "反复事件建模",
     "bodyEn": "Team,\n\nOur fictional HEMA-301 study followed 18 patients with severe hemophilia A for 12 weeks at 0.3, 1.0 or 3.0 mg/kg weekly. The estimated half-life is about 28 days. We have bleed dates, individual dosing records and historical data of varying quality.\n\nHow much can we learn about loading and longer intervals? Identify combinations that need more data before we design the next trial. A separate oncology team wants to estimate recovery after a seven-day hold using irregular skin toxicity assessments. Please distinguish the two questions.",
     "walkthroughZh": "三组受试者接受的均是每周一次给药。若要比较每 2 周或每 4 周一次的方案，需将个体暴露与出血事件发生时间关联，并评估未实际研究过的给药间隔下的预测误差。另一项肿瘤研究要评估毒性发生后的恢复过程，需另行收集纵向数据。",
     "assetProfile": [
@@ -79,7 +79,7 @@
         "personaTitle": "VP Rare Disease Biostatistics",
         "quoteEn": "How much information would we lose by summarizing each patient with one count and a follow-up time?",
         "subtextZh": "统计团队希望保留暴露随时间的变化。",
-        "validConcernZh": "带随访时间偏置项的计数模型可估年化率，但每人一个计数无法定位周期末出血。",
+        "validConcernZh": "在计数模型中以随访时长的对数作为偏置项（offset），可估计年化出血率。但每人只有一个总次数，无法判断出血是否集中在给药间隔末期。",
         "blindSpotZh": "同一人的多个事件可能相关，18 人的资料对个体差异和药效曲率的约束仍然有限。"
       },
       {
@@ -88,7 +88,7 @@
         "quoteEn": "What did the emicizumab simulation target measure? What evidence would support a longer interval here?",
         "subtextZh": "法规团队要求说明外推依据。",
         "validConcernZh": "即使平均暴露接近，给药间隔延长也可能改变谷浓度和风险分布。",
-        "blindSpotZh": "比较有无负荷的早期暴露。论文的 45 µg/mL 目标不能直接移植给 HEMA-301。"
+        "blindSpotZh": "比较使用与不使用负荷剂量时的早期暴露。文献中的 45 µg/mL 目标是否适用于 HEMA-301，需另行验证。"
       },
       {
         "group": "Commercial / Medical Affairs",
@@ -96,7 +96,7 @@
         "quoteEn": "Would less frequent dosing reduce treatment burden without increasing late-interval bleeding?",
         "subtextZh": "团队希望评估给药便利性。",
         "validConcernZh": "减少注射次数可能降低负担，实际依从性需要数据。",
-        "blindSpotZh": "比较末周及高风险亚组，报告不确定性，不能仅凭总剂量推断保护程度。"
+        "blindSpotZh": "报告给药间隔最后一周及高风险亚组的出血风险与不确定性。仅凭总剂量无法推断保护程度。"
       }
     ],
     "options": [
@@ -124,7 +124,7 @@
         "summaryZh": "将个体浓度轨迹与出血时间相连，纳入脆弱度并检查可识别性。按风险比较每周、每两周和每四周方案。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "候选方案仍需临床验证。当模型间的结论不一致时，优先收集能区分方案的资料。",
-        "scientificCritiqueZh": "在风险区间积分事件强度，结合参数与个体差异预测出血时间和次数。评估末周风险并与简单计数模型交叉核对。",
+        "scientificCritiqueZh": "对在险期间的事件强度积分，结合参数不确定性和个体差异预测出血时间及次数。单独评估给药间隔最后一周的风险，并与简单计数模型核对。",
         "crossFunctionalImpactZh": "临床和统计团队可共同制定负荷、谷浓度采样与追加研究的触发条件。"
       },
       {
@@ -132,9 +132,9 @@
         "label": "方案 D：用经典二元 Logistic 回归对“12 周内是否发生 ≥1 次出血（Yes/No）”建模来反推 III 期剂量",
         "summaryZh": "为求统计模型简明，将全部纵向出血记录二分类化为“零出血 vs 有出血”，用 Logistic E-R 选定 III 期推荐剂量。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "在 N=18 小样本下把计数/时间戳压缩成 0/1 二元变量导致统计信息损失 >80%，完全无法定量比较 QW vs Q2W vs Q4W 的谷浓风险差。",
-        "scientificCritiqueZh": "1 年出血 1 次与出血 15 次在二元 Logistic 中被当成完全相同的“1”，且完全无视给药周期内的瞬时浓度波动与高脆弱度患者聚集效应。",
-        "crossFunctionalImpactZh": "既无法说服 FDA 跳级，也无法定量评估 Q4W 给药间隔可行性。"
+        "regulatoryRiskZh": "本例仅有 18 人。将事件时间和次数压缩为 0/1 指标后，难以比较每 1、2 或 4 周给药时谷浓度与出血的关系。所称信息损失超过 80% 需要指定衡量指标并用模拟核实。",
+        "scientificCritiqueZh": "若终点定义为 12 周内是否出血，发生 1 次和 15 次均记为 1。该指标无法保留给药周期内事件发生的时间，也无法识别哪些患者反复出血。",
+        "crossFunctionalImpactZh": "此分析难以量化每 4 周给药的可行性，也不足以支持与 FDA 讨论省略进一步剂量探索。"
       }
     ]
   },
@@ -266,17 +266,17 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 建立 PopPK-RTTE 脆弱度模型并完成 Kaplan-Meier VPC 校验",
-        "detailZh": "核验治疗前 24 周记录与治疗期的出血定义、预防措施和观察时间。按受试者重采样，检查首发及后续出血时间、人数和次数分布，报告拟合失败与参数相关性。",
+        "detailZh": "核实治疗前 24 周与治疗期间的出血定义、预防治疗和在险时间是否可比。按受试者重采样，检查首发和后续出血的时间、发生出血的人数与事件次数分布，报告拟合失败和参数相关性。",
         "deliverable": "PopPK-RTTE Model & Multi-Event KM-VPC Report"
       },
       {
         "stepTitle": "2. 仿真负荷剂量（Loading）与 QW/Q2W/Q4W 全年出血分布",
-        "detailZh": "比较有无负荷及三种间隔。传播参数与个体差异，列出全程和末周的预期出血次数、一年无出血概率及区间。评估超出 12 周的预测对依从性和基线变化的敏感性。",
+        "detailZh": "比较三种给药间隔下有无负荷剂量的方案。传播参数不确定性和个体差异，报告全程和间隔末周的预期出血次数、一年内无出血的概率及相应区间。检验超出 12 周的预测对依从性和基线风险变化的敏感性。",
         "deliverable": "Phase 3 Regimen Bridge & Loading Justification"
       },
       {
         "stepTitle": "3. 用连续时间模型比较毒性恢复情景",
-        "detailZh": "另用分级毒性记录建立相邻转移模型。检查状态占比和停留时间，模拟暂停 7 天及重启后的恢复和复发，并用独立资料验证。",
+        "detailZh": "另用纵向毒性分级数据建立相邻状态转移模型。核对各状态的占比和停留时间，模拟暂停治疗 7 天及重启后的恢复和复发，并用独立数据验证。",
         "deliverable": "Recovery and recurrence predictions with uncertainty"
       }
     ],
@@ -363,7 +363,7 @@
               "id": "OPT_C",
               "label": "核验 24 周治疗前资料，分期建模并检查关键参数对历史记录的敏感性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "回顾资料可补充基线信息。若假设改变后结果不稳，应补充前瞻数据。"
+              "rationaleZh": "回顾性资料可补充基线信息。若结果对历史资料的假设敏感，应补充前瞻性观察。"
             }
           ]
         },
@@ -379,7 +379,7 @@
         "provenanceBasisZh": "参考 Schindler 与 Karlsson 的连续时间模型及 Hénin 等的毒性研究。访视安排为教学设定。",
         "titleZh": "访视间隔不一时，如何估计毒性缓解的概率？",
         "titleEn": "How should the probability of recovery from toxicity be estimated when visits are unevenly spaced?",
-        "triggerContextZh": "本例的皮肤毒性记录包括每周、每三周的计划访视和症状触发的加访。目标是估计停药七天后的恢复率。",
+        "triggerContextZh": "本例的皮肤毒性评估包括每周或每 3 周一次的计划访视，以及症状触发的额外访视。目标是估计暂停治疗 7 天后的恢复概率。",
         "downstreamCascadeZh": "固定一步转移概率会混淆不同时间跨度的变化，从而扭曲短期恢复概率。",
         "involvedGroups": [
           "Biostatistics",
@@ -415,7 +415,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在访视间按实际间隔积分转移率，按计划访视与加访分层核对预测，并检验既往状态的影响。",
+        "quantitativeDesignSpecZh": "按实际访视间隔求解状态转移概率，分别核对计划访视和加访的预测，并检验既往状态对转移率的影响。",
         "crossFunctionalAlignmentZh": "联合确定恢复定义，检查停药后资料是否足以验证预测。",
         "referenceAnchor": "Schindler E & Karlsson MO, AAPS J 2017 (PMID 28634883); Hénin E et al., CPT 2009 (PMID 19078948)"
       },
@@ -425,7 +425,7 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "假设 HEMA-301 出现两例事件。P43 的检测干扰提示来自真实产品，研究药需要独立的方法验证。",
-        "titleZh": "突破性出血后，如何区分给药间隔与漏服等因素的影响？",
+        "titleZh": "出现突破性出血后，如何区分给药间隔、漏用剂量和免疫原性的影响？",
         "titleEn": "After breakthrough bleeding, how can the team distinguish dose interval effects, missed doses and immunogenicity?",
         "triggerContextZh": "第 20 周两名受试者发生关节出血，独立安全监查委员会要求评估给药间隔和其他原因。",
         "downstreamCascadeZh": "只关注间隔或单次 ADA 阳性，可能忽略个体异常与全组风险。",
@@ -495,7 +495,7 @@
               "id": "OPT_A",
               "label": "按谷浓度比例直接提高幼儿剂量以匹配成人均值",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "相同均值未必对应相同风险，忽略了变异和安全性。"
+              "rationaleZh": "平均值相同的两组患者，暴露分布和安全风险仍可能不同。"
             },
             {
               "id": "OPT_B",
@@ -511,7 +511,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "比较体重分层的暴露、ABR 与无出血比例及其区间。对低龄组另查成熟度假设，预设补充队列的条件。",
+        "quantitativeDesignSpecZh": "按体重分层比较暴露、年化出血率（ABR）和无出血比例及其区间。另行核实低龄组的成熟度假设，预设增设队列的条件。",
         "crossFunctionalAlignmentZh": "临床与法规团队按年龄段讨论外推可行性，列出需要补充的安全资料。",
         "referenceAnchor": "Hemlibra USPI (October 2018), `` 5.3, 6.2, 12.3 • P43"
       }
@@ -529,8 +529,8 @@
         "pillar": "QSP / Mechanistic PK-PD",
         "decisionQuestionZh": "如何估计暂停和重启后的恢复与复发？",
         "clinicalBurdenReducedZh": "用于设计随访和验证队列。",
-        "dataInputsAndAssumptionsZh": "纵向分级、加访、暂停和重启记录。",
-        "ichM15CredibilityRiskZh": "检验转移率、观察过程与既往状态的影响。",
+        "dataInputsAndAssumptionsZh": "纵向毒性分级、额外访视记录及治疗暂停与重启时间。",
+        "ichM15CredibilityRiskZh": "检验转移率、访视安排和既往状态对恢复概率估计的影响。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
       {

@@ -41,7 +41,7 @@
     "recipient": "Lead Pharmacometrician & Oncology Clinical Director",
     "subject": "URGENT SRC HOLD: 38% Grade 4 Neutropenia & 3 Febrile Neutropenia Cases in Cycle 2 at 180 mg Q14D",
     "timestamp": "Tue 02:45 PM EST • Emergency SRC Teleconference in 24 Hours",
-    "urgencyTag": "SRC Safety Pause",
+    "urgencyTag": "中性粒细胞减少风险",
     "bodyEn": "Team,\n\nWe just paused enrollment in the 180 mg Q14D expansion cohort of MYL-410. Cycle 1 looked tolerable (only 1/12 DLT in the first 14 days), but in Cycle 2, 38% of patients plunged below ANC 0.5×10^9/L (Grade 4 neutropenia) with 3 hospitalizations for febrile neutropenia (FN).\n\nClinical Safety wants to slash the dose in half to 90 mg Q14D (or mandate expensive prophylactic pegfilgrastim for every patient). Wait — our PK/PD tumor biopsy data showed 180 mg achieves 45% ORR whereas 90 mg only showed 18% ORR! Before we kill efficacy by cutting the dose in half, can Pharmacometrics run the longitudinal ANC trajectories and tell us WHY Cycle 2 collapsed and whether changing the SCHEDULE (e.g., Q21D or 21d-on/7d-off) preserves 180 mg efficacy while slashing Grade 4 neutropenia below 10%?",
     "walkthroughZh": "安全审查委员会（SRC）暂停了 MYL-410 每 14 天给药 180 mg 扩展队列的入组。前 14 天很少出现剂量限制性毒性（DLT），但第 2 周期有 38% 的患者发生 4 级中性粒细胞减少，3 例因发热性中性粒细胞减少住院。安全团队建议减至 90 mg。此前观察到的客观缓解率（ORR）在 180 mg 下为 45%，在 90 mg 下为 18%。请在 24 小时内用 Friberg 5 室骨髓抑制模型分析平均转运时间（MTT）与迟发毒性的关系，比较其他给药方案。",
     "assetProfile": [
@@ -80,7 +80,7 @@
         "quoteEn": "Three febrile neutropenia hospitalizations in 24 patients is unacceptable. Cutting the dose to 90 mg Q14D is the cleanest way to satisfy FDA safety reviewers and get the hold lifted fast.",
         "subtextZh": "安全负责人第一反应是把单次剂量腰斩一半，追求最快解除 SRC 暂停。",
         "validConcernZh": "发热性中性粒细胞减少发生率达 12%，需尽快评估。若风险控制不足，FDA 可能要求暂停试验。",
-        "blindSpotZh": "忽视了细胞毒/DDR 药物对骨髓的延迟打击机理：Cycle 2 暴雷的罪魁祸首是“14 天间隔撞上骨髓刚过谷底的增殖反跳敏感期”，腰斩剂量虽保安全却直接宣判项目疗效死刑。"
+        "blindSpotZh": "第 2 周期的毒性可能与每 14 天给药时骨髓尚未从上次抑制中恢复有关。减量一半可能降低毒性，但需同时评估对疗效的影响。"
       },
       {
         "group": "Clinical Operations",
@@ -96,7 +96,7 @@
         "quoteEn": "Wait — if we switch from Q14D to Q21D at 180 mg, does our 21-day cycle still give enough relative dose intensity, and can we predict Grade 4 rates with 95% confidence before dosing a single new patient?",
         "subtextZh": "统计师关心改排程（Q21D）后的长期剂量强度（RDI）与外推预测可信区间。",
         "validConcernZh": "排程修改必须同时验证骨髓安全性与抗肿瘤疗效暴露维持，不可凭经验决定。",
-        "blindSpotZh": "Friberg 5 室半机理模型的系统参数（MTT、γ）跨排程高度不变，联合 1,000 例虚拟患者蒙特卡洛仿真可直接给出 Q21D 与 Q28D 的精确 Grade 4 概率分布。"
+        "blindSpotZh": "在 Friberg 五室模型中，先检验不同方案能否共用平均转运时间（MTT）和反馈指数 γ。用 1,000 名虚拟患者比较每 21 天和每 28 天给药的 4 级中性粒细胞减少风险，并报告预测不确定性。"
       }
     ],
     "options": [
@@ -106,7 +106,7 @@
         "summaryZh": "立即响应安全团队要求将剂量降至 90 mg Q14D，迅速解除 SRC 暂停并保持既有 14 天采血与影像访视节奏，待安全队列平稳后再探索中间剂量。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "即使能尽快解除安全暂停，ORR 降到 18% 也可能削弱加速批准的依据及 III 期竞争力。",
-        "scientificCritiqueZh": "未解决 Q14D 撞击骨髓成熟周期（MTT ~112 h）的根本动力学错配，却直接摧毁了 Cmax 驱动的抗肿瘤活性。",
+        "scientificCritiqueZh": "项目初估 MTT 约为 112 小时。保留 14 天间隔并减量仍可能遇到骨髓尚未恢复的情况。若抗肿瘤效应与 Cmax 相关，还应评估降峰对疗效的影响。",
         "crossFunctionalImpactZh": "浪费 6 个月入组亚治疗剂量队列，最终仍被迫重新摸索排程。"
       },
       {
@@ -115,7 +115,7 @@
         "summaryZh": "报告各周期最低 ANC、低值持续时间和下一剂前恢复比例，另行评价给药强度与抗肿瘤效应。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "任何恢复给药的决定都需要安全性资料和预先规定的监查流程。",
-        "scientificCritiqueZh": "最低计数相同的两条轨迹可以有不同的低值持续时间，不能只比较最低点。",
+        "scientificCritiqueZh": "两条曲线的中性粒细胞绝对计数（ANC）最低值可以相同，但低于 0.5 × 10⁹/L 的持续时间不同。应同时比较最低值和持续时间。",
         "crossFunctionalImpactZh": "把延迟给药、支持治疗、就诊负担及疗效验证作为独立事项。"
       },
       {
@@ -133,7 +133,7 @@
         "summaryZh": "保持每 14 天总暴露 AUC 不变，通过每日小剂量连续服药抹平 Cmax 峰值以降低单次对骨髓干细胞的冲击。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "缺乏机理验证的连续给药切换容易引发持续性骨髓抑制（无法获得停药恢复窗），且可能触及慢性累积毒性。",
-        "scientificCritiqueZh": "对依赖高 Cmax 触发肿瘤双链断裂的 DDR/周期药物，削平峰值会摧毁抗肿瘤疗效；同时在 Friberg 模型中持续低浓度压制 Prol 室取消了停药反跳恢复期，反而容易造成持续 2–3 级粒缺无法恢复。",
+        "scientificCritiqueZh": "若抗肿瘤效应依赖峰浓度，分次给药可能削弱疗效。Friberg 模型还提示，持续低浓度暴露可能抑制增殖池恢复，延长 2–3 级中性粒细胞减少的持续时间。两项预测都需验证。",
         "crossFunctionalImpactZh": "既失疗效又毁长期耐受性，还迫使 CMC 紧急开发全新低规格片剂。"
       }
     ]
@@ -267,12 +267,12 @@
       },
       {
         "stepTitle": "2. 虚拟多排程蒙特卡洛对比",
-        "detailZh": "仿真 1,000 例虚拟患者在 180 mg Q14D、180 mg Q21D、160 mg Q21D 与 21/7 下的 Grade 4 发生率、持续天数（>7d 比例）及 12 周累计 RDI。",
+        "detailZh": "模拟 1,000 名虚拟患者，比较每 14 天 180 mg、每 21 天 180 mg、每 21 天 160 mg 及连续给药 21 天后停药 7 天的方案。报告 4 级中性粒细胞减少的发生率、持续时间、持续超过 7 天的比例及 12 周累积相对剂量强度（RDI）。",
         "deliverable": "Multi-Schedule Safety-RDI Tradeoff Matrix"
       },
       {
         "stepTitle": "3. 提交安全审阅和后续验证设计",
-        "detailZh": "报告严重事件与恢复随访，按方案提交独立安全评估。只有在安全条件允许时，再考虑验证候选剂量和间隔。",
+        "detailZh": "按方案报告严重事件，随访患者的恢复情况并提交独立安全性评估。只有在安全条件允许时，才考虑验证候选剂量和间隔。",
         "deliverable": "Protocol Amendment & SRC Restart Memo"
       }
     ],
@@ -314,7 +314,7 @@
       "title": "Emergency SRC Briefing Memo — Friberg PK/PD Schedule Rescue (Q14D → Q21D)",
       "templateType": "SRC Safety Decision Package",
       "contentEn": "TO: Safety Review Committee (SRC) & Oncology Clinical Leadership\nFROM: Pharmacometrics (PMx) & Clinical Pharmacology\nSUBJECT: Mechanistic Root Cause of Cycle 2 Grade 4 Neutropenia & Proposal to Resume at Q21D\n\n1. MECHANISTIC DIAGNOSIS (FRIBERG 5-CMT PK/PD MODEL):\n   - Fitted marrow mean transit time MTT = 112 h (RSE 6%) and feedback γ = 0.18 explain why Cycle 1 Day 11 nadir (0.9×10^9/L) was followed by Cycle 2 collapse (0.35×10^9/L): Day 14 re-dosing strikes the proliferating pool mid-rebound before Circ recovers.\n\n2. VIRTUAL POPULATION SIMULATIONS (N = 1,000 PATIENTS, 4 CYCLES):\n   - 180 mg Q14D (Current): 36.4% Grade 4 neutropenia | 11.2% FN risk (UNACCEPTABLE).\n   - 180 mg Q21D (Proposed): 10.8% Grade 4 neutropenia | 2.1% FN risk | 100% peak antitumor Cmax preserved.\n   - 160 mg Q21D (Co-evaluated): 6.4% Grade 4 neutropenia | 1.1% FN risk.\n\n3. ACTION REQUESTED:\n   - Lift SRC enrollment pause via protocol amendment opening randomized 160 mg vs. 180 mg Q21D cohorts (n=20/arm) with Day 10/14 CBC monitoring.",
-      "usageNotesZh": "直接用于 24 小时紧急 SRC 复会材料，用清晰的虚拟人群量化预测替代拍脑袋砍剂量。"
+      "usageNotesZh": "用于 24 小时内再次召开的安全审查委员会（SRC）会议。用虚拟人群模拟比较各减量方案的预期效果，为调整剂量提供依据。"
     }
   },
   "programDossier": {
@@ -336,7 +336,7 @@
         ],
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
-          "questionAnsweredZh": "基于跨种属体外 CFU-GM IC50 比值与人体固有 MTT=115 h，人体首次给药后哪几天必然出现 ANC 最低谷？",
+          "questionAnsweredZh": "结合跨物种体外 CFU-GM IC50 比值和假设的人体 MTT（115 小时），首次给药后哪些天最可能出现 ANC 最低值？",
           "clinicalBurdenSavedZh": "将每日抽血改为在第 8、11、14 天检查血常规，减少采血次数，同时覆盖中性粒细胞计数可能降至最低的时段。",
           "residualRiskZh": "人/犬体外 CFU-GM 敏感性比值受蛋白结合率 fu 校正精度影响。"
         },
@@ -376,7 +376,7 @@
         "titleZh": "基线中性粒细胞计数偏低时，用 Friberg 模型评估减量和推迟给药",
         "titleEn": "Using a Friberg model to assess dose reductions and delays with low baseline ANC or higher exposure in East Asian patients",
         "triggerContextZh": "Phase 2 中期数据显示，基线 ANC 在 1.5–2.5×10⁹/L 的多线经治患者及低体重东亚患者（AUC 高 28%）在 180 mg Q21D 下的 Grade 4 粒缺率仍达 24%（欧美高基线组仅 7%）。",
-        "downstreamCascadeZh": "若缺乏精准的亚组管理与 USPI 减量路径，日本 PMDA 与 FDA 审评官可能要求对亚洲或低基线患者一刀切降低起始剂量，破坏全球 MRCT 统一性。",
+        "downstreamCascadeZh": "若缺少亚组管理方案和美国处方信息（USPI）中的减量建议，PMDA 和 FDA 可能质疑亚洲患者或基线中性粒细胞绝对计数（ANC）较低者能否采用统一起始剂量。这会增加全球 MRCT 方案协调的难度。",
         "involvedGroups": [
           "Biostatistics",
           "Regulatory Affairs / FDA",
@@ -384,7 +384,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "基线 ANC（Circ0）下降 40% vs 暴露升高 28%，究竟谁是 Grade 4 风险暴增的主因？统一 180 mg 起始 + 触发式减至 140 mg 能否兜底？",
+          "questionAnsweredZh": "基线 ANC（Circ0）降低 40% 和暴露增加 28% 分别对 4 级中性粒细胞减少风险有多大影响？能否统一从 180 mg 起始，达到预设条件后减至 140 mg？",
           "clinicalBurdenSavedZh": "免去针对亚洲人群的独立剂量探索桥接，以清晰触发减量表实现全球统一起始剂量。",
           "residualRiskZh": "若未严格执行 Day 1 血常规放行阈值（ANC ≥1.5），提前强行给药会破坏模型安全边界。"
         },
@@ -401,7 +401,7 @@
               "id": "OPT_B",
               "label": "以种族为界在亚洲单设 140 mg 起始剂量、欧美维持 180 mg，实行全球双起始剂量",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "Friberg 敏感性分析显示低基线 ANC 的影响远大于 28% 体重暴露差；按种族一刀切降剂会令部分高基线亚洲患者暴露不足。"
+              "rationaleZh": "Friberg 模型敏感性分析显示，低基线 ANC 的影响大于体重差异引起的 28% 暴露差异。仅按族群降低起始剂量，可能使部分基线 ANC 较高的亚洲患者暴露不足。"
             },
             {
               "id": "OPT_C",
@@ -480,7 +480,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "剔除或显式建模外源 G-CSF 效应后，无 G-CSF 干预下药物本身的真实骨髓恢复动力学与 Grade 4 持续天数是多少？",
+          "questionAnsweredZh": "显式建模 G-CSF 效应或排除干预后观测值时，未使用 G-CSF 情景下的骨髓恢复速度和 4 级中性粒细胞减少持续时间估计有何不同？",
           "clinicalBurdenSavedZh": "挽救 Phase 3 混合合并用药数据库，一次性消除 FDA OCP 审评官对模型乐观偏倚的质疑。",
           "residualRiskZh": "部分站点可能漏填门诊外购升白针记录，需通过异常陡峭 ANC 反跳斜率进行法医数据核查。"
         },
@@ -531,7 +531,7 @@
       },
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "由 Q14D 改为 Q21D 后，抗肿瘤疗效暴露（Cmax/周期 AUC）是否维持 >85% 缓解率？",
+        "decisionQuestionZh": "从每 14 天改为每 21 天给药后，Cmax 和周期 AUC 如何变化？预期缓解率能否保留原方案缓解率的 85% 以上？",
         "clinicalBurdenReducedZh": "联动肿瘤 TGI 与骨髓 Friberg 构建双目标治疗窗，指导 160 vs 180 mg Q21D 随机比选。",
         "dataInputsAndAssumptionsZh": "早期靶病灶 SLD 测量与 PK 暴露指标。",
         "ichM15CredibilityRiskZh": "中：早期肿瘤样本量有限，需在 Q21D 随机队列中前瞻验证 ORR。",
@@ -544,7 +544,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Phase 1b Q14D regimen produced 38% Grade 4 neutropenia. Provide model-based justification that 180 mg Q21D maintains adequate antitumor efficacy while reducing severe neutropenia without routine G-CSF.",
         "reviewerConcernZh": "FDA 担心强行换排程虽降了毒性却丢了疗效，或实际仍暗中依赖临床医生普遍使用 G-CSF。",
-        "rebuttalStrategyZh": "呈递 Friberg 5 室 pcVPC 与 1,000 例无 G-CSF 虚拟患者 4 周期仿真（Gr4 降至 10.8%、FN 2.1%），叠加 TGI 暴露-疗效分析证明 180 mg Q21D 保留全部峰值杀伤力与 >90% 计划 RDI。",
+        "rebuttalStrategyZh": "展示 Friberg 五室模型的 pcVPC，以及 1,000 名虚拟患者在无 G-CSF 情景下的 4 周期模拟。本例每 21 天 180 mg 的 4 级中性粒细胞减少发生率估计为 10.8%，RDI 超过 90%。发热性中性粒细胞减少发生率 2.1% 需另有临床风险模型或数据支持。结合肿瘤生长抑制模型评估疗效。",
         "fallbackPlanZh": "同意按 Project Optimus 在扩展期随机对比 160 mg Q21D vs 180 mg Q21D（n=25/臂）前瞻验证。"
       },
       {

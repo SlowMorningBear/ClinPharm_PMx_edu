@@ -141,7 +141,7 @@ export const OptimusErSimulator: React.FC = () => {
                   />
                   <Bar yAxisId="right" dataKey="auc_ugHrMl" name="AUCss (µg·h/mL)" fill="#cbd5e1" barSize={18} radius={[4, 4, 0, 0]} />
                   <Line yAxisId="left" type="monotone" dataKey="orrPct" name="ORR (%)" stroke="#059669" strokeWidth={2.5} dot={{ r: 3 }} />
-                  <Line yAxisId="left" type="monotone" dataKey="grade3AePct" name="Grade ≥3 AE (%)" stroke="#e11d48" strokeWidth={2.5} dot={{ r: 3 }} />
+                  <Line yAxisId="left" type="monotone" dataKey="grade3AePct" name={t('≥3 级不良事件（%）', 'Grade ≥3 adverse events (%)')} stroke="#e11d48" strokeWidth={2.5} dot={{ r: 3 }} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>

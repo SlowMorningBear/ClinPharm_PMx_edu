@@ -295,7 +295,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             {(
               [
                 ['MODIFIED_FIBONACCI', t('改良斐波那契', 'Modified Fibonacci')],
-                ['TWO_FOLD_STANDARD', t('2× 标准翻倍', 'Standard doubling')],
+                ['TWO_FOLD_STANDARD', t('剂量逐次加倍', 'Double the dose at each step')],
                 ['ATD_THEN_BOIN', t('ATD → BOIN 示意', 'ATD → BOIN example')],
               ] as const
             ).map(([id, lbl]) => (
