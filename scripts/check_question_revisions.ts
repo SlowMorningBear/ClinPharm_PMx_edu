@@ -10,6 +10,10 @@ import { questionRevision } from '../web/src/utils/assessment';
 // Exceptions are bound to the precise before/after pair. A later edit requires
 // fresh review. Never waive scoring changes, which need legacy key handling.
 const wordingOnly = new Map<string, string>([
+  ['C105/C105-ISS-1 052e2492a6817785→18cb2509c5d3a692', 'Describe the same BLQ observations and 13-hour contrast without assuming its cause. The same truncation analysis is required.'],
+  ['C105/C105-ISS-3 02704245b693fd97→6a1430e2485a4de3', 'Identify the 36-hour typical and 50-hour slow elimination values as case assumptions. Same MAD design and time-linearity assessment.'],
+  ['C43/main c5707d36d758bbc7→38b2839d6bb9e035', 'State the same longer maintenance interval, weight stratification and functional endpoint proposal without implying guaranteed regulatory acceptance.'],
+  ['C51/main f1baf51049795c88→a99ac735f0ddaa6d', 'Describe the same 2:1 double-blind randomized placebo comparison in 90 participants without guaranteeing regulatory acceptance.'],
   ['C22/main 512338e8bc77d396→868e5223d4551dc1', 'Identify supplemental antibody dosing after bypass. Same 5 kg threshold, syringe strengths and follow-up strategies.'],
   ['C22/C22-ISS-02 c07610d9139744d0→83f9a43a3ed769da', 'Describe supplemental antibody dosing after bypass with the same concentration decline and labeling proposals.'],
   ['C22/C22-ISS-03 d7ff6186b9a3db97→fada1d5c96a413d7', 'Use antibody administration terminology for the same second-season dose and proposed ADA screening.'],

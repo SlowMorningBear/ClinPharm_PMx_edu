@@ -19,6 +19,19 @@ it('uses the same English track title in both catalogs', () => {
   }
 });
 
+it('links both course guides to the tracks shown on the home page', () => {
+  for (const suffix of ['', '.zh-CN']) {
+    const guide = readFileSync(`docs/teaching/curriculum${suffix}.md`, 'utf8');
+    const rows = guide.split('\n').filter(row => row.includes('#/catalog?track='));
+    expect(rows).toHaveLength(CURRICULUM_TRACKS.length);
+    for (const [i, track] of CURRICULUM_TRACKS.entries()) {
+      const title = suffix ? track.shortTitleZh : tracks[track.id].shortTitleZh;
+      expect(rows[i]).toContain(`[${title.replace(/^(Track|专题) /, '')}](`);
+      expect(rows[i]).toContain(`#/catalog?track=${track.id}) | ${track.caseIds.length} |`);
+    }
+  }
+});
+
 // Numbers inside teaching prose do not share the typed simulator parameters.
 // Check explicit amounts in the source, allowing English to group doses
 // ("10 mg 与 30 mg" → "10 and 30 mg") or normalize the micro sign.

@@ -142,7 +142,7 @@
         "task": {
           "id": "C49-E1",
           "simulatorType": "blq_m3_tvc_bias",
-          "startZh": "载入本案参数，核对真实半衰期 18 h。BLQ 滑块每格 5 个百分点，用 35% 近似题中的 34%。",
+          "startZh": "载入本案参数，核对模拟器设定的半衰期（18 h）。BLQ 滑块每格为 5 个百分点，用 35% 近似案例中的 34%。",
           "stepsZh": [
             "读 M1、M3 两张半衰期卡，分别与 18 h 比较。",
             "令 f = 0.35，按题设 100 × (0.95f + 0.85f²) 复算 M1 百分偏差，保留一位小数。"
@@ -277,7 +277,7 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用 M1 vs M3 对比图果断叫停 Q48H，解释为何 16 小时真实半衰期必须坚持 QD",
+        "objectiveZh": "比较 M1 和 M3 的结果。以 16 小时为参照半衰期，评估每日一次与每 48 小时一次给药的谷浓度。",
         "whatToSayEn": "Dropping 34% BLQ troughs under M1 created an artificial 27-hour half-life by keeping only slow-clearing outliers. Re-running with Beal's M3 censored-likelihood method restores the true 16-hour half-life seen in high-dose rich PK — showing Q48H would leave patients below IC80 for nearly half the dosing interval, whereas 40 mg vs 80 mg QD gives clean Project Optimus separation.",
         "whyItWorksZh": "直接把晦涩的截尾统计偏差翻译成临床疗效落空风险，医生秒懂并立刻叫停 Q48H。",
         "pitfallToAvoidZh": "别忘了同步核对说明书中潜在的避孕洗脱期或 DDI 停药窗口计算——确保全部基于无偏 M3 终末半衰期。"
@@ -382,7 +382,7 @@
           ]
         },
         "quantitativeDesignSpecZh": "在 NONMEM 7.5 中启用 `$EST METHOD=SAEM INTERACTION` + `METHOD=IMP EONLY=1`（或 `LAPLACIAN INTERACTION`）配合 `F_FLAG=1` 编写 M3 似然（`Y = PHI((LLOQ - IPRED)/SD)`）；交付两面板 VPC：（1）>LLOQ 实测与预测第 5/50/95 百分位；（2）各采样时间窗实测 BLQ 比例与模型 95% 模拟带完全重合。",
-        "crossFunctionalAlignmentZh": "定量药理、生物统计与医学团队在 72 小时内联合复核 16h 真实模拟谷浓曲线（80 mg Q48H 谷浓跌至 1.2 ng/mL 远低于 3.2 ng/mL IC80），一致果断撤销 Q48H 提案并锁定 QD 剂量优化。",
+        "crossFunctionalAlignmentZh": "定量药理、生物统计与医学团队在 72 小时内共同复核模拟结果。按 16 小时的半衰期估算，每 48 小时给药 80 mg 的谷浓度为 1.2 ng/mL，低于本案采用的 IC80（3.2 ng/mL）。团队据此撤回每 48 小时给药的提案，继续评估每日一次的剂量方案。",
         "referenceAnchor": "FDA Population Pharmacokinetics Final Guidance (Feb 2022) & Beal (JPKPD 2001) M3 Method"
       },
       {
@@ -573,7 +573,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "For your Project Optimus randomized Phase 2b study comparing 40 mg vs 80 mg QD (N=40/arm), justify why 40 mg QD—which showed lower Cmin relative to your preclinical IC80—is an appropriate lower dose comparator and how you will guard against selecting an underdosed regimen based solely on early ORR.",
         "reviewerConcernZh": "FDA OCE 既反对盲推 MTD，也同样反对挑一个毫无活性的“稻草人低剂量”走过场，同时警惕仅看 12 周 ORR 忽略长期 PFS/耐药。",
-        "rebuttalStrategyZh": "以 M3 纠偏后的真实 16h 半衰期 PK 数据证明：40 mg QD 虽谷值处于 IC60–IC75 区间，但日均暴露仍覆盖 ≥IC80 达 14 小时且在 Phase 1b backfill 已展现明确客观缓解（ORR ~30%）与更低 3 级肝酶毒性，绝非稻草人剂量；同时在选量决策中结合 16 周 ORR、纵向肿瘤缩小深度（TGI）、血浆 ctDNA 深度清除及 6 个月 PFS 趋势综合评判。",
+        "rebuttalStrategyZh": "本案 M3 分析估计的半衰期为 16 小时。每日一次给药 40 mg 时，预测谷浓度介于 IC60 和 IC75 之间，每天约有 14 小时达到或超过 IC80。Ib 期补充入组队列的客观缓解率约为 30%，3 级肝酶升高较少。保留这一有活性信号的对照剂量，并综合评估第 16 周客观缓解率、肿瘤缩小幅度、ctDNA 清除及 6 个月无进展生存趋势。",
         "fallbackPlanZh": "在随机 IIb 期纳入预设的 6 个月随访期中核查门控，确认 40 mg 与 80 mg 在缓解持续时间（DoR）无显著劣化后再正式关闭次优臂。"
       },
       {

@@ -55,14 +55,15 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
   const actions: Record<string, string> = {
     '继续学习': 'Resume', '学习下一课': 'Next lesson', '复习案例': 'Review', '开始第一课': 'Start lesson',
   };
+  const lessonNumber = track.caseIds.indexOf(lesson.id) + 1;
   const first = lesson.id === 'C105';
   return (
     <div className="space-y-5">
       <section className="flex items-center justify-between gap-6 rounded-3xl bg-[#e8f0fe] p-5 sm:px-9 sm:py-8">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[#1967d2]">
-            {first ? t('入门专题 · 非房室分析', 'Foundations · Noncompartmental analysis') : track.shortTitleZh}{' '}
-            <span className="inline-block">{t('第', 'Lesson')} {track.caseIds.indexOf(lesson.id) + 1} / {track.caseIds.length}{t(' 课', '')}</span>
+            {first ? t('基础概念 · 非房室分析', 'Foundations · Noncompartmental analysis') : track.shortTitleZh}{' · '}
+            <span className="inline-block">{t(`第 ${lessonNumber} 课，共 ${track.caseIds.length} 课`, `Lesson ${lessonNumber} of ${track.caseIds.length}`)}</span>
           </p>
           <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{t("临床药理与定量药理", "Clinical pharmacology & pharmacometrics")}</h1>
           <p className="mt-3 max-w-2xl text-balance text-base font-semibold leading-relaxed">
@@ -90,7 +91,7 @@ export const LifecycleMapView: React.FC<LifecycleMapViewProps> = ({
         <details id="practice" className="rounded-2xl border border-[#dadce0] bg-white">
           <summary className="cursor-pointer p-4 text-sm font-semibold">
             {t("六维练习记录", "My progress")} <span className="ml-1 font-normal text-[#5f6368]">{t('已完成', 'Completed')} {completedCaseIds.length} / {LIBRARY_COUNTS.cases}{t(' 课', '')}</span>
-            <span className="mt-1 block pl-4 text-xs font-normal text-[#5f6368]">{t("查看六维能力雷达、复习错题或导入学习档案", "View six skills, review missed questions or import your record.")}</span>
+            <span className="mt-1 block pl-4 text-xs font-normal text-[#5f6368]">{t("查看六维能力雷达图、复习错题或导入档案。", "Review six skill scores, revisit missed questions or import your record.")}</span>
           </summary>
           <CompetencyRadarPanel
             profile={profile}
