@@ -253,7 +253,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               ))}
             </div>
           </details>}
-          <dl aria-label="六维练习摘要" className="mt-4 space-y-2 text-xs">
+          <dl aria-label={t("六维练习摘要", "Summary of six skill scores")} className="mt-4 space-y-2 text-xs">
             {dimensions.map(d => (
               <div className="flex items-center justify-between gap-2" key={d.id}>
                 <dt>{d.shortLabelZh}</dt>
