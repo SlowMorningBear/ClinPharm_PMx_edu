@@ -30,7 +30,7 @@ READY = """
       : route.endsWith('/act3')
       ? text.includes('已载入本案专属参数') && document.querySelectorAll('input[type=range]').length >= 4
         && document.querySelector('svg.recharts-surface')
-      : text.includes('Sponsor Position') && (text.includes('查看官方来源') || text.includes('本案引文与适用范围'));
+      : text.includes('申办方立场') && (text.includes('查看官方来源') || text.includes('本案引文与适用范围'));
     if (ready) performance.mark('pmx-ready');
     else requestAnimationFrame(tick);
   };
@@ -192,7 +192,7 @@ def radar_and_revisit(browser, site):
     assert sum('CompetencyRadarChart-' in r['path'] for r in rows) == 1
     for _ in range(2):
         p.goto(site + ROUTES['act4'])
-        p.get_by_text('Sponsor Position', exact=False).first.wait_for()
+        p.get_by_text('申办方立场', exact=False).first.wait_for()
         p.goto(site + ROUTES['home'])
         p.locator('#practice summary').first.click()
         show.wait_for()
