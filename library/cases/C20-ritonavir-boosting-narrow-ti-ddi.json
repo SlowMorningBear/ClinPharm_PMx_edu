@@ -218,9 +218,9 @@
         "variablesZh": [
           "E_{\\text{CYP3A4}}(t)：具有催化活性的肝脏/肠道 CYP3A4 酶池（基线 E_0 = 1）",
           "k_{\\text{deg}} \\approx 0.019–0.030\\text{ h}^{-1}：CYP3A4 的一阶降解速率常数，在恒定合成且抑制解除时决定酶池恢复时间尺度",
-          "f_{e,\\text{renal}}^{\\text{boosted}} = \\frac{f_e}{f_e + f_m \\cdot (E/E_0)}：当 E/E_0 \\to 0 时，原形肾脏排泄分数趋近于 1，主药瞬间转为肾功能敏感药物！"
+          "f_{e,\\text{renal}}^{\\text{boosted}} = \\frac{f_e}{1-f_m+f_m E/E_0}：假设肾清除和其他非 CYP3A 通路保持不变"
         ],
-        "interpretationZh": "该方程一举揭示本案全部两大谜团：利托那韦虽在 24h 内从血浆清零，但 E(t) 恢复受制于慢速 kdeg；且只要 E(t)≈0，主药对肾功能变化的敏感度便骤增数倍！"
+        "interpretationZh": "主药的 CYP3A、肾脏及其他清除占比分别为 85%、12%、3%。即使完全阻断 CYP3A，肾排泄分数也只升至 12/15 = 80%，静态 AUCR 上限为 6.67。抑制剂浓度下降后酶活恢复仍需时间。"
       }
     ],
     "codeSnippets": [
@@ -232,8 +232,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "VIR-304 + 利托那韦强效 CYP3A4 增效（fm=0.92, 抑制效率 0.95）",
-      "targetHintZh": "评估强 CYP3A4 抑制对主药及合用底物 >10× AUCR 的极端放大效应。",
+      "labelZh": "CYP3A 抑制敏感性练习 · 更换底物",
+      "targetHintZh": "独立底物情景的 fm 为 0.92、抑制效率为 0.95，AUCR 为 7.94。主药 fm 为 0.85，代码中的合用底物另设为 0.95。",
       "params": {
         "tab": "ddi",
         "fmCyp3a4": 0.92,

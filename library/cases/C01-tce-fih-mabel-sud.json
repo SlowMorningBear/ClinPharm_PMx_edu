@@ -226,7 +226,7 @@
           "K_{d,A}：肿瘤靶点抗原结合解离常数（nM）",
           "K_{d,B}：T 细胞 CD3 结合解离常数（nM，通常工程化设计为较弱亲和力如 10–50 nM 以降低外周非特异性激活）"
         ],
-        "interpretationZh": "双特异性抗体呈经典钟形量效（Hook Effect）：浓度远高于 C_peak 时游离双抗各自占据肿瘤与 T 细胞受体，反而阻碍三聚体桥接。"
+        "interpretationZh": "该简化桥接模型在两项解离常数的几何均值处达峰。面板预设为 2.74 nM，换用项目的 CD3 Kd 20 nM 后为 3.16 nM。复合物峰值不能直接解释为 IL-6 峰值。"
       }
     ],
     "codeSnippets": [
@@ -239,7 +239,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "VTX-301 CD3 双抗 MABEL vs 食蟹猴 NOAEL",
-      "targetHintZh": "观察 10 pM 人源 MABEL 起始剂量与 1 mg/kg 食蟹猴 NOAEL 间 >400× 差距，并切换 Step-Up 观察 IL-6 削峰。",
+      "targetHintZh": "敏感性情景用 10 pM、CD3 Kd 15 nM，比较 4.5 µg 与按 NOAEL 换算的 1,935.5 µg。项目资料用 20 pM、20 nM，剂量比约 215 倍。",
       "params": {
         "tab": "mabel",
         "mabelConc_nM": 0.01,
@@ -485,7 +485,7 @@
               "id": "OPT_C",
               "label": "统一采用 1 mg C1D1 预激方案，在目标瘤种中按 1:1 同步随机比较 10 mg vs 30 mg Q2W（每组 n≈35），按基线肿瘤负荷分层并联合评估 ORR、TGI、CRS/ICANS 及 PRO",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全复刻 Tarlatamab DeLLphi-301 与 Project Optimus 终稿范式：同步随机消除基线混杂，按估计精度控样不拖慢上市，结合 C1D1 预激削峰、纵向 TGI 指标与 T 细胞耗竭标志物（PD-1/TIM-3）精准锁定最佳治疗窗。"
+              "rationaleZh": "同期随机化有助于平衡基线混杂。按所需精度规划样本量，比较预激后 CRS、纵向肿瘤变化和耐受性。耗竭标志物仅为探索性证据，其他产品的剂量研究不能保证本品获益。"
             }
           ]
         },
@@ -528,7 +528,7 @@
               "id": "OPT_B",
               "label": "通过 PopPK+细胞因子脱敏模型定标 SC 固定剂量与阶梯重启窗口，开展随机 PK 非劣效桥接（Cavg/Ctrough 90% CI 下限 ≥0.80）并嵌入持续 CR 患者转 Q4W 维持扩展队列",
               "verdict": "OPTIMAL",
-              "rationaleZh": "复刻 Teclistamab 与 PALOMA-3 的成熟监管路径：SC 缓释吸收天然削峰降 CRS，PK 非劣效桥接支持跨适应症外推，定量化“停药天数→重启层级”对照表直接写入 USPI 第 2 节与 REMS，商业与临床价值最大化。"
+              "rationaleZh": "慢吸收可能降低峰浓度。需按本品实测 PK、CRS 和免疫原性验证桥接与重启规则，逐适应症论证适用性。不能仅据其他产品或 PK 非劣效推定 CRS 下降、标签获批或 REMS 要求。"
             },
             {
               "id": "OPT_C",

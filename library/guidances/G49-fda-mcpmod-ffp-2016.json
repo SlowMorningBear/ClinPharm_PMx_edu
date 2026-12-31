@@ -16,22 +16,22 @@
     "ADC",
     "Oligonucleotide"
   ],
-  "summaryZh": "2016 年 5 月 26 日，FDA 在 Drug Development Tools（DDT）Fit-for-Purpose 倡议下正式认定 MCP-Mod（多重比较程序与建模，Bretz et al. 2005 / Pinheiro et al. 2014）为高度稳健的 Phase 2 剂量探索方法学（同期亦获 EMA CHMP 正面 Qualification Opinion）。其核心价值是在模型形态不确定下，先经 MCP 最优对比检验严格控制整体一类错误（FWER）确立剂量-效应 PoC，再经 Mod 模型平均或最优模型连续插值精准估计最小有效剂量（MED）与 Phase 3 目标剂量。",
+  "summaryZh": "FDA 2016 年 5 月 26 日的适用性认定涉及 MCP-Mod 的特定剂量探索用途。先控制多重比较，再结合模型评价剂量反应和剂量估计的不确定性。",
   "keyThresholds": [
     {
-      "metric": "MCP 步多重对比检验（PoC 确认）",
-      "threshold": "max_m(T_m) >= q_{1-alpha}（严格控制 FWER，单侧 alpha=0.025）",
-      "implicationZh": "利用跨剂量组整体趋势借力，比传统逐臂 Dunnett 两两检验显著提升统计功效并能精准捕获伞形/平台形态。"
+      "metric": "多重对比",
+      "threshold": "按预先指定模型和对比的联合分布计算多重性调整后的临界值。",
+      "implicationZh": "单侧 α = 0.025 是一种设计选择。课堂固定参考线未按实际对比相关结构校准，不能据此宣称控制了家族错误率。"
     },
     {
-      "metric": "候选模型集合（Candidate Model Set）预先锁定",
-      "threshold": "必须在揭盲前 SAP 中预先声明 3–6 个涵盖线性/Emax/SigEmax/二次伞形等代表性候选曲线",
-      "implicationZh": "严禁看数据后事后挑选曲线拟合（Data Dredging），否则丧失 FWER 控制并被 FDA 生物统计审评直接驳回。"
+      "metric": "候选曲线",
+      "threshold": "在查看结果前指定有科学依据的候选形状、参数和分析策略。",
+      "implicationZh": "候选模型的数量取决于预期机制、设计和可辨识性，没有统一的 3–6 个模型要求。"
     },
     {
-      "metric": "剂量跨度与暴露-效应桥接",
-      "threshold": "建议覆盖 4–5 个剂量臂（含安慰剂）跨越至少 10–30 倍剂量范围，并联合暴露-效应（E-R）验证",
-      "implicationZh": "剂量跨度过窄（如仅测 50/100 mg）将导致 ED50 无法辨识，模型平均置信区间急剧发散。"
+      "metric": "剂量覆盖",
+      "threshold": "结合可行范围、风险和模拟结果选择剂量与分配。",
+      "implicationZh": "安慰剂为零剂量，倍数只能在正剂量之间计算。剂量跨度及组数应有设计依据。"
     }
   ],
   "practicalPitfallsZh": [

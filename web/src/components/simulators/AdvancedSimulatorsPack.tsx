@@ -250,7 +250,7 @@ export const TmddQssSinkSimulator: React.FC = () => {
             <KpiCard label="谷值表观总清除率" value={`${res.effectiveClAtTrough_Lday} L/d`} tone="indigo" sub={`线性本底 ${inp.clLinear_Lday} L/d`} />
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <div className="mb-1 text-xs font-semibold text-slate-700">TMDD 实测浓度 vs 线性参考浓度（低剂量显著加速塌陷！）</div>
+            <div className="mb-1 text-xs font-semibold text-slate-700">TMDD 模拟浓度与线性参考浓度。第 14 天图示给药后浓度，谷值卡片取给药前浓度。</div>
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={res.series}>

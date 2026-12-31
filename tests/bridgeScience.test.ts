@@ -106,6 +106,15 @@ describe('Bridging and specialty models, analytical limits and independent check
     expect(res.steadyStateTroughOccupancyPct).toBeCloseTo(res.series.find(x => x.hour === 96)!.targetOccupancyPct, 1);
   });
 
+  it('keeps the 96 h pre-dose chart and card on the same side of 80%', () => {
+    const r = simulateCovalentTargetOccupancy({ dose_mg: 15, dosingInterval_hr: 24, plasmaHalfLife_hr: 8.5,
+      targetResynthHalfLife_hr: 66, kinactOverKi_perHrNm: 0.015 });
+    expect(r.steadyStateTroughOccupancyPct).toBe(79.96);
+    expect(r.series.find(p => p.hour === 96)).toMatchObject({
+      freeConc_nM: r.plasmaTrough_nM, targetOccupancyPct: r.steadyStateTroughOccupancyPct,
+    });
+  });
+
   it('keeps IgG at equilibrium for unit boost and allows values below 15% in extreme scenarios', () => {
     const run = (maxCatabolismBoost: number) => simulateFcrnIggQsp({
       regimen: 'CONTINUOUS_Q2W', dose_mgKg: 20, maxCatabolismBoost,

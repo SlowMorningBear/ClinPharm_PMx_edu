@@ -220,7 +220,7 @@
           "f_{u,\\text{imp}} / f_{u,\\text{norm}}：肝损低白蛋白或肾损尿毒症毒素置换导致的血浆游离分数上升倍数",
           "\\text{Adjusted } \\text{AUC}_u \\text{ Ratio} = (\\text{AUC}_{u,\\text{imp}}/\\text{AUC}_{u,\\text{norm}}) \\times (D_{\\text{adj}} / D_{\\text{std}})：调整至商业规格剂量后的实际活性暴露比"
         ],
-        "interpretationZh": "FDA 2024 肾损终稿与 2026 肝损草案均强调：对高蛋白结合药物（PPB > 80–90%），必须直接测定游离分数并基于游离暴露比制定 USPI 剂量建议！"
+        "interpretationZh": "左式假定同剂量、生物利用度不变且两条清除通路按比例保留。各组游离分数在观察期内恒定时可用右式。若结合呈浓度依赖，应考察游离浓度随时间的变化。"
       }
     ],
     "codeSnippets": [
@@ -228,12 +228,12 @@
         "language": "R (nlme/lme4)",
         "title": "总 AUC 与游离 AUC 的几何均值比及 90% 区间",
         "purposeZh": "假定游离分数比固定，两类对数比共用标准误。若它也来自估计，需另计方差与协方差。按未舍入的游离点估计分档，仅作练习，不决定给药。",
-        "code": "# FDA CTD Module 2.7.2 / USPI Section 12.3 Unbound Exposure Forest Plot Calculator\ncalc_gmr_ci <- function(log_diff, se_diff, df) {\n  t_crit <- qt(0.95, df = df)\n  c(GMR = exp(log_diff), CI90_Lo = exp(log_diff - t_crit * se_diff), CI90_Hi = exp(log_diff + t_crit * se_diff))\n}\n\n# Special population & DDI intrinsic/extrinsic comparison (Total vs Unbound AUCu)\nscenarios <- data.frame(\n  Factor       = c(\"Moderate Renal (eGFR 30-59)\", \"Severe Renal (eGFR 15-29)\",\n                   \"Moderate Hepatic (CP-B)\", \"Severe Hepatic (CP-C)\", \"Strong CYP3A4i (Itraconazole)\"),\n  Total_Ratio  = c(1.18, 1.34, 1.72, 2.56, 3.45),\n  fu_Ratio     = c(1.02, 1.08, 1.25, 1.60, 1.00),\n  SE_Log       = c(0.11, 0.14, 0.15, 0.18, 0.10),\n  DF           = c(22, 16, 16, 14, 18)\n)\n\n# Treat the fu ratio as fixed, so both log-ratios share the same SE.\n# An estimated fu ratio would also need its log variance and covariance.\nmake_forest <- function(x) {\n  ci <- function(ratio) t(mapply(calc_gmr_ci, log(ratio), x$SE_Log, x$DF))\n  total <- ci(x$Total_Ratio)\n  unbound <- ci(x$Total_Ratio * x$fu_Ratio)\n  # Illustrative point-estimate bands only. Compare before rounding.\n  band <- ifelse(unbound[, \"GMR\"] >= 3, \">=3\",\n                 ifelse(unbound[, \"GMR\"] >= 2, \"[2,3)\", \"<2\"))\n  data.frame(x[, c(\"Factor\", \"fu_Ratio\")], Total = I(total),\n             Unbound = I(unbound), Unbound_band = band)\n}\nforest_tbl <- make_forest(scenarios)\nprint(forest_tbl, row.names = FALSE, digits = 5)\n"
+        "code": "# FDA CTD Module 2.7.2 / USPI Section 12.3 Unbound Exposure Forest Plot Calculator\ncalc_gmr_ci <- function(log_diff, se_diff, df) {\n  t_crit <- qt(0.95, df = df)\n  c(GMR = exp(log_diff), CI90_Lo = exp(log_diff - t_crit * se_diff), CI90_Hi = exp(log_diff + t_crit * se_diff))\n}\n\n# Special population & DDI intrinsic/extrinsic comparison (Total vs Unbound AUCu)\nscenarios <- data.frame(\n  Factor       = c(\"Moderate Renal (eGFR 30-59)\", \"Severe Renal (eGFR 15-29)\",\n                   \"Moderate Hepatic (CP-B)\", \"Severe Hepatic (CP-C)\", \"Strong CYP3A4i (Itraconazole)\"),\n  Total_Ratio  = c(1.18, 1.34, 1.67, 2.56, 3.45),\n  fu_Ratio     = c(1.02, 1.08, 1.30, 1.60, 1.00),\n  SE_Log       = c(0.11, 0.14, 0.15, 0.18, 0.10),\n  DF           = c(22, 16, 16, 14, 18)\n)\n\n# Treat the fu ratio as fixed, so both log-ratios share the same SE.\n# An estimated fu ratio would also need its log variance and covariance.\nmake_forest <- function(x) {\n  ci <- function(ratio) t(mapply(calc_gmr_ci, log(ratio), x$SE_Log, x$DF))\n  total <- ci(x$Total_Ratio)\n  unbound <- ci(x$Total_Ratio * x$fu_Ratio)\n  # Illustrative point-estimate bands only. Compare before rounding.\n  band <- ifelse(unbound[, \"GMR\"] >= 3, \">=3\",\n                 ifelse(unbound[, \"GMR\"] >= 2, \"[2,3)\", \"<2\"))\n  data.frame(x[, c(\"Factor\", \"fu_Ratio\")], Total = I(total),\n             Unbound = I(unbound), Unbound_band = band)\n}\nforest_tbl <- make_forest(scenarios)\nprint(forest_tbl, row.names = FALSE, digits = 5)\n"
       }
     ],
     "simulatorPreset": {
       "labelZh": "CVX-200 重度肝损 Child-Pugh C 游离分数 fu 0.05→0.08 漂移",
-      "targetHintZh": "对比总暴露比与游离 AUCu 比，识别仅按总暴露定标低估 60% 游离暴露风险的陷阱。",
+      "targetHintZh": "Child-Pugh C 的游离比比总量比高 60%，反过来以游离比为分母，低估 37.5%。面板的四分之一剂量仅供比较，本案没有 50 mg 规格。",
       "params": {
         "standardDose_mg": 200,
         "feRenal": 0.2,

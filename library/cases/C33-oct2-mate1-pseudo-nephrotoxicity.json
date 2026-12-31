@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "organ_impairment_label",
-    "simulatorTitleZh": "OCT2/MATE1 肌酐分泌阻断（假性 eGFR 下降）vs 真实肾功能受损暴露模拟对比",
+    "simulatorTitleZh": "肾功能情景下总量与游离暴露",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 区分检测指标变化与真实清除变化",
@@ -227,13 +227,13 @@
       {
         "language": "R (nlme/lme4)",
         "title": "OCT2/MATE1 肌酐分泌抑制 vs 碘海醇 mGFR 定量解耦模型（R）",
-        "purposeZh": "根据临床实测血浆游离浓度与 OCT2/MATE1 IC50，预测不同基线 GFR 下良性肌酐最大涨幅，辅助制定临床方案“真/假 AKI”警戒线。",
+        "purposeZh": "假定滤过和肌酐生成不变，以单个有效 Ki 近似分泌抑制。0.09 µM 是假设值，不能从 IC50 直接确定。估算的 eGFR 变化仅作示意。",
         "code": "# Predict benign SCr fold-increase from OCT2/MATE1 tubular secretion inhibition\npredict_pseudo_scr <- function(gfr = 90, f_sec = 0.22, cu_uM = 0.45, ki_uM = 0.09) {\n  cl_cr_base <- gfr / (1 - f_sec)\n  cl_sec0    <- cl_cr_base - gfr\n  cl_sec_inh <- cl_sec0 / (1 + cu_uM / ki_uM)\n  cl_cr_drug <- gfr + cl_sec_inh\n  scr_ratio  <- cl_cr_base / cl_cr_drug\n  egfr_fake  <- gfr * (1 / scr_ratio)^1.20 # approx CKD-EPI SCr power drop\n  data.frame(True_mGFR = gfr, Benign_SCr_Ratio = round(scr_ratio, 3),\n             Apparent_SCr_eGFR = round(egfr_fake, 1))\n}\n\n# Evaluate at 150 mg BID (Cu = 0.45 uM) vs 100 mg BID (Cu = 0.30 uM)\nrbind(\n  cbind(Dose = \"150 mg BID\", predict_pseudo_scr(cu_uM = 0.45)),\n  cbind(Dose = \"100 mg BID\", predict_pseudo_scr(cu_uM = 0.30))\n)"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ONC-318 OCT2/MATE1 假性肌酐升高 vs 真实肾损分层定标",
-      "targetHintZh": "调整 fe_renal=0.15 验证非肾排药物在中重度肾损下暴露变化温和，避免误判毒性停药。",
+      "labelZh": "器官损伤情景与肌酐分泌的区别",
+      "targetHintZh": "面板假设原形肾排泄占 15%，本案则不足 3%。该表计算药物暴露，没有模拟肌酐分泌，不能用于排除肾损伤。",
       "params": {
         "standardDose_mg": 120,
         "feRenal": 0.15,

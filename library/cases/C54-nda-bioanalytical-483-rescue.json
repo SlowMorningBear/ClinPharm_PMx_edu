@@ -76,7 +76,7 @@
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP, Regulatory Affairs",
-        "quoteEn": "Some executives are panicking and suggesting we voluntarily withdraw the NDA today to avoid a public CRL! Wait — if we withdraw, we burn 12+ months automatically! Conversely, if we try to argue the 61% ISR is 'close enough to 67%', OSIS will crush us! We need a surgical, quantitative rescue package in 10 business days!",
+        "quoteEn": "Some executives are panicking and suggesting we voluntarily withdraw the NDA today to avoid a public CRL! Wait — if we withdraw, we burn 12+ months automatically! Conversely, if we try to argue the 61% ISR is 'close enough to two thirds', OSIS will crush us! We need a surgical, quantitative rescue package in 10 business days!",
         "subtextZh": "注册负责人坚决反对“恐慌自撤”与“狡辩硬扛”两个极端，锁定“10 天外科手术式定量救援”保住原定 PDUFA 或最多触发一次可控 3 个月时钟延长（Major Amendment）。",
         "validConcernZh": "FDA OSIS 极其看重申办方的绝对透明、第三方独立审计及迅速隔离止损能力。",
         "blindSpotZh": "须提前评估若 Study 104 需在实验室 Y 复测备份样，如何与 FDA 沟通提交窗口（利用现有 82% 洁净 PopPK 支撑无食物效应趋势或快速补交复测报告，避免触碰 CRL）。"
@@ -102,10 +102,10 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：由 CRO X 内部 QA 补写说明函，论证 42 个低浓度峰手动重积分仅影响 AUCinf 不足 3%、且 61% ISR 仅略低于 67% 门槛属“微小技术偏离”，请求 FDA 原样接受全部已提交数据免做复测",
+        "label": "方案 B：由 CRO X 内部 QA 补写说明函，论证 42 个低浓度峰手动重积分仅影响 AUCinf 不足 3%、且 61% ISR 仅略低于 三分之二的标准属“微小技术偏离”，请求 FDA 原样接受全部已提交数据免做复测",
         "summaryZh": "坚持主审评数据包完整性，以总体均值偏差微小为由游说 FDA 放行，避免引入额外备份样复测打破原审评节奏。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "ICH M10（2022）规定的 ISR 至少三分之二合格标准 与禁止无 SOP 依据手动重积分是 OSIS 的绝对合规红线；由涉事 CRO 自证清白且试图把未查根因的 ISR 失败轻描淡写成“微小偏离”，几乎 100% 激怒 OSIS 并直接招致 CRL！",
+        "regulatoryRiskZh": "ISR 未达到至少三分之二的标准，且未授权的重积分缺乏依据。仅凭 AUC 差异小不能免除根因调查和影响评估。",
         "scientificCritiqueZh": "食物效应 104 研究的 ISR 失败恰恰集中在餐后乳糜血高脂样本，存在系统性基质离子抑制偏倚，绝非随机微小误差，不查明根因直接采信会直接扭曲餐后/空腹比值（Food Effect 标签失真）。",
         "crossFunctionalImpactZh": "丧失 FDA 审评信任，引发更严厉的全面核查波及本应洁净的其他研究。"
       },
@@ -131,7 +131,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "blq_m3_tvc_bias",
-    "simulatorTitleZh": "受影响分析批偏差敏感性检验（原始全量 vs 隔离可疑批次/偏差纠偏）模拟器",
+    "simulatorTitleZh": "BLQ 删失偏差与批次隔离的区别",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 改动低值比例能解释复核差异吗？",
@@ -215,7 +215,7 @@
         "title": "ICH M10 实测样本再分析（ISR）偏差判据与 NDA 敏感性影响评估指标",
         "latex": "\\%\\text{Diff}_{\\text{ISR}} = \\frac{C_{\\text{repeat}} - C_{\\text{initial}}}{(C_{\\text{repeat}} + C_{\\text{initial}})/2} \\times 100\\%, \\quad \\Delta_{\\text{GMR}} = \\left|\\frac{\\text{GMR}_{\\text{quarantined}} - \\text{GMR}_{\\text{full}}}{\\text{GMR}_{\\text{full}}}\\right| < 5\\%",
         "variablesZh": [
-          "\\%\\text{Diff}_{\\text{ISR}}：ICH M10 法定公式（注意分母为两次测定的「均值」而非初测值！LC-MS/MS 须至少三分之二落在 ±20% 内）",
+          "\\%\\text{Diff}_{\\text{ISR}}：本例采用 ICH M10 色谱法判据（注意分母为两次测定的「均值」而非初测值！LC-MS/MS 须至少三分之二落在 ±20% 内）",
           "\\text{GMR}_{\\text{full}}, \\text{GMR}_{\\text{quarantined}}：全量提交数据 vs 彻底隔离受 483 影响批次（及还原原始自动积分）后的核心几何均值比（如 CYP3A4 DDI AUC 比 2.45 vs 2.42）",
           "\\Delta_{\\text{GMR}} < 5\\%\\text{ 且不改变标签决策}：向 FDA OCP 证实局部生物分析缺陷未撼动任何剂量或说明书建议的定量判据"
         ],
@@ -231,8 +231,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "CV-920 CRO Form 483 生物分析失真与删失污染敏感性核查",
-      "targetHintZh": "模拟受污染批次引入 30% 数据剔除/删失偏倚对核心 PK 参数估计的稳健性冲击。",
+      "labelZh": "删失偏差对照练习",
+      "targetHintZh": "BLQ 删失不同于隔离可疑批次。网页只演示前者，后者需保留原始记录并按预设规则作敏感性分析。",
       "params": {
         "blqFractionPct": 30,
         "trueHalfLife_hr": 20,
@@ -365,9 +365,9 @@
             },
             {
               "id": "OPT_B",
-              "label": "全力替 CRO X 申辩 61% ISR 距 67% 红线仅差 6% 且 42 个低浓度峰微不足道，恳请 FDA 审评团队宽容放行全部原数据",
+              "label": "以 61% 接近三分之二且重积分涉及低浓度样本为由，请求直接接受原数据",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ICH M10 的 ISR 至少三分之二标准 与 21 CFR Part 11 审计追踪属于监管不可协商的刚性红线，缺乏独立法证核查与定量敏感性重算的求情必将直接招致 FDA OSIS 否决与 CRL。"
+              "rationaleZh": "接近标准仍未达标。需复核审计追踪、积分依据和 ISR 失败原因，评估影响范围与补救措施。"
             },
             {
               "id": "OPT_C",
@@ -435,7 +435,7 @@
         "stage": "NDA / BLA Filing",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于心血管小分子药物食物效应结果一旦在复测后发生数值偏移（尤其参照 Zytiga 极端正食物效应与 FDA 2022 食物效应指南），直接牵动商业片剂溶出规范、餐后安全窗（Cmax 驱动直立性低血压/QTc）与 USPI Section 2 随餐/空腹给药指示的连锁反应推导。",
+        "provenanceBasisZh": "本案用 FDA 2026 年 5 月食物效应指南讨论复测后暴露差异的临床意义。数值与风险情景均为课堂假设。",
         "titleZh": "复测揭晓真相：纠正乳糜血抑制后高脂餐 Cmax 上浮 28%，重估安全边界保住“随餐或空腹均可”标签",
         "titleEn": "Post-Rescue Reality Check: +28% High-Fat Cmax After Lipemic Correction & Defending 'With or Without Food'",
         "triggerContextZh": "洁净实验室 Y 仅用 19 天便大获全胜，Study 104 复测 ISR 高达 92% 且全部通过 QA 核查！然而新数据揭开了一个此前被乳糜血基质抑制掩盖的真实变化：高脂餐下 CV-920 的 AUC 几乎不变（+6%），但 Cmax 从原来 CRO X 测偏的“+8%”真实还原为“+28%（90% CI 1.15–1.42）”，轻微超出了传统 80%–125% 无食物效应界值！临床安全团队瞬间紧张：心血管药物 Cmax 上升 28% 会不会诱发首剂直立性低血压或触碰 C-QTc 10 ms 红线，进而被迫把极具商业优势的“随餐或空腹均可”标签改成麻烦的“必须空腹服用”？",
@@ -448,7 +448,7 @@
         ],
         "modelingLeverage": {
           "modelType": "E-R / TGI-OS",
-          "questionAnsweredZh": "依据 FDA 2022 食物效应指南“统计界值外的临床相关性论证”条款，用洁净 CRO Y 数据建立的 Cmax–血压降幅与 C-QTc 模型，证明高脂餐 +28% Cmax（AUC 仅 +6%）对应的 ΔΔQTcF 上限仅 4.8 ms（远低于 10 ms）且直立性低血压发生率增量 <1.2%，无临床意义。",
+          "questionAnsweredZh": "题设复测 Cmax 上升 28%、AUC 上升 6%，模型预测的 ΔΔQTcF 区间上限为 4.8 ms、直立性低血压发生率增加不足 1.2 个百分点。结合样本覆盖、估计不确定性和血压变化，这些结果能否支持不限制进食？",
           "clinicalBurdenSavedZh": "以既有 Phase 3（试验中本就允许不限制饮食随餐或空腹服药！）实测安全性与 E-R 暴露模型保住“with or without food”黄金标签，免做任何额外进食安全试验。",
           "residualRiskZh": "若同时合并中效 CYP3A4 抑制剂（AUC/Cmax 升 1.8×）再叠加高脂餐 +28% Cmax，双因素叠加时需在 PBPK/E-R 模型中确认联合峰值仍低于 Phase 1 已验证安全上限。"
         },
@@ -459,13 +459,13 @@
               "id": "OPT_A",
               "label": "因高脂餐 Cmax 90% CI 上限 1.42 超过 1.25 界值，直接主动将拟定 USPI 饮食指示改为餐前 2 小时或餐后 1 小时严格空腹",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "FDA 2022 食物效应指南明确允许在 AUC 无显著变化且 Cmax 增幅无临床安全意义时批准“随餐或空腹均可”（如 Acalabrutinib 马来酸盐片高脂餐 Cmax 降 50% 仍获批随餐/空腹），不加论证直接退让过于保守。"
+              "rationaleZh": "需结合暴露与疗效、安全性的关系论证临床意义。仅凭 AUC 变化较小或其他产品的标签都无法决定本品的进食要求。"
             },
             {
               "id": "OPT_B",
               "label": "整合自由饮食 Phase 3 安全性、洁净 C-QTc 与 Cmax–血压 E-R（含中效 CYP3A 抑酶叠加），论证 +28% 无临床意义保住随餐/空腹标签",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美运用临床相关性（Clinical Relevance）定量药理杠杆：真实坦诚地向 FDA 更新 +28% 洁净 Cmax 数据，同时以硬核 E-R 安全边界与 Phase 3 自由饮食实绩保住最佳商业标签。"
+              "rationaleZh": "应完整报告 Cmax 偏移，结合进食条件、暴露分布、QTc、血压和相互作用评估临床意义。是否可不限制餐态仍取决于数据质量及其不确定性。"
             },
             {
               "id": "OPT_C",
@@ -477,7 +477,7 @@
         },
         "quantitativeDesignSpecZh": "提交更新版 Study 104 洁净 CSR 及《食物效应临床相关性综合评估备忘录》：展示（1）高脂餐 Cmax +28% 在已验证 C-QTc 模型中预测 ΔΔQTcF 90% CI 上限 = 4.8 ms（<<10 ms）；（2）在 Phase 3（N=1,800，自由饮食给药）中，上四分位 Cmax 患者与中位患者在头晕/低血压发生率上无显著差异；（3）叠加中效 CYP3A4 抑制剂后的最高预测峰浓仍低于 Phase 1 最高耐受剂量 Cmax。",
         "crossFunctionalAlignmentZh": "临药、心血管医学、监管与商业团队迅速对齐更新版 USPI Section 12.3 药代数字（如实披露高脂餐 Cmax +28%、AUC +6%）与 Section 2 维持“with or without food”，实现科学诚信与商业价值双赢。",
-        "referenceAnchor": "FDA Assessing the Effects of Food on Drugs in INDs and NDAs Final Guidance (Jun 2022) & Acalabrutinib Precedent"
+        "referenceAnchor": "FDA Assessing the Effects of Food on Drugs in INDs and NDAs, Revision 1 (May 2026)"
       },
       {
         "issueId": "C54-ISS-4",

@@ -97,3 +97,57 @@ if (case_id == "C34") {
   stopifnot(example$CV_WR_pct == 48, example$FDA_RSABE_Pass, example$EMA_ABEL_Pass,
             all(example$CI90_pct == c(84.73, 106.51)))
 }
+
+if (case_id == "C07") {
+  stopifnot(all(dat$CMAX >= dat$CAVG),
+            all(pred_grid$CMAX == c(223.5, 150)), all(pred_grid$CAVG == c(144.8, 144.6)),
+            all(pred_grid$CMAX >= pred_grid$CAVG))
+}
+if (case_id == "C15") {
+  # Match simulated one-sided power to a noncentral t with unknown variance.
+  # Use a near-margin scenario so known-variance / fixed-width errors are visible.
+  n <- 8
+  se <- sqrt(log1p(0.45^2) * 2 / n)
+  df <- 2 * n - 2
+  theoretical <- pt(qt(0.95, df), df, ncp = log(1.1 / 0.8) / se, lower.tail = FALSE)
+  p <- eval_sc_ni_bridge(1.1, 45, n, 100000)["Power_NI_080_Pct"]
+  stopifnot(abs(p - 100 * theoretical) < 0.6,
+            all(res[, "Power_BE_080_125_Pct"] <= res[, "Power_NI_080_Pct"]))
+}
+if (case_id == "C41") {
+  # Composite trapezoid on the supplied quarter-hour grid, with half-weight endpoints.
+  t <- (0:96) / 4
+  ratio <- (110 * exp(-t / 10) + 18) * (1 - 0.75 * exp(-1.5 * t)) / 12 +
+    (22 * exp(-t / 25) + 8) / 25
+  average <- weighted.mean(100 - 100 / (1 + ratio), c(1, rep(2, 95), 1))
+  stopifnot(calc_selectivity_window(6)$Avg_TYK2_Inh_pct == round(average, 1),
+            calc_selectivity_window(12, 2)$Max_JAK12_Inh_pct == 26)
+}
+if (case_id == "C57") {
+  # Exact repeated root and its two-sided limit.
+  for (k in c(0.1, 0.1 - 1e-12, 0.1 + 1e-12)) {
+    stopifnot(conc_1cmt(0, 5, 50, k) == 0,
+              abs(conc_1cmt(12, 5, 50, k) - 2 * 1.2 * exp(-1.2)) < 1e-10)
+  }
+}
+if (case_id == "C73") {
+  stopifnot(abs(beta_est - cov(log(doses_pic), log(auc_pic)) / var(log(doses_pic))) < 1e-12,
+            round(auc_fasted) == 1366, round(auc_hifat) == 1748, !in_win)
+}
+if (case_id == "C91") {
+  # Superpose 100 earlier SC doses, independently of the steady-state quotient.
+  days <- 28 * (1:100)
+  k <- 0.22 / 5.8
+  per_mg <- sum(exp(-k * days) - exp(-0.25 * days)) * 0.25 / ((0.25 - k) * 5.8)
+  stopifnot(max(abs(ctrough_300 - 300 * f_sc_grid * per_mg)) < 1e-10,
+            all(req_dose_mg == ceiling(18 / (f_sc_grid * per_mg))),
+            all(df$Ctrough_300mg_Q4W[match(c(0.52, 0.84), f_sc_grid)] == c(16.7, 27.0)),
+            all(df$Single_300mg_Passes == (300 * f_sc_grid * per_mg >= 18)))
+}
+if (case_id == "C107") {
+  # For r=8 the second CI straddles 2/3. It cannot establish either direction.
+  a <- capture.output(analyze_power_model("A", doses, auc_A))
+  b <- capture.output(analyze_power_model("B", doses, auc_B))
+  stopifnot(any(grepl("Strict ABOVE | Exploratory ABOVE", a, fixed = TRUE)),
+            any(grepl("Strict BELOW | Exploratory INCONCLUSIVE", b, fixed = TRUE)))
+}

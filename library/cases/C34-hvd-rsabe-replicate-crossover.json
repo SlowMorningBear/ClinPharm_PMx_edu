@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "food_formulation_rba",
-    "simulatorTitleZh": "商业片剂桥接暴露比（GMR）与高变异 90% CI / RSABE 界值对比模拟器",
+    "simulatorTitleZh": "餐态暴露点估计与手算标度界限",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 点估计相同，区间下限为何不同？",
@@ -214,7 +214,7 @@
           "\\theta_s \\approx 0.7967：FDA 标度常数（由监管常数 \\sigma_{w0} = 0.25 导出）；须保证线性化统计量的 95% 置信上限 \\le 0",
           "\\text{EMA ABEL}: [U, L] = \\exp(\\pm 0.760 \\cdot s_{WR})，仅限 Cmax 且在 CV_{WR} = 50\\% 处封顶（69.84\\%–143.19\\%）"
         ],
-        "interpretationZh": "变异高本身不能放宽界值。应分别核对参比个体内标准差、点估计约束、线性化上限和适用地区的现行方法。"
+        "interpretationZh": "本练习按 FDA 附录 G 算法，以未舍入的参比个体内标准差 ≥0.294 为标度条件，另检验线性化统计量的 95% 上限及 GMR。EMA 练习仅对满足条件且参比 CV 严格大于 30% 的 Cmax 考察扩展。未触发标度时需另查常规 ABE。"
       }
     ],
     "codeSnippets": [
@@ -222,12 +222,12 @@
         "language": "R (nlme/lme4)",
         "title": "FDA 线性化 RSABE（Howe 95% 上界）与 EMA ABEL 同步判定脚本（R）",
         "purposeZh": "输入重复交叉试验的汇总统计量，比较 Cmax 的 FDA 线性化上界近似与 EMA 扩展界限。s_WR 已给定，脚本不拟合原始数据或估算把握度。",
-        "code": "# FDA RSABE (Howe approximation) & EMA ABEL evaluation for 4-period replicate crossover\neval_rsabe <- function(d_bar, se_d, df_d, s_wr, df_wr) {\n  cv_wr   <- sqrt(exp(s_wr^2) - 1) * 100\n  gmr     <- exp(d_bar) * 100\n  theta_s <- (log(1.25) / 0.25)^2  # FDA regulatory constant = 0.7967\n\n  # FDA Linearized RSABE 95% Upper Confidence Bound (Howe's approximation)\n  x <- d_bar^2 - se_d^2\n  y <- -theta_s * s_wr^2\n  u_x <- (abs(d_bar) + qt(0.95, df_d) * se_d)^2\n  u_y <- -theta_s * df_wr * s_wr^2 / qchisq(0.95, df_wr)\n  fda_ucb95 <- x + y + sqrt((u_x - x)^2 + (u_y - y)^2)\n\n  # EMA ABEL expanded 90% CI limits (capped at CV_WR = 50%, s_wr_cap = 0.4724)\n  s_cap <- min(s_wr, sqrt(log(1 + 0.50^2)))\n  ema_lim <- exp(c(-0.760, 0.760) * s_cap) * 100\n  ci90 <- exp(d_bar + c(-1, 1) * qt(0.95, df_d) * se_d) * 100\n\n  list(\n    CV_WR_pct = round(cv_wr, 1), GMR_pct = round(gmr, 2),\n    FDA_RSABE_Pass = (s_wr >= 0.294) && (fda_ucb95 <= 0) && (gmr >= 80 && gmr <= 125),\n    FDA_UCB95 = round(fda_ucb95, 4),\n    EMA_ABEL_Pass  = (cv_wr >= 30) && (ci90[1] >= ema_lim[1]) && (ci90[2] <= ema_lim[2]) && (gmr >= 80 && gmr <= 125),\n    CI90_pct = round(ci90, 2), EMA_Limits_pct = round(ema_lim, 2)\n  )\n}\n\n# Example: N=44 complete, GMR=0.95 (d_bar=-0.0513), s_WR=0.455 (CV_WR=48%)\neval_rsabe(d_bar = log(0.95), se_d = 0.068, df_d = 42, s_wr = 0.455, df_wr = 42)"
+        "code": "# FDA RSABE (Howe approximation) & EMA ABEL evaluation for 4-period replicate crossover\neval_rsabe <- function(d_bar, se_d, df_d, s_wr, df_wr) {\n  cv_wr   <- sqrt(exp(s_wr^2) - 1) * 100\n  gmr     <- exp(d_bar) * 100\n  theta_s <- (log(1.25) / 0.25)^2  # FDA regulatory constant = 0.7967\n\n  # FDA Linearized RSABE 95% Upper Confidence Bound (Howe's approximation)\n  x <- d_bar^2 - se_d^2\n  y <- -theta_s * s_wr^2\n  u_x <- (abs(d_bar) + qt(0.95, df_d) * se_d)^2\n  u_y <- -theta_s * df_wr * s_wr^2 / qchisq(0.95, df_wr)\n  fda_ucb95 <- x + y + sqrt((u_x - x)^2 + (u_y - y)^2)\n\n  # EMA ABEL expanded 90% CI limits (capped at CV_WR = 50%, s_wr_cap = 0.4724)\n  s_cap <- min(s_wr, sqrt(log(1 + 0.50^2)))\n  ema_lim <- exp(c(-0.760, 0.760) * s_cap) * 100\n  ci90 <- exp(d_bar + c(-1, 1) * qt(0.95, df_d) * se_d) * 100\n\n  list(\n    CV_WR_pct = round(cv_wr, 1), GMR_pct = round(gmr, 2),\n    FDA_RSABE_Pass = (s_wr >= 0.294) && (fda_ucb95 <= 0) && (gmr >= 80 && gmr <= 125),\n    FDA_UCB95 = round(fda_ucb95, 4),\n    EMA_ABEL_Pass  = (s_wr > sqrt(log1p(0.30^2))) && (ci90[1] >= ema_lim[1]) && (ci90[2] <= ema_lim[2]) && (gmr >= 80 && gmr <= 125),\n    CI90_pct = round(ci90, 2), EMA_Limits_pct = round(ema_lim, 2)\n  )\n}\n\n# Example: N=44 complete, GMR=0.95 (d_bar=-0.0513), s_WR=0.455 (CV_WR=48%)\neval_rsabe(d_bar = log(0.95), se_d = 0.068, df_d = 42, s_wr = 0.455, df_wr = 42)"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "CAR-910 高变异 BCS II 药（RSABE）商业片 F_rel=0.95 桥接",
-      "targetHintZh": "评估高变异商业片在低脂/高脂餐下暴露偏移，验证片剂等效性与餐食标签控制策略。",
+      "labelZh": "餐态对照练习 · 与参比制剂标度法分开",
+      "targetHintZh": "网页只给出不同餐态的点估计。需另用重复交叉数据估计参比制剂个体内变异并检验等效性。",
       "params": {
         "tabletFrelVsFfp": 0.95,
         "lowFatFoodFactor": 1.6,
@@ -301,7 +301,7 @@
   "citations": [
     {
       "id": "CIT-C34-1",
-      "title": "FDA Final Guidance: Statistical Approaches to Establishing Bioequivalence (May 2026) & Bioequivalence Studies With PK Endpoints for ANDAs (May 2026)",
+      "title": "FDA Final Guidance: Statistical Approaches to Establishing Bioequivalence (May 2026)",
       "sourceType": "FDA_GUIDANCE",
       "publisher": "U.S. FDA CDER",
       "year": 2026,
@@ -367,7 +367,7 @@
         },
         "quantitativeDesignSpecZh": "开展商业片与参比片 12 粒单粒多介质溶出均一性排查（要求每点 RSD <5%）；回顾 Phase 1 历史重复给药个体数据估算参比 s_WR ≈ 0.455（CV_WR ≈ 48%）；利用 PowerTOST（R 包）对 4 周期完全重复交叉设计（TRTR/RTRT）在真实 GMR=0.95、CV_WR=48% 下执行 100,000 次蒙特卡洛把握度仿真锁定 N=48（含 15% 脱落冗余）。",
         "crossFunctionalAlignmentZh": "向研发 VP 呈交“单粒溶出高度均一 + 历史参比本征高变异”诊断报告替 CMC 正名；与 CRO 重新议价（从 N=168 380 万美元降至 N=48 约 110 万美元）。",
-        "referenceAnchor": "FDA Final Guidance: Bioequivalence Studies With PK Endpoints (Aug 2021) — HVD s_WR ≥ 0.294 Criterion"
+        "referenceAnchor": "FDA Statistical Approaches to Establishing Bioequivalence, Appendix G (2026) · classroom cutoff s_WR ≥ 0.294"
       },
       {
         "issueId": "C34-ISS-2",
@@ -416,7 +416,7 @@
         },
         "quantitativeDesignSpecZh": "4 周期 2 序列完全重复交叉（TRTR / RTRT，N=48 预计 ≥42 完成），洗脱期 ≥7 天；SAP 预设：1）FDA 主判定——若参比 s_WR ≥0.294 对 Cmax 启用 RSABE（95% 线性化上界 ≤0 且 GMR 0.80–1.25），对 AUC（s_WR <0.294）启用传统 ABE（90% CI 80%–125%）；2）EMA 主判定——按 Method A 固定效应 ANOVA，Cmax 若 CV_WR >30% 启用 ABEL（按 min(CV_WR, 50%) 计算 [exp(-0.76·s_WR), exp(+0.76·s_WR)] 且 GMR 80%–125%），AUC 严守未标度 80%–125%。",
         "crossFunctionalAlignmentZh": "在 FDA Type C 与 EMA Scientific Advice 预沟通中同步确认“一份方案、预设双监管统计模块”的递交策略；与 Biostats 提前用 SAS PROC MIXED 与 PROC GLM 双代码验证 EMA Method A 固定效应模型。",
-        "referenceAnchor": "FDA RSABE Guidance (2021) & EMA Guideline on the Investigation of Bioequivalence (CPMP/EWP/QWP/1401/98 Rev.1)"
+        "referenceAnchor": "FDA Statistical Approaches to Establishing Bioequivalence (May 2026), Appendix G & EMA Guideline on the Investigation of Bioequivalence (CPMP/EWP/QWP/1401/98 Rev.1)"
       },
       {
         "issueId": "C34-ISS-3",
@@ -465,7 +465,7 @@
         },
         "quantitativeDesignSpecZh": "在生物分析揭盲前完成盲态方案偏离核查（BDR）：确认仅按方案预设的“服药后 ≤2× 中位 Tmax 内明确呕吐”或“给药前浓度 >5% Cmax 残留”方构成剔除依据；对该反胃无呕吐样本启动生物分析原因调查（无实验室差错即完整保留）；主分析按 SAP 纳入所有可评价周期并附完整 4 周期（Completers N=43）及排除该离群点的辅助敏感性对照表（仅作稳健性说明，不替代主结论）。",
         "crossFunctionalAlignmentZh": "与 Bioanalytical QA 签署异常低浓度样本复测/未发现分析差错核查备忘录；向 ClinOps 总结 4 周期重复交叉的分阶段受试者留存激励机制（提高第 4 周期完赛奖金比例压低脱落率）。",
-        "referenceAnchor": "FDA Bioequivalence Guidance (2021) & EMA BE Guideline (2010) — Outlier Handling & Missing Period Rules"
+        "referenceAnchor": "FDA Statistical Approaches to Establishing Bioequivalence (May 2026) & EMA BE Guideline (2010) — Outlier Handling & Missing Period Rules"
       },
       {
         "issueId": "C34-ISS-4",
@@ -487,7 +487,7 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "利用经空腹 4 周期 RSABE 与早期餐后 PK 校验的 PBBM 模型，定量评估商业片与 Phase 3 临床批在餐后 FeSSIF 介质中的溶出与体内吸收一致性，论证免除餐后 BE 及 50 mg 等比例规格体内 BE？",
           "clinicalBurdenSavedZh": "成功拿下 50 mg 规格生物豁免；对于餐后条件，若产品标签为“可随餐或空腹（食物效应 <25% 且非复杂控释制剂）”，凭借 FeSSIF 溶出一致 + PBBM 论证免除额外餐后 BE，省下 >180 万美元。",
-          "residualRiskZh": "若 CAR-910 属于强阳性食物效应药物（如高脂餐 AUC >2×）且标签强制随餐服用，FDA 2022 食物效应/BA-BE 指南通常仍会要求在法定给药状态（餐后）下验证商业片桥接，不能盲目强求豁免。"
+          "residualRiskZh": "若 CAR-910 属于强阳性食物效应药物（如高脂餐 AUC >2×）且标签强制随餐服用，应结合 FDA 食物效应与 BA 指南，论证餐后条件下的商业片桥接，不能仅凭空腹结果主张豁免。"
         },
         "miniDecision": {
           "promptZh": "针对 50 mg 低规格片剂与商业片餐后 BE 豁免诉求，如何按 FDA/EMA 生物药剂学法规精准分层布局？",

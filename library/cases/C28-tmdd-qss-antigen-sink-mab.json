@@ -212,9 +212,9 @@
         "variablesZh": [
           "\\text{CL}_{\\text{lin}}：非特异性 FcRn 保护下的 IgG1 线性本底清除率（在 IgG 型骨髓瘤中因内源 M 蛋白竞争 FcRn 而增大）",
           "V_{\\max,0}\\cdot e^{-k_{\\text{dec}} t}：随肿瘤细胞清除呈指数衰减的靶点介导最大清除容量（抗原沉没池大小）",
-          "K_{ss} = K_D + k_{\\text{int}} / k_{\\text{on}}：准稳态常数；当 C_{\\text{trough}} \\gg K_{ss}（如 Darzalex 236 μg/mL）时，靶点占有率趋近 99%"
+          "K_{ss} = K_D + k_{\\text{int}} / k_{\\text{on}}：准稳态常数，达到 99% 占有率需要谷浓度为其 99 倍"
         ],
-        "interpretationZh": "当 t=0（高负荷基线）且剂量过低时，非线性项主导清除使表观 t1/2 骤缩至 2 天；经过 8 周高频强攻使 C >> Kss 且 e^{-k_{dec}t} 骤降后，清除率完全由慢速 CLlin 主导，自然支撑 Q4W 维持！"
+        "interpretationZh": "网页固定最大清除容量，代码另允许其随时间下降。按网页 Kss 为 3 µg/mL 计算，达到 99% 占有率需 297 µg/mL，题设 230 µg/mL 对应约 98.7%。这不能单独决定维持间隔。"
       }
     ],
     "codeSnippets": [

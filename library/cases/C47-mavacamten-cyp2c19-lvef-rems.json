@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "covalent_to_turnover",
-    "simulatorTitleZh": "长半衰期慢蓄积与靶点/心肌收缩压制稳态动力学模拟器",
+    "simulatorTitleZh": "共价占有率与第 96 小时残留浓度",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 快慢消除的模型差别",
@@ -232,14 +232,14 @@
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
-        "title": "Mavacamten 类药物 CYP2C19 基因型蓄积与超声 LVOT/LVEF 滴定仿真模型（mrgsolve）",
+        "title": "固定剂量下比较两种 CYP2C19 活性的谷浓度和 LVEF",
         "purposeZh": "固定 5 mg 每日一次共 84 次，比较两种 CYP2C19 活性下第 12 周的谷浓度与 LVEF 示例值。没有实施超声引导调量或预测心衰发生率。",
         "code": "# Mavacamten-Class CYP2C19 Phenotype Accumulation & LVOT / LVEF Fixed-Dose Example\nlibrary(mrgsolve)\n\nmyo_code <- '\n$PARAM\n  CL_NM  = 0.65    // CYP2C19 Normal Metabolizer CL/F (L/hr, t1/2 ~7 days)\n  V_F    = 155.0   // Apparent volume (L)\n  KA     = 1.2     // Oral absorption rate (1/hr)\n  FM_2C19 = 0.74   // Fraction metabolized by CYP2C19\n  CYP_ACT = 1.0    // 1.0 = NM, 0.50 = IM, 0.08 = PM (t1/2 ~21.6 days)\n  EC50_LVOT = 350  // ng/mL for 50% Valsalva LVOT gradient reduction\n  EC50_LVEF = 950  // ng/mL for half the illustrative maximal LVEF drop\n\n$CMT GUT CENT\n$ODE\n  double cl_eff = CL_NM * ((1.0 - FM_2C19) + FM_2C19 * CYP_ACT);\n  dxdt_GUT  = -KA * GUT;\n  dxdt_CENT =  KA * GUT - (cl_eff / V_F) * CENT;\n\n$TABLE\n  double CP_ngmL   = (CENT / V_F) * 1000.0;\n  double LVOT_mmHg = 85.0 * (1.0 - 0.75 * CP_ngmL / (EC50_LVOT + CP_ngmL));\n  double LVEF_pct  = 72.0 - 28.0 * pow(CP_ngmL, 2) / (pow(EC50_LVEF, 2) + pow(CP_ngmL, 2));\n$CAPTURE CP_ngmL LVOT_mmHg LVEF_pct\n'\n\nmod <- mcode(\"myosin_cyp2c19\", myo_code)\nev_5mg <- ev(amt = 5, ii = 24, addl = 83, cmt = 1) # 5 mg QD x 12 weeks\nsim_nm <- mrgsim(param(mod, CYP_ACT = 1.00), events = ev_5mg, end = 2016, delta = 24)\nsim_pm <- mrgsim(param(mod, CYP_ACT = 0.08), events = ev_5mg, end = 2016, delta = 24)\ncat(\"Week 12 Trough (ng/mL) & LVEF (%) -> NM:\", round(tail(sim_nm$CP_ngmL, 1), 0), \"/\", round(tail(sim_nm$LVEF_pct, 1), 1),\n    \"% | CYP2C19 PM:\", round(tail(sim_pm$CP_ngmL, 1), 0), \"/\", round(tail(sim_pm$LVEF_pct, 1), 1), \"%\\n\")\n"
       }
     ],
     "simulatorPreset": {
-      "labelZh": "MYO-612 窄治疗窗心肌肌球蛋白抑制剂长半衰期慢蓄积控制",
-      "targetHintZh": "改变半衰期，比较给药第 96 小时的残留浓度和占有率。",
+      "labelZh": "共价结合模型 · 半衰期敏感性",
+      "targetHintZh": "面板是 96 小时共价结合对照。MYO-612 为可逆抑制剂，其基因型与长期蓄积见下方代码。",
       "params": {
         "dose_mg": 15,
         "dosingInterval_hr": 24,

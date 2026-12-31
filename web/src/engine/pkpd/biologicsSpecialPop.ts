@@ -1,4 +1,4 @@
-import { roundAtCutoff } from './displayPrecision';
+import { roundAtCutoff, snapToCutoff } from './displayPrecision';
 // ============================================================================
 // 7. C07: CNS Amyloid mAb — IV vs SC Cmax/AUC, APOE ε4 ARIA-E & PET SUVR
 // ============================================================================
@@ -364,7 +364,7 @@ export function simulatePediatricWeightTiers(input: PediatricBridgeInput): Pedia
       tau = 14;
       label = `${dose} mg Q2W`;
     }
-    const cavg = (dose * f) / (cl * tau);
+    const cavg = snapToCutoff((dose * f) / (cl * tau), adultP5, adultP95);
     const ok = cavg >= adultP5 && cavg <= adultP95;
     if (ok) matched += 1;
 

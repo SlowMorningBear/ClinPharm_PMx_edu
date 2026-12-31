@@ -272,7 +272,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={cqtcPlotData} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="conc_ngMl" unit=" ng/mL" fontSize={11} />
+                    <XAxis type="number" domain={[0, 'dataMax']} dataKey="conc_ngMl" unit=" ng/mL" fontSize={11} />
                     <YAxis domain={[-5, 20]} unit=" ms" fontSize={11} />
                     <Tooltip labelFormatter={(c) => `血浆浓度 ${c} ng/mL`} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />

@@ -499,8 +499,8 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
     if (s % 40 === 0) {
       series.push({
         hour: Number(hr.toFixed(1)),
-        freeConc_nM: Number(cent.toFixed(1)),
-        targetOccupancyPct: Number(occ.toFixed(1)),
+        freeConc_nM: Number(cent.toFixed(2)),
+        targetOccupancyPct: roundAtCutoff(occ, 1, 80),
       });
     }
     if (s === steps) break;

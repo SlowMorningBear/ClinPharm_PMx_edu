@@ -222,15 +222,15 @@
           "k_{\\text{in}},\\,k_{\\text{out}}：下游靶标（PCSK9 / LDL-C）的内源性合成与清除速率常数",
           "E_{\\max},\\,\\text{ED}_{50}：肝内 RISC 池驱动靶标抑制的最大效应与半数有效肝内载量"
         ],
-        "interpretationZh": "这是寡核苷酸定量药理的核心建模范式（K-PD / 效应室间接效应模型），无需依赖晚期测不到的血浆浓度即可精准预测全年给药方案。"
+        "interpretationZh": "首式描述摄取结束后的衰减。摄取过程中需加上流入 RISC 的速率。肝内载量和靶标周转均影响持续时间，仅凭晚期血浆低于定量下限无法识别两者。"
       }
     ],
     "codeSnippets": [
       {
         "language": "mrgsolve (R)",
         "title": "GalNAc-siRNA 血浆-肝脏 RISC-间接效应 PD 模型（mrgsolve 骨架）",
-        "purposeZh": "肝摄取、RISC 负荷和 LDL-C 周转示例。年度降幅需另加给药日历并对 LDL 轨迹积分。",
-        "code": "$PARAM KPLASMA = 1.85, KUP = 0.65, KRISC = 0.0073, KOUT = 0.099, EMAX = 0.58, ED50 = 14.0, F_HEPATIC = 1.0\n$CMT PLASMA RISC LDL\n$MAIN\nLDL_0 = 100.0; // Baseline LDL-C (%)\n// Standard SC dose administered into PLASMA (cmt=1); rapid hepatic ASGPR uptake transfers into RISC\n$ODE\ndouble FLUX_HEP = KUP * F_HEPATIC * PLASMA;\ndouble INHIB    = EMAX * RISC / (ED50 + RISC);\ndxdt_PLASMA     = -(KPLASMA + KUP * F_HEPATIC) * PLASMA;\ndxdt_RISC       =  FLUX_HEP - KRISC * RISC;\ndxdt_LDL        =  KOUT * 100.0 * (1.0 - INHIB) - KOUT * LDL;\n$TABLE\ndouble INHIB_PCT = 100.0 * EMAX * RISC / (ED50 + RISC);\n$CAPTURE INHIB_PCT"
+        "purposeZh": "以天计时，默认总血浆消失速率为 1.19839 + 0.65 ≈ 1.84839/天，半衰期 9 小时。增加摄取也会加速血浆消失，网页则单独设定血浆半衰期。未模拟皮下吸收过程。",
+        "code": "$PARAM KPLASMA = 1.19839248149, KUP = 0.65, KRISC = 0.0073, KOUT = 0.099, EMAX = 0.58, ED50 = 14.0, F_HEPATIC = 1.0\n$CMT PLASMA RISC LDL\n$MAIN\nLDL_0 = 100.0; // Baseline LDL-C (%)\n// Instantaneous systemic input into PLASMA. Rates per day. Baseline total loss = 24*log(2)/9.\n$ODE\ndouble FLUX_HEP = KUP * F_HEPATIC * PLASMA;\ndouble INHIB    = EMAX * RISC / (ED50 + RISC);\ndxdt_PLASMA     = -(KPLASMA + KUP * F_HEPATIC) * PLASMA;\ndxdt_RISC       =  FLUX_HEP - KRISC * RISC;\ndxdt_LDL        =  KOUT * 100.0 * (1.0 - INHIB) - KOUT * LDL;\n$TABLE\ndouble INHIB_PCT = 100.0 * EMAX * RISC / (ED50 + RISC);\n$CAPTURE INHIB_PCT"
       }
     ],
     "simulatorPreset": {

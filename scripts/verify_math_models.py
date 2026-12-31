@@ -39,7 +39,7 @@ def verify_optimus_py(inp):
 
 def verify_adc_cmax_py(inp):
     dose_mg = inp["dose_mgKg"] * 70.0
-    # Cycle 1 initial Cmax = Dose / V_adc (3.2 L); Cycle 3 steady-state accumulation factor
+    # Cycle 1 initial Cmax = Dose / V_adc (3.2 L); finite accumulation through the third dose
     k_tot = (0.42 / 3.2) + inp["linkerDeconjRate_perDay"]
     acc_c3 = 1.0 + math.exp(-k_tot * 21.0) + math.exp(-k_tot * 42.0)
     return {"adc_cmax_c3": (dose_mg / 3.2) * acc_c3}
@@ -97,11 +97,13 @@ def verify_sirna_py(inp):
     k_out = math.log(2.0) / 7.0
     dt = 0.5
     steps = int(360 / dt)
-    dose_days = {0, int(90 / dt), int(270 / dt)} if inp["includeMonth3Booster"] else {0, int(180 / dt)}
+    first_maintenance_anchor = 90 if inp["includeMonth3Booster"] else 0
+    interval = round(inp["maintenanceInterval_days"] / dt)
+    dose_steps = {0, *range(int(first_maintenance_anchor / dt), steps + 1, interval)}
     r, ldl = 0.0, 100.0
     day180_red, day360_red = 0.0, 0.0
     for s in range(steps + 1):
-        if s in dose_days:
+        if s in dose_steps:
             r += 100.0 * (inp["dose_mg"] / 284.0) * inp["hepaticUptakeFactor"]
         if s == int(180 / dt):
             day180_red = 100.0 - ldl
@@ -407,7 +409,13 @@ def verify_dopt_fim_py(inp):
 def verify_disease_prog_rtte_py(inp):
     alpha = inp["naturalSlopePerYear"] / 12.0
     f_slow = inp["drugEffectPct"] / 100.0
-    m24_delta = alpha * f_slow * inp["delayedStartSwitchMonth"] if inp["mechanism"] == "DISEASE_MODIFYING_SLOPE" else 0.0
+    switch = min(24, inp["delayedStartSwitchMonth"])
+    if inp["mechanism"] == "DISEASE_MODIFYING_SLOPE":
+        m24_delta = alpha * f_slow * switch
+    else:
+        def offset(months):
+            return 0.55 * inp["drugEffectPct"] / 30 * (1 - math.exp(-0.55 * months))
+        m24_delta = offset(24) - offset(24 - switch)
     hr = max(0.08, 1.0 - f_slow * 1.45)
     return {"m24_delta": m24_delta, "active_rate": inp["baselineAnnualEventRate"] * hr}
 
@@ -621,7 +629,8 @@ def verify_human_pk_ivive_py(inp):
 def verify_fih_sad_mad_py(inp):
     ke = math.log(2.0) / inp["halfLife_hr"]
     rac = 1.0 / (1.0 - math.exp(-ke * inp["dosingInterval_hr"]))
-    c4_dose = inp["startDose_mg"] * 8.0
+    c4_multiplier = {"TWO_FOLD_STANDARD": 8, "MODIFIED_FIBONACCI": 5, "ATD_THEN_BOIN": 6}
+    c4_dose = inp["startDose_mg"] * c4_multiplier[inp["escalationScheme"]]
     c4_mad = 1.8 * (c4_dose ** inp["powerBeta"]) * rac
     return {"rac": rac, "c4_mad": c4_mad}
 
@@ -902,23 +911,23 @@ console.log(JSON.stringify({{
     checks = []
     # 1. TCE MABEL
     py_tce = verify_tce_mabel_py(test_vectors["tce"])
-    checks.append(("1. TCE MABEL Dose (ug)", ts_out["tce"]["mabelDose_ug"], py_tce["mabelDose_ug"], 1e-2))
-    checks.append(("2. TCE NOAEL MRSD (ug)", ts_out["tce"]["noaelMrsd_ug"], py_tce["noaelMrsd_ug"], 1.0))
-    checks.append(("3. TCE Optimal Trimer Conc (nM)", ts_out["tce"]["optimalTrimerConc_nM"], py_tce["optimalTrimerConc_nM"], 1e-2))
+    checks.append(("1. TCE MABEL Dose (ug)", ts_out["tce"]["mabelDose_ug"], py_tce["mabelDose_ug"], 0.000501))
+    checks.append(("2. TCE NOAEL MRSD (ug)", ts_out["tce"]["noaelMrsd_ug"], py_tce["noaelMrsd_ug"], 0.05001))
+    checks.append(("3. TCE Optimal Trimer Conc (nM)", ts_out["tce"]["optimalTrimerConc_nM"], py_tce["optimalTrimerConc_nM"], 0.000501))
 
     # 2. Optimus E-R Tradeoff
     py_opt = verify_optimus_py(test_vectors["optimus"])
-    checks.append(("4. Optimus 480mg Saturable AUC", ts_out["optimus"]["selectedPoint"]["auc_ugHrMl"], py_opt["auc"], 0.05))
-    checks.append(("5. Optimus 480mg Clinical Utility Index", ts_out["optimus"]["selectedPoint"]["utilityIndex"], py_opt["cui"], 0.15))
+    checks.append(("4. Optimus 480mg Saturable AUC", ts_out["optimus"]["selectedPoint"]["auc_ugHrMl"], py_opt["auc"], 0.00501))
+    checks.append(("5. Optimus 480mg Clinical Utility Index", ts_out["optimus"]["selectedPoint"]["utilityIndex"], py_opt["cui"], 0.05001))
 
     # 3. ADC Multi-Analyte
     py_adc = verify_adc_cmax_py(test_vectors["adc"])
-    checks.append(("6. ADC Cycle 3 Intact Cmax (ug/mL)", ts_out["adc"]["adcCmax_ugMl"], py_adc["adc_cmax_c3"], 1.0))
+    checks.append(("6. ADC Cycle 3 Intact Cmax (ug/mL)", ts_out["adc"]["adcCmax_ugMl"], py_adc["adc_cmax_c3"], 0.00501))
 
     # 4. RLT Dosimetry
     py_rlt = verify_rlt_dosimetry_py(test_vectors["rlt"])
-    checks.append(("7. RLT Effective Half-Life (hr)", ts_out["rlt"]["tHalfEff_hr"], py_rlt["tHalfEff_hr"], 0.15))
-    checks.append(("8. RLT Kidney Total Dose (Gy)", ts_out["rlt"]["kidneyTotalDose_Gy"], py_rlt["kidneyTotalDose_Gy"], 0.05))
+    checks.append(("7. RLT Effective Half-Life (hr)", ts_out["rlt"]["tHalfEff_hr"], py_rlt["tHalfEff_hr"], 0.05001))
+    checks.append(("8. RLT Kidney Total Dose (Gy)", ts_out["rlt"]["kidneyTotalDose_Gy"], py_rlt["kidneyTotalDose_Gy"], 0.00501))
 
     # 5. mAb Q3W->Q6W Bridge
     py_mab = verify_mab_cavg_analytical_py(test_vectors["mab"])
@@ -927,14 +936,14 @@ console.log(JSON.stringify({{
 
     # 6. ICH M12 DDI & C-QTc
     py_ddi = verify_ich_m12_py(test_vectors["ddi"])
-    checks.append(("11. ICH M12 Object AUCR", ts_out["ddi"]["objectAucr"], py_ddi["objectAucr"], 0.02))
-    checks.append(("12. ICH M12 R1 Systemic", ts_out["ddi"]["r1Systemic"], py_ddi["r1Systemic"], 0.005))
-    checks.append(("13. ICH M12 Igut (uM)", ts_out["ddi"]["igut_uM"], py_ddi["igut_uM"], 0.2))
-    checks.append(("14. ICH M12 R1 Gut", ts_out["ddi"]["r1Gut"], py_ddi["r1Gut"], 0.05))
+    checks.append(("11. ICH M12 Object AUCR", ts_out["ddi"]["objectAucr"], py_ddi["objectAucr"], 0.00501))
+    checks.append(("12. ICH M12 R1 Systemic", ts_out["ddi"]["r1Systemic"], py_ddi["r1Systemic"], 0.000501))
+    checks.append(("13. ICH M12 Igut (uM)", ts_out["ddi"]["igut_uM"], py_ddi["igut_uM"], 0.05001))
+    checks.append(("14. ICH M12 R1 Gut", ts_out["ddi"]["r1Gut"], py_ddi["r1Gut"], 0.00501))
 
     py_cqtc = verify_cqtc_py(test_vectors["cqtc"])
-    checks.append(("15. C-QTc Mean at Supratherapeutic (ms)", ts_out["cqtc"]["predAtSupra_ms"], py_cqtc["predAtSupra_ms"], 0.05))
-    checks.append(("16. C-QTc 90% UB at Supratherapeutic (ms)", ts_out["cqtc"]["upper90AtSupra_ms"], py_cqtc["upper90AtSupra_ms"], 0.05))
+    checks.append(("15. C-QTc Mean at Supratherapeutic (ms)", ts_out["cqtc"]["predAtSupra_ms"], py_cqtc["predAtSupra_ms"], 0.00501))
+    checks.append(("16. C-QTc 90% UB at Supratherapeutic (ms)", ts_out["cqtc"]["upper90AtSupra_ms"], py_cqtc["upper90AtSupra_ms"], 0.00501))
 
     # 7. CNS ARIA SC Bridge
     py_cns = verify_cns_cavg_py(test_vectors["cns"])
@@ -942,19 +951,19 @@ console.log(JSON.stringify({{
 
     # 8. GalNAc-siRNA Decoupling
     py_sirna = verify_sirna_py(test_vectors["sirna"])
-    checks.append(("18. siRNA Day-180 LDL-C Reduction (%)", ts_out["sirna"]["day180LdlReductionPct"], py_sirna["day180_red"], 2.0))
-    checks.append(("19. siRNA Day-360 LDL-C Reduction (%)", ts_out["sirna"]["day360LdlReductionPct"], py_sirna["day360_red"], 2.0))
+    checks.append(("18. siRNA Day-180 LDL-C Reduction (%)", ts_out["sirna"]["day180LdlReductionPct"], py_sirna["day180_red"], 0.05001))
+    checks.append(("19. siRNA Day-360 LDL-C Reduction (%)", ts_out["sirna"]["day360LdlReductionPct"], py_sirna["day360_red"], 0.05001))
 
     # 9. CAR-T Cellular Kinetics
     py_cart = verify_cart_py(test_vectors["cart"])
     checks.append(("20. CAR-T Peak Expansion Cmax (copies/ug)", ts_out["cart"]["cmax_copiesUg"], py_cart["cmax_expected"], 0.50001))
-    checks.append(("20b. CAR-T Day-90 Memory Persistence (copies/ug)", ts_out["cart"]["day90Persistence_copiesUg"], py_cart["day90_expected"], 10.0))
+    checks.append(("20b. CAR-T Day-90 Total Persistence (copies/ug)", ts_out["cart"]["day90Persistence_copiesUg"], py_cart["day90_expected"], 0.50001))
 
     # 10. Pediatric Allometry
     py_ped = verify_pediatric_py(test_vectors["ped"])
     ped_20 = [p for p in ts_out["ped"]["points"] if p["weight_kg"] == 20][0]["cavgSs_ugMl"]
-    checks.append(("21. Pediatric Adult Ref Cavg_ss (ug/mL)", ts_out["ped"]["adultRefCavg_ugMl"], py_ped["adult_ref"], 0.1))
-    checks.append(("22. Pediatric 20 kg 300 mg Q4W Cavg_ss", ped_20, py_ped["cavg_20kg"], 0.1))
+    checks.append(("21. Pediatric Adult Ref Cavg_ss (ug/mL)", ts_out["ped"]["adultRefCavg_ugMl"], py_ped["adult_ref"], 0.05001))
+    checks.append(("22. Pediatric 20 kg 300 mg Q4W Cavg_ss", ped_20, py_ped["cavg_20kg"], 0.05001))
 
     # 11. ADA Impact
     checks.append(("23. ADA Week-52 Pre-dose Concentration", ts_out["ada"]["week52TroughAdaPos_ugMl"], verify_ada_py(test_vectors["ada"]), 0.00501))
@@ -962,29 +971,29 @@ console.log(JSON.stringify({{
     # 12. Organ Impairment Unbound Labeling
     py_org = verify_organ_impairment_py(test_vectors["org"])
     sev_hi = [r for r in ts_out["org"]["rows"] if "Child-Pugh C" in r["group"]][0]
-    checks.append(("24. Organ Impairment Severe HI Total AUC Ratio", sev_hi["totalAucRatio"], py_org["severe_hi_total"], 0.02))
-    checks.append(("25. Organ Impairment Severe HI Unbound AUC Ratio", sev_hi["unboundAucRatio"], py_org["severe_hi_unbound"], 0.02))
+    checks.append(("24. Organ Impairment Severe HI Total AUC Ratio", sev_hi["totalAucRatio"], py_org["severe_hi_total"], 0.00501))
+    checks.append(("25. Organ Impairment Severe HI Unbound AUC Ratio", sev_hi["unboundAucRatio"], py_org["severe_hi_unbound"], 0.00501))
 
     # 13. PROTAC Degrader Hook Effect
     py_protac = verify_protac_hook_py(test_vectors["protac"])
-    checks.append(("26. PROTAC Optimal Ternary Complex Cu (nM)", ts_out["protac"]["hookPeakConc_nM"], py_protac["opt_cu_nM"], 0.2))
+    checks.append(("26. PROTAC Optimal Ternary Complex Cu (nM)", ts_out["protac"]["hookPeakConc_nM"], py_protac["opt_cu_nM"], 0.05001))
 
     # 14. Alpha TAT Recoil
     py_alpha = verify_alpha_tat_py(test_vectors["alpha"])
-    checks.append(("27. Alpha TAT Kidney Physical Dose (Gy)", ts_out["alpha"]["kidneyPhysicalDose_Gy"], py_alpha["kidney_phys"], 0.05))
-    checks.append(("28. Alpha TAT Kidney RBE5 Dose (Gy RBE)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.2))
+    checks.append(("27. Alpha TAT Kidney Physical Dose (Gy)", ts_out["alpha"]["kidneyPhysicalDose_Gy"], py_alpha["kidney_phys"], 0.00501))
+    checks.append(("28. Alpha TAT Kidney RBE5 Dose (Gy RBE)", ts_out["alpha"]["kidneyRbeDose_SvEq"], py_alpha["kidney_rbe"], 0.05001))
 
     # 15. SC rHuPH20 Non-Inferiority
     py_scni = verify_sc_ni_py(test_vectors["scni"])
-    checks.append(("29. SC rHuPH20 Cavg GMR", ts_out["scni"]["cavgGmr"], py_scni["cavg_gmr"], 0.005))
-    checks.append(("30. SC rHuPH20 Cavg Lower 90% CI", ts_out["scni"]["cavgLower90"], py_scni["cavg_lower90"], 0.005))
+    checks.append(("29. SC rHuPH20 Cavg GMR", ts_out["scni"]["cavgGmr"], py_scni["cavg_gmr"], 0.000501))
+    checks.append(("30. SC rHuPH20 Cavg Lower 90% CI", ts_out["scni"]["cavgLower90"], py_scni["cavg_lower90"], 0.000501))
 
     # 16. Food & Formulation rBA Bridge
     py_food = verify_food_rba_py(test_vectors["food"])
     low_fat_sc = [s for s in ts_out["food"]["scenarios"] if "Low-Fat" in s["scenario"]][0]["aucRatio"]
     high_fat_sc = [s for s in ts_out["food"]["scenarios"] if "High-Fat" in s["scenario"]][0]["aucRatio"]
-    checks.append(("31. Food Bridge Low-Fat Tablet AUC Ratio", low_fat_sc, py_food["low_fat_tab"], 0.01))
-    checks.append(("32. Food Bridge High-Fat Tablet AUC Ratio", high_fat_sc, py_food["high_fat_tab"], 0.01))
+    checks.append(("31. Food Bridge Low-Fat Tablet AUC Ratio", low_fat_sc, py_food["low_fat_tab"], 1e-12))
+    checks.append(("32. Food Bridge High-Fat Tablet AUC Ratio", high_fat_sc, py_food["high_fat_tab"], 1e-12))
 
     # 17. Antimicrobial ARC PTA
     py_abx = verify_abx_typical_ft_py(test_vectors["abx"])
@@ -992,7 +1001,7 @@ console.log(JSON.stringify({{
 
     # 18. LAI Flip-Flop Tail
     py_lai = verify_lai_flipflop_py(test_vectors["lai"])
-    checks.append(("34. LAI Flip-Flop Apparent Half-Life (days)", ts_out["lai"]["apparentHalfLife_days"], py_lai["apparent_t12"], 0.1))
+    checks.append(("34. LAI Flip-Flop Apparent Half-Life (days)", ts_out["lai"]["apparentHalfLife_days"], py_lai["apparent_t12"], 0.05001))
     lai_errors = []
     for params, result in zip([test_vectors["lai"], *test_vectors["lai_limits"]], [ts_out["lai"], *ts_out["lai_limits"]], strict=True):
         reference = verify_lai_flipflop_py(params)
@@ -1023,34 +1032,34 @@ console.log(JSON.stringify({{
 
     # 23. CNS BBB Kp,uu & PET RO
     py_pet = verify_cns_pet_ro_py(test_vectors["petro"])
-    checks.append(("41. CNS BBB Unbound Brain Conc (nM)", ts_out["petro"]["trueBrainUnbound_nM"], py_pet["cu_brain"], 0.05))
-    checks.append(("42. CNS PET Receptor Occupancy (%)", ts_out["petro"]["truePetRoPct"], py_pet["ro_pct"], 0.2))
+    checks.append(("41. CNS BBB Unbound Brain Conc (nM)", ts_out["petro"]["trueBrainUnbound_nM"], py_pet["cu_brain"], 0.00501))
+    checks.append(("42. CNS PET Receptor Occupancy (%)", ts_out["petro"]["truePetRoPct"], py_pet["ro_pct"], 0.05001))
 
     # 24. BLQ M1 vs M3 Half-Life Bias
     py_blq = verify_blq_m1_py(test_vectors["blq"])
-    checks.append(("43. BLQ 30% M1 Drop Biased Half-Life (hr)", ts_out["blq"]["m1DropHalfLife_hr"], py_blq["m1_t12"], 0.2))
+    checks.append(("43. BLQ 30% M1 Drop Biased Half-Life (hr)", ts_out["blq"]["m1DropHalfLife_hr"], py_blq["m1_t12"], 0.05001))
 
     # 25. MBMA Competitor Benchmarking & Phase 3 PoS
     py_mbma = verify_mbma_pos_py(test_vectors["mbma"])
-    checks.append(("44. MBMA Predicted Candidate Response (%)", ts_out["mbma"]["predictedCandidatePct"], py_mbma["pred_pct"], 0.15))
-    checks.append(("45. MBMA Prob Beat SOC (%)", ts_out["mbma"]["probBeatSocPct"], py_mbma["prob_beat_soc"], 0.25))
-    checks.append(("46. MBMA Prob Beat TPP (%)", ts_out["mbma"]["probBeatTppPct"], py_mbma["prob_beat_tpp"], 0.25))
+    checks.append(("44. MBMA Predicted Candidate Response (%)", ts_out["mbma"]["predictedCandidatePct"], py_mbma["pred_pct"], 0.05001))
+    checks.append(("45. MBMA Prob Beat SOC (%)", ts_out["mbma"]["probBeatSocPct"], py_mbma["prob_beat_soc"], 0.05001))
+    checks.append(("46. MBMA Prob Beat TPP (%)", ts_out["mbma"]["probBeatTppPct"], py_mbma["prob_beat_tpp"], 0.05001))
 
     # 26. Friberg 5-Compartment Myelosuppression ODE
     py_frib = verify_friberg_py(test_vectors["friberg"])
-    checks.append(("47. Friberg Q21D Nadir ANC (x10^9/L)", ts_out["friberg"]["nadirAnc"], py_frib["nadir_anc"], 0.05))
-    checks.append(("48. Friberg Q21D Grade 4 Neutropenia Risk (%)", ts_out["friberg"]["grade4RiskPct"], py_frib["g4_risk_pct"], 0.4))
+    checks.append(("47. Friberg Q21D Nadir ANC (x10^9/L)", ts_out["friberg"]["nadirAnc"], py_frib["nadir_anc"], 0.00501))
+    checks.append(("48. Friberg Q21D Grade 4 Neutropenia Risk (%)", ts_out["friberg"]["grade4RiskPct"], py_frib["g4_risk_pct"], 0.05001))
 
     # 27. D-Optimal 3x3 Fisher Information Matrix (FIM)
     py_fim = verify_dopt_fim_py(test_vectors["fim"])
-    checks.append(("49. D-Optimal 4-Pt CL RSE (%)", ts_out["fim"]["clRsePct"], py_fim["cl_rse"], 0.2))
-    checks.append(("50. D-Optimal 4-Pt Ka RSE (%)", ts_out["fim"]["kaRsePct"], py_fim["ka_rse"], 0.3))
-    checks.append(("51. D-Optimal 4-Pt D-Efficiency vs 10-Pt (%)", ts_out["fim"]["dEfficiencyPct"], py_fim["d_eff"], 0.3))
+    checks.append(("49. Preset 4-Pt CL RSE (%)", ts_out["fim"]["clRsePct"], py_fim["cl_rse"], 0.05001))
+    checks.append(("50. Preset 4-Pt Ka RSE (%)", ts_out["fim"]["kaRsePct"], py_fim["ka_rse"], 0.05001))
+    checks.append(("51. Preset 4-Pt D-Efficiency vs 10-Pt (%)", ts_out["fim"]["dEfficiencyPct"], py_fim["d_eff"], 0.05001))
 
     # 28. Disease Progression Delayed-Start & RTTE Hazard
     py_dp = verify_disease_prog_rtte_py(test_vectors["dp_rtte"])
-    checks.append(("52. Disease-Modifying Delayed-Start M24 Delta", ts_out["dp_rtte"]["month24DelayedStartDelta"], py_dp["m24_delta"], 0.05))
-    checks.append(("53. RTTE Active Annual Event Rate (/yr)", ts_out["dp_rtte"]["activeAnnualEventRate"], py_dp["active_rate"], 0.1))
+    checks.append(("52. Disease-Modifying Delayed-Start M24 Delta", ts_out["dp_rtte"]["month24DelayedStartDelta"], py_dp["m24_delta"], 0.000501))
+    checks.append(("53. RTTE Active Annual Event Rate (/yr)", ts_out["dp_rtte"]["activeAnnualEventRate"], py_dp["active_rate"], 0.00501))
 
     # 29. Interactive PopPK GOF Diagnostics ($MIX + 2-CMT + Prop Error)
     checks.append(("54. PopPK GOF Clean OFV < Bad Misspecified OFV", 1.0 if ts_out["gof_clean"]["ofv"] < ts_out["gof_bad"]["ofv"] - 100 else 0.0, 1.0, 0.01))
@@ -1058,9 +1067,9 @@ console.log(JSON.stringify({{
 
     # 30. Hepatic-Gut Dynamic PBPK + CYP3A4 TDI Washout
     py_tdi = verify_pbpk_tdi_py(test_vectors["pbpk_tdi"])
-    checks.append(("56. PBPK TDI Day-14 Steady-State AUCR", ts_out["pbpk_tdi"]["day14Aucr"], py_tdi["d14_aucr"], 0.05))
-    checks.append(("57. PBPK TDI Day-14 Active Hepatic CYP3A4 (%)", ts_out["pbpk_tdi"]["day14ActiveHepaticCypPct"], py_tdi["d14_hep"], 0.15))
-    checks.append(("58. PBPK TDI Post-Stop 72h Residual AUCR (D17)", ts_out["pbpk_tdi"]["washoutDay3Aucr"], py_tdi["w3_aucr"], 0.05))
+    checks.append(("56. PBPK TDI Day-14 Instantaneous AUCR", ts_out["pbpk_tdi"]["day14Aucr"], py_tdi["d14_aucr"], 0.00501))
+    checks.append(("57. PBPK TDI Day-14 Active Hepatic CYP3A4 (%)", ts_out["pbpk_tdi"]["day14ActiveHepaticCypPct"], py_tdi["d14_hep"], 0.05001))
+    checks.append(("58. PBPK TDI Post-Stop 72h Residual AUCR (D17)", ts_out["pbpk_tdi"]["washoutDay3Aucr"], py_tdi["w3_aucr"], 0.00501))
 
     # 31. Joint Longitudinal Biomarker–Survival & Immortal Time Bias
     py_jm = verify_joint_bm_os_py(test_vectors["joint_os"])
@@ -1070,53 +1079,53 @@ console.log(JSON.stringify({{
 
     # 32. Locally Acting Dermal PBPK & Paired IVPT VBE
     py_loc = verify_local_pbbm_py(test_vectors["local_ivpt"])
-    checks.append(("62. Dermal PBPK Paired IVPT J_max GMR", ts_out["local_ivpt"]["jmaxGmr"], py_loc["jmax"], 0.005))
-    checks.append(("63. Dermal PBPK Paired IVPT Dermis AUC 90% CI Low", ts_out["local_ivpt"]["aucCiLow"], py_loc["ci_lo"], 0.005))
+    checks.append(("62. Dermal PBPK Paired IVPT J_max GMR", ts_out["local_ivpt"]["jmaxGmr"], py_loc["jmax"], 0.000501))
+    checks.append(("63. Dermal PBPK Paired IVPT Dermis AUC 90% CI Low", ts_out["local_ivpt"]["aucCiLow"], py_loc["ci_lo"], 0.000501))
 
     # 33. Phase 2 MCP-Mod Dose-Finding (Bretz 2005)
     py_mcp = verify_mcp_mod_py(test_vectors["mcp_mod"])
-    checks.append(("64. MCP-Mod Design Max Contrast Signal", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.03))
-    checks.append(("65. MCP-Mod Design Pairwise Signal", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.03))
+    checks.append(("64. MCP-Mod Design Max Contrast Signal", ts_out["mcp_mod"]["maxMcpTStat"], py_mcp["max_t"], 0.00501))
+    checks.append(("65. MCP-Mod Design Pairwise Signal", ts_out["mcp_mod"]["maxPairwiseTStat"], py_mcp["max_pw"], 0.00501))
 
     # 34. Neonatal & Infant Developmental Ontogeny (Rhodin 2009 / Salem 2014)
     py_neo = verify_neonatal_ontogeny_py(test_vectors["neonate"])
-    checks.append(("66. Neonatal 32w Combined Maturation (%)", ts_out["neonate"]["combinedMaturationPct"], py_neo["fcomb_pct"], 0.15))
-    checks.append(("67. Neonatal 32w Naive WT^0.75 Overprediction Fold", ts_out["neonate"]["naiveOverpredictionFold"], py_neo["fold"], 0.05))
-    checks.append(("68. Neonatal 32w Predicted AUC24 (mg*hr/L)", ts_out["neonate"]["predictedAuc24_mgHrL"], py_neo["auc24"], 1.0))
+    checks.append(("66. Neonatal 32w Combined Maturation (%)", ts_out["neonate"]["combinedMaturationPct"], py_neo["fcomb_pct"], 0.05001))
+    checks.append(("67. Neonatal 32w Naive WT^0.75 Overprediction Fold", ts_out["neonate"]["naiveOverpredictionFold"], py_neo["fold"], 0.00501))
+    checks.append(("68. Neonatal 32w Predicted AUC24 (mg*hr/L)", ts_out["neonate"]["predictedAuc24_mgHrL"], py_neo["auc24"], 0.05001))
 
     # 35. Vaccine SLPC/LLPC Persistence & Khoury 2021 CoP
     py_vax = verify_vaccine_cop_py(test_vectors["vaccine"])
-    checks.append(("69. Vaccine Month-6 Detectable Infection VE (%)", ts_out["vaccine"]["veInfectionMonth6Pct"], py_vax["ve_infection_m6"], 0.2))
-    checks.append(("70. Vaccine Month-12 Detectable Infection VE (%)", ts_out["vaccine"]["veInfectionMonth12Pct"], py_vax["ve_infection_m12"], 0.2))
-    checks.append(("71. Vaccine Month-12 Severe Protection VE (%)", ts_out["vaccine"]["veSevereMonth12Pct"], py_vax["ve_sev_m12"], 0.2))
+    checks.append(("69. Vaccine Month-6 Detectable Infection VE (%)", ts_out["vaccine"]["veInfectionMonth6Pct"], py_vax["ve_infection_m6"], 0.05001))
+    checks.append(("70. Vaccine Month-12 Detectable Infection VE (%)", ts_out["vaccine"]["veInfectionMonth12Pct"], py_vax["ve_infection_m12"], 0.05001))
+    checks.append(("71. Vaccine Month-12 Severe Protection VE (%)", ts_out["vaccine"]["veSevereMonth12Pct"], py_vax["ve_sev_m12"], 0.05001))
 
     # 36. Pulmonary / OIP 6-Compartment Regional Lung PBBM & Charcoal Block
     py_oip = verify_pulmonary_oip_py(test_vectors["oip"])
-    checks.append(("72. Pulmonary OIP True Lung Bioavailability (%)", ts_out["oip"]["lungBioavailablePct"], py_oip["lung_f_pct"], 0.15))
+    checks.append(("72. Pulmonary OIP Model Lung Bioavailability (%)", ts_out["oip"]["lungBioavailablePct"], py_oip["lung_f_pct"], 0.05001))
     checks.append(("73. Pulmonary OIP Charcoal-Block AUC24 (pg*hr/mL)", ts_out["oip"]["auc24_pgHrML"], py_oip["auc_blk"], 0.051))
-    checks.append(("74. Pulmonary OIP Unblocked Swallowed GI Contribution (%)", ts_out["oip"]["giContributionPct"], py_oip["gi_pct"], 0.2))
+    checks.append(("74. Pulmonary OIP Unblocked Swallowed GI Contribution (%)", ts_out["oip"]["giContributionPct"], py_oip["gi_pct"], 0.05001))
 
     # 37. FIH Starting Dose Triangulation (FDA 2005 / ICH S9 / MABEL)
     py_fd = verify_fih_start_dose_py(test_vectors["fih_dose"])
-    checks.append(("75. FIH Starting Dose Cyno HED (mg)", ts_out["fih_dose"]["hed_mg"], py_fd["hed"], 0.05))
-    checks.append(("76. FIH Starting Dose ICH S9 1/6 HNSTD (mg)", ts_out["fih_dose"]["ichS9Dose_mg"], py_fd["s9"], 0.05))
+    checks.append(("75. FIH Starting Dose Cyno HED (mg)", ts_out["fih_dose"]["hed_mg"], py_fd["hed"], 0.00501))
+    checks.append(("76. FIH Starting Dose ICH S9 1/6 HNSTD (mg)", ts_out["fih_dose"]["ichS9Dose_mg"], py_fd["s9"], 0.000501))
     checks.append(("77. FIH Starting Dose MABEL EC20 (mg)", ts_out["fih_dose"]["mabelDose_mg"], py_fd["mabel"], 1e-9))
 
     # 38. Human PK Prediction (Allometry / Cyno fu / IVIVE-AO)
     py_pkp = verify_human_pk_ivive_py(test_vectors["pk_pred"])
-    checks.append(("78. Human PK Allometric Exponent b", ts_out["pk_pred"]["allometricExponentB"], py_pkp["b"], 0.02))
-    checks.append(("79. Human PK Cyno fu-Scaled CL (L/hr)", ts_out["pk_pred"]["cynoFuScaledCl_Lhr"], py_pkp["cyno_fu"], 0.1))
-    checks.append(("80. Human PK AO-Adjusted True IVIVE CL (L/hr)", ts_out["pk_pred"]["aoAdjustedTrueCl_Lhr"], py_pkp["ao_true"], 0.1))
+    checks.append(("78. Human PK Allometric Exponent b", ts_out["pk_pred"]["allometricExponentB"], py_pkp["b"], 0.00501))
+    checks.append(("79. Human PK Cyno fu-Scaled CL (L/hr)", ts_out["pk_pred"]["cynoFuScaledCl_Lhr"], py_pkp["cyno_fu"], 0.00501))
+    checks.append(("80. Human PK AO-Adjusted IVIVE CL (L/hr)", ts_out["pk_pred"]["aoAdjustedTrueCl_Lhr"], py_pkp["ao_true"], 0.00501))
 
     # 39. FIH SAD/MAD Escalation & Exposure Cap
     py_sm = verify_fih_sad_mad_py(test_vectors["sad_mad"])
-    checks.append(("81. FIH MAD Theoretical Accumulation Ratio R_ac", ts_out["sad_mad"]["accumulationRatioRac"], py_sm["rac"], 0.02))
-    checks.append(("82. FIH Cohort 4 Supra-Proportional MAD AUC_ss", ts_out["sad_mad"]["cohorts"][3]["madAucSs"], py_sm["c4_mad"], 0.5))
+    checks.append(("81. FIH MAD Theoretical Accumulation Ratio R_ac", ts_out["sad_mad"]["accumulationRatioRac"], py_sm["rac"], 0.00501))
+    checks.append(("82. FIH Cohort 4 Supra-Proportional MAD AUC_ss", ts_out["sad_mad"]["cohorts"][3]["madAucSs"], py_sm["c4_mad"], 0.05001))
 
     # 40. Pre-IND Safety Margin (Redfern hERG 30x, fu Shift & MIST)
     py_mist = verify_fih_safety_mist_py(test_vectors["fih_mist"])
-    checks.append(("83. Pre-IND Redfern hERG Safety Margin (x)", ts_out["fih_mist"]["hergSafetyMargin"], py_mist["margin"], 0.15))
-    checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.02))
+    checks.append(("83. Pre-IND Redfern hERG Safety Margin (x)", ts_out["fih_mist"]["hergSafetyMargin"], py_mist["margin"], 0.05001))
+    checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.00501))
 
     # Additional comparisons at the precision shown in the interactive exercises.
     checks.extend([

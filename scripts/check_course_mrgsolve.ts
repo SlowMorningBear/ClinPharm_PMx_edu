@@ -11,9 +11,25 @@ import { CaseModuleSchema } from '../library/schema/schemas';
 
 // Inspect the actual output objects, including values not printed at full precision.
 const checks: Record<string, string> = {
-  C29: 'stopifnot(max(sim_pm$C_PAY_ngmL) > max(sim_wt$C_PAY_ngmL), max(sim_wt$C_PAY_ngmL) > 0)',
+  // First-cycle payload after a bolus has an independent biexponential solution.
+  C29: `
+    k <- 0.42 / 3.1 + 0.038
+    input <- 378 * (0.038 + 0.75 * 0.42 / 3.1) * 8 * 0.0033
+    check_cycle <- function(result, elimination) {
+      i <- result$time > 0 & result$time < 21
+      t <- result$time[i]
+      ref <- input * (exp(-k*t) - exp(-elimination*t)) / (elimination - k)
+      stopifnot(length(t) == 41, max(abs(result$C_PAY_ngmL[i] - ref * 1000 / 12)) < 1e-4)
+    }
+    check_cycle(sim_wt, 18 / 12)
+    check_cycle(sim_pm, 18 / 12 * (1 - 0.45 * 0.45))
+  `,
   C36: 'stopifnot(abs(tail(sim_10$C_VIT_ugmL,1) - 2500 * exp(-0.095 * 112)) < 1e-5)',
-  C45: 'stopifnot(max(sim_no_abc$ENZ_PD[sim_no_abc$time >= 1008]) > max(sim_abc$ENZ_PD[sim_abc$time >= 1008]))',
+  C45: `
+    single <- mrgsim(mod, events=ev(amt=30), end=432, delta=6)
+    stopifnot(abs(single$PROT[single$time == 432] / single$PROT[single$time == 168] - 0.5) < 1e-5,
+              max(sim_no_abc$ENZ_PD[sim_no_abc$time >= 1008]) > max(sim_abc$ENZ_PD[sim_abc$time >= 1008]))
+  `,
   C47: 'stopifnot(tail(sim_pm$CP_ngmL,1) > tail(sim_nm$CP_ngmL,1), tail(sim_pm$LVEF_pct,1) < tail(sim_nm$LVEF_pct,1))',
   // Independent adaptive IVP solution sampled at the same half-hour grid.
   C78: [
@@ -36,8 +52,16 @@ const bare = [
   'source(args[4])',
   'stopifnot(identical(trimws(code), trimws(paste(readLines(file), collapse="\\n"))))',
   'stopifnot(nrow(res) >= 5, all(is.finite(as.matrix(res))), all(strsplit(expected," ")[[1]] %in% names(res)))',
+  'if (id %in% c("C08", "C22", "C30")) suppressPackageStartupMessages(library(mrgsolve))',
+  'if (id == "C08") {',
+  '  half <- as.data.frame(mrgsim(mod, events=ev(amt=1), end=9/24, delta=9/24))',
+  '  stopifnot(abs(tail(half$PLASMA, 1) - 0.5) < 1e-6)',
+  '}',
+  'if (id == "C30") {',
+  '  baseline <- as.data.frame(mrgsim(mod, end=240, delta=6))',
+  '  stopifnot(max(abs(baseline[, c("PROL","TR1","TR2","TR3","CIRC")] - 4.2)) < 1e-9)',
+  '}',
   'if (id == "C22") {',
-  '  suppressPackageStartupMessages(library(mrgsolve))',
   '  withLoss <- as.data.frame(mrgsim(mod, events=ev(amt=50), end=61, delta=1))',
   '  noLoss <- as.data.frame(mrgsim(param(mod, CPB_LOSS=0), events=ev(amt=50), end=61, delta=1))',
   '  stopifnot(abs(tail(withLoss$CENT,1) / tail(noLoss$CENT,1) - 0.5) < 1e-5)',

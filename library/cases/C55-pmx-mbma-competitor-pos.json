@@ -139,7 +139,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "mbma_benchmark_pos",
-    "simulatorTitleZh": "MBMA 竞品对标、试验间异质性 τ 与 Phase 3 胜率（Bayesian PoS）模拟器",
+    "simulatorTitleZh": "假设应答率与异质性下的达标概率",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 异质性改变预测均值还是越过门槛的概率？",
@@ -229,11 +229,11 @@
         "title": "纵向非线性混合效应 MBMA（Logit 尺度安慰剂锚定）",
         "latex": "\\operatorname{logit}(P_{i,j}(t)) = \\eta_{0,i}(t) + \\frac{E_{\\max,d} \\cdot \\text{Dose}_{i,j}^{h}}{ED_{50,d}^{h} + \\text{Dose}_{i,j}^{h}} \\cdot \\left(1 - e^{-k_{\\text{on},d} t}\\right) + \\mathbf{X}_{i,j}\\boldsymbol{\\beta} + u_i, \\quad u_i \\sim \\mathcal{N}(0, \\tau^2)",
         "variablesZh": [
-          "η_{0,i}(t)：第 i 项试验的独立非参数/样条安慰剂基线轨迹（彻底吸收跨试验安慰剂漂移！）",
+          "η₀ᵢ(t)：第 i 项试验的安慰剂基线轨迹。若另加随机截距，需对基线结构施加约束。",
           "E_{max,d}, ED_{50,d}：第 d 类药物在 Log-Odds 尺度上的最大净效应与半效剂量",
           "u_i ~ N(0, τ²)：试验间随机效应异质性（Between-Trial Variability），限制跨试验外推精度"
         ],
-        "interpretationZh": "将每项历史试验的安慰剂作为独立截距 η_{0,i}，迫使所有药物都在同一相对 Log-Odds 标尺上公平对决，彻底粉碎“高安慰剂试验虚高绝对值”的幻觉。"
+        "interpretationZh": "若为每项试验自由估计截距，再叠加同一试验的随机截距，两者难以区分。采用共同基线结构与试验随机效应时，仍需核查效应修饰因素和研究间可比性。"
       },
       {
         "title": "整合异质性与参数不确定性的 Phase 3 后验预测胜率（Assurance / PoS）",
@@ -243,20 +243,20 @@
           "τ²_trial：MBMA 估计的试验间随机异质性方差（不随 N 增大而消失！）",
           "Var(Δ̂_param)：Phase 2b 小样本带来的 Emax/ED50 参数估计不确定性"
         ],
-        "interpretationZh": "传统统计 Power 只算 σ²_samp(N)，严重高估真实胜率；PMx 的 Bayesian Assurance 将三项方差叠加，给出高管敢用来拍板 $250M 的真实胜率。"
+        "interpretationZh": "面板按百分点尺度合并相互独立的方差，估计观察到的应答率差超过目标的概率。增大方差会使概率趋近 50%，方向取决于均值与门槛的相对位置。该概率不等于统计优效检验的把握度。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "Logit 尺度安慰剂锚定 MBMA 剂量-效应拟合与 Phase 3 PoS 蒙特卡洛仿真（R）",
-        "purposeZh": "演示如何利用 38 项历史试验的摘要数据拟合非线性混合效应 MBMA，并通过多变量正态参数抽样 + 试验间异质性 τ 计算 Phase 3 击败 TPP 的真实概率。",
-        "code": "library(nlme)\nlibrary(MASS)\n\n# 1. Fit arm-level logit MBMA with study-specific placebo baseline (eta0_study)\n# logit_p = eta0_study + Emax * Dose^h / (ED50^h + Dose^h) + beta_bio * PriorBioPct + u_trial\n# Simulated summary parameter estimates & covariance from 38-trial MBMA:\ntheta_hat <- c(Emax_cand = 2.15, logED50 = log(35), Emax_soc = 2.45)\nvcov_mat  <- diag(c(0.18^2, 0.25^2, 0.12^2))\ntau_trial <- 0.22  # Logit-scale between-trial SD (~4.5% on probability scale)\n\n# 2. Monte Carlo Phase 3 Assurance (5,000 virtual trials, N = 150/arm, PBO = 10%)\nset.seed(2026)\nn_sim <- 5000\ndraws <- mvrnorm(n_sim, mu = theta_hat, Sigma = vcov_mat)\ninv_logit <- function(x) 1 / (1 + exp(-x))\nlogit_pbo <- qlogis(0.10)\n\neval_dose_pos <- function(dose_mg, tpp_margin = 0.08, n_arm = 150) {\n  u_new <- rnorm(n_sim, 0, tau_trial)\n  eff_c <- draws[, 'Emax_cand'] * dose_mg^1.25 / (exp(draws[, 'logED50'])^1.25 + dose_mg^1.25)\n  p_c   <- inv_logit(logit_pbo + eff_c + u_new)\n  p_soc <- inv_logit(logit_pbo + draws[, 'Emax_soc'] * 0.85 + u_new)\n  obs_c <- rbinom(n_sim, n_arm, p_c) / n_arm\n  obs_s <- rbinom(n_sim, n_arm, p_soc) / n_arm\n  c(Mean_Cand = mean(p_c), Mean_SOC = mean(p_soc),\n    PoS_Beat_SOC = mean(obs_c > obs_s), PoS_Beat_TPP = mean((obs_c - obs_s) >= tpp_margin))\n}\n\nprint(round(rbind(D100 = eval_dose_pos(100), D150 = eval_dose_pos(150)), 3))"
+        "title": "假设参数下的应答率差与达标概率",
+        "purposeZh": "从假设的参数分布抽样，模拟两组二项事件数。共享试验截距在 logit 差值中抵消。未拟合 38 项试验，也未模拟正式优效检验。",
+        "code": "library(nlme)\nlibrary(MASS)\n\n# 1. Assume parameters for an illustrative logit model\n# logit_p = eta0_study + Emax * Dose^h / (ED50^h + Dose^h) + beta_bio * PriorBioPct + u_trial\n# Illustrative means and covariance, not fitted to trial data:\ntheta_hat <- c(Emax_cand = 2.15, logED50 = log(35), Emax_soc = 2.45)\nvcov_mat  <- diag(c(0.18^2, 0.25^2, 0.12^2))\ntau_trial <- 0.22  # Logit-scale between-trial SD (probability-scale effect depends on baseline)\n\n# 2. Monte Carlo Phase 3 Assurance (5,000 virtual trials, N = 150/arm, PBO = 10%)\nset.seed(2026)\nn_sim <- 5000\ndraws <- mvrnorm(n_sim, mu = theta_hat, Sigma = vcov_mat)\ninv_logit <- function(x) 1 / (1 + exp(-x))\nlogit_pbo <- qlogis(0.10)\n\neval_dose_pos <- function(dose_mg, tpp_margin = 0.08, n_arm = 150) {\n  u_new <- rnorm(n_sim, 0, tau_trial)\n  eff_c <- draws[, 'Emax_cand'] * dose_mg^1.25 / (exp(draws[, 'logED50'])^1.25 + dose_mg^1.25)\n  p_c   <- inv_logit(logit_pbo + eff_c + u_new)\n  p_soc <- inv_logit(logit_pbo + draws[, 'Emax_soc'] * 0.85 + u_new)\n  obs_c <- rbinom(n_sim, n_arm, p_c)\n  obs_s <- rbinom(n_sim, n_arm, p_soc)\n  c(Mean_Cand = mean(p_c), Mean_SOC = mean(p_soc),\n    PoS_Beat_SOC = mean(obs_c > obs_s), PoS_Beat_TPP = mean((obs_c - obs_s) >= ceiling(n_arm * tpp_margin - 1e-10)))\n}\n\nprint(round(rbind(D100 = eval_dose_pos(100), D150 = eval_dose_pos(150)), 3))"
       }
     ],
     "simulatorPreset": {
       "labelZh": "IMM-905 MBMA 竞品对标与高试验间异质性 τ=4.5% 下的 III 期 PoS",
-      "targetHintZh": "调节试验间异质性 τ 与每臂样本量，观察击败标杆 SOC 与 TPP+8% 的概率衰减。",
+      "targetHintZh": "网页设安慰剂 14%、SOC 62%，按应答率差计算。R 另设安慰剂 10% 并在 logit 尺度共享随机截距，不能直接复现网页或项目备忘录。",
       "params": {
         "dose": 100,
         "emax": 74,
@@ -324,7 +324,7 @@
     "workplaceTemplate": {
       "title": "Portfolio Investment Committee Executive Memo — MBMA Phase 3 Go/No-Go & Dose Decision",
       "templateType": "Executive Quantitative Decision Memo",
-      "contentEn": "TO: Portfolio Investment Committee (CEO, CMO, Head of Commercial, VP Biostats)\nFROM: Quantitative Clinical Pharmacology & Pharmacometrics (PMx)\nSUBJECT: IMM-905 Phase 3 Go/No-Go — Placebo-Adjusted MBMA & Bayesian Assurance Analysis\n\n1. EXECUTIVE CONCLUSION:\n   - Naive cross-trial comparison (62% vs. 56%) is confounded by a 22% Phase 2b placebo response (vs. 8% historical benchmark).\n   - Placebo-adjusted longitudinal MBMA across 38 RCTs (18,400 patients) estimates 100 mg QD head-to-head PASI 90 at 51.2% (95% PI: 43–59%) vs. 56.0% Oral SOC, yielding <20% Bayesian PoS for the +8% TPP margin.\n\n2. QUANTITATIVE RECOMMENDATION:\n   - DO NOT commit $250M to a single-dose 100 mg QD head-to-head superiority Phase 3.\n   - APPROVE a lean 4-month adaptive Phase 2b/3 lead-in comparing 150 mg QD vs. 100 mg QD (n=45/arm) with pre-specified Week 12 MBMA-bridged Go/No-Go gate (proceed to full Phase 3 only if predicted Week 16 Δ vs. SOC ≥ +6% with ≥65% posterior probability).",
+      "contentEn": "TO: Portfolio Investment Committee (CEO, CMO, Head of Commercial, VP Biostats)\nFROM: Quantitative Clinical Pharmacology & Pharmacometrics (PMx)\nSUBJECT: IMM-905 Phase 3 Go/No-Go — Placebo-Adjusted MBMA & Bayesian Assurance Analysis\n\n1. EXECUTIVE CONCLUSION:\n   - Naive cross-trial comparison (62% vs. 56%) is confounded by a 22% Phase 2b placebo response (vs. 8% historical benchmark).\n   - For planning, the case assumes 100 mg QD head-to-head PASI 90 at 51.2% (95% PI: 43–59%) vs. 56.0% Oral SOC, with a hypothetical probability below 20% of reaching the 8-point margin. These assumptions require validation.\n\n2. QUANTITATIVE RECOMMENDATION:\n   - DO NOT commit $250M to a single-dose 100 mg QD head-to-head superiority Phase 3.\n   - APPROVE a lean 4-month adaptive Phase 2b/3 lead-in comparing 150 mg QD vs. 100 mg QD (n=45/arm) with pre-specified Week 12 MBMA-bridged Go/No-Go gate (proceed to full Phase 3 only if predicted Week 16 Δ vs. SOC ≥ +8 percentage points with ≥65% posterior probability).",
       "usageNotesZh": "用于美国大药企 EOP2 / Portfolio Governance（投委会）会前 2 页核心定量简报，直接把复杂 MBMA 转化为高管可表决的资金与方案选项。"
     }
   },

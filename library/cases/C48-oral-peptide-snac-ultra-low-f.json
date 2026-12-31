@@ -133,7 +133,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "food_formulation_rba",
-    "simulatorTitleZh": "口服极低生物利用度 / 食物与饮水条件对稳态暴露冲击模拟器",
+    "simulatorTitleZh": "不同餐态的相对暴露",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 把进食情景和饮水假设分开",
@@ -221,20 +221,20 @@
           "\\tau = 24\\text{ h}：每日一次给药间隔；t_{1/2} = 155\\text{ h} \\implies e^{-k_e \\tau} \\approx 0.898",
           "\\text{CV}_{\\text{ss}}：稳态暴露个体内日间波动（衰减系数 \\sqrt{0.102/1.898} \\approx 0.232 \\implies 78\\% \\times 0.232 \\approx 18\\%!）"
         ],
-        "interpretationZh": "该简洁解析公式精准揭示了口服司美格鲁肽等超长半衰期多肽的“物理奇迹”：155 小时半衰期像低通滤波器一样把 78% 的单日吸收噪音过滤到 ~18%–22% 的平稳稳态！"
+        "interpretationZh": "在每日吸收量独立同分布、线性消除和瞬时输入假设下，155 小时半衰期、每日输入 CV 为 78% 时，同一给药时相的稳态 CV 约为 18.06%。持续降低平均吸收量仍会同比降低平均浓度。"
       }
     ],
     "codeSnippets": [
       {
         "language": "Python",
         "title": "口服多肽超高单日 IOV（78%）经 155h 半衰期每日给药后的稳态波动仿真（Python）",
-        "purposeZh": "用于向高管、医生与 FDA 直观展示单日高变异如何被 155 小时半衰期平抑，以及对比“严格空腹 30 min”与“餐后/过量饮水”的稳态暴露分布。",
-        "code": "import numpy as np\n\nnp.random.seed(42)\nn_days = 60\nke = np.log(2) / 155.0  # elimination rate (/hr), t1/2 = 155 h\ndecay_24h = np.exp(-ke * 24.0)\n\ndef simulate_steady_state(mean_F, iov_cv=0.78, dose_mg=14.0, vd_L=12.0):\n    sigma = np.sqrt(np.log(1 + iov_cv**2))\n    conc = np.zeros(n_days)\n    for d in range(n_days):\n        f_day = mean_F * np.exp(np.random.normal(-0.5 * sigma**2, sigma))\n        prev = conc[d - 1] * decay_24h if d > 0 else 0.0\n        conc[d] = prev + (dose_mg * f_day * 1000.0) / vd_L  # ng/mL\n    ss = conc[35:]  # steady state after ~5 weeks\n    return np.mean(ss), np.std(ss) / np.mean(ss) * 100.0\n\nmean_opt, cv_opt = simulate_steady_state(mean_F=0.007)       # Empty stomach, <=120 mL, >=30 min\nmean_240, cv_240 = simulate_steady_state(mean_F=0.007*0.55)  # 240 mL water (-45%)\nmean_fed, cv_fed = simulate_steady_state(mean_F=0.007*0.08)  # Fed state (-92%)\nprint(f'Optimal Rule: Mean C_ss = {mean_opt:.1f} ng/mL, SS Day-to-Day CV = {cv_opt:.1f}%')\nprint(f'240 mL Water: Mean C_ss = {mean_240:.1f} ng/mL (Drop = {(1-mean_240/mean_opt)*100:.0f}%)')\nprint(f'Fed State:    Mean C_ss = {mean_fed:.1f} ng/mL (Drop = {(1-mean_fed/mean_opt)*100:.0f}%)')"
+        "purposeZh": "模拟 20,000 条独立轨迹，比较第 120 次给药后瞬时浓度。三种情景共用相同随机波动，仅改变平均吸收量。该时点接近稳态，不能直接作周期平均浓度。",
+        "code": "import numpy as np\n\ndecay_24h = np.exp(-np.log(2) * 24 / 155)\n\ndef simulate_steady_state(mean_F, iov_cv=0.78, dose_mg=14.0, vd_L=12.0):\n    # Common random numbers across scenarios, independent inputs across days.\n    rng = np.random.default_rng(42)\n    sigma = np.sqrt(np.log1p(iov_cv**2))\n    conc = np.zeros(20000)\n    for _ in range(120):\n        f_day = mean_F * rng.lognormal(-0.5 * sigma**2, sigma, conc.size)\n        conc = decay_24h * conc + dose_mg * f_day * 1000 / vd_L\n    return conc.mean(), 100 * conc.std(ddof=1) / conc.mean()\n\nmean_opt, cv_opt = simulate_steady_state(0.007)\nmean_240, cv_240 = simulate_steady_state(0.007 * 0.55)\nmean_fed, cv_fed = simulate_steady_state(0.007 * 0.08)\ntheory = 78 * np.sqrt((1 - decay_24h) / (1 + decay_24h))\nassert abs(cv_opt - theory) < 0.5\nassert np.allclose([mean_240 / mean_opt, mean_fed / mean_opt], [0.55, 0.08])\nprint(f'Post-dose Mean C_ss (approx.) = {mean_opt:.1f} ng/mL, CV = {cv_opt:.2f}%, theory = {theory:.2f}%')\nprint(f'240 mL water: {mean_240:.1f} ng/mL, drop = {(1-mean_240/mean_opt)*100:.0f}%')\nprint(f'Fed: {mean_fed:.1f} ng/mL, drop = {(1-mean_fed/mean_opt)*100:.0f}%')\n"
       }
     ],
     "simulatorPreset": {
       "labelZh": "PEP-801 口服多肽 + SNAC 严苛饮水/餐食窗口（高脂餐暴跌至 0.35×）",
-      "targetHintZh": "模拟高脂餐与超量饮水破坏 SNAC 局部缓冲窗导致暴露跌破疗效下限。",
+      "targetHintZh": "网页的高脂餐倍数为 0.35。Python 另用题设进食 0.08、饮水 240 mL 时 0.55 两种情景，均相对标准条件。",
       "params": {
         "tabletFrelVsFfp": 1.0,
         "lowFatFoodFactor": 0.65,

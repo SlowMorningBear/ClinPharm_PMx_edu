@@ -2,9 +2,9 @@
   "id": "C16",
   "order": 16,
   "wave": 3,
-  "titleZh": "ODAC 剂量危机与加速批准撤市警示：当“单臂 MTD 抢跑”遭遇 FDA 16–0 否决与 OS 恶化",
+  "titleZh": "肿瘤药剂量优化与单臂证据的局限",
   "titleEn": "FDA ODAC Dose Crisis & Accelerated Approval Withdrawal: Single-Arm MTD Trap vs Randomized Dose Optimization",
-  "subtitleZh": "某款口服靶向药（PI3K/EGFR 窄治疗窗类型）靠单臂 MTD 拿到高 ORR 却伴随 42% 减量率与累积感染/腹泻毒性——在 FDA 2022 PI3K ODAC（16–0）与 Mobocertinib 撤市阴影下，如何在 EOP2 力挽狂澜？",
+  "subtitleZh": "ONC-215 在最高耐受剂量下有 42% 的患者减量。如何区分血液肿瘤 PI3K 抑制剂的随机证据建议与 Mobocertinib 确证试验未达主要终点的教训？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -32,7 +32,7 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的项目 ONC-215 及 EOP2 内部争论为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "区分 2022 年 PI3K 抑制剂 ODAC 对随机证据的建议与 Mobocertinib 确证试验未达主要终点的结果，理解单臂 ORR 对长期获益和风险的解释边界。",
+    "区分 2022 年 PI3K 抑制剂 ODAC 对随机证据的讨论与 Mobocertinib 确证试验未达主要终点的结果，理解单臂 ORR 对长期获益和风险的解释边界。",
     "学会量化“隐性耐受崩塌”指标（Dose Reduction Rate、Dose Interruption、Relative Dose Intensity、Grade 2 持续毒性与 QTc/感染累积风险），向高管层证明为何 MTD 会摧毁 III 期 OS/PFS。",
     "掌握在 EOP2 阶段联合生物统计与医学设计无缝随机双剂量优化（Seamless Randomized 2-Dose Pick-the-Winner / Phase 2/3）的破局路线。"
   ],
@@ -239,7 +239,7 @@
           "P_{\\text{Gr}\\ge 3\\text{ AE}}：包含迟发性（Cycle 2+）3 级毒性与减量停药驱动的风险概率",
           "\\lambda_{\\text{tox}}, \\lambda_{\\text{disc}}：临床风险惩罚权重（在慢病化抗癌治疗中，早期停药直接侵蚀 PFS 与 OS）"
         ],
-        "interpretationZh": "传统 3+3 MTD 只看 Cycle 1 DLT 等于令 \\lambda_{\\text{disc}} = 0，结果往往选出让确证性 III 期翻车的“伪最佳剂量”。"
+        "interpretationZh": "仅统计首周期 DLT 会遗漏部分迟发毒性，不能等同于拟合了效用函数。网页只扣除严重毒性项，R 另分析六个月减量，二者均未估计早停项。"
       }
     ],
     "codeSnippets": [
@@ -251,8 +251,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "ONC-215 ODAC 警示：高剂量 MTD 高减量率 vs 降阶甜点剂量",
-      "targetHintZh": "对比高剂量强推与降阶优化方案在胃肠道斜率 β_GI=0.30 下的净效用反转。",
+      "labelZh": "独立练习 · 吸收饱和与毒性权重",
+      "targetHintZh": "720 mg 为独立的效用练习起点。R 比较 120 与 160 mg，不能把面板的剂量排序作为 ONC-215 的推荐。",
       "params": {
         "selectedDose_mg": 720,
         "d50Abs_mg": 180,
@@ -283,7 +283,7 @@
         "deliverable": "Phase 3 Integrated Clinical Pharmacology & Dose Modification Plan"
       }
     ],
-    "fdaNegotiationDynamicsZh": "2022 年 4 月 21 日 FDA ODAC 就血液肿瘤 PI3K 抑制剂的获批证据提出建议，16 票赞成、0 票反对、1 票弃权，支持以随机试验评价获益与风险。该建议不能直接推广到所有肿瘤药。Mobocertinib（Exkivity，NDA 215310）于 2021 年获加速批准。其一线确证试验 EXCLAIM-2 未显示相对化疗的 PFS 优效性，企业于 2023 年宣布启动撤市，FDA 于 2024 年撤销批准。仅凭试验结果不能认定早停或高剂量毒性导致 PFS 结果，也不能推断 OS 恶化。",
+    "fdaNegotiationDynamicsZh": "2022 年 4 月 21 日 FDA ODAC 的问题聚焦血液肿瘤 PI3K 抑制剂，讨论毒性、潜在 OS 不利趋势以及是否应要求随机证据。另一个案例是 EGFR 外显子 20 插入突变肺癌。Mobocertinib 在含铂化疗后进展人群中获加速批准。一线 EXCLAIM-2 中两组中位 PFS 均为 9.6 个月，HR 为 1.04（95% CI 0.77–1.39），未证实优效。不能据此认定疗效等同、OS 恶化或毒性是未达主要终点的原因。",
     "relatedPrecedentIds": [
       "P16-PI3K-ODAC-MOBOCERTINIB",
       "P01-SOTORASIB"
@@ -301,7 +301,7 @@
         "objectiveZh": "用 PI3K ODAC 与 Mobocertinib 撤市真金白银的教训，彻底打消“先靠 160 mg 抢 AA 再补课”的幻想",
         "whatToSayEn": "At 160 mg, 42% of patients reduced their dose and 54% interrupted treatment. These groups may overlap. A randomized comparison can tell us whether starting at 120 mg improves tolerability while retaining activity. We should budget for adequate late toxicity follow-up.",
         "whyItWorksZh": "把临床药理合规转化为保护商业 ROI 和避免撤市灾难的金融风控逻辑，高管层极易买单。",
-        "pitfallToAvoidZh": "切勿只说“FDA 指南不让做”，必须亮出我们自己数据里 42% 减量率和 3 倍毒性陡升的硬核事实。"
+        "pitfallToAvoidZh": "说明减量与中断人群可能重叠。毒性优势比为 2.9，不能直接当作风险比。"
       },
       {
         "group": "Biostatistics",
@@ -328,11 +328,12 @@
   "citations": [
     {
       "id": "CIT-C16-1",
-      "title": "FDA ODAC Meeting Materials (April 21, 2022): PI3K Inhibitors in Hematologic Malignancies",
+      "title": "FDA Oncologic Drugs Advisory Committee Meeting, April 21, 2022 — Draft Questions on PI3K Inhibitors",
+      "publisher": "U.S. FDA CDER",
       "sourceType": "FDA_REVIEW",
-      "publisher": "U.S. FDA ODAC / OCE",
       "year": 2022,
-      "url": "https://www.fda.gov/about-fda/oncology-center-excellence/project-optimus"
+      "url": "https://www.fda.gov/media/157760/download",
+      "note": "第 1 页第 2 题询问后续批准是否应有随机证据支持。该文件只列讨论及表决问题。"
     },
     {
       "id": "CIT-C16-2",
@@ -344,11 +345,22 @@
     },
     {
       "id": "CIT-C16-3",
-      "title": "FDA Withdrawal of Approval of EXKIVITY (mobocertinib) Capsules (NDA 215310)",
+      "title": "FDA Withdrawn Cancer Accelerated Approvals — Exkivity (mobocertinib)",
       "sourceType": "FDA_REVIEW",
       "publisher": "U.S. FDA CDER",
       "year": 2024,
-      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/withdrawn-cancer-accelerated-approvals"
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/withdrawn-cancer-accelerated-approvals",
+      "note": "表中列出原加速批准适应症、批准日及撤回日。"
+    },
+    {
+      "id": "CIT-C16-4",
+      "sourceType": "PEER_REVIEWED",
+      "publisher": "Journal of Clinical Oncology",
+      "title": "Jänne PA, Wang BC, Cho BC, et al. First-Line Mobocertinib Versus Platinum-Based Chemotherapy in Patients With EGFR Exon 20 Insertion-Positive Metastatic Non-Small Cell Lung Cancer in the Phase III EXCLAIM-2 Trial. J Clin Oncol. 2025;43(13):1553-1563",
+      "year": 2025,
+      "identifier": "PMID 39879577",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39879577/",
+      "note": "EXCLAIM-2 比较一线 mobocertinib 和含铂化疗，主要终点为独立中心盲评的无进展生存期（PFS）。"
     }
   ],
   "verificationStatus": "VERIFIED",
@@ -361,8 +373,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 2022 年 4 月血液肿瘤 PI3K 抑制剂 ODAC 关于随机证据的讨论与 Mobocertinib 确证试验 EXCLAIM-2 的 PFS 结果。本案的剂量、毒性频率和开发时限为教学设定。",
-        "titleZh": "阻击“单臂 MTD 抢跑”灾难：在 16–0 ODAC 与 Mobocertinib 撤市阴影下逆转 EOP2 危机",
-        "titleEn": "Halting the Single-Arm MTD Rush: Turning Around an EOP2 Crisis Post-PI3K ODAC (16–0) & Exkivity Withdrawal",
+        "titleZh": "从单臂 MTD 队列转向随机剂量比较",
+        "titleEn": "From a Single-Arm MTD Cohort to Randomized Dose Comparison",
         "triggerContextZh": "ONC-215（口服窄治疗窗靶向激酶抑制剂，MTD=160 mg QD）单臂 Phase 1b/2 拿到 36% ORR，董事会强压在 12 个月内借单臂加速批准抢跑竞品。然而 E-R 数据显示 120–160 mg 暴露范围内 未见明确 ORR 梯度，160 mg 却伴随 42% 减量率、54% 中断率与 34% 的 Grade ≥3 腹泻、结肠炎或感染，部分发生较晚（高 AUC 四分位毒性 OR=2.9×）。FDA 在 EOP2 初步意见中直接点名 PI3K 16–0 ODAC 与 Mobocertinib 撤市先例，亮出红牌质疑单臂 MTD 策略。",
         "downstreamCascadeZh": "若只报告单臂 ORR，将难以判断剂量调整、感染、早停和疾病进展对总体获益的影响。需提前规划对照组、停药后随访和死亡原因审查。",
         "involvedGroups": [
@@ -401,8 +413,8 @@
           ]
         },
         "quantitativeDesignSpecZh": "前瞻性 1:1 随机剂量优化队列（N=80–90：120 mg QD 连续 vs 160 mg 间歇节拍，或与少量 160 mg QD 对照锚定），按基线感染风险与既往治疗线数分层；核心决策指标：确证 ORR、C3–C6 累计相对剂量强度（RDI）、晚发 Grade ≥3 腹泻/肺炎发生率、因 AE 永久停药率及模型校正 E-R 安全窗（AUCss vs Grade ≥3 毒性概率 <20%）。",
-        "crossFunctionalAlignmentZh": "临床药理联手注册与生物统计向董事会呈现 Mobocertinib 与 PI3K 撤市的真实财务清零账本，扭转高管短视抢跑冲动；与 FDA OCE 在 EOP2 达成无缝剂量优化 + 确证性随机 III 期并行时间表共识。",
-        "referenceAnchor": "FDA April 2022 PI3K Inhibitor ODAC (16–0 Vote); Mobocertinib (Exkivity, NDA 215310 — EXCLAIM-2 Failure & Withdrawal 2023/2024); FDA Project Optimus Final Guidance (Aug 2024)"
+        "crossFunctionalAlignmentZh": "临床药理、注册与统计团队分别评估剂量优化和确证性研究的证据需求，与审评团队讨论两项研究的衔接时间。",
+        "referenceAnchor": "PI3K ODAC discussion questions (April 2022) / EXCLAIM-2 (PMID 39879577) / FDA withdrawn indications (Exkivity, July 2024)"
       },
       {
         "issueId": "C16-ISS-2",
@@ -590,8 +602,8 @@
       {
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "questionEn": "Given the 42% dose-reduction rate and 34% late Grade ≥3 GI/infection rate at 160 mg QD alongside a flat ORR curve across 120–160 mg, explain why your original single-arm MTD strategy would not repeat the OS detriment seen in the April 2022 PI3K ODAC and Exkivity withdrawal.",
-        "reviewerConcernZh": "FDA OCE 对高减量率单臂 MTD 肿瘤药已实行零容忍政策，核心关切是隐性慢性毒性在无对照单臂中看似“可控”，一旦进入随机 III 期就会以感染死亡和早期停药形式摧毁 OS。",
+        "questionEn": "Given 42% dose reductions and 34% grade ≥3 GI or infectious events at 160 mg QD, how will you compare doses and assess late toxicity and survival? Explain how the PI3K evidence discussion differs from the failure of EXCLAIM-2 to show superior PFS.",
+        "reviewerConcernZh": "PI3K 咨询委员会讨论血液肿瘤中如何用随机证据评价获益与风险。Mobocertinib 确证试验未显示 PFS 优效，不能据此断言 OS 恶化或将结果归因于给药剂量。",
         "rebuttalStrategyZh": "完全认同审评担忧并彻底放弃 160 mg 单臂抢跑：立即呈交前瞻性 1:1 随机剂量/节拍优化方案（120 mg 连续 QD vs 160 mg 4d ON / 3d OFF，N=80–90），展示基于无减量预测 AUC 的 E-R 毒性悬崖、QSP 间歇修复机理、PRO-CTCAE 收集计划，并承诺在 NDA 递交时同步启动含 OS 安全监测边界的全球确证性随机 III 期。",
         "fallbackPlanZh": "若 FDA 要求在随机优化中保留一个精简的 160 mg 连续锚定臂以直接量化毒效对比，或进一步考察 80 mg QD 下限，可在无缝优化前端快速嵌入 15–20 例 80 mg 回填 PD 队列排除欠暴露后收敛至最优双臂。"
       },
@@ -620,7 +632,7 @@
       "cohortsAndSampleSizeZh": "优化阶段 N=90（每臂 n=45），同步附带健康受试者 DDI 锚定子研究（伊曲康唑 n=16 + 强诱导剂 n=16）；确证性全球 III 期 N=400（1:1 随机，本案拟在加速批准 NDA 递交时完成 ≥30% 入组，作为项目进度目标，具体启动要求与 FDA 商定）。",
       "pkSamplingAndBioanalysisZh": "优化阶段采集 C1D1、C1D15（4/3 臂增采 D4 末峰与 D7 谷前）与 C3D1 血浆 PK（LC-MS/MS LLOQ 0.5 ng/mL），于 C1D15 同步采集三联中心阅片 ECG 完善 Garnett C-QTc 模型，并追踪粪钙卫蛋白、免疫亚群、ctDNA 与每周期 PRO-CTCAE 评分。",
       "goNoGoCriteriaZh": "RP2D 锁定判据：中选方案确证 ORR ≥34%、第 1–6 周期累计减量率 ≤15%、晚发 Grade ≥3 腹泻/感染 ≤15%、因 AE 永久停药率 ≤8% 且 PRO-CTCAE 胃肠负担显著优于历史 160 mg MTD；确证性 III 期中期将 OS HR ≥1.08 作为本案触发复核的信号，同时考虑区间、事件成熟度及死亡失衡。预设独立监查与停试规则，不能用点估计排除伤害。",
-      "timelineAndCostImpactZh": "前置 7–8 个月优化阶段（约 $13M）虽略缓初始递交日期，但成功化解 EOP2 红牌与 ODAC 否决风险，且将确证性 III 期 OS 胜率由 ~45% 提升至 >75%，避免重演数亿美元撤市灾难。"
+      "timelineAndCostImpactZh": "本案估计优化阶段增加 7–8 个月、约 1,300 万美元。是否降低确证试验失败风险需另行评估，当前数据不能量化 OS 胜率的提升。"
     }
   }
 }

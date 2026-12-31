@@ -4,8 +4,8 @@ import { expect, it } from 'vitest';
 // The reviewed metadata lives outside the web bundle. No external service is
 // needed in CI. A source change requires checking the corresponding row again.
 const dir = 'docs/reviews/ee9abce/';
-function rows(file: string): Record<string, string>[] {
-  const [head, ...lines] = readFileSync(dir + file + '.tsv', 'utf8').trimEnd().split(/\r?\n/);
+function rows(file: string, folder = dir): Record<string, string>[] {
+  const [head, ...lines] = readFileSync(folder + file + '.tsv', 'utf8').trimEnd().split(/\r?\n/);
   const keys = head.split('\t');
   return lines.map(line => {
     const fields = line.split('\t');
@@ -24,7 +24,7 @@ interface Source {
 interface Item {
   id: string;
   titleZh: string;
-  act3Quantitative?: { simulatorType: string };
+  act3Quantitative?: { simulatorType: string; codeSnippets: { language: string }[] };
   citations: Source[];
 }
 function read(folder: string): Item[] {
@@ -53,8 +53,8 @@ it('covers every active citation ID once across both reviewed tables', () => {
   const pinned = [...papers, ...regulatory].flatMap(r => r.citations.split(' '));
   expect(pinned.sort()).toEqual(sources.map(c => c.id).sort());
   expect(byId.size).toEqual(sources.length);
-  expect(new Set(papers.map(x => x.pmid)).size).toBe(190);
-  expect(new Set(regulatory.map(x => x.url)).size).toBe(142);
+  expect(new Set(papers.map(x => x.pmid)).size).toBe(191);
+  expect(new Set(regulatory.map(x => x.url)).size).toBe(143);
   for (const { citations, ...body } of items) {
     const local = citations.map(c => c.identifier);
     for (const match of JSON.stringify(body).matchAll(/PMID[ :：#]*(\d{6,9})/gi)) {
@@ -132,5 +132,25 @@ it('pairs one bounded scientific claim per case with a citation from that same l
     expect(entry.scope.trim().length, entry.case).toBeGreaterThan(0);
     expect(entry.limit.trim().length, entry.case).toBeGreaterThan(0);
     expect(entry.scope, entry.case).not.toEqual(entry.limit);
+  }
+});
+
+it('links every lesson, downloaded language and source list to the correct simulator review', () => {
+  const folder = 'docs/reviews/a4489df/';
+  const notes = rows('lessons', folder);
+  const simulations = rows('simulators', folder);
+  expect(notes.map(n => n.case).sort()).toEqual(lessons.map(l => l.id).sort());
+  expect(simulations.map(m => m.simulator).sort()).toEqual([...new Set(notes.map(n => n.simulator))].sort());
+  for (const row of notes) {
+    const lesson = lessons.find(l => l.id === row.case)!;
+    const act = lesson.act3Quantitative!;
+    expect(row.simulator).toBe(act.simulatorType);
+    expect(row.language).toBe(act.codeSnippets[0].language);
+    expect(row.citations.split(' ')).toEqual(lesson.citations.map(c => c.id));
+    expect(row.reviewedPoint.trim(), row.case).toBeTruthy();
+  }
+  for (const model of simulations) {
+    expect(model.cases.split(' ')).toEqual(notes.filter(n => n.simulator === model.simulator).map(n => n.case));
+    expect(model.coverage.trim() && model.finding.trim(), model.simulator).toBeTruthy();
   }
 });

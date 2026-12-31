@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "food_formulation_rba",
-    "simulatorTitleZh": "口服吸收动力学（胃排空速率 ka 延迟）对 Cmax、Tmax 与 AUC 分化影响模拟器",
+    "simulatorTitleZh": "制剂与餐态的相对暴露对照",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 峰值变小，面积一定等比例缩小吗？",
@@ -232,7 +232,7 @@
           "\\Delta_{\\max}：首剂或刚升阶时的最大胃排空抑制幅度（可使胃排空半衰期延长 2–4 倍）",
           "k_{\\text{tol}}：GLP-1 受体介导迷走神经胃动力抑制的快速耐受速率（约 4 周显著衰减）"
         ],
-        "interpretationZh": "因为 Cmax 直接按 e^{-k_{el} t_{\\max}} 随 Tmax 延迟呈指数衰减，半衰期越短、越依赖高 Cmax 起效的合用口服药，受 GLP-1 胃排空延迟的冲击就越惨烈！"
+        "interpretationZh": "单次给药的一室模型中，单独降低吸收速率可推迟达峰并降低峰值。若 F 与 CL 不变，总 AUC 不变。代码另设 F 降低，不能将 AUC 下降全部归因于达峰延迟。"
       }
     ],
     "codeSnippets": [
@@ -244,8 +244,8 @@
       }
     ],
     "simulatorPreset": {
-      "labelZh": "GLP-910 胃排空延迟对合用口服药相对吸收/食物窗口干扰",
-      "targetHintZh": "模拟胃排空减慢导致早段暴露偏移与餐态叠加时的宽容边界评估。",
+      "labelZh": "制剂和食物效应练习",
+      "targetHintZh": "面板仅比较假设的相对暴露。胃排空速度对达峰时间和峰浓度的影响需另用下方模型计算。",
       "params": {
         "tabletFrelVsFfp": 0.85,
         "lowFatFoodFactor": 1.4,

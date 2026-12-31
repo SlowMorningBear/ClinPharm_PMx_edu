@@ -70,7 +70,9 @@ export function persistProfile(
     // unreadable string separately, including an empty or truncated file.
     const key = recovering ? ORIGINAL : PREVIOUS;
     const before = db.getItem(key);
-    if (recovering && before !== previous.original) return failure(conflict);
+    // A second tab can change just the backup while the import preview is open.
+    const expected = recovering ? previous.original : previous.backupRaw;
+    if (before !== (expected ?? null)) return failure(conflict);
     const copy = recovering ? previous.raw! : JSON.stringify(previous.profile);
     db.setItem(key, copy);
     let changed = false;

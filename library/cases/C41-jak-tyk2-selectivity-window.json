@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "covalent_to_turnover",
-    "simulatorTitleZh": "口服变构 TYK2 抑制剂靶通路覆盖（Time > IC50/IC90）与脱靶 JAK1/2 选择性安全窗模拟器",
+    "simulatorTitleZh": "共价占有率与可逆抑制的区别",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 两条饱和曲线能否共用一个斜率？",
@@ -214,15 +214,15 @@
           "IC_{50,u}：采用生理相关人体全血离体细胞因子刺激试验（IFNα/IL-23 → TYK2；EPO/GM-CSF → JAK2；IL-2/IL-15 → JAK1/3）测得的游离 IC50",
           "I_{\\text{pathway}}(t)：实时全血通路抑制率；需保证目标 TYK2 平均抑制 >75%–80%，而脱靶 JAK1/2 峰值抑制 <10%–15%（含 DDI 敏感性）"
         ],
-        "interpretationZh": "单看母药体外生化 IC50 比值极易自欺欺人；把母药与活性代谢物全天游离浓度代入人体全血 pSTAT 联合抑制公式，才能精准预判 FDA 审评官眼中你的药物究竟是真·选择性 TYK2 还是“换了马甲的 JAK”！"
+        "interpretationZh": "该式假设两种分子竞争同一位点，游离浓度和效价采用一致的尺度。峰值抑制率的倒数只是本题定义的指标，不能直接确定临床安全窗或警告要求。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
         "title": "母药 + 活性代谢物 M1 24 小时全血 TYK2 vs JAK1/2 选择性覆盖图谱计算（R）",
-        "purposeZh": "对比 6 mg QD 与 12 mg QD（以及合并中效 CYP3A 抑制剂使 M1 翻倍情景）下的 24 小时平均 TYK2 抑制率与峰值 JAK1/2 脱靶抑制率。",
-        "code": "calc_selectivity_window <- function(dose_mg, ddi_m1_fold = 1.0) {\n  t <- seq(0, 24, by = 0.25)\n  # Steady-state unbound plasma concentration profiles (nM) calibrated to 6 mg QD\n  scale <- dose_mg / 6.0\n  cu_p  <- scale * (110 * exp(-0.10 * t) + 18) * (1 - 0.75 * exp(-1.5 * t))\n  cu_m1 <- scale * ddi_m1_fold * (22 * exp(-0.04 * t) + 8)\n\n  # Whole-blood unbound IC50s (nM): Parent highly selective, M1 less selective for JAK1/2\n  tyk2_ratio <- cu_p / 12.0   + cu_m1 / 25.0\n  jak_ratio  <- cu_p / 1600.0 + cu_m1 / 520.0\n\n  inh_tyk2 <- 100 * tyk2_ratio / (1 + tyk2_ratio)\n  inh_jak  <- 100 * jak_ratio  / (1 + jak_ratio)\n\n  data.frame(\n    Scenario = sprintf(\"%d mg QD (M1 DDI x%.1f)\", dose_mg, ddi_m1_fold),\n    Avg_TYK2_Inh_pct = round(mean(inh_tyk2), 1),\n    Max_JAK12_Inh_pct = round(max(inh_jak), 1),\n    Boxed_Warning_Risk = ifelse(max(inh_jak) > 20, \"HIGH (JAK Spillover)\", \"LOW (Clean TYK2 Window)\")\n  )\n}\n\nrbind(\n  calc_selectivity_window(6, 1.0),\n  calc_selectivity_window(6, 2.0),\n  calc_selectivity_window(12, 1.0),\n  calc_selectivity_window(12, 2.0)\n)"
+        "purposeZh": "以独立假设曲线比较两种剂量及 M1 暴露翻倍情景。用梯形积分计算 24 小时平均 TYK2 抑制率，按 15 分钟网格取 JAK1/2 峰值。示例未按患者数据校准。",
+        "code": "calc_selectivity_window <- function(dose_mg, ddi_m1_fold = 1.0) {\n  t <- seq(0, 24, by = 0.25)\n  # Illustrative 24 h profiles (nM) at 6 mg, without enforcing periodic steady state\n  scale <- dose_mg / 6.0\n  cu_p  <- scale * (110 * exp(-0.10 * t) + 18) * (1 - 0.75 * exp(-1.5 * t))\n  cu_m1 <- scale * ddi_m1_fold * (22 * exp(-0.04 * t) + 8)\n\n  # Whole-blood unbound IC50s (nM): Parent highly selective, M1 less selective for JAK1/2\n  tyk2_ratio <- cu_p / 12.0   + cu_m1 / 25.0\n  jak_ratio  <- cu_p / 1600.0 + cu_m1 / 520.0\n\n  inh_tyk2 <- 100 * tyk2_ratio / (1 + tyk2_ratio)\n  inh_jak  <- 100 * jak_ratio  / (1 + jak_ratio)\n\n  data.frame(\n    Scenario = sprintf(\"%d mg QD (M1 DDI x%.1f)\", dose_mg, ddi_m1_fold),\n    Avg_TYK2_Inh_pct = round(sum(diff(t) * (inh_tyk2[-1] + head(inh_tyk2, -1)) / 2) / 24, 1),\n    Max_JAK12_Inh_pct = round(max(inh_jak), 1)\n  )\n}\n\nrbind(\n  calc_selectivity_window(6, 1.0),\n  calc_selectivity_window(6, 2.0),\n  calc_selectivity_window(12, 1.0),\n  calc_selectivity_window(12, 2.0)\n)"
       }
     ],
     "simulatorPreset": {
