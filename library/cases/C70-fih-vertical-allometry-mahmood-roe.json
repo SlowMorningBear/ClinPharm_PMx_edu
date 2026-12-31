@@ -2,9 +2,9 @@
   "id": "C70",
   "order": 70,
   "wave": 13,
-  "titleZh": "多物种清除率外推与指数规则，如何解释方法间的差异",
-  "titleEn": "Vertical Allometry (b > 1.0) in Preclinical-to-Human PK Prediction: Mahmood Rule of Exponents (MLP/BRW) vs Cynomolgus Monkey fu-Corrected Single-Species Scaling",
-  "subtitleZh": "先复算各物种总清除率和异速斜率，再并列比较脑重、猴游离分数及肝细胞外推，保留低清除率情景。人游离分数未进入动物回归，不能解释动物斜率。不同预测相距较大，应核查血浆与全血浓度、肝外清除和物种差异。",
+  "titleZh": "多物种清除率的异速缩放与指数法则",
+  "titleEn": "Multispecies clearance scaling and the rule of exponents",
+  "subtitleZh": "先复算各物种总清除率和异速缩放斜率，再比较按脑重、猴血浆游离分数及肝细胞数据外推的结果，包括低清除率情景。人体游离分数未进入动物回归，无法解释其斜率。还应核对血浆与全血测量值、肝外清除和物种差异。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板另用鼠 10、犬 18、猴 15 mL/min/kg 和人猴游离分数比 1.2。与原案 0.5 的假设分开核对。",
   "learningObjectivesZh": [
-    "按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。",
-    "用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
-    "按低清除情景检查蓄积，按高清除情景核实检测下限。口服给药后优先报告 CL/F。"
+    "按各物种体重将单位体重清除率换算为总清除率（CL）。列出观测值和回归残差，并依次剔除各物种进行敏感性分析。",
+    "用脚本中的脑重参数复算约 54.6 L/h 的清除率估计值，该值高于依据猴血浆游离分数（fu）外推的结果。保留两种情景，复核人血浆蛋白结合数据。",
+    "在低清除率情景下评估药物蓄积，在高清除率情景下核查检测灵敏度。口服给药后优先报告表观清除率（CL/F）。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 3:40 PM EST • Candidate Selection & Pre-IND PK Modeling Review",
     "urgencyTag": "15-Fold Human CL Split",
     "bodyEn": "Team,\n\nWe hit a massive methodological clash while finalizing the human PK and therapeutic dose projection for CRD-410 (oral cardiometabolic small molecule, predominantly hepatic CYP3A4/2C9 cleared, negligible renal excretion, fu_human = 0.015, fu_cyno = 0.030, fu_rat = 0.060, fu_dog = 0.055).\n\nPreclinical IV clearance values are:\n- Rat (0.25 kg): 14 mL/min/kg (0.21 L/hr)\n- Cynomolgus Monkey (5 kg): 12 mL/min/kg (3.60 L/hr)\n- Beagle Dog (10 kg): 26 mL/min/kg (15.6 L/hr)\n\nWhen a junior DMPK scientist ran standard 3-species simple allometry (log CL vs log BW), the fitted exponent came out b = 1.12, extrapolating to a 70 kg human CL of ~185 L/hr — MORE THAN DOUBLE human hepatic blood flow (QH = 87–90 L/hr)! That absurd CL forced the commercial model to project an unfeasible 1,500 mg BID clinical dose and panicked CMC into ordering 50 kg extra API.\n\nMeanwhile, human cryopreserved hepatocyte IVIVE (well-stirred model) predicts human CL = 9.5 L/hr, and cyno single-species scaling (fu-corrected) predicts ~11–14 L/hr. How do we resolve this vertical allometry crisis for our Pre-IND briefing book and lock the real FIH human PK range?",
-    "walkthroughZh": "读信时先核对以下问题。按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
+    "walkthroughZh": "按各物种的体重复算总清除率（CL），检查原始观测点和回归残差。依次去掉一个物种，回归斜率有何变化？按脚本中的脑重参数估计，人体清除率约为 54.6 L/h，高于根据猴血浆游离分数 fu 外推的结果。请保留这两种预测情景，并核对人血浆蛋白结合数据。",
     "assetProfile": [
       {
         "label": "Asset & Elimination Route",
@@ -79,13 +79,13 @@
         "quoteEn": "I know 185 L/hr is physiologically impossible for a liver-cleared drug, so maybe we should just cap the simple allometry output at human liver blood flow (87 L/hr) to stay 'conservative' on efficacy dose?",
         "subtextZh": "DMPK 总监意识到 185 L/hr 不合理，却想草率地直接拿肝血流量 87 L/hr 截断封顶，仍会高估真实人体清除率 6–8 倍。",
         "validConcernZh": "不希望预测出违背生理常识的清除率遭审评专家嘲笑。",
-        "blindSpotZh": "把真实低提取率药物（CL ~ 10–15 L/hr）错判成高提取率血流受限药物（87 L/hr），不仅会令商业剂量虚高 7 倍误杀好药，更会在 FIH 爬坡中因人体真实半衰期比预期长 6 倍而引发致命蓄积毒性！"
+        "blindSpotZh": "把真实低提取率药物（CL ~ 10–15 L/hr）错判成高提取率血流受限药物（87 L/hr），不仅会令商业剂量虚高 7 倍误杀好药，更会在 FIH 爬坡中因人体真实半衰期比预期长 6 倍而引发致命蓄积毒性。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "personaTitle": "VP CMC & Supply Chain",
         "quoteEn": "If human CL is 80–185 L/hr we need 50 kg of GMP API and a 500 mg tablet; if human CL is 10–15 L/hr we only need 6 kg of API and a 50 mg capsule! Tell me which number is real before I sign the CDMO PO.",
-        "subtextZh": "CMC 急需靠谱的人体清除率区间来锁死 GMP 原料药投产规模与 Phase 1 规格梯度。",
+        "subtextZh": "CMC 急需靠谱的人体清除率区间来确定 GMP 原料药投产规模与 Phase 1 规格梯度。",
         "validConcernZh": "多订 44 kg GMP 原料药意味着立刻烧掉 250 万美元与 4 个月排产时间。",
         "blindSpotZh": "缺乏区分「犬种属特异性高清除 + 人血浆高蛋白结合（fu 仅 0.015）」如何制造虚假垂直偏移的 DMPK 机理洞察。"
       },
@@ -93,7 +93,7 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Clinical Development",
         "quoteEn": "Wait — if real human CL is actually 10 L/hr instead of 87 L/hr, then our predicted human AUC at the starting dose will be 8-fold HIGHER than DMPK's table says! That's a huge patient safety risk if we get CL wrong.",
-        "subtextZh": "临床 VP 敏锐意识到：高估人体清除率在 FIH 安全性上恰恰是最危险的（实际人体暴露与半衰期会远超预期）！",
+        "subtextZh": "临床 VP 敏锐意识到：高估人体清除率在 FIH 安全性上恰恰是最危险的（实际人体暴露与半衰期会远超预期）。",
         "validConcernZh": "必须以审慎下限清除率（最慢清除/最高暴露情景）保护健康受试者安全。",
         "blindSpotZh": "需要定量药理将 Mahmood 指数法则（BRW 校正）、食蟹猴 fu 校正单物种缩放与 PBPK 整合为统一可信区间，并在 FIH 方案中配套长采血窗。"
       }
@@ -104,9 +104,9 @@
         "label": "方案 A：直接将三物种朴素异速缩放结果按人体肝血流量上限（QH = 87 L/hr）做生理截断封顶，以此作为 Pre-IND 官方预测人清除率基准，并据此高清除情景提前采购 50 kg GMP 原料药与 500 mg 规格片",
         "summaryZh": "简单粗暴地拿人体肝血流量截断 b=1.12 的失真外推值，完全忽视人血浆高蛋白结合与犬种属特异性高代谢根源。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重高估人体清除率 6–8 倍会导致严重低估 FIH 预测人体暴露与消除半衰期（t1/2），一旦受试者真实 AUC 高出预期 7 倍且 24 小时采血窗根本测不全末端相，极易在 MAD 中引发蓄积毒性与 FDA 质询。",
-        "scientificCritiqueZh": "违背 Mahmood 指数法则与游离清除率（CL_u）缩放原理，把一个低提取率慢清除药物（E_H ~ 0.12）强行伪装成血流受限高清除药物。",
-        "crossFunctionalImpactZh": "不仅白白浪费 250 万美元冗余原料药，更可能因虚高的临床预期剂量令投资委员会误杀高价值管线。"
+        "regulatoryRiskZh": "严重高估人体清除率 6–8 倍会导致严重低估 FIH 预测人体暴露与消除半衰期（t1/2），一旦受试者真实 AUC 高出预期 7 倍且 24 小时采血窗根本测不全末端相，容易在 MAD 中引发蓄积毒性与 FDA 质询。",
+        "scientificCritiqueZh": "违背 Mahmood 指数法则与游离清除率（CL_u）缩放原理，把一个低提取率慢清除药物（E_H ~ 0.12）直接伪装成血流受限高清除药物。",
+        "crossFunctionalImpactZh": "不仅浪费 250 万美元冗余原料药，更可能因虚高的临床预期剂量令投资委员会误杀高价值管线。"
       },
       {
         "id": "OPT_B",
@@ -122,7 +122,7 @@
         "label": "方案 C：彻底弃用全部动物体内 PK 数据（大鼠、食蟹猴与比格犬），单凭人冻存肝细胞体外 IVIVE 测得的 9.5 L/hr 作为唯一点估计提交 Pre-IND，且不再设定预测不确定性区间与实时 PK 纠偏门控",
         "summaryZh": "走向另一极端，完全放弃食蟹猴单物种校正与多物种体内校验，孤注一掷押宝单一体外肝细胞点估计。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "人肝细胞 IVIVE 存在普遍系统低估趋势（常低估 2–5 倍），完全抛弃大动物体内校验而仅交单一 IVIVE 点估计，在 Pre-IND 审评中极易被质疑缺乏跨方法互证与敏感性边界。",
+        "regulatoryRiskZh": "人肝细胞 IVIVE 存在普遍系统低估趋势（常低估 2–5 倍），完全抛弃大动物体内校验而仅交单一 IVIVE 点估计，在 Pre-IND 审评中容易被质疑缺乏跨方法互证与敏感性边界。",
         "scientificCritiqueZh": "虽侥幸避开了 b=1.12 陷阱，却丧失了食蟹猴 fu 校正单物种缩放的体内外互证（IVIVE-Allometry Concordance）校验网，一旦存在肝外代谢或主动摄取转运体将无从察觉。",
         "crossFunctionalImpactZh": "导致 CMC 规格范围定得过窄（若真实人 CL 为 25 L/hr 将面临高剂量缺药），且无法说服毒理和审评团队对动物体内数据的信心。"
       },
@@ -131,7 +131,7 @@
         "label": "方案 D：为拉低异速缩放指数 b，直接将比格犬高清除率数据从数据库删除，仅保留大鼠与食蟹猴两点做简单直线外推，也不对人/猴 2 倍血浆蛋白结合差异（fu = 0.015 vs 0.030）做任何游离清除校正",
         "summaryZh": "采用无机制说明的「删点凑数」且忽略人/猴 2 倍 fu 偏移，以 2 个物种强行拟合双参数幂函数。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "无科学依据随意剔除 GLP 毒理种属（比格犬）数据属严重选择性报告，FDA/EMA 审评一旦比对非临床药代模块即刻触发诚信质疑与补充发补。",
+        "regulatoryRiskZh": "无科学依据剔除 GLP 毒理种属比格犬的数据，可能引发选择性报告质疑。应向 FDA/EMA 说明全部种属数据和分析取舍。",
         "scientificCritiqueZh": "仅用 2 个物种拟合 2 参数异速方程零自由度，对大鼠实验误差极度敏感；且忽略人 fu 比食蟹猴低 2 倍，依然会把人体总清除率系统高估约 2 倍。",
         "crossFunctionalImpactZh": "削弱团队定量公信力，且在 FIH 实测暴露高于预测 2 倍时引发不必要的 SRC 紧急暂停。"
       }
@@ -307,21 +307,21 @@
         "objectiveZh": "用机理与文献先例说服 DMPK 团队摒弃「按肝血流量截断朴素缩放」的粗糙做法",
         "whatToSayEn": "Please confirm the weight-normalized versus total clearance units before reviewing the interspecies fit.",
         "whyItWorksZh": "按各物种体重得到总 CL，给出原始点、回归残差及删去单物种后的敏感性。",
-        "pitfallToAvoidZh": "不要把犬高清除数据悄悄删掉，必须用体外犬肝细胞代谢物鉴定解释清楚犬特异性代谢根源。"
+        "pitfallToAvoidZh": "保留犬高清除率数据，通过犬肝细胞体外代谢物鉴定评估是否存在种属特异性代谢。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "objectiveZh": "为 CMC 提供可落地的 API 采购规模与模块化剂量规格方案",
         "whatToSayEn": "Do not size manufacturing batches from a single projection while clearance estimates still disagree.",
         "whyItWorksZh": "用脚本的脑重参数得约 54.6 L/h，明显高于猴 fu 外推量。分别保留两种情景并检查人血浆结合数据。",
-        "pitfallToAvoidZh": "切忌只给 CMC 一个死板的单点预测剂量（如只做 50 mg 固定片），必须预留 2–3 倍人体清除率不确定性弹性。"
+        "pitfallToAvoidZh": "向 CMC 提供覆盖人体清除率 2–3 倍不确定性的剂量情景，避免仅凭单点预测就只开发 50 mg 片剂。"
       },
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "向临床 MD 解释为何要按 8 L/hr 最慢清除情景配置 120 小时采血窗与审慎 MAD 蓄积预期",
         "whatToSayEn": "Use the low and high clearance scenarios to plan sampling. Oral data will initially identify apparent clearance.",
         "whyItWorksZh": "按低清除情景检查蓄积，按高清除情景核实检测下限。口服给药后优先报告 CL/F。",
-        "pitfallToAvoidZh": "不要按大鼠 3 小时短半衰期去设计人体 24 小时采血窗，否则 AUC 外推占比 >40% 数据直接作废。"
+        "pitfallToAvoidZh": "不能仅按大鼠 3 小时的半衰期确定人体 24 小时采血窗。若外推 AUC 占比 >40%，应评估估计值的可靠性并考虑延长采样。"
       }
     ],
     "workplaceTemplate": {
@@ -339,8 +339,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 UCN-01 垂直异速偏移与 α1-酸性糖蛋白（AGP）种属特异性高亲和力结合真实临床惨痛先例（Tang & Mayersohn, J Clin Pharmacol 2006, PMID 16554445）。",
-        "titleZh": "人血浆 α1-酸性糖蛋白（AGP）极高亲和力结合导致 UCN-01 式 50 倍人体清除率高估",
-        "titleEn": "Human-Specific High-Affinity AGP Binding Risks UCN-01-Like Extreme Vertical Allometry",
+        "titleZh": "人 α1-酸性糖蛋白结合较强能否解释清除率预测值为实测值的 50 倍？",
+        "titleEn": "Could tight binding to human α1-acid glycoprotein explain a 50-fold overprediction of clearance as in UCN-01?",
         "triggerContextZh": "CRD-410 为弱碱性小分子，超滤复测发现其在人血浆中主要结合于 α1-酸性糖蛋白（AGP，fu = 0.015），且当血药浓度超过 5 µM 时 AGP 结合位点可能趋于饱和（fu 陡增至 0.08）。若动物（大鼠/犬）AGP 亲和力极低，人体真实清除率不仅比动物预测低 10 倍，且在高剂量爬坡时还会因 AGP 饱和出现非线性游离暴露暴增！",
         "downstreamCascadeZh": "若未在 Pre-IND 测绘浓度依赖性蛋白结合曲线，低剂量 SAD 会测出超长半衰期（类似 UCN-01 的数周半衰期），而高剂量一旦冲破 AGP 饱和点，游离浓度与清除率同时剧变，临床爬坡彻底失控。",
         "involvedGroups": [
@@ -351,7 +351,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "在 0.05–50 µM 宽浓度范围内测定人血浆 AGP 饱和结合曲线后，PBPK 能否提前预警哪个 FIH 剂量队列会触及蛋白结合饱和拐点？",
-          "clinicalBurdenSavedZh": "提前识别非线性蛋白结合红线，避免高剂量队列突发游离浓度暴增与 UCN-01 式半衰期灾难。",
+          "clinicalBurdenSavedZh": "尽早识别非线性蛋白结合，评估高剂量时游离暴露是否超比例增加，以及是否可能出现类似 UCN-01 的半衰期异常延长。",
           "residualRiskZh": "炎症或心血管急性期患者 AGP 水平可波动 2–3 倍，须在 Phase 1b/2 同步监测个体 AGP 浓度与实测 fu。"
         },
         "miniDecision": {
@@ -386,9 +386,9 @@
         "stage": "Pre-IND / FIH",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "源自 FDA 2006 Exploratory IND 指南在极端人体 PK 预测不确定性（>5 倍分裂）下的 Phase 0 微剂量降风险实战路径。",
-        "titleZh": "若人肝细胞 IVIVE 与食蟹猴缩放仍存在 5 倍以上残留分歧，是否应先跑 Phase 0 微剂量（≤100 µg）？",
-        "titleEn": "Deploying FDA Exploratory IND (Phase 0 Microdosing) When IVIVE and Allometry Diverge >5-Fold",
+        "provenanceBasisZh": "本例假设不同方法预测的人体 PK 相差 >5 倍，参考 FDA 2006 年探索性 IND 指南，评估 Phase 0 微剂量研究能否减少不确定性。",
+        "titleZh": "人体肝细胞数据存在不确定性时，是否先开展不超过 100 µg 的 0 期微剂量研究？",
+        "titleEn": "Should a phase 0 microdose of ≤100 µg precede escalation when human hepatocyte and monkey predictions differ more than fivefold?",
         "triggerContextZh": "假设在备选系列分子筛选中，两个候选化合物的异速缩放与肝细胞 IVIVE 出现 6 倍无法调和的分歧（直接决定能否实现 QD 给药），而开展完整 28 天双种属 GLP 毒理需耗时 7 个月、耗资 $3.5M。管理层询问能否借 FDA 2006 Exploratory IND（eIND）快速在 6 名健康人中测出真实人体清除率与半衰期。",
         "downstreamCascadeZh": "若盲目投入 $3.5M 做完完整 GLP 毒理进入标准 FIH 后才发现人体半衰期仅 1.5 小时无法成药，将造成巨大的时间与资本沉没。",
         "involvedGroups": [
@@ -409,7 +409,7 @@
               "id": "OPT_A",
               "label": "直接用传统 100 mg 口服大剂量开展 Phase 0，跳过 GLP 毒理以同时观察临床疗效",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "严重违反 FDA 2006 Exploratory IND 红线（微剂量严格上限 ≤100 µg 且无药理意图），FDA 绝对禁止且会立刻驳回 IND。"
+              "rationaleZh": "该剂量超出 FDA 2006 年探索性 IND 指南中小分子微剂量研究的适用范围（≤100 µg，且无意产生药理效应）。较高剂量需要另行论证，并提供相应非临床依据。"
             },
             {
               "id": "OPT_B",
@@ -421,7 +421,7 @@
               "id": "OPT_C",
               "label": "按 FDA 2006 eIND 指南开展 14C 标记（AMS 检测）或超敏 LC-MS/MS 静脉微剂量（≤100 µg）研究（N=6），直接测定绝对人体全身清除率 CL 与 Vss，并结合 PBPK 校正治疗剂量非线性吸收后锁定最优分子",
               "verdict": "OPTIMAL",
-              "rationaleZh": "静脉微剂量完美避开肠道溶解度/首过饱和干扰，用极简毒理包与 6 名志愿者在 10 周内一锤定音获取真实人体绝对 CL 与半衰期！"
+              "rationaleZh": "静脉微剂量给药可绕开肠道溶出与首过效应。在有适当非临床依据的前提下，可考虑用 10 周在 6 名志愿者中估算微剂量下的人体系统清除率和半衰期。外推前需评估剂量依赖性。"
             }
           ]
         },
@@ -435,8 +435,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于心血管代谢长半衰期药物在 FIH SAD/MAD 转换中因采血窗不足与分布相误判引发的经典定量药理失误。",
-        "titleZh": "FIH Cohort 1 实测人末端半衰期长达 42 小时，原定 48 小时采血窗致 AUC_inf 外推占比达 45%",
-        "titleEn": "Unexpected 42-Hour Human Terminal Half-Life Causes 45% AUC_inf Extrapolation in 48-Hour SAD Window",
+        "titleZh": "首队列终末半衰期为 42 小时，48 小时的采样窗口是否足够？",
+        "titleEn": "The first cohort has a 42-hour terminal half-life. A 48-hour sampling window leaves 45% of AUC extrapolated",
         "triggerContextZh": "本情景中首队列 CL 为 11 L/h、Vss 为 650 L，估计终末半衰期约 42 h。多室模型下不能直接用 Vss/CL 推算终末半衰期。若按单指数近似，48 h 后剩余面积约为 45%，提示应延长采样。每 24 h 给药的同相位稳态蓄积比约为 3.06，需用多次给药数据核验。20% 是常用诊断参考，不能据此判定整项研究无效。",
         "downstreamCascadeZh": "若不立刻拉长后续 SAD 采血窗并重算 MAD 稳态蓄积与达稳时间（需 5×t1/2 ≈ 9 天），不仅 SAD 关键 PK 参数不可靠，MAD 还会因未达稳态即停药而低估真实长期毒性。",
         "involvedGroups": [
@@ -483,8 +483,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于低清除 CYP2C9/3A4 慢代谢心血管小分子在 Phase 1/2 中常见的基因多态性与强抑制剂暴露放大级联（参考 Mavacamten 先例与 ICH M12）。",
-        "titleZh": "低清除率（11 L/hr）与 CYP2C9 贡献占比 65% 叠加，CYP2C9*3/*3 慢代谢者半衰期暴增至 120 小时",
-        "titleEn": "Low Intrinsic Clearance Coupled with 65% CYP2C9 fm Drives 3-Fold Exposure Surge in CYP2C9 PMs",
+        "titleZh": "清除率为 11 L/h、CYP2C9 贡献为 65% 时，哪些因素可能延长半衰期？",
+        "titleEn": "Could clearance of 11 L/h and a 65% CYP2C9 contribution extend the half-life to 120 hours in CYP2C9*3/*3 poor metabolizers?",
         "triggerContextZh": "体外反应表型（Reaction Phenotyping）确认 CRD-410 约 65% 经 CYP2C9 代谢、35% 经 CYP3A4 代谢。MAD 队列中 1 名意外入组的 CYP2C9*3/*3 慢代谢受试者稳态 AUC 暴增 2.9 倍、末端半衰期拉长至 115 小时，直接逼近食蟹猴 NOAEL 暴露上限！",
         "downstreamCascadeZh": "若未在 Phase 1b/2 之前通过 PBPK 量化 CYP2C9 基因型与强 CYP3A4 抑制剂叠加暴露风险，关键临床试验中慢代谢心血管患者将频发过量毒性，甚至被迫像 Mavacamten 那样背负严苛 REMS 管控！",
         "involvedGroups": [

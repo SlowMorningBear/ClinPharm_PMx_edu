@@ -2,9 +2,9 @@
   "id": "C87",
   "order": 87,
   "wave": 14,
-  "titleZh": "免疫激动抗体首次人体研究，区分细胞因子效应与受体占有率",
-  "titleEn": "Agonist mAb (CD28 / 4-1BB / CD40) FIH Starting Dose: TGN1412 Lesson, Solid-Phase & Whole-Blood CRA, and MABEL 10% Activation Anchor",
-  "subtitleZh": "核对交联条件下的人源细胞因子反应和受体占有率，解决两种反算量的冲突，再评估受试人群与哨兵观察。CRA EC10 为 0.12 µg/mL，对应 0.36 mg。10% 占有率的反算量仅 0.040 mg。细胞效应百分数与受体占有百分数不能互换。",
+  "titleZh": "激动性抗体首次人体试验中的细胞因子反应与受体占有率",
+  "titleEn": "Cytokine response and receptor occupancy in a first-in-human agonist antibody study",
+  "subtitleZh": "原案中，交联条件下人源细胞因子释放试验的 EC10 为 0.12 µg/mL，按中心室容积换算为 0.36 mg。10% 受体占有率对应 0.040 mg。两种百分比含义不同。选择人群和哨兵观察期前，先解释两者的差异，并与面板的 EC20 练习区分。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板按 EC20、清除率和 24 小时作情景换算，未计算 CRA、输注峰值或占有率。原案用中心容积另算。",
   "learningObjectivesZh": [
     "比较不同人源测定中交联条件及供体变异，核实游离药浓度与功能终点。",
-    "用独立的浓度与 KD 估计区间复算占有率。10% 占有率和 CRA EC10 对应的量相差九倍。",
-    "重新论证初始暴露及纳入人群，不把 0.35、1 和 3 mg 归为低占有率加速队列。"
+    "根据独立估计的浓度和 KD 复算受体占有率，解释为何 10% 占有率与 CRA EC10 对应的剂量相差九倍。",
+    "重新评估初始暴露和入组条件，判断 0.35、1 和 3 mg 是否属于适合加速递增的低占有率剂量。"
   ],
   "act1Trigger": {
     "artifactType": "FDA_IR",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 4:10 PM EST • 30 Days Prior to Planned IND Filing",
     "urgencyTag": "Pre-IND Hold Risk",
     "bodyEn": "Sponsor,\n\nWe reviewed your Pre-IND briefing package proposing a First-in-Human (FIH) starting dose of 0.5 mg/kg IV (35 mg flat in a 70 kg adult) for AGN-401, an Fc-enhanced anti-CD40 agonist monoclonal antibody, derived by applying a 60-fold safety factor to the cynomolgus monkey 4-week GLP NOAEL of 30 mg/kg.\n\nFDA Preliminary Comments:\n1. Agonistic mAbs targeting immune costimulatory receptors carry high risk for severe cytokine release syndrome (CRS) not reliably predicted by NHP toxicology alone. Your aqueous-phase human PBMC assay showed minimal cytokine release up to 100 ug/mL, but you did NOT submit immobilized (solid-phase) or FcgammaRIIB-expressing B-cell/endothelial co-culture CRA data.\n2. Internal exploratory data in your own appendix indicate that dry-coated solid-phase human whole-blood CRA triggered IFN-gamma and IL-6 elevation with an EC20 of 0.25 ug/mL (~1.7 nM), and CD40 receptor occupancy (RO) reaches >80% at 0.5 mg/kg (predicted Cmax ~12 ug/mL) — nearly 50-fold above your solid-phase CRA EC20!\n3. Please re-derive the FIH starting dose using a Minimum Anticipated Biological Effect Level (MABEL) approach anchored to your most sensitive relevant human in vitro functional assay (targeting <=10-20% biological activation), clarify healthy volunteer vs patient population selection, and incorporate mandatory sentinel dosing and real-time PK/cytokine stopping rules to avoid a Clinical Hold upon IND submission.",
-    "walkthroughZh": "读信时先核对以下问题。比较不同人源测定中交联条件及供体变异，核实游离药浓度与功能终点。用独立的浓度与 KD 估计区间复算占有率。10% 占有率和 CRA EC10 对应的量相差九倍。",
+    "walkthroughZh": "比较各项人源功能测定的交联条件和功能终点，评估供体差异及游离药物浓度对结果的影响。根据独立估计的浓度与 KD 范围复算受体占有率。为什么细胞因子释放试验（CRA）的 EC10 与 10% 受体占有率所对应的剂量相差九倍？",
     "assetProfile": [
       {
         "label": "Asset & Mechanism",
@@ -79,14 +79,14 @@
         "quoteEn": "Our 4-week GLP study in cynomolgus monkeys was spotless up to 30 mg/kg with zero cytokine storm and mild reversible B-cell margination. Dry-coated solid-phase CRA is notoriously artificial and hyper-sensitive — if we anchor FIH to 0.12 ug/mL, we'll start at microgram levels and add 18 months to Phase 1!",
         "subtextZh": "非临床毒理 VP 迷信食蟹猴 GLP 阴性报告，认为固相干包被 CRA 假阳性过高，不愿接受 100 倍下调起始剂量。",
         "validConcernZh": "固相干包被确实可能因抗体变性产生非生理性高密度交联，导致过度保守的假阳性信号，拖慢早期爬坡节奏。",
-        "blindSpotZh": "忽视了食蟹猴 FcγRIIB 交联亲和力比人低 8 倍且猴免疫系统对人源 CD40 激动信号存在显著低估（正如 TGN1412 中猴效应记忆 T 细胞缺失 CD28），单纯依赖液相 PBMC 绝对过不了 FDA 审查！"
+        "blindSpotZh": "本案食蟹猴 FcγRIIB 交联亲和力比人低 8 倍，猴实验可能低估人体 CD40 激动效应。TGN1412 研究中猴效应记忆 T 细胞缺乏 CD28 的经验提示要考虑种属差异。仅凭液相 PBMC 数据可能难以充分回应 FDA 的疑问。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "Executive Medical Director, Early Immunology",
         "quoteEn": "We initially planned a fast Healthy Volunteer SAD study in 8 weeks, but if FDA classifies AGN-401 as a high-risk agonist, can we still dose healthy volunteers at a micro-MABEL dose, or should we pivot directly to patients with sentinel dosing and accelerated early escalation?",
         "subtextZh": "临床负责人担心超低 MABEL 起点若叠加传统 3+3 队列将耗费十几个无效队列，迫切需要兼顾受试者安全与爬坡效率的方案架构。",
-        "validConcernZh": "健康志愿者没有任何临床获益，绝不能承受严重 CRS 风险；而肿瘤或难治性免疫患者则不能长期滞留在无药效的超低剂量队列。",
+        "validConcernZh": "健康志愿者没有任何临床获益，不应承受严重 CRS 风险；而肿瘤或难治性免疫患者则不能长期滞留在无药效的超低剂量队列。",
         "blindSpotZh": "未充分利用「前 2–3 个超低 MABEL 队列采用单患者/加速半对数递增 + 强制 48 小时哨兵观察 + 达 RO>20% 后切入标准多例队列」的混合爬坡机制。"
       },
       {
@@ -112,7 +112,7 @@
         "label": "方案 A：坚持以食蟹猴 30 mg/kg GLP NOAEL 为主依据，将毒理安全系数从 60 倍加大至 150 倍定出 0.2 mg/kg（14 mg）起始剂量，并在 IND 回复中论证液相 PBMC 阴性结果比固相干包被更符合生理微环境",
         "summaryZh": "仍在传统毒理 NOAEL 框架内仅做安全系数微调，拒绝按最敏感人源功能实验建立 MABEL 起点。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "14 mg 静注首剂人体 Cmax 仍高达 ~4.7 μg/mL（高于固相/共培养 CRA EC20 近 19 倍，CD40 RO >75%），FDA 审评组几乎 100% 在 IND 第 30 天下达 Clinical Hold。",
+        "regulatoryRiskZh": "首次静注 14 mg 的预测 Cmax 约 4.7 μg/mL，约为固相或共培养 CRA EC20 的 19 倍，CD40 RO >75%。在 IND 最初 30 天审评期内可能引发临床暂停。",
         "scientificCritiqueZh": "忽略了食蟹猴 FcγRIIB 亲和力低 8 倍的系统性物种偏差，且液相 PBMC 缺乏交联微环境，在免疫激动剂中已多次被证明呈致命假阴性（TGN1412 液相试验同样阴性）。",
         "crossFunctionalImpactZh": "虽短期迎合了毒理团队对原始数据的辩护，却直接招致 IND 暂停、被迫停工补做完整 CRA 并重修方案，反耗 6–9 个月。"
       },
@@ -151,14 +151,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 极小的药理量怎样读？",
-        "instructionZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。用 EC20 0.05 nM、敏化比 15 的预设读出 MABEL，保留小数点后的零。记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。",
+        "instructionZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。按预设 EC20 0.05 nM、敏化比 15 读取 MABEL 剂量（mg）。注意保留小数点与首个非零数字之间的所有零。记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。",
         "takeawayZh": "模型以一个浓度代表药理效应。大倍差不能用来重建某次历史事件，也不能预测细胞因子释放。",
         "task": {
           "id": "C87-E1",
           "simulatorType": "fih_starting_dose_translator",
           "startZh": "载入本案参数。保留高风险激动生物药、食蟹猴 30 mg/kg、分子量 150000 Da 和 CL 0.015 L/h。",
           "stepsZh": [
-            "用 EC20 0.05 nM、敏化比 15 的预设读出 MABEL，保留小数点后的零。",
+            "按预设 EC20 0.05 nM、敏化比 15 读取 MABEL 剂量（mg）。注意保留小数点与首个非零数字之间的所有零。",
             "记录 MRSD 左值。把 SF 从 10 改到 60，再看 MRSD 和 MABEL。"
           ],
           "checks": [
@@ -348,8 +348,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 TGN1412 临床细胞因子风暴复盘与固相/全血 CRA 机制验证研究（Suntharalingam et al., NEJM 2006, PMID 16908486；Stebbings et al., J Immunol 2007, PMID 17709549）。",
-        "titleZh": "液相 PBMC 细胞因子释放试验出现假阴性，掩盖 FcγR 交联驱动风暴风险",
-        "titleEn": "Aqueous-Phase PBMC CRA False Negative Masking FcgammaR-Driven Cytokine Storm",
+        "titleZh": "外周血单个核细胞悬液试验阴性，能否排除 Fcγ 受体交联介导的细胞因子释放？",
+        "titleEn": "Could a negative PBMC suspension assay miss cytokine release driven by Fcγ receptor cross-linking?",
         "triggerContextZh": "临床前外包 CRO 仅提交了标准 96 孔板液相 PBMC 细胞因子检测，结果显示直至 100 μg/mL 均无 IL-6/TNF-α 升高。然而将同一批次 AGN-401 置于 FcγRIIB 共培养体系或湿包被微孔板后，10 例供体中有 8 例在 0.25 μg/mL 即触发 >15 倍 IFN-γ 与 IL-6 飙升。",
         "downstreamCascadeZh": "液相试验阴性可能源于交联条件不足。若据此提高起点，可能低估首剂细胞因子释放风险，应先比较不同试验体系的敏感性与生理相关性。",
         "involvedGroups": [
@@ -370,7 +370,7 @@
               "id": "OPT_A",
               "label": "承认液相体系对交联型激动剂存在结构性假阴性，以生理相关 FcγRIIB 细胞共培养及湿包被 CRA 的敏感供体 EC10–EC20 锚定 MABEL 并完整递交全套阴/阳性对照数据",
               "verdict": "OPTIMAL",
-              "rationaleZh": "直击激动单抗依赖体内 FcγR 交联激活的核心药理机制，既排除液相假阴性又避免粗糙干包被变性伪影，是 FDA/EMA 公认的黄金 CRA 实践（Finco et al. 2014）。"
+              "rationaleZh": "评估 FcγR 介导的交联，有助于发现液相试验可能漏检的激动型抗体活性。判读细胞因子释放试验时，也应控制直接包被导致的变性伪影（Finco 等，2014）。"
             },
             {
               "id": "OPT_B",
@@ -396,8 +396,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高风险激动单抗 FIH 人群选择与伦理审查实践及 EMA 2017 FIH 指南推演。",
-        "titleZh": "激动单抗 FIH 究竟入组健康志愿者（HV）还是免疫/肿瘤患者？",
-        "titleEn": "Healthy Volunteers vs Patients Population Selection for Agonist mAb FIH",
+        "titleZh": "激动型抗体首次人体研究应选择健康志愿者、免疫疾病患者还是肿瘤患者？",
+        "titleEn": "Should an agonist antibody first be studied in healthy volunteers or in patients with immune disorders or cancer?",
         "triggerContextZh": "临床运营希望在健康志愿者（HV）中开展 SAD 以在 4 个月内完成全部 6 个剂量组入组；但伦理委员会与安全部担忧：AGN-401 具有不可逆免疫放大潜力且伴随 B 细胞边缘化/血小板一过性下降，健康人无任何临床获益，是否允许入组 HV 产生激烈争议。",
         "downstreamCascadeZh": "若盲目在 HV 中爬升至高激活剂量触发重度 AE，将被立即勒令停试重开患者队列；而若从 0.35 mg 极微剂量起就全部入组难治患者，又面临让患者长期暴露于无药效剂量层的伦理指责。",
         "involvedGroups": [
@@ -424,13 +424,13 @@
               "id": "OPT_B",
               "label": "评估目标适应症风险获益：若属高风险肿瘤/免疫激活机制，直接采用患者人群入组，同时对前 2–3 个超低 MABEL 队列实施单患者/小队列加速半对数滴定并允许患者在确认安全后队列内递升（Intra-Patient Escalation）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "既彻底规避让健康人承担高风险免疫激动毒性的伦理红线，又通过加速滴定与队列内递增大幅减少停留在亚治疗剂量的患者人数，是现代免疫激动剂 FIH 标杆设计！"
+              "rationaleZh": "纳入患者可避免让健康志愿者承担高风险免疫激动作用。设定安全审查和停药规则后，加速滴定与队列内递增有望减少患者停留在低于有效水平剂量的时间。"
             },
             {
               "id": "OPT_C",
               "label": "先在健康志愿者中只做一针 0.35 mg 单剂量留观，然后关闭试验重新申报一份全新的患者 Phase 1b IND",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "0.35 mg 处于极低浓度区极可能大部分时间点低于定量下限（BLQ），无法完整刻画 PK，再重起炉灶拆成两项试验白白浪费 6–8 个月。"
+              "rationaleZh": "0.35 mg 下多数时点的浓度可能低于定量下限（BLQ），难以充分描述 PK。若拆成两项试验，预计还需 6–8 个月。"
             }
           ]
         },
@@ -444,8 +444,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自免疫激动剂与 TCE 单抗超低 MABEL 起始剂量下生物分析 LLOQ 不足与管壁吸附丢失的真实临床药理痛点。",
-        "titleZh": "0.35 mg 超低 MABEL 剂量下血药浓度逼近 LLOQ 且输液袋发生非特异性吸附",
-        "titleEn": "Near-LLOQ Plasma Exposure & IV Bag Adsorption Loss at 0.35 mg MABEL Dose",
+        "titleZh": "按 MABEL 推算的 0.35 mg 剂量下，如何测量接近定量下限的浓度并评估输液袋吸附？",
+        "titleEn": "Measuring exposure near the LLOQ and assessing infusion bag adsorption at a 0.35 mg MABEL-based dose",
         "triggerContextZh": "当起始剂量从 35 mg 降至 0.35 mg 时，预期首剂 Cmax 仅 0.12 μg/mL（120 ng/mL），而原定常规单抗 ELISA 方法的定量下限（LLOQ）为 50 ng/mL，导致给药 48 小时后血药浓度即大面积 BLQ；更致命的是 CMC 模拟稀释试验发现：在 250 mL 生理盐水袋中配制 0.35 mg（仅 1.4 μg/mL）时，未加表面活性剂稀释液会令 45% 单抗吸附在 PVC 输液管壁上！",
         "downstreamCascadeZh": "若未提前发现管壁吸附，实际进入首例患者体内的剂量虚低近半，制造虚假安全错觉；随后剂量爬升至 3–9 mg 管壁吸附饱和时，实际递送剂量会突然跳升近 2 倍引发意外毒性突袭！",
         "involvedGroups": [
@@ -466,19 +466,19 @@
               "id": "OPT_A",
               "label": "维持现有 50 ng/mL ELISA 与生理盐水稀释，在方案中注明前两个低剂量队列「仅供安全性观察、不纳入 PK 建模」",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "白白丢弃低剂量非线性 TMDD 关键窗口，且未能消除 45% 管壁吸附在后续队列突然饱和引发的暴露跳升隐患。"
+              "rationaleZh": "该方案会损失低剂量下判断 TMDD 的关键信息。起始条件下管壁吸附比例为 45%，若后续剂量使吸附趋于饱和，实际暴露仍可能突然升高。"
             },
             {
               "id": "OPT_B",
               "label": "把配药体积强行缩减至 5 mL 注射器快速静脉推注（Bolus），以减少接触管壁表面积",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "对高风险免疫激动剂改用快速静推会令瞬间局部峰值浓度急剧放大，严重违背慢速输注控峰与及时停泵止损的安全铁律。"
+              "rationaleZh": "快速静推可能升高局部峰浓度，且出现反应时难以及时中断给药。对这类免疫激动剂，缓慢输注更便于控制峰值和及时停泵。"
             },
             {
               "id": "OPT_C",
               "label": "由 CMC 开发含 0.02% 聚山梨酯 80/缓冲液的专用静脉稀释稳定剂（回收率校验 95–105%）配合低吸附输液管路，同时将生物分析升级为高敏电化学发光法（LLOQ ≤ 1–5 ng/mL）联合全血 RO 实时互证",
               "verdict": "OPTIMAL",
-              "rationaleZh": "从药剂学与生物分析双端彻底堵死 MABEL 微剂量「打不准、测不到」的经典工业界暗坑，确保每一步爬坡均建立在真实可审计暴露之上！"
+              "rationaleZh": "在按 MABEL 推算的低剂量下，同时核查给药系统回收率和检测灵敏度。每次递增都应有可追溯的实际给药量和实测暴露依据。"
             }
           ]
         },
@@ -492,8 +492,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 CD40 / 4-1BB 等免疫激动剂临床中普遍存在的「钟形激活曲线（Bell-Shaped Dose-Response）」与高剂量耗竭现象。",
-        "titleZh": "爬坡至高剂量出现 CD40 激活「钟形下折」：不必盲目追逐 MTD",
-        "titleEn": "Bell-Shaped Agonist Activation at High Dose: Abandoning Classic MTD Pursuit",
+        "titleZh": "高剂量下 CD40 活化减弱对继续递增剂量有何启示？",
+        "titleEn": "What does a decline in CD40 activation at higher doses imply for pursuing an MTD?",
         "triggerContextZh": "Phase 1 爬坡顺利推进至 9 mg 与 20 mg 后，外周血 PD 生物标志物显示：9 mg 时 CD86+ 活化 B 细胞与 CXCL10 趋化因子达峰值（CD40 RO ≈ 60%），但升至 20 mg（RO > 90%）后活化信号反而回落 35% 且伴随更深的一过性血小板减少与转氨酶轻度升高。",
         "downstreamCascadeZh": "若临床按传统肿瘤 3+3 思维继续强推至 35 mg 或 60 mg 寻找 MTD，不仅会诱发严重肝毒/CRS，更会落入激动剂「受体超饱和交联解耦（Hook Effect）」的低效高毒区间。",
         "involvedGroups": [

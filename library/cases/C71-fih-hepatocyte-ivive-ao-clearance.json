@@ -2,9 +2,9 @@
   "id": "C71",
   "order": 71,
   "wave": 13,
-  "titleZh": "肝细胞 IVIVE 与醛氧化酶清除，如何核查低估风险",
-  "titleEn": "Hepatocyte IVIVE Underprediction & Aldehyde Oxidase (AO / Non-CYP) Clearance Trap: Why Rodents and Dogs Catastrophically Mislead Human PK and FIH Dosing",
-  "subtitleZh": "暂缓原预测，核查 AO 对代谢和难溶产物的贡献，再按暴露与毒理覆盖结果决定是否保留候选物。胞质蛋白与肝细胞有不同放大因子。若肝细胞已保留 AO，补入完整胞质清除会重复计数。",
+  "titleZh": "肝细胞体外到体内外推中醛氧化酶清除的低估风险",
+  "titleEn": "Why hepatocyte assays may underestimate aldehyde oxidase clearance",
+  "subtitleZh": "先核查醛氧化酶（AO）的代谢贡献和难溶性产物，再根据暴露与毒理覆盖情况判断是否保留候选物。胞质蛋白和肝细胞应使用各自的换算因子。若肝细胞仍保留部分 AO 活性，直接加上全部胞质清除率会重复计入这部分贡献。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板的 0.65 是经验增量系数，CLint 乘以 1+2.2×0.65，不能读成实测 fm,AO 或尿液结晶概率。",
   "learningObjectivesZh": [
-    "核查由母体消失和产物形成得到的证据能否共同支持 AO 介导。",
-    "对照尿中预期浓度和溶解度范围，核查动物是否形成同一代谢物。",
-    "若快清除或代谢物风险无法排除，分别评估原候选物与结构不同的后备分子。"
+    "评估母药浓度下降和代谢物生成两方面的证据能否共同支持醛氧化酶（AO）参与代谢。",
+    "比较代谢物的预期尿液浓度与溶解度范围，核查毒理学研究所用动物能否生成同一代谢物。",
+    "如仍不能排除药物快速清除或代谢物毒性，分别评价原候选药物与结构不同的后备分子。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 11:15 AM EST • Pre-IND DMPK Quality Gate",
     "urgencyTag": "Non-CYP AO Failure Risk",
     "bodyEn": "Leadership,\n\nWe are 6 weeks from filing the ONC-715 IND (oral aza-heterocyclic kinase inhibitor for solid tumors). Standard discovery ADME looked like a dream:\n- Rat CL = 16 mL/min/kg, Beagle Dog CL = 5 mL/min/kg (very low!), and Human Liver Microsomes (+NADPH) showed almost ZERO turnover (CL_int < 5 uL/min/mg).\n- Based on Rat + Dog allometry and naive hepatocyte IVIVE (CL_int,u = 15 uL/min/10^6 cells), our draft Pre-IND briefing book predicts a pristine human CL of 8–10 L/hr, F = 75%, and a projected Phase 2 dose of 100 mg QD.\n\nHOWEVER, because medicinal chemistry blocked CYP sites by inserting an unsubstituted pyrimidine/quinoline ring, our biotransformation specialist ran an opportunistic Human Liver Cytosol (HLC, no NADPH) check yesterday — and ONC-715 vanished with t1/2 = 12 minutes, forming an insoluble C2-oxo lactam metabolite (M1) that was COMPLETELY ABSENT in Beagle Dogs and barely detectable in Rats!\n\nThis has the exact molecular and species signature of an Aldehyde Oxidase (AO) trap (like SGX523, FK3453, and BIBX1382). If we file this IND as-is using Dog as our non-rodent tox species and 8 L/hr for FIH dosing, what happens in patients — and what must we do right now?",
-    "walkthroughZh": "读信时先核对以下问题。核查由母体消失和产物形成得到的证据能否共同支持 AO 介导。对照尿中预期浓度和溶解度范围，核查动物是否形成同一代谢物。",
+    "walkthroughZh": "比较母药消失和代谢物形成两方面的证据。除醛氧化酶（AO）介导的代谢外，是否还有其他合理解释？核查毒理研究所用动物能否形成相同代谢物，并比较该代谢物的预期尿中浓度与溶解度范围。",
     "assetProfile": [
       {
         "label": "Asset & Structural Alert",
@@ -77,9 +77,9 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "VP Oncology Discovery",
         "quoteEn": "Wait — our board bonus is tied to filing this IND next month! Isn't human liver cytosol an artificial broken-cell system? Maybe intact human hepatocytes are right and clinical clearance will still be ~10 L/hr!",
-        "subtextZh": "早期研发 VP 面临年底 IND 里程碑考核，企图用「破碎胞质人工伪影」自我安慰并强行闯关。",
+        "subtextZh": "早期研发 VP 面临年底 IND 里程碑考核，企图用「破碎胞质人工伪影」自我安慰并直接闯关。",
         "validConcernZh": "延期 IND 或更换临床前候选化合物将冲击公司年度管线里程碑与股价预期。",
-        "blindSpotZh": "完全忽视人冻存肝细胞对 AO 底物存在普遍 3–10 倍系统低估（Zientek 2010；Wood 2017），以及当年 SGX523 同样是比格犬毒理干干净净、一进人体 Phase 1 却立刻爆发不可逆肾小管结晶衰竭的血泪教训！"
+        "blindSpotZh": "完全忽视人冻存肝细胞对 AO 底物存在普遍 3–10 倍系统低估（Zientek 2010；Wood 2017），以及当年 SGX523 同样是比格犬毒理干干净净、一进人体 Phase 1 却立刻爆发不可逆肾小管结晶衰竭的血泪教训。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -94,7 +94,7 @@
         "personaTitle": "Oncology Phase 1 Medical Lead",
         "quoteEn": "Even if M1 were benign, if real human CL is 65 L/hr instead of 8 L/hr and oral bioavailability collapses to 15%, our 100 mg tablets will be totally sub-therapeutic and we'll waste 18 months escalating to 2,000 mg/day!",
         "subtextZh": "肿瘤临床负责人算清了时间账：带着 8 倍清除率错判硬进 FIH，远比现在花 4 周核查清楚赔得更惨。",
-        "validConcernZh": "绝不能把注定曝光不足或潜藏急性肾结晶毒性的半成品推给晚期肿瘤患者。",
+        "validConcernZh": "不应把注定曝光不足或潜藏急性肾结晶毒性的半成品推给晚期肿瘤患者。",
         "blindSpotZh": "需要明确「如何用已知 AO 临床探针（如 Carbazeran/Zoniporide）把胞质半衰期 12 分钟精确标定为真实人体清除率与首过生物利用度」。"
       }
     ],
@@ -104,7 +104,7 @@
         "label": "方案 A：按原定 6 周倒计时如期递交 IND，将人肝胞质快速代谢标注为非生理破碎体系探索发现，坚持以大鼠/犬异速缩放与朴素肝细胞 IVIVE 得出的 8.5 L/hr 推进 FIH，待肿瘤患者入组后再看实测暴露",
         "summaryZh": "掩耳盗铃强闯 IND，赌人体内 AO 活性不如体外高、且赌难溶氧化代谢物 M1 不会像 SGX523 那样损伤肾小管。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "极大概率在 FIH 早期爆发不可预测的急性肾结晶/器官毒性（重演 SGX523 惨剧），或因人体清除率暴涨至 60+ L/hr 导致口服暴露归零、被迫尴尬退市重做。",
+        "regulatoryRiskZh": "可能在 FIH 早期爆发不可预测的急性肾结晶/器官毒性（重演 SGX523 惨剧），或因人体清除率明显升高至 60+ L/hr 导致口服暴露归零、被迫尴尬退市重做。",
         "scientificCritiqueZh": "明知比格犬 AOX1 缺失且人肝胞质 12 分钟代谢殆尽仍无视，彻底背离现代 DMPK 非 CYP 清除与 MIST 安全防线。",
         "crossFunctionalImpactZh": "为了保住 6 周后的短期 IND 里程碑，亲手把整个肿瘤管线推入 2 年失败深渊与患者安全丑闻。"
       },
@@ -113,7 +113,7 @@
         "label": "方案 B：小幅延后 IND 递交但不做 AO 抑制表型或探针标定，仅将人肝细胞预测清除率乘以经验系数 3 倍（调整为 25 L/hr）更新临床方案，同时保持原大鼠与比格犬 28 天 GLP 毒理包不变继续报批",
         "summaryZh": "试图靠拍脑袋乘个经验系数搪塞过去，既未查明真实 AO 清除占比，更未解决比格犬零覆盖难溶代谢物 M1 的毒理盲区。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "未能确认 M1 在人体与非啮齿类动物中的覆盖比，且 AO 底物在人体的真实提取率常高达 0.7–0.9（远超 25 L/hr 拍脑袋估计），FDA 毒理审评仍会针对比格犬种属相关性发补。",
+        "regulatoryRiskZh": "尚未确认 M1 在人体和非啮齿类中的覆盖关系。若人体 AO 底物提取率达 0.7–0.9，应重新核对 25 L/hr 的清除率估计，并说明比格犬的种属相关性。",
         "scientificCritiqueZh": "缺乏雷洛昔芬选择性 AO 抑制确证与临床探针标定回归（Zientek 2010 经验标尺），预测人体 CL 仍偏离真值数倍。",
         "crossFunctionalImpactZh": "既耽误了申报节奏，又没解决根本科学隐患（高首过清除 + M1 肾毒风险），落得两头空。"
       },
@@ -131,7 +131,7 @@
         "label": "方案 D：为规避肝脏醛氧化酶首过消除，放弃口服给药途径而直接将 ONC-715 改为每日三次连续静脉滴注，同时沿用现有大鼠与比格犬 28 天 GLP 毒理报告直接向 FDA 申报静脉给药 FIH IND",
         "summaryZh": "企图通过改静脉给药绕开口服首过效应，却忽视全身循环依然经肝脏 AO 飞速清除且静脉同样狂产难溶 M1 毒理零覆盖。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "静脉给药后药物流经肝脏依然会被高活性 AO 快速转化为难溶代谢物 M1（SGX523 毒性源自循环中 M1 经肾排泄结晶），比格犬依然零覆盖，FDA 绝不会豁免 M1 毒理覆盖！",
+        "regulatoryRiskZh": "静脉给药后仍可能在肝脏经 AO 生成难溶的 M1。SGX523 的经验提示需关注肾排泄时结晶的风险。比格犬未覆盖 M1，仅改变给药途径不足以支持豁免毒理评估。",
         "scientificCritiqueZh": "高肝提取率（CL ~ 65 L/hr）即使静脉给药半衰期也极短（<2 小时），每日三次连续输注对实体瘤小分子靶向药毫无临床竞争力。",
         "crossFunctionalImpactZh": "毁掉产品商业定位，且未能解除非啮齿类毒理种属失效与肾毒隐患。"
       }
@@ -142,16 +142,16 @@
     "simulatorTitleZh": "人体清除率外推与 AO 假设增量",
     "guidedExperimentsZh": [
       {
-        "title": "实验 1 · AO 占比会等比例放大清除率吗？",
-        "instructionZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。把 AO 占比改为 0，记录卡片左值和右值。将 AO 占比改为 0.75，再读右值并与左值比较。检查放大倍数能否达到四倍。",
-        "takeawayZh": "工具用 1 + 2.2 × AO 占比放大内在清除项，再经过肝血流模型。情景输出不能当作实测人体真值。",
+        "title": "实验 1 · 清除率会随 AO 情景系数成比例变化吗？",
+        "instructionZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。将 AO 情景系数设为 0，记录卡片左侧的 IVIVE 结果和右侧的 AO 情景结果。将 AO 情景系数改为 0.75，用更新后的右侧清除率除以左侧清除率，判断比值是否达到 4。",
+        "takeawayZh": "模型先将内在清除项乘以 1 + 2.2 × AO 情景系数，再考虑肝血流限制。该系数是演示假设，不能解释为实测的 AO 代谢占比。",
         "task": {
           "id": "C71-E1",
           "simulatorType": "human_pk_ivive_allometry",
           "startZh": "载入本案参数。保留人肝细胞 CL_int,u 为 14 µL/min/10⁶ 细胞，读取「肝细胞 IVIVE vs AO 情景」。",
           "stepsZh": [
-            "把 AO 占比改为 0，记录卡片左值和右值。",
-            "将 AO 占比改为 0.75，再读右值并与左值比较。检查放大倍数能否达到四倍。"
+            "将 AO 情景系数设为 0，记录卡片左侧的 IVIVE 结果和右侧的 AO 情景结果。",
+            "将 AO 情景系数改为 0.75，用更新后的右侧清除率除以左侧清除率，判断比值是否达到 4。"
           ],
           "checks": [
             {
@@ -174,22 +174,22 @@
             }
           ],
           "rubricZh": [
-            "无 AO 时两者相等。",
+            "情景系数为 0 时，两种估计相同。",
             "改到 0.75 时约为原来的 1.92 倍，未达四倍。"
           ]
         }
       },
       {
         "title": "实验 2 · 内在清除提高十倍，肝清除也提高十倍吗？",
-        "instructionZh": "载入本案参数。将 AO 占比固定为 0.75，模型的肝血流量设定为 90 L/h。人肝细胞 CL_int,u 先设 5，记录 IVIVE 和 AO 情景两个 CL。把同一输入改为 50 µL/min/10⁶ 细胞。重新记录，比较相对增幅及与 90 的距离。",
+        "instructionZh": "载入本案参数，将 AO 情景系数固定为 0.75。模型假设肝血流量为 90 L/h。把人肝细胞 CL_int,u 设为 5 µL/min/10⁶ 细胞，记录 IVIVE 和 AO 情景下的清除率。将 CL_int,u 调至 50 µL/min/10⁶ 细胞，再读两项。比较相对增幅，以及各自距肝血流上限 90 L/h 还有多远。",
         "takeawayZh": "高提取时血流限制更明显。模型没有肠道代谢或完整吸收过程，不能把肝提取率直接解释为总口服生物利用度。",
         "task": {
           "id": "C71-E2",
           "simulatorType": "human_pk_ivive_allometry",
-          "startZh": "载入本案参数。将 AO 占比固定为 0.75，模型的肝血流量设定为 90 L/h。",
+          "startZh": "载入本案参数，将 AO 情景系数固定为 0.75。模型假设肝血流量为 90 L/h。",
           "stepsZh": [
-            "人肝细胞 CL_int,u 先设 5，记录 IVIVE 和 AO 情景两个 CL。",
-            "把同一输入改为 50 µL/min/10⁶ 细胞。重新记录，比较相对增幅及与 90 的距离。"
+            "把人肝细胞 CL_int,u 设为 5 µL/min/10⁶ 细胞，记录 IVIVE 和 AO 情景下的清除率。",
+            "将 CL_int,u 调至 50 µL/min/10⁶ 细胞，再读两项。比较相对增幅，以及各自距肝血流上限 90 L/h 还有多远。"
           ],
           "checks": [
             {
@@ -314,7 +314,7 @@
         "group": "Clinical Development (MD)",
         "objectiveZh": "协助肿瘤临床负责人理解即使没有肾毒，AO 导致的高个体变异（CV >100%）也会拖垮肿瘤量效优化",
         "whatToSayEn": "Human cytosol data suggest that aldehyde oxidase could contribute substantially to clearance. The projected drop in oral bioavailability from 75% to about 20% is a scenario. We should test sensitivity to donor variability and first-pass extraction before choosing between candidates.",
-        "whyItWorksZh": "将非 CYP 清除变异与肿瘤团队高度关切的 Project Optimus 剂量优化难度绑定，迅速达成止损共识。",
+        "whyItWorksZh": "说明非 CYP 清除变异如何增加 Project Optimus 框架下剂量优化的难度，与肿瘤团队商定停止开发的条件。",
         "pitfallToAvoidZh": "不要把讨论局限在单次清除率高低，务必点出人群 AO 巨大变异与无法用常规 CYP 抑制剂挽救的痛点。"
       }
     ],
@@ -333,9 +333,9 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Wood, Houston & Hallifax (DMD 2017, PMID 28887366) 对全球大样本大鼠及人肝细胞 IVIVE 系统低估机理的权威实证研究。",
-        "titleZh": "即便切换至零 AO 后备分子 ONC-715F，人冻存肝细胞 IVIVE 仍普遍系统低估真实清除率 3 倍",
-        "titleEn": "Systematic 3-Fold Underprediction of CYP Clearance in Human Cryopreserved Hepatocyte IVIVE",
-        "triggerContextZh": "团队成功换代至零 AO 代谢的 ONC-715F（纯 CYP3A4 清除），人冻存肝细胞实测游离 CL_int,u = 28 µL/min/10^6 cells，直接代入 Well-Stirred 方程预测人体清除率仅 14 L/hr；但历史内部同系列高脂溶性化合物显示，肝细胞常规 IVIVE 普遍比真实人体清除率低估 3–4 倍（源于细胞膜非搅拌水层、蛋白介导摄取效应与酶活衰减）。",
+        "titleZh": "改用 ONC-715F 后，肝细胞体外外推的清除率为何仍可能只有人体实测值的三分之一？",
+        "titleEn": "Why might hepatocyte IVIVE still underpredict human clearance threefold after switching to ONC-715F with no AO metabolism?",
+        "triggerContextZh": "本例 ONC-715F 由 CYP3A4 清除，未检出 AO 贡献。冻存人肝细胞实测 CL_int,u = 28 µL/min/10^6 cells，代入充分搅拌模型得到预测人体清除率 14 L/h。既往同系列高脂溶性化合物的实测清除率为常规肝细胞 IVIVE 预测值的 3–4 倍。可排查非搅拌水层、蛋白介导摄取及酶活衰减的影响。",
         "downstreamCascadeZh": "若忽视肝细胞 IVIVE 的普遍系统低估（尤其在中等至高清除率化合物），轻信 14 L/hr 点估计会导致低估临床所需 API 与有效剂量；而若过度盲目放大又会高估安全窗。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -355,7 +355,7 @@
               "id": "OPT_A",
               "label": "直接用未校正的原始肝细胞 IVIVE 预测值（14 L/hr）作为唯一人体参数，忽略文献公认的系统低估偏差",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "Wood et al. (2017) 证实未校正人肝细胞在高/中清除区间系统低估 3–5 倍，不做回归修正极易严重低估人体真实清除率与高剂量爬坡需求。"
+              "rationaleZh": "Wood 等（2017）讨论了肝细胞 IVIVE 的系统性局限。本例需核查中高清除率区间可能存在的 3–5 倍低估，并在规划剂量递增前验证回归校正方法。"
             },
             {
               "id": "OPT_B",
@@ -380,9 +380,9 @@
         "stage": "Pre-IND / FIH",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "源自 SGX523 真实临床惨痛教训（Diamond et al., DMD 2010, PMID 20421447）：人/猴 AO 生成极难溶 2-喹啉酮致急性肾结晶衰竭。",
-        "titleZh": "若保留轻度 AO 代谢占比（fm_AO ≈ 25%），如何防范人独有难溶氧化代谢物触发肾小管结晶与 MIST？",
-        "titleEn": "Guarding Against Insoluble AO Metabolite Nephrotoxicity and FDA MIST When Residual fm_AO = 25%",
+        "provenanceBasisZh": "Diamond 等（DMD 2010，PMID 20421447）报道人和猴的 AO 可将 SGX523 转化为难溶的 2-喹啉酮代谢物。结晶沉积是解释急性肾毒性的可能机制。",
+        "titleZh": "假设醛氧化酶代谢占约 25%，难溶的人体特有代谢物会带来肾脏风险吗？",
+        "titleEn": "With about 25% AO metabolism, could a poorly soluble human-specific metabolite cause renal crystals or warrant MIST evaluation?",
         "triggerContextZh": "某些氮杂环肿瘤药即使经过结构修饰仍残留 20–30% 醛氧化酶代谢占比，在人体循环中生成水溶性极差（<5 µg/mL）的 2-氧代代谢物 M1，且主要经肾脏滤过排泄。团队需界定在什么阈值下必须补做食蟹猴 28 天 GLP 毒理并在 FIH 中加密监测肾功能。",
         "downstreamCascadeZh": "若人循环中 M1 占总药物相关暴露超过 10%（FDA MIST 红线）或尿液浓缩 50 倍后超过 M1 饱和溶解度，将在高剂量 SAD/MAD 突发不可逆急性肾损伤（AKI）。",
         "involvedGroups": [
@@ -415,7 +415,7 @@
               "id": "OPT_C",
               "label": "只要血肌酐在基线正常范围内，就不需要在 FIH 检测血浆与尿液中 M1 代谢物浓度",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "血肌酐是极其滞后的肾损指标（肾功能丢失 50% 以上才明显升高），且不测 M1 暴露无法在早期确认是否触发 FDA 10% MIST 门槛。"
+              "rationaleZh": "血肌酐变化可滞后于肾损伤。肾功能下降 50% 仅为本例情景，不能视为肌酐升高的固定阈值。需测定 M1 暴露，才能结合 FDA MIST 的 10% 参考值判断其占比。"
             }
           ]
         },
@@ -429,8 +429,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自人源化肝嵌合小鼠（FRG/PXB）与 FDA Phase 0 微剂量联用验证人特异性非 CYP 代谢的前沿转化药理实践（Hutzler et al. 2013, PMID 23231678）。",
-        "titleZh": "食蟹猴与人 AO 底物选择性仍有差异时，如何巧用嵌合人源化肝小鼠提前确认体内人 AO 清除？",
-        "titleEn": "Using Chimeric Humanized-Liver Mice (FRG/PXB) When Monkey vs Human AO Selectivity Diverges",
+        "titleZh": "人和猴的醛氧化酶活性不同时，肝脏人源化小鼠能否帮助估计人体清除率？",
+        "titleEn": "Can mice with humanized livers clarify human AO clearance when monkey and human substrate selectivity differ?",
         "triggerContextZh": "对于部分特殊嘧啶杂环底物，即便食蟹猴表达 AOX1，其底物催化效率仍可能比人低 3–5 倍（例如历史分子 FK3453 与某些 AOX1 多态性底物）。临床前团队需在投入 $3M GLP 毒理之前，验证体外人肝胞质预测是否会在完整活体肝脏中重演。",
         "downstreamCascadeZh": "若盲目假定食蟹猴总能 100% 代表人 AO 活性，在极少数猴低人高底物上仍可能在 FIH 首战遭遇清除率意外翻车。",
         "involvedGroups": [
@@ -477,9 +477,9 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于非 CYP 醛氧化酶药物在肿瘤患者临床合用强 AO 抑制剂（如雷洛昔芬、氯丙嗪、雌二醇等）与高人群变异的实战管理需求。",
-        "titleZh": "肿瘤 FIH 患者群中 AO 表达个体变异高达 8 倍，且伴随用药含潜在强 AO 抑制剂",
-        "titleEn": "8-Fold Inter-Individual Human AO Variability & Unrecognized Non-CYP DDI Risks in Oncology FIH",
-        "triggerContextZh": "对于确有必要推进至 FIH 的部分 AO 贡献药物（如 fm_AO = 40%），肿瘤临床团队熟悉 CYP3A4 强抑制剂禁用清单（酮康唑、利福平），却完全漏掉了强效临床 AO 抑制剂（如雷洛昔芬、吩噻嗪类抗精神病药、部分雌激素受体调节剂），且患者肝转移灶会进一步剧烈改变肝胞质 AO 活性！",
+        "titleZh": "醛氧化酶表达量相差 8 倍与合并用药抑制的潜在影响",
+        "titleEn": "Eightfold variability in AO expression and possible inhibition by concomitant drugs in a first-in-human oncology study",
+        "triggerContextZh": "若需推进部分经醛氧化酶（AO）清除的候选药物进入 FIH（如 fm_AO = 40%），除核对 CYP3A4 抑制剂（如酮康唑）和诱导剂（如利福平）外，还应评估雷洛昔芬、吩噻嗪类药物及其他雌激素受体调节剂对 AO 的抑制是否有临床意义。肝转移也可能影响肝细胞质 AO 活性。",
         "downstreamCascadeZh": "若 FIH 方案仅管控 CYP DDI 而漏管 AO 抑制剂及肝功能分级，将导致部分患者暴露意外暴增 2–3 倍发生突发性 DLT，混淆 MTD/RP2D 判定。",
         "involvedGroups": [
           "Clinical Development (MD)",

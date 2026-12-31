@@ -2,9 +2,9 @@
   "id": "C112",
   "order": 112,
   "wave": 14,
-  "titleZh": "肾功能与肝功能不全基础定标：Cockcroft-Gault CLcr vs eGFR、fe 肾排占比、Child-Pugh 分级与基础减量换算",
-  "titleEn": "Foundations of Renal and Hepatic Impairment Dosing: Cockcroft-Gault CLcr vs eGFR, Renal Fraction (fe), Child-Pugh Staging, and Dose Scaling",
-  "subtitleZh": "心血管代谢小分子新药 CARD-112 即将开展肾损与肝损专项临床药理研究并拟定 USPI 减量表：其原形尿排占比 fe = 0.62，轻中度肝损时白蛋白下降致血浆游离分数 fu 从 0.05 升至 0.08！临床团队纠结该用 Cockcroft-Gault 还是 CKD-EPI 2021 无种族 eGFR 分组，更险些按「肾损 50% 就减半剂量」的粗暴口算定标——如何一步步打通器官功能不全基础定量闭环？",
+  "titleZh": "肾功能与肝功能不全时的分组和剂量调整",
+  "titleEn": "Kidney and liver impairment studies and dose adjustment",
+  "subtitleZh": "CARD-112 经尿液以原形排出的比例为 0.62。轻中度肝功能不全时，白蛋白降低，血浆游离分数从 0.05 升至 0.08。比较用 Cockcroft–Gault 公式和不含种族变量的 CKD-EPI 2021 公式分组的差异。肾功能下降 50% 是否足以支持剂量减半？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的心血管代谢小分子药物 CARD-112 及其肾损/肝损专项研究定标场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "厘清 Cockcroft-Gault 肌酐清除率（CLcr，单位 mL/min）与 CKD-EPI 2021 无种族公式估算肾小球滤过率（eGFR，单位 mL/min/1.73m²）的本质差异，并掌握 FDA 2024 肾损终稿指南对「BSA 去标准化（绝对 mL/min）」与现代 eGFR 优先分层的最新定标规则。",
-    "熟练运用肾排占比 fe（Fraction Excreted Unchanged in Urine）与 Rowland-Tozer / Giusti-Hayton 基础方程推算不同肾功能分层下的清除率衰减因子 Q 与匹配目标暴露的精准减量系数，破除「eGFR 减半 = 剂量减半」的直觉谬误。",
-    "理解 Child-Pugh 评分。结合肝提取率、结合程度与样本时点解释总暴露及游离暴露，核对 FDA 2026 年草案中关于测量和豁免理由的讨论。"
+    "区分 Cockcroft–Gault 肌酐清除率（mL/min）与不含种族变量的 2021 CKD-EPI 公式估算的 eGFR（mL/min/1.73 m²）。查阅 FDA 2024 年肾功能损害指南，核对分层方法及按个体体表面积换算绝对 GFR 的方法。",
+    "用尿原形排泄分数 fe 和 Rowland–Tozer 或 Giusti–Hayton 关系式估算剩余清除率占比 Q 及匹配目标暴露的剂量调整系数，解释为何 eGFR 减半未必需要剂量减半。",
+    "结合 Child–Pugh 评分、肝提取率、蛋白结合程度和采样时间解读总暴露及游离暴露，核对 FDA 2026 年草案对测量方法和豁免依据的讨论。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Mon 10:15 AM EST • Phase 1 Organ Impairment Protocol Review",
     "urgencyTag": "Organ Impairment Foundations",
     "bodyEn": "Hi ClinPharm Team,\n\nWe are finalizing the dedicated renal and hepatic impairment protocols for CARD-112 (100 mg QD oral small molecule, renal unchanged excretion fe = 0.62, hepatic CYP3A4/UGT clearance = 0.38, plasma protein binding = 95% [fu = 0.05], safety ceiling 2.0x steady-state unbound AUC).\n\nTwo quick questions before protocol lock on Wednesday:\n1. Our site investigators are split: half want to enroll the renal study using legacy Cockcroft-Gault CLcr (mL/min), while nephrology advisors insist on CKD-EPI 2021 race-free eGFR (mL/min/1.73m2). Can we just use raw BSA-indexed eGFR as reported by the lab and tell doctors to cut the dose by 50% whenever eGFR drops by 50%?\n2. In our pilot hepatic cohort (Child-Pugh B), total plasma AUC only rose 1.35x, so Clinical Dev proposed 'No dose adjustment needed in moderate hepatic impairment.' However, DMPK just noticed serum albumin dropped from 4.2 to 2.9 g/dL and measured fu increased from 0.05 to 0.08! Does that actually change our labeling call?\n\nPlease walk the team through the exact FDA 2024 renal and hepatic calculation logic!",
-    "walkthroughZh": "心血管代谢小分子 CARD-112（标准剂量 100 mg QD）有 62% 通过肾脏原形排泄（fe = 0.62）、38% 经肝脏代谢清除，且属高血浆蛋白结合药（结合率 95%，正常游离分数 fu = 0.05），安全上限为稳态游离暴露的 2.0 倍。方案定稿前同时出现两个经典基础难题：① 肾损研究究竟用传统 Cockcroft-Gault 还是 CKD-EPI 2021 无种族 eGFR？直接套用检验科输出的 BSA 标准化 eGFR 并且「eGFR 减半就减半给药」到底错在哪里？② 中度肝损（Child-Pugh B）患者总暴露仅上升 1.35 倍看似安全，但伴随低白蛋白血症 fu 从 0.05 漂移至 0.08 后，真实活性游离暴露 AUCu 竟然暴涨了 2.16 倍（已突破 2.0 倍安全天花板）！本案将手把手打通器官功能不全临床药理的四大基础底座。",
+    "walkthroughZh": "CARD-112 的参照方案为每日一次 100 mg。总清除中，原形药经肾排泄占 62%（fe = 0.62），肝脏代谢占 38%。血浆蛋白结合率为 95%，正常游离分数 fu 为 0.05。本例将参照人群稳态游离暴露的 2.0 倍设为上限。先比较 Cockcroft–Gault 公式与不含种族变量的 2021 CKD-EPI 公式。若直接使用检验报告中按体表面积标准化的 eGFR，并在 eGFR 减半时将剂量也减半，可能出现什么问题？再单独评估 Child–Pugh B 组。总暴露为参照组的 1.35 倍，低白蛋白血症使 fu 从 0.05 升至 0.08。请复核游离 AUC 比值 2.16 的计算过程，并与 2.0 的上限比较。此处使用案例数据，模拟器中的游离分数滑块仅影响重度肾功能损害和重度肝功能损害两组。",
     "assetProfile": [
       {
         "label": "Asset & Standard Dose",
@@ -79,14 +79,14 @@
         "personaTitle": "Associate Medical Director",
         "quoteEn": "Total AUC only increased by 35% in Child-Pugh B! Clinicians hate complicated unbound exposure math—can we just put 'no dose adjustment' for moderate hepatic impairment and use a simple 1:1 rule for renal eGFR?",
         "subtextZh": "临床医生偏爱直观简洁的说明书规则，习惯盯着「总浓度 AUC」和「按肾功能同比打折」的经验口诀，忽视了非肾清除缓冲（1 - fe）和游离药物驱动药效/毒性的本质。",
-        "validConcernZh": "说明书减量阶梯若设计得过于繁琐（例如分出 5 个零碎剂量规格），一线医生难以记忆且易处方出错。",
-        "blindSpotZh": "忽视了两个致命定量事实：① 只要 fe = 0.62 < 1.0，肾功能跌至 50% 时总清除率只下降 31%（非 50%），盲目减半会造成严重剂量不足；② 在肝损白蛋白骤降时，总 AUC 仅涨 1.35× 掩盖了游离 AUCu 实涨 2.16× 的毒性越界！"
+        "validConcernZh": "若说明书设置过多减量档位（如 5 种规格），医生难以记忆，处方出错的风险也会增加。",
+        "blindSpotZh": "忽视了两个致命定量事实：① 只要 fe = 0.62 < 1.0，肾功能跌至 50% 时总清除率只下降 31%（非 50%），盲目减半会造成严重剂量不足；② 在肝损白蛋白骤降时，总 AUC 仅涨 1.35× 掩盖了游离 AUCu 实涨 2.16× 的毒性越界。"
       },
       {
         "group": "Biostatistics",
         "personaTitle": "Lead Clinical Pharmacology Statistician",
         "quoteEn": "If we enroll obese cardiometabolic patients (BMI 35–42 kg/m2, BSA ~2.3 m2), BSA-indexed eGFR (mL/min/1.73m2) systematically underestimates true absolute renal drug clearance by 25%–35% compared to de-indexed absolute eGFR (mL/min)!",
-        "subtextZh": "生物统计师精准击中 FDA 2024 肾损终稿指南的关键更新：心血管代谢患者体表面积（BSA）常远大于 1.73 m²，直接使用检验科的 BSA 标准化 eGFR 会在肥胖与矮小患者中引入严重的系统分层错配！",
+        "subtextZh": "生物统计师精准击中 FDA 2024 肾损终稿指南的关键更新：心血管代谢患者体表面积（BSA）常远大于 1.73 m²，直接使用检验科的 BSA 标准化 eGFR 会在肥胖与矮小患者中引入严重的系统分层错配。",
         "validConcernZh": "保证回归分析（CL/F 对绝对肾功能斜率）和分类分组的一致性，避免肥胖受试者被错分进重度肾损组。",
         "blindSpotZh": "需要与临床药理共同决定采用「连续回归外推」还是「固定分档（如 100 / 75 / 50 mg）」来契合实际片剂规格。"
       },
@@ -268,11 +268,11 @@
         "title": "Cockcroft-Gault CLcr、CKD-EPI 2021 无种族 eGFR 去标准化与 fe 清除率衰减方程",
         "latex": "\\text{CL}_{\\text{cr,CG}} = \\frac{(140 - \\text{Age}) \\cdot \\text{WT}}{72 \\cdot S_{\\text{cr}}} (\\times 0.85\\text{ if Female}), \\quad \\text{eGFR}_{\\text{abs}} = \\text{eGFR}_{\\text{CKD-EPI}} \\cdot \\frac{\\text{BSA}}{1.73}, \\quad Q = 1 - f_e \\left(1 - \\frac{\\text{RF}_{\\text{imp}}}{\\text{RF}_{\\text{norm}}}\\right)",
         "variablesZh": [
-          "\\text{CL}_{\\text{cr,CG}}：Cockcroft-Gault 估算肌酐清除率（mL/min），受体重与肥胖高估影响显著",
-          "\\text{eGFR}_{\\text{abs}}：经个体体表面积（BSA / 1.73）去标准化后的绝对肾小球滤过率（mL/min），系 FDA 2024 肾损终稿指南对个体化给药定标的核心标尺",
+          "\\text{CL}_{\\text{cr,CG}}：用 Cockcroft-Gault 公式估算的肌酐清除率（mL/min）。体重选取会影响结果，肥胖时直接采用实际体重可能高估清除率。",
+          "\\text{eGFR}_{\\text{abs}}：将按体表面积标化的 eGFR 乘以 BSA/1.73 得到的绝对肾小球滤过率（mL/min），可用于 FDA 2024 年肾功能不全指南所述的个体化给药评估。",
           "Q = \\text{CL}_{\\text{imp}} / \\text{CL}_{\\text{norm}}：Giusti-Hayton / Rowland-Tozer 清除率保留因子；f_e 为原形肾排占比，\\text{RF}_{\\text{imp}}/\\text{RF}_{\\text{norm}} 为残余肾功能比，匹配正常暴露的理论剂量 D_{\\text{imp}} = D_{\\text{norm}} \\cdot Q"
         ],
-        "interpretationZh": "代入 CARD-112（f_e = 0.62）：当残余肾功能降至正常 50% 时，Q = 1 - 0.62 × 0.50 = 0.69，AUC 上升 1/0.69 = 1.45×；降至重度肾损（残余 20%）时，Q = 1 - 0.62 × 0.80 = 0.504，AUC 上升 1.98×，此时减半至 50 mg QD 即可使暴露精准回归 0.99× 正常水平！"
+        "interpretationZh": "以 CARD-112（f_e = 0.62）为例。残余肾功能为正常的 50% 时，Q = 1 − 0.62 × 0.50 = 0.69，AUC 比为 1/0.69 ≈ 1.45。残余肾功能为 20% 时，Q = 1 − 0.62 × 0.80 = 0.504，AUC 约为正常时的 1.98 倍。假设暴露与剂量成正比，减半至 50 mg QD 后的预测暴露约为参照值的 0.99 倍。"
       },
       {
         "title": "肝功能不全游离暴露校正方程（Unbound AUCu Ratio）",
@@ -331,7 +331,7 @@
         "objectiveZh": "用直白易懂的游离暴露数字说服医学团队：中度肝损必须减量至 50 mg，而中度肾损无需过早减半",
         "whatToSayEn": "For CARD-112, 95% of drug in blood is bound to albumin and pharmacologically inactive; only the 5% unbound fraction drives safety and efficacy. In Child-Pugh B patients, low albumin raised the unbound fraction from 5% to 8%, meaning active unbound exposure actually surged 2.16-fold—above our 2.0x safety ceiling—even though total AUC only rose 1.35x. Dropping Child-Pugh B to 50 mg QD brings unbound exposure right back to 1.08x normal!",
         "whyItWorksZh": "跳出抽象的房室方程，直接用「活性游离浓度实涨 2.16 倍已突破安全天花板，减至 50 mg 恰好回归 1.08 倍」帮临床医生一眼看清患者安全收益。",
-        "pitfallToAvoidZh": "不要只丢出一句「指南规定蛋白结合率 >80% 要看 fu」，必须把 1.35 × (0.08/0.05) = 2.16 这笔小学乘法当场算给医生看。"
+        "pitfallToAvoidZh": "本例蛋白结合率 >80%。向临床团队演示游离分数 fu 如何影响游离暴露比，计算为 1.35 × (0.08/0.05) = 2.16。"
       },
       {
         "group": "Biostatistics",
@@ -363,9 +363,9 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接基于 FDA 2024 肾功能不全终稿指南对「非肾排药物（fe < 0.30）仍须评估精简设计（Reduced Design）」的规定：尿毒症毒素可直接下调肝脏 CYP 与 OATP 活性。",
-        "titleZh": "若同管线候选药肾排占比 fe 仅 0.08，能否直接免做一切肾损临床研究？",
-        "titleEn": "Can a Primarily Hepatically Cleared Drug (fe = 0.08) Completely Waive Renal Impairment Studies?",
-        "triggerContextZh": "项目组研发第二代备份化合物 CARD-112B 时发现其尿原形排泄 fe 仅为 0.08（92% 经肝 CYP3A4/OATP1B1 代谢）。管理层提出：既然几乎不走肾排泄，可直接豁免所有肾损临床药理研究以节省 120 万美元！",
+        "titleZh": "备选化合物 CARD-112B 的原形尿排比例为 0.08，能否豁免所有肾功能不全研究？",
+        "titleEn": "Does a renal excretion fraction of 0.08 for the backup compound CARD-112B justify waiving all renal impairment studies?",
+        "triggerContextZh": "备选化合物 CARD-112B 的尿原形排泄分数 fe 为 0.08。其余 92% 归于涉及 CYP3A4 代谢和 OATP1B1 摄取的肝脏清除途径。团队提议免做肾功能损害研究，以节省 120 万美元。",
         "downstreamCascadeZh": "若盲目跳过重度肾损评估直接提交 NDA，FDA 依据大量先例（尿毒症毒素硫酸吲哚酚等在重度 CKD 中抑制肝酶与 OATP1B 导致非肾清除药暴露翻倍）可能直接要求补做重度肾损研究或贴上「重度肾损避免使用」限制标签。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -375,7 +375,7 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "在 fe < 0.30 的非肾排小分子上，应如何用精简设计（Reduced Design）与重度 CKD PBPK 模型高效满足 FDA 2024 要求？",
           "clinicalBurdenSavedZh": "省去轻、中度肾损两组（节省 50% 样本量与费用），仅测正常 vs 重度肾损（非透析）即可一步锁死全谱肾损标签。",
-          "residualRiskZh": "若精简设计中重度肾损暴露竟然升高 >2×，则必须按阶梯设计补测中度肾损组以精准定标。"
+          "residualRiskZh": "若重度肾功能损害组暴露超过参照组的 2 倍，拟议的分阶段设计将增设中度肾功能损害组，以改进剂量估计。"
         },
         "miniDecision": {
           "promptZh": "面对 fe = 0.08、主要经 OATP1B1/CYP3A4 肝清除的小分子新药，按 FDA 2024 肾损终稿应如何设计肾损评估策略？",
@@ -410,8 +410,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 肝功能不全指导原则中 Child-Pugh 评分阶梯策略（Reduced Study 先查中度 Child-Pugh B，视暴露增幅决定是否扩查轻度 A 与重度 C）的行业标准实践。",
-        "titleZh": "Child-Pugh C 重度肝损招募耗时 18 个月停滞，如何借助阶梯肝损设计避免拖垮 NDA 递交？",
-        "titleEn": "Child-Pugh C Severe Hepatic Enrollment Stalls for 18 Months — Staged Hepatic Design Rescue",
+        "titleZh": "出现 18 个月延误后，分阶段肝功能不全研究能否减少对 NDA 申报进度的影响？",
+        "titleEn": "Can a staged hepatic impairment study protect the NDA timeline after an 18-month delay recruiting Child-Pugh C participants?",
         "triggerContextZh": "肝损专项研究计划同时招募 Child-Pugh A、B、C 三组各 8 例，但重度肝硬化（Child-Pugh C，10–15 分）患者多合并腹水、肝性脑病、凝血障碍及复杂合并用药，开展 9 个月仅入组 2 例，眼看将拖延整个 NDA 申报超过 1 年！",
         "downstreamCascadeZh": "若硬等 Child-Pugh C 满员才锁库分析，将导致核心心血管适应症错失优先上市窗口；但若强行放宽入选标准纳入生命体征不稳的失代偿肝硬化患者，又极易出现非药物相关 SAE 干扰安全评价。",
         "involvedGroups": [
@@ -448,7 +448,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "整合 Child-Pugh A（AUCu 比 1.25×）与 Child-Pugh B（AUCu 比 2.16×）实测数据，用肝硬化 PBPK（下调 CYP3A4 丰度与门脉血流量）外推预测 Child-Pugh C 游离暴露约 3.2×–3.8×，充分支持「避免使用」标签决策。",
+        "quantitativeDesignSpecZh": "利用 Child-Pugh A、B 组实测游离 AUC 比值（分别为 1.25 和 2.16）评估下调 CYP3A4 丰度和门静脉血流量的肝硬化 PBPK 模型。Child-Pugh C 组预测值为参照组的 3.2–3.8 倍，可为拟议的「避免使用」建议提供依据，仍需说明外推的不确定性。",
         "crossFunctionalAlignmentZh": "ClinOps 正式关闭 Child-Pugh C 队列招募，法规与临床医学在 Pre-NDA 纪要中获得 FDA 对「A/B 完备 + C 避免使用」的书面首肯。",
         "referenceAnchor": "FDA Hepatic Impairment Guidance (G16); USPI Section 8.7 Labeling Standards"
       },
@@ -458,8 +458,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自血肌酐作为肾小球滤过标志物的固有局限及 OCT2/MATE1 抑制导致假性肌酐升高（如 abemaciclib / dolutegravir）的真实临床药理现象。",
-        "titleZh": "Phase 3 发现部分患者血肌酐轻度上升 15% 但胱抑素 C（Cystatin C）完全正常——真肾毒还是假性肌酐升高？",
-        "titleEn": "Mild 15% Serum Creatinine Elevation With Normal Cystatin C in Phase 3 — True Nephrotoxicity or OCT2/MATE1 Artifact?",
+        "titleZh": "III 期肌酐升高 15% 但胱抑素 C 正常，是否发生了肾损伤？",
+        "titleEn": "Creatinine rises 15% in phase 3 despite normal cystatin C. Is this kidney injury or altered secretion?",
         "triggerContextZh": "Phase 3 安全性期中分析显示，接受 CARD-112 100 mg QD 的患者在第 2 周平均血肌酐（Scr）温和上升 14%（导致按 Scr 计算的 eGFR 看似下滑 ~12%），停药 1 周后迅速完全复常，且尿白蛋白/肌酐比值与尿肾损伤标志物（KIM-1/NGAL）均无异常。安全委员会担忧是否出现药物性肾损伤并威胁要求降剂量！",
         "downstreamCascadeZh": "若未及时鉴别「肾小管 OCT2/MATE1 主动分泌肌酐受抑」引发的假性肌酐升高，临床医生会误以为患者肾功能恶化而触发不必要的减量、停药甚至触发监管安全警报。",
         "involvedGroups": [
@@ -496,7 +496,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在子队列（N=40）同步测定 Scr 与 Cystatin C：若 eGFR_cr 下降 12% 而 eGFR_cys 变化 <2% 且 CARD-112 游离 Cmax,u / Ki,MATE1 ≥ 0.1，即定量确证转运体介导的假性肌酐升高。",
+        "quantitativeDesignSpecZh": "在 40 例患者中同步检测血肌酐和胱抑素 C。若 eGFR_cr 下降 12%、eGFR_cys 变化 <2%，且 CARD-112 的 Cmax,u / Ki,MATE1 ≥0.1，则支持转运体抑制影响肌酐分泌的解释。仍需排查肾功能异常的其他原因。",
         "crossFunctionalAlignmentZh": "临床药理联合安全委员会更新 Investigator Brochure 肾功能监测指引，并在 USPI 第 5/12.2 节写入透明机制说明。",
         "referenceAnchor": "Abemaciclib (Verzenio) & Dolutegravir (Tivicay) FDA Reviews (P27); Inker et al., NEJM 2021 (PMID 34554658)"
       },
@@ -506,8 +506,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于心血管代谢药物常见共病场景：同时合并中度肾损（eGFR 40 mL/min）与轻度肝损（Child-Pugh A）的「复合器官损伤」在专用单因素研究中通常无法独立招募。",
-        "titleZh": "临床遇到「中度肾损 + 轻度肝损」双重共病患者，如何避免双重叠加突破 2.0× 游离安全窗？",
-        "titleEn": "Combined Moderate Renal + Mild Hepatic Impairment — Quantifying Dual-Organ Additive Exposure Risk",
+        "titleZh": "中度肾功能不全合并轻度肝功能不全时，游离暴露会超过 2 倍的安全界限吗？",
+        "titleEn": "Could moderate renal and mild hepatic impairment together exceed the twofold unbound exposure margin?",
         "triggerContextZh": "审评员在 NDA 临床药理质询中提问：你们的单因素研究显示中度肾损（1.45×）和轻度肝损（1.25×）单独看都维持 100 mg QD，但心血管代谢高龄患者常同时合并中度 CKD 与轻度肝硬化——当肾清除与肝清除两条通路同时衰减时，总暴露是否会悄然突破 2.0× 安全上限？",
         "downstreamCascadeZh": "若无法给出定量协同评估，FDA 可能出于保守将「任何合并肝肾轻中度损伤」均贴上强制减量或禁用标签。",
         "involvedGroups": [
@@ -518,7 +518,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "在双通道消除药物（肾 62% + 肝 38%）中，中度肾损与轻度肝损同时发生时的并联清除率衰减与游离暴露放大倍数是多少？",
-          "clinicalBurdenSavedZh": "无需开展极难招募的「复合肝肾不全专项临床试验」，直接用并联清除方程叠加 PBPK 仿真给出精准定量答复。",
+          "clinicalBurdenSavedZh": "结合并联清除模型与 PBPK 模拟，估计肝肾功能同时受损的影响，判断是否需要开展专项研究。",
           "residualRiskZh": "须同时考虑复合损伤下的白蛋白叠加下滑对 fu 的轻微额外推升。"
         },
         "miniDecision": {

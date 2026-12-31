@@ -2,9 +2,9 @@
   "id": "C56",
   "order": 56,
   "wave": 10,
-  "titleZh": "Friberg 5 室半机理骨髓抑制 PK/PD 模型：拯救 Grade 4 粒缺危机与多周期给药间隔重构",
-  "titleEn": "Friberg Semi-Mechanistic Myelosuppression PK/PD: Rescuing Grade 4 Neutropenia via Schedule Optimization",
-  "subtitleZh": "180 mg Q14D 组第 2 周期出现严重中性粒细胞减少。如何区分骨髓恢复、发热风险与抗肿瘤疗效所需的证据？",
+  "titleZh": "用五室 Friberg 模型评估 4 级中性粒细胞减少",
+  "titleEn": "A five-compartment Friberg model for grade 4 neutropenia",
+  "subtitleZh": "180 mg 每 14 天一次的方案在第 2 周期出现重度中性粒细胞减少。调整给药方案前，评估骨髓恢复、发热性中性粒细胞减少风险和抗肿瘤疗效各需哪些证据？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部项目 MYL-410 及 Phase 1b Q14D 粒缺危机为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "精通经典 Friberg (JCO 2002) 5 室半机理骨髓抑制模型结构（增殖池 Prol → 3 个成熟传输室 Tr1–3 → 循环室 Circ + 内源 G-CSF 反馈 (Circ0/Circ)^γ），理解系统保守参数（MTT、γ）与药物特异参数（Slope/EC50）的分离意义。",
-    "定量解释为何外周血 ANC 谷值会滞后给药 8–12 天（由 MTT ≈ 105–125 h 决定），以及为何 Q14D 会在第 2 周期叠加击垮尚未恢复的骨髓增殖池。",
-    "学会用 PK/PD + 肿瘤生长抑制联合仿真对比“直接砍剂量 50%” vs “改排程（Q21D / 21d-on 7d-off）”，在不牺牲肿瘤疗效暴露的前提下将 Grade 4 粒缺压至 <10%。"
+    "说明 Friberg 五室模型（JCO，2002）的结构，包括增殖池、3 个成熟转运室、循环室及反馈项 (Circ₀/Circ)^γ，区分系统参数（MTT、γ）与药物特异性参数（斜率、EC50）。",
+    "将给药后 8–12 天出现的外周血 ANC 谷值与约 105–125 h 的平均转运时间联系起来，解释为何第 14 天再次给药可能在第 2 周期加重尚未恢复的骨髓抑制。",
+    "联合模拟 PK/PD 和肿瘤生长，比较剂量减半、每 21 天给药一次和用药 21 天停药 7 天的方案。评估能否在维持抗肿瘤暴露的同时，将 4 级中性粒细胞减少发生率降至 10% 以下。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Tue 02:45 PM EST • Emergency SRC Teleconference in 24 Hours",
     "urgencyTag": "SRC Safety Pause",
     "bodyEn": "Team,\n\nWe just paused enrollment in the 180 mg Q14D expansion cohort of MYL-410. Cycle 1 looked tolerable (only 1/12 DLT in the first 14 days), but in Cycle 2, 38% of patients plunged below ANC 0.5×10^9/L (Grade 4 neutropenia) with 3 hospitalizations for febrile neutropenia (FN).\n\nClinical Safety wants to slash the dose in half to 90 mg Q14D (or mandate expensive prophylactic pegfilgrastim for every patient). Wait — our PK/PD tumor biopsy data showed 180 mg achieves 45% ORR whereas 90 mg only showed 18% ORR! Before we kill efficacy by cutting the dose in half, can Pharmacometrics run the longitudinal ANC trajectories and tell us WHY Cycle 2 collapsed and whether changing the SCHEDULE (e.g., Q21D or 21d-on/7d-off) preserves 180 mg efficacy while slashing Grade 4 neutropenia below 10%?",
-    "walkthroughZh": "安全评审委员会（SRC）紧急叫停了 MYL-410 180 mg Q14D 扩展队列！诡异的是 Cycle 1 前 14 天几乎零 DLT，却在第 2 周期集体暴雷（38% Grade 4 粒缺 + 3 例发热性粒缺住院）。安全部要求把剂量腰斩至 90 mg，但 90 mg 疗效会从 45% 骤降至 18%！定量药理团队必须用 Friberg 5 室骨髓抑制模型揭穿“MTT 滞后效应”并在 24 小时内拿出保留高疗效的排程重构方案！",
+    "walkthroughZh": "安全审查委员会（SRC）暂停了 MYL-410 每 14 天给药 180 mg 扩展队列的入组。前 14 天很少出现剂量限制性毒性（DLT），但第 2 周期有 38% 的患者发生 4 级中性粒细胞减少，3 例因发热性中性粒细胞减少住院。安全团队建议减至 90 mg。此前观察到的客观缓解率（ORR）在 180 mg 下为 45%，在 90 mg 下为 18%。请在 24 小时内用 Friberg 5 室骨髓抑制模型分析平均转运时间（MTT）与迟发毒性的关系，比较其他给药方案。",
     "assetProfile": [
       {
         "label": "Asset & Target",
@@ -79,8 +79,8 @@
         "personaTitle": "VP Oncology Clinical Safety",
         "quoteEn": "Three febrile neutropenia hospitalizations in 24 patients is unacceptable. Cutting the dose to 90 mg Q14D is the cleanest way to satisfy FDA safety reviewers and get the hold lifted fast.",
         "subtextZh": "安全负责人第一反应是把单次剂量腰斩一半，追求最快解除 SRC 暂停。",
-        "validConcernZh": "12% 发热性粒缺率确实不可接受，若不迅速压低风险将引来 FDA 正式 Clinical Hold。",
-        "blindSpotZh": "忽视了细胞毒/DDR 药物对骨髓的延迟打击机理：Cycle 2 暴雷的罪魁祸首是“14 天间隔撞上骨髓刚过谷底的增殖反跳敏感期”，腰斩剂量虽保安全却直接宣判项目疗效死刑！"
+        "validConcernZh": "发热性中性粒细胞减少发生率达 12%，需尽快评估。若风险控制不足，FDA 可能要求暂停试验。",
+        "blindSpotZh": "忽视了细胞毒/DDR 药物对骨髓的延迟打击机理：Cycle 2 暴雷的罪魁祸首是“14 天间隔撞上骨髓刚过谷底的增殖反跳敏感期”，腰斩剂量虽保安全却直接宣判项目疗效死刑。"
       },
       {
         "group": "Clinical Operations",
@@ -88,15 +88,15 @@
         "quoteEn": "If we mandate prophylactic pegfilgrastim for every patient on 180 mg Q14D, sites know how to do it and we don't have to alter our 14-day visit schedule or drug supply packs.",
         "subtextZh": "临床运营希望保留现有 14 天访视节奏，靠全员强制打升白针（G-CSF）硬扛。",
         "validConcernZh": "避免改周期可省去短期方案访视表修订与重新贴标工作量。",
-        "blindSpotZh": "全员强制长效 G-CSF 每周期增加数千美元医保负担、引发骨痛不良反应，且在 FDA Project Optimus 时代会被审评官质问“为何不先优化药物自身给药间隔”！"
+        "blindSpotZh": "全员强制长效 G-CSF 每周期增加数千美元医保负担、引发骨痛不良反应，且在 FDA Project Optimus 时代会被审评官质问“为何不先优化药物自身给药间隔”。"
       },
       {
         "group": "Biostatistics",
         "personaTitle": "Principal Oncology Biostatistician",
         "quoteEn": "Wait — if we switch from Q14D to Q21D at 180 mg, does our 21-day cycle still give enough relative dose intensity, and can we predict Grade 4 rates with 95% confidence before dosing a single new patient?",
         "subtextZh": "统计师关心改排程（Q21D）后的长期剂量强度（RDI）与外推预测可信区间。",
-        "validConcernZh": "排程修改必须同时验证骨髓安全性与抗肿瘤疗效暴露维持，不可拍脑袋拍板。",
-        "blindSpotZh": "Friberg 5 室半机理模型的系统参数（MTT、γ）跨排程高度不变，联合 1,000 例虚拟患者蒙特卡洛仿真可直接给出 Q21D 与 Q28D 的精确 Grade 4 概率分布！"
+        "validConcernZh": "排程修改必须同时验证骨髓安全性与抗肿瘤疗效暴露维持，不可凭经验决定。",
+        "blindSpotZh": "Friberg 5 室半机理模型的系统参数（MTT、γ）跨排程高度不变，联合 1,000 例虚拟患者蒙特卡洛仿真可直接给出 Q21D 与 Q28D 的精确 Grade 4 概率分布。"
       }
     ],
     "options": [
@@ -105,9 +105,9 @@
         "label": "方案 A：将单次剂量腰斩至 90 mg Q14D 并保留原 14 天周期，同时在 3 个月后评估是否可逐步上调至 120 mg",
         "summaryZh": "立即响应安全团队要求将剂量降至 90 mg Q14D，迅速解除 SRC 暂停并保持既有 14 天采血与影像访视节奏，待安全队列平稳后再探索中间剂量。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "虽能快速解除安全暂停，但在疗效暴跌至 18% ORR 后将彻底丧失加速审批与 III 期临床竞争力。",
+        "regulatoryRiskZh": "即使能尽快解除安全暂停，ORR 降到 18% 也可能削弱加速批准的依据及 III 期竞争力。",
         "scientificCritiqueZh": "未解决 Q14D 撞击骨髓成熟周期（MTT ~112 h）的根本动力学错配，却直接摧毁了 Cmax 驱动的抗肿瘤活性。",
-        "crossFunctionalImpactZh": "白白浪费 6 个月入组亚治疗剂量队列，最终仍被迫重新摸索排程。"
+        "crossFunctionalImpactZh": "浪费 6 个月入组亚治疗剂量队列，最终仍被迫重新摸索排程。"
       },
       {
         "id": "OPT_B",
@@ -124,7 +124,7 @@
         "summaryZh": "保留高剂量强度与现有 14 天访视节奏，通过强制每位受试者每周期给药后 24 小时注射长效 G-CSF 加速粒细胞增殖恢复。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "FDA OCE 在审评中常质疑“用强制高价支持用药掩盖未优化的给药排程”，且可能附加优化排程 PMR。",
-        "scientificCritiqueZh": "G-CSF 强行刺激骨髓增殖池进入 S 期反而可能加剧部分细胞周期药物的同步杀伤，且引入额外骨痛/脾大毒性与真实世界医保报销障碍。",
+        "scientificCritiqueZh": "G-CSF 直接刺激骨髓增殖池进入 S 期反而可能加剧部分细胞周期药物的同步杀伤，且引入额外骨痛/脾大毒性与真实世界医保报销障碍。",
         "crossFunctionalImpactZh": "大幅抬高临床试验与未来商业化患者治疗总成本，在竞品无需 G-CSF 时处于商业劣势。"
       },
       {
@@ -132,8 +132,8 @@
         "label": "方案 D：改为每日低剂量连续给药（13 mg QD，14 天共 182 mg，接近原方案的 180 mg）以彻底削平血浆峰浓度",
         "summaryZh": "保持每 14 天总暴露 AUC 不变，通过每日小剂量连续服药抹平 Cmax 峰值以降低单次对骨髓干细胞的冲击。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "缺乏机理验证的连续给药切换极易引发持续性骨髓抑制（无法获得停药恢复窗），且可能触及慢性累积毒性。",
-        "scientificCritiqueZh": "对依赖高 Cmax 触发肿瘤双链断裂的 DDR/周期药物，削平峰值会摧毁抗肿瘤疗效；同时在 Friberg 模型中持续低浓度压制 Prol 室取消了停药反跳恢复期，反而容易造成持续 2–3 级粒缺无法恢复！",
+        "regulatoryRiskZh": "缺乏机理验证的连续给药切换容易引发持续性骨髓抑制（无法获得停药恢复窗），且可能触及慢性累积毒性。",
+        "scientificCritiqueZh": "对依赖高 Cmax 触发肿瘤双链断裂的 DDR/周期药物，削平峰值会摧毁抗肿瘤疗效；同时在 Friberg 模型中持续低浓度压制 Prol 室取消了停药反跳恢复期，反而容易造成持续 2–3 级粒缺无法恢复。",
         "crossFunctionalImpactZh": "既失疗效又毁长期耐受性，还迫使 CMC 紧急开发全新低规格片剂。"
       }
     ]
@@ -262,7 +262,7 @@
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 序列 PK–ANC 拟合与模型校验",
-        "detailZh": "用 Phase 1 密集 PK 与每周两次血常规（CBC/ANC）拟合 Friberg 5 室模型，以 pcVPC 核验 Cycle 1 与 Cycle 2 谷值深度和恢复斜率。",
+        "detailZh": "用 I 期密集 PK 数据和每周两次的血常规（CBC，含 ANC）拟合 Friberg 五室模型。通过 pcVPC 检查模型能否重现第 1、2 周期 ANC 最低值及恢复斜率。",
         "deliverable": "Validated Friberg PopPK/PD Model & pcVPC"
       },
       {
@@ -307,7 +307,7 @@
         "objectiveZh": "共建多周期 RDI 与延迟给药率量化终点",
         "whatToSayEn": "Let's co-define Cycle 1–4 Grade 4 neutropenia duration >7 days and delivered relative dose intensity (RDI) alongside ORR in our randomized 160 vs 180 mg Q21D cohort, anchored by our Friberg simulation priors.",
         "whyItWorksZh": "把连续 PK/PD 轨迹转化为统计师可直接纳入期中安全停顿规则的清晰二元与连续指标。",
-        "pitfallToAvoidZh": "只看 Cycle 1 谷值而遗漏第 3–4 周期累积骨髓疲劳风险。"
+        "pitfallToAvoidZh": "只看第 1 周期中性粒细胞计数最低值，可能漏掉第 3–4 周期的累积性骨髓抑制。"
       }
     ],
     "workplaceTemplate": {
@@ -325,10 +325,10 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Friberg et al. (JCO 2002, PMID 12488418) 及多篇临床前-临床跨种属骨髓抑制转化论文：大鼠/犬骨髓 MTT 约 60–85 h 而人体约 105–125 h，直接套用犬类血常规恢复天数（7–10 天）设计人体排程极易在人体触发延迟谷值叠加。",
-        "titleZh": "跨种属骨髓抑制转化：将 GLP 犬/猴 MTT（72 h）准确缩放至人体（115 h）预判 FIH 谷值窗口",
-        "titleEn": "Translational Cross-Species Myelosuppression Scaling: Dog/Cyno MTT (72 h) to Human MTT (115 h)",
+        "titleZh": "如何从犬和猴的 72 小时外推人体骨髓细胞的平均转运时间？",
+        "titleEn": "Scaling marrow transit time from 72 hours in dogs and monkeys to 115 hours in humans to predict the first neutrophil nadir",
         "triggerContextZh": "GLP 犬毒理显示单次给药后 Day 6 出现粒缺谷值并在 Day 10 完全恢复，临床团队据此把人体 Phase 1 血常规复查安排在 Day 7 与 Day 14，漏掉了人体真正的 Day 10–12 ANC 谷值！",
-        "downstreamCascadeZh": "漏采 Day 10–12 谷值血常规不仅让 Phase 1 严重低估真实 Grade 4 发生率，还导致 Friberg 模型无法准确辨识药物斜率 Slope，埋下扩展期大面积发热性粒缺的定时炸弹。",
+        "downstreamCascadeZh": "漏采第 10–12 天中性粒细胞计数可能最低时的血常规，可能低估 I 期研究中 4 级中性粒细胞减少的发生率，降低 Friberg 模型药物效应斜率的估计精度，也会增加扩展期发热性中性粒细胞减少风险预测的不确定性。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Clinical Operations",
@@ -337,7 +337,7 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "基于跨种属体外 CFU-GM IC50 比值与人体固有 MTT=115 h，人体首次给药后哪几天必然出现 ANC 最低谷？",
-          "clinicalBurdenSavedZh": "以精准的 Day 8/11/14 靶向血常规替代每日高频抽血，零遗漏捕获真实谷值。",
+          "clinicalBurdenSavedZh": "将每日抽血改为在第 8、11、14 天检查血常规，减少采血次数，同时覆盖中性粒细胞计数可能降至最低的时段。",
           "residualRiskZh": "人/犬体外 CFU-GM 敏感性比值受蛋白结合率 fu 校正精度影响。"
         },
         "miniDecision": {
@@ -353,7 +353,7 @@
               "id": "OPT_B",
               "label": "以人源 MTT=115 h 与人/犬 CFU-GM 游离 IC50 比值替换系统参数进行 Friberg 转化仿真，在人体锁定 Day 4、8、11、15 精准 CBC 采样",
               "verdict": "OPTIMAL",
-              "rationaleZh": "遵循 Friberg 跨种属系统参数守恒法则，将犬的药物敏感度与人体骨髓通过时间结合，精准捕捉 Day 10–12 真实谷值。"
+              "rationaleZh": "在 Friberg 模型中，将犬的药物敏感性估计值与人体骨髓细胞成熟转运时间结合，重点监测第 10–12 天预计出现的 ANC 最低值。"
             },
             {
               "id": "OPT_C",
@@ -373,8 +373,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Ibrance（Palbociclib, NDA 207103）与 Kisqali（Ribociclib, NDA 209092）FDA 临床药理审评真实先例：针对亚裔/低基线 ANC 患者的高 3/4 级粒缺率，FDA 审查了基于 Friberg 模型的 21d-on/7d-off 与 125→100→75 mg 阶梯减量及延迟给药规则。",
-        "titleZh": "低基线 ANC 与东亚高暴露亚组：用 Friberg 协变量模型制定精准个体化减量与延迟规则",
-        "titleEn": "Low Baseline ANC & Asian Subpopulation: Friberg Covariate-Guided Dose Delay & Reduction Rules",
+        "titleZh": "基线中性粒细胞计数偏低时，用 Friberg 模型评估减量和推迟给药",
+        "titleEn": "Using a Friberg model to assess dose reductions and delays with low baseline ANC or higher exposure in East Asian patients",
         "triggerContextZh": "Phase 2 中期数据显示，基线 ANC 在 1.5–2.5×10⁹/L 的多线经治患者及低体重东亚患者（AUC 高 28%）在 180 mg Q21D 下的 Grade 4 粒缺率仍达 24%（欧美高基线组仅 7%）。",
         "downstreamCascadeZh": "若缺乏精准的亚组管理与 USPI 减量路径，日本 PMDA 与 FDA 审评官可能要求对亚洲或低基线患者一刀切降低起始剂量，破坏全球 MRCT 统一性。",
         "involvedGroups": [
@@ -420,11 +420,11 @@
         "stage": "Phase 2b / 3",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：当口服细胞周期药物需与化疗（如紫杉醇/卡铂）联合时，两个药物共同打击骨髓增殖池，PMx 必须用联合 Friberg 交互模型在临床入组前筛选安全起始联合剂量，防止重叠 4 级粒缺停摆。",
-        "titleZh": "与细胞毒化疗联用时的重叠骨髓毒性预测：双药加性/协同 Friberg 交互模型指导联合起始剂量",
-        "titleEn": "Overlapping Myelosuppression in Chemo Combinations: Dual-Drug Friberg Interaction Modeling",
+        "provenanceBasisZh": "本案假设口服细胞周期抑制剂与化疗药（如紫杉醇或卡铂）均抑制骨髓增殖细胞。入组前可用纳入药物相互作用的 Friberg 模型比较候选联合起始剂量，评估骨髓抑制叠加导致 4 级中性粒细胞减少的风险。",
+        "titleZh": "用骨髓抑制相加与协同模型选择细胞毒性药物联用的起始剂量",
+        "titleEn": "Choosing starting doses for cytotoxic combinations using additive and synergistic models of myelosuppression",
         "triggerContextZh": "临床团队计划把 MYL-410 与卡铂（Carboplatin AUC 5 Q21D）联用冲击一线 NSCLC，医学总监提议直接从两药单药全剂量（180 mg + AUC 5）起步以省去爬坡队列。",
-        "downstreamCascadeZh": "两药叠加打击 Prol 室若产生加性/超加性抑制，全剂量联合首队列几乎必然爆发 >60% Grade 4 粒缺与致命感染，直接引发联用 IND Clinical Hold。",
+        "downstreamCascadeZh": "若两药对骨髓增殖室（Prol）的抑制呈相加或超相加效应，本例首个全剂量联合队列的 4 级中性粒细胞减少发生率可能 >60%。需防范致命感染及临床暂停风险。",
         "involvedGroups": [
           "Clinical Development (MD)",
           "Biostatistics",
@@ -449,7 +449,7 @@
               "id": "OPT_B",
               "label": "因两药已分别证明单药安全，直接以 180 mg + 卡铂 AUC 5 全剂量开启联合扩展",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "两药靶向同一骨髓增殖池，全剂量直接相加将把 Prol 杀伤推至极限并触发严重发热性粒缺。"
+              "rationaleZh": "两药均作用于骨髓增殖细胞池，全剂量联用可能加重对 Prol 室的抑制，引起严重发热性中性粒细胞减少。"
             },
             {
               "id": "OPT_C",
@@ -468,9 +468,9 @@
         "stage": "NDA / BLA Filing",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：当患者在真实 Phase 3 试验中因发热性粒缺被研究者临时注射补救性 G-CSF（Filgrastim）时，若 PMx 建模直接忽略外源 G-CSF 记录，会严重扭曲内源反馈 γ 估计并误导 FDA 审评。",
-        "titleZh": "Phase 3 补救性 G-CSF 混杂数据清洗：在 Friberg 模型中分离外源升白针与药物真实恢复动力学",
-        "titleEn": "Handling Concomitant Rescue G-CSF Confounding in Phase 3 Friberg Myelosuppression Datasets",
+        "provenanceBasisZh": "在本案 III 期试验中，部分患者因发热性中性粒细胞减少接受补救性 G-CSF（非格司亭）治疗。建模时忽略这些给药记录可能使内源性反馈参数 γ 的估计产生偏差，影响 FDA 对结果的判断。",
+        "titleZh": "在 III 期研究中区分补救性使用 G-CSF 的作用与中性粒细胞的自然恢复",
+        "titleEn": "Distinguishing the effects of rescue G-CSF from neutrophil recovery in phase 3 using a Friberg model",
         "triggerContextZh": "Phase 3 锁库后发现 14% 的周期中研究者临时给予了补救性短效 G-CSF，未校正的 Friberg 拟合给出畸高反馈指数 γ = 0.34 且预测恢复速度过快，被 FDA OCP 质疑人为美化安全性！",
         "downstreamCascadeZh": "若未在数据集中标记外源 G-CSF 协变量或采用敏感性删失，模型预测的无 G-CSF 真实人群恢复时间将偏快 3–4 天，引发 USPI 监测频率争议。",
         "involvedGroups": [
@@ -491,7 +491,7 @@
               "id": "OPT_A",
               "label": "将全部含补救性 G-CSF 的患者从 Phase 3 安全数据集整体剔除，仅汇报无 G-CSF 患者",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "剔除恰好发生最严重粒缺的患者会引入灾难性选择偏倚（Informative Exclusion），彻底低估真实毒性。"
+              "rationaleZh": "系统排除发生最严重中性粒细胞减少的患者会造成选择偏倚，低估毒性。"
             },
             {
               "id": "OPT_B",
@@ -515,7 +515,7 @@
     "middStrategyMatrix": [
       {
         "pillar": "QSP / Mechanistic PK-PD",
-        "decisionQuestionZh": "为何 Q14D 在第 2 周期暴雷？改为 Q21D 能否把 Grade 4 粒缺从 38% 压至 <12%？",
+        "decisionQuestionZh": "为何 Q14D 方案在第 2 周期出现严重毒性？改为 Q21D 能否将 4 级中性粒细胞减少发生率从 38% 降至 <12%？",
         "clinicalBurdenReducedZh": "免去盲目尝试 4–5 个失败排程队列，直接一步锁定最安全高效的 Q21D 排程。",
         "dataInputsAndAssumptionsZh": "Phase 1/1b PK + 纵向 CBC/ANC；假设系统参数 MTT/γ 跨排程守恒。",
         "ichM15CredibilityRiskZh": "低–中：Friberg 模型是 FDA 高度成熟的经典范式，需以 Cycle 1/2 pcVPC 证明拟合优度。",

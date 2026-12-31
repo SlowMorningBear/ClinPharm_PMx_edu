@@ -2,9 +2,9 @@
   "id": "C64",
   "order": 64,
   "wave": 11,
-  "titleZh": "外用制剂 IVPT：供体配对、通量和局部暴露区间",
-  "titleEn": "Locally Acting Complex Drug PBBM & Virtual Bioequivalence (VBE): Dermal PBPK + IVPT Replacing Clinical Endpoint BE (FDA GDUFA Paradigm)",
-  "subtitleZh": "DERM-640 的黏度和溶解度同时改变。用配对供体比较通量与渗透量，再验证能否外推至局部组织。",
+  "titleZh": "外用制剂体外渗透试验中的配对设计、通量与局部暴露",
+  "titleEn": "Paired donors, flux and local exposure in topical IVPT",
+  "subtitleZh": "DERM-640 的黏度和溶解度均发生变化。用同一供体的配对样本比较通量和累积渗透量，再评估结果能否外推至局部组织暴露。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部局部抗炎外用凝胶换厂/新制剂桥接项目 DERM-640 为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "区分离体实验的峰值通量与累计渗透量、模型预测的真皮暴露以及产品的等效性要求。保留差异批检验方法分辨力。",
-    "配对方差由供体内相关性和配对数决定。同一供体的多个皮片不能当作独立供体。增加样本量可缩窄区间，不能纠正系统偏差。",
+    "区分离体实验的峰值通量与累积渗透量、模型预测的真皮暴露及具体产品的等效性标准。保留有意引入差异的批次，检验检测方法的区分能力。",
+    "分析供体内相关性和独立配对供体数如何影响配对差值均值的方差。同一供体的多块皮片彼此相关。增加供体数可缩窄区间，但不能消除系统偏倚。",
     "IVPT 文件为草案，口服 PBBM 草案只提供方法背景。网页的通量点估计界值和真皮 AUC 区间是课堂规则，不能据此判定临床试验豁免。"
   ],
   "act1Trigger": {
@@ -43,7 +43,7 @@
     "timestamp": "Mon 10:00 AM EST • FDA Pre-ANDA / sNDA Type C Prep",
     "urgencyTag": "Complex Locally Acting BE",
     "bodyEn": "Team,\n\nWe need to bridge a major manufacturing site & excipient grade change for DERM-640 (1% topical anti-inflammatory gel acting locally in the dermis/synovium; systemic plasma levels are <0.5 ng/mL — 500× below local tissue!).\n\nHere is our dilemma:\n1. Clinical Operations estimates a comparative clinical-endpoint BE study in osteoarthritis/dermatitis patients will require N = 800 patients, 30 months, and $14M (with huge placebo noise!).\n2. CMC measured our new batch: Q1/Q2 composition is identical, but our Q3 viscosity crept up 1.55× higher than the reference lot (RLD) due to a new carbomer supplier, while thermodynamic solubility dropped slightly (0.92×).\n3. Our regulatory consultant mentioned FDA approved the first diclofenac topical gel using Dermal PBPK + Virtual Bioequivalence (VBE) + IVPT — can we submit our 1.55× viscosity batch as-is with a 12-donor IVPT + Dermal PBPK VBE package and waive the $14M clinical trial?",
-    "walkthroughZh": "局部抗炎外用凝胶 DERM-640 面临重大商业场地与辅料变更，血药浓度低至 <0.5 ng/mL 无法做常规血浆 PK BE，而做 800 例临床终点非劣效试验要烧掉 $14M 和两年半！CMC 团队希望复刻 FDA 首例双氯芬酸凝胶 Dermal PBPK + IVPT 虚拟 BE（VBE）直接豁免临床试验——但定睛一看新批次 Q3 黏度飙高了 1.55 倍、溶解度偏低 0.92 倍，且只打算用 12 名离体人皮供体！PBPK 科学家必须用局部扩散仿真迅速诊断 Q3 失配风险并制定能稳过 FDA 的四位一体 VBE 破局方案！",
+    "walkthroughZh": "外用抗炎凝胶 DERM-640 拟变更商业化生产场地和辅料。血浆浓度低于 0.5 ng/mL，常规血浆 PK 生物等效性评价较困难。开展 800 例临床终点非劣效性试验预计需 1,400 万美元和 2.5 年。CMC 团队参考双氯芬酸凝胶的经验，提出结合皮肤 PBPK 与体外渗透试验（IVPT）开展虚拟生物等效性（VBE）评价。新批次黏度和溶解度分别为参比批次的 1.55 倍和 0.92 倍，目前仅计划使用 12 名供体的离体皮肤。请评估制剂微观结构（Q3）差异，以及用 VBE 支持豁免临床试验还需哪些证据。",
     "assetProfile": [
       {
         "label": "Asset & Site of Action",
@@ -96,7 +96,7 @@
         "quoteEn": "FDA OGD/ONDP loves well-validated Dermal PBPK + IVPT packages — just like the 2019 diclofenac gel approval — PROVIDED you prove Q1/Q2/Q3 sameness first and verify model sensitivity to non-equivalent formulation changes!",
         "subtextZh": "法规部点明 FDA 审批局部 PBBM-VBE 的两大前提：Q3 微观结构对齐 + 配方分辨力验证。",
         "validConcernZh": "带着 Q3 明显偏离 1.55× 的批次去申 VBE 豁免会直接被 FDA 拒收。",
-        "blindSpotZh": "反而可以把这个 1.55× 高黏度失败批当成宝贵的“体外-体内慢释放分辨力负对照批（Negative Control Batch）”，用来向 FDA 证明你的 IVRT/IVPT 与 Dermal PBPK 真正具备识别非等效批次的敏锐度！"
+        "blindSpotZh": "可将黏度为参比 1.55× 的批次作为慢释放的负对照，检验 IVRT/IVPT 和皮肤 PBPK 能否识别不等效批次，并向 FDA 说明区分能力。"
       }
     ],
     "options": [
@@ -107,14 +107,14 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "为掩盖 Q3 差异而人为调整皮肤参数会损害模型可信度，可能引发审评质疑。FDA 2022 年 IVPT 指南草案与 Tsakalozou 等（2022）的方法学论文并不能预判具体审评决定。",
         "scientificCritiqueZh": "设 12 名配对供体、CV 38%、配对相关系数 0.45，按本例对数正态近似，真皮 AUC 比约为 0.831，90% 区间约为 0.692–0.998，低于下限。实际区间取决于供体数据及配对设计。",
-        "crossFunctionalImpactZh": "白白浪费 IVPT 经费与 1 年审评周期后被迫推倒重来。"
+        "crossFunctionalImpactZh": "浪费 IVPT 经费与 1 年审评周期后被迫推倒重来。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：认为局部皮肤 PBPK 和 IVPT 监管风险过高，直接放弃建模路径，批准启动 800 例、耗时 30 个月、斥资 $14M 的传统临床终点 BE 试验",
         "summaryZh": "走最传统的 800 例患者临床评分非劣效试验，绕开 Q3、IVPT 与 Dermal PBPK。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "传统外用临床终点试验安慰剂效应极高、灵敏度极差，即便配方真等效也常因噪音太大意外失败，反而比高质量 IVPT+PBPK 更冒险！",
+        "regulatoryRiskZh": "传统外用临床终点试验安慰剂效应极高、灵敏度极差，即便配方真等效也常因噪音太大意外失败，反而比高质量 IVPT+PBPK 更冒险。",
         "scientificCritiqueZh": "FDA OGD 与 GDUFA 明确倡导以高灵敏度 Q3 + IVRT + IVPT + Dermal PBPK 替代低灵敏度临床终点试验。",
         "crossFunctionalImpactZh": "多烧 $13M 经费、延误上市整整 2 年半，彻底丧失商业窗口。"
       },
@@ -334,9 +334,9 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Tsakalozou et al. (CPT 2022, PMID 34231211) 与双氯芬酸外用凝胶皮肤 PBPK 核心发现：含乙醇/丙二醇等挥发性共溶剂的外用凝胶涂布到体表 32°C 皮肤后，挥发溶剂在 30–60 分钟内迅速蒸干引发药物热力学过饱和（Supersaturation）与析晶，若 PBPK 忽略蒸干变态（Metamorphosis）动力学，将严重错估峰值通量 J_max！",
-        "titleZh": "外用制剂“涂布后挥发变态（Metamorphosis）”：乙醇蒸干析晶对皮肤 PBPK 的颠覆性冲击",
-        "titleEn": "Post-Application Vehicle Metamorphosis (Ethanol Evaporation & Precipitation) in Dermal PBPK",
-        "triggerContextZh": "凝胶配方含 25% 挥发乙醇，静态无限剂量 PBPK 预测的 24h 透皮通量比离体人皮 IVPT 实测高出 2.4 倍！排查发现涂布 45 分钟后乙醇蒸发殆尽，表层药物迅速析晶失去扩散驱动力！",
+        "titleZh": "用皮肤 PBPK 模拟外用后的乙醇挥发与结晶",
+        "titleEn": "Modeling ethanol evaporation and crystallization after topical application in skin PBPK",
+        "triggerContextZh": "凝胶含 25% 挥发性乙醇。静态无限剂量 PBPK 模型预测的 24 h 透皮通量为离体人皮 IVPT 实测值的 2.4 倍。涂布 45 分钟后，乙醇已基本挥发，药物在表面析晶，扩散驱动力下降。",
         "downstreamCascadeZh": "若未将溶剂蒸发速率、过饱和度与表层结晶动力学写入多层皮肤 PBPK，模型既无法复现有限剂量 IVPT 的真实峰后衰减尾部，也无法通过 FDA 对模型机理验证的审查！",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
@@ -382,8 +382,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：当同原理延伸至经口吸入制剂（OIP，如干粉吸入剂 DPI / 气雾剂 MDI）时，局部肺部 PBBM 必须将体外级联撞击器空气动力学粒径分布（APSD / 细颗粒分数 FPF <5 µm）映射到中央气道 vs 肺泡区域沉积与黏液纤毛清除（MCC），再用肺组织 VBE 替代大型肺功能临床终点试验。",
-        "titleZh": "横向拓展至吸入制剂（OIP）肺部 PBBM：从 APSD 空气动力学粒径到区域肺沉积 VBE",
-        "titleEn": "Extending Locally Acting PBBM to Orally Inhaled Products (OIP): APSD Regional Lung Deposition VBE",
+        "titleZh": "将 PBBM 用于吸入制剂，如何关联空气动力学粒径与区域沉积？",
+        "titleEn": "Extending PBBM to inhaled products. Link aerodynamic particle size to regional deposition and virtual bioequivalence",
         "triggerContextZh": "公司兄弟呼吸管线的干粉吸入剂（DPI）更换吸入装置后，虽然体外总递送剂量（DD）与参比一致，但细颗粒质量中位径（MMAD）从 2.4 µm 略增至 3.3 µm——CMC 问是否也能用局部 PBBM 评估肺泡靶部位等效性？",
         "downstreamCascadeZh": "MMAD 增大 0.9 µm 会使口咽吞咽与中央大气道撞击增加、深部小气道/肺泡沉积减少 25%（且吞咽增加反而可能误导全身血浆 AUC 看起来“未变甚至升高”！）。",
         "involvedGroups": [
@@ -395,7 +395,7 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "耦合 NGI/ACI 真实口腔咽喉模型（Alberta Idealized Throat）APSD 数据与区域肺沉积-溶出-黏液纤毛清除 PBBM，能否量化深部肺组织局部 AUC 偏差并锁定 MMAD 装置安全空间？",
           "clinicalBurdenSavedZh": "提前识别深肺欠沉积风险并在定型前优化装置气道阻力，免除高失败风险的千例哮喘/COPD 临床终点 BE 试验！",
-          "residualRiskZh": "吸入药物伴随患者吸气流速（PIFR）巨大变异，PBBM 必须跨低/中/高吸气流速（30/60/90 L/min）做多流速 VBE 校验。"
+          "residualRiskZh": "患者的吸气峰流速（PIFR）差异较大。本练习在低、中、高流速（30、60、90 L/min）下评估 PBBM 对虚拟生物等效性的预测。"
         },
         "miniDecision": {
           "promptZh": "干粉吸入剂换装置后 MMAD 从 2.4 增至 3.3 µm，全身血浆 PK 却看似接近（因口咽吞咽吸收补偿），PMx 应如何判断肺部局部等效性？",
@@ -416,7 +416,7 @@
               "id": "OPT_C",
               "label": "结合理想口咽模型 APSD + 区域肺沉积/溶出/黏液纤毛清除 PBBM（叠加活性炭阻断 PK 锚定），量化 3.3 µm 下深肺局部暴露降幅并锁定装置 MMAD 安全空间（2.1–2.8 µm）",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准融合体外口咽 APSD、活性炭全肺 PK 锚定与区域肺 PBBM，彻底堵住口咽吞咽假象并直击深肺靶组织生物等效本质！"
+              "rationaleZh": "结合体外口咽沉积与空气动力学粒径分布（APSD）、活性炭阻断 PK 和区域肺部 PBBM，评估吞咽部分的贡献及全肺暴露能否代表深肺局部递送。"
             }
           ]
         },
@@ -430,8 +430,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 FDA 2022 年 IVPT 指南草案（G48）。本案例拟先用 4–6 名供体的离体人皮进行先导试验，检查接收液是否满足漏槽条件、采样是否覆盖峰后下降期，以及分析方法的定量下限是否足够低，再确定关键确证性 IVPT 方案。供体数是教学假设。",
-        "titleZh": "先导 IVPT（Pilot Study）揪出接收液非漏槽饱和与采样截断隐患，保护核心确证试验",
-        "titleEn": "Pilot IVPT Study Preventing Receptor-Solution Sink Failure & Truncated Flux Tails",
+        "titleZh": "用预试验识别体外透皮试验中漏槽条件不满足或过早结束采样的问题",
+        "titleEn": "Using a pilot IVPT to detect loss of sink conditions and premature sampling cutoff",
         "triggerContextZh": "为赶时间，CRO 提议跳过 6 例先导 IVPT 直接开跑 N=28 关键确证 IVPT（采样仅到 24 小时且接收液用纯 PBS 缓冲液）——但 DERM-640 属亲脂分子，在纯 PBS 中溶解度极低！",
         "downstreamCascadeZh": "若接收液不满足漏槽条件（浓度超过饱和溶解度 10%），透皮通量会被接收池饱和人为封顶，制造“两制剂假性等效”；且 24h 截断根本抓不到 18–48h 衰减尾部，整个关键试验作废！",
         "involvedGroups": [
@@ -478,8 +478,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "变更情景：更换卡波姆供应商或包装后，黏度比仍在 0.85–1.20。先核对新工艺的微观结构、释放和透皮特征是否在模型验证范围内，再论证能否减少重复试验。仅凭黏度无法覆盖所有变更风险。",
-        "titleZh": "上市后生命周期管理（LCM）：用 FDA 认证的 Q3 皮肤 PBPK Safe Space 解锁未来辅料/场地变更豁免",
-        "titleEn": "Post-Approval LCM: Leveraging an FDA-Verified Dermal PBPK Q3 Safe Space for Future SUPAC-SS Changes",
+        "titleZh": "基于 Q3 特征的皮肤 PBPK 模型能否支持辅料和生产场地变更的研究豁免？",
+        "titleEn": "Can a Q3-based skin PBPK model support waivers for excipient and site changes after approval?",
         "triggerContextZh": "产品获批 2 年后，全球供应链需要新增第二家卡波姆增稠剂供应商（SUPAC-SS Level 2/3 变更），流变黏度波动范围为 0.90×–1.18×——工厂运营担心每次换供应商都要重新花 9 个月重做离体人皮 IVPT！",
         "downstreamCascadeZh": "若未将前期验证过的 Dermal PBPK Safe Space 固化进 CMC 质量放行协议（Post-Approval Change Management Protocol, PACMP），每次供应链备份切换都将遭遇漫长合规停顿。",
         "involvedGroups": [
@@ -506,7 +506,7 @@
               "id": "OPT_B",
               "label": "依据已验证 Dermal PBPK 划定的二维 Q3 Safe Space（[0.85×, 1.20×] 黏度）向 FDA 递交 PACMP / CBE-30 补充申请，附体外 Q3 流变与 IVRT 一致性证据免除重复 IVPT 与临床试验",
               "verdict": "OPTIMAL",
-              "rationaleZh": "这正是 FDA PBBM/ICH Q12 与 SUPAC-SS 融合的最高境界——将一次高质量建模沉淀为持续产生红利的上市后生命周期资产！"
+              "rationaleZh": "结合 FDA 的 PBBM 方法、ICH Q12 和 SUPAC-SS，评估拟议上市后变更，并明确后续变更沿用模型前所需的证据。"
             },
             {
               "id": "OPT_C",

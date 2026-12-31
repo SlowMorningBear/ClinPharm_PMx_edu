@@ -2,9 +2,9 @@
   "id": "C109",
   "order": 109,
   "wave": 14,
-  "titleZh": "PopPK 协变量建模基础（体重缩放、逐步筛选与临床意义）",
-  "titleEn": "PopPK Covariate Modeling Foundations: Allometric Scaling (WT^0.75/WT^1.0), SCM Forward/Backward ΔOFV Thresholds, and Clinical Relevance",
-  "subtitleZh": "PKC-109 的一室模型残差出现系统趋势，团队却已按性别和年龄的 p 值讨论分组给药。先找出影响协变量筛选的模型问题，再看清除率和暴露的变化有多大、估计有多稳。",
+  "titleZh": "群体药代动力学中的协变量筛选、体重校正与临床意义",
+  "titleEn": "PopPK covariates, weight scaling and clinical relevance",
+  "subtitleZh": "PKC-109 的一房室模型残差仍有系统性偏差，团队却已根据 p 值讨论按性别和年龄调整剂量。哪些因素会影响逐步筛选协变量的结果？如何评估协变量对清除率和暴露量的影响大小及其稳定性？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 30,
   "phases": [
@@ -30,8 +30,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的中枢神经系统小分子 PKC-109 及其 PopPK 异速缩放、SCM 协变量筛选与临床相关性森林图情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "比较一室和二室结构、吸收与残差假设，结合残差诊断和预测检验评估基础模型。",
-    "按体重缩放 CL、Q 和 V2、V3，解释单参数嵌套模型中前向纳入与后向保留的 ΔOFV 门槛。",
+    "比较一房室与二房室结构、不同吸收模型和残差假设，结合残差诊断与预测检验评估基础模型。",
+    "按体重缩放 CL、Q、V2 和 V3。解释嵌套模型仅相差一个参数时，前向纳入和后向保留协变量所用的 ΔOFV 阈值。",
     "区分估计方向、统计证据与临床意义，结合暴露区间和药物特异的暴露–反应关系讨论是否需要调整剂量。"
   ],
   "act1Trigger": {
@@ -42,7 +42,7 @@
     "timestamp": "Wed 4:00 PM EST • Pre-NDA PopPK Modeling Freeze",
     "urgencyTag": "PopPK Covariate & Labeling Decision",
     "bodyEn": "Hi ClinPharm,\n\nWe pooled 3,600 PK observations from 420 participants across Phases 1–3 for the oral CNS compound PKC-109 (50 mg once daily). The one-compartment model with additive error shows a U-shaped trend in CWRES over time and increasing residual spread at high concentrations.\n\nWe ran stepwise covariate modeling before resolving those trends. Using nominal p < 0.05 in both directions, we retained five terms on apparent clearance. The reported decreases in OFV were 48 for body weight, 14 for sex, 12 for age, 7.2 for baseline ALT and 5.1 for formulation batch. The model suggests 7% lower CL/F in women and 9% lower CL/F at 75 versus 45 years. Both nominal p values are below 0.001.\n\nCan we defend different doses for women and older adults? Please review the base model, weight adjustment, selection process and the evidence for a clinically meaningful change in exposure.",
-    "walkthroughZh": "初筛得到五个协变量。性别和年龄两项的名义 p 值均小于 0.001，但基础模型的残差随时间和浓度变化。先检查结构、吸收和误差假设，再看两组体重分布是否重叠、清除率差异在调整后是否稳定。420 人的项目情境、模拟器的固定森林图与另行生成的 300 人拟合练习分别使用不同数据。",
+    "walkthroughZh": "初筛发现 5 个候选协变量。性别和年龄的名义 p 值均小于 0.001，但基础模型残差随时间和浓度变化。先检查模型结构、吸收过程和残差模型的假设，再评估两组体重分布的重叠程度，以及调整协变量后清除率差异是否稳定。420 人的项目情景、模拟器中的固定森林图和另行生成的 300 人拟合练习使用不同的数据。",
     "assetProfile": [
       {
         "label": "Asset & Dataset",
@@ -86,7 +86,7 @@
         "personaTitle": "CNS Phase 3 Clinical Lead",
         "quoteEn": "If we have to print separate dose tables for women, patients over 65, and patients over 90 kg, neurologists will never remember how to prescribe PKC-109!",
         "subtextZh": "临床团队希望尽量减少没有明确获益的给药分组。",
-        "validConcernZh": "应权衡亚组风险和复杂处方对患者依从性的影响。",
+        "validConcernZh": "应权衡特定亚组的风险与复杂给药指令对依从性的影响。",
         "blindSpotZh": "只看 p 值或 0.80–1.25 参考带都可能误判。还要核对疗效、安全性与亚组数据是否足以支持结论。"
       },
       {
@@ -161,8 +161,8 @@
           "startZh": "载入本案参数，确认起点为 1-CMT、普通一阶 Ka、纯加和残差和单峰 η。",
           "stepsZh": [
             "记下初始 OFV 和 ΔOFV。每次切换都保留上一步的选择。",
-            "先选「2-CMT（双指数）」，再选「比例+加和 (Prop)」。每步记录 OFV 和 ΔOFV，另算当前 OFV 减上一步 OFV。",
-            "依次选「ALAG / Transit」和「$MIX 慢代谢亚群」，补齐两行。点击「载入本案参数」，检查 ΔOFV 是否归零。"
+            "先选「2-CMT（双指数）」，再选「比例+加和 (Prop)」。每步记录 OFV 和 ΔOFV，另算当前 OFV 减去上一步 OFV 的差值。",
+            "再依次选择「ALAG / Transit」和「$MIX 慢代谢亚群」，补齐两步的记录。点击「载入本案参数」，检查 ΔOFV 是否归零。"
           ],
           "checks": [
             {
@@ -348,8 +348,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "参考 Mould 与 Upton（2013）及 FDA 2022 年群体药代指南，讨论稀疏采样时个体估计的局限。此处的采样安排和收缩率均为教学假设。",
-        "titleZh": "仅有谷浓度时，中央室 V2 的 η 收缩率为 52%，能否靠散点图排除体重效应？",
-        "titleEn": "Assessing weight effects when central volume has 52% eta shrinkage",
+        "titleZh": "中央室 V2 的 η 收缩率为 52% 时，仅凭谷浓度能否排除体重对中央室分布容积的影响？",
+        "titleEn": "At 52% η-shrinkage for central volume V2, can trough-only data rule out a weight effect from a scatterplot?",
         "triggerContextZh": "假设 320 名后期患者每人只有两个谷浓度。按 1 − SD(个体 η 估计) / √Ω 计算，CL 和中央室 V2 的 η 收缩率分别为 16% 和 52%。建模员看到 V2 的个体估计与体重没有明显趋势，想取消体重效应检验。",
         "downstreamCascadeZh": "当数据对个体参数的信息有限时，估计会向群体均值收缩，散点图可能掩盖或夸大趋势。收缩率取决于参数、采样设计和计算口径。",
         "involvedGroups": [
@@ -370,13 +370,13 @@
               "id": "OPT_A",
               "label": "根据收缩后的个体估计散点移除体重对容积的影响",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "高收缩会把个体估计压向群体均值，平坦散点无法排除体重效应。"
+              "rationaleZh": "收缩率较高时，个体估计更接近群体均值。即使散点图未见明显趋势，也不能排除体重效应。"
             },
             {
               "id": "OPT_B",
               "label": "预设体重缩放，在群体似然层面检验并评估不确定性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "保留生理依据和全部信息，并检查有限的容积信息能否支持额外参数。"
+              "rationaleZh": "基于生理学依据，保留该效应并利用全部数据进行评估。检查有限的分布容积信息能否支持额外参数的估计。"
             },
             {
               "id": "OPT_C",
@@ -396,8 +396,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于小样本/弱效应场景下 SCM 逐步筛选易发生「选择偏倚（Selection Bias，高估入选弱协变量效应幅度）」的方法学研究（Ribbing & Jonsson 2004, PMID 15379381）。",
-        "titleZh": "18 人肾功能亚组出现较大暴露差异，如何区分选择偏倚、混杂和真实效应？",
-        "titleEn": "Preventing SCM Selection Bias & Effect-Size Inflation in Small Covariate Subgroups (N = 18 Moderate Renal Impairment)",
+        "titleZh": "肾功能亚组 18 人的暴露差异较大，如何区分选择偏倚、混杂与真实效应？",
+        "titleEn": "An 18-patient renal subgroup shows a large exposure shift. Is it selection bias, confounding or a true effect?",
         "triggerContextZh": "420 人中有 18 人的 eGFR 为 30–59 mL/min/1.73 m²，其中 3 人同时存在低体重和慢代谢。加入肾功能分组后 OFV 下降 11.5，估计 AUC 增加 58%。假设正常肾功能下，原形药经肾清除占总清除率的 4%。",
         "downstreamCascadeZh": "只看 OFV 可能高估筛选出的效应。只看肾清除占比又可能遗漏非肾清除、蛋白结合或生物利用度变化。",
         "involvedGroups": [
@@ -444,8 +444,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "参考 Anderson 与 Holford（2008）及 FDA 2022 年群体药代指南，比较预设体重缩放与成人样本估计的指数。下列数值为教学情境假设。",
-        "titleZh": "自由估计成人体重指数得到 CL ∝ WT^0.61（95% CI：0.45–0.77），该固定 0.75 还是保留 0.61？",
-        "titleEn": "Estimated Adult Weight Exponent (0.61, 95% CI 0.45–0.77) vs Fixed Theoretical 0.75 Allometry",
+        "titleZh": "成人清除率的体重指数估计为 0.61（95% CI 0.45–0.77），是否应固定该指数？",
+        "titleEn": "Adult data suggest CL ∝ WT^0.61 (95% CI 0.45–0.77). Should the exponent be fixed at 0.75 or estimated at 0.61?",
         "triggerContextZh": "假设 420 名成人数据估出的 CL 体重指数为 0.61，重抽样 95% 区间为 0.45–0.77。与固定 0.75 相比，放开指数后 OFV 降低 2.1。团队还需要评估模型能否外推至 35–60 kg 的青少年。",
         "downstreamCascadeZh": "当体重离参考值越来越远时，两个指数给出的预测也逐渐分离。成人拟合差异很小仍需验证低体重外推，并考虑成熟度与体成分。",
         "involvedGroups": [
@@ -492,8 +492,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "参考 FDA 2022 年群体药代指南，用假设数据练习区分典型效应的不确定性与个体预测的分布。",
-        "titleZh": "森林图上的区间表示典型效应的精度，还是个体暴露的差异？",
-        "titleEn": "Distinguishing interval estimates for typical effects from individual exposure distributions",
+        "titleZh": "森林图中的区间表示典型效应的估计精度，还是个体暴露的变异？",
+        "titleEn": "Do forest plot intervals show precision of typical effects or variation in individual exposure?",
         "triggerContextZh": "初版森林图把不同个体的随机效应也用于计算各协变量水平的区间。示例中年龄行的典型 AUC 比约为 1.09，横条却从 0.45 延伸到 2.10。这样的横条混合了个体差异与固定效应的不确定性，不能解释为典型比值的 90% 置信区间。",
         "downstreamCascadeZh": "混用两种区间会让读者误判协变量估计的精度，也不利于发现个体暴露超出安全范围的风险。",
         "involvedGroups": [

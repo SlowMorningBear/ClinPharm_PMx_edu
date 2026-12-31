@@ -2,9 +2,9 @@
   "id": "C78",
   "order": 78,
   "wave": 13,
-  "titleZh": "SAD 到 MAD 时间依赖性蓄积异常（实测 R_ac 严重偏离单剂预测）：CYP 自抑制 vs 自诱导首次人体快速诊断",
-  "titleEn": "SAD-to-MAD Time-Dependent Accumulation Anomaly (Observed R_ac Diverging from Single-Dose Prediction): Rapid FIH Diagnosis of CYP Auto-Inhibition vs Auto-Induction",
-  "subtitleZh": "暂停翻倍，核查实际给药时间和 AUC 区间，对照自抑制、诱导和吸收变化等解释，再用重复给药数据验证。血浆代谢物比及 4β-羟基胆固醇可提供辅助信息。后者响应较慢，短期信号不能独立区分肝肠诱导和灭活。",
+  "titleZh": "从单次到多次给药的异常蓄积与 CYP 自抑制或自身诱导",
+  "titleEn": "Unexpected accumulation after repeat dosing and the role of CYP inhibition or induction",
+  "subtitleZh": "实测蓄积程度偏离单次给药预测时，先暂停剂量翻倍。核实给药时间与 AUC 区间，用重复给药数据比较自抑制、诱导和吸收变化等解释。代谢物比值可提供线索，但 4β-羟基胆固醇响应较慢，短期结果难以区分不同机制。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板给定作用药浓度，查看假设底物的瞬时 AUCR 及停药后肝酶活回到 80%–125% 的时间。",
   "learningObjectivesZh": [
-    "检查依从性、餐食、合并用药及稳态是否达到，统一首日和末日的积分区间。",
-    "比较不同清除和生物利用度假设能否解释峰值、谷值、代谢物和终末斜率。",
-    "在抑制与诱导并存时评估停药洗脱及再给药风险，利用独立浓度时间点检验预测。"
+    "核查用药依从性、进食情况、合并用药及是否达到稳态，确保首日和末日的 AUC 积分区间一致。",
+    "比较不同的清除率和生物利用度假设能否解释峰浓度、谷浓度、代谢物测定结果及终末相斜率。",
+    "当酶抑制与诱导并存时，评估停药洗脱期及再次给药的风险。用独立采样时点的实测浓度检验模型预测。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Fri 5:05 PM EST • FIH MAD Cohort 1 PK Readout",
     "urgencyTag": "MAD Accumulation Anomaly",
     "bodyEn": "Team,\n\nWe just unblinded Day 14 PK from MAD Cohort 1 of AVX-780 (100 mg QD x 14 days, oral antiviral metabolized ~85% by CYP3A4). Something does NOT match our SAD predictions at all:\n\n1. In SAD (50–400 mg), AVX-780 had a clean 7-hour plasma half-life — meaning theoretical QD accumulation R_ac = 1 / (1 - exp(-0.099*24)) should be only 1.10x, and AUC_0-24,Day14 should equal AUC_0-inf,Day1 (linearity index R_ss = 1.0).\n2. Instead, actual MAD Cohort 1 Day 14 AUC_0-24 surged to 3.6x Day 1 AUC_0-24 (R_ss = 3.25x!), terminal t1/2 stretched from 7 hr to 19 hr, and trough C_min was STILL climbing between Day 10 and Day 14! Worse, our Pre-IND hepatocyte assay flagged BOTH moderate CYP3A4 TDI (k_inact = 0.65/h, K_I = 1.5 uM) AND PXR CYP3A4 mRNA induction (Emax = 5x, EC50 = 2.0 uM).\n3. Clinical Ops wants to keep our Monday dosing slot for MAD Cohort 2 (200 mg QD) because Cohort 1 had 'only mild Grade 1 headache'. Meanwhile, our Clinical Lead thinks the 3.6x jump is just a bioanalytical batch drift and wants to re-assay Day 14 samples before changing doses.\n\nWe have 48 hours before Monday morning's SRC. Diagnose what is driving this 3.6x accumulation and tell us whether Cohort 2 (200 mg QD) will breach our GLP NOAEL cap!",
-    "walkthroughZh": "读信时先核对以下问题。检查依从性、餐食、合并用药及稳态是否达到，统一首日和末日的积分区间。比较不同清除和生物利用度假设能否解释峰值、谷值、代谢物和终末斜率。",
+    "walkthroughZh": "解读蓄积现象前，先核对用药依从性、进食和合并用药情况，确认是否达到稳态，以及首日与末日的 AUC 积分区间是否可比。清除率或生物利用度发生哪些变化，才能同时解释观测到的峰浓度、谷浓度、代谢物水平和终末相斜率？",
     "assetProfile": [
       {
         "label": "Asset & Elimination Pathway",
@@ -79,15 +79,15 @@
         "quoteEn": "We already screened and confined 8 volunteers for MAD Cohort 2 (200 mg QD) starting Monday morning! Canceling or postponing this cohort will burn $110K in CRU rescheduling fees, and Cohort 1 only had mild headaches!",
         "subtextZh": "ClinOps 心疼已入组待命的 8 名受试者和 11 万美元排床改期费，希望凭「Cohort 1 仅轻度头痛」如期在周一上午放行 200 mg QD。",
         "validConcernZh": "尽量减少 CRU 排床空转损失和 Phase 1 整体工期延误。",
-        "blindSpotZh": "因为 CYP3A4 自灭活具有自放大正反馈（更高剂量 -> 更深肝肠酶失活 -> 清除率进一步骤降），200 mg QD 绝非 2 倍于 100 mg 的暴露，而是可能飙出 3×–4× 暴露跃升直接冲穿 GLP NOAEL 安全红线！"
+        "blindSpotZh": "因为 CYP3A4 自灭活具有自放大正反馈（更高剂量 -> 更深肝肠酶失活 -> 清除率进一步骤降），200 mg QD 绝非 2 倍于 100 mg 的暴露，而是可能飙出 3×–4× 暴露跃升直接冲穿 GLP NOAEL 安全红线。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "Clinical Lead, Infectious Disease",
         "quoteEn": "Could a 3.6x jump simply be a bioanalytical assay calibration shift between Day 1 and Day 14 runs? Let's re-analyze the samples first and meanwhile start 200 mg QD on schedule.",
-        "subtextZh": "临床负责人寄希望于「只是检测批次误差」，忽略了消除半衰期同步从 7h 翻近 3 倍至 19h 这条纯比例误差绝对造不出来的铁证！",
+        "subtextZh": "临床负责人倾向于用检测批次偏差解释结果，但单纯比例偏差难以解释半衰期从 7 h 增至 19 h、接近原来的 3 倍。",
         "validConcernZh": "在改方案前确实应该排除明显的生物分析系统误差。",
-        "blindSpotZh": "标曲批次漂移只会等比例缩放浓度绝对值，绝不可能把单次消除半衰期从 7 小时拉长到 19 小时，也不可能令 Day 10 到 Day 14 谷浓度持续爬升——这在药动学上 100% 是体内清除率随时间真实骤降（TDI 自抑制）的签名！"
+        "blindSpotZh": "固定比例的标曲偏差会改变浓度数值，难以解释半衰期从 7 小时增至 19 小时或 Day 10 到 Day 14 谷浓度持续上升。应进一步排查时变清除和时间依赖性自抑制（TDI）。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -101,7 +101,7 @@
         "group": "Bioanalytical",
         "personaTitle": "Head of Bioanalysis",
         "quoteEn": "Our QC accuracy across both Day 1 and Day 14 analytical runs was within ±4.2% and incurred sample reanalysis (ISR) passed 100%. The 3.6x exposure increase and 19-hour half-life are completely real — and we still have backup plasma aliquots ready for 4beta-HC and metabolite ratio testing.",
-        "subtextZh": "生物分析负责人用 ±4.2% QC 精度与 100% ISR 通过率瞬间排除了检测漂移猜想，且备样充足支持立即开展内源标志物与代谢物比值诊断。",
+        "subtextZh": "生物分析负责人指出，QC 偏差 ±4.2%、ISR 通过率 100% 降低了检测漂移的可能性。现有备样足以进一步分析内源性标志物和代谢物比值。",
         "validConcernZh": "维护实验室数据公信力，并迅速提供支持 SRC 决策的二次诊断分析。",
         "blindSpotZh": "需要临床药理明确指定补测哪几个时间点的 4β-HC 与 M/P 比值最具机制判别力。"
       }
@@ -112,8 +112,8 @@
         "label": "方案 A：认为 Cohort 1 仅见轻度头痛且 3.6× 蓄积可能源于分析误差，周一照常放行 MAD Cohort 2（200 mg QD × 14 天），同时委托 CRO 平行复测 Cohort 1 的 Day 14 留样待两周后再决定是否调整后续队列",
         "summaryZh": "无视 QC 已验证的真实 3.6× 蓄积与 19h 半衰期拉长铁证，冒着正反馈暴露爆炸风险强行按原计划翻倍至 200 mg QD。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "严重违背 EMA 2017 FIH 指南实时 PK 门控与暴露封顶铁律；一旦 200 mg QD 因自抑制非线性飙升冲穿 GLP NOAEL 引发 SAE，将立刻招致 FDA/EMA 临床暂停。",
-        "scientificCritiqueZh": "忽略了半衰期由 7h 暴涨至 19h 这一不可伪造的清除率骤降机制证据；在未定量标定 TDI 正反馈前贸然翻倍剂量，稳态暴露可能猛增至 100 mg 的 3 倍以上。",
+        "regulatoryRiskZh": "应参照 EMA 2017 年 FIH 指南，用实时 PK 和暴露上限控制递增风险。若 200 mg QD 因自抑制使暴露非线性增加、超过 GLP NOAEL 并引发 SAE，可能导致临床暂停。",
+        "scientificCritiqueZh": "忽略了半衰期由 7h 明显升高至 19h 这一不可伪造的清除率骤降机制证据；在未定量标定 TDI 正反馈前贸然翻倍剂量，稳态暴露可能猛增至 100 mg 的 3 倍以上。",
         "crossFunctionalImpactZh": "为了省 $11 万 CRU 改期费而把整批健康志愿者和千万美元抗病毒管线押上赌桌，得不偿失。"
       },
       {
@@ -130,9 +130,9 @@
         "label": "方案 C：因检出 3.6× 强 CYP3A4 时间依赖性自抑制即认定该分子存在不可挽回的 DDI 致命硬伤，立即永久终止 MAD 临床试验并全面放弃 AVX-780 的开发投入，退回早研重新筛选完全无 CYP3A4 TDI 活性的全新备份骨架",
         "summaryZh": "见到时间依赖自抑制信号便直接一刀切判死刑，放弃整个临床前与抗病毒药效优异的管线。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽无受试者安全风险，但属于严重的商业与科学误判——抗病毒领域诸多重磅上市药（如利托那韦增效类、部分蛋白酶/聚合酶抑制剂及抗真菌药）均存在显著 CYP3A4 自抑制或强抑制，通过合理剂量折减与洗脱标签完全可成功上市！",
-        "scientificCritiqueZh": "自抑制令半衰期从 7h 延长至 19h 反而把原本需 BID/TID 给药的短半衰期抗病毒药变成了极便利的 QD 口服药（自动 PK 增效效应！），只要稳态暴露可控、DDI 规则清晰且无肝毒，往往可化险为夷！",
-        "crossFunctionalImpactZh": "盲目砍管线直接损失逾 $2,000 万早期投入与 2 年上市先机，极易错杀具有「自增效 QD 便利性」的潜质抗病毒药。"
+        "regulatoryRiskZh": "终止开发可能为时过早。利托那韦增效方案、部分蛋白酶或聚合酶抑制剂以及抗真菌药的经验提示，有时可通过调量和规定洗脱期管理 CYP3A4 抑制风险。",
+        "scientificCritiqueZh": "自抑制令半衰期从 7h 延长至 19h 反而把原本需 BID/TID 给药的短半衰期抗病毒药变成了极便利的 QD 口服药（自动 PK 增效效应），只要稳态暴露可控、DDI 规则清晰且无肝毒，往往可化险为夷。",
+        "crossFunctionalImpactZh": "盲目砍管线直接损失逾 $2,000 万早期投入与 2 年上市先机，容易错杀具有「自增效 QD 便利性」的潜质抗病毒药。"
       },
       {
         "id": "OPT_D",
@@ -140,7 +140,7 @@
         "summaryZh": "错误地以为把 QD 拆成 BID 降峰浓度就能消除由不可逆酶灭活（TDI）驱动的稳态蓄积。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "未查明清除率骤降根因即擅自改频并爬升日总量至 200 mg/day，不仅无法通过 SRC 科学审评，且在每日 200 mg 暴露下仍会触发相同的 NOAEL 越界风险。",
-        "scientificCritiqueZh": "不可逆机制灭活（TDI）的稳态酶损失主要由整个给药周期内的平均游离浓度/总暴露积分（AUC_u）驱动而非仅靠单次 Cmax 决定；将 100 mg QD 拆为 50 mg BID 后谷浓度升高反而令 CYP3A4 全天候持续被灭活，稳态蓄积非但不会消失甚至可能更强！",
+        "scientificCritiqueZh": "不可逆机制灭活（TDI）的稳态酶损失主要由整个给药周期内的平均游离浓度/总暴露积分（AUC_u）驱动而非仅靠单次 Cmax 决定；将 100 mg QD 拆为 50 mg BID 后谷浓度升高反而令 CYP3A4 全天候持续被灭活，稳态蓄积非但不会消失甚至可能更强。",
         "crossFunctionalImpactZh": "既增加了患者每日两次服药的依从性负担，又完全没解决暴露越界与合并用药 DDI 危机。"
       }
     ]
@@ -151,7 +151,7 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 底物暴露变化能代表自身蓄积吗？",
-        "instructionZh": "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。仅把最大转录诱导倍数调至 6×，重读 Day 14 和 D17。保持其他参数，避免多项预设同时改变。",
+        "instructionZh": "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。仅将最大诱导增量调至 6×，重读第 14 天和第 17 天的 AUCR。",
         "takeawayZh": "混合机制的净效应可被比较，具体机制贡献仍不可由两个时点唯一识别。",
         "task": {
           "id": "C78-E1",
@@ -159,7 +159,7 @@
           "startZh": "载入本案参数，确认本案 Fg,0 为 0.60，最大转录诱导倍数为 0。",
           "stepsZh": [
             "记录 Day 14 底物 AUCR 与 D17 残余 AUCR。",
-            "仅把最大转录诱导倍数调至 6×，重读 Day 14 和 D17。保持其他参数，避免多项预设同时改变。"
+            "仅将最大诱导增量调至 6×，重读第 14 天和第 17 天的 AUCR。"
           ],
           "checks": [
             {
@@ -301,7 +301,7 @@
     "talkingPoints": [
       {
         "group": "Clinical Development (MD)",
-        "objectiveZh": "用半衰期拉长铁证彻底打消「生物分析漂移」幻想，并把 TDI 自抑制转化为「QD 便利给药」的战略认知",
+        "objectiveZh": "用半衰期变化评估检测漂移、时间依赖性自抑制及每日一次（QD）给药的可行性。",
         "whatToSayEn": "A constant calibration factor would leave the log-linear slope unchanged, but time-dependent assay bias and changes in absorption could affect the apparent half-life. The shift from 7 to 19 hours and a linearity index of 3.25 warrant investigation. Review sampling, metabolites and CYP3A activity before attributing the change to auto-inhibition or selecting a daily regimen.",
         "whyItWorksZh": "用无法反驳的物理逻辑终结「检测误差」争论，同时立刻给出把危机变「QD 便利剂型」红利的积极前景，让临床负责人心悦诚服。",
         "pitfallToAvoidZh": "切忌一上来就把 CYP3A4 TDI 描述成「无药可救的末日灾难」，否则会引发临床团队无谓恐慌甚至要求提前砍项目。"
@@ -310,7 +310,7 @@
         "group": "Clinical Operations",
         "objectiveZh": "避免浪费已招募受试者与 $11 万 CRU 排床费，实现「安全收紧剂量」的平滑执行",
         "whatToSayEn": "We do NOT need to cancel the entire cohort or lose your screened volunteers. Give us 72 hours to run 4beta-HC on archived plasma and finalize the dynamic PBPK dose projection — we can then dose those exact same confined volunteers at a safe, PBPK-calibrated 140 mg QD dose on Thursday with zero Clinical Hold risk.",
-        "whyItWorksZh": "仅微调 72 小时而不是无限期取消排期，既保住了 ClinOps 的受试者库与大部分预算，又坚决守住了安全底线。",
+        "whyItWorksZh": "将排期推迟 72 小时，可为安全复核留出时间，也有助于保留已预约的受试者和大部分临床运营预算。",
         "pitfallToAvoidZh": "不要在还没给出替代日期和确定剂量范围前就生硬地通知 ClinOps「无限期冻结 MAD」。"
       },
       {
@@ -318,7 +318,7 @@
         "objectiveZh": "快速联动 DMPK 用 4β-HC 与 M/P 代谢物比值锁定 TDI vs PXR 诱导的真实人体参数",
         "whatToSayEn": "Human MAD Day 14 gave us the ultimate in vivo calibration dataset for our dual TDI/induction PBPK model. Let's pull Day 1, 7, and 14 aliquots for 4beta-HC and the major CYP3A oxidative M/P ratio today, and simultaneously plan a micro-dose midazolam probe arm in MAD Cohort 2 (Day 14 and Day 17 post-stop) to quantify both peak inhibition and washout recovery!",
         "whyItWorksZh": "把突发异常直接升级为一次极其高效的「FIH 一箭双雕 DDI + 洗脱标定」机遇，激发 DMPK 与 PBPK 团队的极高专业热情。",
-        "pitfallToAvoidZh": "切忌停留在静态 ICH M12 R2/R3 公式里打架——双面分子必须且只能用动态肝肠酶周转 ODE 求解。"
+        "pitfallToAvoidZh": "若抑制和诱导并存，ICH M12 的静态 R2/R3 计算可能难以反映时间过程。可考虑用常微分方程描述肝脏和肠道的酶周转。"
       }
     ],
     "workplaceTemplate": {
@@ -336,10 +336,10 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于内源 CYP3A4 生物标志物 4β-羟基胆固醇（4β-HC）较长半衰期（约 17 天）与尿 6β-羟基皮质醇/皮质醇快速响应特性的临床药理共识（ICH M12 2024）。",
-        "titleZh": "4β-HC 半衰期长达 17 天导致 14 天 MAD 中对「强抑制」的下降幅度灵敏度受限！",
-        "titleEn": "Long 17-Day Half-Life of 4β-Hydroxycholesterol Blunts Acute Sensitivity to CYP3A4 Inhibition",
+        "titleZh": "4β-HC 半衰期为 17 天时，为何难以反映 14 天重复给药期间的强抑制？",
+        "titleEn": "How the 17-day half-life of 4β-HC limits sensitivity to strong inhibition over 14 days of multiple dosing",
         "triggerContextZh": "留存血浆补测 4β-HC 后，Day 14 仅比基线温和下降了 24%（远不如 CYP3A 诱导时常飙升 200%–400% 那样显眼），团队里有人据此质疑「CYP3A4 抑制其实很轻微，也许并非 TDI」。但临床药理深知内源 4β-HC 自身消除半衰期长达 17 天：哪怕肝 CYP3A4 活性第 1 天瞬间归零，14 天内血浆 4β-HC 在物理上最多也只能自然衰减 43%！",
-        "downstreamCascadeZh": "若误将 4β-HC 仅降 24% 解读为「无临床意义 CYP3A4 抑制」，将严重低估强效 TDI 对合并他汀/他克莫司等窄治疗窗药物的致死性 DDI 风险！",
+        "downstreamCascadeZh": "4β-HC 下降 24% 不能排除有临床意义的 CYP3A4 抑制。低估时间依赖性抑制（TDI）可能增加部分他汀类药物或他克莫司等窄治疗窗药物合用时的严重毒性风险。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "Bioanalytical",
@@ -348,7 +348,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "为何内源 4β-HC 擅长捕捉「强诱导」却天然低估「短期 14 天强抑制」，在 FIH MAD 中应搭配何种正交探针精准定级 TDI 强度？",
-          "clinicalBurdenSavedZh": "避免因误读 4β-HC 动态滞后而低估强 CYP3A4 抑制等级，在 Phase 1 即精准定标 DDI 风险免走弯路。",
+          "clinicalBurdenSavedZh": "在 Phase 1 评估 CYP3A4 抑制时，需考虑 4β-HC 的响应滞后，以免低估 DDI 风险。",
           "residualRiskZh": "须同步排除 4β-HC 绝对浓度随总胆固醇波动的影响（宜采用 4β-HC / 总胆固醇比值归一化）。"
         },
         "miniDecision": {
@@ -384,8 +384,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接对标 Paxlovid（ritonavir, NDA 217188）停药 3 天延迟重启窄窗底物的真实 FDA 监管洗脱先例与肝 CYP3A4 t1/2,deg ≈ 36h 生理机制。",
-        "titleZh": "5 天或 14 天疗程停药后，临床医生误按「血药清零 = 抑制消失」拟 24h 重启他汀/他克莫司",
-        "titleEn": "Post-Treatment CYP3A4 TDI Washout Lag: Why Restarting Sensitive Substrates at 24h Is Dangerous",
+        "titleZh": "疗程为 5 天或 14 天，停药 24 小时且血药浓度已测不出，能否恢复他汀或他克莫司治疗？",
+        "titleEn": "Is it safe to restart a statin or tacrolimus 24 hours after a five- or 14-day course when plasma concentrations are undetectable?",
         "triggerContextZh": "对于 5–10 天短程口服抗病毒药，患者停药后 24–48 小时血浆中 AVX-780 浓度已大幅下降，临床团队习惯性地建议患者在末次服药后次日（24h）即恢复辛伐他汀或他克莫司常规剂量——完全忽略了已被共价灭活的肝 CYP3A4 必须依靠新蛋白从头合成（t1/2,deg ≈ 36h），停药 72 小时后仍残余近 2.2× 抑制效应！",
         "downstreamCascadeZh": "若未在 Phase 2/3 方案与未来 USPI 说明书中写明「末次给药后洗脱 3–4 天再重启窄治疗窗 CYP3A4 底物」，将在真实世界诱发严重药物蓄积中毒。",
         "involvedGroups": [
@@ -418,7 +418,7 @@
               "id": "OPT_C",
               "label": "为了绝对保险，要求凡服用 5 天抗病毒疗程的患者在停药后继续全面停用降脂药和免疫抑制剂长达 30 天",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "肝 CYP3A4 在 5–7 天即已基本完全再生（>90%），强迫移植患者停用免疫抑制剂 30 天反而会直接引发致命器官排斥反应！"
+              "rationaleZh": "模型预测肝脏 CYP3A4 活性在 5–7 天内恢复至 >90%，个体间仍有差异。移植患者停用免疫抑制剂 30 天可能引起危及生命的排斥反应。应结合治疗药物监测与移植团队商定恢复用药方案。"
             }
           ]
         },
@@ -432,8 +432,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "参考酶抑制与诱导机制（PMID 33811106）和奈韦拉平 PBPK 的自诱导情景（PMID 40074933）。本案抑制与诱导效应交叉的时间及幅度均为推演。",
-        "titleZh": "从 5 天急性抗病毒向 28 天慢性适应症拓展时，PXR 自诱导在第 3 周反超导致谷浓度跌破抗病毒 EC90！",
-        "titleEn": "Auto-Induction Overtakes TDI During Extended 28-Day Dosing, Driving Troughs Below Antiviral EC90",
+        "titleZh": "疗程由 5 天延长至 28 天，PXR 介导的自诱导会使第 3 周谷浓度低于 EC90 吗？",
+        "titleEn": "Extending a five-day course to 28 days. Could PXR-mediated autoinduction lower troughs below EC90 by week 3?",
         "triggerContextZh": "公司拟将 AVX-780 拓展至需要连服 28 天的慢性病毒感染适应症。然而在 140 mg QD 延展队列中，高游离浓度同时深度激活了 PXR 转录诱导（且诱导起效慢于 TDI、需 10–14 天达峰），导致 Day 21–28 出现意外「先升后降」折返——谷浓度较 Day 10 峰值回落 45%，逼近抗病毒耐药防线 EC90！",
         "downstreamCascadeZh": "若照搬 14 天 MAD 数据直接定型 28 天慢性疗法剂量，第 3–4 周谷浓度滑坡将直接引发病毒反弹与耐药突变株筛选失败！",
         "involvedGroups": [
@@ -480,9 +480,9 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 FDA 2018 PBPK 指南与 ICH M12（2024）中「将 FIH MAD 自抑制/微探针实测数据反演标定 PBPK 以替代多项中效/弱效临床 DDI」的监管审评路径。",
-        "titleZh": "如何借 FIH MAD 实测自抑制轨迹与微剂量咪达唑仑校准 PBPK，豁免后期 3 项临床 DDI 试验？",
-        "titleEn": "Leveraging Calibrated FIH Auto-Inhibition PBPK to Waive Multiple Moderate/Weak Clinical DDI Studies",
-        "triggerContextZh": "随着进入 Phase 2/3，临床和监管列出了一长串 6 项临床 DDI 清单（强/中效 CYP3A 抑制剂、诱导剂、敏感/中敏 CYP3A 底物、停药洗脱 2 个时间点），总预算逾 $450 万。实际上，我们在 FIH 已经掌握了极其珍贵的 14 天自身时间依赖曲线与稳态/停药微剂量咪达唑仑实测标定！",
+        "titleZh": "自抑制与微剂量咪达唑仑数据能否支持通过 PBPK 豁免后续 3 项相互作用研究？",
+        "titleEn": "Can observed autoinhibition and microdose midazolam data support PBPK-based waivers for three later interaction studies?",
+        "triggerContextZh": "进入 Phase 2/3 时，团队拟开展 6 项临床 DDI 评估，总预算超过 450 万美元，涵盖强效和中效 CYP3A 抑制剂、诱导剂、敏感与中度敏感底物及停药后 2 个洗脱时点。先评估 FIH 已获得的 14 天时间依赖性曲线和稳态、停药后微剂量咪达唑仑数据能回答哪些问题。",
         "downstreamCascadeZh": "若未按 ICH M15 与 FDA PBPK 2018 尽早构建可信度验证链，将白白耗费数百万美元重复做多项完全可由动态 PBPK 精准外推的中效/弱效 DDI 试验。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",

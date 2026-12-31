@@ -2,9 +2,9 @@
   "id": "C79",
   "order": 79,
   "wave": 13,
-  "titleZh": "早研前药（Prodrug）物种间酯酶水解差异（啮齿类 CES 假象 vs 人血浆/肝 CES1/2）与 FIH 活性母药暴露断层",
-  "titleEn": "Prodrug Inter-Species Carboxylesterase (CES) Hydrolysis Gap (Rodent Plasma CES Artifact vs Human CES1/2) & FIH Active-Parent Exposure Cliff",
-  "subtitleZh": "暂停前药加量，检查采后水解并分别分析前药和活性母药，比较酯酶转化、吸收与清除后再评后备分子。须核对样品稳定性、摩尔回收及前药残留，再判断各器官生成与消除。原有母药毒理资料不能自动覆盖另一前药及其副产物。",
+  "titleZh": "前药水解的物种差异与首次人体试验中的活性母药暴露",
+  "titleEn": "Species differences in prodrug hydrolysis and first-in-human active drug exposure",
+  "subtitleZh": "剂量递增前先核对采样后水解、样品稳定性、摩尔回收率和前药残留。比较啮齿类酯酶与人血浆酯酶、肝脏 CES1/2 的作用，区分转化、吸收与清除。已有母药毒理资料能否覆盖另一种前药及其副产物？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板只预测清除率，没有前药转化通路。比较动物参数敏感性，不能从 AO 系数反推 CES1 或 CES2。",
   "learningObjectivesZh": [
-    "检查采后前药继续水解对母药检测的影响，核对前药与母药的定量和稳定性。",
-    "分别比较肠、肝和循环中转化的证据，不能将母药暴露差额全部归于 CES1。",
-    "按完整前药、活性母药及其他产物的暴露复核原候选物与后备分子的风险。"
+    "评估采样后前药继续水解对母药测定结果的影响，核查前药和母药的定量方法与样品稳定性。",
+    "比较前药在肠道、肝脏和血液循环中转化的证据，避免将母药暴露不足全部归因于 CES1。",
+    "根据未转化前药、活性母药和其他产物的暴露，比较原候选药物与后备分子的风险。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 11:20 AM EST • FIH SAD Cohort 2 Unblinding",
     "urgencyTag": "FIH Prodrug Translation Failure",
     "bodyEn": "Team,\n\nWe just unblinded SAD Cohort 1 (50 mg) and Cohort 2 (150 mg) for PRX-790 (our oral ester prodrug designed to improve absorption of polar antiviral parent PRX-790A). The human PK is completely upside down compared to our rat/mouse-driven allometric prediction:\n\n1. In mice and rats, oral PRX-790 yielded 82% bioavailability of active parent PRX-790A with <2% intact prodrug in systemic plasma (rat plasma t1/2 of prodrug = 4 minutes!). Based on naive multi-species allometry (b = 0.72), we projected 150 mg would easily clear antiviral EC90.\n2. In humans at 150 mg, active parent PRX-790A AUC is 6-FOLD LOWER than predicted (way below EC90!), while intact unhydrolyzed prodrug PRX-790 circulates at 70% of total drug-related exposure (human plasma prodrug t1/2 > 6 hours!).\n3. Even scarier: our rat GLP tox study almost never saw systemic intact prodrug (because rat plasma hydrolyzed it in 4 minutes!), and our monkey tox had moderate intact prodrug — meaning human exposure to intact prodrug at 150 mg is ALREADY approaching 1.8x rat/monkey intact-prodrug safety margins!\n4. Commercial wants us to simply escalate FIH SAD up to 900 mg (6x higher dose!) to force active parent over EC90. Wait — is 900 mg even safe with intact prodrug surging, or did we fall into a classic rodent CES species trap?",
-    "walkthroughZh": "读信时先核对以下问题。检查采后前药继续水解对母药检测的影响，核对前药与母药的定量和稳定性。分别比较肠、肝和循环中转化的证据，不能将母药暴露差额全部归于 CES1。",
+    "walkthroughZh": "采血后前药继续水解，是否会使母药浓度测定值偏高？先核对前药和母药的稳定性及定量方法，再分别评估肠道、肝脏和循环中发生转化的证据，据此判断 CES1 能在多大程度上解释母药暴露低于预期。",
     "assetProfile": [
       {
         "label": "Asset & Prodrug Design",
@@ -79,21 +79,21 @@
         "quoteEn": "If active parent is 6-fold low at 150 mg, why don't we just amend the protocol to escalate SAD up to 900 mg or 1,200 mg QD? Active parent is the drug that matters — intact prodrug is probably inert anyway!",
         "subtextZh": "临床 VP 误以为「完整前药没抗病毒活性就等于无毒」，想直接把剂量拉高 6–8 倍去硬凑母药浓度。",
         "validConcernZh": "迫切希望尽快拿到能越过抗病毒 EC90 的人体有效暴露，拯救在研抗病毒项目进度。",
-        "blindSpotZh": "完整前药往往具有比极性母药高得多的亲脂性（LogP 更高），极易引发独立于母药的 hERG 心脏毒性、溶血或中枢/肝毒性——且大鼠毒理根本没测过完整前药的高暴露，900 mg 直接冲穿完整前药毒理安全上限必招致 FDA 临床暂停！"
+        "blindSpotZh": "完整前药往往具有比极性母药高得多的亲脂性（LogP 更高），容易引发独立于母药的 hERG 心脏毒性、溶血或中枢/肝毒性——且大鼠毒理根本没测过完整前药的高暴露，900 mg 直接冲穿完整前药毒理安全上限必招致 FDA 临床暂停。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "VP DMPK & Translational Sciences",
         "quoteEn": "We missed a textbook species trap: mouse and rat plasma express huge levels of secreted Ces1c, whereas human plasma has almost zero CES! Worse, our bulky ester steric group fits rat Ces1c nicely but is a terrible substrate for human hepatic CES1 and gut CES2 (CL_int,u < 3 uL/min/10^6 cells)!",
-        "subtextZh": "DMPK VP 精准指出了分子根因：大鼠/小鼠血浆高表达分泌型 Ces1c 制造了 82% 生物利用度的完美海市蜃楼，而该大位阻酯基恰好卡死了人肝 CES1 和人肠 CES2 的催化口袋！",
+        "subtextZh": "DMPK VP 精准指出了分子根因：大鼠/小鼠血浆高表达分泌型 Ces1c 制造了 82% 生物利用度的完美海市蜃楼，而该大位阻酯基恰好卡死了人肝 CES1 和人肠 CES2 的催化口袋。",
         "validConcernZh": "必须用人源重组 CES1/CES2、人肠/肝 S9 与食蟹猴对照实验定量测清人类激活瓶颈究竟卡在吸收、肠 CES2 还是肝 CES1。",
-        "blindSpotZh": "还需立即核算大鼠与食蟹猴 GLP 毒理中「完整前药」的真实游离暴露覆盖度，划定 FIH 绝不可逾越的完整前药暴露封顶。"
+        "blindSpotZh": "还需立即核算大鼠与食蟹猴 GLP 毒理中「完整前药」的真实游离暴露覆盖度，划定 FIH 不可逾越的完整前药暴露封顶。"
       },
       {
         "group": "Bioanalytical",
         "personaTitle": "Director Bioanalytical Sciences",
         "quoteEn": "Wait a second — let's double-check ex vivo stability first! In our rat tox study we did NOT add esterase inhibitor (NaF/PMSF) to blood collection tubes, so part of that '4-minute rat hydrolysis' might even have occurred on the benchtop after blood draw! For human FIH, we used chilled EDTA + NaF tubes, so the 70% intact human prodrug is 100% genuine.",
-        "subtextZh": "生物分析总监揭开了第二重隐患：大鼠毒理采血未加酯酶抑制剂，离体试管水解更进一步掩盖了大鼠体内真实完整前药暴露；而人体冷管加抑制剂测出的 70% 完整前药铁证如山！",
+        "subtextZh": "生物分析总监揭开了第二重隐患：大鼠毒理采血未加酯酶抑制剂，离体试管水解更进一步掩盖了大鼠体内真实完整前药暴露；而人体冷管加抑制剂测出的 70% 完整前药铁证如山。",
         "validConcernZh": "所有前药研究（无论是动物毒理还是人体临床）必须统一采用冰浴 + 经验证酯酶抑制剂采血管以防离体假性水解。",
         "blindSpotZh": "需协助 DMPK 在新筛选的备份前药（如靶向人 CES1 或人肠 CES2 的优化酯基）中同步建立全物种防离体水解采样规范。"
       },
@@ -101,7 +101,7 @@
         "group": "CMC / Biopharmaceutics",
         "personaTitle": "Head of Pharmaceutical Sciences",
         "quoteEn": "Wait — if PRX-790 is poorly hydrolyzed by human CES1/2 because of its bulky branched ester group, our med-chem team already has 3 backup esters (including a small-alcohol/large-acyl CES1-optimized analog PRX-791 and an amino-acid valine ester) that showed 25x faster hydrolysis in human hepatocytes and monkey S9!",
-        "subtextZh": "CMC 与药化负责人亮出了真正的破局底牌：手头已有针对人肝 CES1 催化口袋精准优化的备份前药 PRX-791，人肝细胞水解速率快 25 倍！",
+        "subtextZh": "CMC 与药化负责人提出备选前药 PRX-791。该分子针对人肝 CES1 优化，在人肝细胞中的水解速率提高了 25 倍。",
         "validConcernZh": "明确是否值得继续在有先天缺陷的 PRX-790 上砸钱补毒理，还是果断切换至人源 CES1 匹配度完美的 PRX-791。",
         "blindSpotZh": "需要临床药理用机制 PBPK 量化测算 PRX-790 哪怕提量或改制剂是否还有生路，以及切换 PRX-791 所需的精准桥接成本。"
       }
@@ -113,7 +113,7 @@
         "summaryZh": "忽视完整前药 70% 暴露已逼近动物毒理封顶的红线，盲目提量 6 倍硬推先天催化缺陷的前药。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "若动物快速裂解前药，活性代谢物得到毒理覆盖也不能说明完整前药具有同样的覆盖。应核对人体预测与各物种中完整前药的实测暴露。",
-        "scientificCritiqueZh": "亲脂性完整前药往往带有极强的 hERG 阻滞、肝毒性或胃肠刺激风险；且在人 CES1/2 极低亲和力下，900 mg 高剂量还可能饱和水解酶导致活性母药增长停滞、完整前药毒性爆炸！",
+        "scientificCritiqueZh": "亲脂性完整前药往往带有极强的 hERG 阻滞、肝毒性或胃肠刺激风险；且在人 CES1/2 极低亲和力下，900 mg 高剂量还可能饱和水解酶导致活性母药增长停滞、完整前药毒性爆炸。",
         "crossFunctionalImpactZh": "不仅无法安全过关，还会造成严重受试者安全事件和数百万美元高剂量原料药与临床经费打水漂。"
       },
       {
@@ -122,7 +122,7 @@
         "summaryZh": "因一次酯酶种属错配就全盘否定前药技术路线，强行用口服生物利用度极差的极性母药硬推临床。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽规避了前药水解差异问题，但极性母药极低口服吸收（F < 8%）会导致剧烈个体变异、严重渗透性腹泻以及不切实际的 6 g/日药片负荷，几乎不可能通过 Phase 2/3 获益-风险审评。",
-        "scientificCritiqueZh": "问题根源绝非「前药策略失效」，而是「选错了只匹配啮齿类血浆 Ces1c 却卡死人源 CES1/2 的大位阻酯基」；抗病毒领域众多重磅口服药（如奥司他韦、替诺福韦前药、瑞德西韦/莫努匹韦等）皆靠精准匹配人源酯酶大获成功！",
+        "scientificCritiqueZh": "问题根源绝非「前药策略失效」，而是「选错了只匹配啮齿类血浆 Ces1c 却卡死人源 CES1/2 的大位阻酯基」；抗病毒领域众多重磅口服药（如奥司他韦、替诺福韦前药、瑞德西韦/莫努匹韦等）皆靠精准匹配人源酯酶大获成功。",
         "crossFunctionalImpactZh": "改静滴或日吞 6 克巨片彻底摧毁门诊口服抗病毒药的商业价值（TPP 崩盘）。"
       },
       {
@@ -139,7 +139,7 @@
         "label": "方案 D：暂停 PRX-790 爬坡，花费 12 个月专门以静脉注射完整前药 PRX-790 在大鼠和猴中重做全套 GLP 毒理以人为拉高完整前药安全窗，随后再重新回到临床把 PRX-790 剂量爬升至 900 mg QD",
         "summaryZh": "明知 PRX-790 在人类体内几乎无法被 CES1/2 有效激活，仍耗费巨资补毒理去硬扛一个 70% 未转化低效前药。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "在大鼠体内哪怕静注完整前药也会在 4 分钟内被血浆 Ces1c 水解光，根本无法在大鼠体内维持高完整前药暴露，最终仍无法满足双种属毒理覆盖要求！",
+        "regulatoryRiskZh": "大鼠血浆 Ces1c 在 4 分钟内即可快速水解静脉注入的完整前药。即使改为静脉给药，也未必能维持足够的完整前药暴露以支持双种属毒理评估。",
         "scientificCritiqueZh": "70% 未转化的低效前药进入人群后还会因 CES1 基因多态性（如 G143E）和乙醇/合并用药抑制产生剧烈的 5–10 倍疗效波动与高片剂负荷，天生不具备成药竞争力。",
         "crossFunctionalImpactZh": "耗时 12 个月、耗资数百万美元却把最核心的「人源水解效率低下」顽疾原封不动留给了 Phase 2/3。"
       }
@@ -151,14 +151,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 大鼠单位体重清除率很高，指数就会很大吗？",
-        "instructionZh": "载入本案参数。把大鼠、食蟹猴和比格犬 CL 分别设为 75、5.5、6 mL/min/kg。保留 fu 比 1.3。设人肝细胞 CL_int,u 为 4，AO 设为 0。读取 b 和 RoE 卡片下的朴素值。分别读食蟹猴 fu 校正及肝细胞 IVIVE。比较三种结果的排序。",
+        "instructionZh": "载入本案参数。把大鼠、食蟹猴和比格犬 CL 分别设为 75、5.5、6 mL/min/kg。保留 fu 比 1.3。将人肝细胞 CL_int,u 设为 4 µL/min/10⁶ 细胞，AO 情景系数设为 0。读取指数 b 和 RoE 估计下方的朴素缩放值。分别读食蟹猴 fu 校正及肝细胞 IVIVE。比较三种结果的排序。",
         "takeawayZh": "前药消失还可能来自其他途径。表中的 CL 分歧无法定位 CES 水解，更不能直接推断活性母药暴露。",
         "task": {
           "id": "C79-E1",
           "simulatorType": "human_pk_ivive_allometry",
           "startZh": "载入本案参数。把大鼠、食蟹猴和比格犬 CL 分别设为 75、5.5、6 mL/min/kg。保留 fu 比 1.3。",
           "stepsZh": [
-            "设人肝细胞 CL_int,u 为 4，AO 设为 0。读取 b 和 RoE 卡片下的朴素值。",
+            "将人肝细胞 CL_int,u 设为 4 µL/min/10⁶ 细胞，AO 情景系数设为 0。读取指数 b 和 RoE 估计下方的朴素缩放值。",
             "分别读食蟹猴 fu 校正及肝细胞 IVIVE。比较三种结果的排序。"
           ],
           "checks": [
@@ -195,12 +195,12 @@
       },
       {
         "title": "实验 2 · 提高内在清除能让两种预测收敛吗？",
-        "instructionZh": "载入本案参数。将食蟹猴 CL 设为 16 mL/min/kg、fu 比设为 1、AO 占比设为 0。把肝细胞 CL_int,u 设为 4，记录 IVIVE 和食蟹猴 fu 校正 CL。只改 CL_int,u 至 95 µL/min/10⁶ 细胞，重新读取两项。比较两种估计的相对位置。",
+        "instructionZh": "载入本案参数。将食蟹猴 CL 设为 16 mL/min/kg、人猴 fu 比设为 1、AO 情景系数设为 0。把肝细胞 CL_int,u 设为 4，记录 IVIVE 和食蟹猴 fu 校正 CL。只改 CL_int,u 至 95 µL/min/10⁶ 细胞，重新读取两项。比较两种估计的相对位置。",
         "takeawayZh": "提高的是总体内在清除参数。要判断前药转化效率，还需区分生成活性物的比例和母药自身清除。",
         "task": {
           "id": "C79-E2",
           "simulatorType": "human_pk_ivive_allometry",
-          "startZh": "载入本案参数。将食蟹猴 CL 设为 16 mL/min/kg、fu 比设为 1、AO 占比设为 0。",
+          "startZh": "载入本案参数。将食蟹猴 CL 设为 16 mL/min/kg、人猴 fu 比设为 1、AO 情景系数设为 0。",
           "stepsZh": [
             "把肝细胞 CL_int,u 设为 4，记录 IVIVE 和食蟹猴 fu 校正 CL。",
             "只改 CL_int,u 至 95 µL/min/10⁶ 细胞，重新读取两项。比较两种估计的相对位置。"
@@ -320,14 +320,14 @@
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "建立全公司前药立项硬门控，永久杜绝「啮齿类血浆 CES 假象」重演",
         "whatToSayEn": "Going forward, no ester or amide prodrug advances to GLP tox without passing a mandatory 4-assay gate: (1) human vs monkey vs rat blood stability WITH and WITHOUT NaF/PMSF, (2) recombinant human CES1 & CES2 kinetic mapping, (3) human primary hepatocyte + intestinal S9 activation IVIVE, and (4) monkey (not rodent) PK confirmation.",
-        "whyItWorksZh": "将惨痛教训立刻沉淀为 DMPK 团队可复制的 4 项硬性前置筛查 SOP，提升整个早研转化平台的长期命中率。",
+        "whyItWorksZh": "整理 4 项标准化前期筛查流程，供 DMPK 团队在其他早研项目中使用。",
         "pitfallToAvoidZh": "不要把责任归咎于某个动物实验人员，而要直指行业共性的「大鼠血浆 Ces1c 物种表达差异」系统盲区。"
       },
       {
         "group": "Bioanalytical",
         "objectiveZh": "在 PRX-791 所有临床前与临床研究中锁死防离体水解采血与双分析物 ICH M10 验证标准",
         "whatToSayEn": "Validate sample stabilization separately in rat, monkey and human blood. Compare immediate processing with realistic site delays, testing both parent loss and active metabolite formation. Verify whether the proposed limit of 5% hydrolysis over 60 minutes is achievable before starting GLP studies.",
-        "whyItWorksZh": "把生物分析团队前置拉进 GLP 毒理设计阶段，彻底根除离体水解污染毒代暴露安全窗的老毛病。",
+        "whyItWorksZh": "设计 GLP 毒理研究时请生物分析团队参与，减少离体水解对毒代动力学暴露安全窗估计的影响。",
         "pitfallToAvoidZh": "务必先核查选用的酯酶抑制剂（如 NaF 或强酸）是否会破坏前药自身的化学稳定性或引发溶血干扰质谱离子化！"
       }
     ],
@@ -346,8 +346,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自全球前药研发中频发的「采血管未加酯酶抑制剂致离体血浆水解污染 TK/PK 数据」监管审计教训（ICH M10 2022；Di, Curr Drug Metab 2019, PMID 30129408）。",
-        "titleZh": "采血后室温放置 15 分钟未加酯酶抑制剂，离体水解令大鼠 TK 完整前药暴露被低估 10 倍！",
-        "titleEn": "Ex Vivo Whole-Blood Esterase Hydrolysis Without Stabilizer Corrupts Rodent TK Safety Margins",
+        "titleZh": "未加酯酶抑制剂的样本在室温放置 15 分钟，为何测量值仅为原来的十分之一？",
+        "titleEn": "How 15 minutes at room temperature without an esterase inhibitor led to tenfold underestimation of intact prodrug exposure in rats",
         "triggerContextZh": "回顾核查 PRX-790 大鼠 GLP 毒代（TK）操作记录时发现：全血采集进普通肝素管后在室温放置 15–20 分钟才离心，期间大鼠血浆高活性 Ces1c 在试管内持续狂切前药——导致实测大鼠完整前药浓度被离体低估近 10 倍、而活性母药被人为拉高！",
         "downstreamCascadeZh": "离体水解不仅令团队在 Pre-IND 误算大鼠真实完整前药安全窗，更会在 FDA BIMO/OSIS 核查时因违反 ICH M10 全血稳定性要求导致整份毒代报告作废。",
         "involvedGroups": [
@@ -357,7 +357,7 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "在启动优化前药 PRX-791 的动物 TK 与人体 FIH 前，如何从源头彻底锁死防离体水解全血稳定性？",
+          "questionAnsweredZh": "优化后的前药 PRX-791 开展动物毒代动力学（TK）及 FIH 研究前，应如何验证全血稳定性并控制离体水解？",
           "clinicalBurdenSavedZh": "避免因离体伪影重做百万美元 GLP 毒代试验或引发 FIH 真实暴露误判。",
           "residualRiskZh": "须同步核验添加抑制剂（如 NaF/草酸钾或酸性稳定剂）对红细胞溶血及母药/前药各自化学稳定性的双向影响。"
         },
@@ -394,8 +394,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于人肝 CES1 遗传多态性（如 G143E 功能缺失突变）及乙醇（Ethanol）作为经典人 CES1 强抑制剂的真实临床药理研究（Laizure et al., Pharmacotherapy 2013, PMID 23386599；Imai, DMPK 2006, PMID 16858120）。",
-        "titleZh": "CES1 专属优化前药 PRX-791 遭遇「CES1 G143E 基因突变 + 饮酒（乙醇抑制）」双重激活受阻风险！",
-        "titleEn": "Human CES1 G143E Loss-of-Function Polymorphism & Ethanol Interaction Risk for CES1-Activated Prodrug",
+        "titleZh": "CES1 G143E 变异和乙醇是否会共同影响 PRX-791 的活化？",
+        "titleEn": "Could the CES1 G143E variant and ethanol together impair activation of PRX-791?",
         "triggerContextZh": "优化前药 PRX-791 高度依赖人肝 CES1 完成首过激活（占总激活途径 92%）。文献证实：约 3%–4% 高加索人群携带 CES1 功能缺失突变 G143E（杂合即显著降低奥司他韦/哌甲酯水解）；且饮酒（乙醇）不仅是 CES1 强抑制剂还会诱导转酯化生成乙酯副产物！",
         "downstreamCascadeZh": "若未在早研阶段评估 CES1 遗传变异与乙醇/肝损对 PRX-791 激活的冲击，Phase 2/3 中部分患者可能突发活性母药暴露腰斩致抗病毒治疗失败，并伴完整前药激增。",
         "involvedGroups": [
@@ -442,9 +442,9 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高亲脂性酯类前药在胃肠 pH 依赖性化学水解与高脂餐胆盐增溶双向博弈的生物药剂学规律（参考阿比特龙醋酸酯前药食物效应先例）。",
-        "titleZh": "口服前药 PRX-791 高脂餐后溶解度暴增 4 倍，反令肠壁 CES2 局部饱和并触发正向食物效应！",
-        "titleEn": "High-Fat Meal Solubilization Surge Overwhelms Gut Esterase & Drives Steep Positive Food Effect",
-        "triggerContextZh": "虽然 PRX-791 在空腹 FIH 表现优异（母药 F = 68%、完整前药 <4%），但在 Part C 高脂餐食物效应臂中发现：高脂餐令亲脂前药在肠腔溶出暴增，空腹原本未完全吸收的部分彻底被吸收，活性母药 AUC 跃升 2.1× 且短暂穿透肠壁的完整前药峰浓度上升 3.8×！",
+        "titleZh": "高脂餐使溶解度达到原来的 4 倍，PRX-791 吸收增加会使肠道 CES2 饱和吗？",
+        "titleEn": "A high-fat meal quadruples solubility. Could increased absorption of PRX-791 saturate intestinal CES2?",
+        "triggerContextZh": "PRX-791 空腹 FIH 数据显示，母药 F 为 68%，完整前药 F <4%。Part C 中，高脂餐改善了亲脂前药在肠腔内的溶出。活性母药 AUC 和完整前药峰浓度分别达到空腹时的 2.1 倍和 3.8 倍，提示吸收增加。",
         "downstreamCascadeZh": "若未搞清「食物促溶出增吸收 vs 局部酯酶饱和」的定量机制，既可能在随餐服药时令完整前药峰浓越界，也可能在空腹服药时遭遇高变异（CV > 65%）拖累疗效。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
@@ -464,7 +464,7 @@
               "id": "OPT_A",
               "label": "利用 PBBM 核查餐后完整前药 Cmax 仍在安全窗内，立即在 Phase 1 补测「普通低脂早餐（400 kcal）」与「空腹增溶处方」对比，评估以「常规随餐服药 + 剂量微调（省药降变异）」或「无食物效应商业片」锁定最优标签",
               "verdict": "OPTIMAL",
-              "rationaleZh": "参照维奈克拉（利用正向食物效应稳变异）与阿比特龙（警惕极端餐后暴涨）双先例，用低脂餐定量核验把正向食物效应从隐患变为稳暴露降剂量的资产！"
+              "rationaleZh": "参考维奈克拉和阿比特龙的正向食物效应，评估低脂餐能否在避免峰浓度过高的前提下减少暴露变异并支持降低剂量。"
             },
             {
               "id": "OPT_B",
@@ -480,8 +480,8 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "通过肠-肝耦合 PBBM 仿真并经 12 例低脂餐队列实测确认：普通低脂餐（400 kcal）即可将空腹吸收变异由 55% 压至 24%、母药增幅温和稳定在 1.55× 且完整前药峰浓严格低于安全红线 1/4，完美支持「可随餐服用」友好标签。",
-        "crossFunctionalAlignmentZh": "临床药理联合 CMC 与临床医学在 Phase 2 启动前锁定商业片剂溶出与常规随餐给药指引。",
+        "quantitativeDesignSpecZh": "用 12 例受试者的 400 kcal 低脂餐数据核对肠–肝耦合 PBBM 预测。吸收变异由空腹时的 55% 降至 24%，母药暴露为空腹时的 1.55 倍，完整前药峰浓度低于安全阈值的 1/4。若拟笼统标注“可随餐服用”，还需评估其他餐食条件。",
+        "crossFunctionalAlignmentZh": "Phase 2 前，临床药理、CMC 与临床医学团队应共同确定商业片剂的溶出标准及拟议随餐用药说明。",
         "referenceAnchor": "FDA Food Effect Guidance (May 2026); Abiraterone & Venetoclax Food Effect Precedents"
       },
       {
@@ -490,8 +490,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于小分子酯类前药释放醇/酸副产物的 FDA MIST 与辅料/裂解产物安全性审评要求（FDA MIST 2020；ICH M3(R2)）。",
-        "titleZh": "前药水解切下的非活性酯基「裂解副产物（Promoietyl Alcohol/Acid）」是否触发 FDA MIST 安全审查？",
-        "titleEn": "Evaluating Safety of Cleaved Prodrug Promoieties Under FDA 2020 MIST & ICH M3(R2)",
+        "titleZh": "酯键水解释放的无活性醇或酸是否需要开展 MIST 安全性评估？",
+        "titleEn": "Does the inactive alcohol or acid released by ester cleavage warrant a MIST safety assessment?",
         "triggerContextZh": "当 PRX-791 在人肝 CES1 高效水解为活性母药 PRX-790A 时，按 1:1 摩尔当量同步释放出酯基修饰片段（Promoiety，如某种特定取代烷基醇或羧酸）。部分团队成员认为「这只是前药帽子、切下来没药理活性，不用管」——但 FDA 毒理审评员审阅前药 IND/NDA 必问裂解片段的体内去向与毒性（如甲醇/乙二醇类或反应性醛类前药片段）！",
         "downstreamCascadeZh": "若忽视前药裂解基团的化学毒理与人体循环定量，可能在 Pre-IND 或 NDA 审评阶段被 FDA 突然要求补做裂解片段专项毒理或代谢追踪。",
         "involvedGroups": [

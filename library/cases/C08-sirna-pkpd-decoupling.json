@@ -2,9 +2,9 @@
   "id": "C08",
   "order": 8,
   "wave": 2,
-  "titleZh": "GalNAc-siRNA 的血浆-肝脏解耦、Q6M 给药间隔优化与精简临床药理包设计",
-  "titleEn": "GalNAc-siRNA Clinical Pharmacology: Plasma-vs-Liver Decoupling, Q6M Durability & Oligo Guidance",
-  "subtitleZh": "新入职的小分子背景临床药理顾问建议给一款血浆半衰期仅 9 小时的肝靶向 siRNA 设计每日给药 + 全套 CYP DDI + 独立 TQT——如何依据 FDA 2024 寡核苷酸指南纠偏并省下数百万美元？",
+  "titleZh": "每 6 个月给药一次的 GalNAc-siRNA 在血浆和肝脏中的动力学",
+  "titleEn": "Plasma and liver kinetics of a GalNAc-siRNA dosed every 6 months",
+  "subtitleZh": "顾问根据 9 小时的血浆半衰期建议每日给药，并开展全套 CYP 相互作用研究和独立的全面 QT 研究。如何参考 FDA 2024 年寡核苷酸药物指南，重新评估给药间隔和各项研究的必要性？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 20,
   "phases": [
@@ -33,9 +33,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部 CPDP 评审争议（SIR-901）为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "深刻理解 GalNAc-siRNA 经肝细胞 ASGPR 迅速摄取并装载进细胞内 RISC 复合物所带来的“血浆 PK（小时级）与肝脏 PD（数月级）彻底解耦”机理。",
-    "掌握 FDA 2024 年 6 月《寡核苷酸临床药理终稿指南》的核心豁免红利：何时可豁免传统 CYP 直接底物临床 DDI 与独立 TQT 试验，以及为何仍须评估间接细胞因子 DDI 与肝/肾功能不全。",
-    "学会用肝脏间接效应（Indirect Response）PK/PD 模型证明 Day 1 → Month 3 加强剂后再转 Q6M 维持的定量必要性。"
+    "说明肝细胞通过 ASGPR 快速摄取 GalNAc-siRNA 并将其引导链装载至 RISC 的过程，解释为何血浆暴露仅数小时，而肝脏药效可持续数月。",
+    "依据 FDA 2024 年 6 月寡核苷酸指南终稿，判断何时可豁免 CYP 底物临床 DDI 研究和独立 TQT 试验。评估细胞因子介导的间接相互作用及肝肾功能损害的影响。",
+    "利用肝脏间接反应 PK/PD 模型，评估第 1 天和第 3 个月给药、此后每 6 个月维持给药的方案。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -45,7 +45,7 @@
     "timestamp": "Wed 09:20 AM EST • Phase 1b/2 Portfolio Budget Review",
     "urgencyTag": "CPDP Over-Engineering Alert",
     "bodyEn": "Team,\n\nI just reviewed the draft Clinical Pharmacology Development Plan (CPDP) prepared by our external small-molecule CRO consultant for SIR-901 (our GalNAc-conjugated hepatic siRNA targeting lipid protein X). Something looks wildly off:\n\n1. They budgeted $3.5M for a standalone moxifloxacin Thorough QT (TQT) study AND $2.8M for 4 dedicated clinical CYP3A4/CYP2D6/P-gp DDI studies (itraconazole, rifampin, midazolam, digoxin).\n2. Because Phase 1 SAD showed SIR-901 plasma half-life is only ~9 hours (undetectable in plasma by 48h!), the consultant questioned how we can possibly justify Q6M dosing and wants us to collect plasma PK troughs at Month 3 and Month 6 in Phase 3.\n3. Meanwhile, they skipped any hepatic impairment evaluation claiming 'siRNAs aren't metabolized by CYPs so liver disease doesn't matter.'\n\nBefore I take this $14M budget to the CFO on Friday, please audit this CPDP against the June 2024 FDA Oligonucleotide Guidance!\n— Kevin",
-    "walkthroughZh": "心血管代谢副总裁发来紧急审核请求：外包小分子背景 CRO 顾问给肝靶向 GalNAc-siRNA（SIR-901）起草了一份高达 1,400 万美元的临床药理开发计划（CPDP），里面踩遍了“用小分子模板硬套小核酸”的三大经典雷区：（1）安排了 350 万美元独立 TQT 和 4 个传统 CYP/P-gp 临床 DDI 试验；（2）看到血浆半衰期只有 9 小时、48 小时就测不到，不仅质疑 Q6M 给药合理性，还想在 III 期第 3/6 个月抽血测根本测不到的血浆谷浓度；（3）反而跳过了肝功能不全评估，误以为不走 CYP 就不用管肝脏！",
+    "walkthroughZh": "一家专做小分子药物的 CRO 为肝靶向 GalNAc-siRNA SIR-901 拟定了耗资 1,400 万美元的临床药理计划，包括一项 350 万美元的独立 TQT 试验和 4 项 CYP/P-gp 临床 DDI 试验。药物的血浆半衰期仅 9 小时，48 小时后已测不到。顾问因此质疑每 6 个月给药一次的合理性，却又建议在 III 期第 3 和第 6 个月测血浆谷浓度。顾问还因清除不依赖 CYP 而省略了肝损评估。这些安排哪些适合本品？",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -72,7 +72,7 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Director, Oligonucleotide DMPK",
         "quoteEn": "SIR-901 isn't a CYP substrate, inhibitor, or inducer in human hepatocytes, and our tissue distribution shows >85% liver uptake via ASGPR within hours. Measuring plasma PK at Month 3 will literally return 100% BLQ!",
-        "subtextZh": "小核酸 DMPK 专家一针见血指出了外包小分子顾问对寡核苷酸 ADME 机制的根本误解。",
+        "subtextZh": "小核酸 DMPK 专家指出，外部顾问按小分子经验推断寡核苷酸的 ADME，忽略了机制差异。",
         "validConcernZh": "较晚时间点的血浆采样信息量可能很低。应根据定量下限、组织分布、体外结果与潜在间接效应决定采血和 DDI 研究范围。",
         "blindSpotZh": "需注意按 FDA 2024 寡核苷酸指南，若 siRNA 通过免疫刺激改变促炎细胞因子（如 IL-6）水平，仍须书面评估“间接细胞因子介导的 CYP 调控风险”，只是通常无需独立临床试验（如无炎症刺激信号）。"
       },
@@ -80,8 +80,8 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP, Cardiometabolic Clinical Development",
         "quoteEn": "Patients on statins often have fatty liver / mild-to-moderate hepatic impairment or chronic kidney disease! If ASGPR expression drops in cirrhotic liver, does our 6-month durability shorten?",
-        "subtextZh": "医学总监敏锐抓住了真问题：肝损虽不改变 CYP 代谢，却可能减少肝细胞 ASGPR 受体数量从而改变 siRNA 摄取与药效持续期！",
-        "validConcernZh": "肝损与肾损（部分原形/代谢短链经肾排泄导致肾损时血浆暴露升高）反而是寡核苷酸 NDA 必须认真评估的核心特殊人群！",
+        "subtextZh": "医学总监敏锐抓住了真问题：肝损虽不改变 CYP 代谢，却可能减少肝细胞 ASGPR 受体数量从而改变 siRNA 摄取与药效持续期。",
+        "validConcernZh": "肝损与肾损（部分原形/代谢短链经肾排泄导致肾损时血浆暴露升高）反而是寡核苷酸 NDA 必须认真评估的核心特殊人群。",
         "blindSpotZh": "需要定量药理通过“血浆 PK + 肝脏间接效应 PD 模型”把肝肾损对血浆暴露（Cmax/AUC）与对长期靶标抑制（PD 持久性）分开评估。"
       },
       {
@@ -101,14 +101,14 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "体外 CYP 结果有助于判断是否需要临床 DDI 试验。肝功能损害还可能改变肝细胞摄取和药效，不能仅用常规转氨酶测量替代分层评估。",
         "scientificCritiqueZh": "给药 48 小时后血浆浓度低于定量下限，不能推断体内药物清零。应先评价早期血浆 PK 与随访期药效的互补性，再决定是否保留远期血浆采样。",
-        "crossFunctionalImpactZh": "CFO 预算审查极难过关，ClinOps 在 III 期白白抽取大量无效血样，且 NDA 审评期仍会因缺乏肝损数据遭遇补件或 PMR。"
+        "crossFunctionalImpactZh": "CFO 预算审查极难过关，ClinOps 在 III 期抽取大量无效血样，且 NDA 审评期仍会因缺乏肝损数据遭遇补件或 PMR。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：基于血浆快清除与肝脏长效解耦机制，同步申请豁免 TQT、全部临床 DDI 及独立肝/肾损伤研究，仅以 Phase 3 群体 PD 模型支撑全部标签",
         "summaryZh": "援引 SIR-901 经核酸酶降解、无 hERG 通道入胞风险且 48 小时血浆清零的分子特征，向 FDA 一次性申请豁免 TQT、CYP DDI 以及全部专用肝/肾功能不全试验，将 CPDP 预算极限压缩至 <$3M，仅依托 Phase 3 大样本纵向 LDL-C 数据与轻度肝肾损亚组完成 NDA 申报。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "过度豁免违反 FDA 2024 寡核苷酸终稿指南的明确底线——指南强调肾损伤可导致血浆暴露显著抬升（安全风险）、肝损伤可降低 ASGPR 介导的靶器官摄取并改变长期 PD，均须开展专用评估。",
+        "regulatoryRiskZh": "按 FDA 2024 年寡核苷酸终稿，需分别评估肾损导致血浆暴露升高、肝损影响 ASGPR 介导摄取和长期药效的可能性。全面豁免可能遗漏这些风险。",
         "scientificCritiqueZh": "Phase 3 试验通常排除中重度肝硬化（Child-Pugh B/C）与重度肾损患者，仅靠轻度亚组群体 PD 无法回答中重度器官损伤下的血浆暴露安全性与 6 个月药效持久性。",
         "crossFunctionalImpactZh": "节约早期预算可能导致特殊人群证据不足。若缺少肝肾功能分层的药效随访，标签可能需要说明数据局限或追加研究。"
       },
@@ -117,9 +117,9 @@
         "label": "方案 C：依据寡核苷酸指南豁免独立 TQT 与 CYP DDI，但鉴于 9 小时血浆半衰期将维持频次加密至 Q1M，并开展 0–48 小时纯血浆 PK 肝/肾损伤研究",
         "summaryZh": "精准引用 FDA 2024 终稿指南砍掉 $6.3M 的 TQT 与 4 项 CYP DDI 试验；为消除临床与审评官对 9 小时短半衰期支撑半年给药持久性的疑虑，将 III 期维持给药稳妥加密至每月皮下注射一次（Q1M），并按常规小分子标准开展 0–48 小时血浆 PK 肝/肾损伤桥接研究。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "DDI 与 TQT 豁免方向正确，但仅测 0–48 小时血浆 PK 的肝损伤试验无法满足 FDA 2024 寡核苷酸指南对“同步评估肝损伤下靶器官药效持久性”的核心要求。",
-        "scientificCritiqueZh": "未运用细胞内 RISC 间接效应（Indirect Response）模型驾驭 PK/PD 解耦，因血浆半衰期短而放弃 Q6M 改打 Q1M 属于典型的小分子思维惯性；且肝损下 48 小时血浆暴露变化根本不能反映 60–90 天后 LDL-C 降幅是否回弹。",
-        "crossFunctionalImpactZh": "主动放弃半年一针（Q6M）的突破性商业壁垒，退回每月一针后在面对已上市 PCSK9 单抗与 Inclisiran 时将彻底丧失市场差异化优势。"
+        "regulatoryRiskZh": "即使 DDI 和 TQT 豁免有依据，肝损研究仅测 0–48 小时血浆 PK，也难以回答 FDA 2024 年寡核苷酸指南关注的药效持续性问题。",
+        "scientificCritiqueZh": "胞内 RISC 的间接效应可以解释血浆 PK 与药效持续时间的差异。不能仅因血浆半衰期短就把 Q6M 改成 Q1M。肝损患者 48 小时内的暴露变化也不足以判断 60–90 天后 LDL-C 是否回升。",
+        "crossFunctionalImpactZh": "主动放弃半年一针（Q6M）的突破性商业壁垒，退回每月一针后在面对已上市 PCSK9 单抗与 Inclisiran 时可能失去市场差异化优势。"
       },
       {
         "id": "OPT_D",
@@ -143,7 +143,7 @@
         "task": {
           "id": "C08-E1",
           "simulatorType": "sirna_pkpd_decouple",
-          "startZh": "载入本案参数，保留本案预设。独立假设峰后按 9 h 半衰期指数衰减。",
+          "startZh": "载入本案参数，保持各项设定不变。手算时假设浓度自峰值起按 9 小时半衰期指数下降。",
           "stepsZh": [
             "记录血浆峰值，用峰值 × 2^(−48/9) 手算 48 h 的近似浓度。",
             "读取 Day 180 LDL-C 降幅，输入降幅大小，不带负号。"
@@ -176,15 +176,15 @@
       },
       {
         "title": "实验 2 · 比较加强选项和摄取系数",
-        "instructionZh": "取消 Day 90 勾选，记录 Day 180 的降幅大小。恢复勾选，再将相对摄取倍数设为 0.65，记录同一时间点降幅和时间平均降幅。",
+        "instructionZh": "取消勾选第 90 天负荷针，记录第 180 天 LDL-C 降幅的绝对值。重新勾选第 90 天负荷针，再将相对摄取倍数设为 0.65。第 180 天的降幅和时间平均降幅均填正数。",
         "takeawayZh": "模型从第 30 天起计算平均值。摄取系数是情景参数，不能直接解释为一种肝损分级。",
         "task": {
           "id": "C08-E2",
           "simulatorType": "sirna_pkpd_decouple",
           "startZh": "载入本案参数，确认间隔 180 天、摄取倍数 1，初始勾选 Day 90。以下降幅均填正数。",
           "stepsZh": [
-            "取消 Day 90 勾选，记录 Day 180 的降幅大小。",
-            "恢复勾选，再将相对摄取倍数设为 0.65，记录同一时间点降幅和时间平均降幅。"
+            "取消勾选第 90 天负荷针，记录第 180 天 LDL-C 降幅的绝对值。",
+            "重新勾选第 90 天负荷针，再将相对摄取倍数设为 0.65。第 180 天的降幅和时间平均降幅均填正数。"
           ],
           "checks": [
             {
@@ -208,7 +208,7 @@
           ],
           "rubricZh": [
             "说明两次比较都要以原预设为参照。",
-            "勾选改变后续输入日历，不能单独归因于第 90 天的瞬时效应。"
+            "开关改变的是整套给药时间。在本题间隔下，勾选时于第 0、90、270 天给药，取消勾选时于第 0、180、360 天给药。不能把全部差异归因于第 90 天的即时效应。"
           ]
         }
       }
@@ -218,7 +218,7 @@
         "title": "血浆快速消除与肝内 RISC 催化降解间接效应（Indirect Response）模型",
         "latex": "\\frac{dA_{\\text{RISC}}}{dt} = -k_{\\text{RISC}} A_{\\text{RISC}}, \\quad \\frac{dR_{\\text{LDL}}}{dt} = k_{\\text{in}}\\left(1 - \\frac{E_{\\max} A_{\\text{RISC}}}{\\text{ED}_{50} + A_{\\text{RISC}}}\\right) - k_{\\text{out}} R_{\\text{LDL}}",
         "variablesZh": [
-          "A_{\\text{RISC}}：肝细胞内已装载的活性 RISC-siRNA 复合物池（由 ASGPR 介导摄取，消除半衰期可达数月，与 9 小时血浆半衰期彻底解耦）",
+          "A_{\\text{RISC}}：肝细胞内已装载 siRNA 的活性 RISC 复合物池。经 ASGPR 介导摄取后，胞内半衰期可达数月，远长于 9 小时的血浆半衰期。",
           "k_{\\text{in}},\\,k_{\\text{out}}：下游靶标（PCSK9 / LDL-C）的内源性合成与清除速率常数",
           "E_{\\max},\\,\\text{ED}_{50}：肝内 RISC 池驱动靶标抑制的最大效应与半数有效肝内载量"
         ],
@@ -235,7 +235,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "SIR-901 GalNAc-siRNA 284 mg Day 1/90/Q6M 血浆-肝脏解耦",
-      "targetHintZh": "切换 Month 3 负荷针开关，对比血浆 9 h 清除与肝内 RISC 180 天持续 LDL-C 压制。",
+      "targetHintZh": "切换第 90 天的负荷针，比较 9 小时的血浆半衰期与第 180 天的 LDL-C 变化。模型以首针为第 0 天，切换负荷针也会改变后续维持给药日期。",
       "params": {
         "dose_mg": 284,
         "includeMonth3Booster": true,
@@ -333,9 +333,9 @@
         "stage": "Phase 1",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "基于 FDA 2024 年 6 月《寡核苷酸治疗产品临床药理考量》终稿指南及 Leqvio（inclisiran，NDA 214012，2021 年获批）真实审评先例：GalNAc-siRNA 由核酸酶降解而非 CYP/转运体底物，且分子量约 17 kDa 的多聚阴离子难以进入 hERG 钾通道，FDA 明确接受机理豁免传统 CYP 临床 DDI 与独立 TQT 研究。",
-        "titleZh": "精简 CPDP 立项之战：以 FDA 2024 寡核苷酸指南豁免 TQT 与 4 项 CYP 临床 DDI",
-        "titleEn": "Streamlining the GalNAc-siRNA CPDP: Waiving Dedicated TQT & CYP DDI Trials via FDA 2024 Guidance",
+        "provenanceBasisZh": "可参考 FDA 2024 年 6 月寡核苷酸临床药理终稿和 Leqvio（inclisiran，NDA 214012，2021 年获批）。GalNAc-siRNA 主要经核酸酶降解。结合本案约 17 kDa 的分子量、多阴离子特征及 CYP、转运体和 hERG 证据，评估能否免做传统 CYP 临床 DDI 与独立 TQT 试验。",
+        "titleZh": "FDA 2024 年寡核苷酸指南能否支持豁免全面 QT 研究和 4 项临床 CYP 相互作用研究？",
+        "titleEn": "Does FDA’s 2024 oligonucleotide guidance support waiving a thorough QT study and four clinical CYP interaction studies?",
         "triggerContextZh": "SIR-901 即将进入 Phase 1b/2，外包小分子背景 CRO 提交了一份高达 1,400 万美元的传统 CPDP 预算，强行排入 350 万美元独立 Moxifloxacin 阳性对照 TQT 及伊曲康唑、利福平、咪达唑仑、地高辛 4 项临床 DDI 试验。心血管副总裁质疑预算膨胀，而法规保守派担心“不按 ICH E14 和 ICH M12 做全套试验会在 EOP2 被 FDA 勒令补做”。",
         "downstreamCascadeZh": "若盲从传统小分子模板，不仅白白烧掉近 800 万美元并占用稀缺的健康受试者 I 期床位，还会把临药团队的宝贵算力耗散在无科学价值的阴性 DDI 研究上，反而遗漏了真正关键的肝肾功能损伤 PD 桥接与免疫刺激监测。",
         "involvedGroups": [
@@ -383,8 +383,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Leqvio（inclisiran，NDA 214012，2021 年获批）虽然血浆 t1/2 仅约 9 小时、48 小时后血药浓度即低于定量下限，但依托肝脏 ASGPR 靶向摄取与细胞内 RISC 持久催化效应，通过 Phase 2 ORION-1（单剂 vs D1/D90 两剂）剂量与间隔优化，最终获批 284 mg SC D1、M3 随后 Q6M 的经典方案。",
-        "titleZh": "血浆 48 小时清零 vs 肝脏 6 个月药效：D1/M3 负荷与 Q6M 维持间隔定量论证",
-        "titleEn": "Plasma Clearance in 48h vs 6-Month Hepatic PD: Optimizing Loading (D1/M3) & Q6M Maintenance",
+        "titleZh": "血浆浓度在 48 小时内下降，肝内药效持续 6 个月，如何安排首剂、第 3 个月负荷和后续维持？",
+        "titleEn": "Plasma levels fall within 48 hours but liver effects persist for six months. Assess day 1 and month 3 loading followed by Q6M maintenance",
         "triggerContextZh": "Phase 1b 数据显示 SIR-901 血浆半衰期仅 9 小时，48 小时全员 BLQ，却使血清 PCSK9 下降 >75%、LDL-C 下降 ~50% 并持续近 180 天。临床运营与商业团队质疑：“血里 2 天就没药了，为什么还要在第 3 个月打一针负荷针？直接 D1 然后每 6 个月一针不是更方便？”而医学总监反过来担心 Q6M 末期（第 5–6 个月）LDL-C 回弹幅度过大，主张改成 Q3M 稳妥推进 Phase 3。",
         "downstreamCascadeZh": "若盲目跳过第 3 个月负荷针，前 6 个月时间平均 LDL-C 降幅会损失 ~7%–9%，削弱心血管结局试验（CVOT）的早期事件分离；若保守退回 Q3M，则会彻底丧失“一年仅打两针、与门诊复诊同步”的核心商业壁垒。",
         "involvedGroups": [
@@ -395,7 +395,7 @@
         ],
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
-          "questionAnsweredZh": "构建血浆–肝细胞 ASGPR 摄取–RISC 效应室（ke0 极慢）–PCSK9/LDL-C 间接效应（Turnover）模型，定量比较单剂 Q6M、D1/M3→Q6M 与 Q3M 三种方案的时间平均 LDL-C 降幅与谷值回弹。",
+          "questionAnsweredZh": "建立涵盖血浆、肝细胞 ASGPR 摄取、RISC 效应室及 PCSK9/LDL-C 周转的模型，假定效应室平衡较慢。比较每 6 个月一次、首剂后第 3 个月补一剂再每 6 个月一次、每 3 个月一次三种方案的平均 LDL-C 降幅和下次给药前的回升幅度。",
           "clinicalBurdenSavedZh": "以精简的 Phase 2 剂量/间隔探索试验（如 4 个核心臂、随访 180–270 天）叠加机理 PK/PD 模拟，避免在 Phase 3 设置多给药间隔对照臂，节省 >4,000 万美元。",
           "residualRiskZh": "肝脏内 RISC 复合物半衰期无法在人体直接活检测量，仅能由下游 PCSK9 与 LDL-C 恢复斜率反推，需在重度肝病或合并他汀极高 LDL-R 表达人群中检验可外推性。"
         },
@@ -431,9 +431,9 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "真实监管先例：在 Leqvio（inclisiran，NDA 214012）审评中，FDA 临床药理重点审查了两个与常规小分子截然不同的器官损伤机制：（1）肾损伤虽使血浆 Cmax/AUC 升高 2–3 倍（因肾排泄减少），但肝脏摄取与 LDL-C 降幅完全不变，故轻/中/重度肾损均无需调量；（2）肝损伤患者虽血浆暴露升高，但中度肝损因肝实质减少/ASGPR 表达下降导致 LDL-C 药效降幅略减弱，重度肝损则列明“未研究”。",
-        "titleZh": "肾损伤血浆暴露飙升 2.5 倍 vs 肝损伤 ASGPR 下降：器官损伤“PK+PD 双终点”陷阱",
-        "titleEn": "Renal PK Elevation vs Hepatic ASGPR Reduction: Dual PK+PD Organ Impairment Design",
+        "provenanceBasisZh": "Leqvio（inclisiran，NDA 214012）的 FDA 审评资料说明血浆暴露与肝脏药效可以不一致。本例肾损患者的血浆 Cmax、AUC 约升至原来的 2–3 倍，LDL-C 降幅相近，轻、中、重度肾损均未建议调量。中度肝损患者的暴露虽升高，LDL-C 降幅却较小，可能与功能性肝组织或 ASGPR 表达减少有关。重度肝损尚未研究。",
+        "titleZh": "肾功能不全时血浆暴露达参照值的 2.5 倍、肝功能不全时 ASGPR 减少，如何结合 PK 与 PD 判断？",
+        "titleEn": "Why both PK and PD matter with 2.5-fold higher plasma exposure in renal impairment and reduced ASGPR in hepatic impairment",
         "triggerContextZh": "SIR-901 开展专门肾损伤与肝损伤研究时，CRO 按小分子习惯仅设计了给药后 48 小时的单次血浆 PK 采样。初步肾损伤队列显示重度肾损（eGFR 15–29 mL/min）血浆 AUC 暴涨 2.6 倍，安全团队惊呼“必须给重度肾损减半剂量”；而肝损伤队列只测了 48 小时 PK 却完全没测 60–90 天 PCSK9 与 LDL-C 药效，面临 FDA 要求重做的巨大风险。",
         "downstreamCascadeZh": "若单看血浆 AUC 升高就给肾损伤患者盲目减半剂量，将导致极高心血管风险的 CKD 患者肝内药物不足、降脂失效；而肝损伤试验缺少 60–90 天 PD 数据，则无法回答中度肝损（Child-Pugh B）肝细胞 ASGPR 减少是否削弱疗效的监管核心拷问。",
         "involvedGroups": [
@@ -455,7 +455,7 @@
               "id": "OPT_A",
               "label": "将肾/肝损研究升级为 48h PK + 90 天 PCSK9/LDL-C PD，凭 PD 锚定肾损免调量与肝损边界",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全契合 FDA 2024 寡核苷酸指南与 Leqvio 审评逻辑：对血浆-靶器官解耦的 GalNAc-siRNA，器官损伤调量决策必须锚定靶器官 PD 与安全性，而非机械套用血浆 AUC 倍数。"
+              "rationaleZh": "可参照 FDA 2024 年寡核苷酸指南和 Leqvio 的经验。对于血浆暴露与靶器官药效不平行的 GalNAc-siRNA，器官功能损害时应结合靶器官 PD 和安全性判断是否调量，仅看血浆 AUC 倍数并不足够。"
             },
             {
               "id": "OPT_B",
@@ -481,8 +481,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于小核酸产品在商业化放量阶段常见盐型/标示剂量换算（如 inclisiran 284 mg 游离酸等价于 300 mg 钠盐）以及从 Phase 3 预充针（PFS）向自动注射器或新型赋形剂工艺变更时的 CMC–临床药理桥接实践推导。",
-        "titleZh": "游离酸 vs 钠盐标示剂量防错与商业规模固相合成工艺变更 PK/PD 可比性",
-        "titleEn": "Free-Acid vs Sodium-Salt Dose Labeling & Commercial Synthesis Scale-Up PK/PD Comparability",
+        "titleZh": "游离酸与钠盐的剂量换算防错及固相合成放大后的 PK/PD 可比性",
+        "titleEn": "Preventing free acid and sodium salt dose errors and assessing PK/PD comparability after scale-up of solid-phase synthesis",
         "triggerContextZh": "NDA 递交前 8 个月，CMC 将 SIR-901 从临床试验用批次（批规模 500 g）放大至商业 5 kg 固相合成产线，并发现微量短链杂质谱（n-1 序列）偏移 0.4% 及注射液黏度微升；与此同时，医学和临床研究长期口头称呼“300 mg 钠盐”，而 FDA 命名委员会（DMEPA）要求按游离酸精准标示为“284 mg”。若处理不当，既可能引发处方与临床研究报告（CSR）换算混乱，也可能触发额外生物等效性试验要求。",
         "downstreamCascadeZh": "若商业工艺批缺乏与临床批的物理化学-生物分析桥接说明，或 NDA 文本中 284 mg 与 300 mg 混用，极易收到 FDA CMC/临床药理联合 IR 甚至延误 PDUFA 审批节点。",
         "involvedGroups": [
@@ -504,7 +504,7 @@
               "id": "OPT_A",
               "label": "为保持与历史临床研究报告一致，在拟定 USPI 沿用 300 mg 钠盐标示并在脚注简单说明游离酸含量",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 活性成分盐型命名政策（USP Salt Policy）强制要求新分子实体按活性游离酸/碱标示剂量，违背命名规则将触发 DMEPA 驳回并埋下严重临床用药错误隐患。"
+              "rationaleZh": "应核对 USP Salt Policy 在本品中的适用性，明确按活性部分（游离酸或碱）还是盐的质量标示规格。剂量基准不清会增加用药差错风险，可能引发 DMEPA 质询。"
             },
             {
               "id": "OPT_B",

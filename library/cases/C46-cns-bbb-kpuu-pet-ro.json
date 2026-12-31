@@ -2,9 +2,9 @@
   "id": "C46",
   "order": 46,
   "wave": 8,
-  "titleZh": "中枢药物剂量选择：脑脊液浓度、Kp,uu,brain 与 PET 受体占有率",
-  "titleEn": "CNS dose selection using CSF, unbound brain partitioning and PET receptor occupancy",
-  "subtitleZh": "当 CSF 和脑实质暴露不一致时，如何结合游离浓度与 PET 占有率缩小候选剂量范围？",
+  "titleZh": "结合脑脊液、脑组织游离药物分配系数与 PET 占有率选择中枢用药剂量",
+  "titleEn": "CNS dose selection using CSF, Kp,uu,brain and PET occupancy",
+  "subtitleZh": "脑脊液和脑实质的药物暴露不一致时，如何结合游离药物浓度、脑与血浆游离浓度比（Kp,uu,brain）和 PET 测得的受体占有率，缩小候选剂量范围？",
   "difficulty": "Advanced",
   "estimatedMinutes": 22,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的口服 CNS 小分子项目 CNS-502 及 Phase 1 脑脊液 vs PET 成像预算冲突为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "彻底破除 CNS 药物研发中最常见也最昂贵的认知误区：“腰穿脑脊液（CSF）浓度 = 脑实质游离药物浓度（Cu,brain）”。",
-    "掌握 P-gp/BCRP 血脑屏障（BBB）主动外排与血-脑脊液屏障（BCSFB，脉络丛）转运体方向相反的生理机制，理解为何中等外排底物的 CSF/Cu,plasma 比值高达 0.85 而真实脑实质 Kp,uu,brain 却仅有 0.25。",
-    "学会在 Phase 1 巧妙嵌入精简人体脑 PET 受体占有率（RO）研究，结合血浆游离浓度–PET RO 群体 Emax 模型，将 Phase 2 剂量牢牢锁定在 60%–85% 目标治疗窗（兼顾起效门槛与锥体外系/镇静毒性上限）。"
+    "解释为何腰穿脑脊液（CSF）中的药物浓度未必能代表脑实质游离药物浓度（Cu,brain）。",
+    "比较血脑屏障的 P-gp/BCRP 外排与脉络丛转运，解释为何 CSF 浓度与血浆游离浓度之比为 0.85 时，Kp,uu,brain 可能仅为 0.25。",
+    "设计精简的 I 期 PET 受体占有率研究，用群体 Emax 模型关联血浆游离浓度与占有率。以 60%–85% 为目标范围评估 II 期剂量，兼顾起效、锥体外系反应和镇静风险。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -43,7 +43,7 @@
     "timestamp": "Tue 10:00 AM EST • Phase 1 → Phase 2 Gate Review",
     "urgencyTag": "Phase 2 Underdosing Trap",
     "bodyEn": "Portfolio Gate Dispute — CNS-502 (Oral Small Molecule for Major CNS Disorder, Receptor Ki = 5 nM, Therapeutic Target Window = 60–85% Brain RO):\n\n1. Clinical MD's Position: In our Phase 1 lumbar puncture cohort at 20 mg QD, unbound plasma Cu,plasma averaged 35 nM and CSF concentration reached 30 nM (CSF/Cu,plasma ≈ 0.85). Plugging 30 nM into C/(C+Ki) gives 86% predicted RO! MD says: 'Skip the $2.5M, 4-month human PET study and rush 20 mg QD straight into our $45M Phase 2 PoC trial!'\n2. DMPK Red Flag: In MDCK-MDR1/BCRP assays, CNS-502 has a P-gp efflux ratio of 4.2, and rat/NHP brain homogenate + microdialysis studies showed true unbound brain-to-plasma ratio Kp,uu,brain = 0.25 (while CSF/Cu,plasma was 0.80 in NHP too!).\n3. The Stakes: If human Kp,uu,brain is truly ~0.25 rather than 0.85, then at 20 mg QD (Cu,plasma = 35 nM), true brain unbound concentration is only ~8.8 nM — giving ~64% peak RO and dropping to <40% trough RO overnight! Meanwhile, pushing blindly to 100 mg QD risks crossing >90% RO and triggering mechanism-based sedation/EPS.",
-    "walkthroughZh": "口服中枢神经系统小分子（CNS-502，靶受体 Ki = 5 nM，有效且耐受的目标脑受体占有率治疗窗为 60%–85%）在 Phase 1 转 Phase 2 关键节点爆发剧烈路线分歧：医学总监看到 20 mg QD 的腰穿 CSF 浓度高达 30 nM（CSF/血浆游离比 0.85），套公式算出“86% 受体占有率”，要求立刻砍掉耗时 4 个月、耗资 250 万美元的人体 PET 成像研究，直接把 20 mg QD 推进耗资 4,500 万美元的 II 期概念验证（PoC）！然而 DMPK 拍案亮出红灯：该分子是中等 P-gp 外排底物（ER = 4.2），猴脑微透析显示真实脑实质 Kp,uu 仅有 0.25——这意味着 20 mg QD 谷值脑内占有率可能跌破 40%，直接把 4,500 万美元的 II 期拖入假阴性深渊！",
+    "walkthroughZh": "口服中枢神经系统药物 CNS-502 的靶受体 Ki 为 5 nM，拟定的脑内受体占有率目标为 60%–85%。每日口服 20 mg 时，腰穿脑脊液浓度为 30 nM，与血浆游离浓度之比为 0.85。医学负责人据此估计受体占有率为 86%，建议省去耗时 4 个月、耗资 250 万美元的人体 PET 研究，直接启动预算 4,500 万美元的 II 期概念验证试验。但 DMPK 团队指出，该药受 P-gp 外排影响（外排比为 4.2），猴脑微透析测得的脑实质 Kp,uu 仅为 0.25。如果人体脑实质的 Kp,uu 也接近这一水平，给药间隔末的脑内受体占有率可能低于 40%，试验可能因给药不足而无法检出疗效。",
     "assetProfile": [
       {
         "label": "Target & Window",
@@ -71,7 +71,7 @@
         "personaTitle": "Senior Director, CNS DMPK & Blood-Brain Barrier",
         "quoteEn": "CSF is secreted by the choroid plexus (BCSFB), where P-gp actually sits on the apical side pumping INTO CSF — the exact opposite of brain capillaries (BBB), where P-gp pumps OUT of brain parenchyma! For any P-gp substrate, CSF ALWAYS overestimates true brain ISF exposure by 3- to 5-fold!",
         "subtextZh": "DMPK 揭示神经药理学最经典的解剖反差：脉络丛与血脑屏障的 P-gp 极性相反，导致 P-gp 底物的 CSF 浓度天然虚高。",
-        "validConcernZh": "绝不能把 CSF 浓度当作脑间质液（ISF）浓度的等值替身来计算脑受体占有率。",
+        "validConcernZh": "不应把 CSF 浓度当作脑间质液（ISF）浓度的等值替身来计算脑受体占有率。",
         "blindSpotZh": "啮齿类与人类的 P-gp/BCRP 表达丰度也存在种属差异（人类脑微血管 BCRP 表达高于大鼠、P-gp 略低），因此仍需人体 PET 直接实测校准。"
       },
       {
@@ -88,7 +88,7 @@
         "quoteEn": "Wait — if a validated PET tracer already exists at specialized imaging centers, we don't need 40 subjects! An adaptive 12-to-16 subject healthy volunteer PET study with baseline + post-dose peak & trough scans can finish in 14–16 weeks while we prepare Phase 2 sites in parallel!",
         "subtextZh": "临床运营给出极高性价比的执行解：利用现有示踪剂开展自适应小样本 PET 并与 II 期中心启动并行推进。",
         "validConcernZh": "控制关键路径延迟至近乎为零（通过与 II 期伦理/中心筹备并行）。",
-        "blindSpotZh": "需临床药理用 D-最优采样设计（D-optimal sampling）精准安排每一例志愿者的给药剂量与扫描时间点（峰值 + 24h 谷值），用最少扫描次数把 EC50_plasma 钉死。"
+        "blindSpotZh": "用 D 最优设计选择各受试者的给药剂量与 PET 扫描时点，包括峰值附近和给药后 24 小时，以有限的扫描次数估计血浆 EC50。"
       }
     ],
     "options": [
@@ -106,7 +106,7 @@
         "label": "方案 B：采信 Phase 1 人体腰穿 CSF 实测数据（30 nM，对应 86% 预测 RO）优先于动物微透析外推，省下 250 万美元与 4 个月直接以 20 mg QD 启动 II 期 PoC",
         "summaryZh": "优先信任人体实测体液数据而非非临床动物模型，全力抢占 CNS 赛道先发入组时间窗口。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "II 期极大概率因真实谷值脑组织 RO 跌破 45% 遭遇假阴性惨败；即便勉强呈现微弱信号，在 EOP2 也会被 FDA 质疑缺乏人体脑靶点参与证据。",
+        "regulatoryRiskZh": "若实际脑组织谷值 RO 低于 45%，II 期可能出现假阴性。即便有初步信号，EOP2 仍需解释缺少人体靶点参与证据的问题。",
         "scientificCritiqueZh": "误将脉络丛主动泵入形成的高浓度 CSF 当作脑实质间质液（ISF）浓度——对于 P-gp ER = 4.2 的外排底物，人类 CSF 同样会系统性高估真实脑实质暴露 3–4 倍。",
         "crossFunctionalImpactZh": "为省 250 万美元将 4,500 万美元 II 期推入假阴性深渊，甚至冤杀真正有效的创新靶点。"
       },
@@ -117,7 +117,7 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "人类与猴/大鼠脑微血管 P-gp 与 BCRP 表达丰度存在显著种属差异（人脑 BCRP 相对更高而 P-gp 略低）；若人类真实 Kp,uu 为 0.45–0.55 而非 0.25，80 mg QD 会使峰值脑 RO 冲破 90% 触发严重镇静/锥体外系毒性，违背剂量优化原则。",
         "scientificCritiqueZh": "在窄治疗窗（60%–85% RO）中仅凭动物 Kp,uu 单点平移跳过人体校验，等同于拿耐受性崩盘赌种属比例完全相等。",
-        "crossFunctionalImpactZh": "极易引发 II 期高不良事件退组率，在精神/神经领域高退组同样直接摧毁统计效能。"
+        "crossFunctionalImpactZh": "容易引发 II 期高不良事件退组率，在精神/神经领域高退组同样可能降低检验效能。"
       },
       {
         "id": "OPT_D",
@@ -132,19 +132,19 @@
   },
   "act3Quantitative": {
     "simulatorType": "cns_bbb_pet_ro",
-    "simulatorTitleZh": "CNS 血脑屏障 Kp,uu,brain vs CSF 误判与脑 PET 受体占有率（RO）模拟器",
+    "simulatorTitleZh": "脑内游离分配系数与基于脑脊液浓度的受体占有率估算",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 把浓度倍数和占有率差分开",
-        "instructionZh": "将游离血浆浓度设为 35 nM，手算 CSF 与组织浓度之比，并读取两张 RO 卡。仅将血浆浓度调到 15 nM，记录脑内 PET 模型 RO。",
+        "instructionZh": "把血浆游离浓度设为 35 nM。将 CSF 估算浓度除以脑内游离浓度，再读取两种受体占有率估计值。只将血浆游离浓度调至 15 nM，记录模型预测的脑受体占有率。",
         "takeawayZh": "占有率函数 C/(Ki+C) 会压缩高浓度差异。两点并无取样时刻，不能认定第二点是实测谷值。",
         "task": {
           "id": "C46-E1",
           "simulatorType": "cns_bbb_pet_ro",
           "startZh": "载入本案参数，将脑组织 Kp,uu 调到 0.25，保留 CSF 比 0.85 和 Ki 5 nM。",
           "stepsZh": [
-            "将游离血浆浓度设为 35 nM，手算 CSF 与组织浓度之比，并读取两张 RO 卡。",
-            "仅将血浆浓度调到 15 nM，记录脑内 PET 模型 RO。"
+            "把血浆游离浓度设为 35 nM。将 CSF 估算浓度除以脑内游离浓度，再读取两种受体占有率估计值。",
+            "只将血浆游离浓度调至 15 nM，记录模型预测的脑受体占有率。"
           ],
           "checks": [
             {
@@ -219,12 +219,12 @@
     ],
     "formulas": [
       {
-        "title": "血脑屏障游离分配系数（Kp,uu,brain）与体内 PET 受体占有率方程",
+        "title": "脑与血浆游离药物分配系数（Kp,uu,brain）及平衡状态下的受体占有率",
         "latex": "K_{p,\\text{uu,brain}} = \\frac{C_{u,\\text{brain,ISF}}}{C_{u,\\text{plasma}}}, \\quad \\text{RO}(\\%) = \\frac{100 \\cdot C_{u,\\text{brain,ISF}}}{K_i + C_{u,\\text{brain,ISF}}} = \\frac{100 \\cdot C_{u,\\text{plasma}}}{\\left(K_i / K_{p,\\text{uu,brain}}\\right) + C_{u,\\text{plasma}}}",
         "variablesZh": [
           "K_{p,\\text{uu,brain}}：脑实质间质液（ISF）与血浆游离药物浓度稳态比（受 BBB 上 P-gp/BCRP 主动外排主导，常远低于 1）",
           "C_{u,\\text{plasma}}：血浆游离药物浓度；表观血浆半数占有浓度 \\text{EC}_{50,\\text{plasma,u}} = K_i / K_{p,\\text{uu,brain}}",
-          "\\text{RO}(\\%)：经人体 PET 放射性配体结合势（BP_ND）降幅直接实测的脑内靶点占有率"
+          "\\text{RO}(\\%)：由脑间质液游离浓度与 Ki 估计的受体占有率。另可根据 PET 放射性配体结合势（BP_ND）的变化估算占有率，供比较。"
         ],
         "interpretationZh": "在平衡且已知有效 Ki 的简化模型中，Ki=5 nM、Kp,uu=0.25 时，50% RO 所需血浆游离浓度为 20 nM。若误用 CSF 比值 0.80–0.85，估计为 5.9–6.25 nM，相差 3.2–3.4 倍。PET 估计 RO，不能直接测得 Kp,uu。只有引入可信的 Ki 等假设，才可从表观 EC50 反推分配比。"
       }
@@ -239,7 +239,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "脑内游离浓度与 CSF 替代偏差",
-      "targetHintZh": "练习将 Kp,uu 从题设动物值 0.25 改为 0.15。脑内与 CSF 替代估算相差 32.7 个百分点，二者均为模型值。",
+      "targetHintZh": "预设使用 Kp,uu = 0.15 和血浆游离浓度 40 nM，此时脑内模型与 CSF 替代估算的占有率相差 32.7 个百分点。做练习时先把 Kp,uu 改为题设动物值 0.25。",
       "params": {
         "unboundPlasmaConc_nM": 40,
         "kpUuBrain": 0.15,
@@ -258,7 +258,7 @@
       },
       {
         "stepTitle": "2. 锁定 II 期稳态谷/峰 RO 双边界剂量（60%–85% 靶窗）",
-        "detailZh": "结合 PopPK 变异（IIV）模拟出 90% 患者 24 小时谷值 RO ≥60% 且峰值 RO ≤85% 的精确日剂量（如 50 mg QD 或 30 mg BID），并在 II 期纳入两档剂量验证 E-R 关系。",
+        "detailZh": "在群体药代模型中纳入个体间变异，比较每日一次 50 mg 和每日两次 30 mg 等方案，检验是否有 90% 的患者在给药间隔末的受体占有率（RO）至少为 60%、峰值不超过 85%。在 II 期比较两个剂量的暴露应答关系。",
         "deliverable": "Phase 2 Target-Engagement Dose Selection Memo"
       },
       {
@@ -285,15 +285,15 @@
         "group": "Clinical Development (MD)",
         "objectiveZh": "用“250 万美元买 4,500 万美元 II 期保险”与 P-gp 脉络丛反差说服医学总监",
         "whatToSayEn": "For P-gp substrates like CNS-502, P-gp pumps drug OUT of brain parenchyma at the BBB but INTO CSF at the choroid plexus — which is why NHP CSF overestimated true brain Kp,uu by 3.4-fold! Spending $2.5M in parallel on a 14-subject human PET study protects our $45M Phase 2 PoC from failing solely due to 40% trough brain RO.",
-        "whyItWorksZh": "把晦涩的转运体极性讲成一听就懂的临床决策 ROI，彻底打消“拖工期、花冤枉钱”的顾虑。",
-        "pitfallToAvoidZh": "不要忘了在 PET 扫描中安排 24 小时谷值扫描（而非只扫峰值 Tmax），才能检验是否存在脑内滞后（hysteresis）并保障全天 RO 覆盖。"
+        "whyItWorksZh": "说明转运体的转运方向对临床决策有何影响，再评估相关研究的费用与时间是否合理。",
+        "pitfallToAvoidZh": "除了 Tmax 附近的 PET 扫描，还应考虑给药后 24 小时的扫描，评估脑内占有率变化是否滞后于血浆浓度变化，并检验全天覆盖情况。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
         "objectiveZh": "同步核查血浆蛋白结合率（fu,p）与脑匀浆非特异性结合（fu,brain）测定精度",
         "whatToSayEn": "Before locking our PET starting doses, let's double-check rapid equilibrium dialysis (RED) fu,plasma and fu,brain values across species and confirm whether CNS-502 has any active brain-penetrant metabolites that could confound the PET occupancy signal.",
         "whyItWorksZh": "避免因高蛋白结合率（fu <1%）测定误差或活性代谢物干扰导致 PET EC50 误判。",
-        "pitfallToAvoidZh": "切勿拿总血浆浓度或总脑浓度（Kp）计算占有率，永远坚持游离药物假说（Cu,plasma 与 Kp,uu,brain）。"
+        "pitfallToAvoidZh": "按游离药物假说估算占有率时，应使用 Cu,plasma 和 Kp,uu,brain。仅有血浆和脑内总浓度或其比值 Kp 并不足够。"
       },
       {
         "group": "Clinical Operations",
@@ -347,8 +347,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于中枢神经系统小分子药物研发中反复出现的经典血脑屏障（BBB）vs 血-脑脊液屏障（BCSFB）解剖外排机制差异推导：对于 P-gp 主动外排底物（ER=4.2），脉络丛向脑脊液的外排方向与 BBB 相反或弱于 BBB，导致 CSF 浓度系统性高估真实脑间质液游离浓度（Kp,uu,brain）达 3–4 倍。",
-        "titleZh": "CSF 假象大坑（3.4 倍高估脑浓度）：Phase 1 转 Phase 2 前的人体脑 PET RO 决断",
-        "titleEn": "Breaking the 3.4-Fold CSF Overestimation Trap: Defending a Pre-Phase 2 Human PET RO Study",
+        "titleZh": "用脑脊液估算的浓度为脑内浓度的 3.4 倍，II 期前是否需要人体 PET 占有率数据？",
+        "titleEn": "CSF overestimates brain concentrations 3.4-fold. Should human PET occupancy data precede phase 2?",
         "triggerContextZh": "CNS-502（靶受体 Ki = 5 nM，有效且耐受的目标脑受体占有率窗为 60%–85%）在 Phase 1 20 mg QD 下测得腰穿 CSF 浓度高达 30 nM（CSF/Cu,plasma = 0.85），医学总监据此套用 Hill 公式算出“86% 脑受体占有率”，要求立即砍掉耗时 4 个月、预算 250 万美元的 [11C]-PET 研究，直接把 20 mg QD 推入耗资 4,500 万美元的 Phase 2 概念验证试验。然而 NHP 脑微透析/PET 数据铁证如山：因 P-gp 主动外排（ER=4.2），真实脑间质液 Kp,uu,brain 仅 0.25，20 mg QD 在谷值时脑内真实游离浓度只有 ~3.8 nM（RO 仅 ~43%，彻底跌出 60% 有效窗）！",
         "downstreamCascadeZh": "若盲信 CSF 浓度直接把 20 mg QD 推进 Phase 2，耗资 4,500 万美元和 2 年宝贵专利期的 PoC 试验将因“靶点占据根本未达标”而惨遭假阴性失败，错杀潜在重磅管线。",
         "involvedGroups": [
@@ -360,7 +360,7 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "结合 NHP Kp,uu,brain（0.25）与 CSF/Cu,plasma（0.85）的机制外排比，定量模拟 20 mg vs 60 mg QD 下的人体真实脑内 RO 峰谷轨迹，并构建 4,500 万美元 Phase 2 假阴性概率 vs 250 万美元 PET 投入的决策树 ROI。",
-          "clinicalBurdenSavedZh": "以仅 14 例健康受试者的自适应人体 PET 研究精准锁定 60%–85% 目标 RO 剂量，直接避免在 Phase 2 开设 4–5 个盲猜剂量臂或重做失败的 PoC 试验。",
+          "clinicalBurdenSavedZh": "在 14 名健康志愿者中开展自适应 PET 研究，估计达到 60%–85% 受体占有率（RO）的剂量范围，帮助筛选 Phase 2 的 4–5 个候选剂量，降低概念验证试验结论不明确的风险。",
           "residualRiskZh": "健康人脑 P-gp 表达水平与伴神经炎症/血脑屏障受损的 CNS 患者可能存在轻度差异，需结合 Phase 2 患者临床耐受性与药效进一步校验。"
         },
         "miniDecision": {
@@ -386,7 +386,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "采用自适应单剂量人体 [11C]-PET 成像设计（基线扫描 + 给药后 Tmax 附近与 24 h 谷值双次扫描），跨 15、40、80 mg 三档动态调整剂量，拟合直接/延迟效应室血浆游离浓度–脑 RO Hill 模型（RO = ROmax · Cu^γ / (EC50,u^γ + Cu^γ)），精准输出使稳态谷值 RO ≥60% 且峰值 RO <85% 的每日剂量。",
+        "quantitativeDesignSpecZh": "拟开展单剂量自适应人体 ¹¹C-PET 研究，分别在基线、Tmax 附近和给药后 24 小时扫描。在 15、40、80 mg 三个剂量中选择后续队列剂量。用 Hill 模型比较血浆游离浓度与脑内占有率的直接关系和存在时滞的情形，估计哪些日剂量可使稳态谷值占有率至少为 60%、峰值低于 85%。",
         "crossFunctionalAlignmentZh": "临床药理用“250 万并行投入保护 4,500 万 PoC 资产、且不增加总时间线”的清晰商业 ROI 卡片赢得管线治理委员会（PRC）与医学总监的全力背书。",
         "referenceAnchor": "CNS BBB Kp,uu,brain vs CSF Efflux Divergence (Di et al., J Med Chem; Kalvass et al.) & PET RO Adaptive Design"
       },
@@ -396,8 +396,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高 P-gp 外排 CNS 小分子的临床药理机制推导：当药物依赖 BBB 处 P-gp 主动外排维持 <85% 峰值 RO 安全上限时，与强效 P-gp 抑制剂（如奎尼丁、伊曲康唑、环孢素）合用可能在不显著改变外周血浆暴露的情况下，专门令脑内游离浓度（Kp,uu,brain）暴涨 2–4 倍，诱发意外中枢神经毒性。",
-        "titleZh": "BBB 局部 P-gp 抑制引发“脑内隐藏 DDI”：血浆暴露微变却引爆中枢过载毒性的定量拆解",
-        "titleEn": "Hidden BBB P-gp Perpetrator DDI: Brain Over-Occupancy Despite Modest Plasma AUC Changes",
+        "titleZh": "血脑屏障处 P-gp 受抑为何可能在血浆暴露变化很小时提高脑内暴露？",
+        "titleEn": "How P-gp inhibition at the blood–brain barrier can raise brain exposure despite little change in plasma PK",
         "triggerContextZh": "人体 PET 研究证实 CNS-502 的人类真实 Kp,uu,brain 为 0.28（比 NHP 略高），团队据此精准锁定 50 mg QD（谷 RO 65%，峰 RO 82%）。然而 DMPK 与安全团队提出一个极易被传统血浆 DDI 掩盖的致命隐患：CNS-502 既是 CYP3A4 部分底物，更是中强 P-gp 底物（ER=4.2）。若老年 CNS 患者合用强效 P-gp 抑制剂（如奎尼丁或维拉帕米），即便外周血浆 AUC 仅上升 30%，BBB 处 P-gp 外排一旦被阻断，脑内 Kp,uu,brain 可能瞬间从 0.28 跃升至 0.65–0.85，把峰值 RO 猛推至 >93% 并诱发重度镇静、共济失调或癫痫！",
         "downstreamCascadeZh": "若仅按常规血浆 DDI 标准（血浆 AUC 仅增 1.3 倍）在说明书中标注“与 P-gp 抑制剂合用无需调量”，上市后合用心血管/抗真菌 P-gp 抑制剂的老年患者将频发不明原因重度中枢不良事件。",
         "involvedGroups": [
@@ -419,7 +419,7 @@
               "id": "OPT_A",
               "label": "用人体 PET 锚定 CNS-PBPK 区分肠道与 BBB 抑制比，对强效抑制剂做精准临床/PET 探针验证与标签分级管控",
               "verdict": "OPTIMAL",
-              "rationaleZh": "遵循 ICH M12 与国际转运体联盟（ITC）BBB P-gp DDI 共识：大多数临床口服 P-gp 抑制剂体循环游离浓度远不足以彻底关闭 BBB P-gp，通过 CNS-PBPK 量化外周吸收增益 vs 脑内渗透增益，既防漏检真风险又避免过度限制常用心血管药。"
+              "rationaleZh": "参考 ICH M12 和国际转运体联盟（ITC）建议，核查临床游离抑制剂浓度能否明显抑制血脑屏障处的 P-gp。用 CNS-PBPK 区分口服吸收增加与脑内渗透增加，为心血管合用药限制提供依据。"
             },
             {
               "id": "OPT_B",
@@ -444,10 +444,10 @@
         "stage": "Phase 2b / 3",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于窄受体占有率窗（60%–85% RO）且半衰期仅 14 小时的口服 CNS 小分子常见峰谷波动困境推导：速释片（IR）每日一次往往伴随 3.5–4 倍血浆峰谷比（PTF），极易在谷值刚好达标 60% RO 时令峰值冲破 85% 耐受天花板。",
-        "titleZh": "14 小时半衰期遇上 60%–85% 窄 RO 窗：速释片（IR）BID vs 缓释片（ER）QD 制剂升级博弈",
-        "titleEn": "14h Half-Life Inside a Narrow 60–85% RO Window: IR BID vs Modified-Release (ER) QD Bridging",
-        "triggerContextZh": "Phase 2 中期分析揭示了棘手的峰谷权衡：CNS-502 50 mg IR QD 虽然 24 小时平均疗效达标，但 14 小时半衰期导致血浆峰谷比高达 3.8 倍——服药后 2–4 小时大脑峰值 RO 飙至 86%–89%，引发 24% 受试者出现显著日间嗜睡与头晕并导致 14% 提前退组；而减至 30 mg IR QD 虽耐受良好，谷值 RO 却跌至 51% 致使晚间症状反弹。CMC 提议开发亲水凝胶骨架缓释片（ER QD）将峰谷比压至 1.8 倍，但商业团队担忧“换剂型重做 Phase 3 会耽误 1 年上市”。",
+        "provenanceBasisZh": "本案假定目标受体占有率为 60%–85%，药物半衰期为 14 小时。速释片每日一次时，若血浆峰谷浓度比为 3.5–4，即使谷值占有率刚达到 60%，峰值也可能接近或超过 85%。",
+        "titleZh": "半衰期 14 小时、目标占有率 60%–85% 时的每日两次速释与每日一次缓释方案",
+        "titleEn": "A 14-hour half-life and 60%–85% occupancy range. Compare immediate release BID with extended release QD",
+        "triggerContextZh": "II 期期中分析中，每日一次 50 mg 速释 CNS-502 达到 24 小时平均疗效目标，血浆峰谷浓度比为 3.8。给药后 2–4 小时脑内占有率为 86%–89%，24% 的受试者出现日间嗜睡或头晕，14% 提前退出。减至每日一次 30 mg 后耐受性改善，谷值占有率降至 51%，晚间症状再次出现。团队拟将缓释片的峰谷浓度比降至 1.8，并评估开发进度可能延后 1 年的风险。",
         "downstreamCascadeZh": "若勉强拿 50 mg IR QD 进 Phase 3，高达 14%–18% 的早期中枢不良反应退组率会严重稀释 ITT 疗效并令临床医生望而却步；而改为 IR BID 又会大幅降低精神/神经疾病患者的真实世界依从性。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
@@ -468,7 +468,7 @@
               "id": "OPT_A",
               "label": "维持 50 mg IR QD 原剂型推进 Phase 3 不做改剂，仅在方案中改为睡前服药以期掩盖服药后 2–4 小时日间嗜睡",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "睡前服药虽可一定程度避开部分日间嗜睡，但夜间高达 88% 的峰值 RO 仍会引发老年人起夜跌倒/共济失调风险，且次日傍晚谷值 RO 依旧逼近 60% 下限。"
+              "rationaleZh": "睡前给药可能减轻白天嗜睡，但夜间峰值占有率仍达 88%，需评估老年人的共济失调和夜间跌倒风险。次日傍晚的谷值占有率仍接近 60% 下限。"
             },
             {
               "id": "OPT_B",
@@ -480,7 +480,7 @@
               "id": "OPT_C",
               "label": "依托 PET RO 靶窗花 6 个月完成 ER QD 原型健康人 rBA、高脂餐食物效应及 IVIVC 桥接，直接以 ER QD 进 III 期",
               "verdict": "OPTIMAL",
-              "rationaleZh": "抓住 Phase 2b 末期唯一黄金窗口将 24 小时脑内 RO 稳锁在 68%–80% 最佳治疗窗，既把嗜睡退组砍半、提升 Phase 3 把握度，又一次拿下最具商业壁垒的每日一次 ER 剂型。"
+              "rationaleZh": "在 Phase 2b 结束时，评估每日一次 ER 制剂能否使 24 小时脑内受体占有率维持在 68%–80%，并模拟因嗜睡退出的人数若减半，Phase 3 把握度会如何变化。"
             }
           ]
         },
@@ -494,8 +494,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于口服 CNS 药物在 NDA 阶段普遍面临的老年人群（≥65 岁血脑屏障通透性与肝血流量变化）及中枢镇静药物特殊安全考量（如 FDA 2017 评估药物对驾驶能力影响指南）推导。",
-        "titleZh": "以 PET 锚定 PopPK–RO 模型划定老年亚组剂量与驾驶能力研究（Driving Study）触发边界",
-        "titleEn": "Using PET-Anchored PopPK-RO to Bound Geriatric Dosing & Dedicated Driving Study Triggers",
+        "titleZh": "用 PET 数据、群体药代模型和受体占有率评估老年患者的剂量",
+        "titleEn": "Using PET-informed PopPK and receptor occupancy to assess dosing in older adults and the need for a driving study",
         "triggerContextZh": "进入 Phase 3 筹备与 EOP2 讨论时，FDA 精神/神经科审评官依据 CNS 药物安全指南提出两项额外要求：（1）鉴于 ≥75 岁高龄患者 CYP3A4 清除率下降 ~25% 且可能伴 BBB 通透性轻度增加，是否需要给高龄人群单设半量规格？（2）鉴于 Phase 2 速释片曾观察到 24% 日间嗜睡，要求在 NDA 前开展一项耗资 450 万美元的专门模拟器/真车次日驾驶能力研究（Dedicated Driving Study）。",
         "downstreamCascadeZh": "若缺乏定量证明 ER QD 压峰后次日残留中枢镇静风险已大幅下降的证据，专门驾驶能力研究不仅耗费 450 万美元，一旦结果阳性还会在 USPI 贴上严厉的“次日驾驶禁忌”警示，重创职场中青年患者接受度。",
         "involvedGroups": [
@@ -523,7 +523,7 @@
               "id": "OPT_B",
               "label": "以 ER 剂型将总嗜睡发生率减半为由，在缺乏次日清晨客观认知数据的情况下直接拒绝 FDA 驾驶能力评估要求",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ER 剂型拉平曲线虽降了日间峰值，却抬高了次日清晨谷值暴露；缺乏客观认知数据强行拒绝极易在 NDA 审评期被 FDA 直接强加默认驾驶警示黑框或延迟批复。"
+              "rationaleZh": "ER 制剂降低日间峰浓度，但可能升高次日清晨谷浓度。若缺乏客观认知数据，FDA 在 NDA 审评时可能要求补充研究或增加驾驶风险提示，不能预设一定会加黑框警告。"
             },
             {
               "id": "OPT_C",
@@ -594,7 +594,7 @@
       "studyTitle": "CNS-502-PET-103: Adaptive Human [11C]-PET Brain Receptor Occupancy & ER Dose-Anchor Study",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
       "objectiveZh": "在 4 个月内（与 Phase 2 中心启动完全并行）精准测出人类活体脑内 CNS-502 表观 EC50,u 与真实 Kp,uu,brain，彻底纠偏 CSF 3.4 倍高估陷阱并锁定进入 Phase 2/3 的目标 60%–85% 稳态 RO 剂量窗。",
-      "designSummaryZh": "开放标签、单剂量、自适应剂量探索人体 [11C]-PET 神经影像研究：每例健康受试者接受 1 次基线 PET 扫描及单次口服 CNS-502 后 2 次动态 PET 扫描（分别瞄准 Tmax 附近 ~3 h 与谷值 24 h），利用贝叶斯 D-最优设计每完成 3–4 例即动态更新下一队列口服剂量。",
+      "designSummaryZh": "拟开展开放标签、单剂量、自适应 ¹¹C-PET 研究。每名健康受试者在基线扫描一次，口服 CNS-502 后在 Tmax 附近（约 3 小时）和 24 小时各扫描一次。每完成 3–4 人的观察，用贝叶斯 D 最优设计更新下一队列的剂量。",
       "cohortsAndSampleSizeZh": "总计 N=14 例健康成人男性/女性（18–55 岁，每档 3–4 例，预计覆盖 15 mg、40 mg、75 mg 及 1 档自适应微调剂量，另设 2 例备用替补），在 30%–88% 宽 RO 区间实现 EC50,u 估计精度 RSE <15%。",
       "pkSamplingAndBioanalysisZh": "每次 PET 扫描全程同步采集动脉化静脉血测定总血浆浓度（LC-MS/MS，LLOQ 0.1 ng/mL）与个体实测血浆蛋白结合游离分数（fu，平衡透析法），同时在其中 4 例受试者中留取探索性腰穿 CSF 样本以实证验证人类 CSF vs 脑实质外排比。",
       "goNoGoCriteriaZh": "Go 标准：（1）清晰拟合单调血浆游离浓度–脑 RO 曲线且无严重不可逆结合滞后；（2）存在安全耐受剂量区间（对应 ER/IR 方案）能使稳态 24 h 谷值 RO ≥60% 且峰值 RO ≤85%；若模型估计人类 Kp,uu,brain <0.08 导致达标剂量超出临床安全上限，则果断触发 No-Go 止损免烧 4,500 万美元 Phase 2。",

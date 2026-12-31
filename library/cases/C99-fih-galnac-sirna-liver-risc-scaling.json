@@ -2,9 +2,9 @@
   "id": "C99",
   "order": 99,
   "wave": 15,
-  "titleZh": "GalNAc-siRNA 跨物种肝重缩放与药效恢复",
-  "titleEn": "GalNAc-siRNA Liver-Mass Scaling and Duration of Pharmacodynamic Effects",
-  "subtitleZh": "SIR-990 靶向 LPA。短暂的血浆信号与长期药效并存，团队要比较不同缩放标尺，并区分安全性、靶蛋白敲降和恢复时间。",
+  "titleZh": "按肝脏重量外推 GalNAc-siRNA 剂量与评估药效恢复时间",
+  "titleEn": "Scaling GalNAc-siRNA doses by liver weight and estimating time to recovery",
+  "subtitleZh": "SIR-990 靶向 LPA。其血浆暴露短暂，药效却持续较久。比较不同的跨物种外推方法，分别评估安全性、靶蛋白水平的下降幅度及其恢复时间。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的皮下注射 GalNAc-siRNA 候选药物 SIR-990（靶向 LPA mRNA 降低脂蛋白(a)）Pre-IND 起始剂量推导与 SAD 队列随访争议为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "分别核对体表面积、体重和肝重等效剂量的单位与方向。",
-    "区分 RISC 活性、组织滞留与循环蛋白周转。",
-    "明确单次观察能回答的问题以及重复输入和长期安全性的证据缺口。"
+    "分别按体表面积、体重和肝重换算等效剂量，核对单位和换算方向。",
+    "区分活性 RISC 的持续时间、药物在组织中的滞留时间及循环蛋白的周转过程。",
+    "明确单次给药能回答的问题，指出哪些问题还需要重复给药研究或更长期的安全性证据。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 10:30 AM EST • Pre-IND Governance Committee",
     "urgencyTag": "Pre-IND FIH Freeze",
     "bodyEn": "Pre-IND Package Review — SIR-990 (Subcutaneous ESC+ GalNAc-siRNA for Elevated Lp(a)):\n\n1. Nonclinical GLP Tox & PK/PD Summary (Cynomolgus Monkey, 5 kg, liver ~100 g):\n   - Single-dose SC GLP tox NOAEL (with 3-month recovery): 30 mg/kg (liver vacuolation and minimal reversible ALT 2.2x ULN observed only at 100 mg/kg). Plasma t1/2 is 5.8 hours; >99% cleared from plasma by 36 hours.\n   - HOWEVER, single-dose cyno pharmacology shows 0.3 mg/kg achieves 48% serum Lp(a) knockdown with nadir at Day 28 and 60-day recovery; 1.0 mg/kg achieves 82% knockdown sustained >120 days! Hepatic Ago2-bound RISC half-life in cyno liver biopsy is 24 days.\n\n2. Internal Pre-IND Disagreement:\n   - Preclinical Toxicology applied FDA 2005 BSA scaling (30 mg/kg / 3.1 = 9.7 mg/kg HED; /10 SF = 0.97 mg/kg -> ~60 mg flat dose in a 60 kg adult) and proposed starting Cohort 1 at 60 mg SC to 'reach commercial 200–300 mg range in just 3 cohorts'.\n   - Clinical Operations insists that because plasma PK is BLQ by 48 hours, a standard 28-day SAD follow-up per cohort is sufficient for dose-escalation SRC review and study closeout.\n\n3. Core Question for Clinical Pharmacology:\n   How does hepatic ASGPR uptake, liver-weight scaling (~20 g/kg liver in both cyno and human, NOT BSA!), and slower human hepatocyte turnover (predicted human t1/2,RISC ~35–42 days) change our safe FIH starting dose and SAD sentinel/follow-up design before our FDA Pre-IND meeting?",
-    "walkthroughZh": "靶向肝脏 LPA mRNA 的第三代增强稳定化学（ESC+）GalNAc-siRNA 新药 SIR-990 即将递交 Pre-IND，项目组却撞上了两颗经典的「小分子思维地雷」：第一，毒理团队直接套用 FDA 2005 体表面积（Km=3.1）换算把食蟹猴 30 mg/kg NOAEL 算成 60 mg 起始剂量，完全无视食蟹猴 1.0 mg/kg 就已经敲降 82% 靶蛋白长达 4 个月的事实——按肝重 mg/kg 缩放（人和猴肝重均约占体重 2%！而非 BSA 的 3.1 倍折扣！），60 mg 相当于 1.0 mg/kg，第一针就把健康志愿者打进 85%–90% 不可逆深度敲降长达半年；第二，临床运营见血浆 48 小时就测不到了，竟想按 28 天就结束 SAD 随访并贸然爬坡！定量药理必须祭出「肝重缩放 + 肝内 RISC 机制 mPBPK-PD」双引擎及时刹车！",
+    "walkthroughZh": "SIR-990 采用增强稳定化学修饰（ESC+），是一种靶向肝脏 LPA mRNA 的 GalNAc-siRNA。毒理团队按 FDA 2005 年体表面积法，将食蟹猴 NOAEL 30 mg/kg 除以种属换算系数 3.1，再除以安全系数 10，为 60 kg 成人提出约 60 mg（1.0 mg/kg）的起始剂量。但在食蟹猴中，1.0 mg/kg 已使靶蛋白水平降低 82%，作用持续 4 个月。本例假设人和猴的肝重均约占体重的 2%。人体靶蛋白水平是否可能降低 85%–90% 并持续半年？现有证据能否说明这一作用不可逆？由于血浆浓度在 48 小时内降至定量下限以下，运营团队建议在第 28 天结束随访。按肝重换算，并结合肝内 RISC 活性模型，应如何评估递增剂量前所需的随访时间？",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -79,7 +79,7 @@
         "quoteEn": "Our 3-month cyno GLP study gave a rock-solid 30 mg/kg NOAEL with zero off-target hybridization alerts. Dividing HED by 10 gives 60 mg — why start lower and burn 6 extra months in sub-therapeutic SAD cohorts?",
         "subtextZh": "毒理总监习惯按小分子 NOAEL/10 定最高安全起点，把「毒理没坏死」等同于「药理可安全起步」。",
         "validConcernZh": "不希望在毫无药理信号的超微剂量队列上耗费过多临床经费与上市窗口。",
-        "blindSpotZh": "GalNAc-siRNA 经 ASGPR 高度富集于肝细胞，食蟹猴与人类肝重占体重比例几乎相等（1:1 mg/kg 缩放而非 BSA 3.1 倍缩放）；60 mg（~0.85–1.0 mg/kg）已直逼药理平台顶部，一旦诱发靶点相关延迟不良事件将持续半年无法洗脱！"
+        "blindSpotZh": "GalNAc-siRNA 经 ASGPR 高度富集于肝细胞，食蟹猴与人类肝重占体重比例几乎相等（1:1 mg/kg 缩放而非 BSA 3.1 倍缩放）；60 mg（~0.85–1.0 mg/kg）已直逼药理平台顶部，一旦诱发靶点相关延迟不良事件将持续半年无法洗脱。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -104,7 +104,7 @@
         "label": "方案 A：直接采纳 FDA 2005 体表面积 NOAEL 换算（30 mg/kg ÷ 3.1 ÷ 10 ≈ 60 mg）作为 Cohort 1 起始剂量，沿用 60 → 150 → 300 mg 三队列快速爬坡，并以 5× 血浆半衰期（48 小时）加缓冲的 28 天总随访窗在每个队列完成后迅速结题推进 Phase 2",
         "summaryZh": "照搬小分子 BSA 缩放与短周期血浆洗脱思路，试图以 3 个高起步队列在半年内速通 SAD。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA 2024 寡核苷酸指南与 EMA 2017 FIH 指南明确要求针对长效沉默机制结合 PAD/MABEL 与靶组织缩放；60 mg 起步相当于按肝重直抵食蟹猴 80% 敲降暴露，且 28 天结题无法监测到第 4–12 周靶蛋白谷底与延迟肝酶异常，极易触发 IND Clinical Hold！",
+        "regulatoryRiskZh": "可参照 FDA 2024 年寡核苷酸及 EMA 2017 年 FIH 指南，结合 PAD/MABEL 与靶组织缩放论证首剂。按肝重折算，60 mg 接近食蟹猴 80% 敲降暴露。28 天结题可能漏掉第 4–12 周蛋白最低值及迟发肝酶异常。",
         "scientificCritiqueZh": "混淆了系统分布小分子的 BSA 缩放与 ASGPR 介导的肝脏器官重量 1:1 缩放，直接丢掉了关键的上升支 ED20–ED50 剂量-效应识别区，无法反推人体肝内 RISC 消除速率。",
         "crossFunctionalImpactZh": "虽然表面看似省下 2 个低剂量队列，但一旦 Cohort 1 出现延迟性 3 级 ALT 升高或遭 FDA 暂停要求降剂量重做，整体项目将至少延期 12 个月。"
       },
@@ -114,7 +114,7 @@
         "summaryZh": "以 0.2 mg 极端低起点起步，并强制串联等待每次完整 180 天药效洗脱才开下一爬坡队列。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "安全性虽无硬伤，但 0.2 mg 远低于人肝内 RISC 最低有效阈值（血浆与 PD 全呈阴性噪音），且 6 个月串联爬坡意味着 6 个队列需要耗时长达 3 年，违背合理药物开发效率原则。",
-        "scientificCritiqueZh": "把「队列安全爬坡门控（SRC 评审窗，通常 21–28 天）」与「受试者长期药效恢复随访（180 天）」混为一谈，毫无必要地让两个时间轴串联锁死。",
+        "scientificCritiqueZh": "把「队列安全爬坡门控（SRC 评审窗，通常 21–28 天）」与「受试者长期药效恢复随访（180 天）」混为一谈，不必要地让两个时间轴串联锁死。",
         "crossFunctionalImpactZh": "研发管线彻底丧失商业竞争力（比竞品晚 2 年进入 Phase 2），管理层与投资方将直接否决该临床运营计划。"
       },
       {
@@ -131,7 +131,7 @@
         "label": "方案 D：在健康志愿者中启动 30 mg 多剂量 MAD 队列（每周皮下注射一次连打 4 周，QW × 4）以加速肝内 RISC 达稳态，同时按传统小分子标准在全部受试者中同步嵌入密集血浆采样与 CYP3A4 探针鸡尾酒 DDI 亚组打包收集完整临药数据",
         "summaryZh": "跳过单次递增直接采用高频 QW × 4 重复给药强行推高稳态，并捆绑传统小分子 CYP 探针 DDI 亚组。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "GalNAc-siRNA 肝内 RISC 半衰期长达 35–42 天，每周连打 4 针会在尚未观察到第 1 针药效谷底前造成剧烈肝内蓄积过载与严重肝毒风险；且 FDA 2024 寡核苷酸指南已明确 GalNAc-siRNA 通常无需常规 CYP 探针 DDI 试验。",
+        "regulatoryRiskZh": "GalNAc-siRNA 肝内 RISC 半衰期为 35–42 天。每周给药共 4 针，可能在观察到第 1 针效应峰值前造成肝内蓄积和肝毒性。可参照 FDA 2024 年寡核苷酸指南评估常规 CYP 探针 DDI 试验的价值。",
         "scientificCritiqueZh": "高频给药违背了长效 RNAi 的生物动力学规律（甚至比 Inclisiran 的 D1/M3 负荷间隔密集 12 倍），且捆绑多余 CYP 探针徒增受试者采血负担与研究成本。",
         "crossFunctionalImpactZh": "每周重复给药需先评估肝内作用持续时间及延迟毒性。DDI 研究则应由作用机制、体外结果和合并用药情景决定。"
       }
@@ -143,14 +143,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 关闭加强选项等于单次观察吗？",
-        "instructionZh": "记录 Day 180、Day 360 降幅。检查原间隔下第 180 天是否还有新输入。只把维持间隔改为 360 天，再读两个时间点。",
+        "instructionZh": "记录第 180 天和第 360 天的 LDL-C 降幅。核对原方案第 180 天是否再次给药。只把维持间隔改为 360 天，再读两个时间点。",
         "takeawayZh": "两个情景的半年读数相同，全年读数不同。不能把原始全年曲线解释成一次输入后的自然恢复。",
         "task": {
           "id": "C99-E1",
           "simulatorType": "sirna_pkpd_decouple",
           "startZh": "载入本案参数，保留本案 Day 90 未勾选和间隔 180 天。下降幅度均填正数。",
           "stepsZh": [
-            "记录 Day 180、Day 360 降幅。检查原间隔下第 180 天是否还有新输入。",
+            "记录第 180 天和第 360 天的 LDL-C 降幅。核对原方案第 180 天是否再次给药。",
             "只把维持间隔改为 360 天，再读两个时间点。"
           ],
           "checks": [
@@ -187,14 +187,14 @@
       },
       {
         "title": "实验 2 · 两个假设会影响同一时间点吗？",
-        "instructionZh": "仅把摄取倍数改到 0.65，记录半年与平均降幅。恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。",
+        "instructionZh": "只把摄取倍数改为 0.65，分别记录第 180 天的降幅和第 30–360 天的平均降幅。恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。",
         "takeawayZh": "平均读数覆盖第 30 至 360 天，单点与平均值不可互换。页面没有提供肝损严重度的校准。",
         "task": {
           "id": "C99-E2",
           "simulatorType": "sirna_pkpd_decouple",
           "startZh": "载入本案参数，恢复间隔 180 天、相对摄取 1.1 和 Day 90 未勾选。输入降幅的绝对值。",
           "stepsZh": [
-            "仅把摄取倍数改到 0.65，记录半年与平均降幅。",
+            "只把摄取倍数改为 0.65，分别记录第 180 天的降幅和第 30–360 天的平均降幅。",
             "恢复摄取 1.1，再勾选 Day 90，读取半年降幅和血浆峰值。"
           ],
           "checks": [
@@ -239,7 +239,7 @@
           "若单位肝重输入相等，人等效总量为 150×15=2,250 mg。相同 mg/kg 近似给出 2,100 mg。",
           "R 为活性复合物相对水平，Cendo 为内体库。速率常数以天⁻¹计，人体半衰期仅为外推假设。"
         ],
-        "interpretationZh": "按体表面积计算，30÷3.1×70≈677 mg，方向低于肝重换算。加入不同安全系数或额外药理约束后，候选输入的排序可能改变。"
+        "interpretationZh": "按体表面积换算，30÷3.1×70≈677 mg，低于按肝重换算的结果。若采用不同安全系数或加入药理约束，候选剂量的排序可能改变。"
       },
       {
         "title": "间接效应模型中的蛋白合成与恢复",
@@ -262,7 +262,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "150 mg 情景，维持间隔 180 天，无第 90 天加强针",
-      "targetHintZh": "界面模拟 LDL-C，默认在第 0、180、360 天输入。关闭第 90 天加强针仍会按间隔维持，不能将整条曲线当作 Lp(a) 单次给药结果。",
+      "targetHintZh": "面板模拟 LDL-C，默认在第 0、180、360 天给药。不启用第 90 天加强针时仍按固定间隔维持给药，不能把整条曲线视为单次给药后的 Lp(a) 变化。",
       "params": {
         "dose_mg": 150,
         "includeMonth3Booster": false,
@@ -341,8 +341,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Inclisiran（Fitzgerald NEJM 2017, PMID 27959715）及多款 GalNAc-siRNA（Ayyar JPET 2021, PMID 34413198）真实跨物种转化规律与临床发现。",
-        "titleZh": "高剂量队列（≥300 mg）触及肝细胞 ASGPR 摄取饱和导致血浆超比例暴露与肾排泄飙升",
-        "titleEn": "Hepatic ASGPR Uptake Saturation at High SAD Doses Causes Supra-Proportional Plasma PK and Renal Spillover",
+        "titleZh": "剂量达到 300 mg 以上时，肝细胞 ASGPR 摄取饱和与血浆暴露超比例增加",
+        "titleEn": "Saturation of hepatocyte ASGPR uptake at ≥300 mg and disproportionate increases in plasma exposure and renal excretion",
         "triggerContextZh": "SIR-990 SAD 爬坡至 300 mg 与 600 mg 队列时，血浆 Cmax 与 AUC 呈现明显超比例暴增（剂量翻倍但血浆 AUC 暴涨 3.4 倍），尿液原形排泄分数从 100 mg 的 12% 跃升至 600 mg 的 38%，而血清 Lp(a) 敲降却在 200–300 mg 即已平台饱和（92% vs 94%）。毒理顾问立刻警惕是否出现非线性系统毒性！",
         "downstreamCascadeZh": "若误把 ASGPR 饱和引起的血浆超比例暴增当成未知系统蓄积而盲目继续攀升至 600 mg，不仅换不来额外肝脏药效，反而大幅增加肾近曲小管寡核苷酸嗜碱性颗粒蓄积、补体激活及注射部位反应风险。",
         "involvedGroups": [
@@ -363,13 +363,13 @@
               "id": "OPT_A",
               "label": "用含 Michaelis-Menten 肝摄取项的 mPBPK-PD 模型证实 ASGPR 饱和与药效平台（ED90 ≈ 200–300 mg），主动封顶不再探索 600 mg 并将 Phase 2 剂量探索聚焦于 75–300 mg 区间",
               "verdict": "OPTIMAL",
-              "rationaleZh": "精准识别 GalNAc-siRNA 特有的高剂量 ASGPR 饱和拐点：超过饱和点后多余药物几乎全部溢出至肾脏排泄而不进入肝细胞 RISC，主动封顶既护安全又锁最优商业剂量。"
+              "rationaleZh": "当 ASGPR 摄取趋于饱和，继续增加 GalNAc-siRNA 剂量可能主要增加肾脏排泄，对肝内 RISC 装载的增益有限。应结合 PK、PD 和安全性数据确定剂量上限。"
             },
             {
               "id": "OPT_B",
               "label": "坚持传统肿瘤思路继续爬坡至 600 mg 与 900 mg，直至打穿临床最大耐受剂量（MTD）为止",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在靶点已达 >92% 饱和且 ASGPR 明显溢出的前提下硬冲 MTD，只会白白暴露健康受试者于肾小管蓄积与非特异性核酸免疫毒风险，违背现代 FIH 伦理。"
+              "rationaleZh": "靶点饱和度已超过 92%，且有 ASGPR 摄取饱和迹象。继续在健康受试者中探索 MTD 的药理信息增益可能有限，却会增加肾小管蓄积和非特异性免疫毒性风险。"
             },
             {
               "id": "OPT_C",
@@ -389,8 +389,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2024 寡核苷酸临床药理指南与 Inclisiran（Leqvio）早期临床中关于代谢物活性与延迟性肝酶监测的真实审评要求。",
-        "titleZh": "低剂量队列（10 mg）血浆原形 12 小时即跌破 LLOQ 且 2 例受试者第 21 天出现轻度延迟 ALT 升高",
-        "titleEn": "Rapid Plasma BLQ at 10 mg and Delayed Day 21 Transient ALT Elevation",
+        "titleZh": "10 mg 给药后 12 小时原形药已低于定量下限，如何解读轻度 ALT 升高？",
+        "titleEn": "At 10 mg, parent drug is BLQ by 12 hours. How should mild ALT elevations on day 21 in two participants be assessed?",
         "triggerContextZh": "Cohort 1（10 mg）完成后，12 小时后超过 75% 血浆样本低于原 2.0 ng/mL 测定下限（LLOQ），同时 1 例活性药受试者在第 21 天出现无症状 ALT 2.3× ULN（总胆红素正常，第 35 天自发回落），此时血浆药物早已清零 19 天！",
         "downstreamCascadeZh": "若缺乏足够高灵敏度血浆定量与对「延迟肝酶升高源自肝内 siRNA 蓄积而非血浆峰浓」的正确归因，SRC 可能误判该 ALT 升高与药物无关而放任高剂量翻倍，或在未查清机制前错误中止项目。",
         "involvedGroups": [
@@ -411,7 +411,7 @@
               "id": "OPT_A",
               "label": "既然第 21 天血浆中早已检测不到 SIR-990，直接判定 ALT 升高绝对与试验药无关并立即跳级翻 4 倍至 40 mg",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "GalNAc-siRNA 的肝脏组织浓度在第 1–4 周仍处高位，单凭血浆清零就排除药物相关性是典型的核酸临床安全致命误区。"
+              "rationaleZh": "第 1–4 周肝内 GalNAc-siRNA 浓度仍可能较高。即使血浆浓度低于定量下限，也不能据此排除药物相关肝损伤。"
             },
             {
               "id": "OPT_B",
@@ -437,8 +437,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "直接参照 Inclisiran（ORION-1 / Leqvio）从单剂 SAD 向 D1 + Day 90 负荷加强后 Q6M 维持演进的真实模型定标路径。",
-        "titleZh": "单针 200 mg 在 Day 180 敲降略回弹至 65%：靠加倍单针剂量还是加设 Day 90 加强负荷针锁定 Q6M？",
-        "titleEn": "Optimizing 6-Month Durability: Doubling Single Dose vs Adding a Day 90 Booster Loading Dose",
+        "titleZh": "200 mg 给药后第 180 天抑制幅度降至 65%，如何比较剂量加倍与缩短给药间隔？",
+        "titleEn": "Knockdown wanes to 65% by day 180 after 200 mg. Compare doubling the dose with adding a day 90 loading dose",
         "triggerContextZh": "SAD 180 天完整读出显示：单针 200 mg 在 Day 30 达到 88% Lp(a) 敲降，但到 Day 180 回弹至 64%；若强行把单针拉到 400 mg 虽可把 Day 180 提至 74%，却突破 ASGPR 饱和门槛且需分两针皮下注射（>2 mL 注射体积）。",
         "downstreamCascadeZh": "若盲目通过拉高单针至 400 mg（双针注射）追求 Q6M，不仅增加患者注射痛感与原料药成本翻倍，还会放大肾脏暴露溢出；反之若退回 Q3M，商业依从性与对标竞品优势将大打折扣。",
         "involvedGroups": [
@@ -449,7 +449,7 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "在 200 mg 单针基础上增加 Day 90 加强负荷针（D1 → M3 → Q6M）能否在不触及 ASGPR 饱和前提下将全年时间平均敲降稳锁在 ≥80%？",
-          "clinicalBurdenSavedZh": "用 mPBPK-PD 模型精准筛选 2 个核心 Phase 2 负荷-维持臂，省去 400 mg 双针高成本工艺放大与多余剂量探索臂。",
+          "clinicalBurdenSavedZh": "用 mPBPK–PD 模拟优选 2 个进入 2 期的负荷与维持方案，评估是否还需为 400 mg 双针方案放大工艺或增设剂量组。",
           "residualRiskZh": "须在 Phase 1b/2 中通过实测 M3 加强后第 6/9 个月谷值验证长期 RISC 蓄积是否存在饱和衰减。"
         },
         "miniDecision": {
@@ -471,7 +471,7 @@
               "id": "OPT_C",
               "label": "援引 Inclisiran（D1/M3/Q6M）机制先例，基于校准后的肝内 RISC 模型引入「Day 1 + Day 90 加强负荷针，随后 200 mg Q6M」方案，在单针 ≤1.5 mL 与 ASGPR 线性摄取窗内把稳态谷值稳定抬升至 >80%",
               "verdict": "OPTIMAL",
-              "rationaleZh": "第 90 天加强负荷针恰好在肝内第一波 RISC 半衰期附近二次补仓，迅速把肝细胞 Ago2 占用率推入稳态高原，单针低体积与长效 Q6M 完美兼得！"
+              "rationaleZh": "第 90 天接近模型估计的肝内 RISC 半衰期，此时追加负荷剂量可能补充 RISC 并维持 Ago2 占有率。还需验证低容量单针能否支持每 6 个月一次的维持方案。"
             }
           ]
         },
@@ -485,8 +485,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自 FDA 2024 寡核苷酸临床药理终稿指南与 Inclisiran（P08）在轻/中/重度肾损及肝损中的审评先例。",
-        "titleZh": "特殊人群战略：重度肾损下血浆 AUC 暴涨 2.5 倍但肝内药效纹丝不动，如何向 FDA 论证免调量？",
-        "titleEn": "Organ Impairment Strategy: 2.5x Plasma AUC Increase in Severe Renal Impairment with Unchanged Hepatic PD",
+        "titleZh": "重度肾功能不全时肝内药效不变，能否支持维持原剂量？",
+        "titleEn": "Does unchanged hepatic PD support the same dose in severe renal impairment despite a 2.5-fold rise in plasma AUC?",
         "triggerContextZh": "规划 Phase 1b 器官功能不全研究时，审评先例提示重度肾损（eGFR <30 mL/min）患者皮下注射 GalNAc-siRNA 后血浆 AUC 可升高 2–3 倍（因为未入肝的小部分肾清除受阻），但肝内 ASGPR 摄取与靶蛋白敲降几乎不变；反之，中度肝损（Child-Pugh B）因功能肝细胞与 ASGPR 密度下降，药效可能轻度减弱。",
         "downstreamCascadeZh": "若按小分子常规思维看到「重度肾损血浆 AUC 升高 2.5 倍」就仓促建议减半剂量，将导致高危心血管合并慢性肾病（CKD）患者肝内药效严重不足！",
         "involvedGroups": [

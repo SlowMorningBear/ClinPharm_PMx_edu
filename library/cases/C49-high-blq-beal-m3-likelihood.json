@@ -2,9 +2,9 @@
   "id": "C49",
   "order": 49,
   "wave": 9,
-  "titleZh": "终末相低于定量下限（BLQ）：删除、替代与 M3 左删失似然",
-  "titleEn": "Terminal BLQ observations, deletion, substitution and M3 censored likelihood",
-  "subtitleZh": "低剂量肿瘤激酶抑制剂（ONC-715）因生物分析 LLOQ 受限导致终末消除相 34% 样本低于定量下限（BLQ）；初级建模师按 M1 丢弃 BLQ 后算出的消除半衰期从 16 小时虚增至 27 小时，进而错误推荐 Q48H 给药——如何以 Beal M3 似然法纠偏并防止 III 期剂量灾难？",
+  "titleZh": "终末相低于定量下限的数据处理与 M3 左删失似然法",
+  "titleEn": "Handling late samples below the limit of quantification with substitution or the M3 method",
+  "subtitleZh": "低剂量 ONC-715 组的终末相和谷浓度样品中，34% 低于定量下限（BLQ）。按 M1 法删除这些记录后，估计半衰期为 27 小时，高于密集采样所得的参照值 16 小时。比较替代法与 Beal 的 M3 似然法，再判断 IIb 期每 48 小时给药一次的建议是否合理。",
   "difficulty": "Principal",
   "estimatedMinutes": 24,
   "phases": [
@@ -32,9 +32,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的高比例 BLQ 口服激酶抑制剂项目 ONC-715 及内部 PopPK 审阅分歧为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解丢弃 BLQ（M1）或以固定值填补可能引入偏差。方向和幅度取决于采样位置、剂量、模型及误差结构。本案终末相 BLQ 集中并出现表观半衰期偏高。",
-    "掌握 NONMEM 中 Beal M3 条件似然法（`F_FLAG=1` + `PHI((LLOQ-IPRED)/SIGMA)` 搭配 `LAPLACIAN` 或 `SAEM/IMP` 估计器）的数学原理、数值收敛调优技巧及包含 BLQ 比例分面（BLQ fraction panel）的 VPC 诊断标准。",
-    "学会在跨部门审评中辨别“重做超灵敏生物分析复测”与“采用 M3 截尾似然法纠偏”的适用边界，避免因半衰期高估把有效 QD 方案误改成低效 Q48H 方案。"
+    "解释删除低于定量下限（BLQ）的观测值（M1）或用固定值填补为何会引入偏倚。偏倚的方向和大小取决于采样时点、剂量、模型和误差结构。本案的 BLQ 集中在终末相，表观半衰期偏高。",
+    "解释 NONMEM 中 Beal M3 法如何处理 BLQ 结果。用 F_FLAG=1 和 PHI((LLOQ-IPRED)/SD) 构建似然，其中 SD 是条件残差标准差。采用 LAPLACIAN 或 SAEM/IMP 估计，检查数值收敛情况，并在 VPC 中单独展示 BLQ 比例。",
+    "判断何时应提高检测灵敏度或采用 M3 删失似然法。评估高估半衰期后，将有效的每日一次给药误改为每 48 小时一次而导致疗效不足的风险。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -44,7 +44,7 @@
     "timestamp": "Mon 01:30 PM EST • Project Optimus EOP1 Modeling QC",
     "urgencyTag": "PopPK Bias Audit",
     "bodyEn": "Internal PopPK Model QC Flag — ONC-715 (Oral Targeted Kinase Inhibitor, Project Optimus Dose Comparison: 40 mg vs 80 mg QD vs Proposed 80 mg Q48H):\n\n1. Discrepant Terminal Half-Life: In Phase 1 high-dose SAD (160 mg, <3% BLQ), NCA terminal half-life was consistently ~16 hours. However, in the pooled Phase 1b/2 sparse-plus-rich PopPK dataset (40–80 mg, assay LLOQ = 1.0 ng/mL), 34% of all post-dose trough/terminal samples (12–48 hr) are BLQ!\n2. Impact of M1 BLQ Deletion: The junior modeler dropped all BLQ records (Beal M1, FOCE-I) and obtained an apparent terminal t1/2 of 27 hours (+69% bias!) and 35% lower CL/F. Based on that inflated t1/2, the draft simulation deck recommends switching Phase 2b to 80 mg Q48H to reduce GI toxicity while supposedly keeping 48h troughs above IC80.\n3. Bioanalytical Context: Bioanalytical Lead notes a new ultra-sensitive LC-MS/MS method (LLOQ = 0.05 ng/mL) would take 5 months to validate and re-assay archived samples, delaying Project Optimus EOP1 by two quarters.",
-    "walkthroughZh": "口服肿瘤激酶抑制剂（ONC-715）在 Project Optimus 剂量优化前夕的内部模型质控中爆出典型“定量药理隐形杀手”：高剂量单次密集采样（几乎无 BLQ）实测消除半衰期仅 16 小时；但在 40–80 mg 关键汇总数据集中，34% 的终末相/谷值样本低于定量下限（LLOQ = 1.0 ng/mL）。初级建模师图省事直接按 Beal M1 删掉所有 BLQ 跑 FOCE-I，结果把半衰期活活高估了 69%（虚增至 27 小时），甚至据此写进汇报建议把 IIb 期改成隔日给药 Q48H！而如果推倒重做 0.05 ng/mL 超灵敏复测，EOP1 节点将被拖延整整两个季度。",
+    "walkthroughZh": "口服肿瘤激酶抑制剂 ONC-715 在按 Project Optimus 原则选量前接受模型复核。高剂量单次给药后密集采样，几乎没有低于定量下限（BLQ）的结果，估计消除半衰期为 16 小时。汇总 40–80 mg 数据后，终末相和谷值样本中有 34% 低于定量下限（LLOQ = 1.0 ng/mL）。建模人员按 Beal M1 方法删除 BLQ 数据后，用 FOCE-I 拟合得到 27 小时，较前者高约 69%，并据此建议 IIb 期改为每 48 小时给药一次。若改用 LLOQ 为 0.05 ng/mL 的方法复测，I 期结束会议（EOP1）将推迟两个季度。",
     "assetProfile": [
       {
         "label": "Asset & Assay LLOQ",
@@ -71,8 +71,8 @@
         "group": "Biostatistics",
         "personaTitle": "Senior Director, Statistical Methodology",
         "quoteEn": "Dropping 34% of left-censored terminal concentrations is classic non-ignorable missingness (MNAR)! At 24–48 hours, only subjects with unusually slow clearance or positive residual error stay above LLOQ — so FOCE-I fits the upper tail and hallucinates a 27-hour half-life.",
-        "subtextZh": "统计方法学总监一针见血点出 M1 偏差的统计本质：左截尾缺失是非随机缺失（MNAR），保留的只是高浓度幸存样本，必然导致高估半衰期、低估清除率。",
-        "validConcernZh": "FDA OCP 审评官一旦看到 34% BLQ 却用 M1 丢弃法，在常规审评首轮 IR 就会直接驳回整套 PopPK 与剂量模拟。",
+        "subtextZh": "统计方法学总监指出 M1 偏差的统计本质：左截尾缺失是非随机缺失（MNAR），保留的只是高浓度幸存样本，必然导致高估半衰期、低估清除率。",
+        "validConcernZh": "当 34% 的结果为 BLQ 时，以 M1 法直接剔除可能使 FDA OCP 质疑 PopPK 估计和剂量模拟，首轮 IR 需准备说明处理依据。",
         "blindSpotZh": "有时会主张用简单的 M5（LLOQ/2 固定填补）替代，但当终末 BLQ 高达 34% 时，连续多点填补 0.5 ng/mL 同样会在尾部拉出一条人为平台线并扭曲分布室参数。"
       },
       {
@@ -80,7 +80,7 @@
         "personaTitle": "Director, Regulated LC-MS/MS Bioanalysis",
         "quoteEn": "I can validate a 0.05 ng/mL ultra-sensitive assay for upcoming Phase 2b/3 troughs in 10 weeks, OR we can pause EOP1 for 5 months to re-assay all Phase 1b archived plasma — assuming frozen stability holds for every batch.",
         "subtextZh": "生物分析负责人给出务实选项：向前看可升级后续关键试验方法学，但全量返工 Phase 1b 留样不仅耗时 5 个月，还面临长期冻存稳定性与冻融次数的 ICH M10 合规风险。",
-        "validConcernZh": "重新验证并复测历史留样极易触发稳定性超期或与旧方法交叉验证偏差的新问题。",
+        "validConcernZh": "重新验证并复测历史留样容易触发稳定性超期或与旧方法交叉验证偏差的新问题。",
         "blindSpotZh": "不了解定量药理可先用 Beal M3 处理删失信息，再评估能否可靠估计半衰期及是否需要复测。"
       },
       {
@@ -98,9 +98,9 @@
         "label": "方案 A：保留 FOCE-I 估计器并改用 Beal M6 混合填补法（每个受试者首点终末 BLQ 填 LLOQ/2，后续 BLQ 丢弃），同步将 160 mg 密集 PK 的 CL/F 设为强先验（$PRIOR）以约束终末半衰期",
         "summaryZh": "采用行业常见的 M6 填补法搭配 $PRIOR 先验约束，兼顾计算速度与半衰期稳定性，无需切换复杂似然算法或推迟 EOP1。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "本案 34% 终末相 BLQ 直接影响给药间隔的选择。M6 仍可能引入显著残差方差（σ）与外周室参数偏移，且将 160 mg 参数强行作为 $PRIOR 会掩盖 40–80 mg 可能存在的非线性 PK。",
+        "regulatoryRiskZh": "本案 34% 终末相 BLQ 直接影响给药间隔的选择。M6 仍可能引入显著残差方差（σ）与外周室参数偏移，且将 160 mg 参数直接作为 $PRIOR 会掩盖 40–80 mg 可能存在的非线性 PK。",
         "scientificCritiqueZh": "表面看似稳妥折中，实则在 34% 高截尾比例下 M6 的首点填补 LLOQ/2 会扭曲比例误差模型，且外部先验可能引入错误剂量比例假设。",
-        "crossFunctionalImpactZh": "虽短期赶上内部汇报，但在 FDA EOP1 或 NDA 审评时极易被 OCP 要求推倒重跑 M3 并质疑 Q48H/QD 模拟可信度。"
+        "crossFunctionalImpactZh": "虽短期赶上内部汇报，但在 FDA EOP1 或 NDA 审评时容易被 OCP 要求推倒重跑 M3 并质疑 Q48H/QD 模拟可信度。"
       },
       {
         "id": "OPT_B",
@@ -116,9 +116,9 @@
         "label": "方案 C：暂停 EOP1 递交 5 个月，先按 ICH M10 验证 0.05 ng/mL 超灵敏 LC-MS/MS 方法并全量复测 Phase 1b 所有历史冻存样本，再以零 BLQ 数据重跑常规 FOCE-I 模型",
         "summaryZh": "坚持物理层面的彻底清零策略，用全新超灵敏生物分析数据完全消除统计截尾建模的不确定性。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "全量复测历史冻存样本常面临冻融次数超标、长期冻存稳定性跨度不足及新旧方法交叉偏差等 ICH M10 合规雷区，反而可能制造新的生物分析数据完整性争议。",
+        "regulatoryRiskZh": "全部复测冻存样本时，应按 ICH M10 确认冻融次数、长期冻存稳定性及新旧方法交叉验证结果，避免引入新的分析偏倚。",
         "scientificCritiqueZh": "应先用现有数据评估 M3 的可行性和残余不确定性，再决定复测的增量价值，并核查留样稳定性。",
-        "crossFunctionalImpactZh": "项目关键路径白白推迟 2 个季度，损失宝贵的研发先发窗口与数千万美元临床运营延迟成本。"
+        "crossFunctionalImpactZh": "项目关键路径推迟 2 个季度，损失宝贵的研发先发窗口与数千万美元临床运营延迟成本。"
       },
       {
         "id": "OPT_D",
@@ -127,7 +127,7 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "在 Project Optimus EOP1/NDA 审评中弃用目标临床剂量的主体患者 PK 数据，会被 FDA 直接质疑模型未覆盖目标患者群体协变量、多剂时间依赖性（如自诱导/自抑制）及非线性剂量比例性。",
         "scientificCritiqueZh": "健康人或高剂量单次密集 PK 无法反映目标剂量稳态多剂吸收饱和、进食变异与肿瘤患者病理清除特征，舍本逐末。",
-        "crossFunctionalImpactZh": "削弱整个 Project Optimus 暴露-效应（E-R）决策底座，极大概率在 EOP1 遭 FDA 要求补交全数据集建模。"
+        "crossFunctionalImpactZh": "削弱整个 Project Optimus 暴露-效应（E-R）决策底座，可能在 EOP1 遭 FDA 要求补交全数据集建模。"
       }
     ]
   },
@@ -176,7 +176,7 @@
       {
         "title": "实验 2 · 缺失比例下降后差距归零了吗？",
         "instructionZh": "在 BLQ 为 35% 时，用卡片的 M1 减 M3，记录差值。把「终末相 BLQ 缺失比例」调至 5%，重算差值并读取 M1 的百分偏差。",
-        "takeawayZh": "滑块最低是 5%。本题不能推断零缺失时的实际估计精度。",
+        "takeawayZh": "滑块最低值为 5%。本题无法据此推断不存在低于定量下限的观测时，实际估计精度如何。",
         "task": {
           "id": "C49-E2",
           "simulatorType": "blq_m3_tvc_bias",
@@ -342,8 +342,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "以 Beal 的 BLQ 处理方法和 FDA 2022 PopPK 指南为背景。本案比较 M1 与 M3，采用按时间分层的 BLQ 比例诊断，分析重点由样本分布和决策风险决定。",
-        "titleZh": "34% 终末相 BLQ 引爆半衰期虚增 69%：拦截致命 Q48H 错案的 Beal M3 紧急纠偏",
-        "titleEn": "34% Terminal BLQ Inflating t1/2 by 69%: Beal M3 Likelihood Rescue Stopping a Fatal Q48H Regimen",
+        "titleZh": "终末相样本中有 34% 低于定量下限，会使半衰期高估 69% 吗？如何复核每 48 小时给药方案？",
+        "titleEn": "Can 34% BLQ in the terminal phase inflate half-life by 69%? Reassess Q48H dosing with Beal’s M3 method",
         "triggerContextZh": "ONC-715 在 Project Optimus 随机 IIb 期方案锁案前一周突发定量药理大地震：高剂量（160 mg）单次密集 PK（<3% BLQ）实测半衰期仅 16 小时；但 40–80 mg 汇总数据集中有 34% 终末相样本低于当前 LC-MS/MS 定量下限（LLOQ = 1.0 ng/mL）。初级建模师采用 Beal M1 直接丢弃全部 BLQ 跑 FOCE-I，系统性留下高浓度右偏幸存点，把模型终末半衰期虚增至 27 小时（+69% 正偏倚），并据此向项目组力推“80 mg Q48H 隔日给药”方案——殊不知在真实 16 小时半衰期下，Q48H 谷浓度将跌破靶点 IC80（3.2 ng/mL）达 60%！",
         "downstreamCascadeZh": "若未在 IIb 期锁案前拦截这一由 M1 丢弃偏差制造的“27 小时假半衰期”，耗资 3,500 万美元的 Project Optimus 随机剂量优化试验将被迫浪费整个 Q48H 对照臂，甚至因疗效塌方错杀临床潜力。",
         "involvedGroups": [
@@ -391,8 +391,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高活性小分子激酶抑制剂早期沿用非临床粗放 LC-MS/MS 方法（LLOQ 1.0 ng/mL）进入临床后，在低剂量优化与长洗脱期 DDI/食物效应研究中遭遇大面积 BLQ 的高频跨部门真实痛点推导。",
-        "titleZh": "治本之战：生物分析 LC-MS/MS LLOQ 20 倍升级（1.0 → 0.05 ng/mL）与跨方法交叉验证",
-        "titleEn": "Root-Cause Bioanalytical Upgrade: 20-Fold LLOQ Reduction (1.0 to 0.05 ng/mL) & Cross-Validation",
+        "titleZh": "将 LC-MS/MS 定量下限从 1.0 ng/mL 降至 0.05 ng/mL 后的交叉验证",
+        "titleEn": "Lowering the LC-MS/MS LLOQ 20-fold from 1.0 to 0.05 ng/mL and cross-validating the assays",
         "triggerContextZh": "虽然 Beal M3 及时救火保住了 IIb 期方案，但生物分析负责人算了一笔账：如果即将启动的 Project Optimus IIb 期（含 40 mg 低剂量臂）、健康人 CYP3A4 DDI（利福平强诱导后血药浓度暴跌 80%）及重度肝损低剂量探针试验继续沿用 LLOQ = 1.0 ng/mL 的旧方法，利福平诱导组将有 >75% 样本全部 BLQ，连 M3 法都无法准确算清 AUC0-inf 降幅！然而重新开发并按 ICH M10 验证 0.05 ng/mL 超敏方法需 8 周且需处理新旧方法合并建模的跨实验室偏差。",
         "downstreamCascadeZh": "若舍不得花 8 周升级分析方法，强效 CYP3A 诱导剂 DDI 试验与低剂量减量（20 mg QD）PK 将因几乎全员 BLQ 而被迫报废重做，直接延误 NDA 申报 9–12 个月。",
         "involvedGroups": [
@@ -426,12 +426,12 @@
               "id": "OPT_C",
               "label": "开发验证 0.05 ng/mL（配稀释线性）超敏 LC-MS/MS，完成 ICH M10 真实样本交叉验证并在 PopPK 设独立方法残差项",
               "verdict": "OPTIMAL",
-              "rationaleZh": "从源头彻底把低剂量与强诱导 DDI 的 BLQ 压至 <5%，同时通过 ICH M10 规范的交叉验证（含实际受试者冻存样本对比）与 PopPK 方法学协变量/残差检验，实现全阶段数据零偏差融合。"
+              "rationaleZh": "目标是将低剂量和强诱导 DDI 条件下的 BLQ 比例降至 <5%。按 ICH M10 开展交叉验证，包括受试者冻存样本比对，并在 PopPK 中检查检测方法协变量与残差，评估跨阶段合并偏倚。"
             }
           ]
         },
         "quantitativeDesignSpecZh": "验证超敏方法的范围、稀释完整性与残留。方法交叉验证需预设配对样本数、浓度覆盖、偏倚与一致性分析，不能直接套用 ISR 的三分之二判据。另在 PopPK 中检验方法对残差的影响。",
-        "crossFunctionalAlignmentZh": "临药、生物分析与 CRO 项目管理提前 10 周锁定超敏方法交付里程碑，将其作为 IIb 期与 DDI 首例采血前的硬性前置门控，杜绝中途换法导致的批次断层。",
+        "crossFunctionalAlignmentZh": "临床药理、生物分析和 CRO 项目管理团队提前 10 周确定超敏方法的交付时间，计划在 IIb 期和 DDI 研究首次采血前完成，避免中途更换方法影响批次间可比性。",
         "referenceAnchor": "ICH M10 Bioanalytical Method Validation and Study Sample Analysis (FDA Final Nov 2022)"
       },
       {
@@ -439,11 +439,11 @@
         "stage": "Phase 2b / 3",
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "真实监管框架与先例：FDA Project Optimus 终稿指南（2024 年 8 月）及 Lumakras（sotorasib，NDA 214665，2021 年获批后被迫补做 960 mg vs 240 mg PMR 随机剂量对比研究 CodeBreaK 201）警示申办方必须在注册前完成至少两个剂量的随机剂量优化（侧重估计精度而非 80% 优效假设检验）。",
-        "titleZh": "Project Optimus 随机 IIb 期（40 vs 80 mg QD）样本量与 E-R 平坦度博弈",
-        "titleEn": "Project Optimus Randomized Dose Optimization (40 vs 80 mg QD): Estimation Precision & E-R Flattening",
-        "triggerContextZh": "锁定 40 mg vs 80 mg QD 进入 Project Optimus 随机 IIb 期后，肿瘤医学与生物统计爆发新分歧：医学团队担心按每组 40 例随机对比太烧钱、提出“直接拿 80 mg QD 进 III 期，40 mg 仅在 I 期做 12 例非随机 backfill 交差”；而统计总监则按传统优效性标准计算“要想 80% 把握度证明 80 mg 比 40 mg ORR 高 12%，每组需要 210 例”，吓退管线高管！",
-        "downstreamCascadeZh": "若重蹈 Sotorasib 覆辙、缺乏前置随机剂量对比就硬冲 III 期，FDA OCE 极可能在 EOP2 直接拒绝关键试验方案，或在批准时强加高昂的上市后 PMR 甚至引发临床暂停；反之若按传统优效把握度把剂量优化做成小型 Phase 3，则会拖垮项目资金与时间线。",
+        "provenanceBasisZh": "参考 FDA 2024 年 8 月肿瘤药物剂量优化终稿指南及 Lumakras（sotorasib，NDA 214665）实例。2021 年获批后，CodeBreaK 201 按上市后要求（PMR）随机比较 960 mg 与 240 mg。本例需论证为何随机比较两个剂量、选量需要多大精度。不能将两剂量比较或优效性检验 80% 的把握度视作统一要求。",
+        "titleZh": "比较每日一次 40 mg 和 80 mg 时，如何确定 IIb 期样本量？",
+        "titleEn": "Choosing a phase 2b sample size for 40 and 80 mg QD when the exposure–response relationship appears flat",
+        "triggerContextZh": "拟在随机 IIb 期比较 40 mg 与 80 mg QD。医学团队担心每臂 40 例成本过高，提议直接将 80 mg QD 推进 III 期，40 mg 仅在 I 期补充 12 例非随机回填。统计团队则估算，若以 80% 把握度检出 80 mg 组 ORR 高出 12 个百分点，每臂需 210 例。该按什么目标确定样本量？",
+        "downstreamCascadeZh": "以 sotorasib 为例，缺少随机剂量比较就进入 III 期，可能在 EOP2 引起 FDA OCE 对选量的质疑，也可能需要上市后补充研究（PMR）。若按 Phase 3 优效性试验的把握度设计选量研究，又可能超出预算和时间限制。",
         "involvedGroups": [
           "Biostatistics",
           "Clinical Development (MD)",
@@ -489,8 +489,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高比例 BLQ 处理不当对下游 NDA 申报多模块（食物效应、肝肾损伤协变量及 C-QTc 安全上限）产生的连锁传递误差，结合 FDA 2022 PopPK 指南与 ICH M15 模型可信度审查标准推导。",
-        "titleZh": "NDA 定量药理审评防线：跨研究 BLQ 敏感性审计与 M1 vs M3 协变量/标签稳健性证明",
-        "titleEn": "NDA OCP Audit Defense: Cross-Study BLQ Sensitivity & Covariate/Label Robustness (M1 vs M3)",
+        "titleZh": "用 M1 与 M3 处理低于定量下限的数据会改变协变量效应吗？",
+        "titleEn": "Testing whether M1 and M3 handling of BLQ data changes covariate effects and labeling across studies",
         "triggerContextZh": "ONC-715 汇总全项目 9 项临床试验递交 NDA 时，由于早期 Phase 1/1b 数据仍保留 1.0 ng/mL 旧方法（BLQ 占 22%），而后期 Phase 2b/3 与临床药理研究采用 0.05 ng/mL 新方法（BLQ 仅 1.8%），FDA OCP 审评官在 NDA 审评第 4 个月发来 IR：要求提供全库 BLQ 分布热图、M3 模型对比 M1 模型的全量协变量森林图（重点核查轻/中度肾损、轻度肝损、体重与亚裔亚组），并验证 M3 似然收敛性（梯度/条件数/SAEM 迭代轨迹）未扭曲任何说明书剂量调整结论。",
         "downstreamCascadeZh": "若 SAEM/LAPLACIAN M3 模型缺乏透明的收敛诊断与 M1/M3/排除旧方法三轨敏感性对比，审评官在独立复现 NONMEM 控制文件时一旦出现收敛失败或协变量森林图飘移，将引发 NDA 审评延期甚至质疑器官损伤免调量标签。",
         "involvedGroups": [

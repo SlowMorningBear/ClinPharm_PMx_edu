@@ -2,9 +2,9 @@
   "id": "C96",
   "order": 96,
   "wave": 15,
-  "titleZh": "共价抑制剂的首次人体转化与靶蛋白周转",
-  "titleEn": "Covalent Inhibition, Target Turnover and Occupancy in Early Translation",
-  "subtitleZh": "COV-960 血浆半衰期约 2.8 h。外周与肿瘤靶蛋白的周转速度不同，单次灭活率、给药前占有率和临床疗效应如何分别估算？",
+  "titleZh": "共价抑制剂首次人体研究中的靶蛋白周转",
+  "titleEn": "Target protein turnover in first-in-human studies of covalent inhibitors",
+  "subtitleZh": "COV-960 的血浆半衰期约为 2.8 小时。外周组织与肿瘤中的靶蛋白周转速度不同。如何估算单次给药后的靶点灭活比例与下次给药前的占有率？还需要哪些证据才能判断临床疗效？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioDisclaimerZh": "本案例中的不可逆共价肿瘤抑制剂 COV-960 及其 Pre-IND / FIH 转化建模决策为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "区分可逆抑制与共价灭活的时间尺度。",
-    "将二阶效率常数与游离暴露换算到相同单位，检查低浓度近似。",
-    "比较外周与肿瘤周转对给药前占有率的限制，并指出推断需要的组织证据。"
+    "统一二阶灭活效率常数与游离药物暴露所用的浓度和时间单位，判断低浓度近似何时适用。",
+    "比较外周和肿瘤组织中靶蛋白周转对给药前占有率的影响，指出支持外推所需的组织证据。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Tue 3:00 PM EST • Pre-IND Readiness Review",
     "urgencyTag": "15× Dose Prediction Divergence",
     "bodyEn": "Pre-IND Team,\n\nCOV-960 is our oral irreversible covalent inhibitor (selective acrylamide warhead targeting a validated oncology cysteine pocket; biochemical kinact/KI = 4.2 x 10^5 M^-1 s^-1; human plasma fu = 0.08; predicted human oral CL/F = 85 L/hr, plasma t1/2 ≈ 2.8 hr; human target protein resynthesis half-life t1/2,resyn ≈ 24 hr [k_deg = 0.029 hr^-1] in peripheral cells and ~14 hr in proliferating tumor biopsies).\n\nWe have a massive 15-fold discrepancy heading into our FDA Pre-IND meeting:\n1. Classical Discovery Team Estimate: Treating COV-960 like a reversible drug and demanding 24-hour unbound plasma trough C_trough,u > cellular IC90 (12 nM) despite a 2.8-hr plasma t1/2 predicts an absurdly high ~1,500 mg QD human dose! Management nearly killed the asset thinking 'CL is too fast and pill burden is impossible!'\n2. Covalent Mechanistic PK/PD Translation: Because covalent adduct formation integrates the unbound AUC pulse (fractional single-dose inactivation = 1 - exp[-(kinact/KI) * AUC_u]) while recovery depends ONLY on de novo protein synthesis k_deg, PMx predicts that just 80–120 mg QD achieves >=90% steady-state trough target occupancy even when 24h plasma trough is <0.5 nM (BLQ)!\n3. Toxicology & FIH Starting Dose Debate:\n   • Rat 28-day GLP STD10 = 60 mg/kg (ICH S9 1/10 STD10 HED ≈ 58 mg flat human dose), while Dog HNSTD = 15 mg/kg (1/6 HNSTD HED ≈ 80 mg). At 60 mg human dose, PMx predicts single-dose target occupancy ALREADY exceeds 75%!\n   • Oncology MD proposes starting at 60 mg QD ('standard ICH S9 1/10 STD10') and climbing via 3+3 to MTD (potentially 600–960 mg QD) with no Cohort 1 target occupancy assay to save bioanalytical cost.\n\nHow should Pharmacometrics resolve the 15-fold prediction paradox, set the Pre-IND FIH starting dose, and build the Project Optimus-ready Phase 1 escalation blueprint?",
-    "walkthroughZh": "高选择性不可逆共价肿瘤抑制剂 COV-960 迎来 Pre-IND 惊魂时刻：由于预测人血浆半衰期仅 2.8 小时，发现团队照搬可逆药「24 小时游离谷浓度 > IC90」算出 1,500 mg 天价日剂量，险些把好分子一票枪毙！定量药理紧急亮出共价动力学真经：不可逆灭活取决于「kinact/KI × 游离 AUC_u 脉冲积分」，给药后药效持久度只受靶蛋白再合成半衰期（t1/2,resyn ≈ 14–24h）支配——哪怕 24 小时血药浓度归零，80–120 mg QD 就能稳稳拿下 ≥90% 靶点占有率！与此同时，ICH S9 算出的 1/10 STD10 起始剂量（60 mg）单剂占位已逼近 75%，而肿瘤医学总监仍想无占位检测盲爬 3+3 冲 MTD（类似历史高剂索托雷塞或 BIA 10-2474 超饱和隐患）——必须靠定量共价转化模型破局！",
+    "walkthroughZh": "高选择性不可逆共价抗肿瘤药 COV-960 的预测人体血浆半衰期为 2.8 小时。若按可逆抑制剂的思路，要求 24 小时游离谷浓度高于 IC90，估算日剂量为 1,500 mg，发现团队因此考虑放弃该候选物。低浓度下，可用 kinact/KI 与游离药物 AUC 的乘积近似估算累积灭活指数。靶蛋白再合成也限制了作用持续时间，假设其半衰期为 14–24 小时。团队提出，即使 24 小时后血药浓度接近零，每日一次 80–120 mg 仍可达到 ≥90% 的靶点占有率。这里指峰值还是谷值？按 ICH S9 取 STD10 的 1/10 换算得起始剂量 60 mg，请另行核实单次给药后占有率接近 75% 的说法。若不测占有率，按 3+3 设计递增至最大耐受剂量，有哪些风险？索托雷塞（sotorasib）的剂量选择和 BIA 10-2474 研究中的过度抑制问题有哪些可借鉴之处，类比又有何局限？",
     "assetProfile": [
       {
         "label": "Covalent Potency & PK",
@@ -79,14 +79,14 @@
         "quoteEn": "For an irreversible covalent inhibitor, cellular IC50 is an incubation-time artifact! Only kinact/KI integrated over unbound plasma AUC_u paired with human tissue k_deg predicts real occupancy. Moreover, mouse xenograft tumor k_deg is often faster than human quiescent PBMC, so we must model BOTH PBMC and proliferating tumor turnover.",
         "subtextZh": "酶动力学与 DMPK 总监一语道破：静态 IC50 随孵育时间漂移毫无转化意义，唯独 kinact/KI 与组织特异 k_deg 才是共价药的定量基石。",
         "validConcernZh": "若把外周血静止细胞 24h 的靶蛋白周转率误当成高增殖肿瘤 14h 周转率，仍可能在肿瘤微环境谷值出现 15%–20% 占位缺口。",
-        "blindSpotZh": "临床前很难完全排除高剂量 Cmax 下弹头（Acrylamide）对低亲和力脱靶半胱氨酸蛋白组（Off-target Cysteinome）的不可逆共价修饰毒性。"
+        "blindSpotZh": "临床前难以排除高 Cmax 时丙烯酰胺反应基团与低亲和力非靶蛋白半胱氨酸残基不可逆结合导致的毒性。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "VP, Early Oncology Clinical Development",
         "quoteEn": "In advanced cancer patients under ICH S9, we don't want to trap patients at sub-therapeutic 5 mg doses for 6 months. Starting at 60 mg (1/10 STD10) gets patients active drug right away — why drop below 60 mg or waste money measuring target occupancy in Cohort 1?",
         "subtextZh": "肿瘤医学 VP 立足 ICH S9 患者获益伦理，希望尽早让晚期肿瘤患者吃到有效剂量，并质疑低剂量起步和首队列做占位分析的价值。",
-        "validConcernZh": "绝不能在晚期肿瘤患者中沿用健康人极保守微剂量，让大量患者暴露于毫无希望的亚治疗水平。",
+        "validConcernZh": "不应在晚期肿瘤患者中沿用健康人极保守微剂量，让大量患者暴露于毫无希望的亚治疗水平。",
         "blindSpotZh": "如果从 60 mg 起步且早期不测占位，后续数据可能集中在平台段，难以估计半数效应剂量。应评估低剂量采样对剂量选择的信息量。"
       },
       {
@@ -105,7 +105,7 @@
         "summaryZh": "因错误将可逆抑制稳态谷浓度公式套用于不可逆共价分子，把极具竞争力的短半衰期共价先导化合物冤杀在 Pre-IND 门前。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "虽无监管报错，但属于极其严重的转化药理战略误判；历史上伊布替尼与泽布替尼血浆半衰期仅 2–4 小时却成就百亿美元重磅药物。",
-        "scientificCritiqueZh": "完全误解了不可逆共价抑制剂「短血浆暴露脉冲 = 更少全身脱靶毒性，长靶蛋白再合成 = 持久药效」的核心治疗窗优势！",
+        "scientificCritiqueZh": "完全误解了不可逆共价抑制剂「短血浆暴露脉冲 = 更少全身脱靶毒性，长靶蛋白再合成 = 持久药效」的核心治疗窗优势。",
         "crossFunctionalImpactZh": "直接抹杀管线核心资产，令数千万美元临床前投入付诸东流。"
       },
       {
@@ -143,15 +143,15 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 短半衰期下的两个百分数",
-        "instructionZh": "独立手算纯指数项 100×2^(−24/2.5)，作为残留百分数。读页面血浆谷浓度和占有率谷值，比较两类百分数。",
+        "instructionZh": "另按 100 × 2^(−24/2.5) 计算经过 24 h 后的残留百分比。记录第 96 小时给药前的血浆浓度和占有率。将手算的残留百分比与占有率比较，注意两者的分母不同。",
         "takeawayZh": "手算没有吸收和反复输入。页面峰值 93.7% 并不能证明谷值也高于 85%。",
         "task": {
           "id": "C96-E1",
           "simulatorType": "covalent_to_turnover",
           "startZh": "载入本案参数，确认血浆半衰期 2.5 h、间隔 24 h 和再合成半衰期 30 h。",
           "stepsZh": [
-            "独立手算纯指数项 100×2^(−24/2.5)，作为残留百分数。",
-            "读页面血浆谷浓度和占有率谷值，比较两类百分数。"
+            "另按 100 × 2^(−24/2.5) 计算经过 24 h 后的残留百分比。",
+            "记录第 96 小时给药前的血浆浓度和占有率。将手算的残留百分比与占有率比较，注意两者的分母不同。"
           ],
           "checks": [
             {
@@ -331,8 +331,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自共价抑制剂体内靶点占有率转化实践与 KRAS G12C / BTK 抑制剂靶蛋白代偿上调或加速降解的真实生物学机制（Strelow 2017, PMID 27703080；Hong et al., NEJM 2020, PMID 32955176）。",
-        "titleZh": "共价结合诱导靶蛋白表达上调（或去稳定降解）：仅测「游离靶点」导致占位率严重失真",
-        "titleEn": "Covalent Adduct-Induced Target Upregulation Distorting Naive Free-Target Occupancy Readout",
+        "titleZh": "结合改变靶蛋白表达或稳定性时，为何单凭游离靶点水平难以估计共价占有率？",
+        "titleEn": "Why free target alone can misrepresent covalent occupancy when binding alters target expression or stability",
         "triggerContextZh": "I 期第 2 队列第 15 天复测时，肿瘤细胞总靶蛋白升至基线的 1.8 倍。假设基线靶蛋白全部游离，两种测定的单位可比。游离靶蛋白相对基线下降 58%，剩余量为基线的 42%。同期占位率为 1 − Free(t)/Total(t) = 1 − 0.42/1.8 ≈ 76.7%。报告中的 91% 与这些输入不一致。将差异归因于反馈上调或耐药前，应先核查分母、采样时间和测定校准。",
         "downstreamCascadeZh": "若未同时追踪绝对游离靶蛋白拷贝数与相对总靶蛋白占比，团队极易误判 100 mg 无效而盲目翻倍加量，或在未抑制净游离信号时盲目乐观。",
         "involvedGroups": [
@@ -365,7 +365,7 @@
               "id": "OPT_C",
               "label": "放弃所有靶点占有率质谱检测，彻底回归只看血浆总浓度谷值决定推荐剂量",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "对于 2.8 小时短半衰期共价药，血浆谷浓度本就归零，放弃靶点 PD 将令整个剂量决策彻底盲人摸象。"
+              "rationaleZh": "该共价药的血浆半衰期为 2.8 小时，谷浓度可能接近零，但靶点结合仍可持续。若放弃靶点 PD 测量，将缺少重要的选量依据。"
             }
           ]
         },
@@ -379,8 +379,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接源自泽布替尼（Zanubrutinib / Brukinsa, Tam et al., Blood 2019, PMID 31340982）在 Phase 1 借淋巴结活检发现 160 mg BID 较 QD 更稳固维持病灶占有率并最终双方案获批的真实先例。",
-        "titleZh": "配对肿瘤活检证实病灶靶蛋白再合成快 2 倍（t1/2 = 14h vs 外周 24h）：120 mg QD vs 60 mg BID 方案抉择",
-        "titleEn": "Paired Tumor Biopsy Reveals 2× Faster Target Resynthesis: Deciding 120 mg QD vs 60 mg BID",
+        "titleZh": "肿瘤和血液中的靶点周转半衰期分别为 14 和 24 小时，如何比较每日一次 120 mg 与每日两次 60 mg？",
+        "titleEn": "Tumor target turnover is faster than in blood (14 vs 24 hours). Compare 120 mg QD and 60 mg BID",
         "triggerContextZh": "平台期 14 例配对肿瘤活检读出证实了 Pre-IND 模型的担忧：在 120 mg QD 下，外周血 PBMC 谷值占位高达 97%，但快速增殖肿瘤活检 24 小时谷值占位滑落至 81%（下限 69%）；而拆分为日总暴露完全一致的 60 mg BID 后，不仅肿瘤活检谷值占位跃升至 94%（下限 88%），而且峰浓度 Cmax 下降 45%，轻微脱靶皮疹与腹泻发生率减半！",
         "downstreamCascadeZh": "若商业团队仅因「QD 每日一次更方便」而强压临床采用 120 mg QD 甚至为补齐病灶谷值把 QD 暴力抬高至 240 mg QD，将要么在高增殖瘤种出现缓解深度不足，要么因峰浓度翻倍引爆脱靶毒性。",
         "involvedGroups": [
@@ -407,7 +407,7 @@
               "id": "OPT_B",
               "label": "将 60 mg BID 确立为主推优化方案（并视瘤种增殖异质性在随机 Phase 1b 拓展臂与 120 mg QD 头对头评估 ORR、病灶占位与耐受性），用完整暴露-占位-疗效/安全数据在 EOP1 锁定最优标签方案",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美复刻泽布替尼（Brukinsa）临床药理精髓：以 60 mg BID 实现更低 Cmax 与更高病灶谷值封锁，同时经随机拓展对比给足 FDA Project Optimus 无懈可击的决策依据！"
+              "rationaleZh": "参考泽布替尼（Brukinsa）的开发经验，检验 60 mg BID 是否可降低 Cmax 并提高病灶谷值占有率。通过随机扩展比较，为 Project Optimus 框架下的选量提供依据。"
             },
             {
               "id": "OPT_C",
@@ -427,9 +427,9 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于共价抑制剂极易通过 CYP3A4 高首过清除及强 CYP3A 抑制剂（伊曲康唑/酮康唑）引发 >5 倍 AUC 暴增与脱靶共价毒性（如伊布替尼/泽布替尼 USPI）的真实监管规律推导。",
-        "titleZh": "高首过清除共价药遇强 CYP3A4 抑制剂（暴露暴增 6 倍）：脱靶共价蛋白组毒性的 FIH 早期预警",
-        "titleEn": "High First-Pass CYP3A4 DDI (6× AUC Surge) Breaching Covalent Off-Target Proteome Margin",
-        "triggerContextZh": "体外代谢分型（fm,CYP3A4 = 0.88）与 PBPK 预测显示：COV-960 在常规 60 mg BID 下 Cmax 远离脱靶半胱氨酸共价修饰红线（边际 >8×），但若晚期肿瘤患者合并使用抗真菌药伏立康唑或克拉霉素等强 CYP3A4 抑制剂，AUC 与 Cmax 将暴增 5–6 倍，瞬间越过脱靶共价修饰安全红线引发不可逆组织损伤。",
+        "titleZh": "强 CYP3A4 抑制剂使暴露达原来的 6 倍，如何在早期开发中评估脱靶共价结合？",
+        "titleEn": "A strong CYP3A4 inhibitor raises exposure sixfold. Assess off-target covalent binding in early development",
+        "triggerContextZh": "体外代谢分型显示 COV-960 的 fm,CYP3A4 为 0.88。PBPK 模型预测，60 mg 每日两次时，脱靶共价修饰阈值为峰浓度的 8 倍以上。合用伏立康唑或克拉霉素等强 CYP3A4 抑制剂时，AUC 和 Cmax 可能增至原来的 5–6 倍。需核对暴露分布与安全余量，单凭这些倍数无法断定已越过阈值或发生不可逆组织损伤。",
         "downstreamCascadeZh": "若未在 FIH 阶段提前明晰强 CYP3A4 抑制剂禁忌/减量规则并在 Phase 1 尽早完成 PBPK 验证，肿瘤患者在拓展队列合并抗感染用药时将突发难以解释的重度 DLT 甚至致死事件。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -461,7 +461,7 @@
               "id": "OPT_C",
               "label": "在 FIH 爬坡期严格禁用强/中度 CYP3A4 抑制剂以保障安全基线清晰；同步以 PBPK 预测减量方案，在 Phase 1 尽早完成 1 项健康人伊曲康唑强抑制验证试验并桥接验证 PBPK，为 Phase 2/3 与 USPI 精准解锁「合用强/中度 CYP3A 抑制剂时按比例减量」规则",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严格契合 ICH M12 (2024) 指南与伊布替尼/泽布替尼成功先例：FIH 先排杂保安全，再以临床校验 PBPK 优雅解锁抗真菌伴随用药减量标签！"
+              "rationaleZh": "参考 ICH M12（2024）及伊布替尼、泽布替尼的先例，在 FIH 阶段限制可能干扰判断的合并用药。后续用临床数据评价 PBPK 模型，再判断其能否支持与抗真菌药合用时的调量建议。"
             }
           ]
         },
@@ -475,8 +475,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于高首过弱碱性口服共价激酶抑制剂（如伊布替尼/阿可替尼/索托雷塞）在 FIH 中常见的显著食物效应与抑酸剂（PPI）胃 pH 依赖性吸收骤降推导。",
-        "titleZh": "低溶解度弱碱性共价药遇高脂餐（AUC +140%）与质子泵抑制剂 PPI（AUC -65%）：FIH 生物药剂学护栏",
-        "titleEn": "Managing Positive Food Effect (+140% AUC) & PPI pH-Dependent Malabsorption in FIH",
+        "titleZh": "比较高脂餐使 AUC 升高 140% 与质子泵抑制剂使 AUC 降低 65% 的影响",
+        "titleEn": "Assessing AUC increases with a high-fat meal (+140%) and reductions with a PPI (−65%) for a poorly soluble weak base",
         "triggerContextZh": "COV-960 属 BCS II 类弱碱分子（pKa = 5.4）。体外 FaSSIF/FeSSIF 溶出与早期胃肠 PBBM 提示：高脂餐可令其 AUC 飙升 +140%（Cmax +180%，逼近脱靶毒性边际），而合并奥美拉唑（PPI 令胃 pH 升至 >5）则可能令血药暴露暴跌 65%，直接导致肿瘤靶点占位跌破 70% 失效！而超过 40% 的晚期肿瘤患者日常服用 PPI 护胃。",
         "downstreamCascadeZh": "若 FIH 阶段未管控服药餐食状态与 PPI 伴随使用，组内暴露变异 CV% 将飙升至 >90%，彻底淹没真实的剂量-占位与暴露-毒性信号。",
         "involvedGroups": [
@@ -503,7 +503,7 @@
               "id": "OPT_B",
               "label": "在 FIH 放任患者随餐或空腹自由服用且不限制 PPI，期待大样本自然抵消吸收变异",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "随餐 +140% 与 PPI -65% 叠加会制造近 7 倍个体暴露撕裂，在每组仅 3–6 例的 FIH 队列里彻底摧毁 PK/PD 与 DLT 判定准确性。"
+              "rationaleZh": "随餐情景（+140%）与合用 PPI 情景（−65%）的预测暴露相差近 7 倍。FIH 每组仅 3–6 例，这种差异可能干扰 PK/PD 分析和 DLT 归因。"
             },
             {
               "id": "OPT_C",

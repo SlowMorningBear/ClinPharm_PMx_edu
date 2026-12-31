@@ -2,9 +2,9 @@
   "id": "C118",
   "order": 118,
   "wave": 14,
-  "titleZh": "FDA Project FrontRunner 与 Project Pragmatica 肿瘤战略：一线随机剂量优化前置、早期生物标志物/TGI-OS 衔接与精简实用型 PK/安全采集",
-  "titleEn": "FDA Project FrontRunner & Project Pragmatica Oncology Strategy: Frontline Randomized Dose Optimization, Early Biomarker/TGI-OS Bridging, and Streamlined Pragmatic PK/Safety Collection",
-  "subtitleZh": "末线研究中两种剂量的缓解率接近，重度间质性肺病（ILD）的观察比例不同。转入一线时，如何比较剂量、保护后续生存分析，并判断哪些采血和安全性数据可以精简？",
+  "titleZh": "FDA Project FrontRunner 与 Project Pragmatica 下的一线肿瘤试验设计",
+  "titleEn": "First-line oncology trial design under FDA’s Project FrontRunner and Project Pragmatica",
+  "subtitleZh": "后线治疗中，两种剂量的缓解率接近，重度间质性肺病的观察发生率不同。如何设计一线随机剂量比较，评估早期生物标志物和肿瘤生长与生存期的关系，保障总生存期分析的可靠性，并判断哪些药代采样和安全性评估可以精简？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -32,8 +32,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的下一代靶向 ADC 新药 ADC-118 采用 FDA Project FrontRunner 一线「一试验双终点」与 Project Pragmatica 精简实用型采集架构的研发决策场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "比较早线随机开发与末线单臂研究各自能回答的问题，区分中期分析、加速批准与长期临床获益验证。",
-    "比较 4.8 与 6.4 mg/kg Q3W 的获益和风险，说明 ctDNA、肿瘤变化和探索性模型在尚无成熟 OS 数据时的局限。",
+    "比较早线治疗的随机试验与后线治疗的单臂研究各自能回答的问题，区分期中分析、加速批准与长期临床获益验证。",
+    "比较每 3 周给药 4.8 和 6.4 mg/kg 的获益与风险，说明总生存期（OS）数据尚未成熟时，循环肿瘤 DNA（ctDNA）、肿瘤大小变化及探索性模型的局限。",
     "设计并检验稀疏采样方案，保留多分析物 PK、免疫原性和必要的安全监测。"
   ],
   "act1Trigger": {
@@ -44,7 +44,7 @@
     "timestamp": "Wed 4:00 PM EST • FDA OCE Strategic Alignment Minutes",
     "urgencyTag": "OCE FrontRunner + Pragmatica",
     "bodyEn": "Sponsor,\n\nWe reviewed your Phase 1b monotherapy data for ADC-118 (topoisomerase-I payload ADC) in heavily pretreated 3L+ NSCLC (ORR = 52% at 6.4 mg/kg Q3W, 48% at 4.8 mg/kg Q3W; Grade >=3 ILD/pneumonitis 9% at 6.4 mg/kg vs 2% at 4.8 mg/kg).\n\nRegarding your proposal to pursue a single-arm 3L+ Accelerated Approval (AA) trial at 6.4 mg/kg Q3W first, then wait 3 years to initiate a randomized 1L confirmatory trial, OCE provides the following strong strategic guidance:\n1. Project FrontRunner: Single-arm late-line AA trials carry severe confounding from prior therapies, delayed confirmatory enrollment, and high withdrawal risk. Because ADC-118 has compelling activity and a manageable safety profile at lower exposure, we strongly recommend moving directly into a randomized 1L/earlier-line controlled trial using a 'One-Trial Approach' (supporting AA on interim ORR/PFS and regular approval on OS within the SAME randomized study).\n2. Project Optimus Dose Optimization: You have NOT justified 6.4 mg/kg over 4.8 mg/kg (48% vs 52% ORR but 4.5x higher severe ILD!). Randomized dose optimization must occur BEFORE locking the 1L confirmatory dose.\n3. Project Pragmatica: To accelerate 1L enrollment and reflect real-world patients (including ECOG 2 and controlled brain metastases), consider incorporating pragmatic trial elements—broad eligibility, streamlined safety collection focusing on Grade >=3 / ILD / dose modifications, and minimal clinic burden.\n\nInternal reaction is polarized: ClinOps wants to strip ALL PK and biomarker sampling to make the trial '100% Pragmatica', while Commercial fears jumping straight to 1L will delay first approval. How should Clinical Pharmacology architect an integrated FrontRunner + Optimus + Pragmatica master strategy?",
-    "walkthroughZh": "ADC-118 的末线 NSCLC 数据显示，4.8 与 6.4 mg/kg 的 ORR 为 48% 与 52%，≥3 级 ILD 为 2% 与 9%。≥3 级包含重度、危及生命及死亡事件，不能将 9% 解读为死亡率。转向一线时，应重新比较剂量，预设对照和随访，并判断哪些数据可以精简而不影响安全监测。",
+    "walkthroughZh": "在非小细胞肺癌（NSCLC）的后线治疗中，ADC-118 的 4.8 mg/kg 和 6.4 mg/kg 组客观缓解率分别为 48% 和 52%，≥3 级间质性肺病（ILD）发生率分别为 2% 和 9%。≥3 级包括重度、危及生命及致死事件，因此不能将 9% 解读为死亡率。转向一线治疗时，请重新评估剂量选择，预先明确对照方案和随访安排，并判断哪些数据采集工作可以精简而不影响安全性监测。",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -80,7 +80,7 @@
         "personaTitle": "VP Oncology Clinical Development",
         "quoteEn": "Moving straight to a randomized 1L trial sounds great long-term, and Project FrontRunner's One-Trial Approach actually lets us file for 1L Accelerated Approval on interim ORR/PFS in ~22 months—almost as fast as a 3L single-arm trial, with 5x the commercial market and zero risk of a failed confirmatory trial later! But how do we pick 4.8 vs 6.4 mg/kg in 1L without waiting 3 years for OS?",
         "subtextZh": "一线随机比较可提前积累证据，但需预设选量规则，保留长期随访并控制试验偏倚。",
-        "validConcernZh": "避免 1L 一线健康状况更好的患者被 6.4 mg/kg 的 9% 重度 ILD 拖累导致总生存 OS 反而不如 4.8 mg/kg。",
+        "validConcernZh": "即使一线（1L）患者总体健康状况较好，6.4 mg/kg 下 9% 的重度 ILD 发生率仍令人担心，其总生存期可能短于 4.8 mg/kg 组。",
         "blindSpotZh": "早期缩瘤与 ctDNA 可辅助选量，跨研究外推 OS 需要独立校准和生存数据。"
       },
       {
@@ -89,13 +89,13 @@
         "quoteEn": "If we adopt Project Pragmatica like PRAGMATICA-LUNG (S2302), let's go all the way! Drop EVERY PK blood draw, drop immunogenicity ADA, drop central imaging, and only collect Overall Survival and Grade 5 deaths—sites will enroll 600 patients in 10 months!",
         "subtextZh": "临床运营团队可能高估了 PRAGMATICA-LUNG（S2302）先例的适用性。该研究比较了由帕博利珠单抗和雷莫芦单抗两款已有临床药理资料的上市药物组成的联合方案与标准治疗。ADC-118 尚在研发，省去 PK、ADA 和载荷安全性资料可能导致 BLA 证据不足，影响受理。",
         "validConcernZh": "切实削减基层肿瘤医院无价值的过度检查（如 10 次密集 24 h 住院采血和数千页 1 级轻度皮疹/疲乏表单），真正提速入组并纳入真实世界 ECOG 2 患者。",
-        "blindSpotZh": "混淆了「已上市老药的极简实用确证（如 S2302）」与「首次注册新药（NME）的精准实用化（Fit-for-Purpose Pragmatic Elements）」的根本监管差异！"
+        "blindSpotZh": "混淆了「已上市老药的极简实用确证（如 S2302）」与「首次注册新药（NME）的精准实用化（Fit-for-Purpose Pragmatic Elements）」的根本监管差异。"
       },
       {
         "group": "Biostatistics",
         "personaTitle": "Head of Oncology Biostatistics",
         "quoteEn": "A FrontRunner 2-in-1 seamless randomized design solves both Optimus and FrontRunner in one protocol: Part 1 randomizes 1L patients 1:1:1 to 4.8 mg/kg, 6.4 mg/kg, and SOC (N=50/arm) to lock the optimal dose via ORR, TGI-OS prediction, and ILD safety; Part 2 seamlessly expands the winning dose vs SOC with dual alpha allocation for interim ORR/PFS Accelerated Approval and final OS Regular Approval!",
-        "subtextZh": "肿瘤统计总监给出完美架构蓝图：用「2-in-1 一线无缝三臂前端 + 双终点一试验后端」把 Project Optimus 选量与 Project FrontRunner 一线注册装进同一份主方案里，效率拉满！",
+        "subtextZh": "肿瘤统计总监给出设计方案：用「2-in-1 一线无缝三臂前端 + 双终点一试验后端」把 Project Optimus 选量与 Project FrontRunner 一线注册装进同一份主方案里，效率拉满。",
         "validConcernZh": "严密做好中期 AA（ORR/PFS）与最终常规批准（OS）之间的 alpha 分配及防火墙保护，避免提前揭盲 AA 影响后续 OS 随访完整度。",
         "blindSpotZh": "须保证 Part 1（选量期）与 Part 2（精简实用期）的 PK 与安全采集深度分层设计（前端深采建模、后端极简稀采）。"
       },
@@ -103,7 +103,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Oncology Regulatory Strategy",
         "quoteEn": "Remember FDA's 2024 ADC Clinical Pharmacology Guidance AND Project Optimus! For an NME ADC, OCP will NEVER waive intact ADC + unconjugated payload PK, ADA, organ impairment covariates, and payload E-R for ILD—even in a pragmatic trial! The winning formula is 'Intensive-Lite Part 1 + Ultra-Lean 2-Point Pragmatic PK/ADA Part 2'.",
-        "subtextZh": "法规 VP 一锤定音划出 FDA OCE 与 OCP 的联合底线：实用化不是「裸奔零数据」，而是「前端优化期精炼表征、后端实用确证期极简 2–3 点稀采兜底特殊人群与游离载荷 ILD 监测」，一举兼顾招募提速与 NME BLA 完整合规！",
+        "subtextZh": "法规 VP 一锤定音划出 FDA OCE 与 OCP 的联合底线：实用化不是「裸奔零数据」，而是「前端优化期精炼表征、后端实用确证期极简 2–3 点稀采兜底特殊人群与游离载荷 ILD 监测」，一举兼顾招募提速与 NME BLA 完整合规。",
         "validConcernZh": "避免因为过度削减 NME 必需的临床药理与安全表征而在 BLA 申报时吃拒绝受理（RTF）。",
         "blindSpotZh": "须在 Type B 会议中提前和 FDA 确认一线 ECOG 2 与脑转移宽入组人群在主分析与敏感性分析中的分层规则。"
       }
@@ -125,7 +125,7 @@
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "随机比较剂量、一线研究和有选择地精简采集分别回应不同证据需求。是否适用快速通道或 RTOR 另有条件，需与审评团队讨论。",
         "scientificCritiqueZh": "第 12 周缩瘤与 ILD 可辅助选量。单靠早期指标不能确认长期生存获益，新 ADC 精简采样前应验证信息量。",
-        "crossFunctionalImpactZh": "商业直攻 5 倍一线大市场，运营借实用化大幅削减中心负担与入组时长，临床药理以极简稀采守住全部特殊人群与 ILD 安全定标！"
+        "crossFunctionalImpactZh": "商业直攻 5 倍一线大市场，运营借实用化大幅削减中心负担与入组时长，临床药理以极简稀采守住全部特殊人群与 ILD 安全定标。"
       },
       {
         "id": "OPT_C",
@@ -141,7 +141,7 @@
         "label": "方案 D：先单独开展一项长达 30 个月的一线双剂量 Phase 2 试验直等到完整中位 OS 成熟后再决定 4.8 vs 6.4 mg/kg，随后再按传统超重型全密集 PK、全 1–5 级 AE 表单重新筹备开展独立一线 Phase 3",
         "summaryZh": "完全抛弃 2-in-1 无缝衔接、TGI-OS 早期桥接与实用型精简采集，耗时漫长错失全部窗口。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽然监管合规无误，但完全未用足 FDA OCE Project FrontRunner 与 Pragmatica 赋予申办方的现代提速红利。",
+        "regulatoryRiskZh": "传统路径可能可行，但未充分利用 FDA OCE Project FrontRunner 和实用性试验设计缩短开发时间的机会。",
         "scientificCritiqueZh": "ADC 的前 12 周纵向缩瘤动力学（TGI）、ctDNA 早期清零与首 3 周期 ILD 暴露-安全曲线已足以在 6–8 个月内高把握度完成剂量定型，硬等 30 个月 Phase 2 OS 成熟属于严重过度保守。",
         "crossFunctionalImpactZh": "整体一线上市时间延后 2.5–3 年，研发支出暴增逾 1 亿美元，在白热化的肺癌 ADC 赛道中彻底出局。"
       }
@@ -308,7 +308,7 @@
         "objectiveZh": "向运营团队说明采样依据",
         "whatToSayEn": "Plan three sampling times at routine visits. Check precision for intact ADC and free payload against richer data, and verify specimen stability before extending this schedule to community sites.",
         "whyItWorksZh": "给出精简采样的检验方法和适用条件。",
-        "pitfallToAvoidZh": "严禁对 ADC 的特征性致死毒性（ILD/肺炎）搞「只记 5 级死亡」的盲目精简——哪怕 1–2 级无症状间质性肺炎也必须早期监测并及时停药给激素！"
+        "pitfallToAvoidZh": "对该 ADC，保留所有级别的间质性肺病（ILD）或非感染性肺炎记录，包括 1–2 级事件。只记录 5 级死亡会遗漏早期病例。按方案分级评估，明确暂停或终止给药及使用糖皮质激素的条件。"
       },
       {
         "group": "Commercial / Medical Affairs",
@@ -340,8 +340,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接基于 FDA Project FrontRunner 一试验双终点（One-Trial Approach）最核心的统计与运营雷区：当用同一试验的早期子队列冲刺中期 AA 时，若公布结果导致对照组患者大规模交叉（Crossover）或撤回知情，将直接毁掉后续 OS 确证终点！",
-        "titleZh": "一线「一试验双终点」中期报 AA 时，如何防止公开中期 ORR 结果引发对照组大规模脱落/交叉换药毁掉最终 OS？",
-        "titleEn": "Protecting Final OS Integrity From Control-Arm Dropouts After Interim AA Readout in a One-Trial FrontRunner Study",
+        "titleZh": "为申请加速批准披露期中客观缓解率时，如何保障最终生存分析的可靠性？",
+        "titleEn": "Preserving the final survival comparison when interim ORR data are disclosed for accelerated approval",
         "triggerContextZh": "FDA 统计审评员在审查「一试验双终点（One-Trial Approach）」时提出尖锐预警：如果你们在全试验刚入组 50% 时就揭盲前 200 例的 ORR/PFS 并对外公告准备申报一线加速批准（AA），尚未完成随访的对照组患者与医生一旦得知试验药大胜，很可能纷纷退组寻求商业获批药或要求交叉换药，彻底稀释并毁灭 36 个月时的最终 OS 检验！",
         "downstreamCascadeZh": "若缺乏严密的入组锁定时序与中期 AA 防火墙设计，试验可能出现「拿到 AA 却丢掉 OS 常规确证」的灾难性翻车！",
         "involvedGroups": [
@@ -352,7 +352,7 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在 Project FrontRunner 一试验双终点中，如何精准设定 AA 评估队列样本量与全球总入组完成时序，确保报 AA 时全试验已完成入组（Zero Enrollment Contamination）？",
-          "clinicalBurdenSavedZh": "以单试验零冲突拿下 AA + 常规 OS 双批准，彻底免除另开第二项昂贵确证三期的成本与延迟。",
+          "clinicalBurdenSavedZh": "同一试验可先为加速批准（AA）提供早期证据，再以 OS 数据验证获益，可能减少另做确证性三期试验的负担。能否获批取决于实际证据。",
           "residualRiskZh": "须同步做好严格禁止未进展对照组提前交叉换药的伦理平衡与信息披露管控。"
         },
         "miniDecision": {
@@ -368,13 +368,13 @@
               "id": "OPT_B",
               "label": "在全试验仅入组 30% 时就全面揭盲中期 ORR 召开盛大新闻发布会，同时允许全部对照组患者立刻免费交叉换入 ADC-118 组",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "过早全局揭盲 + 允许对照组全面交叉会瞬间令后续 70% 招募瘫痪并把两组终局 OS 差距稀释归零，直接导致常规批准彻底失败！"
+              "rationaleZh": "过早全面揭盲并允许对照组自由交叉，可能影响剩余 70% 的招募，缩小组间 OS 差异，使临床获益更难验证。"
             },
             {
               "id": "OPT_C",
               "label": "为了防止 OS 被污染，放弃中期 AA 机会，等 36–42 个月最终 OS 完全成熟后再递交第一次 BLA",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "放弃了 FrontRunner 一试验双终点提前 14–18 个月造福一线患者的加速通道，白白损失宝贵竞争先机与患者生命时间。"
+              "rationaleZh": "按本例估计，等到 OS 数据成熟再申报，可能错过提前 14–18 个月申请加速批准的机会。能否提前申报还取决于早期终点的证据。"
             }
           ]
         },
@@ -388,8 +388,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Project Pragmatica 宽入组（纳入 ECOG 2、高龄及轻中度肝肾损患者）叠加 ADC 药物（如 Enhertu / Trodelvy）游离载荷清除对肝功能与白蛋白高度敏感的真实风险。",
-        "titleZh": "Pragmatica 宽入组纳入大批 ECOG 2 与中度肝损患者——游离拓朴异构酶载荷暴露升高 1.6× 竟推高 ILD 与中性粒细胞减少！",
-        "titleEn": "Broad Pragmatica Eligibility Includes ECOG 2 & Moderate Hepatic Impairment — 1.6× Free Payload Exposure Drives Toxicity!",
+        "titleZh": "实用性试验中游离载荷暴露为参照值的 1.6 倍时，如何评估间质性肺病与中性粒细胞减少？",
+        "titleEn": "Assessing ILD and neutropenia with 1.6-fold higher free payload exposure in a pragmatic trial including ECOG 2 and moderate hepatic impairment",
         "triggerContextZh": "Part 2 期中监查看到中度肝损亚组的完整 ADC 暴露变化较小，游离载荷暴露比约 1.6，血液和肺部毒性报告比例约为参照组两倍。病例数有限，需尽快评估安全信号、暴露估计和基线差异。",
         "downstreamCascadeZh": "如果当初听信 ClinOps 把 PK 全部砍成「零 PK 试验」，这一游离载荷驱动的肝损毒性根本无法归因，最终只会拖垮全人群安全性甚至令三期因毒脱组翻车！",
         "involvedGroups": [
@@ -410,7 +410,7 @@
               "id": "OPT_A",
               "label": "立刻全面收紧入排标准，把所有 ECOG 2、高龄和轻中度肝损患者统统踢出试验退回严苛传统三期",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "一刀切排除全部真实世界宽入组人群违背 Project Pragmatica 初衷，且失去了在三期直接验证中度肝损精准减量方案的绝佳机会。"
+              "rationaleZh": "按传统入组条件排除所有新增人群，会限制结果的适用范围，也无法在三期试验中评估中度肝功能损害者的候选减量方案。"
             },
             {
               "id": "OPT_B",
@@ -436,8 +436,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Project Pragmatica 精简实用型设计中「基层社区肿瘤医院（Community Oncology Sites）」采血处理条件有限的真实运营挑战。",
-        "titleZh": "基层社区肿瘤中心缺乏 -80°C 超低温冰箱与专业实验室技术员——如何确保 3 管实用稀采 PK 样本不因操作失误报废？",
-        "titleEn": "Community Oncology Sites Lack -80°C Freezers — Designing Foolproof Pragmatic PK Collection Kits",
+        "titleZh": "社区中心没有 −80°C 冰箱和专业实验室时，如何保证 3 份稀疏采样样本的质量？",
+        "titleEn": "Protecting three sparse PK samples at community sites without −80°C freezers or specialist laboratory staff",
         "triggerContextZh": "本例拟新增 45 家社区中心，部分缺少超低温冰箱或专职采样人员。应把采血至分离的时间、储运条件和各分析物的稳定性要求与现场能力逐项比较，先验证替代流程再扩大入组。",
         "downstreamCascadeZh": "若社区中心 PK 采血时间记录混乱或因 -20°C 存放导致载荷脱落（Linker Cleavage），不仅会污染 PopPK 游离载荷真实浓度，还会引发 FDA OSIS 数据完整性核查质疑。",
         "involvedGroups": [
@@ -447,7 +447,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "如何通过前置生物分析稳定性攻关（验证 -20°C 稳定或抗水解稳定管/微采血）与极简条码采血包，让基层社区诊所也能产出 100% 符合 ICH M10 的可靠稀采 PK？",
-          "clinicalBurdenSavedZh": "彻底打通 45 家社区肿瘤医院参研壁垒，入组速度提升 2.3 倍且样本合格率 >96%。",
+          "clinicalBurdenSavedZh": "本例假设 45 家社区肿瘤中心的入组速度达到原来的 2.3 倍，样本合格率 >96%。推广过程中需核实这两项假设。",
           "residualRiskZh": "须前置验证游离载荷在 -20°C 储存及室温 2 小时离心窗口内从完整 ADC 脱落比例 <1%。"
         },
         "miniDecision": {
@@ -457,7 +457,7 @@
               "id": "OPT_A",
               "label": "强行要求 45 家基层社区诊所自费采购 -80°C 超低温冰箱并外派专职 I 期药理护士常驻",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "高昂硬件与人力门槛会瞬间吓退全部社区医院，直接把 Project Pragmatica 的基层普及优势扼杀殆尽。"
+              "rationaleZh": "设备和人员要求可能使部分社区中心无法参加，限制实用性试验的覆盖范围。"
             },
             {
               "id": "OPT_B",
@@ -469,7 +469,7 @@
               "id": "OPT_C",
               "label": "前置验证抗水解稳定采血管在 -20°C 暂存 1 个月零载荷脱落并配备一键扫码 3 管预制盒，让社区诊所零门槛高质量采血",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用生物分析前端工程创新彻底迁就基层临床现实：让社区护士像抽普通血常规一样零门槛完成高质量稀采，兼得基层极速招募与 ICH M10 顶级数据质量！"
+              "rationaleZh": "简化采样流程有助于社区中心开展稀疏采样。仍需在现场条件下验证样本处理时限、分析物稳定性和检测性能。"
             }
           ]
         },
@@ -483,8 +483,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自欧美日全球同步肿瘤注册的监管差异：FDA 强力倡导 Project Pragmatica 精简安全收集（聚焦 Gr≥3、ILD、SAE 与调量），但 EMA 或 PMDA 往往对首次申报 NME 索要完整 1–2 级不良事件发生率表写入 EU SmPC / 日本说明书！",
-        "titleZh": "FDA 欣然批准精简实用安全收集，但 EMA 与 PMDA 却追问「1–2 级轻度恶心/脱发/疲乏发生率缺失无法写 EU SmPC！」",
-        "titleEn": "FDA Embraces Pragmatic Safety Collection, Yet EMA/PMDA Request Full Grade 1–2 AE Frequencies for SmPC!",
+        "titleZh": "精简安全性数据采集时，如何回应 EMA 与 PMDA 对 1–2 级恶心和脱发等事件的要求？",
+        "titleEn": "Reconciling streamlined safety collection with EMA and PMDA requests for grade 1–2 nausea, alopecia and fatigue rates",
         "triggerContextZh": "临近全球同步 BLA/MAA/JNDA 递交前，EMA 与 PMDA 提出关键全球化隐患：Part 2 实用队列响应 FDA Project Pragmatica 省去了非特征性 1–2 级轻度 AE 记录，但欧盟 SmPC 第 4.8 节与日本说明书按惯例要求列出 NME 药物全部常见不良反应（含 1–2 级恶心、疲乏、脱发等）的精确频率分级（非常常见 ≥10%、常见 1%–10%）！",
         "downstreamCascadeZh": "若未在设计初期前置「分级安全采集矩阵（Tiered Safety Collection）」，欧美日同步申报可能因 EMA/PMDA 要求补齐低级别安全数据库而陷入脱节！",
         "involvedGroups": [
@@ -505,7 +505,7 @@
               "id": "OPT_A",
               "label": "为了满足 EMA/PMDA，彻底放弃 Project Pragmatica，强行要求全球全部 580 例患者全周期记录所有 1–5 级轻度 AE",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "白白牺牲了绝大部分实用化减负效率，重新把 45 家社区肿瘤中心拖回繁冗表单泥潭。"
+              "rationaleZh": "让 45 家社区肿瘤中心恢复填写全部表单，会抵消大部分减负效果。"
             },
             {
               "id": "OPT_B",
@@ -517,11 +517,11 @@
               "id": "OPT_C",
               "label": "直接无视 EMA 与 PMDA 惯例，仅用精简 Gr≥3 数据库强行申报欧盟与日本上市",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在 NME 尚未具备任何已上市完整安全数据库支撑前直接缺失全级别常见 AE 统计，极易在 EMA Day 120 与 PMDA 首轮审评中遭遇重大发补甚至延迟获批。"
+              "rationaleZh": "新分子实体的安全性资料有限。若缺少常见低级别不良事件的记录，说明书信息可能不完整，并引发 EMA 第 120 天或 PMDA 首轮审评问询。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "基于 ICH E19 架构，≥250 例完整 1–5 级安全子集（含 ≥40 例东亚患者）确保发生率 ≥5% 的常见 1–2 级 AE 估计精密度 ±2.5%；全队列 580 例 100% 强制收集全级别 ILD/肺炎、Gr≥3 AE、SAE 及剂量调整事件。",
+        "quantitativeDesignSpecZh": "按 ICH E19 讨论选择性收集方案。在 ≥250 例患者（含 ≥40 例东亚患者）中收集 1–5 级事件。对发生率 ≥5% 的常见 1–2 级 AE，核算达到 ±2.5 个百分点精度目标所需的样本量。全体 580 例均收集所有级别的 ILD/肺炎、≥3 级 AE、SAE 和剂量调整事件。",
         "crossFunctionalAlignmentZh": "全球法规团队同时在 FDA Type B、EMA Scientific Advice 与 PMDA 咨询中前置签字确认 ICH E19 分层实用安全架构。",
         "referenceAnchor": "FDA Project Pragmatica; ICH E19 Selective Safety Data Collection; JCO Educ Book 2024 (PMID 38771997)"
       }

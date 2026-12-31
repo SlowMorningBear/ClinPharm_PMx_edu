@@ -2,9 +2,9 @@
   "id": "C17",
   "order": 17,
   "wave": 3,
-  "titleZh": "食物效应与 FFP 胶囊换商业片（rBA）危机：当 CMC 突然停产 Phase 1 剂型而食物让 AUC 飙升 4 倍",
-  "titleEn": "Food Effect & FFP-to-Commercial Tablet Bridging: CMC Discontinuation Crisis & Label Administration Strategy",
-  "subtitleZh": "CMC 宣布停产 Phase 1 用粉装胶囊（FFP），新商业片空腹相对生物利用度暴涨 35% 且高脂餐使 AUC 放大 3.8 倍——是像 Zytiga 强制空腹还是像 Venclexta 强制随餐？剩余临床试验该怎么无缝衔接？",
+  "titleZh": "食物效应与从 I 期胶囊到商业片剂的剂型桥接",
+  "titleEn": "Food effects and bridging from Phase I capsules to commercial tablets",
+  "subtitleZh": "I 期粉末填充胶囊（FFP）停产。空腹时，新片剂的相对生物利用度比胶囊高 35%。同一片剂随高脂餐服用时的 AUC 为空腹时的 3.8 倍。如何借鉴 Zytiga 和 Venclexta 的不同用餐要求，为进行中的试验设计换药方案？",
   "difficulty": "Advanced",
   "estimatedMinutes": 25,
   "phases": [
@@ -33,8 +33,8 @@
   "scenarioDisclaimerZh": "本案例中的口服 BCS II 类分子 ORL-520 及 CMC 突停 FFP 胶囊供应冲突为真实美国药企极高频场景的综合教学案例。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "对照 FDA 食物效应修订版（2026 年 5 月）与生物利用度指南（2022 年 4 月），分开论证餐型、制剂桥接和临床无影响区间。",
-    "深刻理解两大经典相反监管结局的底层逻辑：为何阿比特龙（Zytiga）必须强制空腹，而维奈克拉（Venclexta）却巧妙选择强制随餐并实现商业成功。",
-    "学会在 CMC 停产早研 FFP 胶囊的突发危机下，利用“精简交叉 rBA + 低/高脂食物效应研究 + PopPK 剂型协变量（F_rel / Ka）池化建模”实现临床零中断无缝过渡。"
+    "比较阿比特龙（Zytiga）的空腹给药要求与维奈克拉（Venclexta）的随餐给药要求，解释二者用药说明不同的原因。",
+    "为早期胶囊停产后的换药制定计划。设计精简的相对生物利用度交叉研究和低脂、高脂餐研究，合并数据用 PopPK 评估剂型对 F_rel 和 Ka 的影响。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -44,7 +44,7 @@
     "timestamp": "Thu 02:30 PM EST • Cross-Functional Supply Crisis",
     "urgencyTag": "CMC Supply & Food-Effect Crisis",
     "bodyEn": "Team — bad news from our CDMO:\n\nDue to API stability issues in our Phase 1 Drug-in-Capsule (FFP, Fit-for-Purpose) formulation, we CANNOT manufacture another FFP batch. Remaining FFP clinical stock will run out in 10 weeks, while 60 patients are still active in our Phase 2 expansion cohort!\n\nOur new Commercial Film-Coated Tablet (micronized API + surfactant) is ready, BUT our pilot healthy volunteer PK readout just came back with two surprises:\n1. Fasted Relative BA (Commercial Tablet vs FFP Capsule): AUC ratio = 1.35 (90% CI: 1.24–1.47); Cmax ratio = 1.48! So the tablet is NOT bioequivalent (outside 80–125%)!\n2. Food Effect on Commercial Tablet: Low-fat meal boosts AUC 2.4× vs fasted tablet (~3.2× vs fasted FFP!); High-fat meal boosts AUC 3.8× vs fasted tablet (~5.1× vs fasted FFP!). Our pre-defined safety ceiling is 4.5× fasted FFP exposure, while minimum efficacy floor is 1.8× fasted FFP.\n\nClinical Operations asks: 'Can we just hand the commercial tablets to ongoing Phase 2 patients next month at the same 400 mg dose to avoid halting enrollment?'",
-    "walkthroughZh": "这是美国药企临床药理学家最常半夜收到的真实噩梦邮件：CMC 突然宣布 Phase 1 的粉装胶囊（FFP）因稳定性崩盘无法继续生产，库存仅够撑 10 周，而 Phase 2 还有 60 名患者在吃药！更棘手的是，新做的商业微粉化片剂不仅「空腹暴露比 FFP 高 35%」（超出 80–125% BE 区间），而且带有「强烈正食物效应」——低脂餐使暴露跃升至空腹 FFP 的 3.2 倍、高脂餐高达 5.1 倍（直接冲破 4.5 倍安全红线）！偏偏 ClinOps 还催着下个月直接同剂量盲换商业片以免试验停摆！",
+    "walkthroughZh": "I 期使用的粉末填充胶囊（FFP）因稳定性问题停产，库存仅够 II 期的 60 名患者再用 10 周。拟上市的微粉化片剂在空腹时的暴露量比 FFP 高 35%，超出常规生物等效性（BE）范围 80%–125%。以空腹服用 FFP 为参照，低脂餐和高脂餐后服用片剂的暴露量分别为其 3.2 倍和 5.1 倍，后者超过本案设定的 4.5 倍安全上限。为避免治疗中断，临床运营团队希望下个月按原剂量换用片剂。",
     "assetProfile": [
       {
         "label": "Asset & BCS Class",
@@ -72,14 +72,14 @@
         "personaTitle": "Senior Director, Clinical Operations",
         "quoteEn": "If we pause Phase 2 for 9 months to re-make FFP capsules or run a massive 4-way BE study, sites will revolt and we miss our Phase 3 start date. Tell us what exact dose and meal instruction we can put in a rapid protocol amendment!",
         "subtextZh": "ClinOps 最怕在研患者断药与中心停摆，渴望一套能立即落地的方案修订指令。",
-        "validConcernZh": "绝不能让正在获益的肿瘤患者停药，也不能无谓冻结入组 9 个月。",
-        "blindSpotZh": "若盲目按原 400 mg 直接换商业片且不写清进餐规则，一旦患者随高脂早餐吞服，5.13× 暴露将瞬间引爆 3–4 级严重毒性并污染整个 Phase 2 数据库！"
+        "validConcernZh": "不应让正在获益的肿瘤患者停药，也不能无谓冻结入组 9 个月。",
+        "blindSpotZh": "若盲目按原 400 mg 直接换商业片且不写清进餐规则，一旦患者随高脂早餐吞服，5.13× 暴露可能引发 3–4 级严重毒性并污染整个 Phase 2 数据库。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "personaTitle": "VP, CMC & Biopharmaceutics",
         "quoteEn": "Wait — why did our fasted tablet hit only 1.35× (still below the 1.8× efficacy floor!), whereas taking a LOWER tablet dose (e.g., 300 mg) WITH a meal keeps BOTH low-fat and high-fat exposure right inside the 1.8–4.5× sweet spot?!",
-        "subtextZh": "制剂专家敏锐发现：空腹商业片暴露偏低（1.35×）反而可能药效不足，而如果把商业片降一点剂量并规定“随餐服用”，既能压住高脂餐上限又能利用食物降低个体变异！",
+        "subtextZh": "制剂专家敏锐发现：空腹商业片暴露偏低（1.35×）反而可能药效不足，而如果把商业片降一点剂量并规定“随餐服用”，既能压住高脂餐上限又能利用食物降低个体变异。",
         "validConcernZh": "低溶解度 BCS II 药空腹吸收变异极高（CV 常 >60%），巧妙借助随餐 + 匹配规格往往比死磕空腹更稳定、更省药片。",
         "blindSpotZh": "低脂餐与高脂餐下的点估计不能排除个别患者超过题设的 4.5 倍上限。"
       },
@@ -87,7 +87,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Executive Director, Regulatory Affairs",
         "quoteEn": "The pilot formulation ratio does not establish bioequivalence. We propose a relative bioavailability study, a food-effect comparison and a formulation covariate analysis. The April 2022 BA and May 2026 food-effect guidances address different questions.",
-        "subtextZh": "法规部点明红线：非 BE 剂型切换绝不能偷偷换，必须走正式 rBA + 食物效应 + PopPK 剂型桥接向 FDA 报备。",
+        "subtextZh": "法规部点明红线：非 BE 剂型切换不应偷偷换，必须走正式 rBA + 食物效应 + PopPK 剂型桥接向 FDA 报备。",
         "validConcernZh": "NDA 审评时 FDA 生物药剂学（ONDP/OCP）必查每一例患者吃的是 FFP 还是商业片，以及空腹/随餐状态。",
         "blindSpotZh": "有时可通过“在研患者立即切换至等效低剂量商业片 + 同步启动健康人正式 3 周期交叉 rBA/低脂/高脂研究”并行推进，而非串行停摆。"
       }
@@ -107,7 +107,7 @@
         "label": "方案 B：参照阿比特龙（Zytiga）监管先例，在 10 周内将商业片按原 400 mg QD 强制空腹服用（服药前 2 小时及服药后 1 小时严格禁食）切入 Phase 2 与 III 期，并同步开展空腹 rBA 桥接",
         "summaryZh": "鉴于高脂餐可使商业片相对空腹 FFP 暴露跃升至 5.13× 突破安全天花板，直接效仿 Zytiga 在方案与未来 USPI 中实施严格空腹限制以彻底杜绝餐食脂肪波动引发的高暴露毒性，同时保持 400 mg 规格不变降低中心操作变更成本。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "忽略了空腹暴露下限校验——商业片空腹暴露仅为空腹 FFP 的 1.35×，直接跌穿预设 1.8× 最低有效暴露底线！FDA 在审评中会立即指出强行空腹将导致亚治疗暴露，且 BCS II 类药物空腹高变异（CV 常 >60%）会严重稀释 III 期疗效把握度。",
+        "regulatoryRiskZh": "商业片空腹暴露为原 FFP 空腹暴露的 1.35×，低于本案设定的 1.8× 有效阈值。空腹用药可能导致暴露不足，BCS II 类药物较大的空腹变异（CV 常 >60%）也可能降低 III 期把握度。",
         "scientificCritiqueZh": "机械照搬 Zytiga 空腹标签而未核算本品治疗窗几何边界：Zytiga 空腹暴露本身已达有效平台，而 ORL-520 必须借助“随餐增溶 + 剂量微调（300 mg）”才能同时跨越 1.8× 有效底线与守住 4.5× 安全顶线。",
         "crossFunctionalImpactZh": "严苛的“前 2 后 1”空腹禁食极大损害肿瘤患者生活质量与真实世界依从性，且因暴露不足危及关键疗效读出。"
       },
@@ -126,7 +126,7 @@
         "summaryZh": "恪守临床研究剂型纯粹性原则，不让非等效商业片混入正在进行的 Phase 2 队列；通过双线并行补产 FFP 胶囊完成 Phase 2 干净读出，并由制剂团队回调商业片溶出曲线实现与 FFP 的严格生物等效，彻底免除跨期 PopPK 剂型桥接风险。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "重做胶囊仍要解决原处方的空腹暴露与变异问题。可先评估相对生物利用度、食物效应和群体分析能否支持桥接。",
-        "scientificCritiqueZh": "人为调低先进微粉化商业片的溶出与生物利用度去迁就早研落后粉装胶囊，属于典型的本末倒置，白白浪费了商业片降低 API 用量与稳定吸收的药剂学红利。",
+        "scientificCritiqueZh": "人为调低先进微粉化商业片的溶出与生物利用度去迁就早研落后粉装胶囊，属于典型的本末倒置，浪费了商业片降低 API 用量与稳定吸收的药剂学红利。",
         "crossFunctionalImpactZh": "临床中心停摆 9 个月造成研究者与受试者大规模流失，研发进度延误近一年并白花数百万美元重建过渡产线。"
       }
     ]
@@ -360,8 +360,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：Adagrasib（Krazati, NDA 216340）在 KRYSTAL-1 早期使用胶囊，后续无缝切换为 200 mg IR 商业片（空腹 rBA ~94%），凭借 rBA 交叉研究 + PopPK 剂型协变量完成桥接；同时对比 Zytiga（NDA 202379，高脂餐 10–17× 强制空腹）与 Venclexta（NDA 208573，低脂 3.0–3.4× / 高脂 5.1–5.3× 强制随餐）两大食物效应监管标杆。",
-        "titleZh": "FFP 胶囊断供紧急切换商业片（1.35× rBA 漂移 + 3.8× 食物效应）的剂量与饮食重锁定",
-        "titleEn": "Emergency FFP Capsule-to-Commercial Tablet Switch (1.35× rBA Shift & 3.8× Food Effect) Re-Lock",
+        "titleZh": "胶囊断供后，如何根据 1.35 倍的暴露比调整片剂剂量与用餐说明？",
+        "titleEn": "Capsule supply interruption. Reassess tablet dosing and meal instructions after a 1.35-fold change in relative bioavailability and a 3.8-fold food effect",
         "triggerContextZh": "CMC 突然宣布 Phase 1/2 在用的粉装胶囊（FFP，400 mg QD）因手工灌装产能耗尽将在 10 周内彻底断供，在研 Phase 2 队列与即将启幕的 Phase 3 必须立刻切换商业片；但预试验显示商业片空腹相对 FFP 的 rBA 已跳升至 1.35×（Cmax 1.48×，绝非生物等效），且商业片随低脂餐与高脂餐分别使暴露飙升至 FFP 空腹的 3.24× 与 5.13×（高脂餐直接撞穿 4.5× 安全红线！）。",
         "downstreamCascadeZh": "若盲目 1:1 等量（400 mg）直接换片并继续空腹，商业片空腹 1.35× 仍低于疗效底线（1.8× FFP）且一旦患者偷吃早餐暴露立刻爆表至 5.13× 诱发重度肝/血液毒性；若强行按 Zytiga 严格空腹 2h+1h，既丢失药代吸收红利又令患者长期依从性大打折扣。",
         "involvedGroups": [
@@ -409,8 +409,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 FDA Project Optimus（2024 年 8 月终稿）下，当口服肿瘤药在 Phase 2 中期发生剂型切换（FFP→商业片）且剂量同步微调时，FDA OCE 常规质疑“历史 FFP 数据与新商业片随餐数据能否池化以及 200 mg vs 300 mg 随餐哪个是最优剂量”的实战审评逻辑推导。",
-        "titleZh": "换型后 FDA Project Optimus 随机双剂量核查：200 mg vs 300 mg 商业片随餐优劣之争",
-        "titleEn": "Post-Switch Project Optimus Check: 200 mg vs 300 mg Commercial Tablet With-Food Optimization",
+        "titleZh": "按 Project Optimus 比较改良处方后 200 mg 与 300 mg 片剂随餐给药",
+        "titleEn": "Comparing 200 and 300 mg commercial tablets with food after reformulation under Project Optimus",
         "triggerContextZh": "提交商业片 300 mg 随餐方案修订后，FDA OCE 回复称：300 mg 随低脂/高脂餐的实际稳态暴露（2.43×–3.85× FFP）已显著高于早期 FFP 400 mg 空腹历史对照，要求论证为何不把更低剂量 200 mg 随餐（低脂 1.62× / 高脂 2.57× FFP）纳入随机对比以减少皮疹与腹泻毒性。",
         "downstreamCascadeZh": "若缺乏 200 mg vs 300 mg 随餐的随机暴露-效应数据而强推 300 mg，FDA 可能在 EOP2 阻拦 III 期启动；但若盲目退守 200 mg 随餐，低脂早餐患者暴露将跌破 1.8× 疗效地板（1.62×），造成 III 期 PFS 失效。",
         "involvedGroups": [
@@ -457,9 +457,9 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于弱碱性 BCS II 类激酶抑制剂在改为“随餐服用”后，极易产生“食物胆汁盐微胶束增溶”与“抑酸剂（PPI）胃 pH 升高析出”双重交互作用，以及 FDA 2023 ARA 指南要求验证随餐条件下 PPI 残余效应的生物药剂学规律推导。",
-        "titleZh": "弱碱 BCS II 商业片“随餐 × PPI”交互效应核查与胃肠 PBBM 生物药剂学闭环",
-        "titleEn": "Weak-Base BCS II Commercial Tablet 'With-Food × PPI' Interaction & PBBM Biopharmaceutics Closure",
+        "provenanceBasisZh": "本案探讨弱碱性 BCS II 类激酶抑制剂随餐服用时的两种作用。胆盐胶束可能促进增溶，PPI 升高胃内 pH 则可能引起析出。参照 FDA 2023 年 ARA 指南，评估随餐时 PPI 的残余影响。",
+        "titleZh": "用 PBBM 评估进食与质子泵抑制剂对吸收的共同影响",
+        "titleEn": "Using PBBM to assess how meals and PPIs interact with absorption of a weakly basic BCS II tablet",
         "triggerContextZh": "ORL-520 为弱碱性 BCS II 类分子，临床药理团队刚通过“300 mg 商业片随餐”解决食物效应，却在 Phase 3 启动前接到预警：体外两相溶出（pH 1.2→6.5）显示其在中性 pH 溶解度骤降 40 倍；虽然随餐胆汁盐能部分增溶，但若晚期癌症患者同时长期服用奥美拉唑/雷贝拉唑（PPI 使用率 >50%），随餐状态下奥美拉唑究竟会让商业片暴露再跌 10% 还是跌 50% 仍是未知数。",
         "downstreamCascadeZh": "若未在 Phase 3 前摸清“商业片随餐 + PPI”的真实残余影响，一旦 III 期放开 PPI 导致半数患者暴露折半将直接稀释主终点 PFS 统计学显著性；反之若盲目禁用 PPI 则严重拖垮肿瘤患者入组与真实世界商业接受度。",
         "involvedGroups": [
@@ -481,7 +481,7 @@
               "id": "OPT_A",
               "label": "假定随餐胆汁盐增溶已完全消除胃 pH 影响，直接申请豁免 PPI 临床评估并在 III 期全面放开 PPI 合用",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "弱碱分子在 pH >5 时溶解度骤降 40 倍属于强 ARA 风险信号，未经人体随餐+PPI 实测校验即全面放开，一旦存在 -40% 暴露损失将摧毁 III 期 PFS。"
+              "rationaleZh": "pH >5 时溶解度降至原来的 1/40，提示需评估抑酸剂相互作用。若随餐合用 PPI 使暴露降低 40%，可能削弱 III 期 PFS 获益。放宽限制前应核对人体数据。"
             },
             {
               "id": "OPT_B",
@@ -507,8 +507,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 NDA 申报阶段商业化放大生产（商业批量 10× 扩大、辅料粒径波动或片剂压片硬度变更）引发溶出曲线微漂移，临床药理与生物药剂学联手用 PBBM 溶出安全空间（Safe Space）豁免额外商业批 BE 试验的典型监管实践推导。",
-        "titleZh": "商业化放大批溶出漂移与 PBBM 临床相关溶出标准（CRDS）生物豁免",
-        "titleEn": "Commercial Scale-Up Dissolution Drift & PBBM Clinically Relevant Dissolution Spec (CRDS) Biowaiver",
+        "titleZh": "生产放大后，PBBM 能否支持制定有临床意义的溶出标准和申请豁免研究？",
+        "titleEn": "Can PBBM support clinically relevant dissolution specifications and a biowaiver after scale-up?",
         "triggerContextZh": "Phase 3 锁库前 6 个月，商业化工厂完成 10× 规模工艺验证批（PPQ）生产，由于原料药微粉化批次 D90 粒径从 12 µm 略增至 19 µm，导致质控介质（pH 4.5 + 0.5% SDS）下 30 分钟溶出度从 88% 降至 76%，与 Phase 3 临床批的溶出相似因子 f2 = 46（略低于 50）。CMC 忧心 FDA 质量审评将强令对 PPQ 批重做一次耗时 6 个月的体内 BE 试验，直接耽误 NDA 递交。",
         "downstreamCascadeZh": "若重做商业放大批 BE 试验且未及时提交 PBBM 溶出安全空间论证，不仅推迟 NDA 申报半年，还会使未来商业化生产被锁死在极窄的原料药粒径与 QC 溶出内控范围，造成高昂的批报废风险。",
         "involvedGroups": [
@@ -520,7 +520,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "在“随餐服用”的胆汁盐增溶真实生理环境下，D90 粒径从 12 µm 增至 19 µm（以及 30 min 溶出 76% vs 88%）对人体餐后 Cmax 与 AUC 的真实影响是否完全落在 90%–105% 的虚拟 BE 安全空间内？",
-          "clinicalBurdenSavedZh": "以经前期 FFP/商业片多档空腹与餐后实测数据双重验证的 PBBM 模型论证虚拟 BE，成功豁免 PPQ 商业放大批人体 BE 试验，省下 110 万美元并守住 NDA 准点递交。",
+          "clinicalBurdenSavedZh": "若 PBBM 在 FFP 和商业片的多剂量水平、空腹及餐后实测数据中均得到验证，可据此论证虚拟 BE。若获准免做 PPQ 放大批人体 BE，预计节省 110 万美元并有助于按期递交 NDA。",
           "residualRiskZh": "若缺乏“刻意慢溶出边缘批（Variant Batch）”的人体实测数据界定安全空间下边界，FDA Biopharmaceutics 审评员可能质疑 PBBM 对慢溶出批次的外推敏感度。"
         },
         "miniDecision": {

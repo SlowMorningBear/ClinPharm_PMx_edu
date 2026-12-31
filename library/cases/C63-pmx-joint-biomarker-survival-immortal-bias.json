@@ -2,9 +2,9 @@
   "id": "C63",
   "order": 63,
   "wave": 11,
-  "titleZh": "纵向标志物与生存：应答分组、时间原点和永生时间偏倚",
-  "titleEn": "Joint Longitudinal Biomarker–Survival Modeling (M-Protein / ctDNA -> OS) & Eliminating Immortal Time Bias",
-  "subtitleZh": "MM-630 团队用随访期内的应答状态回头比较从入组开始的生存。应答前必须存活的这段时间会影响组间比较。",
+  "titleZh": "纵向生物标志物、生存分析与不朽时间偏倚",
+  "titleEn": "Longitudinal biomarkers, survival and immortal time bias",
+  "subtitleZh": "MM-630 团队根据随访期间是否应答分组，再从入组时开始比较两组生存期。患者必须存活到应答发生时才能被归入应答组，这会给比较带来什么偏倚？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,8 +30,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部多发性骨髓瘤 CD38/BCMA 抗体项目 MM-630 及其 II 期期中“应答者 KM 曲线”决策争议为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "按未来应答倒推基线分组会把尚未应答的存活时间错误分给应答组。先定义目标人群、时间原点和终点，再选择时间依赖分析、里程碑分析或联合模型。",
-    "已存活至 t 的随机效应后验下应平均个体条件生存比 S(u|b)/S(t|b)。36 月累计风险函数之比不能代替瞬时 HR 或因果效应。",
+    "解释为何按后续应答情况在基线分组，会把应答前的存活时间计入应答组。先定义目标人群、时间起点和终点，再选择时间依赖分析、里程碑分析或联合模型。",
+    "在已存活至 t 的条件下，按随机效应的后验分布对个体条件生存概率 S(u|b)/S(t|b) 求平均。第 36 个月的累积风险函数之比不能代替瞬时风险比（HR）或因果效应。",
     "Desmée 等以转移性前列腺癌的 PSA 为例。本案 M-蛋白轨迹和窗口折扣均为教学设定，不能归于该研究或 Sarclisa 审评结论。"
   ],
   "act1Trigger": {
@@ -42,7 +42,7 @@
     "timestamp": "Wed 2:30 PM EST • Portfolio Investment Committee",
     "urgencyTag": "Immortal Time Bias Alert",
     "bodyEn": "Hi PMx & Biostats,\n\nGreat news from our Phase 2 study of MM-630 (next-gen anti-CD38 mAb in relapsed/refractory multiple myeloma, N = 140)! Our clinical fellow plotted Kaplan-Meier OS starting from Day 0 comparing patients who achieved ≥50% serum M-protein reduction at any point during the first 6 months ('Responders') vs 'Non-Responders' — the log-rank p-value is <0.0001 with HR = 0.38!\n\nCommercial wants to put this HR = 0.38 slide in our FDA Breakthrough Therapy Designation (BTD) package and launch a $220M Phase 3 trial immediately — AND also asks whether switching from weekly IV dosing (QW) to Q2W or Q4W after Cycle 1 will hurt 24-month OS.\n\nBefore tomorrow's Investment Committee, can PMx verify this HR = 0.38 and tell us our true unbiased OS benefit and optimal maintenance schedule?",
-    "walkthroughZh": "多发性骨髓瘤抗体 MM-630 II 期期中汇报前夜，一张“M-蛋白应答者 OS HR = 0.38, p<0.0001”的 KM 幻灯片令高管与商业部热血沸腾，恨不得明天就拿着去报 FDA 突破性疗法（BTD）并拍板 2.2 亿美元 III 期！但首席 PMx 科学家一眼看出致命硬伤：从第 0 天起按 6 个月内是否达标划分应答者，等于硬送给应答者 6 个月“死不了的永生时间（Immortal Time Bias）”，把真实 HR 虚夸了 35%+！必须连夜跑出 SAEM 非线性纵横联合模型还原真相并定标维持方案！",
+    "walkthroughZh": "多发性骨髓瘤抗体 MM-630 的 II 期期中汇报显示，按 M 蛋白应答分组的 Kaplan–Meier 分析中，应答者相对未应答者的死亡风险比为 0.38（p < 0.0001）。管理层正考虑向 FDA 申请突破性疗法认定（BTD），并投入 2.2 亿美元开展 III 期试验。但该分析用随后 6 个月内的应答情况，从第 0 天起就把患者划入不同组。应答者必须存活到发生应答时，这段时间被错误归入应答组，产生了不死时间偏倚。本例估计表观获益可能被高估 35% 以上。选择维持给药方案前，请评估用 SAEM 拟合非线性纵向–生存联合模型的可行性。",
     "assetProfile": [
       {
         "label": "Asset & Indication",
@@ -77,9 +77,9 @@
         "group": "Biostatistics",
         "personaTitle": "Executive Director Oncology Biostatistics",
         "quoteEn": "That Day-0 responder KM plot is textbook Immortal Time Bias! If we send HR = 0.38 to FDA OCE, their statistical reviewer will tear our BTD package to shreds in 5 minutes. We could do a simple 6-month Landmark analysis — OR can PMx run a full Joint Model that uses ALL patients without throwing away early deaths?",
-        "subtextZh": "统计总监一眼识破永生时间偏倚，同时指出传统 6 个月 Landmark 分析会丢弃前 6 个月死亡病例浪费信息。",
+        "subtextZh": "统计总监识别出永生时间偏倚，同时指出传统 6 个月 Landmark 分析会丢弃前 6 个月死亡病例浪费信息。",
         "validConcernZh": "需避免按未来应答从基线分组产生永生时间偏倚。6 个月里程碑分析仅回答存活至该时点者的问题，本例 25% 的早期死亡者不在该分析人群内。",
-        "blindSpotZh": "非线性纵横联合模型（Joint Modeling）将每个时刻真实无噪声 M-蛋白轨迹 M_i(t) 与实时生存风险 h_i(t) 联立求解，保留 100% 患者（包括前 6 个月死亡者）且彻底杜绝永生时间与测量误差偏倚！"
+        "blindSpotZh": "非线性联合模型将潜在 M-蛋白轨迹 M_i(t) 与时变风险 h_i(t) 联系起来，可纳入 100% 的患者，包括前 6 个月死亡者，并处理不朽时间偏倚与测量误差。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -87,15 +87,15 @@
         "quoteEn": "Fine, take out the biased slide — but how do we quantitatively answer whether switching to Q2W or Q4W after Cycle 1 preserves 24-month OS when our Phase 2 only tested QW and Q2W?",
         "subtextZh": "临床 VP 需要知道模型能否精准外推未实测过的 Q4W 维持期对 24 个月总生存的影响。",
         "validConcernZh": "多发性骨髓瘤患者需长期输注数年，能否从 QW 切到 Q2W/Q4W 直接决定患者依从性与商业竞争力。",
-        "blindSpotZh": "纵横联合模型天然具备因果外推桥梁：先用 PopPK 预测 Q2W vs Q4W 浓度轨迹 → 驱动 M-蛋白杀伤/再生 ODE → 实时积分预测 24 个月 OS 与中位生存期，直接给出科学定论！"
+        "blindSpotZh": "纵横联合模型天然具备因果外推桥梁：先用 PopPK 预测 Q2W vs Q4W 浓度轨迹 → 驱动 M-蛋白杀伤/再生 ODE → 实时积分预测 24 个月 OS 与中位生存期，直接给出科学定论。"
       },
       {
         "group": "Commercial / Medical Affairs",
         "personaTitle": "VP Hematology Commercial",
         "quoteEn": "If our true unbiased OS HR is 0.60 instead of 0.38, does that mean our drug is weak? How do we explain this to the Investment Committee without killing our $220M Phase 3 funding?",
         "subtextZh": "商业部担心把 HR 从 0.38 修正回 ~0.60 会吓跑董事会投资委员会。",
-        "validConcernZh": "需要把假设 HR = 0.58–0.62 放回多发性骨髓瘤真实标准治疗语境（真实随机 III 期中 OS HR ≈ 0.60–0.70 早已是重磅重塑标准疗法级别！）。",
-        "blindSpotZh": "拿着虚夸的 HR = 0.38 去算 Phase 3 样本量（只招 180 例）才会酿成 $220M 惨败；用真实联合模型 HR = 0.60 精准定标 Phase 3 样本量才是保住项目的救命稻草！"
+        "validConcernZh": "需要把假设 HR = 0.58–0.62 放回多发性骨髓瘤真实标准治疗语境（真实随机 III 期中 OS HR ≈ 0.60–0.70 早已是重磅重塑标准疗法级别）。",
+        "blindSpotZh": "拿着虚夸的 HR = 0.38 去算 Phase 3 样本量（只招 180 例）才会酿成 $220M 失败；用真实联合模型 HR = 0.60 精准定标 Phase 3 样本量才是保住项目的救命稻草。"
       }
     ],
     "options": [
@@ -104,8 +104,8 @@
         "label": "方案 A：保留原 Day-0 应答者 HR = 0.38 幻灯片递交 FDA BTD，并按 HR = 0.38 反推极小 Phase 3 样本量（N=160）以节省临床预算",
         "summaryZh": "照搬表面最亮眼的 HR = 0.38 推进 FDA 沟通与 III 期立项。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA OCE 统计审评官瞬间即识破低级永生时间偏倚并驳回 BTD，重挫公司专业信誉！",
-        "scientificCritiqueZh": "按严重虚夸的 HR = 0.38 仅招 160 例进 III 期，在真实 HR ≈ 0.60 下 III 期把握度暴跌至 <45%，直接引爆 2 亿美元研发惨败。",
+        "regulatoryRiskZh": "不朽时间偏倚会削弱疗效证据，可能影响 FDA OCE 对突破性疗法认定（BTD）的评估。",
+        "scientificCritiqueZh": "按严重虚夸的 HR = 0.38 仅招 160 例进 III 期，在真实 HR ≈ 0.60 下 III 期把握度大幅下降至 <45%，可能引发 2 亿美元研发失败。",
         "crossFunctionalImpactZh": "表面迎合商业部一天，实际把整个管线推入深渊。"
       },
       {
@@ -114,7 +114,7 @@
         "summaryZh": "用最简单的 6 个月截断 Landmark 消除永生时间偏倚，但不建纵向 ODE 与联合生存模型，放弃维持期减频探索。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽规避了永生时间偏倚，但丢弃了前 6 个月全部早期进展与死亡信息且无法提供维持期 PK→M-蛋白→OS 暴露桥接依据。",
-        "scientificCritiqueZh": "静态二分类 Landmark 丢失了 M-蛋白连续下降深度、最低谷值（Nadir）及早期再生斜率等核心预后信息，且完全无法仿真 Q2W/Q4W 维持间隔。",
+        "scientificCritiqueZh": "固定时点的二分类分析会丢失 M 蛋白下降幅度、最低值及早期回升斜率等预后信息，单凭这一分析也难以比较每 2 周和每 4 周一次的维持方案。",
         "crossFunctionalImpactZh": "被迫维持每周一次（QW）高负荷输注，商业竞争力被 Sarclisa（Q2W）与竞品彻底碾压。"
       },
       {
@@ -131,8 +131,8 @@
         "label": "方案 D：采用两步法（Two-Stage）——先独立跑完 M-蛋白曲线提取每人静态谷值，再直接塞进常规 Cox 回归假装固定基线变量预测从第 0 天开始的 OS",
         "summaryZh": "省去复杂联合似然求解，把未来才达到的最低谷值（Nadir）直接当作基线协变量放入常规 Cox 模型。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "把未来才观测到的 M-蛋白谷值当作第 0 天基线协变量放入 Cox 回归，本质上依然犯了严重的“未来信息泄露 / 永生时间偏倚”错误！",
-        "scientificCritiqueZh": "只有活得足够久的患者才能等到更深的 M-蛋白谷值；两步法既忽略了死亡引发的信息性截尾，又引入显著协变量测量误差衰减。",
+        "regulatoryRiskZh": "把未来才观测到的 M-蛋白谷值当作第 0 天基线协变量放入 Cox 回归，本质上依然犯了严重的“未来信息泄露 / 永生时间偏倚”错误。",
+        "scientificCritiqueZh": "存活时间较长的患者有更多机会观察到较低的 M 蛋白水平。两步法可能忽略死亡引起的信息性截尾，协变量测量误差也可能使效应估计向零偏移。",
         "crossFunctionalImpactZh": "在 EOP2 审评中被 FDA 统计与 PMx 审评官双双否决。"
       }
     ]
@@ -143,14 +143,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 窗口长度怎样影响折扣值？",
-        "instructionZh": "记录36 月累积风险函数比和窗口折扣值，找出离 1 更远的一项。将分类窗口改为 2 个月，再读两项，同时核对 24 个月总生存率是否变化。",
+        "instructionZh": "比较第 36 个月两组累积风险函数之比与示例窗口校正后的比值，哪一个离 1 更远？将分类窗口改为 2 个月，再读两项，同时核对 24 个月总生存率是否变化。",
         "takeawayZh": "折扣人为指定，不能量化真实研究中的偏倚。",
         "task": {
           "id": "C63-E1",
           "simulatorType": "joint_biomarker_survival",
           "startZh": "载入本案参数，固定模型系数，起始应答者分类窗口为 6 个月。",
           "stepsZh": [
-            "记录36 月累积风险函数比和窗口折扣值，找出离 1 更远的一项。",
+            "比较第 36 个月两组累积风险函数之比与示例窗口校正后的比值，哪一个离 1 更远？",
             "将分类窗口改为 2 个月，再读两项，同时核对 24 个月总生存率是否变化。"
           ],
           "checks": [
@@ -181,15 +181,15 @@
       },
       {
         "title": "实验 2 · 谷值如何随耐药速率改变？",
-        "instructionZh": "记录起点 M-蛋白最低值、24 月总生存率和累积风险函数比。把耐药衰减速率 λ 从每月 0.08 改到 0.15，重读卡片，计算 24 月总生存率下降的百分点数。",
+        "instructionZh": "记录初始 M 蛋白最低值、第 24 个月总生存率和第 36 个月治疗组与对照组的累积风险函数之比。将耐药导致的杀伤衰减速率 λ 从每月 0.08 调至 0.15。重读三项指标，计算第 24 个月总生存率降低了多少个百分点。",
         "takeawayZh": "应分别报告标志物、时间点和生存汇总量，避免把它们当成同一终点。",
         "task": {
           "id": "C63-E2",
           "simulatorType": "joint_biomarker_survival",
           "startZh": "载入本案参数，保留 k_d 为每月 0.55 和 6 月分类窗口。",
           "stepsZh": [
-            "记录起点 M-蛋白最低值、24 月总生存率和累积风险函数比。",
-            "把耐药衰减速率 λ 从每月 0.08 改到 0.15，重读卡片，计算 24 月总生存率下降的百分点数。"
+            "记录初始 M 蛋白最低值、第 24 个月总生存率和第 36 个月治疗组与对照组的累积风险函数之比。",
+            "将耐药导致的杀伤衰减速率 λ 从每月 0.08 调至 0.15。重读三项指标，计算第 24 个月总生存率降低了多少个百分点。"
           ],
           "checks": [
             {
@@ -219,7 +219,7 @@
           ],
           "rubricZh": [
             "最低值升高，24 月总生存率从 70.0% 降至 63.0%，36 月比值由 0.0832 升至 0.234。",
-            "固定时点的生存率不同，无法由一个累积风险函数比 唯一恢复整条生存曲线。"
+            "仅凭一个累积风险函数比，无法确定各时点的生存率或还原整条生存曲线。"
           ]
         }
       }
@@ -255,7 +255,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "MM-630 的 M-蛋白与生存轨迹，6 个月窗口折扣示例",
-      "targetHintZh": "比较 36 月累积风险函数比与假设的窗口折扣，区分生存轨迹和分组偏倚。",
+      "targetHintZh": "将第 36 个月的累积风险函数之比与假定的观察窗口校正值比较，区分模型预测的生存轨迹与分组偏倚。",
       "params": {
         "m0": 35,
         "kill": 0.55,
@@ -334,9 +334,9 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Desmée et al. (Biometrics 2017, PMID 27148956) 经典联合模型对比研究：纵向生物标志物与生存风险之间存在多种耦合形式——“当前绝对值 M_i(t)”、“当前斜率 dM_i(t)/dt（加速反弹）”以及“累计曲线下面积 ∫M_i(u)du”，必须通过 BIC/LRT 与 Brier 预测得分实证遴选最优耦合结构。",
-        "titleZh": "联合模型耦合结构遴选：当前值 M(t) vs 瞬时斜率 dM/dt（反弹预警）谁最能预测 OS？",
-        "titleEn": "Selecting the Optimal Joint Association Structure: Current Value vs Current Slope vs AUC",
-        "triggerContextZh": "建模团队发现两名患者在 Month 6 时 M-蛋白都是 12 g/L——但患者 A 是从 60 g/L 暴跌下来的（斜率 −8 g/L/mo），而患者 B 是从 2 g/L 猛烈耐药反弹上来的（斜率 +4 g/L/mo）！单靠“当前绝对值 M(t)”竟给两人算出了一样的瞬时死亡风险！",
+        "titleZh": "生物标志物当前值 M(t) 与瞬时斜率 dM/dt 哪个更能预测生存？",
+        "titleEn": "Does current M(t) or the instantaneous slope dM/dt better predict survival and signal rebound in a joint model?",
+        "triggerContextZh": "第 6 个月两名患者的 M 蛋白均为 12 g/L。患者 A 从 60 g/L 下降（斜率 −8 g/L/月），患者 B 从 2 g/L 反弹（当前斜率 +4 g/L/月）。若仅将当前值 M(t) 纳入模型，两人的瞬时死亡风险估计相同。",
         "downstreamCascadeZh": "若忽略“正反弹斜率 dM/dt”对死亡风险的强烈加速效应，模型将严重低估早期耐药反弹患者的进展速度，导致维持期减频（如过早切 Q4W）的风险评估过于乐观！",
         "involvedGroups": [
           "Biostatistics",
@@ -382,9 +382,9 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：当多发性骨髓瘤患者获得深度完全缓解（CR）时，血清 M-蛋白跌破电泳检测下限（BLQ < 1 g/L，约占随访总样本的 28%）；若按常规把 BLQ 替换为 0 或 LLOQ/2，会严重扭曲对数域杀伤速率 k_d 与耐药反弹起点估计。",
-        "titleZh": "深度缓解期 M-蛋白大面积低于检测下限（BLQ 28%）：在纵横联合模型中耦合 Beal M3 似然",
-        "titleEn": "Handling 28% Left-Censored M-Protein (Deep CR) Inside Joint Models via Beal M3 Likelihood",
-        "triggerContextZh": "由于 MM-630 疗效强劲，28% 的随访 M-蛋白样本跌破血清蛋白电泳（SPEP）定量下限 1.0 g/L！团队若粗暴填 0.5 g/L，导致杀伤速率 k_d 严重低估且无法准确刻画深度缓解持久度！",
+        "titleZh": "28% 的 M 蛋白测量结果低于定量下限时，如何在联合模型中纳入 Beal M3 似然？",
+        "titleEn": "Including a Beal M3 likelihood in a joint model when 28% of M-protein measurements fall below quantification",
+        "triggerContextZh": "MM-630 治疗随访中，28% 的 M 蛋白测量值低于血清蛋白电泳（SPEP）定量下限 1.0 g/L。若统一填为 0.5 g/L，可能低估杀伤速率 k_d，影响对深度缓解持续时间的估计。",
         "downstreamCascadeZh": "低估 k_d 会直接低估药物深度清瘤优势，并在外推 36 个月无进展生存期（PFS）时错误预判过早复发。",
         "involvedGroups": [
           "Bioanalytical",
@@ -430,8 +430,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：在肿瘤多中心临床中，一旦患者在影像/M-蛋白证实进展（PD），临床医生立即切换至二线挽救治疗（如 CAR-T 或 BCMA 双抗），这会强力稀释后续总生存期（OS）的组间差异——纵横联合模型需明确区分主治疗期效应与后续挽救治疗混杂。",
-        "titleZh": "后线挽救治疗（CAR-T / 双抗交叉）对 OS 联合模型的稀释效应与 PFS/OS 双重验证",
-        "titleEn": "Accounting for Subsequent Salvage Therapies (CAR-T / Bispecific Crossover) in Joint OS Modeling",
+        "titleZh": "后续 CAR-T 与双特异性抗体治疗对联合生存建模和验证的影响",
+        "titleEn": "How subsequent CAR-T and bispecific therapy may affect joint survival modeling and validation against PFS and OS",
         "triggerContextZh": "Phase 2 长期随访发现，45% 进展患者后续接受了商业 BCMA CAR-T 挽救治疗，导致实测晚期 OS 曲线明显抬高，偏离纯 M-蛋白预测轨迹！",
         "downstreamCascadeZh": "若未将“疾病进展后切换二线挽救治疗”纳入多状态/竞争风险敏感性评估，模型会误判 M-蛋白反弹不致命，错估 Phase 3 对照组（同样可接受挽救治疗）下的真实 OS 把握度！",
         "involvedGroups": [
@@ -458,7 +458,7 @@
               "id": "OPT_B",
               "label": "将联合模型拆分为“M-蛋白→PFS 主桥接 + 进展后含挽救治疗概率的 PPS 子模型”，精准量化后线稀释对 Phase 3 OS 把握度的冲击并支撑以 PFS 为主终点、OS 为关键次要终点的注册设计",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美贴合真实多发性骨髓瘤临床实践与 FDA OCE 审评共识，避免因低估后线稀释而选错不可达的单一 OS 主终点！"
+              "rationaleZh": "多发性骨髓瘤患者的后线治疗可能削弱组间 OS 差异。可与 FDA OCE 讨论以 OS 作为唯一主要终点是否可行。"
             },
             {
               "id": "OPT_C",
@@ -478,8 +478,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：当申办方基于纵横联合模型支持从 Cycle 1 QW 切入 Q2W 甚至 Q4W 维持方案，FDA 在核准高便利维持方案时高度关注“高肿瘤负荷/高基线 M-蛋白（>50 g/L）亚群”是否因靶点介导清除（TMDD）加快而在减频后暴露跌破有效阈值。",
-        "titleZh": "高基线 M-蛋白（TMDD 靶点沉没）亚群减频压力测试：守住 Q2W 维持全人群一致性",
-        "titleEn": "Stress-Testing Q2W Maintenance Across High Baseline M-Protein / High Tumor Burden (TMDD) Subgroups",
+        "titleZh": "基线 M 蛋白水平高且靶介导药物处置明显时，如何评估每两周维持给药？",
+        "titleEn": "Assessing Q2W maintenance in patients with high baseline M-protein and substantial target-mediated drug disposition",
         "triggerContextZh": "FDA OCP 审评官指出抗 CD38 抗体存在显著靶点介导药物处置（TMDD，肿瘤负荷越高 CL 越快），追问：在第 1 周期结束时尚未达到深度缓解的高基线 M-蛋白患者（>50 g/L），立刻切到 Q2W 会不会暴露不足？",
         "downstreamCascadeZh": "若未对高基线肿瘤负荷亚群做分层联合仿真，FDA 可能要求对高负荷患者延长每周一次（QW）负荷期至 8 周而非 4 周，增加复杂性。",
         "involvedGroups": [

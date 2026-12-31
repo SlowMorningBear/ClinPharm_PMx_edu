@@ -2,9 +2,9 @@
   "id": "C09",
   "order": 9,
   "wave": 2,
-  "titleZh": "CAR-T 细胞动力学（CK）与 AAV 基因治疗临床药理全景：CRS、托珠单抗与载体脱落",
-  "titleEn": "Cell & Gene Therapy Clinical Pharmacology: CAR-T Cellular Kinetics & AAV NAb / Shedding / LTFU",
-  "subtitleZh": "CBER 审评下的“活细胞”与“永久基因”完全颠覆传统 ADME 逻辑：为何输注剂量与暴露无关？托珠单抗会杀死 CAR-T 吗？AAV 预存抗体与 15 年随访如何布局？",
+  "titleZh": "CAR-T 细胞动力学、托珠单抗与 AAV 基因治疗的临床药理",
+  "titleEn": "CAR-T cell kinetics, tocilizumab use and safety monitoring in AAV gene therapy",
+  "subtitleZh": "为什么单凭输注剂量难以预测 CAR-T 细胞暴露？使用托珠单抗治疗细胞因子释放综合征会影响 CAR-T 细胞吗？针对 AAV 基因治疗，应如何评估预存抗体、载体脱落和长达 15 年随访的必要性？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -34,9 +34,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的 CBER Pre-BLA 审评准备场景（CGT-190 CAR-T 及并行 AAV 管线问询）为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握“活细胞药物”CAR-T 的细胞动力学（扩增 Cmax/Tmax → 效应收缩 → 记忆持久期）及其与输注剂量的非比例独立性（Dose-Exposure Independence）。",
-    "学会在临床争议中用定量证据澄清：为何高肿瘤负荷推高扩增峰值与 CRS，以及为何托珠单抗（Tocilizumab）控制 CRS 并不会中止 CAR-T 体内扩增与缓解持久性。",
-    "同步掌握 AAV 基因治疗的三大 CBER 临床药理核心义务：预存抗衣壳中和抗体伴随诊断（CDx）、多体液病毒载体脱落（Shedding）清除终点与 5–15 年长期随访（LTFU）。"
+    "描述 CAR-T 细胞的扩增（Cmax 和 Tmax）、收缩和记忆细胞持续存在的过程，解释暴露量为何可能与输注细胞数不成正比。",
+    "用定量证据评估肿瘤负荷对 CAR-T 扩增和 CRS 的影响，并判断使用托珠单抗控制 CRS 是否影响 CAR-T 扩增或缓解持续时间。",
+    "评估 AAV 治疗前已有的抗衣壳中和抗体及伴随诊断需求。界定不同体液中的载体脱落终点，并根据风险说明随访 5–15 年的依据。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -46,7 +46,7 @@
     "timestamp": "Thu 11:00 AM EST • Pre-BLA CBER Alignment",
     "urgencyTag": "CBER BLA Readiness",
     "bodyEn": "Pre-BLA Readiness Slide — 3 High-Priority Disputes:\n\n1. 'Missing' Dose Proportionality in CAR-T: Our Phase 1/2 CD19 CAR-T (CGT-190) showed flat/overlapping Cmax and AUC0-28d across a 5-fold infused cell dose range (50M to 250M CAR+ T cells), with 80-fold inter-patient variability! An executive asked: 'Is our qPCR assay broken, or did CMC mess up dosing?'\n\n2. Tocilizumab Fear at Clinical Sites: Several investigators are delaying tocilizumab administration during Grade 2 CRS out of fear that blocking IL-6 will kill the CAR-T cells and cause relapse — meanwhile, our raw data actually shows patients who got tocilizumab had HIGHER median AUC0-28d! How do we explain this paradox to physicians and FDA?\n\n3. Sister AAV-801 Gene Therapy IND Question: The AAV team wants to save time by enrolling all patients regardless of baseline anti-AAV neutralizing antibodies (NAbs) and only testing blood (skipping urine/stool/semen) for vector shedding, with 2-year follow-up.",
-    "walkthroughZh": "细胞与基因治疗事业部在 CBER Pre-BLA 筹备会上一次性抛出三大极具代表性的前沿临床药理认知冲突：（1）CAR-T 输注剂量跨度达 5 倍，体内扩增 Cmax 与 AUC0-28d 却毫无剂量比例性且个体变异高达 80 倍，高管怀疑 qPCR 检测坏了或 CMC 配液出错；（2）临床医生担心早用托珠单抗治 2 级 CRS 会“杀灭 CAR-T 导致复发”，但原始数据反显示用过托珠单抗的患者 AUC0-28d 反而更高，这一悖论如何解释？（3）同管线 AAV 基因治疗团队想跳过基线预存 NAb 筛选、只测血不测尿粪精液脱落、且只随访 2 年，存在极其致命的 CBER 监管雷区！",
+    "walkthroughZh": "CBER 的 BLA 申报前筹备会上，团队讨论三组证据。CAR-T 输注剂量相差 5 倍，Cmax 和 AUC0–28d 却未按比例增加，个体差异可达 80 倍。管理层怀疑 qPCR 或制备过程出了问题。临床医生担心早用托珠单抗治疗 2 级 CRS 会抑制 CAR-T 并导致复发，但接受托珠单抗的患者 AUC0–28d 反而更高。如何解释？另一个 AAV 项目拟省去基线中和抗体（NAb）筛查，只检测血液，不检测尿液、粪便和精液中的载体脱落，随访仅 2 年。这些安排是否充分？",
     "assetProfile": [
       {
         "label": "Lead CAR-T Asset",
@@ -75,7 +75,7 @@
         "quoteEn": "Investigators really worry about blunting CAR-T efficacy with early tocilizumab — yet high-tumor-burden patients spiral into Grade 4 CRS fast if we wait! Give me clear kinetic evidence I can put in the Investigator Brochure.",
         "subtextZh": "血液科医生需要清晰的机理与数据证据，才能放心地在 Grade 2 CRS 阶段及时启用托珠单抗救命。",
         "validConcernZh": "保住 CAR-T 持久缓解同时遏制致死性 CRS 是临床管理的核心平衡。",
-        "blindSpotZh": "“用托珠单抗的患者 AUC0-28d 反而更高”并非托珠单抗促进扩增，而是典型的「适应症混淆（Confounding by Indication）」：正是因为高肿瘤负荷诱发了最猛烈的 CAR-T 扩增和重度 CRS，这些患者才需要用托珠单抗；而用完托珠单抗后的动力学轨迹证明，阻断下游 IL-6R 完美扑灭细胞因子风暴却「并不中止」 CAR-T 继续扩增与记忆细胞存续！"
+        "blindSpotZh": "“用托珠单抗的患者 AUC0-28d 反而更高”并非托珠单抗促进扩增，而是典型的「适应症混淆（Confounding by Indication）」：正是因为高肿瘤负荷诱发了最猛烈的 CAR-T 扩增和重度 CRS，这些患者才需要用托珠单抗；而用完托珠单抗后的动力学轨迹证明，阻断下游 IL-6R 控制细胞因子风暴却「并不中止」 CAR-T 继续扩增与记忆细胞存续。"
       },
       {
         "group": "Bioanalytical",
@@ -90,7 +90,7 @@
         "personaTitle": "VP, CBER Regulatory Strategy",
         "quoteEn": "If the AAV-801 team skips pre-existing NAb screening, skips urine/stool/semen shedding, and proposes only 2-year follow-up, FDA CBER will issue an immediate Clinical Hold!",
         "subtextZh": "CBER 对 AAV 基因治疗的 Shedding（2015 指南）、LTFU（2020 指南）和预存抗体风险控制极度严格。",
-        "validConcernZh": "AAV 一旦输注不可逆转且会产生终身抗衣壳高滴度抗体（无法二次给药），把带预存中和抗体的患者盲目入组不仅疗效归零，还白白剥夺了患者未来接受有效治疗的可能！",
+        "validConcernZh": "AAV 一旦输注不可逆转且会产生终身抗衣壳高滴度抗体（无法二次给药），把带预存中和抗体的患者盲目入组不仅疗效归零，还剥夺了患者未来接受有效治疗的可能。",
         "blindSpotZh": "须同步规划伴随诊断（CDx）的早期开发路径（参照 Roctavian + AAV5 DetectCDx 先例），避免后期 BLA 卡在器械审评。"
       }
     ],
@@ -100,7 +100,7 @@
         "label": "方案 A：以分段 PopCK 阐明 CAR-T 肿瘤负荷驱动与托珠单抗用药相关混杂，并为 AAV-801 补齐 NAb CDx、多体液 Shedding 及 5–15 年 LTFU",
         "summaryZh": "在 CAR-T BLA 中以 Stein 型 PopCK 联用 qPCR/流式证明宽放行剂量窗由肿瘤负荷与清淋主导，以用药前后扩增轨迹图澄清托珠单抗“适应症混淆”并部署 15 年 LTFU；同步叫停 AAV-801 精简方案，补齐基线 NAb 筛选（同步立项 伴随诊断评估）、血中载体持续性与尿/唾液/粪/精液脱落监测，按本案风险拟定 5–15 年随访。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA CBER 2024 CAR-T 终稿、2020 LTFU 终稿与 2015 Shedding 终稿指南，直接对标 Kymriah 与 Roctavian 成功获批范式。",
+        "regulatoryRiskZh": "可参照 FDA CBER 2024 年 CAR-T、2020 年长期随访及 2015 年脱落研究指南。Kymriah 与 Roctavian 的经验应结合各自产品特点解读。",
         "scientificCritiqueZh": "既用硬核机理模型保住了宽放行细胞制造窗口（拯救 CMC 产能）与 2 级 CRS 及时临床救治，并评估 AAV-801 的中和与脱落风险。",
         "crossFunctionalImpactZh": "一次性赢得 CMC、Hematology MD、Bioanalytical 与 CBER Regulatory 四方高度共识，平稳护航双管线申报。"
       },
@@ -128,7 +128,7 @@
         "summaryZh": "在 CAR-T 端通过分段 PopCK 确立肿瘤负荷驱动与托珠单抗轨迹无害，保住宽放行窗与及时 CRS 管理；在 AAV-801 端则援引重组 AAV 主要以游离体存在、染色体整合风险极低的分子生物学机制，向 CBER 论证 2 年 LTFU 已足够，并通过血浆置换降低预存抗体以扩大受试者可及性，同时仅监测血液与精液脱落。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "仅凭游离体机制难以论证 2 年足够。FDA 2020 指南对 AAV 的一般建议为按风险评估、最长 5 年，特定产品还可另作长期监测。应说明肝脏表达持续性、整合风险与脱落采样矩阵的选择依据。",
-        "scientificCritiqueZh": "低估了肝靶向 rAAV 极低频整合克隆扩增与延迟性肝毒性/转氨酶反弹的长周期特征；且在缺乏验证性临床前/临床清抗体动力学依据下直接用血浆置换强行纳入 NAb 阳性患者，极易发生抗体反弹与重度补体激活毒性。",
+        "scientificCritiqueZh": "低估了肝靶向 rAAV 极低频整合克隆扩增与延迟性肝毒性/转氨酶反弹的长周期特征；且在缺乏验证性临床前/临床清抗体动力学依据下直接用血浆置换直接纳入 NAb 阳性患者，容易发生抗体反弹与重度补体激活毒性。",
         "crossFunctionalImpactZh": "AAV-801 缺少与载体特性相匹配的抗体筛查、脱落评价和随访依据，可能影响受试者保护和 IND 审查。需逐项说明风险控制及检测方法。"
       }
     ]
@@ -139,7 +139,7 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 峰值会按输入的倍数增长吗？",
-        "instructionZh": "记录卡片 Cmax 和 Tmax，录入时省去千分位分隔符。在独立算例中令 x 从 1 到 5，求 y 的倍数。检查该结果与线性或完全不变的说法是否相符。",
+        "instructionZh": "记录卡片 Cmax 和 Tmax，录入时省去千分位分隔符。另按给定幂函数，将 x = 5 时的 y 除以 x = 1 时的 y。比较这一结果与线性变化或完全不变两种假设。",
         "takeawayZh": "次线性意味着相对变化较小，不是完全独立。幂函数算例不能识别真实扩增规律。",
         "task": {
           "id": "C09-E1",
@@ -147,7 +147,7 @@
           "startZh": "载入本案参数，仅查看虚构预设的扩增峰卡片。另设抽象数学关系 y=x^0.2。",
           "stepsZh": [
             "记录卡片 Cmax 和 Tmax，录入时省去千分位分隔符。",
-            "在独立算例中令 x 从 1 到 5，求 y 的倍数。检查该结果与线性或完全不变的说法是否相符。"
+            "另按给定幂函数，将 x = 5 时的 y 除以 x = 1 时的 y。比较这一结果与线性变化或完全不变两种假设。"
           ],
           "checks": [
             {
@@ -242,7 +242,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "CGT-190 CAR-T 高肿瘤负荷细胞动力学与托珠单抗干预",
-      "targetHintZh": "对比高肿瘤负荷（2.0×）下给与不给托珠单抗对峰值 Cmax 与重度 CRS 风险的解耦效应。",
+      "targetHintZh": "在肿瘤负荷为参照值 2.0 倍时，比较使用和不使用托珠单抗两种情景。分别观察 CAR-T 扩增峰值和重度 CRS 风险，判断模型中哪一项发生变化。",
       "params": {
         "infusedDose_millions": 100,
         "baselineTumorBurden": 2.0,
@@ -293,7 +293,7 @@
         "group": "Bioanalytical",
         "objectiveZh": "与生物分析共同向高管解释 80 倍变异源自活细胞扩增而非检测失灵",
         "whatToSayEn": "Your validated qPCR assay is working properly — 50-to-100-fold Cmax variability is inherent to living CAR-T biology where expansion depends on antigen burden and T-cell fitness rather than infused cell count. Let's present our PopCK covariate decomposition alongside qPCR/flow concordance at the executive review.",
-        "whyItWorksZh": "帮生物分析洗清冤屈，同时把话题拉回有价值的肿瘤负荷与清淋优化上。",
+        "whyItWorksZh": "区分检测问题与生物学变异，再评估肿瘤负荷及清淋方案的影响。",
         "pitfallToAvoidZh": "务必在早期确保 qPCR（copies/µg DNA）与流式（CAR+ cells/µL）数据有清晰的交叉校准对照。"
       },
       {
@@ -347,9 +347,9 @@
         "stage": "Phase 1",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 Tisagenlecleucel（Kymriah，BLA 125646，2017）审评与 FDA CBER 2024 年 1 月《CAR-T 细胞产品研发终稿指南》：明确要求正交 qPCR（拷贝数/µg gDNA）与流式细胞术（CAR+ 细胞/µL）同步测定细胞动力学（Tmax 约第 10 天），且临床证实托珠单抗（IL-6R 拮抗）不削弱 CAR-T 体内扩增峰值与 CR 率。",
-        "titleZh": "CAR-T 正交细胞动力学（qPCR vs 流式）标定与托珠单抗/激素干预的定量归因",
-        "titleEn": "Orthogonal CAR-T Cellular Kinetics (qPCR vs Flow) and Quantifying Tocilizumab/Steroid Impact",
+        "provenanceBasisZh": "可参考 tisagenlecleucel（Kymriah，BLA 125646，2017）和 FDA CBER 2024 年 1 月 CAR-T 终稿。本案以 qPCR（拷贝数/µg gDNA）及流式细胞术（CAR+ 细胞/µL）互补评估细胞动力学，Tmax 约在第 10 天。分析托珠单抗阻断 IL-6R 对扩增峰值和完全缓解率的影响时，还需考虑用药指征。",
+        "titleZh": "比较 qPCR 与流式细胞术测得的 CAR-T 细胞动力学，区分托珠单抗和糖皮质激素的影响",
+        "titleEn": "Comparing qPCR and flow cytometry for CAR-T kinetics and separating the effects of tocilizumab and corticosteroids",
         "triggerContextZh": "CGT-190 在一期临床中出现令人困惑的药理现象：同一输注剂量（2×10^6 cells/kg）下患者体内 Cmax 跨越 3 个数量级，且完全缓解（CR）与 Grade ≥3 CRS 患者均呈现超高 Cmax 与 AUC0-28d。部分研究者担心早期使用托珠单抗（tocilizumab）或地塞米松控制 CRS 会“杀死”CAR-T 细胞、压低疗效；同时中心实验室流式检测因外周血淋巴细胞极度耗竭在早期时间点频繁报废，与 qPCR 拷贝数相关性漂移。",
         "downstreamCascadeZh": "若缺乏标准化正交 CK 检测体系与机理扩增模型，CBER 在 BLA 审评中将质疑“输注剂量范围为何无暴露-剂量关系”以及“早期 CRS 干预方案是否损害 CAR-T 持久性与缓解持续时间”，直接卡住说明书剂量与 CRS 管理表核准。",
         "involvedGroups": [
@@ -371,7 +371,7 @@
               "id": "OPT_A",
               "label": "为避免 qPCR 与流式读数不一致，全面取消中心流式检测并仅保留 qPCR，同时要求 CRS 达 Grade 3 后方可用托珠单抗",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA CBER 2024 CAR-T 指南明确强调 qPCR 仅测转基因 DNA 无法区分活体功能表型（CD4/CD8 比例与耗竭态），单用 qPCR 难以满足审评；延迟托珠单抗更会急剧拉高致死性 CRS/HLH 风险。"
+              "rationaleZh": "qPCR 检测转基因 DNA，不能单独判断细胞活性、CD4/CD8 比例或耗竭状态。应参照 FDA CBER 2024 年 CAR-T 指南评估补充检测的必要性。延迟必要的托珠单抗治疗还可能加重 CRS 或 HLH 相关风险。"
             },
             {
               "id": "OPT_B",
@@ -397,8 +397,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自细胞治疗从早期学术/贴壁小规模工艺（Process A）向商业化封闭自动悬浮工艺（Process B）升级时，载体拷贝数（VCN）、转导效率及 T 细胞干性比例改变触发 CBER CMC 可比性（Comparability）与临床细胞动力学桥接的典型实战场景。",
-        "titleZh": "CAR-T 工艺变更（Process A→B）的 CBER 可比性危机：表型偏移与临床 CK 桥接",
-        "titleEn": "CAR-T Manufacturing Process Switch (A→B): Navigating CBER Comparability and CK Bridging",
+        "titleZh": "用表型与细胞动力学数据向 CBER 论证 CAR-T 生产工艺从 A 到 B 的桥接",
+        "titleEn": "Bridging a CAR-T manufacturing change from process A to B using phenotype and cellular kinetics data for CBER",
         "triggerContextZh": "为支持关键注册试验与未来商业化供应，CMC 团队将 CGT-190 从开放手工培养（Process A，扩增周期 12 天）切换至全封闭自动化生物反应器（Process B，扩增周期缩短至 6 天）。虽然体外杀伤活性达标，但 Process B 产物中幼稚/干性记忆 T 细胞（Tn/Tscm）比例由 22% 骤增至 54%！临床药理立即预警：相同输注细胞数下，更“年轻”的 Process B 细胞在体内扩增 Cmax 可能翻倍并引爆严重 ICANS/CRS。",
         "downstreamCascadeZh": "若忽视表型变化而直接按原剂量无缝替换进入关键队列，不仅可能因首 3 例受试者暴发致死性神经毒性而遭 CBER 紧急叫停，还可能被认定前后工艺产品“不可比”导致一期数据全部作废。",
         "involvedGroups": [
@@ -446,10 +446,10 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接锚定 Roctavian（Valoctocogene roxaparvovec，BLA 125720，2023 年获批）真实监管事实：6×10^13 vg/kg 单次静脉输注、强制用药前 FDA 批准伴随诊断（AAV5 DetectCDx）筛查预存抗 AAV5 抗体阴性、多体液载体脱落监测（血液/精液/尿液/唾液/粪便）及高发生率 ALT 升高下的免疫抑制激素方案。",
-        "titleZh": "AAV-801 基因治疗三大临床药理硬核关口：预存 NAb 伴随诊断、肝毒激素管理与载体脱落停测",
-        "titleEn": "AAV-801 Clinical Pharmacology Triad: Pre-Existing NAb CDx, Hepatotoxicity Immunosuppression, and Vector Shedding",
+        "titleZh": "AAV-801 的预存中和抗体、肝毒性激素治疗与停止载体脱落监测的时机",
+        "titleEn": "AAV-801 gene therapy. Assess preexisting neutralizing antibodies, steroid management of hepatotoxicity and when to end shedding surveillance",
         "triggerContextZh": "管线中的肝脏靶向单次输注 AAV-801（6×10^13 vg/kg）即将推进关键注册研究，但面临三重 CBER 必考题：（1）人群中约 35% 存在预存抗 AAV 抗体，临床筛查的 TAb/NAb 滴度界值若未同步开发伴随诊断（CDx）将导致入组人群与上市标签脱节；（2）输注后 4–16 周高达 70%+ 受试者出现无症状或显性 ALT 升高（壳体特异性 T 细胞杀伤转导肝细胞），需要精准的糖皮质激素启动与撤减方案；（3）载体在血/精液/尿/粪便中的脱落（shedding）监测周期长达数月，影响患者避孕与生物安全指引。",
-        "downstreamCascadeZh": "若预存抗体 CDx 未与关键试验同步桥接，BLA 获批将被 CDRH 诊断审评拖垮；若 ALT 升高未及时以激素压制，转基因表达（转导肝细胞）将被免疫系统永久清除导致“一针失效”；而缺少多体液连续阴性脱落数据则无法界定说明书防护与献血/避孕时长。",
+        "downstreamCascadeZh": "预存抗体 CDx 若未与关键试验同步桥接，CDRH 审评可能影响 BLA 进度。出现 ALT 升高时应按方案评估免疫介导的转导肝细胞损伤及激素干预，以降低转基因表达丧失的风险。还需结合不同体液的连续脱落检测结果，论证防护、献血及避孕期限。",
         "involvedGroups": [
           "Bioanalytical",
           "Clinical Development (MD)",
@@ -494,9 +494,9 @@
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "结合 FDA CBER 2020 年《基因治疗产品长期随访（LTFU）终稿指南》（整合慢病毒载体强制 15 年 LTFU）、2023–2024 年 FDA CAR-T 继发 T 细胞恶性肿瘤黑框警示更新，以及儿科/成人异质性肾功能下氟达拉滨清淋暴露（AUC）决定 CAR-T 扩增与毒性的大量同行评议文献推演。",
-        "titleZh": "清淋氟达拉滨 AUC 精准暴露定标与慢病毒 15 年 LTFU 整合位点长期监控布局",
-        "titleEn": "Fludarabine Lymphodepletion AUC Optimization and 15-Year Lentiviral LTFU Surveillance Architecture",
+        "provenanceBasisZh": "本案参考 FDA CBER 2020 年长期随访指南中整合型慢病毒载体最长 15 年随访的建议，以及 2023–2024 年 FDA 关于 CAR-T 后继发 T 细胞恶性肿瘤的安全通报及黑框警告更新。另结合临床研究，评估儿童和成人肾功能差异、清淋用氟达拉滨暴露（AUC）与 CAR-T 扩增及毒性的关系。",
+        "titleZh": "清淋方案中的氟达拉滨目标 AUC 与慢病毒整合位点的 15 年随访",
+        "titleEn": "Targeting fludarabine AUC for lymphodepletion and following lentiviral integration sites for 15 years",
         "triggerContextZh": "CGT-190 即将递交 BLA，内部回顾数据显示：采用固定体表面积（30 mg/m² × 3 天）给药的清淋化疗药物氟达拉滨（fludarabine）在轻/中度肾损患者中暴露翻倍、导致严重持续性血细胞减少与感染，而在高肾清除年轻患者中氟达拉滨累计 AUC <14 mg·h/L 时 CAR-T 体内扩增明显受限、复发率显著偏高。同时 CBER 要求在 BLA 阶段提交完整的 15 年长期随访（LTFU）计划，涵盖复制型慢病毒（RCL）与继发 T 细胞恶性肿瘤插入致癌监控。",
         "downstreamCascadeZh": "若忽视清淋化疗的临床药理优化，肾功能分化人群的疗效与感染毒性将出现严重失衡；若 15 年 LTFU 方案与全球多中心整合位点分析（ISA）机制在 BLA 时准备不足，将直接导致获批附加严苛的上市后强制安全研究（PMR）与欧盟 PASS 延期。",
         "involvedGroups": [

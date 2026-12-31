@@ -2,9 +2,9 @@
   "id": "C39",
   "order": 39,
   "wave": 7,
-  "titleZh": "IBD 重度溃疡性结肠炎粪便药物丢失与低白蛋白时变清除：破解 E-R 反向因果陷阱与精准强化负荷定标",
-  "titleEn": "IBD Severe Ulcerative Colitis Fecal Drug Loss & Hypoalbuminemia: Overcoming Reverse Causality in E-R & Intensified Loading",
-  "subtitleZh": "抗 TL1A/IL-23 单抗在溃疡性结肠炎 Phase 2b 中呈极陡峭的谷浓度-缓解率曲线，但低白蛋白（<3.0 g/dL）重症患者清除率暴涨 85% 且粪便中检出大量原形单抗！如何区分“暴露不足”与“疾病严重度混杂”，科学设计 III 期高负荷诱导？",
+  "titleZh": "溃疡性结肠炎中的抗体经肠道丢失与反向因果",
+  "titleEn": "Fecal antibody loss and reverse causality in ulcerative colitis",
+  "subtitleZh": "IIb 期试验中，第 6 周谷浓度与缓解率相关。基线白蛋白 <3.2 g/dL 且内镜 Mayo 评分为 3 分的患者清除率高出 85%，粪便中可检出完整抗体。如何区分暴露不足和病情严重程度的混杂作用，并评估 III 期是否应加强诱导治疗？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的抗细胞因子单抗 IBD-712 在中重度溃疡性结肠炎（UC）Phase 2b 暴露-效应混杂与 III 期负荷剂量之争为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解重度溃疡性结肠炎（UC）中大分子单抗清除率飙升 50%–100%+ 的双重病理生理机制：肠黏膜溃烂蛋白丢失性肠病引发的直接“粪便药物丢失（Fecal Drug Loss）”以及低血清白蛋白/高炎症负荷驱动的分解代谢加速。",
-    "精准识别 IBD 暴露-效应（E-R）建模中最具欺骗性的“反向因果混杂（Reverse Causality / Confounding by Disease Severity）”：重症患者天然清除快、谷浓低且本就难缓解，盲目按单剂量四分位 E-R 曲线外推极易严重高估高剂量净疗效！",
-    "掌握利用多剂量随机数据、基线白蛋白/CRP/Mayo 评分多变量校正及“时变清除率（Time-Varying CL）”联合模型，科学定标“高剂量早期 IV 诱导负荷 + 低负担 SC 维持”的 III 期最优方案。"
+    "解释重度溃疡性结肠炎患者的单抗清除率为何可能升高 50%–100% 或更多。考虑药物经受损肠黏膜漏出后随粪便丢失，以及与低白蛋白和炎症相关的分解代谢加快。",
+    "识别炎症性肠病（IBD）中病情严重程度造成的混杂及可能的反向因果。重症患者可能清除更快、谷浓度更低、缓解率也更低，用同一剂量组内的暴露四分位数据推断加量获益可能高估疗效。",
+    "结合随机剂量比较结果，校正基线白蛋白、CRP 和 Mayo 评分，并对时变清除率开展联合建模，评估强化静脉诱导后改为负担较小的皮下维持治疗方案。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -43,7 +43,7 @@
     "timestamp": "Wed 03:00 PM EST • EOP2 Dose Selection Meeting",
     "urgencyTag": "E-R Confounding Trap",
     "bodyEn": "Phase 2b UC Dose-Ranging Readout (IBD-712 IV at Weeks 0, 2, 6: Placebo vs 200 mg vs 600 mg; N=240):\n\n1. Dose-Response vs Exposure-Response Paradox:\n   - Overall Clinical Remission at Week 12: Placebo 9% | 200 mg IV 24% | 600 mg IV 29% (only a modest +5% delta despite 3× higher dose!).\n   - YET when Clinical plotted Week 6 Ctrough quartiles across ALL active patients: Q1 (<8 µg/mL) = 8% remission, Q2 = 22%, Q3 = 31%, Q4 (>35 µg/mL) = 44% remission!\n\n2. Severe Hypoalbuminemia & Fecal Loss Subgroup:\n   - Patients with baseline serum albumin <3.2 g/dL (and endoscopic Mayo score = 3) had 85% higher baseline mAb clearance (CL), detectable intact IBD-712 in Week 2 stool samples, Week 6 Ctrough ~60% lower, and Week 12 remission of ONLY 11% on 200 mg vs 23% on 600 mg!\n   - As patients healed by Week 12 and albumin recovered from 2.9 to 4.1 g/dL, individual mAb CL dropped by ~32%!\n\n3. Executive Split: GI Medical Director sees the 44% Q4 remission rate and demands jumping to 1,200 mg IV Q2W (2× higher than tested!) in Phase 3; Biostatistics warns that Q4 vs Q1 is mostly confounded by baseline disease severity and 600 mg is already near the ceiling for mild-to-moderate patients!",
-    "walkthroughZh": "IBD 单抗 IBD-712 的溃疡性结肠炎（UC）Phase 2b 读出了一组令无数临床药理学家拍案叫绝的经典“剂量-效应平缓 vs 暴露-效应极其陡峭”悖论：剂量化从 200 mg 翻三倍到 600 mg，整体缓解率仅微升 5%（24% → 29%）；但按第 6 周谷浓度画四分位图，Q4 缓解率竟高达 44%，而 Q1 跌到比安慰剂还低的 8%！更惊人的是，基线低白蛋白（<3.2 g/dL）的重度肠溃烂患者清除率暴涨 85% 且粪便里直接测出原形单抗，在 600 mg 下缓解率明显优于 200 mg（23% vs 11%）！临床总监激动地要求 III 期直接把剂量翻倍推到未经人体充分安全验证的 1,200 mg——如何用严谨的因果 E-R 模型识破“反向因果幻觉”同时精准解救低白蛋白高清除重症亚组？",
+    "walkthroughZh": "在 IBD-712 治疗溃疡性结肠炎的 IIb 期试验中，剂量从 200 mg 增至 600 mg，总体缓解率仅提高 5 个百分点（24% 至 29%）。但按第 6 周谷浓度分为四组后，最低四分位组（Q1）缓解率仅 8%，低于安慰剂组，最高四分位组（Q4）则达 44%。严重肠道溃疡且基线白蛋白 <3.2 g/dL 的患者清除率高出 85%，粪便中可检出完整单抗。该亚组使用 600 mg 和 200 mg 的缓解率分别为 23% 和 11%。临床负责人建议在 III 期采用 1,200 mg，但该剂量的人体安全性数据有限。如何在暴露–反应分析中考虑疾病严重程度的影响，并识别可能需要更高暴露的患者？",
     "assetProfile": [
       {
         "label": "Asset & Phase 2b Arms",
@@ -72,7 +72,7 @@
         "quoteEn": "Look at those severe UC patients with albumin <3.2 g/dL leaking drug straight into their stool! At 200 mg they had 11% remission and even at 600 mg only 23% — while Q4 exposure hit 44%! Why not push induction to 1,200 mg IV at Weeks 0, 2, 6 across Phase 3 so nobody gets under-dosed?",
         "subtextZh": "消化科医学总监抓住了重症亚组确实存在粪便丢失与暴露不足的真实信号，但误把未校正的 Q4 44% 当成了全人群加倍剂量后的可及疗效。",
         "validConcernZh": "低白蛋白/高内镜评分重症 UC 患者在低剂量下确实因高清除和粪便丢失面临谷浓度归零及高 ADA 失应答风险。",
-        "blindSpotZh": "混淆了“相关”与“因果”：Q4 患者之所以缓解率达 44%，大半是因为他们基线白蛋白高（>4.0）、黏膜溃烂轻、天然预后极佳，把重症患者强灌到 1,200 mg 绝不可能变出 44% 缓解率！"
+        "blindSpotZh": "混淆了“相关”与“因果”：Q4 患者之所以缓解率达 44%，大半是因为他们基线白蛋白高（>4.0）、黏膜溃烂轻、天然预后极佳，把重症患者强灌到 1,200 mg 不可能变出 44% 缓解率。"
       },
       {
         "group": "Biostatistics",
@@ -80,14 +80,14 @@
         "quoteEn": "Wait a second! Look within EACH randomized dose arm: inside the 200 mg arm, high-albumin patients already achieved high Ctrough and 34% remission, whereas across the whole trial, tripling the dose from 200 to 600 mg only added +5% overall! Naive E-R quartile extrapolation is severely biased by clearance confounding — FDA's OCP pharmacometrics reviewers will tear apart any unadjusted E-R justification for 1,200 mg!",
         "subtextZh": "统计总监直接拆穿反向因果混杂的数学本质，并指出 FDA 药计审评官对此类陷阱火眼金睛。",
         "validConcernZh": "必须以随机分配剂量（Instrumental Variable）和基线疾病协变量（白蛋白、CRP、内镜 Mayo 评分、既往生物药失败史）完全校正后的 E-R 模型来估算真实剂量边际增益。",
-        "blindSpotZh": "虽然全人群增益仅 +5%，但若仅按总体平均看而盲目选低剂量 200 mg，则会牺牲低白蛋白重度 UC 亚组（11% → 23%）这一临床最难治、KOL 最看重的人群！"
+        "blindSpotZh": "虽然全人群增益仅 +5%，但若仅按总体平均看而盲目选低剂量 200 mg，则会牺牲低白蛋白重度 UC 亚组（11% → 23%）这一临床最难治、KOL 最看重的人群。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Director, GI Regulatory Affairs",
         "quoteEn": "FDA GI Division and OCP know Remicade and Entyvio's albumin/fecal-loss PK inside out! Jumping to an untested 1,200 mg dose in Phase 3 without Phase 2 clinical data violates FDA's dose-selection expectations and triggers safety/tox margin scrutiny. Conversely, demonstrating why 600 mg (or an albumin-aware IV induction followed by convenient SC maintenance) optimizes exposure in high-CL severe UC is right in FDA's sweet spot!",
         "subtextZh": "法规部提醒既不能无据跳档至未测的 1,200 mg，又肯定了针对高清除重度 UC 优化负荷诱导的监管合理性。",
-        "validConcernZh": "维持期患者黏膜愈合后 CL 下降 32%，因此高负荷仅限于诱导期（Weeks 0, 4, 8 或 0, 2, 6），维持期完全可以切换为低剂量、高便利性的固定皮下注射（SC Q4W）！",
+        "validConcernZh": "维持期患者黏膜愈合后 CL 下降 32%，因此高负荷仅限于诱导期（Weeks 0, 4, 8 或 0, 2, 6），维持期完全可以切换为低剂量、高便利性的固定皮下注射（SC Q4W）。",
         "blindSpotZh": "提醒团队：如拟采用按基线白蛋白分层的差异化标签剂量，必须在 III 期前瞻性随机验证，切忌仅靠事后亚组挖掘强写分层标签。"
       }
     ],
@@ -97,7 +97,7 @@
         "label": "方案 A：依据 Q4 44% 暴露-缓解趋势，在 III 期直接跳过剂量探索将全人群诱导剂量上调至未测的 1,200 mg IV（Weeks 0, 2, 6）并维持 600 mg IV Q4W，以彻底克服粪便药物丢失",
         "summaryZh": "根据陡峭的谷浓度-缓解曲线直接将诱导与维持剂量翻倍至 1,200 mg 级别，力争全人群跨入 Q4 暴露区间以冲刺 40%+ 缓解率。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "典型的“反向因果混杂误判（Confounding by Clearance）”悲剧！未校正的 Q4 44% 大量源于基线轻症高白蛋白患者；将未经 Phase 2 临床检验的 1,200 mg 直接推入 III 期极易遭 FDA 临床药理与消化审评团队质疑安全边际与过量给药，且维持期在黏膜愈合 CL 下降 32% 后继续高剂量 IV 毫无必要地放大感染风险与给药负担。",
+        "regulatoryRiskZh": "典型的“反向因果混杂误判（Confounding by Clearance）”悲剧。未校正的 Q4 44% 大量源于基线轻症高白蛋白患者；将未经 Phase 2 临床检验的 1,200 mg 直接推入 III 期容易遭 FDA 临床药理与消化审评团队质疑安全边际与过量给药，且维持期在黏膜愈合 CL 下降 32% 后继续高剂量 IV 不必要地放大感染风险与给药负担。",
         "scientificCritiqueZh": "忽视了 200→600 mg 整体仅增 +5% 的随机因果事实，把观察性暴露相关误当成因果剂量效应。",
         "crossFunctionalImpactZh": "商业上因高昂单抗生产成本（COGS）与不便的 IV 维持丧失竞争力，且未带来预期的 44% 幻觉疗效。"
       },
@@ -107,7 +107,7 @@
         "summaryZh": "严格信任随机剂量水平总体均值，选择最具成本效益与安全裕度的 200 mg 诱导档推进 III 期，认为低白蛋白亚组差异仅属随机噪声。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "虽然安全合规，但临床与商业竞争力受损：在基线白蛋白 <3.2 g/dL 的重度 UC 核心难治人群（占真实世界重度 UC 约 30%）中，200 mg 因 +85% 加速清除和粪便渗漏导致第 6 周谷浓度塌陷、缓解率腰斩（11% vs 23%）并易诱发高 ADA 继发失应答。",
-        "scientificCritiqueZh": "过度矫正混杂而把“真金白银的高清除低谷浓亚组欠暴露信号”连同混杂噪声一起倒掉了！",
+        "scientificCritiqueZh": "过度矫正混杂而把“真金白银的高清除低谷浓亚组欠暴露信号”连同混杂噪声一起倒掉了。",
         "crossFunctionalImpactZh": "消化科 KOL 对重度 UC 疗效失望，产品在真实世界难治人群中不敌高负荷竞品。"
       },
       {
@@ -124,9 +124,9 @@
         "label": "方案 D：在 III 期全线采用“实时治疗药物监测（TDM）自适应给药”——所有患者统一从 200 mg 起步，第 2 周测粪便药物浓度与血药谷浓度后实时个体化加量至 600–1,200 mg",
         "summaryZh": "在关键注册 III 期即引入实时血药与粪便单抗浓度监测，根据个体早期清除速度动态个体化调整后续诱导剂量。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "操作与监管极高复杂度：在关键注册 III 期引入未经 FDA 伴随诊断（CDx）批准的粪便/血浆单抗实时 TDM 算法，不仅会破坏双盲设计与大幅拉长审评（须同步审批 IVD 伴随检测仪器），且起手 200 mg 在急性重度 UC 头两周已错失黄金黏膜控炎窗口！",
+        "regulatoryRiskZh": "关键 III 期使用粪便与血浆单抗 TDM 实时调整剂量可能影响盲法，还需评估检测验证及 CDx 路径。急性重度 UC 患者从 200 mg 起始，头两周也可能无法充分控制黏膜炎症。",
         "scientificCritiqueZh": "粪便单抗检测变异极大且无标准化临床测定方法，远不如直接在诱导期统一给予充分安全的 600 mg IV 负荷并在维持期简化给药来得稳健可控。",
-        "crossFunctionalImpactZh": "临床运营成本暴涨、商业落地受制于医院无常规 TDM/粪便检测条件，严重阻碍医生处方。"
+        "crossFunctionalImpactZh": "临床运营成本明显升高、商业落地受制于医院无常规 TDM/粪便检测条件，严重阻碍医生处方。"
       }
     ]
   },
@@ -216,9 +216,9 @@
         "title": "IBD 单抗白蛋白协变量时变清除方程与混杂校正 E-R 逻辑回归",
         "latex": "CL_i(t) = CL_{\\text{pop}} \\cdot \\left(\\frac{\\text{ALB}_i(t)}{4.0}\\right)^{\\theta_{\\text{ALB}}} \\cdot \\exp\\!\\left(\\theta_{\\text{ADA}}\\cdot \\text{ADA}_i(t) + \\eta_{CL,i}\\right), \\qquad \\text{logit}(P_{\\text{rem}}) = \\beta_0 + \\beta_1 \\log C_{\\text{trough}} + \\gamma^\\top X_{\\text{base}}",
         "variablesZh": [
-          "\\text{ALB}_i(t)：随治疗黏膜愈合动态回升的血清白蛋白（典型负幂指数 \\theta_{\\text{ALB}} \\approx -1.1\\text{ 至 }-1.5，低白蛋白 2.5 vs 4.0 g/dL 令 CL 暴涨 ~70%–100%）",
+          "\\text{ALB}_i(t)：可随黏膜愈合而回升的血清白蛋白。若 \\theta_{\\text{ALB}} 约为 −1.1 至 −1.5，白蛋白为 2.5 g/dL 时的预测 CL 比 4.0 g/dL 时高约 70%–100%。",
           "X_{\\text{base}}：基线疾病严重度混杂向量（基线白蛋白、CRP、内镜 Mayo 评分、既往抗 TNF 失败史）",
-          "\\beta_1：仅在纳入 X_{\\text{base}} 并跨多随机剂量臂联合拟合后，\\beta_1 才反映真实的因果暴露-效应斜率（否则将混入严重反向因果偏倚！）"
+          "\\beta_1：对数谷浓度与缓解对数优势的关联斜率。校正 X_{\\text{base}} 并联合拟合多个随机剂量组，有助于评估反向因果偏倚，仍不能单凭该斜率认定因果效应。"
         ],
         "interpretationZh": "疾病严重度可同时影响清除率与缓解概率，愈合也可能反过来改变暴露。谷浓度分组的 8% 对 44% 不能直接解释为提高剂量的获益。"
       }
@@ -334,8 +334,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 Remicade（infliximab，BLA 103772，UC 2005）与 Entyvio（vedolizumab，BLA 125476，2014）真实 IBD 临床药理与 FDA 审评经典规律：重度溃疡性结肠炎因肠黏膜破溃引发蛋白丢失性肠病与粪便单抗渗漏（Brandse 等及 FAVOUR 研究实测），低白蛋白（<3.2 g/dL）推高 CL 50%–100%+ 且愈合后 CL 下降（时变清除），制造出极易误导剂量决策的“反向因果 E-R 假象”。",
-        "titleZh": "破解 UC 暴露-效应“反向因果陷阱”：剥离疾病驱动清除，精准定位低白蛋白真实欠暴露亚组",
-        "titleEn": "Disentangling UC Reverse-Causality E-R Confounding to Prove True Under-Exposure in Low-Albumin Severe Disease",
+        "titleZh": "溃疡性结肠炎患者的低白蛋白和疾病活动度并存时，如何识别暴露不足？",
+        "titleEn": "Identifying true underexposure with low albumin in ulcerative colitis when disease activity also affects clearance",
         "triggerContextZh": "IBD-712 Phase 2b 溃疡性结肠炎试验（200 mg vs 600 mg IV Weeks 0/2/6）呈现强烈反差：全人群剂量-效应曲线近乎平坦（临床缓解率 24% vs 29%），但未校正的 Week 6 Ctrough 四分位缓解率却从 Q1 的 8% 暴涨至 Q4 的 44%！消化医学总监据此主张 Phase 3 全人群冲刺 1,200 mg 超高负荷；但生物统计怀疑陡峭 E-R 纯属混杂，反而建议只用省钱的 200 mg。",
         "downstreamCascadeZh": "若盲信未校正的 8%→44% 陡峭 E-R 而盲目把全人群推上 1,200 mg，不仅让 70% 白蛋白正常的患者白白承受 6 倍成本与潜在感染安全隐患，更会在 FDA EOP2 会议上被审评官批评忽视反向因果；反之若只看总体 24% vs 29% 而选 200 mg，基线白蛋白 <3.2 g/dL 的重度 UC 患者（200 mg 缓解率仅 11% vs 600 mg 达 23%）将被彻底欠暴露抛弃！",
         "involvedGroups": [
@@ -369,7 +369,7 @@
               "id": "OPT_C",
               "label": "以全人群 200 mg 与 600 mg 缓解率仅差 5% 为由直接选用最低成本 200 mg 进 Phase 3",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "200 mg 会让基线低白蛋白/高炎症重度 UC 患者（商业与临床最核心的生物制剂目标人群）陷入 11% 的惨淡缓解率并伴随低谷浓诱发高发 ADA，直接摧毁药物在重症 UC 中的临床地位。"
+              "rationaleZh": "严重 UC 患者若基线白蛋白低、炎症负荷高，200 mg 下的缓解率在本案中仅为 11%。低谷浓度与较高 ADA 发生率并存，需评估该亚组的暴露是否充分。"
             }
           ]
         },
@@ -383,8 +383,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于现代 IBD 单抗（如 Entyvio BLA 125476 2023 年增批 SC 维持、以及抗 IL-23 单抗）“IV 早期高负荷诱导迅速扑灭黏膜渗漏 + Week 12 起平稳切换 SC 居家维持”的真实 FDA 获批与临床药理转换范式。",
-        "titleZh": "IV 强化诱导→SC 居家维持无缝转轨：阻断低谷浓诱发 ADA 恶性循环",
-        "titleEn": "IV Intensified Induction to SC Maintenance Transition: Blocking the Low-Trough ADA Vicious Cycle",
+        "titleZh": "从强化静脉诱导转为居家皮下维持时，如何减少谷浓度偏低的风险？",
+        "titleEn": "Transitioning from intensive IV induction to home SC maintenance while limiting low troughs and ADA formation",
         "triggerContextZh": "为兼顾重度 UC 早期高清除压制与慢病长期居家便利性，项目规划 Phase 3 采用 Weeks 0/2/6 IV 600 mg 强化诱导，随后在 Week 12 无缝转入皮下（SC）维持给药（例如 200 mg SC Q4W 或 Q2W）。但数据显示：低白蛋白重度 UC 患者在 Week 12 黏膜尚未完全愈合时，CL 仍比正常人高 ~45%，若统一转入较长间隔 Q4W SC，部分患者将在 Week 16–24 跌入低谷浓并诱发中和性 ADA 导致继发失应答！",
         "downstreamCascadeZh": "若 IV 转 SC 的首次皮下注射时机或维持间隔定标过松，诱导期好不容易压住的肠黏膜炎症将迅速反跳，叠加低谷浓度触发 ADA 爆发，令 Week 52 长期临床缓解率大幅滑坡。",
         "involvedGroups": [
@@ -406,7 +406,7 @@
               "id": "OPT_A",
               "label": "为提升居家便利干脆取消早期 IV 高负荷诱导并从第 0 周起全程采用 200 mg SC Q4W",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "重度低白蛋白 UC 患者首月清除率激增 +85% 且伴剧烈粪便丢失，低剂量 SC 吸收慢、生物利用度仅 ~65%，根本无法在前 6 周建立足够黏膜浓度，将导致重度亚组诱导期大面积失败。"
+              "rationaleZh": "重度低白蛋白 UC 患者首月清除率增加 85%，且存在明显粪便丢失。低剂量 SC 吸收较慢、生物利用度约 65%，前 6 周黏膜暴露可能不足，影响诱导缓解。"
             },
             {
               "id": "OPT_B",
@@ -432,8 +432,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于重度溃疡性结肠炎粪便单抗定量检测（如 Brandse 等英夫利昔单抗粪便检测研究）的生物分析核心技术难点衍生的情景：肠道蛋白酶（胰蛋白酶/弹性蛋白酶）会在采便后数小时内迅速裂解单抗 Fc/Fab，若无专用蛋白酶抑制剂冻存与验证，粪便药代数据极易失真。",
-        "titleZh": "粪便单抗渗漏（Fecal Drug Loss）生物分析攻坚：破解肠道蛋白酶降解与机制建模取证",
-        "titleEn": "Fecal mAb Bioanalysis Under Proteolytic Degradation: Validating Luminal Drug Loss to Anchor TVC Models",
+        "titleZh": "肠道蛋白水解对粪便抗体丢失量测定及建模的影响",
+        "titleEn": "Measuring fecal antibody loss despite intestinal proteolysis and incorporating the results into a mechanistic model",
         "triggerContextZh": "为向 FDA 铁证低白蛋白重度 UC 的高清除率确实源于肠黏膜屏障破溃导致的“粪便药物丢失”（而非单纯系统代谢加速），临床药理提议在 Phase 3 重度 UC 亚组（N=50）中采集诱导第 1–14 天粪便测定完整 IBD-712 浓度。但生物分析实验室警报：常规常温寄送的粪便样品中，肠腔丝氨酸蛋白酶和金属蛋白酶在 4 小时内就降解了 >70% 的完整 IgG1 单抗！",
         "downstreamCascadeZh": "若未建立专用蛋白酶抑制剂萃取缓冲液与冷链速冻流程，实测粪便单抗浓度将大面积假阴性或变异超 100%，非但无法支撑机制型时变清除模型，还会白白耗费研究中心与患者的采便依从性。",
         "involvedGroups": [
@@ -480,8 +480,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 FDA 消化药审评部对 IBD 生物药维持期双剂量（低剂量 Q4W vs 高剂量 Q2W）与失应答再升级标签（Dose Escalation）一贯高度严格审查的高概率申报博弈情景。",
-        "titleZh": "BLA 维持期双剂量与“继发失应答升频”标签谈判：量化高清除亚组净获益赢下灵活标签",
-        "titleEn": "BLA Dual-Maintenance & Secondary Loss-of-Response Escalation Labeling Negotiation",
+        "titleZh": "维持剂量比较与继发性失应答后缩短给药间隔的获益",
+        "titleEn": "Comparing maintenance doses and the benefit of shorter intervals after secondary loss of response in patients with high clearance",
         "triggerContextZh": "Phase 3 维持期 52 周读出显示：在总体诱导应答人群中，200 mg SC Q4W 与 Q2W 临床缓解率相近（44% vs 47%），但在基线低白蛋白/高 CRP 及生物制剂经治亚组中，Q2W 显著优于 Q4W（42% vs 28%），且 Q4W 组发生继发失应答后转入开放 Q2W 挽救治疗的患者中有 51% 重获临床缓解！FDA 消化审评部倾向于“为了标签简洁仅批单一 200 mg Q4W 维持剂量”，质疑保留 Q2W 会被临床医生滥用。",
         "downstreamCascadeZh": "若 FDA 砍掉 Q2W 强化维持与挽救升频条款，难治性重度 UC 患者一旦发生继发失应答，医生无法合规升频（商保亦拒绝赔付超标签 Q2W），患者将被迫直接换用竞品，造成巨大的维持期留存流失。",
         "involvedGroups": [
@@ -503,7 +503,7 @@
               "id": "OPT_A",
               "label": "强硬要求 FDA 将 200 mg SC Q2W 设为全人群唯一标准维持方案并彻底撤回 Q4W 选项",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "总体人群 Q4W 与 Q2W 缓解率仅差 3%（44% vs 47%），硬推全体患者承受双倍药物暴露与双倍医疗成本违背 FDA 最低有效剂量原则，必遭 FDA 坚决否决。"
+              "rationaleZh": "总体人群的缓解率相差 3 个百分点（Q4W 44% vs Q2W 47%）。若将全部患者改为 Q2W，需论证这项差异能否抵消暴露和费用翻倍的负担。"
             },
             {
               "id": "OPT_B",
@@ -515,7 +515,7 @@
               "id": "OPT_C",
               "label": "放弃在说明书写入 Q2W 升频选项并指望上市后临床医生自行按超说明书方式开双倍",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "在美国商保（PBM）严苛事前授权体系下，不在 USPI Section 2 写明 Q2W 升频条款意味着保险公司 100% 拒付双倍剂量，等于拱手把失应答患者让给竞品。"
+              "rationaleZh": "若 USPI Section 2 未写明何时可改用 Q2W，部分美国药品福利管理机构（PBM）可能不予事前授权，限制失应答患者获得强化治疗。"
             }
           ]
         },

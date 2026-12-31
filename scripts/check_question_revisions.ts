@@ -10,6 +10,9 @@ import { questionRevision } from '../web/src/utils/assessment';
 // Exceptions are bound to the precise before/after pair. A later edit requires
 // fresh review. Never waive scoring changes, which need legacy key handling.
 const wordingOnly = new Map<string, string>([
+  ['C33/C33-ISS-3 08426878aaec20cb→7a46e24a5a9663c2', 'Clarify the protocol review with cystatin C and EDC alerts. Distinguish Calvert GFR from the pemetrexed creatinine clearance criterion, as in the rationale.'],
+  ['C48/C48-ISS-1 40023153657c1569→e76564f6a32e50c9', 'Keep the same dosing proposals and single-dose data. An increase from 300 to 900 mg is threefold.'],
+  ['C48/C48-ISS-2 1798080052d67b50→06450fee95899ccb', 'The 33% increase in total T4 was observed with oral semaglutide. Clarify the comparator and preserve all three PEP-801 study proposals.'],
   ['C57/C57-ISS-1 8c91f619960460a0→9bf0a91563bab626', 'An increase from 24 to 56 is more than double. Same sample sizes and SSE choice.'],
   ['C70/main ec7ed8edd7f4777a→b0258f729b2e6624', 'Attribute conflicting clearance estimates to the project email. Remove incorrect ratio.'],
   ['C69/main 1c174f8de0dda3e5→080ed805ac71bb78', '19.4 divided by 4 rounds to 5 from 4.85. Same starting dose and rationale.'],

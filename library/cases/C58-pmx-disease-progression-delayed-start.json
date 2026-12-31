@@ -2,9 +2,9 @@
   "id": "C58",
   "order": 58,
   "wave": 10,
-  "titleZh": "纵向疾病进展模型与延迟启动设计（Delayed-Start）：区分“症状改善”与“疾病修饰（Disease Modification）”",
-  "titleEn": "Longitudinal Disease Progression & Delayed-Start Modeling: Symptomatic Offset vs True Disease Modification",
-  "subtitleZh": "试验第 12 月，治疗组 CDR-SB 比安慰剂组少上升 0.48 分。短期症状改善也能产生相近结果。如何用后续轨迹比较机制，并区分 PET 清除、试验停药条件和长期疗效？",
+  "titleZh": "延迟起始试验与疾病进展的纵向模型",
+  "titleEn": "Delayed-start trials and longitudinal models of disease progression",
+  "subtitleZh": "第 12 个月时，治疗组 CDR-SB 评分比安慰剂组少升高 0.48 分。暂时缓解症状也可能产生相近结果。如何用后续变化轨迹评估治疗对病程的影响，并区分 PET 显示的清除、试验停药条件和长期临床获益？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioDisclaimerZh": "本案例中的内部阿尔茨海默病项目 NEURO-880 及其 18 个月 Phase 2/3 内部决策情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
     "区分改变进展斜率、改善症状及两者并存的轨迹，说明单个终点难以识别机制的原因。",
-    "在网页的 12→24 月简化模型中计算延迟启动差值。另为拟议的 18→30 月试验预设保留比例、分析人群和缺失数据处理。",
-    "对照 Kisunla 2024 年初始说明书，区分 PET 低负荷、试验中的盲态给药转换和长期再治疗证据。"
+    "用第 12–24 个月的简化模拟器计算延迟启动组与早期启动组的差值。另为拟议的第 18–30 个月试验预设疗效保留比例、分析人群及缺失数据处理方法。",
+    "对照 Kisunla 2024 年初始说明书，区分 PET 显示的低淀粉样蛋白负荷、试验中的盲态治疗转换及长期再治疗证据。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Tue 3:10 PM EST • FDA Pre-Phase 3 Alignment",
     "urgencyTag": "FDA Disease-Modification Challenge",
     "bodyEn": "Team,\n\nIn this fictional Phase 2b study, the treatment-minus-placebo difference in CDR-SB change was −0.48 points at Month 12 (p = 0.018). In the active arm, 72% had amyloid PET below 24.1 Centiloids. ARIA-E occurred in 24% overall and in 38% of APOE ε4 homozygotes in that arm.\n\nA symptomatic effect could also explain the clinical difference. How could we compare the trajectories without losing the randomized comparison at Month 18? How would we evaluate a blinded, PET-guided stopping rule, including follow-up after treatment ends?\n\nPlease distinguish assumptions from evidence in the proposal.",
-    "walkthroughZh": "在这项虚构的 IIb 期试验中，治疗组第 12 月 CDR-SB 较安慰剂少上升 0.48 分。治疗组有 72% 的 PET 读数低于本案清除界值 24.1 CL。影像结果不能单独说明认知获益会持续多久。比较方案时，先明确第 18 月要估计哪种策略的效果，再说明如何随访停药者。",
+    "walkthroughZh": "本例虚构的 IIb 期试验中，到第 12 个月，治疗组 CDR-SB 评分的升幅较安慰剂组小 0.48 分。治疗组 72% 的 PET 读数低于本例设定的清除界值 24.1 Centiloids（CL）。单凭影像结果无法判断认知获益能持续多久。请先明确第 18 个月的估计目标对应哪种治疗策略，再说明如何随访停药者。",
     "assetProfile": [
       {
         "label": "Asset & Mechanism",
@@ -78,7 +78,7 @@
         "personaTitle": "Executive Director Biostatistics",
         "quoteEn": "If you switch placebo patients to active drug before Month 18, we lose our primary placebo-controlled comparison! And if patients stop dosing at Month 12, won't clinical efficacy decay before Month 18 and kill our primary endpoint power?",
         "subtextZh": "统计总监严防任何切换或停药破坏 18 个月核心安慰剂对照检验效能。",
-        "validConcernZh": "在主终点评估时间点（18 个月）之前切入交叉确实会破坏平行安慰剂对照的纯净性。",
+        "validConcernZh": "若在 18 个月主要终点评估前允许交叉，可能削弱平行安慰剂对照的可解释性。",
         "blindSpotZh": "延迟启动可放在第 18 月评估后。主期内 PET 指导的停药仍属于随机策略的一部分，应评估它对把握度、缺失和依从性的影响。"
       },
       {
@@ -327,8 +327,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 Sims 等（JAMA 2023，PMID 37459141）和 2024 年 Kisunla 说明书第 14 节。下列阈值比较为 NEURO-880 的假设分析。",
-        "titleZh": "有限疗程 PET 停药阈值定标与上市后再治疗（Re-treatment）时机外推",
-        "titleEn": "Calibrating PET-Guided Finite-Dosing Thresholds & Modeling Post-Cessation Re-Treatment Windows",
+        "titleZh": "限定疗程下的 PET 停药界值与再次治疗时机",
+        "titleEn": "Using PET to set a stopping threshold for a finite course and estimate when to consider retreatment",
         "triggerContextZh": "研究组拟比较 11、24.1 与 40 CL 三个候选值，询问停药后再次升高及追加给药的不确定性。",
         "downstreamCascadeZh": "若过早停药（如 40 CL），残余纤维斑块作为“种子”会加速再积聚导致第 24 个月认知斜率反弹；而缺乏定量再积聚外推会导致 FDA 强加一项昂贵的 5 年期上市后 PMR 试验。",
         "involvedGroups": [
@@ -375,8 +375,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 TRAILBLAZER-ALZ 2 真实人群分层发现（Sims et al., JAMA 2023, PMID 37459141）：低/中基线 Tau 群体 iADRS 延缓 35%、高 Tau 群体延缓明显减弱；纵向疾病进展模型必须将基线病理分期（Tau/Aβ）纳入自然斜率 α 协变量。",
-        "titleZh": "基线 Tau 病理异质性与进展斜率 α 混杂：防止“快进展亚群失衡”扭曲剂量-效应",
-        "titleEn": "Baseline Tau Stratification & Natural Progression Slope Heterogeneity in Longitudinal E-R",
+        "titleZh": "如何区分基线 tau 病理差异与疾病进展斜率 α 的影响？",
+        "titleEn": "How baseline tau pathology and an imbalance in rapid progressors can distort the estimated progression slope",
         "triggerContextZh": "Phase 2b 亚组事后核查发现，低剂量组偶然多分配了 14% 的高基线 Tau（快进展）患者，导致未校正的粗略 E-R 曲线误判高剂量比低剂量强 2 倍！",
         "downstreamCascadeZh": "若未将基线 Tau 作为自然进展斜率 α 的协变量纳入纵向模型，就会错把“人群基线退化速度差”当成“高剂量额外疗效”，误选高 ARIA 风险剂量！",
         "involvedGroups": [
@@ -397,7 +397,7 @@
               "id": "OPT_A",
               "label": "直接剔除低剂量组所有高 Tau 患者再重新比较高低剂量均值差",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "事后单侧剔除破坏随机化平衡，属于严重数据操纵（Data Dredging），必遭统计与 FDA 否决。"
+              "rationaleZh": "查看结局后仅从一组剔除患者可能破坏随机化平衡，使比较产生偏倚。应报告完整随机人群分析，并说明敏感性分析依据。"
             },
             {
               "id": "OPT_B",
@@ -423,8 +423,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "本案假设 18%–25% 的患者失访。若失访与未观测的恶化或 ARIA 相关，只分析完成者可能高估获益。该比例是模拟输入。",
-        "titleZh": "信息性脱落（Informative Dropout）联合建模：堵住纵向疾病进展 VPC 的致命幸存者偏倚",
-        "titleEn": "Joint Longitudinal-Dropout Modeling to Correct Informative Attrition Bias in AD Trials",
+        "titleZh": "联合建模信息性脱落与纵向疾病进展，评估幸存者偏倚",
+        "titleEn": "Joint modeling of informative dropout and disease progression to assess survivor bias",
         "triggerContextZh": "内部建模复核时发现，单纯纵向 CDR-SB 模型的 VPC 在第 18 个月始终比实测中位分“偏高（更差）”0.4 分——排查发现因为 22% 恶化最快的安慰剂患者与重度 ARIA 活性患者提前退组了！",
         "downstreamCascadeZh": "若未将时间-脱落风险（Time-to-Dropout Hazard）与纵向评分联合仿真，FDA OCP 在复现你的 VPC 时会立刻指出模型失配（Model Misspecification），进而质疑延迟启动模拟预测的可信度。",
         "involvedGroups": [
@@ -445,7 +445,7 @@
               "id": "OPT_A",
               "label": "仅用完成全部 18 个月随访的 Completers 亚群重做模型与 VPC，让拟合图看起来完美吻合",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "Completers 分析严重违反 ITT 与 ICH E9(R1) 原则，直接放大幸存者偏倚并遭到 FDA 统计与 PMx 双重拒收。"
+              "rationaleZh": "仅分析完成者可能偏向结局较好的患者，偏离目标治疗效应。按 ICH E9(R1) 界定估计目标，评估缺失机制，再判断结果能否代表意向治疗（ITT）人群。"
             },
             {
               "id": "OPT_B",
@@ -471,8 +471,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：当 AD 药物申报 FDA、EMA 与 PMDA 时，不同监管机构对“临床意义阈值（MCID）”与“APOE ε4 纯合子 ARIA-E 获益-风险”态度迥异（如 EMA 曾初审严审 Leqembi/Kisunla 并在 APOE ε4 纯合子群体收紧适应症），PMx 必须准备分基因型定量获益-风险矩阵。",
-        "titleZh": "全球多国申报分歧（FDA vs EMA）：APOE ε4 基因型分层纵向获益-风险与剂量滴定优化",
-        "titleEn": "FDA vs EMA Divergence: APOE ε4 Stratified Longitudinal Benefit-Risk & Titration Optimization",
+        "titleZh": "按 APOE ε4 基因型评估长期获益与风险，比较美欧的剂量滴定方案",
+        "titleEn": "Evaluating long-term benefits, risks and dose titration by APOE ε4 genotype for US and EU submissions",
         "triggerContextZh": "BLA 递交后 FDA 支持全人群批准并附 APOE ε4 黑框提示，但 EMA CHMP 认为 APOE ε4 纯合子（占 15%）ARIA-E 发生率高达 38% 超过获益，拟在欧盟全面排除纯合子或发出负面意见！",
         "downstreamCascadeZh": "若缺乏针对 APOE ε4 纯合子的“改良渐进滴定（Modified Titration，如 TRAILBLAZER-ALZ 6 模式）削峰降 ARIA-E”定量证据，欧洲市场将被拦腰斩断或推迟 2 年。",
         "involvedGroups": [
@@ -505,7 +505,7 @@
               "id": "OPT_C",
               "label": "拒绝做任何滴定与分层建模，坚持以总人群统计学显著性要求 EMA 照搬 FDA 全人群批准",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "EMA CHMP 近年在神经退行领域对高危基因型极度严苛，硬顶极易吃下负面审评意见（Negative Opinion）。"
+              "rationaleZh": "CHMP 可能质疑高风险基因型人群中的获益–风险平衡。若未充分回应这一不确定性，可能收到否定意见。"
             }
           ]
         },

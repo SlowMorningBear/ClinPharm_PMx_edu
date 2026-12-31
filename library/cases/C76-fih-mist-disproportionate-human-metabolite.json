@@ -2,9 +2,9 @@
   "id": "C76",
   "order": 76,
   "wave": 13,
-  "titleZh": "FDA MIST 与代谢物覆盖，如何解释 M4 的 18% 稳态占比",
-  "titleEn": "MIST and Toxicology Coverage for a Metabolite at 18% of Steady-State Drug-Related Exposure",
-  "subtitleZh": "先确认 M4 的稳态总药物相关暴露占比和跨种属覆盖，再按活性、毒性和开发阶段决定是否补充非临床研究。动物暴露为人体的 0.2 倍说明已有动物信号，宜称覆盖不足。还需核实毒理剂量、暴露时长、代谢物活性和已有安全资料。",
+  "titleZh": "代谢物 M4 占稳态总药物相关暴露的 18% 时如何评估安全性",
+  "titleEn": "FDA MIST assessment of M4 at 18% of steady-state exposure",
+  "subtitleZh": "先核实 M4 占稳态总药物相关暴露的比例。动物暴露仅为人体的 0.2 倍，说明毒理研究中的暴露覆盖有限。结合毒理试验剂量和时长、代谢物活性、潜在毒性、已有安全资料及开发阶段，判断是否需要补充研究。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板对 ≥10% 且覆盖小于 0.5 倍发出课堂复核提示。注意与指南中大于 10% 的表述区分。",
   "learningObjectivesZh": [
-    "核查稳态采样窗及 M4 在全部相关物质中的占比，注明早期估值和正式定量的区别。",
-    "对比实测动物覆盖、毒理终点和有效时长，按活性与潜在危害决定补充资料的优先顺序。",
-    "估计游离活性当量时统一为摩尔量，并检验两个分析物效价比和可加性假设。"
+    "核对稳态采样时间窗及 M4 暴露占药物相关物质总暴露的比例，区分初步估算与正式定量结果。",
+    "比较动物实测暴露的覆盖程度、毒理学终点和暴露持续时间，依据代谢物活性与潜在危害确定补充证据的优先顺序。",
+    "估算游离活性当量时，将两种分析物的浓度统一换算为摩尔浓度，检验相对效价和效应可加性的假设。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Thu 4:20 PM EST • FIH MAD Readout Review",
     "urgencyTag": "FDA MIST Coverage Crisis",
     "bodyEn": "Team,\n\nThank goodness Clinical Pharmacology insisted on running early metabolite scouting on Day 14 steady-state Hamilton-pooled plasma from our FIH MAD 150 mg QD cohort! Here is the bad news:\n\n1. A previously minor N-oxide/hydroxylated metabolite M4 (formation in humans attributed to CYP2C9/FMO3) accounts for ~18% of TOTAL drug-related material AUC at steady state (and ~26% relative to parent IMX-760!). Worse yet, our in vitro kinase assay just confirmed M4 is pharmacologically ACTIVE (IC50 = 12 nM, 60% as potent as parent, and unbound fu_M4 is 2.5x higher than parent!).\n2. Retrospective semi-quantitative profiling of Day 28 GLP tox plasma showed M4 exposure at rat NOAEL is only 18% of human steady-state AUC, and in cynomolgus monkey NOAEL is only 22% of human steady-state AUC (both below the 50% classroom reference).\n3. Commercial & Clinical Dev want to ignore M4 for now, launch our 300-patient Phase 2b immediately, and 'deal with MIST only after human [14C]-ADME before Phase 3'. Meanwhile, Tox says we must halt ALL clinical dosing immediately until we run a 6-month direct M4 dosing tox study in two species.\n\nWe need Clinical Pharmacology to chart the exact FDA 2020 MIST regulatory path before tomorrow's Executive Committee!",
-    "walkthroughZh": "读信时先核对以下问题。核查稳态采样窗及 M4 在全部相关物质中的占比，注明早期估值和正式定量的区别。对比实测动物覆盖、毒理终点和有效时长，按活性与潜在危害决定补充资料的优先顺序。",
+    "walkthroughZh": "核对 M4 的稳态采样时间窗、暴露测定方法及其占总药物相关物质暴露的比例，区分初步估计与正式定量结果。结合动物研究的实测暴露覆盖、持续时间和毒理终点，按代谢物活性与潜在危害确定补充研究的优先顺序。",
     "assetProfile": [
       {
         "label": "Asset & FIH MAD Regimen",
@@ -77,8 +77,8 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Immunology Clinical Development",
         "quoteEn": "FDA MIST says metabolite safety studies are only required prior to large-scale Phase 3 trials! Why slow down our 12-week Phase 2a/2b proof-of-concept? Let's skip validating an M4 assay until we have Phase 2 efficacy.",
-        "subtextZh": "临床 VP 只记住了 FDA 2020 MIST「大型 Phase 3 前完成非临床覆盖」的时间节点，却忽视了 M4 是强活性且游离分数高 2.5 倍的药效主力，不测 M4 会彻底扭曲 Phase 2 剂量探索！",
-        "validConcernZh": "绝不想因为过度保守的非临床返工让 12 周 Phase 2 PoC 停摆一整年。",
+        "subtextZh": "临床 VP 只记住了 FDA 2020 MIST「大型 Phase 3 前完成非临床覆盖」的时间节点，却忽视了 M4 是强活性且游离分数高 2.5 倍的药效主力，不测 M4 会彻底扭曲 Phase 2 剂量探索。",
+        "validConcernZh": "不希望因为过度保守的非临床返工让 12 周 Phase 2 PoC 停摆一整年。",
         "blindSpotZh": "一是若等到 Phase 2 结束才做 [14C]-hADME 和代谢物毒理，Phase 3 启动将被迫延迟 12–18 个月；二是 CYP2C9 慢代谢者（PM）体内 M4 生成骤降，不测 M4 会令 Phase 2 E-R 呈现无法解释的药效离散。"
       },
       {
@@ -93,7 +93,7 @@
         "group": "Bioanalytical",
         "personaTitle": "Director Bioanalytical Sciences",
         "quoteEn": "Right now we only have semi-quantitative HRMS peak-area estimates (18%). Without synthesizing an authentic M4 reference standard and developing a validated ICH M10 LC-MS/MS method, we don't even know whether true molar M4 abundance is 18%, 8%, or 35%!",
-        "subtextZh": "生物分析总监一针见血点出质谱响应因子陷阱：没有合成标准品做 ICH M10 验证定量，仅凭 HRMS 峰面积估算的 18% 随时可能因离子化效率差异偏离真实值 2–3 倍！",
+        "subtextZh": "生物分析总监指出质谱响应因子陷阱：没有合成标准品做 ICH M10 验证定量，仅凭 HRMS 峰面积估算的 18% 随时可能因离子化效率差异偏离真实值 2–3 倍。",
         "validConcernZh": "必须优先合成 M4 纯品并用验证方法（或定量 NMR / [14C] 放射性标记）确证真实人/动物摩尔浓度与稳态占比。",
         "blindSpotZh": "需要临床药理明确告知是否需要同步测定 M4 的血浆游离分数、hERG 活性及 CYP 抑制潜力。"
       },
@@ -114,7 +114,7 @@
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "应先评估已有安全信息能否支持拟议的受试人群、剂量和持续时间。不能仅按试验分期决定一律停药或继续。",
         "scientificCritiqueZh": "未经校准的质谱响应可能有偏。应先用标准品复核暴露，再检查相关毒理研究中的覆盖。",
-        "crossFunctionalImpactZh": "白白拖慢项目竞争窗口超 1 年，引发临床、投资方与合作方对 DMPK 团队过度保守的强烈不满。"
+        "crossFunctionalImpactZh": "拖慢项目竞争窗口超 1 年，引发临床、投资方与合作方对 DMPK 团队过度保守的强烈不满。"
       },
       {
         "id": "OPT_B",
@@ -130,7 +130,7 @@
         "label": "方案 C：仅通过回顾性比较母药在毒理动物最高剂量与人体的总暴露比值（显示母药自身具 15× 安全窗），在 Pre-Phase 2 沟通包中向 FDA 申请以母药总安全窗豁免 M4 的一切定量追踪与独立非临床毒理评价",
         "summaryZh": "试图以母药的毒理安全倍数替代不成比例人体代谢物的独立毒理覆盖评估。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "彻底违背 FDA 2020 MIST 核心原则：母药高安全窗绝不代表人独有或不成比例高暴露代谢物在动物体内已被暴露测试过，该豁免申请将被 FDA 直接驳回。",
+        "regulatoryRiskZh": "母药的安全边际较大，不能证明人体特有或暴露不成比例升高的代谢物已获动物毒理覆盖。按 FDA 2020 年 MIST 指南，仍需论证豁免依据。",
         "scientificCritiqueZh": "活性氧化代谢物往往具有独立于母药的脱靶毒性、hERG 活性、反应性中间体或致畸风险，必须直接量化 M4 自身的动物与人体暴露覆盖比。",
         "crossFunctionalImpactZh": "严重损害申办方在 FDA 药毒与临床药理审评团队前的科学信誉，引发对全管线 DMPK 质量的从严审查。"
       },
@@ -315,13 +315,13 @@
         "objectiveZh": "引导毒理团队跳出「立刻重做双种属 6 个月直接给药」的惯性思维，按 MIST 决策树高效破局",
         "whatToSayEn": "Before we commit 14 months to dosing synthetic M4 in two species, let's follow the FDA 2020 MIST stepwise framework: first quantify true molar M4 across all archived rat/monkey tox doses including MTD, screen dog/rabbit formation, and run rapid Ames/hERG on M4 so we can align with FDA at Type C on the leanest pre-Phase 3 qualification package.",
         "whyItWorksZh": "完全尊重毒理底线，同时用 FDA 2020 MIST 官方阶梯决策树帮毒理团队省去大量非必要动物试验与沉没成本。",
-        "pitfallToAvoidZh": "切忌在未做基因毒筛查的情况下催促毒理总监盲目为高暴露未覆盖代谢物背书。"
+        "pitfallToAvoidZh": "对人体暴露高、动物毒理覆盖不足的代谢物，应先评估基因毒性再作安全性判断。"
       },
       {
         "group": "Bioanalytical",
         "objectiveZh": "明确标准品合成、ICH M10 验证与高通量母药+M4 双分析物检测的优先级",
         "whatToSayEn": "Our #1 bottleneck is replacing the semi-quantitative HRMS estimate with an ICH M10 validated Parent+M4 LC-MS/MS assay using an authentic M4 standard, plus parallel fu determination for M4 so we can compute true unbound active moiety exposure.",
-        "whyItWorksZh": "直接赋能生物分析团队掌握项目最高优先级资源，避免用不可靠的半定量峰面积做千万美元级毒理拍板。",
+        "whyItWorksZh": "优先安排生物分析方法验证，避免仅凭半定量峰面积决定上千万美元的毒理研究投入。",
         "pitfallToAvoidZh": "不要在没有稳定性验证（如 N-oxide 在冻融或血浆中还原回母药）的情况下仓促上机测定留样！"
       }
     ],
@@ -340,8 +340,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接基于 ICH M10（2022）生物分析稳定性规范及 FDA 审评中多次曝光的 N-oxide / 酰基葡糖醛酸代谢物管内回转母药真实先例（Schadt et al., DMD 2018, PMID 29487142）。",
-        "titleZh": "N-oxide 代谢物 M4 在血浆冻融与 LC-MS 离子源内裂解回转母药引发双重测量失真",
-        "titleEn": "In-Source & Freeze-Thaw Back-Conversion of N-Oxide Metabolite M4 to Parent",
+        "titleZh": "冻融和质谱离子源碎裂如何导致 N-氧化物 M4 逆转化或被误计为原形药？",
+        "titleEn": "How freeze–thaw cycles and LC-MS source fragmentation can convert the N-oxide M4 back to parent drug",
         "triggerContextZh": "生物分析团队开发母药+M4 同步 LC-MS/MS 方法时发现：未做色谱基线分离时，N-oxide 代谢物 M4 在电喷雾高温离子源中发生 18% 热裂解脱氧回转成母药质量通道信号；且室温放置 4 小时全血中部分 M4 被红细胞还原回母药，令母药虚高、M4 虚低！",
         "downstreamCascadeZh": "若未排查回转效应，不仅会低估 M4 真实 MIST 占比导致错误放行未覆盖风险，更会令全套 Phase 1/2 PK 数据在 FDA OSIS 核查中惨遭报废。",
         "involvedGroups": [
@@ -387,8 +387,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "依据 ICH M12（2024）对循环活性/高丰度代谢物（≥25% 母药或 ≥10% 总药物相关暴露）必须开展体外 DDI 潜能评价的明确规定。",
-        "titleZh": "活性代谢物 M4 触发 ICH M12 代谢物 DDI 评估红线（≥25% 母药暴露）",
-        "titleEn": "Active Metabolite M4 Crosses ICH M12 ≥25% Parent Threshold for DDI Perpetrator Screening",
+        "titleZh": "M4 暴露达到原形药的 25% 以上时，如何按 ICH M12 评估相互作用潜力？",
+        "titleEn": "Assessing M4 interaction potential under ICH M12 when metabolite exposure reaches ≥25% of parent exposure",
         "triggerContextZh": "M4 稳态暴露达母药的 26%（且极性更高、游离分数为母药 2.5 倍），团队原本只对母药 IMX-760 做了 CYP 和转运体抑制筛查，忽略了极性更高的 M4 可能是肾脏转运体 OAT3 / MATE1 或 CYP2C8 的强效抑制剂！",
         "downstreamCascadeZh": "若未在 Phase 2 前查清 M4 的 DDI 角色，临床合并用药（如二甲双胍、甲氨蝶呤）可能发生未预料的毒性蓄积，并在 NDA 阶段被迫紧急补做多项临床 DDI 研究。",
         "involvedGroups": [
@@ -408,7 +408,7 @@
               "id": "OPT_A",
               "label": "只需在 NDA 时补测 M4 对 CYP3A4 的可逆抑制即可，无需评价其他 CYP 亚型和肾/肝转运体",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "极性更强的氧化/结合代谢物往往对肾脏转运体（OAT1/3、OCT2/MATE1）或 CYP2C8/2C9 的抑制远强于母药，只测 CYP3A4 极易漏网。"
+              "rationaleZh": "部分氧化或结合代谢物对肾脏转运体（OAT1/3、OCT2/MATE1）或 CYP2C8/2C9 的抑制可能强于母药，仅测 CYP3A4 可能遗漏有临床意义的相互作用。"
             },
             {
               "id": "OPT_B",
@@ -434,8 +434,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 CYP2C9 遗传多态性对活性代谢物生成与总游离药效当量（Active Moiety）双向影响的临床药理机制推导。",
-        "titleZh": "CYP2C9 慢代谢者（*3/*3）体内 M4 骤降 75% 但母药升高 1.6×，是否需要差异化调量？",
-        "titleEn": "CYP2C9 Poor Metabolizers Show 75% Lower M4 but 1.6× Higher Parent — Dose Adjustment Needed?",
+        "titleZh": "CYP2C9*3/*3 慢代谢者的 M4 暴露降低 75%，原形药暴露为参照值的 1.6 倍，是否需要调量？",
+        "titleEn": "In CYP2C9*3/*3 poor metabolizers, M4 falls 75% while parent exposure rises 1.6-fold. Should dosing change?",
         "triggerContextZh": "Phase 1 基因型分层与 PBPK 模拟揭示：在 CYP2C9*3/*3 慢代谢患者（约占高加索人群 1%–2%、合并中效 CYP2C9 抑制剂更常见）中，由于 M4 生成受阻，M4 暴露骤降 75%，但母药清除同步减慢致母药暴露上升 1.6 倍。临床团队困惑：这类患者究竟该「减量防母药毒」还是「加量补 M4 效」？",
         "downstreamCascadeZh": "若缺乏基于总游离活性当量的定量研判，说明书可能被错误写入「CYP2C9 PM 禁用」或盲目减量 50%，直接损失商业可及性或酿成疗效丧失。",
         "involvedGroups": [
@@ -468,7 +468,7 @@
               "id": "OPT_C",
               "label": "只看 M4 骤降 75% 就盲目给 CYP2C9 PM 患者把给药剂量翻倍至 300 mg QD 以补足 M4 暴露",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "给清除受损的 CYP2C9 PM 翻倍剂量会令母药暴露暴增至 3.2×，极易突破治疗窗引发严重母药毒性！"
+              "rationaleZh": "CYP2C9 慢代谢者（PM）的清除能力下降，剂量加倍后母药暴露可能达到参照值的 3.2 倍，超出治疗窗并引发严重毒性。"
             }
           ]
         },
@@ -482,9 +482,9 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2020 MIST 指导原则对「提前部署人类 [14C]-hADME 质量平衡研究」与「稳态 vs 单剂代谢物比例差异」的核心警示（Schadt et al., DMD 2018, PMID 29487142）。",
-        "titleZh": "单次给药 [14C]-hADME 显示 M4 仅占 6.5%（因 M4 半衰期长达 48h，单剂低估稳态 16.5%！）",
-        "titleEn": "Single-Dose [14C]-hADME Shows Only 6.5% M4 Due to 48-Hour Half-Life Accumulation Bias",
-        "triggerContextZh": "人类单次给药 [14C]-hADME 质量平衡研究读出显示：在单次给药后 0–48 小时内，放射性标记的 M4 仅占总放射性暴露的 6.5%（看起来似乎低于 10% MIST 红线！）。临床团队喜出望外想直接取消 M4 毒理计划——但临床药理一眼发现：母药半衰期仅 10 小时，而 M4 消除半衰期长达 48 小时（稳态蓄积比 R_ac ≈ 3.4×），单次截断 AUC 严重低估了 M4 的真实稳态占比！",
+        "titleZh": "半衰期为 48 小时的 M4 在单次放射性标记给药后占比为 6.5%，如何与稳态结果比较？",
+        "titleEn": "Why M4 with a 48-hour half-life may account for 6.5% after a single radiolabeled dose and 16.5% at steady state",
+        "triggerContextZh": "人体单次给药 [14C]-hADME 质量平衡研究中，M4 占 0–48 小时总放射性暴露的 6.5%。不能据此认定稳态下 M4 低于 MIST 的 10% 参考界值。母药半衰期为 10 小时，而 M4 为 48 小时（R_ac ≈3.4 倍）。决定是否取消代谢物毒理研究前，应核查 48 小时后的暴露贡献。",
         "downstreamCascadeZh": "若盲信单次 [14C]-hADME 截断的 6.5% 而中止 M4 毒理，待 NDA 审评时 FDA 核对稳态 MAD 数据发现稳态占比实为 16.5%，将直接下发拒绝受理（RTF）或完全回复函（CRL）！",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -510,7 +510,7 @@
               "id": "OPT_B",
               "label": "严格遵循 FDA 2020 MIST 稳态口径：用单次 [14C]-hADME 完整 0–∞ 放射性质量平衡叠加 MAD Day 14 稳态验证数据核准 16.5% 稳态占比，坚定执行既定 M4 非临床毒理覆盖闭环",
               "verdict": "OPTIMAL",
-              "rationaleZh": "依据线性叠加原理（AUC_inf,SD ≈ AUC_tau,SS），单次截断至 48h 丢掉了长半衰期 M4 大量尾部暴露；严守稳态 MIST 口径彻底杜绝了 NDA 阶段被 FDA 翻案的灭顶之灾。"
+              "rationaleZh": "在线性、时不变的药代动力学条件下，AUC_inf,SD ≈ AUC_tau,SS。截断至 48 h 会遗漏半衰期较长的 M4 的相当一部分晚期暴露。NDA 递交前，按 MIST 评估其占稳态总药物相关物质暴露的比例。"
             },
             {
               "id": "OPT_C",

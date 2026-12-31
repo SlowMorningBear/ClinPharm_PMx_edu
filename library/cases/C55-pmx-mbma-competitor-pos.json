@@ -2,9 +2,9 @@
   "id": "C55",
   "order": 55,
   "wave": 10,
-  "titleZh": "Model-Based Meta-Analysis（MBMA）竞品对标、安慰剂漂移校正与 $250M Phase 3 Go/No-Go 决策",
-  "titleEn": "Model-Based Meta-Analysis (MBMA): Longitudinal Competitor Benchmarking, Placebo Drift & Phase 3 PoS",
-  "subtitleZh": "Phase 2b 读数显示候选口服自免新药第 16 周 PASI 90 达 62%（高于历史竞品 56%），高管准备直接砸 $250M 启动头对头 III 期——定量药理团队用 38 项历史试验的纵向 MBMA 揭开“安慰剂基线漂移”真相！",
+  "titleZh": "基于模型的荟萃分析、安慰剂应答变化与 III 期决策",
+  "titleEn": "Placebo drift and a $250 million Phase III decision using MBMA",
+  "subtitleZh": "IIb 期试验中，口服自身免疫性疾病候选药第 16 周的 PASI 90 应答率为 62%，对比药历史试验为 56%。在决定是否投入 2.5 亿美元开展头对头 III 期试验前，如何用 38 项试验的纵向模型荟萃分析评估安慰剂应答随时间的变化？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部项目 IMM-905 与 $250M Go/No-Go 投资委员会场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握非线性混合效应 Model-Based Meta-Analysis（MBMA）如何联合建模多药物、多剂量与纵向时间轨迹，克服朴素跨试验直接对比（Naive Cross-Trial Comparison）的致命偏倚。",
-    "识别并定量拆解“安慰剂漂移（Placebo Drift）”与试验间异质性（Between-Trial τ²），通过安慰剂校正差值（Δ vs PBO）评估真实相对疗效。",
-    "学会将参数不确定性、试验间变异 τ² 与 III 期抽样方差合并为后验预测分布，计算击败商业目标产品轮廓（TPP）的真实成功概率（Bayesian PoS / Assurance）。"
+    "采用非线性混合效应模型开展基于模型的荟萃分析（MBMA），比较不同药物、剂量和随时间变化的结局，处理跨试验直接比较可能引入的偏倚。",
+    "量化安慰剂应答漂移和试验间异质性（τ²），用安慰剂校正后的治疗差值估计相对疗效。",
+    "将参数不确定性、试验间变异与 III 期抽样方差纳入后验预测分布，估计超出目标产品特征（TPP）预设标准的贝叶斯预测成功概率。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Wed 06:10 PM EST • 36 Hours Before Portfolio Governance Vote",
     "urgencyTag": "Portfolio $250M Go/No-Go",
     "bodyEn": "Team,\n\nIMM-905 Phase 2b Week 16 topline is in: 100 mg QD achieved 62% PASI 90 vs. 22% on placebo (Δ = 40%, n=60/arm), and 50 mg QD achieved 51%. Commercial points out that the current oral market leader's pivotal Phase 3 reported 56% PASI 90, so 100 mg looks +6% superior! Management is ready to greenlight a $250M Phase 3 head-to-head superiority trial at 100 mg QD on Friday.\n\nBefore we lock the capital commitment, Pharmacometrics noticed something alarming: our Phase 2b placebo rate was 22% (vs. only 8% in the competitor's historical trials due to milder baseline PASI and fewer prior biologics in our sites). Can PMx quantify our TRUE competitive differentiation probability and tell us whether 100 mg QD can beat the +8% TPP margin in Phase 3, or if we must evaluate 150 mg QD / redesign?",
-    "walkthroughZh": "投资委员会 36 小时后就要表决是否砸 2.5 亿美元启动口服自免药 IMM-905 的头对头 III 期！表面看 100 mg QD 的 PASI 90 达 62%，比市场龙头历史 III 期的 56% 高出 6 个百分点；但定量药理团队一眼揪出致命陷阱——本项目安慰剂应答高达 22%（历史竞品仅 8%），经安慰剂基线校正后的净疗效 Δ 实际只有 40%（反而低于竞品的 48%！）。PMx 必须用 38 项文献试验搭建的 MBMA 给出冷酷而精准的 Phase 3 胜率测算！",
+    "walkthroughZh": "投资委员会将在 36 小时后表决是否投入 2.5 亿美元，开展治疗自身免疫病的口服药 IMM-905 的头对头 III 期试验。每日 100 mg 组的 PASI 90 应答率为 62%，比竞品历史试验的 56% 高 6 个百分点。但两项试验的安慰剂应答率分别为 22% 和 8%，扣除各自安慰剂应答后，净改善分别为 40 和 48 个百分点。请用 38 项已发表试验的数据开展基于模型的荟萃分析（MBMA），评估 III 期试验的成功概率。",
     "assetProfile": [
       {
         "label": "Asset & Mechanism",
@@ -79,7 +79,7 @@
         "quoteEn": "62% beats 56%! Wall Street compares headline PASI 90 numbers directly. If we pause to re-model or test 150 mg, we lose 9 months and let two competitors launch first.",
         "subtextZh": "商业部沉迷于表面 62% > 56% 的头条数字，担心任何审慎论证耽误上市速度。",
         "validConcernZh": "免疫市场先发窗口极贵，无谓延误会侵蚀商业净现值（NPV）。",
-        "blindSpotZh": "头对头 III 期里两组患者在同一试验共享同一安慰剂背景（~8%–10%），不存在跨试验安慰剂漂移红利；100 mg 实际 logit 净效应低于竞品，盲目开打头对头优效 III 期大概率惨败！"
+        "blindSpotZh": "头对头 III 期里两组患者在同一试验共享同一安慰剂背景（~8%–10%），不存在跨试验安慰剂漂移红利；100 mg 实际 logit 净效应低于竞品，盲目开打头对头优效 III 期可能失败。"
       },
       {
         "group": "Biostatistics",
@@ -87,7 +87,7 @@
         "quoteEn": "In a standard frequentist power calculation assuming 62% vs 56%, N=300/arm gives 80% power. Why does PMx say our true Bayesian Probability of Success is under 25%?",
         "subtextZh": "统计师习惯把 Phase 2b 点估计 62% 与历史 56% 直接代入传统二项检验公式算把握度。",
         "validConcernZh": "频率派条件把握度（Conditional Power）在假定真值确为 +6% 时确实看似可观。",
-        "blindSpotZh": "忽略了（1）Logit 尺度下安慰剂基线漂移（22% vs 8%）对绝对差值的非线性扭曲；（2）未把 MBMA 估计的试验间异质性 τ²（4.5%）和 Emax/ED50 参数不确定性积分进 Assurance（PoS）！"
+        "blindSpotZh": "忽略了（1）Logit 尺度下安慰剂基线漂移（22% vs 8%）对绝对差值的非线性扭曲；（2）未把 MBMA 估计的试验间异质性 τ²（4.5%）和 Emax/ED50 参数不确定性积分进 Assurance（PoS）。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -114,7 +114,7 @@
         "summaryZh": "接受安慰剂漂移导致优效把握度不足的现实，跳过纵向剂量-效应建模，直接将 Phase 3 主终点改设为对口服 SOC 的 -8% 非劣效设计，以最快速度保住商业上市窗口。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "FDA 审评可通过合规非劣效设计，但非劣效标签缺乏优效宣称且仍需证明 100 mg 为最佳生物剂量。",
-        "scientificCritiqueZh": "常规静态 NMA 无法利用 50 mg 与 100 mg 纵向剂量-时间轨迹外推 150 mg 潜力，过早锁死 100 mg 非劣效白白浪费了 150 mg 安全窗可能带来的优效逆袭机会。",
+        "scientificCritiqueZh": "常规静态 NMA 无法利用 50 mg 与 100 mg 纵向剂量-时间轨迹外推 150 mg 潜力，过早确定 100 mg 非劣效浪费了 150 mg 安全窗可能带来的优效逆袭机会。",
         "crossFunctionalImpactZh": "在拥挤的免疫市场推出一款“仅非劣于老药”的 Me-too 品种，商业医保准入与峰值销售远低于 $250M 投入回报红线。"
       },
       {
@@ -123,15 +123,15 @@
         "summaryZh": "在 Phase 3 方案中沿用 Phase 2b 较轻基线与低生物制剂经治比例，期望维持 62% 绝对 PASI 90 读数，同时通过扩大样本量至 320 例/臂保证 80% 频率派检验效能。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "极高商业与研发失败风险；即便试验合规执行，头对头对照臂在同一轻症人群中同样会因安慰剂漂移而水涨船高，抹平表面优势。",
-        "scientificCritiqueZh": "混淆了“绝对人群应答率”与“组间相对处理效应（Log-Odds Ratio）”。在轻症人群里竞品口服 SOC 也会从 56% 涨至 ~68%，100 mg 的 62% 将在头对头中惨遭反杀！",
-        "crossFunctionalImpactZh": "3 年后 III 期头对头惨败将直接烧毁 $250M 研发资金并重创公司市值。"
+        "scientificCritiqueZh": "混淆了“绝对人群应答率”与“组间相对处理效应（Log-Odds Ratio）”。在轻症人群里竞品口服 SOC 也会从 56% 涨至 ~68%，100 mg 的 62% 将在头对头中惨遭反杀。",
+        "crossFunctionalImpactZh": "3 年后 III 期头对头失败可能耗费 $250M 研发资金并重创公司市值。"
       },
       {
         "id": "OPT_D",
         "label": "方案 D：剔除东欧高安慰剂中心后重算 Phase 2b 事后亚组（n=28/臂），以剔除后的 64% vs 9% 支撑立即启动优效 III 期",
         "summaryZh": "通过事后敏感性分析把安慰剂率 >15% 的临床中心排除出数据集，展示剩余欧美中心 100 mg 达到 64% vs 安慰剂 9%（Δ=55%），以此打消投委会对安慰剂漂移的疑虑。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "事后挑选有利中心（Data-Driven Site Exclusion）违背 ICH E9 统计原则，既会误导内部投资决策，也会在 EOP2 遭到 FDA 统计审评官严厉质疑。",
+        "regulatoryRiskZh": "事后按结果排除中心可能违反 ICH E9 的统计原则，误导投资决策，并在 EOP2 引发对分析偏倚的质疑。",
         "scientificCritiqueZh": "仅剩 28 例/臂的事后亚组随机波动极大（95% CI 宽达 ±18%），剔除高安慰剂中心必然引入严重的回归均值偏倚（Regression to the Mean），人为虚增 PoS。",
         "crossFunctionalImpactZh": "制造虚假信心推动管理层错判，把统计操纵伪装成定量洞察，严重透支 PMx 团队在投委会的长期公信力。"
       }
@@ -143,14 +143,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 异质性改变预测均值还是越过门槛的概率？",
-        "instructionZh": "核对候选预测应答和「击败 TPP 门槛概率」，用 SOC 加门槛算目标应答率。把试验间异质性 τ 从 4.5% 调高到 10%，记录新的门槛概率和预测应答率。",
+        "instructionZh": "读取预测应答率和超过 TPP 目标的概率。将以百分点表示的差值要求加到标准治疗（SOC）应答率上，求出目标应答率。把试验间异质性 τ 从 4.5% 调高到 10%，记录新的门槛概率和预测应答率。",
         "takeawayZh": "只报均值会遗漏跨研究预测的不确定性。",
         "task": {
           "id": "C55-E1",
           "simulatorType": "mbma_benchmark_pos",
           "startZh": "载入本案参数，保留 SOC 应答率 62%、TPP 差值门槛 8 个百分点。",
           "stepsZh": [
-            "核对候选预测应答和「击败 TPP 门槛概率」，用 SOC 加门槛算目标应答率。",
+            "读取预测应答率和超过 TPP 目标的概率。将以百分点表示的差值要求加到标准治疗（SOC）应答率上，求出目标应答率。",
             "把试验间异质性 τ 从 4.5% 调高到 10%，记录新的门槛概率和预测应答率。"
           ],
           "checks": [
@@ -240,7 +240,7 @@
         "latex": "\\text{PoS}(\\Delta > \\Delta_{\\text{TPP}}) = \\Phi\\!\\left(\\frac{\\hat{\\Delta}_{\\text{MBMA}} - \\Delta_{\\text{TPP}}}{\\sqrt{\\sigma_{\\text{samp}}^{2}(N) + \\tau_{\\text{trial}}^{2} + \\text{Var}(\\hat{\\Delta}_{\\text{param}})}}\\right)",
         "variablesZh": [
           "σ²_samp(N)：Phase 3 样本量 N 决定的二项抽样方差",
-          "τ²_trial：MBMA 估计的试验间随机异质性方差（不随 N 增大而消失！）",
+          "τ²_trial：MBMA 估计的试验间异质性方差。增加单项试验的样本量 N 不会消除试验间差异。",
           "Var(Δ̂_param)：Phase 2b 小样本带来的 Emax/ED50 参数估计不确定性"
         ],
         "interpretationZh": "面板按百分点尺度合并相互独立的方差，估计观察到的应答率差超过目标的概率。增大方差会使概率趋近 50%，方向取决于均值与门槛的相对位置。该概率不等于统计优效检验的把握度。"
@@ -336,8 +336,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Boucher & Bennetts (CPT:PSP, 'The Many Flavors of Model-Based Meta-Analysis') 与 Mandema 等行业已发表 MBMA 实战标准：在银屑病、类风湿关节炎与代谢领域，利用纵向安慰剂锚定 Emax MBMA 替代纯经验跨试验对比已成为 Pfizer/Merck/Lilly Phase 2→3 决策标配。",
-        "titleZh": "38 项试验纵向 MBMA 构建：拆解时间动力学（Week 12→16 外推）缩短 II 期读数",
-        "titleEn": "Longitudinal MBMA Time-Course Bridging: Predicting Week 16/24 Efficacy from Week 12 Interim Data",
+        "titleZh": "38 项试验的纵向模型荟萃分析能否用第 12 周预测第 16 周并缩短 II 期研究？",
+        "titleEn": "Can a longitudinal model-based meta-analysis of 38 trials predict week 16 from week 12 and shorten phase 2?",
         "triggerContextZh": "竞品即将召开 EOP2，管理层要求仅凭 Week 12 期中数据就拍板 Phase 3 剂量，但 IMM-905 的临床响应起效斜率（k_on）在 Week 12 尚未完全达平台，直接用 Week 12 截面值会低估 150 mg 在 Week 16/24 的真实上限。",
         "downstreamCascadeZh": "若缺乏纵向时间函数（1 - exp(-k_on·t)）与同类机制起效动力学先验，Week 12 过早读数会误判药物起效慢而错杀潜力分子，或误把高剂量早期冲刺当成长期优势。",
         "involvedGroups": [
@@ -383,9 +383,9 @@
         "stage": "Phase 1b / 2",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：当 MBMA 揭示 100 mg 净效应不足并指向 150 mg 爬坡时，临床药理必须立刻回溯 Phase 1 转化 PD（全血细胞因子 IC90 覆盖）与暴露-安全性模型，防止高剂量触碰脱靶 JAK 毒性或吸收饱和。",
-        "titleZh": "升剂 150 mg 翻盘前的反向核验：MBMA 剂量-效应 vs 体内暴露-靶点选择性窗",
-        "titleEn": "Reverse-Translational Check Before 150 mg Escalation: Connecting MBMA Dose-Response to Free PK/PD Selectivity",
+        "provenanceBasisZh": "若 MBMA 提示 100 mg 净效应不足、可考虑 150 mg，递增前应回顾 Phase 1 全血细胞因子通路 IC90 覆盖情况和暴露–安全性模型，评估 JAK 脱靶毒性及吸收饱和风险。",
+        "titleZh": "加量至 150 mg 前，如何核实模型预测的剂量应答关系？",
+        "titleEn": "Before escalating to 150 mg, compare the modeled dose response with the in vivo exposure range for target selectivity",
         "triggerContextZh": "MBMA 预测 150 mg QD 可把安慰剂校正 PASI 90 再推高 +7%，但 DMPK 提醒 150 mg 峰浓度可能逼近脱靶激酶 IC50，且 Phase 1 高剂量存在轻度溶出限速吸收饱和（β=0.82）。",
         "downstreamCascadeZh": "若盲目按标称剂量线性外推 150 mg 疗效而忽视吸收饱和与脱靶安全窗，Phase 3 将出现“暴露没涨多少、不良反应翻倍”的双输结局。",
         "involvedGroups": [
@@ -432,8 +432,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 FDA 非劣效试验指南（2016 Final）与 FDA MIDD Paired Meeting 历史实践：当开展阳性对照非劣效或适应性 III 期时，FDA 明确要求基于历史多试验荟萃分析（95% CI 下限保底法）严格推导 M1 与临床保留比例 M2。",
-        "titleZh": "利用 MBMA 95% 预测下限严格推导 FDA 非劣效界值（M1 / M2）与优效-非劣效序贯检验",
-        "titleEn": "Deriving FDA-Defensible Non-Inferiority Margins (M1/M2) via MBMA Lower Confidence Bounds",
+        "titleZh": "评估 95% 预测区间下限对 M1 和 M2 非劣效界值的影响",
+        "titleEn": "Evaluating the lower 95% prediction limit for M1 and M2 noninferiority margins and sequential testing",
         "triggerContextZh": "在 EOP2 会议前，团队决定在 Phase 3 设置“先检非劣效、达标后无缝检验优效（Hierarchical NI → Superiority）”以降低失败风险，但 FDA 统计与临床药理审评官要求论证非劣效界值 -8% 是否满足历史恒定性假设（Constancy Assumption）。",
         "downstreamCascadeZh": "若非劣效界值 M2 缺乏严谨的 MBMA 历史对照证据支撑，FDA 将强行把界值收紧至 -5%，导致 Phase 3 样本量暴涨 2.5 倍、预算超支 $120M！",
         "involvedGroups": [
@@ -454,7 +454,7 @@
               "id": "OPT_A",
               "label": "仅引用竞品单篇最大规模 III 期文献的点估计均值计算 50% 保留界值，忽略跨试验异质性",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 2016 非劣效指南明确禁止用单试验点估计定标 M1，必须纳入跨试验随机效应不确定性下限。"
+              "rationaleZh": "FDA 2016 年非劣效性指南强调保守估计 M1。需评估不确定性与试验间异质性。单项试验的点估计可能高估效应，是否采用随机效应模型应结合数据论证。"
             },
             {
               "id": "OPT_B",
@@ -480,8 +480,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "高概率科学推演：上市申报及欧洲/美国商保准入阶段（HTA / ICER / AMNOG），药企定量药理与 HEOR 团队常态化利用更新后的 MBMA 进行跨产品间接疗效比较，支撑差异化定价与报销谈判。",
-        "titleZh": "上市后 HTA/商保准入博弈：将注册 III 期数据回灌 MBMA 支撑差异化定价与比较效益",
-        "titleEn": "Post-Pivotal MBMA Update for Payer/HTA Comparative Effectiveness & Differentiated Pricing",
+        "titleZh": "纳入 III 期数据更新荟萃分析，为卫生技术评估比较相对疗效",
+        "titleEn": "Updating the meta-analysis with phase 3 data to assess comparative effectiveness for HTA and payer decisions",
         "triggerContextZh": "Phase 3 虽仅与一款口服 SOC 做了头对头，但欧洲 AMNOG（德国 IQWiG）与美国 ICER 支付方要求证明相对最新获批的注射单抗与二线小分子的综合获益-风险与长期持续缓解率。",
         "downstreamCascadeZh": "若缺乏透明、可复现的纵向 MBMA（同时整合疗效 PASI 90 与停药/AE 风险效用），商保目录将按低价仿制药参照定价，导致峰值销售额腰斩。",
         "involvedGroups": [
@@ -514,7 +514,7 @@
               "id": "OPT_C",
               "label": "承诺立即启动一项 $90M 的 52 周头对头对比注射单抗的 IV 期试验后再谈定价",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "耗资巨大且错过首年核心目录谈判窗口，完全没有发挥现有定量证据整合杠杆。"
+              "rationaleZh": "该方案费用较高，可能错过首年目录谈判窗口，也未充分利用已有定量证据。"
             }
           ]
         },

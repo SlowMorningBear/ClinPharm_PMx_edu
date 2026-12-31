@@ -2,9 +2,9 @@
   "id": "C48",
   "order": 48,
   "wave": 8,
-  "titleZh": "口服多肽 + 促渗剂 SNAC 极限生物利用度：F≈0.7%、饮水量/禁食时间矩阵、长半衰期平抑与合用药 DDI",
-  "titleEn": "Oral Peptide + SNAC Permeation Enhancer: Ultra-Low Bioavailability (~0.7%), Water/Fasting Matrix, Long t1/2 Buffering & Perpetrator DDI",
-  "subtitleZh": "重磅口服 GLP-1/GIP 双靶多肽片（PEP-801，含 300 mg SNAC）绝对生物利用度仅 0.7%，单剂个体内日间变异高达 78%，喝 240 mL 水暴露腰斩 45%，餐后服药直接归零——如何靠 150 小时超长半衰期蓄积平抑变异并精准雕琢 USPI 用法用量？",
+  "titleZh": "口服多肽与促渗剂 SNAC 的给药条件和暴露变异",
+  "titleEn": "Oral peptide delivery with SNAC, dosing conditions and variability in exposure",
+  "subtitleZh": "口服 GLP-1/GIP 双受体激动剂 PEP-801 含 300 mg SNAC，绝对生物利用度为 0.7%，个体内日间变异系数为 78%。与标准条件相比，用 240 mL 水送服时暴露下降 45%，早餐后服药时下降 92%。约 155 小时的半衰期能在多大程度上平缓随机波动？如何说明用水、进食及合用药物的要求？",
   "difficulty": "Advanced",
   "estimatedMinutes": 22,
   "phases": [
@@ -32,9 +32,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的口服多肽 + SNAC 片剂资产 PEP-801 及 Phase 1b/2 生物药剂学决策争议为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "掌握促渗剂（如 SNAC）辅助口服大分子多肽的胃黏膜局部吸收机理，理解为何常规小分子“小肠溶出 + 高脂餐增溶”规则在胃部局部促渗多肽上彻底反向（进食或大口喝水均会稀释局部 SNAC 微环境导致暴露暴跌）。",
-    "运用多剂蓄积方差衰减原理定量阐明：即便单日吸收变异（WSV）高达 ~75%–80%，只要消除半衰期足够长（~150–168 小时），每日一次连续给药即可把稳态波动平抑至可控水平。",
-    "设计完整的口服促渗多肽临床药理矩阵：饮水量（50 vs 120 vs 240 mL）× 餐前等待时长（15 vs 30 vs 60 min）× 窄治疗窗伴随药（如左甲状腺素、华法林、地高辛）及多片同服禁忌评估。"
+    "解释 SNAC 促进多肽经胃黏膜局部吸收的机制，并与小分子药物在肠道中的溶出过程比较。分析进食或大量饮水如何稀释局部促渗剂、降低暴露。",
+    "量化每日给药时，较长的消除半衰期（约 150–168 小时）能在多大程度上缓冲每日吸收的个体内变异（约 75%–80%），并评估稳态波动。",
+    "比较不同饮水量（50、120、240 mL）及服药后至进餐的间隔（15、30、60 min），评估多片同服及与左甲状腺素、华法林或地高辛等窄治疗窗药物合用的影响。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -44,7 +44,7 @@
     "timestamp": "Wed 11:20 AM EST • Phase 1b Biopharmaceutics Crisis Review",
     "urgencyTag": "Ultra-Low F Label Design",
     "bodyEn": "Team — Our Phase 1b factorial dosing-condition study for PEP-801 (MW 4.3 kDa dual incretin peptide co-formulated with 300 mg SNAC, plasma t1/2 ≈ 155 hours) just read out:\n\n1. Ultra-Low F & High Single-Dose Variability: Absolute oral bioavailability is only ~0.7% (range 0.4–1.1%) with single-dose within-subject CV of 78%!\n2. Extreme Sensitivity to Water & Food: Taking PEP-801 with a standard 240 mL (8 oz) glass of water cut AUC by 45% vs 120 mL (4 oz); waiting only 15 min before breakfast cut AUC by 38% vs 30 min (waiting 60 min gained +18%); and taking it AFTER breakfast wiped out AUC by >92% (mostly BLQ)!\n3. Two Surprising Clinical Questions:\n   (a) Commercial VP asks: 'Can we let patients take TWO 7 mg tablets instead of one 14 mg tablet, or relax the 30-min fast to 15 min so patients don't hate the label?'\n   (b) A reviewer asks: 'Wait — if SNAC temporarily boosts gastric mucosal permeability, won't it spike exposure of narrow-TI morning pills like levothyroxine if patients take them together?'",
-    "walkthroughZh": "代谢领域明星口服多肽片剂（PEP-801，含 300 mg 促渗剂 SNAC，半衰期 ~155 小时）在 I 期因子设计研究中爆出一连串令商业和临床团队倒吸凉气的数据：绝对口服生物利用度仅 0.7%，单剂个体内日间变异高达 78%！喝标准一杯 240 mL 水暴露直接腰斩 45%，早饭后吃更是 92% 归零！商业 VP 焦急追问：能不能把餐前等待放宽到 15 分钟？能不能允许吃两片 7 mg 替代一片 14 mg？与此同时，专家尖锐警告：SNAC 在胃里强行打开上皮通透性，若患者晨起顺手把左甲状腺素等窄窗药一起吞下去，会不会引发致命的伴随药暴露飙升？",
+    "walkthroughZh": "PEP-801 每片含 300 mg 促渗剂 SNAC，药物半衰期约为 155 小时。I 期析因研究显示，绝对口服生物利用度为 0.7%，单次给药的个体内日间变异系数为 78%。用 240 mL 水送服时，暴露量降低 45%，早餐后服药时降低 92%。能否将服药后至进餐的间隔缩短到 15 分钟？两片 7 mg 能否替代一片 14 mg？若同时服用左甲状腺素等治疗窗窄的药物，胃黏膜通透性变化会影响其暴露吗？",
     "assetProfile": [
       {
         "label": "Asset & Excipient",
@@ -73,13 +73,13 @@
         "quoteEn": "If patients have to swallow a pill with tiny sips of water and wait 30 minutes before coffee, adherence could suffer. Why not just say 'wait 15 minutes' — and let patients take two 7 mg tablets if the 14 mg strength is out of stock?",
         "subtextZh": "商业团队出于便利性想放宽餐前时间并允许“两片低规格拼一片高规格”。",
         "validConcernZh": "晨起服药规程越简明，长期慢病依从性越好。",
-        "blindSpotZh": "忽视了两个硬核生物药剂学陷阱：（1）等待 15 分钟暴露已跌 38%，叠加现实中患者略多喝水极易跌破疗效窗；（2）两片 7 mg 等于吞下 600 mg 双倍 SNAC，不仅不等于一片 14 mg（300 mg SNAC），还会改变胃内局部片剂崩解与促渗比例，彻底破坏生物等效性！"
+        "blindSpotZh": "忽视了两个硬核生物药剂学陷阱：（1）等待 15 分钟暴露已跌 38%，叠加现实中患者略多喝水容易跌破疗效窗；（2）两片 7 mg 等于吞下 600 mg 双倍 SNAC，不仅不等于一片 14 mg（300 mg SNAC），还会改变胃内局部片剂崩解与促渗比例，彻底破坏生物等效性。"
       },
       {
         "group": "CMC / Biopharmaceutics",
         "personaTitle": "Senior Director, Oral Peptide Biopharmaceutics",
         "quoteEn": "SNAC works ONLY when a single intact tablet erodes gently on the gastric mucosa creating a localized high-pH, high-SNAC micro-cloud! Two tablets = 600 mg SNAC and altered erosion kinetics, so 2×7 mg is NOT bioequivalent to 1×14 mg! And crushing/splitting the tablet destroys the SNAC micro-environment completely!",
-        "subtextZh": "生物药剂学负责人一针见血揭露 SNAC 片剂的物理化学秘密：必须整片吞服、一片一剂、绝不能多片叠加替代！",
+        "subtextZh": "生物药剂学负责人指出 SNAC 片剂的物理化学秘密：必须整片吞服、一片一剂、不应多片叠加替代。",
         "validConcernZh": "需要在说明书中明确写入“整片吞服，不得掰开、碾碎或咀嚼，不得用两片低规格替代一片高规格”。",
         "blindSpotZh": "需要与临药确认若商业片换代或推出更高剂量规格，必须严格验证固定 SNAC 含量下各规格间的剂量比例性（dose proportionality）。"
       },
@@ -87,9 +87,9 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "Medical Director, Endocrinology",
         "quoteEn": "I'm honestly shocked our Phase 1b HbA1c/weight biomarker looked so consistent despite 78% single-dose PK CV — how did that happen?! And what do we tell millions of hypothyroid diabetes patients who take levothyroxine first thing every morning?",
-        "subtextZh": "内分泌医生既好奇超高日间变异为何没毁掉稳态药效，又极其关心左甲状腺素晨起冲突这一临床最高频痛点。",
-        "validConcernZh": "必须在 III 期前完成左甲状腺素、奥美拉唑、二甲双胍与华法林等高频伴随药的专门临床 DDI 评价。",
-        "blindSpotZh": "需借助 PopPK 稳态方差衰减模拟向医生、高管及 FDA 讲清：长达 155 小时的半衰期意味着稳态暴露是过去约 10–14 天吸收的移动加权平均，天然把 78% 单日波动压缩至 ~20–25%！"
+        "subtextZh": "内分泌科医生关注每日吸收变异对稳态药效的影响，也需要知道如何协调两种均需晨起空腹服用的药物。",
+        "validConcernZh": "III 期前应评估与左甲状腺素、奥美拉唑、二甲双胍和华法林等常用药的相互作用风险，确定哪些组合需要专门的临床研究。",
+        "blindSpotZh": "需借助 PopPK 稳态方差衰减模拟向医生、高管及 FDA 讲清：长达 155 小时的半衰期意味着稳态暴露是过去约 10–14 天吸收的移动加权平均，天然把 78% 单日波动压缩至 ~20–25%。"
       }
     ],
     "options": [
@@ -107,7 +107,7 @@
         "label": "方案 B：鉴于 0.7% 绝对生物利用度与 78% 单日个体内变异远超传统口服药成药门槛，暂停口服片剂推进并将研发资源集中回流至每周一次皮下注射剂型",
         "summaryZh": "遵循经典口服药生物利用度与高变异药（HVD）风险控制底线，避免投入数亿美元 III 期却因吸收波动惨败。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "忽略了 Rybelsus（口服司美格鲁肽, NDA 213051）在 F = 0.4%–1% 下成功获 FDA 批准并成为数十亿美元重磅药物的成熟监管与临床先例。",
+        "regulatoryRiskZh": "可参考 Rybelsus（口服司美格鲁肽，NDA 213051）在 F = 0.4%–1% 时获批的先例。生物利用度低本身不足以否定口服开发。",
         "scientificCritiqueZh": "忽视了 155 小时超长消除半衰期在每日连续给药下形成的强大时间低通滤波效应（稳态方差衰减系数 ~0.23，可将 78% 单日 IOV 压缩至 ~18–22% 平稳稳态）。",
         "crossFunctionalImpactZh": "主动放弃极具差异化潜力的口服重磅代谢赛道，错失巨大的非注射患者蓝海市场。"
       },
@@ -125,7 +125,7 @@
         "label": "方案 D：为了把绝对暴露再拉高 +18%，在 III 期方案与说明书中强制执行“≤50 mL 极少量水 + 餐前严格禁食等待 60 分钟”的极限生物利用度指令，并要求全部其他晨起口服药错开至少 2 小时",
         "summaryZh": "从因子设计研究中挑选吸收均值最高的一组条件锁定临床方案，追求理论极限生物利用度以节省多肽原料用量。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽在受控 I 期住院病房中 AUC 高出 18%，但在长达 52–78 周的门诊 III 期与上市后真实世界中，每天仅用 50 mL 水且空等 60 分钟吃早餐/喝咖啡以及把晨起降压/甲状腺药推迟 2 小时，会导致极高隐性违规率，反而使真实世界暴露与疗效低于 30 分钟方案！",
+        "regulatoryRiskZh": "虽在受控 I 期住院病房中 AUC 高出 18%，但在长达 52–78 周的门诊 III 期与上市后真实世界中，每天仅用 50 mL 水且空等 60 分钟吃早餐/喝咖啡以及把晨起降压/甲状腺药推迟 2 小时，会导致极高隐性违规率，反而使真实世界暴露与疗效低于 30 分钟方案。",
         "scientificCritiqueZh": "过度追求边际 +18% 理论均值而破坏临床生态依从性，错失 30 分钟 / 120 mL 这一暴露与依从性的帕累托最优拐点。",
         "crossFunctionalImpactZh": "在医生与患者端口碑显著劣于竞品（30 分钟规则），直接削弱商业处方份额。"
       }
@@ -137,7 +137,7 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 把进食情景和饮水假设分开",
-        "instructionZh": "载入本案参数。保留空腹片系数 1，低脂餐 0.65，高脂餐 0.35，下限 0.70。读两种餐食下的商业片暴露，并比较它们与下限的距离。仅将高脂餐倍数改为 0.10，表示另一种低输入假设。记录新读数并寻找饮水量和进食时间控件。",
+        "instructionZh": "载入本案参数。保留空腹片系数 1，低脂餐 0.65，高脂餐 0.35，下限 0.70。读两种餐食下的商业片暴露，并比较它们与下限的距离。只把高脂餐倍数调至 0.10，读取相对暴露。检查面板能否单独设置饮水量或服药与进食的间隔。",
         "takeawayZh": "相对暴露 0.10 表示参比的十分之一，不能把它读成绝对生物利用度 10%，也无法归因于某个饮水量。",
         "task": {
           "id": "C48-E1",
@@ -145,7 +145,7 @@
           "startZh": "载入本案参数。保留空腹片系数 1，低脂餐 0.65，高脂餐 0.35，下限 0.70。",
           "stepsZh": [
             "读两种餐食下的商业片暴露，并比较它们与下限的距离。",
-            "仅将高脂餐倍数改为 0.10，表示另一种低输入假设。记录新读数并寻找饮水量和进食时间控件。"
+            "只把高脂餐倍数调至 0.10，读取相对暴露。检查面板能否单独设置饮水量或服药与进食的间隔。"
           ],
           "checks": [
             {
@@ -259,7 +259,7 @@
       },
       {
         "stepTitle": "3. 完成 SNAC 促渗专属临床 DDI 评价（重点左甲状腺素与 PPI）",
-        "detailZh": "独立开展与左甲状腺素（评估胃通透性增加所致 AUC 升高，如 Rybelsus 约 +33%）、奥美拉唑（胃 pH 影响）、二甲双胍及华法林的临床 DDI 研究，在 USPI Section 7 给出明确监测与间隔建议。",
+        "detailZh": "口服司美格鲁肽与左甲状腺素合用时，总 T4 暴露比单用左甲状腺素时高约 33%。以此为线索，评估 PEP-801 与左甲状腺素、奥美拉唑、二甲双胍及华法林相互作用的可能性。根据研究结果在美国处方信息第 7 节拟定监测与给药间隔建议。",
         "deliverable": "SNAC Permeation-Enhancer Clinical DDI Package"
       }
     ],
@@ -345,11 +345,11 @@
         "stage": "Phase 1b / 2",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "真实监管先例：Rybelsus（口服司美格鲁肽 + 300 mg SNAC, NDA 213051, Sep 2019）绝对生物利用度仅 ~0.4%–1% 且单剂日间变异极高，凭借长达 ~1 周（~168 h）消除半衰期的 4–5 周稳态蓄积平抑机制成功把极高单剂变异转化为平稳稳态暴露，并在 USPI Section 2.1 确立了“空腹 + ≤4 oz (120 mL) 清水 + 餐前等待 ≥30 分钟”法定服药条件。",
-        "titleZh": "捍卫 0.7% 超低 F 管线存亡：155 h 长半衰期稳态方差衰减仿真与饮水/禁食多维矩阵锁定",
-        "titleEn": "Defending 0.7% Ultra-Low F Viability: 155 h Half-Life Variance Damping & Water/Fasting Matrix Lock",
-        "triggerContextZh": "PEP-801（4.3 kDa 酰化 GLP-1/GIP 口服多肽 + 300 mg SNAC 促渗片）Phase 1b 生物药剂学读出引发董事会地震：绝对口服生物利用度仅 0.7%，单剂个体内日间变异（WSV）高达 78%；更吓人的是，喝 240 mL 水暴露腰斩 45%，服药后只等 15 分钟进食暴露跌 38%，餐后服药直接归零（-92%）！多位资深小分子背景高管直言“F<1% 且 CV=78% 根本不可成药，建议立刻砍掉管线止损”。",
-        "downstreamCascadeZh": "若临床药理不能用定量方差衰减方程说服董事会“155 小时超长半衰期会通过 20–30 天连续日服把 78% 单剂吸收噪声奇迹般平滑至 <20% 稳态波动”，公司将亲手错杀一款价值百亿美元的口服减重/降糖超级重磅炸弹！",
+        "provenanceBasisZh": "Rybelsus（口服司美格鲁肽，NDA 213051，2019 年 9 月）原配方每片含 300 mg SNAC，绝对生物利用度约为 0.4%–1%。药物半衰期约 1 周（168 小时），每日给药约 4–5 周达到稳态，有助于减小随机日间波动。美国处方信息第 2.1 节要求晨起空腹、用不超过 4 液量盎司（约 120 mL）的清水送服，至少等 30 分钟再进食、饮用其他饮品或服用其他口服药。",
+        "titleZh": "生物利用度为 0.7% 时，155 小时半衰期能否减小稳态波动？空腹时长和饮水量有何影响？",
+        "titleEn": "Does a 155-hour half-life reduce steady-state variability at 0.7% bioavailability? Evaluate fasting time and water volume",
+        "triggerContextZh": "PEP-801 是一种分子量为 4.3 kDa 的酰化 GLP-1/GIP 双受体激动剂，每片含 300 mg SNAC。Ib 期研究中，绝对口服生物利用度为 0.7%，单次给药的个体内日间变异系数为 78%。与标准条件相比，用 240 mL 水送服、服药后仅等 15 分钟即进餐、早餐后服药时的暴露量分别降低 45%、38% 和 92%。这些结果是否足以支持终止开发？",
+        "downstreamCascadeZh": "若仅依据单次给药的变异判断长期疗效，可能过早终止开发。应评估半衰期为 155 小时、每日给药 20–30 天后，吸收变异系数为 78% 时的暴露波动是否能降至 20% 以下。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "CMC / Biopharmaceutics",
@@ -358,35 +358,35 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "当消除半衰期长达 155 小时（蓄积比 ~10×，每日新吸收仅占稳态体内总药量的 ~10%），单剂 78% 的剧烈日间吸收随机噪声（以及每周偶发 1 次漏服或未等满 30 分钟）在稳态下被平抑至多少？",
-          "clinicalBurdenSavedZh": "以稳态随机吸收方差衰减仿真（证明稳态日内/周间波动 <18%）一举挽救百亿管线免遭误杀，并将原本庞大的“饮水量 × 等待时间 × 食物”析因临床矩阵精准压缩为 1 项核心多臂交叉试验。",
-          "residualRiskZh": "尽管半衰期能完美平抑“随机日间噪声”，却绝对无法纠正“系统性每天违规（如每天餐后服药导致均值归零 -92%）”，因此必须在 USPI 强制确立清晰的晨起空腹服药指令。"
+          "questionAnsweredZh": "半衰期为 155 小时、每日给药一次时，简化模型的蓄积比约为 10，最新一剂约占稳态给药后体内药量的 10%。单次给药的吸收变异系数为 78%。每周偶尔漏服一次或服药后不足 30 分钟即进食，会怎样影响稳态暴露？",
+          "clinicalBurdenSavedZh": "用模拟检验稳态暴露的变异系数能否降至 18% 以下，再选择饮水量、等待时间和进食状态的关键组合，集中在一项多组交叉试验中考察。",
+          "residualRiskZh": "长半衰期可减弱随机日间波动。若每天都在早餐后服药，按本案假设，每剂带来的暴露量仍仅为参照条件的 8%。应在拟议的美国处方信息中写清晨起空腹服药方法。"
         },
         "miniDecision": {
-          "promptZh": "面对董事会以“F=0.7%、单剂 CV=78%、喝水腰斩 45%”为由拟终止 PEP-801 管线的生死抉择，临床药理应如何逆转战局？",
+          "promptZh": "PEP-801 的口服生物利用度为 0.7%，单剂个体内变异系数为 78%，用 240 mL 水送服时暴露量下降 45%。董事会考虑终止开发，临床药理团队应如何回应？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "呈交 155 h 长半衰期稳态方差衰减仿真（78%→18%）并锁“空腹+≤120 mL 清水+等 ≥30 min”规程，力保管线推进",
+              "label": "提交基于 155 小时半衰期的模拟，说明变异系数可从 78% 降至约 18%。建议继续开发，空腹用不超过 120 mL 清水送服，至少等 30 分钟再进食。",
               "verdict": "OPTIMAL",
-              "rationaleZh": "用严密的数学药理（稳态 CV ≈ CV_single / √(2·t1/2 / (τ·ln2))）彻底击碎传统短半衰期小分子偏见：单日仅贡献稳态总药库的 10%，偶然波动近乎无感；同时精准锁死胃部 SNAC 微环境局部高浓度窗口（≤120 mL 清水、空腹 ≥30 min），直通百亿市场。"
+              "rationaleZh": "假定每日吸收变异相互独立，按一阶消除近似，稳态 CV ≈ 单剂 CV × √[τ·ln 2/(2·t½)]。当 τ 为 24 小时、半衰期为 155 小时时，单剂 CV 为 78% 对应稳态 CV 约 18%。另需验证空腹用不超过 120 mL 清水送服、至少等 30 分钟再进食的可行性。"
             },
             {
               "id": "OPT_B",
-              "label": "赞同终止 PEP-801 管线及时止损，坚持认为口服多肽必须先通过全新机制把绝对生物利用度做到 >15% 方可进临床",
+              "label": "建议终止开发，认为口服多肽须先通过新机制将绝对生物利用度提高到 15% 以上才能进入临床试验。",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "4.3 kDa 口服多肽在胃肠道跨越蛋白酶降解与黏膜屏障的物理天花板决定了现阶段 F 仅 ~0.5%–2%，盲目苛求 >15% 将导致公司彻底缺席已由 Rybelsus 商业验证成功的口服多肽赛道。"
+              "rationaleZh": "对 4.3 kDa 的口服多肽而言，蛋白酶降解与黏膜通透性都会限制吸收。即使生物利用度仅为 0.5%–2%，也应结合可达到的暴露量、变异和耐受性判断可行性。没有依据将超过 15% 作为进入临床的通用条件。"
             },
             {
               "id": "OPT_C",
-              "label": "建议将每片促渗剂 SNAC 处方量由 300 mg 暴力翻倍至 900 mg，试图靠海量促渗剂强行抵消喝 240 mL 水的稀释损失",
+              "label": "将每片 SNAC 用量从 300 mg 增至 900 mg，试图抵消用 240 mL 水送服造成的稀释。",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "单日吞服 900 mg SNAC 不仅使片重暴涨至难以吞咽的巨片、引发严重胃黏膜刺激与恶心，更超出了既有 300 mg SNAC 长期人体与毒理安全边界。"
+              "rationaleZh": "从 300 mg 增至 900 mg 后，SNAC 用量为原来的 3 倍。片重增加可能影响吞咽，胃黏膜刺激和恶心风险需重新评估，不能直接沿用 300 mg 的长期安全性资料。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "构建含高个体内日间吸收变异（IOV_F = 78%）与偶发违规事件（如每周随机 1 天喝 240 mL 水或仅等 15 分钟）的 PopPK 稳态仿真（t1/2 = 155 h，QD 给药 12 周），量化稳态谷浓个体波动 CV ≤18% 且 HbA1c/体重疗效几乎零受损；在 Phase 2 严格统一“晨起空腹 + ≤4 oz (120 mL) 清水 + 餐前等 ≥30 分钟 + 不可掰碎”执行 SOP 并通过电子药盒追踪依从性。",
-        "crossFunctionalAlignmentZh": "向董事会与 Commercial 展示 Rybelsus（F ~0.4%–1%）成为数十亿美元重磅药的真实先例与稳态平稳曲线动画，彻底统一高管信心；与 Clinical Operations 制作极简图解患者晨起服药卡。",
+        "quantitativeDesignSpecZh": "设半衰期为 155 小时，吸收的个体内日间变异系数为 78%。用群体药代模型模拟每日一次、连续 12 周给药，并加入每周随机一天用 240 mL 水送服或仅等 15 分钟即进食的情景。检验稳态谷浓度的个体内变异系数能否控制在 18% 以内，另行评估 HbA1c 和体重。II 期统一要求晨起空腹、用不超过 4 液量盎司（约 120 mL）清水整片送服、至少等 30 分钟再进食，并用电子药盒记录开盒时间。",
+        "crossFunctionalAlignmentZh": "向董事会和商业团队展示口服司美格鲁肽（Rybelsus，生物利用度约 0.4%–1%）的先例及本案稳态模拟的结果与局限，并与临床运营团队制作图示服药卡。",
         "referenceAnchor": "Rybelsus (Oral Semaglutide, NDA 213051, Sep 2019) — F≈0.4–1%, 168 h t1/2 & USPI Sec 2.1"
       },
       {
@@ -394,11 +394,11 @@
         "stage": "Phase 2b / 3",
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "真实监管先例：Rybelsus（NDA 213051）临床 DDI 证实，SNAC 在胃部局部升高 pH 并瞬时改变胃黏膜通透性叠加多肽延迟胃排空，使晨起空腹合用的左甲状腺素（Levothyroxine）总暴露 AUC 升高 ~33%（FDA 在 USPI Section 7 要求监测甲状腺功能 TSH），同时须评估 SNAC 代谢物在肾损/肝损中的蓄积安全与对奥美拉唑（PPI）的影响。",
-        "titleZh": "SNAC 局部胃促渗“连带 DDI”排雷：左甲状腺素 +33% 增幅、晨起多片同服陷阱与抑酸剂核查",
-        "titleEn": "SNAC Local Permeation Bystander DDI: Levothyroxine (+33%), Multi-Tablet Co-Dosing & PPI Assessment",
-        "triggerContextZh": "PEP-801 进入 Phase 3 与 NDA 规划期，虽然多肽本身无任何 CYP 酶抑诱导，但每片所含 300 mg SNAC 会在胃黏膜微区瞬间中和胃酸并打开细胞膜流动性，引发三项独有的“促渗剂连带临床药理风险”：1）大量慢病患者同样习惯在晨起空腹吞服左甲状腺素（窄窗药，暴露 +33% 即可扰乱 TSH/诱发房颤）；2）若患者为了凑高剂量一次同时吞服两片低规格片（摄入 600 mg SNAC），吸收不仅不是 2 倍反而会因 SNAC 微环境改变发生严重非线性偏离；3）合用奥美拉唑（PPI）或胃炎黏膜病变会否干扰 SNAC 促渗机制？",
-        "downstreamCascadeZh": "若忽视 SNAC 独有的胃局部促渗 DDI 与“严禁两片低规格叠加替代一片高规格”铁律，不仅会在 NDA 审评中因左甲状腺素/PPI/SNAC 毒理数据不全被发补，上市后更可能因医生误开“2 片 7 mg 替代 1 片 14 mg”导致 SNAC 翻倍与暴露严重漂移！",
+        "provenanceBasisZh": "在口服司美格鲁肽（Rybelsus，NDA 213051）研究中，与单用左甲状腺素相比，两药合用时总甲状腺素（T4）暴露增加约 33%。左甲状腺素仅与 SNAC 合用时，总 T4 暴露未见改变。美国处方信息第 7.2 节建议对治疗窗窄或需要监测的口服药考虑加强临床或实验室监测。PEP-801 的相互作用仍需单独评估。",
+        "titleZh": "口服司美格鲁肽合用左甲状腺素时总 T4 暴露升高 33%，对 PEP-801 的研究设计有何启示？",
+        "titleEn": "What does the 33% increase in total T4 exposure with oral semaglutide and levothyroxine imply for interaction studies of PEP-801?",
+        "triggerContextZh": "PEP-801 即将进入 III 期。体外未见明显 CYP 抑制或诱导，每片含 300 mg SNAC。团队需评估三点。晨起同时服用左甲状腺素是否影响总 T4 暴露？两片低规格制剂含 600 mg SNAC，其暴露能否与一片高规格制剂相比？奥美拉唑或胃炎引起的胃内环境变化是否影响吸收？",
+        "downstreamCascadeZh": "若只考虑 CYP 介导的相互作用，可能遗漏给药条件对吸收的影响。两片 7 mg 与一片 14 mg 的活性成分总量相同，SNAC 总量却不同。申报前应评估相互作用与多片同服的风险，并明确不同规格的使用方法。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
           "CMC / Biopharmaceutics",
@@ -407,35 +407,35 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "利用胃局部微环境溶出-促渗模型结合临床探针，定量厘清 SNAC（300 mg 恒定处方量）对左甲状腺素、奥美拉唑及窄窗酸/碱合用药的局部通透增强边界，并证明所有商业规格均锁定“恒定 300 mg SNAC 单片服用”的生物药剂学铁律？",
-          "clinicalBurdenSavedZh": "精准锁定核心 3 项胃部 SNAC 特异临床试验（左甲状腺素、奥美拉唑、标准代表性口服药如二甲双胍/华法林/地高辛精简鸡尾酒），免除所有无关的 CYP 探针 DDI 试验，节省 >350 万美元。",
+          "questionAnsweredZh": "如何结合胃内溶出与吸收模型和临床数据，评估含 300 mg SNAC 的制剂与左甲状腺素、奥美拉唑等药物合用的风险，并判断是否有依据要求每次仅服一片？",
+          "clinicalBurdenSavedZh": "优先研究左甲状腺素、奥美拉唑及代表性口服药物组合（如二甲双胍、华法林和地高辛），再根据机制、体外结果和研究安全性判断能否合并试验或省去部分 CYP 探针研究。节省超过 350 万美元是项目估算。",
           "residualRiskZh": "部分老年患者合并慢性萎缩性胃炎、幽门螺杆菌感染或胃轻瘫，需在 Phase 3 稀疏 PK 中专门分析上消化道疾病亚群的稳态暴露是否出现系统性下降。"
         },
         "miniDecision": {
-          "promptZh": "面对 300 mg SNAC 引发的左甲状腺素暴露 +33%、抑酸剂交互及“多片低规格不可叠加”特性，Phase 3 与 NDA 临床药理应如何精准闭环？",
+          "promptZh": "口服司美格鲁肽与左甲状腺素合用时，总 T4 暴露增加约 33%。对于每片含 300 mg SNAC 的 PEP-801，III 期研究和 NDA 申报应如何评估合并用药、抑酸剂及多片同服的影响？",
           "options": [
             {
               "id": "OPT_A",
-              "label": "将 PEP-801 视同普通皮下注射多肽豁免全部口服合药 DDI（含左甲状腺素），并允许患者用 2 片低规格叠加凑高剂量",
+              "label": "按皮下注射多肽处理，豁免所有口服合用药的相互作用研究，包括左甲状腺素，并允许用两片低规格制剂合并给药。",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "完全忽略 300 mg SNAC 的胃部局部促渗“搭便车（Bystander）”效应与 SNAC/API 比例失衡风险，在 Rybelsus NDA 213051 已立规矩的前提下必遭 FDA 严厉发补。"
+              "rationaleZh": "皮下注射多肽的数据无法解答口服制剂在胃内的吸收问题。每片含 300 mg SNAC，多片同服会改变 SNAC 总量。Rybelsus（NDA 213051）的先例提示应研究这些问题，不能直接据此推断 PEP-801 的相互作用幅度。"
             },
             {
               "id": "OPT_B",
-              "label": "开展左甲状腺素/奥美拉唑等 SNAC DDI，全规格锁定 300 mg SNAC 单片并明确错峰 30 min",
+              "label": "研究左甲状腺素、奥美拉唑等药物的相互作用。所有规格每片均含 300 mg SNAC，每次仅服一片，与其他口服药间隔至少 30 分钟。",
               "verdict": "OPTIMAL",
-              "rationaleZh": "全面对标 Rybelsus 监管黄金标准：精准测试高风险晨起空腹药（左甲状腺素）与抑酸剂（奥美拉唑），用“餐前等 ≥30 分钟再服其他口服药”从物理时间上错开 SNAC 局部促渗窗口，同时以恒定 300 mg SNAC 单片铁律杜绝剂量换算差错。"
+              "rationaleZh": "研究左甲状腺素和奥美拉唑有助于区分合并用药和胃内 pH 变化的影响。可参考 Rybelsus 的给药方法，评估服药后等至少 30 分钟再服其他口服药的可行性。每次一片有助于保持 SNAC 用量为 300 mg，并减少规格换算差错。"
             },
             {
               "id": "OPT_C",
-              "label": "为彻底规避 SNAC 局部胃促渗引发的任何合药波动，在 USPI 中一刀切禁止所有服用左甲状腺素、PPI 与二甲双胍者使用",
+              "label": "在美国处方信息中禁止所有正在服用左甲状腺素、质子泵抑制剂或二甲双胍的患者使用该药。",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "二甲双胍、PPI 与左甲状腺素在 2 型糖尿病/肥胖人群中合并率极高，盲目禁忌将砍掉过半商业市场，完全没有必要。"
+              "rationaleZh": "这些药物在 2 型糖尿病或肥胖人群中较常用。应根据各项相互作用的幅度、临床后果及能否通过错开服药或监测降低风险，分别决定是否限制合用。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "开展 3 项精简健康人研究：1）PEP-801 稳态合并单剂左甲状腺素 600 µg（N=36，对比同时服 vs 间隔 30 分钟服，测总 T4 基线校正 AUC0-48h）；2）合并奥美拉唑 40 mg QD × 5d（N=32，测 PEP-801 与 SNAC PK）；3）合用二甲双胍/华法林/地高辛精简评估；全规格片剂（如 3/7/14 mg）固定每片含 300 mg SNAC 且开展 2×7 mg vs 1×14 mg 对比证实不可互换，明确写入 USPI Section 2.1。",
-        "crossFunctionalAlignmentZh": "与 CMC 确认所有规格片剂统一固定 300 mg SNAC 处方并在包装盒醒目印制“每次仅服一片，不可用两片低规格替代”；与内分泌专家对齐晨起左甲状腺素与 PEP-801 的错峰服药及 TSH 复查指引。",
+        "quantitativeDesignSpecZh": "拟在健康受试者中开展 3 项研究。第一项在 PEP-801 稳态下合用单次 600 µg 左甲状腺素（36 人），比较同时服用与间隔 30 分钟时经基线校正的总 T4 AUC₀–₄₈ₕ。第二项合用奥美拉唑 40 mg 每日一次、连续 5 天（32 人），测定 PEP-801 和 SNAC 的药代参数。第三项评估二甲双胍、华法林与地高辛。另比较两片 7 mg 与一片 14 mg 的暴露。所有规格每片均含 300 mg SNAC，拟据结果起草美国处方信息第 2.1 节。",
+        "crossFunctionalAlignmentZh": "与制剂团队确认各规格均含 300 mg SNAC。拟在包装上标明每次一片，不自行用两片低规格替代一片高规格。与内分泌科讨论左甲状腺素与 PEP-801 的服药间隔及复查促甲状腺激素（TSH）的条件。",
         "referenceAnchor": "Rybelsus NDA 213051 USPI Sections 2.1, 7 & 12.3 (Levothyroxine +33% AUC & Single-Tablet SNAC Rule)"
       },
       {
@@ -443,11 +443,11 @@
         "stage": "Post-Marketing",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "真实监管先例：Rybelsus 第二代优化处方（Formulation R2, 2024–2025 获批）通过改进片剂崩解与 SNAC 微环境释放使绝对口服生物利用度近乎翻倍（~0.4–1% → ~1–2%），以全新 1.5 mg、4 mg、9 mg 规格实现稳态生物等效于原一代 R1 的 3 mg、7 mg、14 mg 规格，由此引发了严苛的“稳态多剂量 BE 桥接 + 严防毫克对毫克误换（Medication Error）”人因与监管工程。",
-        "titleZh": "二代高吸收处方（R2，F 翻倍至 1.5%）升级桥接：半量新规格稳态 BE 与防误服人因工程",
-        "titleEn": "Next-Gen Formulation R2 (2× Bioavailability) Bridging: Half-Strength Steady-State BE & Medication-Error Prevention",
-        "triggerContextZh": "PEP-801 一代处方（R1：3/7/14 mg，F=0.7%）虽然成功获批，但因超低生物利用度消耗了海量昂贵固相合成多肽原料药（API 产能成为全球放量最大瓶颈！）。CMC 团队历时 2 年攻关成功研发出二代微环境优化处方 R2，将绝对生物利用度一举翻倍至 ~1.4%，使得“1.5 mg / 4 mg / 9 mg R2”即可达到与“3 mg / 7 mg / 14 mg R1”完全相同的稳态暴露，可将全球多肽 API 产能瞬间释放 2 倍！但如何做生物等效性桥接（单剂 CV=78% 做常规 BE 需 N>300！）以及如何应对 FDA 对两代不同毫克规格并行过渡期极高用药差错（Medication Error）的严厉质疑？",
-        "downstreamCascadeZh": "若用单剂常规交叉 BE 桥接 R2 vs R1，78% 的单剂个体内变异将直接把试验推向灾难性失败或 N>350 的天文预算；而若忽略过渡期药房/患者误把 9 mg R2 当作 7 mg R1 或用 14 mg R1 混换 9 mg R2 的人因安全，FDA DMEPA（用药差错预防部）将直接否决 R2 上市！",
+        "provenanceBasisZh": "口服司美格鲁肽的原配方 R1 有 3、7、14 mg 三种规格，改良配方 R2 有 1.5、4、9 mg 三种规格。估计的绝对生物利用度分别约为 0.4%–1% 和 1%–2%。结合 2024–2025 年的审评背景，讨论如何用多剂量稳态数据桥接，并防止按相同毫克数互换两种配方。",
+        "titleZh": "R2 低规格制剂如何通过稳态生物等效性与人因研究桥接？",
+        "titleEn": "Bridging lower tablet strengths of R2 using steady-state bioequivalence and human factors studies",
+        "triggerContextZh": "在本案中，PEP-801 的 R1 规格为 3、7 和 14 mg，绝对生物利用度为 0.7%。原料药产能有限，团队开发了 R2（1.5、4 和 9 mg），单剂研究估计其生物利用度约为 1.4%。如何验证对应规格的稳态暴露具有可比性？单剂个体内变异系数为 78%，如何设计桥接研究并减少两代产品并存时的用药差错？",
+        "downstreamCascadeZh": "单次给药的个体内变异系数为 78%。常规交叉试验可能需要超过 350 人，还要评估药房和患者在两种规格体系间换药出错的风险，例如误将 9 mg R2 当作 7 mg R1。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
           "Biostatistics",
@@ -457,7 +457,7 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "利用 155 h 半衰期稳态方差衰减特性，将 R2（9 mg）vs R1（14 mg）的桥接改为“多剂量稳态平行/重复设计”可将表观 PK 变异从 78% 骤降至 ~25%，把关键 BE 样本量压缩多少？",
-          "clinicalBurdenSavedZh": "以多剂量稳态 PK BE 桥接设计（直接利用稳态低变异特性），彻底豁免针对 R2 重做耗时 3 年、耗资 1.5 亿美元的 Phase 3 临床疗效试验，将多肽原料药产能翻倍提前 2.5 年兑现！",
+          "clinicalBurdenSavedZh": "若稳态变异较低且监管机构认可桥接证据，可能无需重做为期 3 年、预算 1.5 亿美元的 III 期试验。原料药产能翻倍可提前 2.5 年实现是本项目的假设。",
           "residualRiskZh": "多剂量稳态交叉洗脱期因 t1/2 = 155 h 需长达 6 周洗脱，因此常采用稳态平行分组或长洗脱两周期设计，必须精确平衡平行组个体间变异与长周期脱落率。"
         },
         "miniDecision": {
@@ -467,23 +467,23 @@
               "id": "OPT_A",
               "label": "按传统小分子速释片套路开展单剂量 2×2 交叉空腹 BE 试验（N=40），直接头对头对比 9 mg R2 与 14 mg R1 暴露",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "在单剂个体内 CV = 78% 的极端高变异下，N=40 单剂 2×2 交叉的把握度几乎为零（<10%），注定惨败；且未能利用稳态蓄积平抑变异的天然优势。"
+              "rationaleZh": "单次给药的个体内变异系数为 78%。按本案假设，40 人的单剂 2×2 交叉试验把握度不足 10%。应核对真实比值假设和方差估计，再与稳态设计比较。"
             },
             {
               "id": "OPT_B",
               "label": "放弃以 PK 桥接实现快速上市，直接启动一项为期 26 周、N=800 的 2 型糖尿病 HbA1c 非劣效 III 期临床注册 R2",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "耗资数千万美元并延误 API 产能释放 2 年以上；参照 Rybelsus R2（2024–2025）成功先例，稳态 PK 生物等效性桥接本身即可充分免除重做大型临床疗效试验。"
+              "rationaleZh": "重做疗效试验可能增加数千万美元的成本，推迟产能释放两年以上。可参考口服司美格鲁肽的先例，先评估稳态生物等效性、制剂差异与用药安全资料能否支持桥接。"
             },
             {
               "id": "OPT_C",
               "label": "借稳态方差衰减开展多剂量稳态 BE（9 mg R2 vs 14 mg R1），联手 DMEPA 严防误换",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美复刻 Rybelsus R2（1.5/4/9 mg 稳态 BE 桥接 3/7/14 mg R1）行业里程碑战略：借稳态低变异高效免除 III 期重做，并前置封堵 FDA DMEPA 最警惕的“非毫克对毫克互换”用药差错红线。"
+              "rationaleZh": "参考 Rybelsus 的稳态生物等效性研究，评估 R2（1.5/4/9 mg）与 R1（3/7/14 mg）对应规格能否桥接。稳态变异降低有助于评估是否需要重做 III 期试验。为降低 DMEPA 关注的用药差错风险，应明确两种制剂不可按相同毫克数互换。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "采用开放标签、多剂量稳态平行组（或 5 周洗脱 2 周期）BE 桥接（总 N≈160–190，4 周滴定至稳态 9 mg R2 vs 14 mg R1，第 10 周密集采血 0–24h 评估 AUC0-24,ss 与 Cmax,ss 的 90% CI 落在 80%–125%）；同步执行 FDA DMEPA 模拟药房/患者换药人因工程测试（验证 1.5/4/9 mg 与 3/7/14 mg 零混换误服率 >98%）。",
+        "quantitativeDesignSpecZh": "拟用开放标签、多剂量稳态平行组试验比较 9 mg R2 与 14 mg R1，或考虑两周期交叉设计并评估 5 周洗脱期是否充分。总样本量约 160–190 人，前 4 周滴定，第 10 周密集采集给药后 0–24 小时的样本。分别检验稳态 AUC₀–₂₄ 和 Cmax 的几何均值比的 90% 置信区间是否落在 80%–125% 内。另模拟配药和换药，考察 R2（1.5/4/9 mg）与 R1（3/7/14 mg）正确选择率能否超过 98%。",
         "crossFunctionalAlignmentZh": "提前与 FDA OCP 与 DMEPA 召开联合 Type B 会议锁定稳态 BE 终点与双代过渡期包装差异化方案；与 Global Supply Chain 规划 6 个月内完成 R1 向 R2 市场有序切换避免双规格长期并存。",
         "referenceAnchor": "Rybelsus Formulation R2 Approval (1.5 / 4 / 9 mg Bioequivalent to 3 / 7 / 14 mg R1, 2024–2025)"
       },
@@ -492,9 +492,9 @@
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于含 300 mg 新型口服促渗剂（SNAC，属非传统药用辅料/Novel Excipient）口服多肽在 FDA、EMA 与 PMDA 全球同步申报时，审评机构对“促渗剂 SNAC 自身及其主要葡萄糖醛酸/羟基代谢物在重度肾损与中重度肝损中的蓄积安全性”高频重点审查的真实药理特点推导。",
-        "titleZh": "超越主药看辅料：300 mg 促渗剂 SNAC 代谢物在重度肝肾损伤中的蓄积安全与全球申报闭环",
-        "titleEn": "Beyond the API: 300 mg SNAC Excipient Metabolite Accumulation in Severe Renal/Hepatic Impairment",
+        "provenanceBasisZh": "本练习设想每片含 300 mg SNAC 的口服多肽拟在美国、欧洲和日本申报。请分别评估重度肾功能不全和中重度肝功能不全时，SNAC 及其葡萄糖醛酸结合物和羟基代谢物的蓄积风险。",
+        "titleZh": "重度肝肾功能不全时，300 mg SNAC 的代谢物是否可能蓄积？",
+        "titleEn": "Assessing metabolite accumulation from 300 mg of SNAC in severe hepatic or renal impairment",
         "triggerContextZh": "NDA 审评筹备中，团队已自信确认 4.3 kDa 多肽主药经全身蛋白水解代谢、肝肾损伤对主药 PK 毫无影响；但毒理与 DMPK 团队在 Pre-NDA 审计时突然拉响警报：每片伴随的 300 mg SNAC 属于高剂量小分子新型促渗剂，经肝脏葡萄糖醛酸化与 β-氧化代谢后主要经肾脏排泄！在重度肾损（eGFR <30 mL/min）与中重度肝损（Child-Pugh B/C）患者中，虽然多肽主药暴露未变，但 SNAC 及其极性代谢物的稳态 AUC 却可能飙升 3–5 倍！",
         "downstreamCascadeZh": "若在肝肾损专研试验的生物分析计划中只测了多肽主药浓度而漏测 300 mg SNAC 原形及其主要人体循环代谢物，FDA 非临床/临药联合审评将直接质疑“每日 300 mg SNAC 在重度肾损长期连服数年的毒理安全窗”，可能被迫在重度肾损/肝损挂上禁用警示或触发上市后补测 PMR。",
         "involvedGroups": [
@@ -557,8 +557,8 @@
       {
         "pillar": "PBPK",
         "decisionQuestionZh": "刻画胃部局部片剂崩解、300 mg SNAC 局部 pH 缓冲与短暂黏膜促渗时间窗（0–30 min），指导左甲状腺素错峰间隔与筛选真正需要临床验证的胃部合用药 DDI。",
-        "clinicalBurdenReducedZh": "免除全部无关 CYP 酶/转运体临床 DDI，仅聚焦左甲状腺素、奥美拉唑与精简窄窗探针共 3 项精准试验，节省 >350 万美元。",
-        "dataInputsAndAssumptionsZh": "胃液稀释体积（120 vs 240 mL）、SNAC 局部溶出扩散动力学、胃排空速率及左甲状腺素实测 +33% 校准数据。",
+        "clinicalBurdenReducedZh": "根据机制和体外数据判断是否需要 CYP 与转运体探针研究，优先评估左甲状腺素、奥美拉唑等合用药。项目预计精简为 3 项研究可节省超过 350 万美元，实际能否精简取决于证据。",
+        "dataInputsAndAssumptionsZh": "模型输入包括 120 mL 与 240 mL 两种饮水量、SNAC 局部溶出与扩散以及胃排空速率。口服司美格鲁肽与左甲状腺素合用时总 T4 暴露增加 33%，可作为外部参照。",
         "ichM15CredibilityRiskZh": "高风险：SNAC 胃黏膜局部瞬时促渗属于非经典主动机制，体外-体内定量外推尚不成熟，仅作机制辅助与试验设计指导，关键标签声明必须依赖临床实测锚定。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
       }
@@ -568,8 +568,8 @@
         "agency": "FDA CDER / OCE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Given the ultra-low absolute bioavailability (0.7%), 78% single-dose intra-subject variability, and 92% exposure loss in the fed state, justify that real-world patients with imperfect adherence to the '≤120 mL water and ≥30 min post-dose fast' rule will maintain consistent therapeutic efficacy.",
-        "reviewerConcernZh": "FDA 临床药理与内分泌审评官高度担忧真实世界患者难以天天严守严苛的晨起饮水与空腹等待规定，导致大量患者出现“零吸收治疗失败”。",
-        "rebuttalStrategyZh": "呈报双重硬证据：1）155 小时超长半衰期稳态仿真证明，偶发 1–2 天/周饮水超量（240 mL）或仅等 15 分钟仅令稳态暴露轻微波动 <10%–12%，对 HbA1c 与体重控制毫无临床损失；2）Phase 3 真实世界门诊队列（N>1,500，无强制住院监督）仅凭标准患者用药指导即取得了与注射竞品媲美的 HbA1c/减重疗效与可控个体暴露分布；同步将清晰精确的服药规程写入 USPI Section 2.1（对标 Rybelsus）。",
+        "reviewerConcernZh": "实际用药时，患者可能难以每天遵守晨起饮水量和空腹等待时间的要求。在这些情况下，暴露下降的频率与幅度是否足以影响疗效？",
+        "rebuttalStrategyZh": "区分偶发偏差与每天餐后给药。按 155 小时半衰期模拟每周有 1–2 天用 240 mL 水送服或仅等 15 分钟即进餐，核查稳态暴露变化是否在预估的 10%–12% 以内。另用 III 期门诊队列（超过 1,500 人）评估 HbA1c、体重和暴露分布。参考 Rybelsus 的写法，在美国处方信息第 2.1 节列明服药步骤。",
         "fallbackPlanZh": "配合 FDA 要求在用药指南（Medication Guide）首页以醒目图文三步法标注“空腹 + ≤4 oz 清水 + 等 30 分钟”，并承诺监测上市后真实世界依从性。"
       },
       {
@@ -592,7 +592,7 @@
     "studyDesignBlueprint": {
       "studyTitle": "PEP-801-CP09: Open-Label, Parallel-Group Multi-Dose Steady-State PK Bioequivalence Bridging Study of Next-Gen Formulation R2 (9 mg) vs Approved Formulation R1 (14 mg) in Healthy/Overweight Adults",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "借 155 小时超长半衰期稳态方差衰减效应（将 78% 单剂变异压低至 ~25%），以多剂量稳态 PK 生物等效性（80%–125%）一举完成二代高吸收处方 R2（1.5/4/9 mg）对一代 R1（3/7/14 mg）的注册桥接，彻底免除重做大型临床疗效 III 期。",
+      "objectiveZh": "评估半衰期为 155 小时时，单剂变异系数 78% 能否在稳态降至约 25%。比较高吸收配方 R2（1.5/4/9 mg）与 R1（3/7/14 mg）的多剂量稳态药代动力学生物等效性（80%–125%），判断能否据此桥接而免于重做 III 期试验。",
       "designSummaryZh": "多中心、开放标签、随机（1:1）、多剂量平行分组稳态 BE 研究：采用标准 4 周缓慢滴定（R2: 1.5→4→9 mg QD；R1: 3→7→14 mg QD，每 4 周升阶）并在顶量维持 6 周达完全稳态（总疗程 14 周），严格执行“晨起空腹 + ≤120 mL 清水 + 等 ≥30 分钟”标准给药。",
       "cohortsAndSampleSizeZh": "总样本量 N=180 例健康/超重成人（每组 90 例，按性别与 BMI 分层，确保每组 ≥80 例完成第 14 周稳态评估）；按稳态平行组个体间 CV≈26%、预期 GMR=0.98–1.02 计算，提供 >90% 把握度使 AUC0-24,ss 与 Cmax,ss 90% CI 稳落 80%–125%。",
       "pkSamplingAndBioanalysisZh": "第 14 周最后 24 小时密集采样（给药前及给药后 0.5、1、1.5、2、3、4、6、8、12、16、24 h，同步追踪第 12–14 周连续 3 周谷浓确证已达平台稳态）；经验证 LC-MS/MS 盲法同步测定 PEP-801 多肽与 SNAC 原形/代谢物浓度。",

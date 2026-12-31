@@ -2,9 +2,9 @@
   "id": "C106",
   "order": 106,
   "wave": 14,
-  "titleZh": "一房室 vs 二房室识别、有效半衰期（t1/2,eff）与稳态蓄积因子 R_ac 实操",
-  "titleEn": "One- vs Two-Compartment PK Identification, Effective Half-Life (t1/2,eff), and Steady-State Accumulation Ratio (R_ac)",
-  "subtitleZh": "自免 IgG1 单抗 CMP-106 刚完成单次静脉给药 Phase 1 试验，半对数浓度曲线呈现经典的「早期快速分布下降（α 相初步估计 t1/2 = 1.8 天）+ 晚期缓慢终末消除（β 相 t1/2 = 22 天）」双指数形态！临床团队却直接拿 22 天终末半衰期套用一房室公式，误判 Q2W 给药会产生近 3 倍峰浓蓄积而否决负荷剂量——如何用二房室结构识别、有效半衰期 t1/2,eff 与精准 R_ac 还原真实达稳轨迹？",
+  "titleZh": "一房室与二房室模型下的有效半衰期和稳态蓄积",
+  "titleEn": "Effective half-life and steady-state accumulation in one- and two-compartment models",
+  "subtitleZh": "IgG1 单抗 CMP-106 单次静脉给药后，分布相与终末相的半衰期分别约为 1.8 天和 22 天。团队将 22 天代入一房室模型，预测每两周给药一次时稳态峰浓度接近首次给药的 3 倍，因而否决了负荷剂量。这个判断成立吗？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的自免单抗 CMP-106 及其一房室/二房室误判与蓄积比校准情景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "能够在半对数浓度-时间图及残差图上迅速识别一房室（单指数直线）与二房室（分布 α 相 + 消除 β 相双指数折线）的结构差异，并理解 IgG 单抗为何天然呈现双房室分布（中央血浆 V1 ≈ 3.2 L 与外周间质 V2 ≈ 2.9 L）。",
-    "深刻区分「终末半衰期（t1/2,β）」与「有效/操作半衰期（t1/2,eff）」的本质区别，理解为何二房室药物的真实稳态蓄积因子 R_ac（尤其是 R_ac,Cmax）远低于仅凭 t1/2,β 按一房室公式算出的高估值。",
-    "学会基于二房室模拟与有效半衰期精确测算多剂量达稳时间、峰谷比（Cmax/Ctrough）及首剂负荷剂量（Loading Dose），避免因错用一房室假设而选错 Phase 1b/2 给药方案。"
+    "利用半对数浓度–时间图和残差图区分单指数下降与先快速分布、后缓慢消除的双相过程。结合血浆（V1 ≈ 3.2 L）和组织间液（V2 ≈ 2.9 L）解释 IgG 单抗的浓度变化。",
+    "区分终末半衰期与按特定暴露指标定义的有效半衰期，解释为何将终末半衰期代入一房室公式可能高估蓄积，尤其是峰浓度（Cmax）的蓄积。",
+    "用二房室模型模拟 Phase 1b/2 候选方案，比较达稳时间、峰谷比（Cmax/Ctrough）和负荷剂量。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Mon 10:00 AM EST • Phase 1b Regimen Selection",
     "urgencyTag": "Regimen & Loading Dose Decision",
     "bodyEn": "Team,\n\nWe need to finalize the Phase 1b/2 dosing regimen for CMP-106 (humanized IgG1 mAb against an autoimmune cytokine receptor) in moderate-to-severe atopic dermatitis patients before Friday's protocol lock.\n\nFrom our Phase 1 single-dose IV study (200 mg): plasma concentrations dropped rapidly by ~45% during the first 4 days (apparent alpha t1/2 = 1.8 days), followed by a slow log-linear terminal phase from Day 7 to Day 84 with terminal t1/2,beta = 22.0 days (CL = 0.20 L/day, V1 = 3.2 L, V2 = 2.9 L, Q = 0.75 L/day).\n\nHere is our internal conflict:\n1. One group plugged terminal t1/2 = 22 days into the simple 1-compartment accumulation formula R_ac = 1 / (1 - exp(-ln(2)/22 * 14)) = 2.80x. They argue that 200 mg Q2W will accumulate nearly 3-fold at Cmax (threatening our infusion safety margin) AND will take 110 days (16 weeks) to reach steady state — yet they still oppose a loading dose out of Cmax fear!\n2. Meanwhile, our target trough threshold for clinical efficacy is Ctrough >= 35 ug/mL by Week 4 to beat competitor onset speed. Without a loading dose, 200 mg Q2W only reaches ~24 ug/mL at Week 2.\n\nCan Clinical Pharmacology clarify why 1-CMT and 2-CMT disagree so drastically, compute the true effective half-life and accumulation ratios for Cmax/AUC/Ctrough, and recommend an optimal Q2W or Q4W + loading dose regimen?",
-    "walkthroughZh": "自免 IgG1 单抗 CMP-106 即将敲定 Phase 1b/2 给药方案，团队却被一房室与二房室的蓄积算术绕晕了！单次静脉给药 200 mg 后，前 4 天血药浓度因为快速向组织间质分布（V1 = 3.2 L → V2 = 2.9 L）骤降约 45%，第 7 天起才进入平缓的终末消除相（t1/2,β = 22 天）。有人直接把 22 天塞进一房室蓄积公式，算出 Q2W 蓄积比高达 2.80 倍，既担心峰浓 Cmax 暴涨 2.8 倍不敢给负荷剂量，又愁达稳要拖满 16 周！殊不知对二房室单抗而言，早期分布相贡献了大量单次 AUC 与峰浓回落：其真实有效半衰期 t1/2,eff 仅约 15–16 天，Q2W 真实 AUC 蓄积约 2.1×、而峰浓 Cmax 蓄积仅约 1.55×！只要用二房室模型拆清真相，既可放心给予 400 mg 负荷剂量让第 2 周谷浓直冲疗效线，又能顺带评估 400 mg Q4W 便利方案！",
+    "walkthroughZh": "团队正为治疗自身免疫病的 IgG1 单抗 CMP-106 设计 Phase 1b/2 给药方案。单次静脉给药 200 mg 后，药物由血浆（V1 = 3.2 L）向组织间质（V2 = 2.9 L）分布，前 4 天血浆浓度下降约 45%。第 7 天左右开始显现的终末相半衰期初估为 22 天。将 22 天代入一房室公式，每两周给药一次（Q2W）的蓄积比为 2.80。峰浓度也会达到首剂的 2.8 倍吗？达到稳态需要 16 周吗？二房室初步分析估计有效半衰期为 15–16 天，Q2W 的 AUC 和峰浓度蓄积比分别为 2.1 和 1.55。请用拟合参数复核这些初步估计，评估 400 mg 负荷剂量能否满足第 2 周谷浓度目标，并比较每 4 周给药 400 mg 的方案。",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -79,7 +79,7 @@
         "quoteEn": "If we miss our Week 4 efficacy separation against placebo because steady state takes 16 weeks, investors will walk away. But I cannot risk doubling Cmax past our safety margin either!",
         "subtextZh": "临床 MD 迫切希望第 4 周即实现快速起效，但被错误算出的 2.8× 峰浓蓄积吓住了。",
         "validConcernZh": "快速临床起效（Week 4 EASI/症状改善）与守住 Cmax 安全红线都是成败关键。",
-        "blindSpotZh": "用终末相预测整个峰浓蓄积会高估本案的结果。二房室瞬时输入模型下，200 mg Q2W 的稳态峰浓蓄积约为 1.86 倍。另须对 400 mg 负荷和反复 400 mg 给药分别计算。"
+        "blindSpotZh": "本案只用终末相预测会高估峰浓度蓄积。在二房室瞬时输入模型下，200 mg Q2W 的稳态峰浓度蓄积比约 1.86。400 mg 负荷和反复 400 mg 给药需分别计算。"
       },
       {
         "group": "Preclinical / DMPK / Tox",
@@ -248,7 +248,7 @@
         "title": "基于稳态 AUC 蓄积比反推的有效半衰期（t1/2,eff）与不同指标的 R_ac",
         "latex": "R_{\\text{ac,AUC}} = \\frac{\\text{AUC}_{\\tau,\\text{ss}}}{\\text{AUC}_{0-\\tau,1}}, \\qquad t_{1/2,\\text{eff}} = \\frac{\\ln(2) \\cdot \\tau}{\\ln\\!\\left(\\frac{R_{\\text{ac,AUC}}}{R_{\\text{ac,AUC}} - 1}\\right)}, \\qquad R_{\\text{ac},C_{\\max}} < R_{\\text{ac,AUC}} < R_{\\text{ac},C_{\\text{trough}}}",
         "variablesZh": [
-          "R_{\\text{ac,AUC}}：稳态一个给药间隔内的 AUC 与首剂同间隔 AUC 之比，精准反映真实多剂量暴露蓄积倍数",
+          "R_{\\text{ac,AUC}}：稳态一个给药间隔内的 AUC 与首剂同一时间范围内 AUC 的比值，用于描述按 AUC 衡量的暴露蓄积。",
           "t_{1/2,\\text{eff}}：本例用给定间隔下的 AUC 蓄积比反推单指数等效半衰期。更改指标或给药间隔会改变估计，不能直接等同于按峰浓倍增定义的操作半衰期。",
           "R_{\\text{ac},C_{\\max}} < R_{\\text{ac,AUC}} < R_{\\text{ac},C_{\\text{trough}}}：本例线性双指数、瞬时静脉输入且系数为正时的比较，不能直接套用于其他给药途径或非线性模型"
         ],
@@ -258,7 +258,7 @@
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "一房室 vs 二房室单抗多剂量蓄积（R_ac,Cmax / R_ac,AUC / R_ac,Ctrough）与有效半衰期精准模拟 R 脚本",
+        "title": "用 R 模拟一房室与二房室单抗多次给药后的蓄积（R_ac,Cmax / R_ac,AUC / R_ac,Ctrough）及有效半衰期",
         "purposeZh": "解析计算 CMP-106 二房室单次与稳态曲线，对比 1-CMT 误算与 2-CMT 真实有效半衰期及负荷剂量（400 mg + 200 mg Q2W）达稳表现。",
         "code": "# 1-CMT vs 2-CMT Bi-Exponential mAb Accumulation & Effective Half-Life Verification\n# Asset CMP-106: CL=0.20 L/d, V1=3.2 L, Q=0.75 L/d, V2=2.9 L, Dose=200 mg, tau=14 d\n\nCL <- 0.20; V1 <- 3.2; Q <- 0.75; V2 <- 2.9\ndose <- 200; tau <- 14\n\n# 1. Exact 2-CMT Macro-Constants (alpha, beta, A, B)\nk10 <- CL / V1; k12 <- Q / V1; k21 <- Q / V2\nsum_k <- k10 + k12 + k21\nprod_k <- k10 * k21\nalpha <- 0.5 * (sum_k + sqrt(sum_k^2 - 4 * prod_k))\nbeta  <- 0.5 * (sum_k - sqrt(sum_k^2 - 4 * prod_k))\nA <- (dose / V1) * (alpha - k21) / (alpha - beta)\nB <- (dose / V1) * (k21 - beta)  / (alpha - beta)\n\nt12_alpha <- log(2) / alpha\nt12_beta  <- log(2) / beta\n\n# 2. First-Dose vs Steady-State Metrics (Superposition Principle)\ncmax_d1   <- A + B\nctrough_d1 <- A * exp(-alpha * tau) + B * exp(-beta * tau)\nauc_d1_tau <- (A / alpha) * (1 - exp(-alpha * tau)) + (B / beta) * (1 - exp(-beta * tau))\n\ncmax_ss    <- A / (1 - exp(-alpha * tau)) + B / (1 - exp(-beta * tau))\nctrough_ss <- A * exp(-alpha * tau) / (1 - exp(-alpha * tau)) +\n              B * exp(-beta * tau)  / (1 - exp(-beta * tau))\nauc_ss_tau <- A / alpha + B / beta  # equals Dose / CL = 1000 ug*day/mL\n\n# 3. True 2-CMT Accumulation Ratios & Effective Half-Life vs Naive 1-CMT Formula\nrac_cmax    <- cmax_ss / cmax_d1\nrac_auc     <- auc_ss_tau / auc_d1_tau\nrac_ctrough <- ctrough_ss / ctrough_d1\nt12_eff     <- log(2) * tau / log(rac_auc / (rac_auc - 1))\nrac_naive_1cmt <- 1 / (1 - exp(-beta * tau))\n\ncat(sprintf('t1/2_alpha = %.2f d | t1/2_beta = %.2f d | Effective t1/2_eff = %.2f d\\n',\n            t12_alpha, t12_beta, t12_eff))\ncat(sprintf('Naive 1-CMT R_ac = %.2fx (OVERESTIMATES Cmax!)\\n', rac_naive_1cmt))\ncat(sprintf('True 2-CMT R_ac: Cmax=%.2fx | AUC=%.2fx | Ctrough=%.2fx\\n',\n            rac_cmax, rac_auc, rac_ctrough))\ncat(sprintf('200 mg Q2W: Cmax_ss=%.1f ug/mL | Ctrough_ss=%.1f ug/mL | 400 mg Load Cmax=%.1f ug/mL\\n',\n            cmax_ss, ctrough_ss, 2 * cmax_d1))"
       }
@@ -333,8 +333,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于单抗临床开发中皮下注射（SC）吸收速率常数 ka 掩盖快速 α 分布相的常见模型识别情景（参考 FDA 2022 PopPK 指南与 Dupilumab 审评经验）。",
-        "titleZh": "Phase 1b 引入皮下注射（SC）队列后，吸收相掩盖了 α 分布相，单凭 SC 数据拟合不出二房室",
-        "titleEn": "Subcutaneous Absorption Phase Masks Alpha Distribution Phase in Standalone SC PopPK",
+        "titleZh": "皮下吸收为何可能掩盖早期分布并影响二房室模型的识别？",
+        "titleEn": "Why SC absorption can mask early distribution and limit identification of a two-compartment model in phase 1b",
         "triggerContextZh": "为提升自免患者居家依从性，Phase 1b 同步开启了皮下注射（SC）制剂臂（ka ≈ 0.25 day⁻¹，Tmax ≈ 5–6 天）。独立用 SC 数据拟合时，因为皮下缓慢吸收时间（5–6 天）恰好覆盖了静脉给药前 4 天的 α 分布相，二房室参数 Q 与 V2 完全不收敛！团队争论是否直接把全项目 PopPK 降级成一房室模型。",
         "downstreamCascadeZh": "若丢弃 Phase 1 静脉数据强行退化为纯 SC 一房室模型，一旦后续需要评估静脉负荷剂量、低剂量 TMDD 或高体重患者峰值暴露，模型将丧失外推能力。",
         "involvedGroups": [
@@ -381,8 +381,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于单抗 Phase 2 改频（Q2W → Q4W）桥接中低谷浓突破疗效底线与高体重患者暴露衰减的真实临床药理挑战（参考 Pembrolizumab Q6W 桥接先例）。",
-        "titleZh": "400 mg Q4W 便利方案在 >100 kg 重体重患者中第 4 周谷浓跌破 35 μg/mL 疗效下限",
-        "titleEn": "400 mg Q4W Convenience Regimen Drops Trough Below 35 ug/mL Efficacy Floor in >100 kg Patients",
+        "titleZh": "每 4 周给药 400 mg，体重超过 100 kg 者第 4 周谷浓度低于 35 µg/mL 的原因",
+        "titleEn": "Week 4 troughs fall below 35 µg/mL with 400 mg Q4W in patients weighing >100 kg",
         "triggerContextZh": "尽管 400 mg Q4W 在 75 kg 典型患者中与 200 mg Q2W 完美匹配日均暴露 Cavg，但将二房室模型叠加上体重异速效应（CL ∝ WT^0.75、V ∝ WT^1.0）后发现：对于 >100 kg 重体重自免患者，400 mg Q4W 末段谷浓跌至 26 μg/mL（比 35 μg/mL 疗效底线低 25%），而 200 mg Q2W 仍稳居 37 μg/mL 之上。",
         "downstreamCascadeZh": "若未提前排查极端体重亚群的谷浓失守而盲目用单一固定剂量 400 mg Q4W 进入 Phase 3，肥胖/重体重患者将在第 3–4 周出现症状反跳（End-of-Dosing-Interval Wearing-Off）。",
         "involvedGroups": [
@@ -393,7 +393,7 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在 45–130 kg 全患者体重谱中，固定剂量 Q4W vs 固定剂量 Q2W vs 体重分层给药（如 <90 kg 用 Q4W、≥90 kg 用 Q2W）的谷浓达标率各是多少？",
-          "clinicalBurdenSavedZh": "以虚拟人群模拟精准评估疗效达标率，避免 Phase 3 入组数百人后才暴露重体重亚群疗效折损。",
+          "clinicalBurdenSavedZh": "在 3 期数百人入组前，利用虚拟人群模拟估计疗效达标率，识别高体重患者暴露不足和获益下降的可能性。",
           "residualRiskZh": "须验证 35 μg/mL 谷浓阈值在 Phase 2 真实临床终点 E-R 曲线中的斜率陡峭度。"
         },
         "miniDecision": {
@@ -429,8 +429,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于单抗临床试验中低剂量或抗药抗体（ADA）引发额外非线性清除通道导致半衰期缩短的常见机理（参考 FDA 2019 免疫原性指南）。",
-        "titleZh": "Phase 1b 第 8 周有 12% 患者谷浓骤降 70%，究竟是二房室参数漂移还是 ADA 介导清除加速？",
-        "titleEn": "Abrupt 70% Trough Drop at Week 8 in 12% of Patients: Structural Drift vs ADA-Mediated Clearance",
+        "titleZh": "第 8 周有 12% 的患者谷浓度下降 70%，如何评估房室模型参数的变化？",
+        "titleEn": "Troughs drop 70% in 12% of patients by week 8. Assess changing compartment parameters and ADA-mediated clearance",
         "triggerContextZh": "在 Phase 1b 200 mg Q2W 队列中，大部分患者稳态谷浓稳定在 45–55 μg/mL，但有 12% 的患者在第 6–8 周谷浓突然断崖式下跌至 <12 μg/mL，同时表观有效半衰期缩短至 5 天。如果直接把这些患者混进线性二房室模型拟合，CL 变异度（IIV）飙升至 68%！",
         "downstreamCascadeZh": "若未将免疫原性（ADA 滴度）纳入协变量剥离，不仅会扭曲总体人群 PK 变异估计，还会掩盖临床疗效丧失的真实原因。",
         "involvedGroups": [
@@ -477,8 +477,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "本案比较按 AUC 推算的等效半衰期与停药后的终末衰减。避孕、疫苗等风险管理期限还需结合具体药效和安全性资料。",
-        "titleZh": "医疗撰稿误将「Q2W 有效半衰期 19.5 天」用于设定育龄期女性停药避孕期（直接套算约 14 周而非 16 周）",
-        "titleEn": "Medical Writing Mistakenly Uses Effective Half-Life (19.5 d) Instead of Terminal Half-Life (22 d) for Washout Counseling",
+        "titleZh": "用每两周给药时 19.5 天的有效半衰期推算避孕间隔为何可能偏短？",
+        "titleEn": "Why using a 19.5-day effective Q2W half-life could shorten a proposed contraception interval from 16 to 14 weeks",
         "triggerContextZh": "看到临床药理报告给出「Q2W 有效半衰期 19.5 天」后，医学撰稿与安全团队在 Phase 2 患者知情同意书与育龄女性避孕条款中直接按 5×19.5 = 97.5 天（约 14 周）设定末次给药后的安全避孕期与活疫苗禁打期。按拟合终末半衰期 22.5 天计算，5 个终末半衰期约为 112.5 天（16 周）。两种估计都不能直接定为安全期限。",
         "downstreamCascadeZh": "若把有效半衰期误用到停药洗脱安全条款，将导致胎盘转运期（IgG 在妊娠中晚期经 FcRn 主动跨胎盘转运）或活疫苗接种窗口存在活性单抗残留，遭 FDA/EMA 安全审评退回修改。",
         "involvedGroups": [
@@ -489,7 +489,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "末次给药后需经过多少周，第 95 百分位慢消除患者的血药浓度才会降至无生物活性水平以下？",
-          "clinicalBurdenSavedZh": "一次精准设定安全洗脱窗，避免后期全球多中心知情同意书返工重签。",
+          "clinicalBurdenSavedZh": "在多中心知情同意书定稿前，估计洗脱期及其不确定性，减少后续修订。",
           "residualRiskZh": "须同步考虑极端慢消除患者（t1/2,β 可达 28–30 天）及妊娠期胎盘 IgG 转运动力学。"
         },
         "miniDecision": {

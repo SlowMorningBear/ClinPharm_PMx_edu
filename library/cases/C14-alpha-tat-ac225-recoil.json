@@ -2,9 +2,9 @@
   "id": "C14",
   "order": 14,
   "wave": 3,
-  "titleZh": "靶向 α 核药（Ac-225）研发深水区：高 LET 生物效应、核反冲子体肾脏再分布与口干症管理",
-  "titleEn": "Targeted Alpha Therapy (Ac-225 TAT): High-LET RBE, Recoil Daughter Kidney Redistribution & Xerostomia",
-  "subtitleZh": "从 β 核药（Lu-177）迈向 α 核药（Ac-225）远不止把 GBq 换成 MBq：当 100–200 keV 核反冲震碎螯合剂并释放游离 Bi-213 蓄积于肾脏，临药与核医学团队如何定标安全窗？",
+  "titleZh": "Ac-225 治疗中的子体核素再分布与口干症",
+  "titleEn": "Actinium-225 therapy, redistribution of daughter nuclides and xerostomia",
+  "subtitleZh": "从 Lu-177 改用 Ac-225 时，给药活度和生物效应都会改变。100–200 keV 的反冲能量可使子体核素脱离螯合物，释放的 Bi-213 可在肾脏蓄积。临床药理与核医学团队应如何评估高线性能量传递（LET）辐射引起的毒性？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -32,9 +32,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的 α 核药项目 ALP-225 方案评审情景为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解 α 发射体（Ac-225）与 β 发射体（Lu-177）在射程（50–100 µm vs ~2 mm）、高 LET（~100 keV/µm）与相对生物效应（RBE ≈ 5）上的量级跃迁。",
-    "彻底掌握 Ac-225 多步衰变链特有的“核反冲效应（Alpha Recoil, 100–200 keV >> 化学键能）”如何震断 DOTA 螯合剂并导致游离 Bi-213 子体向肾皮质再分布。",
-    "学会在 Phase 1/2 临床设计中应对 α 核药三大难题：极低光子产额下的代用成像剂量学（如 Lu-177/In-111/Ga-68 代理或定量 SPECT）、严重口干症（Xerostomia）耐受上限与 12–24 个月延迟肾毒性监测。"
+    "比较 Ac-225 发射的 α 粒子与 Lu-177 发射的 β 粒子的射程（50–100 µm 与约 2 mm）。解释 α 粒子的高线性能量转移（LET 约 100 keV/µm）及本案假定的相对生物效能（RBE 约 5）。",
+    "说明 Ac-225 衰变产生的 100–200 keV 反冲能量为何可克服化学键的束缚，使子体核素脱离 DOTA，并导致游离 Bi-213 向肾皮质再分布。",
+    "在光子产额低的情况下，利用替代核素成像（Lu-177、In-111 或 Ga-68）或定量 SPECT 设计 I/II 期剂量学研究。评估严重口干症，监测 12–24 个月内的迟发性肾毒性。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -44,7 +44,7 @@
     "timestamp": "Thu 04:05 PM EST • Pre-IND / Phase 1 Protocol Alignment",
     "urgencyTag": "FDA Alpha RPT Feedback",
     "bodyEn": "Team,\n\nWe received tough FDA OCE feedback on our Phase 1 protocol for ALP-225 (225Ac-DOTA-PSMA ligand, planned 8 MBq Q8W × 4 cycles):\n\n1. 'Why only 28-day DLT?' FDA notes that with Ac-225 alpha therapy, acute hematologic DLTs rarely capture the true dose-limiting toxicities — severe irreversible xerostomia (salivary gland) and delayed progressive nephropathy (6–18 months post-treatment) driven by recoiling free Bi-213 daughter nuclides!\n\n2. 'How will you measure organ dosimetry?' Our nuclear medicine sites say direct Ac-225 SPECT imaging has ultra-low photon counts at 8 MBq. Can we just scale our sister Lu-177 biodistribution directly by physical half-life without accounting for daughter recoil?\n\n3. 'CMC Impurity Question:' FDA also asked how long-lived Ac-227 impurity (t1/2 = 21.8 years) affects shelf-life and patient absorbed dose!\n\nLet's formulate a rock-solid scientific response.\n— Victor",
-    "walkthroughZh": "靶向 α 核药 ALP-225（225Ac-DOTA-PSMA 配体，拟定 8 MBq Q8W × 4 周期）在 Pre-IND / Phase 1 审评中收到 FDA 肿瘤卓越中心（OCE）三大直击命门的拷问：（1）28 天 DLT 窗口完全抓不住 α 核药真正致命的限制性毒性——严重不可逆口干症与 6–18 个月后才爆发的反冲子体延迟性肾损；（2）8 MBq 活度太低导致直接 Ac-225 SPECT 成像光子数极低，团队想直接拿 Lu-177 分布按半衰期缩放，却忽略了子体反冲再分布；（3）生产中痕量长半衰期杂质 Ac-227（21.8 年！）的 CMC 与患者剂量学影响！",
+    "walkthroughZh": "靶向 α 治疗药物 ALP-225 是 Ac-225–DOTA–PSMA 配体，拟用 8 MBq Q8W，共 4 个周期。I 期前，FDA 肿瘤卓越中心（OCE）关注三个问题。28 天 DLT 观察期可能遗漏严重不可逆口干，以及 6–18 个月后出现的反冲子体相关肾损伤。8 MBq 下直接做 Ac-225 SPECT 可探测到的光子很少，但仅按半衰期缩放 Lu-177 的分布又忽略了子体再分布。生产中痕量 Ac-227 的半衰期达 21.8 年，也需评估其对生产控制和患者剂量学的影响。",
     "assetProfile": [
       {
         "label": "Asset & Isotope",
@@ -72,15 +72,15 @@
         "personaTitle": "Head of Radiobiology & Dosimetry",
         "quoteEn": "Scaling Lu-177 distribution directly to Ac-225 WITHOUT modeling free Bi-213 recoil redistribution underestimates kidney RBE5 dose by 30–50%! Once Ac-225 decays in circulation or on cell surfaces, 100–200 keV recoil shatters DOTA and free Bi-213 (t1/2 = 45.6 min) homes straight to the renal cortex.",
         "subtextZh": "放射生物与剂量学负责人精准揭示了“直接借用 Lu-177 分布”的致命科学漏洞。",
-        "validConcernZh": "必须在 PBPK/MIRD 模型中显式加入“衰变链子体脱离与自由 Bi-213 肾脏重分配（Daughter Redistribution Compartment）”！",
+        "validConcernZh": "必须在 PBPK/MIRD 模型中显式加入“衰变链子体脱离与自由 Bi-213 肾脏重分配（Daughter Redistribution Compartment）”。",
         "blindSpotZh": "快速细胞内化（Rapid Internalization）进入肿瘤细胞内的配体可显著减少子体逃逸入血比例，因此内化速率也是关键定量参数。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "Chief Medical Officer",
         "quoteEn": "In compassionate-use Ac-225-PSMA reports, 100 kBq/kg (~8 MBq) gives amazing PSA drops even after Pluvicto failure, but Grade 2–3 xerostomia causes patients to stop after Cycle 2! How do we optimize activity and schedule to keep patients on therapy?",
-        "subtextZh": "CMO 非常清楚 α 核药的真实瓶颈：口干症（Xerostomia）严重摧毁生活质量导致停药，远在血液学 DLT 出现之前就限制了累计活度。",
-        "validConcernZh": "遵循 FDA 2025 RPT 草案，早期即应探索“减量或分次给药（De-escalation / Tandem β+α 或 6 vs 8 MBq 随机比较）”，并把患者报告口干评分（PRO Xerostomia）与长期 eGFR 曲线纳入剂量优化决策！",
+        "subtextZh": "CMO 非常清楚 α 核药的真实瓶颈：口干症（Xerostomia）严重损害生活质量导致停药，远在血液学 DLT 出现之前就限制了累计活度。",
+        "validConcernZh": "遵循 FDA 2025 RPT 草案，早期即应探索“减量或分次给药（De-escalation / Tandem β+α 或 6 vs 8 MBq 随机比较）”，并把患者报告口干评分（PRO Xerostomia）与长期 eGFR 曲线纳入剂量优化决策。",
         "blindSpotZh": "需拉长剂量递增安全观察与多周期耐受评估，而非仅看首周期 28 天。"
       },
       {
@@ -88,8 +88,8 @@
         "personaTitle": "Director, Nuclear Medicine Operations",
         "quoteEn": "Direct quantitative Ac-225 SPECT requires specialized high-energy collimators and long 45-minute scans on dual photopeaks (Fr-221 218 keV & Bi-213 440 keV) — only a handful of top academic centers can run it cleanly.",
         "subtextZh": "核医学运营点出了 α 核药成像的现实门槛。",
-        "validConcernZh": "应在 3–5 家顶级核医学中心采用“同配体诊断同位素（如 Ga-68/In-111/Lu-177 代理生物分布）+ 子队列 Fr-221/Bi-213 双能窗 SPECT + 血/尿 γ 能谱测定自由子体”的混合剂量学方案！",
-        "blindSpotZh": "血/尿采样测定 Ac-225 与 Bi-213 活度比必须争分夺秒（Bi-213 半衰期仅 45.6 分钟！），需要现场核医学物理师在抽血后立刻上 γ 计数器！"
+        "validConcernZh": "应在 3–5 家顶级核医学中心采用“同配体诊断同位素（如 Ga-68/In-111/Lu-177 代理生物分布）+ 子队列 Fr-221/Bi-213 双能窗 SPECT + 血/尿 γ 能谱测定自由子体”的混合剂量学方案。",
+        "blindSpotZh": "血/尿采样测定 Ac-225 与 Bi-213 活度比必须争分夺秒（Bi-213 半衰期仅 45.6 分钟），需要现场核医学物理师在抽血后立刻上 γ 计数器。"
       }
     ],
     "options": [
@@ -100,14 +100,14 @@
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "仅用 28 天血液学 DLT 判断能否继续升高活度，可能遗漏多周期唾液腺和肾脏损伤。应在放开下一档前明确迟发毒性审查、暂停规则与长期随访。",
         "scientificCritiqueZh": "直接按母体物理半衰期缩放 Lu-177 分布忽略了 100–200 keV 核反冲震断 DOTA 后释放游离 Bi-213（t1/2 = 45.6 min）向肾皮质再分布的物理事实，将系统性低估肾脏 RBE=5 等效剂量达 30%–50%。",
-        "crossFunctionalImpactZh": "早期看似推进迅速，但后期极易因严重延迟性肾功能衰竭与大面积口干停药导致关键临床崩盘。"
+        "crossFunctionalImpactZh": "早期看似推进迅速，但后期容易因严重延迟性肾功能衰竭与大面积口干停药导致关键临床崩盘。"
       },
       {
         "id": "OPT_B",
         "label": "方案 B：双层安全窗（42–56 天 DLT + 18 个月肾功/口干随访与 6 vs 8 MBq 优化）+ 混合衰变链反冲 PBPK/MIRD 剂量学 + 严控 Ac-227 放行标准",
         "summaryZh": "设 42–56 天急性 DLT 衔接全队列 18 个月 eGFR 与 PRO 口干随访，早期参照 FDA 2025 RPT 草案对比 6 vs 8 MBq；在 3–5 家顶级核医学中心联合代理分布、双能窗 SPECT 与现场即时 γ 能谱构建自由 Bi-213 反冲模型，并锁定 Ac-227 杂质放行限度。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "全面回应 FDA OCE 三连质询，精准契合 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化草案》对多周期耐受、延迟器官毒性监测、衰变链剂量学及放射核纯度的最高标准。",
+        "regulatoryRiskZh": "可参照 FDA 2025 年 8 月肿瘤治疗性核药剂量优化草案，从多周期耐受性、迟发器官毒性、衰变链剂量学和核素纯度方面回应本案 OCE 的三项问题。",
         "scientificCritiqueZh": "既破解了急性递增与延迟肾毒随访的时间错配，又准确捕捉了 45.6 分钟短半衰期自由 Bi-213 的肾脏重分配贡献，把唾液腺口干耐受与肾脏的本例假设的 23 Gy(RBE) 比较值同时纳入活度优化闭环。",
         "crossFunctionalImpactZh": "高效统筹放射化学 CMC、精选顶级核医学中心物理师与肿瘤临床团队，打造行业标杆级 α 核药 Pre-IND 申报包。"
       },
@@ -116,7 +116,7 @@
         "label": "方案 C：将首周期队列递增 DLT 观测窗直接拉长至 6–12 个月以捕获延迟性肾损，并要求全部临床中心标配直接 Ac-225 定量 SPECT 及冷链寄送中心实验室统一测定血/尿 Bi-213 活度比",
         "summaryZh": "以最高安全保守度回应 FDA 对延迟毒性的关切：在确认每个活度组 6–12 个月肾功能稳定后再递增至下一队列，并在所有入组中心强制开展直接 Ac-225 定量 SPECT 成像，同时将全部受试者血/尿样本统一冷链寄回中心放射实验室检测以保障多中心数据一致性。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽力求严谨，但在物理原理与临床操作上存在重大缺陷：将短半衰期（45.6 min）Bi-213 样本冷链寄送异地中心实验室后，8 小时以上活度已衰变至不足 0.1%，根本无法测出真实游离 Bi-213 比例，会被 FDA 核医学审评物理师当场指出科学硬伤。",
+        "regulatoryRiskZh": "Bi-213 半衰期仅 45.6 min，8 小时后活度不足初始值的 0.1%。冷链无法阻止核衰变，送往异地中心实验室可能无法可靠测定游离 Bi-213 比例。",
         "scientificCritiqueZh": "混淆了“首周期急性 DLT 递增门槛”与“多周期长期延迟毒性动态建模（如 TITE-CRM 与多周期活度优化）”；且直接双能窗 Ac-225 SPECT 需要专用高能准直器与长扫描方案，仅少数顶级学术核医学中心具备执行能力。",
         "crossFunctionalImpactZh": "4 个剂量组爬坡耗时 3–4 年令研发彻底停滞，多中心高门槛核医学设备要求也会导致绝大多数中心无法启动入组。"
       },
@@ -126,7 +126,7 @@
         "summaryZh": "通过削减单次活度 50% 并拉长给药间隔至 12 周来规避急性唾液腺损伤与峰值肾照射，靠增加治疗周期维持总抗肿瘤活度；鉴于人体 3–4 MBq 下光子计数更低，改用临床前多物种脏器切块生物分布模型作为人体反冲子体肾脏剂量学的主要论证依据。",
         "verdict": "SUBOPTIMAL",
         "regulatoryRiskZh": "不符合 FDA 2025 RPT 草案关于开展人体临床剂量学确认的要求——动物与人类在唾液腺 PSMA 表达水平、肾脏排泄速率及配体滞留时间上差异显著，不能仅靠动物分布外推替代人体剂量学评估。",
-        "scientificCritiqueZh": "12 周超长间隔叠加过低单次活度（3–4 MBq）极易导致肿瘤在给药间隙快速再增殖（Repopulation）而丧失疗效；与此同时，8 周期累计下的总肾脏与唾液腺高 LET RBE=5 剂量并未因简单分次而真正消除自由 Bi-213 累积损伤。",
+        "scientificCritiqueZh": "3–4 MBq 的单次活度与 12 周的间隔可能使肿瘤在给药间期再增殖。即使分为 8 个周期，也应按高 LET 辐射的 RBE=5 假设评估游离 Bi-213 对肾脏和唾液腺的累积损伤。",
         "crossFunctionalImpactZh": "既拉长了治疗周期导致晚期转移性患者在早期进展脱落，又无法在审评阶段提供有说服力的人体剂量学安全窗证据。"
       }
     ]
@@ -287,7 +287,7 @@
         "objectiveZh": "正面回应 FDA OCE 三连问，展现顶级 α 核药定量专业度",
         "whatToSayEn": "Our Pre-IND response directly addresses all three OCE points: (1) a 42-day acute DLT paired with mandatory 18-month eGFR & PRO-xerostomia tracking and randomized 6 vs 8 MBq optimization; (2) a decay-chain PBPK/MIRD model explicitly quantifying free Bi-213 kidney recoil redistribution; and (3) strict Ac-227 impurity release specs backed by worst-case end-of-shelf-life dosimetry.",
         "whyItWorksZh": "条条直击核药审评官最关注的核心物理与生物风险。",
-        "pitfallToAvoidZh": "切勿在简报中将物理 Gy 与 RBE=5 加权吸收剂量 混用单位，务必清晰标注 Gy vs Gy(RBE)！"
+        "pitfallToAvoidZh": "区分以 Gy 表示的物理吸收剂量与以 Gy(RBE) 表示的加权剂量，注明假设 RBE=5。"
       }
     ],
     "workplaceTemplate": {
@@ -326,8 +326,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于靶向 α 核药（225Ac-PSMA，每衰变释放 4 颗高 LET ~100 keV/µm α 粒子、RBE≈5、100–200 keV 核反冲震碎螯合剂释放游离 213Bi 肾脏再分布）在 FDA OCE Pre-IND 审评中传统 28 天 DLT 窗口失灵与远期肾/唾液腺累积毒性防控的机理推演。",
-        "titleZh": "28 天 DLT 盲区与反冲子体 213Bi 肾脏再分布：长周期累积剂量学与 TiTE-CRM 爬坡重构",
-        "titleEn": "Beyond the 28-Day DLT Blindspot: Recoil Bi-213 Renal Redistribution and TiTE-CRM Escalation",
+        "titleZh": "超过 28 天剂量限制性毒性观察窗后，如何将反冲子体 ²¹³Bi 的肾脏再分布纳入累积剂量和 TiTE-CRM 递增设计？",
+        "titleEn": "Beyond the 28-day DLT window. Account for redistribution of recoil daughter ²¹³Bi to the kidneys in cumulative dosimetry and TiTE-CRM escalation",
         "triggerContextZh": "ALP-225（225Ac-DOTA-PSMA）计划按 6–10 MBq IV Q8W × 4 周期开展一期爬坡。临床团队沿用传统细胞毒药物的 28 天 3+3 DLT 观察窗，但 FDA OCE 立即发函质疑：225Ac 衰变链中 100–200 keV 核反冲远超化学螯合键能（数 eV），游离 213Bi（半衰期 45.6 分钟）经血循环二次蓄积于肾皮质，加之高 LET（RBE≈5）双链 DNA 断裂引发的放射性肾小管间质纤维化与不可逆重度口干往往在给药后 6–18 个月才爆发，28 天窗几乎无法捕捉任何剂量限制性器官毒性。",
         "downstreamCascadeZh": "28 天内未出现急性 DLT 不能排除迟发性肾毒性和口干。若升至 10–12 MBq 前缺少较早队列的长期随访，可能在发现迟发损伤前让更多患者暴露于高活度。",
         "involvedGroups": [
@@ -375,8 +375,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 Pluvicto（NDA 215833，2022，VISION N=29 剂量学子研究实测肾脏 0.43±0.16 Gy/GBq、唾液腺 0.63±0.36 Gy/GBq）与 Lutathera（NDA 208700，2018）确立的核药 NDA 内嵌影像剂量学子研究范式，以及 225Ac 极低 MBq 活度下直接 γ 成像计数不足、须借 221Fr（218 keV）与 213Bi（440 keV）双能窗定量 SPECT/CT 及替身核素联合测定的核医学共识。",
-        "titleZh": "低光子产额 225Ac 体内剂量学破题：221Fr/213Bi 双能窗定量 SPECT 与非平衡血样防失真",
-        "titleEn": "Solving Low-Photon-Yield Ac-225 Dosimetry: Dual-Peak Fr-221/Bi-213 SPECT and Disequilibrium Blood Counting",
+        "titleZh": "²²⁵Ac 光子产额低时的 ²²¹Fr 与 ²¹³Bi 双能窗 SPECT 及平衡前采血",
+        "titleEn": "Dual-window ²²¹Fr and ²¹³Bi SPECT and blood sampling before equilibrium for low-photon-yield ²²⁵Ac",
         "triggerContextZh": "不同于 Pluvicto 给药 7.4 GBq（200 mCi）177Lu 具备充足 208 keV γ 光子用于高质量 SPECT/CT 定量，ALP-225 单次仅注射 6–10 MBq（活度低近千倍），且 225Ac 本身几乎无可用 γ 发射！普通核医学中心既拍不出可定量的 SPECT 器官图像，又在采集血浆与尿液样本送中心实验室延迟 24 小时后才做 γ 计数——导致 213Bi（t1/2=45.6 分钟）早就重新与母体 225Ac 达成长期平衡（secular equilibrium），彻底抹掉了体内真实的游离 213Bi 再分布信息！",
         "downstreamCascadeZh": "若无法测得真实的 225Ac 母体与游离 213Bi 子体体内分时分布，就无法计算可信的肾脏/唾液腺/骨髓吸收剂量表，在 NDA 申报时将无法满足 FDA 核药指南关于器官吸收剂量披露与安全边界论证的硬性要求。",
         "involvedGroups": [
@@ -424,8 +424,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 225Ac 全球供应链从传统极稀缺 229Th 发生器向高能质子回旋加速器（232Th 散裂）工艺切换时必然伴随长半衰期 227Ac（t1/2 = 21.8 年）放射性核素杂质引入、α 粒子强辐射分解（radiolysis）导致 48–72 小时中心冷链配送内放化纯度（RCP）滑坡的真实 CMC-临床药理交叉挑战推演。",
-        "titleZh": "加速器 225Ac 供应链切换危机：227Ac 长寿杂质（21.8 年）剂量审计与辐射分解防线",
-        "titleEn": "Accelerator-Produced Ac-225 Switch: Auditing 21.8-Year Ac-227 Impurity and Radiolysis Stability",
+        "titleZh": "改用加速器生产 ²²⁵Ac 后，如何评估半衰期 21.8 年的 ²²⁷Ac 杂质剂量并控制辐解？",
+        "titleEn": "Changing to accelerator-produced ²²⁵Ac. Assess dose from ²²⁷Ac impurities (half-life 21.8 years) and control radiolysis",
         "triggerContextZh": "一期早期使用的 229Th 发生器来源 225Ac 几乎不含 227Ac 杂质，但全球年产能不足以支撑 III 期和商业化。CMC 团队拟切换至高产回旋加速器工艺制备 225Ac，但产物中天然伴随约 0.3%–0.5% 活度的 227Ac 杂质（物理半衰期长达 21.8 年！）。此外，α 粒子超高 LET 在药液小瓶内剧烈电解水产生活性氧，导致集中生产后第 48 小时运抵医院时放化纯度（RCP）跌至 88%，游离 225Ac 与断链多肽杂质飙升。",
         "downstreamCascadeZh": "若未将 227Ac 杂质肝/骨长期滞留有效剂量与放化纯度下降纳入临床药理桥接评估，不仅会因游离 225Ac 亲骨/亲肝蓄积拉高远期骨髓及肝脏毒性，更会在 FDA CMC/环境辐射安全审评及医院核废料（227Ac 21.8 年半衰期）合规审查中遭遇严重阻击。",
         "involvedGroups": [
@@ -447,7 +447,7 @@
               "id": "OPT_A",
               "label": "忽略 0.5% 活度占比的 227Ac 杂质（认为仅占 0.5% 微不足道），并在医院现场允许使用放化纯度低至 85% 的末期药液以保证不断供",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "227Ac 半衰期 21.8 年（为 225Ac 的 800 倍），且经 227Th/223Ra 多步 α 衰变并在肝/骨长期滞留，必须按 50 年承诺剂量严格核算；而 15% 游离/分解 225Ac 将显著拉高肝/骨髓非靶向毒害，FDA 绝不可能放行。"
+              "rationaleZh": "227Ac 半衰期 21.8 年，约为 225Ac 的 800 倍。经 227Th、223Ra 等多级 α 衰变，需考虑肝脏和骨骼长期滞留并评估 50 年待积剂量。15% 的 225Ac 若处于游离状态或由制剂分解产生，也会增加肝脏及骨髓的非靶向照射。"
             },
             {
               "id": "OPT_B",
@@ -473,8 +473,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定 FDA 2025 年 8 月《肿瘤治疗性核药剂量优化草案指南》与 Pluvicto（NDA 215833，固定 7.4 GBq Q6W × 6 周期 + 肾损监测标签）及 Lutathera（NDA 208700，7.4 GBq Q8W × 4 周期 + 强制氨基酸护肾）确立的核药剂量优化、给药方式（固定活度 vs 体重/剂量学个体化）及靶器官防护审评逻辑。",
-        "titleZh": "关键 III 期给药定标：固定活度 vs 体重/剂量学个体化与口干症（Xerostomia）分层减量策略",
-        "titleEn": "Pivotal Regimen Selection: Fixed vs Weight/Dosimetry-Guided Activity and Xerostomia Mitigation",
+        "titleZh": "III 期试验如何选择固定或个体化给药活度，并按口干程度制定减量方案？",
+        "titleEn": "Selecting fixed or individualized activity for phase 3 and defining dose reductions by severity of xerostomia",
         "triggerContextZh": "ALP-225 准备跨入关键 III 期，但在给药模式上爆发激烈路线之争：核医学专家力主为每位患者做个体化剂量学计算以最大化肿瘤打击，商业与运营团队力主像 Pluvicto 一样用简单“固定活度”（如 8 MBq Q8W × 4 周期），而一期数据显示 100 kBq/kg 以上患者 Grade 2/3 严重口干高达 58%（直接导致 25% 患者拒绝完成第 3–4 周期治疗），同时低体重（<60 kg）与高肿瘤负荷（“肿瘤沉没效应”拉低唾液腺/肾脏摄取）患者间正常器官暴露差异超过 2.5 倍。",
         "downstreamCascadeZh": "若盲目采用过高固定活度导致 III 期高口干停药率，将大幅拖垮真实治疗周期数与 OS 获益；而若强制要求每家社区核医学中心执行复杂个体化多时相 SPECT 算量，又会造成 70% 基层中心无法入组、商业准入彻底瘫痪。",
         "involvedGroups": [

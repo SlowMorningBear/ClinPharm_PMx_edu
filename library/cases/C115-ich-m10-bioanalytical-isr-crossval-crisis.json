@@ -2,9 +2,9 @@
   "id": "C115",
   "order": 115,
   "wave": 14,
-  "titleZh": "ICH M10 生物分析危机实战：LBA/LC-MS 交叉验证系统偏倚、ISR（实测样本再分析）失败、酰基葡糖醛酸逆转化与临床桥接挽救",
-  "titleEn": "ICH M10 Bioanalytical Crisis in Action: LBA vs LC-MS Cross-Validation Bias, Incurred Sample Reanalysis (ISR) Failure, Acyl Glucuronide Back-Conversion, and Clinical Bridging Rescue",
-  "subtitleZh": "自免单抗 MAB-115 临近 BLA 递交遭遇惊天生物分析黑天鹅：Phase 1/2 用 CRO-A 的配体结合法（LBA）测定游离药物，Phase 3 切换至 CRO-B 的免疫亲和杂交 LC-MS/MS 测定总药物——交叉验证竟爆出高达 +34% 的系统性正偏倚，同时 Phase 3 实测样本再分析（ISR）通过率跌至 54%（低于 ICH M10 三分之二标准）！叠加伴随联合用药小分子伴侣中潜伏的酰基葡糖醛酸逆转化隐患，如何在 FDA OSIS/BIMO 核查前力挽狂澜？",
+  "titleZh": "ICH M10 下的交叉验证、实测样本再分析与方法桥接",
+  "titleEn": "Cross-validation, incurred sample reanalysis and assay bridging under ICH M10",
+  "subtitleZh": "MAB-115 在 I、II 期由 CRO-A 用配体结合法测定游离药物，III 期改由 CRO-B 用免疫亲和 LC-MS/MS 测定总药物。交叉验证显示 +34% 的偏倚，实测样本再分析（ISR）通过率为 54%，低于 ICH M10 的三分之二标准。评估待测物差异，另查合用小分子药物的酰基葡萄糖醛酸结合物是否发生逆转化，为 FDA 核查做准备。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -32,9 +32,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "MAB-115 及偏倚、复测结果均为课堂设定。ICH M10 提供监管背景，Fjording 等（PMID 39506370）、Gu 等（PMID 40021612）与 Taur 等（PMID 36859483）列作延伸阅读。文献的书目信息已核对，本案推论与原文的一致性仍需专业复核。",
   "learningObjectivesZh": [
-    "用原测与复测的均值计算相对差异。至少三分之二的样本对需落在限度内，色谱法为 ±20%，配体结合法为 ±30%。",
-    "区分同一方法的 ISR 与不同方法的比较。检验分析对象差异、浓度依赖偏倚和 ADA 相关干扰。",
-    "对伴随小分子评估处理温度、酸碱度、冻融和时间对逆转化的影响。稳定化措施须经方法验证。"
+    "以原测值和复测值的均值为分母计算相对差异。至少三分之二的样本对须符合限度，色谱法为 ±20%，配体结合法为 ±30%。",
+    "区分同一方法的受试者样本再分析（ISR）与不同方法间的比较，排查分析物差异、浓度依赖性偏倚及抗药抗体（ADA）干扰。",
+    "评估温度、pH、冻融次数和处理时长如何影响合用小分子药物在样本中的逆转化，并验证所用的稳定化措施。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -44,7 +44,7 @@
     "timestamp": "Fri 5:10 PM EST • Pre-BLA Bioanalytical Audit Alert",
     "urgencyTag": "ICH M10 Bioanalytical Crisis",
     "bodyEn": "Team,\n\nWe just uncovered a Tier-1 bioanalytical crisis 8 weeks before our planned MAB-115 BLA submission:\n\n1. Phase 3 ISR Failure: Our Phase 3 PK samples (analyzed by CRO-B using an anti-Fc hybrid immunoaffinity LC-MS/MS assay) just failed ICH M10 Incurred Sample Reanalysis (ISR): only 54% of 140 reanalyzed patient samples fell within ±20% of original values (at least two-thirds required). Worse, repeat concentrations were systematically LOWER (-22% to -38%) in ADA-positive and Week 12+ samples, whereas spiked QCs passed 100%!\n2. LBA vs LC-MS Cross-Validation Failure: Phase 1/2 PK used CRO-A's anti-idiotype bridging ELISA (LBA, measuring FREE active MAB-115), whereas Phase 3 switched to CRO-B's anti-Fc LC-MS/MS (measuring TOTAL MAB-115, including soluble-target-bound and ADA-complexed drug!). Cross-validation of 30 incurred patient samples revealed a +34% concentration-dependent positive bias on LC-MS vs LBA—meaning our pooled Phase 1–3 PopPK and E-R models are mixing apples and oranges!\n3. Parallel Small-Molecule Combo Arm: In our combination cohort with an oral carboxylic-acid companion drug, ISR also failed (+28% drift on repeat!) due to unbuffered plasma storage allowing ex vivo acyl glucuronide back-conversion to parent.\n\nClinical Dev asks if we can just 'drop the failed ISR runs and exclude the cross-validation table from the BLA'. QA says we must invalidate all 4,800 Phase 3 PK samples and re-run Phase 3! We need Clinical Pharmacology's ICH M10 forensic rescue plan Monday morning!",
-    "walkthroughZh": "自免单抗 MAB-115 距离 BLA 申报仅剩 8 周，生物分析 QA 突然拉响最高级别警报——三大 ICH M10 经典雷区同时引爆：① Phase 3 换用 CRO-B 的抗 Fc 免疫亲和 LC-MS/MS 测样，虽然加标质控 QC 全部 100% 过关，但实测患者样本再分析（ISR）通过率竟暴跌至 54%（低于 ICH M10 色谱法至少三分之二在 ±20% 内的标准），且复测值在 ADA 阳性与高靶点样本中呈现系统性滑坡；② Phase 1/2 用 CRO-A 的抗独特型 ELISA（测游离活性单抗），Phase 3 换成抗 Fc LC-MS/MS（测总单抗），两者对真实患者样本交叉验证竟差出 +34% 浓度依赖偏倚，跨期 PopPK 与 E-R 直接拼接失真；③ 联合用药小分子臂因未酸化冻存发生酰基葡糖醛酸管内逆转化，ISR 复测值反而暴涨 +28%！面对「隐瞒剔除（违法造假）」与「重做 Phase 3（破产）」两个极端，临床药理如何用 ICH M10 根因法医排查 + 定量桥接绝境翻盘？",
+    "walkthroughZh": "距自身免疫病单抗 MAB-115 递交 BLA 还有 8 周，团队发现三项问题。第一，CRO-B 的加标质控样本全部合格，但 Phase 3 受试者样本再分析（ISR）中，仅 54% 的配对结果符合色谱法 ±20% 的标准，低于三分之二的最低要求。抗药抗体（ADA）阳性或靶点浓度较高的样本复测值偏低。第二，CRO-B 的抗 Fc 免疫亲和 LC-MS/MS 测定总抗体，而 Phase 1/2 所用的 CRO-A 抗独特型 ELISA 测定游离活性抗体。两种方法存在随浓度变化的偏倚（+34%），影响跨期合并分析。第三，合用的小分子药物样本未经酸化即冻存，酰基葡糖醛酸结合物在样本中逆转化为母药，使复测值升高 28%。如何按 ICH M10 调查这些问题，并评估定量桥接的可行性？",
     "assetProfile": [
       {
         "label": "Asset & Filing Timeline",
@@ -79,7 +79,7 @@
         "group": "Bioanalytical",
         "personaTitle": "Senior Director Regulated Bioanalysis",
         "quoteEn": "Spiked QCs contain pure drug in blank serum—no soluble target, no ADA complexes, and no acyl glucuronide! That's why QCs passed 100% while real patient ISR crashed! For MAB-115, repeated freeze-thaw or incomplete acid dissociation in CRO-B's anti-Fc capture caused ADA-drug complexes to precipitate/drop out on repeat analysis. The good news: we still have untouched -80°C backup aliquots for 94% of Phase 3 PK samples!",
-        "subtextZh": "生物分析总监一语道破 ISR 存在的终极意义：加标 QC 是不含内源性靶点、不含抗药抗体（ADA）也不含代谢物的「温室花朵」，唯独实测患者样本再分析（ISR）才能揪出真实基质中的复合物解离、ADA 沉淀与代谢物逆转化！而留存的 94% 备份血浆就是起死回生的火种！",
+        "subtextZh": "生物分析总监一语道破 ISR 存在的终极意义：加标 QC 是不含内源性靶点、不含抗药抗体（ADA）也不含代谢物的「温室花朵」，唯独实测患者样本再分析（ISR）才能揪出真实基质中的复合物解离、ADA 沉淀与代谢物逆转化。而留存的 94% 备份血浆就是起死回生的火种。",
         "validConcernZh": "严禁任何掩盖或挑选性删除 ISR 失败数据的行为；必须按 ICH M10 启动正式根因调查（CAPA）并透明呈报全部原始数据。",
         "blindSpotZh": "需要临床药理与生物统计定量评估：究竟是全量重测 4,800 份备份样本，还是先在代表性交叉子集建立转换方程叠加精准重测。"
       },
@@ -87,7 +87,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "VP Regulatory Compliance & BIMO Readiness",
         "quoteEn": "Remember Cetero, Semler, and Synchron! If anyone dares hide an ISR failure or selectively drop discordant runs, FDA OSIS/BIMO inspectors will catch it in 10 minutes, reject the entire BLA, and trigger a formal integrity investigation. Full transparency plus scientifically rigorous root-cause resolution and sensitivity analysis is the ONLY survivable path!",
-        "subtextZh": "法规合规 VP 敲响警钟：FDA OSIS/BIMO 生物分析核查对 ISR 造假零容忍，任何「藏起失败批次」的企图都会招致灭顶之灾；唯有 100% 透明披露 + 扎实根因修复 + 备份重测/敏感性桥接，FDA 才会给予审评通道。",
+        "subtextZh": "法规合规负责人提醒团队，隐瞒 ISR 失败批次会损害数据完整性。应完整披露结果，调查根因、采取纠正措施、复测备样并开展敏感性分析，为 FDA OSIS/BIMO 核查提供依据。",
         "validConcernZh": "确保全部调查记录、方法修改验证（Partial/Full Validation）与数据转换审计追踪经得起 FDA OSIS 现场翻底核查。",
         "blindSpotZh": "担心全量重测会推迟 BLA 申报超过 6 个月，需要精准测算备份样本重测周期与风险分级。"
       },
@@ -103,7 +103,7 @@
         "group": "Clinical Operations",
         "personaTitle": "VP Clinical Operations",
         "quoteEn": "We CANNOT re-run a 600-patient Phase 3 efficacy trial—that would cost $120M and 3 years! Tell me whether re-assaying the untouched -80°C Phase 3 backup aliquots with a fixed method (or CRO-A's validated LBA) plus a transparent sensitivity impact analysis can save our BLA within 8–10 weeks.",
-        "subtextZh": "ClinOps VP 明确划定商业生存底线：临床疗效与安全终点本身完全真实有效，绝不能因生物分析缺陷重做三期，必须在 2–3 个月内用备份样本与桥接方案抢救 BLA！",
+        "subtextZh": "ClinOps VP 明确划定商业生存底线：临床疗效与安全终点本身完全真实有效，不应因生物分析缺陷重做三期，必须在 2–3 个月内用备份样本与桥接方案抢救 BLA。",
         "validConcernZh": "高效统筹全球中心冷链备份管清点、冻融次数核查及高通量重测排期。",
         "blindSpotZh": "针对联用小分子的酰基葡糖醛酸逆转化，须立刻在仍在进行的扩展期中全面更新采血冰浴+酸化 SOP，因为未酸化历史样本已不可逆转，无法靠重测消除已发生的水解。"
       }
@@ -114,8 +114,8 @@
         "label": "方案 A：仅保留原始分析结果并删除失败的 ISR 批次报告，在 BLA 申报包中隐去 CRO-A 与 CRO-B 的交叉验证偏倚表，宣称两个实验室均已通过常规 QC 验证",
         "summaryZh": "企图隐瞒 ISR 失败与平台偏倚蒙混过关，构成严重数据完整性违规。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "直接触犯 FDA OSIS/BIMO 数据完整性红线（参考 Cetero/Semler 历史处罚先例），现场核查必被揪出原始电子审计追踪，导致全套 BLA 遭拒绝受理（RTF）甚至列入诚信黑名单。",
-        "scientificCritiqueZh": "把高估 34% 的总药物浓度与游离药物浓度混为一谈，叠加 ADA 阳性样本中系统崩塌的 ISR 误差，将令说明书 PK 参数与免疫原性影响评估彻底失真。",
+        "regulatoryRiskZh": "FDA OSIS/BIMO 核查时可通过电子审计追踪识别隐瞒结果的行为。Cetero 和 Semler 的案例提示，数据完整性问题可能影响 BLA 受理和申办方信誉。",
+        "scientificCritiqueZh": "总药物浓度高估 34%，不能当作游离浓度使用。若 ADA 阳性样本的 ISR 又存在系统偏差，标签中的 PK 参数和免疫原性影响评估都可能失真。",
         "crossFunctionalImpactZh": "把一个完全可用科学手段 10 周挽救的技术事故，生生酿成毁灭公司信誉的合规灾难。"
       },
       {
@@ -123,17 +123,17 @@
         "label": "方案 B：直接宣布全部 4,800 份 Phase 3 PK 样本作废，撤回 BLA 申报计划并斥资 1.2 亿美元重新开展一项 600 例全球 Phase 3 临床试验",
         "summaryZh": "在明明拥有 94% 未开封 -80°C 备份样本且临床主终点完全真实的情况下，做出毁灭性过度反应。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "FDA 临床药理与 OSIS 核查允许申办方在严谨 CAPA 根因调查后，利用验证稳定的原始备份血浆（Backup Aliquots）进行合规重测并提交敏感性影响分析，绝不要求推翻有效的临床疗效试验。",
+        "regulatoryRiskZh": "查明根因并落实 CAPA 后，可考虑在验证稳定期内用原始备份血浆复测，并提交敏感性分析。既有疗效证据能否保留取决于受影响数据的范围。",
         "scientificCritiqueZh": "临床疗效与安全性终点不受 PK 检测失误污染；且只需解决生物分析平台重现性与游离/总药物转换映射即可还原完整暴露-效应关系。",
-        "crossFunctionalImpactZh": "延误上市 3 年并白白烧掉 1.2 亿美元，对患者与企业均造成不可挽回的损失。"
+        "crossFunctionalImpactZh": "延误上市 3 年并额外耗费 1.2 亿美元，对患者与企业均造成重大损失。"
       },
       {
         "id": "OPT_C",
         "label": "方案 C：按 ICH M10 启动透明 CAPA，8 周内用 -80°C 未冻融备份血浆切回 CRO-A 游离 LBA 重测核心 Phase 3 PK（新 ISR 达标），结合 Deming/TMDD 桥接平台偏倚并在扩展期以酸化采血桥接小分子逆转化",
         "summaryZh": "保留原始和失败 ISR 记录，调查 ADA 相关漂移。在稳定性覆盖、分析方法验证和预设复测方案支持下，以游离 LBA 重测可用留样，评估缺失及方法差异对 PK 和 E-R 的影响。小分子伴侣另做逆转化与稳定性验证。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "100% 符合 ICH M10（2022）对 ISR 调查、交叉验证非硬性切点统计论证、代谢物逆转化控制及 FDA OSIS 数据完整性核查的全部期望。",
-        "scientificCritiqueZh": "一箭双雕同时化解了「Phase 3 ADA 干扰导致 ISR 惨败」与「Phase 1/2 游离 LBA vs Phase 3 总药 LC-MS 跨期不可比」两大核心矛盾，并科学区分了可靠备份重测（单抗）与不可逆历史水解（小分子酰基葡糖醛酸，须前瞻酸化桥接）的不同处置逻辑。",
+        "regulatoryRiskZh": "按 ICH M10（2022）调查 ISR 失败、为交叉验证提供统计依据并控制代谢物逆转化。交叉验证不宜套用单一固定界值。应保留完整审计记录供 FDA OSIS 核查。",
+        "scientificCritiqueZh": "一箭双雕同时化解了「Phase 3 ADA 干扰导致 ISR 失败」与「Phase 1/2 游离 LBA vs Phase 3 总药 LC-MS 跨期不可比」两大核心矛盾，并科学区分了可靠备份重测（单抗）与不可逆历史水解（小分子酰基葡糖醛酸，须前瞻酸化桥接）的不同处置逻辑。",
         "crossFunctionalImpactZh": "避免 1.2 亿美元 Phase 3 返工，仅以 8–10 周微调即保住高价值 BLA 申报与全球审评信誉。"
       },
       {
@@ -142,8 +142,8 @@
         "summaryZh": "企图用粗暴的常数除法与取平均值掩盖浓度/ADA 依赖的非线性偏倚及 ISR 系统性失败。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "ICH M10 明文禁止对未查明根因的 ISR 失败样本简单取均值了事；且未经根因修复的 Phase 3 数据无法通过 FDA OSIS 对分析可靠性的底线验收。",
-        "scientificCritiqueZh": "抗 Fc 总药法相对游离 LBA 的偏倚是高度依赖游离靶点浓度与 ADA 滴度的非线性函数（谷浓度偏倚可达 +80%，峰浓度仅 +8%），统一除以常数 1.34 会令峰浓被严重压低、谷浓依旧虚高！",
-        "crossFunctionalImpactZh": "制造出看似整齐实则错漏百出的 PopPK/E-R 模型，在 BLA 审评首轮就会被审评员的浓度分层残差图当场打穿。"
+        "scientificCritiqueZh": "抗 Fc 总药法相对游离 LBA 的偏倚是高度依赖游离靶点浓度与 ADA 滴度的非线性函数（谷浓度偏倚可达 +80%，峰浓度仅 +8%），统一除以常数 1.34 会令峰浓被严重压低、谷浓依旧虚高。",
+        "crossFunctionalImpactZh": "制造出看似整齐实则错漏百出的 PopPK/E-R 模型，在 BLA 审评首轮就会被审评员的浓度分层残差图打穿。"
       }
     ]
   },
@@ -243,7 +243,7 @@
         "title": "ICH M10 实测样本再分析（ISR）判定公式与跨平台 Bland-Altman / Deming 偏倚模型",
         "latex": "\\text{\\%Diff}_{\\text{ISR}} = \\frac{\\text{Repeat} - \\text{Original}}{\\text{Mean}(\\text{Original}, \\text{Repeat})} \\times 100\\%, \\qquad \\text{Pass Rate} = \\frac{N(|\\text{\\%Diff}| \\le \\delta)}{N_{\\text{total}}} \\ge \\frac{2}{3}",
         "variablesZh": [
-          "\\text{Original},\\; \\text{Repeat}：同一真实受试者生物样本在独立分析批中原始测定值与再次测定值（分母为两者均值，而非仅原始值！）",
+          "\\text{Original},\\; \\text{Repeat}：同一受试者样本在独立分析批中的初测值与复测值。计算百分差时，以两者均值为分母。",
           "\\delta：ICH M10（2022）规定的允差阈值——色谱/LC-MS 法为 \\pm 20\\%，配体结合法（LBA）为 \\pm 30\\%",
           "\\text{Pass Rate} \\ge \\frac{2}{3}：至少三分之二的再分析样本必须落入允差内；且当系统性单向漂移明显（如本案 ADA 样本 -22% 至 -38% 或酰基葡糖醛酸 +28%）时，必须启动正式根因调查"
         ],
@@ -338,9 +338,9 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "本题参考 ICH M10 的交叉验证主题设计。偏倚幅度和实验室情境由教学案例设定。阅读 Fjording 等（2025，PMID 39506370）时，请区分文献讨论与本案假设。",
-        "titleZh": "仅用 3 个浓度加标空白血清 QC 通过跨实验室交叉验证，一上真实患者样本竟然偏倚 +34%！",
-        "titleEn": "Spiked-QC Cross-Validation Passed Within ±8%, Yet Incurred Patient Samples Showed +34% Bias!",
-        "triggerContextZh": "Phase 3 启动前，CRO-A（LBA）与 CRO-B（LC-MS）曾做过一次「交叉验证」：仅互相检测了高/中/低 3 档空白人血清加标 QC，结果偏差仅 +6%（看起来完美过关！）。直到临近 BLA 申报才补测 30 份真实患者血浆，竟当场炸出 +34% 的系统偏倚！",
+        "titleZh": "仅用 3 个浓度的加标质控样本交叉验证，为何可能漏掉患者样本中 34% 的偏倚？",
+        "titleEn": "Why might cross-validation at three spiked QC concentrations miss a 34% bias in patient samples?",
+        "triggerContextZh": "Phase 3 启动前，CRO-A（LBA）与 CRO-B（LC-MS）仅比较了高、中、低 3 档空白人血清加标 QC，偏倚为 +6%。临近 BLA 申报时，双方补测 30 份患者血浆，发现系统偏倚达 +34%。",
         "downstreamCascadeZh": "把仅靠空白加标 QC 通过的伪交叉验证当作绿灯，直接放行了 4,800 份昂贵 Phase 3 临床样本上机，酿成 BLA 前夕紧急重测的大危机。",
         "involvedGroups": [
           "Bioanalytical",
@@ -365,17 +365,17 @@
               "id": "OPT_B",
               "label": "只要两家实验室各自的 ICH M10 独立方法验证精密度/准确度均在 ±15% 以内，即可免做跨实验室交叉验证直接合并 Phase 1–3 数据",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ICH M10 明文要求：当跨研究合并用于注册 PK/PopPK/BE 决策的数据来自不同方法或不同实验室时，必须开展交叉验证；各自验证通过绝不代表两者测的是同一分子形态！"
+              "rationaleZh": "按 ICH M10，不同方法或实验室的数据需要合并或比较以支持注册决策时，应开展交叉验证。各方法单独验证通过，仍不能说明两者检测的是相同分子形态。"
             },
             {
               "id": "OPT_C",
               "label": "只交换 3 个空白健康人血清加标 QC 样本，只要两者偏差在 ±15% 内即可放行 Phase 3 全部样本",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "空白血清加标 QC 完全不含患者体内的可溶性细胞因子靶点、抗药抗体复合物与不稳定代谢物，根本测不出游离 vs 总药捕获差异，是本案踩坑的直接导火索。"
+              "rationaleZh": "血清加标 QC 未必能再现患者样本中的靶点浓度、抗药抗体复合物和不稳定代谢物，因此可能漏掉游离药物与总药物的捕获差异。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "前瞻交叉验证包含 ≥3 档加标 QC（各 n=6）+ ≥30 份真实患者样本（含高/低靶点及 ADA+ 亚群）；预设 Bland-Altman 平均偏倚与 95% 一致性界限及 Deming 回归斜率 95% CI 覆盖 1.0。",
+        "quantitativeDesignSpecZh": "采用 ≥3 档加标 QC（各 n=6）及 ≥30 份患者样本，覆盖高低靶点浓度和 ADA 阳性患者。预设可接受的 Bland–Altman 平均偏倚和 95% 一致性界限。检查 Deming 回归斜率的 95% CI 是否包含 1.0，并评估区间宽度。",
         "crossFunctionalAlignmentZh": "生物分析、临床药理与统计三方在 Phase 3 首个分析批启动前联合会签《ICH M10 交叉验证放行报告》。",
         "referenceAnchor": "ICH M10 (2022, G32); Fjording et al., 2025 (PMID 39506370); Gu et al., 2025 (PMID 40021612)"
       },
@@ -385,8 +385,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 FDA 审评实证研究（Taur et al., AAPS J 2023, PMID 36859483）对数百件含酰基葡糖醛酸代谢物申报案的系统调研：缺乏临床采血端低温/酸化处理是 ISR 惨败与母药虚高的头号元凶。",
-        "titleZh": "联用小分子伴侣在 30 家医院未按冰浴酸化采血——如何抢救已测定的历史暴露数据？",
-        "titleEn": "Unbuffered Blood Collection Across 30 Sites Triggered Acyl Glucuronide Hydrolysis — Salvaging Legacy Data",
+        "titleZh": "30 家中心未按要求冷却和酸化样本，如何评估既往暴露数据？",
+        "titleEn": "Assessing historical exposure data after 30 sites missed chilling and acidification requirements for a combination partner",
         "triggerContextZh": "联合用药臂的羧酸类小分子伴侣在体内生成大量 1-O-β-酰基葡糖醛酸代谢物（血浆浓度达母药 6 倍）。由于 Phase 3 初期 30 家医院未采用冰浴离心与 pH 4.5 柠檬酸缓冲酸化，样本在室温离心台平均停留 90 分钟，导致部分代谢物在入冰箱前就已水解回母药，且复测再冻融又推高 +28% 导致 ISR 失败！",
         "downstreamCascadeZh": "历史未酸化样本在采血离心瞬间已经发生了不可逆的体外水解，即使换方法重测旧管也无法把水解掉的母药变回代谢物！如何科学量化误差边界而不被 FDA 全盘否决联用安全窗？",
         "involvedGroups": [
@@ -413,7 +413,7 @@
               "id": "OPT_B",
               "label": "立即在 OLE 启用验证的冰浴 pH 4.5 酸化采血 SOP，并以 36 例双管配对桥接定量标定历史逆转化偏倚边界证实不影响联用剂量",
               "verdict": "OPTIMAL",
-              "rationaleZh": "直面历史水解不可逆的化学真相：一面立刻止血升级临床采血 SOP，一面用同一患者的双管对照实验精准标定历史数据偏倚区间并做 E-R 敏感性封顶，完全符合 FDA OSIS 与审评科学逻辑。"
+              "rationaleZh": "既往样本中已发生的水解无法逆转。应修订采血流程，用同一患者的配对样本估计历史偏倚范围，再通过敏感性分析评估其对 E-R 结论的影响。"
             },
             {
               "id": "OPT_C",
@@ -433,9 +433,9 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 ICH M10（2022）对实测样本再分析（ISR）取样比例与时间点分布的硬性规定，避免 CRO 偷懒专挑高浓度峰浓样本凑通过率。",
-        "titleZh": "CRO 审计曝光 ISR 抽样只挑了 Cmax 高浓样本凑出 78% 通过率——竟刻意避开了 ADA 干扰最重的稳态谷浓！",
-        "titleEn": "CRO Biased ISR Sampling Toward High-Cmax Samples Only — Hiding Severe Trough ADA Drift!",
-        "triggerContextZh": "内部 QA 在翻查另一项 Phase 2b 桥接研究时惊觉：CRO 报告的 ISR 通过率为 78%（表面达到三分之二标准），但抽样明细显示其选出的 80 份样本中有 72 份全是给药后 2 小时的超高 Cmax 样本（此处游离药物极高、完全淹没靶点与 ADA 干扰），仅抽了 8 份处于 Week 12 消除谷浓的样本（且那 8 份里竟有 6 份全部失败）！",
+        "titleZh": "ISR 通过率为 78%，是否受到选择高浓度样本和遗漏其他样本的影响？",
+        "titleEn": "Does a 78% ISR pass rate reflect selective sampling of high concentrations and omission of troughs prone to ADA interference?",
+        "triggerContextZh": "在一项 Phase 2b 桥接研究中，CRO 报告的 ISR 通过率为 78%，超过三分之二。80 份样本中有 72 份来自给药后 2 小时的峰浓度附近，此时高游离药物浓度可能掩盖靶点或 ADA 干扰。第 12 周谷浓度样本仅 8 份，其中 6 份未通过。",
         "downstreamCascadeZh": "按 ICH M10 规定，ISR 抽样必须均匀覆盖接近 Cmax 与消除相（接近 LLOQ/谷浓）的代表性样本！选择性偏向高浓抽样在 FDA OSIS 核查中会被直接判为「刻意规避风险区」并作废整项研究 ISR！",
         "involvedGroups": [
           "Bioanalytical",
@@ -470,7 +470,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "ISR 样本量严格满足 ICH M10：总数 ≤1,000 份时 ≥10%，超出 1,000 份部分 ≥5%；且 ≥40% 抽自接近 Cmax、≥40% 抽自消除相/谷浓（含 ADA 阳性与高靶点分层），并提交按浓度分层的 Bland-Altman 诊断图。",
+        "quantitativeDesignSpecZh": "按 ICH M10，前 1,000 份样本中至少抽取 10%，超出部分至少抽取 5%。本研究拟将 ≥40% 的 ISR 样本选自 Cmax 附近，≥40% 选自消除相或谷浓度，覆盖 ADA 阳性和高靶点样本，并按浓度分层绘制 Bland–Altman 图。",
         "crossFunctionalAlignmentZh": "申办方生物分析 QA 更新 CRO 监查清单，强制所有 ISR 选样列表须由申办方生物分析科学家独立审批后方可上机。",
         "referenceAnchor": "ICH M10 Section 4.1 Incurred Sample Reanalysis (2022, G32); FDA OSIS/BIMO Precedent (P42)"
       },
@@ -480,9 +480,9 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH M10（2022）长期冻存稳定性（Long-Term Stability, LTS）覆盖范围的硬核审计条款：备份管重测时若超过已验证的 24 个月冻存期限，整批重测结果将在 OSIS 核查中瞬间失效！",
-        "titleZh": "抢救备份管重测前 1 周惊险预警：最早一批 Phase 3 入组患者的 -80°C 备份血浆距采血已满 26 个月，超出已验证的 24 个月稳定性！",
-        "titleEn": "Earliest Phase 3 Backup Aliquots Hit 26 Months at -80°C — Exceeding Validated 24-Month Long-Term Stability!",
-        "triggerContextZh": "就在团队准备把 4,800 份 -80°C 备份血浆送往 CRO-A 重测前 1 周，细心的生物分析科学家逐管核对「采血日期至预计检测日期」跨度时一身冷汗：最早入组的那 180 例患者（占总样本 18%）首剂样本冻存时间已经达到 25–27 个月，而 CRO-A 手头现有的长期稳定性（LTS）验证报告目前只做到 24 个月！",
+        "titleZh": "备用血浆已在 −80°C 保存 26 个月，再分析前需要哪些稳定性证据？",
+        "titleEn": "Backup plasma has spent 26 months at −80°C. What evidence is needed before reanalysis beyond the validated 24 months?",
+        "triggerContextZh": "团队拟将 4,800 份 -80°C 冻存备份血浆送往 CRO-A 重测。送检前 1 周核对采血日和预计检测日时发现，最早入组的 180 例患者的首剂样本将已冻存 25–27 个月，超期样本占总数的 18%。CRO-A 现有长期稳定性资料仅覆盖 24 个月。",
         "downstreamCascadeZh": "若盲目跳过稳定性延展验证直接上机重测这 18% 超期样本，FDA OSIS 审评员一核对采血日期减去分析日期 >24 个月，就会把这 18% 关键基线与早期样本全数打回作废！",
         "involvedGroups": [
           "Bioanalytical",
@@ -492,7 +492,7 @@
           "modelType": "PopPK",
           "questionAnsweredZh": "在重测 26 个月高龄备份管前，如何利用既有 30 个月稳定性留样池快速补齐 LTS 验证以 100% 合法覆盖全部样本跨度？",
           "clinicalBurdenSavedZh": "以 3 天同步测试早已入库 -80°C 的长期稳定性 QC 管，保住 18% 最早期核心患者备份样本的监管合法性。",
-          "residualRiskZh": "若实验室压根没有提前留存超 24 个月的稳定性 QC，则必须诚实将该 18% 超期样本标注为探索性并仅用稳定期内 82% 样本做主分析敏感性检验！"
+          "residualRiskZh": "若缺乏超过 24 个月的稳定性证据，将 18% 的超期样本标记为探索性数据。以稳定期内的 82% 样本开展主分析，并评估排除超期样本对结果的影响。"
         },
         "miniDecision": {
           "promptZh": "发现 18% 最早期 Phase 3 备份管冻存跨度达 25–27 个月（略超现有 24 个月 LTS 报告）时，应如何合规处置？",
@@ -501,13 +501,13 @@
               "id": "OPT_A",
               "label": "优先动用预留 -80°C 长期稳定性 QC 在 3 天内完成 30 个月 LTS 延展验证后再放行超期备份管，否则诚实剔除做敏感性检验",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严格恪守 ICH M10 长期冻存稳定性必须「全跨度覆盖最长样本储存期（从首次采血至最后一次分析）」的刚性红线，既抢先用现成 30 个月 QC 救活全部数据，又守住无造假底线。"
+              "rationaleZh": "ICH M10 要求稳定性资料覆盖最长储存期。若储存条件一致且检测结果符合接受标准，留存的 30 个月稳定性 QC 可为延长覆盖期提供证据。"
             },
             {
               "id": "OPT_B",
               "label": "在生物分析报告中注明「单抗在 -80°C 冻存 24 个月稳定则 27 个月按常理也必然稳定」，无需任何实测延展数据直接放行",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "ICH M10 严禁靠理论外推跨越未验证的冻存期；任何超出已实测 LTS 天数的样本在 FDA OSIS 核查中都将直接被列为重大偏离（Form 483 / 拒收数据）。"
+              "rationaleZh": "按 ICH M10，仅靠外推无法证明样本在已验证期限之外仍然稳定。应记录受影响的样本并评估影响。是否构成 FDA Form 483 检查观察项取决于实际检查结果。"
             },
             {
               "id": "OPT_C",
@@ -517,7 +517,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "核查每份备份管「分析日 − 采血日」最大跨度 = 812 天（26.7 个月），通过 CRO-A 预留 30 个月（910 天）-80°C 稳定性低/高 QC 实测准确度 ±7%（限度 ±15%）实现全库 100% 合法覆盖。",
+        "quantitativeDesignSpecZh": "采血至分析的最长间隔为 812 天（26.7 个月）。CRO-A 在 -80°C 留存 30 个月（910 天）的低、高浓度 QC 偏倚均在 ±7% 以内，符合 ±15% 的标准。还需核实所有样本的储存条件均在验证范围内。",
         "crossFunctionalAlignmentZh": "生物分析科学家建立自动化「样本冻存期预警看板」，要求所有长期临床项目立项即预埋 36–48 个月 LTS 留样管。",
         "referenceAnchor": "ICH M10 Section 3.2.8 Long-Term Stability (2022, G32); FDA OSIS BIMO Inspection Standards (G44)"
       }

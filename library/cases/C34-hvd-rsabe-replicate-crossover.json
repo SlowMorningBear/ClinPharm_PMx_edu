@@ -2,9 +2,9 @@
   "id": "C34",
   "order": 34,
   "wave": 6,
-  "titleZh": "高变异药物（HVD）商业片桥接与 RSABE 重复交叉设计：如何把 160 例 BE 试验精简到 42 例？",
-  "titleEn": "Highly Variable Drug (HVD) Pivotal BE & Reference-Scaled Average Bioequivalence (RSABE) Replicate Crossover",
-  "subtitleZh": "商业化片剂与 Phase 3 临床批开展关键 BE 桥接，但参比片剂 Cmax 个体内变异（CV_WR）高达 48%！传统 2×2 交叉需 160 例且极易误杀——如何运用 FDA RSABE 重复交叉设计与美欧双标策略精准破局？",
+  "titleZh": "高变异片剂的重复交叉生物等效性研究",
+  "titleEn": "Replicate crossover studies of bioequivalence for a highly variable tablet",
+  "subtitleZh": "参比片剂 Cmax 的个体内变异系数为 48%。本例估计，采用常规 2×2 交叉设计需要 168 人。比较 III 期片剂与商业片剂时，如何评估美国参比制剂标度平均生物等效性（RSABE）方法和欧盟要求？网页给出的是餐态比较的点估计，样本量需另行论证。",
   "difficulty": "Advanced",
   "estimatedMinutes": 22,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的心血管代谢 BCS II 类高变异口服片剂 CAR-910 及其商业化剂型桥接危机为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "深刻理解为何在参比制剂个体内变异 CV_WR ≥ 30%（s_WR ≥ 0.294）的高变异药物上，传统 2×2 交叉非标度 80%–125% BE 试验会导致样本量爆炸且产生极高的“自身与自身不等效”假阴性风险。",
-    "熟练掌握 FDA 参考标度平均生物等效性（RSABE）线性化判据（95% 置信上限 ≤ 0 + GMR 点估计严格落入 80.00%–125.00% 双约束），并对比 FDA RSABE 与 EMA ABEL（50% 封顶且仅限 Cmax）的关键异同。",
-    "学会在 3 周期部分重复（RTR/TRR/RRT）与 4 周期完全重复（TRTR/RTRT）之间做美欧全球双报最优架构决策，并避开将 RSABE 误用于窄治疗指数（NTI）药物的监管红线。"
+    "解释参比制剂个体内变异较高（CV_WR ≥30%，s_WR ≥0.294）为何会增加常规 2×2 交叉试验所需的样本量，使同一参比制剂重复给药的比较也可能无法满足 80%–125% 的生物等效性标准。",
+    "应用 FDA 参比制剂标度平均生物等效性（RSABE）的线性化判据，核对 95% 置信上限 ≤0 且 GMR 在 80.00%–125.00% 内。比较 EMA 仅适用于 Cmax、标度计算所用变异上限为 50% 的 ABEL 方法。",
+    "比较美欧申报中的 3 周期部分重复设计（RTR/TRR/RRT）和 4 周期完全重复设计（TRTR/RTRT）。区分高变异药物与窄治疗指数药物的评价要求。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Mon 10:30 AM EST • Pre-NDA Formulation Bridging Kickoff",
     "urgencyTag": "BE Sample Size Explosion",
     "bodyEn": "Team,\n\nTo bridge our final commercial film-coated tablet (Test) to the Phase 3 clinical trial tablet (Reference) for our simultaneous FDA NDA + EMA MAA filing of CAR-910 (oral BCS Class II lipid-lowering drug, wide therapeutic window, high first-pass metabolism), our CRO just sent a shocking sample size calculation:\n\n- From our Phase 1 food-effect study, intra-subject CV for Reference Cmax is 48% (AUC CV = 26%), and true T/R ratio is ~0.95.\n- Using a standard 2-period, 2-sequence (2×2) crossover with unscaled 80–125% limits at 90% power, the CRO demands N = 168 healthy volunteers ($3.8M and 9 months — blowing our Q4 NDA submission deadline!).\n- Even worse, CMC ran a pilot 2×2 study (N=24) last month where Cmax GMR was 0.96, yet the 90% CI came out 74.2%–124.1% and FAILED unscaled BE purely from noise!\n\nCan Clinical Pharmacology & Biostatistics rescue our NDA timeline without breaking FDA or EMA rules?",
-    "walkthroughZh": "心血管代谢新药 CAR-910 冲刺美欧同步 NDA/MAA 申报前夕，商业化片剂与 III 期临床批的关键 BE 桥接突然亮红灯：由于药物高首过代谢，Cmax 个体内变异高达 48%（AUC 仅 26%）。CRO 按呆板的传统 2×2 交叉计算竟要招 168 例健康受试者、耗资 380 万美元且延误 NDA 9 个月；CMC 刚刚自己跑的 24 例预试验明明点估计 0.96 极其完美，90% CI 却因巨大噪声落到 74.2%–124.1% 惨遭“假失败”！如何祭出 FDA RSABE 重复交叉设计与美欧双标兼容方案，在保质保量的前提下把样本量砍掉七成？",
+    "walkthroughZh": "CAR-910 在美国和欧盟申报上市前，需开展关键生物等效性（BE）研究，桥接 III 期临床批与拟上市片剂。受首过代谢等因素影响，Cmax 的个体内变异达 48%，AUC 为 26%。按常规 2×2 交叉设计估算，需招募 168 名健康受试者，耗资 380 万美元，NDA 申报将推迟 9 个月。24 人预试验中，Cmax 比值的点估计为 0.96，但 90% 置信区间为 74.2%–124.1%，未满足常规 BE 标准。重复交叉设计能否兼顾美欧审评要求，并将样本量减少约 70%？",
     "assetProfile": [
       {
         "label": "Asset & Therapeutic Window",
@@ -88,7 +88,7 @@
         "quoteEn": "Both FDA (May 2026 Final Statistical Approaches to Establishing BE Guidance) and EMA accept replicate designs for HVD formulation bridging in NDAs — provided we prove CAR-910 is NOT an NTI drug and justify wide safety/efficacy exposure margins via our Phase 2/3 E-R analysis! Let's get FDA pre-study alignment on our SAP.",
         "subtextZh": "法规部点明 NDA 创新药商业片桥接与仿制药 ANDA 的区别：宽治疗窗 E-R 证据是 FDA 接受 HVD 标度的核心护城河。",
         "validConcernZh": "必须确保 Cmax 点估计严格落在 80.00%–125.00% 之内（FDA 与 EMA 共同铁律），同时确认 AUC 满足常规 80%–125%。",
-        "blindSpotZh": "不要忘了提醒 CMC：若商业片变更源于溶出速率差异（导致真实 GMR 偏离至 0.85），即使 RSABE 也会因把握度暴跌或点估计越界而失败！"
+        "blindSpotZh": "不要忘了提醒 CMC：若商业片变更源于溶出速率差异（导致真实 GMR 偏离至 0.85），即使 RSABE 也会因把握度大幅下降或点估计越界而失败。"
       }
     ],
     "options": [
@@ -124,9 +124,9 @@
         "label": "方案 D：为规避监管机构对创新药 NDA 使用 RSABE 标度的任何潜在质疑，维持经典 2×2 非重复交叉设计并采用两阶段成组序贯适应性设计（Stage 1 N=84，若不通过按 Pocock 校正 α=0.0294 扩至 Stage 2 共 N=168）",
         "summaryZh": "保留零争议的经典 2×2 常规 80%–125% 非标度 BE 判据，并引入两阶段适应性设计试图在 Stage 1 提前过关节省一半样本量。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "合规但统计效率远逊于 RSABE！在 CV_WR = 48%、GMR = 0.95 且 Pocock 惩罚 α=0.0294（相当于 94.12% 更窄置信区间！）的条件下，Stage 1（N=84）的通过把握度竟不足 45%！大概率被迫进入 Stage 2 招满 168 例，照样耗资超 350 万美元并延误 Q4 递交！",
+        "regulatoryRiskZh": "在 CV_WR = 48%、GMR = 0.95、Pocock 调整后 α=0.0294（94.12% CI）的假设下，Stage 1（N=84）的把握度低于 45%。可能需进入 Stage 2，招满 168 例，费用超过 350 万美元并延误 Q4 递交。可与 RSABE 的效率比较。",
         "scientificCritiqueZh": "对高变异宽治疗窗药物（s_WR = 0.455 ≥ 0.294）舍近求远放弃监管正式认可的 RSABE，在非标度 80%–125% 框架下靠两阶段适应性设计依然逃不掉“样本量爆炸”宿命。",
-        "crossFunctionalImpactZh": "预算严重超支且极大概率错过 Q4 NDA 申报窗口。"
+        "crossFunctionalImpactZh": "预算严重超支且可能错过 Q4 NDA 申报窗口。"
       }
     ]
   },
@@ -326,8 +326,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 BCS II 高变异口服药物（CV_WR Cmax ≈ 48%、AUC ≈ 26%）在商业片关键 BE 桥接前的经典生物药剂学排查逻辑：在盲目投入巨资做大样本 BE 之前，必须先厘清高变异究竟源于“药物自身首过/胃肠排空生理特征（Intrinsic HVD）”还是“制剂溶出不稳定（Formulation Defect）”。",
-        "titleZh": "高变异溯源诊断（CV_WR = 48%）：区分生理本征 HVD 与商业片制剂缺陷",
-        "titleEn": "Root-Cause Diagnosis of 48% Cmax Variability: Intrinsic GI Physiology vs Formulation Defect",
+        "titleZh": "参比制剂的个体内变异系数为何达到 48%？如何区分固有变异与研究误差？",
+        "titleEn": "What explains a within-subject CV of 48% for the reference product? Distinguish inherent variability from formulation problems",
         "triggerContextZh": "CAR-910（宽治疗窗 BCS II 口服小分子）预试验 2×2 交叉（N=24）中，商业片 vs Phase 3 临床批的 Cmax GMR 完美居中（0.96），但 90% CI 宽达 74.2%–124.1% 落败；CRO 据此报价关键 BE 需 N=168（耗资 380 万美元、工期 9 个月）。研发副总裁震怒质问 CMC：“是不是你们的新商业片工艺做砸了才把变异拉到 48%？要不要停下来重改处方？”",
         "downstreamCascadeZh": "若未核查参比片剂（Phase 3 临床批）自身的个体内变异（CV_WR）便盲目要求 CMC 推翻商业片重改处方，将白白耽误 12 个月上市；反之若真实变异仅存在于新商业片（s_WT ≫ s_WR）而非参比片，那么强行上 FDA RSABE 重复设计不仅无法触发放宽标度（必须参比 s_WR ≥0.294 才能标度！），还会在审评中暴露新制剂质量不稳！",
         "involvedGroups": [
@@ -375,8 +375,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管规则对比：FDA RSABE（Reference-Scaled Average Bioequivalence，适用于 s_WR ≥0.294 的 Cmax 与 AUC，标度常数 θ_s = (ln1.25/0.25)^2，上限无 50% 封顶，附加 GMR 0.80–1.25 点估计约束）与 EMA ABEL（CPMP/EWP/QWP/1401/98 Rev.1，2010，仅允许对 Cmax 放宽，系数 k=0.760，CV_WR 封顶 50% 即最宽 69.84%–143.19%，AUC 严守 80–125%，GMR 80–125%）存在关键算法与准入差异。",
-        "titleZh": "美欧双标（FDA RSABE vs EMA ABEL）统计冲突破解：3 周期半重复 vs 4 周期全重复抉择",
-        "titleEn": "Dual-Agency Harmonization (FDA RSABE vs EMA ABEL): 3-Period Partial vs 4-Period Full Replicate",
+        "titleZh": "按 FDA 与 EMA 的要求比较三周期部分重复设计与四周期完全重复设计",
+        "titleEn": "Choosing a three-period partial or four-period full replicate design for FDA RSABE and EMA ABEL analyses",
         "triggerContextZh": "CAR-910 计划同步向 FDA（NDA）与 EMA（MAA）递交商业片关键 BE 报告。部分团队成员为了再省一点钱提议采用“3 周期半重复设计（TRR/RTR/RRT）”，但生物统计团队发现两大监管暗礁：1）EMA ABEL 严格禁止对 AUC 放宽且在 CV_WR >50% 时硬封顶（最大仅放宽至 69.84%–143.19%），而 FDA RSABE 无 50% 封顶且采用线性化上界准则（H_u ≤0）；2）3 周期半重复无法直接比较商业片自身的个体内变异（s_WT/s_WR），一旦 EMA 质疑受试制剂变异过大便无法自证清白！",
         "downstreamCascadeZh": "若 SAP 仅按 FDA RSABE 编写而忽略 EMA ABEL 混合规则与 50% 封顶，欧盟审评将在 Day 120 拒绝承认 BE 结论；若为省 1 个周期强上 3 周期半重复，在样本量（反而需多 ~25% 受试者）和 s_WT 质控证明上两头吃亏。",
         "involvedGroups": [
@@ -424,10 +424,10 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于 4 周期完全重复交叉 BE 试验长达 5–6 周住院/回访周期中高频出现的“受试者离群值（Extreme Outliers）与第 3–4 周期脱落率偏高”以及 FDA/EMA 对随意剔除 BE 离群值零容忍的审评实务推导。",
-        "titleZh": "4 周期重复交叉运营暗雷：防脱落控制与“严禁仅凭统计剔除离群值”合规红线",
-        "titleEn": "4-Period Replicate Operational Pitfalls: Dropout Control & Strict No-Statistical-Outlier-Exclusion Rule",
+        "titleZh": "如何减少四周期交叉试验中的脱落，并结合统计以外的证据调查异常值？",
+        "titleEn": "Limiting dropout in a four-period crossover and investigating outliers beyond statistical criteria",
         "triggerContextZh": "N=48 四周期完全重复交叉试验顺利收官，但在数据审核会（Blind Data Review）上曝出两个棘手状况：1）有 5 名受试者在第 3 周期后因个人行程退出（最终 43 例完成全部 4 周期，5 例仅完成 2–3 周期）；2）第 2 周期中 1 名受试者服用参比片后 15 分钟发生轻微反胃（未呕吐），其该周期 Cmax 仅为同个体第 4 周期参比片 Cmax 的 18%，严重拉高了统计离散度。CRO 统计师提议“按学生化残差 >3 直接把这名极端离群受试者从主分析集中剔除”。",
-        "downstreamCascadeZh": "FDA 与 EMA 均明文铁律禁止“仅因统计学离群（Statistical Outlier）”剔除 BE 受试者——一旦在揭盲后违规剔除受试者，整个关键商业片 BE 试验将被 FDA BIMO/OCP 直接判废！同样，若对未完成全部 4 周期的 5 名部分脱落者处理不当，将引发 EMA Method A 自由度偏差质疑。",
+        "downstreamCascadeZh": "不能仅以统计离群为由剔除 BE 受试者。揭盲后无充分依据的排除可能削弱试验可信度，引发 FDA BIMO/OCP 质询。对未完成全部 4 个周期的 5 人，还需说明 EMA Method A 下的处理方式及其对自由度的影响。",
         "involvedGroups": [
           "Biostatistics",
           "Clinical Operations",
@@ -447,7 +447,7 @@
               "id": "OPT_A",
               "label": "听从 CRO 统计师建议，按学生化残差 >3 的统计学标准直接从主分析集中剔除该名异常低吸收受试者美化结果",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 与 EMA 明确禁止纯统计学理由剔除 BE 离群值（除非事先在方案定义明确临床事件如 2×Tmax 内呕吐或生物分析复测失败），违规剔除将导致整项 BE 试验被监管判废。"
+              "rationaleZh": "仅凭统计离群不能排除 BE 结果。需按预设规则核实临床或分析原因，如本方案规定的 2×Tmax 内呕吐或复测失败，并说明排除对结论的影响。"
             },
             {
               "id": "OPT_B",
@@ -473,8 +473,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于宽治疗窗 BCS II 高变异口服药商业化多规格（如 100 mg 与 50 mg 低规格片剂）以及餐后 BE 桥接豁免（Food-Effect Bridging & Dose-Proportional Strength Biowaiver）在美欧同步申报时的典型生物药剂学决策推导。",
-        "titleZh": "商业多规格低剂量生物豁免（50 mg vs 100 mg）与餐后 BE 桥接减负谈判",
-        "titleEn": "Lower-Strength (50 mg) Proportional Biowaiver & Fed-State BE Bridging De-Risking",
+        "titleZh": "50 mg 规格的生物等效性研究豁免与 100 mg 规格的桥接",
+        "titleEn": "Can a biowaiver for the 50 mg strength and bridging to 100 mg reduce fed bioequivalence testing?",
         "triggerContextZh": "CAR-910 商业化需同时上市 100 mg（主规格，已完成 N=48 四周期空腹 RSABE 桥接）与 50 mg（用于肝损/中效抑制剂减量规格）。就在 NDA 冲刺前，CMC 提出：50 mg 片与 100 mg 片采用完全等比例处方（Compositional Proportionality）且体外三介质溶出相似（f2 >65），申请豁免 50 mg 体内 BE；但同时 FDA 要求核查：既然 CAR-910 是 BCS II 类药物，除了已完成空腹 RSABE 外，是否还需要针对新商业片再做一次耗时 4 个月的“餐后 BE 桥接（Fed BE）”？",
         "downstreamCascadeZh": "若不提前用食物效应特征与体外生物相关溶出论证豁免餐后 BE 及 50 mg 低规格 BE，NDA 前将被迫追加两项 N=48 的重复交叉研究，额外耗费 220 万美元与 8 个月。",
         "involvedGroups": [
@@ -486,7 +486,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "利用经空腹 4 周期 RSABE 与早期餐后 PK 校验的 PBBM 模型，定量评估商业片与 Phase 3 临床批在餐后 FeSSIF 介质中的溶出与体内吸收一致性，论证免除餐后 BE 及 50 mg 等比例规格体内 BE？",
-          "clinicalBurdenSavedZh": "成功拿下 50 mg 规格生物豁免；对于餐后条件，若产品标签为“可随餐或空腹（食物效应 <25% 且非复杂控释制剂）”，凭借 FeSSIF 溶出一致 + PBBM 论证免除额外餐后 BE，省下 >180 万美元。",
+          "clinicalBurdenSavedZh": "可评估申请 50 mg 规格的生物豁免。若标签允许随餐或空腹服用，本例食物效应 <25% 且并非复杂控释制剂，可进一步讨论 FeSSIF 溶出一致性和 PBBM 能否支持免做餐后 BE。若可豁免，预计节省 >180 万美元。",
           "residualRiskZh": "若 CAR-910 属于强阳性食物效应药物（如高脂餐 AUC >2×）且标签强制随餐服用，应结合 FDA 食物效应与 BA 指南，论证餐后条件下的商业片桥接，不能仅凭空腹结果主张豁免。"
         },
         "miniDecision": {
@@ -496,13 +496,13 @@
               "id": "OPT_A",
               "label": "无论食物效应大小与处方比例，直接对 50 mg 低规格片与商业片餐后 BE 均不做任何论证即空白递交 NDA 申请",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "未递交多介质溶出曲线、线性 PK 证明与 PBBM 桥接依据即申请生物豁免，必遭 FDA 生物药剂学审评发补甚至延误审批。"
+              "rationaleZh": "若未提交多介质溶出曲线、线性 PK 证据或 PBBM 桥接依据，FDA 可能要求补充资料，延长生物豁免审评时间。"
             },
             {
               "id": "OPT_B",
               "label": "放弃申请一切生物豁免，将 50 mg 低规格空腹 BE 与 100 mg 餐后 BE 全部按 N=48 四周期重复交叉再重做两遍",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "50 mg 等比例处方且线性 PK 明确符合 FDA/EMA 低规格生物豁免条款，重复做体内 BE 纯属严重浪费时间与 200 万美元经费。"
+              "rationaleZh": "50 mg 为等比例处方，且 PK 呈线性，可据此评估 FDA 和 EMA 的低规格豁免条件。若证据充分，可能免做一项耗资 200 万美元的体内 BE 试验。"
             },
             {
               "id": "OPT_C",

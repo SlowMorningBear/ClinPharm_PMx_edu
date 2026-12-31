@@ -2,9 +2,9 @@
   "id": "C69",
   "order": 69,
   "wave": 13,
-  "titleZh": "FDA 2005 NOAEL/HED vs PAD vs MABEL 起始剂量三角互证与非肿瘤 FIH 首次给药",
-  "titleEn": "FDA 2005 NOAEL/HED vs PAD vs MABEL Starting Dose Triangulation for Non-Oncology FIH Trials",
-  "subtitleZh": "并列比较 NOAEL 换算和人源全血活性，先核对游离浓度、清除率口径与峰值预测，再讨论哨兵给药和递增幅度。人源 EC20 已反映该实验条件下的人体敏感性。若再除以亲和力比，须另证独立修正的依据。",
+  "titleZh": "非肿瘤药首次人体剂量选择中的 NOAEL、HED、PAD 与 MABEL",
+  "titleEn": "Selecting a first-in-human dose outside oncology using NOAEL, HED, PAD and MABEL",
+  "subtitleZh": "比较 FDA 2005 年指南中的 NOAEL 换算结果与人全血活性数据。讨论哨兵给药和剂量递增前，先核对游离浓度、清除率定义和预测峰浓度。人源 EC20 已反映该实验条件下的敏感性，再按亲和力比校正需要独立依据。",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。示例面板用 480 Da、12 L/h 和人为敏化比。原案 R 示例用 500 Da、CL/F 与游离分数，分别解释两组结果。",
   "learningObjectivesZh": [
-    "核实猴毒理终点和 HED 换算，分开列出药理敏感性与毒性不确定性。",
-    "以游离全血 EC20 为体外锚点，核对血浆换算和预测 CL/F，不把平均浓度当成峰浓。",
-    "验证低浓度定量范围和制剂可用性，按作用时间及可逆性拟定观察与暂停方案。"
+    "核对猴毒理学研究终点和人体等效剂量（HED）的换算，区分药理敏感性与毒理学不确定性。",
+    "以全血实验中按游离浓度表示的 EC20 为体外参照，核对向血浆浓度的换算和预测的 CL/F，区分平均浓度与峰浓度。",
+    "核实低浓度范围内的定量能力和制剂可行性。结合药物作用的持续时间与可逆性，制定观察计划和暂停给药标准。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -42,7 +42,7 @@
     "timestamp": "Tue 9:30 AM EST • Pre-IND Dose Justification Review",
     "urgencyTag": "Pre-IND Submission Block",
     "bodyEn": "Colleagues,\n\nWe need to finalize the First-in-Human (FIH) starting dose for IMX-109 (oral small-molecule innate immune pathway agonist, MW = 500 Da, predicted human CL/F = 12 L/hr) in healthy adult volunteers ahead of our FDA Pre-IND meeting and EU CTA submission.\n\nOur 28-day GLP toxicity studies established NOAELs of 15 mg/kg/day in rats and 10 mg/kg/day in cynomolgus monkeys (most sensitive species; reversible mild leukopenia at 30 mg/kg).\n- Toxicology proposes 15–19 mg as our FIH starting dose, citing FDA 2005 BSA scaling from cyno NOAEL (10 mg/kg x 12/37 x 60 kg = 194.6 mg HED; dividing by SF = 10 gives MRSD = 19.4 mg).\n- However, our Translational Immunology group just delivered human vs cynomolgus PBMC/whole-blood receptor activation assays: human EC20 for downstream cytokine induction is 2.0 nM unbound (EC50 = 7.5 nM), and IMX-109 binds human target with 4-fold higher potency than cynomolgus monkey!\n- Clinical Operations warns that starting at 0.2–0.5 mg with 2x steps would add 5–6 extra SAD cohorts and delay Phase 1b Proof-of-Mechanism by 7 months.\n\nClinical Pharmacology must reconcile NOAEL-MRSD, PAD, and MABEL into a single FDA- and EMA-defensible FIH starting dose and escalation blueprint before Friday's Pre-IND package lock.",
-    "walkthroughZh": "读信时先核对以下问题。核实猴毒理终点和 HED 换算，分开列出药理敏感性与毒性不确定性。以游离全血 EC20 为体外锚点，核对血浆换算和预测 CL/F，不把平均浓度当成峰浓。",
+    "walkthroughZh": "先核对猴毒理研究终点和人体等效剂量（HED）的换算。以人全血试验中产生 20% 效应的游离药物浓度（EC20）为体外参考，区分药理敏感性与毒理学不确定性。检查换算为血浆浓度时所用的假设和预测的 CL/F，再分别解读平均浓度与峰浓度。",
     "assetProfile": [
       {
         "label": "Asset & Mechanism",
@@ -79,7 +79,7 @@
         "quoteEn": "Our 28-day cyno GLP study was squeaky clean at 10 mg/kg and FDA's 2005 guidance explicitly says SF = 10 is the standard default for small molecules. Why throw away our GLP margin over an in vitro whole-blood assay?",
         "subtextZh": "毒理 VP 习惯以经典非免疫小分子的「NOAEL/10」思路主导 FIH，对免疫激动剂种属效价偏移下的靶点放大效应低估严重。",
         "validConcernZh": "GLP 毒理投入了数百万美元，希望充分体现 28 天大动物安全性数据的定量价值。",
-        "blindSpotZh": "忽视了 FDA 2005 指南第 V 节本身即明确规定：当存在人靶点亲和力更高、激动剂陡峭量效或不可逆免疫级联风险时，必须将默认 SF 放大至 >10 并以 PAD/MABEL 复核，否则健康人直接面临过药理毒性！"
+        "blindSpotZh": "忽视了 FDA 2005 指南第 V 节本身即明确规定：当存在人靶点亲和力更高、激动剂陡峭量效或不可逆免疫级联风险时，必须将默认 SF 放大至 >10 并以 PAD/MABEL 复核，否则健康人直接面临过药理毒性。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -95,7 +95,7 @@
         "quoteEn": "Every additional SAD cohort costs $250K and 5 weeks of SRC turnaround. If you force us to start 30-fold below MRSD using tiny 1.5x steps, we won't reach therapeutic exposure until next year!",
         "subtextZh": "临床运营承受管理层交付时间线高压，担心超低起步令 SAD 队列数失控。",
         "validConcernZh": "需要合理控制队列总数、预算与 SRC 审评周转效率。",
-        "blindSpotZh": "低估了「MABEL 起步 + 早期无药理/无 AE 区间采用半对数（3×）大跨步爬坡 + 哨兵给药」的组合威力：总队列数仅多 1–2 个，却能 100% 避免 Clinical Hold 耽误 12 个月！"
+        "blindSpotZh": "低估了「MABEL 起步 + 早期无药理/无 AE 区间采用半对数（3×）大跨步爬坡 + 哨兵给药」的组合威力：总队列数仅多 1–2 个，却能 100% 避免 Clinical Hold 耽误 12 个月。"
       }
     ],
     "options": [
@@ -113,7 +113,7 @@
         "label": "方案 B：严格遵循 FDA 2005 小分子常规默认流程，取食蟹猴 NOAEL=10 mg/kg 换算 HED=194.6 mg 后除以标准安全系数 10 确立 19 mg 起始剂量，在方案中仅补充 24 小时住院观察与标准安全性实验室监测，将人全血 EC20 仅列为探索性参考",
         "summaryZh": "机械套用传统小分子 NOAEL/10 公式，完全忽略免疫激动剂机制与 4 倍人/猴靶点亲和力偏移。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "FDA 药理毒理审评员与 EMA 监管机构几乎 100% 会下发 Clinical Hold 或重大质询（Major Objection），明确指出未对人靶点 4× 敏化与激动剂陡峭量效施加额外安全系数及 MABEL 校验。",
+        "regulatoryRiskZh": "人体靶点敏感性高 4×，激动剂量效曲线又较陡。若未说明是否需要额外安全系数及如何核验 MABEL，可能引发重大异议或临床暂停。",
         "scientificCritiqueZh": "在 19 mg 下预测人体游离峰浓将超出人全血 EC20 数十倍，直逼饱和激动区，一旦激活免疫级联将在健康志愿者中引发严重细胞因子释放综合征。",
         "crossFunctionalImpactZh": "看似省了 2 个队列时间，实则极可能因 FDA Clinical Hold 延误 6–12 个月，甚至发生致命性安全事故直接终结管线。"
       },
@@ -131,8 +131,8 @@
         "label": "方案 D：放弃在健康受试者中开展 SAD 试验，直接跳过 FDA 2005 健康人 MRSD 体系改按肿瘤 ICH S9 指南在重度自免患者中以 1/6 食蟹猴 HNSTD 起始给药，同步把全部药理 EC20 检测延后至 Phase 1b 多剂量扩展期再开展",
         "summaryZh": "试图借患者入组规避健康人安全门槛，并错用仅限晚期危及生命肿瘤的 ICH S9 规则。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "非肿瘤自免疾病完全不适用 ICH S9（仅限晚期恶性肿瘤），强行套用 1/6 HNSTD 会遭 FDA 明确驳回；且无健康人干净 PK/PD 基线将令免疫原性与疾病背景混杂难以判读。",
-        "scientificCritiqueZh": "在未明晰人体游离暴露-细胞因子关系前直接向免疫失衡的活跃期自免患者给予高起始剂量，极易诱发自身免疫风暴（Disease Flare）与严重感染。",
+        "regulatoryRiskZh": "本案为非肿瘤自身免疫病，不能直接套用 ICH S9 晚期肿瘤的 1/6 HNSTD。还需考虑缺少健康人 PK/PD 基线时如何区分免疫原性与疾病背景影响。",
+        "scientificCritiqueZh": "在未明晰人体游离暴露-细胞因子关系前直接向免疫失衡的活跃期自免患者给予高起始剂量，容易诱发自身免疫风暴（Disease Flare）与严重感染。",
         "crossFunctionalImpactZh": "患者入组速度远慢于健康志愿者（慢 3–4 倍），不仅未能提速，还叠加高昂临床运营成本与监管否决。"
       }
     ]
@@ -143,14 +143,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 把两张卡片还原为同一单位",
-        "instructionZh": "载入本案参数。保留非肿瘤小分子、食蟹猴 10 mg/kg、SF 10、敏化比 4 和 MW 480 Da。用 10 × 12 ÷ 37 × 60 核对 HED。用未舍入值除以 SF，对照 MRSD / ICH S9 的左值。另算 EC20 2 nM ÷ 4 × 480 ÷ 10⁶，再乘 CL 12 L/h 和 24 h，对照「药理 MABEL」。",
+        "instructionZh": "载入本案参数。保留非肿瘤小分子、食蟹猴 10 mg/kg、SF 10、敏化比 4 和 MW 480 Da。按 10 × 12 ÷ 37 × 60 复算 HED。用未舍入的结果除以 SF，核对 MRSD / ICH S9 卡片左侧的 MRSD。另算 EC20 2 nM ÷ 4 × 480 ÷ 10⁶，再乘 CL 12 L/h 和 24 h，对照「药理 MABEL」。",
         "takeawayZh": "量纲相同不表示证据可互换。亲和力和清除率的假设都能改变药理量，工具没有验证靶点反应。",
         "task": {
           "id": "C69-E1",
           "simulatorType": "fih_starting_dose_translator",
           "startZh": "载入本案参数。保留非肿瘤小分子、食蟹猴 10 mg/kg、SF 10、敏化比 4 和 MW 480 Da。",
           "stepsZh": [
-            "用 10 × 12 ÷ 37 × 60 核对 HED。用未舍入值除以 SF，对照 MRSD / ICH S9 的左值。",
+            "按 10 × 12 ÷ 37 × 60 复算 HED。用未舍入的结果除以 SF，核对 MRSD / ICH S9 卡片左侧的 MRSD。",
             "另算 EC20 2 nM ÷ 4 × 480 ÷ 10⁶，再乘 CL 12 L/h 和 24 h，对照「药理 MABEL」。"
           ],
           "checks": [
@@ -252,7 +252,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "IMX-109 FDA 2005 食蟹猴 NOAEL=10 mg/kg vs 药理 PAD/MABEL 定标",
-      "targetHintZh": "示例面板用 480 Da、12 L/h 和人为敏化比。原案 R 示例用 500 Da、CL/F 与游离分数，分别解释两组结果。",
+      "targetHintZh": "面板采用 480 Da、12 L/h 和假设的敏感性比值。原案 R 示例采用 500 Da、CL/F 和游离分数。请分别解释两组结果。",
       "params": {
         "modalityMode": "NON_ONC_SMALL_MOL",
         "toxSpecies": "CYNO",
@@ -315,7 +315,7 @@
         "group": "Regulatory Affairs / FDA",
         "objectiveZh": "统一美欧（FDA IND + EMA CTA）单一全球方案口径，避免两套起始剂量割裂",
         "whatToSayEn": "By presenting a unified triangulation table showing FDA 2005 HED/MRSD, affinity-adjusted exposure margin, and human whole-blood EC20 MABEL — alongside mandatory 1+1 sentinel dosing and a pre-defined NOAEL exposure cap — a single protocol satisfies both FDA IND and EMA 2017 CTA reviewers on the first cycle.",
-        "whyItWorksZh": "一套方案同时满足 FDA 与 EMA 最高标准，省去后续跨大西洋方案修订（Protocol Amendment）的巨大成本。",
+        "whyItWorksZh": "在同一方案中回应 FDA 和 EMA 的关切，有望减少后续分地区修订的成本。",
         "pitfallToAvoidZh": "如果不同地区的起始量相差 20 倍，应解释研究人群、制剂、预测暴露和风险缓解措施的差异，避免无依据地采用不同安全假设。"
       }
     ],
@@ -334,8 +334,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于真实 FIH 低剂量 MABEL 试验常见生物分析与制剂瓶颈推演（参考 EMA 2017 FIH 指南与 Shen et al. 2019, PMID 30048046）。",
-        "titleZh": "0.5 mg MABEL 首队列血药浓度大面积 BLQ，导致 Cohort 1 无法评估真实人清除率",
-        "titleEn": "Cohort 1 Bioanalytical LLOQ Insensitivity Causes All-BLQ PK at 0.5 mg MABEL Dose",
+        "titleZh": "0.5 mg 组多数浓度低于定量下限时，能否估计人体清除率？",
+        "titleEn": "Can the team estimate human clearance when most concentrations in the 0.5 mg MABEL cohort are BLQ?",
         "triggerContextZh": "锁定 0.5 mg 起始剂量后，生物分析 CRO 原计划按 10–100 mg 常规范围开发 LC-MS/MS 方法（LLOQ = 2.0 ng/mL）。但模拟显示 0.5 mg 单次口服后的预测总峰浓 Cmax 仅约 1.4 ng/mL，意味着 Cohort 1 全部血样都将低于定量下限（BLQ），无法验证人体 PK 预测与指导 Cohort 2 爬坡步长！",
         "downstreamCascadeZh": "若 Cohort 1 与 Cohort 2 均无有效 PK 读数，安全审评委员会（SRC）将丧失暴露爬坡依据，被迫暂停 3× 加速递增改为保守小步长，直接拖延 FIH 进程 3–4 个月。",
         "involvedGroups": [
@@ -382,8 +382,8 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 EMA 2017 FIH 指南与 TGN1412 教训总结出的哨兵给药与免疫生物标志物实时门控原则（PMID 19896825; PMID 29451320）。",
-        "titleZh": "体外全血 EC20 与纯化 PBMC 测定相差 8 倍，应以哪个体系锚定 MABEL？",
-        "titleEn": "8-Fold Discrepancy Between Human Whole Blood vs Purified PBMC EC20 for MABEL",
+        "titleZh": "全血与分离的外周血单个核细胞 EC20 相差 8 倍，哪种检测更适合推算 MABEL？",
+        "titleEn": "Whole-blood and isolated PBMC EC20 values differ eightfold. Which assay should inform MABEL?",
         "triggerContextZh": "转化医学同时提交了两份人源体外数据：在无血清缓冲液纯化 PBMC 中 IMX-109 诱导细胞因子的 EC20 仅 0.25 nM，而在含 100% 人血浆的全血体系中表观总 EC20 为 13.3 nM（按 fu=0.15 折算游离 EC20 为 2.0 nM），两者相差 8 倍！团队对到底采用纯化 PBMC 还是全血游离 EC20 争执不下。",
         "downstreamCascadeZh": "若盲目采信未校正非特异性蛋白吸附且缺乏血浆结合环境的纯化 PBMC 数据，起点将被压缩至 0.06 mg 导致额外 4 个无效队列；反之若直接拿未校正 fu 的全血总浓度算游离剂量，又会严重高估安全窗。",
         "involvedGroups": [
@@ -430,10 +430,10 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于早期 FIH 爬坡中实时 PK/PD 门控与爬坡步长动态收敛的真实实战机制（参考 EMA 2017 FIH 指南与 Shen et al. 2019）。",
-        "titleZh": "Cohort 3（4.5 mg）实测人清除率仅 6 L/hr（比预测低 2 倍），需紧急重构爬坡步长",
-        "titleEn": "Real-Time Cohort 3 PK Reveals 2-Fold Lower Human CL/F Requiring Step-Size Re-Calibration",
+        "titleZh": "4.5 mg 时清除率为 6 L/h，仅为预测值的一半，如何重新评估剂量递增？",
+        "titleEn": "Clearance at 4.5 mg is 6 L/h, half the predicted value. Reassess escalation after cohort 3.",
         "triggerContextZh": "Cohort 1（0.5 mg）与 Cohort 2（1.5 mg）完全无不良事件。Cohort 3（4.5 mg）完成后 72 小时快速 PK 读出显示，实测人体 CL/F 仅为 6.0 L/hr（预测值的一半），导致 4.5 mg 实测游离 Cmax 已达 3.8 nM（逼近 EC50 = 7.5 nM），且 2 名受试者出现一过性轻度发热（Grade 1）与 IL-6 轻度升高 3 倍！原计划 Cohort 4 直接翻倍跃升至 10 mg。",
-        "downstreamCascadeZh": "若忽视 CL/F 偏低 2 倍的实测暴露信号仍按原计划硬跳至 10 mg，Cohort 4 游离峰浓将飙升至 >8.5 nM（超越 EC50 进入陡峭级联区），极易诱发 Grade 3 细胞因子风暴而触发研究强制叫停。",
+        "downstreamCascadeZh": "实测 CL/F 仅为预期的 1/2。若 Cohort 4 仍按计划递增至 10 mg，预计游离峰浓度可超过 8.5 nM，高于 EC50 并进入反应曲线陡峭区，可能引发 3 级细胞因子释放反应及试验暂停。",
         "involvedGroups": [
           "Clinical Development (MD)",
           "Preclinical / DMPK / Tox",
@@ -442,7 +442,7 @@
         "modelingLeverage": {
           "modelType": "QSP / PK-PD",
           "questionAnsweredZh": "利用 Cohort 1–3 实测人体 PK 与 IL-6 PD 数据实时更新 PopPK/PD 模型后，Cohort 4 的安全目标剂量应重算为多少？",
-          "clinicalBurdenSavedZh": "以 48 小时模型迭代防止 Grade 3 安全事故，避免方案 Clinical Hold 与试验暂停。",
+          "clinicalBurdenSavedZh": "在 48 小时内更新模型，有助于在递增前识别 3 级毒性风险，减少试验暂停或临床搁置的可能。",
           "residualRiskZh": "须关注 10 mg 以下小步长探索中可能出现的非线性蛋白结合或吸收饱和趋势。"
         },
         "miniDecision": {
@@ -478,9 +478,9 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于早期 FIH 溶液剂向 MAD/Phase 1b 胶囊或片剂桥接的标准临床药理实践（参考 FDA 2022 BA 指南与 Shen et al. 2019）。",
-        "titleZh": "SAD 采用 0.5–10 mg 口服溶液，而 MAD 计划切入 5 mg 胶囊可能产生峰浓 Cmax 缓冲优势",
-        "titleEn": "Transitioning from SAD Oral Solution to MAD Capsule Alters Cmax-Driven Cytokine Spikes",
-        "triggerContextZh": "SAD 中 6.5 mg 口服溶液因吸收极快（Tmax = 0.75 h），峰谷比高达 6.5 倍，导致 Cmax 瞬时触发轻度发热与 IL-6 尖峰；而 CMC 为 MAD 准备的常规速释胶囊体外溶出稍缓（预测 Tmax 延后至 2.0 h、Cmax 降低 30% 而 AUC 不变）。临床团队追问能否借换用胶囊来拓宽治疗窗。",
+        "titleZh": "从 0.5–10 mg 口服溶液改为 5 mg 胶囊有何风险？",
+        "titleEn": "Could switching from a 0.5–10 mg oral solution to a 5 mg capsule reduce peak exposure during multiple dosing?",
+        "triggerContextZh": "SAD 中 6.5 mg 口服溶液的 Tmax 为 0.75 h，峰谷比 6.5，达峰时出现轻度发热和 IL-6 短暂升高。拟用于 MAD 的速释胶囊体外溶出稍慢，预测 Tmax 延至 2.0 h，Cmax 下降 30%，AUC 基本不变。改用胶囊能否拓宽治疗窗？",
         "downstreamCascadeZh": "若未在 SAD 末尾嵌入快速相对生物利用度（rBA）与食物效应小队列直接验证胶囊降峰效应，直接把未经验证的胶囊推入 MAD 可能导致暴露偏差或错失缓释优化机会。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",

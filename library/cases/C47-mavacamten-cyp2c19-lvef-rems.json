@@ -2,9 +2,9 @@
   "id": "C47",
   "order": 47,
   "wave": 8,
-  "titleZh": "心肌肌球蛋白抑制剂：CYP2C19 慢代谢、蓄积与超声监测",
-  "titleEn": "Cardiac myosin inhibitors, CYP2C19 variability and echocardiographic monitoring",
-  "subtitleZh": "本案慢代谢者的假定半衰期为 23 天。第 4 周压差改善能否排除以后出现的 LVEF 下降？",
+  "titleZh": "CYP2C19 弱代谢者使用心肌肌球蛋白抑制剂时的蓄积风险",
+  "titleEn": "Cardiac myosin inhibitor accumulation in CYP2C19 poor metabolizers",
+  "subtitleZh": "本例假设 CYP2C19 弱代谢者的药物半衰期为 23 天。第 4 周超声心动图显示压差改善，能否据此排除随后左心室射血分数（LVEF）下降的风险？",
   "difficulty": "Principal",
   "estimatedMinutes": 25,
   "phases": [
@@ -31,8 +31,8 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的心血管肌球蛋白抑制剂 MYO-612 与 NDA 审评期 IR 博弈为虚构教学情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "深入理解“高 fm,CYP2C19（~74%）+ 长半衰期（NM 7 天 vs PM 23 天）+ 窄治疗窗”三重叠加导致的延迟性稳态蓄积毒性机理（前 4–8 周远未达稳态，心衰风险往往在数月后爆发）。",
-    "掌握如何运用 PopPK–LVOT 梯度–LVEF 联合暴露-效应与大规模临床试验模拟（CTS），将在 III 期依赖中心实验室 TDM 的复杂方案安全转化为社区心内科可执行的“纯超声心动图滴定算法”。",
+    "解释 CYP2C19 代谢占比高（约 74%）、半衰期长（正常代谢者 7 天，慢代谢者 23 天）和治疗窗窄如何导致毒性延迟出现。慢代谢者用药 4–8 周时仍可能蓄积药物，数月后才显现心衰风险。",
+    "联合建模 PopPK、左心室流出道（LVOT）压差与左心室射血分数（LVEF），通过临床试验模拟评估社区心内科能否用超声心动图指导剂量调整，替代 III 期的中心实验室 TDM。",
     "按具体地区和产品版本核对监测与合并用药规则，界定模拟结果的适用范围。"
   ],
   "act1Trigger": {
@@ -43,7 +43,7 @@
     "timestamp": "Fri 03:45 PM EST • NDA Month 6 Mid-Cycle IR (14-Day Response)",
     "urgencyTag": "NDA REMS & Label Crisis",
     "bodyEn": "FDA Clinical Pharmacology & Cardiology Mid-Cycle IR — MYO-612 (Oral Cardiac Myosin Inhibitor for oHCM):\n\n1. Removal of PK/TDM Monitoring: Your pivotal Phase 3 trial titrated MYO-612 (2.5–15 mg QD) using BOTH plasma concentration (TDM target 350–700 ng/mL) and echocardiographic Valsalva LVOT gradient / LVEF. Your proposed USPI eliminates plasma TDM completely and relies solely on echocardiography.\n2. CYP2C19 PM Slow Accumulation Hazard: MYO-612 is ~74% metabolized by CYP2C19. In CYP2C19 poor metabolizers (PMs), AUCinf increases ~3.4-fold (+241%) and terminal t1/2 prolongs from ~7 days (NM) to ~23 days (reaching steady state only after 3.5–4 months!). Starting ungenotyped PMs at 5 mg QD without PK monitoring raises grave concern for delayed systolic heart failure (LVEF <50%) after Week 12.\n3. Agency Request: Provide quantitative PopPK/PD clinical trial simulations across 10,000 virtual patients (stratified by CYP2C19 phenotype and concomitant moderate/strong CYP2C19/3A4 inhibitors) proving that your echo-only titration algorithm (with LVEF <55% initiation gate and <50% interruption rule) achieves non-inferior safety to TDM-guided dosing — otherwise we will require mandatory pre-treatment CYP2C19 genotyping or commercial plasma TDM.",
-    "walkthroughZh": "梗阻性肥厚型心肌病重磅口服小分子（MYO-612）在 NDA 第 6 个月收到 FDA 心血管部与临床药理部（OCP）的致命期中 IR！核心矛盾直戳要害：III 期临床是用“血药浓度 TDM + 超声心动图”双轨滴定做出来的，但拟定美国说明书想彻底拿掉 TDM；而该药 74% 走 CYP2C19，弱代谢型（PM）AUC 暴涨 3.4 倍且半衰期长达 23 天（要吃 3.5–4 个月才达稳态）！FDA 发出最后通牒：14 天内交出覆盖各 CYP2C19 基因型与 DDI 抑制剂的万人 PopPK/PD 临床试验模拟，证明纯超声滴定 + REMS 算法能和 TDM 一样安全控住延迟性 LVEF <50% 心衰，否则强制商业化抽血 TDM 或入组前基因检测！",
+    "walkthroughZh": "治疗梗阻性肥厚型心肌病的 MYO-612 进入 NDA 审评第 6 个月。FDA 询问，III 期采用治疗药物监测（TDM）和超声心动图共同指导剂量滴定，拟议说明书为何取消 TDM？CYP2C19 介导该药 74% 的清除。慢代谢者（PM）的 AUC 为参照水平的 3.4 倍，半衰期达 23 天，约需 3.5–4 个月才接近稳态。团队需在 14 天内完成覆盖不同基因型和抑制剂合用情况的 10,000 人 PopPK/PD 模拟。仅靠超声指导滴定并配合 REMS，能否达到与 TDM 相近的风险控制效果，减少左室射血分数（LVEF）在治疗后期降至 50% 以下及发生心衰的风险？是否仍需常规 TDM 或给药前基因分型？",
     "assetProfile": [
       {
         "label": "Mechanism & TI",
@@ -70,9 +70,9 @@
         "group": "Commercial / Medical Affairs",
         "personaTitle": "VP, Cardiovascular Commercial Launch",
         "quoteEn": "Cardiologists already do serial echocardiograms for every oHCM patient — an echo-guided REMS is completely workable! But mandatory central-lab plasma TDM before every refill would kill 70% of prescribing adoption overnight!",
-        "subtextZh": "商业团队明确划出商业生命线：超声随访是心内科日常标配，但商业 TDM 会彻底拖垮处方落地。",
+        "subtextZh": "商业团队明确划出商业生命线：超声随访是心内科日常标配，但商业 TDM 会彻底影响处方落地。",
         "validConcernZh": "只要超声心动图本身就是药效（LVOT 压差）和毒性（LVEF）最直接的生理终点，就能绕开滞后的血药 TDM。",
-        "blindSpotZh": "忽视了若不在说明书中严管 CYP2C19/CYP3A4 抑制剂（如常见 OTC 奥美拉唑！）及设定严格的早期/稳态超声节点（Weeks 4, 8, 12 及每 12 周），PM 患者极易在不知情下掉入心衰深渊。"
+        "blindSpotZh": "忽视了若不在说明书中严管 CYP2C19/CYP3A4 抑制剂（如常见 OTC 奥美拉唑）及设定严格的早期/稳态超声节点（Weeks 4, 8, 12 及每 12 周），PM 患者容易在不知情下掉入心衰深渊。"
       },
       {
         "group": "Clinical Development (MD)",
@@ -86,7 +86,7 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Director, Clinical DDI & Pharmacogenomics",
         "quoteEn": "Don't forget phenoconversion! Even a CYP2C19 normal metabolizer taking OTC omeprazole (moderate CYP2C19 inhibitor) or fluconazole becomes a functional poor metabolizer! Our REMS and Section 4/7 MUST contraindicate moderate-to-strong CYP2C19 inhibitors and strong CYP3A4 inhibitors!",
-        "subtextZh": "DMPK/PGx 专家点出最隐蔽的“表型转化（Phenoconversion）”暗雷：OTC 奥美拉唑就能把正常人变成弱代谢者！",
+        "subtextZh": "DMPK/PGx 专家点出最隐蔽的“表型转化（Phenoconversion）”暗雷：OTC 奥美拉唑就能把正常人变成弱代谢者。",
         "validConcernZh": "药房发药前通过 REMS 强制核查伴随用药清单（尤其 PPI、抗真菌药、大环内酯类），是堵住 DDI 诱发心衰的决定性闸门。",
         "blindSpotZh": "对于合用弱效 CYP2C19 抑制剂或中效 CYP3A4 抑制剂患者，须通过 PBPK 给出清晰起始/减量方案（例如降一档剂量或从 2.5 mg 起始并加测 4 周后超声）。"
       }
@@ -106,7 +106,7 @@
         "label": "方案 B：顺应 FDA 审评顾虑，在 USPI 与 REMS 中保留 III 期原版“中心实验室 LC-MS/MS 血药浓度 TDM + 超声心动图”双轨滴定方案，确保首轮按期获批",
         "summaryZh": "完全复制 III 期已验证方案做到零桥梁风险，优先确保 PDUFA 顺利过关。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽能减少期中审评博弈，但并未发挥 FDA MIDD / ICH M15 鼓励通过高质量临床试验模拟简化临床监测路径的政策红利，且现实医疗中血药送检周期滞后（5–7 天出结果）未必比即时床旁超声更安全。",
+        "regulatoryRiskZh": "血药浓度检测常需 5–7 天，未必比即时床旁超声更安全。可按 FDA MIDD 和 ICH M15 框架评估高质量模拟能否支持简化监测流程。",
         "scientificCritiqueZh": "忽视了超声心动图 Valsalva LVOT 梯度与 LVEF 本身即是比血药浓度更贴近心肌药效与毒性的直接 PD 传感器。",
         "crossFunctionalImpactZh": "强制商业血药 TDM 将重创美国社区心内科处方意愿，预计导致商业销售峰值缩水一半以上。"
       },
@@ -180,15 +180,15 @@
       },
       {
         "title": "实验 2 · 输入减半是否立即使暴露减半？",
-        "instructionZh": "由稳态关系反算原输入，再将它减半。计算改变后的首个 X 和新稳态，比较二者。",
+        "instructionZh": "先求使 X 维持在稳态值 10 的输入量，再将后续每步的输入量减半。按减半后的输入量更新一次 X，再计算新稳态值，比较这两个结果。",
         "takeawayZh": "历史残留会延缓新平台的形成。这个递推例子没有治疗窗，也不预测真实降阶效果。",
         "task": {
           "id": "C47-E2",
           "simulatorType": "covalent_to_turnover",
           "startZh": "载入本案参数，本案没有 2.5 mg 档位。独立用无量纲递推 X新=0.6X旧+输入，设原稳态 X=10。",
           "stepsZh": [
-            "由稳态关系反算原输入，再将它减半。",
-            "计算改变后的首个 X 和新稳态，比较二者。"
+            "先求使 X 维持在稳态值 10 的输入量，再将后续每步的输入量减半。",
+            "按减半后的输入量更新一次 X，再计算新稳态值，比较这两个结果。"
           ],
           "checks": [
             {
@@ -222,7 +222,7 @@
         "title": "CYP2C19 基因型蓄积比（Rac）与心肌 LVEF 暴露-效应联合方程",
         "latex": "R_{\\text{ac},g} = \\frac{1}{1 - e^{-\\frac{\\ln 2}{t_{1/2,g}}\\cdot \\tau}}, \\quad \\text{LVEF}(t) = \\text{LVEF}_0 - \\frac{E_{\\max,\\text{LVEF}}\\cdot C_p(t)^{\\gamma}}{EC_{50,\\text{LVEF}}^{\\gamma} + C_p(t)^{\\gamma}}",
         "variablesZh": [
-          "t_{1/2,g}：基因型依赖终末半衰期（NM ≈ 7 天 → R_{ac} ≈ 10.6；PM ≈ 23 天 → R_{ac} ≈ 33.7，达 90% 稳态需 ~76 天！）",
+          "t_{1/2,g}：不同代谢表型的终末半衰期。每日给药时，正常代谢型（NM）约 7 天，R_{ac} ≈ 10.6。慢代谢型（PM）约 23 天，R_{ac} ≈ 33.7，约 76 天达到稳态的 90%。",
           "C_p(t)：血浆药物浓度（PM 在相同 5 mg QD 下稳态浓度达 NM 的 ~3.4 倍，且停药洗脱同样极慢）",
           "LVEF(t) 为左心室射血分数。个体超出安全界值的概率还需估计基线与药效参数的变异。"
         ],
@@ -350,8 +350,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史监管事件：Camzyos（mavacamten，NDA 214998，2022 年 4 月 28 日获 FDA 批准）在 III 期 EXPLORER-HCM 采用血药浓度 TDM + 超声双轨滴定，但在 NDA 审评期间，FDA OCP 与心血管部通过 PopPK–LVOT–LVEF 临床试验模拟严格核查了 CYP2C19 PM（AUCinf +241%、t1/2 长达 ~23 天）的延迟蓄积风险，最终批准“免除商业血药 TDM 的纯超声早降阶滴定 + 收缩性心衰黑框警告 + Camzyos REMS 限制性分发计划”。",
-        "titleZh": "NDA 期中生死 IR：拿掉 III 期血药 TDM 后，如何防止 CYP2C19 弱代谢（23 天半衰期）迟发性 LVEF <50%？",
-        "titleEn": "Eliminating Commercial TDM at NDA Mid-Cycle: Protecting CYP2C19 PMs (23-Day t1/2) Against Delayed LVEF <50%",
+        "titleZh": "取消 III 期药物浓度监测后，如何评估迟发性左心室射血分数下降？",
+        "titleEn": "After removing phase 3 drug monitoring, how can the team assess delayed LVEF declines below 50% in CYP2C19 poor metabolizers with a 23-day half-life?",
         "triggerContextZh": "MYO-612 在 III 期临床是靠“中心 LC-MS/MS 血药浓度 TDM + 超声心动图”双轨滴定拿下的优效结果，但商业团队深知美国社区心内科无法承担常规 LC-MS/MS 血药监测，遂在 NDA 提出纯超声心动图滴定标签。NDA 第 6 个月，FDA 心血管部与 OCP 发出 14 天限期 IR：鉴于 CYP2C19 PM 半衰期长达 23 天（需 3.5–4 个月才达稳态），第 4 周和第 8 周做超声时 PM 患者还远未蓄积到峰值，拿掉 TDM 后极易在第 12–24 周爆发不可逆收缩性心衰！",
         "downstreamCascadeZh": "若无法在 14 天内拿出令 FDA 信服的纯超声模拟防线，MYO-612 将面临惨痛三选一：强行绑定商业血药 TDM（直接扼杀 80% 社区处方）、推迟 1 年重做无 TDM 试验，或直接吃下 CRL。",
         "involvedGroups": [
@@ -399,9 +399,9 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实监管先例：在 Camzyos（mavacamten，NDA 214998）审评及 USPI Section 7/12.3 中，FDA 高度认可利用经过临床奥美拉唑/维拉帕米 DDI 与 CYP2C19 基因型数据验证的 Simcyp PBPK 模型，精准外推中/强效 CYP2C19 与 CYP3A4 抑制剂/诱导剂及“表型转化（Phenoconversion）”矩阵，最终确立禁止合用中/强效 CYP2C19 抑制剂与强效 CYP3A4 抑制剂的精细分级标签。",
-        "titleZh": "非处方奥美拉唑（OTC PPI）引发“表型转化”危机：CYP2C19 + CYP3A4 双通道 PBPK 矩阵定标",
-        "titleEn": "OTC Omeprazole Phenoconversion Crisis: Dual CYP2C19/CYP3A4 PBPK Perpetrator Matrix",
-        "triggerContextZh": "MYO-612 的核心临床隐患不仅是先天 CYP2C19 弱代谢型，更在于患者在社区随手即可买到非处方强/中效 CYP2C19 抑制剂（如奥美拉唑、埃索美拉唑）或合用抗真菌药/大环内酯类强效 CYP3A4 抑制剂（如克拉霉素、伊曲康唑）。一旦正常代谢者（NM）在稳定服用 10 mg 期间开始吃奥美拉唑，其体内代谢表型瞬间“转化”为 PM（AUC 飙升且半衰期拉长至 3 周）；若原本就是 PM 的患者再吃强效 CYP3A4 抑制剂，仅剩的 18% 备用途径也被彻底堵死，AUC 将暴涨 >5 倍！",
+        "titleZh": "用 CYP2C19 和 CYP3A4 双通路 PBPK 模型评估非处方奥美拉唑引起的代谢表型转换",
+        "titleEn": "Modeling phenoconversion with over-the-counter omeprazole using a dual CYP2C19 and CYP3A4 PBPK model",
+        "triggerContextZh": "除 CYP2C19 基因型外，还要核对合用药。稳定服用 MYO-612 10 mg 的正常代谢者（NM）可能自行服用奥美拉唑或埃索美拉唑。本例假设奥美拉唑可使代谢表型接近慢代谢者（PM），AUC 增加，半衰期延至 3 周。若 PM 合用克拉霉素或伊曲康唑抑制剩余的 18% CYP3A4 清除途径，AUC 可能超过原来的 5 倍。",
         "downstreamCascadeZh": "若缺乏覆盖“基因型（NM/IM/PM）× 抑制剂/诱导剂强度（CYP2C19/CYP3A4 弱/中/强）”完整 2D 组合矩阵的 PBPK 定量支撑，FDA 将要求补做 5–6 项基因型分层临床 DDI 试验，或在说明书中采取灾难性的“一刀切全禁用所有常用心血管与胃药”。",
         "involvedGroups": [
           "Preclinical / DMPK / Tox",
@@ -422,7 +422,7 @@
               "id": "OPT_A",
               "label": "仅在说明书中笼统提醒避免合用强效 CYP 抑制剂，不区分 CYP2C19 与 CYP3A4 强度也不提供安全 PPI 替代方案",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "社区医师极难仅凭笼统提示识别奥美拉唑（OTC 胃药）的表型转化致命风险，模糊标签必然遭到 FDA OCP 与安全审评团队驳回。"
+              "rationaleZh": "笼统提醒可能使医生忽略非处方奥美拉唑引起的代谢表型变化。应向 FDA OCP 和安全审评团队说明相互作用及处理方案。"
             },
             {
               "id": "OPT_B",
@@ -448,9 +448,9 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "真实历史美欧监管分化事件：FDA 批准 Camzyos（2022）时采取“免强制基因检测 + 5 mg 统一纯超声早降阶 + REMS 限制分发”；而 EMA CHMP 批准 Camzyos SmPC（2023）时明确要求在治疗前进行 CYP2C19 基因分型——确认 PM 者起始剂量 2.5 mg QD（最大 5 mg QD），IM/NM/RM/UM 者起始 5 mg QD（最大 15 mg QD），若在基因结果回报前必须启药则一律按 PM 2.5 mg 起始。",
-        "titleZh": "美欧监管路径大分化：FDA 免基因检测 REMS 路径 vs EMA 强制 CYP2C19 基因分型 2.5 mg 起始路径",
-        "titleEn": "Transatlantic Regulatory Divergence: US REMS Echo-Only Titration vs EU Mandatory CYP2C19 Genotyping",
-        "triggerContextZh": "MYO-612 在美欧同步审评时遭遇教科书级监管哲学碰撞：美国市场无统一医保基因检测报销且具备成熟的 REMS 特种药房体系，FDA 接受免给药前基因检测、以 5 mg 统一纯超声早降阶管控；但 EMA CHMP 审评官明确提出异议——欧盟缺乏美式集中 REMS 特种药房分发强制力，且东亚/移民人群中 CYP2C19 PM 占比可达 12%–15%，坚持要求在欧盟 SmPC 强制给药前检测 CYP2C19 并将 PM 起始剂量锁死在 2.5 mg（最高 5 mg）！",
+        "titleZh": "比较美国拟议的免基因分型风险管理与欧洲 CYP2C19 检测方案",
+        "titleEn": "Comparing proposed US risk management without genotyping with European CYP2C19 testing and a 2.5 mg starting dose",
+        "triggerContextZh": "在 MYO-612 的模拟审评中，美国基因检测报销政策不一，但有 REMS 特药药房网络。FDA 接受在无需预先分型的情况下从 5 mg 起始，按超声心动图结果及早减量。欧盟缺乏同等集中分发机制。CHMP 审评人员援引部分东亚及移民人群中 CYP2C19 慢代谢者（PM）占比 12%–15% 的数据，建议在 SmPC 中要求给药前分型，PM 以 2.5 mg 起始，最高 5 mg。",
         "downstreamCascadeZh": "若坚持在欧盟套用美国“免基因检测 + 5 mg 起始”方案，将因缺乏美式 REMS 药房锁控能力而在 CHMP 遭遇严厉安全否决；反之若为了全球统一而在美国主动改成强制基因检测，又会显著拖慢美国社区心内科首诊启药速度。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
@@ -477,7 +477,7 @@
               "id": "OPT_B",
               "label": "在欧盟强硬回绝 CHMP 基因分型要求，主张 FDA 既已批准免基因检测纯超声滴定则欧盟亦应无条件保持一致",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "欧盟无美式 REMS 药房强制拦截体系，无视 CHMP 对 CYP2C19 PM 迟发心衰的担忧硬推 5 mg 盲起极易导致欧盟 MAA 延迟或拒批。"
+              "rationaleZh": "欧盟缺乏与美国 REMS 类似的药房分发机制。若不回应 CHMP 对 CYP2C19 慢代谢者迟发心衰的顾虑，统一以 5 mg 起始可能影响上市许可申请（MAA）审评。"
             },
             {
               "id": "OPT_C",
@@ -497,10 +497,10 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于窄治疗窗、四规格胶囊（2.5/5/10/15 mg）且面临上市后儿童/青少年或剂型工艺优化（如不同规格剂量比例溶出与高剂量稳定性）的典型 CMC–临药桥接与防用药错误场景推导。",
-        "titleZh": "四规格窄窗胶囊（2.5/5/10/15 mg）防错色码工程与 15 mg 高规格商业工艺 BE 桥接",
-        "titleEn": "Narrow-TI 4-Strength Capsule (2.5–15 mg) Medication-Error Prevention & Scale-Up BE Bridging",
+        "titleZh": "如何用颜色区分 2.5、5、10 和 15 mg 胶囊并减少剂量差错？",
+        "titleEn": "Preventing dosing errors with color-coded capsules (2.5, 5, 10 and 15 mg) and bridging the 15 mg commercial strength",
         "triggerContextZh": "MYO-612 上市首年市场需求激增，CMC 计划将 4 个规格（2.5、5、10、15 mg）由临床试验干法混合工艺切换至高产能连续湿法制粒商业线。然而 2.5 mg 低规格存在含量均匀度微偏、15 mg 高规格在 pH 6.8 溶出曲线 f2 仅 46（略低于 50 的体外相似豁免门槛）。同时 FDA DMEPA 警示：2.5 mg 与 15 mg 浓度相差 6 倍，一旦患者或药房拿混，吃错 15 mg 足以在 1 周内将稳定患者 LVEF 砸穿 45%！",
-        "downstreamCascadeZh": "由于 f2 <50 无法按 SUPAC 豁免生物等效性，若直接递交工艺变更将触发 FDA 强制暂停商业线放行；而四规格胶囊外观区分度不足一旦引发上市后混淆心衰报告，将招致 REMS 进一步收紧。",
+        "downstreamCascadeZh": "f₂ <50 时，仅凭溶出相似性较难支持 SUPAC 下的 BE 豁免申请。变更批次放行前需解决等效性问题。四种规格胶囊若外观难以区分，可能引发用药差错和心衰，需重新评估 REMS 防护措施。",
         "involvedGroups": [
           "CMC / Biopharmaceutics",
           "Regulatory Affairs / FDA",
@@ -511,7 +511,7 @@
           "modelType": "PBPK",
           "questionAnsweredZh": "结合 BCS 溶解/渗透参数建立生理吸收 PBPK（PBBM）模型评估 15 mg pH 6.8 溶出微慢是否真正改变人体 Cmax/AUC，并利用超长半衰期（6–9 天）设计高效率平行组而非难以洗脱的交叉 BE 研究。",
           "clinicalBurdenSavedZh": "避开 23 天 PM 半衰期所需的长达 4 个月交叉洗脱灾难——通过基因型筛选（仅入组 CYP2C19 NM）+ 平行设计或截尾 AUC0-72h 策略（依 FDA 长半衰期药物 BE 指南），将 BE 试验周期由 8 个月压缩至 3 个月并节省 60% 费用。",
-          "residualRiskZh": "对于窄治疗窗药物（或接近 NTI 标准），FDA 对 BE 90% CI 与个体变异的要求极严，采用截尾 AUC0-72h 须预先获得 FDA 书面同意其完全反映吸收速率与程度。"
+          "residualRiskZh": "对于窄治疗指数（NTI）药物或接近该标准的药物，应与 FDA 核对 BE 的 90% CI 及个体内变异要求。就 AUC0–72h 能否反映吸收程度征求书面意见，同时另行评价吸收速率。"
         },
         "miniDecision": {
           "promptZh": "面对 15 mg 商业放大批体外溶出 f2=46 且半衰期长达 6–9 天（PM 达 23 天），应如何高效完成商业工艺 BE 桥接？",

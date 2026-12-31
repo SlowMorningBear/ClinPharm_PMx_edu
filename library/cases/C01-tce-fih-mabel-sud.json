@@ -2,9 +2,9 @@
   "id": "C01",
   "order": 1,
   "wave": 1,
-  "titleZh": "双抗 TCE 的 FIH 起始剂量争议与 Step-Up Dosing 细胞因子削峰设计",
-  "titleEn": "CD3 Bispecific TCE: MABEL FIH Starting Dose Battle & Step-Up Dosing CRS Mitigation",
-  "subtitleZh": "Pre-IND 会议前夕，临床与临床前团队要求放弃过低的 MABEL 剂量以缩短爬坡周期——临床药理如何用定量模型守住患者安全底线并避免 FDA Clinical Hold？",
+  "titleZh": "双特异性 T 细胞衔接器的首次人体剂量与细胞因子峰值",
+  "titleEn": "First-in-human dosing and cytokine peaks with a bispecific T-cell engager",
+  "subtitleZh": "临床与非临床团队希望跳过按最低预期生物效应水平（MABEL）推算的低起始剂量，以加快剂量递增。如何在 Pre-IND 会议前用定量模型评估阶梯给药方案、受试者风险和临床试验被暂停的可能性？",
   "difficulty": "Advanced",
   "estimatedMinutes": 25,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "VTX-301 是虚构的教学项目。邮件和 Act 4 的三组监管问答均由教学情景推演，未摘录监管机构的实际问询。Tarlatamab 和 Teclistamab 仅作为对照先例。",
   "learningObjectivesZh": [
-    "掌握 CD3 双抗（TCE）为何绝不能盲目套用食蟹猴 NOAEL/HNSTD 推算 FIH 起始剂量，理解 MABEL 的体外靶点占领与三聚体（Trimer）定量逻辑。",
-    "学会用机理型 PK-细胞因子脱敏模型设计 Cycle 1 Step-Up Dosing（阶梯给药），在保住目标暴露的同时削平 IL-6 峰值。",
-    "掌握如何在 Pre-IND 内部博弈中说服 Clinical Director、Toxicologist 与 ClinOps，并用加速滴定（ATD）平衡安全与入组速度。"
+    "说明为何仅凭食蟹猴 NOAEL 或 HNSTD 难以确定 CD3 双特异性 T 细胞衔接器的首次人体起始剂量。结合体外靶点占有率和三元复合物形成情况，估算最低预期生物效应水平（MABEL）。",
+    "利用描述药物动力学、细胞因子释放和脱敏的模型，设计第 1 周期的阶梯给药方案，在维持目标暴露的同时降低 IL-6 峰值。",
+    "为临床开发、毒理和临床运营团队拟定 Pre-IND 讨论方案，说明加速滴定如何兼顾安全性与入组速度。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Mon 08:42 AM EST • 5 Days Before Pre-IND Briefing Book Freeze",
     "urgencyTag": "Pre-IND Freeze Blocker",
     "bodyEn": "Team,\n\nI just saw ClinPharm's draft FIH starting dose of 9 µg IV flat for VTX-301 (our DLL3 × CD3 IgG-like bispecific). Let's be realistic — our predicted efficacious dose is 10 mg Q2W. Starting at 9 µg means >10 escalation cohorts before reaching active exposure! Patients in Phase 1 will progress on subtherapeutic homeopathic doses, sites won't enroll, and our Series C milestone slips by 14 months.\n\nTox just confirmed the cynomolgus GLP 4-week study NOAEL is 1.0 mg/kg (HNSTD 3.0 mg/kg), which gives an MRSD around 1.9 mg (1,900 µg) even with a 10× safety factor. Why can't we meet halfway and start at 500 µg with direct dosing, skip complicated Step-Up Dosing until we actually see Grade 3 CRS, and save ClinOps from mandatory 48h inpatient stays?\n\nLet's align at 2 PM today.\n— Marcus",
-    "walkthroughZh": "临床负责人 Marcus 对临药提出的 9 µg MABEL 起始剂量强烈反弹：因为预计有效剂量在 10 mg 左右，从 9 µg 爬坡意味着超过 10 个队列，会拖慢入组并冲击融资里程碑。他搬出食蟹猴毒理 NOAEL（1.0 mg/kg，换算 MRSD 约 1,935 µg），要求折中从 500 µg 起步，并且先不做复杂的 Step-Up Dosing，等真出现 3 级 CRS 再改方案。",
+    "walkthroughZh": "临床药理团队依据最低预期生物效应水平（MABEL），建议从 9 µg 起始。临床负责人 Marcus 预计有效剂量约为 10 mg，担心递增超过 10 个队列会拖慢入组并影响融资。他援引食蟹猴的无可观察不良反应剂量（NOAEL，1.0 mg/kg），换算出的最大推荐起始剂量（MRSD）约为 1,935 µg，提出从 500 µg 起步，待出现 3 级细胞因子释放综合征（CRS）后再考虑阶梯给药。该建议的安全依据是否充分？",
     "assetProfile": [
       {
         "label": "Asset & Modality",
@@ -78,7 +78,7 @@
         "group": "Preclinical / DMPK / Tox",
         "personaTitle": "Director of Nonclinical Safety",
         "quoteEn": "Our cyno GLP study was super clean up to 1.0 mg/kg with only mild transient IL-6 elevation at 3.0 mg/kg. Strictly speaking under ICH S9, 1/6 HNSTD is well above 500 µg.",
-        "subtextZh": "毒理团队关注 GLP 报告本身是否合规，但往往容易忽略猴与人之间 CD3 亲和力相差 9 倍且猴体无 DLL3 肿瘤抗原负载！",
+        "subtextZh": "毒理团队关注 GLP 报告本身是否合规，但往往容易忽略猴与人之间 CD3 亲和力相差 9 倍且猴体无 DLL3 肿瘤抗原负载。",
         "validConcernZh": "GLP 毒理的确提供了脱靶安全边界和免疫病理基线数据。",
         "blindSpotZh": "健康食蟹猴既没有高表达 DLL3 的肿瘤细胞形成大量免疫突触（Trimer），对 CD3 的亲和力又比人弱 9 倍，导致食蟹猴严重低估人体 CRS 风险。"
       },
@@ -95,7 +95,7 @@
         "personaTitle": "Executive Director, Regulatory Affairs",
         "quoteEn": "FDA CDER/OCE has placed multiple CD3 bispecifics on Clinical Hold when sponsors used NOAEL/HNSTD without MABEL justification. We cannot afford a Hold on our lead asset.",
         "subtextZh": "注册团队最清楚 FDA 对 CD3 双抗的审查底线，需要临药拿出无懈可击的体外-体内定量证据。",
-        "validConcernZh": "避免 IND Clinical Hold 是绝对第一红线。",
+        "validConcernZh": "首要任务是解决可能导致 IND 临床暂停的安全问题。",
         "blindSpotZh": "注册部门通常只知道要按 MABEL 保守起步，但不知道如何用单受试者加速滴定（ATD）帮临床团队把爬坡时间追回来。"
       }
     ],
@@ -105,7 +105,7 @@
         "label": "方案 A：以人源 PBMC MABEL（9 µg）安全起步，耦合单受试者加速滴定（ATD）与方案预埋触发式 Step-Up Dosing",
         "summaryZh": "锚定人源 PBMC 细胞因子释放 EC10（0.02 nM）确立 9 µg 起始剂量，并在前 4–5 个亚治疗队列采用单受试者半对数（约 3 倍）加速滴定快速穿越无效区；早期微剂量不强制 48 小时住院，同时在方案中预埋基于 QSP 模拟的 BOIN 切换与 Step-Up Dosing 触发条款，避免中途停招修方案。",
         "verdict": "OPTIMAL",
-        "regulatoryRiskZh": "完全契合 FDA BsAb (2021) 与 ICH S9 Q&A 监管预期，Pre-IND 会议即可一次性锁定 IND 放行路径。",
+        "regulatoryRiskZh": "可参照 FDA 双特异性抗体指南（2021）和 ICH S9 问答，在 Pre-IND 会议上讨论支持 IND 所需的证据。",
         "scientificCritiqueZh": "9 µg 是待论证的候选首剂。仅当给药后有充分观察与急救保障、逐队列安全审查支持继续且未达到停止条件时，才考虑 ATD，不能预先认定前 5 队列安全；用预埋 QSP 指导的 Step-Up 规则避免后期反复等待 IRB 方案修订。",
         "crossFunctionalImpactZh": "同时解决了 Clinical Director 的时间线焦虑、ClinOps 的早期住院成本压力（仅在进入活性/Step-Up 队列后启用住院监测）与 Regulatory 的 Hold 风险。"
       },
@@ -114,7 +114,7 @@
         "label": "方案 B：采用跨物种亲和力校正后的 1/6 HNSTD（215 µg）起步，联合高剂量地塞米松与预防性托珠单抗替代首周期阶梯给药",
         "summaryZh": "在食蟹猴 GLP 毒理 1/6 HNSTD 换算基础上引入人猴 CD3 亲和力 9 倍差异校正因子推算 215 µg 起始剂量，同步在首剂前给予地塞米松与预防性 IL-6R 拮抗剂削平急性细胞因子峰值，从而跳过多级微剂量爬坡并在常规 3+3 递增下更快抵达 10 mg 预计有效剂量区。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "极高 Clinical Hold 风险！215 µg 对应的血浆 Cmax 约 0.48 nM，已超过体外人 PBMC 细胞因子释放 EC50（0.25 nM）近 2 倍；且 FDA 明确不接受用预防性抗 IL-6 药物来掩盖高于 MABEL 安全阈值的 FIH 起始剂量。",
+        "regulatoryRiskZh": "215 µg 对应的预测 Cmax 约为 0.48 nM，接近人 PBMC 体外细胞因子释放 EC50（0.25 nM）的 2 倍。预防性阻断 IL-6 不足以证明高于 MABEL 估算值的起始剂量安全，本案临床暂停风险较高。",
         "scientificCritiqueZh": "仅校正 CD3 亲和力 9 倍差异仍遗漏了最致命的跨物种盲区——健康食蟹猴体内缺乏 DLL3 阳性肿瘤细胞，无法形成高密度三聚体免疫突触，导致猴毒理严重低估人体 CRS 放大效应。",
         "crossFunctionalImpactZh": "看似兼具定量校正与时间线优势，实则一旦触发 Pre-IND 否决或首例重度 CRS 将导致 IND Clinical Hold 停摆 6–12 个月。"
       },
@@ -132,8 +132,8 @@
         "label": "方案 D：依据外周 T 细胞 CD3 受体占领率（5%–10% RO）设定 450 µg 起始剂量，待观察到 ≥2 级 CRS 后通过方案修订切换为 Step-Up",
         "summaryZh": "沿用经典单抗 FIH 受体占领范式，基于人源 CD3 解离常数（Kd = 20 nM）计算 5% 靶点占领浓度（约 1.0 nM）折算 450 µg 直接起步，将爬坡队列大幅压缩至 4–5 组以保障入组效率；待临床实测到真实人体 IL-6 动力学与 ≥2 级 CRS 信号后，再通过方案修订引入精准阶梯给药。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "首剂风险论证不足，存在 FDA Clinical Hold 风险。Saber et al.（FDA 2017）的官方回顾已明确警示，将经典单抗 5%–10% 受体占领法套用于 CD3 双抗是导致早期双抗严重毒性的典型监管红线。",
-        "scientificCritiqueZh": "CD3 双抗具有极强的催化型免疫突触放大效应，在 CD3 占领率不足 0.1%（0.02 nM）时即可触发细胞因子释放；450 µg 对应 1.0 nM 峰浓，已超人 PBMC EC50 达 4 倍，极易引发首剂致死性 CRS。",
+        "regulatoryRiskZh": "首剂依据不足，可能导致临床暂停。Saber 等（2017）讨论了将常规单抗的 5%–10% 受体占有率假设用于 CD3 双抗的风险。",
+        "scientificCritiqueZh": "CD3 双抗具有极强的催化型免疫突触放大效应，在 CD3 占领率不足 0.1%（0.02 nM）时即可触发细胞因子释放；450 µg 对应 1.0 nM 峰浓，已超人 PBMC EC50 达 4 倍，容易引发首剂致死性 CRS。",
         "crossFunctionalImpactZh": "在未预埋 Step-Up 规则下等待临床出现毒性再走 IRB 方案修订，不仅把首批患者置于极高风险，也会造成数月入组暂停。"
       }
     ]
@@ -144,15 +144,15 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 核查摘要中的倍数说法",
-        "instructionZh": "找到以 µg 为共同单位的前两张卡，用第二张数值除以第一张，核对差距卡。把两项都换成 mg 后再相除。假设一份待核摘要写成 200 倍，计算实际倍数与 200 的差。",
+        "instructionZh": "找到以 µg 表示的 MABEL 剂量和按 NOAEL 推算的 MRSD。用 MRSD 除以 MABEL 剂量，核对比值卡。把两个剂量都换算成 mg 后再相除。假设待核摘要写的是 200 倍，用实算倍数减去 200。",
         "takeawayZh": "这里只复核虚构卡片的一致性，不能据此选择真实起始剂量。",
         "task": {
           "id": "C01-E1",
           "simulatorType": "tce_mabel_sud",
           "startZh": "载入本案参数，打开 Part A，保留全部参数，只做单位与比值核查。",
           "stepsZh": [
-            "找到以 µg 为共同单位的前两张卡，用第二张数值除以第一张，核对差距卡。",
-            "把两项都换成 mg 后再相除。假设一份待核摘要写成 200 倍，计算实际倍数与 200 的差。"
+            "找到以 µg 表示的 MABEL 剂量和按 NOAEL 推算的 MRSD。用 MRSD 除以 MABEL 剂量，核对比值卡。",
+            "把两个剂量都换算成 mg 后再相除。假设待核摘要写的是 200 倍，用实算倍数减去 200。"
           ],
           "checks": [
             {
@@ -176,7 +176,7 @@
       },
       {
         "title": "实验 2 · 核对峰值降幅的分母",
-        "instructionZh": "从两张 IL-6 峰值卡读取数值，用第一项减第二项。将差额除以第一项转成百分数，核对是否达到本题设定的 60% 比较线。",
+        "instructionZh": "从两张 IL-6 峰值卡读取数值，用第一项减第二项。用差值除以第一个峰值，换算成百分数，判断降幅是否达到本题设定的 60%。",
         "takeawayZh": "模型指标只能描述这两条演示曲线，不能用于判定人群安全性。",
         "task": {
           "id": "C01-E2",
@@ -184,7 +184,7 @@
           "startZh": "载入本案参数，切换到 Part B，保留本页初始曲线，勿改任何输入。",
           "stepsZh": [
             "从两张 IL-6 峰值卡读取数值，用第一项减第二项。",
-            "将差额除以第一项转成百分数，核对是否达到本题设定的 60% 比较线。"
+            "用差值除以第一个峰值，换算成百分数，判断降幅是否达到本题设定的 60%。"
           ],
           "checks": [
             {
@@ -209,7 +209,7 @@
     ],
     "formulas": [
       {
-        "title": "MABEL 起始剂量换算（量纲严格校验）",
+        "title": "MABEL 起始剂量换算与量纲核对",
         "latex": "\\text{Dose}_{\\text{MABEL}} (\\mu\\text{g}) = \\frac{C_{\\text{MABEL}} (\\text{nM}) \\times \\text{MW} (\\text{kDa}) \\times V_1 (\\text{L})}{F}",
         "variablesZh": [
           "C_MABEL：体外人源 PBMC/肿瘤共培养体系测得的低效应浓度（如 EC10 或 EC20，单位 nM）",
@@ -239,7 +239,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "VTX-301 CD3 双抗 MABEL vs 食蟹猴 NOAEL",
-      "targetHintZh": "敏感性情景用 10 pM、CD3 Kd 15 nM，比较 4.5 µg 与按 NOAEL 换算的 1,935.5 µg。项目资料用 20 pM、20 nM，剂量比约 215 倍。",
+      "targetHintZh": "在 Part A 中，敏感性分析使用 10 pM（0.010 nM）和 CD3 Kd 15 nM。比较 4.5 µg 与按 NOAEL 换算的 1,935.5 µg。项目资料另用 20 pM 和 20 nM，剂量比约为 215。",
       "params": {
         "tab": "mabel",
         "mabelConc_nM": 0.01,
@@ -351,9 +351,9 @@
         "stage": "Pre-IND / FIH",
         "category": "FIH_PK_TARGET",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于双抗 TCE（如 blinatumomab、teclistamab、tarlatamab）在 FDA Pre-IND 审评中因人/食蟹猴 CD3 亲和力差异（本例 9 倍）触发 MABEL 强制起始剂量（9 µg）与 10 mg 预期有效剂量间横跨 1,100 倍剂量跨度的典型 US Pharma 研发博弈推演。",
-        "titleZh": "MABEL 极低起点（9 µg）与 1,100 倍爬坡深渊：加速单人滴定与细胞因子门控设计",
-        "titleEn": "Bridging the 1,100-Fold MABEL-to-Efficacy Gap via Cytokine-Gated Accelerated Titration",
+        "provenanceBasisZh": "本案模拟 FDA Pre-IND 讨论，参考 blinatumomab、teclistamab 和 tarlatamab 等 T 细胞衔接器的开发经验。人和食蟹猴 CD3 亲和力相差 9 倍、按 MABEL 估算的 9 µg 首剂与预期有效剂量 10 mg 相差约 1,100 倍，均为本案设定。",
+        "titleZh": "从 9 µg 到目标剂量相差约 1,100 倍，哪些细胞因子信号提示应结束加速滴定？",
+        "titleEn": "A 1,100-fold range from 9 µg to the target dose. When should cytokine signals end accelerated titration?",
         "triggerContextZh": "VTX-301 在人 PBMC 体外 CRA 中 IL-6/IFN-γ EC10 仅为 20 pM，MABEL 算出 FIH 起始剂量仅 9 µg，而食蟹猴因 CD3 亲和力弱 9 倍（Kd 180 vs 20 nM）给出误导性的 1.0 mg/kg NOAEL。临床团队担心若全程走 3+3 爬坡需 18 个月以上才触及 10 mg 目标活性窗，但若强行从 500 µg 起步，FDA 极可能下发 IND Clinical Hold。",
         "downstreamCascadeZh": "若未在前 4–5 个亚治疗剂量层设计经监管认可的加速滴定与患者内递增（intra-patient escalation），将导致晚期肿瘤患者大量暴露于无效剂量、入组速度崩盘，且过早触发未加 Step-Up 的 Grade 3 CRS 会直接冻结整个一期研究。",
         "involvedGroups": [
@@ -401,8 +401,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自双抗 TCE 极低 MABEL 剂量期（µg 级）常规 LBA 无法定量且高浓度可溶性肿瘤抗原（sAg）与早期 ADA 干扰游离活性药物测定的高频生物分析实战痛点，结合 ICH M10 生物分析验证规范推演。",
-        "titleZh": "微克级 FIH 血药浓度“全员 BLQ”与可溶性靶点干扰下的生物分析破局",
-        "titleEn": "Overcoming Sub-LLOQ FIH Concentrations and Soluble-Target Interference in TCE Bioanalysis",
+        "titleZh": "微克剂量下，怎样处理低于定量下限和可溶性靶点干扰的样本？",
+        "titleEn": "Measuring active drug at microgram doses when samples fall below quantification or contain soluble target",
         "triggerContextZh": "VTX-301 在 9–81 µg 剂量层预计 Cmax 仅 2–20 ng/mL，常规双抗 ECL 桥接法 LLOQ 为 10 ng/mL，导致早期队列近 80% 样本低于定量下限（BLQ）；同时实体瘤患者血浆中存在高变异的可溶性靶抗原（sAg），且 C2 后约 18% 患者出现中和性 ADA，导致“总药”与“游离活性双抗”读数剧烈分叉。",
         "downstreamCascadeZh": "若缺乏足够灵敏的游离活性双抗分析方法与 M3 删失处理策略，PopPK 无法识别低剂量区 TMDD 非线性清除斜率，进而无法精准标定 Step-Up 首剂暴露与后续 E-R 模型中的真实活性暴露。",
         "involvedGroups": [
@@ -450,10 +450,10 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "直接锚定经核实的历史监管先例：Tarlatamab（Imdelltra，BLA 761344，2024 年获批）在 DeLLphi-301 随机双剂量研究中证实 10 mg Q2W（ORR 40.0%，mPFS 4.9 月）优于 10 倍高剂量 100 mg Q2W（ORR 31.8%，mPFS 3.9 月），并采用 C1D1 1 mg 阶梯预激与 22–24 小时监测；契合 FDA 2024 年 8 月 Project Optimus 终稿指南。",
-        "titleZh": "Project Optimus 下的双抗随机双剂量优化：警惕高剂量 T 细胞耗竭与钟形药效陷阱",
-        "titleEn": "Project Optimus Randomized Dual-Dose Optimization in TCEs: Avoiding High-Dose T-Cell Exhaustion",
+        "titleZh": "Project Optimus 下的随机剂量选择与高暴露时的 T 细胞耗竭或钟形应答",
+        "titleEn": "Project Optimus and randomized dose selection when high exposure may lead to T-cell exhaustion or a bell-shaped response",
         "triggerContextZh": "VTX-301 爬坡至 10 mg Q2W 与 30 mg Q2W 后均未触及严格 MTD，但商业与临床团队惯性倾向选择更高剂量 30 mg Q2W 以追求“最大肿瘤杀伤”。然而参照 Tarlatamab DeLLphi-301（10 mg vs 100 mg Q2W），双抗 TCE 存在三元突触钟形效应与慢性 T 细胞耗竭风险，高剂量不仅拉高 CRS/ICANS，还可能出现疗效持平甚至倒挂。",
-        "downstreamCascadeZh": "若未经随机双剂量评估便直接锁定 30 mg Q2W 进入单臂加速批准注册队列，在 EOP2 或 BLA 审评中将面临 FDA OCE 质疑 RP2D 合理性，极易被要求推迟申报或背负昂贵的上市后随机降量 PMR。",
+        "downstreamCascadeZh": "未随机比较两个剂量就以 30 mg Q2W 启动单臂加速批准注册队列，可能在 EOP2 或 BLA 审评时引发 FDA OCE 对 RP2D 的质疑。补充证据可能推迟申报，也可能需要开展上市后随机剂量研究（PMR）。",
         "involvedGroups": [
           "Clinical Development (MD)",
           "Biostatistics",
@@ -473,7 +473,7 @@
               "id": "OPT_A",
               "label": "直接选定耐受的最高剂量 30 mg Q2W 开启单臂关键试验，承诺上市后在 PMR 中补做 10 mg 对比",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "FDA 2024 年 8 月 Project Optimus 终稿指南明确反对将剂量优化推迟至上市后；且在 Tarlatamab 10 mg 完胜 100 mg 的先例压力下，未做上市前双剂量随机极可能被 FDA 在 EOP2 直接否决注册路径。"
+              "rationaleZh": "FDA 2024 年 8 月肿瘤剂量优化终稿强调上市前选量。结合 Tarlatamab 10 mg 与 100 mg 的比较结果，若将本案随机剂量比较推迟至上市后，需在 EOP2 说明理由。"
             },
             {
               "id": "OPT_B",
@@ -499,8 +499,8 @@
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "锚定已获批双抗/皮下制剂真实监管里程碑：Teclistamab（Tecvayli，BLA 761291，2022）通过 SC 阶梯给药与深度缓解后转 Q2W 方案（及延迟重启表）落地 REMS 管理；Amivantamab SC（Rybrevant Faspro，PALOMA-3）借助 rHuPH20 使 IRR 从 66% 降至 13%、给药时间缩至 <5 分钟并维持 PK 非劣效（C2 AUC GMR 1.03，C4 Ctrough GMR 1.43）。",
-        "titleZh": "IV 转 SC 缓释削峰与深度缓解期降频/停药重启表（Restart Table）工程化",
-        "titleEn": "IV-to-SC PK Flattening, Response-Adapted De-Escalation, and Dose-Delay Restart Engineering",
+        "titleZh": "从静脉给药改为皮下注射后，如何降低峰浓度并制定维持与恢复给药方案？",
+        "titleEn": "Switching from IV to SC dosing, reducing peak exposure and defining maintenance and restart schedules",
         "triggerContextZh": "VTX-301 静脉输注虽然在关键试验中展示出强效抗肿瘤活性，但社区肿瘤诊所因 IV 首剂 CRS 峰浓度陡峭、需要 24–48 小时住院监护而推广受阻；同时大量患者因感染或物流原因发生 2–6 周延迟给药，急需基于定量模型制定“延迟多久必须重新执行 Step-Up”的说明书重启表，并规划向皮下（SC）剂型与深度缓解后 Q4W 降频演进。",
         "downstreamCascadeZh": "若缺乏基于模型验证的 SC 吸收缓冲桥接与说明书延迟重启表，产品上市后在社区医院渗透率将远低于竞品，且延迟重启不规范会导致患者在复治时暴发非预期 Grade 3/4 CRS 进而触发 FDA 安全警告或加严 REMS。",
         "involvedGroups": [
@@ -522,7 +522,7 @@
               "id": "OPT_A",
               "label": "直接沿用 IV 固定剂量按 1:1 换算为 SC 注射并在说明书中笼统写“延迟超过 14 天由医生自行决定是否重做 Step-Up”",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "SC 生物利用度通常仅 55%–75%，1:1 换算会导致稳态谷浓度跌破非劣效下限；且模糊的延迟重启指引在 FDA 审评中无法通过，极易导致真实世界复治时发生严重 CRS 事故。"
+              "rationaleZh": "若 SC 生物利用度为 55%–75%，按 1:1 换算可能使稳态谷浓度低于非劣效界值。延迟给药后的重启指引不清也可能增加严重 CRS 风险。"
             },
             {
               "id": "OPT_B",

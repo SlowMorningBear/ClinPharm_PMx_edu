@@ -2,9 +2,9 @@
   "id": "C57",
   "order": 57,
   "wave": 10,
-  "titleZh": "D-最优试验设计（FIM / PopED / PFIM）：稀疏采样与参数估计精度",
-  "titleEn": "D-optimal design and parameter precision with sparse PK sampling",
-  "subtitleZh": "儿科 IRB 严格限制每名婴幼儿最多采血 4 次，临床运营随手拍板“2、4、6 小时方便窗口”——PMx 算出 3×3 Fisher 信息矩阵发现 Ka 估计误差飙到 >75%，如何用 D-Optimal 精准布点让 4 针媲美 10 针？",
+  "titleZh": "Fisher 信息矩阵与儿科 D 最优稀疏采样设计",
+  "titleEn": "D-optimal sparse sampling and Fisher information in pediatric studies",
+  "subtitleZh": "伦理委员会允许每名 2–11 岁患儿最多采血 4 次。按网页预设的 24 人和 18% 变异系数，在给药后 2、4、6 小时采样时，吸收速率常数 Ka 的相对标准误为 41.2%。改用 4 个时点能否接近 10 个时点的估计精度？",
   "difficulty": "Principal",
   "estimatedMinutes": 30,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的内部儿科罕见病项目 PED-210 及 IRB 4 点采血博弈为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "理解 Fisher 信息矩阵（FIM = J^T Σ^-1 J）与 Cramér-Rao 下界如何提前在试验招募零名受试者之前，精确预测每个 PK 参数的相对标准误（RSE%）。",
-    "学会识别“拍脑袋方便采血窗（如 2, 4, 6 h）”可能引发的估计精度不足与参数相关性（Ka 与 V 高度相关、RSE >60%），导致儿科 PopPK 审评被 FDA 退回。",
-    "掌握 D-Optimal（最大化 det(FIM)）与分群交错采样（Staggered Sparse Sampling Windows）技术，在严格遵守儿科 IRB 采血上限的前提下实现全参数 RSE <10%（仅用 40% 针数即达 10 点密集方案 46%+ 总 D-效率，单针效率超密集方案 115%）。"
+    "用 Fisher 信息矩阵（FIM = JᵀΣ⁻¹J）和 Cramér–Rao 下界，在入组前估算各 PK 参数的相对标准误（RSE）。",
+    "评估仅在 2、4、6 h 采血可能导致的 Ka 与 V 估计值高度相关、RSE 超过 60% 等问题及其对儿科 PopPK 估计精度的影响。",
+    "在 IRB 采血限制内最大化 det(FIM)，分组错开稀疏采样时间窗。检验能否用 10 点方案 40% 的采血次数，获得超过该方案 46% 的总 D-效率，同时满足各参数 RSE <10%、单次采血相对效率 >115% 的示例目标。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -43,7 +43,7 @@
     "timestamp": "Thu 10:20 AM EST • Protocol Lock in 72 Hours",
     "urgencyTag": "Pediatric IRB Constraint",
     "bodyEn": "Hi PMx Team,\n\nCentral IRB approved PED-210 pediatric enrollment (2–11 years old, N=24) with a strict cap of 4 PK samples per child (total blood volume <3 mL). To avoid overnight stays and make it super easy for parents, ClinOps proposed drawing 3 samples during the single daytime clinic visit at 2h, 4h, and 6h post-dose, plus 1 optional pre-dose trough if convenient.\n\nFDA's Written Request (WR) for Pediatric Exclusivity strictly requires that our pediatric PopPK model estimate CL/F and V/F with RSE <20% and verify absorption rate (Ka) for our new oral suspension! Can we just sign off on the 2h/4h/6h clinic schedule today so we hit our Friday protocol lock?",
-    "walkthroughZh": "距离儿科罕见病项目 PED-210 方案锁版仅剩 72 小时！中心 IRB 硬性限制每名儿童最多采血 4 次，ClinOps 为方便家长免住院，随手提议在门诊白天一次性扎完 2h、4h、6h 三针。但 FDA 儿科独占期书面要求（Written Request, WR）白纸黑字规定：CL/F、V/F 与新混悬液吸收速率 Ka 的估计精度均需满足高标准（RSE <20%），否则 6 个月价值数亿美元的儿科专利延长期直接泡汤！PMx 必须立刻用 Fisher 信息矩阵（FIM）给出精确布点方案！",
+    "walkthroughZh": "PED-210 方案将在 72 小时后定稿。伦理委员会允许每名儿童最多采血 4 次。为避免留院过夜，临床运营团队建议在给药后 2、4、6 小时门诊采血。在本案例中，FDA 书面要求规定 CL/F、V/F 和新混悬液的 Ka 估计值相对标准误均须低于 20%，这关系到能否获得 6 个月的儿科独占期。请用 Fisher 信息矩阵比较可行的采样方案。",
     "assetProfile": [
       {
         "label": "Asset & Formulation",
@@ -80,7 +80,7 @@
         "quoteEn": "Parents of 4-year-olds will NEVER stay overnight for a 24-hour PK draw! If we force a 24-hour inpatient stay, recruitment will collapse and we'll miss the FDA Written Request deadline.",
         "subtextZh": "运营最怕住院采血吓跑患儿家长导致入组失败。",
         "validConcernZh": "要求儿童专门为了一针 24 小时采血住院留观确实极不现实且伦理观感极差。",
-        "blindSpotZh": "24 小时末相点根本不需要住院！只要在稳态下“下一剂给药前（Pre-dose Trough = 24 h post previous dose）”或结合次日早间微采血（DBS/VAMS）就能零住院精准拿到消除相关键信息！"
+        "blindSpotZh": "24 小时末相点根本不需要住院。只要在稳态下“下一剂给药前（Pre-dose Trough = 24 h post previous dose）”或结合次日早间微采血（DBS/VAMS）就能零住院精准拿到消除相关键信息。"
       },
       {
         "group": "Regulatory Affairs / FDA",
@@ -105,8 +105,8 @@
         "label": "方案 A：签字同意 ClinOps 的 2h/4h/6h 方便采血窗，并在后期建模中将儿科 Ka 强行固定为成人片剂值以保证收敛",
         "summaryZh": "为保周五按期锁版并照顾家长体验，接受 2/4/6 h 门诊三针，事后通过固定成人 Ka 避免儿科模型估计发散。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "直接违反 FDA Written Request 对新儿科混悬液吸收特征的评估要求，高概率导致 6 个月儿科独占期被拒！",
-        "scientificCritiqueZh": "2/4/6 h 完全错过吸收上升支（0.5 h）与消除尾相（8–24 h），FIM 实算 Ka RSE 飙升至 >75%、V RSE 畸高，且混悬液 Ka 与成人片剂完全不可强行等同。",
+        "regulatoryRiskZh": "未按 FDA Written Request 评价新儿科混悬液的吸收特征，可能影响获得 6 个月儿科独占期的资格。",
+        "scientificCritiqueZh": "在 2、4、6 小时采样，未覆盖 0.5 小时的吸收早期和 8–24 小时的消除后段。按本案预设，Ka 的相对标准误为 41.2%。改在 0.5、2.5、8、24 小时采样后降至 6.9%。新混悬液与成人片剂的吸收速率也可能不同。",
         "crossFunctionalImpactZh": "看似省了 3 天锁版时间，却把价值 $420M 的儿科专利独占期置于极高风险。"
       },
       {
@@ -114,9 +114,9 @@
         "label": "方案 B：坚持推翻 IRB 4 针上限，向伦理委员会申诉增加至每名患儿 8 针密集采血（含 24 小时住院留观）",
         "summaryZh": "以 FDA Written Request 监管重要性为由要求 IRB 放宽至 8 针传统密集采血，确保非房室分析（NCA）和群体模型双保险。",
         "verdict": "SUBOPTIMAL",
-        "regulatoryRiskZh": "虽然数据精度最高，但极易被儿科中心 IRB 驳回并违背 ICH E11(R1) 最小采血负担伦理原则。",
-        "scientificCritiqueZh": "FIM 计算证明 D-Optimal 4 针方案仅用 40% 的采血针数即可达到 10 针密集方案 46%+ 的总 D-效率（单针信息效率超密集方案 115%，是 Naive 3 点的 13 倍！）且全参数 RSE <10%，根本无需 8 针过度采血。",
-        "crossFunctionalImpactZh": "引发 IRB 二次延迟 3 个月且家长拒签率飙升，反致无法按期完成入组。"
+        "regulatoryRiskZh": "虽然采样精度较高，但可能增加患儿负担。需按 ICH E11(R1) 说明额外采血的必要性，回应儿科中心 IRB 的伦理关切。",
+        "scientificCritiqueZh": "按网页预设，四点方案的采样次数为十点参照方案的 40%，相对 D 效率为 46.3%，三项参数的相对标准误均低于 10%。三点方案的 D 效率为 3.5%。这些结果支持先评估四点方案，无需直接要求每名儿童采血 8 次。",
+        "crossFunctionalImpactZh": "若 IRB 复审再延误 3 个月，且更多家长拒绝同意，可能难以按期完成入组。"
       },
       {
         "id": "OPT_C",
@@ -144,14 +144,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 多一个点，哪些参数获益？",
-        "instructionZh": "在 Naive 3 点下找出 RSE 最大的参数，记录其 RSE 和 D-效率。切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。",
+        "instructionZh": "选择三点采样方案（2、4、6 h）。找出最大的相对标准误（RSE），记录该值和 D-效率。切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。",
         "takeawayZh": "D-效率相对于密集参照计算，不能替代各参数精度的逐项检查。",
         "task": {
           "id": "C57-E1",
           "simulatorType": "doptimal_fim_design",
           "startZh": "载入本案参数，保留 N 为 24、残差 CV 为 18%。",
           "stepsZh": [
-            "在 Naive 3 点下找出 RSE 最大的参数，记录其 RSE 和 D-效率。",
+            "选择三点采样方案（2、4、6 h）。找出最大的相对标准误（RSE），记录该值和 D-效率。",
             "切换到 D-Optimal 4 点，重读同一参数与 D-效率，判断三项 RSE 是否都低于 20%。"
           ],
           "checks": [
@@ -193,7 +193,7 @@
         "task": {
           "id": "C57-E2",
           "simulatorType": "doptimal_fim_design",
-          "startZh": "载入本案参数，选 Naive 3 点，保持 CV 18%。",
+          "startZh": "载入本案参数，选择三点采样方案，将残差 CV 设为 18%。",
           "stepsZh": [
             "记录 N 为 24 时的 Ka RSE，按 RSE 与 1/√N 成比例估算 N 为 60 时的读数。",
             "把 N 调到上限 60，记录 Ka、CL 的 RSE 和 D-效率，再对照 20% 的练习标准。"
@@ -219,7 +219,7 @@
             }
           ],
           "rubricZh": [
-            "指出 CL 已低于 20%，Ka 仍然高于 20%，用舍入后的起点推算可能差约 0.1 个百分点。",
+            "N = 60 时，CL 的相对标准误低于 20%，Ka 的相对标准误仍高于 20%。用舍入后的起始值推算，结果可能相差约 0.1 个百分点。",
             "在相同人数下比较设计时 D-效率不变，不能推出单个参数精度不变。"
           ]
         }
@@ -304,9 +304,9 @@
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "用 Wang et al. (2012) 儿科精密度标准锁定 6 个月独占期",
+        "objectiveZh": "用 Wang 等（2012）的精度标准评估儿科研究设计能否满足书面要求。",
         "whatToSayEn": "Our FIM and 500-replicate SSE demonstrate 98% power that pediatric CL/F and V/F 95% CIs fall strictly within FDA's 60%–140% precision criterion with only 24 children and 4 micro-samples each.",
-        "whyItWorksZh": "直接对标 FDA OCP 儿科审评官内部使用的 Wang et al. 60%–140% 精密度金标准，大幅降低发补概率。",
+        "whyItWorksZh": "模拟结果有助于论证样本量和采样时间是否合适。是否获得 6 个月儿科独占期仍取决于对完整书面要求及研究结果的审评。",
         "pitfallToAvoidZh": "只报点估计 RSE 而不做包含 IIV 与真实采样抖动的 SSE 压力测试。"
       },
       {
@@ -321,7 +321,7 @@
       "title": "Pediatric Protocol PK Sampling Justification — PopED/FIM & SSE Summary (CTD / iPSP)",
       "templateType": "Regulatory Protocol Justification",
       "contentEn": "SECTION 9.3: JUSTIFICATION OF SPARSE PEDIATRIC PK SAMPLING DESIGN (N = 24, 4 SAMPLES/CHILD)\n\n1. METHODOLOGY:\n   - Optimal design evaluation (FIM / PopED) and 500-replicate Stochastic Simulation and Estimation (SSE) were performed using the allometrically scaled adult PopPK prior.\n\n2. DESIGN COMPARISON (N = 24, CV = 18%):\n   - Naive Convenience Schedule (2, 4, 6 h): Unacceptable identifiability (Ka RSE > 70%, D-Efficiency < 35%).\n   - Selected Steady-State D-Optimal Window (Pre-dose [24h], 0.25–0.75h, 2–3h, 6–8h): CL RSE 4.8%, V RSE 6.2%, Ka RSE 11.4%; 98% probability of meeting FDA pediatric 60%–140% CI precision criterion with ZERO overnight stays and total blood volume < 2.0 mL.\n\n3. OPERATIONAL RULE:\n   - Exact clock times of the preceding 2 doses and all 4 blood draws (Actual Time to the minute) must be captured in eCRF.",
-      "usageNotesZh": "直接粘贴至儿科研究方案第 9 节与 FDA iPSP/Written Request 沟通包，一次性说服 IRB 与 FDA OCP。"
+      "usageNotesZh": "可用于起草儿科方案第 9 节及 FDA iPSP 或 Written Request 沟通材料。分别回应 IRB 和 FDA OCP 的审查重点。"
     }
   },
   "programDossier": {
@@ -331,9 +331,9 @@
         "stage": "Phase 1b / 2",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "锚定 FDA 2022 儿科临床药理指导原则及 Wang et al. (J Clin Pharmacol 2012, FDA OCP 团队发表) 儿科样本量精密度金标准：要求经仿真确认 CL 与 V 点估计的 95% 置信区间有 ≥80% 概率完全落入几何均值 60%–140% 区间。",
-        "titleZh": "从渐近 FIM 升级至 500 次 SSE：验证 FDA Wang (2012) 儿科 60%–140% 精密度金标准",
-        "titleEn": "Beyond Asymptotic FIM: 500-Replicate SSE Confirming FDA Wang (2012) 60%–140% Pediatric Precision",
+        "provenanceBasisZh": "参考 FDA 2022 年儿科临床药理学指南和 Wang 等（J Clin Pharmacol，2012）的研究，本例用模拟评估一项精度标准，即 CL 和 V 估计值的 95% 置信区间有至少 80% 的概率完全落在各自几何均值的 60%–140% 之间。",
+        "titleZh": "用 Fisher 信息矩阵与 500 次模拟再估计评估 Wang 等（2012）提出的儿科精度标准",
+        "titleEn": "Moving from the Fisher information matrix to 500 simulation–estimation runs to evaluate the 60%–140% pediatric precision criterion in Wang et al. (2012)",
         "triggerContextZh": "FDA OCP 审评官指出渐近 Fisher 信息矩阵（FIM）假设大样本正态近似，在 N=24 含高 IIV（ω_CL=38%）与 10% 脱落的小样本儿科试验中往往过于乐观，要求补交 500 次随机仿真-估计（SSE）验证。",
         "downstreamCascadeZh": "若未用 SSE 校验小样本非线性偏差，实际入组 24 例后可能仅有 62% 把握度达到 FDA 60%–140% 精密度标准，导致儿科研究被迫中途扩容。",
         "involvedGroups": [
@@ -379,11 +379,11 @@
         "stage": "Phase 2b / 3",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：对于二房室大分子或慢吸收药物，单名患者只采 3–4 针无法覆盖多指数相，行业标准做法是在 PopED 中设计“分群交错稀疏采血（2–3 个随机子组错开时间窗）”，把群体信息拼成完整曲线。",
-        "titleZh": "多室模型交错采血设计（Staggered Sparse Sampling）：拆解两套 3 针子组覆盖全曲线",
-        "titleEn": "Staggered Sparse Sampling Sub-Schedules for Multi-Compartment Identifiability",
-        "triggerContextZh": "二期分析发现 PED-210 在儿童中呈现明显二房室分布（需估计 CL, V1, Q, V2, Ka 共 5 个参数），单名儿童 4 针无法同时辨识 5 个参数！",
-        "downstreamCascadeZh": "若强行给所有儿童安排完全相同的 4 个固定时刻，Q 与 V2 将完全不可识别（条件数 >5,000），引发外周蓄积预测失真。",
+        "provenanceBasisZh": "单名患儿采血 3–4 次，可能难以覆盖二房室分布的多个阶段或缓慢的吸收过程。本例设想用 PopED 比较 2–3 个子组的交错采样时间窗，以增加群体层面的信息。",
+        "titleZh": "两组各采血 4 次、合计覆盖 7 个时点，能否估计二房室模型的参数？",
+        "titleEn": "Can two staggered four-sample schedules covering seven distinct times characterize two-compartment kinetics?",
+        "triggerContextZh": "II 期数据提示 PED-210 在儿童中的分布更符合二房室模型，需要估计 CL、V1、Q、V2 和 Ka。每名儿童只有 4 个样本，如何利用群体中的互补信息估计这 5 个参数？",
+        "downstreamCascadeZh": "若所有儿童在相同的 4 个时点采样，可能难以分别估计 Q 和 V2。在本案假设下，条件数超过 5,000 提示估计可能不稳定，需检查外周室蓄积的预测。",
         "involvedGroups": [
           "Clinical Operations",
           "Biostatistics",
@@ -391,8 +391,8 @@
         ],
         "modelingLeverage": {
           "modelType": "PopPK",
-          "questionAnsweredZh": "把 28 名儿童随机分入 A/B 两套互补 4 点时间窗（合起来覆盖 7 个正交时刻），能否在不增加单人采血的前提下精准估计全 5 个二房室参数？",
-          "clinicalBurdenSavedZh": "单名患儿采血维持 4 针不变，却实现群体级 7 点全相覆盖！",
+          "questionAnsweredZh": "将 28 名儿童随机分到两个互补的四点采样组，合计覆盖 7 个不同的时点。能否在不增加每名儿童采血次数的条件下，达到二房室模型 5 个参数的精度要求？",
+          "clinicalBurdenSavedZh": "每名儿童仍采血 4 次，两组合计覆盖 7 个时点。",
           "residualRiskZh": "站点护士若混淆 A/B 组时间表会引发方案偏离，需通过 IRT/EDC 卡片化提示防错。"
         },
         "miniDecision": {
@@ -402,24 +402,24 @@
               "id": "OPT_A",
               "label": "在 IRT 随机化时将患儿 1:1 分配至 A 组（0h, 0.5h, 3h, 8h）与 B 组（0h, 1.5h, 5h, 12h 采血包），用 PopED 验证群体 5 参数 RSE <18%",
               "verdict": "OPTIMAL",
-              "rationaleZh": "经典群体最优交错设计（Group D-Optimal）：单人负担零增加，群体维度获得 7 个互补信息支点，彻底解锁二房室全部参数。"
+              "rationaleZh": "两组交错采样，每名儿童仍只采血 4 次，全组共覆盖 7 个时点。能否精确估计二房室模型的 5 个参数，需另用该模型检验。网页的三参数信息矩阵无法回答这个问题。"
             },
             {
               "id": "OPT_B",
               "label": "忽略二房室特征，强行以一房室模型拟合全部儿科数据以降低待估参数数量",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "结构模型误设会严重偏倚峰谷比与半衰期外推，被 FDA OCP 在 VPC 与 CWRES 诊断中一眼识破。"
+              "rationaleZh": "结构模型不合适可能使峰谷比与半衰期的预测产生偏差。应结合可视化预测检验（VPC）和条件加权残差（CWRES）评估。"
             },
             {
               "id": "OPT_C",
               "label": "向 IRB 申请把一半儿童改为 8 针密集采血、另一半 0 针不采血",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "对部分儿童施加 8 针不均衡负担难过 IRB，且另外一半零 PK 数据无法参与暴露-效应个体分析。"
+              "rationaleZh": "一半儿童要采血 8 次，超过本案规定的上限，且负担分配不均。其余儿童没有药代样本，难以直接估计个体暴露并分析其与应答的关系。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "通过 PopED 优化双组交错设计（Group A n=14 + Group B n=14），确保合并 FIM 条件数 κ < 150 且全部 5 个结构参数 RSE < 18%。",
-        "crossFunctionalAlignmentZh": "ClinOps 在中心采血包上用红/蓝双色标签区分 A/B 组时间窗，彻底杜绝站点执行混淆。",
+        "quantitativeDesignSpecZh": "在 PopED 中比较两组各 14 人的交错采样方案，检验合并 Fisher 信息矩阵的条件数 κ 能否低于 150，且 5 个结构参数的相对标准误能否均低于 18%。",
+        "crossFunctionalAlignmentZh": "由临床运营团队在采血包上标注 A、B 组及各自的采样时间窗，辅以红、蓝两种颜色降低混淆风险。",
         "referenceAnchor": "PopED Multi-Group Staggered Optimal Design Methodology (Derived)"
       },
       {
@@ -427,9 +427,9 @@
         "stage": "Phase 1b / 2",
         "category": "FORMULATION_CMC_BRIDGE",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：儿科口服混悬液通常伴随相对成人片剂的相对生物利用度（F_rel）差异与餐食交互，必须通过少量健康成人 rBA 桥接先锁死混悬液 Ka/F_rel 先验，才能让儿科稀疏采样不与发育清除率混淆。",
-        "titleZh": "解耦“剂型 F_rel”与“儿童发育 CL”的共线性：成人混悬液 rBA 桥接先行锁定先验",
-        "titleEn": "De-Confounding Suspension F_rel from Pediatric Maturation CL via Adult rBA Prior",
+        "provenanceBasisZh": "儿童混悬液与成人片剂的相对生物利用度和食物效应可能不同。可先在健康成人中比较两种制剂，为 Ka 和相对生物利用度提供先验信息，减少将制剂差异误判为发育对清除率影响的风险。",
+        "titleZh": "用成人混悬液相对生物利用度研究区分制剂效应和发育对清除率的影响",
+        "titleEn": "Using an adult relative bioavailability study of the suspension to distinguish formulation effects from maturation of clearance",
         "triggerContextZh": "项目在成人用的是片剂，在儿童直接换用全新口服混悬液。如果直接把儿科混悬液稀疏数据与成人片剂合池建模，模型根本分不清“儿科 CL/F 偏高”到底是儿童代谢快、还是混悬液生物利用度 F 低了 25%！",
         "downstreamCascadeZh": "若 F_rel 与发育成熟度完全共线，儿科模型将得出错误异速缩放指数，误导后续 2 岁以下婴幼儿外推剂量。",
         "involvedGroups": [
@@ -475,9 +475,9 @@
         "stage": "NDA / BLA Filing",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "高概率科学推演：在实际儿科试验执行中，经常出现 20% 患儿未能严格按理论时刻采血（如 0.5h 延迟至 1.1h），PMx 必须评估真实采血偏离对 D-效率的稳健性并证明 Actual Time 模型仍满足独占期精密度。",
-        "titleZh": "真实世界采血抖动下的 D-Optimal 稳健性复核与儿科独占期终审交付",
-        "titleEn": "Robustness of D-Optimal Design Under Real-World Sampling Jitter for Pediatric Exclusivity Filing",
+        "provenanceBasisZh": "假设 20% 的患儿未按计划时间采血，例如原定 0.5 小时的样本延至 1.1 小时采集。评估偏差对 D 效率的影响，并用实际采样时间检验能否达到本例的精度目标。",
+        "titleZh": "检验实际采样时间偏离计划时 D 最优设计的稳健性，准备儿科独占期申请资料",
+        "titleEn": "Testing D-optimal designs with deviations in sampling times and preparing the pediatric exclusivity assessment",
         "triggerContextZh": "儿科研究结束后核查发现，由于婴幼儿静脉穿刺困难，35% 的 0.5h 采样实际落在 0.7–1.3h，ClinOps 恐慌这会破坏最优设计并导致 Written Request 验收失败。",
         "downstreamCascadeZh": "如果数据管理按计划时间（Nominal Time）强行覆盖，Ka 估计将彻底崩塌；而只要保留精确 Actual Time，轻微分散反而在群体层面丰富了吸收曲线时间覆盖！",
         "involvedGroups": [

@@ -2,9 +2,9 @@
   "id": "C83",
   "order": 83,
   "wave": 14,
-  "titleZh": "ADC 首次人体 FIH 定标：载荷驱动 HNSTD 1/6 起始剂量、连接子血浆稳定性、DAR 异质性与三分析物首剂监测（对标 Adcetris）",
-  "titleEn": "ADC First-in-Human Translation: Payload-Driven 1/6 HNSTD Starting Dose, Linker Plasma Stability, DAR Heterogeneity & Multi-Analyte Monitoring (Benchmarked to Adcetris)",
-  "subtitleZh": "比较两种 HNSTD 换算的依据，核查载荷释放和靶点相关毒性，分开监测 ADC、总抗体和未偶联载荷。人血浆体外脱偶联速率高 2.5 倍，不等于人体未偶联载荷 AUC 高 2.5 倍。还要考虑抗体分解、载荷消除及各分析物检测定义。",
+  "titleZh": "ADC 首次人体剂量、连接子稳定性与药物抗体比的异质性",
+  "titleEn": "First-in-human ADC dosing, linker stability and DAR heterogeneity",
+  "subtitleZh": "比较包括 HNSTD 的 1/6 在内的两种剂量换算方法，评估载荷与靶点相关毒性。分别监测 ADC、总抗体和未偶联载荷。人血浆体外脱偶联速率为参照的 2.5 倍，不能据此推断人体载荷 AUC 也为 2.5 倍。还需考虑抗体分解、载荷消除与检测定义。",
   "difficulty": "Principal",
   "estimatedMinutes": 40,
   "phases": [
@@ -30,9 +30,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板以 1.8 mg/kg 比较 DAR 与脱偶联效应，不直接模拟本案约 0.16 mg/kg 的首剂换算。",
   "learningObjectivesZh": [
-    "依据靶点交叉反应和毒性谱比较两种换算，申明是否由载荷主导仍待验证。",
-    "明确 ADC、总抗体及未偶联载荷的分析定义和采后稳定性，另行检查 DAR 分布。",
-    "分别分析载荷和偶联物的暴露与毒性关系，检查清除变化和脱偶联均可能造成的差异。"
+    "结合靶点交叉反应性和毒性谱比较两种剂量换算结果，说明判断毒性是否由载荷主导还需要哪些证据。",
+    "明确完整 ADC、总抗体和未偶联载荷的检测方法，核查采样后的稳定性，并单独分析药物抗体比（DAR）的分布。",
+    "分别评估载荷暴露和偶联物暴露与毒性的关系，考察清除率变化和脱偶联的影响。"
   ],
   "act1Trigger": {
     "artifactType": "EMAIL",
@@ -42,7 +42,7 @@
     "timestamp": "Tue 9:30 AM EST • ADC-833 Pre-IND Steering Committee",
     "urgencyTag": "Pre-IND Decision Gate",
     "bodyEn": "Team,\n\nWe need immediate alignment on three critical FIH issues for ADC-833 (humanized IgG1 + vc-PAB-MMAE stochastic cysteine conjugate, mean DAR = 4.0 [DAR 0/2/4/6/8], IV Q3W for refractory solid tumors):\n\n1. Starting Dose Math: GLP Cynomolgus monkey (target cross-reactive) HNSTD = 3.0 mg/kg Q3W (severe Grade 4 neutropenia and axonal neuropathy at 6.0 mg/kg). Rat (non-cross-reactive) STD10 = 15 mg/kg. Biologics colleagues argue 'mAbs scale 1:1 on mg/kg, so 1/6 Cyno HNSTD = 0.50 mg/kg!' Wait — per Saber & Leighton (FDA 2015), BSA scaling (Km 12/37) gives HED = 0.97 mg/kg -> 1/6 HNSTD = 0.16 mg/kg (~0.15 mg/kg), matching Adcetris's 0.1 mg/kg FIH start!\n2. Linker Stability Warning: Ex vivo incubation at 37C shows maleimide retro-Michael deconjugation in human plasma (k_dec = 0.055/day) is 2.5x faster than in cynomolgus plasma (0.022/day), shifting mean DAR downward faster and potentially elevating circulating free MMAE AUC.\n3. Bioanalytical Budget Cut: Clinical Ops proposes running ONLY Total Antibody ELISA in FIH Cohorts 1–3 to save $600K and deferring Intact ADC + Free MMAE LC-MS/MS until Phase 2.\n\nWhat is our authoritative Clinical Pharmacology recommendation for the Pre-IND package?",
-    "walkthroughZh": "读信时先核对以下问题。依据靶点交叉反应和毒性谱比较两种换算，申明是否由载荷主导仍待验证。明确 ADC、总抗体及未偶联载荷的分析定义和采后稳定性，另行检查 DAR 分布。",
+    "walkthroughZh": "抗体能与哪些物种的靶点结合？结合各物种的毒性表现，比较两种剂量换算结果。在判断毒性是否主要来自载荷前，先核对各方法对 ADC、总抗体和未偶联载荷的检测定义，检查采样后各分析物的稳定性及药物抗体比（DAR）的分布变化。",
     "assetProfile": [
       {
         "label": "Asset & Construct",
@@ -79,13 +79,13 @@
         "quoteEn": "For naked IgG1 monoclonal antibodies, body-weight mg/kg scaling is standard because central volume scales linearly with weight. Starting at 0.50 mg/kg instead of 0.15 mg/kg saves us two escalation cohorts! Why should we use small-molecule BSA Km factors for a 150 kDa antibody?",
         "subtextZh": "生物药研发 VP 习惯按裸单抗 mg/kg 1:1 缩放，试图跳过 0.15 与 0.30 mg/kg 两档直接从 0.50 mg/kg 起步。",
         "validConcernZh": "完整 IgG1 分子的分布容积确实近似与体重成正比。",
-        "blindSpotZh": "致命混淆了「单抗药动学」与「载荷毒理学」：FDA 审评大数据（Saber & Leighton 2015）铁证如山，MMAE 类 ADC 的致死/不可逆毒性由脱偶联与胞内释放的小分子载荷驱动，盲用 mg/kg 缩放 0.50 mg/kg 叠加人血浆 2.5× 脱偶联加速会瞬间触发 FDA Clinical Hold！"
+        "blindSpotZh": "致命混淆了「单抗药动学」与「载荷毒理学」：FDA 审评大数据（Saber & Leighton 2015）铁证如山，MMAE 类 ADC 的致死/不可逆毒性由脱偶联与胞内释放的小分子载荷驱动，盲用 mg/kg 缩放 0.50 mg/kg 叠加人血浆 2.5× 脱偶联加速会瞬间触发 FDA Clinical Hold。"
       },
       {
         "group": "Bioanalytical",
         "personaTitle": "Senior Director Bioanalytical Sciences",
         "quoteEn": "If we only measure Total Antibody ELISA in FIH, we will be flying completely blind on linker instability! Total Antibody stays identical even if 50% of MMAE falls off in human circulation within 48 hours. We need validated Intact ADC, Total Antibody, and pg/mL Free MMAE LC-MS/MS from Cohort 1 Day 1 — plus affinity-capture LC-MS DAR profiling.",
-        "subtextZh": "生物分析总监一针见血指出只测总抗体会完全掩盖血浆脱偶联，力挺从首队列起部署三分析物全套方法。",
+        "subtextZh": "生物分析总监指出只测总抗体会完全掩盖血浆脱偶联，力挺从首队列起部署三分析物全套方法。",
         "validConcernZh": "游离 MMAE 浓度仅在 pg/mL–ng/mL 级（比完整 ADC 摩尔浓低三个数量级），需要高灵敏度稳定采样防离体继续裂解。",
         "blindSpotZh": "需要向管理层量化解释全套三分析物（含抗凝稳定剂采血 SOP）如何直接为下游 CYP3A4 DDI、肝损和体重封顶省下数百万美元。"
       },
@@ -93,7 +93,7 @@
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Executive Director Regulatory Affairs",
         "quoteEn": "The March 2024 FDA Final ADC Clinical Pharmacology Guidance explicitly calls for characterizing intact ADC, total antibody, and unconjugated payload early in development to establish payload-driven E-R safety relationships. Skipping free payload in FIH will draw an immediate FDA Information Request or hold comment.",
-        "subtextZh": "法规总监亮出 2024 年 3 月 FDA ADC 最终指南底线：缺失三分析物与载荷 E-R 根本无法过关。",
+        "subtextZh": "法规负责人援引 FDA 2024 年 3 月 ADC 终稿，提醒团队补充三分析物数据和载荷暴露–反应分析。",
         "validConcernZh": "IND 申报前必须向 FDA 展示经人血浆脱偶联速率校正的游离 MMAE 暴露安全边际。",
         "blindSpotZh": "团队还需提前规划 Adcetris 式的体重上限封顶（如 ≥100 kg 封顶）以避免高体重患者游离载荷过量。"
       }
@@ -104,8 +104,8 @@
         "label": "方案 A：按裸单抗体重等比原则将食蟹猴 1/6 HNSTD 定标为 0.50 mg/kg IV Q3W 起步，为兼顾成本在 Cohort 1–3 仅检测总抗体与完整 ADC 两项指标，待进入 1.2 mg/kg 以上高剂量队列再补充游离 MMAE LC-MS/MS 检测",
         "summaryZh": "沿用裸单抗 1:1 mg/kg 缩放定 0.50 mg/kg 起步，并推迟首队列游离载荷生物分析。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "直接违背 FDA Saber & Leighton（2015）ADC 载荷 BSA 折算先例与 2024 FDA ADC 最终指南，叠加人血浆 2.5× 脱偶联加速信号，极高概率遭遇 FDA IND Clinical Hold。",
-        "scientificCritiqueZh": "0.50 mg/kg 已超 BSA 1/6 HNSTD（0.16 mg/kg）三倍以上，再乘以人血浆 2.5× 脱偶联速率，首剂游离 MMAE 暴露恐逼近食蟹猴毒性边缘，且首队列缺失游离载荷测定将彻底失去验证体外不稳定预警的唯一窗口。",
+        "regulatoryRiskZh": "可参照 Saber 与 Leighton（2015）的 ADC 载荷 BSA 折算及 FDA 2024 年 ADC 终稿。人血浆脱偶联速率高 2.5×，若起始剂量依据不足，可能增加临床暂停风险。",
+        "scientificCritiqueZh": "0.50 mg/kg 已超 BSA 1/6 HNSTD（0.16 mg/kg）三倍以上，再乘以人血浆 2.5× 脱偶联速率，首剂游离 MMAE 暴露恐逼近食蟹猴毒性边缘，且首队列缺失游离载荷测定可能失去验证体外不稳定预警的唯一窗口。",
         "crossFunctionalImpactZh": "一旦首队列突发非预期中性粒细胞缺乏或神经毒且无游离载荷 PK 数据溯源，项目将陷入数月停摆与监管信任危机。"
       },
       {
@@ -113,7 +113,7 @@
         "label": "方案 B：以不交叉反应大鼠 1/10 STD10 经 BSA 换算得出 0.24 mg/kg IV Q3W 作为折中起始剂量，同时仅在 Cohort 1 首例患者开展单次探索性三分析物采样，其余全部队列回归单测总抗体 ELISA 控制 60 万美元预算",
         "summaryZh": "借不交叉反应啮齿类数据折中起步，并把三分析物监测压缩为仅测首例单人。",
         "verdict": "HIGH_RISK",
-        "regulatoryRiskZh": "ICH S9 与 S6(R1) 明确规定对靶点无交叉反应的啮齿类不可单独主导含靶点介导毒性的生物偶联物定标，且单人探索采样不符合 FDA 2024 ADC 指南及 ICH M10 验证标准。",
+        "regulatoryRiskZh": "按 ICH S9 和 S6(R1)，缺乏靶点交叉反应的啮齿类难以单独支持靶点介导毒性的评估。仅采一名患者的数据也难以支持人群推断。可结合 FDA 2024 年 ADC 指南和 ICH M10 分别核查研究设计及检测方法。",
         "scientificCritiqueZh": "单例患者数据无法刻画个体间脱偶联变异与跨剂量线性规律，回归单测总抗体后将对连接子在人体反复给药下的蓄积脱载一无所知。",
         "crossFunctionalImpactZh": "看似省下 60 万美元，实则把致命的载荷暴露盲区与未来重做临床药理桥接的数百万成本全盘转嫁至 Phase 2。"
       },
@@ -313,7 +313,7 @@
         "group": "Clinical Development (MD)",
         "objectiveZh": "在临床方案中提前植入载荷神经毒/粒缺监控与高体重封顶预案",
         "whatToSayEn": "Let's pair our 0.15 mg/kg start with single-patient accelerated titration on Cohorts 1–2 so we reach active MMAE exposure quickly, and track cumulative peripheral neuropathy alongside free MMAE AUC from Cycle 1 so we can benchmark weight-cap dosing (like Adcetris's 180 mg cap) before Phase 2 expansion.",
-        "whyItWorksZh": "既用 ATD 消除临床对 0.15 mg/kg 起步偏慢的焦虑，又把 Adcetris 成熟临床管理经验无缝嫁接到新项目。",
+        "whyItWorksZh": "评估从 0.15 mg/kg 起步采用加速滴定（ATD）时的递增速度，并讨论 Adcetris 临床安全管理经验的适用范围。",
         "pitfallToAvoidZh": "不要把周围神经病变（常在第 4–6 周期爆发）漏出 28 天 DLT 监控视野之外。"
       }
     ],
@@ -332,8 +332,8 @@
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Kaur et al. 2013 ADC 生物分析综述（PMID 23330562）及 FDA 2024 ADC 最终指南对离体连接子裂解假象的警示。",
-        "titleZh": "临床中心常温静置采血管 2 小时导致离体连接子裂解，制造游离 MMAE 暴涨 4 倍假警报！",
-        "titleEn": "Room-Temperature Blood Processing Causes Ex Vivo Linker Cleavage & False Free-MMAE Spike",
+        "titleZh": "样本放置 2 小时后游离 MMAE 浓度为初始值的 4 倍，如何排查离体裂解？",
+        "titleEn": "A fourfold rise in unconjugated MMAE after samples stand for two hours. Could ex vivo linker cleavage explain it?",
         "triggerContextZh": "Cohort 1 某研究中心护士将全血样本在室温搁置 2.5 小时后才离心冻存。LC-MS/MS 检测出该中心游离 MMAE 浓度竟比其他严格执行 15 分钟冰浴离心的中心高出 4.2 倍，瞬间引爆团队对「人体连接子灾难性崩解」的恐慌。",
         "downstreamCascadeZh": "若未识破离体降解假象，SRC 极可能误判连接子在人体彻底失效而贸然终止项目或强行降量，同时破坏整个多分析物 E-R 模型基线。",
         "involvedGroups": [
@@ -344,7 +344,7 @@
         "modelingLeverage": {
           "modelType": "Dosimetry / Multi-Analyte",
           "questionAnsweredZh": "如何通过全血离体稳定性校验与完整 ADC/游离载荷摩尔比值快速鉴别真脱偶联与样本处理伪影？",
-          "clinicalBurdenSavedZh": "避免因错误生物分析假警报误杀优质 ADC 资产或暂停入组 3 个月。",
+          "clinicalBurdenSavedZh": "先排查生物分析误差，降低因假警报而终止 ADC 开发或暂停入组 3 个月的风险。",
           "residualRiskZh": "须对全部研究中心强制推行采血至冻存时间戳审计（≤30 分钟冰浴红线）并复核稳定性验证。"
         },
         "miniDecision": {
@@ -380,9 +380,9 @@
         "category": "FIH_PK_TARGET",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 Adcetris（BLA 125388, P56）真实审评与说明书体重封顶（≥100 kg 封顶 180 mg）先例。",
-        "titleZh": "高体重患者（115–135 kg）按 mg/kg 线性给药导致完整 ADC 与游离 MMAE 暴露超标触发重度粒缺",
-        "titleEn": "Linear mg/kg Dosing in Obese Patients (>=100 kg) Causes Over-Exposure & Severe Neutropenia",
-        "triggerContextZh": "爬坡至 1.8 mg/kg Q3W 时，两例体重 120 kg 以上患者单剂给药超 216 mg，其完整 ADC 与游离 MMAE AUC 比 70 kg 患者高出 48% 并相继出现 4 级发热性中性粒细胞缺乏，成为限制全人群爬坡的伪 DLT。",
+        "titleZh": "按体重给药时的 ADC 与游离 MMAE 暴露过高及重度中性粒细胞减少风险",
+        "titleEn": "Assessing excess ADC and free MMAE exposure and severe neutropenia with mg/kg dosing at 115–135 kg",
+        "triggerContextZh": "剂量递增至 1.8 mg/kg Q3W 时，两名体重超过 120 kg 的患者单次给药均超过 216 mg，完整 ADC 和游离 MMAE 的 AUC 较 70 kg 患者高出 48%。两人均出现 4 级发热性中性粒细胞减少。这些剂量限制性毒性可能与高体重患者暴露过高有关，并可能限制整个队列的剂量递增。",
         "downstreamCascadeZh": "若未及时识别 ADC 清除率呈亚线性体重缩放（CL ∝ WT^0.65 而非 WT^1.0），不仅会误拉低全人群 MTD，还会在 Phase 2/3 中持续重创欧美高体重肿瘤患者耐受性。",
         "involvedGroups": [
           "Clinical Development (MD)",
@@ -428,8 +428,8 @@
         "category": "DDI_ORGAN_SAFETY",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "参考 FDA 2024 年 ADC 临床药理指南和 Adcetris 美国说明书第 12.3 节。真实研究中，酮康唑使 MMAE 暴露增加约 34%。合并分析不同程度肝损害患者时，MMAE 的 AUC 约为肝功能正常患者的 2.3 倍。本案 ADC-833 的预测值和研究方案另行设定，不能作为 Adcetris 用药建议。",
-        "titleZh": "强效 CYP3A4 抑制剂（酮康唑或伏立康唑）和中度肝损害对游离 MMAE 的影响不同，即使完整 ADC 暴露不变",
-        "titleEn": "Strong CYP3A4 Inhibitor or Moderate Hepatic Impairment Doubles Free MMAE Despite Unchanged Intact ADC",
+        "titleZh": "酮康唑、伏立康唑等强 CYP3A4 抑制剂及中度肝功能不全对游离载荷的影响",
+        "titleEn": "How strong CYP3A4 inhibitors (ketoconazole or voriconazole) and moderate hepatic impairment can affect unconjugated MMAE differently even when intact ADC exposure is unchanged",
         "triggerContextZh": "肿瘤患者常因真菌感染联用伏立康唑或伴发肝转移（中度肝损）。体外鉴定证实游离 MMAE 80% 经 CYP3A4 代谢及胆汁排泄；而部分临床同事误以为「ADC 是单抗不怕 CYP 药物相互作用和肝损」，拟在 Phase 2 放开合并强 CYP3A4 抑制剂与中度肝损不调量入组。",
         "downstreamCascadeZh": "若不限制强效 CYP3A4 抑制剂，也不评估中度肝损害患者的剂量，可能漏掉游离 MMAE 的高暴露。本案假设肝损害时稳态暴露可达 2.0–2.3 倍，可能增加 4 级中性粒细胞减少和严重神经毒性风险，并引发强化警示、标签限制或上市后研究要求。不能把该倍数直接套用于单独的酶抑制作用。",
         "involvedGroups": [
@@ -440,7 +440,7 @@
         "modelingLeverage": {
           "modelType": "PBPK",
           "questionAnsweredZh": "强 CYP3A4 抑制剂与中度肝损对游离 MMAE 暴露的定量放大倍数是多少？如何通过 PBPK 与早期临床队列制定精准避雷/减量护栏？",
-          "clinicalBurdenSavedZh": "以机制耦合 ADC-PBPK 精准指导有限样本肝损/DDI 评估，免除盲目大规模全谱 DDI 试验并防止关键研究突发安全事件。",
+          "clinicalBurdenSavedZh": "用机制性 ADC–PBPK 模型筛选肝功能不全和 DDI 研究的重点，在有限样本下优先评估关键风险。对拟省略的研究逐项说明依据，并在关键试验前排查安全隐患。",
           "residualRiskZh": "须确保游离载荷 PBPK 中肝胆转运体（P-gp/OATP）与 CYP3A4 fm 分配经人体临床数据校正。"
         },
         "miniDecision": {
@@ -450,7 +450,7 @@
               "id": "OPT_A",
               "label": "认为 ADC 属大分子单抗，在 Phase 2 全线放开合并强 CYP3A4 抑制剂与中度肝损且不做任何游离载荷监测",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "彻底违背游离小分子载荷药动学规律与 FDA 2024 ADC 指南，将导致合并用药与肝损亚组重度毒性失控。"
+              "rationaleZh": "该做法忽略了 FDA 2024 年 ADC 指南关注的游离小分子载荷 PK。合并用药或肝功能不全可能使载荷暴露升高，增加严重毒性风险。"
             },
             {
               "id": "OPT_B",
@@ -476,8 +476,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "源自 FDA 2024 ADC 指南与 Project Optimus 对多周期累积周围神经病变（CIPN）与给药周期优化的强制关注。",
-        "titleZh": "1.8 mg/kg Q3W 连续给药至第 5–6 周期累计 2–3 级周围神经病变率升至 38%，迫使探索间歇减频或降低单剂",
-        "titleEn": "Cumulative Peripheral Neuropathy Reaches 38% by Cycles 5–6 at 1.8 mg/kg Q3W",
+        "titleZh": "每 3 周 1.8 mg/kg 给药至第 5–6 周期，2–3 级周围神经病变发生率达 38%，如何评估？",
+        "titleEn": "Grade 2–3 peripheral neuropathy reaches 38% by cycles 5–6 at 1.8 mg/kg Q3W. Evaluate longer intervals and lower doses",
         "triggerContextZh": "虽然 1.8 mg/kg Q3W 在第 1 周期耐受良好（DLT 仅 1/6），但进入拓展队列随访至第 5–6 周期后，累计游离 MMAE 神经毒导致 38% 应答患者因 2–3 级周围神经病变被迫停药，大幅折损中位 PFS。",
         "downstreamCascadeZh": "若盲目沿用 1.8 mg/kg Q3W 冲刺关键 Phase 3，将因高停药率输掉无进展生存期（PFS）并在 BLA 审评中遭 FDA Project Optimus 要求上市后剂量优化 PMR。",
         "involvedGroups": [
@@ -510,7 +510,7 @@
               "id": "OPT_C",
               "label": "构建纵向游离 MMAE 累积暴露-神经毒与肿瘤动力学联合模型，在拓展期开展随机双方案优化（如 1.4 mg/kg Q3W vs 1.8 mg/kg 4 周期诱导后减频 Q4W/减量维持），以最大化持续治疗时间与净临床效用",
               "verdict": "OPTIMAL",
-              "rationaleZh": "把 ADC 剂量优化从「第 1 周期 MTD」升维至「多周期累积耐受与疗效持久性」，完美契合 FDA 2024 ADC 指南与 Project Optimus 核心精神！"
+              "rationaleZh": "结合 FDA 2024 年 ADC 指南和 Project Optimus 的思路，选量时除首周期 MTD 外，还应评价多周期累积毒性、耐受性和疗效持续时间。"
             }
           ]
         },
@@ -531,7 +531,7 @@
       {
         "pillar": "PopPK",
         "decisionQuestionZh": "高体重患者（≥100 kg）按体重线性给药是否造成暴露超标？封顶剂量应定在何处？",
-        "clinicalBurdenReducedZh": "以建模直接确立 180 mg 封顶规则（对标 Adcetris），免除高体重独立爬坡并降低 4 级粒缺",
+        "clinicalBurdenReducedZh": "参考 Adcetris 先例，用模型评估 180 mg 剂量上限，以减少高体重患者单独开展剂量递增研究的需要，并降低 4 级中性粒细胞减少风险。",
         "dataInputsAndAssumptionsZh": "核心工具：三分析物同步 PopPK 体重协变量模型；输出全谱体重（50–140 kg）暴露百分位分布。",
         "ichM15CredibilityRiskZh": "属高标签影响模型，直接支撑说明书剂量封顶条文，须执行全面 VPC 与协变量自助法校验。",
         "provenanceTag": "TEACHING_ADAPTATION"
@@ -559,7 +559,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Explain how your FIH and Phase 1b design will separately quantify exposure-response relationships for conjugated ADC versus unconjugated MMAE with respect to both antitumor efficacy and cumulative peripheral neuropathy.",
         "reviewerConcernZh": "EMA 关注三分析物在疗效（完整 ADC 主导）与毒性（游离载荷/完整 ADC 共同驱动）间的因果拆分。",
-        "rebuttalStrategyZh": "提交基于全人群三分析物采样与时间-事件神经毒/粒缺模型及 TGI 模型的双分析物协同 E-R 方案，并在拓展期通过多剂量水平打破完整 ADC 与游离 MMAE 的共线性。",
+        "rebuttalStrategyZh": "提交完整 ADC 与游离 MMAE 的联合暴露–反应分析方案。全体受试者均采样检测三种分析物，分别建立神经毒性和中性粒细胞减少的事件时间模型，并分析肿瘤生长抑制。在扩展期设置多个剂量水平，以便区分两种相关暴露的影响。",
         "fallbackPlanZh": "在拓展期增设 D4 与 D8 关键采样点精确表征游离载荷 Cmax 与形成速率受限清除斜率。"
       },
       {

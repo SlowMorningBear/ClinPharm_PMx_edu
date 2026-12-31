@@ -2,9 +2,9 @@
   "id": "C116",
   "order": 116,
   "wave": 14,
-  "titleZh": "ICH E20 自适应临床试验设计（2025 草案）与无缝 Phase 2/3 PK/PD 联动样本量重估（SSR）、盲态期中分析与 I 类错误控制",
-  "titleEn": "ICH E20 Adaptive Clinical Trials (2025 Draft): Seamless Phase 2/3 PK/PD-Informed Sample Size Re-Estimation (SSR), Blinded Interim Analysis, and Type I Error Control",
-  "subtitleZh": "第一阶段比较三种剂量与安慰剂，第二阶段只保留一个剂量。如何兼顾选量、样本量调整、多重比较与盲态管理？",
+  "titleZh": "ICH E20（2025 年草案）与自适应 II/III 期试验的 I 类错误控制",
+  "titleEn": "Adaptive Phase II/III design and type I error under the 2025 ICH E20 draft",
+  "subtitleZh": "第一阶段比较三种剂量与安慰剂，第二阶段只保留一个剂量。如何用 PK/PD 证据指导剂量选择和样本量重估，同时控制多重性并防止期中结果泄盲？",
   "difficulty": "Principal",
   "estimatedMinutes": 35,
   "phases": [
@@ -31,9 +31,9 @@
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
   "scenarioDisclaimerZh": "本案例中的自免小分子新药 IMM-116 无缝 Phase 2/3 自适应选量与样本量重估（SSR）场景为教学复合情景。项目参数、内部讨论和审评问答均为教学设定。引用资料用于核对相关方法和先例，不能据此认定本案结论或作出用药决定。",
   "learningObjectivesZh": [
-    "精准掌握 ICH E20 自适应临床试验设计（2025 草案）与 FDA 2019 指南的四大监管支柱：严格的 I 类错误率（FWER）控制、统计估计偏倚（Selection Bias）量化、充分的事前临床试验仿真（CTS）规划，以及杜绝「运营偏倚（Operational Bias）」的独立数据监查委员会（iDMC）防火墙治理。",
+    "参考 ICH E20（2025 年草案）和 FDA 2019 年指南，讨论如何控制总体 I 类错误率（FWER）、量化选择偏倚、事先模拟试验，以及通过独立数据监查委员会（iDMC）降低操作偏倚。",
     "比较盲态和非盲样本量重估的适用条件。区分固定阶段权重与多重性调整，说明为什么选量后不能直接套用一个预先指定比较的临界值。",
-    "学会在无缝 Phase 2/3 自适应试验中将临床药理 PopPK/PD 与 MCP-Mod 剂量-效应模型嵌入 Stage 1 选量决策规则，利用早期靶点占位/生物标志物预测长期临床终点并评估选量偏倚，实现既提速 12–14 个月又保住三期注册确证效力！"
+    "将群体 PK/PD 和 MCP-Mod 剂量–反应模型纳入第一阶段选量规则。检验早期靶点占有率或生物标志物能否预测长期结局，量化选量偏倚，评估试验缩短 12–14 个月后能否支持确证性推断。"
   ],
   "act1Trigger": {
     "artifactType": "TEAM_DECK",
@@ -43,7 +43,7 @@
     "timestamp": "Mon 9:00 AM EST • Global Development Governance Deck",
     "urgencyTag": "ICH E20 Seamless Adaptive Design",
     "bodyEn": "Colleagues,\n\nA competitor just entered Phase 3 in moderate-to-severe atopic dermatitis, so the Board wants us to collapse our separate Phase 2b and Phase 3 trials into ONE inferentially seamless Phase 2/3 adaptive trial for IMM-116 (oral small molecule, steep Sigmoid-Emax PK/PD).\n\nLeadership drafted the following 'fast-track' concept for FDA EOP1/Type C:\n1. Stage 1 (Dose Selection): Randomize 220 patients across Placebo, 20, 60, and 120 mg QD (55/arm). At Week 12, let the Sponsor Executive Team peek at unblinded Week 12 clinical scores and PK/PD biomarker data to pick the winning dose.\n2. Stage 2 (Confirmatory + SSR): Drop the losing doses, enroll Stage 2 at the winning dose vs Placebo, and allow an unblinded Sample Size Re-Estimation (SSR) mid-way through Stage 2—doubling N if interim conditional power looks shaky—then pool Stage 1 + Stage 2 patients together and run a standard unadjusted Z-test at alpha = 0.025!\n\nBiostats is alarmed that this draft violates ICH E20 (2025 Draft) on Type I error and operational bias. Please co-architect a regulatory-grade seamless Phase 2/3 PK/PD-informed adaptive protocol before we go to FDA!",
-    "walkthroughZh": "董事会希望在选量后继续使用两阶段数据，并按期中趋势调整样本量。团队需分别说明选量、多重性、样本量调整和信息泄漏风险。第三幕 R 练习把扩样决定简化到第一阶段末，不能验证邮件中另设期中分析的完整方案。",
+    "walkthroughZh": "董事会希望在选定剂量后合并两个阶段的数据，并根据期中趋势调整入组人数。请分别评估剂量选择、多重性、样本量调整和信息泄露带来的风险。第三幕 R 练习将是否扩充样本量的决定移至第一阶段结束时，无法验证邮件中另设期中分析的完整设计。",
     "assetProfile": [
       {
         "label": "Asset & Indication",
@@ -78,23 +78,23 @@
         "group": "Biostatistics",
         "personaTitle": "VP Biostatistics",
         "quoteEn": "What is the chance of a false claim after selecting the strongest arm and revising enrollment? Please show the proposed tests, error rates and Monte Carlo uncertainty under both complete and partial nulls.",
-        "subtextZh": "统计团队要求区分阶段合并和多重比较，说明选量与扩样会怎样影响检验和估计。",
+        "subtextZh": "统计团队希望区分跨阶段数据合并与多重比较问题，说明选量和扩样怎样影响检验与估计。",
         "validConcernZh": "目标是单侧家族错误率不超过 0.025。需要论证检验程序，覆盖全空与部分空假设，并解释模拟误差与模型假定。",
-        "blindSpotZh": "单靠 Week 12 临床终点噪声大（SD = 26），需要临床药理将 Week 4/8 高信噪比 PK/PD 生物标志物与 MCP-Mod 整合进 iDMC 选量决策树以防选错剂量！"
+        "blindSpotZh": "单靠 Week 12 临床终点噪声大（SD = 26），需要临床药理将 Week 4/8 高信噪比 PK/PD 生物标志物与 MCP-Mod 整合进 iDMC 选量决策树以防选错剂量。"
       },
       {
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Clinical Development",
         "quoteEn": "Wait—if an independent DMC makes the Stage 1 dose selection completely behind a firewall without telling leadership the unblinded numbers, how can we be sure they won't pick a toxic 120 mg dose or an underdosed 20 mg arm?",
-        "subtextZh": "临床 VP 担忧把命运交给独立数据监查委员会（iDMC）会失控，其实只要申办方在启动前把清晰的「PK/PD 暴露-效应 + MCP-Mod + 安全性效用函数（CUI）」写死在 iDMC 宪章里，完全无需高管偷看非盲数据！",
+        "subtextZh": "临床 VP 担忧把命运交给独立数据监查委员会（iDMC）会失控，其实只要申办方在启动前把清晰的「PK/PD 暴露-效应 + MCP-Mod + 安全性效用函数（CUI）」写死在 iDMC 宪章里，完全无需高管偷看非盲数据。",
         "validConcernZh": "避免选量只看短期疗效点估计而忽略长期安全性/耐受性（如 120 mg 带来两倍不良事件却只多 1 分疗效）。",
-        "blindSpotZh": "低估了 ICH E20 对「运营偏倚（Operational Bias）」的零容忍态度——一旦申办方高管在三期续接期间获知非盲疗效数字，哪怕事后微调入组标准或中心分配都会令整个试验丧失确证效力！"
+        "blindSpotZh": "低估了 ICH E20 对「运营偏倚（Operational Bias）」的零容忍态度——一旦申办方高管在三期续接期间获知非盲疗效数字，哪怕事后微调入组标准或中心分配都会令整个试验丧失确证效力。"
       },
       {
         "group": "Regulatory Affairs / FDA",
         "personaTitle": "Senior Director Regulatory Affairs",
         "quoteEn": "ICH E20 (2025 Draft) and FDA 2019 Adaptive Guidance explicitly require pre-specification of ALL adaptation rules, a formal Adaptive Design Simulation Report (evaluating Type I error, power, and estimation bias), and an airtight firewall charter reviewed by FDA BEFORE Stage 1 unblinding!",
-        "subtextZh": "法规总监明确通关条件：无缝 Phase 2/3 不是不能批，而是必须把全套规则、CHW 权重、有望区界限、仿真报告与 iDMC 防火墙宪章在入组前提交 FDA 书面确认！",
+        "subtextZh": "法规总监明确通关条件：无缝 Phase 2/3 不是不能批，而是必须把全套规则、CHW 权重、有望区界限、仿真报告与 iDMC 防火墙宪章在入组前提交 FDA 书面确认。",
         "validConcernZh": "在试验启动前（而非期中分析前夕）通过 Type C / EOP1 会议锁定 FDA 对自适应方案与统计分析计划（SAP）的认可。",
         "blindSpotZh": "需提前评估「推断性无缝（两阶段合并检验）」与「运营性无缝（Stage 1 仅选量不并入主检验）」在样本量与合规风险上的权衡。"
       },
@@ -102,7 +102,7 @@
         "group": "Clinical Operations",
         "personaTitle": "Director Clinical Operations",
         "quoteEn": "If we pause enrollment for 5 months while waiting for Stage 1 Week 12 readouts and iDMC dose selection, we lose half of our 14-month timeline savings AND sites go cold! Plus, if SSR doubles Stage 2 enrollment overnight, drug supply will stock out unless CMC pre-stages blinded bottles!",
-        "subtextZh": "ClinOps 总监指出无缝自适应试验最容易翻车的运营命门：盲态包装库存缓冲、连续入组不中断设计，以及避免因公开宣布「样本量增加」反推出期中疗效处于有望区（反向泄密效应）！",
+        "subtextZh": "临床运营团队提醒，要预留维持盲态所需的药品库存，保证连续入组。公开扩样决定还可能让人推断期中疗效落在有希望的区间，造成信息泄露。",
         "validConcernZh": "确保 CMC 提前备足最大 SSR 上限的盲态药盒，并把期中入组空窗压缩到最低。",
         "blindSpotZh": "需要生物统计在仿真中计入期中分析期间已入组但尚未达终点的「流水线患者（Overrunning Patients）」的处理规则。"
       }
@@ -164,14 +164,14 @@
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 把五臂演示与项目设计分开",
-        "instructionZh": "载入本案参数。保留陡峭 SigEmax，效应 14、ED50 40 mg、每臂 55 人、标准差 26、目标差 10。读取最大对比、最大成对信号和网格 MED。核对页面列出的 0、10、30、100、300 mg 五臂。手算总人数，再核对 MED 是否恰好也是一个演示剂量。",
+        "instructionZh": "载入本案参数。保留陡峭 SigEmax，效应 14、ED50 40 mg、每臂 55 人、标准差 26、目标差 10。记录最大对比信号、最大成对信号，以及模型网格中的最小有效剂量（MED）。核对页面列出的 0、10、30、100、300 mg 五臂。手算总人数，再核对 MED 是否恰好也是一个演示剂量。",
         "takeawayZh": "五臂工具没有执行项目的期中分析、治疗选择或盲态重估。信号达到参考线不能验证总体 I 类错误。",
         "task": {
           "id": "C116-E1",
           "simulatorType": "mcp_mod_dose_finding",
           "startZh": "载入本案参数。保留陡峭 SigEmax，效应 14、ED50 40 mg、每臂 55 人、标准差 26、目标差 10。",
           "stepsZh": [
-            "读取最大对比、最大成对信号和网格 MED。",
+            "记录最大对比信号、最大成对信号，以及模型网格中的最小有效剂量（MED）。",
             "核对页面列出的 0、10、30、100、300 mg 五臂。手算总人数，再核对 MED 是否恰好也是一个演示剂量。"
           ],
           "checks": [
@@ -314,7 +314,7 @@
         "objectiveZh": "让临床 VP 安心接受「申办方零非盲接触」，用事前写死的 PK/PD + 安全 CUI 宪章替代高管临场拍板",
         "whatToSayEn": "You don't lose scientific control by keeping leadership blinded—you actually gain a stronger, FDA-defensible trial! By coding our exact clinical judgment (PK/PD target engagement, MCP-Mod efficacy curve, and safety ceiling thresholds) directly into the iDMC charter BEFORE trial start, the independent committee executes our exact strategy behind an ICH E20 firewall while keeping confirmatory integrity 100% bulletproof.",
         "whyItWorksZh": "把「失去控制感」转化为「把我们的临床智慧提前编码成不可篡改的防火墙决策树」，既打消医学顾虑又死守 ICH E20 零运营偏倚底线。",
-        "pitfallToAvoidZh": "切忌向高管妥协承诺「期中只给 CEO 和 CMO 两人签保密协议偷看一眼」——只要申办方决策层触碰非盲期中数据，ICH E20 即直接判定运营偏倚风险高危！"
+        "pitfallToAvoidZh": "即使签署保密协议，也不应安排 CEO 或 CMO 在预设程序外提前查看非盲期中数据。参考 ICH E20 草案，在数据访问方案中管理操作偏倚风险。"
       },
       {
         "group": "Biostatistics",
@@ -346,8 +346,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "源自 FDA 2019 自适应终稿与 ICH E20（2025 草案）核心统计学警示：当 Stage 1 从多个剂量中「择优挑选表现最好的臂」进入 Stage 2 时，Stage 1 的随机高估（Winner's Curse）会直接导致总体疗效点估计正向偏倚！",
-        "titleZh": "无缝选量后出现「赢家诅咒（Winner's Curse）」：Stage 1 胜出臂疗效点估计系统性虚高 18%，如何校正 USPI 临床疗效数字？",
-        "titleEn": "Winner's Curse Selection Bias in Seamless Phase 2/3 Inflates Naive Pooled Efficacy Estimate by 18%",
+        "titleZh": "第一阶段入选组效应高估 18% 时，如何校正用于美国处方信息的估计值？",
+        "titleEn": "Correcting an 18% upward bias in the winning arm’s stage 1 effect estimate for US labeling",
         "triggerContextZh": "假设选量后直接合并两阶段数据，模拟中入选剂量的疗效估计平均偏高 18%。这是本议题另设的假想结果。即使假设检验已控制错误率，仍需考察点估计与区间覆盖率。",
         "downstreamCascadeZh": "若缺乏选量偏倚（Selection Bias）定量评估与中位无偏估计量（Median-Unbiased Estimator），审评员可能质疑说明书第 14 节疗效幅度夸大，甚至要求仅用 Stage 2 独立样本报告疗效。",
         "involvedGroups": [
@@ -379,11 +379,11 @@
               "id": "OPT_C",
               "label": "为了消除点估计偏倚，干脆把 Stage 1 的所有优胜臂患者全部踢出最终假设检验与估计（强行改回纯运营性无缝）",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "直接舍弃 Stage 1 全部数据白白浪费了 110 例宝贵患者统计信息，使总样本量暴增、成本与入组时间大幅延长，属于未用足 MUE 校正工具的过度退让。"
+              "rationaleZh": "舍弃 Stage 1 数据会损失 110 例患者的信息，可能增加后续入组需求。可将 Stage 2 独立估计与校正选量影响后的中位无偏估计（MUE）等方法比较。"
             }
           ]
         },
-        "quantitativeDesignSpecZh": "在 CTS 报告中输出 4 种底层剂量曲线下的朴素估计偏倚 vs 中位无偏估计量（MUE）残余偏倚（证明 MUE 将偏倚从 +18% 压降至 <2%），并确保 Stage 2 独立点估计与合并 MUE 一致。",
+        "quantitativeDesignSpecZh": "模拟 4 种剂量–反应曲线，比较朴素估计和 MUE 的均值偏倚、中位偏倚与区间覆盖率。检验本例的 +18% 偏倚能否降至 <2%，并与 Stage 2 独立估计比较。",
         "crossFunctionalAlignmentZh": "生物统计与定量药理共同完善 SAP 估计量章节，并与临床医学对齐 USPI 第 14 节双列呈现规范。",
         "referenceAnchor": "ICH E20 Adaptive Designs (2025 Draft); FDA Adaptive Guidance (2019)"
       },
@@ -393,8 +393,8 @@
         "category": "FDA_DOSE_BACKFILL",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "基于 ICH E20（2025 草案）与 FDA 临床药理实践：无缝试验期间若不停顿入组，期中分析截断时已入组但尚未走到 Week 12 的「流水线患者（Overrunning Patients）」处理不当会破坏 Stage 1 与 Stage 2 的独立性！",
-        "titleZh": "期中不停顿入组产生 48 例「流水线患者（Overrunning）」——归入 Stage 1 还是 Stage 2 才不会破坏 CHW 独立性？",
-        "titleEn": "48 Overrunning Patients Enrolled During Interim Window — Stage Assignment Rules to Preserve CHW Independence",
+        "titleZh": "期中审阅时入组的 48 人应计入哪个阶段？如何维持分析所需的独立性？",
+        "titleEn": "Assigning 48 participants enrolled during interim review to a stage while preserving independence in the CHW test",
         "triggerContextZh": "为了防止临床中心停摆变冷，IMM-116 在 Stage 1 满员等待 Week 12 终点及 iDMC 选量的 14 周窗口内保持了连续入组，结果产生了 48 例在选量前就已随机分入各剂量臂（含即将被淘汰的 20 mg 和 120 mg 臂）但尚未读出的「流水线患者（Overrunning Patients）」。临床运营急问：这些患者该怎么统计，会不会污染 CHW 组合检验的独立性？",
         "downstreamCascadeZh": "若事后随意把流水线患者塞进 Stage 2 却把其中提前看过的早期访视用于期中选量，将直接打破 Z_1 与 Z_2 的统计独立性前提，令整个 CHW 组合检验数学基础瞬间坍塌！",
         "involvedGroups": [
@@ -405,7 +405,7 @@
         "modelingLeverage": {
           "modelType": "Clinical Trial Simulation",
           "questionAnsweredZh": "在不暂停中心入组的前提下，如何事前写死流水线患者（Overrunning）的统计归属与脱落臂受试者伦理过渡规则？",
-          "clinicalBurdenSavedZh": "避免 14 周全中心暂停入组导致的 4–5 个月额外拖延，同时 100% 守住 CHW 两阶段统计独立性。",
+          "clinicalBurdenSavedZh": "连续入组可避免暂停招募 14 周，预计减少 4–5 个月的延误。需明确观测值的阶段归属，并检查 CHW 检验的独立性条件。",
           "residualRiskZh": "分入被淘汰剂量臂的流水线患者须制定清晰无缝的盲态换药/过渡安全伦理条款。"
         },
         "miniDecision": {
@@ -421,13 +421,13 @@
               "id": "OPT_B",
               "label": "先偷偷用这 48 例患者的早期 Week 4 分数辅助期中选量，随后再把他们全部划归 Stage 2 计算 Z_2",
               "verdict": "HIGH_RISK",
-              "rationaleZh": "把已用于影响 Stage 1 选量决策的受试者划入 Stage 2，彻底破坏了 Z_1 与 Z_2 条件独立的数学根基，直接导致 CHW 检验失效、I 类错误膨胀！"
+              "rationaleZh": "将影响 Stage 1 选量的数据再次用于 Stage 2 统计量，可能使 Z_1 与 Z_2 相关，增加 CHW 检验的 I 类错误率。"
             },
             {
               "id": "OPT_C",
               "label": "事前在 SAP 划清随机序号边界使 Z_1 与 Z_2 所含受试者 100% 互斥零交叉（未入期中决策者合法归 Stage 2），并为淘汰臂受试者设安全过渡",
               "verdict": "OPTIMAL",
-              "rationaleZh": "严守「任何影响 Stage 1 决策的数据绝不进入 Stage 2 独立统计量」的互斥铁律，既满足 ICH E9(R1) 全随机 ITT 完整性，又 100% 保住 CHW 独立性与连续入组提速红利！"
+              "rationaleZh": "预先规定哪些观测用于选量、哪些计入 Stage 2。交代所有随机入组者的分析归属，并验证拟用 CHW 检验的 I 类错误率。"
             }
           ]
         },
@@ -441,8 +441,8 @@
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "TEACHING_ADAPTATION",
         "provenanceBasisZh": "本议题用虚构的方差变化比较盲态和非盲重估。错误率表现需要结合调整规则和最终检验评估。",
-        "titleZh": "期中尚未揭盲就发现合并总方差竟比历史文献高出 40%——应直接触发非盲 SSR 还是先跑盲态方差 SSR？",
-        "titleEn": "Blinded Pooled Variance Exceeds Assumption by 40% Mid-Trial — Blinded SSR vs Unblinded SSR?",
+        "titleZh": "揭盲前合并方差比历史估计高 40%，是否应重估样本量？",
+        "titleEn": "Pooled variance exceeds historical estimates by 40% before unblinding. Should sample size be reassessed blinded or unblinded?",
         "triggerContextZh": "第二阶段过半时，在盲态下观察到合并标准差 35，高于预设的组内标准差 26。合并方差还可能包含组间均值差异。如何判断原样本量是否足够？",
         "downstreamCascadeZh": "若盲目跳过盲态方差重估直接提前揭盲做非盲 SSR，会引入额外的非盲防火墙运维风险与权重折损；而若放任方差膨胀不管，则坐视三期把握度崩盘！",
         "involvedGroups": [
@@ -475,7 +475,7 @@
               "id": "OPT_C",
               "label": "维持原定样本量不变赌一把运气，等试验锁库失败后再做亚组事后补救分析",
               "verdict": "SUBOPTIMAL",
-              "rationaleZh": "眼睁睁看着三期把握度掉到 64%（超过三分之一概率假阴性翻车）却无动于衷，彻底浪费了事前预设自适应安全网的战略价值。"
+              "rationaleZh": "若在合理情景下把握度降至 64%，应评估预设的自适应调整方案。仅凭盲态合并方差无法断定把握度已降至这一水平。"
             }
           ]
         },
@@ -489,8 +489,8 @@
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "provenanceBasisZh": "基于全球多区域无缝 Phase 2/3（MRCT）在欧美与东亚（PMDA/NMPA）的监管一致性挑战（ICH E17 + ICH E20 交叉场景）。",
-        "titleZh": "全球多区域无缝 Phase 2/3 中，Stage 1 入组全部在欧美完成、Stage 2 才纳入日本与中国中心——PMDA/NMPA 质疑区域一致性！",
-        "titleEn": "Stage 1 Enrolled Western Sites Only While Stage 2 Added Asia — ICH E17 Regional Consistency Challenge",
+        "titleZh": "日本和中国仅在第二阶段参加时，如何评估地区间的一致性？",
+        "titleEn": "Assessing regional consistency when Japan and China join only in stage 2 of a seamless global phase 2/3 trial",
         "triggerContextZh": "为了抢进度，IMM-116 无缝试验的 Stage 1（220 例选量期）抢先在欧美中心招满并选定了 60 mg QD；日本与中国中心直到 Stage 2 才获批启动入组。PMDA 与 NMPA 审评员在预沟通中发难：Stage 1 选量压根没有东亚患者数据，凭什么保证 60 mg QD 在东亚同样是最佳剂量而非 20 mg 或 120 mg？",
         "downstreamCascadeZh": "若缺乏前期东亚 Phase 1 PK/PD 桥接与 ICH E17 区域一致性论证，日本或中国可能拒绝采纳无缝 Stage 1 选量结论，被迫在东亚单独补做 Dose-Finding 延误上市 2 年！",
         "involvedGroups": [
@@ -501,7 +501,7 @@
         "modelingLeverage": {
           "modelType": "PopPK",
           "questionAnsweredZh": "如何以东亚 Phase 1 桥接 PK/PD（证实种族暴露与靶点抑制无差异）叠加 Stage 2 东亚亚组区域一致性分析，满足 ICH E17 + E20 全球同步获批？",
-          "clinicalBurdenSavedZh": "免除在日/中重复开展独立多剂量 Phase 2b，确保全球无缝三期一次通关欧美日中四大监管机构。",
+          "clinicalBurdenSavedZh": "桥接证据有望减少在日本和中国分别开展 Phase 2b 试验的需要。各地区能否接受该方案取决于临床和药代证据。",
           "residualRiskZh": "须确保 Stage 2 中东亚样本量占比符合 ICH E17 区域一致性检验门槛（通常 ≥15%–20%）。"
         },
         "miniDecision": {
@@ -517,7 +517,7 @@
               "id": "OPT_B",
               "label": "在 Stage 1 期间同步完成东亚 Phase 1 多剂 PK/PD 桥接确证无种族敏感性，并在 Stage 2 预设 ≥18% 东亚入组比例满足 ICH E17 区域一致性",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完美运用 ICH E17「内在/外在种族因素早期桥接 + 确证期足额区域入组」的黄金协同策略：既保住全球无缝 Stage 1 零延误，又以实测东亚 PK/PD 一致性与 Stage 2 实证数据稳稳过关 PMDA/NMPA！"
+              "rationaleZh": "按照 ICH E17，结合东亚 PK/PD 资料和充足的 Stage 2 区域入组评估内在与外在因素，并与 PMDA、NMPA 讨论选定剂量尚存的不确定性。"
             },
             {
               "id": "OPT_C",
@@ -527,7 +527,7 @@
             }
           ]
         },
-        "quantitativeDesignSpecZh": "东亚 Phase 1 桥接（N = 24 日/华健康人，20/60/120 mg MAD）验证东亚/欧美稳态 AUC 与靶点 PD 抑制比均落在 [0.85, 1.18]；Stage 2 东亚随机入组占比 ≥18%，预设 ICH E17 区域点估计保留全局疗效 ≥50% 的一致性标准。",
+        "quantitativeDesignSpecZh": "在 Phase 1 多次递增剂量研究中纳入 24 名日本和中国健康志愿者（20/60/120 mg）。评估东亚与欧美人群的稳态 AUC 比和靶点抑制程度之比是否落在 [0.85, 1.18]。本研究拟定 Stage 2 东亚入组占比 ≥18%，区域疗效点估计保留全球效应的 ≥50%。这些界值由本研究设定。",
         "crossFunctionalAlignmentZh": "全球临床药理与亚太法规团队提前与 PMDA/CDE 开展临床试验沟通，获得「Phase 1 PK/PD 桥接 + 无缝 Stage 2 加入 MRCT」的书面确认。",
         "referenceAnchor": "ICH E17 MRCT (2018, G24); ICH E20 Adaptive Designs (2025 Draft)"
       }
