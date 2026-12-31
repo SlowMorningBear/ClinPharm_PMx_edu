@@ -13,6 +13,10 @@ function checkPair(zh: string, en: string): string[] {
   const problems: string[] = [];
   const terms: [RegExp, RegExp, string][] = [
     [/谷浓/, /trough|\bC_?(?:min|τ|tr)|minimum/i, 'trough concentration'],
+    [/酮康唑/, /\bketoconazole\b/i, 'ketoconazole'],
+    [/利托那韦/, /\britonavir\b/i, 'ritonavir'],
+    [/司美格鲁肽/, /\bsemaglutide\b/i, 'semaglutide'],
+    [/瑞舒伐他汀/, /\brosuvastatin\b/i, 'rosuvastatin'],
     [/拉贝拉唑/, /\brabeprazole\b/i, 'rabeprazole'],
     [/索托雷塞/, /\bsotorasib\b/i, 'sotorasib'],
     [/托珠单抗/, /\btocilizumab\b/i, 'tocilizumab'],
@@ -116,6 +120,21 @@ describe('case calculations in both languages', () => {
       for (const value of ['435', '0.75', '0.05', (power * 100).toFixed(1) + '%', String(events), '90%']) {
         expect(prose).toContain(value);
       }
+    }
+  });
+
+  it('C29 distinguishes payload equivalents and C83 separates the benchmark from the simulation', () => {
+    const increase = 1000 * (0.05 / 100) * 100;
+    for (const dossier of dossiers('C29')) {
+      const text = dossier.lifecycleIssues[0].triggerContextZh;
+      for (const value of ['1,000', '0.05%', increase + '%', 'DAR']) expect(text).toContain(value);
+    }
+    for (const dossier of dossiers('C83')) {
+      const issue = dossier.lifecycleIssues[2];
+      expect(issue.provenanceBasisZh).toContain('34%');
+      expect(issue.provenanceBasisZh).toContain('2.3');
+      expect(issue.quantitativeDesignSpecZh).toContain('2.2');
+      expect(issue.quantitativeDesignSpecZh).not.toContain('ADC-free MMAE');
     }
   });
 

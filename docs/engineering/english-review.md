@@ -6,12 +6,12 @@ This review compares the English edition with the Chinese course at [0ae29d9](ht
 
 | Material | Fields compared | English fields revised |
 | --- | ---: | ---: |
-| 118 cases, including teaching notes and simulator exercises | 21,717 | 8,760 |
+| 118 cases, including teaching notes and simulator exercises | 21,717 | 8,766 |
 | 56 guidance documents | 651 | 591 |
 | 58 regulatory precedents | 749 | 742 |
 | 6 team playbooks | 90 | 43 |
 | Review log | 20 | 20 |
-| **Total** | **23,227** | **10,156** |
+| **Total** | **23,227** | **10,162** |
 
 The comparison covered all fields. Editorial work concentrated on scientific meaning, clinical terminology, interpretation of model outputs, study designs, regulatory questions and cited evidence. The team also checked labels, charts, units and explanations across the 40 simulator types. The calculations, answer tolerances and code samples retain their existing values. The English teaching text includes machine-assisted drafts. Long narratives and some alternative responses received automated checks and selective editing. This review does not certify every sentence independently or revalidate every external publication.
 
@@ -24,15 +24,17 @@ The comparison covered all fields. Editorial work concentrated on scientific mea
 
 ## Corrections shared by both languages
 
-The review changed 24 Chinese fields across ten cases and updated their English counterparts and source comparison hashes. Case IDs, question revisions, scoring and saved progress are unchanged.
+The review changed 28 Chinese fields across twelve cases and updated their English counterparts and source comparison hashes. Case IDs, question revisions, scoring and saved progress are unchanged.
 
 | Case | Reason and interpretation |
 | --- | --- |
 | C25 | With equal allocation, proportional hazards and a single two-sided 5% test, 435 deaths give about 85.1% power for an HR of 0.75. The Schoenfeld approximation gives 508 deaths for 90% power. Allow separately for multiple populations and interim analyses. |
+| C29 | Express the starting concentration in conjugated payload equivalents. If this pool is 1,000 times the unconjugated concentration and 0.05% is released and fully detected, the apparent increase is 50%. Starting from intact antibody molarity requires a separate DAR conversion. |
 | C37 | Distinguish ravulizumab (C5) from reslizumab (IL-5). Eculizumab is another C5 inhibitor mentioned in the opening example. The spacing intervals and percentage changes in exposure belong to the hypothetical model. The FcRn interaction warning alone cannot establish a safe interval. |
 | C44 | The 45 to <60 kg cohort must include people below 55 kg and report their results separately to address the stated objective. |
 | C56 | Distinguish an ORR target of 40% from a minimum advancement criterion of 35%. With 25 evaluable patients per arm, grade 4 neutropenia ≤15% permits at most three affected patients. If the true incidence is 25%, the probability of three or fewer is 9.62%. That probability alone cannot establish power against an unspecified alternative. |
 | C64 | Identify the 2022 FDA IVPT document as draft guidance. Separate the exercise’s pilot size, sampling plan and model assumptions from regulatory expectations. |
+| C83 | The Adcetris label reports an approximately 34% increase in MMAE exposure with ketoconazole and a 2.3-fold AUC in the pooled hepatic impairment group. Keep these distinct from the simulated inhibitor and Child–Pugh B effects for ADC-833. |
 | C88 | With no target sink, the predicted peak of 375 µg/mL is 52.1% of 720 µg/mL, above the protocol cap of 360 µg/mL. This scenario does not support escalation. Check the AUC limit independently. |
 | C104 | The three base cohorts total 40 + 24 + 24 = 88. Two additional crossover recruits would bring the total to 90. Count unique participants and specify whether the crossover reuses participants. |
 | C111 | The example breakfast range overlaps the two test meals only partly. A fat contribution below 25% of energy is outside their range. Validate the extrapolation using local PK data. |
@@ -44,6 +46,7 @@ The review changed 24 Chinese fields across ten cases and updated their English 
 - [FDA prescribing information for Ultomiris, section 12.1](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761108s041lbl.pdf) and [FDA review of Cinqair](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2016/761033Orig1s000ChemR.pdf) identify the two different targets.
 - [FDA prescribing information for Vyvgart, section 7.1](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/761195s004%2C761304s003lbl.pdf) describes possible lower exposure to medicines that bind FcRn.
 - [FDA draft guidance on IVPT studies for topical products submitted in ANDAs](https://www.fda.gov/media/162475/download) provides the study design context for C64.
+- [FDA prescribing information for Adcetris, section 12.3](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125388Orig1s108lbl.pdf#page=38) reports the separate interaction and organ impairment results.
 - [SWOG S2302 Pragmatica-Lung FAQ](https://www.swog.org/sites/default/files/docs/2023-08/S2302%20PRAGMATICA-LUNG%20FAQ-20230824.pdf) describes the drugs and research question in C118.
 
 ## Repeating the review
