@@ -42,7 +42,7 @@
     "timestamp": "Tue 11:20 AM EST • End-of-Phase 2 Dose Selection",
     "urgencyTag": "E-R Confounding Trap",
     "bodyEn": "Colleagues,\n\nAhead of our FDA End-of-Phase 2 (EOP2) briefing book freeze for ERX-108 (oral targeted kinase inhibitor), we reviewed the univariate Exposure-Response (E-R) quartile plot from our main 300 mg QD cohort (N = 120):\n- Q1 (AUC 18–34 ug*hr/mL): ORR = 18%, Grade >=3 GI/rash AE = 10%\n- Q2 (AUC 34–50 ug*hr/mL): ORR = 36%, Grade >=3 AE = 18%\n- Q3 (AUC 50–70 ug*hr/mL): ORR = 46%, Grade >=3 AE = 30%\n- Q4 (AUC 70–115 ug*hr/mL): ORR = 54%, Grade >=3 AE = 46%\n\nBased on this steep naive quartile slope (p = 0.002), our Commercial and Clinical teams are tempted to either lock 300 mg or even test 450 mg QD in Phase 3 to chase a >55% ORR!\n\nWAIT — our pharmacometrician just checked two crucial pieces of data:\n1. Baseline imbalances across 300 mg quartiles: Q1 had 72% ECOG 1, low baseline albumin (3.1 g/dL), and large tumor burden, whereas Q4 had 78% ECOG 0 and normal albumin (4.2 g/dL)!\n2. In our small randomized Phase 1b dose-ranging cohort (150 mg QD vs 300 mg QD, N=30/arm), 150 mg achieved mean AUC = 38 ug*hr/mL with ORR = 40% and ONLY 13% Grade >=3 AE (vs 300 mg ORR = 41% and 28% Grade >=3 AE)!\n\nHow can 300 mg Q1 (AUC ~28) have 18% ORR while randomized 150 mg (AUC ~38) has 40% ORR?! Clinical Pharmacology must untangle this paradox before EOP2!",
-    "walkthroughZh": "抗肿瘤小分子 ERX-108 即将进入 FDA EOP2 锁死 Phase 3 剂量，团队被一张极具迷惑性的「单剂量四分位 E-R 柱状图」带偏了方向！在 300 mg 单剂量主队列（N=120）里，按实测稳态 AUC 切四分位，Q1 到 Q4 的客观缓解率（ORR）一路从 18% 飙升到 54%，单因素 Logistic 回归 p = 0.002！商业和临床团队差点拍板冲 300 mg 甚至 450 mg！但药理团队连夜翻查基线与随机双剂量数据后揭穿了经典魔术：① 在 300 mg 单剂量内，落入低暴露 Q1 的患者并非因为吃药少，而是扎堆了低白蛋白、高肿瘤负荷和 ECOG=1 的重症恶病质人群——这些高危特征同时加速了药物清除（降低 AUC）并拉低了天然疗效（拉低 ORR），活生生捏造出陡峭的伪 E-R 斜坡！② 反观排除基线混杂的随机双剂量队列（150 mg vs 300 mg），150 mg 的 ORR（40%）与 300 mg（41%）几乎完全平手，而 3 级毒性与减量率却足足砍半（13% vs 28%）！",
+    "walkthroughZh": "300 mg 队列中，低暴露组有较多低白蛋白、高肿瘤负荷和体能较差的患者。这些因素可能同时影响清除率和缓解率。随机两组的 ORR 接近，≥3 级毒性比例有差异，仍须核对基线分布、区间和随访。下方 R 另用合成样本演示，结果与题设汇总值分开解读。",
     "assetProfile": [
       {
         "label": "Asset & Indication",
@@ -79,13 +79,13 @@
         "quoteEn": "A 54% ORR in Q4 would blow our competitor out of the water! Why would we ever step down to 150 mg when higher exposure clearly correlates with higher response?",
         "subtextZh": "商业 VP 把 Q4 组 54% 的高缓解率误当成「只要把全人群剂量加到 Q4 暴露，大家就都能拿到 54% 缓解」的因果承诺。",
         "validConcernZh": "追求具有市场竞争力的优效 ORR 读数是商业成功的合理目标。",
-        "blindSpotZh": "陷入经典的「相关即因果」混杂错觉：Q4 之所以拿 54% ORR，主要是因为他们是体能更好（ECOG 0、高白蛋白）的轻症亚群；把重症患者强行加药至 450 mg 只会引爆严重毒性停药，绝不会把他们变成 ECOG 0！"
+        "blindSpotZh": "四分位之间存在预后差异，无法直接预测同一患者加量后的疗效。"
       },
       {
         "group": "Biostatistics",
         "personaTitle": "Director Oncology Biostatistics",
-        "quoteEn": "Our univariate logistic p-value on AUC is 0.002, yet once I add ECOG, baseline albumin, and tumor size into the multivariable logistic regression, the AUC slope drops nearly to zero (p = 0.42)! That proves severe confounding.",
-        "subtextZh": "统计总监通过多变量 Logistic 回归一针见血证实了混杂效应，但需要与临床药理合力将统计结论转化为清晰的剂量推荐。",
+        "quoteEn": "The p-value changed from 0.002 to 0.42 after adjustment for ECOG, albumin and tumor size. How much did the slope and its uncertainty change?",
+        "subtextZh": "校正后关联减弱与混杂假设相容，还需比较斜率估计、区间和模型设定。",
         "validConcernZh": "单剂量观测性暴露关联极易受未随机化的基线预后因子扭曲，必须优先采信随机化多剂量对比。",
         "blindSpotZh": "单靠一个回归 p 值从 0.002 变成 0.42 难以说服非统计高管，必须配以「随机双剂量实测对比 + 疗效/毒性双 Logistic 净效用图」直观破局。"
       },
@@ -275,9 +275,9 @@
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "基础 E-R 实战脚本：复现单剂量四分位混杂陷阱、多变量 Logistic 校正与随机双剂量去混杂验证",
-        "purposeZh": "用 R 模拟 ERX-108 的基线疾病负荷混杂机理，演示为何单因素 Logistic 报出虚假 p<0.01，而多变量校正与随机双剂量对比立刻还原真实平坦疗效斜率。",
-        "code": "# Exposure-Response (E-R) Logistic Regression & Single-Dose Confounding Lab\nset.seed(108)\n\n# 1. Simulate Main 300 mg Single-Dose Cohort (N = 120) with Disease-Burden Confounding\nn_single <- 120\nsevere   <- rbinom(n_single, 1, 0.45)  # 1 = ECOG 1 / Low Albumin / High Burden\n# Confounder simultaneously increases CL (lower AUC) AND lowers natural response!\nauc_300  <- exp(log(62) - 0.52 * severe + rnorm(n_single, 0, 0.25))\n\n# True causal E-R: flat above AUC=25 (tiny true slope 0.004), strong negative severe effect\nlogit_eff_true <- 0.35 + 0.004 * auc_300 - 1.55 * severe\norr_300        <- rbinom(n_single, 1, plogis(logit_eff_true))\n\n# True safety E-R: genuinely steep positive exposure slope (unconfounded by severity)\nlogit_tox_true <- -2.40 + 0.032 * auc_300\ntox_300        <- rbinom(n_single, 1, plogis(logit_tox_true))\ndf_single <- data.frame(auc = auc_300, severe = severe, orr = orr_300, tox = tox_300)\n\n# Quartile Summary (The Deceptive Naive Plot!)\ndf_single$q <- cut(df_single$auc, quantile(df_single$auc, probs = seq(0, 1, 0.25)),\n                   include.lowest = TRUE, labels = c('Q1', 'Q2', 'Q3', 'Q4'))\nprint(aggregate(cbind(auc, severe, orr, tox) ~ q, data = df_single, mean))\n\n# Compare Naive Univariate vs Confounder-Adjusted Multivariable Logistic Regression\nfit_naive <- glm(orr ~ auc, family = binomial, data = df_single)\nfit_adj   <- glm(orr ~ auc + severe, family = binomial, data = df_single)\nfit_tox   <- glm(tox ~ auc, family = binomial, data = df_single)\n\ncat(sprintf('\\nNaive Univariate Efficacy AUC Slope = %.4f (p = %.4f) -> CONFOUNDED!\\n',\n            coef(fit_naive)['auc'], summary(fit_naive)$coefficients['auc', 4]))\ncat(sprintf('Adjusted Multivariable AUC Slope    = %.4f (p = %.4f) -> TRUE FLAT E-R!\\n',\n            coef(fit_adj)['auc'], summary(fit_adj)$coefficients['auc', 4]))\ncat(sprintf('Safety Gr>=3 AE AUC Slope           = %.4f (p = %.4f) -> STEEP TOXICITY!\\n',\n            coef(fit_tox)['auc'], summary(fit_tox)$coefficients['auc', 4]))\n\n# 2. Simulate Randomized Two-Dose Cohort (150 mg vs 300 mg, N=30/arm — Unconfounded!)\nn_arm <- 30\ndose_r <- rep(c(150, 300), each = n_arm)\nsev_r  <- rbinom(2 * n_arm, 1, 0.45) # Balanced by randomization!\nauc_r  <- exp(log(ifelse(dose_r == 150, 38, 62)) - 0.45 * sev_r + rnorm(2 * n_arm, 0, 0.25))\norr_r  <- rbinom(2 * n_arm, 1, plogis(0.35 + 0.004 * auc_r - 1.55 * sev_r))\ntox_r  <- rbinom(2 * n_arm, 1, plogis(-2.40 + 0.032 * auc_r))\ncat('\\nRandomized 150 mg vs 300 mg Summary (Confounder Balanced):\\n')\nprint(aggregate(cbind(auc = auc_r, severe = sev_r, orr = orr_r, tox = tox_r) ~ dose_r, FUN = mean))"
+        "title": "单剂量混杂、校正斜率与随机剂量比较",
+        "purposeZh": "独立模拟恒定的对数优势斜率。比较校正前后估计与 95% Wald 区间，核对随机组重症比例。±0.01 仅是练习预设界值，p 值不显著不能证明疗效平台。",
+        "code": "# Exposure-Response (E-R) Logistic Regression & Single-Dose Confounding Lab\nset.seed(108)\n\n# 1. Simulate Main 300 mg Single-Dose Cohort (N = 120) with Disease-Burden Confounding\nn_single <- 120\nsevere   <- rbinom(n_single, 1, 0.45)  # 1 = ECOG 1 / Low Albumin / High Burden\n# Confounder simultaneously increases CL (lower AUC) AND lowers natural response!\nauc_300  <- exp(log(62) - 0.52 * severe + rnorm(n_single, 0, 0.25))\n\n# Constant log-odds slope per unit AUC (ug*h/mL), no breakpoint.\nbeta_auc <- 0.004\nmargin <- 0.01  # Hypothetical negligible-effect bound for this exercise only\nlogit_eff_true <- 0.35 + beta_auc * auc_300 - 1.55 * severe\norr_300        <- rbinom(n_single, 1, plogis(logit_eff_true))\n\n# True safety E-R: genuinely steep positive exposure slope (unconfounded by severity)\nlogit_tox_true <- -2.40 + 0.032 * auc_300\ntox_300        <- rbinom(n_single, 1, plogis(logit_tox_true))\ndf_single <- data.frame(auc = auc_300, severe = severe, orr = orr_300, tox = tox_300)\n\n# Quartile Summary (The Deceptive Naive Plot!)\ndf_single$q <- cut(df_single$auc, quantile(df_single$auc, probs = seq(0, 1, 0.25)),\n                   include.lowest = TRUE, labels = c('Q1', 'Q2', 'Q3', 'Q4'))\nprint(aggregate(cbind(auc, severe, orr, tox) ~ q, data = df_single, mean))\n\n# Compare Naive Univariate vs Confounder-Adjusted Multivariable Logistic Regression\nfit_naive <- glm(orr ~ auc, family = binomial, data = df_single)\nfit_adj   <- glm(orr ~ auc + severe, family = binomial, data = df_single)\nfit_tox   <- glm(tox ~ auc, family = binomial, data = df_single)\n\nslope_summary <- function(fit) {\n  row <- summary(fit)$coefficients[\"auc\", ]\n  ci <- row[[1]] + c(-1, 1) * qnorm(0.975) * row[[2]]\n  data.frame(Slope = row[[1]], Low95 = ci[1], High95 = ci[2], P = row[[4]])\n}\nslopes <- rbind(Naive = slope_summary(fit_naive), Adjusted = slope_summary(fit_adj),\n                Toxicity = slope_summary(fit_tox))\ncat(sprintf(\"True efficacy slope = %.4f | Illustrative bounds = +/-%g\\n\", beta_auc, margin))\nprint(slopes, digits = 5)\nwithin_bounds <- with(slopes[\"Adjusted\", ], Low95 >= -margin && High95 <= margin)\ncat(\"Adjusted 95% Wald CI inside illustrative bounds:\", within_bounds, \"\\n\")\n\n# 2. Random assignment balances prognostic factors in expectation.\nn_arm <- 30\ndose_r <- rep(c(150, 300), each = n_arm)\nsev_r  <- rbinom(2 * n_arm, 1, 0.45)\nauc_r  <- exp(log(ifelse(dose_r == 150, 38, 62)) - 0.45 * sev_r + rnorm(2 * n_arm, 0, 0.25))\norr_r  <- rbinom(2 * n_arm, 1, plogis(0.35 + beta_auc * auc_r - 1.55 * sev_r))\ntox_r  <- rbinom(2 * n_arm, 1, plogis(-2.40 + 0.032 * auc_r))\ncat('\\nRandomized 150 mg vs 300 mg Summary (check observed severity proportions):\\n')\nprint(aggregate(cbind(auc = auc_r, severe = sev_r, orr = orr_r, tox = tox_r) ~ dose_r, FUN = mean))"
       }
     ]
   },
@@ -295,12 +295,12 @@
         "deliverable": "Integrated Multivariable E-R Efficacy & Safety Modeling Report"
       },
       {
-        "stepTitle": "第三步：在 EOP2 会议中以 Project Optimus 框架锁定 150 mg Phase 3 剂量",
-        "detailZh": "向 FDA OCE 主动汇报单剂量混杂排查过程与随机双剂量因果对比证据，论证 150 mg 在不折损 ORR 的同时将 3 级毒性减半并显著提高相对剂量强度（RDI），一举拿下 Phase 3 剂量绿灯。",
+        "stepTitle": "第三步：在 EOP2 讨论 150 mg 的依据与不确定性",
+        "detailZh": "随机比较中，150 mg 与 300 mg 的 ORR 分别为 40% 和 41%，≥3 级毒性比例为 13% 和 28%。可优先评估低剂量，并给出组间差值区间和预设可接受的疗效损失。",
         "deliverable": "EOP2 Clinical Pharmacology & Project Optimus Dose Justification Package"
       }
     ],
-    "fdaNegotiationDynamicsZh": "自 Pembrolizumab/Nivolumab 的肿瘤恶病质清除混杂（Turner et al. 2018）震动行业以来，FDA OCE 在每场 EOP2 会议上都会主动拷问申办方：「你的正相关 E-R 曲线到底是不是单剂量基线混杂造成的？」主动展示基线四分位失衡诊断、多变量校正回归以及随机双剂量实测的团队，几乎总能在首次 EOP2 即轻松通过剂量审评。",
+    "fdaNegotiationDynamicsZh": "说明疾病严重程度如何同时影响清除率和疗效。并列展示单剂量四分位描述、校正分析和随机剂量比较，明确各自能回答的问题。",
     "relatedPrecedentIds": [
       "P01-SOTORASIB",
       "P39-IO-TIME-VARYING-CL"
@@ -315,22 +315,22 @@
     "talkingPoints": [
       {
         "group": "Commercial / Medical Affairs",
-        "objectiveZh": "用直观因果反例打破商业团队「加量就能拿 54% ORR」的幻觉，凸显低毒高依从性的商业优势",
-        "whatToSayEn": "The 54% ORR in Q4 is not caused by higher drug levels — Q4 happened to contain 78% fitter ECOG 0 patients with normal albumin, while Q1 had 72% sicker patients who clear drug faster. In our randomized head-to-head cohort where disease severity was balanced, 150 mg delivered the exact same ~40% ORR as 300 mg while cutting Grade 3 toxicity in half — giving us a best-in-class tolerability label and longer treatment duration!",
-        "whyItWorksZh": "把晦涩的混杂概念转化为「更健康人群自带好疗效」的大白话，并把 150 mg 重新包装为「同类最佳耐受性 + 更长用药时长（DOT）= 更高商业峰值」的王牌。",
+        "objectiveZh": "说明 Q4 的高缓解率为何不能直接推广到所有患者。",
+        "whatToSayEn": "Q4 included more patients with favorable prognostic features. Increasing the dose may not reproduce its response rate. The randomized groups had similar observed response rates, but we need intervals to assess clinically important differences.",
+        "whyItWorksZh": "把基线预后差异与剂量效应分开说明。",
         "pitfallToAvoidZh": "切忌只谈统计学 p 值和混杂变量术语，必须落到患者用药时长与竞品差异化定位上。"
       },
       {
         "group": "Clinical Development (MD)",
         "objectiveZh": "联合临床医生用随机双剂量与相对剂量强度（RDI）数据建立对 150 mg 剂量的充分信心",
-        "whatToSayEn": "At 300 mg, nearly 30% of patients suffer Grade 3 GI or rash toxicity and end up dose-reduced to 150 mg anyway within Cycle 2. Starting patients directly at 150 mg achieves the same 40% ORR right out of the gate without putting patients through avoidable early toxicity and treatment interruptions.",
-        "whyItWorksZh": "点出「300 mg 患者吃着吃着最后大多也被迫减量回 150 mg」的临床现实，肿瘤医生立刻产生强烈共鸣。",
-        "pitfallToAvoidZh": "不要把临床医生放在「追求过高毒性」的对立面，而是把 150 mg 呈现为「让更多患者安全吃满疗程以赢得 PFS/OS」的科学路径。"
+        "whatToSayEn": "At 150 and 300 mg the reported response rates were 40% and 41%, and grade 3 or higher toxicity rates were 13% and 28%. Can we quantify uncertainty and review treatment interruptions before selecting a dose?",
+        "whyItWorksZh": "分别报告毒性与减量，核对两个终点的定义和分母。",
+        "pitfallToAvoidZh": "避免把相近的缓解率解释为等效或生存获益。"
       },
       {
         "group": "Regulatory Affairs / FDA",
-        "objectiveZh": "将去混杂 E-R 分析打造为 FDA Project Optimus 典范提交包，主动免除 PMR 风险",
-        "whatToSayEn": "By proactively presenting the baseline covariate imbalance across 300 mg quartiles, the multivariable-adjusted logistic E-R, and our unconfounded randomized 150 vs 300 mg comparison in the EOP2 briefing book, we directly answer FDA OCE's top Project Optimus question before they even have to ask it.",
+        "objectiveZh": "说明剂量选择依据和需要补足的证据。",
+        "whatToSayEn": "We will present the baseline imbalances, adjusted estimates with intervals and randomized dose comparisons. We will also report residual imbalances and assess sensitivity to model assumptions.",
         "whyItWorksZh": "把技术排查转化为主动合规加分项，极大增强 FDA 审评员对 Phase 3 剂量选择的信心。",
         "pitfallToAvoidZh": "严禁在递交材料中隐瞒任何单一队列的四分位原始图；坦诚展示原始图与校正图的对比才是赢得监管信任的王道。"
       }
@@ -338,7 +338,7 @@
     "workplaceTemplate": {
       "title": "EOP2 Exposure-Response Confounding Diagnostic & Dose Selection Executive Summary",
       "templateType": "FDA EOP2 Briefing Book Section 4.3",
-      "contentEn": "EXPOSURE-RESPONSE & DOSE OPTIMIZATION SUMMARY — ERX-108 (EOP2)\n\n1. Univariate vs Confounder-Adjusted Efficacy E-R (300 mg Main Cohort, N = 120):\n   - Naive Quartile ORR: Q1 18% -> Q2 36% -> Q3 46% -> Q4 54% (Univariate Logistic p = 0.002).\n   - Baseline Confounding Audit: Q1 was heavily enriched with ECOG 1 (72%), low baseline albumin (3.1 g/dL), and high tumor burden compared to Q4 (78% ECOG 0, albumin 4.2 g/dL).\n   - Multivariable Adjusted Logistic E-R (adjusting for ECOG, baseline albumin, and tumor size): Exposure slope attenuated to near-zero (p = 0.42), confirming single-dose prognostic confounding.\n\n2. Unconfounded Randomized Multi-Dose Validation (150 mg vs 300 mg QD, N = 30/arm):\n   - Efficacy: 150 mg ORR = 40% vs 300 mg ORR = 41% (flat efficacy plateau across 150–300 mg).\n   - Safety: Grade >=3 GI/rash AE decreased from 28% (300 mg) to 13% (150 mg), with a steep unconfounded safety logistic slope (p < 0.001).\n\n3. Proposed Phase 3 Pivotal Dosage:\n   - 150 mg QD maximizes net Clinical Utility Index (CUI), aligns with FDA Project Optimus (2024), and optimizes long-term treatment persistence without sacrificing antitumor efficacy.",
+      "contentEn": "ERX-108 dose selection at EOP2\n\nAt 300 mg, ORR rose from 18% to 54% across exposure quartiles. ECOG, albumin and tumor burden also differed. The slope test yielded p = 0.002 before adjustment and p = 0.42 after adjustment. Report effect estimates and intervals to assess which slopes remain plausible.\n\nThe randomized comparison reported ORR of 40% and 41% and grade 3 or higher toxicity of 13% and 28% at 150 and 300 mg, respectively. Evaluate 150 mg further and compare the response difference interval with a prespecified clinical margin before claiming comparable efficacy.",
       "usageNotesZh": "可直接用于 FDA EOP2 简报、NDA 2.7.2 临床药理综述及内部剂量定标决策委员会汇报。"
     }
   },
@@ -557,7 +557,7 @@
       {
         "pillar": "Clinical Trial Simulation",
         "decisionQuestionZh": "耦合 PopPK 变异（40% IIV）与 E-R 双曲线后，150 mg 在全人群与左尾第 10 百分位患者中的净临床获益是否全面优于 300 mg？",
-        "clinicalBurdenReducedZh": "在 Phase 3 启动前定量消除对低暴露左尾疗效滑坡的顾虑，提升关键试验成功概率",
+        "clinicalBurdenReducedZh": "量化低暴露亚组的疗效不确定性，为后续采样提供依据。",
         "dataInputsAndAssumptionsZh": "核心模型工具：Monte Carlo PopPK-ER Integrated Trial Simulator；输入：PopPK 参数与 IIV、去混杂 Logistic 疗效/毒性曲线及相对剂量强度（RDI）衰减模型。",
         "ichM15CredibilityRiskZh": "中等监管影响决策支持模型，须覆盖 EC50 与毒性斜率参数不确定性（bootstrap 95% CI）。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
@@ -569,7 +569,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your main 300 mg cohort showed an apparent steep positive E-R trend for ORR (Q1 18% to Q4 54%), yet you propose 150 mg for Phase 3. Provide rigorous evidence that 150 mg does not compromise efficacy, particularly in patients with lower exposure.",
         "reviewerConcernZh": "FDA OCE 审评员既防范过度给药，也同样严格把关「不能因为过度保守降剂而牺牲抗肿瘤疗效」。",
-        "rebuttalStrategyZh": "呈递三层互证铁证：① 暴露 300 mg 单剂量内 Q1–Q4 严重的 ECOG/白蛋白/肿瘤负荷失衡及多变量校正后斜率归零（p = 0.42）；② 呈递随机 150 mg vs 300 mg 头对头无混杂实测（ORR 40% vs 41%，中位 DoR 一致，3 级毒性 13% vs 28%）；③ 呈递 PopPK-ER 全人群积分与高相对剂量强度（RDI 94% vs 76%）模拟，证明 150 mg 长期实际有效暴露与净效用全面占优。",
+        "rebuttalStrategyZh": "并列报告基线失衡、校正斜率与区间。随机剂量组的 ORR 相近且毒性比例有差异，可支持进一步研究 150 mg。还要核查低暴露亚组和相对剂量强度，不能由 p = 0.42 推断斜率为零。",
         "fallbackPlanZh": "若 FDA 审评员认为 N=30/臂随机样本略小，可提出在 Phase 3 启动前嵌入精简的 150 mg vs 225 mg 无缝 Phase 2b/3 期中选剂阶段（Seamless Phase 2/3）。"
       },
       {
@@ -577,7 +577,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Given substantial inter-patient PK variability (40% CV), clarify how your E-R logistic analysis addressed empirical Bayes estimate (EBE) shrinkage and time-varying dose reductions.",
         "reviewerConcernZh": "EMA 方法学工作组常严查 EBE 收缩率过高掩盖真实 E-R 斜率以及中途减量引发的反向因果。",
-        "rebuttalStrategyZh": "汇报主 E-R 暴露指标 CL 对应的 η-shrinkage（14.2%，远低于 30% 警戒线）及 Cycle 1 标称稳态暴露定义，同时附上基于首次事件前时变暴露（Time-to-Event Cox）与实测谷浓的敏感性分析，证明所有口径下疗效平坦、毒性陡升结论 100% 一致。",
+        "rebuttalStrategyZh": "报告清除率参数的收缩程度和暴露时窗。比较首次事件前的时变暴露与实测谷浓分析，说明估计、区间及其对暴露定义的敏感性。",
         "fallbackPlanZh": "对稀疏采血队列中个别高收缩率样本执行群体模型整合法（Full Joint PK-PD/E-R Likelihood）复算以佐证稳健性。"
       },
       {
@@ -592,9 +592,9 @@
     "studyDesignBlueprint": {
       "studyTitle": "ERX-108-202: Project Optimus Randomized Multi-Dose Exposure-Response Optimization & Phase 3 Dose Confirmation Study",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "通过随机化平衡基线预后混杂因子，严谨验证 150 mg vs 300 mg（或 225 mg）的真实无混杂疗效与毒性 E-R 曲线，确立最佳 Phase 3 剂量与减量阶梯。",
-      "designSummaryZh": "开放标签、多中心、1:1 随机化多剂量优化研究，按基线 ECOG（0 vs 1）与基线血清白蛋白（<3.5 vs ≥3.5 g/dL）分层随机，确保两臂核心预后混杂因子严格均衡。",
-      "cohortsAndSampleSizeZh": "每随机剂量臂 N=40–50 例目标瘤种患者（总计 N=80–100 例），足以精准区分 ≥15% 绝对毒性率差异并校验疗效非劣/平台趋势。",
+      "objectiveZh": "随机比较 150 mg 和 300 mg 的疗效、毒性及剂量调整，另评估暴露与结局之间的关联。",
+      "designSummaryZh": "开放标签、多中心、1:1 分层随机。按基线 ECOG 和白蛋白分层，仍须核对实际组间差异。",
+      "cohortsAndSampleSizeZh": "每臂 40–50 例仅是探索性设想。若要检验非劣性，需根据预设界值、事件率和把握度另算样本量。",
       "pkSamplingAndBioanalysisZh": "全员在 Cycle 1 Day 1 与 Cycle 1 Day 15（减量发生前！）采集稳态峰/谷及稀疏 PK 血样，确保个体 CL η-shrinkage < 15%，完整记录所有减量、中断与合并用药时间戳。",
       "goNoGoCriteriaZh": "Go 150 mg：150 mg 与高剂量臂 ORR 差值及其区间在预设临床等效带内、Grade ≥3 毒性绝对降低 ≥12 个百分点 且前 3 周期相对剂量强度（RDI）≥90%；否则启动中间档 200–225 mg 评估。",
       "timelineAndCostImpactZh": "在 EOP2 前投入 8–10 个月完成随机剂量优化（~$4.5M），直接换取 Phase 3 更高依从性与成功概率，并免去上市后耗时 3 年、耗资 >$25M 的 FDA PMR 降剂试验。"

@@ -4,7 +4,7 @@
   "wave": 14,
   "titleZh": "NCA 非房室分析核心实战：线性 vs 线性-对数梯形法、%AUC_extrap > 20% 陷阱与终末 λz 选点偏差",
   "titleEn": "Noncompartmental Analysis (NCA) Core Pitfalls: Linear vs Linear-Up/Log-Down Trapezoidal Rule, %AUC_extrap > 20%, and Terminal λz Selection Bias",
-  "subtitleZh": "心血管代谢小分子 NCA-105 首个人体 SAD 队列刚刚出数，初级分析员套用纯线性梯形法并在 48 小时截断采样，报出「半衰期 19 h、AUC 偏高 11%、%AUC_extrap 竟高达 34%」的严重失真报告！若按这份错误 NCA 参数推算 MAD 蓄积比与剂量线性，全项目给药频次将彻底跑偏——如何一眼揪出梯形积分偏差、外推面积越界与终末 λz 选点污染？",
+  "subtitleZh": "待审报告称半衰期为 19.2 h、线性梯形面积偏高 11%、外推占比为 34%。哪些数字可以复算？还需索取哪些原始记录？",
   "difficulty": "Intermediate",
   "estimatedMinutes": 25,
   "phases": [
@@ -195,7 +195,7 @@
       {
         "title": "实验 2 · 把半衰期和间隔分开改变",
         "instructionZh": "只改一个输入，比较三种情景的理论蓄积比，再核对首个超限队列是否随之改变。",
-        "takeawayZh": "固定间隔时，半衰期越长，下一次输入前残留越多。固定半衰期时，缩短间隔同样会提高蓄积比。队列编号是离散读数，即使蓄积比改变，编号也可能不变。",
+        "takeawayZh": "半衰期延长或间隔缩短会提高蓄积比，但首个超限队列未必改变。这里切换间隔时固定首间隔面积，隐含的单次总 AUC 随之改变，不能据此推断同一线性药物同剂量改间隔后的稳态间隔 AUC。",
         "task": {
           "id": "C105-E2",
           "simulatorType": "fih_sad_mad_escalation",
@@ -257,18 +257,18 @@
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "NCA 核心核验脚本：对比纯线性 vs Linear-Up/Log-Down 梯形法、%AUC_extrap 与 λz 选点敏感性",
-        "purposeZh": "在 R 中从零实现透明可审计的 NCA 梯形积分与终末 λz 回归，定量演示 48 h 截断与分布相混入如何扭曲 AUC 与 t1/2。",
-        "code": "# NCA Core Verification Script: Linear vs Linear-Up/Log-Down & Lambda_z Audit\n# Compound NCA-105: True 2-CMT-like elimination with terminal t1/2 ~ 36 hr\n\n# Simulated individual profile (0-168 hr) vs truncated 0-48 hr schedule\ntime_full <- c(0, 0.5, 1, 2, 4, 6, 12, 24, 48, 72, 120, 168)\nconc_full <- c(0, 26.0, 48.5, 46.2, 39.0, 34.5, 26.8, 22.1, 14.0, 8.8, 3.5, 1.4)\n\n# 1. Pure Linear Trapezoidal Function\nauc_linear <- function(t, c) {\n  sum(diff(t) * (head(c, -1) + tail(c, -1)) / 2)\n}\n\n# 2. Linear-Up / Log-Down Trapezoidal Function (Industry Gold Standard)\nauc_lin_up_log_down <- function(t, c) {\n  total <- 0\n  for (i in seq_len(length(t) - 1)) {\n    dt <- t[i + 1] - t[i]\n    if (c[i + 1] >= c[i] || c[i] <= 0 || c[i + 1] <= 0) {\n      total <- total + 0.5 * (c[i] + c[i + 1]) * dt\n    } else {\n      total <- total + (c[i] - c[i + 1]) / log(c[i] / c[i + 1]) * dt\n    }\n  }\n  total\n}\n\n# 3. Terminal Lambda_z Regression Helper (minimum 3 terminal points)\nfit_lambda_z <- function(t, c, idx) {\n  fit <- lm(log(c[idx]) ~ t[idx])\n  lz  <- -coef(fit)[2]\n  t12 <- log(2) / lz\n  r2  <- summary(fit)$adj.r.squared\n  list(lambda_z = unname(lz), t_half = unname(t12), adj_r2 = r2)\n}\n\n# Compare Truncated (0-48 hr) with Bad Lambda_z (6-48 hr) vs Full (0-168 hr, 24-168 hr)\nidx_48 <- which(time_full <= 48)\nauc48_lin <- auc_linear(time_full[idx_48], conc_full[idx_48])\nauc48_lul <- auc_lin_up_log_down(time_full[idx_48], conc_full[idx_48])\nbad_lz    <- fit_lambda_z(time_full[idx_48], conc_full[idx_48], which(time_full[idx_48] >= 6))\nextrap_48 <- tail(conc_full[idx_48], 1) / bad_lz$lambda_z\npct_ext48 <- 100 * extrap_48 / (auc48_lul + extrap_48)\n\nauc168_lul <- auc_lin_up_log_down(time_full, conc_full)\ntrue_lz    <- fit_lambda_z(time_full, conc_full, which(time_full >= 24))\nextrap_168 <- tail(conc_full, 1) / true_lz$lambda_z\npct_ext168 <- 100 * extrap_168 / (auc168_lul + extrap_168)\n\ncat(sprintf('0-48h  | Lin AUC=%.1f vs LinUpLogDown=%.1f (Bias=+%.1f%%) | Bad t1/2=%.1f h | %%Extrap=%.1f%%\\n',\n            auc48_lin, auc48_lul, 100*(auc48_lin/auc48_lul - 1), bad_lz$t_half, pct_ext48))\ncat(sprintf('0-168h | LinUpLogDown AUC=%.1f | True t1/2=%.1f h (AdjR2=%.4f) | %%Extrap=%.1f%%\\n',\n            auc168_lul, true_lz$t_half, true_lz$adj_r2, pct_ext168))"
+        "title": "NCA 报告核验、梯形积分与终末选点",
+        "purposeZh": "先用同一个体的实测末浓度复核报告。再用独立曲线（48 h 为 14.0 ng/mL）比较两种积分和终末选点，不能据此复现报告所称的 11% 偏差。",
+        "code": "# NCA Core Verification Script: Linear vs Linear-Up/Log-Down & Lambda_z Audit\n# Report audit assuming a single individual and the observed last concentration.\nlambda_report <- log(2) / 19.2\nextra_obs <- 18.5 / lambda_report\ntotal_obs <- 1420 + extra_obs\ncat(sprintf(\"Observed-last: extra=%.2f, total=%.2f ng*h/mL, extrapolated=%.2f%%\\n\",\n            extra_obs, total_obs, 100 * extra_obs / total_obs))\ncat(sprintf(\"Reported total implies last concentration=%.2f ng/mL\\n\",\n            (2150 - 1420) * lambda_report))\n\n# Independent example profile (0-168 hr) vs truncated 0-48 hr schedule\ntime_full <- c(0, 0.5, 1, 2, 4, 6, 12, 24, 48, 72, 120, 168)\nconc_full <- c(0, 26.0, 48.5, 46.2, 39.0, 34.5, 26.8, 22.1, 14.0, 8.8, 3.5, 1.4)\n\n# 1. Pure Linear Trapezoidal Function\nauc_linear <- function(t, c) {\n  sum(diff(t) * (head(c, -1) + tail(c, -1)) / 2)\n}\n\n# 2. Linear-Up / Log-Down Trapezoidal Function (Industry Gold Standard)\nauc_lin_up_log_down <- function(t, c) {\n  total <- 0\n  for (i in seq_len(length(t) - 1)) {\n    dt <- t[i + 1] - t[i]\n    if (c[i + 1] >= c[i] || c[i] <= 0 || c[i + 1] <= 0) {\n      total <- total + 0.5 * (c[i] + c[i + 1]) * dt\n    } else {\n      total <- total + (c[i] - c[i + 1]) / log(c[i] / c[i + 1]) * dt\n    }\n  }\n  total\n}\n\n# 3. Terminal Lambda_z Regression Helper (minimum 3 terminal points)\nfit_lambda_z <- function(t, c, idx) {\n  fit <- lm(log(c[idx]) ~ t[idx])\n  lz  <- -coef(fit)[2]\n  t12 <- log(2) / lz\n  r2  <- summary(fit)$adj.r.squared\n  list(lambda_z = unname(lz), t_half = unname(t12), adj_r2 = r2)\n}\n\n# Compare Truncated (0-48 hr) with Bad Lambda_z (6-48 hr) vs Full (0-168 hr, 24-168 hr)\nidx_48 <- which(time_full <= 48)\nauc48_lin <- auc_linear(time_full[idx_48], conc_full[idx_48])\nauc48_lul <- auc_lin_up_log_down(time_full[idx_48], conc_full[idx_48])\nshort_lz    <- fit_lambda_z(time_full[idx_48], conc_full[idx_48], which(time_full[idx_48] >= 6))\nextrap_48 <- tail(conc_full[idx_48], 1) / short_lz$lambda_z\npct_ext48 <- 100 * extrap_48 / (auc48_lul + extrap_48)\n\nauc168_lul <- auc_lin_up_log_down(time_full, conc_full)\nlong_lz    <- fit_lambda_z(time_full, conc_full, which(time_full >= 24))\nextrap_168 <- tail(conc_full, 1) / long_lz$lambda_z\npct_ext168 <- 100 * extrap_168 / (auc168_lul + extrap_168)\n\ncat(sprintf('0-48h  | Lin AUC=%.1f vs LinUpLogDown=%.1f (Difference=%+.1f%%) | 6-48h t1/2=%.1f h | %%Extrap=%.1f%%\\n',\n            auc48_lin, auc48_lul, 100*(auc48_lin/auc48_lul - 1), short_lz$t_half, pct_ext48))\ncat(sprintf('0-168h | LinUpLogDown AUC=%.1f | 24-168h t1/2=%.1f h (AdjR2=%.4f) | %%Extrap=%.1f%%\\n',\n            auc168_lul, long_lz$t_half, long_lz$adj_r2, pct_ext168))"
       }
     ]
   },
   "act4Resolution": {
-    "executiveSummaryZh": "临床药理立即叫停了错误 NCA 表格的外发，将积分方法统一规范为「Linear-Up / Log-Down」，并严格执行 %AUC_extrap ≤ 20% 质控门槛——在 Cohort 1–2 中改用无外推偏差的 AUC_0-48 与 Cmax 支持 40 mg 安全爬坡；同时在 Cohort 3–6 中以极低成本增设 72、120、168 h 三个门诊随访血点，精准锁死 36.2 h 真实终末半衰期（%AUC_extrap 降至 6.8%）并提前校准 MAD 稳态蓄积比（2.68×），避免了 MAD 稳态过量风险。",
+    "executiveSummaryZh": "若为同一人且采用实测末浓度，外推面积为 18.5 × 19.2 / ln 2 ≈ 512.45 ng·h/mL。加上 1,420 后为 1,932.45，外推占 26.52%。报告的 2,150 与 34% 彼此相符，却需末浓度约 26.35 ng/mL。应核对是否用了回归预测值或组均值。组均值相乘未必等于个体乘积的均值。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "第一步：统一更新 PK-SAP 中的 NCA 计算与 λz 选点 SOP",
-        "detailZh": "在分析计划中预设积分及终末相选择。用峰后至少 3 个可定量点、调整后 R² ≥0.80 和跨度 ≥1.5 个估计半衰期初筛，并查看分布相曲率。外推比例 >20% 时追查原因，保留观测期 AUC 与 Cmax，注明外推结果能否解释并做敏感性分析。",
+        "detailZh": "索取同一个体的完整时间、浓度、积分方法和终末点清单，才能核实报告中的 11%。峰后至少 3 个可定量点、调整后 R² ≥0.80 和跨度 ≥1.5 个估计半衰期仅作本案初筛。查看分布相曲率，外推超过 20% 时复核。",
         "deliverable": "Standardized PK Statistical Analysis Plan (PK-SAP) & NCA QC Checklist"
       },
       {

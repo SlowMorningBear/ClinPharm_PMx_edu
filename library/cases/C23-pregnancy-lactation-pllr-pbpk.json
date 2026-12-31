@@ -95,7 +95,7 @@
       {
         "id": "OPT_A",
         "label": "方案 A：交付“游离暴露校正妊娠 PBPK（区分总浓 vs 游离浓）”支撑 8.1 节 + 主动对齐 FDA 2019 指南的 Milk-and-Plasma 24h 全乳采集 PMR 协议与 ICH M10 人乳方法全验证",
-        "summaryZh": "构建经成人肾损/CYP3A 临床校验的妊娠 PBPK 清晰区分孕晚期总 AUC（-58%）与游离未结合 AUC（-42%），指导 USPI 8.1 节疗效监测并配套上市后机会性妊娠 PK；同时主动向 FDA DPMH 提交 N=14 例稳态哺乳期母亲的 24h 双侧全乳采集 Milk-and-Plasma PMR 方案与 ICH M10 人乳（含活性代谢物）全验证计划，精准计算 M:P、EID 与 RID。",
+        "summaryZh": "用妊娠 PBPK 区分孕晚期总 AUC 和游离 AUC 的变化。拟在 14 名哺乳期母亲中分时段采集双侧乳汁和同期母体血浆，验证人乳检测方法，分别估算 M:P、EID 与 RID。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "高度契合 FDA 2019 临床哺乳期研究设计指南、PLLR 法规、FDA 2018 PBPK 指南及 ICH M10，既避免 NDA 延迟获批，又将 PMR 规模、时间与成本锁定在最科学高效的范围内。",
         "scientificCritiqueZh": "精准驾驭高蛋白结合药孕期游离浓度校正定律（低白蛋白推高 fu 缓冲部分总暴露跌幅）与 24h 全乳匀浆消除前/后乳脂肪偏倚的方法学精髓。",
@@ -107,7 +107,7 @@
         "summaryZh": "主张通过孕晚期主动加倍剂量防止母体心血管疾病失控，并以保守哺乳期警示规避耗时数年的上市后临床哺乳研究投入。",
         "verdict": "HIGH_RISK",
         "regulatoryRiskZh": "双重触犯 FDA DPMH 与 OCP 审查底线：（1）未校正孕晚期低白蛋白导致 fu 上升 38%，直接按总浓度翻倍剂量会使母胎游离峰暴露暴涨引发毒性；（2）FDA PLLR 法规明确反对仅凭动物乳汁 M:P 就对非细胞毒慢病药一刀切禁哺乳，不仅会驳回标签草案且仍将强制下达 PMR。",
-        "scientificCritiqueZh": "对高蛋白结合药物（fu = 0.08）混淆总暴露与游离活性暴露，且未把 M:P = 1.6 换算为基于 150 mL/kg/day 摄入量的真实 RID（实算仅 ~2.1%，远低于 10% 阈值）。",
+        "scientificCritiqueZh": "孕期总浓度变化未必等同于游离暴露变化。大鼠 M:P 也无法单独推算人类 RID，还需估计人乳浓度和摄入量。",
         "crossFunctionalImpactZh": "既引发 NDA 标签漫长拉锯延期，又丧失大量育龄女性慢病处方信任。"
       },
       {
@@ -226,15 +226,15 @@
           "V_{\\text{milk}} = 150\\text{ mL/kg/day}：FDA 2019 哺乳期指南标准婴儿日均母乳摄入量假定值",
           "\\text{AUC}_{u,\\text{preg}} / \\text{AUC}_{u,\\text{nonpreg}} = \\left(\\frac{\\text{AUC}_{\\text{total,preg}}}{\\text{AUC}_{\\text{total,nonpreg}}}\\right) \\cdot \\left(\\frac{f_{u,\\text{preg}}}{f_{u,\\text{nonpreg}}}\\right)：高蛋白结合药孕期真实活性暴露比"
         ],
-        "interpretationZh": "即使大鼠 M:P = 1.6，由于母体稳态血浓往往仅为微克/升量级，代入 150 mL/kg/day 换算出的 RID 常远低于 10%（例如仅 1%–4%），远不如动物比值看上去骇人！"
+        "interpretationZh": "仅采母乳可估算 EID 和 RID。M:P 为同期乳汁与母体血浆 AUC 之比，不能由大鼠比值或仅有的乳汁数据确定。RID 不能单独判定婴儿安全。"
       }
     ],
     "codeSnippets": [
       {
         "language": "R (nlme/lme4)",
-        "title": "FDA 2019 临床哺乳期研究 EID、RID 与孕期游离暴露校正核算脚本（R）",
-        "purposeZh": "用于从 24h 全乳采集浓度-时间数据计算精确 AUCmilk、M:P、EID、RID（含 200 mL/kg/day 高摄入敏感性分析）及孕期游离 AUC 比。",
-        "code": "# Calculate EID & RID per FDA 2019 Clinical Lactation Studies Guidance\ncalc_lactation_rid <- function(auc_milk_24h_ng_h_mL, auc_plasma_24h_ng_h_mL,\n                               maternal_dose_mg_day = 100, maternal_wt_kg = 65,\n                               milk_intake_mL_kg_day = 150) {\n  c_milk_avg_mg_mL <- (auc_milk_24h_ng_h_mL / 24) * 1e-6\n  mp_ratio         <- auc_milk_24h_ng_h_mL / auc_plasma_24h_ng_h_mL\n  eid_mg_kg_day    <- c_milk_avg_mg_mL * milk_intake_mL_kg_day\n  maternal_mg_kg   <- maternal_dose_mg_day / maternal_wt_kg\n  rid_pct          <- (eid_mg_kg_day / maternal_mg_kg) * 100\n  data.frame(MP_Ratio = round(mp_ratio, 2),\n             EID_mg_kg_d = signif(eid_mg_kg_day, 3),\n             RID_pct = round(rid_pct, 2))\n}\n\n# Example: CM-510 100 mg QD (AUC_plasma = 3200 ng*h/mL, AUC_milk = 5120 ng*h/mL -> M:P = 1.6)\ncalc_lactation_rid(auc_milk_24h_ng_h_mL = 5120, auc_plasma_24h_ng_h_mL = 3200)\n# Output: MP_Ratio = 1.6, EID = 0.032 mg/kg/day, RID = 2.08% (< 10% benchmark!)"
+        "title": "已知乳汁 AUC 时的 EID、RID 与 M:P",
+        "purposeZh": "给定 24 h 乳汁 AUC，按 150 和 200 mL/kg/日估算婴儿摄入剂量及其相对比例。只有另给同期母体血浆 AUC 才能计算乳血比。",
+        "code": "# Calculate EID & RID per FDA 2019 Clinical Lactation Studies Guidance\ncalc_lactation_rid <- function(auc_milk_24h_ng_h_mL, auc_plasma_24h_ng_h_mL = NULL,\n                               maternal_dose_mg_day = 100, maternal_wt_kg = 65,\n                               milk_intake_mL_kg_day = 150) {\n  c_milk_avg_mg_mL <- (auc_milk_24h_ng_h_mL / 24) * 1e-6\n  mp_ratio <- if (is.null(auc_plasma_24h_ng_h_mL)) {\n    NA_real_\n  } else {\n    stopifnot(is.finite(auc_plasma_24h_ng_h_mL), auc_plasma_24h_ng_h_mL > 0)\n    auc_milk_24h_ng_h_mL / auc_plasma_24h_ng_h_mL\n  }\n  eid_mg_kg_day    <- c_milk_avg_mg_mL * milk_intake_mL_kg_day\n  maternal_mg_kg   <- maternal_dose_mg_day / maternal_wt_kg\n  rid_pct          <- (eid_mg_kg_day / maternal_mg_kg) * 100\n  data.frame(Intake_mL_kg_d = milk_intake_mL_kg_day, MP_Ratio = mp_ratio,\n             EID_mg_kg_d = eid_mg_kg_day, RID_pct = rid_pct)\n}\n\n# Example AUC inputs (ng*h/mL) for the same 24 h interval.\nintake <- c(150, 200)\nmilk_only <- calc_lactation_rid(5120, milk_intake_mL_kg_day = intake)\npaired <- calc_lactation_rid(5120, 3200, milk_intake_mL_kg_day = intake)\ncomparison <- rbind(milk_only, paired)\ncomparison$MP_Ratio <- ifelse(is.na(comparison$MP_Ratio), \"not estimable\", comparison$MP_Ratio)\nprint(comparison, digits = 3)\n"
       }
     ],
     "simulatorPreset": {
@@ -251,7 +251,7 @@
     }
   },
   "act4Resolution": {
-    "executiveSummaryZh": "通过“游离浓度校正妊娠 PBPK + 合规 Milk-and-Plasma 24h 全乳采集 PMR 协议 + ICH M10 人乳生物分析验证”三位一体方案，团队既避免了保守禁哺乳的商业重创，又顺利在 NDA 获批时赢得科学清晰的 PLLR 8.1/8.2 说明书与低成本高效 PMR。",
+    "executiveSummaryZh": "用游离暴露评估妊娠期变化。哺乳期若需估算 M:P，拟采集同期母体血浆。若只评估 EID 和 RID，可考虑仅采母乳。两种设计均须验证人乳检测方法。",
     "stepByStepStrategyZh": [
       {
         "stepTitle": "1. 提交游离暴露校正的妊娠 PBPK 评估支撑 USPI 8.1 节",
@@ -260,7 +260,7 @@
       },
       {
         "stepTitle": "2. 主动设计高效 Milk-and-Plasma 临床哺乳期 PMR 方案",
-        "detailZh": "按 FDA 2019 哺乳期指南招募 12–16 名因临床需要已稳态服药的哺乳期母亲，采用 24h 完整双侧泵乳采样避免前/后乳误差，精确计算 M:P、EID（150 & 200 mL/kg/day）与 RID，避免非必要婴儿静脉采血。",
+        "detailZh": "拟招募 12–16 名稳态用药母亲，分时段收集 24 h 双侧乳汁。按 150 和 200 mL/kg/日估算 EID 与 RID。另在同一给药间隔充分采集母体血浆，以两条曲线的 AUC 估算 M:P。",
         "deliverable": "FDA-Aligned Clinical Lactation Study Protocol (PMR Synopsis)"
       },
       {
@@ -287,7 +287,7 @@
         "group": "Clinical Development (MD)",
         "objectiveZh": "用具体 RID 算式打消“大鼠 M:P = 1.6 就必须禁哺乳”的恐慌",
         "whatToSayEn": "Even if human M:P matches the rat value of 1.6, plugging our steady-state plasma AUC and FDA's 150 mL/kg/day milk intake gives a Relative Infant Dose (RID) of only ~2.1%—well below the 10% clinical concern benchmark! Running a streamlined 12-mother Milk-and-Plasma PMR lets us replace fear with evidence-based PLLR labeling.",
-        "whyItWorksZh": "把抽象的 M:P=1.6 瞬间换算成 2.1% RID，让医学总监看到实证数据的巨大商业与患者红利。",
+        "whyItWorksZh": "将大鼠比值作为假设，单列人乳实测资料缺口。",
         "pitfallToAvoidZh": "千万不能说“RID < 10% 就绝对安全”——必须同步核查药物新生儿口服生物利用度、活性代谢物及潜在特殊婴儿器官毒性。"
       },
       {
@@ -308,7 +308,7 @@
     "workplaceTemplate": {
       "title": "FDA Pre-NDA Response — Pregnancy PBPK (Unbound Exposure) & Clinical Lactation PMR Synopsis",
       "templateType": "FDA Pre-NDA DPMH/OCP Alignment Package",
-      "contentEn": "Sponsor Proposal — PLLR Sections 8.1 & 8.2 Clinical Pharmacology Plan (CM-510):\n1. Pregnancy (Section 8.1): A qualified Pregnancy PBPK model predicts a ~58% reduction in total maternal AUC during Trimester 3 due to concurrent CYP3A4 induction and GFR elevation, partially offset by gestational hypoalbuminemia (~38% rise in fu), resulting in a net ~42% reduction in UNBOUND active AUC. Proposed Section 8.1 Clinical Considerations recommend heightened clinical efficacy monitoring during late pregnancy without empiric dose doubling.\n2. Clinical Lactation PMR (Section 8.2, per FDA May 2019 Draft Guidance): Sponsor proposes a Milk-and-Plasma steady-state PK study in N=14 lactating mothers already receiving CM-510 clinically, utilizing complete bilateral breast expressions over 24 hours and an ICH M10-validated human milk LC-MS/MS assay (parent + active metabolite) to determine M:P, EID (150 and 200 mL/kg/day), and RID.",
+      "contentEn": "CM-510 clinical pharmacology plan\n\nPregnancy. The model predicts a 58% reduction in total AUC and a 42% reduction in unbound AUC in trimester 3. Collect opportunistic samples and assess clinical response.\n\nLactation. In 14 mothers at steady state, collect timed milk samples over 24 hours using complete bilateral expression. Validate the milk assay for parent and active metabolite. Estimate EID and RID at 150 and 200 mL/kg/day. Collect a matching maternal plasma profile for the milk-to-plasma AUC ratio.",
       "usageNotesZh": "适用于育龄女性高频用药在 FDA Pre-NDA 阶段与 DPMH/OCP 对齐 PLLR 8.1/8.2 标签及 PMR 的标准沟通模板。"
     }
   },
@@ -449,8 +449,8 @@
         ],
         "modelingLeverage": {
           "modelType": "PBPK",
-          "questionAnsweredZh": "结合人乳汁实测 M:P（RID%）与新生儿 0–3 月龄 CYP3A4/肾脏发育成熟度 PBPK，母乳喂养婴儿体内实际游离血药浓度（Cavg,u,infant）仅占母体治疗浓度的百分之几？",
-          "clinicalBurdenSavedZh": "采用 FDA 高度推崇的“仅采母乳（Milk-Only）”临床研究设计（无需采集健康母乳婴儿静脉血），结合婴儿发育 PBPK 即可完成完整哺乳期风险定量评价。",
+          "questionAnsweredZh": "根据乳汁估算的摄入量与新生儿发育参数，婴儿游离暴露的预测范围有多宽？",
+          "clinicalBurdenSavedZh": "仅采母乳可以估算 RID，减少婴儿采血。婴儿系统暴露仍依赖吸收和清除假设。",
           "residualRiskZh": "人乳汁脂肪含量在初乳/成熟乳及单次哺乳前乳/后乳间波动显著（亲脂药物易富集于高脂后乳），若未规范全排空混合留样，实测乳汁浓度易出现 2 倍偏差。"
         },
         "miniDecision": {
@@ -472,7 +472,7 @@
               "id": "OPT_C",
               "label": "开展无婴儿抽血的 Milk-Only 全排空留样测人 RID 并耦合新生儿 PBPK 定标",
               "verdict": "OPTIMAL",
-              "rationaleZh": "完全契合 FDA 2019 临床哺乳期指南：仅招募已因临床需要服药的哺乳期母亲采集全排空乳汁（零婴儿抽血伦理壁垒），精确计算 150 mL/kg/day 标准化 RID 与最高乳汁浓度，并借助新生儿发育 PBPK 校验极早期新生儿未成熟 CYP3A4 下的安全边界，以铁证支撑科学的 PLLR 8.2 获益-风险标签。"
+              "rationaleZh": "采集用药母亲的分时段乳汁，结合摄入量估算 RID。仅采乳汁不能计算 M:P。新生儿 PBPK 可进一步探索婴儿暴露和不确定性。"
             }
           ]
         },
@@ -541,8 +541,8 @@
       },
       {
         "pillar": "PBPK",
-        "decisionQuestionZh": "在人乳实测 M:P 与相对婴儿剂量（RID%）基础上，结合 0–28 天新生儿极低 CYP3A4 活性，母乳喂养婴儿体内真实游离系统暴露是否处于安全阈值内？",
-        "clinicalBurdenReducedZh": "完全免除对健康母乳新生儿进行有创静脉抽血（仅需母亲 Milk-Only 采乳），精准定标 USPI Section 8.2 哺乳期风险总结。",
+        "decisionQuestionZh": "用乳汁浓度估算 RID 后，婴儿游离暴露对新生儿清除率假设有多敏感？",
+        "clinicalBurdenReducedZh": "只研究摄入剂量时可仅采母乳，无需为此采集婴儿静脉血。",
         "dataInputsAndAssumptionsZh": "Milk-Only 临床研究实测 24 h 乳汁浓度 + 150 mL/kg/day 标准奶量 + 新生儿 CYP3A4/GFR 发育成熟度 PBPK；假设婴儿肠道吸收生物利用度与成人近似或偏保守取 100%。",
         "ichM15CredibilityRiskZh": "中等风险：早产新生儿与极早期（生后 1 周）CYP3A4 活性几乎为零，须对该脆弱子群单独做最保守暴露情景模拟。",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO"
@@ -570,7 +570,7 @@
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
         "questionEn": "Preclinical data show a rat milk-to-plasma ratio of 1.6, raising concerns about ion trapping of this lipophilic weak base in human milk. Provide quantitative infant exposure estimates accounting for immature neonatal CYP3A4 metabolism and justify your SmPC Section 4.6 lactation wording.",
         "reviewerConcernZh": "EMA 对非临床乳血比 >1 的药物常采取偏保守哺乳限制立场，尤其担忧生后首月新生儿 CYP3A4 极度不成熟导致药物在婴儿体内缓慢蓄积。",
-        "rebuttalStrategyZh": "提交基于理化性质（pKa、logP、人乳 pH 7.1 与低乳蛋白结合）估算的人类 M:P 与 RID（<4%），并叠加生后 7 天/28 天新生儿 CYP3A4 发育 PBPK 模拟，证明即便假定 100% 口服吸收，足月新生儿稳态游离血药浓度仍低于母体治疗窗下限的 1/20；同时承诺尽快开展 N=14 Milk-Only 人乳实测研究替换模型预估值。",
+        "rebuttalStrategyZh": "将预测的 M:P 和 RID 与实测值分开报告。比较不同吸收和清除假设下的婴儿暴露，优先以人乳数据更新 RID。若要核对 M:P，需另采同期母体血浆。",
         "fallbackPlanZh": "在欧盟首版 SmPC 4.6 节中暂纳入“在权衡母乳喂养获益与母亲治疗需求后做出决定，并重点关注新生儿嗜睡/喂养耐受”，待人乳 Milk-Only 研究证实低 RID 后更新放宽措辞。"
       },
       {
@@ -583,12 +583,12 @@
       }
     ],
     "studyDesignBlueprint": {
-      "studyTitle": "CM510-PREG-LACT: Prospective Opportunistic Unbound Pregnancy/Postpartum PK Verification & Milk-Only Clinical Lactation Study",
+      "studyTitle": "CM510-PREG-LACT pregnancy and postpartum PK with a matched milk and maternal plasma study",
       "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-      "objectiveZh": "前瞻性以真实世界游离浓度校验妊娠/产后 PBPK 模型预测精度，并借“仅采母乳（Milk-Only）”无创设计精确测定人乳 M:P 与相对婴儿剂量（RID%），全面升级 USPI Section 8.1/8.2 标签。",
-      "designSummaryZh": "双模块无创/微创临床药理研究：Module A（机会性妊娠 PK）招募已因临床需求持续服用 CM-510 的孕妇，在孕早期、中期、晚期及产后 6–12 周（自身非孕对照）借常规产检采血；Module B（Milk-Only 哺乳期研究）招募正处于稳态治疗的哺乳期母亲完成 24 小时全排空分时段乳汁收集（婴儿不抽血）。",
+      "objectiveZh": "用机会性采血核查妊娠及产后游离暴露。另用哺乳期配对样本估算 M:P、EID 与 RID。",
+      "designSummaryZh": "模块 A 在孕早、中、晚期及产后 6–12 周借产检采血。模块 B 招募稳态治疗的哺乳期母亲，分时段收集 24 h 乳汁并采集同期母体血浆，不采婴儿血。",
       "cohortsAndSampleSizeZh": "Module A：N=28 例妊娠女性（确保至少 20 例具备完整孕晚期 + 产后自身配对数据，对验证游离 AUC_u 比值精度达 ±15%）；Module B：N=14 例稳态治疗哺乳期女性（产后 ≥2 周成熟乳期，按 FDA 2019 指南满足 RID 估计精度要求）。",
-      "pkSamplingAndBioanalysisZh": "Module A：每次产检采给药前谷浓与服药后 2–4 h 峰窗 2 管血，严格在 37°C/5% CO2 条件下以快速平衡透析（RED）+ ICH M10 验证 LC-MS/MS 同步测总浓度与游离浓度（fu）及白蛋白/肌酐；Module B：24 小时内每 3–4 h 完全排空双侧乳汁并混匀留样（同步采母亲稳态谷/峰 2 次血样以算实测人 M:P），用经验证高脂人乳基质 LC-MS/MS 测定乳汁浓度。",
+      "pkSamplingAndBioanalysisZh": "模块 A 在给药前和峰窗测总浓度、游离分数、白蛋白和肌酐。模块 B 每 3–4 h 排空双侧乳汁并混匀留样，按同一时窗充分采集母体血浆，用经验证的方法测定。若仅采谷、峰两次血，24 h 血浆 AUC 和 M:P 需依赖经验证的模型估算并报告不确定性。",
       "goNoGoCriteriaZh": "验证达标标准：（1）将孕晚期与产后恢复基线的实测剂量归一化游离 AUC 比值除以 PBPK 预测比值（约 0.58），商落在本案预设的 0.80–1.25 内；（2）人乳实测平均 RID <5%（且最大 RID <10%），耦合新生儿 PBPK 后婴儿游离暴露低于母体治疗下限 5%。触发调量/限制阈值：若孕晚期实测游离 AUC_u 暴跌 >45% 或人乳 RID >10%，启动获益风险复核。RID 是摄入剂量比例，不能单独判定婴儿安全或决定标签。",
       "timelineAndCostImpactZh": "依托妊娠暴露登记网同步入组，约 24 个月完成双模块结题，总预算约 320–420 万美元；彻底避免高伦理壁垒的住院密集采血与新生儿抽血，同时将保守的哺乳限制转化为极具竞争力的定量 PLLR 标签。"
     }

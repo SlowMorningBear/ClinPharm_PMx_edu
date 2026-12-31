@@ -27,19 +27,73 @@ CORE = {
 
 # Require recognizable output, without treating model estimates as reference values.
 MARKERS = {
-    'C35': 'IVIVC Pred GMR', 'C48': 'Mean C_ss', 'C52': 'Synthetic held-out MAE',
+    'C35': 'Model point ratios', 'C48': 'Mean C_ss', 'C52': 'Synthetic held-out MAE',
     'C62': 'AUCR=', 'C67': 'VE_Severe', 'C71': 'Oral Exposure Collapse Factor',
     'C72': 'hERG Margin', 'C74': 'Pred AUC', 'C76': 'M4 Unbound Pharmacologic Activity Share',
     'C79': 'Intact fraction proxy, not AUC share', 'C80': 'Scenario B=', 'C94': 'Illustrative Retic Drop',
     'C96': 'PBMC Trough', 'C98': 'Pred CL/F', 'C99': 'Peak KD',
     'C101': 'Transd:', 'C103': 'IRR Index:', 'C104': 'Vitreous Ratio',
-    'C110': 'AUCR (+Moderate Inhib)', 'C112': 'AUC Ratio=', 'C113': 'GMR vs Fasted',
+    'C110': 'Victim AUCR', 'C112': 'AUC Ratio=', 'C113': 'GMR vs Fasted',
     'C114': 'Hepatic Extraction', 'C115': 'Log-Log Deming Fit',
-    'C117': 'Median endpoint', 'C118': 'Pred 1L OS HR',
+    'C117': 'Median endpoint', 'C118': 'Risk score GMR vs SOC',
 }
 
 
-def check_output(case, output):
+# Run the supplied source as-is first, then exercise counterexamples in a fresh Worker.
+EXPECTED = {
+    'C35': ('f2 = 43.40 (>=50: DISSIMILAR)', 'Cmax = 89.16% (IN)', 'AUC0-36h = 99.82% (IN)'),
+    'C110': ('R1=1.0556 (>=1.02: True)', 'R1=1.0139 (>=1.02: False)',
+             'R1=1.0028 (>=1.02: False)', 'R1,gut=967.18 (>=11: True)'),
+    'C114': ('Day 10 observed=74.2% | model=81.7% | difference=+7.5 pp',
+             'Day 18: Cumulative =  89.9% | Daily = 0.66%/day -> CONTINUE COLLECTION',
+             'Day 19: Cumulative =  90.5% | Daily = 0.59%/day -> MEETS MODEL COLLECTION TARGETS',
+             'First simulated day meeting both targets: 19', 'Absolute Bioavailability F  = 46.0%'),
+    'C115': ('ADA- samples: -1.4%', 'ADA+ samples: -33.6%', '0.800 * ln(Free_LBA)'),
+    'C118': ('Risk score GMR vs SOC=1.0000', 'Risk score GMR vs SOC=0.8254', 'Risk score GMR vs SOC=0.8977'),
+}
+
+
+def counterexample(case, source):
+    if case == 'C35':
+        code = source.replace('f2 = 50.0', 'new_site = ref_med.copy()\nf2 = 50.0').replace('conv_pk(7.2)', 'conv_pk(16)')
+        return code + """
+assert screen_f2(50) == 'SIMILAR' and screen_f2(49.999) == 'DISSIMILAR'
+assert [screen_ratio(r) for r in [0.79999, 0.80, 1.25, 1.25001]] == ['OUT', 'IN', 'IN', 'OUT']
+""", ('f2 = 100.00 (>=50: SIMILAR)', 'Cmax = 49.71% (OUT)', 'AUC0-36h = 91.41% (IN)')
+    if case == 'C110':
+        return source + """
+for measured in (0.002, 0.01, 0.04):
+    for verified in (False, True):
+        used, imax, igut, systemic, gut = inhibition_screen(200, 460, 1150, measured, 1.8, verified)
+        expected = 0.01 if measured == 0.002 and not verified else measured
+        assert used == expected and abs(imax - 2.5 * expected) < 1e-12
+        assert abs(systemic - (1 + 2.5 * expected / 1.8)) < 1e-12 and abs(gut - 967.18357) < 1e-5
+""", EXPECTED[case]
+    if case == 'C114':
+        return source.replace('R_inf = 95.5', 'R_inf = 89.9'), ('none through day 35',)
+    if case == 'C118':
+        code = source.replace("6.4: (0.120, 0.09, 0.78)", "6.4: (0.105, 0.02, 0.94)")
+        return code + """
+same = arms["6.4 mg/kg Q3W"]
+assert all(np.array_equal(a, b) for a, b in zip(same, arms["4.8 mg/kg Q3W"]))
+assert score_gmr(same[2], arms["4.8 mg/kg Q3W"][2]) == 1
+assert abs(score_gmr(np.log([1, 4]), np.zeros(2)) - 2) < 1e-12
+""", ('6.4 mg/kg Q3W | W12 median TSR=-19.5%', 'Risk score GMR vs SOC=0.8254')
+
+
+def check_output(case, output, expected=None):
+    if expected is None:
+        expected = EXPECTED.get(case, ())
+    for value in expected:
+        if value not in output:
+            raise ValueError(f'{case}: expected {value} in {output}')
+    if case == 'C110':
+        for fm in (0.25, 0.50, 0.75, 0.78, 0.95):
+            row = f'fm={fm:.2f}' + ''.join(f' | {f}%={100/(100-fm*f):.3f}' for f in (65, 90, 100))
+            if row not in output:
+                raise ValueError(f'{case}: missing AUCR row {row}')
+    if case == 'C118' and ('OS HR' in output or 'Optimal' in output):
+        raise ValueError(f'{case}: unsupported endpoint or conclusion')
     if MARKERS[case] not in output or not re.search(r'\d+\.\d+', output):
         raise ValueError(f'{case}: missing {MARKERS[case]} or numerical output: {output}')
     if re.search(r'\b(?:nan|inf|infinity)\b|RuntimeWarning:', output, re.I):
@@ -110,19 +164,20 @@ def serve(files):
             server.shutdown()
 
 
-def run(page, site, case, source):
-    page.goto(f'{site}/?lesson={case}#/case/{case}/act3')
+def run_once(page, site, case, source, code, expected=None):
+    scenario = 'default' if expected is None else 'counterexample'
+    page.goto(f'{site}/?lesson={case}&scenario={scenario}#/case/{case}/act3')
     page.get_by_role('button', name=f'下载 {case}_model_1.py').wait_for()
     # Reject a stale build before forwarding the job. Observe the real Worker reply.
-    page.evaluate("""([source, cdn, local]) => {
+    page.evaluate("""([source, cdn, local, code]) => {
         const send = Worker.prototype.postMessage;
         Worker.prototype.postMessage = function(job, ...args) {
             if (job.code !== source) throw Error('Source mismatch. Rebuild the site.');
             if (job.indexURL !== cdn) throw Error('Unexpected Pyodide version');
             this.addEventListener('message', e => window.courseReply = e.data, {once:true});
-            return send.call(this, {...job, indexURL: local}, ...args);
+            return send.call(this, {...job, code, indexURL: local}, ...args);
         };
-    }""", [source, CDN, site + LOCAL])
+    }""", [source, CDN, site + LOCAL, code])
     button = page.get_by_role('button', name='浏览器在线运行')
     button.click()
     status = page.locator('article pre[role=status]')
@@ -132,7 +187,14 @@ def run(page, site, case, source):
     reply = page.evaluate('window.courseReply')
     if not reply or not reply['ok'] or output != reply['text']:
         raise ValueError(f'{case}: {output}')
-    check_output(case, output)
+    check_output(case, output, expected)
+
+
+def run(page, site, case, source):
+    run_once(page, site, case, source, source)
+    extra = counterexample(case, source)
+    if extra:
+        run_once(page, site, case, source, *extra)
     print(case, 'OK', MARKERS[case], flush=True)
 
 

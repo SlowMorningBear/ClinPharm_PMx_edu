@@ -79,9 +79,9 @@
         "group": "Clinical Development (MD)",
         "personaTitle": "VP Oncology Clinical Development",
         "quoteEn": "Moving straight to a randomized 1L trial sounds great long-term, and Project FrontRunner's One-Trial Approach actually lets us file for 1L Accelerated Approval on interim ORR/PFS in ~22 months—almost as fast as a 3L single-arm trial, with 5x the commercial market and zero risk of a failed confirmatory trial later! But how do we pick 4.8 vs 6.4 mg/kg in 1L without waiting 3 years for OS?",
-        "subtextZh": "肿瘤临床 VP 瞬间看懂了 Project FrontRunner 的真正红利：一线「一试验双终点」非但没拖慢首发获批，还一步直接拿下大五倍的一线大市场并根除末线确证翻车撤市风险！唯一卡点在于：如何在 OS 尚未成熟的前 6 个月内高置信度完成 4.8 vs 6.4 mg/kg 随机选量？",
+        "subtextZh": "一线随机比较可提前积累证据，但需预设选量规则，保留长期随访并控制试验偏倚。",
         "validConcernZh": "避免 1L 一线健康状况更好的患者被 6.4 mg/kg 的 9% 重度 ILD 拖累导致总生存 OS 反而不如 4.8 mg/kg。",
-        "blindSpotZh": "尚未充分意识到临床药理的「纵向前 12 周肿瘤生长抑制轨迹（TGI）+ ctDNA 早期清零 + 游离载荷暴露-ILD 风险」联立模型，恰好能在 6–8 个月内高精度预测终局 OS 风险比（HR）！"
+        "blindSpotZh": "早期缩瘤与 ctDNA 可辅助选量，跨研究外推 OS 需要独立校准和生存数据。"
       },
       {
         "group": "Clinical Operations",
@@ -120,11 +120,11 @@
       },
       {
         "id": "OPT_B",
-        "label": "方案 B：实施 FrontRunner + Optimus + 精准实用化三合一 1L 一试验方案：Part 1 三臂随机优化 4.8 vs 6.4 mg/kg（借 TGI-OS、ctDNA 与载荷-ILD 选定 4.8 mg/kg），Part 2 宽入组实用确证兼顾双终点 AA+OS 并留 3 管顺带稀采 PK/ADA",
+        "label": "方案 B：一线三臂随机比较 4.8 mg/kg、6.4 mg/kg 与标准治疗，再按预设规则选择剂量进入确证阶段，保留 PK、ADA 和安全监测",
         "summaryZh": "用随机对照的一线研究先比较 4.8 和 6.4 mg/kg 的活性、ILD 和长期耐受性，再按预设选择与多重性规则推进确证阶段。把 TGI、ctDNA 及暴露模型用于支持选量。扩大入组时保留必要安全监测、分层 PK 和 ADA，并提前讨论中期终点能支持何种申报。",
         "verdict": "OPTIMAL",
         "regulatoryRiskZh": "随机比较剂量、一线研究和有选择地精简采集分别回应不同证据需求。是否适用快速通道或 RTOR 另有条件，需与审评团队讨论。",
-        "scientificCritiqueZh": "用纵向 TGI-OS 联立模型在 12 周即精准映射长期 OS 获益（避免高剂量 ILD 拖累远期生存），并科学区隔了「已上市老药极简实用（S2302）」与「首次申报 NME 精准实用化（Lean D-Optimal PK）」的临床药理底线。",
+        "scientificCritiqueZh": "第 12 周缩瘤与 ILD 可辅助选量。单靠早期指标不能确认长期生存获益，新 ADC 精简采样前应验证信息量。",
         "crossFunctionalImpactZh": "商业直攻 5 倍一线大市场，运营借实用化大幅削减中心负担与入组时长，临床药理以极简稀采守住全部特殊人群与 ILD 安全定标！"
       },
       {
@@ -151,7 +151,7 @@
     "simulatorType": "tgi_os_joint",
     "simulatorTitleZh": "肿瘤生长抑制-总生存联立模型（TGI-OS）早期缩瘤轨迹预测一线 OS 风险比仿真器",
     "simulatorPreset": {
-      "labelZh": "ADC-118 一线 4.8 mg/kg（kd=0.17/wk, 低停药）TGI-OS 早期缩瘤轨迹预测三期 OS HR",
+      "labelZh": "ADC-118 一线 TGI 模型示例与假设 HR（未模拟 ILD）",
       "targetHintZh": "改变杀伤和耐药参数，观察肿瘤曲线与假设 HR 的变化。模型未纳入停药或 ILD 事件。",
       "params": {
         "baselineTumor_mm": 65,
@@ -244,11 +244,11 @@
         "title": "肿瘤生长抑制-总生存联立模型（Claret / Bruno TGI-OS Joint Model）",
         "latex": "\\frac{dS(t)}{dt} = k_g \\cdot S(t) - k_d \\cdot C_{\\text{ADC}}(t) \\cdot e^{-\\lambda t} \\cdot S(t), \\qquad h_{\\text{OS}}(t) = h_0(t) \\cdot \\exp\\!\\Big(\\beta_1 \\cdot \\text{TSR}_{\\text{W12}} + \\beta_2 \\cdot \\ln(k_g) + \\beta_3 \\cdot \\text{ECOG} + \\beta_4 \\cdot \\text{ctDNA}_{\\text{drop}}\\Big)",
         "variablesZh": [
-          "S(t),\\; k_g,\\; k_d,\\; \\lambda：纵向靶病灶直径、肿瘤自然生长速率、ADC 暴露驱动杀伤速率与耐药/停药衰减率；其中 \\ln(k_g) 与第 12 周肿瘤缩减比 \\text{TSR}_{\\text{W12}} 是跨多种实体瘤经 FDA 广泛验证的最强 OS 预后预测因子",
+          "S(t),\\; k_g,\\; k_d,\\; \\lambda：靶病灶直径、生长率、杀伤系数与杀伤衰减率。肿瘤变化与 OS 的关联需在目标人群中验证。",
           "h_{\\text{OS}}(t)：结合基线 ECOG 体力状态、早期 ctDNA 动态清零与纵向 TGI 指标的条件死亡风险函数",
           "\\text{Utility}_{\\text{1L}}(D) = \\Delta \\text{OS}_{\\text{pred}}(D) - w_{\\text{ILD}} \\cdot P(\\text{Gr}\\ge 3\\text{ ILD} \\mid \\text{AUC}_{\\text{payload}}(D))：Part 1 选量期直接融合 TGI-OS 预测生存获益与游离载荷驱动 ILD 风险的综合效用决策准则！"
         ],
-        "interpretationZh": "早期肿瘤变化、ctDNA 和暴露毒性模型可以辅助剂量选择。报告预测区间、跨研究校准和缺失机制敏感性，不能用模型预测替代后续 OS 随访。"
+        "interpretationZh": "上式为条件风险模型示意，需定义随访、风险集及校准依据。Python 仅比较第 12 周模拟风险评分的几何均值。两者都不能替代 OS 随访。"
       },
       {
         "title": "Project Pragmatica 极简 D-最优稀采 PK 信息矩阵（FIM）与 NME 最小充分采样准则",
@@ -263,9 +263,9 @@
     "codeSnippets": [
       {
         "language": "Python",
-        "title": "FrontRunner 1L 一试验优化仿真：纵向 TGI-OS 预测对比 4.8 vs 6.4 mg/kg 真实治疗强度与 ILD 停药反噬",
-        "purposeZh": "对比 4.8 mg/kg（低 ILD 停药、持久有效治疗强度）与 6.4 mg/kg（早期略快缩瘤但 9% Gr>=3 ILD 强制停药反噬）在前 12 周 TGI 轨迹及预测一线 2 年 OS 风险比（HR）上的逆转胜负。",
-        "code": "import numpy as np\n\nrng = np.random.default_rng(118)\nN = 2000\n\ndef simulate_arm(dose_mgkg, kd_base, ild_rate, rdi_mean, control=False):\n    \"\"\"Simulate longitudinal tumor size (TGI) and TGI-linked 1L OS hazard ratio.\"\"\"\n    S0 = rng.lognormal(np.log(65.0), 0.25, N)\n    kg = rng.lognormal(np.log(0.048 if control else 0.032), 0.30, N)\n    if control:\n        kd = rng.lognormal(np.log(0.055), 0.25, N)  # Standard-of-care chemo-IO baseline kill\n        lam = np.full(N, 0.11)\n        stopped_ild = np.zeros(N, dtype=bool)\n    else:\n        stopped_ild = rng.random(N) < ild_rate\n        rdi = np.clip(rng.normal(rdi_mean, 0.10, N), 0.4, 1.0)\n        kd = kd_base * rdi * np.where(stopped_ild, 0.55, 1.0) * np.exp(rng.normal(0, 0.28, N))\n        lam = np.where(stopped_ild, 0.20, 0.09) * np.exp(rng.normal(0, 0.18, N))\n\n    t12 = 12.0\n    log_ratio_12 = kg * t12 - (kd / lam) * (1.0 - np.exp(-lam * t12))\n    S12 = S0 * np.exp(log_ratio_12)\n    tsr12 = np.clip((S12 - S0) / S0, -1.0, 2.0)\n\n    # Calibrated Claret/Bruno TGI-OS proportional hazards log-hazard score\n    log_haz = 0.62 * tsr12 + 0.35 * np.log(kg / 0.040) + np.where(stopped_ild, 0.65, 0.0)\n    return tsr12, stopped_ild, log_haz\n\ntsr_soc, _, lh_soc = simulate_arm(0.0, 0.0, 0.0, 1.0, control=True)\nprint(f\"{'SOC Control (1L)':26s} | W12 Med TSR={np.median(tsr_soc)*100:+5.1f}% | ORR~={np.mean(tsr_soc<=-0.30)*100:4.1f}% | Ref HR=1.00\")\nfor label, dose, kd, ild, rdi in [\n    (\"4.8 mg/kg Q3W (Optimal)\", 4.8, 0.105, 0.02, 0.94),\n    (\"6.4 mg/kg Q3W (High-Tox)\", 6.4, 0.120, 0.09, 0.78),\n]:\n    tsr12, ild_flag, lh = simulate_arm(dose, kd, ild, rdi)\n    orr_proxy = np.mean(tsr12 <= -0.30) * 100.0\n    pred_hr = np.exp(np.mean(lh) - np.mean(lh_soc))\n    print(f\"{label:26s} | W12 Med TSR={np.median(tsr12)*100:+5.1f}% | ORR~={orr_proxy:4.1f}% | Gr>=3 ILD={ild_flag.mean()*100:4.1f}% | Pred 1L OS HR={pred_hr:.2f}\")"
+        "title": "第 12 周肿瘤变化与模拟风险评分几何均值比",
+        "purposeZh": "对照与两种剂量情景共用相同的肿瘤生长率样本。剂量对应假设的杀伤率、ILD 停药概率和相对剂量强度。评分权重未经临床校准，未模拟生存时间，不能据此判断 OS 优劣。",
+        "code": "import numpy as np\n\nrng = np.random.default_rng(118)\nN = 2000\n# Paired scenarios share growth rates and random draws to isolate parameter changes.\nkg = rng.lognormal(np.log(0.040), 0.30, N)  # per week\nu_stop = rng.random(N)\nz_rdi, z_kill, z_decay = rng.standard_normal((3, N))\n\n# Dose labels select assumed (kill rate/week, ILD stop probability, mean RDI).\n# No continuous dose-response relation is estimated.\nscenarios = {4.8: (0.105, 0.02, 0.94), 6.4: (0.120, 0.09, 0.78)}\n\ndef simulate_arm(kd_base, ild_rate, rdi_mean, control=False):\n    if control:\n        kd = kd_base * np.exp(0.25 * z_kill)\n        lam = np.full(N, 0.11)\n        stopped = np.zeros(N, dtype=bool)\n    else:\n        stopped = u_stop < ild_rate\n        rdi = np.clip(rdi_mean + 0.10 * z_rdi, 0.4, 1.0)\n        kd = kd_base * rdi * np.where(stopped, 0.55, 1.0) * np.exp(0.28 * z_kill)\n        lam = np.where(stopped, 0.20, 0.09) * np.exp(0.18 * z_decay)\n\n    log_ratio_12 = kg * 12 - (kd / lam) * (1 - np.exp(-lam * 12))\n    tsr12 = np.expm1(log_ratio_12)\n    # Illustrative weights only. No survival times or clinical calibration.\n    log_score = 0.62 * np.clip(tsr12, -1, 2) + 0.35 * np.log(kg / 0.040) + 0.65 * stopped\n    return tsr12, stopped, log_score\n\ndef score_gmr(log_score, reference):\n    return np.exp(np.mean(log_score) - np.mean(reference))\n\nsoc = simulate_arm(0.055, 0, 1, control=True)\narms = {\"SOC\": soc}\nfor dose, params in scenarios.items():\n    arms[f\"{dose} mg/kg Q3W\"] = simulate_arm(*params)\n\nfor label, (tsr, stopped, log_score) in arms.items():\n    print(f\"{label} | W12 median TSR={np.median(tsr)*100:+.1f}% | \"\n          f\"Shrinkage >=30%={np.mean(tsr <= -0.30)*100:.1f}% | \"\n          f\"ILD stops={stopped.mean()*100:.1f}% | Risk score GMR vs SOC={score_gmr(log_score, soc[2]):.4f}\")\n"
       }
     ]
   },
@@ -279,7 +279,7 @@
       },
       {
         "stepTitle": "第二步：在 Part 1 部署 TGI-OS + ctDNA + 游离载荷-ILD 联立选量引擎",
-        "detailZh": "Part 1（N = 150）采集精炼完整多分析物 PK（完整 ADC、总抗体、游离拓朴异构酶 I 载荷）、第 4/8 周 ctDNA 及前 12 周纵向靶病灶 TGI 轨迹，用联立 TGI-OS 预测模型与载荷-ILD 暴露-安全曲线在 7 个月内铁证锁定 4.8 mg/kg，消除等待 3 年 OS 选量的瓶颈。",
+        "detailZh": "Part 1 计划收集 150 例的多分析物 PK、第 4 和 8 周 ctDNA 及前 12 周肿瘤变化。结合 ILD、停药和相对剂量强度，按预设规则决定是否扩展某一剂量。",
         "deliverable": "Part 1 Optimus Dose Selection Package (TGI-OS, ctDNA & Payload-ILD E-R)"
       },
       {
@@ -528,9 +528,9 @@
     "middStrategyMatrix": [
       {
         "pillar": "E-R / Survival / CUI",
-        "decisionQuestionZh": "在 Part 1（4.8 vs 6.4 mg/kg）结束时，如何不等 3 年 OS 成熟即精准预测 4.8 mg/kg 在一线长周期治疗中的净总生存（OS）与低 ILD 综合优势？",
-        "clinicalBurdenReducedZh": "将一线剂量优化决策周期从 30 个月压缩至 7 个月，直接解锁 2-in-1 无缝一线确证与 22 个月加速批准",
-        "dataInputsAndAssumptionsZh": "核心模型工具：Longitudinal TGI-OS Joint Model + Unconjugated Payload Exposure-ILD Logistic Model；关键输出：两剂量组 12 周缩瘤斜率、预测 1L OS HR（0.68 vs 0.75）及 Gr≥3 ILD 风险比（2% vs 9%）。",
+        "decisionQuestionZh": "在 OS 尚未成熟时，如何用早期肿瘤变化和 ILD 数据支持剂量比较？",
+        "clinicalBurdenReducedZh": "在保留 OS 随访的前提下提前讨论剂量，说明继续收集哪些证据。",
+        "dataInputsAndAssumptionsZh": "临床计划需纵向肿瘤和生存数据。末线 ≥3 级 ILD 观察比例为 2% 与 9%，转作一线模拟停药概率仅是情景假设。",
         "ichM15CredibilityRiskZh": "极高监管影响（直接决定三期注册剂量），须以 Phase 1b 实测纵向肿瘤负荷与早期 ctDNA 清零轨迹做外部校验。",
         "provenanceTag": "TEACHING_ADAPTATION"
       },
@@ -557,7 +557,7 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Your Part 1 dose optimization relies on 12-week TGI-OS modeling and early ctDNA alongside ORR and ILD safety to select 4.8 mg/kg over 6.4 mg/kg before OS matures. How do you address uncertainty that higher dose intensity at 6.4 mg/kg might yield superior long-term OS in high-tumor-burden subgroups?",
         "reviewerConcernZh": "FDA OCE 与 OCP 核查 4.8 mg/kg 选量是否会在高肿瘤负荷（TMDD 抗原沉没或高扩散风险）亚群中错失额外生存获益。",
-        "rebuttalStrategyZh": "以 4.8 mg/kg 为参照，缩瘤参数从 0.170 增至 0.184/周，增幅约 8.2%。相对剂量强度分别为 94% 和 78%。应按肿瘤负荷检查估计区间、停药与随访差异。模型预测 HR 0.68 和 0.75 取决于对照与关联假设，不能确证生存获益或靶点饱和。",
+        "rebuttalStrategyZh": "按基线肿瘤负荷分层，比较缩瘤、相对剂量强度、停药与随访。第 12 周的模拟评分依赖杀伤与衰减假设，不能确认某一剂量改善 OS。",
         "fallbackPlanZh": "在 Part 1 数据监测中保留 iDMC 预设核查门槛：若高肿瘤负荷亚群出现明显剂量-缩瘤分离且 ILD 经早期激素管控显著下降，可按预案启动基于肿瘤负荷或体重封顶的精准暴露调整。"
       },
       {

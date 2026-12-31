@@ -222,7 +222,7 @@
       {
         "language": "R (nlme/lme4)",
         "title": "Ac-225 衰变链肾脏等效剂量（母体 + 自由 Bi-213 反冲）敏感性计算",
-        "purposeZh": "在 Pre-IND 剂量学简报中量化不同反冲逃逸比例（10%–50%）下，4 周期 6 vs 8 MBq 的肾脏与唾液腺 Gy(RBE) 安全边界。",
+        "purposeZh": "按四周期、每次 6、8 或 10 MBq，比较不同反冲比例下的肾脏累积剂量。23 Gy(RBE) 仅作课堂参照。唾液腺需另给器官参数。",
         "code": "# Ac-225 Targeted Alpha Therapy (TAT) Kidney RBE=5 Dosimetry & Recoil Daughter Sensitivity\ncalc_ac225_kidney <- function(act_MBq = 8, cycles = 4, recoil_kidney_pct = 35, rbe = 5) {\n  # Physical absorbed dose coefficients (Gy / MBq) assumed for the interactive exercise\n  d_parent_per_MBq <- 0.11  # Bound Ac-225 + retained daughters in proximal tubules\n  d_recoil_per_MBq <- 0.14  # Free Bi-213/Fr-221 redistributed to renal cortex\n  total_MBq        <- act_MBq * cycles\n\n  phys_parent_Gy <- total_MBq * d_parent_per_MBq\n  phys_recoil_Gy <- total_MBq * d_recoil_per_MBq * (recoil_kidney_pct / 100)\n  total_phys_Gy  <- phys_parent_Gy + phys_recoil_Gy\n  total_rbe_GyRBE <- total_phys_Gy * rbe\n\n  c(Total_MBq = total_MBq, Parent_Gy = round(phys_parent_Gy, 2),\n    Recoil_Gy = round(phys_recoil_Gy, 2), Total_Gy = round(total_phys_Gy, 2),\n    RBE5_GyRBE = round(total_rbe_GyRBE, 1), Exceeds_23GyRBE = as.numeric(total_rbe_GyRBE > 23))\n}\n\ngrid <- expand.grid(Act_MBq = c(6, 8, 10), Recoil_Pct = c(10, 30, 50))\nout  <- cbind(grid, t(mapply(calc_ac225_kidney, grid$Act_MBq, 4, grid$Recoil_Pct, 5)))\nprint(out, row.names = FALSE)\ncat(\"Note: 23 Gy(RBE) is a classroom comparator, not a clinical limit.\\n\")\n"
       }
     ],
