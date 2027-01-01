@@ -339,8 +339,8 @@ export const TmddQssSinkSimulator: React.FC = () => {
                   <YAxis fontSize={10} />
                   <Tooltip<number, string> {...doseTooltip(plotSeries, t)} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="linear" dataKey="conc_ugMl" name={t('含 TMDD 沉没浓度 (μg/mL)', 'TMDD with sink (μg/mL)')} stroke="#e11d48" strokeWidth={2.5} dot={false} />
-                  <Line type="linear" dataKey="linearRef_ugMl" name={t('纯线性无沉没对照 (μg/mL)', 'Linear reference (μg/mL)')} stroke="#94a3b8" strokeDasharray="4 4" dot={false} />
+                  <Line type="linear" dataKey="conc_ugMl" name={t('含靶介导清除 (μg/mL)', 'With target-mediated clearance (μg/mL)')} stroke="#e11d48" strokeWidth={2.5} dot={false} />
+                  <Line type="linear" dataKey="linearRef_ugMl" name={t('仅线性清除 (μg/mL)', 'Linear reference (μg/mL)')} stroke="#94a3b8" strokeDasharray="4 4" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

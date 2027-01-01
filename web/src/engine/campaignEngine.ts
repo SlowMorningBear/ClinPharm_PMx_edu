@@ -389,7 +389,9 @@ export function generateCampaignAsset(
       humanFu = Number(rng.range(0.08, 0.16).toFixed(3));
       dosePropBeta = Number(rng.range(0.95, 1.06).toFixed(2));
       fmMajor = Number(rng.range(0.58, 0.82).toFixed(2)); // Payload CYP3A/UGT1A1
-      feRenal = Number(rng.range(0.15, 0.30).toFixed(2));
+      // Treat metabolism and renal loss as disjoint fractions of payload
+      // clearance. Retain the original draw only for archived reviews.
+      feRenal = Number(rng.range(0.15, archiveMode ? 0.30 : Math.min(0.30, 1 - fmMajor)).toFixed(2));
       hergMargin = Number(rng.range(35, 65).toFixed(1));
       doseUnit = 'mg/kg';
       optimalDose = Number((Math.round(rng.range(4.8, 6.4) * 2) / 2).toFixed(1));
@@ -3330,10 +3332,9 @@ export type UspiAuditAction = 'APPROVE_AS_WRITTEN' | 'REDLINE_FIX_ERROR';
 export interface UspiRedlineClause {
   id: 'USPI_SEC2_DOSAGE' | 'USPI_SEC7_DDI' | 'USPI_SEC8_ORGAN';
   sectionLabel: string;
-  draftTextEn: string;
+  draftText: string;
   hasQuantitativeDefect: boolean;
   defectExplanationZh: string;
-  correctedTextEn: string;
 }
 
 export interface UspiRedlineOutcome {
@@ -3359,85 +3360,61 @@ export function generateUspiRedlineClauses(
   stage5: Stage5Outcome,
   language: Language = 'zh'
 ): UspiRedlineClause[] {
-  const { physics, cmcProfile } = asset;
-  // Deterministic non-predictable defect allocation across the 3 clauses based on seed
-  const sec2Defective = physics.seed % 2 === 0;
-  const sec7Defective = (physics.seed >> 1) % 2 === 0 || !sec2Defective; // Ensure at least 1 real defect!
-  const sec8Defective = (physics.seed >> 2) % 2 === 1;
+  const p = asset.physics;
+  const t = (zh: string, en: string) => pick(language, zh, en);
+  // Keep the original flags (and therefore the scoring of archived decisions).
+  const doseError = p.seed % 2 === 0;
+  const interactionError = (p.seed >> 1) % 2 === 0 || !doseError;
+  const organError = (p.seed >> 2) % 2 === 1;
+  const clause = (id: UspiRedlineClause['id'], sectionLabel: string, error: boolean,
+    correctedText: string, flawed: string, reason: string): UspiRedlineClause => ({
+    id, sectionLabel, draftText: error ? flawed : correctedText, hasQuantitativeDefect: error,
+    defectExplanationZh: reason,
+  });
 
-  // Clause 1: Section 2.1 Recommended Dosage & Administration
-  const sec2Clean = `Section 2.1: The recommended dosage of ${physics.codeName} is ${stage5.selectedArm.doseLabel}.${
-    physics.route === 'PO'
-      ? ` Administer consistently per validated low-fat/fasted guidance (high-fat meal increases exposure ${cmcProfile.trueHighFatFoodMult}×).`
-      : ' Monitor patients during initial priming/loading cycles per Section 5.'
-  }`;
-  const sec2Flawed =
-    physics.route === 'PO'
-      ? `Section 2.1: The recommended dosage of ${physics.codeName} is ${stage5.selectedArm.doseLabel}. Take unconditionally with a high-fat meal or on an empty stomach without regard to food (ignore ${cmcProfile.trueHighFatFoodMult}× high-fat exposure jump).`
-      : `Section 2.1: Administer ${physics.codeName} directly at full target maintenance dose (${physics.trueOptimalDose_mg} ${physics.doseUnit}) on Day 1 without step-up priming or loading doses.`;
+  // These are draft quantitative evidence statements, not prescribing directions.
+  const nominal = stage5.selectedArm.doseValue;
+  const dose = campaignDoseBasis(nominal, p.doseUnit);
+  const unit = p.doseUnit === 'MBq' ? 'MBq' : 'mg';
+  const input = `${nominal} ${p.doseUnit}, F = ${p.humanF_ffp}, CL = ${p.humanCl_Lhr} L/h`;
+  const auc = dose * p.humanF_ffp / p.humanCl_Lhr;
+  const show = (value: number) => Number(value.toPrecision(5));
+  const exposure = (value: number) => t(
+    `沿用参照给药途径，按名义比较剂量单次给药（${input}），AUC₀–∞ 约为 ${show(value)} ${p.exposureUnit}。`,
+    `With the reference route and one nominal comparison dose (${input}), AUC₀–∞ is about ${show(value)} ${p.exposureUnit}.`);
+  const conversion = p.doseUnit === 'mg/kg' ? ' × 70 kg' : p.doseUnit === 'g' ? ' × 1000 mg/g' : '';
+  const doseWork = `D = ${conversion ? `${nominal} ${p.doseUnit}${conversion} = ` : ''}${dose} ${unit}. AUC₀–∞ = D × F / CL ≈ ${show(auc)} ${p.exposureUnit}.`;
 
-  // Clause 2: Section 7.1 Drug Interactions
-  const highFm = physics.fmMajorPathway >= 0.45;
-  const sec7Clean = highFm
-    ? `Section 7.1: ${physics.codeName} is predominantly metabolized via CYP3A4/UGT (fm = ${physics.fmMajorPathway}). Avoid concomitant strong inhibitors or reduce dose by 50% per verified PBPK/clinical DDI table.`
-    : `Section 7.1: ${physics.codeName} is a ${physics.modalityLabel} with negligible CYP enzymatic clearance (fm = ${physics.fmMajorPathway}). No direct CYP3A4 inhibitor/inducer dose adjustments are required.`;
-  const sec7Flawed = highFm
-    ? `Section 7.1: Although fm = ${physics.fmMajorPathway}, no dose adjustment is required when co-administered with strong CYP3A4 inhibitors (itraconazole / ritonavir) based on static systemic R1 screening alone.`
-    : `Section 7.1: Contraindicate concomitant strong CYP3A4 inhibitors (ketoconazole, clarithromycin) with this ${physics.modalityLabel} (fm = ${physics.fmMajorPathway}) due to high hepatic CYP metabolic DDI risk.`;
-
-  // Clause 3: Section 8.6 / 8.7 Renal & Hepatic Impairment
-  const highBound = physics.humanFu < 0.15;
-  const highRenal = physics.feRenal >= 0.5;
-  const sec8Clean = highRenal
-    ? `Section 8.6 (Renal Impairment): Because renal excretion accounts for ${Math.round(physics.feRenal * 100)}% of clearance (fe = ${physics.feRenal}), adjust dose based on eGFR/CLcr in moderate-to-severe renal impairment.`
-    : highBound
-    ? `Section 8.7 (Hepatic Impairment): Because ${physics.codeName} is highly protein-bound (fu = ${physics.humanFu}), Child-Pugh B/C dosing recommendations are anchored strictly to unbound exposure (AUC_u) rather than Total AUC.`
-    : `Section 8.6/8.7 (Organ Impairment): Mild-to-moderate renal impairment (fe = ${physics.feRenal}) does not require dose modification based on PopPK covariate forest plot [0.80, 1.25].`;
-  const sec8Flawed = highRenal
-    ? `Section 8.6 (Renal Impairment): No dose adjustment is required in severe renal impairment (eGFR <30 mL/min) despite dominant renal clearance (fe = ${physics.feRenal}).`
-    : highBound
-    ? `Section 8.7 (Hepatic Impairment): Because Total Plasma AUC increased only 1.35× in Child-Pugh C cirrhosis, no hepatic dose adjustment is required (unbound fu = ${physics.humanFu} was not evaluated despite hypoalbuminemia).`
-    : `Section 8.6 (Renal Impairment): Reduce dose by 50% in mild renal impairment (eGFR 60–89 mL/min) even though fe_renal = ${physics.feRenal} and PopPK 90% CI sits within [0.80, 1.25].`;
+  // Isolate one pathway at a time. Amount, bioavailability and other
+  // clearance pathways are held fixed. fm is for the released ADC payload.
+  const ratio = (fraction: number, loss: number) => Number((1 / (1 - fraction * loss)).toFixed(2));
+  const fm = p.fmMajorPathway;
+  const fe = p.feRenal;
+  const payload = p.archetype === 'TOPO1_ADC';
+  const ddi = (value: number) => t(
+    `${payload ? '释放载荷的' : ''}代谢通路占总清除的比例 fm = ${fm}。若该通路清除下降 80%，总 AUC 约为基线的 ${value} 倍。`,
+    `The metabolic pathway accounts for fm = ${fm} of ${payload ? 'released payload ' : ''}clearance. An 80% decrease in pathway clearance gives about ${value} times the baseline AUC.`);
+  const renal = (value: number) => t(
+    `肾清除占比 fe = ${fe}。若肾清除下降 50%，总 AUC 约为基线的 ${value} 倍。`,
+    `With renal fraction fe = ${fe}, a 50% decrease in renal clearance gives about ${value} times the baseline AUC.`);
+  const binding = (value: number) => t(
+    `假设总 AUC 为参照的 1.35 倍，血浆游离分数从 ${p.humanFu} 增至 ${2 * p.humanFu}，则游离 AUC 为参照的 ${value} 倍。`,
+    `Assume total AUC rises to 1.35 times baseline and the unbound fraction doubles from ${p.humanFu} to ${2 * p.humanFu}. Unbound AUC is then ${value} times baseline.`);
+  const useBinding = fe < 0.5 && p.humanFu < 0.15;
+  const pathwayWork = (symbol: string, fraction: number, loss: number) =>
+    `AUC′/AUC = CL/CL′ = 1/(1 − ${loss} × ${symbol}) ≈ ${ratio(fraction, loss)}. ` +
+    t('仅该通路改变。此比值不能单独确定减量比例。', 'Only this pathway changes. The ratio alone cannot establish a dose adjustment.');
 
   return [
-    {
-      id: 'USPI_SEC2_DOSAGE',
-      sectionLabel: pick(language, 'USPI Section 2.1 · 推荐剂量与给药方法', 'USPI Section 2.1 · Recommended dosage and administration'),
-      draftTextEn: sec2Defective ? sec2Flawed : sec2Clean,
-      hasQuantitativeDefect: sec2Defective,
-      defectExplanationZh: sec2Defective
-        ? physics.route === 'PO'
-          ? (language === 'en' ? `Critical error. A high-fat meal increases exposure to ${cmcProfile.trueHighFatFoodMult}×. The label cannot permit dosing without regard to food.` : `存在致命标审错误：高脂餐放大暴露达 ${cmcProfile.trueHighFatFoodMult}×，绝不可写“无视餐食随意服用”！`)
-          : pick(language, '存在致命标审错误：直接 Day 1 全量给药省略阶梯/负荷策略会诱发严重 CRS/毒性或欠暴露！', 'Critical error. Giving the full dose on Day 1 without step-up or loading could cause severe CRS, toxicity or underexposure.')
-        : pick(language, '条款定量表述准确，与验证的 rBA/食物效应或负荷策略完全一致，应予批准。', 'The quantitative wording matches the validated rBA, food effect or loading strategy. Approve this clause.'),
-      correctedTextEn: sec2Clean,
-    },
-    {
-      id: 'USPI_SEC7_DDI',
-      sectionLabel: pick(language, 'USPI Section 7.1 · 药物相互作用（DDI）', 'USPI Section 7.1 · Drug interactions'),
-      draftTextEn: sec7Defective ? sec7Flawed : sec7Clean,
-      hasQuantitativeDefect: sec7Defective,
-      defectExplanationZh: sec7Defective
-        ? highFm
-          ? (language === 'en' ? `Critical error. At fm = ${physics.fmMajorPathway}, strong inhibitors can sharply increase the AUC ratio. “No dose adjustment” is inappropriate here.` : `存在致命标审错误：本分子 fm = ${physics.fmMajorPathway}（高代谢占比），合用强抑剂必导致显著 AUCR 飙升，绝不能写“无需调量”！`)
-          : (language === 'en' ? `Critical error. This modality (${physics.modalityLabel}, fm = ${physics.fmMajorPathway}) has no direct CYP3A4 clearance. A CYP contraindication would needlessly limit use.` : `存在致命标审错误：本分子为 ${physics.modalityLabel}（fm = ${physics.fmMajorPathway}），无直接 CYP3A4 代谢清除，乱加 CYP 禁用会无端误伤临床用药！`)
-        : pick(language, '条款准确匹配 ICH M12 与分子代谢通路 fm 物理属性，应予批准。', 'The wording is consistent with ICH M12 and the fraction metabolized via the relevant pathway. Approve this clause.'),
-      correctedTextEn: sec7Clean,
-    },
-    {
-      id: 'USPI_SEC8_ORGAN',
-      sectionLabel: pick(language, 'USPI Section 8.6 / 8.7 · 肝肾损伤特殊人群', 'USPI Sections 8.6 and 8.7 · Renal and hepatic impairment'),
-      draftTextEn: sec8Defective ? sec8Flawed : sec8Clean,
-      hasQuantitativeDefect: sec8Defective,
-      defectExplanationZh: sec8Defective
-        ? highRenal
-          ? (language === 'en' ? `Critical error. With renal fraction fe = ${physics.feRenal}, this scenario requires eGFR-based dose adjustment in severe renal impairment.` : `存在致命标审错误：本分子肾排占比 fe = ${physics.feRenal}，重度肾损必须按 eGFR 调量！`)
-          : highBound
-          ? (language === 'en' ? `Critical error. High protein binding (fu = ${physics.humanFu}) and hypoalbuminemia in cirrhosis call for assessment of unbound AUC (AUCᵤ). Total AUC alone is inadequate.` : `存在致命标审错误：高蛋白结合分子（fu = ${physics.humanFu}）在肝硬化低白蛋白下必须按游离 AUC_u 定标，不可单看总浓度 Total AUC！`)
-          : pick(language, '存在过度保守标审错误：fe_renal 极低且暴露 90% CI 落在 [0.80, 1.25]，轻度肾损绝不应盲目减半剂量！', 'Overly conservative. The renal fraction is very low and the 90% exposure CI falls within [0.80, 1.25]. There is no basis here for halving the dose in mild renal impairment.')
-        : pick(language, '条款准确锚定游离暴露 AUC_u / 肾排比例与 FFEM 等效区间，应予批准。', 'The wording reflects unbound AUC, the renal fraction and FFEM equivalence bounds. Approve this clause.'),
-      correctedTextEn: sec8Clean,
-    },
+    clause('USPI_SEC2_DOSAGE', t('USPI Section 2.1 · 推荐剂量与给药方法', 'USPI Section 2.1 · Recommended dosage and administration'),
+      doseError, exposure(auc), exposure(auc / 24),
+      doseWork + ' ' + t('CL 已按小时表示，无须再乘 24。', 'CL is already in L/h. Do not multiply it by 24.')),
+    clause('USPI_SEC7_DDI', t('USPI Section 7.1 · 药物相互作用（DDI）', 'USPI Section 7.1 · Drug interactions'),
+      interactionError, ddi(ratio(fm, 0.8)), ddi(5), pathwayWork('fm', fm, 0.8)),
+    clause('USPI_SEC8_ORGAN', t('USPI Section 8.6 / 8.7 · 肝肾损伤特殊人群', 'USPI Sections 8.6 and 8.7 · Renal and hepatic impairment'),
+      organError, useBinding ? binding(2.7) : renal(ratio(fe, 0.5)), useBinding ? binding(1.35) : renal(2),
+      useBinding ? 'AUCᵤ′/AUCᵤ = (AUC′/AUC) × (fu′/fu) = 1.35 × 2 = 2.7. ' +
+        t('假设各组内的游离分数恒定。', 'Assume constant binding within each group.') : pathwayWork('fe', fe, 0.5)),
   ];
 }
 

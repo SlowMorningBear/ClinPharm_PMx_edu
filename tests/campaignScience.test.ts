@@ -146,3 +146,44 @@ it.each([
   }
   expect(() => importCampaignRun(JSON.stringify({ ...report, overallScore: report.overallScore - 1 }))).toThrow();
 });
+it.each(ARCHETYPE_CATALOG)('keeps every draft review calculation verifiable in both languages for $id', ({ id: archetype }) => {
+  const seen = [new Set(), new Set(), new Set()];
+  for (let seed = 0; seed < 8; seed++) {
+    const cfg: CampaignConfig = { archetype, seed, difficulty: 'STANDARD', startStage: 'STAGE_1_FIH', portfolioMode: false };
+    const actions = Object.values(initialCampaignDrafts(false, 0.5));
+    const en = runCampaign(cfg, actions, 'en');
+    const zh = runCampaign(cfg, actions, 'zh');
+    const { feRenal: fe, fmMajorPathway: fm, humanFu: fu } = en.asset.physics;
+    expect(fe + fm).toBeLessThanOrEqual(1 + Number.EPSILON);
+    const linearAuc = en.stage5!.selectedArm.doseValue * en.asset.physics.referenceExposure /
+      en.asset.physics.trueOptimalDose_mg;
+    const binding = fe < 0.5 && fu < 0.15;
+    // Work in basis points so the exact 3.125 tie at fm=0.85
+    // rounds to 3.13, independently of floating-point subtraction.
+    const retained = (f: number, percent: number) => {
+      const share = Math.round(f * 100);
+      return share * percent + (100 - share) * 100;
+    };
+    const targets = [
+      Number(linearAuc.toPrecision(5)),
+      Number((10000 / retained(fm, 20)).toFixed(2)),
+      binding ? 2.7 : Number((10000 / retained(fe, 50)).toFixed(2)),
+    ];
+    const planted = [Number((linearAuc / 24).toPrecision(5)), 5, binding ? 1.35 : 2];
+    const numbers = (s: string) => s.match(/\d+(\.\d+)?/g)?.map(Number);
+    en.uspiClauses.forEach((c, i) => {
+      const translated = zh.uspiClauses[i];
+      expect(c.draftText).not.toMatch(/[\u3400-\u9fff]/);
+      expect(translated.draftText).toMatch(/[\u3400-\u9fff]/);
+      expect(translated.hasQuantitativeDefect).toBe(c.hasQuantitativeDefect);
+      expect(numbers(c.draftText)).toEqual(numbers(translated.draftText));
+      expect(numbers(c.draftText)!.at(-1)).toBe(c.hasQuantitativeDefect ? planted[i] : targets[i]);
+      expect(numbers(c.defectExplanationZh)).toContain(targets[i]);
+      expect(numbers(translated.defectExplanationZh)).toContain(targets[i]);
+      expect(planted[i]).not.toBe(targets[i]);
+      seen[i].add(c.hasQuantitativeDefect);
+    });
+    expect(zh.uspiAudit!.correctCount).toBe(en.uspiAudit!.correctCount);
+  }
+  for (const outcomes of seen) expect(outcomes.size).toBe(2);
+});

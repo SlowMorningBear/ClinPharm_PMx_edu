@@ -1596,7 +1596,12 @@ const CampaignSession: React.FC<{
                 {t('阶段 7B · 审核美国处方信息（USPI）草案', 'Stage 7B · Review the draft US prescribing information (USPI)')}
               </div>
               <p className="mt-0.5 text-xs text-slate-600">
-                {t('FDA 标审前夕，医学写作团队递交了 3 条核心 USPI 草案条款（Section 2.1 / 7.1 / 8.6-8.7）。请核对本分子真实物理参数（', 'The writing team drafted USPI Sections 2.1, 7.1 and 8.6–8.7. Check the compound parameters (')}<span className="font-mono">fm={asset.physics.fmMajorPathway} · fe={asset.physics.feRenal} · fu={asset.physics.humanFu}</span>{t('），逐条裁定', ') and decide whether to ')}<strong>{t('直接核准', 'approve')}</strong>{t('还是', ' or ')}<strong>{t('标红修正定量错误', 'flag a quantitative error')}</strong>{t('！', '.')}
+                {t('核对拟写入美国处方信息的 3 条定量依据。逐项判断数值是否成立，提交后查看复算过程。', 'Check three calculations supporting the draft label. Flag any incorrect values. You can review the arithmetic after submission.')}
+              </p>
+              <p className="mt-1 text-xs text-slate-600">
+                {t('各题独立，假设线性药代动力学，其他条件不变。', 'Treat each calculation separately. Assume linear PK and hold other inputs fixed.')}
+                {asset.physics.doseUnit === 'mg/kg' && t('按体重给药时用 70 kg。', ' Use 70 kg for weight-based doses.')}
+                {asset.physics.doseUnit === 'MBq' && t('放射性情景使用表观总清除率，活度暴露不代表器官吸收剂量。', ' Use apparent total clearance. Activity exposure does not measure organ absorbed dose.')}
               </p>
             </div>
             <div className="grid gap-3 lg:grid-cols-3">
@@ -1604,8 +1609,8 @@ const CampaignSession: React.FC<{
                 <div key={clause.id} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 space-y-3">
                   <div className="space-y-1.5">
                     <div className="text-[11px] font-bold text-indigo-800">{clause.sectionLabel}</div>
-                    <p className="rounded-lg bg-slate-50 p-2.5 font-mono text-[11px] leading-relaxed text-slate-800">
-                      {clause.draftTextEn}
+                    <p className="rounded-lg bg-slate-50 p-2.5 font-mono text-xs leading-relaxed text-slate-800">
+                      {clause.draftText}
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
