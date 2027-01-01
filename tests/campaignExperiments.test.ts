@@ -97,18 +97,18 @@ it.each(ARCHETYPE_CATALOG)('matches the displayed PK, residual and exposure–re
   }
   const logCl = asset.preclinicalPk.map(i => Math.log(i.cl_Lhr) + xy / xx * Math.log(70 / i.bw_kg));
   expect(Math.exp(logCl.reduce((a, b) => a + b) / logCl.length)).toBeCloseTo(asset.allometricPrediction.predictedHumanCl_Lhr, 4);
-  const d = p.trueOptimalDose_mg * (p.doseUnit === 'mg/kg' ? 70 : p.doseUnit === 'g Q8H' ? 1000 : 1);
+  const d = p.trueOptimalDose_mg * (p.doseUnit === 'mg/kg' ? 70 : p.doseUnit === 'g' ? 1000 : 1);
   const k = p.humanCl_Lhr / p.humanV_L;
-  const a = Math.max(p.humanKa_perHr, 0.015);
+  const a = p.humanKa_perHr;
   const out = before.stage3!;
   const last = Math.max(...asset.cohortObservations.map(row => row.time_hr));
   for (const [i, obs] of asset.cohortObservations.slice(0, 4).entries()) {
     const t = obs.time_hr;
     const absorption = p.route === 'IV' ? 1 :
-      p.humanF_ffp * a * (-Math.expm1((k - a) * t)) / Math.max(0.005, Math.abs(a - k));
+      p.humanF_ffp * a * (-Math.expm1((k - a) * t)) / (a - k);
     const base = Math.max(1, 1000 * d / p.humanV_L * Math.exp(-k * t) * absorption);
     expect(obs.predBase_ngMl).toBeCloseTo(base, 1);
-    const prediction = obs.predBase_ngMl / (obs.bodyWeight_kg / 70) ** 0.75 * (out.m3Required && t === last ? 1.084 : 1);
+    const prediction = obs.predBase_ngMl * (p.doseUnit === 'mg/kg' ? obs.bodyWeight_kg / 70 : 1) / (obs.bodyWeight_kg / 70) ** 0.75 * (out.m3Required && t === last ? 1.084 : 1);
     const residual = (obs.dv_ngMl - prediction) / Math.max(1, 0.28 * prediction);
     expect(out.updatedScatter[i].cwresUpdated).toBeCloseTo(residual, 2);
   }

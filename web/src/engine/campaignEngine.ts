@@ -168,9 +168,9 @@ export interface PreclinicalSpeciesPk {
 export interface GlpToxRow {
   species: string;
   dose_mgKg: number;
-  auc0to24_ugHrMl: number;
+  exposureMultiplier: number;
+  aucInfinity_ugHrMl: number;
   unboundAuc_ugHrMl: number;
-  cmax_ugMl: number;
   findingZh: string;
   classification: 'NOAEL' | 'LOAEL' | 'HNSTD' | 'STD10' | 'TOXIC';
 }
@@ -204,8 +204,9 @@ export interface TrueDrugPhysics {
   // Nonlinearity exponent in SAD/MAD: <0.85 absorption saturation, ~1.0 linear, >1.18 TMDD
   dosePropBetaTrue: number;
   // Mechanistic efficacy/safety parameters
-  ec50Unbound_ngMl: number;
-  toxCeilingAuc_ugHrMl: number;
+  referenceDose: number; // mg or MBq per administration, never a daily total
+  referenceExposure: number; // single dose F·D/CL in mg·h/L or MBq·h/L
+  exposureUnit: 'mg·h/L' | 'MBq·h/L';
   fmMajorPathway: number; // CYP3A/UGT1A1 fm (0 for pure mAb/siRNA/renal abx)
   feRenal: number; // Renal unchanged excretion fraction
   hergMarginRatio: number;
@@ -274,6 +275,7 @@ export interface CohortDiagnosticClue {
 }
 
 export interface CampaignAsset {
+  archiveMode?: 'verify' | 'replay';
   physics: TrueDrugPhysics;
   preclinicalPk: PreclinicalSpeciesPk[];
   allometricPrediction: {
@@ -305,11 +307,28 @@ export interface CampaignAsset {
 // 1. Mutually Cross-Consistent 9-Archetype Asset Generator
 // ============================================================================
 
+// Exact one-compartment response to a single extravascular dose, per unit
+// of F·D/V. Use the slower exponent and expm1 to retain precision near ka = k.
+// No division by zero, sign reversal in flip-flop kinetics, or arbitrary rate floor.
+export function absorbedFractionAt(t: number, ka: number, k: number) {
+  const gap = Math.abs(ka - k);
+  const integral = gap === 0 ? t : -Math.expm1(-gap * t) / gap;
+  return ka * Math.exp(-Math.min(ka, k) * t) * integral;
+}
+
+export function campaignDoseBasis(dose: number, unit: string, weightKg = 70) {
+  if (unit === 'mg/kg') return dose * weightKg;
+  if (unit === 'g' || unit === 'g Q8H') return dose * 1000;
+  if (unit === 'mg' || unit === 'MBq') return dose;
+  throw new RangeError('Unknown campaign dose unit');
+}
+
 export function generateCampaignAsset(
   archetype: CampaignArchetypeId,
   seed: number,
   difficulty: CampaignDifficulty = 'STANDARD',
-  language: Language = 'zh'
+  language: Language = 'zh',
+  archiveMode?: CampaignAsset['archiveMode']
 ): CampaignAsset {
   const rng = createSeededRng(seed);
   const suffix = String(100 + Math.floor(rng.next() * 899));
@@ -380,7 +399,9 @@ export function generateCampaignAsset(
         Number((optimalDose * 1.45).toFixed(1)),
         Number((optimalDose * 1.15).toFixed(1)),
       ];
-      modSchedLabel = (language === 'en' ? `${candidateDoses[3]} mg/kg Q4W (longer interval to limit pulmonary toxicity)` : `${candidateDoses[3]} mg/kg Q4W (延长间隔减肺毒)`);
+      modSchedLabel = archiveMode === 'verify'
+        ? (language === 'en' ? `${candidateDoses[3]} mg/kg Q4W (longer interval to limit pulmonary toxicity)` : `${candidateDoses[3]} mg/kg Q4W (延长间隔减肺毒)`)
+        : pick(language, `${candidateDoses[3]} mg/kg，每 4 周一次`, `${candidateDoses[3]} mg/kg every 4 weeks`);
       stage2Event = rng.pick(['EX_VIVO_LINKER_DRIFT', 'BIOANALYTICAL_ISR_FAIL']);
       stage4Extra = rng.pick(['MRCT_REGIONAL_IMBALANCE', 'LATE_CYCLE_TOLERABILITY_PUSHBACK']);
       causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
@@ -406,7 +427,10 @@ export function generateCampaignAsset(
         Math.round((optimalDose * 2.0) / 2) * 2,
         optimalDose,
       ];
-      modSchedLabel = `1→4→${optimalDose} mg Step-Up + Q2W→Q4W`;
+      modSchedLabel = archiveMode === 'verify'
+        ? `1→4→${optimalDose} mg Step-Up + Q2W→Q4W`
+        : pick(language, `1 → 4 → ${optimalDose} mg 阶梯给药，间隔从 2 周延长至 4 周`,
+          `1 → 4 → ${optimalDose} mg step-up dosing, then every 2 weeks followed by every 4 weeks`);
       stage2Event = 'EARLY_HIGH_TITER_ADA';
       stage4Extra = rng.pick(['ADA_DRUG_TOLERANCE_BLINDSPOT', 'COMMERCIAL_Q6W_SC_PRESSURE']);
       causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
@@ -431,7 +455,9 @@ export function generateCampaignAsset(
         Math.round((optimalDose * 2.5) / 20) * 20, // High dose hits Hook Zone!
         optimalDose,
       ];
-      modSchedLabel = (language === 'en' ? `${optimalDose} mg QD with food (avoid the hook region)` : `${optimalDose} mg QD 随餐 (避开钩状区)`);
+      modSchedLabel = archiveMode === 'verify'
+        ? (language === 'en' ? `${optimalDose} mg QD with food (avoid the hook region)` : `${optimalDose} mg QD 随餐 (避开钩状区)`)
+        : pick(language, `${optimalDose} mg 每日一次，随餐（食物效应待验证）`, `${optimalDose} mg once daily with food (food effect to be verified)`);
       stage2Event = 'MIST_METABOLITE_ALERT';
       stage4Extra = 'LATE_CYCLE_TOLERABILITY_PUSHBACK';
       causePoolB = ['FOOD_EFFECT_FED', 'FORMULATION_SHIFT'];
@@ -457,7 +483,10 @@ export function generateCampaignAsset(
         Number((optimalDose * 1.55).toFixed(1)),
         optimalDose,
       ];
-      modSchedLabel = (language === 'en' ? `${optimalDose} MBq Q8W ×4 with a renal dosimetry ceiling of 23 Sv` : `${optimalDose} MBq Q8W ×4 + 肾脏剂量学封顶 23 Sv`);
+      modSchedLabel = archiveMode === 'verify'
+        ? (language === 'en' ? `${optimalDose} MBq Q8W ×4 with a renal dosimetry ceiling of 23 Sv` : `${optimalDose} MBq Q8W ×4 + 肾脏剂量学封顶 23 Sv`)
+        : pick(language, `${optimalDose} MBq，每 8 周一次，共 4 次，另评估肾脏吸收剂量`,
+          `${optimalDose} MBq every 8 weeks for 4 doses with separate renal dosimetry`);
       stage2Event = 'BIOANALYTICAL_ISR_FAIL';
       stage4Extra = 'LATE_CYCLE_TOLERABILITY_PUSHBACK';
       causePoolB = ['BIOANALYTICAL_ASSAY_DRIFT', 'FORMULATION_SHIFT'];
@@ -533,7 +562,9 @@ export function generateCampaignAsset(
         Number((optimalDose * 1.6).toFixed(0)),
         optimalDose,
       ];
-      modSchedLabel = pick(language, `SC QW 固定剂量 (压低 Cmax 降 ARIA-E)`, 'Fixed-dose SC QW to lower Cmax and ARIA-E risk');
+      modSchedLabel = archiveMode === 'verify'
+        ? pick(language, `SC QW 固定剂量 (压低 Cmax 降 ARIA-E)`, 'Fixed-dose SC QW to lower Cmax and ARIA-E risk')
+        : pick(language, '每周皮下给药（固定剂量待桥接研究确定）', 'Weekly SC dosing (fixed dose pending bridging data)');
       stage2Event = 'EARLY_HIGH_TITER_ADA';
       stage4Extra = 'COMMERCIAL_Q6W_SC_PRESSURE';
       causePoolB = ['FORMULATION_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
@@ -551,10 +582,12 @@ export function generateCampaignAsset(
       fmMajor = 0.05;
       feRenal = Number(rng.range(0.82, 0.95).toFixed(2));
       hergMargin = 85;
-      doseUnit = 'g Q8H';
+      doseUnit = archiveMode === 'verify' ? 'g Q8H' : 'g';
       optimalDose = 2.0;
       candidateDoses = [1.0, 2.0, 3.0, 2.0];
-      modSchedLabel = pick(language, `2.0 g Q8H 3-hr 延长输注 (ICU ARC PTA >95%)`, '2.0 g Q8H over 3 hours (ICU ARC PTA >95%)');
+      modSchedLabel = archiveMode === 'verify'
+        ? pick(language, `2.0 g Q8H 3-hr 延长输注 (ICU ARC PTA >95%)`, '2.0 g Q8H over 3 hours (ICU ARC PTA >95%)')
+        : pick(language, '每 8 小时 2 g，每次输注 3 小时', '2 g every 8 hours infused over 3 hours');
       stage2Event = 'ICU_ARC_UNDEREXPOSURE';
       stage4Extra = 'MRCT_REGIONAL_IMBALANCE';
       causePoolB = ['WEIGHT_OR_RENAL_CL_SHIFT', 'BIOANALYTICAL_ASSAY_DRIFT'];
@@ -585,10 +618,7 @@ export function generateCampaignAsset(
       ? Number(rng.range(1.38, 1.62).toFixed(2)) // Renal impairment or low-BW raises exposure
       : Number(rng.range(1.30, 1.48).toFixed(2));
 
-  const optAucProxy =
-    route === 'PO'
-      ? (optimalDose * humanF) / humanCl
-      : (optimalDose * (doseUnit === 'mg/kg' ? 70 : doseUnit === 'g Q8H' ? 1000 : 1)) / Math.max(humanCl * 24, 0.2);
+  const referenceDose = campaignDoseBasis(optimalDose, doseUnit);
 
   const codePrefix = archetype.slice(0, 3);
   const physics: TrueDrugPhysics = {
@@ -607,8 +637,9 @@ export function generateCampaignAsset(
     humanFu,
     allometricExponentTrue: Number(rng.range(0.73, 0.82).toFixed(2)),
     dosePropBetaTrue: dosePropBeta,
-    ec50Unbound_ngMl: Number((optAucProxy * humanFu * 18).toFixed(1)),
-    toxCeilingAuc_ugHrMl: Number((optAucProxy * 1.48).toFixed(2)),
+    referenceDose,
+    referenceExposure: referenceDose * humanF / humanCl,
+    exposureUnit: doseUnit === 'MBq' ? 'MBq·h/L' : 'mg·h/L',
     fmMajorPathway: fmMajor,
     feRenal,
     hergMarginRatio: hergMargin,
@@ -650,9 +681,12 @@ export function generateCampaignAsset(
     const vNoise = Math.exp(rng.randn() * 0.06);
     const cl_Lhr = physics.humanCl_Lhr * Math.pow(sp.bw / 70, physics.allometricExponentTrue) * clNoise;
     const vss_L = physics.humanV_L * Math.pow(sp.bw / 70, 0.98) * vNoise;
-    const cl_mLMinKg = (cl_Lhr * 1000) / (60 * sp.bw);
-    const vss_Lkg = vss_L / sp.bw;
-    const tHalf_hr = (Math.LN2 * vss_L) / cl_Lhr;
+    // Derive the displayed PK values from the very same inputs used for TK and regression.
+    const cl = Number(cl_Lhr.toFixed(5));
+    const vss = Number(vss_L.toFixed(4));
+    const cl_mLMinKg = (cl * 1000) / (60 * sp.bw);
+    const vss_Lkg = vss / sp.bw;
+    const tHalf_hr = (Math.LN2 * vss) / cl;
     const fSp =
       route === 'PO'
         ? Math.min(0.88, Math.max(0.2, physics.humanF_ffp * rng.range(0.85, 1.2)))
@@ -668,9 +702,9 @@ export function generateCampaignAsset(
       species: sp.species,
       bw_kg: sp.bw,
       cl_mLMinKg: Number(cl_mLMinKg.toFixed(2)),
-      cl_Lhr: Number(cl_Lhr.toFixed(5)),
+      cl_Lhr: cl,
       vss_Lkg: Number(vss_Lkg.toFixed(2)),
-      vss_L: Number(vss_L.toFixed(4)),
+      vss_L: vss,
       tHalf_hr: Number(tHalf_hr.toFixed(1)),
       bioavailabilityPct: Math.round(fSp * 100),
       fuPlasma: fuSp,
@@ -687,7 +721,7 @@ export function generateCampaignAsset(
   const syy = ys.reduce((acc, y) => acc + (y - my) ** 2, 0);
   const slope = sxy / Math.max(sxx, 1e-9);
   const intercept = my - slope * mx;
-  const r2 = Math.min(0.999, (sxy * sxy) / Math.max(sxx * syy, 1e-9));
+  const r2 = Math.min(archiveMode ? 0.999 : 1, (sxy * sxy) / Math.max(sxx * syy, 1e-9));
   const predictedHumanCl_Lhr = Math.pow(10, intercept + slope * Math.log10(70));
 
   const plotPoints = [
@@ -707,7 +741,7 @@ export function generateCampaignAsset(
     },
   ];
 
-  // --- 1B. Mutually Consistent GLP 4-Week Tox TK Table ---
+  // --- 1B. Single-dose toxicokinetic exercise with illustrative findings ---
   const rodent = preclinicalPk[1];
   const nonRodent = preclinicalPk[2];
   const makeTkRow = (
@@ -720,13 +754,12 @@ export function generateCampaignAsset(
     const f = (sp.bioavailabilityPct / 100) * satFactor;
     const totalDose_mg = doseMgKg * sp.bw_kg;
     const auc = (totalDose_mg * f) / sp.cl_Lhr;
-    const cmax = ((totalDose_mg * f) / sp.vss_L) * (route === 'PO' ? 0.72 : 1.0);
     return {
       species: sp.species,
       dose_mgKg: Number(doseMgKg.toFixed(2)),
-      auc0to24_ugHrMl: Number(auc.toFixed(1)),
+      exposureMultiplier: satFactor,
+      aucInfinity_ugHrMl: Number(auc.toFixed(1)),
       unboundAuc_ugHrMl: Number((auc * sp.fuPlasma).toFixed(2)),
-      cmax_ugMl: Number(cmax.toFixed(2)),
       findingZh,
       classification,
     };
@@ -741,7 +774,7 @@ export function generateCampaignAsset(
         ]
       : [
           makeTkRow(rodent, 15, 1.0, pick(language, '无毒性发现，器官病理正常', 'No toxicity and normal organ histology'), 'NOAEL'),
-          makeTkRow(rodent, 45, 0.92, pick(language, '轻度可逆性靶点相关反应 / 肝酶轻升', 'Mild reversible on-target effects and slight liver enzyme elevations'), 'STD10'),
+          makeTkRow(rodent, 45, 0.92, pick(language, '首次出现轻度可逆性肝损伤', 'First evidence of mild, reversible liver injury'), 'LOAEL'),
           makeTkRow(nonRodent, 5, 1.0, pick(language, '无不良反应，ECG/QTc 正常', 'No adverse reactions and normal ECG/QTc'), 'NOAEL'),
           makeTkRow(nonRodent, 15, 0.88, pick(language, '中度可逆性毒性（非严重致死）', 'Moderate reversible, nonlethal toxicity'), 'HNSTD'),
           makeTkRow(nonRodent, 35, 0.78, pick(language, '重度靶器官毒性（超出耐受上限）', 'Severe target-organ toxicity above the tolerability limit'), 'TOXIC'),
@@ -796,20 +829,32 @@ export function generateCampaignAsset(
   const sadInterp = (language === 'en' ? `The simulation uses β = ${dosePropBeta}, giving exposure that is ${trend}. The plotted observations include random noise and were not used to refit β.` : `生成参数 β = ${dosePropBeta}，情景设为${trend}。图中模拟观测含随机扰动，未用这些点重新拟合 β。`);
 
   // --- 3. Virtual 3-Cohort PopPK Dataset (180 Observations: 15 subj × 3 cohorts × 4 times) ---
-  const sampleTimes = route === 'PO' ? [1, 4, 12, 24] : [1, 24, 168, 336];
-  const refDoseMg = optimalDose * (doseUnit === 'mg/kg' ? 70 : doseUnit === 'g Q8H' ? 1000 : 1);
+  // Short-lived plasma profiles need early samples. The two-week schedule was
+  // assigning many entire bins to the numerical floor rather than the terminal phase.
+  const sampleTimes = route === 'PO' ? [1, 4, 12, 24]
+    : archiveMode ? [1, 24, 168, 336]
+    : archetype === 'GALNAC_SIRNA' ? [1, 4, 12, 72]
+    : archetype === 'ANTIMICROBIAL_PKPD' ? [1, 3, 6, 12]
+    : archetype === 'ALPHA_RLT' ? [1, 4, 12, 24]
+    : [1, 24, 168, 336];
+  // The factor 1000 gives ng/mL from mg/L or Bq/mL from MBq/L.
+  // The radioligand uses apparent total loss, not a tissue dosimetry model.
 
   const evalConc = (t: number, cl: number, v: number, fMult: number): number => {
     const k = cl / v;
     if (route === 'PO' || route === 'SC') {
+      if (!archiveMode) {
+        const input = (referenceDose / v) * humanF * fMult;
+        return Math.max(1, 1000 * input * absorbedFractionAt(t, humanKa, k));
+      }
       const ka = Math.max(humanKa, 0.015);
       const denom = Math.max(Math.abs(ka - k), 0.005);
       const val =
-        ((refDoseMg * humanF * fMult * ka) / (v * denom)) *
+        ((referenceDose * humanF * fMult * ka) / (v * denom)) *
         (Math.exp(-k * t) - Math.exp(-ka * t));
       return Math.max(1.0, val * 1000);
     }
-    return Math.max(1.0, ((refDoseMg * fMult) / v) * Math.exp(-k * t) * 1000);
+    return Math.max(1.0, ((referenceDose * fMult) / v) * Math.exp(-k * t) * 1000);
   };
 
   const cohortObservations: CohortPkObservation[] = [];
@@ -840,7 +885,9 @@ export function generateCampaignAsset(
 
       let trueCl = humanCl * Math.pow(wt / 70, 0.75) * Math.exp(etaCl);
       const trueV = humanV * Math.pow(wt / 70, 1.0) * Math.exp(etaV);
-      let fMult = 1.0;
+      // For weight-based dosing, the typical input is for 70 kg, but each
+      // subject receives their own total amount. Other regimens are fixed.
+      let fMult = !archiveMode && doseUnit === 'mg/kg' ? wt / 70 : 1;
       let assayMult = 1.0;
 
       const applyConfounder = (cause: CohortConfounderCause, mag: number) => {
@@ -861,7 +908,7 @@ export function generateCampaignAsset(
         // Use the same stored precision as the interactive model, including for ΔOFV.
         const observed = Number(dv.toFixed(1));
         const predicted = Number(predBase.toFixed(1));
-        const sdPred = predicted * 0.28;
+        const sdPred = archiveMode ? predicted * 0.28 : Math.max(predicted * 0.28, 1);
         const cwres = (observed - predicted) / Math.max(sdPred, 1.0);
 
         cwresMap[cKey].push(cwres);
@@ -967,12 +1014,13 @@ export function generateCampaignAsset(
   ];
 
   return {
+    archiveMode,
     physics,
     preclinicalPk,
     allometricPrediction: {
       predictedHumanCl_Lhr: Number(predictedHumanCl_Lhr.toFixed(4)),
       exponent: Number(slope.toFixed(2)),
-      rSquared: Number(r2.toFixed(3)),
+      rSquared: Number(r2.toFixed(archiveMode ? 3 : 5)),
       plotPoints,
     },
     glpToxTable,
@@ -1064,7 +1112,7 @@ export function evaluateStage1Fih(asset: CampaignAsset, dec: Stage1Decisions, la
     notes.push(
       isTce
         ? (language === 'en' ? `The MABEL-based dose (${startDose} mg) used human in vitro data to account for species differences. In this scenario, the trial could proceed 30 days after IND submission.` : `根据人源体外数据估算 MABEL 对应的剂量（${startDose} mg），以考虑种属差异。模拟中，IND 提交 30 天后试验可以启动。`)
-        : (language === 'en' ? `Multispecies allometry (R²=${asset.allometricPrediction.rSquared}) and the GLP unbound safety margin supported the starting dose. No additional IND questions arose.` : `多物种异速缩放（R² = ${asset.allometricPrediction.rSquared}）和 GLP 毒理研究中的游离暴露安全裕度支持该起始剂量。模拟中，IND 审评未提出补充问题。`)
+        : pick(language, '本局选用以 NOAEL 为依据的预设起始方案。异速缩放仅用于外推清除率，起始剂量未由动物数据计算。', 'The scenario uses a preset NOAEL-based start. Allometry extrapolates clearance only. The animal data do not determine the starting dose.')
     );
   }
 
@@ -1381,11 +1429,13 @@ export function deriveEvidenceState(params: {
   }
   if (stage1 && stage1.clRsePct >= 25) {
     deficiencies.push('STAGE1_SPARSE_PK_COLLINEARITY');
-    uncertaintyOmega += 6.5;
+    // Stage 3 already includes this sampling penalty when modeled upstream.
+    if (asset.archiveMode || !stage3?.sparseSamplingPenalty) uncertaintyOmega += 6.5;
     trace.push({
       stage: pick(language, 'Stage 1 (PK 采样)', 'Stage 1 (PK sampling)'),
       eventZh: (language === 'en' ? `Sparse sampling raised CL RSE to ${stage1.clRsePct}%` : `极简稀疏采样导致 CL RSE 飙升至 ${stage1.clRsePct}%`),
-      downstreamImpactZh: pick(language, '向 Stage 3 PopPK 与 Stage 5 E-R 传导 +6.5% 残余方差，削弱 ICH M15 模型可信度分级。', 'Adds 6.5% residual variance in stage 3 PopPK and stage 5 exposure–response analyses, lowering the modeled ICH M15 credibility rating.'),
+      downstreamImpactZh: asset.archiveMode === 'verify' ? pick(language, '向 Stage 3 PopPK 与 Stage 5 E-R 传导 +6.5% 残余方差，削弱 ICH M15 模型可信度分级。', 'Adds 6.5% residual variance in stage 3 PopPK and stage 5 exposure–response analyses, lowering the modeled ICH M15 credibility rating.')
+        : pick(language, '稀疏采样使第 3 阶段的不确定性指标增加 6.5 个百分点，这一增量延续至第 5 阶段。', 'Sparse sampling adds 6.5 percentage points to the stage 3 uncertainty index. That increment carries through to stage 5.'),
       severity: 'WARNING',
     });
   } else if (stage1) {
@@ -1402,11 +1452,12 @@ export function deriveEvidenceState(params: {
     stage2?.backfillEvidenceStrength ?? 'MODERATE';
   if (stage2?.unmitigatedShockFlag) {
     deficiencies.push('STAGE2_UNMITIGATED_SHOCK');
-    uncertaintyOmega += 8.5;
+    uncertaintyOmega += 8.5 - (asset.archiveMode ? 0 : stage3?.eventPenalty ?? 0);
     trace.push({
       stage: pick(language, 'Stage 2 (早研突发事件)', 'Stage 2 (early development event)'),
       eventZh: (language === 'en' ? `Unresolved issue — ${getStage2ShockInfo(asset, language).titleZh}` : `未妥善处置 ${getStage2ShockInfo(asset, language).titleZh}`),
-      downstreamImpactZh: pick(language, '向 Stage 3/5 注入 +8.5% 观测噪音，并在 Stage 7 必然触发针对该事件的 48h FDA 质询且封堵纯模型诡辩！', 'Adds 8.5% observation noise in stages 3 and 5. Stage 7 brings a 48-hour FDA question that modeling alone cannot resolve.'),
+      downstreamImpactZh: asset.archiveMode === 'verify' ? pick(language, '向 Stage 3/5 注入 +8.5% 观测噪音，并在 Stage 7 必然触发针对该事件的 48h FDA 质询且封堵纯模型诡辩！', 'Adds 8.5% observation noise in stages 3 and 5. Stage 7 brings a 48-hour FDA question that modeling alone cannot resolve.')
+        : pick(language, '未解决的事件使不确定性指标在第 3 阶段增加 4.5 个百分点，到第 5 阶段累计增加 8.5 个百分点，并触发审评问询。', 'The unresolved event adds 4.5 percentage points to the stage 3 uncertainty index and 8.5 in total by stage 5. It also triggers a review question.'),
       severity: 'CRITICAL',
     });
   }
@@ -1481,7 +1532,8 @@ export function deriveEvidenceState(params: {
       trace.push({
         stage: pick(language, 'Stage 4 (ClinOps 采血)', 'Stage 4 (site sampling)'),
         eventZh: (language === 'en' ? `Nominal sampling times led to η-shrinkage of ${stage4.etaShrinkagePct}% (above the 25% teaching threshold)` : `Nominal Time 填表引发 η-Shrinkage=${stage4.etaShrinkagePct}%（>25% 教学阈值）`),
-        downstreamImpactZh: pick(language, 'E-R 斜率发生严重衰减失真（+8% 不确定度），破坏 ICH M15 高可信度豁免资格。', 'Attenuates the exposure–response slope (+8% uncertainty) and removes eligibility for the modeled high-credibility waiver.'),
+        downstreamImpactZh: asset.archiveMode === 'verify' ? pick(language, 'E-R 斜率发生严重衰减失真（+8% 不确定度），破坏 ICH M15 高可信度豁免资格。', 'Attenuates the exposure–response slope (+8% uncertainty) and removes eligibility for the modeled high-credibility waiver.')
+        : pick(language, '记录计划时间可能影响暴露估计。本局将不确定性指标提高 8 个百分点，实际暴露–效应斜率未重新拟合。', 'Using nominal times could bias exposure estimates. The exercise adds 8 percentage points to the uncertainty index without refitting an exposure–response slope.'),
         severity: 'CRITICAL',
       });
     }
@@ -1592,6 +1644,8 @@ export interface Stage3PopPkOutcome {
   reviewPassed: boolean;
   nParamsAdded: number;
   omegaClPct: number;
+  sparseSamplingPenalty: number;
+  eventPenalty: number;
   rmsePct: number;
   conditionNumber: number; // Parameter-count proxy, not an eigenvalue calculation.
   clEtaShrinkagePct: number;
@@ -1677,7 +1731,8 @@ export function evaluateStage3PopPkLab(
   const maxTimeHr = Math.max(...cohortObservations.map((o) => o.time_hr));
 
   const updatedScatter: Stage3PopPkPoint[] = cohortObservations.map((obs) => {
-    const wtFactor = spec.includeWtAllometry ? Math.pow(obs.bodyWeight_kg / 70, -0.75) : 1.0;
+    const weightPower = !asset.archiveMode && physics.doseUnit === 'mg/kg' ? 0.25 : -0.75;
+    const wtFactor = spec.includeWtAllometry ? Math.pow(obs.bodyWeight_kg / 70, weightPower) : 1;
     let predNew = obs.predBase_ngMl * wtFactor;
     if (obs.cohort === 'Cohort B (New Ph1b)') predNew *= multB;
     if (obs.cohort === 'Cohort C (Global/Special)') predNew *= multC;
@@ -1686,7 +1741,7 @@ export function evaluateStage3PopPkLab(
       predNew *= 1 + m1ResidualBiasShift * 0.35;
     }
 
-    const sdPred = predNew * 0.28;
+    const sdPred = asset.archiveMode ? predNew * 0.28 : Math.max(predNew * 0.28, 1);
     const cwresNew = (obs.dv_ngMl - predNew) / Math.max(sdPred, 1.0);
     if (obs.cohort === 'Cohort A (Base Ph1)') cwA.push(cwresNew);
     else if (obs.cohort === 'Cohort B (New Ph1b)') cwB.push(cwresNew);
@@ -1735,13 +1790,9 @@ export function evaluateStage3PopPkLab(
         stage2ShockNoise
     ).toFixed(1)
   );
-  const rmsePct = Number(
-    (
-      Math.sqrt(sqErrSum / cohortObservations.length) * 100 +
-      stage2ShockNoise * 0.8 -
-      (m3BiasRescued ? 1.8 : 0)
-    ).toFixed(1)
-  );
+  // Actual relative prediction error. Penalties affect the uncertainty
+  // score, not the statistic calculated from the observations.
+  const rmsePct = Number((Math.sqrt(sqErrSum / observationCount) * 100).toFixed(1));
 
   // Rule-based proxies for conditioning and shrinkage, plus descriptive residual statistics.
   const baseKappa = 28 + nParamsAdded * 24;
@@ -1830,6 +1881,8 @@ export function evaluateStage3PopPkLab(
     reviewPassed,
     nParamsAdded,
     omegaClPct,
+    sparseSamplingPenalty: stage1SparsePenalty,
+    eventPenalty: stage2ShockNoise,
     rmsePct,
     conditionNumber,
     clEtaShrinkagePct,
@@ -2272,8 +2325,40 @@ function stdNormalCdf(z: number): number {
   return 0.5 * (1 + sign * y);
 }
 
+// Both the N search and the interactive planning exercise call this model.
+// The percentages returned to the UI are not rounded for decision-making.
+function phase3Model(expectedIttPct: number, uncertaintyOmegaPct: number) {
+  const { comparatorPct } = PHASE3_RULES;
+  const delta = expectedIttPct - comparatorPct;
+  // Use the scenario's variance bounds only in the SE term. Preserve the signed effect.
+  const pT = Math.min(0.95, Math.max(0.08, expectedIttPct / 100));
+  const pS = comparatorPct / 100;
+  const se = (totalN: number) => Math.sqrt((pT * (1 - pT) + pS * (1 - pS)) / (totalN / 2)) * 100;
+  const parameterSd = Math.max(2.5, (uncertaintyOmegaPct - 14) * 0.28);
+  const fixedSd = Math.hypot(parameterSd, 4);
+  const assurance = (standardError: number) =>
+    100 * stdNormalCdf((delta - 1.96 * standardError) / Math.hypot(fixedSd, standardError));
+  const atSize = (totalN: number) => {
+    const sePctPoints = se(totalN);
+    return {
+      sePctPoints,
+      powerPct: 100 * stdNormalCdf(delta / sePctPoints - 1.96),
+      assurancePct: assurance(sePctPoints),
+    };
+  };
+  return { atSize, delta, limitPct: assurance(0) };
+}
+
+export function phase3AtSize(ittPct: number, omegaPct: number, totalN: number) {
+  if (!Number.isFinite(ittPct) || ittPct < 0 || ittPct > 100 ||
+    !Number.isFinite(omegaPct) || omegaPct < 0 || !Number.isSafeInteger(totalN) || totalN < 2 || totalN % 2 !== 0) {
+    throw new RangeError('Expected valid response, uncertainty and equal allocation to two nonempty arms.');
+  }
+  return phase3Model(ittPct, omegaPct).atSize(totalN);
+}
+
 export function estimatePhase3Plan(expectedIttPct: number, uncertaintyOmegaPct: number): Phase3Plan {
-  const { comparatorPct, targetPct, minTotalN, maxTotalN, step } = PHASE3_RULES;
+  const { targetPct, minTotalN, maxTotalN, step } = PHASE3_RULES;
   const noRecommendation = { recommendedPhase3N: null, assuranceAtRecommendedNPct: null };
   if (!Number.isFinite(expectedIttPct) || expectedIttPct < 0 || expectedIttPct > 100 ||
       !Number.isFinite(uncertaintyOmegaPct) || uncertaintyOmegaPct < 0) {
@@ -2288,21 +2373,14 @@ export function estimatePhase3Plan(expectedIttPct: number, uncertaintyOmegaPct: 
     };
   }
 
-  const delta = expectedIttPct - comparatorPct;
-  // Use the scenario's variance bounds only in the SE term. Preserve the signed effect.
-  const pT = Math.min(0.95, Math.max(0.08, expectedIttPct / 100));
-  const pS = comparatorPct / 100;
-  const se = (totalN: number) => Math.sqrt((pT * (1 - pT) + pS * (1 - pS)) / (totalN / 2)) * 100;
-  const parameterSd = Math.max(2.5, (uncertaintyOmegaPct - 14) * 0.28);
-  const fixedSd = Math.hypot(parameterSd, 4);
-  const assurance = (standardError: number) =>
-    100 * stdNormalCdf((delta - 1.96 * standardError) / Math.hypot(fixedSd, standardError));
+  const { atSize, delta, limitPct } = phase3Model(expectedIttPct, uncertaintyOmegaPct);
+  const baseline = atSize(400);
   const metrics = {
     expectedIttPct,
-    phase3PowerAtN400Pct: 100 * stdNormalCdf(delta / se(400) - 1.96),
-    bayesianAssurancePct: assurance(se(400)),
-    assuranceAtMaxNPct: assurance(se(maxTotalN)),
-    assuranceLimitPct: assurance(0),
+    phase3PowerAtN400Pct: baseline.powerPct,
+    bayesianAssurancePct: baseline.assurancePct,
+    assuranceAtMaxNPct: atSize(maxTotalN).assurancePct,
+    assuranceLimitPct: limitPct,
   };
 
   // For nonpositive effects z < 0. For positive effects assurance increases strictly
@@ -2311,7 +2389,7 @@ export function estimatePhase3Plan(expectedIttPct: number, uncertaintyOmegaPct: 
     return { ...metrics, phase3PlanStatus: 'UNREACHABLE', ...noRecommendation };
   }
   for (let n = minTotalN; n <= maxTotalN; n += step) {
-    const achieved = assurance(se(n));
+    const achieved = atSize(n).assurancePct;
     if (achieved >= targetPct) {
       return {
         ...metrics,
@@ -2328,7 +2406,8 @@ export interface DoseArmSummary extends Phase3Plan {
   tier: DoseTierV2;
   doseLabel: string;
   doseValue: number;
-  medianAuc_ugHrMl: number;
+  exposureIndex: number; // dimensionless relative to the scenario reference
+  exposureProxy: number; // referenceExposure × index, in physics.exposureUnit
   efficacyPct: number;
   grade3ToxPct: number;
   doseReductionPct: number;
@@ -2383,10 +2462,11 @@ export function simulateStage5DoseArms(
   const uncertaintyPtrsPenalty = Math.max(0, (uncertaintyOmega - 25) * 0.45);
   const optDose = physics.trueOptimalDose_mg;
 
+  const regimenUnit = physics.doseUnit === 'g' && physics.archetype === 'ANTIMICROBIAL_PKPD' ? 'g Q8H' : physics.doseUnit;
   const specs: Array<{ tier: DoseTierV2; dose: number; label: string; isMod?: boolean }> = [
-    { tier: 'LOW', dose: physics.candidateDoses_mg[0], label: `${physics.candidateDoses_mg[0]} ${physics.doseUnit}` },
-    { tier: 'MID', dose: physics.candidateDoses_mg[1], label: `${physics.candidateDoses_mg[1]} ${physics.doseUnit}` },
-    { tier: 'HIGH', dose: physics.candidateDoses_mg[2], label: `${physics.candidateDoses_mg[2]} ${physics.doseUnit}` },
+    { tier: 'LOW', dose: physics.candidateDoses_mg[0], label: `${physics.candidateDoses_mg[0]} ${regimenUnit}` },
+    { tier: 'MID', dose: physics.candidateDoses_mg[1], label: `${physics.candidateDoses_mg[1]} ${regimenUnit}` },
+    { tier: 'HIGH', dose: physics.candidateDoses_mg[2], label: `${physics.candidateDoses_mg[2]} ${regimenUnit}` },
     { tier: 'MODIFIED', dose: physics.candidateDoses_mg[3], label: physics.modifiedScheduleLabel, isMod: true },
   ];
 
@@ -2397,7 +2477,6 @@ export function simulateStage5DoseArms(
         ? Math.pow(rawRatio, physics.dosePropBetaTrue)
         : rawRatio;
     const effRatio = satRatio * biasMult;
-    const medAuc = (physics.toxCeilingAuc_ugHrMl / 1.48) * effRatio;
 
     // PROTAC Hook Effect penalty at HIGH dose!
     const hookPenalty = physics.archetype === 'ORAL_PROTAC' && sp.tier === 'HIGH' ? 0.78 : 1.0;
@@ -2430,7 +2509,8 @@ export function simulateStage5DoseArms(
       tier: sp.tier,
       doseLabel: sp.label,
       doseValue: sp.dose,
-      medianAuc_ugHrMl: Number(medAuc.toFixed(1)),
+      exposureIndex: effRatio,
+      exposureProxy: physics.referenceExposure * effRatio,
       efficacyPct: Number(effPct.toFixed(1)),
       grade3ToxPct: Number(grade3Tox.toFixed(1)),
       doseReductionPct: Number(doseRed.toFixed(1)),
