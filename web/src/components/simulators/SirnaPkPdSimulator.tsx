@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -106,6 +107,25 @@ export const SirnaPkPdSimulator: React.FC = () => {
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="sirna_pkpd_decouple"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}d&=D/284,\quad u_i=t-t_i\\C(t)&=500d\sum_{0\le u_i\le5}2^{-24u_i/T_p}\end{aligned}`,
+                  note: t(`第 0 天皮下注射 D mg。维持间隔为 ${inp.maintenanceInterval_days} 天，从第 0 天算起。若第 90 天追加负荷剂量，间隔改从该日算起。每剂血浆脉冲（ng/mL）仅保留 5 天，半衰期为 ${inp.plasmaHalfLife_hr} 小时。`, `Dosing starts with D mg SC on day 0. Count maintenance intervals of ${inp.maintenanceInterval_days} days from the optional day 90 booster or from day 0 without it. Each plasma pulse (ng/mL) lasts at most 5 days with half-life ${inp.plasmaHalfLife_hr} h.`),
+                },
+                {
+                  latex: String.raw`\begin{aligned}R(0^-)&=0,\quad R(t_i^+)=R(t_i^-)+100df\\\dot R&=-\frac{\ln 2}{95}R,\quad I=\frac{0.58R}{14+R}\end{aligned}`,
+                  note: t('f 为相对肝摄取倍数。肝内 RISC 负荷 R 以相对单位表示，半衰期为 95 天，决定抑制比例 I。', 'f is relative hepatic uptake. Hepatic RISC load R in scaled units decays with a 95-day half-life and determines fractional inhibition I.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}L(0)&=100,\quad \dot L=\frac{\ln 2}{7}[100(1-I)-L]\\\Delta_{\rm LDL}(\%)&=L-100\end{aligned}`,
+                  note: t('LDL-C 周转半衰期为 7 天。四阶龙格–库塔法每半天更新一次，L 限在基线的 25%–100%。', 'LDL-C turnover half-life is 7 days. RK4 updates every half day and bounds L at 25–100% of baseline.'),
+                },
+              ]}
+              scope={t('模型假设给药时立即装载 RISC。每 3 天及给药日取点至第 360 天，不能从脉冲图推断吸收过程。', 'RISC loads instantly at dosing. Samples every 3 days and on dose days through day 360 cannot resolve absorption.')}
+              example={t(`每剂 ${inp.dose_mg} mg 对应血浆脉冲峰值 ${res.plasmaCmax_ngMl} ng/mL。第 360 天 LDL-C 较基线下降 ${res.day360LdlReductionPct}%。`, `Each ${inp.dose_mg} mg dose gives a plasma pulse of ${res.plasmaCmax_ngMl} ng/mL. LDL-C is ${res.day360LdlReductionPct}% below baseline on day 360.`)}
+            />
           </div>
         </div>
       </div>

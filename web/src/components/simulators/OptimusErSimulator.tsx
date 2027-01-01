@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -145,6 +146,25 @@ export const OptimusErSimulator: React.FC = () => {
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="optimus_er_tradeoff"
+              rows={[
+                {
+                  latex: String.raw`A=\frac{A_{\max}D}{D_{50}+D}`,
+                  note: t(`每日一次，剂量 D 和半饱和剂量 D₅₀ 均以 mg 计。柱高 A 为稳态 AUC，上限为 ${inp.aucMax_ugHrMl} µg·h/mL。`, `D is the once-daily dose and D₅₀ the half-saturation dose, both in mg. Bar height A is steady-state AUC with a ceiling of ${inp.aucMax_ugHrMl} µg·h/mL.`),
+                },
+                {
+                  latex: String.raw`\mathrm{ORR}=\frac{E_{\max}A^{1.5}}{EC_{50}^{1.5}+A^{1.5}}`,
+                  note: t(`最高缓解率设为 ${inp.emaxOrrPct}%。当 A 等于 EC₅₀ 时，缓解率达到上限的一半。`, `Maximum response is ${inp.emaxOrrPct}%. When A equals EC₅₀, the response rate reaches half that value.`),
+                },
+                {
+                  latex: String.raw`\begin{aligned}z&=-2.6+0.022A+\beta_{\rm GI}D/100\\\mathrm{AE}_{\ge3}&=100/(1+e^{-z})\end{aligned}`,
+                  note: t('≥3 级不良事件率（%）取决于系统暴露和局部剂量。βGI 为每增加 100 mg 带来的局部对数优势增量。', 'Grade ≥3 AE rate (%) depends on exposure and local dose. βGI is the local increase in log odds per 100 mg.'),
+                },
+              ]}
+              scope={t('仅比较固定网格上的模拟率。所选剂量单独计算，片数取整不改变实际模型剂量。', 'The curves compare modeled rates on a fixed grid. The selected dose is evaluated separately. Rounding tablet count leaves that dose unchanged.')}
+              example={t(`每日 ${inp.selectedDose_mg} mg 对应 AUC ${res.selectedPoint.auc_ugHrMl} µg·h/mL、ORR ${res.selectedPoint.orrPct}% 和 ≥3 级不良事件率 ${res.selectedPoint.grade3AePct}%。`, `At ${inp.selectedDose_mg} mg daily, AUC is ${res.selectedPoint.auc_ugHrMl} µg·h/mL, ORR is ${res.selectedPoint.orrPct}% and grade ≥3 AE rate is ${res.selectedPoint.grade3AePct}%.`)}
+            />
           </div>
         </div>
       </div>

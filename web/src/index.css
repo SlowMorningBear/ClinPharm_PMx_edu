@@ -243,6 +243,15 @@ input[type='range']::-webkit-slider-thumb:hover {
   padding: 0.35rem 0;
 }
 
+/* Intrinsic TeX width must not widen the surrounding controls or chart. */
+[data-plot-math], [data-campaign-guide] {
+  contain: inline-size;
+}
+
+html[data-theme='dark'] .recharts-wrapper [stroke="#0f172a"] {
+  stroke: #fcd34d;
+}
+
 /* Subtle Google-style scrollbars */
 ::-webkit-scrollbar {
   width: 7px;

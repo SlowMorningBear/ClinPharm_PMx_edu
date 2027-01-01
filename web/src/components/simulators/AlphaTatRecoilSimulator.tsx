@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -126,6 +127,21 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="alpha_tat_recoil"
+              rows={[
+                {
+                  latex: String.raw`W=A\,n\,\mathrm{RBE},\quad r=p/100`,
+                  note: t('每 8 周给药一次，每次 A MBq，共 n 次。p 为反冲子体肾重分布百分数。', 'The model adds A MBq every 8 weeks for n cycles. p is the percentage of recoil daughters redistributed to the kidneys.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}D_{\rm kidney}&=W(0.11+0.14r)\\D_{\rm salivary}&=W(0.44+0.04)\\D_{\rm tumor}&=1.15W(1-0.25r)\end{aligned}`,
+                  note: t('系数单位为 Gy/MBq。肾脏与唾液腺分别堆叠母核和子体剂量。肿瘤仅计扣除损失后的净值，单位均为 Gy(RBE)。', 'Coefficients are in Gy/MBq. Kidney and salivary bars stack parent and daughter doses. Tumor shows only the net dose after recoil loss. All bars use Gy(RBE).'),
+                },
+              ]}
+              scope={t('各周期线性相加，所有组织共用一个 RBE，未模拟修复。23 Gy(RBE) 仅为肾脏比较线。', 'Cycles add linearly with one RBE across tissues and no repair. The 23 Gy(RBE) line is a renal comparison only.')}
+              example={t(`累计 ${inp.activityPerCycle_MBq * inp.cycles} MBq，肾脏吸收剂量为 ${res.kidneyPhysicalDose_Gy} Gy，按 RBE ${inp.rbeFactor} 加权后为 ${res.kidneyRbeDose_SvEq} Gy(RBE)。`, `At ${inp.activityPerCycle_MBq * inp.cycles} MBq total, the kidney absorbs ${res.kidneyPhysicalDose_Gy} Gy. An RBE of ${inp.rbeFactor} gives ${res.kidneyRbeDose_SvEq} Gy(RBE).`)}
+            />
           </div>
         </div>
       </div>

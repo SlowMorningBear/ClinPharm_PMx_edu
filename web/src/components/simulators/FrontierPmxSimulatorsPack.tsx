@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -51,6 +52,7 @@ export const McpModDoseFindingSimulator: React.FC = () => {
       }, t),
     [trueShape, emaxEffect, ed50, nPerArm, residualSd, targetDelta, t]
   );
+  const dose100 = res.doseCurve.find(row => row.dose_mg === 100)!;
 
   return (
     <div className="space-y-4">
@@ -122,6 +124,25 @@ export const McpModDoseFindingSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="mcp_mod_dose_finding"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}H(a,h)&=\frac{d^h}{a^h+d^h},\quad x=d/150\\U(c)&=\max(0,x-cx^2)\\\mu(d)/E&\in\{H(a,1),H(a,2.5),\\&\qquad 2.2U(0.55),d/300\}\end{aligned}`,
+                note: t('按按钮顺序选取均值函数。d 为剂量，a 为设定 ED50（mg）。效应尺度 E、均值 μ、标准差 σ 和目标 Δ 的单位均为分。', 'Choose the mean function in button order. Dose d and assumed ED50 a are in mg. Effect scale E, mean μ, SD σ and target Δ are in points.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}f_j(d)&\in\{H(30,1),H(60,3),U(0.52),d/300\}\\c_j&=\frac{f_j-\bar f_j}{\|f_j-\bar f_j\|_2}\\T_j&=\frac{\sqrt N}{\sigma}c_j^\top\mu\\T_{\rm pair}&=\frac{\max_i(\mu_i-\mu_0)}{\sigma\sqrt{2/N}}\end{aligned}`,
+                note: t('四条候选曲线在 0、10、30、100、300 mg 处构成向量。每臂 N 人，条形图为标准化对比信号，成对信号另与 2.50 比较。T ≥ 2.18 的候选入选，若均未达标则仅显示最高者。', 'Evaluate each candidate at 0, 10, 30, 100 and 300 mg. Bars show standardized contrasts for N per arm. Compare the largest pairwise signal separately with 2.50. Keep candidates with T ≥ 2.18. If none qualify, display only the strongest.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}w_j&=\frac{e^{0.85(T_j-T_{\max})}}{\sum_{k\in S}e^{0.85(T_k-T_{\max})}}\\\hat\mu(d)&=\sum_{j\in S}w_j\,\frac{f_j^\top\mu}{f_j^\top f_j}f_j(d)\end{aligned}`,
+                note: t('在保留的集合 S 内，以零截距最小二乘估计振幅再加权。仅当有候选达标时，才从 2 到 300 mg 每隔 2 mg 查找预测值首次达到 Δ 的剂量。', 'For the retained set S, weight the zero-intercept least-squares fits. Only if a candidate qualifies, search 2 to 300 mg in 2 mg steps for the first prediction at or above Δ.'),
+              },
+            ]}
+            scope={t('比较假设均值与候选形状。信号和权重属于设计示例，不能推断统计显著性。', 'This design exercise compares assumed means with candidate shapes. The signals and weights do not establish statistical significance.')}
+            example={t(`100 mg 时，设定均值为 ${dose100.trueResponse}，预测为 ${dose100.modelAvgPred}，目标为 ${targetDelta}。`, `At 100 mg the assumed mean is ${dose100.trueResponse}, the prediction is ${dose100.modelAvgPred} and the target is ${targetDelta}.`)}
+          />
           <div className="grid gap-3 md:grid-cols-2">
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
               <div className="mb-1 text-[11px] font-semibold text-slate-600">{t('设定曲线与演示拟合', 'Assumed and illustrative dose–response curves')}</div>
@@ -243,6 +264,21 @@ export const NeonatalOntogenySimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="neonatal_ontogeny_pbpk"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}R(p)&=\frac{p^{3.4}}{47.7^{3.4}+p^{3.4}}\\u&=\max(p-24,0.5)\\H(p)&=0.08+0.92\frac{u^{2.6}}{20.5^{2.6}+u^{2.6}}\\M(p)&=f_{\rm renal}R(p)+(1-f_{\rm renal})H(p)\end{aligned}`,
+                note: t('p 为月经后年龄（周）。肾小球滤过率、肝 CYP3A4 和综合成熟度分别绘为 100R、100H、100M。所选年龄标出计算位置，仅肾清除占比改变综合曲线。', 'p is postmenstrual age in weeks. Plot GFR, hepatic CYP3A4 and overall maturation as 100R, 100H and 100M percent. The age marker selects an evaluation point. Only the renal fraction changes the combined curve.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}CL&=6(W/70)^{0.75}M(p)\\AUC_{24}&=\frac{24DW}{\tau\max(CL,10^{-6})}\end{aligned}`,
+                note: t('体重 W（kg）、单次剂量 D（mg/kg）和间隔 τ（h）用于估算清除率（L/h）和稳态日暴露量（mg·h/L）。成人参照为 70 kg、15 mg/kg 每 8 h 一次，AUC₂₄ = 525。', 'Weight W (kg), dose D (mg/kg) and interval τ (h) determine clearance (L/h) and steady-state daily exposure (mg·h/L). The 70 kg reference receives 15 mg/kg every 8 h for an AUC₂₄ of 525.'),
+              },
+            ]}
+            scope={t('假设生物利用度为 1、线性清除，非肾清除均按 CYP3A4 成熟度缩放。连线仅连接 11 个年龄点，所选年龄单独计算。', 'Assumes full bioavailability, linear clearance and CYP3A4 maturation for all nonrenal clearance. Lines join 11 ages. The selected age is evaluated directly.')}
+            example={t(`${pmaWk} 周时，肾、肝和综合成熟度分别为 ${res.fMatRenalPct}%、${res.fMatHepaticPct}% 和 ${res.combinedMaturationPct}%，AUC₂₄ 为 ${res.predictedAuc24_mgHrL} mg·h/L。`, `At ${pmaWk} weeks, renal, hepatic and overall maturation are ${res.fMatRenalPct}%, ${res.fMatHepaticPct}% and ${res.combinedMaturationPct}%. AUC₂₄ is ${res.predictedAuc24_mgHrL} mg·h/L.`)}
+          />
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
               {t('月经后年龄 26–92 周的肾小球滤过率与肝脏 CYP3A4 成熟度', 'Maturation of GFR and hepatic CYP3A4 from 26 to 92 weeks PMA')}
@@ -335,7 +371,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('M6 防感染保护力', 'Month 6 protection against infection')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-pharma-700">{res.veInfectionMonth6Pct}%</div>
-              <div className="text-[10px] text-slate-500">{t('IC50 = 20.2% 康复值', '50% protection at 20.2% of convalescent mean')}</div>
+              <div className="text-[10px] text-slate-500">{t('康复者均值的 20.2% 对应 50% 保护力', '50% protection at 20.2% of convalescent mean')}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('M12 防感染保护力', 'Month 12 protection against infection')}</div>
@@ -345,7 +381,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('M12 防重症保护力', 'Month 12 protection against severe disease')}</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-800">{res.veSevereMonth12Pct}%</div>
-              <div className="text-[10px] text-slate-500">{t('IC50 = 3.0% 康复值', '50% protection at 3.0% of convalescent mean')}</div>
+              <div className="text-[10px] text-slate-500">{t('康复者均值的 3.0% 对应 50% 保护力', '50% protection at 3.0% of convalescent mean')}</div>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-3">
               <div className="text-[11px] font-medium text-slate-600">{t('防感染 VE≥50% 观测点数', 'Months sampled with VE ≥50% against infection')}</div>
@@ -354,6 +390,25 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="vaccine_immune_persistence"
+            rows={[
+              {
+                latex: String.raw`D(m,f)=(1-f)2^{-30m/h_s}+f\,2^{-30m/h_l}`,
+                note: t('从初免峰值起计，第 m 月按 30m 天计算。f 为长寿浆细胞比例，短、长寿成分的半衰期分别为 hₛ、hₗ（天，下限分别为 10 和 180 天）。', 'Month m is 30m days from the primary peak. f is the long-lived fraction. Short and long half-lives in days have respective floors of 10 and 180 days.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}f_b&=\min(0.55,1.5f)\\B_m&=\begin{cases}1.6D(m-b,f_b)&0<b\le m\\0&b=0\ \lor\ m<b\end{cases}\\T_m&=\frac{P[D(m,f)+B_m]}{\max(F,0.5)}\end{aligned}`,
+                note: t('P 是初免峰值相对康复者均值的倍数，F 为变异株折损倍数。加强月 b 为 0 表示不加强，否则从当月起叠加第二次应答。', 'P is the primary peak relative to the convalescent mean and F the variant fold drop. Booster month b = 0 means no booster. Otherwise the added response begins in month b.'),
+              },
+              {
+                latex: String.raw`\mathrm{VE}_m(c)=\frac{100}{1+\exp[-3\log_{10}(\max(T_m,10^{-6})/c)]}`,
+                note: t('有效滴度为 c 时保护力为 50%。可检出感染取 c = 0.202，重症取 c = 0.030。', 'Protection is 50% at effective titer c. Use c = 0.202 for detectable infection and 0.030 for severe disease.'),
+              },
+            ]}
+            scope={t('假设抗体滴度与保护力的关系固定。加强效应瞬时出现，月度连线不代表逐日变化，达标点数也不等于持续月数。', 'The titer–protection link is fixed and boosting is instantaneous. Lines join monthly readings without modeling daily changes. Counts at or above the threshold do not measure duration.')}
+            example={t(`第 12 月有效滴度为康复者均值的 ${res.series[12].effTiter} 倍，防感染和防重症保护力分别为 ${res.veInfectionMonth12Pct}% 和 ${res.veSevereMonth12Pct}%。`, `At month 12, effective titer is ${res.series[12].effTiter} times the convalescent mean. Protection is ${res.veInfectionMonth12Pct}% against infection and ${res.veSevereMonth12Pct}% against severe disease.`)}
+          />
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
               {t('24 个月模型保护力（加强当月为加强后读数）', 'Predicted protection over 24 months. The reading in the booster month includes the booster effect.')}
@@ -406,6 +461,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
       }, t),
     [mmad, pifr, kDiss, kMcc, oralF, charcoalBlock, t]
   );
+  const hour2 = res.pkSeries.find(row => row.hour === 2)!;
 
   return (
     <div className="space-y-4">
@@ -459,6 +515,25 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="pulmonary_oip_pbbm"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}z&=d^2Q\\s&=\mathrm{clip}_{0.20}^{0.85}(0.25+0.55z/(z+950))\\l&=\max(0.05,0.92-s)\\c&=\mathrm{clip}_{0.22}^{0.82}(0.22+0.14(d-1.5))\end{aligned}`,
+                note: t('空气动力学粒径 d（μm）与吸气峰流速 Q（L/min）决定吞咽份额 s 和肺沉积份额 l。c 为肺沉积中中央气道所占比例。clip 将结果限制在上下界内。', 'MMAD d (μm) and peak inspiratory flow Q (L/min) determine swallowed and lung fractions s and l. c is the central share of lung deposition. The clip function limits values to the stated bounds.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}(S_c,S_p,G)_0&=500(lc,l(1-c),s)\\\dot S_c&=-(k_d+k_m)S_c\\\dot S_p&=-k_dS_p\\\dot D_i&=k_d S_i-a_iD_i,\quad i=c,p\\\dot G&=k_mS_c-k_gG\end{aligned}`,
+                note: t('单次吸入 500 µg。S 和 D 分别为中央及外周的固体量和溶解量，G 为胃肠道药量（µg）。初始溶解量和全身药量均为 0。溶出和纤毛清除速率分别为 k_d 和 k_m（h⁻¹）。', 'One 500 µg inhalation. S and D are solid and dissolved masses in central and peripheral lung, G is gut mass (µg). Dissolved and systemic masses start at zero. Rates k_d and k_m (h⁻¹) describe dissolution and mucociliary clearance.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}\dot A&=a_cD_c+a_pD_p+F k_gG-(55/120)A\\(a_c,a_p,k_g)&=(1.8,3.2,1.0)\ \mathrm{h}^{-1}\\C&=1000A/120\end{aligned}`,
+                note: t('全身药量 A（µg）按清除率 55 L/h、分布容积 120 L 换算血浆浓度（pg/mL）。活性炭阻断时 F = 0，否则用口服生物利用度百分数除以 100。', 'Systemic mass A (µg) gives plasma concentration (pg/mL) with clearance 55 L/h and volume 120 L. Oral availability F is zero with charcoal or the entered percentage divided by 100 without charcoal.'),
+              },
+            ]}
+            scope={t('沉积比例为经验估计。四阶龙格–库塔法每 0.01 h 更新药量和 AUC，每小时绘图，图上最高点可能低于计算峰值。', 'Deposition is empirical. Fourth-order Runge–Kutta steps of 0.01 h update masses and AUC. Hourly plot points may miss the calculated peak.')}
+            example={t(`吸入后 2 h，阻断和未阻断时的浓度分别为 ${hour2.blockedConc_pgML} 和 ${hour2.unblockedConc_pgML} pg/mL。`, `At 2 h, plasma concentration is ${hour2.blockedConc_pgML} pg/mL with charcoal and ${hour2.unblockedConc_pgML} pg/mL without.`)}
+          />
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
             <div className="mb-1 text-[11px] font-semibold text-slate-600">
               {t('吸入 500 µg 后的 24 小时血浆浓度。蓝线为阻断胃肠吸收，橙线为未阻断。开关仅切换峰浓度和 AUC 读数。', 'Plasma PK for 24 h after a 500 µg DPI dose. Blue shows pulmonary exposure with charcoal, orange shows total exposure without it. The toggle selects the Cmax and AUC readings.')}

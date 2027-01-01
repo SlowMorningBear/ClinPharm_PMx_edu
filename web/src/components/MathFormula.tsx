@@ -29,6 +29,29 @@ export const MathFormula: React.FC<MathFormulaProps> = ({
   return <Element className={`${layout} ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
 };
 
+// A long expression should scroll independently, including when the chart
+// is in a very narrow grid cell. Give only scrollable formulas a tab stop.
+export function PlotEquation({ latex, hint }: { latex: string; hint: string }) {
+  const region = React.useRef<HTMLDivElement>(null);
+  const [wide, setWide] = React.useState(false);
+  React.useEffect(() => {
+    const el = region.current!;
+    const resize = new ResizeObserver(() => setWide(el.scrollWidth > el.clientWidth + 1));
+    resize.observe(el);
+    resize.observe(el.firstElementChild!);
+    return () => resize.disconnect();
+  }, []);
+  return <>
+    <div ref={region} data-equation-scroll tabIndex={wide ? 0 : undefined}
+      role={wide ? 'group' : undefined} aria-label={wide ? hint : undefined} className="overflow-x-auto">
+      <div className="w-max min-w-full px-1">
+        <MathFormula latex={latex} className="text-[0.92em] text-[#1f1f1f]" />
+      </div>
+    </div>
+    {wide && <p className="mb-2 text-xs text-blue-800" aria-hidden="true">↔ {hint}</p>}
+  </>;
+}
+
 // The lesson bank mixes unmarked TeX with Chinese prose. Keep Chinese inside
 // \text{...} in the formula, and leave surrounding words and punctuation alone.
 const runs = /((?:\\text\{[^{}]*\}|[^\p{Script=Han}，。！？：、；（）“”《》【】\r\n])+)/gu;

@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -126,6 +127,25 @@ export const AdaImpactSimulator: React.FC = () => {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="ada_clearance_impact"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}a_w&=\max(0,w-w_0),\quad r_w=1-e^{-a_w/6}\\H_w&=a_w-6r_w,\quad A_w=H_w-H_{w-2}\end{aligned}`,
+                  note: t('从第 w₀ 周起，ADA 作用比例 r 逐渐升高。A 为本次 2 周内 r 的积分（周）。', 'The ADA effect r rises from onset week w₀. A integrates r over the latest 2 weeks.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}C_0&=0,\quad J=150(0.65)/5=19.5\\C_w&=(C_{w-2}+J)e^{-0.35[2+(M-1)A_w]}\end{aligned}`,
+                  note: t('第 0 至 50 周每 2 周皮下注射 150 mg。V 为 5 L，基础 CL 为 0.25 L/天，故每周消除速率为 0.35。ADA+ 用所选清除倍数 M，ADA− 取 1。', 'The model uses 150 mg SC every 2 weeks from week 0 to 50. V is 5 L and baseline CL is 0.25 L/day, giving 0.35/week. Use the selected clearance multiplier M for ADA+ and 1 for ADA−.'),
+                },
+                {
+                  latex: String.raw`E_w=\frac{62C_w}{6(1+3.5Nr_w)+C_w}`,
+                  note: t('两组降幅 E（%）由给药前谷浓度 C（µg/mL）决定。仅 ADA+ 且有中和活性时 N 为 1，其余取 0。', 'Both reductions E (%) use predose trough C (µg/mL). N is 1 only for neutralizing ADA+, otherwise 0.'),
+                },
+              ]}
+              scope={t('假设瞬时吸收。虚线耐受上限只用于比较第 12 周 ADA− 谷浓度，不能预测检测灵敏度。', 'Absorption is instantaneous. The assay limit screens the week 12 ADA− trough for interference and cannot predict assay sensitivity.')}
+              example={t(`第 52 周 ADA+ 谷浓度为 ${res.week52TroughAdaPos_ugMl} µg/mL，降幅为 ${res.week52BiomarkerRedPct}%。`, `At week 52, the ADA+ trough is ${res.week52TroughAdaPos_ugMl} µg/mL and the reduction is ${res.week52BiomarkerRedPct}%.`)}
+            />
           </div>
         </div>
       </div>
