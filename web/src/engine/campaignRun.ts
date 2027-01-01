@@ -11,8 +11,10 @@ import {
   type CampaignArchetypeId, type CampaignDifficulty, type CampaignReplaySnapshot, type CampaignStartStage,
 } from './campaignEngine';
 
-export const CAMPAIGN_ENGINE_VERSION = '5.0.0';
+export const CAMPAIGN_ENGINE_VERSION = '5.1.0';
+export const PREVIOUS_CAMPAIGN_ENGINE = '5.0.0';
 export interface CampaignConfig {
+  engineVersion?: typeof CAMPAIGN_ENGINE_VERSION | typeof PREVIOUS_CAMPAIGN_ENGINE;
   archetype: CampaignArchetypeId;
   seed: number;
   difficulty: CampaignDifficulty;
@@ -132,10 +134,12 @@ interface Deltas {
   clinOpsTrustDelta?: number; modelCredibilityDelta?: number;
 }
 
-export function runCampaign(config: CampaignConfig, actions: CampaignAction[], language: Language = 'zh') {
+export function runCampaign(config: CampaignConfig, actions: CampaignAction[], language: Language = 'zh', verifyArchivedText = false) {
   validateOrder(config, actions);
   const { archetype, seed, difficulty, startStage } = config;
-  const asset = generateCampaignAsset(archetype, seed, difficulty, language);
+  const archiveMode = config.engineVersion === PREVIOUS_CAMPAIGN_ENGINE
+    ? (verifyArchivedText ? 'verify' : 'replay') : undefined;
+  const asset = generateCampaignAsset(archetype, seed, difficulty, language, archiveMode);
   const a1 = actions.find((a) => a.stage === 1);
   const a2 = actions.find((a) => a.stage === 2);
   const a3 = actions.find((a) => a.stage === 3);
@@ -181,7 +185,11 @@ export function runCampaign(config: CampaignConfig, actions: CampaignAction[], l
 }
 
 export function exportCampaignRun(config: CampaignConfig, actions: CampaignAction[], exportedAt = new Date().toISOString(), language: Language = 'zh') {
-  const run = runCampaign(config, actions, language);
+  return buildReport(config, actions, exportedAt, language, true);
+}
+
+function buildReport(config: CampaignConfig, actions: CampaignAction[], exportedAt: string, language: Language, verifyArchivedText: boolean) {
+  const run = runCampaign(config, actions, language, verifyArchivedText);
   if (!run.scorecard) throw new Error('动作不完整，无法重演终局。');
   const summary = buildCampaignReplaySnapshot({
     asset: run.asset, difficulty: config.difficulty, startStage: config.startStage,
@@ -191,7 +199,7 @@ export function exportCampaignRun(config: CampaignConfig, actions: CampaignActio
   return {
     // Keep the original field names for V5. Untagged reports use the original Chinese text.
     ...summary, ...(language === 'en' ? { language } : {}), schemaVersion: 'WAR_ROOM_V5' as const, exportedAt,
-    engineVersion: CAMPAIGN_ENGINE_VERSION, actions, pmrEvents: run.scorecard.pmrEvents,
+    engineVersion: config.engineVersion ?? CAMPAIGN_ENGINE_VERSION, actions, pmrEvents: run.scorecard.pmrEvents,
     holdEvents: run.evidenceState.holdEvents,
   };
 }
@@ -214,7 +222,7 @@ export function importCampaignRun(json: string): ImportedCampaign {
     if (!legacy) throw new Error('旧战报格式不完整。');
     return legacy;
   }
-  if (raw?.schemaVersion !== 'WAR_ROOM_V5' || raw.engineVersion !== CAMPAIGN_ENGINE_VERSION) {
+  if (raw?.schemaVersion !== 'WAR_ROOM_V5' || ![CAMPAIGN_ENGINE_VERSION, PREVIOUS_CAMPAIGN_ENGINE].includes(raw.engineVersion)) {
     throw new Error('战报格式或引擎版本不兼容，无法重演。');
   }
   const config = configSchema.safeParse(raw);
@@ -222,7 +230,7 @@ export function importCampaignRun(json: string): ImportedCampaign {
   if (!config.success || !actions.success || !z.iso.datetime().safeParse(raw.exportedAt).success) {
     throw new Error('战报配置或动作参数无效。');
   }
-  const verified = exportCampaignRun(config.data, actions.data, raw.exportedAt, raw.language === 'en' ? 'en' : 'zh');
+  const verified = exportCampaignRun({ ...config.data, engineVersion: raw.engineVersion }, actions.data, raw.exportedAt, raw.language === 'en' ? 'en' : 'zh');
   if (canonical(verified) !== canonical(raw)) throw new Error('重演结果与战报不一致，请检查原文件。');
   return verified;
 }
@@ -248,6 +256,9 @@ export function campaignErrorText(message: string, language: Language) {
 
 // Recreate the display text from verified actions. Legacy V4 snapshots have no actions.
 export function displayCampaignReplay(report: ImportedCampaign, language: Language): ImportedCampaign {
-  if (report.schemaVersion === 'WAR_ROOM_V4' || (report.language ?? 'zh') === language) return report;
-  return exportCampaignRun(report, report.actions, report.exportedAt, language);
+  if (report.schemaVersion === 'WAR_ROOM_V4') return report;
+  if (report.engineVersion === CAMPAIGN_ENGINE_VERSION && (report.language ?? 'zh') === language) return report;
+  // Recompute with the report's original scoring rules, but always show the
+  // corrected regimen labels. The verified download stays untouched.
+  return buildReport(report, report.actions, report.exportedAt, language, false);
 }

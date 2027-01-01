@@ -1,3 +1,4 @@
+import { displayPct } from '../engine/campaignExperiments';
 import { CampaignGuide } from '../components/CampaignGuide';
 import { ScalingMath, ExposureMath, DiagnosticMath, DoseMath } from '../components/CampaignMath';
 import { campaignDisplayText } from '../i18n/campaignLabels';
@@ -75,7 +76,7 @@ import {
 } from '@web/engine/campaignEngine';
 
 import {
-  campaignErrorText, displayCampaignReplay, exportCampaignRun, importCampaignRun, initialCampaignDrafts, lockCampaignStage, reopenCampaignStage, runCampaign,
+  CAMPAIGN_ENGINE_VERSION, campaignErrorText, displayCampaignReplay, exportCampaignRun, importCampaignRun, initialCampaignDrafts, lockCampaignStage, reopenCampaignStage, runCampaign,
   type CampaignAction, type CampaignConfig, type CampaignDrafts, type ImportedCampaign, type StageNumber,
 } from '@web/engine/campaignRun';
 import { buildAbsoluteShareUrl } from '@web/utils/hashRouter';
@@ -91,16 +92,6 @@ type ActiveStep =
   | 'STAGE_6'
   | 'STAGE_7'
   | 'STAGE_8';
-
-function displayPct(pct: number | null): string {
-  if (pct == null || !Number.isFinite(pct)) return '—';
-  const rounded = Number(pct.toFixed(2));
-  // Keep just-missed targets distinguishable from exact equality.
-  for (const edge of [PHASE3_RULES.targetPct, PHASE3_RULES.comparatorPct]) {
-    if (rounded === edge && pct !== edge) return `${pct < edge ? '<' : '>'}${edge}%`;
-  }
-  return `${rounded}%`;
-}
 
 function Phase3Result({ plan }: { plan: Phase3Plan }) {
   const t = useText();
@@ -561,6 +552,9 @@ const CampaignSession: React.FC<{
                 ) : (
                   <div className="space-y-1">
                     <p>{t('引擎', 'Engine')} {importedReplay.engineVersion} {t('已按顺序重演', 'verified')} {importedReplay.actions.length} {t('个阶段，结果一致。导入不会新增战绩。', 'stages in order. Results match. Importing adds no new result.')}</p>
+                    {importedReplay.engineVersion !== CAMPAIGN_ENGINE_VERSION && <p>
+                      {t('原成绩按历史版本核验。新版的采样和不确定性规则已更新，同一种子重新开局的结果可能不同。', 'Scores use the original rules. Updated sampling and uncertainty calculations can change results in a new run with the same seed.')}
+                    </p>}
                     <p>{importedReplay.difficulty} · {importedReplay.startStage} · {importedReplay.portfolioMode ? t('组合模式', 'Portfolio mode') : t('单管线', 'Single program')}</p>
                     <ReplaySteps key={importedReplay.exportedAt} replay={importedReplay} />
                   </div>
@@ -737,7 +731,7 @@ const CampaignSession: React.FC<{
                     <XAxis type="number" dataKey="logBw" name="log10(BW)" fontSize={10} />
                     <YAxis type="number" dataKey="logCl" name="log10(CL)" fontSize={10} />
                     <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                    <Scatter name={t('物种 CL vs BW', 'CL vs body weight by species')} data={asset.allometricPrediction.plotPoints} fill="#0284c7" />
+                    <Scatter isAnimationActive={false} name={t('物种 CL vs BW', 'CL vs body weight by species')} data={asset.allometricPrediction.plotPoints} fill="#0284c7" />
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
@@ -746,8 +740,11 @@ const CampaignSession: React.FC<{
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-sm font-bold text-slate-900">
-                {t('1B. 模拟毒代动力学（TK）。按 PK 参数和预设倍率估算总 AUC 与游离 AUC（µg·h/mL），毒性分级为预设值。', '1B. Simulated toxicokinetics. Total and unbound AUC (µg·h/mL) use PK parameters and preset multipliers. Toxicity grades are predefined.')}
+                {t('1B. 单次给药毒代动力学（TK）· 总 AUC₀–∞ 与游离 AUC₀–∞（µg·h/mL）。倍数 s 与毒性分级为预设值。', '1B. Single-dose toxicokinetics · Total and unbound AUC₀–∞ (µg·h/mL). Multipliers s and toxicity grades are preset.')}
               </h2>
+              {asset.physics.doseUnit === 'MBq' && <p className="mt-1 text-xs text-slate-600">
+                {t('本表仅演示非放射性载体的质量剂量。MBq 表示活度，器官吸收剂量需另做剂量学评估。', 'This table models the mass of a nonradioactive carrier only. MBq measures activity. Organ absorbed dose requires separate dosimetry.')}
+              </p>}
               <div className="mt-3 overflow-x-auto" role="region" tabIndex={0}
                 aria-label={t('模拟毒代动力学数据，可横向滚动', 'Simulated toxicokinetics, scroll horizontally')}>
                 <table className="w-full min-w-[36rem] text-left text-xs [overflow-wrap:normal]">
@@ -755,8 +752,9 @@ const CampaignSession: React.FC<{
                     <tr>
                       <th className="px-2 py-1.5">{t('物种', 'Species')}</th>
                       <th className="px-2 py-1.5">mg/kg</th>
-                      <th className="px-2 py-1.5">AUC</th>
-                      <th className="px-2 py-1.5">{t('游离 AUC', 'Unbound AUC')}</th>
+                      <th className="px-2 py-1.5">s</th>
+                      <th className="px-2 py-1.5">AUC₀–∞</th>
+                      <th className="px-2 py-1.5">{t('游离 AUC₀–∞', 'Unbound AUC₀–∞')}</th>
                       <th className="px-2 py-1.5">{t('分级', 'Grade')}</th>
                       <th className="px-2 py-1.5">{t('关键发现', 'Key findings')}</th>
                     </tr>
@@ -766,7 +764,8 @@ const CampaignSession: React.FC<{
                       <tr key={idx}>
                         <td className="px-2 py-1.5 font-semibold text-slate-800">{t(speciesZh[row.species] ?? row.species, row.species)}</td>
                         <td className="px-2 py-1.5 font-mono">{row.dose_mgKg}</td>
-                        <td className="px-2 py-1.5 font-mono">{row.auc0to24_ugHrMl}</td>
+                        <td className="px-2 py-1.5 font-mono">{row.exposureMultiplier}</td>
+                        <td className="px-2 py-1.5 font-mono">{row.aucInfinity_ugHrMl}</td>
                         <td className="px-2 py-1.5 font-mono">{row.unboundAuc_ugHrMl}</td>
                         <td className="px-2 py-1.5">
                           <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${row.classification === 'NOAEL' ? 'bg-emerald-50 text-emerald-700' : row.classification === 'TOXIC' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700'}`}>
@@ -789,14 +788,14 @@ const CampaignSession: React.FC<{
             </p>
             <DecisionGroup
               disabled={!!s1Out}
-              title={t(`FIH 情景选项（MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`, `FIH scenarios (MABEL=${asset.physics.mabel_mg} | NOAEL=${asset.physics.noaelMrsd_mg} | HNSTD=${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`)}
+              title={t('首次人体试验起始方案（预设）', 'Candidate FIH starting doses (preset)')}
               shuffleKey={seed + 101}
               value={s1Dec.startingDoseStrategy}
               onChange={(v) => update(1, { decision: { ...s1Dec, startingDoseStrategy: v as Stage1Decisions['startingDoseStrategy'] } })}
               options={[
-                { id: 'MABEL_CONSERVATIVE', label: t(`人源体外 MABEL 起始 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, `Human in vitro MABEL approach (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`), desc: t('模拟 MABEL 取向的选项，未进行体外推算。', 'Simulates MABEL-based selection without an in vitro calculation.') },
+                { id: 'MABEL_CONSERVATIVE', label: t(`MABEL 取向 (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`, `MABEL approach (${asset.physics.mabel_mg} ${asset.physics.doseUnit})`), desc: t('模拟 MABEL 取向的选项，未进行体外推算。', 'Simulates MABEL-based selection without an in vitro calculation.') },
                 { id: 'ALLOMETRIC_BALANCED', label: t(`多物种异速缩放 + NOAEL 暴露锚定 (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`, `Multispecies allometry and NOAEL exposure (${asset.physics.noaelMrsd_mg} ${asset.physics.doseUnit})`), desc: t('模拟 NOAEL 取向的选项，未从表中计算安全系数。', 'Simulates a NOAEL-based choice without deriving a safety factor from the table.') },
-                { id: 'AGGRESSIVE_HNSTD', label: t(`按 ICH S9 的 HNSTD 或 STD10 方法选择肿瘤药起始剂量（${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`, `ICH S9 oncology HNSTD/STD10 approach (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`), desc: t('该选项模拟 HNSTD 或 STD10 法，剂量值由情景预设。', 'The scenario sets the HNSTD/STD10-based value.') },
+                { id: 'AGGRESSIVE_HNSTD', label: t(`肿瘤药 HNSTD / STD10 取向（${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit}）`, `Oncology HNSTD/STD10 approach (${asset.physics.hnstdOrStd10_mg} ${asset.physics.doseUnit})`), desc: t('仅供讨论 ICH S9 适用的晚期癌症情景。不能外推至常规非肿瘤试验。', 'Consider this only for advanced cancer within the scope of ICH S9. Do not extrapolate to routine non-oncology trials.') },
               ]}
             />
             <DecisionGroup
@@ -865,11 +864,11 @@ const CampaignSession: React.FC<{
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="doseLabel" fontSize={10} interval={0}
                     tickFormatter={(_, i) => `${asset.sadMadData.points[i].aucLinearExpected / 100}×`} />
-                  <YAxis fontSize={10} />
+                  <YAxis width={38} fontSize={10} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="aucObserved" name={t('模拟 AUC（相对标尺）', 'Simulated AUC (relative)')} fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
-                  <Line type="linear" dataKey="aucLinearExpected" name={t('理想线性预期 AUC', 'Expected linear AUC')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
+                  <Bar isAnimationActive={false} dataKey="aucObserved" name={t('模拟 AUC（相对标尺）', 'Simulated AUC (relative)')} fill="#0284c7" maxBarSize={28} radius={[4, 4, 0, 0]} />
+                  <Line isAnimationActive={false} type="linear" dataKey="aucLinearExpected" name={t('理想线性预期 AUC', 'Expected linear AUC')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -1071,7 +1070,7 @@ const CampaignSession: React.FC<{
                   </p>
                   <details>
                     <summary className="cursor-pointer font-semibold">{t('这些数字如何产生？', 'How are these metrics calculated?')}</summary>
-                    <p>{t('两种情景都保留所有记录。高 BLQ 时，M1 将末次预测值上调 8.4%，M3 从目标函数代理值扣减 11.4。此处没有执行真实删失估计。', 'Both scenarios retain every record. At high BLQ rates, M1 raises the final prediction by 8.4% and M3 subtracts 11.4 from the objective function proxy. No censored model is fitted.')}</p>
+                    <p>{t('两种情景都保留所有记录。高 BLQ 时，M1 将末次预测值上调 8.4%，M3 从目标函数代理值扣减 11.4。扣减不保证最终目标函数更低。此处未拟合删失数据。', 'Both scenarios retain every record. At high BLQ rates, M1 raises the final prediction by 8.4% and M3 subtracts 11.4 from the objective function proxy. The offset does not guarantee a lower objective. No censored model is fitted.')}</p>
                     <p>{t('残差为观测减预测后除以 max(0.28 × 预测值, 1)。目标函数汇总残差平方与对数方差项，每个冗余参数加 3.8。ΔOFV 为当前值减基线值。', 'Residuals equal (observed − predicted) / max(0.28 × predicted, 1). The objective sums squared residuals and log variance terms, adding 3.8 per redundant parameter. ΔOFV equals the current value minus baseline.')}</p>
                     <p>{t('ω、κ 与收缩率按选项、冗余参数数目及前序情景模拟。覆盖率按每条预测的模拟区间计数，图中曲线围绕各时点的中位预测绘制。', 'Choices, redundant parameter count and earlier stages determine simulated ω, κ and shrinkage. Coverage counts observations in their simulated intervals. The chart shows bands around median predictions by time.')}</p>
                   </details>
@@ -1130,7 +1129,7 @@ const CampaignSession: React.FC<{
                     <ResponsiveContainer width="100%" height="100%">
                       <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis type="number" dataKey="time_hr" name="Time" unit="h" fontSize={10} />
+                        <XAxis type="number" dataKey="time_hr" name={t('时间', 'Time')} unit="h" fontSize={10} />
                         <YAxis type="number" dataKey="cwresUpdated" name={t('标准化残差', 'Standardized residual')} domain={[-4, 5]} fontSize={10} />
                         <ZAxis range={[20, 20]} />
                         <Tooltip cursor={{ strokeDasharray: '3 3' }} />
@@ -1138,9 +1137,9 @@ const CampaignSession: React.FC<{
                         <ReferenceLine y={0} stroke="#0f172a" strokeWidth={1.5} />
                         <ReferenceLine y={2} stroke="#94a3b8" strokeDasharray="4 4" />
                         <ReferenceLine y={-2} stroke="#94a3b8" strokeDasharray="4 4" />
-                        <Scatter name={t('队列 A', 'Cohort A')} data={cohortAScatter} fill="#0284c7" fillOpacity={0.55} />
-                        <Scatter name={t('队列 B', 'Cohort B')} data={cohortBScatter} fill="#e11d48" fillOpacity={0.75} />
-                        <Scatter name={t('队列 C', 'Cohort C')} data={cohortCScatter} fill="#7c3aed" fillOpacity={0.75} />
+                        <Scatter isAnimationActive={false} name={t('队列 A', 'Cohort A')} data={cohortAScatter} fill="#0284c7" fillOpacity={0.55} />
+                        <Scatter isAnimationActive={false} name={t('队列 B', 'Cohort B')} data={cohortBScatter} fill="#e11d48" fillOpacity={0.75} />
+                        <Scatter isAnimationActive={false} name={t('队列 C', 'Cohort C')} data={cohortCScatter} fill="#7c3aed" fillOpacity={0.75} />
                       </ScatterChart>
                     </ResponsiveContainer>
                   </div>
@@ -1148,24 +1147,27 @@ const CampaignSession: React.FC<{
 
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="mb-1 text-xs font-semibold text-slate-700">
-                    {t('图 2 · 虚拟观测中位数、预测中位数与模拟 90% 区间上下界（相对标尺）', 'Figure 2 · Median observations and predictions with simulated 90% bounds (relative)')}
+                    {t('图 2 · 观测与预测中位数、近似 90% 界限', 'Figure 2 · Observed and predicted medians with approximate 90% bounds')} ({asset.physics.doseUnit === 'MBq' ? 'Bq/mL' : 'ng/mL'})
                   </div>
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart data={liveS3.vpcBins} margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                        <XAxis dataKey="time_hr" unit="h" fontSize={10} />
-                        <YAxis fontSize={10} />
-                        <Tooltip />
+                        <XAxis type="number" dataKey="time_hr" unit="h" fontSize={10} domain={[0, 'dataMax']} ticks={liveS3.vpcBins.map(v => v.time_hr)} minTickGap={4} />
+                        <YAxis width={46} fontSize={10} />
+                        <Tooltip labelFormatter={time => `${time} h`} />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <Line type="monotone" dataKey="predP95" name={t('模拟 90% 区间上界', 'Upper 90% bound')} stroke="#93c5fd" strokeWidth={1.5} />
-                        <Line type="monotone" dataKey="predP50" name={t('模型预测中位数', 'Median prediction')} stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
-                        <Line type="monotone" dataKey="obsP50" name={t('虚拟观测中位数', 'Median simulated observation')} stroke="#0f172a" strokeWidth={2.6} />
-                        <Line type="monotone" dataKey="predP05" name={t('模拟 90% 区间下界', 'Lower 90% bound')} stroke="#93c5fd" strokeWidth={1.5} />
+                        <Line isAnimationActive={false} type="linear" dataKey="predP95" name={t('模拟 90% 区间上界', 'Upper 90% bound')} stroke="#93c5fd" strokeWidth={1.5} />
+                        <Line isAnimationActive={false} type="linear" dataKey="predP50" name={t('模型预测中位数', 'Median prediction')} stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
+                        <Line isAnimationActive={false} type="linear" dataKey="obsP50" name={t('虚拟观测中位数', 'Median simulated observation')} stroke="#0f172a" strokeWidth={2.6} />
+                        <Line isAnimationActive={false} type="linear" dataKey="predP05" name={t('模拟 90% 区间下界', 'Lower 90% bound')} stroke="#93c5fd" strokeWidth={1.5} />
                       </ComposedChart>
                     </ResponsiveContainer>
                   </div>
-                  <DiagnosticMath out={liveS3} />
+                  <p className="text-xs text-slate-600">
+                    {t('采样时间', 'Sample times')} · {liveS3.vpcBins.map(bin => bin.time_hr).join(', ')} h
+                  </p>
+                  <DiagnosticMath out={liveS3} asset={asset} />
                 </div>
               </div>
             </div>
@@ -1328,7 +1330,7 @@ const CampaignSession: React.FC<{
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-pharma-700 px-6 py-3 text-xs font-bold text-white hover:bg-pharma-800"
               >
-                {t('🔒 锁定三联危机', '🔒 Lock team')}{portfolioMode ? t(' + 双管线组合', ' and portfolio') : ''}{t('决策并运行蒙特卡洛/暴露仿真', ' decisions and simulate exposure')}
+                {t('🔒 锁定三联危机', '🔒 Lock team')}{portfolioMode ? t(' + 双管线组合', ' and portfolio') : ''}{t('决策并估算暴露偏倚', ' decisions and estimate exposure bias')}
               </button>
             ) : (
               <button
@@ -1353,24 +1355,26 @@ const CampaignSession: React.FC<{
                 {t('5A. 比较 IIb 期的 4 个方案，推演 III 期研究', '5A. Four simulated Phase IIb regimens and a Phase III exercise')}
               </h2>
               <span className="text-[11px] text-slate-500">
-                {t('前序叠加有符号暴露偏倚', 'Cumulative signed exposure bias')} {evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
-                {displayPct(evidenceState.signedExposureBiasPct)} {t('· 综合 ω=', '· Overall ω=')}{displayPct(evidenceState.effectiveUncertaintyOmegaPct)} · Backfill={evidenceState.backfillEvidenceStrength}
+                {t('累计暴露偏倚', 'Cumulative signed exposure bias')} {evidenceState.signedExposureBiasPct > 0 ? '+' : ''}
+                {displayPct(evidenceState.signedExposureBiasPct)} {t('· 综合 ω=', '· Overall ω=')}{displayPct(evidenceState.effectiveUncertaintyOmegaPct)} · {t('补充证据', 'Backfill')} {
+                  { STRONG: t('强', 'strong'), MODERATE: t('中等', 'moderate'), DEFICIENT: t('不足', 'deficient') }[evidenceState.backfillEvidenceStrength]
+                }
               </span>
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={stage5Arms} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <ComposedChart data={stage5Arms} barGap={2} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="tier" fontSize={10} interval={0}
                     tickFormatter={(tier: DoseTierV2) => ({
                       LOW: t('低', 'Low'), MID: t('中', 'Mid'), HIGH: t('高', 'High'), MODIFIED: t('调整', 'Mod.'),
                     })[tier]} />
-                  <YAxis fontSize={11} />
-                  <Tooltip />
+                  <YAxis width={32} domain={[0, 100]} fontSize={11} />
+                  <Tooltip labelFormatter={tier => stage5Arms.find(a => a.tier === tier)?.doseLabel ?? tier} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="efficacyPct" name={t('主疗效响应 (%)', 'Primary efficacy response (%)')} fill="#0284c7" barSize={24} radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="grade3ToxPct" name={t('累积 3 级毒性 (%)', 'Cumulative grade 3 toxicity (%)')} fill="#e11d48" barSize={24} radius={[4, 4, 0, 0]} />
-                  <Line type="linear" dataKey="ptrsPct" name={t('PTRS 模拟分数', 'Simulated PTRS score')} stroke="#6366f1" strokeWidth={2.6} />
+                  <Bar isAnimationActive={false} dataKey="efficacyPct" name={t('应答率 (%)', 'Response (%)')} fill="#0284c7" maxBarSize={24} radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="grade3ToxPct" name={t('3 级毒性 (%)', 'Grade 3 toxicity (%)')} fill="#e11d48" maxBarSize={24} radius={[4, 4, 0, 0]} />
+                  <Line isAnimationActive={false} type="linear" dataKey="ptrsPct" name={t('PTRS 评分', 'PTRS score')} stroke="#6366f1" strokeWidth={2.6} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -1592,7 +1596,12 @@ const CampaignSession: React.FC<{
                 {t('阶段 7B · 审核美国处方信息（USPI）草案', 'Stage 7B · Review the draft US prescribing information (USPI)')}
               </div>
               <p className="mt-0.5 text-xs text-slate-600">
-                {t('FDA 标审前夕，医学写作团队递交了 3 条核心 USPI 草案条款（Section 2.1 / 7.1 / 8.6-8.7）。请核对本分子真实物理参数（', 'The writing team drafted USPI Sections 2.1, 7.1 and 8.6–8.7. Check the compound parameters (')}<span className="font-mono">fm={asset.physics.fmMajorPathway} · fe={asset.physics.feRenal} · fu={asset.physics.humanFu}</span>{t('），逐条裁定', ') and decide whether to ')}<strong>{t('直接核准', 'approve')}</strong>{t('还是', ' or ')}<strong>{t('标红修正定量错误', 'flag a quantitative error')}</strong>{t('！', '.')}
+                {t('核对拟写入美国处方信息的 3 条定量依据。逐项判断数值是否成立，提交后查看复算过程。', 'Check three calculations supporting the draft label. Flag any incorrect values. You can review the arithmetic after submission.')}
+              </p>
+              <p className="mt-1 text-xs text-slate-600">
+                {t('各题独立，假设线性药代动力学，其他条件不变。', 'Treat each calculation separately. Assume linear PK and hold other inputs fixed.')}
+                {asset.physics.doseUnit === 'mg/kg' && t('按体重给药时用 70 kg。', ' Use 70 kg for weight-based doses.')}
+                {asset.physics.doseUnit === 'MBq' && t('放射性情景使用表观总清除率，活度暴露不代表器官吸收剂量。', ' Use apparent total clearance. Activity exposure does not measure organ absorbed dose.')}
               </p>
             </div>
             <div className="grid gap-3 lg:grid-cols-3">
@@ -1600,8 +1609,8 @@ const CampaignSession: React.FC<{
                 <div key={clause.id} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 space-y-3">
                   <div className="space-y-1.5">
                     <div className="text-[11px] font-bold text-indigo-800">{clause.sectionLabel}</div>
-                    <p className="rounded-lg bg-slate-50 p-2.5 font-mono text-[11px] leading-relaxed text-slate-800">
-                      {clause.draftTextEn}
+                    <p className="rounded-lg bg-slate-50 p-2.5 font-mono text-xs leading-relaxed text-slate-800">
+                      {clause.draftText}
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">

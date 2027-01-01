@@ -141,7 +141,7 @@
         "task": {
           "id": "C23-E1",
           "simulatorType": "organ_impairment_label",
-          "startZh": "载入本案参数，设 fe 为本案的 0.15，读取 Moderate RI、Moderate HI 两行。",
+          "startZh": "载入本案参数，设 fe 为本案的 0.15，读取中度肾损害（R₂）、中度肝损害（H₂）两行。",
           "stepsZh": [
             "记录各自的 总药物 AUC 比。表中没有联合行，先算两行读数的乘积作为待检验猜想。",
             "另假设肾清除和非肾清除分别保留基线的 0.45 和 0.50。用 1 ÷ (0.15 × 0.45 + 0.85 × 0.50) 求两者同时受损时的总暴露比。"
@@ -174,37 +174,37 @@
       },
       {
         "title": "实验 2 · 同一总暴露比为何对应两个判断？",
-        "instructionZh": "记录总暴露比与游离暴露比，判断哪一列超过 1.8×。把重度 fu,impaired 从 0.07 改为 0.04，与正常分数相同。核对原行及 Severe HI 行的游离暴露比。",
+        "instructionZh": "记录总暴露比与游离暴露比，判断哪一列超过 1.8×。把重度 fu,impaired 从 0.07 改为 0.04，与正常分数相同。核对原行及重度肝损害（H₃）行的游离暴露比。",
         "takeawayZh": "滑块直接给出游离分数，未描述白蛋白变化到结合率的映射。",
         "task": {
           "id": "C23-E2",
           "simulatorType": "organ_impairment_label",
-          "startZh": "载入本案参数，保持 1.8× 上限，在 Severe RI 行比较缩放前读数。",
+          "startZh": "载入本案参数，保持 1.8× 上限，在重度肾损害（R₃）行比较缩放前读数。",
           "stepsZh": [
             "记录总暴露比与游离暴露比，判断哪一列超过 1.8×。",
-            "把重度 fu,impaired 从 0.07 改为 0.04，与正常分数相同。核对原行及 Severe HI 行的游离暴露比。"
+            "把重度 fu,impaired 从 0.07 改为 0.04，与正常分数相同。核对原行及重度肝损害（H₃）行的游离暴露比。"
           ],
           "checks": [
             {
-              "labelZh": "原 Severe RI 总暴露比",
+              "labelZh": "原重度肾损害（R₃）总暴露比",
               "value": 1.28,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "原 Severe RI 游离暴露比",
+              "labelZh": "原重度肾损害（R₃）游离暴露比",
               "value": 2.24,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "调整后 Severe RI 游离暴露比",
+              "labelZh": "调整后重度肾损害（R₃）游离暴露比",
               "value": 1.28,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "调整后 Severe HI 游离暴露比",
+              "labelZh": "调整后重度肝损害（H₃）游离暴露比",
               "value": 2.82,
               "tolerance": 0.005,
               "unit": "×"

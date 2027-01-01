@@ -126,6 +126,24 @@ def check(browser, site, out):
         page.set_viewport_size(dict(width=320, height=800))
         guide = main.locator(f'[data-campaign-guide="{stage}"]')
         guide.locator('summary').press('Enter')
+        if stage in (2, 5):
+            # Bar groups and reference lines must stay aligned after the resize.
+            count = 5 if stage == 2 else 4
+            page.wait_for_function('''n => {
+                const svg = document.querySelector("main .recharts-wrapper svg.recharts-surface")
+                if (!svg || svg.getBoundingClientRect().width > innerWidth) return false
+                const dots = [...svg.querySelectorAll(".recharts-line-dot")]
+                const groups = [...svg.querySelectorAll(".recharts-bar-rectangles")]
+                    .map(g => [...g.querySelectorAll("path.recharts-rectangle")])
+                if (dots.length !== n || groups.length !== (n === 5 ? 1 : 2) ||
+                    groups.some(g => g.length !== n)) return false
+                return dots.every((dot, i) => {
+                    const left = groups[0][i].getBoundingClientRect().left
+                    const right = groups.at(-1)[i].getBoundingClientRect().right
+                    const point = dot.getBoundingClientRect()
+                    return Math.abs(left + right - point.left - point.right) < 4
+                })
+            }''', arg=count)
         if stage in plots:
             inspect('campaign-' + plots[stage], True)
         expect(guide.locator('article' if stage != 8 else 'table')).to_be_visible()
@@ -136,7 +154,29 @@ def check(browser, site, out):
                 control = guide.get_by_role('slider').first
                 control.press('End')
                 expect(control).to_have_value(control.get_attribute('max'))
-                expect(guide.locator('output')).not_to_be_empty()
+                result = guide.locator('output')
+                expect(result).not_to_be_empty()
+                if stage in (1, 5):
+                    sliders = guide.get_by_role('slider')
+                    expect(sliders).to_have_count(3)
+                    if stage == 1:
+                        sliders.last.press('End')
+                        expect(result).to_contain_text('saving up to 0 days')
+                        control.press('Home')
+                        expect(sliders.last).to_have_value('1')
+                        control.press('End')
+                    else:
+                        expect(result).to_contain_text('480 per arm')
+                        expect(result).to_contain_text('24 months to recruit')
+                        probabilities = result.inner_text().split('Power ')[1]
+                        sliders.nth(1).press('End')
+                        expect(result).to_contain_text('8 months to recruit')
+                        expect(result).to_contain_text('Power ' + probabilities)
+                        control.press('Home')
+                        expect(result).to_contain_text('110 per arm')
+                        assert result.inner_text().split('Power ')[1] != probabilities
+                        control.press('End')
+                        inspect('campaign-planning', True)
             if mode == 'compare':
                 if stage == 8:
                     replay = guide.locator('[data-replay-stage]')
@@ -153,6 +193,10 @@ def check(browser, site, out):
                 expect(choices).to_have_value(selected)
             if mode == 'calculate':
                 expect(control).to_have_value(control.get_attribute('max'))
+                if stage == 5:
+                    expect(guide.locator('output')).to_contain_text('每组 480 人')
+                    expect(guide.locator('output')).to_contain_text('入组 8 个月')
+                    inspect('campaign-planning')
             if (stage, mode) in ((1, 'why'), (5, 'calculate'), (8, 'compare')):
                 shot(guide, f'stage{stage}-{mode}-zh')
             toggle()

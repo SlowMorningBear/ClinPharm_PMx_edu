@@ -28,7 +28,11 @@ import {
   type FribergMyeloInput,
 } from '@web/engine/pkpdEngine';
 
-
+// Both normal approximations report tenths of a percent. Avoid implying
+// impossible or certain events when a finite tail rounds to an endpoint.
+function normalProbability(pct: number) {
+  return pct === 0 ? '<0.05%' : pct === 100 ? '≥99.95%' : `${pct}%`;
+}
 
 const Kpi: React.FC<{
   label: string;
@@ -82,12 +86,11 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
         <Kpi
           label={t('对比 SOC 差值 Δ（百分点）', 'Δ vs SOC (percentage points)')}
           value={`${res.deltaVsSocPct > 0 ? '+' : ''}${res.deltaVsSocPct}`}
-          tone={res.deltaVsSocPct >= tpp ? 'good' : res.deltaVsSocPct > 0 ? 'warn' : 'bad'}
         />
         <Kpi
           label={t('击败 TPP 门槛概率', 'Probability of exceeding TPP')}
-          value={`${res.probBeatTppPct}%`}
-          tone={res.goNoGoDecision === 'STRONG_GO' ? 'good' : res.probBeatTppPct >= 35 ? 'warn' : 'bad'}
+          value={normalProbability(res.probBeatTppPct)}
+          tone={res.goNoGoDecision === 'STRONG_GO' ? 'good' : 'neutral'}
         />
         <Kpi
           label={t('Go/No-Go 课堂规则', 'Exercise decision rule')}
@@ -98,7 +101,7 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
           <p className="text-xs text-slate-600">
-            {t('以百分点表示超安慰剂效应、TPP 差值和试验间标准差。正态近似下，超过 SOC 的概率为', 'Effects above placebo, the TPP margin and between-trial SD are in percentage points. The normal approximation gives a probability of beating SOC of')} {res.probBeatSocPct}{t('%。 按未舍入值，超过 TPP 的概率 ≥60% 为 STRONG_GO，否则超过 SOC 的概率 ≥70% 为 CONDITIONAL_GO。 这里估算预测差值超过目标的概率，未检验统计显著性。', '%. Using unrounded values, a probability ≥60% of exceeding TPP gives STRONG_GO. Otherwise ≥70% probability of exceeding SOC gives CONDITIONAL_GO. These probabilities refer to predicted response differences and do not test statistical significance.')}
+            {t('以百分点表示超安慰剂效应、TPP 差值和试验间标准差。正态近似下，超过 SOC 的概率为', 'Effects above placebo, the TPP margin and between-trial SD are in percentage points. The normal approximation gives a probability of beating SOC of')} {normalProbability(res.probBeatSocPct)}{t('。按未舍入值，超过 TPP 的概率 ≥60% 为 STRONG_GO，否则超过 SOC 的概率 ≥70% 为 CONDITIONAL_GO。其余情况为 NO_GO。此处未检验统计显著性。', '. Using unrounded values, a probability ≥60% of exceeding TPP gives STRONG_GO. Otherwise ≥70% probability of exceeding SOC gives CONDITIONAL_GO. All other cases give NO_GO. These probabilities refer to predicted response differences and do not test statistical significance.')}
           </p>
           <Slider label={t('候选药目标剂量', 'Candidate dose')} value={dose} {...sliderDomains.mbma_benchmark_pos.dose} onChange={setDose} />
           <Slider label={t('候选药 Emax（超安慰剂）', 'Emax above placebo')} value={emax} {...sliderDomains.mbma_benchmark_pos.emax} onChange={setEmax} />
@@ -114,7 +117,7 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
               <LineChart data={res.doseCurve}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis type="number" domain={[10, 250]} dataKey="dose_mg" unit="mg" fontSize={11} />
-                <YAxis unit="%" domain={[20, 95]} fontSize={11} />
+                <YAxis unit="%" domain={[0, 100]} fontSize={11} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine x={dose} stroke="#475569" strokeDasharray="3 3" />
@@ -134,7 +137,7 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
               { latex: String.raw`\begin{aligned}\sigma^2&=\frac{10^4[p(1-p)+q(1-q)]}{\max(N,20)}+\tau^2+3^2\\ P_b&=100\Phi\big((\Delta-b)/\sigma\big)\end{aligned}`,
                 note: t('p = R(d)/100，q = S/100。每组 N 人，试验间标准差 τ 和模型误差 3 均用百分点。用标准正态分布函数 Φ 计算超过 SOC（b = 0）或 TPP（b = m）的概率。', 'Set p = R(d)/100 and q = S/100. Each arm has N participants. Between-trial SD τ and model SD 3 are in percentage points. Use the standard normal CDF Φ with b = 0 for SOC or b = m for TPP.') },
             ]}
-            scope={t('假设两组独立。N 和 τ 只改变预测不确定性，不改变曲线。本例未拟合真实试验数据。', 'The arms are independent. N and τ change predictive uncertainty only. No trial data were fitted.')}
+            scope={t('假设两组独立，N 和 τ 只改变预测不确定性。应答率曲线及误差均为假设，未拟合多项试验，也未计算后验分布。', 'The arms are independent. N and τ change predictive uncertainty only. The response curve and errors are assumed. No meta-analysis was fitted or posterior computed.')}
             example={t(`剂量 ${dose} mg 时，预测应答率为 ${res.predictedCandidatePct}%，预测差值的标准差为 ${res.predictiveSdPct} 个百分点。`, `At ${dose} mg, predicted response is ${res.predictedCandidatePct}%. The predicted difference has SD ${res.predictiveSdPct} percentage points.`)}
           />
         </div>
@@ -169,10 +172,10 @@ export const FribergMyeloSimulator: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-4">
-        <Kpi label={t('中性粒细胞绝对计数（ANC）最低值', 'ANC nadir')} value={`${res.nadirAnc} ×10⁹/L`} tone={res.nadirAnc >= 1.0 ? 'good' : res.nadirAnc >= 0.5 ? 'warn' : 'bad'} />
-        <Kpi label={t('降至最低值的时间', 'Time to nadir')} value={`Day ${res.timeToNadir_days}`} />
-        <Kpi label={t('4 级中性粒细胞减少风险（ANC <0.5 ×10⁹/L）', 'Risk of grade 4 neutropenia (ANC <0.5 ×10⁹/L)')} value={`${res.grade4RiskPct}%`} tone={res.grade4RiskPct <= 15 ? 'good' : res.grade4RiskPct <= 30 ? 'warn' : 'bad'} />
-        <Kpi label={t('双周期 ANC 课堂判定', 'Two-cycle ANC exercise')} value={res.scheduleSafe ? t('达到两项标准', 'Both criteria met') : t('未达到两项标准', 'One or both criteria missed')} tone={res.scheduleSafe ? 'good' : 'bad'} />
+        <Kpi label={t('中性粒细胞绝对计数（ANC）最低值', 'ANC nadir')} value={`${res.nadirAnc} ×10⁹/L`} tone={res.nadirAnc >= 0.75 ? 'good' : res.nadirAnc >= 0.5 ? 'warn' : 'bad'} />
+        <Kpi label={t('降至最低值的时间', 'Time to nadir')} value={t(`第 ${res.timeToNadir_days} 天`, `Day ${res.timeToNadir_days}`)} />
+        <Kpi label={t('4 级中性粒细胞减少风险（ANC <0.5 ×10⁹/L）', 'Risk of grade 4 neutropenia (ANC <0.5 ×10⁹/L)')} value={normalProbability(res.grade4RiskPct)} tone={res.grade4RiskPct <= 15 ? 'good' : res.grade4RiskPct <= 30 ? 'warn' : 'bad'} />
+        <Kpi label={t('双周期 ANC 课堂判定', 'Two-cycle ANC exercise')} value={res.scheduleSafe ? t('达到两项标准', 'Both criteria met') : t('至少一项未达标', 'One or both criteria missed')} tone={res.scheduleSafe ? 'good' : 'bad'} />
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
@@ -192,7 +195,7 @@ export const FribergMyeloSimulator: React.FC = () => {
           <Slider label={t('中性粒细胞计数反馈指数 γ', 'ANC feedback exponent γ')} value={gamma} {...sliderDomains.friberg_myelosuppression.gamma} onChange={setGamma} />
           <Slider label={t('药物骨髓抑制斜率 (mL/µg)', 'Myelosuppression slope (mL/µg)')} value={slope} {...sliderDomains.friberg_myelosuppression.slope} onChange={setSlope} />
           <p className="text-xs text-slate-600">
-            {t('谷值按小时计算，图中每 12 小时取点。课堂标准为谷值 ≥0.75 ×10⁹/L 且 Grade 4 风险 ≤15%。风险按谷值对数标准差 0.43 估算， 未模拟发热性粒缺，也不能据此调整给药间隔。', 'The nadir uses hourly values. The plot samples every 12 hours. Targets are nadir ≥0.75 ×10⁹/L and grade 4 risk ≤15%. Risk assumes a log-scale nadir SD of 0.43. This model omits febrile neutropenia and cannot guide schedule changes.')}
+            {t('最低值取自每小时读数，图中每 12 小时取点。课堂标准为最低值 ≥0.75 ×10⁹/L 且 4 级风险 ≤15%。风险估算假设最低值的自然对数标准差为 0.43。模型未模拟发热性中性粒细胞减少，不能据此调整给药间隔。', 'The nadir uses hourly values. The plot samples every 12 hours. Targets are nadir ≥0.75 ×10⁹/L and grade 4 risk ≤15%. Risk assumes a log-scale nadir SD of 0.43. This model omits febrile neutropenia and cannot guide schedule changes.')}
           </p>
         </div>
         <div className="min-w-0 space-y-3 lg:col-span-7">
@@ -204,8 +207,8 @@ export const FribergMyeloSimulator: React.FC = () => {
                 <YAxis domain={[0, 6]} unit="" fontSize={11} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <ReferenceLine y={0.5} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'Grade 4 (0.5)', fontSize: 10, fill: '#e11d48' }} />
-                <ReferenceLine y={1.0} stroke="#d97706" strokeDasharray="3 3" label={{ value: 'Grade 3 (1.0)', fontSize: 10, fill: '#d97706' }} />
+                <ReferenceLine y={0.5} stroke="#e11d48" strokeDasharray="4 4" label={{ value: t('4 级 <0.5', 'Grade 4 <0.5'), fontSize: 10, fill: '#e11d48' }} />
+                <ReferenceLine y={1.0} stroke="#d97706" strokeDasharray="3 3" label={{ value: t('3 级上界 1.0', 'Grade 3 upper limit 1.0'), fontSize: 10, fill: '#d97706' }} />
                 <Line type="monotone" dataKey="anc" name={t('外周血 ANC (×10⁹/L)', 'Peripheral ANC (×10⁹/L)')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
@@ -220,9 +223,9 @@ export const FribergMyeloSimulator: React.FC = () => {
               { latex: String.raw`\begin{aligned}X&=(P,T_1,T_2,T_3,A)\\ \dot X_i&=k(X_{i-1}-X_i),\quad i=2,\ldots,5\end{aligned}`,
                 note: t('三个成熟转运室连接增殖池与外周血。各池初值 4.2，四阶龙格–库塔法每小时更新后下限为 0.02（×10⁹/L）。', 'Three transit pools link proliferation to blood. All cell pools start at 4.2 with a floor of 0.02 after each hourly fourth-order Runge–Kutta step (×10⁹/L).') },
               { latex: String.raw`P_4=100\Phi\!\left(\frac{\ln(0.5/\max(A_{\min},0.05))}{0.43}\right)`,
-                note: t('横线为 0.5 和 1.0 ×10⁹/L。由每小时 ANC 的最低值和标准正态分布函数 Φ 估算 4 级风险（%）。', 'Lines mark 0.5 and 1.0 ×10⁹/L. The hourly ANC minimum and standard normal CDF Φ give the estimated grade 4 risk (%).') },
+                note: t('按 CTCAE v5.0，ANC 在 [0.5, 1.0) ×10⁹/L 为 3 级，低于 0.5 ×10⁹/L 为 4 级。Φ 为标准正态分布函数。', 'Under CTCAE v5.0, ANC in [0.5, 1.0) ×10⁹/L is grade 3 and ANC below 0.5 ×10⁹/L is grade 4. Φ is the standard normal CDF.') },
             ]}
-            scope={t('图示两周期内的单条 ANC 曲线。人群风险另假设谷值呈对数正态分布。', 'One ANC trajectory spans two cycles. The population risk calculation separately assumes a lognormal nadir.')}
+            scope={t('图示单条 ANC 曲线。估算人群风险时，另假设两周期内的最低 ANC 呈对数正态分布，中位数取每小时读数中的最小值，最低按 0.05 ×10⁹/L 计。', 'The plot shows one ANC trajectory. Population risk assumes lognormal nadirs with a median set to the lowest hourly ANC across both cycles, floored at 0.05 ×10⁹/L.')}
             example={t(`${schedule}、每次 ${dose} mg 时，第 ${res.timeToNadir_days} 天 ANC 最低，为 ${res.nadirAnc} ×10⁹/L。`, `With ${dose} mg ${schedule}, ANC reaches its minimum of ${res.nadirAnc} ×10⁹/L on day ${res.timeToNadir_days}.`)}
           />
         </div>
@@ -258,7 +261,7 @@ export const DOptimalFimSimulator: React.FC = () => {
             {(
               [
                 { id: 'NAIVE_SPARSE_3PT', label: t('3 个采样点（2、4、6 h），早期和晚期覆盖有限', 'Three samples (2, 4 and 6 h) · Limited early and late coverage') },
-                { id: 'D_OPTIMAL_4PT', label: t('D 最优设计示例，预设 4 个采样点（0.5、2.5、8、24 h）', 'D-optimal example · 4 fixed times (0.5, 2.5, 8 and 24 h)') },
+                { id: 'D_OPTIMAL_4PT', label: t('D 最优设计练习，候选 4 个采样点（0.5、2.5、8、24 h）', 'D-optimality exercise · 4 candidate times (0.5, 2.5, 8 and 24 h)') },
                 { id: 'DENSE_REF_10PT', label: t('密集采样参照方案，10 个采样点（0.25–24 h）', 'Dense reference · 10 samples (0.25–24 h)') },
               ] as const
             ).map((p) => (
@@ -299,13 +302,13 @@ export const DOptimalFimSimulator: React.FC = () => {
             model="doptimal_fim_design"
             rows={[
               { latex: String.raw`\begin{aligned}k_e&=CL/V,\quad \theta=(CL,V,k_a)\\ C(t)&=\frac{100k_a(e^{-k_et}-e^{-k_at})}{V(k_a-k_e)}\end{aligned}`,
-                note: t('0 小时单次口服 100 mg，按一室模型计算浓度（mg/L）。CL = 5 L/h，V = 50 L，ka = 1 h⁻¹。', 'A single oral 100 mg dose at hour 0 gives one-compartment C (mg/L) with CL = 5 L/h, V = 50 L and ka = 1 h⁻¹.') },
+                note: t('0 小时单次口服 100 mg，按一室模型计算浓度（mg/L）。设生物利用度 F = 1，CL = 5 L/h，V = 50 L，ka = 1 h⁻¹。', 'A single oral 100 mg dose at hour 0 gives one-compartment C (mg/L) with bioavailability F = 1, CL = 5 L/h, V = 50 L and ka = 1 h⁻¹.') },
               { latex: String.raw`\begin{aligned}J_t&=\nabla_\theta C(t),\quad r=CV/100\\ v_t&=(r\max(C(t),10^{-4}))^2+0.002^2\\ I&=N\sum_{t\in S}J_t J_t^\top/v_t\end{aligned}`,
-                note: t('用相对步长 10⁻⁴ 的中心差分求导。N 人采用相同时间表 S。密集组在 0.25、0.5、1、2、3、4、6、8、12、24 小时采样。', 'Use central differences with relative step 10⁻⁴. N people share schedule S. Dense samples are at 0.25, 0.5, 1, 2, 3, 4, 6, 8, 12 and 24 h.') },
+                note: t('用相对步长 10⁻⁴ 的中心差分求导。浓度下限 10⁻⁴ mg/L 仅用于权重，加性误差标准差为 0.002 mg/L。N 人采用相同时间表 S，假设观测误差相互独立。密集组在 0.25、0.5、1、2、3、4、6、8、12、24 小时采样。', 'Use central differences with relative step 10⁻⁴. Only the weights use the 10⁻⁴ mg/L concentration floor. The additive SD is 0.002 mg/L. N people share schedule S with independent errors. Dense samples are at 0.25, 0.5, 1, 2, 3, 4, 6, 8, 12 and 24 h.') },
               { latex: String.raw`\begin{aligned}RSE_i&=100\sqrt{(I^{-1})_{ii}}/\theta_i\\ D_{\rm eff}&=100\sqrt[3]{\det I/\det I_{10}}\end{aligned}`,
-                note: t('柱高为各参数的相对标准误（%），红线为 20%。D 效率以密集组信息矩阵 I₁₀ 为参照。', 'Bars show relative standard errors (%). Red marks 20%. D-efficiency uses the information matrix I₁₀ for the dense schedule as reference.') },
+                note: t('柱高为各参数的相对标准误（%），红线为 20%。D 效率以密集组信息矩阵 I₁₀ 为参照，比较相同人数的总信息量，未按采样次数归一化。', 'Bars show relative standard errors (%). Red marks 20%. D-efficiency compares total information at equal N against the dense schedule I₁₀ without normalizing by sample count.') },
             ]}
-            scope={t('固定权重的局部近似。选择方案只切换卡片，图中始终比较三个预设方案。', 'This local approximation holds weights fixed. Selecting a schedule updates the cards while all three presets remain on the chart.')}
+            scope={t('这是固定权重的局部近似。三个预设方案始终同时绘出，未证明四点方案最优。RSE 超标不能证明结构不可识别。', 'All three schedules use a local fixed-weight approximation. The four-point schedule has no proof of optimality. High RSE alone cannot establish structural nonidentifiability.')}
             example={t(`${nSubj} 人、每人采样 ${res.samplingTimes_hr.length} 次、CV 为 ${cv}% 时，CL、V、ka 的 RSE 分别为 ${res.clRsePct}%、${res.vRsePct}%、${res.kaRsePct}%。`, `With ${nSubj} people, ${res.samplingTimes_hr.length} samples each and CV ${cv}%, RSEs for CL, V and ka are ${res.clRsePct}%, ${res.vRsePct}% and ${res.kaRsePct}%.`)}
           />
         </div>
@@ -337,11 +340,11 @@ export const DiseaseProgRtteSimulator: React.FC<{
     [mech, slope, effect, baseRate]
   );
 
-  const eventRate = <Kpi label={t('RTTE 年化事件率 (HR)', 'Annualized event rate (HR)')} value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />;
+  const eventRate = <Kpi label={t('治疗期年化事件率与风险比', 'Annual event rate on treatment and hazard ratio')} value={t(`${res.activeAnnualEventRate} 次/年`, `${res.activeAnnualEventRate} events/year`) + ` (HR ${res.rtteHazardRatio})`} />;
   const eventBaseline = <Slider label={t('RTTE 基线年发作/出血率', 'Baseline events or bleeds per year')} value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />;
   const eventRow = {
     latex: String.raw`\begin{aligned}f&=E/100,\quad HR=\max(0.08,1-1.45f)\\ r&=r_0\,HR\end{aligned}`,
-    note: t('事件模型将效应百分数 E 换算为比例 f。基线年事件率 r₀ 乘以固定风险比，得到治疗期间的年均事件次数。', 'The event model converts effect percentage E to fraction f. Multiply baseline events per year r₀ by the constant hazard ratio to get expected events per year on treatment.'),
+    note: t('事件模型将效应百分数 E 换算为比例 f。假设复发事件强度恒定，基线年事件率 r₀ 乘以风险比 HR，得到治疗期间每人每年的期望事件数。', 'Convert effect percentage E to fraction f. Under constant recurrent-event intensities, multiply baseline rate r₀ by the hazard ratio HR to obtain expected events per person-year on treatment.'),
   };
   const eventExample = t(`效应为 ${effect}% 时，${baseRate} 次/年 × ${res.rtteHazardRatio} ≈ ${res.activeAnnualEventRate} 次/年。`, `At ${effect}% effect, ${baseRate} events/year × ${res.rtteHazardRatio} ≈ ${res.activeAnnualEventRate} events/year.`);
 
@@ -353,7 +356,7 @@ export const DiseaseProgRtteSimulator: React.FC<{
           <PlotMath
             model="disease_prog_rtte"
             rows={[eventRow]}
-            scope={t('这里假设 HR 恒定，无法判断一次给药周期内的风险变化。', 'A constant HR cannot describe changes in risk within a dosing interval.')}
+            scope={t('此处仅换算平均事件率，未拟合复发事件时间，不能判断给药间隔内的风险变化。', 'This calculation scales a mean rate. It does not fit recurrent event times or model within-interval changes in risk.')}
             example={eventExample}
           />
         </div>
@@ -396,7 +399,7 @@ export const DiseaseProgRtteSimulator: React.FC<{
             </button>
           </div>
           <Slider label={t('自然疾病进展斜率 α', 'Natural disease progression α')} value={slope} {...sliderDomains.disease_prog_rtte.slope} onChange={setSlope} />
-          <Slider label={mech === 'DISEASE_MODIFYING_SLOPE' ? t('药物效应强度（斜率减缓）', 'Effect (slowing of slope)') : t('对症强度（30% 对应 0.55 分偏移）', 'Symptom relief (30% gives a 0.55-point shift)')} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
+          <Slider label={mech === 'DISEASE_MODIFYING_SLOPE' ? t('药物效应强度（斜率减缓）', 'Effect (slowing of slope)') : t('对症强度（30% 对应极限偏移 0.55 分）', 'Symptom relief (30% approaches a 0.55-point shift)')} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
           {view === 'both' && eventBaseline}
           <p className="text-xs text-slate-600">
             {t('残余差值为延迟组减早治组。0.25 分仅是练习阈值，不能证明疾病修饰。', 'Residual Δ equals delayed minus early treatment. The 0.25-point exercise threshold cannot prove disease modification.')}
@@ -407,14 +410,14 @@ export const DiseaseProgRtteSimulator: React.FC<{
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={res.series}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="month" unit="m" fontSize={11} />
-                <YAxis domain={[2.5, 8]} fontSize={11} />
+                <XAxis dataKey="month" unit={t('月', ' mo')} fontSize={11} />
+                <YAxis domain={[2, 9]} unit={t('分', ' pts')} fontSize={11} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <ReferenceLine x={12} stroke="#64748b" strokeDasharray="4 4" />
                 <Line type="monotone" dataKey="purePlaceboScore" name={t('纯自然病程参考', 'Natural history')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} />
-                <Line type="monotone" dataKey="delayedStartScore" name={t('延迟启动组（第 12 月开始）', 'Delayed start (month 12)')} stroke="#f59e0b" strokeWidth={2.4} />
-                <Line type="monotone" dataKey="activeScore" name={t('早期持续治疗组', 'Early continuous treatment')} stroke="#0284c7" strokeWidth={2.6} />
+                <Line type="linear" dataKey="delayedStartScore" name={t('延迟启动组（第 12 月开始）', 'Delayed start (month 12)')} stroke="#f59e0b" strokeWidth={2.4} />
+                <Line type="linear" dataKey="activeScore" name={t('早期持续治疗组', 'Early continuous treatment')} stroke="#0284c7" strokeWidth={2.6} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -432,7 +435,9 @@ export const DiseaseProgRtteSimulator: React.FC<{
                 note: t('早治组 A 从第 0 月开始治疗，延迟组 D 在第 12 月切换。每两月取点，组差按未舍入值计算。', 'Early treatment A starts at month 0. Delayed treatment D starts at month 12. Scores are plotted every two months. Differences use unrounded scores.') },
               ...(view === 'both' ? [eventRow] : []),
             ]}
-            scope={t('假设自然病程线性且持续治疗。残余组差只反映所选机制。', 'Natural progression is linear and treatment continues once started. Residual separation reflects the chosen mechanism only.')}
+            scope={t('假设自然病程线性且持续治疗。残余组差只反映所选机制。', 'Natural progression is linear and treatment continues once started. Residual separation reflects the chosen mechanism only.') +
+              (mech === 'SYMPTOMATIC_OFFSET' ? t('对症模型第 24 月差值舍入到两位小数后显示为 0。', ' The symptomatic gap at month 24 rounds to zero at two decimal places.') : '') +
+              (view === 'both' ? t('事件率另按相同的 E 换算，不受评分轨迹或切换时间影响。', ' The event rate uses the same E independently of the score trajectory and switch time.') : '')}
             example={t(`药物效应 ${effect}% 时，第 12 月和第 24 月组差分别为 ${res.month12Delta} 和 ${res.month24DelayedStartDelta} 分。`, `At ${effect}% effect, the gap is ${res.month12Delta} points at month 12 and ${res.month24DelayedStartDelta} at month 24.`) + (view === 'both' ? ` ${eventExample}` : '')}
           />
         </div>

@@ -16,7 +16,7 @@ import {
 } from 'recharts';
 import { RotateCcw } from 'lucide-react';
 import { simulateSirnaPkPd } from '@web/engine/pkpdEngine';
-import { KpiCard, Slider } from './TceMabelSudSimulator';
+import { KpiCard, Slider, useDosePlot } from './TceMabelSudSimulator';
 
 const DEFAULT_SIRNA = {
   dose_mg: 284,
@@ -31,12 +31,13 @@ export const SirnaPkPdSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_SIRNA));
   const res = useMemo(() => simulateSirnaPkPd(inp), [inp]);
+  const { plot, labelFormatter } = useDosePlot(res.series);
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('模拟期为 360 天。右轴显示血浆浓度，左轴显示 LDL-C 相对基线的变化。模型仅计算每次给药后 5 天内的血浆浓度脉冲。图中每 3 天及给药当天取点，无法据此判断浓度何时低于定量下限。', 'Over 360 days, the right axis shows plasma concentration and the left shows LDL-C change from baseline. Plasma pulses are modeled for only 5 days per dose. The plot samples every third day and on dosing days, so it cannot establish when levels fall below the limit of quantification.')}
+          {t('模拟期为 360 天。右轴显示血浆浓度，左轴显示 LDL-C 相对基线的变化。模型仅计算每次给药后 5 天内的血浆浓度脉冲。图中每 3 天及给药当天取点。脉冲间连线仅示意，无法据此判断浓度何时低于定量下限。', 'Over 360 days, the right axis shows plasma concentration and the left shows LDL-C change from baseline. Plasma pulses are modeled for only 5 days per dose. Lines join samples every third day and on dosing days. They cannot establish when levels fall below the limit of quantification.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_SIRNA))}
@@ -95,15 +96,15 @@ export const SirnaPkPdSimulator: React.FC = () => {
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <ComposedChart data={plot} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="day" unit="d" fontSize={11} />
+                  <XAxis dataKey="day" type="number" domain={[0, 360]} unit="d" fontSize={11} />
                   <YAxis yAxisId="left" domain={[-65, 5]} unit="%" fontSize={11} />
                   <YAxis yAxisId="right" orientation="right" domain={[0, 750]} fontSize={11} />
-                  <Tooltip labelFormatter={(d) => `Day ${d}`} />
+                  <Tooltip labelFormatter={labelFormatter} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Area yAxisId="right" type="monotone" dataKey="plasmaConc_ngMl" name={t('血浆瞬时浓度 (ng/mL)', 'Plasma concentration (ng/mL)')} stroke="#9333ea" fill="#d8b4fe" fillOpacity={0.45} strokeWidth={1.5} />
-                  <Line yAxisId="left" type="monotone" dataKey="ldlChangePct" name={t('LDL-C 较基线变化 (%)', 'LDL-C change from baseline (%)')} stroke="#059669" strokeWidth={2.6} dot={false} />
+                  <Area yAxisId="right" type="linear" dataKey="plasmaConc_ngMl" name={t('血浆瞬时浓度 (ng/mL)', 'Plasma concentration (ng/mL)')} stroke="#9333ea" fill="#d8b4fe" fillOpacity={0.45} strokeWidth={1.5} />
+                  <Line yAxisId="left" type="linear" dataKey="ldlChangePct" name={t('LDL-C 较基线变化 (%)', 'LDL-C change from baseline (%)')} stroke="#059669" strokeWidth={2.6} dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -123,7 +124,7 @@ export const SirnaPkPdSimulator: React.FC = () => {
                   note: t('LDL-C 周转半衰期为 7 天。四阶龙格–库塔法每半天更新一次，L 限在基线的 25%–100%。', 'LDL-C turnover half-life is 7 days. RK4 updates every half day and bounds L at 25–100% of baseline.'),
                 },
               ]}
-              scope={t('模型假设给药时立即装载 RISC。每 3 天及给药日取点至第 360 天，不能从脉冲图推断吸收过程。', 'RISC loads instantly at dosing. Samples every 3 days and on dose days through day 360 cannot resolve absorption.')}
+              scope={t('模型假设给药时血浆浓度立即达峰并瞬时装载 RISC。每 3 天及给药日取点至第 360 天，不能从脉冲图推断吸收过程。', 'Plasma peaks and RISC loads instantly at dosing. Samples every 3 days and on dose days through day 360 cannot resolve absorption.')}
               example={t(`每剂 ${inp.dose_mg} mg 对应血浆脉冲峰值 ${res.plasmaCmax_ngMl} ng/mL。第 360 天 LDL-C 较基线下降 ${res.day360LdlReductionPct}%。`, `Each ${inp.dose_mg} mg dose gives a plasma pulse of ${res.plasmaCmax_ngMl} ng/mL. LDL-C is ${res.day360LdlReductionPct}% below baseline on day 360.`)}
             />
           </div>

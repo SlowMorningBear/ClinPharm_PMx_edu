@@ -34,7 +34,7 @@ export const CartCkSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('90 天 CAR-T 活细胞动力学：观察效应细胞爆发扩增 → 收缩 → 记忆细胞持久期', 'CAR-T kinetics over 90 days. Follow effector expansion, contraction and memory cell persistence.')}
+          {t('90 天 CAR-T 细胞动力学。以转基因拷贝数模拟扩增、收缩和记忆组分的持续。', 'CAR-T kinetics over 90 days. Transgene copies model expansion, contraction and memory persistence.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_CART))}
@@ -105,7 +105,7 @@ export const CartCkSimulator: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="day" unit="d" fontSize={11} />
                   <YAxis fontSize={11} />
-                  <Tooltip labelFormatter={(d) => `Day ${d}`} />
+                  <Tooltip labelFormatter={(d) => t(`第 ${d} 天`, `Day ${d}`)} formatter={(v: number) => `${v} copies/µg`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Area type="monotone" dataKey="effector_copiesUg" stackId="1" name={t('效应型 CAR-T', 'Effector CAR-T')} stroke="#006ec7" fill="#7cc6fc" fillOpacity={0.6} />
                   <Area type="monotone" dataKey="memory_copiesUg" stackId="1" name={t('记忆持久型 CAR-T', 'Memory CAR-T')} stroke="#059669" fill="#6ee7b7" fillOpacity={0.8} />
@@ -123,8 +123,12 @@ export const CartCkSimulator: React.FC = () => {
                   latex: String.raw`(E,M)=\begin{cases}(Se^{\rho t},0)&t<T\\(0.92Pe^{-0.16u},\,0.08Pe^{-0.008u})&t\ge T\end{cases}`,
                   note: t('u 为达峰后天数 t−T。峰值 P 的 8% 转入记忆组分 M，其余为效应组分 E。堆叠总高度为每 µg 基因组 DNA 的转基因拷贝数。', 'u is days since peak, t−T. At the peak P, 8% enters the memory component M and the rest remains effector E. Stack height gives transgene copies per µg genomic DNA.'),
                 },
+                {
+                  latex: String.raw`\begin{aligned}A&=\int_0^{28}(E+M)\,dt,\quad \ell(x)=\log_{10}\max(10,x)\\\operatorname{logit}p_{\rm CR}&=2.1[\ell(A)-4.4]\\ \operatorname{logit}p_{\rm CRS}&=2.4[\ell(P)-4.55]+0.7(B-1)-0.9Z\end{aligned}`,
+                  note: t('A 为总拷贝数的积分（copies·天/µg），P 为峰值（copies/µg）。使用托珠单抗时 Z 为 1，否则为 0。完全缓解和重度 CRS 概率仅供演示。', 'A integrates total copies (copies·d/µg). P is the peak (copies/µg). Z is 1 with tocilizumab and 0 otherwise. Complete response and severe CRS probabilities are illustrative.'),
+                },
               ]}
-              scope={t('每日取点至第 90 天。模型固定达峰时间和分配比例，托珠单抗仅影响重度 CRS 风险估算。', 'Daily samples run to day 90. Peak timing within each group and the split are fixed. Tocilizumab affects only the severe CRS estimate.')}
+              scope={t('每日取点至第 90 天。拷贝数不能确定活细胞数，两个组分按模型分配。模型固定达峰时间和分配比例，托珠单抗仅影响重度 CRS 风险估算。', 'Daily samples run to day 90. Transgene copies cannot establish viable cell counts. The two components are modeled. Peak timing within each group and the split are fixed. Tocilizumab affects only the severe CRS estimate.')}
               example={t(`第 ${res.tmax_days} 天达峰时，效应组分为 ${res.series[res.tmax_days].effector_copiesUg}，记忆组分为 ${res.series[res.tmax_days].memory_copiesUg} copies/µg。`, `At the day ${res.tmax_days} peak, effector and memory components contribute ${res.series[res.tmax_days].effector_copiesUg} and ${res.series[res.tmax_days].memory_copiesUg} copies/µg, respectively.`)}
             />
           </div>

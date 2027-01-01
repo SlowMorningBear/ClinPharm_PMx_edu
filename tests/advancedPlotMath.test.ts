@@ -1,11 +1,18 @@
 import { expect, it, vi } from 'vitest';
-import { createElement, type ReactElement } from 'react';
+import { Children, createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+import katex from 'katex';
+import { Tooltip, XAxis, type TooltipProps } from 'recharts';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { PlotMathProps } from '../web/src/components/PlotMath';
 import { LanguageContext } from '../web/src/i18n';
 import { SimulatorPresetProvider } from '../web/src/components/simulators/SimulatorPresetContext';
-import { FcrnIggQspSimulator, LaiFlipFlopSimulator } from '../web/src/components/simulators/AdvancedSimulatorsPack';
-import { DiseaseProgRtteSimulator } from '../web/src/components/simulators/PmxMasterySimulatorsPack';
+import {
+  AntimicrobialPtaSimulator, BlqM3TvcSimulator, CnsBbbPetRoSimulator, CovalentToSimulator,
+  FcrnIggQspSimulator, LaiFlipFlopSimulator, TgiOsJointSimulator, TmddQssSinkSimulator,
+} from '../web/src/components/simulators/AdvancedSimulatorsPack';
+import {
+  DOptimalFimSimulator, DiseaseProgRtteSimulator, FribergMyeloSimulator, MbmaBenchmarkSimulator,
+} from '../web/src/components/simulators/PmxMasterySimulatorsPack';
 import {
   evaluateDOptimalFimDesign, simulateAntimicrobialPta, simulateBlqAndTvcBias,
   simulateCnsBbbPetRo, simulateCovalentTargetOccupancy, simulateDiseaseProgAndRtte,
@@ -151,13 +158,23 @@ vi.mock('../web/src/components/PlotMath', () => ({
   PlotMath: (props: PlotMathProps) => capture(props),
 }));
 
-function disclosure(children: ReactElement, params: Record<string, string | number> = {}) {
+// ResponsiveContainer needs a browser size to render. Inspect the chart data
+// and tooltip callbacks passed to it, including coincident dose-time points.
+type Chart = ReactElement<{ data: Record<string, number>[]; children: ReactNode }>;
+const chart = vi.hoisted(() => vi.fn((_element: Chart) => null));
+vi.mock('recharts', async importOriginal => ({
+  ...await importOriginal<typeof import('recharts')>(),
+  ResponsiveContainer: ({ children }: { children: Chart }) => chart(children),
+}));
+
+function disclosure(children: ReactElement, params: Record<string, string | number> = {}, value: 'en' | 'zh' = 'en') {
   capture.mockClear();
-  renderToStaticMarkup(createElement(LanguageContext.Provider, { value: 'en' },
+  chart.mockClear();
+  const markup = renderToStaticMarkup(createElement(LanguageContext.Provider, { value },
     createElement(SimulatorPresetProvider, { params, children })));
   expect(capture).toHaveBeenCalledTimes(1);
-  const { rows, example } = capture.mock.calls[0][0];
-  return { formulas: rows.map(r => r.latex).join(' '), notes: rows.map(r => r.note).join(' '), example };
+  const { rows, example, scope } = capture.mock.calls[0][0];
+  return { formulas: rows.map(r => r.latex).join(' '), notes: rows.map(r => r.note).join(' '), rows, example, scope, markup };
 }
 
 it('includes oral records only in the C117 variant of the injection example', () => {
@@ -176,6 +193,7 @@ it('keeps C58 progression and C59 events separate and switches the progression e
   expect(slope.formulas).toContain(String.raw`\alpha f u/12`);
   expect(slope.formulas).not.toContain('HR');
   expect(symptoms.formulas).toContain('e^{-0.55u}');
+  expect(symptoms.scope).toContain('rounds to zero');
   expect(symptoms.formulas).not.toContain(String.raw`\alpha f u/12`);
   expect(events.formulas).toContain('HR');
   expect(events.formulas).not.toContain('P(t)');
@@ -183,6 +201,7 @@ it('keeps C58 progression and C59 events separate and switches the progression e
   const combined = disclosure(createElement(DiseaseProgRtteSimulator));
   expect(combined.formulas).toContain('P(t)');
   expect(combined.formulas).toContain('HR');
+  expect(combined.scope).toContain('independently of the score trajectory');
 });
 
 it('describes the selected FcRn dosing calendar and recomputes the example', () => {
@@ -192,4 +211,141 @@ it('describes the selected FcRn dosing calendar and recomputes the example', () 
   expect(cyclic.notes).toContain('0, 7, 14, 21');
   expect(continuous.notes).toContain('every 14 days');
   expect(continuous.example).not.toBe(cyclic.example);
+});
+
+it('keeps the same typeset equations in both languages in every panel and mode', () => {
+  const examples: [ReactElement, Record<string, string | number>?][] = [
+    [createElement(AntimicrobialPtaSimulator)], [createElement(LaiFlipFlopSimulator)],
+    [createElement(LaiFlipFlopSimulator, { showDiary: true })], [createElement(TgiOsJointSimulator)],
+    [createElement(TmddQssSinkSimulator)], [createElement(CovalentToSimulator)],
+    [createElement(CovalentToSimulator), { dosingInterval_hr: 12 }],
+    [createElement(FcrnIggQspSimulator)], [createElement(FcrnIggQspSimulator), { regimen: 'CONTINUOUS_Q2W' }],
+    [createElement(CnsBbbPetRoSimulator)], [createElement(BlqM3TvcSimulator)], [createElement(MbmaBenchmarkSimulator)],
+    [createElement(DiseaseProgRtteSimulator, { view: 'events' })],
+  ];
+  for (const schedule of ['Q14D', 'Q21D', 'Q28D']) {
+    examples.push([createElement(FribergMyeloSimulator), { schedule }]);
+  }
+  for (const designPreset of ['NAIVE_SPARSE_3PT', 'D_OPTIMAL_4PT', 'DENSE_REF_10PT']) {
+    examples.push([createElement(DOptimalFimSimulator), { designPreset }]);
+  }
+  for (const view of ['progression', 'both'] as const) {
+    for (const mech of ['DISEASE_MODIFYING_SLOPE', 'SYMPTOMATIC_OFFSET']) {
+      examples.push([createElement(DiseaseProgRtteSimulator, { view }), { mech }]);
+    }
+  }
+  for (const [element, params] of examples) {
+    const en = disclosure(element, params);
+    const zh = disclosure(element, params, 'zh');
+    expect(en.formulas).toEqual(zh.formulas);
+    expect(en.notes + en.scope + en.example).not.toMatch(/\p{Script=Han}/u);
+    expect(zh.scope).toMatch(/\p{Script=Han}/u);
+    for (const { latex } of en.rows) {
+      expect(katex.renderToString(latex, { displayMode: true, throwOnError: true })).toContain('katex');
+    }
+  }
+});
+
+function doseChart() {
+  const { data, children } = chart.mock.calls[0][0].props;
+  const parts = Children.toArray(children);
+  const axis = parts.find(c => isValidElement(c) && c.type === XAxis) as ReactElement<{ type: string }>;
+  expect(axis.props.type).toBe('number');
+  const tooltip = parts.find(c => isValidElement(c) && c.type === Tooltip) as ReactElement<TooltipProps<number, string>>;
+  const hover = (payload: Record<string, number>, key: string) =>
+    tooltip.props.formatter!(payload[key], key, { payload, dataKey: key }, 0, []);
+  const label = (day: number) => tooltip.props.labelFormatter!(day, []);
+  return { data, hover, label };
+}
+
+it('shows the day 14 TMDD and linear jumps without displaying an early infusion ramp', () => {
+  disclosure(createElement(TmddQssSinkSimulator), { dose_mg: 270 });
+  const { data, hover, label } = doseChart();
+  const step = data.filter(p => p.day === 14);
+  expect(step).toHaveLength(2);
+  expect(label(14)).toContain('Predose → postdose');
+  expect(step[0].linearRef_ugMl).toBeCloseTo(60 * Math.exp(-14 / 18), 2);
+  for (const point of step) {
+    expect(hover(point, 'conc_ugMl')).toBe('0.27 → 60.27');
+    expect(hover(point, 'linearRef_ugMl')).toBe('27.57 → 87.57');
+  }
+  const low = disclosure(createElement(TmddQssSinkSimulator), { dose_mg: 30 });
+  expect(low.markup).toContain('below 0.005');
+});
+
+it.each([
+  ['CYCLIC_4QW_Q8W', [0, 7, 14, 21, 56, 63, 70, 77]],
+  ['CONTINUOUS_Q2W', [0, 14, 28, 42, 56, 70, 84, 98]],
+] as const)('plots pre/post FcRn blockade with uninterrupted IgG for all doses of %s', (regimen, days) => {
+  const { markup } = disclosure(createElement(FcrnIggQspSimulator), { regimen });
+  const { data, hover } = doseChart();
+  expect(data.filter((p, i) => p.day === data[i - 1]?.day).map(p => p.day)).toEqual(days);
+  const occupancy = (x: number) => 100 * x / (4 + x);
+  for (const day of days) {
+    const [pre, post] = data.filter(p => p.day === day);
+    const level = days.filter(d => d < day).reduce<number>((x, d) => x + 25 * 2 ** ((d - day) / 4.5), 0);
+    expect(pre.fcrnOccupancyPct).toBeCloseTo(occupancy(level), 1);
+    expect(post.fcrnOccupancyPct).toBeCloseTo(occupancy(level + 25), 1);
+    expect(pre.iggRemainingPct).toBe(post.iggRemainingPct);
+    expect(hover(pre, 'iggRemainingPct')).toEqual(post.iggRemainingPct);
+    expect(hover(post, 'fcrnOccupancyPct')).toBe(`${pre.fcrnOccupancyPct} → ${post.fcrnOccupancyPct}`);
+  }
+  // A reduction is a positive magnitude, whereas the curve is percent remaining.
+  const reduction = 100 - data.find(p => p.day === 56)!.iggRemainingPct;
+  expect(markup).toContain(`>${reduction.toFixed(1)}%<`);
+});
+
+it('counts the selected MIC even when it has no bar', () => {
+  const shown = disclosure(createElement(AntimicrobialPtaSimulator), { targetMic_mgL: 7 });
+  expect(shown.formulas).toContain(String.raw`\ln\frac{P-L}{P-M}`);
+  expect(shown.notes).toContain('zero for M ≥ H');
+  expect(shown.example).toContain('MIC 7 mg/L');
+  expect(shown.example).toContain('92.9%');
+  expect(chart.mock.calls[1][0].props.data.map(p => p.mic_mgL)).toEqual([1, 2, 4, 8, 16, 32]);
+});
+
+it.each([12, 24])('sums absorption from every %i h dose before the finite 96 h sample', interval => {
+  const { notes, example } = disclosure(createElement(CovalentToSimulator), { dosingInterval_hr: interval });
+  const ke = Math.LN2 / 3;
+  let c = 0;
+  for (let age = interval; age <= 96; age += interval) {
+    c += 72 * 1.1 / (1.1 - ke) * (Math.exp(-ke * age) - Math.exp(-1.1 * age));
+  }
+  expect(notes).toContain(`through hour ${120 - interval}`);
+  expect(example).toContain(`${Number(c.toFixed(2))} nM`);
+});
+
+it('carries percentage-point units through the MBMA sliders and distinguishes a target tie from a win', () => {
+  const settings = { dose: 50, ed50: 50, emax: 80, soc: 46, tpp: 8, tau: 4, nArm: 100 };
+  const { markup, example } = disclosure(createElement(MbmaBenchmarkSimulator), settings);
+  expect(markup).toContain('aria-valuetext="80 percentage points"');
+  expect(markup).toContain('aria-valuetext="8 percentage points"');
+  expect(markup).toContain('aria-valuetext="4 percentage points"');
+  expect(markup).toContain('aria-valuetext="46 %"');
+  // R(ED50) = 54%. Python NormalDist.cdf(8 / sqrt(2*54*46/100 + 4² + 3²)).
+  expect(example).toContain('8.64 percentage points');
+  expect(markup).toContain('82.3%');
+  expect(markup).toContain('>50%<');
+  expect(markup).toContain('>CONDITIONAL_GO<');
+  const low = disclosure(createElement(MbmaBenchmarkSimulator), { dose: 10, ed50: 100, emax: 40, soc: 80 });
+  expect(low.markup).toContain('&lt;0.05%');
+});
+
+it.each(['Q14D', 'Q21D', 'Q28D'])('uses the actual second dose and CTCAE v5 boundaries for %s', schedule => {
+  const { notes, scope } = disclosure(createElement(FribergMyeloSimulator), { schedule });
+  expect(notes).toContain(`days 0 and ${schedule.slice(1, -1)}.`);
+  expect(notes).toContain('CTCAE v5.0');
+  expect(notes).toContain('[0.5, 1.0)');
+  expect(scope).toContain('median');
+});
+
+it.each([
+  ['NAIVE_SPARSE_3PT', 3, 3.5], ['D_OPTIMAL_4PT', 4, 46.3], ['DENSE_REF_10PT', 10, 100],
+] as const)('uses total information at equal N for the selected %s design', (designPreset, n, efficiency) => {
+  const { example, markup } = disclosure(createElement(DOptimalFimSimulator), { designPreset });
+  expect(example).toContain(`${n} samples each`);
+  expect(markup).toContain(`>${efficiency}%<`);
+  const { data } = chart.mock.calls[0][0].props;
+  expect(data.map(p => p.nSamplesPerSubj)).toEqual([3, 4, 10]);
+  expect(data.find(p => p.nSamplesPerSubj === n)?.dEfficiencyPct).toBe(efficiency);
 });

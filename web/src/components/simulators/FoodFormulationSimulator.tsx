@@ -151,9 +151,9 @@ export const FoodFormulationSimulator: React.FC = () => {
               </div>
               <div className="h-60 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={res.scenarios} margin={{ top: 14, right: 20, left: 0, bottom: 5 }}>
+                  <BarChart data={res.scenarios.map((sc, i) => ({ ...sc, scenario: i === 0 ? t('空腹 FFP', 'Fasted FFP') : tabletLabels[i - 1] }))} margin={{ top: 14, right: 20, left: 0, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="scenario" fontSize={10} />
+                    <XAxis dataKey="scenario" interval={0} fontSize={10} />
                     <YAxis unit="×" fontSize={11} />
                     <Tooltip formatter={formatRatio} />
                     <ReferenceLine

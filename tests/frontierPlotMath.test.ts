@@ -1,12 +1,19 @@
 import { createElement, type FC } from 'react';
+import katex from 'katex';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import { LanguageContext } from '../web/src/i18n';
 import type { PlotMathProps } from '../web/src/components/PlotMath';
 import { SimulatorPresetProvider, type SimulatorPresetParams } from '../web/src/components/simulators/SimulatorPresetContext';
-import { LocalPbbmIvptSimulator } from '../web/src/components/simulators/AdvancedPmxSimulatorsPack';
-import { PulmonaryOipPbbmSimulator } from '../web/src/components/simulators/FrontierPmxSimulatorsPack';
-import { FihSadMadEscalationSimulator } from '../web/src/components/simulators/FihFrontierSimulatorsPack';
+import {
+  JointBiomarkerSurvivalSimulator, LocalPbbmIvptSimulator, PbpkTdiAutoInductionSimulator, PopPkGofDiagnosticsSimulator,
+} from '../web/src/components/simulators/AdvancedPmxSimulatorsPack';
+import {
+  McpModDoseFindingSimulator, NeonatalOntogenySimulator, PulmonaryOipPbbmSimulator, VaccinePersistenceSimulator,
+} from '../web/src/components/simulators/FrontierPmxSimulatorsPack';
+import {
+  FihSadMadEscalationSimulator, FihSafetyMistSimulator, FihStartingDoseSimulator, HumanPkPredictionSimulator,
+} from '../web/src/components/simulators/FihFrontierSimulatorsPack';
 import {
   evaluatePopPkGofDiagnostics, simulateJointBiomarkerSurvival,
   simulateLocalPbbmIvptVbe, simulatePbpkTdiAutoInduction,
@@ -30,6 +37,10 @@ it('reproduces both standardized residuals for a slow metabolizer after the lag'
   };
   const individual = concentration(0.36 * Math.exp(eta)), population = concentration(0.36);
   const sd = Math.hypot(0.5, 0.12 * individual);
+  // The positive lag baseline 0.25 rounds to 0.3 on the IPRED axis.
+  const early = result.cwresVsTime.filter(p => p.time_hr === 0.5);
+  expect(early).toHaveLength(40);
+  expect(early.every(p => p.ipred === 0.3)).toBe(true);
   const sample = result.cwresVsTime[2];
   expect(sample.time_hr).toBe(2.5);
   expect(sample.ipred).toBeCloseTo(individual, 1);
@@ -78,6 +89,10 @@ it('allows viscosity to shift both the peak and time scale independently of the 
   const ratio = 2 ** -0.52 * 1.2 ** 0.85 * Math.exp(12 / 14 * (1 - 2 ** -0.2));
   expect(out.fluxCurve[4].rldFlux_ngCm2Hr).toBeCloseTo(ref, 1);
   expect(out.fluxCurve[4].testFlux_ngCm2Hr).toBeCloseTo(ref * ratio, 1);
+  // The area of q(t,p) over all time is e × p. This gives mass/area, not dermal AUC.
+  const massRatio = 2 ** -0.12 * 1.2 ** 0.85;
+  expect(out.aucDermisGmr).toBeCloseTo(2 ** -0.26 * 1.2 ** 0.85, 3);
+  expect(out.aucDermisGmr).not.toBeCloseTo(massRatio, 2);
   const larger = simulateLocalPbbmIvptVbe({ ...input, nDonorsPerArm: 48 });
   expect(larger.fluxCurve).toEqual(out.fluxCurve);
   expect(larger.aucCiHigh).toBeLessThan(out.aucCiHigh);
@@ -106,11 +121,25 @@ it('combines maturation fractions before rounding and applies body size only to 
   expect(simulateNeonatalOntogeny({ ...input, bodyWeight_kg: 4 }).maturationCurve).toEqual(out.maturationCurve);
 });
 
+it('uses the GFR midpoint only for the renal route and evaluates off-grid ages directly', () => {
+  const input = { postmenstrualAge_wk: 47.7, bodyWeight_kg: 5, fractionRenal: 1,
+    proposedDose_mgKg: 15, dosingInterval_hr: 12 };
+  const renal = simulateNeonatalOntogeny(input);
+  const mixed = simulateNeonatalOntogeny({ ...input, fractionRenal: 0.4 });
+  expect(renal.combinedMaturationPct).toBe(50);
+  expect(mixed.combinedMaturationPct).toBeGreaterThan(50);
+  const cl = 3 * (5 / 70) ** 0.75;
+  expect(renal.predictedAuc24_mgHrL).toBeCloseTo(150 / cl, 1);
+  expect(renal.recommendedDose_mgKg).toBeCloseTo(525 * cl / 10, 1);
+});
+
 it('adds the booster before the reading and uses separate protection thresholds on a log10 scale', () => {
   const { series } = simulateVaccinePersistence({ peakTiterRatioVsConv: 2, llpcFraction: 0.2,
     slpcHalfLife_days: 60, llpcHalfLife_days: 720, variantFoldDrop: 4, boosterMonth: 12 });
   const titer = (0.8 / 64 + 0.2 / Math.sqrt(2) + 1.6) / 2;
   const protection = (c: number) => 100 / (1 + (c / titer) ** (3 / Math.LN10));
+  const before = (0.8 * 2 ** (-11 / 2) + 0.2 * 2 ** (-11 / 24)) / 2;
+  expect(series[11].effTiter).toBeCloseTo(before, 3);
   expect(series[12].effTiter).toBeCloseTo(titer, 3);
   expect(series[12].veInfectionPct).toBeCloseTo(protection(0.202), 1);
   expect(series[12].veSeverePct).toBeCloseTo(protection(0.030), 1);
@@ -139,6 +168,10 @@ it('converts all four starting-dose bars to mg before selecting the modality com
   // 1200 mg HED, and 2 nM × 500 Da = 1 µg/L over 240 L cleared.
   expect(out.bars.map(b => b.dose_mg)).toEqual([60, 200, 0.72, 0.24]);
   expect(out.recommendedStartDose_mg).toBe(0.24);
+  const unadjusted = evaluateFihStartingDose({ modalityMode: 'HIGH_RISK_BIOLOGIC', toxSpecies: 'DOG',
+    noaelOrStd10_mgKg: 37, safetyFactor: 20, humanEc20_nM: 4, humanVsToxAffinityRatio: 1,
+    predHumanCl_Lhr: 10, mw_Da: 500 });
+  expect(unadjusted.bars.map(b => b.dose_mg)).toEqual([60, 200, 1.44, 0.48]);
 });
 
 it('separates allometry and monkey scaling from the two well-stirred liver bars', () => {
@@ -166,19 +199,45 @@ it('plots hERG in folds and both metabolite measures in percent', () => {
   expect(out.mistTriggered).toBe(true);
 });
 
-// Inspect the panel separately so an existing label or metric cannot satisfy these assertions.
+// Inspect the disclosure independently of the metric tiles and chart legends.
+const capture = vi.hoisted(() => vi.fn((_props: PlotMathProps) => null));
 vi.mock('../web/src/components/PlotMath', () => ({
-  PlotMath: ({ example }: PlotMathProps) => createElement('output', { id: 'plot-example' }, example),
+  PlotMath: (props: PlotMathProps) => capture(props),
 }));
 
-it.each(['zh', 'en'] as const)('updates %s examples only for inputs that affect the displayed quantities', value => {
-  function example(component: FC, params: SimulatorPresetParams) {
-    const simulator = createElement(SimulatorPresetProvider, { params, children: createElement(component) });
-    const html = renderToStaticMarkup(createElement(LanguageContext.Provider, { value }, simulator));
-    const output = html.match(/<output id="plot-example">([^<]*)<\/output>/)?.[1];
-    expect(output).toBeTruthy();
-    return output;
+function panel(component: FC, value: 'zh' | 'en', params: SimulatorPresetParams = {}) {
+  capture.mockClear();
+  const simulator = createElement(SimulatorPresetProvider, { params, children: createElement(component) });
+  renderToStaticMarkup(createElement(LanguageContext.Provider, { value }, simulator));
+  expect(capture).toHaveBeenCalledTimes(1);
+  return capture.mock.calls[0][0];
+}
+
+it('typesets the same equations with localized assumptions and current readouts across the 12 panels', () => {
+  for (const simulator of [
+    PopPkGofDiagnosticsSimulator, PbpkTdiAutoInductionSimulator, JointBiomarkerSurvivalSimulator, LocalPbbmIvptSimulator,
+    McpModDoseFindingSimulator, NeonatalOntogenySimulator, VaccinePersistenceSimulator, PulmonaryOipPbbmSimulator,
+    FihStartingDoseSimulator, HumanPkPredictionSimulator, FihSadMadEscalationSimulator, FihSafetyMistSimulator,
+  ]) {
+    const en = panel(simulator, 'en');
+    const zh = panel(simulator, 'zh');
+    expect(en.rows.map(r => r.latex)).toEqual(zh.rows.map(r => r.latex));
+    for (const { latex } of en.rows) {
+      expect(katex.renderToString(latex, { displayMode: true, throwOnError: true, strict: false })).toContain('katex');
+    }
+    const prose = (p: PlotMathProps) => [p.scope, p.example, ...p.rows.map(r => r.note)];
+    for (const line of prose(zh)) expect(line).toMatch(/\p{Script=Han}/u);
+    for (const line of prose(en)) expect(line).not.toMatch(/\p{Script=Han}|NaN|undefined/u);
   }
+});
+
+it.each(['zh', 'en'] as const)('updates %s examples only for inputs that affect the displayed quantities', value => {
+  const example = (component: FC, params: SimulatorPresetParams) => panel(component, value, params).example;
+  const safety = example(FihSafetyMistSimulator, { herg: 6, cmax: 2, fuH: 0.1, metPct: 10, metCov: 0.45 });
+  expect(safety).toMatch(/0\.2 µM.*30[ ×].*10%.*45%/);
+  expect(example(PbpkTdiAutoInductionSimulator, { kinact: 0, emaxInd: 0 })).toMatch(/100%.*100%.*1/);
+  const survival = example(JointBiomarkerSurvivalSimulator, { lmMo: 3 });
+  expect(example(JointBiomarkerSurvivalSimulator, { lmMo: 9 })).toBe(survival);
   const flux = example(LocalPbbmIvptSimulator, { donors: 12 });
   expect(example(LocalPbbmIvptSimulator, { donors: 48 })).toBe(flux);
   expect(example(LocalPbbmIvptSimulator, { kp: 0.004 })).not.toBe(flux);

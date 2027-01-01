@@ -15,7 +15,7 @@ import {
 } from 'recharts';
 import { RotateCcw } from 'lucide-react';
 import { simulateAdcMultiAnalyte } from '@web/engine/pkpdEngine';
-import { KpiCard, Slider } from './TceMabelSudSimulator';
+import { KpiCard, Slider, useDosePlot } from './TceMabelSudSimulator';
 
 const DEFAULT_ADC = {
   dose_mgKg: 5.4,
@@ -32,6 +32,7 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_ADC));
   const res = useMemo(() => simulateAdcMultiAnalyte(inp), [inp]);
+  const { plot, labelFormatter } = useDosePlot(res.series);
 
   return (
     <div className="space-y-4">
@@ -117,16 +118,16 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <LineChart data={plot} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="day" unit="d" fontSize={11} />
+                  <XAxis dataKey="day" type="number" domain={[0, 63]} unit="d" fontSize={11} />
                   <YAxis yAxisId="left" fontSize={11} label={{ value: t('ADC 与总抗体（µg/mL）', 'ADC / total Ab (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 10 }} />
                   <YAxis yAxisId="right" orientation="right" fontSize={11} label={{ value: t('游离载荷（ng/mL）', 'Free payload (ng/mL)'), angle: 90, position: 'insideRight', fontSize: 10 }} />
-                  <Tooltip labelFormatter={(d) => `Day ${d}`} />
+                  <Tooltip labelFormatter={labelFormatter} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line yAxisId="left" type="monotone" dataKey="totalAb_ugMl" name={t('总抗体（µg/mL）', 'Total antibody (µg/mL)')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
-                  <Line yAxisId="left" type="monotone" dataKey="adc_ugMl" name={t('完整 ADC（µg/mL）', 'Intact ADC (µg/mL)')} stroke="#006ec7" strokeWidth={2.2} dot={false} />
-                  <Line yAxisId="right" type="monotone" dataKey="payload_ngMl" name={t('游离载荷（ng/mL）', 'Free payload (ng/mL)')} stroke="#e11d48" strokeWidth={2.4} dot={false} />
+                  <Line yAxisId="left" type="linear" dataKey="totalAb_ugMl" name={t('总抗体（µg/mL）', 'Total antibody (µg/mL)')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
+                  <Line yAxisId="left" type="linear" dataKey="adc_ugMl" name={t('完整 ADC（µg/mL）', 'Intact ADC (µg/mL)')} stroke="#006ec7" strokeWidth={2.2} dot={false} />
+                  <Line yAxisId="right" type="linear" dataKey="payload_ngMl" name={t('游离载荷（ng/mL）', 'Free payload (ng/mL)')} stroke="#e11d48" strokeWidth={2.4} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -145,8 +146,12 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
                   latex: String.raw`\begin{aligned}q&=\mathrm{DAR}\frac{493}{150000}(k_{\rm dec}+0.35k_e)\\C_P&=\frac{1000Dq}{45}\frac{S(k_A)-S(k_P)}{k_P-k_A}\end{aligned}`,
                   note: t('游离载荷（ng/mL）来自脱偶联及 35% 的 ADC 消除途径。用分子量比换算质量，载荷分布容积为 45 L。', 'Free payload (ng/mL) comes from deconjugation and 35% of ADC elimination. The molecular weight ratio converts mass. Payload volume is 45 L.'),
                 },
+                {
+                  latex: String.raw`\begin{aligned}A&=\int_{42}^{63}C_P(t)\,dt\\ \operatorname{logit}p_{\rm neut}&=-2.6+0.042A\\ \operatorname{logit}p_{\rm ILD}&=-2.9+0.011C_{A,\max}+0.018A\end{aligned}`,
+                  note: t('A 为第 3 周期载荷 AUC（ng·天/mL），ADC 峰值以 µg/mL 计。中性粒细胞减少和 ILD 风险按题设系数计算，不能预测患者个体风险。', 'A is cycle 3 payload AUC (ng·d/mL). The ADC peak is in µg/mL. Neutropenia and ILD probabilities use illustrative coefficients and cannot predict individual risk.'),
+                },
               ]}
-              scope={t('线性叠加假设各速率恒定。图中每半天取点至第 63 天，可能错过连续时间峰值。', 'Linear superposition assumes constant rates. Half-day samples through day 63 can miss the continuous peak.')}
+              scope={t('线性叠加假设各速率恒定。静推时只有完整 ADC 和总抗体浓度跃升。图中每半天取点至第 63 天，可能错过连续时间峰值。', 'Linear superposition assumes constant rates. Only intact ADC and total antibody jump at each bolus. Half-day samples through day 63 can miss the continuous peak.')}
               example={t(`第 42.5 天，完整 ADC 为 ${res.series[85].adc_ugMl} µg/mL，总抗体为 ${res.series[85].totalAb_ugMl} µg/mL，载荷为 ${res.series[85].payload_ngMl} ng/mL。`, `On day 42.5, intact ADC is ${res.series[85].adc_ugMl} µg/mL, total antibody is ${res.series[85].totalAb_ugMl} µg/mL and payload is ${res.series[85].payload_ngMl} ng/mL.`)}
             />
           </div>

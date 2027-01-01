@@ -15,7 +15,7 @@ import {
 } from 'recharts';
 import { RotateCcw, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { simulateMabRegimenBridge } from '@web/engine/pkpdEngine';
-import { KpiCard, Slider } from './TceMabelSudSimulator';
+import { KpiCard, Slider, useDosePlot } from './TceMabelSudSimulator';
 
 const DEFAULT_MAB = {
   refDose_mg: 200,
@@ -36,6 +36,7 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_MAB));
   const res = useMemo(() => simulateMabRegimenBridge(inp), [inp]);
+  const { plot, labelFormatter } = useDosePlot(res.series);
   const refInterval = schedule(inp.refInterval_days);
   const testInterval = schedule(inp.testInterval_days);
   const refLabel = t(`参考 ${inp.refDose_mg} mg ${refInterval}`, `Reference ${inp.refDose_mg} mg ${refInterval}`);
@@ -135,14 +136,14 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
             <p className="mb-2 text-xs text-slate-600">{t('从首次给药开始逐日取样，第 168 天不再加入新剂量。曲线末段可能尚未达到周期稳态。', 'The daily series starts at the first dose. There is no dose on day 168. The profile may still be approaching periodic steady state.')}</p>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <LineChart data={plot} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="day" unit="d" fontSize={11} />
+                  <XAxis dataKey="day" type="number" domain={[0, 168]} unit="d" fontSize={11} />
                   <YAxis fontSize={11} label={{ value: t('血清浓度 (µg/mL)', 'Serum concentration (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 11 }} />
-                  <Tooltip formatter={(val: number, name: string) => [`${val} µg/mL`, name]} labelFormatter={(d) => `Day ${d}`} />
+                  <Tooltip formatter={(val: number, name: string) => [`${val} µg/mL`, name]} labelFormatter={labelFormatter} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="refConc_ugMl" name={refLabel} stroke="#64748b" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="testConc_ugMl" name={testLabel} stroke="#006ec7" strokeWidth={2.4} dot={false} />
+                  <Line type="linear" dataKey="refConc_ugMl" name={refLabel} stroke="#64748b" strokeWidth={2} dot={false} />
+                  <Line type="linear" dataKey="testConc_ugMl" name={testLabel} stroke="#006ec7" strokeWidth={2.4} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -159,7 +160,7 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
                 },
                 {
                   latex: String.raw`\begin{aligned}u_i&=t-i\tau,\quad i\ge0\\C(t)&=\frac{D}{V_1}\!\!\sum_{i\tau\le t,\,i\tau<168}\!\!\big[ae^{-\alpha u_i}+(1-a)e^{-\beta u_i}\big]\end{aligned}`,
-                  note: t('两组均从第 0 天开始，每隔 τ 天静推 D mg。叠加已给剂量得到中央室浓度（µg/mL），给药日取给药后值。', 'Each arm starts on day 0 with IV boluses of D mg every τ days. Sum prior and current doses for central concentration (µg/mL), sampled after dosing on dose days.'),
+                  note: t('两组均从第 0 天开始，每隔 τ 天静推 D mg。叠加已给剂量得到中央室浓度（µg/mL），重复给药日竖线连接给药前后值。', 'Each arm starts on day 0 with IV boluses of D mg every τ days. Sum prior and current doses for central concentration (µg/mL), with vertical jumps at repeat doses.'),
                 },
               ]}
               scope={t('线性二房室模型逐日取点，第 168 天不再给药。卡片另按无限次重复给药计算稳态。', 'This linear two-compartment model samples daily and omits a day 168 dose. Cards use indefinite repeat dosing for steady state.')}

@@ -138,11 +138,11 @@ const definitions = {
   },
   mbma_benchmark_pos: {
     dose: { min: 10, max: 250, step: 10, unit: 'mg' },
-    emax: { min: 40, max: 82, step: 2, unit: '%' },
+    emax: { min: 40, max: 82, step: 2, unit: '个百分点' },
     ed50: { min: 10, max: 100, step: 1, unit: 'mg' },
     soc: { min: 45, max: 80, step: 1, unit: '%' },
-    tpp: { min: 2, max: 15, step: 1, unit: '%' },
-    tau: { min: 1, max: 10, step: 0.5, unit: '%' },
+    tpp: { min: 2, max: 15, step: 1, unit: '个百分点' },
+    tau: { min: 1, max: 10, step: 0.5, unit: '个百分点' },
     nArm: { min: 60, max: 350, step: 10, unit: '人' },
   },
   mcp_mod_dose_finding: {

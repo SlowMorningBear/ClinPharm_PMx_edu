@@ -16,7 +16,7 @@ import {
   YAxis,
 } from 'recharts';
 import { RotateCcw, CheckCircle2, AlertTriangle } from 'lucide-react';
-import { evaluateCqtcWaiver, evaluateIchM12Ddi } from '@web/engine/pkpdEngine';
+import { evaluateCqtcWaiver, evaluateIchM12Ddi, hasValidCqtcCovariance } from '@web/engine/pkpdEngine';
 import { KpiCard, Slider } from './TceMabelSudSimulator';
 
 const DEFAULT_DDI = {
@@ -47,12 +47,13 @@ export const DdiCqtcLabSimulator: React.FC = () => {
   const [cqtcIn, setCqtcIn] = useState(() => preset.merge(DEFAULT_CQTC));
 
   const ddiRes = useMemo(() => evaluateIchM12Ddi(ddiIn), [ddiIn]);
-  const cqtcRes = useMemo(() => evaluateCqtcWaiver(cqtcIn), [cqtcIn]);
+  const cqtcRes = useMemo(() => hasValidCqtcCovariance(cqtcIn) ? evaluateCqtcWaiver(cqtcIn) : null, [cqtcIn]);
 
-  const belowLimit = cqtcRes.highExposureStatus === 'BELOW_10_MS';
+  const highExposure = Number((cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier).toFixed(1));
+  const belowLimit = cqtcRes?.highExposureStatus === 'BELOW_10_MS';
   const cqtcPlotData = useMemo(
     () =>
-      cqtcRes.curve.map((pt) => ({
+      cqtcRes?.curve.map((pt) => ({
         ...pt,
         ciBand: [pt.lower90_ms, pt.upper90_ms] as [number, number],
       })),
@@ -230,7 +231,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               {t('具备 ICH S7B 最佳实践“双阴性”包（hERG + 遥测）', 'Negative hERG and telemetry results under ICH S7B best practices')}
             </label>
 
-            <div role="status" aria-label={belowLimit ? t('高暴露 QTc 上限低于 10 ms', 'Upper QTc confidence limit <10 ms at high exposure') : t('高暴露 QTc 上限达到或超过 10 ms', 'Upper QTc confidence limit ≥10 ms at high exposure')}
+            {cqtcRes && <div role="status" aria-label={belowLimit ? t('高暴露 QTc 上限低于 10 ms', 'Upper QTc confidence limit <10 ms at high exposure') : t('高暴露 QTc 上限达到或超过 10 ms', 'Upper QTc confidence limit ≥10 ms at high exposure')}
               className={`rounded-lg border p-3 text-xs ${belowLimit
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
                 : 'border-rose-200 bg-rose-50 text-rose-900'}`}
@@ -248,9 +249,15 @@ export const DdiCqtcLabSimulator: React.FC = () => {
               {cqtcIn.hasNegativeS7bDoubleNegative && (
                 <p className="mt-1">{t('S7B 双阴性仅提供补充证据，不能单独决定 TQT 豁免。', 'Double-negative S7B data provide supporting evidence only. They cannot independently establish a TQT waiver.')}</p>
               )}
-            </div>
+            </div>}
           </div>
 
+          {!cqtcRes ? (
+            <p role="alert" className="text-sm text-rose-800 lg:col-span-8">
+              {t('协方差无效，无法计算置信区间。请检查预设或增大斜率标准误。', 'Invalid covariance. Check the preset or increase the slope SE before calculating an interval.')}
+              {' '}|{cqtcIn.covInterceptSlope}| &gt; {cqtcIn.seIntercept_ms} × {cqtcIn.seSlope_msPerNgMl}
+            </p>
+          ) : (
           <div className="space-y-4 lg:col-span-8">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <KpiCard
@@ -269,7 +276,7 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 label={t(`HCES (${cqtcIn.supratherapeuticMultiplier}×) 均值`, `HCES (${cqtcIn.supratherapeuticMultiplier}×) mean`)}
                 value={`${cqtcRes.predAtSupra_ms} ms`}
                 tone="indigo"
-                sub={t(`浓度 ${Math.round(cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier)} ng/mL`, `Concentration ${Math.round(cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier)} ng/mL`)}
+                sub={t(`浓度 ${highExposure} ng/mL`, `Concentration ${highExposure} ng/mL`)}
               />
               <KpiCard
                 label={t(`HCES (${cqtcIn.supratherapeuticMultiplier}×) 90% 上限`, `HCES (${cqtcIn.supratherapeuticMultiplier}×) upper 90% bound`)}
@@ -298,6 +305,10 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                       strokeDasharray="3 3"
                       label={{ value: '1× Cmax', fill: '#475569', fontSize: 10, position: 'insideBottomRight' }}
                     />
+                    {cqtcIn.supratherapeuticMultiplier > 1 && (
+                      <ReferenceLine x={highExposure} stroke="#0369a1" strokeDasharray="4 3"
+                        label={{ value: 'HCES', fill: '#0369a1', fontSize: 10, position: 'insideTopLeft' }} />
+                    )}
                     <Area type="monotone" dataKey="ciBand" name={t('逐点双侧 90% CI', 'Pointwise two-sided 90% CI')} fill="#bae0fd" stroke="none" fillOpacity={0.55} />
                     <Line type="monotone" dataKey="upper90_ms" name={t('90% CI 上限 (UB90)', 'Upper 90% bound (UB90)')} stroke="#0284c7" strokeDasharray="3 3" strokeWidth={1.8} dot={false} />
                     <Line type="monotone" dataKey="meanDdQtc_ms" name={t('ΔΔQTcF 预测均值', 'Predicted mean ΔΔQTcF')} stroke="#0b3f6e" strokeWidth={2.5} dot={false} />
@@ -313,14 +324,15 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                   },
                   {
                     latex: String.raw`\begin{aligned}V(C)&=\max(0,s_0^2+2Cq+C^2s_1^2)\\\mathrm{CI}_{90}(C)&=\mu(C)\pm\Phi^{-1}(0.95)\sqrt{V(C)}\end{aligned}`,
-                    note: t(`截距标准误 s₀ 为 ${cqtcIn.seIntercept_ms} ms，s₁ 为斜率标准误，协方差 q 为 ${cqtcIn.covInterceptSlope} ms²/(ng/mL)。阴影表示均值的逐点双侧 90% 置信区间，虚线为上限。`, `The intercept SE s₀ is ${cqtcIn.seIntercept_ms} ms, s₁ is the slope SE and covariance q is ${cqtcIn.covInterceptSlope} ms²/(ng/mL). Shading gives the pointwise two-sided 90% CI for the mean. The dashed curve is its upper limit.`),
+                    note: t(`截距标准误 s₀ 为 ${cqtcIn.seIntercept_ms} ms，s₁ 为斜率标准误，协方差 q 为 ${cqtcIn.covInterceptSlope} ms²/(ng/mL)。须满足 |q| ≤ s₀s₁。阴影表示均值的逐点双侧 90% 置信区间，虚线为上限。`, `The intercept SE s₀ is ${cqtcIn.seIntercept_ms} ms, s₁ is the slope SE and covariance q is ${cqtcIn.covInterceptSlope} ms²/(ng/mL). Require |q| ≤ s₀s₁. Shading gives the pointwise two-sided 90% CI for the mean. The dashed curve is its upper limit.`),
                   },
                 ]}
                 scope={t('假设线性关系并用正态近似。将高暴露上限与 10 ms 比较。S7B 结果不改变区间，不能据此单独判定豁免。', 'The linear model uses a normal approximation. Compare the high-exposure upper limit with 10 ms. S7B results leave the interval unchanged. This comparison alone cannot establish a waiver.')}
-                example={t(`高暴露为 ${Number((cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier).toFixed(1))} ng/mL 时，ΔΔQTcF 均值为 ${cqtcRes.predAtSupra_ms} ms，上限为 ${cqtcRes.upper90AtSupra_ms} ms。`, `At ${Number((cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier).toFixed(1))} ng/mL, mean ΔΔQTcF is ${cqtcRes.predAtSupra_ms} ms and its upper limit is ${cqtcRes.upper90AtSupra_ms} ms.`)}
+                example={t(`高暴露为 ${highExposure} ng/mL 时，ΔΔQTcF 均值为 ${cqtcRes.predAtSupra_ms} ms，上限为 ${cqtcRes.upper90AtSupra_ms} ms。`, `At ${highExposure} ng/mL, mean ΔΔQTcF is ${cqtcRes.predAtSupra_ms} ms and its upper limit is ${cqtcRes.upper90AtSupra_ms} ms.`)}
               />
             </div>
           </div>
+          )}
         </div>
       )}
     </div>

@@ -129,19 +129,19 @@ export const McpModDoseFindingSimulator: React.FC = () => {
             rows={[
               {
                 latex: String.raw`\begin{aligned}H(a,h)&=\frac{d^h}{a^h+d^h},\quad x=d/150\\U(c)&=\max(0,x-cx^2)\\\mu(d)/E&\in\{H(a,1),H(a,2.5),\\&\qquad 2.2U(0.55),d/300\}\end{aligned}`,
-                note: t('按按钮顺序选取均值函数。d 为剂量，a 为设定 ED50（mg）。效应尺度 E、均值 μ、标准差 σ 和目标 Δ 的单位均为分。', 'Choose the mean function in button order. Dose d and assumed ED50 a are in mg. Effect scale E, mean μ, SD σ and target Δ are in points.'),
+                note: t('折线图横轴为剂量 d（mg），纵轴为相对安慰剂的效应（分）。按按钮顺序选取均值 μ，前两种用 ED50 = a（mg）。效应尺度 E、标准差 σ 和目标 Δ 均以分计。', 'Plot effect versus placebo (points) against dose d (mg). Select mean μ in button order. Only the first two functions use ED50 a (mg). Effect scale E, SD σ and target Δ are in points.'),
               },
               {
                 latex: String.raw`\begin{aligned}f_j(d)&\in\{H(30,1),H(60,3),U(0.52),d/300\}\\c_j&=\frac{f_j-\bar f_j}{\|f_j-\bar f_j\|_2}\\T_j&=\frac{\sqrt N}{\sigma}c_j^\top\mu\\T_{\rm pair}&=\frac{\max_i(\mu_i-\mu_0)}{\sigma\sqrt{2/N}}\end{aligned}`,
-                note: t('四条候选曲线在 0、10、30、100、300 mg 处构成向量。每臂 N 人，条形图为标准化对比信号，成对信号另与 2.50 比较。T ≥ 2.18 的候选入选，若均未达标则仅显示最高者。', 'Evaluate each candidate at 0, 10, 30, 100 and 300 mg. Bars show standardized contrasts for N per arm. Compare the largest pairwise signal separately with 2.50. Keep candidates with T ≥ 2.18. If none qualify, display only the strongest.'),
+                note: t('四条候选曲线在 0、10、30、100、300 mg 处构成向量。每臂 N 人，横条表示有正负之分的标准化对比信号，最大成对信号（各剂量对安慰剂）另与 2.50 比较。T ≥ 2.18 的候选入选，若均未达标则仅显示最高者。', 'Evaluate each candidate at 0, 10, 30, 100 and 300 mg. Horizontal bars show standardized contrasts for N per arm. Compare the largest active–placebo signal separately with 2.50. Keep candidates with T ≥ 2.18. If none qualify, display only the strongest.'),
               },
               {
                 latex: String.raw`\begin{aligned}w_j&=\frac{e^{0.85(T_j-T_{\max})}}{\sum_{k\in S}e^{0.85(T_k-T_{\max})}}\\\hat\mu(d)&=\sum_{j\in S}w_j\,\frac{f_j^\top\mu}{f_j^\top f_j}f_j(d)\end{aligned}`,
                 note: t('在保留的集合 S 内，以零截距最小二乘估计振幅再加权。仅当有候选达标时，才从 2 到 300 mg 每隔 2 mg 查找预测值首次达到 Δ 的剂量。', 'For the retained set S, weight the zero-intercept least-squares fits. Only if a candidate qualifies, search 2 to 300 mg in 2 mg steps for the first prediction at or above Δ.'),
               },
             ]}
-            scope={t('比较假设均值与候选形状。信号和权重属于设计示例，不能推断统计显著性。', 'This design exercise compares assumed means with candidate shapes. The signals and weights do not establish statistical significance.')}
-            example={t(`100 mg 时，设定均值为 ${dose100.trueResponse}，预测为 ${dose100.modelAvgPred}，目标为 ${targetDelta}。`, `At 100 mg the assumed mean is ${dose100.trueResponse}, the prediction is ${dose100.modelAvgPred} and the target is ${targetDelta}.`)}
+            scope={t('假设各臂独立、等样本量且方差相同。信号来自设定均值，未经多重性校准，网格 MED 不能确证疗效。', 'Arms are independent with equal size and variance. Signals use assumed means without multiplicity calibration. The grid MED cannot establish efficacy.')}
+            example={t(`100 mg 时，设定均值为 ${dose100.trueResponse}，预测为 ${dose100.modelAvgPred}，目标为 ${targetDelta} 分。最大对比信号为 ${res.maxMcpTStat}。`, `At 100 mg the assumed mean is ${dose100.trueResponse}, the prediction is ${dose100.modelAvgPred} and the target is ${targetDelta} points. The largest contrast signal is ${res.maxMcpTStat}.`)}
           />
           <div className="grid gap-3 md:grid-cols-2">
             <div className="h-56 rounded-xl border border-slate-200 bg-white p-3">
@@ -150,10 +150,10 @@ export const McpModDoseFindingSimulator: React.FC = () => {
                 <LineChart data={res.doseCurve}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis type="number" domain={[0, 300]} dataKey="dose_mg" tick={{ fontSize: 10 }} unit="mg" />
-                  <YAxis tick={{ fontSize: 10 }} />
+                  <YAxis tick={{ fontSize: 10 }} unit={t('分', ' pt')} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 10 }} />
-                  <ReferenceLine y={targetDelta} stroke="#d97706" strokeDasharray="4 4" label={{ value: 'MED Δ', fontSize: 10, fill: '#b45309' }} />
+                  <ReferenceLine y={targetDelta} ifOverflow="extendDomain" stroke="#d97706" strokeDasharray="4 4" label={{ value: 'MED Δ', fontSize: 10, fill: '#b45309' }} />
                   <Line type="monotone" dataKey="trueResponse" name={t('设定均值', 'Assumed means')} stroke="#0f172a" strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="modelAvgPred" name={res.reachesReference ? t('模型平均预测', 'Model average') : t('单一候选', 'Single candidate')} stroke="#0284c7" strokeWidth={2.5} strokeDasharray="5 3" dot={false} />
                 </LineChart>
@@ -168,7 +168,7 @@ export const McpModDoseFindingSimulator: React.FC = () => {
                   <XAxis type="number" tick={{ fontSize: 10 }} />
                   <YAxis type="category" dataKey="name" tick={{ fontSize: 9 }} width={105} />
                   <Tooltip />
-                  <ReferenceLine x={res.contrastReference} stroke="#dc2626" strokeDasharray="3 3" />
+                  <ReferenceLine x={res.contrastReference} ifOverflow="extendDomain" stroke="#dc2626" strokeDasharray="3 3" />
                   <Bar dataKey="tStat" name={t('对比信号', 'Contrast signal')} fill="#0369a1" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -218,7 +218,7 @@ export const NeonatalOntogenySimulator: React.FC = () => {
           </div>
           <SliderRow label={t('月经后年龄（PMA，出生时胎龄加出生后年龄）', 'Postmenstrual age (PMA, gestational age at birth plus postnatal age)')} value={pmaWk} {...sliderDomains.neonatal_ontogeny_pbpk.pmaWk} onChange={setPmaWk} />
           <SliderRow label={t('新生儿/婴幼儿体重 WT', 'Neonatal/infant weight')} value={weightKg} {...sliderDomains.neonatal_ontogeny_pbpk.weightKg} onChange={setWeightKg} />
-          <SliderRow label={t('肾脏清除占比 f_renal', 'Renal clearance fraction f_renal')} value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
+          <SliderRow label={t('成人肾清除占比 f_renal', 'Adult renal clearance fraction f_renal')} value={fRenal} {...sliderDomains.neonatal_ontogeny_pbpk.fRenal} onChange={setFRenal} />
           <SliderRow label={t('每次给药剂量', 'Dose per administration')} value={doseMgKg} {...sliderDomains.neonatal_ontogeny_pbpk.doseMgKg} onChange={setDoseMgKg} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">{t('给药间隔 τ', 'Dosing interval τ')}</div>
@@ -269,14 +269,14 @@ export const NeonatalOntogenySimulator: React.FC = () => {
             rows={[
               {
                 latex: String.raw`\begin{aligned}R(p)&=\frac{p^{3.4}}{47.7^{3.4}+p^{3.4}}\\u&=\max(p-24,0.5)\\H(p)&=0.08+0.92\frac{u^{2.6}}{20.5^{2.6}+u^{2.6}}\\M(p)&=f_{\rm renal}R(p)+(1-f_{\rm renal})H(p)\end{aligned}`,
-                note: t('p 为月经后年龄（周）。肾小球滤过率、肝 CYP3A4 和综合成熟度分别绘为 100R、100H、100M。所选年龄标出计算位置，仅肾清除占比改变综合曲线。', 'p is postmenstrual age in weeks. Plot GFR, hepatic CYP3A4 and overall maturation as 100R, 100H and 100M percent. The age marker selects an evaluation point. Only the renal fraction changes the combined curve.'),
+                note: t('横轴为月经后年龄 p（周），纵轴为相对成人的成熟度（%）。47.7 周仅对应肾小球滤过率 R 达到 50%。H 为假设的 CYP3A4 成熟度。按成人清除途径占比加权得 M。', 'Plot maturation (% of adult) against postmenstrual age p (weeks). The 47.7-week midpoint applies only to GFR (R). H approximates CYP3A4 maturation. Adult clearance fractions weight R and H to give M.'),
               },
               {
-                latex: String.raw`\begin{aligned}CL&=6(W/70)^{0.75}M(p)\\AUC_{24}&=\frac{24DW}{\tau\max(CL,10^{-6})}\end{aligned}`,
-                note: t('体重 W（kg）、单次剂量 D（mg/kg）和间隔 τ（h）用于估算清除率（L/h）和稳态日暴露量（mg·h/L）。成人参照为 70 kg、15 mg/kg 每 8 h 一次，AUC₂₄ = 525。', 'Weight W (kg), dose D (mg/kg) and interval τ (h) determine clearance (L/h) and steady-state daily exposure (mg·h/L). The 70 kg reference receives 15 mg/kg every 8 h for an AUC₂₄ of 525.'),
+                latex: String.raw`\begin{aligned}CL&=6(W/70)^{0.75}M(p)\\AUC_{24}&=\frac{24DW}{\tau\max(CL,10^{-6})}\\D_{\rm match}&=\frac{525\,CL\,\tau}{24W}\end{aligned}`,
+                note: t('体重 W（kg）和 M 决定清除率（L/h）。用单次剂量 D（mg/kg）与间隔 τ（h）估算稳态日暴露。D_match 匹配 70 kg 成人每 8 h 给药 15 mg/kg 的 AUC₂₄（525 mg·h/L）。', 'Weight W (kg) and M determine clearance (L/h). Dose D (mg/kg) and interval τ (h) set the daily input. D_match targets the steady-state AUC₂₄ of 525 mg·h/L for a 70 kg adult receiving 15 mg/kg every 8 h.'),
               },
             ]}
-            scope={t('假设生物利用度为 1、线性清除，非肾清除均按 CYP3A4 成熟度缩放。连线仅连接 11 个年龄点，所选年龄单独计算。', 'Assumes full bioavailability, linear clearance and CYP3A4 maturation for all nonrenal clearance. Lines join 11 ages. The selected age is evaluated directly.')}
+            scope={t('假设生物利用度为 1、线性清除，非肾清除均按 CYP3A4 成熟度缩放。曲线连接 11 个年龄点，所选年龄单独计算。等暴露不能保证新生儿安全。', 'Assumes full bioavailability, linear clearance and CYP3A4 maturation for all nonrenal clearance. Lines connect 11 ages. The selected age is evaluated directly. Matching exposure cannot establish neonatal safety.')}
             example={t(`${pmaWk} 周时，肾、肝和综合成熟度分别为 ${res.fMatRenalPct}%、${res.fMatHepaticPct}% 和 ${res.combinedMaturationPct}%，AUC₂₄ 为 ${res.predictedAuc24_mgHrL} mg·h/L。`, `At ${pmaWk} weeks, renal, hepatic and overall maturation are ${res.fMatRenalPct}%, ${res.fMatHepaticPct}% and ${res.combinedMaturationPct}%. AUC₂₄ is ${res.predictedAuc24_mgHrL} mg·h/L.`)}
           />
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
@@ -286,12 +286,12 @@ export const NeonatalOntogenySimulator: React.FC = () => {
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.maturationCurve}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" domain={[26, 92]} dataKey="pma_wk" tick={{ fontSize: 10 }} unit="w" />
+                <XAxis type="number" domain={[26, 92]} dataKey="pma_wk" tick={{ fontSize: 10 }} unit={t('周', ' wk')} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} unit="%" />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <ReferenceLine x={pmaWk} stroke="#dc2626" strokeDasharray="3 3" label={{ value: t(`当前 ${pmaWk} 周`, `Current age ${pmaWk} wk`), fontSize: 10, fill: '#dc2626' }} />
-                <ReferenceLine x={47.7} stroke="#64748b" strokeDasharray="2 4" label={{ value: 'TM50=47.7w', fontSize: 9, fill: '#475569' }} />
+                <ReferenceLine x={pmaWk} stroke="#dc2626" strokeDasharray="3 3" label={{ value: t(`当前 ${pmaWk} 周`, `Current age ${pmaWk} wk`), position: pmaWk < 60 ? 'insideTopLeft' : 'insideTopRight', fontSize: 10, fill: '#dc2626' }} />
+                <ReferenceLine x={47.7} stroke="#64748b" strokeDasharray="2 4" label={{ value: 'GFR 50%', position: 'insideBottomRight', fontSize: 9, fill: '#475569' }} />
                 <Line type="monotone" dataKey="renalMatPct" name={t('肾小球滤过率成熟度（%）', 'GFR maturation (%)')} stroke="#0284c7" strokeWidth={2} />
                 <Line type="monotone" dataKey="hepaticMatPct" name={t('肝脏 CYP3A4 成熟度（%）', 'CYP3A4 maturation (%)')} stroke="#7c3aed" strokeWidth={2} />
                 <Line type="monotone" dataKey="combinedPct" name={t('综合成熟度（%）', 'Overall maturation (%)')} stroke="#059669" strokeWidth={2.5} />
@@ -339,12 +339,12 @@ export const VaccinePersistenceSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
-            {t('双指数抗体衰减 + Khoury 2021 CoP 保护模型', 'Biexponential antibody decay and Khoury 2021 correlate of protection')}
+            {t('双指数抗体衰减与保护力示例（参考 Khoury 2021）', 'Antibody decay and illustrative protection model (after Khoury 2021)')}
           </div>
           <SliderRow label={t('初免峰值滴度 (相对康复者)', 'Primary peak titer relative to convalescent mean')} value={peakTiter} {...sliderDomains.vaccine_immune_persistence.peakTiter} onChange={setPeakTiter} />
-          <SliderRow label={t('长寿浆细胞比例 f_LLPC', 'Long-lived plasma cell fraction')} value={llpcFrac} {...sliderDomains.vaccine_immune_persistence.llpcFrac} onChange={setLlpcFrac} />
-          <SliderRow label={t('短寿命浆母细胞半衰期', 'Short-lived plasmablast half-life')} value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
-          <SliderRow label={t('长寿命浆细胞半衰期', 'Long-lived plasma cell half-life')} value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
+          <SliderRow label={t('长寿命成分的峰值滴度占比 f_LLPC', 'Long-lived share of peak titer')} value={llpcFrac} {...sliderDomains.vaccine_immune_persistence.llpcFrac} onChange={setLlpcFrac} />
+          <SliderRow label={t('短寿命成分半衰期', 'Short component half-life')} value={slpcT12} {...sliderDomains.vaccine_immune_persistence.slpcT12} onChange={setSlpcT12} />
+          <SliderRow label={t('长寿命成分半衰期', 'Long component half-life')} value={llpcT12} {...sliderDomains.vaccine_immune_persistence.llpcT12} onChange={setLlpcT12} />
           <SliderRow label={t('变异株中和逃逸折损', 'Variant neutralization loss')} value={variantDrop} {...sliderDomains.vaccine_immune_persistence.variantDrop} onChange={setVariantDrop} />
           <div className="space-y-1">
             <div className="text-xs font-medium text-slate-700">{t('加强针接种时机', 'Booster timing')}</div>
@@ -395,7 +395,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             rows={[
               {
                 latex: String.raw`D(m,f)=(1-f)2^{-30m/h_s}+f\,2^{-30m/h_l}`,
-                note: t('从初免峰值起计，第 m 月按 30m 天计算。f 为长寿浆细胞比例，短、长寿成分的半衰期分别为 hₛ、hₗ（天，下限分别为 10 和 180 天）。', 'Month m is 30m days from the primary peak. f is the long-lived fraction. Short and long half-lives in days have respective floors of 10 and 180 days.'),
+                note: t('从初免峰值起计，第 m 月按 30m 天计算。f 为长寿命成分对初免峰值滴度的贡献比例，短、长寿成分的半衰期分别为 hₛ、hₗ（天，下限分别为 10 和 180 天）。', 'Month m is 30m days from the primary peak. f is the long-lived share of primary peak titer. Short and long half-lives in days have respective floors of 10 and 180 days.'),
               },
               {
                 latex: String.raw`\begin{aligned}f_b&=\min(0.55,1.5f)\\B_m&=\begin{cases}1.6D(m-b,f_b)&0<b\le m\\0&b=0\ \lor\ m<b\end{cases}\\T_m&=\frac{P[D(m,f)+B_m]}{\max(F,0.5)}\end{aligned}`,
@@ -406,7 +406,7 @@ export const VaccinePersistenceSimulator: React.FC = () => {
                 note: t('有效滴度为 c 时保护力为 50%。可检出感染取 c = 0.202，重症取 c = 0.030。', 'Protection is 50% at effective titer c. Use c = 0.202 for detectable infection and 0.030 for severe disease.'),
               },
             ]}
-            scope={t('假设抗体滴度与保护力的关系固定。加强效应瞬时出现，月度连线不代表逐日变化，达标点数也不等于持续月数。', 'The titer–protection link is fixed and boosting is instantaneous. Lines join monthly readings without modeling daily changes. Counts at or above the threshold do not measure duration.')}
+            scope={t('用单一滴度估计群体保护力，不能判定个人免疫状态。阶梯线保留每月读数至下个观测点。加强效应在加强月瞬时出现，达标点数不代表持续月数。', 'A single titer approximates population protection and cannot establish individual immunity. Steps hold each monthly reading until the next. Boosting is instantaneous. Counts at or above 50% do not measure duration.')}
             example={t(`第 12 月有效滴度为康复者均值的 ${res.series[12].effTiter} 倍，防感染和防重症保护力分别为 ${res.veInfectionMonth12Pct}% 和 ${res.veSevereMonth12Pct}%。`, `At month 12, effective titer is ${res.series[12].effTiter} times the convalescent mean. Protection is ${res.veInfectionMonth12Pct}% against infection and ${res.veSevereMonth12Pct}% against severe disease.`)}
           />
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
@@ -416,13 +416,13 @@ export const VaccinePersistenceSimulator: React.FC = () => {
             <ResponsiveContainer width="100%" height="90%">
               <LineChart data={res.series}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="month" tick={{ fontSize: 10 }} unit="m" />
+                <XAxis dataKey="month" tick={{ fontSize: 10 }} unit={t('月', ' mo')} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} unit="%" />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <ReferenceLine y={50} stroke="#dc2626" strokeDasharray="3 3" label={{ value: t('50% 演示线', '50% reference'), fontSize: 10, fill: '#dc2626' }} />
-                <Line type="monotone" dataKey="veInfectionPct" name={t('防感染保护力 VE%', 'VE against infection (%)')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
-                <Line type="monotone" dataKey="veSeverePct" name={t('防重症保护力 VE%', 'VE against severe disease (%)')} stroke="#059669" strokeWidth={2.5} dot={false} />
+                <Line type="stepAfter" dataKey="veInfectionPct" name={t('防感染保护力 VE%', 'VE against infection (%)')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
+                <Line type="stepAfter" dataKey="veSeverePct" name={t('防重症保护力 VE%', 'VE against severe disease (%)')} stroke="#059669" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -470,7 +470,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
           <div className="text-xs font-bold uppercase tracking-wider text-pharma-700">
             {t('经口吸入 OIP 肺部区域 PBBM & 活性炭阻断', 'Regional lung absorption and charcoal blockade after inhalation')}
           </div>
-          <SliderRow label={t('空气动力学粒径 MMAD', 'Mass median aerodynamic diameter (MMAD)')} value={mmad} {...sliderDomains.pulmonary_oip_pbbm.mmad} onChange={setMmad} />
+          <SliderRow label={t('质量中位空气动力学直径 MMAD', 'Mass median aerodynamic diameter (MMAD)')} value={mmad} {...sliderDomains.pulmonary_oip_pbbm.mmad} onChange={setMmad} />
           <SliderRow label={t('吸气峰流速 PIFR', 'Peak inspiratory flow rate')} value={pifr} {...sliderDomains.pulmonary_oip_pbbm.pifr} onChange={setPifr} />
           <SliderRow label={t('肺液溶出速率 k_diss', 'Dissolution in lung fluid k_diss')} value={kDiss} {...sliderDomains.pulmonary_oip_pbbm.kDiss} onChange={setKDiss} />
           <SliderRow label={t('中央气道纤毛清除 k_MCC', 'Central mucociliary clearance k_MCC')} value={kMcc} {...sliderDomains.pulmonary_oip_pbbm.kMcc} onChange={setKMcc} />
@@ -520,7 +520,7 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
             rows={[
               {
                 latex: String.raw`\begin{aligned}z&=d^2Q\\s&=\mathrm{clip}_{0.20}^{0.85}(0.25+0.55z/(z+950))\\l&=\max(0.05,0.92-s)\\c&=\mathrm{clip}_{0.22}^{0.82}(0.22+0.14(d-1.5))\end{aligned}`,
-                note: t('空气动力学粒径 d（μm）与吸气峰流速 Q（L/min）决定吞咽份额 s 和肺沉积份额 l。c 为肺沉积中中央气道所占比例。clip 将结果限制在上下界内。', 'MMAD d (μm) and peak inspiratory flow Q (L/min) determine swallowed and lung fractions s and l. c is the central share of lung deposition. The clip function limits values to the stated bounds.'),
+                note: t('MMAD d（μm）与吸气峰流速 Q（L/min）决定吞咽份额 s 和肺沉积份额 l，另有 8% 呼出。c 为肺沉积中的中央气道占比。clip 将结果限制在上下界内。', 'MMAD d (μm) and peak inspiratory flow Q (L/min) determine swallowed and lung fractions s and l, with 8% exhaled. c is the central share of lung deposition. The clip function limits values to the stated bounds.'),
               },
               {
                 latex: String.raw`\begin{aligned}(S_c,S_p,G)_0&=500(lc,l(1-c),s)\\\dot S_c&=-(k_d+k_m)S_c\\\dot S_p&=-k_dS_p\\\dot D_i&=k_d S_i-a_iD_i,\quad i=c,p\\\dot G&=k_mS_c-k_gG\end{aligned}`,
@@ -528,10 +528,10 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
               },
               {
                 latex: String.raw`\begin{aligned}\dot A&=a_cD_c+a_pD_p+F k_gG-(55/120)A\\(a_c,a_p,k_g)&=(1.8,3.2,1.0)\ \mathrm{h}^{-1}\\C&=1000A/120\end{aligned}`,
-                note: t('全身药量 A（µg）按清除率 55 L/h、分布容积 120 L 换算血浆浓度（pg/mL）。活性炭阻断时 F = 0，否则用口服生物利用度百分数除以 100。', 'Systemic mass A (µg) gives plasma concentration (pg/mL) with clearance 55 L/h and volume 120 L. Oral availability F is zero with charcoal or the entered percentage divided by 100 without charcoal.'),
+                note: t('全身药量 A（µg）除以分布容积 120 L 并换算得血浆浓度（pg/mL）。消除速率常数为 55 L/h 除以 120 L。活性炭阻断时 F = 0，否则用口服生物利用度百分数除以 100。', 'Divide systemic mass A (µg) by 120 L and convert to pg/mL for plasma concentration. Elimination rate constant = 55 L/h divided by 120 L. Oral availability F is zero with charcoal or the entered percentage divided by 100 without charcoal.'),
               },
             ]}
-            scope={t('沉积比例为经验估计。四阶龙格–库塔法每 0.01 h 更新药量和 AUC，每小时绘图，图上最高点可能低于计算峰值。', 'Deposition is empirical. Fourth-order Runge–Kutta steps of 0.01 h update masses and AUC. Hourly plot points may miss the calculated peak.')}
+            scope={t('沉积比例为经验估计。四阶龙格–库塔法每 0.01 h 更新药量和 AUC，每小时绘图，图上最高点可能低于计算峰值。两条线均为血浆浓度，无法直接推算局部等效性。', 'Deposition is empirical. Fourth-order Runge–Kutta steps of 0.01 h update masses and AUC. Hourly points may miss the peak. Both curves show plasma concentrations and cannot establish local equivalence.')}
             example={t(`吸入后 2 h，阻断和未阻断时的浓度分别为 ${hour2.blockedConc_pgML} 和 ${hour2.unblockedConc_pgML} pg/mL。`, `At 2 h, plasma concentration is ${hour2.blockedConc_pgML} pg/mL with charcoal and ${hour2.unblockedConc_pgML} pg/mL without.`)}
           />
           <div className="h-60 rounded-xl border border-slate-200 bg-white p-3">
@@ -545,8 +545,8 @@ export const PulmonaryOipPbbmSimulator: React.FC = () => {
                 <YAxis tick={{ fontSize: 10 }} unit=" pg/mL" />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
-                <Line type="monotone" dataKey="blockedConc_pgML" name={t('Charcoal-Block 纯肺部 PK', 'Pulmonary PK with charcoal')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
-                <Line type="monotone" dataKey="unblockedConc_pgML" name={t('未阻断总血浆 PK (含 GI)', 'Total PK including GI')} stroke="#d97706" strokeWidth={2} strokeDasharray="5 3" dot={false} />
+                <Line type="monotone" dataKey="blockedConc_pgML" name={t('阻断后血浆浓度（仅肺吸收）', 'Plasma with charcoal (lung input only)')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="unblockedConc_pgML" name={t('未阻断血浆浓度（肺和胃肠吸收）', 'Plasma without charcoal (lung and GI)')} stroke="#d97706" strokeWidth={2} strokeDasharray="5 3" dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

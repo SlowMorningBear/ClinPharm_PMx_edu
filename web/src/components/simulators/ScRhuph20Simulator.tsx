@@ -100,9 +100,9 @@ export const ScRhuph20Simulator: React.FC = () => {
             />
             <KpiCard
               label={t('本例非劣效界值', 'Exercise NI margin')}
-              value={res.passesCoPrimaryNi ? t('PASS (双达标)', 'PASS (both met)') : 'FAIL (<0.80)'}
+              value={res.passesCoPrimaryNi ? t('PASS (双达标)', 'PASS (both met)') : t('未达标', 'FAIL')}
               tone={res.passesCoPrimaryNi ? 'emerald' : 'rose'}
-              sub={t('Cavg & Ctrough 下限均 ≥0.80', 'Both lower bounds ≥0.80')}
+              sub={t('要求两项下限均 ≥0.80', 'Both lower limits must be ≥0.80')}
             />
             <KpiCard
               label={t('分析范围', 'Analysis scope')}

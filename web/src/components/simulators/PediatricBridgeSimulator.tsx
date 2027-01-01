@@ -120,7 +120,12 @@ export const PediatricBridgeSimulator: React.FC = () => {
                   <YAxis domain={[0, 260]} fontSize={11} />
                   <Tooltip
                     formatter={(val: number) => [`${val} µg/mL`, 'Cavg,ss']}
-                    labelFormatter={(wt) => t(`体重 ${wt} kg`, `Weight ${wt} kg`)}
+                    labelFormatter={(wt, items) => {
+                      const pt = items[0]?.payload;
+                      if (!pt) return `${wt} kg`;
+                      const status = pt.withinAdultBand ? t('窗内', 'In range') : t('窗外', 'Out of range');
+                      return `${wt} kg · ${pt.regimenLabel} · ${status}`;
+                    }}
                   />
                   <ReferenceArea y1={p5} y2={p95} fill="#dcfce7" fillOpacity={0.55} />
                   <ReferenceLine y={res.adultRefCavg_ugMl} stroke="#059669" strokeDasharray="4 4" label={{ value: t('成人参考值', 'Adult reference'), fill: '#047857', fontSize: 10 }} />

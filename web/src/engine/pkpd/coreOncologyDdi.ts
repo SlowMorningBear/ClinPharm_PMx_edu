@@ -299,6 +299,7 @@ export interface AdcTimePoint {
   adc_ugMl: number;
   totalAb_ugMl: number;
   payload_ngMl: number;
+  preDose?: { adc_ugMl: number; totalAb_ugMl: number };
 }
 
 export interface AdcResult {
@@ -354,8 +355,14 @@ export function simulateAdcMultiAnalyte(input: AdcInput): AdcResult {
       naked += dose_mg * kDec * (Math.exp(-kElTab * age) - remaining) / (kAdc - kElTab);
       payload += payloadScale * (remaining - Math.exp(-kElPay * age));
     }
+    // Preserve the left limit at repeat boluses before rounding either side.
+    const preDose = day === tau || day === 2 * tau ? {
+      adc_ugMl: Number(((adc - dose_mg) / vAdc_L).toFixed(2)),
+      totalAb_ugMl: Number(((adc - dose_mg + naked) / vAdc_L).toFixed(2)),
+    } : null;
     series.push({
       day,
+      ...(preDose && { preDose }),
       adc_ugMl: Number((adc / vAdc_L).toFixed(2)),
       totalAb_ugMl: Number(((adc + naked) / vAdc_L).toFixed(2)),
       payload_ngMl: Number(payload.toFixed(3)),
@@ -491,6 +498,7 @@ export interface MabBridgeResult {
     day: number;
     refConc_ugMl: number;
     testConc_ugMl: number;
+    preDose?: { refConc_ugMl: number; testConc_ugMl: number };
   }>;
 }
 
@@ -541,7 +549,8 @@ export function simulateMabRegimenBridge(input: MabBridgeInput): MabBridgeResult
         return sum + m.weight * Math.exp(-m.rate * age) * factor;
       }, 0);
     };
-    return { peak, trough, average, atDay };
+    const repeatJump = (day: number) => day > 0 && day < totalDays && day % tau === 0 ? jump : 0;
+    return { peak, trough, average, atDay, repeatJump };
   };
 
   const ref = sim2Cmt(input.refDose_mg, input.refInterval_days);
@@ -559,11 +568,15 @@ export function simulateMabRegimenBridge(input: MabBridgeInput): MabBridgeResult
     cmax: ratioCmaxPct <= 220,
   };
   const passesExposureMatch = matches.cavg && matches.ctrough && matches.cmax;
-  const series = Array.from({ length: totalDays + 1 }, (_, day) => ({
-    day,
-    refConc_ugMl: Number(ref.atDay(day).toFixed(2)),
-    testConc_ugMl: Number(test.atDay(day).toFixed(2)),
-  }));
+  const series = Array.from({ length: totalDays + 1 }, (_, day) => {
+    const a = ref.atDay(day), b = test.atDay(day);
+    const pair = (x: number, y: number) => ({
+      refConc_ugMl: Number(x.toFixed(2)),
+      testConc_ugMl: Number(y.toFixed(2)),
+    });
+    const da = ref.repeatJump(day), db = test.repeatJump(day);
+    return { day, ...pair(a, b), ...(da || db ? { preDose: pair(a - da, b - db) } : {}) };
+  });
   const metrics = (arm: typeof ref): MabBridgeMetrics => ({
     cmaxSs_ugMl: Number(arm.peak.toFixed(2)),
     ctroughSs_ugMl: Number(arm.trough.toFixed(2)),
@@ -650,17 +663,25 @@ export interface CqtcResult {
   }>;
 }
 
+// A two-coefficient covariance matrix must be positive semidefinite.
+// Allow for roundoff when the coefficient errors are perfectly correlated.
+export function hasValidCqtcCovariance(input: CqtcInput): boolean {
+  const { seIntercept_ms: s0, seSlope_msPerNgMl: s1, covInterceptSlope: q } = input;
+  return [s0, s1, q, s0 * s1].every(Number.isFinite) && s0 >= 0 && s1 >= 0 &&
+    Math.abs(q) <= s0 * s1 * (1 + 4 * Number.EPSILON);
+}
+
 export function evaluateCqtcWaiver(input: CqtcInput): CqtcResult {
+  if (!hasValidCqtcCovariance(input)) {
+    throw new RangeError('C-QTc requires nonnegative standard errors and |covariance| ≤ SE(intercept) × SE(slope)');
+  }
   const z95 = 1.6448536269514722; // Two-sided 90% CI => 95th percentile normal quantile
 
   const evalAt = (c: number) => {
     const mean = input.intercept_ms + input.slope_msPerNgMl * c;
-    const variance = Math.max(
-      0,
-      input.seIntercept_ms ** 2 +
-        c * c * input.seSlope_msPerNgMl ** 2 +
-        2 * c * input.covInterceptSlope
-    );
+    // Complete the square to avoid cancellation close to perfect anticorrelation.
+    const { seIntercept_ms: s0, seSlope_msPerNgMl: s1, covInterceptSlope: q } = input;
+    const variance = (s0 - c * s1) ** 2 + 2 * c * Math.max(0, s0 * s1 + q);
     const halfWidth = z95 * Math.sqrt(variance);
     return {
       mean,

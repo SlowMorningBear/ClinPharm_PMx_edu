@@ -136,7 +136,7 @@ export const TceMabelSudSimulator: React.FC = () => {
           <div className="space-y-4 lg:col-span-8">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <KpiCard
-                label={t('MABEL FIH 起始剂量', 'MABEL-based FIH starting dose')}
+                label={t('MABEL 换算剂量', 'MABEL dose estimate')}
                 value={`${mabelRes.mabelDose_ug} µg`}
                 tone="emerald"
                 sub={t('假设立即分布至中央室', 'Assumes immediate central distribution')}
@@ -145,7 +145,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 label={t('食蟹猴 NOAEL MRSD', 'MRSD from monkey NOAEL')}
                 value={`${mabelRes.noaelMrsd_ug.toLocaleString()} µg`}
                 tone="rose"
-                sub={`HED ${mabelRes.hed_mgKg} mg/kg ÷ SF`}
+                sub={`${mabelRes.hed_mgKg} mg/kg × ${mabelIn.bodyWeight_kg} kg ÷ ${mabelIn.safetyFactor} × 1000 µg/mg`}
               />
               <KpiCard
                 label={t('MRSD / MABEL 差距', 'MRSD/MABEL ratio')}
@@ -207,8 +207,12 @@ export const TceMabelSudSimulator: React.FC = () => {
                     latex: String.raw`\begin{aligned}B(C)&=\frac{C/K_T}{(1+C/K_T)(1+C/K_3)}\\C_*&=\sqrt{K_TK_3},\qquad I(C)=100\frac{B(C)}{B(C_*)}\end{aligned}`,
                     note: t('三聚体指数 I 以理论峰值的百分比表示。超过峰值浓度后，单靶点占有率仍上升，但三聚体指数下降。', 'The trimer index I is a percentage of its theoretical peak. Above the peak concentration, individual occupancies keep rising as the trimer index falls.'),
                   },
+                  {
+                    latex: String.raw`\begin{aligned}D_{\rm MABEL}&=C_{\rm EC10}\,MW\,V_1/F\\D_{\rm MRSD}&=\frac{1000\,W\,\mathrm{NOAEL}}{3.1\,SF}\end{aligned}`,
+                    note: t(`两剂量均用 µg。EC10（nM）与 MW（kDa）相乘得 µg/L，V₁ 为 ${mabelIn.v1_L} L。猴 NOAEL（mg/kg）除以 3.1 得 HED，体重 W 为 ${mabelIn.bodyWeight_kg} kg，安全系数 SF 为 ${mabelIn.safetyFactor}。`, `Both doses are in µg. EC10 (nM) times MW (kDa) gives µg/L. V₁ is ${mabelIn.v1_L} L. Divide monkey NOAEL (mg/kg) by 3.1 for HED. W is ${mabelIn.bodyWeight_kg} kg and SF is ${mabelIn.safetyFactor}.`),
+                  },
                 ]}
-                scope={t('这是平衡结合示意图，未模拟时间过程或实际突触数。分子量、生物利用度和 NOAEL 仅用于剂量换算。', 'This equilibrium model omits time courses and does not count synapses. Molecular weight, bioavailability and NOAEL enter only the dose calculations.')}
+                scope={t('这是平衡结合示意图，未模拟时间过程或实际突触数。剂量换算假设即时分布，不能据此确定首次人体试验起始剂量。', 'This equilibrium model omits time courses and does not count synapses. Dose conversions assume instantaneous distribution and cannot determine a first-in-human starting dose.')}
                 example={t(`当两个解离常数为 ${mabelIn.kdTumor_nM} 与 ${mabelIn.kdCd3_nM} nM 时，三聚体指数在 ${mabelRes.optimalTrimerConc_nM} nM 达峰。MABEL 浓度为 ${mabelIn.mabelConc_nM} nM。`, `With dissociation constants of ${mabelIn.kdTumor_nM} and ${mabelIn.kdCd3_nM} nM, the index peaks at ${mabelRes.optimalTrimerConc_nM} nM. MABEL is at ${mabelIn.mabelConc_nM} nM.`)}
               />
             </div>
@@ -260,7 +264,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                 {t('IL-6 峰值相对降幅', 'Relative reduction in peak IL-6')} {sudRes.peakReductionPct}%
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                {t('比较 21 天内的 IL-6 峰值。以起始即用全剂量时的峰值为基准，降幅为正表示阶梯给药时峰值较低，为负表示较高。第 0 天首次给药，达到目标剂量后每 7 天给药一次。第 21 天取给药前值。峰值按 0.05 天的步长计算，图中每 0.2 天取点。该比较无法预测临床 CRS 风险。', 'Compare IL-6 peaks over 21 days. A positive reduction means a lower peak with step-up dosing than with immediate full dosing. A negative value means a higher peak. Dosing begins on day 0 and continues weekly once the target dose is reached. Day 21 is predose. Peaks use a 0.05-day grid and the plot uses 0.2-day intervals. These results cannot predict clinical CRS risk.')}
+                {t('比较 21 天内的 IL-6 峰值。以起始即用全剂量时的峰值为基准，降幅为正表示阶梯给药时峰值较低，为负表示较高。第 0 天首次给药，达到目标剂量后每 7 天给药一次。第 21 天不再加入新剂量。峰值按 0.05 天的步长计算，图中每 0.2 天取点。该比较无法预测临床 CRS 风险。', 'Compare IL-6 peaks over 21 days. A positive reduction means a lower peak with step-up dosing than with immediate full dosing. A negative value means a higher peak. Dosing begins on day 0 and continues weekly once the target dose is reached. No new dose is added on day 21. Peaks use a 0.05-day grid and the plot uses 0.2-day intervals. These results cannot predict clinical CRS risk.')}
               </p>
             </div>
           </div>
@@ -297,9 +301,9 @@ export const TceMabelSudSimulator: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis dataKey="day" unit="d" fontSize={11} />
                     <YAxis fontSize={11} label={{ value: 'IL-6 (pg/mL)', angle: -90, position: 'insideLeft', fontSize: 11 }} />
-                    <Tooltip formatter={(val: number, name: string) => [`${val} pg/mL`, name]} labelFormatter={(d) => `Day ${d}`} />
+                    <Tooltip formatter={(val: number, name: string) => [`${val} pg/mL`, name]} labelFormatter={(d) => t(`第 ${d} 天`, `Day ${d}`)} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <ReferenceLine y={500} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: t('教学参考线', 'Teaching reference'), fill: '#d97706', fontSize: 10 }} />
+                    <ReferenceLine y={500} ifOverflow="extendDomain" stroke="#f59e0b" strokeDasharray="4 4" label={{ value: t('参考 500 pg/mL', 'Reference 500 pg/mL'), fill: '#d97706', fontSize: 10 }} />
                     <Area
                       type="monotone"
                       dataKey="il6Direct_pgMl"
@@ -333,7 +337,7 @@ export const TceMabelSudSimulator: React.FC = () => {
                     note: t('时间以天计。可反应比例 P 在刺激下消耗并缓慢恢复。两条线均显示 IL-6 浓度 I（pg/mL），其半衰期为 4 小时。', 'Time is in days. The responsive fraction P is depleted by stimulation and recovers slowly. Both lines show IL-6 concentration I (pg/mL) with a 4 h half-life.'),
                   },
                 ]}
-                scope={t(`直接组在第 0、7、14 天给全剂量。阶梯组在第 0、${sudIn.step2Day}、${sudIn.targetDay} 天分别给 ${sudIn.step1Dose_mg}、${sudIn.step2Dose_mg}、${sudIn.targetDose_mg} mg，随后每周维持至第 21 天前。四阶龙格–库塔步长为 0.05 天，图中每 0.2 天取点。500 pg/mL 仅供比较。`, `The direct arm receives full doses on days 0, 7 and 14. Step-up doses of ${sudIn.step1Dose_mg}, ${sudIn.step2Dose_mg} and ${sudIn.targetDose_mg} mg fall on days 0, ${sudIn.step2Day} and ${sudIn.targetDay}, then continue weekly before day 21. RK4 uses 0.05-day steps and the plot samples every 0.2 days. The 500 pg/mL line is illustrative.`)}
+                scope={t(`直接组在第 0、7、14 天给全剂量。阶梯组在第 0、${sudIn.step2Day}、${sudIn.targetDay} 天分别给 ${sudIn.step1Dose_mg}、${sudIn.step2Dose_mg}、${sudIn.targetDose_mg} mg，此后每 7 天给目标剂量，至第 21 天前。四阶龙格–库塔步长为 0.05 天，图中每 0.2 天取点。500 pg/mL 仅供比较。`, `The direct arm receives full doses on days 0, 7 and 14. Step-up doses of ${sudIn.step1Dose_mg}, ${sudIn.step2Dose_mg} and ${sudIn.targetDose_mg} mg fall on days 0, ${sudIn.step2Day} and ${sudIn.targetDay}, then repeat the target dose every 7 days before day 21. RK4 uses 0.05-day steps and the plot samples every 0.2 days. The 500 pg/mL line is illustrative.`)}
                 example={t(`目标剂量为 ${sudIn.targetDose_mg} mg 时，直接组与阶梯组的 IL-6 峰值分别为 ${sudRes.peakIl6Direct_pgMl} 和 ${sudRes.peakIl6Sud_pgMl} pg/mL。`, `At a target dose of ${sudIn.targetDose_mg} mg, peak IL-6 is ${sudRes.peakIl6Direct_pgMl} pg/mL with immediate full dosing and ${sudRes.peakIl6Sud_pgMl} pg/mL with step-up dosing.`)}
               />
             </div>
@@ -345,6 +349,20 @@ export const TceMabelSudSimulator: React.FC = () => {
 };
 
 export { Slider };
+
+// Preserve the regular engine grid while drawing any bolus as a vertical
+// segment. Only fields listed in preDose can jump at this instant.
+export function useDosePlot<T extends { day: number; preDose?: object }>(series: T[]) {
+  const t = useText();
+  const plot = useMemo(() => series.flatMap(p => p.preDose
+    ? [{ ...p, ...p.preDose, before: true }, p] : [p]), [series]);
+  const labelFormatter = (day: number, items: { payload?: { preDose?: object; before?: boolean } }[]) => {
+    const pt = items[0]?.payload;
+    const phase = !pt?.preDose ? '' : pt.before ? t(' · 给药前', ' · Predose') : t(' · 给药后', ' · Postdose');
+    return t(`第 ${day} 天${phase}`, `Day ${day}${phase}`);
+  };
+  return { plot, labelFormatter };
+}
 
 export const KpiCard: React.FC<{
   label: string;

@@ -5,7 +5,7 @@ import type { SimulatorType } from '@library/schema/schemas';
 // The chart remains usable even before the optional equation typesetter loads.
 const Formula = lazy(() => import('./MathFormula').then(({ PlotEquation }) => ({ default: PlotEquation })));
 type PlotId = SimulatorType | 'clinic' | 'progress' | 'campaign-scaling' | 'campaign-exposure'
-  | 'campaign-diagnostics' | 'campaign-dose';
+  | 'campaign-planning' | 'campaign-diagnostics' | 'campaign-dose';
 
 export interface PlotMathProps {
   model: PlotId;

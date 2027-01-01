@@ -31,6 +31,9 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_ALPHA));
   const res = useMemo(() => simulateAlphaTatRecoil(inp), [inp]);
 
+  const organs = [t('肾脏', 'Kidneys'), t('唾液腺', 'Salivary'), t('肿瘤', 'Tumor')];
+  const bars = res.organComparison.map((row, i) => ({ ...row, organ: organs[i] }));
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
@@ -111,14 +114,16 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={res.organComparison} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <BarChart data={bars} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="organ" fontSize={11} />
                   <YAxis fontSize={11} />
-                  <Tooltip />
+                  <Tooltip formatter={(v: number) => `${v} Gy(RBE)`}
+                    labelFormatter={(organ, items) => `${organ} · ${items[0]?.payload?.total_SvEq} Gy(RBE)`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine
-                    y={23}
+                    y={23} ifOverflow="extendDomain"
+                    label={{ value: t('肾脏 23', 'Renal 23'), position: 'insideRight', fontSize: 10, fill: '#b91c1c' }}
                     stroke="#dc2626"
                     strokeDasharray="4 4"
                   />
@@ -136,7 +141,11 @@ export const AlphaTatRecoilSimulator: React.FC = () => {
                 },
                 {
                   latex: String.raw`\begin{aligned}D_{\rm kidney}&=W(0.11+0.14r)\\D_{\rm salivary}&=W(0.44+0.04)\\D_{\rm tumor}&=1.15W(1-0.25r)\end{aligned}`,
-                  note: t('系数单位为 Gy/MBq。肾脏与唾液腺分别堆叠母核和子体剂量。肿瘤仅计扣除损失后的净值，单位均为 Gy(RBE)。', 'Coefficients are in Gy/MBq. Kidney and salivary bars stack parent and daughter doses. Tumor shows only the net dose after recoil loss. All bars use Gy(RBE).'),
+                  note: t('系数单位为 Gy/MBq。肾脏与唾液腺分别堆叠母核和子体剂量。肿瘤仅计扣除损失后的净值。分项与总量分别舍入，单位均为 Gy(RBE)。', 'Coefficients are in Gy/MBq. Kidney and salivary bars stack parent and daughter doses. Tumor shows only the net dose after recoil loss. Components and totals are rounded separately in Gy(RBE).'),
+                },
+                {
+                  latex: String.raw`p_{\rm dry}=\min\!\left(0.98,\frac{1}{1+e^{-0.12(D_{\rm salivary}-32)}}\right)`,
+                  note: t('重度口干概率仅取决于唾液腺加权剂量，题设上限为 98%。此曲线不能预测个体风险。', 'Severe xerostomia probability depends only on weighted salivary dose and is capped at 98% in this exercise. This curve cannot predict individual risk.'),
                 },
               ]}
               scope={t('各周期线性相加，所有组织共用一个 RBE，未模拟修复。23 Gy(RBE) 仅为肾脏比较线。', 'Cycles add linearly with one RBE across tissues and no repair. The 23 Gy(RBE) line is a renal comparison only.')}

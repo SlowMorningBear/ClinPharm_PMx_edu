@@ -21,6 +21,7 @@ export interface CnsAriaResult {
     day: number;
     conc_ugMl: number;
     amyloidPlaquePct: number;
+    preDose?: { conc_ugMl: number };
   }>;
 }
 
@@ -88,6 +89,9 @@ export function simulateCnsAriaScBridge(input: CnsAriaInput): CnsAriaResult {
       day,
       conc_ugMl: Number(conc.toFixed(1)),
       amyloidPlaquePct: Number(plaque.toFixed(1)),
+      ...(!isSc && day > 0 && day < totalDays && day % tau === 0 && {
+        preDose: { conc_ugMl: Number((conc - jump).toFixed(1)) },
+      }),
     });
   }
 
@@ -121,6 +125,7 @@ export interface SirnaResult {
   series: Array<{
     day: number;
     plasmaConc_ngMl: number;
+    preDose?: { plasmaConc_ngMl: number; hepaticRiscPct: number };
     hepaticRiscPct: number; // 100 = loading from 284 mg at unit uptake, not occupancy
     ldlChangePct: number;
   }>;
@@ -196,6 +201,12 @@ export function simulateSirnaPkPd(input: SirnaInput): SirnaResult {
       series.push({
         day: Number(day.toFixed(1)),
         plasmaConc_ngMl: Number(plasma.toFixed(1)),
+        ...(day > 0 && doseStepSet.has(s) && {
+          preDose: {
+            plasmaConc_ngMl: Number(Math.max(0, plasma - plasmaCmax_ngMl).toFixed(1)),
+            hepaticRiscPct: Number((risc - riscLoadPerDose).toFixed(1)),
+          },
+        }),
         hepaticRiscPct: Number(risc.toFixed(1)),
         ldlChangePct: Number((-redPct).toFixed(1)),
       });
@@ -508,7 +519,7 @@ export function evaluateOrganImpairmentLabeling(
   }
   // Hepatic + Renal impairment scenarios illustrating why FDA evaluates UNBOUND exposure!
   const scenarios = [
-    { group: 'Normal (eGFR ≥90 / CP-A-)', renalRetain: 1.0, hepaticRetain: 1.0, fuRatio: 1.0 },
+    { group: 'Reference (eGFR ≥90, normal liver function)', renalRetain: 1.0, hepaticRetain: 1.0, fuRatio: 1.0 },
     { group: 'Mild RI (eGFR 60–89)', renalRetain: 0.72, hepaticRetain: 1.0, fuRatio: 1.05 },
     { group: 'Moderate RI (eGFR 30–59)', renalRetain: 0.45, hepaticRetain: 0.95, fuRatio: 1.15 },
     { group: 'Severe RI (eGFR 15–29)', renalRetain: 0.22, hepaticRetain: 0.88, fuRatio: input.fuImpaired / input.fuNormal },

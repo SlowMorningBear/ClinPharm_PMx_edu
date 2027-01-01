@@ -1,5 +1,5 @@
 import { getStage2ShockInfo, getStage4CmcCrisisCopy, getStage4ExtraCrisisCopy, getStage6ModalityPillarCopy,
-  type CampaignAsset, STAGE3_RULES } from './campaignEngine';
+  type CampaignAsset, STAGE3_RULES, PHASE3_RULES } from './campaignEngine';
 import { runCampaign, type CampaignAction, type CampaignConfig } from './campaignRun';
 import { pick, type Language } from '../i18n';
 
@@ -166,6 +166,9 @@ export function comparePlans(config: CampaignConfig, actions: CampaignAction[], 
 
 // Independent planning assumptions never enter the campaign record.
 export function doseSlope(asset: CampaignAsset, count: number) {
+  if (!Number.isInteger(count) || count < 2 || count > asset.sadMadData.points.length) {
+    throw new RangeError('Choose at least two available dose levels.');
+  }
   const points = asset.sadMadData.points.slice(0, count);
   const xs = points.map(p => Math.log(p.aucLinearExpected / 100));
   const ys = points.map(p => Math.log(p.aucObserved));
@@ -175,10 +178,24 @@ export function doseSlope(asset: CampaignAsset, count: number) {
   return xs.reduce((s, x, i) => s + (x - xBar) * (ys[i] - yBar), 0) /
     xs.reduce((s, x) => s + (x - xBar) ** 2, 0);
 }
-export const cohortDays = (n: number, review: number, assay: number) =>
-  ({ serial: n * (review + assay), parallel: n * Math.max(review, assay) });
+export const cohortDays = (n: number, review: number, assay: number, sampleDay = 0) => {
+  if (!Number.isFinite(sampleDay) || sampleDay < 0 || sampleDay > review) {
+    throw new RangeError('Samples must be available within the observation window.');
+  }
+  return { serial: n * (review + assay), parallel: n * Math.max(review, sampleDay + assay) };
+};
 export const blqThreshold = (n: number) => Math.ceil(n * STAGE3_RULES.blqPct / 100);
 export const supplyGap = (weeks: number, bridge: number, release: number) => Math.max(0, bridge + release - weeks);
 export const accrualMonths = (n: number, sites: number, monthly: number) => Math.ceil(n / (sites * monthly));
 export const unboundRatio = (aucRatio: number, fuRef: number, fuTest: number) => aucRatio * fuTest / fuRef;
 export const responseHours = (a: number, b: number, qc: number) => Math.max(a, b) + qc;
+
+export function displayPct(pct: number | null): string {
+  if (pct == null || !Number.isFinite(pct)) return '—';
+  const rounded = Number(pct.toFixed(2));
+  // Keep just-missed targets distinguishable from exact equality.
+  for (const edge of [PHASE3_RULES.targetPct, PHASE3_RULES.comparatorPct]) {
+    if (rounded === edge && pct !== edge) return `${pct < edge ? '<' : '>'}${edge}%`;
+  }
+  return `${rounded}%`;
+}

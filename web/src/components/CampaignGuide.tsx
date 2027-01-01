@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import { phase3Formula } from './CampaignMath';
+import { PlotMath } from './PlotMath';
+import type { SimulatorType } from '@library/schema/schemas';
 import { useLanguage, useText } from '../i18n';
-import { STAGE3_RULES, type CampaignAsset } from '../engine/campaignEngine';
+import { PHASE3_RULES, phase3AtSize, STAGE3_RULES, type CampaignAsset } from '../engine/campaignEngine';
 import { runCampaign, type CampaignAction, type CampaignConfig, type CampaignDrafts, type StageNumber } from '../engine/campaignRun';
 import { alternatives, comparePlans, type CampaignResult, cohortDays, doseSlope, blqThreshold, supplyGap,
-  accrualMonths, unboundRatio, responseHours } from '../engine/campaignExperiments';
+  accrualMonths, unboundRatio, responseHours, displayPct } from '../engine/campaignExperiments';
 
 type Step = StageNumber | 8;
 type Props = {
@@ -15,7 +18,12 @@ type Props = {
   apply?: (action: CampaignAction) => void;
 };
 
-function Rationale({ step }: { step: Step }) {
+function Rationale({ step, asset }: Pick<Props, 'step' | 'asset'>) {
+  const related: Partial<Record<Step, SimulatorType>> = {
+    1: asset.physics.archetype === 'CD3_TCE' ? 'tce_mabel_sud' : 'fih_starting_dose_translator',
+    2: 'fih_sad_mad_escalation', 3: 'poppk_gof_diagnostics', 4: 'doptimal_fim_design',
+    5: 'optimus_er_tradeoff', 6: 'organ_impairment_label', 7: 'ddi_cqtc_lab',
+  };
   const t = useText();
   const content = {
     1: [
@@ -48,7 +56,7 @@ function Rationale({ step }: { step: Step }) {
       t('核对给药中断、剂量下调及停药后如何收集终点。跨剂量随机比较有助于平衡预后因素。', 'Plan endpoint collection after interruptions, reductions and discontinuation. Randomization across doses helps balance prognostic factors.'),
       t('无缝设计可减少两期之间的等待，但应预先规定选组、期中决策和多重性控制。先看增加中心能否真正缩短入组。', 'A seamless design may shorten the gap between phases. Prespecify arm selection, interim decisions and multiplicity control. Check how much adding sites could shorten recruitment.'),
     ],
-6: [
+    6: [
       t('哪些证据会改变用药说明？', 'Which evidence could change the instructions for use?'),
       t('从清除途径、治疗窗和暴露与风险的关系出发。游离分数改变时，总暴露相近并不能保证游离暴露相近。对生物制品还要考虑免疫原性和靶点介导的清除。', 'Start with elimination pathways, the therapeutic window and the exposure–risk relationship. Similar total exposure can mask differences in unbound exposure. For biologics, also consider immunogenicity and target-mediated clearance.'),
       t('按药物类型确认相关分析物。检查肝肾功能分层、合并用药和心电图与浓度采集时间是否匹配。', 'Identify relevant analytes for the modality. Check organ function strata, concomitant medicines and the timing of ECGs relative to PK samples.'),
@@ -71,6 +79,10 @@ function Rationale({ step }: { step: Step }) {
     <h3 className="font-semibold text-slate-900">{content[0]}</h3>
     {[t('依据', 'Rationale'), t('临床操作', 'In practice'), t('工期', 'Timing')].map((label, i) =>
       <p key={i}><strong className="text-blue-800">{label}</strong> · {content[i + 1]}</p>)}
+    {related[step] && <a className="inline-block text-blue-700 underline" href={`#/sandbox/${related[step]}`}
+      target="_blank" rel="noreferrer">
+      {t('在新标签页试用相关模型（参数独立）', 'Explore the related model in a new tab with separate inputs')}
+    </a>}
   </article>;
 }
 
@@ -80,7 +92,7 @@ function Calculator({ stage, run }: { stage: StageNumber; run: CampaignResult })
   const controls: React.ReactNode[] = [];
   function range(label: string, min: number, max: number, initial: number, step = 1) {
     const i = controls.length;
-    const value = values[i] ?? initial;
+    const value = Math.min(max, Math.max(min, values[i] ?? initial));
     controls.push(<label key={i} className="block min-w-0">
       {label} <b className="text-blue-800">{value}</b>
       <input className="block w-full accent-blue-700" type="range" min={min} max={max} step={step}
@@ -94,21 +106,23 @@ function Calculator({ stage, run }: { stage: StageNumber; run: CampaignResult })
         const n = run.stage1!.cohortsNeeded;
         const s = range(t('安全观察（天）', 'Safety observation (days)'), 1, 42, 14);
         const a = range(t('检测周转（天）', 'Assay turnaround (days)'), 1, 28, 7);
-        const { serial, parallel } = cohortDays(n, s, a);
+        const d = range(t('观察开始至样本可检测（天）', 'Days until samples are ready'), 0, s, 0);
+        const { serial, parallel } = cohortDays(n, s, a, d);
         return [t('检测能否与安全观察并行？', 'Can the assay run during safety observation?'),
-          'T₁ = n × (s + a)     T₂ = n × max(s, a)',
+          'T₁ = n × (s + a)     T₂ = n × max(s, d + a)',
           t(`${n} 个队列依次开展，串行需 ${serial} 天，并行需 ${parallel} 天，最多节省 ${serial - parallel} 天。`, `For ${n} successive cohorts, sequential work takes ${serial} days. Overlap takes ${parallel} days, saving up to ${serial - parallel} days.`),
-          t('每个队列均假设样本可在观察开始时送检。s 为观察时间，a 为检测时间。两项均完成后再审查。未计入入组、审查与队列间隔。', 'Assume samples are available at the start of each observation period s. Assay turnaround a can overlap it. Both must finish before review. Recruitment, review and gaps between cohorts are excluded.')];
+          t('s 为规定的安全观察期。d 包括采样和运输，样本就绪后才开始检测 a。两项均完成后再审查。未计入入组、审查与队列间隔。', 'Keep the full observation period s. Allow d days for collection and transit before the assay starts. Testing takes a days. Both must finish before review. Recruitment, review and gaps between cohorts are excluded.')];
       }
       case 2: {
         const k = range(t('从最低剂量起纳入的点数', 'Points included from the lowest dose'), 3, 5, 5);
         const slope = doseSlope(run.asset, k);
+        const full = doseSlope(run.asset, 5);
         return [t('拟合剂量与暴露的关系', 'Fit the dose–exposure relationship'),
           'β̂ = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²     AUC(2D) / AUC(D) = 2^β̂',
-          t(`拟合斜率为 ${slope.toFixed(3)}。剂量翻倍时，模型预测 AUC 变为原来的 ${(2 ** slope).toFixed(2)} 倍。`, `Fitted slope ${slope.toFixed(3)}. Doubling the dose gives a predicted AUC ratio of ${(2 ** slope).toFixed(2)}.`),
+          t(`全部 5 点斜率为 ${full.toFixed(3)}，当前 ${k} 点为 ${slope.toFixed(3)}。剂量翻倍时，模型预测 AUC 变为原来的 ${(2 ** slope).toFixed(2)} 倍。`, `Slope with all five points ${full.toFixed(3)}. With ${k} points it is ${slope.toFixed(3)}. Doubling the dose gives a predicted AUC ratio of ${(2 ** slope).toFixed(2)}.`),
           t('x 为名义剂量倍数的自然对数，y 为图中模拟 AUC 的自然对数。含截距的等权回归仅用于考察敏感性。不能通过剔除数据点来证明剂量正比性。', 'Use natural logs of nominal dose multiples (x) and simulated AUC (y). This equally weighted fit includes an intercept. Varying the dose range explores sensitivity. Dropping points cannot establish proportionality.')];
       }
-case 3: {
+      case 3: {
         const { blqCount: b, observationCount: n } = run.stage3!;
         const limit = blqThreshold(n);
         const count = range(t('假设低于定量下限的记录数', 'Hypothetical BLQ count'), 0, n, b);
@@ -131,15 +145,28 @@ case 3: {
       }
       case 5: {
         const arm = run.stage5!.selectedArm;
-        const n = arm.recommendedPhase3N ?? 400;
-        const sites = range(t('同时开放的中心数', 'Sites open together'), 5, 120, 40, 5);
-        const rate = range(t('各中心每月随机入组人数', 'Randomizations per site per month'), 0.5, 5, 1, 0.5);
+        const { minTotalN, maxTotalN, step, targetPct } = PHASE3_RULES;
+        const n = range(t('总样本量 N', 'Total sample size N'), minTotalN, maxTotalN, arm.recommendedPhase3N ?? 400, step);
+        const sites = range(t('同时开放的中心数 S', 'Sites open together S'), 5, 120, 40, 5);
+        const rate = range(t('每中心每月入组人数 r', 'Randomizations per site per month r'), 0.5, 5, 1, 0.5);
         const months = accrualMonths(n, sites, rate);
-        return [t('入组需多少个月？', 'How long might recruitment take?'),
-          'M = ⌈N / (S × r)⌉',
-          t(`${arm.doseLabel} · ${arm.recommendedPhase3N ? '本局样本量' : '未找到达标样本量，仅假设'} N = ${n}。预计入组需 ${months} 个月。`,
-            `${arm.doseLabel} · ${arm.recommendedPhase3N ? 'Scenario sample size' : 'No qualifying sample size. Hypothetical'} N = ${n}. Recruitment takes about ${months} months.`),
-          t('总样本量 N 除以中心数 S 与各中心月入组率 r 的乘积，向上取整。假设入组率稳定且中心间无竞争，未计入启动、随访和数据库锁定。', 'Divide total N by the number of sites S times their monthly rate r and round up. Assume steady recruitment without competition. Exclude activation, follow-up and database lock.')];
+        const omega = run.evidenceState.effectiveUncertaintyOmegaPct;
+        const itt = arm.expectedIttPct!;
+        const { sePctPoints, powerPct, assurancePct } = phase3AtSize(itt, omega, n);
+        const meets = assurancePct >= targetPct;
+        const change = months - accrualMonths(400, sites, rate);
+        const delta = change > 0 ? `+${change}` : String(change);
+        const summary = t(`每组 ${n / 2} 人 · 入组 ${months} 个月（相对 N = 400 时变化 ${delta} 个月）。把握度 ${displayPct(powerPct)}，预测成功概率 ${displayPct(assurancePct)}，${meets ? '达到' : '未达到'} ${targetPct}% 目标。`,
+          `${n / 2} per arm · ${months} months to recruit (${delta} months vs. N = 400). Power ${displayPct(powerPct)}. Assurance ${displayPct(assurancePct)} ${meets ? 'meets' : 'falls short of'} the ${targetPct}% target.`);
+        const planning = <PlotMath model="campaign-planning" rows={[phase3Formula(t)]}
+          example={t(`${arm.doseLabel} · I ≈ ${displayPct(itt)}，ω = ${omega}%，N = ${n}，SE ≈ ${sePctPoints.toFixed(2)} 个百分点。`,
+            `${arm.doseLabel} · I ≈ ${displayPct(itt)}, ω = ${omega}%, N = ${n}, SE ≈ ${sePctPoints.toFixed(2)} percentage points.`)}
+          scope={t('把握度假定效应已知。预测成功概率还对独立正态效应不确定性取平均。增加样本量可以降低抽样误差，却无法消除这部分不确定性。仅用于规划练习。',
+            'Power assumes a fixed effect. Assurance averages over additional independent normal uncertainty in that effect. Increasing N reduces sampling error but leaves this uncertainty in place. Use for planning practice only.')} />;
+        return [t('扩大样本量能否抵消不确定性？', 'Can a larger trial offset uncertainty?'),
+          'M = ⌈N / (S × r)⌉', summary,
+          t('假设各中心同时开放，入组率稳定且无竞争。向上取整到月，未计入启动、随访和锁库。改变中心数只影响入组时间。',
+            'Assume simultaneous opening and steady recruitment without competition. Round up to whole months. Exclude startup, follow-up and database lock. Site count affects recruitment time only.'), planning];
       }
       case 6: {
         const ratio = range(t('总 AUC 比值', 'Total AUC ratio'), 0.5, 3, 1, 0.1);
@@ -163,7 +190,7 @@ case 3: {
       }
     }
   };
-  const [title, formula, answer, caveat] = calculate();
+  const [title, formula, answer, caveat, details] = calculate();
   return <div className="space-y-3">
     <h3 className="font-semibold text-slate-900">{title}</h3>
     <div className="grid gap-3 sm:grid-cols-3">{controls}</div>
@@ -172,6 +199,7 @@ case 3: {
       <output className="mt-1 block font-medium text-slate-900">{answer}</output>
     </div>
     <p>{caveat}</p>
+    {details}
     <button type="button" onClick={() => set({})} className="text-blue-700 underline">{t('重置试算参数', 'Reset inputs')}</button>
   </div>;
 }
@@ -332,7 +360,7 @@ export function CampaignGuide(props: Props) {
           {actions.map(a => <option key={a.stage} value={a.stage}>{a.stage} · {names[a.stage - 1]}</option>)}
         </select>
       </label>}
-      {mode === 'why' ? <Rationale step={step} /> : <>
+      {mode === 'why' ? <Rationale step={step} asset={props.asset} /> : <>
         <Experiment key={stage} {...props} stage={stage} mode={mode} />
         <p className="text-xs text-slate-600">{t('试算和比较不计分，也不会修改已锁定的决策。', 'These exercises leave scores and locked decisions unchanged.')}</p>
       </>}

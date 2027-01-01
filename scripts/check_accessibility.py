@@ -114,7 +114,7 @@ def lesson_keyboard(page, cdp, url):
       return range.getClientRects().length === 1 && el.scrollWidth <= el.clientWidth + 1;
     }'''), 'Cohort number wraps within the result card'
     figure = page.locator('figure').filter(has_text='虚线为 NOAEL 上限')
-    cap = page.get_by_role('slider', name='GLP NOAEL')
+    cap = page.get_by_role('slider', name='NOAEL 情景暴露')
     initial_cap = cap.input_value()
     for key in ('End', 'Home'):
         cap.press(key)
@@ -126,7 +126,7 @@ def lesson_keyboard(page, cdp, url):
           return box.width > 0 && box.top >= chart.top && box.bottom <= chart.bottom
             && !line.closest('.recharts-reference-line').querySelector('text');
         }'''), 'Missing or overlapping NOAEL reference'
-    exact = page.get_by_role('spinbutton', name='GLP NOAEL')
+    exact = page.get_by_role('spinbutton', name='NOAEL 情景暴露')
     exact.fill(initial_cap)
     exact.press('Enter')
     assert cap.input_value() == initial_cap
