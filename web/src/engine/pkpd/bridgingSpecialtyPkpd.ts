@@ -542,6 +542,8 @@ export interface FcrnIggResult {
   day56IggReductionPct: number;
   timeAveragedReductionPct: number;
   series: Array<{ day: number; iggRemainingPct: number; fcrnOccupancyPct: number }>;
+  /** Two-day grid plus both sides of each dose. The original series stays postdose. */
+  plotSeries: FcrnIggResult['series'];
 }
 
 export function simulateFcrnIggQsp(input: FcrnIggInput): FcrnIggResult {
@@ -564,20 +566,27 @@ export function simulateFcrnIggQsp(input: FcrnIggInput): FcrnIggResult {
   let day56Red = 0;
   let areaRed = 0;
   const series: FcrnIggResult['series'] = [];
+  const plotSeries: FcrnIggResult['plotSeries'] = [];
+  const reading = (day: number) => ({
+    day,
+    iggRemainingPct: Number(igg.toFixed(1)),
+    fcrnOccupancyPct: Number((100 * drug / (ec50 + drug)).toFixed(1)),
+  });
 
   for (let s = 0; s <= steps; s++) {
     const day = s * dt;
-    if (doseSet.has(s)) drug += input.dose_mgKg * 2.5;
-    const occ = (100 * drug) / (ec50 + drug);
+    const isDose = doseSet.has(s);
+    if (isDose) {
+      plotSeries.push(reading(day));
+      drug += input.dose_mgKg * 2.5;
+    }
     minIgg = Math.min(minIgg, igg);
     if (s === 56 / dt) day56Red = 100 - igg;
 
-    if (s % 40 === 0) {
-      series.push({
-        day: Number(day.toFixed(1)),
-        iggRemainingPct: Number(igg.toFixed(1)),
-        fcrnOccupancyPct: Number(occ.toFixed(1)),
-      });
+    if (isDose || s % 40 === 0) {
+      const point = reading(day);
+      plotSeries.push(point);
+      if (s % 40 === 0) series.push(point);
     }
     if (s === steps) break;
     // Exact drug decay within each interval, fourth-order IgG propagation.
@@ -602,6 +611,7 @@ export function simulateFcrnIggQsp(input: FcrnIggInput): FcrnIggResult {
     day56IggReductionPct: Number(day56Red.toFixed(1)),
     timeAveragedReductionPct: Number((areaRed / totalDays).toFixed(1)),
     series,
+    plotSeries,
   };
 }
 

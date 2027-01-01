@@ -138,7 +138,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
             <div className="rounded-2xl border border-[#a8c7fa] bg-[#e8f0fe]/60 p-3">
               <div className="text-[11px] text-[#0b57d0]">{t('FIH 课堂比较值', 'FIH comparison value')}</div>
               <div className="mt-1 font-mono text-lg font-semibold text-[#041e49]">{res.recommendedStartDose_mg} mg</div>
-              <div className="text-[10px] text-[#1967d2] [overflow-wrap:anywhere]">{res.governingRule}</div>
+              <div className="text-[10px] text-[#1967d2] [overflow-wrap:anywhere]">{res.governingRule === 'EMA_MABEL_PHARMACOLOGY' ? t('药理情景', 'Pharmacology scenario') : res.governingRule === 'ICH_S9_STD10_HNSTD' ? t('肿瘤毒理情景', 'Oncology toxicology') : t('NOAEL 换算情景', 'NOAEL conversion')}</div>
             </div>
           </div>
 
@@ -147,19 +147,19 @@ export const FihStartingDoseSimulator: React.FC = () => {
             rows={[
               {
                 latex: String.raw`\begin{aligned}H&=60D\,K_m/37\\N&=H/\max(SF,1),\quad S=H/q\end{aligned}`,
-                note: t('动物剂量 D（mg/kg）换算为 60 kg 成人等效量 H（mg）。大鼠、犬、食蟹猴的 Km 分别为 6、20、12。NOAEL 情景 N 使用安全系数 SF。肿瘤情景 S 的除数 q 依物种而定，大鼠 STD10 取 10，非啮齿类 HNSTD 取 6。', 'Scale animal dose D (mg/kg) to the human equivalent H (mg) for 60 kg. Km is 6 for rat, 20 for dog and 12 for monkey. The NOAEL bar N uses safety factor SF. The oncology bar S uses divisor q of 10 for rat STD10 or 6 for nonrodent HNSTD.'),
+                note: t('动物剂量 D（mg/kg）换算为 60 kg 成人等效量 H（mg）。大鼠、犬、食蟹猴和成人的体表面积换算系数 Km 分别为 6、20、12 和 37 kg/m²。NOAEL 情景 N 使用安全系数 SF。肿瘤情景 S 的除数 q 依物种而定，大鼠 STD10 取 10，非啮齿类 HNSTD 取 6。', 'Scale animal dose D (mg/kg) to the human equivalent H (mg) for 60 kg. Body surface area factors Km (kg/m²) are 6 for rats, 20 for dogs, 12 for monkeys and 37 for adults. The NOAEL bar N uses safety factor SF. The oncology bar S uses divisor q of 10 for rat STD10 or 6 for nonrodent HNSTD.'),
               },
               {
                 latex: String.raw`\begin{aligned}C_*&=\frac{EC_{20}\,MW}{10^6\max(r,0.1)}\\M&=24\,CL\,C_*,\qquad P=3M\end{aligned}`,
-                note: t('人源 EC20（nM）按敏化比 r 和分子量 MW（Da）换算为 C*（mg/L）。乘以清除率（L/h）和 24 h 得到 MABEL 示例量 M（mg），第三根柱为其 3 倍。', 'Convert human EC20 (nM) to C* (mg/L) using sensitivity ratio r and molecular weight MW (Da). Multiplying by clearance (L/h) and 24 h gives the illustrative MABEL amount M (mg). The third bar shows three times M.'),
+                note: t('以人源 EC20（nM）除以假设敏化比 r，再按分子量 MW（Da）换算为 C*（mg/L）。若 EC20 已反映种属差异，取 r = 1，避免重复校正。第三、四柱依次为 3M 和 M（mg）。', 'Divide human EC20 (nM) by assumed sensitivity ratio r and use molecular weight MW (Da) to obtain C* (mg/L). Set r = 1 if EC20 already reflects species differences. Bars 3 and 4 show 3M and M (mg).'),
               },
               {
                 latex: String.raw`\begin{aligned}D_{\rm small}&=\begin{cases}P&M<N/4\\N&M\ge N/4\end{cases}\\D_{\rm onc}&=\begin{cases}\min(2M,S)&r\ge3\\S&r<3\end{cases}\\D_{\rm bio}&=\min(N,M)\end{aligned}`,
                 note: t('模式只决定比较值，依次为非肿瘤小分子、肿瘤和高风险生物制品，四根柱不随模式改变。', 'Mode selects the comparison value for a non-oncology small molecule, oncology drug or high-risk biologic. The four bars are independent of mode.'),
               },
             ]}
-            scope={t('同一数字用于比较不同毒理假设，实际毒理终点不可互换。药理情景忽略给药途径和生物利用度，不能用于选择人体起始剂量。', 'One input illustrates alternative toxicology assumptions. Actual endpoints are not interchangeable. The pharmacology example omits route and bioavailability and cannot establish a human starting dose.')}
-            example={t(`按当前输入，NOAEL 换算值为 ${res.noaelMrsd_mg} mg，MABEL 示例量为 ${res.mabelDose_mg} mg，所选模式的比较值为 ${res.recommendedStartDose_mg} mg。`, `The NOAEL estimate is ${res.noaelMrsd_mg} mg and the MABEL estimate is ${res.mabelDose_mg} mg. The selected mode gives ${res.recommendedStartDose_mg} mg.`)}
+            scope={t('毒理终点不可互换。M 仅为线性清除（CL，L/h）下维持 C* 达 24 h 所需补充量，忽略负荷量和生物利用度，不能确定 MABEL 或人体首剂。', 'Toxicology endpoints are distinct. M replaces the amount cleared in 24 h at constant C* and linear CL (L/h). It omits loading and bioavailability and cannot establish MABEL or a human starting dose.')}
+            example={t(`按当前输入，NOAEL 换算的 MRSD 为 ${res.noaelMrsd_mg} mg，药理示例量 M 为 ${res.mabelDose_mg} mg，所选模式的比较值为 ${res.recommendedStartDose_mg} mg。`, `The NOAEL-based MRSD is ${res.noaelMrsd_mg} mg and the pharmacology proxy M is ${res.mabelDose_mg} mg. The selected mode gives ${res.recommendedStartDose_mg} mg.`)}
           />
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
             <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('四个 FIH 剂量情景（mg）', 'Four first-in-human dose scenarios (mg)')}</div>
@@ -266,11 +266,11 @@ export const HumanPkPredictionSimulator: React.FC = () => {
               },
               {
                 latex: String.raw`\begin{aligned}I&=10^{-6}\times60\times216000\,c_{\rm int,u}\\H(I)&=\frac{90(0.15I)}{90+0.15I}\\CL_{\rm IVIVE}&=H(I),\quad CL_{\rm AO}=H(I(1+2.2x))\end{aligned}`,
-                note: t('肝细胞内在清除率（µL/min/10⁶ 个细胞）按 2160 亿个细胞换算为 I（L/h）。充分搅拌模型取肝血流 90 L/h、血液游离分数 0.15，AO 情景以 x 增大内在清除率。', 'Scale intrinsic clearance (µL/min per million hepatocytes) to I (L/h) using 216 billion cells. The well-stirred model assumes hepatic flow 90 L/h and unbound blood fraction 0.15. AO input x increases intrinsic clearance.'),
+                note: t('肝细胞内在清除率（µL/min/10⁶ 个细胞）按 2160 亿个细胞换算为 I（L/h）。充分搅拌模型取肝血流 90 L/h、血液游离分数 0.15，x 为醛氧化酶（AO）情景系数，不能解释为清除占比。', 'Scale intrinsic clearance (µL/min per million hepatocytes) to I (L/h) using 216 billion cells. The well-stirred model assumes hepatic flow 90 L/h and unbound blood fraction 0.15. The aldehyde oxidase (AO) scenario uses x as a scaling parameter, independent of any measured clearance fraction.'),
               },
             ]}
-            scope={t('仅 IVIVE 和 AO 两项限定为肝清除。各柱代表不同假设，柱间差异不能用作预测区间。', 'IVIVE and AO estimate hepatic clearance only. Differences between these scenarios do not define a prediction interval.')}
-            example={t(`朴素异速指数为 ${res.allometricExponentB}，RoE 预测为 ${res.roeCorrectedCl_Lhr} L/h，IVIVE 和 AO 情景分别为 ${res.naiveIviveCl_Lhr} 和 ${res.aoAdjustedTrueCl_Lhr} L/h。`, `The simple exponent is ${res.allometricExponentB}. RoE predicts ${res.roeCorrectedCl_Lhr} L/h, versus ${res.naiveIviveCl_Lhr} and ${res.aoAdjustedTrueCl_Lhr} L/h for IVIVE and AO.`)}
+            scope={t('仅 IVIVE 和 AO 两项限定为肝清除。猴法直接按血浆游离分数比缩放，适用于结合差异主导且低提取的假设情景。柱间差异不能用作预测区间。', 'IVIVE and AO estimate hepatic clearance only. Direct scaling by the plasma unbound fraction ratio assumes low extraction and binding-driven species differences. These scenarios do not define a prediction interval.')}
+            example={t(`b = ${res.allometricExponentB}。从左到右，朴素异速、RoE、猴法、IVIVE 和 AO 预测值依次为 ${res.simpleAllometryCl_Lhr}、${res.roeCorrectedCl_Lhr}、${res.cynoFuScaledCl_Lhr}、${res.naiveIviveCl_Lhr} 和 ${res.aoAdjustedTrueCl_Lhr} L/h。`, `With b = ${res.allometricExponentB}, the bars for simple allometry, RoE, monkey scaling, IVIVE and AO give ${res.simpleAllometryCl_Lhr}, ${res.roeCorrectedCl_Lhr}, ${res.cynoFuScaledCl_Lhr}, ${res.naiveIviveCl_Lhr} and ${res.aoAdjustedTrueCl_Lhr} L/h, respectively.`)}
           />
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
             <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('人清除率情景比较（L/h，IVIVE 仅估计肝清除）', 'Predicted human clearance (L/h). IVIVE estimates hepatic clearance only.')}</div>
@@ -328,7 +328,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            {t('FIH SAD/MAD 爬坡策略与幂模型非线性参数', 'FIH SAD/MAD escalation and dose nonlinearity')}
+            {t('FIH SAD/MAD 剂量递增策略与幂模型参数', 'FIH SAD/MAD escalation and dose nonlinearity')}
           </div>
           <div className="grid grid-cols-3 gap-1">
             {(
@@ -352,7 +352,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
           <SliderRow label={t('Cohort 1 起始剂量', 'Cohort 1 starting dose')} value={startDose} {...sliderDomains.fih_sad_mad_escalation.startDose} onChange={setStartDose} />
           <SliderRow label={t('剂量比例幂指数 β (1.0=线性)', 'Power exponent β (1.0 = linear)')} value={beta} {...sliderDomains.fih_sad_mad_escalation.beta} onChange={setBeta} />
           <SliderRow label={t('消除半衰期 t1/2', 'Elimination half-life t1/2')} value={halfLife} {...sliderDomains.fih_sad_mad_escalation.halfLife} onChange={setHalfLife} />
-          <SliderRow label={t('GLP NOAEL 暴露红线 Cap', 'GLP NOAEL exposure cap')} value={cap} {...sliderDomains.fih_sad_mad_escalation.cap} onChange={setCap} />
+          <SliderRow label={t('NOAEL 情景暴露红线 Cap', 'Illustrative NOAEL exposure cap')} value={cap} {...sliderDomains.fih_sad_mad_escalation.cap} onChange={setCap} />
           <div className="grid grid-cols-3 gap-1.5">
             {[12, 24, 168].map((t) => (
               <button
@@ -407,10 +407,10 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
               },
               {
                 latex: String.raw`\begin{aligned}k&=\ln(2)/\max(t_{1/2},1)\\R_{\rm ac}&=(1-e^{-k\tau})^{-1}\\A_{\rm SAD}&=1.8(D_j/1\,\mathrm{mg})^\beta\\A_{\rm MAD}&=A_{\rm SAD}R_{\rm ac}\end{aligned}`,
-                note: t('半衰期与给药间隔 τ 均以 h 计。首间隔和稳态间隔 AUC 单位为 µg·h/mL。按单指数消除累积，稳态 AUC 严格超过所选上限时标记超限。', 'Half-life and dosing interval τ are in h. First-interval and steady-state AUC are in µg·h/mL. Accumulation assumes monoexponential decay. A cohort exceeds the cap only when steady-state AUC is strictly above it.'),
+                note: t('半衰期与给药间隔 τ 均以 h 计。首间隔和稳态间隔 AUC 单位为 µg·h/mL。固定剂量下假设每次给药后均按同一单指数衰减并线性叠加。稳态间隔 AUC 严格超过所选上限时标记超限。', 'Half-life and dosing interval τ are in h. First-interval and steady-state AUC are in µg·h/mL. At each fixed dose, the model adds identical monoexponential profiles at intervals of τ. Flag only steady-state interval AUC strictly above the cap.'),
               },
             ]}
-            scope={t('幂模型固定各剂量的首间隔 AUC。改变 τ 会改变隐含的单次总暴露量，故不能据此推断同一药物调整间隔后的暴露或安全性。', 'The power model fixes first-interval AUC at each dose. Changing τ changes the implied total single-dose exposure, so the curves cannot predict exposure or safety after changing only the interval for one drug.')}
+            scope={t('β 描述剂量间的非比例性，不能预测时变清除。主图固定首间隔 AUC，改变 τ 会改变隐含的单次总暴露。仅 β = 1 时另列固定单次总暴露的对照。', 'β describes dose proportionality and cannot predict time-varying clearance. The plot fixes first-interval AUC, so changing τ changes implied total exposure. Only β = 1 includes a separate fixed-total reference.')}
             example={t(`第 4 队列 ${res.cohorts[3].dose_mg} mg，每 ${tau} h 给药一次，首间隔和稳态间隔 AUC 分别为 ${res.cohorts[3].sdAuc} 和 ${res.cohorts[3].madAucSs} µg·h/mL。`, `At ${res.cohorts[3].dose_mg} mg every ${tau} h in cohort 4, first-interval and steady-state AUC are ${res.cohorts[3].sdAuc} and ${res.cohorts[3].madAucSs} µg·h/mL.`)}
           />
           <figure className="flex h-64 flex-col rounded-2xl border border-[#dadce0] bg-white p-3">
@@ -481,7 +481,7 @@ export const FihSafetyMistSimulator: React.FC = () => {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 rounded-2xl border border-[#dadce0] bg-[#f8f9fa] p-4 lg:col-span-4">
           <div className="text-xs font-semibold text-[#1967d2]">
-            {t('Pre-IND hERG / 种属 fu 漂移 / FDA 2020 MIST 核查', 'Pre-IND hERG, species differences in fu and MIST (FDA 2020)')}
+            {t('hERG、种属游离分数与 MIST 教学筛查', 'hERG, interspecies binding and MIST screening exercise')}
           </div>
           <SliderRow label={t('体外 hERG IC50', 'In vitro hERG IC50')} value={herg} {...sliderDomains.fih_safety_margin_mist.herg} onChange={setHerg} />
           <SliderRow label={t('预测人治疗总 Cmax', 'Predicted human total therapeutic Cmax')} value={cmax} {...sliderDomains.fih_safety_margin_mist.cmax} onChange={setCmax} />
@@ -522,29 +522,38 @@ export const FihSafetyMistSimulator: React.FC = () => {
             rows={[
               {
                 latex: String.raw`\begin{aligned}C_{\max,u}&=C_{\max,\rm total}f_{u,h}\\M&=IC_{50}/\max(C_{\max,u},10^{-6})\\R_u&=f_{u,h}/\max(f_{u,\rm tox},10^{-4})\end{aligned}`,
-                note: t('总峰浓度、游离峰浓度与 hERG IC50 均以 µM 计。第一组柱比较边际 M 和 30 倍参考值。人和动物游离分数比单独显示，超过 2 倍时提示复核。', 'Total and unbound peak concentrations and hERG IC50 are in µM. The first bars compare margin M with 30-fold. The separate human/animal unbound fraction ratio triggers review above twofold.'),
+                note: t('总峰浓度、游离峰浓度与 hERG IC50 均以 µM 计。首图中 M 低于 30 倍时提示复核。人和动物游离分数比单独显示，超过 2 倍时提示复核。', 'Total and unbound peak concentrations and hERG IC50 are in µM. Margins M below 30-fold in the first plot trigger review. The separate human/animal unbound fraction ratio triggers review above twofold.'),
               },
               {
                 latex: String.raw`\begin{aligned}(y_1,y_2,y_3)&=(M,p,100r)\\(b_1,b_2,b_3)&=(30,10,50)\\\mathrm{MIST}_{\rm flag}&=(p\ge10)\land(r<0.5)\end{aligned}`,
-                note: t('蓝柱依次为边际倍数、人体代谢物占总药物相关暴露的百分比 p、动物/人代谢物暴露比 r 换算的百分比。灰柱为对应参考值。MIST 复核要求两个代谢物条件同时成立。', 'Blue bars show the margin, the metabolite share p of human drug-related exposure (%) and the animal/human metabolite exposure ratio r as a percentage. Gray bars show references. Both metabolite conditions must hold to trigger MIST review.'),
+                note: t('蓝柱依次为边际倍数、人体代谢物 AUC 占总药物相关 AUC 的百分比 p、同一代谢物的动物/人 AUC 比 r 换算的百分比。灰柱为对应参考值。本例同时满足两个代谢物条件才提示复核。', 'Blue bars show the margin, metabolite AUC as a percentage p of total human drug-related AUC and the animal/human AUC ratio r for the same metabolite expressed as a percentage. Gray bars show references. This exercise flags a metabolite only if both conditions hold.'),
               },
             ]}
-            scope={t('每组只与本组参考值比较，不能跨组比较倍数与百分比。课堂阈值不能确认临床安全性。', 'Compare each measure only with its own reference. Fold margins and percentages use different scales. These exercise thresholds cannot establish clinical safety.')}
+            scope={t('各指标与本组参考值比较。hERG 边际无法单独排除心律失常风险，动物覆盖比 0.5 也不是通用监管界限。', 'Compare each measure with its own reference. An hERG margin alone cannot exclude arrhythmia risk. The 0.5 coverage ratio applies only to this exercise.')}
             example={t(`人体游离峰浓度为 ${res.humanCmaxUnbound_uM} µM，hERG 边际为 ${res.hergSafetyMargin} 倍，人体代谢物占比为 ${metPct}%，动物覆盖率为 ${res.metrics[2].value}%。`, `Unbound human peak concentration is ${res.humanCmaxUnbound_uM} µM. The hERG margin is ${res.hergSafetyMargin}×, the human metabolite share is ${metPct}% and animal coverage is ${res.metrics[2].value}%.`)}
           />
-          <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('安全药理与 MIST 课堂阈值（倍数或百分比）', 'Safety pharmacology and MIST exercise thresholds (ratios or percentages)')}</div>
-            <ResponsiveContainer width="100%" height="90%">
-              <BarChart data={res.metrics}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
-                <XAxis dataKey="item" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 10 }} />
-                <Tooltip />
-                <Legend wrapperStyle={{ fontSize: 10 }} />
-                <Bar dataKey="value" name={t('当前输入或计算值', 'Input or estimate')} fill="#1a73e8" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="threshold" name={t('课堂比较阈值', 'Exercise threshold')} fill="#dadce0" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="grid gap-3 rounded-2xl border border-[#dadce0] bg-white p-3 sm:grid-cols-2">
+            {[
+              { unit: '×', data: [{ ...res.metrics[0], item: t('hERG 边际', 'hERG margin') }] },
+              { unit: '%', data: [
+                { ...res.metrics[1], item: t('人体代谢物占比', 'Metabolite share') },
+                { ...res.metrics[2], item: t('动物覆盖', 'Animal coverage') },
+              ] },
+            ].map(({ unit, data }) => (
+              <div key={unit} className="h-48 min-w-0">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={data} maxBarSize={48}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
+                    <XAxis dataKey="item" tick={{ fontSize: 10 }} interval={0} />
+                    <YAxis tick={{ fontSize: 10 }} unit={unit} />
+                    <Tooltip />
+                    <Legend wrapperStyle={{ fontSize: 10 }} />
+                    <Bar dataKey="value" unit={unit} name={t('当前值', 'Current')} fill="#1a73e8" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="threshold" unit={unit} name={t('课堂参考值', 'Reference')} fill="#dadce0" radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            ))}
           </div>
 
           <div className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">

@@ -111,7 +111,7 @@ function replay({ id, act3Quantitative: act }: CaseModule): [number[], number[]]
       }
       const low = input({ feRenal: 0.05 });
       const high = row('Moderate RI', input({ feRenal: 0.90 }));
-      return [['Normal', 'Mild RI', 'Moderate RI'].map(group => row(group, low).totalAucRatio),
+      return [['Reference', 'Mild RI', 'Moderate RI'].map(group => row(group, low).totalAucRatio),
         [row('Moderate RI', low).unboundAucRatio, high.totalAucRatio, high.unboundAucRatio]];
     }
     case 'C58': case 'C59': {

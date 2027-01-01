@@ -193,6 +193,14 @@ html[data-theme='dark'] .text-red-800 {
 html[data-theme='dark'] .recharts-cartesian-axis-tick-value {
   fill: var(--md-on-surface-variant);
 }
+/* Recharts keeps its tooltip mounted when the language or chart size changes.
+   Its default nowrap label can widen the whole page even while hidden. */
+.recharts-default-tooltip {
+  max-width: min(18rem, 42vw);
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
 .recharts-legend-item-text {
   color: var(--md-on-surface) !important;
 }

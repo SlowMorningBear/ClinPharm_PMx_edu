@@ -8,6 +8,7 @@ import {
   Legend,
   Line,
   LineChart,
+  ReferenceDot,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -93,7 +94,7 @@ export const AdaImpactSimulator: React.FC = () => {
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               )}
               {res.falseNegativeRiskAtWeek12
-                ? t(`存在药物干扰风险。W12 ADA− 参照谷浓 (${res.week12TroughAdaNeg_ugMl}) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`, `Possible drug interference. The week 12 ADA− reference trough (${res.week12TroughAdaNeg_ugMl} µg/mL) exceeds assay tolerance (${inp.assayDrugTolerance_ugMl} µg/mL).`)
+                ? t(`存在药物干扰风险。W12 ADA− 参照谷浓 (${res.week12TroughAdaNeg_ugMl} µg/mL) > 方法耐受性 (${inp.assayDrugTolerance_ugMl} µg/mL)`, `Possible drug interference. The week 12 ADA− reference trough (${res.week12TroughAdaNeg_ugMl} µg/mL) exceeds assay tolerance (${inp.assayDrugTolerance_ugMl} µg/mL).`)
                 : t(`W12 ADA− 参照谷浓未超过耐受性上限，仍需验证检测方法。`, 'The week 12 ADA− reference trough is within the tolerance limit. Assay validation is still needed.')}
             </div>
           </div>
@@ -118,9 +119,11 @@ export const AdaImpactSimulator: React.FC = () => {
                   <XAxis dataKey="week" unit="w" fontSize={11} />
                   <YAxis yAxisId="left" domain={[0, 70]} unit="%" fontSize={11} />
                   <YAxis yAxisId="right" orientation="right" fontSize={11} />
-                  <Tooltip labelFormatter={(w) => `Week ${w}`} />
+                  <Tooltip labelFormatter={(w) => t(`第 ${w} 周`, `Week ${w}`)} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine yAxisId="right" y={inp.assayDrugTolerance_ugMl} ifOverflow="extendDomain" stroke="#f59e0b" strokeDasharray="4 4" label={{ value: t('方法药物耐受线', 'Assay tolerance'), fill: '#d97706', fontSize: 10 }} />
+                  <ReferenceDot yAxisId="right" x={12} y={res.week12TroughAdaNeg_ugMl} ifOverflow="extendDomain"
+                    r={4} fill="#d97706" stroke="white" label={{ value: 'W12 ADA−', fontSize: 10, position: 'right' }} />
                   <Line yAxisId="left" type="monotone" dataKey="effectNegPct" name={t('ADA- 持久药效 (%)', 'ADA− effect (%)')} stroke="#059669" strokeWidth={2.2} dot={false} />
                   <Line yAxisId="left" type="monotone" dataKey="effectPosPct" name={inp.isNeutralizing ? t("ADA+/NAb+ 药效 (%)", 'ADA+/NAb+ effect (%)') : t("ADA+/NAb− 药效 (%)", 'ADA+/NAb− effect (%)')} stroke="#e11d48" strokeWidth={2.5} dot={false} />
                   <Line yAxisId="right" type="monotone" dataKey="troughPos_ugMl" name={t('ADA+ 血药谷浓 (µg/mL)', 'ADA+ trough (µg/mL)')} stroke="#6366f1" strokeDasharray="4 4" strokeWidth={1.8} dot={false} />
@@ -143,7 +146,7 @@ export const AdaImpactSimulator: React.FC = () => {
                   note: t('两组降幅 E（%）由给药前谷浓度 C（µg/mL）决定。仅 ADA+ 且有中和活性时 N 为 1，其余取 0。', 'Both reductions E (%) use predose trough C (µg/mL). N is 1 only for neutralizing ADA+, otherwise 0.'),
                 },
               ]}
-              scope={t('假设瞬时吸收。虚线耐受上限只用于比较第 12 周 ADA− 谷浓度，不能预测检测灵敏度。', 'Absorption is instantaneous. The assay limit screens the week 12 ADA− trough for interference and cannot predict assay sensitivity.')}
+              scope={t('假设瞬时吸收。橙点为第 12 周 ADA− 参照谷浓度，仅与橙色虚线耐受上限比较，不能预测检测灵敏度。', 'Absorption is instantaneous. The assay limit screens the week 12 ADA− trough (orange dot) for interference and cannot predict assay sensitivity.')}
               example={t(`第 52 周 ADA+ 谷浓度为 ${res.week52TroughAdaPos_ugMl} µg/mL，降幅为 ${res.week52BiomarkerRedPct}%。`, `At week 52, the ADA+ trough is ${res.week52TroughAdaPos_ugMl} µg/mL and the reduction is ${res.week52BiomarkerRedPct}%.`)}
             />
           </div>

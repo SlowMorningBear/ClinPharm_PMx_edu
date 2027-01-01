@@ -151,7 +151,7 @@
     "simulatorTitleZh": "肾排占比 fe 和游离分数 fu 对总暴露比与游离暴露比的影响",
     "simulatorPreset": {
       "labelZh": "CARD-112 肾排占比与游离分数对两种暴露比的影响",
-      "targetHintZh": "先看 Moderate RI 行中总暴露与游离暴露的差异。重置后比较两行 HI，核对重度游离分数滑块影响的是哪一行。",
+      "targetHintZh": "先看中度肾损害（R₂）行中总暴露与游离暴露的差异。重置后比较两个肝损害组，核对重度游离分数滑块影响的是哪一行。",
       "params": {
         "standardDose_mg": 100,
         "feRenal": 0.62,
@@ -171,30 +171,30 @@
           "simulatorType": "organ_impairment_label",
           "startZh": "载入本案参数，核对 fe,renal 为 0.62，上限为 2×。只读表格中缩放前的两列比值。",
           "stepsZh": [
-            "在 Moderate RI（eGFR 30–59）行，抄下 总药物 AUC 比 和 游离药物 AUC 比。用两者相除估计游离分数倍率。",
+            "在中度肾损害（R₂，eGFR 30–59）行，记录总 AUC 比和游离 AUC 比。用游离 AUC 比除以总 AUC 比，估算游离分数的变化倍数。",
             "把「肾脏原形排泄占比 fe,renal」移至 0.90，再读同一行。分别比较两列与 2× 的大小，说明本题用哪一列判断越界。"
           ],
           "checks": [
             {
-              "labelZh": "fe 为 0.62 时的 Moderate RI 总暴露比",
+              "labelZh": "fe 为 0.62 时的中度肾损害（R₂）总暴露比",
               "value": 1.56,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "fe 为 0.62 时的 Moderate RI 游离暴露比",
+              "labelZh": "fe 为 0.62 时的中度肾损害（R₂）游离暴露比",
               "value": 1.8,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "fe 为 0.90 时的 Moderate RI 总暴露比",
+              "labelZh": "fe 为 0.90 时的中度肾损害（R₂）总暴露比",
               "value": 2,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "fe 为 0.90 时的 Moderate RI 游离暴露比",
+              "labelZh": "fe 为 0.90 时的中度肾损害（R₂）游离暴露比",
               "value": 2.3,
               "tolerance": 0.005,
               "unit": "×"
@@ -215,42 +215,42 @@
           "simulatorType": "organ_impairment_label",
           "startZh": "载入本案参数，确认 fe,renal 为 0.62，fu,normal 为 0.05，fu,impaired 为 0.08。",
           "stepsZh": [
-            "分别记录 Moderate HI（Child-Pugh B）和 Severe HI（Child-Pugh C）两行的 总药物 AUC 比 与 游离药物 AUC 比。找出哪一行游离暴露比超过 2×。",
+            "分别记录中度肝损害（H₂，Child-Pugh B）和重度肝损害（H₃，Child-Pugh C）两行的总 AUC 比与游离 AUC 比。找出哪一行游离暴露比超过 2×。",
             "只把「重度肝/肾损游离分数 fu,impaired」降到 0.05。重读两行，检查总暴露比是否变化、哪一行的游离暴露比与总暴露比相等。"
           ],
           "checks": [
             {
-              "labelZh": "起点 Moderate HI 总暴露比",
+              "labelZh": "起点中度肝损害（H₂）总暴露比",
               "value": 1.23,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "起点 Moderate HI 游离暴露比",
+              "labelZh": "起点中度肝损害（H₂）游离暴露比",
               "value": 1.6,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "起点 Severe HI 总暴露比",
+              "labelZh": "起点重度肝损害（H₃）总暴露比",
               "value": 1.46,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "起点 Severe HI 游离暴露比",
+              "labelZh": "起点重度肝损害（H₃）游离暴露比",
               "value": 2.34,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "调整后 Moderate HI 游离暴露比",
+              "labelZh": "调整后中度肝损害（H₂）游离暴露比",
               "value": 1.6,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "调整后 Severe HI 游离暴露比",
+              "labelZh": "调整后重度肝损害（H₃）游离暴露比",
               "value": 1.46,
               "tolerance": 0.005,
               "unit": "×"

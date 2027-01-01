@@ -39,7 +39,7 @@ export const OptimusErSimulator: React.FC = () => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <span className="text-xs font-semibold text-slate-600">
-          {t('请从指标卡读取当前输入对应的结果。图中仅展示预设网格，当前输入可能落在两个刻度之间。', 'Use the cards for the selected dose. The chart samples a fixed grid and may skip doses between grid points.')}
+          {t('请从指标卡读取当前输入对应的结果。图中仅展示预设网格，竖线标出所选剂量。', 'Use the cards for the selected dose. The chart samples a fixed grid and the vertical line marks the selected dose.')}
         </span>
         <button
           onClick={() => setInp(preset.merge(DEFAULT_OPT))}
@@ -125,12 +125,12 @@ export const OptimusErSimulator: React.FC = () => {
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={res.curve} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <ComposedChart data={res.curve} margin={{ top: 20, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="dose_mg" unit="mg" fontSize={11} />
+                  <XAxis dataKey="dose_mg" type="number" domain={[0, 1020]} ticks={res.curve.map(p => p.dose_mg)} unit="mg" fontSize={11} />
                   <YAxis yAxisId="left" domain={[0, 80]} unit="%" fontSize={11} />
                   <YAxis yAxisId="right" orientation="right" domain={[0, 100]} fontSize={11} />
-                  <Tooltip />
+                  <Tooltip labelFormatter={dose => `${dose} mg`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine
                     yAxisId="left"
@@ -140,7 +140,7 @@ export const OptimusErSimulator: React.FC = () => {
                     strokeDasharray="4 4"
                     label={{ value: t(`当前 ${inp.selectedDose_mg}mg`, `Selected ${inp.selectedDose_mg} mg`), position: 'top', fill: '#006ec7', fontSize: 10 }}
                   />
-                  <Bar yAxisId="right" dataKey="auc_ugHrMl" name="AUCss (µg·h/mL)" fill="#cbd5e1" barSize={18} radius={[4, 4, 0, 0]} />
+                  <Bar yAxisId="right" dataKey="auc_ugHrMl" name="AUCss (µg·h/mL)" fill="#cbd5e1" maxBarSize={18} radius={[4, 4, 0, 0]} />
                   <Line yAxisId="left" type="monotone" dataKey="orrPct" name="ORR (%)" stroke="#059669" strokeWidth={2.5} dot={{ r: 3 }} />
                   <Line yAxisId="left" type="monotone" dataKey="grade3AePct" name={t('≥3 级不良事件（%）', 'Grade ≥3 adverse events (%)')} stroke="#e11d48" strokeWidth={2.5} dot={{ r: 3 }} />
                 </ComposedChart>
@@ -155,7 +155,7 @@ export const OptimusErSimulator: React.FC = () => {
                 },
                 {
                   latex: String.raw`\mathrm{ORR}=\frac{E_{\max}A^{1.5}}{EC_{50}^{1.5}+A^{1.5}}`,
-                  note: t(`最高缓解率设为 ${inp.emaxOrrPct}%。当 A 等于 EC₅₀ 时，缓解率达到上限的一半。`, `Maximum response is ${inp.emaxOrrPct}%. When A equals EC₅₀, the response rate reaches half that value.`),
+                  note: t(`Emax 为 ${inp.emaxOrrPct}%，A 等于 EC₅₀ 时达到其一半。口服 AUC 受限，缓解率平台低于 Emax。`, `Emax is ${inp.emaxOrrPct}%. ORR reaches half of Emax at A = EC₅₀. Saturable oral exposure limits the plateau to less than Emax.`),
                 },
                 {
                   latex: String.raw`\begin{aligned}z&=-2.6+0.022A+\beta_{\rm GI}D/100\\\mathrm{AE}_{\ge3}&=100/(1+e^{-z})\end{aligned}`,

@@ -15,7 +15,7 @@ import {
 } from 'recharts';
 import { RotateCcw } from 'lucide-react';
 import { simulateCnsAriaScBridge, type CnsAriaInput } from '@web/engine/pkpdEngine';
-import { KpiCard, Slider } from './TceMabelSudSimulator';
+import { KpiCard, Slider, useDosePlot } from './TceMabelSudSimulator';
 
 const DEFAULT_CNS: CnsAriaInput = {
   route: 'IV_Q2W',
@@ -30,6 +30,7 @@ export const CnsAriaScSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge(DEFAULT_CNS));
   const res = useMemo(() => simulateCnsAriaScBridge(inp), [inp]);
+  const { plot, labelFormatter } = useDosePlot(res.series);
 
   return (
     <div className="space-y-4">
@@ -140,15 +141,15 @@ export const CnsAriaScSimulator: React.FC = () => {
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={res.series} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
+                <LineChart data={plot} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="day" unit="d" fontSize={11} />
+                  <XAxis dataKey="day" type="number" domain={[0, 112]} unit="d" fontSize={11} />
                   <YAxis yAxisId="left" fontSize={11} label={{ value: t('血浆浓度 (µg/mL)', 'Plasma concentration (µg/mL)'), angle: -90, position: 'insideLeft', fontSize: 10 }} />
                   <YAxis yAxisId="right" orientation="right" domain={[40, 105]} unit="%" fontSize={11} />
-                  <Tooltip labelFormatter={(d) => `Day ${d}`} />
+                  <Tooltip labelFormatter={labelFormatter} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line yAxisId="left" type="monotone" dataKey="conc_ugMl" name={t('血药浓度 (µg/mL)', 'Plasma concentration (µg/mL)')} stroke="#006ec7" strokeWidth={2.2} dot={false} />
-                  <Line yAxisId="right" type="monotone" dataKey="amyloidPlaquePct" name={t('残余斑块负荷 (%)', 'Plaque remaining (%)')} stroke="#10b981" strokeWidth={2.2} strokeDasharray="4 4" dot={false} />
+                  <Line yAxisId="left" type="linear" dataKey="conc_ugMl" name={t('血药浓度 (µg/mL)', 'Plasma concentration (µg/mL)')} stroke="#006ec7" strokeWidth={2.2} dot={false} />
+                  <Line yAxisId="right" type="linear" dataKey="amyloidPlaquePct" name={t('残余斑块负荷 (%)', 'Plaque remaining (%)')} stroke="#10b981" strokeWidth={2.2} strokeDasharray="4 4" dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -167,8 +168,12 @@ export const CnsAriaScSimulator: React.FC = () => {
                   latex: String.raw`\begin{aligned}\bar C&=\frac{FD}{CL\,\tau},\quad R=\frac{0.85\bar C^{1.3}}{65^{1.3}+\bar C^{1.3}}\\P(t)&=100(1-R)^{t/540}\end{aligned}`,
                   note: t('稳态均值决定 540 天时的斑块降幅比例 R，再按指数插值得到残余斑块 P（%）。', 'Steady-state mean concentration sets the fractional reduction R at 540 days. Exponential interpolation gives remaining plaque P (%).'),
                 },
+                {
+                  latex: String.raw`\operatorname{logit}p_{\rm ARIA\text{-}E}=-3.35+0.0068C_{\max,\rm ss}+g`,
+                  note: t('按 APOE ε4 拷贝数 0、1、2，g 依次为 −0.45、0.55、1.75。采用稳态峰浓度（µg/mL），系数仅供演示，不能预测个体风险。', 'For 0, 1 or 2 APOE ε4 copies, g is −0.45, 0.55 or 1.75, respectively. This uses steady-state peak concentration (µg/mL). The illustrative coefficients cannot predict individual risk.'),
+                },
               ]}
-              scope={t('每日血药浓度从首次给药算起。斑块曲线不跟随短期浓度波动。APOE 只影响 ARIA-E 风险估算。', 'Daily PK starts at the first dose. The plaque curve omits short-term fluctuations in exposure. APOE affects only estimated ARIA-E risk.')}
+              scope={t('每日血药浓度从首次给药算起，静推时浓度跃升。斑块曲线不跟随短期浓度波动。APOE 只影响 ARIA-E 风险估算。', 'Daily PK starts at the first dose with abrupt jumps for IV boluses. The plaque curve omits short-term fluctuations in exposure. APOE affects only estimated ARIA-E risk.')}
               example={t(`稳态均值为 ${res.cavgSs_ugMl} µg/mL。第 112 天浓度为 ${res.series[112].conc_ugMl} µg/mL，残余斑块为 ${res.series[112].amyloidPlaquePct}%。`, `Mean steady-state concentration is ${res.cavgSs_ugMl} µg/mL. On day 112, concentration is ${res.series[112].conc_ugMl} µg/mL and ${res.series[112].amyloidPlaquePct}% of plaque remains.`)}
             />
           </div>

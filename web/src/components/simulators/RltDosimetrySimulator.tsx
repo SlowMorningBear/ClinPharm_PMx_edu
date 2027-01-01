@@ -159,7 +159,7 @@ export const RltDosimetrySimulator: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis dataKey="hour" unit="h" fontSize={11} />
                   <YAxis domain={[0, 100]} unit="%" fontSize={11} />
-                  <Tooltip formatter={(val: number, name: string) => [`${val}%`, name]} labelFormatter={(h) => `${h} hours post-dose`} />
+                  <Tooltip formatter={(val: number, name: string) => [`${val}%`, name]} labelFormatter={(h) => t(`给药后 ${h} 小时`, `${h} hours post-dose`)} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Line type="monotone" dataKey="physicalOnlyPct" name={t(`纯物理衰变（${inp.tHalfPhys_hr} 小时）`, `Physical decay (${inp.tHalfPhys_hr} h)`)} stroke="#94a3b8" strokeDasharray="5 5" strokeWidth={1.8} dot={false} />
                   <Line type="monotone" dataKey="effectiveNormalPct" name={t('正常肾功能有效残余 (CLcr 100)', 'Normal (CLcr 100)')} stroke="#10b981" strokeWidth={2} dot={false} />
@@ -178,8 +178,12 @@ export const RltDosimetrySimulator: React.FC = () => {
                   latex: String.raw`\begin{aligned}A_p(t)&=100e^{-\lambda_p t}\\A_{\rm normal}(t)&=100e^{-(\lambda_p+\lambda_b)t}\\A_{\rm current}(t)&=100e^{-(\lambda_p+\lambda_c)t}\end{aligned}`,
                   note: t('从单次给药时的 100% 起，每 8 小时取点至 240 小时。有效速率为物理衰变与相应生物清除速率之和。', 'Each curve starts at 100% after one dose and is sampled every 8 h through 240 h. Effective rates add physical decay to biological clearance.'),
                 },
+                {
+                  latex: String.raw`\begin{aligned}s&=\frac{\lambda_p+\lambda_b}{\lambda_p+\lambda_c},\qquad A=nA_0\\D_{\rm kidney}&=0.43 A s\\D_{\rm marrow}&=0.035 A (0.65+0.35s)\\D_{\rm salivary}&=0.63 A (0.85+0.15s)\end{aligned}`,
+                  note: t('A 为 n 个周期的总给药活度（GBq）。s 为相对正常组的驻留时间比。按题设系数（Gy/GBq）估算累计吸收剂量（Gy），未考虑组织修复。', 'A is total administered activity (GBq) over n cycles. The residence time ratio s compares current with normal function. Assumed coefficients (Gy/GBq) give cumulative absorbed doses (Gy) without tissue repair.'),
+                },
               ]}
-              scope={t('假设一级清除。单周期活度和周期数改变累积吸收剂量，不改变归一化的残余活度曲线。', 'Clearance is first order. Activity per cycle and cycle count change cumulative absorbed doses while the normalized curves stay fixed.')}
+              scope={t('假设一级清除。单周期活度和周期数改变累积吸收剂量，不改变归一化的残余活度曲线。23 Gy 与 2 Gy 仅供教学比较，不能判定临床耐受性。', 'Clearance is first order. Activity per cycle and cycle count change cumulative absorbed doses while the normalized curves stay fixed. The 23 Gy and 2 Gy references cannot establish clinical tolerability.')}
               example={t(`给药后 48 小时，正常组残余 ${res.timeActivityCurve[6].effectiveNormalPct}%，当前患者残余 ${res.timeActivityCurve[6].effectivePatientPct}%。`, `At 48 h, ${res.timeActivityCurve[6].effectiveNormalPct}% remains with normal function and ${res.timeActivityCurve[6].effectivePatientPct}% with current renal function.`)}
             />
           </div>

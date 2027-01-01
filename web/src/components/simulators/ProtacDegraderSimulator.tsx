@@ -134,7 +134,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
                   <XAxis dataKey="hour" unit="h" fontSize={11} />
                   <YAxis yAxisId="left" domain={[0, 105]} unit="%" fontSize={11} />
                   <YAxis yAxisId="right" orientation="right" fontSize={11} />
-                  <Tooltip labelFormatter={(h) => `Hour ${h}`} />
+                  <Tooltip labelFormatter={(h) => t(`第 ${h} 小时`, `Hour ${h}`)} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <ReferenceLine
                     yAxisId="left"
@@ -191,7 +191,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
                   note: t('靶蛋白残余量 P（%）由再合成半衰期（小时）和催化降解共同决定。20% 残余对应 80% 降解。', 'Protein remaining P (%) depends on the resynthesis half-life (hours) and catalytic degradation. The 20% line marks 80% degradation.'),
                 },
               ]}
-              scope={t('用四阶龙格–库塔法每 0.05 小时更新 P，每小时取点至 168 小时。峰值归一化使共同因子 √α 相消，无法估计独立的协同效应。', 'RK4 updates P every 0.05 h with hourly samples to 168 h. Normalizing by the peak cancels the common √α factor, so the model cannot estimate a separate cooperativity effect.')}
+              scope={t('用四阶龙格–库塔法每 0.05 小时更新 P，每小时取点至 168 小时。3C* 仅为教学标记，驱动力从 C* 起下降。峰值归一化使共同因子 √α 相消，无法估计独立的协同效应。', 'RK4 updates P every 0.05 h with hourly samples to 168 h. Activity declines above C*. The 3C* marker is illustrative. Normalizing by the peak cancels the common √α factor, so the model cannot estimate a separate cooperativity effect.')}
               example={t(`第 168 小时浓度为 ${res.series[168].conc_nM} nM，驱动力为 ${res.series[168].ternaryDrivePct}%，靶蛋白残余为 ${res.series[168].targetRemainingPct}%。`, `At 168 h, C is ${res.series[168].conc_nM} nM, ternary activity is ${res.series[168].ternaryDrivePct}% and ${res.series[168].targetRemainingPct}% of target remains.`)}
             />
           </div>

@@ -174,8 +174,8 @@ it('shows just the two relevant controls in each lesson and keeps both outputs i
   }
   expect(slope).toContain('0.48 分');
   expect(slope).not.toMatch(/RTTE|baseRate=/);
-  expect(events).toContain('3.12/yr (0.13)');
+  expect(events).toContain('3.12 次/年 (HR 0.13)');
   expect(events).not.toMatch(/残余差值|进展斜率|slope=|mech=/);
   expect(lab).toContain('残余差值');
-  expect(lab).toContain('6.78/yr (0.565)');
+  expect(lab).toContain('6.78 次/年 (HR 0.565)');
 });

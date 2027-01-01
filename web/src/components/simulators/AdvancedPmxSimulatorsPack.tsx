@@ -144,7 +144,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
               <ScatterChart margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis type="number" dataKey="time_hr" name={t('时间', 'Time')} unit="h" fontSize={10} />
-                <YAxis type="number" dataKey="cwres" domain={[-4, 4]} fontSize={10} />
+                <YAxis type="number" dataKey="cwres" name={t('近似 CWRES', 'Approx. CWRES')} domain={[-4, 4]} fontSize={10} />
                 <ZAxis range={[22, 22]} />
                 <Tooltip />
                 <ReferenceLine y={0} stroke="#0f172a" strokeWidth={1.5} />
@@ -164,8 +164,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" dataKey="ipred" name="IPRED" fontSize={10} />
-                <YAxis type="number" dataKey="absIwres" domain={[0, 4.5]} fontSize={10} />
+                <XAxis type="number" dataKey="ipred" name={t('IPRED（相对浓度）', 'IPRED (relative concentration)')} fontSize={10} />
+                <YAxis type="number" dataKey="absIwres" name="|IWRES|" domain={[0, 4.5]} fontSize={10} />
                 <ZAxis range={[22, 22]} />
                 <Tooltip />
                 <ReferenceLine y={1.0} stroke="#059669" strokeDasharray="3 3" />
@@ -177,7 +177,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
 
         <div className="rounded-xl border border-slate-200 bg-white p-3">
           <div className="mb-1 text-[11px] font-bold text-slate-700">
-            {t('GOF-3 · η_CL 直方图（横轴为分组下界）', 'GOF 3 · η_CL histogram (lower bin edges)')}
+            {t('GOF-3 · 各 η_CL 区间人数（横轴为下界）', 'GOF 3 · Counts by η_CL bin (lower edges)')}
           </div>
           <div className="h-48 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -197,8 +197,8 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
         model="poppk_gof_diagnostics"
         rows={[
           {
-            latex: String.raw`\begin{aligned}u&=\max(0,t-L)\\B(a,k)&=\frac{a(e^{-ku}-e^{-au})}{a-k}\\C_1(m)&=295B(1.15,0.145m)\\C_2(m)&=240B(1.4,0.38m^{0.45})\\&\quad+85B(1.4,0.055m)\end{aligned}`,
-            note: t('单次口服 100 mg。t、滞后 L（0 或 0.8）以 h 计，速率单位为 h⁻¹。m 为清除率倍数。一、二房室均用相对浓度，u 为 0 时取 0.25，否则下限为 0.2。', 'Single 100 mg oral dose. Time t and lag L (0 or 0.8) are in h, rates in h⁻¹. For clearance multiplier m, both models use relative concentrations of 0.25 at u = 0 and a floor of 0.2 thereafter.'),
+            latex: String.raw`\begin{aligned}u&=\max(0,t-L)\\B(a,k)&=\frac{a(e^{-ku}-e^{-au})}{a-k}\\g(x)&=\begin{cases}0.25&u=0\\\max(0.2,x)&u>0\end{cases}\\C_1(m)&=g(295B(1.15,0.145m))\\C_2(m)&=g\big(240B(1.4,0.38m^{0.45})\\&\qquad+85B(1.4,0.055m)\big)\end{aligned}`,
+            note: t('单次口服 100 mg。t、滞后 L（0 或 0.8）以 h 计，速率以 h⁻¹ 计。m 用于缩放处置速率。g 为相对浓度设数值下限，滞后期的非零值为人为设定。', 'Single 100 mg oral dose. Time t and lag L (0 or 0.8) are in h. Factor m scales disposition rates (h⁻¹). Function g imposes a floor on relative concentrations and assigns an artificial value during the lag.'),
           },
           {
             latex: String.raw`\begin{aligned}\eta_0&\sim N(0,0.2^2),\quad m_* = p e^{\eta_0}\\s(x)&=\sqrt{0.5^2+(0.12x)^2}\\Y&=\max(0.15,C_*+s(C_*)Z)\end{aligned}`,
@@ -213,7 +213,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
             note: t('I 即 IPRED，P 为群体预测。加和误差取 σ = 18，混合误差取 s(I)。用同一批模拟观测 Y 计算无量纲残差和条件 OFV（略去常数项）。', 'I is IPRED and P is the population prediction. Use σ = 18 for additive error or s(I) for combined error. Both unitless residuals and the conditional OFV (constant omitted) use the same simulated Y.'),
           },
         ]}
-        scope={t('仅比较固定模型假设。亚群身份已知，η 未经估计，图中参考线不能验证模型拟合。', 'Use these plots to compare fixed assumptions. Group membership is known, η is assigned and the guide lines cannot validate a fit.')}
+        scope={t('亚群身份已知，η 由模拟指定。近似 CWRES 未按观测间协方差去相关。|IWRES| = 1 仅作参考，标准正态变量绝对值的均值约为 0.80。', 'Subgroups are known and η is assigned. Approximate CWRES omit decorrelation across observations. The |IWRES| = 1 guide is arbitrary. The mean absolute standard normal variate is about 0.80.')}
         example={t(`首位受试者 2.5 h 时，IPRED = ${point.ipred}，近似 CWRES = ${point.cwres}，|IWRES| = ${point.absIwres}。`, `For the first participant at 2.5 h, IPRED = ${point.ipred}, approximate CWRES = ${point.cwres} and |IWRES| = ${point.absIwres}.`)}
       />
       {/* FFEM Full Fixed Effect Covariate Forest Table */}
@@ -340,7 +340,7 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
         <RangeSlider label={t('诱导半数浓度 EC50,ind', 'Half-maximal induction concentration EC50,ind')} value={ec50Ind} {...sliderDomains.pbpk_tdi_autoinduction.ec50Ind} onChange={setEc50Ind} />
         <RangeSlider label={t('肝 CYP3A4 酶周转 t1/2,deg', 'Hepatic CYP3A4 turnover half-life')} value={cypT12} {...sliderDomains.pbpk_tdi_autoinduction.cypT12} onChange={setCypT12} />
         <RangeSlider label={t('底物肝 CYP3A4 占比 fm', 'Hepatic fraction metabolized by CYP3A4 (fm)')} value={fm} {...sliderDomains.pbpk_tdi_autoinduction.fm} onChange={setFm} />
-        <RangeSlider label={t('底物肠道基线透过率 Fg,0', 'Baseline gut availability Fg,0')} value={fg0} {...sliderDomains.pbpk_tdi_autoinduction.fg0} onChange={setFg0} />
+        <RangeSlider label={t('底物基线肠道可利用度 Fg,0', 'Baseline gut availability Fg,0')} value={fg0} {...sliderDomains.pbpk_tdi_autoinduction.fg0} onChange={setFg0} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-4">
@@ -377,12 +377,12 @@ export const PbpkTdiAutoInductionSimulator: React.FC = () => {
             note: t('肝脏取 I = Iᵤ 和所选半衰期，肠道取 4Iᵤ 和 24 h。浓度单位为 μM，周转和灭活速率单位为 h⁻¹。最大诱导增量为相对值。', 'Use I = Iᵤ and the selected half-life in liver, 4Iᵤ and 24 h in gut. Concentrations are in μM and turnover and inactivation rates in h⁻¹. The maximum induction increment is relative to baseline.'),
           },
           {
-            latex: String.raw`\begin{aligned}u&=\min(t,336)\\A(t)&=1+(A_\infty-1)(1-e^{-ru})e^{-k(t-u)}\end{aligned}`,
-            note: t('恒定暴露 336 h 后停药。按解析解每 12 h 取点，左轴为基线百分比 100A，分别记肝、肠活性为 H、G（基线为 1）。', 'Exposure stops at 336 h. Sample the analytic solution every 12 h. The left axis shows 100A as a percent of baseline for liver H and gut G, each starting at 1.'),
+            latex: String.raw`\begin{aligned}t&=24d,\quad u=\min(t,336)\\A(t)&=1+(A_\infty-1)(1-e^{-ru})e^{-k(t-u)}\end{aligned}`,
+            note: t('横轴为天数 d，计算用小时 t。第 14 天停药，每 12 h 取点。肝、肠相对活性 H、G 基线均为 1，左轴为 100H 和 100G（%）。', 'The x-axis shows days d. Compute in hours t, stop exposure on day 14 and sample every 12 h. Liver and gut activities H and G start at 1. The left axis shows 100H and 100G (%).'),
           },
           {
-            latex: String.raw`\mathrm{AUCR}=\frac{1}{(1-f_m+f_mH)[F_{g,0}+(1-F_{g,0})G]}`,
-            note: t('右轴用相对清除率及肠道可利用度估算暴露倍数。代谢分数 fm 和基线肠道可利用度 Fg,0 均用小数。', 'The right axis estimates the exposure ratio from relative clearance and gut availability. Use fractions for the metabolic share fm and baseline gut availability Fg,0.'),
+            latex: String.raw`\begin{aligned}CL/CL_0&=1-f_m+f_m H\\F_g/F_{g,0}&=[F_{g,0}+(1-F_{g,0})G]^{-1}\\\mathrm{AUCR}&=\frac{F_g/F_{g,0}}{CL/CL_0}\end{aligned}`,
+            note: t('右轴表示口服底物相对基线的暴露倍数。fm 为基线清除中由 CYP3A4 介导的比例，Fg,0 为基线逃逸肠壁代谢的分数，其余途径不变。', 'The right axis shows oral substrate exposure relative to baseline. At baseline, fm is the fraction of clearance mediated by CYP3A4 and Fg,0 is the fraction escaping gut metabolism. Other pathways remain fixed.'),
           },
         ]}
         scope={t('适用于恒定浓度下的酶周转演示。瞬时 AUCR 未对底物浓度随时间的变化积分。', 'This constant-exposure turnover model estimates instantaneous AUCR without integrating a substrate concentration profile.')}
@@ -469,17 +469,17 @@ export const JointBiomarkerSurvivalSimulator: React.FC = () => {
           },
           {
             latex: String.raw`\begin{aligned}h_j(t)&=0.012\,e^{\alpha M_j(t)}\\ H_j(n\delta)&\approx\delta\sum_{i=1}^n h_j((i-0.5)\delta)\\\mathrm{OS}_j(t)&=100e^{-H_j(t)}\end{aligned}`,
-            note: t('α 的单位为 L/g。两组分别以 δ = 0.01 月用中点法积分月风险率，初始 H = 0，每两个月显示一次生存百分比。', 'With α in L/g, integrate the monthly hazard in each arm from H = 0 using midpoint steps of δ = 0.01 months. Survival percentages are plotted every two months.'),
+            note: t('α 的单位为 L/g，M = 0 时风险率为 0.012 月⁻¹。分别从 H = 0 以 δ = 0.01 月作中点积分，每两个月绘制总生存率（左轴）与治疗组 M 蛋白（右轴）。', 'With α in L/g the hazard at M = 0 is 0.012 per month. Integrate from H = 0 in each arm by midpoint steps of δ = 0.01 months. Plot survival (left) and treatment M-protein (right) every two months.'),
           },
         ]}
-        scope={t('风险率仅取决于当前 M 蛋白。分类窗口只改变偏倚示例。', 'Hazard depends only on current M-protein. The classification window affects only the bias illustration and leaves the curves unchanged.')}
+        scope={t('瞬时风险比为 exp[α(M_T − M_C)]，可随时间变化。36 月累积风险函数比和偏倚示例都不能代替它。', 'The instantaneous hazard ratio exp[α(M_T − M_C)] can vary over time. The 36-month cumulative hazard ratio and its bias illustration measure different quantities.')}
         example={t(`第 24 个月治疗组 M 蛋白为 ${month24.mProtein_gL} g/L，治疗组和对照组生存率分别为 ${month24.jointOsPct}% 和 ${month24.controlOsPct}%。`, `At month 24, treatment M-protein is ${month24.mProtein_gL} g/L. Survival is ${month24.jointOsPct}% on treatment and ${month24.controlOsPct}% in controls.`)}
       />
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={res.series} margin={{ top: 10, right: 20, bottom: 8, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-            <XAxis dataKey="month" unit="m" fontSize={11} />
+            <XAxis dataKey="month" unit={t('月', ' mo')} fontSize={11} />
             <YAxis yAxisId="left" domain={[0, 100]} unit="%" fontSize={11} />
             <YAxis yAxisId="right" orientation="right" unit="g/L" fontSize={11} />
             <Tooltip />
@@ -523,7 +523,7 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <RangeSlider label={t('Q3 黏度比 (Test/RLD)', 'Q3 viscosity ratio (test/RLD)')} value={visc} {...sliderDomains.local_pbbm_ivpt.visc} onChange={setVisc} />
-        <RangeSlider label={t('热力学活度/溶解度比', 'Thermodynamic activity/solubility ratio')} value={sol} {...sliderDomains.local_pbbm_ivpt.sol} onChange={setSol} />
+        <RangeSlider label={t('溶解度比 s（受试/参比）', 'Solubility ratio s (test/reference)')} value={sol} {...sliderDomains.local_pbbm_ivpt.sol} onChange={setSol} />
         <RangeSlider label={t('角质层渗透系数 K_p', 'Stratum corneum permeability K_p')} value={kp} {...sliderDomains.local_pbbm_ivpt.kp} onChange={setKp} />
         <RangeSlider label={t('离体人皮供体间变异 CV', 'Ex vivo variability across skin donors (CV)')} value={cv} {...sliderDomains.local_pbbm_ivpt.cv} onChange={setCv} />
         <RangeSlider label={t('配对供体样本量 N', 'Number of paired donors')} value={donors} {...sliderDomains.local_pbbm_ivpt.donors} onChange={setDonors} />
@@ -545,14 +545,14 @@ export const LocalPbbmIvptSimulator: React.FC = () => {
         rows={[
           {
             latex: String.raw`\begin{aligned}q(t,p)&=(t/p)e^{1-t/p}\\J_R(t)&=45000 K_p\,q(t,14)\\J_T(t)&=45000 K_p\,v^{-0.32}s^{0.85}q(t,14v^{0.2})\end{aligned}`,
-            note: t('v、s 分别为受试与参比制剂的黏度比和活度比。Kp 以 cm/h 计，比例常数为 45000 ng/cm³。给药后时间 t 和达峰时间 p 以 h 计，通量以 ng/cm²/h 计。', 'v and s are test/reference ratios of viscosity and activity. Kp is in cm/h and the scale is 45000 ng/cm³. Time since application t and peak time p are in hours, flux in ng/cm²/h.'),
+            note: t('v、s 分别为受试与参比制剂的黏度比和溶解度比。以 s 模拟活度效应是经验假设。Kp 以 cm/h 计，比例常数为 45000 ng/cm³。给药后时间 t 和达峰时间 p 以 h 计，通量以 ng/cm²/h 计。', 'v and s are test/reference viscosity and solubility ratios. Using s to model activity is empirical. Kp is in cm/h and the scale is 45000 ng/cm³. Time since application t and peak time p are in hours, flux in ng/cm²/h.'),
           },
           {
             latex: String.raw`\begin{aligned}R_J&=v^{-0.32}s^{0.85},\quad R_A=v^{-0.26}s^{0.85}\\SE&=\sqrt{\frac{2(1-0.45)\ln[1+(\mathrm{CV}/100)^2]}{\max(N,6)}}\\CI_{90\%}&=R_A\exp(\pm z_{0.95}\,SE)\end{aligned}`,
             note: t('峰值比取连续曲线的峰值。供体数 N 和变异系数 CV（%）只影响真皮 AUC 比的配对区间，对数尺度上取标准正态的第 95 百分位数（约 1.645）。', 'The peak ratio uses continuous maxima. Donor count N and CV (%) affect only the paired interval for the dermal AUC ratio. Use the 95th standard normal percentile (about 1.645) on the log scale.'),
           },
         ]}
-        scope={t('单次外用的经验曲线，每 3 h 取点至 48 h，可能错过峰值。真皮 AUC 比独立计算。', 'These empirical single-application curves are sampled every 3 h through 48 h and may miss the peaks. The dermal AUC ratio is modeled separately.')}
+        scope={t('单次外用的经验曲线，每 3 h 取点至 48 h，可能错过峰值。通量积分为单位面积累积透过量（ng/cm²），真皮 AUC 比独立计算。', 'These empirical single-application curves are sampled every 3 h through 48 h and may miss the peaks. Integrating flux gives cumulative mass per area (ng/cm²). The dermal AUC ratio is modeled separately.')}
         example={t(`给药后 12 h，参比制剂和受试制剂通量分别为 ${hour12.rldFlux_ngCm2Hr} 和 ${hour12.testFlux_ngCm2Hr} ng/cm²/h。`, `At 12 h, reference and test fluxes are ${hour12.rldFlux_ngCm2Hr} and ${hour12.testFlux_ngCm2Hr} ng/cm²/h.`)}
       />
       <div className="h-60 w-full">
