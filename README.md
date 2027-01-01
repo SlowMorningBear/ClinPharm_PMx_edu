@@ -28,8 +28,8 @@ The course opens in English. Select **中文** in the header on any page to read
 ## Choose a starting point
 
 - [Browse cases](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/catalog) by track, development stage or modality. Group cases by therapeutic area or search in either language. Each case has two guided exercises, with 810 numeric checks across the course.
-- [Explore the lab](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox) or try [12 troubleshooting exercises](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox/pmx_clinic) on NM-TRAN data and NONMEM logs.
-- [Run an eight-stage development campaign](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604). This link fixes the starting archetype and seed. Your decisions determine the outcome.
+- [Explore the lab](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox). Change a parameter and open **Formulas and assumptions** beside the chart to see the current example, units and limits. Try [12 troubleshooting exercises](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox/pmx_clinic) on NM-TRAN data and NONMEM logs.
+- [Run an eight-stage development campaign](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604). Open the **Decision guide** to compare one change at a time or try a calculation. At the end, replay a choice with the other decisions held fixed. You can also import a V5 run to explore alternatives without changing your score.
 - [Look up evidence](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/vault?tab=audit) by PMID or identifier. The library includes 56 entries on FDA, ICH and EMA guidance and programs, 58 regulatory and historical cases, 238 review ledger entries and 577 citation records. A source can occur in multiple records.
 
 ## How to interpret the material

@@ -35,8 +35,8 @@
 ## 按目标练习
 
 - **选课**　从[分类案例库](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/catalog)按专题、研发阶段或药物模态筛选，也可按治疗领域分组，支持中英文搜索。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
-- **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox)比较模型结果。[排错工坊](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
-- **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段，比较不同决策的后果。此链接只指定项目原型和随机种子。
+- **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox)调节参数，展开图旁的「公式与适用范围」，查看当前算例、单位和模型局限。[排错工坊](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
+- **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段。展开「决策辅助」，查看依据、比较不同选择或动手试算。完成后可保留其他决定，只改一项重算结局。导入 V5 战报也能复盘，不影响已保存的成绩。
 - **追溯引文**　在[资料库](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/vault?tab=audit)按 PMID 或编号检索。资料库收录 56 条 FDA、ICH 和 EMA 指南及项目资料、58 项审评与历史案例、238 条核查记录和 577 条引文记录。同一来源可能被多次引用。[出处与适用范围](docs/teaching/source-review.zh-CN.md)列举了原文能支持的结论和推断边界。
 
 ## 如何理解课程材料

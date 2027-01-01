@@ -91,6 +91,8 @@ jobs:
       - run: npm run build
       - name: Check English defaults and live language switching
         run: python scripts/check_languages.py dist --out artifacts/languages
+      - name: Check bilingual equations, small screens and campaign comparisons
+        run: python scripts/check_plot_math.py dist --out artifacts/math
       - name: Check English mobile and desktop pages
         run: python scripts/check_visual.py dist --language en --out artifacts/english
       - name: Check English case settings, labels, units and numeric grading

@@ -163,6 +163,8 @@ def check_case(page, origin, lesson):
     preset = act['simulatorPreset']
     page.goto(origin + '#/case/' + lesson['id'] + '/act3', wait_until='domcontentloaded')
     page.wait_for_function(READY, arg={'first': tasks[0]['id'], 'preset': preset['labelZh']})
+    model = act["simulatorType"]
+    page.locator(f'main details[data-plot-math="{model}"]').first.wait_for()
     if page.locator('html').get_attribute('lang') == 'en':
         leftover = page.locator('main').evaluate(r"el => el.innerText.match(/[\u3400-\u9fff]+/u)?.[0]")
         if leftover:
