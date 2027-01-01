@@ -1,3 +1,5 @@
+import { CampaignGuide } from '../components/CampaignGuide';
+import { ScalingMath, ExposureMath, DiagnosticMath, DoseMath } from '../components/CampaignMath';
 import { campaignDisplayText } from '../i18n/campaignLabels';
 import { useLanguage, useText } from '../i18n';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -470,6 +472,10 @@ const CampaignSession: React.FC<{
         )}
       </div>
 
+      {step !== 'SETUP' && <CampaignGuide key={step} config={config} asset={asset} choices={choices} actions={actions}
+        step={step === 'STAGE_8' ? 8 : Number(step.slice(-1)) as StageNumber}
+        apply={a => update(a.stage, a)} />}
+
       {/* =================================================================== */}
       {/* STEP 0: 9-ARCHETYPE PORTFOLIO SETUP                                 */}
       {/* =================================================================== */}
@@ -735,6 +741,7 @@ const CampaignSession: React.FC<{
                   </ScatterChart>
                 </ResponsiveContainer>
               </div>
+              <ScalingMath asset={asset} />
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -856,15 +863,18 @@ const CampaignSession: React.FC<{
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={asset.sadMadData.points} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="doseLabel" fontSize={10} />
+                  <XAxis dataKey="doseLabel" fontSize={10} interval={0}
+                    tickFormatter={(_, i) => `${asset.sadMadData.points[i].aucLinearExpected / 100}×`} />
                   <YAxis fontSize={10} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Bar dataKey="aucObserved" name={t('模拟 AUC（相对标尺）', 'Simulated AUC (relative)')} fill="#0284c7" barSize={28} radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="aucLinearExpected" name={t('理想线性预期 AUC', 'Expected linear AUC')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
+                  <Line type="linear" dataKey="aucLinearExpected" name={t('理想线性预期 AUC', 'Expected linear AUC')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={2} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <p className="text-xs text-slate-600">{t('横轴为剂量倍数', 'Dose multiples on the x-axis')} · 1× = {asset.sadMadData.points[2].doseLabel}</p>
+            <ExposureMath asset={asset} />
           </div>
 
           <div className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm lg:col-span-6 space-y-4">
@@ -1148,13 +1158,14 @@ const CampaignSession: React.FC<{
                         <YAxis fontSize={10} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <Line type="monotone" dataKey="predP95" name={t('模型 95th 预测上界', 'Predicted 95th percentile')} stroke="#93c5fd" strokeWidth={1.5} />
+                        <Line type="monotone" dataKey="predP95" name={t('模拟 90% 区间上界', 'Upper 90% bound')} stroke="#93c5fd" strokeWidth={1.5} />
                         <Line type="monotone" dataKey="predP50" name={t('模型预测中位数', 'Median prediction')} stroke="#0284c7" strokeDasharray="4 3" strokeWidth={2} />
                         <Line type="monotone" dataKey="obsP50" name={t('虚拟观测中位数', 'Median simulated observation')} stroke="#0f172a" strokeWidth={2.6} />
-                        <Line type="monotone" dataKey="predP05" name={t('模型 5th 预测下界', 'Predicted 5th percentile')} stroke="#93c5fd" strokeWidth={1.5} />
+                        <Line type="monotone" dataKey="predP05" name={t('模拟 90% 区间下界', 'Lower 90% bound')} stroke="#93c5fd" strokeWidth={1.5} />
                       </ComposedChart>
                     </ResponsiveContainer>
                   </div>
+                  <DiagnosticMath out={liveS3} />
                 </div>
               </div>
             </div>
@@ -1350,26 +1361,24 @@ const CampaignSession: React.FC<{
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={stage5Arms} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="tier" fontSize={11} />
-                  <YAxis unit="%" fontSize={11} />
+                  <XAxis dataKey="tier" fontSize={10} interval={0}
+                    tickFormatter={(tier: DoseTierV2) => ({
+                      LOW: t('低', 'Low'), MID: t('中', 'Mid'), HIGH: t('高', 'High'), MODIFIED: t('调整', 'Mod.'),
+                    })[tier]} />
+                  <YAxis fontSize={11} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Bar dataKey="efficacyPct" name={t('主疗效响应 (%)', 'Primary efficacy response (%)')} fill="#0284c7" barSize={24} radius={[4, 4, 0, 0]} />
                   <Bar dataKey="grade3ToxPct" name={t('累积 3 级毒性 (%)', 'Cumulative grade 3 toxicity (%)')} fill="#e11d48" barSize={24} radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="ptrsPct" name={t('PTRS 模拟分数', 'Simulated PTRS score')} stroke="#6366f1" strokeWidth={2.6} />
+                  <Line type="linear" dataKey="ptrsPct" name={t('PTRS 模拟分数', 'Simulated PTRS score')} stroke="#6366f1" strokeWidth={2.6} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <DoseMath asset={asset} evidence={evidenceState} arm={stage5Arms.find(a => a.tier === s5Dec.selectedTier)!} />
             <div className="space-y-1 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs leading-relaxed text-indigo-950">
               <strong>{t('III 期规则模拟 · 两组 1∶1 分配', 'Phase III simulation · Two arms randomized 1∶1')}</strong>
               <p>{t('对照响应率为', 'Control response is')} {PHASE3_RULES.comparatorPct}{t('%。从总 N=', '%. Search total N from ')}{PHASE3_RULES.minTotalN} {t('到', 'to')} {PHASE3_RULES.maxTotalN}{t('，每次增加', ' in steps of')} {PHASE3_RULES.step} {t('人，取预测概率首次达到', ' for the first predictive probability ≥')} {PHASE3_RULES.targetPct}{t('% 的总人数。按未舍入的概率判定。', '% using unrounded probabilities.')}</p>
-              <details>
-                <summary className="cursor-pointer font-semibold">{t('查看假设与概率口径', 'Assumptions and probability definitions')}</summary>
-                <p>{t('疗效、毒性和退出率来自关卡设定。ITT 响应为模拟疗效乘以（1 − 0.35 × 退出比例）。PTRS 是规则积分，未参与样本量计算。', 'Efficacy, toxicity and dropout use preset rules. ITT response equals simulated efficacy × (1 − 0.35 × dropout fraction). PTRS is a score and does not enter the sample size calculation.')}</p>
-                <p>{t('Δ 为 ITT 与对照之差（百分点）。SE 为两组独立比例差的标准误，仅在计算方差时将 ITT 限制在 8% 至 95% 之间。', 'Δ is ITT minus control in percentage points. SE is the standard error of the difference between independent proportions. ITT is limited to 8–95% only for computing variance.')}</p>
-                <p>{t('固定效应把握度用 Φ(Δ/SE − 1.96)。预测概率用 Φ((Δ − 1.96 × SE) / √(SE² + σ² + 4²))，σ = max(2.5, (ω − 14) × 0.28)，Φ 为标准正态分布函数。', 'Fixed-effect power is Φ(Δ/SE − 1.96). Predictive probability is Φ((Δ − 1.96 × SE) / √(SE² + σ² + 4²)), where σ = max(2.5, (ω − 14) × 0.28) and Φ is the standard normal CDF.')}</p>
-                <p>{t('两列均按总 N=400 计算。随着总 N 增加，SE 趋近于零，其他不确定性仍保留。结果仅用于本局规则演示。', 'Both columns use total N=400. As N grows, SE approaches zero while other uncertainty remains. Results apply only to this teaching simulation.')}</p>
-              </details>
+              <p>{t('把握度和预测成功概率均按总 N = 400 计算。样本量增大能降低标准误，无法消除效应本身的不确定性。PTRS 分数不参与样本量计算。', 'Power and assurance use total N = 400. Larger samples reduce the standard error while uncertainty in the effect remains. The sample size calculation excludes the PTRS score.')}</p>
             </div>
             <div className="overflow-x-auto" role="region" tabIndex={0}
               aria-label={t('剂量方案对比，可横向滚动', 'Dose comparison, scroll horizontally')}>
@@ -1861,6 +1870,7 @@ const ReplaySteps: React.FC<{ replay: Extract<ImportedCampaign, { schemaVersion:
       <details><summary className="cursor-pointer">{t('查看原始选择', 'View original choices')}</summary>
         <pre className="overflow-x-auto">{JSON.stringify(action, null, 2)}</pre>
       </details>
+      <CampaignGuide step={8} config={replay} actions={replay.actions} asset={run.asset} />
     </div>
   );
 };
