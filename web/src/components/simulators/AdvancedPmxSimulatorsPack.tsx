@@ -214,7 +214,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
           },
         ]}
         scope={t('仅比较固定模型假设。亚群身份已知，η 未经估计，图中参考线不能验证模型拟合。', 'Use these plots to compare fixed assumptions. Group membership is known, η is assigned and the guide lines cannot validate a fit.')}
-        example={t(`首位受试者 2.5 h 时，IPRED = ${point.ipred}，近似 CWRES = ${point.cwres}，|IWRES| = ${point.absIwres}。`, `At 2.5 h for participant 1, IPRED = ${point.ipred}, approximate CWRES = ${point.cwres} and |IWRES| = ${point.absIwres}.`)}
+        example={t(`首位受试者 2.5 h 时，IPRED = ${point.ipred}，近似 CWRES = ${point.cwres}，|IWRES| = ${point.absIwres}。`, `For the first participant at 2.5 h, IPRED = ${point.ipred}, approximate CWRES = ${point.cwres} and |IWRES| = ${point.absIwres}.`)}
       />
       {/* FFEM Full Fixed Effect Covariate Forest Table */}
       <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">

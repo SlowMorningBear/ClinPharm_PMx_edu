@@ -50,7 +50,7 @@ function RadarDisclosure({ dimensions }: { dimensions: ReturnType<typeof compute
     <>
       <button
         type="button"
-        className="mt-3 rounded-full bg-white px-3 py-2 text-xs font-semibold text-blue-800 ring-1 ring-blue-200"
+        className="rounded-full bg-white px-3 py-2 text-xs font-semibold text-blue-800 ring-1 ring-blue-200"
         aria-expanded={expanded}
         aria-controls={id}
         onClick={() => setExpanded(open => !open)}
@@ -261,9 +261,7 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
               </div>
             ))}
           </dl>
-          {results.length === dimensions.length ? (
-            <RadarDisclosure dimensions={dimensions} />
-          ) : (
+          {results.length !== dimensions.length && (
             <p className="mt-2 text-[11px] text-slate-500">{t("每个维度有练习记录后可展开完整雷达图。仅勾选完成的课程不计为作答。", "Practice all six skills to unlock the radar chart. Marking a case complete does not count as answering a question.")}</p>
           )}
 
@@ -283,14 +281,20 @@ export const CompetencyRadarPanel: React.FC<CompetencyRadarPanelProps> = ({
             <div className="rounded-xl border border-[#dadce0] bg-white p-2">
               <div className="text-[10px] text-[#5f6368]">{t('研发模拟完成次数（最近', 'Campaigns completed (last')} {RUN_LIMIT}{t(' 局）', ')')}</div>
               <div className="mt-0.5 font-mono text-sm font-bold text-[#7627bb]">
-                {profile.campaignRuns.length} {t('局', 'runs')}
+                {profile.campaignRuns.length} {t('局', profile.campaignRuns.length === 1 ? 'run' : 'runs')}
               </div>
             </div>
           </div>
         </div>
 
+        {results.length === dimensions.length && (
+          <div className="min-w-0 lg:col-span-12">
+            <RadarDisclosure dimensions={dimensions} />
+          </div>
+        )}
+
         {/* Right: Adaptive Focus Recommendation + Wrong Decision Notebook */}
-        <div className="flex flex-col justify-between gap-4 lg:col-span-7">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-7 lg:col-start-6 lg:row-start-1">
           {/* Adaptive Priority Focus */}
           <div className="rounded-2xl border border-[#a8c7fa] bg-[#f0f4f9] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
