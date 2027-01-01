@@ -12,6 +12,7 @@ const displayUnits: Record<string, string> = {
   '人': 'participants',
   '例': 'participants',
   '分/年': 'points/year',
+  '个百分点': 'percentage points',
   '次/年': 'events/year',
   '(1=正常)': '(1 = normal)',
 };

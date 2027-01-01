@@ -57,7 +57,6 @@ const Kpi: React.FC<{
 export const MbmaBenchmarkSimulator: React.FC = () => {
   const t = useText();
   const p = useSimulatorPreset();
-  const points = t('个百分点', 'percentage points');
   const [dose, setDose] = useState(() => p.num('dose', 100));
   const [emax, setEmax] = useState(() => p.num('emax', 66));
   const [ed50, setEd50] = useState(() => p.num('ed50', 32));
@@ -105,11 +104,11 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
             {t('以百分点表示超安慰剂效应、TPP 差值和试验间标准差。正态近似下，超过 SOC 的概率为', 'Effects above placebo, the TPP margin and between-trial SD are in percentage points. The normal approximation gives a probability of beating SOC of')} {normalProbability(res.probBeatSocPct)}{t('。按未舍入值，超过 TPP 的概率 ≥60% 为 STRONG_GO，否则超过 SOC 的概率 ≥70% 为 CONDITIONAL_GO。其余情况为 NO_GO。此处未检验统计显著性。', '. Using unrounded values, a probability ≥60% of exceeding TPP gives STRONG_GO. Otherwise ≥70% probability of exceeding SOC gives CONDITIONAL_GO. All other cases give NO_GO. These probabilities refer to predicted response differences and do not test statistical significance.')}
           </p>
           <Slider label={t('候选药目标剂量', 'Candidate dose')} value={dose} {...sliderDomains.mbma_benchmark_pos.dose} onChange={setDose} />
-          <Slider label={t('候选药 Emax（超安慰剂）', 'Emax above placebo')} value={emax} {...sliderDomains.mbma_benchmark_pos.emax} unit={points} onChange={setEmax} />
+          <Slider label={t('候选药 Emax（超安慰剂）', 'Emax above placebo')} value={emax} {...sliderDomains.mbma_benchmark_pos.emax} onChange={setEmax} />
           <Slider label={t('候选药 ED50', 'Candidate ED50')} value={ed50} {...sliderDomains.mbma_benchmark_pos.ed50} onChange={setEd50} />
           <Slider label={t('市场标杆 SOC 应答率', 'Standard-of-care response')} value={soc} {...sliderDomains.mbma_benchmark_pos.soc} onChange={setSoc} />
-          <Slider label={t('商业差异化 TPP 门槛 (+Δ)', 'TPP differentiation margin (+Δ)')} value={tpp} {...sliderDomains.mbma_benchmark_pos.tpp} unit={points} onChange={setTpp} />
-          <Slider label={t('试验间异质性 τ (MBMA)', 'Between-trial heterogeneity τ')} value={tau} {...sliderDomains.mbma_benchmark_pos.tau} unit={points} onChange={setTau} />
+          <Slider label={t('商业差异化 TPP 门槛 (+Δ)', 'TPP differentiation margin (+Δ)')} value={tpp} {...sliderDomains.mbma_benchmark_pos.tpp} onChange={setTpp} />
+          <Slider label={t('试验间异质性 τ (MBMA)', 'Between-trial heterogeneity τ')} value={tau} {...sliderDomains.mbma_benchmark_pos.tau} onChange={setTau} />
           <Slider label={t('Phase 3 单臂样本量 N', 'Phase 3 participants per arm')} value={nArm} {...sliderDomains.mbma_benchmark_pos.nArm} onChange={setNArm} />
         </div>
         <div className="min-w-0 space-y-3 lg:col-span-7">
