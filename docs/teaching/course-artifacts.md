@@ -14,7 +14,7 @@ Open step 3 of a case and expand the code section. Check the required software, 
 
 ## Python in the browser
 
-Try [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act3). The first run fetches Pyodide 0.26.4 and dependencies on demand. Each run starts a fresh worker. The 90-second limit includes downloads. If the network blocks the runtime or the job times out, download the script and run it locally. Only run files you trust.
+Try [C52](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C52/act3). The first run fetches Pyodide 0.26.4 and dependencies on demand. Each run starts a fresh worker. The 90-second limit includes downloads. If the network blocks the runtime or the job times out, download the script and run it locally. Only run files you trust.
 
 **Check for participant overlap.** C52 generates two rows per participant for 150 fictional people. Five-fold cross-validation groups the first 100 by participant. The remaining 50 form a separate study. Predictions are averaged per participant before scoring. Splitting at the row level could put the same person in both training and validation sets. The synthetic outcome cannot establish performance in patients.
 
@@ -22,10 +22,10 @@ Try [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act3). The first 
 
 Start in a clean R session. Match package versions when comparing numerical results. The R lessons have been run with R 4.5.0. Some cards suggest R 4.4. See the [package list](../../.github/workflows/verify-r.yml) if you need a local setup.
 
-- In [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act3), use the full covariance matrix to calculate the two-sided 90% Wald interval for the contrast with placebo.
-- In [C27](https://slowmorningbear.github.io/PMx_edu/#/case/C27/act3), the likelihood ratio test adds a second exposure term and an interaction together. A significant two-degree-of-freedom test alone cannot establish synergy.
-- In [C75](https://slowmorningbear.github.io/PMx_edu/#/case/C75/act3), the script prints diagnostic values. Calling the fitting function separately requires additional data.
-- In [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act3), the R example supplies a synthetic unit pulse to the first compartment. Use it to inspect the model response. It does not define a clinical regimen.
+- In [C06](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C06/act3), use the full covariance matrix to calculate the two-sided 90% Wald interval for the contrast with placebo.
+- In [C27](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C27/act3), the likelihood ratio test adds a second exposure term and an interaction together. A significant two-degree-of-freedom test alone cannot establish synergy.
+- In [C75](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C75/act3), the script prints diagnostic values. Calling the fitting function separately requires additional data.
+- In [C01](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C01/act3), the R example supplies a synthetic unit pulse to the first compartment. Use it to inspect the model response. It does not define a clinical regimen.
 
 ## NONMEM controls and synthetic data
 

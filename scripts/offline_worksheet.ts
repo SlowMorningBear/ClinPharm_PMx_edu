@@ -8,7 +8,7 @@ const client = String.raw`
 'use strict';
 const byId = id => document.getElementById(id);
 const { id, mode, version, edition, title, format, goal, brief, table, questions } = JSON.parse(byId('data').textContent);
-document.title = title + ' · PMx_edu';
+document.title = title + ' · ClinPharm_PMx_edu';
 byId('code').textContent = id + ' · v' + version + ' · ' + (mode === 'main' ? '主作业' : '迁移题');
 for (const [key, value] of Object.entries({ title, goal, format, brief })) byId(key).textContent = value;
 
@@ -139,13 +139,13 @@ export function renderWorksheet(sheet: Worksheet, edition?: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src ${hash(client)}; style-src ${hash(style)}">
-<title>PMx_edu · 离线作业</title>
+<title>ClinPharm_PMx_edu · 离线作业</title>
 <style>${style}</style>
 </head>
 <body>
 <main>
   <header>
-    <div class="meta"><span>PMx_edu　离线作业</span><span id="code"></span></div>
+    <div class="meta"><span>ClinPharm_PMx_edu　离线作业</span><span id="code"></span></div>
     <h1 id="title"></h1>
     <p><strong>学习目标　</strong><span id="goal"></span></p>
     <p class="note">请勿填写姓名或个人信息。回答仅留在本页，不会自动保存或上传。刷新或关闭前请下载作品。</p>

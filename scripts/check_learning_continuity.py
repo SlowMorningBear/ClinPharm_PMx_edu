@@ -12,9 +12,9 @@ from playwright.sync_api import expect, sync_playwright
 sys.dont_write_bytecode = True
 from measure_routes import local_only, new_page, serve
 
-PROFILE = 'pmx_edu_learning_profile_v1'
-BACKUP = 'pmx_edu_before_import'
-POSITION = 'pmx_edu_lesson_position_v1'
+PROFILE = 'ClinPharm_PMx_edu_learning_profile_v1'
+BACKUP = 'ClinPharm_PMx_edu_before_import'
+POSITION = 'ClinPharm_PMx_edu_lesson_position_v1'
 ISSUE = 'C105-ISS-2'
 ROUTE = '#/case/C105/act2?question=' + ISSUE
 CASE = json.loads(next(Path('library/cases').glob('C105-*.json')).read_text(encoding='utf-8'))
@@ -181,7 +181,7 @@ def recover(p):
     button(p, '确认恢复并替换损坏档案').click()
     expect(button(p, '下载上次恢复前的原档案')).to_be_visible()
     assert p.evaluate('k => localStorage.getItem(k)', BACKUP) == backup
-    assert p.evaluate("localStorage.getItem('pmx_edu_before_recovery')") == raw
+    assert p.evaluate("localStorage.getItem('ClinPharm_PMx_edu_before_recovery')") == raw
     assert json.loads(p.evaluate('k => localStorage.getItem(k)', PROFILE)) == json.loads(backup)
 
 
@@ -211,7 +211,7 @@ def run(browser, site, width, theme, out):
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     local_only(p, site, errors)
-    p.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1', '{theme}')")
+    p.add_init_script(f"localStorage.setItem('ClinPharm_PMx_edu_theme_v1', '{theme}')")
     p.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
         value: {writeText: async () => { throw new Error('denied') }}
     })""")

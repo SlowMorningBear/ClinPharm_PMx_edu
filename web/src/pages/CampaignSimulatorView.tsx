@@ -259,7 +259,7 @@ const CampaignSession: React.FC<{
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `PMX_WarRoom_Replay_${asset.physics.codeName}_${seed}.json`;
+    a.download = `ClinPharm_PMx_edu_Replay_${asset.physics.codeName}_${seed}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };

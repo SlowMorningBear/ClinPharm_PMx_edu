@@ -1,4 +1,4 @@
-# 关于 PMx_edu
+# 关于 ClinPharm_PMx_edu
 
 [English](ABOUT.md) · 中文
 
@@ -6,13 +6,13 @@
 
 临床药理与定量药理交互课程（Clinical Pharmacology & Pharmacometrics）。通过 13 个专题、118 个五幕案例和 40 套模拟器练习 PK/PD 分析、研发决策与 NONMEM 排错。
 
-[在线课程](https://slowmorningbear.github.io/PMx_edu/) · [快速开始](README.zh-CN.md) · [课程指南](docs/README.zh-CN.md)
+[在线课程](https://slowmorningbear.github.io/ClinPharm_PMx_edu/) · [快速开始](README.zh-CN.md) · [课程指南](docs/README.zh-CN.md)
 
 ## 课程怎么用
 
 - **自学**　先给出自己的判断，再看参考解释。遇到数值结论，保留原始读数、单位和假设，尝试改变一个参数，观察结论是否仍然成立。
 - **课堂教学**　每个专题各有一份主作业和一份迁移题。可以直接分享[作业链接](docs/teaching/assignments.zh-CN.md)，用另一份数据检查同一方法。公开题库含参考解答，适合作为练习材料。
-- **专业复习**　可从[排错工坊](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic)直接进入数据检查与日志分析。工坊展示预设日志，浏览器不执行 NONMEM 拟合。
+- **专业复习**　可从[排错工坊](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox/pmx_clinic)直接进入数据检查与日志分析。工坊展示预设日志，浏览器不执行 NONMEM 拟合。
 
 ## 数据与适用范围
 

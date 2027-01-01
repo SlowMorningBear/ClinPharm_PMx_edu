@@ -1,7 +1,7 @@
 import { roundAtCutoff, roundPreservingSide, snapToCutoff } from './displayPrecision';
 
 /**
- * PMx_edu Quantitative Pharmacology & Pharmacometrics Simulation Engine
+ * ClinPharm_PMx_edu Quantitative Pharmacology & Pharmacometrics Simulation Engine
  *
  * Selected numerical checks are in scripts/verify_math_models.py and tests/.
  * The examples use teaching assumptions, not validated clinical predictions.

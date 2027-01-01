@@ -1,8 +1,8 @@
-# PMx_edu course guides
+# ClinPharm_PMx_edu course guides
 
-[Open the course](https://slowmorningbear.github.io/PMx_edu/) · [Quick start](../README.md) · [About](../ABOUT.md) · [中文版](README.zh-CN.md)
+[Open the course](https://slowmorningbear.github.io/ClinPharm_PMx_edu/) · [Quick start](../README.md) · [About](../ABOUT.md) · [中文版](README.zh-CN.md)
 
-**Start with [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1)** if you have 25 minutes. Decide whether 48 hours of sampling can support the reported half-life, then use three observations to calculate exposure two ways.
+**Start with [C105](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act1)** if you have 25 minutes. Decide whether 48 hours of sampling can support the reported half-life, then use three observations to calculate exposure two ways.
 
 ## Choose a guide
 

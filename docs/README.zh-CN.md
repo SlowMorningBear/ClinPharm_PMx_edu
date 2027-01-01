@@ -1,8 +1,8 @@
-# PMx_edu 课程指南
+# ClinPharm_PMx_edu 课程指南
 
-[课程首页](https://slowmorningbear.github.io/PMx_edu/) · [快速开始](../README.zh-CN.md) · [项目简介](../ABOUT.zh-CN.md) · [English](README.md)
+[课程首页](https://slowmorningbear.github.io/ClinPharm_PMx_edu/) · [快速开始](../README.zh-CN.md) · [项目简介](../ABOUT.zh-CN.md) · [English](README.md)
 
-**第一次学习可从 [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) 开始。** 用约 25 分钟判断 48 小时的采样能否支持报告中的半衰期估计，再用三个观测值按两种方法计算暴露量。
+**第一次学习可从 [C105](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act1) 开始。** 用约 25 分钟判断 48 小时的采样能否支持报告中的半衰期估计，再用三个观测值按两种方法计算暴露量。
 
 ## 按学习目标查找
 

@@ -9,8 +9,8 @@ from playwright.sync_api import expect, sync_playwright
 
 from measure_routes import local_only, new_page, serve
 
-KEY = 'pmx_edu_language_v1'
-PROFILE = 'pmx_edu_learning_profile_v1'
+KEY = 'ClinPharm_PMx_edu_language_v1'
+PROFILE = 'ClinPharm_PMx_edu_learning_profile_v1'
 
 
 def check(browser, site, out):
@@ -23,7 +23,7 @@ def check(browser, site, out):
 
     def state():
         return page.evaluate("""key => [location.href, localStorage.getItem(key),
-            sessionStorage.getItem('pmx_edu_lesson_position_v1'), performance.timeOrigin]""", PROFILE)
+            sessionStorage.getItem('ClinPharm_PMx_edu_lesson_position_v1'), performance.timeOrigin]""", PROFILE)
 
     def toggle():
         before = state()

@@ -14,7 +14,7 @@
 
 ## 在浏览器中运行 Python
 
-以 [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act3) 为例。首次运行时，浏览器会按需下载 Pyodide 0.26.4 及所需依赖。每次运行都使用独立的工作线程，下载和运行合计限时 90 秒。如果网络阻止加载或运行超时，可下载脚本在本地运行。只运行来源可靠的文件。
+以 [C52](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C52/act3) 为例。首次运行时，浏览器会按需下载 Pyodide 0.26.4 及所需依赖。每次运行都使用独立的工作线程，下载和运行合计限时 90 秒。如果网络阻止加载或运行超时，可下载脚本在本地运行。只运行来源可靠的文件。
 
 **检查同一受试者是否进入了不同数据集。** C52 为 150 名虚构受试者各生成两行数据。前 100 人按受试者分组做五折交叉验证，另外 50 人来自单独留出的研究。先对每名受试者的两次预测取平均，再计算误差。直接按行划分数据可能使同一人同时出现在训练集与验证集中。用合成数据得到的结果无法证明模型在患者中的表现。
 
@@ -22,10 +22,10 @@
 
 请从空白 R 会话开始。对照数值时尽量保持包版本一致。R 课件已在 R 4.5.0 下运行，部分卡片建议使用 R 4.4。配置本地环境时可查阅[依赖包清单](../../.github/workflows/verify-r.yml)。
 
-- [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act3)　使用完整协方差矩阵，计算与安慰剂之差的双侧 90% Wald 置信区间。
-- [C27](https://slowmorningbear.github.io/PMx_edu/#/case/C27/act3)　似然比检验同时引入第二项暴露和交互项。仅凭这个自由度为 2 的检验显著，无法认定存在协同作用。
-- [C75](https://slowmorningbear.github.io/PMx_edu/#/case/C75/act3)　脚本默认打印诊断值。另行调用拟合函数时需要补充数据。
-- [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act3)　R 示例向第一个房室输入合成单位脉冲，便于观察模型响应。该输入不代表临床给药方案。
+- [C06](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C06/act3)　使用完整协方差矩阵，计算与安慰剂之差的双侧 90% Wald 置信区间。
+- [C27](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C27/act3)　似然比检验同时引入第二项暴露和交互项。仅凭这个自由度为 2 的检验显著，无法认定存在协同作用。
+- [C75](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C75/act3)　脚本默认打印诊断值。另行调用拟合函数时需要补充数据。
+- [C01](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C01/act3)　R 示例向第一个房室输入合成单位脉冲，便于观察模型响应。该输入不代表临床给药方案。
 
 ## NONMEM 控制流与合成数据
 

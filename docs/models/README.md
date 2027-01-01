@@ -1,6 +1,6 @@
 # Simulator guide
 
-[中文版](README.zh-CN.md) · [Course guides](../README.md) · [Open the lab](https://slowmorningbear.github.io/PMx_edu/#/sandbox) · [Delayed treatment in C58](c58.md) · [Model diagnostics in C109](c109.md)
+[中文版](README.zh-CN.md) · [Course guides](../README.md) · [Open the lab](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox) · [Delayed treatment in C58](c58.md) · [Model diagnostics in C109](c109.md)
 
 Find a case number in the table and open Step 3 in that case, or explore the model in the lab. Case numbers show where each simulator appears. Starting values can vary by case. In the lab, choose **Switch simulator**. Each card shows one example case from the row. The lab uses general defaults.
 

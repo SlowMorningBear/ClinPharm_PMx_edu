@@ -38,7 +38,7 @@ def check(page, site, case, code, theme, out):
         review = card.get_by_role('link', name=title, exact=True)
         assert review.evaluate("a => a.getClientRects().length === 1"), (case, theme, 'split link')
         target = f'docs/models/{case.lower()}.zh-CN.md'
-        assert review.get_attribute('href') == 'https://github.com/SlowMorningBear/PMx_edu/blob/main/' + target
+        assert review.get_attribute('href') == 'https://github.com/SlowMorningBear/ClinPharm_PMx_edu/blob/main/' + target
         assert (Path(__file__).resolve().parents[1] / target).is_file()
         if case == 'C109':
             assert all(label in card.inner_text() for label in ('300 人合成数据', 'MAXEVAL=0', 'FOCEI', 'SAEM'))
@@ -93,7 +93,7 @@ def main():
                     page.on('pageerror', lambda e: errors.append(str(e)))
                     page.set_viewport_size(dict(width=width, height=height))
                     page.emulate_media(color_scheme=theme, reduced_motion='reduce')
-                    page.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1','{theme}')")
+                    page.add_init_script(f"localStorage.setItem('ClinPharm_PMx_edu_theme_v1','{theme}')")
                     check(page, site, case, code, theme, args.out)
                     assert not errors, (case, errors)
                 finally:

@@ -114,7 +114,7 @@ class CdpClient {
     });
     for (const domain of ['Page', 'Runtime', 'Network', 'Log']) await this.send(`${domain}.enable`);
     await this.send('Page.addScriptToEvaluateOnNewDocument', {
-      source: "localStorage.setItem('pmx_edu_language_v1', 'zh')",
+      source: "localStorage.setItem('ClinPharm_PMx_edu_language_v1', 'zh')",
     });
   }
 

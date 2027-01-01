@@ -1,6 +1,6 @@
 # 模拟器使用指南
 
-[English](README.md) · [课程指南](../README.zh-CN.md) · [进入实验室](https://slowmorningbear.github.io/PMx_edu/#/sandbox) · [C58 延迟治疗](c58.zh-CN.md) · [C109 模型诊断](c109.zh-CN.md)
+[English](README.md) · [课程指南](../README.zh-CN.md) · [进入实验室](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox) · [C58 延迟治疗](c58.zh-CN.md) · [C109 模型诊断](c109.zh-CN.md)
 
 在表中查找案例编号，打开该案例的第 3 步，也可以直接在实验室探索模型。编号表示哪些案例使用了该模拟器，各案例的初始参数可能不同。在实验室选择“切换模拟器”。每张卡片只标出该行的一个示例案例，实验室使用通用默认参数。
 
