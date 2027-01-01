@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -195,6 +196,21 @@ export const TceMabelSudSimulator: React.FC = () => {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
+              <PlotMath
+                model="tce_mabel_sud"
+                rows={[
+                  {
+                    latex: String.raw`\begin{aligned}C&=10^x,\quad x=-3,-2.85,\ldots,3\\\mathrm{RO}_j&=\frac{100C}{K_j+C},\quad j=T,3\end{aligned}`,
+                    note: t('横轴为浓度（nM）的常用对数。用肿瘤抗原与 CD3 各自的解离常数 K（nM）计算占有率（%）。竖线标出 MABEL 浓度。', 'The x-axis is log₁₀ concentration in nM. Tumor and CD3 occupancy (%) each use their own dissociation constant K (nM). The vertical line marks the MABEL concentration.'),
+                  },
+                  {
+                    latex: String.raw`\begin{aligned}B(C)&=\frac{C/K_T}{(1+C/K_T)(1+C/K_3)}\\C_*&=\sqrt{K_TK_3},\qquad I(C)=100\frac{B(C)}{B(C_*)}\end{aligned}`,
+                    note: t('三聚体指数 I 以理论峰值的百分比表示。超过峰值浓度后，单靶点占有率仍上升，但三聚体指数下降。', 'The trimer index I is a percentage of its theoretical peak. Above the peak concentration, individual occupancies keep rising as the trimer index falls.'),
+                  },
+                ]}
+                scope={t('这是平衡结合示意图，未模拟时间过程或实际突触数。分子量、生物利用度和 NOAEL 仅用于剂量换算。', 'This equilibrium model omits time courses and does not count synapses. Molecular weight, bioavailability and NOAEL enter only the dose calculations.')}
+                example={t(`当两个解离常数为 ${mabelIn.kdTumor_nM} 与 ${mabelIn.kdCd3_nM} nM 时，三聚体指数在 ${mabelRes.optimalTrimerConc_nM} nM 达峰。MABEL 浓度为 ${mabelIn.mabelConc_nM} nM。`, `With dissociation constants of ${mabelIn.kdTumor_nM} and ${mabelIn.kdCd3_nM} nM, the index peaks at ${mabelRes.optimalTrimerConc_nM} nM. MABEL is at ${mabelIn.mabelConc_nM} nM.`)}
+              />
             </div>
           </div>
         </div>
@@ -305,6 +321,21 @@ export const TceMabelSudSimulator: React.FC = () => {
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
+              <PlotMath
+                model="tce_mabel_sud"
+                rows={[
+                  {
+                    latex: String.raw`\begin{aligned}\Delta C&=\frac{1000D}{150(4.5)},\quad \dot C=-\frac{\ln 2}{T}C\\H&=\frac{C^{1.4}}{1.8^{1.4}+C^{1.4}}\end{aligned}`,
+                    note: t(`初始浓度为 0。每次 D mg 即时分布于 4.5 L，按 150 kDa 换算为 nM。药物半衰期 T 为 ${sudIn.halfLife_days} 天，H 为刺激强度。`, `Start drug-free. Each D mg dose distributes instantly in 4.5 L. Use 150 kDa to convert to nM. Drug half-life T is ${sudIn.halfLife_days} days and H is stimulus intensity.`),
+                  },
+                  {
+                    latex: String.raw`\begin{aligned}\dot P&=0.08(1-P)-2.4HP,\quad P(0)=1\\\dot I&=4200HP-6\ln(2)(I-5),\quad I(0)=5\end{aligned}`,
+                    note: t('时间以天计。可反应比例 P 在刺激下消耗并缓慢恢复。两条线均显示 IL-6 浓度 I（pg/mL），其半衰期为 4 小时。', 'Time is in days. The responsive fraction P is depleted by stimulation and recovers slowly. Both lines show IL-6 concentration I (pg/mL) with a 4 h half-life.'),
+                  },
+                ]}
+                scope={t(`直接组在第 0、7、14 天给全剂量。阶梯组在第 0、${sudIn.step2Day}、${sudIn.targetDay} 天分别给 ${sudIn.step1Dose_mg}、${sudIn.step2Dose_mg}、${sudIn.targetDose_mg} mg，随后每周维持至第 21 天前。四阶龙格–库塔步长为 0.05 天，图中每 0.2 天取点。500 pg/mL 仅供比较。`, `The direct arm receives full doses on days 0, 7 and 14. Step-up doses of ${sudIn.step1Dose_mg}, ${sudIn.step2Dose_mg} and ${sudIn.targetDose_mg} mg fall on days 0, ${sudIn.step2Day} and ${sudIn.targetDay}, then continue weekly before day 21. RK4 uses 0.05-day steps and the plot samples every 0.2 days. The 500 pg/mL line is illustrative.`)}
+                example={t(`目标剂量为 ${sudIn.targetDose_mg} mg 时，直接组与阶梯组的 IL-6 峰值分别为 ${sudRes.peakIl6Direct_pgMl} 和 ${sudRes.peakIl6Sud_pgMl} pg/mL。`, `At a target dose of ${sudIn.targetDose_mg} mg, peak IL-6 is ${sudRes.peakIl6Direct_pgMl} pg/mL with immediate full dosing and ${sudRes.peakIl6Sud_pgMl} pg/mL with step-up dosing.`)}
+              />
             </div>
           </div>
         </div>

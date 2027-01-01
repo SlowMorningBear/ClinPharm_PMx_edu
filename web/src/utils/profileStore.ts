@@ -1,10 +1,11 @@
+import { readCourseItem } from './courseStorage';
 import { hasUnknownVersion } from './profileCodec';
 import { createEmptyProfile, exportLearningProfileJson, importLearningProfileJson, type LearningProfile } from './learningProfile';
 
-// Preserve the existing storage key so a V1 profile can be read in place.
-export const PROFILE_KEY = 'pmx_edu_learning_profile_v1';
-const PREVIOUS = 'pmx_edu_before_import';
-const LEGACY = 'pmx_edu_completed_cases_v1';
+// Read records written before the repository rename without rewriting them on load.
+export const PROFILE_KEY = 'ClinPharm_PMx_edu_learning_profile_v1';
+const PREVIOUS = 'ClinPharm_PMx_edu_before_import';
+const LEGACY = 'ClinPharm_PMx_edu_completed_cases_v1';
 type StoragePort = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export interface ProfileSnapshot {
@@ -18,16 +19,16 @@ export interface ProfileSnapshot {
 }
 const unavailable = '浏览器限制了本地存储，或可用空间不足。请下载当前档案，恢复存储权限或清理空间后重试。';
 const conflict = '另一个页面已修改档案。请先下载本页记录，再刷新读取最新版本。';
-const ORIGINAL = 'pmx_edu_before_recovery';
+const ORIGINAL = 'ClinPharm_PMx_edu_before_recovery';
 
 export function readProfile(storage?: StoragePort): ProfileSnapshot {
   try {
     const db = storage ?? window.localStorage;
-    const raw = db.getItem(PROFILE_KEY);
-    const backupRaw = db.getItem(PREVIOUS);
+    const raw = readCourseItem(db, PROFILE_KEY);
+    const backupRaw = readCourseItem(db, PREVIOUS);
     const backup = backupRaw ? importLearningProfileJson(backupRaw) ?? undefined : undefined;
-    const original = db.getItem(ORIGINAL);
-    const legacy = raw === null ? db.getItem(LEGACY) : null;
+    const original = readCourseItem(db, ORIGINAL);
+    const legacy = raw === null ? readCourseItem(db, LEGACY) : null;
     const data = legacy === null ? raw : '{"completedCaseIds":' + legacy + '}';
     const profile = data === null ? createEmptyProfile() : importLearningProfileJson(data);
     const files = { raw, backupRaw, backup, original };
@@ -56,8 +57,8 @@ export function persistProfile(
   if (!recovering && previous.error && previous.error !== unavailable) return failure(previous.error);
   try {
     const db = storage ?? window.localStorage;
-    const stale = () => db.getItem(PROFILE_KEY) !== previous.raw
-      || (recovering && db.getItem(PREVIOUS) !== previous.backupRaw);
+    const stale = () => readCourseItem(db, PROFILE_KEY) !== previous.raw
+      || (recovering && readCourseItem(db, PREVIOUS) !== previous.backupRaw);
     if (stale()) return failure(conflict);
     const raw = JSON.stringify(next);
     if (!importLearningProfileJson(raw)) return failure('档案未通过校验，已保留原文件。');
@@ -69,7 +70,7 @@ export function persistProfile(
     // Keep the last valid backup intact during recovery. Archive the exact
     // unreadable string separately, including an empty or truncated file.
     const key = recovering ? ORIGINAL : PREVIOUS;
-    const before = db.getItem(key);
+    const before = readCourseItem(db, key);
     // A second tab can change just the backup while the import preview is open.
     const expected = recovering ? previous.original : previous.backupRaw;
     if (before !== (expected ?? null)) return failure(conflict);
@@ -78,7 +79,7 @@ export function persistProfile(
     let changed = false;
     try {
       changed = stale();
-      if (db.getItem(key) !== copy) return failure(conflict);
+      if (readCourseItem(db, key) !== copy) return failure(conflict);
       if (!changed) {
         db.setItem(PROFILE_KEY, raw);
         return {
@@ -92,7 +93,7 @@ export function persistProfile(
       // Roll back only our own write, even if the final setItem exceeded quota.
     }
     try {
-      if (db.getItem(key) !== copy) return failure(conflict);
+      if (readCourseItem(db, key) !== copy) return failure(conflict);
       if (before === null) db.removeItem(key);
       else db.setItem(key, before);
     } catch {
@@ -109,7 +110,7 @@ export function downloadProfile(profile: LearningProfile | string) {
   const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = (typeof profile === 'string' ? 'pmx_original_' : 'pmx_profile_') + new Date().toISOString().slice(0, 10) + '.json';
+  link.download = (typeof profile === 'string' ? 'ClinPharm_PMx_edu_original_' : 'ClinPharm_PMx_edu_profile_') + new Date().toISOString().slice(0, 10) + '.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

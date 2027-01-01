@@ -12,7 +12,7 @@ import {
   simulateTceStepUpDosing,
 } from '../web/src/engine/pkpdEngine';
 
-describe('PMx_edu Quantitative Simulation Engine', () => {
+describe('ClinPharm_PMx_edu Quantitative Simulation Engine', () => {
   it('computes MABEL dose with exact nM * kDa * L = ug dimensional consistency', () => {
     const res = simulateTceMabel({
       mabelConc_nM: 0.01, // 10 pM
@@ -154,7 +154,7 @@ import {
   simulateSirnaPkPd,
 } from '../web/src/engine/pkpdEngine';
 
-describe('PMx_edu Wave 2 Quantitative Simulators (C07–C12)', () => {
+describe('ClinPharm_PMx_edu Wave 2 Quantitative Simulators (C07–C12)', () => {
   it('shows SC QW lowers Cmax & ARIA-E risk vs IV Q2W at matched Cavg in APOE e4 homozygotes', () => {
     const iv = simulateCnsAriaScBridge({
       route: 'IV_Q2W',
@@ -255,7 +255,7 @@ import {
   simulateProtacDegrader,
 } from '../web/src/engine/pkpdEngine';
 
-describe('PMx_edu Wave 3 Quantitative Simulators (C13–C17)', () => {
+describe('ClinPharm_PMx_edu Wave 3 Quantitative Simulators (C13–C17)', () => {
   it('captures PROTAC catalytic degradation and hook peak concentration sqrt(Kd_T * Kd_E3)', () => {
     const res = simulateProtacDegrader({
       dose_mg: 200,
@@ -339,7 +339,7 @@ import {
   evaluateFihSafetyAndMist,
 } from '../web/src/engine/pkpdEngine';
 
-describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
+describe('ClinPharm_PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
   it('shows extended 3-hr infusion dramatically rescues %fT>MIC & PTA in ICU ARC patients', () => {
     const bolus = simulateAntimicrobialPta({
       dose_g: 2.0,
@@ -440,7 +440,7 @@ describe('PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () => {
   });
 });
 
-describe('PMx_edu Wave 10 Core PMx Mastery Simulators (25–28)', () => {
+describe('ClinPharm_PMx_edu Wave 10 Core PMx Mastery Simulators (25–28)', () => {
   it('computes MBMA Phase 3 PoS that penalizes higher between-trial heterogeneity tau', () => {
     const lowTau = simulateMbmaBenchmarkPos({
       candidateDose_mg: 120,
@@ -529,7 +529,7 @@ describe('PMx_edu Wave 10 Core PMx Mastery Simulators (25–28)', () => {
   });
 });
 
-describe('PMx_edu Wave 11 Advanced PMx Engines (29–32)', () => {
+describe('ClinPharm_PMx_edu Wave 11 Advanced PMx Engines (29–32)', () => {
   it('detects 1-CMT smile, additive funnel, and $MIX bimodality then resolves all diagnostics cleanly', () => {
     const bad = evaluatePopPkGofDiagnostics({
       structuralModel: 'ONE_CMT',
@@ -614,7 +614,7 @@ describe('PMx_edu Wave 11 Advanced PMx Engines (29–32)', () => {
   });
 });
 
-describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
+describe('ClinPharm_PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
   it('compares theoretical signals for the umbrella design without claiming observed PoC', () => {
     const res = evaluateMcpModDoseFinding({
       trueShape: 'QUADRATIC_UMBRELLA',
@@ -737,7 +737,7 @@ describe('PMx_edu Wave 12 Frontier PMx Engines (33–36)', () => {
   });
 });
 
-describe('PMx_edu FIH Mega-Expansion Engines (37–40)', () => {
+describe('ClinPharm_PMx_edu FIH Mega-Expansion Engines (37–40)', () => {
   it('enforces MABEL over NOAEL MRSD for high-risk agonist biologics with species sensitivity gap', () => {
     const res = evaluateFihStartingDose({
       modalityMode: 'HIGH_RISK_BIOLOGIC',

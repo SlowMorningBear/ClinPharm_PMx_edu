@@ -1,6 +1,7 @@
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
+import { PlotMath } from '../PlotMath';
 import { C117Diary } from './C117Diary';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import {
@@ -110,6 +111,21 @@ export const AntimicrobialPtaSimulator: React.FC = () => {
               </div>
             </div>
           </div>
+          <PlotMath
+            model="antimicrobial_pta"
+            rows={[
+              { latex: String.raw`CL_0=1.2+0.085\,CL_{cr},\quad k=CL/22`,
+                note: t('CLcr 用 mL/min。曲线采用典型清除率 CL₀（L/h），容积 22 L。', 'Enter CLcr in mL/min. The curve uses typical clearance CL₀ (L/h) and a 22 L volume.') },
+              { latex: String.raw`\begin{aligned}P&=\frac{1000 D f_u}{T\,CL},\quad H=P\frac{1-e^{-kT}}{1-e^{-k\tau}}\\ L&=H e^{-k(\tau-T)}\end{aligned}`,
+                note: t('剂量 D（g）每 τ 小时静滴一次，输注时间 T 不超过 τ。P 为持续输注平台，H、L 为稳态游离峰、谷浓度（mg/L）。', 'Infuse D (g) every τ hours for T hours, capped at τ. P is the infusion plateau. H and L are steady-state free peak and trough (mg/L).') },
+              { latex: String.raw`C_u(t)=\begin{cases}P+(L-P)e^{-kt}&0\le t\le T\\ H e^{-k(t-T)}&T<t\le\tau\end{cases}`,
+                note: t('从输注开始每隔 τ/40 取点，并补入输注结束时点。红线为选定的 MIC（mg/L）。', 'Sample every τ/40 from infusion onset and at infusion end. The red line marks the selected MIC (mg/L).') },
+              { latex: String.raw`\begin{aligned}CL_i&=CL_0 e^{0.30\Phi^{-1}(i/100)}\\ F_i(M)&=\frac{100}{\tau}\int_0^\tau\mathbf{1}_{C_{u,i}(t)>M}\,dt\\ \mathrm{PTA}(M)&=\frac{100}{99}\sum_{i=1}^{99}\mathbf{1}_{F_i(M)\ge F_*}\end{aligned}`,
+                note: t('按标准正态分位数取 99 个 CL。每个 MIC 值 M 下，按交点求超标时间百分比 F，再统计达到药效目标 F* 的比例。绿线为 90%。', 'Use 99 standard normal quantiles for CL. At each MIC M, calculate percent time above M from the crossings. Count profiles meeting target F*. Green marks 90% PTA.') },
+            ]}
+            scope={t('一室稳态模型只让清除率变化。90% 仅为本练习的覆盖标准。', 'Only clearance varies in this one-compartment steady-state model. The 90% benchmark is for this exercise.')}
+            example={t(`MIC 为 ${inp.targetMic_mgL} mg/L 时，典型患者有 ${res.typicalFtGtMicPct}% 的时间超过 MIC，群体 PTA 为 ${res.ptaAtTargetMicPct}%。`, `At MIC ${inp.targetMic_mgL} mg/L, typical time above MIC is ${res.typicalFtGtMicPct}% and population PTA is ${res.ptaAtTargetMicPct}%.`)}
+          />
         </div>
       </div>
     </div>
@@ -173,6 +189,23 @@ export const LaiFlipFlopSimulator: React.FC<{ showDiary?: boolean }> = ({ showDi
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="lai_flipflop_tail"
+            rows={[
+              { latex: String.raw`\begin{aligned}k_a&=\ln 2/t_{1/2,a},\quad k_e=\ln 2/t_{1/2,e}\\ \dot A&=-k_a A,\quad\dot B=k_a A-k_e B\end{aligned}`,
+                note: t('储库 A 和中央室 B 从 0 mg 开始。半衰期用天，吸收和消除均为一级过程，等速时同样适用。', 'Depot A and central amount B start at 0 mg. Half-lives are in days. These first-order equations also hold for equal rates.') },
+              { latex: String.raw`\Delta A_{56j}=D,\quad C=\frac{1000 B}{12}`,
+                note: t(`第 0 天起每 56 天注射 D mg，共 ${inp.nDosesBeforeStop} 次。表观容积 12 L，每周绘制浓度 C（ng/mL）。`, `Give D mg every 56 days from day 0 for ${inp.nDosesBeforeStop} injections. The apparent volume is 12 L. Plot C (ng/mL) weekly.`) },
+              { latex: String.raw`N=\sum_{d=1}^{300}\mathbf{1}_{0.5I\le C(s+d)<4I}`,
+                note: t('I 为 PA-IC90。自首次停针日 s 的次日起逐日统计落在两条界线间的天数，含下界、不含上界。', 'I is PA-IC90. Count daily values between the lines starting the day after the first omitted dose s. Include the lower bound only.') },
+              ...(showDiary ? [{
+                latex: String.raw`\begin{aligned}N_{\rm open}&=\sum_i O_i\\N_{\rm missing}&=\sum_i(1-O_i)(1-R_i)\\ N_{\rm skipped}&=\sum_i(1-A_i)\\ N_{\rm unlogged}&=\sum_i A_i(1-O_i)\end{aligned}`,
+                note: t('四天口服日记中，O、R 分别表示开盒记录和自报（有为 1）。仅在假设服药历史 Aᵢ（服为 1）下才统计漏服与已服漏记天数。日记不影响注射曲线。', 'In the four-day oral diary, O and R flag openings and reports (1 if recorded). Only an assumed dose history Aᵢ (1 if taken) permits counting skips and unlogged doses. The diary leaves injections unchanged.'),
+              }] : []),
+            ]}
+            scope={t('有限次注射，无需假设达到稳态。模拟窗口不能预测耐药发生。', 'A finite course requires no steady-state assumption. Time in this window cannot predict resistance.')}
+            example={t(`第 ${(inp.nDosesBeforeStop - 1) * 56} 天给药前为 ${res.preLastDose_ngMl} ng/mL，停针后窗口内共 ${res.daysInResistanceTail} 天。`, `Predose C on day ${(inp.nDosesBeforeStop - 1) * 56} is ${res.preLastDose_ngMl} ng/mL. The tail includes ${res.daysInResistanceTail} daily readings in range.`)}
+          />
         </div>
       </div>
     </div>
@@ -199,7 +232,7 @@ export const TgiOsJointSimulator: React.FC = () => {
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-4">
           <Slider label={t('治疗组肿瘤杀伤速率 kd', 'Tumor kill rate on treatment (kd)')} value={inp.killRateKd_perWeek} {...sliderDomains.tgi_os_joint.killRateKd_perWeek} onChange={(v) => setInp((p) => ({ ...p, killRateKd_perWeek: v }))} />
-          <Slider label={t('治疗组净生长速率 kg', 'Tumor growth rate on treatment (kg)')} value={inp.growthRateKg_perWeek} {...sliderDomains.tgi_os_joint.growthRateKg_perWeek} onChange={(v) => setInp((p) => ({ ...p, growthRateKg_perWeek: v }))} />
+          <Slider label={t('治疗组净生长速率 kg（扣除药物杀伤前）', 'Treatment arm growth rate before drug killing (kg)')} value={inp.growthRateKg_perWeek} {...sliderDomains.tgi_os_joint.growthRateKg_perWeek} onChange={(v) => setInp((p) => ({ ...p, growthRateKg_perWeek: v }))} />
           <Slider label={t('药效随耐药衰减的速率 λ', 'Rate of loss of drug effect (λ)')} value={inp.resistanceLambda_perWeek} {...sliderDomains.tgi_os_joint.resistanceLambda_perWeek} onChange={(v) => setInp((p) => ({ ...p, resistanceLambda_perWeek: v }))} />
           <Slider label={t('对照组生长速率 kg,ctrl', 'Control growth rate kg,ctrl')} value={inp.controlKg_perWeek} {...sliderDomains.tgi_os_joint.controlKg_perWeek} onChange={(v) => setInp((p) => ({ ...p, controlKg_perWeek: v }))} />
         </div>
@@ -225,6 +258,19 @@ export const TgiOsJointSimulator: React.FC = () => {
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="tgi_os_joint"
+            rows={[
+              { latex: String.raw`\begin{aligned}L(t,r)&=(1-e^{-rt})/r,\quad L(t,0)=t\\ S_T(t)&=S_0 e^{k_g t-k_d L(t,\lambda)}\\ S_C(t)&=S_0 e^{k_{g,c}t-0.45 k_d L(t,1.2\lambda)}\end{aligned}`,
+                note: t(`基线直径 S₀ 为 ${inp.baselineTumor_mm} mm。按周计算，生长、杀伤和药效衰减速率均以周⁻¹ 表示。对照组杀伤速率为治疗组的 45%，衰减快 20%。`, `Baseline diameter S₀ is ${inp.baselineTumor_mm} mm. Time is in weeks. Growth, kill and decay rates are per week. Controls have 45% of the initial kill rate and 20% faster decay.`) },
+              { latex: String.raw`\Delta(t)=100\left(S_T(t)/S_0-1\right)`,
+                note: t('每两周绘图。最低点取 0–36 周内治疗组的连续最小值。', 'Plot every two weeks. The nadir is the continuous treatment minimum over weeks 0–36.') },
+              { latex: String.raw`\ln HR=0.55\left[\ln\frac{k_g}{k_{g,c}}+\frac{S_T(8)-S_C(8)}{S_0}\right]`,
+                note: t('用两组生长速率比和第 8 周标准化直径差构造生存关联。', 'The survival link uses the growth-rate ratio and the normalized week 8 diameter difference.') },
+            ]}
+            scope={t('假设杀伤作用随时间指数衰减。HR 系数为教学假设，未拟合生存数据。', 'Drug killing decays exponentially. The HR coefficient is assumed for teaching. No survival data were fitted.')}
+            example={t(`第 8 周治疗组直径变化 ${res.week8TsrPct}%，示例 HR 为 ${res.predictedOsHr}。`, `At week 8, treated diameter changes by ${res.week8TsrPct}%. The illustrative HR is ${res.predictedOsHr}.`)}
+          />
         </div>
       </div>
     </div>
@@ -239,6 +285,7 @@ export const TmddQssSinkSimulator: React.FC = () => {
   const preset = useSimulatorPreset();
   const [inp, setInp] = useState(() => preset.merge({ dose_mg: 120, clLinear_Lday: 0.25, vmax_mgDay: 18, kss_ugMl: 3.0 }));
   const res = useMemo(() => simulateTmddQssSink(inp), [inp]);
+  const postDose = res.series.find(point => point.day === 14)!.conc_ugMl;
 
   return (
     <div className="space-y-4">
@@ -270,6 +317,19 @@ export const TmddQssSinkSimulator: React.FC = () => {
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="tmdd_qss_sink"
+            rows={[
+              { latex: String.raw`C(0^-)=0,\quad C(t_j^+)=C(t_j^-)+D/V`,
+                note: t('两组均在第 0、14 天静脉推注 D mg，V = 4.5 L。图示给药后浓度（mg/L，等于 µg/mL），每半天取点。', 'Both curves use IV boluses of D mg on days 0 and 14 with V = 4.5 L. Plot every half day, using postdose concentrations on dosing days (mg/L, equivalent to µg/mL).') },
+              { latex: String.raw`\begin{aligned}CL(C)&=CL_L+\frac{V_{\max}}{K_{ss}+C}\\ \dot C&=-CL(C)\,C/V\\ \dot C_L&=-CL_L C_L/V\end{aligned}`,
+                note: t(`线性参考的清除率为 ${inp.clLinear_Lday} L/d。TMDD 另加饱和消除，Vmax 用 mg/d，Kss 用 µg/mL。`, `Linear clearance is ${inp.clLinear_Lday} L/day. TMDD adds saturable elimination with Vmax in mg/day and Kss in µg/mL.`) },
+              { latex: String.raw`C_*=C(14^-),\quad TO_*=100\,C_* /(K_{ss}+C_*)`,
+                note: t('谷值占有率（%）与表观清除率均按第二针前的浓度计算。', 'Trough occupancy (%) and clearance use the concentration immediately before dose two.') },
+            ]}
+            scope={t('一室准稳态近似，容量固定，未模拟靶点更新。非线性曲线用四阶龙格–库塔法求解，步长不超过 0.1 天。', 'This one-compartment QSS approximation fixes capacity and omits target turnover. Fourth-order Runge–Kutta steps for TMDD are at most 0.1 day.')}
+            example={t(`第 14 天给药前约 ${res.day14Trough_ugMl} µg/mL，给药后约 ${postDose} µg/mL。`, `Day 14 concentration is about ${res.day14Trough_ugMl} µg/mL before dosing and ${postDose} µg/mL after dosing.`)}
+          />
         </div>
       </div>
     </div>
@@ -323,6 +383,17 @@ export const CovalentToSimulator: React.FC = () => {
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="covalent_to_turnover"
+            rows={[
+              { latex: String.raw`\begin{aligned}\Delta G&=0.45D,\quad \dot G=-1.1G\\ \dot C_u&=1.1G-(\ln 2/t_{1/2,p})C_u\end{aligned}`,
+                note: t(`从 0 小时起每 ${inp.dosingInterval_hr} 小时口服 D mg，至 120 小时前。按 0.45 nM/mg 换算为吸收池 G，吸收速率常数为 1.1 h⁻¹。右轴为游离浓度（nM）。`, `Oral doses of D mg start at hour 0 and repeat every ${inp.dosingInterval_hr} h through hour ${120 - inp.dosingInterval_hr}. Convert to gut pool G at 0.45 nM/mg. Absorption is 1.1 h⁻¹. Free concentration (nM) uses the right axis.`) },
+              { latex: String.raw`\dot O=q C_u(100-O)-\frac{\ln 2}{t_{1/2,r}}O`,
+                note: t(`左轴为占有率 O（%）。共价结合效率 q = kinact/KI = ${inp.kinactOverKi_perHrNm} nM⁻¹·h⁻¹。p、r 分别指血浆和靶点再合成半衰期（小时）。`, `Left axis shows occupancy O (%). Binding efficiency q = kinact/KI = ${inp.kinactOverKi_perHrNm} nM⁻¹ h⁻¹. Half-lives p and r refer to plasma and target resynthesis (h).`) },
+            ]}
+            scope={t('各初值为 0。不可逆结合后靠靶点更新恢复。四阶龙格–库塔法步长 0.025 小时，每小时绘图。第 96 小时未必达到稳态。', 'All states start at zero. Target turnover restores unbound sites after irreversible binding. Fourth-order Runge–Kutta uses 0.025 h steps with hourly plotting. Steady state at 96 h is not assumed.')}
+            example={t(`第 96 小时给药前游离浓度为 ${res.plasmaTrough_nM} nM，占有率为 ${res.steadyStateTroughOccupancyPct}%。`, `Just before dosing at 96 h, free concentration is ${res.plasmaTrough_nM} nM and occupancy is ${res.steadyStateTroughOccupancyPct}%.`)}
+          />
         </div>
       </div>
     </div>
@@ -380,6 +451,21 @@ export const FcrnIggQspSimulator: React.FC = () => {
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="fcrn_igg_qsp"
+            rows={[
+              { latex: String.raw`\Delta X=2.5 D,\quad \dot X=-\frac{\ln 2}{4.5}X`,
+                note: inp.regimen === 'CYCLIC_4QW_Q8W'
+                  ? t('药物水平 X 从 0 开始，按 D（mg/kg）换算为模型单位。第 0、7、14、21、56、63、70、77 天给药。', 'Drug level X starts at zero in model units scaled from D (mg/kg). Dose on days 0, 7, 14, 21, 56, 63, 70 and 77.')
+                  : t('药物水平 X 从 0 开始，按 D（mg/kg）换算为模型单位。第 0–98 天每 14 天给药一次。', 'Drug level X starts at zero in model units scaled from D (mg/kg). Dose every 14 days from day 0 through day 98.') },
+              { latex: String.raw`\begin{aligned}O&=100X/(4+X)\\ B&=1+(B_{\max}-1)O/100\\ \dot I&=\frac{\ln 2}{21}(100-B I)\end{aligned}`,
+                note: t('O 为 FcRn 阻断率（%），给药时取给药后值。半效水平为 4。B 为分解速率倍数。IgG 残余 I 从 100% 开始，合成恒定，基础半衰期 21 天。', 'FcRn blockade O (%) uses postdose levels at dose times. Half-blockade occurs at 4 units. B multiplies catabolism. IgG remaining I starts at 100% with constant synthesis and a baseline half-life of 21 days.') },
+              { latex: String.raw`\bar R=\frac{1}{112}\int_0^{112}(100-I(t))\,dt`,
+                note: t('IgG 每 0.05 天用四阶龙格–库塔法更新，平均降幅用梯形法计算。每两天绘图，部分给药日未显示。', 'Update IgG every 0.05 day by fourth-order Runge–Kutta and average the reduction by trapezoids. Plotting every two days misses some dose times.') },
+            ]}
+            scope={t('模型只描述总 IgG 周转。给药瞬间阻断率跳升，IgG 连续变化。', 'The model describes total IgG turnover only. Blockade jumps at doses while IgG remains continuous.')}
+            example={t(`第 56 天 IgG 降幅为 ${res.day56IggReductionPct}%，112 天平均降幅为 ${res.timeAveragedReductionPct}%。`, `IgG falls ${res.day56IggReductionPct}% by day 56. The mean reduction over 112 days is ${res.timeAveragedReductionPct}%.`)}
+          />
         </div>
       </div>
     </div>
@@ -428,6 +514,19 @@ export const CnsBbbPetRoSimulator: React.FC = () => {
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="cns_bbb_pet_ro"
+            rows={[
+              { latex: String.raw`x_j=j\,C_{u,p}/10,\quad j=0,\ldots,20`,
+                note: t('横轴取血浆游离浓度设定值的 0–2 倍。中点对应卡片读数。', 'The x-axis spans zero to twice the selected unbound plasma concentration. The midpoint gives the card values.') },
+              { latex: String.raw`C_B=K_{p,uu,\mathrm{brain}}\,x_j,\quad C_S=r_{\rm CSF}\,x_j`,
+                note: t('两种比值分别把血浆游离浓度换算为脑内游离浓度和脑脊液浓度。浓度和 Ki 均用 nM。', 'The two ratios convert unbound plasma levels to free brain and CSF concentrations. Concentrations and Ki are in nM.') },
+              { latex: String.raw`RO(C)=\frac{100 C}{K_i+C}`,
+                note: t('实线代入脑内浓度，虚线代入脑脊液浓度。绿线标出 60% 和 85% 两个练习界值。', 'Use brain levels for the solid line and CSF levels for the dashed line. Green marks the exercise bounds of 60% and 85%.') },
+            ]}
+            scope={t('假设分配比恒定、单一位点达到平衡。脑脊液替代值可能有偏，图中没有实测 PET 数据。', 'This assumes constant partitioning and single-site equilibrium. CSF can bias the estimate. No PET measurements enter these curves.')}
+            example={t(`血浆游离浓度为 ${inp.unboundPlasmaConc_nM} nM 时，脑内模型占有率为 ${res.truePetRoPct}%，脑脊液估算为 ${res.naiveCsfRoPct}%。`, `At ${inp.unboundPlasmaConc_nM} nM free in plasma, brain RO is ${res.truePetRoPct}% and the CSF estimate is ${res.naiveCsfRoPct}%.`)}
+          />
         </div>
       </div>
     </div>
@@ -473,6 +572,19 @@ export const BlqM3TvcSimulator: React.FC = () => {
               </ResponsiveContainer>
             </div>
           </div>
+          <PlotMath
+            model="blq_m3_tvc_bias"
+            rows={[
+              { latex: String.raw`\begin{aligned}M_q&=18+c\,a_q\\ a&=(-8.5,-3,2.5,7.5)\\ M_{\rm adj}&=(17.2,17.8,18.1,18.4)\end{aligned}`,
+                note: t('按谷浓度由低到高排列 Q1–Q4。红柱为中位总生存期 M（月），随混杂强度 c 变化。绿柱为固定的假设校正值。', 'Q1–Q4 run from lowest to highest trough. Red bars give median survival M (months) as confounding strength c varies. Green bars use fixed adjusted assumptions.') },
+              { latex: String.raw`HR_{4:1}=e^{-0.72c},\quad HR_{\rm adj}=0.94`,
+                note: t('风险比另行设定，不由柱高推算。', 'The hazard ratios are assigned separately from the survival medians.') },
+              { latex: String.raw`\begin{aligned}T_{M1}&=T(1+0.95f+0.85f^2)\\ T_{M3}&=T(1+0.03 f)\end{aligned}`,
+                note: t('BLQ 百分比除以 100 得 f。真实半衰期 T（小时）和 f 只影响半衰期卡片。', 'Divide the BLQ percentage by 100 to obtain f. True half-life T (h) and f affect only the half-life cards.') },
+            ]}
+            scope={t('两组公式独立演示偏倚。没有进行删失似然拟合或因果校正。', 'These independent illustrations of bias involve no censored-likelihood fit or causal adjustment.')}
+            example={t(`c = ${inp.cachexiaClConfoundingStrength} 时，Q1 和 Q4 的未校正中位生存期分别为 ${res.quartileChart[0].naiveOsMonths} 和 ${res.quartileChart[3].naiveOsMonths} 个月。`, `At c = ${inp.cachexiaClConfoundingStrength}, unadjusted median survival is ${res.quartileChart[0].naiveOsMonths} months in Q1 and ${res.quartileChart[3].naiveOsMonths} in Q4.`)}
+          />
         </div>
       </div>
     </div>

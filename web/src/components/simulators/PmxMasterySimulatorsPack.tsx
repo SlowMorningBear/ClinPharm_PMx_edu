@@ -1,6 +1,7 @@
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
+import { PlotMath } from '../PlotMath';
 import { useSimulatorPreset } from './SimulatorPresetContext';
 import { PrecisionSlider as Slider } from './PrecisionSlider';
 import {
@@ -107,20 +108,35 @@ export const MbmaBenchmarkSimulator: React.FC = () => {
           <Slider label={t('试验间异质性 τ (MBMA)', 'Between-trial heterogeneity τ')} value={tau} {...sliderDomains.mbma_benchmark_pos.tau} onChange={setTau} />
           <Slider label={t('Phase 3 单臂样本量 N', 'Phase 3 participants per arm')} value={nArm} {...sliderDomains.mbma_benchmark_pos.nArm} onChange={setNArm} />
         </div>
-        <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={res.doseCurve}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis type="number" domain={[10, 250]} dataKey="dose_mg" unit="mg" fontSize={11} />
-              <YAxis unit="%" domain={[20, 95]} fontSize={11} />
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <ReferenceLine x={dose} stroke="#475569" strokeDasharray="3 3" />
-              <Line type="monotone" dataKey="candidatePct" name={t('候选药 MBMA 剂量-效应曲线', 'MBMA dose–response curve')} stroke="#0284c7" strokeWidth={2.6} />
-              <Line type="monotone" dataKey="socRefPct" name={t('标杆 SOC 历史均值', 'Historical SOC mean')} stroke="#64748b" strokeDasharray="4 4" strokeWidth={2} />
-              <Line type="monotone" dataKey="tppTargetPct" name={t('商业 TPP 差异化目标线', 'TPP target')} stroke="#059669" strokeDasharray="5 3" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
+        <div className="min-w-0 space-y-3 lg:col-span-7">
+          <div className="h-72 rounded-xl border border-slate-200 bg-white p-3">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={res.doseCurve}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis type="number" domain={[10, 250]} dataKey="dose_mg" unit="mg" fontSize={11} />
+                <YAxis unit="%" domain={[20, 95]} fontSize={11} />
+                <Tooltip />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <ReferenceLine x={dose} stroke="#475569" strokeDasharray="3 3" />
+                <Line type="monotone" dataKey="candidatePct" name={t('候选药 MBMA 剂量-效应曲线', 'MBMA dose–response curve')} stroke="#0284c7" strokeWidth={2.6} />
+                <Line type="monotone" dataKey="socRefPct" name={t('标杆 SOC 历史均值', 'Historical SOC mean')} stroke="#64748b" strokeDasharray="4 4" strokeWidth={2} />
+                <Line type="monotone" dataKey="tppTargetPct" name={t('商业 TPP 差异化目标线', 'TPP target')} stroke="#059669" strokeDasharray="5 3" strokeWidth={2} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <PlotMath
+            model="mbma_benchmark_pos"
+            rows={[
+              { latex: String.raw`R(d)=\min\left(96,14+\frac{E_{\max}d^{1.25}}{ED_{50}^{1.25}+d^{1.25}}\right)`,
+                note: t('每 10 mg 计算一次候选药应答率（%）。d 和 ED50 用 mg。安慰剂应答率为 14%，Emax 为额外应答的百分点数。竖线标出所选剂量。', 'Calculate candidate response (%) every 10 mg. Dose d and ED50 are in mg. Placebo response is 14%. Emax adds percentage points. The vertical line marks the selected dose.') },
+              { latex: String.raw`R_{\rm SOC}=S,\quad R_{\rm TPP}=S+m,\quad \Delta=R(d)-S`,
+                note: t('横线为标准治疗应答率 S 及其加上目标差值 m 后的应答率。', 'Horizontal lines show the standard-of-care response S and that response plus the target margin m.') },
+              { latex: String.raw`\begin{aligned}\sigma^2&=\frac{10^4[p(1-p)+q(1-q)]}{\max(N,20)}+\tau^2+3^2\\ P_b&=100\Phi\big((\Delta-b)/\sigma\big)\end{aligned}`,
+                note: t('p = R(d)/100，q = S/100。每组 N 人，试验间标准差 τ 和模型误差 3 均用百分点。用标准正态分布函数 Φ 计算超过 SOC（b = 0）或 TPP（b = m）的概率。', 'Set p = R(d)/100 and q = S/100. Each arm has N participants. Between-trial SD τ and model SD 3 are in percentage points. Use the standard normal CDF Φ with b = 0 for SOC or b = m for TPP.') },
+            ]}
+            scope={t('假设两组独立。N 和 τ 只改变预测不确定性，不改变曲线。本例未拟合真实试验数据。', 'The arms are independent. N and τ change predictive uncertainty only. No trial data were fitted.')}
+            example={t(`剂量 ${dose} mg 时，预测应答率为 ${res.predictedCandidatePct}%，预测差值的标准差为 ${res.predictiveSdPct} 个百分点。`, `At ${dose} mg, predicted response is ${res.predictedCandidatePct}%. The predicted difference has SD ${res.predictiveSdPct} percentage points.`)}
+          />
         </div>
       </div>
     </div>
@@ -179,19 +195,36 @@ export const FribergMyeloSimulator: React.FC = () => {
             {t('谷值按小时计算，图中每 12 小时取点。课堂标准为谷值 ≥0.75 ×10⁹/L 且 Grade 4 风险 ≤15%。风险按谷值对数标准差 0.43 估算， 未模拟发热性粒缺，也不能据此调整给药间隔。', 'The nadir uses hourly values. The plot samples every 12 hours. Targets are nadir ≥0.75 ×10⁹/L and grade 4 risk ≤15%. Risk assumes a log-scale nadir SD of 0.43. This model omits febrile neutropenia and cannot guide schedule changes.')}
           </p>
         </div>
-        <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={res.series}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="day" unit="d" fontSize={11} />
-              <YAxis domain={[0, 6]} unit="" fontSize={11} />
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <ReferenceLine y={0.5} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'Grade 4 (0.5)', fontSize: 10, fill: '#e11d48' }} />
-              <ReferenceLine y={1.0} stroke="#d97706" strokeDasharray="3 3" label={{ value: 'Grade 3 (1.0)', fontSize: 10, fill: '#d97706' }} />
-              <Line type="monotone" dataKey="anc" name={t('外周血 ANC (×10⁹/L)', 'Peripheral ANC (×10⁹/L)')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
-            </LineChart>
-          </ResponsiveContainer>
+        <div className="min-w-0 space-y-3 lg:col-span-7">
+          <div className="h-72 rounded-xl border border-slate-200 bg-white p-3">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={res.series}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="day" unit="d" fontSize={11} />
+                <YAxis domain={[0, 6]} unit="" fontSize={11} />
+                <Tooltip />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <ReferenceLine y={0.5} stroke="#e11d48" strokeDasharray="4 4" label={{ value: 'Grade 4 (0.5)', fontSize: 10, fill: '#e11d48' }} />
+                <ReferenceLine y={1.0} stroke="#d97706" strokeDasharray="3 3" label={{ value: 'Grade 3 (1.0)', fontSize: 10, fill: '#d97706' }} />
+                <Line type="monotone" dataKey="anc" name={t('外周血 ANC (×10⁹/L)', 'Peripheral ANC (×10⁹/L)')} stroke="#0284c7" strokeWidth={2.5} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <PlotMath
+            model="friberg_myelosuppression"
+            rows={[
+              { latex: String.raw`\Delta C=D/40,\quad \dot C=-(\ln 2/28)C`,
+                note: t(`第 0 天和第 ${schedule.slice(1, -1)} 天各推注 D mg。初始浓度为 0，容积 40 L，半衰期 28 小时，浓度用 µg/mL。`, `Give boluses of D mg on days 0 and ${schedule.slice(1, -1)}. Initial concentration is zero, volume is 40 L and half-life is 28 h. C is in µg/mL.`) },
+              { latex: String.raw`\begin{aligned}k&=4/\mathrm{MTT},\quad E=\min(0.95,sC)\\ F&=(4.2/\max(A,0.05))^\gamma\\ \dot P&=kP[(1-E)F-1]\end{aligned}`,
+                note: t('MTT 用小时。斜率 s（mL/µg）决定抑制强度 E，外周 ANC（A）经反馈 F 调节增殖池 P。', 'MTT is in hours. Slope s (mL/µg) sets inhibition E. Peripheral ANC (A) regulates proliferation P via feedback F.') },
+              { latex: String.raw`\begin{aligned}X&=(P,T_1,T_2,T_3,A)\\ \dot X_i&=k(X_{i-1}-X_i),\quad i=2,\ldots,5\end{aligned}`,
+                note: t('三个成熟转运室连接增殖池与外周血。各池初值 4.2，四阶龙格–库塔法每小时更新后下限为 0.02（×10⁹/L）。', 'Three transit pools link proliferation to blood. All cell pools start at 4.2 with a floor of 0.02 after each hourly fourth-order Runge–Kutta step (×10⁹/L).') },
+              { latex: String.raw`P_4=100\Phi\!\left(\frac{\ln(0.5/\max(A_{\min},0.05))}{0.43}\right)`,
+                note: t('横线为 0.5 和 1.0 ×10⁹/L。由每小时 ANC 的最低值和标准正态分布函数 Φ 估算 4 级风险（%）。', 'Lines mark 0.5 and 1.0 ×10⁹/L. The hourly ANC minimum and standard normal CDF Φ give the estimated grade 4 risk (%).') },
+            ]}
+            scope={t('图示两周期内的单条 ANC 曲线。人群风险另假设谷值呈对数正态分布。', 'One ANC trajectory spans two cycles. The population risk calculation separately assumes a lognormal nadir.')}
+            example={t(`${schedule}、每次 ${dose} mg 时，第 ${res.timeToNadir_days} 天 ANC 最低，为 ${res.nadirAnc} ×10⁹/L。`, `With ${dose} mg ${schedule}, ANC reaches its minimum of ${res.nadirAnc} ×10⁹/L on day ${res.timeToNadir_days}.`)}
+          />
         </div>
       </div>
     </div>
@@ -244,20 +277,37 @@ export const DOptimalFimSimulator: React.FC = () => {
             {t('比较三个单次口服给药的固定采样方案，未搜索最优时间。用局部灵敏度和固定权重近似 FIM，未纳入个体间变异。 三项未舍入的 RSE', 'Compare three fixed sampling schedules after a single oral dose. No sampling time search is performed. The FIM uses local sensitivities and fixed weights and omits between-subject variability. The three unrounded RSEs')} {res.identifiablePass ? t('均低于', 'are all below') : t('未全部低于', 'are not all below')} 20%{t('。', '.')}
           </p>
         </div>
-        <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={res.comparisonRows}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="design" fontSize={10} />
-              <YAxis unit="%" domain={[0, 100]} fontSize={11} />
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <ReferenceLine y={20} stroke="#e11d48" strokeDasharray="4 4" label={{ value: t('20% RSE 门限', '20% RSE threshold'), fontSize: 10, fill: '#e11d48' }} />
-              <Bar dataKey="clRsePct" name="CL RSE%" fill="#0284c7" />
-              <Bar dataKey="vRsePct" name="V RSE%" fill="#6366f1" />
-              <Bar dataKey="kaRsePct" name="Ka RSE%" fill="#f59e0b" />
-            </BarChart>
-          </ResponsiveContainer>
+        <div className="min-w-0 space-y-3 lg:col-span-7">
+          <div className="h-72 rounded-xl border border-slate-200 bg-white p-3">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={res.comparisonRows}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="nSamplesPerSubj" fontSize={11} interval={0}
+                  tickFormatter={n => t(`${n} 点`, `${n} pts`)} />
+                <YAxis unit="%" domain={[0, 100]} fontSize={11} />
+                <Tooltip labelFormatter={n => t(`每人采样 ${n} 次`, `${n} samples per person`)} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <ReferenceLine y={20} stroke="#e11d48" strokeDasharray="4 4" />
+                <Bar dataKey="clRsePct" name="CL RSE%" fill="#0284c7" />
+                <Bar dataKey="vRsePct" name="V RSE%" fill="#6366f1" />
+                <Bar dataKey="kaRsePct" name="Ka RSE%" fill="#f59e0b" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <p className="text-xs text-slate-600">{t('横轴为每人采样次数，红色虚线标示 20% RSE 门限。', 'The x-axis shows samples per person. The dashed red line marks 20% RSE.')}</p>
+          <PlotMath
+            model="doptimal_fim_design"
+            rows={[
+              { latex: String.raw`\begin{aligned}k_e&=CL/V,\quad \theta=(CL,V,k_a)\\ C(t)&=\frac{100k_a(e^{-k_et}-e^{-k_at})}{V(k_a-k_e)}\end{aligned}`,
+                note: t('0 小时单次口服 100 mg，按一室模型计算浓度（mg/L）。CL = 5 L/h，V = 50 L，ka = 1 h⁻¹。', 'A single oral 100 mg dose at hour 0 gives one-compartment C (mg/L) with CL = 5 L/h, V = 50 L and ka = 1 h⁻¹.') },
+              { latex: String.raw`\begin{aligned}J_t&=\nabla_\theta C(t),\quad r=CV/100\\ v_t&=(r\max(C(t),10^{-4}))^2+0.002^2\\ I&=N\sum_{t\in S}J_t J_t^\top/v_t\end{aligned}`,
+                note: t('用相对步长 10⁻⁴ 的中心差分求导。N 人采用相同时间表 S。密集组在 0.25、0.5、1、2、3、4、6、8、12、24 小时采样。', 'Use central differences with relative step 10⁻⁴. N people share schedule S. Dense samples are at 0.25, 0.5, 1, 2, 3, 4, 6, 8, 12 and 24 h.') },
+              { latex: String.raw`\begin{aligned}RSE_i&=100\sqrt{(I^{-1})_{ii}}/\theta_i\\ D_{\rm eff}&=100\sqrt[3]{\det I/\det I_{10}}\end{aligned}`,
+                note: t('柱高为各参数的相对标准误（%），红线为 20%。D 效率以密集组信息矩阵 I₁₀ 为参照。', 'Bars show relative standard errors (%). Red marks 20%. D-efficiency uses the information matrix I₁₀ for the dense schedule as reference.') },
+            ]}
+            scope={t('固定权重的局部近似。选择方案只切换卡片，图中始终比较三个预设方案。', 'This local approximation holds weights fixed. Selecting a schedule updates the cards while all three presets remain on the chart.')}
+            example={t(`${nSubj} 人、每人采样 ${res.samplingTimes_hr.length} 次、CV 为 ${cv}% 时，CL、V、ka 的 RSE 分别为 ${res.clRsePct}%、${res.vRsePct}%、${res.kaRsePct}%。`, `With ${nSubj} people, ${res.samplingTimes_hr.length} samples each and CV ${cv}%, RSEs for CL, V and ka are ${res.clRsePct}%, ${res.vRsePct}% and ${res.kaRsePct}%.`)}
+          />
         </div>
       </div>
     </div>
@@ -289,16 +339,23 @@ export const DiseaseProgRtteSimulator: React.FC<{
 
   const eventRate = <Kpi label={t('RTTE 年化事件率 (HR)', 'Annualized event rate (HR)')} value={`${res.activeAnnualEventRate}/yr (${res.rtteHazardRatio})`} tone="good" />;
   const eventBaseline = <Slider label={t('RTTE 基线年发作/出血率', 'Baseline events or bleeds per year')} value={baseRate} {...sliderDomains.disease_prog_rtte.baseRate} onChange={setBaseRate} />;
-  const rateHint = t('HR = 1 − 1.45 × 效应比例，年化率 = 基线率 × HR。', ' HR = 1 − 1.45 × effect fraction. Annual rate = baseline rate × HR. ');
+  const eventRow = {
+    latex: String.raw`\begin{aligned}f&=E/100,\quad HR=\max(0.08,1-1.45f)\\ r&=r_0\,HR\end{aligned}`,
+    note: t('事件模型将效应百分数 E 换算为比例 f。基线年事件率 r₀ 乘以固定风险比，得到治疗期间的年均事件次数。', 'The event model converts effect percentage E to fraction f. Multiply baseline events per year r₀ by the constant hazard ratio to get expected events per year on treatment.'),
+  };
+  const eventExample = t(`效应为 ${effect}% 时，${baseRate} 次/年 × ${res.rtteHazardRatio} ≈ ${res.activeAnnualEventRate} 次/年。`, `At ${effect}% effect, ${baseRate} events/year × ${res.rtteHazardRatio} ≈ ${res.activeAnnualEventRate} events/year.`);
 
   if (view === 'events') {
     return (
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-3">
           {eventRate}
-          <p className="text-xs leading-relaxed text-slate-600">
-            {rateHint}{t('这里假设 HR 恒定，无法判断一次给药周期内的风险变化。', 'A constant HR cannot describe changes in risk within a dosing interval.')}
-          </p>
+          <PlotMath
+            model="disease_prog_rtte"
+            rows={[eventRow]}
+            scope={t('这里假设 HR 恒定，无法判断一次给药周期内的风险变化。', 'A constant HR cannot describe changes in risk within a dosing interval.')}
+            example={eventExample}
+          />
         </div>
         <div className="space-y-3">
           <Slider label={t('药物效应强度', 'Effect size')} value={effect} {...sliderDomains.disease_prog_rtte.effect} onChange={setEffect} />
@@ -343,23 +400,41 @@ export const DiseaseProgRtteSimulator: React.FC<{
           {view === 'both' && eventBaseline}
           <p className="text-xs text-slate-600">
             {t('残余差值为延迟组减早治组。0.25 分仅是练习阈值，不能证明疾病修饰。', 'Residual Δ equals delayed minus early treatment. The 0.25-point exercise threshold cannot prove disease modification.')}
-            {view === 'both' && rateHint}
           </p>
         </div>
-        <div className="h-72 rounded-xl border border-slate-200 bg-white p-3 lg:col-span-7">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={res.series}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="month" unit="m" fontSize={11} />
-              <YAxis domain={[2.5, 8]} fontSize={11} />
-              <Tooltip />
-              <Legend wrapperStyle={{ fontSize: 11 }} />
-              <ReferenceLine x={12} stroke="#64748b" strokeDasharray="4 4" />
-              <Line type="monotone" dataKey="purePlaceboScore" name={t('纯自然病程参考', 'Natural history')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} />
-              <Line type="monotone" dataKey="delayedStartScore" name={t('延迟启动组（第 12 月开始）', 'Delayed start (month 12)')} stroke="#f59e0b" strokeWidth={2.4} />
-              <Line type="monotone" dataKey="activeScore" name={t('早期持续治疗组', 'Early continuous treatment')} stroke="#0284c7" strokeWidth={2.6} />
-            </ComposedChart>
-          </ResponsiveContainer>
+        <div className="min-w-0 space-y-3 lg:col-span-7">
+          <div className="h-72 rounded-xl border border-slate-200 bg-white p-3">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={res.series}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="month" unit="m" fontSize={11} />
+                <YAxis domain={[2.5, 8]} fontSize={11} />
+                <Tooltip />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <ReferenceLine x={12} stroke="#64748b" strokeDasharray="4 4" />
+                <Line type="monotone" dataKey="purePlaceboScore" name={t('纯自然病程参考', 'Natural history')} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1.8} />
+                <Line type="monotone" dataKey="delayedStartScore" name={t('延迟启动组（第 12 月开始）', 'Delayed start (month 12)')} stroke="#f59e0b" strokeWidth={2.4} />
+                <Line type="monotone" dataKey="activeScore" name={t('早期持续治疗组', 'Early continuous treatment')} stroke="#0284c7" strokeWidth={2.6} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+          <PlotMath
+            model="disease_prog_rtte"
+            rows={[
+              { latex: String.raw`P(t)=3.2+\alpha t/12,\quad f=E/100`,
+                note: t('自然病程评分 P 起始于 3.2 分。α 为每年增加的分数，t 用月，E 为药物效应百分数。', 'Natural history P starts at 3.2 points. Annual slope α is in points/year, t is in months and E is the effect percentage.') },
+              mech === 'DISEASE_MODIFYING_SLOPE'
+                ? { latex: String.raw`B(u)=\alpha f u/12`,
+                    note: t('治疗 u 个月后，评分较自然病程少增加 B 分。切换后两组斜率相同。', 'After u treatment months the score has risen B points less than natural history. Slopes match after the switch.') }
+                : { latex: String.raw`B(u)=0.55(f/0.30)(1-e^{-0.55u})`,
+                    note: t('对症改善 B 随用药月数 u 增加。起效速率为 0.55 月⁻¹，效应 30% 对应极限改善 0.55 分。', 'Symptomatic relief B builds over u treatment months with onset rate 0.55 per month. A 30% effect approaches 0.55 points of relief.') },
+              { latex: String.raw`\begin{aligned}A(t)&=P(t)-B(t)\\ D(t)&=P(t)-B(\max(0,t-12))\\ \Delta(t)&=D(t)-A(t)\end{aligned}`,
+                note: t('早治组 A 从第 0 月开始治疗，延迟组 D 在第 12 月切换。每两月取点，组差按未舍入值计算。', 'Early treatment A starts at month 0. Delayed treatment D starts at month 12. Scores are plotted every two months. Differences use unrounded scores.') },
+              ...(view === 'both' ? [eventRow] : []),
+            ]}
+            scope={t('假设自然病程线性且持续治疗。残余组差只反映所选机制。', 'Natural progression is linear and treatment continues once started. Residual separation reflects the chosen mechanism only.')}
+            example={t(`药物效应 ${effect}% 时，第 12 月和第 24 月组差分别为 ${res.month12Delta} 和 ${res.month24DelayedStartDelta} 分。`, `At ${effect}% effect, the gap is ${res.month12Delta} points at month 12 and ${res.month24DelayedStartDelta} at month 24.`) + (view === 'both' ? ` ${eventExample}` : '')}
+          />
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -124,7 +125,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
 
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <div className="mb-2 text-xs font-semibold text-slate-700">
-              {t('靶蛋白残余水平（%，左轴）与血浆 PROTAC 浓度（nM，右轴）— 168 小时 QD 模拟', 'Target remaining (%, left) and plasma PROTAC (nM, right) over 168 h of daily dosing')}
+              {t('靶蛋白残余和三元催化驱动力（%，左轴）与血浆 PROTAC 浓度（nM，右轴）', 'Target remaining and ternary activity (%, left) with plasma PROTAC (nM, right)')}
             </div>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -174,6 +175,25 @@ export const ProtacDegraderSimulator: React.FC = () => {
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="protac_degrader_pkpd"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}u_i&=t-24i,\quad k=\ln(2)/12,\quad k_a=0.6\\C(t)&=\frac{1000Dm}{0.75(300)}\frac{k_a}{k_a-k}\!\!\sum_{\substack{0\le i\le6\\u_i\ge0}}\!\!(e^{-ku_i}-e^{-k_a u_i})\end{aligned}`,
+                  note: t('第 0 至 144 小时每 24 小时口服 D mg，食物倍数为 m。速率用 h⁻¹ 表示。表观容积为 300 L，分子量为 750 g/mol，血药浓度以 nM 计。', 'Oral doses of D mg occur every 24 h from hour 0 to 144 with food multiplier m. Rates are per hour. Apparent volume is 300 L and molecular weight is 750 g/mol, giving C in nM.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}B(C)&=\frac{C}{(K_T+C)(K_E+C)},\quad C_*=\sqrt{K_TK_E}\\H(C)&=\min\{1,B(C)/B(C_*)\}\end{aligned}`,
+                  note: t('靶蛋白和 E3 的解离常数以 nM 计。三元催化驱动力为 100H（%），在 C* 达峰，继续增加浓度会降低驱动力。', 'Target and E3 dissociation constants are in nM. Ternary activity is 100H (%). It peaks at C* and declines at higher concentrations.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}k_d&=\ln(2)/T_{1/2},\quad P(0)=100\\\dot P&=k_d(100-P)-0.45H(C)P\end{aligned}`,
+                  note: t('靶蛋白残余量 P（%）由再合成半衰期（小时）和催化降解共同决定。20% 残余对应 80% 降解。', 'Protein remaining P (%) depends on the resynthesis half-life (hours) and catalytic degradation. The 20% line marks 80% degradation.'),
+                },
+              ]}
+              scope={t('用四阶龙格–库塔法每 0.05 小时更新 P，每小时取点至 168 小时。峰值归一化使共同因子 √α 相消，无法估计独立的协同效应。', 'RK4 updates P every 0.05 h with hourly samples to 168 h. Normalizing by the peak cancels the common √α factor, so the model cannot estimate a separate cooperativity effect.')}
+              example={t(`第 168 小时浓度为 ${res.series[168].conc_nM} nM，驱动力为 ${res.series[168].ternaryDrivePct}%，靶蛋白残余为 ${res.series[168].targetRemainingPct}%。`, `At 168 h, C is ${res.series[168].conc_nM} nM, ternary activity is ${res.series[168].ternaryDrivePct}% and ${res.series[168].targetRemainingPct}% of target remains.`)}
+            />
           </div>
         </div>
       </div>

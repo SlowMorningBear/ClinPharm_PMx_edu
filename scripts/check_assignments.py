@@ -232,7 +232,7 @@ def main():
         binary = os.environ.get('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
         browser = pw.chromium.launch(executable_path=binary)
         page = browser.new_page(viewport={'width': 360, 'height': 820}, reduced_motion='reduce')
-        page.add_init_script("localStorage.setItem('pmx_edu_language_v1', 'zh')")
+        page.add_init_script("localStorage.setItem('ClinPharm_PMx_edu_language_v1', 'zh')")
         page.set_default_timeout(10000)
         errors = []
         page.on('pageerror', lambda error: errors.append(f'{page.url}: {error}'))

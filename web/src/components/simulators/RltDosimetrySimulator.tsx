@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -160,12 +161,27 @@ export const RltDosimetrySimulator: React.FC = () => {
                   <YAxis domain={[0, 100]} unit="%" fontSize={11} />
                   <Tooltip formatter={(val: number, name: string) => [`${val}%`, name]} labelFormatter={(h) => `${h} hours post-dose`} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Line type="monotone" dataKey="physicalOnlyPct" name={t('纯物理衰变 (Lu-177 159.5h)', 'Lu-177 decay (159.5 h)')} stroke="#94a3b8" strokeDasharray="5 5" strokeWidth={1.8} dot={false} />
+                  <Line type="monotone" dataKey="physicalOnlyPct" name={t(`纯物理衰变（${inp.tHalfPhys_hr} 小时）`, `Physical decay (${inp.tHalfPhys_hr} h)`)} stroke="#94a3b8" strokeDasharray="5 5" strokeWidth={1.8} dot={false} />
                   <Line type="monotone" dataKey="effectiveNormalPct" name={t('正常肾功能有效残余 (CLcr 100)', 'Normal (CLcr 100)')} stroke="#10b981" strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="effectivePatientPct" name={t(`当前患者有效残余 (CLcr ${inp.clcr_mLMin})`, `Current (CLcr ${inp.clcr_mLMin})`)} stroke="#e11d48" strokeWidth={2.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="rlt_dosimetry"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}\lambda_p&=\ln(2)/T_p,\quad \lambda_b=\ln(2)/T_b\\r&=\min(1.5,\max(0.15,CL_{\rm cr}/100))\\\lambda_c&=\lambda_b(1-f+fr)\end{aligned}`,
+                  note: t(`物理和正常生物半衰期分别为 ${inp.tHalfPhys_hr} 和 ${inp.tHalfBiolNormal_hr} 小时。将肌酐清除率（mL/min）与 100 比较，仅缩放肾清除占比 f = ${inp.renalFraction} 对应的部分。`, `Physical and normal biological half-lives are ${inp.tHalfPhys_hr} and ${inp.tHalfBiolNormal_hr} h. Compare creatinine clearance (mL/min) with 100 and scale only the renal fraction f = ${inp.renalFraction}.`),
+                },
+                {
+                  latex: String.raw`\begin{aligned}A_p(t)&=100e^{-\lambda_p t}\\A_{\rm normal}(t)&=100e^{-(\lambda_p+\lambda_b)t}\\A_{\rm current}(t)&=100e^{-(\lambda_p+\lambda_c)t}\end{aligned}`,
+                  note: t('从单次给药时的 100% 起，每 8 小时取点至 240 小时。有效速率为物理衰变与相应生物清除速率之和。', 'Each curve starts at 100% after one dose and is sampled every 8 h through 240 h. Effective rates add physical decay to biological clearance.'),
+                },
+              ]}
+              scope={t('假设一级清除。单周期活度和周期数改变累积吸收剂量，不改变归一化的残余活度曲线。', 'Clearance is first order. Activity per cycle and cycle count change cumulative absorbed doses while the normalized curves stay fixed.')}
+              example={t(`给药后 48 小时，正常组残余 ${res.timeActivityCurve[6].effectiveNormalPct}%，当前患者残余 ${res.timeActivityCurve[6].effectivePatientPct}%。`, `At 48 h, ${res.timeActivityCurve[6].effectiveNormalPct}% remains with normal function and ${res.timeActivityCurve[6].effectivePatientPct}% with current renal function.`)}
+            />
           </div>
         </div>
       </div>

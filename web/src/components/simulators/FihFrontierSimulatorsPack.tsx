@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -141,6 +142,25 @@ export const FihStartingDoseSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="fih_starting_dose_translator"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}H&=60D\,K_m/37\\N&=H/\max(SF,1),\quad S=H/q\end{aligned}`,
+                note: t('动物剂量 D（mg/kg）换算为 60 kg 成人等效量 H（mg）。大鼠、犬、食蟹猴的 Km 分别为 6、20、12。NOAEL 情景 N 使用安全系数 SF。肿瘤情景 S 的除数 q 依物种而定，大鼠 STD10 取 10，非啮齿类 HNSTD 取 6。', 'Scale animal dose D (mg/kg) to the human equivalent H (mg) for 60 kg. Km is 6 for rat, 20 for dog and 12 for monkey. The NOAEL bar N uses safety factor SF. The oncology bar S uses divisor q of 10 for rat STD10 or 6 for nonrodent HNSTD.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}C_*&=\frac{EC_{20}\,MW}{10^6\max(r,0.1)}\\M&=24\,CL\,C_*,\qquad P=3M\end{aligned}`,
+                note: t('人源 EC20（nM）按敏化比 r 和分子量 MW（Da）换算为 C*（mg/L）。乘以清除率（L/h）和 24 h 得到 MABEL 示例量 M（mg），第三根柱为其 3 倍。', 'Convert human EC20 (nM) to C* (mg/L) using sensitivity ratio r and molecular weight MW (Da). Multiplying by clearance (L/h) and 24 h gives the illustrative MABEL amount M (mg). The third bar shows three times M.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}D_{\rm small}&=\begin{cases}P&M<N/4\\N&M\ge N/4\end{cases}\\D_{\rm onc}&=\begin{cases}\min(2M,S)&r\ge3\\S&r<3\end{cases}\\D_{\rm bio}&=\min(N,M)\end{aligned}`,
+                note: t('模式只决定比较值，依次为非肿瘤小分子、肿瘤和高风险生物制品，四根柱不随模式改变。', 'Mode selects the comparison value for a non-oncology small molecule, oncology drug or high-risk biologic. The four bars are independent of mode.'),
+              },
+            ]}
+            scope={t('同一数字用于比较不同毒理假设，实际毒理终点不可互换。药理情景忽略给药途径和生物利用度，不能用于选择人体起始剂量。', 'One input illustrates alternative toxicology assumptions. Actual endpoints are not interchangeable. The pharmacology example omits route and bioavailability and cannot establish a human starting dose.')}
+            example={t(`按当前输入，NOAEL 换算值为 ${res.noaelMrsd_mg} mg，MABEL 示例量为 ${res.mabelDose_mg} mg，所选模式的比较值为 ${res.recommendedStartDose_mg} mg。`, `The NOAEL estimate is ${res.noaelMrsd_mg} mg and the MABEL estimate is ${res.mabelDose_mg} mg. The selected mode gives ${res.recommendedStartDose_mg} mg.`)}
+          />
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
             <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('四个 FIH 剂量情景（mg）', 'Four first-in-human dose scenarios (mg)')}</div>
             <ResponsiveContainer width="100%" height="90%">
@@ -233,6 +253,25 @@ export const HumanPkPredictionSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="human_pk_ivive_allometry"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}C_i&=W_i c_i,\quad Y_i=C_i z_i\\\ln Y_i&\approx a_z+b_z\ln W_i\\L(z)&=0.06\,e^{a_z}70^{b_z}/z_{\rm human}\end{aligned}`,
+                note: t('大鼠、食蟹猴、犬体重 W 分别为 0.25、5、10 kg。单位体重清除率 c（mL/min/kg）乘体重后再乘校正量 z。对数最小二乘拟合后外推至 70 kg，并将 mL/min 换算为 L/h。', 'Weights W for rat, monkey and dog are 0.25, 5 and 10 kg. Multiply clearance c (mL/min/kg) by weight and adjustment z. Fit by least squares on log scales, extrapolate to 70 kg and convert mL/min to L/h.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}CL_{\rm simple}&=L(1),\quad b=b_1\\CL_{\rm RoE}&=\begin{cases}L(1)&b\le0.71\\L(T)&0.71<b\le1\\L(B)&b>1\end{cases}\\CL_{\rm monkey}&=0.06\,C_{\rm monkey}\,14^{0.75}\frac{f_{u,h}}{f_{u,m}}\end{aligned}`,
+                note: t('按大鼠、猴、犬、人的顺序，最大寿命 T 为 4.7、22、20、93.4 年，脑重 B 为 0.0018、0.065、0.075、1.4 kg。RoE 按朴素斜率选择校正量后重新拟合。猴单物种法使用人/猴游离分数比。', 'In rat, monkey, dog and human order, lifespan T is 4.7, 22, 20, 93.4 years and brain weight B is 0.0018, 0.065, 0.075, 1.4 kg. RoE selects the refit using the simple slope. Monkey scaling uses the human/monkey unbound fraction ratio.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}I&=10^{-6}\times60\times216000\,c_{\rm int,u}\\H(I)&=\frac{90(0.15I)}{90+0.15I}\\CL_{\rm IVIVE}&=H(I),\quad CL_{\rm AO}=H(I(1+2.2x))\end{aligned}`,
+                note: t('肝细胞内在清除率（µL/min/10⁶ 个细胞）按 2160 亿个细胞换算为 I（L/h）。充分搅拌模型取肝血流 90 L/h、血液游离分数 0.15，AO 情景以 x 增大内在清除率。', 'Scale intrinsic clearance (µL/min per million hepatocytes) to I (L/h) using 216 billion cells. The well-stirred model assumes hepatic flow 90 L/h and unbound blood fraction 0.15. AO input x increases intrinsic clearance.'),
+              },
+            ]}
+            scope={t('仅 IVIVE 和 AO 两项限定为肝清除。各柱代表不同假设，柱间差异不能用作预测区间。', 'IVIVE and AO estimate hepatic clearance only. Differences between these scenarios do not define a prediction interval.')}
+            example={t(`朴素异速指数为 ${res.allometricExponentB}，RoE 预测为 ${res.roeCorrectedCl_Lhr} L/h，IVIVE 和 AO 情景分别为 ${res.naiveIviveCl_Lhr} 和 ${res.aoAdjustedTrueCl_Lhr} L/h。`, `The simple exponent is ${res.allometricExponentB}. RoE predicts ${res.roeCorrectedCl_Lhr} L/h, versus ${res.naiveIviveCl_Lhr} and ${res.aoAdjustedTrueCl_Lhr} L/h for IVIVE and AO.`)}
+          />
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
             <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('人清除率情景比较（L/h，IVIVE 仅估计肝清除）', 'Predicted human clearance (L/h). IVIVE estimates hepatic clearance only.')}</div>
             <ResponsiveContainer width="100%" height="90%">
@@ -359,6 +398,21 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="fih_sad_mad_escalation"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}D_j&=\operatorname{round}_{0.1}(D_1m_j)\\m_{\rm Fib}&=(1,2,3.3,5,7,9.3)\\m_{\rm double}&=(1,2,4,8,16,32)\\m_{\rm ATD}&=(1,2,4,6,9,13.5)\end{aligned}`,
+                note: t('从起始剂量 D₁（mg）按所选固定倍数序列得到六个队列的剂量，四舍五入至 0.1 mg。横轴为队列序号。', 'Multiply the starting dose D₁ (mg) by each of the six fixed factors for the selected scheme and round to 0.1 mg. The horizontal axis gives cohort numbers.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}k&=\ln(2)/\max(t_{1/2},1)\\R_{\rm ac}&=(1-e^{-k\tau})^{-1}\\A_{\rm SAD}&=1.8(D_j/1\,\mathrm{mg})^\beta\\A_{\rm MAD}&=A_{\rm SAD}R_{\rm ac}\end{aligned}`,
+                note: t('半衰期与给药间隔 τ 均以 h 计。首间隔和稳态间隔 AUC 单位为 µg·h/mL。按单指数消除累积，稳态 AUC 严格超过所选上限时标记超限。', 'Half-life and dosing interval τ are in h. First-interval and steady-state AUC are in µg·h/mL. Accumulation assumes monoexponential decay. A cohort exceeds the cap only when steady-state AUC is strictly above it.'),
+              },
+            ]}
+            scope={t('幂模型固定各剂量的首间隔 AUC。改变 τ 会改变隐含的单次总暴露量，故不能据此推断同一药物调整间隔后的暴露或安全性。', 'The power model fixes first-interval AUC at each dose. Changing τ changes the implied total single-dose exposure, so the curves cannot predict exposure or safety after changing only the interval for one drug.')}
+            example={t(`第 4 队列 ${res.cohorts[3].dose_mg} mg，每 ${tau} h 给药一次，首间隔和稳态间隔 AUC 分别为 ${res.cohorts[3].sdAuc} 和 ${res.cohorts[3].madAucSs} µg·h/mL。`, `At ${res.cohorts[3].dose_mg} mg every ${tau} h in cohort 4, first-interval and steady-state AUC are ${res.cohorts[3].sdAuc} and ${res.cohorts[3].madAucSs} µg·h/mL.`)}
+          />
           <figure className="flex h-64 flex-col rounded-2xl border border-[#dadce0] bg-white p-3">
             <figcaption className="mb-1 text-xs font-medium text-[#5f6368]">
               {t('Cohort 1–6 · 首间隔与稳态间隔 AUC', 'Cohorts 1–6 · First-interval and steady-state AUC')}
@@ -463,6 +517,21 @@ export const FihSafetyMistSimulator: React.FC = () => {
             </div>
           </div>
 
+          <PlotMath
+            model="fih_safety_margin_mist"
+            rows={[
+              {
+                latex: String.raw`\begin{aligned}C_{\max,u}&=C_{\max,\rm total}f_{u,h}\\M&=IC_{50}/\max(C_{\max,u},10^{-6})\\R_u&=f_{u,h}/\max(f_{u,\rm tox},10^{-4})\end{aligned}`,
+                note: t('总峰浓度、游离峰浓度与 hERG IC50 均以 µM 计。第一组柱比较边际 M 和 30 倍参考值。人和动物游离分数比单独显示，超过 2 倍时提示复核。', 'Total and unbound peak concentrations and hERG IC50 are in µM. The first bars compare margin M with 30-fold. The separate human/animal unbound fraction ratio triggers review above twofold.'),
+              },
+              {
+                latex: String.raw`\begin{aligned}(y_1,y_2,y_3)&=(M,p,100r)\\(b_1,b_2,b_3)&=(30,10,50)\\\mathrm{MIST}_{\rm flag}&=(p\ge10)\land(r<0.5)\end{aligned}`,
+                note: t('蓝柱依次为边际倍数、人体代谢物占总药物相关暴露的百分比 p、动物/人代谢物暴露比 r 换算的百分比。灰柱为对应参考值。MIST 复核要求两个代谢物条件同时成立。', 'Blue bars show the margin, the metabolite share p of human drug-related exposure (%) and the animal/human metabolite exposure ratio r as a percentage. Gray bars show references. Both metabolite conditions must hold to trigger MIST review.'),
+              },
+            ]}
+            scope={t('每组只与本组参考值比较，不能跨组比较倍数与百分比。课堂阈值不能确认临床安全性。', 'Compare each measure only with its own reference. Fold margins and percentages use different scales. These exercise thresholds cannot establish clinical safety.')}
+            example={t(`人体游离峰浓度为 ${res.humanCmaxUnbound_uM} µM，hERG 边际为 ${res.hergSafetyMargin} 倍，人体代谢物占比为 ${metPct}%，动物覆盖率为 ${res.metrics[2].value}%。`, `Unbound human peak concentration is ${res.humanCmaxUnbound_uM} µM. The hERG margin is ${res.hergSafetyMargin}×, the human metabolite share is ${metPct}% and animal coverage is ${res.metrics[2].value}%.`)}
+          />
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
             <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('安全药理与 MIST 课堂阈值（倍数或百分比）', 'Safety pharmacology and MIST exercise thresholds (ratios or percentages)')}</div>
             <ResponsiveContainer width="100%" height="90%">

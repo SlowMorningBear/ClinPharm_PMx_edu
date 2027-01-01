@@ -16,19 +16,19 @@ Expand **Assignments** on the home page or use a case link below to open step 5.
 
 | Track | Step 5 | Main assignment | Mistake to watch for in the transfer task |
 |---|---|---|---|
-| 0 | [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | AUC calculation log comparing two interpolation methods | Treating a missing endpoint as zero |
-| 1 | [C70](https://slowmorningbear.github.io/PMx_edu/#/case/C70/act5) | Assumptions review using consistent clearance units | Calculating total clearance without body weight |
-| 2 | [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act5) | Source checklist separating fictional dialogue from citations | Counting a forwarded citation twice |
-| 3 | [C90](https://slowmorningbear.github.io/PMx_edu/#/case/C90/act5) | Model comparison of finite values and a long-run limit | Reusing a retention fraction after assumptions change |
-| 4 | [C104](https://slowmorningbear.github.io/PMx_edu/#/case/C104/act5) | Method applicability statement identifying the denominator | Inferring local exposure from plasma values |
-| 5 | [C02](https://slowmorningbear.github.io/PMx_edu/#/case/C02/act5) | Briefing on benefits and adverse events separately | Ranking by evaluable cases alone |
-| 6 | [C113](https://slowmorningbear.github.io/PMx_edu/#/case/C113/act5) | Decision memo checking raw ratios and direction | Rounding before applying a cutoff |
-| 7 | [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act5) | Statistical review of an upper bound | Confusing SD with SE or accepting equality at a strict cutoff |
-| 8 | [C38](https://slowmorningbear.github.io/PMx_edu/#/case/C38/act5) | Source correction sheet checking identifiers and dates | Treating commentary as an independent source |
-| 9 | [C117](https://slowmorningbear.github.io/PMx_edu/#/case/C117/act5) | Sensitivity analysis of device records and dosing | Counting multiple device events as multiple doses |
-| 10 | [C47](https://slowmorningbear.github.io/PMx_edu/#/case/C47/act5) | Risk communication brief checking duplicate reports | Comparing counts without person-time |
-| 11 | [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act5) | Model validation review checking participant overlap | Treating row and participant weighting as equivalent |
-| 12 | [C61](https://slowmorningbear.github.io/PMx_edu/#/case/C61/act5) | Troubleshooting checklist linking QC-03, C49 and C61 | Comparing models on different subsets |
+| 0 | [C105](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act5) | AUC calculation log comparing two interpolation methods | Treating a missing endpoint as zero |
+| 1 | [C70](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C70/act5) | Assumptions review using consistent clearance units | Calculating total clearance without body weight |
+| 2 | [C01](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C01/act5) | Source checklist separating fictional dialogue from citations | Counting a forwarded citation twice |
+| 3 | [C90](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C90/act5) | Model comparison of finite values and a long-run limit | Reusing a retention fraction after assumptions change |
+| 4 | [C104](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C104/act5) | Method applicability statement identifying the denominator | Inferring local exposure from plasma values |
+| 5 | [C02](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C02/act5) | Briefing on benefits and adverse events separately | Ranking by evaluable cases alone |
+| 6 | [C113](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C113/act5) | Decision memo checking raw ratios and direction | Rounding before applying a cutoff |
+| 7 | [C06](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C06/act5) | Statistical review of an upper bound | Confusing SD with SE or accepting equality at a strict cutoff |
+| 8 | [C38](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C38/act5) | Source correction sheet checking identifiers and dates | Treating commentary as an independent source |
+| 9 | [C117](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C117/act5) | Sensitivity analysis of device records and dosing | Counting multiple device events as multiple doses |
+| 10 | [C47](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C47/act5) | Risk communication brief checking duplicate reports | Comparing counts without person-time |
+| 11 | [C52](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C52/act5) | Model validation review checking participant overlap | Treating row and participant weighting as equivalent |
+| 12 | [C61](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C61/act5) | Troubleshooting checklist linking QC-03, C49 and C61 | Comparing models on different subsets |
 
 ## Score the work
 

@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -100,6 +101,21 @@ export const OrganImpairmentSimulator: React.FC = () => {
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="organ_impairment_label"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}R_{\rm total}&=\frac{1}{\max(0.1, f_e r+(1-f_e)h)}\\R_u&=R_{\rm total}\,b,\quad q=\frac{f_{u,\rm impaired}}{f_{u,\rm normal}}\end{aligned}`,
+                  note: t(`原剂量 ${inp.standardDose_mg} mg 下，以正常组为参照。fₑ 为肾排泄比例，r 和 h 为肾、肝清除保留比例，b 为游离分数比。`, `At the original ${inp.standardDose_mg} mg dose, compare AUC with normal function. fₑ is the renal fraction, r and h are retained renal and hepatic clearance fractions, and b is the unbound fraction ratio.`),
+                },
+                {
+                  latex: String.raw`\begin{array}{cccc} &r&h&b\\0&1&1&1\\R_1&0.72&1&1.05\\R_2&0.45&0.95&1.15\\R_3&0.22&0.88&q\\H_2&1&0.50&1.30\\H_3&0.95&0.25&q\end{array}`,
+                  note: t('按图中顺序，0 为正常组，R₁–R₃ 为轻、中、重度肾损害，H₂–H₃ 为中、重度肝损害。仅重度组使用输入的比值 q。', 'In chart order, 0 is normal, R₁–R₃ are mild through severe renal impairment and H₂–H₃ are moderate and severe hepatic impairment. Only severe groups use q.'),
+                },
+              ]}
+              scope={t('假设生物利用度不变且 AUC 与剂量成正比。红线仅比较游离 AUC 比，图中未应用表格的剂量调整。', 'Bioavailability is fixed and AUC is dose proportional. The red line applies to unbound AUC ratios. Bars precede the dose adjustments in the table.')}
+              example={t(`重度肾损害时，总 AUC 为正常组的 ${res.rows[3].totalAucRatio} 倍，游离 AUC 为 ${res.rows[3].unboundAucRatio} 倍，游离上限为 ${inp.safetyCeilingMultiplier} 倍。`, `With severe renal impairment, total AUC is ${res.rows[3].totalAucRatio}× normal and unbound AUC is ${res.rows[3].unboundAucRatio}× normal against a ceiling of ${inp.safetyCeilingMultiplier}×.`)}
+            />
           </div>
 
           <div role="region" aria-label={t('各人群暴露比和模拟档位，可横向滚动', 'Exposure ratios and simulated levels by population, scroll horizontally')} tabIndex={0}

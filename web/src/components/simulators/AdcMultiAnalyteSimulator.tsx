@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -129,6 +130,25 @@ export const AdcMultiAnalyteSimulator: React.FC = () => {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="adc_multianalyte"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}D&=70d,\quad S(k)=\sum_{t_i\le t}e^{-k(t-t_i)}\\k_e&=0.42/3.2,\quad k_A=k_e+k_{\rm dec}\\k_B&=0.25/3.2,\quad k_P=\frac{280r}{45m}\end{aligned}`,
+                  note: t('70 kg 患者在第 0、21、42 天静推 d mg/kg。速率单位为天⁻¹。肾清除倍数 r 和 DDI 倍数 m 只改变载荷清除。', 'The model gives d mg/kg as IV boluses on days 0, 21 and 42 at 70 kg. Rates are per day. Renal factor r and DDI factor m affect only payload clearance.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}C_A&=\frac{D}{3.2}S(k_A)\\C_{\rm total}&=C_A+\frac{Dk_{\rm dec}}{3.2}\frac{S(k_B)-S(k_A)}{k_A-k_B}\end{aligned}`,
+                  note: t('完整 ADC 与脱偶联抗体共用 3.2 L 分布容积。两者相加得到总抗体浓度（µg/mL）。', 'Intact ADC and deconjugated antibody share a 3.2 L volume. Their concentrations sum to total antibody (µg/mL).'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}q&=\mathrm{DAR}\frac{493}{150000}(k_{\rm dec}+0.35k_e)\\C_P&=\frac{1000Dq}{45}\frac{S(k_A)-S(k_P)}{k_P-k_A}\end{aligned}`,
+                  note: t('游离载荷（ng/mL）来自脱偶联及 35% 的 ADC 消除途径。用分子量比换算质量，载荷分布容积为 45 L。', 'Free payload (ng/mL) comes from deconjugation and 35% of ADC elimination. The molecular weight ratio converts mass. Payload volume is 45 L.'),
+                },
+              ]}
+              scope={t('线性叠加假设各速率恒定。图中每半天取点至第 63 天，可能错过连续时间峰值。', 'Linear superposition assumes constant rates. Half-day samples through day 63 can miss the continuous peak.')}
+              example={t(`第 42.5 天，完整 ADC 为 ${res.series[85].adc_ugMl} µg/mL，总抗体为 ${res.series[85].totalAb_ugMl} µg/mL，载荷为 ${res.series[85].payload_ngMl} ng/mL。`, `On day 42.5, intact ADC is ${res.series[85].adc_ugMl} µg/mL, total antibody is ${res.series[85].totalAb_ugMl} µg/mL and payload is ${res.series[85].payload_ngMl} ng/mL.`)}
+            />
           </div>
         </div>
       </div>

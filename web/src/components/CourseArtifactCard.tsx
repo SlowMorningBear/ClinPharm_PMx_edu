@@ -81,7 +81,7 @@ export const CourseArtifactCard: React.FC<{ caseId: string; index: number; snipp
             <strong>{t('核验范围　', 'Checks performed · ')}</strong>{verificationScope(artifact, language)}
             {(caseId === 'C58' || caseId === 'C109') && (
               <a className="ml-1 whitespace-nowrap font-semibold text-pharma-700 underline" target="_blank" rel="noopener noreferrer"
-                href={`https://github.com/SlowMorningBear/PMx_edu/blob/main/docs/models/${caseId.toLowerCase()}${language === 'zh' ? '.zh-CN' : ''}.md`}>
+                href={`https://github.com/SlowMorningBear/ClinPharm_PMx_edu/blob/main/docs/models/${caseId.toLowerCase()}${language === 'zh' ? '.zh-CN' : ''}.md`}>
                 {caseId === 'C58' ? t('区间复核', 'Interval checks') : t('完整拟合', 'Full model fit')}
               </a>
             )}

@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -151,6 +152,25 @@ export const CnsAriaScSimulator: React.FC = () => {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="cns_aria_sc_bridge"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}k&=CL/5.5,\quad k_a=0.28\\S(k)&=\sum_{i\tau\le t,\,0\le i\tau<112}e^{-k(t-i\tau)}\end{aligned}`,
+                  note: t('D 为单次剂量（mg），分布容积为 5.5 L，CL 单位为 L/天。自第 0 天按间隔 τ 给药，速率单位为天⁻¹。', 'D is dose in mg, volume is 5.5 L and CL is in L/day. Doses start on day 0 at intervals of τ days. Rates are per day.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}C_{\rm IV}&=\frac{D}{5.5}S(k)\\C_{\rm SC}&=\frac{FD}{5.5}\frac{k_a}{k_a-k}[S(k)-S(k_a)]\end{aligned}`,
+                  note: t('静脉推注每 14 天一次，F 为 1。皮下给药每 7 天一次，按所选 F 和一级吸收计算。浓度单位为 µg/mL。', 'IV boluses use τ = 14 and F = 1. SC doses use τ = 7, the selected F and first-order absorption. C is in µg/mL.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}\bar C&=\frac{FD}{CL\,\tau},\quad R=\frac{0.85\bar C^{1.3}}{65^{1.3}+\bar C^{1.3}}\\P(t)&=100(1-R)^{t/540}\end{aligned}`,
+                  note: t('稳态均值决定 540 天时的斑块降幅比例 R，再按指数插值得到残余斑块 P（%）。', 'Steady-state mean concentration sets the fractional reduction R at 540 days. Exponential interpolation gives remaining plaque P (%).'),
+                },
+              ]}
+              scope={t('每日血药浓度从首次给药算起。斑块曲线不跟随短期浓度波动。APOE 只影响 ARIA-E 风险估算。', 'Daily PK starts at the first dose. The plaque curve omits short-term fluctuations in exposure. APOE affects only estimated ARIA-E risk.')}
+              example={t(`稳态均值为 ${res.cavgSs_ugMl} µg/mL。第 112 天浓度为 ${res.series[112].conc_ugMl} µg/mL，残余斑块为 ${res.series[112].amyloidPlaquePct}%。`, `Mean steady-state concentration is ${res.cavgSs_ugMl} µg/mL. On day 112, concentration is ${res.series[112].conc_ugMl} µg/mL and ${res.series[112].amyloidPlaquePct}% of plaque remains.`)}
+            />
           </div>
         </div>
       </div>

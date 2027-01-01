@@ -64,7 +64,7 @@ describe('Local profiles and imports', () => {
     expect(migrated.caseDecisions.C69.main?.firstAttemptOptimal).toBe(false);
     expect(parse(migrated)).toEqual(migrated);
     const db = storage();
-    db.setItem('pmx_edu_completed_cases_v1', '["C69"]');
+    db.setItem('ClinPharm_PMx_edu_completed_cases_v1', '["C69"]');
     expect(readProfile(db).profile.completedCaseIds).toEqual(['C69']);
     expect(db.getItem(PROFILE_KEY)).toBeNull();
   });
@@ -138,7 +138,7 @@ describe('Local profiles and imports', () => {
   it('refuses a stale import when only the backup changed after preview', () => {
     const db = storage(JSON.stringify(wrong));
     const initial = readProfile(db);
-    db.setItem('pmx_edu_before_import', JSON.stringify(recordMainDecision(wrong, 'C69', 'OPT_A', 'OPTIMAL')));
+    db.setItem('ClinPharm_PMx_edu_before_import', JSON.stringify(recordMainDecision(wrong, 'C69', 'OPT_A', 'OPTIMAL')));
     const before = new Map(db.data);
     expect(persistProfile(initial, createEmptyProfile(), 'replace', db).error).toContain('另一个页面');
     expect(db.data).toEqual(before);
@@ -160,7 +160,7 @@ describe('Local profiles and imports', () => {
 
   it.each([false, true])('restores the exact backup if only the second write fails (existing %s)', hasBackup => {
     const db = storage(JSON.stringify(wrong));
-    if (hasBackup) db.setItem('pmx_edu_before_import', JSON.stringify(createEmptyProfile(), null, 2));
+    if (hasBackup) db.setItem('ClinPharm_PMx_edu_before_import', JSON.stringify(createEmptyProfile(), null, 2));
     const before = new Map(db.data);
     const initial = readProfile(db);
     const full = { ...db, setItem(key: string, value: string) {
@@ -181,7 +181,7 @@ describe('Local profiles and imports', () => {
     const db = storage();
     db.setItem(PROFILE_KEY, raw);
     const valid = JSON.stringify(wrong, null, 2);
-    db.setItem('pmx_edu_before_import', valid);
+    db.setItem('ClinPharm_PMx_edu_before_import', valid);
     const start = readProfile(db);
     expect(start.unreadable).toBe('corrupt');
     expect(start.backup).toEqual(wrong);
@@ -193,7 +193,7 @@ describe('Local profiles and imports', () => {
 
   it('accepts a validated external recovery when the local backup is invalid', () => {
     const db = storage('broken');
-    db.setItem('pmx_edu_before_import', 'broken too');
+    db.setItem('ClinPharm_PMx_edu_before_import', 'broken too');
     const start = readProfile(db);
     expect(start.backup).toBeUndefined();
     expect(persistProfile(start, wrong, 'replace', db).error).toBeUndefined();
@@ -204,14 +204,14 @@ describe('Local profiles and imports', () => {
     { ...wrong, caseDecisions: { C69: { mini: {}, main: { ...main, questionRevision: 42 } } } },
   ])('refuses to overwrite an unsupported version %i even with a valid backup', value => {
     const db = storage(JSON.stringify(value));
-    db.setItem('pmx_edu_before_import', JSON.stringify(wrong));
+    db.setItem('ClinPharm_PMx_edu_before_import', JSON.stringify(wrong));
     const start = readProfile(db);
     expect(start.unreadable).toBe('protected');
     expect(persistProfile(start, start.backup!, 'replace', db).error).toBeTruthy();
     expect(db.getItem(PROFILE_KEY)).toBe(JSON.stringify(value));
   });
 
-  it.each([PROFILE_KEY, 'pmx_edu_before_import', 'pmx_edu_before_recovery'])('checks for changes to %s during recovery', key => {
+  it.each([PROFILE_KEY, 'ClinPharm_PMx_edu_before_import', 'ClinPharm_PMx_edu_before_recovery'])('checks for changes to %s during recovery', key => {
     const db = storage('broken');
     const start = readProfile(db);
     db.setItem(key, 'other tab');
@@ -220,10 +220,10 @@ describe('Local profiles and imports', () => {
     expect(db.data).toEqual(before);
   });
 
-  it.each([PROFILE_KEY, 'pmx_edu_before_recovery'])('rolls back recovery on quota error writing %s and keeps autosave blocked', blocked => {
+  it.each([PROFILE_KEY, 'ClinPharm_PMx_edu_before_recovery'])('rolls back recovery on quota error writing %s and keeps autosave blocked', blocked => {
     const db = storage('broken');
-    db.setItem('pmx_edu_before_import', JSON.stringify(wrong));
-    db.setItem('pmx_edu_before_recovery', 'prior');
+    db.setItem('ClinPharm_PMx_edu_before_import', JSON.stringify(wrong));
+    db.setItem('ClinPharm_PMx_edu_before_recovery', 'prior');
     const before = new Map(db.data);
     const full = { ...db, setItem(key: string, value: string) {
       if (key === blocked) throw Error('quota');
@@ -296,5 +296,33 @@ describe('Local profiles and imports', () => {
     expect(parse(p)).toEqual(p);
     expect(getWrongDecisionItems(p, CASE_SUMMARIES)).toHaveLength(7);
     for (const c of CASE_SUMMARIES.slice(0, 7)) expect(html).toContain(c.issueIds[0]);
+  });
+});
+
+describe('Course rename', () => {
+  it('keeps legacy progress and backups intact and gives the new key priority even if unreadable', () => {
+    const db = storage();
+    const original = JSON.stringify(wrong);
+    db.setItem('pmx_edu_learning_profile_v1', original);
+    db.setItem('pmx_edu_before_import', original);
+    db.setItem('pmx_edu_before_recovery', 'archive');
+    const before = readProfile(db);
+    expect(before.raw).toBe(original);
+    expect(before.backupRaw).toBe(original);
+    expect(before.original).toBe('archive');
+    expect(persistProfile(before, createEmptyProfile(), 'save', db).error).toBeUndefined();
+    expect(db.getItem('pmx_edu_learning_profile_v1')).toBe(original);
+    expect(readProfile(db).profile.caseDecisions).toEqual({});
+    db.setItem(PROFILE_KEY, '');
+    expect(readProfile(db).unreadable).toBe('corrupt');
+  });
+
+  it('detects a write by an old tab before the first save', () => {
+    const db = storage();
+    db.setItem('pmx_edu_learning_profile_v1', JSON.stringify(wrong));
+    const before = readProfile(db);
+    db.setItem('pmx_edu_learning_profile_v1', JSON.stringify(createEmptyProfile()));
+    expect(persistProfile(before, wrong, 'save', db).error).toBeTruthy();
+    expect(db.getItem(PROFILE_KEY)).toBeNull();
   });
 });

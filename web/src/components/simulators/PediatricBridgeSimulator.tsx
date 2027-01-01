@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -131,6 +132,25 @@ export const PediatricBridgeSimulator: React.FC = () => {
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="pediatric_allometry"
+              rows={[
+                {
+                  latex: String.raw`CL(W)=0.14(W/75)^\theta,\qquad \bar C_{\rm ss}=\frac{0.64D}{CL(W)\tau}`,
+                  note: t('体重 W（kg）和指数 θ 决定清除率（L/天）。皮下生物利用度固定为 0.64。稳态平均浓度以 µg/mL 表示。', 'Weight W (kg) and exponent θ determine clearance (L/day). SC bioavailability is fixed at 0.64. Steady-state average concentration is in µg/mL.'),
+                },
+                {
+                  latex: String.raw`(D,\tau)=\begin{cases}(D_1,28)&15\le W<30\\(D_2,14)&30\le W<60\\(D_3,14)&W\ge60\end{cases}`,
+                  note: t('各档剂量用 mg 表示，间隔用天表示。跨过分界体重时，剂量或间隔可能改变。', 'Each tier pairs a dose in mg with an interval in days. Dose or interval can change at the weight boundaries.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}C_{\rm ref}&=\frac{0.64(300)}{0.14(14)}\\0.55C_{\rm ref}&\le\bar C_{\rm ss}\le1.75C_{\rm ref}\end{aligned}`,
+                  note: t('成人参考线按 75 kg、每 14 天 300 mg 计算。绿色范围含边界，以未舍入值判断。', 'The adult reference uses 75 kg and 300 mg every 14 days. The green band includes both limits, tested before rounding.'),
+                },
+              ]}
+              scope={t('仅按体重缩放，未考虑成熟度。匹配率是 12 个等权体重点中达标的比例，不能估算患儿人群覆盖率。', 'Scaling uses weight alone and omits maturation. The match rate counts 12 equally weighted examples and cannot estimate population coverage.')}
+              example={t(`20、45、75 kg 对应的稳态平均浓度分别为 ${res.points[1].cavgSs_ugMl}、${res.points[6].cavgSs_ugMl}、${res.points[10].cavgSs_ugMl} µg/mL。`, `At 20, 45 and 75 kg, steady-state averages are ${res.points[1].cavgSs_ugMl}, ${res.points[6].cavgSs_ugMl} and ${res.points[10].cavgSs_ugMl} µg/mL, respectively.`)}
+            />
           </div>
         </div>
       </div>

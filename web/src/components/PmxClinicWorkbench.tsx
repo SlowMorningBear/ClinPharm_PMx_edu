@@ -1,3 +1,4 @@
+import { PlotMath } from './PlotMath';
 import { useLanguage, useText } from '../i18n';
 import React, { useMemo, useState } from 'react';
 import {
@@ -401,6 +402,18 @@ export const PmxClinicWorkbench: React.FC<{
                   </LineChart>
                 </ResponsiveContainer>
               </div>
+              <PlotMath model="clinic" rows={[
+                { latex: String.raw`(x_i,y_i)=(t_i,DV_i),\quad C_{\max}=\max_i y_i`,
+                  note: t('各条曲线仅保留 EVID = 0 且 MDV = 0 的行，按小时排序。相邻有效点直线连接。首次达到最大值的时刻为 Tmax。', 'Each series uses EVID = 0 and MDV = 0 rows in time order (hours). Straight lines join available observations. Tmax is the first time at the maximum.') },
+                { latex: String.raw`\begin{aligned} \mathrm{AUC}_{\rm obs}&=\sum_i (t_{i+1}-t_i)\,L(y_i,y_{i+1})\\L(a,b)&=\begin{cases}(a-b)/\ln(a/b)&a>b>0\\(a+b)/2&\text{otherwise}\end{cases}\end{aligned}`,
+                  note: t('仅对首末观测之间积分。正浓度下降时用对数梯形，其余情况用线性梯形。图中连线只为方便阅读。同一时点有多条记录时图中保留最后一条，NCA 停止计算。', 'Integrate between the first and last observations. Use log trapezoids for positive declines and linear trapezoids elsewhere. Connecting lines are visual guides. At duplicate times the plot keeps the last row and NCA stops.') },
+                { latex: String.raw`\lambda_z=-\frac{\sum(t_i-\bar t)(\ln y_i-\overline{\ln y})}{\sum(t_i-\bar t)^2},\qquad t_{1/2}=\frac{\ln 2}{\lambda_z}`,
+                  note: t('取峰后最后三个正浓度点。斜率须为负。固定取三点是教学简化，需另行确认末端相是否符合对数线性。', 'Use the last three positive post-peak points and require a negative slope. This three-point shortcut still requires checking terminal log linearity.') },
+                { latex: String.raw`\begin{aligned} CL/F&=1000D/A\\A_{\rm single}&=\mathrm{AUC}_{\rm obs}+y_{\rm last}/\lambda_z\\A_{\rm ss}&=\mathrm{AUC}_{0-\tau}\end{aligned}`,
+                  note: t('D 用 mg，面积用 ng·h/mL，CL/F 用 L/h。单次给药需末次浓度为正，未补首点以前的面积。稳态按完整给药间隔计算，两个端点均须实测。', 'Use D in mg, area in ng·h/mL and CL/F in L/h. A single dose requires a positive last concentration. No area is added before the first observation. At steady state both interval boundaries must be observed.') },
+              ]} example={t(`原始数据 · 可用记录 ${rawNca.nObsUsed} 条，观测窗 AUC ${rawNca.aucFirstLast_ngHrMl ?? '不可估'}${rawNca.aucFirstLast_ngHrMl === null ? '' : ' ng·h/mL'}。`,
+                `Original data · ${rawNca.nObsUsed} usable rows. Observed AUC ${rawNca.aucFirstLast_ngHrMl ?? 'unavailable'}${rawNca.aucFirstLast_ngHrMl === null ? '' : ' ng·h/mL'}.`)}
+                scope={t('工作坊把 DV 读作 ng/mL。单位混用、BLQ 处置或缺少早期采样均可使清除率估计失真。', 'The workshop reads DV as ng/mL. Mixed units, BLQ handling or missing early samples can distort clearance estimates.')} />
               <ClinicComparison lab={activeLab} raw={rawNca} evaluation={qcEval} />
 
               <div className="rounded-xl border border-[#e8eaed] bg-[#f8f9fa] p-3.5 text-[11px] leading-relaxed text-[#444746]">

@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -111,6 +112,21 @@ export const CartCkSimulator: React.FC = () => {
                 </AreaChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="cart_cellular_kinetics"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}S&=18(D/100)^{0.2}(0.55+0.75B)\\P&=Se^{\rho T}\end{aligned}`,
+                  note: t('第 0 天输注 D 百万个细胞，B 为相对肿瘤负荷。清淋充分时扩增速率 ρ 为 0.72/天，第 10 天达峰。否则为 0.42/天，第 12 天达峰。', 'D is the day 0 infusion in millions of cells and B is relative tumor burden. Adequate lymphodepletion sets ρ to 0.72/day and peak day T to 10. Otherwise use 0.42/day and day 12.'),
+                },
+                {
+                  latex: String.raw`(E,M)=\begin{cases}(Se^{\rho t},0)&t<T\\(0.92Pe^{-0.16u},\,0.08Pe^{-0.008u})&t\ge T\end{cases}`,
+                  note: t('u 为达峰后天数 t−T。峰值 P 的 8% 转入记忆组分 M，其余为效应组分 E。堆叠总高度为每 µg 基因组 DNA 的转基因拷贝数。', 'u is days since peak, t−T. At the peak P, 8% enters the memory component M and the rest remains effector E. Stack height gives transgene copies per µg genomic DNA.'),
+                },
+              ]}
+              scope={t('每日取点至第 90 天。模型固定达峰时间和分配比例，托珠单抗仅影响重度 CRS 风险估算。', 'Daily samples run to day 90. Peak timing within each group and the split are fixed. Tocilizumab affects only the severe CRS estimate.')}
+              example={t(`第 ${res.tmax_days} 天达峰时，效应组分为 ${res.series[res.tmax_days].effector_copiesUg}，记忆组分为 ${res.series[res.tmax_days].memory_copiesUg} copies/µg。`, `At the day ${res.tmax_days} peak, effector and memory components contribute ${res.series[res.tmax_days].effector_copiesUg} and ${res.series[res.tmax_days].memory_copiesUg} copies/µg, respectively.`)}
+            />
           </div>
         </div>
       </div>

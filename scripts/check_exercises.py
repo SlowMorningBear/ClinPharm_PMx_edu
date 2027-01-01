@@ -163,6 +163,8 @@ def check_case(page, origin, lesson):
     preset = act['simulatorPreset']
     page.goto(origin + '#/case/' + lesson['id'] + '/act3', wait_until='domcontentloaded')
     page.wait_for_function(READY, arg={'first': tasks[0]['id'], 'preset': preset['labelZh']})
+    model = act["simulatorType"]
+    page.locator(f'main details[data-plot-math="{model}"]').first.wait_for()
     if page.locator('html').get_attribute('lang') == 'en':
         leftover = page.locator('main').evaluate(r"el => el.innerText.match(/[\u3400-\u9fff]+/u)?.[0]")
         if leftover:
@@ -210,7 +212,7 @@ def main():
         browser = pw.chromium.launch(executable_path=binary)
         page = browser.new_page(viewport={'width': args.width, 'height': 820}, reduced_motion='reduce')
         if args.language == 'zh':
-            page.add_init_script("localStorage.setItem('pmx_edu_language_v1', 'zh')")
+            page.add_init_script("localStorage.setItem('ClinPharm_PMx_edu_language_v1', 'zh')")
         page.set_default_timeout(12000)
         local_only(page, origin, errors)
         page.on('pageerror', lambda error: errors.append(f'{page.url}: {error}'))
@@ -224,7 +226,7 @@ def main():
                 print(message, file=sys.stderr, flush=True)
             if index % 20 == 0:
                 print(f"{index}/{len(lessons)} lessons checked", file=sys.stderr, flush=True)
-        if page.evaluate('localStorage.getItem("pmx_edu_learning_profile_v1")') is not None:
+        if page.evaluate('localStorage.getItem("ClinPharm_PMx_edu_learning_profile_v1")') is not None:
             errors.append('Exercise checks unexpectedly saved learning progress')
         print(json.dumps(dict(chromium=browser.version, width=args.width, **totals, errors=errors),
                          ensure_ascii=False, indent=2))

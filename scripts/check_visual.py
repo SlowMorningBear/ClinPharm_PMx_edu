@@ -140,7 +140,7 @@ def run(browser, site, width, height, theme, out, simulators=None, language='zh'
     page = new_page(browser, throttle=False, language=language)
     page.set_viewport_size(dict(width=width, height=height))
     page.emulate_media(color_scheme=theme, reduced_motion='reduce')
-    page.add_init_script(f"localStorage.setItem('pmx_edu_theme_v1', '{theme}')")
+    page.add_init_script(f"localStorage.setItem('ClinPharm_PMx_edu_theme_v1', '{theme}')")
     errors = []
     local_only(page, site, errors)
     page.on('pageerror', lambda e: errors.append(str(e)))

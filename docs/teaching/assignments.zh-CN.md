@@ -16,19 +16,19 @@
 
 | 专题 | 入口 | 主作业与交付格式 | 迁移题专查的误区 |
 |---|---|---|---|
-| 0 基础 | [C105](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | 积分复算记录，比较两种插值 | 缺末点当零 |
-| 1 小分子转化 | [C70](https://slowmorningbear.github.io/PMx_edu/#/case/C70/act5) | 假设审阅表，统一清除率单位 | 体重缺失仍换算总量 |
-| 2 肿瘤早期 | [C01](https://slowmorningbear.github.io/PMx_edu/#/case/C01/act5) | 出处核对单，区分会议剧本与书目 | 转发同一来源被重复计数 |
-| 3 生物药 | [C90](https://slowmorningbear.github.io/PMx_edu/#/case/C90/act5) | 模型对照表，比较递推读数与极限 | 复用不适用的保留比例 |
-| 4 新模态 | [C104](https://slowmorningbear.github.io/PMx_edu/#/case/C104/act5) | 方法适用性说明，定位比较分母 | 由血浆值推断局部结果 |
-| 5 肿瘤优化 | [C02](https://slowmorningbear.github.io/PMx_edu/#/case/C02/act5) | 双视角简报，分别报告获益和事件 | 按可评价人数排序忽略缺失 |
-| 6 生物药剂学 | [C113](https://slowmorningbear.github.io/PMx_edu/#/case/C113/act5) | 决策备忘录，核对原始读数和方向 | 先舍入再判边界 |
-| 7 相互作用与安全 | [C06](https://slowmorningbear.github.io/PMx_edu/#/case/C06/act5) | 统计复核记录，检查上限判据 | 混用 SD 和 SE 或放宽严格不等式 |
-| 8 免疫与罕见病 | [C38](https://slowmorningbear.github.io/PMx_edu/#/case/C38/act5) | 来源更正单，核实标识与年份 | 混同底层来源和二手解读 |
-| 9 感染与特殊人群 | [C117](https://slowmorningbear.github.io/PMx_edu/#/case/C117/act5) | 敏感性分析记录，区分记录与行为 | 多个设备事件被当成多次服药 |
-| 10 中枢与上市后 | [C47](https://slowmorningbear.github.io/PMx_edu/#/case/C47/act5) | 风险沟通简报，复核重复报告 | 按事件数代替按人年比较 |
-| 11 治理与申报 | [C52](https://slowmorningbear.github.io/PMx_edu/#/case/C52/act5) | 模型验证审阅单，排查人员交叉 | 按行与按人加权的估计目标不同 |
-| 12 建模 | [C61](https://slowmorningbear.github.io/PMx_edu/#/case/C61/act5) | 跨专题排错表，串联 QC-03、C49 和 C61 | 比较两模型时使用不同观测子集 |
+| 0 基础 | [C105](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act5) | 积分复算记录，比较两种插值 | 缺末点当零 |
+| 1 小分子转化 | [C70](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C70/act5) | 假设审阅表，统一清除率单位 | 体重缺失仍换算总量 |
+| 2 肿瘤早期 | [C01](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C01/act5) | 出处核对单，区分会议剧本与书目 | 转发同一来源被重复计数 |
+| 3 生物药 | [C90](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C90/act5) | 模型对照表，比较递推读数与极限 | 复用不适用的保留比例 |
+| 4 新模态 | [C104](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C104/act5) | 方法适用性说明，定位比较分母 | 由血浆值推断局部结果 |
+| 5 肿瘤优化 | [C02](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C02/act5) | 双视角简报，分别报告获益和事件 | 按可评价人数排序忽略缺失 |
+| 6 生物药剂学 | [C113](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C113/act5) | 决策备忘录，核对原始读数和方向 | 先舍入再判边界 |
+| 7 相互作用与安全 | [C06](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C06/act5) | 统计复核记录，检查上限判据 | 混用 SD 和 SE 或放宽严格不等式 |
+| 8 免疫与罕见病 | [C38](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C38/act5) | 来源更正单，核实标识与年份 | 混同底层来源和二手解读 |
+| 9 感染与特殊人群 | [C117](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C117/act5) | 敏感性分析记录，区分记录与行为 | 多个设备事件被当成多次服药 |
+| 10 中枢与上市后 | [C47](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C47/act5) | 风险沟通简报，复核重复报告 | 按事件数代替按人年比较 |
+| 11 治理与申报 | [C52](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C52/act5) | 模型验证审阅单，排查人员交叉 | 按行与按人加权的估计目标不同 |
+| 12 建模 | [C61](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C61/act5) | 跨专题排错表，串联 QC-03、C49 和 C61 | 比较两模型时使用不同观测子集 |
 
 ## 如何评分
 

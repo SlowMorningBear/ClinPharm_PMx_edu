@@ -1,3 +1,4 @@
+import { readCourseItem } from './utils/courseStorage';
 import { initialLanguage, LANGUAGE_KEY, LanguageContext, useLanguage, useText } from './i18n';
 import { errorText } from './i18n/errors';
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
@@ -50,7 +51,7 @@ const KnowledgeVaultView = lazy(() =>
 );
 
 type ThemeMode = 'light' | 'dark';
-const THEME_KEY = 'pmx_edu_theme_v1';
+const THEME_KEY = 'ClinPharm_PMx_edu_theme_v1';
 
 const LazyFallback: React.FC = () => (
   <div className="flex min-h-[280px] items-center justify-center rounded-3xl border border-[#dadce0] bg-white p-10 text-sm font-medium text-[#5f6368]">
@@ -65,7 +66,7 @@ export const App: React.FC = () => {
   const readingAnchor = React.useRef<{ element: Element; top: number } | null>(null);
   React.useLayoutEffect(() => {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-    document.title = language === 'zh' ? 'PMx_edu · 临床药理与定量药理' : 'PMx_edu — Clinical Pharmacology & Pharmacometrics Studio';
+    document.title = language === 'zh' ? 'ClinPharm_PMx_edu · 临床药理与定量药理' : 'ClinPharm_PMx_edu — Clinical Pharmacology & Pharmacometrics Studio';
     const anchor = readingAnchor.current;
     readingAnchor.current = null;
     if (anchor?.element.isConnected && anchor.element.getClientRects().length) {
@@ -111,7 +112,7 @@ function Workspace({ switchLanguage }: { switchLanguage: () => void }) {
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
-      return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+      return readCourseItem(localStorage, THEME_KEY) === 'dark' ? 'dark' : 'light';
     } catch {
       return 'light';
     }
@@ -186,9 +187,9 @@ function Workspace({ switchLanguage }: { switchLanguage: () => void }) {
       <header className="z-30 border-b border-[#dadce0] bg-white sticky top-0">
         <div className="mx-auto grid max-w-[1280px] grid-cols-[1fr_auto] items-center gap-x-3 px-3 pb-1.5 sm:px-6 lg:grid-cols-[1fr_auto_auto] lg:py-2">
           <button onClick={() => navigateTab('map')} className="inline-flex min-h-12 items-center gap-2 justify-self-start text-left">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0b57d0] text-xs font-bold text-white">PMx</span>
-            <span className="font-display text-base font-bold tracking-tight">PMx_edu</span>
-            <span className="hidden text-xs text-[#5f6368] sm:inline">{t('教学版', 'Studio')}</span>
+            <span aria-hidden="true" className="hidden h-8 w-8 place-items-center rounded-lg bg-[#0b57d0] text-xs font-bold text-white min-[370px]:grid">PMx</span>
+            <span className="font-display text-[13px] font-bold tracking-tight sm:text-base">ClinPharm_PMx_edu</span>
+            <span className="hidden text-xs text-[#5f6368] xl:inline">{t('教学版', 'Studio')}</span>
           </button>
           <nav className="col-span-full row-start-2 grid grid-cols-6 gap-0.5 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:flex lg:gap-1" aria-label="Primary Navigation">
             <NavButton
@@ -360,7 +361,7 @@ function Workspace({ switchLanguage }: { switchLanguage: () => void }) {
           <div className="inline-flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-[#137333]" />
             <span>
-              PMx_edu · {t('仅供教学，不能用于临床决策。', 'For education only. Do not use for clinical decisions.')}
+              ClinPharm_PMx_edu · {t('仅供教学，不能用于临床决策。', 'For education only. Do not use for clinical decisions.')}
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#5f6368]">

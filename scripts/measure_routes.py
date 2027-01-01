@@ -103,7 +103,7 @@ def new_page(browser, *, throttle=True, legacy_fonts=False, language='zh'):
     p = browser.new_page(viewport={'width': 1280, 'height': 900})
     # Existing benchmark and locale-specific journeys use Chinese text markers.
     if language == 'zh':
-        p.add_init_script("localStorage.setItem('pmx_edu_language_v1', 'zh')")
+        p.add_init_script("localStorage.setItem('ClinPharm_PMx_edu_language_v1', 'zh')")
     p.set_default_timeout(15000)
     if legacy_fonts:
         # Historical benchmark builds requested this stylesheet. Keep that comparison reproducible.
@@ -168,8 +168,8 @@ def radar_and_revisit(browser, site):
     # Keep CDP throttling separate from Playwright's offline emulation.
     p = new_page(browser, throttle=False, legacy_fonts=True)
     p.goto(site + ROUTES['home'])
-    profile = "localStorage.getItem('pmx_edu_learning_profile_v1')"
-    p.evaluate("d => localStorage.setItem('pmx_edu_learning_profile_v1', JSON.stringify(d))", data)
+    profile = "localStorage.getItem('ClinPharm_PMx_edu_learning_profile_v1')"
+    p.evaluate("d => localStorage.setItem('ClinPharm_PMx_edu_learning_profile_v1', JSON.stringify(d))", data)
     stored = p.evaluate(profile)
     p.reload()
     show = p.get_by_role('button', name='展开完整雷达图')

@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -177,6 +178,21 @@ export const FoodFormulationSimulator: React.FC = () => {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              <PlotMath
+                model="food_formulation_rba"
+                rows={[
+                  {
+                    latex: String.raw`R=\frac{\mathrm{AUC}}{\mathrm{AUC}_{\rm FFP,fasted}},\quad b=F_{\rm rel}\frac{D_{\rm tablet}}{D_{\rm FFP}}`,
+                    note: t('以空腹 FFP 胶囊为参比，暴露比为 1。空腹商业片的输入值 b 已包含剂量比。', 'The fasted FFP capsule defines a ratio of 1. The fasted tablet input b already includes the dose ratio.'),
+                  },
+                  {
+                    latex: String.raw`\begin{aligned}(R_{\rm fasted},R_{\rm low},R_{\rm high})&=(b,bm_L,bm_H)\\L&\le R\le U\end{aligned}`,
+                    note: t('低脂和高脂餐倍数均以空腹片剂为参比。按未舍入的比值与药效底线 L、安全上限 U 比较，含两端。', 'Low- and high-fat meal factors both use the fasted tablet as reference. Compare unrounded ratios with inclusive efficacy and safety limits L and U.'),
+                  },
+                ]}
+                scope={t('假设餐食效应按比例改变 AUC。未模拟吸收时间或峰浓度，不能据此决定进餐要求。', 'Meal effects multiply AUC. The model omits absorption timing and peak concentrations and cannot establish meal instructions.')}
+                example={t(`高脂餐下的比值为 ${inp.tabletFrelVsFfp} × ${inp.highFatFoodFactor} = ${formatRatio(res.scenarios[3].aucRatio)}，设定范围为 ${inp.efficacyFloorRatio}–${inp.safetyCeilingRatio}×。`, `The high-fat meal gives ${inp.tabletFrelVsFfp} × ${inp.highFatFoodFactor} = ${formatRatio(res.scenarios[3].aucRatio)} against a window of ${inp.efficacyFloorRatio}–${inp.safetyCeilingRatio}×.`)}
+              />
             </div>
           )}
         </div>

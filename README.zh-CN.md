@@ -1,4 +1,4 @@
-# PMx_edu · 临床药理与定量药理
+# ClinPharm_PMx_edu · 临床药理与定量药理
 
 [English](README.md) · 中文
 
@@ -6,7 +6,7 @@
 
 **采样 48 小时足以估算终末半衰期吗？** 第一课的报告草稿给出了 19.2 小时的估计值。判断哪些结论有数据支持，复算暴露量，并为下一队列提出采样计划。
 
-[开始第一课 · 约 25 分钟](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) ｜ [课程首页](https://slowmorningbear.github.io/PMx_edu/) ｜ [13 个专题](docs/teaching/curriculum.zh-CN.md) ｜ [项目简介](ABOUT.zh-CN.md) ｜ [文档目录](docs/README.zh-CN.md)
+[开始第一课 · 约 25 分钟](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act1) ｜ [课程首页](https://slowmorningbear.github.io/ClinPharm_PMx_edu/) ｜ [13 个专题](docs/teaching/curriculum.zh-CN.md) ｜ [项目简介](ABOUT.zh-CN.md) ｜ [文档目录](docs/README.zh-CN.md)
 
 课程面向临床药理和定量药理学习者。13 个专题涵盖 118 个案例、40 套模拟器和 236 项练习，均可在浏览器中打开，无需注册。内容仅供教学，不可用于患者用药、临床试验决策或监管申报。
 
@@ -21,11 +21,11 @@
 
 | C105 · 非房室分析 | 动手做什么 |
 | --- | --- |
-| [1　读案例](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act1) | 找到采样截止时间、报告的半衰期和曲线下面积（AUC）的外推比例。 |
-| [2　做判断](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act2) | 先选处理方案，锁定后对照每个选项的理由。 |
-| [3　跑模拟](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act3) | 调整假设的消除半衰期，观察蓄积如何变化。在练习和模拟器之间切换，分别核对计算结果和模型假设。 |
-| [4　查证据](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act4) | 对照申办方与审评方的观点，检查出处能支持哪一部分判断。 |
-| [5　写作业](https://slowmorningbear.github.io/PMx_edu/#/case/C105/act5) | 下载含 3 个采样点的数据表。比较全程线性梯形法与上升段线性、下降段对数梯形法，说明估算终末相斜率还需哪些观测。 |
+| [1　读案例](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act1) | 找到采样截止时间、报告的半衰期和曲线下面积（AUC）的外推比例。 |
+| [2　做判断](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act2) | 先选处理方案，锁定后对照每个选项的理由。 |
+| [3　跑模拟](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act3) | 调整假设的消除半衰期，观察蓄积如何变化。在练习和模拟器之间切换，分别核对计算结果和模型假设。 |
+| [4　查证据](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act4) | 对照申办方与审评方的观点，检查出处能支持哪一部分判断。 |
+| [5　写作业](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C105/act5) | 下载含 3 个采样点的数据表。比较全程线性梯形法与上升段线性、下降段对数梯形法，说明估算终末相斜率还需哪些观测。 |
 
 **离开前记得保存作业。** 当前标签页会记住学习位置。切换语言会保留输入内容，刷新或离开页面可能丢失模拟参数和未保存的作业。
 
@@ -34,10 +34,10 @@
 
 ## 按目标练习
 
-- **选课**　从[分类案例库](https://slowmorningbear.github.io/PMx_edu/#/catalog)按专题、研发阶段或药物模态筛选，也可按治疗领域分组，支持中英文搜索。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
-- **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/PMx_edu/#/sandbox)比较模型结果。[排错工坊](https://slowmorningbear.github.io/PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
-- **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段，比较不同决策的后果。此链接只指定项目原型和随机种子。
-- **追溯引文**　在[资料库](https://slowmorningbear.github.io/PMx_edu/#/vault?tab=audit)按 PMID 或编号检索。资料库收录 56 条 FDA、ICH 和 EMA 指南及项目资料、58 项审评与历史案例、238 条核查记录和 577 条引文记录。同一来源可能被多次引用。[出处与适用范围](docs/teaching/source-review.zh-CN.md)列举了原文能支持的结论和推断边界。
+- **选课**　从[分类案例库](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/catalog)按专题、研发阶段或药物模态筛选，也可按治疗领域分组，支持中英文搜索。每课第三幕有两项练习，合计 236 项均提供分步操作和自评标准，共有 810 个数值核对项。
+- **试参数或排错**　在[定量实验室](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox)调节参数，展开图旁的「公式与适用范围」，查看当前算例、单位和模型局限。[排错工坊](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/sandbox/pmx_clinic)有 12 道排错题，分别练习 NM-TRAN 数据质检和 NONMEM 日志解读。
+- **推演研发决策**　用[固定开局](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/campaign?archetype=CD3_TCE&seed=202604)走过 8 个阶段。展开「决策辅助」，查看依据、比较不同选择或动手试算。完成后可保留其他决定，只改一项重算结局。导入 V5 战报也能复盘，不影响已保存的成绩。
+- **追溯引文**　在[资料库](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/vault?tab=audit)按 PMID 或编号检索。资料库收录 56 条 FDA、ICH 和 EMA 指南及项目资料、58 项审评与历史案例、238 条核查记录和 577 条引文记录。同一来源可能被多次引用。[出处与适用范围](docs/teaching/source-review.zh-CN.md)列举了原文能支持的结论和推断边界。
 
 ## 如何理解课程材料
 
@@ -50,8 +50,8 @@
 使用 Node.js 24。开发服务器默认地址为 [localhost:5173](http://localhost:5173/)。
 
 ```bash
-git clone https://github.com/SlowMorningBear/PMx_edu.git
-cd PMx_edu
+git clone https://github.com/SlowMorningBear/ClinPharm_PMx_edu.git
+cd ClinPharm_PMx_edu
 npm ci
 npm run dev
 ```

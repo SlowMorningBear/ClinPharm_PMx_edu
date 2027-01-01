@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -141,6 +142,21 @@ export const ScRhuph20Simulator: React.FC = () => {
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="sc_rhuph20_ni_bridge"
+              rows={[
+                {
+                  latex: String.raw`G_a=\frac{F_{\rm SC}D_{\rm SC}}{D_{\rm IV}},\qquad G_t=1.12G_a`,
+                  note: t('两组每 4 周给药一次，剂量单位为 mg。Gₐ 和 Gₜ 分别为稳态平均、谷浓度的 SC/IV 几何均值比。比值 1 表示相等。', 'Both arms receive doses in mg every 4 weeks. Gₐ and Gₜ are steady-state SC/IV geometric mean ratios for average and trough concentrations. A ratio of 1 means equality.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}s_a&=\sqrt{\frac{2}{N}\ln[1+(CV/100)^2]},\quad s_t=1.08s_a\\L_j&=G_j\exp[-\Phi^{-1}(0.95)s_j],\quad j=a,t\end{aligned}`,
+                  note: t('N 为每组人数，CV 以百分数输入。用对数尺度标准误 s 计算双侧 90% 置信区间下限 L，两项均须达到 0.80。', 'N is the sample size per arm and CV is entered as a percentage. Log-scale SE s gives the lower limit L of the two-sided 90% CI. Both limits must reach 0.80.'),
+                },
+              ]}
+              scope={t('假设平行组、清除率相同、暴露服从对数正态分布。谷浓度倍数为教学设定，无法据此判断高暴露风险。', 'This assumes parallel arms, equal clearance and lognormal exposure. Trough multipliers are illustrative and cannot establish high-exposure safety.')}
+              example={t(`每组 ${inp.sampleSizePerArm} 人、CV 为 ${inp.pkCvPct}% 时，平均浓度比为 ${res.cavgGmr}（下限 ${res.cavgLower90}），谷浓度比为 ${res.ctroughGmr}（下限 ${res.ctroughLower90}）。`, `With ${inp.sampleSizePerArm} per arm and CV ${inp.pkCvPct}%, the average ratio is ${res.cavgGmr} (lower limit ${res.cavgLower90}) and the trough ratio is ${res.ctroughGmr} (lower limit ${res.ctroughLower90}).`)}
+            />
           </div>
         </div>
       </div>

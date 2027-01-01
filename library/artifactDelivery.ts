@@ -66,7 +66,7 @@ function modelExample(stem: string, code: string, expected: string): DownloadFil
   const columns = expected.split(' ').map(c => JSON.stringify(c)).join(', ');
   return {
     filename: stem + '_example.R',
-    body: `# PMx_edu | ${stem} | R >= 4.0, mrgsolve 1.5.2 and a C++ compiler
+    body: `# ClinPharm_PMx_edu | ${stem} | R >= 4.0, mrgsolve 1.5.2 and a C++ compiler
 # Synthetic unit pulse in model units. Not a clinical regimen or validation.
 if (!requireNamespace("mrgsolve", quietly = TRUE)) stop("Install mrgsolve and a C++ toolchain first")
 code <- r"---(${code})---"

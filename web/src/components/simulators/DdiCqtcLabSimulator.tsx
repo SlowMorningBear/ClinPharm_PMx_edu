@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -175,6 +176,21 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                 </li>
               </ul>
               <p className="mt-2">{t('本演示用于比较模型输入的影响，不能据此决定研究豁免或用药方案。', 'Use this exercise to explore model inputs. It cannot establish a study waiver or determine a dosing regimen.')}</p>
+              <PlotMath
+                model="ddi_cqtc_lab"
+                rows={[
+                  {
+                    latex: String.raw`\mathrm{AUCR}=\frac{1}{\max(0.01,1-f_m f_{\rm inh})}`,
+                    note: t('底物经 CYP3A4 代谢的比例为 fm，该通路受抑制的比例为 fᵢₙₕ。题设按 fm ≥ 0.25 提示进一步评估。', 'fm is the fraction cleared by CYP3A4 and fᵢₙₕ is the fraction of that pathway inhibited. The exercise flags fm ≥ 0.25.'),
+                  },
+                  {
+                    latex: String.raw`\begin{aligned}R_1&=1+\frac{I_{\max,u}}{K_{i,u}}\\I_{\rm gut}&=\frac{4000D}{MW},\quad R_{1,\rm gut}=1+\frac{I_{\rm gut}}{K_{i,u}}\end{aligned}`,
+                    note: t(`游离峰浓度和抑制常数用 µM 表示。假设口服 D mg 溶于 250 mL，分子量为 ${ddiIn.mw_gMol} g/mol。系统与肠道筛查界值分别为 1.02 和 11。`, `Unbound peak concentration and inhibition constant are in µM. The oral dose D (mg) dissolves in 250 mL at MW ${ddiIn.mw_gMol} g/mol. Systemic and gut cutoffs are 1.02 and 11.`),
+                  },
+                ]}
+                scope={t('仅筛查静态可逆抑制。口服剂量与系统游离峰浓度独立设定，无法推断时间依赖性抑制。', 'This screen models reversible inhibition at fixed concentrations. Dose and systemic peak are independent inputs. Time-dependent inhibition is outside its scope.')}
+                example={t(`口服 ${ddiIn.dose_mg} mg 时，估算肠道浓度为 ${ddiRes.igut_uM} µM，对应肠道 R1 为 ${ddiRes.r1Gut}。`, `At ${ddiIn.dose_mg} mg, the estimated gut concentration is ${ddiRes.igut_uM} µM, giving a gut R1 of ${ddiRes.r1Gut}.`)}
+              />
             </div>
           </div>
         </div>
@@ -288,6 +304,21 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>
+              <PlotMath
+                model="ddi_cqtc_lab"
+                rows={[
+                  {
+                    latex: String.raw`C_H=mC_{\max},\quad \mu(C)=\beta_0+\beta_1 C`,
+                    note: t(`治疗峰浓度（ng/mL）乘以所选倍数 m 即为高暴露浓度。曲线延伸至高暴露的 1.2 倍。截距为 ${cqtcIn.intercept_ms} ms，斜率单位为 ms/(ng/mL)。`, `Multiply therapeutic Cmax (ng/mL) by m for high exposure. The curve extends to 1.2 times that level. The intercept is ${cqtcIn.intercept_ms} ms and the slope is in ms/(ng/mL).`),
+                  },
+                  {
+                    latex: String.raw`\begin{aligned}V(C)&=\max(0,s_0^2+2Cq+C^2s_1^2)\\\mathrm{CI}_{90}(C)&=\mu(C)\pm\Phi^{-1}(0.95)\sqrt{V(C)}\end{aligned}`,
+                    note: t(`截距标准误 s₀ 为 ${cqtcIn.seIntercept_ms} ms，s₁ 为斜率标准误，协方差 q 为 ${cqtcIn.covInterceptSlope} ms²/(ng/mL)。阴影表示均值的逐点双侧 90% 置信区间，虚线为上限。`, `The intercept SE s₀ is ${cqtcIn.seIntercept_ms} ms, s₁ is the slope SE and covariance q is ${cqtcIn.covInterceptSlope} ms²/(ng/mL). Shading gives the pointwise two-sided 90% CI for the mean. The dashed curve is its upper limit.`),
+                  },
+                ]}
+                scope={t('假设线性关系并用正态近似。将高暴露上限与 10 ms 比较。S7B 结果不改变区间，不能据此单独判定豁免。', 'The linear model uses a normal approximation. Compare the high-exposure upper limit with 10 ms. S7B results leave the interval unchanged. This comparison alone cannot establish a waiver.')}
+                example={t(`高暴露为 ${Number((cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier).toFixed(1))} ng/mL 时，ΔΔQTcF 均值为 ${cqtcRes.predAtSupra_ms} ms，上限为 ${cqtcRes.upper90AtSupra_ms} ms。`, `At ${Number((cqtcIn.therapeuticCmax_ngMl * cqtcIn.supratherapeuticMultiplier).toFixed(1))} ng/mL, mean ΔΔQTcF is ${cqtcRes.predAtSupra_ms} ms and its upper limit is ${cqtcRes.upper90AtSupra_ms} ms.`)}
+              />
             </div>
           </div>
         </div>

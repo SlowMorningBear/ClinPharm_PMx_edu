@@ -1,3 +1,4 @@
+import { PlotMath } from '../PlotMath';
 import { useText } from '@web/i18n';
 import { sliderDomains } from '@library/schema/sliderDomains';
 import React, { useMemo, useState } from 'react';
@@ -145,6 +146,25 @@ export const MabRegimenBridgeSimulator: React.FC = () => {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <PlotMath
+              model="mab_regimen_bridge"
+              rows={[
+                {
+                  latex: String.raw`\begin{aligned}w&=W/75,\quad (CL,Q)=(CL_0,Q_0)w^{0.6}\\V_i&=V_{i,0}w^{0.5},\quad i=1,2\end{aligned}`,
+                  note: t(`W 为体重（kg）。75 kg 时，CL 和 Q 分别为 ${inp.clRef_Lday} 和 ${inp.q_Lday} L/天，中央室与外周室容积分别为 ${inp.v1Ref_L} 和 ${inp.v2Ref_L} L。`, `W is weight (kg). At 75 kg, CL and Q are ${inp.clRef_Lday} and ${inp.q_Lday} L/day. Central and peripheral volumes are ${inp.v1Ref_L} and ${inp.v2Ref_L} L.`),
+                },
+                {
+                  latex: String.raw`\begin{aligned}k_{10}&=CL/V_1,\quad k_{12}=Q/V_1,\quad k_{21}=Q/V_2\\\alpha+\beta&=k_{10}+k_{12}+k_{21},\quad \alpha\beta=k_{10}k_{21}\\a&=(\alpha-k_{21})/(\alpha-\beta)\end{aligned}`,
+                  note: t('α 和 β 为快、慢相速率（天⁻¹），a 为快相权重。Q 为 0 时仅按 k₁₀ 单指数消除。', 'α and β are fast and slow rates per day. a weights the fast phase. When Q is zero, only the single rate k₁₀ applies.'),
+                },
+                {
+                  latex: String.raw`\begin{aligned}u_i&=t-i\tau,\quad i\ge0\\C(t)&=\frac{D}{V_1}\!\!\sum_{i\tau\le t,\,i\tau<168}\!\!\big[ae^{-\alpha u_i}+(1-a)e^{-\beta u_i}\big]\end{aligned}`,
+                  note: t('两组均从第 0 天开始，每隔 τ 天静推 D mg。叠加已给剂量得到中央室浓度（µg/mL），给药日取给药后值。', 'Each arm starts on day 0 with IV boluses of D mg every τ days. Sum prior and current doses for central concentration (µg/mL), sampled after dosing on dose days.'),
+                },
+              ]}
+              scope={t('线性二房室模型逐日取点，第 168 天不再给药。卡片另按无限次重复给药计算稳态。', 'This linear two-compartment model samples daily and omits a day 168 dose. Cards use indefinite repeat dosing for steady state.')}
+              example={t(`第 168 天，${refLabel} 为 ${res.series[168].refConc_ugMl} µg/mL，${testLabel} 为 ${res.series[168].testConc_ugMl} µg/mL。`, `On day 168, ${refLabel} gives ${res.series[168].refConc_ugMl} µg/mL and ${testLabel} gives ${res.series[168].testConc_ugMl} µg/mL.`)}
+            />
           </div>
         </div>
       </div>

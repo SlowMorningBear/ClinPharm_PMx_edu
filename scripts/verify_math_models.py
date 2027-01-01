@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent Python mathematical cross-verification script for PMx_edu.
+Independent Python mathematical cross-verification script for ClinPharm_PMx_edu.
 Verifies analytical formulas, unit conversions, ODE conservation/steady-state
 properties, and selected outputs of the TypeScript engines. The check count
 is versioned in library/numericalChecks.json. Some checks share model
