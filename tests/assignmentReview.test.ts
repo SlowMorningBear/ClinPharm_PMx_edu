@@ -3,9 +3,10 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
-import { assignmentCatalog } from '../library/assignments/catalog';
+import { assignmentCatalog, englishCatalog, type AssignmentId } from '../library/assignments/catalog';
+import { englishAssignments } from '../library/assignments/english';
 import { example, prepare } from '../scripts/prepare_assignment_review';
-import { observationsCsv } from '../web/src/utils/assignmentWork';
+import { displayTable, observationsCsv } from '../web/src/utils/assignmentWork';
 
 const root = mkdtempSync(join(tmpdir(), 'pmx-work-test-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -41,6 +42,23 @@ it.each(Object.keys(assignmentCatalog))('validates %s exports and separates answ
   expect(owner).not.toContain('=1+1');
   expect(owner).not.toContain(work.submittedAt);
   expect(prepare.bind(null, batch, packet)).toThrow(/EEXIST/);
+});
+
+it.each(Object.keys(assignmentCatalog) as AssignmentId[])('renders the English %s rubric without translating answers', id => {
+  const { batch, packet, src } = demo(id);
+  expect(prepare(batch, packet, undefined, false, 'en')).toBe(3);
+  const html = read(join(packet, 'reviewer-1/scores.html'));
+  expect(html).toContain('<html lang="en">');
+  const data = JSON.parse(html.match(/<script type="application\/json" id="data">([^<]*)<\/script>/)![1]);
+  expect(data.title).toContain(englishCatalog[id][0]);
+  const task = englishAssignments[id];
+  for (const [index, mode] of (['main', 'transfer'] as const).entries()) {
+    expect(data.phases[index]).toMatchObject({ ...task[mode], table: displayTable(id, mode, task) });
+    const work = json(join(src, 'A-' + mode + '.json'));
+    expect(data.phases[index].works).toContainEqual(expect.objectContaining({
+      answers: work.responses.map((r: { answer: string }) => r.answer),
+    }));
+  }
 });
 
 it('rejects non-consent, invalid dates, unsafe paths, duplicate people and duplicate assignments before writing', () => {

@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,7 +25,8 @@ def read_csv(path):
         return list(csv.reader(stream, strict=True))
 
 
-def check(page, packet, i, file_url, screenshots):
+def check(page, packet, i, file_url, screenshots, lang):
+    en = lang == 'en'
     folder = packet / f'reviewer-{i}'
     html = folder / 'scores.html'
     theme, width = ('light', 1200) if i == 1 else ('dark', 320)
@@ -45,17 +47,23 @@ def check(page, packet, i, file_url, screenshots):
         event.value.save_as(dest)
 
     open_page()
+    expect(page.locator('html')).to_have_attribute('lang', 'en' if en else 'zh-CN')
+    expect(page.locator('#save')).to_have_text('Export draft' if en else '导出草稿')
+    expect(page.locator('#load')).to_have_text('Import draft' if en else '导入草稿')
+    expect(page.locator('#missing')).to_have_text('First incomplete' if en else '首个未完成')
     payload = json.loads(page.locator('#data').text_content())
     code = '甲乙'[i-1]
     assert set(payload) == {'packet', 'reviewer', 'title', 'phases', 'dimensions'}
-    assert payload['reviewer'] == code and '虚构演练' in payload['title']
+    assert payload['reviewer'] == code and ('Fictional demo' if en else '虚构演练') in payload['title']
+    expect(page.locator('#csv')).to_have_text('Export scores CSV' if en else '导出评分表 CSV')
+    assert page.locator('#major label').all_text_contents() == (['Yes', 'No'] if en else ['是', '否'])
     source = (folder / 'works.txt').read_text(encoding='utf-8')
     empty = read_csv(folder / 'scores.csv')
     cases = []
     for phase in payload['phases']:
         assert set(phase) == {'label', 'brief', 'table', 'prompts', 'reference', 'works'}
         for entry in phase['works']:
-            assert set(entry) == {'work', 'answers'} and '作品 ' + entry['work'] in source
+            assert set(entry) == {'work', 'answers'} and ('Submission ' if en else '作品 ') + entry['work'] in source
             assert all(json.dumps(s, ensure_ascii=False) in source for s in entry['answers'])
             cases.append((phase, entry))
     assert [entry['work'] for _, entry in cases] == [r[2] for r in empty[1:]]
@@ -66,24 +74,26 @@ def check(page, packet, i, file_url, screenshots):
     zero.press('Space')
     page.locator('#csv').press('Enter')
     expect(page.locator('#number')).to_be_focused()
-    expect(page.locator('#status')).to_contain_text('未完成')
+    expect(page.locator('#status')).to_contain_text('incomplete' if en else '未完成')
     page.locator('#reason').fill(REASON)
     draft = packet / f'draft-{i}.json'
     download('#save', draft)
     open_page()
     if i == 2:
         page.locator('#file').set_input_files(packet / 'draft-1.json')
-        expect(page.locator('#status')).to_contain_text('未导入')
+        expect(page.locator('#status')).to_contain_text('Draft not imported' if en else '未导入')
         expect(page.locator('#reason')).to_have_value('')
     page.locator('#file').set_input_files(draft)
-    expect(page.locator('#status')).to_contain_text('已导入')
+    expect(page.locator('#status')).to_contain_text('Draft imported' if en else '已导入')
     expect(zero).to_be_checked()
     expect(page.locator('#reason')).to_have_value(REASON)
     for j, (phase, entry) in enumerate(cases):
         expect(page.locator('#number')).to_contain_text(entry['work'])
         assert page.locator('#brief').text_content() == phase['brief']
         assert page.locator('.answer').all_text_contents() == entry['answers']
-        assert page.locator('aside').all_text_contents() == ['评阅要点　' + s for s in phase['reference']]
+        assert page.locator('aside').all_text_contents() == [
+            ('Scoring guide · ' if en else '评阅要点　') + s for s in phase['reference']]
+        assert bool(re.search(r'[\u4e00-\u9fff]', page.locator('#questions').inner_text())) != en
         assert page.locator('fieldset').count() == 5
         scores = [0, 1, 2, 0] if j < 2 else ([2, 1, 2, 0] if i == 1 else [1, 2, 2, 0])
         for k, score in enumerate(scores):
@@ -104,10 +114,10 @@ def check(page, packet, i, file_url, screenshots):
     expect(page.locator('#missing')).to_be_disabled()
     expect(page.locator('#next')).to_be_disabled()
     if screenshots:
-        page.screenshot(path=screenshots / f'scoring-{theme}.png', full_page=True)
+        page.screenshot(path=screenshots / f'scoring-{lang}-{theme}.png', full_page=True)
     sheet = folder / 'scores.csv'
     download('#csv', sheet)
-    expect(page.locator('#exportInfo')).to_contain_text('请确认 scores.csv')
+    expect(page.locator('#exportInfo')).to_contain_text('Check your downloads for scores.csv' if en else '请确认 scores.csv')
     actual = read_csv(sheet)
     assert len(actual) == len(empty) and actual[0] == empty[0]
     assert all(r[:3] == e[:3] and r[-1] == "'" + REASON.replace('\n', '\r\n')
@@ -142,10 +152,17 @@ def main():
         cli.error('Run without -O to enable assertions')
     if args.out:
         args.out.mkdir(mode=0o700)
+    for lang in ('en', 'zh'):
+        verify(lang, args)
+
+
+def verify(lang, args):
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         root = Path(tmp)
         packet = root / 'packet'
         prepare = ['node', '--import', 'tsx', 'scripts/prepare_assignment_review.ts']
+        if lang == 'zh':
+            prepare.extend(['--lang', lang])
         run(*prepare, '--demo', 'C105', '--out', root / 'input')
         run(*prepare, '--input', root / 'input/batch.json', '--out', packet)
         binary = os.getenv('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
@@ -156,12 +173,12 @@ def main():
             page.set_default_timeout(7000)
             page.on('pageerror', lambda _: failures.append('runtime'))
             page.on('request', lambda r: None if r.url.startswith(('blob:', 'file:')) else failures.append('network'))
-            check(page, packet, i, args.file_url, args.out)
+            check(page, packet, i, args.file_url, args.out, lang)
             page.close()
         browser.close()
         assert not failures, failures
         verify_dispute(root, packet)
-        print('Offline scoring: 2 reviewers, 3 synthetic works, 2 drafts, 2 CSV returns, 1 dispute, 1 day 14 pair.')
+        print(f'Offline scoring ({lang}): 2 reviewers, 3 synthetic works, 2 drafts, 2 CSV returns, 1 dispute, 1 day 14 pair.')
 
 
 if __name__ == '__main__':

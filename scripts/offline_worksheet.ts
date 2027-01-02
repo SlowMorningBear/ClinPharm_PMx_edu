@@ -1,15 +1,18 @@
 import { createHash } from 'node:crypto';
-import { dimensions } from '../library/assignments/catalog';
+import { dimensions, englishDimensions } from '../library/assignments/catalog';
 import type { Worksheet } from '../web/src/utils/assignmentWork';
+import { labels, type OfflineLanguage } from './offline_language';
 
 // Keep every authored value out of executable code. The browser reads one
 // inert JSON payload and inserts its strings exclusively through textContent.
-const client = String.raw`
+const worksheetClient = (english: boolean) => String.raw`
 'use strict';
+const en = ${english};
 const byId = id => document.getElementById(id);
 const { id, mode, version, edition, title, format, goal, brief, table, questions } = JSON.parse(byId('data').textContent);
 document.title = title + ' · ClinPharm_PMx_edu';
-byId('code').textContent = id + ' · v' + version + ' · ' + (mode === 'main' ? '主作业' : '迁移题');
+byId('code').textContent = id + ' · v' + version + ' · ' + (mode === 'main'
+  ? (en ? 'Main assignment' : '主作业') : (en ? 'Transfer task' : '迁移题'));
 for (const [key, value] of Object.entries({ title, goal, format, brief })) byId(key).textContent = value;
 
 table.forEach((cells, i) => {
@@ -22,7 +25,8 @@ table.forEach((cells, i) => {
   }
 });
 const answers = questions.map(({dimension, prompt}, i) => {
-  byId('dimension' + i).textContent = dimension;
+  // The exported assignment keeps the original dimension identifiers.
+  byId('dimension' + i).textContent = en ? ${JSON.stringify(englishDimensions)}[i] : dimension;
   byId('prompt' + i).textContent = prompt;
   return byId('answer' + i);
 });
@@ -33,14 +37,16 @@ let attempted = false;
 let result;
 function validate() {
   const invalid = fields.filter(missing);
-  byId('progress').textContent = (answers.length - answers.filter(missing).length) + ' / ' + answers.length + ' 项已填写';
+  byId('progress').textContent = (answers.length - answers.filter(missing).length) + ' / ' + answers.length
+    + (en ? ' answered' : ' 项已填写');
   if (attempted) {
     for (const field of fields) {
       field.setAttribute('aria-invalid', String(invalid.includes(field)));
       if (invalid.includes(field)) field.setAttribute('aria-describedby', 'error');
       else field.removeAttribute('aria-describedby');
     }
-    byId('error').textContent = invalid.length ? '请填完四项回答并选择信心。回答不能只有空格。' : '';
+    byId('error').textContent = invalid.length
+      ? (en ? 'Answer all four questions and select your confidence. Spaces alone do not count.' : '请填完四项回答并选择信心。回答不能只有空格。') : '';
   }
   return invalid[0];
 }
@@ -59,14 +65,15 @@ byId('form').addEventListener('submit', event => {
     result = new Blob([JSON.stringify(work, null, 2)], {type: 'application/json;charset=utf-8'});
     answers.forEach(field => { field.readOnly = true; });
     confidence.disabled = true;
-    byId('save').textContent = '再次下载同一份作品';
+    byId('save').textContent = en ? 'Download the same submission again' : '再次下载同一份作品';
   }
   const link = document.createElement('a');
   link.href = URL.createObjectURL(result);
   link.download = id.replace(/[^a-zA-Z0-9_-]/g, '_') + '-' + mode + '-v' + version + '.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-  byId('status').textContent = '作品已锁定。请在浏览器下载列表中确认 JSON 文件已保存，再关闭本页。';
+  byId('status').textContent = en ? 'Submission locked. Check your downloads for the JSON file before closing this page.'
+    : '作品已锁定。请在浏览器下载列表中确认 JSON 文件已保存，再关闭本页。';
 });
 validate();
 byId('save').disabled = false;
@@ -113,7 +120,9 @@ function hash(value: string) {
   return "'sha256-" + createHash('sha256').update(value).digest('base64') + "'";
 }
 
-export function renderWorksheet(sheet: Worksheet, edition?: string): string {
+export function renderWorksheet(sheet: Worksheet, edition?: string, lang: OfflineLanguage = 'zh'): string {
+  const t = labels(lang);
+  const client = worksheetClient(lang === 'en');
   if ((edition !== undefined || /^F[0-9]{2,3}$/.test(sheet.id)) &&
       (typeof edition !== 'string' || !/^[0-9a-f]{64}$/.test(edition))) throw new Error('缺少有效题版摘要');
   const { id, mode, version, title, format, goal, brief, table, prompts } = sheet;
@@ -134,45 +143,45 @@ export function renderWorksheet(sheet: Worksheet, edition?: string): string {
   }).replaceAll('<', '\\u003c');
 
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${t('en', 'zh-CN')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src ${hash(client)}; style-src ${hash(style)}">
-<title>ClinPharm_PMx_edu · 离线作业</title>
+<title>ClinPharm_PMx_edu · ${t('Offline assignment', '离线作业')}</title>
 <style>${style}</style>
 </head>
 <body>
 <main>
   <header>
-    <div class="meta"><span>ClinPharm_PMx_edu　离线作业</span><span id="code"></span></div>
+    <div class="meta"><span>ClinPharm_PMx_edu · ${t('Offline assignment', '离线作业')}</span><span id="code"></span></div>
     <h1 id="title"></h1>
-    <p><strong>学习目标　</strong><span id="goal"></span></p>
-    <p class="note">请勿填写姓名或个人信息。回答仅留在本页，不会自动保存或上传。刷新或关闭前请下载作品。</p>
+    <p><strong>${t('Learning objective · ', '学习目标　')}</strong><span id="goal"></span></p>
+    <p class="note">${t('Omit names and personal details. Your answers stay on this page without autosave or upload. Download your work before refreshing or closing.', '请勿填写姓名或个人信息。回答仅留在本页，不会自动保存或上传。刷新或关闭前请下载作品。')}</p>
   </header>
-  <noscript>请在允许 JavaScript 的浏览器中打开此文件。无需联网。</noscript>
+  <noscript>${t('Enable JavaScript in your browser. You can work offline.', '请在允许 JavaScript 的浏览器中打开此文件。无需联网。')}</noscript>
   <div class="grid">
     <section aria-labelledby="material">
-      <h2 id="material">阅读材料</h2>
+      <h2 id="material">${t('Reading material', '阅读材料')}</h2>
       <p id="brief"></p>
-      <p class="note" id="tip">若有列未显示，可左右滑动表格，或选中表格后按左右方向键。</p>
-      <div class="table" tabindex="0" role="region" aria-label="作业数据表" aria-describedby="tip">
-        <table aria-label="作业数据"><thead id="columns"></thead><tbody id="rows"></tbody></table>
+      <p class="note" id="tip">${t('Scroll sideways to see more columns, or focus the table and use the arrow keys.', '若有列未显示，可左右滑动表格，或选中表格后按左右方向键。')}</p>
+      <div class="table" tabindex="0" role="region" aria-label="${t('Assignment data table', '作业数据表')}" aria-describedby="tip">
+        <table aria-label="${t('Assignment data', '作业数据')}"><thead id="columns"></thead><tbody id="rows"></tbody></table>
       </div>
-      <p><strong>提交格式　</strong><span id="format"></span></p>
+      <p><strong>${t('Submission format · ', '提交格式　')}</strong><span id="format"></span></p>
     </section>
     <form id="form" aria-labelledby="questions" autocomplete="off" spellcheck="false" novalidate>
-      <div class="row"><h2 id="questions">独立作答</h2><span id="progress"></span></div>
+      <div class="row"><h2 id="questions">${t('Your answers', '独立作答')}</h2><span id="progress"></span></div>
       ${dimensions.map((_, i) => `<label for="answer${i}"><strong>${i + 1} · <span id="dimension${i}"></span></strong>
         <span class="prompt" id="prompt${i}"></span></label>
       <textarea id="answer${i}" rows="4" required></textarea>`).join('')}
-      <label for="confidence"><strong>作答信心</strong>　1 最低，5 最高</label>
-      <select id="confidence" required><option value="">请选择</option>
+      <label for="confidence"><strong>${t('Confidence', '作答信心')}</strong>${t(' · 1 lowest, 5 highest', '　1 最低，5 最高')}</label>
+      <select id="confidence" required><option value="">${t('Select a rating', '请选择')}</option>
         <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
       </select>
       <p role="alert" id="error"></p>
-      <p class="note">请先核对四项回答。下载时锁定本次作品。</p>
-      <button type="submit" id="save" disabled>锁定并下载作品 JSON</button>
+      <p class="note">${t('Review your four answers. Downloading locks this submission.', '请先核对四项回答。下载时锁定本次作品。')}</p>
+      <button type="submit" id="save" disabled>${t('Lock and download JSON', '锁定并下载作品 JSON')}</button>
       <p role="status" id="status"></p>
     </form>
   </div>

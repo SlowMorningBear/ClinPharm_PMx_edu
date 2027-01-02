@@ -13,14 +13,16 @@
 
 ## 组织两人独立审题
 
-这套中文离线工具用于审阅 C105–C112 的 8 道主决策和 32 道微决策，共 128 个选项。若要给学员的书面作品评分，请使用[离线分卷与双评手册](double-review.zh-CN.md)。
+这套离线工具用于审阅 C105–C112 的 8 道主决策和 32 道微决策，共 128 个选项。若要给学员的书面作品评分，请使用[离线分卷与双评手册](double-review.zh-CN.md)。
 
 在仓库根目录安装依赖并生成题册。输出目录必须是已有父目录下的新路径。实际使用时另选本批次的种子，将材料保存在仓库外的受控位置。公开题库和答案可能已被看过，打乱顺序不能保证保密。
 
 ```bash
 npm ci
-npx tsx scripts/foundation_review.ts --out ../pmx-review-demo --seed demo
+npx tsx scripts/foundation_review.ts --out ../pmx-review-demo --seed demo --lang zh
 ```
+
+`--lang zh` 生成简体中文题面、选项和评阅页。改用 `--lang en` 或省略该参数可生成英文版。即使种子相同，两个语言版本的册号也不同，请勿混用。两种页面均沿用中文 CSV 表头和选项编码，Python 对照报告仍用中文。
 
 两人拿到的题序和选项顺序相同，评阅代号不同。甲只收 `reviewer-1`，乙只收 `reviewer-2`。负责人保管 `owner/key.json`，封存两份独立原表后再对照答案。
 

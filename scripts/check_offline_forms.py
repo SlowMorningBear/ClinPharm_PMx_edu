@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,7 +17,7 @@ def run(*args):
     subprocess.run(['node', '--import', 'tsx', *args], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
 
-def check(page, base, directory, key, revision, file_url):
+def check(page, base, directory, key, revision, file_url, lang):
     for mode, width in [('main', 360), ('transfer', 1024)]:
         page.set_viewport_size({'width': width, 'height': 840})
         html = base / mode / f'{key}-v{revision}.html'
@@ -36,6 +36,9 @@ def check(page, base, directory, key, revision, file_url):
         assert (payload['id'], payload['mode']) == (key, mode)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         submit = page.locator('#save')
+        expect(page.locator('html')).to_have_attribute('lang', 'en' if lang == 'en' else 'zh-CN')
+        expect(submit).to_have_text('Lock and download JSON' if lang == 'en' else '锁定并下载作品 JSON')
+        expect(page.locator('#dimension0')).to_have_text('Data interpretation' if lang == 'en' else '数据判断')
         submit.click()
         assert page.locator('textarea:focus').count() == 1
         for i in range(4):
@@ -63,6 +66,11 @@ def main():
     args = cli.parse_args()
     if not __debug__:
         cli.error('Run without -O to enable assertions')
+    for lang in ('en', 'zh'):
+        verify(lang, args)
+
+
+def verify(lang, args):
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         root = Path(tmp)
         bank = args.bank.resolve() if args.bank else root / 'fixture.json'
@@ -74,7 +82,8 @@ def main():
               writeFileSync(process.argv[1], JSON.stringify({ F99: task }));
             """, bank)
         pages = root / 'pages'
-        run('scripts/export_worksheets.ts', '--bank', bank, '--out', pages)
+        options = ['--lang', 'zh'] if lang == 'zh' else []
+        run('scripts/export_worksheets.ts', '--bank', bank, '--out', pages, *options)
         data = json.loads(bank.read_text(encoding='utf-8-sig'))
         binary = os.getenv('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
         browser = pw.chromium.launch(executable_path=binary)
@@ -86,12 +95,12 @@ def main():
         for key, item in data.items():
             dest = root / key
             dest.mkdir()
-            check(page, pages, dest, key, item['version'], args.file_url)
+            check(page, pages, dest, key, item['version'], args.file_url, lang)
             run('scripts/prepare_assignment_review.ts', '--input', dest / 'batch.json', '--bank', bank,
-                '--out', dest / 'packet')
+                '--out', dest / 'packet', *options)
         browser.close()
         assert not failures, failures
-        print(f'Offline files: {len(data) * 2} pages, {len(data) * 4} downloads, {len(data)} pairs imported.')
+        print(f'Offline files ({lang}): {len(data) * 2} pages, {len(data) * 4} downloads, {len(data)} pairs imported.')
 
 
 if __name__ == '__main__':

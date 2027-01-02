@@ -44,7 +44,8 @@ def check_material(root, key, allow_legacy):
     for i in (1, 2):
         folder = root / f'reviewer-{i}'
         parts = (folder / 'questions.md').read_text(encoding='utf-8-sig').split('\n\n', 4)
-        if len(parts) != 5 or parts[1] != f"册号 {key['packetId']}　共 40 题":
+        if len(parts) != 5 or parts[1] not in (
+                f"册号 {key['packetId']}　共 40 题", f"Packet {key['packetId']} · 40 questions"):
             raise InvalidReview('题册封面与册号不符')
         booklet = digest(parts[4].removesuffix('\n'))
         if version == 1:

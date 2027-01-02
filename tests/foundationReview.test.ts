@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import type { CaseModule } from '../library/schema/schemas';
+import { projectEnglish } from '../library/englishContent';
 import { questionRevision, visibleOptionLabel } from '../web/src/utils/assessment';
 
 interface Key {
@@ -25,17 +26,19 @@ const root = mkdtempSync(join(tmpdir(), 'pmx-review-test-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 const seed = '负责人专用-2026-test';
-const run = (name: string, value = seed) => spawnSync(process.execPath, [
+const run = (name: string, value = seed, lang = 'zh') => spawnSync(process.execPath, [
   '--import', 'tsx', 'scripts/foundation_review.ts', '--out', join(root, name), '--seed', value,
+  ...(lang ? ['--lang', lang] : []),
 ], { encoding: 'utf8', timeout: 15000 });
 const read = (name: string, file: string) => readFileSync(join(root, name, file), 'utf8');
 const loadKey = (name: string): Key => JSON.parse(read(name, 'owner/key.json'));
 const cases: CaseModule[] = readdirSync('library/cases').filter(file => /^C(10[5-9]|11[012])-.*\.json$/.test(file))
   .map(file => JSON.parse(readFileSync(join('library/cases', file), 'utf8')));
-const source = cases.flatMap(c => [
+const decisions = (lessons: CaseModule[]) => lessons.flatMap(c => [
   { caseId: c.id, issueId: null, decision: c.act2Decision },
   ...c.programDossier.lifecycleIssues.map(i => ({ caseId: c.id, issueId: i.issueId, decision: i.miniDecision })),
 ]);
+const source = decisions(cases);
 
 beforeAll(() => {
   const result = run('batch');
@@ -44,21 +47,40 @@ beforeAll(() => {
   expect(result.stdout).not.toContain(seed);
 }, 20000);
 
-it('round-trips all 8 main decisions, 32 mini decisions and 128 option IDs to the original verdicts', () => {
-  const key = loadKey('batch');
+it.each(['batch', 'english'])('round-trips 40 questions and 128 option IDs to the original verdicts (%s)', name => {
+  const english = name === 'english';
+  if (english) {
+    const result = run(name, seed, '');
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain('Independent review is pending');
+    expect(loadKey(name).questions).toEqual(loadKey('batch').questions);
+    expect(loadKey(name).packetId).not.toBe(loadKey('batch').packetId);
+  }
+  const key = loadKey(name);
+  const questions = english ? decisions(cases.map(c => projectEnglish(c,
+    JSON.parse(readFileSync(join('library/english/cases', c.id + '.json'), 'utf8')).strings))) : source;
   expect(key).toMatchObject({ seed, formatVersion: 2, reviewStatus: 'pending' });
   expect(key.sourceSha256).toMatch(/^[a-f0-9]{64}$/);
-  const pages = read('batch', 'reviewer-1/questions.md').split('\n\n## ').slice(1);
+  const pages = read(name, 'reviewer-1/questions.md').split('\n\n## ').slice(1);
+  if (english) {
+    expect(pages.join('')).not.toMatch(/\p{Script=Han}/u);
+    for (const reviewer of [1, 2]) {
+      const form = read(name, 'reviewer-' + reviewer + '/review.html');
+      expect(form).toContain('<html lang="en">');
+      expect(form).not.toMatch(/OPT_|OPTIMAL|HIGH_RISK|verdict|rationaleZh/);
+      expect(form).not.toContain(seed);
+    }
+  }
   expect(pages).toHaveLength(40);
   expect(key.questions).toHaveLength(40);
   expect(key.questions.filter(q => q.issueId === null)).toHaveLength(8);
   expect(key.questions.flatMap(q => q.choices)).toHaveLength(128);
   const matched = new Set<number>();
   key.questions.forEach((q, index) => {
-    const original = source.findIndex(row => row.caseId === q.caseId && row.issueId === q.issueId);
+    const original = questions.findIndex(row => row.caseId === q.caseId && row.issueId === q.issueId);
     expect(original).toBeGreaterThanOrEqual(0);
     matched.add(original);
-    const { decision } = source[original];
+    const { decision } = questions[original];
     expect(q.revision).toBe(questionRevision(q.caseId, q.issueId ?? 'main'));
     expect(q.number).toBe('Q' + String(index + 1).padStart(2, '0'));
     expect(q.choices.map(c => c.optionId).sort()).toEqual(decision.options.map(o => o.id).sort());
@@ -69,13 +91,13 @@ it('round-trips all 8 main decisions, 32 mini decisions and 128 option IDs to th
       expect(choice.position).toBe(i + 1);
       expect(choice.verdict).toBe(option.verdict);
       expect(choice.correct).toBe(option.verdict === 'OPTIMAL');
-      const summary = 'summaryZh' in option ? '　' + option.summaryZh : '';
+      const summary = 'summaryZh' in option ? (english ? ' ' : '　') + option.summaryZh : '';
       return (i + 1) + '. ' + visibleOptionLabel(option.label) + summary;
     });
     expect(pages[index].trimEnd()).toBe([q.number, decision.promptZh, choices.join('\n')].join('\n\n'));
   });
   expect(matched.size).toBe(source.length);
-});
+}, 20000);
 
 it('separates the owner key from two blank response sheets with the same booklet', () => {
   const key = loadKey('batch');
