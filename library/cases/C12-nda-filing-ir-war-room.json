@@ -132,7 +132,7 @@
   },
   "act3Quantitative": {
     "simulatorType": "organ_impairment_label",
-    "simulatorTitleZh": "肝/肾功能不全总暴露 vs 游离暴露（fu 漂移）与 USPI Section 2/8 剂量决策引擎",
+    "simulatorTitleZh": "低提取率模型与实测总暴露的区别",
     "guidedExperimentsZh": [
       {
         "title": "实验 1 · 游离分数是否解释重度肝损行的差异？",
@@ -149,13 +149,13 @@
           "checks": [
             {
               "labelZh": "起点总暴露比",
-              "value": 2.56,
+              "value": 1.6,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "起点游离暴露比",
-              "value": 4.1,
+              "value": 2.56,
               "tolerance": 0.005,
               "unit": "×"
             },
@@ -167,7 +167,7 @@
             }
           ],
           "rubricZh": [
-            "解释倍率由 1.6 变为 1，两列因此重合。",
+            "游离分数比从 1.6 降至 1。总 AUC 比升至 2.56，游离 AUC 比维持在 2.56。",
             "即使游离分数相同，清除改变也能使两列同时越过上限。"
           ]
         }
@@ -187,26 +187,26 @@
           "checks": [
             {
               "labelZh": "起点较高值",
-              "value": 4.1,
+              "value": 2.56,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "调整后重度肾损害（R₃）",
-              "value": 4.16,
+              "value": 2.6,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "调整后重度肝损害（H₃）",
-              "value": 2.06,
+              "value": 1.29,
               "tolerance": 0.005,
               "unit": "×"
             }
           ],
           "rubricZh": [
             "说明较高值由肝损行变为肾损行，因为清除路径权重改变。",
-            "后一次肝损行虽较低，仍高于 2×。排序不能代替逐一检查阈值。"
+            "调整后只有重度肾损行超过 2×。比较排序后还要逐行检查阈值。"
           ]
         }
       }
@@ -214,13 +214,13 @@
     "formulas": [
       {
         "title": "肝肾功能不全时总 AUC 与游离 AUC 的换算",
-        "latex": "\\frac{\\text{AUC}_{\\text{total,imp}}}{\\text{AUC}_{\\text{total,norm}}} = \\frac{1}{f_{e,\\text{renal}}\\cdot R_{\\text{renal}} + (1-f_{e,\\text{renal}})\\cdot R_{\\text{hepatic}}}, \\quad \\frac{\\text{AUC}_{u,\\text{imp}}}{\\text{AUC}_{u,\\text{norm}}} = \\frac{\\text{AUC}_{\\text{total,imp}}}{\\text{AUC}_{\\text{total,norm}}} \\cdot \\frac{f_{u,\\text{imp}}}{f_{u,\\text{norm}}}",
+        "latex": "R_u=\\frac{1}{f_e r+(1-f_e)h},\\quad R_{\\rm total}=\\frac{R_u}{b},\\quad b=\\frac{f_{u,\\rm imp}}{f_{u,\\rm norm}}",
         "variablesZh": [
-          "f_{e,\\text{renal}}：药物经肾脏原形排泄占总清除的比例（1 - f_{e,\\text{renal}} 为肝脏代谢/胆汁清除占比）",
-          "f_{u,\\text{imp}} / f_{u,\\text{norm}}：肝损低白蛋白或肾损尿毒症毒素置换导致的血浆游离分数上升倍数",
+          "fₑ 为基线原形肾排泄占比。r 和 h 为肾、肝对游离药物的清除率保留比例。",
+          "b 为两组游离分数之比。Rᵤ 和 Rtotal 分别为游离和总 AUC 相对正常组的比值。",
           "\\text{Adjusted } \\text{AUC}_u \\text{ Ratio} = (\\text{AUC}_{u,\\text{imp}}/\\text{AUC}_{u,\\text{norm}}) \\times (D_{\\text{adj}} / D_{\\text{std}})：调整至商业规格剂量后的实际活性暴露比"
         ],
-        "interpretationZh": "左式假定同剂量、生物利用度不变且两条清除通路按比例保留。各组游离分数在观察期内恒定时可用右式。若结合呈浓度依赖，应考察游离浓度随时间的变化。"
+        "interpretationZh": "左式是等剂量、固定生物利用度、低肝提取率和肾小球滤过主导时的预测。若已有总 AUC 观测且各组游离分数随时间恒定，则直接用 Rᵤ = b × Rtotal。若结合呈浓度依赖，应对游离浓度随时间积分。"
       }
     ],
     "codeSnippets": [
@@ -233,7 +233,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "CVX-200 重度肝损 Child-Pugh C 游离分数 fu 0.05→0.08 漂移",
-      "targetHintZh": "Child-Pugh C 组的游离 AUC 比值比总 AUC 比值高 60%。若以游离 AUC 比值为分母，则总 AUC 比值低估了 37.5%。面板中的四分之一剂量仅供比较，本案没有 50 mg 规格。",
+      "targetHintZh": "H₃ 行按游离清除率预测总 AUC 比 1.60、游离 AUC 比 2.56。CP-08 研究则给出总 AUC 比 2.56，乘以 1.60 得游离比约 4.10。请区分预测值和题给观测值。",
       "params": {
         "standardDose_mg": 200,
         "feRenal": 0.2,

@@ -32,6 +32,24 @@ const outcomes = [
 ] as const;
 
 describe('Clinic disposition and reference results', () => {
+  it('reconciles the terminal phase in QC-03 and the finite infusion in QC-04', () => {
+    const repeated = DIRTY_DATA_LABS.find(l => l.code === 'QC-03')!;
+    expect(computeRowNca(repeated.rows, repeated.dose_mg, 24).tHalf_hr).toBe(repeated.expectedTHalf_hr);
+    const infusion = DIRTY_DATA_LABS.find(l => l.code === 'QC-04')!;
+    const clean = infusion.rows.filter(row => !row.isCorrupted && !row.evid);
+    const k = Math.LN2 / infusion.expectedTHalf_hr;
+    const infusionTime = 0.5;
+    const end = infusion.dose_mg * 1000 * -Math.expm1(-k * infusionTime) / (infusionTime * infusion.expectedClOverF_Lhr);
+    for (const row of clean) {
+      const prediction = end * Math.exp(-k * (row.time_hr - infusionTime));
+      expect(Math.abs(row.dv_ngMl / prediction - 1)).toBeLessThan(0.02);
+    }
+    const nca = computeRowNca(clean, infusion.dose_mg);
+    expect(nca.firstTime_hr).toBe(1);
+    expect(nca.clOverF_Lhr).toBe(5.17);
+    expect(nca.clOverF_Lhr).toBeGreaterThan(infusion.expectedClOverF_Lhr);
+  });
+
   it.each(outcomes)('%s has its own row and NCA effects', (id, changes, count, peak, auc, halfLife) => {
     const lab = DIRTY_DATA_LABS.find(l => l.fixOptions.some(option => option.id === id))!;
     const original = structuredClone(lab.rows);

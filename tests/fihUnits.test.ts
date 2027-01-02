@@ -8,7 +8,7 @@ const inputs: FihStartingDoseInput = {
 
 describe('Dimensions of the FIH teaching proxy', () => {
   it('converts 1 nM of 1 kDa to 1 µg/L and 24 L to 24 µg', () => {
-    const result = evaluateFihStartingDose(inputs);
+    const result = evaluateFihStartingDose({ ...inputs, modalityMode: 'NON_ONC_SMALL_MOL' });
     expect(result.mabelDose_mg).toBeCloseTo(0.024, 10);
     expect(result.bars.find(x => x.method.startsWith('MABEL'))?.dose_mg).toBe(result.mabelDose_mg);
   });
@@ -16,18 +16,42 @@ describe('Dimensions of the FIH teaching proxy', () => {
   it('keeps the sub-microgram range and the ratio without a display floor', () => {
     const x = { ...inputs, humanEc20_nM: 0.05, humanVsToxAffinityRatio: 25, predHumanCl_Lhr: 0.01, mw_Da: 300 };
     const a = evaluateFihStartingDose(x);
-    const b = evaluateFihStartingDose({ ...x, predHumanCl_Lhr: 0.02 });
-    // 0.002 nmol/L × 0.24 L × 300 ng/nmol = 0.144 ng
-    expect(a.mabelDose_mg).toBeCloseTo(1.44e-7, 14);
+    const b = evaluateFihStartingDose({ ...x, v1_L: 6 });
+    // 0.05 nmol/L × 3 L × 300 ng/nmol = 45 ng
+    expect(a.mabelDose_mg).toBeCloseTo(4.5e-5, 14);
     expect(a.recommendedStartDose_mg).toBe(a.mabelDose_mg);
     expect(b.mabelDose_mg / a.mabelDose_mg).toBeCloseTo(2, 8);
     // Both ratios are shown to six significant figures.
     expect(Math.abs(a.noaelToMabelFold / b.noaelToMabelFold - 2)).toBeLessThan(1e-5);
   });
 
+  it('uses human EC20 directly and scales an IV biologic with central volume', () => {
+    const p = { ...inputs, humanEc20_nM: 0.1, mw_Da: 150000, predHumanCl_Lhr: 0.01 };
+    for (const humanVsToxAffinityRatio of [1, 4, 25]) {
+      for (const v1_L of [3, 6]) {
+        const out = evaluateFihStartingDose({ ...p, humanVsToxAffinityRatio, v1_L });
+        expect(out.mabelDose_mg * 1000).toBeCloseTo(15 * v1_L, 8);
+        expect(evaluateFihStartingDose({ ...p, v1_L, predHumanCl_Lhr: 1 }).mabelDose_mg).toBe(out.mabelDose_mg);
+      }
+    }
+    expect(() => evaluateFihStartingDose({ ...p, v1_L: 0 })).toThrow(RangeError);
+  });
+
+  it('uses the species flag only in the oncology comparison and never raises the S9 estimate', () => {
+    const p: FihStartingDoseInput = { ...inputs, modalityMode: 'ONCOLOGY_ICH_S9' };
+    const low = evaluateFihStartingDose(p);
+    const high = evaluateFihStartingDose({ ...p, humanVsToxAffinityRatio: 3 });
+    expect(high.mabelDose_mg).toBe(low.mabelDose_mg);
+    expect(high.ichS9Dose_mg).toBe(low.ichS9Dose_mg);
+    expect(low.recommendedStartDose_mg).toBeCloseTo(low.ichS9Dose_mg, 3);
+    expect(high.recommendedStartDose_mg).toBeCloseTo(2 * high.mabelDose_mg, 8);
+    const large = evaluateFihStartingDose({ ...p, humanVsToxAffinityRatio: 4, mw_Da: 150000, humanEc20_nM: 50 });
+    expect(large.recommendedStartDose_mg).toBeCloseTo(large.ichS9Dose_mg, 3);
+  });
+
   it('compares in consistent units before rounding and never prescribes a starting dose', () => {
-    const result = evaluateFihStartingDose({ ...inputs, mw_Da: 150000, humanEc20_nM: 10 });
-    expect(result.mabelDose_mg).toBe(36);
+    const result = evaluateFihStartingDose({ ...inputs, mw_Da: 150000, humanEc20_nM: 10, v1_L: 6, safetyFactor: 50 });
+    expect(result.mabelDose_mg).toBe(9);
     expect(result.governingRule).toBe('FDA_2005_NOAEL_MRSD');
     expect(result.verdictZh).not.toMatch(/须以|起步！/);
   });

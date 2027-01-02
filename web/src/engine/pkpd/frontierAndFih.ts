@@ -495,6 +495,7 @@ export interface FihStartingDoseInput {
   safetyFactor: number; // FDA 2005 SF (10 - 100)
   humanEc20_nM: number; // In vitro human EC20 / MABEL conc (0.05 - 50 nM)
   humanVsToxAffinityRatio: number; // >1 means human is MORE sensitive than animal (0.5 - 25x)
+  v1_L?: number; // Initial central volume for an IV bolus (default 3 L)
   predHumanCl_Lhr: number; // Predicted human clearance (0.01 - 60 L/hr)
   mw_Da: number; // Molecular weight (300 - 150000 Da)
 }
@@ -523,12 +524,15 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput, t = sourceT
   const ichS9Divisor = input.toxSpecies === 'RAT' ? 10 : 6;
   const ichS9Dose_mg = hed_mg / ichS9Divisor;
 
-  // Teaching proxy: effective target × nominal volume cleared in 24 h.
-  // nmol/L × (g/mol) × 1e-9 mol/nmol × 1e3 mg/g = mg/L.
-  // No bioavailability, binding or route-specific adjustment is inferred.
-  const effConc_nM = input.humanEc20_nM / Math.max(input.humanVsToxAffinityRatio, 0.1);
-  const conc_mgL = (effConc_nM * input.mw_Da) / 1e6;
-  const mabelDose_mg = conc_mgL * input.predHumanCl_Lhr * 24;
+  // EC20 is already human. Species sensitivity informs the interpretation
+  // of the animal evidence, never the human concentration conversion.
+  const conc_mgL = input.humanEc20_nM * input.mw_Da / 1e6;
+  const biologic = input.modalityMode === 'HIGH_RISK_BIOLOGIC';
+  const volume_L = biologic ? (input.v1_L ?? 3) : input.predHumanCl_Lhr * 24;
+  if (!Number.isFinite(volume_L) || volume_L <= 0 || !Number.isFinite(conc_mgL) || conc_mgL <= 0) {
+    throw new RangeError('The concentration and the central or cleared volume must be positive and finite');
+  }
+  const mabelDose_mg = conc_mgL * volume_L;
   const padDose_mg = mabelDose_mg * 3.0;
 
   let recommendedStartDose_mg = noaelMrsd_mg;
@@ -558,13 +562,12 @@ export function evaluateFihStartingDose(input: FihStartingDoseInput, t = sourceT
   const noaelToMabelFold = noaelMrsd_mg / mabelDose_mg;
   const rule = governingRule === 'EMA_MABEL_PHARMACOLOGY' ? t('药理情景', 'pharmacology')
     : governingRule === 'ICH_S9_STD10_HNSTD' ? t('肿瘤毒理情景', 'oncology toxicology') : t('NOAEL 换算情景', 'NOAEL conversion');
-  const verdictZh = t(
-    '示例采用' + rule +
-      '。药理量按 EC20 除以敏化比，再乘分子量、清除率与 24 小时计算。2 倍、3 倍等分支为课堂假设。' +
-      '未刻画给药途径、局部分布或生物利用度，不能据此制定人体给药方案。',
-    `This example uses the ${rule} scenario. The pharmacology calculation divides EC20 by the assumed sensitivity ratio, ` +
-    'then multiplies by molecular weight, clearance and 24 hours. Factors such as 2 and 3 are teaching assumptions. ' +
-    'Route, local distribution and bioavailability are omitted. These calculations cannot establish a human dosing regimen.',
+  const relevance = input.humanVsToxAffinityRatio >= 3
+    ? t('人源敏感性较高，需复核动物毒理证据的适用性。', 'Higher human sensitivity calls for a review of the relevance of animal toxicology data.')
+    : t('敏感性比值本身不能证明动物种属具有相关性。', 'The sensitivity ratio alone cannot establish species relevance.');
+  const verdictZh = t(`示例采用${rule}。`, `This example uses the ${rule} scenario. `) + relevance + t(
+    '人源 EC20 不再按种属比折算。比较规则仅供教学，不能据此确定人体首剂。',
+    ' Human EC20 needs no further species adjustment. These teaching rules cannot establish a human starting dose.',
   );
   const display = (value: number) => Number(value.toPrecision(6));
 

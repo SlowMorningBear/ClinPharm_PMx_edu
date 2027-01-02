@@ -131,11 +131,11 @@ describe('case calculations in both languages', () => {
     const preset = source.act3Quantitative.simulatorPreset.params;
     const result = simulateProtacDegrader(preset);
     expect(result.hookPeakConc_nM).toBe(Math.sqrt(preset.kdTarget_nM * preset.kdE3_nM));
-    expect(simulateProtacDegrader({ ...preset, cooperativityAlpha: 1 }).series).toEqual(result.series);
+    expect(simulateProtacDegrader({ ...preset, cooperativityAlpha: 1 }).troughTargetDegradationPct).toBeLessThan(result.troughTargetDegradationPct);
     for (const { lifecycleIssues: issues } of dossiers('C13')) {
       const rationale = issues[0].miniDecision.options[0].rationaleZh;
       expect(rationale).toContain(result.hookPeakConc_nM + ' nM');
-      expect(rationale).toMatch(/归一化|normalization/i);
+      expect(rationale).toMatch(/饱和|saturat/i);
       expect(rationale).not.toMatch(/18–50|CRBN[ ]*[/÷][ ]*α/);
       for (const term of ['4.2', String(preset.foodMultiplier), 'SDD', 'ASD']) {
         expect(issues[1].triggerContextZh).toContain(term);

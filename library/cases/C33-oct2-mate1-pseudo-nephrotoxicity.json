@@ -155,19 +155,19 @@
             },
             {
               "labelZh": "轻度 RI 总暴露比",
-              "value": 1.01,
+              "value": 0.97,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "中度 RI 总暴露比",
-              "value": 1.08,
+              "value": 0.94,
               "tolerance": 0.005,
               "unit": "×"
             }
           ],
           "rubricZh": [
-            "解释即使肾排占比较低，题设的中度损害仍可改变总暴露比。",
+            "肾排占比较低时，游离分数上升可使总 AUC 比低于 1，即使同一行的游离 AUC 比高于 1。",
             "模型没有肌酐分泌或检测误差变量，仅凭 eGFR 读数改变不能选定真实清除行。"
           ]
         }
@@ -187,25 +187,25 @@
           "checks": [
             {
               "labelZh": "低 fe 游离暴露比",
-              "value": 1.24,
+              "value": 1.08,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "高 fe 总暴露比",
-              "value": 2,
+              "value": 1.74,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "高 fe 游离暴露比",
-              "value": 2.3,
+              "value": 2,
               "tolerance": 0.005,
               "unit": "×"
             }
           ],
           "rubricZh": [
-            "仅高 fe 的游离暴露比超限。即使总暴露比未超线也要核对游离量。",
+            "高 fe 时游离 AUC 比为 2.00，高于总 AUC 比 1.74。两者均低于 2.2×。",
             "最高刻度为 0.90，模型也未分解滤过与分泌，不能估计特定转运体的相互作用。"
           ]
         }
@@ -333,7 +333,7 @@
         "stage": "Phase 1b / 2",
         "category": "CLINOPS_BIOANALYTICAL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "真实监管先例：Abemaciclib（Verzenio, NDA 208716, 2017）与 Dolutegravir（Tivicay, NDA 204790, 2013）均因强效抑制肾小管 OCT2/MATE1 肌酐分泌通道导致首周期血肌酐可逆性升高（Verzenio +15%–40%、Tivicay +10%–14%），而外源性碘海醇 mGFR 与血清胱抑素 C（Cystatin C）均无真实肾功损伤，最终写入 USPI Section 12.2 且免除肾毒性黑框或误减量。",
+        "provenanceBasisZh": "Abemaciclib（Verzenio，NDA 208716，2017）和 dolutegravir（Tivicay，NDA 204790，2013）可通过 OCT2、MATE1 等转运体抑制肾小管肌酐分泌。血肌酐可逆性升高（本例分别为 15%–40% 和 10%–14%）时，碘海醇实测 GFR 可能并未下降。可结合胱抑素 C 评估肾功能。讨论如何在 USPI 第 12.2 节说明机制，避免不必要的减量。单凭肌酐升高不足以判定需要肾毒性黑框警告。",
         "titleZh": "首周期肌酐升高 25%–38%，胱抑素 C 和肾小管损伤标志物能说明什么？",
         "titleEn": "Creatinine rises 25%–38% in cycle 1. What do cystatin C and tubular injury markers tell the DSMB about 150 mg BID?",
         "triggerContextZh": "ONC-318（150 mg BID 口服靶向激酶抑制剂，>90% CYP3A4 肝消除、<3% 肾排泄）在 Phase 1b 首个 28 天周期内，82% 患者出现血肌酐（SCr）升高 25%–38%（按 CTCAE v5.0 触发 Grade 1–2 急性肾损伤报警），但血尿素氮（BUN）、尿常规与尿蛋白完全正常，且停药 5 天后肌酐悉数回落基线。DSMB 仍发出紧急通牒，拟强制全员自动减量至 100 mg BID——这将使靶点占据率与预期 PFS 暴跌 >35%！",

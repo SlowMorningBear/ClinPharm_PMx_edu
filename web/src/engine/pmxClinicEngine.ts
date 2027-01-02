@@ -397,7 +397,7 @@ export const dirtyDataLabs = (language: Language): DirtyDataLabCase[] => [
     route: 'ORAL',
     interval_hr: 24,
     expectedClOverF_Lhr: 17.6,
-    expectedTHalf_hr: 14.5,
+    expectedTHalf_hr: 18,
     rows: [
       { rowId: 2, id: 405, time_hr: 0, amt_mg: 0, dv_ngMl: 310, evid: 0, mdv: 0, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'ng/mL', note: 'Day 14 predose trough' },
       { rowId: 1, id: 405, time_hr: 0, amt_mg: 200, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 1, addl: 0, ii_hr: 0, blq: 0, site: 'Site-04', unitLabel: 'mg', note: 'Day 14 dose', isCorrupted: true },
@@ -443,7 +443,8 @@ export const dirtyDataLabs = (language: Language): DirtyDataLabCase[] => [
       pick(language, '生物药/小分子 150 mg 0.5h IV 输注试验中，受试者 ID=508 在输注刚结束（0.5 h）的血药浓度高达 48,500 ng/mL，随后 1 h 瞬间暴跌至 1,810 ng/mL 并呈平稳单指数衰减。怀疑护士误从正在输注药物的同侧留置针采血！请标出污染行并正确处理。', 'ID 508 received 150 mg IV over 0.5 h. Concentration reached 48,500 ng/mL at the end of infusion, fell to 1,810 ng/mL at 1 h and then declined monoexponentially. Sampling from the infusion line is suspected. Identify and handle the affected row.'),
     dose_mg: 150,
     route: 'IV',
-    expectedClOverF_Lhr: 6.2,
+    // Half-hour infusion. CL = (dose/T) × (1 − exp(−kT)) / C(end of infusion).
+    expectedClOverF_Lhr: 4.9,
     expectedTHalf_hr: 11.2,
     rows: [
       { rowId: 1, id: 508, time_hr: 0, amt_mg: 150, dv_ngMl: 0, evid: 1, mdv: 1, cmt: 2, addl: 0, ii_hr: 0, blq: 0, site: 'Site-09', unitLabel: 'mg' },

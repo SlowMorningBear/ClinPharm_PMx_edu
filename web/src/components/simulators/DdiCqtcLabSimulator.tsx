@@ -295,7 +295,8 @@ export const DdiCqtcLabSimulator: React.FC = () => {
                   <ComposedChart data={cqtcPlotData} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis type="number" domain={[0, 'dataMax']} dataKey="conc_ngMl" unit=" ng/mL" fontSize={11} />
-                    <YAxis domain={[-5, 20]} unit=" ms" fontSize={11} />
+                    <YAxis domain={[(min: number) => Math.min(-5, Math.floor(min * 1.1)),
+                      (max: number) => Math.max(20, Math.ceil(max * 1.15))]} unit=" ms" fontSize={11} />
                     <Tooltip labelFormatter={(c) => t(`血浆浓度 ${c} ng/mL`, `Plasma concentration ${c} ng/mL`)} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                     <ReferenceLine y={10} stroke="#e11d48" strokeWidth={2} strokeDasharray="5 5" label={{ value: t('10 ms 参考线', '10 ms threshold'), fill: '#be123c', fontSize: 10, position: 'insideTopRight' }} />

@@ -82,6 +82,31 @@ def check(browser, site, out):
     for tool in sorted(tools):
         page.goto(site + '#/sandbox/' + tool)
         inspect(tool, tool in ('tce_mabel_sud', 'doptimal_fim_design', 'poppk_gof_diagnostics'))
+        if tool in ('ddi_cqtc_lab', 'sc_rhuph20_ni_bridge'):
+            # At legal extremes the upper confidence bound or largest GMR
+            # should remain inside the plot, with room for the end marker.
+            qt = tool == 'ddi_cqtc_lab'
+            inputs = (['supratherapeuticMultiplier', 'slope_msPerNgMl', 'seSlope_msPerNgMl']
+                      if qt else ['scDose_mg', 'scBioavailability', 'ivRefDose_mg'])
+            for key in inputs:
+                main.locator(f'input[type=range][data-parameter="{key}"]').press('Home' if key == 'ivRefDose_mg' else 'End')
+            chart = main.locator('.recharts-wrapper').first
+            # Check the rendered geometry after animation, including the CI band.
+            page.wait_for_function('''qt => {
+              const box = document.querySelector('main .recharts-cartesian-grid')?.getBBox();
+              if (!box) return false;
+              const paths = document.querySelectorAll(qt ? 'main .recharts-area-area,main .recharts-line-curve'
+                                                         : 'main .recharts-bar-rectangle path');
+              const bounds = [...paths].map(p => p.getBBox());
+              return bounds.length === (qt ? 3 : 4) && bounds.every(p => p.width > 0) &&
+                (qt ? bounds.every(p => p.y > box.y + 1 && p.y + p.height < box.y + box.height)
+                    : bounds.every(p => p.x + p.width < box.x + box.width - 1)) &&
+                Math.max(...[...document.querySelectorAll(qt ? 'main .yAxis .recharts-cartesian-axis-tick-value'
+                                                             : 'main .xAxis .recharts-cartesian-axis-tick-value')]
+                  .map(t => parseFloat(t.textContent))) > (qt ? 40.84 : 5.6);
+            }''', arg=qt)
+            fits(tool)
+            shot(chart, tool + '-extreme')
         if tool == 'ada_clearance_impact':
             panel = main.locator('[data-plot-math]').first
             panel.locator('summary').press('Enter')

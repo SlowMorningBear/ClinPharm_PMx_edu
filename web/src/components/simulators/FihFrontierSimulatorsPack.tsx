@@ -42,6 +42,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
   const [ec20, setEc20] = useState(() => p.num('ec20', 2.0));
   const [affinityRatio, setAffinityRatio] = useState(() => p.num('affinityRatio', 4.0));
   const [clLhr, setClLhr] = useState(() => p.num('clLhr', 12));
+  const [v1L, setV1L] = useState(() => p.num('v1L', 3));
   const [mwDa, setMwDa] = useState(() => p.num('mwDa', 500));
 
   const res = useMemo(
@@ -54,9 +55,10 @@ export const FihStartingDoseSimulator: React.FC = () => {
         humanEc20_nM: ec20,
         humanVsToxAffinityRatio: affinityRatio,
         predHumanCl_Lhr: clLhr,
+        v1_L: v1L,
         mw_Da: mwDa,
       }, t),
-    [modalityMode, toxSpecies, noael, sf, ec20, affinityRatio, clLhr, mwDa, t]
+    [modalityMode, toxSpecies, noael, sf, ec20, affinityRatio, clLhr, v1L, mwDa, t]
   );
 
   return (
@@ -112,7 +114,9 @@ export const FihStartingDoseSimulator: React.FC = () => {
           <SliderRow label={t('FDA 2005 安全系数 SF', 'FDA 2005 safety factor SF')} value={sf} {...sliderDomains.fih_starting_dose_translator.sf} onChange={setSf} />
           <SliderRow label={t('人源体外 MABEL EC20', 'Human in vitro EC20 for MABEL')} value={ec20} {...sliderDomains.fih_starting_dose_translator.ec20} onChange={setEc20} />
           <SliderRow label={t('人/动物靶点亲和力敏化比', 'Human-to-animal sensitivity ratio')} value={affinityRatio} {...sliderDomains.fih_starting_dose_translator.affinityRatio} onChange={setAffinityRatio} />
-          <SliderRow label={t('预测人清除率 CL', 'Predicted human clearance CL')} value={clLhr} {...sliderDomains.fih_starting_dose_translator.clLhr} onChange={setClLhr} />
+          {modalityMode === 'HIGH_RISK_BIOLOGIC'
+            ? <SliderRow label={t('中央室容积 V₁', 'Central volume V₁')} value={v1L} {...sliderDomains.fih_starting_dose_translator.v1L} onChange={setV1L} />
+            : <SliderRow label={t('预测人清除率 CL', 'Predicted human clearance CL')} value={clLhr} {...sliderDomains.fih_starting_dose_translator.clLhr} onChange={setClLhr} />}
           <SliderRow label={t('分子量 MW', 'Molecular weight MW')} value={mwDa} {...sliderDomains.fih_starting_dose_translator.mwDa} onChange={setMwDa} />
         </div>
 
@@ -150,15 +154,15 @@ export const FihStartingDoseSimulator: React.FC = () => {
                 note: t('动物剂量 D（mg/kg）换算为 60 kg 成人等效量 H（mg）。大鼠、犬、食蟹猴和成人的体表面积换算系数 Km 分别为 6、20、12 和 37 kg/m²。NOAEL 情景 N 使用安全系数 SF。肿瘤情景 S 的除数 q 依物种而定，大鼠 STD10 取 10，非啮齿类 HNSTD 取 6。', 'Scale animal dose D (mg/kg) to the human equivalent H (mg) for 60 kg. Body surface area factors Km (kg/m²) are 6 for rats, 20 for dogs, 12 for monkeys and 37 for adults. The NOAEL bar N uses safety factor SF. The oncology bar S uses divisor q of 10 for rat STD10 or 6 for nonrodent HNSTD.'),
               },
               {
-                latex: String.raw`\begin{aligned}C_*&=\frac{EC_{20}\,MW}{10^6\max(r,0.1)}\\M&=24\,CL\,C_*,\qquad P=3M\end{aligned}`,
-                note: t('以人源 EC20（nM）除以假设敏化比 r，再按分子量 MW（Da）换算为 C*（mg/L）。若 EC20 已反映种属差异，取 r = 1，避免重复校正。第三、四柱依次为 3M 和 M（mg）。', 'Divide human EC20 (nM) by assumed sensitivity ratio r and use molecular weight MW (Da) to obtain C* (mg/L). Set r = 1 if EC20 already reflects species differences. Bars 3 and 4 show 3M and M (mg).'),
+                latex: String.raw`\begin{aligned}C_*&=\frac{EC_{20}\,MW}{10^6},\quad P=3M\\M_{\rm bio}&=C_*V_1\\M_{\rm small,onc}&=24\,CL\,C_*\end{aligned}`,
+                note: t('人源 EC20（nM）和分子量 MW（Da）给出 C*（mg/L）。高风险生物药以静脉推注后初始浓度为锚点，乘中央室容积 V₁（L）。其余模式算维持 C* 时 24 h 的清除量（CL 以 L/h 计）。第三、四柱为 3M 和 M（mg）。', 'Convert human EC20 (nM) and molecular weight (Da) to C* (mg/L). For a high-risk biologic, multiply by central volume V₁ (L) to model the initial concentration after an IV bolus. Other modes replace the amount cleared over 24 h at constant C* with CL in L/h. Bars 3 and 4 show 3M and M (mg).'),
               },
               {
                 latex: String.raw`\begin{aligned}D_{\rm small}&=\begin{cases}P&M<N/4\\N&M\ge N/4\end{cases}\\D_{\rm onc}&=\begin{cases}\min(2M,S)&r\ge3\\S&r<3\end{cases}\\D_{\rm bio}&=\min(N,M)\end{aligned}`,
-                note: t('模式只决定比较值，依次为非肿瘤小分子、肿瘤和高风险生物制品，四根柱不随模式改变。', 'Mode selects the comparison value for a non-oncology small molecule, oncology drug or high-risk biologic. The four bars are independent of mode.'),
+                note: t('r 为人相对动物的敏感性比值，仅用于种属相关性提示与肿瘤情景比较。人源 EC20 无需再次折算。r = 3 的分界和 2M、3M 等倍数均为教学假设。', 'The human-to-animal sensitivity ratio r informs species relevance and the oncology comparison only. Human EC20 is already species specific. The cutoff of 3 and the 2M and 3M multiples are teaching assumptions.'),
               },
             ]}
-            scope={t('毒理终点不可互换。M 仅为线性清除（CL，L/h）下维持 C* 达 24 h 所需补充量，忽略负荷量和生物利用度，不能确定 MABEL 或人体首剂。', 'Toxicology endpoints are distinct. M replaces the amount cleared in 24 h at constant C* and linear CL (L/h). It omits loading and bioavailability and cannot establish MABEL or a human starting dose.')}
+            scope={t('假设全量进入体循环且体外浓度可直接与血浆浓度比较。未模拟蛋白结合、输注或组织分布。24 h 补充量不能替代首剂负荷量，单一 EC20 不能确定 MABEL。毒理终点不可互换。', 'Assumes full systemic availability and direct comparability of in vitro and plasma concentrations. Binding, infusion and tissue distribution are omitted. A 24 h replacement amount cannot substitute for a loading dose. EC20 alone cannot establish MABEL. Toxicology endpoints are distinct.')}
             example={t(`按当前输入，NOAEL 换算的 MRSD 为 ${res.noaelMrsd_mg} mg，药理示例量 M 为 ${res.mabelDose_mg} mg，所选模式的比较值为 ${res.recommendedStartDose_mg} mg。`, `The NOAEL-based MRSD is ${res.noaelMrsd_mg} mg and the pharmacology proxy M is ${res.mabelDose_mg} mg. The selected mode gives ${res.recommendedStartDose_mg} mg.`)}
           />
           <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
@@ -439,7 +443,7 @@ export const FihSadMadEscalationSimulator: React.FC = () => {
             <p className="mt-1">{t('图中用首间隔 AUC × R_ac 与上限比较，计算前不舍入。单次 AUC₀–∞ 不能再乘 R_ac。固定阶梯未模拟 BOIN 决策、个体滴定或耐受性。', 'Compare the unrounded product of first-interval AUC and R_ac with the cap. Applying R_ac to single-dose AUC₀–∞ would double-count the tail. The fixed sequence omits BOIN decisions, individual titration and tolerability.')}</p>
             {reference && (
               <p className="mt-1">
-                {t('第 1 队列的线性对照按 Q24H 校准。若剂量、F、CL 不变，稳态间隔 AUC 固定为', 'The linear reference for cohort 1 is calibrated to Q24H. Holding dose, F and CL constant fixes steady-state interval AUC at')} {reference.steadyIntervalAuc} µg·h/mL{t('。', '. At')}
+                {t('第 1 队列的线性对照按 Q24H 校准。若剂量、F、CL 不变，稳态间隔 AUC 固定为', 'The linear reference for cohort 1 is calibrated to Q24H. Holding dose, F and CL constant fixes steady-state interval AUC at')} {reference.steadyIntervalAuc} µg·h/mL{t('。', '. At ')}
                 Q{tau}{t('H 时首间隔 AUC 为', 'H, first-interval AUC is')} {reference.firstIntervalAuc} {t('µg·h/mL，稳态平均浓度为', 'µg·h/mL and mean steady-state concentration is')} {reference.averageConc} µg/mL{t('。', '.')}
               </p>
             )}

@@ -517,7 +517,12 @@ export function evaluateOrganImpairmentLabeling(
   if (!Number.isFinite(input.standardDose_mg) || input.standardDose_mg <= 0) {
     throw new RangeError("Dose adjustment requires a positive finite reference dose");
   }
-  // Hepatic + Renal impairment scenarios illustrating why FDA evaluates UNBOUND exposure!
+  if (![input.fuNormal, input.fuImpaired].every(f => f > 0 && f <= 1)
+    || !(input.feRenal >= 0 && input.feRenal <= 1)) {
+    throw new RangeError('Unbound fractions must be in (0, 1] and the renal fraction in [0, 1]');
+  }
+  // r and h act on the renal and hepatic clearance of unbound drug.
+  // Low extraction, filtration-limited renal elimination, constant F.
   const scenarios = [
     { group: 'Reference (eGFR ≥90, normal liver function)', renalRetain: 1.0, hepaticRetain: 1.0, fuRatio: 1.0 },
     { group: 'Mild RI (eGFR 60–89)', renalRetain: 0.72, hepaticRetain: 1.0, fuRatio: 1.05 },
@@ -536,10 +541,9 @@ export function evaluateOrganImpairmentLabeling(
 
   const rows: OrganGroupRow[] = scenarios.map((sc) => {
     const fHep = 1 - input.feRenal;
-    const clTotalRatio = input.feRenal * sc.renalRetain + fHep * sc.hepaticRetain;
-    const totalAucRatio = 1 / Math.max(clTotalRatio, 0.1);
-    // For low-extraction drugs, CLu = CL / fu => AUCu_ratio = Total_AUC_ratio * (fu_imp / fu_norm)
-    const unboundAucRatio = totalAucRatio * sc.fuRatio;
+    const retainedUnboundCl = input.feRenal * sc.renalRetain + fHep * sc.hepaticRetain;
+    const unboundAucRatio = 1 / retainedUnboundCl;
+    const totalAucRatio = unboundAucRatio / sc.fuRatio;
 
     // Both boundaries apply to the original dose as well as reductions.
     // Ignore only floating-point noise at mathematically equal boundaries.
@@ -614,13 +618,14 @@ export function simulateProtacDegrader(input: ProtacInput): ProtacResult {
   const kdeg = Math.LN2 / input.targetResynthHalfLife_hr; // 1/hr baseline protein turnover
   const kcatMax = 0.45; // 1/hr max catalytic ubiquitination/degradation rate
 
-  // Ternary complex hook function normalized to its peak at C_hook = sqrt(Kd_T * Kd_E3)
+  // Dimensionless non-depletion proxy. A fixed half-drive signal of 1
+  // preserves the effect of cooperativity without moving the hook peak.
   const hookPeakConc_nM = Math.sqrt(input.kdTarget_nM * input.kdE3_nM);
-  // In this normalized teaching model the common sqrt(alpha) scale
-  // cancels. It cannot identify an independent effect on degradation.
-  const bell = (c: number) => c / ((input.kdTarget_nM + c) * (input.kdE3_nM + c));
-  const bellPeak = bell(hookPeakConc_nM);
-  const evalTernary = (c: number) => Math.min(1, bell(c) / bellPeak);
+  const evalTernary = (c: number) => {
+    const signal = input.cooperativityAlpha * (c / (input.kdTarget_nM + c))
+      * (input.kdE3_nM / (input.kdE3_nM + c));
+    return signal / (1 + signal);
+  };
 
   // Finite sum of first-order oral inputs at 0, 24, ..., 144 h.
   const tau = 24;

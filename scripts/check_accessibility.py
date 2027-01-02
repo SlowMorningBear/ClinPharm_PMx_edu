@@ -20,8 +20,9 @@ sys.dont_write_bytecode = True
 from measure_routes import local_only, new_page, serve
 
 ROOT = Path(__file__).resolve().parents[1]
-# Most pages expose every parameter by default. These four have a second view.
+# Most pages expose every parameter by default. These views expose additional parameters.
 ALTERNATE = {
+    'fih_starting_dose_translator': '高风险激动生物药',
     'tce_mabel_sud': 'Part B: Step-Up Dosing',
     'ddi_cqtc_lab': 'Part A: ICH M12',  # C-QTc is initially selected.
     'cns_aria_sc_bridge': '载入皮下注射笔预设',
@@ -272,7 +273,7 @@ def main():
                 seen.update(controls(page, cdp, route, fields))
             assert seen == fields.keys(), (route, 'missing controls', fields.keys() - seen)
             total += len(seen)
-        assert defaults >= 166 and total >= 178 and not errors, (defaults, total, errors)
+        assert defaults >= 166 and total >= 179 and not errors, (defaults, total, errors)
         print(f'Chromium {browser.version}: {len(cards)} routes, {defaults} default / {total} total '
               'slider/number pairs, C105 keyboard feedback, C90 names, 2 keyboard tab groups '
               'passed (automated AX checks only).')

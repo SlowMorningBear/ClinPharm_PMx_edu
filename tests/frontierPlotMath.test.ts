@@ -24,7 +24,7 @@ import {
   simulatePulmonaryOipPbbm, simulateVaccinePersistence,
 } from '../web/src/engine/pkpd/frontierAndFih';
 
-it('reproduces both standardized residuals for a slow metabolizer after the lag', () => {
+it('reproduces both standardized residuals for the low-clearance subgroup after the lag', () => {
   const result = evaluatePopPkGofDiagnostics({
     structuralModel: 'TWO_CMT', absorptionModel: 'ALAG_TRANSIT',
     subpopModel: 'MIXTURE_PM', residualModel: 'PROPORTIONAL_COMBINED',
@@ -165,13 +165,13 @@ it('converts all four starting-dose bars to mg before selecting the modality com
   const out = evaluateFihStartingDose({ modalityMode: 'HIGH_RISK_BIOLOGIC', toxSpecies: 'DOG',
     noaelOrStd10_mgKg: 37, safetyFactor: 20, humanEc20_nM: 4, humanVsToxAffinityRatio: 2,
     predHumanCl_Lhr: 10, mw_Da: 500 });
-  // 1200 mg HED, and 2 nM × 500 Da = 1 µg/L over 240 L cleared.
-  expect(out.bars.map(b => b.dose_mg)).toEqual([60, 200, 0.72, 0.24]);
-  expect(out.recommendedStartDose_mg).toBe(0.24);
+  // 1200 mg HED, and 4 nM × 500 Da = 2 µg/L in the initial 3 L.
+  expect(out.bars.map(b => b.dose_mg)).toEqual([60, 200, 0.018, 0.006]);
+  expect(out.recommendedStartDose_mg).toBe(0.006);
   const unadjusted = evaluateFihStartingDose({ modalityMode: 'HIGH_RISK_BIOLOGIC', toxSpecies: 'DOG',
     noaelOrStd10_mgKg: 37, safetyFactor: 20, humanEc20_nM: 4, humanVsToxAffinityRatio: 1,
     predHumanCl_Lhr: 10, mw_Da: 500 });
-  expect(unadjusted.bars.map(b => b.dose_mg)).toEqual([60, 200, 1.44, 0.48]);
+  expect(unadjusted.bars.map(b => b.dose_mg)).toEqual(out.bars.map(b => b.dose_mg));
 });
 
 it('separates allometry and monkey scaling from the two well-stirred liver bars', () => {
@@ -212,6 +212,14 @@ function panel(component: FC, value: 'zh' | 'en', params: SimulatorPresetParams 
   expect(capture).toHaveBeenCalledTimes(1);
   return capture.mock.calls[0][0];
 }
+
+it('separates the dosing interval from the preceding word in the linear English reference', () => {
+  const children = createElement(SimulatorPresetProvider, {
+    params: { beta: 1, tau: 24 }, children: createElement(FihSadMadEscalationSimulator),
+  });
+  const html = renderToStaticMarkup(createElement(LanguageContext.Provider, { value: 'en' }, children));
+  expect(html).toContain('. At Q24H, first-interval AUC');
+});
 
 it('typesets the same equations with localized assumptions and current readouts across the 12 panels', () => {
   for (const simulator of [

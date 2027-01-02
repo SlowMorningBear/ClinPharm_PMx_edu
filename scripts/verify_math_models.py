@@ -158,17 +158,36 @@ def verify_ada_py(inp):
 
 def verify_organ_impairment_py(inp):
     f_hep = 1.0 - inp["feRenal"]
-    cl_tot = inp["feRenal"] * 0.95 + f_hep * 0.25
-    tot_ratio = 1.0 / cl_tot
-    unb_ratio = tot_ratio * (inp["fuImpaired"] / inp["fuNormal"])
+    # Normalize reference unbound clearance to 1 L/h, then calculate total
+    # clearance separately for each group at a common unit dose.
+    normal = inp["fuNormal"]
+    impaired = inp["fuImpaired"] * (inp["feRenal"] * 0.95 + f_hep * 0.25)
+    tot_ratio = normal / impaired
+    unb_ratio = (inp["fuImpaired"] / impaired) / (inp["fuNormal"] / normal)
     return {"severe_hi_total": tot_ratio, "severe_hi_unbound": unb_ratio}
 
 
 def verify_protac_hook_py(inp):
     # Optimal ternary complex concentration occurs at geometric mean sqrt(Kd_T * Kd_E3)
     opt_cu = math.sqrt(inp["kdTarget_nM"] * inp["kdE3_nM"])
-    max_tern = opt_cu / (inp["kdTarget_nM"] + opt_cu + (opt_cu * opt_cu) / inp["kdE3_nM"])
-    return {"opt_cu_nM": opt_cu, "max_tern_frac": max_tern}
+    # Superpose discrete oral doses. Independently integrate the turnover
+    # equation with a midpoint exponential step rather than Runge–Kutta.
+    kd = math.log(2) / inp["targetResynthHalfLife_hr"]
+    ka, ke = 0.6, math.log(2) / 12
+    scale = inp["dose_mg"] * inp["foodMultiplier"] / 300 * 1e6 / 750 * ka / (ka - ke)
+
+    def drive(t):
+        c = scale * sum(math.exp(-ke * (t - dose)) - math.exp(-ka * (t - dose))
+                        for dose in range(0, 168, 24) if dose < t)
+        inverse = (1 + inp["kdTarget_nM"] / c) * (1 + c / inp["kdE3_nM"])
+        return inp["cooperativityAlpha"] / (inp["cooperativityAlpha"] + inverse)
+
+    protein = 100
+    for step in range(168 * 512):
+        rate = kd + 0.45 * drive((step + 0.5) / 512)
+        equilibrium = 100 * kd / rate
+        protein = equilibrium + (protein - equilibrium) * math.exp(-rate / 512)
+    return {"opt_cu_nM": opt_cu, "drive": 100 * drive(168), "remaining": protein}
 
 
 def verify_alpha_tat_py(inp):
@@ -287,11 +306,12 @@ def verify_covalent_to_py(inp):
             if ka != kel else age * math.exp(-ka * age) for age in ages)
 
     occ = 0.0
-    for i in range(96 * 512):
+    trough = 96 - (96 % inp["dosingInterval_hr"])
+    for i in range(int(trough * 512)):
         rate = inp["kinactOverKi_perHrNm"] * plasma((i + 0.5) / 512)
         target = 100 * rate / (rate + kdeg)
         occ = target + (occ - target) * math.exp(-(rate + kdeg) / 512)
-    return {"trough_occ": occ, "plasma": plasma(96)}
+    return {"trough_occ": occ, "plasma": plasma(trough)}
 
 
 def verify_fcrn_igg_py(inp):
@@ -600,9 +620,9 @@ def verify_fih_start_dose_py(inp):
     hed = inp["noaelOrStd10_mgKg"] * (km / 37.0) * 60.0
     mrsd = hed / inp["safetyFactor"]
     s9 = hed / (10.0 if inp["toxSpecies"] == "RAT" else 6.0)
-    eff_nm = inp["humanEc20_nM"] / inp["humanVsToxAffinityRatio"]
+    volume = inp["v1_L"] if inp["modalityMode"] == "HIGH_RISK_BIOLOGIC" else 24 * inp["predHumanCl_Lhr"]
     # Integrate in nmol first. One nmol of a compound of mass M Da weighs M ng.
-    nmol = eff_nm * (24.0 * inp["predHumanCl_Lhr"])
+    nmol = inp["humanEc20_nM"] * volume
     mabel = nmol * inp["mw_Da"] * 1e-6
     return {"hed": hed, "mrsd": mrsd, "s9": s9, "mabel": mabel}
 
@@ -698,7 +718,8 @@ def main():
             "fuImpaired": 0.08, "safetyCeilingMultiplier": 2.0, "efficacyFloorMultiplier": 0.65,
         },
         "protac": {
-            "dose_mg": 200.0, "foodFactor": 1.5, "kdTarget_nM": 10.0, "kdE3_nM": 250.0, "targetHalfLife_hr": 48.0,
+            "dose_mg": 200.0, "foodMultiplier": 1.8, "kdTarget_nM": 10.0, "kdE3_nM": 250.0,
+            "targetResynthHalfLife_hr": 48.0, "cooperativityAlpha": 8.0,
         },
         "alpha": {
             "activityPerCycle_MBq": 8.0, "cycles": 4, "recoilKidneyRedistPct": 35.0, "rbeFactor": 5.0,
@@ -793,8 +814,13 @@ def main():
         },
         "fih_dose": {
             "modalityMode": "HIGH_RISK_BIOLOGIC", "toxSpecies": "CYNO", "noaelOrStd10_mgKg": 10.0,
-            "safetyFactor": 10.0, "humanEc20_nM": 0.2, "humanVsToxAffinityRatio": 5.0,
-            "predHumanCl_Lhr": 0.015, "mw_Da": 150000.0,
+            "safetyFactor": 10.0, "humanEc20_nM": 0.1, "humanVsToxAffinityRatio": 5.0,
+            "predHumanCl_Lhr": 0.01, "mw_Da": 150000.0, "v1_L": 3.0,
+        },
+        "fih_small": {
+            "modalityMode": "NON_ONC_SMALL_MOL", "toxSpecies": "CYNO", "noaelOrStd10_mgKg": 10.0,
+            "safetyFactor": 10.0, "humanEc20_nM": 2.0, "humanVsToxAffinityRatio": 4.0,
+            "predHumanCl_Lhr": 12.0, "mw_Da": 480.0,
         },
         "pk_pred": {
             "ratCl_mLminKg": 20.0, "dogCl_mLminKg": 18.0, "cynoCl_mLminKg": 14.0,
@@ -883,6 +909,7 @@ console.log(JSON.stringify({{
   tgi: simulateTgiOsJoint(v.tgi),
   tmdd: simulateTmddQssSink(v.tmdd),
   cov: simulateCovalentTargetOccupancy(v.cov),
+  cov18: simulateCovalentTargetOccupancy({{ ...v.cov, dosingInterval_hr: 18 }}),
   fcrn: simulateFcrnIggQsp(v.fcrn),
   petro: simulateCnsBbbPetRo(v.petro),
   blq: simulateBlqAndTvcBias(v.blq),
@@ -900,6 +927,7 @@ console.log(JSON.stringify({{
   vaccine: simulateVaccinePersistence(v.vaccine),
   oip: simulatePulmonaryOipPbbm(v.oip),
   fih_dose: evaluateFihStartingDose(v.fih_dose),
+  fih_small: evaluateFihStartingDose(v.fih_small),
   pk_pred: simulateHumanPkPrediction(v.pk_pred),
   sad_mad: simulateFihSadMadEscalation(v.sad_mad),
   fih_mist: evaluateFihSafetyAndMist(v.fih_mist),
@@ -1127,6 +1155,8 @@ console.log(JSON.stringify({{
     checks.append(("83. Pre-IND Redfern hERG Safety Margin (x)", ts_out["fih_mist"]["hergSafetyMargin"], py_mist["margin"], 0.05001))
     checks.append(("84. Pre-IND Species fu Unbound Shift Factor", ts_out["fih_mist"]["unboundShiftFactor"], py_mist["shift"], 0.00501))
 
+    py_cov18 = verify_covalent_to_py({**test_vectors["cov"], "dosingInterval_hr": 18})
+    py_small = verify_fih_start_dose_py(test_vectors["fih_small"])
     # Additional comparisons at the precision shown in the interactive exercises.
     checks.extend([
         ("85. CAR-T Integrated Area 0-28d", ts_out["cart"]["auc0to28d_copiesDayUg"], py_cart["area"], 0.501),
@@ -1137,6 +1167,11 @@ console.log(JSON.stringify({{
         ("90. FcRn Day-56 Reduction (%)", ts_out["fcrn"]["day56IggReductionPct"], py_fcrn["day56"], 0.0501),
         ("91. FcRn Mean Reduction (%)", ts_out["fcrn"]["timeAveragedReductionPct"], py_fcrn["mean"], 0.0501),
         ("92. Window Discount Illustration", ts_out["joint_os"]["naiveImmortalBiasHr"], py_jm["discounted"], 0.00051),
+        ("93. PROTAC 168h catalytic activity (%)", ts_out["protac"]["series"][-1]["ternaryDrivePct"], py_protac["drive"], 0.05001),
+        ("94. PROTAC 168h remaining protein (%)", ts_out["protac"]["series"][-1]["targetRemainingPct"], py_protac["remaining"], 0.05001),
+        ("95. FIH 24h replacement (mg)", ts_out["fih_small"]["mabelDose_mg"], py_small["mabel"], 1e-9),
+        ("96. Covalent Q18h concentration before 90h dose", ts_out["cov18"]["plasmaTrough_nM"], py_cov18["plasma"], 0.00501),
+        ("97. Covalent Q18h occupancy before 90h dose", ts_out["cov18"]["steadyStateTroughOccupancyPct"], py_cov18["trough_occ"], 0.05001),
     ])
     failed = 0
     manifest = Path(__file__).resolve().parents[1] / "library" / "numericalChecks.json"

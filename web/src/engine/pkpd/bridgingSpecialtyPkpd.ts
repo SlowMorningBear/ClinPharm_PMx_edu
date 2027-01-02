@@ -462,7 +462,8 @@ export interface CovalentToInput {
 
 export interface CovalentToResult {
   plasmaTrough_nM: number;
-  steadyStateTroughOccupancyPct: number; // Legacy key: pre-dose at 96 h, finite course.
+  troughTime_hr: number;
+  steadyStateTroughOccupancyPct: number; // Legacy key: last complete interval by hour 96.
   peakOccupancyPct: number;
   series: Array<{ hour: number; freeConc_nM: number; targetOccupancyPct: number }>;
 }
@@ -475,6 +476,11 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
   const totalHr = 120;
   const steps = Math.round(totalHr / dt);
   const tauSteps = Math.round(input.dosingInterval_hr / dt);
+  if (!Number.isFinite(tauSteps) || tauSteps < 1 || input.dosingInterval_hr > 96 ||
+      Math.abs(tauSteps * dt - input.dosingInterval_hr) > 1e-9) {
+    throw new RangeError('The dosing interval must be a positive multiple of 0.025 h up to 96 h');
+  }
+  const troughStep = Math.floor(Math.round(96 / dt) / tauSteps) * tauSteps;
 
   let gut = 0;
   let cent = 0;
@@ -487,7 +493,7 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
   for (let s = 0; s <= steps; s++) {
     const hr = s * dt;
     if (s % tauSteps === 0 && s < steps) {
-      if (hr === 96) {
+      if (s === troughStep) {
         troughPlasma = cent;
         troughOcc = occ;
       }
@@ -520,6 +526,7 @@ export function simulateCovalentTargetOccupancy(input: CovalentToInput): Covalen
   }
 
   return {
+    troughTime_hr: troughStep * dt,
     plasmaTrough_nM: Number(troughPlasma.toFixed(2)),
     steadyStateTroughOccupancyPct: roundAtCutoff(troughOcc, 1, 80),
     peakOccupancyPct: Number(peakOcc.toFixed(1)),

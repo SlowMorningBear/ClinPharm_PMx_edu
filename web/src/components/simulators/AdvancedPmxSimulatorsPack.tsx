@@ -101,7 +101,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
             value={spec.subpopModel}
             options={[
               { id: 'UNIMODAL', label: t('单峰正态 η', 'Unimodal normal η') },
-              { id: 'MIXTURE_PM', label: t('$MIX 慢代谢亚群', '$MIX with a slow-metabolizer subgroup') },
+              { id: 'MIXTURE_PM', label: t('$MIX 低清除率亚群', '$MIX with a low-clearance subgroup') },
             ]}
             onChange={(v) => setSpec((p) => ({ ...p, subpopModel: v as PopPkGofInput['subpopModel'] }))}
           />
@@ -202,7 +202,7 @@ export const PopPkGofDiagnosticsSimulator: React.FC = () => {
           },
           {
             latex: String.raw`\begin{aligned}\eta_0&\sim N(0,0.2^2),\quad m_* = p e^{\eta_0}\\s(x)&=\sqrt{0.5^2+(0.12x)^2}\\Y&=\max(0.15,C_*+s(C_*)Z)\end{aligned}`,
-            note: t('40 人中前 6 人为慢代谢者（p = 0.36），其余 p = 1。C* 取 m*、滞后 0.8 h 的二房室值。每人共用一个 η₀，在 0.5、1、2.5、6、12、24 h 分别抽取标准正态 Z（种子 20260901）。', 'The first 6 of 40 participants are slow metabolizers (p = 0.36), the rest have p = 1. C* uses two compartments, m* and a 0.8 h lag. Each person shares one η₀ with separate standard normal draws Z at 0.5, 1, 2.5, 6, 12 and 24 h (seed 20260901).'),
+            note: t('40 人中前 6 人清除率较低（p = 0.36），其余 p = 1。C* 取 m*、滞后 0.8 h 的二房室值。每人共用一个 η₀，在 0.5、1、2.5、6、12、24 h 分别抽取标准正态 Z（种子 20260901）。', 'The first 6 of 40 participants have lower clearance (p = 0.36). The others have p = 1. C* uses two compartments, m* and a 0.8 h lag. Each person shares one η₀ with separate standard normal draws Z at 0.5, 1, 2.5, 6, 12 and 24 h (seed 20260901).'),
           },
           {
             latex: String.raw`\begin{aligned}(\eta,m_i,m_P)_{\rm mix}&=(\eta_0,m_*,p)\\\eta_{\rm single}&=\eta_0+\begin{cases}\ln 0.36&p=0.36\\0.08&p=1\end{cases}\\(m_i,m_P)_{\rm single}&=(e^{0.82\eta_{\rm single}},1)\\n_j&=\#\{i:b_j\le\eta_i<b_{j+1}\}\end{aligned}`,

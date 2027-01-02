@@ -187,12 +187,12 @@
       },
       {
         "title": "实验 2 · 一个序列错配能确定敏化倍数吗？",
-        "instructionZh": "载入本案参数。恢复本案高风险模式，保留 EC20 4 nM、CL 0.04 L/h 和分子量 7200 Da。把敏化比设为 1，记录药理 MABEL。只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。",
+        "instructionZh": "载入本案参数。恢复高风险生物药模式，保留 EC20 4 nM、中央室容积 V₁ 3 L 和分子量 7200 Da。把敏化比设为 1，记录药理 MABEL。只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。",
         "takeawayZh": "即使已知存在一个碱基错配，也不能由错配数推出五倍差异。还需独立的功能效应和局部组织证据。",
         "task": {
           "id": "C100-E2",
           "simulatorType": "fih_starting_dose_translator",
-          "startZh": "载入本案参数。恢复本案高风险模式，保留 EC20 4 nM、CL 0.04 L/h 和分子量 7200 Da。",
+          "startZh": "载入本案参数。恢复高风险生物药模式，保留 EC20 4 nM、中央室容积 V₁ 3 L 和分子量 7200 Da。",
           "stepsZh": [
             "把敏化比设为 1，记录药理 MABEL。",
             "只把敏化比调到 5，再读 MABEL 与 HED。核对界面有没有碱基序列或组织浓度输入。"
@@ -200,13 +200,13 @@
           "checks": [
             {
               "labelZh": "敏化比 1 的药理量",
-              "value": 0.027648,
+              "value": 0.0864,
               "tolerance": 5e-07,
               "unit": "mg"
             },
             {
               "labelZh": "敏化比 5 的药理量",
-              "value": 0.0055296,
+              "value": 0.0864,
               "tolerance": 5e-07,
               "unit": "mg"
             },
@@ -218,7 +218,7 @@
             }
           ],
           "rubricZh": [
-            "在模型里敏化比位于分母。",
+            "人源 EC20 与 V₁ 固定时，改变敏化比并不改变静脉推注示例量。该模型没有模拟鞘内给药。",
             "HED 只依赖动物输入和物种换算，没有读取 ASO 序列。"
           ]
         }
@@ -265,7 +265,8 @@
         "ec20": 4.0,
         "affinityRatio": 1.5,
         "clLhr": 0.04,
-        "mwDa": 7200
+        "mwDa": 7200,
+        "v1L": 3
       }
     }
   },
@@ -481,11 +482,11 @@
         "stage": "Phase 1",
         "category": "GLOBAL_FILING_LABEL",
         "provenanceTag": "TEACHING_ADAPTATION",
-        "provenanceBasisZh": "源自 Spinraza（P41）与 Qalsody（P35）以及 FDA 2024 寡核苷酸指南对鞘内低系统暴露 ASO 豁免传统系统 DDI 与肾损研究但保留血小板/凝血/尿蛋白类毒理监测的真实规范。",
+        "provenanceBasisZh": "结合 Spinraza（P41）、Qalsody（P35）及 FDA 2024 年寡核苷酸指南，评估鞘内给药、全身暴露较低的 ASO 能否豁免全身性 DDI 或肾功能不全研究，并判断本品需要哪些血小板、凝血和尿蛋白检查。",
         "titleZh": "血浆 AUC 不及脑脊液 AUC 的 0.5%，哪些研究可考虑豁免？",
         "titleEn": "Plasma AUC is <0.5% of CSF AUC. Which studies might be waived, and what class-specific monitoring is still needed?",
         "triggerContextZh": "FIH 实测显示 100 mg 鞘内注射后血浆 Cmax 仅 18 ng/mL（比静脉/皮下系统 ASO 低两个数量级）。项目总监顺势提出「既然入血这么少，就把 CYP DDI、独立 TQT、肾功能不全及给药前血小板/凝血/尿蛋白监测统统砍掉省钱」。",
-        "downstreamCascadeZh": "虽然 CYP DDI 与独立 TQT 确可依据 FDA 2024 寡核苷酸指南申请精简/豁免，但硫代磷酸酯（PS）骨架 ASO 特有的凝血/血小板减少（腰穿硬膜外血肿致命风险！）与肾小管蛋白尿监测是 FDA 写入所有 IT ASO 说明书的硬性安全底线。",
+        "downstreamCascadeZh": "可参考 FDA 2024 年寡核苷酸指南，论证精简或豁免 CYP DDI 和独立 TQT 研究。腰穿前应评估血小板减少或凝血异常引起的出血风险，包括硬膜外血肿风险。本案拟监测尿蛋白，评估硫代磷酸酯骨架 ASO 的肾小管毒性风险。具体监测项目应结合产品和操作风险确定。",
         "involvedGroups": [
           "Regulatory Affairs / FDA",
           "Clinical Development (MD)",

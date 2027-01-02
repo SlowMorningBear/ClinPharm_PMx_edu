@@ -91,7 +91,7 @@ export const ProtacDegraderSimulator: React.FC = () => {
             onChange={(v) => setInp((p) => ({ ...p, cooperativityAlpha: v }))}
           />
           <p className="text-xs text-slate-600">
-            {t('原始三元信号相对 α=1 放大 √α ≈', 'Raw ternary signal relative to α=1 increases by √α ≈')} {Math.sqrt(inp.cooperativityAlpha).toFixed(2)} {t('倍。 本模型用各自峰值归一化，倍数相消，降解曲线不随 α 改变。', '×. Normalizing each curve to its own peak cancels the factor, so α does not affect degradation here.')}
+            {t(`同一浓度下，原始三元信号为 α = 1 时的 ${inp.cooperativityAlpha} 倍。催化效应会逐渐饱和。`, `At a given concentration, the raw signal is ${inp.cooperativityAlpha}× its value at α = 1. Catalytic activity saturates as the signal rises.`)}
           </p>
         </div>
 
@@ -183,15 +183,15 @@ export const ProtacDegraderSimulator: React.FC = () => {
                   note: t('第 0 至 144 小时每 24 小时口服 D mg，食物倍数为 m。速率用 h⁻¹ 表示。表观容积为 300 L，分子量为 750 g/mol，血药浓度以 nM 计。', 'Oral doses of D mg occur every 24 h from hour 0 to 144 with food multiplier m. Rates are per hour. Apparent volume is 300 L and molecular weight is 750 g/mol, giving C in nM.'),
                 },
                 {
-                  latex: String.raw`\begin{aligned}B(C)&=\frac{C}{(K_T+C)(K_E+C)},\quad C_*=\sqrt{K_TK_E}\\H(C)&=\min\{1,B(C)/B(C_*)\}\end{aligned}`,
-                  note: t('靶蛋白和 E3 的解离常数以 nM 计。三元催化驱动力为 100H（%），在 C* 达峰，继续增加浓度会降低驱动力。', 'Target and E3 dissociation constants are in nM. Ternary activity is 100H (%). It peaks at C* and declines at higher concentrations.'),
+                  latex: String.raw`\begin{aligned}S(C)&=\alpha\frac{C}{K_T+C}\frac{K_E}{K_E+C}\\H(C)&=\frac{S(C)}{1+S(C)},\quad C_*=\sqrt{K_T K_E}\end{aligned}`,
+                  note: t('Kₜ 和 Kₑ 分别为靶蛋白与 E3 的解离常数（nM）。无量纲信号 S 与 α 成正比。S = 1 时催化驱动力为 50%。图中显示 100H（%），在 C* 达峰。', 'Kₜ and Kₑ are the target and E3 dissociation constants (nM). The dimensionless signal S scales with α. Catalytic activity (100H) reaches 50% at S = 1 and peaks at C*.'),
                 },
                 {
                   latex: String.raw`\begin{aligned}k_d&=\ln(2)/T_{1/2},\quad P(0)=100\\\dot P&=k_d(100-P)-0.45H(C)P\end{aligned}`,
                   note: t('靶蛋白残余量 P（%）由再合成半衰期（小时）和催化降解共同决定。20% 残余对应 80% 降解。', 'Protein remaining P (%) depends on the resynthesis half-life (hours) and catalytic degradation. The 20% line marks 80% degradation.'),
                 },
               ]}
-              scope={t('用四阶龙格–库塔法每 0.05 小时更新 P，每小时取点至 168 小时。3C* 仅为教学标记，驱动力从 C* 起下降。峰值归一化使共同因子 √α 相消，无法估计独立的协同效应。', 'RK4 updates P every 0.05 h with hourly samples to 168 h. Activity declines above C*. The 3C* marker is illustrative. Normalizing by the peak cancels the common √α factor, so the model cannot estimate a separate cooperativity effect.')}
+              scope={t('假设游离配体不因结合而明显耗竭，用血浆浓度近似作用部位浓度。半饱和信号设为 1，未拟合真实三元复合物浓度。高于 C* 后驱动力下降，3C* 仅为教学标记。每 0.05 小时用 RK4 积分，每小时取点。', 'Binding is assumed to consume negligible ligand. Plasma concentration stands in for the concentration at the site of action. The half-activity signal of 1 is illustrative. No ternary concentrations were fitted. Activity falls above C*. The 3C* marker is illustrative. RK4 steps are 0.05 h with hourly sampling.')}
               example={t(`第 168 小时浓度为 ${res.series[168].conc_nM} nM，驱动力为 ${res.series[168].ternaryDrivePct}%，靶蛋白残余为 ${res.series[168].targetRemainingPct}%。`, `At 168 h, C is ${res.series[168].conc_nM} nM, ternary activity is ${res.series[168].ternaryDrivePct}% and ${res.series[168].targetRemainingPct}% of target remains.`)}
             />
           </div>

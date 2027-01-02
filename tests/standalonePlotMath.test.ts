@@ -132,7 +132,7 @@ it('uses separate trough multipliers for the SC/IV ratio and log standard error'
     Number((1.12 * Math.exp(-1.08 * width)).toFixed(3))]);
 });
 
-it('normalizes the PROTAC hook signal at its theoretical maximum across all seven oral doses', () => {
+it('couples the PROTAC hook signal to saturable degradation across all seven oral doses', () => {
   const params = { dose_mg: 100, foodMultiplier: 1.5, targetResynthHalfLife_hr: 36,
     kdTarget_nM: 10, kdE3_nM: 250, cooperativityAlpha: 1 };
   const result = simulateProtacDegrader(params);
@@ -146,9 +146,10 @@ it('normalizes the PROTAC hook signal at its theoretical maximum across all seve
     }
     const p = result.series[hour];
     expect(p.conc_nM).toBeCloseTo(c, 1);
-    // Dividing the bell by its maximum at 50 nM gives 360/(260 + C + 2500/C).
-    expect(p.ternaryDrivePct).toBeCloseTo(36000 / (260 + c + 2500 / c), 1);
-    expect(changed.series[hour].targetRemainingPct).toBe(p.targetRemainingPct);
+    const inverseSignal = (260 + c + 2500 / c) / 250;
+    expect(p.ternaryDrivePct).toBeCloseTo(100 / (1 + inverseSignal), 1);
+    expect(changed.series[hour].ternaryDrivePct).toBeCloseTo(100 / (1 + inverseSignal / 12), 1);
+    expect(changed.series[hour].targetRemainingPct).toBeLessThan(p.targetRemainingPct);
   }
 });
 
@@ -232,7 +233,7 @@ it('recovers a geometric series of 26 prior doses without clearance acceleration
 
 it('scales only the unbound bar by the change in protein binding', () => {
   // With equal renal and hepatic fractions the retained clearance is (0.22 + 0.88)/2.
-  checkExample(OrganImpairmentSimulator, { feRenal: 0.5, fuNormal: 0.05, fuImpaired: 0.1 }, [1.82, 3.64]);
+  checkExample(OrganImpairmentSimulator, { feRenal: 0.5, fuNormal: 0.05, fuImpaired: 0.1 }, [0.91, 1.82]);
 });
 
 it('adds redistributed daughter dose before RBE weighting', () => {

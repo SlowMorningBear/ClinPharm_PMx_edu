@@ -194,14 +194,16 @@ it('C12 applies both boundaries even to the unadjusted dose and reports no match
   const p = { standardDose_mg: 200, feRenal: 0.2, fuNormal: 0.2, fuImpaired: 0.02,
     efficacyFloorMultiplier: 0.65, safetyCeilingMultiplier: 2 };
   const severe = evaluateOrganImpairmentLabeling(p).rows.at(-1)!;
-  expect(severe.unboundAucRatio).toBeCloseTo(0.1 / 0.39, 2);
-  expect(severe.recommendedDose_mg).toBe(0);
-  // Hepatic scenario: retained clearance 0.6 and fu ratio 1.2, exactly 2×.
+  expect(severe.totalAucRatio).toBeCloseTo(10 / 0.39, 2);
+  expect(severe.unboundAucRatio).toBeCloseTo(1 / 0.39, 2);
+  expect(severe.recommendedDose_mg).toBe(150);
+  expect(evaluateOrganImpairmentLabeling({ ...p, efficacyFloorMultiplier: 1.1 }).rows[0].recommendedDose_mg).toBe(0);
+  // Hepatic scenario: retained unbound clearance 0.5, exactly 2×.
   const equality = evaluateOrganImpairmentLabeling({ ...p, fuNormal: 0.05, fuImpaired: 0.06,
-    feRenal: 0.5, safetyCeilingMultiplier: 2 }).rows.at(-1)!;
+    feRenal: 0.25 / 0.7, safetyCeilingMultiplier: 2 }).rows.at(-1)!;
   expect(equality).toMatchObject({ recommendedDose_mg: 200, unboundAucRatio: 2 });
   const above = evaluateOrganImpairmentLabeling({ ...p, fuNormal: 0.05, fuImpaired: 0.06,
-    feRenal: 0.5, safetyCeilingMultiplier: 1.9 }).rows.at(-1)!;
+    feRenal: 0.25 / 0.7, safetyCeilingMultiplier: 1.9 }).rows.at(-1)!;
   expect(above).toMatchObject({ recommendedDose_mg: 150, adjustedUnboundRatio: 1.5 });
 });
 
@@ -221,7 +223,10 @@ it('C13 locates the finite-dose oral peak between chart samples and separates it
   expect(r.cmax_nM).toBeCloseTo(peak, 1);
   expect(r.hookPeakConc_nM).toBe(50);
   expect(r.series.every(pt => pt.targetRemainingPct >= 0 && pt.targetRemainingPct <= 100)).toBe(true);
-  expect(simulateProtacDegrader({ ...p, cooperativityAlpha: 1 })).toEqual(r);
+  const weak = simulateProtacDegrader({ ...p, cooperativityAlpha: 1 });
+  expect(weak.hookPeakConc_nM).toBe(r.hookPeakConc_nM);
+  expect(weak.cmax_nM).toBe(r.cmax_nM);
+  expect(weak.maxTargetDegradationPct).toBeLessThan(r.maxTargetDegradationPct);
 });
 
 it('C14 applies RBE only after physical dose and preserves the side of a 23 Gy(RBE) cutoff', () => {

@@ -14,6 +14,8 @@ Among 45 healthy participants, total T4 exposure was 33% higher with levothyroxi
 
 The library has 577 citation records. Multiple records can refer to the same paper or guidance. For example, [C106](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C106/act4) and [C109](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C109/act4) both cite [Mould and Upton](https://pubmed.ncbi.nlm.nih.gov/23887688/). Count that paper once.
 
+Guidance IDs and filenames are stable references. The filenames for G21, G27 and G33 retain an earlier year. Check the date and status in the reference library for the edition in use. The respective dates are May 2026, June 2025 and May 2026.
+
 ## Practice with four abstracts
 
 | Case and source | What the abstract supports | What needs separate evidence |
