@@ -170,7 +170,7 @@
             },
             {
               "labelZh": "100 mg/kg 的 MABEL",
-              "value": 0.000340992,
+              "value": 0.0888,
               "tolerance": 5e-07,
               "unit": "mg"
             },
@@ -182,7 +182,7 @@
             },
             {
               "labelZh": "50 mg/kg 的 MABEL",
-              "value": 0.000340992,
+              "value": 0.0888,
               "tolerance": 5e-07,
               "unit": "mg"
             }
@@ -194,45 +194,45 @@
         }
       },
       {
-        "title": "实验 2 · 低清除率下的单位和效应定义",
-        "instructionZh": "载入本案参数。保留 MW 148000 Da、敏化比 25 和体外 EC20 0.20 nM。在 CL 为 0.012 L/h 时，按 mg 记录 MABEL 估算值。另将 CL 换算成 L/天。将 CL 改为 0.014 L/h，记录 MABEL。再将 EC20 改为 0.80 nM，保持 CL 不变并重读。",
+        "title": "实验 2 · 中央室容积与效应浓度如何影响初始量？",
+        "instructionZh": "载入本案参数。保留 MW 148000 Da、敏化比 25 和体外 EC20 0.20 nM。保留中央室容积 V₁ 为 3 L，记录 MABEL 课堂估算值（mg）。另将 V₁ 换算为 mL。将 V₁ 改为 3.5 L，再读一次。保持 V₁ 不变，将 EC20 改为 0.80 nM，重新记录估算值。",
         "takeawayZh": "把 EC20 数字改为 0.80 不会自动变成 IC50。抑制与激活终点、反应幅度及其测量条件应单独说明。",
         "task": {
           "id": "C89-E2",
           "simulatorType": "fih_starting_dose_translator",
           "startZh": "载入本案参数。保留 MW 148000 Da、敏化比 25 和体外 EC20 0.20 nM。",
           "stepsZh": [
-            "在 CL 为 0.012 L/h 时，按 mg 记录 MABEL 估算值。另将 CL 换算成 L/天。",
-            "将 CL 改为 0.014 L/h，记录 MABEL。再将 EC20 改为 0.80 nM，保持 CL 不变并重读。"
+            "保留中央室容积 V₁ 为 3 L，记录 MABEL 课堂估算值（mg）。另将 V₁ 换算为 mL。",
+            "将 V₁ 改为 3.5 L，再读一次。保持 V₁ 不变，将 EC20 改为 0.80 nM，重新记录估算值。"
           ],
           "checks": [
             {
               "labelZh": "原始 MABEL",
-              "value": 0.000340992,
+              "value": 0.0888,
               "tolerance": 5e-07,
               "unit": "mg"
             },
             {
-              "labelZh": "原 CL 换算为每天",
-              "value": 0.288,
+              "labelZh": "原中央室容积换算为毫升",
+              "value": 3000,
               "tolerance": 0.0005,
-              "unit": "L/天"
+              "unit": "mL"
             },
             {
-              "labelZh": "只改 CL 后的 MABEL",
-              "value": 0.000397824,
+              "labelZh": "只改 V₁ 后的 MABEL",
+              "value": 0.1036,
               "tolerance": 5e-07,
               "unit": "mg"
             },
             {
               "labelZh": "再改 EC20 后的 MABEL",
-              "value": 0.0015913,
+              "value": 0.4144,
               "tolerance": 5e-07,
               "unit": "mg"
             }
           ],
           "rubricZh": [
-            "先把初始 CL 乘以 24 换成 L/天。单独把 CL 改到 0.014 L/h 会把药理量放大到原来的 7/6。",
+            "3 L 等于 3000 mL。仅将 V₁ 从 3 L 增至 3.5 L，估算量变为原来的 7/6。",
             "后一步将药理量放大四倍。"
           ]
         }
@@ -275,7 +275,8 @@
         "ec20": 0.2,
         "affinityRatio": 25.0,
         "clLhr": 0.012,
-        "mwDa": 148000
+        "mwDa": 148000,
+        "v1L": 3
       }
     }
   },

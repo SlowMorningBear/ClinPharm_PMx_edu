@@ -49,7 +49,7 @@ npm ci
 npm run dev
 ```
 
-For a local build with the course checks, use Python 3.12 in a virtual environment. The checks include 93 numerical comparisons between Python and TypeScript.
+For a local build with the course checks, use Python 3.12 in a virtual environment. The checks include 98 numerical comparisons between Python and TypeScript.
 
 ```bash
 python3 -m pip install --only-binary=:all: -r scripts/requirements-c52.txt

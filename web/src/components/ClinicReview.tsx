@@ -87,6 +87,7 @@ export function ClinicComparison({ lab, raw, evaluation }: {
           </div>
           <p className="rounded-xl bg-[#f8f9fa] p-3">
             <strong>{t('题内生成设定', 'Simulation settings')}</strong> · {clearance} {lab.expectedClOverF_Lhr} {t('L/h，半衰期', 'L/h, half-life')} {lab.expectedTHalf_hr} {t('h。 这些预设值独立于上表的观测估计。采样时间、积分窗和末端点选择会影响估计，标准修复不保证还原设定值。', 'h. These settings are independent of the estimates above. Sampling times, integration windows and terminal point selection affect estimates. The reference fix may not recover the preset values.')}
+            {lab.code === 'QC-04' && t('本例输注 0.5 h。按一室模型从第 1 h 浓度回推，输注结束时浓度约为 1,867 ng/mL。剔除可疑值后，NCA 未计入首小时的面积。', ' The infusion lasts 0.5 h. A one-compartment extrapolation from hour 1 gives about 1,867 ng/mL at the end of infusion. After exclusion of the suspect sample, NCA omits the first hour of exposure.')}
           </p>
         </>
       )}

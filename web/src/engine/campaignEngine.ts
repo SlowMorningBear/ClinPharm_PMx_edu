@@ -165,15 +165,28 @@ export interface PreclinicalSpeciesPk {
   fuPlasma: number;
 }
 
-export interface GlpToxRow {
+interface ToxFinding {
   species: string;
+  findingZh: string;
+  classification: 'NOAEL' | 'LOAEL' | 'HNSTD' | 'STD10' | 'TOXIC';
+}
+
+export type GlpToxRow = ToxFinding & ({
+  kind: 'mass';
   dose_mgKg: number;
   exposureMultiplier: number;
   aucInfinity_ugHrMl: number;
   unboundAuc_ugHrMl: number;
-  findingZh: string;
-  classification: 'NOAEL' | 'LOAEL' | 'HNSTD' | 'STD10' | 'TOXIC';
-}
+} | {
+  kind: 'dosimetry';
+  activity_kBqKg: number;
+  kidney_GyRbe: number;
+  redMarrow_GyRbe: number;
+  salivary_GyRbe: number;
+});
+
+// Illustrative rat organ absorbed doses in Gy per (kBq/kg) for this exercise only.
+export const RAT_ALPHA_DOSIMETRY = { kidney: 0.03, redMarrow: 0.002, salivary: 0.05, rbe: 5 } as const;
 
 export interface CmcBiopharmProfile {
   bcsOrModalityClass: string;
@@ -275,7 +288,7 @@ export interface CohortDiagnosticClue {
 }
 
 export interface CampaignAsset {
-  archiveMode?: 'verify' | 'replay';
+  archiveMode?: 'verify' | 'replay' | '5.1.0';
   physics: TrueDrugPhysics;
   preclinicalPk: PreclinicalSpeciesPk[];
   allometricPrediction: {
@@ -323,6 +336,75 @@ export function campaignDoseBasis(dose: number, unit: string, weightKg = 70) {
   throw new RangeError('Unknown campaign dose unit');
 }
 
+function isV50Archive(mode: CampaignAsset['archiveMode']) {
+  return mode === 'verify' || mode === 'replay';
+}
+
+const COHORT_SD = { logCl: 0.22, logV: 0.16, proportional: 0.11 } as const;
+
+// E = −∂ln C / ∂ln CL, evaluated before the concentration floor. For first-order
+// absorption, the series avoids cancellation when ka ≈ k, including flip-flop PK.
+export function clearanceSensitivity(t: number, k: number, ka: number) {
+  if (ka === 0) return k * t; // IV bolus
+  const x = (ka - k) * t;
+  const fraction = Math.abs(x) < 1e-3
+    ? 0.5 + x / 12 - x ** 3 / 720
+    : -1 / Math.expm1(-x) - 1 / x;
+  return k * t * fraction;
+}
+
+function stage3Diagnostic(
+  observed: number, predicted: number, t: number, k: number, ka: number, archive: CampaignAsset['archiveMode']
+) {
+  if (archive) {
+    const sd = isV50Archive(archive) ? predicted * 0.28 : Math.max(predicted * 0.28, 1);
+    return { sd, residual: (observed - predicted) / Math.max(sd, 1) };
+  }
+  // First-order propagation of independent log CL, log V and proportional
+  // errors. A fixed relative SD misses the growing variability in the tail.
+  const e = clearanceSensitivity(t, k, ka);
+  const sd = Math.max(1 / predicted, Math.hypot(
+    COHORT_SD.proportional, COHORT_SD.logCl * e, COHORT_SD.logV * (e - 1)
+  ));
+  // Compare the same log observations. The Jacobian 2 Σ ln(DV) is common
+  // to both objectives and cancels in their difference.
+  return { sd, residual: Math.log(observed / predicted) / sd };
+}
+
+// The data generator and the interactive predictions use the same single-dose
+// model. Omit random effects for typical predictions. Only 5.0 reports use the
+// original absorption approximation and fixed 70 kg dose for mg/kg regimens.
+function cohortConcentration(p: TrueDrugPhysics, t: number, {
+  weightRatio = 1, cause, magnitude = 1, etaCl = 0, etaV = 0, legacyPk = false,
+}: {
+  weightRatio?: number; cause?: CohortConfounderCause; magnitude?: number;
+  etaCl?: number; etaV?: number; legacyPk?: boolean;
+}) {
+  let cl = p.humanCl_Lhr * weightRatio ** 0.75 * Math.exp(etaCl);
+  const v = p.humanV_L * weightRatio * Math.exp(etaV);
+  let input = !legacyPk && p.doseUnit === 'mg/kg' ? weightRatio : 1;
+  let assay = 1;
+  if (cause === 'FORMULATION_SHIFT' || cause === 'FOOD_EFFECT_FED') input *= magnitude;
+  else if (cause === 'BIOANALYTICAL_ASSAY_DRIFT') assay = magnitude;
+  else if (cause) cl /= magnitude;
+
+  const k = cl / v;
+  let concentration: number;
+  // Convert mg/L to ng/mL or MBq/L to Bq/mL before applying the assay bias.
+  if (p.route === 'IV') {
+    concentration = ((p.referenceDose * input) / v) * Math.exp(-k * t) * 1000;
+  } else if (legacyPk) {
+    const ka = Math.max(p.humanKa_perHr, 0.015);
+    const denom = Math.max(Math.abs(ka - k), 0.005);
+    concentration = ((p.referenceDose * p.humanF_ffp * input * ka) / (v * denom)) *
+      (Math.exp(-k * t) - Math.exp(-ka * t)) * 1000;
+  } else {
+    const initial = (p.referenceDose / v) * p.humanF_ffp * input;
+    concentration = 1000 * initial * absorbedFractionAt(t, p.humanKa_perHr, k);
+  }
+  return { concentration: Math.max(1, concentration) * assay, k };
+}
+
 export function generateCampaignAsset(
   archetype: CampaignArchetypeId,
   seed: number,
@@ -331,6 +413,7 @@ export function generateCampaignAsset(
   archiveMode?: CampaignAsset['archiveMode']
 ): CampaignAsset {
   const rng = createSeededRng(seed);
+  const legacyPk = isV50Archive(archiveMode);
   const suffix = String(100 + Math.floor(rng.next() * 899));
   const catalog = campaignArchetypes(language);
   const meta = catalog.find((a) => a.id === archetype) ?? catalog[0];
@@ -391,7 +474,7 @@ export function generateCampaignAsset(
       fmMajor = Number(rng.range(0.58, 0.82).toFixed(2)); // Payload CYP3A/UGT1A1
       // Treat metabolism and renal loss as disjoint fractions of payload
       // clearance. Retain the original draw only for archived reviews.
-      feRenal = Number(rng.range(0.15, archiveMode ? 0.30 : Math.min(0.30, 1 - fmMajor)).toFixed(2));
+      feRenal = Number(rng.range(0.15, legacyPk ? 0.30 : Math.min(0.30, 1 - fmMajor)).toFixed(2));
       hergMargin = Number(rng.range(35, 65).toFixed(1));
       doseUnit = 'mg/kg';
       optimalDose = Number((Math.round(rng.range(4.8, 6.4) * 2) / 2).toFixed(1));
@@ -723,7 +806,7 @@ export function generateCampaignAsset(
   const syy = ys.reduce((acc, y) => acc + (y - my) ** 2, 0);
   const slope = sxy / Math.max(sxx, 1e-9);
   const intercept = my - slope * mx;
-  const r2 = Math.min(archiveMode ? 0.999 : 1, (sxy * sxy) / Math.max(sxx * syy, 1e-9));
+  const r2 = Math.min(legacyPk ? 0.999 : 1, (sxy * sxy) / Math.max(sxx * syy, 1e-9));
   const predictedHumanCl_Lhr = Math.pow(10, intercept + slope * Math.log10(70));
 
   const plotPoints = [
@@ -757,6 +840,7 @@ export function generateCampaignAsset(
     const totalDose_mg = doseMgKg * sp.bw_kg;
     const auc = (totalDose_mg * f) / sp.cl_Lhr;
     return {
+      kind: 'mass',
       species: sp.species,
       dose_mgKg: Number(doseMgKg.toFixed(2)),
       exposureMultiplier: satFactor,
@@ -767,8 +851,25 @@ export function generateCampaignAsset(
     };
   };
 
+  const makeDosimetryRow = (
+    activity_kBqKg: number, findingZh: string, classification: GlpToxRow['classification']
+  ): GlpToxRow => {
+    const { kidney, redMarrow, salivary, rbe } = RAT_ALPHA_DOSIMETRY;
+    const weighted = (coefficient: number) => Number((activity_kBqKg * coefficient * rbe).toFixed(2));
+    return {
+      kind: 'dosimetry', species: rodent.species, activity_kBqKg, findingZh, classification,
+      kidney_GyRbe: weighted(kidney), redMarrow_GyRbe: weighted(redMarrow), salivary_GyRbe: weighted(salivary),
+    };
+  };
+
   const glpToxTable: GlpToxRow[] =
-    archetype === 'CD3_TCE'
+    archetype === 'ALPHA_RLT'
+      ? [
+          makeDosimetryRow(20, pick(language, '未见明显器官损伤', 'No apparent organ injury'), 'NOAEL'),
+          makeDosimetryRow(60, pick(language, '轻度唾液腺损伤', 'Mild salivary gland injury'), 'LOAEL'),
+          makeDosimetryRow(120, pick(language, '肾小管损伤、骨髓抑制与唾液腺萎缩', 'Renal tubular injury, marrow suppression and salivary gland atrophy'), 'TOXIC'),
+        ]
+      : archetype === 'CD3_TCE'
       ? [
           makeTkRow(nonRodent, 0.3, 1.0, (language === 'en' ? `No clear CRS in cynomolgus monkeys. Their CD3 affinity is ${physics.humanVsCynoAffinityRatio}-fold lower.` : `食蟹猴无明显 CRS（⚠️ 猴 CD3 亲和力低 ${physics.humanVsCynoAffinityRatio}×！）`), 'NOAEL'),
           makeTkRow(nonRodent, 1.5, 1.0, pick(language, '轻度一过性 IL-6 升高，可耐受', 'Mild transient IL-6 elevation, tolerated'), 'HNSTD'),
@@ -834,37 +935,21 @@ export function generateCampaignAsset(
   // Short-lived plasma profiles need early samples. The two-week schedule was
   // assigning many entire bins to the numerical floor rather than the terminal phase.
   const sampleTimes = route === 'PO' ? [1, 4, 12, 24]
-    : archiveMode ? [1, 24, 168, 336]
+    : legacyPk ? [1, 24, 168, 336]
     : archetype === 'GALNAC_SIRNA' ? [1, 4, 12, 72]
     : archetype === 'ANTIMICROBIAL_PKPD' ? [1, 3, 6, 12]
     : archetype === 'ALPHA_RLT' ? [1, 4, 12, 24]
     : [1, 24, 168, 336];
-  // The factor 1000 gives ng/mL from mg/L or Bq/mL from MBq/L.
-  // The radioligand uses apparent total loss, not a tissue dosimetry model.
-
-  const evalConc = (t: number, cl: number, v: number, fMult: number): number => {
-    const k = cl / v;
-    if (route === 'PO' || route === 'SC') {
-      if (!archiveMode) {
-        const input = (referenceDose / v) * humanF * fMult;
-        return Math.max(1, 1000 * input * absorbedFractionAt(t, humanKa, k));
-      }
-      const ka = Math.max(humanKa, 0.015);
-      const denom = Math.max(Math.abs(ka - k), 0.005);
-      const val =
-        ((referenceDose * humanF * fMult * ka) / (v * denom)) *
-        (Math.exp(-k * t) - Math.exp(-ka * t));
-      return Math.max(1.0, val * 1000);
-    }
-    return Math.max(1.0, ((referenceDose * fMult) / v) * Math.exp(-k * t) * 1000);
-  };
+  const baseline = sampleTimes.map(t => {
+    const { concentration, k } = cohortConcentration(physics, t, { legacyPk });
+    return { t, k, predicted: Number(concentration.toFixed(1)) };
+  });
 
   const cohortObservations: CohortPkObservation[] = [];
   let obsId = 1;
   const cwresMap: Record<string, number[]> = { A: [], B: [], C: [] };
   let baseOfv = 0;
   let sqErrSum = 0;
-  const etaClList: number[] = [];
 
   for (const cKey of ['A', 'B', 'C'] as const) {
     const label: CohortPkObservation['cohort'] =
@@ -881,40 +966,24 @@ export function generateCampaignAsset(
           ? Number(rng.range(48, 62).toFixed(1))
           : Number(rng.range(60, 88).toFixed(1));
 
-      const etaCl = rng.randn() * 0.22;
-      const etaV = rng.randn() * 0.16;
-      etaClList.push(etaCl);
+      const etaCl = rng.randn() * COHORT_SD.logCl;
+      const etaV = rng.randn() * COHORT_SD.logV;
 
-      let trueCl = humanCl * Math.pow(wt / 70, 0.75) * Math.exp(etaCl);
-      const trueV = humanV * Math.pow(wt / 70, 1.0) * Math.exp(etaV);
-      // For weight-based dosing, the typical input is for 70 kg, but each
-      // subject receives their own total amount. Other regimens are fixed.
-      let fMult = !archiveMode && doseUnit === 'mg/kg' ? wt / 70 : 1;
-      let assayMult = 1.0;
-
-      const applyConfounder = (cause: CohortConfounderCause, mag: number) => {
-        if (cause === 'FORMULATION_SHIFT' || cause === 'FOOD_EFFECT_FED') fMult *= mag;
-        else if (cause === 'BIOANALYTICAL_ASSAY_DRIFT') assayMult *= mag;
-        else if (cause === 'METABOLIC_OR_ADA_CL_SHIFT' || cause === 'NONLINEAR_SAT_OR_TMDD') trueCl /= mag;
-        else if (cause === 'WEIGHT_OR_RENAL_CL_SHIFT') trueCl /= mag;
+      const subject = {
+        weightRatio: wt / 70, etaCl, etaV, legacyPk,
+        cause: cKey === 'B' ? cohortBConfounder : cKey === 'C' ? cohortCConfounder : undefined,
+        magnitude: cKey === 'B' ? cohortBMagnitude : cKey === 'C' ? cohortCMagnitude : 1,
       };
-
-      if (cKey === 'B') applyConfounder(cohortBConfounder, cohortBMagnitude);
-      if (cKey === 'C') applyConfounder(cohortCConfounder, cohortCMagnitude);
-
-      for (const t of sampleTimes) {
-        const predBase = evalConc(t, humanCl, humanV, 1.0);
-        const trueIp = evalConc(t, trueCl, trueV, fMult) * assayMult;
-        const eps = rng.randn() * 0.11;
-        const dv = Math.max(1.2, trueIp * (1 + eps));
+      for (const { t, k, predicted } of baseline) {
+        const { concentration } = cohortConcentration(physics, t, subject);
+        const eps = rng.randn() * COHORT_SD.proportional;
+        const dv = Math.max(1.2, concentration * (1 + eps));
         // Use the same stored precision as the interactive model, including for ΔOFV.
         const observed = Number(dv.toFixed(1));
-        const predicted = Number(predBase.toFixed(1));
-        const sdPred = archiveMode ? predicted * 0.28 : Math.max(predicted * 0.28, 1);
-        const cwres = (observed - predicted) / Math.max(sdPred, 1.0);
+        const { sd, residual: cwres } = stage3Diagnostic(observed, predicted, t, k, humanKa, archiveMode);
 
         cwresMap[cKey].push(cwres);
-        baseOfv += Math.log(sdPred * sdPred) + cwres * cwres;
+        baseOfv += Math.log(sd * sd) + cwres * cwres;
         sqErrSum += ((observed - predicted) / Math.max(predicted, 1.0)) ** 2;
 
         cohortObservations.push({
@@ -1014,6 +1083,16 @@ export function generateCampaignAsset(
       flaggedC: false,
     },
   ];
+  if (archetype === 'CD3_TCE') {
+    const tmdd = cohortCConfounder === 'NONLINEAR_SAT_OR_TMDD';
+    const reference = pick(language, '靶点未饱和', 'Unsaturated target');
+    cohortClues.push({
+      metric: pick(language, '靶点介导的药物处置（TMDD）', 'Target-mediated drug disposition (TMDD)'),
+      cohortA: reference, cohortB: reference,
+      cohortC: tmdd ? pick(language, '提示靶点饱和', 'Evidence of target saturation') : reference,
+      flaggedB: false, flaggedC: tmdd,
+    });
+  }
 
   return {
     archiveMode,
@@ -1022,7 +1101,7 @@ export function generateCampaignAsset(
     allometricPrediction: {
       predictedHumanCl_Lhr: Number(predictedHumanCl_Lhr.toFixed(4)),
       exponent: Number(slope.toFixed(2)),
-      rSquared: Number(r2.toFixed(archiveMode ? 3 : 5)),
+      rSquared: Number(r2.toFixed(legacyPk ? 3 : 5)),
       plotPoints,
     },
     glpToxTable,
@@ -1432,7 +1511,7 @@ export function deriveEvidenceState(params: {
   if (stage1 && stage1.clRsePct >= 25) {
     deficiencies.push('STAGE1_SPARSE_PK_COLLINEARITY');
     // Stage 3 already includes this sampling penalty when modeled upstream.
-    if (asset.archiveMode || !stage3?.sparseSamplingPenalty) uncertaintyOmega += 6.5;
+    if (isV50Archive(asset.archiveMode) || !stage3?.sparseSamplingPenalty) uncertaintyOmega += 6.5;
     trace.push({
       stage: pick(language, 'Stage 1 (PK 采样)', 'Stage 1 (PK sampling)'),
       eventZh: (language === 'en' ? `Sparse sampling raised CL RSE to ${stage1.clRsePct}%` : `极简稀疏采样导致 CL RSE 飙升至 ${stage1.clRsePct}%`),
@@ -1454,7 +1533,7 @@ export function deriveEvidenceState(params: {
     stage2?.backfillEvidenceStrength ?? 'MODERATE';
   if (stage2?.unmitigatedShockFlag) {
     deficiencies.push('STAGE2_UNMITIGATED_SHOCK');
-    uncertaintyOmega += 8.5 - (asset.archiveMode ? 0 : stage3?.eventPenalty ?? 0);
+    uncertaintyOmega += 8.5 - (isV50Archive(asset.archiveMode) ? 0 : stage3?.eventPenalty ?? 0);
     trace.push({
       stage: pick(language, 'Stage 2 (早研突发事件)', 'Stage 2 (early development event)'),
       eventZh: (language === 'en' ? `Unresolved issue — ${getStage2ShockInfo(asset, language).titleZh}` : `未妥善处置 ${getStage2ShockInfo(asset, language).titleZh}`),
@@ -1616,7 +1695,7 @@ export interface PopPkModelSpec {
   includeFormulationF1: boolean;
   includeFoodF1: boolean;
   includeMetabolicOrAdaCl: boolean;
-  includeRenalOrWeightCl: boolean;
+  includeRenalOrWeightCl: boolean; // V5 action key. The eGFR term is separate from allometry.
   includeCroAssayOffset: boolean;
   estimationMethod?: PopPkEstimationMethod;
 }
@@ -1674,7 +1753,7 @@ export interface Stage3PopPkOutcome {
   summaryZh: string;
 }
 
-function matchesCause(spec: PopPkModelSpec, cause: CohortConfounderCause): boolean {
+function matchesCause(spec: PopPkModelSpec, cause: CohortConfounderCause, legacyStage3: boolean): boolean {
   switch (cause) {
     case 'FORMULATION_SHIFT':
       return spec.includeFormulationF1;
@@ -1684,7 +1763,9 @@ function matchesCause(spec: PopPkModelSpec, cause: CohortConfounderCause): boole
     case 'NONLINEAR_SAT_OR_TMDD':
       return spec.includeMetabolicOrAdaCl;
     case 'WEIGHT_OR_RENAL_CL_SHIFT':
-      return spec.includeRenalOrWeightCl || spec.includeWtAllometry;
+      // Both ARC (B) and the low-eGFR stratum (C) have an extra CL shift
+      // beyond the weight scaling applied to every simulated participant.
+      return spec.includeRenalOrWeightCl || (legacyStage3 && spec.includeWtAllometry);
     case 'BIOANALYTICAL_ASSAY_DRIFT':
       return spec.includeCroAssayOffset;
   }
@@ -1697,9 +1778,10 @@ export function evaluateStage3PopPkLab(
   language: Language = 'zh'
 ): Stage3PopPkOutcome {
   const { physics, cohortObservations, baseDiagnostics } = asset;
+  const legacyStage3 = Boolean(asset.archiveMode);
   const estimationMethod: PopPkEstimationMethod = spec.estimationMethod ?? 'FOCE_I_M1_DROP';
-  const foundB = matchesCause(spec, physics.cohortBConfounder);
-  const foundC = matchesCause(spec, physics.cohortCConfounder);
+  const foundB = matchesCause(spec, physics.cohortBConfounder, legacyStage3);
+  const foundC = matchesCause(spec, physics.cohortCConfounder, legacyStage3);
 
   const stage1SparsePenalty = upstream?.stage1 && upstream.stage1.clRsePct >= 25 ? 6.5 : 0;
   const stage2ShockNoise = upstream?.stage2?.unmitigatedShockFlag ? 4.5 : 0;
@@ -1721,8 +1803,11 @@ export function evaluateStage3PopPkLab(
     spec.includeCroAssayOffset,
   ].filter(Boolean).length;
 
-  const multB = foundB ? physics.cohortBMagnitude : 1.0;
-  const multC = foundC ? physics.cohortCMagnitude : 1.0;
+  const effects = {
+    'Cohort A (Base Ph1)': { cause: undefined, magnitude: 1 },
+    'Cohort B (New Ph1b)': { cause: physics.cohortBConfounder, magnitude: foundB ? physics.cohortBMagnitude : 1 },
+    'Cohort C (Global/Special)': { cause: physics.cohortCConfounder, magnitude: foundC ? physics.cohortCMagnitude : 1 },
+  };
 
   let newOfv = 0;
   let sqErrSum = 0;
@@ -1733,24 +1818,34 @@ export function evaluateStage3PopPkLab(
   const maxTimeHr = Math.max(...cohortObservations.map((o) => o.time_hr));
 
   const updatedScatter: Stage3PopPkPoint[] = cohortObservations.map((obs) => {
-    const weightPower = !asset.archiveMode && physics.doseUnit === 'mg/kg' ? 0.25 : -0.75;
-    const wtFactor = spec.includeWtAllometry ? Math.pow(obs.bodyWeight_kg / 70, weightPower) : 1;
-    let predNew = obs.predBase_ngMl * wtFactor;
-    if (obs.cohort === 'Cohort B (New Ph1b)') predNew *= multB;
-    if (obs.cohort === 'Cohort C (Global/Special)') predNew *= multC;
+    const { cause, magnitude } = effects[obs.cohort];
+    const weightRatio = spec.includeWtAllometry ? obs.bodyWeight_kg / 70 : 1;
+    let predNew = obs.predBase_ngMl;
+    let k = physics.humanCl_Lhr / physics.humanV_L;
+    if (legacyStage3) {
+      // Preserve 5.0 and 5.1 scores when verifying and replaying old reports.
+      const weightPower = !isV50Archive(asset.archiveMode) && physics.doseUnit === 'mg/kg' ? 0.25 : -0.75;
+      predNew *= weightRatio ** weightPower;
+      predNew *= magnitude;
+    } else if (weightRatio !== 1 || magnitude !== 1) {
+      const prediction = cohortConcentration(physics, obs.time_hr, { weightRatio, cause, magnitude });
+      predNew = Number(prediction.concentration.toFixed(1));
+      k = prediction.k;
+    }
     // Both teaching scenarios retain all observations. Only the last prediction is shifted.
     if (obs.time_hr === maxTimeHr && m1ResidualBiasShift > 0) {
       predNew *= 1 + m1ResidualBiasShift * 0.35;
     }
 
-    const sdPred = asset.archiveMode ? predNew * 0.28 : Math.max(predNew * 0.28, 1);
-    const cwresNew = (obs.dv_ngMl - predNew) / Math.max(sdPred, 1.0);
+    const { sd, residual: cwresNew } = stage3Diagnostic(
+      obs.dv_ngMl, predNew, obs.time_hr, k, physics.humanKa_perHr, asset.archiveMode
+    );
     if (obs.cohort === 'Cohort A (Base Ph1)') cwA.push(cwresNew);
     else if (obs.cohort === 'Cohort B (New Ph1b)') cwB.push(cwresNew);
     else cwC.push(cwresNew);
     allCwres.push(cwresNew);
 
-    newOfv += Math.log(sdPred * sdPred) + cwresNew * cwresNew;
+    newOfv += Math.log(sd * sd) + cwresNew * cwresNew;
     sqErrSum += ((obs.dv_ngMl - predNew) / Math.max(predNew, 1.0)) ** 2;
 
     return {
@@ -2082,11 +2177,11 @@ export interface Stage6PillarCopy {
 }
 
 export function getStage6ModalityPillarCopy(asset: CampaignAsset, language: Language = 'zh'): Stage6PillarCopy {
-  const isPureBiologic = asset.physics.fmMajorPathway < 0.1;
+  const lowFm = asset.physics.fmMajorPathway < 0.1;
   const isRlt = asset.physics.archetype === 'ALPHA_RLT';
   const isAbx = asset.physics.archetype === 'ANTIMICROBIAL_PKPD';
 
-  if (isPureBiologic) {
+  if (lowFm) {
     return {
       ddiTitleZh: isRlt
         ? pick(language, '1. 放射性药物与肾保护措施或螯合剂的相互作用（非 CYP 途径）', '1. Radiopharmaceutical interactions with renal protection and chelation (non-CYP pathways)')
@@ -2145,8 +2240,8 @@ export function getStage6ModalityPillarCopy(asset: CampaignAsset, language: Lang
       },
       {
         id: 'PBPK_WAIVER_ONLY',
-        label: pick(language, '仅提交体外数据 + 纯 PBPK 仿真申请豁免全部临床 DDI 试验', 'Request a waiver of all clinical DDI studies using in vitro data and PBPK alone'),
-        desc: pick(language, '仅凭 PBPK 需要充分论证。本情景将 fm ≥0.45 视为主要代谢途径贡献较高，此时缺少临床数据会导致申请被拒。', 'A PBPK-only approach needs justification. In this scenario, fm ≥0.45 denotes a substantial metabolic contribution and the request fails without clinical data.'),
+        label: pick(language, '用体外数据与 PBPK 分析申请免做该途径的强抑制剂临床研究，另行评估诱导作用', 'Use in vitro data and PBPK to request a waiver of a strong-inhibitor study for this pathway. Assess induction separately.'),
+        desc: pick(language, '本模拟在 0.10 ≤ fm < 0.45 时要求模型可信度高、PK 评审通过，并假定 PBPK 已针对该用途验证。fm ≥ 0.45 时需临床数据。这些分界仅用于教学。', 'For 0.10 ≤ fm < 0.45, the simulation requires high model credibility and a successful PK review and assumes PBPK verification for this use. It requires clinical data at fm ≥ 0.45. These cutoffs are teaching assumptions.'),
       },
       {
         id: 'DEFER_TO_PMR',
@@ -2647,7 +2742,7 @@ export function evaluateStage6ClinPharm(
 ): Stage6Outcome {
   const { physics } = asset;
   const highFm = physics.fmMajorPathway >= 0.45;
-  const isPureBiologic = physics.fmMajorPathway < 0.1;
+  const lowFm = physics.fmMajorPathway < 0.1;
   const lowHerg = physics.hergMarginRatio < 25;
   const modelTier = evidence?.middCredibilityTier ?? 'MODERATE';
   const insufficientModel = modelTier === 'LOW_DEFICIENT' || evidence?.popPkEvidence === 'UNAVAILABLE';
@@ -2675,8 +2770,8 @@ export function evaluateStage6ClinPharm(
     notes.push(pick(language, '本次模拟中，模型可信度评分较高，按规则节省 220 万美元和 1.5 个月。', 'A high model credibility rating saves $2.2M and 1.5 months under the rules of this simulation.'));
   }
 
-  // 1. DDI (True modality + fm threshold branching: over-testing pure biologics wastes time/budget!)
-  if (isPureBiologic) {
+  // 1. DDI. The fm cutoffs and credits are exercise rules, not ICH M12 criteria.
+  if (lowFm) {
     if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY') {
       regDelta += 10;
       budget -= 1.8;
@@ -2704,6 +2799,16 @@ export function evaluateStage6ClinPharm(
       pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: pick(language, '豁免依据不足', 'Insufficient waiver rationale'), count: 1 });
       unanchoredWaiverRejected = true;
       notes.push(pick(language, '本情景中 fm 较高，仅凭 PBPK 外推不足以支持豁免，增加一项上市后研究要求。', 'With high fm in this scenario, PBPK alone did not support a waiver. The simulation adds one PMR.'));
+    } else if (dec.ddiStrategy === 'PBPK_WAIVER_ONLY') {
+      if (modelTier === 'ICH_M15_HIGH' && evidence?.popPkEvidence === 'REVIEWED') {
+        regDelta += 5;
+        notes.push(pick(language, '本模拟在 0.10 ≤ fm < 0.45 时假定 PBPK 已针对该用途验证。结合体外证据，支持免做该途径的强抑制剂临床研究。其他相互作用仍需评估。', 'For 0.10 ≤ fm < 0.45, this exercise assumes PBPK verification for the intended use. Together with in vitro evidence this supports waiving the strong-inhibitor study for this pathway. Assess other interactions separately.'));
+      } else {
+        regDelta -= 6;
+        unanchoredWaiverRejected = true;
+        pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: pick(language, 'PBPK 豁免的模型依据不足', 'Insufficient model support for the PBPK waiver'), count: 1 });
+        notes.push(pick(language, '本模拟中 0.10 ≤ fm < 0.45，模型或 PK 评审证据不足以支持基于 PBPK 免做强抑制剂研究，增加一项上市后研究要求。', 'For 0.10 ≤ fm < 0.45, model or PK review evidence is insufficient for a PBPK waiver of the strong-inhibitor study. The simulation adds one PMR.'));
+      }
     } else {
       regDelta -= 16;
       pmrEvents.push({ source: 'Stage 6 / DDI', reasonZh: pick(language, '推迟核心相互作用评估', 'Key interaction assessment deferred'), count: 2 });

@@ -56,7 +56,7 @@ npm ci
 npm run dev
 ```
 
-如需在本地构建并检查课程，可在 Python 3.12 虚拟环境中运行以下命令。检查包括 Python 与 TypeScript 之间的 93 项数值对照。
+如需在本地构建并检查课程，可在 Python 3.12 虚拟环境中运行以下命令。检查包括 Python 与 TypeScript 之间的 98 项数值对照。
 
 ```bash
 python3 -m pip install --only-binary=:all: -r scripts/requirements-c52.txt

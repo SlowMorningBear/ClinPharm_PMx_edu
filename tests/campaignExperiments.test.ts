@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { referencePoint } from './campaignReference';
 import { ARCHETYPE_CATALOG, CAMPAIGN_STARTS, generateCampaignAsset, type CampaignStartStage } from '../web/src/engine/campaignEngine';
 import { initialCampaignDrafts, lockCampaignStage, runCampaign, type CampaignAction, type CampaignConfig } from '../web/src/engine/campaignRun';
 import { alternatives, comparePlans, cohortDays, doseSlope, blqThreshold, supplyGap,
@@ -108,8 +109,8 @@ it.each(ARCHETYPE_CATALOG)('matches the displayed PK, residual and exposure–re
       p.humanF_ffp * a * (-Math.expm1((k - a) * t)) / (a - k);
     const base = Math.max(1, 1000 * d / p.humanV_L * Math.exp(-k * t) * absorption);
     expect(obs.predBase_ngMl).toBeCloseTo(base, 1);
-    const prediction = obs.predBase_ngMl * (p.doseUnit === 'mg/kg' ? obs.bodyWeight_kg / 70 : 1) / (obs.bodyWeight_kg / 70) ** 0.75 * (out.m3Required && t === last ? 1.084 : 1);
-    const residual = (obs.dv_ngMl - prediction) / Math.max(1, 0.28 * prediction);
+    const { pred, residual } = referencePoint(p, obs, { weight: true, bias: out.m3Required && t === last ? 1.084 : 1 });
+    expect(out.updatedScatter[i].predUpdated_ngMl).toBeCloseTo(pred, 1);
     expect(out.updatedScatter[i].cwresUpdated).toBeCloseTo(residual, 2);
   }
   const span = 1.645 * Math.hypot(0.14, out.omegaClPct / 100);

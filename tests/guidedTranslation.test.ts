@@ -89,7 +89,7 @@ function readCards(type: SimulatorType, values: Settings): Numbers {
       const r = evaluateFihStartingDose({
         modalityMode: p.modalityMode, toxSpecies: p.toxSpecies, noaelOrStd10_mgKg: p.noael,
         safetyFactor: p.sf, humanEc20_nM: p.ec20, humanVsToxAffinityRatio: p.affinityRatio,
-        predHumanCl_Lhr: p.clLhr, mw_Da: p.mwDa,
+        predHumanCl_Lhr: p.clLhr, v1_L: p.v1L, mw_Da: p.mwDa,
       });
       return { hed: r.hed_mg, mrsd: r.noaelMrsd_mg, s9: r.ichS9Dose_mg,
         mabel: r.mabelDose_mg, fold: r.noaelToMabelFold };
@@ -117,7 +117,7 @@ const labels: Record<string, string> = {
   emaxEffect: '效应尺度', ed50: '设定 ED50', targetDelta: '临床相关阈值', residualSd: '终点残差标准差',
   nPerArm: '每剂量臂样本量', absorptionHalfLife_days: '储库慢释放半衰期', eliminationHalfLife_days: '真实系统消除',
   noael: '动物 NOAEL', sf: '安全系数 SF', ec20: '人源体外 MABEL EC20',
-  affinityRatio: '亲和力敏化比', clLhr: '预测人清除率', mwDa: '分子量 MW',
+  affinityRatio: '亲和力敏化比', v1L: '中央室容积', clLhr: '预测人清除率', mwDa: '分子量 MW',
 };
 const buttons: Record<string, string> = {
   EMAX: '经典 Emax', DOG: '比格犬', TWO_FOLD_STANDARD: '剂量逐次加倍',
@@ -180,11 +180,11 @@ const plans: Record<string, [Reading[], Reading[]]> = {
   ],
   C87: [
     [[{}, 'mabel mrsd'], [{sf: 60}, 'mrsd mabel']],
-    [[{sf: 60, ec20: 1.7, affinityRatio: 8, clLhr: 0.05}, 'mabel fold'], [{sf: 60, ec20: 0.5, affinityRatio: 8, clLhr: 0.05}, 'mabel fold']],
+    [[{sf: 60, ec20: 1.7, affinityRatio: 8, v1L: 3}, 'mabel fold'], [{sf: 60, ec20: 0.5, affinityRatio: 8, v1L: 3}, 'mabel fold']],
   ],
   C89: [
     [[{}, 'mrsd mabel'], [{noael: 50}, 'mrsd mabel']],
-    [[{}, 'mabel'], 0.012 * 24, [{clLhr: 0.014}, 'mabel'], [{clLhr: 0.014, ec20: 0.8}, 'mabel']],
+    [[{}, 'mabel'], 3 * 1000, [{v1L: 3.5}, 'mabel'], [{v1L: 3.5, ec20: 0.8}, 'mabel']],
   ],
   C98: [
     [[{noael: 3, sf: 10, ec20: 15, affinityRatio: 1, clLhr: 5}, 'hed mrsd mabel']],
@@ -368,9 +368,9 @@ it('independently checks scale, exposure and fixed-interval units for the nine s
     const n = (k: string) => Number(p[k]);
     const c = readCards(type, p);
     if (type === 'fih_starting_dose_translator') {
-      // nM -> mol/L -> g/L -> mg/L, then multiply by the volume cleared in one day.
-      const mgL = n('ec20') * 1e-9 * n('mwDa') * 1000 / n('affinityRatio');
-      expect(c.mabel).toBeCloseTo(mgL * n('clLhr') * 24, 6);
+      // nM -> mol/L -> g/L -> mg/L, then use central volume or volume cleared in a day.
+      const mgL = n('ec20') * 1e-9 * n('mwDa') * 1000;
+      expect(c.mabel).toBeCloseTo(mgL * (p.modalityMode === 'HIGH_RISK_BIOLOGIC' ? n('v1L') : n('clLhr') * 24), 6);
       const km = p.toxSpecies === 'RAT' ? 6 : 12;
       expect(c.mrsd).toBeCloseTo(n('noael') * km / 37 * 60 / n('sf'), 3);
     } else if (type === 'food_formulation_rba') {

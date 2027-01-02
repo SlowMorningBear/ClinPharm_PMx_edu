@@ -28,7 +28,7 @@
     "Pre-IND / FIH"
   ],
   "scenarioProvenance": "ILLUSTRATIVE_COMPOSITE_SCENARIO",
-  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板按 EC20、清除率和 24 小时作情景换算，未计算 CRA、输注峰值或占有率。原案用中心容积另算。",
+  "scenarioDisclaimerZh": "本案为虚构的项目决策练习。来信、团队提案和工作模板中的数值需要复核，不能视为审评结论或用药建议。面板用人源 EC20 和中央室容积 V₁ 估算静脉推注初始量。原案另用细胞因子释放试验（CRA）的 EC10 和受体占有率。不能混用这些终点。",
   "learningObjectivesZh": [
     "比较不同人源测定中交联条件及供体变异，核实游离药浓度与功能终点。",
     "根据独立估计的浓度和 KD 复算受体占有率，解释为何 10% 占有率与 CRA EC10 对应的剂量相差九倍。",
@@ -164,7 +164,7 @@
           "checks": [
             {
               "labelZh": "预设 MABEL",
-              "value": 0.00018,
+              "value": 0.0225,
               "tolerance": 5e-07,
               "unit": "mg"
             },
@@ -182,25 +182,25 @@
             },
             {
               "labelZh": "SF 60 的 MABEL",
-              "value": 0.00018,
+              "value": 0.0225,
               "tolerance": 5e-07,
               "unit": "mg"
             }
           ],
           "rubricZh": [
-            "将 0.00018 mg 换为 0.18 µg，说明为何不能把微克的数值直接填入毫克栏。",
+            "将 0.0225 mg 换算为 22.5 µg。说明为何不能把微克数值直接填入毫克栏。",
             "SF 改变了毒理换算，未改变 EC20 的实验来源。"
           ]
         }
       },
       {
         "title": "实验 2 · 人源响应读数变化会怎样传播？",
-        "instructionZh": "载入本案参数。沿用食蟹猴与高风险激动生物药。改 SF 为 60、敏化比为 8、CL 为 0.05 L/h。把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。",
+        "instructionZh": "载入本案参数。沿用食蟹猴和高风险生物药模式。设 SF 为 60、敏化比为 8、中央室容积 V₁ 为 3 L。把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。",
         "takeawayZh": "若 EC20 来自两种不同的呈递条件，还需确认终点能否比较。仅凭这两个数不能代替全血或固相功能证据。",
         "task": {
           "id": "C87-E2",
           "simulatorType": "fih_starting_dose_translator",
-          "startZh": "载入本案参数。沿用食蟹猴与高风险激动生物药。改 SF 为 60、敏化比为 8、CL 为 0.05 L/h。",
+          "startZh": "载入本案参数。沿用食蟹猴和高风险生物药模式。设 SF 为 60、敏化比为 8、中央室容积 V₁ 为 3 L。",
           "stepsZh": [
             "把「人源体外 MABEL EC20」设为 1.70 nM，读出药理 MABEL 与 MRSD/MABEL。",
             "只把 EC20 改为 0.50 nM，再记录这两项。试着用两次 EC20 的比解释变化。"
@@ -208,25 +208,25 @@
           "checks": [
             {
               "labelZh": "1.70 nM 的药理量",
-              "value": 0.03825,
+              "value": 0.765,
               "tolerance": 5e-07,
               "unit": "mg"
             },
             {
               "labelZh": "1.70 nM 的 MRSD/MABEL",
-              "value": 254.372,
+              "value": 12.7186,
               "tolerance": 0.05,
               "unit": "×"
             },
             {
               "labelZh": "0.50 nM 的药理量",
-              "value": 0.01125,
+              "value": 0.225,
               "tolerance": 5e-07,
               "unit": "mg"
             },
             {
               "labelZh": "0.50 nM 的 MRSD/MABEL",
-              "value": 864.865,
+              "value": 43.2432,
               "tolerance": 0.05,
               "unit": "×"
             }
@@ -266,7 +266,7 @@
     ],
     "simulatorPreset": {
       "labelZh": "AGN-401 · 免疫激动抗体的药理与毒理量级比较",
-      "targetHintZh": "面板按 EC20、清除率和 24 小时作情景换算，未计算 CRA、输注峰值或占有率。原案用中心容积另算。",
+      "targetHintZh": "面板用人源 EC20 和中央室容积 V₁ 估算静脉推注初始量。原案另用细胞因子释放试验（CRA）的 EC10 和受体占有率。不能混用这些终点。",
       "params": {
         "modalityMode": "HIGH_RISK_BIOLOGIC",
         "toxSpecies": "CYNO",
@@ -275,7 +275,8 @@
         "ec20": 0.05,
         "affinityRatio": 15.0,
         "clLhr": 0.015,
-        "mwDa": 150000
+        "mwDa": 150000,
+        "v1L": 3
       }
     }
   },

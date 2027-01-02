@@ -162,10 +162,10 @@ const CampaignSession: React.FC<{
   const t = useText();
   const language = useLanguage();
   const confounders: Record<string, string> = {
-    FORMULATION_SHIFT: t('商业剂型/工艺批切换引起 F_rel 相对生物利用度偏移', 'Commercial formulation or process change shifts relative bioavailability (Frel)'),
+    FORMULATION_SHIFT: t('剂型或工艺批切换改变有效输入量', 'Formulation or process change shifts the effective dose input'),
     FOOD_EFFECT_FED: t('临床站点改为餐后服药引发强正食物效应', 'Dosing after meals at the site causes a strong positive food effect'),
-    METABOLIC_OR_ADA_CL_SHIFT: t('CYP3A4 抑制 / UGT1A1 弱代谢 / 高滴度 ADA 引发清除率偏移', 'CYP3A4 inhibition, poor UGT1A1 metabolism or high ADA titers alter clearance'),
-    WEIGHT_OR_RENAL_CL_SHIFT: t('显著体重/肾功能（中度肾损或 ICU ARC）改变清除率', 'Body weight or renal function (moderate impairment or ICU ARC) affects clearance'),
+    METABOLIC_OR_ADA_CL_SHIFT: t('CYP3A4 抑制、UGT1A1 弱代谢者表型或高滴度 ADA 引发清除率偏移', 'CYP3A4 inhibition, a UGT1A1 poor metabolizer phenotype or high ADA titers alter clearance'),
+    WEIGHT_OR_RENAL_CL_SHIFT: t('校正体重后仍与肾功能分层（中度肾损或 ICU ARC）相关的清除率差异', 'Clearance differences associated with renal function (moderate impairment or ICU ARC) after weight adjustment'),
     BIOANALYTICAL_ASSAY_DRIFT: t('未交叉验证的区域 CRO 生物分析实验室系统测定偏倚', 'Systematic assay bias at a regional CRO laboratory without cross-validation'),
     NONLINEAR_SAT_OR_TMDD: t('低剂量 TMDD 靶点介导非线性清除/高剂量饱和', 'Nonlinear target-mediated clearance at low doses and saturation at high doses'),
   };
@@ -186,6 +186,7 @@ const CampaignSession: React.FC<{
     stage6: s6Out, stage7: s7Out, uspiAudit: uspiOut, portfolioOutcome: portfolioOut,
     stage7Irs, uspiClauses, evidenceState, hud, scorecard: finalScorecard,
   } = useMemo(() => runCampaign(config, actions, language), [config, actions, language]);
+  const dosimetry = asset.glpToxTable[0]?.kind === 'dosimetry';
 
   const defaults = () => initialCampaignDrafts(portfolioMode, asset.physics.fmMajorPathway);
   const [draft, setDraft] = useState<CampaignDrafts>(defaults);
@@ -553,7 +554,7 @@ const CampaignSession: React.FC<{
                   <div className="space-y-1">
                     <p>{t('引擎', 'Engine')} {importedReplay.engineVersion} {t('已按顺序重演', 'verified')} {importedReplay.actions.length} {t('个阶段，结果一致。导入不会新增战绩。', 'stages in order. Results match. Importing adds no new result.')}</p>
                     {importedReplay.engineVersion !== CAMPAIGN_ENGINE_VERSION && <p>
-                      {t('原成绩按历史版本核验。新版的采样和不确定性规则已更新，同一种子重新开局的结果可能不同。', 'Scores use the original rules. Updated sampling and uncertainty calculations can change results in a new run with the same seed.')}
+                      {t('原成绩按历史版本核验。新版按采样时间重新计算浓度，并将体重和肾功能分开评估。同一种子重新开局的结果可能不同。', 'Scores use the original rules. The new model recalculates concentrations at each sample time and evaluates weight and renal function separately. A new run with the same seed may give different results.')}
                     </p>}
                     <p>{importedReplay.difficulty} · {importedReplay.startStage} · {importedReplay.portfolioMode ? t('组合模式', 'Portfolio mode') : t('单管线', 'Single program')}</p>
                     <ReplaySteps key={importedReplay.exportedAt} replay={importedReplay} />
@@ -740,21 +741,23 @@ const CampaignSession: React.FC<{
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-sm font-bold text-slate-900">
-                {t('1B. 单次给药毒代动力学（TK）· 总 AUC₀–∞ 与游离 AUC₀–∞（µg·h/mL）。倍数 s 与毒性分级为预设值。', '1B. Single-dose toxicokinetics · Total and unbound AUC₀–∞ (µg·h/mL). Multipliers s and toxicity grades are preset.')}
+                {dosimetry
+                  ? t('1B. Ac-225 单次给药活度与器官加权吸收剂量 Gy(RBE)', '1B. Single-dose Ac-225 activity and RBE-weighted organ doses in Gy(RBE)')
+                  : t('1B. 单次给药毒代动力学（TK）· 总 AUC₀–∞ 与游离 AUC₀–∞（µg·h/mL）。倍数 s 与毒性分级为预设值。', '1B. Single-dose toxicokinetics · Total and unbound AUC₀–∞ (µg·h/mL). Multipliers s and toxicity grades are preset.')}
               </h2>
-              {asset.physics.doseUnit === 'MBq' && <p className="mt-1 text-xs text-slate-600">
-                {t('本表仅演示非放射性载体的质量剂量。MBq 表示活度，器官吸收剂量需另做剂量学评估。', 'This table models the mass of a nonradioactive carrier only. MBq measures activity. Organ absorbed dose requires separate dosimetry.')}
+              {dosimetry && <p className="mt-1 text-xs text-slate-600">
+                {t('本表采用虚拟大鼠剂量学系数及预设毒性分级。每个器官的吸收剂量（Gy）乘以假定的 RBE 5 得到加权值。不能据此推断人体耐受剂量。', 'The exercise uses simulated rat dosimetry coefficients and preset toxicity grades. Multiply each organ’s absorbed dose in Gy by an assumed RBE of 5. These values cannot establish human tolerance.')}
               </p>}
               <div className="mt-3 overflow-x-auto" role="region" tabIndex={0}
-                aria-label={t('模拟毒代动力学数据，可横向滚动', 'Simulated toxicokinetics, scroll horizontally')}>
+                aria-label={dosimetry ? t('模拟器官剂量学数据，可横向滚动', 'Simulated organ dosimetry, scroll horizontally') : t('模拟毒代动力学数据，可横向滚动', 'Simulated toxicokinetics, scroll horizontally')}>
                 <table className="w-full min-w-[36rem] text-left text-xs [overflow-wrap:normal]">
                   <thead className="border-b border-slate-200 bg-slate-50 text-[11px] text-slate-500">
                     <tr>
                       <th className="px-2 py-1.5">{t('物种', 'Species')}</th>
-                      <th className="px-2 py-1.5">mg/kg</th>
-                      <th className="px-2 py-1.5">s</th>
-                      <th className="px-2 py-1.5">AUC₀–∞</th>
-                      <th className="px-2 py-1.5">{t('游离 AUC₀–∞', 'Unbound AUC₀–∞')}</th>
+                      <th className="px-2 py-1.5">{dosimetry ? 'kBq/kg' : 'mg/kg'}</th>
+                      <th className="px-2 py-1.5">{dosimetry ? t('肾脏', 'Kidneys') : 's'}</th>
+                      <th className="px-2 py-1.5">{dosimetry ? t('红骨髓', 'Red marrow') : 'AUC₀–∞'}</th>
+                      <th className="px-2 py-1.5">{dosimetry ? t('唾液腺', 'Salivary glands') : t('游离 AUC₀–∞', 'Unbound AUC₀–∞')}</th>
                       <th className="px-2 py-1.5">{t('分级', 'Grade')}</th>
                       <th className="px-2 py-1.5">{t('关键发现', 'Key findings')}</th>
                     </tr>
@@ -763,10 +766,10 @@ const CampaignSession: React.FC<{
                     {asset.glpToxTable.map((row, idx) => (
                       <tr key={idx}>
                         <td className="px-2 py-1.5 font-semibold text-slate-800">{t(speciesZh[row.species] ?? row.species, row.species)}</td>
-                        <td className="px-2 py-1.5 font-mono">{row.dose_mgKg}</td>
-                        <td className="px-2 py-1.5 font-mono">{row.exposureMultiplier}</td>
-                        <td className="px-2 py-1.5 font-mono">{row.aucInfinity_ugHrMl}</td>
-                        <td className="px-2 py-1.5 font-mono">{row.unboundAuc_ugHrMl}</td>
+                        {(row.kind === 'dosimetry'
+                          ? [row.activity_kBqKg, row.kidney_GyRbe, row.redMarrow_GyRbe, row.salivary_GyRbe]
+                          : [row.dose_mgKg, row.exposureMultiplier, row.aucInfinity_ugHrMl, row.unboundAuc_ugHrMl]
+                        ).map((value, i) => <td key={i} className="px-2 py-1.5 font-mono">{value}</td>)}
                         <td className="px-2 py-1.5">
                           <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${row.classification === 'NOAEL' ? 'bg-emerald-50 text-emerald-700' : row.classification === 'TOXIC' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700'}`}>
                             {row.classification}
@@ -784,7 +787,7 @@ const CampaignSession: React.FC<{
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5 space-y-4">
             <h2 className="text-sm font-bold text-slate-900">{t('1C. IND 申请与首次人体试验决策', '1C. IND and first-in-human decisions')}</h2>
             <p className="text-xs leading-relaxed text-slate-600">
-              {t('候选数值来自本局隐藏目标值、固定倍率和下限。表中 PK 与 TK 数据仅提供情景背景，未用于反推这些候选值。', 'These options use hidden targets, fixed multiples and lower limits. The PK and TK tables provide context only. They do not determine the dose options.')}
+              {t('候选数值来自本局隐藏目标值、固定倍率和下限。动物数据仅提供情景背景，未用于反推这些候选值。', 'These options use hidden targets, fixed multiples and lower limits. The animal data provide context only. They do not determine the dose options.')}
             </p>
             <DecisionGroup
               disabled={!!s1Out}
@@ -958,7 +961,7 @@ const CampaignSession: React.FC<{
                   {t('模拟 ω_CL', 'Simulated ω_CL')} <span className="text-indigo-700">{liveS3.omegaClPct}%</span>
                 </span>
                 <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold">
-                  {t('B/C 标准化残差均值', 'Mean standardized residuals in B/C')}{' '}
+                  {t('B/C 标准化对数残差均值', 'Mean standardized log residuals in B/C')}{' '}
                   <span className={Math.abs(liveS3.cohortBMeanCwres) < 0.45 && Math.abs(liveS3.cohortCMeanCwres) < 0.45 ? 'text-emerald-700' : 'text-rose-700'}>
                     {liveS3.cohortBMeanCwres} / {liveS3.cohortCMeanCwres}
                   </span>
@@ -999,11 +1002,11 @@ const CampaignSession: React.FC<{
                   </div>
                   {(
                     [
-                      { key: 'includeWtAllometry', label: t('体重异速缩放 (WT/70)^0.75 on CL', 'Allometric weight scaling (WT/70)^0.75 on CL') },
-                      { key: 'includeFormulationF1', label: t('剂型/工艺批相对生物利用度 (FORM on F1)', 'Relative bioavailability by formulation/batch (FORM on F1)') },
-                      { key: 'includeFoodF1', label: t('进餐状态食物效应 (FOOD on F1/Ka)', 'Food effect (FOOD on F1/Ka)') },
-                      { key: 'includeMetabolicOrAdaCl', label: t('代谢抑制 / UGT1A1 PGx / 高滴度 ADA on CL', 'Metabolic inhibition, UGT1A1 PGx or high ADA titers on CL') },
-                      { key: 'includeRenalOrWeightCl', label: t('肾功能 (eGFR/ARC) / 极端低体重 on CL', 'Renal function (eGFR/ARC) or very low body weight on CL') },
+                      { key: 'includeWtAllometry', label: t('体重异速缩放（CL ∝ WT^0.75，V ∝ WT）', 'Weight scaling (CL ∝ WT^0.75, V ∝ WT)') },
+                      { key: 'includeFormulationF1', label: t('剂型或工艺批对有效输入量的影响', 'Effect of formulation or batch on dose input') },
+                      { key: 'includeFoodF1', label: t('进餐对生物利用度的影响（FOOD on F1）', 'Food effect on bioavailability (FOOD on F1)') },
+                      { key: 'includeMetabolicOrAdaCl', label: t('代谢抑制、UGT1A1 基因型、高滴度 ADA 或 TMDD 对 CL 的影响', 'Effect of metabolic inhibition, UGT1A1 genotype, high ADA titers or TMDD on CL') },
+                      { key: 'includeRenalOrWeightCl', label: t('按肾功能（eGFR 或 ARC）分层的 CL 差异', 'CL differences by renal function (eGFR or ARC)') },
                       { key: 'includeCroAssayOffset', label: t('区域 CRO 生物分析跨实验室校准偏倚修正', 'Cross-lab calibration for regional CRO assay bias') },
                     ] as Array<{ key: Exclude<keyof PopPkModelSpec, 'estimationMethod'>; label: string }>
                   ).map((item) => (
@@ -1071,7 +1074,7 @@ const CampaignSession: React.FC<{
                   <details>
                     <summary className="cursor-pointer font-semibold">{t('这些数字如何产生？', 'How are these metrics calculated?')}</summary>
                     <p>{t('两种情景都保留所有记录。高 BLQ 时，M1 将末次预测值上调 8.4%，M3 从目标函数代理值扣减 11.4。扣减不保证最终目标函数更低。此处未拟合删失数据。', 'Both scenarios retain every record. At high BLQ rates, M1 raises the final prediction by 8.4% and M3 subtracts 11.4 from the objective function proxy. The offset does not guarantee a lower objective. No censored model is fitted.')}</p>
-                    <p>{t('残差为观测减预测后除以 max(0.28 × 预测值, 1)。目标函数汇总残差平方与对数方差项，每个冗余参数加 3.8。ΔOFV 为当前值减基线值。', 'Residuals equal (observed − predicted) / max(0.28 × predicted, 1). The objective sums squared residuals and log variance terms, adding 3.8 per redundant parameter. ΔOFV equals the current value minus baseline.')}</p>
+                    <p>{t('每个采样时点重新计算浓度。将 ln(观测值 / 预测值) 除以该时点的近似对数标准差，得到教学用标准化残差。目标函数汇总残差平方与对数方差项，每个冗余参数加 3.8。ΔOFV 为当前值减基线值。', 'Recalculate concentration at each sample time. The standardized residual for teaching is ln(observed / predicted) divided by the approximate log SD at that time. The objective sums squared residuals and log variance terms, adding 3.8 per redundant parameter. ΔOFV equals the current value minus baseline.')}</p>
                     <p>{t('ω、κ 与收缩率按选项、冗余参数数目及前序情景模拟。覆盖率按每条预测的模拟区间计数，图中曲线围绕各时点的中位预测绘制。', 'Choices, redundant parameter count and earlier stages determine simulated ω, κ and shrinkage. Coverage counts observations in their simulated intervals. The chart shows bands around median predictions by time.')}</p>
                   </details>
                 </div>
@@ -1089,7 +1092,7 @@ const CampaignSession: React.FC<{
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-400">{t('标准化残差均值 / SD', 'Standardized residual mean / SD')}</div>
+                    <div className="text-[10px] text-slate-400">{t('标准化对数残差均值 / SD', 'Standardized log residual mean / SD')}</div>
                     <div className={`font-mono text-xs font-bold ${Math.abs(liveS3.residualMean) < 0.3 ? 'text-emerald-400' : 'text-amber-300'}`}>
                       {liveS3.residualMean} / {liveS3.residualSd}
                     </div>
@@ -1123,14 +1126,14 @@ const CampaignSession: React.FC<{
               <div className="space-y-4 lg:col-span-7">
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="mb-1 text-xs font-semibold text-slate-700">
-                    {t('图 1 · 标准化残差随时间变化（蓝=A，红=B，紫=C）', 'Figure 1 · Standardized residuals over time (A blue, B red, C purple)')}
+                    {t('图 1 · 教学用标准化对数残差随时间变化（蓝=A，红=B，紫=C）', 'Figure 1 · Standardized log residuals over time for teaching (A blue, B red, C purple)')}
                   </div>
                   <div className="h-52 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <ScatterChart margin={{ top: 8, right: 16, bottom: 8, left: 4 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis type="number" dataKey="time_hr" name={t('时间', 'Time')} unit="h" fontSize={10} />
-                        <YAxis type="number" dataKey="cwresUpdated" name={t('标准化残差', 'Standardized residual')} domain={[-4, 5]} fontSize={10} />
+                        <YAxis type="number" dataKey="cwresUpdated" name={t('标准化对数残差', 'Standardized log residual')} domain={[-4, 5]} fontSize={10} />
                         <ZAxis range={[20, 20]} />
                         <Tooltip cursor={{ strokeDasharray: '3 3' }} />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
@@ -1823,6 +1826,9 @@ const CampaignSession: React.FC<{
               <RevealRow label={t('SAD/MAD 生成参数 β', 'SAD/MAD exponent β')} value={`β = ${asset.physics.dosePropBetaTrue}`} />
               <RevealRow label={t('Stage 3 Cohort B 隐藏真因', 'Stage 3 · Hidden factor in cohort B')} value={`${confounders[asset.physics.cohortBConfounder]} (${asset.physics.cohortBMagnitude}×)`} />
               <RevealRow label={t('Stage 3 Cohort C 隐藏真因', 'Stage 3 · Hidden factor in cohort C')} value={`${confounders[asset.physics.cohortCConfounder]} (${asset.physics.cohortCMagnitude}×)`} />
+              <p className="text-xs text-slate-600">
+                {t('清除相关因素的倍数表示暴露比，计算浓度时用 CL 除以该倍数。肾功能分层的相关性不能单独证明药物经肾排泄。', 'For clearance effects the multiplier is an exposure ratio. Divide CL by it when predicting concentrations. An association with renal function alone cannot establish renal excretion.')}
+              </p>
               <RevealRow label={t('最优目标剂量 vs 你的选择', 'Target dose vs your choice')} value={t(`预设目标 ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · 你选择 ${s5Out?.selectedArm.doseLabel}`, `Target ${asset.physics.trueOptimalDose_mg} ${asset.physics.doseUnit} · Selected ${s5Out?.selectedArm.doseLabel}`)} />
               <RevealRow label={t('总耗时 / 经费 / PMR', 'Time / budget / PMRs')} value={t(`${finalScorecard.totalMonths} 月 · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} 项 PMR`, `${finalScorecard.totalMonths} mo · $${finalScorecard.totalBudgetM}M · ${finalScorecard.pmrCount} PMRs`)} />
 

@@ -2,7 +2,9 @@
 
 [English](double-review.md) · [文档首页](../README.zh-CN.md)
 
-两名评阅人可用这套中文离线工具独立评阅同一份作品。它接受[专题作业](assignments.zh-CN.md)的中英文正式作品 JSON，也支持教师自备题库。若只想核对基础课题目本身，请使用[基础课盲审工具](foundations-assessment.zh-CN.md)。
+两名评阅人可用这套离线工具独立评阅同一份作品。它接受[专题作业](assignments.zh-CN.md)的中英文正式作品 JSON，也支持教师自备题库。若只想核对基础课题目本身，请使用[基础课盲审工具](foundations-assessment.zh-CN.md)。
+
+下列 `npx tsx` 命令均用 `--lang zh` 生成简体中文材料。如需英文，改用 `--lang en` 或省略该参数。公开题面和评分要点随之切换，自备题库和学员作答保留原文。两种页面均沿用原有的中文 CSV 表头和选项编码，Python 汇总报告仍用中文。
 
 工具在本地处理文件，无法确认身份、同意的真实性、独立作答或此前是否见过题目。真实作品、题库、批次清单和评阅结果须保存在仓库外的受控位置，联系表另存。请勿上传到公开仓库或问题区。
 
@@ -11,8 +13,8 @@
 在仓库根目录运行 `npm ci`，使用 Node 24 和 Python 3.12。示例默认在仓库的上级目录写入新文件夹，拒绝覆盖。
 
 ```bash
-npx tsx scripts/prepare_assignment_review.ts --demo C105 --out ../demo-input
-npx tsx scripts/prepare_assignment_review.ts --input ../demo-input/batch.json --out ../demo-packet
+npx tsx scripts/prepare_assignment_review.ts --demo C105 --out ../demo-input --lang zh
+npx tsx scripts/prepare_assignment_review.ts --input ../demo-input/batch.json --out ../demo-packet --lang zh
 python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-first
 ```
 
@@ -23,7 +25,7 @@ python3 scripts/report_assignment_review.py ../demo-packet --out ../demo-first
 负责人将另行命制的题库保存在仓库外的 `bank.json`。顶层是按 `F01` 之类编号组织的对象，F 后接两或三位数字。每项含 `title`、`format`、`goal` 三个非空文本、正整数 `version`、`main` 和 `transfer`。两阶段的内部结构参照[作业数据](../../library/assignments/tasks.ts)。每题有题干 `brief`、至少两列且含一行以上数据的矩形 `table`（首行为不重复的文本列名）、四项互不重复的 `prompts` 和四项互不重复的 `reference`。四项按数据判断、定量推理、证据使用、决策沟通排列。迁移题的数据、问题和答案须分别区别于首测。只把数值换成相同文本仍视为重复。检查通过后仍需人工核查内容与难度。表头标清单位，缺失值使用明确的文字标记。修改题面或评分依据时增加题版并保留原文件。
 
 ```bash
-npx tsx scripts/export_worksheets.ts --bank ../bank.json --out ../handouts
+npx tsx scripts/export_worksheets.ts --bank ../bank.json --out ../handouts --lang zh
 ```
 
 - 生成的两个子目录各含每个编号的一份独立 HTML。外部作业和下载的 JSON 含同一份题版摘要，覆盖两个阶段的题面及评分依据。仅调换参考答案或更改其中一个阶段，也须重新出卷。首测只发 `main/` 中对应的 HTML，第 14 天另发 `transfer/` 中对应的 HTML。题库和评阅要点仅限负责人及相应评阅人。页面不含答案和另一阶段的题面，离线运行，不会自动保存或定时解锁。请由负责人安排发放时间并核实接触史。

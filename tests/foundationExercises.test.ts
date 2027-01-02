@@ -140,7 +140,7 @@ describe('Foundation tasks replayed from case presets', () => {
   it('C109-E1 compares cumulative toggles with a common baseline and the previous step', () => {
     const p = c109.act3Quantitative.simulatorPreset.params as PopPkGofInput;
     const html = controls(PopPkGofDiagnosticsSimulator, { ...p });
-    for (const option of ['二房室（双指数）', '比例误差与加和误差', 'ALAG / Transit', '$MIX 慢代谢亚群']) {
+    for (const option of ['二房室（双指数）', '比例误差与加和误差', 'ALAG / Transit', '$MIX 低清除率亚群']) {
       expect(html).toContain(option);
     }
     const changes: Partial<PopPkGofInput>[] = [
@@ -218,14 +218,15 @@ describe('Foundation tasks replayed from case presets', () => {
     verify(c112, 1, runs.flatMap(r => [r.totalAucRatio, r.unboundAucRatio]));
   });
 
-  it('C112-E2 only changes the severe HI unbound ratio among the four HI readings', () => {
+  it('C112-E2 only changes the severe HI total ratio among the four HI readings', () => {
     const p = c112.act3Quantitative.simulatorPreset.params;
     controls(OrganImpairmentSimulator, p, { '重度肝/肾损游离分数': [0.08, 0.05] });
     const [a, b] = [p, { ...p, fuImpaired: 0.05 }].map(input =>
       evaluateOrganImpairmentLabeling(input).rows.filter(r => r.group.includes(' HI ')));
-    expect(a.map(r => r.totalAucRatio)).toEqual(b.map(r => r.totalAucRatio));
+    expect(a.map(r => r.unboundAucRatio)).toEqual(b.map(r => r.unboundAucRatio));
+    expect(a[1].totalAucRatio).toBeLessThan(b[1].totalAucRatio);
     expect(b[0].unboundAucRatio).toBe(a[0].unboundAucRatio);
     expect(b[1].unboundAucRatio).toBe(b[1].totalAucRatio);
-    verify(c112, 2, [...a.flatMap(r => [r.totalAucRatio, r.unboundAucRatio]), ...b.map(r => r.unboundAucRatio)]);
+    verify(c112, 2, [...a.flatMap(r => [r.totalAucRatio, r.unboundAucRatio]), ...b.map(r => r.totalAucRatio)]);
   });
 });

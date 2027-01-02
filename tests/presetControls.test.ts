@@ -139,7 +139,7 @@ it('rejects off-grid values for every slider, including secondary tabs and optio
       }
     }
   }
-  expect(controls).toBe(178);
+  expect(controls).toBe(179);
 });
 
 it('keeps conditional days and dosing intervals consistent with the visible controls', () => {

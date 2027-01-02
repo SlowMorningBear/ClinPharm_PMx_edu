@@ -128,6 +128,7 @@ export const presetSchemas = {
     noael: onGrid(sliderDomains.fih_starting_dose_translator.noael),
     sf: onGrid(sliderDomains.fih_starting_dose_translator.sf),
     ec20: onGrid(sliderDomains.fih_starting_dose_translator.ec20),
+    v1L: onGrid(sliderDomains.fih_starting_dose_translator.v1L).optional(),
     affinityRatio: onGrid(sliderDomains.fih_starting_dose_translator.affinityRatio),
     clLhr: onGrid(sliderDomains.fih_starting_dose_translator.clLhr),
     mwDa: onGrid(sliderDomains.fih_starting_dose_translator.mwDa),

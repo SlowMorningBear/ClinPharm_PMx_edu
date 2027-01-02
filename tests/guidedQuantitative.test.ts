@@ -106,7 +106,7 @@ function replay({ id, act3Quantitative: act }: CaseModule): [number[], number[]]
         const fe = input().feRenal;
         const base = row('Severe RI');
         const changed = input({ fuImpaired: 0.04 });
-        return [[row('Moderate RI').totalAucRatio, row('Moderate HI').totalAucRatio, 1 / (fe * 0.45 + (1 - fe) * 0.5)],
+        return [[row('Moderate RI').unboundAucRatio, row('Moderate HI').unboundAucRatio, 1 / (fe * 0.45 + (1 - fe) * 0.5)],
           [base.totalAucRatio, base.unboundAucRatio, row('Severe RI', changed).unboundAucRatio, row('Severe HI', changed).unboundAucRatio]];
       }
       const low = input({ feRenal: 0.05 });

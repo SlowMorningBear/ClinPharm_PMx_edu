@@ -11,7 +11,7 @@ Use these two public, fictional scenarios in class. Allow one point each for loc
 
 ## Arrange an independent review of the questions
 
-The Chinese-language offline tool covers eight main decisions and 32 shorter decisions across C105–C112, with 128 options in total. To score learners’ written work, use [Offline distribution and double review](double-review.md).
+The offline tool covers eight main decisions and 32 shorter decisions across C105–C112, with 128 options in total. To score learners’ written work, use [Offline distribution and double review](double-review.md).
 
 From the repository root, install dependencies and generate a packet in a new directory under an existing parent. For classroom use, choose a separate seed for the batch and keep the files outside the repository in access-controlled storage. Shuffling cannot prevent prior exposure to public questions and answers.
 
@@ -20,18 +20,20 @@ npm ci
 npx tsx scripts/foundation_review.ts --out ../pmx-review-demo --seed demo
 ```
 
-Give each reviewer only their own folder, `reviewer-1` or `reviewer-2`. Both see the same shuffled questions and options with different reviewer codes. Keep `owner/key.json` private and consult it only after archiving both independent returns.
+The default is English (`--lang en`). Add `--lang zh` for Simplified Chinese. The language applies to the questions, options and form. Each language has its own packet ID, even with the same seed. The HTML form encodes choices automatically using the existing Chinese CSV headers and codes. The Python comparison report remains in Chinese.
+
+Give each reviewer only their own folder, `reviewer-1` or `reviewer-2`, from a single packet. Both see the same shuffled questions and options with different reviewer numbers. Keep `owner/key.json` private and consult it only after archiving both independent returns.
 
 ### Reviewers
 
-1. Open `review.html` locally and check the packet and reviewer codes. If local HTML is blocked, use `questions.md` and `review.csv`.
-2. Work independently without looking up the course. Select one option number or **待核** (needs review) if context is missing, several answers fit or none fits. Give your reasoning and indicate prior exposure. Use **补充说明** for alternative choices, ambiguities or suggested wording. Each text field allows 4,000 characters.
-3. Use **首个未完成** to find the first incomplete item. There is no autosave. Before leaving, choose **导出草稿** to save a JSON draft. Use **导入草稿** to resume with the same packet and reviewer code.
-4. After all 40 items, select **导出评阅表 CSV**. Check the codes and return only the downloaded CSV securely. If you must stop early, notify the organizer of missing responses instead of guessing.
+1. Open `review.html` locally and check the packet ID and reviewer number. If local HTML is blocked, follow the column instructions in `questions.md` and fill out `review.csv`.
+2. Work independently without looking up the course. Select one option number or **Needs review** if context is missing, several answers fit or none fits. Give your reasoning and indicate prior exposure. Use **Additional notes (optional)** for alternative choices, ambiguities or suggested wording. Each text field allows 4,000 characters.
+3. Use **First incomplete** to find the first unfinished item. There is no autosave. Before leaving, choose **Export draft** to save a JSON draft. Use **Import draft** to resume with the same packet and reviewer number.
+4. After all 40 items, select **Export review CSV**. Check the codes and return only the downloaded CSV securely. If you must stop early, notify the organizer of missing responses instead of guessing.
 
 ### Organizer
 
-Archive both returns, then place copies at `reviewer-1/review.csv` and `reviewer-2/review.csv`. Preserve UTF-8, headers and identifiers. For manual entry use one option number or `待核`. A blank choice counts as missing. Record prior exposure as `是` (yes), `否` (no) or `未知` (unknown). Keep the booklets, HTML pages and key intact.
+Archive both returns, then place copies at `reviewer-1/review.csv` and `reviewer-2/review.csv`. Preserve UTF-8, headers and identifiers. For manual entry copy the codes for **Needs review** and prior exposure from the first page of `questions.md`. A blank choice counts as missing. Keep the booklets, HTML pages and key intact.
 
 ```bash
 python3 scripts/compare_foundation_reviews.py ../pmx-review-demo

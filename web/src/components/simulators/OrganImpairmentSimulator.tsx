@@ -114,8 +114,8 @@ export const OrganImpairmentSimulator: React.FC = () => {
               model="organ_impairment_label"
               rows={[
                 {
-                  latex: String.raw`\begin{aligned}R_{\rm total}&=\frac{1}{\max(0.1, f_e r+(1-f_e)h)}\\R_u&=R_{\rm total}\,b,\quad q=\frac{f_{u,\rm impaired}}{f_{u,\rm normal}}\end{aligned}`,
-                  note: t(`原剂量 ${inp.standardDose_mg} mg 下，以正常组为参照。fₑ 为肾排泄比例，r 和 h 为肾、肝清除保留比例，b 为游离分数比。`, `At the original ${inp.standardDose_mg} mg dose, compare AUC with normal function. fₑ is the renal fraction, r and h are retained renal and hepatic clearance fractions, and b is the unbound fraction ratio.`),
+                  latex: String.raw`\begin{aligned}b&=f_{u,g}/f_{u,0},\quad q=f_{u,\rm severe}/f_{u,0}\\R_u&=\frac{1}{f_e r+(1-f_e)h}\\R_{\rm total}&=R_u/b\end{aligned}`,
+                  note: t(`原剂量 ${inp.standardDose_mg} mg 下，以正常组为参照。fₑ 为肾排泄比例，r、h 分别为肾、肝对游离药物的清除率保留比例。b 为该组与正常组的游离分数之比。`, `At the original ${inp.standardDose_mg} mg dose, compare AUC with normal function. fₑ is the renal fraction, r and h are the fractions of renal and hepatic clearance of unbound drug retained, and b is the group-to-reference ratio of unbound fractions.`),
                 },
                 {
                   latex: String.raw`\begin{array}{cccc} &r&h&b\\0&1&1&1\\R_1&0.72&1&1.05\\R_2&0.45&0.95&1.15\\R_3&0.22&0.88&q\\H_2&1&0.50&1.30\\H_3&0.95&0.25&q\end{array}`,
@@ -126,7 +126,7 @@ export const OrganImpairmentSimulator: React.FC = () => {
                   note: t('D₀ 为原剂量。依次尝试原剂量及其 75%、50%、25%（减量档四舍五入至 mg），保留首个匹配档。eGFR 单位为 mL/min/1.73 m²。', 'D₀ is the original dose. Try D₀, then 75%, 50% and 25% rounded to the nearest mg. Keep the first match. eGFR is in mL/min/1.73 m².'),
                 },
               ]}
-              scope={t('假设生物利用度不变且 AUC 与剂量成正比。游离分数变化不反馈至清除率。红线仅比较游离 AUC 比，图中未应用表格的剂量调整。', 'Bioavailability is fixed and AUC is dose proportional. Changes in protein binding do not feed back into clearance. The red line applies to unbound AUC ratios. Bars precede the dose adjustments in the table.')}
+              scope={t('假设肝提取率低、肾清除以滤过为主、生物利用度固定且动力学线性。单独升高游离分数会提高总清除率、降低总 AUC，游离 AUC 不变。高提取率或主动转运占主导时需另建模型。红线仅适用于调量前的游离 AUC 比。', 'Assume low hepatic extraction, renal filtration, fixed bioavailability and linear kinetics. Raising fu alone increases total clearance and lowers total AUC while unbound AUC stays constant. High extraction or dominant active transport requires a different model. The red line applies to unbound AUC before dose adjustment.')}
               example={t(`重度肾损害时，总 AUC 为正常组的 ${res.rows[3].totalAucRatio} 倍，游离 AUC 为 ${res.rows[3].unboundAucRatio} 倍，游离上限为 ${inp.safetyCeilingMultiplier} 倍。`, `With severe renal impairment, total AUC is ${res.rows[3].totalAucRatio}× normal and unbound AUC is ${res.rows[3].unboundAucRatio}× normal against a ceiling of ${inp.safetyCeilingMultiplier}×.`)}
             />
           </div>

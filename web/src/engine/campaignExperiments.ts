@@ -57,8 +57,10 @@ export function alternatives(action: CampaignAction, asset: CampaignAsset, langu
       const d = action.decision;
       const flags = {
         includeWtAllometry: t('体重异速缩放', 'Weight scaling'), includeFormulationF1: t('制剂', 'Formulation'),
-        includeFoodF1: t('食物', 'Food'), includeMetabolicOrAdaCl: t('代谢或 ADA', 'Metabolism or ADA'),
-        includeRenalOrWeightCl: t('肾功能或低体重', 'Renal function or low weight'),
+        includeFoodF1: t('食物', 'Food'), includeMetabolicOrAdaCl: t('代谢、ADA 或 TMDD', 'Metabolism, ADA or TMDD'),
+        includeRenalOrWeightCl: asset.archiveMode
+          ? t('肾功能或低体重', 'Renal function or low weight')
+          : t('肾功能（eGFR 或 ARC）', 'Renal function (eGFR or ARC)'),
         includeCroAssayOffset: t('实验室偏倚', 'Assay offset'),
       };
       for (const key of Object.keys(flags) as (keyof typeof flags)[]) {

@@ -1,6 +1,9 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import katex from 'katex';
+import { describe, expect, it, vi } from 'vitest';
+import { DiagnosticMath, ScalingMath } from '../web/src/components/CampaignMath';
+import type { PlotMathProps } from '../web/src/components/PlotMath';
 import { LanguageContext } from '../web/src/i18n';
 import { campaignDisplayText } from '../web/src/i18n/campaignLabels';
 import { CampaignSimulatorView } from '../web/src/pages/CampaignSimulatorView';
@@ -15,12 +18,41 @@ import {
 } from '../web/src/engine/campaignRun';
 import { dirtyDataLabs, evaluateDirtyDataLab, nonmemClinicCases } from '../web/src/engine/pmxClinicEngine';
 
+vi.mock('../web/src/components/PlotMath', () => ({
+  PlotMath: ({ example, scope, rows }: PlotMathProps) => {
+    for (const { latex } of rows) katex.renderToString(latex, { throwOnError: true, strict: 'ignore' });
+    return createElement('div', {}, example, scope, rows.map(row => row.note));
+  },
+}));
+
 const expectEnglish = (content: unknown) => {
   const text = JSON.stringify(content);
   expect(text.match(/.{0,24}[\p{Script=Han}。，：！、（）].{0,24}/gu)).toBeNull();
 };
 
 describe('Campaign and PMx Clinic localization', () => {
+  it.each(['ALPHA_RLT', 'TOPO1_ADC', 'ORAL_KINASE'] as const)('typesets current %s equations with matching units in both languages', archetype => {
+    const config: CampaignConfig = {
+      archetype, seed: 202604, difficulty: 'STANDARD', startStage: 'STAGE_3_POPPK_LAB', portfolioMode: false,
+    };
+    for (const value of ['en', 'zh'] as const) {
+      const { asset, stage3 } = runCampaign(config, [initialCampaignDrafts(false, 0)[3]], value);
+      const scaling = renderToStaticMarkup(createElement(LanguageContext.Provider, { value }, createElement(ScalingMath, { asset })));
+      const diagnostics = renderToStaticMarkup(createElement(LanguageContext.Provider, { value }, createElement(DiagnosticMath, { asset, out: stage3! })));
+      if (value === 'en') expectEnglish([scaling, diagnostics]);
+      if (archetype === 'ALPHA_RLT') {
+        expect(scaling).toContain('kBq/kg');
+        expect(scaling).toContain('Gy(RBE)');
+        expect(scaling).not.toMatch(/mg\/kg|µg·h\/mL/);
+      } else {
+        expect(scaling).toContain('µg·h/mL');
+        expect(scaling).not.toContain('Gy(RBE)');
+      }
+      expect(diagnostics).toContain(value === 'en' ? 'standardized log residuals' : '标准化对数残差');
+      expect(diagnostics).toContain(archetype === 'ALPHA_RLT' ? '1 Bq/mL' : '1 ng/mL');
+    }
+  });
+
   it('distinguishes ISR pairs from a rounded 67% threshold, including in embedded V5 report titles', () => {
     const asset = generateCampaignAsset('ORAL_KINASE', 202604);
     asset.physics.stage2EventId = 'BIOANALYTICAL_ISR_FAIL';

@@ -97,6 +97,7 @@ const definitions = {
     noael: { min: 0.5, max: 100, step: 0.5, unit: 'mg/kg' },
     sf: { min: 10, max: 100, step: 5, unit: '×' },
     ec20: { min: 0.05, max: 50, step: 0.05, unit: 'nM' },
+    v1L: { min: 1, max: 10, step: 0.1, unit: 'L' },
     affinityRatio: { min: 0.5, max: 25, step: 0.5, unit: '×' },
     clLhr: { min: 0.01, max: 60, step: 0.001, unit: 'L/hr' },
     mwDa: { min: 300, max: 150000, step: 10, unit: 'Da' },

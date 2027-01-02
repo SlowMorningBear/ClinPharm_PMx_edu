@@ -233,6 +233,22 @@ describe('ClinPharm_PMx_edu Wave 2 Quantitative Simulators (C07–C12)', () => {
     expect(res.falseNegativeRiskAtWeek12).toBe(true);
   });
 
+  it('keeps unbound AUC invariant to binding alone in a low-extraction model', () => {
+    const p = { standardDose_mg: 200, feRenal: 0.2, fuNormal: 0.05, fuImpaired: 0.1,
+      safetyCeilingMultiplier: 2, efficacyFloorMultiplier: 0.65 };
+    const fixed = evaluateOrganImpairmentLabeling({ ...p, fuImpaired: p.fuNormal }).rows;
+    const doubled = evaluateOrganImpairmentLabeling(p).rows;
+    expect(doubled.at(-1)).toMatchObject({ totalAucRatio: 1.28, unboundAucRatio: 2.56, recommendedDose_mg: 150 });
+    for (const i of [3, 5]) {
+      expect(doubled[i].totalAucRatio).toBeCloseTo(fixed[i].totalAucRatio / 2, 1);
+      expect(doubled[i].unboundAucRatio).toBe(fixed[i].unboundAucRatio);
+      expect(doubled[i].recommendedDose_mg).toBe(fixed[i].recommendedDose_mg);
+    }
+    for (const fuNormal of [0, 1.1, NaN]) {
+      expect(() => evaluateOrganImpairmentLabeling({ ...p, fuNormal })).toThrow(RangeError);
+    }
+  });
+
   it('distinguishes unbound vs total AUC increase in severe hepatic impairment for USPI dosing', () => {
     const res = evaluateOrganImpairmentLabeling({
       standardDose_mg: 200,
@@ -394,6 +410,20 @@ describe('ClinPharm_PMx_edu Waves 4–9 Quantitative Simulators (17–24)', () =
     expect(low.sinkDepleted).toBe(true);
     expect(high.targetOccupancyAtTroughPct).toBeGreaterThan(90);
     expect(high.effectiveClAtTrough_Lday).toBeLessThan(low.effectiveClAtTrough_Lday);
+  });
+
+  it.each([[18, 90], [36, 72], [24, 96], [12, 96]])('uses the last predose point through 96 h for Q%iH', (interval, time) => {
+    const input = { dose_mg: 160, dosingInterval_hr: interval, plasmaHalfLife_hr: 6,
+      targetResynthHalfLife_hr: 36, kinactOverKi_perHrNm: 0.015 };
+    const res = simulateCovalentTargetOccupancy(input);
+    expect(res.troughTime_hr).toBe(time);
+    expect(res.plasmaTrough_nM).toBeGreaterThan(0);
+    expect(res.steadyStateTroughOccupancyPct).toBeLessThan(100);
+    expect(res.series[time]).toMatchObject({ hour: time, freeConc_nM: res.plasmaTrough_nM,
+      targetOccupancyPct: res.steadyStateTroughOccupancyPct });
+    for (const dosingInterval_hr of [0, 97, NaN, 0.012]) {
+      expect(() => simulateCovalentTargetOccupancy({ ...input, dosingInterval_hr })).toThrow(RangeError);
+    }
   });
 
   it('maintains >80% covalent target occupancy at 24h trough despite 3-hr plasma half-life', () => {

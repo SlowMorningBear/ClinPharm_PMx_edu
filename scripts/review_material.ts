@@ -6,6 +6,7 @@ import { assignmentCatalog, goals, hasAssignment, type Assignment } from '../lib
 import { assignments } from '../library/assignments/tasks';
 import { assignmentSchema } from '../library/assignments/validate';
 import { displayTable, type Mode } from '../web/src/utils/assignmentWork';
+import { labels, type OfflineLanguage } from './offline_language';
 
 export type Material = Assignment & { id: string; title: string; format: string; goal: string };
 
@@ -14,19 +15,21 @@ const bankSchema = z.record(z.string().regex(/^F[0-9]{2,3}$/), assignmentSchema.
   title: text, format: text, goal: text,
 })).refine(bank => Object.keys(bank).length > 0);
 
-export function loadBank(file: string): Record<string, Material> {
+export function loadBank(file: string, lang: OfflineLanguage = 'zh'): Record<string, Material> {
   const result = bankSchema.safeParse(JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')));
-  if (!result.success) throw new Error('离线题库无效，请核对 F 编号、题版、表格、问题及评分依据。');
+  if (!result.success) throw new Error(labels(lang)('Invalid bank. Check F identifiers, versions, tables, prompts and scoring guides.',
+    '离线题库无效，请核对 F 编号、题版、表格、问题及评分依据。'));
   return Object.fromEntries(Object.entries(result.data).map(([id, data]) => [id, { id, ...data }]));
 }
 
-export function materialFor(id: string, bankFile?: string): Material {
+export function materialFor(id: string, bankFile?: string, lang: OfflineLanguage = 'zh'): Material {
+  const t = labels(lang);
   if (bankFile) {
-    const bank = loadBank(bankFile);
-    if (!Object.hasOwn(bank, id)) throw new Error('离线题库没有该题目');
+    const bank = loadBank(bankFile, lang);
+    if (!Object.hasOwn(bank, id)) throw new Error(t('Assignment missing from the private bank.', '离线题库没有该题目'));
     return bank[id];
   }
-  if (!hasAssignment(id)) throw new Error('未知作业，离线题请另指定 --bank');
+  if (!hasAssignment(id)) throw new Error(t('Unknown assignment. Supply --bank for private worksheets.', '未知作业，离线题请另指定 --bank'));
   const [title, format] = assignmentCatalog[id];
   return { ...assignments[id], id, title, format, goal: goals[id] };
 }

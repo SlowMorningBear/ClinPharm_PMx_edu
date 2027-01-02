@@ -1,17 +1,22 @@
 import type { CampaignAsset, CampaignEvidenceState, DoseArmSummary, Stage3PopPkOutcome } from '../engine/campaignEngine';
-import { PHASE3_RULES, STAGE3_RULES } from '../engine/campaignEngine';
+import { PHASE3_RULES, RAT_ALPHA_DOSIMETRY, STAGE3_RULES } from '../engine/campaignEngine';
 import { useText } from '../i18n';
 import { PlotMath } from './PlotMath';
 
 export function ScalingMath({ asset }: { asset: CampaignAsset }) {
   const t = useText();
   const fit = asset.allometricPrediction;
+  const rat = RAT_ALPHA_DOSIMETRY;
   return <PlotMath model="campaign-scaling" rows={[
     { latex: String.raw`x_i=\log_{10}\frac{W_i}{1\,\mathrm{kg}},\quad y_i=\log_{10}\frac{CL_i}{1\,\mathrm{L/h}}`,
       note: t('W 用 kg，CL 用 L/h。只用动物数据拟合。图上的 70 kg 人体点是外推值。', 'Use weight W in kg and clearance CL in L/h. Fit the animal observations only. The point at 70 kg is a human extrapolation.') },
     { latex: String.raw`\begin{aligned} S_{uv}&=\sum_i(u_i-\bar u)(v_i-\bar v)\\ b&=S_{xy}/\max(S_{xx},10^{-9}),\quad a=\bar y-b\bar x\\ \widehat{CL}_{70}&=10^a\,70^b\\R^2&=\min\!\left(1,\frac{S_{xy}^2}{\max(S_{xx}S_{yy},10^{-9})}\right)\end{aligned}`,
       note: t('在对数尺度上做普通最小二乘回归。表中以 L/h 表示的清除率用于拟合，绘图时才对坐标取两位小数。用未舍入的回归系数外推，70 kg 处的结果以 L/h 表示。', 'Fit by ordinary least squares on the log scale using clearance in L/h. Coordinates are rounded to two decimals for plotting. Extrapolate with unrounded coefficients to obtain clearance in L/h at 70 kg.') },
-    { latex: String.raw`\begin{aligned}t_{1/2}&=(\ln 2)V_{ss}/CL\\ \mathrm{AUC}_{0-\infty}&=d\,W\,F\,s/CL\\ \mathrm{AUC}_{u,0-\infty}&=f_u\,\mathrm{AUC}_{0-\infty}\end{aligned}`,
+    asset.physics.archetype === 'ALPHA_RLT' ? {
+      latex: String.raw`\begin{aligned}t_{1/2}&=(\ln 2)V_{ss}/CL\\D_j&=A\,c_j,\quad D_{j,\mathrm{RBE}}=D_j\,\mathrm{RBE}\end{aligned}`,
+      note: t(`Vss 用 L，CL 为表观总清除率（L/h），半衰期用 h。大鼠单次给药活度 A 用 kBq/kg。肾脏、红骨髓、唾液腺的模拟剂量系数 c 分别为 ${rat.kidney}、${rat.redMarrow}、${rat.salivary} Gy/(kBq/kg)。吸收剂量 D 用 Gy，乘假定的 RBE ${rat.rbe} 得 Gy(RBE)。不能从血浆清除率直接换算器官剂量。`,
+        `Use Vss in L and apparent total CL in L/h for half-life in hours. Rat activity A is in kBq/kg. The assumed dose coefficients c for kidneys, red marrow and salivary glands are ${rat.kidney}, ${rat.redMarrow} and ${rat.salivary} Gy/(kBq/kg). Multiply absorbed dose D in Gy by the assumed RBE of ${rat.rbe} for Gy(RBE). Plasma clearance alone cannot determine organ doses.`),
+    } : { latex: String.raw`\begin{aligned}t_{1/2}&=(\ln 2)V_{ss}/CL\\ \mathrm{AUC}_{0-\infty}&=d\,W\,F\,s/CL\\ \mathrm{AUC}_{u,0-\infty}&=f_u\,\mathrm{AUC}_{0-\infty}\end{aligned}`,
       note: t('按一室、一级消除近似，Vss 用 L，半衰期用 h。单次给药 d（mg/kg），将 F 的百分数除以 100，s 是表中预设的暴露倍数。用未舍入的总 AUC 乘恒定游离分数 fᵤ。1 mg·h/L = 1 µg·h/mL。',
         'Assume one compartment and first-order loss. Enter Vss in L for a half-life in hours. For a single dose d (mg/kg), divide the displayed F percentage by 100 and apply the exposure multiplier s. Multiply unrounded total AUC by a constant fraction unbound fᵤ. 1 mg·h/L = 1 µg·h/mL.') },
     { latex: String.raw`\begin{aligned}D_M&=\max(0.08,0.12D_*)\quad\text{or }0.012D_*\ \text{(CD3 TCE)}\\D_N&=\max(0.1,0.16D_*)\\D_H&=\max(0.2,0.28D_*)\end{aligned}`,
@@ -52,15 +57,22 @@ export function DiagnosticMath({ asset, out }: { asset: CampaignAsset; out: Stag
     { latex: String.raw`\begin{aligned}u_i&=W_i/70,\quad CL_i=CL\,u_i^{0.75}e^{0.22Z_1}/m_{CL}\\V_i&=V u_i e^{0.16Z_2}\\ Y_i&=\max(1.2,\max(1,1000C_i)m_A(1+0.11Z_3))\\DV_i&=\operatorname{round}_{0.1}(Y_i),\quad\mathrm{BLQ}_i=\mathbf1\{Y_i<2.2\}\end{aligned}`,
       note: t('W 用 kg。生成观测时，Cᵢ 使用个体 CL、V 和剂量，制剂或进食效应按比例改变输入量。mCL、mA 分别为清除相关和测定偏移倍数，默认 1。标准正态扰动中，前两项按人抽取，第三项按观测抽取。舍入前判断 BLQ。',
         'Use W in kg. Generate Cᵢ with individual CL, V and dose. Formulation or food scales the input. The clearance-related and assay multipliers default to 1. Draw standard normal Z₁ and Z₂ per participant and Z₃ per observation. Classify BLQ before rounding.') },
-    { latex: String.raw`P_i=P_{0i}\,w_i\,m_i\,b_i,\qquad w_i=(W_i/70)^{${p.doseUnit === 'mg/kg' ? '0.25' : '-0.75'}}`,
-      note: t('交互预测用暴露比例近似。体重项启用时，固定剂量指数为 −0.75，按体重给药为 1 − 0.75。匹配队列因素后直接乘情景倍数 m，未启用或未匹配的项取 1。',
-        'The interactive prediction approximates exposure scaling. With weight adjustment, the exponent is −0.75 for fixed doses and 1 − 0.75 for weight-based dosing. Matching a cohort factor applies its multiplier m directly. Disabled or unmatched factors equal 1.') },
-    { latex: String.raw`\sigma_i=\max(0.28P_i,1),\qquad r_i=(DV_i-P_i)/\sigma_i`,
-      note: t(`图 1 使用无量纲残差，虚线为 ±2。全体 BLQ 比例至少为 ${STAGE3_RULES.blqPct}% 且选择 M1 时，仅末时点取 b = 1 + 0.24 × 0.35 = 1.084，其他情况 b = 1。`,
-        `Figure 1 shows dimensionless residuals with guides at ±2. If ≥${STAGE3_RULES.blqPct}% of all observations are BLQ and M1 is selected, b = 1 + 0.24 × 0.35 = 1.084 at the last time only. Otherwise b = 1.`) },
+    { latex: String.raw`\begin{aligned}\widehat{CL}_i&=CL\,w_i^{0.75}/m_{CL},\quad \widehat V_i=Vw_i\\
+      \widehat D_i&=D\,m_F${p.doseUnit === 'mg/kg' ? 'w_i' : ''},\quad k_i=\widehat{CL}_i/\widehat V_i\\
+      P_i&=b_i\,\operatorname{round}_{0.1}\!\left[m_A\max(1,1000\widehat C_i(t_i))\right]\end{aligned}`,
+      note: t('按各时点用上面的一室公式重新计算典型浓度，随机效应取 0。勾选体重时 w = W/70，否则 w = 1。mg/kg 给药量也随 w 缩放。只对匹配的因素启用倍数，默认均为 1。制剂或进食改变输入量，测定偏倚作用于读数。清除率变化会改变曲线斜率。体重不能替代肾功能分层。这里的 TMDD 仅用固定的清除率差异近似。',
+        'Recalculate typical concentrations at each time with the one-compartment equations above and zero random effects. Set w = W/70 with weight scaling and 1 otherwise. For mg/kg, scale dose by w too. Only matched factors change multipliers from 1. Formulation and food scale input, assay bias scales the reading and clearance alters the slope. Weight scaling does not capture the renal stratum. A fixed clearance shift approximates TMDD here.') },
+    { latex: String.raw`\begin{aligned}x&=(a-k_i)t_i,\quad E=-\partial\ln C/\partial\ln CL\\
+      E&=k_it_i\begin{cases}1 &\mathrm{IV}\\
+        \frac{1}{1-e^{-x}}-\frac1x &\mathrm{PO,SC},\ x\ne0\\
+        1/2 &\mathrm{PO,SC},\ x=0\end{cases}\\
+      \sigma_i&=\max\!\left(\frac{1}{P_i},\sqrt{0.11^2+(0.22E)^2+[0.16(E-1)]^2}\right)\\
+      r_i&=\ln(DV_i/P_i)/\sigma_i\end{aligned}`,
+      note: t(`图 1 为教学用标准化对数残差，虚线为 ±2。用未截断的浓度计算敏感度，再用一阶近似合并观测、CL 和 V 的独立变异。对数标准差下限的分子为 1 ${unit}。若全体 BLQ 比例 ≥ ${STAGE3_RULES.blqPct}% 且选择 M1，仅末时点取 b = 1.084，其他情况 b = 1。`,
+        `Figure 1 shows standardized log residuals for teaching, with guides at ±2. Use concentrations before flooring to compute sensitivity. Combine independent observation, CL and V variability to first order. The log SD floor has a numerator of 1 ${unit}. With ≥${STAGE3_RULES.blqPct}% BLQ and M1, b = 1.084 at the last time only. Otherwise b = 1.`) },
     { latex: String.raw`\begin{aligned}Q(P)&=\sum_i[\ln(\sigma_i^2)+r_i^2]\\\Delta Q&=R_2[Q(P)+3.8j-11.4M]-R_2[Q(P_0)]\\ \mathrm{rRMSE}(\%)&=100\sqrt{\frac1n\sum_i\left(\frac{DV_i-P_i}{\max(P_i,1)}\right)^2}\end{aligned}`,
-      note: t(`R₂ 表示保留两位小数，使用统一单位下的数值。j 为所选非体重项数超出预设原因种类数的部分（最小为 0）。仅 BLQ 达标且选择 M3 时 M = 1。ΔOFV 代理值 ≤ ${STAGE3_RULES.deltaOfv} 为教学规则。相对 RMSE、残差均值和样本标准差不加分或扣分。`,
-        `R₂ rounds to two decimals. Use numerical values in a common unit. j counts non-weight terms in excess of the number of distinct scenario causes (minimum 0). M = 1 only for M3 with high BLQ. The ΔOFV proxy cutoff of ≤ ${STAGE3_RULES.deltaOfv} is a teaching rule. Relative RMSE and the residual mean and sample SD carry no artificial adjustments.`) },
+      note: t(`两个模型用同一组对数观测值，变换的雅可比项在差值中抵消。R₂ 表示保留两位小数。j 为所选非体重项数超出预设原因种类数的部分（最小为 0）。仅 BLQ 达标且选择 M3 时 M = 1。ΔOFV 代理值 ≤ ${STAGE3_RULES.deltaOfv} 为教学规则。相对 RMSE 使用原始浓度尺度。`,
+        `Both models use the same log observations, so the transformation Jacobian cancels in the difference. R₂ rounds to two decimals. j counts non-weight terms in excess of the number of distinct scenario causes (minimum 0). M = 1 only for M3 with high BLQ. The ΔOFV proxy cutoff of ≤ ${STAGE3_RULES.deltaOfv} is a teaching rule. Relative RMSE uses the original concentration scale.`) },
     { latex: String.raw`\omega=\max(18.5,44.5-9.5B-10.5C-4W^*-2M+6.5S+4.5J)`,
       note: t('本关变异指标 ω 用百分数表示。B、C 表示命中相应队列因素，W* 表示纳入体重，S 表示第 1 阶段 CL 相对标准误 ≥25%，J 表示第 2 阶段事件未解决。上述指标满足时取 1，否则取 0。条件数和收缩率也是规则估值。',
         'ω is a teaching variability index (%). Indicators equal 1 for matched cohort factors B and C, weight adjustment W*, stage 1 CL relative standard error ≥25% (S) and an unresolved stage 2 event (J). Otherwise they equal 0. Conditioning and shrinkage also use scenario rules.') },

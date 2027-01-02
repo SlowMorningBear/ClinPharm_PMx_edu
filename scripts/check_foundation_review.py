@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,7 +30,8 @@ def download(page, button, dest):
     event.value.save_as(dest)
 
 
-def check(page, packet, i, file_url, screenshots):
+def check(page, packet, i, file_url, screenshots, lang):
+    en = lang == 'en'
     code = '甲乙'[i-1]
     folder = packet / f'reviewer-{i}'
     html = folder / 'review.html'
@@ -37,15 +39,21 @@ def check(page, packet, i, file_url, screenshots):
     page.set_viewport_size({'width': width, 'height': 850})
     page.emulate_media(color_scheme=theme)
     open_page(page, html, file_url)
+    expect(page.locator('html')).to_have_attribute('lang', 'en' if en else 'zh-CN')
+    expect(page.locator('#save')).to_have_text('Export draft' if en else '导出草稿')
+    expect(page.locator('#load')).to_have_text('Import draft' if en else '导入草稿')
+    expect(page.locator('#missing')).to_have_text('First incomplete' if en else '首个未完成')
     payload = json.loads(page.locator('#data').text_content())
     assert set(payload) == {'packetId', 'reviewer', 'items'} and payload['reviewer'] == code
+    expect(page.locator('#csv')).to_have_text('Export review CSV' if en else '导出评阅表 CSV')
+    assert page.locator('#seen label').all_text_contents() == (['No', 'Yes', 'Unknown'] if en else ['否', '是', '未知'])
     items = payload['items']
     assert len(items) == 40 and sum(len(q['choices']) for q in items) == 128
     assert all(set(q) == {'number', 'promptZh', 'choices'} for q in items)
     pages = (folder / 'questions.md').read_text(encoding='utf-8').split('\n\n## ')[1:]
     assert len(pages) == 40
     if screenshots:
-        page.screenshot(path=screenshots / f'review-{theme}.png', full_page=True)
+        page.screenshot(path=screenshots / f'review-{lang}-{theme}.png', full_page=True)
 
     page.locator('#csv').press('Enter')
     expect(page.locator('input[name=choice]').first).to_be_focused()
@@ -57,10 +65,10 @@ def check(page, packet, i, file_url, screenshots):
     open_page(page, html, file_url)
     if i == 2:
         page.locator('#file').set_input_files(packet / 'draft-1.json')
-        expect(page.locator('#status')).to_contain_text('未导入')
+        expect(page.locator('#status')).to_contain_text('Draft not imported' if en else '未导入')
         expect(page.locator('#reason')).to_have_value('')
     page.locator('#file').set_input_files(draft)
-    expect(page.locator('#status')).to_contain_text('已导入')
+    expect(page.locator('#status')).to_contain_text('Draft imported' if en else '已导入')
     expect(page.locator('input[name=choice]').first).to_be_checked()
     expect(page.locator('#reason')).to_have_value('=1+1,虚构依据\n"第二行"')
     page.locator('#missing').click()
@@ -70,7 +78,8 @@ def check(page, packet, i, file_url, screenshots):
     for j, (item, printed) in enumerate(zip(items, pages)):
         expect(page.locator('#number')).to_contain_text(item['number'])
         options = page.locator('#choice label').all_text_contents()
-        assert options[-1] == '待核' and len(options) == len(item['choices']) + 1
+        assert bool(re.search(r'[\u4e00-\u9fff]', printed)) != en
+        assert options[-1] == ('Needs review' if en else '待核') and len(options) == len(item['choices']) + 1
         assert printed.rstrip('\n') == '\n\n'.join(
             [item['number'], page.locator('#prompt').text_content(), '\n'.join(options[:-1])])
         if j:
@@ -105,10 +114,16 @@ def main():
         cli.error('Run without -O to enable assertions')
     if args.out:
         args.out.mkdir(mode=0o700)
+    for lang in ('en', 'zh'):
+        verify(lang, args)
+
+
+def verify(lang, args):
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         packet = Path(tmp) / 'packet'
         subprocess.run(['node', '--import', 'tsx', 'scripts/foundation_review.ts', '--seed', 'public-fixture',
-                        '--out', packet], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                        '--out', packet, *([] if lang == 'en' else ['--lang', lang])],
+                       cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         binary = os.getenv('CHROME_PATH') or shutil.which('chromium') or shutil.which('google-chrome')
         browser = pw.chromium.launch(executable_path=binary)
         failures = []
@@ -117,7 +132,7 @@ def main():
             page.set_default_timeout(7000)
             page.on('pageerror', lambda _: failures.append('runtime'))
             page.on('request', lambda r: None if r.url.startswith(('blob:', 'file:')) else failures.append('network'))
-            check(page, packet, i, args.file_url, args.out)
+            check(page, packet, i, args.file_url, args.out, lang)
             page.close()
         browser.close()
         assert not failures, failures
@@ -141,7 +156,7 @@ def main():
         report = (checked / 'summary.md').read_text(encoding='utf-8')
         assert '全册已登记 1/40' in report and '虚构' not in report
         assert 'Q03' in report.split('尚待登记的标记题')[-1]
-        print('Blind review: 2 offline pages, 80 questions, 2 drafts, 2 CSV returns, 39 pairs, 1 follow-up.')
+        print(f'Blind review ({lang}): 2 offline pages, 80 questions, 2 drafts, 2 CSV returns, 39 pairs, 1 follow-up.')
 
 
 if __name__ == '__main__':

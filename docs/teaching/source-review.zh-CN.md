@@ -14,6 +14,8 @@
 
 资料库的 577 条引文记录可能重复指向同一篇论文或同一份指南。例如 [C106](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C106/act4) 和 [C109](https://slowmorningbear.github.io/ClinPharm_PMx_edu/#/case/C109/act4) 均引用了 [Mould 与 Upton 的论文](https://pubmed.ncbi.nlm.nih.gov/23887688/)，作为独立证据只能计一次。
 
+指南编号与文件名是稳定的引用标识。G21、G27 和 G33 的文件名仍含旧年份，版本应以资料库的发布日期和状态为准。当前分别为 2026 年 5 月、2025 年 6 月和 2026 年 5 月。
+
 ## 用四篇摘要练习判断
 
 | 案例与文献 | 摘要能支持的解释 | 需要另找证据的判断 |

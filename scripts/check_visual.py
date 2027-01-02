@@ -150,10 +150,18 @@ def run(browser, site, width, height, theme, out, simulators=None, language='zh'
         page.goto(site + '#/' + route)
         try:
             page.locator(f'html[data-theme="{theme}"] main').get_by_text(marker).first.wait_for(timeout=12000)
-            if simulators:
+            if route in ('sandbox', 'sandbox/fih_starting_dose_translator'):
+                # The lab opens on the FIH comparison. Its four linear bars have HTML values.
+                doses = page.locator('main [data-fih-comparison] dd')
+                doses.nth(3).wait_for(timeout=12000)
+                expect(doses).to_have_count(4)
+                for dose in doses.all():
+                    expect(dose).to_be_visible()
+                    expect(dose).to_contain_text('mg')
+            elif simulators:
                 # Several calculators present a table instead of an SVG.
                 page.locator('main :is(input[type=range], svg.recharts-surface, select)').first.wait_for(timeout=12000)
-            elif route.endswith('/act3') or route in ('sandbox', 'sandbox/organ_impairment_label'):
+            elif route.endswith('/act3') or route == 'sandbox/organ_impairment_label':
                 page.locator('main svg.recharts-surface').first.wait_for(timeout=12000)
             page.evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(r)))')
             issues = page.evaluate(CHECK, route)
@@ -170,7 +178,7 @@ def run(browser, site, width, height, theme, out, simulators=None, language='zh'
                 # Preserve navigation checks above before framing the calculator.
                 page.evaluate("""() => {
                   const box = document.getElementById('lesson-simulator');
-                  const plot = document.querySelector('main .recharts-responsive-container, main svg.recharts-surface');
+                  const plot = document.querySelector('main :is(.recharts-responsive-container, svg.recharts-surface, [data-fih-comparison])');
                   window.scrollBy(0, (plot || box).getBoundingClientRect().top - (plot ? 245 : 110));
                 }""")
                 # Recharts uses JS animation frames, unaffected by the screenshot CSS flag.

@@ -188,13 +188,13 @@
           "checks": [
             {
               "labelZh": "峰谷降解差",
-              "value": 3.2,
+              "value": 1.0,
               "tolerance": 0.05,
               "unit": "个百分点"
             },
             {
               "labelZh": "谷值降解对应的残余",
-              "value": 11.9,
+              "value": 5.6,
               "tolerance": 0.05,
               "unit": "%"
             }
@@ -215,7 +215,7 @@
           "k_{\\text{deg}} = \\ln 2 / T_{1/2,\\text{syn}}：内源性靶蛋白周转速率（越慢则给药后药效持久时间越长）",
           "f_{\\text{ternary}}(C)：钟形三元复合物驱动函数，在 C_{\\text{hook}} 达峰，浓度过高时进入自抑制钩状区"
         ],
-        "interpretationZh": "50 nM 是该简化驱动函数的峰位。网页直接用模型浓度，代码另乘游离分数 0.05，不能将两种浓度直接比较。瞬时驱动减弱也不等于靶蛋白水平立即恢复。"
+        "interpretationZh": "驱动力在 50 nM 达峰。网页用血浆浓度近似作用部位浓度。mrgsolve 示例另乘游离分数 0.05，且食物倍数为 1.5，不能直接比较曲线。瞬时驱动力减弱后，靶蛋白水平的恢复仍需要时间。"
       }
     ],
     "codeSnippets": [
@@ -223,12 +223,12 @@
         "language": "mrgsolve (R)",
         "title": "PROTAC 催化降解 + 钩状效应 PK/PD 耦合模型（mrgsolve）",
         "purposeZh": "游离浓度、三元复合物指数和蛋白周转示例。稳态峰谷需另设重复给药和收敛判据。",
-        "code": "$PARAM KA = 0.6, KEL = 0.0578, VF = 300.0, FU = 0.05, FOOD = 1.5, KDT = 10.0, KDE3 = 250.0, KDEG = 0.0144, KCAT = 0.45\n$CMT GUT CENT TARGET\n$MAIN\nTARGET_0 = 100.0;\nF_GUT = FOOD;\n$ODE\ndouble cu_ode   = (CENT / VF) * (1000.0 / 0.75) * FU; // Unbound plasma nM (MW=750 Da)\ndouble tern_ode = cu_ode / (KDT + cu_ode + (cu_ode * cu_ode) / KDE3); // Bell-shaped Hook Effect\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_TARGET =  KDEG * 100.0 - (KDEG + KCAT * tern_ode) * TARGET;\n$TABLE\ndouble CONC_U = (CENT / VF) * (1000.0 / 0.75) * FU;\ndouble TERN   = CONC_U / (KDT + CONC_U + (CONC_U * CONC_U) / KDE3);\n$CAPTURE CONC_U TERN"
+        "code": "$PARAM KA = 0.6, KEL = 0.0578, VF = 300.0, FU = 0.05, FOOD = 1.5, KDT = 10.0, KDE3 = 250.0, KDEG = 0.0144, KCAT = 0.45, ALPHA = 8.0\n$CMT GUT CENT TARGET\n$MAIN\nTARGET_0 = 100.0;\nF_GUT = FOOD;\n$ODE\ndouble cu_ode   = (CENT / VF) * (1000.0 / 0.75) * FU; // Unbound plasma nM (MW=750 Da)\ndouble sig_ode = ALPHA * cu_ode / (KDT + cu_ode) * KDE3 / (KDE3 + cu_ode);\ndouble tern_ode = sig_ode / (1.0 + sig_ode);\ndxdt_GUT    = -KA * GUT;\ndxdt_CENT   =  KA * GUT - KEL * CENT;\ndxdt_TARGET =  KDEG * 100.0 - (KDEG + KCAT * tern_ode) * TARGET;\n$TABLE\ndouble CONC_U = (CENT / VF) * (1000.0 / 0.75) * FU;\ndouble SIG = ALPHA * CONC_U / (KDT + CONC_U) * KDE3 / (KDE3 + CONC_U);\ndouble TERN = SIG / (1.0 + SIG);\n$CAPTURE CONC_U TERN"
       }
     ],
     "simulatorPreset": {
       "labelZh": "DEG-470 口服 PROTAC 三元复合物钩状峰值 √(10×250)=50 nM",
-      "targetHintZh": "按预设亲和力，三元复合物信号在 50 nM 时达到峰值。分别调整剂量或餐食倍数，区分瞬时信号与随时间变化的靶蛋白降解百分比。",
+      "targetHintZh": "信号在 50 nM 达峰。将 α 从 8 调到 1，比较催化驱动力、靶蛋白残余和峰位。恢复预设后再完成练习。",
       "params": {
         "dose_mg": 200,
         "foodMultiplier": 1.8,
@@ -354,7 +354,7 @@
               "id": "OPT_A",
               "label": "用三元复合物-靶蛋白周转 QSP 模型量化解析 50 nM Hook 峰值与 48 h 催化后效应，否定 BID 方案并在 100–300 mg QD（辅以探索性 Q2D 模拟）区间锁定最大持续降解窗口",
               "verdict": "OPTIMAL",
-              "rationaleZh": "模拟器中，三元复合物信号在 √(10 × 250) = 50 nM 时达到峰值。归一化后协同性因子 α 不改变峰位或降解曲线。浓度继续升高时，二元复合物竞争可能减少有效三元复合物的形成。靶蛋白周转半衰期为 48 小时，仍需检验每日一次给药能否维持全天降解率 ≥85%。"
+              "rationaleZh": "三元信号在 √(10 × 250) = 50 nM 时达峰。增大 α 可提高信号，催化驱动力逐渐饱和，峰位不变。浓度继续升高时，二元复合物竞争可能减少有效三元复合物的形成。靶蛋白周转半衰期为 48 小时，仍需检验每日一次给药能否维持全天降解率 ≥85%。"
             },
             {
               "id": "OPT_B",

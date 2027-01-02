@@ -120,7 +120,7 @@ export const ScRhuph20Simulator: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={res.metrics} layout="vertical" margin={{ top: 22, right: 12, left: 0, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis type="number" domain={[0, 2.5]} fontSize={11} />
+                  <XAxis type="number" domain={[0, (max: number) => Math.max(2.5, Math.ceil(max * 11) / 10)]} fontSize={11} />
                   <YAxis type="category" dataKey="endpoint" width={76} fontSize={11}
                     tickFormatter={value => String(value).split(' ')[0]} />
                   <Tooltip contentStyle={{ fontSize: 12, padding: 6, maxWidth: 144, whiteSpace: 'normal',

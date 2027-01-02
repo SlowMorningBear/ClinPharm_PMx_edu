@@ -154,9 +154,9 @@ const runs: { [K in SimulatorType]: (p: Inputs[K]) => void } = {
     r.pkSeries.every(x => x.unblockedConc_pgML >= x.blockedConc_pgML && x.blockedConc_pgML >= 0)),
   fih_starting_dose_translator: p => check(engine.evaluateFihStartingDose({
     modalityMode: p.modalityMode, toxSpecies: p.toxSpecies, noaelOrStd10_mgKg: p.noael, safetyFactor: p.sf,
-    humanEc20_nM: p.ec20, humanVsToxAffinityRatio: p.affinityRatio, predHumanCl_Lhr: p.clLhr, mw_Da: p.mwDa,
-  }), r => r.recommendedStartDose_mg > 0 && Math.abs(r.mabelDose_mg * 1e6 * p.affinityRatio /
-      (p.ec20 * p.mwDa * p.clLhr * 24) - 1) < 0.0000051),
+    humanEc20_nM: p.ec20, humanVsToxAffinityRatio: p.affinityRatio, predHumanCl_Lhr: p.clLhr, v1_L: p.v1L, mw_Da: p.mwDa,
+  }), r => r.recommendedStartDose_mg > 0 && Math.abs(r.mabelDose_mg * 1e6 /
+      (p.ec20 * p.mwDa * (p.modalityMode === 'HIGH_RISK_BIOLOGIC' ? p.v1L ?? 3 : p.clLhr * 24)) - 1) < 0.0000051),
   human_pk_ivive_allometry: p => check(engine.simulateHumanPkPrediction({
     ratCl_mLminKg: p.ratCl, dogCl_mLminKg: p.dogCl, cynoCl_mLminKg: p.cynoCl,
     fuHumanToCynoRatio: p.fuRatio, hepClint_uLmin1e6: p.hepClint, nonCypAoFraction: p.aoFrac,

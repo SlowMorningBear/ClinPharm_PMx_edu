@@ -68,7 +68,7 @@ export const courseArtifacts: Record<string, CourseArtifact> = {
   C10: r('wt_min wt_max dose_mg tau_days', '成人分位数、组中位数是否入窗、个体入窗人数与比例'),
   C11: nm('ID TIME AMT DV MDV EVID WT ADA_HIGH ADA_LOW', '分层参数与 IPRED', 'C11_synthetic.csv'),
   C12: r('log_diff se_diff df', '总量与游离 GMR、各自的 90% 区间及课堂分档'),
-  C13: mrg('KA KEL VF FU FOOD KDT KDE3 KDEG KCAT', 'CONC_U TERN'),
+  C13: mrg('KA KEL VF FU FOOD KDT KDE3 KDEG KCAT ALPHA', 'CONC_U TERN'),
   C14: r('act_MBq cycles recoil_kidney_pct rbe', '肾脏累积剂量与课堂参照值比较'),
   C15: r('gmr_true cv_pct n_per_arm n_sim', '非劣性与等效性模拟把握度'),
   C16: r('arm auc p_dlt_c1 p_red_c1_6 p_orr', '四分位 ORR、首周期 DLT、六个月减量率和减量 OR'),

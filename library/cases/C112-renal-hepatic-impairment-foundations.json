@@ -163,7 +163,7 @@
     },
     "guidedExperimentsZh": [
       {
-        "title": "实验 1 · 总暴露恰好到线时，游离暴露在哪里？",
+        "title": "实验 1 · 哪个暴露比恰好达到上限？",
         "instructionZh": "固定游离分数和题设上限，只改变肾排占比。记录中度肾损场景下的两列暴露比。",
         "takeawayZh": "本演示给中度肾损场景设置了固定的游离分数倍率。总暴露比恰好到线时，游离暴露比可能已越过上限。",
         "task": {
@@ -177,87 +177,87 @@
           "checks": [
             {
               "labelZh": "fe 为 0.62 时的中度肾损害（R₂）总暴露比",
-              "value": 1.56,
+              "value": 1.36,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "fe 为 0.62 时的中度肾损害（R₂）游离暴露比",
-              "value": 1.8,
+              "value": 1.56,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "fe 为 0.90 时的中度肾损害（R₂）总暴露比",
-              "value": 2,
+              "value": 1.74,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "fe 为 0.90 时的中度肾损害（R₂）游离暴露比",
-              "value": 2.3,
+              "value": 2,
               "tolerance": 0.005,
               "unit": "×"
             }
           ],
           "rubricZh": [
-            "指出总暴露比恰好到达 2×，而判断所用的游离暴露比超过 2×。本行游离暴露比约为总暴露比的 1.15 倍。",
-            "本演示假定中度肾损时肾清除保留 45%，其他清除保留 95%。增加肾排占比会降低加权清除比例，升高总暴露比。"
+            "fe 为 0.90 时，游离暴露比恰好达到 2×，总暴露比为 1.74。上限含等号，该行仍在窗内。",
+            "肾和肝对游离药物的清除率分别保留 45% 和 95%。肾排占比增大时，游离药物的加权清除率降低。"
           ]
         }
       },
       {
         "title": "实验 2 · 重度游离分数滑块会改变哪些肝损读数？",
-        "instructionZh": "比较中度与重度肝损行，核对游离分数变化能否单独解释两列比值的差异。",
+        "instructionZh": "载入本案参数，确认 fe,renal 为 0.62，fu,normal 为 0.05，fu,impaired 为 0.08。记录中度肝损害（H₂，Child-Pugh B）和重度肝损害（H₃，Child-Pugh C）的总 AUC 比和游离 AUC 比。任一行的游离暴露比是否超过 2×？只把「重度肝/肾损游离分数 fu,impaired」降到 0.05。重读两行，检查总暴露比是否变化、哪一行的游离暴露比与总暴露比相等。",
         "takeawayZh": "本演示只让重度行响应游离分数滑块。中度行固定的倍率属于题设，不能据此推断真实人群的结合率。",
         "task": {
           "id": "C112-E2",
           "simulatorType": "organ_impairment_label",
           "startZh": "载入本案参数，确认 fe,renal 为 0.62，fu,normal 为 0.05，fu,impaired 为 0.08。",
           "stepsZh": [
-            "分别记录中度肝损害（H₂，Child-Pugh B）和重度肝损害（H₃，Child-Pugh C）两行的总 AUC 比与游离 AUC 比。找出哪一行游离暴露比超过 2×。",
+            "记录中度肝损害（H₂，Child-Pugh B）和重度肝损害（H₃，Child-Pugh C）的总 AUC 比和游离 AUC 比。任一行的游离暴露比是否超过 2×？",
             "只把「重度肝/肾损游离分数 fu,impaired」降到 0.05。重读两行，检查总暴露比是否变化、哪一行的游离暴露比与总暴露比相等。"
           ],
           "checks": [
             {
               "labelZh": "起点中度肝损害（H₂）总暴露比",
-              "value": 1.23,
+              "value": 0.95,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "起点中度肝损害（H₂）游离暴露比",
-              "value": 1.6,
+              "value": 1.23,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "起点重度肝损害（H₃）总暴露比",
-              "value": 1.46,
+              "value": 0.91,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
               "labelZh": "起点重度肝损害（H₃）游离暴露比",
-              "value": 2.34,
+              "value": 1.46,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "调整后中度肝损害（H₂）游离暴露比",
-              "value": 1.6,
+              "labelZh": "调整后中度肝损害（H₂）总暴露比",
+              "value": 0.95,
               "tolerance": 0.005,
               "unit": "×"
             },
             {
-              "labelZh": "调整后重度肝损害（H₃）游离暴露比",
+              "labelZh": "调整后重度肝损害（H₃）总暴露比",
               "value": 1.46,
               "tolerance": 0.005,
               "unit": "×"
             }
           ],
           "rubricZh": [
-            "起点只有重度肝损行的游离暴露比超过上限。调整后两行总暴露比均不变，重度行的游离分数倍率从 1.6 变为 1。",
+            "两行游离 AUC 比均低于上限且保持不变。重度组的游离分数比从 1.6 降至 1，只有该组的总 AUC 比升高。",
             "中度肝损行使用固定倍率 1.3，因此其游离暴露比不随该滑块改变。本练习不能用于确定患者剂量。"
           ]
         }
@@ -505,7 +505,7 @@
         "stage": "NDA / BLA Filing",
         "category": "MIDD_MODEL_WAIVER",
         "provenanceTag": "HIGH_PROBABILITY_DERIVED_SCENARIO",
-        "provenanceBasisZh": "基于心血管代谢药物常见共病场景：同时合并中度肾损（eGFR 40 mL/min）与轻度肝损（Child-Pugh A）的「复合器官损伤」在专用单因素研究中通常无法独立招募。",
+        "provenanceBasisZh": "单独研究肝功能或肾功能影响的试验通常不会另设肝肾功能同时受损的队列。心血管代谢病患者可能同时有中度肾功能不全（eGFR 40 mL/min）和轻度肝功能不全（Child-Pugh A）。",
         "titleZh": "中度肾功能不全合并轻度肝功能不全时，游离暴露会超过 2 倍的安全界限吗？",
         "titleEn": "Could moderate renal and mild hepatic impairment together exceed the twofold unbound exposure margin?",
         "triggerContextZh": "审评员在 NDA 临床药理质询中提问：你们的单因素研究显示中度肾损（1.45×）和轻度肝损（1.25×）单独看都维持 100 mg QD，但心血管代谢高龄患者常同时合并中度 CKD 与轻度肝硬化——当肾清除与肝清除两条通路同时衰减时，总暴露是否会悄然突破 2.0× 安全上限？",
@@ -570,7 +570,7 @@
         "pillar": "E-R / Survival / CUI",
         "decisionQuestionZh": "重度肾损与 Child-Pugh B 减半至 50 mg QD 后，其稳态游离暴露区间是否完全落入疗效下限（0.65×）与安全上限（2.0×）之间？",
         "clinicalBurdenReducedZh": "无需在肾损/肝损人群单独重做疗效终点试验，通过游离暴露桥接一步确证 50 mg QD 获益-风险比",
-        "dataInputsAndAssumptionsZh": "核心模型工具：Unbound Exposure-Response Bridging Simulation；关键输出：100 mg 与 50 mg 在各器官损伤分档落入治疗窗的达标概率（PTA >90%）。",
+        "dataInputsAndAssumptionsZh": "利用游离暴露–反应桥接模拟，按器官功能受损程度分层，比较 100 mg 与 50 mg 剂量下暴露落入治疗窗的概率（目标 PTA >90%）。",
         "ichM15CredibilityRiskZh": "该模型可能影响给药建议。应验证游离暴露与疗效、安全性的关系，检查非线性、活性代谢物和结合率误差对建议的影响。",
         "provenanceTag": "TEACHING_ADAPTATION"
       }
@@ -589,8 +589,8 @@
         "provenanceTag": "TEACHING_ADAPTATION",
         "questionEn": "Explain why total plasma AUC increased only 1.35-fold in Child-Pugh B subjects while you propose a 50% dose reduction based on unbound exposure.",
         "reviewerConcernZh": "EMA 核查蛋白结合率漂移检测的方法学可靠性（如平衡透析中非特异性吸附、pH 偏移与体外加标一致性），确保 fu 从 0.05 升至 0.08 并非检测假象。",
-        "rebuttalStrategyZh": "提交完整快速平衡透析（RED）验证包：展示 37°C、5% CO2 缓冲 pH 7.40 条件下膜回收率 >94%、日间变异 CV <6%，且个体 fu 与实测血清白蛋白浓度呈极强负相关（R² = 0.89），机制上完全符合低肝提取率高白蛋白结合药物在低白蛋白血症中「总 AUC 假稳、游离 AUCu 翻倍」的经典定律。",
-        "fallbackPlanZh": "同步提供超滤法正交复核数据与肝损受试者游离游离清除率 CLu/F 的统计置信区间佐证。"
+        "rebuttalStrategyZh": "提交快速平衡透析（RED）验证结果。37°C、5% CO₂、缓冲液 pH 7.40 时膜回收率 >94%，日间 CV <6%。个体 fu 与血清白蛋白呈负相关（R² = 0.89）。这些结果支持结合发生变化。对于低提取率药物，单独升高 fu 不能解释游离 AUC 翻倍，还要核对游离药物清除率和生物利用度。",
+        "fallbackPlanZh": "用超滤法交叉验证，并报告肝功能不全受试者游离药物表观清除率 CLu/F 的置信区间。"
       },
       {
         "agency": "PMDA (Japan)",
