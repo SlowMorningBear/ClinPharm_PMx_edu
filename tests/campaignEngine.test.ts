@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { referencePoint } from './campaignReference';
 import {
   ARCHETYPE_CATALOG,
   buildCampaignReplaySnapshot,
@@ -50,6 +51,12 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
       expect(a1.sadMadData.points).toHaveLength(5);
 
       const firstRow = a1.glpToxTable[0];
+      expect(firstRow.kind).toBe(item.id === 'ALPHA_RLT' ? 'dosimetry' : 'mass');
+      if (firstRow.kind === 'dosimetry') {
+        expect(firstRow.activity_kBqKg).toBe(20);
+        expect(firstRow.kidney_GyRbe).toBe(3);
+        continue;
+      }
       const spPk = a1.preclinicalPk.find((p) => p.species === firstRow.species)!;
       const expectedAuc =
         (firstRow.dose_mgKg * spPk.bw_kg * (spPk.bioavailabilityPct / 100)) / spPk.cl_Lhr;
@@ -168,7 +175,6 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
   });
 
   it('6. gates Stage 6 MIDD/C-QTc/Renal waivers strictly on upstream ICH M15 Model Credibility', () => {
-    // 919191 identifies both factors but misses the ΔOFV threshold (covered separately).
     const asset = generateCampaignAsset('AUTOIMMUNE_MAB', 202604);
     const optSpec = buildOptimalPopPkSpec(
       asset.physics.cohortBConfounder,
@@ -452,15 +458,18 @@ describe('Campaign Simulator Quantitative Engine v3 — Physics & Compounding Ca
     // The high-BLQ rule changes both predictions and the score. The net
     // change need not favor the M3 exercise on any particular dataset.
     const { cohortBMagnitude, cohortCMagnitude } = asset.physics;
+    expect(asset.physics.cohortBConfounder).toBe('BIOANALYTICAL_ASSAY_DRIFT');
+    expect(asset.physics.cohortCConfounder).toBe('METABOLIC_OR_ADA_CL_SHIFT');
     const tLast = Math.max(...asset.cohortObservations.map(o => o.time_hr));
     for (const [model, m3] of [[parsimoniousM3, true], [parsimoniousFoce, false]] as const) {
       let objective = m3 ? -11.4 : 0;
       for (const o of asset.cohortObservations) {
-        const multiplier = o.subjectId[0] === 'B' ? cohortBMagnitude : o.subjectId[0] === 'C' ? cohortCMagnitude : 1;
-        const pred = o.predBase_ngMl * multiplier * (70 / o.bodyWeight_kg) ** 0.75 *
-          (!m3 && o.time_hr === tLast ? 1.084 : 1);
-        const variance = Math.max(1, 0.28 * pred) ** 2;
-        objective += Math.log(variance) + (o.dv_ngMl - pred) ** 2 / variance;
+        objective += referencePoint(asset.physics, o, {
+          weight: true,
+          assay: o.subjectId[0] === 'B' ? cohortBMagnitude : 1,
+          clDivisor: o.subjectId[0] === 'C' ? cohortCMagnitude : 1,
+          bias: !m3 && o.time_hr === tLast ? 1.084 : 1,
+        }).objective;
       }
       expect(model.ofv).toBeCloseTo(objective, 2);
       expect(model.deltaOfv).toBeCloseTo(objective - asset.baseDiagnostics.baseOfv, 2);

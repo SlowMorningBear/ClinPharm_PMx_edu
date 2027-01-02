@@ -99,8 +99,9 @@ describe('Campaign teaching consistency', () => {
   });
 
   it('W1: recognizes both factors without awarding a pass when the proxy misses its threshold', () => {
-    const asset = generateCampaignAsset('AUTOIMMUNE_MAB', 919191);
-    const spec = reviewSpec(asset);
+    // Both cohort effects selected, but participant weight is omitted.
+    const asset = generateCampaignAsset('AUTOIMMUNE_MAB', 29);
+    const spec = { ...reviewSpec(asset), includeWtAllometry: false };
     const out = evaluateStage3PopPkLab(asset, spec);
     expect(out).toMatchObject({ foundCohortB: true, foundCohortC: true, ofvRuleMet: false, reviewPassed: false });
     expect(out.deltaOfv).toBeGreaterThan(-10.83);

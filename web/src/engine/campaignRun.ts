@@ -11,10 +11,12 @@ import {
   type CampaignArchetypeId, type CampaignDifficulty, type CampaignReplaySnapshot, type CampaignStartStage,
 } from './campaignEngine';
 
-export const CAMPAIGN_ENGINE_VERSION = '5.1.0';
-export const PREVIOUS_CAMPAIGN_ENGINE = '5.0.0';
+export const CAMPAIGN_ENGINE_VERSION = '5.2.0';
+export const PREVIOUS_CAMPAIGN_ENGINE = '5.1.0';
+const LEGACY_CAMPAIGN_ENGINE = '5.0.0';
+const supportedVersions = [CAMPAIGN_ENGINE_VERSION, PREVIOUS_CAMPAIGN_ENGINE, LEGACY_CAMPAIGN_ENGINE] as const;
 export interface CampaignConfig {
-  engineVersion?: typeof CAMPAIGN_ENGINE_VERSION | typeof PREVIOUS_CAMPAIGN_ENGINE;
+  engineVersion?: typeof supportedVersions[number];
   archetype: CampaignArchetypeId;
   seed: number;
   difficulty: CampaignDifficulty;
@@ -137,8 +139,9 @@ interface Deltas {
 export function runCampaign(config: CampaignConfig, actions: CampaignAction[], language: Language = 'zh', verifyArchivedText = false) {
   validateOrder(config, actions);
   const { archetype, seed, difficulty, startStage } = config;
-  const archiveMode = config.engineVersion === PREVIOUS_CAMPAIGN_ENGINE
-    ? (verifyArchivedText ? 'verify' : 'replay') : undefined;
+  const archiveMode = config.engineVersion === LEGACY_CAMPAIGN_ENGINE
+    ? (verifyArchivedText ? 'verify' : 'replay')
+    : config.engineVersion === PREVIOUS_CAMPAIGN_ENGINE ? PREVIOUS_CAMPAIGN_ENGINE : undefined;
   const asset = generateCampaignAsset(archetype, seed, difficulty, language, archiveMode);
   const a1 = actions.find((a) => a.stage === 1);
   const a2 = actions.find((a) => a.stage === 2);
@@ -222,7 +225,7 @@ export function importCampaignRun(json: string): ImportedCampaign {
     if (!legacy) throw new Error('旧战报格式不完整。');
     return legacy;
   }
-  if (raw?.schemaVersion !== 'WAR_ROOM_V5' || ![CAMPAIGN_ENGINE_VERSION, PREVIOUS_CAMPAIGN_ENGINE].includes(raw.engineVersion)) {
+  if (raw?.schemaVersion !== 'WAR_ROOM_V5' || !supportedVersions.includes(raw.engineVersion)) {
     throw new Error('战报格式或引擎版本不兼容，无法重演。');
   }
   const config = configSchema.safeParse(raw);
