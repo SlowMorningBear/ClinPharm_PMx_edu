@@ -107,6 +107,25 @@ def check(browser, site, out):
             }''', arg=qt)
             fits(tool)
             shot(chart, tool + '-extreme')
+        if tool == 'fih_starting_dose_translator':
+            button('High-risk biologic agonist')
+            for key, value in [('ec20', '0.1'), ('mwDa', '150000'), ('v1L', '3')]:
+                field = main.locator(f'input[type=number][data-parameter="{key}"]')
+                field.fill(value)
+                field.press('Enter')
+            doses = main.locator('[data-fih-comparison]')
+            for _ in range(2):
+                expect(doses.locator('dd')).to_have_text(['19.459 mg', '32.432 mg', '0.135 mg', '0.045 mg'])
+                assert doses.locator('dt').count() == 4
+                assert doses.evaluate("""dl => [...dl.querySelectorAll('dd')].every(dd => {
+                    const track = dd.querySelector('span')
+                    const width = track.getBoundingClientRect().width
+                    const actual = track.firstElementChild.getBoundingClientRect().width
+                    return width >= dl.clientWidth - 1 && Math.abs(actual - width * parseFloat(dd.innerText) / 32.432) < 1
+                })""")
+                fits(tool)
+                toggle()
+            shot(doses, tool + '-comparison')
         if tool == 'ada_clearance_impact':
             panel = main.locator('[data-plot-math]').first
             panel.locator('summary').press('Enter')

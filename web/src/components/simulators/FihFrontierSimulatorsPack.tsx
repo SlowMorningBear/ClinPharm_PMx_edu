@@ -60,6 +60,7 @@ export const FihStartingDoseSimulator: React.FC = () => {
       }, t),
     [modalityMode, toxSpecies, noael, sf, ec20, affinityRatio, clLhr, v1L, mwDa, t]
   );
+  const largestDose = Math.max(...res.bars.map(bar => bar.dose_mg));
 
   return (
     <div className="space-y-4">
@@ -165,17 +166,22 @@ export const FihStartingDoseSimulator: React.FC = () => {
             scope={t('假设全量进入体循环且体外浓度可直接与血浆浓度比较。未模拟蛋白结合、输注或组织分布。24 h 补充量不能替代首剂负荷量，单一 EC20 不能确定 MABEL。毒理终点不可互换。', 'Assumes full systemic availability and direct comparability of in vitro and plasma concentrations. Binding, infusion and tissue distribution are omitted. A 24 h replacement amount cannot substitute for a loading dose. EC20 alone cannot establish MABEL. Toxicology endpoints are distinct.')}
             example={t(`按当前输入，NOAEL 换算的 MRSD 为 ${res.noaelMrsd_mg} mg，药理示例量 M 为 ${res.mabelDose_mg} mg，所选模式的比较值为 ${res.recommendedStartDose_mg} mg。`, `The NOAEL-based MRSD is ${res.noaelMrsd_mg} mg and the pharmacology proxy M is ${res.mabelDose_mg} mg. The selected mode gives ${res.recommendedStartDose_mg} mg.`)}
           />
-          <div className="h-56 rounded-2xl border border-[#dadce0] bg-white p-3">
-            <div className="mb-1 text-[11px] font-medium text-[#5f6368]">{t('四个 FIH 剂量情景（mg）', 'Four first-in-human dose scenarios (mg)')}</div>
-            <ResponsiveContainer width="100%" height="90%">
-              <BarChart data={res.bars}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e8eaed" />
-                <XAxis dataKey="method" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 10 }} unit=" mg" />
-                <Tooltip />
-                <Bar dataKey="dose_mg" name={t('情景换算量 (mg)', 'Scenario estimate (mg)')} fill="#1a73e8" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="rounded-2xl border border-[#dadce0] bg-white p-3">
+            <div className="mb-3 text-[11px] font-medium text-[#5f6368]">{t('四个 FIH 剂量情景（mg）', 'Four first-in-human dose scenarios (mg)')}</div>
+            {/* A dose can span less than a pixel on the common linear scale. Keep all four values readable. */}
+            <dl data-fih-comparison className="space-y-3 text-xs text-[#1f1f1f]">
+              {res.bars.map(({ method, dose_mg }) => (
+                <div key={method} className="relative flex items-baseline justify-between gap-2 pb-2.5">
+                  <dt>{method}</dt>
+                  <dd className="whitespace-nowrap font-mono font-semibold">
+                    {dose_mg} mg
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5 rounded-full bg-[#e8eaed]">
+                      <span className="block h-full rounded-full bg-[#1a73e8]" style={{ width: `${100 * dose_mg / largestDose}%` }} />
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="rounded-2xl border border-[#dadce0] bg-[#f8f9fa] px-4 py-3 text-xs text-[#444746]">
